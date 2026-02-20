@@ -6,6 +6,23 @@ function run_in_sniper() {
     script_file=$(basename -- "$script")
     check_env=$(sha256sum -- "$script" | cut -d " " -f 1)
 
+    ccache_host_dir=
+    if   [[ -v CCACHE_DIR ]]; then
+        ccache_host_dir="${CCACHE_DIR}"
+    elif [[ -v XDG_CACHE_HOME ]]; then
+        ccache_host_dir="${XDG_CACHE_HOME}/ccache"
+    elif [[ -v HOME ]]; then
+        ccache_host_dir="${HOME}/.cache/ccache"
+    fi
+
+    echo "Creating ccache dir: $ccache_host_dir"
+    mkdir -p $ccache_host_dir
+
+    if [[ ! -d $ccache_host_dir ]]; then
+        echo "Error: Bad path for ccache: $ccache_host_dir"
+        exit 1
+    fi
+
     if [[ ! -f /run/.containerenv ]]; then
         # Check if podman exists
         if ! command -v podman &> /dev/null; then
@@ -26,10 +43,10 @@ function run_in_sniper() {
         echo "Running script inside $image"
         exec podman run \
             --env "$check_env=$script_file" \
-            --env "CCACHE_DIR=${CCACHE_DIR:-$HOME/.ccache}" \
+            --env "CCACHE_DIR=$ccache_host_dir" \
             --userns=keep-id \
             --rm -it \
-            --mount type=bind,\"source="${CCACHE_DIR:-$HOME/.ccache}"\",\"target="${CCACHE_DIR:-$HOME/.ccache}"\" \
+            --mount type=bind,\"source="$ccache_host_dir"\",\"target="$ccache_host_dir"\" \
             --mount type=bind,\"source="$mod_base_dir"\",target=/my_mod/ \
             "$image" \
             /my_mod/"$mod_src_dir_name"/"$script_file" \
