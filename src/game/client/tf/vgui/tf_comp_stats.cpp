@@ -14,7 +14,6 @@
 #include "tf_item_inventory.h"
 #include "vgui_avatarimage.h"
 #include "tf_badge_panel.h"
-#include "tf_ladder_data.h"
 #include "tf_match_description.h"
 #include "tf_rating_data.h"
 #include "tf_matchmaking_dashboard.h"
@@ -570,10 +569,7 @@ void CCompStatsPanel::FireGameEvent( IGameEvent *event )
 //-----------------------------------------------------------------------------
 void CCompStatsPanel::SOCreated( const CSteamID & steamIDOwner, const CSharedObject *pObject, ESOCacheEvent eEvent )
 {
-	if ( pObject->GetTypeID() != CSOTFMatchResultPlayerInfo::k_nTypeID )
-		return;
-
-	m_bMatchDataForLocalPlayerDirty = true;
+    return;
 }
 
 //-----------------------------------------------------------------------------
@@ -581,10 +577,7 @@ void CCompStatsPanel::SOCreated( const CSteamID & steamIDOwner, const CSharedObj
 //-----------------------------------------------------------------------------
 void CCompStatsPanel::SOUpdated( const CSteamID & steamIDOwner, const CSharedObject *pObject, ESOCacheEvent eEvent )
 {
-	if ( pObject->GetTypeID() != CSOTFMatchResultPlayerInfo::k_nTypeID )
-		return;
-
-	m_bMatchDataForLocalPlayerDirty = true;
+    return;
 }
 
 //-----------------------------------------------------------------------------
@@ -652,92 +645,5 @@ static int SortKDR( const CSOTFMatchResultPlayerStats & a, const CSOTFMatchResul
 
 void CCompStatsPanel::UpdateMatchDataForLocalPlayer()
 {
-	m_bMatchDataForLocalPlayerDirty = false;
-
-	CUtlVector < CSOTFMatchResultPlayerStats > vecMatches;
-	GetLocalPlayerMatchHistory( k_eTFMatchGroup_Ladder_6v6, vecMatches );
-
-	if ( !m_bMatchHistoryLoaded )
-	{
-		GCSDK::CProtoBufMsg< CMsgGCMatchHistoryLoad > msg( k_EMsgGCMatchHistoryLoad );
-		msg.Body().set_match_group( k_eTFMatchGroup_Ladder_6v6 );
-		GCClientSystem()->BSendMessage( msg );
-
-		m_bMatchHistoryLoaded = true;
-	}
-
-	if ( m_pMatchHistoryScroller )
-	{
-		m_pMatchHistoryScroller->ClearAutoLayoutPanels();
-
-		typedef int (*MatchSortFunc)( const CSOTFMatchResultPlayerStats & a, const CSOTFMatchResultPlayerStats & b );
-
-		struct SortMethodData_t
-		{
-			MatchSortFunc m_pfnSort;
-			CExButton* m_pSortButton;
-		};
-
-		EditablePanel* pPlaylistBGPanel = FindControl< EditablePanel >( "PlaylistBGPanel", true );
-		Assert( pPlaylistBGPanel );
-		if ( !pPlaylistBGPanel )
-			return;
-
-		SortMethodData_t sortMethods[ NUM_SORT_METHODS ] = { { &SortResult, pPlaylistBGPanel->FindControl< CExButton >( "ResultButton", true ) }
-														   , { &SortDate, pPlaylistBGPanel->FindControl< CExButton >( "DateButton", true ) }
-														   , { &SortMap, pPlaylistBGPanel->FindControl< CExButton >( "MapButton", true ) }
-														   , { &SortKDR, pPlaylistBGPanel->FindControl< CExButton >( "KDRButton", true ) } };
-
-		// Sort
-		std::sort( vecMatches.begin(), vecMatches.end(), sortMethods[ m_eMatchSortMethod ].m_pfnSort );
-
-		Label* pSortArrow = pPlaylistBGPanel->FindControl< Label >( "SortArrow", true );
-		Assert( pSortArrow );
-		if ( !pSortArrow )
-			return;
-
-		// Update controls
-		for( int i=0; i<ARRAYSIZE( sortMethods ); ++i )
-		{
-			if( sortMethods[ i ].m_pSortButton )
-			{
-				bool bSelected = i == m_eMatchSortMethod;
-				sortMethods[ i ].m_pSortButton->SetSelected( bSelected );
-
-				if ( bSelected )
-				{
-					int nDummy, nX;
-					sortMethods[ i ].m_pSortButton->GetContentSize( nX, nDummy );
-					// Move the sort arrow to the right edge of the selected panel
-					pSortArrow->SetPos( sortMethods[ i ].m_pSortButton->GetXPos() + nX , pSortArrow->GetYPos() );
-					// Fixup the label to be an up or down arrow
-					pSortArrow->SetText( m_bDescendingMatchHistorySort ? L"6" : L"5" );
-				}
-			}
-		}
-
-		// Potentially go backwards
-		if ( !m_bDescendingMatchHistorySort )
-		{
-			FOR_EACH_VEC( vecMatches, i )
-			{
-				CMatchHistoryEntryPanel* pMatchEntryPanel = new CMatchHistoryEntryPanel( m_pMatchHistoryScroller, "MatchEntry" );
-				pMatchEntryPanel->MakeReadyForUse();
-				pMatchEntryPanel->SetMatchData( vecMatches[ i ] );
-				m_pMatchHistoryScroller->AddPanel( pMatchEntryPanel, 5 );
-			}
-		}
-		else
-		{
-			FOR_EACH_VEC_BACK( vecMatches, i )
-			{
-				CMatchHistoryEntryPanel* pMatchEntryPanel = new CMatchHistoryEntryPanel( m_pMatchHistoryScroller, "MatchEntry" );
-				pMatchEntryPanel->MakeReadyForUse();
-				pMatchEntryPanel->SetMatchData( vecMatches[ i ] );
-				m_pMatchHistoryScroller->AddPanel( pMatchEntryPanel, 5 );
-			}
-		}
-
-		m_pMatchHistoryScroller->MakeReadyForUse();
-	}
+    return;
 }

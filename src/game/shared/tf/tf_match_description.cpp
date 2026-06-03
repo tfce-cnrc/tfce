@@ -3,7 +3,6 @@
 #include "cbase.h"
 #include "tf_match_description.h"
 #include "tf_match_description_shared.h"
-#include "tf_ladder_data.h"
 #include "tf_rating_data.h"
 
 

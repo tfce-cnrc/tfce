@@ -18,8 +18,6 @@
 #endif
 
 
-
-class CSOTFLadderData;
 class IProgressionDesc;
 class IMatchGroupDescription;
 
