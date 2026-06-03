@@ -29,7 +29,6 @@
 	#include "tf_duel_summary.h"
 	#include "econ_contribution.h"
 	#include "tf_player_info.h"
-	#include "tf_wardata.h"
 
 	#ifdef TF_CLIENT_DLL
 		#include "tf_gamerules.h"
@@ -318,9 +317,6 @@ void CEconItemDescription::YieldingCacheDescriptionData( const CLocalizationProv
 
 	// New users helped.
 	YieldingFillOutAccountTypeCache( unAccountID, CTFPlayerInfo::k_nTypeID );
-
-	// War data
-	YieldingFillOutAccountTypeCache( unAccountID, CWarData::k_nTypeID );
 
 #ifdef CLIENT_DLL
 	// Duck LeaderBoards

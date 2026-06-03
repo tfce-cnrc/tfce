@@ -432,8 +432,6 @@ typedef uint16	item_definition_index_t;
 typedef uint16	attrib_definition_index_t;
 typedef uint32	attrib_value_t;
 typedef uint32	operation_definition_index_t;
-typedef uint8	war_definition_index_t;
-typedef uint8	war_side_t;
 typedef uint32	ObjectiveConditionDefIndex_t;
 
 // Misc typedefs for clarity.
@@ -443,13 +441,6 @@ typedef uint8	style_index_t;
 const uint64 INVALID_ITEM_ID							= (itemid_t)-1;
 const item_definition_index_t INVALID_ITEM_DEF_INDEX	= ((item_definition_index_t)-1);
 const attrib_definition_index_t INVALID_ATTRIB_DEF_INDEX= ((attrib_definition_index_t)-1);
-
-const war_definition_index_t INVALID_WAR_DEF_INDEX		= ((war_definition_index_t)-1);
-const war_side_t INVALID_WAR_SIDE						= ((war_side_t)-1);
-// Hard code the pyro/heavy stuff. Must be in sync with the schema.
-const war_definition_index_t PYRO_VS_HEAVY_WAR_DEF_INDEX= ((war_definition_index_t)0);
-const war_side_t PYRO_VS_HEAVY_WAR_SIDE_HEAVY = ((war_side_t)0);
-const war_side_t PYRO_VS_HEAVY_WAR_SIDE_PYRO = ((war_side_t)1);
 
 const ObjectiveConditionDefIndex_t INVALID_QUEST_OBJECTIVE_CONDITIONS_INDEX = ObjectiveConditionDefIndex_t(-1);
 
