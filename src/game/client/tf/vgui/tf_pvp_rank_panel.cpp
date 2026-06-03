@@ -9,7 +9,6 @@
 #include "tf_matchmaking_shared.h"
 #include "basemodel_panel.h"
 #include "vgui_controls/ProgressBar.h"
-#include "tf_ladder_data.h"
 #include "iclientmode.h"
 #include <vgui_controls/AnimationController.h>
 #include "tf_controls.h"
@@ -165,19 +164,6 @@ bool CPvPRankPanel::RatingState_t::BeginRatingDeltaLerp()
 
 void CPvPRankPanel::RatingState_t::SOCreated( const CSteamID & steamIDOwner, const CSharedObject *pObject, ESOCacheEvent eEvent ) 
 {
-	if ( pObject->GetTypeID() == CSOTFLadderData::k_nTypeID )
-	{
-		CSOTFLadderData* pLadderObject = (CSOTFLadderData*)pObject;
-		if( (ETFMatchGroup)pLadderObject->Obj().match_group() != m_eMatchGroup )
-			return;
-
-		// We'll get a eSOCacheEvent_Incremental when we're actually creating the 
-		// first CSOTFLadderData object.  We dont want that to come through as
-		// "initializing" because it'll skip the leveling effects
-		UpdateRating( eEvent == eSOCacheEvent_ListenerAdded );
-		m_bInitialized = true;
-	}
-
 	if ( pObject->GetTypeID() == CXPSource::k_nTypeID )
 	{
 		CXPSource *pXPSource = (CXPSource*)pObject;
@@ -191,18 +177,6 @@ void CPvPRankPanel::RatingState_t::SOCreated( const CSteamID & steamIDOwner, con
 
 void CPvPRankPanel::RatingState_t::SOUpdated( const CSteamID & steamIDOwner, const CSharedObject *pObject, ESOCacheEvent eEvent )
 {
-	if ( pObject->GetTypeID() == CSOTFLadderData::k_nTypeID )
-	{
-		CSOTFLadderData* pLadderObject = (CSOTFLadderData*)pObject;
-		if( (ETFMatchGroup)pLadderObject->Obj().match_group() != m_eMatchGroup )
-			return;
-
-		// If the GC comes on after we've already subscribed to the cache,
-		// eSOCacheEvent_Subscribed when the object is created.  This one
-		// we want to skip the effects.
-		UpdateRating( eEvent == eSOCacheEvent_Subscribed );
-	}
-
 	if ( pObject->GetTypeID() == CTFRatingData::k_nTypeID )
 	{
 		auto pMatchDesc = GetMatchGroupDescription( m_eMatchGroup );
@@ -955,21 +929,8 @@ void CPvPRankPanel::SetMatchStats( void )
 	if ( !pStatsContainer )
 		return;
 
-	const CSOTFLadderData *pData = GetLocalPlayerLadderData( m_eMatchGroup );
-
 	// Update all stats.  Default to 0 in case we don't have ladder data
 	int nGames = 0, nKills = 0, nDeaths = 0, nDamage = 0, nHealing = 0, nSupport = 0, nScore = 0;
-
-	if ( pData )
-	{
-		nGames = pData->Obj().games();
-		nKills = pData->Obj().kills();
-		nDeaths = pData->Obj().deaths();
-		nDamage = pData->Obj().damage();
-		nHealing = pData->Obj().healing();
-		nSupport = pData->Obj().support();
-		nScore = pData->Obj().score();
-	}
 
 	if ( steamapicontext && steamapicontext->SteamFriends() )
 	{

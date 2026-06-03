@@ -15,7 +15,6 @@
 #include "vgui/IInput.h"
 #include <vgui_controls/ImageList.h>
 #include "vgui_avatarimage.h"
-#include "tf_ladder_data.h"
 #include "vgui_controls/Menu.h"
 #include "tf_match_description.h"
 #include "tf_badge_panel.h"
@@ -727,16 +726,10 @@ void CBaseLobbyPanel::UpdatePlayerList()
 #endif // USE_MVM_TOUR
 		p.m_pAvatarImage = NULL;
 		p.m_bHasCompetitiveAccess = GTFGCClientSystem()->BHasCompetitiveAccess();
-		CSOTFLadderData *pData = GetLocalPlayerLadderData( eMatchGroup );
-		p.m_unLadderRank = ( pData ? pData->Obj().rank() : 1u );
+		p.m_unLadderRank = 1u;
 
 		uint32 unExperienceLevel = 1u;
 		const IProgressionDesc *pProgressionDesc = pMatchDesc ? pMatchDesc->m_pProgressionDesc : NULL;
-		if ( pData && pProgressionDesc && pMatchDesc->m_params.m_eMatchType == MATCH_TYPE_CASUAL )
-		{
-			LevelInfo_t levelInfo = pProgressionDesc->GetLevelForExperience( pData->Obj().experience() );
-			unExperienceLevel = levelInfo.m_nLevelNum;
-		}
 		p.m_unExperienceLevel = unExperienceLevel;
 
 		CEconGameAccountClient *pGameAccountClient = NULL;

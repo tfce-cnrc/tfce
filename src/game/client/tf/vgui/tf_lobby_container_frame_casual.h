@@ -39,7 +39,6 @@
 #include "econ_game_account_client.h"
 #include "tf_leaderboardpanel.h"
 #include "tf_mapinfo.h"
-#include "tf_ladder_data.h"
 #include "tf_gamerules.h"
 #include "confirm_dialog.h"
 #include "tf_lobby_container_frame.h"

@@ -33,7 +33,6 @@
 #include "tf_pvp_rank_panel.h"
 #include "tf_badge_panel.h"
 #include "tf_survey_questions.h"
-#include "tf_ladder_data.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

@@ -11,7 +11,6 @@
 #include "tf_badge_panel.h"
 #include "tf_match_description.h"
 #include "tf_rating_data.h"
-#include "tf_ladder_data.h"
 #include "tf_progression.h"
 #include "tf_controls.h"
 

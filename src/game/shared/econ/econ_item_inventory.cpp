@@ -36,7 +36,6 @@
 #include "econ_contribution.h"
 #include "tf_player_info.h"
 #include "econ/econ_claimcode.h"
-#include "tf_ladder_data.h"
 #include "tf_rating_data.h"
 #include "econ_quests.h"
 #endif
@@ -313,7 +312,6 @@ void CInventoryManager::PreInitGC()
 #if defined (CLIENT_DLL)
 	REG_SHARED_OBJECT_SUBCLASS( CEconGameAccountClient );
 	REG_SHARED_OBJECT_SUBCLASS( CEconItemPerClassPresetData );
-	REG_SHARED_OBJECT_SUBCLASS( CSOTFMatchResultPlayerInfo );
 	REG_SHARED_OBJECT_SUBCLASS( CXPSource );
 	REG_SHARED_OBJECT_SUBCLASS( CTFNotification );
 #endif
@@ -323,7 +321,6 @@ void CInventoryManager::PreInitGC()
 	REG_SHARED_OBJECT_SUBCLASS( CTFMapContribution );
 	REG_SHARED_OBJECT_SUBCLASS( CTFPlayerInfo );
 	REG_SHARED_OBJECT_SUBCLASS( CEconClaimCode );
-	REG_SHARED_OBJECT_SUBCLASS( CSOTFLadderData );
 	REG_SHARED_OBJECT_SUBCLASS( CQuest );
 #endif
 
