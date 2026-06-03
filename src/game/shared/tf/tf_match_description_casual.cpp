@@ -10,7 +10,6 @@
 	#include "tf_rating_data.h"
 #elif defined CLIENT_DLL
 	#include "tf_gamerules.h"
-	#include "tf_ladder_data.h"
 	#include "tf_rating_data.h"
 #endif
 

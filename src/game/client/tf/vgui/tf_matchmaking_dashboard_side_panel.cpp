@@ -17,7 +17,6 @@
 #include "tf_partyclient.h"
 #include <vgui_controls/AnimationController.h>
 #include "econ_controls.h"
-#include "tf_ladder_data.h"
 #include "util_misc.h"
 
 using namespace vgui;

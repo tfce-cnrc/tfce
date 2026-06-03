@@ -9,7 +9,6 @@
 #include "tf_party.h"
 #include "tf_matchmaking_shared.h"
 #include "tf_match_description.h"
-#include "tf_ladder_data.h"
 #include "protoutils.h"
 #include "clientmode_tf.h"
 #include "tier3/tier3.h"

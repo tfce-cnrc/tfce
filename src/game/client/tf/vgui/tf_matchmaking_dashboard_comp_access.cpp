@@ -17,7 +17,6 @@
 #include "tf_partyclient.h"
 #include "tf_badge_panel.h"
 #include "c_tf_freeaccount.h"
-#include "tf_ladder_data.h"
 #include "tf_rating_data.h"
 
 using namespace vgui;
@@ -170,7 +169,7 @@ public:
 
 	virtual void SOUpdated( const CSteamID & steamIDOwner, const CSharedObject *pObject, ESOCacheEvent eEvent ) OVERRIDE
 	{
-		if ( pObject->GetTypeID() != CEconGameAccountClient::k_nTypeID && pObject->GetTypeID() != CSOTFLadderData::k_nTypeID )
+		if ( pObject->GetTypeID() != CEconGameAccountClient::k_nTypeID /* && pObject->GetTypeID() != CSOTFLadderData::k_nTypeID */ )
 			return;
 
 		if ( GTFGCClientSystem()->BHasCompetitiveAccess() )

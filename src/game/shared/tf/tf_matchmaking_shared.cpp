@@ -7,8 +7,6 @@
 #include "cbase.h"
 #include "tf_matchmaking_shared.h"
 #include "tf_match_description.h"
-#include "tf_ladder_data.h"
-
 
 #ifdef CLIENT_DLL
 #include "tf_gc_client.h"
