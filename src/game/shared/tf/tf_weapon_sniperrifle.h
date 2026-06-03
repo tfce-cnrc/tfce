@@ -159,9 +159,6 @@ public:
 	const char*		GetEffectLabelText( void ) { return "#TF_SNIPERRAGE"; }
 	bool			EffectMeterShouldFlash( void );
 
-#ifdef SIXENSE
-	float			GetRezoomTime() const;
-#endif
 	virtual void	ZoomIn( void );
 	virtual void	ZoomOut( void );
 

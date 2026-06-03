@@ -769,16 +769,6 @@ ETFDmgCustom CTFSniperRifle::GetPenetrateType() const
 	return BaseClass::GetPenetrateType();
 }
 
-#ifdef SIXENSE
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-float CTFSniperRifle::GetRezoomTime() const
-{
-	return m_flRezoomTime;
-}
-#endif
-
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------

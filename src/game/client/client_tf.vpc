@@ -20,7 +20,7 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	".\tf;.\tf\vgui;..\statemachine;$SRCDIR\game\shared\multiplayer;$SRCDIR\game\shared\tf;$SRCDIR\gcsdk\steamextra;$BASE;.\econ"
+		$AdditionalIncludeDirectories	".\tf;.\tf\vgui;..\statemachine;$SRCDIR\game\shared\tf;$SRCDIR\gcsdk\steamextra;$BASE;.\econ"
 		$PreprocessorDefinitions		"$BASE;TF_CLIENT_DLL;USES_ECON_ITEMS;ENABLE_GC_MATCHMAKING;GLOWS_ENABLE;USE_DYNAMIC_ASSET_LOADING;VOTING_ENABLED;NEXT_BOT"
 		$PreprocessorDefinitions		"$BASE;WORKSHOP_IMPORT_ENABLED" [$WORKSHOP_IMPORT_ENABLE]
 		$PreprocessorDefinitions		"$BASE;DISABLE_GC_CONNECTION;DISABLE_IN_SOURCESDK;INVENTORY_VIA_WEBAPI"
@@ -287,8 +287,8 @@ $Project "Client (TF)"
 			$File	"tf\clientmode_tf.h"
 			$File	"$SRCDIR\game\shared\tf\entity_capture_flag.cpp"
 			$File	"$SRCDIR\game\shared\tf\entity_capture_flag.h"
-			$File	"$SRCDIR\game\shared\Multiplayer\multiplayer_animstate.cpp"
-			$File	"$SRCDIR\game\shared\Multiplayer\multiplayer_animstate.h"
+			$File	"$SRCDIR\game\shared\multiplayer_animstate.cpp"
+			$File	"$SRCDIR\game\shared\multiplayer_animstate.h"
 			$File	"tf\teammaterialproxy.cpp"
 			$File	"tf\tf_demo_support.cpp"
 			$File	"tf\tf_demo_support.h"
