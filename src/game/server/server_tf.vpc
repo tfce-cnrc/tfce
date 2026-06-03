@@ -5,8 +5,7 @@
 //-----------------------------------------------------------------------------
 
 $Macro SRCDIR		"..\.."
-$Macro GAMENAME 	"tf" [!$SOURCESDK]
-$Macro GAMENAME 	"mod_tf" [$SOURCESDK]
+$Macro GAMENAME 	"mod_tf"
 
 $Include "$SRCDIR\game\server\server_base.vpc"
 $Include "$SRCDIR\game\server\server_econ_base.vpc"
@@ -18,9 +17,9 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\game\shared\hl2;.\tf;.\tf\vgui;$SRCDIR\statemachine;$SRCDIR\game\shared\Multiplayer;$SRCDIR\game\shared\tf"
+		$AdditionalIncludeDirectories	"$BASE;.\tf;.\tf\vgui;$SRCDIR\statemachine;$SRCDIR\game\shared\Multiplayer;$SRCDIR\game\shared\tf"
 		$PreprocessorDefinitions		"$BASE;TF_DLL;ENABLE_GC_MATCHMAKING;GLOWS_ENABLE;USE_DYNAMIC_ASSET_LOADING;NEXT_BOT"
-		$PreprocessorDefinitions		"$BASE;DISABLE_GC_CONNECTION;DISABLE_IN_SOURCESDK;INVENTORY_VIA_WEBAPI" [$SOURCESDK]		
+		$PreprocessorDefinitions		"$BASE;DISABLE_GC_CONNECTION;DISABLE_IN_SOURCESDK;INVENTORY_VIA_WEBAPI"
 	}
 }
 
@@ -34,7 +33,6 @@ $Project "Server (TF)"
 		$File	"basegrenade_contact.cpp"
 		$File	"basegrenade_timed.cpp"
 		$File	"EntityFlame.h"
-		$File	"hl2\Func_Monitor.cpp"
 		$File	"grenadethrown.cpp"
 		$File	"grenadethrown.h"
 		$File	"monstermaker.cpp"
@@ -44,7 +42,6 @@ $Project "Server (TF)"
 		$File	"$SRCDIR\game\shared\playerclass_info_parse.h"
 		$File	"$SRCDIR\game\shared\ragdoll_shared.h"
 		$File	"$SRCDIR\game\shared\solidsetdefaults.h"
-		$File	"$SRCDIR\game\shared\hl2\survival_gamerules.cpp"
 		$File	"team_control_point.cpp"
 		$File	"team_control_point.h"
 		$File	"team_control_point_master.cpp"
