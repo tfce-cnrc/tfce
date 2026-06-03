@@ -8,10 +8,6 @@
 #include "econ_item_system.h"
 #include "econ_item_inventory.h"
 #include "quest_objective_manager.h"
-#ifdef GAME_DLL
-#include "tf_wartracker.h"
-#endif
-//#include "gcsdk/msgprotobuf.h"
 
 #ifdef TF_CLIENT_DLL
 #include "secure_command_line.h"
@@ -231,10 +227,6 @@ void CGCClientSystem::SetupGC()
 	PostInitGC();
 	InventoryManager()->PostInitGC();
 	QuestObjectiveManager()->Initialize();
-
-#ifdef GAME_DLL
-	GetWarTrackerManager()->Initialize();
-#endif
 }
 
 
