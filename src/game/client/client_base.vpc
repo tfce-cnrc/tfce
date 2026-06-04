@@ -156,8 +156,7 @@ $Project
 			$File	"replay\vgui\replayreminderpanel.h"
 			$File	"replay\replayyoutubeapi.cpp"
 			$File	"replay\replayyoutubeapi.h"
-			$File	"replay\replayyoutubeapi_key.cpp" [!$SOURCESDK]
-			$File	"replay\replayyoutubeapi_key_sdk.cpp" [$SOURCESDK]
+			$File	"replay\replayyoutubeapi_key_sdk.cpp"
 			
 			$File	"game_controls\slideshowpanel.cpp"
 			$File	"game_controls\slideshowpanel.h"
@@ -1253,7 +1252,6 @@ $Project
 		$ImpLibexternal steam_api64	[$WIN64]
 		
 		$Libexternal $LIBCOMMON/libcrypto [$OSXALL]
-		$Libexternal "$SRCDIR\lib\common\$CRYPTOPPDIR\libcryptopp" [$LINUXALL&&!$SOURCESDK]
 		$Lib   "libz" [$WINDOWS]
 
 		//$Libexternal	libz [$LINUXALL]

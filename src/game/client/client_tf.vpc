@@ -8,7 +8,7 @@ $Macro SRCDIR		"..\.."
 $Macro GAMENAME 	"mod_tf"
 
 // This code currently only builds on Windows (itemtest_lib and dependencies)
-$Conditional WORKSHOP_IMPORT_ENABLE	1 [$WINDOWS && !$SOURCESDK]
+//$Conditional WORKSHOP_IMPORT_ENABLE
 
 $Include "$SRCDIR\game\client\client_base.vpc"
 $include "$SRCDIR\game\shared\tf\tf_gcmessages_include.vpc"
@@ -523,8 +523,7 @@ $Project "Client (TF)"
 			//$File	"$SRCDIR\game\shared\tf\tf_target_dummy.h"
 			$File	"$SRCDIR\game\shared\tf\tf_item_constants.cpp"
 			$File	"$SRCDIR\game\shared\tf\tf_item_constants.h"
-			$File	"$SRCDIR\game\shared\steamworks_gamestats.cpp" [!$SOURCESDK]
-			$File	"$SRCDIR\game\shared\steamworks_gamestats_sdk.cpp" [$SOURCESDK]
+			$File	"$SRCDIR\game\shared\steamworks_gamestats_sdk.cpp"
 			$File	"$SRCDIR\game\shared\steamworks_gamestats.h"
 			$File	"$SRCDIR\game\shared\tf\tf_logic_halloween_2014.h"
 			$File	"$SRCDIR\game\shared\tf\tf_logic_halloween_2014.cpp"
@@ -972,14 +971,6 @@ $Project "Client (TF)"
 			$File	"tf/tf_replay.cpp"
 			$File	"tf/tf_replay.h"
 		}
-	}
-
-	$Folder "Useful non-source files" [!$ANALYZE && !$BUILDBOT && !$SOURCESDK && !$JOSH]
-	{
-		$File "$SRCDIR\..\game\tf\scripts\HudAnimations_tf.txt"
-		$File "$SRCDIR\..\game\tf\resource\tf_english.txt"
-		$File "$SRCDIR\..\game\tf\resource\ModEvents.res"
-		$File "$SRCDIR\..\game\tf\resource\ClientScheme.res"
 	}
 }
 
