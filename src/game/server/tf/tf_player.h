@@ -529,9 +529,6 @@ public:
 
 	virtual int	CalculateTeamBalanceScore( void );
 
-	bool ShouldAnnounceAchievement( void ) OVERRIDE;
-	virtual void OnAchievementEarned( int iAchievement );
-
 	void CheckObserverSettings(); // checks, if target still valid (didn't die etc)
 
 	CTriggerAreaCapture *GetControlPointStandingOn( void );
@@ -591,8 +588,6 @@ public:
 	void InputSetForcedTauntCam( inputdata_t &inputdata );
 	void InputExtinguishPlayer( inputdata_t &inputdata );
 	void InputBleedPlayer( inputdata_t &inputdata );
-	void InputTriggerLootIslandAchievement( inputdata_t &inputdata );
-	void InputTriggerLootIslandAchievement2( inputdata_t &inputdata );
 	void InputRollRareSpell( inputdata_t &inputdata );
 	void InputRoundSpawn( inputdata_t &inputdata );
 
@@ -957,11 +952,6 @@ public:
 
 	medigun_charge_types	GetChargeEffectBeingProvided( void );
 
-	// Achievements
-	void				AwardAchievement( int iAchievement, int iCount = 1 );
-	void				HandleAchievement_Medic_AssistHeavy( CTFPlayer *pPunchVictim );
-	void				HandleAchievement_Pyro_BurnFromBehind( CTFPlayer *pBurner );
-
 	void				ClearPunchVictims( void ) { m_aPunchVictims.RemoveAll(); }
 	void				ClearBurnFromBehindAttackers( void ) { m_aBurnFromBackAttackers.RemoveAll(); }
 
@@ -1292,7 +1282,6 @@ private:
 	int					m_iPreviousteam;
 	bool				m_bGibbedOnLastDeath;
 	CUtlMap<int, float> m_Cappers;		
-	float				m_fMaxHealthTime;
 
 	// Feign death.
 	bool				m_bGoingFeignDeath;

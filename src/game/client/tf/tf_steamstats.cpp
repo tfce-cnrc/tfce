@@ -9,11 +9,55 @@
 #include "cbase.h"
 #include "tf_steamstats.h"
 #include "tf_hud_statpanel.h"
-#include "achievementmgr.h"
 #include "engine/imatchmaking.h"
 #include "ipresence.h"
 #include "../game/shared/tf/tf_shareddefs.h"
 #include "../game/shared/tf/tf_gamestats_shared.h"
+
+
+//
+// Property ids (originally in `hl2orange.spa.h`)
+//
+// These values are passed as the dwPropertyId value to XUserSetProperty
+// and as the dwPropertyId value in the XUSER_PROPERTY structure.
+//
+
+#define PROPERTY_CAPS_OWNED                         0x10000000
+#define PROPERTY_CAPS_TOTAL                         0x10000001
+#define PROPERTY_PLAYER_TEAM_SCORE                  0x10000002
+#define PROPERTY_OPPONENT_TEAM_SCORE                0x10000003
+#define PROPERTY_FLAG_CAPTURE_LIMIT                 0x1000000B
+#define PROPERTY_NUMBER_OF_ROUNDS                   0x1000000C
+#define PROPERTY_GAME_SIZE                          0x1000000D
+#define PROPERTY_AUTOBALANCE                        0x1000000E
+#define PROPERTY_PRIVATE_SLOTS                      0x1000000F
+#define PROPERTY_MAX_GAME_TIME                      0x10000010
+#define PROPERTY_NUMBER_OF_KILLS                    0x10000011
+#define PROPERTY_DAMAGE_DEALT                       0x10000012
+#define PROPERTY_PLAY_TIME                          0x10000013
+#define PROPERTY_POINT_CAPTURES                     0x10000014
+#define PROPERTY_POINT_DEFENSES                     0x10000015
+#define PROPERTY_DOMINATIONS                        0x10000016
+#define PROPERTY_REVENGE                            0x10000017
+#define PROPERTY_BUILDINGS_DESTROYED                0x10000019
+#define PROPERTY_HEADSHOTS                          0x1000001A
+#define PROPERTY_HEALTH_POINTS_HEALED               0x1000001B
+#define PROPERTY_INVULNS                            0x1000001C
+#define PROPERTY_KILL_ASSISTS                       0x1000001D
+#define PROPERTY_BACKSTABS                          0x1000001E
+#define PROPERTY_HEALTH_POINTS_LEACHED              0x1000001F
+#define PROPERTY_BUILDINGS_BUILT                    0x10000020
+#define PROPERTY_SENTRY_KILLS                       0x10000021
+#define PROPERTY_TELEPORTS                          0x10000022
+#define PROPERTY_KILLS                              0x10000023
+#define PROPERTY_NUMBER_OF_TEAMS                    0x10000025
+#define PROPERTY_TEAM_RED                           0x10000026
+#define PROPERTY_TEAM_BLUE                          0x10000027
+#define PROPERTY_TEAM_SPECTATOR                     0x10000028
+#define PROPERTY_TEAM                               0x10000029
+#define PROPERTY_WIN_LIMIT                          0x1000002A
+#define PROPERTY_RANKING_TEST                       0x2000000A
+#define PROPERTY_POINTS_SCORED                      0x20000018
 
 struct StatMap_t
 {
@@ -260,10 +304,6 @@ void CTFSteamStats::UploadStats()
 	if ( !steamapicontext->SteamUserStats() )
 		return; 
 
-	CAchievementMgr *pAchievementMgr = dynamic_cast<CAchievementMgr *>( engine->GetAchievementMgr() );
-	if ( !pAchievementMgr )
-		return;
-
 	// Stomp local steam context stats with those in the stat panel.
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 	{
@@ -331,8 +371,6 @@ void CTFSteamStats::UploadStats()
 		}
 	}
 
-	// Send our local steam context stats to the server.
-	pAchievementMgr->UploadUserData();
 	SetNextForceUploadTime();
 
 	// Now everything should be sync'd up (stat panel, local steam context, remote steam depot).

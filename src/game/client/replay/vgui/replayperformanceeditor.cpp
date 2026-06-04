@@ -32,14 +32,11 @@
 #include "confirm_dialog.h"
 #include "replayperformancesavedlg.h"
 #include "replay/irecordingsessionmanager.h"
-#include "achievementmgr.h"
 #include "c_playerresource.h"
 #include "replay/gamedefs.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
-
-extern CAchievementMgr g_AchievementMgrTF;
 
 //-----------------------------------------------------------------------------
 
@@ -1151,7 +1148,6 @@ CReplayPerformanceEditorPanel::CReplayPerformanceEditorPanel( Panel *parent, Rep
 	m_nLastRoundedTime( -1 ),
 	m_flSpaceDownStart( 0.0f ),
 	m_flOldFps( -1.0f ),
-	m_flLastTimeSpaceBarPressed( 0.0f ),
 	m_flActiveTimeInEditor( 0.0f ),
 	m_flTimeScaleProxy( 1.0f ),
 	m_iCameraSelection( CAM_FIRST ),
@@ -1159,7 +1155,6 @@ CReplayPerformanceEditorPanel::CReplayPerformanceEditorPanel( Panel *parent, Rep
 	m_bMouseDown( false ),
 	m_nMouseClickedOverCameraSettingsPanel( CAM_INVALID ),
 	m_bShownAtLeastOnce( false ),
-	m_bAchievementAwarded( false ),
 	m_pImageList( NULL ),
 	m_pCurTimeLabel( NULL ),
 	m_pTotalTimeLabel( NULL ),
@@ -1557,9 +1552,6 @@ void CReplayPerformanceEditorPanel::OnTick()
 	{
 		ShowPanel( bShow );
 		m_bShownAtLeastOnce = true;
-
-		// For achievements:
-		Achievements_OnSpaceBarPressed();
 	}
 
 	// Factor in host_timescale.
@@ -1761,50 +1753,6 @@ void CReplayPerformanceEditorPanel::OnTick()
 	// Set paused state in rec light
 	const bool bPaused = IsPaused();
 	m_pRecLightPanel->UpdatePauseState( bPaused );
-
-	Achievements_Think( flElapsed );
-}
-
-void CReplayPerformanceEditorPanel::Achievements_OnSpaceBarPressed()
-{
-	m_flLastTimeSpaceBarPressed = gpGlobals->realtime;
-}
-
-void CReplayPerformanceEditorPanel::Achievements_Think( float flElapsed )
-{
-//	engine->Con_NPrintf( 10, "total time: %f", m_flActiveTimeInEditor );
-//	engine->Con_NPrintf( 11, "last time space bar pressed: %f", m_flLastTimeSpaceBarPressed );
-
-	// Already awarded one this editing session?
-	if ( m_bAchievementAwarded )
-		return;
-	
-	// Too much idle time since last activity?
-	if ( gpGlobals->realtime - m_flLastTimeSpaceBarPressed > 60.0f )
-	{
-		m_flActiveTimeInEditor = 0.0f;
-		return;
-	}
-
-	// Accumulate active time
-	m_flActiveTimeInEditor += flElapsed;
-
-	// Award now if three-minutes of non-idle time has passed
-	const float flMinutes = 60.0f * 3.0f;
-	if ( m_flActiveTimeInEditor < flMinutes )
-		return;
-
-	Achievements_Grant();
-}
-
-void CReplayPerformanceEditorPanel::Achievements_Grant()
-{
-#if defined( TF_CLIENT_DLL )
-	g_AchievementMgrTF.AwardAchievement( ACHIEVEMENT_TF_REPLAY_EDIT_TIME );
-#endif
-
-	// Awarded
-	m_bAchievementAwarded = true;
 }
 
 bool CReplayPerformanceEditorPanel::IsPaused()

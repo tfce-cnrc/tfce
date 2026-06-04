@@ -884,7 +884,6 @@ bool IsCreepWaveMode( void ) const;
 	virtual void CreateStandardEntities();
 
 	virtual void PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &info );
-	virtual void PlayerKilledCheckAchievements( CTFPlayer *pAttacker, CTFPlayer *pVictim );
 	virtual void DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &info );
 	virtual void DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &info, const char* eventName );
 	virtual CBasePlayer *GetDeathScorer( CBaseEntity *pKiller, CBaseEntity *pInflictor, CBaseEntity *pVictim );
@@ -1056,9 +1055,6 @@ private:
 
 
 #ifdef GAME_DLL
-
-	
-	void CheckHelltowerCartAchievement( int iTeam );
 
 	Vector2D	m_vecPlayerPositions[MAX_PLAYERS_ARRAY_SAFE];
 

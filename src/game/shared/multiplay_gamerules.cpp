@@ -44,7 +44,6 @@
 
 #ifdef TF_DLL
 	#include <unordered_set>
-	#include "hl2orange.spa.h"
 #endif
 
 // TODO Why did we add this to the base class guys.
@@ -1655,58 +1654,9 @@ ConVarRef suitcharger( "sk_suitcharger" );
 		return BaseClass::ClientCommand( pEdict, args );
 	}
 
-#ifdef TF_DLL
-	#define ACHIEVEMENT_LIST_(id) id
-	#define ACHIEVEMENT_LIST(className, achievementID, achievementName, iPointValue) \
-		ACHIEVEMENT_LIST_(achievementID),
-
-	static const std::unordered_set<int> g_ValidAchiementIdxs = {{
-		#include "achievements_tf_list.inc"
-	}};
-
-	#undef ACHIEVEMENT_LIST
-#endif
-
 	void CMultiplayRules::ClientCommandKeyValues( edict_t *pEntity, KeyValues *pKeyValues )
 	{
-		CBaseMultiplayerPlayer *pPlayer = dynamic_cast< CBaseMultiplayerPlayer * >( CBaseEntity::Instance( pEntity ) );
-
-		if ( !pPlayer )
-			return;
-
-		char const *pszCommand = pKeyValues->GetName();
-		if ( pszCommand && pszCommand[0] )
-		{
-			if ( FStrEq( pszCommand, "AchievementEarned" ) )
-			{
-				if ( !pPlayer->ShouldAnnounceAchievement() )
-					return;
-
-				int nAchievementID = pKeyValues->GetInt( "achievementID" );
-
-#ifdef TF_DLL
-				// Josh:
-				// Bots are using this as a back-channel to communicate on our servers
-				// with invalid achievement indexes.
-				// I did want to use achievementmgr but that isn't available on the server --
-				// nor are the achievement's actually DECLARED (they rely on a bunch of client code)
-				// so we have a list of achievements in achievements_tf_list.inc.
-				// Let's validate the achievement is actually valid before continuing...
-				if ( g_ValidAchiementIdxs.find( nAchievementID ) == g_ValidAchiementIdxs.end() )
-					return;
-#endif
-
-				IGameEvent * event = gameeventmanager->CreateEvent( "achievement_earned" );
-				if ( event )
-				{
-					event->SetInt( "player", pPlayer->entindex() );
-					event->SetInt( "achievement", nAchievementID );
-					gameeventmanager->FireEvent( event );
-				}
-
-				pPlayer->OnAchievementEarned( nAchievementID );
-			}
-		}
+        return;
 	}
 
 	VoiceCommandMenuItem_t *CMultiplayRules::VoiceCommand( CBaseMultiplayerPlayer *pPlayer, int iMenu, int iItem )

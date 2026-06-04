@@ -65,7 +65,6 @@
 #include "env_debughistory.h"
 #include "fogcontroller.h"
 #include "gameinterface.h"
-#include "hl2orange.spa.h"
 #include "dt_utlvector_send.h"
 #include "vote_controller.h"
 #include "ai_speech.h"
@@ -9224,25 +9223,6 @@ void CBasePlayer::HandleAnimEvent( animevent_t *pEvent )
 	}
 
 	BaseClass::HandleAnimEvent( pEvent );
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CBasePlayer::ShouldAnnounceAchievement( void )
-{
-	m_flAchievementTimes.AddToTail( gpGlobals->curtime );
-	if ( m_flAchievementTimes.Count() > 3 )
-	{
-		m_flAchievementTimes.Remove( 0 );
-		if ( m_flAchievementTimes.Tail() - m_flAchievementTimes.Head() <= 60.0 )
-		{
-			return false;
-		}
-	}
-
-	return true;
 }
 
 //-----------------------------------------------------------------------------

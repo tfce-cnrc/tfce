@@ -283,17 +283,6 @@ void CTFPowerupBottle::ReapplyProvision( void )
 						if ( !pWeapon )
 							continue;
 
-						// ACHIEVEMENT_TF_MVM_USE_AMMO_BOTTLE
-						if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
-						{
-							if ( ( pWeapon->UsesPrimaryAmmo() && !pWeapon->HasPrimaryAmmo() ) ||
-								 ( pWeapon->UsesSecondaryAmmo() && !pWeapon->HasSecondaryAmmo() ) ||
-								 ( pWeapon->IsEnergyWeapon() && !pWeapon->Energy_HasEnergy() ) )
-							{
-								pTFPlayer->AwardAchievement( ACHIEVEMENT_TF_MVM_USE_AMMO_BOTTLE ); 
-							}
-						}
-
 						pWeapon->GiveDefaultAmmo();
 
 						if ( iShareBottle && pHealTarget )
@@ -365,17 +354,6 @@ void CTFPowerupBottle::ReapplyProvision( void )
 							}
 						}		
 					}
-				}
-			}
-
-			// ACHIEVEMENT_TF_MVM_MEDIC_SHARE_BOTTLES
-			if ( bBottleShared )
-			{
-				IGameEvent *event = gameeventmanager->CreateEvent( "mvm_medic_powerup_shared" );
-				if ( event )
-				{
-					event->SetInt( "player", pTFPlayer->entindex() );
-					gameeventmanager->FireEvent( event );
 				}
 			}
 		}

@@ -19,8 +19,6 @@ C_TFRootPanel *g_pRootPanel = NULL;
 
 static ConVar tf_ui_version( "tf_ui_version", "3", FCVAR_DEVELOPMENTONLY );
 
-extern const char *COM_GetModDirectory();
-
 void CheckCustomModSearchPaths()
 {
 	const char *pszCustomPathID = "custom_mod";
