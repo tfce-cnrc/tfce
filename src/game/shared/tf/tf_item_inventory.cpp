@@ -19,9 +19,6 @@
 #include "ienginevgui.h"
 #include "c_tf_gamestats.h"
 #include "econ_notifications.h"
-#include "achievementmgr.h"
-#include "baseachievement.h"
-#include "achievements_tf.h"
 #include "econ/econ_item_preset.h"
 #include "tf_shared_content_manager.h"
 #include "c_playerresource.h"
@@ -877,19 +874,6 @@ CTFPlayerInventory::~CTFPlayerInventory()
 
 
 #ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::CheckSaxtonMaskAchievement( const CEconItem *pEconItem )
-{
-	if ( pEconItem )
-	{
-		if ( pEconItem->GetDefinitionIndex() == 277 && pEconItem->GetOrigin() == kEconItemOrigin_Crafted )	// Saxton mask is item index 277
-		{
-			g_AchievementMgrTF.OnAchievementEvent( ACHIEVEMENT_TF_HALLOWEEN_CRAFT_SAXTON_MASK );
-		}
-	}
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1160,8 +1144,6 @@ void CTFPlayerInventory::ValidateInventoryPositions( void )
 	{
 		CEconItemView *pEconItemView = &m_aInventoryItems[i];
 
-		CheckSaxtonMaskAchievement( pEconItemView->GetSOCData() );
-
 		uint32 iPosition = pEconItemView->GetInventoryPosition();
 
 		// Waiting to be acknowledged?
@@ -1268,19 +1250,6 @@ void CTFPlayerInventory::SOCreated( const CSteamID & steamIDOwner, const GCSDK::
  //	CEconItem *pEconItem = assert_cast<CEconItem*>( pObject );
 
 #ifdef CLIENT_DLL
-	if ( InventoryManager()->GetLocalInventory() == this && GetOwner() == steamIDOwner )
-	{
-		if ( pObject->GetTypeID() == CEconItem::k_nTypeID )
-		{
-			CheckSaxtonMaskAchievement( (CEconItem*)pObject );
-		}
-	}
-
-//	CSteamID ownerSteamID( pEconItem->GetAccountID(), GetUniverse(), k_EAccountTypeIndividual );
-//	if ( ownerSteamID == ClientSteamContext().GetLocalPlayerSteamID() )
-//	{
-//		CheckSaxtonMaskAchievement( pEconItem );
-//	}
 
 	static CSchemaItemDefHandle pItemDef_HardyLaurel( "The Hardy Laurel" );
 	if ( pEconItem->GetItemDefinition() == pItemDef_HardyLaurel )

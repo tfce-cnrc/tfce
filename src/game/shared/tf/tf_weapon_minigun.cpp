@@ -15,9 +15,6 @@
 #ifdef CLIENT_DLL
 #include "c_tf_player.h"
 #include "soundenvelope.h"
-#include "achievementmgr.h"
-#include "baseachievement.h"
-#include "achievements_tf.h"
 #include "prediction.h"
 #include "clientmode_tf.h"
 #include "bone_setup.h"
@@ -89,8 +86,6 @@ CTFMinigun::CTFMinigun()
 	m_hMuzzleEffectWeapon = NULL;
 	m_pMuzzleEffect = NULL;
 	m_iMuzzleAttachment = -1;
-
-	m_nShotsFired = 0;
 
 	ListenForGameEvent( "teamplay_round_active" );
 	ListenForGameEvent( "localplayer_respawn" );
@@ -357,11 +352,6 @@ void CTFMinigun::SharedAttack()
 					 C_BasePlayer::GetLocalPlayer() == pPlayer &&
 					 nAmmo != pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) ) // did PrimaryAttack() fire a shot? (checking our ammo to find out)
 				{
-					m_nShotsFired++;
-					if ( m_nShotsFired == 1000 ) // == and not >= so we don't keep awarding this every shot after it's achieved
-					{
-						g_AchievementMgrTF.OnAchievementEvent( ACHIEVEMENT_TF_HEAVY_FIRE_LOTS );
-					}
 					// NVNT the local player fired a shot. notify the haptics system.
 					if ( haptics )
 						haptics->ProcessHapticEvent(2,"Weapons","minigun_fire");
@@ -931,16 +921,6 @@ void CTFMinigun::WeaponIdle()
 void CTFMinigun::FireGameEvent( IGameEvent * event )
 {
 #ifdef CLIENT_DLL
-	C_BasePlayer *pLocalPlayer = C_BasePlayer::GetLocalPlayer();
-	if ( pLocalPlayer && GetOwner() == pLocalPlayer )
-	{
-		if ( FStrEq( event->GetName(), "teamplay_round_active" ) ||
-			 FStrEq( event->GetName(), "localplayer_respawn" ) )
-		{
-			m_nShotsFired = 0;
-		}
-	}
-
 	BaseClass::FireGameEvent( event );
 #endif
 }

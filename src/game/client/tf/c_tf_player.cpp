@@ -10054,16 +10054,6 @@ void C_TFPlayer::UpdateWearables()
 }
 
 //-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-void C_TFPlayer::OnAchievementAchieved( int iAchievement )
-{
-	EmitSound( "Achievement.Earned" );
-
-	BaseClass::OnAchievementAchieved( iAchievement );
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: Feign Death
 //-----------------------------------------------------------------------------
 void C_TFPlayer::FeignDeath( CTakeDamageInfo& info )

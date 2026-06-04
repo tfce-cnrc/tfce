@@ -11,6 +11,7 @@
 #include "replayyoutubeapi.h"
 
 #include "tier1/KeyValues.h"
+#include "g_util_misc.h"
 
 #include "replay/ireplaymovie.h"
 #include "replay/ireplaymoviemanager.h"
@@ -42,10 +43,7 @@ static ConVar youtube_username( "youtube_username", "", FCVAR_ARCHIVE, "Username
 //-----------------------------------------------------------------------------
 
 extern IReplayMovieManager *g_pReplayMovieManager;
-extern const char *COM_GetModDirectory();
-extern void GetYouTubeAPIKey( const char *pGameDir, bool bOnSteamPublic, const char **ppSource, const char **ppDeveloperTag, const char **ppDeveloperKey );
-
-
+void GetYouTubeAPIKey( const char *pGameDir, bool bOnSteamPublic, const char **ppSource, const char **ppDeveloperTag, const char **ppDeveloperKey );
 
 //-----------------------------------------------------------------------------
 

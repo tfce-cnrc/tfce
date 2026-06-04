@@ -874,8 +874,6 @@ void CObjectDispenser::StopHealing( CBaseEntity *pOther )
 			float flHealingDone = pPlayer->m_Shared.StopHealing( this );
 			if ( GetBuilder() && pOther != GetBuilder() && flHealingDone > 0 )
 			{
-				GetBuilder()->AwardAchievement( ACHIEVEMENT_TF_ENGINEER_DISPENSER_HEAL_GRIND, floor( flHealingDone ) );
-
 				if ( GetBuilder()->GetTeam() == pOther->GetTeam() )
 				{
 					// Strange Health Provided to Allies
@@ -973,12 +971,6 @@ void CObjectDispenser::AddHealingTarget( CBaseEntity *pOther )
 	EHANDLE hOther = pOther;
 	m_hHealingTargets.AddToTail( hOther );
 	NetworkStateChanged();
-
-	// check how many healing targets we now have and possibly award an achievement
-	if ( m_hHealingTargets.Count() >= 3 && GetBuilder() )
-	{
-		GetBuilder()->AwardAchievement( ACHIEVEMENT_TF_ENGINEER_DISPENSER_HEAL_GROUP );
-	}
 }
 
 //-----------------------------------------------------------------------------

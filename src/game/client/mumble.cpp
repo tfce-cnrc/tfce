@@ -17,6 +17,7 @@
 #include "cbase.h"
 #include "shareddefs.h"
 #include "view.h"
+#include "g_util_misc.h"
 #include "mumble.h"
 
 #if !defined( _X360 ) && !defined( NO_STEAM )
@@ -24,7 +25,6 @@
 #include "steam/steam_api.h"
 #endif
 
-const char *COM_GetModDirectory(); // return the mod dir (rather than the complete -game param, which can be a path)
 
 struct MumbleSharedMemory_t
 {

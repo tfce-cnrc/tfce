@@ -44,9 +44,6 @@
 #include "c_tf_playerclass.h"
 #include "iviewrender.h"
 #include "prediction.h"
-#include "achievementmgr.h"
-#include "baseachievement.h"
-#include "achievements_tf.h"
 #include "c_tf_weapon_builder.h"
 #include "dt_utlvector_recv.h"
 #include "recvproxy.h"
@@ -84,7 +81,6 @@
 #include "NextBotManager.h"
 #include "tf_weapon_builder.h"
 #include "func_capture_zone.h"
-#include "hl2orange.spa.h"
 #include "bot/tf_bot.h"
 #include "tf_objective_resource.h"
 #include "halloween/tf_weapon_spellbook.h"
@@ -2773,19 +2769,6 @@ void CTFPlayerShared::ConditionGameRulesThink( void )
 		}
 		else if ( m_flAfterburnDuration <= 0.f || m_pOuter->GetWaterLevel() >= WL_Waist )
 		{
-			// If we're underwater, put the fire out
-			if ( m_pOuter->GetWaterLevel() >= WL_Waist )
-			{
-				// General achievement for jumping into water while you're on fire
-				m_pOuter->AwardAchievement( ACHIEVEMENT_TF_FIRE_WATERJUMP );
-
-				// Pyro achievement for forcing players into water
-				if ( m_hBurnAttacker )
-				{
-					m_hBurnAttacker->AwardAchievement( ACHIEVEMENT_TF_PYRO_FORCE_WATERJUMP );
-				}
-			}
-
 			RemoveCond( TF_COND_BURNING );
 
 			if ( InCond( TF_COND_HEALTH_BUFF ) )
@@ -3458,11 +3441,6 @@ void CTFPlayerShared::OnAddInvulnerable( void )
 		if ( !IsErrorMaterial( pMaterial ) )
 		{
 			view->SetScreenOverlayMaterial( pMaterial );
-		}
-
-		if ( m_pOuter->IsPlayerClass( TF_CLASS_HEAVYWEAPONS ) )
-		{
-			g_AchievementMgrTF.OnAchievementEvent( ACHIEVEMENT_TF_HEAVY_RECEIVE_UBER_GRIND );
 		}
 	}
 #else
@@ -6157,34 +6135,10 @@ void CTFPlayerShared::OnAddShieldCharge( void )
 #ifdef CLIENT_DLL
 	m_pOuter->EmitSound( "DemoCharge.Charging" );
 #else
-	m_hPlayersVisibleAtChargeStart.Purge();
-
 	// Remove debuffs
 	for ( int i = 0; g_aDebuffConditions[i] != TF_COND_LAST; i++ )
 	{
 		RemoveCond( g_aDebuffConditions[i] );
-	}
-
-	// store the players we CAN see for the TF_DEMOMAN_KILL_PLAYER_YOU_DIDNT_SEE achievement
-	CUtlVector<CTFPlayer *> vecPlayers;
-	CollectPlayers( &vecPlayers, ( m_pOuter->GetTeamNumber() == TF_TEAM_RED ) ? TF_TEAM_BLUE : TF_TEAM_RED, true );
-	FOR_EACH_VEC( vecPlayers, i )
-	{
-		if ( !vecPlayers[i] )
-			continue;
-
-		if ( vecPlayers[i]->m_Shared.InCond( TF_COND_STEALTHED ) )
-			continue;
-
-		// can we see them?
-		if ( m_pOuter->FVisible( vecPlayers[i], MASK_OPAQUE ) == false )
-			continue;
-
-		// are they in our field of view? (might be behind us)
-		if ( m_pOuter->IsInFieldOfView( vecPlayers[i]) == false )
-			continue;
-
-		m_hPlayersVisibleAtChargeStart.AddToTail( vecPlayers[i] );
 	}
 #endif
 }
@@ -7712,23 +7666,6 @@ void CTFPlayerShared::SetPlayerDominatingMe( CTFPlayer *pPlayer, bool bDominated
 {
 	int iPlayerIndex = pPlayer->entindex();
 	m_bPlayerDominatingMe.Set( iPlayerIndex, bDominated );
-
-#ifdef GAME_DLL
-	if ( bDominated )
-	{
-		CTFPlayer *pDominatingPlayer = ToTFPlayer( pPlayer );
-		if ( pDominatingPlayer && pDominatingPlayer->IsPlayerClass( TF_CLASS_MEDIC ) )
-		{
-			CBaseEntity *pHealedEntity = pPlayer->MedicGetHealTarget();
-			CTFPlayer *pHealedPlayer = ToTFPlayer( pHealedEntity );
-
-			if ( pHealedPlayer && pHealedPlayer->IsPlayerClass( TF_CLASS_HEAVYWEAPONS ) )
-			{
-				pHealedPlayer->AwardAchievement( ACHIEVEMENT_TF_HEAVY_EARN_MEDIC_DOMINATION );
-			}
-		}
-	}
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -8787,7 +8724,6 @@ void CTFPlayerShared::Heal( CBaseEntity *pHealer, float flAmount, float flOverhe
 	newHealer.pHealer = pHealer;
 	newHealer.flAmount = flAmount;
 	newHealer.flHealAccum = flHealAccum;
-	newHealer.iKillsWhileBeingHealed = 0;
 	newHealer.flOverhealBonus = flOverhealBonus;
 	newHealer.flOverhealDecayMult = flOverhealDecayMult;
 	newHealer.bDispenserHeal = bDispenserHeal;
@@ -8990,30 +8926,6 @@ void CTFPlayerShared::TestAndExpireChargeEffect( medigun_charge_types iCharge )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: We've started a new charge effect
-//-----------------------------------------------------------------------------
-void CTFPlayerShared::SendNewInvulnGameEvent( void )
-{
-	// for each medic healing me
-	for ( int i=0;i<m_aHealers.Count();i++ )
-	{
-		CTFPlayer *pMedic = ToTFPlayer( GetHealerByIndex(i) );
-		if ( !pMedic )
-			continue;
-
-		// ACHIEVEMENT_TF_MEDIC_CHARGE_FRIENDS
-		IGameEvent *event = gameeventmanager->CreateEvent( "player_invulned" );
-
-		if ( event )
-		{
-			event->SetInt( "userid", m_pOuter->GetUserID() );
-			event->SetInt( "medic_userid", pMedic->GetUserID() );
-			gameeventmanager->FireEvent( event );
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::SetChargeEffect( medigun_charge_types iCharge, bool bState, bool bInstant, const MedigunEffects_t& effects, float flWearOffTime, CTFPlayer *pProvider /*= NULL*/ )
@@ -9046,8 +8958,6 @@ void CTFPlayerShared::SetChargeEffect( medigun_charge_types iCharge, bool bState
 			{
 				RemoveCond( effects.eWearingOffCondition );
 			}
-
-			SendNewInvulnGameEvent();
 		}
 		return;
 	}
@@ -9074,8 +8984,6 @@ void CTFPlayerShared::SetChargeEffect( medigun_charge_types iCharge, bool bState
 
 		// Invulnerable turning on
 		AddCond( effects.eCondition, flMaxDuration, pProvider );
-
-		SendNewInvulnGameEvent();
 
 		CSingleUserRecipientFilter filter( m_pOuter );
 		m_pOuter->EmitSound( filter, m_pOuter->entindex(), effects.pszChargeOnSound );
@@ -9409,46 +9317,6 @@ EHANDLE CTFPlayerShared::GetFirstHealer()
 	return NULL;
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: External code has decided that the trigger event for an achievement
-//			has occurred. Go through our data and give it to the right people.
-//-----------------------------------------------------------------------------
-void CTFPlayerShared::CheckForAchievement( int iAchievement )
-{
-	if ( iAchievement == ACHIEVEMENT_TF_MEDIC_SAVE_TEAMMATE || 
-		(iAchievement == ACHIEVEMENT_TF_MEDIC_CHARGE_BLOCKER && InCond( TF_COND_INVULNERABLE ) ) )
-	{
-		// ACHIEVEMENT_TF_MEDIC_SAVE_TEAMMATE : We were just saved from death by invuln. See if any medics deployed
-		// their charge on us recently, and if so, give them the achievement.
-
-		// ACHIEVEMENT_TF_MEDIC_CHARGE_BLOCKER: We just blocked a capture, and we're invuln. Whoever's invulning us gets the achievement.
-
-		for ( int i = 0; i < m_aHealers.Count(); i++ )
-		{
-			CTFPlayer *pPlayer = ToTFPlayer( m_aHealers[i].pHealer );
-			if ( !pPlayer )
-				continue;
-
-			if ( !pPlayer->IsPlayerClass(TF_CLASS_MEDIC) )
-				continue;
-
-			CTFWeaponBase *pWpn = pPlayer->GetActiveTFWeapon();
-			if ( !pWpn )
-				continue;
-
-			CWeaponMedigun *pMedigun = dynamic_cast<CWeaponMedigun*>(pWpn);
-			if ( pMedigun && pMedigun->IsReleasingCharge() )
-			{
-				// Save teammate requires us to have deployed the charge within the last second
-				if ( iAchievement != ACHIEVEMENT_TF_MEDIC_SAVE_TEAMMATE || (gpGlobals->curtime - pMedigun->GetReleaseStartedAt()) < 1.0 )
-				{
-					pPlayer->AwardAchievement( iAchievement );
-				}
-			}
-		}
-	}
-}
-
 #endif // GAME_DLL
 
 //-----------------------------------------------------------------------------
@@ -9610,23 +9478,6 @@ void CTFPlayerShared::RecordDamageEvent( const CTakeDamageInfo &info, bool bKill
 					if ( bKill )
 					{
 						m_DamageEvents[iDamage].nKills++;
-
-						if ( m_pOuter->IsPlayerClass( TF_CLASS_DEMOMAN ) )
-						{
-							// Make sure the previous & the current are stickybombs, and go with it.
-							if ( m_DamageEvents[iDamage].nDamageType == info.GetDamageType() &&
-								m_DamageEvents[iDamage].nDamageType == g_aWeaponDamageTypes[TF_WEAPON_PIPEBOMBLAUNCHER] )
-							{
-								if ( TFGameRules()->IsMannVsMachineMode() && m_DamageEvents[iDamage].nKills >= 10 )
-								{
-									m_pOuter->AwardAchievement( ACHIEVEMENT_TF_MVM_DEMO_GROUP_KILL );
-								}
-								else if ( m_DamageEvents[iDamage].nKills >= 3 )
-								{
-									m_pOuter->AwardAchievement( ACHIEVEMENT_TF_DEMOMAN_KILL3_WITH_DETONATION );
-								}
-							}
-						}
 					}
 
 					// Take the max damage done in the time frame.
@@ -9658,25 +9509,6 @@ void CTFPlayerShared::RecordDamageEvent( const CTakeDamageInfo &info, bool bKill
 	m_DamageEvents[iIndex].nKills = bKill;
 
 //	Msg( "Damage Event: D:%f, T:%f\n", m_DamageEvents[iIndex].flDamage, m_DamageEvents[iIndex].flTime );
-
-	if ( TFGameRules()->IsMannVsMachineMode() && m_pOuter->IsPlayerClass( TF_CLASS_SNIPER ) )
-	{
-		int nKillCount = 0;
-		int nDamageCount = m_DamageEvents.Count();
-		for ( int iDamage = 0; iDamage < nDamageCount; ++iDamage )
-		{
-			// Did it happen very recently?
-			if ( ( gpGlobals->curtime - m_DamageEvents[iDamage].flTime ) < CRIT_DAMAGE_TIME )
-			{
-				nKillCount += m_DamageEvents[iDamage].nKills;
-			}
-		}
-
-		if ( nKillCount >= 4 )
-		{
-			m_pOuter->AwardAchievement( ACHIEVEMENT_TF_MVM_SNIPER_KILL_GROUP );
-		}
-	}
 }
 
 //-----------------------------------------------------------------------------
@@ -9906,20 +9738,6 @@ void CTFPlayerShared::StunPlayer( float flTime, float flReductionAmount, int iSt
 		 ( GetActiveStunInfo()->iStunFlags & TF_STUN_LOSER_STATE ) )
 	{
 		m_pOuter->StunSound( pAttacker, GetActiveStunInfo()->iStunFlags, iOldStunFlags );
-	}
-
-	// Event for achievements.
-	IGameEvent *event = gameeventmanager->CreateEvent( "player_stunned" );
-	if ( event )
-	{
-		if ( pAttacker )
-		{
-			event->SetInt( "stunner", pAttacker->GetUserID() );
-		}
-		event->SetInt( "victim", m_pOuter->GetUserID() );
-		event->SetBool( "victim_capping", m_pOuter->IsCapturingPoint() );
-		event->SetBool( "big_stun", ( GetActiveStunInfo()->iStunFlags & TF_STUN_SPECIAL_SOUND ) != 0 );
-		gameeventmanager->FireEvent( event );
 	}
 
 	// Clear off all taunts, expressions, and scenes.
@@ -13923,10 +13741,6 @@ void CTFPlayerShared::PulseRageBuff( ERageBuffSlot eBuffSlot )
 	// if this is not the local player, we don't want to do anything
 	if ( !m_pOuter->IsLocalPlayer() )
 		return;
-
-	int nBuffedFriends = 0;
-#else
-	int nBuffedPlayers = 0;
 #endif
 
 	int iSoldierBuffType = m_RageBuffSlots[eBuffSlot].m_iBuffTypeActive;
@@ -13968,23 +13782,12 @@ void CTFPlayerShared::PulseRageBuff( ERageBuffSlot eBuffSlot )
 				continue;
 			}
 
-			// this is not the localplayer, are they a friend?
-			if ( !steamapicontext->SteamFriends() || !steamapicontext->SteamUtils() )
-				return;
-
 			player_info_t pi;
 			if ( !engine->GetPlayerInfo( pTFPlayer->entindex(), &pi ) )
 				return;
 
 			if ( !pi.friendsID )
 				return;
-
-			// check and see if they're on the local player's friends list
-			CSteamID steamID( pi.friendsID, 1, GetUniverse(), k_EAccountTypeIndividual );
-			if ( steamapicontext->SteamFriends()->HasFriend( steamID, k_EFriendFlagImmediate ) )
-			{
-				nBuffedFriends++;
-			}
 		}
 #else
 		if ( pTFPlayer != m_pOuter )
@@ -14000,8 +13803,6 @@ void CTFPlayerShared::PulseRageBuff( ERageBuffSlot eBuffSlot )
 		{
 			pTFPlayer->m_Shared.AddCond( eBuffCond, 1.2f, m_pOuter );
 
-			nBuffedPlayers++;
-
 			IGameEvent* event = gameeventmanager->CreateEvent( "player_buff" );
 			if ( event )
 			{
@@ -14013,25 +13814,6 @@ void CTFPlayerShared::PulseRageBuff( ERageBuffSlot eBuffSlot )
 		}
 #endif
 	}
-
-#ifdef CLIENT_DLL
-	if ( nBuffedFriends >= 5 )
-	{
-		g_AchievementMgrTF.OnAchievementEvent( ACHIEVEMENT_TF_SOLDIER_BUFF_FRIENDS );
-	}
-#else
-	// ACHIEVEMENT_TF_MVM_SOLDIER_BUFF_TEAM
-	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
-	{
-		if ( ( m_pOuter->GetTeamNumber() == TF_TEAM_PVE_DEFENDERS ) && m_pOuter->IsPlayerClass( TF_CLASS_SOLDIER ) )
-		{
-			if ( nBuffedPlayers >= 5 )
-			{
-				m_pOuter->AwardAchievement( ACHIEVEMENT_TF_MVM_SOLDIER_BUFF_TEAM );
-			}
-		}
-	}
-#endif
 }
 
 //-----------------------------------------------------------------------------

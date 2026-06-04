@@ -19,7 +19,6 @@
 #include "vgui_controls/Button.h"
 #include "econ_item_system.h"
 #include "ienginevgui.h"
-#include "achievementmgr.h"
 #include "fmtstr.h"
 #include "c_tf_playerresource.h"
 #include "tf_gamerules.h"

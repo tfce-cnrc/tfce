@@ -22,8 +22,7 @@
 #include "tier0/vprof_telemetry.h"
 #include <time.h>
 #include "steam/steam_api.h"
-
-const char *COM_GetModDirectory(); // return the mod dir (rather than the complete -game param, which can be a path)
+#include "g_util_misc.h"
 
 CClientVirtualReality g_ClientVirtualReality;
 EXPOSE_SINGLE_INTERFACE_GLOBALVAR( CClientVirtualReality, IClientVirtualReality, 

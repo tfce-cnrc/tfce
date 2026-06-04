@@ -53,6 +53,7 @@
 #include "clientmode_shared.h"
 #include "sourcevr/isourcevirtualreality.h"
 #include "client_virtualreality.h"
+#include "g_util_misc.h"
 #ifdef TF_CLIENT_DLL
 #include "tf/c_tf_player.h"
 #endif
@@ -2015,9 +2016,6 @@ void CViewRender::FreezeFrame( float flFreezeTime )
 		}
 	}
 }
-
-const char *COM_GetModDirectory();
-
 
 //-----------------------------------------------------------------------------
 // Purpose: This renders the entire 3D view and the in-game hud/viewmodel

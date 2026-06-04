@@ -38,11 +38,11 @@
 
 // other
 #include "tier1/netadr.h"
+#include "g_util_misc.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
 
-const char *COM_GetModDirectory();
 extern int g_iQuickplaySessionIndex;
 
 #include "tf_matchmaking_scoring.h"

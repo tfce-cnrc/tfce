@@ -215,22 +215,6 @@ bool CHalloweenPickup::MyTouch( CBasePlayer *pPlayer )
 				CTFMinigameLogic::GetMinigameLogic()->GetActiveMinigame()->InputScoreTeamBlue( inputdata );
 			}
 		}
-
-		if ( TFGameRules() && TFGameRules()->IsHalloweenScenario( CTFGameRules::HALLOWEEN_SCENARIO_DOOMSDAY ) )
-		{
-			CTFPlayer *pTFPlayer = ToTFPlayer( pPlayer );
-			if ( pTFPlayer )
-			{
-				pTFPlayer->AwardAchievement( ACHIEVEMENT_TF_HALLOWEEN_DOOMSDAY_COLLECT_DUCKS );
-
-				IGameEvent *pEvent = gameeventmanager->CreateEvent( "halloween_duck_collected" );
-				if ( pEvent )
-				{
-					pEvent->SetInt( "collector", pTFPlayer->GetUserID() );
-					gameeventmanager->FireEvent( pEvent, true );
-				}
-			}
-		}
 	}
 
 	return bSuccess;
@@ -690,11 +674,6 @@ bool CHalloweenGiftPickup::MyTouch( CBasePlayer *pPlayer )
 		TFGameRules()->DropHalloweenSoulPack( 1, vecOrigin, pPlayer, TEAM_SPECTATOR );
 	}
 
-	// Achievement
-	if ( TFGameRules() && TFGameRules()->IsHalloweenScenario( CTFGameRules::HALLOWEEN_SCENARIO_MANN_MANOR ) )
-	{
-		pTFPlayer->AwardAchievement( ACHIEVEMENT_TF_HALLOWEEN_COLLECT_GOODY_BAG );
-	}
 	return true;
 }
 

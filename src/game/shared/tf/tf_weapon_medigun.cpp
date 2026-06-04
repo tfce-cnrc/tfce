@@ -673,8 +673,6 @@ void CWeaponMedigun::MaintainTargetInSlot()
 
 		m_flNextTargetCheckTime = gpGlobals->curtime + 1.0f;
 
-		CheckAchievementsOnHealTarget();
-
 		trace_t tr;
 		CMedigunFilter drainFilter( pOwner );
 
@@ -1362,8 +1360,6 @@ bool CWeaponMedigun::FindAndHealTargets( void )
 					pTFPlayer->SpeakConceptIfAllowed( MP_CONCEPT_HEALTARGET_CHARGEREADY );
 #else
 					// send a message that we've got charge
-					// if you change this from being a client-side only event, you have to 
-					// fix ACHIEVEMENT_TF_MEDIC_KILL_WHILE_CHARGED to check the medic userid.
 					IGameEvent *event = gameeventmanager->CreateEvent( "localplayer_chargeready" );
 					if ( event )
 					{
@@ -1947,22 +1943,7 @@ void CWeaponMedigun::SecondaryAttack( void )
 				}
 			}
 		}
-
-		if ( aChargingMedics.Count() >= 3 )
-		{
-			// Give the achievement to all the Medics
-			for ( int i = 0; i < aChargingMedics.Count(); i++ )
-			{
-				if ( aChargingMedics[i] )
-				{
-					aChargingMedics[i]->AwardAchievement( ACHIEVEMENT_TF_MEDIC_SIMUL_CHARGE );
-				}
-			}
-		}
 	}
-
-	// reset this count
-	pOwner->HandleAchievement_Medic_AssistHeavy( NULL );
 
 	// If using the QuickFix, heal the medic
 	if ( GetMedigunType() == MEDIGUN_QUICKFIX )
@@ -2562,63 +2543,6 @@ void CWeaponMedigun::UpdateMedicAutoCallers( void )
 	}
 }
 #endif
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CWeaponMedigun::CheckAchievementsOnHealTarget( void )
-{
-	CTFPlayer *pTFPlayer = ToTFPlayer( m_hHealingTarget );
-	if ( !pTFPlayer )
-		return;
-
-#ifdef GAME_DLL
-
-	// Check for "target under fire" achievement
-	if ( pTFPlayer->m_AchievementData.CountDamagersWithinTime(3.0) >= 4 )
-	{
-		if ( GetTFPlayerOwner() )
-		{
-			GetTFPlayerOwner()->AwardAchievement( ACHIEVEMENT_TF_MEDIC_HEAL_UNDER_FIRE );
-		}
-	}
-
-	// Check for "Engineer repairing sentrygun" achievement
-	if ( pTFPlayer->IsPlayerClass( TF_CLASS_ENGINEER ) )
-	{
-		// Has Engineer worked on his sentrygun recently?
-		CBaseObject	*pSentry = pTFPlayer->GetObjectOfType( OBJ_SENTRYGUN );
-		if ( pSentry && pTFPlayer->m_AchievementData.IsTargetInHistory( pSentry, 4.0 ) )
-		{
-			if ( pSentry->m_AchievementData.CountDamagersWithinTime(3.0) > 0 )
-			{
-				CTFPlayer *pOwner = GetTFPlayerOwner();
-				if ( pOwner )
-				{
-					// give to medic
-					pOwner->AwardAchievement( ACHIEVEMENT_TF_MEDIC_HEAL_ENGINEER );
-
-					// give to the engineer!
-					pTFPlayer->AwardAchievement( ACHIEVEMENT_TF_ENGINEER_REPAIR_SENTRY_W_MEDIC );
-				}
-			}
-		}
-	}
-#else
-
-	// check for ACHIEVEMENT_TF_MEDIC_HEAL_CALLERS
-	if ( pTFPlayer->m_flSaveMeExpireTime > gpGlobals->curtime )
-	{
-		IGameEvent *event = gameeventmanager->CreateEvent( "player_healedmediccall" );
-		if ( event )
-		{
-			event->SetInt( "userid", pTFPlayer->GetUserID() );
-			gameeventmanager->FireEventClientSide( event );
-		}
-	}
-
-#endif
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: Our owner has become stunned.
