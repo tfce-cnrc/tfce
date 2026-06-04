@@ -38,7 +38,6 @@ using namespace GCSDK;
 class CExButton;
 class HTML;
 class CSaxxyAwardsPanel;
-class CTFStreamListPanel;
 class CLobbyContainerFrame_Comp;
 class CLobbyContainerFrame_MvM;
 class CLobbyContainerFrame_Casual;
@@ -240,8 +239,6 @@ private:
 	EditablePanel	*m_pSafeModeContainer;
 
 	vgui::DHANDLE<CMutePlayerDialog> m_hMutePlayerDialog;
-
-	//CTFStreamListPanel	*m_pWatchStreamsPanel;
 
 	bool m_bStabilizedInitialLayout;
 	bool m_bBackgroundUsesCharacterImages;
