@@ -105,7 +105,7 @@ enum EGCItemMsg
 	k_EMsgGCRemoveUniqueCraftIndex		 = 1055; // client => GC
 	k_EMsgGCRemoveUniqueCraftIndexResponse = 1056; // GC => client
 
-	k_EMsgGCSaxxyBroadcast				 = 1057; // sent to all users when a Saxxy is deleted
+//	k_EMsgGCSaxxyBroadcast				 = 1057; // sent to all users when a Saxxy is deleted
 
 	k_EMsgGCBackpackSortFinished		 = 1058; // GC => client
 	k_EMsgGCAdjustItemEquippedState		 = 1059; // GC => client

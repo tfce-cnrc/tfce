@@ -37,7 +37,6 @@ using namespace GCSDK;
 
 class CExButton;
 class HTML;
-class CSaxxyAwardsPanel;
 class CLobbyContainerFrame_Comp;
 class CLobbyContainerFrame_MvM;
 class CLobbyContainerFrame_Casual;

@@ -60,7 +60,7 @@ enum ETFGCMsg
 	k_EMsgGCReplay_SubmitContestEntry =			5026; // client => GC
 	k_EMsgGCReplay_SubmitContestEntryResponse =	5027; // client => GC
 
-	k_EMsgGCSaxxy_Awarded =						5029; // GC => client
+//	k_EMsgGCSaxxy_Awarded =						5029; // GC => client
 
 	k_EMsgGCFreeTrial_ThankedBySomeone =		5028; // GC => client	
 	k_EMsgGCFreeTrial_ThankedSomeone =			5030; // GC => client	
@@ -347,21 +347,21 @@ enum ETFGCMsg
 //
 // k_EMsgGCTFGoldenWrenchBroadcast
 //
-message CMsgTFGoldenWrenchBroadcast
-{
-	optional	int32		wrench_number = 1;		// number of the deleted wrench
-	optional	bool		deleted = 2;			// true if the wrench was deleted
-	optional	string		user_name = 3;			// name of the user who deleted the wrench
-};
+//message CMsgTFGoldenWrenchBroadcast
+//{
+//	optional	int32		wrench_number = 1;		// number of the deleted wrench
+//	optional	bool		deleted = 2;			// true if the wrench was deleted
+//	optional	string		user_name = 3;			// name of the user who deleted the wrench
+//};
 
 //
 // k_EMsgGCTFSaxxyBroadcast
 //
-message CMsgTFSaxxyBroadcast
-{
-	optional	int32		category_number = 1;	// number of the deleted wrench
-	optional	string		user_name = 2;			// name of the user who deleted the wrench
-};
+//message CMsgTFSaxxyBroadcast
+//{
+//	optional	int32		category_number = 1;	// number of the deleted wrench
+//	optional	string		user_name = 2;			// name of the user who deleted the wrench
+//};
 
 //
 // k_EMsgGCTFSpecificItemBroadcast

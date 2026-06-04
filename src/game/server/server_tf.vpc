@@ -333,12 +333,9 @@ $Project "Server (TF)"
 			$File	"$SRCDIR\game\shared\tf\tf_usermessages.cpp"
 			$File	"$SRCDIR\game\shared\tf\tf_viewmodel.cpp"
 			$File	"$SRCDIR\game\shared\tf\tf_viewmodel.h"
-			$File	"$SRCDIR\game\shared\steamworks_gamestats.cpp" [!$SOURCESDK]
-			$File	"$SRCDIR\game\shared\steamworks_gamestats_sdk.cpp" [$SOURCESDK]
+			$File	"$SRCDIR\game\shared\steamworks_gamestats_sdk.cpp"
 			$File	"$SRCDIR\game\shared\steamworks_gamestats.h"
 			$File	"$SRCDIR\game\shared\tf\tf_gamestats_shared.cpp"
-			$File	"$SRCDIR\game\server\tf\tf_gc_api.h" [!$SOURCESDK]
-			$File	"$SRCDIR\game\server\tf\tf_gc_api.cpp" [!$SOURCESDK]
 			$File	"$SRCDIR\game\shared\tf\tf_revive.cpp"
 			$File	"$SRCDIR\game\shared\tf\tf_revive.h"
 			$File	"$SRCDIR\game\shared\tf\tf_wheel_of_doom.cpp"
