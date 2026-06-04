@@ -12,15 +12,13 @@
 #endif
 
 #include "cbase.h"
-#include "hud_baseachievement_tracker.h"
 #include "iachievementmgr.h"
-#include "achievementmgr.h"
-#include "baseachievement.h"
 #include "gcsdk/gcclient_sharedobjectcache.h"
 #include "econ_item_inventory.h"
 #include "econ_quests.h"
 #include <functional>
-
+#include "hudelement.h"
+#include <vgui_controls/EditablePanel.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

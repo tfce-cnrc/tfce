@@ -18,7 +18,6 @@
 #include "steam/isteamutils.h"
 
 #include "steamworks_gamestats.h"
-#include "achievementmgr.h"
 #include "icommandline.h"
 
 // NOTE: This has to be the last file included!

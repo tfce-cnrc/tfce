@@ -500,9 +500,6 @@ private:
 
 	CNetworkVar( bool, m_bServerOverridePlacement );
 
-	// for ACHIEVEMENT_TF_ENGINEER_TANK_DAMAGE
-	int		m_iLifetimeDamage;
-
 	bool	m_bCannotDie;
 	bool	m_bQuickBuild;
 

@@ -1,6 +1,6 @@
 //========= Copyright Valve Corporation, All rights reserved. ============//
 //
-//
+// Purpose: Skeletons and other roaming NPCs
 //
 //=============================================================================
 #include "cbase.h"
@@ -274,41 +274,6 @@ int CZombie::OnTakeDamage_Alive( const CTakeDamageInfo &info )
 void CZombie::Event_Killed( const CTakeDamageInfo &info )
 {
 	EmitSound( "Halloween.skeleton_break" );
-
-
-	if (info.GetAttacker() && info.GetAttacker()->IsPlayer())
-	{
-		CTFPlayer *pPlayerAttacker = ToTFPlayer(info.GetAttacker());
-		if (pPlayerAttacker)
-		{
-			if (TFGameRules() && TFGameRules()->IsHalloweenScenario(CTFGameRules::HALLOWEEN_SCENARIO_HIGHTOWER))
-			{
-				pPlayerAttacker->AwardAchievement(ACHIEVEMENT_TF_HALLOWEEN_HELLTOWER_SKELETON_GRIND);
-
-				IGameEvent *pEvent = gameeventmanager->CreateEvent("halloween_skeleton_killed");
-				if (pEvent)
-				{
-					pEvent->SetInt("player", pPlayerAttacker->GetUserID());
-					gameeventmanager->FireEvent(pEvent, true);
-				}
-			}
-		}
-	}
-
-	for (const RecentDamager_t& recent : m_vecRecentDamagers)
-	{
-		if ( gpGlobals->curtime - recent.m_flDamageTime > TF_TIME_ASSIST_KILL)
-			continue;
-
-		CTFPlayer* pPlayerAttacker = ToTFPlayer(recent.m_hEnt);
-
-		IGameEvent *pEvent = gameeventmanager->CreateEvent(GetSkeletonType() == SKELETON_KING ? "skeleton_king_killed_quest" : "skeleton_killed_quest");
-		if (pEvent)
-		{
-			pEvent->SetInt("player", pPlayerAttacker->GetUserID());
-			gameeventmanager->FireEvent(pEvent, true);
-		}
-	}
 
 	m_vecRecentDamagers.Purge();
 

@@ -27,7 +27,6 @@
 #include "mapentities.h"
 #include "soundenvelope.h"
 #include "eventqueue.h"
-#include "hl2orange.spa.h" // achievement defines from tf_shareddefs depend on this
 #include "tier0/memdbgon.h"
 
 CTFPasstimeLogic *g_pPasstimeLogic;
@@ -2283,17 +2282,6 @@ void CTFPasstimeLogic::SecretRoom_Solve()
 		g_EventQueue.AddEvent( info.pTriggerName, "Disable", 
 			variant_t(), 0.0f, this, this );
 	}
-
-	// achieves
-	for ( auto id : m_SecretRoom_playersThatTouchedRoom )
-	{
-		CTFPlayer *pPlayer = ToTFPlayer( GetPlayerBySteamID( id ) );
-		if ( pPlayer )
-		{
-			pPlayer->AwardAchievement( ACHIEVEMENT_TF_PASS_TIME_HAT );
-		}
-	}
-	m_SecretRoom_playersThatTouchedRoom.RemoveAll(); // paranoia
 }
 
 //-----------------------------------------------------------------------------
@@ -2303,13 +2291,5 @@ void CTFPasstimeLogic::InputRoomTriggerOnTouch( inputdata_t &input )
 	if ( !pPlayer || pPlayer->IsBot() )
 	{
 		return;
-	}
-
-	CSteamID id;
-	pPlayer->GetSteamID( &id );
-	if ( id.IsValid() && ( m_SecretRoom_playersThatTouchedRoom.Find( id ) == -1 ) )
-	{
-		SECRETROOM_LOG( "@@@@  SECRET ROOM: Tracking %s for achievement\n", pPlayer->GetPlayerName() );
-		m_SecretRoom_playersThatTouchedRoom.AddToTail( id );
 	}
 }

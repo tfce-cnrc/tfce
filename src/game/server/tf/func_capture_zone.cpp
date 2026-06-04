@@ -662,47 +662,7 @@ bool CFlagDetectionZone::EntityIsFlagCarrier( CBaseEntity *pEntity )
 
 void CFlagDetectionZone::FlagCaptured( CBasePlayer *pPlayer )
 {
-	if ( !pPlayer )
-		return;
-
-	if ( FStrEq( "sd_doomsday", STRING( gpGlobals->mapname ) ) )
-	{
-		EHANDLE hOther;
-		hOther = pPlayer;
-
-		if ( m_hTouchingPlayers.Find( hOther ) != m_hTouchingPlayers.InvalidIndex() )
-		{
-			int nWinningTeam = pPlayer->GetTeamNumber();
-			CUtlVector< EHANDLE > winningPlayers;
-
-			for ( int i = 0 ; i < m_hTouchingPlayers.Count() ; i++ )
-			{
-				EHANDLE hTemp = m_hTouchingPlayers[i];
-				if ( hTemp && ( hTemp->GetTeamNumber() == nWinningTeam ) )
-				{
-					winningPlayers.AddToHead( hTemp );
-				}
-			}
-
-			// ACHIEVEMENT_TF_MAPS_DOOMSDAY_RIDE_THE_ELEVATOR
-			if ( winningPlayers.Count() >= 5 )
-			{
-				// loop through and award the achievement
-				for ( int i = 0 ; i < winningPlayers.Count() ; i++ )
-				{
-					EHANDLE hTemp = winningPlayers[i];
-					if ( hTemp )
-					{
-						CTFPlayer *pTFPlayer = ToTFPlayer( hTemp );
-						if ( pTFPlayer )
-						{
-							pTFPlayer->AwardAchievement( ACHIEVEMENT_TF_MAPS_DOOMSDAY_RIDE_THE_ELEVATOR );
-						}
-					}
-				}
-			}
- 		}
-	}
+	return;
 }
 
 //-----------------------------------------------------------------------------

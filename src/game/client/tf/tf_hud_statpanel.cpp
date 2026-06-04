@@ -29,7 +29,6 @@
 #include "usermessages.h"
 #include "hud_macros.h"
 #include "ixboxsystem.h"
-#include "achievementmgr.h"
 #include "tf_hud_freezepanel.h"
 #include "tf_gamerules.h"
 #include "tf_mapinfo.h"
@@ -163,7 +162,6 @@ const char *g_szLocalizedMVMRecordText[] =
 
 
 static CTFStatPanel *statPanel = NULL;
-extern CAchievementMgr g_AchievementMgrTF;
 
 //-----------------------------------------------------------------------------
 // Purpose: Returns the static stats panel
@@ -277,9 +275,7 @@ void CTFStatPanel::UpdateStats( int iClass, const RoundStats_t &stats, bool bAli
 	if ( !pPlayer )
 		return;
 
-	// don't count stats if cheats on, commentary mode, etc
-	if ( !g_AchievementMgrTF.CheckAchievementsEnabled() )
-		return;
+	// FIXME: don't count stats if cheats on, commentary mode, etc
 
 	ClassStats_t &classStats = GetClassStats( iClass );
 
@@ -381,10 +377,6 @@ void CTFStatPanel::UpdateMapStats( map_identifier_t iMapID, const RoundMapStats_
 	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 	if ( !pPlayer )
 		return;
-
-	// It's ok to count map stats while cheating and such
-	//if ( !g_AchievementMgrTF.CheckAchievementsEnabled() )
-	//	return;
 
 	MapStats_t &mapStats = GetMapStats( iMapID );
 
@@ -902,10 +894,9 @@ void CTFStatPanel::ClearStatsInMemory( void )
 //-----------------------------------------------------------------------------
 void CTFStatPanel::ResetStats( void )
 {
-	// Only allow this action if the player is connected to steam and the achievement manager exists.
+	// Only allow this action if the player is connected to steam.
 	// Otherwise, our stat panel stats, stat file, and local steam context stats will be out of sync because UploadStats will fail.
-	CAchievementMgr *pAchievementMgr = dynamic_cast<CAchievementMgr *>( engine->GetAchievementMgr() );
-	if ( !steamapicontext->SteamUserStats() || !pAchievementMgr )
+	if ( !steamapicontext->SteamUserStats() )
 	{
 		MessageBox *msg = new MessageBox( "#TF_SteamRequired", "#TF_SteamRequiredResetStats" );
 		if ( msg != NULL )

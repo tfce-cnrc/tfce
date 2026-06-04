@@ -133,7 +133,6 @@ private:
 	CSoundPatch* m_SecretRoom_pTvSound;
 	enum class SecretRoomState { None, Open, Solved } m_SecretRoom_state;
 	CTFPlayer *m_SecretRoom_slottedPlayers[9];
-	CUtlVector<CSteamID> m_SecretRoom_playersThatTouchedRoom;
 	
 	// netvars
 	CNetworkHandle( CPasstimeBall, m_hBall );

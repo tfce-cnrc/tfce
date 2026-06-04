@@ -225,7 +225,6 @@ private:
 	static int m_nNumConsecutiveWipes;
 
 	bool m_bAdvancedPopFile;
-	bool m_bCheckForCurrencyAchievement;
 
 	CMannVsMachineStats *m_pMVMStats;
 	KeyValues *m_pKvpMvMMapCycle;

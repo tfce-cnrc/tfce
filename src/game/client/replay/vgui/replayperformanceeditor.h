@@ -73,10 +73,6 @@ private:
 	virtual void OnMouseWheeled( int nDelta );
 	virtual void OnTick();
 
-	void Achievements_Think( float flElapsed );
-	void Achievements_OnSpaceBarPressed();
-	void Achievements_Grant();
-
 	friend class CReplayButton;
 	friend class CSavingDialog;
 
@@ -219,8 +215,6 @@ private:
 	bool				m_bShownAtLeastOnce;	// Has the replay editor shown at least once?  In other words, has the user hit the space bar at all yet?
 	char				m_szSuspendedEvent[128];
 
-	bool				m_bAchievementAwarded;	// Was an achievement awarded during this editing session?
-	float				m_flLastTimeSpaceBarPressed;
 	float				m_flActiveTimeInEditor;	// Will be zero'd out if user is idle (ie if they don't press space bar often enough)
 
 	CPanelAnimationVarAliasType( int, m_nRightMarginWidth, "right_margin_width", "0", "proportional_xpos" );

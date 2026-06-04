@@ -195,8 +195,6 @@ private:
 	CNewParticleEffect *m_pMuzzleEffect;
 	int					m_iMuzzleAttachment;
 
-	int					m_nShotsFired;
-
 	bool				m_bRageDraining;
 	bool				m_bPrevRageDraining;
 

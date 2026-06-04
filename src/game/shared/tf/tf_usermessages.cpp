@@ -41,7 +41,6 @@ void RegisterUserMessages()
 	
 	usermessages->Register( "HudMsg", -1 );
 	usermessages->Register( "AmmoDenied", 2 );
-	usermessages->Register( "AchievementEvent", -1 );
 
 	usermessages->Register( "UpdateRadar", -1 );
 
@@ -57,8 +56,6 @@ void RegisterUserMessages()
 	usermessages->Register( "PlayerIgnitedInv", 3 );
 
 	usermessages->Register( "HudArenaNotify", 2 );
-
-	usermessages->Register( "UpdateAchievement", -1 );
 	
 //=============================================================================
 // HPE_BEGIN:

@@ -32,7 +32,6 @@
 #include "tf_gamerules.h"
 #include "tf_hud_training.h"
 #include "tf_hud_mainmenuoverride.h"
-#include "achievementmgr.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -42,8 +41,6 @@ using namespace vgui;
 static const int TEMP_STRING_SIZE = 256;
 static const float UPDATE_DELAY = 0.1f;
 static const float DELAY_TO_SHOW_BUTTONS = 5.0f;
-
-extern CAchievementMgr g_AchievementMgrTF;	// global achievement mgr for TF
 
 class CTFTrainingComplete : public EditablePanel, public CHudElement
 {
@@ -177,7 +174,6 @@ void CTFTrainingComplete::SetUpResults( IGameEvent *event )
 
 	extern int Training_GetProgressCount();
 	TFGameRules()->SetAllowTrainingAchievements( true );
-	g_AchievementMgrTF.UpdateAchievement( ACHIEVEMENT_TF_COMPLETE_TRAINING, Training_GetProgressCount() );
 }
 
 //-----------------------------------------------------------------------------

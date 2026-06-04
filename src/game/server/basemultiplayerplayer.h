@@ -49,8 +49,6 @@ public:
 	virtual bool		ShouldShowVoiceSubtitleToEnemy( void );
 	virtual void		NoteSpokeVoiceCommand( const char *pszScenePlayed ) {}
 
-	virtual void OnAchievementEarned( int iAchievement ) {}
-
 	enum
 	{
 		CHAT_IGNORE_NONE = 0,
@@ -72,13 +70,6 @@ public:
 	int GetTeamBalanceScore( void ) { return m_iBalanceScore; }
 
 	virtual int	CalculateTeamBalanceScore( void );
-
-	void AwardAchievement( int iAchievement, int iCount = 1 );
-	int	GetPerLifeCounterKV( const char *name );
-	void SetPerLifeCounterKV( const char *name, int value );
-	void ResetPerLifeCounters( void );
-
-	KeyValues *GetPerLifeCounterKeys( void ) { return m_pAchievementKV; }
 
 	void EscortScoringThink( void );
 	void StartScoringEscortPoints( float flRate );
@@ -104,8 +95,6 @@ private:
 	float m_flLastForcedChangeTeamTime;
 
 	int m_iBalanceScore;	// a score used to determine which players are switched to balance the teams
-
-	KeyValues	*m_pAchievementKV;
 
 	// This lets us rate limit the commands the players can execute so they don't overflow things like reliable buffers.
 	CUtlDict<float,int>	m_RateLimitLastCommandTimes;

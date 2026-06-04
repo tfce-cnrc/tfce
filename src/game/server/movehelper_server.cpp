@@ -14,20 +14,6 @@
 #include "shake.h"				// For screen fade constants
 #include "engine/IEngineSound.h"
 
-//=============================================================================
-// HPE_BEGIN
-// [dwenger] Necessary for stats tracking
-//=============================================================================
-#ifdef CSTRIKE_DLL
-
-#include "cs_gamestats.h"
-#include "cs_achievement_constants.h"
-
-#endif
-//=============================================================================
-// HPE_END
-//=============================================================================
-
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 

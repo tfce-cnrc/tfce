@@ -307,8 +307,6 @@ public:
 	bool			CanDisguise( void );
 	bool			CanDisguise_OnKill( void );
 
-	virtual void OnAchievementAchieved( int iAchievement );
-
 	virtual void OverrideView( CViewSetup *pSetup );
 
 	bool			CanAirDash( void ) const;

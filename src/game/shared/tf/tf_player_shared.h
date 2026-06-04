@@ -918,7 +918,6 @@ private:
 	int	  GetNumKillsInTime( float flTime );
 
 	// Invulnerable.
-	void  SendNewInvulnGameEvent( void );
 	void  SetChargeEffect( medigun_charge_types iCharge, bool bState, bool bInstant, const struct MedigunEffects_t& effects, float flWearOffTime, CTFPlayer *pProvider = NULL );
 	void  SetCritBoosted( bool bState );
 
@@ -1003,7 +1002,6 @@ private:
 		float	flOverhealDecayMult;
 		bool	bDispenserHeal;
 		EHANDLE pHealScorer;
-		int		iKillsWhileBeingHealed; // for engineer achievement ACHIEVEMENT_TF_ENGINEER_TANK_DAMAGE
 		float	flHealedLastSecond;
 	};
 	CUtlVector< healers_t >	m_aHealers;	
@@ -1230,7 +1228,6 @@ public:
 	float		m_flLastMovementStunChange;
 #ifdef GAME_DLL
 	CUtlVector <stun_struct_t> m_PlayerStuns;
-	CUtlVector< CHandle<CTFPlayer> >	m_hPlayersVisibleAtChargeStart; // ACHIEVEMENT_TF_DEMOMAN_KILL_PLAYER_YOU_DIDNT_SEE
 #else
 	stun_struct_t m_ActiveStunInfo;
 #endif // CLIENT_DLL

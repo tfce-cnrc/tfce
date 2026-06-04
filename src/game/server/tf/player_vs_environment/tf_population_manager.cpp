@@ -266,7 +266,6 @@ CPopulationManager::CPopulationManager( void )
 	m_bFixedRespawnWaveTime = false;
 	m_sentryBusterDamageDealtThreshold = tf_mvm_default_sentry_buster_damage_dealt_threshold.GetInt();
 	m_sentryBusterKillThreshold = tf_mvm_default_sentry_buster_kill_threshold.GetInt();
-	m_bCheckForCurrencyAchievement = true;
 	m_bEndlessOn = false;
 	m_bIsWaveJumping = false;
 	m_bSpawningPaused = false;
@@ -712,22 +711,6 @@ void CPopulationManager::Update( void )
 			Log( "Kicking all players\n" );
 			engine->ServerCommand( "kickall #TF_PVE_Disconnect\n" );
 			CycleMission();
-		}
-
-		// See if the team got the bonus on every wave
-		if ( m_bCheckForCurrencyAchievement )
-		{
-			if ( ( MannVsMachineStats_GetDroppedCredits() > 0 ) && ( MannVsMachineStats_GetMissedCredits() == 0 ) )
-			{
-				const char *pszName = IsAdvancedPopFile() ? "mvm_creditbonus_all_advanced" : "mvm_creditbonus_all";
-				IGameEvent *event = gameeventmanager->CreateEvent( pszName );
-				if ( event )
-				{
-					gameeventmanager->FireEvent( event );
-				}
-
-				m_bCheckForCurrencyAchievement = false;
-			}
 		}
 	}
 	else if ( TFGameRules()->State_Get() == GR_STATE_STARTGAME )

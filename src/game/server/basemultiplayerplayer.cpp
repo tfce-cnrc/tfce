@@ -19,15 +19,11 @@ CBaseMultiplayerPlayer::CBaseMultiplayerPlayer()
 	m_iBalanceScore = 0;
 	m_flConnectionTime = gpGlobals->curtime;
 
-	// per life achievement counters
-	m_pAchievementKV = new KeyValues( "achievement_counts" );
-
 	m_flAreaCaptureScoreAccumulator = 0.0f;
 }
 
 CBaseMultiplayerPlayer::~CBaseMultiplayerPlayer()
 {
-	m_pAchievementKV->deleteThis();
 }
 
 BEGIN_ENT_SCRIPTDESC( CBaseMultiplayerPlayer, CBasePlayer, "Multiplayer Player" )
@@ -222,77 +218,10 @@ int	CBaseMultiplayerPlayer::CalculateTeamBalanceScore( void )
 
 void CBaseMultiplayerPlayer::Spawn( void )
 {
-	ResetPerLifeCounters();
-
 	StopScoringEscortPoints();
 
 	BaseClass::Spawn();
 }
-
-void CBaseMultiplayerPlayer::AwardAchievement( int iAchievement, int iCount )
-{
-	Assert( iAchievement >= 0 && iAchievement < 0xFFFF );		// must fit in short
-
-	CSingleUserRecipientFilter filter( this );
-
-	UserMessageBegin( filter, "AchievementEvent" );
-		WRITE_SHORT( iAchievement );
-		WRITE_SHORT( iCount );
-	MessageEnd();
-}
-
-#ifdef _DEBUG
-
-	#include "utlbuffer.h"
-
-	void DumpAchievementCounters( const CCommand &args )
-	{
-		int iPlayerIndex = 1;
-
-		if ( args.ArgC() >= 2 )
-		{
-			iPlayerIndex = atoi( args[1] );
-		}
-
-		CBaseMultiplayerPlayer *pPlayer = ToBaseMultiplayerPlayer( UTIL_PlayerByIndex( iPlayerIndex ) );
-		if ( pPlayer && pPlayer->GetPerLifeCounterKeys() )
-		{
-			CUtlBuffer buf( 0, 0, CUtlBuffer::TEXT_BUFFER );
-			pPlayer->GetPerLifeCounterKeys()->RecursiveSaveToFile( buf, 0 );
-
-			char szBuf[1024];
-
-			// probably not the best way to print out a CUtlBuffer
-			int pos = 0;
-			while ( buf.PeekStringLength() )
-			{
-				szBuf[pos] = buf.GetChar();
-				pos++;
-			}
-			szBuf[pos] = '\0';
-
-			Msg( "%s\n", szBuf );
-		}
-	}
-	ConCommand dump_achievement_counters( "dump_achievement_counters", DumpAchievementCounters, "Spew the per-life achievement counters for multiplayer players", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
-
-#endif // _DEBUG
-
-int	CBaseMultiplayerPlayer::GetPerLifeCounterKV( const char *name )
-{
-	return m_pAchievementKV->GetInt( name, 0 );
-}
-
-void CBaseMultiplayerPlayer::SetPerLifeCounterKV( const char *name, int value )
-{
-	m_pAchievementKV->SetInt( name, value );
-}
-
-void CBaseMultiplayerPlayer::ResetPerLifeCounters( void )
-{
-	m_pAchievementKV->Clear();
-}
-
 
 ConVar tf_escort_score_rate( "tf_escort_score_rate", "1", FCVAR_CHEAT, "Score for escorting the train, in points per second" );
 

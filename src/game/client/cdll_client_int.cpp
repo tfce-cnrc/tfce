@@ -158,7 +158,6 @@ extern vgui::IInputInternal *g_InputInternal;
 // [dwenger] Necessary for stats display
 //=============================================================================
 
-#include "achievements_and_stats_interface.h"
 
 //=============================================================================
 // HPE_END
@@ -211,17 +210,6 @@ IReplaySystem *g_pReplay = NULL;
 #endif
 
 IHaptics* haptics = NULL;// NVNT haptics system interface singleton
-
-//=============================================================================
-// HPE_BEGIN
-// [dwenger] Necessary for stats display
-//=============================================================================
-
-AchievementsAndStatsInterface* g_pAchievementsAndStatsInterface = NULL;
-
-//=============================================================================
-// HPE_END
-//=============================================================================
 
 IGameSystem *SoundEmitterSystem();
 IGameSystem *ToolFrameworkClientSystem();
@@ -379,48 +367,25 @@ public:
 		}
 	}
 
-    //=============================================================================
-    // HPE_BEGIN
-    // [dwenger] Necessary for stats display
-    //=============================================================================
-
     void CreateAchievementsPanel( vgui::Panel* pParent )
     {
-        if (g_pAchievementsAndStatsInterface)
-        {
-            g_pAchievementsAndStatsInterface->CreatePanel( pParent );
-        }
+        return;
     }
 
     void DisplayAchievementPanel()
     {
-        if (g_pAchievementsAndStatsInterface)
-        {
-            g_pAchievementsAndStatsInterface->DisplayPanel();
-        }
+        return;
     }
 
     void ShutdownAchievementPanel()
     {
-        if (g_pAchievementsAndStatsInterface)
-        {
-            g_pAchievementsAndStatsInterface->ReleasePanel();
-        }
+        return;
     }
 
-	int GetAchievementsPanelMinWidth( void ) const
-	{
-        if ( g_pAchievementsAndStatsInterface )
-        {
-            return g_pAchievementsAndStatsInterface->GetAchievementsPanelMinWidth();
-        }
-
-		return 0;
-	}
-
-    //=============================================================================
-    // HPE_END
-    //=============================================================================
+    int GetAchievementsPanelMinWidth( void ) const
+    {
+        return 0;
+    }
 
 	const char *GetHolidayString()
 	{
@@ -1181,11 +1146,6 @@ void CHLClient::PostInit()
 //-----------------------------------------------------------------------------
 void CHLClient::Shutdown( void )
 {
-    if (g_pAchievementsAndStatsInterface)
-    {
-        g_pAchievementsAndStatsInterface->ReleasePanel();
-    }
-
 	C_BaseAnimating::ShutdownBoneSetupThreadPool();
 	ClientWorldFactoryShutdown();
 
