@@ -10,9 +10,6 @@
 #include <vgui/ISurface.h>
 #include "vgui_avatarimage.h"
 #include "VGuiMatSurface/IMatSystemSurface.h"
-#if defined( _X360 )
-#include "xbox/xbox_win32stubs.h"
-#endif
 #include "steam/steam_api.h"
 
 DECLARE_BUILD_FACTORY( CAvatarImagePanel );

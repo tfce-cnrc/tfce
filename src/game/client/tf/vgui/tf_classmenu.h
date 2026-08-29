@@ -120,23 +120,17 @@ private:
 
 	void CheckMvMUpgrades();
 
-#ifdef _X360
-	CTFFooter		*m_pFooter;
-#endif
-
 	ButtonCode_t	m_iClassMenuKey;
 	int				m_iCurrentClassIndex;
 	vgui::CKeyRepeatHandler	m_KeyRepeat;
 
 	int				m_nBaseMusicGuid;
 
-#ifndef _X360
 	CTFImagePanel *m_ClassCountImages[CLASS_COUNT_IMAGES];
 	CExLabel *m_pCountLabel;
 	CTFImagePanel *m_pLocalPlayerImage;
 	CTFImagePanel *m_pLocalPlayerBG;
 	int m_iLocalPlayerClass;
-#endif
 };
 
 //-----------------------------------------------------------------------------

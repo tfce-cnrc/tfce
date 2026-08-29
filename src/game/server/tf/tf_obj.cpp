@@ -2838,13 +2838,6 @@ bool CBaseObject::CheckUpgradeOnHit( CTFPlayer *pPlayer )
 		// testing quick builds for engineers in Raid mode
 		if ( TFGameRules() && !TFGameRules()->IsPVEModeControlled( pPlayer ) )
 		{
-#ifdef TF_RAID_MODE
-			if ( TFGameRules()->IsRaidMode() )
-			{
-				iAmountToAdd = 200;
-			}
-#endif
-			
 			if ( TFGameRules()->GameModeUsesUpgrades() && TFGameRules()->IsQuickBuildTime() )
 			{
 				iAmountToAdd = 200;

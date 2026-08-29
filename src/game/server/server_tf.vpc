@@ -466,12 +466,6 @@ $Project "Server (TF)"
 				$File	"$SRCDIR\game\shared\tf\tf_weapon_rocketpack.h"
 			}
 
-			$Folder	"Raid"
-			{
-				$File	"tf\raid\tf_raid_logic.cpp"
-				$File	"tf\raid\tf_raid_logic.h"
-			}
-
 			$Folder	"MiniGames"
 			{
 				$File	"tf\minigames\tf_duel.cpp"
@@ -539,26 +533,6 @@ $Project "Server (TF)"
 							$File	"tf\bot\behavior\scenario\payload\tf_bot_payload_block.h"
 							$File	"tf\bot\behavior\scenario\payload\tf_bot_payload_guard.cpp"
 							$File	"tf\bot\behavior\scenario\payload\tf_bot_payload_guard.h"
-						}
-
-						$Folder	"Raid"
-						{
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_wander.cpp"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_wander.h"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_companion.cpp"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_companion.h"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_mob_rush.cpp"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_mob_rush.h"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_squad_attack.cpp"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_squad_attack.h"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_guard_area.cpp"
-							$File	"tf\bot\behavior\scenario\raid\tf_bot_guard_area.h"
-						}
-
-						$Folder	"CreepWave"
-						{
-							$File	"tf\bot\behavior\scenario\creep_wave\tf_bot_creep_wave.cpp"
-							$File	"tf\bot\behavior\scenario\creep_wave\tf_bot_creep_wave.h"
 						}
 
 						$Folder	"CaptureTheFlag"
@@ -699,8 +673,6 @@ $Project "Server (TF)"
 						$File	"tf\bot\map_entities\tf_bot_roster.h"
 						$File	"tf\bot\map_entities\tf_bot_hint.cpp"
 						$File	"tf\bot\map_entities\tf_bot_hint.h"						
-						$File	"tf\bot\map_entities\tf_spawner_boss.cpp"
-						$File	"tf\bot\map_entities\tf_spawner_boss.h"
 						$File	"tf\bot\map_entities\tf_spawner.cpp"
 						$File	"tf\bot\map_entities\tf_spawner.h"
 				}
@@ -856,18 +828,8 @@ $Project "Server (TF)"
 
 			$Folder "Bot NPC"
 			{
-				$File	"tf\bot_npc\bot_npc.cpp"
-				$File	"tf\bot_npc\bot_npc.h"
-				$File	"tf\bot_npc\bot_npc_mini.cpp"
-				$File	"tf\bot_npc\bot_npc_mini.h"
 				$File	"tf\bot_npc\bot_npc_body.cpp"
 				$File	"tf\bot_npc\bot_npc_body.h"
-				$File	"tf\bot_npc\bot_npc_archer.cpp"
-				$File	"tf\bot_npc\bot_npc_archer.h"
-				$File	"tf\bot_npc\bot_npc_minion.cpp"
-				$File	"tf\bot_npc\bot_npc_minion.h"
-				$File	"tf\bot_npc\bot_npc_decoy.cpp"
-				$File	"tf\bot_npc\bot_npc_decoy.h"
 			}
 
 			$Folder "PvE"
@@ -887,8 +849,6 @@ $Project "Server (TF)"
 				$File	"tf\player_vs_environment\tf_population_manager.cpp"
 				$File	"tf\player_vs_environment\tf_population_manager.h"
 				$File	"tf\player_vs_environment\tf_populator_interface.cpp"
-				$File	"tf\player_vs_environment\tf_boss_battle_logic.cpp"
-				$File	"tf\player_vs_environment\tf_boss_battle_logic.h"
 				$File	"tf\player_vs_environment\tf_upgrades.cpp"
 				$File	"tf\player_vs_environment\tf_upgrades.h"
 				$File	"tf\player_vs_environment\tf_mann_vs_machine_logic.cpp"
@@ -900,38 +860,6 @@ $Project "Server (TF)"
 				$File	"tf\player_vs_environment\tf_tank_boss_body.cpp"
 				$File	"tf\player_vs_environment\tf_tank_boss_body.h"
 				$File	"tf\player_vs_environment\tf_point_weapon_mimic.cpp"
-
-				$Folder "Boss Alpha"
-				{
-					$File	"tf\player_vs_environment\boss_alpha\boss_alpha.cpp"
-					$File	"tf\player_vs_environment\boss_alpha\boss_alpha.h"
-
-					$Folder "Behavior"
-					{
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_behavior.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_behavior.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_chase_victim.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_chase_victim.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_get_off_me.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_get_off_me.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_guard_spot.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_guard_spot.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_launch_grenades.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_launch_grenades.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_launch_rockets.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_launch_rockets.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_lost_victim.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_lost_victim.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_nuke_attack.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_nuke_attack.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_stunned.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_stunned.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_tactical_monitor.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_tactical_monitor.h"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_wait_for_players.cpp"
-						$File	"tf\player_vs_environment\boss_alpha\behavior\boss_alpha_wait_for_players.h"
-					}
-				}
 			}
 
 			$Folder	"Matchmaking"

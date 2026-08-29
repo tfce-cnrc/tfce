@@ -58,12 +58,7 @@
 #include "tf/c_tf_player.h"
 #endif
 
-#ifdef PORTAL
-//#include "C_Portal_Player.h"
-#include "portal_render_targets.h"
-#include "PortalRender.h"
-#endif
-#if defined( HL2_CLIENT_DLL ) || defined( CSTRIKE_DLL ) || defined( TF_CLIENT_DLL )
+#if defined( TF_CLIENT_DLL )
 #define USE_MONITORS
 #endif
 #include "rendertexture.h"
@@ -150,9 +145,7 @@ static ConVar fog_radialskybox( "fog_radialskybox", "-1", FCVAR_CHEAT );
 // Water-related convars
 //-----------------------------------------------------------------------------
 static ConVar r_debugcheapwater( "r_debugcheapwater", "0", FCVAR_CHEAT );
-#ifndef _X360
 static ConVar r_waterforceexpensive( "r_waterforceexpensive", "0", FCVAR_ARCHIVE );
-#endif
 static ConVar r_waterforcereflectentities( "r_waterforcereflectentities", "0", FCVAR_ALLOWED_IN_COMPETITIVE );
 static ConVar r_WaterDrawRefraction( "r_WaterDrawRefraction", "1", 0, "Enable water refraction" );
 static ConVar r_WaterDrawReflection( "r_WaterDrawReflection", "1", 0, "Enable water reflection" );
@@ -389,11 +382,6 @@ public:
 	void			Draw();
 
 protected:
-
-#ifdef PORTAL
-	virtual bool ShouldDrawPortals() { return false; }
-#endif
-
 	virtual SkyboxVisibility_t	ComputeSkyboxVisibility();
 
 	bool			GetSkyboxFogEnable();
@@ -405,32 +393,6 @@ protected:
 
 	sky3dparams_t *m_pSky3dParams;
 };
-
-//-----------------------------------------------------------------------------
-// 3d skybox view when drawing portals
-//-----------------------------------------------------------------------------
-#ifdef PORTAL
-class CPortalSkyboxView : public CSkyboxView
-{
-	DECLARE_CLASS( CPortalSkyboxView, CSkyboxView );
-public:
-	CPortalSkyboxView(CViewRender *pMainView) : 
-	  CSkyboxView( pMainView ),
-		  m_pRenderTarget( NULL )
-	  {}
-
-	  bool			Setup( const CViewSetup &view, int *pClearFlags, SkyboxVisibility_t *pSkyboxVisible, ITexture *pRenderTarget = NULL );
-
-	  //Skybox drawing through portals with workarounds to fix area bits, position/scaling, view id's..........
-	  void			Draw();
-
-private:
-	virtual SkyboxVisibility_t	ComputeSkyboxVisibility();
-
-	ITexture *m_pRenderTarget;
-};
-#endif
-
 
 //-----------------------------------------------------------------------------
 // Shadow depth texture
@@ -771,13 +733,6 @@ static void SetClearColorToFogColor()
 //-----------------------------------------------------------------------------
 // Precache of necessary materials
 //-----------------------------------------------------------------------------
-
-#ifdef HL2_CLIENT_DLL
-CLIENTEFFECT_REGISTER_BEGIN( PrecacheViewRender )
-	CLIENTEFFECT_MATERIAL( "scripted/intro_screenspaceeffect" )
-CLIENTEFFECT_REGISTER_END()
-#endif
-
 CLIENTEFFECT_REGISTER_BEGIN( PrecachePostProcessingEffects )
 	CLIENTEFFECT_MATERIAL( "dev/blurfiltery_and_add_nohdr" )
 	CLIENTEFFECT_MATERIAL( "dev/blurfilterx" )
@@ -786,11 +741,7 @@ CLIENTEFFECT_REGISTER_BEGIN( PrecachePostProcessingEffects )
 	CLIENTEFFECT_MATERIAL( "dev/blurfiltery_nohdr" )
 	CLIENTEFFECT_MATERIAL( "dev/bloomadd" )
 	CLIENTEFFECT_MATERIAL( "dev/downsample" )
-	#ifdef CSTRIKE_DLL
-		CLIENTEFFECT_MATERIAL( "dev/downsample_non_hdr_cstrike" )
-	#else
-		CLIENTEFFECT_MATERIAL( "dev/downsample_non_hdr" )
-	#endif
+	CLIENTEFFECT_MATERIAL( "dev/downsample_non_hdr" )
 	CLIENTEFFECT_MATERIAL( "dev/no_pixel_write" )
 	CLIENTEFFECT_MATERIAL( "dev/lumcompare" )
 	CLIENTEFFECT_MATERIAL( "dev/floattoscreen_combine" )
@@ -885,14 +836,7 @@ void SetupCurrentView( const Vector &vecOrigin, const QAngle &angles, view_id_t 
 	modelinfo->SetViewScreenFadeRange( flScreenFadeMinSize, flScreenFadeMaxSize );
 
 	CMatRenderContextPtr pRenderContext( materials );
-#ifdef PORTAL
-	if ( g_pPortalRender->GetViewRecursionLevel() == 0 )
-	{
-		pRenderContext->SetIntRenderingParameter( INT_RENDERPARM_WRITE_DEPTH_TO_DESTALPHA, ((viewID == VIEW_MAIN) || (viewID == VIEW_3DSKY)) ? 1 : 0 );
-	}
-#else
 	pRenderContext->SetIntRenderingParameter( INT_RENDERPARM_WRITE_DEPTH_TO_DESTALPHA, ((viewID == VIEW_MAIN) || (viewID == VIEW_3DSKY)) ? 1 : 0 );
-#endif
 }
 
 view_id_t CurrentViewID()
@@ -907,11 +851,7 @@ view_id_t CurrentViewID()
 //-----------------------------------------------------------------------------
 bool IsMainView ( view_id_t id )
 {
-#if defined(PORTAL)
-	return ( (id == VIEW_MAIN) || g_pPortalRender->IsPortalViewID( id ) );
-#else
 	return (id == VIEW_MAIN);
-#endif
 }
 
 void FinishCurrentView()
@@ -1054,10 +994,6 @@ void CViewRender::DrawViewModels( const CViewSetup &viewRender, bool drawViewmod
 	VPROF( "CViewRender::DrawViewModel" );
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
 
-#ifdef PORTAL //in portal, we'd like a copy of the front buffer without the gun in it for use with the depth doubler
-	g_pPortalRender->UpdateDepthDoublerTexture( viewRender );
-#endif
-
 	bool bShouldDrawPlayerViewModel = ShouldDrawViewModel( drawViewmodel );
 	bool bShouldDrawToolViewModels = ToolsEnabled();
 
@@ -1090,15 +1026,7 @@ void CViewRender::DrawViewModels( const CViewSetup &viewRender, bool drawViewmod
 
 	render->Push3DView( viewModelSetup, 0, pRTColor, GetFrustum(), pRTDepth );
 
-#ifdef PORTAL //the depth range hack doesn't work well enough for the portal mod (and messing with the depth hack values makes some models draw incorrectly)
-				//step up to a full depth clear if we're extremely close to a portal (in a portal environment)
-	extern bool LocalPlayerIsCloseToPortal( void ); //defined in C_Portal_Player.cpp, abstracting to a single bool function to remove explicit dependence on c_portal_player.h/cpp, you can define the function as a "return true" in other build configurations at the cost of some perf
-	bool bUseDepthHack = !LocalPlayerIsCloseToPortal();
-	if( !bUseDepthHack )
-		pRenderContext->ClearBuffers( false, true, false );
-#else
 	const bool bUseDepthHack = true;
-#endif
 
 	// FIXME: Add code to read the current depth range
 	float depthmin = 0.0f;
@@ -2510,30 +2438,8 @@ void CViewRender::DetermineWaterRenderInfo( const VisibleFogVolumeInfo_t &fogVol
 		return;
 	}
 
-#ifdef _X360
-	bool bForceExpensive = false;
-#else
 	bool bForceExpensive = r_waterforceexpensive.GetBool();
-#endif
 	bool bForceReflectEntities = r_waterforcereflectentities.GetBool();
-
-#ifdef PORTAL
-	switch( g_pPortalRender->ShouldForceCheaperWaterLevel() )
-	{
-	case 0: //force cheap water
-		info.m_bCheapWater = true;
-		return;
-
-	case 1: //downgrade level to "simple reflection"
-		bForceExpensive = false;
-
-	case 2: //downgrade level to "reflect world"
-		bForceReflectEntities = false;
-	
-	default:
-		break;
-	};
-#endif
 
 	// Determine if the water surface is opaque or not
 	info.m_bOpaqueWater = !pWaterMaterial->IsTranslucent();
@@ -2570,11 +2476,7 @@ void CViewRender::DetermineWaterRenderInfo( const VisibleFogVolumeInfo_t &fogVol
 
 	// Unless expensive water is active, reflections are off.
 	bool bLocalReflection;
-#ifdef _X360
-	if( !r_WaterDrawReflection.GetBool() )
-#else
 	if( !bForceExpensive || !r_WaterDrawReflection.GetBool() )
-#endif
 	{
 		bLocalReflection = false;
 	}
@@ -2595,15 +2497,8 @@ void CViewRender::DetermineWaterRenderInfo( const VisibleFogVolumeInfo_t &fogVol
 	// Gary says: I'm reverting this change so that water LOD works on dx9 for ep2.
 
 	// Check if the water is out of the cheap water LOD range; if so, use cheap water
-#ifdef _X360
-	if ( !bForceExpensive && ( bForceCheap || ( fogVolumeInfo.m_flDistanceToWater >= m_flCheapWaterEndDistance ) ) )
-	{
-		return;
-	}
-#else
 	if ( ( (fogVolumeInfo.m_flDistanceToWater >= m_flCheapWaterEndDistance) && !bLocalReflection ) || bForceCheap )
  		return;
-#endif
 	// Get the material that is for the water surface that is visible and check to see
 	// what render targets need to be rendered, if any.
 	if ( !r_WaterDrawRefraction.GetBool() )
@@ -2653,18 +2548,7 @@ void CViewRender::DrawWorldAndEntities( bool bDrawSkybox, const CViewSetup &view
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
 
 	VisibleFogVolumeInfo_t fogVolumeInfo;
-#ifdef PORTAL //in portal, we can't use the fog volume for the camera since it's almost never in the same fog volume as what's in front of the portal
-	if( g_pPortalRender->GetViewRecursionLevel() == 0 )
-	{
-		render->GetVisibleFogVolume( viewIn.origin, &fogVolumeInfo );
-	}
-	else
-	{
-		render->GetVisibleFogVolume( g_pPortalRender->GetExitPortalFogOrigin(), &fogVolumeInfo );
-	}
-#else
 	render->GetVisibleFogVolume( viewIn.origin, &fogVolumeInfo );
-#endif
 
 	WaterRenderInfo_t info;
 	DetermineWaterRenderInfo( fogVolumeInfo, info );
@@ -2741,11 +2625,6 @@ bool DoesViewPlaneIntersectWater( float waterZ, int leafWaterDataID )
 	if ( leafWaterDataID == -1 )
 		return false;
 
-#ifdef PORTAL //when rendering portal views point/plane intersections just don't cut it.
-	if( g_pPortalRender->GetViewRecursionLevel() != 0 )
-		return g_pPortalRender->DoesExitPortalViewIntersectWaterPlane( waterZ, leafWaterDataID );
-#endif
-
 	CMatRenderContextPtr pRenderContext( materials );
 	
 	VMatrix viewMatrix, projectionMatrix, viewProjectionMatrix, inverseViewProjectionMatrix;
@@ -2793,161 +2672,6 @@ bool DoesViewPlaneIntersectWater( float waterZ, int leafWaterDataID )
 	// the engine to find out if the near plane intersects the water volume.
 	return render->DoesBoxIntersectWaterVolume( mins, maxs, leafWaterDataID );
 } 
-
-#ifdef PORTAL 
-
-//-----------------------------------------------------------------------------
-// Purpose: Draw the scene during another draw scene call. We must draw our portals
-//			after opaques but before translucents, so this ViewDrawScene resets the view
-//			and doesn't flag the rendering as ended when it ends.
-// Input  : bDrawSkybox - do we draw the skybox
-//			&view - the camera view to render from
-//			nClearFlags -  how to clear the buffer
-//-----------------------------------------------------------------------------
-void CViewRender::ViewDrawScene_PortalStencil( const CViewSetup &viewIn, ViewCustomVisibility_t *pCustomVisibility )
-{
-	VPROF( "CViewRender::ViewDrawScene_PortalStencil" );
-
-	CViewSetup view( viewIn );
-
-	// Record old view stats
-	Vector vecOldOrigin = CurrentViewOrigin();
-	QAngle vecOldAngles = CurrentViewAngles();
-
-	int iCurrentViewID = g_CurrentViewID;
-	int iRecursionLevel = g_pPortalRender->GetViewRecursionLevel();
-	Assert( iRecursionLevel > 0 );
-
-	//get references to reflection textures
-	CTextureReference pPrimaryWaterReflectionTexture;
-	pPrimaryWaterReflectionTexture.Init( GetWaterReflectionTexture() );
-	CTextureReference pReplacementWaterReflectionTexture;
-	pReplacementWaterReflectionTexture.Init( portalrendertargets->GetWaterReflectionTextureForStencilDepth( iRecursionLevel ) );
-
-	//get references to refraction textures
-	CTextureReference pPrimaryWaterRefractionTexture;
-	pPrimaryWaterRefractionTexture.Init( GetWaterRefractionTexture() );
-	CTextureReference pReplacementWaterRefractionTexture;
-	pReplacementWaterRefractionTexture.Init( portalrendertargets->GetWaterRefractionTextureForStencilDepth( iRecursionLevel ) );
-
-
-	//swap texture contents for the primary render targets with those we set aside for this recursion level
-	if( pReplacementWaterReflectionTexture != NULL )
-		pPrimaryWaterReflectionTexture->SwapContents( pReplacementWaterReflectionTexture );
-
-	if( pReplacementWaterRefractionTexture != NULL )
-		pPrimaryWaterRefractionTexture->SwapContents( pReplacementWaterRefractionTexture );
-
-	bool bDrew3dSkybox = false;
-	SkyboxVisibility_t nSkyboxVisible = SKYBOX_NOT_VISIBLE;
-	int iClearFlags = 0;
-
-	Draw3dSkyboxworld_Portal( view, iClearFlags, bDrew3dSkybox, nSkyboxVisible );
-
-	bool drawSkybox = r_skybox.GetBool();
-	if ( bDrew3dSkybox || ( nSkyboxVisible == SKYBOX_NOT_VISIBLE ) )
-	{
-		drawSkybox = false;
-	}
-
-	//generate unique view ID's for each stencil view
-	view_id_t iNewViewID = (view_id_t)g_pPortalRender->GetCurrentViewId();
-	SetupCurrentView( view.origin, view.angles, (view_id_t)iNewViewID );
-	
-	// update vis data
-	unsigned int visFlags;
-	SetupVis( view, visFlags, pCustomVisibility );
-
-	VisibleFogVolumeInfo_t fogInfo;
-	if( g_pPortalRender->GetViewRecursionLevel() == 0 )
-	{
-		render->GetVisibleFogVolume( view.origin, &fogInfo );
-	}
-	else
-	{
-		render->GetVisibleFogVolume( g_pPortalRender->GetExitPortalFogOrigin(), &fogInfo );
-	}
-
-	WaterRenderInfo_t waterInfo;
-	DetermineWaterRenderInfo( fogInfo, waterInfo );
-
-	if ( waterInfo.m_bCheapWater )
-	{		     
-		cplane_t glassReflectionPlane;
-		if ( IsReflectiveGlassInView( viewIn, glassReflectionPlane ) )
-		{								    
-			CRefPtr<CReflectiveGlassView> pGlassReflectionView = new CReflectiveGlassView( this );
-			pGlassReflectionView->Setup( viewIn, VIEW_CLEAR_DEPTH | VIEW_CLEAR_COLOR | VIEW_CLEAR_OBEY_STENCIL, drawSkybox, fogInfo, waterInfo, glassReflectionPlane );
-			AddViewToScene( pGlassReflectionView );
-
-			CRefPtr<CRefractiveGlassView> pGlassRefractionView = new CRefractiveGlassView( this );
-			pGlassRefractionView->Setup( viewIn, VIEW_CLEAR_DEPTH | VIEW_CLEAR_COLOR | VIEW_CLEAR_OBEY_STENCIL, drawSkybox, fogInfo, waterInfo, glassReflectionPlane );
-			AddViewToScene( pGlassRefractionView );
-		}
-
-		CSimpleWorldView *pClientView = new CSimpleWorldView( this );
-		pClientView->Setup( view, VIEW_CLEAR_OBEY_STENCIL, drawSkybox, fogInfo, waterInfo, pCustomVisibility );
-		AddViewToScene( pClientView );
-		SafeRelease( pClientView );
-	}
-	else
-	{
-		// We can see water of some sort
-		if ( !fogInfo.m_bEyeInFogVolume )
-		{
-			CRefPtr<CAboveWaterView> pAboveWaterView = new CAboveWaterView( this );
-			pAboveWaterView->Setup( viewIn, drawSkybox, fogInfo, waterInfo );
-			AddViewToScene( pAboveWaterView );
-		}
-		else
-		{
-			CRefPtr<CUnderWaterView> pUnderWaterView = new CUnderWaterView( this );
-			pUnderWaterView->Setup( viewIn, drawSkybox, fogInfo, waterInfo );
-			AddViewToScene( pUnderWaterView );
-		}
-	}
-
-	// Disable fog for the rest of the stuff
-	DisableFog();
-
-	CGlowOverlay::DrawOverlays( view.m_bCacheFullSceneState );
-
-	// Draw rain..
-	DrawPrecipitation();
-
-	//prerender version only
-	// issue the pixel visibility tests
-	PixelVisibility_EndCurrentView();
-
-	// Make sure sound doesn't stutter
-	engine->Sound_ExtraUpdate();
-
-	// Debugging info goes over the top
-	CDebugViewRender::Draw3DDebuggingInfo( view );
-
-	// Return to the previous view
-	SetupCurrentView( vecOldOrigin, vecOldAngles, (view_id_t)iCurrentViewID );
-	g_CurrentViewID = iCurrentViewID; //just in case the cast to view_id_t screwed up the id #
-
-
-	//swap back the water render targets
-	if( pReplacementWaterReflectionTexture != NULL )
-		pPrimaryWaterReflectionTexture->SwapContents( pReplacementWaterReflectionTexture );
-
-	if( pReplacementWaterRefractionTexture != NULL )
-		pPrimaryWaterRefractionTexture->SwapContents( pReplacementWaterRefractionTexture );
-}
-
-void CViewRender::Draw3dSkyboxworld_Portal( const CViewSetup &view, int &nClearFlags, bool &bDrew3dSkybox, SkyboxVisibility_t &nSkyboxVisible, ITexture *pRenderTarget ) 
-{ 
-	CRefPtr<CPortalSkyboxView> pSkyView = new CPortalSkyboxView( this ); 
-	if ( ( bDrew3dSkybox = pSkyView->Setup( view, &nClearFlags, &nSkyboxVisible, pRenderTarget ) ) == true )
-	{
-		AddViewToScene( pSkyView );
-	}
-}
-
-#endif //PORTAL
 
 //-----------------------------------------------------------------------------
 // Methods related to controlling the cheap water distance
@@ -3237,10 +2961,6 @@ bool CViewRender::DrawOneMonitor( ITexture *pRenderTarget, int cameraNum, C_Poin
 
 void CViewRender::DrawMonitors( const CViewSetup &cameraView )
 {
-#ifdef PORTAL
-	g_pPortalRender->DrawPortalsToTextures( this, cameraView );
-#endif
-
 #ifdef USE_MONITORS
 
 	// Early out if no cameras
@@ -4464,74 +4184,12 @@ void CRendering3dView::DrawTranslucentRenderables( bool bInSkybox, bool bShadowD
 {
 	const ClientWorldListInfo_t& info = *m_pWorldListInfo;
 
-#ifdef PORTAL //if we're in the portal mod, we need to make a detour so we can render portal views using stencil areas
-	if( ShouldDrawPortals() ) //no recursive stencil views during skybox rendering (although we might be drawing a skybox while already in a recursive stencil view)
-	{
-		int iDrawFlagsBackup = m_DrawFlags;
-
-		if( g_pPortalRender->DrawPortalsUsingStencils( (CViewRender *)m_pMainView ) )// @MULTICORE (toml 8/10/2006): remove this hack cast
-		{
-			m_DrawFlags = iDrawFlagsBackup;
-
-			//reset visibility
-			unsigned int iVisFlags = 0;
-			m_pMainView->SetupVis( *this, iVisFlags, m_pCustomVisibility );		
-
-			//recreate drawlists (since I can't find an easy way to backup the originals)
-			{
-				SafeRelease( m_pWorldRenderList );
-				SafeRelease( m_pWorldListInfo );
-				BuildWorldRenderLists( ((m_DrawFlags & DF_DRAW_ENTITITES) != 0), m_pCustomVisibility ? m_pCustomVisibility->m_iForceViewLeaf : -1, false );
-
-				AssertMsg( m_DrawFlags & DF_DRAW_ENTITITES, "It shouldn't be possible to get here if this wasn't set, needs special case investigation" );
-				for( int i = m_pRenderablesList->m_RenderGroupCounts[RENDER_GROUP_TRANSLUCENT_ENTITY]; --i >= 0; )
-				{
-					m_pRenderablesList->m_RenderGroups[RENDER_GROUP_TRANSLUCENT_ENTITY][i].m_pRenderable->ComputeFxBlend();
-				}
-			}
-
-			if( r_depthoverlay.GetBool() )
-			{
-				CMatRenderContextPtr pRenderContext( materials );
-				ITexture *pDepthTex = GetFullFrameDepthTexture();
-
-				IMaterial *pMaterial = materials->FindMaterial( "debug/showz", TEXTURE_GROUP_OTHER, true );
-				pMaterial->IncrementReferenceCount();
-				IMaterialVar *BaseTextureVar = pMaterial->FindVar( "$basetexture", NULL, false );
-				IMaterialVar *pDepthInAlpha = NULL;
-				if( IsPC() )
-				{
-					pDepthInAlpha = pMaterial->FindVar( "$ALPHADEPTH", NULL, false );
-					pDepthInAlpha->SetIntValue( 1 );
-				}
-
-				BaseTextureVar->SetTextureValue( pDepthTex );
-
-				pRenderContext->OverrideDepthEnable( true, false ); //don't write to depth, or else we'll never see translucents
-				pRenderContext->DrawScreenSpaceQuad( pMaterial );
-				pRenderContext->OverrideDepthEnable( false, true );
-				pMaterial->DecrementReferenceCount();
-			}
-		}
-		else
-		{
-			//done recursing in, time to go back out and do translucents
-			CMatRenderContextPtr pRenderContext( materials );		
-
-			UpdateFullScreenDepthTexture();
-		}
-	}
-#else
 	{
 		//opaques generally write depth, and translucents generally don't.
 		//So immediately after opaques are done is the best time to snap off the depth buffer to a texture.
 		switch ( g_CurrentViewID )
 		{				 
 		case VIEW_MAIN:
-#ifdef _X360
-		case VIEW_INTRO_CAMERA:
-		case VIEW_INTRO_PLAYER:
-#endif
 			UpdateFullScreenDepthTexture();
 			break;
 
@@ -4540,7 +4198,6 @@ void CRendering3dView::DrawTranslucentRenderables( bool bInSkybox, bool bShadowD
 			break;
 		}
 	}
-#endif
 
 	if ( !r_drawtranslucentworld.GetBool() )
 	{
@@ -4748,20 +4405,6 @@ int CRendering3dView::GetDrawFlags()
 void CRendering3dView::SetFogVolumeState( const VisibleFogVolumeInfo_t &fogInfo, bool bUseHeightFog )
 {
 	render->SetFogVolumeState( fogInfo.m_nVisibleFogVolume, bUseHeightFog );
-
-#ifdef PORTAL
-
-	//the idea behind fog shifting is this...
-	//Normal fog simulates the effect of countless tiny particles between your viewpoint and whatever geometry is rendering.
-	//But, when rendering to a portal view, there's a large space between the virtual camera and the portal exit surface.
-	//This space isn't supposed to exist, and therefore has none of the tiny particles that make up fog.
-	//So, we have to shift fog start/end out to align the distances with the portal exit surface instead of the virtual camera to eliminate fog simulation in the non-space
-	if( g_pPortalRender->GetViewRecursionLevel() == 0 )
-		return; //rendering one of the primary views, do nothing
-
-	g_pPortalRender->ShiftFogForExitPortalView();
-
-#endif //#ifdef PORTAL
 }
 
 
@@ -4902,12 +4545,6 @@ void CSkyboxView::DrawInternal( view_id_t iSkyBoxViewID, bool bInvokePreAndPostR
 	// Store off view origin and angles
 	SetupCurrentView( origin, angles, iSkyBoxViewID );
 
-#if defined( _X360 )
-	CMatRenderContextPtr pRenderContext( materials );
-	pRenderContext->PushVertexShaderGPRAllocation( 32 );
-	pRenderContext.SafeRelease();
-#endif
-
 	// Invoke pre-render methods
 	if ( bInvokePreAndPostRender )
 	{
@@ -4947,11 +4584,6 @@ void CSkyboxView::DrawInternal( view_id_t iSkyBoxViewID, bool bInvokePreAndPostR
 	}
 
 	render->PopView( GetFrustum() );
-
-#if defined( _X360 )
-	pRenderContext.GetFrom( materials );
-	pRenderContext->PopVertexShaderGPRAllocation();
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -5004,65 +4636,6 @@ void CSkyboxView::Draw()
 	DrawInternal(VIEW_3DSKY, true, pRTColor, pRTDepth );
 }
 
-
-#ifdef PORTAL
-//-----------------------------------------------------------------------------
-// 
-//-----------------------------------------------------------------------------
-bool CPortalSkyboxView::Setup( const CViewSetup &view, int *pClearFlags, SkyboxVisibility_t *pSkyboxVisible, ITexture *pRenderTarget )
-{
-	if ( !BaseClass::Setup( view, pClearFlags, pSkyboxVisible ) )
-		return false;
-
-	m_pRenderTarget = pRenderTarget;
-	return true;
-}
-
-
-//-----------------------------------------------------------------------------
-// 
-//-----------------------------------------------------------------------------
-SkyboxVisibility_t CPortalSkyboxView::ComputeSkyboxVisibility()
-{
-	return g_pPortalRender->IsSkyboxVisibleFromExitPortal();
-}
-
-
-//-----------------------------------------------------------------------------
-// 
-//-----------------------------------------------------------------------------
-void CPortalSkyboxView::Draw()
-{
-	AssertMsg( (g_pPortalRender->GetViewRecursionLevel() != 0) && g_pPortalRender->IsRenderingPortal(), "This is designed for through-portal views. Use the regular skybox drawing code for primary views" );
-
-	VPROF_BUDGET( "CViewRender::Draw3dSkyboxworld_Portal", "3D Skybox (portal view)" );
-
-	int iCurrentViewID = g_CurrentViewID;
-
-	Frustum FrustumBackup;
-	memcpy( FrustumBackup, GetFrustum(), sizeof( Frustum ) );
-
-	CMatRenderContextPtr pRenderContext( materials );
-
-	bool bClippingEnabled = pRenderContext->EnableClipping( false );
-
-	//NOTE: doesn't magically map to VIEW_3DSKY at (0,0) like PORTAL_VIEWID maps to VIEW_MAIN
-	view_id_t iSkyBoxViewID = (view_id_t)g_pPortalRender->GetCurrentSkyboxViewId();
-
-	bool bInvokePreAndPostRender = ( g_pPortalRender->ShouldUseStencilsToRenderPortals() == false );
-
-	DrawInternal( iSkyBoxViewID, bInvokePreAndPostRender, m_pRenderTarget, NULL );
-
-	pRenderContext->EnableClipping( bClippingEnabled );
-
-	memcpy( GetFrustum(), FrustumBackup, sizeof( Frustum ) );
-	render->OverrideViewFrustum( FrustumBackup );
-
-	g_CurrentViewID = iCurrentViewID;
-}
-#endif // PORTAL
-
-
 //-----------------------------------------------------------------------------
 // 
 //-----------------------------------------------------------------------------
@@ -5099,10 +4672,6 @@ void CShadowDepthView::Draw()
 	CMatRenderContextPtr pRenderContext( materials );
 
 	pRenderContext->ClearColor3ub(0xFF, 0xFF, 0xFF);
-
-#if defined( _X360 )
-	pRenderContext->PushVertexShaderGPRAllocation( 112 ); //almost all work is done in vertex shaders for depth rendering, max out their threads
-#endif
 
 	pRenderContext.SafeRelease();
 
@@ -5161,10 +4730,6 @@ void CShadowDepthView::Draw()
 	}
 
 	render->PopView( GetFrustum() );
-
-#if defined( _X360 )
-	pRenderContext->PopVertexShaderGPRAllocation();
-#endif
 }
 
 
@@ -5193,10 +4758,6 @@ void CFreezeFrameView::Setup( const CViewSetup &shadowViewIn )
 void CFreezeFrameView::Draw( void )
 {
 	CMatRenderContextPtr pRenderContext( materials );
-
-#if defined( _X360 )
-	pRenderContext->PushVertexShaderGPRAllocation( 16 ); //max out pixel shader threads
-#endif
 
 	// we might only need half of the texture if we're rendering in stereo
 	int nTexX0 = 0, nTexY0 = 0;
@@ -5237,10 +4798,6 @@ void CFreezeFrameView::Draw( void )
 
 		pRenderContext->DrawScreenSpaceRectangle( pMaterial, x, y, width, height, 0, 0, width-1, height-1, width, height );
 	}
-
-#if defined( _X360 )
-	pRenderContext->PopVertexShaderGPRAllocation();
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -5505,10 +5062,6 @@ void CBaseWorldView::DrawExecute( float waterHeight, view_id_t viewID, float wat
 
 	CMatRenderContextPtr pRenderContext( materials );
 
-#if defined( _X360 )
-	pRenderContext->PushVertexShaderGPRAllocation( 32 );
-#endif
-
 	ITexture *pSaveFrameBufferCopyTexture = pRenderContext->GetFrameBufferCopyTexture( 0 );
 	if ( engine->GetDXSupportLevel() >= 80 )
 	{
@@ -5564,10 +5117,6 @@ void CBaseWorldView::DrawExecute( float waterHeight, view_id_t viewID, float wat
 	m_DrawFlags = iDrawFlagsBackup;
 
 	g_CurrentViewID = savedViewID;
-
-#if defined( _X360 )
-	pRenderContext->PopVertexShaderGPRAllocation();
-#endif
 }
 
 
@@ -5578,7 +5127,6 @@ void CBaseWorldView::SSAO_DepthPass()
 		return;
 	}
 
-#if 1
 	VPROF_BUDGET( "CSimpleWorldView::SSAO_DepthPass", VPROF_BUDGETGROUP_SHADOW_DEPTH_TEXTURING );
 
 	int savedViewID = g_CurrentViewID;
@@ -5589,11 +5137,6 @@ void CBaseWorldView::SSAO_DepthPass()
 	CMatRenderContextPtr pRenderContext( materials );
 
 	pRenderContext->ClearColor4ub( 255, 255, 255, 255 );
-
-#if defined( _X360 )
-	Assert(0); // rebalance this if we ever use this on 360
-	pRenderContext->PushVertexShaderGPRAllocation( 112 ); //almost all work is done in vertex shaders for depth rendering, max out their threads
-#endif
 
 	pRenderContext.SafeRelease();
 
@@ -5626,36 +5169,17 @@ void CBaseWorldView::SSAO_DepthPass()
 		DrawOpaqueRenderables( DEPTH_MODE_SSA0 );
 	}
 
-#if 0
-	if ( m_bRenderFlashlightDepthTranslucents || r_flashlightdepth_drawtranslucents.GetBool() )
-	{
-		VPROF_BUDGET( "DrawTranslucentRenderables", VPROF_BUDGETGROUP_SHADOW_DEPTH_TEXTURING );
-		DrawTranslucentRenderables( false, true );
-	}
-#endif
-
 	modelrender->ForcedMaterialOverride( 0 );
 
 	m_DrawFlags &= ~DF_SSAO_DEPTH_PASS;
 
 	pRenderContext.GetFrom( materials );
 
-	if( IsX360() )
-	{
-		//Resolve() the depth texture here. Before the pop so the copy will recognize that the resolutions are the same
-		pRenderContext->CopyRenderTargetToTextureEx( NULL, -1, NULL, NULL );
-	}
-
 	render->PopView( GetFrustum() );
-
-#if defined( _X360 )
-	pRenderContext->PopVertexShaderGPRAllocation();
-#endif
 
 	pRenderContext.SafeRelease();
 
 	g_CurrentViewID = savedViewID;
-#endif
 }
 
 
@@ -5753,10 +5277,6 @@ void CSimpleWorldView::Draw()
 	CMatRenderContextPtr pRenderContext( materials );
 	PIXEVENT( pRenderContext, "CSimpleWorldView::Draw" );
 
-#if defined( _X360 )
-	pRenderContext->PushVertexShaderGPRAllocation( 32 ); //lean toward pixel shader threads
-#endif
-
 	pRenderContext.SafeRelease();
 
 	DrawSetup( 0, m_DrawFlags, 0 );
@@ -5784,10 +5304,6 @@ void CSimpleWorldView::Draw()
 
 	pRenderContext.GetFrom( materials );
 	pRenderContext->ClearColor4ub( 0, 0, 0, 255 );
-
-#if defined( _X360 )
-	pRenderContext->PopVertexShaderGPRAllocation();
-#endif
 }
 
 
@@ -5867,11 +5383,6 @@ void CAboveWaterView::Setup( const CViewSetup &viewRender, bool bDrawSkybox, con
 	m_DrawFlags = DF_RENDER_ABOVEWATER | DF_DRAW_ENTITITES;
 	m_ClearFlags = VIEW_CLEAR_DEPTH;
 
-#ifdef PORTAL
-	if( g_pPortalRender->ShouldObeyStencilForClears() )
-		m_ClearFlags |= VIEW_CLEAR_OBEY_STENCIL;
-#endif
-
 	if ( bDrawSkybox )
 	{
 		m_DrawFlags |= DF_DRAWSKYBOX;
@@ -5926,11 +5437,6 @@ void CAboveWaterView::Draw()
 	{
 		m_ClearFlags |= VIEW_CLEAR_COLOR;
 	}
-
-#ifdef PORTAL
-	if( g_pPortalRender->ShouldObeyStencilForClears() )
-		m_ClearFlags |= VIEW_CLEAR_OBEY_STENCIL;
-#endif
 
 	// NOTE!!!!!  YOU CAN ONLY DO THIS IF YOU HAVE HARDWARE USER CLIP PLANES!!!!!!
 	bool bHardwareUserClipPlanes = !g_pMaterialSystemHardwareConfig->UseFastClipping();
@@ -5992,10 +5498,6 @@ void CAboveWaterView::CReflectionView::Setup( bool bReflectEntities )
 //-----------------------------------------------------------------------------
 void CAboveWaterView::CReflectionView::Draw()
 {
-#ifdef PORTAL
-	g_pPortalRender->WaterRenderingHandler_PreReflection();
-#endif
-
 	// Store off view origin and angles and set the new view
 	int nSaveViewID = CurrentViewID();
 	SetupCurrentView( origin, angles, VIEW_REFLECTION );
@@ -6010,11 +5512,6 @@ void CAboveWaterView::CReflectionView::Draw()
 	DrawExecute( GetOuter()->m_fogInfo.m_flWaterHeight, VIEW_REFLECTION, 0.0f );
 
 	r_visocclusion.SetValue( bVisOcclusion );
-	
-#ifdef PORTAL
-	// deal with stencil
-	g_pPortalRender->WaterRenderingHandler_PostReflection();
-#endif
 
 	// finish off the view and restore the previous view.
 	SetupCurrentView( origin, angles, ( view_id_t )nSaveViewID );
@@ -6045,10 +5542,6 @@ void CAboveWaterView::CRefractionView::Setup()
 //-----------------------------------------------------------------------------
 void CAboveWaterView::CRefractionView::Draw()
 {
-#ifdef PORTAL
-	g_pPortalRender->WaterRenderingHandler_PreRefraction();
-#endif
-
 	// Store off view origin and angles and set the new view
 	int nSaveViewID = CurrentViewID();
 	SetupCurrentView( origin, angles, VIEW_REFRACTION );
@@ -6058,11 +5551,6 @@ void CAboveWaterView::CRefractionView::Draw()
 	SetFogVolumeState( GetOuter()->m_fogInfo, true );
 	SetClearColorToFogColor();
 	DrawExecute( GetOuter()->m_waterHeight, VIEW_REFRACTION, GetOuter()->m_waterZAdjust );
-
-#ifdef PORTAL
-	// deal with stencil
-	g_pPortalRender->WaterRenderingHandler_PostRefraction();
-#endif
 
 	// finish off the view.  restore the previous view.
 	SetupCurrentView( origin, angles, ( view_id_t )nSaveViewID );

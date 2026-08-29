@@ -490,10 +490,7 @@ void CGibShooter::InitPointGib( CGib *pGib, const Vector &vecShootDir, float flS
 
 		pGib->m_lifeTime = (m_flGibLife * random->RandomFloat( 0.95, 1.05 ));	// +/- 5%
 
-		// HL1 gibs always die after a certain time, other games have to opt-in
-#ifndef HL1_DLL
 		if( HasSpawnFlags( SF_SHOOTER_STRICT_REMOVE ) )
-#endif
 		{
 			pGib->SetNextThink( gpGlobals->curtime + pGib->m_lifeTime );
 			pGib->SetThink ( &CGib::DieThink );
@@ -568,9 +565,7 @@ CBaseEntity *CGibShooter::SpawnGib( const Vector &vecShootDir, float flSpeed )
 
 					pPhysicsObject->ApplyTorqueCenter( torque );
 
-#ifndef HL1_DLL
 					if( HasSpawnFlags( SF_SHOOTER_STRICT_REMOVE ) )
-#endif
 					{
 						pGib->m_bForceRemove = true;
 						pGib->SetNextThink( gpGlobals->curtime + pGib->m_lifeTime );
@@ -656,22 +651,12 @@ public:
 	int m_nSkin;
 	float m_flGibScale;
 	float m_flGibGravityScale;
-
-#if HL2_EPISODIC
-	float m_flMassOverride;	// allow designer to force a mass for gibs in some cases
-#endif
 };
 
 BEGIN_DATADESC( CEnvShooter )
-
 	DEFINE_KEYFIELD( m_nSkin, FIELD_INTEGER, "skin" ),
 	DEFINE_KEYFIELD( m_flGibScale, FIELD_FLOAT ,"scale" ),
 	DEFINE_KEYFIELD( m_flGibGravityScale, FIELD_FLOAT, "gibgravityscale" ),
-
-#if HL2_EPISODIC
-	DEFINE_KEYFIELD( m_flMassOverride, FIELD_FLOAT, "massoverride" ),
-#endif
-
 END_DATADESC()
 
 
@@ -786,18 +771,6 @@ CGib *CEnvShooter::CreateGib ( void )
 	{
 		pGib->AddEffects( EF_NOSHADOW );
 	}
-
-#if HL2_EPISODIC
-	// if a mass override is set, apply it to the gib
-	if (m_flMassOverride != 0)
-	{
-		IPhysicsObject *pPhys = pGib->VPhysicsGetObject();
-		if (pPhys)
-		{
-			pPhys->SetMass( m_flMassOverride );
-		}
-	}
-#endif
 
 	return pGib;
 }
@@ -1466,7 +1439,6 @@ void CItemSoda::CanTouch ( CBaseEntity *pOther )
 	SetNextThink( gpGlobals->curtime );
 }
 
-#ifndef _XBOX
 //=========================================================
 // func_precipitation - temporary snow solution for first HL2
 // technology demo
@@ -1520,7 +1492,6 @@ void CPrecipitation::Spawn( void )
 
 	m_nRenderMode = kRenderEnvironmental;
 }
-#endif
 
 //-----------------------------------------------------------------------------
 // EnvWind - global wind info

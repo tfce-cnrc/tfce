@@ -1614,11 +1614,9 @@ void CReplayPerformanceEditorPanel::OnTick()
 		if ( nCurTeam < 0 )
 			continue;
 
-#if !defined( CSTRIKE_DLL )
 		int iPlayerClass = pGamePlayerResource->GetPlayerClass( iPlayer );
 		if ( iPlayerClass == REPLAY_CLASS_UNDEFINED )
 			continue;
-#endif
 					 
 		int nCurTeamCount = nTeamCounts[ nCurTeam ];
 		CPlayerCell* pCell = m_pPlayerCells[ nCurTeam ][ nCurTeamCount-1 ];
@@ -1650,12 +1648,6 @@ void CReplayPerformanceEditorPanel::OnTick()
 			pImage->SetSize( 32, 32 );
 			pCell->GetImage()->SetImage( pImage );
 		}
-
-#elif defined( CSTRIKE_DLL )
-		// TODO - create and use class icons
-		char szText[16];
-		V_snprintf( szText, sizeof( szText ), "%i", nTeamCounts[ nCurTeam ] );
-		pCell->SetText( szText );
 #endif
 
 		// Display player name if mouse is over the current cell

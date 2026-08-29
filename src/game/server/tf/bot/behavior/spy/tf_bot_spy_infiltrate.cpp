@@ -201,14 +201,6 @@ bool CTFBotSpyInfiltrate::FindHidingSpot( CTFBot *me )
 	int myTeam = me->GetTeamNumber();
 	const CUtlVector< CTFNavArea * > *enemySpawnExitVector = TheTFNavMesh()->GetSpawnRoomExitAreas( GetEnemyTeam( myTeam ) );
 
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-		// for now, just lurk where we are
-		return false;
-	}
-#endif
-
 	if ( !enemySpawnExitVector || enemySpawnExitVector->Count() == 0 )
 	{
 		if ( tf_bot_debug_spy.GetBool() )

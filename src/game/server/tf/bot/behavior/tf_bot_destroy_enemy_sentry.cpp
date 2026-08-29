@@ -180,16 +180,6 @@ bool CTFBotDestroyEnemySentry::IsPossible( CTFBot *me )
 		return false;
 	}
 
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-		if ( me->GetTeamNumber() == TF_TEAM_PVE_INVADERS )
-		{
-			return false;
-		}
-	}
-#endif
-
 	if ( TFGameRules()->IsMannVsMachineMode() )
 	{
 		if ( me->GetTeamNumber() == TF_TEAM_PVE_INVADERS )
@@ -677,28 +667,10 @@ ActionResult< CTFBot >	CTFBotDestroyEnemySentry::Update( CTFBot *me, float inter
 			return ChangeTo( new CTFBotStickybombSentrygun( me->GetEnemySentry() ), "Destroying sentry with stickies" );
 		}
 
-		if ( me->IsRangeLessThan( attackSpot, 200.0f ) )
+		if ( !me->IsRangeLessThan( attackSpot, 200.0f ) )
 		{
-#ifdef TF_CREEP_MODE
-			if ( m_creepTimer.IsElapsed() )
-			{
-				m_canMove = !m_canMove;
-
-				if ( m_canMove )
-				{
-					m_creepTimer.Start( 0.1f );
-				}
-				else
-				{
-					m_creepTimer.Start( RandomFloat( 0.2f, 0.5f ) );
-				}
-			}
-#endif
-		}
-		else
-		{
-			m_canMove = true;
-		}
+            m_canMove = true;
+        }
 
 		return Continue();
 	}

@@ -722,9 +722,7 @@ C_BaseAnimating::C_BaseAnimating() :
 	m_flModelScale = 1.0f;
 
 	m_iEyeAttachment = 0;
-#ifdef _XBOX
-	m_iAccumulatedBoneMask = 0;
-#endif
+
 	m_pStudioHdr = NULL;
 	m_hStudioHdr = MDLHANDLE_INVALID;
 
@@ -901,13 +899,6 @@ void C_BaseAnimating::RemoveBaseAnimatingInterpolatedVars()
 	RemoveVar( m_flEncodedController, false );
 	RemoveVar( m_flPoseParameter, false );
 
-#ifdef HL2MP
-	// HACK:  Don't want to remove interpolation for predictables in hl2dm, though
-	// The animation state stuff sets the pose parameters -- so they should interp
-	//  but m_flCycle is not touched, so it's only set during prediction (which occurs on tick boundaries)
-	//  and so needs to continue to be interpolated for smooth rendering of the lower body of the local player in third person, etc.
-	if ( !GetPredictable() )
-#endif
 	{
 		RemoveVar( &m_flCycle, false );
 	}
@@ -2658,13 +2649,6 @@ void C_BaseAnimating::CalculateIKLocks( float currentTime )
 		}
 	}
 
-#if defined( HL2_CLIENT_DLL )
-	if (minHeight < FLT_MAX)
-	{
-		input->AddIKGroundContactInfo( entindex(), minHeight, maxHeight );
-	}
-#endif
-
 	CBaseEntity::PopEnableAbsRecomputations();
 	::partition->SuppressLists( curSuppressed, true );
 }
@@ -3595,10 +3579,8 @@ void C_BaseAnimating::DoAnimationEvents( CStudioHdr *pStudioHdr )
 	int nSeqNum = GetSequence();
 	if ( nSeqNum >= nStudioNumSeq )
 	{
-#ifndef HL2MP
 		// This can happen e.g. while reloading Heavy's shotgun, switch to the minigun.
 		Warning( "%s[%d]: Playing sequence %d but there's only %d in total?\n", GetDebugName(), entindex(), nSeqNum, nStudioNumSeq );
-#endif
 		return;
 	}
 
@@ -4010,7 +3992,6 @@ void C_BaseAnimating::FireEvent( const Vector& origin, const QAngle& angles, int
 
 	case CL_EVENT_FOOTSTEP_LEFT:
 		{
-#ifndef HL2MP
 			char pSoundName[256];
 			if ( !options || !options[0] )
 			{
@@ -4030,13 +4011,11 @@ void C_BaseAnimating::FireEvent( const Vector& origin, const QAngle& angles, int
 				Q_snprintf( pSoundName, 256, "%s.FootstepLeft", options );
 			}
 			EmitSound( pSoundName );
-#endif
 		}
 		break;
 
 	case CL_EVENT_FOOTSTEP_RIGHT:
 		{
-#ifndef HL2MP
 			char pSoundName[256];
 			if ( !options || !options[0] )
 			{
@@ -4055,7 +4034,6 @@ void C_BaseAnimating::FireEvent( const Vector& origin, const QAngle& angles, int
 				Q_snprintf( pSoundName, 256, "%s.FootstepRight", options );
 			}
 			EmitSound( pSoundName );
-#endif
 		}
 		break;
 

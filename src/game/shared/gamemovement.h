@@ -283,15 +283,6 @@ protected:
 	int				m_iSpeedCropped;
 
 	float			m_flStuckCheckTime[MAX_PLAYERS_ARRAY_SAFE][2]; // Last time we did a full test
-
-	// special function for teleport-with-duck for episodic
-#ifdef HL2_EPISODIC
-public:
-	void			ForceDuck( void );
-
-#endif
 };
-
-
 
 #endif // GAMEMOVEMENT_H

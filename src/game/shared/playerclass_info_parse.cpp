@@ -106,7 +106,6 @@ void ResetFilePlayerClassInfoDatabase( void )
 #endif
 }
 
-#ifndef _XBOX
 KeyValues* ReadEncryptedKVPlayerClassFile( IFileSystem *pFilesystem, const char *szFilenameWithoutExtension, const unsigned char *pICEKey )
 {
 	Assert( strchr( szFilenameWithoutExtension, '.' ) == NULL );
@@ -161,7 +160,6 @@ KeyValues* ReadEncryptedKVPlayerClassFile( IFileSystem *pFilesystem, const char 
 
 	return pKV;
 }
-#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: Read data on weapon from script file
@@ -227,21 +225,5 @@ void FilePlayerClassInfo_t::Parse( KeyValues *pKeyValuesData, const char *szPlay
 
 	// Select command
 	Q_strncpy( m_szSelectCmd, pKeyValuesData->GetString( "selectcmd", "!! Missing selectcmd on Player Class" ), 32 );
-
-
-#if defined(_DEBUG) && defined(HL2_CLIENT_DLL)
-
-	// Use this for class select keys
-
-	/*
-	// make sure two weapons aren't in the same slot & position
-	if (g_bUsedPlayerClassSlots[iSlot])
-	{
-		Msg( "Weapon slot info: %s (%d, %d)\n", szPrintName, iSlot, iPosition );
-		Warning( "Duplicately assigned weapon to slots in selection hud\n" );
-	}
-	g_bUsedPlayerClassSlots[iSlot][iPosition] = true;
-	*/
-#endif
 }
 

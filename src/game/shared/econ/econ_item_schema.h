@@ -1746,19 +1746,14 @@ inline const CEconStyleInfo *CEconItemDefinition::GetStyleInfo( style_index_t un
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumAttachedModels( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_AttachedModels.Count(); 
-#else
-	return 0;
-#endif
 }
 //-----------------------------------------------------------------------------
 inline attachedmodel_t *CEconItemDefinition::GetAttachedModelData( int iTeam, int iIdx ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	perteamvisuals_t *pVisuals = GetPerTeamVisual(iTeam);
 	Assert( pVisuals );
@@ -1770,27 +1765,19 @@ inline attachedmodel_t *CEconItemDefinition::GetAttachedModelData( int iTeam, in
 		return NULL;
 
 	return &pVisuals->m_AttachedModels[iIdx];
-#else
-	return NULL;
-#endif
 }
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumAttachedModelsFestivized( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	perteamvisuals_t *pVisuals = GetPerTeamVisual(iTeam);
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !pVisuals )
 		return 0;
 	return pVisuals->m_AttachedModelsFestive.Count();
-#else
-	return 0;
-#endif
 }
 //-----------------------------------------------------------------------------
 inline attachedmodel_t *CEconItemDefinition::GetAttachedModelDataFestivized( int iTeam, int iIdx ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	perteamvisuals_t *pVisuals = GetPerTeamVisual(iTeam);
 	Assert( pVisuals );
@@ -1802,26 +1789,18 @@ inline attachedmodel_t *CEconItemDefinition::GetAttachedModelDataFestivized( int
 		return NULL;
 
 	return &pVisuals->m_AttachedModelsFestive[iIdx];
-#else
-	return NULL;
-#endif
 }
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumPlaybackActivities( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_Activities.Count(); 
-#else
-	return 0;
-#endif
 }
 
 inline activity_on_wearable_t *CEconItemDefinition::GetPlaybackActivityData( int iTeam, int iIdx ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	Assert( GetPerTeamVisual(iTeam) );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
@@ -1832,9 +1811,6 @@ inline activity_on_wearable_t *CEconItemDefinition::GetPlaybackActivityData( int
 		return NULL;
 
 	return &GetPerTeamVisual(iTeam)->m_Activities[iIdx];
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1842,18 +1818,13 @@ inline activity_on_wearable_t *CEconItemDefinition::GetPlaybackActivityData( int
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumAnimations( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_Animations.Count(); 
-#else
-	return 0;
-#endif
 }
 inline animation_on_wearable_t *CEconItemDefinition::GetAnimationData( int iTeam, int iIdx ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	Assert( GetPerTeamVisual(iTeam) );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
@@ -1864,9 +1835,6 @@ inline animation_on_wearable_t *CEconItemDefinition::GetAnimationData( int iTeam
 		return NULL;
 
 	return &GetPerTeamVisual(iTeam)->m_Animations[iIdx];
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1874,14 +1842,10 @@ inline animation_on_wearable_t *CEconItemDefinition::GetAnimationData( int iTeam
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumPlayerPoseParameters( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_PlayerPoseParams.Count(); 
-#else
-	return 0;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1889,7 +1853,6 @@ inline int CEconItemDefinition::GetNumPlayerPoseParameters( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline poseparamtable_t *CEconItemDefinition::GetPlayerPoseParameters( int iTeam, int iIdx ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
@@ -1898,9 +1861,6 @@ inline poseparamtable_t *CEconItemDefinition::GetPlayerPoseParameters( int iTeam
 		return NULL;
 
 	return &GetPerTeamVisual(iTeam)->m_PlayerPoseParams[iIdx];
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1908,14 +1868,10 @@ inline poseparamtable_t *CEconItemDefinition::GetPlayerPoseParameters( int iTeam
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumItemPoseParameters( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_ItemPoseParams.Count(); 
-#else
-	return 0;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1923,7 +1879,6 @@ inline int CEconItemDefinition::GetNumItemPoseParameters( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline poseparamtable_t *CEconItemDefinition::GetItemPoseParameters( int iTeam, int iIdx ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
@@ -1932,9 +1887,6 @@ inline poseparamtable_t *CEconItemDefinition::GetItemPoseParameters( int iTeam, 
 		return NULL;
 
 	return &GetPerTeamVisual(iTeam)->m_ItemPoseParams[iIdx];
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1942,14 +1894,10 @@ inline poseparamtable_t *CEconItemDefinition::GetItemPoseParameters( int iTeam, 
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumAttachedParticles( int iTeam ) const
 { 
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_AttachedParticles.Count(); 
-#else
-	return 0;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1957,7 +1905,6 @@ inline int CEconItemDefinition::GetNumAttachedParticles( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline attachedparticlesystem_t *CEconItemDefinition::GetAttachedParticleData( int iTeam, int iIdx ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	Assert( GetPerTeamVisual(iTeam) );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
@@ -1968,9 +1915,6 @@ inline attachedparticlesystem_t *CEconItemDefinition::GetAttachedParticleData( i
 		return NULL;
 
 	return &GetPerTeamVisual(iTeam)->m_AttachedParticles[iIdx];
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1978,14 +1922,10 @@ inline attachedparticlesystem_t *CEconItemDefinition::GetAttachedParticleData( i
 //-----------------------------------------------------------------------------
 inline const char *CEconItemDefinition::GetMaterialOverride( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
 	return GetPerTeamVisual(iTeam)->pszMaterialOverride;
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1993,14 +1933,10 @@ inline const char *CEconItemDefinition::GetMaterialOverride( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline const char *CEconItemDefinition::GetMuzzleFlash( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
 	return GetPerTeamVisual(iTeam)->pszMuzzleFlash;
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2008,14 +1944,10 @@ inline const char *CEconItemDefinition::GetMuzzleFlash( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline const char *CEconItemDefinition::GetTracerEffect( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
 	return GetPerTeamVisual(iTeam)->pszTracerEffect;
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2023,14 +1955,10 @@ inline const char *CEconItemDefinition::GetTracerEffect( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline const char *CEconItemDefinition::GetParticleEffect( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
 	return GetPerTeamVisual(iTeam)->pszParticleEffect;
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2038,14 +1966,10 @@ inline const char *CEconItemDefinition::GetParticleEffect( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetHiddenParentBodygroup( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return -1;
 	return GetPerTeamVisual(iTeam)->iHideParentBodyGroup;
-#else
-	return -1;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2053,14 +1977,10 @@ inline int CEconItemDefinition::GetHiddenParentBodygroup( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumModifiedBodyGroups( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return -1;
 	return GetPerTeamVisual(iTeam)->m_Maps.m_ModifiedBodyGroupNames.Count();
-#else
-	return -1;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2068,15 +1988,11 @@ inline int CEconItemDefinition::GetNumModifiedBodyGroups( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline const char* CEconItemDefinition::GetModifiedBodyGroup( int iTeam, int i, int& body ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
 	body = GetPerTeamVisual(iTeam)->m_Maps.m_ModifiedBodyGroupNames[i];
 	return GetPerTeamVisual(iTeam)->m_Maps.m_ModifiedBodyGroupNames.GetElementName(i);
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2084,14 +2000,10 @@ inline const char* CEconItemDefinition::GetModifiedBodyGroup( int iTeam, int i, 
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetNumCodeControlledBodyGroups( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return -1;
 	return GetPerTeamVisual(iTeam)->m_Maps.m_CodeControlledBodyGroupNames.Count();
-#else
-	return -1;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2099,15 +2011,11 @@ inline int CEconItemDefinition::GetNumCodeControlledBodyGroups( int iTeam ) cons
 //-----------------------------------------------------------------------------
 inline const char* CEconItemDefinition::GetCodeControlledBodyGroup( int iTeam, int i, codecontrolledbodygroupdata_t &ccbgd ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
 	ccbgd = GetPerTeamVisual(iTeam)->m_Maps.m_CodeControlledBodyGroupNames[i];
 	return GetPerTeamVisual(iTeam)->m_Maps.m_CodeControlledBodyGroupNames.GetElementName(i);
-#else
-	return NULL;
-#endif
 }
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
@@ -2142,14 +2050,10 @@ inline const char* CEconItemDefinition::GetStyleInventoryImage( style_index_t un
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetViewmodelBodygroupOverride( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_iViewModelBodyGroupOverride;
-#else
-	return 0;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2157,14 +2061,10 @@ inline int CEconItemDefinition::GetViewmodelBodygroupOverride( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetViewmodelBodygroupStateOverride( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_iViewModelBodyGroupStateOverride;
-#else
-	return 0;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2172,14 +2072,10 @@ inline int CEconItemDefinition::GetViewmodelBodygroupStateOverride( int iTeam ) 
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetWorldmodelBodygroupOverride( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_iWorldModelBodyGroupOverride;
-#else
-	return 0;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2187,14 +2083,10 @@ inline int CEconItemDefinition::GetWorldmodelBodygroupOverride( int iTeam ) cons
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetWorldmodelBodygroupStateOverride( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return 0;
 	return GetPerTeamVisual(iTeam)->m_iWorldModelBodyGroupStateOverride;
-#else
-	return 0;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2202,14 +2094,10 @@ inline int CEconItemDefinition::GetWorldmodelBodygroupStateOverride( int iTeam )
 //-----------------------------------------------------------------------------
 inline bool CEconItemDefinition::UsesPerClassBodygroups( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return false;
 	return GetPerTeamVisual(iTeam)->bUsePerClassBodygroups;
-#else
-	return false;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2217,16 +2105,12 @@ inline bool CEconItemDefinition::UsesPerClassBodygroups( int iTeam ) const
 //-----------------------------------------------------------------------------
 inline const char *CEconItemDefinition::GetCustomSound( int iTeam, int iSound ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
 	if ( iSound < 0 || iSound >= MAX_VISUALS_CUSTOM_SOUNDS )
 		return NULL;
 	return GetPerTeamVisual(iTeam)->pszCustomSounds[iSound];
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2234,16 +2118,12 @@ inline const char *CEconItemDefinition::GetCustomSound( int iTeam, int iSound ) 
 //-----------------------------------------------------------------------------
 inline const char *CEconItemDefinition::GetWeaponReplacementSound( int iTeam, /* WeaponSound_t */ int iSound ) const
 {
-#ifndef CSTRIKE_DLL
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
 		return NULL;
 	if ( iSound < 0 || iSound >= NUM_SHOOT_SOUND_TYPES )
 		return NULL;
 	return GetPerTeamVisual(iTeam)->pszWeaponSoundReplacements[iSound];
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2251,7 +2131,6 @@ inline const char *CEconItemDefinition::GetWeaponReplacementSound( int iTeam, /*
 //-----------------------------------------------------------------------------
 inline int CEconItemDefinition::GetBestVisualTeamData( int iTeam ) const
 {
-#ifndef CSTRIKE_DLL
 	Assert( iTeam >= 0 && iTeam < TEAM_VISUAL_SECTIONS );
 	// If we don't have data for the specified team, try to fall back to the base
 	//	if ( !GetStaticData() )
@@ -2259,9 +2138,6 @@ inline int CEconItemDefinition::GetBestVisualTeamData( int iTeam ) const
 	if ( (iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS) || (iTeam > 0 && !GetPerTeamVisual(iTeam)) )
 		return 0;
 	return iTeam;
-#else
-	return 0;
-#endif
 }
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
 
