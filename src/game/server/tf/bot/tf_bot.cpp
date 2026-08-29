@@ -3254,24 +3254,6 @@ void CTFBot::EquipBestWeaponForThreat( const CKnownEntity *threat )
 {
 	if ( EquipRequiredWeapon() )
 		return;
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-		if ( HasAttribute( CTFBot::AGGRESSIVE ) )
-		{
-			// mobs never equip other weapons
-			return;
-		}
-
-		if ( GetPlayerClass()->GetClassIndex() == TF_CLASS_DEMOMAN && !IsInASquad() )
-		{
-			// wandering demomen use stickies only
-			Weapon_Switch( Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
-			return;
-		}
-	}
-#endif // TF_RAID_MODE
 	 
 	CTFWeaponBase *primary = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_PRIMARY ) );
 	if ( !IsCombatWeapon( primary ) )

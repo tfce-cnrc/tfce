@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#if defined( WIN32 ) && !defined( _X360 )
+#if defined( WIN32 )
 #include "winlite.h"
 #include <WinInet.h>
 #endif

@@ -208,19 +208,11 @@ bool CTFBotSniperAttack::IsImmediateThreat( const CBaseCombatCharacter *subject,
 		}
 	}
 
-#ifdef TF_RAID_MODE
-	if ( !TFGameRules()->IsRaidMode() )
-	{
-	}
-	else
-#endif // TF_RAID_MODE
-	{
-		if ( player->IsPlayerClass( TF_CLASS_MEDIC ) )
-		{
-			// always try to kill these guys first
-			return true;
-		}
-	}
+    if ( player->IsPlayerClass( TF_CLASS_MEDIC ) )
+    {
+        // always try to kill these guys first
+        return true;
+    }
 
 	return false;
 }

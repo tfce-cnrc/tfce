@@ -378,10 +378,6 @@ CHud gHUD;  // global HUD object
 
 DECLARE_MESSAGE(gHUD, ResetHUD);
 
-#ifdef CSTRIKE_DLL
-DECLARE_MESSAGE(gHUD, SendAudio);
-#endif
-
 CHud::CHud()
 {
 	SetDefLessFunc( m_RenderGroups );
@@ -396,10 +392,6 @@ void CHud::Init( void )
 {
 	HOOK_HUD_MESSAGE( gHUD, ResetHUD );
 	
-#ifdef CSTRIKE_DLL
-	HOOK_HUD_MESSAGE( gHUD, SendAudio );
-#endif
-
 	InitFonts();
 
 	// Create all the Hud elements
@@ -934,11 +926,7 @@ void CHud::RemoveHudElement( CHudElement *pHudElement )
 //-----------------------------------------------------------------------------
 float CHud::GetSensitivity( void )
 {
-#ifndef _X360
 	return m_flMouseSensitivity;
-#else
-	return 1.0f;
-#endif
 }
 
 float CHud::GetFOVSensitivityAdjust()

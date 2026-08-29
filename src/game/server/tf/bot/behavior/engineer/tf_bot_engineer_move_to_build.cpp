@@ -20,8 +20,6 @@
 #include "bot/behavior/engineer/tf_bot_engineer_build_teleport_exit.h"
 #include "trigger_area_capture.h"
 
-#include "raid/tf_raid_logic.h"
-
 
 extern ConVar tf_bot_path_lookahead_range;
 
@@ -298,21 +296,6 @@ void CTFBotEngineerMoveToBuild::SelectBuildLocation( CTFBot *me )
 ActionResult< CTFBot >	CTFBotEngineerMoveToBuild::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
 	m_path.SetMinLookAheadDistance( me->GetDesiredPathLookAheadRange() );
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-		if ( me->GetHomeArea() && TFGameRules()->GetRaidLogic() )
-		{
-			// try to pick a new area
-			CTFNavArea *sentryArea = TFGameRules()->GetRaidLogic()->SelectRaidSentryArea();
-			if ( sentryArea )
-			{
-				me->SetHomeArea( sentryArea );
-			}
-		}
-	}
-#endif // TF_RAID_MODE
 
 	SelectBuildLocation( me );
 

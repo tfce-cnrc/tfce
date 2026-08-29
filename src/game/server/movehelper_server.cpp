@@ -353,27 +353,6 @@ bool CMoveHelperServer::PlayerFallingDamage( void )
 		{
 			StartSound( m_pHostPlayer->GetAbsOrigin(), "Player.FallDamage" );
 		}
-
-        //=============================================================================
-        // HPE_BEGIN:
-        // [dwenger] Needed for fun-fact implementation
-        //=============================================================================
-
-#ifdef CSTRIKE_DLL
-
-        // Increment the stat for fall damage
-        CCSPlayer*  pPlayer = ToCSPlayer(m_pHostPlayer);
-
-        if ( pPlayer )
-        {
-            CCS_GameStats.IncrementStat( pPlayer, CSSTAT_FALL_DAMAGE, (int)flFallDamage );
-        }
-
-#endif
-        //=============================================================================
-        // HPE_END
-        //=============================================================================
-
     }
 
 	if ( m_pHostPlayer->m_iHealth <= 0 )

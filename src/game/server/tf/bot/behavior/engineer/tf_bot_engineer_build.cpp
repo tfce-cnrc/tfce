@@ -17,8 +17,6 @@
 #include "bot/behavior/engineer/tf_bot_engineer_move_to_build.h"
 
 
-#include "raid/tf_raid_logic.h"
-
 // this was useful when engineers build at their normal (slow) rate to make sure initial sentries get built in time
 ConVar tf_raid_engineer_infinte_metal( "tf_raid_engineer_infinte_metal", "1", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 

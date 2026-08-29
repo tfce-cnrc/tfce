@@ -304,12 +304,7 @@ void CNPC_Furniture::Precache( void )
 //-----------------------------------------------------------------------------
 int	CNPC_Furniture::ObjectCaps( void ) 
 { 
-	// HL2 furniture transitions
-#ifdef HL2_DLL
-	return CAI_BaseNPC::ObjectCaps(); 
-#else
 	return (CAI_BaseNPC::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); 
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -334,35 +329,7 @@ Class_T CNPC_Furniture::Classify ( void )
 //------------------------------------------------------------------------------
 bool CNPC_Furniture::CreateVPhysics( void )
 {
-#ifndef HL2_DLL
 	return false;
-#endif
-
-	if ( !m_BoneFollowerManager.GetNumBoneFollowers() )
-	{
-		KeyValues *modelKeyValues = new KeyValues("");
-		if ( modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
-		{
-			// Do we have a bone follower section?
-			KeyValues *pkvBoneFollowers = modelKeyValues->FindKey("bone_followers");
-			if ( pkvBoneFollowers )
-			{
-				// Loop through the list and create the bone followers
-				KeyValues *pBone = pkvBoneFollowers->GetFirstSubKey();
-				while ( pBone )
-				{
-					// Add it to the list
-					const char *pBoneName = pBone->GetString();
-					m_BoneFollowerManager.AddBoneFollower( this, pBoneName );
-
-					pBone = pBone->GetNextKey();
-				}
-			}
-		}
-		modelKeyValues->deleteThis();
-	}
-
-	return true;
 }
 
 void CNPC_Furniture::InputDisablePlayerCollision( inputdata_t &inputdata )

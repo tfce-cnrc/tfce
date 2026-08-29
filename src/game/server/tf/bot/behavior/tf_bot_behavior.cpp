@@ -26,7 +26,6 @@
 #include "bot/behavior/nav_entities/tf_bot_nav_ent_wait.h"
 #include "bot/behavior/tf_bot_tactical_monitor.h"
 #include "bot/behavior/tf_bot_taunt.h"
-#include "bot/behavior/scenario/creep_wave/tf_bot_creep_wave.h"
 #include "player_vs_environment/tf_population_manager.h"
 
 
@@ -81,15 +80,6 @@ ActionResult< CTFBot >	CTFBotMainAction::OnStart( CTFBot *me, Action< CTFBot > *
 	{
 		return ChangeTo( new CTFBotDead, "I'm actually dead" );
 	}
-
-#ifdef TF_CREEP_MODE
-	if ( TFGameRules()->IsCreepWaveMode() )
-	{
-		return ChangeTo( new CTFBotCreepWave, "I'm a creep" );
-	}
-#endif // TF_CREEP_MODE
-
-
 
 	return Continue();
 }
@@ -1593,12 +1583,6 @@ void CTFBotMainAction::Dodge( CTFBot *me )
 	{
 		return;
 	}
-
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-		return;
-#endif // TF_RAID_MODE
 
 	const CKnownEntity *threat = me->GetVisionInterface()->GetPrimaryKnownThreat();
 	if ( threat && threat->IsVisibleRecently() )

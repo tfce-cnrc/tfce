@@ -80,11 +80,7 @@ void C_BaseCombatWeapon::NotifyShouldTransmit( ShouldTransmitState_t state )
 //-----------------------------------------------------------------------------
 static inline bool ShouldDrawLocalPlayerViewModel( void )
 {
-#if defined( PORTAL )
-	return false;
-#else
 	return !C_BasePlayer::ShouldDrawLocalPlayer();
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -519,18 +515,6 @@ int C_BaseCombatWeapon::CalcOverrideModelIndex()
 
 bool C_BaseCombatWeapon::PredictionErrorShouldResetLatchedForAllPredictables( void )
 {
-#ifdef HL2MP
-	// misyl: Although I have tried to fix many of the pred errors in HL2MP.
-	// Still many remain, and many things remain unpredictable without a rewrite of the weapon code.
-	//
-	// As a workaround, if this weapon is not tangible (ie. has an owner/in inventory).
-	// Don't reset every latched var for every predictable ever if we have a pred error on a weapon.
-	//
-	// This might be useful for other games as well, but needs wider testing there.
-	if ( GetOwner() )
-		return false;
-#endif
-
 	return BaseClass::PredictionErrorShouldResetLatchedForAllPredictables();
 }
 

@@ -35,10 +35,6 @@
 #include "gameinterface.h"
 #include "ilagcompensationmanager.h"
 
-#ifdef HL2_DLL
-#include "hl2_player.h"
-#endif
-
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -386,7 +382,7 @@ bool CBaseTrigger::PassesTriggerFilters(CBaseEntity *pOther)
 		(HasSpawnFlags(SF_TRIGGER_ALLOW_NPCS) && (pOther->GetFlags() & FL_NPC)) ||
 		(HasSpawnFlags(SF_TRIGGER_ALLOW_PUSHABLES) && FClassnameIs(pOther, "func_pushable")) ||
 		(HasSpawnFlags(SF_TRIGGER_ALLOW_PHYSICS) && pOther->GetMoveType() == MOVETYPE_VPHYSICS) 
-#if defined( HL2_EPISODIC ) || defined( TF_DLL )		
+#if defined( TF_DLL )		
 		||
 		(	HasSpawnFlags(SF_TRIG_TOUCH_DEBRIS) && 
 			(pOther->GetCollisionGroup() == COLLISION_GROUP_DEBRIS ||
@@ -1652,10 +1648,7 @@ void CChangeLevel::ChangeLevelNow( CBaseEntity *pActivator )
 			if ( !playerInPVS )
 			{
 				Warning( "Player isn't in the landmark's (%s) PVS, aborting\n", m_szLandmarkName );
-#ifndef HL1_DLL
-				// HL1 works even with these errors!
 				return;
-#endif
 			}
 		}
 	}
@@ -2299,19 +2292,6 @@ void CTriggerPush::Touch( CBaseEntity *pOther )
 
 	default:
 		{
-#if defined( HL2_DLL )
-			// HACK HACK  HL2 players on ladders will only be disengaged if the sf is set, otherwise no push occurs.
-			if ( pOther->IsPlayer() && 
-				 pOther->GetMoveType() == MOVETYPE_LADDER )
-			{
-				if ( !HasSpawnFlags(SF_TRIG_PUSH_AFFECT_PLAYER_ON_LADDER) )
-				{
-					// Ignore the push
-					return;
-				}
-			}
-#endif
-
 			Vector vecPush = (m_flPushSpeed * vecAbsDir);
 			if ( ( pOther->GetFlags() & FL_BASEVELOCITY ) && !lagcompensation->IsCurrentlyDoingLagCompensation() )
 			{
@@ -2324,16 +2304,6 @@ void CTriggerPush::Touch( CBaseEntity *pOther )
 				origin.z += 1.0f;
 				pOther->SetAbsOrigin( origin );
 			}
-
-#ifdef HL1_DLL
-			// Apply the z velocity as a force so it counteracts gravity properly
-			Vector vecImpulse( 0, 0, vecPush.z * 0.025 );//magic hack number
-
-			pOther->ApplyAbsVelocityImpulse( vecImpulse );
-
-			// apply x, y as a base velocity so we travel at constant speed on conveyors
-			vecPush.z = 0;
-#endif			
 
 			pOther->SetBaseVelocity( vecPush );
 			pOther->AddFlag( FL_BASEVELOCITY );
@@ -2432,19 +2402,11 @@ void CTriggerTeleport::Touch( CBaseEntity *pOther )
 	const QAngle *pAngles = NULL;
 	Vector *pVelocity = NULL;
 
-#ifdef HL1_DLL
-	Vector vecZero(0,0,0);		
-#endif
-
 	if (!pentLandmark && !HasSpawnFlags(SF_TELEPORT_PRESERVE_ANGLES) )
 	{
 		pAngles = &pentTarget->GetAbsAngles();
 
-#ifdef HL1_DLL
-		pVelocity = &vecZero;
-#else
 		pVelocity = NULL;	//BUGBUG - This does not set the player's velocity to zero!!!
-#endif
 	}
 
 	tmp += vecLandmarkOffset;
@@ -2894,26 +2856,12 @@ private:
 	int	  m_iAttachmentIndex;
 	bool  m_bSnapToGoal;
 
-#if HL2_EPISODIC
-	bool  m_bInterpolatePosition;
-
-	// these are interpolation vars used for interpolating the camera over time
-	Vector m_vStartPos, m_vEndPos;
-	float m_flInterpStartTime;
-
-	const static float kflPosInterpTime; // seconds
-#endif
-
 	int   m_nPlayerButtons;
 	int m_nOldTakeDamage;
 
 private:
 	COutputEvent m_OnEndFollow;
 };
-
-#if HL2_EPISODIC
-const float CTriggerCamera::kflPosInterpTime = 2.0f;
-#endif
 
 LINK_ENTITY_TO_CLASS( point_viewcontrol, CTriggerCamera );
 
@@ -2936,12 +2884,6 @@ BEGIN_DATADESC( CTriggerCamera )
 	DEFINE_KEYFIELD( m_iszTargetAttachment, FIELD_STRING, "targetattachment" ),
 	DEFINE_FIELD( m_iAttachmentIndex, FIELD_INTEGER ),
 	DEFINE_FIELD( m_bSnapToGoal, FIELD_BOOLEAN ),
-#if HL2_EPISODIC
-	DEFINE_KEYFIELD( m_bInterpolatePosition, FIELD_BOOLEAN, "interpolatepositiontoplayer" ),
-	DEFINE_FIELD( m_vStartPos, FIELD_VECTOR ),
-	DEFINE_FIELD( m_vEndPos, FIELD_VECTOR ),
-	DEFINE_FIELD( m_flInterpStartTime, FIELD_TIME ),
-#endif
 	DEFINE_FIELD( m_nPlayerButtons, FIELD_INTEGER ),
 	DEFINE_FIELD( m_nOldTakeDamage, FIELD_INTEGER ),
 
@@ -3168,23 +3110,6 @@ void CTriggerCamera::Enable( void )
 		m_flStopTime += m_pPath->GetDelay();
 	}
 
-
-	// copy over player information. If we're interpolating from
-	// the player position, do something more elaborate.
-#if HL2_EPISODIC
-	if (m_bInterpolatePosition)
-	{
-		// initialize the values we'll spline between
-		m_vStartPos = m_hPlayer->EyePosition();
-		m_vEndPos = GetAbsOrigin();
-		m_flInterpStartTime = gpGlobals->curtime;
-		UTIL_SetOrigin( this, m_hPlayer->EyePosition() );
-		SetLocalAngles( QAngle( m_hPlayer->GetLocalAngles().x, m_hPlayer->GetLocalAngles().y, 0 ) );
-
-		SetAbsVelocity( vec3_origin );
-	}
-	else
-#endif
 	if (HasSpawnFlags(SF_CAMERA_PLAYER_POSITION ) )
 	{
 		UTIL_SetOrigin( this, m_hPlayer->EyePosition() );
@@ -3387,15 +3312,9 @@ void CTriggerCamera::Move()
 		}
 	}
 
-	// In vanilla HL2, the camera is either on a path, or doesn't move. In episodic
-	// we add the capacity for interpolation to the start point. 
-#if HL2_EPISODIC
-	if (m_pPath)
-#else
 	// Not moving on a path, return
 	if (!m_pPath)
 		return;
-#endif
 	{
 		// Subtract movement from the previous frame
 		m_moveDistance -= m_flSpeed * gpGlobals->frametime;
@@ -3432,30 +3351,6 @@ void CTriggerCamera::Move()
 		float fraction = 2 * gpGlobals->frametime;
 		SetAbsVelocity( ((m_vecMoveDir * m_flSpeed) * fraction) + (GetAbsVelocity() * (1-fraction)) );
 	}
-#if HL2_EPISODIC
-	else if (m_bInterpolatePosition)
-	{
-		// get the interpolation parameter [0..1]
-		float tt = (gpGlobals->curtime - m_flInterpStartTime) / kflPosInterpTime;
-		if (tt >= 1.0f)
-		{
-			// we're there, we're done
-			UTIL_SetOrigin( this, m_vEndPos );
-			SetAbsVelocity( vec3_origin );
-
-			m_bInterpolatePosition = false;
-		}
-		else
-		{
-			Assert(tt >= 0);
-
-			Vector nextPos = ( (m_vEndPos - m_vStartPos) * SimpleSpline(tt) ) + m_vStartPos;
-			// rather than stomping origin, set the velocity so that we get there in the proper time
-			Vector desiredVel = (nextPos - GetAbsOrigin()) * (1.0f / gpGlobals->frametime);
-			SetAbsVelocity( desiredVel );
-		}
-	}
-#endif
 }
 
 
@@ -4541,9 +4436,7 @@ public:
 private:
 	IPhysicsMotionController	*m_pController;
 
-#ifndef _XBOX
 	EntityParticleTrailInfo_t	m_ParticleTrail;
-#endif //!_XBOX
 
 	float						m_gravityScale;
 	float						m_addAirDensity;
@@ -4565,9 +4458,7 @@ private:
 //------------------------------------------------------------------------------
 BEGIN_DATADESC( CTriggerVPhysicsMotion )
 	DEFINE_PHYSPTR( m_pController ),
-#ifndef _XBOX
 	DEFINE_EMBEDDED( m_ParticleTrail ),
-#endif //!_XBOX
 	DEFINE_INPUT( m_gravityScale, FIELD_FLOAT, "SetGravityScale" ),
 	DEFINE_INPUT( m_addAirDensity, FIELD_FLOAT, "SetAdditionalAirDensity" ),
 	DEFINE_INPUT( m_linearLimit, FIELD_FLOAT, "SetVelocityLimit" ),
@@ -4602,12 +4493,10 @@ void CTriggerVPhysicsMotion::Spawn()
 //------------------------------------------------------------------------------
 void CTriggerVPhysicsMotion::Precache()
 {
-#ifndef _XBOX
 	if ( m_ParticleTrail.m_strMaterialName != NULL_STRING )
 	{
 		PrecacheMaterial( STRING(m_ParticleTrail.m_strMaterialName) ); 
 	}
-#endif //!_XBOX
 }
 
 //------------------------------------------------------------------------------
@@ -4699,12 +4588,10 @@ void CTriggerVPhysicsMotion::StartTouch( CBaseEntity *pOther )
 	}
 
 	// Don't show these particles on the XBox
-#ifndef _XBOX
 	if ( m_ParticleTrail.m_strMaterialName != NULL_STRING )
 	{
 		CEntityParticleTrail::Create( pOther, m_ParticleTrail, this ); 
 	}
-#endif
 
 	if ( pOther->GetBaseAnimating() && pOther->GetBaseAnimating()->IsRagdoll() )
 	{
@@ -4735,12 +4622,10 @@ void CTriggerVPhysicsMotion::EndTouch( CBaseEntity *pOther )
 		m_pController->DetachObject( event.pObject );
 	}
 
-#ifndef _XBOX
 	if ( m_ParticleTrail.m_strMaterialName != NULL_STRING )
 	{
 		CEntityParticleTrail::Destroy( pOther, m_ParticleTrail ); 
 	}
-#endif //!_XBOX
 
 	if ( pOther->GetBaseAnimating() && pOther->GetBaseAnimating()->IsRagdoll() )
 	{
@@ -4974,73 +4859,6 @@ void CTriggerApplyImpulse::InputApplyImpulse( inputdata_t& )
 	}
 }
 
-#ifdef HL1_DLL
-//----------------------------------------------------------------------------------
-// func_friction
-//----------------------------------------------------------------------------------
-class CFrictionModifier : public CBaseTrigger
-{
-	DECLARE_CLASS( CFrictionModifier, CBaseTrigger );
-
-public:
-	void		Spawn( void );
-	bool		KeyValue( const char *szKeyName, const char *szValue );
-
-	virtual void StartTouch(CBaseEntity *pOther);
-	virtual void EndTouch(CBaseEntity *pOther);
-
-	virtual int	ObjectCaps( void ) { return CBaseEntity::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
-	float		m_frictionFraction;
-
-	DECLARE_DATADESC();
-
-};
-
-LINK_ENTITY_TO_CLASS( func_friction, CFrictionModifier );
-
-BEGIN_DATADESC( CFrictionModifier )
-	DEFINE_FIELD( m_frictionFraction, FIELD_FLOAT ),
-END_DATADESC()
-
-// Modify an entity's friction
-void CFrictionModifier::Spawn( void )
-{
-	BaseClass::Spawn();
-
-	InitTrigger();
-}
-
-// Sets toucher's friction to m_frictionFraction (1.0 = normal friction)
-bool CFrictionModifier::KeyValue( const char *szKeyName, const char *szValue )
-{
-	if (FStrEq(szKeyName, "modifier"))
-	{
-		m_frictionFraction = atof(szValue) / 100.0;
-	}
-	else
-	{
-		BaseClass::KeyValue( szKeyName, szValue );
-	}
-	return true;
-}
-
-void CFrictionModifier::StartTouch( CBaseEntity *pOther )
-{
-	if ( !pOther->IsPlayer() )		// ignore player
-	{
-		pOther->SetFriction( m_frictionFraction );
-	}
-}
-
-void CFrictionModifier::EndTouch( CBaseEntity *pOther )
-{
-	if ( !pOther->IsPlayer() )		// ignore player
-	{
-		pOther->SetFriction( 1.0f );
-	}
-}
-
-#endif //HL1_DLL
 
 bool IsTriggerClass( CBaseEntity *pEntity )
 {

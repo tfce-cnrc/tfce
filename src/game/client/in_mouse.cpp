@@ -6,7 +6,7 @@
 // $Date:         $
 // $NoKeywords: $
 //===========================================================================//
-#if defined( WIN32 ) && !defined( _X360 )
+#if defined( WIN32 )
 #define _WIN32_WINNT 0x0502
 #include <windows.h>
 #endif
@@ -29,10 +29,6 @@
 #include "cam_thirdperson.h"
 #include "inputsystem/iinputsystem.h"
 
-#if defined( _X360 )
-#include "xbox/xbox_win32stubs.h"
-#endif
-
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -40,10 +36,6 @@
 #define	PITCH	0
 // left / right
 #define	YAW		1
-
-#ifdef PORTAL
-	bool g_bUpsideDown = false; // Set when the player is upside down in Portal to invert the mouse.
-#endif //#ifdef PORTAL
 
 extern ConVar lookstrafe;
 extern ConVar cl_pitchdown;
@@ -501,13 +493,6 @@ void CInput::ApplyMouse( QAngle& viewangles, CUserCmd *cmd, float mouse_x, float
 {
 	if ( !((in_strafe.state & 1) || lookstrafe.GetInt()) )
 	{
-#ifdef PORTAL
-		if ( g_bUpsideDown )
-		{
-			viewangles[ YAW ] += m_yaw.GetFloat() * mouse_x;
-		}
-		else
-#endif //#ifdef PORTAL
 		{
 			if ( CAM_IsThirdPerson() && thirdperson_platformer.GetInt() )
 			{
@@ -543,13 +528,6 @@ void CInput::ApplyMouse( QAngle& viewangles, CUserCmd *cmd, float mouse_x, float
 	//  to adjust view pitch.
 	if (!(in_strafe.state & 1))
 	{
-#ifdef PORTAL
-		if ( g_bUpsideDown )
-		{
-			viewangles[PITCH] -= m_pitch->GetFloat() * mouse_y;
-		}
-		else
-#endif //#ifdef PORTAL
 		{
 			if ( CAM_IsThirdPerson() && thirdperson_platformer.GetInt() )
 			{

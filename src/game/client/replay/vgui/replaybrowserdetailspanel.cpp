@@ -385,8 +385,6 @@ CKillsPanel::CKillsPanel( Panel *pParent, ReplayHandle_t hReplay )
 				: g_aPlayerClassNames_NonLocalized[ pKill->m_nPlayerClass ];
 
 			V_snprintf( szImgPath, sizeof( szImgPath ), "../hud/leaderboard_class_%s", pClass );
-#elif defined( CSTRIKE_DLL )
-			V_strcpy_safe( szImgPath, "../hud/scoreboard_dead" );
 #endif
 
 			// Get the image

@@ -102,7 +102,6 @@ END_SCRIPTDESC();
 //-----------------------------------------------------------------------------
 void DrawEconEntityAttachedModels( CBaseAnimating *pEnt, CEconEntity *pAttachedModelSource, const ClientModelRenderInfo_t *pInfo, int iMatchDisplayFlags )
 {
-#ifndef DOTA_DLL
 	if ( !pEnt || !pAttachedModelSource || !pInfo )
 		return;
 
@@ -144,7 +143,6 @@ void DrawEconEntityAttachedModels( CBaseAnimating *pEnt, CEconEntity *pAttachedM
 
 	if ( pMaterialOverride != NULL )
 		modelrender->ForcedMaterialOverride( pMaterialOverride, nMaterialOverrideType );
-#endif
 }
 #endif // CLIENT_DLL
 
@@ -811,7 +809,6 @@ void CEconEntity::SetMaterialOverride( int team, CMaterialReference &ref )
 // Deal with recording
 void CEconEntity::GetToolRecordingState( KeyValues *msg )
 {
-#ifndef _XBOX
 	BaseClass::GetToolRecordingState( msg );
 
 	bool bUseOverride = ( GetTeamNumber() >= 0 && GetTeamNumber() < TEAM_VISUAL_SECTIONS ) && m_MaterialOverrides[ GetTeamNumber() ].IsValid();
@@ -819,11 +816,8 @@ void CEconEntity::GetToolRecordingState( KeyValues *msg )
 	{
 		msg->SetString( "materialOverride", m_MaterialOverrides[ GetTeamNumber() ]->GetName() );
 	}
-#endif
 }
 
-
-#ifndef DOTA_DLL
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -937,8 +931,6 @@ int C_ViewmodelAttachmentModel::GetSkin( void )
 
 	return BaseClass::GetSkin();
 }
-
-#endif // !defined( DOTA_DLL )
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1078,7 +1070,6 @@ void CEconEntity::OnDataChanged( DataUpdateType_t updateType )
 //-----------------------------------------------------------------------------
 void CEconEntity::UpdateAttachmentModels( void )
 {
-#ifndef DOTA_DLL
 	CEconItemView *pItem = GetAttributeContainer()->GetItem();
 	GameItemDefinition_t *pItemDef = pItem && pItem->IsValid() ? pItem->GetStaticData() : NULL;
 
@@ -1208,8 +1199,6 @@ void CEconEntity::UpdateAttachmentModels( void )
 	{
 		m_hViewmodelAttachment->Release();
 	}
-
-#endif // !defined( DOTA_DLL )
 }
 
 //-----------------------------------------------------------------------------
@@ -1909,7 +1898,6 @@ bool CEconEntity::IsOverridingViewmodel( void )
 int	CEconEntity::DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags )
 {
 	int ret = 0;
-#ifndef DOTA_DLL
 	bool bIsAttachmentTranslucent = m_hViewmodelAttachment.Get() ? m_hViewmodelAttachment->IsTransparent() : false;
 	bool bUseOverride = false;
 	
@@ -1962,7 +1950,7 @@ int	CEconEntity::DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags
 	{
 		modelrender->ForcedMaterialOverride( NULL );
 	}
-#endif // !defined( DOTA_DLL )
+
 	return ret;
 }
 

@@ -308,15 +308,6 @@ CTFNavArea *CSpawnLocation::SelectSpawnArea( void ) const
 		return NULL;
 	}
 
-#ifdef TF_RAID_MODE
-	CTFPlayer *farRaider = g_pRaidLogic->GetFarthestAlongRaider();
-
-	if ( !farRaider )
-	{
-		return NULL;
-	}
-#endif // TF_RAID_MODE
-
 	//
 	// Collect all areas surrounding the invading team and
 	// build a vector sorted by increasing incursion distance

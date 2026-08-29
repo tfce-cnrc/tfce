@@ -138,15 +138,8 @@ void CTFBotManager::OnRoundRestart( void )
 		teleporterHint->SetOwnerEntity( NULL );
 	}
 
-
-#ifdef TF_CREEP_MODE
-	m_creepExperience[ TF_TEAM_RED ] = 0;
-	m_creepExperience[ TF_TEAM_BLUE ] = 0;
-#endif
-
 	m_isMedeivalBossScenarioSetup = false;
 }
-
 
 //----------------------------------------------------------------------------------------------------------------
 void CTFBotManager::Update()
@@ -155,127 +148,8 @@ void CTFBotManager::Update()
 
 	DrawStuckBotData();
 
-#ifdef TF_CREEP_MODE
-	UpdateCreepWaves();
-#endif
-
 	NextBotManager::Update();
 }
-
-
-#ifdef TF_CREEP_MODE
-ConVar tf_creep_initial_delay( "tf_creep_initial_delay", "30" );
-ConVar tf_creep_wave_interval( "tf_creep_wave_interval", "30" );
-ConVar tf_creep_wave_count( "tf_creep_wave_count", "3" );
-ConVar tf_creep_class( "tf_creep_class", "heavyweapons" );
-ConVar tf_creep_level_up( "tf_creep_level_up", "6" );
-
-
-//----------------------------------------------------------------------------------------------------------------
-void CTFBotManager::UpdateCreepWaves()
-{
-	if ( !TFGameRules()->IsCreepWaveMode() )
-		return;
-
-	if ( TFGameRules()->RoundHasBeenWon() )
-	{
-		// no more creep waves - game is over
-		return;
-	}
-
-	if ( TFGameRules()->InSetup() || TFGameRules()->State_Get() == GR_STATE_STARTGAME || TFGameRules()->State_Get() == GR_STATE_PREROUND )
-	{
-		// no creeps at start of round
-		m_creepWaveTimer.Start( tf_creep_initial_delay.GetFloat() );
-
-		// delete all creeps
-		for( int i=1; i<=gpGlobals->maxClients; ++i )
-		{
-			CBasePlayer *player = static_cast< CBasePlayer * >( UTIL_PlayerByIndex( i ) );
-
-			if ( !player )
-				continue;
-
-			if ( FNullEnt( player->edict() ) )
-				continue;
-
-			CTFBot *creep = ToTFBot( player );
-			if ( !creep || !creep->HasAttribute( CTFBot::IS_NPC ) )
-				continue;
-
-			engine->ServerCommand( UTIL_VarArgs( "kickid %d\n", player->GetUserID() ) );
-		}
-
-		return;
-	}	
-
-	if ( m_creepWaveTimer.IsElapsed() )
-	{
-		m_creepWaveTimer.Start( tf_creep_wave_interval.GetFloat() );
-
-		SpawnCreepWave( TF_TEAM_RED );
-		SpawnCreepWave( TF_TEAM_BLUE );
-	}
-}
-
-
-//----------------------------------------------------------------------------------------------------------------
-void CTFBotManager::SpawnCreepWave( int team )
-{
-	CTFBotSquad *squad = new CTFBotSquad;
-
-	for( int i=0; i<tf_creep_wave_count.GetInt(); ++i )
-	{
-		SpawnCreep( team, squad );
-	}
-}
-
-
-//----------------------------------------------------------------------------------------------------------------
-void CTFBotManager::SpawnCreep( int team, CTFBotSquad *squad )
-{
-	CTFBot *bot = NextBotCreatePlayerBot< CTFBot >( "Creep" );
-
-	if ( !bot ) 
-		return;
-
-	bot->SetAttribute( CTFBot::IS_NPC );
-	bot->HandleCommand_JoinTeam( team == TF_TEAM_RED ? "red" : "blue" );
-	bot->SetDifficulty( CTFBot::NORMAL );
-	bot->HandleCommand_JoinClass( tf_creep_class.GetString() );
-	bot->JoinSquad( squad );
-	bot->AddGlowEffect();
-	//BotGenerateAndWearItem( bot, "Honest Halo" );
-}
-
-
-//----------------------------------------------------------------------------------------------------------------
-void CTFBotManager::OnCreepKilled( CTFPlayer *killer )
-{
-	CTFBot *bot = ToTFBot( killer );
-	if ( bot && bot->HasAttribute( CTFBot::IS_NPC ) )
-		return;
-
-	++m_creepExperience[ killer->GetTeamNumber() ];
-
-/*
-	int xp = m_creepExperience[ killer->GetTeamNumber() ];
-	int level = xp / tf_creep_level_up.GetInt();
-	int left = xp % tf_creep_level_up.GetInt();
-
-	char text[256];
-	Q_snprintf( text, sizeof(text), "%s killed a creep. %s team LVL = %d+%d/%d\n", 
-				killer->GetPlayerName(), 
-				killer->GetTeamNumber() == TF_TEAM_RED ? "Red" : "Blue", 
-				level+1, left, tf_creep_level_up.GetInt() );
-
-	UTIL_ClientPrintAll( HUD_PRINTTALK, text );
-*/
-
-	UTIL_ClientPrintAll( HUD_PRINTTALK, "%s killed a creep" );
-}
-
-#endif // TF_CREEP_MODE
 
 //----------------------------------------------------------------------------------------------------------------
 bool CTFBotManager::RemoveBotFromTeamAndKick( int nTeam )

@@ -32,13 +32,8 @@ public:
 
 	virtual int BloodColor( void ) { return DONT_BLEED; }
 
-#if defined( HL2_DLL )
-	virtual Class_T Classify( void ) { return CLASS_MILITARY; }
-#elif defined( HL1_DLL )
-	virtual Class_T Classify( void ) { return CLASS_MACHINE; }
-#else
 	virtual Class_T Classify( void ) { return CLASS_NONE; }
-#endif
+
 	virtual int OnTakeDamage( const CTakeDamageInfo &info );
 	virtual Vector BodyTarget( const Vector &posSrc, bool bNoisy = true ) { return GetAbsOrigin(); }
 

@@ -18,10 +18,6 @@
 #include "ndebugoverlay.h"
 #include "ai_senses.h"
 
-#ifdef HL2_EPISODIC
-	#include "info_darknessmode_lightsource.h"
-#endif
-
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -396,12 +392,6 @@ bool CAI_FollowBehavior::SetFollowGoal( CAI_FollowGoal *pGoal, bool fFinishCurSc
 	{
 		GetOuter()->ClearCommandGoal();
 
-		if( hl2_episodic.GetBool() )
-		{
-			// Poke the NPC to interrupt any stubborn schedules
-			GetOuter()->SetCondition(COND_PROVOKED);
-		}
-
 		SetFollowTarget( pGoal->GetGoalEntity() );
 		Assert( pGoal->m_iFormation == AIF_SIMPLE || pGoal->m_iFormation == AIF_WIDE || pGoal->m_iFormation == AIF_MEDIUM || pGoal->m_iFormation == AIF_SIDEKICK || pGoal->m_iFormation == AIF_VORTIGAUNT );
 		SetParameters( AI_FollowParams_t( (AI_Formations_t)pGoal->m_iFormation ) );
@@ -754,31 +744,6 @@ void CAI_FollowBehavior::GatherConditions( void )
 		}
 	}
 
-#if 0
-	else if ( !IsFollowPointInRange() )
-	{
-		GetHintNode()->Unlock();
-		SetHintNode( NULL );
-	}
-#endif
-
-#ifdef HL2_EPISODIC
-	// Let followers know if the player is lit in the darkness
-	if ( GetFollowTarget()->IsPlayer() && HL2GameRules()->IsAlyxInDarknessMode() )
-	{
-		if ( LookerCouldSeeTargetInDarkness( GetOuter(), GetFollowTarget() ) )
-		{
-			SetCondition( COND_FOLLOW_PLAYER_IS_LIT );
-			ClearCondition( COND_FOLLOW_PLAYER_IS_NOT_LIT );
-		}
-		else
-		{
-			SetCondition( COND_FOLLOW_PLAYER_IS_NOT_LIT );
-			ClearCondition( COND_FOLLOW_PLAYER_IS_LIT );
-		}
-	}
-#endif
-
 	// Set our follow target visibility state
 	if ( (GetFollowTarget()->IsPlayer() && HasCondition( COND_SEE_PLAYER )) || GetOuter()->FVisible( GetFollowTarget()) )
 	{
@@ -846,16 +811,6 @@ bool CAI_FollowBehavior::ShouldMoveToFollowTarget()
 
 	if( m_bTargetUnreachable )
 		return false;
-
-#ifdef HL2_EPISODIC
-	if ( HL2GameRules()->IsAlyxInDarknessMode() )
-	{
-		// If we're in darkness mode, the player needs to be lit by
-		// darkness, but we don't need line of sight to him.
-		if ( HasCondition(COND_FOLLOW_PLAYER_IS_NOT_LIT) )
-			return false;
-	}
-#endif
 
 	if ( HasFollowPoint() )
 	{
@@ -1074,14 +1029,6 @@ int CAI_FollowBehavior::SelectScheduleMoveToFormation()
 
 int CAI_FollowBehavior::SelectSchedule()
 {
-	// Allow a range attack if we need to do it
-	if ( hl2_episodic.GetBool() )
-	{
-		// Range attack
-		if ( GetOuter()->ShouldMoveAndShoot() == false && HasCondition( COND_CAN_RANGE_ATTACK1 ) )
-			return SCHED_RANGE_ATTACK1;
-	}
-
 	if ( GetFollowTarget() )
 	{
 		if ( !GetFollowTarget()->IsAlive() )
@@ -1392,11 +1339,7 @@ void CAI_FollowBehavior::StartTask( const Task_t *pTask )
 
 					bool bIsEpisodicVitalAlly;
 					
-#ifdef HL2_DLL
-					bIsEpisodicVitalAlly = (hl2_episodic.GetBool() && GetOuter()->Classify() == CLASS_PLAYER_ALLY_VITAL);
-#else
 					bIsEpisodicVitalAlly = false;
-#endif//HL2_DLL
 
 					if( bIsEpisodicVitalAlly )
 					{
@@ -1940,15 +1883,6 @@ void CAI_FollowBehavior::BuildScheduleTestBits()
 		   IsCurSchedule(SCHED_ALERT_STAND) ) ||
 		   IsCurSchedule(SCHED_ALERT_FACE_BESTSOUND ) )
 	{
-#ifdef HL2_EPISODIC
-		if( IsCurSchedule(SCHED_RELOAD, false) && GetOuter()->Classify() == CLASS_PLAYER_ALLY_VITAL )
-		{
-			// Alyx and Barney do not stop reloading because the player has moved. 
-			// Citizens and other regular allies do.
-			bIgnoreMovedMark = true;
-		}
-#endif//HL2_EPISODIC
-
 		if( !bIgnoreMovedMark )
 		{
 			GetOuter()->SetCustomInterruptCondition( GetClassScheduleIdSpace()->ConditionLocalToGlobal( COND_TARGET_MOVED_FROM_MARK ) );
@@ -1956,27 +1890,6 @@ void CAI_FollowBehavior::BuildScheduleTestBits()
 
 		if ( !bIsTakeCover && !bIsHideAndReload && !bIsReload )
 			GetOuter()->SetCustomInterruptCondition( GetClassScheduleIdSpace()->ConditionLocalToGlobal( COND_FOLLOW_DELAY_EXPIRED) );
-	}
-
-	// Add logic for NPCs not able to move and shoot
-	if ( hl2_episodic.GetBool() )
-	{
-		if ( IsCurScheduleFollowSchedule() && GetOuter()->ShouldMoveAndShoot() == false )
-		{
-			GetOuter()->SetCustomInterruptCondition( COND_CAN_RANGE_ATTACK1 );
-		}
-
-#ifdef HL2_EPISODIC
-		// In Alyx darkness mode, break on the player turning their flashlight off
-		if ( HL2GameRules()->IsAlyxInDarknessMode() )
-		{
-			if ( IsCurSchedule(SCHED_FOLLOW, false) || IsCurSchedule(SCHED_MOVE_TO_FACE_FOLLOW_TARGET, false) ||
-				 IsCurSchedule(SCHED_FACE_FOLLOW_TARGET, false) )
-			{
-				GetOuter()->SetCustomInterruptCondition( GetClassScheduleIdSpace()->ConditionLocalToGlobal( COND_FOLLOW_PLAYER_IS_NOT_LIT ) );
-			}
-		}
-#endif // HL2_EPISODIC
 	}
 
 	if ( GetNpcState() == NPC_STATE_COMBAT && IsCurScheduleFollowSchedule() )
@@ -2111,10 +2024,6 @@ bool CAI_FollowBehavior::ShouldAlwaysThink()
 
 BEGIN_DATADESC( CAI_FollowGoal )
 	DEFINE_KEYFIELD(	m_iFormation, FIELD_INTEGER, "Formation" ),
-
-#ifdef HL2_EPISODIC
-	DEFINE_INPUTFUNC( FIELD_VOID, "OutsideTransition",	InputOutsideTransition ),
-#endif
 END_DATADESC()
 
 //-------------------------------------
@@ -2155,13 +2064,6 @@ void CAI_FollowGoal::DisableGoal( CAI_BaseNPC *pAI  )
 }
 
 //-------------------------------------
-
-#ifdef HL2_EPISODIC
-void CAI_FollowGoal::InputOutsideTransition( inputdata_t &inputdata )
-{
-	EnterDormant();
-}
-#endif
 
 //-----------------------------------------------------------------------------
 //

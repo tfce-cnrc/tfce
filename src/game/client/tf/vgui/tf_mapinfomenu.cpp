@@ -48,13 +48,9 @@ CTFMapInfoMenu::CTFMapInfoMenu( IViewPort *pViewPort ) : Frame( NULL, PANEL_MAPI
 
 	m_pTitle = new CExLabel( this, "MapInfoTitle", " " );
 
-#ifdef _X360
-	m_pFooter = new CTFFooter( this, "Footer" );
-#else
 	m_pContinue = new CExButton( this, "MapInfoContinue", "#TF_Continue" );
 	m_pBack = new CExButton( this, "MapInfoBack", "#TF_Back" );
 	m_pIntro = new CExButton( this, "MapInfoWatchIntro", "#TF_WatchIntro" );
-#endif
 
 	// info window about this map
 	m_pMapInfo = new CExRichText( this, "MapInfoText" );
@@ -104,23 +100,13 @@ void CTFMapInfoMenu::ApplySchemeSettings( vgui::IScheme *pScheme )
 	Q_strncpy( m_szMapName, mapname, sizeof( m_szMapName ) );
 	Q_strupr( m_szMapName );
 
-#ifdef _X360
-	char *pExt = Q_stristr( m_szMapName, ".360" );
-	if ( pExt )
-	{
-		*pExt = '\0';
-	}
-#endif
-
 	LoadMapPage();
 	SetMapTitle();
 
-#ifndef _X360
 	if ( m_pContinue )
 	{
 		m_pContinue->RequestFocus();
 	}
-#endif
 
 	SetDialogVariable( "gamemode", g_pVGuiLocalize->Find( GetMapType( m_szMapName ) ) );
 }
@@ -183,12 +169,6 @@ void CTFMapInfoMenu::CheckIntroState()
 {
 	if ( CheckForIntroMovie() && HasViewedMovieForMap() )
 	{
-#ifdef _X360
-		if ( m_pFooter )
-		{
-			m_pFooter->ShowButtonLabel( "intro", true );
-		}
-#else
 		if ( m_pIntro && !m_pIntro->IsVisible() )
 		{
 			m_pIntro->SetVisible( true );
@@ -197,16 +177,9 @@ void CTFMapInfoMenu::CheckIntroState()
 				m_pIntroHintIcon->SetVisible( true );
 			}
 		}
-#endif
 	}
 	else
 	{
-#ifdef _X360
-		if ( m_pFooter )
-		{
-			m_pFooter->ShowButtonLabel( "intro", false );
-		}
-#else
 		if ( m_pIntro && m_pIntro->IsVisible() )
 		{
 			m_pIntro->SetVisible( false );
@@ -215,7 +188,6 @@ void CTFMapInfoMenu::CheckIntroState()
 				m_pIntroHintIcon->SetVisible( false );
 			}
 		}
-#endif
 	}
 }
 
@@ -224,7 +196,6 @@ void CTFMapInfoMenu::CheckIntroState()
 //-----------------------------------------------------------------------------
 void CTFMapInfoMenu::CheckBackContinueButtons()
 {
-#ifndef _X360
 	if ( m_pBack && m_pContinue )
 	{
 		if ( GetLocalPlayerTeam() == TEAM_UNASSIGNED )
@@ -246,7 +217,6 @@ void CTFMapInfoMenu::CheckBackContinueButtons()
 			m_pContinue->SetText( "#TF_Close" );
 		}
 	}
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -444,11 +414,7 @@ void CTFMapInfoMenu::LoadMapPage()
 	#endif
 			// check the first character, make sure this a little-endian unicode file
 
-	#if defined( _X360 )
-			if ( memBlock[0] != 0xFFFE )
-	#else
 			if ( memBlock[0] != 0xFEFF )
-	#endif
 			{
 				// its a ascii char file
 				m_pMapInfo->SetText( reinterpret_cast<char *>( memBlock ) );

@@ -13,14 +13,6 @@
 #include "engine/IEngineSound.h"
 #include "physics_npc_solver.h"
 
-#ifdef HL1_DLL
-#include "filters.h"
-#endif
-
-#ifdef CSTRIKE_DLL
-#include "KeyValues.h"
-#endif
-
 #ifdef TF_DLL
 #include "tf_gamerules.h"
 #include "tf/nav_mesh/tf_nav_mesh.h"
@@ -54,11 +46,6 @@ BEGIN_DATADESC( CBaseDoor )
 
 	DEFINE_KEYFIELD( m_bForceClosed, FIELD_BOOLEAN, "forceclosed" ),
 	DEFINE_FIELD( m_bDoorGroup, FIELD_BOOLEAN ),
-
-#ifdef HL1_DLL
-	DEFINE_KEYFIELD( m_iBlockFilterName,	FIELD_STRING,	"filtername" ),
-	DEFINE_FIELD( m_hBlockFilter, FIELD_EHANDLE ),
-#endif
 
 	DEFINE_KEYFIELD( m_bLoopMoveSound, FIELD_BOOLEAN, "loopmovesound" ),
 	DEFINE_KEYFIELD( m_bIgnoreDebris, FIELD_BOOLEAN, "ignoredebris" ),
@@ -245,9 +232,6 @@ void CBaseDoor::Spawn()
 {
 	Precache();
 
-#ifdef HL1_DLL
-	SetSolid( SOLID_BSP );
-#else
 	if ( GetMoveParent() && GetRootMoveParent()->GetSolid() == SOLID_BSP )
 	{
 		SetSolid( SOLID_BSP );
@@ -256,7 +240,6 @@ void CBaseDoor::Spawn()
 	{
 		SetSolid( SOLID_VPHYSICS );
 	}
-#endif
 
 	// Convert movedir from angles to a vector
 	QAngle angMoveDir = QAngle( m_vecMoveDir.x, m_vecMoveDir.y, m_vecMoveDir.z );
@@ -382,19 +365,6 @@ void CBaseDoor::MovingSoundThink( void )
 void CBaseDoor::StartMovingSound( void )
 {
 	MovingSoundThink();
-
-#ifdef CSTRIKE_DLL // this event is only used by CS:S bots
-
-	CBasePlayer *player = ToBasePlayer(m_hActivator);
-	IGameEvent * event = gameeventmanager->CreateEvent( "door_moving" );
-	if( event )
-	{
-		event->SetInt( "entindex", entindex() );
-		event->SetInt( "userid", (player)?player->GetUserID():0 );
-		gameeventmanager->FireEvent( event );
-	}
-
-#endif
 }
 
 void CBaseDoor::StopMovingSound(void)
@@ -485,10 +455,6 @@ void CBaseDoor::Activate( void )
 			{
 				// don't do group blocking
 				m_bDoorGroup = false;
-#ifdef HL1_DLL
-				// UNDONE: This should probably fixup m_vecPosition1 & m_vecPosition2
-				Warning("Door group %s has misaligned origin!\n", STRING(GetEntityName()) );
-#endif
 			}
 		}
 	}
@@ -502,14 +468,6 @@ void CBaseDoor::Activate( void )
 		UpdateAreaPortals( false );
 		break;
 	}
-
-#ifdef HL1_DLL
-	// Get a handle to my filter entity if there is one
-	if (m_iBlockFilterName != NULL_STRING)
-	{
-		m_hBlockFilter = dynamic_cast<CBaseFilter *>(gEntList.FindEntityByName( NULL, m_iBlockFilterName, NULL ));
-	}
-#endif
 }
 
 
@@ -549,21 +507,9 @@ void CBaseDoor::Precache( void )
 	{
 		UTIL_ValidateSoundName( m_NoiseMoving,		"DoorSound.DefaultMove" );
 		UTIL_ValidateSoundName( m_NoiseArrived,		"DoorSound.DefaultArrive" );
-#ifndef HL1_DLL		
 		UTIL_ValidateSoundName( m_ls.sLockedSound,	"DoorSound.DefaultLocked" );
-#endif
 		UTIL_ValidateSoundName( m_ls.sUnlockedSound,"DoorSound.Null" );
 	}
-
-#ifdef HL1_DLL
-	if( m_ls.sLockedSound != NULL_STRING && strlen((char*)STRING(m_ls.sLockedSound)) < 4 )
-	{
-		// Too short to be ANYTHING ".wav", so it must be an old index into a long-lost
-		// array of sound choices. slam it to a known "deny" sound. We lose the designer's
-		// original selection, but we don't get unresponsive doors.
-		m_ls.sLockedSound = AllocPooledString("buttons/button2.wav");
-	}
-#endif//HL1_DLL
 
 	//Precache them all
 	PrecacheScriptSound( (char *) STRING(m_NoiseMoving) );
@@ -618,25 +564,12 @@ void CBaseDoor::DoorTouch( CBaseEntity *pOther )
 	// Ignore touches by anything but players.
 	if ( !pOther->IsPlayer() )
 	{
-#ifdef HL1_DLL
-		if( PassesBlockTouchFilter( pOther ) && m_toggle_state == TS_GOING_DOWN )
-		{
-			DoorGoUp();
-		}
-#endif
 		return;
 	}
 
 	// If door is not opened by touch, do nothing.
 	if ( !HasSpawnFlags(SF_DOOR_PTOUCH) )
 	{
-#ifdef HL1_DLL
-		if( m_toggle_state == TS_AT_BOTTOM )
-		{
-			PlayLockSounds(this, &m_ls, TRUE, FALSE);
-		}
-#endif//HL1_DLL
-
 		return; 
 	}
 	
@@ -663,14 +596,6 @@ void CBaseDoor::DoorTouch( CBaseEntity *pOther )
 		SetTouch( NULL );
 	}
 }
-
-#ifdef HL1_DLL
-bool CBaseDoor::PassesBlockTouchFilter(CBaseEntity *pOther)
-{
-	CBaseFilter* pFilter = (CBaseFilter*)(m_hBlockFilter.Get());
-	return ( pFilter && pFilter->PassesFilter( this, pOther ) );
-}
-#endif
 
 
 //-----------------------------------------------------------------------------
@@ -1398,10 +1323,6 @@ void CRotDoor::Spawn( void )
 	{
 		m_toggle_state = TS_AT_BOTTOM;
 	}
-
-#ifdef HL1_DLL
-	SetSolid( SOLID_VPHYSICS );
-#endif
 		
 	// Slam the object back to solid - if we really want it to be solid.
 	if ( m_bSolidBsp )

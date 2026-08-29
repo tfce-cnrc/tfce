@@ -36,12 +36,5 @@ StatInfo_t g_pReplayDisplayGameStats[REPLAY_MAX_DISPLAY_GAMESTATS] =
 	{ TFSTAT_BLASTDAMAGE,		"#Stat_BlastDamage" },
 	{ TFSTAT_DAMAGETAKEN,		"#Stat_DamageTaken" },
 	{ TFSTAT_CRITS,				"#Stat_Crits" },
-
-#elif defined( CSTRIKE_DLL )
-
-	{ CSSTAT_SHOTS_HIT,			"#Stat_ShotsHit" },
-	{ CSSTAT_SHOTS_FIRED,		"#Stat_ShotsFired" },
-	{ CSSTAT_DAMAGE,			"#Stat_Damage" },
-
 #endif
 };

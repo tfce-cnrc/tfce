@@ -113,11 +113,6 @@
 #include "gcsdk/gcclient_sharedobjectcache.h"
 #include "tf_party.h"
 
-#ifdef TF_RAID_MODE
-#include "bot_npc/bot_npc_decoy.h"
-#include "raid/tf_raid_logic.h"
-#endif
-
 #include "entity_currencypack.h"
 #include "tf_mann_vs_machine_stats.h"
 #include "player_vs_environment/tf_upgrades.h"
@@ -204,18 +199,6 @@ ConVar tf_allow_player_use( "tf_allow_player_use", "0", FCVAR_NOTIFY, "Allow pla
 
 ConVar tf_deploying_bomb_time( "tf_deploying_bomb_time", "1.90", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Time to deploy bomb before the point of no return." );
 ConVar tf_deploying_bomb_delay_time( "tf_deploying_bomb_delay_time", "0.0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Time to delay before deploying bomb." );
-
-#ifdef TF_RAID_MODE
-ConVar tf_raid_team_size( "tf_raid_team_size", "5", FCVAR_NOTIFY, "Max number of Raiders" );
-ConVar tf_raid_respawn_safety_time( "tf_raid_respawn_safety_time", "1.5", FCVAR_NOTIFY, "Number of seconds of invulnerability after respawning" );
-ConVar tf_raid_allow_class_change( "tf_raid_allow_class_change", "1", FCVAR_NOTIFY, "If nonzero, allow invaders to change their class after leaving the safe room" );
-ConVar tf_raid_use_rescue_closets( "tf_raid_use_rescue_closets", "1", FCVAR_NOTIFY );
-ConVar tf_raid_drop_healthkit_chance( "tf_raid_drop_healthkit_chance", "50" ); // , FCVAR_CHEAT );
-
-ConVar tf_boss_battle_team_size( "tf_boss_battle_team_size", "5", FCVAR_NOTIFY, "Max number of players in Boss Battle mode" );
-ConVar tf_boss_battle_respawn_safety_time( "tf_boss_battle_respawn_safety_time", "3", FCVAR_NOTIFY, "Number of seconds of invulnerability after respawning" );
-ConVar tf_boss_battle_respawn_on_friends( "tf_boss_battle_respawn_on_friends", "1", FCVAR_NOTIFY );
-#endif
 
 ConVar tf_mvm_death_penalty( "tf_mvm_death_penalty", "0", FCVAR_NOTIFY | FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "How much currency players lose when dying" );
 extern ConVar tf_populator_damage_multiplier;
@@ -1543,15 +1526,6 @@ void CTFPlayer::TFPlayerThink()
 			SpeakConceptIfAllowed( MP_CONCEPT_CARRYING_BUILDING, pObj->GetResponseRulesModifier() );
 		}
 	}
-
-#ifdef TF_RAID_MODE
-	CTFNavArea *area = (CTFNavArea *)GetLastKnownArea();
-	if ( area && area->HasAttributeTF( TF_NAV_RESCUE_CLOSET ) )
-	{
-		// we're standing in a rescue closet and need a friend to let us out - call for help!
-		SpeakConceptIfAllowed( MP_CONCEPT_PLAYER_HELP );
-	}
-#endif
 
 	// Wrenchmotron taunt effect
 	if ( m_bIsTeleportingUsingEurekaEffect )
@@ -3244,17 +3218,6 @@ bool CTFPlayer::IsReadyToSpawn( void )
 		return false;
 	}
 
-#ifdef TF_RAID_MODE
-	if ( GetTeamNumber() == TF_TEAM_RED )
-	{
-		if ( TFGameRules()->IsRaidMode() || TFGameRules()->IsBossBattleMode() )
-		{
-			// enemy bots never respawn - they are spawned by the population system
-			return false;
-		}
-	}
-#endif // TF_RAID_MODE
-
 	// Medic attached to marker - delay
 	if ( m_hReviveMarker && m_hReviveMarker->IsReviveInProgress() && ( StateGet() != TF_STATE_DYING ) )
 	{
@@ -3767,23 +3730,6 @@ void CTFPlayer::Spawn()
 
 		gameeventmanager->FireEvent( event );
 	}
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() && GetTeamNumber() == TF_TEAM_BLUE )
-	{
-		// raiders respawn invulnerable for a short time
-		m_Shared.AddCond( TF_COND_INVULNERABLE, tf_raid_respawn_safety_time.GetFloat() );
-
-		// friends glow
-		AddGlowEffect();
-	}
-
-	if ( TFGameRules()->IsBossBattleMode() && GetTeamNumber() == TF_TEAM_BLUE )
-	{
-		// respawn invulnerable for a short time
-		m_Shared.AddCond( TF_COND_INVULNERABLE, tf_boss_battle_respawn_safety_time.GetFloat() );
-	}
-#endif // TF_RAID_MODE
 
 	m_bIsMissionEnemy = false;
 	m_bIsSupportEnemy = false;
@@ -5641,35 +5587,6 @@ void CTFPlayer::ApplySetBonuses( void )
 	}
 }
 
-#ifdef TF_RAID_MODE
-//-----------------------------------------------------------------------------
-// Return true if the given entity can be used by a dead Raider
-// as a respawn point in Raid mode.
-bool IsValidRaidRespawnTarget( CBaseEntity *entity )
-{
-	if ( !entity->IsPlayer() )
-	{
-		CObjectSentrygun *pSentry = dynamic_cast< CObjectSentrygun* >( entity );
-		if ( pSentry && pSentry->GetTeamNumber() == TF_TEAM_BLUE )
-		{
-			if ( pSentry->GetOwner() && !pSentry->GetOwner()->IsBot() )
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	if ( entity->GetTeamNumber() != TF_TEAM_BLUE )
-		return false;
-
-	CTFPlayer *player = ToTFPlayer( entity );
-	CTFBot *bot = ToTFBot( player );
-	return !bot || !bot->HasAttribute( CTFBot::IS_NPC );
-}
-#endif // TF_RAID_MODE
-
 //-----------------------------------------------------------------------------
 // Purpose: Find a spawn point for the player.
 //-----------------------------------------------------------------------------
@@ -5677,71 +5594,6 @@ CBaseEntity* CTFPlayer::EntSelectSpawnPoint()
 {
 	CBaseEntity *pSpot = g_pLastSpawnPoints[ GetTeamNumber() ];
 	const char *pSpawnPointName = "";
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-		if ( GetTeamNumber() == TF_TEAM_BLUE )
-		{
-			// only spawn next to friends if the round is not restarting
-			if ( TFGameRules()->State_Get() == GR_STATE_RND_RUNNING )
-			{
-				if ( tf_raid_use_rescue_closets.GetBool() )
-				{
-					// find a valid rescue closet to spawn into
-					CBaseEntity *rescueSpawn = g_pRaidLogic->GetRescueRespawn();
-
-					if ( rescueSpawn )
-					{
-						return rescueSpawn;
-					}
-				}
-				else if ( tf_boss_battle_respawn_on_friends.GetBool() )
-				{
-					// the raiders are in the wild - respawn next to them
-					float timeSinceInjured = -1.0f;
-					CBaseEntity *respawnEntity = NULL;
-
-					// if we are observing a friend, spawn into them
-					CBaseEntity *watchEntity = GetObserverTarget();
-					if ( watchEntity && IsValidRaidRespawnTarget( watchEntity ) )
-					{
-						respawnEntity = watchEntity;
-					}
-					else
-					{
-						// spawn on the least recently damaged friend
-						CTeam *raidingTeam = GetGlobalTeam( TF_TEAM_BLUE );
-						for( int i=0; i<raidingTeam->GetNumPlayers(); ++i )
-						{
-							CTFPlayer *buddy = (CTFPlayer *)raidingTeam->GetPlayer(i);
-
-							// we can't use IsAlive(), because that has already been reset since
-							// this code is mid-spawn.  Use m_Shared state instead.
-							if ( buddy != this && buddy->m_Shared.InState( TF_STATE_ACTIVE ) && IsValidRaidRespawnTarget( buddy ) )
-							{
-								// pick the friend who has been hurt least recently
-								if ( buddy->GetTimeSinceLastInjury( TF_TEAM_RED ) > timeSinceInjured )
-								{
-									timeSinceInjured = buddy->GetTimeSinceLastInjury( TF_TEAM_RED );
-									respawnEntity = buddy;
-								}
-							}
-						}
-					}
-
-					if ( respawnEntity )
-					{
-						CPVSFilter filter( respawnEntity->GetAbsOrigin() );
-						TE_TFParticleEffect( filter, 0.0, "teleported_blue", respawnEntity->GetAbsOrigin(), vec3_angle );
-						TE_TFParticleEffect( filter, 0.0, "player_sparkles_blue", respawnEntity->GetAbsOrigin(), vec3_angle, this, PATTACH_POINT );
-						return respawnEntity;
-					}
-				}
-			}
-		}
-	}
-#endif // TF_RAID_MODE
 
 	bool bMatchSummary = TFGameRules() && TFGameRules()->ShowMatchSummary();
 
@@ -6029,13 +5881,6 @@ int CTFPlayer::GetAutoTeam( int nPreferedTeam /*= TF_TEAM_AUTOASSIGN*/ )
 
 			bool bReturnDefenders = false;
 
-#ifdef TF_RAID_MODE
-			if ( TFGameRules()->IsBossBattleMode() )
-			{
-				bReturnDefenders = true;
-			}
-#endif // TF_RAID_MODE
-
 			if ( TFGameRules()->IsMannVsMachineMode() )
 			{
 				bReturnDefenders = true;
@@ -6297,57 +6142,6 @@ void CTFPlayer::HandleCommand_JoinTeam( const char *pTeamName )
 
 	if ( IsCoaching() && ( iTeam != TEAM_SPECTATOR ) )
 		return;
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-		if ( !IsBot() && iTeam != TEAM_SPECTATOR )
-		{
-			// human raiders can only be on the blue team
-			CTeam *raidingTeam = GetGlobalTeam( TF_TEAM_BLUE );
-			int humanCount = 0;
-			for( int i=0; i<raidingTeam->GetNumPlayers(); ++i )
-			{
-				if ( raidingTeam->GetPlayer(i)->IsBot() )
-					continue;
-
-				++humanCount;
-			}
-
-			if ( humanCount < tf_raid_team_size.GetInt() )
-			{
-				iTeam = TF_TEAM_BLUE;
-			}
-			else
-			{
-				// no room
-				iTeam = TEAM_SPECTATOR;
-			}
-		}
-	}
-
-	if ( TFGameRules()->IsBossBattleMode() )
-	{
-		if ( !IsBot() && iTeam != TEAM_SPECTATOR )
-		{
-			// players can only be on the blue team
-			if ( GetGlobalTeam( TF_TEAM_BLUE )->GetNumPlayers() < tf_boss_battle_team_size.GetInt() )
-			{
-				iTeam = TF_TEAM_BLUE;
-			}
-			else
-			{
-				// no room
-				iTeam = TEAM_SPECTATOR;
-			}
-		}
-
-		DuelMiniGame_NotifyPlayerChangedTeam( this, iTeam, true );
-		ChangeTeam( iTeam, true );
-
-		return;
-	}
-#endif // TF_RAID_MODE	
 
 	// Some game modes will overrule our player-based logic
 	iTeam = TFGameRules()->GetTeamAssignmentOverride( this, iTeam );
@@ -6803,19 +6597,6 @@ void CTFPlayer::HandleCommand_JoinClass( const char *pClassName, bool bAllowSpaw
 			return;
 		}
 	}
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() && GetTeamNumber() == TF_TEAM_BLUE && !tf_raid_allow_class_change.GetBool() )
-	{
-		CTFNavArea *area = (CTFNavArea *)GetLastKnownArea();
-
-		if ( area && !area->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE ) )
-		{
-			ClientPrint( this, HUD_PRINTTALK, "No class changes after leaving the safe room" );
-			return;
-		}
-	}
-#endif // TF_RAID_MODE
 
 	// this was moved outside of the block below for the community game mode that allows upgrades
 	if ( m_nCanPurchaseUpgradesCount > 0 )
@@ -7782,14 +7563,6 @@ bool CTFPlayer::ClientCommand( const CCommand &args )
 				ChangeTeam( iTeam, true, false );
 				ShowViewPortPanel( ( iTeam == TF_TEAM_RED ) ? PANEL_CLASS_RED : PANEL_CLASS_BLUE );
 			}
-#ifdef TF_RAID_MODE
-			else if ( TFGameRules()->IsBossBattleMode() )
-			{
-				int iTeam = GetAutoTeam();
-				ChangeTeam( iTeam, true );
-				ShowViewPortPanel( ( iTeam == TF_TEAM_RED ) ? PANEL_CLASS_RED : PANEL_CLASS_BLUE );
-			}
-#endif
 			else
 			{
 				ShowViewPortPanel( PANEL_TEAM, false );
@@ -7994,9 +7767,6 @@ bool CTFPlayer::ClientCommand( const CCommand &args )
 	else if ( FStrEq( pcmd, "team_ui_setup" ) )
 	{
 		bool bAutoTeam = ShouldForceAutoTeam();
-#ifdef TF_RAID_MODE
-		bAutoTeam |= TFGameRules()->IsBossBattleMode();
-#endif
 		
 		// For autoteam, display the appropriate team's CLASS selection ui
 		if ( bAutoTeam )
@@ -11604,17 +11374,6 @@ void CTFPlayer::Event_Killed( const CTakeDamageInfo &info )
 		DropHealthPack( info, true );
 	}
 
-#ifdef TF_RAID_MODE
-	// Bots sometimes drop health kits in Raid Mode
-	if ( TFGameRules()->IsRaidMode() && GetTeamNumber() == TF_TEAM_RED )
-	{
-		if ( RandomInt( 1, 100 ) <= tf_raid_drop_healthkit_chance.GetInt() )
-		{
-			DropHealthPack( info, true );
-		}
-	}
-#endif // TF_RAID_MODE
-
 	// PvE mode credits/currency
 	if ( TFGameRules()->IsMannVsMachineMode() )
 	{
@@ -12786,15 +12545,6 @@ void CTFPlayer::RemoveAllOwnedEntitiesFromWorld( bool bExplodeBuildings /* = fal
 		// MvM engineer bots leave their sentries behind when they die
 		return;
 	}
-
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() && ( GetTeamNumber() == TF_TEAM_RED ) )
-	{
-		// for now, leave Engineer's sentrygun alive after he dies
-		return;
-	}
-#endif // TF_RAID_MODE
 
 	if ( IsBotOfType( TF_BOT_TYPE ) && ToTFBot( this )->HasAttribute( CTFBot::RETAIN_BUILDINGS ) )
 	{
@@ -15549,37 +15299,6 @@ int CTFPlayer::BuildObservableEntityList( void )
 			}
 		}
 	}
-
-#ifdef TF_RAID_MODE
-	// Add all of the objects for my team if we're in Raid mode
-	if ( TFGameRules() && TFGameRules()->IsRaidMode() )
-	{
-		CTFTeam *pTeam = TFTeamMgr()->GetTeam( TF_TEAM_BLUE );
-		if ( pTeam )
-		{
-			int nTeamObjectCount = pTeam->GetNumObjects();
-
-			for ( int iObject = 0; iObject < nTeamObjectCount; ++iObject )
-			{
-				CBaseObject *pObj = pTeam->GetObject( iObject );
-
-				if ( !pObj )
-					continue;
-
-				// we've already added our own buildings in the previous loop
-				if ( pObj->GetOwner() == this )
-					continue;
-
-				m_hObservableEntities.AddToTail( pObj );
-
-				if ( m_hObserverTarget.Get() == pObj )
-				{
-					iCurrentIndex = ( m_hObservableEntities.Count() - 1 );
-				}
-			}
-		}
-	}
-#endif // TF_RAID_MODE
 
 	// If there are any team_train_watchers, add the train they are linked to
 	CTeamTrainWatcher *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( NULL, "team_train_watcher" ) );

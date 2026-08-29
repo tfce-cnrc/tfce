@@ -166,12 +166,6 @@ ActionResult< CTFBot >	CTFBotTacticalMonitor::Update( CTFBot *me, float interval
 {
 	if ( TFGameRules()->RoundHasBeenWon() )
 	{
-#ifdef TF_RAID_MODE
-		if ( TFGameRules()->IsBossBattleMode() )
-		{
-			return Continue();
-		}
-#endif // TF_RAID_MODE
 		if ( TFGameRules()->GetWinningTeam() == me->GetTeamNumber() )
 		{
 			// we won - kill all losers we see

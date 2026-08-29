@@ -32,10 +32,6 @@
 	#include "tf_item_system.h"
 #endif // defined(TF_DLL) || defined(TF_CLIENT_DLL)
 
-#if defined (DOTA_CLIENT_DLL) || defined (DOTA_DLL)
-	#include "econ/dota_item_system.h"
-#endif // defined (DOTA_CLIENT_DLL) || defined (DOTA_DLL)
-
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -252,9 +248,7 @@ bool CEconItemSystem::DecryptItemFiles( KeyValues *pKV, const char *pName )
 
 	if (!f)
 	{
-#if !defined(CSTRIKE_DLL)
 		Warning("No %s file found. May be unable to create items.\n", pName );
-#endif // CSTRIKE_DLL
 		return false;
 	}
 

@@ -5,7 +5,7 @@
 #pragma once
 #endif
 
-#if !defined( _X360 ) && !defined( NO_STEAM )
+#if !defined( NO_STEAM )
 #include "steam/steam_api.h"
 #endif
 

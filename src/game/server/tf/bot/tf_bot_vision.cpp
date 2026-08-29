@@ -152,17 +152,6 @@ bool CTFBotVision::IsIgnored( CBaseEntity *subject ) const
 {
 	CTFBot *me = (CTFBot *)GetBot()->GetEntity();
 
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-		if ( me->IsPlayerClass( TF_CLASS_SCOUT ) )
-		{
-			// Scouts are wandering defenders, and aggro purely on proximity or damage, not vision
-			return true;
-		}
-	}
-#endif // TF_RAID_MODE
-
 	if ( me->IsAttentionFocused() )
 	{
 		// our attention is restricted to certain subjects

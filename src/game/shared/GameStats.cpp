@@ -23,10 +23,6 @@
 #include "vehicle_base.h"
 #endif 
 
-#if defined( _X360 )
-#include "xbox/xbox_win32stubs.h"
-#endif
-
 #ifdef CLIENT_DLL
 #include "materialsystem/materialsystem_config.h"
 #include "vgui_int.h"
@@ -41,7 +37,7 @@ extern const ConVar *sv_cheats;
 
 
 #if !defined(NO_STEAM) && defined(CLIENT_DLL)
-#if defined(TF_CLIENT_DLL) ||  defined(CSTRIKE_DLL)
+#if defined(TF_CLIENT_DLL)
 #define STEAMWORKS_GAMESTATS_ACTIVE
 #include "steamworks_gamestats.h"
 #endif
@@ -1033,11 +1029,6 @@ void CBaseGameStats_Driver::CollectData( StatSendType_t sendType )
 
 	// add game-specific data
 	pGamestatsData->m_bHaveData |= gamestats->AddDataForSend( pKV, sendType );
-
-// Need to initialiate a reset since cs isn't using the gamestat system to add data
-#if defined(CSTRIKE_DLL) && defined(CLIENT_DLL)
-	ResetData();
-#endif
 }
 
 
@@ -1258,18 +1249,6 @@ void CBaseGameStats_Driver::ResetData()
 	pKV->SetInt( "MaxDxLevel", g_pMaterialSystemHardwareConfig->GetMaxDXSupportLevel() );
 
 	engine->SetGamestatsData( m_pGamestatsData );
-#endif
-
-#if defined(CSTRIKE_DLL) && defined(CLIENT_DLL)
-	// reset perf buffer for next map
-	for( int i = 0; i < STATS_WINDOW_SIZE; i++ )
-	{
-		m_StatsBuffer[i].m_flFrameRate = 0;
-		m_StatsBuffer[i].m_flServerPing = 0;
-	}
-	
-	m_bBufferFull = false;
-	m_nWriteIndex = 0;
 #endif
 }
 

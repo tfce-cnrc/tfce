@@ -468,13 +468,6 @@ void CTFNavArea::Draw( void ) const
 {
 	CNavArea::Draw();
 
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() && m_wanderCount > 0 )
-	{
-		NDebugOverlay::Text( GetCenter(), UTIL_VarArgs( "%d", m_wanderCount ), false, NDEBUG_PERSIST_TILL_NEXT_SERVER );
-	}
-#endif // TF_RAID_MODE
-
 	if ( tf_nav_show_incursion_distance.GetBool() )
 	{
 		NDebugOverlay::Text( GetCenter(), UTIL_VarArgs( "R:%3.1f   B:%3.1f", GetIncursionDistance( TF_TEAM_RED ), GetIncursionDistance( TF_TEAM_BLUE ) ), false, NDEBUG_PERSIST_TILL_NEXT_SERVER );

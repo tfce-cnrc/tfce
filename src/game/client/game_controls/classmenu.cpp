@@ -27,9 +27,7 @@
 
 #include "cdll_util.h"
 #include "IGameUIFuncs.h" // for key bindings
-#ifndef _XBOX
 extern IGameUIFuncs *gameuifuncs; // for key binding details
-#endif
 #include <game/client/iviewport.h>
 
 #include <stdlib.h> // MAX_PATH define
@@ -169,14 +167,14 @@ void CClassMenu::OnCommand( const char *command )
 	{
 		engine->ClientCmd( const_cast<char *>( command ) );
 
-#if !defined( CSTRIKE_DLL ) && !defined( TF_CLIENT_DLL )
+#if !defined( TF_CLIENT_DLL )
 		// They entered a command to change their class, kill them so they spawn with 
 		// the new class right away
 		if ( hud_classautokill.GetBool() )
 		{
             engine->ClientCmd( "kill" );
 		}
-#endif // !CSTRIKE_DLL && !TF_CLIENT_DLL
+#endif // !TF_CLIENT_DLL
 	}
 
 	Close();

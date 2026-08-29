@@ -32,10 +32,6 @@ private:
 
 	bool m_canMove;
 
-#ifdef TF_CREEP_MODE
-	CountdownTimer m_creepTimer;
-#endif
-
 	Vector m_safeAttackSpot;
 	bool m_hasSafeAttackSpot;
 	void ComputeSafeAttackSpot( CTFBot *me );

@@ -967,10 +967,6 @@ void CTFFreezePanel::OnThink( void )
 //-----------------------------------------------------------------------------
 void CTFFreezePanel::ShowSnapshotPanelIn( float flTime )
 {
-#if defined (_X360 )
-	return;
-#endif
-
 	m_flShowSnapshotReminderAt = gpGlobals->curtime + flTime;
 }
 
@@ -979,9 +975,6 @@ void CTFFreezePanel::ShowSnapshotPanelIn( float flTime )
 //-----------------------------------------------------------------------------
 void CTFFreezePanel::ShowSaveReplayPanelIn( float flTime )
 {
-#if defined (_X360 )
-	return;
-#endif
 	m_flShowReplayReminderAt = gpGlobals->curtime + flTime;
 }
 
@@ -1322,7 +1315,6 @@ void CTFFreezePanelCallout::UpdateForGib( int iGib, int iCount )
 		}
 	}
 	
-#ifndef _X360
 	int wide, tall;
 	m_pGibLabel->GetContentSize( wide, tall );
 
@@ -1364,7 +1356,6 @@ void CTFFreezePanelCallout::UpdateForGib( int iGib, int iCount )
 			}
 		}
 	}
-#endif
 }
 
 //-----------------------------------------------------------------------------

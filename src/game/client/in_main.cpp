@@ -63,17 +63,10 @@ ConVar cl_yawspeed( "cl_yawspeed", "210", FCVAR_NONE, "Client yaw speed.", true,
 ConVar cl_pitchspeed( "cl_pitchspeed", "225", FCVAR_NONE, "Client pitch speed.", true, -100000, true, 100000 );
 ConVar cl_pitchdown( "cl_pitchdown", "89", FCVAR_CHEAT );
 ConVar cl_pitchup( "cl_pitchup", "89", FCVAR_CHEAT );
-#if defined( CSTRIKE_DLL )
-ConVar cl_sidespeed( "cl_sidespeed", "400", FCVAR_CHEAT );
-ConVar cl_upspeed( "cl_upspeed", "320", FCVAR_ARCHIVE|FCVAR_CHEAT );
-ConVar cl_forwardspeed( "cl_forwardspeed", "400", FCVAR_ARCHIVE|FCVAR_CHEAT );
-ConVar cl_backspeed( "cl_backspeed", "400", FCVAR_ARCHIVE|FCVAR_CHEAT );
-#else
 ConVar cl_sidespeed( "cl_sidespeed", "450", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar cl_upspeed( "cl_upspeed", "320", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar cl_forwardspeed( "cl_forwardspeed", "450", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar cl_backspeed( "cl_backspeed", "450", FCVAR_REPLICATED | FCVAR_CHEAT );
-#endif // CSTRIKE_DLL
 ConVar lookspring( "lookspring", "0", FCVAR_ARCHIVE );
 ConVar lookstrafe( "lookstrafe", "0", FCVAR_ARCHIVE );
 ConVar in_joystick( "joystick","0", FCVAR_ARCHIVE );
@@ -745,7 +738,6 @@ void CInput::ClampAngles( QAngle& viewangles )
 		viewangles[PITCH] = -cl_pitchup.GetFloat();
 	}
 
-#ifndef PORTAL	// Don't constrain Roll in Portal because the player can be upside down! -Jeep
 	if ( viewangles[ROLL] > 50 )
 	{
 		viewangles[ROLL] = 50;
@@ -754,7 +746,6 @@ void CInput::ClampAngles( QAngle& viewangles )
 	{
 		viewangles[ROLL] = -50;
 	}
-#endif
 }
 
 /*
@@ -958,18 +949,11 @@ void CInput::ControllerMove( float frametime, CUserCmd *cmd )
 			haptics->MenuProcess();
 			return;
 		}
-#ifdef CSTRIKE_DLL
-		// NVNT cstrike fov grabing.
-		C_BasePlayer *player = C_BasePlayer::GetLocalPlayer();
-		if(player){
-			haptics->UpdatePlayerFOV(player->GetFOV());
-		}
-#endif
 		// NVNT calculate move with the navigation on the haptics system.
 		haptics->CalculateMove(cmd->forwardmove, cmd->sidemove, frametime);
 		// NVNT send a game process to the haptics system.
 		haptics->GameProcess();
-#if defined( WIN32 ) && !defined( _X360 )
+#if defined( WIN32 )
 		// NVNT update our avatar effect.
 		UpdateAvatarEffect();
 #endif
@@ -1216,16 +1200,6 @@ void CInput::CreateMove ( int sequence_number, float input_sample_frametime, boo
 	HLTVCamera()->CreateMove( cmd );
 #if defined( REPLAY_ENABLED )
 	ReplayCamera()->CreateMove( cmd );
-#endif
-
-#if defined( HL2_CLIENT_DLL )
-	// copy backchannel data
-	int i;
-	for (i = 0; i < m_EntityGroundContact.Count(); i++)
-	{
-		cmd->entitygroundcontact.AddToTail( m_EntityGroundContact[i] );
-	}
-	m_EntityGroundContact.RemoveAll();
 #endif
 
 	pVerified->m_cmd = *cmd;
@@ -1481,32 +1455,6 @@ float CInput::GetLastForwardMove( void )
 }
 
 
-#if defined( HL2_CLIENT_DLL )
-//-----------------------------------------------------------------------------
-// Purpose: back channel contact info for ground contact
-// Output :
-//-----------------------------------------------------------------------------
-
-void CInput::AddIKGroundContactInfo( int entindex, float minheight, float maxheight )
-{
-	CEntityGroundContact data;
-	data.entindex = entindex;
-	data.minheight = minheight;
-	data.maxheight = maxheight;
-
-	if (m_EntityGroundContact.Count() >= MAX_EDICTS)
-	{
-		// some overflow here, probably bogus anyway
-		Assert(0);
-		m_EntityGroundContact.RemoveAll();
-		return;
-	}
-
-	m_EntityGroundContact.AddToTail( data );
-}
-#endif
-
-
 static ConCommand startcommandermousemove("+commandermousemove", IN_CommanderMouseMoveDown);
 static ConCommand endcommandermousemove("-commandermousemove", IN_CommanderMouseMoveUp);
 static ConCommand startmoveup("+moveup",IN_UpDown);
@@ -1646,9 +1594,5 @@ void CInput::Shutdown_All(void)
 
 void CInput::LevelInit( void )
 {
-#if defined( HL2_CLIENT_DLL )
-	// Remove any IK information
-	m_EntityGroundContact.RemoveAll();
-#endif
 }
 

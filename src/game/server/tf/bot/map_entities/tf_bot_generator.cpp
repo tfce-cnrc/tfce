@@ -313,13 +313,6 @@ void CTFBotGenerator::SpawnBot( void )
 	{										   
 		m_spawnedBotVector.AddToTail( bot );
 
-#ifdef TF_RAID_MODE
-		if ( TFGameRules()->IsRaidMode() )
-		{
-			bot->SetAttribute( CTFBot::IS_NPC );
-		}
-#endif // TF_RAID_MODE
-
 		bot->SetSpawner( this );
 
 		if ( m_bUseTeamSpawnpoint == false )

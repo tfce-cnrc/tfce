@@ -83,14 +83,6 @@ ConVar func_breakdmg_explosive( "func_breakdmg_explosive", "1.25" );
 
 ConVar sv_turbophysics( "sv_turbophysics", "0", FCVAR_REPLICATED, "Turns on turbo physics" );
 
-#ifdef HL2_EPISODIC
-	#define PROP_FLARE_LIFETIME 30.0f
-	#define PROP_FLARE_IGNITE_SUBSTRACT 5.0f
-	CBaseEntity *CreateFlare( Vector vOrigin, QAngle Angles, CBaseEntity *pOwner, float flDuration );
-	void KillFlare( CBaseEntity *pOwnerEntity, CBaseEntity *pEntity, float flKillTime );
-#endif
-
-
 //-----------------------------------------------------------------------------
 // Purpose: Breakable objects take different levels of damage based upon the damage type.
 //			This isn't contained by CBaseProp, because func_breakables use it as well.
@@ -249,10 +241,6 @@ void CBaseProp::Precache( void )
 
 	PrecacheScriptSound( "Metal.SawbladeStick" );
 	PrecacheScriptSound( "PropaneTank.Burst" );
-
-#ifdef HL2_EPISODIC
-	UTIL_PrecacheOther( "env_flare" );
-#endif
 
 	BaseClass::Precache();
 }
@@ -503,12 +491,6 @@ void CBreakableProp::HandleFirstCollisionInteractions( int index, gamevcollision
 
 		if ( tr.m_pEnt )
 		{
-#ifdef HL2_DLL
-			// Don't paintsplat friendlies
-			int iClassify = tr.m_pEnt->Classify();
-			if ( iClassify != CLASS_PLAYER_ALLY_VITAL && iClassify != CLASS_PLAYER_ALLY && 
-				 iClassify != CLASS_CITIZEN_PASSIVE && iClassify != CLASS_CITIZEN_REBEL ) 
-#endif
 			{
 				switch( entindex() % 3 )
 				{
@@ -836,12 +818,6 @@ void CBreakableProp::Spawn()
 	m_flDmgModBullet = 1.0;
 	m_flDmgModClub = 1.0;
 	m_flDmgModExplosive = 1.0;
-	
-	//jmd: I am guessing that the call to Spawn will set any flags that should be set anyway; this
-	//clears flags we don't want (specifically the FL_ONFIRE for explosive barrels in HL2MP)]
-#ifdef HL2MP
-	ClearFlags();
-#endif 
 
 	BaseClass::Spawn();
 	
@@ -1011,25 +987,6 @@ void CBreakableProp::BreakablePropTouch( CBaseEntity *pOther )
 			SetNextThink( gpGlobals->curtime + m_flPressureDelay );
 		}
 	}
-
-#ifdef HL2_EPISODIC
-	if ( m_hFlareEnt )
-	{
-		CAI_BaseNPC *pNPC = pOther->MyNPCPointer();
-
-		if ( pNPC && pNPC->AllowedToIgnite() && pNPC->IsOnFire() == false )
-		{
-			pNPC->Ignite( 25.0f );
-			KillFlare( this, m_hFlareEnt, PROP_FLARE_IGNITE_SUBSTRACT );
-			IGameEvent *event = gameeventmanager->CreateEvent( "flare_ignite_npc" );
-			if ( event )
-			{
-				event->SetInt( "entindex", pNPC->entindex() );
-				gameeventmanager->FireEvent( event );
-			}
-		}
-	}
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1466,51 +1423,7 @@ void CBreakableProp::OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t
 	// Store original BlockLOS, and disable BlockLOS
 	m_bOriginalBlockLOS = BlocksLOS();
 	SetBlocksLOS( false );
-
-#ifdef HL2_EPISODIC
-	if ( HasInteraction( PROPINTER_PHYSGUN_CREATE_FLARE ) )
-	{
-		CreateFlare( PROP_FLARE_LIFETIME );
-	}
-#endif
 }
-
-
-#ifdef HL2_EPISODIC
-//-----------------------------------------------------------------------------
-// Purpose: Create a flare at the attachment point
-//-----------------------------------------------------------------------------
-void CBreakableProp::CreateFlare( float flLifetime )
-{
-	// Create the flare
-	CBaseEntity *pFlare = ::CreateFlare( GetAbsOrigin(), GetAbsAngles(), this, flLifetime );
-	if ( pFlare )
-	{
-		int iAttachment = LookupAttachment( "fuse" );
-
-		Vector vOrigin;
-		GetAttachment( iAttachment, vOrigin );
-
-		pFlare->SetMoveType( MOVETYPE_NONE );
-		pFlare->SetSolid( SOLID_NONE );
-		pFlare->SetRenderMode( kRenderTransAlpha );
-		pFlare->SetRenderColorA( 1 );
-		pFlare->SetLocalOrigin( vOrigin );
-		pFlare->SetParent( this, iAttachment );
-		RemoveInteraction( PROPINTER_PHYSGUN_CREATE_FLARE );
-		m_hFlareEnt = pFlare;
-
-		SetThink( &CBreakable::SUB_FadeOut );
-		SetNextThink( gpGlobals->curtime + flLifetime + 5.0f );
-
-		m_nSkin = 1;
-
-		AddEntityToDarknessCheck( pFlare );
-
-		AddEffects( EF_NOSHADOW );
-	}
-}
-#endif // HL2_EPISODIC
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1736,9 +1649,7 @@ void CBreakableProp::Break( CBaseEntity *pBreaker, const CTakeDamageInfo &info )
 		WRITE_ANGLES( GetAbsAngles() );
 		MessageEnd();
 
-#ifndef HL2MP
 		UTIL_Remove( this );
-#endif
 		return;
 	}
 
@@ -1802,9 +1713,7 @@ void CBreakableProp::Break( CBaseEntity *pBreaker, const CTakeDamageInfo &info )
 		}
 	}
 
-#ifndef HL2MP
 	UTIL_Remove( this );
-#endif
 }
 
 
@@ -2869,11 +2778,6 @@ int CPhysicsProp::ObjectCaps()
 	else if ( CBasePlayer::CanPickupObject( this, 35, 128 ) )
 	{
 		caps |= FCAP_IMPULSE_USE;
-
-		if( hl2_episodic.GetBool() && HasInteraction( PROPINTER_PHYSGUN_CREATE_FLARE )  )
-		{
-			caps |= FCAP_USE_IN_RADIUS;
-		}
 	}
 
 	if( HasSpawnFlags( SF_PHYSPROP_RADIUS_PICKUP ) )
@@ -3100,23 +3004,6 @@ int CPhysicsProp::OnTakeDamage( const CTakeDamageInfo &info )
 				VPhysicsGetObject()->GetVelocity( &vel, NULL );
 
 				int dangerRadius = 256; // generous radius to begin with
-
-				if( hl2_episodic.GetBool() )
-				{
-					// In Episodic, burning items (such as destroyed APCs) are making very large
-					// danger sounds which frighten NPCs. This danger sound was designed to frighten
-					// NPCs away from burning objects that are about to explode (barrels, etc). 
-					// So if this item has no more health (ie, has died but hasn't exploded), 
-					// make a smaller danger sound, just to keep NPCs away from the flames. 
-					// I suspect this problem didn't appear in HL2 simply because we didn't have 
-					// NPCs in such close proximity to destroyed NPCs. (sjb)
-					if( GetHealth() < 1 )
-					{
-						// This item has no health, but still exists. That means that it may keep
-						// burning, but isn't likely to explode, so don't frighten over such a large radius.
-						dangerRadius = 120;
-					}
-				}
 
 				trace_t tr;
 				UTIL_TraceLine( WorldSpaceCenter(), WorldSpaceCenter() + vel, MASK_SHOT, this, COLLISION_GROUP_NONE, &tr );

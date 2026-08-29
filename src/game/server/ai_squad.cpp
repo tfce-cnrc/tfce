@@ -500,12 +500,7 @@ void CAI_Squad::SquadNewEnemy( CBaseEntity *pEnemy )
 				   !pMember->HasCondition( COND_SEE_ENEMY) &&
 				   gpGlobals->curtime - pMember->GetEnemyLastTimeSeen() > 3.0 ) )
 			{
-				// give them a new enemy
-				if( !hl2_episodic.GetBool() || pMember->IsValidEnemy(pEnemy) )
-				{
-					pMember->SetEnemy( pEnemy );
-				}
-				// pMember->SetLastAttackTime( 0 );
+				pMember->SetEnemy( pEnemy );
 			}
 		}
 	}

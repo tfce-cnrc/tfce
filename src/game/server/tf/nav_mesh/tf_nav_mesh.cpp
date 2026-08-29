@@ -735,14 +735,6 @@ void CTFNavMesh::ComputeBlockedAreas( void )
 		area->UnblockArea();
 	}
 
-#ifdef TF_CREEP_MODE
-	if ( TFGameRules()->IsCreepWaveMode() )
-	{
-		// no blocking for creeps
-		return;
-	}
-#endif
-
 	// block mesh under solid brushes
 	CFuncBrush *brush = NULL;
 	while( ( brush = (CFuncBrush *)gEntList.FindEntityByClassname( brush, "func_brush" ) ) != NULL )
@@ -1565,14 +1557,6 @@ void CTFNavMesh::ComputeIncursionDistances( CTFNavArea *spawnArea, int team )
 		CTFNavArea *area = static_cast< CTFNavArea * >( CNavArea::PopOpenList() );
 		
 		bool bIgnoreBlockedAreas = false;
-
-#ifdef TF_RAID_MODE
-		// TODO: Raid mode ignores blocked areas for now (cap gates break this)
-		if ( TFGameRules()->IsRaidMode()  )
-		{
-			bIgnoreBlockedAreas = true;
-		}
-#endif // TF_RAID_MODE
 
 		// TODO: Ditto for Mann Vs Machine mode
 		if ( TFGameRules()->IsMannVsMachineMode() )

@@ -156,14 +156,6 @@ public:
 	void LiveForTime( float time );
 	void BeamDamageInstant( trace_t *ptr, float damage );
 
-// Only supported in TF2 right now
-#if defined( INVASION_CLIENT_DLL )
-	virtual bool	ShouldPredict( void )
-	{
-		return true;
-	}
-#endif
-
 	virtual const char *GetDecalName( void ) { return "BigShot"; }
 
 #if defined( CLIENT_DLL )
@@ -236,12 +228,6 @@ private:
 #if !defined( CLIENT_DLL )
 	int			m_nDissolveType;
 #endif
-
-public:
-#ifdef PORTAL
-	CNetworkVar( bool, m_bDrawInMainRender );
-	CNetworkVar( bool, m_bDrawInPortalRender );
-#endif //#ifdef PORTAL
 };
 
 #if !defined( CLIENT_DLL )

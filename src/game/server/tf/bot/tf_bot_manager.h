@@ -99,10 +99,6 @@ public:
 	CStuckBot *FindOrCreateStuckBot( int id, const char *playerClass );	// for parsing and debugging stuck bot server logs
 	void DrawStuckBotData( float deltaT = 0.1f );
 
-#ifdef TF_CREEP_MODE
-	void OnCreepKilled( CTFPlayer *killer );
-#endif
-
 	bool RemoveBotFromTeamAndKick( int nTeam );
 
 protected:
@@ -111,16 +107,6 @@ protected:
 	void RevertOfflinePracticeConvars();
 
 	float m_flNextPeriodicThink;
-
-#ifdef TF_CREEP_MODE
-	void UpdateCreepWaves();
-	CountdownTimer m_creepWaveTimer;
-
-	void SpawnCreep( int team, CTFBotSquad *squad );
-	void SpawnCreepWave( int team );
-
-	int m_creepExperience[ TF_TEAM_COUNT ];
-#endif
 
 	void UpdateMedievalBossScenario();
 	bool m_isMedeivalBossScenarioSetup;

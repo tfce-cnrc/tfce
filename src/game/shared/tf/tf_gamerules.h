@@ -79,17 +79,6 @@ extern ConVar	tf_spawn_glows_duration;
 extern ConVar mp_tournament_prevent_team_switch_on_readyup;
 #endif
 
-#ifdef TF_RAID_MODE
-
-class CRaidLogic;
-class CBossBattleLogic;
-
-extern ConVar tf_gamemode_raid;
-extern ConVar tf_gamemode_creep_wave;
-extern ConVar tf_gamemode_boss_battle;
-
-#endif // TF_RAID_MODE
-
 class CMannVsMachineLogic;
 class CMannVsMachineUpgrades;
 
@@ -597,15 +586,6 @@ public:
 	bool IsInMedievalMode( void ) const { return m_bPlayingMedieval; }
 	bool IsHolidayMap( int nHoliday ) const { return m_nMapHolidayType == nHoliday; }
 	
-#ifdef TF_RAID_MODE
-	bool IsRaidMode( void ) const;
-	bool IsBossBattleMode( void ) const;
-#endif // TF_RAID_MODE
-
-#ifdef TF_CREEP_MODE
-bool IsCreepWaveMode( void ) const;
-#endif
-
 	bool IsMannVsMachineMode( void ) const { return m_bPlayingMannVsMachine; }
 
 	void SetMannVsMachineAlarmStatus( bool bStatus ){ m_bMannVsMachineAlarmStatus.Set( bStatus ); }
@@ -955,11 +935,6 @@ bool IsCreepWaveMode( void ) const;
 	// Voting
 	void		ManageServerSideVoteCreation( void );
 
-#ifdef TF_RAID_MODE
-	// Raid game mode
-	CRaidLogic	*GetRaidLogic( void ) const		{ return m_hRaidLogic.Get(); }
-#endif // TF_RAID_MODE
-
 	// Currency awarding
 	int		CalculateCurrencyAmount_CustomPack( int nAmount );											// If we should drop a custom currency pack, and how much money to put in - 0 means don't drop
 	int		CalculateCurrencyAmount_ByType( CurrencyRewards_t nType );									// How much to give players for specific items and events, i.e. cash collection bonus, small packs
@@ -1118,11 +1093,6 @@ private:
 
 	float	m_flMatchSummaryTeleportTime;
 
-#ifdef TF_RAID_MODE
-	CHandle< CRaidLogic >		m_hRaidLogic;
-	CHandle< CBossBattleLogic > m_hBossBattleLogic;
-#endif // TF_RAID_MODE
-	
 	int		m_nCurrencyAccumulator;
 	int		m_iCurrencyPool;
 
@@ -1514,36 +1484,6 @@ inline float CTFGameRules::ItemTesting_GetBotAnimSpeed( void )
 		return (m_flItemTesting_BotAnimSpeed * pHostTimescale->GetFloat());
 	return m_flItemTesting_BotAnimSpeed;
 }
-
-#ifdef TF_RAID_MODE
-
-inline bool CTFGameRules::IsRaidMode( void ) const
-{
-#ifdef GAME_DLL
-	return m_hRaidLogic != NULL; 
-#else
-	return tf_gamemode_raid.GetBool();
-#endif
-}
-
-
-
-inline bool CTFGameRules::IsBossBattleMode( void ) const
-{
-	return tf_gamemode_boss_battle.GetBool();
-}
-
-#endif // TF_RAID_MODE
-
-#ifdef TF_CREEP_MODE
-
-inline bool CTFGameRules::IsCreepWaveMode( void ) const
-{
-	return tf_gamemode_creep_wave.GetBool();
-}
-
-#endif
-
 
 inline bool CTFGameRules::IsHalloweenScenario( HalloweenScenarioType scenario ) const
 {

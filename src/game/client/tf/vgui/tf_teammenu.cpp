@@ -264,9 +264,6 @@ CTFTeamMenu::CTFTeamMenu( IViewPort *pViewPort ) : CTeamMenu( pViewPort )
 	m_pSpecTeamButton = new CTFTeamButton( this, "teambutton3" );
 	m_pSpecLabel = new CExLabel( this, "TeamMenuSpectate", "" );
 
-#ifdef _X360
-	m_pFooter = new CTFFooter( this, "Footer" );
-#else
 	m_pCancelButton = new CExButton( this, "CancelButton", "#TF_Cancel" );
 
 	m_pHighlanderLabel = new CExLabel( this, "HighlanderLabel", ""  );
@@ -274,8 +271,6 @@ CTFTeamMenu::CTFTeamMenu( IViewPort *pViewPort ) : CTeamMenu( pViewPort )
 	m_pTeamsFullLabel = new CExLabel( this, "TeamsFullLabel", ""  );
 	m_pTeamsFullLabelShadow = new CExLabel( this, "TeamsFullLabelShadow", "" );
 	m_pTeamsFullArrow = new CTFImagePanel( this, "TeamsFullArrow" );
-
-#endif
 
 	vgui::ivgui()->AddTickSignal( GetVPanel(), 100 );
 
@@ -461,12 +456,6 @@ void CTFTeamMenu::Update( void )
 
 	if ( pLocalPlayer && ( pLocalPlayer->GetTeamNumber() != TEAM_UNASSIGNED ) )
 	{
-#ifdef _X360
-		if ( m_pFooter )
-		{
-			m_pFooter->ShowButtonLabel( "cancel", true );
-		}
-#else
 		if ( m_pCancelButton )
 		{
 			m_pCancelButton->SetVisible( true );
@@ -475,16 +464,9 @@ void CTFTeamMenu::Update( void )
 				m_pCancelHintIcon->SetVisible( true );
 			}
 		}
-#endif
 	}
 	else
 	{
-#ifdef _X360
-		if ( m_pFooter )
-		{
-			m_pFooter->ShowButtonLabel( "cancel", false );
-		}
-#else
 		if ( m_pCancelButton && m_pCancelButton->IsVisible() )
 		{
 			m_pCancelButton->SetVisible( false );
@@ -493,24 +475,8 @@ void CTFTeamMenu::Update( void )
 				m_pCancelHintIcon->SetVisible( false );
 			}
 		}
-#endif
 	}
 }
-
-#ifdef _X360
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFTeamMenu::Join_Team( const CCommand &args )
-{
-	if ( args.ArgC() > 1 )
-	{
-		char cmd[256];
-		Q_snprintf( cmd, sizeof( cmd ), "jointeam_nomenus %s", args.Arg( 1 ) );
-		OnCommand( cmd );
-	}
-}
-#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: chooses and loads the text page to display that describes mapName map

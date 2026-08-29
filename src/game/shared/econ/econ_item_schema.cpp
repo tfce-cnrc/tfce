@@ -5437,77 +5437,8 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 		SCHEMA_INIT_SUBSTEP( pItemDef->BInitItemMappings( pVecErrors ) );
 	}
 
-#ifdef DOTA
-	// Go through all regular (ie non-pack) bundles and ensure that if any pack items are included, *all* pack items in the owning pack bundle are included
-	FOR_EACH_VEC( m_vecBundles, iBundle )
-	{
-		const CEconItemDefinition *pBundleItemDef = m_vecBundles[ iBundle ];
-		if ( pBundleItemDef->IsPackBundle() )
-			continue;
-
-		// Go through all items in the bundle and look for pack items
-		const bundleinfo_t *pBundle = pBundleItemDef->GetBundleInfo();
-		if ( pBundle )
-		{
-			FOR_EACH_VEC( pBundle->vecItemDefs, iContainedBundleItem )
-			{
-				// Get the associated pack bundle
-				const CEconItemDefinition *pContainedBundleItemDef = pBundle->vecItemDefs[ iContainedBundleItem ];
-
-				// Ignore non-pack items
-				if ( !pContainedBundleItemDef || !pContainedBundleItemDef->IsPackItem() )
-					continue;
-
-				// Get the pack bundle that contains this particular pack item
-				const CEconItemDefinition *pOwningPackBundleItemDef = pContainedBundleItemDef->GetOwningPackBundle();
-
-				// Make sure all items in the owning pack bundle are in pBundleItemDef's bundle info (pBundle)
-				const bundleinfo_t *pOwningPackBundle = pOwningPackBundleItemDef->GetBundleInfo();
-				FOR_EACH_VEC( pOwningPackBundle->vecItemDefs, iCurPackBundleItem )
-				{
-					CEconItemDefinition *pCurPackBundleItem = pOwningPackBundle->vecItemDefs[ iCurPackBundleItem ];
-					if ( !pBundle->vecItemDefs.HasElement( pCurPackBundleItem ) )
-					{
-						SCHEMA_INIT_CHECK(
-							false,
-							"The bundle \"%s\" contains some, but not all pack items required specified by pack bundle \"%s.\"",
-							pBundleItemDef->GetDefinitionName(),
-							pOwningPackBundleItemDef->GetDefinitionName()
-					   );
-					}
-				}
-			}
-		}
-	}
-#endif
-
 	return SCHEMA_INIT_SUCCESS();
 }
-
-#if 0 // Compiled out until some DotA changes from the item editor are brought over
-//-----------------------------------------------------------------------------
-// Purpose:	Delete an item definition. Moderately dangerous as cached references will become bad.
-// Intended for use by the item editor.
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::DeleteItemDefinition( int iDefIndex )
-{
-	m_mapItemsSorted.Remove( iDefIndex );
-
-	int nMapIndex = m_mapItems.Find( iDefIndex );
-	if ( m_mapItems.IsValidIndex( nMapIndex ) )
-	{
-		CEconItemDefinition* pItemDef = m_mapItems[nMapIndex];
-		if ( pItemDef )
-		{
-			m_mapItemsName.Remove( pItemDef->GetDefinitionName() );
-			m_mapItems.RemoveAt( nMapIndex );
-			delete pItemDef;
-			return true;
-		}
-	}
-	return false;
-}
-#endif
 
 //-----------------------------------------------------------------------------
 // Purpose:	Parses the Item Sets section.
@@ -6744,9 +6675,7 @@ const CEconItemSeriesDefinition *CEconItemSchema::GetItemSeriesDefinition( int i
 CEconItemDefinition *CEconItemSchema::GetItemDefinition( int iItemIndex )
 {
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-#if !defined(CSTRIKE_DLL)
 	AssertMsg( GetDefaultItemDefinition(), "No default item definition set up for item schema." );
-#endif // CSTRIKE_DLL
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
 
 	int iIndex = m_mapItems.Find( iItemIndex );
@@ -6759,14 +6688,10 @@ CEconItemDefinition *CEconItemSchema::GetItemDefinition( int iItemIndex )
 	if ( GetDefaultItemDefinition() )
 		return GetDefaultItemDefinition();
 
-#if !defined(CSTRIKE_DLL)
 	// We shouldn't ever get down here, but all the same returning a valid pointer is very slightly
 	// a better plan than returning an invalid pointer to code that won't check to see if it's valid.
 	static CEconItemDefinition *s_pEmptyDefinition = CreateEconItemDefinition();
 	return s_pEmptyDefinition;
-#else
-	return NULL;
-#endif // CSTRIKE_DLL
 
 #endif // GC_DLL
 }

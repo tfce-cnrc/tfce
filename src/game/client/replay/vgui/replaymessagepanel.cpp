@@ -11,10 +11,8 @@
 #include "ienginevgui.h"
 #include "vgui_controls/PHandle.h"
 #include "econ/econ_controls.h"
-#if defined( CSTRIKE_DLL )
-#  include "cstrike/clientmode_csnormal.h"
-#elif defined( TF_CLIENT_DLL )
-#  include "tf/clientmode_tf.h"
+#if defined( TF_CLIENT_DLL )
+#include "tf/clientmode_tf.h"
 #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -295,13 +293,6 @@ void CReplayMessagePanel::ApplySchemeSettings( IScheme *pScheme )
 	BaseClass::ApplySchemeSettings( pScheme );
 
 	LoadControlSettings( "resource/ui/replaymessage.res", "GAME" );
-
-#if defined( CSTRIKE_DLL )
-	SetPaintBackgroundEnabled( true );
-	SetPaintBorderEnabled( false );
-	SetPaintBackgroundType( 0 );
-	SetBgColor( pScheme->GetColor( m_bUrgent ? "DarkRed" : "DarkGray", Color( 255, 255, 255, 255 ) ) );
-#endif
 }
 
 void CReplayMessagePanel::PerformLayout()
