@@ -5,7 +5,7 @@
 #pragma once
 #endif
 
-#if !defined( _X360 ) && !defined( NO_STEAM )
+#if !defined( NO_STEAM )
 #include "steam/steam_api.h"
 #include "steam/steam_gameserver.h"
 #endif
@@ -26,13 +26,6 @@
 class CTFGSLobby;
 class CTFParty;
 class CReliableMessageQueue;
-
-//enum EDOTA_Uploading_Match_Stats
-//{
-//	EDOTA_MATCH_STATS_IDLE,
-//	EDOTA_MATCH_STATS_UPLOADING,
-//	EDOTA_MATCH_STATS_UPLOAD_COMPLETE
-//};
 
 #ifdef ENABLE_GC_MATCHMAKING
 

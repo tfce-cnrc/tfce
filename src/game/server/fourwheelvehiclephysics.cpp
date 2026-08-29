@@ -664,10 +664,6 @@ int CFourWheelVehiclePhysics::DrawDebugTextOverlays( int nOffset )
 //----------------------------------------------------
 void CFourWheelVehiclePhysics::PlaceWheelDust( int wheelIndex, bool ignoreSpeed )
 {
-	// New vehicles handle this deeper into the base class
-	if ( hl2_episodic.GetBool() )
-		return;
-
 	// Old dust
 	Vector	vecPos, vecVel;
 	m_pVehicle->GetWheelContactPoint( wheelIndex, &vecPos, NULL );
@@ -842,14 +838,6 @@ void CFourWheelVehiclePhysics::GetVehicleViewPosition( const char *pViewAttachme
 	QAngle vehicleEyeAngles;
 	GetAttachment( pViewAttachment, vehicleEyeOrigin, vehicleEyeAngles );
 	AngleMatrix( vehicleEyeAngles, vehicleEyePosToWorld );
-
-#ifdef HL2_DLL
-	// View dampening.
-	if ( r_VehicleViewDampen.GetInt() )
-	{
-		m_pOuterServerVehicle->GetFourWheelVehicle()->DampenEyePosition( vehicleEyeOrigin, vehicleEyeAngles );
-	}
-#endif
 
 	// Compute the relative rotation between the unperterbed eye attachment + the eye angles
 	matrix3x4_t cameraToWorld;

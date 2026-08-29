@@ -97,8 +97,6 @@
 	#include "util_shared.h"
 	#include "gc_clientsystem.h"
 
-	#include "raid/tf_raid_logic.h"
-	#include "player_vs_environment/tf_boss_battle_logic.h"
 	#include "player_vs_environment/tf_mann_vs_machine_logic.h"
 	#include "player_vs_environment/tf_upgrades.h"
 
@@ -839,20 +837,6 @@ ConVar tf_training_client_message( "tf_training_client_message", "0", FCVAR_REPL
 #define TF_ARENA_MODE_FAST_FIRST_BLOOD_TIME 20.0f
 #define TF_ARENA_MODE_SLOW_FIRST_BLOOD_TIME 50.0f
 
-#ifdef TF_RAID_MODE
-// Raid mode
-ConVar tf_gamemode_raid( "tf_gamemode_raid", "0", FCVAR_REPLICATED | FCVAR_NOTIFY );		// client needs access to this for IsRaidMode()
-ConVar tf_raid_enforce_unique_classes( "tf_raid_enforce_unique_classes", "0", FCVAR_REPLICATED | FCVAR_NOTIFY );
-ConVar tf_raid_respawn_time( "tf_raid_respawn_time", "5", FCVAR_REPLICATED | FCVAR_NOTIFY /*| FCVAR_CHEAT*/, "How long it takes for a Raider to respawn with his team after death." );
-ConVar tf_raid_allow_all_classes( "tf_raid_allow_all_classes", "1", FCVAR_REPLICATED | FCVAR_NOTIFY );
-
-ConVar tf_gamemode_boss_battle( "tf_gamemode_boss_battle", "0", FCVAR_REPLICATED | FCVAR_NOTIFY );
-
-#ifdef GAME_DLL
-ConVar tf_raid_allow_overtime( "tf_raid_allow_overtime", "0"/*, FCVAR_CHEAT*/ );
-#endif // GAME_DLL
-#endif // TF_RAID_MODE
-
 ConVar tf_mvm_defenders_team_size( "tf_mvm_defenders_team_size", "6", FCVAR_REPLICATED | FCVAR_NOTIFY, "Maximum number of defenders in MvM" );
 ConVar tf_mvm_max_connected_players( "tf_mvm_max_connected_players", "10", FCVAR_GAMEDLL, "Maximum number of connected real players in MvM" );
 ConVar tf_mvm_max_invaders( "tf_mvm_max_invaders", "22", FCVAR_GAMEDLL, "Maximum number of invaders in MvM" );
@@ -1042,11 +1026,6 @@ bool BInEndOfMatch()
 
 	return bInEndOfMatch;
 }
-#endif
-
-#ifdef TF_CREEP_MODE
-ConVar tf_gamemode_creep_wave( "tf_gamemode_creep_wave", "0", FCVAR_REPLICATED | FCVAR_NOTIFY );
-ConVar tf_creep_wave_player_respawn_time( "tf_creep_wave_player_respawn_time", "10", FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_CHEAT, "How long it takes for a player to respawn with his team after death." );
 #endif
 
 #ifdef GAME_DLL
@@ -2083,11 +2062,6 @@ int	CTFGameRules::Damage_GetShouldNotBleed( void )
 //-----------------------------------------------------------------------------
 bool CTFGameRules::IsPVEModeActive( void ) const
 {
-#ifdef TF_RAID_MODE
-	if ( IsRaidMode() || IsBossBattleMode() )
-		return true;
-#endif
-
 	if ( IsMannVsMachineMode() )
 		return true;
 
@@ -3176,20 +3150,6 @@ bool CTFGameRules::IsDefaultGameMode( void )
 	if ( IsInItemTestingMode() )
 		return false;
 
-
-#ifdef TF_RAID_MODE
-	if ( IsRaidMode() )
-		return false;
-
-	if ( IsBossBattleMode() )
-		return false;
-#endif // TF_RAID_MODE
-
-#ifdef TF_CREEP_MODE
-	if ( IsCreepWaveMode() )
-		return false;
-#endif // TF_CREEP_MODE
-
 	return true;
 }
 
@@ -3609,20 +3569,6 @@ float CTFGameRules::GetRespawnTimeScalar( int iTeam )
 float CTFGameRules::GetRespawnWaveMaxLength( int iTeam, bool bScaleWithNumPlayers )
 {
 	bool bScale = bScaleWithNumPlayers;
-
-#ifdef TF_RAID_MODE
-	if ( IsRaidMode() )
-	{
-		return tf_raid_respawn_time.GetFloat();
-	}
-#endif // TF_RAID_MODE
-
-#ifdef TF_CREEP_MODE
-	if ( IsCreepWaveMode() )
-	{
-		return tf_creep_wave_player_respawn_time.GetFloat();
-	}
-#endif
 
 	if ( IsMannVsMachineMode() )
 	{
@@ -4171,9 +4117,6 @@ static const char *s_PreserveEnts[] =
 	"tf_viewmodel",
 	"tf_logic_training",
 	"tf_logic_training_mode",
-#ifdef TF_RAID_MODE
-	"tf_logic_raid",
-#endif // TF_RAID_MODE
 	"tf_powerup_bottle",
 	"tf_mann_vs_machine_stats",
 	"tf_wearable",
@@ -4222,10 +4165,6 @@ void CTFGameRules::Activate()
 
 	tf_bot_count.SetValue( 0 );
 
-#ifdef TF_RAID_MODE
-	tf_gamemode_raid.SetValue( 0 );
-	tf_gamemode_boss_battle.SetValue( 0 );
-#endif
 	m_bPlayingMannVsMachine.Set( false );
 	m_bBountyModeEnabled.Set( false );
 	m_nCurrencyAccumulator = 0;
@@ -4265,27 +4204,6 @@ void CTFGameRules::Activate()
 		Msg( "Executing server arena config file\n" );
 		engine->ServerCommand( "exec config_arena.cfg\n" );
 	}
-
-#ifdef TF_RAID_MODE
-	CRaidLogic *pRaidLogic = dynamic_cast< CRaidLogic * >( gEntList.FindEntityByClassname( NULL, "tf_logic_raid" ) );
-	if ( pRaidLogic )
-	{
-		m_hRaidLogic = pRaidLogic;
-
-		tf_gamemode_raid.SetValue( 1 );
-
-		Msg( "Executing server raid game mode config file\n" );
-		engine->ServerCommand( "exec config_raid.cfg\n" );
-	}
-
-	CBossBattleLogic *pBossBattleLogic = dynamic_cast< CBossBattleLogic * >( gEntList.FindEntityByClassname( NULL, "tf_logic_boss_battle" ) );
-	if ( pBossBattleLogic )
-	{
-		m_hBossBattleLogic = pBossBattleLogic;
-
-		tf_gamemode_boss_battle.SetValue( 1 );
-	}
-#endif // TF_RAID_MODE
 
 	// This is beta content if this map has "beta" as a tag in the schema
 	{
@@ -4906,20 +4824,6 @@ void CTFGameRules::SetupOnRoundStart( void )
 	{
 		g_pMonsterResource->HideBossHealthMeter();
 	}
-
-#ifdef TF_RAID_MODE
-	if ( IsBossBattleMode() )
-	{
-		CTFTeam *enemyTeam = GetGlobalTFTeam( TF_TEAM_RED );
-		for( int i=0; i<enemyTeam->GetNumPlayers(); ++i )
-		{
-			CTFPlayer *who = ToTFPlayer( enemyTeam->GetPlayer( i ) );
-
-			who->ChangeTeam( TEAM_SPECTATOR, false, true );
-			who->RemoveAllObjects();
-		}
-	}
-#endif // TF_RAID_MODE
 
 	if ( IsMannVsMachineMode() )
 	{
@@ -8420,21 +8324,6 @@ void CTFGameRules::Think()
 		}
 	}
 
-#ifdef TF_RAID_MODE
-	// This check is here for Boss battles that don't have a tf_raid_logic entity
-	if ( IsBossBattleMode() && !IsInWaitingForPlayers() && State_Get() == GR_STATE_RND_RUNNING )
-	{
-		CUtlVector< CTFPlayer * > alivePlayerVector;
-		CollectPlayers( &alivePlayerVector, TF_TEAM_BLUE, COLLECT_ONLY_LIVING_PLAYERS );
-
-		// if everyone is dead at the same time, they lose
-		if ( alivePlayerVector.Count() == 0 )
-		{
-			SetWinningTeam( TF_TEAM_RED, WINREASON_OPPONENTS_DEAD );
-		}
-	}
-#endif // TF_RAID_MODE
-
 	// Batched strange event message processing?
 	if ( engine->Time() > m_flNextStrangeEventProcessTime )
 	{
@@ -9478,17 +9367,6 @@ void CTFGameRules::SetWinningTeam( int team, int iWinReason, bool bForceMapReset
 	}
 
 	DuelMiniGame_AssignWinners();
-
-#ifdef TF_RAID_MODE
-	if ( !IsBossBattleMode() )
-	{
-		// Don't do a full reset in Raid mode if the defending team didn't win
-		if ( IsRaidMode() && team != TF_TEAM_PVE_DEFENDERS )
-		{
-			bForceMapReset = false;
-		}
-	}
-#endif // TF_RAID_MODE
 
 	SetBirthdayPlayer( NULL );
 
@@ -13459,11 +13337,7 @@ void CTFGameRules::SendWinPanelInfo( bool bGameOver )
 		winEvent->SetInt( "killstreak_player_1", nMaxStreakPlayerIndex );
 		winEvent->SetInt( "killstreak_player_1_count", nMaxStreakCount );
 
-#ifdef TF_RAID_MODE
-		if ( !bRoundComplete && ( TEAM_UNASSIGNED != m_iWinningTeam ) && !IsRaidMode() )
-#else
 		if ( !bRoundComplete && ( TEAM_UNASSIGNED != m_iWinningTeam ) )
-#endif // TF_RAID_MODE
 		{
 			// is this our new payload race game mode?
 			if ( ( m_nGameType == TF_GAMETYPE_ESCORT ) && ( m_bMultipleTrains == true ) )
@@ -13766,20 +13640,6 @@ bool CTFGameRules::TimerMayExpire( void )
 				return false;
 		}
 	}
-
-#ifdef TF_RAID_MODE
-	if ( IsRaidMode() && IsBossBattleMode() && tf_raid_allow_overtime.GetBool() )
-	{
-		CUtlVector< CTFPlayer * > alivePlayerVector;
-		CollectPlayers( &alivePlayerVector, TF_TEAM_BLUE, COLLECT_ONLY_LIVING_PLAYERS );
-
-		// if anyone is alive, go into overtime
-		if ( alivePlayerVector.Count() > 0 )
-		{
-			return false;
-		}
-	}
-#endif
 
 	return BaseClass::TimerMayExpire();
 }
@@ -14728,41 +14588,6 @@ void CTFGameRules::RoundRespawn( void )
 			pObj->SetDisabled( false );
 		}
 	}
-
-#ifdef TF_RAID_MODE
-	// Raid mode: clean up any Red buildings that might be left behind from the previous round
-	if ( IsRaidMode() )
-	{
-		CTFTeam *pTeam = TFTeamMgr()->GetTeam( TF_TEAM_RED );
-		if ( pTeam )
-		{
-			int nTeamObjectCount = pTeam->GetNumObjects();
-
-			for ( int iObject = 0; iObject < nTeamObjectCount; ++iObject )
-			{
-				CBaseObject *pObj = pTeam->GetObject( iObject );
-
-				if ( pObj )
-				{
-					pObj->SetThink( &CBaseEntity::SUB_Remove );
-					pObj->SetNextThink( gpGlobals->curtime );
-					pObj->SetTouch( NULL );
-					pObj->AddEffects( EF_NODRAW );
-				}
-			}
-		}
-	}
-	else if ( IsBossBattleMode() )
-	{
-		// unspawn entire red team
-		CTeam *defendingTeam = GetGlobalTeam( TF_TEAM_RED );
-		int i;
-		for( i=0; i<defendingTeam->GetNumPlayers(); ++i )
-		{
-			engine->ServerCommand( UTIL_VarArgs( "kickid %d\n", defendingTeam->GetPlayer(i)->GetUserID() ) );
-		}
-	}
-#endif // TF_RAID_MODE
 
 	if ( IsInTournamentMode() == false )
 	{
@@ -16596,20 +16421,6 @@ bool CTFGameRules::PlayerMayCapturePoint( CBasePlayer *pPlayer, int iPointIndex,
 			}
 		}
 	}
-
-#ifdef TF_CREEP_MODE
-	if ( IsCreepWaveMode() )
-	{
-		CTFBot *bot = ToTFBot( pTFPlayer );
-
-		if ( !bot || !bot->HasAttribute( CTFBot::IS_NPC ) )
-		{
-			// only creeps can capture points
-			return false;
-		}
-	}
-#endif
-
 #endif
 
 	return true;
@@ -16623,21 +16434,6 @@ bool CTFGameRules::PlayerMayBlockPoint( CBasePlayer *pPlayer, int iPointIndex, c
 	CTFPlayer *pTFPlayer = ToTFPlayer( pPlayer );
 	if ( !pTFPlayer )
 		return false;
-
-#ifdef GAME_DLL
-#ifdef TF_CREEP_MODE
-	if ( IsCreepWaveMode() )
-	{
-		CTFBot *bot = ToTFBot( pTFPlayer );
-
-		if ( !bot || !bot->HasAttribute( CTFBot::IS_NPC ) )
-		{
-			// only creeps can block points
-			return false;
-		}
-	}
-#endif
-#endif
 
 	// Invuln players can block points
 	if ( pTFPlayer->m_Shared.IsInvulnerable() )
@@ -17324,35 +17120,6 @@ bool CTFGameRules::CanPlayerChooseClass( CBasePlayer *pPlayer, int iClass )
 {
 	int iClassLimit = GetClassLimit( iClass );
 
-#ifdef TF_RAID_MODE
-	if ( IsRaidMode() && !pPlayer->IsBot() )
-	{
-		// bots are exempt from class limits, to allow for additional support bot "friends"
-		if ( pPlayer->GetTeamNumber() == TF_TEAM_BLUE )
-		{
-			if ( tf_raid_allow_all_classes.GetBool() == false )
-			{
-				if ( iClass == TF_CLASS_SCOUT )
-					return false;
-
-				if ( iClass == TF_CLASS_SPY )
-					return false;
-			}
-
-			if ( tf_raid_enforce_unique_classes.GetBool() )
-			{
-				// only one of each class on the raiding team
-				iClassLimit = 1;
-			}
-		}
-	}
-	else if ( IsBossBattleMode() )
-	{
-		return true;
-	}
-	else
-#endif // TF_RAID_MODE
-
 	if ( iClassLimit == NO_CLASS_LIMIT )
 		return true;
 
@@ -17792,23 +17559,7 @@ bool CTFGameRules::ShouldCollide( int collisionGroup0, int collisionGroup1 )
 //-----------------------------------------------------------------------------
 int	CTFGameRules::GetCaptureValueForPlayer( CBasePlayer *pPlayer )
 {
-#ifdef GAME_DLL
-#ifdef TF_CREEP_MODE
-	if ( IsCreepWaveMode() )
-	{
-		CTFBot *bot = ToTFBot( pPlayer );
-
-		if ( !bot || !bot->HasAttribute( CTFBot::IS_NPC ) )
-		{
-			// only creeps can influence points
-			return 0;
-		}
-	}
-#endif
-#endif
-
 	int nValue = BaseClass::GetCaptureValueForPlayer( pPlayer );
-
 
 	CTFPlayer *pTFPlayer = ToTFPlayer( pPlayer );
 	if ( pTFPlayer->IsPlayerClass( TF_CLASS_SCOUT ) )
@@ -18534,16 +18285,6 @@ const char *CTFGameRules::FormatVideoName( const char *videoName, bool bWithExte
 {
 
 	static char strFullpath[MAX_PATH];		// this buffer is returned to the caller
-	
-#ifdef _X360
-	// Should we be modifying a const buffer?
-	// need to remove the .360 extension on the end of the map name
-	char *pExt = Q_stristr( videoName, ".360" );
-	if ( pExt )
-	{
-		*pExt = '\0';
-	}
-#endif
 
 	Q_strncpy( strFullpath, "media/", MAX_PATH );	// Assume we must play out of the media directory
 
@@ -18722,12 +18463,6 @@ const char *GetMapDisplayName( const char *mapName, bool bTitleCase /* = false *
 	{
 		pszSrc +=  5;
 	}
-#ifdef TF_RAID_MODE
-	else if ( !Q_strncmp( pszSrc, "raid_", 5 ) )
-	{
-		pszSrc +=  5;
-	}
-#endif // TF_RAID_MODE
 	else if ( !Q_strncmp( pszSrc, "mvm_", 4 ) )
 	{
 		pszSrc +=  4;
@@ -18828,12 +18563,6 @@ const char *GetMapType( const char *mapName )
 		{
 			return "#Gametype_SD";
 		}
-#ifdef TF_RAID_MODE
-		else if ( !Q_strnicmp( mapName, "raid_", 5 ) )
-		{
-			return "#Gametype_Raid";
-		}
-#endif // TF_RAID_MODE
 		else if ( !Q_strnicmp( mapName, "mvm_", 4 ) )
 		{
 			return "#Gametype_MVM";

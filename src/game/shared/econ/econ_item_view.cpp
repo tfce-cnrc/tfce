@@ -975,7 +975,6 @@ const char *CEconItemView::GetPlayerDisplayModel( int iClass, int iTeam ) const
 int CEconItemView::GetSkin( int iTeam, bool bViewmodel /*= false*/ ) const
 {
 	int iDefaultSkin = -1;
-#ifndef CSTRIKE_DLL
 	// Immediately abort if we're out of range.
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS )
 		return 0;
@@ -994,7 +993,6 @@ int CEconItemView::GetSkin( int iTeam, bool bViewmodel /*= false*/ ) const
 		return pVisData->iSkin;
 
 	iDefaultSkin = GetItemDefinition()->GetDefaultSkin();
-#endif
 
 	// Fallback case.
 	return iDefaultSkin;
@@ -1095,11 +1093,7 @@ int CEconItemView::GetAnimationSlot( void ) const
 	if ( !GetStaticData() )
 		return -1;
 
-#if defined( CSTRIKE_DLL ) || defined( DOTA_DLL )
-	return -1;
-#else
 	return GetStaticData()->GetAnimSlot();
-#endif
 }
 
 //-----------------------------------------------------------------------------

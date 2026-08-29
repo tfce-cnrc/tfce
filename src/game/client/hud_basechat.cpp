@@ -33,7 +33,6 @@
 
 #define CHAT_WIDTH_PERCENTAGE 0.6f
 
-#ifndef _XBOX
 ConVar hud_saytext_time( "hud_saytext_time", "12", 0 );
 ConVar cl_showtextmsg( "cl_showtextmsg", "1", 0, "Enable/disable text messages printing on the screen." );
 ConVar cl_chatfilters( "cl_chatfilters", "63", FCVAR_CLIENTDLL | FCVAR_ARCHIVE, "Stores the chat filter settings " );
@@ -234,15 +233,7 @@ void CBaseHudChatLine::ApplySchemeSettings(vgui::IScheme *pScheme)
 
 	m_hFont = pScheme->GetFont( "Default", true );
 
-#ifdef HL1_CLIENT_DLL
-	SetBgColor( Color( 0, 0, 0, 0 ) );
-	SetFgColor( Color( 0, 0, 0, 0 ) );
-
-	SetBorder( NULL );
-#else
 	SetBgColor( Color( 0, 0, 0, 100 ) );
-#endif
-
 
 	m_hFontMarlett = pScheme->GetFont( "Marlett" );
 
@@ -370,19 +361,11 @@ float CBaseHudChatLine::GetStartTime( void )
 void CBaseHudChatLine::Expire( void )
 {
 	SetVisible( false );
-
-	// Spit out label text now
-//	char text[ 256 ];
-//	GetText( text, 256 );
-
-//	Msg( "%s\n", text );
 }
-#endif // _XBOX
 
 //-----------------------------------------------------------------------------
 // Purpose: The prompt and text entry area for chat messages
 //-----------------------------------------------------------------------------
-#ifndef _XBOX
 CBaseHudChatInputLine::CBaseHudChatInputLine( vgui::Panel *parent, char const *panelName ) : 
 	vgui::Panel( parent, panelName )
 {
@@ -412,10 +395,6 @@ void CBaseHudChatInputLine::ApplySchemeSettings(vgui::IScheme *pScheme)
 	m_pPrompt->SetTextInset( 2, 0 );
 
 	m_pInput->SetMouseInputEnabled( true );
-
-#ifdef HL1_CLIENT_DLL
-	m_pInput->SetBgColor( Color( 255, 255, 255, 0 ) );
-#endif
 
 	SetBgColor( Color( 0, 0, 0, 0) );
 
@@ -465,8 +444,6 @@ vgui::Panel *CBaseHudChatInputLine::GetInputPanel( void )
 {
 	return m_pInput;
 }
-#endif //_XBOX
-
 
 CHudChatFilterButton::CHudChatFilterButton( vgui::Panel *pParent, const char *pName, const char *pText ) : 
 BaseClass( pParent, pName, pText )
@@ -647,7 +624,6 @@ CBaseHudChat::CBaseHudChat( const char *pElementName )
 
 void CBaseHudChat::CreateChatInputLine( void )
 {
-#ifndef _XBOX
 	m_pChatInput = new CBaseHudChatInputLine( this, "ChatInputLine" );
 	m_pChatInput->SetVisible( false );
 
@@ -656,16 +632,12 @@ void CBaseHudChat::CreateChatInputLine( void )
 		GetChatHistory()->SetMaximumCharCount( 127 * 100 );
 		GetChatHistory()->SetVisible( true );
 	}
-#endif
 }
 
 void CBaseHudChat::CreateChatLines( void )
 {
-#ifndef _XBOX
 	m_ChatLine = new CBaseHudChatLine( this, "ChatLine1" );
 	m_ChatLine->SetVisible( false );		
-
-#endif
 }
 
 
@@ -707,11 +679,6 @@ void CBaseHudChat::ApplySchemeSettings( vgui::IScheme *pScheme )
 	SetMouseInputEnabled( false );
 	m_nVisibleHeight = 0;
 
-#ifdef HL1_CLIENT_DLL
-	SetBgColor( Color( 0, 0, 0, 0 ) );
-	SetFgColor( Color( 0, 0, 0, 0 ) );
-#endif
-
 	Color cColor = pScheme->GetColor( "DullWhite", GetBgColor() );
 	SetBgColor( Color ( cColor.r(), cColor.g(), cColor.b(), CHAT_HISTORY_ALPHA ) );
 
@@ -720,26 +687,14 @@ void CBaseHudChat::ApplySchemeSettings( vgui::IScheme *pScheme )
 
 void CBaseHudChat::Reset( void )
 {
-#ifndef HL1_CLIENT_DLL
 	m_nVisibleHeight = 0;
 	Clear();
-#endif
 }
-
-#ifdef _XBOX
-bool CBaseHudChat::ShouldDraw()
-{
-	// never think, never draw
-	return false;
-}
-#endif
 
 void CBaseHudChat::Paint( void )
 {
-#ifndef _XBOX
 	if ( m_nVisibleHeight == 0 )
 		return;
-#endif
 }
 
 CHudChatHistory *CBaseHudChat::GetChatHistory( void )
@@ -747,13 +702,8 @@ CHudChatHistory *CBaseHudChat::GetChatHistory( void )
 	return m_pChatHistory;
 }
 
-
-
 void CBaseHudChat::Init( void )
 {
-	if ( IsXbox() )
-		return;
-
 	ListenForGameEvent( "hltv_chat" );
 }
 
@@ -1024,7 +974,6 @@ const char *CBaseHudChat::GetDisplayedSubtitlePlayerName( int clientIndex )
 	return g_PR->GetPlayerName( clientIndex );
 }
 
-#ifndef _XBOX
 static int __cdecl SortLines( void const *line1, void const *line2 )
 {
 	CBaseHudChatLine *l1 = *( CBaseHudChatLine ** )line1;
@@ -1050,7 +999,6 @@ static int __cdecl SortLines( void const *line1, void const *line2 )
 
 	return 0;
 }
-#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: Allow inheriting classes to change this spacing behavior
@@ -1066,7 +1014,6 @@ int CBaseHudChat::GetChatInputOffset( void )
 //-----------------------------------------------------------------------------
 void CBaseHudChat::OnTick( void )
 {
-#ifndef _XBOX
 	m_nVisibleHeight = 0;
 
 	CBaseHudChatLine *line = m_ChatLine;
@@ -1097,8 +1044,6 @@ void CBaseHudChat::OnTick( void )
 	}
 
 	FadeChatHistory();
-
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1110,7 +1055,6 @@ void CBaseHudChat::OnTick( void )
 //-----------------------------------------------------------------------------
 int CBaseHudChat::ComputeBreakChar( int width, const char *text, int textlen )
 {
-#ifndef _XBOX
 	CBaseHudChatLine *line = m_ChatLine;
 	vgui::HFont font = line->GetFont();
 
@@ -1152,9 +1096,6 @@ int CBaseHudChat::ComputeBreakChar( int width, const char *text, int textlen )
 		return lastbreak;
 	}
 	return textlen;
-#else
-	return 0;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1179,7 +1120,6 @@ void CBaseHudChat::Printf( int iFilter, const char *fmt, ... )
 //-----------------------------------------------------------------------------
 void CBaseHudChat::StartMessageMode( int iMessageModeType )
 {
-#ifndef _XBOX
 	m_nMessageMode = iMessageModeType;
 
 	m_pChatInput->ClearEntry();
@@ -1237,8 +1177,6 @@ void CBaseHudChat::StartMessageMode( int iMessageModeType )
 	m_pFilterPanel->SetVisible( false );
 
 	engine->ClientCmd_Unrestricted( "gameui_preventescapetoshow\n" );
-		
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1246,8 +1184,6 @@ void CBaseHudChat::StartMessageMode( int iMessageModeType )
 //-----------------------------------------------------------------------------
 void CBaseHudChat::StopMessageMode( void )
 {
-#ifndef _XBOX
-
 	engine->ClientCmd_Unrestricted( "gameui_allowescapetoshow\n" );
 
 	SetKeyBoardInputEnabled( false );
@@ -1272,7 +1208,6 @@ void CBaseHudChat::StopMessageMode( void )
 	m_flHistoryFadeTime = gpGlobals->curtime + CHAT_HISTORY_FADE_TIME;
 
 	m_nMessageMode = MM_NONE;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1608,16 +1543,11 @@ void CBaseHudChatLine::Colorize( int alpha )
 //-----------------------------------------------------------------------------
 CBaseHudChatLine *CBaseHudChat::FindUnusedChatLine( void )
 {
-#ifndef _XBOX
 	return m_ChatLine;
-#else
-	return NULL;
-#endif
 }
 
 void CBaseHudChat::Send( void )
 {
-#ifndef _XBOX
 	wchar_t szTextbuf[128];
 
 	m_pChatInput->GetMessageText( szTextbuf, sizeof( szTextbuf ) );
@@ -1660,7 +1590,6 @@ This is a very long string that I am going to attempt to paste into the cs hud c
 	}
 	
 	m_pChatInput->ClearEntry();
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1669,11 +1598,7 @@ This is a very long string that I am going to attempt to paste into the cs hud c
 //-----------------------------------------------------------------------------
 vgui::Panel *CBaseHudChat::GetInputPanel( void )
 {
-#ifndef _XBOX
 	return m_pChatInput->GetInputPanel();
-#else
-	return NULL;
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1681,10 +1606,8 @@ vgui::Panel *CBaseHudChat::GetInputPanel( void )
 //-----------------------------------------------------------------------------
 void CBaseHudChat::Clear( void )
 {
-#ifndef _XBOX
 	// Kill input prompt
 	StopMessageMode();
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1865,7 +1788,6 @@ void CBaseHudChat::ChatPrintf( int iPlayerIndex, int iFilter, const char *fmt, .
 //-----------------------------------------------------------------------------
 void CBaseHudChat::FireGameEvent( IGameEvent *event )
 {
-#ifndef _XBOX
 	const char *eventname = event->GetName();
 
 	if ( Q_strcmp( "hltv_chat", eventname ) == 0 )
@@ -1877,5 +1799,4 @@ void CBaseHudChat::FireGameEvent( IGameEvent *event )
 		
 		ChatPrintf( player->entindex(), CHAT_FILTER_NONE, "(SourceTV) %s", event->GetString( "text" ) );
 	}
-#endif
 }

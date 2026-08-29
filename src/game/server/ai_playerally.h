@@ -394,11 +394,6 @@ public:
 
 protected:
 	
-#ifdef HL2_DLL
-	// Health regeneration for friendly allies
-	virtual bool ShouldRegenerateHealth( void ) { return ( Classify() == CLASS_PLAYER_ALLY_VITAL ); }
-#endif
-
 	inline bool CanSpeakWhileScripting();
 
 	// Whether we are a vital ally (useful for wrting Classify() for classes that are only sometimes vital, 
@@ -461,9 +456,6 @@ private:
 	float	m_flTimeLastRegen;		// Last time I regenerated a bit of health.
 	float	m_flHealthAccumulator;	// Counterpart to the damage accumulator in CBaseCombatCharacter. So ally health regeneration is accurate over time.
 
-#ifdef _XBOX
-protected:
-#endif
 	DECLARE_DATADESC();
 protected:
 	DEFINE_CUSTOM_AI;

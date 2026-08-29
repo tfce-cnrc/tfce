@@ -1578,14 +1578,12 @@ void C_TFRagdoll::ClientThink( void )
 // Deal with recording
 void C_TFRagdoll::GetToolRecordingState( KeyValues *msg )
 {
-#ifndef _XBOX
 	BaseClass::GetToolRecordingState( msg );
 
 	if ( m_MaterialOverride.IsValid() )
 	{
 		msg->SetString( "materialOverride", m_MaterialOverride->GetName() );
 	}
-#endif
 }
 
 void C_TFRagdoll::DissolveEntity( CBaseEntity* pEnt )
@@ -4241,7 +4239,6 @@ int C_TFPlayer::GetMaxHealthForBuffing( void ) const
 //-----------------------------------------------------------------------------
 void C_TFPlayer::GetToolRecordingState( KeyValues *msg )
 {
-#ifndef _XBOX
 	BaseClass::GetToolRecordingState( msg );
 	BaseEntityRecordingState_t *pBaseEntityState = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
 
@@ -4272,7 +4269,6 @@ void C_TFPlayer::GetToolRecordingState( KeyValues *msg )
 		//  is still able to render for just a bit.
 		pBaseEntityState->m_bRecordFinalVisibleSample = true;
 	}
-#endif
 }
 
 
@@ -7913,18 +7909,6 @@ void C_TFPlayer::AddDecal( const Vector& rayStart, const Vector& rayEnd,
 		return;
 	}
 
-#ifdef TF_RAID_MODE
-	// no decals for the BLUE team in Raid mode
-	// (temp workaround for decals causing the glows to not draw correctly)
-	if ( TFGameRules() && TFGameRules()->IsRaidMode() )
-	{
-		if ( GetTeamNumber() == TF_TEAM_BLUE )
-		{
-			return;
-		}
-	}
-#endif // TF_RAID_MODE
-
 	// don't decal from inside the player
 	if ( tr.startsolid )
 	{
@@ -11471,25 +11455,6 @@ void C_TFPlayer::UpdateGlowColor( void )
 //-----------------------------------------------------------------------------
 void C_TFPlayer::GetGlowEffectColor( float *r, float *g, float *b )
 {
-#ifdef TF_CREEP_MODE
-	if ( TFGameRules() && TFGameRules()->IsCreepWaveMode() )
-	{
-		if ( GetTeamNumber() == TF_TEAM_RED )
-		{
-			*r = 255;
-			*g = 0;
-			*b = 0;
-		}
-		else
-		{
-			*r = 0;
-			*g = 0;
-			*b = 255;
-		}
-		return;
-	}
-#endif // TF_CREEP_MODE
-
 	int nTeam = GetTeamNumber();
 
 	C_TFPlayer *pLocalPlayer = GetLocalTFPlayer();

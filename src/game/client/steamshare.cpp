@@ -15,7 +15,7 @@
 #include "ammodef.h"
 #include "c_ai_basenpc.h"
 
-#if !defined( _X360 ) && !defined( NO_STEAM )
+#if !defined( NO_STEAM )
 #include "steam/isteamtimeline.h"
 #include "steam/steam_api.h"
 #endif
@@ -157,7 +157,7 @@ IGameSystem *SteamShareSystem()
 	return &g_SteamShareSystem;
 }
 
-#if defined( TF_CLIENT_DLL ) || defined( HL2MP ) || defined( CSTRIKE_DLL ) || defined( DOD_DLL ) || defined( HL1MP_DLL )
+#if defined( TF_CLIENT_DLL )
 #define STEAMSHARE_MULTIPLAYER 1
 #endif
 

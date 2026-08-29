@@ -6,10 +6,6 @@
 #include "cbase.h"
 #include "tf_player.h"
 
-#ifdef TF_RAID_MODE
-#include "raid/tf_raid_logic.h"
-#endif // TF_RAID_MODE
-
 #include "bot/tf_bot.h"
 #include "bot/behavior/sniper/tf_bot_sniper_lurk.h"
 #include "bot/behavior/sniper/tf_bot_sniper_attack.h"
@@ -79,22 +75,14 @@ ActionResult< CTFBot >	CTFBotSniperLurk::OnStart( CTFBot *me, Action< CTFBot > *
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotSniperLurk::Update( CTFBot *me, float interval )
 {
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-	}
-	else
-#endif
-	{
-		// continuously search for good sniping spots
-		me->AccumulateSniperSpots();
+    // continuously search for good sniping spots
+    me->AccumulateSniperSpots();
 
-		if ( !m_isHomePositionValid )
-		{
-			// just found our first sniper spot - update our home position
-			FindNewHome( me );
-		}
-	}
+    if ( !m_isHomePositionValid )
+    {
+        // just found our first sniper spot - update our home position
+        FindNewHome( me );
+    }
 
 	// aim at bad guys
 	const CKnownEntity *threat = me->GetVisionInterface()->GetPrimaryKnownThreat();
@@ -436,31 +424,20 @@ bool CTFBotSniperLurk::FindNewHome( CTFBot *me )
 
 	m_findHomeTimer.Start( RandomFloat( 1.0f, 2.0f ) );
 
+    // if any sniper spot hints exist, pick one of them
+    if ( FindHint( me ) )
+    {
+        return true;
+    }
 
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsRaidMode() )
-	{
-		// stay put for now
-		return true;
-	}
-	else
-#endif // TF_RAID_MODE
-	{
-		// if any sniper spot hints exist, pick one of them
-		if ( FindHint( me ) )
-		{
-			return true;
-		}
-
-		// pick a sniper spot from our ongoing search
-		const CUtlVector< CTFBot::SniperSpotInfo > *sniperSpotVector = me->GetSniperSpots();
-		if ( sniperSpotVector->Count() > 0 )
-		{
-			m_homePosition = sniperSpotVector->Element( RandomInt( 0, sniperSpotVector->Count()-1 ) ).m_vantageSpot;
-			m_isHomePositionValid = true;
-			return true;
-		}
-	}
+    // pick a sniper spot from our ongoing search
+    const CUtlVector< CTFBot::SniperSpotInfo > *sniperSpotVector = me->GetSniperSpots();
+    if ( sniperSpotVector->Count() > 0 )
+    {
+        m_homePosition = sniperSpotVector->Element( RandomInt( 0, sniperSpotVector->Count()-1 ) ).m_vantageSpot;
+        m_isHomePositionValid = true;
+        return true;
+    }
 
 	// can't find a real sniper spot - pick another goal that will get us out into the fray
 	m_isHomePositionValid = false;

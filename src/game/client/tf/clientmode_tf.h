@@ -25,9 +25,6 @@ class CHudEurekaEffectTeleportMenu;
 class CHudMenuTauntSelection;
 class CHudInspectPanel;
 class CHudUpgradePanel;
-#if defined( _X360 )
-class CTFClientScoreBoardDialog;
-#endif
 
 class ClientModeTFNormal : public ClientModeShared 
 {
@@ -159,10 +156,6 @@ private:
 
 	void					AskFavoriteOrBlacklist() const;
 	void					RemoveFilesInPath( const char *pszPath ) const;
-
-#if defined( _X360 )
-	CTFClientScoreBoardDialog	*m_pScoreboard;
-#endif
 };
 
 inline const char *ClientModeTFNormal::GetLastConnectedServerName( void ) const

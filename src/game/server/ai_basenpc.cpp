@@ -23,11 +23,6 @@
 #include "game.h"
 #include "shot_manipulator.h"
 
-#ifdef HL2_DLL
-#include "ai_interactions.h"
-#include "hl2_gamerules.h"
-#endif // HL2_DLL
-
 #include "ai_network.h"
 #include "ai_networkmanager.h"
 #include "ai_pathfinder.h"
@@ -70,11 +65,6 @@
 #include "checksum_crc.h"
 #include "iservervehicle.h"
 #include "filters.h"
-#ifdef HL2_DLL
-#include "npc_bullseye.h"
-#include "hl2_player.h"
-#include "weapon_physcannon.h"
-#endif
 #include "waterbullet.h"
 #include "in_buttons.h"
 #include "eventlist.h"
@@ -86,14 +76,6 @@
 #include "death_pose.h"
 #include "datacache/imdlcache.h"
 #include "vstdlib/jobthread.h"
-
-#ifdef HL2_EPISODIC
-#include "npc_alyx_episodic.h"
-#endif
-
-#ifdef PORTAL
-	#include "prop_portal_shared.h"
-#endif
 
 #include "env_debughistory.h"
 #include "collisionutils.h"
@@ -151,10 +133,6 @@ ConVar	ai_frametime_limit( "ai_frametime_limit", "50", FCVAR_NONE, "frametime li
 ConVar	ai_use_think_optimizations( "ai_use_think_optimizations", "1" );
 
 ConVar	ai_test_moveprobe_ignoresmall( "ai_test_moveprobe_ignoresmall", "0" );
-
-#ifdef HL2_EPISODIC
-extern ConVar ai_vehicle_avoidance;
-#endif // HL2_EPISODIC
 
 #ifndef _RETAIL
 #define ShouldUseEfficiency()			( ai_use_think_optimizations.GetBool() && ai_use_efficiency.GetBool() )
@@ -641,19 +619,6 @@ void CAI_BaseNPC::Event_Killed( const CTakeDamageInfo &info )
 void CAI_BaseNPC::Ignite( float flFlameLifetime, bool bNPCOnly, float flSize, bool bCalledByLevelDesigner )
 {
 	BaseClass::Ignite( flFlameLifetime, bNPCOnly, flSize, bCalledByLevelDesigner );
-
-#ifdef HL2_EPISODIC
-	CBasePlayer *pPlayer = AI_GetSinglePlayer();
-	if ( pPlayer->IRelationType( this ) != D_LI )
-	{
-		CNPC_Alyx *alyx = CNPC_Alyx::GetAlyx();
-
-		if ( alyx )
-		{
-			alyx->EnemyIgnited( this );
-		}
-	}
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1438,21 +1403,6 @@ void CAI_BaseNPC::MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int
 //-----------------------------------------------------------------------------
 void CAI_BaseNPC::FireBullets( const FireBulletsInfo_t &info )
 {
-#ifdef HL2_DLL
-	// If we're shooting at a bullseye, become perfectly accurate if the bullseye demands it
-	if ( GetEnemy() && GetEnemy()->Classify() == CLASS_BULLSEYE )
-	{
-		CNPC_Bullseye *pBullseye = dynamic_cast<CNPC_Bullseye*>(GetEnemy()); 
-		if ( pBullseye && pBullseye->UsePerfectAccuracy() )
-		{
-			FireBulletsInfo_t accurateInfo = info;
-			accurateInfo.m_vecSpread = vec3_origin;
-			BaseClass::FireBullets( accurateInfo );
-			return;
-		}
-	}
-#endif
-
 	BaseClass::FireBullets( info );
 }
 
@@ -3003,15 +2953,6 @@ void CAI_BaseNPC::RunAnimation( void )
 		if ( iSequence != ACTIVITY_NOT_AVAILABLE )
 		{
 			ResetSequence( iSequence ); // Set to new anim (if it's there)
-
-			//Adrian: Basically everywhere else in the AI code this variable gets set to whatever our sequence is.
-			//But here it doesn't and not setting it causes any animation set through here to be stomped by the 
-			//ideal sequence before it has a chance of playing out (since there's code that reselects the ideal 
-			//sequence if it doesn't match the current one).
-			if ( hl2_episodic.GetBool() )
-			{
-				m_nIdealSequence = iSequence;
-			}
 		}
 	}
 
@@ -4746,10 +4687,6 @@ void CAI_BaseNPC::GatherConditions( void )
 //-----------------------------------------------------------------------------
 void CAI_BaseNPC::PrescheduleThink( void )
 {
-#ifdef HL2_EPISODIC
-	CheckForScriptedNPCInteractions();
-#endif
-
 	// If we use weapons, and our desired weapon state is not the current, fix it
 	if( (CapabilitiesGet() & bits_CAP_USE_WEAPONS) && (m_iDesiredWeaponState == DESIREDWEAPONSTATE_HOLSTERED || m_iDesiredWeaponState == DESIREDWEAPONSTATE_UNHOLSTERED || m_iDesiredWeaponState == DESIREDWEAPONSTATE_HOLSTERED_DESTROYED ) )
 	{
@@ -5879,29 +5816,7 @@ void CAI_BaseNPC::CheckTarget( CBaseEntity *pTarget )
 //-----------------------------------------------------------------------------
 CAI_BaseNPC *CAI_BaseNPC::CreateCustomTarget( const Vector &vecOrigin, float duration )
 {
-#ifdef HL2_DLL
-	CNPC_Bullseye *pTarget = (CNPC_Bullseye*)CreateEntityByName( "npc_bullseye" );
-
-	ASSERT( pTarget != NULL );
-
-	// Build a nonsolid bullseye and place it in the desired location
-	// The bullseye must take damage or the SetHealth 0 call will not be able
-	pTarget->AddSpawnFlags( SF_BULLSEYE_NONSOLID );
-	pTarget->SetAbsOrigin( vecOrigin );
-	pTarget->Spawn();
-
-	// Set it up to remove itself, unless told to be infinite (-1)
-	if( duration > -1 )
-	{
-		variant_t value;
-		value.SetFloat(0);
-		g_EventQueue.AddEvent( pTarget, "SetHealth", value, duration, this, this );
-	}
-
-	return pTarget;
-#else
 	return NULL;
-#endif// HL2_DLL
 }
 
 //-----------------------------------------------------------------------------
@@ -6817,10 +6732,6 @@ void CAI_BaseNPC::NPCInit ( void )
 	SetIdealState( NPC_STATE_IDLE );// Assume npc will be idle, until proven otherwise
 	SetIdealActivity( ACT_IDLE );
 	SetActivity( ACT_IDLE );
-
-#ifdef HL1_DLL
-	SetDeathPose( ACT_INVALID );
-#endif
 
 	ClearCommandGoal();
 
@@ -9487,19 +9398,6 @@ Vector CAI_BaseNPC::GetShootEnemyDir( const Vector &shootOrigin, bool bNoisy )
 
 		Vector vecEnemyOffset = pEnemy->BodyTarget( shootOrigin, bNoisy ) - pEnemy->GetAbsOrigin();
 
-#ifdef PORTAL
-		// Translate the enemy's position across the portals if it's only seen in the portal view cone
-		if ( !FInViewCone( vecEnemyLKP ) || !FVisible( vecEnemyLKP ) )
-		{
-			CProp_Portal *pPortal = FInViewConeThroughPortal( vecEnemyLKP );
-			if ( pPortal )
-			{
-				UTIL_Portal_VectorTransform( pPortal->m_hLinkedPortal->MatrixThisToLinked(), vecEnemyOffset, vecEnemyOffset );
-				UTIL_Portal_PointTransform( pPortal->m_hLinkedPortal->MatrixThisToLinked(), vecEnemyLKP, vecEnemyLKP );
-			}
-		}
-#endif
-
 		Vector retval = vecEnemyOffset + vecEnemyLKP - shootOrigin;
 		VectorNormalize( retval );
 		return retval;
@@ -9517,287 +9415,7 @@ Vector CAI_BaseNPC::GetShootEnemyDir( const Vector &shootOrigin, bool bNoisy )
 //-----------------------------------------------------------------------------
 void CAI_BaseNPC::CollectShotStats( const Vector &vecShootOrigin, const Vector &vecShootDir )
 {
-#ifdef HL2_DLL
-	if( ai_shot_stats.GetBool() != 0 && GetEnemy()->IsPlayer() )
-	{
-		int iterations = ai_shot_stats_term.GetInt();
-		int iHits = 0;
-		Vector testDir = vecShootDir;
-
-		CShotManipulator manipulator( testDir );
-
-		for( int i = 0 ; i < iterations ; i++ )
-		{
-			// Apply appropriate accuracy.
-			manipulator.ApplySpread( GetAttackSpread( GetActiveWeapon(), GetEnemy() ), GetSpreadBias( GetActiveWeapon(), GetEnemy() ) );
-			Vector shotDir = manipulator.GetResult();
-
-			Vector vecEnd = vecShootOrigin + shotDir * 8192;
-
-			trace_t tr;
-			AI_TraceLine( vecShootOrigin, vecEnd, MASK_SHOT, this, COLLISION_GROUP_NONE, &tr);
-
-			if( tr.m_pEnt && tr.m_pEnt == GetEnemy() )
-			{
-				iHits++;
-			}
-			Vector vecProjectedPosition = GetActualShootPosition( vecShootOrigin );
-			Vector testDir = vecProjectedPosition - vecShootOrigin;
-			VectorNormalize( testDir );
-			manipulator.SetShootDir( testDir );
-		}
-
-		float flHitPercent = ((float)iHits / (float)iterations) * 100.0;
-		m_LastShootAccuracy = flHitPercent;
-		//DevMsg("Shots:%d   Hits:%d   Percentage:%.1f\n", iterations, iHits, flHitPercent);
-	}
-	else
-	{
-		m_LastShootAccuracy = -1;
-	}
-#endif
 }
-
-#ifdef HL2_DLL
-//-----------------------------------------------------------------------------
-// Purpose: Return the actual position the NPC wants to fire at when it's trying
-//			to hit it's current enemy.
-//-----------------------------------------------------------------------------
-Vector CAI_BaseNPC::GetActualShootPosition( const Vector &shootOrigin )
-{
-	// Project the target's location into the future.
-	Vector vecEnemyLKP = GetEnemyLKP();
-	Vector vecEnemyOffset = GetEnemy()->BodyTarget( shootOrigin ) - GetEnemy()->GetAbsOrigin();
-	Vector vecTargetPosition = vecEnemyOffset + vecEnemyLKP;
-
-#ifdef PORTAL
-	// Check if it's also visible through portals
-	CProp_Portal *pPortal = FInViewConeThroughPortal( vecEnemyLKP );
-	if ( pPortal )
-	{
-		// Get the target's position through portals
-		Vector vecEnemyOffsetTransformed;
-		Vector vecEnemyLKPTransformed;
-		UTIL_Portal_VectorTransform( pPortal->m_hLinkedPortal->MatrixThisToLinked(), vecEnemyOffset, vecEnemyOffsetTransformed );
-		UTIL_Portal_PointTransform( pPortal->m_hLinkedPortal->MatrixThisToLinked(), vecEnemyLKP, vecEnemyLKPTransformed );
-		Vector vecTargetPositionTransformed = vecEnemyOffsetTransformed + vecEnemyLKPTransformed;
-
-		// Get the distance to the target with and without portals
-		float fDistanceToEnemyThroughPortalSqr = GetAbsOrigin().DistToSqr( vecTargetPositionTransformed );
-		float fDistanceToEnemySqr = GetAbsOrigin().DistToSqr( vecTargetPosition );
-
-		if ( fDistanceToEnemyThroughPortalSqr < fDistanceToEnemySqr || !FInViewCone( vecEnemyLKP ) || !FVisible( vecEnemyLKP ) )
-		{
-			// We're better off shooting through the portals
-			vecTargetPosition = vecTargetPositionTransformed;
-		}
-	}
-#endif
-
-	// lead for some fraction of a second.
-	return (vecTargetPosition + ( GetEnemy()->GetSmoothedVelocity() * ai_lead_time.GetFloat() ));
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-float CAI_BaseNPC::GetSpreadBias( CBaseCombatWeapon *pWeapon, CBaseEntity *pTarget )
-{
-	float bias = BaseClass::GetSpreadBias( pWeapon, pTarget );
-	AI_EnemyInfo_t *pEnemyInfo = m_pEnemies->Find( pTarget );
-	if ( ai_shot_bias.GetFloat() != 1.0 )
-		bias = ai_shot_bias.GetFloat();
-	if ( pEnemyInfo )
-	{
-		float timeToFocus = ai_spread_pattern_focus_time.GetFloat();
-		if ( timeToFocus > 0.0 )
-		{
-			float timeSinceValidEnemy = gpGlobals->curtime - pEnemyInfo->timeValidEnemy;
-			if ( timeSinceValidEnemy < 0.0f )
-			{
-				timeSinceValidEnemy = 0.0f;
-			}
-			float timeSinceReacquire = gpGlobals->curtime - pEnemyInfo->timeLastReacquired;
-			if ( timeSinceValidEnemy < timeToFocus )
-			{
-				float scale = timeSinceValidEnemy / timeToFocus;
-				Assert( scale >= 0.0 && scale <= 1.0 );
-				bias *= scale;
-			}
-			else if ( timeSinceReacquire < timeToFocus ) // handled seperately as might be tuning seperately
-			{
-				float scale = timeSinceReacquire / timeToFocus;
-				Assert( scale >= 0.0 && scale <= 1.0 );
-				bias *= scale;
-			}
-
-		}
-	}
-	return bias;
-}
-
-//-----------------------------------------------------------------------------
-Vector CAI_BaseNPC::GetAttackSpread( CBaseCombatWeapon *pWeapon, CBaseEntity *pTarget )
-{
-	Vector baseResult = BaseClass::GetAttackSpread( pWeapon, pTarget );
-
-	AI_EnemyInfo_t *pEnemyInfo = m_pEnemies->Find( pTarget );
-	if ( pEnemyInfo )
-	{
-		float timeToFocus = ai_spread_cone_focus_time.GetFloat();
-		if ( timeToFocus > 0.0 )
-		{
-			float timeSinceValidEnemy = gpGlobals->curtime - pEnemyInfo->timeValidEnemy;
-			if ( timeSinceValidEnemy < 0 )
-				timeSinceValidEnemy = 0;
-			if ( timeSinceValidEnemy < timeToFocus )
-			{
-				float coneMultiplier = ai_spread_defocused_cone_multiplier.GetFloat();
-				if ( coneMultiplier > 1.0 )
-				{
-					float scale = 1.0 - timeSinceValidEnemy / timeToFocus;
-					Assert( scale >= 0.0 && scale <= 1.0 );
-					float multiplier = ( (coneMultiplier - 1.0) * scale ) + 1.0;
-					baseResult *= multiplier;
-				}
-			}
-		}
-	}
-	return baseResult;
-}
-
-//-----------------------------------------------------------------------------
-// Similar to calling GetShootEnemyDir, but returns the exact trajectory to 
-// fire the bullet along, after calculating for target speed, location, 
-// concealment, etc.
-//
-// Ultimately, this code results in the shooter aiming his weapon somewhere ahead of
-// a moving target. Since bullet traces are instant, aiming ahead of a target
-// will result in more misses than hits. This is designed to provide targets with
-// a bonus when moving perpendicular to the shooter's line of sight. 
-//
-// Do not confuse this with leading a target in an effort to more easily hit it.
-// 
-// This code PENALIZES a target for moving directly along the shooter's line of sight.
-//
-// This code REWARDS a target for moving perpendicular to the shooter's line of sight.
-//-----------------------------------------------------------------------------
-Vector CAI_BaseNPC::GetActualShootTrajectory( const Vector &shootOrigin )
-{
-	if( !GetEnemy() )
-		return GetShootEnemyDir( shootOrigin );
-
-	// If we're above water shooting at a player underwater, bias some of the shots forward of
-	// the player so that they see the cool bubble trails in the water ahead of them.
-	if (GetEnemy()->IsPlayer() && (GetWaterLevel() != 3) && (GetEnemy()->GetWaterLevel() == 3))
-	{
-#if 1
-		if (random->RandomInt(0, 4) < 3)
-		{
-			Vector vecEnemyForward;
-			GetEnemy()->GetVectors( &vecEnemyForward, NULL, NULL );
-			vecEnemyForward.z = 0;
-
-			// Lead up to a second ahead of them unless they are moving backwards.
-			Vector vecEnemyVelocity = GetEnemy()->GetSmoothedVelocity();
-			VectorNormalize( vecEnemyVelocity );
-			float flVelocityScale = vecEnemyForward.Dot( vecEnemyVelocity );
-			if ( flVelocityScale < 0.0f )
-			{
-				flVelocityScale = 0.0f;
-			}
-
-			Vector vecAimPos = GetEnemy()->EyePosition() + ( 48.0f * vecEnemyForward ) + (flVelocityScale * GetEnemy()->GetSmoothedVelocity() );
-			//NDebugOverlay::Cross3D(vecAimPos, Vector(-16,-16,-16), Vector(16,16,16), 255, 255, 0, true, 1.0f );
-			
-			//vecAimPos.z = UTIL_WaterLevel( vecAimPos, vecAimPos.z, vecAimPos.z + 400.0f );
-			//NDebugOverlay::Cross3D(vecAimPos, Vector(-32,-32,-32), Vector(32,32,32), 255, 0, 0, true, 1.0f );
-
-			Vector vecShotDir = vecAimPos - shootOrigin;
-			VectorNormalize( vecShotDir );
-			return vecShotDir;
-		}
-#else
-		if (random->RandomInt(0, 4) < 3)
-		{
-			// Aim at a point a few feet in front of the player's eyes
-			Vector vecEnemyForward;
-			GetEnemy()->GetVectors( &vecEnemyForward, NULL, NULL );
-
-			Vector vecAimPos = GetEnemy()->EyePosition() + (120.0f * vecEnemyForward );
-
-			Vector vecShotDir = vecAimPos - shootOrigin;
-			VectorNormalize( vecShotDir );
-
-			CShotManipulator manipulator( vecShotDir );
-			manipulator.ApplySpread( VECTOR_CONE_10DEGREES, 1 );
-			vecShotDir = manipulator.GetResult();
-
-			return vecShotDir;
-		}
-#endif
-	}
-
-	Vector vecProjectedPosition = GetActualShootPosition( shootOrigin );
-
-	Vector shotDir = vecProjectedPosition - shootOrigin;
-	VectorNormalize( shotDir );
-
-	CollectShotStats( shootOrigin, shotDir );
-
-	// NOW we have a shoot direction. Where a 100% accurate bullet should go.
-	// Modify it by weapon proficiency.
-	// construct a manipulator 
-	CShotManipulator manipulator( shotDir );
-
-	// Apply appropriate accuracy.
-	bool bUsePerfectAccuracy = false;
-	if ( GetEnemy() && GetEnemy()->Classify() == CLASS_BULLSEYE )
-	{
-		CNPC_Bullseye *pBullseye = dynamic_cast<CNPC_Bullseye*>(GetEnemy()); 
-		if ( pBullseye && pBullseye->UsePerfectAccuracy() )
-		{
-			bUsePerfectAccuracy = true;
-		}
-	}
-
-	if ( !bUsePerfectAccuracy )
-	{
-		manipulator.ApplySpread( GetAttackSpread( GetActiveWeapon(), GetEnemy() ), GetSpreadBias( GetActiveWeapon(), GetEnemy() ) );
-		shotDir = manipulator.GetResult();
-	}
-
-	// Look for an opportunity to make misses hit interesting things.
-	CBaseCombatCharacter *pEnemy;
-
-	pEnemy = GetEnemy()->MyCombatCharacterPointer();
-
-	if( pEnemy && pEnemy->ShouldShootMissTarget( this ) )
-	{
-		Vector vecEnd = shootOrigin + shotDir * 8192;
-		trace_t tr;
-
-		AI_TraceLine(shootOrigin, vecEnd, MASK_SHOT, this, COLLISION_GROUP_NONE, &tr);
-
-		if( tr.fraction != 1.0 && tr.m_pEnt && tr.m_pEnt->m_takedamage != DAMAGE_NO )
-		{
-			// Hit something we can harm. Just shoot it.
-			return manipulator.GetResult();
-		}
-
-		// Find something interesting around the enemy to shoot instead of just missing.
-		CBaseEntity *pMissTarget = pEnemy->FindMissTarget();
-		
-		if( pMissTarget )
-		{
-			shotDir = pMissTarget->WorldSpaceCenter() - shootOrigin;
-			VectorNormalize( shotDir );
-		}
-	}
-
-	return shotDir;
-}
-#endif // HL2_DLL
 
 //-----------------------------------------------------------------------------
 
@@ -11734,28 +11352,6 @@ void CAI_BaseNPC::CleanupScriptsOnTeleport( bool bEnrouteAsWell )
 //-----------------------------------------------------------------------------
 bool CAI_BaseNPC::HandleInteraction(int interactionType, void *data, CBaseCombatCharacter* sourceEnt)
 {
-#ifdef HL2_DLL
-	if ( interactionType == g_interactionBarnacleVictimGrab )
-	{
-		// Make the victim stop thinking so they're as good as dead without 
-		// shocking the system by destroying the entity.
-		StopLoopingSounds();
-		BarnacleDeathSound();
- 		SetThink( NULL );
-
-		// Gag the NPC so they won't talk anymore
-		AddSpawnFlags( SF_NPC_GAG );
-
-		// Drop any weapon they're holding
-		if ( GetActiveWeapon() )
-		{
-			Weapon_Drop( GetActiveWeapon() );
-		}
-
-		return true;
-	}
-#endif // HL2_DLL
-
 	return BaseClass::HandleInteraction( interactionType, data, sourceEnt );
 }
 
@@ -12056,22 +11652,6 @@ bool CAI_BaseNPC::IsNavigationUrgent()
 
 bool CAI_BaseNPC::ShouldFailNav( bool bMovementFailed )
 {
-#ifdef HL2_EPISODIC
-
-	if ( ai_vehicle_avoidance.GetBool() )
-	{
-		// Never be blocked this way by a vehicle (creates too many headaches around the levels)
-		CBaseEntity *pEntity = GetNavigator()->GetBlockingEntity();
-		if ( pEntity && pEntity->GetServerVehicle() )
-		{
-			// Vital allies never get stuck, and urgent moves cannot be blocked by a vehicle
-			if ( Classify() == CLASS_PLAYER_ALLY_VITAL || IsNavigationUrgent() )
-				return false;
-		}
-	}
-
-#endif // HL2_EPISODIC
-
 	// It's up to the schedule that requested movement to deal with failed movement.  Currently, only a handfull of 
 	// schedules are considered Urgent, and they need to deal with what to do when there's no route, which by inspection
 	// they'd don't.
@@ -12618,15 +12198,6 @@ bool CAI_BaseNPC::IsCoverPosition( const Vector &vecThreat, const Vector &vecPos
 	}
 
 	AI_TraceLOS( vecThreat, vecPosition, this, &tr, &filter );
-
-	if( tr.fraction != 1.0 && hl2_episodic.GetBool() )
-	{
-		if( tr.m_pEnt->m_iClassname == m_iClassname )
-		{
-			// Don't hide behind buddies!
-			return false;
-		}
-	}
 
 	return (tr.fraction != 1.0);
 }
@@ -13960,24 +13531,6 @@ void CAI_BaseNPC::CalculateForcedInteractionPosition( void )
 //-----------------------------------------------------------------------------
 void CAI_BaseNPC::PlayerHasIlluminatedNPC( CBasePlayer *pPlayer, float flDot )
 {
-#ifdef HL2_EPISODIC
-	if ( IsActiveDynamicInteraction() )
-	{
-		ScriptedNPCInteraction_t *pInteraction = GetRunningDynamicInteraction();
-		if ( pInteraction->iLoopBreakTriggerMethod & SNPCINT_LOOPBREAK_ON_FLASHLIGHT_ILLUM )
-		{
-			// Only do this in alyx darkness mode
-			if ( HL2GameRules()->IsAlyxInDarknessMode() )
-			{
-				// Can only break when we're in the action anim
-				if ( m_hCine->IsPlayingAction() )
-				{
-					m_hCine->StopActionLoop( true );
-				}
-			}
-		}
-	}
-#endif
 }
 
 //-----------------------------------------------------------------------------

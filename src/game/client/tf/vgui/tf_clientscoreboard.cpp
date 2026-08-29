@@ -44,10 +44,6 @@
 #include "in_buttons.h"
 #include "tf_mapinfo.h"
 
-#if defined ( _X360 )
-#include "engine/imatchmaking.h"
-#endif
-
 #if defined( REPLAY_ENABLED )
 #include "replay/ireplaysystem.h"
 #include "replay/ienginereplay.h"
@@ -1620,21 +1616,6 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 		}
 	}
 
-	// If we're on spectator, find a default selection
-#ifdef _X360
-	if ( !bMadeSelection )
-	{
-		if ( m_pPlayerListBlue->GetItemCount() > 0 )
-		{
-			m_pPlayerListBlue->SetSelectedItem( 0 );
-		}
-		else if ( m_pPlayerListRed->GetItemCount() > 0 )
-		{
-			m_pPlayerListRed->SetSelectedItem( 0 );
-		}
-	}
-#endif
-
 	// force the lists to PerformLayout() now so we can update our medal images after we return
  	m_pPlayerListRed->InvalidateLayout( true );
  	m_pPlayerListBlue->InvalidateLayout( true );
@@ -2332,163 +2313,6 @@ int	CTFClientScoreBoardDialog::HudElementKeyInput( int down, ButtonCode_t keynum
 			return 0;
 		}
 	}
-
-#if defined ( _X360 )
-	SectionedListPanel *pList = GetSelectedPlayerList();
-
-	switch( keynum )
-	{
-	case KEY_XBUTTON_UP:
-		{
-			if ( pList )
-			{
-				pList->MoveSelectionUp();
-			}			
-		}
-		return 0;
-
-	case KEY_XBUTTON_DOWN:
-		{
-			if ( pList )
-			{
-				pList->MoveSelectionDown();
-			}		
-		}
-		return 0;
-
-	case KEY_XBUTTON_RIGHT:
-		{
-			if ( m_pPlayerListRed->GetItemCount() == 0 )
-				return 0;
-
-			// move to the red list
-
-			// get the row we're in now
-			int iSelectedBlueItem = m_pPlayerListBlue->GetSelectedItem();
-
-			m_pPlayerListBlue->ClearSelection();
-
-			if ( iSelectedBlueItem >= 0 )
-			{
-				int row = m_pPlayerListBlue->GetRowFromItemID( iSelectedBlueItem );
-
-				if ( row >= 0 )
-				{
-					int iNewItem = m_pPlayerListRed->GetItemIDFromRow( row );
-
-					if ( iNewItem >= 0 )
-					{
-						m_pPlayerListRed->SetSelectedItem( iNewItem );
-					}
-					else
-					{
-						// we have fewer items. Select the last one
-						int iLastRow = m_pPlayerListRed->GetItemCount()-1;
-
-						iNewItem = m_pPlayerListRed->GetItemIDFromRow( iLastRow );
-
-						if ( iNewItem >= 0 )
-						{
-							m_pPlayerListRed->SetSelectedItem( iNewItem );
-						}
-					}
-				}
-			}
-		}
-		return 0;
-
-	case KEY_XBUTTON_LEFT:
-		{
-			if ( m_pPlayerListBlue->GetItemCount() == 0 )
-				return 0;
-
-			// move to the blue list
-
-			// get the row we're in now
-			int iSelectedRedItem = m_pPlayerListRed->GetSelectedItem();
-
-			if ( iSelectedRedItem < 0 )
-				iSelectedRedItem = 0;
-
-			m_pPlayerListRed->ClearSelection();
-
-			if ( iSelectedRedItem >= 0 )
-			{
-				int row = m_pPlayerListRed->GetRowFromItemID( iSelectedRedItem );
-
-				if ( row >= 0 )
-				{
-					int iNewItem = m_pPlayerListBlue->GetItemIDFromRow( row );
-
-					if ( iNewItem >= 0 )
-					{
-						m_pPlayerListBlue->SetSelectedItem( iNewItem );
-					}
-					else
-					{
-						// we have fewer items. Select the last one
-						int iLastRow = m_pPlayerListBlue->GetItemCount()-1;
-
-						iNewItem = m_pPlayerListBlue->GetItemIDFromRow( iLastRow );
-
-						if ( iNewItem >= 0 )
-						{
-							m_pPlayerListBlue->SetSelectedItem( iNewItem );
-						}
-					}
-				}
-			}
-		}
-		return 0;
-
-	case KEY_XBUTTON_B:
-		{
-			ShowPanel( false );
-		}
-		return 0;
-
-	case KEY_XBUTTON_A:	// Show GamerCard for the selected player
-		{
-			if ( pList )
-			{
-				int iSelectedItem = pList->GetSelectedItem();
-
-				if ( iSelectedItem >= 0 )
-				{
-					KeyValues *pInfo = pList->GetItemData( iSelectedItem );
-
-					DevMsg( 1, "XShowGamerCardUI for player '%s'\n", pInfo->GetString( "name" ) );
-
-					uint64 xuid = matchmaking->PlayerIdToXuid( pInfo->GetInt( "playerIndex" ) );
-					XShowGamerCardUI( XBX_GetPrimaryUserId(), xuid );
-				}
-			}
-		}
-		return 0;
-
-	case KEY_XBUTTON_X:	// Show player review for the selected player
-		{
-			if ( pList )
-			{
-				int iSelectedItem = pList->GetSelectedItem();
-
-				if ( iSelectedItem >= 0 )
-				{
-					KeyValues *pInfo = pList->GetItemData( iSelectedItem );
-
-					DevMsg( 1, "XShowPlayerReviewUI for player '%s'\n", pInfo->GetString( "name" ) );
-
-					uint64 xuid = matchmaking->PlayerIdToXuid( pInfo->GetInt( "playerIndex" ) );
-					XShowPlayerReviewUI( XBX_GetPrimaryUserId(), xuid );
-				}
-			}
-		}
-		return 0;
-	
-	default:
-		break;
-	}
-#endif //_X360
 
 	return 1;
 }

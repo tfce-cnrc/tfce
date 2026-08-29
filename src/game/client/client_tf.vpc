@@ -849,11 +849,6 @@ $Project "Client (TF)"
 
 			$Folder	"Bot NPC"
 			{
-				$File	"tf\bot_npc\c_bot_npc.cpp"
-				$File	"tf\bot_npc\c_bot_npc.h"
-				$File	"tf\bot_npc\c_bot_npc_minion.cpp"
-				$File	"tf\bot_npc\c_bot_npc_minion.h"
-
 				$Folder "MapEntities"
 				{
 					$File	"tf\bot_npc\map_entities\c_tf_bot_hint_engineer_nest.cpp"
@@ -869,8 +864,6 @@ $Project "Client (TF)"
 
 			$Folder	"PvE"
 			{
-				$File	"tf\player_vs_environment\c_boss_alpha.cpp"
-				$File	"tf\player_vs_environment\c_boss_alpha.h"
 				$File	"tf\player_vs_environment\c_tf_base_boss.cpp"
 				$File	"tf\player_vs_environment\c_tf_base_boss.h"
 				$File	"tf\player_vs_environment\c_tf_tank_boss.cpp"

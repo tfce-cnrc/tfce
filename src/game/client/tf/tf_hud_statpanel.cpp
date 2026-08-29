@@ -510,20 +510,9 @@ void CTFStatPanel::WriteStats( void )
 		pMap->SetValue( "accumulated", pAccumulated );
 	}
 
-	if ( IsX360() )
-	{
-#ifdef _X360
-		if ( XBX_GetStorageDeviceId() == XBX_INVALID_STORAGE_ID || XBX_GetStorageDeviceId() == XBX_STORAGE_DECLINED )
-			return;
-#endif
-	}
-
 	char szFilename[_MAX_PATH];
 
-	if ( IsX360() )
-		Q_snprintf( szFilename, sizeof( szFilename ), "cfg:/tf2_playerstats.dmx" );
-	else
-		Q_snprintf( szFilename, sizeof( szFilename ), "tf2_playerstats.dmx" );
+	Q_snprintf( szFilename, sizeof( szFilename ), "tf2_playerstats.dmx" );
 
 	{
 		MEM_ALLOC_CREDIT();
@@ -553,24 +542,9 @@ bool CTFStatPanel::ReadStats( void )
 
 	DECLARE_DMX_CONTEXT();
 
-	if ( IsX360() )
-	{
-#ifdef _X360
-		if ( XBX_GetStorageDeviceId() == XBX_INVALID_STORAGE_ID || XBX_GetStorageDeviceId() == XBX_STORAGE_DECLINED )
-			return false;
-#endif
-	}
-
 	char	szFilename[_MAX_PATH];
 
-	if ( IsX360() )
-	{
-		Q_snprintf( szFilename, sizeof( szFilename ), "cfg:/tf2_playerstats.dmx" );
-	}
-	else
-	{
-		Q_snprintf( szFilename, sizeof( szFilename ), "tf2_playerstats.dmx" );
-	}
+	Q_snprintf( szFilename, sizeof( szFilename ), "tf2_playerstats.dmx" );
 
 	MEM_ALLOC_CREDIT();
 

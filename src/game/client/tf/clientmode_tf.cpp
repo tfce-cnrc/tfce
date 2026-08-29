@@ -79,10 +79,6 @@
 
 #include "econ_gcmessages.h"
 
-#if defined( _X360 )
-#include "tf_clientscoreboard.h"
-#endif
-
 #include "gc_clientsystem.h"
 #include "tf_gcmessages.h"
 #include "tf_gc_client.h"
@@ -92,7 +88,7 @@
 #include "hud_vote.h"
 #include "c_tf_notification.h"
 
-#if !defined( _X360 ) && !defined( NO_STEAM )
+#if !defined( NO_STEAM )
 #include "steam/isteamtimeline.h"
 #endif
 
@@ -371,10 +367,6 @@ ClientModeTFNormal::ClientModeTFNormal()
 	m_lastServerName = NULL;
 	m_lastServerConnectTime = 0;
 	m_pTeamGoalTournament = NULL;
-
-#if defined( _X360 )
-	m_pScoreboard = NULL;
-#endif
 	
 #if !defined(NO_STEAM)
 	m_CallbackScreenshotRequested.Register( this, &ClientModeTFNormal::OnScreenshotRequested );
@@ -464,17 +456,7 @@ void ClientModeTFNormal::Init()
 		}		
 	}
 
-#if defined( _X360 )
-	m_pScoreboard = (CTFClientScoreBoardDialog *)( gViewPortInterface->FindPanelByName( PANEL_SCOREBOARD ) );
-	Assert( m_pScoreboard );
-#endif
-
 	ListenForGameEvent( "localplayer_changeclass" );
-
-#ifdef TF_RAID_MODE
-	ListenForGameEvent( "raid_spawn_mob" );
-	ListenForGameEvent( "raid_spawn_squad" );
-#endif // TF_RAID_MODE
 	
 	ListenForGameEvent( "player_upgraded" );
 	ListenForGameEvent( "player_buyback" );
@@ -685,25 +667,6 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 			engine->ExecuteClientCmd( szCmd ); 
 		}
 	}
-	
-#ifdef TF_RAID_MODE
-	else if ( FStrEq( "raid_spawn_mob", eventname ) )
-	{
-		C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
-		if ( pLocalPlayer )
-		{
-			pLocalPlayer->EmitSound( "Raid.MobSpawn" );
-		}
-	}
-	else if ( FStrEq( "raid_spawn_squad", eventname ) )
-	{
-		C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
-		if ( pLocalPlayer )
-		{
-			pLocalPlayer->EmitSound( "Raid.SquadSpawn" );
-		}
-	}
-#endif // TF_RAID_MODE
 	else if ( FStrEq( "player_connect_client", eventname ) || FStrEq( "player_disconnect", eventname ) )
 	{
 		// ignore these
@@ -715,7 +678,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		m_eConnectState = k_eConnectState_Disconnected;
 		m_szMapBaseName[0] = '\0';
 		m_bPendingRichPresenceUpdate = true;
-#if !defined( _X360 ) && !defined( NO_STEAM )
+#if !defined( NO_STEAM )
 		if ( SteamTimeline() )
 			SteamTimeline()->ClearTimelineStateDescription( 0 );
 #endif
@@ -1456,18 +1419,6 @@ bool ClientModeTFNormal::CreateMove( float flInputSampleTime, CUserCmd *cmd )
 //-----------------------------------------------------------------------------
 int	ClientModeTFNormal::HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding )
 {
-	// Let scoreboard handle input first because on X360 we need gamertags and
-	// gamercards accessible at all times when gamertag is visible.
-#if defined( _X360 )
-	if ( m_pScoreboard )
-	{
-		if ( !m_pScoreboard->HudElementKeyInput( down, keynum, pszCurrentBinding ) )
-		{
-			return 0;
-		}
-	}
-#endif
-
 	// Applies basic tags if we're going to take a screenshot
 	ScreenshotTaggingKeyInput( down, keynum, pszCurrentBinding );
 
@@ -1573,10 +1524,8 @@ int	ClientModeTFNormal::HudElementKeyInput( int down, ButtonCode_t keynum, const
 	if ( ArenaClassLayoutKeyInput( down, keynum, pszCurrentBinding ) == true )
 		return 0;
 
-#ifndef _X360
 	if ( ShouldScoreBoardHandleKeyInput( down, keynum, pszCurrentBinding ) )
 		return 0;
-#endif // !360
 
 	return BaseClass::HudElementKeyInput( down, keynum, pszCurrentBinding );
 }
@@ -1586,18 +1535,6 @@ int	ClientModeTFNormal::HudElementKeyInput( int down, ButtonCode_t keynum, const
 //-----------------------------------------------------------------------------
 int ClientModeTFNormal::HandleSpectatorKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding )
 {
-#if defined( _X360 )
-	// On X360 when we have scoreboard up in spectator menu we cannot
-	// steal any input because gamertags must be selectable and gamercards
-	// must be accessible.
-	// We cannot rely on any keybindings in this case since user could have
-	// remapped everything.
-	if ( m_pScoreboard && m_pScoreboard->IsVisible() )
-	{
-		return 1;
-	}
-#endif
-
 	// @note Tom Bui: Coaching, so override all input
 	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();	
 	if ( pLocalPlayer && pLocalPlayer->m_bIsCoaching  )

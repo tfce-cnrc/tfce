@@ -34,13 +34,6 @@
 #include "bot/behavior/engineer/tf_bot_engineer_build.h"
 #include "bot/map_entities/tf_bot_hint_sentrygun.h"
 
-#ifdef TF_RAID_MODE
-#include "bot/behavior/scenario/raid/tf_bot_wander.h"
-#include "bot/behavior/scenario/raid/tf_bot_companion.h"
-#include "bot/behavior/scenario/raid/tf_bot_squad_attack.h"
-#include "bot/behavior/scenario/raid/tf_bot_guard_area.h"
-#endif // TF_RAID_MODE
-
 #include "bot/behavior/tf_bot_attack.h"
 #include "bot/behavior/tf_bot_seek_and_destroy.h"
 #include "bot/behavior/tf_bot_taunt.h"
@@ -103,78 +96,6 @@ Action< CTFBot > *CTFBotScenarioMonitor::DesiredScenarioAndClassAction( CTFBot *
 		return new CTFBotSniperLurk;
 
 	}
-
-#ifdef TF_RAID_MODE
-	if ( me->HasAttribute( CTFBot::IS_NPC ) )
-	{
-		// map-spawned guardians
-		return new CTFBotGuardian;
-	}
-#endif // TF_RAID_MODE
-
-#ifdef TF_RAID_MODE
-	if ( TFGameRules()->IsBossBattleMode() )
-	{
-		if ( me->GetTeamNumber() == TF_TEAM_BLUE )
-		{
-			// bot teammates
-			return new CTFBotCompanion;
-		}
-		
-		if ( me->IsPlayerClass( TF_CLASS_SNIPER ) )
-		{
-			return new CTFBotSniperLurk;
-		}
-
-		if ( me->IsPlayerClass( TF_CLASS_SPY ) )
-		{
-			return new CTFBotSpyInfiltrate;
-		}
-
-		if ( me->IsPlayerClass( TF_CLASS_MEDIC ) )
-		{
-			return new CTFBotMedicHeal;
-		}
-
-		if ( me->IsPlayerClass( TF_CLASS_ENGINEER ) )
-		{
-			return new CTFBotEngineerBuild;
-		}
-
-		return new CTFBotEscort( TFGameRules()->GetActiveBoss() );
-	}
-	else if ( TFGameRules()->IsRaidMode() )
-	{
-		if ( me->GetTeamNumber() == TF_TEAM_BLUE )
-		{
-			// bot teammates
-			return new CTFBotCompanion;
-		}
-
-		if ( me->IsInASquad() )
-		{
-			// squad behavior
-			return new CTFBotSquadAttack;
-		}
-
-		if ( me->IsPlayerClass( TF_CLASS_SCOUT ) || me->HasAttribute( CTFBot::AGGRESSIVE ) )
-		{
-			return new CTFBotWander;
-		}
-
-		if ( me->IsPlayerClass( TF_CLASS_SNIPER ) )
-		{
-			return new CTFBotSniperLurk;
-		}
-
-		if ( me->IsPlayerClass( TF_CLASS_SPY ) )
-		{
-			return new CTFBotSpyInfiltrate;
-		}
-
-		return new CTFBotGuardArea;
-	}
-#endif // TF_RAID_MODE	
 
 	if ( TFGameRules()->IsMannVsMachineMode() )
 	{

@@ -4626,19 +4626,6 @@ bool CTFWeaponBase::CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget 
 		CTFBot *bot = ToTFBot( player );
 		return ( bot && bot->HasAttribute( CTFBot::ALWAYS_CRIT ) );
 	}
-
-#ifdef TF_CREEP_MODE
-	if ( TFGameRules()->IsCreepWaveMode() && player )
-	{
-		CTFBot *bot = ToTFBot( player );
-
-		if ( bot && bot->HasAttribute( CTFBot::IS_NPC ) )
-		{
-			// creeps can't crit
-			return false;
-		}
-	}
-#endif // TF_CREEP_MODE
 #endif
 
 	return true;

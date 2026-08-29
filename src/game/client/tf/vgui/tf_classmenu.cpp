@@ -456,10 +456,6 @@ CTFClassMenu::CTFClassMenu( IViewPort *pViewPort )
 	m_iClassMenuKey = BUTTON_CODE_INVALID;
 	m_iCurrentClassIndex = TF_CLASS_HEAVYWEAPONS;
 
-#ifdef _X360
-	m_pFooter = new CTFFooter( this, "Footer" );
-#endif
-
 	m_pTFPlayerModelPanel = NULL;
 	m_pSelectAClassLabel = NULL;
 
@@ -467,7 +463,6 @@ CTFClassMenu::CTFClassMenu( IViewPort *pViewPort )
 
 	Q_memset( m_pClassButtons, 0, sizeof( m_pClassButtons ) );
 
-#ifndef _X360
 	char tempName[MAX_PATH];
 	for ( int i = 0 ; i < CLASS_COUNT_IMAGES ; ++i )
 	{
@@ -491,7 +486,6 @@ CTFClassMenu::CTFClassMenu( IViewPort *pViewPort )
 	m_pClassButtons[TF_CLASS_ENGINEER] = new CExImageButton( this, "engineer", "", this );
 	m_pClassButtons[TF_CLASS_SPY] = new CExImageButton( this, "spy", "", this );
 	m_pClassButtons[TF_CLASS_RANDOM] = new CExImageButton( this, "random", "", this );
-#endif
 
 	m_pEditLoadoutButton = NULL;
 	m_nBaseMusicGuid = -1;
@@ -585,14 +579,12 @@ void CTFClassMenu::PerformLayout()
 {
 	BaseClass::PerformLayout();
 
-#ifndef _X360
 	m_pCountLabel = dynamic_cast< CExLabel * >( FindChildByName( "CountLabel" ) );
 
 	if ( m_pCountLabel )
 	{
 		m_pCountLabel->SizeToContents();
 	}
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1048,12 +1040,6 @@ void CTFClassMenu::Update()
 	// Force them to pick a class if they haven't picked one yet.
 	if ( ( pLocalPlayer && pLocalPlayer->m_Shared.GetDesiredPlayerClassIndex() != TF_CLASS_UNDEFINED ) )
 	{
-#ifdef _X360
-		if ( m_pFooter )
-		{
-			m_pFooter->ShowButtonLabel( "cancel", true );
-		}
-#else
 		SetCancelButtonVisible( true );
 
 		if ( TFGameRules() && TFGameRules()->IsInHighlanderMode() )
@@ -1064,19 +1050,11 @@ void CTFClassMenu::Update()
 		{
 			SetVisibleButton( "ResetButton", false );
 		}
-#endif
 	}
 	else
 	{
-#ifdef _X360
-		if ( m_pFooter )
-		{
-			m_pFooter->ShowButtonLabel( "cancel", false );
-		}
-#else
 		SetCancelButtonVisible( false );
 		SetVisibleButton( "ResetButton", false );
-#endif
 	}
 }
 
@@ -1131,7 +1109,6 @@ void CTFClassMenu::OnTick( void )
 	if ( !IsVisible() )
 		return;
 
-#ifndef _X360
 	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
 
 	// Force them to pick a class if they haven't picked one yet.
@@ -1142,8 +1119,6 @@ void CTFClassMenu::OnTick( void )
 	}
 
 	UpdateClassCounts();
-
-#endif
 
 	BaseClass::OnTick();
 }
@@ -1406,7 +1381,6 @@ int g_ClassDefinesRemap[] = {
 
 void CTFClassMenu::UpdateNumClassLabels( int iTeam )
 {
-#ifndef _X360
 	int nTotalCount = 0;
 
 	// count how many of each class there are
@@ -1564,7 +1538,6 @@ void CTFClassMenu::UpdateNumClassLabels( int iTeam )
 
 		nTotalCount++;
 	}
-#endif
 }
 
 //-----------------------------------------------------------------------------

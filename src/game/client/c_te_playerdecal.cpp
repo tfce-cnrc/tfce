@@ -28,10 +28,8 @@ static ConVar cl_spraydisable( "cl_spraydisable", "1", FCVAR_CLIENTDLL | FCVAR_A
 static ConVar cl_spraydisable( "cl_spraydisable", "0", FCVAR_CLIENTDLL | FCVAR_ARCHIVE, "Disable player sprays." );
 #endif
 
-#ifndef _XBOX
 CLIENTEFFECT_REGISTER_BEGIN( PrecachePlayerDecal )
 CLIENTEFFECT_MATERIAL( "decals/playerlogo01" )
-#if !defined(HL2_DLL) || defined(HL2MP)
 CLIENTEFFECT_MATERIAL( "decals/playerlogo02" )
 CLIENTEFFECT_MATERIAL( "decals/playerlogo03" )
 CLIENTEFFECT_MATERIAL( "decals/playerlogo04" )
@@ -105,9 +103,7 @@ CLIENTEFFECT_MATERIAL( "decals/playerlogo61" )
 CLIENTEFFECT_MATERIAL( "decals/playerlogo62" )
 CLIENTEFFECT_MATERIAL( "decals/playerlogo63" )
 CLIENTEFFECT_MATERIAL( "decals/playerlogo64" )
-#endif
 CLIENTEFFECT_REGISTER_END()
-#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: Player Decal TE
@@ -261,7 +257,6 @@ void TE_PlayerDecal( IRecipientFilter& filter, float delay,
 //-----------------------------------------------------------------------------
 void C_TEPlayerDecal::PostDataUpdate( DataUpdateType_t updateType )
 {
-#ifndef _XBOX
 	VPROF( "C_TEPlayerDecal::PostDataUpdate" );
 
 	// Decals disabled?
@@ -270,7 +265,6 @@ void C_TEPlayerDecal::PostDataUpdate( DataUpdateType_t updateType )
 
 	CLocalPlayerFilter filter;
 	TE_PlayerDecal(  filter, 0.0f, &m_vecOrigin, m_nPlayer, m_nEntity );
-#endif
 }
 
 IMPLEMENT_CLIENTCLASS_EVENT_DT(C_TEPlayerDecal, DT_TEPlayerDecal, CTEPlayerDecal)

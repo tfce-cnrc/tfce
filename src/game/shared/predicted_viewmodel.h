@@ -43,13 +43,8 @@ public:
 
 	virtual bool PredictionErrorShouldResetLatchedForAllPredictables( void ) OVERRIDE
 	{
-#ifdef HL2MP
-		// misyl: If viewmodel mispred's on HL2MP don't reset all the player's variables.
-		return false;
-#else
 		// Not changing this behaviour for other games without testing. They also don't have the same issues.
 		return BaseClass::PredictionErrorShouldResetLatchedForAllPredictables();
-#endif
 	}
 #endif
 

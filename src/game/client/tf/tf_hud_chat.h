@@ -82,11 +82,6 @@ public:
 
 	virtual int				GetFilterFlags( void );
 
-#if defined( _X360 )
-	// hide behind other panels ( stats , build menu ) in 360
-	virtual int		GetRenderGroupPriority( void ) { return 35; }	// less than statpanel
-#endif
-
 	Color m_colorPartyEvent;
 	Color m_colorPartyMessage;
 };
