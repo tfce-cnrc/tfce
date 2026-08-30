@@ -468,26 +468,6 @@ void CTFPlayerAnimState::Update( float eyeYaw, float eyePitch )
 			Vector vForward = m_vecSmoothedUp.Cross( vRight );
 			// Set angles
 			VectorAngles( vForward, m_vecSmoothedUp, m_angRender );
-
-#if 0
-			if ( tr.DidHit() )
-			{
-#ifdef GAME_DLL
-				NDebugOverlay::Line( tr.endpos, tr.endpos + tr.plane.normal * 100, 255, 0, 0, true, 1.f );
-				NDebugOverlay::Line( pTFPlayer->GetAbsOrigin(), pTFPlayer->GetAbsOrigin() + m_vecSmoothedUp * 100, 255, 0, 0, true, 1.f );
-				NDebugOverlay::Line( pTFPlayer->GetAbsOrigin(), pTFPlayer->GetAbsOrigin() + vForward * 100, 255, 0, 0, true, 1.f );
-#else
-				NDebugOverlay::Line( tr.endpos, tr.endpos + tr.plane.normal * 100, 0, 0, 255, true, 1.f );
-				NDebugOverlay::Line( pTFPlayer->GetAbsOrigin(), pTFPlayer->GetAbsOrigin() + m_vecSmoothedUp * 100, 0, 0, 255, true, 1.f );
-				NDebugOverlay::Line( pTFPlayer->GetAbsOrigin(), pTFPlayer->GetAbsOrigin() + vForward * 100, 0, 0, 255, true, 1.f );
-#endif
-			}
-#endif
-		}
-		else if ( TFGameRules()->PlayersAreOnMatchSummaryStage() )
-		{
-			m_bForceAimYaw = true;
-			m_flEyeYaw = pTFPlayer->GetTauntYaw();
 		}
 		
 		if ( !bIsImmobilized || bInTaunt || bInKart )

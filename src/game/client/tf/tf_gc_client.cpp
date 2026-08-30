@@ -4,10 +4,6 @@
 #include "gcsdk/gcsdk_auto.h"
 #include "tf_gcmessages.h"
 #include "kvpacker.h"
-#include "tf_party.h"
-// XXX(JohnS): Eventually, we want to send a smaller lobby object to clients. For now, they use the CTFGSLobby, which is
-//             in shared code for that reason.
-#include "tf_lobby_server.h"
 #include "base_gcmessages.pb.h"
 #include "igameevents.h"
 #include "netadr.h"
@@ -19,16 +15,10 @@
 #include "rtime.h"
 #include "ienginevgui.h"
 #include "clientmode_tf.h"
-#include "tf_match_description.h"
-#include "tf_progression_description.h"
-#include "tf_matchcriteria.h"
-#include "tf_xp_source.h"
 #include "tf_notification.h"
 #include "c_tf_notification.h"
 #include "tf_gc_shared.h"
-#include "tf_partyclient.h"
 #include "tf_matchmaking_dashboard.h"
-#include "tf_rating_data.h"
 #include "tf_quest_map.h"
 #include "tf_quest_map_node.h"
 #include "econ_quests.h"
@@ -77,17 +67,8 @@ static const char* GetWebBaseUrl()
 	}
 }
 
-
 static CTFGCClientSystem s_TFGCClientSystem;
 CTFGCClientSystem *GTFGCClientSystem() { return &s_TFGCClientSystem; }
-
-static CTFPartyClient s_TFPartyClient;
-CTFPartyClient *g_pTFPartyClient = nullptr;
-CTFPartyClient* GTFPartyClient() { return g_pTFPartyClient; }
-
-// Dialog Prompt Asking users if they want to rejoin a MvM Game
-static CTFRejoinConfirmDialog *s_pRejoinLobbyDialog;
-
 
 void SubscribeToLocalPlayerSOCache( ISharedObjectListener* pListener )
 {
@@ -110,9 +91,6 @@ CTFGCClientSystem::CTFGCClientSystem( void )
 {
 	// replace base GCClientSystem
 	SetGCClientSystem( this );
-
-	s_pRejoinLobbyDialog = NULL;
-
 }
 
 //-----------------------------------------------------------------------------
@@ -151,14 +129,7 @@ void CTFGCClientSystem::PreInitGC()
 {
 	if ( !m_bRegisteredSharedObjects )
 	{
-//		REG_SHARED_OBJECT_SUBCLASS( CTFGameAccountClient );
-		REG_SHARED_OBJECT_SUBCLASS( CTFParty );
-		REG_SHARED_OBJECT_SUBCLASS( CTFGSLobby );
-//		REG_SHARED_OBJECT_SUBCLASS( CTFBetaParticipation );
-		REG_SHARED_OBJECT_SUBCLASS( CTFPartyInvite );
-		REG_SHARED_OBJECT_SUBCLASS( CTFLobbyInvite );
 		REG_SHARED_OBJECT_SUBCLASS( CQuestMapNode );
-		REG_SHARED_OBJECT_SUBCLASS( CTFRatingData );
 		REG_SHARED_OBJECT_SUBCLASS( CQuestMapRewardPurchase );
 
 		m_bRegisteredSharedObjects = true;
@@ -231,15 +202,6 @@ void CTFGCClientSystem::FireGameEvent( IGameEvent *event )
 	{
 		m_steamIDCurrentServer.Clear();
 		m_eConnectState = eConnectState_Disconnected;
-
-		// We treat the gameserver as authoritative when we are connected to it -- disconnecting from it may change what
-		// we believe about still having a live match. (e.g. if we have no pLobby anymore, but were loading into a live
-		// match so didn't get the m_bAssignedMatchEnded update, we need to reconsider if we think the match is live)
-		if ( UpdateAssignedLobby() )
-		{
-			// Fire this regardless of if our assigned lobby changed, since other SO fields did change.
-			FireGameEventLobbyUpdated();
-		}
 		return;
 	}
 
@@ -890,22 +852,6 @@ void CTFGCClientSystem::SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK:
 		// Assert( m_pSOCache == NULL ); // we *can* get two SOCacheSubscribed calls in a row.
 		m_pSOCache = GCClientSystem()->GetSOCache( steamIDOwner );
 		Assert( m_pSOCache != NULL );
-
-		if ( gameeventmanager )
-		{
-
-			// force a lobby update whenever our SO cache arrives
-			FireGameEventLobbyUpdated();
-		}
-	}
-}
-
-void CTFGCClientSystem::FireGameEventLobbyUpdated()
-{
-	IGameEvent *event2 = gameeventmanager->CreateEvent( "lobby_updated" );
-	if ( event2 )
-	{
-		gameeventmanager->FireEventClientSide( event2 );
 	}
 }
 
@@ -915,25 +861,8 @@ void CTFGCClientSystem::SODestroyed( const CSteamID & steamIDOwner, const GCSDK:
 
 void CTFGCClientSystem::SOChanged( const GCSDK::CSharedObject *pObject, SOChangeType_t changeType, GCSDK::ESOCacheEvent eEvent )
 {
-	// (CTFParty objects are handled by CTFPartyClient)
-	if ( pObject->GetTypeID() == CTFGSLobby::k_nTypeID )
-	{
-		#if GCMATCHMAKING_DEBUG_LEVEL > 0
-			switch ( changeType )
-			{
-				case SOChanged_Create: GCMatchmakingDebugSpew( 1, "Lobby created\n"); break;
-				case SOChanged_Update: GCMatchmakingDebugSpew( 2, "Lobby updated\n"); break;
-				case SOChanged_Destroy: GCMatchmakingDebugSpew( 1, "Lobby destroyed\n"); break;
-				default: AssertMsg1( false, "Bogus change type %d", changeType );
-			}
-		#endif
-
-		UpdateAssignedLobby();
-		// Fire this regardless of if our assigned lobby changed, since other SO fields did change.
-		FireGameEventLobbyUpdated();
-	}
 	// Notifications. Sync/add/delete with what's in our notification drawer
-	else if ( pObject->GetTypeID() == CTFNotification::k_nTypeID )
+	if ( pObject->GetTypeID() == CTFNotification::k_nTypeID )
 	{
 		const CTFNotification* pSONotification = ( const CTFNotification* )( pObject );
 		Msg( "Notification %llu %s: \"%s\"\n",
@@ -973,58 +902,9 @@ void CTFGCClientSystem::SOChanged( const GCSDK::CSharedObject *pObject, SOChange
 			NotificationQueue_Add( pClientNotification );
 		}
 	}
-	else if ( pObject->GetTypeID() == CTFLobbyInvite::k_nTypeID )
-	{
-		OnMatchInvitesUpdated();
-	}
-
 }
-
-bool CTFGCClientSystem::UpdateAssignedLobby()
-{
-	return false;
-}
-
-CTFParty* CTFGCClientSystem::GetParty()
-{
-	return NULL;
-}
-
-CTFGSLobby* CTFGCClientSystem::GetLobby() const
-{
-	return NULL;
-}
-
 
 //-----------------------------------------------------------------------------
-
-bool ForceCompetitiveConvars()
-{
-
-	bool anyFailures = false;
-
-	Assert( ThreadInMainThread() );
-	for ( ConCommandBase *ccb = g_pCVar->GetCommands(); ccb; ccb = ccb->GetNext() )
-	{
-		if ( ccb->IsCommand() )
-			continue;
-
-		ConVar *pVar = ( ConVar * ) ccb;
-
-		if ( !pVar->IsCompetitiveRestricted() )
-			continue;
-
-		// Hack: This var is created by the dxconfig system, but it doesn't actually exist.
-		// Skip it so we have no vars change when running a clean config.
-		if ( V_stricmp( pVar->GetName(), "r_decal_cullsize" ) == 0 )
-			continue;
-		
-		if ( !pVar->SetCompetitiveMode( true ) )
-			anyFailures = true;
-	}
-
-	return !anyFailures;
-}
 
 void CTFGCClientSystem::ConnectToServer( const char *connect )
 {
@@ -1034,15 +914,6 @@ void CTFGCClientSystem::ConnectToServer( const char *connect )
 	connectCmd.Format( "connect %s matchmaking", connect );
 	if ( engine )
 	{
-		const bool k_bUseCompetitiveConvars = false;
-
-		bool bAllowed = !k_bUseCompetitiveConvars || ForceCompetitiveConvars();
-		if ( !bAllowed )
-		{
-			// ForceCompetitiveConvars() shouldn't fail
-			Assert( 0 );
-		}
-
 		engine->ClientCmd_Unrestricted( connectCmd.String() );
 		//vgui::surface()->PlaySound( "ui/ui_findmatch_join_01.wav" );
 	}
@@ -1073,315 +944,10 @@ void CTFGCClientSystem::SetWorldStatus( CMsgTFWorldStatus &status )
 	}
 }
 
-bool CTFGCClientSystem::BLocalPlayerInventoryHasMvmTicket( void )
-{
-	CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-	if ( pLocalInv == NULL )
-		return false;
-
-	static CSchemaItemDefHandle pItemDef_MvmTicket( CTFItemSchema::k_rchMvMTicketItemDefName );
-	if ( !pItemDef_MvmTicket )
-		return false;
-
-	for ( int i = 0 ; i < pLocalInv->GetItemCount() ; ++i )
-	{
-		CEconItemView *pItem = pLocalInv->GetItem( i );
-		Assert( pItem );
-		if ( pItem->GetItemDefinition() == pItemDef_MvmTicket )
-			return true;
-	}
-
-	return false;
-}
-
-int CTFGCClientSystem::GetLocalPlayerInventoryMvmTicketCount( void )
-{
-	int nCount = 0;
-
-	CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-	if ( pLocalInv )
-	{
-		static CSchemaItemDefHandle pItemDef_MvmTicket( CTFItemSchema::k_rchMvMTicketItemDefName );
-		if ( pItemDef_MvmTicket )
-		{
-			for ( int i = 0 ; i < pLocalInv->GetItemCount() ; ++i )
-			{
-				CEconItemView *pItem = pLocalInv->GetItem( i );
-				Assert( pItem );
-				if ( pItem->GetItemDefinition() == pItemDef_MvmTicket )
-				{
-					nCount++;
-				}
-			}
-		}
-	}
-
-	return nCount;
-}
-
-bool CTFGCClientSystem::BLocalPlayerInventoryHasSquadSurplusVoucher( void )
-{
-	CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-	if ( pLocalInv == NULL )
-		return false;
-
-	static CSchemaItemDefHandle k_rchMvMSquadSurplusVoucherItemDefName( CTFItemSchema::k_rchMvMSquadSurplusVoucherItemDefName );
-	if ( !k_rchMvMSquadSurplusVoucherItemDefName )
-		return false;
-
-	for ( int i = 0 ; i < pLocalInv->GetItemCount() ; ++i )
-	{
-		CEconItemView *pItem = pLocalInv->GetItem( i );
-		Assert( pItem );
-		if ( pItem->GetItemDefinition() == k_rchMvMSquadSurplusVoucherItemDefName )
-			return true;
-	}
-
-	return false;
-}
-
-int CTFGCClientSystem::GetLocalPlayerInventorySquadSurplusVoucherCount( void )
-{
-	int nCount = 0;
-
-	CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-	if ( pLocalInv )
-	{
-		static CSchemaItemDefHandle k_rchMvMSquadSurplusVoucherItemDefName( CTFItemSchema::k_rchMvMSquadSurplusVoucherItemDefName );
-		if ( k_rchMvMSquadSurplusVoucherItemDefName )
-		{
-			for ( int i = 0 ; i < pLocalInv->GetItemCount() ; ++i )
-			{
-				CEconItemView *pItem = pLocalInv->GetItem( i );
-				Assert( pItem );
-				if ( pItem->GetItemDefinition() == k_rchMvMSquadSurplusVoucherItemDefName )
-				{
-					nCount++;
-				}
-			}
-		}
-	}
-
-	return nCount;
-}
-
-bool CTFGCClientSystem::BIsBannedFromMatchmaking( EMMPenaltyPool ePool, CRTime* prtExpireTime /* = NULL */, int* pnDuration /* = NULL */ )
-{
-	return false;
-}
-
-
-#ifdef USE_MVM_TOUR
-bool CTFGCClientSystem::BGetLocalPlayerBadgeInfoForTour( int iTourIndex, uint32 *pnBadgeLevel, uint32 *pnCompletedChallenges )
-{
-	Assert( iTourIndex >= 0 );
-	Assert( iTourIndex < GetItemSchema()->GetMvmTours().Count() );
-	Assert( pnBadgeLevel );
-	Assert( pnCompletedChallenges );
-
-	*pnBadgeLevel = 0;
-	*pnCompletedChallenges = 0;
-
-	CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-	if ( pLocalInv == NULL )
-		return false;
-
-	// We can't search for a badge without knowing which attribute to look for.
-	static CSchemaAttributeDefHandle pAttribDef_MvmChallengeCompleted( CTFItemSchema::k_rchMvMChallengeCompletedMaskAttribName );
-	Assert( pAttribDef_MvmChallengeCompleted );
-	if ( !pAttribDef_MvmChallengeCompleted )
-		return false;
-
-	if ( iTourIndex < 0 || iTourIndex >= GetItemSchema()->GetMvmTours().Count() )
-	{
-		AssertMsg1( false, "Invalid tour index %d", iTourIndex );
-		return false;
-	}
-	const CEconItemDefinition *pBadgeDef = GetItemSchema()->GetMvmTours()[iTourIndex].m_pBadgeItemDef;
-	if ( pBadgeDef == NULL )
-	{
-		Assert( pBadgeDef );
-		return false;
-	}
-
-	for ( int i = 0 ; i < pLocalInv->GetItemCount() ; ++i )
-	{
-		CEconItemView *pBadge = pLocalInv->GetItem( i );
-		Assert( pBadge );
-		if ( pBadge->GetItemDefinition() != pBadgeDef )
-			continue;
-
-		if ( !pBadge->FindAttribute( pAttribDef_MvmChallengeCompleted, pnCompletedChallenges ) )
-		{
-			AssertMsg( false, "Badge missing challenges completed attribute?" );
-			*pnCompletedChallenges = 0;
-		}
-
-		extern uint32 GetItemDescriptionDisplayLevel( const IEconItemInterface *pEconItem );
-		*pnBadgeLevel = GetItemDescriptionDisplayLevel( pBadge );
-		return true;
-	}
-
-	return false;
-}
-
-#endif // USE_MVM_TOUR
-
-void CTFGCClientSystem::AbandonCurrentMatch()
-{
-	Msg( "Sending request to abandon current match\n" );
-
-	if ( BConnectedToMatchServer( true ) )
-	{
-		// If we were connected to said match, then disconnect
-		Msg( "Disconnecting from abandoned match server\n" );
-		engine->ClientCmd_Unrestricted( "disconnect" );
-	}
-}
-
 bool CTFGCClientSystem::IsConnectStateDisconnected()
 {
 	return ( m_eConnectState != eConnectState_ConnectingToMatchmade &&
 	         m_eConnectState != eConnectState_ConnectedToMatchmade );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Ask the GC for the latest global casual criteria stats
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::RequestMatchMakerStats() const
-{
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Set our cached global casual criteria stats and figure out the most
-//			popular map so we can do some health computations later.
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::SetMatchMakerStats( const CMsgGCMatchMakerStatsResponse newStats )
-{
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Given a health ratio, get the health data
-//-----------------------------------------------------------------------------
-CTFGCClientSystem::MatchMakerHealthData_t CTFGCClientSystem::GetHealthBracketForRatio( float flRatio ) const
-{
-	CTFGCClientSystem::MatchMakerHealthData_t data;
-	data.m_flRatio = flRatio;
-
-	static const Color colorBad( 128, 128, 128, 60 );
-	static const Color colorOK( 188, 112, 0, 128 );
-	static const Color colorGood( 94, 150, 49, 255 );
-
-	// Walk through our brackets and fine where we fall and setup data accordingly
-	if ( flRatio < 0.3f )
-	{
-		data.m_colorBar = LerpColor( colorBad, colorOK, RemapValClamped( flRatio, 0.2f, 0.3f, 0.f, 1.f ) );
-		data.m_strLocToken = "TF_Casual_QueueEstimation_Bad";
-	}
-	else if ( flRatio < 0.7f )
-	{
-		data.m_colorBar = LerpColor( colorOK, colorGood, RemapValClamped( flRatio, 0.3f, 0.7f, 0.f, 1.f ) );
-		data.m_strLocToken = "TF_Casual_QueueEstimation_OK";
-	}
-	else
-	{
-		data.m_colorBar = colorGood;
-		data.m_strLocToken = "TF_Casual_QueueEstimation_Good";
-	}
-
-	return data;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Really here just so we can shortcircuit some staging_only debug
-//-----------------------------------------------------------------------------
-inline uint32 GetCountForMap( const CMsgGCMatchMakerStatsResponse msg, int nIndex )
-{
-
-	return msg.map_count( nIndex );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Get the overall health of the current local casual criteria.
-//			Currently just takes the best individual map health.
-//-----------------------------------------------------------------------------
-// TODO(Universal Parties): Unused?
-CTFGCClientSystem::MatchMakerHealthData_t CTFGCClientSystem::GetOverallHealthDataForLocalCriteria() const
-{
-	uint32 nMostSearchedCount = m_nMostSearchedMapCount;
-	uint32 nLargestOfSelected = 0;
-	CCasualCriteriaHelper helper = GTFPartyClient()->GetLocalGroupCriteria().GetCasualCriteriaHelper();
-
-
-	// No data -- we assume bad
-	if ( nMostSearchedCount == 0 )
-		return GetHealthBracketForRatio( 0.f );
-
-	// Go through all the locallty selected maps and find the one with the best health.
-	// Use that to get our estimated overall criteria health.
-	for( int i=0; i < m_MatchMakerStats.map_count_size(); ++i )
-	{
-		if ( helper.IsMapSelected( i ) )
-		{
-			nLargestOfSelected = Max( nLargestOfSelected, GetCountForMap( m_MatchMakerStats, i ) );
-		}
-	}
-
-	return GetHealthBracketForRatio( (float)nLargestOfSelected / (float)nMostSearchedCount );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Gets the health of a given map
-//-----------------------------------------------------------------------------
-CTFGCClientSystem::MatchMakerHealthData_t CTFGCClientSystem::GetHealthDataForMap( uint32 nMapIndex ) const
-{
-	uint32 nMostSearchedCount = m_nMostSearchedMapCount;
-	uint32 nLargestOfSelected = 0;
-
-	// No data -- we assume bad
-	if ( nMostSearchedCount == 0 )
-		return GetHealthBracketForRatio( 0.f );
-
-	if ( (int)nMapIndex < m_MatchMakerStats.map_count_size() )
-	{
-		nLargestOfSelected = GetCountForMap( m_MatchMakerStats, nMapIndex );
-	}
-
-	return GetHealthBracketForRatio( (float)nLargestOfSelected / (float)nMostSearchedCount );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Sends an xp acknowledge via k_EMsgGC_AcknowledgeXP to the GC if
-//			we have any outstanding xp sources or a mismatch in our last
-//			acknowledged xp and our current one.
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::AcknowledgePendingRatingAndSources( ETFMatchGroup eMatchGroup )
-{
-}
-
-void CTFGCClientSystem::AcknowledgeNotification( uint32 nAccountID, uint64 ulNotificationID )
-{
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Hang onto the survey request
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::SetSurveyRequest( const CMsgGCSurveyRequest& msgSurveyRequest )
-{
-	m_msgSurveyRequest = msgSurveyRequest;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Send survey response and clear the stored survey request
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::SendSurveyResponse( int32 nResponse )
-{
-}
-
-void CTFGCClientSystem::ClearSurveyRequest()
-{
-	m_msgSurveyRequest.Clear();
 }
 
 void CTFGCClientSystem::AddLocalPlayerSOListener( ISharedObjectListener* pListener, bool bImmediately )
@@ -1412,139 +978,12 @@ void CTFGCClientSystem::RemoveLocalPlayerSOListener( ISharedObjectListener* pLis
 	}
 }
 
-bool CTFGCClientSystem::BConnectedToMatchServer( bool bLiveMatch )
-{
-	return false;
-}
-
-bool CTFGCClientSystem::BHaveRunningMatch() const
-{
-	return false;
-}
-
-bool CTFGCClientSystem::BHaveLiveMatch() const
-{
-	return false;
-}
-
-EAbandonGameStatus CTFGCClientSystem::GetAssignedMatchAbandonStatus()
-{
-	return k_EAbandonGameStatus_Safe;
-}
-
-ETFMatchGroup CTFGCClientSystem::GetLiveMatchGroup() const
-{
-
-	return k_eTFMatchGroup_Invalid;
-}
-
-void CTFGCClientSystem::JoinMMMatch()
-{
-}
-
-//-----------------------------------------------------------------------------
-CTFGCClientSystem::MatchInvite_t CTFGCClientSystem::GetMatchInvite( int idx ) const
-{
-	auto *pTypeCache = m_pSOCache ? m_pSOCache->FindBaseTypeCache( CTFLobbyInvite::k_nTypeID ) : nullptr;
-	int nInvites = pTypeCache ? pTypeCache->GetCount() : 0;
-
-	if ( idx < 0 || idx >= nInvites )
-	{
-		AssertMsg( false, "Invalid index passed to GetMatchInvite" );
-		return MatchInvite_t{ 0u, k_eTFMatchGroup_Invalid, false };
-	}
-
-	CTFLobbyInvite *pInvite = static_cast< CTFLobbyInvite * >( pTypeCache->GetObject( idx ) );
-	PlayerGroupID_t nLobbyID = pInvite->GetGroupID();
-	ETFMatchGroup eMatchGroup = pInvite->GetMatchGroup();
-	bool bAcceptingThisMsg = ( m_nAcceptingMatchLobbyID == nLobbyID );
-	return MatchInvite_t{ nLobbyID, eMatchGroup, bAcceptingThisMsg };
-}
-
-//-----------------------------------------------------------------------------
-int CTFGCClientSystem::GetMatchInviteIdxByLobbyID( PlayerGroupID_t nLobbyID ) const
-{
-	int nNumInvites = GetNumMatchInvites();
-	for( int idxInvite = 0; idxInvite < nNumInvites; ++idxInvite )
-	{
-		auto invite = GetMatchInvite( idxInvite );
-		if ( invite.nLobbyID == nLobbyID )
-			{ return idxInvite; }
-	}
-
-	return -1;
-}
-
-//-----------------------------------------------------------------------------
-int CTFGCClientSystem::GetNumMatchInvites() const
-{
-	if ( !m_pSOCache )
-		{ return 0; }
-
-	CSharedObjectTypeCache *pTypeCache = m_pSOCache->FindBaseTypeCache( CTFLobbyInvite::k_nTypeID );
-	return pTypeCache ? pTypeCache->GetCount() : 0;
-}
-
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::RequestAcceptMatchInvite( PlayerGroupID_t nLobbyID )
-{
-}
-
-//-----------------------------------------------------------------------------
-bool CTFGCClientSystem::BIsMatchGroupDisabled( ETFMatchGroup eMatchGroup ) const
-{
-	for ( int i = 0; i < WorldStatus().disabled_match_groups_size(); i++ )
-	{
-		if ( WorldStatus().disabled_match_groups( i ) == eMatchGroup )
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::OnAcceptLobbyReply( PlayerGroupID_t )
-{
-	Assert( m_nAcceptingMatchLobbyID != 0u );
-	m_nAcceptingMatchLobbyID = 0u;
-	// Update invites with whatever happened (the invite will be gone, or we will have failed and they'll want to see
-	// that bAccepting went back to false)
-	//
-	// We also suspend updating invites while an accept is in flight.
-	OnMatchInvitesUpdated();
-}
-
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::OnMatchInvitesUpdated()
-{
-	// Suppress while accept message in flight, OnAcceptLobbyReply will fire
-	if ( m_nAcceptingMatchLobbyID )
-		{ return; }
-
-	IGameEvent *event = gameeventmanager->CreateEvent( "match_invites_updated" );
-	if ( event )
-		{ gameeventmanager->FireEventClientSide( event ); }
-}
-
-void CTFGCClientSystem::LeaveGameAndPrepareToJoinParty( GCSDK::PlayerGroupID_t nPartyID )
-{
-	// Leave current server
-	engine->ClientCmd_Unrestricted( "disconnect" );
-}
-
 bool CTFGCClientSystem::BIsPhoneVerified( void )
 {
 	return false;
 }
 
 bool CTFGCClientSystem::BIsPhoneIdentifying( void )
-{
-	return false;
-}
-
-bool CTFGCClientSystem::BHasCompetitiveAccess( void )
 {
 	return false;
 }

@@ -11,7 +11,6 @@
 #include "hud.h"
 #include "tf_gamerules.h"
 #include "tf_gc_client.h"
-#include "tf_lobby_server.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

@@ -13,12 +13,10 @@
 #include "clientmode_tf.h"
 #include "tf_hud_disconnect_prompt.h"
 #include "tf_gc_client.h"
-#include "tf_party.h"
 #include <vgui/ISurface.h>
 #include "vgui_avatarimage.h"
 #include "tf_matchmaking_dashboard_popup.h"
 #include "tf_matchmaking_dashboard_parent_manager.h"
-#include "tf_partyclient.h"
 
 using namespace vgui;
 using namespace GCSDK;

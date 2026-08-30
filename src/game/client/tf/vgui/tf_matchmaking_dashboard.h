@@ -18,9 +18,7 @@
 #include "tf_matchmaking_dashboard_side_panel.h"
 #include "vgui_controls/PHandle.h"
 #include "econ_notifications.h"
-#include "tf_party.h"
 #include "tf_matchmaking_dashboard_notification.h"
-#include "tf_matchmaking_party_invite_notification.h"
 
 namespace vgui
 {
@@ -117,30 +115,19 @@ public:
 	virtual void OnTick() OVERRIDE;
 	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE;
 
-	const Color& GetPartyMemberColor( int nSlot ) const;
-
 	vgui::Menu* ClearAndGetDashboardContextMenu();
 	void Reload();
 
 	bool BAnySidePanelsShowing() const;
 	bool BIsSidePanelShowing( const CMatchMakingDashboardSidePanel* pSidePanel ) const;
 
-	MESSAGE_FUNC( OnPlayCompetitive, "PlayCompetitive" );
-	MESSAGE_FUNC( OnPlayCasual, "PlayCasual" );
-	MESSAGE_FUNC( OnPlayMvM, "PlayMvM" );
-	MESSAGE_FUNC( OnPlayMvM_MannUp, "PlayMvM_MannUp" );
-	MESSAGE_FUNC( OnPlayMvM_BootCamp, "PlayMvM_BootCamp" );
 	MESSAGE_FUNC( OnPlayTraining, "PlayTraining" );
 	MESSAGE_FUNC( OnPlayCommunity, "PlayCommunity" );
 	MESSAGE_FUNC( OnCreateServer, "CreateServer" );
-	MESSAGE_FUNC( OnPlayEvent, "PlayEvent" );
-	MESSAGE_FUNC( OnShowCompAccess, "ShowCompAccess" );
-	MESSAGE_FUNC( OnViewMatchSettings, "ViewMatchSettings" );
 	MESSAGE_FUNC_PARAMS( OnCloseSideStack, "CloseSideStack", pParams );
 	MESSAGE_FUNC_PTR( OnNavigateSideStack, "NavigateSideStack", panel );
 
 	// Context menu actions
-	MESSAGE_FUNC( OnLeaveParty, "Context_LeaveParty" );
 	MESSAGE_FUNC( OnOpenSettings, "Context_OpenSettings" );
 
 private:
@@ -155,35 +142,26 @@ private:
 	void PopStack( int nLevels, EStackSide_t eSide );
 	void ClearAllStacks();
 	void RepositionSidePanels( EStackSide_t eSide );
-	void OpenPartyOptionsMenu();
 
 	// Queue panel
 	void UpdateQueuePanel();
-	void UpdateJoinPartyLobbyPanel();
 
 	void UpdateFindAGameButton();
 	void UpdateDisconnectAndResume();
 	void UpdateDimmer();
 
-	// Party invites
-	void UpdatePartyInvites();
-
 	CUtlVector< vgui::DHANDLE< CMatchMakingDashboardSidePanel > >& GetStackForSide( EStackSide_t eSide ) { return m_vecSideSlideStack[ eSide ]; }
 
 	vgui::EditablePanel* m_pTopBar;
 	vgui::EditablePanel* m_pQueuePanel;
-	vgui::EditablePanel* m_pJoinPartyLobbyPanel;
 	CExImageButton* m_pQuitButton;
 	CExImageButton* m_pDisconnectButton;
 	CExImageButton* m_pPlayButton;
 	CExImageButton* m_pResumeButton;
 	vgui::Menu* m_pContextMenu = NULL;
-	CUtlVector< vgui::DHANDLE< CInviteNotification > > m_vecInviteHandles;
 
 	CUtlVector< vgui::DHANDLE< CMatchMakingDashboardSidePanel > > m_vecSideSlideStack[ 2 ]; // A left and right
 	CUtlVector< vgui::DHANDLE< CTFDashboardNotification > > m_vecNotifications;
-
-	Color m_colorPartyMembers[ MAX_PARTY_SIZE ];
 };
 
 #endif // TF_MATCHMAKING_DASHBOARD_H

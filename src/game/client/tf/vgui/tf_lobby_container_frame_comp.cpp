@@ -6,9 +6,6 @@
 
 #include "cbase.h"
 #include "tf_gc_client.h"
-#include "tf_party.h"
-#include "tf_partyclient.h"
-#include "tf_matchcriteria.h"
 
 #include "vgui_controls/PropertySheet.h"
 #include "vgui_controls/ComboBox.h"

@@ -17,7 +17,6 @@ enum ETFLeaderboardType
 	kMapLeaderboard,
 	kDuckLeaderboard,
 	kDuckStat,
-	kLadderLeaderboard,
 };
 
 class CLeaderboardInfo
@@ -116,12 +115,4 @@ int Leaderboards_GetDuckLeaderboardTotalEntryCount( const char* kName );
  */
 void Leaderboards_Refresh();
 
-/**
-* Retrieve the competitive ladder ratings leaderboard
-* @param scores
-* @param nType
-* return true if the leaderboard were retrieved, false otherwise
-*/
-bool Leaderboards_GetLadderLeaderboard( CUtlVector< LeaderboardEntry_t* > &scores, const char *pszName, bool bGlobal );
-void Leaderboards_LadderRefresh( void );
 #endif // TF_MAPINFO_H

@@ -159,10 +159,8 @@ void CClientNotification::Update( const CTFNotification* notification )
 
 }
 
-void CClientNotification::GCAcknowledge() {
-
-	GTFGCClientSystem()->AcknowledgeNotification( m_unAccountID, m_ulNotificationID );
-}
+void CClientNotification::GCAcknowledge()
+{}
 
 void CClientNotification::Deleted()
 {

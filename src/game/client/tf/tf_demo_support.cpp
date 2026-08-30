@@ -139,8 +139,7 @@ void CTFDemoSupport::Update( float frametime )
 		{
 			if ( ds_enable.GetInt() == 1 )
 			{
-				if ( TFGameRules() && !TFGameRules()->IsCompetitiveMode() )
-					return;
+				return;
 			}
 			else if ( ds_enable.GetInt() == 3 )
 			{

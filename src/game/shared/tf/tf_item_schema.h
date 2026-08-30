@@ -15,7 +15,6 @@
 #include "econ_item_schema.h"
 #include "tf_item_constants.h"
 #include "tf_shareddefs.h"
-#include "tf_matchmaking_shared.h"
 
 #include "util_shared.h"
 
@@ -30,7 +29,7 @@ const int k_iMvmMissionIndex_Any = -1;
 const int k_iMvmMissionIndex_NotInSchema = -2;
 
 //#ifndef STAGING_ONLY
-#define USE_MVM_TOUR 1
+//#define USE_MVM_TOUR 1
 //#endif // !STAGING_ONLY
 
 const int k_iMvmTourIndex_Empty = -1; // empty tour name
@@ -607,7 +606,6 @@ struct SchemaMMGroup_t
 	const char*								m_pszName;
 	const char*								m_pszLocalizedName;
 	int										m_nMaxExcludes;
-	CBitVec<ETFMatchGroup_ARRAYSIZE>		m_bitsValidMMGroups;
 	CUtlVector< const SchemaGameCategory_t* >	m_vecModes;
 };
 typedef CUtlMap< EMatchmakingGroupType, SchemaMMGroup_t* > MMGroupMap_t;

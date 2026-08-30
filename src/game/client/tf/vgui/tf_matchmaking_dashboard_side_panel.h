@@ -39,7 +39,6 @@ public:
 protected:
 
 	void SetupButtonAndTooltip( vgui::Button* pButton, EditablePanel* pTooltipPanel, wchar_t* pwszTipText );
-	void SetupQueueButton( ETFMatchGroup eGroup );
 
 private:
 

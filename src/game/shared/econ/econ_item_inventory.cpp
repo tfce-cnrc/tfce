@@ -23,7 +23,6 @@
 #include "item_pickup_panel.h"
 #include "econ/econ_item_preset.h"
 #include "econ/confirm_dialog.h"
-#include "tf_xp_source.h"
 #include "tf_notification.h"
 #else
 #include "props_shared.h"
@@ -36,7 +35,6 @@
 #include "econ_contribution.h"
 #include "tf_player_info.h"
 #include "econ/econ_claimcode.h"
-#include "tf_rating_data.h"
 #include "econ_quests.h"
 #endif
 
@@ -312,7 +310,6 @@ void CInventoryManager::PreInitGC()
 #if defined (CLIENT_DLL)
 	REG_SHARED_OBJECT_SUBCLASS( CEconGameAccountClient );
 	REG_SHARED_OBJECT_SUBCLASS( CEconItemPerClassPresetData );
-	REG_SHARED_OBJECT_SUBCLASS( CXPSource );
 	REG_SHARED_OBJECT_SUBCLASS( CTFNotification );
 #endif
 

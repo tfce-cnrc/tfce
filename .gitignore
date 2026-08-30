@@ -67,6 +67,7 @@ game/platform/config/InGameDialogConfig.vdf
 game/steam_appid.txt
 src/game/client/steam_appid.txt
 game/mod_*.exe
+*.ain
 
 # shader files
 *.tmp

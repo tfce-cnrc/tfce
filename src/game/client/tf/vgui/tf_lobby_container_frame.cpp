@@ -12,20 +12,12 @@
 #include "vgui_controls/MenuItem.h"
 #include "vgui_controls/PropertySheet.h"
 
-#include "tf_party.h"
-#include "tf_partyclient.h"
-#include "tf_matchcriteria.h"
-#include "tf_lobbypanel.h"
-#include "tf_pvp_rank_panel.h"
-
 #include "tf_lobby_container_frame.h"
 #include "tf_controls.h"
 
 #include "tf_item_inventory.h"
-#include "tf_lobbypanel.h"
 #include "tf_hud_mainmenuoverride.h"
 #include "tf_matchmaking_dashboard.h"
-#include "tf_ping_panel.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>

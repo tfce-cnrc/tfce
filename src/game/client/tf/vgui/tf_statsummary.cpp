@@ -329,8 +329,6 @@ void CTFStatsSummaryPanel::UpdateMainBackground( void )
 		m_pMainBackground = dynamic_cast<ImagePanel *>( FindChildByName( "MainBackground" ) );
 		if ( m_pMainBackground )
 		{
-			const IMatchGroupDescription* pMatchDesc = GetMatchGroupDescription( GTFGCClientSystem()->GetLiveMatchGroup() );
-
 			// determine if we're in widescreen or not and select the appropriate image
 			int screenWide, screenTall;
 			surface()->GetScreenSize( screenWide, screenTall );
@@ -344,10 +342,6 @@ void CTFStatsSummaryPanel::UpdateMainBackground( void )
 			else if ( engine->IsLoadingDemo() || engine->IsPlayingDemo() || engine->IsSkippingPlayback() )
 			{
 				m_pMainBackground->SetImage( bIsWidescreen ? "../console/replay_loading_widescreen" : "../console/replay_loading" );
-			}
-			else if ( pMatchDesc && pMatchDesc->GetMapLoadBackgroundOverride( bIsWidescreen ) ) // Use match override if we have one
-			{
-				m_pMainBackground->SetImage( pMatchDesc->GetMapLoadBackgroundOverride( bIsWidescreen ) );
 			}
 			else
 			{
@@ -531,31 +525,6 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 	bool bIsMVM = ( pMapName && !Q_strncmp( pMapName, "mvm_", 4 ) );
 	bool bIsMVMBackground = false;
 	const char *pszBackgroundOverride = NULL;
-	const IMatchGroupDescription* pMatchDesc = GetMatchGroupDescription( GTFGCClientSystem()->GetLiveMatchGroup() );
-	if ( pMatchDesc )
-	{
-		int screenWide, screenTall;
-		surface()->GetScreenSize( screenWide, screenTall );
-		float aspectRatio = (float)screenWide/(float)screenTall;
-		bool bWideScreen = aspectRatio >= 1.5999f;
-
-		// Check if there's a widescreen override
-		if( bWideScreen )
-		{
-			pszBackgroundOverride = pMatchDesc->GetMapLoadBackgroundOverride( true );
-			if ( pszBackgroundOverride )
-			{
-				// Success!  We're done
-				bWidescreenBackground = true;
-			}
-		}
-		
-		if ( !bWideScreen && !pszBackgroundOverride )
-		{
-			pszBackgroundOverride = pMatchDesc->GetMapLoadBackgroundOverride( false );
-		}
-		
-	}
 	
 	if ( bIsMVM && !pszBackgroundOverride )
 	{

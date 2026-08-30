@@ -5,7 +5,6 @@
 //=============================================================================//
 #include "cbase.h"
 
-#include "tf_party.h"
 #include "vgui_controls/PropertySheet.h"
 #include "vgui_controls/ScrollableEditablePanel.h"
 
@@ -14,8 +13,6 @@
 #include "tf_comp_stats.h"
 
 #include "vgui/ISystem.h"
-
-#include "tf_badge_panel.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>

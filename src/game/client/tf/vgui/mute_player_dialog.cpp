@@ -172,8 +172,6 @@ void CMutePlayerDialog::Activate()
 
 	m_pPlayerList->InvalidateLayout( true );
 
-	UpdateBadgePanels();
-
 	m_pPlayerList->SetSingleSelectedItem( m_pPlayerList->GetItemIDFromRow( 0 ) );
 	OnItemSelected();
 }
@@ -313,93 +311,7 @@ void CMutePlayerDialog::OnItemSelected()
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CMutePlayerDialog::UpdateBadgePanels()
-{
-	int iNumPanels = 0;
-
-	const IMatchGroupDescription *pMatchDesc = TFGameRules() ? GetMatchGroupDescription( TFGameRules()->GetCurrentMatchGroup() ) : NULL;
-	if ( pMatchDesc && m_pPlayerList )
-	{
-		if ( TFGameRules()->IsMatchTypeCasual() )
-		{
-			int parentTall = m_pPlayerList->GetTall();
-			CTFBadgePanel *pPanel = NULL;
-
-			for ( int i = 0; i < m_pPlayerList->GetItemCount(); i++ )
-			{
-				KeyValues *pKeyValues = m_pPlayerList->GetItem( m_pPlayerList->GetItemIDFromRow( i ) );
-				if ( !pKeyValues )
-					continue;
-
-				int iPlayerIndex = pKeyValues->GetInt( "index" );
-				const CSteamID steamID = GetSteamIDForPlayerIndex( iPlayerIndex );
-				if ( steamID.IsValid() )
-				{
-					if ( iNumPanels >= m_pBadgePanels.Count() )
-					{
-						pPanel = new CTFBadgePanel( this, "BadgePanel" );
-						pPanel->MakeReadyForUse();
-						pPanel->SetVisible( true );
-						pPanel->SetZPos( 9999 );
-						m_pBadgePanels.AddToTail( pPanel );
-					}
-					else
-					{
-						pPanel = m_pBadgePanels[iNumPanels];
-					}
-
-					int x, y, wide, tall;
-					m_pPlayerList->GetCellBounds( i, 0, x, y, wide, tall );
-
-					if ( y + tall > parentTall )
-						continue;
-
-					if ( !pPanel->IsVisible() )
-					{
-						pPanel->SetVisible( true );
-					}
-
-					int xParent, yParent;
-					m_pPlayerList->GetPos( xParent, yParent );
-
-					int nPanelXPos, nPanelYPos, nPanelWide, nPanelTall;
-					pPanel->GetBounds( nPanelXPos, nPanelYPos, nPanelWide, nPanelTall );
-
-					if ( ( nPanelXPos != xParent + x )
-						|| ( nPanelYPos != yParent + y )
-						|| ( nPanelWide != wide )
-						|| ( nPanelTall != tall ) )
-					{
-						pPanel->SetBounds( xParent + x, yParent + y, wide, tall );
-						pPanel->InvalidateLayout( true, true );
-					}
-
-					pPanel->SetupBadge( pMatchDesc, steamID );
-					iNumPanels++;
-				}
-			}
-		}
-	}
-
-	// hide any unused images
-	for ( int i = iNumPanels; i < m_pBadgePanels.Count(); i++ )
-	{
-		if ( m_pBadgePanels[i]->IsVisible() )
-		{
-			m_pBadgePanels[i]->SetVisible( false );
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 void CMutePlayerDialog::OnThink()
 {
-	if ( IsVisible() )
-	{
-		UpdateBadgePanels();
-	}
-
 	BaseClass::OnThink();
 }

@@ -610,10 +610,10 @@ bool CTFGameMovement::StunMove()
 		return true;
 	}
 
-	// No one can move when in a final countdown transition or with the ConTracker open.
+	// One cannot move with the ConTracker open.
 	// Do this here to avoid the inevitable hack that prevents players 
 	// from receiving a flag or condition by stalling thinks, etc.
-	if ( m_pTFPlayer->IsViewingCYOAPDA() || ( TFGameRules() && TFGameRules()->BInMatchStartCountdown() ) )
+	if ( m_pTFPlayer->IsViewingCYOAPDA() )
 	{
 		mv->m_flForwardMove = 0.f;
 		mv->m_flSideMove = 0.f;
@@ -3450,7 +3450,7 @@ void CTFGameMovement::Duck( void )
 	//
 	// If the player is still alive and not an observer, check to make sure that
 	// his view height is at the standing height.
-	else if ( bFirstTimePredicted && !IsDead() && !player->IsObserver() && !player->IsInAVehicle() && !( TFGameRules() && TFGameRules()->ShowMatchSummary() ) )
+	else if ( bFirstTimePredicted && !IsDead() && !player->IsObserver() && !player->IsInAVehicle() )
 	{
 		float flOffsetDelta = player->GetViewOffset().z - GetPlayerViewOffset( false ).z;
 		if ( ( fabs( flOffsetDelta ) > 0.1 ) )

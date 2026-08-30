@@ -11,7 +11,6 @@
 #include "tf_gamestats.h"
 #include "tf_gamerules.h"
 #include <coordsize.h>
-#include "tf_matchmaking_shared.h"
 
 #include "tf_mann_vs_machine_stats.h"
 #include "player_vs_environment/tf_population_manager.h"
@@ -124,74 +123,9 @@ void CTFPlayerResource::UpdatePlayerData( void )
 
 	BaseClass::UpdatePlayerData();
 
-	// check if player is still part of the match
-	CMatchInfo *pMatch = GTFGCClientSystem()->GetMatch();
-	if ( pMatch && TFGameRules() )
-	{
-		for ( int i=0; i<pMatch->GetNumTotalMatchPlayers(); ++i )
-		{
-			AssertMsg( m_vecFreeSlots.Count() > 0, "There should always be free slots for player to join" );
-
-			CMatchInfo::PlayerMatchData_t *pData = pMatch->GetMatchDataForPlayer( i );
-			uint32 unAccountID = pData->steamID.GetAccountID();
-			int iTeam = TFGameRules()->GetGameTeamForGCTeam( pData->eGCTeam );
-			CUtlVector< uint32 >* pVecPlayers = iTeam == TF_TEAM_RED ? &m_vecRedPlayers : &m_vecBluePlayers;
-
-			// add players that are not yet connected to the server
-			if ( !pData->bDropped && pVecPlayers->Find( unAccountID ) == pVecPlayers->InvalidIndex() && m_vecFreeSlots.Count() > 0 )
-			{
-				int iIndex = m_vecFreeSlots[0];
-				m_vecFreeSlots.Remove( 0 );
-
-				AssertMsg( m_iAccountID[iIndex] == 0, "No account should be assigned to this slot" );
-
-				Init( iIndex );
-				m_iAccountID.Set( iIndex, unAccountID );
-				m_bValid.Set( iIndex, 1 );
-				m_iTeam.Set( iIndex, iTeam );
-				m_iConnectionState.Set( iIndex, pData->GetConnectionState() );
-			}
-		}
-
-		// do we need to set m_bValid on these?
-		if ( GTFGCClientSystem()->BLateJoinEligible() )
-		{
-			int iTeamSize = pMatch->GetCanonicalMatchSize() / 2;
-
-			int iRedWaiting = iTeamSize-m_vecRedPlayers.Count();
-			for ( int i=0; i<iRedWaiting && m_vecFreeSlots.Count() > 0; ++i )
-			{
-				int iIndex = m_vecFreeSlots[0];
-				m_vecFreeSlots.Remove( 0 );
-
-				AssertMsg( m_iAccountID[iIndex] == 0, "No account should be assigned to this slot" );
-
-				m_iTeam.Set( iIndex, TF_TEAM_RED );
-				m_iConnectionState.Set( iIndex, MM_WAITING_FOR_PLAYER );
-			}
-
-			int iBlueWaiting = iTeamSize-m_vecBluePlayers.Count();
-			for ( int i=0; i<iBlueWaiting && m_vecFreeSlots.Count() > 0; ++i )
-			{
-				int iIndex = m_vecFreeSlots[0];
-				m_vecFreeSlots.Remove( 0 );
-
-				AssertMsg( m_iAccountID[iIndex] == 0, "No account should be assigned to this slot" );
-
-				m_iTeam.Set( iIndex, TF_TEAM_BLUE );
-				m_iConnectionState.Set( iIndex, MM_WAITING_FOR_PLAYER );
-			}
-		}
-	}
-
 	if ( gpGlobals->curtime > m_flNextDamageAndHealingSend )
 	{
 		m_flNextDamageAndHealingSend = gpGlobals->curtime + STATS_SEND_FREQUENCY;
-	}
-
-	if ( pMatch && m_iEventTeamStatus != (int)pMatch->m_unEventTeamStatus )
-	{
-		m_iEventTeamStatus = pMatch->m_unEventTeamStatus;
 	}
 }
 
@@ -297,25 +231,6 @@ void CTFPlayerResource::UpdateConnectedPlayer( int iIndex, CBasePlayer *pPlayer 
 
 	int iTeam = pPlayer->GetTeamNumber();
 
-	CMatchInfo *pMatch = GTFGCClientSystem()->GetMatch();
-	if ( pMatch )
-	{
-		CMatchInfo::PlayerMatchData_t *pData = pMatch->GetMatchDataForPlayer( steamID );
-		if ( pData )
-		{
-			int iGCTeam = TFGameRules()->GetGameTeamForGCTeam( pData->eGCTeam );
-
-			// if the team hasn't been set yet in-game, we want to show them on the
-			// team the GC has assigned them to instead of spectator or unassigned
-			if ( ( iTeam == TEAM_UNASSIGNED ) || ( iTeam == TEAM_SPECTATOR ) )
-			{
-				m_iTeam.Set( iIndex, iGCTeam );
-			}
-
-			iTeam = iGCTeam;
-		}
-	}
-
 	CUtlVector< uint32 >* pVecPlayers = ( iTeam == TF_TEAM_RED ) ? &m_vecRedPlayers : ( ( iTeam == TF_TEAM_BLUE ) ? &m_vecBluePlayers : NULL );
 	if ( pVecPlayers )
 	{
@@ -338,35 +253,6 @@ void CTFPlayerResource::UpdateDisconnectedPlayer( int iIndex )
 	uint32 unAccountID = m_iAccountID[iIndex];
 
 	BaseClass::UpdateDisconnectedPlayer( iIndex );
-
-	// preserve if player is still in part of the match, and still gone
-	CMatchInfo *pMatch = GTFGCClientSystem()->GetMatch();
-	if ( pMatch )
-	{
-		CSteamID steamID( unAccountID, GetUniverse(), k_EAccountTypeIndividual );
-		if ( steamID.IsValid() )
-		{
-			CBasePlayer *pPlayer = (CBasePlayer*)UTIL_PlayerBySteamID( steamID );
-			CMatchInfo::PlayerMatchData_t *pData = pMatch->GetMatchDataForPlayer( steamID );
-			// Skip if they're connected
-			if ( pData && ( !pPlayer || !pPlayer->IsConnected() ) )
-			{
-				if ( !pData->bDropped )
-				{
-					int iTeam = TFGameRules()->GetGameTeamForGCTeam( pData->eGCTeam );
-					m_iConnectionState.Set( iIndex, pData->GetConnectionState() );
-					// re-apply the accountID to keep the data
-					m_iAccountID.Set( iIndex, unAccountID );
-					m_iTeam.Set( iIndex, iTeam );
-					m_bValid.Set( iIndex, 1 );
-
-					CUtlVector< uint32 >* pVecPlayers = iTeam == TF_TEAM_RED ? &m_vecRedPlayers : &m_vecBluePlayers;
-					pVecPlayers->AddToTail( unAccountID );
-					return;
-				}
-			}
-		}
-	}
 	
 	// free up the slot if we're not preserving it
 	m_iConnectionState.Set( iIndex, MM_DISCONNECTED );

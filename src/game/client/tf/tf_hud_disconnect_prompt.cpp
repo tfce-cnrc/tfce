@@ -22,24 +22,11 @@ CTFDisconnectConfirmDialog::CTFDisconnectConfirmDialog(
 	vgui::Panel *pParent
 ) : CTFGenericConfirmDialog( pTitle, pTextKey, pConfirmBtnText, pCancelBtnText, callback, pParent )
 {
-	m_eAbandonStatus = GTFGCClientSystem()->GetCurrentServerAbandonStatus();
 }
 
 //-----------------------------------------------------------------------------
 const char *CTFDisconnectConfirmDialog::GetResFile()
 {
-	switch ( m_eAbandonStatus )
-	{
-	case k_EAbandonGameStatus_Safe:
-		return "Resource/UI/econ/ConfirmDialogAbandonSafe.res";
-	case k_EAbandonGameStatus_AbandonWithoutPenalty:
-		return "Resource/UI/econ/ConfirmDialogAbandonNoPenalty.res";
-	case k_EAbandonGameStatus_AbandonWithPenalty:
-		return "Resource/UI/econ/ConfirmDialogAbandonPenalty.res";
-	}
-
-	Assert( !"Unhandled enum" );
-	COMPILE_TIME_ASSERT( k_EAbandonGameStatus_Newest == k_EAbandonGameStatus_AbandonWithPenalty );
 	return "Resource/UI/econ/ConfirmDialogOptOut.res";
 }
 
@@ -52,17 +39,7 @@ void CTFDisconnectConfirmDialog::OnCommand( const char *command )
 {
 	if( FStrEq( command, "confirm" ) )
 	{
-		bool bAbandonStatusCurrent = ( GTFGCClientSystem()->GetCurrentServerAbandonStatus() == m_eAbandonStatus );
-		AssertMsg( bAbandonStatusCurrent,
-		           "Abandon status changed while disconnect dialog shown, user may not be agreeing to what they think" );
-
-		// If the abandon status changed from what we were configured for, just disconnect without abandoning, and let
-		// the MM system figure it out (it will throw up a new prompt or otherwise handle them being still wanted in
-		// that match)
-		if ( GTFGCClientSystem()->BConnectedToMatchServer( true ) && bAbandonStatusCurrent )
-			{ GTFGCClientSystem()->AbandonCurrentMatch(); }
-		else
-			{ engine->DisconnectInternal(); }
+        engine->DisconnectInternal();
 
 		int nCount = m_confirmCommands.Count();
 		for( int i=0; i<nCount; ++i )
@@ -100,29 +77,10 @@ void CTFDisconnectConfirmDialog::AddCancelCommand( const char *command )
 CTFDisconnectConfirmDialog *BuildDisconnectConfirmDialog ()
 {
 	bool bWorkingOnQuests = GetQuestMapHelper().GetActiveQuest() != NULL;
-	EAbandonGameStatus eAbandonStatus = GTFGCClientSystem()->GetCurrentServerAbandonStatus();
-	const char* pszTitle = NULL;
-	const char* pszBody = NULL;
-	const char* pszConfirm = NULL;
 
-	switch ( eAbandonStatus )
-	{
-	case k_EAbandonGameStatus_Safe:
-		pszTitle = "#TF_MM_Disconnect_Title";
-		pszBody = "#TF_MM_Disconnect";
-		pszConfirm = "#TF_MM_Rejoin_Leave";
-		break;
-	case k_EAbandonGameStatus_AbandonWithoutPenalty:
-		pszTitle = "#TF_MM_Abandon_Title";
-		pszBody = bWorkingOnQuests ? "TF_MM_Abandon_NoPenalty_Quests" : "#TF_MM_Abandon_NoPenalty";
-		pszConfirm = "#TF_MM_Rejoin_Leave";
-		break;
-	case k_EAbandonGameStatus_AbandonWithPenalty:
-		pszTitle = "#TF_MM_Abandon_Title";
-		pszBody = bWorkingOnQuests ? "TF_MM_Abandon_Quests" : "#TF_MM_Abandon";
-		pszConfirm = "#TF_MM_Rejoin_Abandon";
-		break;
-	}
+    const char* pszTitle = "#TF_MM_Disconnect_Title";
+    const char* pszBody = "#TF_MM_Disconnect";
+    const char* pszConfirm = "#TF_MM_Rejoin_Leave";
 
 	CTFDisconnectConfirmDialog *pDialog = vgui::SETUP_PANEL( new CTFDisconnectConfirmDialog(
 		pszTitle,
@@ -137,29 +95,9 @@ CTFDisconnectConfirmDialog *BuildDisconnectConfirmDialog ()
 
 CTFRejoinConfirmDialog *BuildRejoinConfirmDialog ()
 {
-	EAbandonGameStatus eAbandonStatus = GTFGCClientSystem()->GetAssignedMatchAbandonStatus();
-	const char* pszTitle = NULL;
-	const char* pszBody = NULL;
-	const char* pszConfirm = NULL;
-
-	switch ( eAbandonStatus )
-	{
-	case k_EAbandonGameStatus_Safe:
-		pszTitle = "#TF_MM_Rejoin_Title";
-		pszBody = "#TF_MM_Abandon_NoPenalty";
-		pszConfirm = "#TF_MM_Rejoin_Leave";
-		break;
-	case k_EAbandonGameStatus_AbandonWithoutPenalty:
-		pszTitle = "#TF_MM_Abandon_Title";
-		pszBody = "#TF_MM_Abandon_NoPenalty";
-		pszConfirm = "#TF_MM_Rejoin_Abandon";
-		break;
-	case k_EAbandonGameStatus_AbandonWithPenalty:
-		pszTitle = "#TF_MM_Abandon_Title";
-		pszBody = "#TF_MM_Abandon";
-		pszConfirm = "#TF_MM_Rejoin_Abandon";
-		break;
-	}
+    const char* pszTitle = "#TF_MM_Rejoin_Title";
+    const char* pszBody = "#TF_MM_Abandon_NoPenalty";
+    const char* pszConfirm = "#TF_MM_Rejoin_Leave";
 
 	CTFRejoinConfirmDialog *pDialog = vgui::SETUP_PANEL( new CTFRejoinConfirmDialog(
 		pszTitle,
@@ -170,7 +108,6 @@ CTFRejoinConfirmDialog *BuildRejoinConfirmDialog ()
 		{
 			if ( bConfirmed )
 			{
-				GTFGCClientSystem()->AbandonCurrentMatch();
 				engine->DisconnectInternal();
 			}
 		},
@@ -200,8 +137,7 @@ bool HandleDisconnectAttempt()
 {
 	// !FIXME! We could show different messages depending on the abandon status
 
-	if( engine->IsInGame() && GameRules() && GameRules()->ShouldConfirmOnDisconnect() &&
-	    GTFGCClientSystem()->GetCurrentServerAbandonStatus() == k_EAbandonGameStatus_AbandonWithPenalty )
+	if( engine->IsInGame() && GameRules() && GameRules()->ShouldConfirmOnDisconnect() )
 	{
 		CTFDisconnectConfirmDialog *pDialog = vgui::SETUP_PANEL( new CTFDisconnectConfirmDialog( "#TF_MM_Abandon_Title",
 																							"#TF_MM_Abandon",
@@ -223,8 +159,6 @@ bool HandleDisconnectAttempt()
 	return false;
 }
 
-
-
 //-----------------------------------------------------------------------------
 // CTFRejoinConfirmDialog
 //-----------------------------------------------------------------------------
@@ -237,22 +171,11 @@ CTFRejoinConfirmDialog::CTFRejoinConfirmDialog(
 	vgui::Panel *pParent
 	) : CTFGenericConfirmDialog( pTitle, pTextKey, pConfirmBtnText, pCancelBtnText, callback, pParent )
 {
-	m_eAbandonStatus = GTFGCClientSystem()->GetAssignedMatchAbandonStatus();
 }
 
 //-----------------------------------------------------------------------------
 const char *CTFRejoinConfirmDialog::GetResFile()
 {
-	switch ( m_eAbandonStatus )
-	{
-	case k_EAbandonGameStatus_Safe:
-		return "Resource/UI/econ/ConfirmDialogAbandonSafe.res";
-	case k_EAbandonGameStatus_AbandonWithoutPenalty:
-		return "Resource/UI/econ/ConfirmDialogAbandonNoPenalty.res";
-	case k_EAbandonGameStatus_AbandonWithPenalty:
-		return "Resource/UI/econ/ConfirmDialogAbandonPenalty.res";
-	}
-
 	return "Resource/UI/econ/ConfirmDialogOptOut.res";
 }
 

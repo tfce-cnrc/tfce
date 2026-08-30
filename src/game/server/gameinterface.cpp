@@ -97,9 +97,6 @@
 #include "tf_gamerules.h"
 #include "player_vs_environment/tf_population_manager.h"
 #include "workshop/maps_workshop.h"
-
-extern ConVar tf_mm_trusted;
-extern ConVar tf_mm_servermode;
 #endif
 
 #ifdef USE_NAV_MESH
@@ -1764,7 +1761,11 @@ void CServerGameDLL::InvalidateMdlCache()
 IServerGCLobby *CServerGameDLL::GetServerGCLobby()
 {
 #ifdef TF_DLL
+#ifdef ENABLE_GC_MATCHMAKING
 	return GTFGCClientSystem();
+#else
+	return NULL;
+#endif // ENABLE_GC_MATCHMAKING
 #else	
 	return NULL;
 #endif
@@ -1774,13 +1775,6 @@ IServerGCLobby *CServerGameDLL::GetServerGCLobby()
 void CServerGameDLL::SetServerHibernation( bool bHibernating )
 {
 	m_bIsHibernating = bHibernating;
-
-#ifdef INFESTED_DLL
-	if ( engine && engine->IsDedicatedServer() && m_bIsHibernating && ASWGameRules() )
-	{
-		ASWGameRules()->OnServerHibernating();
-	}
-#endif
 
 #ifdef TF_DLL
 	GTFGCClientSystem()->SetHibernation( bHibernating );
@@ -1808,26 +1802,7 @@ const char *CServerGameDLL::GetServerBrowserMapOverride()
 const char *CServerGameDLL::GetServerBrowserGameData()
 {
 	CUtlString sResult;
-
-#ifdef TF_DLL
-	sResult.Format( "tf_mm_trusted:%d,tf_mm_servermode:%d", tf_mm_trusted.GetInt(), tf_mm_servermode.GetInt() );
-
-	CMatchInfo *pMatch = GTFGCClientSystem()->GetMatch();
-	if ( !pMatch )
-	{
-		sResult.Append( ",lobby:0" );
-	}
-	else
-	{
-		sResult.Append( CFmtStr( ",lobby:%016llx", pMatch->m_nLobbyID ) );
-	}
-	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
-	{
-		bool bMannup = pMatch && pMatch->m_eMatchGroup == k_eTFMatchGroup_MvM_MannUp;
-		sResult.Append( CFmtStr( ",mannup:%d", (int)bMannup ) );
-	}
-#endif
-
+	// FIXME
 	static char rchResult[2048];
 	V_strcpy_safe( rchResult, sResult );
 	return rchResult;

@@ -43,8 +43,6 @@ private:
 	CUtlVector< CUtlString > m_cancelCommands;
 
 	eDisconnectReason m_eReason;
-	EAbandonGameStatus m_eAbandonStatus;
-
 };
 CTFDisconnectConfirmDialog * BuildDisconnectConfirmDialog();
 
@@ -63,11 +61,6 @@ public:
 	virtual const char *GetResFile();
 
 	void CloseRejoinWindow();
-
-private:
-
-	EAbandonGameStatus m_eAbandonStatus;
-
 };
 CTFRejoinConfirmDialog * BuildRejoinConfirmDialog();
 
