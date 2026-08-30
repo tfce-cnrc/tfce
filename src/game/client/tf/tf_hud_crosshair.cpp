@@ -67,9 +67,6 @@ bool CHudTFCrosshair::ShouldDraw( void )
 	if ( CTFMinigameLogic::GetMinigameLogic() && CTFMinigameLogic::GetMinigameLogic()->GetActiveMinigame() )
 		return false;
 
-	if ( TFGameRules() && TFGameRules()->ShowMatchSummary() )
-		return false;
-
 	// turn off if the local player is a ghost
 	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 	if ( pPlayer )
@@ -121,19 +118,6 @@ void CHudTFCrosshair::Init()
 //-----------------------------------------------------------------------------
 void CHudTFCrosshair::FireGameEvent( IGameEvent * event )
 {
-	if ( FStrEq( "restart_timer_time", event->GetName() ) )
-	{
-		if ( TFGameRules() && TFGameRules()->IsCompetitiveMode() )
-		{
-			int nTime = event->GetInt( "time" );
-			if ( ( nTime <= 10 ) && ( nTime > 0 ) )
-			{
-				m_flTimeToHideUntil = gpGlobals->curtime + nTime;
-				return;
-			}
-		}
-	}
-
 	m_flTimeToHideUntil = -1.f;
 }
 

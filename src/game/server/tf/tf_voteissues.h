@@ -78,14 +78,12 @@ public:
 private:
 	void				Init( void );
 	bool				CreateVoteDataFromDetails( const char *pszDetails );
-	void				NotifyGCAdHocKick( bool bKickedSuccessfully );
 	void				PrintLogData( void );
 
 	CSteamID			m_steamIDVoteCaller;
 	CSteamID			m_steamIDVoteTarget;
 	char				m_szTargetPlayerName[MAX_PLAYER_NAME_LENGTH] = { 0 };
 	TFVoteKickReason	m_eKickReason                                = TFVoteKickReason_Other;
-	bool				m_bSubmittedToMatchSystem                    = false;
 };
 
 //-----------------------------------------------------------------------------

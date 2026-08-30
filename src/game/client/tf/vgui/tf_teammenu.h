@@ -1,6 +1,6 @@
 //========= Copyright Valve Corporation, All rights reserved. ============//
 //
-// Purpose: 
+// Purpose: Menu to select a team to join 
 //
 // $NoKeywords: $
 //=============================================================================

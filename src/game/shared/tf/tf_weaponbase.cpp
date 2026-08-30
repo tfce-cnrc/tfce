@@ -5868,10 +5868,6 @@ bool CTFWeaponBase::AreRandomCritsEnabled( void )
 	{
 		if ( TFGameRules()->IsPowerupMode() )
 			return false;
-
-		const IMatchGroupDescription *pMatchDesc = GetMatchGroupDescription( TFGameRules()->GetCurrentMatchGroup() );
-		if ( pMatchDesc )
-			return pMatchDesc->BUsesRandomCrits();
 	}
 
 	return tf_weapon_criticals.GetBool();

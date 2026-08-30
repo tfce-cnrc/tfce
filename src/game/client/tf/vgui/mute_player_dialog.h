@@ -13,7 +13,6 @@
 #include "vgui_controls/Frame.h"
 #include "vgui_controls/ListPanel.h"
 #include "vgui_controls/Button.h"
-#include "tf_badge_panel.h"
 
 class CMutePlayerDialog : public vgui::Frame
 {
@@ -52,7 +51,6 @@ private:
 
 	vgui::ImageList				*m_pImageList = nullptr;
 	CUtlMap<CSteamID, int>		m_mapAvatarsToImageList;
-	CUtlVector< CTFBadgePanel* > m_pBadgePanels;
 
 	int m_nExtraSpace = 0;
 

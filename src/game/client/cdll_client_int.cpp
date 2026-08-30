@@ -2522,13 +2522,6 @@ bool CHLClient::IsConnectedUserInfoChangeAllowed( IConVar *pCvar )
 
 bool CHLClient::BHaveChatSuspensionInCurrentMatch()
 {
-#if defined( TF_CLIENT_DLL )
-	if ( GTFGCClientSystem() )
-	{
-		return GTFGCClientSystem()->BHaveChatSuspensionInCurrentMatch();
-	}
-#endif // TF_CLIENT_DLL 
-
 	return false;
 }
 

@@ -26,7 +26,6 @@
 #include "filesystem.h"
 #include "tf_hud_disconnect_prompt.h"
 #include "tf_gc_client.h"
-#include "tf_partyclient.h"
 #include "sourcevr/isourcevirtualreality.h"
 #include "materialsystem/imaterialsystem.h"
 #include "materialsystem/materialsystem_config.h"
@@ -34,16 +33,8 @@
 #include "tf_item_inventory.h"
 #include "quest_log_panel.h"
 #include "econ_quests.h"
-#include "tf_matchmaking_shared.h"
-#include "tf_lobby_container_frame_comp.h"
-#include "tf_lobby_container_frame_mvm.h"
-#include "tf_lobby_container_frame_casual.h"
-#include "tf_badge_panel.h"
 #include "tf_quest_map_panel.h"
 #include "tf_matchmaking_dashboard_explanations.h"
-#include "tf_matchmaking_dashboard_comp_rank_tooltip.h"
-#include "tf_rating_data.h"
-#include "tf_progression.h"
 
 #include "replay/ireplaysystem.h"
 #include "replay/ienginereplay.h"
@@ -55,7 +46,6 @@
 #include "mute_player_dialog.h"
 #include "tf_quest_map_utils.h"
 #include "tf_matchmaking_dashboard.h"
-#include "tf_pvp_rank_panel.h"
 
 #include "econ_paintkit.h"
 #include "ienginevgui.h"
@@ -82,16 +72,6 @@ void cc_tf_safemode_toggle( IConVar *pConVar, const char *pOldString, float flOl
 	}
 }
 
-void cc_tf_mainmenu_match_panel_type( IConVar *pConVar, const char *pOldString, float flOldValue )
-{
-	CHudMainMenuOverride *pMMOverride = (CHudMainMenuOverride*)( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
-	if ( pMMOverride )
-	{
-		pMMOverride->UpdateRankPanelType();
-	}
-}
-
-
 ConVar tf_recent_achievements( "tf_recent_achievements", "0", FCVAR_ARCHIVE );
 ConVar tf_find_a_match_hint_viewed( "tf_find_a_match_hint_viewed", "0", FCVAR_ARCHIVE );
 ConVar tf_training_has_prompted_for_training( "tf_training_has_prompted_for_training", "0", FCVAR_ARCHIVE, "Whether the user has been prompted for training" );
@@ -104,7 +84,6 @@ ConVar cl_mainmenu_operation_motd_start( "cl_mainmenu_operation_motd_start", "0"
 ConVar cl_mainmenu_operation_motd_reset( "cl_mainmenu_operation_motd_reset", "0", FCVAR_ARCHIVE | FCVAR_HIDDEN );
 ConVar cl_mainmenu_safemode( "cl_mainmenu_safemode", "0", FCVAR_NONE, "Enable safe mode", cc_tf_safemode_toggle );
 ConVar cl_mainmenu_updateglow( "cl_mainmenu_updateglow", "1", FCVAR_ARCHIVE | FCVAR_HIDDEN );
-ConVar tf_mainmenu_match_panel_type( "tf_mainmenu_match_panel_type", "7", FCVAR_ARCHIVE | FCVAR_HIDDEN, "The match group data to show on the main menu", cc_tf_mainmenu_match_panel_type );
 
 void cc_promotional_codes_button_changed( IConVar *pConVar, const char *pOldString, float flOldValue )
 {
@@ -201,9 +180,6 @@ CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( 
 	ListenForGameEvent( "gameui_activated" );
 	ListenForGameEvent( "party_updated" );
 	ListenForGameEvent( "server_spawn" );
-
-	m_pRankPanel = new CPvPRankPanel( this, "rankpanel" );
-	m_pRankModelPanel = new CPvPRankPanel( this, "rankmodelpanel" );
 
 	// Create our MOTD scrollable section
 	m_pMOTDPanel = new vgui::EditablePanel( this, "MOTD_Panel" );
@@ -371,8 +347,6 @@ void CHudMainMenuOverride::FireGameEvent( IGameEvent *event )
 		m_nLastMOTDRequestAt = CRTime::RTime32TimeCur();
 
 		// Load the store info, so we can display the current special
-
-		UpdateRankPanelVisibility();
 	}
 	else if ( Q_strcmp( type, "item_schema_initialized" ) == 0 )
 	{
@@ -561,8 +535,6 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 		m_pVRModeBackground->SetVisible( bShowVR );
 	}
 
-	m_bIsDisconnectText = true;
-
 	// Tell all the MOTD buttons that we want their messages
 	m_pMOTDPrevButton = dynamic_cast<CExImageButton*>( m_pMOTDPanel->FindChildByName("MOTD_PrevButton") );
 	m_pMOTDNextButton = dynamic_cast<CExImageButton*>( m_pMOTDPanel->FindChildByName("MOTD_NextButton") );
@@ -645,7 +617,6 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 	PerformKeyRebindings();
 
 	GetMMDashboard();
-	GetCompRanksTooltip();
 }
 
 //-----------------------------------------------------------------------------
@@ -923,8 +894,6 @@ void CHudMainMenuOverride::PerformLayout( void )
 	}
 
 	m_pEventPromoContainer->SetVisible(false);
-
-	UpdateRankPanelVisibility();
 }
 
 
@@ -1034,12 +1003,7 @@ void CHudMainMenuOverride::OnUpdateMenu( void )
 
 		if ( bShowDisconnect )
 		{
-			bool bIsDisconnectText = GTFGCClientSystem()->GetCurrentServerAbandonStatus() != k_EAbandonGameStatus_AbandonWithPenalty;
-			if ( m_bIsDisconnectText != bIsDisconnectText )
-			{
-				m_bIsDisconnectText = bIsDisconnectText;
-				m_pDisconnectButton->SetText( m_bIsDisconnectText ? "#GameUI_GameMenu_Disconnect" : "#TF_MM_Rejoin_Abandon" );
-			}
+			m_pDisconnectButton->SetText( "#GameUI_GameMenu_Disconnect" );
 		}
 	}
 
@@ -1761,25 +1725,6 @@ void CHudMainMenuOverride::StopUpdateGlow()
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Show or hide the rank panels if the GC is connected
-//-----------------------------------------------------------------------------
-void CHudMainMenuOverride::UpdateRankPanelVisibility()
-{
-	bool bConnectedToGC = GTFGCClientSystem()->BConnectedtoGC();
-
-	m_pRankPanel->SetVisible( bConnectedToGC );
-	m_pRankModelPanel->SetVisible( bConnectedToGC );
-	SetControlVisible( "CycleRankTypeButton", bConnectedToGC );
-	SetControlVisible( "NoGCMessage", !bConnectedToGC, true );
-	SetControlVisible( "NoGCImage", !bConnectedToGC, true );
-	UpdateRankPanelType();
-
-	SetControlVisible("NoGCMessage", false);
-	SetControlVisible("NoGCImage", false);
-	SetControlVisible("RankBorder", false);
-}
-
-//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 void CHudMainMenuOverride::OnCommand( const char *command )
@@ -1884,7 +1829,7 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 	{
 		GetClientModeTFNormal()->GameUI()->SendMainMenuCommand( "engine open_charinfo_armory" );
 	}
-	else if ( !Q_stricmp( command, "engine disconnect" ) && engine->IsInGame() && TFGameRules() && ( TFGameRules()->IsMannVsMachineMode() || TFGameRules()->IsCompetitiveMode() ) )
+	else if ( !Q_stricmp( command, "engine disconnect" ) && engine->IsInGame() && TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 	{
 		// If we're playing MvM, "New Game" should take us back to MvM matchmaking
 		CTFDisconnectConfirmDialog *pDialog = BuildDisconnectConfirmDialog();
@@ -1994,63 +1939,6 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 		}
 		m_hMutePlayerDialog->Activate();
 	}
-	else if ( FStrEq( "open_rank_type_menu", command ) )
-	{
-		if ( m_pRankTypeMenu )
-		{
-			m_pRankTypeMenu->MarkForDeletion();
-			m_pRankTypeMenu = NULL;
-		}
-
-		m_pRankTypeMenu = new Menu( this, "ranktypemenu" );
-
-		MenuBuilder builder( m_pRankTypeMenu, this );
-		const char *pszContextMenuBorder = "NotificationDefault";
-		const char *pszContextMenuFont = "HudFontMediumSecondary";
-		m_pRankTypeMenu->SetBorder( scheme()->GetIScheme( GetScheme() )->GetBorder( pszContextMenuBorder ) );
-		m_pRankTypeMenu->SetFont( scheme()->GetIScheme( GetScheme() )->GetFont( pszContextMenuFont, IsProportional() ) );
-
-		auto lambdaAddMatchTypeMenuOption = [ &builder ]( ETFMatchGroup eMatchGroup, bool bRequireRatingData = false )
-		{
-			auto pMatchGroup = GetMatchGroupDescription( eMatchGroup );
-			Assert( pMatchGroup );
-			if ( !pMatchGroup )
-				return;
-
-			if ( bRequireRatingData )
-			{
-				if ( !SteamUser() )
-					return;
-
-				EMMRating eRating = pMatchGroup->GetCurrentDisplayRank();
-				CTFRatingData* pRatingData = CTFRatingData::YieldingGetPlayerRatingDataBySteamID( SteamUser()->GetSteamID(), eRating );
-
-				if ( !pRatingData )
-					return;
-			}
-
-			wchar_t* pwszLocName = g_pVGuiLocalize->Find( pMatchGroup->GetNameLocToken() );
-			CFmtStr strCommand( "view_match_rank_%d", eMatchGroup );
-			builder.AddMenuItem( pwszLocName, strCommand.Get(), "type" );
-		};
-	
-		lambdaAddMatchTypeMenuOption( k_eTFMatchGroup_Casual_12v12 );
-		lambdaAddMatchTypeMenuOption( k_eTFMatchGroup_Ladder_6v6 );
-		lambdaAddMatchTypeMenuOption( k_eTFMatchGroup_Event_Placeholder, true );
-
-		// Position to the cursor's position
-		int nX, nY;
-		g_pVGuiInput->GetCursorPosition( nX, nY );
-		m_pRankTypeMenu->SetPos( nX - 1, nY - 1 );
-
-		m_pRankTypeMenu->SetVisible(true);
-		m_pRankTypeMenu->AddActionSignalTarget(this);
-	}
-	else if ( V_strnicmp( "view_match_rank_", command, 16 ) == 0 )
-	{
-		ETFMatchGroup eMatchGroup = (ETFMatchGroup)atoi( command + 16 );
-		tf_mainmenu_match_panel_type.SetValue( eMatchGroup );
-	}
 	else
 	{
 		// Pass it on to GameUI main menu
@@ -2157,48 +2045,6 @@ void CHudMainMenuOverride::CheckTrainingStatus( void )
 		StartHighlightAnimation( MMHA_OPTIONS );
 	}
 }
-
-void CHudMainMenuOverride::UpdateRankPanelType()
-{
-	ETFMatchGroup eMatchGroup = (ETFMatchGroup)tf_mainmenu_match_panel_type.GetInt();
-
-	// Sanitize the matchgroup they want to see.
-	switch ( eMatchGroup )
-	{
-	case k_eTFMatchGroup_Casual_12v12:
-	case k_eTFMatchGroup_Event_Placeholder:
-	case k_eTFMatchGroup_Ladder_6v6:
-		break;
-
-	default:
-		eMatchGroup = k_eTFMatchGroup_Casual_12v12;
-	}
-
-	m_pRankPanel->SetMatchGroup( eMatchGroup );
-	m_pRankPanel->InvalidateLayout( true, true );
-	m_pRankModelPanel->SetMatchGroup( eMatchGroup );
-	m_pRankModelPanel->InvalidateLayout( true, true );
-
-	m_pRankPanel->OnCommand( "begin_xp_lerp" );
-	m_pRankModelPanel->OnCommand( "begin_xp_lerp" );
-
-	// Show the comp ranks tooltip mouseover panel? (the little '(i)' image)
-	bool bShowCompRankTooltip = false;
-	auto pMatchGroup = GetMatchGroupDescription( eMatchGroup );
-	if ( GetProgressionDesc( k_eProgression_Glicko ) == pMatchGroup->m_pProgressionDesc
-		 && GTFGCClientSystem()->BConnectedtoGC() )
-	{
-		bShowCompRankTooltip = true;
-	}
-
-	Panel* pRankTooltipPanel = FindChildByName( "RankTooltipPanel" );
-	if( pRankTooltipPanel )
-	{
-		pRankTooltipPanel->SetVisible( bShowCompRankTooltip );
-		pRankTooltipPanel->SetTooltip( GetCompRanksTooltip(), nullptr );
-	}
-}
-
 
 #define REMAP_COMMAND( oldCommand, newCommand ) \
 	const char *pszKey##oldCommand = engine->Key_LookupBindingExact(#oldCommand); \

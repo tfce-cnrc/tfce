@@ -3,7 +3,6 @@
 #include "cbase.h"
 #include "tf_quest_map_node_view_panel.h"
 #include "tf_gc_client.h"
-#include "tf_partyclient.h"
 #include "tf_quest_map_node.h"
 #include <vgui/ISurface.h>
 #include "econ_quests.h"

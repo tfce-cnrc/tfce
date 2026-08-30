@@ -25,7 +25,6 @@
 
 #ifdef GAME_DLL
 	#include "tf_gc_server.h"
-	#include "tf_party.h"
 	#include "econ_game_account_server.h"
 #endif
 
@@ -533,17 +532,14 @@ void CQuestItemTracker::FireGameEvent( IGameEvent *event )
 		if ( steamIDDisconnecter != GetOwnerSteamID() )
 			return;
 
-		if ( !TFGameRules()->ShowMatchSummary() )
-		{
-			// Reset their points if they left outside of the match summary
-			memset( m_nPoints, 0, sizeof( m_nPoints ) );
+        // Reset their points if they left
+        memset( m_nPoints, 0, sizeof( m_nPoints ) );
 
-			// reset any assisters that we were tracking
-			FOR_EACH_MAP( m_mapQuestAssisters, iAssisterIndex )
-			{
-				m_mapQuestAssisters[iAssisterIndex] = 0;
-			}
-		}
+        // reset any assisters that we were tracking
+        FOR_EACH_MAP( m_mapQuestAssisters, iAssisterIndex )
+        {
+            m_mapQuestAssisters[iAssisterIndex] = 0;
+        }
 
 		// Remove this guy's objective trackers.  They might not be the owner
 		FOR_EACH_VEC_BACK( m_vecObjectiveTrackers, i )
@@ -552,35 +548,6 @@ void CQuestItemTracker::FireGameEvent( IGameEvent *event )
 			{
 				delete m_vecObjectiveTrackers[ i ];
 				m_vecObjectiveTrackers.Remove( i );
-			}
-		}
-	}
-	else if ( FStrEq( event->GetName(), "player_team" ) )
-	{
-		//
-		// If the guy disconnecting is a party member who is not the owner, we want to
-		// remove his objective trackers if the new team is not the owner's team, or we
-		// want to add trackers for him if his new team is the owner's team.
-		//
-
-		// Get the changing player
-		CTFPlayer *pChangingPlayer = ToTFPlayer( UTIL_PlayerByUserId( event->GetInt("userid") ) );
-		CSteamID steamIDTeamChanger;
-		pChangingPlayer->GetSteamID( &steamIDTeamChanger );
-
-		// Get the owner's party
-		CTFParty* pParty = GTFGCClientSystem()->GetPartyForPlayer( GetOwnerSteamID() );
-		if ( !pParty )
-			return;
-
-		// Check if the changer is in the owner's party (this includes the owner!)
-		for( int i=0; i < pParty->GetNumMembers(); ++i )
-		{
-			if ( pParty->GetMember( i ) == steamIDTeamChanger )
-			{
-				// A party member changed teams!  Update the objective trackers
-				EnsureObjectiveTrackersForParty();
-				return;
 			}
 		}
 	}
@@ -761,11 +728,9 @@ void CQuestItemTracker::UpdatePartyProgressPreference()
 
 void CQuestItemTracker::EnsureObjectiveTrackersForParty()
 {
-	const CMatchInfo::PlayerMatchData_t* pOwnerMatchPlayer = GTFGCClientSystem()->GetLiveMatchPlayer( GetOwnerSteamID() );
-
 	// Users can opt-out of their party making progress on their quests.  This block
 	// handles switching that preference mid-round and removes party objective trackers
-	if ( m_bObjectivesOnlyForOwner || !pOwnerMatchPlayer )
+	if ( m_bObjectivesOnlyForOwner )
 	{
 		//
 		// Go through all of the objective trackers and remove any trackers that aren't for
@@ -777,48 +742,6 @@ void CQuestItemTracker::EnsureObjectiveTrackersForParty()
 			{
 				delete m_vecObjectiveTrackers[ i ];
 				m_vecObjectiveTrackers.Remove( i );
-			}
-		}
-	}
-	else
-	{
-		// We want party members to be able to help each other with their Contracts.
-		// To do this, we want to go through the owner's party and create objective
-		// trackers for each party member.  The objective trackers ping this object
-		// whenever they detect their conditions are fulfilled, so the Contract owner
-		// will get credit.
-		CTFParty* pParty = GTFGCClientSystem()->GetPartyForPlayer( GetOwnerSteamID() );
-		if ( pParty )
-		{
-			const auto eOwnerTeam = pOwnerMatchPlayer->eGCTeam;
-
-			for( int i=0; i < pParty->GetNumMembers(); ++i )
-			{
-				const CSteamID& steamIDPartyMember = pParty->GetMember( i );
-				// We don't want to create/destroy the owner's tracker.  Theirs is
-				// created in the constructor of this quest tracker.
-				if ( GetOwnerSteamID() == steamIDPartyMember )
-					continue;
-
-				const CMatchInfo::PlayerMatchData_t* pPartyMemberMatchPlayer = GTFGCClientSystem()->GetLiveMatchPlayer( steamIDPartyMember );
-				// They might not be here, and that's ok.  
-				if ( pPartyMemberMatchPlayer && pPartyMemberMatchPlayer->eGCTeam == eOwnerTeam )
-				{
-					// Same team!  Make sure we have trackers for them
-					EnsureObjectiveTrackersForPlayer( steamIDPartyMember );
-				}
-				else
-				{
-					// Different teams, or they've left!  Make sure we DONT have trackers for them
-					FOR_EACH_VEC_BACK( m_vecObjectiveTrackers, j )
-					{
-						if ( m_vecObjectiveTrackers[ j ]->GetTrackingPlayer() == steamIDPartyMember )
-						{
-							delete m_vecObjectiveTrackers[ j ];
-							m_vecObjectiveTrackers.Remove( j );
-						}
-					}
-				}
 			}
 		}
 	}

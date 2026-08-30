@@ -318,7 +318,6 @@ public:
 	void ShowWaveSummary ( int nWaveNumber );
 	void MVMVictory( bool bIsKicking, int bTime );
 	void MVMServerKickTimeUpdate( int bTime );
-	void MVMVictoryGCResponse( CMsgMvMVictoryInfo &pData );
 
 	void ForceVictoryRefresh();
 

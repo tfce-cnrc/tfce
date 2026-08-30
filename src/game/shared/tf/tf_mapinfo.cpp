@@ -16,7 +16,6 @@
 #include "gc_clientsystem.h"
 #include "tf_duckleaderboard.h"
 #include "tf_gamerules.h"
-#include "tf_matchmaking_shared.h"
 
 #ifdef CLIENT_DLL
 #include "usermessages.h"
@@ -84,11 +83,6 @@ void CLeaderboardInfo::RetrieveLeaderboardData()
 			SteamAPICall_t apicall = steamapicontext->SteamUserStats()->FindLeaderboard( m_pLeaderboardName );
 			findLeaderboardCallback.Set( apicall, this, &CLeaderboardInfo::OnFindLeaderboard );
 		}
-		else if ( m_kLeaderboardType == kLadderLeaderboard )
-		{
-			SteamAPICall_t apicall = steamapicontext->SteamUserStats()->FindLeaderboard( m_pLeaderboardName );
-			findLeaderboardCallback.Set( apicall, this, &CLeaderboardInfo::OnFindLeaderboard );
-		}
 	}
 }
 
@@ -118,15 +112,6 @@ bool CLeaderboardInfo::DownloadLeaderboardData()
 	if ( m_kLeaderboardType == kDuckStat )
 	{
 		SteamAPICall_t apicall = steamapicontext->SteamUserStats()->DownloadLeaderboardEntries( findLeaderboardResults.m_hSteamLeaderboard, k_ELeaderboardDataRequestFriends, 0, 0 );
-		downloadLeaderboardCallbackFriends.Set( apicall, this, &CLeaderboardInfo::OnLeaderboardScoresDownloadedFriends );
-		return true;
-	}
-
-	if ( m_kLeaderboardType == kLadderLeaderboard )
-	{
-		SteamAPICall_t apicall = steamapicontext->SteamUserStats()->DownloadLeaderboardEntries( findLeaderboardResults.m_hSteamLeaderboard, k_ELeaderboardDataRequestGlobal, 1, 100 );
-		downloadLeaderboardCallbackGlobal.Set( apicall, this, &CLeaderboardInfo::OnLeaderboardScoresDownloadedGlobal );
-		apicall = steamapicontext->SteamUserStats()->DownloadLeaderboardEntries( findLeaderboardResults.m_hSteamLeaderboard, k_ELeaderboardDataRequestFriends, -45, 45 );
 		downloadLeaderboardCallbackFriends.Set( apicall, this, &CLeaderboardInfo::OnLeaderboardScoresDownloadedFriends );
 		return true;
 	}
@@ -234,7 +219,6 @@ public:
 #ifdef CLIENT_DLL
 		m_flNextDuckScoresUploadTime = Plat_FloatTime() + tf_duck_upload_rate.GetFloat();
 #endif 
-		m_flNextLadderUpdateTime = Plat_FloatTime() + 10.f;
 	}
 
 	virtual char const *Name()
@@ -250,8 +234,6 @@ public:
 
 		// For ducks
 		m_vecDuckInfo.PurgeAndDeleteElements();
-		// Ladders
-		m_vecLadderLeaderboards.PurgeAndDeleteElements();
 	}
 
 #ifdef CLIENT_DLL
@@ -272,42 +254,6 @@ public:
 				m_flNextUpdateDuckScoreTime = -1.0f;
 			}
 		}
-
-		if ( m_flNextLadderUpdateTime > 0.f && m_flNextLadderUpdateTime < Plat_FloatTime() )
-		{
-			if ( DownloadLadderLeaderboard() )
-			{
-				m_flNextLadderUpdateTime = -1.f;
-			}
-		}
-
-		// Duck Journal is off, no longer uploading
-		//if ( m_flNextDuckScoresUploadTime < Plat_FloatTime() )
-		//{
-		//	// Hard limit the rate players can update scores
-		//	float flNextUpdateTime = tf_duck_upload_rate.GetFloat();
-		//	if ( DuckUploadPendingScores() )
-		//	{
-		//		// Request new score
-		//		m_flNextUpdateDuckScoreTime = Plat_FloatTime() + 10.0f;
-		//	}
-		//	// 4x as long if you don't have a Duck Journal
-		//	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
-		//	if ( pPlayer )
-		//	{
-		//		static CSchemaAttributeDefHandle pAttr_DuckLevelBadge( "duck badge level" );
-		//		if ( pAttr_DuckLevelBadge )
-		//		{
-		//			CTFWearable *pActionItem = pPlayer->GetEquippedWearableForLoadoutSlot( LOADOUT_POSITION_ACTION );
-		//			// Don't care about the level, just if the attribute is found
-		//			if ( pActionItem && FindAttribute( pActionItem->GetAttributeContainer()->GetItem(), pAttr_DuckLevelBadge ) )
-		//			{
-		//				flNextUpdateTime *= 0.5f;
-		//			}
-		//		}
-		//	}
-		//	m_flNextDuckScoresUploadTime = Plat_FloatTime() + flNextUpdateTime;
-		//}
 	}
 #endif // CLIENT_DLL
 
@@ -341,31 +287,6 @@ public:
 	void OnDuelLeaderboardScoresDownloaded_Friends( LeaderboardScoresDownloaded_t *pResult, bool bIOFailure )
 	{
 		RetrieveLeaderboardEntries( *pResult, m_downloadedDuelLeaderboardScores_Friends );
-	}
-
-	// **************************************************************************************************************************
-	bool DownloadLadderLeaderboard()
-	{
-		bool bDownloading = false;
-		FOR_EACH_VEC( m_vecLadderLeaderboards, i )
-		{
-			bDownloading |= m_vecLadderLeaderboards[i]->DownloadLeaderboardData();
-		}
-		return bDownloading;
-	}
-
-	CLeaderboardInfo *GetLadderLeaderboard( const char *pszName )
-	{
-		FOR_EACH_VEC( m_vecLadderLeaderboards, i )
-		{
-			CLeaderboardInfo *pInfo = m_vecLadderLeaderboards[i];
-			if ( pszName && pInfo && !V_strcmp( pszName, pInfo->GetLeaderboardName() ) )
-			{
-				return pInfo;
-			}
-		}
-
-		return NULL;
 	}
 
 	// **************************************************************************************************************************
@@ -512,18 +433,6 @@ public:
 			// retrieve leaderboard info
 			pInfo->RetrieveLeaderboardData();
 		}
-
-		// Ladder
-		for ( int i = 0; i < k_eMatchGroupLeaderboard_Count; i++ )
-		{
-			EMatchGroupLeaderboard eLeaderboard = (EMatchGroupLeaderboard)i;
-			CLeaderboardInfo *pInfo = new CLeaderboardInfo( GetMatchGroupLeaderboardName( eLeaderboard ) );
-			pInfo->m_kLeaderboardType = kLadderLeaderboard;
-			m_vecLadderLeaderboards.AddToTail( pInfo );
-
-			// retrieve leaderboard info
-			pInfo->RetrieveLeaderboardData();
-		}
 	}
 
 public:
@@ -541,10 +450,6 @@ public:
 	CUtlVector< CLeaderboardInfo* > m_vecDuckInfo;
 	float m_flNextUpdateDuckScoreTime;
 	float m_flNextDuckScoresUploadTime;
-
-	// Ladders
-	CUtlVector< CLeaderboardInfo* > m_vecLadderLeaderboards;
-	float m_flNextLadderUpdateTime;
 };
 CMapInfoContainer gMapInfoContainer;
 
@@ -703,7 +608,6 @@ void Leaderboards_Refresh()
 {
 	gMapInfoContainer.DownloadDuelLeaderboard();
 	gMapInfoContainer.DownloadDuckLeaderboard();
-	gMapInfoContainer.DownloadLadderLeaderboard();
 }
 
 void MapInfo_RefreshLeaderboard( const char *pMapName )
@@ -809,27 +713,4 @@ int MapInfo_GetDonationAmount( uint32 unAccountID, const char *pLevelName )
 			return pMapContribution->Obj().contribution_level();
 	}
 	return 0;
-}
-
-//-----------------------------------------------------------------------------
-// Ladders
-//-----------------------------------------------------------------------------
-bool Leaderboards_GetLadderLeaderboard( CUtlVector< LeaderboardEntry_t* > &scores, const char *pszName, bool bGlobal )
-{
-	CLeaderboardInfo *pLeaderboard = gMapInfoContainer.GetLadderLeaderboard( pszName );
-	if ( pLeaderboard && pLeaderboard->IsLeaderboardFound() )
-	{
-		scores = bGlobal ? pLeaderboard->downloadedLeaderboardScoresGlobal : pLeaderboard->downloadedLeaderboardScoresFriends;
-		return true;
-	}
-
-	return false;
-}
-
-//-----------------------------------------------------------------------------
-// 
-//-----------------------------------------------------------------------------
-void Leaderboards_LadderRefresh( void )
-{
-	gMapInfoContainer.DownloadLadderLeaderboard();
 }

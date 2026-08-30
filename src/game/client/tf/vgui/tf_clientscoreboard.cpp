@@ -52,7 +52,6 @@
 #include "econ_item_system.h"
 #include "tf_mann_vs_machine_stats.h"
 #include "player_vs_environment/c_tf_upgrades.h"
-#include "tf_badge_panel.h"
 
 
 using namespace vgui;
@@ -395,12 +394,6 @@ void CTFClientScoreBoardDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 //-----------------------------------------------------------------------------
 void CTFClientScoreBoardDialog::ShowPanel( bool bShow )
 {
-	if ( bShow )
-	{
-		if ( TFGameRules() && TFGameRules()->ShowMatchSummary() )
-			return;
-	}
-
 	// Catch the case where we call ShowPanel before ApplySchemeSettings, eg when
 	// going from windowed <-> fullscreen
 	if ( m_pImageList == NULL )
@@ -948,8 +941,6 @@ void CTFClientScoreBoardDialog::Update()
 	MoveToCenterOfScreen();
 	UpdateServerTimeLeft();
 	AdjustForVisibleScrollbar();
-	UpdateBadgePanels( m_pRedBadgePanels, m_pPlayerListRed );
-	UpdateBadgePanels( m_pBlueBadgePanels, m_pPlayerListBlue );
 
 	float flNextUpdate = 1.0f;
 	if ( UseMouseMode() )
@@ -1088,149 +1079,6 @@ void CTFClientScoreBoardDialog::AdjustForVisibleScrollbar( void )
 		m_bBlueScrollBarVisible = m_pPlayerListBlue->GetScrollBar()->IsVisible();
 		int iScrollBarWidth = m_bBlueScrollBarVisible ? m_pPlayerListBlue->GetScrollBar()->GetWide() : 0;
 		m_pPlayerListBlue->SetColumnWidthBySection( 0, "name", m_iNameWidth + m_nExtraSpace - iScrollBarWidth );
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFClientScoreBoardDialog::UpdateBadgePanels( CUtlVector<CTFBadgePanel*> &pBadgePanels, vgui::SectionedListPanel *pPlayerList )
-{
-	int iNumPanels = 0;
-
-	if ( tf_show_all_scoreboard_elements.GetBool() )
-	{
-		int parentTall = pPlayerList->GetTall();
-		CTFBadgePanel *pPanel = NULL;
-
-		for ( int i = 0; i < pPlayerList->GetItemCount(); i++ )
-		{
-			KeyValues* pKeyValues = pPlayerList->GetItemData( i );
-			if ( !pKeyValues )
-				continue;
-
-			//int iPlayerIndex = pKeyValues->GetInt( "playerIndex" );
-			{
-				if ( iNumPanels >= pBadgePanels.Count() )
-				{
-					pPanel = new CTFBadgePanel( this, "BadgePanel" );
-					pPanel->MakeReadyForUse();
-					pPanel->SetVisible( true );
-					pPanel->SetZPos( 9999 );
-					pBadgePanels.AddToTail( pPanel );
-				}
-				else
-				{
-					pPanel = pBadgePanels[iNumPanels];
-				}
-
-				int x, y, wide, tall;
-				pPlayerList->GetMaxCellBounds( i, 0, x, y, wide, tall );
-
-				wide = m_iMedalWidth;
-
-				if ( y + tall > parentTall )
-					continue;
-
-				if ( !pPanel->IsVisible() )
-				{
-					pPanel->SetVisible( true );
-				}
-
-				int xParent, yParent;
-				pPlayerList->GetPos( xParent, yParent );
-
-				int nPanelXPos, nPanelYPos, nPanelWide, nPanelTall;
-				pPanel->GetBounds( nPanelXPos, nPanelYPos, nPanelWide, nPanelTall );
-
-				if ( ( nPanelXPos != xParent + x )
-					|| ( nPanelYPos != yParent + y )
-					|| ( nPanelWide != wide )
-					|| ( nPanelTall != tall ) )
-				{
-					pPanel->SetBounds( xParent + x, yParent + y, wide, tall );
-					pPanel->InvalidateLayout( true, true );
-				}
-
-				pPanel->SetupDummyBadge( 100, false );
-				iNumPanels++;
-			}
-		}
-	}
-	else
-	{
-		const IMatchGroupDescription *pMatchDesc = TFGameRules() ? GetMatchGroupDescription( TFGameRules()->GetCurrentMatchGroup() ) : NULL;
-		if ( pMatchDesc && pPlayerList )
-		{
-			if ( TFGameRules()->IsMatchTypeCasual() )
-			{
-				int parentTall = pPlayerList->GetTall();
-				CTFBadgePanel *pPanel = NULL;
-
-				for ( int i = 0; i < pPlayerList->GetItemCount(); i++ )
-				{
-					KeyValues *pKeyValues = pPlayerList->GetItemData( i );
-					if ( !pKeyValues )
-						continue;
-
-					int iPlayerIndex = pKeyValues->GetInt( "playerIndex" );
-					const CSteamID steamID = GetSteamIDForPlayerIndex( iPlayerIndex );
-					if ( steamID.IsValid() )
-					{
-						if ( iNumPanels >= pBadgePanels.Count() )
-						{
-							pPanel = new CTFBadgePanel( this, "BadgePanel" );
-							pPanel->MakeReadyForUse();
-							pPanel->SetVisible( true );
-							pPanel->SetZPos( 9999 );
-							pBadgePanels.AddToTail( pPanel );
-						}
-						else
-						{
-							pPanel = pBadgePanels[iNumPanels];
-						}
-
-						int x, y, wide, tall;
-						pPlayerList->GetMaxCellBounds( i, 0, x, y, wide, tall );
-
-						if ( y + tall > parentTall )
-							continue;
-
-						if ( !pPanel->IsVisible() )
-						{
-							pPanel->SetVisible( true );
-						}
-
-						int xParent, yParent;
-						pPlayerList->GetPos( xParent, yParent );
-
-						int nPanelXPos, nPanelYPos, nPanelWide, nPanelTall;
-						pPanel->GetBounds( nPanelXPos, nPanelYPos, nPanelWide, nPanelTall );
-
-						if ( ( nPanelXPos != xParent + x )
-							|| ( nPanelYPos != yParent + y )
-							|| ( nPanelWide != wide )
-							|| ( nPanelTall != tall ) )
-						{
-							pPanel->SetBounds( xParent + x, yParent + y, wide, tall );
-							pPanel->InvalidateLayout( true, true );
-						}
-
-						pPanel->SetupBadge( pMatchDesc, steamID );
-						iNumPanels++;
-					}
-				}
-			}
-		}
-	}
-
-	// hide any unused images
-	for ( int i = iNumPanels; i < pBadgePanels.Count(); i++ )
-	{
-		if ( pBadgePanels[i]->IsVisible() )
-		{
-			pBadgePanels[i]->SetVisible( false );
-		}
 	}
 }
 

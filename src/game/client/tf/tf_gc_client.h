@@ -9,30 +9,18 @@
 #include "steam/steam_api.h"
 #endif
 
-//#include "dota_gc_common.h"
 #include "gcsdk/gcclientsdk.h"
-//#include "dota_gamerules.h"
 #include "tf_gcmessages.pb.h"
 #include "../clientsteamcontext.h"
 #include "gc_clientsystem.h"
 #include "GameEventListener.h"
-#include "tf_quickplay_shared.h"
 #include "confirm_dialog.h"
 #include "econ_game_account_client.h"
-#include "tf_matchmaking_shared.h"
 #include "netadr.h"
 #include "tf_gc_shared.h"
 
-class CTFParty;
-class CTFPartyClient;
-class CTFGSLobby;
 class CMvMMissionSet;
-class IMatchJoiningHandler;
-class CTFGroupMatchCriteria;
-class CTFPerPlayerMatchCriteria;
 class CReliableMessageQueue;
-//class CDOTAGameAccountClient;
-//class CDOTABetaParticipation;
 
 #if !defined( TF_GC_PING_DEBUG ) && ( defined( STAGING_ONLY ) || defined( _DEBUG ) )
 	#define TF_GC_PING_DEBUG
@@ -42,14 +30,6 @@ namespace GCSDK
 {
 	typedef uint64 PlayerGroupID_t;
 }
-
-enum EAbandonGameStatus
-{
-	k_EAbandonGameStatus_Safe,					//< It's totally safe to leave
-	k_EAbandonGameStatus_AbandonWithoutPenalty,	//< Leaving right now would be considered "abandoning", but there will be no penalty right now
-	k_EAbandonGameStatus_AbandonWithPenalty,	//< Leaving right now would be considered "abandoning", and you will be penalized
-};
-static const EAbandonGameStatus k_EAbandonGameStatus_Newest = k_EAbandonGameStatus_AbandonWithPenalty;
 
 class CLoalPlayerSOCacheListener;
 
@@ -115,65 +95,6 @@ public:
 //	CDOTABetaParticipation* GetBetaParticipation();
 //	void DumpBetaParticipation();
 
-	//
-	// Matchmaking
-	//
-
-	// Pending invites to matches.
-	struct MatchInvite_t
-	{
-		PlayerGroupID_t nLobbyID;
-		ETFMatchGroup eMatchGroup;
-		// If we have an in-flight accept message for this invite. Might toggle back to false if message is lost.
-		bool bSentAcceptMsg;
-	};
-	MatchInvite_t GetMatchInvite( int idx ) const;
-	int GetMatchInviteIdxByLobbyID( PlayerGroupID_t nLobbyID ) const;
-	int GetNumMatchInvites() const;
-	void RequestAcceptMatchInvite( PlayerGroupID_t nLobbyID );
-
-	// Is this match group temporarily disabled by the system
-	bool BIsMatchGroupDisabled( ETFMatchGroup eMatchGroup ) const;
-
-	// Are we presently connected to a match server.  If bLiveMatch is true, only consider servers hosting our current
-	// live match, as opposed to servers we joined once-upon-a-time for a match (but might now be on the match-result
-	// screen)
-	bool BConnectedToMatchServer( bool bLiveMatch );
-
-	// !! Does NOT mean you're *in* this match. See Above.
-	bool BHaveRunningMatch() const;
-	bool BHaveLiveMatch() const;
-	uint64_t GetLiveMatchID() const { return 0u; }
-	PlayerGroupID_t GetLiveMatchLobbyID() const { return 0u; }
-
-	// Whether the local player has a chat suspension in their assigned match.
-	bool BHaveChatSuspensionInCurrentMatch() const { return m_bAssignedMatchChatSuspension; }
-
-	// Abandon our currently assigned match.
-	void AbandonCurrentMatch();
-
-	// If we are assigned to a match, this is its matchgroup.
-	ETFMatchGroup GetLiveMatchGroup() const;
-
-	// The abandon status for our current match, whether or not we're connected to it
-	EAbandonGameStatus GetAssignedMatchAbandonStatus();
-
-	// Helper that combines GetMatchAbandonStatus and BConnectedToMatch as this is usually what you're asking.
-	EAbandonGameStatus GetCurrentServerAbandonStatus()
-	{
-		return BConnectedToMatchServer( true ) ? GetAssignedMatchAbandonStatus() : k_EAbandonGameStatus_Safe;
-	}
-
-	static bool BIsBannedFromMatchmaking( EMMPenaltyPool ePool, CRTime* prtExpireTime = NULL, int* pnDuration = NULL );
-
-	// Connect to our current match
-	void JoinMMMatch();
-
-	// TODO(Universal Parties): Audit/relocate remaining party functions.
-	CTFParty* GetParty();
-
-	CTFGSLobby* GetLobby() const;
-
 	void ConnectToServer( const char *connect );
 
 //	GCSDK::CGCClientSharedObjectCache	*GetSOCache() { return m_pSOCache; }
@@ -181,56 +102,13 @@ public:
 	// World status
 	const CMsgTFWorldStatus &WorldStatus() const { return m_WorldStatus; }
 
-	/// See if we've got a ticket
-	static bool BLocalPlayerInventoryHasMvmTicket( void );
-	static int GetLocalPlayerInventoryMvmTicketCount( void );
-
-	/// See if we've got a double-down
-	static bool BLocalPlayerInventoryHasSquadSurplusVoucher( void );
-	static int GetLocalPlayerInventorySquadSurplusVoucherCount( void );
-
-#ifdef USE_MVM_TOUR
-	/// Get info about the local player's badge.  Returns false if we can't
-	/// find his inventory or he doesn't own a badge
-	static bool BGetLocalPlayerBadgeInfoForTour( int iTourIndex, uint32 *pnBadgeLevel, uint32 *pnCompletedChallenges );
-#endif // USE_MVM_TOUR
-
-	// TODO(Universal Parties): Audit which of these is still in use
-	struct MatchMakerHealthData_t
-	{
-		float m_flRatio;
-		Color m_colorBar;
-		CUtlString m_strLocToken;
-	};
-
-	MatchMakerHealthData_t GetHealthBracketForRatio( float flRatio ) const;
-
-	uint32 GetMostSearchedCount() const { return m_nMostSearchedMapCount; }
-	MatchMakerHealthData_t GetOverallHealthDataForLocalCriteria() const;
-	MatchMakerHealthData_t GetHealthDataForMap( uint32 nMapIndex ) const;
-	void RequestMatchMakerStats() const;
-	void SetMatchMakerStats( const CMsgGCMatchMakerStatsResponse newStats );
-	const CMsgGCMatchMakerStatsResponse &GetMatchMakerStats() { return m_MatchMakerStats; }
-	const CUtlDict< float > &GetDataCenterPopulationRatioDict( ETFMatchGroup eMatchGroup ) { return m_dictDataCenterPopulationRatio[ eMatchGroup ]; }
-
-	void AcknowledgePendingRatingAndSources( ETFMatchGroup eMatchGroup );
-	void AcknowledgeNotification( uint32 nAccountID, uint64 ulNotificationID );
-
-	void SetSurveyRequest( const CMsgGCSurveyRequest& msgSurveyRequest );
-	const CMsgGCSurveyRequest& GetSurveyRequest() const { return m_msgSurveyRequest; }
-	void SendSurveyResponse( int32 nResponse );
-	void ClearSurveyRequest();
-
-	void LeaveGameAndPrepareToJoinParty( GCSDK::PlayerGroupID_t nPartyID );
 	bool BIsPhoneVerified( void );
 	bool BIsPhoneIdentifying( void );
-	bool BHasCompetitiveAccess( void );
 
 	bool BIsIPRecentMatchServer( netadr_t ip ) { return m_vecMatchServerHistory.Find( ip ) != m_vecMatchServerHistory.InvalidIndex(); }
 
 	void AddLocalPlayerSOListener( ISharedObjectListener* pListener, bool bImmedately = true );
 	void RemoveLocalPlayerSOListener( ISharedObjectListener* pListener );
-
 
 	//
 	// Reliable Messages
@@ -258,7 +136,6 @@ protected:
 
 
 private:
-	friend class CGCClientAcceptInviteResponse;
 	friend class CGCWorldStatusBroadcast;
 //	void CreateSourceTVProxy( uint32 source_tv_public_addr, uint32 source_tv_private_addr, uint32 source_tv_port );
 
@@ -281,13 +158,6 @@ private:
 	//
 	void SetWorldStatus( CMsgTFWorldStatus &status );
 	CMsgTFWorldStatus m_WorldStatus;
-
-	//
-	// Stats
-	//
-	uint32 m_nMostSearchedMapCount = 0;
-	CMsgGCMatchMakerStatsResponse m_MatchMakerStats;
-	CUtlDict< float > m_dictDataCenterPopulationRatio[ ETFMatchGroup_ARRAYSIZE ];
 
 	/// Steam callbacks
 #define DECL_STEAM_CALLBACK( callback )             \
@@ -385,16 +255,7 @@ private:
 	// Match logic
 	//
 
-	friend class ReliableMsgAcceptLobbyInvite;
-	void OnAcceptLobbyReply( PlayerGroupID_t );
-
 	bool IsConnectStateDisconnected();
-	// Called to re-evaluate our have-a-lobby state, returns true if it updated anything.
-	bool UpdateAssignedLobby();
-	void FireGameEventLobbyUpdated();
-
-	// Fired when our invite objects change
-	void OnMatchInvitesUpdated();
 
 	enum EConnectState
 	{
@@ -404,19 +265,6 @@ private:
 		eConnectState_NonmatchmadeServer,
 	};
 	EConnectState          m_eConnectState                    = eConnectState_Disconnected;
-
-	// Reliable messages in flight to accept matches, to prevent UI confusion
-	PlayerGroupID_t m_nAcceptingMatchLobbyID = 0;
-
-
-	// If we were given a chat suspension for the assigned match.
-	bool m_bAssignedMatchChatSuspension = false;
-
-
-	// Due to network race conditions, delay for a bit before we respond
-	float m_flCheckForRejoinTime = 0.f;
-
-	float m_flNextCasualStatsUpdateTime = 0.f;
 
 	// If we've seen that we are out of date according to the GC status
 	bool m_bClientOutOfDate = false;
@@ -428,11 +276,6 @@ private:
 	CSteamID m_steamIDCurrentServer;
 
 	//
-	// Survey
-	//
-	CMsgGCSurveyRequest m_msgSurveyRequest;
-
-	//
 	// Reliable Messages
 	//
 
@@ -440,6 +283,5 @@ private:
 };
 
 CTFGCClientSystem* GTFGCClientSystem();
-CTFPartyClient* GTFPartyClient();
 
 #endif // _INCLUDED_TF_GC_CLIENT_H

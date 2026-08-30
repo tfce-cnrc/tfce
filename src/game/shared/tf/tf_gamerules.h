@@ -25,7 +25,6 @@
 #include "gamevars_shared.h"
 #include "GameEventListener.h"
 #include "tf_gamestats_shared.h"
-#include "tf_match_description.h"
 
 #ifdef CLIENT_DLL
 #include "c_tf_player.h"
@@ -54,7 +53,6 @@
 	class CMedievalLogic;
 	class CCPTimerLogic;
 	class CPopulationManager;
-	class CCompetitiveLogic;
 #endif
 
 class CBonusRoundLogic;
@@ -172,7 +170,6 @@ public:
 	void	StateEnterBetweenRounds( void );
 	void	StateEnterPreRound( void );
 	void	StateExitPreRound( void );
-	void	MatchSummaryStart( void );
 	void	TruceStart( void );
 	void	TruceEnd( void );
 
@@ -187,7 +184,6 @@ public:
 	COutputEvent m_OnStateEnterBetweenRounds;
 	COutputEvent m_OnStateEnterPreRound;
 	COutputEvent m_OnStateExitPreRound;
-	COutputEvent m_OnMatchSummaryStart;
 	COutputEvent m_OnTruceStart;
 	COutputEvent m_OnTruceEnd;
 
@@ -498,8 +494,6 @@ public:
 
 	int				GetRoundState() { return (int)State_Get(); }
 
-	bool			InMatchStartCountdown() { return BInMatchStartCountdown(); }
-
 protected:
 
 	virtual void LoadMapCycleFile( void ) OVERRIDE;
@@ -602,34 +596,9 @@ public:
 	bool IsPowerupMode( void ) { return m_bPowerupMode; }
 	void SetPowerupMode( bool bValue );
 
-#ifdef GAME_DLL
-	// Managed competitive matches should go through the End/StopCompetitiveMatch path
-	void EndManagedMvMMatch( bool bKickPlayersToParties );
-#endif
-
-	// Competitive games
 	bool IsCommunityGameMode( void ) const;
-	bool IsCompetitiveMode( void ) const;			// means we're using competitive/casual matchmaking
-	bool IsMatchTypeCasual( void ) const;
-	bool IsMatchTypeCompetitive( void ) const;
-	// Are we showing the match-start-countdown doors right now
-	bool BInMatchStartCountdown() const;
-#ifdef GAME_DLL
-	void SyncMatchSettings();
-	// ! Check return
-	bool StartManagedMatch();
-	void SetCompetitiveMode( bool bValue );
-#endif
-	void StartCompetitiveMatch( void );
-	void StopCompetitiveMatch( CMsgGC_Match_Result_Status nCode );
-	void EndCompetitiveMatch( void );
-	void ManageCompetitiveMode( void );
-	bool ReportMatchResultsToGC( CMsgGC_Match_Result_Status nCode );
 	bool MatchmakingShouldUseStopwatchMode( void );
 	bool IsAttackDefenseMode( void );
-
-	ETFMatchGroup GetCurrentMatchGroup() const;
-	bool IsManagedMatchEnded() const;
 
 	bool UsePlayerReadyStatusMode( void );
 	bool PlayerReadyStatus_HaveMinPlayersToEnable( void );
@@ -680,7 +649,7 @@ public:
 	bool IsPlayingSpecialDeliveryMode( void ) const { return m_bPlayingSpecialDeliveryMode; }
 	bool IsPlayingRobotDestructionMode( void ) const { return m_bPlayingRobotDestructionMode; }
 
-	virtual bool AllowThirdPersonCamera( void ) { return ( IsInMedievalMode() || ShowMatchSummary() ); }
+	virtual bool AllowThirdPersonCamera( void ) { return IsInMedievalMode(); }
 
 	// Bonus rounds
 	CBonusRoundLogic *GetBonusLogic( void ) { return m_hBonusLogic.Get(); }
@@ -716,11 +685,6 @@ public:
 
 	bool IsTruceActive( void ) const; 
 
-	bool MapHasMatchSummaryStage( void ){ return m_bMapHasMatchSummaryStage; }
-	bool PlayersAreOnMatchSummaryStage( void ){ return m_bPlayersAreOnMatchSummaryStage; }
-
-	bool ShowMatchSummary( void ){ return m_bShowMatchSummary; }
-
 	bool HaveStopWatchWinner( void ) { return m_bStopWatchWinner; }
 
 	int GetGameTeamForGCTeam( TF_GC_TEAM nGCTeam );
@@ -742,11 +706,6 @@ public:
 
 		NUM_VOTE_STATES
 	};
-
-	EUserNextMapVote GetWinningVote( int (&nVotes)[ EUserNextMapVote::NUM_VOTE_STATES ] ) const;
-	EUserNextMapVote PlayerNextMapVoteState( int nIndex ) const { return m_ePlayerWantsRematch.Get( nIndex ); }
-	ENextMapVotingState GetCurrentNextMapVotingState() const { return m_eRematchState; }
-	MapDefIndex_t GetNextMapVoteOption( int nIndex ) const { return m_nNextMapVoteOptions.Get( nIndex ); }
 	
 #ifdef GAME_DLL
 	void KickPlayersNewMatchIDRequestFailed();
@@ -789,7 +748,7 @@ public:
 
 	virtual void	GetTeamGlowColor( int nTeam, float &r, float &g, float &b );
 
-	virtual bool ShouldConfirmOnDisconnect();
+	virtual bool ShouldConfirmOnDisconnect() { return false; };
 
 	bool ShouldShowPreRoundDoors() const;
 	bool RecievedBaseline() const { return m_bRecievedBaseline; }
@@ -940,8 +899,6 @@ public:
 	virtual bool StopWatchShouldBeTimedWin( void ) OVERRIDE;
 
 public:
-	void SetPlayerNextMapVote( int nIndex, EUserNextMapVote eState ) { m_ePlayerWantsRematch.Set( nIndex, eState ); }
-
 	CTrainingModeLogic *GetTrainingModeLogic() { return m_hTrainingModeLogic; }
 	CTFHolidayEntity *GetHolidayLogic() const { return m_hHolidayLogic; }
 
@@ -1002,17 +959,11 @@ public:
 	void DropHalloweenSoulPackToTeam( int nAmount, const Vector& vecPosition, int nTeamNumber, int nSourceTeam );
 	void DropHalloweenSoulPack( int nAmount, const Vector& vecSource, CBaseEntity *pTarget, int nSourceTeam );
 
-	void MatchSummaryStart( void );
-	void MatchSummaryEnd( void );
-
 	int GetTeamAssignmentOverride( CTFPlayer *pTFPlayer, int iDesiredTeam, bool bAutoBalance = false );
 private:
 
-	void ChooseNextMapVoteOptions();
-
-	int DefaultFOV( void ) { return 75; }
+	int DefaultFOV( void ) { return 90; }
 	int GetDuckSkinForClass( int nTeam, int nClass ) const;
-	void MatchSummaryTeleport();
 
 	void StopWatchShouldBeTimedWin_Calculate( void );
 	
@@ -1063,9 +1014,6 @@ private:
 	bool	m_bArenaFirstBlood;
 
 	float	m_flSendNotificationTime;
-
-	// Tournament
-	CHandle< CCompetitiveLogic > m_hCompetitiveLogicEntity;
 	
 	CHandle<CTrainingModeLogic> m_hTrainingModeLogic;
 	CHandle<CTFHolidayEntity> m_hHolidayLogic;
@@ -1087,8 +1035,6 @@ private:
 
 	CUtlVector< CHandle< CCPTimerLogic > > m_CPTimerEnts;
 	float	m_flCapInProgressBuffer;
-
-	float	m_flMatchSummaryTeleportTime;
 
 	int		m_nCurrencyAccumulator;
 	int		m_iCurrencyPool;
@@ -1153,10 +1099,7 @@ private:
 	CNetworkVar( bool, m_bHaveMinPlayersToEnableReady );
 
 	CNetworkVar( bool, m_bBountyModeEnabled );
-	CNetworkVar( bool, m_bCompetitiveMode );
 	CNetworkVar( float, m_flGravityMultiplier );
-	CNetworkVar( int, m_nMatchGroupType );
-	CNetworkVar( bool, m_bMatchEnded );
 
 	// This is used to check if players are in hell. The name doesn't make sense because we thought this would only be used for Halloween 2013
 	// cannot change the name because it's network var which will break demo
@@ -1185,16 +1128,7 @@ private:
 
 	CNetworkString( m_pszCustomUpgradesFile, MAX_PATH );
 
-	CNetworkVar( bool, m_bShowMatchSummary );
-	CNetworkVar( bool, m_bMapHasMatchSummaryStage );
-	CNetworkVar( bool, m_bPlayersAreOnMatchSummaryStage );
 	CNetworkVar( bool, m_bStopWatchWinner );
-	// This is called m_ePlayerWantsRematch because we initially had rematches, but now we
-	// let players vote on the next map instead.  Can't rename this variable, so we're just
-	// going to use with the wrong name
-	CNetworkArray( EUserNextMapVote, m_ePlayerWantsRematch, MAX_PLAYERS_ARRAY_SAFE );
-	CNetworkVar( ENextMapVotingState, m_eRematchState );
-	CNetworkArray( MapDefIndex_t, m_nNextMapVoteOptions, 3 );
 
 	float		m_flCTFCaptureBonusTime;
 public:
@@ -1335,7 +1269,6 @@ private:
 	bool m_bRecievedBaseline;
 #endif
 
-
 	CountdownTimer m_botCountTimer;
 
 	CUtlVector< CHandle< CBaseEntity > > m_ammoVector;			// vector of active ammo entities
@@ -1344,7 +1277,6 @@ private:
 	CUtlVector< CHandle< CBaseEntity > > m_healthVector;		// vector of active health entities
 	bool m_isHealthVectorReady;									// for lazy evaluation
 
-	bool m_bUseMatchHUD;
 	bool m_bUsePreRoundDoors;
 #ifdef GAME_DLL
 	mutable CHandle< CTeamTrainWatcher > m_redPayloadToPush;
@@ -1512,22 +1444,6 @@ public:
 	float			m_flTimeToEnableCapPoint;
 	COutputEvent	m_OnCapEnabled;
 	bool			m_bFiredOutput;
-};
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-class CCompetitiveLogic : public CPointEntity
-{
-	DECLARE_CLASS( CCompetitiveLogic, CPointEntity );
-public:
-	DECLARE_DATADESC();
-
-	void OnSpawnRoomDoorsShouldLock( void );
-	void OnSpawnRoomDoorsShouldUnlock( void );
-
-	COutputEvent	m_OnSpawnRoomDoorsShouldLock;
-	COutputEvent	m_OnSpawnRoomDoorsShouldUnlock;
 };
 
 //-----------------------------------------------------------------------------

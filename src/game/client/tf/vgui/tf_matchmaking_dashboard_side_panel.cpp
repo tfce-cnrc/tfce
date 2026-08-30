@@ -14,7 +14,6 @@
 #include <vgui/ISurface.h>
 #include "tf_matchmaking_dashboard_side_panel.h"
 #include "tf_matchmaking_dashboard_parent_manager.h"
-#include "tf_partyclient.h"
 #include <vgui_controls/AnimationController.h>
 #include "econ_controls.h"
 #include "util_misc.h"
@@ -78,7 +77,6 @@ void CMatchMakingDashboardSidePanel::SetAsActive( bool bActive )
 	PostActionSignal( new KeyValues( "SidePanelActive" ) );
 }
 
-
 void CMatchMakingDashboardSidePanel::SetupButtonAndTooltip( Button* pButton, EditablePanel* pTooltipPanel, wchar_t* pwszTipText )
 {
 	Assert( pTooltipPanel );
@@ -96,22 +94,6 @@ void CMatchMakingDashboardSidePanel::SetupButtonAndTooltip( Button* pButton, Edi
 	pTooltipPanel->InstallMouseHandler( pButton, true, true ); // So the button appears to have focus
 	pTooltipPanel->SetVisible( !bEnabled );
 }
-
-void CMatchMakingDashboardSidePanel::SetupQueueButton( ETFMatchGroup eGroup )
-{
-	auto pMatchGroup = GetMatchGroupDescription( eGroup );
-	if ( !pMatchGroup )
-		return;
-
-	CUtlVector< CTFPartyClient::QueueEligibilityData_t > vecReasons;
-	GTFPartyClient()->BCanQueueForMatch( eGroup, vecReasons );
-	wchar_t* pwszDisabledReason = vecReasons.IsEmpty() ? nullptr : vecReasons.Head().wszCantReason;
-
-	SetupButtonAndTooltip( FindControl< Button >( "QueueButton" ), 
-						   FindControl< EditablePanel >( "ToolTipButtonHack" ),
-						   pwszDisabledReason );
-}
-
 
 void CMatchMakingDashboardSidePanel::OnUpdateVisiblity()
 {

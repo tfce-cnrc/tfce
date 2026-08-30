@@ -37,10 +37,6 @@ using namespace GCSDK;
 
 class CExButton;
 class HTML;
-class CLobbyContainerFrame_Comp;
-class CLobbyContainerFrame_MvM;
-class CLobbyContainerFrame_Casual;
-class CPvPRankPanel;
 
 enum mm_button_styles
 {
@@ -196,7 +192,6 @@ private:
 
 	CExButton				*m_pQuitButton;
 	CExButton				*m_pDisconnectButton;
-	bool					m_bIsDisconnectText;
 
 	CExButton				*m_pBackToReplaysButton;
 	ImagePanel				*m_pStoreHasNewItemsImage;
@@ -242,10 +237,6 @@ private:
 	bool m_bStabilizedInitialLayout;
 	bool m_bBackgroundUsesCharacterImages;
 	const char* m_pszForcedCharacterImage = NULL;
-
-	CPvPRankPanel*	m_pRankPanel = NULL;
-	CPvPRankPanel*	m_pRankModelPanel = NULL;
-	vgui::Menu*		m_pRankTypeMenu = NULL;
 
 	CPanelAnimationVarAliasType( int, m_iButtonXOffset, "button_x_offset", "0", "proportional_int" );
 	CPanelAnimationVarAliasType( int, m_iButtonY, "button_y", "0", "proportional_int" );

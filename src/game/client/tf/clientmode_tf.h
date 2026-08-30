@@ -109,11 +109,7 @@ public:
 	virtual void OnDemoRecordStart( char const* pDemoBaseName ) OVERRIDE;
 	virtual void OnDemoRecordStop() OVERRIDE;
 
-	bool BIsFriendOrPartyMember( C_TFPlayer *pPlayer );
-
-private:
-	virtual bool BCanSendPartyChatMessages() const OVERRIDE;
-	//	void	UpdateSpectatorMode( void );
+	bool BIsFriend( C_TFPlayer *pPlayer );
 
 private:
 	CHudMenuEngyBuild		*m_pMenuEngyBuild;

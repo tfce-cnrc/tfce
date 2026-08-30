@@ -11,7 +11,6 @@
 #include "tf_item_inventory.h"
 #include "econ_game_account_server.h"
 #include "gc_clientsystem.h"
-#include "tf_quickplay.h"
 
 // ui related
 #include "filesystem.h"

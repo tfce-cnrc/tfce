@@ -16,7 +16,6 @@
 #include "econ/econ_controls.h"
 #include "ienginevgui.h"
 #include "tf_gc_client.h"
-#include "tf_party.h"
 #include "tf_item_inventory.h"
 #include "econ_ui.h"
 

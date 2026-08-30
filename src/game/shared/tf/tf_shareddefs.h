@@ -12,7 +12,6 @@
 
 #include "shareddefs.h"
 #include "mp_shareddefs.h"
-#include "tf_matchmaking_shared.h"
 
 // Using MAP_DEBUG mode?
 #ifdef MAP_DEBUG
