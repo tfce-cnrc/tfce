@@ -1962,11 +1962,6 @@ void CTFHudMannVsMachineStatus::MVMServerKickTimeUpdate( int nTime )
 	m_flServerEndTime = gpGlobals->curtime + (float)nTime;
 }
 //-----------------------------------------------------------------------------
-void CTFHudMannVsMachineStatus::MVMVictoryGCResponse( CMsgMvMVictoryInfo &pData )
-{
-	m_pVictoryContainer->MannUpServerResponse( pData );
-}
-
 void CTFHudMannVsMachineStatus::ForceVictoryRefresh()
 {
 	InvalidateLayout( false, true );

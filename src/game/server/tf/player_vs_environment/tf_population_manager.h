@@ -97,9 +97,7 @@ public:
 
 	void AdjustMinPlayerSpawnTime( void );
 
-	void MarkAllCurrentPlayersSafeToLeave();
 	void MvMVictory( void );
-	void PlayerDoneViewingLoot( const CTFPlayer* pPlayer );
 
 	void GetSentryBusterDamageAndKillThreshold( int &nDamage, int &nKills ) const;
 

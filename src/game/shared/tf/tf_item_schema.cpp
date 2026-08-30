@@ -1836,16 +1836,6 @@ bool CTFItemSchema::BInitMMCategories( KeyValues *pKVCategories, CUtlVector<CUtl
 		pCat->m_pszLocalizedName = pKVCategory->GetString( "localized_name" );
 		pCat->m_nMaxExcludes = pKVCategory->GetInt( "max_excludes", -1 );
 		SCHEMA_INIT_CHECK( pCat->m_nMaxExcludes != -1, "BInitMMCategories: missing 'max_excludes' for mm category type '%s'", pKVCategory->GetName() );
-
-		KeyValues* pKVValidMatchGroups = pKVCategory->FindKey( "valid_match_groups" );
-		if ( pKVValidMatchGroups )
-		{
-			FOR_EACH_SUBKEY( pKVValidMatchGroups, pKVGroup )
-			{
-				ETFMatchGroup eGroup = (ETFMatchGroup)StringFieldToInt( pKVGroup->GetName(), s_pszMatchGroups, (int)ETFMatchGroup_ARRAYSIZE, false );
-				pCat->m_bitsValidMMGroups.Set( eGroup, 1 );
-			}
-		}
 	}
 
 	return SCHEMA_INIT_SUCCESS();
@@ -2040,116 +2030,6 @@ bool CTFItemSchema::BInitMaps( KeyValues *pKVMaps, CUtlVector<CUtlString> *pVecE
 
 bool CTFItemSchema::BPostInitMaps( CUtlVector<CUtlString> *pVecErrors )
 {
-	//
-	// Go through each map and check if any of the other maps have a matching tag.  If it does,
-	// add it as a map that we could roll for a rolling match "next map" vote.  We're doing this
-	// now so we don't compute it every time choose maps to vote on
-	//
-	FOR_EACH_VEC( m_vecMasterListOfMaps, i )
-	{
-		MapDef_t* pMapOuter = m_vecMasterListOfMaps[ i ];
-
-		bool bRequiredToHaveRollingMatchTags = false;
-
-		// Some maps dont need to have rolling match tags (ex. MvM, the "invalid map", maps we choose because reasons )
-		FOR_EACH_VEC( pMapOuter->m_vecAssociatedGameCategories, j )
-		{
-			const SchemaGameCategory_t* pCategory = GetItemSchema()->GetGameCategory( pMapOuter->m_vecAssociatedGameCategories[j] );
-
-			if ( !pCategory )
-			{
-				continue;
-			}
-
-			const SchemaMMGroup_t* pMMGroup = pCategory->m_pMMGroup;
-			if ( !pMMGroup )
-			{
-				continue;
-			}
-
-			if ( pCategory->m_vecEnabledMaps.Find( pMapOuter ) == pCategory->m_vecEnabledMaps.InvalidIndex() )
-			{
-				continue;
-			}
-
-			if ( pMMGroup->m_bitsValidMMGroups.IsBitSet( k_eTFMatchGroup_Casual_12v12 ) )
-			{
-				bRequiredToHaveRollingMatchTags = true;
-				break;
-			}
-		}
-
-		if ( !bRequiredToHaveRollingMatchTags )
-			continue;
-
-		//
-		//	For each map, figure out which maps it can vote into.  Use the highest weight if it's
-		//	in multiple groups.
-		//
-		FOR_EACH_VEC( pMapOuter->m_vecRollingMatchTargets, j )
-		{
-			// Figure out how many maps match this tag so we can get the weighting right
-			const MapDef_t::WeightedNextMapTargets_t& tag = pMapOuter->m_vecRollingMatchTargets[ j ];
-			CUtlVector< MapDef_t* > vecMatchedMaps;
-			FOR_EACH_VEC( m_vecMasterListOfMaps, k )
-			{
-				MapDef_t *pCandidate = m_vecMasterListOfMaps[ k ];
-
-				// Don't have ourselves as a potential target
-				if ( m_vecMasterListOfMaps[ k ]->m_nDefIndex == pMapOuter->m_nDefIndex )
-					continue;
-
-				bool bEnabled = false;
-				FOR_EACH_VEC( pCandidate->m_vecAssociatedGameCategories, idxCandidateCategory )
-				{
-					const SchemaGameCategory_t* pCategory = GetItemSchema()->GetGameCategory( pCandidate->m_vecAssociatedGameCategories[idxCandidateCategory] );
-
-					if ( pCategory && pCategory->m_vecEnabledMaps.Find( pCandidate ) != pCategory->m_vecEnabledMaps.InvalidIndex() )
-					{
-						bEnabled = true;
-						break;
-					}
-				}
-
-				if ( !bEnabled )
-				{
-					continue;
-				}
-
-				if ( m_vecMasterListOfMaps[ k ]->BHasRollingMatchTag( tag.m_tag ) )
-				{
-					vecMatchedMaps.AddToTail( m_vecMasterListOfMaps[ k ] );
-				}
-			}
-
-			// Add each map to THIS map's list
-			float flTargetIndividualWeight = tag.m_flWeight / (float)vecMatchedMaps.Count();
-			FOR_EACH_VEC( vecMatchedMaps, k )
-			{
-				pMapOuter->AddMapAsTargetWithWeight( { vecMatchedMaps[ k ]->m_nDefIndex, flTargetIndividualWeight } );
-			}
-
-			//
-			// Normalize the weights so we can do scaling later on
-			//
-			float flMaxWeight = 0.f;
-			FOR_EACH_VEC( pMapOuter->m_vecRollingMatchMaps, k )
-			{
-				flMaxWeight = Max( pMapOuter->m_vecRollingMatchMaps[ k ].m_flWeight, flMaxWeight );
-			}
-
-			// Normalize
-			FOR_EACH_VEC( pMapOuter->m_vecRollingMatchMaps, k )
-			{
-				pMapOuter->m_vecRollingMatchMaps[ k ].m_flWeight = pMapOuter->m_vecRollingMatchMaps[ k ].m_flWeight / flMaxWeight;
-			}
-		}
-
-		// We only have to roll one-less than the amount needed because the current map is always selected
-		SCHEMA_INIT_CHECK( pMapOuter->m_vecRollingMatchMaps.Count() >= NEXT_MAP_VOTE_OPTIONS - 1, "Not enough maps with matching tags for map %s",
-						   pMapOuter->pszMapName );
-	}
-
 	return true;
 }
 

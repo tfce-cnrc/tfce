@@ -108,36 +108,6 @@ struct QuestConditionEntry_t
 
 void IsValidServerForQuests( CSteamID steamIDQuestOwner, InvalidReasonsContainer_t& invalidReasons )
 {
-	// Check if we're on beta.  If so, allow it.
-	if ( ( engine->GetAppID() == 810 || engine->GetAppID() == 440 )
-		&& ( steamIDQuestOwner.GetEUniverse() == k_EUniverseBeta || steamIDQuestOwner.GetEUniverse() == k_EUniverseDev ) )
-		return;
-
-	if ( TFGameRules() )
-	{
-		// TODO Do we want to exclude quest progress after the match is over or during warm-up? We'd need another function
-		//      and to check it in appropriate spots -- this guy returning false if the match is over gives the user
-		//      "Invalid server" status on their quest display and so on.
-
-		// We only allow for quests to be tracked on Valve servers -- check if we joined via MM. Don't care if the match is
-		// still running.
-		ETFMatchGroup eMatchGroup = TFGameRules()->GetCurrentMatchGroup();
-		bool bTrustedMatch = ( eMatchGroup != k_eTFMatchGroup_Invalid ) && GetMatchGroupDescription( eMatchGroup )->BIsTrustedServersOnly();
-		if ( !bTrustedMatch )
-		{
-			invalidReasons.m_bits.Set( INVALID_QUEST_REASON_VALVE_SERVERS_ONLY );
-		}
-
-		// Cannot do quests when not in a match or in a match that doesn't allow for quests 
-		auto pMatchDesc = GetMatchGroupDescription( eMatchGroup );
-
-		if ( !pMatchDesc || !pMatchDesc->BAllowsQuestProgress() )
-		{
-			invalidReasons.m_bits.Set( INVALID_QUEST_REASON_MATCH_TYPE );
-		}
-	}
-
-
 	return;
 }
 

@@ -62,9 +62,6 @@ ConVar tf_contract_progress_report_item_hold_time( "tf_contract_progress_report_
 
 EContractHUDVisibility GetContractHUDVisibility()
 {
-	if ( TFGameRules() && TFGameRules()->IsMatchTypeCompetitive() )
-		return (EContractHUDVisibility)tf_contract_competitive_show.GetInt();
-
 	return (EContractHUDVisibility)tf_contract_progress_show.GetInt();
 }
 
@@ -686,20 +683,14 @@ void CQuestProgressTrackerPanel::OnThink()
 	// Give a little time in case other messages are in flight
 	if ( m_pszSoundToPlay && ( flNow - m_sflEventRecievedTime ) > 0.1f )
 	{
-		bool bConnectedToMatchServer = GTFGCClientSystem()->BConnectedToMatchServer( false );
-		bool bRoundEnd = !BInEndOfMatch() && ( !TFGameRules() || TFGameRules()->State_Get() != GR_STATE_TEAM_WIN );
-
-		if ( !bConnectedToMatchServer || !bRoundEnd || m_nQueuedSoundPriority < EQuestPoints_ARRAYSIZE )
-			{
-			// Dont play sounds very frequently
-			if ( ( flNow - s_flLastSoundTime ) > 0.1f )
-			{
-				s_flLastSoundTime = flNow;
-				CLocalPlayerFilter filter;
-			
-				C_BaseEntity::EmitSound( filter, SOUND_FROM_LOCAL_PLAYER, m_pszSoundToPlay );
-			}
-		}
+        // Dont play sounds very frequently
+        if ( ( flNow - s_flLastSoundTime ) > 0.1f )
+        {
+            s_flLastSoundTime = flNow;
+            CLocalPlayerFilter filter;
+        
+            C_BaseEntity::EmitSound( filter, SOUND_FROM_LOCAL_PLAYER, m_pszSoundToPlay );
+        }
 
 		m_pszSoundToPlay = NULL;
 	}
@@ -1473,9 +1464,6 @@ bool CHudItemAttributeTracker::ShouldDraw( void )
 
 	if ( TFGameRules() )
 	{
-		if ( TFGameRules()->ShowMatchSummary() )
-			return false;
-
 		if ( TFGameRules()->GetRoundRestartTime() > -1.f )
 		{
 			float flTime = TFGameRules()->GetRoundRestartTime() - gpGlobals->curtime;

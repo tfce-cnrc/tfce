@@ -16,15 +16,12 @@
 #include "econ_controls.h"
 #include "vgui/ISurface.h"
 #include "tf_hud_arena_player_count.h"
-#include "tf_match_description.h"
-#include "tf_matchmaking_shared.h"
 
 using namespace vgui;
 extern ConVar tf_hud_show_servertimelimit;
 extern ConVar tf_arena_round_time;
 
 void AddSubKeyNamed( KeyValues *pKeys, const char *pszName );
-bool ShouldUseMatchHUD();
 
 DECLARE_BUILD_FACTORY( CTFProgressBar );
 
@@ -623,15 +620,6 @@ void CTFHudTimeStatus::ApplySchemeSettings( IScheme *pScheme )
 {
 	KeyValues *pConditions = NULL;
 
-	if ( TFGameRules() )
-	{
-		if ( ShouldUseMatchHUD() )
-		{
-			pConditions = new KeyValues( "conditions" );
-			AddSubKeyNamed( pConditions, "if_match" );
-		}
-	}
-
 	// load control settings...
 	LoadControlSettings( "resource/UI/HudObjectiveTimePanel.res", NULL, NULL, pConditions );
 
@@ -929,9 +917,6 @@ bool CTFHudKothTimeStatus::ShouldDraw()
 {
 	if ( TFGameRules() )
 	{
-		if ( TFGameRules()->ShowMatchSummary() )
-			return false;
-
 		if ( TFGameRules()->IsInKothMode() && !TeamplayRoundBasedRules()->IsInWaitingForPlayers() )
 		{
 			C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
@@ -954,11 +939,6 @@ bool CTFHudKothTimeStatus::ShouldDraw()
 void CTFHudKothTimeStatus::SetVisible( bool bVisible )
 {
 	BaseClass::SetVisible( bVisible );
-
-	if ( ShouldUseMatchHUD() )
-	{
-		UpdateActiveTeam();
-	}
 }
 
 //-----------------------------------------------------------------------------
@@ -986,15 +966,6 @@ void CTFHudKothTimeStatus::ApplySchemeSettings( IScheme *pScheme )
 
 	KeyValues *pConditions = NULL;
 
-	if ( TFGameRules() )
-	{
-		if ( ShouldUseMatchHUD() )
-		{
-			pConditions = new KeyValues( "conditions" );
-			AddSubKeyNamed( pConditions, "if_match" );
-		}
-	}
-
 	LoadControlSettings( "resource/UI/HudObjectiveKothTimePanel.res", NULL, NULL, pConditions );
 
 	m_pActiveTimerBG = FindChildByName( "ActiveTimerBG" );
@@ -1007,12 +978,7 @@ void CTFHudKothTimeStatus::ApplySchemeSettings( IScheme *pScheme )
 //-----------------------------------------------------------------------------
 void CTFHudKothTimeStatus::UpdateActiveTeam( void )
 {
-	if ( ShouldUseMatchHUD() )
-	{
-		g_pClientMode->GetViewportAnimationController()->StartAnimationSequence( m_pRedPanel, m_nActiveTeam == TF_TEAM_RED ? "ActiveTimerHighlight" : "ActiveTimerDim", false );
-		g_pClientMode->GetViewportAnimationController()->StartAnimationSequence( m_pBluePanel, m_nActiveTeam == TF_TEAM_BLUE ? "ActiveTimerHighlight" : "ActiveTimerDim", false );
-	}
-	else if ( m_pActiveTimerBG )
+	if ( m_pActiveTimerBG )
 	{
 		if ( m_nActiveTeam != TEAM_UNASSIGNED )
 		{

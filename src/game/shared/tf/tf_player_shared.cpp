@@ -1116,13 +1116,6 @@ void CTFPlayerShared::AddCond( ETFCond eCond, float flDuration /* = PERMANENT_CO
 	}
 #endif
 
-	// sanity check to prevent servers from adding these conditions when they shouldn't
-	if ( ( eCond == TF_COND_COMPETITIVE_WINNER ) || ( eCond == TF_COND_COMPETITIVE_LOSER ) )
-	{
-		if ( TFGameRules() && !TFGameRules()->ShowMatchSummary() )
-			return;
-	}
-
 	// Which bitfield are we tracking this condition variable in? Which bit within
 	// that variable will we track it as?
 	CONDITION_VARS( cPlayerCond, eCond );
@@ -10610,10 +10603,6 @@ bool CTFPlayer::CanPlayerMove() const
 	if ( GetMoveType() == MOVETYPE_NOCLIP )
 		return true;
 
-	// No one can move when in a final countdown transition.
-	if ( TFGameRules() && TFGameRules()->BInMatchStartCountdown() )
-		return false;
-
 	if ( IsViewingCYOAPDA() )
 		return false;
 
@@ -10630,21 +10619,6 @@ bool CTFPlayer::CanPlayerMove() const
 	}
 
 	bool bInRoundRestart = TFGameRules() && TFGameRules()->InRoundRestart();
-	if ( bInRoundRestart && TFGameRules()->IsCompetitiveMode() )
-	{
-		if ( TFGameRules()->GetRoundsPlayed() > 0 )
-		{
-			if ( gpGlobals->curtime < TFGameRules()->GetPreroundCountdownTime() )
-			{
-				bFreezeOnRestart = true;
-			}
-		}
-		else
-		{
-			bFreezeOnRestart = false;
-		}
-	}
-
 	bool bNoMovement = bInRoundRestart && bFreezeOnRestart;
 
 	return !bNoMovement;
@@ -12909,16 +12883,6 @@ void CTFPlayer::GetActiveSets( CUtlVector<const CEconItemSetDefinition *> *pItem
 //-----------------------------------------------------------------------------
 bool CTFPlayer::CanMoveDuringTaunt()
 {
-
-	if ( TFGameRules() && TFGameRules()->IsCompetitiveMode() )
-	{
-		if ( ( TFGameRules()->GetRoundRestartTime() > -1.f ) && ( (int)( TFGameRules()->GetRoundRestartTime() - gpGlobals->curtime ) <= mp_tournament_readymode_countdown.GetInt() ) )
-			return false;
-
-		if ( TFGameRules()->PlayersAreOnMatchSummaryStage() )
-			return false;
-	}
-
 	if ( m_Shared.InCond( TF_COND_HALLOWEEN_KART ) )
 		return true;
 
@@ -13470,10 +13434,6 @@ bool CTFPlayerShared::IsLoser( void )
 		return true;
 
 	if ( !TFGameRules() )
-		return false;
-
-	// No loser mode in competitive
-	if ( TFGameRules()->IsMatchTypeCompetitive() )
 		return false;
 
 	if ( TFGameRules()->State_Get() != GR_STATE_TEAM_WIN )

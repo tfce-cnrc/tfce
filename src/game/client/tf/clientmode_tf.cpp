@@ -61,7 +61,6 @@
 #include "tf_hud_menu_taunt_selection.h"
 #include "tf_hud_inspectpanel.h"
 #include "engine/IEngineSound.h"
-#include "tf_partyclient.h"
 
 #include "quest_objective_manager.h"
 #include "econ_item_system.h"
@@ -712,7 +711,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		// Make sure they're not doing a dead ringer fake death
 		if ( ( event->GetInt( "death_flags" ) & TF_DEATH_FEIGN_DEATH ) == 0 )
 		{
-			if ( TFGameRules() && ( TFGameRules()->State_Get() == GR_STATE_RND_RUNNING ) && ( TFGameRules()->IsMannVsMachineMode() || TFGameRules()->IsCompetitiveMode() ) )
+			if ( TFGameRules() && ( TFGameRules()->State_Get() == GR_STATE_RND_RUNNING ) && TFGameRules()->IsMannVsMachineMode() )
 			{
 				C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
 				if ( pLocalPlayer )
@@ -867,27 +866,6 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		}
 
 		m_flNextAllowedHighFiveHintTime = 0.0f;
-
-		// Play Sound and flash window if joining a game from a lobby
-		CTFGSLobby *pLobby = GTFGCClientSystem()->GetLobby();
-		if ( pLobby )
-		{
-			engine->FlashWindow();
-
-			{
-				// If minimized, Blink and play noise
-				if ( engine->IsActiveApp() )
-				{
-					vgui::surface()->PlaySound( "ui/vote_started.wav" );
-				}
-				else
-				{
-					char fullpath[ 512 ];
-					g_pFullFileSystem->RelativePathToFullPath( "sound/ui/vote_started.wav", "GAME", fullpath, sizeof( fullpath ) );
-					PlayOutOfGameSound( fullpath );
-				}
-			}
-		}
 
 		m_bPendingRichPresenceUpdate = true;
 	}
@@ -2004,8 +1982,6 @@ void ClientModeTFNormal::UpdateSteamRichPresence() const
 
 	bool bConnected = ( m_eConnectState == k_eConnectState_Connected );
 	bool bConnecting = ( m_eConnectState == k_eConnectState_Connecting );
-	// BConnectedToMatchServer includes the connecting state
-	bool bInMatch = GTFGCClientSystem()->BConnectedToMatchServer( false );
 
 	//
 	// Set 'currentmap'
@@ -2023,43 +1999,12 @@ void ClientModeTFNormal::UpdateSteamRichPresence() const
 	// Set 'connect'
 	//
 	//   The underlying engine calls AdvertiseGame(), so setting it to null is sufficient to get a "+connect <ip>"
-	//   action, but in some cases we may want to direct joiners to the player's party instead (such as main menu, in a
-	//   MM match you cannot directly join)
+	//   action. Note that AdvertiseGame() happens as soon as we begin connecting.
 	//
-	// Note that AdvertiseGame() happens as soon as we begin connecting
-	if ( ( bInMatch || ( !bConnected && !bConnecting ) ) && steamapicontext->SteamUser() )
-	{
-		// If they have an MM match, or if they're just on the menus, direct joiners to join their party, they cannot
-		// join the server directly.
-		CFmtStr strConnect( "+tf_party_request_join_user %llu",
-		                    steamapicontext->SteamUser()->GetSteamID().ConvertToUint64() );
+	engine->SetRichPresenceConnect( nullptr );
 
-		engine->SetRichPresenceConnect( strConnect );
-	}
-	else
-	{
-		// Otherwise, no connect string.  If they're connected, the engine will handle updating this
-		// correctly.
-		engine->SetRichPresenceConnect( nullptr );
-	}
-
-	//
-	// Set 'steam_player_group' and 'steam_player_group_size'
-	//
-	if ( GTFPartyClient()->BHaveActiveParty() )
-	{
-		pSteamFriends->SetRichPresence( "steam_player_group",
-		                                CFmtStr( "party_%llu", GTFPartyClient()->GetActivePartyID() ) );
-		// Only tell steam about online party members, since offline members may still be on steam, but their rich
-		// presence won't attest to their membership in this party.
-		pSteamFriends->SetRichPresence( "steam_player_group_size",
-		                                CFmtStr( "%d", GTFPartyClient()->CountNumOnlinePartyMembers() ) );
-	}
-	else
-	{
-		pSteamFriends->SetRichPresence( "steam_player_group", nullptr );
-		pSteamFriends->SetRichPresence( "steam_player_group_size", nullptr );
-	}
+    pSteamFriends->SetRichPresence( "steam_player_group", nullptr );
+    pSteamFriends->SetRichPresence( "steam_player_group_size", nullptr );
 
 	//
 	// Set 'state'
@@ -2070,63 +2015,14 @@ void ClientModeTFNormal::UpdateSteamRichPresence() const
 	const char *pszState = nullptr;
 	const char *pszMatchGroupLoc = nullptr;
 
-	// Playing -- MM Match
-	if ( bInMatch )
-	{
-		ETFMatchGroup eMatchGroup = GTFGCClientSystem()->GetLiveMatchGroup();
-		auto *pDesc = GetMatchGroupDescription( eMatchGroup );
-		const char *pLoc = pDesc ? pDesc->GetRichPresenceLocToken() : nullptr;
-		if ( pLoc )
-		{
-			pszMatchGroupLoc = pLoc;
-			if ( pszPrettyMap && pszPrettyMap[0] )
-				{ pszState = "PlayingMatchGroup"; }
-			else
-				{ pszState = "LoadingMatchGroup"; }
-		}
-		else
-		{
-			// Nameless match group
-			if ( pszPrettyMap && pszPrettyMap[0] )
-				{ pszState = "PlayingGeneric"; }
-			else
-				{ pszState = "LoadingGeneric"; }
-		}
-	}
-	// Playing -- community server
-	else if ( bConnecting || bConnected )
+	// Playing -- community/ad-hoc server
+	if ( bConnecting || bConnected )
 	{
 		// In a server, but partyclient doesn't know about it -- set community server
 		if ( pszPrettyMap && pszPrettyMap[0] )
 			{ pszState = "PlayingCommunity"; }
 		else
 			{ pszState = "LoadingCommunity"; }
-	}
-	// Main menu -- searching for a match
-	else if ( GTFPartyClient()->BInStandbyQueue() || GTFPartyClient()->BInAnyMatchQueue() )
-	{
-		// If we're searching for just one group, use the more specific message
-		bool bSpecificQueue = ( !GTFPartyClient()->BInStandbyQueue() &&
-		                        GTFPartyClient()->GetNumQueuedMatchGroups() == 1 );
-
-		const char *pMatchLoc = nullptr;
-		if ( bSpecificQueue )
-		{
-			// Set 'matchgrouploc' used for this field
-			ETFMatchGroup eMatchGroup = GTFPartyClient()->GetQueuedMatchGroupByIdx( 0 );
-			auto *pDesc = GetMatchGroupDescription( eMatchGroup );
-			pMatchLoc = pDesc ? pDesc->GetRichPresenceLocToken() : nullptr;
-
-			if ( pMatchLoc )
-				{ pszMatchGroupLoc = pMatchLoc; }
-			else
-				{ bSpecificQueue = false; }
-		}
-
-		if ( bSpecificQueue )
-			{ pszState = "SearchingMatchGroup"; }
-		else
-			{ pszState = "SearchingGeneric"; }
 	}
 	// Main menu -- not searching
 	else
@@ -2145,20 +2041,7 @@ void ClientModeTFNormal::UpdateSteamRichPresence() const
 	//
 	// 'status' field -- used by legacy steam client only right now
 	//
-	// If we're connecting or connected, the source engine called AdvertiseGame() which shows a this-server status we
-	// don't want to override -- except if we're in a match which cannot be ad-hoc joined.
-	wchar_t wzStatus[256] = { 0 };
-	if ( ( bInMatch || ( !bConnecting && !bConnected ) ) &&
-	     BuildRichPresenceStatus( wzStatus, pszState, pszMatchGroupLoc, pszPrettyMap ))
-	{
-			char szStatus[256] = { 0 };
-			V_UnicodeToUTF8( wzStatus, szStatus, sizeof( szStatus ) );
-			pSteamFriends->SetRichPresence( "status", szStatus );
-	}
-	else
-	{
-		pSteamFriends->SetRichPresence( "status", nullptr );
-	}
+	pSteamFriends->SetRichPresence( "status", nullptr );
 }
 
 //----------------------------------------------------------------------------
@@ -2239,12 +2122,7 @@ void ClientModeTFNormal::OnDemoRecordStop()
 	BaseClass::OnDemoRecordStop();
 }
 
-bool ClientModeTFNormal::BCanSendPartyChatMessages() const
-{
-	return GTFPartyClient()->BHaveActiveParty();
-}
-
-bool ClientModeTFNormal::BIsFriendOrPartyMember( C_TFPlayer *pPlayer )
+bool ClientModeTFNormal::BIsFriend( C_TFPlayer *pPlayer )
 {
 	player_info_t pi;
 	if ( !pPlayer || !engine->GetPlayerInfo( pPlayer->entindex(), &pi ) || !pi.friendsID )
@@ -2254,15 +2132,6 @@ bool ClientModeTFNormal::BIsFriendOrPartyMember( C_TFPlayer *pPlayer )
 	EFriendRelationship eRelationship = steamapicontext->SteamFriends()->GetFriendRelationship( targetSteamID );
 	if ( eRelationship == k_EFriendRelationshipFriend )
 		return true;
-
-	if ( GTFPartyClient()->BHaveActiveParty() )
-	{
-		for ( int nSlot = 0; nSlot < GTFPartyClient()->GetNumPartyMembers(); ++nSlot )
-		{
-			if ( targetSteamID == GTFPartyClient()->GetPartyMember( nSlot ) )
-				return true;
-		}
-	}
 
 	return false;
 }

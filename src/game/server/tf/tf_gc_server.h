@@ -12,7 +12,6 @@
 
 //#include "tf_gc_common.h"
 #include "gcsdk/gcclientsdk.h"
-#include "playergroup.h"
 //#include "dota_gamerules.h"
 #include "gc_clientsystem.h"
 #include "tf_gcmessages.h"
@@ -20,14 +19,17 @@
 #include "rtime.h"
 #include "tf_shareddefs.h"
 #include "tf_gc_shared.h"
-#include "tf_lobby_shared.h"
 #include "vote_controller.h"
 
-class CTFGSLobby;
-class CTFParty;
 class CReliableMessageQueue;
 
 #ifdef ENABLE_GC_MATCHMAKING
+
+#include "tf_lobby_shared.h"
+#include "playergroup.h"
+
+class CTFGSLobby;
+class CTFParty;
 
 class CMvMVictoryInfo
 {
@@ -332,7 +334,13 @@ private:
 	float m_flGoldPercentile;
 };
 
+#endif //ENABLE_GC_MATCHMAKING
+
+#ifdef ENABLE_GC_MATCHMAKING
 class CTFGCServerSystem : public CGCClientSystem, public GCSDK::ISharedObjectListener, public IServerGCLobby, public CGameEventListener
+#else
+class CTFGCServerSystem : public CGCClientSystem
+#endif //ENABLE_GC_MATCHMAKING
 {
 	DECLARE_CLASS_GAMEROOT( CTFGCServerSystem, CGCClientSystem );
 
@@ -354,6 +362,22 @@ public:
 
 	void SetHibernation( bool bHibernating );
 	bool ShouldHideServer();
+
+	//
+	// Reliable Messages
+	//
+	const CReliableMessageQueue &ReliableMsgQueue() const { return m_ReliableMsgQueue; }
+	CReliableMessageQueue &ReliableMsgQueue() { return m_ReliableMsgQueue; }
+	bool BPendingReliableMessages() const { return ReliableMsgQueue().NumPendingMessages() > 0; }
+	bool BStalledReliableMessages() const { return ReliableMsgQueue().BStalled(); }
+
+	void ProcessPlayerInventoryRequest( CSteamID steamID, KeyValues* pKVRequest );
+
+	void ClientActive( CSteamID steamIDClient );
+	void ClientConnected( CSteamID steamIDPlayer, edict_t *pEntity );
+	void ClientDisconnected( CSteamID steamIDClient );
+
+#ifdef ENABLE_GC_MATCHMAKING
 
 	// ISharedObjectListener
 	virtual void	SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
@@ -425,10 +449,6 @@ public:
 //	uint32 GetLastMatchID() { return m_unLastMatchID; }
 //	int32 GetLastReplaySalt() { return m_nLastReplaySalt; }
 
-	void ClientActive( CSteamID steamIDClient );
-	void ClientConnected( CSteamID steamIDPlayer, edict_t *pEntity );
-	void ClientDisconnected( CSteamID steamIDClient );
-
 	inline bool IsMMServerModeActive() const { return m_bMMServerMode; }
 
 	void MMServerModeChanged();
@@ -491,16 +511,6 @@ public:
 	// If the match is in a bogus state and has no useful resolution, terminate it and submit a minidump. This usually
 	// just means reboot the match server.
 	void AbortInvalidMatchState();
-
-	//
-	// Reliable Messages
-	//
-	const CReliableMessageQueue &ReliableMsgQueue() const { return m_ReliableMsgQueue; }
-	CReliableMessageQueue &ReliableMsgQueue() { return m_ReliableMsgQueue; }
-	bool BPendingReliableMessages() const { return ReliableMsgQueue().NumPendingMessages() > 0; }
-	bool BStalledReliableMessages() const { return ReliableMsgQueue().BStalled(); }
-
-	void ProcessPlayerInventoryRequest( CSteamID steamID, KeyValues* pKVRequest );
 
 protected:
 
@@ -567,18 +577,12 @@ private:
 	int m_nLastGameServerUpdateSlotsFree;
 	uint32 m_nLastGameServerUpdateLobbyMMVersion;
 
-//	EDOTA_Uploading_Match_Stats m_nUploadingMatchStats;
-//	uint32 m_unLastMatchID;
-//	int32 m_nLastReplaySalt;
-	CSteamID m_ourSteamID;
 	CSteamID m_relayedGameServerSteamID;
 	int m_nParentRelayCount;
 	bool m_bMMServerMode;
 	double m_flTimeBecameEmptyWithLobby;
 	double m_flTimeRequestedLateJoin;
 	bool m_bLateJoinEligible;
-	int m_iSavedVisibleMaxPlayers;
-	bool m_bOverridingVisibleMaxPlayers;
 	bool m_bWaitingForNewMatchID;
 	float m_flWaitingForNewMatchTime;
 	bool m_bCreatingVoteKick = false;
@@ -594,7 +598,13 @@ private:
 
 	CMatchInfo *m_pMatchInfo;
 	float m_timeLastConnectedToGC;
-//	DOTAGameVersion	m_GameVersion;
+
+#endif // #ifdef ENABLE_GC_MATCHMAKING
+
+	CSteamID m_ourSteamID;
+
+    int m_iSavedVisibleMaxPlayers;
+	bool m_bOverridingVisibleMaxPlayers;
 
 	enum EWebapiEquipmentState {
 		kWebapiEquipmentState_Init,
@@ -662,7 +672,5 @@ private:
 };
 
 CTFGCServerSystem *GTFGCClientSystem();
-
-#endif // #ifdef ENABLE_GC_MATCHMAKING
 
 #endif // TF_GC_SERVER_H

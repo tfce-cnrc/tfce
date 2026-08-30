@@ -33,7 +33,6 @@
 #include "tf_playerpanel.h"
 
 #include "tf_gc_client.h"
-#include "tf_lobby_server.h"
 
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
@@ -72,7 +71,6 @@ void CTFPlayerPanel::Reset( void )
 	m_bPrevReady = true;
 	m_iPrevState = GR_STATE_PREGAME;
 	m_bPlayerReadyModeActive = false;
-	m_nGCTeam = TEAM_INVALID;
 }
 
 //-----------------------------------------------------------------------------
@@ -94,26 +92,6 @@ bool CTFPlayerPanel::Update( void )
 	m_bPlayerReadyModeActive = ( !bObserver &&
 								 TFGameRules()->UsePlayerReadyStatusMode() &&
 								 TFGameRules()->State_Get() == GR_STATE_BETWEEN_RNDS );
-
-	CTFGSLobby *pLobby = GTFGCClientSystem()->GetLobby();
-	if ( pLobby )
-	{
-		int idxMember = pLobby->GetMemberIndexBySteamID( m_steamID );
-		if ( idxMember >= 0 )
-		{
-			ConstTFLobbyPlayer member = pLobby->GetMemberDetails( idxMember );
-			// Keep this updated
-			m_nGCTeam = member.GetTeam();
-
-			RTime32 rtLastConnect = member.GetLastConnectTime();
-			if ( !m_iPlayerIndex && rtLastConnect != 0 )
-			{
-				iRespawnWait = CRTime::RTime32DateAdd( rtLastConnect, 180, k_ETimeUnitSecond ) - CRTime::RTime32TimeCur();
-				if ( iRespawnWait <= 0 )
-					iRespawnWait = -1;
-			}
-		}
-	}
 
 	if ( IsVisible() != bVisible )
 	{
@@ -151,14 +129,6 @@ bool CTFPlayerPanel::Update( void )
 					iRespawnWait = (flRespawnAt - gpGlobals->curtime);
 					if ( iRespawnWait <= 0 )
 						iRespawnWait = -1;
-				}
-
-				// Hide class info from the other team?
-				if ( !bObserver && 
-					 TFGameRules()->IsCompetitiveMode() && 
-					 GetTeam() != g_TF_PR->GetTeam( pLocalPlayer->entindex() ) )
-				{
-					iClass = TF_CLASS_UNDEFINED;
 				}
 			}
 
@@ -341,7 +311,6 @@ void CTFPlayerPanel::Setup( int iPlayerIndex, CSteamID steamID, const char *pszP
 		m_steamID = steamID;
 		m_sPlayerName = pszPlayerName;
 		SetDialogVariable( "playername", m_sPlayerName );
-		m_nGCTeam = nLobbyTeam;
 	}
 
 	if ( m_iPlayerIndex > 0 || m_steamID.IsValid() )
@@ -398,11 +367,7 @@ void CTFPlayerPanel::UpdateBorder( void )
 //-----------------------------------------------------------------------------
 int	CTFPlayerPanel::GetTeam( void )
 {
-	if ( m_nGCTeam != TEAM_INVALID && TFGameRules() )
-	{
-		return TFGameRules()->GetGameTeamForGCTeam( (TF_GC_TEAM)m_nGCTeam );
-	}
-	else if ( GetPlayerIndex() && g_TF_PR )
+	if ( GetPlayerIndex() && g_TF_PR )
 	{
 		return  g_TF_PR->GetTeam( GetPlayerIndex() );
 	}

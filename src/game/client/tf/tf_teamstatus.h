@@ -1,6 +1,6 @@
 //========= Copyright Valve Corporation, All rights reserved. ============//
 //
-// Purpose: 
+// Purpose: Team status bar visible at top of screen beside timer(s)
 //
 // $NoKeywords: $
 //=============================================================================//

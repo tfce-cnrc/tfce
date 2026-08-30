@@ -70,9 +70,6 @@ protected:
 	bool					m_bPrevReady;
 	int						m_iPrevState;
 	bool					m_bPlayerReadyModeActive;
-	int						m_nGCTeam;
 };
-
-
 
 #endif // TF_PLAYERPANEL_H
