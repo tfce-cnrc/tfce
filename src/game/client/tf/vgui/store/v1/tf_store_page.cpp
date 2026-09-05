@@ -8,7 +8,6 @@
 #include "cbase.h"
 #include "store/v1/tf_store_page.h"
 #include "store/v1/tf_store_preview_item.h"
-#include "c_tf_freeaccount.h"
 #include "store/store_panel.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
