@@ -35,7 +35,6 @@
 #include "charinfo_loadout_subpanel.h"
 #include "item_selection_criteria.h"
 #include "rtime.h"
-#include "c_tf_freeaccount.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
@@ -697,7 +696,7 @@ void CCraftingPanel::UpdateCraftButton( void )
 		if ( !pRecipeDef )
 			return;
 
-		bAllowedToUse = ( !IsFreeTrialAccount() || !pRecipeDef->IsPremiumAccountOnly() );
+		bAllowedToUse = true;
 	}
 
 	if ( m_pCraftButton )

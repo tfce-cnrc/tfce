@@ -13,7 +13,6 @@
 #include "rtime.h"
 #include "tf_gcmessages.h"
 #include "econ_notifications.h"
-#include "c_tf_freeaccount.h"
 #include "econ_gcmessages.h"
 #include "econ_item_inventory.h"
 #include "gcsdk/gcclient.h"
@@ -398,11 +397,6 @@ void CHudMainMenuOverride::FireGameEvent( IGameEvent *event )
 		UpdatePromotionalCodes();
 
 		LoadCharacterImageFile();
-
-		if ( NeedsToChooseMostHelpfulFriend() )
-		{
-			NotifyNeedsToChooseMostHelpfulFriend();
-		}
 	}
 }
 
@@ -696,15 +690,6 @@ void CHudMainMenuOverride::LoadCharacterImageFile( void )
 		if ( vecUseableCharacters.IsValidIndex( m_iCharacterImageIdx ) )
 		{
 			KeyValues *pCharacter = vecUseableCharacters[m_iCharacterImageIdx];
-
-			if ( IsFreeTrialAccount( ) && GetQuestMapPanel()->IsVisible() )
-			{
-				const char* text = pCharacter->GetString( "store_text" );
-				if ( text )
-				{
-					StartHighlightAnimation( MMHA_STORE )->SetDialogVariable( "highlighttext", g_pVGuiLocalize->Find( text ) );
-				}
-			}
 
 			const char* image_name = pCharacter->GetString( "image" );
 			m_pCharacterImagePanel->SetImage( image_name );

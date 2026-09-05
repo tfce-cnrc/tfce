@@ -26,7 +26,6 @@
 
 #ifdef TF_CLIENT_DLL
 #include "tf_mapinfo.h"
-#include "c_tf_freeaccount.h"
 #include "tf_hud_statpanel.h"
 #include "rtime.h"
 #include "item_ad_panel.h"
@@ -490,13 +489,6 @@ void CStorePanel::OnCommand( const char *command )
 		{
 			engine->ClientCmd_Unrestricted( "gameui_hide" );
 		}
-		
-#ifdef TF_CLIENT_DLL
-		if ( IsFreeTrialAccount() )
-		{
-			InventoryManager()->CheckForRoomAndForceDiscard();
-		}
-#endif
 	}
 	else if ( !Q_stricmp( command, "back" ) )
 	{

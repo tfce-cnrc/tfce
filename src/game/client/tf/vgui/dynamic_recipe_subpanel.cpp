@@ -36,7 +36,6 @@
 #include "charinfo_loadout_subpanel.h"
 #include "item_selection_criteria.h"
 #include "rtime.h"
-#include "c_tf_freeaccount.h"
 #include "econ_dynamic_recipe.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

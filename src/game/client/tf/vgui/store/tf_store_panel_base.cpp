@@ -11,7 +11,6 @@
 #include "iclientmode.h"
 #include "econ_item_system.h"
 #include "econ_notifications.h"
-#include "c_tf_freeaccount.h"
 #include <vgui_controls/AnimationController.h>
 #include "charinfo_armory_subpanel.h"
 #include "backpack_panel.h"
@@ -111,17 +110,6 @@ void CTFBaseStorePanel::OnThink()
 //-----------------------------------------------------------------------------
 void CTFBaseStorePanel::PostTransactionCompleted( void )
 {
-	// pop this dialog up
-	if ( NeedsToChooseMostHelpfulFriend() )
-	{
-		// update main menu
-		IGameEvent *event = gameeventmanager->CreateEvent( "store_pricesheet_updated" );
-		if ( event )
-		{
-			gameeventmanager->FireEventClientSide( event );
-		}
-	}
-
 	EconUI()->GetBackpackPanel()->CheckForQuickOpenKey();
 }
 

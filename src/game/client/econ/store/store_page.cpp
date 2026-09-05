@@ -25,7 +25,6 @@
 
 #ifdef TF_CLIENT_DLL
 #include "c_tf_gamestats.h"
-#include "c_tf_freeaccount.h"
 #endif // TF_CLIENT_DLL
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -1000,12 +999,8 @@ void CStorePage::PerformLayout( void )
 
 		int iPriceThreshold = pPromotion->m_rgusPriceThreshold[ eCurrency ];
 		MakeMoneyString( wszPriceThreshold, ARRAYSIZE( wszPriceThreshold ), iPriceThreshold, EconUI()->GetStorePanel()->GetCurrency() );
-		bool bIsFreeTrial = false;
-#ifdef TF_CLIENT_DLL
-		bIsFreeTrial = IsFreeTrialAccount();
-#endif
-		const char *pszLocString = bIsFreeTrial ? "#Store_FreeTrial_BonusText" : "#Store_Promotion_SpendForGift";
-		const char *pszElementName = bIsFreeTrial ? "BonusTextLabel" : "PromotionLabel_BonusItem";
+		const char *pszLocString = "#Store_Promotion_SpendForGift";
+		const char *pszElementName = "PromotionLabel_BonusItem";
 				
 		g_pVGuiLocalize->ConstructString_safe( wszText, g_pVGuiLocalize->Find( pszLocString ), 1, wszPriceThreshold );
 		CExLabel *pPromotionText = dynamic_cast< CExLabel* >( FindChildByName( pszElementName, true ) );
@@ -2134,19 +2129,6 @@ void CStorePage::UpdateBackpackLabel( void )
 		wchar_t wszCartCount[16];
 		_snwprintf( wszCartCount, ARRAYSIZE( wszCartCount ), L"%d", iItemsInCart );
 
-#if defined( TF_CLIENT_DLL )
-		if ( IsFreeTrialAccount() )
-		{
-			wchar_t wszUpgradeSlotCount[16];
-			_snwprintf( wszUpgradeSlotCount, ARRAYSIZE( wszUpgradeSlotCount ), L"%d", DEFAULT_NUM_BACKPACK_SLOTS - DEFAULT_NUM_BACKPACK_SLOTS_FREE_TRIAL_ACCOUNT );
-
-			// We're a free trial account so we show the number of backpack slots we really have,
-			// the number of slots we get as a bonus when purchasing, and then the number of items
-			// in our cart.
-			g_pVGuiLocalize->ConstructString_safe( wszLocalized, g_pVGuiLocalize->Find( "#Store_FreeBackpackSpace_WithCartItems_WithUpgrade" ), 3, wszBackpackSlotCount, wszCartCount, wszUpgradeSlotCount );
-		}
-		else
-#endif // defined( TF_CLIENT_DLL )
 		{
 			// We aren't a free trial account, so there is no account upgrade included in
 			// this purchase, so fall back to showing the number of items in our cart.
