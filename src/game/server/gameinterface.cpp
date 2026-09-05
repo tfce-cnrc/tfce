@@ -96,7 +96,7 @@
 #include "tf/tf_gc_server.h"
 #include "tf_gamerules.h"
 #include "player_vs_environment/tf_population_manager.h"
-#include "workshop/maps_workshop.h"
+#include "maps_workshop.h"
 #endif
 
 #ifdef USE_NAV_MESH
@@ -1761,11 +1761,7 @@ void CServerGameDLL::InvalidateMdlCache()
 IServerGCLobby *CServerGameDLL::GetServerGCLobby()
 {
 #ifdef TF_DLL
-#ifdef ENABLE_GC_MATCHMAKING
-	return GTFGCClientSystem();
-#else
 	return NULL;
-#endif // ENABLE_GC_MATCHMAKING
 #else	
 	return NULL;
 #endif

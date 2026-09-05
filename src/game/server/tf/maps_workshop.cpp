@@ -3,7 +3,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "maps_workshop.h"
-#include "workshop/ugc_utils.h"
+#include "ugc_utils.h"
 
 #include "tf_gamerules.h"
 
