@@ -22,7 +22,6 @@
 #include "c_tf_gamestats.h"
 #include "tf_gamerules.h"
 #include "tf_item_tools.h"
-#include "c_tf_freeaccount.h"
 #include "tf_item_powerup_bottle.h"
 #include "tf_weapon_grapplinghook.h"
 
@@ -411,12 +410,6 @@ void CEconTool_BackpackExpander::OnClientUseConsumable( CEconItemView *pItem, vg
 		ShowMessageBox( "#TF_UseBackpackExpanderFail_Title",  "#TF_UseBackpackExpanderFail_Text", "#GameUI_OK" );
 		return;
 	}
-	// Free Trials can use expanders but max out at a smaller value since premium gains a bunch of free slots
-	if ( IsFreeTrialAccount() && unNewNumSlots > MAX_NUM_BACKPACK_SLOTS - (DEFAULT_NUM_BACKPACK_SLOTS - DEFAULT_NUM_BACKPACK_SLOTS_FREE_TRIAL_ACCOUNT) )
-	{
-		ShowMessageBox( "#TF_UseBackpackExpanderFail_Title",  "#TF_UseBackpackExpanderFail_Text", "#GameUI_OK" );
-		return;
-	}
 	
 	CTFGenericConfirmDialog *pDialog = ShowConfirmDialog( "#TF_UseBackpackExpander_Title", "#TF_UseBackpackExpander_Text", 
 														  "#GameUI_OK", "#Cancel", 
@@ -439,12 +432,10 @@ void CEconTool_AccountUpgradeToPremium::OnClientUseConsumable( CEconItemView *pI
 	Assert( pItem );
 
 	// if the account is already premium, abort here
-	if ( !IsFreeTrialAccount() )
-	{
-		ShowMessageBox( "#TF_UseAccountUpgradeToPremiumFail_Title",  "#TF_UseAccountUpgradeToPremiumFail_Text", "#GameUI_OK" );
-		return;
-	}
+    ShowMessageBox( "#TF_UseAccountUpgradeToPremiumFail_Title",  "#TF_UseAccountUpgradeToPremiumFail_Text", "#GameUI_OK" );
+    return;
 
+    /*
 	// show a confirmation dialog to make sure they want to consume the charge
 	CTFGenericConfirmDialog *pDialog = ShowConfirmDialog( "#TF_UseAccountUpgradeToPremium_Title", "#TF_UseAccountUpgradeToPremium_Text", 
 														  "#GameUI_OK", "#Cancel", 
@@ -454,6 +445,7 @@ void CEconTool_AccountUpgradeToPremium::OnClientUseConsumable( CEconItemView *pI
 	_snwprintf( wszUsesLeft, ARRAYSIZE(wszUsesLeft), L"%d", pItem->GetItemQuantity() );
 	pDialog->AddStringToken( "uses_left", wszUsesLeft );
 	pDialog->SetContext( new CUseItemConfirmContext( pItem, kServerPlayers_DontSend ) );
+	*/
 }
 
 //-----------------------------------------------------------------------------

@@ -21,7 +21,6 @@
 #include "backpack_panel.h"
 
 #ifdef TF_CLIENT_DLL
-#include "c_tf_freeaccount.h"
 #include "clientmode_tf.h"
 #include "quest_log_panel.h"
 #endif
@@ -705,14 +704,6 @@ void CItemDiscardPanel::ShowPanel(bool bShow)
 
 	SetMouseInputEnabled( bShow );
 	SetVisible( bShow );
-
-#ifdef TF_CLIENT_DLL
-	// If the player made room and is a trial account, suggest that they upgrade to get more space.
-	if ( bShow && IsFreeTrialAccount() )
-	{
-		ShowUpgradeMessageBox( "#TF_TrialNeedSpace_Title", "#TF_TrialNeedSpace_Text" );
-	}
-#endif
 }
 
 //-----------------------------------------------------------------------------
