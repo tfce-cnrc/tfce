@@ -9,7 +9,6 @@
 #define BASECOMBATCHARACTER_H
 
 #include <limits.h>
-#include "weapon_proficiency.h"
 
 #ifdef _WIN32
 #pragma once
@@ -29,7 +28,6 @@
 #endif // TF_DLL
 
 class CNavArea;
-class CScriptedTarget;
 typedef CHandle<CBaseCombatWeapon> CBaseCombatWeaponHandle;
 
 // -------------------------------------
@@ -339,9 +337,6 @@ public:
 	CBaseCombatWeapon*	GetWeapon( int i ) const;
 	bool				RemoveWeapon( CBaseCombatWeapon *pWeapon );
 	virtual void		RemoveAllWeapons();
-	WeaponProficiency_t GetCurrentWeaponProficiency() { return m_CurrentWeaponProficiency; }
-	void				SetCurrentWeaponProficiency( WeaponProficiency_t iProficiency ) { m_CurrentWeaponProficiency = iProficiency; }
-	virtual WeaponProficiency_t CalcWeaponProficiency( CBaseCombatWeapon *pWeapon );
 	virtual	Vector		GetAttackSpread( CBaseCombatWeapon *pWeapon, CBaseEntity *pTarget = NULL );
 	virtual	float		GetSpreadBias(  CBaseCombatWeapon *pWeapon, CBaseEntity *pTarget );
 	virtual void		DoMuzzleFlash();
@@ -456,8 +451,6 @@ private:
 	void ThrowDirForWeaponStrip( CBaseCombatWeapon *pWeapon, const Vector &vecForward, Vector *pVecThrowDir );
 	void DropWeaponForWeaponStrip( CBaseCombatWeapon *pWeapon, const Vector &vecForward, const QAngle &vecAngles, float flDiameter );
 
-	friend class CScriptedTarget; // needs to access GetInteractionID()
-	
 	static int					m_lastInteraction;	// Last registered interaction #
 	static Relationship_t**		m_DefaultRelationship;
 
@@ -465,10 +458,6 @@ private:
 	int					m_LastHitGroup;			// the last body region that took damage
 	float				m_flDamageAccumulator;	// so very small amounts of damage do not get lost.
 	int					m_iDamageCount;			// # of times NPC has been damaged.  used for tracking 1-shot kills.
-	
-	// Weapon proficiency gets calculated each time an NPC changes his weapon, and then
-	// cached off as the CurrentWeaponProficiency.
-	WeaponProficiency_t m_CurrentWeaponProficiency;
 
 	// ---------------
 	//  Relationships

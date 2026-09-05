@@ -1808,22 +1808,6 @@ const Vector& CBaseCombatWeapon::GetBulletSpread( void )
 }
 
 //-----------------------------------------------------------------------------
-const WeaponProficiencyInfo_t *CBaseCombatWeapon::GetProficiencyValues()
-{
-	static WeaponProficiencyInfo_t defaultWeaponProficiencyTable[] =
-	{
-		{ 1.0, 1.0	},
-		{ 1.0, 1.0	},
-		{ 1.0, 1.0	},
-		{ 1.0, 1.0	},
-		{ 1.0, 1.0	},
-	};
-
-	COMPILE_TIME_ASSERT( ARRAYSIZE(defaultWeaponProficiencyTable) == WEAPON_PROFICIENCY_PERFECT + 1);
-	return defaultWeaponProficiencyTable;
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: Base class default for getting firerate
 // Input  :
 // Output :
