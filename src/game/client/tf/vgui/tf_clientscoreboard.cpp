@@ -1118,10 +1118,6 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 		return;
 
 	int localteam = pLocalTFPlayer->GetTeamNumber();
-	if ( pLocalTFPlayer->m_bIsCoaching && pLocalTFPlayer->m_hStudent )
-	{
-		localteam = pLocalTFPlayer->m_hStudent->GetTeamNumber();
-	}
 
 	bool bMadeSelection = false;
 
@@ -1474,8 +1470,6 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 //-----------------------------------------------------------------------------
 void CTFClientScoreBoardDialog::UpdateSpectatorList()
 {
-	char szCoachList[512] = "" ;
-	int nCoaches = 0;
 	char szSpectatorList[512] = "" ;
 	int nSpectators = 0;
 	for( int playerIndex = 1 ; playerIndex <= MAX_PLAYERS; playerIndex++ )
@@ -1483,40 +1477,17 @@ void CTFClientScoreBoardDialog::UpdateSpectatorList()
 		if ( ShouldShowAsSpectator( playerIndex ) )
 		{
 			C_TFPlayer *pPlayer = (C_TFPlayer*)UTIL_PlayerByIndex( playerIndex );
-			if ( pPlayer && pPlayer->m_bIsCoaching && pPlayer->m_hStudent )
-			{
-				if ( nCoaches > 0 )
-				{
-					Q_strncat( szCoachList, ", ", ARRAYSIZE( szCoachList ) );
-				}
+            if ( nSpectators > 0 )
+            {
+                Q_strncat( szSpectatorList, ", ", ARRAYSIZE( szSpectatorList ) );
+            }
 
-				Q_strncat( szCoachList, g_PR->GetPlayerName( playerIndex ), ARRAYSIZE( szCoachList ) );
-				nCoaches++;
-			}
-			else
-			{
-				if ( nSpectators > 0 )
-				{
-					Q_strncat( szSpectatorList, ", ", ARRAYSIZE( szSpectatorList ) );
-				}
-
-				Q_strncat( szSpectatorList, g_PR->GetPlayerName( playerIndex ), ARRAYSIZE( szSpectatorList ) );
-				nSpectators++;
-			}
+            Q_strncat( szSpectatorList, g_PR->GetPlayerName( playerIndex ), ARRAYSIZE( szSpectatorList ) );
+            nSpectators++;
 		}
 	}
 
 	wchar_t wzText[512] = L"";
-	if ( nCoaches > 0 )
-	{
-		const char *pchFormat = ( 1 == nCoaches ? "#ScoreBoard_Coach" : "#ScoreBoard_Coaches" );
-
-		wchar_t wzCount[16];
-		wchar_t wzList[1024];
-		_snwprintf( wzCount, ARRAYSIZE( wzCount ), L"%i", nCoaches );
-		g_pVGuiLocalize->ConvertANSIToUnicode( szCoachList, wzList, sizeof( wzList ) );
-		g_pVGuiLocalize->ConstructString_safe( wzText, g_pVGuiLocalize->Find( pchFormat), 2, wzCount, wzList );
-	}
 	if ( nSpectators > 0 )
 	{
 		const char *pchFormat = ( 1 == nSpectators ? "#ScoreBoard_Spectator" : "#ScoreBoard_Spectators" );
@@ -1527,10 +1498,6 @@ void CTFClientScoreBoardDialog::UpdateSpectatorList()
 		_snwprintf( wzSpectatorCount, ARRAYSIZE( wzSpectatorCount ), L"%i", nSpectators );
 		g_pVGuiLocalize->ConvertANSIToUnicode( szSpectatorList, wzSpectatorList, sizeof( wzSpectatorList ) );
 		g_pVGuiLocalize->ConstructString_safe( wzSpectatorText, g_pVGuiLocalize->Find( pchFormat), 2, wzSpectatorCount, wzSpectatorList );
-		if ( nCoaches > 0 )
-		{
-			V_wcscat_safe( wzText, L". " );
-		}
 		V_wcscat_safe( wzText, wzSpectatorText );
 	}
 
