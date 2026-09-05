@@ -1,6 +1,4 @@
 //-----------------------------------------------------------------------------
-//	SERVER_TF.VPC
-//
 //	Project Script
 //-----------------------------------------------------------------------------
 
@@ -18,7 +16,9 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories	"$BASE;.\tf;.\tf\vgui;$SRCDIR\statemachine;$SRCDIR\game\shared\tf"
-		$PreprocessorDefinitions		"$BASE;TF_DLL;GLOWS_ENABLE;USE_DYNAMIC_ASSET_LOADING;NEXT_BOT"
+		$PreprocessorDefinitions		"$BASE;GLOWS_ENABLE;USE_DYNAMIC_ASSET_LOADING;NEXT_BOT"
+		// TODO: Replace `TF_DLL` with `SERVER_DLL`
+		$PreprocessorDefinitions		"$BASE;TF_DLL"
 		$PreprocessorDefinitions		"$BASE;DISABLE_GC_CONNECTION;DISABLE_IN_SOURCESDK;INVENTORY_VIA_WEBAPI"
 	}
 }
@@ -98,10 +98,10 @@ $Project "Server (TF)"
 
 		$Folder "Steam Workshop"
 		{
-			$File	"$SRCDIR\game\shared\workshop\ugc_utils.h"
-			$File	"$SRCDIR\game\shared\workshop\ugc_utils.cpp"
-			$File	"$SRCDIR\game\server\tf\workshop\maps_workshop.h"
-			$File	"$SRCDIR\game\server\tf\workshop\maps_workshop.cpp"
+			$File	"$SRCDIR\game\shared\ugc_utils.h"
+			$File	"$SRCDIR\game\shared\ugc_utils.cpp"
+			$File	"$SRCDIR\game\server\tf\maps_workshop.h"
+			$File	"$SRCDIR\game\server\tf\maps_workshop.cpp"
 		}
 
 		$Folder	"TF"

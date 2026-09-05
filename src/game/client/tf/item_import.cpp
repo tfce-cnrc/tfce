@@ -36,14 +36,14 @@
 #include "tf_item_inventory.h"
 #include "c_tf_player.h"
 #include "confirm_dialog.h"
-#include "steampublishedfiles/publish_file_dialog.h"
+#include "publish_file_dialog.h"
 #include "vgui/store/v2/tf_store_preview_item2.h"
 #include "vgui/tf_playermodelpanel.h"
 #include "bone_setup.h"
 
 #include "scenefilecache/ISceneFileCache.h"
 
-#include "workshop/item_import.h"
+#include "item_import.h"
 
 #include "choreoscene.h"
 #include "choreoactor.h"

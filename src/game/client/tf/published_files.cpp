@@ -19,7 +19,7 @@
 #include <vgui_controls/FileOpenDialog.h>
 
 
-#include "steampublishedfiles/publish_file_dialog.h"
+#include "publish_file_dialog.h"
 
 #include "tier1/checksum_crc.h"
 
