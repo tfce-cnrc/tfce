@@ -16,7 +16,6 @@
 #include "soundflags.h"
 #include "weapon_parse.h"
 #include "baseviewmodel_shared.h"
-#include "weapon_proficiency.h"
 #include "utlmap.h"
 
 #if defined( CLIENT_DLL )
@@ -286,8 +285,6 @@ public:
 	// Bullet launch information
 	virtual int				GetBulletType( void );
 	virtual const Vector&	GetBulletSpread( void );
-	virtual Vector			GetBulletSpread( WeaponProficiency_t proficiency )		{ return GetBulletSpread(); }
-	virtual float			GetSpreadBias( WeaponProficiency_t proficiency )			{ return 1.0; }
 	virtual float			GetFireRate( void );
 	virtual int				GetMinBurst() { return 1; }
 	virtual int				GetMaxBurst() { return 1; }
@@ -296,7 +293,6 @@ public:
 	virtual int				GetRandomBurst() { return random->RandomInt( GetMinBurst(), GetMaxBurst() ); }
 	virtual void			WeaponSound( WeaponSound_t sound_type, float soundtime = 0.0f );
 	virtual void			StopWeaponSound( WeaponSound_t sound_type );
-	virtual const WeaponProficiencyInfo_t *GetProficiencyValues();
 
 	// Autoaim
 	virtual float			GetMaxAutoAimDeflection() { return 0.99f; }

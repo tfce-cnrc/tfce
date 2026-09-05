@@ -78,7 +78,6 @@ BEGIN_DATADESC( CBaseCombatCharacter )
 	DEFINE_FIELD( m_LastHitGroup, FIELD_INTEGER ),
 	DEFINE_FIELD( m_flDamageAccumulator, FIELD_FLOAT ),
 	DEFINE_INPUT( m_impactEnergyScale, FIELD_FLOAT, "physdamagescale" ),
-	DEFINE_FIELD( m_CurrentWeaponProficiency, FIELD_INTEGER),
 
 	DEFINE_UTLVECTOR( m_Relationship,	FIELD_EMBEDDED),
 
@@ -1793,16 +1792,6 @@ void CBaseCombatCharacter::Weapon_Equip( CBaseCombatWeapon *pWeapon )
 		}
 	}
 
-	WeaponProficiency_t proficiency;
-	proficiency = CalcWeaponProficiency( pWeapon );
-	
-	if( weapon_showproficiency.GetBool() != 0 )
-	{
-		Msg("%s equipped with %s, proficiency is %s\n", GetClassname(), pWeapon->GetClassname(), GetWeaponProficiencyName( proficiency ) );
-	}
-
-	SetCurrentWeaponProficiency( proficiency );
-
 	// Pass the lighting origin over to the weapon if we have one
 	pWeapon->SetLightingOriginRelative( GetLightingOriginRelative() );
 
@@ -2856,16 +2845,12 @@ void CBaseCombatCharacter::SetActiveWeapon( CBaseCombatWeapon *pNewWeapon )
 //-----------------------------------------------------------------------------
 Vector CBaseCombatCharacter::GetAttackSpread( CBaseCombatWeapon *pWeapon, CBaseEntity *pTarget )
 {
-	if ( pWeapon )
-		return pWeapon->GetBulletSpread(GetCurrentWeaponProficiency());
 	return VECTOR_CONE_15DEGREES;
 }
 
 //-----------------------------------------------------------------------------
 float CBaseCombatCharacter::GetSpreadBias( CBaseCombatWeapon *pWeapon, CBaseEntity *pTarget )
 {
-	if ( pWeapon )
-		return pWeapon->GetSpreadBias(GetCurrentWeaponProficiency());
 	return 1.0;
 }
 
@@ -2895,14 +2880,6 @@ bool CBaseCombatCharacter::IsGlowEffectActive( void )
 	return m_bGlowEnabled;
 }
 #endif // GLOWS_ENABLE
-
-//-----------------------------------------------------------------------------
-// Assume everyone is average with every weapon. Override this to make exceptions.
-//-----------------------------------------------------------------------------
-WeaponProficiency_t CBaseCombatCharacter::CalcWeaponProficiency( CBaseCombatWeapon *pWeapon )
-{
-	return WEAPON_PROFICIENCY_AVERAGE;
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
