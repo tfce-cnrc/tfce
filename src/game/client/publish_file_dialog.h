@@ -21,7 +21,7 @@
 #include "steam/steam_api.h"
 #include "utlmap.h"
 #include "bitmap/bitmap.h"
-#include "workshop/ugc_utils.h"
+#include "ugc_utils.h"
 
 struct PublishedFileDetails_t
 {

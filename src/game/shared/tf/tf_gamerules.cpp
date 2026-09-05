@@ -112,7 +112,7 @@
 	#include "entity_halloween_pickup.h"
 	#include "entity_rune.h"
 	#include "func_powerupvolume.h"
-	#include "workshop/maps_workshop.h"
+	#include "maps_workshop.h"
 	#include "tf_passtime_logic.h"
 	#include "cdll_int.h"
 	#include "halloween/halloween_gift_spawn_locations.h"

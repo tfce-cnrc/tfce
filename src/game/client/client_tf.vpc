@@ -1,6 +1,4 @@
 //-----------------------------------------------------------------------------
-//	CLIENT_TF.VPC
-//
 //	Project Script
 //-----------------------------------------------------------------------------
 
@@ -21,7 +19,9 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories	".\tf;.\tf\vgui;..\statemachine;$SRCDIR\game\shared\tf;$SRCDIR\gcsdk\steamextra;$BASE;.\econ"
-		$PreprocessorDefinitions		"$BASE;TF_CLIENT_DLL;USES_ECON_ITEMS;ENABLE_GC_MATCHMAKING;GLOWS_ENABLE;USE_DYNAMIC_ASSET_LOADING;VOTING_ENABLED;NEXT_BOT"
+		$PreprocessorDefinitions		"$BASE;USES_ECON_ITEMS;GLOWS_ENABLE;USE_DYNAMIC_ASSET_LOADING;VOTING_ENABLED;NEXT_BOT"
+		// TODO: Replace `TF_CLIENT_DLL` with `CLIENT_DLL`
+		$PreprocessorDefinitions		"$BASE;TF_CLIENT_DLL"
 		$PreprocessorDefinitions		"$BASE;WORKSHOP_IMPORT_ENABLED" [$WORKSHOP_IMPORT_ENABLE]
 		$PreprocessorDefinitions		"$BASE;DISABLE_GC_CONNECTION;DISABLE_IN_SOURCESDK;INVENTORY_VIA_WEBAPI"
 	}
@@ -642,13 +642,13 @@ $Project "Client (TF)"
 
 			$Folder "Steam Workshop"
 			{
-				$File	"$SRCDIR\game\shared\workshop\ugc_utils.h"
-				$File	"$SRCDIR\game\shared\workshop\ugc_utils.cpp"
-				$File	"$SRCDIR\game\client\steampublishedfiles\publish_file_dialog.h"
-				$File	"$SRCDIR\game\client\steampublishedfiles\publish_file_dialog.cpp"
-				$File	"$SRCDIR\game\client\tf\workshop\published_files.cpp"
-				$File	"$SRCDIR\game\client\tf\workshop\item_import.h"           [$WORKSHOP_IMPORT_ENABLE]
-				$File	"$SRCDIR\game\client\tf\workshop\item_import.cpp"         [$WORKSHOP_IMPORT_ENABLE]
+				$File	"$SRCDIR\game\shared\ugc_utils.h"
+				$File	"$SRCDIR\game\shared\ugc_utils.cpp"
+				$File	"$SRCDIR\game\client\publish_file_dialog.h"
+				$File	"$SRCDIR\game\client\publish_file_dialog.cpp"
+				$File	"$SRCDIR\game\client\tf\published_files.cpp"
+				$File	"$SRCDIR\game\client\tf\item_import.h"           [$WORKSHOP_IMPORT_ENABLE]
+				$File	"$SRCDIR\game\client\tf\item_import.cpp"         [$WORKSHOP_IMPORT_ENABLE]
 				$File	"$SRCDIR\game\client\bsp_utils.cpp"
 				$File	"$SRCDIR\game\client\bsp_utils.h"
 			}

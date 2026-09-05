@@ -21,10 +21,10 @@
 
 #include "icommandline.h"
 #include "publish_file_dialog.h"
-#include "workshop/ugc_utils.h"
+#include "ugc_utils.h"
 
 #ifdef TF_CLIENT_DLL
-#include "../server/tf/workshop/maps_workshop.h"
+#include "../server/tf/maps_workshop.h"
 #endif // TF_CLIENT_DLL
 
 #include "steam/steam_api.h"
