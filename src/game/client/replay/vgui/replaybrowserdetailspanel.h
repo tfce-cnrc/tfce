@@ -187,23 +187,6 @@ private:
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-class CYouTubeInfoPanel : public CBaseDetailsPanel
-{
-	DECLARE_CLASS_SIMPLE( CYouTubeInfoPanel, CBaseDetailsPanel );
-public:
-	CYouTubeInfoPanel( Panel *pParent );
-
-	virtual void PerformLayout();
-
-	void SetInfo( const wchar_t *pInfo );
-
-private:
-	CKeyValueLabelPanel		*m_pLabels;
-};
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 class CTitleEditPanel : public EditablePanel
 {
 	DECLARE_CLASS_SIMPLE( CTitleEditPanel, EditablePanel );
@@ -379,7 +362,6 @@ private:
 //-----------------------------------------------------------------------------
 class IReplayItemManager;
 class CConfirmDialog;
-class CYouTubeGetStatsHandler;
 
 class CReplayDetailsPanel : public EditablePanel
 {
@@ -427,7 +409,6 @@ public:
 	CDominationsPanel	*m_pDominationsPanel;		// Dominations
 	CBasicLifeInfoPanel *m_pBasicInfoPanel;			// Killed by, map, life
 	CKillsPanel			*m_pKillsPanel;				// # kills, kill class icons
-	CYouTubeInfoPanel	*m_pYouTubeInfoPanel;			// YouTube Info
 	CCutsPanel			*m_pCutsPanel;				// Buttons for performances
 	CUtlVector< CBaseDetailsPanel* >	m_vecInfoPanels;	// List of panels on the right
 	CTitleEditPanel		*m_pTitleEditPanel;
@@ -444,7 +425,6 @@ public:
 	ReplayHandle_t		m_hReplay;
 	IReplayItemManager	*m_pItemManager;
 	int					m_iSelectedPerformance;		// Which performance to play/render/delete
-	CYouTubeGetStatsHandler *m_pYouTubeResponseHandler;
 	vgui::FileOpenDialog *m_hExportMovieDialog;
 
 private:
