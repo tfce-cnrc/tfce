@@ -12,8 +12,10 @@
 
 #include "basetypes.h"
 #include "mathlib/vector.h"
-#include "smoke_fog_overlay_shared.h"
 
+#define SMOKEGRENADE_PARTICLERADIUS	80
+#define SMOKEPARTICLE_OVERLAP		20
+#define SMOKEPARTICLE_SIZE			80
 
 #define ROTATION_SPEED				0.1
 #define TRADE_DURATION_MIN			10
