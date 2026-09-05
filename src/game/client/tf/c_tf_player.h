@@ -650,10 +650,7 @@ public:
 	CNetworkHandle( C_TFItem, m_hItem );
 
 	CNetworkHandle( C_TFWeaponBase, m_hOffHandWeapon );
-	CNetworkHandle( C_TFPlayer, m_hCoach );
-	CNetworkHandle( C_TFPlayer, m_hStudent );
 
-	CGlowObject		*m_pStudentGlowEffect;
 	CGlowObject		*m_pPowerupGlowEffect;
 
 	int				m_iOldPlayerClass;	// Used to detect player class changes

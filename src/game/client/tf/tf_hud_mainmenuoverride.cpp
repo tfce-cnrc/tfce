@@ -594,15 +594,12 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 	};
 
 	lambdaAddTooltip( "CommentaryButton", "#MMenu_Tooltip_Commentary" );
-	lambdaAddTooltip( "CoachPlayersButton", "#MMenu_Tooltip_Coach" );
 	lambdaAddTooltip( "ReportBugButton", "#MMenu_Tooltip_ReportBug" );
-	lambdaAddTooltip( "AchievementsButton", "#MMenu_Tooltip_Achievements" );
 	lambdaAddTooltip( "NewUserForumsButton", "#MMenu_Tooltip_NewUserForum" );
 	lambdaAddTooltip( "ReplayButton", "#MMenu_Tooltip_Replay" );
 	lambdaAddTooltip( "WorkshopButton", "#MMenu_Tooltip_Workshop" );
 	lambdaAddTooltip( "SettingsButton", "#MMenu_Tooltip_Options" );
 	lambdaAddTooltip( "TF2SettingsButton", "#MMenu_Tooltip_AdvOptions" );
-
 
 	LoadCharacterImageFile();
 
