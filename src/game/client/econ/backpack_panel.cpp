@@ -35,7 +35,6 @@
 #include "character_info_panel.h"
 #include "trading_start_dialog.h"
 #include "vgui_controls/MenuItem.h"
-#include "tf_duckleaderboard.h"
 #include "tf_item_inventory.h"
 #include "store/store_panel.h"
 #include "strange_count_transfer_panel.h"
@@ -3638,16 +3637,6 @@ void CBackpackPanel::DoGetItemFromStore()
 
 		EconUI()->GetStorePanel()->AddToCartAndCheckoutImmediately( pDefIndex->GetDefinitionIndex() );
 	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Open End of the Line duck leaderboards
-//-----------------------------------------------------------------------------
-void CBackpackPanel::DoOpenDuckLeaderboards()
-{
-	CCharacterInfoPanel* pCharInfo = dynamic_cast< CCharacterInfoPanel* >( EconUI() );
-	CDucksLeaderboardManager *pDuckLeaderboards = vgui::SETUP_PANEL( new CDucksLeaderboardManager( pCharInfo, "DucksLeaderboardPanel" ) );
-	pDuckLeaderboards->SetVisible( true );
 }
 
 //-----------------------------------------------------------------------------

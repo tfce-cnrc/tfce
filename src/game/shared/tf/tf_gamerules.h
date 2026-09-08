@@ -949,10 +949,6 @@ public:
 
 	bool ShouldDropSpellPickup();
 	void DropSpellPickup( const Vector& vPosition, int nTier = 0 ) const;
-	
-	bool ShouldDropBonusDuck( void );
-	bool ShouldDropBonusDuckFromPlayer( CTFPlayer *pScorer, CTFPlayer *pVictim );
-	void DropBonusDuck( const Vector& vPosition, CTFPlayer *pScorer = NULL, CTFPlayer *pAssistor = NULL, CTFPlayer *pVictim = NULL, bool bCrit = false, bool bObjective = false ) const;
 
 	void DropHalloweenSoulPackToTeam( int nAmount, const Vector& vecPosition, int nTeamNumber, int nSourceTeam );
 	void DropHalloweenSoulPack( int nAmount, const Vector& vecSource, CBaseEntity *pTarget, int nSourceTeam );
@@ -961,7 +957,6 @@ public:
 private:
 
 	int DefaultFOV( void ) { return 90; }
-	int GetDuckSkinForClass( int nTeam, int nClass ) const;
 
 	void StopWatchShouldBeTimedWin_Calculate( void );
 	
