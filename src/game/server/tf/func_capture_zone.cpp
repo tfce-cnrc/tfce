@@ -336,11 +336,7 @@ void CCaptureZone::Capture( CBaseEntity *pOther )
 
 				if ( TFGameRules() )
 				{
-					if ( TFGameRules()->IsHolidayActive( kHoliday_EOTL ) )
-					{
-						TFGameRules()->DropBonusDuck( pPlayer->GetAbsOrigin(), pPlayer, NULL, NULL, false, true );
-					}
-					else if ( TFGameRules()->IsHolidayActive( kHoliday_Halloween ) )
+					if ( TFGameRules()->IsHolidayActive( kHoliday_Halloween ) )
 					{
 						TFGameRules()->DropHalloweenSoulPackToTeam( 5, GetAbsOrigin(), pPlayer->GetTeamNumber(), TEAM_SPECTATOR );
 					}

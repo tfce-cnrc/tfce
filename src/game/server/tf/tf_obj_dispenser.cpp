@@ -34,7 +34,6 @@
 #define DISPENSE_CONTEXT		"DispenseContext"
 
 ConVar tf_cart_spell_drop_rate( "tf_cart_spell_drop_rate", "4" );
-ConVar tf_cart_duck_drop_rate( "tf_cart_duck_drop_rate", "10", FCVAR_DEVELOPMENTONLY );
 ConVar tf_cart_soul_drop_rate( "tf_cart_soul_drop_rate", "10", FCVAR_DEVELOPMENTONLY );
 
 //-----------------------------------------------------------------------------
@@ -724,11 +723,6 @@ void CObjectDispenser::DispenseThink( void )
 			m_spellTimer.Start( tf_cart_spell_drop_rate.GetFloat() );
 		}
 
-		if ( !m_duckTimer.HasStarted() )
-		{
-			m_duckTimer.Start( tf_cart_duck_drop_rate.GetFloat() );
-		}
-
 		if ( !m_soulTimer.HasStarted() )
 		{
 			m_soulTimer.Start( tf_cart_soul_drop_rate.GetFloat() );
@@ -737,7 +731,6 @@ void CObjectDispenser::DispenseThink( void )
 	else
 	{
 		m_spellTimer.Invalidate();
-		m_duckTimer.Invalidate();
 		m_soulTimer.Invalidate();
 	}
 
@@ -745,12 +738,6 @@ void CObjectDispenser::DispenseThink( void )
 	{
 		m_spellTimer.Start( tf_cart_spell_drop_rate.GetFloat() );
 		DropSpellPickup();
-	}
-
-	if ( m_duckTimer.HasStarted() && m_duckTimer.IsElapsed() )
-	{
-		m_duckTimer.Start( tf_cart_duck_drop_rate.GetFloat() );
-		DropDuckPickup();
 	}
 
 	if ( m_soulTimer.HasStarted() && m_soulTimer.IsElapsed() )
@@ -1103,14 +1090,6 @@ void CObjectCartDispenser::DropSpellPickup()
 	if ( TFGameRules()->IsHalloweenScenario( CTFGameRules::HALLOWEEN_SCENARIO_HIGHTOWER ) )
 	{
 		TFGameRules()->DropSpellPickup( GetAbsOrigin() );
-	}
-}
-
-void CObjectCartDispenser::DropDuckPickup()
-{
-	if ( TFGameRules()->IsHolidayActive( kHoliday_EOTL ) && TFGameRules()->ShouldDropBonusDuck() )
-	{
-		TFGameRules()->DropBonusDuck( GetAbsOrigin() );
 	}
 }
 

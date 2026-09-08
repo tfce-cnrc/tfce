@@ -138,7 +138,6 @@
 #include "econ_holidays.h"
 #include "rtime.h"
 #include "tf_revive.h"
-#include "tf_duckleaderboard.h"
 
 #include "passtime_convars.h"
 
@@ -1197,22 +1196,6 @@ private:
 } g_TFGameModeHistory;
 
 static ConCommand randommap( "randommap", cc_RandomMap, "Changelevel to a random map in the mapcycle file" );
-#endif	// GAME_DLL
-
-#ifdef GAME_DLL
-static bool PlayerHasDuckStreaks( CTFPlayer *pPlayer )
-{
-	CEconItemView *pActionItem = pPlayer->GetEquippedItemForLoadoutSlot( LOADOUT_POSITION_ACTION );
-	if ( !pActionItem )
-		return false;
-
-	// Duck Badge Cooldown is based on badge level.  Noisemaker is more like an easter egg
-	static CSchemaAttributeDefHandle pAttr_DuckStreaks( "duckstreaks active" );
-	uint32 iDuckStreaksActive = 0;
-
-	// Don't care about the level, just if the attribute is found
-	return FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pActionItem, pAttr_DuckStreaks, &iDuckStreaksActive ) && iDuckStreaksActive > 0;
-}
 
 void ValidateCapturesPerRound( IConVar *pConVar, const char *oldValue, float flOldValue )
 {
@@ -1232,7 +1215,7 @@ void ValidateCapturesPerRound( IConVar *pConVar, const char *oldValue, float flO
 		}
 	}
 }
-#endif	
+#endif // GAME_DLL
 
 ConVar tf_flag_caps_per_round( "tf_flag_caps_per_round", "3", FCVAR_REPLICATED, "Number of captures per round on CTF and PASS Time maps. Set to 0 to disable.", true, 0, false, 0
 #ifdef GAME_DLL
@@ -9268,270 +9251,6 @@ void CTFGameRules::DropSpellPickup( const Vector& vPosition, int nTier /*= 0*/ )
 }
 
 //-----------------------------------------------------------------------------
-bool CTFGameRules::ShouldDropBonusDuck( void )
-{
-	if ( tf_player_drop_bonus_ducks.GetInt() < 0 )
-	{
-		return IsHolidayActive( kHoliday_EOTL );
-	}
-	else if ( tf_player_drop_bonus_ducks.GetInt() > 0 )
-	{
-		return true;
-	}
-	return false;
-}
-
-//-----------------------------------------------------------------------------
-bool CTFGameRules::ShouldDropBonusDuckFromPlayer( CTFPlayer *pTFScorer, CTFPlayer *pTFVictim )
-{
-	if ( !pTFScorer || !pTFVictim )
-		return false;
-
-	// Only drop if bot is not involved
-	if ( pTFScorer->IsBot() || pTFVictim->IsBot() || pTFScorer == pTFVictim )
-		return false;
-
-	return ShouldDropBonusDuck();
-}
-
-//-----------------------------------------------------------------------------
-int CTFGameRules::GetDuckSkinForClass( int nTeam, int nClass ) const
-{
-	int nSkin = 0;
-	if ( nTeam >= FIRST_GAME_TEAM )
-	{
-		bool bRed = ( nTeam == TF_TEAM_RED );
-
-		switch ( nClass )
-		{
-		case TF_CLASS_SCOUT:
-			nSkin = bRed ? 3 : 12;
-			break;
-		case TF_CLASS_SNIPER:
-			nSkin = bRed ? 4 : 13;
-			break;
-		case TF_CLASS_SOLDIER:
-			nSkin = bRed ? 5 : 14;
-			break;
-		case TF_CLASS_DEMOMAN:
-			nSkin = bRed ? 6 : 15;
-			break;
-		case TF_CLASS_MEDIC:
-			nSkin = bRed ? 7 : 16;
-			break;
-		case TF_CLASS_HEAVYWEAPONS:
-			nSkin = bRed ? 8 : 17;
-			break;
-		case TF_CLASS_PYRO:
-			nSkin = bRed ? 9 : 18;
-			break;
-		case TF_CLASS_SPY:
-			nSkin = bRed ? 10 : 19;
-			break;
-		case TF_CLASS_ENGINEER:
-			nSkin = bRed ? 11 : 20;
-			break;
-		default:
-			nSkin = bRed ? 1 : 2;
-			break;
-		}
-	}
-
-	return nSkin;
-}
-
-//-----------------------------------------------------------------------------
-//
-ConVar tf_duck_edict_limit( "tf_duck_edict_limit", "1900", FCVAR_REPLICATED, "Maximum number of edicts allowed before spawning a duck" );
-ConVar tf_duck_edict_warning( "tf_duck_edict_warning", "1800", FCVAR_REPLICATED, "Maximum number of edicts allowed before slowing duck spawn rate" );
-void CTFGameRules::DropBonusDuck( const Vector& vPosition, CTFPlayer *pTFCreator /*=NULL*/, CTFPlayer *pAssister /*=NULL*/, CTFPlayer *pTFVictim /*=NULL*/, bool bCrit /*=false*/, bool bObjective /*=false*/) const
-{
-	if ( gEntList.NumberOfEdicts() > tf_duck_edict_limit.GetInt() )
-	{
-		Warning( "Warning: High level of Edicts, Not spawning Ducks \n" );
-		return;
-	}
-
-	static CSchemaAttributeDefHandle pAttr_DuckLevelBadge( "duck badge level" );
-
-	// Find Badge and increase number of ducks based on badge level (1 duck per 5 levels)
-	// Look through equipped items, if one is a duck badge use its level
-	int iDuckFlags = 0;
- 	if ( pTFCreator == NULL || bObjective )
-	{
-		iDuckFlags |= EDuckFlags::DUCK_FLAG_OBJECTIVE;
-	}
-	uint32 iDuckBadgeLevel = 0;
-
-	if ( pTFCreator )
-	{
-		for ( int i = 0; i < pTFCreator->GetNumWearables(); ++i )
-		{
-			CTFWearable* pWearable = dynamic_cast<CTFWearable*>( pTFCreator->GetWearable( i ) );
-			if ( !pWearable )
-				continue;
-
-			//if ( pWearable->GetAttributeContainer() && pWearable->GetAttributeContainer()->GetItem() )
-			{
-				//CEconItemView *pItem = pWearable->GetAttributeContainer()->GetItem();
-				CALL_ATTRIB_HOOK_INT_ON_OTHER( pWearable, iDuckBadgeLevel, duck_badge_level );
-				//if ( pItem && FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pItem, pAttr_DuckLevelBadge, &iDuckBadgeLevel ) )
-				{
-					iDuckBadgeLevel++;
-				}
-			}			
-		}
-	}
-	// Badges only go to max of 5 now instead of 10 so just doubling the output value
-	int iDuckPower = Min( (int)iDuckBadgeLevel * 2, 11 );
-	float flBias = RemapValClamped( (float)iDuckPower, 0.0f, 10.0f, 0.2f, 0.5f);
-	float flBiasScale = 3.0f;
-	int iMinimum = 0;
-	bool bSpecial = false;
-
-	// Drop a few bonus ducks, extra ducks for Crits!
-	//tf_duck_droprate_bias
-	int iDuckCount = (int)( Bias( RandomFloat( 0, 1 ), flBias ) * ( flBiasScale + iDuckPower ) ) + iMinimum;
-	iDuckCount = Max( iDuckCount, (int)iDuckBadgeLevel );	// min ducks for a badge
-
-	if ( bCrit )
-	{
-		iDuckCount += RandomInt( 1, 2 );
-	}
-
-	if ( pTFCreator && ( iDuckBadgeLevel > 0 ) )
-	{
-		if ( RandomInt( 0, 600 ) <= iDuckPower )
-		{
-			// MEGA BONUS DUCKS
-			iDuckCount += iDuckPower;
-			bSpecial = true;
-		}
-	}
-
-	if ( iDuckCount > 0 )
-	{
-		// Max of 50 ducks, which is a lot of ducks
-		iDuckCount = Min( 50, iDuckCount );
-
-		// High edict count, slow generation
-		if ( gEntList.NumberOfEdicts() > tf_duck_edict_warning.GetInt() )
-		{
-			Warning( "Warning: High level of Edicts, Not spawning as many ducks\n" );
-			iDuckCount /= 2;
-		}
-
-		int iCreatorId = pTFCreator ? pTFCreator->entindex() : -1;
-		int iAssisterId = pAssister ? pAssister->entindex() : -1;
-
-		int iVictimId = -1;
-		int iDuckTeam = TEAM_UNASSIGNED;
-		if ( pTFVictim )
-		{
-			iVictimId = pTFVictim->entindex();
-			iDuckTeam = pTFVictim->GetTeamNumber();
-		}
-
-		for ( int i = 0; i < iDuckCount; ++i )
-		{
-			Vector vecOrigin = vPosition + Vector( 0, 0, 50 );
-			CBonusDuckPickup *pDuckPickup = assert_cast<CBonusDuckPickup*>( CBaseEntity::CreateNoSpawn( "tf_bonus_duck_pickup", vecOrigin, vec3_angle, NULL ) );
-			if ( pDuckPickup )
-			{
-				DispatchSpawn( pDuckPickup );
-
-				Vector vecImpulse = RandomVector( -0.5f, 0.5f );
-				vecImpulse.z = 1.f;
-				VectorNormalize( vecImpulse );
-
-				Vector vecVelocity = vecImpulse * RandomFloat( 350.0f, 450.0f );
-				pDuckPickup->DropSingleInstance( vecVelocity, NULL, 1.0f );
-				pDuckPickup->SetCreatorId( iCreatorId );
-				pDuckPickup->SetVictimId( iVictimId );
-				pDuckPickup->SetAssisterId( iAssisterId );
-				pDuckPickup->ChangeTeam( iDuckTeam );
-				pDuckPickup->SetDuckFlag( iDuckFlags );
-				// random chance to have a special duck appear
-				// Bonus duck implies atleast 1 Saxton
-				if ( bSpecial || ( RandomInt( 1, 100 ) <= tf_test_special_ducks.GetInt() ) )
-				{
-					bSpecial = false;
-					pDuckPickup->m_nSkin = 21; // Quackston Hale
-					pDuckPickup->SetSpecial();
-
-					CSingleUserRecipientFilter filter( pTFCreator );
-					UserMessageBegin( filter, "BonusDucks" );
-					WRITE_BYTE( iCreatorId );
-					WRITE_BYTE( true );
-					MessageEnd();
-				}
-				else
-				{
-					if ( iDuckPower > 0 )
-					{
-						pDuckPickup->m_nSkin = GetDuckSkinForClass( iDuckTeam, ( pTFVictim && pTFVictim->GetPlayerClass() ) ? pTFVictim->GetPlayerClass()->GetClassIndex() : -1 );
-					}
-					else
-					{
-						// Scorer without a badge only make normal ducks
-						pDuckPickup->m_nSkin = iDuckTeam == TF_TEAM_RED ? 1 : 2;
-					}
-					pDuckPickup->SetModelScale( 0.7f );
-				}
-			}
-		}
-
-		// Update duckstreak count on player and assister if they have badges
-		if ( pTFCreator && PlayerHasDuckStreaks( pTFCreator ) )
-		{
-			pTFCreator->m_Shared.IncrementStreak( CTFPlayerShared::kTFStreak_Ducks, iDuckCount );
-		}
-		if ( pAssister && PlayerHasDuckStreaks( pAssister ) )
-		{
-			pAssister->m_Shared.IncrementStreak( CTFPlayerShared::kTFStreak_Ducks, iDuckCount );
-		}
-
-		// Duck UserMessage
-		if ( pTFCreator && pTFVictim && !TFGameRules()->HaveCheatsBeenEnabledDuringLevel() )
-		{
-			if ( IsHolidayActive( kHoliday_EOTL ) )
-			{
-				// Send a Message to Creator
-				{
-					// IsCreated, ID of Creator, ID of Victim, Count, IsGolden
-					CSingleUserRecipientFilter userfilter( pTFCreator );
-					UserMessageBegin( userfilter, "EOTLDuckEvent" );
-					WRITE_BYTE( true );
-					WRITE_BYTE( iCreatorId );
-					WRITE_BYTE( iVictimId );
-					WRITE_BYTE( 0 );
-					WRITE_BYTE( iDuckTeam );
-					WRITE_BYTE( iDuckCount );
-					WRITE_BYTE( iDuckFlags );
-					MessageEnd();
-				}
-
-				// To assister
-				if ( pAssister )
-				{
-					// IsCreated, ID of Creator, ID of Victim, Count, IsGolden
-					CSingleUserRecipientFilter userfilter( pAssister );
-					UserMessageBegin( userfilter, "EOTLDuckEvent" );
-					WRITE_BYTE( true );
-					WRITE_BYTE( pAssister->entindex() );
-					WRITE_BYTE( iVictimId );
-					WRITE_BYTE( 0 );
-					WRITE_BYTE( iDuckTeam );
-					WRITE_BYTE( iDuckCount );
-					WRITE_BYTE( iDuckFlags );
-					MessageEnd();
-				}
-			}
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 static kill_eater_event_t g_eClassKillEvents[] =
@@ -9707,13 +9426,6 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 
 		CTFPlayer *pTFScorer = ToTFPlayer( pScorer );
 		CTFPlayer *pTFVictim = ToTFPlayer( pVictim );
-		if ( pTFScorer && pTFVictim )
-		{
-			if ( ShouldDropBonusDuckFromPlayer( pTFScorer, pTFVictim ) )
-			{
-				DropBonusDuck( pTFVictim->GetAbsOrigin(), pTFScorer, pAssister, pTFVictim, ( info.GetDamageType() & DMG_CRITICAL ) != 0 );
-			}
-		}
 
 		// Drop a halloween soul!
 		if ( IsHolidayActive( kHoliday_Halloween ) )
