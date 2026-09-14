@@ -1612,12 +1612,6 @@ void ClientModeTFNormal::AskFavoriteOrBlacklist() const
 
 				if ( !netAdr.IsValid() || netAdr.IsReservedAdr() )
 					return;
-
-				// Don't offer this for Valve servers, either
-				if ( GTFGCClientSystem()->BIsIPRecentMatchServer( netAdr ) )
-				{
-					return;
-				}
 			}
 
 			// is this server already a favorite?
@@ -1663,8 +1657,7 @@ void ClientModeTFNormal::AskFavoriteOrBlacklist() const
 			blackList.LoadServersFromFile( BLACKLIST_DEFAULT_SAVE_FILE, false );
 
 			netadr_t lastServer( GetLastConnectedServerIP(), (unsigned short)GetLastConnectedServerPort() );
-			if ( ( !blackList.CanServerBeBlacklisted( lastServer.GetIPHostByteOrder(), lastServer.GetPort(), GetLastConnectedServerName() )
-			       || GTFGCClientSystem()->BIsIPRecentMatchServer( lastServer ) )
+			if ( ( !blackList.CanServerBeBlacklisted( lastServer.GetIPHostByteOrder(), lastServer.GetPort(), GetLastConnectedServerName() ) )
 			     && !cl_ask_blacklist_for_any_server.GetBool() )
 			{
 				// don't bother - this server is not blacklistable

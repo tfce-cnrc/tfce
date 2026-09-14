@@ -19,27 +19,11 @@
 #include "netadr.h"
 #include "tf_gc_shared.h"
 
-class CMvMMissionSet;
-class CReliableMessageQueue;
-
-#if !defined( TF_GC_PING_DEBUG ) && ( defined( STAGING_ONLY ) || defined( _DEBUG ) )
-	#define TF_GC_PING_DEBUG
-#endif
-
-namespace GCSDK
-{
-	typedef uint64 PlayerGroupID_t;
-}
-
 class CLoalPlayerSOCacheListener;
 
-class CSendCreateOrUpdatePartyMsgJob;
-
-class CTFGCClientSystem : public CGCClientSystem, public GCSDK::ISharedObjectListener, public CGameEventListener
+class CTFGCClientSystem : public CGCClientSystem
 {
-	friend class CTFMatchmakingPopup;
 	friend class CLoalPlayerSOCacheListener;
-	friend class CSendCreateOrUpdatePartyMsgJob;
 	DECLARE_CLASS_GAMEROOT( CTFGCClientSystem, CGCClientSystem );
 public:
 	CTFGCClientSystem( void );
@@ -53,74 +37,14 @@ public:
 	virtual void Shutdown() OVERRIDE;
 	virtual void Update( float frametime ) OVERRIDE;
 
-	// Force discard all current ping data, forcing it to be refreshed, and causing BHavePingData to be false until it
-	// completes.
-	//
-	// Normally, the client think will idly refresh this data, so this is only valuable for debug or cases where we know
-	// the network changed and our previous data is worse than no data.
-	void InvalidatePingData();
-
-	bool BHavePingData() { return false; }
-	// If !BHavePingData() this will have no datacenters in it.
-	CMsgGCDataCenterPing_Update GetPingData() { return m_msgCachedPingUpdate; }
-
-	// ISharedObjectListener
-	virtual void	SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void	PreSOUpdate( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { /* do nothing */ }
-	virtual void	SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void	PostSOUpdate( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { /* do nothing */ }
-	virtual void	SODestroyed( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void	SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void	SOCacheUnsubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { m_pSOCache = NULL; }
-
-	// IGameEventListener2
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE;
-
-	enum SOChangeType_t
-	{
-		SOChanged_Create,
-		SOChanged_Update,
-		SOChanged_Destroy
-	};
-	void SOChanged( const GCSDK::CSharedObject *pObject, SOChangeType_t changeType,  GCSDK::ESOCacheEvent eEvent );
-
-//	void SetCurrentMatchID( uint32 unMatchID ) { m_unCurrentMatchID = unMatchID; }
-//	uint32 GetCurrentMatchID() { return m_unCurrentMatchID; }
-
-	void OnGCUserSessionCreated() {  }
-	bool HasGCUserSessionBeenCreated();
-
-//	CDOTAGameAccountClient* GetGameAccountClient();
-//	void DumpGameAccountClient();
-//	CDOTABetaParticipation* GetBetaParticipation();
-//	void DumpBetaParticipation();
-
-	void ConnectToServer( const char *connect );
-
-//	GCSDK::CGCClientSharedObjectCache	*GetSOCache() { return m_pSOCache; }
-
 	// World status
 	const CMsgTFWorldStatus &WorldStatus() const { return m_WorldStatus; }
 
 	bool BIsPhoneVerified( void );
 	bool BIsPhoneIdentifying( void );
 
-	bool BIsIPRecentMatchServer( netadr_t ip ) { return m_vecMatchServerHistory.Find( ip ) != m_vecMatchServerHistory.InvalidIndex(); }
-
 	void AddLocalPlayerSOListener( ISharedObjectListener* pListener, bool bImmedately = true );
 	void RemoveLocalPlayerSOListener( ISharedObjectListener* pListener );
-
-	//
-	// Reliable Messages
-	//
-	const CReliableMessageQueue &ReliableMsgQueue() const { return m_ReliableMsgQueue; }
-	CReliableMessageQueue &ReliableMsgQueue() { return m_ReliableMsgQueue; }
-	bool BPendingReliableMessages() const { return ReliableMsgQueue().NumPendingMessages() > 0; }
-	bool BStalledReliableMessages() const { return ReliableMsgQueue().BStalled(); }
-
-	// Helper that should be used for determining if our connection is lagged/resyncing/reconnecting/etc, over simply
-	// BConnectedtoGC()
-	bool BHealthyGCConnection() const { return BConnectedtoGC() && !BStalledReliableMessages(); }
 
 	// Have we received positive signal from the GC that our client version is out of date?
 	bool BClientOutOfDate() const { return m_bClientOutOfDate; }
@@ -146,12 +70,6 @@ private:
 	bool m_bInittedGC               = false;
 	GCSDK::CGCClientSharedObjectCache *m_pSOCache = nullptr;
 	CUtlVector< ISharedObjectListener* > m_vecDelayedLocalPlayerSOListenersToAdd;
-
-	//
-	// Ping
-	//
-	CMsgGCDataCenterPing_Update m_msgCachedPingUpdate;
-
 
 	//
 	// World Status
@@ -251,21 +169,6 @@ private:
 	void SDK_SelectItemsToSendToServer( CMsgAuthorizeServerItemRetrieval* /*out*/ pMsg, CGCClientSharedObjectCache* pSOCache );
 	void SDK_AddServerInventoryInfo( KeyValues* /*out*/ pKV, CGCClientSharedObjectCache* pSOCache );
 
-	//
-	// Match logic
-	//
-
-	bool IsConnectStateDisconnected();
-
-	enum EConnectState
-	{
-		eConnectState_Disconnected,
-		eConnectState_ConnectingToMatchmade,
-		eConnectState_ConnectedToMatchmade,
-		eConnectState_NonmatchmadeServer,
-	};
-	EConnectState          m_eConnectState                    = eConnectState_Disconnected;
-
 	// If we've seen that we are out of date according to the GC status
 	bool m_bClientOutOfDate = false;
 
@@ -274,12 +177,6 @@ private:
 
 	// Are we connected, and to whom
 	CSteamID m_steamIDCurrentServer;
-
-	//
-	// Reliable Messages
-	//
-
-	CReliableMessageQueue m_ReliableMsgQueue;
 };
 
 CTFGCClientSystem* GTFGCClientSystem();

@@ -21,8 +21,6 @@
 #include "tf_gc_shared.h"
 #include "vote_controller.h"
 
-class CReliableMessageQueue;
-
 class CTFGCServerSystem : public CGCClientSystem
 {
 	DECLARE_CLASS_GAMEROOT( CTFGCServerSystem, CGCClientSystem );
@@ -40,14 +38,6 @@ public:
 
 	void SetHibernation( bool bHibernating );
 	bool ShouldHideServer();
-
-	//
-	// Reliable Messages
-	//
-	const CReliableMessageQueue &ReliableMsgQueue() const { return m_ReliableMsgQueue; }
-	CReliableMessageQueue &ReliableMsgQueue() { return m_ReliableMsgQueue; }
-	bool BPendingReliableMessages() const { return ReliableMsgQueue().NumPendingMessages() > 0; }
-	bool BStalledReliableMessages() const { return ReliableMsgQueue().BStalled(); }
 
 	void ProcessPlayerInventoryRequest( CSteamID steamID, KeyValues* pKVRequest );
 
@@ -116,13 +106,6 @@ public:
 
 	void SDK_ApplyInventoryInfo( CGCClientSharedObjectCache* pCache, KeyValues* pKVRequest ); // mod expansion point
 	void SDK_ApplyLocalLoadout(CGCClientSharedObjectCache* pCache, KeyValues* pKVRequest);
-
-
-	//
-	// Reliable Messages
-	//
-
-	CReliableMessageQueue m_ReliableMsgQueue;
 };
 
 CTFGCServerSystem *GTFGCClientSystem();

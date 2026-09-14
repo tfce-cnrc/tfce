@@ -37,19 +37,8 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#ifdef _DEBUG
-	#define GCMATCHMAKING_DEBUG_LEVEL 4
-#else
-	#define GCMATCHMAKING_DEBUG_LEVEL 1
-#endif
-
-ConVar tf_mm_debug_level( "tf_mm_debug_level", "4" );
-
-#define GCMatchmakingDebugSpew( lvl, ...) do { if ( lvl <= GCMATCHMAKING_DEBUG_LEVEL || lvl <= tf_mm_debug_level.GetInt() ) { Msg( __VA_ARGS__); } } while(false)
-
 
 static ConVar mod_inventory_request_timeout( "mod_inventory_request_timeout", "300", FCVAR_NONE, "Seconds to wait for TF inventory before assuming failure" );
-
 
 using namespace GCSDK;
 
@@ -105,10 +94,6 @@ CTFGCClientSystem::~CTFGCClientSystem( void )
 
 bool CTFGCClientSystem::Init()
 {
-	ListenForGameEvent( "client_disconnect" );
-	ListenForGameEvent( "client_beginconnect" );
-	ListenForGameEvent( "server_spawn" );
-
 	// Let SDR know that we will likely want access to the relay network, so we're more
 	// likely to have initial ping data to the clusters ready by the time we ask for it
 	if ( SteamNetworkingUtils() )
@@ -139,23 +124,7 @@ void CTFGCClientSystem::PreInitGC()
 
 //-----------------------------------------------------------------------------
 void CTFGCClientSystem::PostInitGC()
-{
-	GCMatchmakingDebugSpew( 1, "CTFGCClientSystem::PostInitGC\n" );
-
-	if ( steamapicontext && steamapicontext->SteamUser() )
-	{
-		GCMatchmakingDebugSpew( 1, "CTFGCClientSystem - adding listener\n" );
-
-		CSteamID steamID = steamapicontext->SteamUser()->GetSteamID();
-		GCClientSystem()->FindOrAddSOCache( steamID )->AddListener( this );
-	}
-	else
-	{
-		Warning( "CTFGCClientSystem - couldn't add listener because Steam wasn't ready\n" );
-	}
-
-}
-
+{}
 
 //-----------------------------------------------------------------------------
 void CTFGCClientSystem::LevelShutdownPostEntity()
@@ -172,100 +141,10 @@ void CTFGCClientSystem::LevelInitPreEntity()
 //-----------------------------------------------------------------------------
 void CTFGCClientSystem::Shutdown()
 {
-	GCMatchmakingDebugSpew( 1, "CTFGCClientSystem::ShutdownGC\n" );
-
-	if ( steamapicontext && steamapicontext->SteamUser() )
-	{
-		GCMatchmakingDebugSpew( 1, "CTFGCClientSystem - adding listener\n" );
-
-		CSteamID steamID = steamapicontext->SteamUser()->GetSteamID();
-		GCSDK::CGCClientSharedObjectCache	*pSOCache = GCClientSystem()->GetSOCache( steamID );
-		if ( pSOCache )
-		{
-			pSOCache->RemoveListener( this );
-		}
-	}
-	else
-	{
-		Warning( "CTFGCClientSystem - couldn't add listener because Steam wasn't ready\n" );
-	}
-
 	BaseClass::Shutdown();
 }
 
 //-----------------------------------------------------------------------------
-void CTFGCClientSystem::FireGameEvent( IGameEvent *event )
-{
-	const char *pEventName = event->GetName();
-	// Disconnected from gameserver
-	if ( !Q_stricmp( pEventName, "client_disconnect" ) )
-	{
-		m_steamIDCurrentServer.Clear();
-		m_eConnectState = eConnectState_Disconnected;
-		return;
-	}
-
-	// Started attempting connection to gameserver
-	if ( !Q_stricmp( pEventName, "client_beginconnect" ) )
-	{
-		Assert( IsConnectStateDisconnected() );
-
-		// TODO does the retry command set this source? It should go through ::ConnectToServer
-		{
-			m_eConnectState = eConnectState_NonmatchmadeServer;
-		}
-		return;
-	}
-
-	// Successfully connected to a gameserver. For MM purposes, we stay in state connecting until server spawn as that
-	// ensures there's no intermediate "loading into some server but we're not sure of its steamid yet" state.
-	if ( !Q_strcmp( pEventName, "server_spawn" ) )
-	{
-		GCMatchmakingDebugSpew( 4, "Client reached server_spawn.\n" );
-		switch ( m_eConnectState )
-		{
-			default:
-				AssertMsg1( false, "Unknown connect state %d", m_eConnectState );
-			// These two can happen when doing weird things with timedemo or listen servers
-			case eConnectState_Disconnected:
-				m_eConnectState = eConnectState_NonmatchmadeServer;
-				GCMatchmakingDebugSpew( 4, "Client connected to non-matchmade.\n" );
-				break;
-
-			case eConnectState_ConnectingToMatchmade:
-				m_eConnectState = eConnectState_ConnectedToMatchmade;
-				GCMatchmakingDebugSpew( 4, "Client connected to matchmade.\n" );
-				break;
-
-			case eConnectState_ConnectedToMatchmade:
-				break;
-
-			case eConnectState_NonmatchmadeServer:
-				break;
-		}
-		m_steamIDCurrentServer.Clear();
-		if ( steamapicontext && steamapicontext->SteamUser() && steamapicontext->SteamUtils() )
-		{
-			m_steamIDCurrentServer.SetFromString( event->GetString( "steamid", "" ), GetUniverse() );
-			GCMatchmakingDebugSpew( 4, "Recognizing MM server id %s\n", m_steamIDCurrentServer.Render() );
-		}
-
-		if ( m_eConnectState == eConnectState_ConnectedToMatchmade && !m_steamIDCurrentServer.IsValid() )
-		{
-			Warning( "Connected to MM server but no GS steamid is set.\n" );
-		}
-
-		return;
-	}
-
-}
-
-//-----------------------------------------------------------------------------
-void CTFGCClientSystem::InvalidatePingData()
-{
-}
-
-
 // Backoff api
 void CTFGCClientSystem::WebapiInventoryState_t::Backoff()
 {
@@ -845,83 +724,7 @@ void CTFGCClientSystem::Update( float frametime )
 	}
 }
 
-void CTFGCClientSystem::SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent )
-{
-	if ( steamIDOwner == ClientSteamContext().GetLocalPlayerSteamID() )
-	{
-		// Assert( m_pSOCache == NULL ); // we *can* get two SOCacheSubscribed calls in a row.
-		m_pSOCache = GCClientSystem()->GetSOCache( steamIDOwner );
-		Assert( m_pSOCache != NULL );
-	}
-}
-
-void CTFGCClientSystem::SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) { SOChanged( pObject, SOChanged_Create, eEvent ); }
-void CTFGCClientSystem::SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) { SOChanged( pObject, SOChanged_Update, eEvent ); }
-void CTFGCClientSystem::SODestroyed( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) { SOChanged( pObject, SOChanged_Destroy, eEvent ); }
-
-void CTFGCClientSystem::SOChanged( const GCSDK::CSharedObject *pObject, SOChangeType_t changeType, GCSDK::ESOCacheEvent eEvent )
-{
-	// Notifications. Sync/add/delete with what's in our notification drawer
-	if ( pObject->GetTypeID() == CTFNotification::k_nTypeID )
-	{
-		const CTFNotification* pSONotification = ( const CTFNotification* )( pObject );
-		Msg( "Notification %llu %s: \"%s\"\n",
-		     (unsigned long long) pSONotification->Obj().notification_id(),
-		     changeType == SOChanged_Create ? "created" : changeType == SOChanged_Destroy ? "destroyed" : "updated",
-		     pSONotification->Obj().notification_string().c_str() );
-
-		// Update existing notification if found
-		bool bFound = false;
-		for ( int i = NotificationQueue_GetNumNotifications() - 1; i >= 0; --i )
-		{
-			CClientNotification *pNotif = dynamic_cast<CClientNotification *>(NotificationQueue_GetByIndex( i ));
-			if ( pNotif && pNotif->NotificationID() == pSONotification->Obj().notification_id() )
-			{
-				Msg( "Notification %llu already displayed, updating\n",
-				     (unsigned long long) pSONotification->Obj().notification_id() );
-				bFound = true;
-				if ( changeType == SOChanged_Destroy )
-				{
-					NotificationQueue_Remove( pNotif );
-				}
-				else
-				{
-					pNotif->Update( pSONotification );
-				}
-			}
-		}
-
-		// Add them to our notifications drawer if not
-		if ( !bFound && changeType != SOChanged_Destroy )
-		{
-			Msg( "New notification %llu arrived: \"%s\"\n",
-			     (unsigned long long) pSONotification->Obj().notification_id(),
-			     pSONotification->Obj().notification_string().c_str() );
-			CClientNotification *pClientNotification = new CClientNotification();
-			pClientNotification->Update( pSONotification );
-			NotificationQueue_Add( pClientNotification );
-		}
-	}
-}
-
 //-----------------------------------------------------------------------------
-
-void CTFGCClientSystem::ConnectToServer( const char *connect )
-{
-
-	Msg("Connecting to %s\n", connect );
-	CUtlString connectCmd;
-	connectCmd.Format( "connect %s matchmaking", connect );
-	if ( engine )
-	{
-		engine->ClientCmd_Unrestricted( connectCmd.String() );
-		//vgui::surface()->PlaySound( "ui/ui_findmatch_join_01.wav" );
-	}
-	else
-	{
-		Warning( "Failed to reconnect to game server as engine wasn't ready\n" );
-	}
-}
 void CTFGCClientSystem::SetWorldStatus( CMsgTFWorldStatus &status )
 {
 	if ( !BMessagesAreEqual( &m_WorldStatus, &status ) )
@@ -942,12 +745,6 @@ void CTFGCClientSystem::SetWorldStatus( CMsgTFWorldStatus &status )
 			gameeventmanager->FireEventClientSide( pEvent );
 		}
 	}
-}
-
-bool CTFGCClientSystem::IsConnectStateDisconnected()
-{
-	return ( m_eConnectState != eConnectState_ConnectingToMatchmade &&
-	         m_eConnectState != eConnectState_ConnectedToMatchmade );
 }
 
 void CTFGCClientSystem::AddLocalPlayerSOListener( ISharedObjectListener* pListener, bool bImmediately )
