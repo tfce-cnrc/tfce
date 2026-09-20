@@ -75,43 +75,6 @@ private:
 
 	bool	m_bKillstreakMeterDrawing;
 };
-
-//=============================================================================
-class CEquipSpellbookNotification : public CEconNotification
-{
-public:
-	CEquipSpellbookNotification() : CEconNotification()
-	{
-		m_bHasTriggered = false;
-	}
-
-	~CEquipSpellbookNotification()
-	{
-		if ( !m_bHasTriggered )
-		{
-			m_bHasTriggered = true;
-		}
-	}
-
-	virtual void MarkForDeletion()
-	{
-		m_bHasTriggered = true;
-		CEconNotification::MarkForDeletion();
-	}
-
-	virtual EType NotificationType() { return eType_AcceptDecline; }
-	virtual bool BShowInGameElements() const { return true; }
-
-	virtual void Accept();
-	virtual void Trigger() { Accept(); }
-	virtual void Decline() { MarkForDeletion(); }
-	virtual void UpdateTick();
-
-	static bool IsNotificationType( CEconNotification *pNotification ) { return dynamic_cast< CEquipSpellbookNotification *>( pNotification ) != NULL; }
-
-private:
-	bool m_bHasTriggered;
-};
 #endif // CLIENT_DLL
 
 #ifdef GAME_DLL
