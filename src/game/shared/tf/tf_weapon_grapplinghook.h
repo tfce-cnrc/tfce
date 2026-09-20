@@ -91,45 +91,4 @@ private:
 	CountdownTimer m_startFiringTimer;
 	CountdownTimer m_startPullingTimer;
 };
-
-#ifdef CLIENT_DLL
-
-class CEquipGrapplingHookNotification : public CEconNotification
-{
-public:
-	CEquipGrapplingHookNotification() : CEconNotification()
-	{
-		m_bHasTriggered = false;
-	}
-
-	~CEquipGrapplingHookNotification()
-	{
-		if ( !m_bHasTriggered )
-		{
-			m_bHasTriggered = true;
-		}
-	}
-
-	virtual void MarkForDeletion()
-	{
-		m_bHasTriggered = true;
-		CEconNotification::MarkForDeletion();
-	}
-
-	virtual bool BShowInGameElements() const { return true; }
-	virtual EType NotificationType() { return eType_AcceptDecline; }
-
-	virtual void Accept();
-	virtual void Trigger() { Accept(); }
-	virtual void Decline() { MarkForDeletion(); }
-	virtual void UpdateTick();
-
-	static bool IsNotificationType( CEconNotification *pNotification ) { return dynamic_cast< CEquipGrapplingHookNotification *>( pNotification ) != NULL; }
-
-private:
-	bool m_bHasTriggered;
-};
-
-#endif // CLIENT_DLL
-
 #endif // TF_WEAPON_GRAPPLINGHOOK_H

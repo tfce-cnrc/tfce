@@ -725,7 +725,6 @@ void CTFGrapplingHook::StartHookSound()
 	controller.Play( m_pHookSound, 1.0, 100 );
 }
 
-
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
@@ -737,7 +736,6 @@ void CTFGrapplingHook::StopHookSound()
 		m_pHookSound = NULL;
 	}
 }
-
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -763,92 +761,6 @@ void CTFGrapplingHook::UpdateHookSound()
 			}
 
 			m_bLatched = bLatched;
-		}
-	}
-}
-
-
-//-----------------------------------------------------------------------------
-// CEquipGrapplingHookNotification
-//-----------------------------------------------------------------------------
-void CEquipGrapplingHookNotification::Accept()
-{
-	m_bHasTriggered = true;
-		
-	CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-	if ( !pLocalInv )
-	{
-		MarkForDeletion();
-		return;
-	}
-
-	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
-	if ( !pLocalPlayer )
-	{
-		MarkForDeletion();
-		return;
-	}
-
-	// try to equip non-stock-grapplinghook first
-	/*static CSchemaItemDefHandle pItemDef_GrapplingHook( "TF_WEAPON_GRAPPLINGHOOK" );
-
-	Assert( pItemDef_GrapplingHook );
-
-	CEconItemView *pGrapplingHook = NULL;
-
-	if ( pItemDef_GrapplingHook )
-	{
-		for ( int i = 0 ; i < pLocalInv->GetItemCount() ; ++i )
-		{
-			CEconItemView *pItem = pLocalInv->GetItem( i );
-			Assert( pItem );
-			if ( pItem->GetItemDefinition() == pItemDef_GrapplingHook )
-			{
-				pGrapplingHook = pItem;
-				break;
-			}
-		}
-	}*/
-
-	// Default item becomes a grappling hook in this mode
-	itemid_t iItemId = INVALID_ITEM_ID;
-	/*if ( pGrapplingHook )
-	{
-		iItemId = pGrapplingHook->GetItemID();
-	}*/
-	
-	if ( iItemId == INVALID_ITEM_ID )
-	{
-		iItemId = 0;
-
-		static CSchemaItemDefHandle pItemDef_Grapple( "TF_WEAPON_GRAPPLINGHOOK" );
-		CEconItemView *pDefaultGrapple = TFInventoryManager()->GetBaseItemForClass( pLocalPlayer->GetPlayerClass()->GetClassIndex(), LOADOUT_POSITION_ACTION );
-		if ( pDefaultGrapple )
-		{
-			if ( pDefaultGrapple->GetItemDefinition() == pItemDef_Grapple )
-			{
-				iItemId = pDefaultGrapple->GetItemID();
-			}
-		}
-	}
-
-	TFInventoryManager()->EquipItemInLoadout( pLocalPlayer->GetPlayerClass()->GetClassIndex(), LOADOUT_POSITION_ACTION, iItemId );
-	
-	// Tell the GC to tell server that we should respawn if we're in a respawn room
-
-	MarkForDeletion();
-}
-
-//===========================================================================================
-void CEquipGrapplingHookNotification::UpdateTick()
-{
-	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
-	if ( pLocalPlayer )
-	{
-		CTFGrapplingHook *pGrapplingHook = dynamic_cast<CTFGrapplingHook*>( pLocalPlayer->Weapon_OwnsThisID( TF_WEAPON_GRAPPLINGHOOK ) );
-		if ( pGrapplingHook )
-		{
-			MarkForDeletion();
 		}
 	}
 }
