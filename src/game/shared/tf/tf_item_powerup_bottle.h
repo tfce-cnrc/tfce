@@ -85,47 +85,4 @@ private:
 	float m_flLastSpawnTime;
 };
 
-#ifdef CLIENT_DLL
-
-// ******************************************************************************************
-// CEquipMvMCanteenNotification - Client notification to equip a canteen
-// ******************************************************************************************
-class CEquipMvMCanteenNotification : public CEconNotification
-{
-public:
-	CEquipMvMCanteenNotification() : CEconNotification()
-	{
-		m_bHasTriggered = false;
-	}
-
-	~CEquipMvMCanteenNotification()
-	{
-		if ( !m_bHasTriggered )
-		{
-			m_bHasTriggered = true;
-		}
-	}
-
-	virtual void MarkForDeletion()
-	{
-		m_bHasTriggered = true;
-		CEconNotification::MarkForDeletion();
-	}
-
-	virtual EType NotificationType() { return eType_AcceptDecline; }
-	virtual bool BShowInGameElements() const { return true; }
-
-	virtual void Accept();
-	virtual void Trigger() { Accept(); }
-	virtual void Decline() { MarkForDeletion(); }
-	virtual void UpdateTick();
-
-	static bool IsNotificationType( CEconNotification *pNotification ) { return dynamic_cast<CEquipMvMCanteenNotification *>( pNotification ) != NULL; }
-
-private:
-	bool m_bHasTriggered;
-};
-
-#endif // client
-
 #endif // TF_POWERUP_BOTTLE_H
