@@ -35,7 +35,6 @@
 #include "econ_contribution.h"
 #include "tf_player_info.h"
 #include "econ/econ_claimcode.h"
-#include "econ_quests.h"
 #endif
 
 
@@ -318,7 +317,6 @@ void CInventoryManager::PreInitGC()
 	REG_SHARED_OBJECT_SUBCLASS( CTFMapContribution );
 	REG_SHARED_OBJECT_SUBCLASS( CTFPlayerInfo );
 	REG_SHARED_OBJECT_SUBCLASS( CEconClaimCode );
-	REG_SHARED_OBJECT_SUBCLASS( CQuest );
 #endif
 
 }

@@ -44,8 +44,6 @@ class CEconItemSchema;
 class CEconItem;
 class CEconSharedObjectCache;
 class CSOItemRecipe;
-class CQuestLootlist;
-class CQuestObjectiveDefinition;
 
 union attribute_data_union_t
 {
@@ -363,9 +361,6 @@ public:
 	bool	IsExpired() const { return CRTime::RTime32TimeCur() > GetStopGivingToPlayerDate(); }
 	bool	IsActive() const { return CRTime::RTime32TimeCur() >= GetStartDate() && !IsExpired(); }
 
-	const char *GetQuestLogOverrideResFile() const { return m_pszQuestLogResFile; }
-	const char *GetQuestListOverrideResFile() const { return m_pszQuestListResFile; }
-
 	RTime32	GetStartDate() const { return m_OperationStartDate; }
 	RTime32 GetStopGivingToPlayerDate() const { return m_StopGivingToPlayerDate; }
 	RTime32 GetStopAddingToQueueDate() const { return m_StopAddingToQueueDate; }
@@ -391,9 +386,6 @@ private:
 	int32				m_nKillEaterEventType_Contracts;
 	int32				m_nKillEaterEventType_Points;
 	uint32				m_unMaxDropCount;
-
-	const char			*m_pszQuestLogResFile;
-	const char			*m_pszQuestListResFile;
 
 	item_definition_index_t m_unRequiredItemDefIndex;
 	item_definition_index_t m_unGatewayItemDefIndex; // Defindex of the item users need to acquire in order to get the required item.  Could be the required item itself.
@@ -2671,7 +2663,6 @@ public:
 	virtual CEconItemDefinition				*CreateEconItemDefinition()			{ return new CEconItemDefinition; }
 	virtual CEconCraftingRecipeDefinition	*CreateCraftingRecipeDefinition()	{ return new CEconCraftingRecipeDefinition; }
 	virtual CEconStyleInfo					*CreateEconStyleInfo()				{ return new CEconStyleInfo; }
-	virtual CQuestObjectiveDefinition		*CreateQuestDefinition();
 
 	virtual IEconTool						*CreateEconToolImpl( const char *pszToolType, const char *pszUseString, const char *pszUsageRestriction, item_capabilities_t unCapabilities, KeyValues *pUsageKV );
 
@@ -2786,11 +2777,6 @@ private:
 
 	// Contains the list of item definitions read in from all data files.
 	ItemDefinitionMap_t									m_mapItems;
-
-	// Contains a mapping from definition name to item definition
-	CUtlDict<CEconItemDefinition*>						m_mapItemsName;
-
-	CUtlMap<int, CQuestObjectiveDefinition*, int >		m_mapQuestObjectives;
 
 	// A sorted version of the same map, for instances where we really want sorted data
 	SortedItemDefinitionMap_t							m_mapItemsSorted;

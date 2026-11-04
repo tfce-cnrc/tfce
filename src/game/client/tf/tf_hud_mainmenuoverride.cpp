@@ -28,11 +28,7 @@
 #include "sourcevr/isourcevirtualreality.h"
 #include "materialsystem/imaterialsystem.h"
 #include "materialsystem/materialsystem_config.h"
-#include "quest_log_panel.h"
 #include "tf_item_inventory.h"
-#include "quest_log_panel.h"
-#include "econ_quests.h"
-#include "tf_quest_map_panel.h"
 #include "tf_matchmaking_dashboard_explanations.h"
 
 #include "replay/ireplaysystem.h"
@@ -43,7 +39,6 @@
 #include "icommandline.h"
 #include "vgui/ISystem.h"
 #include "mute_player_dialog.h"
-#include "tf_quest_map_utils.h"
 #include "tf_matchmaking_dashboard.h"
 
 #include "econ_paintkit.h"
@@ -1385,24 +1380,6 @@ void CHudMainMenuOverride::SetMOTDVisible( bool bVisible )
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-void CHudMainMenuOverride::SetQuestMapVisible( bool bVisible )
-{
-	return;
-
-	if ( bVisible )
-	{
-		GetQuestMapPanel()->InvalidateLayout( true );
-		SetMOTDVisible( false );
-		SetNotificationsPanelVisible( false );
-		//SetWatchStreamVisible( false );
-	}
-
-	GetQuestMapPanel()->SetVisible( bVisible );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
 //void CHudMainMenuOverride::SetWatchStreamVisible( bool bVisible )
 //{
 //	m_pWatchStreamsPanel->SetVisible( bVisible );
@@ -1541,7 +1518,6 @@ void CHudMainMenuOverride::SetNotificationsPanelVisible( bool bVisible )
 			m_pNotificationsScroller->GetScrollbar()->SetValue( 0 );
 
 			SetMOTDVisible( false );
-			SetQuestMapVisible( false );
 			//SetWatchStreamVisible( false );
 
 			m_pNotificationsShowPanel->SetVisible( false );
@@ -1853,18 +1829,10 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 		pEditor->Exit_ShowDialogs();
 #endif // REPLAY_ENABLED
 	}
-	else if ( FStrEq( "questlog", command ) )
-	{
-		SetQuestMapVisible( !GetQuestMapPanel()->IsVisible() );
-	}
 	else if ( FStrEq( "watch_stream", command ) )
 	{
 		//SetWatchStreamVisible( !m_pWatchStreamsPanel->IsVisible() );
 		vgui::system()->ShellExecute( "open", "https://www.twitch.tv/directory/game/Team%20Fortress%202" );
-	}
-	else if ( FStrEq( "close_quest_map", command ) )
-	{
-		SetQuestMapVisible( false );
 	}
 	else if ( FStrEq( "view_update_page", command ) )
 	{

@@ -432,7 +432,6 @@ typedef uint16	item_definition_index_t;
 typedef uint16	attrib_definition_index_t;
 typedef uint32	attrib_value_t;
 typedef uint32	operation_definition_index_t;
-typedef uint32	ObjectiveConditionDefIndex_t;
 
 // Misc typedefs for clarity.
 typedef uint32	equip_region_mask_t;
@@ -441,10 +440,6 @@ typedef uint8	style_index_t;
 const uint64 INVALID_ITEM_ID							= (itemid_t)-1;
 const item_definition_index_t INVALID_ITEM_DEF_INDEX	= ((item_definition_index_t)-1);
 const attrib_definition_index_t INVALID_ATTRIB_DEF_INDEX= ((attrib_definition_index_t)-1);
-
-const ObjectiveConditionDefIndex_t INVALID_QUEST_OBJECTIVE_CONDITIONS_INDEX = ObjectiveConditionDefIndex_t(-1);
-
-typedef CUtlMap< uint32, const class CQuestDefinition* > QuestDefMap_t;
 
 //-----------------------------------------------------------------------------
 
@@ -794,14 +789,6 @@ const class CEconItemAttributeDefinition *GetCardUpgradeForIndex( const class IE
 #define DYNAMIC_RECIPE_FLAG_PARAM_QUALITY_SET	(1<<3)
 #define DYNAMIC_RECIPE_FLAG_PARAM_ATTRIBUTE_SET_ALL	(1<<4)
 #define DYNAMIC_RECIPE_FLAG_PARAM_ATTRIBUTE_SET_ANY	(1<<5)
-
-#define k_ObjectiveTrackerFlag_OwnerClient	(1<<0)
-#define k_ObjectiveTrackerFlag_Servers		(1<<1)
-#define k_ObjectiveTrackerFlag_AllClients	(1<<2)
-
-#define k_ObjectiveTrackerFlag_ClientAndServer ( k_ObjectiveTrackerFlag_OwnerClient | k_ObjectiveTrackerFlag_Servers )
-
-const float k_MaxElapsedQuestReportTime = 10.f;
 
 //===============================================================================================================
 // POSITION HANDLING

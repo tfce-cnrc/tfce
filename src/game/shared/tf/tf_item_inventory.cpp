@@ -22,7 +22,6 @@
 #include "econ/econ_item_preset.h"
 #include "tf_shared_content_manager.h"
 #include "c_playerresource.h"
-#include "quest_log_panel.h"
 #include "backpack_panel.h"
 #include "materialsystem/itexture.h"
 
@@ -1106,13 +1105,6 @@ void CTFPlayerInventory::OnHasNewItems()
 #endif
 }
 
-void CTFPlayerInventory::OnHasNewQuest()
-{
-#ifdef CLIENT_DLL
-
-#endif
-}
-
 #ifdef _DEBUG
 #ifdef CLIENT_DLL
 CON_COMMAND( cl_newitem_test, "Tests the new item ui notification." )
@@ -1759,27 +1751,6 @@ void CTFPlayerInventory::SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK
 
 	VerifyChangedLoadoutsAreValid();
 	UpdateCachedServerLoadoutItems();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Helper function to add a new item for a econ item
-//-----------------------------------------------------------------------------
-bool CTFPlayerInventory::AddEconItem( CEconItem * pItem, bool bUpdateAckFile, bool bWriteAckFile, bool bCheckForNewItems )
-{
-	if ( BaseClass::AddEconItem( pItem, bUpdateAckFile, bWriteAckFile, bCheckForNewItems ) )
-	{
-		if ( bCheckForNewItems && InventoryManager()->GetLocalInventory() == this )
-		{
-			if ( IsUnacknowledged( pItem->GetInventoryToken() ) )
-			{
-				OnHasNewQuest();
-			}
-		}
-
-		return true;
-	}
-
-	return false;
 }
 
 //-----------------------------------------------------------------------------

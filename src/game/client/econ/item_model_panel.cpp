@@ -3374,11 +3374,6 @@ void CItemModelPanel::UpdatePanels( void )
 	if ( m_pIsLoanerImage )
 	{
 		m_pIsLoanerImage->SetVisible( false );
-		if ( !m_bIsMouseOverPanel && GetAssociatedQuestID( &m_ItemData ) != INVALID_ITEM_ID )
-		{
-			m_pIsLoanerImage->SetImage( "viewmode_loaner" );
-			m_pIsLoanerImage->SetVisible( true );
-		}
 	}
 
 	InvalidateLayout();

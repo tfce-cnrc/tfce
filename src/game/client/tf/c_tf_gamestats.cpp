@@ -27,7 +27,6 @@ static ConVar tf_stats_track( "tf_stats_track",
 #endif
 							 FCVAR_DEVELOPMENTONLY, "Turn on//off tf stats tracking." );
 
-ConVar tf_matchmaking_ogs_odds( "tf_matchmaking_ogs_odds", "0.05", FCVAR_HIDDEN, "Percentage (0...1) of quickplay queries that will report to OGS" );
 
 const char *g_ItemEventNames[] =
 {
@@ -1402,106 +1401,4 @@ static const bool g_bRecordClientInterfaceEventsToOGS = false;
 	}
 
 	GetSteamWorksSGameStatsUploader().AddStatsForUpload( pKVData );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: post results from first step of quickplay
-//-----------------------------------------------------------------------------
-
-int g_iQuickplaySessionIndex = 0;
-
-void C_CTFGameStats::QuickplayResults( const TF_Gamestats_QuickPlay_t &info )
-{
-
-	// Update index
-	++g_iQuickplaySessionIndex;
-
-	// Determine sampling rate
-	float odds = tf_matchmaking_ogs_odds.GetFloat();
-	Assert( odds >= 0.0f && odds <= 1.0f );
-	if ( GetUniverse() != k_EUniversePublic )
-	{
-		odds = 1.0f;
-	}
-
-	// Send full or abbreviated stats?
-	float r = RandomFloat();
-	int iDetailLevel = ( r < odds ) ? TF_Gamestats_QuickPlay_t::k_Server_Ineligible : TF_Gamestats_QuickPlay_t::k_Server_Pinged;
-
-	// Count up servers that meet various criteria
-	int nServersResponded = info.m_vecServers.Count();
-	int nServersEligible = 0;
-	int nServersSentToGC = 0;
-	int nServersScoredByGC = 0;
-	int nServersPinged = 0;
-	for ( int i = 0 ; i < info.m_vecServers.Count() ; ++i )
-	{
-		const TF_Gamestats_QuickPlay_t::eServerStatus &s = info.m_vecServers[i].m_eStatus;
-		if ( s >= TF_Gamestats_QuickPlay_t::k_Server_Eligible )
-		{
-			++nServersEligible;
-		}
-		if ( s >= TF_Gamestats_QuickPlay_t::k_Server_RequestedScore )
-		{
-			++nServersSentToGC;
-		}
-		if ( s >= TF_Gamestats_QuickPlay_t::k_Server_Scored && info.m_vecServers[i].m_fScoreGC > -999.0f )
-		{
-			++nServersScoredByGC;
-		}
-		if ( s >= TF_Gamestats_QuickPlay_t::k_Server_Pinged )
-		{
-			++nServersPinged;
-		}
-	}
-
-	KeyValues* pKVData = new KeyValues( "TF2QuickPlaySession" );
-	pKVData->SetInt( "QuickPlaySessionID", g_iQuickplaySessionIndex );
-	pKVData->SetFloat( "UserHoursPlayed", info.m_fUserHoursPlayed );
-	pKVData->SetString( "TF2GameModeIDSearched", info.m_sUserGameMode );
-	pKVData->SetInt( "Result", info.m_eResultCode );
-	pKVData->SetInt( "ReportDetail", iDetailLevel );
-	pKVData->SetFloat( "SearchTime", info.m_fSearchTime );
-	pKVData->SetInt( "ExperimentGroup", info.m_iExperimentGroup );
-	pKVData->SetInt( "ServersResponded", nServersResponded );
-	pKVData->SetInt( "ServersEligible", nServersEligible );
-	pKVData->SetInt( "ServersSentToGC", nServersSentToGC );
-	pKVData->SetInt( "ServersScoredByGC", nServersScoredByGC );
-	pKVData->SetInt( "ServersPinged", nServersPinged );
-
-	GetSteamWorksSGameStatsUploader().AddStatsForUpload( pKVData );
-
-	for ( int i = 0 ; i < info.m_vecServers.Count() ; ++i )
-	{
-		const TF_Gamestats_QuickPlay_t::Server_t &s = info.m_vecServers[i];
-
-		// Check if he's not important enough to report
-		if ( s.m_eStatus < iDetailLevel )
-		{
-			continue;
-		}
-
-		pKVData = new KeyValues( "TF2QuickPlayResult" );
-		pKVData->SetInt( "QuickPlaySessionID", g_iQuickplaySessionIndex );
-		pKVData->SetInt( "ServerIP", s.m_ip );
-		pKVData->SetInt( "ServerPort", s.m_port );
-		pKVData->SetInt( "Status", s.m_eStatus );
-		pKVData->SetInt( "ServerIsRegistered", s.m_bRegistered ? 1 : 0 );
-		pKVData->SetInt( "ServerIsValve", s.m_bValve ? 1 : 0  );
-		pKVData->SetInt( "ServerMapIsNewUserFriendly", s.m_bMapIsNewUserFriendly ? 1 : 0  );
-		pKVData->SetInt( "ServerMapIsQuickPlayOK", s.m_bMapIsQuickPlayOK ? 1 : 0  );
-		pKVData->SetInt( "ServerIsSecure", s.m_bSecure ? 1 : 0  );
-		pKVData->SetInt( "ServerPlayers", s.m_nPlayers );
-		pKVData->SetInt( "ServerMaxPlayers", s.m_nMaxPlayers );
-		pKVData->SetString( "MapID", s.m_sMapName );
-		pKVData->SetInt( "Ping", s.m_iPing );
-		pKVData->SetFloat( "ScoreServer", s.m_fScoreServer );
-		pKVData->SetFloat( "ScoreClient", s.m_fScoreClient );
-		if ( s.m_eStatus >= TF_Gamestats_QuickPlay_t::k_Server_Scored && s.m_fScoreGC > -999.0f )
-		{
-			pKVData->SetFloat( "ScoreGC", s.m_fScoreGC );
-		}
-		pKVData->SetString( "TF2ServerTagsID", s.m_sTags );
-		GetSteamWorksSGameStatsUploader().AddStatsForUpload( pKVData );
-	}
 }

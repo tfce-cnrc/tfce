@@ -36,7 +36,6 @@
 // Only used for startup testing.
 #include "econ_item_tools.h"
 
-#include "econ_quests.h"
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 	#include "econ_item_system.h"
@@ -805,9 +804,6 @@ bool CEconOperationDefinition::BInitFromKV( KeyValues *pKVPOperation, CUtlVector
 	m_StopGivingToPlayerDate	= lambdaGetTime( "stop_giving_to_player_date" );
 	m_StopAddingToQueueDate		= lambdaGetTime( "stop_adding_to_queue_date" );
 	m_ContractProgressEndDate	= lambdaGetTime( "contracts_end_date" );
-
-	m_pszQuestLogResFile	= pKVPOperation->GetString( "quest_log_res_file", NULL );
-	m_pszQuestListResFile	= pKVPOperation->GetString( "quest_list_res_file", NULL );
 
 	m_pszOperationLootList	= pKVPOperation->GetString( "operation_lootlist", NULL );
 	m_bUsesCredits			= pKVPOperation->GetBool( "uses_credits" );
@@ -3800,7 +3796,6 @@ CEconItemSchema::CEconItemSchema( )
 ,	m_mapQualities( DefLessFunc(int) )
 ,	m_mapAttributes( DefLessFunc(int) )
 ,	m_mapRecipes( DefLessFunc(int) )
-,	m_mapQuestObjectives( DefLessFunc(int) )
 ,	m_mapItemsSorted( DefLessFunc(int) )
 ,	m_mapToolsItems( DefLessFunc(int) )
 ,	m_mapPaintKitTools( DefLessFunc(uint32) )
@@ -3828,11 +3823,6 @@ CEconItemSchema::CEconItemSchema( )
 #endif
 {
 	Reset();
-}
-
-CQuestObjectiveDefinition *CEconItemSchema::CreateQuestDefinition()
-{
-	return new CQuestObjectiveDefinition; 
 }
 
 //-----------------------------------------------------------------------------
@@ -5276,7 +5266,6 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 	m_mapPaintKitTools.Purge();
 	m_mapBaseItems.Purge();
 	m_vecBundles.Purge();
-	m_mapQuestObjectives.PurgeAndDeleteElements();
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 	if ( m_pDefaultItemDefinition )

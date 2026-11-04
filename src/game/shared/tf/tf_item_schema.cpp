@@ -12,13 +12,9 @@
 #include "tf_item_tools.h"
 #include "in_buttons.h"
 #include "econ_holidays.h"
-#include "tf_quest_map.h"
-#include "tf_quest_map_node.h"
-#include "econ_quests.h"
 #include "econ_paintkit.h"
 
 	#include "econ_item_system.h"
-	#include "tf_quest_restriction.h"
 	#include "engine/IEngineSound.h"
 
 	extern ISoundEmitterSystemBase *soundemitterbase;
@@ -26,8 +22,6 @@
 #ifdef CLIENT_DLL
 	#include "materialsystem/itexturecompositor.h"
 #endif
-
-extern const char *s_pszMatchGroups[];
 
 
 // For a particular set of KeyValues, ensure that all of the one-level-deep subkeys are a subset of the values in testKeys.
@@ -73,37 +67,6 @@ static bool ValidateKeysAreSubset( KeyValues* kv, const CUtlVector<const char *>
 	}
 
 	return true;
-}
-
-template < typename ReturnType, typename DefIndexType >
-ReturnType* GetDefinitionByDefIndex( const CUtlMap< DefIndexType, ReturnType* >& map, DefIndexType defindex )
-{
-	auto idx = map.Find( defindex );
-	if ( idx == map.InvalidIndex() )
-		return NULL;
-
-	return map[ idx ];
-}
-
-template < typename ReturnType, typename DefIndexType >
-const ReturnType* GetDefinitionByDefIndex( const CUtlMap< DefIndexType, const ReturnType* >& map, DefIndexType defindex )
-{
-	auto idx = map.Find( defindex );
-	if ( idx == map.InvalidIndex() )
-		return NULL;
-
-	return map[ idx ];
-}
-
-bool SchemaMMGroup_t::IsCategoryValid() const
-{
-	FOR_EACH_VEC( m_vecModes, i )
-	{
-		if ( m_vecModes[i]->PassesRestrictions() )
-			return true;
-	}
-
-	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -1387,65 +1350,6 @@ bool CTFItemDefinition::CanBePlacedInSlot( int nSlot ) const
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-bool CTFRequiredQuestItemsSet::BInitFromKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors )
-{
-	KeyValues* pKVQualifyingItems = pKV->FindKey( "qualifying_items" );
-	if ( pKVQualifyingItems )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVQualifyingItems, pItem )
-		{
-			m_vecQualifyingItemDefs.AddToTail( pItem->GetInt( "defindex", INVALID_ITEM_DEF_INDEX ) );
-		}
-	}
-
-	m_LoanerItemDef = pKV->GetInt( "loaner_defindex", INVALID_ITEM_DEF_INDEX );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Make sure all the defindexes point to actual item defs
-//-----------------------------------------------------------------------------
-bool CTFRequiredQuestItemsSet::BPostInit( CUtlVector<CUtlString> *pVecErrors )
-{
-	// Verify all of the item defindex
-	FOR_EACH_VEC( m_vecQualifyingItemDefs, i )
-	{
-		const CEconItemDefinition* pItemDef = GetItemSchema()->GetItemDefinition( m_vecQualifyingItemDefs[ i ] );
-		SCHEMA_INIT_CHECK( pItemDef != NULL, "No item definition for defindex %d!", m_vecQualifyingItemDefs[ i ] );
-	}
-
-	const CEconItemDefinition* pItemDef = GetItemSchema()->GetItemDefinition( m_LoanerItemDef );
-	SCHEMA_INIT_CHECK( pItemDef != NULL, "No item definition for defindex %d!", m_LoanerItemDef );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Given a vector of item defs, check if it contains ANY of our qualifying items
-//-----------------------------------------------------------------------------
-bool CTFRequiredQuestItemsSet::OwnsRequiredItems( const CUtlVector< item_definition_index_t >& vecOwnedItemDefs ) const
-{
-	FOR_EACH_VEC( vecOwnedItemDefs, i )
-	{
-		FOR_EACH_VEC( m_vecQualifyingItemDefs, j )
-		{
-			if ( vecOwnedItemDefs[ i ] == m_vecQualifyingItemDefs[ j ] )
-				return true;
-		}
-	}
-
-	return false;
-}
-
-
-
-
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 // Used to convert strings to ints for class usability
 struct PlayerClassInfo_t
 {
@@ -1487,26 +1391,6 @@ const char *GetPlayerClassLocalizationKey( int iClass )
 		return NULL;
 
 	return gs_PlayerClassData[ iClass ].m_pchLocalizationKey;
-}
-
-itemid_t GetAssociatedQuestID( const IEconItemInterface *pEconItem )
-{
-	static CSchemaAttributeDefHandle pLoanerIDLowAttrib( "quest loaner id low" );
-	static CSchemaAttributeDefHandle pLoanerIDHiAttrib( "quest loaner id hi" );
-	if ( !pLoanerIDLowAttrib || !pLoanerIDHiAttrib )
-		return INVALID_ITEM_ID;
-
-	itemid_t questItemID = INVALID_ITEM_ID;
-	uint32 nLow, nHi;
-	if ( pEconItem->FindAttribute( pLoanerIDLowAttrib, &nLow ) && pEconItem->FindAttribute( pLoanerIDHiAttrib, &nHi ) )
-	{
-		// Reconstruct the itemID
-		itemid_t nIDLow = 0x00000000FFFFFFFF & (itemid_t)nLow;
-		itemid_t nIDHi =  0xFFFFFFFF00000000 & (itemid_t)nHi << 32;
-		questItemID = nIDLow | nIDHi;
-	}
-
-	return questItemID;
 }
 
 // Loadout positions
@@ -1611,9 +1495,6 @@ const char *g_szWeaponTypeSubstrings[] =
 COMPILE_TIME_ASSERT( ARRAYSIZE( g_szWeaponTypeSubstrings ) == TF_WPN_TYPE_COUNT );
 
 CTFItemSchema::CTFItemSchema()
-	: m_mapQuestObjectiveConditions( DefLessFunc( ObjectiveConditionDefIndex_t ) )
-	, m_mapGameCategories( DefLessFunc( GameCategoryMap_t::KeyType_t ) )
-	, m_mapMMGroups( DefLessFunc( MMGroupMap_t::KeyType_t ) )
 {
 	// Runs at global constructor time, please don't put anything in here, especially asserts
 }
@@ -1625,8 +1506,6 @@ void CTFItemSchema::Reset()
 {
 	m_vecMvMMaps.Purge();
 	m_vecMvMMissions.Purge();
-	m_vecMvMTours.Purge();
-	m_mapGameCategories.PurgeAndDeleteElements();
 
 	CEconItemSchema::Reset();
 }
@@ -1683,22 +1562,10 @@ bool CTFItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlStr
 	KeyValues *pKVMvmMaps = pKVRawDefinition->FindKey( "mvm_maps" );
 	SCHEMA_INIT_SUBSTEP( BInitMvmMissions( pKVMvmMaps, pVecErrors ) );
 
-	KeyValues *pKVMvmTours = pKVRawDefinition->FindKey( "mvm_tours" );
-	SCHEMA_INIT_SUBSTEP( BInitMvmTours( pKVMvmTours, pVecErrors ) );
-
-	KeyValues *pKVMMCats = pKVRawDefinition->FindKey( "matchmaking_categories" );
-	SCHEMA_INIT_SUBSTEP( BInitMMCategories( pKVMMCats, pVecErrors ) );
-
 	KeyValues *pKVMasterMaps = pKVRawDefinition->FindKey( "master_maps_list" );
 	SCHEMA_INIT_SUBSTEP( BInitMaps( pKVMasterMaps, pVecErrors ) );
 
-	KeyValues *pKVMaps = pKVRawDefinition->FindKey( "maps" );
-	SCHEMA_INIT_SUBSTEP( BInitGameModes( pKVMaps, pVecErrors ) );
 	SCHEMA_INIT_SUBSTEP( BPostInitMaps( pVecErrors ) );
-
-	// This needs to happen BEFORE we get the quest objectives since they're going to reference these.
-	KeyValues *pKVQuestObjectiveConditions = pKVRawDefinition->FindKey( "quest_objective_conditions" );
-	SCHEMA_INIT_SUBSTEP( BInitQuestObjectiveConditions( pKVQuestObjectiveConditions, pVecErrors ) );
 
 #ifdef GAME_DLL
 	IGameEvent * event = gameeventmanager->CreateEvent( "schema_updated" );
@@ -1728,240 +1595,7 @@ bool CTFItemSchema::BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors )
 
 const char CTFItemSchema::k_rchOverrideItemLevelDescStringAttribName[] = "override item level desc string";
 
-const char CTFItemSchema::k_rchMvMTicketItemDefName[] = "Tour of Duty Ticket";
-const char CTFItemSchema::k_rchMvMSquadSurplusVoucherItemDefName[] = "MvM Squad Surplus Voucher";
 const char CTFItemSchema::k_rchMvMPowerupBottleItemDefName[] = "Power Up Canteen (MvM)";
-const char CTFItemSchema::k_rchMvMChallengeCompletedMaskAttribName[] = "mvm completed challenges bitmask";
-const char CTFItemSchema::k_rchLadderPassItemDefName[] = "Competitive Matchmaking Official";
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-const char *s_pszGameModes[] =
-{
-	"payload",					// kGameCategory_Escort
-	"ctf",						// kGameCategory_CTF
-	"attack_defense",			// kGameCategory_AttackDefense
-	"koth",						// kGameCategory_Koth
-	"capture_point",			// kGameCategory_CP
-	"payload_race",				// kGameCategory_EscortRace
-	"event_mix",				// kGameCategory_EventMix
-	"special_delivery",			// kGameCategory_SD
-	"",							// kGameCategory_Quickplay
-	"event_24_7",				// kGameCategory_Event247,
-	"arena",					// kGameCategory_Arena
-	"robot_destruction",		// kGameCategory_RobotDestruction
-	"powerup",					// kGameCategory_Powerup
-	"featured",					// kGameCategory_Featured
-	"passtime",					// kGameCategory_Passtime
-	"community_update",			// kGameCategory_Community_Update
-	"misc",						// kGameCategory_Misc
-	"competitive_6v6",			// kGameCategory_Competitive_6v6
-	"other",					// kGameCategory_Other
-	"halloween",				// kGameCategory_Halloween
-	"specialevent_placeholder",	// kGameCategory_Competitive_12v12
-	"christmas"					// kGameCategory_Christmas
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszGameModes ) == eNumGameCategories );
-
-static const char *s_pszQuickplayMatchTypes[] =
-{
-	"advanced_only",			// kQuickplay_AdvancedUsersOnly (default)
-	"all_users",				// kQuickplay_AllUsers
-	"disabled",					// kQuickplay_Disabled
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszQuickplayMatchTypes ) == kQuickplayTypeCount );
-
-static const char *s_pszMvMBadgeContractPointsAttributes[] =
-{
-	NULL, // we don't support normal for contract
-	"mvm contract points intermediate",
-	"mvm contract points advanced",
-	"mvm contract points expert",
-	NULL, // should we do haunted?
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszMvMBadgeContractPointsAttributes ) == k_EMvMChallengeDifficultyLastValid );
-
-const char *CTFItemSchema::GetMvMBadgeContractPointsAttributeName( EMvMChallengeDifficulty difficulty )
-{
-	if ( difficulty != k_EMvMChallengeDifficulty_Invalid )
-		return s_pszMvMBadgeContractPointsAttributes[ difficulty - 1 ];
-
-	return NULL;
-}
-
-static const char *s_pszMvMBadgeContractLevelAttributes[] =
-{
-	NULL, // we don't support normal for contract
-	"mvm contract level intermediate",
-	"mvm contract level advanced",
-	"mvm contract level expert",
-	NULL, // should we do haunted?
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszMvMBadgeContractLevelAttributes ) == k_EMvMChallengeDifficultyLastValid );
-
-const char *CTFItemSchema::GetMvMBadgeContractLevelAttributeName( EMvMChallengeDifficulty difficulty )
-{
-	if ( difficulty != k_EMvMChallengeDifficulty_Invalid )
-		return s_pszMvMBadgeContractLevelAttributes[ difficulty - 1 ];
-
-	return NULL;
-}
-
-const char* s_pszMMTypes[] =
-{
-	"special_events",
-	"core",
-	"alternative",
-	"competitive_6v6",
-	"specialevent_placeholder",
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszMMTypes ) == kMatchmakingTypeCount );
-
-bool CTFItemSchema::BInitMMCategories( KeyValues *pKVCategories, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_mapMMGroups.PurgeAndDeleteElements();
-
-	FOR_EACH_TRUE_SUBKEY( pKVCategories, pKVCategory )
-	{
-		int nCatType = StringFieldToInt( pKVCategory->GetName(), s_pszMMTypes, ARRAYSIZE( s_pszMMTypes ) );
-		SCHEMA_INIT_CHECK( nCatType != -1, "BInitMMCategories: unknown mm category type '%s'", pKVCategory->GetName() );
-		EMatchmakingGroupType eType = (EMatchmakingGroupType)nCatType;
-
-		SchemaMMGroup_t *pCat = m_mapMMGroups[ m_mapMMGroups.Insert( eType, new SchemaMMGroup_t() ) ];
-		pCat->m_pszName = pKVCategory->GetName();
-		pCat->m_eMMGroup = eType;
-		pCat->m_pszLocalizedName = pKVCategory->GetString( "localized_name" );
-		pCat->m_nMaxExcludes = pKVCategory->GetInt( "max_excludes", -1 );
-		SCHEMA_INIT_CHECK( pCat->m_nMaxExcludes != -1, "BInitMMCategories: missing 'max_excludes' for mm category type '%s'", pKVCategory->GetName() );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-bool SchemaGameCategory_t::PassesRestrictions() const
-{
-	if ( m_vecRestrictions.Count() <= 0 )
-		return true;
-
-	FOR_EACH_VEC( m_vecRestrictions, i )
-	{
-		switch ( m_vecRestrictions[i].m_eType )
-		{
-		case kMatchmakingGameModeRestrictionType_Holiday:
-			if ( UTIL_IsHolidayActive( m_vecRestrictions[i].m_nValue ) )
-				return true;
-			break;
-		case kMatchmakingGameModeRestrictionType_Operation:
-			if ( GetItemSchema() )
-			{
-				for ( int iOperation = GetItemSchema()->GetOperationDefinitions().First();
-				      GetItemSchema()->GetOperationDefinitions().IsValidIndex( iOperation );
-				      iOperation = GetItemSchema()->GetOperationDefinitions().Next( iOperation ) )
-				{
-					CEconOperationDefinition *pOperation = GetItemSchema()->GetOperationDefinitions()[iOperation];
-					if ( pOperation && pOperation->IsActive() )
-					{
-						if ( Q_stricmp( pOperation->GetName(), m_vecRestrictions[i].m_strValue ) == 0 )
-							return true;
-					}
-				}
-			}
-			break;
-		default:
-			break;
-		}
-	}
-
-	return false;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CTFItemSchema::BInitGameModes( KeyValues *pKVMaps, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_mapGameCategories.PurgeAndDeleteElements();
-
-	if ( NULL == pKVMaps )
-		return true;
-
-	FOR_EACH_TRUE_SUBKEY( pKVMaps, pKVGameMode )
-	{
-		int iGameType = StringFieldToInt( pKVGameMode->GetName(), s_pszGameModes, ARRAYSIZE( s_pszGameModes ) );
-		SCHEMA_INIT_CHECK( iGameType != -1,
-			"BInitMaps(): unknown game type '%s'", pKVGameMode->GetName() );
-
-		EGameCategory eGameType = (EGameCategory)iGameType;
-
-		SchemaGameCategory_t* pGameMode = m_mapGameCategories[ m_mapGameCategories.Insert( eGameType, new SchemaGameCategory_t() ) ];
-		pGameMode->m_eGameCategory = eGameType;
-		pGameMode->m_pszLocalizedName = pKVGameMode->GetString( "localized_name", NULL );
-		pGameMode->m_pszLocalizedDesc = pKVGameMode->GetString( "localized_desc", NULL );
-		pGameMode->m_pszListImage	  = pKVGameMode->GetString( "list_image", NULL );
-		pGameMode->m_pszName		  = pKVGameMode->GetName();
-		pGameMode->m_pszMMType		  = pKVGameMode->GetString( "mm_type" );
-		int nMMType = StringFieldToInt( pKVGameMode->GetString( "mm_type" ), s_pszMMTypes, ARRAYSIZE( s_pszMMTypes ) );
-		if ( nMMType != (int)kMatchmakingType_None )
-		{
-			EMatchmakingGroupType eMMType = (EMatchmakingGroupType)nMMType;
-			auto idx = m_mapMMGroups.Find( eMMType );
-			SCHEMA_INIT_CHECK( idx != m_mapMMGroups.InvalidIndex(), "mm_type '%s' does not have a matchmaking_categories entry", pKVGameMode->GetString( "mm_type" ) );
-			SCHEMA_INIT_CHECK( pGameMode->m_pszLocalizedName != NULL, "game mode '%s' missing localized name!", pKVGameMode->GetName() );
-			SCHEMA_INIT_CHECK( pGameMode->m_pszLocalizedDesc != NULL, "game mode '%s' missing localized desc!", pKVGameMode->GetName() );
-			SCHEMA_INIT_CHECK( pGameMode->m_pszListImage != NULL, "game mode '%s' missing list image!", pKVGameMode->GetName() );
-			pGameMode->m_pMMGroup = m_mapMMGroups[ idx ];
-			m_mapMMGroups[ idx ]->m_vecModes.AddToTail( pGameMode );
-
-			KeyValues *pKVRestrictions = pKVGameMode->FindKey( "restrictions" );
-			if ( pKVRestrictions )
-			{
-				FOR_EACH_SUBKEY( pKVRestrictions, pKVRestriction )
-				{
-					EMatchmakingGameModeRestrictionType eType = kMatchmakingGameModeRestrictionType_None;
-					int nValue = -1;
-					const char *pszValue = NULL;
-
-					const char *pszType = pKVRestriction->GetName();
-					if ( Q_stricmp( pszType, "holiday" ) == 0 )
-					{
-						eType = kMatchmakingGameModeRestrictionType_Holiday;
-						nValue = UTIL_GetHolidayForString( pKVRestriction->GetString() );
-					}
-					else if ( Q_stricmp( pszType, "operation" ) == 0 )
-					{
-						eType = kMatchmakingGameModeRestrictionType_Operation;
-						pszValue = pKVRestriction->GetString();
-					}
-
-					if ( eType != kMatchmakingGameModeRestrictionType_None )
-					{
-						int iIndex = pGameMode->m_vecRestrictions.AddToTail();
-						pGameMode->m_vecRestrictions[iIndex].m_eType = eType;
-						pGameMode->m_vecRestrictions[iIndex].m_nValue = nValue;
-						pGameMode->m_vecRestrictions[iIndex].m_strValue = pszValue;
-					}
-				}
-			}
-		}
-
-		KeyValues *pKVMapList = pKVGameMode->FindKey( "maplist" );
-		if ( pKVMapList )
-		{
-			FOR_EACH_TRUE_SUBKEY( pKVMapList, pKVMap )
-			{
-				MapDef_t* pMap = const_cast< MapDef_t* >( GetMasterMapDefByName( pKVMap->GetString( "name" ) ) );
-				SCHEMA_INIT_CHECK ( pMap != NULL, "Map %s listed in game mode %s doesn't exist!", pKVMap->GetString( "name" ), pGameMode->m_pszName );
-				pMap->m_vecAssociatedGameCategories.AddToTail( eGameType );
-				pGameMode->AddMap( pMap, pKVMap->GetBool( "enabled" ) );
-			}
-		}
-
-		SCHEMA_INIT_CHECK( pGameMode->m_vecEnabledMaps.Count(), "BInitMaps(): ERROR!! No valid maps for game type %s (at least one must be \"enabled\" in _maps.txt).", pKVGameMode->GetName() );
-	}
-	return SCHEMA_INIT_SUCCESS();
-}
 
 //-----------------------------------------------------------------------------
 // Purpose:
@@ -1983,7 +1617,7 @@ bool CTFItemSchema::BInitMaps( KeyValues *pKVMaps, CUtlVector<CUtlString> *pVecE
 		pMap->pszMapNameLocKey			= pKVMap->GetString( "localizedname", NULL );
 
 		SCHEMA_INIT_CHECK( (pMap->mapStampDef == NULL) == (pszMapStampname[0] == '\0'),
-			"BInitGameModes(): unable to find map stamp definition '%s' for map '%s'.", pszMapStampname, pMap->pszMapName );
+			"BInitMaps(): unable to find map stamp definition '%s' for map '%s'.", pszMapStampname, pMap->pszMapName );
 				
 		pMap->pszMapNameLocKey			= pKVMap->GetString( "localizedname", NULL );
 		pMap->pszAuthorsLocKey			= pKVMap->GetString( "authors", NULL );
@@ -2000,26 +1634,6 @@ bool CTFItemSchema::BInitMaps( KeyValues *pKVMaps, CUtlVector<CUtlString> *pVecE
 			}
 		}
 
-		// Init rolling match tags
-		pKVTags = pKVMap->FindKey( "rolling_match_tags" );
-		if ( pKVTags )
-		{
-			FOR_EACH_SUBKEY( pKVTags, pKVTag )
-			{
-				pMap->m_vecRollingMatchTags.AddToTail( GetHandleForTag( pKVTag->GetName() ) );
-			}
-		}
-		
-		// Init rolling match targets
-		pKVTags = pKVMap->FindKey( "rolling_match_target_tags" );
-		if ( pKVTags )
-		{
-			FOR_EACH_SUBKEY( pKVTags, pKVTag )
-			{
-				pMap->m_vecRollingMatchTargets.AddToTail( { GetHandleForTag( pKVTag->GetName() ), pKVTag->GetFloat( "weight", 1.f ) } );
-			}
-		}
-
 		m_vecMasterListOfMaps.AddToTail( pMap );
 	}
 
@@ -2031,39 +1645,6 @@ bool CTFItemSchema::BPostInitMaps( CUtlVector<CUtlString> *pVecErrors )
 	return true;
 }
 
-
-//-----------------------------------------------------------------------------
-// Purpose: Inits data for quest objective conditions
-//-----------------------------------------------------------------------------
-bool CTFItemSchema::BInitQuestObjectiveConditions( KeyValues *pKVConditionsBlock, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_mapQuestObjectiveConditions.PurgeAndDeleteElements();
-
-	SCHEMA_INIT_CHECK( pKVConditionsBlock != NULL, "No quest objective conditions block found!" );
-
-	FOR_EACH_TRUE_SUBKEY( pKVConditionsBlock, pKVCondition )
-	{
-		CQuestObjectiveConditionsDefinition *pNewCondition = new CQuestObjectiveConditionsDefinition();
-		SCHEMA_INIT_SUBSTEP( pNewCondition->BInitFromKV( pKVCondition, pVecErrors ) );
-
-		m_mapQuestObjectiveConditions.Insert( pNewCondition->GetDefIndex(), pNewCondition );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Post init for all quest objective conditions
-//-----------------------------------------------------------------------------
-bool CTFItemSchema::BObjectiveConditionsPostInit( CUtlVector<CUtlString> *pVecErrors )
-{
-	FOR_EACH_MAP_FAST( m_mapQuestObjectiveConditions, i )
-	{
-		SCHEMA_INIT_SUBSTEP( m_mapQuestObjectiveConditions[ i ]->BPostInit( pVecErrors ) );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: Inits data for MVM maps / missions
@@ -2133,114 +1714,6 @@ bool CTFItemSchema::BInitMvmMissions( KeyValues *pKVMvmMaps, CUtlVector<CUtlStri
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Inits data for MVM tours (sets of missions)
-//-----------------------------------------------------------------------------
-bool CTFItemSchema::BInitMvmTours( KeyValues *pKVMvmTours, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_vecMvMTours.RemoveAll();
-
-	if ( NULL == pKVMvmTours )
-		return true;
-
-	// initialize the rewards sections
-	bool bResult = true;
-	
-	FOR_EACH_TRUE_SUBKEY( pKVMvmTours, pKVTour )
-	{
-		MvMTour_t tour;
-		tour.m_sTourInternalName = pKVTour->GetName();
-		SCHEMA_INIT_CHECK( FindMvmMissionByName( tour.m_sTourInternalName.Get() ) < 0,
-			"Duplicate MvM tour \"%s\"", tour.m_sTourInternalName.Get() );
-
-		tour.m_sTourNameLocalizationToken = pKVTour->GetString( "tour_name" );
-		SCHEMA_INIT_CHECK( tour.m_sTourNameLocalizationToken.Get() && tour.m_sTourNameLocalizationToken.Get()[0] == '#',
-			"MvM tour \"%s\" didn't specify valid localization token for 'tour_name'", tour.m_sTourInternalName.Get() );
-				
-		const char *pszBadgeItemDefName = pKVTour->GetString( "badge_item_def" );
-		tour.m_pBadgeItemDef = pszBadgeItemDefName ? GetItemSchema()->GetItemDefinitionByName( pszBadgeItemDefName ) : NULL;
-		SCHEMA_INIT_CHECK( (pszBadgeItemDefName == NULL) == (tour.m_pBadgeItemDef == NULL),
-			"MvM tour \"%s\" specified invalid badge definition name '%s'", tour.m_sTourInternalName.Get(), pszBadgeItemDefName );
-
-		const char *pszDiff = pKVTour->GetString( "difficulty", "" );
-		tour.m_eDifficulty = GetMvMChallengeDifficultyByInternalName( pszDiff );
-		SCHEMA_INIT_CHECK( tour.m_eDifficulty != k_EMvMChallengeDifficulty_Invalid,
-			"MvM tour \"%s\" specified invalid difficulty '%s'", tour.m_sTourInternalName.Get(), pszDiff );
-
-		tour.m_bIsNew = pKVTour->GetBool( "is_new", false );
-
-		tour.m_sLootImageName = pKVTour->GetString( "loot_image" );
-		SCHEMA_INIT_CHECK( tour.m_sTourNameLocalizationToken.Get() && tour.m_sTourNameLocalizationToken.Get()[0] == '#',
-			"MvM tour \"%s\" didn't specify valid localization token for 'tour_name'", tour.m_sTourInternalName.Get() );
-
-
-
-		// Locate missions
-		tour.m_nAllChallengesBits = 0;
-
-		KeyValues *pKVMissions = pKVTour->FindKey( "missions" );
-		if ( pKVMissions )
-		{
-			bool bContainsNonBitMissions = false;		// does this contain any missions with bit set to -1 (practice)?
-			bool bContainsBitMissions = false;			// does this contain any missions with bit set to anything besides -1 (non-practice)?
-
-			// Parse mission values
-			FOR_EACH_VALUE( pKVMissions, pKVMission )
-			{
-				const char *pszMissionName = pKVMission->GetName();
-				int iMissionBit = pKVMission->GetInt();
-
-				// Bounds check our bits. -1 is valid because it means "don't track".
-				SCHEMA_INIT_CHECK( iMissionBit >= -1 && iMissionBit <= 31,
-					"MvM tour \"%s\" mission \"%s\" specifies invalid tour completion bit %i", tour.m_sTourInternalName.Get(), pszMissionName, iMissionBit );
-
-				// Find our mission information to link to.
-				int iMissionIndex = FindMvmMissionByName( pszMissionName );
-				SCHEMA_INIT_CHECK( m_vecMvMMissions.IsValidIndex( iMissionIndex ),
-					"MvM tour \"%s\" unable to locate mission \"%s\"", tour.m_sTourInternalName.Get(), pszMissionName );
-
-				// Make sure the same tour doesn't contain both badge-adjusting missions and non-adjusting
-				// missions.
-				bContainsNonBitMissions |= (iMissionBit == -1);
-				bContainsBitMissions |= (iMissionBit != -1);
-
-				SCHEMA_INIT_CHECK( !bContainsNonBitMissions || !bContainsBitMissions,
-					"MvM tour \"%s\" mission \"%s\" contains both practice (-1 bit) and non-practice missions", tour.m_sTourInternalName.Get(), pszMissionName );
-
-				// Make sure we haven't already used this bit for this tour.
-				if ( iMissionBit >= 0 )
-				{
-					uint32 unMask = 1U << (unsigned int)iMissionBit;
-					SCHEMA_INIT_CHECK( (tour.m_nAllChallengesBits & unMask) == 0,
-						"MvM tour \"%s\" mission \"%s\" re-uses bit %i", tour.m_sTourInternalName.Get(), pszMissionName, iMissionBit );
-
-					tour.m_nAllChallengesBits |= unMask;
-				}
-
-				// Success for this mission.
-				MvMTourMission_t mission;
-				mission.m_iMissionIndex = iMissionIndex;
-				mission.m_iBadgeSlot = iMissionBit;
-
-				tour.m_vecMissions.AddToTail( mission );
-			}
-		}
-
-		SCHEMA_INIT_CHECK( tour.m_vecMissions.Count() > 0,
-			"MvM tour \"%s\" has no missions specified", tour.m_sTourInternalName.Get() );
-
-		m_vecMvMTours.AddToTail( tour );
-	}
-
-	return bResult;
-}
-
-//-----------------------------------------------------------------------------
-const CQuestObjectiveConditionsDefinition* CTFItemSchema::GetQuestObjectiveConditionByDefIndex( ObjectiveConditionDefIndex_t nDefIndex ) const
-{
-	return GetDefinitionByDefIndex< CQuestObjectiveConditionsDefinition, ObjectiveConditionDefIndex_t >( m_mapQuestObjectiveConditions, nDefIndex );
-}
-
-//-----------------------------------------------------------------------------
 const char *CTFItemSchema::GetMvmMissionName( int iChallengeIndex ) const
 {
 	if ( iChallengeIndex == k_iMvmMissionIndex_Any )
@@ -2269,49 +1742,6 @@ int CTFItemSchema::FindMvmMissionByName( const char *pszMissionName ) const
 }
 
 //-----------------------------------------------------------------------------
-int CTFItemSchema::FindMvmTourByName( const char *pszTourName ) const
-{
-	if ( pszTourName == NULL || *pszTourName == '\0' )
-		return k_iMvmTourIndex_Empty;
-
-	FOR_EACH_VEC( m_vecMvMTours, i )
-	{
-		if ( !V_stricmp( m_vecMvMTours[i].m_sTourInternalName.Get(), pszTourName ) )
-			return i;
-	}
-	return k_iMvmTourIndex_NotInSchema;
-}
-
-//-----------------------------------------------------------------------------
-int CTFItemSchema::FindMvmMissionInTour( int idxTour, int idxMissionInSchema ) const
-{
-	if ( idxTour < 0 || idxTour >= m_vecMvMTours.Count() )
-		return -1;
-	const MvMTour_t &tour = m_vecMvMTours[idxTour];
-	FOR_EACH_VEC( tour.m_vecMissions, i )
-	{
-		if ( tour.m_vecMissions[i].m_iMissionIndex == idxMissionInSchema )
-			return i;
-	}
-
-	// Not found
-	return -1;
-}
-
-//-----------------------------------------------------------------------------
-int CTFItemSchema::GetMvmMissionBadgeSlotForTour( int idxTour, int idxMissionInSchema ) const
-{
-	int idxMissionInTour = FindMvmMissionInTour( idxTour, idxMissionInSchema );
-	if ( idxMissionInTour < 0 )
-		return -1;
-	int iBadgeSlot = m_vecMvMTours[idxTour].m_vecMissions[ idxMissionInTour ].m_iBadgeSlot;
-	Assert( iBadgeSlot >= 0 );
-	return iBadgeSlot;
-}
-
-
-
-//-----------------------------------------------------------------------------
 const MapDef_t *CTFItemSchema::GetMasterMapDefByName( const char *pszSearchName ) const
 {
 	FOR_EACH_VEC( m_vecMasterListOfMaps, i )
@@ -2333,16 +1763,6 @@ const MapDef_t *CTFItemSchema::GetMasterMapDefByIndex( MapDefIndex_t unIndex ) c
 	}
 
 	return NULL;
-}
-
-const SchemaGameCategory_t* CTFItemSchema::GetGameCategory( EGameCategory eType ) const
-{
-	return GetDefinitionByDefIndex< SchemaGameCategory_t, EGameCategory >( m_mapGameCategories, eType );
-}
-
-const SchemaMMGroup_t* CTFItemSchema::GetMMGroup( EMatchmakingGroupType eCat ) const
-{
-	return GetDefinitionByDefIndex< SchemaMMGroup_t, EMatchmakingGroupType >( m_mapMMGroups, eCat );
 }
 
 #ifdef TF_CLIENT_DLL
@@ -2459,14 +1879,8 @@ bool CTFItemSchema::BCanStrangeFilterApplyToStrangeSlotInItem( uint32 /*strange_
 		{
 			// All TF game modes besides arena have some sort of objective that will count for defender
 			// kills -- a flag, a capture point, or a cart.
-			const SchemaGameCategory_t* pArenaCategory = GetGameCategory( kGameCategory_Arena );
-			FOR_EACH_VEC( pArenaCategory->m_vecEnabledMaps, i )
-			{
-				if ( pSchemaMap == pArenaCategory->m_vecEnabledMaps[ i ] )
-				{
-					return false;
-				}
-			}
+			if ( pSchemaMap->pszMapName && !V_strnicmp( pSchemaMap->pszMapName, "arena_", 6 ) )
+				return false;
 		}
 	}
 	else if (unRestrictionType == kStrangeEventRestriction_Competitive)
