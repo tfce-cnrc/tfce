@@ -66,7 +66,6 @@ private:
 	//
 	// GC data
 	//
-	bool m_bRegisteredSharedObjects = false;
 	bool m_bInittedGC               = false;
 	GCSDK::CGCClientSharedObjectCache *m_pSOCache = nullptr;
 	CUtlVector< ISharedObjectListener* > m_vecDelayedLocalPlayerSOListenersToAdd;

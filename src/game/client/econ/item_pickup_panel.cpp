@@ -22,7 +22,6 @@
 
 #ifdef TF_CLIENT_DLL
 #include "clientmode_tf.h"
-#include "quest_log_panel.h"
 #endif
 
 //-----------------------------------------------------------------------------
