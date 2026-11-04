@@ -18,10 +18,8 @@
 #include "tf_notification.h"
 #include "c_tf_notification.h"
 #include "tf_gc_shared.h"
+#include "tf_proto_script_obj_def.h"
 #include "tf_matchmaking_dashboard.h"
-#include "tf_quest_map.h"
-#include "tf_quest_map_node.h"
-#include "econ_quests.h"
 
 #include "econ_item_description.h"
 
@@ -112,13 +110,6 @@ void CTFGCClientSystem::PostInit()
 //-----------------------------------------------------------------------------
 void CTFGCClientSystem::PreInitGC()
 {
-	if ( !m_bRegisteredSharedObjects )
-	{
-		REG_SHARED_OBJECT_SUBCLASS( CQuestMapNode );
-		REG_SHARED_OBJECT_SUBCLASS( CQuestMapRewardPurchase );
-
-		m_bRegisteredSharedObjects = true;
-	}
 }
 
 

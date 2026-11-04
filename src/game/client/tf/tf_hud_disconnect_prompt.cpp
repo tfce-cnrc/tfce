@@ -9,7 +9,6 @@
 #include "econ_controls.h"
 #include "tf_gc_client.h"
 #include "tf_gamerules.h"
-#include "tf_quest_map_utils.h"
 
 using namespace vgui;
 
@@ -76,8 +75,6 @@ void CTFDisconnectConfirmDialog::AddCancelCommand( const char *command )
 // Extern Helper to Build Dialog
 CTFDisconnectConfirmDialog *BuildDisconnectConfirmDialog ()
 {
-	bool bWorkingOnQuests = GetQuestMapHelper().GetActiveQuest() != NULL;
-
     const char* pszTitle = "#TF_MM_Disconnect_Title";
     const char* pszBody = "#TF_MM_Disconnect";
     const char* pszConfirm = "#TF_MM_Rejoin_Leave";

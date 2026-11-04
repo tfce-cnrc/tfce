@@ -7,7 +7,6 @@
 #include "gc_clientsystem.h"
 #include "econ_item_system.h"
 #include "econ_item_inventory.h"
-#include "quest_objective_manager.h"
 
 #ifdef TF_CLIENT_DLL
 #include "secure_command_line.h"
@@ -191,9 +190,6 @@ void CGCClientSystem::LevelInitPreEntity()
 //-----------------------------------------------------------------------------
 void CGCClientSystem::LevelShutdownPostEntity()
 {
-#ifdef GAME_DLL
-	QuestObjectiveManager()->Shutdown();
-#endif
 }
 
 
@@ -226,7 +222,6 @@ void CGCClientSystem::SetupGC()
 	// Post-Init.
 	PostInitGC();
 	InventoryManager()->PostInitGC();
-	QuestObjectiveManager()->Initialize();
 }
 
 

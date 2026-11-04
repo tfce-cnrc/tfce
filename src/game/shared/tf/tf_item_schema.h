@@ -18,23 +18,10 @@
 
 #include "util_shared.h"
 
-class CQuestMapDefinition;
-class CQuestMapNodeDefinition;
-class CQuest;
-class CQuestThemeDefinition;
-class CQuestObjectiveConditionsDefinition;
-class CQuestDefinition;
 
 const int k_iMvmMissionIndex_Any = -1;
 const int k_iMvmMissionIndex_NotInSchema = -2;
 
-//#ifndef STAGING_ONLY
-//#define USE_MVM_TOUR 1
-//#endif // !STAGING_ONLY
-
-const int k_iMvmTourIndex_Empty = -1; // empty tour name
-const int k_iMvmTourIndex_NotInSchema = -2;
-const int k_iMvmTourIndex_NotMannedUp = -3; // special value used when asking for the selected tour when not manned up
 
 const uint32 k_unMvMMaxPointsPerBadgeLevel = 3; // require 3 missions to level up a badge
 
@@ -152,28 +139,8 @@ private:
 
 
 
-//-----------------------------------------------------------------------------
-// CTFRequiredQuestItemsSet
-//-----------------------------------------------------------------------------
-class CTFRequiredQuestItemsSet
-{
-public:
-	CTFRequiredQuestItemsSet( void ) {}
-
-	bool BInitFromKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors = NULL );
-	bool BPostInit( CUtlVector<CUtlString> *pVecErrors = NULL );
-	
-	bool OwnsRequiredItems( const CUtlVector< item_definition_index_t >& vecOwnedItemDefs ) const;
-	const item_definition_index_t& GetLoanerItemDef() const { return m_LoanerItemDef; }
-
-private:
-	CUtlVector< item_definition_index_t > m_vecQualifyingItemDefs;
-	item_definition_index_t m_LoanerItemDef;
-};
-
 const char *GetPlayerClassName( int iClass );
 const char *GetPlayerClassLocalizationKey( int iClass );
-itemid_t GetAssociatedQuestID( const IEconItemInterface *pEconItem );
 
 class CTFItemDefinition : public CEconItemDefinition
 {
@@ -345,93 +312,10 @@ struct MvMMission_t
 };
 
 //-----------------------------------------------------------------------------
-// MvMTour_t
-//-----------------------------------------------------------------------------
-struct MvMTourMission_t
-{
-	int m_iMissionIndex; // index to the schema's challenge list
-	int m_iBadgeSlot; // *index* (0...31) of the slot on the badge.  -1 if not assigned a slot.  (No bragging rights for this challenge.)
-};
-
-struct MvMTour_t
-{
-	CUtlConstString m_sTourInternalName;
-	CUtlConstString m_sTourNameLocalizationToken; // Localization tag starting with '#', shown to clients
-	CUtlConstString m_sLootImageName;
-	const CEconItemDefinition *m_pBadgeItemDef; // can be NULL if there is no badge reward. Implies all badge slots will be -1. Only really valid for practice tours.
-	CCopyableUtlVector<MvMTourMission_t> m_vecMissions; // indexes into the schema's challenge list
-	uint32 m_nAllChallengesBits;
-	EMvMChallengeDifficulty m_eDifficulty;
-	bool m_bIsNew;
-};
-
-//-----------------------------------------------------------------------------
 // Maps
 //-----------------------------------------------------------------------------
 
-enum EGameCategory
-{
-	kGameCategory_Escort = 0,
-	kGameCategory_CTF,
-	kGameCategory_AttackDefense,
-	kGameCategory_Koth,
-	kGameCategory_CP,
-	kGameCategory_EscortRace,
-	kGameCategory_EventMix,
-	kGameCategory_SD,
-	kGameCategory_Quickplay,
-	kGameCategory_Event247,
-	kGameCategory_Arena,
-	kGameCategory_RobotDestruction,
-	kGameCategory_Powerup,
-	kGameCategory_Featured,
-	kGameCategory_Passtime,
-	kGameCategory_Community_Update,
-	kGameCategory_Misc,
-	kGameCategory_Competitive_6v6,
-	kGameCategory_Other,
-	kGameCategory_Halloween,
-	kGameCategory_Competitive_12v12,
-	kGameCategory_Christmas,
-
-	// Note: Don't reorder this list.  Only add to the end
-
-	eNumGameCategories,
-};
-
 typedef uint32 map_identifier_t;
-
-enum eQuickplayMatchType
-{
-	kQuickplay_AdvancedUsersOnly,
-	kQuickplay_AllUsers,				// everyone
-	kQuickplay_Disabled,				// no-one
-
-	kQuickplayTypeCount
-};
-
-enum EMatchmakingGroupType
-{
-	kMatchmakingType_None = -1,
-
-	kMatchmakingType_SpecialEvents,
-	kMatchmakingType_Core,
-	kMatchmakingType_Alternative,
-	kMatchmakingType_Competitive_6v6,
-	kMatchmakingType_Competitive_12v12,
-
-	kMatchmakingTypeCount
-};
-
-enum EMatchmakingGameModeRestrictionType
-{
-	kMatchmakingGameModeRestrictionType_None = -1,
-
-	kMatchmakingGameModeRestrictionType_Holiday,
-	kMatchmakingGameModeRestrictionType_Operation,
-
-	kMatchmakingGameModeRestrictionTypeCount
-};
 
 typedef uint32 MapDefIndex_t;
 
@@ -459,157 +343,8 @@ struct MapDef_t
 	map_identifier_t m_nStatsIdentifier;
 	map_identifier_t GetStatsIdentifier() const { return m_nStatsIdentifier == -1 ? (m_nDefIndex << 16) : m_nStatsIdentifier; }
 	bool IsCommunityMap() const { return pszAuthorsLocKey != NULL; }
-	CUtlVector< EGameCategory > m_vecAssociatedGameCategories;
 	CUtlVector<econ_tag_handle_t>	vecTags;
-	// The rolling match tags for this map.  When a rolling match vote happens, only allow voting on
-	// maps that have at least one matching tag with this map.
-	struct WeightedNextMapCandidates_t
-	{
-		MapDefIndex_t	m_nDefIndex;
-		float			m_flWeight;
-	};
-	CUtlVector< WeightedNextMapCandidates_t >		m_vecRollingMatchMaps;
-	void AddMapAsTargetWithWeight( const WeightedNextMapCandidates_t& target )
-	{
-		FOR_EACH_VEC( m_vecRollingMatchMaps, i )
-		{
-			if ( m_vecRollingMatchMaps[ i ].m_nDefIndex == target.m_nDefIndex )
-			{
-				m_vecRollingMatchMaps[ i ].m_flWeight = Max( m_vecRollingMatchMaps[ i ].m_flWeight, target.m_flWeight );
-				return;
-			}
-		}
-
-		m_vecRollingMatchMaps.AddToTail( target );
-	}
-
-	CUtlVector< econ_tag_handle_t >	m_vecRollingMatchTags;
-	bool BHasRollingMatchTag( econ_tag_handle_t tag ) const 
-	{
-		FOR_EACH_VEC( m_vecRollingMatchTags, i )
-		{
-			if ( m_vecRollingMatchTags[ i ] == tag )
-				return true;
-		}
-
-		return false;
-	}
-
-	struct WeightedNextMapTargets_t
-	{
-		econ_tag_handle_t	m_tag;
-		float				m_flWeight;
-	};
-	CUtlVector< WeightedNextMapTargets_t >	m_vecRollingMatchTargets;
-
 };
-
-struct SchemaMMGameModeRestriction_t
-{
-	SchemaMMGameModeRestriction_t()
-	{
-		m_eType = kMatchmakingGameModeRestrictionType_None;
-		m_nValue = -1;
-	}
-
-	EMatchmakingGameModeRestrictionType	m_eType;
-	int									m_nValue;
-	CUtlString							m_strValue;
-};
-
-struct SchemaMMGroup_t;
-struct SchemaGameCategory_t
-{
-	SchemaGameCategory_t()
-		: m_eGameCategory( eNumGameCategories )
-		, m_pszLocalizedName( NULL )
-		, m_pMMGroup( NULL )
-		, m_pszLocalizedDesc( NULL )
-		, m_pszListImage( NULL )
-	{}
-
-	SchemaGameCategory_t( const SchemaGameCategory_t& other )
-	{
-		m_eGameCategory = other.m_eGameCategory;
-		m_pMMGroup = other.m_pMMGroup;
-		m_pszLocalizedName = other.m_pszLocalizedName;
-		m_pszLocalizedDesc = other.m_pszLocalizedDesc;
-		m_pszListImage = other.m_pszListImage;
-		m_vecMaps.Purge();
-		m_vecMaps.CopyArray( other.m_vecMaps.Base(), other.m_vecMaps.Count() );
-		m_vecRestrictions.Purge();
-		m_vecRestrictions.CopyArray( other.m_vecRestrictions.Base(), other.m_vecRestrictions.Count() );
-	}
-
-	~SchemaGameCategory_t()
-	{}
-
-	void AddMap( const MapDef_t *pMap, bool bEnabled )
-	{
-		if ( !pMap )
-			return;
-
-		m_vecMaps.AddToTail( pMap );
-
-		if ( bEnabled )
-		{
-			m_vecEnabledMaps.AddToTail( pMap );
-		}
-	}
-
-	const MapDef_t *GetRandomMap( void ) const
-	{
-		Assert( m_vecEnabledMaps.Count() );
-		return m_vecEnabledMaps[RandomInt( 0, m_vecEnabledMaps.Count() - 1 )];
-	}
-
-	bool PassesRestrictions() const;
-
-	//void SerializeToKVs( KeyValues* pKV );
-
-	EGameCategory					 m_eGameCategory;
-	const SchemaMMGroup_t*			 m_pMMGroup;
-	const char*						 m_pszName;
-	const char*						 m_pszLocalizedName;
-	const char*						 m_pszLocalizedDesc;
-	const char*						 m_pszListImage;
-	const char*						 m_pszMMType;
-	CUtlVector< const MapDef_t* > m_vecEnabledMaps;
-	CUtlVector< SchemaMMGameModeRestriction_t >	m_vecRestrictions;
-	CUtlVector< const MapDef_t* > m_vecMaps;
-};
-typedef CUtlMap< EGameCategory, SchemaGameCategory_t* > GameCategoryMap_t;
-
-struct SchemaMMGroup_t
-{
-	SchemaMMGroup_t()
-		: m_eMMGroup( kMatchmakingType_None )
-		, m_pszLocalizedName( NULL )
-		, m_nMaxExcludes( 0 )
-	{}
-
-	SchemaMMGroup_t( const SchemaMMGroup_t& other )
-	{
-		m_eMMGroup = other.m_eMMGroup;
-		m_pszLocalizedName = other.m_pszLocalizedName;
-		m_nMaxExcludes = other.m_nMaxExcludes;
-		m_vecModes.Purge();
-		m_vecModes.CopyArray( other.m_vecModes.Base(), other.m_vecModes.Count() );
-	}
-
-	bool IsCategoryValid() const;
-
-	~SchemaMMGroup_t()
-	{}
-
-	EMatchmakingGroupType					m_eMMGroup;
-	const char*								m_pszName;
-	const char*								m_pszLocalizedName;
-	int										m_nMaxExcludes;
-	CUtlVector< const SchemaGameCategory_t* >	m_vecModes;
-};
-typedef CUtlMap< EMatchmakingGroupType, SchemaMMGroup_t* > MMGroupMap_t;
-
 
 //-----------------------------------------------------------------------------
 // CTFItemSchema
@@ -631,8 +366,6 @@ public:
 		return (CTFCraftingRecipeDefinition *)GetRecipeDefinition( iRecipeIndex );
 	}
 
-	const CQuestObjectiveConditionsDefinition* GetQuestObjectiveConditionByDefIndex( ObjectiveConditionDefIndex_t nDefIndex ) const;
-
 	const CUtlVector<const char *>& GetClassUsabilityStrings() const { return m_vecClassUsabilityStrings; }
 	const CUtlVector<const char *>& GetLoadoutStrings( EEquipType_t eType ) const { return eType == EQUIP_TYPE_CLASS ? m_vecClassLoadoutStrings : m_vecAccountLoadoutStrings; }
 	const CUtlVector<const char *>& GetLoadoutStringsForDisplay( EEquipType_t eType ) const { return eType == EQUIP_TYPE_CLASS ? m_vecClassLoadoutStringsForDisplay : m_vecAccountLoadoutStringsForDisplay; }
@@ -640,19 +373,10 @@ public:
 
 	static const char k_rchOverrideItemLevelDescStringAttribName[];
 
-	static const char k_rchMvMTicketItemDefName[];
-	static const char k_rchMvMSquadSurplusVoucherItemDefName[];
 	static const char k_rchMvMPowerupBottleItemDefName[];
-	static const char k_rchMvMChallengeCompletedMaskAttribName[];
-	static const char k_rchLadderPassItemDefName[];
-	 
-	static const char *GetMvMBadgeContractPointsAttributeName( EMvMChallengeDifficulty difficulty );
-	static const char *GetMvMBadgeContractLevelAttributeName( EMvMChallengeDifficulty difficulty );
 
 	const CUtlVector<MvMMap_t>& GetMvmMaps() const { return m_vecMvMMaps; }
 	const CUtlVector<MvMMission_t>& GetMvmMissions() const { return m_vecMvMMissions; }
-	const CUtlVector<MvMTour_t>& GetMvmTours() const { return m_vecMvMTours; }
-//
 	/// Return index into mission list, or one of these special values:
 	/// k_iMvmMissionIndex_Any if empty string is passed
 	/// k_iMvmMissionIndex_NotInSchema if not found
@@ -664,30 +388,10 @@ public:
 	/// Handles k_iMvmMissionIndex_Any and k_iMvmMissionIndex_NotInSchema
 	const char *GetMvmMissionName( int iChallengeIndex ) const;
 
-	/// Return index into tour list, or one of these special values:
-	/// k_iMvmTourIndex_Any if empty string is passed
-	/// k_iMvmTourIndex_NotInSchema if not found
-	///
-	/// Input is the value of MvMTour_t::m_sTourInternalName
-	int FindMvmTourByName( const char *pszTourName ) const;
-
-	/// Find mission within a particular tour, and return index into MvMTour_t::m_vecMissions.
-	/// Returns -1 if invalid tour index or mission is not part of the tour
-	int FindMvmMissionInTour( int idxTour, int idxMissionInSchema ) const;
-
-	/// Get badge slot corresponding to particular mission, for a given tour.
-	/// Returns bit index MvMTourMission_t::m_iBadgeSlot (NOT BITMASK), or -1 if
-	/// invalid tour index of mission is not part of the tour
-	int GetMvmMissionBadgeSlotForTour( int idxTour, int idxMissionInSchema ) const;
-
 	int GetMapCount() const { return m_vecMasterListOfMaps.Count(); }
 	const MapDef_t *GetMasterMapDefByName( const char *pszSearchName ) const;
 	const MapDef_t *GetMasterMapDefByIndex( MapDefIndex_t unIndex ) const;
 	const CUtlVector<MapDef_t*>& GetMasterMapsList() const { return m_vecMasterListOfMaps; }
-	const GameCategoryMap_t& GetGameCategoryMap() const { return m_mapGameCategories; }
-	const SchemaGameCategory_t* GetGameCategory( EGameCategory eType ) const;
-	const MMGroupMap_t& GetMMGroupMap() const { return m_mapMMGroups; }
-	const SchemaMMGroup_t* GetMMGroup( EMatchmakingGroupType eCat ) const;
 
 
 public:
@@ -713,12 +417,7 @@ private:
 	void InitializeStringTable( const char **ppStringTable, unsigned int unStringCount, CUtlVector<const char *> *out_pvecStringTable );
 
 	bool BInitMvmMissions( KeyValues *pKVMvmMaps, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitMvmTours( KeyValues *pKVMvmTours, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitGameModes( KeyValues *pKVMaps, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitMaps( KeyValues *pKVMaps, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitMMCategories( KeyValues *pKVCategories, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitQuestObjectiveConditions( KeyValues *pKVConditionsBlock, CUtlVector<CUtlString> *pVecErrors );
-	bool BObjectiveConditionsPostInit( CUtlVector<CUtlString> *pVecErrors );
 
 	bool BPostInitMaps( CUtlVector<CUtlString> *pVecErrors );
 
@@ -732,12 +431,8 @@ private:
 
 	CUtlVector<MvMMap_t> m_vecMvMMaps;
 	CUtlVector<MvMMission_t> m_vecMvMMissions;
-	CUtlVector<MvMTour_t> m_vecMvMTours;
-	CUtlMap< ObjectiveConditionDefIndex_t, CQuestObjectiveConditionsDefinition* > m_mapQuestObjectiveConditions;
 
 	CUtlVector<MapDef_t*> m_vecMasterListOfMaps;
-	GameCategoryMap_t m_mapGameCategories;
-	MMGroupMap_t m_mapMMGroups;
 };
 
 #endif // TFITEMSCHEMA_H

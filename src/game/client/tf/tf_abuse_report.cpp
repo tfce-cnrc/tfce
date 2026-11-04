@@ -13,7 +13,6 @@
 #include "tf_hud_mainmenuoverride.h"
 #include "tf_gcmessages.h"
 #include "c_tf_player.h"
-#include "tf_quickplay_shared.h"
 #include "tf_gc_client.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

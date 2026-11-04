@@ -9,7 +9,6 @@
 
 #include "tier1/util_misc.h"
 #include "tf_proto_script_obj_def.h"
-#include "tf_quest_map_node.h"
 #include <google/protobuf/text_format.h>
 #include "filesystem.h"
 #include "tier2/p4helpers.h"
@@ -693,9 +692,22 @@ bool CProtoBufScriptObjectDefinitionManager::BInitDefinitions()
 			int nType = buffer.GetInt();	// Which type
 			int nNumDefs = buffer.GetInt();	// How many definitions there are
 
-			// Make sure there's a factory to create this type
+			SCHEMA_INIT_CHECK( ProtoDefTypes_IsValid( nType ), "Unknown proto def type %d!", nType );
+
+			// Types whose systems have been removed from the mod (e.g. quests) have no
+			// factory. Skip over their definitions rather than failing the whole load.
 			auto idx = m_mapFactories.Find( (ProtoDefTypes)nType );
-			SCHEMA_INIT_CHECK( idx != m_mapFactories.InvalidIndex(), "No factory for type %s!", ProtoDefTypes_Name( (ProtoDefTypes)nType ).c_str() );
+			if ( idx == m_mapFactories.InvalidIndex() )
+			{
+				DevMsg( "Skipping %d definitions of unsupported type %s\n", nNumDefs, ProtoDefTypes_Name( (ProtoDefTypes)nType ).c_str() );
+				while ( nNumDefs-- )
+				{
+					int nSize = buffer.GetInt();
+					SCHEMA_INIT_CHECK( nSize >= 0 && nSize <= buffer.GetBytesRemaining(), "Corrupt definition size in %s!", g_pszProtoDefFile );
+					buffer.SeekGet( CUtlBuffer::SEEK_CURRENT, nSize );
+				}
+				continue;
+			}
 
 			// Parse all the defs
 			while ( nNumDefs-- )
