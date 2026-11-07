@@ -8,6 +8,7 @@
 #include "tf_weaponbase.h"
 #include "takedamageinfo.h"
 #include "tf_gamerules.h"
+#include "tf_spread_pattern.h"
 
 // Client specific.
 #ifdef CLIENT_DLL
@@ -19,7 +20,13 @@
 #include "tf_passtime_logic.h"
 #endif
 
-ConVar tf_use_fixed_weaponspreads( "tf_use_fixed_weaponspreads", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "If set to 1, weapons that fire multiple pellets per shot will use a non-random pellet distribution." );
+ConVar tf_weaponspreads_type( "tf_weaponspreads_type", "0", FCVAR_REPLICATED | FCVAR_NOTIFY,
+	"0 - Weapons that fire multiple pellets per shot will use a random pattern distribution.\n"
+	"1 - Weapons that fire multiple pellets per shot will use a fixed pattern pellet distribution.\n"
+	"2 - Weapons that fire multiple pellets per shot will use a uniformly discrete random pellet distribution.",
+	true, WEAPON_SPREAD_RANDOM, true, WEAPON_SPREAD_COUNT - 1 );
+ConVar tf_weaponspreads_shape( "tf_weaponspreads_shape", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "Shape of the pellet distribution. 0 = square, 1 = disk.", true, 0.f, true, 1.f );
+ConVar tf_weaponspreads_jitter( "tf_weaponspreads_jitter", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "Random per-pellet offset, in unit spread, added to fixed and uniformly discrete random pellet distribution.", true, 0.f, true, 1.f );
 
 // Client specific.
 #ifdef CLIENT_DLL
@@ -299,79 +306,124 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 #endif // !CLIENT
 
 	int nBulletsPerShot = pWeaponInfo->GetWeaponData( iMode ).m_nBulletsPerShot;
-	bool bFixedSpread = ( nDamageType & DMG_BUCKSHOT ) && ( nBulletsPerShot > 1 ) && IsFixedWeaponSpreadEnabled( pWpn );
 	if ( pWeapon )
 	{
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, nBulletsPerShot, mult_bullets_per_shot );
 	}
+
+	// The spread type and shape only apply to weapons that fire multiple pellets per shot.
+	bool bPellets = ( nDamageType & DMG_BUCKSHOT ) && ( nBulletsPerShot > 1 );
+	EWeaponSpreadType eSpreadType = bPellets ? GetWeaponSpreadType( pWpn ) : WEAPON_SPREAD_RANDOM;
+	ESpreadDomain eSpreadDomain = tf_weaponspreads_shape.GetInt() == 1 ? SPREAD_DOMAIN_DISK : SPREAD_DOMAIN_SQUARE;
+	float flSpreadJitter = tf_weaponspreads_jitter.GetFloat();
+
+	// Default spread variance, and the variance of the first bullet after the first shot accuracy bonus.
+	const float flDefaultVariance = 0.5f;
+	float flFirstBulletVariance = flDefaultVariance;
+	if ( pWpn )
+	{
+		bool bAccuracyBonus = false;
+		float flTimeSinceLastShot = ( gpGlobals->curtime - pWpn->m_flLastFireTime );
+
+		if ( nBulletsPerShot > 1 && flTimeSinceLastShot > 0.25f )
+		{
+			bAccuracyBonus = true;
+		}
+		else if ( nBulletsPerShot == 1 && flTimeSinceLastShot > 1.25f )
+		{
+			bAccuracyBonus = true;
+		}
+
+		if ( bAccuracyBonus )
+		{
+			float flMult = 0.f;
+
+			// By default, all guns have perfect accuracy on the first shot (unless this attribute is present).
+			CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWpn, flMult, mult_spread_scale_first_shot );
+
+			flFirstBulletVariance = flMult;
+		}
+	}
+
+	// Uniformly discrete random spread: generate the whole pattern up front.
+	Vector2D vecUniformSpread[TF_SPREAD_PATTERN_MAX_POINTS];
+	int nUniformSpreadPoints = 0;
+	if ( eSpreadType == WEAPON_SPREAD_UNIFORM )
+	{
+		nUniformSpreadPoints = MIN( nBulletsPerShot, TF_SPREAD_PATTERN_MAX_POINTS );
+
+		// Use a seed distinct from the per-bullet seeds below, so the jitter is not correlated with the pattern.
+		RandomSeed( iSeed ^ 0x5EED5EED );
+
+		// With a perfectly accurate first shot, the first pellet goes down the middle and the rest spread around it.
+		GenerateUniformSpreadPattern( vecUniformSpread, nUniformSpreadPoints, eSpreadDomain, flFirstBulletVariance == 0.f, flSpreadJitter );
+	}
+
 	for ( int iBullet = 0; iBullet < nBulletsPerShot; ++iBullet )
 	{
 		// Initialize random system with this seed.
-		RandomSeed( iSeed );	
+		RandomSeed( iSeed );
 
-		float x = 0.f;
-		float y = 0.f;
+		float flVariance = iBullet == 0 ? flFirstBulletVariance : flDefaultVariance;
+		Vector2D vecSpread( 0.f, 0.f );
 
-		if ( bFixedSpread )
+		switch ( eSpreadType )
 		{
+		case WEAPON_SPREAD_FIXED:
+			// Preset patterns are the same for every spread shape.
 			if ( nBulletsPerShot >= 15 )
 			{
-				int iSpread = iBullet;
-				while ( iSpread >= ARRAYSIZE( g_vecFixedWpnSpreadPelletsWideLarge ) )
-				{
-					iSpread -= ARRAYSIZE( g_vecFixedWpnSpreadPelletsWideLarge );
-				}
-				float flScalar = 1.f;
-				x = ( g_vecFixedWpnSpreadPelletsWideLarge[iSpread].x + random->RandomFloat( -0.07f, 0.07f ) ) * flScalar;
-				y = ( g_vecFixedWpnSpreadPelletsWideLarge[iSpread].y + random->RandomFloat( -0.07f, 0.07f ) ) * flScalar;
+				int iSpread = iBullet % ARRAYSIZE( g_vecFixedWpnSpreadPelletsWideLarge );
+				vecSpread.x = g_vecFixedWpnSpreadPelletsWideLarge[iSpread].x + random->RandomFloat( -0.07f, 0.07f );
+				vecSpread.y = g_vecFixedWpnSpreadPelletsWideLarge[iSpread].y + random->RandomFloat( -0.07f, 0.07f );
 			}
 			else
 			{
-				int iSpread = iBullet;
-				while ( iSpread >= ARRAYSIZE( g_vecFixedWpnSpreadPellets ) )
-				{
-					iSpread -= ARRAYSIZE( g_vecFixedWpnSpreadPellets );
-				}
-				float flScalar = 0.5f;
-				x = g_vecFixedWpnSpreadPellets[iSpread].x * flScalar;
-				y = g_vecFixedWpnSpreadPellets[iSpread].y * flScalar;
+				int iSpread = iBullet % ARRAYSIZE( g_vecFixedWpnSpreadPellets );
+				const float flScalar = 0.5f;
+				vecSpread.x = g_vecFixedWpnSpreadPellets[iSpread].x * flScalar;
+				vecSpread.y = g_vecFixedWpnSpreadPellets[iSpread].y * flScalar;
 			}
-		}
-		else
-		{
-			float flVariance = 0.5f;
 
-			if ( iBullet == 0 && pWpn )
+			if ( flSpreadJitter > 0.f )
 			{
-				bool bAccuracyBonus = false;
-				float flTimeSinceLastShot = ( gpGlobals->curtime - pWpn->m_flLastFireTime );
-
-				if ( nBulletsPerShot > 1 && flTimeSinceLastShot > 0.25f )
-				{
-					bAccuracyBonus = true;
-				}
-				else if ( nBulletsPerShot == 1 && flTimeSinceLastShot > 1.25f )
-				{
-					bAccuracyBonus = true;
-				}
-
-				if ( bAccuracyBonus )
-				{
-					float flMult = 0.f;
-
-					// By default, all guns have perfect accuracy on the first shot (unless this attribute is present).
-					CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWpn, flMult, mult_spread_scale_first_shot );
-
-					flVariance = flMult;
-				}
+				vecSpread.x += RandomFloat( -flSpreadJitter, flSpreadJitter );
+				vecSpread.y += RandomFloat( -flSpreadJitter, flSpreadJitter );
 			}
+			break;
 
+		case WEAPON_SPREAD_UNIFORM:
+			// A first shot accuracy attribute narrows the first pellet the same way it does for random spread.
+			// Jitter is applied by the generator, which keeps the pellets uniform and inside the domain.
+			vecSpread = vecUniformSpread[iBullet % nUniformSpreadPoints] * ( flVariance / flDefaultVariance );
+			break;
+
+		default:
 			if ( flVariance != 0.f )
 			{
-				x = RandomFloat( -flVariance, flVariance ) + RandomFloat( -flVariance, flVariance );
-				y = RandomFloat( -flVariance, flVariance ) + RandomFloat( -flVariance, flVariance );
+				// Pellets landing outside the spread shape are redrawn, so the
+				// distribution keeps its shape inside the domain instead of
+				// piling up on its edge. Give up and clamp after a few tries.
+				const int nMaxRedraws = 8;
+				for ( int iDraw = 0; iDraw <= nMaxRedraws; ++iDraw )
+				{
+					vecSpread.x = RandomFloat( -flVariance, flVariance ) + RandomFloat( -flVariance, flVariance );
+					vecSpread.y = RandomFloat( -flVariance, flVariance ) + RandomFloat( -flVariance, flVariance );
+
+					if ( !bPellets || IsInSpreadDomain( vecSpread, eSpreadDomain ) )
+						break;
+				}
+
+				if ( bPellets )
+				{
+					ClampToSpreadDomain( vecSpread, eSpreadDomain );
+				}
 			}
+			break;
 		}
+
+		float x = vecSpread.x;
+		float y = vecSpread.y;
 
 		// Initialize the variable firing information.
 		fireInfo.m_vecDirShooting = vecShootForward + ( x *  flSpread * vecShootRight ) + ( y * flSpread * vecShootUp );
@@ -412,17 +464,15 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 //-----------------------------------------------------------------------------
 // Purpose: Should we make this a per-weapon property?
 //-----------------------------------------------------------------------------
-bool IsFixedWeaponSpreadEnabled( CTFWeaponBase *pWeapon /*= NULL*/ )
+EWeaponSpreadType GetWeaponSpreadType( CTFWeaponBase *pWeapon /*= NULL*/ )
 {
-	bool bFixedSpread = tf_use_fixed_weaponspreads.GetBool();
-
-	if ( pWeapon && !bFixedSpread )
+	if ( pWeapon )
 	{
 		int iFixedSpread = 0;
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iFixedSpread, fixed_shot_pattern );
 		if ( iFixedSpread )
-			return true;
+			return WEAPON_SPREAD_FIXED;
 	}
 
-	return bFixedSpread;
+	return (EWeaponSpreadType)clamp( tf_weaponspreads_type.GetInt(), (int)WEAPON_SPREAD_RANDOM, (int)WEAPON_SPREAD_COUNT - 1 );
 }

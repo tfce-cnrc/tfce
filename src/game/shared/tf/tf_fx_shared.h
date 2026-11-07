@@ -20,7 +20,17 @@
 void FX_WeaponSound ( int iPlayer, WeaponSound_t soundType, const Vector &vecOrigin, CTFWeaponInfo *pWeaponInfo );
 void StartGroupingSounds( void );
 void EndGroupingSounds( void );
-bool IsFixedWeaponSpreadEnabled( CTFWeaponBase *pWeapon = NULL );
+// Pellet distribution for weapons that fire multiple pellets per shot (tf_weaponspreads_type).
+enum EWeaponSpreadType
+{
+	WEAPON_SPREAD_RANDOM = 0,	// Random distribution
+	WEAPON_SPREAD_FIXED,		// Fixed/preset pattern
+	WEAPON_SPREAD_UNIFORM,		// Uniformly discrete random distribution
+
+	WEAPON_SPREAD_COUNT
+};
+
+EWeaponSpreadType GetWeaponSpreadType( CTFWeaponBase *pWeapon = NULL );
 
 // This runs on both the client and the server.
 // On the server, it only does the damage calculations.
