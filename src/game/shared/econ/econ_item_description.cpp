@@ -344,7 +344,6 @@ void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider
 #endif // PROJECT_TF
 		Generate_VisibleAttributes( pLocalizationProvider, pEconItem );
 
-		Generate_QualityDesc( pLocalizationProvider, pEconItem );		
 		Generate_ItemDesc( pLocalizationProvider, pEconItem );
 		Generate_Bundle( pLocalizationProvider, pEconItem );
 		Generate_GiftedBy( pLocalizationProvider, pEconItem );
@@ -1075,102 +1074,6 @@ const locchar_t *CEconItemDescription::GetLocalizedStringForStrangeRestrictionAt
 	return NULL;
 }
 
-bool CEconItemDescription::BGenerate_ItemLevelDesc_StrangeNameAndStats( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem, const locchar_t *locTypename )
-{
-	CStrangeRankLocalizationGenerator RankGenerator( pLocalizationProvider, pEconItem, TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG_BOOL_TRUE( m_pHashContext == NULL ) );
-	if ( !RankGenerator.IsValid() )
-		return false;
-	
-	// For Collection Items
-	if ( GetPaintKitDefIndex( pEconItem ) )
-	{
-		AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "Attrib_stattrakmodule" ), RankGenerator.GetRankLocalized() ), 
-			ATTRIB_COL_STRANGE, 
-			kDescLineFlag_Misc 
-		);
-		
-		// Are we tracking alternate stats as well?
-		for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-		{
-			const CEconItemAttributeDefinition *pKillEaterAltAttrDef = GetKillEaterAttr_Score( i ),
-				*pKillEaterAltScoreTypeAttrDef = GetKillEaterAttr_Type( i );
-			if ( !pKillEaterAltAttrDef || !pKillEaterAltScoreTypeAttrDef )
-				continue;
-
-			uint32 unKillEaterAltScore;
-			if ( !pEconItem->FindAttribute( pKillEaterAltAttrDef, &unKillEaterAltScore ) )
-				continue;
-
-			// Older items can optionally not specify a type attribute at all and have an implicit "I'm tracking
-			// kills" zeroth attribute. We require a score type for any slot besides that.
-			if ( i != 0 && !pEconItem->FindAttribute( pKillEaterAltScoreTypeAttrDef ) )
-				continue;
-
-			const uint32 unKillEaterAltType = GetScoreTypeForKillEaterAttr( pEconItem, pKillEaterAltScoreTypeAttrDef );
-
-			AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "ItemTypeDescKillEaterAltv2" ),
-				unKillEaterAltScore,
-				GetLocalizedStringForKillEaterTypeAttr( pLocalizationProvider, unKillEaterAltType ),
-				*CStrangeRestrictionAttrWrapper( pLocalizationProvider, GetLocalizedStringForStrangeRestrictionAttr( pLocalizationProvider, pEconItem, i ) ) ),
-				ATTRIB_COL_LEVEL,
-				kDescLineFlag_Misc );		// strange item scores past the first are not considered part of the type
-		}
-
-		return true;
-	} // End Collection Items
-
-	// Normal old way
-
-	// Look for Limited Item Attr
-	bool bLimitedQuantity = false;
-	static CSchemaAttributeDefHandle pAttrDef_LimitedQuantityItem( "limited quantity item" );
-	bLimitedQuantity = pEconItem->FindAttribute( pAttrDef_LimitedQuantityItem );
-
-	AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "ItemTypeDescKillEater" ),
-												RankGenerator.GetRankLocalized(),
-												locTypename ? locTypename : LOCCHAR(""),
-												RankGenerator.GetStrangeScore(),
-												GetLocalizedStringForKillEaterTypeAttr( pLocalizationProvider, RankGenerator.GetStrangeType() ),
-												*CStrangeRestrictionAttrWrapper( pLocalizationProvider, GetLocalizedStringForStrangeRestrictionAttr( pLocalizationProvider, pEconItem, RankGenerator.GetUsedStrangeSlot() ) ),
-												RankGenerator.GetRankSecondaryLocalized() ? RankGenerator.GetRankSecondaryLocalized() : LOCCHAR(""), 
-												bLimitedQuantity ? pLocalizationProvider->Find( "LimitedQualityDesc" ) : LOCCHAR("")
-												),
-					bLimitedQuantity ? ATTRIB_COL_LIMITED_QUANTITY : ATTRIB_COL_LEVEL,
-					kDescLineFlag_Type );
-
-	// Are we tracking alternate stats as well?
-	for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-	{
-		const CEconItemAttributeDefinition *pKillEaterAltAttrDef			= GetKillEaterAttr_Score(i),
-										   *pKillEaterAltScoreTypeAttrDef	= GetKillEaterAttr_Type(i);
-		if ( !pKillEaterAltAttrDef || !pKillEaterAltScoreTypeAttrDef )
-			continue;
-
-		uint32 unKillEaterAltScore;
-		if ( !pEconItem->FindAttribute( pKillEaterAltAttrDef, &unKillEaterAltScore ) )
-			continue;
-
-		// Older items can optionally not specify a type attribute at all and have an implicit "I'm tracking
-		// kills" zeroth attribute. We require a score type for any slot besides that.
-		if ( i != 0 && !pEconItem->FindAttribute( pKillEaterAltScoreTypeAttrDef ) )
-			continue;
-
-		const uint32 unKillEaterAltType = GetScoreTypeForKillEaterAttr( pEconItem, pKillEaterAltScoreTypeAttrDef );
-			
-		// Skip if this is our primary stat and we already output it above.
-		if ( unKillEaterAltType == RankGenerator.GetStrangeType() )
-			continue;
-
-		AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "ItemTypeDescKillEaterAlt" ),
-												unKillEaterAltScore,
-												GetLocalizedStringForKillEaterTypeAttr( pLocalizationProvider, unKillEaterAltType ),
-												*CStrangeRestrictionAttrWrapper( pLocalizationProvider, GetLocalizedStringForStrangeRestrictionAttr( pLocalizationProvider, pEconItem, i ) ) ),
-					 ATTRIB_COL_LEVEL,
-					 kDescLineFlag_Misc );		// strange item scores past the first are not considered part of the type
-	}
-
-	return true;
-}
 
 // --------------------------------------------------------------------------
 // Purpose:
@@ -1190,127 +1093,12 @@ uint32 GetItemDescriptionDisplayLevel( const IEconItemInterface *pEconItem )
 
 void CEconItemDescription::Generate_ItemLevelDesc_Default( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem, const locchar_t *locTypename )
 {
-	// By default, items will only show the level if there is an item type to go along with it.
-	// Combined, these will build a string like "Level 10 Shotgun". We allow a custom attribute
-	// to force the level to be displayed by itself even if there is no item class ("Level 10").
-	static CSchemaAttributeDefHandle pAttrDef_ForceLevelDisplay( "force_level_display" );
-
-	item_definition_index_t usDefIndex = pEconItem->GetItemDefIndex();
-
-
-#ifdef CLIENT_DLL
-	const bool bIsStoreItem = IsStorePreviewItem( pEconItem );
-	const bool bIsPreviewItem = pEconItem->GetFlags() & kEconItemFlagClient_Preview;
-
-	// If the item doesn't have a valid itemID, we'll just use the locTypename for the item level description. 
-	// We don't want to display "Level 0 Hat" in places like the Mann Co. Store and Armory. We'll just display "Hat".
-	if ( bIsStoreItem || bIsPreviewItem || pEconItem->GetItemDefinition()->GetRarity() != k_unItemRarity_Any )
+	// Items have no level, so this line is just the item type ("Shotgun", "Hat", ...)
+	if ( locTypename && *locTypename )
 	{
-		if ( locTypename && *locTypename )
-		{
-			AddDescLine( locTypename, ATTRIB_COL_LEVEL, kDescLineFlag_Type, NULL, usDefIndex );
-		}
-		return;
-	}
-#endif
-
-	float fForceLevelDisplayValue;
-	bool bForceLevelDisplay = FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pEconItem, pAttrDef_ForceLevelDisplay, &fForceLevelDisplayValue )
-							&& fForceLevelDisplayValue > 0.0f;
-		
-	if ( ( locTypename && *locTypename ) || bForceLevelDisplay )
-	{
-		if ( locTypename )
-		{
-			// How are we going to format our level number and base type string?
-			const locchar_t *pszFormatString = NULL;
-
-#ifdef PROJECT_TF
-			static CSchemaAttributeDefHandle pAttrDef_OverrideItemLevelDescString( CTFItemSchema::k_rchOverrideItemLevelDescStringAttribName );
-			static const char *s_pszCustomItemLevelDescLocalizationTokens[] =
-			{
-				"ItemTypeDescCustomLevelString_MvMTour",
-			};
-
-			// ...are we going to use a custom format string specified in an attribute?
-			uint32 unOverrideItemLevelDescString = 0;
-			if ( pEconItem->FindAttribute( pAttrDef_OverrideItemLevelDescString, &unOverrideItemLevelDescString )
-				&& unOverrideItemLevelDescString != 0
-				&& unOverrideItemLevelDescString <= ARRAYSIZE( s_pszCustomItemLevelDescLocalizationTokens ) ) 
-			{
-				const char *pszLevelLocalizationToken = s_pszCustomItemLevelDescLocalizationTokens[ unOverrideItemLevelDescString - 1 ];
-				Assert( pszLevelLocalizationToken );
-
-				pszFormatString = pLocalizationProvider->Find( pszLevelLocalizationToken );
-			}
-#endif // PROJECT_TF
-
-			// Either we didn't have a custom override attribute, or we did and it had an invalid value, or it had a valid
-			// value but the localization system failed to find something for that key. In any event, we fall back to our default
-			// format string here.
-			if ( pszFormatString == NULL )
-			{
-				bool bLimitedQuantity = false;
-				static CSchemaAttributeDefHandle pAttrDef_LimitedQuantityItem( "limited quantity item" );
-				bLimitedQuantity = pEconItem->FindAttribute( pAttrDef_LimitedQuantityItem );
-
-#if defined( TF_CLIENT_DLL )
-				if ( pEconItem->GetItemDefinition()->GetItemClass() && V_strcmp( pEconItem->GetItemDefinition()->GetItemClass(), "map_token" ) == 0 )
-				{
-					// For map stamps on the client we can show how many hours they've played each map
-					// And how many times they've donated to it instead of the generic "level"
-					for ( int i = 0; i < GetItemSchema()->GetMapCount(); i++ )
-					{
-						const MapDef_t* pMap = GetItemSchema()->GetMasterMapDefByIndex( i );
-
-						if ( pMap->mapStampDef != pEconItem->GetItemDefinition() )
-							continue;
-
-						int nItemLevel = MapInfo_GetDonationAmount( steamapicontext->SteamUser()->GetSteamID().GetAccountID(), pMap->pszMapName );
-
-						MapStats_t &mapStats = GetMapStats( pMap->GetStatsIdentifier() );
-						int nNumHours = ( mapStats.accumulated.m_iStat[TFMAPSTAT_PLAYTIME] ) / ( 60 /*sec*/ * 60 /*min*/ );
-
-						AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "ItemTypeDescCustomLevelString_MapStamp" ), (uint32)nItemLevel, (uint32)nNumHours ), ATTRIB_COL_LEVEL, kDescLineFlag_Type );
-						return;
-					}
-				}
-				else 
-#endif
-				{
-					if ( bLimitedQuantity )
-					{
-						// Limited Item Description
-						pszFormatString = pLocalizationProvider->Find( "ItemTypeDescLimited" );
-						AddDescLine( CConstructLocalizedString(
-								pszFormatString,
-								GetItemDescriptionDisplayLevel( pEconItem ),
-								locTypename,
-								pLocalizationProvider->Find( "LimitedQualityDesc" ) ),
-							ATTRIB_COL_LIMITED_QUANTITY,
-							kDescLineFlag_Type,
-							NULL,
-							usDefIndex
-							);
-						return;
-					}
-					pszFormatString = pLocalizationProvider->Find( "ItemTypeDesc" );
-				}
-			}
-
-			// If we still don't have a format string here, it means our default also failed, but CConstructLocalizedString will
-			// handle that safely.
-			AddDescLine( CConstructLocalizedString( pszFormatString, GetItemDescriptionDisplayLevel( pEconItem ), locTypename ), ATTRIB_COL_LEVEL, kDescLineFlag_Type, NULL, usDefIndex );
-		}
-		else
-		{
-			Assert( bForceLevelDisplay );
-
-			AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "ItemTypeDescNoLevel" ), GetItemDescriptionDisplayLevel( pEconItem ) ), ATTRIB_COL_LEVEL, kDescLineFlag_Type, NULL, usDefIndex );
-		}
+		AddDescLine( locTypename, ATTRIB_COL_LEVEL, kDescLineFlag_Type, NULL, pEconItem->GetItemDefIndex() );
 	}
 }
-
 // --------------------------------------------------------------------------
 // Purpose:
 // --------------------------------------------------------------------------
@@ -1324,12 +1112,6 @@ void CEconItemDescription::Generate_ItemLevelDesc( const CLocalizationProvider *
 		return;
 
 	const locchar_t *locTypename = pLocalizationProvider->Find( pItemDef->GetItemTypeName() );
-
-	// Kill-eating weapons replace the standard weapon name/level line with a label
-	// describing the current class of the item instead of the level. This overrides
-	// even "force_level_display".
-	if ( BGenerate_ItemLevelDesc_StrangeNameAndStats( pLocalizationProvider, pEconItem, locTypename ) )
-		return;
 
 	// Not strange, but if you are paint kitted or have a collection reference dont create this
 	if ( GetPaintKitDefIndex( pEconItem ) || pItemDef->GetCollectionReference() )
@@ -1404,57 +1186,6 @@ void CEconItemDescription::Generate_HolidayRestriction( const CLocalizationProvi
 						  kDescLineFlag_Misc );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CEconItemDescription::Generate_QualityDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	// Does this item quality have additional description information that goes along with
-	// besides the usual name/coloration changes?
-	const char *pszQualityDescLocalizationKey = NULL;
-
-	switch( pEconItem->GetQuality() )
-	{
-	case AE_SELFMADE:
-		pszQualityDescLocalizationKey = "Attrib_Selfmade_Description";
-		break;
-	case AE_COMMUNITY:
-		pszQualityDescLocalizationKey = "Attrib_Community_Description";
-		break;
-	}
-
-	// We don't need to do anything special.
-	if ( !pszQualityDescLocalizationKey )
-		return;
-
-	// If this item has a particle system attached but doesn't have the attribute that we usually use
-	// to attach particles, we hack it and dump out an extra line to show the particle system description
-	// as well.
-	static CSchemaAttributeDefHandle pAttrDef_ParticleEffect( "attach particle effect" );
-	static attachedparticlesystem_t *pSparkleSystem = GetItemSchema()->FindAttributeControlledParticleSystem( "community_sparkle" );
-
-	// If the schema understands these properties...
-	if ( pAttrDef_ParticleEffect && pSparkleSystem )
-	{
-		// ...and we don't have a real particle effect attribute attribute...
-		if ( !pEconItem->FindAttribute( pAttrDef_ParticleEffect ) )
-		{
-			// check for Unusual Cap def index (1173)
-			// We manually assign unusual effect to content author. No community sparkle
-			if ( pEconItem->GetItemDefIndex() != 1173 )
-			{
-				// ...then manually add the description as if we did.
-				float flSystemID = pSparkleSystem->nSystemID;
-				AddAttributeDescription( pLocalizationProvider, pAttrDef_ParticleEffect, *(uint32*)&flSystemID );
-			}
-		}
-	}
-
-	LocalizedAddDescLine( pLocalizationProvider, pszQualityDescLocalizationKey, ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc );
-}
 
 //-----------------------------------------------------------------------------
 void CEconItemDescription::Generate_ItemRarityDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )

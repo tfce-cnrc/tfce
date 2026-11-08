@@ -8538,167 +8538,7 @@ bool CTFGameRules::CanHaveAmmo( CBaseCombatCharacter *pPlayer, int iAmmoIndex )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool EconEntity_KillEaterEventPassesRestrictionCheck( const IEconItemInterface *pEconInterface, const CEconItemAttributeDefinition *pRestrictionAttribDef, const CEconItemAttributeDefinition *pRestrictionValueAttribDef, const CSteamID VictimSteamID )
-{
-	uint32 unRestrictionType = kStrangeEventRestriction_None;
-	attrib_value_t unRestrictionValue;
-	DbgVerify( pEconInterface->FindAttribute( pRestrictionAttribDef, &unRestrictionType ) ==
-			   pEconInterface->FindAttribute( pRestrictionValueAttribDef, &unRestrictionValue ) );
-
-	switch (unRestrictionType)
-	{
-	case kStrangeEventRestriction_None:
-		return true;
-
-	case kStrangeEventRestriction_Map:
-	{
-		const MapDef_t *pMap = GetItemSchema()->GetMasterMapDefByName(STRING(gpGlobals->mapname));
-		return pMap && pMap->m_nDefIndex == unRestrictionValue;
-	}
-	case kStrangeEventRestriction_VictimSteamAccount:
-		return VictimSteamID.GetAccountID() == unRestrictionValue;
-	} // end Switch
-
-	AssertMsg1( false, "Unhandled strange event restriction %u!", unRestrictionType );
-	return false;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-static CSteamID GetSteamIDForKillEaterScoring( CTFPlayer *pPlayer )
-{
-	if ( pPlayer->IsBot() )
-		return k_steamIDNil;
-
-	CSteamID ret;
-	if ( !pPlayer->GetSteamID( &ret ) )
-		return k_steamIDNil;
-
-	return ret;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-class CStrangeEventValidator
-{
-public:
-	CStrangeEventValidator( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType )
-		: m_unItemID( INVALID_ITEM_ID )
-		, m_eEventType( eEventType )
-	{
-		m_bIsValid = BInitEventParams( pEconEntity, pOwner, pVictim );
-	}
-
-	bool BIsValidEvent() const { return m_bIsValid; }
-	CSteamID GetKillerSteamID() const { Assert( m_bIsValid ); return m_KillerSteamID; }
-	CSteamID GetVictimSteamID() const { Assert( m_bIsValid ); return m_VictimSteamID; }
-	itemid_t GetItemID() const { Assert( m_bIsValid ); return m_unItemID; }
-	kill_eater_event_t GetEventType() const { Assert( m_bIsValid ); return m_eEventType; }
-
-private:
-	bool BInitEventParams( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim )
-	{
-		static CSchemaAttributeDefHandle pAttrDef_KillEater( "kill eater" );
-
-		// Kill-eater weapons.
-		if ( !pEconEntity )
-			return false;
-
-		if ( !pOwner )
-			return false;
-
-		if ( !pVictim )
-			return false;
-
-		// Ignore events where we're affecting ourself.
-		if ( pOwner == pVictim )
-			return false;
-
-		// Store off our item ID for reference post-init.
-		m_unItemID = pEconEntity->GetID();
-
-		// Always require that we have at least the base kill eater attribute before sending any messages
-		// to the GC.
-		if ( !pEconEntity->FindAttribute( pAttrDef_KillEater ) )
-			return false;
-
-		// Don't bother sending a message to the GC if either party is a bot, unless we're tracking events against
-		// bots specifically.
-		if ( !pOwner->GetSteamID( &m_KillerSteamID ) )
-			return false;
-	
-		m_VictimSteamID = GetSteamIDForKillEaterScoring( pVictim );
-		if ( !m_VictimSteamID.IsValid() )
-		{
-			if ( !GetItemSchema()->GetKillEaterScoreTypeAllowsBotVictims( m_eEventType ) )
-				return false;
-		}
-
-		// Also require that we have whatever event type we're looking for, unless we're looking for regular
-		// player kills in which case we may or may not have a field to describe that.
-		for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-		{
-			const CEconItemAttributeDefinition *pScoreAttribDef = GetKillEaterAttr_Score(i);
-			if ( !pScoreAttribDef )
-				continue;
-
-			// If we don't have this attribute, move on. It's possible to be missing this attribute but still
-			// have the next one in the list if we have user-customized tracking types.
-			if ( !pEconEntity->FindAttribute( pScoreAttribDef ) )
-				continue;
-		
-			const CEconItemAttributeDefinition *pScoreTypeAttribDef = GetKillEaterAttr_Type(i);
-			if ( !pScoreTypeAttribDef )
-				continue;
-		
-			// If we're missing our type attribute, we interpret that as "track kills" -- none of the original
-			// kill eaters have score type attributes.
-			float fKillEaterEventType;
-			kill_eater_event_t eMatchEvent = FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pEconEntity, pScoreTypeAttribDef, &fKillEaterEventType )
-										   ? (kill_eater_event_t)(int)fKillEaterEventType
-										   : kKillEaterEvent_PlayerKill;
-
-			if ( m_eEventType == eMatchEvent )
-			{
-				// Does this attribute also specify a restriction (ie., "has to be on this specific map" or "has to be
-				// against this specific account"? If so, only count this as a match if the restriction check passes.
-				if ( EconEntity_KillEaterEventPassesRestrictionCheck( pEconEntity, GetKillEaterAttr_Restriction(i), GetKillEaterAttr_RestrictionValue(i), m_VictimSteamID ) )
-					return true;
-			}
-		}
-
-		return false;
-	}
-
-private:
-	bool m_bIsValid;
-	CSteamID m_KillerSteamID;
-	CSteamID m_VictimSteamID;
-	itemid_t m_unItemID;
-	kill_eater_event_t m_eEventType;
-};
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-template < typename tMsgType >
-static void FillOutBaseKillEaterMessage( tMsgType *out_pMsg, const CStrangeEventValidator& Validator )
-{
-	Assert( out_pMsg );
-	Assert( Validator.BIsValidEvent() );
-
-	out_pMsg->set_killer_steam_id( Validator.GetKillerSteamID().ConvertToUint64() );
-	out_pMsg->set_victim_steam_id( Validator.GetVictimSteamID().ConvertToUint64() );
-	out_pMsg->set_item_id( Validator.GetItemID() );
-	out_pMsg->set_event_type( Validator.GetEventType() );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Get the actual killeater weapon from a CTakeDamageInfo
+// Purpose: Returns the weapon credited for a kill
 //-----------------------------------------------------------------------------
 CTFWeaponBase *GetKilleaterWeaponFromDamageInfo( const CTakeDamageInfo *pInfo )
 {
@@ -8760,383 +8600,77 @@ CTFWeaponBase *GetKilleaterWeaponFromDamageInfo( const CTakeDamageInfo *pInfo )
 	return pTFWeapon;
 }
 
+
+//-----------------------------------------------------------------------------
+// Strange (kill eater) tracking was reported to the item server. Items are
+// no longer owned, so these events are intentionally ignored.
 //-----------------------------------------------------------------------------
 void EconEntity_ValidateAndSendStrangeMessageToGC( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
 {
-	CStrangeEventValidator Validator( pEconEntity, pOwner, pVictim, eEventType );
-
-	if ( !Validator.BIsValidEvent() )
-		return;
-
-	GCSDK::CProtoBufMsg<CMsgIncrementKillCountAttribute> msg( k_EMsgGC_IncrementKillCountAttribute );
-	FillOutBaseKillEaterMessage( &msg.Body(), Validator );
-
-	if ( nIncrementValue != 1 )
-	{
-		msg.Body().set_increment_value( nIncrementValue );
-	}
-
-	GCClientSystem()->BSendMessage( msg );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
 void EconEntity_OnOwnerKillEaterEvent( CEconEntity *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
 {
-	if ( !pEconEntity )
-		return;
-
-	EconItemInterface_OnOwnerKillEaterEvent( pEconEntity->GetAttributeContainer()->GetItem(), pOwner, pVictim, eEventType, nIncrementValue );
 }
-//-----------------------------------------------------------------------------
+
 void EconItemInterface_OnOwnerKillEaterEvent( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
 {
-	bool bEconEntityHandled = false;
-
-	// Fire the kill eater event on all wearables
-	// Wearables can have all Strange parts
-	for ( int i = 0; i < pOwner->GetNumWearables(); ++i )
-	{
-		CTFWearable *pWearableItem = dynamic_cast<CTFWearable *>( pOwner->GetWearable( i ) );
-		if ( !pWearableItem )
-			continue;
-
-		if ( !pWearableItem->GetAttributeContainer() )
-			continue;
-
-		EconEntity_ValidateAndSendStrangeMessageToGC( pWearableItem->GetAttributeContainer()->GetItem(), pOwner, pVictim, eEventType, nIncrementValue );
-
-		if ( pWearableItem->GetAttributeContainer()->GetItem() == pEconEntity )
-		{
-			bEconEntityHandled = true;
-		}
-	}
-
-	if ( !bEconEntityHandled )
-	{
-		EconEntity_ValidateAndSendStrangeMessageToGC( pEconEntity, pOwner, pVictim, eEventType, nIncrementValue );
-	}
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
 void EconEntity_OnOwnerKillEaterEventNoPartner( CEconEntity *pEconEntity, CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
 {
-	if ( !pEconEntity )
-		return;
-
-	EconItemInterface_OnOwnerKillEaterEventNoPartner( pEconEntity->GetAttributeContainer()->GetItem(), pOwner,  eEventType, nIncrementValue );
 }
-//-----------------------------------------------------------------------------
+
 void EconItemInterface_OnOwnerKillEaterEventNoPartner( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
 {
-	// Look for another player to pass in. We do two passes over the list of candidates.
-	// First we look for anyone that we know is a real player. If we don't find any of
-	// those then we pass in a known bot. This means that things that allow bots will
-	// still find one and work, but event types that don't allow bots won't be dependent
-	// on the order of players in the list.
-	for( int iPass = 1; iPass <= 2; iPass++ )
-	{
-		for( int playerIndex = 1; playerIndex <= MAX_PLAYERS; playerIndex++ )
-		{
-			CTFPlayer *pOtherPlayer = ToTFPlayer( UTIL_PlayerByIndex( playerIndex ) );
-			if ( !pOtherPlayer )
-				continue;
-
-			// Ignore ourself.
-			if ( pOtherPlayer == pOwner )
-				continue;
-
-		
-			const bool bCandidatePasses = (iPass == 1 && GetSteamIDForKillEaterScoring( pOtherPlayer ).IsValid())	// if we have a real Steam ID we're golden
-									   || (iPass == 2);																// or if we made it to the second pass, any valid player pointer is as good as any other
-			if ( bCandidatePasses )
-			{
-				EconItemInterface_OnOwnerKillEaterEvent( pEconEntity, pOwner, pOtherPlayer, eEventType, nIncrementValue );
-				return;
-			}
-		}
-	}
-
-	// We couldn't find anyone else at all. This is hard. Let's give up.
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-static GCSDK::CProtoBufMsg<CMsgIncrementKillCountAttribute_Multiple> *s_pmsgIncrementKillCountMessageBatch = NULL;
-//-----------------------------------------------------------------------------
 void EconEntity_ValidateAndSendStrangeMessageToGC_Batched( IEconItemInterface *pEconInterface, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
 {
-	CStrangeEventValidator Validator( pEconInterface, pOwner, pVictim, eEventType );
-
-	if ( !Validator.BIsValidEvent() )
-		return;
-
-	// This has to be dynamically allocated because we can't static-init a protobuf message at startup type.
-	if ( !s_pmsgIncrementKillCountMessageBatch )
-	{
-		s_pmsgIncrementKillCountMessageBatch = new GCSDK::CProtoBufMsg<CMsgIncrementKillCountAttribute_Multiple>( k_EMsgGC_IncrementKillCountAttribute_Multiple );
-	}
-
-	// Look for an existing message that matches this user and this event.
-	for ( int i = 0; i < s_pmsgIncrementKillCountMessageBatch->Body().msgs_size(); i++ )
-	{
-		CMsgIncrementKillCountAttribute *pMsg = s_pmsgIncrementKillCountMessageBatch->Body().mutable_msgs( i );
-		Assert( pMsg );
-
-		if ( pMsg->killer_steam_id() == Validator.GetKillerSteamID().ConvertToUint64() &&
-			pMsg->victim_steam_id() == Validator.GetVictimSteamID().ConvertToUint64() &&
-			pMsg->item_id() == Validator.GetItemID() &&
-			(kill_eater_event_t)pMsg->event_type() == Validator.GetEventType() )
-		{
-			// We found an existing entry for this message. All we want to do is add to the stat we're tracking
-			// but still send up this single message.
-			Assert( pMsg->has_increment_value() );
-
-			pMsg->set_increment_value( pMsg->increment_value() + nIncrementValue );
-			return;
-		}
-	}
-
-	// We don't have an existing entry, so make a new one.
-	CMsgIncrementKillCountAttribute *pNewMsg = s_pmsgIncrementKillCountMessageBatch->Body().add_msgs();
-
-	FillOutBaseKillEaterMessage( pNewMsg, Validator );
-	pNewMsg->set_increment_value( nIncrementValue );
 }
-//-----------------------------------------------------------------------------
+
 void EconEntity_OnOwnerKillEaterEvent_Batched( CEconEntity *pEconEntity, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
 {
-	if ( !pEconEntity )
-		return;
-
-	EconItemInterface_OnOwnerKillEaterEvent_Batched( pEconEntity->GetAttributeContainer()->GetItem(), pOwner, pVictim, eEventType, nIncrementValue );
 }
-//-----------------------------------------------------------------------------
+
 void EconItemInterface_OnOwnerKillEaterEvent_Batched( IEconItemInterface *pEconInterface, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
 {
-	for ( int i = 0; i < pOwner->GetNumWearables(); ++i )
-	{
-		CTFWearable *pWearableItem = dynamic_cast<CTFWearable *>( pOwner->GetWearable( i ) );
-		if ( !pWearableItem )
-			continue;
-
-		if ( !pWearableItem->GetAttributeContainer() )
-			continue;
-
-		CEconItemView *pEconItemView = pWearableItem->GetAttributeContainer()->GetItem();
-		if ( !pEconItemView )
-			continue;
-
-		EconEntity_ValidateAndSendStrangeMessageToGC_Batched( pWearableItem->GetAttributeContainer()->GetItem(), pOwner, pVictim, eEventType, nIncrementValue );
-	}
-
-	EconEntity_ValidateAndSendStrangeMessageToGC_Batched( pEconInterface, pOwner, pVictim, eEventType, nIncrementValue );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
 void KillEaterEvents_FlushBatches()
 {
-	if ( s_pmsgIncrementKillCountMessageBatch )
-	{
-		Assert( s_pmsgIncrementKillCountMessageBatch->Body().msgs_size() > 0 );
-
-		GCClientSystem()->BSendMessage( *s_pmsgIncrementKillCountMessageBatch );
-
-		delete s_pmsgIncrementKillCountMessageBatch;
-		s_pmsgIncrementKillCountMessageBatch = NULL;
-	}
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
 void HatAndMiscEconEntities_OnOwnerKillEaterEventNoParter( class CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue )
 {
-	EconItemInterface_OnOwnerKillEaterEventNoPartner( NULL, pOwner, eEventType, nIncrementValue );
 }
 
-//-----------------------------------------------------------------------------
 void HatAndMiscEconEntities_OnOwnerKillEaterEvent( class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue )
 {
-	EconItemInterface_OnOwnerKillEaterEvent( NULL, pOwner, pVictim, eEventType, nIncrementValue );
 }
 
-//-----------------------------------------------------------------------------
 void EconEntity_OnOwnerUniqueEconEvent( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType )
 {
-	CStrangeEventValidator Validator( pEconEntity, pOwner, pVictim, eEventType );
-
-	if ( !Validator.BIsValidEvent() )
-		return;
-
-	GCSDK::CProtoBufMsg<CMsgTrackUniquePlayerPairEvent> msg( k_EMsgGC_TrackUniquePlayerPairEvent );
-	FillOutBaseKillEaterMessage( &msg.Body(), Validator );
-
-	GCClientSystem()->BSendMessage( msg );
 }
 
-//-----------------------------------------------------------------------------
 void EconEntity_OnOwnerUniqueEconEvent( CEconEntity *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType )
 {
-	if ( !pEconEntity )
-		return;
-	EconEntity_OnOwnerUniqueEconEvent( pEconEntity->GetAttributeContainer()->GetItem(), pOwner, pVictim, eEventType );
 }
 
-//-----------------------------------------------------------------------------
 void EconEntity_NonEquippedItemKillTracking( CTFPlayer *pOwner, CTFPlayer *pVictim, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue = 1 )
 {
-	// Validate
-	if ( !pOwner || !pVictim || pOwner == pVictim )
-		return;
-
-	if ( pOwner->IsBot() || pVictim->IsBot() )
-		return;
-
-	CSteamID pOwnerSteamID;
-	CSteamID pVictimSteamID;
-	if ( !pOwner->GetSteamID( &pOwnerSteamID ) || !pVictim->GetSteamID( &pVictimSteamID ) )
-		return;
-	
-	// Current date
-	static CSchemaAttributeDefHandle pAttrDef_DeactiveDate( "deactive date" );
-	uint32 unCurrentDate = CRTime::RTime32TimeCur();
-
-	CEconItemView *pNonEquippedItem = pOwner->Inventory()->GetFirstItemOfItemDef( iDefIndex, pOwner->Inventory() );
-	if ( pNonEquippedItem )
-	{
-		// Check the date
-		uint32 unDeactiveDate = 0;
-		if ( !pNonEquippedItem->FindAttribute( pAttrDef_DeactiveDate, &unDeactiveDate ) || unDeactiveDate > unCurrentDate )
-		{
-			GCSDK::CProtoBufMsg<CMsgIncrementKillCountAttribute> msg( k_EMsgGC_IncrementKillCountAttribute );
-			msg.Body().set_killer_steam_id( pOwnerSteamID.ConvertToUint64() );
-			msg.Body().set_victim_steam_id( pVictimSteamID.ConvertToUint64() );
-			
-			if ( nIncrementValue > 1 )
-			{
-				msg.Body().set_increment_value( nIncrementValue );
-			}
-
-			msg.Body().set_item_id( pNonEquippedItem->GetID() );
-			msg.Body().set_event_type( eEventType );
-			GCClientSystem()->BSendMessage( msg );
-		}
-	}
-
 }
 
-//-----------------------------------------------------------------------------
 void EconEntity_NonEquippedItemKillTracking_NoPartner( CTFPlayer *pOwner, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue )
 {
-	// Find a partner or give up
-	for( int iPass = 1; iPass <= 2; iPass++ )
-	{
-		for( int playerIndex = 1; playerIndex <= MAX_PLAYERS; playerIndex++ )
-		{
-			CTFPlayer *pOtherPlayer = ToTFPlayer( UTIL_PlayerByIndex( playerIndex ) );
-			if ( !pOtherPlayer )
-				continue;
-
-			// Ignore ourself.
-			if ( pOtherPlayer == pOwner )
-				continue;
-
-
-			const bool bCandidatePasses = (iPass == 1 && GetSteamIDForKillEaterScoring( pOtherPlayer ).IsValid())	// if we have a real Steam ID we're golden
-				|| (iPass == 2);																// or if we made it to the second pass, any valid player pointer is as good as any other
-
-			if ( bCandidatePasses )
-			{
-				EconEntity_NonEquippedItemKillTracking( pOwner, pOtherPlayer, iDefIndex, eEventType, nIncrementValue );
-				return;
-			}
-		}
-	}
 }
 
 void EconEntity_NonEquippedItemKillTracking_NoPartnerBatched( class CTFPlayer *pOwner, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue )
 {
-	// Find a partner or give up
-	for ( int iPass = 1; iPass <= 2; iPass++ )
-	{
-		for ( int playerIndex = 1; playerIndex <= MAX_PLAYERS; playerIndex++ )
-		{
-			CTFPlayer *pOtherPlayer = ToTFPlayer( UTIL_PlayerByIndex( playerIndex ) );
-			if ( !pOtherPlayer )
-				continue;
-
-			// Ignore ourself.
-			if ( pOtherPlayer == pOwner )
-				continue;
-
-
-			const bool bCandidatePasses = ( iPass == 1 && GetSteamIDForKillEaterScoring( pOtherPlayer ).IsValid() )	// if we have a real Steam ID we're golden
-				|| ( iPass == 2 );																// or if we made it to the second pass, any valid player pointer is as good as any other
-
-			if ( bCandidatePasses )
-			{
-				// find the item
-				// Current date
-				static CSchemaAttributeDefHandle pAttrDef_DeactiveDate( "deactive date" );
-				uint32 unCurrentDate = CRTime::RTime32TimeCur();
-
-				CEconItemView *pNonEquippedItem = pOwner->Inventory()->GetFirstItemOfItemDef( iDefIndex, pOwner->Inventory() );
-				if ( pNonEquippedItem )
-				{
-					uint32 unDeactiveDate = 0;
-					if ( !pNonEquippedItem->FindAttribute( pAttrDef_DeactiveDate, &unDeactiveDate ) || unDeactiveDate > unCurrentDate )
-					{
-						EconEntity_ValidateAndSendStrangeMessageToGC_Batched( pNonEquippedItem, pOwner, pOtherPlayer, eEventType, nIncrementValue );
-					}
-				}
-				
-				return;
-			}
-		}
-	}
 }
 
-//-----------------------------------------------------------------------------
-// TODO: Remove this call and only use the one above
-//-----------------------------------------------------------------------------
 void EconEntity_NonEquippedItemKillTracking( CTFPlayer *pOwner, CTFPlayer *pVictim, int nIncrementValue )
 {
-	// Validate
-	if ( !pOwner || !pVictim || pOwner == pVictim )
-		return;
-
-	if ( pOwner->IsBot() || pVictim->IsBot() )
-		return;
-
-	CSteamID pOwnerSteamID;
-	CSteamID pVictimSteamID;
-	if ( ! pOwner->GetSteamID( &pOwnerSteamID ) || !pVictim->GetSteamID( &pVictimSteamID ) )
-		return;
-
-	// Find any active operation
-	CUtlVector< item_definition_index_t > vecProcessedItems;
-	const auto& dictOperations = GetItemSchema()->GetOperationDefinitions();
-	FOR_EACH_DICT_FAST( dictOperations, i )
-	{
-		CEconOperationDefinition* pOperation = dictOperations[i];
-		if ( pOperation->IsActive() && pOperation->IsCampaign() )
-		{
-			// we only want to process each required item once, but some operations have the same required item
-			const item_definition_index_t unRequiredItemIndex = pOperation->GetRequiredItemDefIndex();
-			if ( ( unRequiredItemIndex != INVALID_ITEM_DEF_INDEX ) && ( vecProcessedItems.Find( unRequiredItemIndex ) != vecProcessedItems.InvalidIndex() ) )
-				continue;
-
-			vecProcessedItems.AddToTail( unRequiredItemIndex );
-			EconEntity_NonEquippedItemKillTracking( pOwner, pVictim, unRequiredItemIndex, kKillEaterEvent_CosmeticOperationKills, nIncrementValue );
-		}
-	}
 }
 
 //-----------------------------------------------------------------------------
