@@ -43,6 +43,7 @@ private:
 	SLoadoutCustomization GetCustomization( void ) const;
 	void ApplyCustomization( const SLoadoutCustomization &custom );
 
+	void OpenStyleMenu( void );
 	void OpenPaintMenu( void );
 	void OpenWarPaintMenu( void );
 	void OpenWearMenu( void );
@@ -54,7 +55,6 @@ private:
 	CExButton					*m_pWarPaintButton;
 	CExButton					*m_pWearButton;
 	CExButton					*m_pRandomPatternButton;
-	vgui::CheckButton			*m_pAustraliumCheckButton;
 	vgui::CheckButton			*m_pFestiveCheckButton;
 	CExButton					*m_pResetButton;
 
@@ -124,7 +124,7 @@ protected:
 	virtual void	ApplyKVsToItemPanels( void ) OVERRIDE;
 	void			ClearItemOptionsMenu( void );
 	void			SetOptionsButtonText( int nIndex, const char* pszText );
-	static bool		AnyOptionsAvailableForItem( const CEconItemView *pItem );
+	static bool		AnyOptionsAvailableForItem( const CEconItemView *pItem, int iClass );
 
 	int						m_iCurrentClassIndex;
 	int						m_iCurrentTeamIndex;

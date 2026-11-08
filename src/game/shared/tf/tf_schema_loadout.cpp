@@ -25,6 +25,9 @@ public:
 	CSchemaLoadoutCache()
 		: m_unSchemaGeneration( (uint32)-1 )
 		, m_mapUpgradeableVariants( DefLessFunc( item_definition_index_t ) )
+		, m_mapStyleVariants( DefLessFunc( item_definition_index_t ) )
+		, m_setStyleVariants( DefLessFunc( item_definition_index_t ) )
+		, m_setUnselectable( DefLessFunc( item_definition_index_t ) )
 	{
 	}
 
@@ -37,6 +40,11 @@ public:
 		m_unSchemaGeneration = unGeneration;
 		m_mapUpgradeableVariants.Purge();
 		m_vecPaintDefs.Purge();
+		m_mapStyleVariants.Purge();
+		m_setStyleVariants.Purge();
+		m_setUnselectable.Purge();
+
+		ParseModLoadoutBlock();
 
 		const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
 		FOR_EACH_MAP( mapItems, i )
@@ -94,10 +102,87 @@ public:
 		return m_vecPaintDefs;
 	}
 
+	// Reskins offered as styles of a definition, in menu order. NULL if there are none.
+	const CUtlVector< item_definition_index_t > *GetStyleVariants( const CTFItemDefinition *pDef )
+	{
+		Update();
+		auto idx = m_mapStyleVariants.Find( pDef->GetDefinitionIndex() );
+		return idx == m_mapStyleVariants.InvalidIndex() ? NULL : &m_mapStyleVariants[idx];
+	}
+
+	bool IsStyleVariant( const CTFItemDefinition *pDef )
+	{
+		Update();
+		return m_setStyleVariants.Find( pDef->GetDefinitionIndex() ) != m_setStyleVariants.InvalidIndex();
+	}
+
+	bool IsUnselectable( const CTFItemDefinition *pDef )
+	{
+		Update();
+		return m_setUnselectable.Find( pDef->GetDefinitionIndex() ) != m_setUnselectable.InvalidIndex();
+	}
+
 private:
+	//-----------------------------------------------------------------------------
+	// Purpose: The mod's additions to the item schema, written by
+	//			src/devtools/item_schema/build_items_game.py:
+	//
+	//			"mod_loadout"
+	//			{
+	//				"style_variants"	{ "<base def>" { "<reskin def>" "1" ... } ... }
+	//				"unselectable"		{ "<def>" "1" ... }
+	//			}
+	//-----------------------------------------------------------------------------
+	void ParseModLoadoutBlock()
+	{
+		KeyValues *pRawSchema = GetItemSchema()->GetRawDefinition();
+		KeyValues *pModLoadout = pRawSchema ? pRawSchema->FindKey( "mod_loadout" ) : NULL;
+		if ( !pModLoadout )
+			return;
+
+		KeyValues *pStyleVariants = pModLoadout->FindKey( "style_variants" );
+		if ( pStyleVariants )
+		{
+			FOR_EACH_TRUE_SUBKEY( pStyleVariants, pBaseKV )
+			{
+				const item_definition_index_t unBaseDef = (item_definition_index_t)V_atoi( pBaseKV->GetName() );
+				if ( !GetItemSchema()->GetTFItemDefinition( unBaseDef ) )
+					continue;
+
+				CCopyableUtlVector< item_definition_index_t > vecVariants;
+				FOR_EACH_VALUE( pBaseKV, pVariantKV )
+				{
+					const item_definition_index_t unVariantDef = (item_definition_index_t)V_atoi( pVariantKV->GetName() );
+					if ( unVariantDef == unBaseDef || !GetItemSchema()->GetTFItemDefinition( unVariantDef ) || vecVariants.HasElement( unVariantDef ) )
+						continue;
+
+					vecVariants.AddToTail( unVariantDef );
+					m_setStyleVariants.InsertIfNotFound( unVariantDef );
+				}
+
+				if ( vecVariants.Count() )
+				{
+					m_mapStyleVariants.InsertOrReplace( unBaseDef, vecVariants );
+				}
+			}
+		}
+
+		KeyValues *pUnselectable = pModLoadout->FindKey( "unselectable" );
+		if ( pUnselectable )
+		{
+			FOR_EACH_VALUE( pUnselectable, pItemKV )
+			{
+				m_setUnselectable.InsertIfNotFound( (item_definition_index_t)V_atoi( pItemKV->GetName() ) );
+			}
+		}
+	}
+
 	uint32 m_unSchemaGeneration;
 	CUtlMap< item_definition_index_t, item_definition_index_t > m_mapUpgradeableVariants;
 	CUtlVector< const CTFItemDefinition * > m_vecPaintDefs;
+	CUtlMap< item_definition_index_t, CCopyableUtlVector< item_definition_index_t > > m_mapStyleVariants;
+	CUtlRBTree< item_definition_index_t > m_setStyleVariants;
+	CUtlRBTree< item_definition_index_t > m_setUnselectable;
 };
 
 static CSchemaLoadoutCache s_SchemaLoadoutCache;
@@ -110,7 +195,8 @@ bool SLoadoutCustomization::IsDefault() const
 
 bool SLoadoutCustomization::operator==( const SLoadoutCustomization &other ) const
 {
-	return m_unStyle == other.m_unStyle
+	return m_unVariantDef == other.m_unVariantDef
+		&& m_unStyle == other.m_unStyle
 		&& m_unPaintDef == other.m_unPaintDef
 		&& m_unPaintKit == other.m_unPaintKit
 		&& m_flWear == other.m_flWear
@@ -177,7 +263,75 @@ bool TF_IsSchemaItemSelectable( const CTFItemDefinition *pDef )
 	if ( s_SchemaLoadoutCache.IsUpgradeableVariantOfBaseItem( pDef ) )
 		return false;
 
+	// Reskins are picked as styles of the weapon they reskin
+	if ( s_SchemaLoadoutCache.IsStyleVariant( pDef ) )
+		return false;
+
+	// MvM robot items and other items the schema marks as not for players
+	if ( s_SchemaLoadoutCache.IsUnselectable( pDef ) )
+		return false;
+
 	return true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Reskins offered as styles of a definition
+//-----------------------------------------------------------------------------
+void TF_GetItemVariants( const CTFItemDefinition *pDef, int iClass, CUtlVector< const CTFItemDefinition * > &vecVariants )
+{
+	vecVariants.Purge();
+	if ( !pDef )
+		return;
+
+	const CUtlVector< item_definition_index_t > *pVariants = s_SchemaLoadoutCache.GetStyleVariants( pDef );
+	if ( !pVariants )
+		return;
+
+	FOR_EACH_VEC( *pVariants, i )
+	{
+		const CTFItemDefinition *pVariantDef = GetItemSchema()->GetTFItemDefinition( (*pVariants)[i] );
+		if ( !pVariantDef )
+			continue;
+
+		// The reskin has to go in the same slot as the definition for that class
+		if ( iClass != TF_CLASS_UNDEFINED )
+		{
+			if ( !pDef->CanBeUsedByClass( iClass ) || !pVariantDef->CanBeUsedByClass( iClass ) )
+				continue;
+
+			if ( !AreSlotsConsideredIdentical( pDef->GetEquipType(), pVariantDef->GetLoadoutSlot( iClass ), pDef->GetLoadoutSlot( iClass ) ) )
+				continue;
+		}
+
+		vecVariants.AddToTail( pVariantDef );
+	}
+}
+
+bool TF_IsItemVariantOf( const CTFItemDefinition *pDef, item_definition_index_t unVariantDef )
+{
+	if ( !pDef )
+		return false;
+
+	const CUtlVector< item_definition_index_t > *pVariants = s_SchemaLoadoutCache.GetStyleVariants( pDef );
+	return pVariants && pVariants->HasElement( unVariantDef );
+}
+
+bool TF_IsPrePaintedItem( const CTFItemDefinition *pDef )
+{
+	static CSchemaAttributeDefHandle pAttrDef_PaintKitProtoDefIndex( "paintkit_proto_def_index" );
+	return pDef && pAttrDef_PaintKitProtoDefIndex && ::FindAttribute( pDef, pAttrDef_PaintKitProtoDefIndex );
+}
+
+const CTFItemDefinition *TF_GetCustomizationTarget( const CTFItemDefinition *pDef, const SLoadoutCustomization &custom )
+{
+	if ( pDef && custom.HasVariant() && TF_IsItemVariantOf( pDef, custom.m_unVariantDef ) )
+	{
+		const CTFItemDefinition *pVariantDef = GetItemSchema()->GetTFItemDefinition( custom.m_unVariantDef );
+		if ( pVariantDef )
+			return pVariantDef;
+	}
+
+	return pDef;
 }
 
 //-----------------------------------------------------------------------------
@@ -187,6 +341,11 @@ const CTFItemDefinition *TF_GetCustomizedItemDef( const CTFItemDefinition *pDef,
 {
 	if ( !pDef )
 		return NULL;
+
+	// A picked reskin is given as is
+	const CTFItemDefinition *pTarget = TF_GetCustomizationTarget( pDef, custom );
+	if ( pTarget != pDef )
+		return pTarget;
 
 	if ( custom.RequiresUpgradeableVariant() )
 	{
@@ -228,6 +387,19 @@ bool TF_CanSelectItemStyle( const CTFItemDefinition *pDef )
 	return pDef && pDef->GetNumSelectableStyles() > 1;
 }
 
+bool TF_HasItemStyleChoices( const CTFItemDefinition *pDef, int iClass )
+{
+	if ( !pDef )
+		return false;
+
+	if ( TF_CanSelectItemStyle( pDef ) || TF_CanAustraliumItem( pDef ) )
+		return true;
+
+	CUtlVector< const CTFItemDefinition * > vecVariants;
+	TF_GetItemVariants( pDef, iClass, vecVariants );
+	return vecVariants.Count() > 0;
+}
+
 bool TF_CanPaintItem( const CTFItemDefinition *pDef )
 {
 	if ( !pDef )
@@ -245,7 +417,8 @@ bool TF_CanPaintItem( const CTFItemDefinition *pDef )
 
 bool TF_CanWarPaintItem( const CTFItemDefinition *pDef )
 {
-	if ( !pDef )
+	// Pre-painted weapons keep the war paint they come with
+	if ( !pDef || TF_IsPrePaintedItem( pDef ) )
 		return false;
 
 	return GetVariantForCapabilityCheck( pDef )->GetValidPaintkits().Count() > 0;
@@ -313,24 +486,39 @@ bool TF_SanitizeCustomization( const CTFItemDefinition *pDef, SLoadoutCustomizat
 		return original != custom;
 	}
 
+	// A picked reskin must be one listed for this definition. It replaces the definition,
+	// so the remaining customizations are checked against it.
+	if ( custom.HasVariant() && !TF_IsItemVariantOf( pDef, custom.m_unVariantDef ) )
+	{
+		custom.m_unVariantDef = INVALID_ITEM_DEF_INDEX;
+	}
+
+	const CTFItemDefinition *pTarget = TF_GetCustomizationTarget( pDef, custom );
 
 	// Paint
 	if ( custom.m_unPaintDef != INVALID_ITEM_DEF_INDEX )
 	{
 		const CTFItemDefinition *pPaintDef = GetItemSchema()->GetTFItemDefinition( custom.m_unPaintDef );
-		if ( !pPaintDef || !TF_IsPaintDefinition( custom.m_unPaintDef ) || !CEconSharedToolSupport::ToolCanApplyToDefinition( pPaintDef, pDef ) )
+		if ( !pPaintDef || !TF_IsPaintDefinition( custom.m_unPaintDef ) || !CEconSharedToolSupport::ToolCanApplyToDefinition( pPaintDef, pTarget ) )
 		{
 			custom.m_unPaintDef = INVALID_ITEM_DEF_INDEX;
 		}
 	}
 
-	// War paint
-	if ( custom.m_unPaintKit != 0 && !TF_IsValidPaintKitForItem( pDef, custom.m_unPaintKit ) )
+	// Australium is a style of the definition itself, never of a reskin
+	if ( custom.m_bAustralium && ( custom.HasVariant() || !TF_CanAustraliumItem( pDef ) ) )
+	{
+		custom.m_bAustralium = false;
+	}
+
+	// War paint. Gold Australium weapons can't be war painted.
+	if ( custom.m_unPaintKit != 0 && ( custom.m_bAustralium || !TF_CanWarPaintItem( pTarget ) || !TF_IsValidPaintKitForItem( pTarget, custom.m_unPaintKit ) ) )
 	{
 		custom.m_unPaintKit = 0;
 	}
 
-	if ( custom.m_unPaintKit == 0 )
+	// Wear and pattern apply to a picked war paint, or the one a pre-painted weapon comes with
+	if ( custom.m_unPaintKit == 0 && !TF_IsPrePaintedItem( pTarget ) )
 	{
 		custom.m_flWear = TF_LOADOUT_DEFAULT_WEAR;
 		custom.m_unSeed = 0;
@@ -344,13 +532,8 @@ bool TF_SanitizeCustomization( const CTFItemDefinition *pDef, SLoadoutCustomizat
 		custom.m_flWear = clamp( custom.m_flWear, 0.0f, 1.0f );
 	}
 
-	// Australium and festive
-	if ( custom.m_bAustralium && !TF_CanAustraliumItem( pDef ) )
-	{
-		custom.m_bAustralium = false;
-	}
-
-	if ( custom.m_bFestive && !TF_CanFestivizeItem( pDef ) )
+	// Festive
+	if ( custom.m_bFestive && !TF_CanFestivizeItem( pTarget ) )
 	{
 		custom.m_bFestive = false;
 	}
@@ -367,6 +550,30 @@ bool TF_SanitizeCustomization( const CTFItemDefinition *pDef, SLoadoutCustomizat
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: The selectable definition a reskin is offered as a style of, for a class & slot
+//-----------------------------------------------------------------------------
+static const CTFItemDefinition *FindItemReskinnedBy( const CTFItemDefinition *pVariantDef, int iClass, int iSlot )
+{
+	CUtlVector< const CTFItemDefinition * > vecVariants;
+	const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
+	FOR_EACH_MAP( mapItems, i )
+	{
+		const CTFItemDefinition *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
+		if ( !TF_IsItemVariantOf( pDef, pVariantDef->GetDefinitionIndex() ) )
+			continue;
+
+		if ( !pDef->CanBeUsedByClass( iClass ) || !AreSlotsConsideredIdentical( pDef->GetEquipType(), pDef->GetLoadoutSlot( iClass ), iSlot ) )
+			continue;
+
+		TF_GetItemVariants( pDef, iClass, vecVariants );
+		if ( vecVariants.HasElement( pVariantDef ) )
+			return pDef;
+	}
+
+	return NULL;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Validates an entry for a class & slot
 //-----------------------------------------------------------------------------
 bool TF_ValidateLoadoutEntry( int iClass, int iSlot, SLoadoutEntry &entry )
@@ -378,6 +585,20 @@ bool TF_ValidateLoadoutEntry( int iClass, int iSlot, SLoadoutEntry &entry )
 	}
 
 	const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex );
+
+	// Reskins used to be picked as items of their own. Pick the weapon they reskin
+	// instead, with the reskin as its style.
+	if ( pDef && s_SchemaLoadoutCache.IsStyleVariant( pDef ) && iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_LAST_NORMAL_CLASS )
+	{
+		const CTFItemDefinition *pBaseDef = FindItemReskinnedBy( pDef, iClass, iSlot );
+		if ( pBaseDef )
+		{
+			entry.m_Custom.Reset();
+			entry.m_Custom.m_unVariantDef = pDef->GetDefinitionIndex();
+			entry.m_unDefIndex = pBaseDef->GetDefinitionIndex();
+			pDef = pBaseDef;
+		}
+	}
 
 	bool bValid = pDef != NULL
 		&& iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_LAST_NORMAL_CLASS
@@ -393,6 +614,19 @@ bool TF_ValidateLoadoutEntry( int iClass, int iSlot, SLoadoutEntry &entry )
 	}
 
 	TF_SanitizeCustomization( pDef, entry.m_Custom );
+
+	// Customizations are shared by every class using the definition, but not every
+	// class can use every reskin
+	if ( entry.m_Custom.HasVariant() )
+	{
+		CUtlVector< const CTFItemDefinition * > vecVariants;
+		TF_GetItemVariants( pDef, iClass, vecVariants );
+		if ( !vecVariants.HasElement( TF_GetCustomizationTarget( pDef, entry.m_Custom ) ) )
+		{
+			entry.m_Custom.m_unVariantDef = INVALID_ITEM_DEF_INDEX;
+			TF_SanitizeCustomization( pDef, entry.m_Custom );
+		}
+	}
 
 	// An uncustomized stock item is just the stock item
 	if ( pDef->IsBaseItem() && entry.m_Custom.IsDefault() )
@@ -474,8 +708,8 @@ void TF_BuildItemViewForEntry( const SLoadoutEntry &entry, CEconItemView *pView 
 		}
 	}
 
-	// War paint
-	if ( custom.m_unPaintKit != 0 )
+	// War paint, picked or built into a pre-painted weapon
+	if ( custom.m_unPaintKit != 0 || TF_IsPrePaintedItem( pDef ) )
 	{
 		static CSchemaAttributeDefHandle pAttrDef_PaintKitProtoDefIndex( "paintkit_proto_def_index" );
 		static CSchemaAttributeDefHandle pAttrDef_PaintKitWear( "set_item_texture_wear" );
@@ -483,7 +717,7 @@ void TF_BuildItemViewForEntry( const SLoadoutEntry &entry, CEconItemView *pView 
 		static CSchemaAttributeDefHandle pAttrDef_CustomPaintKitSeedHi( "custom_paintkit_seed_hi" );
 		static CSchemaAttributeDefHandle pAttrDef_WeaponAllowInspect( "weapon_allow_inspect" );
 
-		if ( pAttrDef_PaintKitProtoDefIndex )
+		if ( pAttrDef_PaintKitProtoDefIndex && custom.m_unPaintKit != 0 )
 		{
 			CEconItemAttribute attr( pAttrDef_PaintKitProtoDefIndex->GetDefinitionIndex(), custom.m_unPaintKit );
 			pView->GetAttributeList()->AddAttribute( &attr );
@@ -530,6 +764,7 @@ itemid_t TF_GetSchemaItemID( item_definition_index_t unDefIndex, const SLoadoutC
 {
 	CRC32_t crc;
 	CRC32_Init( &crc );
+	CRC32_ProcessBuffer( &crc, &custom.m_unVariantDef, sizeof( custom.m_unVariantDef ) );
 	CRC32_ProcessBuffer( &crc, &custom.m_unStyle, sizeof( custom.m_unStyle ) );
 	CRC32_ProcessBuffer( &crc, &custom.m_unPaintDef, sizeof( custom.m_unPaintDef ) );
 	CRC32_ProcessBuffer( &crc, &custom.m_unPaintKit, sizeof( custom.m_unPaintKit ) );
@@ -565,13 +800,16 @@ item_definition_index_t TF_GetDefIndexFromSchemaItemID( itemid_t unItemID )
 //-----------------------------------------------------------------------------
 void TF_WriteCustomizationToKV( const SLoadoutCustomization &custom, KeyValues *pKV )
 {
+	if ( custom.HasVariant() )
+		pKV->SetInt( "variant", custom.m_unVariantDef );
 	if ( custom.m_unStyle != 0 )
 		pKV->SetInt( "style", custom.m_unStyle );
 	if ( custom.m_unPaintDef != INVALID_ITEM_DEF_INDEX )
 		pKV->SetInt( "paint", custom.m_unPaintDef );
 	if ( custom.m_unPaintKit != 0 )
-	{
 		pKV->SetInt( "paintkit", custom.m_unPaintKit );
+	if ( custom.m_unPaintKit != 0 || custom.m_flWear != TF_LOADOUT_DEFAULT_WEAR || custom.m_unSeed != 0 )
+	{
 		pKV->SetFloat( "wear", custom.m_flWear );
 		pKV->SetUint64( "seed", custom.m_unSeed );
 	}
@@ -587,6 +825,7 @@ void TF_ReadCustomizationFromKV( KeyValues *pKV, SLoadoutCustomization &custom )
 	if ( !pKV )
 		return;
 
+	custom.m_unVariantDef = (item_definition_index_t)pKV->GetInt( "variant", INVALID_ITEM_DEF_INDEX );
 	custom.m_unStyle = (style_index_t)clamp( pKV->GetInt( "style", 0 ), 0, 255 );
 	custom.m_unPaintDef = (item_definition_index_t)pKV->GetInt( "paint", INVALID_ITEM_DEF_INDEX );
 	custom.m_unPaintKit = (uint32)pKV->GetInt( "paintkit", 0 );
