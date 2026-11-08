@@ -121,6 +121,7 @@ void RegisterUserMessages()
 	usermessages->Register( "PlayerPickupWeapon", -1 );
 
 	usermessages->Register( "SdkRequestEquipment", -1 );
+	usermessages->Register( "ItemSchemaData", -1 );	// version, offset, length, compressed item schema
 
 	usermessages->Register( "BuiltObject", 3 ); // object type, object mode (entrance vs. exit), index
 
