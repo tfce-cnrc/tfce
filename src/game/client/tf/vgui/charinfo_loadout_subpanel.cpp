@@ -16,7 +16,6 @@
 #include "c_tf_objective_resource.h"
 #include "tf_gamerules.h"
 #include "tf_item_inventory.h"
-#include "trading_start_dialog.h"
 #include "gc_clientsystem.h"
 #include "tf_item_system.h"
 
@@ -262,19 +261,11 @@ void CImageButton::Paint()
 
 const char *g_pszSubButtonNames[CHSB_NUM_BUTTONS] =
 {
-	"ShowBackpackButton",	// CHSB_BACKPACK,
-	"ShowCraftingButton",	// CHSB_CRAFTING,
 	"ShowArmoryButton",		// CHSB_ARMORY,
-	"ShowTradeButton",		// CHSB_TRADING,
-	"ShowPaintkitsButton"	// CHSB_PAINTKITS
 };
 const char *g_pszSubButtonLabelNames[CHSB_NUM_BUTTONS] =
 {
-	"ShowBackpackLabel",	// CHSB_BACKPACK,
-	"ShowCraftingLabel",	// CHSB_CRAFTING,
 	"ShowArmoryLabel",		// CHSB_ARMORY,
-	"ShowTradeLabel",		// CHSB_TRADING,
-	"ShowPaintkitsLabel",	// CHSB_PAINTKITS
 };
 
 int g_nLoadoutClassOrder[] =
@@ -327,11 +318,8 @@ CCharInfoLoadoutSubPanel::CCharInfoLoadoutSubPanel(Panel *parent) : vgui::Proper
 	m_iOverSubButton = -1;
 
 	m_pClassLoadoutPanel = new CClassLoadoutPanel( this );
-	m_pBackpackPanel = new CBackpackPanel( this, "backpack_panel" );
-	m_pCraftingPanel = new CCraftingPanel( this, "crafting_panel" );
 	m_pArmoryPanel = new CArmoryPanel( this, "armory_panel" );
 	m_pInspectPanel = new CTFItemInspectionPanel( this, "InspectionPanel" );
-	m_pArmoryPanel->AllowGotoStore();
 	m_pSelectLabel = NULL;
 	m_pLoadoutChangesLabel = NULL;
 	m_pNoSteamLabel = NULL;
@@ -340,7 +328,6 @@ CCharInfoLoadoutSubPanel::CCharInfoLoadoutSubPanel(Panel *parent) : vgui::Proper
 	m_pItemsLabel = NULL;
 	m_bSnapClassLayout = false;
 	m_bClassLayoutDirty = false;
-	m_bRequestingInventoryRefresh = false;
 	m_flStartExplanationsAt = 0;
 
 	vgui::ivgui()->AddTickSignal( GetVPanel() );
@@ -433,8 +420,6 @@ void CCharInfoLoadoutSubPanel::OnSelectionEnded( void )
 void CCharInfoLoadoutSubPanel::OnCancelSelection( void )
 {
 	PostMessage( m_pClassLoadoutPanel, new KeyValues("CancelSelection") );
-	PostMessage( m_pBackpackPanel, new KeyValues("CancelSelection") );
-	PostMessage( m_pCraftingPanel, new KeyValues("CancelSelection") );
 	PostMessage( m_pArmoryPanel, new KeyValues("CancelSelection") );
 	RequestFocus();
 }
@@ -446,11 +431,6 @@ void CCharInfoLoadoutSubPanel::OnCharInfoClosing( void )
 {
 	switch ( m_iShowingPanel )
 	{
-	case CHAP_CRAFTING:
-		PostMessage( m_pCraftingPanel, new KeyValues("Closing") );
-		break;
-	case CHAP_BACKPACK:
-		break;
 	case CHAP_ARMORY:
 		PostMessage( m_pArmoryPanel, new KeyValues("Closing") );
 		break;
@@ -462,27 +442,6 @@ void CCharInfoLoadoutSubPanel::OnCharInfoClosing( void )
 	}
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CCharInfoLoadoutSubPanel::OnOpenCrafting( void )
-{
-	OpenToCrafting();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CCharInfoLoadoutSubPanel::OnCraftingClosed( void )
-{
-	PostMessage( m_pCraftingPanel, new KeyValues("Closing") );
-	m_iShowingPanel = CHAP_LOADOUT;
-	m_iPrevShowingPanel = CHAP_CRAFTING;
-	m_flStartExplanationsAt = 0; 
-	m_iCurrentClassIndex = TF_CLASS_UNDEFINED; 
-	UpdateModelPanels();
-	RequestFocus();
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -523,21 +482,9 @@ void CCharInfoLoadoutSubPanel::OnCommand( const char *command )
 			}
 		}
 	}
-	else if ( !Q_strnicmp( command, "backpack", 8 ) )
-	{
-		OpenToBackpack();
-	}
-	else if ( !Q_strnicmp( command, "crafting", 8 ) )
-	{
-		OpenToCrafting();
-	}
 	else if ( !Q_strnicmp( command, "armory", 6 ) )
 	{
 		OpenToArmory();
-	}
-	else if ( !Q_strnicmp( command, "trading", 7 ) )
-	{
-		OpenTradingStartDialog( this );
 	}
 	else if ( FStrEq( command, "paintkit_preview" ) )
 	{
@@ -600,28 +547,6 @@ void CCharInfoLoadoutSubPanel::OnCommand( const char *command )
 	BaseClass::OnCommand( command );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CCharInfoLoadoutSubPanel::RequestInventoryRefresh()
-{
-	m_bRequestingInventoryRefresh = false;
-
-	// Don't respond to the mouse if we don't have items
-	if ( !TFInventoryManager()->GetLocalTFInventory()->RetrievedInventoryFromSteam() )
-	{
-		ShowWaitingDialog( new CGenericWaitingDialog(this), "#NoSteamNoItems_Refresh", true, true, 30.0f );
-		if ( !m_bRequestingInventoryRefresh )
-		{
-			// make sure the local inventory is added as a listener
-			TFInventoryManager()->UpdateLocalInventory();
-			m_bRequestingInventoryRefresh = true;
-			// ask GC for refresh
-			GCSDK::CProtoBufMsg< CMsgRequestInventoryRefresh > msg( k_EMsgGCRequestInventoryRefresh );
-			GCClientSystem()->BSendMessage( msg );
-		}
-	}
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -632,8 +557,6 @@ void CCharInfoLoadoutSubPanel::SetClassIndex( int iClassIndex, bool bOpenClassLo
 	m_iCurrentClassIndex = iClassIndex;
 	m_iShowingPanel = CHAP_LOADOUT;
 	UpdateModelPanels( bOpenClassLoadout );
-
-	RequestInventoryRefresh();
 }
 
 //-----------------------------------------------------------------------------
@@ -670,8 +593,6 @@ void CCharInfoLoadoutSubPanel::OpenSubPanel( charinfo_activepanels_t iPanel )
 	m_iShowingPanel = iPanel; 
 
 	UpdateModelPanels();
-
-	RequestInventoryRefresh();
 }
 
 //-----------------------------------------------------------------------------
@@ -682,27 +603,9 @@ void CCharInfoLoadoutSubPanel::UpdateModelPanels( bool bOpenClassLoadout )
 	int iLabelClassToSet = -1;
 	int iClassIndexToSet = 0;
 
-	if ( m_iShowingPanel == CHAP_CRAFTING )
+	if ( m_iShowingPanel == CHAP_ARMORY )
 	{
 		m_pClassLoadoutPanel->SetVisible( false );
-		m_pBackpackPanel->SetVisible( false );
-		m_pArmoryPanel->SetVisible( false );
-		m_pCraftingPanel->ShowPanel( m_iCurrentClassIndex, true, (m_iPrevShowingPanel == CHAP_ARMORY) );
-		m_pInspectPanel->SetVisible( false );
-	}
-	else if ( m_iShowingPanel == CHAP_BACKPACK )
-	{
-		m_pClassLoadoutPanel->SetVisible( false );
-		m_pCraftingPanel->SetVisible( false );
-		m_pArmoryPanel->SetVisible( false );
-		m_pBackpackPanel->ShowPanel( m_iCurrentClassIndex, true, (m_iPrevShowingPanel == CHAP_ARMORY) );
-		m_pInspectPanel->SetVisible( false );
-	}
-	else if ( m_iShowingPanel == CHAP_ARMORY )
-	{
-		m_pClassLoadoutPanel->SetVisible( false );
-		m_pCraftingPanel->SetVisible( false );
-		m_pBackpackPanel->SetVisible( false );
 		m_pArmoryPanel->ShowPanel( m_iArmoryItemDef );
 		m_pInspectPanel->SetVisible( false );
 	}
@@ -714,8 +617,6 @@ void CCharInfoLoadoutSubPanel::UpdateModelPanels( bool bOpenClassLoadout )
 	{
 		iClassIndexToSet = bOpenClassLoadout ? m_iCurrentClassIndex : TF_CLASS_UNDEFINED;
 		m_pArmoryPanel->SetVisible( false );
-		m_pBackpackPanel->SetVisible( false );
-		m_pCraftingPanel->SetVisible( false );
 		m_pInspectPanel->SetVisible( false );
 		m_pClassLoadoutPanel->SetTeam( m_iCurrentTeamIndex );
 		m_pClassLoadoutPanel->SetClass( iClassIndexToSet );
@@ -958,35 +859,8 @@ void CCharInfoLoadoutSubPanel::UpdateLabelFromSubButton( int nButton )
 
 	switch ( nButton )
 	{
-	case CHSB_BACKPACK:
-		{
-			int iNumItems = TFInventoryManager()->GetLocalTFInventory()->GetItemCount();
-			if ( iNumItems == 1 )
-			{
-				const wchar_t *wszItemsName = g_pVGuiLocalize->Find( "#Loadout_OpenBackpackDesc1" );
-				m_pItemsLabel->SetText( wszItemsName );
-			}
-			else
-			{
-				wchar_t wzCount[10];
-				_snwprintf( wzCount, ARRAYSIZE( wzCount ), L"%d", iNumItems );
-				wchar_t	wTemp[32];
-				g_pVGuiLocalize->ConstructString_safe( wTemp, g_pVGuiLocalize->Find("Loadout_OpenBackpackDesc"), 1, wzCount );
-				m_pItemsLabel->SetText( wTemp );
-			}
-		}
-		break;
-	case CHSB_CRAFTING:
-		m_pItemsLabel->SetText( g_pVGuiLocalize->Find( "Loadout_OpenCraftingDesc" ) );
-		break;
 	case CHSB_ARMORY:
 		m_pItemsLabel->SetText( g_pVGuiLocalize->Find( "Loadout_OpenArmoryDesc" ) );
-		break;
-	case CHSB_TRADING:
-		m_pItemsLabel->SetText( g_pVGuiLocalize->Find( "Loadout_OpenTradingDesc" ) );
-		break;
-	case CHSB_PAINTKITS:
-		m_pItemsLabel->SetText( g_pVGuiLocalize->Find( "Loadout_OpenPaintkitPreview" ) );
 		break;
 	default:
 		Assert( false );
@@ -1019,13 +893,6 @@ void CCharInfoLoadoutSubPanel::OnTick( void )
 		return;
 	if ( !IsVisible() )
 		return;
-
-	if ( m_bRequestingInventoryRefresh && TFInventoryManager()->GetLocalTFInventory()->RetrievedInventoryFromSteam() )
-	{
-		m_bRequestingInventoryRefresh = false;
-		CloseWaitingDialog();
-		return;
-	}
 
 	// if the class layout is dirty, invalidate our layout so that
 	// we'll animate the class buttons.

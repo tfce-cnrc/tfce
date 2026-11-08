@@ -19,7 +19,6 @@
 #include "gcsdk/gcclientjob.h"
 #include "econ_item_system.h"
 #include <vgui_controls/AnimationController.h>
-#include "store/store_panel.h"
 #include "gc_clientsystem.h"
 #include <vgui_controls/ScrollBarSlider.h>
 #include "filesystem.h"
@@ -170,7 +169,6 @@ CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( 
 
 	ListenForGameEvent( "gc_new_session" );
 	ListenForGameEvent( "item_schema_initialized" );
-	ListenForGameEvent( "store_pricesheet_updated" );
 	ListenForGameEvent( "gameui_activated" );
 	ListenForGameEvent( "party_updated" );
 	ListenForGameEvent( "server_spawn" );
@@ -305,7 +303,6 @@ void CHudMainMenuOverride::AttachToGameUI( void )
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-ConVar tf_last_store_pricesheet_version( "tf_last_store_pricesheet_version", "0", FCVAR_CLIENTDLL | FCVAR_ARCHIVE | FCVAR_DONTRECORD | FCVAR_HIDDEN );
 
 void CHudMainMenuOverride::FireGameEvent( IGameEvent *event )
 {
@@ -360,38 +357,6 @@ void CHudMainMenuOverride::FireGameEvent( IGameEvent *event )
 			GetMOTDManager().BInitMOTDEntries( pEntriesKV, &vecErrors );
 			GetMOTDManager().PurgeUnusedMOTDEntries( pEntriesKV );
 		}
-	}
-	else if ( Q_strcmp( type, "store_pricesheet_updated" ) == 0 )
-	{
-		// If the contents of the store have changed since the last time we went in and/or launched
-		// the game, change the button color so that players know there's new content available.
-		if ( EconUI() &&
-			 EconUI()->GetStorePanel() &&
-			 EconUI()->GetStorePanel()->GetPriceSheet() )
-		{
-			const CEconStorePriceSheet *pPriceSheet = EconUI()->GetStorePanel()->GetPriceSheet();
-
-			// The cvar system can't deal with integers that lose data when represented as floating point
-			// numbers. We don't really care about supreme accuracy for detecting changes -- worst case if
-			// we change the price sheet almost exactly 18 hours apart, some subset of players won't get the
-			// "new!" label and that's fine.
-			const uint32 unPriceSheetVersion = (uint32)pPriceSheet->GetVersionStamp() & 0xffff;
-
-			if ( unPriceSheetVersion != (uint32)tf_last_store_pricesheet_version.GetInt() )
-			{
-				tf_last_store_pricesheet_version.SetValue( (int)unPriceSheetVersion );
-
-				if ( m_pStoreHasNewItemsImage )
-				{
-					m_pStoreHasNewItemsImage->SetVisible( true );
-				}
-			}
-		}
-
-		// might as well do this here too
-		UpdatePromotionalCodes();
-
-		LoadCharacterImageFile();
 	}
 }
 
@@ -1850,7 +1815,7 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 		}
 		else
 		{
-			OpenStoreStatusDialog( NULL, "#MMenu_OverlayRequired", true, false );
+			ShowMessageBox( "", "#MMenu_OverlayRequired" );
 		}
 		return;
 	}
@@ -1868,7 +1833,7 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 		}
 		else
 		{
-			OpenStoreStatusDialog( NULL, "#MMenu_OverlayRequired", true, false );
+			ShowMessageBox( "", "#MMenu_OverlayRequired" );
 		}
 		return;
 	}

@@ -40,9 +40,6 @@ class CEconTool_DuelingMinigame : public IEconTool
 public:
 	CEconTool_DuelingMinigame( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 };
 
@@ -54,9 +51,6 @@ class CEconTool_Noisemaker : public IEconTool
 public:
 	CEconTool_Noisemaker( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -74,14 +68,6 @@ public:
 	bool BIsDirectGift() const { return m_bIsDirectGift; }
 	const CEconItemDefinition *GetDeliveredItemDefinition() const { return m_pDeliveredGiftItemDef; }	// can return NULL! (means "don't change definitions on delivery")
 
-#ifdef CLIENT_DLL
-	virtual bool CanBeUsedNow( const IEconItemInterface *pItem ) const OVERRIDE;
-	virtual bool ShouldShowContainedItemPanel( const IEconItemInterface *pItem ) const OVERRIDE;
-	virtual const char *GetUseCommandLocalizationToken( const IEconItemInterface *pItem, int i = 0 ) const OVERRIDE;
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const OVERRIDE;
-	virtual int GetUseCommandCount( const IEconItemInterface *pItem ) const OVERRIDE;
-	virtual const char* GetUseCommand( const IEconItemInterface *pItem, int i = 0 ) const OVERRIDE;
-#endif // CLIENT_DLL
 
 
 private:
@@ -102,10 +88,6 @@ public:
 
 	virtual bool RequiresToolEscrowPeriod() const { return false; }
 
-#ifdef CLIENT_DLL
-	virtual const char *GetUseCommandLocalizationToken( const IEconItemInterface *pItem, int i = 0 ) const;
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 };
 
@@ -143,7 +125,6 @@ public:
 	static bool AreItemsEligibleForStrangeCountTransfer( const IEconItemInterface *pItem1, const IEconItemInterface *pItem2 );
 
 #ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
 	//virtual void OnClientApplyCommit( CEconItemView *pTool, CEconItemView *pSubject ) const;
 
 	bool SetItems( CEconItemView *pItem1, CEconItemView *pItem2 );
@@ -172,7 +153,6 @@ public:
 #ifdef CLIENT_DLL
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
 #endif // CLIENT_DLL
  
 private:
@@ -193,7 +173,6 @@ public:
 #ifdef CLIENT_DLL
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
 #endif // CLIENT_DLL
 
 	unsigned int GetRestrictionType() const { return m_eRestrictionType; }
@@ -430,7 +409,6 @@ public:
 
 #ifdef CLIENT_DLL
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
 #endif // CLIENT_DLL
 
 protected:
@@ -455,9 +433,6 @@ public:
 	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
 
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 };
 //---------------------------------------------------------------------------------------
@@ -470,9 +445,6 @@ public:
 	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
 
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 //---------------------------------------------------------------------------------------
 class CEconTool_Festivizer : public CEconTool_Xifier
@@ -486,9 +458,6 @@ public:
 	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
 
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -501,9 +470,6 @@ public:
 	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
 
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -537,8 +503,6 @@ public:
 
 #ifdef CLIENT_DLL
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
 #endif // CLIENT_DLL
 
 
@@ -623,7 +587,6 @@ public:
 #ifdef CLIENT_DLL
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const OVERRIDE;
 #endif // CLIENT_DLL
  
 private:
@@ -664,7 +627,6 @@ public:
 #ifdef CLIENT_DLL
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
 #endif // CLIENT_DLL
 
 private:
@@ -696,9 +658,6 @@ public:
 
 	int GetBackpackSlots() const { return m_iBackpackSlots; }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const OVERRIDE;
-#endif // CLIENT_DLL
 
 
 private:
@@ -713,9 +672,6 @@ class CEconTool_AccountUpgradeToPremium : public IEconTool
 public:
 	CEconTool_AccountUpgradeToPremium( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 };
 
@@ -727,10 +683,6 @@ public:
 
 	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 };
 
@@ -750,9 +702,6 @@ public:
 		}
 	}
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 	
 	const char *m_pOperationPassName;
@@ -783,9 +732,6 @@ public:
 
 	const char *GetClaimType() const { return m_pszClaimType; }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 
 private:
@@ -832,9 +778,6 @@ public:
 	int				GetMaxRecipients() const	{ return m_iMaxRecipients; }
 	EGiftTargetRule GetTargetRule() const		{ return m_eTargetRule; }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 
 private:
@@ -851,10 +794,6 @@ class CEconTool_PaintCan : public IEconTool
 public:
 	CEconTool_PaintCan( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -871,9 +810,6 @@ public:
 
 	const CEconItemDefinition *GetWrappedItemDefinition() const { Assert( m_pWrappedGiftItemDef ); return m_pWrappedGiftItemDef; }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 
 private:
 	const char *m_pszWrappedGiftItemDefName;			// points to memory inside our init KV -- only valid between the constructor call and the BFinishInitialization() call (this is messy but Fletcher and I agree it makes more sense than switching to a full two-pass schema parse just for this)
@@ -888,9 +824,6 @@ class CEconTool_NameTag : public IEconTool
 public:
 	CEconTool_NameTag( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -901,9 +834,6 @@ class CEconTool_DescTag : public IEconTool
 public:
 	CEconTool_DescTag( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -914,9 +844,6 @@ class CEconTool_CustomizeTexture : public IEconTool
 public:
 	CEconTool_CustomizeTexture( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -927,9 +854,6 @@ class CEconTool_CrateKey : public IEconTool
 public:
 	CEconTool_CrateKey( const char *pszTypeName, const char *pszUsageRestriction, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, pszUsageRestriction, unCapabilities ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientApplyTool( CEconItemView *pTool, CEconItemView *pSubject, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -940,9 +864,6 @@ class CEconTool_KeylessCase : public IEconTool
 public:
 	CEconTool_KeylessCase( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE ) { }
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //---------------------------------------------------------------------------------------
@@ -953,7 +874,6 @@ public:
 		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) {}
 
 #ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( class C_EconItemView *pItem, vgui::Panel *pParent ) const OVERRIDE;
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 #endif // CLIENT_DLL
 };
@@ -971,9 +891,6 @@ public:
 		Assert( pszTypeName );
 	}
 
-#ifdef CLIENT_DLL
-	virtual void OnClientUseConsumable( CEconItemView *pItem, vgui::Panel *pParent ) const;
-#endif // CLIENT_DLL
 };
 
 //-----------------------------------------------------------------------------

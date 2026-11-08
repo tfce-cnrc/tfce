@@ -12,7 +12,6 @@
 #include "tier3/tier3.h"
 #ifdef CLIENT_DLL
 #include "c_tf_player.h"
-#include "item_pickup_panel.h"
 #include "KeyValues.h"
 #include "filesystem.h"
 #include "character_info_panel.h"
@@ -22,8 +21,8 @@
 #include "econ/econ_item_preset.h"
 #include "tf_shared_content_manager.h"
 #include "c_playerresource.h"
-#include "backpack_panel.h"
 #include "materialsystem/itexture.h"
+#include "tier3/mdlutils.h"
 
 #include "tf_gc_client.h"
 

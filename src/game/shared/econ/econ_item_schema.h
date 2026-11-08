@@ -1175,36 +1175,8 @@ public:
 	const char *GetUseString() const { return m_pszUseString; }
 
 #ifdef CLIENT_DLL
-	virtual bool CanBeUsedNow( const IEconItemInterface *pItem ) const { return true; }
-	virtual bool ShouldShowContainedItemPanel( const IEconItemInterface *pItem ) const { Assert( !"IEconTool::ShouldShowContainedItemPanel(): we don't expect this to be called on anything besides gifts!" ); return false; }
+	virtual bool ShouldShowContainedItemPanel( const IEconItemInterface *pItem ) const { return false; }
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const { return true; }
-	virtual const char *GetUseCommandLocalizationToken( const IEconItemInterface *pItem, int i = 0 ) const;
-	virtual int GetUseCommandCount( const IEconItemInterface *pItem ) const { return 1; }
-	virtual const char* GetUseCommand( const IEconItemInterface *pItem, int i = 0 ) const;
-
-
-	// Client "do something" interface. At least one of these functions must be implemented or your tool
-	// won't do anything on the client. Some tools (ie., collections) will implement both because they
-	// have one application behavior and one client-UI behavior.
-
-	// When the client attempts to use a consumable item of any kind, this function will be called. This
-	// is called from the UI in response to things like using dueling pistols, using a noisemaker, etc.
-	// Usually this opens up some UI, sends off a GC message, etc.
-	//
-	// There is a "default" implementation of this function in ClientConsumableTool_Generic() that can
-	// be called if specific behavior isn't needed.
-	virtual void OnClientUseConsumable( class C_EconItemView *pItem, vgui::Panel *pParent ) const
-	{
-		Assert( !"IEconTool::OnClientUseConsumable(): unimplemented call!" );
-	}
-
-	// When the client attempts to apply a tool to a specific other item in their inventory, this function
-	// will be called. This is called from the UI is response to things like putting paint on an item,
-	// using a key to unlock a crate, etc.
-	virtual void OnClientApplyTool( class C_EconItemView *pTool, class C_EconItemView *pSubject, vgui::Panel *pParent ) const
-	{
-		Assert( !"IEconTool::OnClientApplyTool(): unimplemented call!" );
-	}
 #endif // CLIENT_DLL
 
 

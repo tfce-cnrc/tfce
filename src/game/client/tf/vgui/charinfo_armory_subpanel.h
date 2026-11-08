@@ -17,7 +17,6 @@
 #include <vgui_controls/ComboBox.h>
 #include "tf_controls.h"
 #include "tf_shareddefs.h"
-#include "backpack_panel.h"
 #include "class_loadout_panel.h"
 
 enum armory_filters_t
@@ -74,7 +73,6 @@ public:
 	bool		 ShouldShowExplanations( void ) { return true; }
 	void		 UpdateItemList( void );
 	void		 UpdateSelectedItem( void );
-	void		 AllowGotoStore( void ) { m_bAllowGotoStore = true; }
 
 	MESSAGE_FUNC_PTR( OnItemPanelEntered, "ItemPanelEntered", panel );
 	MESSAGE_FUNC_PTR( OnItemPanelExited, "ItemPanelExited", panel );
@@ -129,7 +127,6 @@ private:
 	CEconItemDetailsRichText			*m_pDataTextRichText;
 	CExButton						*m_pViewSetButton;
 
-	bool							m_bAllowGotoStore;
 	CExButton						*m_pStoreButton;
 
 	CPanelAnimationVar( int, m_iThumbnailRows, "thumbnails_rows", "1" );
