@@ -20,7 +20,6 @@
 #include "econ_game_account_client.h"
 #include "ienginevgui.h"
 #include "econ_ui.h"
-#include "item_pickup_panel.h"
 #include "econ/econ_item_preset.h"
 #include "econ/confirm_dialog.h"
 #include "tf_notification.h"
@@ -34,7 +33,6 @@
 #include "tf_duel_summary.h"
 #include "econ_contribution.h"
 #include "tf_player_info.h"
-#include "econ/econ_claimcode.h"
 #endif
 
 
@@ -314,7 +312,6 @@ void CInventoryManager::PreInitGC()
 	REG_SHARED_OBJECT_SUBCLASS( CTFDuelSummary );
 	REG_SHARED_OBJECT_SUBCLASS( CTFMapContribution );
 	REG_SHARED_OBJECT_SUBCLASS( CTFPlayerInfo );
-	REG_SHARED_OBJECT_SUBCLASS( CEconClaimCode );
 #endif
 
 }
@@ -638,63 +635,7 @@ void CInventoryManager::MoveItemToBackpackPosition( CEconItemView *pItem, int iB
 	//Warning("Moved item %llu to backpack slot: %d\n", pItem->GetItemID(), iBackpackPosition );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-class CWaitForBackpackSortFinishDialog : public CGenericWaitingDialog
-{
-public:
-	CWaitForBackpackSortFinishDialog( vgui::Panel *pParent ) : CGenericWaitingDialog( pParent )
-	{
-	}
 
-protected:
-	virtual void OnTimeout()
-	{
-		InventoryManager()->SortBackpackFinished();
-	}
-};
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CInventoryManager::SortBackpackBy( uint32 iSortType )
-{
-	GCSDK::CProtoBufMsg<CMsgSortItems> msg( k_EMsgGCSortItems );
-	msg.Body().set_sort_type( iSortType );
-	GCClientSystem()->BSendMessage( msg );
-
-	ShowWaitingDialog( new CWaitForBackpackSortFinishDialog( NULL ), "#BackpackSortExplanation_Title", true, false, 3.0f );
-	m_bInBackpackSort = true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CInventoryManager::SortBackpackFinished( void )
-{
-	m_bInBackpackSort = false;
-
-	GetLocalInventory()->SendInventoryUpdateEvent();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: GC Msg handler to receive the sort finished message
-//-----------------------------------------------------------------------------
-class CGBackpackSortFinished : public GCSDK::CGCClientJob
-{
-public:
-	CGBackpackSortFinished( GCSDK::CGCClient *pClient ) : GCSDK::CGCClientJob( pClient ) {}
-
-	virtual bool BYieldingRunGCJob( GCSDK::IMsgNetPacket *pNetPacket )
-	{
-		CloseWaitingDialog();
-		InventoryManager()->SortBackpackFinished();
-		return true;
-	}
-
-};
-GC_REG_JOB( GCSDK::CGCClient, CGBackpackSortFinished, "CGBackpackSortFinished", k_EMsgGCBackpackSortFinished, GCSDK::k_EServerTypeGCClient );
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -714,7 +655,6 @@ void CInventoryManager::UpdateInventoryPosition( CPlayerInventory *pInventory, u
 
 	// In the incredibly rare case where the GC crashed while sorting our backpack, we won't have gotten
 	// a k_EMsgGCBackpackSortFinished message. Assume that if we're requesting a manual move of an item, we're not sorting anymore.
-	m_bInBackpackSort = false;
 
 	// TF has multiple ways of using the inventory position bits. For all inventory positions moving forward, assume
 	// they're in the new format.
@@ -784,130 +724,6 @@ void CInventoryManager::UpdateInventoryEquippedState( CPlayerInventory *pInvento
 	GCClientSystem()->BSendMessage( msg );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CInventoryManager::ShowItemsPickedUp( bool bForce, bool bReturnToGame, bool bNoPanel )
-{
-	CPlayerInventory *pLocalInv = GetLocalInventory();
-	if ( !pLocalInv )
-		return false;
-
-	// Don't bring it up if we're already browsing something in the gameUI
-	vgui::VPANEL gameuiPanel = enginevgui->GetPanel( PANEL_GAMEUIDLL );
-	if ( !bForce && vgui::ipanel()->IsVisible( gameuiPanel ) )
-		return false;
-
-	CUtlVector<CEconItemView*> aItemsFound;
-
-	// Go through the root inventory and find any items that are in the "found" position
-	int iCount = pLocalInv->GetItemCount();
-	for ( int i = 0; i < iCount; i++ )
-	{
-		CEconItemView *pTmp = pLocalInv->GetItem(i);
-		if ( !pTmp )
-			continue;
-
-		if ( pTmp->GetStaticData()->IsHidden() )
-			continue;
-
-		uint32 iPosition = pTmp->GetInventoryPosition();
-		if ( IsUnacknowledged(iPosition) == false )
-			continue;
-		if ( GetBackpackPositionFromBackend(iPosition) != 0 )
-			continue;
-
-		// Now make sure we haven't got a clientside saved ack for this item.
-		// This makes sure we don't show multiple pickups for items that we've found,
-		// but haven't been able to move out of unack'd position due to the GC being unavailable.
-		if ( HasBeenAckedByClient( pTmp ) )
-			continue;
-
-		aItemsFound.AddToTail( pTmp );
-	}
-
-	if ( !aItemsFound.Count() )
-		return CheckForRoomAndForceDiscard();
-
-	// We're not forcing the player to make room yet. Just show the pickup panel.
-	CItemPickupPanel *pItemPanel = bNoPanel ? NULL : EconUI()->OpenItemPickupPanel();
-
-	if ( pItemPanel )
-	{
-		pItemPanel->SetReturnToGame( bReturnToGame );
-	}
-
-	for ( int i = 0; i < aItemsFound.Count(); i++ )
-	{
-		if ( pItemPanel )
-		{
-			pItemPanel->AddItem( aItemsFound[i] );
-		}
-		else 
-		{
-			AcknowledgeItem( aItemsFound[i] );
-		}
-	}
-
-	if ( pItemPanel )
-	{
-		pItemPanel->MoveToFront();
-	}
-	else
-	{
-		SaveAckFile();
-	}
-
-	aItemsFound.Purge();
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CInventoryManager::CheckForRoomAndForceDiscard( void )
-{
-	CPlayerInventory *pLocalInv = GetLocalInventory();
-	if ( !pLocalInv )
-		return false;
-
-	// Go through the inventory and attempt to move any items outside the backpack into valid positions.
-	// Remember the first item that we failed to move, so we can force a discard later.
-	CEconItemView *pItem = NULL;
-	const int iMaxItems = pLocalInv->GetMaxItemCount();
-	int iCount = pLocalInv->GetItemCount();
-	for ( int i = 0; i < iCount; i++ )
-	{
-		CEconItemView *pTmp = pLocalInv->GetItem(i);
-		if ( !pTmp )
-			continue;
-
-		if ( pTmp->GetStaticData()->IsHidden() )
-			continue;
-
-		uint32 iPosition = pTmp->GetInventoryPosition();
-		if ( IsUnacknowledged(iPosition) || GetBackpackPositionFromBackend(iPosition) > iMaxItems )
-		{
-			if ( !SetItemBackpackPosition( pTmp, 0, false, false ) )
-			{
-				pItem = pTmp;
-				break;
-			}
-		}
-	}
-
-	// If we're not over the limit, we're done.
-	if ( ( iCount - m_iPredictedDiscards ) <= iMaxItems )
-		return false;
-
-	if ( !pItem )
-		return false;
-
-	// We're forcing the player to make room for items he's found. Bring up that panel with the first item over the limit.
-	CItemDiscardPanel *pDiscardPanel = EconUI()->OpenItemDiscardPanel();
-	pDiscardPanel->SetItem( pItem );
-	return true;
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: Client Acknowledges an item and moves it in to the backpack
@@ -1577,13 +1393,7 @@ void CPlayerInventory::SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CS
 
 		DirtyItemHandles();
 
-#ifdef CLIENT_DLL
-		// Client doesn't update inventory while items are moving in a backpack sort. Does it once at the sort end instead.
-		if ( !InventoryManager()->IsInBackpackSort() )
-#endif
-		{
-			SendInventoryUpdateEvent();
-		}
+		SendInventoryUpdateEvent();
 #ifdef _DEBUG
 		if ( item_inventory_debug.GetBool() )
 		{

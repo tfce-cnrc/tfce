@@ -285,11 +285,6 @@ public:
 	// FAILS if the backpack is full, or if that spot isn't clear. Returns false in that case.
 	virtual bool		SetItemBackpackPosition( CEconItemView *pItem, uint32 iPosition = 0, bool bForceUnequip = false, bool bAllowOverflow = false );
 
-	// Sort the backpack items by the specified type
-	virtual void		SortBackpackBy( uint32 iSortType );
-	void				SortBackpackFinished( void );
-	bool				IsInBackpackSort( void ) { return m_bInBackpackSort; }
-
 	void				PredictedBackpackPosFilled( int iBackpackPos ) { m_PredictedFilledSlots.FindAndRemove( iBackpackPos ); }
 
 	// Tell the backend to move an item to a specified backend position
@@ -306,14 +301,14 @@ public:
 	virtual int			GetNumItemPickedUpItems( void ) { return 0; }
 
 	// Show the player a pickup screen with any items they've collected recently, if any
-	virtual bool		ShowItemsPickedUp( bool bForce = false, bool bReturnToGame = true, bool bNoPanel = false );
+	virtual bool		ShowItemsPickedUp( bool bForce = false, bool bReturnToGame = true, bool bNoPanel = false ) { return false; }
 
 	// Show the player a pickup screen with the items they've crafted
 	virtual void		ShowItemsCrafted( CUtlVector<itemid_t> *vecCraftedIndices ) { return; }
 
 	// Force the player to discard an item to make room for a new item, if they have one.
 	// Returns true if the discard panel has been brought up, and the player will be forced to discard an item.
-	virtual bool		CheckForRoomAndForceDiscard( void );
+	virtual bool		CheckForRoomAndForceDiscard( void ) { return false; }
 	
 	//-----------------------------------------------------------------------
 	// CLIENT ITEM PICKUP ACKNOWLEDGEMENT FILES
@@ -379,7 +374,6 @@ protected:
 	typedef CUtlMap< uint32, CUtlString, int > tPersonaNamesByAccountID;
 	tPersonaNamesByAccountID m_mapPersonaNamesCache;
 
-	bool		m_bInBackpackSort;
 
 	float		m_flNextLoadPresetChange;
 

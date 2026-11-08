@@ -5,7 +5,6 @@
 #include "econ_item_interface.h"
 #include "econ_item_tools.h"
 #include "econ_holidays.h"
-#include "econ_store.h"
 #include "tier1/ilocalize.h"
 #include "localization_provider.h"
 #include "rtime.h"
@@ -19,9 +18,7 @@
 
 	#ifdef CLIENT_DLL
 		#include "gc_clientsystem.h"
-		#include "client_community_market.h"			// for Market data in tooltips
 		#include "econ_ui.h"							// for money-value-to-display-string formatting
-		#include "store/store_panel.h"					// for money-value-to-display-string formatting
 	#endif // CLIENT_DLL
 
 
@@ -370,15 +367,8 @@ void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider
 		Generate_ExpirationDesc( pLocalizationProvider, pEconItem );
 		Generate_DropPeriodDesc( pLocalizationProvider, pEconItem ); 
 
-		Generate_MarketInformation( pLocalizationProvider, pEconItem );
 		Generate_DirectX8Warning( pLocalizationProvider, pEconItem );
 	}
-
-	// Certain information (tradeability, etc.) used to only get displayed if we were the owning player, or
-	// if we were looking at an unowned item (ie., a store preview) and want to show what it will look like
-	// when it *is* owned. Unfortunately this led to problems where you wouldn't know if the item you were
-	// about to be traded (currently not owned by you) would be craftable, etc.
-	Generate_FlagsAttributes( pLocalizationProvider, pEconItem );
 }
 
 // --------------------------------------------------------------------------
@@ -2920,233 +2910,6 @@ void CEconItemDescription::Generate_DropPeriodDesc( const CLocalizationProvider 
 	extern ConVar cl_show_market_data_on_items;
 #endif 
 
-void CEconItemDescription::Generate_MarketInformation( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	// Deprecated;
-	// We now have right click go to market
-	return;
-}
-
-// --------------------------------------------------------------------------
-// Purpose:
-// --------------------------------------------------------------------------
-struct localized_localplayer_line_t
-{
-	localized_localplayer_line_t( const char *pLocalizationKey, attrib_colors_t eAttribColor, const char *pLocalizationSubKey = NULL )
-		: m_pLocalizationKey( pLocalizationKey )
-		, m_pLocalizationSubKey( pLocalizationSubKey )
-		, m_eAttribColor( eAttribColor )
-	{
-		//
-	}
-
-	const char *m_pLocalizationKey;
-	const char *m_pLocalizationSubKey;
-	attrib_colors_t m_eAttribColor;
-};
-
-void CEconItemDescription::Generate_FlagsAttributes( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	VPROF_BUDGET( "CEconItemDescription::Generate_FlagsAttributes()", g_pszEconDescriptionVprofGroup );
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	const CEconItemDefinition *pItemDef = pEconItem->GetItemDefinition();
-	if ( pItemDef && pItemDef->GetEconTool() && pItemDef->GetEconTool()->ShouldDisplayQuantity( pEconItem ) )
-	{
-		AddEmptyDescLine();
-		AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "#Attrib_LimitedUse" ), (uint32)pEconItem->GetQuantity() ),
-					 ATTRIB_COL_LIMITED_USE,
-					 kDescLineFlag_LimitedUse );
-	}
-	
-	CUtlVector<localized_localplayer_line_t> vecLines;
-
-	// Is this item in use? (ie., being used as part of a cross-game trade)
-	if ( pEconItem->GetInUse() )
-	{
-		vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_InUse", ATTRIB_COL_NEUTRAL ) );
-	}
-
-	static CSchemaAttributeDefHandle pAttrDef_TradableAfter( "tradable after date" );
-	static CSchemaAttributeDefHandle pAttrDef_ToolEscrowUntil( "tool escrow until date" );
-	static CSchemaAttributeDefHandle pAttrDef_AlwaysTradableAndUsableInCrafting( "always tradable" );
-
-	uint32 unTradeTime = 0,
-		   unEscrowTime = 0;
-	const bool bHasTradableAfterDate = pEconItem->FindAttribute( pAttrDef_TradableAfter, &unTradeTime );
-	const bool bHasToolEscrowUntilDate = pEconItem->FindAttribute( pAttrDef_ToolEscrowUntil, &unEscrowTime );
-	const bool bHasExpiringTimer = bHasTradableAfterDate || bHasToolEscrowUntilDate;
-
-#ifdef CLIENT_DLL
-	const bool bIsStoreItem = IsStorePreviewItem( pEconItem );
-	const bool bIsPreviewItem = pEconItem->GetFlags() & kEconItemFlagClient_Preview;
-
-	if ( bIsStoreItem || bIsPreviewItem )
-	{
-		{
-			// Does this item come with other packages on Steam?
-			const econ_store_entry_t *pStoreEntry = GetEconPriceSheet() ? GetEconPriceSheet()->GetEntry( pItemDef->GetDefinitionIndex() ) : NULL;
-			if ( pStoreEntry && pStoreEntry->GetGiftSteamPackageID() != 0 )
-			{
-				const char *pszSteamPackageLocalizationToken = GetItemSchema()->GetSteamPackageLocalizationToken( pStoreEntry->GetGiftSteamPackageID() );
-				if ( pszSteamPackageLocalizationToken )
-				{
-					vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_Store_IncludesSteamGiftPackage", ATTRIB_COL_POSITIVE, pszSteamPackageLocalizationToken ) );
-					vecLines.AddToTail( localized_localplayer_line_t( NULL, ATTRIB_COL_POSITIVE ) );
-				}
-			}
-		
-			// While the above apply to store *and* preview items, the below only apply to store items.
-			if ( bIsStoreItem )
-			{
-				// Don't display this line for map stamps because they can't be traded.
-				if ( pItemDef && pItemDef->GetItemClass() && !FStrEq( pItemDef->GetItemClass(), "map_token" ) )
-				{
-					static CSchemaAttributeDefHandle pAttrib_CannotTrade( "cannot trade" );
-					Assert( pAttrib_CannotTrade );
-
-					// Some items cannot ever be traded, so don't indicate to the users that they'll be tradeable after a few days.
-					if ( !FindAttribute( pItemDef, pAttrib_CannotTrade ) )
-					{
-						vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_Store_TradableAfterDate", ATTRIB_COL_NEGATIVE ) );
-					}
-
-					if ( pItemDef->GetEconTool() && pItemDef->GetEconTool()->RequiresToolEscrowPeriod() )
-					{
-						vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_Store_ToolEscrowUntilDate", ATTRIB_COL_NEGATIVE ) );
-					}
-				}
-
-				if ( !pItemDef || (pItemDef->GetCapabilities() & ITEM_CAP_CAN_BE_CRAFTED_IF_PURCHASED) == 0 )
-				{
-					if ( pItemDef->IsBundle() )
-					{
-						vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_CannotCraftWeapons", ATTRIB_COL_NEGATIVE ) );
-					}
-					else
-					{
-						vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_CannotCraft", ATTRIB_COL_NEGATIVE ) );
-					}
-				}
-			}
-		}
-	}
-	else
-#endif // CLIENT_DLL	
-	if ( bHasExpiringTimer )
-	{
-		if ( unTradeTime > CRTime::RTime32TimeCur() )
-		{
-			AddAttributeDescription( pLocalizationProvider, pAttrDef_TradableAfter, unTradeTime );
-		}
-
-		if ( unEscrowTime > CRTime::RTime32TimeCur() )
-		{
-			AddAttributeDescription( pLocalizationProvider, pAttrDef_ToolEscrowUntil, unEscrowTime );
-		}
-
-		if ( !pEconItem->IsUsableInCrafting() )
-		{
-			vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_CannotCraft", ATTRIB_COL_NEUTRAL ) );
-		}
-	}
-	else if ( pEconItem->FindAttribute( pAttrDef_AlwaysTradableAndUsableInCrafting ) && pEconItem->IsTradable() )
-	{
-		// do nothing if we are always tradable or usable in crafting
-		//
-		// some items are marked as "always_tradable" in their itemDef but the specific item may have the 
-		// "non_economy" flag, so we need to also check that this specific item is tradable before doing nothing 
-	}
-	else
-	{
-		const int32			  iQuality = pEconItem->GetQuality();
-		const eEconItemOrigin eOrigin  = pEconItem->GetOrigin();
-
-		if ( iQuality >= AE_COMMUNITY && iQuality <= AE_SELFMADE )
-		{
-			vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_SpecialItem", ATTRIB_COL_NEUTRAL ) );
-		}
-		else if ( eOrigin == kEconItemOrigin_Achievement )
-		{
-			vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_AchievementItem", ATTRIB_COL_NEUTRAL ) );
-		}
-		else if ( eOrigin == kEconItemOrigin_CollectionReward )
-		{
-			vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_CollectionReward", ATTRIB_COL_NEUTRAL ) );
-		}
-		else if ( eOrigin == kEconItemOrigin_PreviewItem )
-		{
-			vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_PreviewItem", ATTRIB_COL_NEUTRAL ) );
-		}
-		else if ( eOrigin == kEconItemOrigin_QuestLoanerItem )
-		{
-			vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_LoanerItem", ATTRIB_COL_NEUTRAL ) );
-		}
-		else if ( eOrigin == kEconItemOrigin_Invalid )
-		{
-			// do nothing, but skip the below "cannot trade/cannot craft" block below"
-		}
-		else if ( (pEconItem->GetFlags() & kEconItemFlag_NonEconomy) != 0 )
-		{
-			vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_NonEconomyItem", ATTRIB_COL_NEUTRAL ) );
-		}
-		else if ( eOrigin == kEconItemOrigin_UntradableFreeContractReward )
-		{
-			vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_UntradableFreeContractReward", ATTRIB_COL_NEUTRAL ) );
-		}
-		else
-		{
-			const bool bIsTradable = pEconItem->IsTradable(),
-					   bIsCraftable = pEconItem->IsUsableInCrafting();
-
-			if ( !bIsTradable && !bIsCraftable )
-			{
-				vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_CannotTradeOrCraft", ATTRIB_COL_NEUTRAL ) );
-			}
-			else
-			{
-				if ( !bIsTradable )
-				{
-					vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_CannotTrade", ATTRIB_COL_NEUTRAL ) );
-				}
-
-				if ( !bIsCraftable )
-				{
-					vecLines.AddToTail( localized_localplayer_line_t( "#Attrib_CannotCraft", ATTRIB_COL_NEUTRAL ) );
-				}
-			}
-		}
-	}
-
-	if ( vecLines.Count() > 0 )
-	{
-		const locchar_t *loc_AttribFormat_AdditionalNode = pLocalizationProvider->Find( "#AttribFormat_AdditionalNote" );
-		if ( loc_AttribFormat_AdditionalNode )
-		{
-			AddEmptyDescLine();
-
-			FOR_EACH_VEC( vecLines, i )
-			{
-				const char *pszLocalizationKey	  = vecLines[i].m_pLocalizationKey;
-				const char *pszLocalizationSubKey = vecLines[i].m_pLocalizationSubKey;
-
-				if ( pszLocalizationKey )
-				{
-					AddDescLine( pszLocalizationSubKey ?
-									CConstructLocalizedString( pLocalizationProvider->Find( pszLocalizationKey ), pLocalizationProvider->Find( pszLocalizationSubKey ) ):	// has subtoken, doesn't use additional note format
-									CConstructLocalizedString( loc_AttribFormat_AdditionalNode, pLocalizationProvider->Find( pszLocalizationKey ) ),						// no subtoken, uses base additional note format
-								 vecLines[i].m_eAttribColor,
-								 kDescLineFlag_Misc );
-				}
-				else
-				{
-					AddEmptyDescLine();
-				}
-			}
-		}
-	}
-}
 
 // --------------------------------------------------------------------------
 // Purpose:

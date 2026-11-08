@@ -23,10 +23,6 @@
 #include <vgui_controls/AnimationController.h>
 #include "econ_ui.h"
 #include "c_tf_gamestats.h"
-#include "tf_item_pickup_panel.h"
-#include "store/v1/tf_store_panel.h"
-#include "store/v2/tf_store_panel2.h"
-#include "store/tf_store.h"
 #include "tf_matchmaking_dashboard.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -284,13 +280,7 @@ void CCharacterInfoPanel::OnCommand( const char *command )
 		if ( m_pLoadoutPanel->GetInspectionPanel()->IsVisible() )
 		{
 			m_pLoadoutPanel->GetInspectionPanel()->OnCommand( "close" );
-			// This is such a hack.  I don't have time to figure this out, so we're just going
-			// to special case this.  Don't "open" the CHAP_LOADOUT if the backback was up or
-			// else we'll get sucked back to CHAP_LOADOUT
-			if ( !m_pLoadoutPanel->GetBackpackPanel()->IsVisible() )
-			{
-				m_pLoadoutPanel->OpenSubPanel( CHAP_LOADOUT );
-			}
+			m_pLoadoutPanel->OpenSubPanel( CHAP_LOADOUT );
 			return;
 		}
 
@@ -336,21 +326,6 @@ void CCharacterInfoPanel::OpenLoadoutToClass( int iClassIndex, bool bOpenClassLo
 	m_pLoadoutPanel->SetTeamIndex( m_iDefaultTeam );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CCharacterInfoPanel::OpenLoadoutToBackpack( void ) 
-{ 
-	m_pLoadoutPanel->OpenToBackpack();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CCharacterInfoPanel::OpenLoadoutToCrafting( void ) 
-{ 
-	m_pLoadoutPanel->OpenToCrafting();
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -456,15 +431,7 @@ IEconRootUI	*CCharacterInfoPanel::OpenEconUI( int iDirectToPage, bool bCheckForI
 	engine->ClientCmd_Unrestricted( "gameui_activate" );
 	ShowPanel( true );
 
-	if ( iDirectToPage == ECONUI_BACKPACK )
-	{
-		OpenLoadoutToBackpack();
-	}
-	else if ( iDirectToPage == ECONUI_CRAFTING )
-	{
-		OpenLoadoutToCrafting();
-	}
-	else if ( iDirectToPage == ECONUI_ARMORY )
+	if ( iDirectToPage == ECONUI_ARMORY )
 	{
 		OpenLoadoutToArmory();
 	}
@@ -501,17 +468,8 @@ bool CCharacterInfoPanel::IsUIPanelVisible( EconBaseUIPanels_t iPanel )
 
 	switch ( iPanel )
 	{
-	case ECONUI_BACKPACK:
-		return (GetBackpackPanel() && GetBackpackPanel()->IsVisible());
-
-	case ECONUI_CRAFTING:
-		return (GetCraftingPanel() && GetCraftingPanel()->IsVisible());
-
 	case ECONUI_ARMORY:
 		return (GetArmoryPanel() && GetArmoryPanel()->IsVisible());
-
-	case ECONUI_TRADING:
-		break;
 
 	default:
 		Assert(0);
@@ -571,23 +529,7 @@ void Open_CharInfoDirect( const CCommand &args )
 }
 ConCommand open_charinfo_direct( "open_charinfo_direct", Open_CharInfoDirect, "Open the character info panel directly to the class you're currently playing.", FCVAR_NONE );
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void Open_CharInfoBackpack( const CCommand &args )
-{
-	EconUI()->OpenEconUI( ECONUI_BACKPACK );	
-}
-ConCommand open_charinfo_backpack( "open_charinfo_backpack", Open_CharInfoBackpack, "Open the character info panel directly to backpack.", FCVAR_NONE );
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void Open_CharInfoCrafting( const CCommand &args )
-{
-	EconUI()->OpenEconUI( ECONUI_CRAFTING );	
-}
-ConCommand open_charinfo_crafting( "open_charinfo_crafting", Open_CharInfoCrafting, "Open the character info panel directly to crafting screen.", FCVAR_NONE );
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -660,20 +602,6 @@ CServerNotConnectedToSteamDialog *OpenServerNotConnectedToSteamDialog( vgui::Pan
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CBackpackPanel *CCharacterInfoPanel::GetBackpackPanel( void ) 
-{ 
-	return m_pLoadoutPanel->GetBackpackPanel(); 
-}
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CCraftingPanel *CCharacterInfoPanel::GetCraftingPanel( void ) 
-{ 
-	return m_pLoadoutPanel->GetCraftingPanel(); 
-}
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 CArmoryPanel *CCharacterInfoPanel::GetArmoryPanel( void ) 
 { 
 	return m_pLoadoutPanel->GetArmoryPanel(); 
@@ -687,14 +615,6 @@ void CCharacterInfoPanel::Gamestats_ItemTransaction( int eventID, CEconItemView 
 	C_CTF_GameStats.Event_ItemTransaction( eventID, item, pszReason, iQuality );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CCharacterInfoPanel::Gamestats_Store( int eventID, CEconItemView* item, const char* panelName, int classId, 
-			const cart_item_t* cartItem, int checkoutAttempts, const char* storeError, int totalPrice, int currencyCode )
-{
-	C_CTF_GameStats.Event_Store( eventID, item, panelName, classId, cartItem, checkoutAttempts, storeError, totalPrice, currencyCode );
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -704,121 +624,9 @@ void CCharacterInfoPanel::SetExperimentValue( uint64 experimentValue )
 	C_CTF_GameStats.SetExperimentValue( experimentValue );
 }
 
-static vgui::DHANDLE<CTFItemPickupPanel> g_TFItemPickupPanel;
-static vgui::DHANDLE<CTFItemDiscardPanel> g_TFItemDiscardPanel;
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CItemPickupPanel *CCharacterInfoPanel::OpenItemPickupPanel( void )
-{
-	if (!g_TFItemPickupPanel.Get())
-	{
-		g_TFItemPickupPanel = vgui::SETUP_PANEL( new CTFItemPickupPanel( NULL ) );
-		g_TFItemPickupPanel->InvalidateLayout( false, true );
-	}
 
-	engine->ClientCmd_Unrestricted( "gameui_activate" );
-	g_TFItemPickupPanel->ShowPanel( true );
 
-	return g_TFItemPickupPanel;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CItemDiscardPanel *CCharacterInfoPanel::OpenItemDiscardPanel( void )
-{
-	if (!g_TFItemDiscardPanel.Get())
-	{
-		g_TFItemDiscardPanel = vgui::SETUP_PANEL( new CTFItemDiscardPanel( NULL ) );
-		g_TFItemDiscardPanel->InvalidateLayout( false, true );
-	}
-
-	engine->ClientCmd_Unrestricted( "gameui_activate" );
-	g_TFItemDiscardPanel->ShowPanel( true );
-
-	return g_TFItemDiscardPanel;
-}
-
-static vgui::DHANDLE<CTFBaseStorePanel> g_StorePanel;
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CCharacterInfoPanel::CreateStorePanel( void )
-{
-	// Clean up previous store panel?
-	if ( g_StorePanel.Get() != NULL )
-	{
-		g_StorePanel->MarkForDeletion();
-	}
-
-	// Create the store panel
-	CTFBaseStorePanel *pStorePanel = NULL;
-	if ( ShouldUseNewStore() )
-	{
-		pStorePanel = new CTFStorePanel2( NULL );
-	}
-	else
-	{
-		pStorePanel = new CTFStorePanel1( NULL );
-	}
-
-	g_StorePanel = vgui::SETUP_PANEL( pStorePanel );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CStorePanel	*CCharacterInfoPanel::OpenStorePanel( int iItemDef, bool bAddToCart )
-{
-	return NULL;
-
-	// Make sure we've got the appropriate connections to Steam
-	if ( !steamapicontext || !steamapicontext->SteamUtils() )
-	{
-		OpenStoreStatusDialog( NULL, "#StoreUpdate_SteamRequired", true, false );
-		return NULL;
-	}
-
-	if ( !steamapicontext->SteamUtils()->IsOverlayEnabled() )
-	{
-		OpenStoreStatusDialog( NULL, "#StoreUpdate_OverlayRequired", true, false );
-		return NULL;
-	}
-
-	if ( !CStorePanel::IsPricesheetLoaded() )
-	{
-		OpenStoreStatusDialog( NULL, "#StoreUpdate_Loading", false, false );
-
-		CStorePanel::SetShouldShowWarnings( true );
-		CStorePanel::RequestPricesheet();
-		return NULL;
-	}
-
-	if ( !g_StorePanel )
-		return NULL;
-
-	engine->ClientCmd_Unrestricted( "gameui_activate" );
-
-	if ( iItemDef )
-	{
-		g_StorePanel->StartAtItemDef( iItemDef, bAddToCart );
-	}
-
-	g_StorePanel->ShowPanel( true );
-
-	return g_StorePanel;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CStorePanel	*CCharacterInfoPanel::GetStorePanel( void )
-{
-	return g_StorePanel;
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: 

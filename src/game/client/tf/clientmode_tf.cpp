@@ -334,10 +334,8 @@ void CTFModeManager::LevelShutdown( void )
 	g_pClientMode->LevelShutdown();
 
 	extern void CL_Training_LevelShutdown();
-	extern void CL_Consumables_LevelShutdown();
 	extern void CL_Halloween_LevelShutdown();
 	CL_Training_LevelShutdown();
-	CL_Consumables_LevelShutdown();
 	CL_Halloween_LevelShutdown();
 }
 

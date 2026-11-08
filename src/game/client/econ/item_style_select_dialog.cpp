@@ -12,8 +12,10 @@
 #include "econ_item_constants.h"
 #include "item_style_select_dialog.h"
 #include "tf_item_inventory.h"
+#include "item_model_panel.h"
+#include "econ_controls.h"
+#include "tf_controls.h"
 #include "econ_gcmessages.h"
-#include "backpack_panel.h"
 #include "econ_ui.h"
 #include "gc_clientsystem.h"
 

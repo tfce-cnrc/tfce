@@ -10,7 +10,6 @@
 #include "navigationpanel.h"
 #include "gc_clientsystem.h"
 #include "econ_ui.h"
-#include "backpack_panel.h"
 #include "vgui_int.h"
 #include "cdll_client_int.h"
 #include "clientmode_tf.h"
@@ -45,10 +44,14 @@ void Helper_LaunchPreviewWithPreviewDataBlock( CEconItemPreviewDataBlock const &
 	itemView.Init( econItem.GetDefinitionIndex(), econItem.GetQuality(), econItem.GetItemLevel(), econItem.GetAccountID() );
 	itemView.SetNonSOEconItem( &econItem );
 
-	// Get the Backpack to tell the inspect panel to render
-	if ( EconUI() )
+	// Inspect weapons that support it
+	static CSchemaAttributeDefHandle pAttrib_WeaponAllowInspect( "weapon_allow_inspect" );
+	float flInspect = 0;
+	if ( EconUI() && FindAttribute_UnsafeBitwiseCast<attrib_value_t>( &itemView, pAttrib_WeaponAllowInspect, &flInspect ) && flInspect != 0.f )
 	{
-		EconUI()->GetBackpackPanel()->OpenInspectModelPanelAndCopyItem( &itemView );
+		CCharacterInfoPanel* pCharInfo = dynamic_cast< CCharacterInfoPanel* >( EconUI() );
+		EconUI()->OpenEconUI( ECONUI_BASEUI );
+		pCharInfo->OpenToPaintkitPreview( &itemView, false, false );
 	}
 }
 
@@ -60,7 +63,7 @@ void Helper_LaunchPreview()
 	if ( EconUI() )
 	{
 		CCharacterInfoPanel* pCharInfo = dynamic_cast< CCharacterInfoPanel* >( EconUI() );
-		EconUI()->OpenEconUI( ECONUI_BACKPACK );
+		EconUI()->OpenEconUI( ECONUI_BASEUI );
 		pCharInfo->OpenToPaintkitPreview( NULL, false, false );
 	}
 }

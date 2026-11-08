@@ -14,22 +14,13 @@
 enum EconBaseUIPanels_t
 {
 	ECONUI_BASEUI = 0,
-	ECONUI_BACKPACK,
-	ECONUI_CRAFTING,
 	ECONUI_ARMORY,
-	ECONUI_TRADING,
 	ECONUI_LOADOUT,
 
 	ECONUI_FIRST_PANEL = ECONUI_BASEUI,
 	ECONUI_LAST_PANEL = ECONUI_LOADOUT
 };
 
-class CBackpackPanel;
-class CCraftingPanel;
-class CItemPickupPanel;
-class CItemDiscardPanel;
-class CStorePanel;
-struct cart_item_t;
 namespace vgui
 {
 	class Panel;
@@ -54,25 +45,9 @@ public:
 	// from being able to close the EconUI (in the middle of a trade, for instance)
 	virtual void		SetPreventClosure( bool bPrevent ) = 0;
 
-	// Sub panel access.
-	// These are panels that are parented to the root EconUI.
-	virtual CBackpackPanel *GetBackpackPanel( void ) = 0;
-	virtual CCraftingPanel *GetCraftingPanel( void ) = 0;
-
 	// Gamestats access (We should replace these with an Econ Gamestats)
 	virtual void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = NULL, int iQuality = 0 ) = 0;
-	virtual void		Gamestats_Store( int eventID, CEconItemView* item=NULL, const char* panelName=NULL, 
-		int classId=0, const cart_item_t* in_cartItem=NULL, int in_checkoutAttempts=0, const char* storeError=NULL, int in_totalPrice=0, int in_currencyCode=0 ) = 0;
 	virtual void		SetExperimentValue( uint64 experimentValue ) = 0;
-
-	// Open separate economy panels (they're not parented to the root EconUI)
-	// This is here so that games can customize the implementation of these panels.
-	virtual CItemPickupPanel	*OpenItemPickupPanel( void ) = 0;
-	virtual CItemDiscardPanel	*OpenItemDiscardPanel( void ) = 0;
-	// Store
-	virtual void				CreateStorePanel( void ) = 0;
-	virtual CStorePanel			*OpenStorePanel( int iItemDef, bool bAddToCart ) = 0;
-	virtual CStorePanel			*GetStorePanel( void ) = 0;
 
 	// When the root UI is closed, send an "EconUIClosed" message to pListener.
 	virtual void		AddPanelCloseListener( vgui::Panel *pListener ) = 0;

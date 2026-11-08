@@ -14,8 +14,12 @@
 #include "vgui_controls/EditablePanel.h"
 #include "econ_controls.h"
 #include "vgui_controls/ScrollableEditablePanel.h"
-#include "backpack_panel.h"
 #include "base_loadout_panel.h"
+
+#define BACKPACK_SLOTS_PER_PAGE		50
+#define BACKPACK_ROWS				5
+#define BACKPACK_COLUMNS			(BACKPACK_SLOTS_PER_PAGE / BACKPACK_ROWS)
+#define BACKPACK_MAX_PAGES			(MAX_NUM_BACKPACK_SLOTS / BACKPACK_SLOTS_PER_PAGE)
 
 class CItemModelPanel;
 
