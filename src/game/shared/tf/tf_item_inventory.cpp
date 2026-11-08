@@ -23,6 +23,7 @@
 #include "c_playerresource.h"
 #include "materialsystem/itexture.h"
 #include "tier3/mdlutils.h"
+#include "tf_item_schema_network.h"
 
 #include "tf_gc_client.h"
 
@@ -427,6 +428,7 @@ void CTFInventoryManager::Update( float frametime )
 {
 	TM_ZONE_DEFAULT( TELEMETRY_LEVEL0 );
 	m_LocalInventory.UpdateWeaponSkinRequest();
+	TF_UpdateItemSchemaConnectionState();
 	UpdateLoadoutForServer();
 
 	BaseClass::Update( frametime );

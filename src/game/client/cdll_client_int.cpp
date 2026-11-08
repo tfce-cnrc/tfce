@@ -164,6 +164,10 @@ extern vgui::IInputInternal *g_InputInternal;
 //=============================================================================
 
 // memdbgon must be the last include file in a .cpp file!!!
+#ifdef TF_CLIENT_DLL
+#include "tf_item_schema_network.h"
+#endif
+
 #include "tier0/memdbgon.h"
 
 extern IClientMode *GetClientModeNormal();
@@ -1537,6 +1541,11 @@ void CHLClient::LevelInitPreEntity( char const* pMapName )
 	tempents->LevelInit();
 	ResetToneMapping(1.0);
 
+#ifdef TF_CLIENT_DLL
+	// Apply the server's item schema before items are precached
+	TF_ApplyPendingItemSchema();
+#endif
+
 	IGameSystem::LevelInitPreEntityAllSystems(pMapName);
 
 #ifdef USES_ECON_ITEMS
@@ -1840,6 +1849,10 @@ void CHLClient::InstallStringTableCallback( const char *tableName )
 	else if ( !Q_strcasecmp( tableName, "ServerMapCycleMvM" ) )
 	{
 		g_pStringTableServerMapCycleMvM = networkstringtable->FindTable( tableName );
+	}
+	else if ( !Q_strcasecmp( tableName, TF_ITEM_SCHEMA_TABLE_NAME ) )
+	{
+		TF_InstallItemSchemaStringTable( networkstringtable->FindTable( tableName ) );
 	}
 #endif
 
