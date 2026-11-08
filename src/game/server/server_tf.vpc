@@ -72,6 +72,8 @@ $Project "Server (TF)"
 			$File	"$SRCDIR\game\shared\tf\tf_item_inventory.h"
 			$File	"$SRCDIR\game\shared\tf\tf_schema_loadout.cpp"
 			$File	"$SRCDIR\game\shared\tf\tf_schema_loadout.h"
+			$File	"$SRCDIR\game\shared\tf\tf_item_schema_network.cpp"
+			$File	"$SRCDIR\game\shared\tf\tf_item_schema_network.h"
 			$File	"$SRCDIR\game\shared\tf\tf_item_wearable.cpp"
 			$File	"$SRCDIR\game\shared\tf\tf_item_wearable.h"
 
@@ -922,5 +924,8 @@ $Project "Server (TF)"
 			}
 		}
 	}
+	$Folder	"Link Libraries"
+	{
+		$Lib	"$LIBCOMMON/lzma"
+	}
 }
-
