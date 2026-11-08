@@ -11,6 +11,7 @@
 #include "econ_item_system.h"
 #include "econ_item_constants.h"
 #include "item_style_select_dialog.h"
+#include "tf_item_inventory.h"
 #include "econ_gcmessages.h"
 #include "backpack_panel.h"
 #include "econ_ui.h"
@@ -146,8 +147,11 @@ void CStyleSelectDialog::PopulateComboBoxOptions()
 	CEconItemView* pItem = GetPreviewModelPanel()->GetItem();
 	Assert( pItem );
 
+	int iActiveRow = 0;
 	if ( pItem->GetStaticData()->GetNumStyles() )
 	{
+		const style_index_t unCurrentStyle = pItem->GetItemStyle();
+
 		KeyValues *pKeyValues = new KeyValues( "data" );
 		for ( style_index_t i=0; i<pItem->GetStaticData()->GetNumStyles(); i++ )
 		{
@@ -155,48 +159,35 @@ void CStyleSelectDialog::PopulateComboBoxOptions()
 			if ( pStyle && pStyle->IsSelectable() )
 			{
 				pKeyValues->SetInt( "style_index", i );
-				GetComboBox()->AddItem( pItem->GetStaticData()->GetStyleInfo( i )->GetName(), pKeyValues );
+				const int iRow = GetComboBox()->AddItem( pStyle->GetName(), pKeyValues );
+				if ( i == unCurrentStyle )
+				{
+					iActiveRow = iRow;
+				}
 			}
 		}
 		pKeyValues->deleteThis();
+	}
 
-		GetComboBox()->ActivateItemByRow( pItem->GetItemStyle() );
-	}
-	else
-	{
-		GetComboBox()->ActivateItemByRow( 0 );
-	}
+	GetComboBox()->ActivateItemByRow( iActiveRow );
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Styles are stored as a customization of the picked item
 //-----------------------------------------------------------------------------
 void CStyleSelectDialog::OnComboBoxApplication()
 {
 	KeyValues *pKV = GetComboBox()->GetActiveItemUserData();
-	int iNewStyle = pKV->GetInt( "style_index", 0 );
 	CEconItemView* pItem = GetPreviewModelPanel()->GetItem();
+	if ( !pKV || !pItem || !pItem->IsValid() )
+		return;
 
-	if ( pItem )
-	{
-		const char* pszStyleName = pItem->GetStaticData()->GetStyleInfo( iNewStyle )->GetName();
+	const item_definition_index_t unDefIndex = TF_GetPickedDefIndex( pItem );
+	CTFPlayerInventory *pInventory = TFInventoryManager()->GetLocalTFInventory();
 
-		// Tell the GC to update the style.
-		GCSDK::CGCMsg< MsgGCSetItemStyle_t > msg( k_EMsgGCSetItemStyle );
-		msg.Body().m_unItemID = pItem->GetItemID();
-		msg.Body().m_iStyle = iNewStyle;
-		GCClientSystem()->BSendMessage( msg );
-
-		EconUI()->Gamestats_ItemTransaction( IE_ITEM_CHANGED_STYLE, pItem, pszStyleName /* stored unlocalized here intentionally */, iNewStyle );
-
-		// Tell our parent about the change
-		if ( pItem && pItem->IsValid() )
-		{
-			KeyValues *pKey = new KeyValues( "SelectionReturned" );
-			pKey->SetUint64( "itemindex", pItem->GetItemID() );
-			PostMessage( GetParent(), pKey );
-		}
-	}
+	SLoadoutCustomization custom = pInventory->GetItemCustomization( unDefIndex );
+	custom.m_unStyle = (style_index_t)pKV->GetInt( "style_index", 0 );
+	pInventory->SetItemCustomization( unDefIndex, custom );
 }
 
 //-----------------------------------------------------------------------------
@@ -204,6 +195,7 @@ void CStyleSelectDialog::OnComboBoxApplication()
 //-----------------------------------------------------------------------------
 void CStyleSelectDialog::OnComboBoxChanged( int iNewSelection )
 {
-	GetPreviewModelPanel()->SetItemStyle( GetComboBox()->GetActiveItem() );
+	KeyValues *pKV = GetComboBox()->GetActiveItemUserData();
+	GetPreviewModelPanel()->SetItemStyle( pKV ? pKV->GetInt( "style_index", 0 ) : 0 );
 	GetPreviewModelPanel()->UpdatePanels();
 }

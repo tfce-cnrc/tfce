@@ -89,6 +89,9 @@ public:
 	// tells the GC systems to forget about this listener
 	void				RemoveListener( GCSDK::ISharedObjectListener *pListener );
 
+	// Tells listeners and the client UI that the inventory contents changed
+	void				NotifyListeners();
+
 	// Finds the item in our inventory that matches the specified global index
 	CEconItemView		*GetInventoryItemByItemID( itemid_t iIndex, int *pIndex = NULL );
 

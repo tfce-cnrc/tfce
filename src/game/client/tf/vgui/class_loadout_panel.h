@@ -17,6 +17,8 @@
 #include <../common/GameUI/cvarslider.h>
 #include <vgui/VGUI.h>
 #include "vgui_controls/CheckButton.h"
+#include "vgui_controls/Menu.h"
+#include "tf_schema_loadout.h"
 
 #define NUM_ITEM_PANELS_IN_LOADOUT		CLASS_LOADOUT_POSITION_COUNT
 
@@ -28,25 +30,35 @@ class CLoadoutItemOptionsPanel : public vgui::EditablePanel
 public:
 	CLoadoutItemOptionsPanel( Panel *parent, const char *pName );
 	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout( void );
 
 	virtual void OnCommand( const char *command );
-	virtual void OnMessage( const KeyValues* pParams, vgui::VPANEL hFromPanel );
 
 	void SetItemSlot( loadout_positions_t eItemSlot, int iClassIndex );
 	loadout_positions_t GetItemSlot() const { return m_eItemSlot; }
 	void UpdateItemOptionsUI();
 
 private:
-
-	void AddControlsParticleEffect( void ) const;
-	void AddControlsSetStyle( void ) const;
 	CEconItemView* GetItem( void ) const;
+	const CTFItemDefinition *GetPickedItemDef( void ) const;
+	SLoadoutCustomization GetCustomization( void ) const;
+	void ApplyCustomization( const SLoadoutCustomization &custom );
+
+	void OpenPaintMenu( void );
+	void OpenWarPaintMenu( void );
+	void OpenWearMenu( void );
+	vgui::Menu *CreateOptionsMenu( void );
 
 	class vgui::PanelListPanel	*m_pListPanel;
-	CCvarSlider					*m_pHatParticleSlider;
 	CExButton					*m_pSetStyleButton;
-	vgui::CheckButton			*m_pHatParticleUseHeadButton;
+	CExButton					*m_pPaintButton;
+	CExButton					*m_pWarPaintButton;
+	CExButton					*m_pWearButton;
+	CExButton					*m_pRandomPatternButton;
+	vgui::CheckButton			*m_pAustraliumCheckButton;
+	vgui::CheckButton			*m_pFestiveCheckButton;
+	CExButton					*m_pResetButton;
+
+	vgui::DHANDLE< vgui::Menu >	m_hOptionsMenu;
 
 	int						m_iCurrentClassIndex;
 	loadout_positions_t		m_eItemSlot;

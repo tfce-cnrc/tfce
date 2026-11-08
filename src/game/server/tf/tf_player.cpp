@@ -837,6 +837,10 @@ CTFPlayer::CTFPlayer()
 {
 	m_pAttributes = this;
 
+	m_pPendingLoadoutKV = NULL;
+	m_flNextLoadoutApplyTime = 0.0f;
+	m_bReceivedLoadout = false;
+
 	m_PlayerAnimState = CreateTFPlayerAnimState( this );
 
 	SetArmorValue( 10 );
@@ -1957,6 +1961,12 @@ CTFPlayer::~CTFPlayer()
 {
 	delete [] m_damageRateArray;
 
+	if ( m_pPendingLoadoutKV )
+	{
+		m_pPendingLoadoutKV->deleteThis();
+		m_pPendingLoadoutKV = NULL;
+	}
+
 	DestroyRagdoll();
 	m_PlayerAnimState->Release();
 
@@ -2129,6 +2139,9 @@ void CTFPlayer::PreThink()
 	UpdateTimers();
 
 	// Pass through to the base class think.
+	// Apply a loadout that arrived while we were rate limiting
+	ApplyPendingLoadout();
+
 	BaseClass::PreThink();
 
 	// Reset bullet force accumulator, only lasts one frame, for ragdoll forces from multiple shots.
@@ -3281,65 +3294,79 @@ void CTFPlayer::UpdateInventory( bool bInit )
 	if ( IsFakeClient() )
 		return;
 
-	if ( bInit || !m_Inventory.GetSOC() )
+	if ( bInit || !m_Inventory.RetrievedInventoryFromSteam() )
 	{
-		if ( steamgameserverapicontext->SteamGameServer() )
+		CSteamID steamIDForPlayer;
+		if ( GetSteamID( &steamIDForPlayer ) )
 		{
-			CSteamID steamIDForPlayer;
-			if ( GetSteamID( &steamIDForPlayer ) )
-			{
-				TFInventoryManager()->SteamRequestInventory( &m_Inventory, steamIDForPlayer, this );
-			}
+			// Items come from the item schema. The client sends us its loadout once it's in game.
+			TFInventoryManager()->SteamRequestInventory( &m_Inventory, steamIDForPlayer, this );
 		}
 	}
 
-	// If we have an SOCache, we've got a connection to the GC
-	bool bInvalid = true;
-	if ( m_Inventory.GetSOC() )
-	{
-		bInvalid = m_Inventory.GetSOC()->BIsInitialized() == false;
-	}
-	m_Shared.SetLoadoutUnavailable( bInvalid );
+	m_Shared.SetLoadoutUnavailable( false );
 #endif
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Requests that the GC confirm that this player is supposed to have 
-//			an SO cache on this gameserver and send it again if so.
+// Purpose: The client sent us its loadout. Rate limited, so only the most
+//			recent message is kept until it can be applied.
 //-----------------------------------------------------------------------------
-void CTFPlayer::VerifySOCache()
+void CTFPlayer::ReceiveLoadout( KeyValues *pKV )
 {
-#if !defined(NO_STEAM)
-	if ( IsFakeClient() || IsHLTV() || IsReplay() )
+	if ( m_pPendingLoadoutKV )
+	{
+		m_pPendingLoadoutKV->deleteThis();
+	}
+
+	m_pPendingLoadoutKV = pKV->MakeCopy();
+	ApplyPendingLoadout();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFPlayer::ApplyPendingLoadout( void )
+{
+	if ( !m_pPendingLoadoutKV || gpGlobals->curtime < m_flNextLoadoutApplyTime )
 		return;
 
-	CSteamID steamIDForPlayer;
-	GetSteamID( &steamIDForPlayer );
+	m_flNextLoadoutApplyTime = gpGlobals->curtime + 0.25f;
 
-	if( steamIDForPlayer.BIndividualAccount() )
+	KeyValues *pKV = m_pPendingLoadoutKV;
+	m_pPendingLoadoutKV = NULL;
+
+	// The inventory must be registered before it can be given a loadout
+	UpdateInventory( false );
+
+	const bool bRespawn = pKV->GetBool( "respawn", true );
+	const bool bFirstLoadout = !m_bReceivedLoadout;
+	if ( m_Inventory.ApplyLoadoutFromKV( pKV->FindKey( "items", true ) ) )
 	{
-		// if we didn't find an inventory ask the GC to refresh us
-		GCSDK::CGCMsg<MsgGCVerifyCacheSubscription_t> msgVerifyCache( k_EMsgGCVerifyCacheSubscription );
-		msgVerifyCache.Body().m_ulSteamID = steamIDForPlayer.ConvertToUint64();
-		GCClientSystem()->BSendMessage( msgVerifyCache );
+		m_bReceivedLoadout = true;
+
+		if ( developer.GetBool() )
+		{
+			DevMsg( "Applied loadout from %s\n", GetPlayerName() );
+			m_Inventory.DumpInventoryToConsole( false );
+		}
+
+		// Swap the stock items players spawn with before their loadout arrives, and
+		// otherwise respawn players who change their loadout in a respawn room.
+		if ( bRespawn || bFirstLoadout )
+		{
+			CheckInstantLoadoutRespawn();
+		}
 	}
 	else
 	{
-		Msg( "Cannot verify load for invalid steam ID %s\n", steamIDForPlayer.Render() );
+		Warning( "Ignoring malformed loadout from %s\n", GetPlayerName() );
+		KeyValuesDumpAsDevMsg( pKV );
 	}
-#endif
+
+	pKV->deleteThis();
 }
 
-#ifdef DEBUG
-CON_COMMAND_F( verifyloadout, "Cause the server to verify the player's items on the server.", FCVAR_NONE )
-{
-	CTFPlayer *pPlayer = ToTFPlayer( UTIL_GetCommandClient() );
-	if ( !pPlayer )
-		return;
-
-	pPlayer->VerifySOCache();
-}
-#endif // DEBUG
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -3407,13 +3434,6 @@ void CTFPlayer::Spawn()
 
 	// Check the make sure we have our inventory each time we spawn
 	UpdateInventory( false );
-
-#ifndef NO_STEAM
-	if( m_Shared.IsLoadoutUnavailable() )
-	{
-		VerifySOCache();
-	}
-#endif
 
 	// Create our off hand viewmodel if necessary
 	CreateViewModel( 1 );
@@ -4139,11 +4159,13 @@ bool CTFPlayer::ItemsMatch( TFPlayerClassData_t *pData, CEconItemView *pCurWeapo
 
 	// If we already have a weapon in this slot but is not the same type, nuke it (changed classes)
 	// We don't need to do this for non-base items because they've already been verified above.
-	bool bHasNonBaseWeapon = pNewWeaponItem ? pNewWeaponItem->GetItemQuality() != AE_NORMAL : false;
+	// Stock items have no item ID. Loadout items have an ID that changes whenever their look changes.
+	bool bHasNonBaseWeapon = pNewWeaponItem ? pNewWeaponItem->GetItemID() != INVALID_ITEM_ID : false;
 	if ( bHasNonBaseWeapon )
 	{
-		// If the item isn't the one we're supposed to have, nuke it
-		if ( pCurWeaponItem->GetItemID() != pNewWeaponItem->GetItemID() )
+		// If the item isn't the one we're supposed to have, nuke it. Item IDs are shared by every
+		// player with the same item & customizations, so the owner needs to match as well.
+		if ( pCurWeaponItem->GetItemID() != pNewWeaponItem->GetItemID() || pCurWeaponItem->GetAccountID() != pNewWeaponItem->GetAccountID() )
 		{
 			/*
 			Msg("Removing %s because its global index (%d) doesn't match the loadout's (%d)\n", pWeapon->GetDebugName(), 
@@ -4166,7 +4188,7 @@ bool CTFPlayer::ItemsMatch( TFPlayerClassData_t *pData, CEconItemView *pCurWeapo
 	}
 	else
 	{
-		if ( pCurWeaponItem->GetItemQuality() != AE_NORMAL || (pCurWeaponItem->GetItemDefIndex() != pNewWeaponItem->GetItemDefIndex()) )
+		if ( pCurWeaponItem->GetItemID() != INVALID_ITEM_ID || (pCurWeaponItem->GetItemDefIndex() != pNewWeaponItem->GetItemDefIndex()) )
 		{
 			//Msg("Removing %s because it's not the right type for the class.\n", pWeapon->GetDebugName() );
 			return false;
@@ -4317,7 +4339,7 @@ void CTFPlayer::ManageRegularWeapons( TFPlayerClassData_t *pData )
  				if ( ( i == LOADOUT_POSITION_ACTION ) && IsBot() && TFGameRules() && TFGameRules()->IsMannVsMachineMode() && ( GetTeamNumber() == TF_TEAM_PVE_INVADERS ) )
  					continue;
 
-				m_EquippedLoadoutItemIndices[i] = LOADOUT_SLOT_USE_BASE_ITEM;
+				m_EquippedLoadoutItems[i].Invalidate();
 
 				// use base items in training mode
 				CEconItemView *pItem = GetLoadoutItem( iClass, i, true );
@@ -4344,7 +4366,11 @@ void CTFPlayer::ManageRegularWeapons( TFPlayerClassData_t *pData )
 					}
 				}
 
-				m_EquippedLoadoutItemIndices[i] = pItem->GetItemID();
+				// Track the non-stock items given to this player instance
+				if ( pItem->GetItemID() != INVALID_ITEM_ID )
+				{
+					m_EquippedLoadoutItems[i] = *pItem;
+				}
 
 				Assert( pItem->GetStaticData()->GetItemClass() );
 				if ( pItem->GetStaticData()->GetItemClass() && FStrEq( pItem->GetStaticData()->GetItemClass(), "no_entity" ) )
@@ -4463,8 +4489,8 @@ void CTFPlayer::ManageRegularWeapons( TFPlayerClassData_t *pData )
 	// HACK Don't allow the parachute to be an active weapon
 	CTFWeaponBase *pCurr = GetActiveTFWeapon();
 	CTFWeaponBase *pPrev = dynamic_cast<CTFWeaponBase*>( GetLastWeapon() );
-	if ( ( pCurr && pCurr->GetAttributeContainer()->GetItem()->GetEquippedPositionForClass( GetPlayerClass()->GetClassIndex() ) == LOADOUT_POSITION_ACTION )
-	  || ( pPrev && pPrev->GetAttributeContainer()->GetItem()->GetEquippedPositionForClass( GetPlayerClass()->GetClassIndex() ) == LOADOUT_POSITION_ACTION )
+	if ( ( pCurr && pCurr->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) == LOADOUT_POSITION_ACTION )
+	  || ( pPrev && pPrev->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) == LOADOUT_POSITION_ACTION )
 	  || ( pCurr && pCurr->GetWeaponID() == TF_WEAPON_PARACHUTE )
 	) {
 		m_bRegenerating.Set( false );
@@ -4477,7 +4503,7 @@ void CTFPlayer::ManageRegularWeapons( TFPlayerClassData_t *pData )
 		if ( m_bRememberActiveWeapon && m_iActiveWeaponTypePriorToDeath )
 		{
 			CTFWeaponBase *pWeapon = Weapon_OwnsThisID( m_iActiveWeaponTypePriorToDeath );
-			if ( pWeapon && pWeapon->GetAttributeContainer()->GetItem()->GetEquippedPositionForClass( GetPlayerClass()->GetClassIndex() ) != LOADOUT_POSITION_ACTION )
+			if ( pWeapon && pWeapon->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) != LOADOUT_POSITION_ACTION )
 			{
 				bWepSwitched = Weapon_Switch( pWeapon );
 			}
@@ -4677,7 +4703,7 @@ CEconItemView *CTFPlayer::GetLoadoutItem( int iClass, int iSlot, bool bReportWhi
 
 	// Check to see if this item passes the tournament rules (in whitelist/or normal quality).
 	// If it doesn't, we fall back to the base item for the loadout slot.
-	if ( (pItem && pItem->IsValid()) && (pItem->GetItemQuality() != AE_NORMAL) && !pItem->GetStaticData()->IsAllowedInMatch() && TFGameRules()->IsInTournamentMode() )
+	if ( (pItem && pItem->IsValid()) && !pItem->GetStaticData()->IsBaseItem() && !pItem->GetStaticData()->IsAllowedInMatch() && TFGameRules()->IsInTournamentMode() )
 	{
 		if ( bReportWhitelistFails )
 		{
@@ -5179,7 +5205,7 @@ void CTFPlayer::ManageRegularWeaponsLegacy( TFPlayerClassData_t *pData )
 
 			// Do we have a custom weapon in this slot?
 			CEconItemView *pItem = TFInventoryManager()->GetItemInLoadoutForClass( GetPlayerClass()->GetClassIndex(), iLoadoutSlot, &steamIDForPlayer );
-			bool bHasNonBaseWeapon = pItem ? pItem->GetItemQuality() != AE_NORMAL : false;
+			bool bHasNonBaseWeapon = pItem ? pItem->GetItemID() != INVALID_ITEM_ID : false;
 
 			if ( pWeapon )
 			{
@@ -5202,7 +5228,7 @@ void CTFPlayer::ManageRegularWeaponsLegacy( TFPlayerClassData_t *pData )
 				else
 				{
 					// We should have a base item in our loadout.
-					if ( pWeapon->GetAttributeContainer()->GetItem()->GetItemQuality() != AE_NORMAL )
+					if ( pWeapon->GetAttributeContainer()->GetItem()->GetItemID() != INVALID_ITEM_ID )
 					{
 						bShouldRemove = true;
 						//Msg("Removing %s because it's a non-base item, and the loadout specifies a base item.\n", pWeapon->GetDebugName() );
@@ -6574,7 +6600,7 @@ void CTFPlayer::HandleCommand_JoinClass( const char *pClassName, bool bAllowSpaw
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: The GC has told us this player wants to respawn now that their loadout has changed.
+// Purpose: The player wants to respawn now that their loadout has changed.
 //-----------------------------------------------------------------------------
 void CTFPlayer::CheckInstantLoadoutRespawn( void )
 {
@@ -6644,37 +6670,6 @@ void CTFPlayer::CheckInstantLoadoutRespawn( void )
 	}
 }
 
-class CGC_RespawnPostLoadoutChange : public GCSDK::CGCClientJob
-{
-public:
-	CGC_RespawnPostLoadoutChange( GCSDK::CGCClient *pClient ) : GCSDK::CGCClientJob( pClient ) {}
-
-	virtual bool BYieldingRunGCJob( GCSDK::IMsgNetPacket *pNetPacket )
-	{
-		GCSDK::CGCMsg<MsgGCRespawnPostLoadoutChange_t> msg( pNetPacket );
-		CSteamID steamID = msg.Body().m_ulInitiatorSteamID;
-
-		// Find the player with this steamID
-		CSteamID tmpID;
-		for ( int i = 1; i <= gpGlobals->maxClients; i++ )
-		{
-			CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
-			if ( !pPlayer )
-				continue;
-			if ( !pPlayer->GetSteamID( &tmpID ) )
-				continue;
-
-			if ( tmpID == steamID )
-			{
-				pPlayer->CheckInstantLoadoutRespawn();
-				break;
-			}
-		}
-
-		return true;
-	}
-};
-GC_REG_JOB( GCSDK::CGCClient, CGC_RespawnPostLoadoutChange, "CGC_RespawnPostLoadoutChange", k_EMsgGCRespawnPostLoadoutChange, GCSDK::k_EServerTypeGCClient );
 
 #if defined (_DEBUG)
 //-----------------------------------------------------------------------------
@@ -17853,7 +17848,7 @@ void CTFPlayer::ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet )
 		}
 
 		CEconItemView *pItem = pActiveWeapon->GetAttributeContainer()->GetItem();
-		if ( pItem && pItem->GetItemQuality() != AE_NORMAL )
+		if ( pItem && pItem->GetStaticData() && !pItem->GetStaticData()->IsBaseItem() )
 		{
 			criteriaSet.AppendCriteria( "item_name", pItem->GetStaticData()->GetDefinitionName() );
 			criteriaSet.AppendCriteria( "item_type_name", pItem->GetStaticData()->GetItemTypeName() );
@@ -17888,13 +17883,10 @@ void CTFPlayer::ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet )
 		CEconItemView *pItem = NULL;
 		for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT; ++i )
 		{
-			if ( m_EquippedLoadoutItemIndices[i] != LOADOUT_SLOT_USE_BASE_ITEM )
+			pItem = GetEquippedItemForLoadoutSlot( i );
+			if ( pItem )
 			{
-				pItem = m_Inventory.GetInventoryItemByItemID( m_EquippedLoadoutItemIndices[i] );
-				if ( pItem )
-				{
-					criteriaSet.AppendCriteria( kSlotCriteriaName[i], pItem->GetStaticData()->GetDefinitionName() );
-				}
+				criteriaSet.AppendCriteria( kSlotCriteriaName[i], pItem->GetStaticData()->GetDefinitionName() );
 			}
 		}
 	}

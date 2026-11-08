@@ -604,7 +604,12 @@ public:
 	bool IsZombieCostumeEquipped( void ) const;
 	bool HasWearablesEquipped( const CSchemaItemDefHandle *ppItemDefs, int nWearables ) const;
 
-	CEconItemView *GetEquippedItemForLoadoutSlot( int iLoadoutSlot ){ return m_Inventory.GetInventoryItemByItemID( m_EquippedLoadoutItemIndices[iLoadoutSlot] ); }
+	CEconItemView *GetEquippedItemForLoadoutSlot( int iLoadoutSlot )
+	{
+		if ( iLoadoutSlot < 0 || iLoadoutSlot >= CLASS_LOADOUT_POSITION_COUNT || !m_EquippedLoadoutItems[iLoadoutSlot].IsValid() )
+			return NULL;
+		return &m_EquippedLoadoutItems[iLoadoutSlot];
+	}
 	CBaseEntity *GetEntityForLoadoutSlot( int iLoadoutSlot, bool bForceCheckWearable = false );			//Gets whatever entity is associated with the loadout slot (wearable or weapon)
 	CTFWearable *GetEquippedWearableForLoadoutSlot( int iLoadoutSlot );
 
@@ -645,12 +650,19 @@ public:
 
 private:
 	CTFPlayerInventory			m_Inventory;
-	// Items that have been equipped on this player instance (the inventory loadout may have changed)
-	itemid_t				m_EquippedLoadoutItemIndices[CLASS_LOADOUT_POSITION_COUNT];
+	// Non-stock items that have been equipped on this player instance (the inventory loadout may have changed)
+	CEconItemView				m_EquippedLoadoutItems[CLASS_LOADOUT_POSITION_COUNT];
+
+	// The most recent loadout the client sent, waiting to be applied
+	KeyValues					*m_pPendingLoadoutKV;
+	float						m_flNextLoadoutApplyTime;
+	bool						m_bReceivedLoadout;
+
+	void		ApplyPendingLoadout( void );
 
 public:
 	void		UpdateInventory( bool bInit );
-	void		VerifySOCache();
+	void		ReceiveLoadout( KeyValues *pKV );
 
 	CNetworkVarEmbedded( CTFPlayerShared, m_Shared );
 	friend class CTFPlayerShared;

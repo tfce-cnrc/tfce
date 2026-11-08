@@ -44,7 +44,7 @@
 
 using namespace GCSDK;
 
-#define LOCAL_LOADOUT_FILE		"cfg/local_loadout.txt"
+#define LOCAL_LOADOUT_FILE		"cfg/loadout.txt"
 
 #ifdef CLIENT_DLL
 //-----------------------------------------------------------------------------
@@ -206,13 +206,18 @@ CTFInventoryManager *TFInventoryManager( void )
 // Purpose: 
 //-----------------------------------------------------------------------------
 CTFInventoryManager::CTFInventoryManager( void )
-
+	: m_pDefaultItem( NULL )
 {
+#ifdef CLIENT_DLL
+	m_bLoadoutDirty = false;
+	m_bWasInGame = false;
+#endif
 }
 
 CTFInventoryManager::~CTFInventoryManager( void )
 {
 	m_pBaseLoadoutItems.PurgeAndDeleteElements();
+	delete m_pDefaultItem;
 }
 
 //-----------------------------------------------------------------------------
@@ -221,7 +226,33 @@ CTFInventoryManager::~CTFInventoryManager( void )
 void CTFInventoryManager::PostInit( void )
 {
 	BaseClass::PostInit();
+	OnItemSchemaChanged();
+
+#ifdef CLIENT_DLL
+	m_LocalInventory.LoadLocalLoadout();
+#endif
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Rebuilds everything derived from the item schema
+//-----------------------------------------------------------------------------
+void CTFInventoryManager::OnItemSchemaChanged( void )
+{
 	GenerateBaseItems();
+
+#ifdef CLIENT_DLL
+	m_LocalInventory.RebuildSchemaItems();
+#endif
+
+	FOR_EACH_VEC( m_pInventories, i )
+	{
+		CTFPlayerInventory *pInventory = assert_cast< CTFPlayerInventory * >( m_pInventories[i].pInventory );
+		pInventory->ValidateLoadout();
+	}
+
+#ifdef CLIENT_DLL
+	SendLoadoutToServer();
+#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -233,10 +264,11 @@ void CTFInventoryManager::GenerateBaseItems( void )
 	m_pBaseLoadoutItems.PurgeAndDeleteElements();
 	
 	// Load a base top level invalid item
+	if ( !m_pDefaultItem )
 	{
 		m_pDefaultItem = new CEconItemView;
-		m_pDefaultItem->Invalidate();
 	}
+	m_pDefaultItem->Invalidate();
 	//
 	const CEconItemSchema::BaseItemDefinitionMap_t& mapItems = GetItemSchema()->GetBaseItemDefinitionMap();
 	int iStart = 0;
@@ -250,79 +282,51 @@ void CTFInventoryManager::GenerateBaseItems( void )
 
 #ifdef CLIENT_DLL
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Equips an item from the local item list. Passing INVALID_ITEM_ID
+//			returns the slot to the stock item.
 //-----------------------------------------------------------------------------
 bool CTFInventoryManager::EquipItemInLoadout( int iClass, int iSlot, itemid_t iItemID )
 {
-	if ( !steamapicontext || !steamapicontext->SteamUser() )
-		return false;
-
 	// If they pass in a INVALID_ITEM_ID item id, we're just clearing the loadout slot
 	if ( iItemID == INVALID_ITEM_ID )
 		return m_LocalInventory.ClearLoadoutSlot( iClass, iSlot );
 
-	CEconItemView *pItem = m_LocalInventory.GetInventoryItemByItemID( iItemID );
-	if ( !pItem )
+	const item_definition_index_t unDefIndex = TF_GetDefIndexFromSchemaItemID( iItemID );
+	if ( unDefIndex == INVALID_ITEM_DEF_INDEX )
 		return false;
 
-	// We check for validity on the GC when we equip items, but we can't really trust anyone
-	// and so we check here as well.
-	if ( !AreSlotsConsideredIdentical( pItem->GetStaticData()->GetEquipType(), pItem->GetStaticData()->GetLoadoutSlot(iClass), iSlot ) )
-	{
-		return false;
-	}
-
-	if ( !pItem->GetStaticData()->CanBeUsedByClass( iClass ) )
-	{
-		return false;
-	}
-
-	// Equip the new item
-	UpdateInventoryEquippedState( &m_LocalInventory, iItemID, iClass, iSlot );
-
-	// TODO: Prediction
-	// Item has been moved, so update our loadout.
-	//m_LoadoutItems[iClass][iSlot] = iItemID;
-	return true;
+	return m_LocalInventory.EquipSchemaItem( iClass, iSlot, unDefIndex );
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Fills out pList with all inventory items that could fit into the specified loadout slot for a given class
+// Purpose: Fills out pList with all items that could fit into the specified loadout slot for a given class
 //-----------------------------------------------------------------------------
 int	CTFInventoryManager::GetAllUsableItemsForSlot( int iClass, int iSlot, CUtlVector<CEconItemView*> *pList )
 {
-	bool bIsAccountIndex = iClass == GEconItemSchema().GetAccountIndex();
-	if ( bIsAccountIndex )
-	{
-		Assert( IsQuestSlot( iSlot ) );
-	}
-	else
-	{
-		Assert( iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_CLASS_COUNT );
-		Assert( iSlot >= -1 && iSlot < CLASS_LOADOUT_POSITION_COUNT );
-	}
+	if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS )
+		return pList->Count();
+
+	Assert( iSlot >= -1 && iSlot < CLASS_LOADOUT_POSITION_COUNT );
 
 	int iCount = m_LocalInventory.GetItemCount();
 	for ( int i = 0; i < iCount; i++ )
 	{
 		CEconItemView *pItem = m_LocalInventory.GetItem(i);
 		CTFItemDefinition *pItemData = pItem->GetStaticData();
-
-		if ( bIsAccountIndex != ( pItemData->GetEquipType() == EEquipType_t::EQUIP_TYPE_ACCOUNT ) )
+		if ( !pItemData )
 			continue;
 
-		if ( !bIsAccountIndex && !pItemData->CanBeUsedByClass(iClass) )
+		if ( pItemData->GetEquipType() != EEquipType_t::EQUIP_TYPE_CLASS )
+			continue;
+
+		if ( !pItemData->CanBeUsedByClass(iClass) )
 			continue;
 
 		// Passing in iSlot of -1 finds all items usable by the class
-		if ( iSlot >= 0 && pItem->GetStaticData()->GetLoadoutSlot( iClass ) != iSlot )
+		if ( iSlot >= 0 && pItemData->GetLoadoutSlot( iClass ) != iSlot )
 			continue;
 
-		// Ignore unpack'd items
-		if ( IsUnacknowledged( pItem->GetInventoryPosition() ) )
-			continue;
-
-		pList->AddToTail( m_LocalInventory.GetItem(i) );
+		pList->AddToTail( pItem );
 	}
 
 	return pList->Count();
@@ -394,227 +398,39 @@ CTFPlayerInventory *CTFInventoryManager::GetInventoryForPlayer( const CSteamID &
 
 #ifdef CLIENT_DLL
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Items are never picked up, crafted or traded. Every item in the
+//			schema is always available.
 //-----------------------------------------------------------------------------
 int CTFInventoryManager::GetNumItemPickedUpItems( void )
 {
-	int iResult = 0;
-	int iCount = m_LocalInventory.GetItemCount();
-	for ( int i = 0; i < iCount; i++ )
-	{
-		if ( IsUnacknowledged( m_LocalInventory.GetItem(i)->GetInventoryPosition() ) && !m_LocalInventory.GetItem(i)->GetStaticData()->IsHidden() )
-		{
-			++iResult;
-		}
-	}
-	return iResult;
+	return 0;
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 bool CTFInventoryManager::ShowItemsPickedUp( bool bForce, bool bReturnToGame, bool bNoPanel )
 {
-	// don't show new items in training, unless forced to do so
-	// i.e. purchased something or traded...
-	if ( bForce == false && TFGameRules() && TFGameRules()->IsInTraining() )
-	{
-		return false;
-	}
-
-	// Don't bring it up if we're already browsing something in the gameUI
-	vgui::VPANEL gameuiPanel = enginevgui->GetPanel( PANEL_GAMEUIDLL );
-	if ( !bForce && vgui::ipanel()->IsVisible( gameuiPanel ) )
-		return false;
-
-	CUtlVector<CEconItemView*> aItemsFound;
-
-	// Go through the root inventory and find any items that are in the "found" position
-	int iCount = m_LocalInventory.GetItemCount();
-	for ( int i = 0; i < iCount; i++ )
-	{
-		CEconItemView *pTmp = m_LocalInventory.GetItem(i);
-		if ( !pTmp )
-			continue;
-
-		if ( pTmp->GetStaticData()->IsHidden() )
-			continue;
-
-		uint32 iPosition = pTmp->GetInventoryPosition();
-		if ( IsUnacknowledged(iPosition) == false )
-			continue;
-		if ( GetBackpackPositionFromBackend(iPosition) != 0 )
-			continue;
-
-		// Now make sure we haven't got a clientside saved ack for this item.
-		// This makes sure we don't show multiple pickups for items that we've found,
-		// but haven't been able to move out of unack'd position due to the GC being unavailable.
-		if ( HasBeenAckedByClient( pTmp ) )
-			continue;
-
-		aItemsFound.AddToTail( pTmp );
-	}
-
-	if ( !aItemsFound.Count() )
-		return CheckForRoomAndForceDiscard();
-
-	// We're not forcing the player to make room yet. Just show the pickup panel.
-	NotificationQueue_Remove( &CEconNotification_HasNewItems::IsNotificationType );
-	CItemPickupPanel *pItemPanel = bNoPanel ? NULL : EconUI()->OpenItemPickupPanel();
-
-	if ( pItemPanel )
-	{
-		pItemPanel->SetReturnToGame( bReturnToGame );
-	}
-
-	// Only acknowledge items if there is no panel
-	// Panel will make calls to acknowledge items itself 
-	for ( int i = 0; i < aItemsFound.Count(); i++ )
-	{
-		if ( pItemPanel )
-		{
-			pItemPanel->AddItem( aItemsFound[i] );
-		}
-		else 
-		{
-			AcknowledgeItem( aItemsFound[i] );
-		}
-	}
-
-	if ( pItemPanel )
-	{
-		pItemPanel->MoveToFront();
-	}
-	else
-	{
-		SaveAckFile();
-	}
-	
-	aItemsFound.Purge();
-	return true;
+	return false;
 }
 
-//-----------------------------------------------------------------------------
 void CTFInventoryManager::AcknowledgeItem( CEconItemView *pItem, bool bMoveToBackpack /* = true */ )
 {
-	SetAckedByClient( pItem );
+}
 
-	int iMethod = GetUnacknowledgedReason( pItem->GetInventoryPosition() ) - 1;
-	if ( iMethod >= ARRAYSIZE( g_pszItemPickupMethodStringsUnloc ) || iMethod < 0 )
-		iMethod = 0;
-	EconUI()->Gamestats_ItemTransaction( IE_ITEM_RECEIVED, pItem, g_pszItemPickupMethodStringsUnloc[iMethod] );
+void CTFInventoryManager::ShowItemsCrafted( CUtlVector<itemid_t> *vecCraftedIndices )
+{
+}
 
-	if ( iMethod+1 == UNACK_ITEM_PREVIEW_ITEM_PURCHASED )
-	{
-		// If we found a purchased preview item, we want to refresh the store view to remove the discount indicator.
-		CStorePage* pStorePage = dynamic_cast<CStorePage*>( EconUI()->GetStorePanel()->GetActivePage() );
-		if ( pStorePage )
-		{
-			pStorePage->UpdateModelPanels();
-		}
-	}
-
-	// Move it to the first empty backpack position.
-	if ( bMoveToBackpack )
-	{
-		SetItemBackpackPosition( pItem, 0, false, true );
-	}
+bool CTFInventoryManager::CheckForRoomAndForceDiscard( void )
+{
+	return false;
 }
 
 void CTFInventoryManager::Update( float frametime )
 {
 	TM_ZONE_DEFAULT( TELEMETRY_LEVEL0 );
 	m_LocalInventory.UpdateWeaponSkinRequest();
+	UpdateLoadoutForServer();
 
 	BaseClass::Update( frametime );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFInventoryManager::ShowItemsCrafted( CUtlVector<itemid_t> *vecCraftedIndices )
-{
-	CUtlVector<CEconItemView*> aItemsFound;
-	FOR_EACH_VEC( *vecCraftedIndices, i )
-	{
-		CEconItemView *pItem = m_LocalInventory.GetInventoryItemByItemID( vecCraftedIndices->Element(i) );
-		if ( pItem )
-		{
-			// Now make sure we haven't got a clientside saved ack for this item.
-			// This makes sure we don't show multiple pickups for items that we've found,
-			// but haven't been able to move out of unack'd position due to the GC being unavailable.
-			if ( !HasBeenAckedByClient( pItem ) )
-			{
-				aItemsFound.AddToTail( pItem );
-			}
-		}
-	}
-
-	if ( !aItemsFound.Count() )
-		return;
-
-	NotificationQueue_Remove( &CEconNotification_HasNewItems::IsNotificationType );
-	CItemPickupPanel *pItemPanel = EconUI()->OpenItemPickupPanel();
-	for ( int i = 0; i < aItemsFound.Count(); i++ )
-	{
-		pItemPanel->AddItem( aItemsFound[i] );
-
-		SetAckedByClient( aItemsFound[i] );
-
-#ifdef CLIENT_DLL
-		EconUI()->Gamestats_ItemTransaction( IE_ITEM_RECEIVED, aItemsFound[i], "crafted" );
-#endif
-
-		// Then move it to the first empty backpack position
-		SetItemBackpackPosition( aItemsFound[i], 0, false, true );
-	}
-	SaveAckFile();
-	pItemPanel->MoveToFront();
-
-	aItemsFound.Purge();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CTFInventoryManager::CheckForRoomAndForceDiscard( void )
-{
-	// Go through the inventory and attempt to move any items outside the backpack into valid positions.
-	// Remember the first item that we failed to move, so we can force a discard later.
-	CEconItemView *pItem = NULL;
-	const int iMaxItems = m_LocalInventory.GetMaxItemCount();
-	int iCount = m_LocalInventory.GetItemCount();
-	for ( int i = 0; i < iCount; i++ )
-	{
-		CEconItemView *pTmp = m_LocalInventory.GetItem(i);
-		if ( !pTmp )
-			continue;
-
-		if ( pTmp->GetStaticData()->IsHidden() )
-			continue;
-
-		uint32 iPosition = pTmp->GetInventoryPosition();
-		if ( IsUnacknowledged(iPosition) || GetBackpackPositionFromBackend(iPosition) > iMaxItems )
-		{
-			if ( !SetItemBackpackPosition( pTmp, 0, false, false ) )
-			{
-				pItem = pTmp;
-				break;
-			}
-		}
-	}
-
-	// If we're not over the limit, we're done.
-	if ( ( iCount - m_iPredictedDiscards ) <= iMaxItems )
-		return false;
-
-	if ( !pItem )
-		return false;
-
-	// We're forcing the player to make room for items he's found. Bring up that panel with the first item over the limit.
-	CItemDiscardPanel *pDiscardPanel = EconUI()->OpenItemDiscardPanel();
-	pDiscardPanel->SetItem( pItem );
-	return true;
 }
 #endif
 
@@ -822,42 +638,30 @@ void CTFInventoryManager::AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CI
 //=======================================================================================================================
 // TF PLAYER INVENTORY
 //=======================================================================================================================
-// Inventory Less function.
-// Used to sort the inventory items into their positions.
-class CTFInventoryListLess
-{
-public:
-	bool Less( const CEconItemView &src1, const CEconItemView &src2, void *pCtx )
-	{
-		if ( src1.GetInventoryPosition() > src2.GetInventoryPosition() )
-			return true;
-
-		return false;
-	}
-};
-
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose:
 //-----------------------------------------------------------------------------
 CTFPlayerInventory::CTFPlayerInventory()
 {
-	m_aInventoryItems.SetLessContext( this );
 #ifdef CLIENT_DLL
-	for ( int i = 0; i < TF_TEAM_COUNT; ++i ) 
+	for ( int i = 0; i < TF_TEAM_COUNT; ++i )
 		m_CachedBaseTextureLowRes[ i ].SetLessFunc( DefLessFunc( itemid_t ) );
 
-	memset(m_ActivePreset, LOADOUT_SLOT_USE_BASE_ITEM, sizeof(m_ActivePreset));
-	memset(m_PresetItems, LOADOUT_SLOT_USE_BASE_ITEM, sizeof(m_PresetItems));
+	m_mapCustomizations.SetLessFunc( DefLessFunc( item_definition_index_t ) );
+
+	memset( m_ActivePreset, 0, sizeof( m_ActivePreset ) );
+
+	// INVALID_ITEM_DEF_INDEX is all bits set
+	memset( m_PresetItems, 0xFF, sizeof( m_PresetItems ) );
+	COMPILE_TIME_ASSERT( INVALID_ITEM_DEF_INDEX == 0xFFFF );
 #endif
 
-	memset( m_LoadoutItems, LOADOUT_SLOT_USE_BASE_ITEM, sizeof( m_LoadoutItems ) );
-	memset( m_AccountLoadoutItems, LOADOUT_SLOT_USE_BASE_ITEM, sizeof( m_AccountLoadoutItems ) );
 	ClearClassLoadoutChangeTracking();
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose:
 //-----------------------------------------------------------------------------
 CTFPlayerInventory::~CTFPlayerInventory()
 {
@@ -871,84 +675,468 @@ CTFPlayerInventory::~CTFPlayerInventory()
 #endif
 }
 
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFPlayerInventory::IsValidLoadoutPosition( int iClass, int iSlot )
+{
+	return iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_LAST_NORMAL_CLASS
+		&& iSlot >= 0 && iSlot < CLASS_LOADOUT_POSITION_COUNT;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+const SLoadoutEntry &CTFPlayerInventory::GetLoadoutEntry( int iClass, int iSlot ) const
+{
+	static const SLoadoutEntry s_StockEntry;
+	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
+		return s_StockEntry;
+
+	return m_LoadoutEntries[iClass][iSlot];
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Sets a loadout slot. Returns true if the loadout changed.
+//-----------------------------------------------------------------------------
+bool CTFPlayerInventory::SetLoadoutEntry( int iClass, int iSlot, const SLoadoutEntry &newEntry )
+{
+	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
+		return false;
+
+	SLoadoutEntry entry = newEntry;
+	TF_ValidateLoadoutEntry( iClass, iSlot, entry );
+
+	if ( entry == m_LoadoutEntries[iClass][iSlot] )
+		return false;
+
+	m_LoadoutEntries[iClass][iSlot] = entry;
+	RebuildLoadoutView( iClass, iSlot );
+	m_bLoadoutChanged[iClass] = true;
+	return true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::RebuildLoadoutView( int iClass, int iSlot )
+{
+	CEconItemView &view = m_LoadoutViews[iClass][iSlot];
+	const SLoadoutEntry &entry = m_LoadoutEntries[iClass][iSlot];
+
+	if ( entry.IsStock() )
+	{
+		view.Invalidate();
+		view.GetAttributeList()->DestroyAllAttributes();
+		return;
+	}
+
+	TF_BuildItemViewForEntry( entry, &view );
+	view.SetOverrideAccountID( m_OwnerID.GetAccountID() );
 
 #ifdef CLIENT_DLL
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::UpdateCachedServerLoadoutItems()
-{
-	V_memcpy( m_CachedServerLoadoutItems, m_LoadoutItems, sizeof( itemid_t ) * ARRAYSIZE( m_CachedServerLoadoutItems ) * ARRAYSIZE( m_CachedServerLoadoutItems[0] ) );
-}
-	
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::UpdateRealTFLoadoutItems()
-{
-	V_memcpy( m_RealTFLoadoutItems, m_LoadoutItems, sizeof( itemid_t ) * ARRAYSIZE( m_RealTFLoadoutItems ) * ARRAYSIZE( m_RealTFLoadoutItems[0] ) );
+	QueueWeaponSkinRequest( &view );
+#endif
 }
 
-void CTFPlayerInventory::LoadLocalLoadout()
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::ResetLoadout( void )
 {
-	if (GetOwner() != steamapicontext->SteamUser()->GetSteamID())
-		return;
-
-	if (!g_pFullFileSystem) {
-		return;
-	}
-
-	KeyValues *pLoadoutKV = new KeyValues("local_loadout");
-	if (!pLoadoutKV->LoadFromFile(g_pFullFileSystem, LOCAL_LOADOUT_FILE, "MOD"))
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 	{
-		SaveLocalLoadout( true, true );
-
-		if ( !pLoadoutKV->LoadFromFile( g_pFullFileSystem, LOCAL_LOADOUT_FILE, "MOD" ) )
+		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 		{
-			Warning( "Unable to parse local_loadout.txt into keyvalues.\n" );
-			return;
+			SetLoadoutEntry( iClass, iSlot, SLoadoutEntry() );
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Re-validates every entry against the current schema
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::ValidateLoadout( void )
+{
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	{
+#ifdef CLIENT_DLL
+		if ( InventoryManager()->GetLocalInventory() == this )
+		{
+			ApplyActivePresetToClass( iClass );
+			continue;
+		}
+#endif
+
+		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
+		{
+			// Rebuild every view, since definitions may have changed even if the indices didn't
+			SLoadoutEntry entry = m_LoadoutEntries[iClass][iSlot];
+			TF_ValidateLoadoutEntry( iClass, iSlot, entry );
+			m_LoadoutEntries[iClass][iSlot] = entry;
+			RebuildLoadoutView( iClass, iSlot );
+			m_bLoadoutChanged[iClass] = true;
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::ClearClassLoadoutChangeTracking( void )
+{
+	memset( m_bLoadoutChanged, 0, sizeof( m_bLoadoutChanged ) );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Returns the item in the specified loadout slot for a given class
+//-----------------------------------------------------------------------------
+CEconItemView *CTFPlayerInventory::GetItemInLoadout( int iClass, int iSlot )
+{
+	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
+		return NULL;
+
+	// If we don't have an item in the loadout at that slot, we return the base item
+	if ( !m_LoadoutEntries[iClass][iSlot].IsStock() && m_LoadoutViews[iClass][iSlot].IsValid() )
+		return &m_LoadoutViews[iClass][iSlot];
+
+	return TFInventoryManager()->GetBaseItemForClass( iClass, iSlot );
+}
+
+#ifdef GAME_DLL
+//-----------------------------------------------------------------------------
+// Purpose: Applies the loadout a client sent.
+//			Format: "loadout" { "<class>" { "<slot>" { "def" <defindex> <customizations> } } }
+//			Any class & slot that isn't listed uses the stock item.
+//-----------------------------------------------------------------------------
+bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV )
+{
+	if ( !pKV )
+		return false;
+
+	SLoadoutEntry newEntries[ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
+
+	FOR_EACH_TRUE_SUBKEY( pKV, pClassKV )
+	{
+		const int iClass = V_atoi( pClassKV->GetName() );
+		if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS )
+		{
+			DevMsg( "Loadout: ignoring unknown class \"%s\"\n", pClassKV->GetName() );
+			continue;
+		}
+
+		FOR_EACH_TRUE_SUBKEY( pClassKV, pSlotKV )
+		{
+			const int iSlot = V_atoi( pSlotKV->GetName() );
+			if ( iSlot < 0 || iSlot >= CLASS_LOADOUT_POSITION_COUNT )
+			{
+				DevMsg( "Loadout: ignoring unknown slot \"%s\" for class %d\n", pSlotKV->GetName(), iClass );
+				continue;
+			}
+
+			SLoadoutEntry &entry = newEntries[iClass][iSlot];
+			entry.m_unDefIndex = (item_definition_index_t)pSlotKV->GetInt( "def", INVALID_ITEM_DEF_INDEX );
+			TF_ReadCustomizationFromKV( pSlotKV, entry.m_Custom );
 		}
 	}
 
-	KeyValues *pActivePresetKV = pLoadoutKV->FindKey("active_preset");
-	if (pActivePresetKV) 
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 	{
-		for (int iClass = 1; iClass < TF_CLASS_COUNT_ALL; ++iClass)
+		// Items are validated in slot order, so earlier slots win equip region conflicts
+		equip_region_mask_t unUsedRegions = 0;
+		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 		{
-			const char* pszClassName = g_aPlayerClassNames_NonLocalized[iClass];
-			int activePreset = pActivePresetKV->GetInt(pszClassName);
-			m_ActivePreset[iClass] = activePreset;
+			SLoadoutEntry &entry = newEntries[iClass][iSlot];
+			TF_ValidateLoadoutEntry( iClass, iSlot, entry );
+
+			if ( !entry.IsStock() )
+			{
+				const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex );
+				const equip_region_mask_t unRegions = pDef ? pDef->GetEquipRegionMask() : 0;
+				if ( unRegions & unUsedRegions )
+				{
+					entry.Reset();
+				}
+				unUsedRegions |= unRegions;
+			}
+
+			SetLoadoutEntry( iClass, iSlot, entry );
 		}
 	}
 
-	int numPresets = static_cast<int>(GetItemSchema()->GetNumAllowedItemPresets());
-	for (int iPreset = 0; iPreset < numPresets; ++iPreset)
+	return true;
+}
+#endif // GAME_DLL
+
+#ifdef CLIENT_DLL
+//-----------------------------------------------------------------------------
+// Purpose: Returns the slot to the stock item
+//-----------------------------------------------------------------------------
+bool CTFPlayerInventory::ClearLoadoutSlot( int iClass, int iSlot )
+{
+	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
+		return false;
+
+	const int iPreset = m_ActivePreset[iClass];
+	if ( m_PresetItems[iPreset][iClass][iSlot] == INVALID_ITEM_DEF_INDEX )
+		return false;
+
+	m_PresetItems[iPreset][iClass][iSlot] = INVALID_ITEM_DEF_INDEX;
+	ApplyActivePresetToClass( iClass );
+	SaveLocalLoadout();
+	TFInventoryManager()->SendLoadoutToServer();
+	return true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Equips a picked definition in the active preset
+//-----------------------------------------------------------------------------
+bool CTFPlayerInventory::EquipSchemaItem( int iClass, int iSlot, item_definition_index_t unDefIndex )
+{
+	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
+		return false;
+
+	if ( unDefIndex == INVALID_ITEM_DEF_INDEX )
+		return ClearLoadoutSlot( iClass, iSlot );
+
+	SLoadoutEntry entry;
+	entry.m_unDefIndex = unDefIndex;
+	entry.m_Custom = GetItemCustomization( unDefIndex );
+	if ( !TF_ValidateLoadoutEntry( iClass, iSlot, entry ) )
+		return false;
+
+	const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( unDefIndex );
+	const equip_region_mask_t unRegions = pDef->GetEquipRegionMask();
+
+	const int iPreset = m_ActivePreset[iClass];
+	item_definition_index_t *pPresetSlots = m_PresetItems[iPreset][iClass];
+	for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT; i++ )
 	{
-		char szPreset[256];
-		V_snprintf(szPreset, sizeof(szPreset), "%i", iPreset);
-		KeyValues* pPresetKV = pLoadoutKV->FindKey(szPreset);
-		if (!pPresetKV)
+		if ( i == iSlot || pPresetSlots[i] == INVALID_ITEM_DEF_INDEX )
 			continue;
 
-		FOR_EACH_TRUE_SUBKEY(pPresetKV, pClassKey)
+		// An item can only be equipped once, and the newly equipped item
+		// wins any equip region conflicts.
+		const CTFItemDefinition *pOtherDef = GetItemSchema()->GetTFItemDefinition( pPresetSlots[i] );
+		if ( pPresetSlots[i] == unDefIndex || ( pOtherDef && ( pOtherDef->GetEquipRegionMask() & unRegions ) ) )
 		{
-			const char *pszClassName = pClassKey->GetName();
-			const int iClass = GetClassIndexFromString(pszClassName, TF_CLASS_COUNT_ALL);
+			pPresetSlots[i] = INVALID_ITEM_DEF_INDEX;
+		}
+	}
 
-			FOR_EACH_SUBKEY(pClassKey, pLoadoutEntry)
+	pPresetSlots[iSlot] = unDefIndex;
+	ApplyActivePresetToClass( iClass );
+	SaveLocalLoadout();
+	TFInventoryManager()->SendLoadoutToServer();
+	return true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Applies the active preset and the customizations to the loadout
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::ApplyActivePresetToClass( int iClass )
+{
+	const int iPreset = m_ActivePreset[iClass];
+	for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
+	{
+		SLoadoutEntry entry;
+		entry.m_unDefIndex = m_PresetItems[iPreset][iClass][iSlot];
+		if ( !entry.IsStock() )
+		{
+			entry.m_Custom = GetItemCustomization( entry.m_unDefIndex );
+		}
+
+		SetLoadoutEntry( iClass, iSlot, entry );
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Builds one item per selectable schema definition for the loadout UI
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::RebuildSchemaItems( void )
+{
+	m_aInventoryItems.Purge();
+	DirtyItemHandles();
+
+	uint32 unPosition = 0;
+	const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
+	FOR_EACH_MAP( mapItems, i )
+	{
+		const CTFItemDefinition *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
+		if ( !TF_IsSchemaItemSelectable( pDef ) )
+			continue;
+
+		SLoadoutEntry entry;
+		entry.m_unDefIndex = pDef->GetDefinitionIndex();
+		entry.m_Custom = GetItemCustomization( entry.m_unDefIndex );
+
+		CEconItemView item;
+		TF_BuildItemViewForEntry( entry, &item );
+		if ( !item.IsValid() )
+			continue;
+
+		item.SetInventoryPosition( ++unPosition );
+		m_aInventoryItems.InsertNoSort( item );
+	}
+
+	m_aInventoryItems.RedoSort( true );
+	DirtyItemHandles();
+
+	NotifyListeners();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+CEconItemView *CTFPlayerInventory::GetSchemaItem( item_definition_index_t unDefIndex )
+{
+	FOR_EACH_VEC( m_aInventoryItems, i )
+	{
+		if ( TF_GetDefIndexFromSchemaItemID( m_aInventoryItems[i].GetItemID() ) == unDefIndex )
+			return &m_aInventoryItems[i];
+	}
+
+	return NULL;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+const SLoadoutCustomization &CTFPlayerInventory::GetItemCustomization( item_definition_index_t unDefIndex ) const
+{
+	static const SLoadoutCustomization s_DefaultCustomization;
+
+	auto idx = m_mapCustomizations.Find( unDefIndex );
+	if ( idx == m_mapCustomizations.InvalidIndex() )
+		return s_DefaultCustomization;
+
+	return m_mapCustomizations[idx];
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Customizations are stored per picked definition
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::SetItemCustomization( item_definition_index_t unDefIndex, const SLoadoutCustomization &newCustom )
+{
+	const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( unDefIndex );
+	if ( !pDef )
+		return;
+
+	SLoadoutCustomization custom = newCustom;
+	TF_SanitizeCustomization( pDef, custom );
+
+	if ( custom == GetItemCustomization( unDefIndex ) )
+		return;
+
+	if ( custom.IsDefault() )
+	{
+		m_mapCustomizations.Remove( unDefIndex );
+	}
+	else
+	{
+		m_mapCustomizations.InsertOrReplace( unDefIndex, custom );
+	}
+
+	// Rebuild the item for the loadout UI. Its ID changes along with its look.
+	CEconItemView *pItem = GetSchemaItem( unDefIndex );
+	if ( pItem )
+	{
+		const uint32 unPosition = pItem->GetInventoryPosition();
+
+		SLoadoutEntry entry;
+		entry.m_unDefIndex = unDefIndex;
+		entry.m_Custom = custom;
+		TF_BuildItemViewForEntry( entry, pItem );
+		pItem->SetInventoryPosition( unPosition );
+		DirtyItemHandles();
+	}
+
+	// Update every class that uses this item
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	{
+		ApplyActivePresetToClass( iClass );
+	}
+
+	SaveLocalLoadout();
+	NotifyListeners();
+	TFInventoryManager()->SendLoadoutToServer();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Loads the local loadout file.
+//
+//	"loadout"
+//	{
+//		"active_preset"		{ "<class name>" "<preset>" }
+//		"presets"			{ "<preset>" { "<class name>" { "<slot>" "<defindex>" } } }
+//		"customizations"	{ "<defindex>" { "style" .. "paint" .. "paintkit" .. "wear" .. "seed" .. "australium" .. "festive" .. } }
+//	}
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::LoadLocalLoadout( void )
+{
+	m_mapCustomizations.Purge();
+	memset( m_ActivePreset, 0, sizeof( m_ActivePreset ) );
+	memset( m_PresetItems, 0xFF, sizeof( m_PresetItems ) );
+
+	KeyValues *pLoadoutKV = new KeyValues( "loadout" );
+	if ( g_pFullFileSystem && pLoadoutKV->LoadFromFile( g_pFullFileSystem, LOCAL_LOADOUT_FILE, "MOD" ) )
+	{
+		// Customizations
+		KeyValues *pCustomizationsKV = pLoadoutKV->FindKey( "customizations" );
+		if ( pCustomizationsKV )
+		{
+			FOR_EACH_TRUE_SUBKEY( pCustomizationsKV, pItemKV )
 			{
-				const int iSlot = V_atoi(pLoadoutEntry->GetName());
-				const itemid_t uItemId = pLoadoutEntry->GetUint64();
+				const item_definition_index_t unDefIndex = (item_definition_index_t)V_atoi( pItemKV->GetName() );
+				const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( unDefIndex );
+				if ( !pDef )
+					continue;
 
-				m_PresetItems[iPreset][iClass][iSlot] = uItemId;
+				SLoadoutCustomization custom;
+				TF_ReadCustomizationFromKV( pItemKV, custom );
+				TF_SanitizeCustomization( pDef, custom );
+				if ( !custom.IsDefault() )
+				{
+					m_mapCustomizations.InsertOrReplace( unDefIndex, custom );
+				}
+			}
+		}
 
-				if (iPreset == m_ActivePreset[iClass]) {
-					m_LoadoutItems[iClass][iSlot] = uItemId;
+		// Presets
+		const int nPresets = MIN( (int)GetItemSchema()->GetNumAllowedItemPresets(), (int)CEconItemSchema::kMaxItemPresetCount );
 
-					CEconItemView *pItem = GetInventoryItemByItemID(uItemId);
-					if (pItem) {
-						pItem->GetSOCData()->Equip(iClass, iSlot);
+		KeyValues *pActivePresetKV = pLoadoutKV->FindKey( "active_preset" );
+		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+		{
+			const int iPreset = pActivePresetKV ? pActivePresetKV->GetInt( g_aPlayerClassNames_NonLocalized[iClass] ) : 0;
+			m_ActivePreset[iClass] = ( iPreset >= 0 && iPreset < nPresets ) ? iPreset : 0;
+		}
+
+		KeyValues *pPresetsKV = pLoadoutKV->FindKey( "presets" );
+		for ( int iPreset = 0; pPresetsKV && iPreset < nPresets; iPreset++ )
+		{
+			KeyValues *pPresetKV = pPresetsKV->FindKey( CNumStr( iPreset ) );
+			if ( !pPresetKV )
+				continue;
+
+			FOR_EACH_TRUE_SUBKEY( pPresetKV, pClassKV )
+			{
+				const int iClass = GetClassIndexFromString( pClassKV->GetName(), TF_LAST_NORMAL_CLASS );
+				if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS )
+					continue;
+
+				FOR_EACH_VALUE( pClassKV, pSlotKV )
+				{
+					const int iSlot = V_atoi( pSlotKV->GetName() );
+					if ( iSlot < 0 || iSlot >= CLASS_LOADOUT_POSITION_COUNT )
+						continue;
+
+					SLoadoutEntry entry;
+					entry.m_unDefIndex = (item_definition_index_t)pSlotKV->GetInt();
+					if ( TF_ValidateLoadoutEntry( iClass, iSlot, entry ) && GetItemSchema()->GetItemDefinition( pSlotKV->GetInt() ) )
+					{
+						// Keep the picked definition even if it currently resolves to the stock item
+						m_PresetItems[iPreset][iClass][iSlot] = (item_definition_index_t)pSlotKV->GetInt();
 					}
 				}
 			}
@@ -957,353 +1145,265 @@ void CTFPlayerInventory::LoadLocalLoadout()
 
 	pLoadoutKV->deleteThis();
 
-	GTFGCClientSystem()->LocalInventoryChanged();
+	RebuildSchemaItems();
+
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	{
+		ApplyActivePresetToClass( iClass );
+	}
+
+	TFInventoryManager()->SendLoadoutToServer();
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: If we are in mod mode, we track loadout changes locally.
+// Purpose: Saves the local loadout file
 //-----------------------------------------------------------------------------
-void CTFPlayerInventory::SaveLocalLoadout( bool bReset, bool bDefaultToGC )
+void CTFPlayerInventory::SaveLocalLoadout( void )
 {
-	if (GetOwner() != steamapicontext->SteamUser()->GetSteamID())
+	if ( !g_pFullFileSystem )
 		return;
 
-	if (!g_pFullFileSystem) {
-		return;
+	KeyValues *pLoadoutKV = new KeyValues( "loadout" );
+
+	KeyValues *pActivePresetKV = pLoadoutKV->FindKey( "active_preset", true );
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	{
+		pActivePresetKV->SetInt( g_aPlayerClassNames_NonLocalized[iClass], m_ActivePreset[iClass] );
 	}
 
-	KeyValues *pLoadoutKV = new KeyValues("local_loadout");
-
-	KeyValues *pActivePresetKV = new KeyValues("active_preset");
-	for (int iClass = 1; iClass < TF_CLASS_COUNT_ALL; ++iClass)
+	KeyValues *pPresetsKV = pLoadoutKV->FindKey( "presets", true );
+	const int nPresets = MIN( (int)GetItemSchema()->GetNumAllowedItemPresets(), (int)CEconItemSchema::kMaxItemPresetCount );
+	for ( int iPreset = 0; iPreset < nPresets; iPreset++ )
 	{
-		const char* pszClassName = g_aPlayerClassNames_NonLocalized[iClass];
-		pActivePresetKV->SetInt(pszClassName, m_ActivePreset[iClass]);
-	}
-	pLoadoutKV->AddSubKey(pActivePresetKV);
-
-	int numPresets = static_cast<int>(GetItemSchema()->GetNumAllowedItemPresets());
-	for (int iPreset = 0; iPreset < numPresets; ++iPreset)
-	{
-		char szPreset[256];
-		V_snprintf(szPreset, sizeof(szPreset), "%i", iPreset);
-		KeyValues *pPresetKV = new KeyValues(szPreset);
-		pLoadoutKV->AddSubKey(pPresetKV);
-
-		for (int iClass = 1; iClass < TF_CLASS_COUNT_ALL; ++iClass)
+		KeyValues *pPresetKV = pPresetsKV->FindKey( CNumStr( iPreset ), true );
+		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 		{
-			const char* pszClassName = g_aPlayerClassNames_NonLocalized[iClass];
-
-			KeyValues *pClassKV = new KeyValues(pszClassName);
-			pPresetKV->AddSubKey(pClassKV);
-
-			for (int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; ++iSlot)
+			KeyValues *pClassKV = pPresetKV->FindKey( g_aPlayerClassNames_NonLocalized[iClass], true );
+			for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 			{
-				char szSlot[256];
-				V_snprintf(szSlot, sizeof(szSlot), "%i", iSlot);
-
-				itemid_t uItemId = m_PresetItems[iPreset][iClass][iSlot];
-				//itemid_t uItemId = m_LoadoutItems[iClass][iSlot];
-				if (bReset) {
-					uItemId = ( bDefaultToGC && iPreset == 0 ) ? m_RealTFLoadoutItems[iClass][iSlot] : 0;
+				const item_definition_index_t unDefIndex = m_PresetItems[iPreset][iClass][iSlot];
+				if ( unDefIndex != INVALID_ITEM_DEF_INDEX )
+				{
+					pClassKV->SetInt( CNumStr( iSlot ), unDefIndex );
 				}
-
-				pClassKV->SetUint64(szSlot, uItemId);
 			}
 		}
 	}
 
-	pLoadoutKV->SaveToFile(g_pFullFileSystem, LOCAL_LOADOUT_FILE, "MOD");
+	KeyValues *pCustomizationsKV = pLoadoutKV->FindKey( "customizations", true );
+	FOR_EACH_MAP_FAST( m_mapCustomizations, i )
+	{
+		KeyValues *pItemKV = pCustomizationsKV->FindKey( CNumStr( m_mapCustomizations.Key( i ) ), true );
+		TF_WriteCustomizationToKV( m_mapCustomizations[i], pItemKV );
+	}
 
+	pLoadoutKV->SaveToFile( g_pFullFileSystem, LOCAL_LOADOUT_FILE, "MOD" );
 	pLoadoutKV->deleteThis();
 }
 
-
-#endif // CLIENT_DLL
-
 //-----------------------------------------------------------------------------
-// Purpose: If we are in mod mode, we track loadout changes locally.
+// Purpose: Clears every preset and customization back to stock
 //-----------------------------------------------------------------------------
-void CTFPlayerInventory::EquipLocal(uint64 ulItemID, equipped_class_t unClass, equipped_slot_t unSlot)
+void CTFPlayerInventory::ResetLocalLoadout( void )
 {
-	// These interactions normally result from a round-trip with the GC.
-	// We will never get those messages, so we do everything locally.
+	m_mapCustomizations.Purge();
+	memset( m_ActivePreset, 0, sizeof( m_ActivePreset ) );
+	memset( m_PresetItems, 0xFF, sizeof( m_PresetItems ) );
 
-	// Unequip whatever was previously in the slot.
+	RebuildSchemaItems();
+
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 	{
-		itemid_t ulPreviousItem = m_LoadoutItems[unClass][unSlot];
-		CEconItemView *pPreviousItem = GetInventoryItemByItemID(ulPreviousItem);
-		if (pPreviousItem) {
-			pPreviousItem->GetSOCData()->UnequipFromClass(unClass);
-		}
+		ApplyActivePresetToClass( iClass );
 	}
 
-	// Equip the new item and add it to our loadout.
-	CEconItemView *pItem = GetInventoryItemByItemID(ulItemID);
-	if ( pItem )
-	{
-		pItem->GetSOCData()->Equip(unClass, unSlot);
-	}
-
-	m_LoadoutItems[unClass][unSlot] = ulItemID;
-
-#ifdef CLIENT_DLL
-	int activePreset = m_ActivePreset[unClass];
-	m_PresetItems[activePreset][unClass][unSlot] = ulItemID;
-
-	GTFGCClientSystem()->LocalInventoryChanged();
-#endif
+	SaveLocalLoadout();
+	TFInventoryManager()->SendLoadoutToServer();
 }
 
-void CTFPlayerInventory::UnequipLocal(uint64 ulItemID)
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFPlayerInventory::EquipLocalPreset( equipped_class_t unClass, equipped_preset_t unPreset )
 {
-	for (int iClass = 1; iClass < TF_CLASS_COUNT_ALL; ++iClass)
+	if ( !InventoryManager()->IsPresetIndexValid( unPreset ) || unPreset >= CEconItemSchema::kMaxItemPresetCount )
+		return false;
+
+	if ( !IsValidLoadoutPosition( unClass, 0 ) )
+		return false;
+
+	m_ActivePreset[unClass] = unPreset;
+	ApplyActivePresetToClass( unClass );
+	SaveLocalLoadout();
+
+	return true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Writes the active loadout as the "loadout" message sent to the server
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::WriteLoadoutToKV( KeyValues *pKV )
+{
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 	{
-		for (int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; ++iSlot)
+		KeyValues *pClassKV = NULL;
+		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 		{
-			if (m_LoadoutItems[iClass][iSlot] == ulItemID) {
-				m_LoadoutItems[iClass][iSlot] = 0;
-			}
-		}
-	}
-}
+			const SLoadoutEntry &entry = m_LoadoutEntries[iClass][iSlot];
+			if ( entry.IsStock() )
+				continue;
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent )
-{
-	BaseClass::SOUpdated( steamIDOwner, pObject, eEvent );
-
-#ifdef CLIENT_DLL
-	if ( pObject->GetTypeID() != CEconItem::k_nTypeID )
-		return;
-
-	// Clear out any predicted backpack slots when items move into them
-	CEconItem *pEconItem = (CEconItem *)pObject;
-	if ( eEvent == eSOCacheEvent_Incremental )
-	{
-		EconUI()->GetBackpackPanel()->MarkItemIDDirty( pEconItem->GetItemID() );
-	}
-	int iBackpackPos = TFInventoryManager()->GetBackpackPositionFromBackend( pEconItem->GetInventoryToken() );
-	TFInventoryManager()->PredictedBackpackPosFilled( iBackpackPos );
-#endif // CLIENT_DLL
-}
-
-void CTFPlayerInventory::OnHasNewItems()
-{
-	BaseClass::OnHasNewItems();
-#ifdef CLIENT_DLL
-	if ( TFGameRules() && TFGameRules()->IsInTraining() )
-		return;
-
-	NotificationQueue_Remove( &CEconNotification_HasNewItems::IsNotificationType );
-	CEconNotification_HasNewItems *pNotification = new CEconNotification_HasNewItems();
-	pNotification->SetText( "TF_HasNewItems" );
-	pNotification->SetLifetime( 7.0f );
-	NotificationQueue_Add( pNotification );	
-#endif
-}
-
-#ifdef _DEBUG
-#ifdef CLIENT_DLL
-CON_COMMAND( cl_newitem_test, "Tests the new item ui notification." )
-{
-	if ( steamapicontext == NULL || steamapicontext->SteamUser() == NULL )
-		return;
-
-	CEconNotification_HasNewItems *pNotification = new CEconNotification_HasNewItems();
-	pNotification->SetText( "TF_HasNewItems" );
-	pNotification->SetLifetime( 7.0f );
-	NotificationQueue_Add( pNotification );
-}
-#endif
-#endif // _DEBUG
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::ValidateInventoryPositions( void )
-{
-	BaseClass::ValidateInventoryPositions();
-
-#ifdef CLIENT_DLL
-	bool bHasNewItems = false;
-	const int iMaxItems = GetMaxItemCount();
-	// First, check for duplicate positions
-	int iCount = m_aInventoryItems.Count();
-	for ( int i = iCount-1; i >= 0; i-- )
-	{
-		CEconItemView *pEconItemView = &m_aInventoryItems[i];
-
-		uint32 iPosition = pEconItemView->GetInventoryPosition();
-
-		// Waiting to be acknowledged?
-		if ( IsUnacknowledged(iPosition) )
-		{
-			if ( !pEconItemView->GetStaticData()->IsHidden() )
+			if ( !pClassKV )
 			{
-				bHasNewItems = true;
+				pClassKV = pKV->FindKey( CNumStr( iClass ), true );
 			}
+
+			KeyValues *pSlotKV = pClassKV->FindKey( CNumStr( iSlot ), true );
+			pSlotKV->SetInt( "def", entry.m_unDefIndex );
+			TF_WriteCustomizationToKV( entry.m_Custom, pSlotKV );
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Queue up generating the low res war paint texture for an item
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::QueueWeaponSkinRequest( const CEconItemView *pItem )
+{
+	if ( InventoryManager()->GetLocalInventory() != this )
+		return;
+
+	if ( !GetPaintKitDefIndex( pItem ) )
+		return;
+
+	const itemid_t nItemID = pItem->GetItemID();
+	if ( m_CachedBaseTextureLowRes[ TF_TEAM_RED ].Find( nItemID ) != m_CachedBaseTextureLowRes[ TF_TEAM_RED ].InvalidIndex() )
+		return;
+
+	FOR_EACH_VEC( m_vecWeaponSkinRequestList, i )
+	{
+		if ( m_vecWeaponSkinRequestList[i].m_nID == nItemID )
+			return;
+	}
+
+	SkinRequest_t req = { TF_TEAM_RED, nItemID, MDLHANDLE_INVALID };
+	m_vecWeaponSkinRequestList.AddToTail( req );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Find the low res
+//-----------------------------------------------------------------------------
+ITexture *CTFPlayerInventory::GetWeaponSkinBaseLowRes( itemid_t nItemId, int iTeam ) const
+{
+	Assert( iTeam >= 0 && iTeam < TF_TEAM_COUNT );
+	int index = m_CachedBaseTextureLowRes[ iTeam ].Find( nItemId );
+	if ( index == m_CachedBaseTextureLowRes[ iTeam ].InvalidIndex() )
+		return NULL;
+
+	return m_CachedBaseTextureLowRes[ iTeam ][ index ];
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Update weapon skin request list
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::UpdateWeaponSkinRequest()
+{
+	TM_ZONE_DEFAULT( TELEMETRY_LEVEL0 );
+
+	FOR_EACH_VEC_BACK( m_vecWeaponSkinRequestList, i )
+	{
+		SkinRequest_t &req = m_vecWeaponSkinRequestList[i];
+		CEconItemView *pItem = GetInventoryItemByItemID( req.m_nID );
+		if ( !pItem )
+		{
+			m_vecWeaponSkinRequestList.Remove( i );
 			continue;
 		}
 
-		bool bInvalidSlot = false;
-		if ( !IsNewPositionFormat(iPosition) )
+		// Have we loaded this one yet? If not, do it here.
+		if ( mdlcache->IsErrorModel( req.m_hModel ) )
 		{
-			ConvertOldFormatInventoryToNew();
-			break;
-		}
-
-		// Inside the backpack?
-		if ( i < (iCount-1) )
-		{
-			// We're not in an invalid slot yet. But if we're in the same position as another item, we should be moved too.
-			int iPos1 = TFInventoryManager()->GetBackpackPositionFromBackend(iPosition);
-			int iPos2 = TFInventoryManager()->GetBackpackPositionFromBackend(m_aInventoryItems[i+1].GetInventoryPosition());
-			if ( iPos1 == iPos2 )
+			const char *pszModelName = pItem->GetPlayerDisplayModel( 0, 0 );
+			if ( pszModelName )
 			{
-				Warning("WARNING: Found item in a duplicate backpack position. Moving to the backpack end.\n" );
-				bInvalidSlot = true;
+				MDLHandle_t hItemMDL = mdlcache->FindMDL( pszModelName );
+				if ( mdlcache->IsErrorModel( hItemMDL ) )
+				{
+					AssertMsg( 0, "failed to find %s from mdlcache", pszModelName );
+					m_vecWeaponSkinRequestList.Remove( i );
+					continue;
+				}
+
+				req.m_hModel = hItemMDL;
+			}
+			else
+			{
+				AssertMsg( 0, "failed to precache weapon skin because there's no model" );
+				m_vecWeaponSkinRequestList.Remove( i );
+				continue;
 			}
 		}
 
-		// Make sure it's not outside the backpack extents
-		if ( !bInvalidSlot )
+		// Draw!
 		{
-			bInvalidSlot = (TFInventoryManager()->GetBackpackPositionFromBackend(iPosition) > iMaxItems);
+			CMDL mdl;
+			mdl.SetMDL( req.m_hModel );
+			mdl.m_pProxyData = static_cast<IClientRenderable*>( pItem );
+
+			pItem->SetWeaponSkinUseLowRes( true );
+			int nRestoreTeam = pItem->GetTeamNumber();
+			pItem->SetTeamNumber( req.m_nTeam );
+
+			matrix3x4_t matIdentity;
+			SetIdentityMatrix( matIdentity );
+			IMaterial *pOverrideMaterial = pItem->GetMaterialOverride( pItem->GetTeamNumber() );
+
+			if ( pOverrideMaterial )
+				modelrender->ForcedMaterialOverride( pOverrideMaterial );
+
+			mdl.Draw( matIdentity );
+
+			if ( pOverrideMaterial )
+				modelrender->ForcedMaterialOverride( NULL );
+
+			pItem->SetTeamNumber( nRestoreTeam );
+			pItem->SetWeaponSkinUseLowRes( false );
 		}
 
-		if ( bInvalidSlot  )
+		// Don't remove until it's complete.
+		if ( pItem->GetWeaponSkinBase() )
 		{
-			// The item is NOT hidden and is in an invalid slot. Move it back to the backpack.
-			if ( pEconItemView->GetItemDefinition() && !pEconItemView->GetItemDefinition()->IsHidden() && !TFInventoryManager()->SetItemBackpackPosition( pEconItemView, 0, true ) )
+			Assert( pItem->GetWeaponSkinBaseCompositor() == NULL );
+			ITexture* pTex = pItem->GetWeaponSkinBase();
+			if ( pTex )
 			{
-				// We failed to move it to the backpack, because the player has no room.
-				// Force them to "refind" the item, which will make them throw something out.
-				TFInventoryManager()->UpdateInventoryPosition( this, pEconItemView->GetItemID(), GetUnacknowledgedPositionFor(UNACK_ITEM_DROPPED) );
+				pTex->AddRef(); // We need to hold a ref to the texture.
+				m_CachedBaseTextureLowRes[ req.m_nTeam ].InsertOrReplace( req.m_nID, pTex );
+				pItem->SetWeaponSkinBase( NULL ); // Clean up.
+			}
+
+			// We do RED, then BLUE. Then drop it out of the list.
+			if ( req.m_nTeam == TF_TEAM_BLUE )
+			{
+				Assert( !mdlcache->IsErrorModel( req.m_hModel ) );
+				mdlcache->Release( req.m_hModel );
+				m_vecWeaponSkinRequestList.Remove( i );
+			}
+			else
+			{
+				Assert( req.m_nTeam == TF_TEAM_RED );
+				req.m_nTeam = TF_TEAM_BLUE;
 			}
 		}
 
-		// Make sure it isn't equipped by any invalid classes.
-		for ( int j = TF_FIRST_NORMAL_CLASS; j <= TF_LAST_NORMAL_CLASS; j++ )
-		{
-			if ( !pEconItemView->GetStaticData()->CanBeUsedByClass( j ) &&
-				 pEconItemView->IsEquippedForClass( j ) )
-			{
-				// Unequip this item from this class.
-				InventoryManager()->UpdateInventoryEquippedState( this, INVALID_ITEM_ID, j, pEconItemView->GetEquippedPositionForClass( j ) );
-			}
-		}
-	}
-
-	if ( bHasNewItems )
-	{
-		OnHasNewItems();
-	}
-#endif
-}
-
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::ConvertOldFormatInventoryToNew( void )
-{
-	uint32 iBackpackPos = 1;
-
-	// Loop through all items in the inventory. Move them all to the backpack, and in order.
-	int iCount = m_aInventoryItems.Count();
-	for ( int i = 0; i < iCount; i++ )
-	{
-		uint32 iPosition = m_aInventoryItems[i].GetInventoryPosition();
-
-		// Waiting to be acknowledged?
-		if ( IsUnacknowledged(iPosition) )
-			continue;
-
-		TFInventoryManager()->SetItemBackpackPosition( &m_aInventoryItems[i], iBackpackPos, true );
-		iBackpackPos++;
+		// Only do one of these per frame to avoid hitching.
+		break;
 	}
 }
-#endif
+#endif // CLIENT_DLL
 
 //-----------------------------------------------------------------------------
-// Purpose: Creates a script item and associates it with this econ item
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent )
-{
-	BaseClass::SOCreated( steamIDOwner, pObject, eEvent );
-
-	if ( pObject->GetTypeID() != CEconItem::k_nTypeID )
-		return;
-
-	CEconItem *pEconItem = (CEconItem *)pObject;
- //	CEconItem *pEconItem = assert_cast<CEconItem*>( pObject );
-
-#ifdef CLIENT_DLL
-
-	static CSchemaItemDefHandle pItemDef_HardyLaurel( "The Hardy Laurel" );
-	if ( pEconItem->GetItemDefinition() == pItemDef_HardyLaurel )
-	{
-		if ( TFSharedContentManager() )
-		{
-			TFSharedContentManager()->OfferSharedVision( TF_VISION_FILTER_ROME, pEconItem->GetAccountID() );
-		}
-	}
- #else
-	// Summer 2015 Operation Pass so players can display the coin
-	// remove this when we have a coin equip slot
-	static CSchemaItemDefHandle pItemDef_Summer2015Operation( "Activated Summer 2015 Operation Pass" );
-	if ( pEconItem->GetItemDefinition() == pItemDef_Summer2015Operation )
-	{
-		CTFPlayer *pPlayer = ToTFPlayer( GetPlayerBySteamID( GetOwner() ) );
-		if ( pPlayer )
-		{
-			pPlayer->SetCampaignMedalActive( CAMPAIGN_MEDAL_SUMMER2015 );
-		}
-	}
-
-	// Invasion Community Update Pass so players can display the coin
-	// remove this when we have a coin equip slot
-	static CSchemaItemDefHandle pItemDef_InvasionPass( "Activated Invasion Pass" );
-	if ( pEconItem->GetItemDefinition() == pItemDef_InvasionPass )
-	{
-		CTFPlayer *pPlayer = ToTFPlayer( GetPlayerBySteamID( GetOwner() ) );
-		if ( pPlayer )
-		{
-			pPlayer->SetCampaignMedalActive( CAMPAIGN_MEDAL_INVASION );
-		}
-	}
-
-	// Halloween Pass so players can display the coin
-	// remove this when we have a coin equip slot
-	static CSchemaItemDefHandle pItemDef_HalloweenPass( "Activated Halloween Pass" );
-	if ( pEconItem->GetItemDefinition() == pItemDef_HalloweenPass )
-	{
-		CTFPlayer *pPlayer = ToTFPlayer( GetPlayerBySteamID( GetOwner() ) );
-		if ( pPlayer )
-		{
-			pPlayer->SetCampaignMedalActive( CAMPAIGN_MEDAL_HALLOWEEN );
-		}
-	}
-
-	// Winter2016 Pass so players can display the stamp
-	// remove this when we have a coin equip slot
-	static CSchemaItemDefHandle pItemDef_Winter2016Pass( "Activated Operation Tough Break Pass" );
-	if ( pEconItem->GetItemDefinition() == pItemDef_Winter2016Pass )
-	{
-		CTFPlayer *pPlayer = ToTFPlayer( GetPlayerBySteamID( GetOwner() ) );
-		if ( pPlayer )
-		{
-			pPlayer->SetCampaignMedalActive( CAMPAIGN_MEDAL_WINTER2016 );
-		}
-	}
-#endif
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose:
 //-----------------------------------------------------------------------------
 void CTFPlayerInventory::DumpInventoryToConsole( bool bRoot )
 {
@@ -1315,61 +1415,24 @@ void CTFPlayerInventory::DumpInventoryToConsole( bool bRoot )
 #else
 		Msg("(SERVER) Inventory for account (%d):\n", m_OwnerID.GetAccountID() );
 #endif
-		Msg("  Version: %llu:\n", m_pSOCache ? m_pSOCache->GetVersion() : -1 );
+		Msg("   Num items: %d\n", GetItemCount() );
 	}
 
-	int iCount = m_aInventoryItems.Count();
-	Msg("   Num items: %d\n", iCount );
-	for ( int i = 0; i < iCount; i++ )
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 	{
-		Msg("      %s (ID %llu) at backpack slot %d\n", m_aInventoryItems[i].GetStaticData()->GetDefinitionName(), m_aInventoryItems[i].GetItemID(), TFInventoryManager()->GetBackpackPositionFromBackend( m_aInventoryItems[i].GetInventoryPosition() ) );
-
-		int iEquipped = 0;
-		for ( equipped_class_t eq = TF_FIRST_NORMAL_CLASS; eq < TF_LAST_NORMAL_CLASS; eq++ )
+		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 		{
-			if ( m_aInventoryItems[i].IsEquippedForClass( eq ) )
-			{
-				if ( iEquipped == 0 )
-				{
-					iEquipped++;
-					Msg("         -> EQUIPPED: ");
-				}
-				Msg("%s ", g_aPlayerClassNames_NonLocalized[eq] );
-			}
-		}
+			const SLoadoutEntry &entry = m_LoadoutEntries[iClass][iSlot];
+			if ( entry.IsStock() )
+				continue;
 
-		if ( iEquipped )
-		{
-			Msg("\n");
+			const CEconItemView &view = m_LoadoutViews[iClass][iSlot];
+			Msg( "   %s slot %d: %s (def %d, given def %d, ID %llu)\n", g_aPlayerClassNames_NonLocalized[iClass], iSlot,
+				 view.GetStaticData() ? view.GetStaticData()->GetDefinitionName() : "<invalid>",
+				 entry.m_unDefIndex, view.GetItemDefIndex(), view.GetItemID() );
 		}
 	}
 }
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::ClearClassLoadoutChangeTracking( void )
-{
-	memset(m_bLoadoutChanged,0, sizeof(m_bLoadoutChanged));
-#ifdef CLIENT_DLL
-	UpdateCachedServerLoadoutItems();
-#endif // CLIENT_DLL
-}
-
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose: Find the low res 
-//-----------------------------------------------------------------------------
-ITexture *CTFPlayerInventory::GetWeaponSkinBaseLowRes( itemid_t nItemId, int iTeam ) const
-{
-	Assert( iTeam >= 0 && iTeam < TF_TEAM_COUNT );
-	int index = m_CachedBaseTextureLowRes[ iTeam ].Find( nItemId );
-	if ( index == m_CachedBaseTextureLowRes[ iTeam ].InvalidIndex() )
-		return NULL;
-
-	return m_CachedBaseTextureLowRes[ iTeam ][ index ];
-}
-#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: Find the first item in the local user's inventory with the given def index
@@ -1398,490 +1461,79 @@ CEconItemView *CTFPlayerInventory::GetFirstItemOfItemDef( item_definition_index_
 	return NULL;
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: Returns the item in the specified loadout slot for a given class
-//-----------------------------------------------------------------------------
-CEconItemView *CTFPlayerInventory::GetItemInLoadout( int iClass, int iSlot )
-{
-	if ( iSlot < 0 || iSlot >= CLASS_LOADOUT_POSITION_COUNT )
-		return NULL;
-
-	if ( iClass == GEconItemSchema().GetAccountIndex() )
-	{
-		return GetInventoryItemByItemID( m_AccountLoadoutItems[ iSlot ] );
-	}
-	else
-	{
-		if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS  )
-			return NULL;
-
-		// If we don't have an item in the loadout at that slot, we return the base item
-		if ( m_LoadoutItems[iClass][iSlot] != LOADOUT_SLOT_USE_BASE_ITEM )
-		{
-			CEconItemView *pItem = GetInventoryItemByItemID( m_LoadoutItems[iClass][iSlot] );
-
-			// To protect against users lying to the backend about the position of their items,
-			// we need to validate their position on the server when we retrieve them.
-			if ( pItem && AreSlotsConsideredIdentical( pItem->GetStaticData()->GetEquipType(), pItem->GetStaticData()->GetLoadoutSlot( iClass ), iSlot ) )
-				return pItem;
-		}
-	}
-
-	return TFInventoryManager()->GetBaseItemForClass( iClass, iSlot );
-}
-
-#ifdef CLIENT_DLL
-CEconItemView *CTFPlayerInventory::GetCacheServerItemInLoadout( int iClass, int iSlot )
-{
-	if ( iSlot < 0 || iSlot >= CLASS_LOADOUT_POSITION_COUNT )
-		return NULL;
-	if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS )
-		return NULL;
-
-	// If we don't have an item in the loadout at that slot, we return the base item
-	if ( m_CachedServerLoadoutItems[iClass][iSlot] != LOADOUT_SLOT_USE_BASE_ITEM )
-	{
-		CEconItemView *pItem = GetInventoryItemByItemID( m_CachedServerLoadoutItems[iClass][iSlot] );
-
-		// To protect against users lying to the backend about the position of their items,
-		// we need to validate their position on the server when we retrieve them.
-		if ( pItem && AreSlotsConsideredIdentical( pItem->GetStaticData()->GetEquipType(), pItem->GetStaticData()->GetLoadoutSlot( iClass ), iSlot ) )
-			return pItem;
-	}
-
-	return TFInventoryManager()->GetBaseItemForClass( iClass, iSlot );
-}
-#endif // CLIENT_DLL
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-static CEconGameAccountClient *GetSOCacheGameAccountClient( CGCClientSharedObjectCache *pSOCache )
-{
-	if ( !pSOCache )
-		return NULL;
-
-	return pSOCache->GetSingleton<CEconGameAccountClient>();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-int CTFPlayerInventory::GetPreviewItemDef( void ) const
-{
-	CEconGameAccountClient *pGameAccountClient = GetSOCacheGameAccountClient( m_pSOCache );
-	if ( !pGameAccountClient  )
-		return 0;
-
-	return pGameAccountClient->Obj().preview_item_def();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CTFPlayerInventory::CanPurchaseItems( int iItemCount ) const
-{
-	// If we're not a free trial account, we fall back to our default logic of "do
-	// we have enough empty slots?".
-	CEconGameAccountClient *pGameAccountClient = GetSOCacheGameAccountClient( m_pSOCache );
-	if ( !pGameAccountClient || !pGameAccountClient->Obj().trial_account() )
-		return BaseClass::CanPurchaseItems( iItemCount );
-
-	// We're a free trial account, so when we purchase these items, our inventory
-	// will actually expand. We check to make sure that we have room for these
-	// items against what will be our new maximum backpack size, not our current
-	// backpack limit.
-	int iNewItemCount			   = GetItemCount() + iItemCount,
-		iAfterPurchaseMaxItemCount = DEFAULT_NUM_BACKPACK_SLOTS
-								   + (pGameAccountClient ? pGameAccountClient->Obj().additional_backpack_slots() : 0);
-
-	return iNewItemCount <= iAfterPurchaseMaxItemCount;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-int	CTFPlayerInventory::GetMaxItemCount( void ) const
-{
-	int iMaxItems = DEFAULT_NUM_BACKPACK_SLOTS;
-	CEconGameAccountClient *pGameAccountClient = GetSOCacheGameAccountClient( m_pSOCache );
-	if ( pGameAccountClient )
-	{
-		if ( pGameAccountClient->Obj().trial_account() )
-		{
-			iMaxItems = DEFAULT_NUM_BACKPACK_SLOTS_FREE_TRIAL_ACCOUNT;
-		}
-		iMaxItems += pGameAccountClient->Obj().additional_backpack_slots();
-	}
-	return MIN( iMaxItems, MAX_NUM_BACKPACK_SLOTS );
-}
-
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose: Removes any item in a loadout slot. If the slot has a base item,
-//			the player essentially returns to using that item.
-//-----------------------------------------------------------------------------
-bool CTFPlayerInventory::ClearLoadoutSlot( int iClass, int iSlot )
-{
-	if ( iSlot < 0 || iSlot >= CLASS_LOADOUT_POSITION_COUNT )
-		return false;
-
-	if ( iClass == GEconItemSchema().GetAccountIndex() )
-	{
-		if ( m_AccountLoadoutItems[iSlot] == LOADOUT_SLOT_USE_BASE_ITEM )
-			return false;
-	}
-	else
-	{
-		if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS )
-			return false;
-
-		if ( m_LoadoutItems[iClass][iSlot] == LOADOUT_SLOT_USE_BASE_ITEM )
-			return false;
-	}
-	
-	CEconItemView *pItemInSlot = GetItemInLoadout( iClass, iSlot );
-	if ( !pItemInSlot )
-		return false;
-
-	InventoryManager()->UpdateInventoryEquippedState( this, INVALID_ITEM_ID, iClass, iSlot );
-
-	// TODO: Prediction
-	// It's been moved to the backpack, so clear out loadout entry
-	//m_LoadoutItems[iClass][iSlot] = LOADOUT_SLOT_USE_BASE_ITEM;
-	return true;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Update weapon skin request list
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::UpdateWeaponSkinRequest()
-{
-	TM_ZONE_DEFAULT( TELEMETRY_LEVEL0 );
-
-	FOR_EACH_VEC_BACK( m_vecWeaponSkinRequestList, i )
-	{
-		SkinRequest_t &req = m_vecWeaponSkinRequestList[i];
-		CEconItemView *pItem = GetInventoryItemByItemID( req.m_nID );
-		Assert( pItem );
-		if ( !pItem ) 
-		{
-			m_vecWeaponSkinRequestList.Remove( i );
-			continue;
-		}
-
-		// Have we loaded this one yet? If not, do it here.
-		if ( mdlcache->IsErrorModel( req.m_hModel ) )
-		{
-			const char *pszModelName = pItem->GetPlayerDisplayModel( 0, 0 );
-			if ( pszModelName )
-			{
-				MDLHandle_t hItemMDL = mdlcache->FindMDL( pszModelName );
-				if ( mdlcache->IsErrorModel( hItemMDL ) )
-				{
-					AssertMsg( 0, "failed to find %s from mdlcache", pszModelName );
-					m_vecWeaponSkinRequestList.Remove( i );
-					continue;
-				}
-
-				req.m_hModel = hItemMDL;
-			}
-			else
-			{
-				AssertMsg( 0, "failed to precache weapon skin because there's no model" );
-				m_vecWeaponSkinRequestList.Remove( i );
-			}
-		}
-		
-		// Draw!
-		{
-			CMDL mdl;
-			mdl.SetMDL( req.m_hModel );
-			mdl.m_pProxyData = static_cast<IClientRenderable*>( pItem );
-
-			pItem->SetWeaponSkinUseLowRes( true );
-			int nRestoreTeam = pItem->GetTeamNumber();
-			pItem->SetTeamNumber( req.m_nTeam );
-
-			matrix3x4_t matIdentity;
-			SetIdentityMatrix( matIdentity );
-			IMaterial *pOverrideMaterial = pItem->GetMaterialOverride( pItem->GetTeamNumber() );
-
-			if ( pOverrideMaterial )
-				modelrender->ForcedMaterialOverride( pOverrideMaterial );
-
-			mdl.Draw( matIdentity );
-
-			if ( pOverrideMaterial )
-				modelrender->ForcedMaterialOverride( NULL );
-
-			pItem->SetTeamNumber( nRestoreTeam );
-			pItem->SetWeaponSkinUseLowRes( false );
-		}
-
-		// Don't remove until it's complete. 
-		if ( pItem->GetWeaponSkinBase() )
-		{
-			Assert( pItem->GetWeaponSkinBaseCompositor() == NULL );
-			ITexture* pTex = pItem->GetWeaponSkinBase();
-			if ( pTex )
-			{
-				pTex->AddRef(); // We need to hold a ref to the texture.
-				m_CachedBaseTextureLowRes[ req.m_nTeam ].Insert( req.m_nID, pTex );
-				pItem->SetWeaponSkinBase( NULL ); // Clean up.
-			}
-
-			// We do RED, then BLUE. Then drop it out of the list. 
-			if ( req.m_nTeam == TF_TEAM_BLUE )
-			{
-				Assert( !mdlcache->IsErrorModel( req.m_hModel ) );
-				mdlcache->Release( req.m_hModel );
-				m_vecWeaponSkinRequestList.Remove( i );
-			}
-			else
-			{
-				Assert( req.m_nTeam == TF_TEAM_RED );
-				req.m_nTeam = TF_TEAM_BLUE;
-			}
-		}
-
-		// Only do one of these per frame to avoid hitching.
-		break;
-	}
-}
-
-#endif // CLIENT_DLL
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::ItemHasBeenUpdated( CEconItemView *pItem, bool bUpdateAckFile, bool bWriteAckFile )
-{
-	Assert( pItem );
-
-	BaseClass::ItemHasBeenUpdated( pItem, bUpdateAckFile, bWriteAckFile );
-	const CEconItem *pEconItem = pItem->GetSOCData();
-
-#ifdef CLIENT_DLL
-	bool bLocalInv = InventoryManager()->GetLocalInventory() == this;
-#endif // CLIENT_DLL
-
-	for ( equipped_class_t iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
-	{
-		equipped_slot_t unSlot = pEconItem ? pEconItem->GetEquippedPositionForClass( iClass ) : INVALID_EQUIPPED_SLOT;
-
-		Assert( GetInventoryItemByItemID( pItem->GetItemID() ) );
-
-		bool bThisClassLoadoutChanged = UpdateEquipStateForClass( pItem->GetItemID(), unSlot, m_LoadoutItems[iClass], ARRAYSIZE( m_LoadoutItems[iClass] ) );
-
-		if ( bThisClassLoadoutChanged )
-		{
-			m_bLoadoutChanged[iClass] = true;
-
-#ifdef CLIENT_DLL
-			// if we can inspect this item, it has unique skin.
-			// draw it once per team to tell the system to generate unique skin
-			if ( bLocalInv && GetPaintKitDefIndex( pItem ) )
-			{
-				SkinRequest_t req = { TF_TEAM_RED, pItem->GetItemID(), MDLHANDLE_INVALID };
-				m_vecWeaponSkinRequestList.AddToTail( req );
-			}
-#endif // CLIENT_DLL
-		}
-	}
-
-	// Update account items as well
-	equipped_slot_t unSlot = pEconItem ? pEconItem->GetEquippedPositionForClass( GEconItemSchema().GetAccountIndex() ) : INVALID_EQUIPPED_SLOT;
-	UpdateEquipStateForClass( pItem->GetItemID(), unSlot, m_AccountLoadoutItems, ARRAYSIZE( m_AccountLoadoutItems ) );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CTFPlayerInventory::UpdateEquipStateForClass( const itemid_t& itemID, equipped_slot_t nSlot, itemid_t *pLoadout, int nCount )
-{
-	bool bThisClassLoadoutChanged = false;
-
-	// For each slot this item may have been equipped in, set to the base item, unless that slot
-	// is the current slot. (ie., if an item moves from slot 10 to slot 12, slot 10 will be set to
-	// base item, and slot 12 will be set to this item ID)
-	for ( int i = 0; i < nCount; i++ )
-	{
-		itemid_t& refLoadoutItemID = *( pLoadout + i );
-
-		if ( i == nSlot )
-		{
-			// This may be an invalid slot for the item, but CTFPlayerInventory::InventoryReceived()
-			// will have detected that and sent off a request already to move it. The response
-			// to that will clear this loadout slot.
-			refLoadoutItemID = itemID;
-			bThisClassLoadoutChanged = true;
-		}
-		else if ( refLoadoutItemID == itemID )
-		{
-			refLoadoutItemID = LOADOUT_SLOT_USE_BASE_ITEM;
-			bThisClassLoadoutChanged = true;
-		}
-	}
-
-	return bThisClassLoadoutChanged;
-}
-
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::PostSOUpdate( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent )
-{
-	BaseClass::PostSOUpdate( steamIDOwner, eEvent );
-
-	VerifyChangedLoadoutsAreValid();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent )
-{
-	BaseClass::SOCacheSubscribed( steamIDOwner, eEvent );
-
-	UpdateRealTFLoadoutItems();
-	LoadLocalLoadout();
-
-	VerifyChangedLoadoutsAreValid();
-	UpdateCachedServerLoadoutItems();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::VerifyLoadoutItemsAreValid( int iClass )
-{
-	// Important note: currently this function walks the loadout slots in order causing slots towards
-	// the beginning of the list to take priority over slots later in the list. This means that currently
-	// weapons take priority over hats, hats take priority over misc slots, etc. which is all well and good.
-	// If later we want the order in which slots claim their equip regions to change, we'll want to change
-	// the iteration order here and also change GenerateEquipRegionMaskUpToSlot(), which is used for
-	// filling out the UI.
-	equip_region_mask_t unCumulativeRegionMask = 0;
-	for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT; i++ )
-	{
-		CEconItemView *pEquippedItemView = GetItemInLoadout( iClass, i );
-		if ( !pEquippedItemView )
-			continue;
-
-		// Does this item use the same regions as some item that we already have equipped?
-		equip_region_mask_t unItemEquipMask = pEquippedItemView->GetItemDefinition()->GetEquipRegionMask();
-		if ( unItemEquipMask & unCumulativeRegionMask )
-		{
-			// Unequip this item. This will wind up calling into ::ItemHasBeenUpdated() once the
-			// unequip makes it to the GC and back.
-			InventoryManager()->UpdateInventoryEquippedState( this, INVALID_ITEM_ID, iClass, pEquippedItemView->GetEquippedPositionForClass( iClass ) );
-		}
-		else
-		{
-			unCumulativeRegionMask |= unItemEquipMask;
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::VerifyChangedLoadoutsAreValid()
-{
-	// We assume that each local client will verify their own inventory, but we don't want my client to verify that
-    // your loadout is valid -- we expect that'll be done either by the server or the GC or, worst case, your local
-    // client.
-    //
-    // A note on this: this change is being made because some malicious users are intentionally equipping invalid sets
-    // of items on bots (and players?) and joining servers. Later on, this code calls InventoryManager() functions to
-    // remove the problematic items, but the inventory manager is a global for the local player. This means that another
-    // played connected with an invalid inventory can cause changes in your inventory because we don't distinguish
-    // self/other state past this point.
-    if ( GetOwner() != steamapicontext->SteamUser()->GetSteamID() )
-        return;
-
-	// We maybe changed equip state for an item and it's possible if we're sending bad messages and/or
-	// hacking state that we'll now have conflicting items equipped. Walk all of our items for this class
-	// to verify our state is good.
-	for ( equipped_class_t iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
-	{
-		if ( m_bLoadoutChanged[iClass] )
-		{
-			VerifyLoadoutItemsAreValid( iClass );
-		}
-	}
-}
-#endif // CLIENT_DLL
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerInventory::ItemIsBeingRemoved( CEconItemView *pItem )
-{
-	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
-	{
-		if ( pItem->IsEquippedForClass( iClass ) )
-		{
-			for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
-			{
-				if ( m_LoadoutItems[iClass][iSlot] == pItem->GetItemID() )
-				{
-					m_LoadoutItems[iClass][iSlot] = LOADOUT_SLOT_USE_BASE_ITEM;
-					m_bLoadoutChanged[iClass] = true;
-				}
-			}
-		}
-	}
-}
-
 
 //=======================================================================================================================
-// TF PLAYER INVENTORY
+// TF INVENTORY MANAGER
 //=======================================================================================================================
 
 #ifdef CLIENT_DLL
 // WTF: Declaring this inline caused a compiler bug.
-CTFPlayerInventory	*CTFInventoryManager::GetLocalTFInventory( void ) 
-{ 
-	return &m_LocalInventory; 
-}
-#endif
-
-#ifdef CLIENT_DLL
-void CTFInventoryManager::UpdateInventoryEquippedState(CPlayerInventory *pInventory, uint64 ulItemID, equipped_class_t unClass, equipped_slot_t unSlot)
+CTFPlayerInventory	*CTFInventoryManager::GetLocalTFInventory( void )
 {
-	BaseClass::UpdateInventoryEquippedState(pInventory, ulItemID, unClass, unSlot);
-
-	CTFPlayerInventory* pTFInventory = dynamic_cast<CTFPlayerInventory*>(pInventory);
-	if (pTFInventory) 
-	{
-		pTFInventory->EquipLocal(ulItemID, unClass, unSlot);
-		pTFInventory->SaveLocalLoadout();
-	}
+	return &m_LocalInventory;
 }
 
-#endif
-
-#ifdef _DEBUG
-#if defined(CLIENT_DLL)
-CON_COMMAND_F( item_dumpinv_other, "Dumps the contents of a specified client inventory. Format: item_dumpinv_other <player index>", FCVAR_NONE )
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFInventoryManager::LoadPreset( equipped_class_t unClass, equipped_preset_t unPreset )
 {
-	if ( args.ArgC() > 1 )
+	if ( !IsValidPlayerClass( unClass ) )
+		return false;
+
+	if ( !IsPresetIndexValid( unPreset ) )
+		return false;
+
+	if ( m_flNextLoadPresetChange > gpGlobals->realtime )
 	{
-		C_TFPlayer *pOther = ToTFPlayer( UTIL_PlayerByIndex( atoi(args[1]) ) );
-		if ( pOther )
-		{
-			pOther->Inventory()->DumpInventoryToConsole( true );
-			return;
-		}
+		Msg( "Loadout change denied. Changing presets too quickly.\n" );
+		return false;
 	}
-	Msg("Couldn't find specified player.\nFormat: item_dumpinv_other <player index>\n");
+
+	m_flNextLoadPresetChange = gpGlobals->realtime + 0.5f;
+
+	if ( !m_LocalInventory.EquipLocalPreset( unClass, unPreset ) )
+		return false;
+
+	SendLoadoutToServer();
+	return true;
 }
-#endif
-#endif // _DEBUG
+
+//-----------------------------------------------------------------------------
+// Purpose: Sends the local loadout to the server once we're in game
+//-----------------------------------------------------------------------------
+void CTFInventoryManager::SendLoadoutToServer( void )
+{
+	m_bLoadoutDirty = true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFInventoryManager::UpdateLoadoutForServer( void )
+{
+	const bool bInGame = engine->IsInGame();
+
+	// Every server we join needs our loadout
+	if ( bInGame && !m_bWasInGame )
+	{
+		m_bLoadoutDirty = true;
+	}
+	m_bWasInGame = bInGame;
+
+	if ( !bInGame || !m_bLoadoutDirty )
+		return;
+
+	m_bLoadoutDirty = false;
+
+	// The engine takes ownership of the KeyValues
+	extern ConVar tf_respawn_on_loadoutchanges;
+	KeyValues *pKV = new KeyValues( "loadout" );
+	pKV->SetBool( "respawn", tf_respawn_on_loadoutchanges.GetBool() );
+	m_LocalInventory.WriteLoadoutToKV( pKV->FindKey( "items", true ) );
+	engine->ServerCmdKeyValues( pKV );
+}
+#endif // CLIENT_DLL
 
 #ifdef _DEBUG
 #if defined(CLIENT_DLL)
@@ -1894,8 +1546,9 @@ CON_COMMAND_F( item_dumpinv_sv, "Dumps the contents of a specified server invent
 	CSteamID steamID = steamapicontext->SteamUser()->GetSteamID();
 #else
 	CSteamID steamID;
-	CTFPlayer *pPlayer = ToTFPlayer( UTIL_GetCommandClient() ); 
-	pPlayer->GetSteamID( &steamID );
+	CTFPlayer *pPlayer = ToTFPlayer( UTIL_GetCommandClient() );
+	if ( !pPlayer || !pPlayer->GetSteamID( &steamID ) )
+		return;
 #endif
 
 	CPlayerInventory *pInventory = TFInventoryManager()->GetInventoryForPlayer( steamID );
@@ -1908,17 +1561,6 @@ CON_COMMAND_F( item_dumpinv_sv, "Dumps the contents of a specified server invent
 	pInventory->DumpInventoryToConsole( true );
 }
 #endif
-
-#ifdef _DEBUG
-#if defined(CLIENT_DLL)
-CON_COMMAND_F( item_deleteunknowns, "Deletes all items in your inventory that we don't have static data for. Useful for removing items that have been removed from the backend.", FCVAR_CHEAT )
-{
-	int iDeleted = TFInventoryManager()->DeleteUnknowns( InventoryManager()->GetLocalInventory() );
-	Msg("Deleted %d unknown items.\n", iDeleted);
-}
-#endif
-#endif
-
 
 #if defined( TF_CLIENT_DLL )
 CON_COMMAND( load_itempreset, "Equip all items for a given preset on the player." )
@@ -1938,68 +1580,22 @@ CON_COMMAND( load_itempreset, "Equip all items for a given preset on the player.
 
 	equipped_class_t unClass = pPlayer->GetPlayerClass()->GetClassIndex();
 	equipped_preset_t unPreset = atoi( args[1] );
-	if ( TFInventoryManager()->LoadPreset( unClass, unPreset ) )
-	{
-		// Tell the GC to tell server that we should respawn if we're in a respawn room
-		extern ConVar tf_respawn_on_loadoutchanges;
-		if ( tf_respawn_on_loadoutchanges.GetBool() )
-		{
-			GCSDK::CGCMsg< ::MsgGCEmpty_t > msg( k_EMsgGCRespawnPostLoadoutChange );
-			GCClientSystem()->BSendMessage( msg );
-		}
-	}
-}
-#endif	// TF_CLIENT_DLL
 
-#if defined( TF_CLIENT_DLL ) && INVENTORY_VIA_WEBAPI
-CON_COMMAND(save_loadout, "Save local loadout.")
+	// The server respawns us if we're in a respawn room once it gets the new loadout
+	TFInventoryManager()->LoadPreset( unClass, unPreset );
+}
+
+CON_COMMAND( save_loadout, "Save local loadout." )
 {
-	CSteamID steamID = steamapicontext->SteamUser()->GetSteamID();
-
-	CTFPlayerInventory* pInventory = TFInventoryManager()->GetInventoryForPlayer(steamID);
-	if (!pInventory)
-		return;
-
-	pInventory->SaveLocalLoadout();
+	TFInventoryManager()->GetLocalTFInventory()->SaveLocalLoadout();
 }
 
-CON_COMMAND(reset_loadout, "Reset local loadout to what is active on TF2.")
+CON_COMMAND( clear_loadout, "Clear local loadout back to stock defaults" )
 {
-	CSteamID steamID = steamapicontext->SteamUser()->GetSteamID();
-
-	CTFPlayerInventory* pInventory = TFInventoryManager()->GetInventoryForPlayer(steamID);
-	if (!pInventory)
-		return;
-
-	pInventory->SaveLocalLoadout(true, true);
-	pInventory->LoadLocalLoadout();
+	TFInventoryManager()->GetLocalTFInventory()->ResetLocalLoadout();
 }
 
-CON_COMMAND(clear_loadout, "Clear local loadout back to defaults")
-{
-	CSteamID steamID = steamapicontext->SteamUser()->GetSteamID();
-
-	CTFPlayerInventory* pInventory = TFInventoryManager()->GetInventoryForPlayer(steamID);
-	if (!pInventory)
-		return;
-
-	pInventory->SaveLocalLoadout(true, false);
-	pInventory->LoadLocalLoadout();
-}
-
-CON_COMMAND(reset_loadout_ui, "Reset local loadout to what is active on TF2 (show confirmation)")
-{
-	ShowConfirmDialog( "#TF_SDK_ResetLoadout_Title",
-		"#TF_SDK_ResetLoadout_Desc",
-		"#MessageBox_OK",
-		"#cancel", []( bool bConfirmed, void* pContext )
-		{
-			if ( bConfirmed )
-				engine->ClientCmd_Unrestricted( "reset_loadout\n" );
-		});
-}
-
-CON_COMMAND(clear_loadout_ui, "Clear local loadout back to stock defaults (show confirmation)")
+CON_COMMAND( clear_loadout_ui, "Clear local loadout back to stock defaults (show confirmation)" )
 {
 	ShowConfirmDialog( "#TF_SDK_ClearLoadout_Title",
 		"#TF_SDK_ClearLoadout_Desc",
@@ -2011,53 +1607,3 @@ CON_COMMAND(clear_loadout_ui, "Clear local loadout back to stock defaults (show 
 		} );
 }
 #endif	// TF_CLIENT_DLL
-
-#if defined( TF_CLIENT_DLL ) && INVENTORY_VIA_WEBAPI
-bool CTFInventoryManager::LoadPreset(equipped_class_t unClass, equipped_preset_t unPreset)
-{
-	if (!IsValidPlayerClass(unClass))
-		return false;
-
-	if (!IsPresetIndexValid(unPreset))
-		return false;
-
-	if (!GetLocalInventory()->GetSOC())
-		return false;
-
-	if (!steamapicontext || !steamapicontext->SteamUser())
-		return false;
-
-	CSteamID localSteamID = steamapicontext->SteamUser()->GetSteamID();
-	CTFPlayerInventory *pInv = GetInventoryForPlayer(localSteamID);
-	if (!pInv)
-		return false;
-
-	if (m_flNextLoadPresetChange > gpGlobals->realtime)
-	{
-		Msg("Loadout change denied. Changing presets too quickly.\n");
-		return false;
-	}
-
-	m_flNextLoadPresetChange = gpGlobals->realtime + 0.5f;
-
-	return pInv->EquipLocalPreset(unClass, unPreset);
-}
-
-bool CTFPlayerInventory::EquipLocalPreset(equipped_class_t unClass, equipped_preset_t unPreset)
-{
-	if (!InventoryManager()->IsPresetIndexValid(unPreset))
-		return false;
-
-	m_ActivePreset[unClass] = unPreset;
-
-	for (int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; ++iSlot)
-	{
-		itemid_t uItemId = m_PresetItems[unPreset][unClass][iSlot];
-		EquipLocal(uItemId, unClass, iSlot);
-	}
-
-	SaveLocalLoadout();
-
-	return true;
-}
-#endif
