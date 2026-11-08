@@ -135,6 +135,10 @@ CSteamGameServerAPIContext *steamgameserverapicontext = &s_SteamGameServerAPICon
 IUploadGameStats *gamestatsuploader = NULL;
 
 // memdbgon must be the last include file in a .cpp file!!!
+#ifdef TF_DLL
+#include "tf_item_schema_network.h"
+#endif
+
 #include "tier0/memdbgon.h"
 
 CTimedEventMgr g_NetworkPropertyEventMgr;
@@ -1430,6 +1434,11 @@ void CServerGameDLL::CreateNetworkStringTables( void )
 	Assert( GetParticleSystemIndex( "error" ) == 0 );
 
 	CreateNetworkStringTables_GameRules();
+
+#ifdef TF_DLL
+	// Clients use the server's item schema
+	TF_CreateItemSchemaStringTable();
+#endif
 
 	// Set up save/load utilities for string tables
 	g_VguiScreenStringOps.Init( g_pStringTableVguiScreen );
