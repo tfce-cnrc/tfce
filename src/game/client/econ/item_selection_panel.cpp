@@ -715,36 +715,6 @@ bool CEquipSlotItemSelectionPanel::ShouldItemPanelBeVisible( CItemModelPanel *pP
 //-----------------------------------------------------------------------------
 // Helper classes/functions for CItemSelectionPanel::UpdateModelPanels().
 //-----------------------------------------------------------------------------
-// Used to sort/verify uniqueness of user-facing items.
-struct RarityEconIdKey
-{
-	int m_iQualitySort;
-	item_definition_index_t m_defIndex;
-	uint32 m_unKillEaterScore;
-
-	RarityEconIdKey ( )
-		: m_iQualitySort( -1 )
-		, m_defIndex( INVALID_ITEM_DEF_INDEX )
-		, m_unKillEaterScore( 0 )
-	{
-		//
-	}
-
-	RarityEconIdKey ( int iQuality, item_definition_index_t defIndex, uint32 unKillEaterScore )
-		: m_iQualitySort( EconQuality_GetRarityScore( (EEconItemQuality)iQuality ) )
-		, m_defIndex( defIndex )
-		, m_unKillEaterScore( unKillEaterScore )
-	{
-		//
-	}
-
-	bool operator< ( const RarityEconIdKey& rhs ) const
-	{
-		return m_defIndex < rhs.m_defIndex
-			|| m_iQualitySort < rhs.m_iQualitySort
-			|| m_unKillEaterScore < rhs.m_unKillEaterScore;
-	}
-};
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -779,24 +749,8 @@ static int SortRarityEconIdKeysAlphabetical_Views ( CEconItemView *const *a, CEc
 	if ( iStrCmpRes != 0 )
 		return iStrCmpRes;
 
-	// Sort by kill eater score as a last-ditch ordering attempt.
-	static CSchemaAttributeDefHandle pAttrDef_KillEaterScore( "kill eater" );
-
-	uint32 unKillEaterScoreA = 0,
-		   unKillEaterScoreB = 0;
-
-	(*a)->FindAttribute( pAttrDef_KillEaterScore, &unKillEaterScoreA );
-	(*b)->FindAttribute( pAttrDef_KillEaterScore, &unKillEaterScoreB );
-
-	// Our names match so sort by quality for similarly-named items.
-	if ( EconQuality_GetRarityScore( (EEconItemQuality)(*a)->GetItemQuality() ) < EconQuality_GetRarityScore( (EEconItemQuality)(*b)->GetItemQuality() ) ||
-		 unKillEaterScoreA < unKillEaterScoreB ||
-		(*a)->GetItemLevel() < (*b)->GetItemLevel() )
-	{
-		return -1;
-	}
-
-	return 1;
+	// Every item is a unique definition, so fall back to the schema order
+	return (*a)->GetItemDefIndex() < (*b)->GetItemDefIndex() ? -1 : 1;
 }
 
 //-----------------------------------------------------------------------------
@@ -810,7 +764,39 @@ static int SortRarityEconIdKeysAlphabetical ( const CEquippableItemsForSlotGener
 //-----------------------------------------------------------------------------
 static int SortRarityEconIdKeysDate( const CEquippableItemsForSlotGenerator::CEquippableResult *a, const CEquippableItemsForSlotGenerator::CEquippableResult *b )
 {
-	return ( a->m_pEconItemView->GetID() > b->m_pEconItemView->GetID() ) ? -1 : ( a->m_pEconItemView->GetID() < b->m_pEconItemView->GetID() ) ? 1 : 0;
+	// Items are listed in schema order
+	const item_definition_index_t unA = a->m_pEconItemView->GetItemDefIndex();
+	const item_definition_index_t unB = b->m_pEconItemView->GetItemDefIndex();
+	return ( unA < unB ) ? -1 : ( unA > unB ) ? 1 : 0;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Is this item from the local item list equipped in any slot of a class?
+//-----------------------------------------------------------------------------
+static bool IsItemEquippedForClass( const CEconItemView *pItem, int iClass )
+{
+	if ( !pItem || !pItem->IsValid() )
+		return false;
+
+	for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
+	{
+		const CEconItemView *pEquipped = TFInventoryManager()->GetItemInLoadoutForClass( iClass, iSlot );
+		if ( !pEquipped || !pEquipped->IsValid() )
+			continue;
+
+		if ( pEquipped->GetItemID() != INVALID_ITEM_ID )
+		{
+			if ( pEquipped->GetItemID() == pItem->GetItemID() )
+				return true;
+		}
+		else if ( pEquipped->GetItemDefIndex() == pItem->GetItemDefIndex() && TF_GetDefIndexFromSchemaItemID( pItem->GetItemID() ) == pItem->GetItemDefIndex() )
+		{
+			// The stock item is equipped and this is the uncustomized stock item
+			return true;
+		}
+	}
+
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -856,39 +842,29 @@ CEquippableItemsForSlotGenerator::CEquippableItemsForSlotGenerator( int iClass, 
 	int iNumItems = TFInventoryManager()->GetAllUsableItemsForSlot( iClass, iSearchSlot, &vecItems );
 
 	CEconItemView *pEquippedItem = NULL;
-	
-	typedef CUtlMap<RarityEconIdKey, CEquippableItemsForSlotGenerator::CEquippableResult> HighestLevelMap_t;
-	HighestLevelMap_t mapHighestLevel;
-	SetDefLessFunc( mapHighestLevel );
+	CEconItemView *pCurItemData = TFInventoryManager()->GetItemInLoadoutForClass( iClass, iSlot );
+	CEconItemView *pBaseItem = TFInventoryManager()->GetBaseItemForClass( iClass, iSlot );
+	const bool bBaseItemValid = pBaseItem && pBaseItem->IsValid();
+	bool bBaseItemListed = false;
 
-	// We also prevent items with different kill eater scores from stacking.
-	static CSchemaAttributeDefHandle pAttrDef_KillEaterScore( "kill eater" );
-
-	// Iterate over the list of all the items that we consider as potential display candidates.
+	// Every item is a unique schema definition, so nothing stacks.
 	for ( int i = 0; i < iNumItems; i++ )
 	{
 		CEconItemView *pItem = vecItems[i];
 
-		// Before doing any sort of culling, count the number of unique instances of this particular
-		// definition.
-		{
-			const item_stack_type_t stackType( pItem->GetItemDefIndex(), pItem->GetQuality() );
-			DuplicateCountMap_t::IndexType_t iIndex = m_DuplicateCountsMap.Find( stackType );
-			if ( iIndex == m_DuplicateCountsMap.InvalidIndex() )
-			{
-				m_DuplicateCountsMap.Insert( stackType, 1 );
-			}
-			else
-			{
-				m_DuplicateCountsMap[ iIndex ]++;
-			}
-		}
+		m_DuplicateCountsMap.InsertOrReplace( item_stack_type_t( pItem->GetItemDefIndex(), pItem->GetQuality() ), 1 );
+
+		// The stock item can be customized, so the listed version replaces the base item
+		const bool bIsStockItem = bBaseItemValid && TF_GetDefIndexFromSchemaItemID( pItem->GetItemID() ) == pBaseItem->GetItemDefIndex();
+		bBaseItemListed |= bIsStockItem;
 
 		// Track whether this is our currently-equipped item.
-		CEconItemView *pCurItemData = TFInventoryManager()->GetItemInLoadoutForClass( iClass, iSlot );
-		if ( pCurItemData && pCurItemData->GetItemID() && pCurItemData->GetItemID() == pItem->GetItemID() )
+		if ( pCurItemData && pCurItemData->IsValid() )
 		{
-			pEquippedItem = pItem;
+			if ( pCurItemData->GetItemID() != INVALID_ITEM_ID ? pCurItemData->GetItemID() == pItem->GetItemID() : bIsStockItem && pCurItemData->GetItemDefIndex() == pBaseItem->GetItemDefIndex() )
+			{
+				pEquippedItem = pItem;
+			}
 		}
 
 		// If this item conflicts with items we already have equipped, we note that so that it shows up
@@ -900,51 +876,11 @@ CEquippableItemsForSlotGenerator::CEquippableItemsForSlotGenerator( int iClass, 
 			eDisplayType = kSlotDisplay_Disabled_EquipRegionConflict;
 		}
 
-		// If we're listing *all* items, including duplicates, we just add everything to the list at once and
-		// move on. We still do the above equipped-item specialcasing.
-		if ( unFlags & kSlotGenerator_ShowDuplicates )
-		{
-			m_vecDisplayItems.AddToTail( CEquippableItemsForSlotGenerator::CEquippableResult( pItem, eDisplayType ) );
-			continue;
-		}
-
-		// Has this item been modified by the user in some way? If so, always list.
-		if ( ShouldItemNotStack( pItem ) )
-		{
-			m_vecDisplayItems.AddToTail( CEquippableItemsForSlotGenerator::CEquippableResult( pItem, eDisplayType ) );
-			continue;
-		}
-
-		// Throw this item into the running map of the highest level item of this type we've seen so far.
-		// "Of this type" means "has a matching rarity and item definition index", so uniques will be sorted
-		// differently from unusuals, but both will show their highest-level item.
-		//
-		// This code does make the assumption that nothing in the key will be able to affect the display type.
-		// (ie., a higher-level item will never be equippable where a lower-level item is not)
-		{
-			uint32 unKillEaterScore = 0;
-			pItem->FindAttribute( pAttrDef_KillEaterScore, &unKillEaterScore );
-
-			RarityEconIdKey keyEconId( pItem->GetItemQuality(), pItem->GetItemDefIndex(), unKillEaterScore );
-			HighestLevelMap_t::IndexType_t iIndex = mapHighestLevel.Find( keyEconId );
-			if ( iIndex == mapHighestLevel.InvalidIndex() || pItem->GetItemLevel() > mapHighestLevel[iIndex].m_pEconItemView->GetItemLevel() )
-			{
-				mapHighestLevel.InsertOrReplace( keyEconId, CEquippableItemsForSlotGenerator::CEquippableResult( pItem, eDisplayType ) );
-			}
-		}
+		m_vecDisplayItems.AddToTail( CEquippableItemsForSlotGenerator::CEquippableResult( pItem, eDisplayType ) );
 	}
 
-	// Take the resulting list of items we've force-added and items we've taken the highest-level representative
-	// from and put them all into our unsorted display list.
-	FOR_EACH_MAP( mapHighestLevel, i )
-	{
-		m_vecDisplayItems.AddToTail( mapHighestLevel[i] );
-	}
-
-	// Always leave a base item in the list. We don't have to worry about level changes or other weird overlaps
-	// for base weapons. If we don't have an equipped item, this must be the equipped item.
-	CEconItemView *pBaseItem = TFInventoryManager()->GetBaseItemForClass( iClass, iSlot );
-	if ( pBaseItem && pBaseItem->IsValid() )
+	// Always leave a base item in the list. If we don't have an equipped item, this must be the equipped item.
+	if ( bBaseItemValid && !bBaseItemListed )
 	{
 		if ( !pEquippedItem )
 		{
@@ -1126,7 +1062,7 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 			// Check if this item is already equipped, potentially in another slot
 			if ( vecDisplayItems[iItemIndex].m_pEconItemView )
 			{
-				bShowEquipped |= vecDisplayItems[iItemIndex].m_pEconItemView->IsEquippedForClass( m_iClass );
+				bShowEquipped |= IsItemEquippedForClass( vecDisplayItems[iItemIndex].m_pEconItemView, m_iClass );
 			}
 			
 			// Check if this item is the currently equipped item

@@ -108,6 +108,8 @@ $Project "Client (TF)"
 		{
 			$File	"$SRCDIR\game\shared\tf\tf_item_inventory.cpp"
 			$File	"$SRCDIR\game\shared\tf\tf_item_inventory.h"
+			$File	"$SRCDIR\game\shared\tf\tf_schema_loadout.cpp"
+			$File	"$SRCDIR\game\shared\tf\tf_schema_loadout.h"
 			$File	"$SRCDIR\game\shared\tf\tf_item_wearable.cpp"
 			$File	"$SRCDIR\game\shared\tf\tf_item_wearable.h"
 

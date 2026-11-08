@@ -2270,7 +2270,7 @@ USER_MESSAGE( BuiltObject )
 //-----------------------------------------------------------------------------
 USER_MESSAGE( SdkRequestEquipment )
 {
-	GTFGCClientSystem()->ServerRequestEquipment();
+	TFInventoryManager()->SendLoadoutToServer();
 }
 
 float PlaySoundEntry( const char* pszSoundEntryName )

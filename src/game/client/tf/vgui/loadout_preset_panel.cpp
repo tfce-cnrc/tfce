@@ -212,21 +212,10 @@ bool CLoadoutPresetPanel::HandlePresetKeyPressed( vgui::KeyCode code )
 //-----------------------------------------------------------------------------
 equipped_preset_t CLoadoutPresetPanel::GetSelectedPresetID() const
 {
-	if ( !InventoryManager()->GetLocalInventory() )
+	if ( m_iClass < TF_FIRST_NORMAL_CLASS || m_iClass >= TF_LAST_NORMAL_CLASS )
 		return INVALID_PRESET_INDEX;
 
-	const uint32 unAccountID = InventoryManager()->GetLocalInventory()->GetOwner().GetAccountID();
-	const CEconItemPerClassPresetData soSearch( unAccountID, m_iClass );
-
-	GCSDK::CSharedObjectCache *pSOCache = InventoryManager()->GetLocalInventory()->GetSOC();
-	if ( !pSOCache )
-		return INVALID_PRESET_INDEX;
-
-	const CEconItemPerClassPresetData *pExistingPerClassData = assert_cast<CEconItemPerClassPresetData *>( pSOCache->FindSharedObject( soSearch ) );
-	if ( !pExistingPerClassData )
-		return INVALID_PRESET_INDEX;
-
-	return pExistingPerClassData->GetActivePreset();
+	return TFInventoryManager()->GetLocalTFInventory()->GetActiveLocalPreset( m_iClass );
 }
 
 //-----------------------------------------------------------------------------
@@ -235,12 +224,6 @@ equipped_preset_t CLoadoutPresetPanel::GetSelectedPresetID() const
 void CLoadoutPresetPanel::UpdatePresetButtonStates()
 {
 	equipped_preset_t unEquippedPresetID = GetSelectedPresetID();
-
-	CSteamID localSteamID = steamapicontext->SteamUser()->GetSteamID();
-	CTFPlayerInventory *pInv = TFInventoryManager()->GetInventoryForPlayer(localSteamID);
-	if (pInv) {
-		unEquippedPresetID = pInv->GetActiveLocalPreset(m_iClass);
-	}
 
 	for ( int i = 0; i < MAX_PRESETS; ++i )
 	{

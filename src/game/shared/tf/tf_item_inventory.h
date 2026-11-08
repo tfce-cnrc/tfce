@@ -14,12 +14,15 @@
 #include "tf_shareddefs.h"
 #include "econ_item_constants.h"
 #include "tf_item_constants.h"
+#include "tf_schema_loadout.h"
 
 #ifdef CLIENT_DLL
 #include "econ_notifications.h"
 #endif
 
 #define LOADOUT_SLOT_USE_BASE_ITEM		0
+
+bool AreSlotsConsideredIdentical( EEquipType_t eEquipType, int iBaseSlot, int iTestSlot );
 
 namespace vgui
 {
@@ -33,6 +36,11 @@ struct baseitemcriteria_t;
 // Purpose: A single TF player's inventory. 
 //		On the client, the inventory manager contains an instance of this for the local player.
 //		On the server, each player contains an instance of this.
+//
+//		Every selectable item in the schema is available, so the inventory is a
+//		loadout of (item definition, customizations) entries per class & slot.
+//		On the client, the local inventory's item list also holds one item per
+//		selectable schema definition for the loadout UI to pick from.
 //-----------------------------------------------------------------------------
 class CTFPlayerInventory : public CPlayerInventory
 {
@@ -43,85 +51,70 @@ public:
 
 	virtual CEconItemView	*GetItemInLoadout( int iClass, int iSlot );
 
-#ifdef CLIENT_DLL
-	// Removes any item in a loadout slot. If the slot has a base item,
-	// the player essentially returns to using that item.
-	// NOTE: This can fail if the player has no backpack space to contain the equipped item.
-	bool				ClearLoadoutSlot( int iClass, int iSlot );
-	CEconItemView		*GetCacheServerItemInLoadout( int iClass, int iSlot );
+	// Loadout entries
+	const SLoadoutEntry	&GetLoadoutEntry( int iClass, int iSlot ) const;
+	bool				SetLoadoutEntry( int iClass, int iSlot, const SLoadoutEntry &entry );
+	void				ResetLoadout( void );
 
-	void				UpdateWeaponSkinRequest();
-#endif
-
-	virtual int			GetMaxItemCount( void ) const;
-	virtual bool		CanPurchaseItems( int iItemCount ) const;
-	virtual int			GetPreviewItemDef( void ) const;
-
-	// Derived inventory hooks
-	virtual void		ItemHasBeenUpdated( CEconItemView *pItem, bool bUpdateAckFile, bool bWriteAckFile ) OVERRIDE;
-	virtual void		ItemIsBeingRemoved( CEconItemView *pItem );
-	bool				UpdateEquipStateForClass( const itemid_t& itemID, equipped_slot_t nSlot, itemid_t *pLoadout, int nCount );
-
-	// Debugging
-	virtual void		DumpInventoryToConsole( bool bRoot );
+	// Re-validates every entry against the current schema, e.g. after the schema changed
+	void				ValidateLoadout( void );
 
 	bool				ClassLoadoutHasChanged( int iClass ) { return m_bLoadoutChanged[iClass]; }
 	void				ClearClassLoadoutChangeTracking( void );
 
-	virtual void		NotifyHasNewItems() { OnHasNewItems(); }
+#ifdef GAME_DLL
+	// Applies the loadout a client sent. Returns false if the message was malformed.
+	bool				ApplyLoadoutFromKV( KeyValues *pKV );
+#endif
 
 #ifdef CLIENT_DLL
+	// Returns the slot to the stock item
+	bool				ClearLoadoutSlot( int iClass, int iSlot );
+
+	// Equips a picked definition, with the player's customizations for it, in the active preset
+	bool				EquipSchemaItem( int iClass, int iSlot, item_definition_index_t unDefIndex );
+
+	// Builds one item per selectable schema definition for the loadout UI
+	void				RebuildSchemaItems( void );
+
+	// Customizations are stored per picked definition and shared by every class & preset
+	const SLoadoutCustomization &GetItemCustomization( item_definition_index_t unDefIndex ) const;
+	void				SetItemCustomization( item_definition_index_t unDefIndex, const SLoadoutCustomization &custom );
+
+	// The item in the local item list for a picked definition
+	CEconItemView		*GetSchemaItem( item_definition_index_t unDefIndex );
+
+	void				LoadLocalLoadout( void );
+	void				SaveLocalLoadout( void );
+	void				ResetLocalLoadout( void );
+	bool				EquipLocalPreset( equipped_class_t unClass, equipped_preset_t unPreset );
+	int					GetActiveLocalPreset( equipped_class_t unClass ) { return m_ActivePreset[unClass]; }
+
+	// Writes the active loadout as the "loadout" message sent to the server
+	void				WriteLoadoutToKV( KeyValues *pKV );
+
+	void				UpdateWeaponSkinRequest( void );
 	virtual ITexture	*GetWeaponSkinBaseLowRes( itemid_t nItemId, int iTeam ) const;
-
-	void				LoadLocalLoadout();
-	void				SaveLocalLoadout( bool bReset=false, bool bDefaultToGC=false );
-	bool				EquipLocalPreset(equipped_class_t unClass, equipped_preset_t unPreset);
-	int					GetActiveLocalPreset(equipped_class_t unClass) { return m_ActivePreset[unClass]; }
-
 #endif
-	void				EquipLocal(uint64 ulItemID, equipped_class_t unClass, equipped_slot_t unSlot);
-	void				UnequipLocal(uint64 ulItemID);
 
+	// Debugging
+	virtual void		DumpInventoryToConsole( bool bRoot );
 
 	static CEconItemView *GetFirstItemOfItemDef( item_definition_index_t nDefIndex, CPlayerInventory* pInventory = NULL );
 
-protected:
-	virtual void		SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
+private:
+	void				RebuildLoadoutView( int iClass, int iSlot );
+	static bool			IsValidLoadoutPosition( int iClass, int iSlot );
+
 #ifdef CLIENT_DLL
-	// Converts an old format inventory to the new format.
-	void				ConvertOldFormatInventoryToNew( void );
-
-	virtual void		PostSOUpdate( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void		SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-
-
-	void				VerifyChangedLoadoutsAreValid();
-	void				VerifyLoadoutItemsAreValid( int iClass );
+	void				ApplyActivePresetToClass( int iClass );
+	void				QueueWeaponSkinRequest( const CEconItemView *pItem );
 #endif
 
-	virtual void		OnHasNewItems();
-	virtual void		ValidateInventoryPositions( void );
+	SLoadoutEntry		m_LoadoutEntries[ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
+	CEconItemView		m_LoadoutViews[ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
+	bool				m_bLoadoutChanged[ TF_CLASS_COUNT ];
 
-	// Extracts the position that should be used to sort items in the inventory from the backend position.
-	// Necessary if your inventory packs a bunch of info into the position instead of using it just as a position.
-	virtual int			ExtractInventorySortPosition( uint32 iBackendPosition )
-	{ 
-		// Consider unack'd items as -1, so they get stacked up before the 0th slot item
-		if ( IsUnacknowledged(iBackendPosition) )
-			return -1;
-		return ExtractBackpackPositionFromBackend(iBackendPosition); 
-	}
-
-	virtual void		SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-
-#ifdef CLIENT_DLL
-private:
-	void				UpdateCachedServerLoadoutItems();
-	void				UpdateRealTFLoadoutItems();
-#endif // CLIENT_DLL
-
-protected:
-	// Global indices of the items in our inventory in the loadout slots
 #ifdef CLIENT_DLL
 	struct SkinRequest_t
 	{
@@ -131,21 +124,13 @@ protected:
 	};
 	CUtlVector< SkinRequest_t > m_vecWeaponSkinRequestList;
 
-
-	itemid_t		m_CachedServerLoadoutItems[ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
-
 	CUtlMap< itemid_t, ITexture* > m_CachedBaseTextureLowRes[ TF_TEAM_COUNT ];
 
-	int				m_ActivePreset[TF_CLASS_COUNT];
-	itemid_t		m_PresetItems[CEconItemSchema::kMaxItemPresetCount][TF_CLASS_COUNT][CLASS_LOADOUT_POSITION_COUNT];
-#ifdef CLIENT_DLL
-	itemid_t		m_RealTFLoadoutItems[ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
-#endif
+	int						m_ActivePreset[ TF_CLASS_COUNT ];
+	item_definition_index_t	m_PresetItems[ CEconItemSchema::kMaxItemPresetCount ][ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
 
+	CUtlMap< item_definition_index_t, SLoadoutCustomization > m_mapCustomizations;
 #endif // CLIENT_DLL
-	itemid_t		m_LoadoutItems[ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
-	bool			m_bLoadoutChanged[ TF_CLASS_COUNT ];
-	itemid_t		m_AccountLoadoutItems[ ACCOUNT_LOADOUT_POSITION_COUNT ];
 
 	friend class CTFInventoryManager;
 };
@@ -161,6 +146,9 @@ public:
 	~CTFInventoryManager();
 
 	virtual void		PostInit( void );
+
+	// Rebuilds everything derived from the item schema
+	void				OnItemSchemaChanged( void );
 
 #ifdef CLIENT_DLL
 	virtual CPlayerInventory *GeneratePlayerInventoryObject() const { return new CTFPlayerInventory; }
@@ -188,6 +176,17 @@ public:
 	virtual void		Update( float frametime ) OVERRIDE;
 
 	virtual bool		LoadPreset(equipped_class_t unClass, equipped_preset_t unPreset);
+
+	// Sends the local loadout to the server we're connected to, if any
+	void				SendLoadoutToServer( void );
+
+private:
+	void				UpdateLoadoutForServer( void );
+
+	bool				m_bLoadoutDirty;
+	bool				m_bWasInGame;
+
+public:
 #endif
 
 	// Returns the item data for the base item in the loadout slot for a given class
@@ -228,12 +227,10 @@ public:
 	// Try and equip the specified item in the specified class's loadout slot
 	bool				EquipItemInLoadout( int iClass, int iSlot, itemid_t iItemID );
 
-	// Fills out pList with all inventory items that could fit into the specified loadout slot for a given class
+	// Fills out pList with all items that could fit into the specified loadout slot for a given class
 	int					GetAllUsableItemsForSlot( int iClass, int iSlot, CUtlVector<CEconItemView*> *pList );
 
 	virtual int			GetBackpackPositionFromBackend( uint32 iBackendPosition ) { return ExtractBackpackPositionFromBackend(iBackendPosition); }
-
-	virtual void		UpdateInventoryEquippedState(CPlayerInventory *pInventory, uint64 ulItemID, equipped_class_t unClass, equipped_slot_t unSlot);
 
 private:
 	CTFPlayerInventory	m_LocalInventory;
