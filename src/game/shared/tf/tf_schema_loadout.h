@@ -29,6 +29,7 @@ struct SLoadoutCustomization
 
 	void Reset()
 	{
+		m_unVariantDef = INVALID_ITEM_DEF_INDEX;
 		m_unStyle = 0;
 		m_unPaintDef = INVALID_ITEM_DEF_INDEX;
 		m_unPaintKit = 0;
@@ -43,9 +44,12 @@ struct SLoadoutCustomization
 	bool operator!=( const SLoadoutCustomization &other ) const { return !( *this == other ); }
 
 	// Do any of the customizations require the "Upgradeable" variant of a stock item?
-	bool RequiresUpgradeableVariant() const { return m_unPaintKit != 0 || m_bAustralium || m_bFestive; }
+	bool RequiresUpgradeableVariant() const { return !HasVariant() && ( m_unPaintKit != 0 || m_bAustralium || m_bFestive ); }
 
-	style_index_t			m_unStyle;
+	bool HasVariant() const { return m_unVariantDef != INVALID_ITEM_DEF_INDEX; }
+
+	item_definition_index_t	m_unVariantDef;	// Reskin picked as a style of the definition, see TF_GetItemVariants()
+	style_index_t			m_unStyle;		// Style of the definition that is given (the reskin's, if one is picked)
 	item_definition_index_t	m_unPaintDef;	// Definition index of the paint can whose color is applied
 	uint32					m_unPaintKit;	// War paint proto definition index, 0 for none
 	float					m_flWear;		// War paint wear
@@ -78,12 +82,25 @@ struct SLoadoutEntry
 // Should this definition be listed in the loadout item picker?
 bool TF_IsSchemaItemSelectable( const CTFItemDefinition *pDef );
 
-// The definition that is actually given to the player for a pick + customizations.
-// Stock items are swapped for their "Upgradeable" variant when a customization needs it.
+// The definition that is actually given to the player for a pick + customizations. A picked
+// reskin is given instead of the definition, and stock items are swapped for their
+// "Upgradeable" variant when a customization needs it.
 const CTFItemDefinition *TF_GetCustomizedItemDef( const CTFItemDefinition *pDef, const SLoadoutCustomization &custom );
 
-// Customization capabilities of a picked definition
+// Weapons that only reskin a definition, offered as its styles. Listed in the "mod_loadout"
+// block of the item schema. Pass a class to only get the reskins that class can use.
+void TF_GetItemVariants( const CTFItemDefinition *pDef, int iClass, CUtlVector< const CTFItemDefinition * > &vecVariants );
+bool TF_IsItemVariantOf( const CTFItemDefinition *pDef, item_definition_index_t unVariantDef );
+
+// Weapons with a war paint built in
+bool TF_IsPrePaintedItem( const CTFItemDefinition *pDef );
+
+// The definition to check customization capabilities against: the picked reskin, if any
+const CTFItemDefinition *TF_GetCustomizationTarget( const CTFItemDefinition *pDef, const SLoadoutCustomization &custom );
+
+// Customization capabilities of a picked definition (or picked reskin)
 bool TF_CanSelectItemStyle( const CTFItemDefinition *pDef );
+bool TF_HasItemStyleChoices( const CTFItemDefinition *pDef, int iClass );	// Own styles, Australium or reskins
 bool TF_CanPaintItem( const CTFItemDefinition *pDef );
 bool TF_CanWarPaintItem( const CTFItemDefinition *pDef );
 bool TF_CanAustraliumItem( const CTFItemDefinition *pDef );

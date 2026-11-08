@@ -9,10 +9,10 @@
 #include "class_loadout_panel.h"
 #include "c_tf_player.h"
 #include "vgui_controls/CheckButton.h"
+#include "vgui_controls/MenuItem.h"
 #include "tf_item_system.h"
 #include "loadout_preset_panel.h"
 #include "econ_item_description.h"
-#include "item_style_select_dialog.h"
 #include "vgui/IInput.h"
 #include "vgui_controls/PanelListPanel.h"
 #include "vgui/ILocalize.h"
@@ -144,14 +144,11 @@ CLoadoutItemOptionsPanel::CLoadoutItemOptionsPanel( Panel *parent, const char *p
 	m_pListPanel = new vgui::PanelListPanel( this, "PanelListPanel" );
 	m_pListPanel->SetFirstColumnWidth( 0 );
 
-	m_pSetStyleButton = new CExButton( m_pListPanel, "SetStyleButton", "#TF_Item_SelectStyle", this, "set_style" );
+	m_pSetStyleButton = new CExButton( m_pListPanel, "SetStyleButton", "#TF_Item_SelectStyle", this, "style_menu" );
 	m_pPaintButton = new CExButton( m_pListPanel, "PaintButton", "#TF_Loadout_Paint", this, "paint_menu" );
 	m_pWarPaintButton = new CExButton( m_pListPanel, "WarPaintButton", "#TF_Loadout_WarPaint", this, "warpaint_menu" );
 	m_pWearButton = new CExButton( m_pListPanel, "WearButton", "#TF_Loadout_Wear", this, "wear_menu" );
 	m_pRandomPatternButton = new CExButton( m_pListPanel, "RandomPatternButton", "#TF_Loadout_RandomPattern", this, "random_pattern" );
-	m_pAustraliumCheckButton = new vgui::CheckButton( m_pListPanel, "AustraliumCheckButton", "#TF_Loadout_Australium" );
-	m_pAustraliumCheckButton->SetCommand( "toggle_australium" );
-	m_pAustraliumCheckButton->AddActionSignalTarget( this );
 	m_pFestiveCheckButton = new vgui::CheckButton( m_pListPanel, "FestiveCheckButton", "#TF_Loadout_Festive" );
 	m_pFestiveCheckButton->SetCommand( "toggle_festive" );
 	m_pFestiveCheckButton->AddActionSignalTarget( this );
@@ -229,11 +226,103 @@ vgui::Menu *CLoadoutItemOptionsPanel::CreateOptionsMenu( void )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Adds a definition's styles to the style menu, checking the current one
+//-----------------------------------------------------------------------------
+static void AddStyleMenuItems( vgui::Menu *pMenu, vgui::Panel *pTarget, const CTFItemDefinition *pDef, const char *pszCommandPrefix, const wchar_t *pwszPrefix, bool bCurrent, style_index_t unCurrentStyle )
+{
+	// A definition without styles to pick is a single entry, named by the prefix
+	if ( !TF_CanSelectItemStyle( pDef ) )
+	{
+		const int iItem = pMenu->AddCheckableMenuItem( "Style", pwszPrefix, CFmtStr( "%s0", pszCommandPrefix ), pTarget );
+		pMenu->GetMenuItem( iItem )->SetChecked( bCurrent );
+		return;
+	}
+
+	for ( style_index_t i = 0; i < pDef->GetNumStyles(); i++ )
+	{
+		const CEconStyleInfo *pStyle = pDef->GetStyleInfo( i );
+		if ( !pStyle || !pStyle->IsSelectable() )
+			continue;
+
+		const wchar_t *pwszStyle = g_pVGuiLocalize->Find( pStyle->GetName() );
+		wchar_t wszLabel[ 256 ];
+		if ( pwszPrefix )
+		{
+			V_snwprintf( wszLabel, ARRAYSIZE( wszLabel ), L"%ls (%ls)", pwszPrefix, pwszStyle ? pwszStyle : L"?" );
+		}
+		else
+		{
+			V_wcsncpy( wszLabel, pwszStyle ? pwszStyle : L"?", sizeof( wszLabel ) );
+		}
+
+		const int iItem = pMenu->AddCheckableMenuItem( "Style", wszLabel, CFmtStr( "%s%d", pszCommandPrefix, i ), pTarget );
+		pMenu->GetMenuItem( iItem )->SetChecked( bCurrent && unCurrentStyle == i );
+	}
+}
+
+// The name a reskin is listed under. Pre-painted weapons are named after their war paint.
+static const wchar_t *GetVariantMenuName( const CTFItemDefinition *pVariantDef )
+{
+	uint32 unPaintKit = 0;
+	if ( TF_IsPrePaintedItem( pVariantDef ) && GetPaintKitDefIndex( pVariantDef, &unPaintKit ) )
+	{
+		const CPaintKitDefinition *pPaintKit = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, unPaintKit ) ) );
+		const wchar_t *pwszName = pPaintKit ? g_pVGuiLocalize->Find( pPaintKit->GetDescriptionToken() ) : NULL;
+		if ( pwszName )
+			return pwszName;
+	}
+
+	const wchar_t *pwszName = g_pVGuiLocalize->Find( pVariantDef->GetItemBaseName() );
+	return pwszName ? pwszName : L"?";
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Styles of the picked item: its own styles, Australium, then its reskins
+//-----------------------------------------------------------------------------
+void CLoadoutItemOptionsPanel::OpenStyleMenu( void )
+{
+	const CTFItemDefinition *pDef = GetPickedItemDef();
+	if ( !pDef )
+		return;
+
+	const SLoadoutCustomization custom = GetCustomization();
+	vgui::Menu *pMenu = CreateOptionsMenu();
+
+	// The definition's own styles, on the version given without a reskin or Australium
+	SLoadoutCustomization ownCustom = custom;
+	ownCustom.m_unVariantDef = INVALID_ITEM_DEF_INDEX;
+	ownCustom.m_bAustralium = false;
+	const wchar_t *pwszName = g_pVGuiLocalize->Find( pDef->GetItemBaseName() );
+	AddStyleMenuItems( pMenu, this, TF_GetCustomizedItemDef( pDef, ownCustom ), "style_", TF_CanSelectItemStyle( TF_GetCustomizedItemDef( pDef, ownCustom ) ) ? NULL : ( pwszName ? pwszName : L"?" ),
+		!custom.HasVariant() && !custom.m_bAustralium, custom.m_unStyle );
+
+	if ( TF_CanAustraliumItem( pDef ) )
+	{
+		const int iItem = pMenu->AddCheckableMenuItem( "Australium", "#TF_Loadout_Australium", "style_australium", this );
+		pMenu->GetMenuItem( iItem )->SetChecked( custom.m_bAustralium );
+	}
+
+	CUtlVector< const CTFItemDefinition * > vecVariants;
+	TF_GetItemVariants( pDef, m_iCurrentClassIndex, vecVariants );
+	FOR_EACH_VEC( vecVariants, i )
+	{
+		const CTFItemDefinition *pVariantDef = vecVariants[i];
+		AddStyleMenuItems( pMenu, this, pVariantDef, CFmtStr( "variant_%d_", pVariantDef->GetDefinitionIndex() ), GetVariantMenuName( pVariantDef ),
+			custom.m_unVariantDef == pVariantDef->GetDefinitionIndex(), custom.m_unStyle );
+	}
+
+	vgui::Menu::PlaceContextMenu( this, pMenu );
+}
+
+//-----------------------------------------------------------------------------
 void CLoadoutItemOptionsPanel::OpenPaintMenu( void )
 {
 	const CTFItemDefinition *pDef = GetPickedItemDef();
 	if ( !pDef )
 		return;
+
+	// Paint applies to the picked reskin, if any
+	const CTFItemDefinition *pTarget = TF_GetCustomizationTarget( pDef, GetCustomization() );
 
 	vgui::Menu *pMenu = CreateOptionsMenu();
 	pMenu->AddMenuItem( "NoPaint", "#TF_Loadout_NoPaint", "paint_none", this );
@@ -241,7 +330,7 @@ void CLoadoutItemOptionsPanel::OpenPaintMenu( void )
 	const CUtlVector< const CTFItemDefinition * > &vecPaints = TF_GetPaintDefinitions();
 	FOR_EACH_VEC( vecPaints, i )
 	{
-		if ( !CEconSharedToolSupport::ToolCanApplyToDefinition( vecPaints[i], pDef ) )
+		if ( !CEconSharedToolSupport::ToolCanApplyToDefinition( vecPaints[i], pTarget ) )
 			continue;
 
 		const wchar_t *pwszName = g_pVGuiLocalize->Find( vecPaints[i]->GetItemBaseName() );
@@ -261,8 +350,8 @@ void CLoadoutItemOptionsPanel::OpenWarPaintMenu( void )
 	vgui::Menu *pMenu = CreateOptionsMenu();
 	pMenu->AddMenuItem( "NoWarPaint", "#TF_Loadout_NoWarPaint", "warpaint_none", this );
 
-	// War paints are applied to the "Upgradeable" variant of stock weapons
-	SLoadoutCustomization paintedCustom;
+	// War paints are applied to the "Upgradeable" variant of stock weapons, or the picked reskin
+	SLoadoutCustomization paintedCustom = GetCustomization();
 	paintedCustom.m_unPaintKit = 1;
 	const CTFItemDefinition *pVariantDef = TF_GetCustomizedItemDef( pDef, paintedCustom );
 
@@ -298,13 +387,26 @@ void CLoadoutItemOptionsPanel::OnCommand( const char *command )
 {
 	SLoadoutCustomization custom = GetCustomization();
 
-	if ( FStrEq( command, "set_style" ) )
+	if ( FStrEq( command, "style_menu" ) )
 	{
-		CStyleSelectDialog *pStyle = vgui::SETUP_PANEL( new CStyleSelectDialog( GetParent(), GetItem() ) );
-		if ( pStyle )
-		{
-			pStyle->Show();
-		}
+		OpenStyleMenu();
+	}
+	else if ( !V_strncmp( command, "style_", 6 ) )
+	{
+		// "style_<style>" picks a style of the definition itself, "style_australium" its gold style
+		custom.m_unVariantDef = INVALID_ITEM_DEF_INDEX;
+		custom.m_bAustralium = FStrEq( command + 6, "australium" );
+		custom.m_unStyle = custom.m_bAustralium ? 0 : (style_index_t)V_atoi( command + 6 );
+		ApplyCustomization( custom );
+	}
+	else if ( !V_strncmp( command, "variant_", 8 ) )
+	{
+		// "variant_<definition>_<style>" picks a reskin
+		const char *pszStyle = V_strstr( command + 8, "_" );
+		custom.m_unVariantDef = (item_definition_index_t)V_atoi( command + 8 );
+		custom.m_unStyle = pszStyle ? (style_index_t)V_atoi( pszStyle + 1 ) : 0;
+		custom.m_bAustralium = false;
+		ApplyCustomization( custom );
 	}
 	else if ( FStrEq( command, "paint_menu" ) )
 	{
@@ -357,14 +459,6 @@ void CLoadoutItemOptionsPanel::OnCommand( const char *command )
 		custom.m_unSeed = ( (uint64)RandomInt( 0, INT_MAX ) << 32 ) | (uint32)RandomInt( 0, INT_MAX );
 		ApplyCustomization( custom );
 	}
-	else if ( FStrEq( command, "toggle_australium" ) )
-	{
-		custom.m_bAustralium = m_pAustraliumCheckButton->IsSelected();
-		if ( custom.m_bAustralium != GetCustomization().m_bAustralium )
-		{
-			ApplyCustomization( custom );
-		}
-	}
 	else if ( FStrEq( command, "toggle_festive" ) )
 	{
 		custom.m_bFestive = m_pFestiveCheckButton->IsSelected();
@@ -407,7 +501,7 @@ void CLoadoutItemOptionsPanel::UpdateItemOptionsUI()
 	m_pListPanel->RemoveAll();
 
 	vgui::Panel *pControls[] = { m_pSetStyleButton, m_pPaintButton, m_pWarPaintButton, m_pWearButton, m_pRandomPatternButton,
-								 m_pAustraliumCheckButton, m_pFestiveCheckButton, m_pResetButton };
+								 m_pFestiveCheckButton, m_pResetButton };
 	for ( vgui::Panel *pControl : pControls )
 	{
 		pControl->SetVisible( false );
@@ -424,34 +518,34 @@ void CLoadoutItemOptionsPanel::UpdateItemOptionsUI()
 			m_pListPanel->AddItem( NULL, pControl );
 		};
 
-		if ( TF_CanSelectItemStyle( TF_GetCustomizedItemDef( pDef, custom ) ) && !custom.m_bAustralium )
+		// Paint, war paint and festive apply to the picked reskin, if any
+		const CTFItemDefinition *pTarget = TF_GetCustomizationTarget( pDef, custom );
+
+		if ( TF_HasItemStyleChoices( pDef, m_iCurrentClassIndex ) )
 		{
 			AddControl( m_pSetStyleButton );
 		}
 
-		if ( TF_CanPaintItem( pDef ) )
+		if ( TF_CanPaintItem( pTarget ) )
 		{
 			AddControl( m_pPaintButton );
 		}
 
-		if ( TF_CanWarPaintItem( pDef ) )
+		// War paint stays listed, but disabled, for styles that can't be war painted
+		const bool bCanWarPaint = TF_CanWarPaintItem( pTarget ) && !custom.m_bAustralium;
+		if ( bCanWarPaint || TF_CanWarPaintItem( pDef ) )
 		{
+			m_pWarPaintButton->SetEnabled( bCanWarPaint );
 			AddControl( m_pWarPaintButton );
-
-			if ( custom.m_unPaintKit != 0 )
-			{
-				AddControl( m_pWearButton );
-				AddControl( m_pRandomPatternButton );
-			}
 		}
 
-		if ( TF_CanAustraliumItem( pDef ) )
+		if ( ( bCanWarPaint && custom.m_unPaintKit != 0 ) || TF_IsPrePaintedItem( pTarget ) )
 		{
-			m_pAustraliumCheckButton->SetSelected( custom.m_bAustralium );
-			AddControl( m_pAustraliumCheckButton );
+			AddControl( m_pWearButton );
+			AddControl( m_pRandomPatternButton );
 		}
 
-		if ( TF_CanFestivizeItem( pDef ) )
+		if ( TF_CanFestivizeItem( pTarget ) )
 		{
 			m_pFestiveCheckButton->SetSelected( custom.m_bFestive );
 			AddControl( m_pFestiveCheckButton );
@@ -694,7 +788,7 @@ void CClassLoadoutPanel::PerformLayout( void )
 
 				CEconItemView *pItemData = TFInventoryManager()->GetItemInLoadoutForClass( m_iCurrentClassIndex, i );
 				// Enable or disable the item options button for this item model panel
-				pItemOptionsPanel->SetVisible( !m_bInTauntLoadoutMode && AnyOptionsAvailableForItem( pItemData ) );
+				pItemOptionsPanel->SetVisible( !m_bInTauntLoadoutMode && AnyOptionsAvailableForItem( pItemData, m_iCurrentClassIndex ) );
 				pItemOptionsPanel->SetCommand( CFmtStr( "options%d", i ) );
 			}
 		}
@@ -1191,7 +1285,7 @@ void CClassLoadoutPanel::SetOptionsButtonText( int nIndex, const char* pszText )
 //-----------------------------------------------------------------------------
 // Purpose: Return if the passed in item has any options
 //-----------------------------------------------------------------------------
-bool CClassLoadoutPanel::AnyOptionsAvailableForItem( const CEconItemView *pItem )
+bool CClassLoadoutPanel::AnyOptionsAvailableForItem( const CEconItemView *pItem, int iClass )
 {
 	if ( !pItem || !pItem->IsValid() )
 		return false;
@@ -1205,11 +1299,11 @@ bool CClassLoadoutPanel::AnyOptionsAvailableForItem( const CEconItemView *pItem 
 		return false;
 
 	const SLoadoutCustomization &custom = TFInventoryManager()->GetLocalTFInventory()->GetItemCustomization( pDef->GetDefinitionIndex() );
-	return TF_CanSelectItemStyle( TF_GetCustomizedItemDef( pDef, custom ) )
-		|| TF_CanPaintItem( pDef )
+	const CTFItemDefinition *pTarget = TF_GetCustomizationTarget( pDef, custom );
+	return TF_HasItemStyleChoices( pDef, iClass )
+		|| TF_CanPaintItem( pTarget )
 		|| TF_CanWarPaintItem( pDef )
-		|| TF_CanAustraliumItem( pDef )
-		|| TF_CanFestivizeItem( pDef )
+		|| TF_CanFestivizeItem( pTarget )
 		|| !custom.IsDefault();
 }
 
