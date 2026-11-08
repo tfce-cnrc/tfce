@@ -422,7 +422,8 @@ void TF_BuildItemViewForEntry( const SLoadoutEntry &entry, CEconItemView *pView 
 		return;
 
 	const CTFItemDefinition *pDef = TF_GetCustomizedItemDef( pPickedDef, entry.m_Custom );
-	pView->Init( pDef->GetDefinitionIndex(), AE_USE_SCRIPT_VALUE, 1, 0 );
+	// Items have no quality or level. Stock items keep the quality that marks them as stock.
+	pView->Init( pDef->GetDefinitionIndex(), pDef->IsBaseItem() ? AE_NORMAL : AE_UNIQUE, 1, 0 );
 	pView->SetItemID( TF_GetSchemaItemID( entry.m_unDefIndex, entry.m_Custom ) );
 
 	const SLoadoutCustomization &custom = entry.m_Custom;
