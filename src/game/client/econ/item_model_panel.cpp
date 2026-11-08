@@ -2700,16 +2700,14 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 		uint8 nRarity = m_ItemData.GetRarity();
 		const char* pszRarityColor = GetItemSchema()->GetRarityColor( nRarity );
 
-		// Set the name to the quality color
-		// Rarity Econ Colorization
-		EEconItemQuality eQuality = (EEconItemQuality)m_ItemData.GetItemQuality();
-		if ( pszRarityColor && ( eQuality != AE_SELFMADE ) && ( eQuality != AE_UNUSUAL ) )
+		// Items have no quality. War paints color the name by grade, everything else uses one color.
+		if ( pszRarityColor )
 		{
 			m_pItemNameLabel->SetColorStr( pszRarityColor );
 		}
 		else 
 		{
-			const char *pszQualityColorString = EconQuality_GetColorString( eQuality );
+			const char *pszQualityColorString = EconQuality_GetColorString( AE_UNIQUE );
 			if ( m_ItemData.IsValid() && !m_bStandardTextColor && pszQualityColorString )
 			{
 				m_pItemNameLabel->SetColorStr( pszQualityColorString );

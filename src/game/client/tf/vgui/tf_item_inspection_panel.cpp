@@ -917,20 +917,6 @@ void CTFItemInspectionPanel::UpdateItemFromControls()
 	FindAndAddAttributeTo( m_pItemViewData, &tempItem, pAttrib_WeaponAllowInspect, 1, true );
 	FindAndAddAttributeTo( m_pItemViewData, &tempItem, pAttr_Particle, 0, false );
 
-	// copy strange
-	if ( m_pItemViewData->GetQuality() == AE_STRANGE || m_pItemViewData->GetItemQuality() == AE_STRANGE )
-	{
-		tempItem.SetItemQuality( AE_STRANGE );
-	}
-	else
-	{
-		// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
-		for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-		{
-			FindAndAddAttributeTo( m_pItemViewData, &tempItem, GetKillEaterAttr_Score( i ), 0, false );
-		}
-	}
-
 	// UI custom attrs
 	static CSchemaAttributeDefHandle pAttrDef_PaintKitProtoDefIndex( "paintkit_proto_def_index" );
 	static CSchemaAttributeDefHandle pAttrDef_PaintKitWear( "set_item_texture_wear" );

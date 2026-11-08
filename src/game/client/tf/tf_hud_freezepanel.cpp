@@ -447,7 +447,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 					bool bShowItem = false;
 					if ( pWeapon )
 					{
-						bShowItem = pWeapon->GetAttributeContainer()->GetItem()->GetItemQuality() != AE_NORMAL;
+						bShowItem = pWeapon->GetAttributeContainer()->GetItem()->GetStaticData() && !pWeapon->GetAttributeContainer()->GetItem()->GetStaticData()->IsBaseItem();
 						if ( bShowItem )
 						{
 							CTFStatPanel *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
