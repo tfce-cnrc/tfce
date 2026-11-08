@@ -9,6 +9,7 @@
 #include "tf_classdata.h"
 #include "ammodef.h"
 #include "KeyValues.h"
+#include "tf_item_schema_network.h"
 #include "tf_weaponbase.h"
 #include "tf_weaponbase_gun.h"
 #include "tier0/icommandline.h"
@@ -12604,6 +12605,10 @@ void CTFGameRules::ClientCommandKeyValues( edict_t *pEntity, KeyValues *pKeyValu
 		else if ( FStrEq( pszCommand, "loadout" ) )
 		{
 			pTFPlayer->ReceiveLoadout( pKeyValues );
+		}
+		else if ( FStrEq( pszCommand, TF_ITEM_SCHEMA_ACK_COMMAND ) )
+		{
+			TF_HandleItemSchemaAck( pTFPlayer, pKeyValues );
 		}
 		else
 		{

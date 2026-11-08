@@ -1,11 +1,17 @@
 //
 // Purpose: Sends the server's item schema to clients.
 //
-//			The server publishes its LZMA compressed items_game.txt in the
-//			"ItemSchema" string table: one entry per chunk ("0", "1", ...)
-//			followed by a "header" entry. Clients whose schema version differs
-//			from the server's apply the received schema before entities are
-//			created, and go back to their local schema after disconnecting.
+//			The schema is too large to go out with the string table baselines
+//			a client receives while connecting, so the server only publishes
+//			a small header (schema version and compressed size) in the
+//			"ItemSchema" string table.
+//
+//			A client whose schema version differs applies a cached copy of
+//			that version before entities are created. Without one, it asks
+//			the server for the LZMA compressed schema once it's in game,
+//			receives it as reliable user messages a window at a time, caches
+//			it and reconnects to use it. Clients go back to their local
+//			schema after disconnecting.
 //
 //=============================================================================
 
@@ -16,22 +22,30 @@
 #endif
 
 class INetworkStringTable;
+class KeyValues;
+class CTFPlayer;
 
 #define TF_ITEM_SCHEMA_TABLE_NAME		"ItemSchema"
-#define TF_ITEM_SCHEMA_TABLE_SIZE		512			// Max number of chunks, must be a power of two
-#define TF_ITEM_SCHEMA_CHUNK_SIZE		8192		// Bytes of compressed schema per chunk
+#define TF_ITEM_SCHEMA_TABLE_SIZE		4			// Must be a power of two
 #define TF_ITEM_SCHEMA_HEADER_NAME		"header"
+
+#define TF_ITEM_SCHEMA_MESSAGE			"ItemSchemaData"
+#define TF_ITEM_SCHEMA_ACK_COMMAND		"item_schema_ack"
+#define TF_ITEM_SCHEMA_CHUNK_SIZE		240			// Bytes of compressed schema per user message (255 max with our fields)
+#define TF_ITEM_SCHEMA_WINDOW_SIZE		( TF_ITEM_SCHEMA_CHUNK_SIZE * 64 )	// Bytes sent per acknowledgement
 
 struct SItemSchemaNetHeader
 {
 	uint32 m_unVersion;				// CEconItemSchema::GetVersion() of the server's schema
-	uint32 m_unCompressedSize;		// Total size of all chunks
-	uint32 m_unChunkCount;
+	uint32 m_unCompressedSize;		// Size of the LZMA compressed schema
 };
 
 #ifdef GAME_DLL
-// Creates and fills the string table. Must be called from CreateNetworkStringTables().
+// Creates the string table and publishes the header. Must be called from CreateNetworkStringTables().
 void TF_CreateItemSchemaStringTable( void );
+
+// Handles a client asking for (the next window of) the compressed schema
+void TF_HandleItemSchemaAck( CTFPlayer *pPlayer, KeyValues *pKeyValues );
 #endif
 
 #ifdef CLIENT_DLL
@@ -42,7 +56,8 @@ void TF_InstallItemSchemaStringTable( INetworkStringTable *pTable );
 // game systems' LevelInitPreEntity so items are precached from the right schema.
 void TF_ApplyPendingItemSchema( void );
 
-// Returns to the local schema once we're no longer connected to a server that sent one
+// Requests a schema we don't have once in game, and returns to the local schema
+// once we're no longer connected to a server that sent one
 void TF_UpdateItemSchemaConnectionState( void );
 #endif
 
