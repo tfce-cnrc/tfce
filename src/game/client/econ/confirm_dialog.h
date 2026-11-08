@@ -129,24 +129,6 @@ private:
 	bool	m_bPlayedSound;
 };
 
-// A dialog with an upgrade button that takes them to the mann co store
-class CTFUpgradeBoxDialog : public CTFMessageBoxDialog
-{
-	DECLARE_CLASS_SIMPLE( CTFUpgradeBoxDialog, CTFMessageBoxDialog );
-public:
-	CTFUpgradeBoxDialog( const char *pTitle, const char *pText, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent ) 
-		:  CTFMessageBoxDialog( pTitle, pText, pConfirmBtnText, callback, parent ) {}
-
-	CTFUpgradeBoxDialog( const char *pTitle, const wchar_t *pText, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent )
-		:  CTFMessageBoxDialog( pTitle, pText, pConfirmBtnText, callback, parent ) {}
-
-	virtual const char *GetResFile()
-	{
-		return "Resource/UI/UpgradeBoxDialog.res";
-	}
-	virtual void OnCommand( const char *command );
-};
-
 
 // An implementation of the Confirm Dialog with a persistant "opt out" checkbox stored via ConVar
 class CTFGenericConfirmOptOutDialog : public CTFGenericConfirmDialog
@@ -203,25 +185,6 @@ CTFReviveDialog *ShowRevivePrompt( CBaseEntity *pOwner,
 								   void *pContext = NULL );
 
 
-// A generic message dialog, which is just a generic confirm dialog w/o the cancel button
-class CEconRequirementDialog : public CTFGenericConfirmDialog
-{
-	DECLARE_CLASS_SIMPLE( CEconRequirementDialog, CTFGenericConfirmDialog );
-public:
-	CEconRequirementDialog( const char *pTitle, const char *pTextKey, const char *pItemDefName );
-
-	virtual const char *GetResFile() OVERRIDE;
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void PerformLayout() OVERRIDE;
-
-	CSchemaItemDefHandle m_hItemDef;
-
-private:
-
-	class CCyclingAdContainerPanel* m_pItemAd;
-};
-
-void ShowEconRequirementDialog( const char *pTitle, const char *pText, const char *pItemDefName );
 #endif // TF_CLIENT_DLL
 
 //-----------------------------------------------------------------------------
@@ -237,8 +200,6 @@ CTFGenericConfirmDialog *ShowConfirmDialog( const char *pTitle, const char *pTex
 CTFMessageBoxDialog *ShowMessageBox( const char *pTitle, const char *pText, const char *pConfirmBtnText = "#GameUI_OK", GenericConfirmDialogCallback callback = NULL, vgui::Panel *parent = NULL, void *pContext = NULL );
 CTFMessageBoxDialog *ShowMessageBox( const char *pTitle, const wchar_t *pText, const char *pConfirmBtnText = "#GameUI_OK", GenericConfirmDialogCallback callback = NULL, vgui::Panel *parent = NULL, void *pContext = NULL );
 CTFMessageBoxDialog *ShowMessageBox( const char *pTitle, const char *pText, KeyValues *pKeyValues, const char *pConfirmBtnText = "#GameUI_OK", GenericConfirmDialogCallback callback = NULL, vgui::Panel *parent = NULL, void *pContext = NULL );
-CTFMessageBoxDialog *ShowUpgradeMessageBox( const char *pTitle, const char *pText );
-CTFMessageBoxDialog *ShowUpgradeMessageBox( const char *pTitle, const char *pText, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent = NULL, void *pContext = NULL );
 
 //-----------------------------------------------------------------------------
 CTFMessageBoxDialogWithSound *ShowMessageBoxWithSound( const char *pTitle, const char *pText, const char *pszSound, float flDelay = 0.0, const char *pConfirmBtnText = "#GameUI_OK", GenericConfirmDialogCallback callback = NULL, vgui::Panel *parent = NULL, void *pContext = NULL );
