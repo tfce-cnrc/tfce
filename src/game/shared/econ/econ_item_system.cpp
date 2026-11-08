@@ -424,22 +424,15 @@ bool IDelayedSchemaData::InitializeSchemaInternal( CEconItemSchema *pItemSchema,
 			Warning( "%s\n", vecErrors[nError].Get() );
 		}
 
-		// Try to fall-back to the local copy.
+		// Try to fall-back to the local copy, loaded the same way as at startup.
 		Msg( "Falling back to item schema from local file.\n" );
-		KeyValuesAD pItemsGameKV( "ItemsGameFile" );
-		if ( pItemsGameKV->LoadFromFile( g_pFullFileSystem, "scripts/items/items_game.txt", "GAME" ) )
+		vecErrors.Purge();
+		bSuccess = pItemSchema->BInit( "scripts/items/items_game.txt", "GAME", &vecErrors );
+		if ( !bSuccess )
 		{
-			CUtlBuffer buffer;
-			pItemsGameKV->WriteAsBinary( buffer );
-
-			vecErrors.PurgeAndDeleteElements();
-			bSuccess = pItemSchema->BInitBinaryBuffer( buffer, &vecErrors );
-			if ( !bSuccess )
+			FOR_EACH_VEC( vecErrors, nError )
 			{
-				FOR_EACH_VEC( vecErrors, nError )
-				{
-					Warning( "%s\n", vecErrors[ nError ].Get() );
-				}
+				Warning( "%s\n", vecErrors[ nError ].Get() );
 			}
 		}
 	}
