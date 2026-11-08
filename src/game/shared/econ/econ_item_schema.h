@@ -2401,6 +2401,9 @@ public:
 	CSHA		GetSchemaSHA() const { return m_schemaSHA; }
 	uint32		GetResetCount() const { return m_unResetCount; }
 
+	// The schema's KeyValues, for blocks the schema itself doesn't parse
+	KeyValues	*GetRawDefinition() const { return m_pKVRawDefinition; }
+
 	// Dump the schema for debug purposes
 	bool		DumpItems ( const char *fileName, const char *pathID = NULL );
 
