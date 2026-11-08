@@ -9,14 +9,16 @@
 #include "class_loadout_panel.h"
 #include "c_tf_player.h"
 #include "vgui_controls/CheckButton.h"
-#include "econ_gcmessages.h"
-#include "gc_clientsystem.h"
 #include "tf_item_system.h"
 #include "loadout_preset_panel.h"
 #include "econ_item_description.h"
 #include "item_style_select_dialog.h"
 #include "vgui/IInput.h"
 #include "vgui_controls/PanelListPanel.h"
+#include "vgui/ILocalize.h"
+#include "econ_item_tools.h"
+#include "econ_paintkit.h"
+#include "tf_proto_script_obj_def.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
@@ -25,71 +27,6 @@ extern ConVar tf_respawn_on_loadoutchanges;
 
 ConVar tf_show_preset_explanation_in_class_loadout( "tf_show_preset_explanation_in_class_loadout", "1", FCVAR_HIDDEN | FCVAR_CLIENTDLL | FCVAR_ARCHIVE );
 ConVar tf_show_taunt_explanation_in_class_loadout( "tf_show_taunt_explanation_in_class_loadout", "1", FCVAR_HIDDEN | FCVAR_CLIENTDLL | FCVAR_ARCHIVE );
-
-void ParticleSlider_UpdateRequest( int iLoadoutPosition, float value )
-{
-	CClassLoadoutPanel *pPanel = g_pClassLoadoutPanel;
-	if ( !pPanel )
-		return;
-
-	CEconItemView *pHat = pPanel->GetItemInSlot( iLoadoutPosition );
-	if ( !pHat )
-		return;
-
-	// does this hat even have a particle effect
-	static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
-	uint32 iHasEffect = 0;
-	if ( !pHat->FindAttribute( pAttrDef_AttachParticleEffect, &iHasEffect ) )
-		return;
-
-	// Check for use head toggle
-	static CSchemaAttributeDefHandle pAttrDef_UseHeadOrigin( "particle effect use head origin" );
-	uint32 iUseHead = 0;
-	if ( !pHat->FindAttribute( pAttrDef_UseHeadOrigin, &iUseHead ) || iUseHead == 0 )
-		return;
-
-	// Look for the attribute and request to change it
-	static CSchemaAttributeDefHandle pAttrDef_VerticalOffset( "particle effect vertical offset" );
-	uint32 iOffSet = 0;
-	if ( !pHat->FindAttribute( pAttrDef_VerticalOffset, &iOffSet ) && value == 0 )
-	{
-		return;
-	}
-	else
-	{
-		const float& flAttrValue = (float&)iOffSet;
-		if ( value == flAttrValue )
-			return; // no change do nothing
-	}
-
-	// Send a message to the GC to request a change
-	GCSDK::CProtoBufMsg<CMsgSetItemEffectVerticalOffset> msg( k_EMsgGCSetItemEffectVerticalOffset );
-	msg.Body().set_item_id( pHat->GetItemID() );
-	msg.Body().set_offset( value );
-	GCClientSystem()->BSendMessage( msg );
-}
-
-void HatOffset_Callback( IConVar *pConVar, char const *pOldString, float flOldValue )
-{
-	ConVarRef cVarRef( pConVar );
-	ParticleSlider_UpdateRequest( LOADOUT_POSITION_HEAD, cVarRef.GetFloat() );
-}
-ConVar tf_hat_effect_offset( "tf_hat_effect_offset", "0", FCVAR_HIDDEN, "Adjust the position of the unusual effect for your hat.", true, -8.0f, true, 8.0f, HatOffset_Callback );
-
-void Misc1Offset_Callback( IConVar *pConVar, char const *pOldString, float flOldValue )
-{
-	ConVarRef cVarRef( pConVar );
-	ParticleSlider_UpdateRequest( LOADOUT_POSITION_MISC, cVarRef.GetFloat() );
-}
-ConVar tf_misc1_effect_offset( "tf_misc1_effect_offset", "0", FCVAR_HIDDEN, "Adjust the position of the unusual effect for your hat.", true, -8.0f, true, 8.0f, Misc1Offset_Callback );
-
-void Misc2Offset_Callback( IConVar *pConVar, char const *pOldString, float flOldValue )
-{
-	ConVarRef cVarRef( pConVar );
-	ParticleSlider_UpdateRequest( LOADOUT_POSITION_MISC2, cVarRef.GetFloat() );
-}
-ConVar tf_misc2_effect_offset( "tf_misc2_effect_offset", "0", FCVAR_HIDDEN, "Adjust the position of the unusual effect for your hat.", true, -8.0f, true, 8.0f, Misc2Offset_Callback );
-
 
 // Hacky solution to different classes wanting different slots visible in their loadouts, and in different positions
 struct LoadoutPanelPositioningInstance
@@ -195,24 +132,30 @@ const LoadoutPanelPositioningInstance *g_VisibleLoadoutSlotsPerClass[] =
 COMPILE_TIME_ASSERT( ARRAYSIZE( g_VisibleLoadoutSlotsPerClass ) == TF_LAST_NORMAL_CLASS );
 
 //-----------------------------------------------------------------------------
-// Particle Effect Slider
+// Item customization options: style, paint, war paint, Australium and festive
 //-----------------------------------------------------------------------------
+static const float s_flWearLevels[] = { 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
+
 CLoadoutItemOptionsPanel::CLoadoutItemOptionsPanel( Panel *parent, const char *pName ) : vgui::EditablePanel( parent, pName )
 {
-	m_pHatParticleSlider = NULL;
-	m_pHatParticleUseHeadButton = NULL;
-
 	m_iCurrentClassIndex = -1;
 	m_eItemSlot = LOADOUT_POSITION_INVALID;
 
 	m_pListPanel = new vgui::PanelListPanel( this, "PanelListPanel" );
 	m_pListPanel->SetFirstColumnWidth( 0 );
-	m_pHatParticleSlider = new CCvarSlider( m_pListPanel, "HatParticleSlider" );
-	m_pHatParticleSlider->AddActionSignalTarget( this );
-	m_pHatParticleUseHeadButton = new vgui::CheckButton( m_pListPanel, "HatUseHeadCheckButton", "#GameUI_ParticleHatUseHead" );
-	m_pHatParticleUseHeadButton->AddActionSignalTarget( this );
-	m_pSetStyleButton = new CExButton( m_pListPanel, "SetStyleButton", "#TF_Item_SelectStyle" );
-	m_pSetStyleButton->AddActionSignalTarget( this );
+
+	m_pSetStyleButton = new CExButton( m_pListPanel, "SetStyleButton", "#TF_Item_SelectStyle", this, "set_style" );
+	m_pPaintButton = new CExButton( m_pListPanel, "PaintButton", "#TF_Loadout_Paint", this, "paint_menu" );
+	m_pWarPaintButton = new CExButton( m_pListPanel, "WarPaintButton", "#TF_Loadout_WarPaint", this, "warpaint_menu" );
+	m_pWearButton = new CExButton( m_pListPanel, "WearButton", "#TF_Loadout_Wear", this, "wear_menu" );
+	m_pRandomPatternButton = new CExButton( m_pListPanel, "RandomPatternButton", "#TF_Loadout_RandomPattern", this, "random_pattern" );
+	m_pAustraliumCheckButton = new vgui::CheckButton( m_pListPanel, "AustraliumCheckButton", "#TF_Loadout_Australium" );
+	m_pAustraliumCheckButton->SetCommand( "toggle_australium" );
+	m_pAustraliumCheckButton->AddActionSignalTarget( this );
+	m_pFestiveCheckButton = new vgui::CheckButton( m_pListPanel, "FestiveCheckButton", "#TF_Loadout_Festive" );
+	m_pFestiveCheckButton->SetCommand( "toggle_festive" );
+	m_pFestiveCheckButton->AddActionSignalTarget( this );
+	m_pResetButton = new CExButton( m_pListPanel, "ResetCustomizationButton", "#TF_Loadout_ResetCustomization", this, "reset_customization" );
 }
 
 //-----------------------------------------------------------------------------
@@ -223,60 +166,221 @@ void CLoadoutItemOptionsPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 }
 
 //-----------------------------------------------------------------------------
-void CLoadoutItemOptionsPanel::PerformLayout( void ) 
+CEconItemView* CLoadoutItemOptionsPanel::GetItem( void ) const
+{ 
+	return TFInventoryManager()->GetItemInLoadoutForClass( m_iCurrentClassIndex, m_eItemSlot );
+}
+
+//-----------------------------------------------------------------------------
+const CTFItemDefinition *CLoadoutItemOptionsPanel::GetPickedItemDef( void ) const
 {
-	BaseClass::PerformLayout();
-	m_pHatParticleSlider->SetTickColor( Color( 235, 226, 202, 255 ) ); // tanlight
+	return GetItemSchema()->GetTFItemDefinition( TF_GetPickedDefIndex( GetItem() ) );
+}
+
+//-----------------------------------------------------------------------------
+SLoadoutCustomization CLoadoutItemOptionsPanel::GetCustomization( void ) const
+{
+	const CTFItemDefinition *pDef = GetPickedItemDef();
+	if ( !pDef )
+		return SLoadoutCustomization();
+
+	return TFInventoryManager()->GetLocalTFInventory()->GetItemCustomization( pDef->GetDefinitionIndex() );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Customizations are stored per picked item and shared by every loadout using it
+//-----------------------------------------------------------------------------
+void CLoadoutItemOptionsPanel::ApplyCustomization( const SLoadoutCustomization &custom )
+{
+	const CTFItemDefinition *pDef = GetPickedItemDef();
+	if ( !pDef )
+		return;
+
+	CTFPlayerInventory *pInventory = TFInventoryManager()->GetLocalTFInventory();
+	pInventory->SetItemCustomization( pDef->GetDefinitionIndex(), custom );
+
+	// A customized stock item has to be equipped explicitly
+	if ( pInventory->GetLoadoutEntry( m_iCurrentClassIndex, m_eItemSlot ).IsStock() && !custom.IsDefault() )
+	{
+		pInventory->EquipSchemaItem( m_iCurrentClassIndex, m_eItemSlot, pDef->GetDefinitionIndex() );
+	}
+
+	CClassLoadoutPanel *pLoadoutPanel = dynamic_cast< CClassLoadoutPanel* >( GetParent() );
+	if ( pLoadoutPanel )
+	{
+		pLoadoutPanel->UpdateModelPanels();
+	}
+
+	UpdateItemOptionsUI();
+}
+
+//-----------------------------------------------------------------------------
+vgui::Menu *CLoadoutItemOptionsPanel::CreateOptionsMenu( void )
+{
+	if ( m_hOptionsMenu )
+	{
+		m_hOptionsMenu->MarkForDeletion();
+	}
+
+	vgui::Menu *pMenu = new vgui::Menu( this, "CustomizationMenu" );
+	pMenu->SetNumberOfVisibleItems( 20 );
+	m_hOptionsMenu = pMenu;
+	return pMenu;
+}
+
+//-----------------------------------------------------------------------------
+void CLoadoutItemOptionsPanel::OpenPaintMenu( void )
+{
+	const CTFItemDefinition *pDef = GetPickedItemDef();
+	if ( !pDef )
+		return;
+
+	vgui::Menu *pMenu = CreateOptionsMenu();
+	pMenu->AddMenuItem( "NoPaint", "#TF_Loadout_NoPaint", "paint_none", this );
+
+	const CUtlVector< const CTFItemDefinition * > &vecPaints = TF_GetPaintDefinitions();
+	FOR_EACH_VEC( vecPaints, i )
+	{
+		if ( !CEconSharedToolSupport::ToolCanApplyToDefinition( vecPaints[i], pDef ) )
+			continue;
+
+		const wchar_t *pwszName = g_pVGuiLocalize->Find( vecPaints[i]->GetItemBaseName() );
+		pMenu->AddMenuItem( "Paint", pwszName ? pwszName : L"?", CFmtStr( "paint_%d", vecPaints[i]->GetDefinitionIndex() ), this );
+	}
+
+	vgui::Menu::PlaceContextMenu( this, pMenu );
+}
+
+//-----------------------------------------------------------------------------
+void CLoadoutItemOptionsPanel::OpenWarPaintMenu( void )
+{
+	const CTFItemDefinition *pDef = GetPickedItemDef();
+	if ( !pDef )
+		return;
+
+	vgui::Menu *pMenu = CreateOptionsMenu();
+	pMenu->AddMenuItem( "NoWarPaint", "#TF_Loadout_NoWarPaint", "warpaint_none", this );
+
+	// War paints are applied to the "Upgradeable" variant of stock weapons
+	SLoadoutCustomization paintedCustom;
+	paintedCustom.m_unPaintKit = 1;
+	const CTFItemDefinition *pVariantDef = TF_GetCustomizedItemDef( pDef, paintedCustom );
+
+	const CUtlVector< uint32 > &vecPaintKits = pVariantDef->GetValidPaintkits();
+	FOR_EACH_VEC( vecPaintKits, i )
+	{
+		const CPaintKitDefinition *pPaintKit = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, vecPaintKits[i] ) ) );
+		if ( !pPaintKit )
+			continue;
+
+		const wchar_t *pwszName = g_pVGuiLocalize->Find( pPaintKit->GetDescriptionToken() );
+		pMenu->AddMenuItem( "WarPaint", pwszName ? pwszName : L"?", CFmtStr( "warpaint_%u", vecPaintKits[i] ), this );
+	}
+
+	vgui::Menu::PlaceContextMenu( this, pMenu );
+}
+
+//-----------------------------------------------------------------------------
+void CLoadoutItemOptionsPanel::OpenWearMenu( void )
+{
+	vgui::Menu *pMenu = CreateOptionsMenu();
+	for ( int i = 0; i < ARRAYSIZE( s_flWearLevels ); i++ )
+	{
+		extern const char *GetWearLocalizationString( float flWear );
+		pMenu->AddMenuItem( "Wear", GetWearLocalizationString( s_flWearLevels[i] ), CFmtStr( "wear_%d", i ), this );
+	}
+
+	vgui::Menu::PlaceContextMenu( this, pMenu );
 }
 
 //-----------------------------------------------------------------------------
 void CLoadoutItemOptionsPanel::OnCommand( const char *command )
 {
-	if ( FStrEq( command, "particle_button_clicked" ) )
-	{
-		UpdateItemOptionsUI();
-		return;
-	}
-	else if ( FStrEq( command, "particle_use_head_clicked" ) )
-	{
-		// Grab current hat
-		CEconItemView *pHat = TFInventoryManager()->GetItemInLoadoutForClass( m_iCurrentClassIndex, m_eItemSlot );
-		if ( !pHat )
-			return;
+	SLoadoutCustomization custom = GetCustomization();
 
-		// does this hat even have a particle effect
-		static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
-		uint32 iHasEffect = 0;
-		if ( !pHat->FindAttribute( pAttrDef_AttachParticleEffect, &iHasEffect ) )
-			return;
-
-		// Send a message to the GC to request a change
-		GCSDK::CProtoBufMsg<CMsgSetHatEffectUseHeadOrigin> msg( k_EMsgGCSetHatEffectUseHeadOrigin );
-		msg.Body().set_item_id( pHat->GetItemID() );
-		msg.Body().set_use_head( m_pHatParticleUseHeadButton->IsSelected() );
-		GCClientSystem()->BSendMessage( msg );
-		return;
-	}
-	else if ( FStrEq( command, "set_style" ) )
+	if ( FStrEq( command, "set_style" ) )
 	{
-		CEconItemView *pHat = TFInventoryManager()->GetItemInLoadoutForClass( m_iCurrentClassIndex, m_eItemSlot );
-		CStyleSelectDialog *pStyle = vgui::SETUP_PANEL( new CStyleSelectDialog( GetParent(), pHat ) );
+		CStyleSelectDialog *pStyle = vgui::SETUP_PANEL( new CStyleSelectDialog( GetParent(), GetItem() ) );
 		if ( pStyle )
 		{
 			pStyle->Show();
 		}
 	}
-}
-
-//-----------------------------------------------------------------------------
-void CLoadoutItemOptionsPanel::OnMessage( const KeyValues* pParams, vgui::VPANEL hFromPanel )
-{
-	if ( FStrEq( pParams->GetName(), "SliderDragEnd" ) )
+	else if ( FStrEq( command, "paint_menu" ) )
 	{
-		m_pHatParticleSlider->ApplyChanges();
+		OpenPaintMenu();
 	}
-
-	BaseClass::OnMessage( pParams, hFromPanel );
+	else if ( FStrEq( command, "warpaint_menu" ) )
+	{
+		OpenWarPaintMenu();
+	}
+	else if ( FStrEq( command, "wear_menu" ) )
+	{
+		OpenWearMenu();
+	}
+	else if ( FStrEq( command, "paint_none" ) )
+	{
+		custom.m_unPaintDef = INVALID_ITEM_DEF_INDEX;
+		ApplyCustomization( custom );
+	}
+	else if ( !V_strncmp( command, "paint_", 6 ) )
+	{
+		custom.m_unPaintDef = (item_definition_index_t)V_atoi( command + 6 );
+		ApplyCustomization( custom );
+	}
+	else if ( FStrEq( command, "warpaint_none" ) )
+	{
+		custom.m_unPaintKit = 0;
+		ApplyCustomization( custom );
+	}
+	else if ( !V_strncmp( command, "warpaint_", 9 ) )
+	{
+		if ( custom.m_unPaintKit == 0 )
+		{
+			custom.m_flWear = TF_LOADOUT_DEFAULT_WEAR;
+			custom.m_unSeed = ( (uint64)RandomInt( 0, INT_MAX ) << 32 ) | (uint32)RandomInt( 0, INT_MAX );
+		}
+		custom.m_unPaintKit = (uint32)V_atoi( command + 9 );
+		ApplyCustomization( custom );
+	}
+	else if ( !V_strncmp( command, "wear_", 5 ) )
+	{
+		const int iWear = V_atoi( command + 5 );
+		if ( iWear >= 0 && iWear < ARRAYSIZE( s_flWearLevels ) )
+		{
+			custom.m_flWear = s_flWearLevels[iWear];
+			ApplyCustomization( custom );
+		}
+	}
+	else if ( FStrEq( command, "random_pattern" ) )
+	{
+		custom.m_unSeed = ( (uint64)RandomInt( 0, INT_MAX ) << 32 ) | (uint32)RandomInt( 0, INT_MAX );
+		ApplyCustomization( custom );
+	}
+	else if ( FStrEq( command, "toggle_australium" ) )
+	{
+		custom.m_bAustralium = m_pAustraliumCheckButton->IsSelected();
+		if ( custom.m_bAustralium != GetCustomization().m_bAustralium )
+		{
+			ApplyCustomization( custom );
+		}
+	}
+	else if ( FStrEq( command, "toggle_festive" ) )
+	{
+		custom.m_bFestive = m_pFestiveCheckButton->IsSelected();
+		if ( custom.m_bFestive != GetCustomization().m_bFestive )
+		{
+			ApplyCustomization( custom );
+		}
+	}
+	else if ( FStrEq( command, "reset_customization" ) )
+	{
+		ApplyCustomization( SLoadoutCustomization() );
+	}
+	else
+	{
+		BaseClass::OnCommand( command );
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -284,32 +388,13 @@ void CLoadoutItemOptionsPanel::SetItemSlot( loadout_positions_t eItemSlot, int i
 {
 	m_eItemSlot = eItemSlot;
 	m_iCurrentClassIndex = iClassIndex;
-	// Init the Slider based on the slot
-	const char * pszConVarName = NULL;
 
-	switch ( eItemSlot )
+	if ( m_hOptionsMenu )
 	{
-	case LOADOUT_POSITION_HEAD :
-		pszConVarName = "tf_hat_effect_offset";
-		break;
-	case LOADOUT_POSITION_MISC :
-		pszConVarName = "tf_misc1_effect_offset";
-		break;
-	case LOADOUT_POSITION_MISC2 :
-		pszConVarName = "tf_misc2_effect_offset";
-		break;
-	default:
-		break;
+		m_hOptionsMenu->MarkForDeletion();
+		m_hOptionsMenu = NULL;
 	}
-	
-	if ( pszConVarName )
-	{
-		m_pHatParticleSlider->SetupSlider( -8, 8, pszConVarName, false );
-	}
-	
-	m_pHatParticleSlider->SetTickColor( Color( 235, 226, 202, 255 ) ); // tanlight
-	m_pHatParticleSlider->SetTickCaptions( "", "" );
-	
+
 	UpdateItemOptionsUI();
 }
 
@@ -321,15 +406,66 @@ void CLoadoutItemOptionsPanel::UpdateItemOptionsUI()
 
 	m_pListPanel->RemoveAll();
 
-	// Add controls for various item options
-	AddControlsParticleEffect();
-	AddControlsSetStyle();
+	vgui::Panel *pControls[] = { m_pSetStyleButton, m_pPaintButton, m_pWarPaintButton, m_pWearButton, m_pRandomPatternButton,
+								 m_pAustraliumCheckButton, m_pFestiveCheckButton, m_pResetButton };
+	for ( vgui::Panel *pControl : pControls )
+	{
+		pControl->SetVisible( false );
+	}
+
+	const CTFItemDefinition *pDef = GetPickedItemDef();
+	if ( pDef )
+	{
+		const SLoadoutCustomization custom = GetCustomization();
+
+		auto AddControl = [this]( vgui::Panel *pControl )
+		{
+			pControl->SetVisible( true );
+			m_pListPanel->AddItem( NULL, pControl );
+		};
+
+		if ( TF_CanSelectItemStyle( TF_GetCustomizedItemDef( pDef, custom ) ) && !custom.m_bAustralium )
+		{
+			AddControl( m_pSetStyleButton );
+		}
+
+		if ( TF_CanPaintItem( pDef ) )
+		{
+			AddControl( m_pPaintButton );
+		}
+
+		if ( TF_CanWarPaintItem( pDef ) )
+		{
+			AddControl( m_pWarPaintButton );
+
+			if ( custom.m_unPaintKit != 0 )
+			{
+				AddControl( m_pWearButton );
+				AddControl( m_pRandomPatternButton );
+			}
+		}
+
+		if ( TF_CanAustraliumItem( pDef ) )
+		{
+			m_pAustraliumCheckButton->SetSelected( custom.m_bAustralium );
+			AddControl( m_pAustraliumCheckButton );
+		}
+
+		if ( TF_CanFestivizeItem( pDef ) )
+		{
+			m_pFestiveCheckButton->SetSelected( custom.m_bFestive );
+			AddControl( m_pFestiveCheckButton );
+		}
+
+		if ( !custom.IsDefault() )
+		{
+			AddControl( m_pResetButton );
+		}
+	}
 
 	// Bail if no controls added
 	if ( m_pListPanel->GetItemCount() == 0 )
 	{
-		// We should have some controls if we get to this point.
-		Assert( 0 );
 		SetVisible( false );
 		return;
 	}
@@ -341,70 +477,6 @@ void CLoadoutItemOptionsPanel::UpdateItemOptionsUI()
 	m_pListPanel->SetTall( nNewTall );
 	SetTall( nNewTall );
 	InvalidateLayout( true, false );
-}
-
-//-----------------------------------------------------------------------------
-void CLoadoutItemOptionsPanel::AddControlsParticleEffect( void ) const
-{
-	m_pHatParticleUseHeadButton->SetVisible( false );
-	m_pHatParticleSlider->SetVisible( false );
-
-	CEconItemView *pItem = TFInventoryManager()->GetItemInLoadoutForClass( m_iCurrentClassIndex, m_eItemSlot );
-	if ( pItem )
-	{
-		// does this hat even have a particle effect
-		static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
-		uint32 iValue = 0;
-		if ( pItem->FindAttribute( pAttrDef_AttachParticleEffect, &iValue ) )
-		{
-			m_pHatParticleUseHeadButton->SetVisible( true );
-			m_pListPanel->AddItem( NULL, m_pHatParticleUseHeadButton );
-			m_pListPanel->AddItem( NULL, m_pHatParticleSlider );
-
-			// Check for use head toggle
-			static CSchemaAttributeDefHandle pAttrDef_UseHeadOrigin( "particle effect use head origin" );
-			uint32 iUseHead = 0;
-			if ( pItem->FindAttribute( pAttrDef_UseHeadOrigin, &iUseHead ) && iUseHead > 0 )
-			{
-				m_pHatParticleSlider->SetVisible( true );
-
-				m_pHatParticleUseHeadButton->SetSelected( true );
-				m_pHatParticleSlider->SetTickColor( Color( 235, 226, 202, 255 ) ); // tanlight
-				m_pHatParticleSlider->Repaint();
-
-				// Get offset if it exists
-				static CSchemaAttributeDefHandle pAttrDef_VerticalOffset( "particle effect vertical offset" );
-				uint32 iOffset = 0;
-				if ( pItem->FindAttribute( pAttrDef_VerticalOffset, &iOffset ) )
-				{
-					m_pHatParticleSlider->SetSliderValue( (float&)iOffset );
-				}
-			}
-			else
-			{
-				m_pHatParticleUseHeadButton->SetSelected( false );
-			}
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
-void CLoadoutItemOptionsPanel::AddControlsSetStyle( void ) const
-{
-	m_pSetStyleButton->SetVisible( false );
-
-	CEconItemView *pItem = GetItem();
-	if ( pItem && pItem->GetStaticData()->GetNumStyles() )
-	{
-		m_pSetStyleButton->SetVisible( true );
-		m_pListPanel->AddItem( NULL, m_pSetStyleButton );
-	}
-}
-
-//-----------------------------------------------------------------------------
-CEconItemView* CLoadoutItemOptionsPanel::GetItem( void ) const
-{ 
-	return TFInventoryManager()->GetItemInLoadoutForClass( m_iCurrentClassIndex, m_eItemSlot );
 }
 
 CClassLoadoutPanel *g_pClassLoadoutPanel = NULL;
@@ -996,12 +1068,7 @@ void CClassLoadoutPanel::OnCancelSelection( void )
 //-----------------------------------------------------------------------------
 void CClassLoadoutPanel::RespawnPlayer()
 {
-	if ( tf_respawn_on_loadoutchanges.GetBool() )
-	{
-		// Tell the GC to tell server that we should respawn if we're in a respawn room
-		GCSDK::CGCMsg< MsgGCEmpty_t > msg( k_EMsgGCRespawnPostLoadoutChange );
-		GCClientSystem()->BSendMessage( msg );
-	}
+	// The server respawns us when it receives our new loadout, if tf_respawn_on_loadoutchanges is set
 }
 
 //-----------------------------------------------------------------------------
@@ -1126,19 +1193,24 @@ void CClassLoadoutPanel::SetOptionsButtonText( int nIndex, const char* pszText )
 //-----------------------------------------------------------------------------
 bool CClassLoadoutPanel::AnyOptionsAvailableForItem( const CEconItemView *pItem )
 {
-	if ( !pItem )
+	if ( !pItem || !pItem->IsValid() )
 		return false;
-		
-	// Styles!
-	if ( pItem->GetStaticData()->GetNumSelectableStyles() > 1 )
-		return true;
 
-	// Unusual particle effect! For Cosmetics only
-	static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
-	if ( pItem->FindAttribute( pAttrDef_AttachParticleEffect ) && pItem->GetItemDefinition()->GetLoadoutSlot( 0 ) >= LOADOUT_POSITION_HEAD )
-		return true;
+	const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( TF_GetPickedDefIndex( pItem ) );
+	if ( !pDef )
+		return false;
 
-	return false;
+	// Stock items in non-weapon slots (spellbooks, canteens) aren't picked, so can't be customized
+	if ( !TF_IsSchemaItemSelectable( pDef ) )
+		return false;
+
+	const SLoadoutCustomization &custom = TFInventoryManager()->GetLocalTFInventory()->GetItemCustomization( pDef->GetDefinitionIndex() );
+	return TF_CanSelectItemStyle( TF_GetCustomizedItemDef( pDef, custom ) )
+		|| TF_CanPaintItem( pDef )
+		|| TF_CanWarPaintItem( pDef )
+		|| TF_CanAustraliumItem( pDef )
+		|| TF_CanFestivizeItem( pDef )
+		|| !custom.IsDefault();
 }
 
 

@@ -4119,28 +4119,13 @@ void C_TFPlayer::InventoryUpdated( CPlayerInventory *pInventory )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Request this player's inventories from the steam backend
+// Purpose: 
 //-----------------------------------------------------------------------------
 void C_TFPlayer::UpdateInventory( bool bInit )
 {
-#if !defined(NO_STEAM)
-	if ( bInit )
-	{
-		CSteamID steamIDForPlayer;
-		if ( GetSteamID( &steamIDForPlayer ) )
-		{
-			TFInventoryManager()->SteamRequestInventory( &m_Inventory, steamIDForPlayer, this );
-		}
-	}
-
-	// If we have an SOCache, we've got a connection to the GC
-	bool bInvalid = true;
-	if ( m_Inventory.GetSOC() )
-	{
-		bInvalid = (m_Inventory.GetSOC()->BIsInitialized() == false);
-	}
-	m_bInventoryReceived = !bInvalid;
-#endif
+	// Players' items are networked from the server, and the local player's loadout
+	// lives in the inventory manager's local inventory.
+	m_bInventoryReceived = true;
 }
 
 C_TFPlayer* C_TFPlayer::GetLocalTFPlayer()
@@ -4900,7 +4885,8 @@ void C_TFPlayer::UpdateTauntItem()
 	{
 		int iClass = GetPlayerClass()->GetClassIndex();
 
-		CEconItemView *pMiscItemView = Inventory() ? Inventory()->GetCacheServerItemInLoadout( iClass, m_nActiveTauntSlot ) : NULL;
+		// Only the local player's loadout is known on the client
+		CEconItemView *pMiscItemView = IsLocalPlayer() ? TFInventoryManager()->GetLocalTFInventory()->GetItemInLoadout( iClass, m_nActiveTauntSlot ) : NULL;
 		if ( pMiscItemView )
 		{
 			m_TauntEconItemView = *pMiscItemView;
@@ -10420,7 +10406,7 @@ void C_TFPlayer::UpdateKillStreakEffects( int iCount, bool bKillScored /* = fals
 			for ( int i = 0; i < GetNumWearables(); ++i )
 			{
 				CEconWearable *pWearable = GetWearable( i );
-				if ( pWearable && pWearable->GetAttributeContainer( )->GetItem( )->GetEquippedPositionForClass( GetPlayerClass( )->GetClassIndex( ) ) == LOADOUT_POSITION_SECONDARY )
+				if ( pWearable && pWearable->GetAttributeContainer( )->GetItem( )->GetStaticData( )->GetLoadoutSlot( GetPlayerClass( )->GetClassIndex( ) ) == LOADOUT_POSITION_SECONDARY )
 				{
 					CALL_ATTRIB_HOOK_INT_ON_OTHER( pWearable, iKillStreakEffectIndex, killstreak_effect );
 					CALL_ATTRIB_HOOK_INT_ON_OTHER( pWearable, iKillStreakColorIndex, killstreak_idleeffect );

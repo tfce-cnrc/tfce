@@ -163,17 +163,15 @@ void CInventoryManager::SteamRequestInventory( CPlayerInventory *pInventory, CSt
 		m_pInventories[iIdx].pListener = pListener;
 	}
 
-	// Add the request to our list of pending requests
-	int iIdx = m_hPendingInventoryRequests.AddToTail();
-	m_hPendingInventoryRequests[iIdx].pID = pSteamID;
-	m_hPendingInventoryRequests[iIdx].pInventory = pInventory;
-
+	// Inventories are built from the item schema, so they are available immediately
 	pInventory->RequestInventory( pSteamID );
 
 	if( pListener )
 	{
 		pInventory->AddListener( pListener );
 	}
+
+	pInventory->NotifyListeners();
 }
 
 
@@ -1295,30 +1293,9 @@ CPlayerInventory::~CPlayerInventory()
 //-----------------------------------------------------------------------------
 void CPlayerInventory::SOClear()
 {
-	if ( m_OwnerID.IsValid() )
-	{
-		CGCClientSystem *pClientSystem = GCClientSystem();
-		Assert ( pClientSystem != NULL );
-		if ( pClientSystem != NULL )
-		{
-			CGCClient *pClient = pClientSystem->GetGCClient();
-			Assert ( pClient != NULL );
-			pClient->RemoveSOCacheListener( m_OwnerID, this );
-		}
-	}
-
-	// Somebody registered as a listener through us, but now our Steam ID
-	// is changing?  This is bad news.
-	Assert( m_vecListeners.Count() == 0 );
-	while ( m_vecListeners.Count() > 0 )
-	{
-		RemoveListener( m_vecListeners[0] );
-	}
-
-	// If we were subscribed, we should have gotten our unsubscribe message,
-	// and that should have cleared the pointer
-	Assert( m_pSOCache == NULL);
+	m_vecListeners.Purge();
 	m_pSOCache = NULL;
+	m_bGotItemsFromSteam = false;
 }
 
 //-----------------------------------------------------------------------------
@@ -1405,10 +1382,9 @@ void CPlayerInventory::RequestInventory( CSteamID pSteamID )
 		return;
 	}
 
-	// If we don't already have an SO cache, then ask the GC for one,
-	// and start listening to it.  We will receive our "subscribed" message
-	// when the data is valid
-	GCClientSystem()->GetGCClient()->AddSOCacheListener( m_OwnerID, this );
+	// Items come from the item schema rather than a backend, so the inventory is
+	// usable as soon as it knows who owns it.
+	m_bGotItemsFromSteam = true;
 }
 
 void CPlayerInventory::AddListener( GCSDK::ISharedObjectListener *pListener )
@@ -1417,22 +1393,26 @@ void CPlayerInventory::AddListener( GCSDK::ISharedObjectListener *pListener )
 	if ( m_vecListeners.Find( pListener ) < 0 )
 	{
 		m_vecListeners.AddToTail( pListener );
-		GCClientSystem()->GetGCClient()->AddSOCacheListener( m_OwnerID, pListener );
 	}
 }
 
 
 void CPlayerInventory::RemoveListener( GCSDK::ISharedObjectListener *pListener )
 {
-	if ( m_OwnerID.IsValid() )
+	m_vecListeners.FindAndFastRemove( pListener );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Tells listeners and the client UI that the inventory contents changed
+//-----------------------------------------------------------------------------
+void CPlayerInventory::NotifyListeners()
+{
+	FOR_EACH_VEC( m_vecListeners, i )
 	{
-		m_vecListeners.FindAndFastRemove( pListener );
-		GCClientSystem()->GetGCClient()->RemoveSOCacheListener( m_OwnerID, pListener );
+		m_vecListeners[i]->SOCacheSubscribed( m_OwnerID, GCSDK::eSOCacheEvent_Subscribed );
 	}
-	else
-	{
-		Assert( m_vecListeners.Count() == 0 );
-	}
+
+	SendInventoryUpdateEvent();
 }
 
 template< class MapType, class KeyType >

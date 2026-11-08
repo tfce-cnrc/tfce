@@ -13001,13 +13001,9 @@ void CTFGameRules::ClientCommandKeyValues( edict_t *pEntity, KeyValues *pKeyValu
 		{
 			BroadcastDrawLine( pTFPlayer, pKeyValues );
 		}
-		else if ( FStrEq( pszCommand, "sdk_inventory" ) )
+		else if ( FStrEq( pszCommand, "loadout" ) )
 		{
-			CSteamID steamID;
-			if ( !pTFPlayer->GetSteamID( &steamID ) )
-				return;
-
-			GTFGCClientSystem()->ProcessPlayerInventoryRequest( steamID, pKeyValues );
+			pTFPlayer->ReceiveLoadout( pKeyValues );
 		}
 		else
 		{
@@ -13040,8 +13036,8 @@ void CTFGameRules::RequestClientInventory( CSteamID steamID )
 	if ( !pPlayer )
 		return;
 
-	// Send them a user message to ask them to send us their inventory
-	// It will come back via a KeyValues message "sdk_inventory".
+	// Send them a user message to ask them to send us their loadout
+	// It will come back via a KeyValues message "loadout".
 	CSingleUserRecipientFilter filter( pPlayer );
 	UserMessageBegin( filter, "SdkRequestEquipment" );
 	MessageEnd();
