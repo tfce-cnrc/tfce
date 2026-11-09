@@ -769,7 +769,6 @@ public:
 	virtual bool BFinishInitialization() OVERRIDE
 	{
 		return m_pszLootListName
-			&& GetItemSchema()->GetLootListByName( m_pszLootListName )
 			&& m_iMaxRecipients > 0
 			&& IEconTool::BFinishInitialization();
 	}

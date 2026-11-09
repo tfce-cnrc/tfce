@@ -190,62 +190,6 @@ static void ParseCapability( item_capabilities_t &capsBitfield, KeyValues* pEntr
 
 
 //-----------------------------------------------------------------------------
-// Purpose: CEconItemSeriesDefinition
-//-----------------------------------------------------------------------------
-CEconItemSeriesDefinition::CEconItemSeriesDefinition( void )
-	: m_nValue( INT_MAX )
-{
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Copy constructor
-//-----------------------------------------------------------------------------
-CEconItemSeriesDefinition::CEconItemSeriesDefinition( const CEconItemSeriesDefinition &that )
-{
-	( *this ) = that;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Operator=
-//-----------------------------------------------------------------------------
-CEconItemSeriesDefinition &CEconItemSeriesDefinition::operator=( const CEconItemSeriesDefinition &rhs )
-{
-	m_nValue = rhs.m_nValue;
-	m_strName = rhs.m_strName;
-
-	return *this;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initialize the quality definition
-// Input:	pKVQuality - The KeyValues representation of the quality
-//			schema - The overall item schema for this attribute
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
-//-----------------------------------------------------------------------------
-bool CEconItemSeriesDefinition::BInitFromKV( KeyValues *pKVSeries, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
-{
-
-	m_nValue = pKVSeries->GetInt( "value", -1 );
-	m_strName = pKVSeries->GetName();
-	
-	m_strLockKey = pKVSeries->GetString( "loc_key" );
-	m_strUiFile = pKVSeries->GetString( "ui" );
-
-	// Check for required fields
-	SCHEMA_INIT_CHECK(
-		NULL != pKVSeries->FindKey( "value" ),
-		"Quality definition %s: Missing required field \"value\"", pKVSeries->GetName() );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-
-//-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CEconItemQualityDefinition::CEconItemQualityDefinition( void )
@@ -600,38 +544,14 @@ bool CEconItemCollectionDefinition::BInitFromKV( KeyValues *pKVPItemCollection, 
 
 	KeyValues *pKVItems = pKVPItemCollection->FindKey( "items" );
 
-	// Create a 'lootlist' from this collection
-	KeyValues *pCollectionLootList = NULL;
-	bool bIsLootList = false;
-	if ( !m_bIsReferenceCollection )
-	{
-		pCollectionLootList = new KeyValues( m_strName );
-	}
-
 	if ( pKVItems )
 	{
 		// Traverse rarity items and set rarity
-		// Create a lootlist if applicable
 		FOR_EACH_TRUE_SUBKEY( pKVItems, pKVRarity )
 		{
-			bIsLootList = true;
 			// Get the Rarity Value
 			const CEconItemRarityDefinition *pRarity = GetItemSchema()->GetRarityDefinitionByName( pKVRarity->GetName() );
 			SCHEMA_INIT_CHECK( pRarity != NULL, "Item collection %s: Rarity type \"%s\" was not found", m_strName.Get(), pKVRarity->GetName() );
-			
-			// Create a lootlist
-			if ( !m_bIsReferenceCollection )
-			{
-				CFmtStr lootlistname( "%s_%s", m_strName.Get(), pRarity->GetName() );
-				const char *pszName = V_strdup( lootlistname.Get() );
-				pKVRarity->SetInt( "rarity", pRarity->GetDBValue() );
-				SCHEMA_INIT_CHECK( GetItemSchema()->BInsertLootlist( pszName, pKVRarity, pVecErrors ), "Invalid collection lootlist %s", pszName );
-				KeyValues *pTempRarityKey = pKVRarity->FindKey( "rarity" );
-				Assert( pTempRarityKey );
-				pKVRarity->RemoveSubKey( pTempRarityKey );
-				pTempRarityKey->deleteThis();
-				pCollectionLootList->SetInt( pszName, pRarity->GetLootlistWeight() );
-			}
 
 			// Items in the Rarity
 			FOR_EACH_VALUE( pKVRarity, pKVItem )
@@ -695,17 +615,6 @@ bool CEconItemCollectionDefinition::BInitFromKV( KeyValues *pKVPItemCollection, 
 		}
 	}
 
-	if ( !m_bIsReferenceCollection && bIsLootList )
-	{
-		// Insert collection lootlist
-		GetItemSchema()->BInsertLootlist( m_strName, pCollectionLootList, pVecErrors );
-	}
-
-	if ( pCollectionLootList )
-	{
-		pCollectionLootList->deleteThis();
-	}
-
 	// Sanity check.
 	SCHEMA_INIT_CHECK( m_pszLocalizedName != NULL,
 		"Item Collection %s: Collection contains no localized name", m_strName.Get() );
@@ -742,943 +651,6 @@ bool CEconItemCollectionDefinition::BPostSchemaInit( CUtlVector<CUtlString> *pVe
 	return SCHEMA_INIT_SUCCESS();
 }
 
-//-----------------------------------------------------------------------------
-// CEconOperationDefinition
-//-----------------------------------------------------------------------------
-CEconOperationDefinition::CEconOperationDefinition( void )
-	: m_pszName( NULL )
-	, m_unRequiredItemDefIndex( INVALID_ITEM_DEF_INDEX )
-	, m_unGatewayItemDefIndex( INVALID_ITEM_DEF_INDEX )
-{
-}
-
-//-----------------------------------------------------------------------------
-CEconOperationDefinition::~CEconOperationDefinition( void )
-{
-	if ( m_pKVItem )
-		m_pKVItem->deleteThis();
-	m_pKVItem = NULL;
-}
-
-//-----------------------------------------------------------------------------
-bool CEconOperationDefinition::BInitFromKV( KeyValues *pKVPOperation, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_unOperationID = V_atoi( pKVPOperation->GetName() );
-
-	m_pszName = pKVPOperation->GetString( "name", NULL );
-	SCHEMA_INIT_CHECK( m_pszName != NULL, "OperationDefinition does not have 'name'" );
-
-	// initialize required item def index if we specified one
-	const char *pszRequiredName = pKVPOperation->GetString( "required_item_name", NULL );
-	if ( pszRequiredName )
-	{
-		const CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( pszRequiredName );
-		SCHEMA_INIT_CHECK( pDef != NULL, "OperationDefinition couldn't find item def from required name '%s'", pszRequiredName );
-
-		m_unRequiredItemDefIndex = pDef->GetDefinitionIndex();
-	}
-
-	const char *pszGatewayItemName = pKVPOperation->GetString( "gateway_item_name", NULL );
-	if ( pszGatewayItemName )
-	{
-		const CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( pszGatewayItemName );
-		SCHEMA_INIT_CHECK( pDef != NULL, "OperationDefinition couldn't find item def from gateway name '%s'", pszGatewayItemName );
-
-		m_unGatewayItemDefIndex = pDef->GetDefinitionIndex();
-	}
-
-	if ( m_unGatewayItemDefIndex != INVALID_ITEM_DEF_INDEX )
-	{
-		SCHEMA_INIT_CHECK( m_unRequiredItemDefIndex != INVALID_ITEM_DEF_INDEX, "If a gateway item is set, a required item must be set!  Mismatch in %d", m_unOperationID );
-	}
-
-	auto lambdaGetTime = [ &pKVPOperation, this, &pVecErrors ]( const char* pszKey ) -> RTime32
-	{
-		const char *pszTime = pKVPOperation->GetString( pszKey, NULL );
-		SCHEMA_INIT_CHECK( pszTime != NULL, "OperationDefinition %s does not have '%s'", m_pszName, pszKey );
-		return ( pszTime && pszTime[0] )	? CRTime::RTime32FromFmtString( "YYYY-MM-DD hh:mm:ss" , pszTime )
-											: RTime32(0);
-	};
-
-	m_OperationStartDate		= lambdaGetTime( "operation_start_date" );
-	m_StopGivingToPlayerDate	= lambdaGetTime( "stop_giving_to_player_date" );
-	m_StopAddingToQueueDate		= lambdaGetTime( "stop_adding_to_queue_date" );
-	m_ContractProgressEndDate	= lambdaGetTime( "contracts_end_date" );
-
-	m_pszOperationLootList	= pKVPOperation->GetString( "operation_lootlist", NULL );
-	m_bUsesCredits			= pKVPOperation->GetBool( "uses_credits" );
-	m_nKillEaterEventType_Contracts	= pKVPOperation->GetInt( "killeater_event_contracts", -1 );
-	m_nKillEaterEventType_Points = pKVPOperation->GetInt( "killeater_event_points", -1 );
-
-	SCHEMA_INIT_CHECK( ( !!m_pszOperationLootList || m_bUsesCredits ), "Operation %s does not specify a lootlist or that it uses credits.", GetName() );
-
-	m_bIsCampaign			= pKVPOperation->GetBool( "is_campaign" );
-	m_unMaxDropCount		= pKVPOperation->GetInt( "max_drop_count" );
-
-
-	m_pKVItem = pKVPOperation->MakeCopy();
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-
-bool BAddLootlistJobFromTemplates( const char *pszContext, CUtlVector<CLootlistJob*> &out_jobs, KeyValues *pLootlistJobKV, const CEconItemSchema *pschema, CUtlVector<CUtlString> *pVecErrors = NULL )
-{
-	if ( !pLootlistJobKV )
-		return true;
-
-	FOR_EACH_SUBKEY( pLootlistJobKV, pTemplateKV )
-	{
-		if ( pTemplateKV->GetBool() == false )
-			continue;
-
-		const char *pszJobName = pTemplateKV->GetName();
-
-		// try to find attr by template name
-		CLootlistJob *pJobTemplate = pschema->GetLootlistJobTemplateByName( pszJobName );
-	
-		SCHEMA_INIT_CHECK(
-			NULL != pJobTemplate,
-			"Context %s: Couldn't find CLootlistJob '%s' from lootlist_job_templates", pszContext, pszJobName );
-
-		// create a copy of the template and add to the list
-		CLootlistJob *pJob = new CLootlistJob( pszContext );
-		*pJob = *pJobTemplate;
-		out_jobs.AddToTail( pJob );
-	}
-
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Dtor
-//-----------------------------------------------------------------------------
-CEconLootListDefinition::~CEconLootListDefinition( void )
-{
-}
-
-//-----------------------------------------------------------------------------
-// 
-//-----------------------------------------------------------------------------
-static const char *g_pszDefaultRevolvingLootListHeader = "#Econ_Revolving_Loot_List";
-
-bool CEconLootListDefinition::BInitFromKV( KeyValues *pKVLootList, CEconItemSchema &pschema, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_strName = pKVLootList->GetName();
-	m_pszLootListHeader = g_pszDefaultRevolvingLootListHeader;
-	m_pszLootListFooter = NULL;
-	m_pszCollectionReference = NULL;
-	m_bPublicListContents = true;
-	bool bCollectionLootList = false;
-
-	FOR_EACH_SUBKEY( pKVLootList, pKVListItem )
-	{
-		const char *pszName = pKVListItem->GetName();
-		
-		if ( !Q_strcmp( pszName, "loot_list_header_desc" ) )
-		{
-			// Make sure we didn't specify multiple entries.
-			SCHEMA_INIT_CHECK(
-				g_pszDefaultRevolvingLootListHeader == m_pszLootListHeader,
-				"Loot list %s: Multiple header descriptions specified", m_strName.Get() );
-
-			m_pszLootListHeader = pKVListItem->GetString();
-
-			SCHEMA_INIT_CHECK(
-				NULL != m_pszLootListHeader,
-				"Loot list %s: Invalid header description specified", m_strName.Get() );
-
-			continue;
-		}
-		else if ( !Q_strcmp( pszName, "loot_list_footer_desc" ) )
-		{
-			// Make sure we didn't specify multiple entries.
-			SCHEMA_INIT_CHECK(
-				NULL == m_pszLootListFooter,
-				"Loot list %s: Multiple footer descriptions specified", m_strName.Get() );
-
-			m_pszLootListFooter = pKVListItem->GetString();
-
-			SCHEMA_INIT_CHECK(
-				NULL != m_pszLootListFooter,
-				"Loot list %s: Invalid header description specified", m_strName.Get() );
-
-			continue;
-		}
-		else if ( !Q_strcmp( pszName, "loot_list_collection" ) )
-		{
-			// Set name as the collection lootlist name
-			pszName = pKVListItem->GetString();
-			m_pszCollectionReference = pszName;
-			bCollectionLootList = true;
-		}
-		else if ( !Q_strcmp( pszName, "hide_lootlist" ) )
-		{
-			m_bPublicListContents = !pKVListItem->GetBool( nullptr, true );
-			continue;
-		}
-		else if ( !Q_strcmp( pszName, "rarity" ) )
-		{
-			// already parsed up top
-			continue;
-		}
-		else if ( !V_strcmp( pszName, "lootlist_jobs" ) )
-		{
-			AddLootlistJob( pKVListItem, pschema, pVecErrors );
-			continue;
-		}
-		else if ( !V_strcmp( pszName, "lootlist_job_templates" ) )
-		{
-			CFmtStr strContext( "Lootlist %s", m_strName.Get() );
-			BAddLootlistJobFromTemplates( strContext.Get(), m_jobs, pKVListItem, &pschema, pVecErrors );
-			continue;
-		}
-
-		int iDef = 0;
-		// First, see if we've got a loot list name, for embedded loot lists
-		int iIdx = 0;
-		if ( GetItemSchema()->GetLootListByName( pszName, &iIdx ) )
-		{
-			// HACKY: Store loot list indices as negatives, starting from -1, because 0 is a valid item index
-			iDef = 0 - 1 - iIdx;
-		}
-		else
-		{
-			// Not a loot list. See if it's an item index. Check the first character.
-			if ( pszName[0] >= '0' && pszName[0] <= '9' )
-			{
-				iDef = atoi( pszName );
-			}
-			else
-			{
-				// Not a number. See if we can find an item def with a matching name.
-				const CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( pszName );
-				if ( pDef )
-				{
-					iDef = pDef->GetDefinitionIndex();
-				}
-
-				SCHEMA_INIT_CHECK( 
-					pDef != NULL,
-					"Loot list %s: Item definition \"%s\" was not found", m_strName.Get(), pszName );
-			}
-		}
-
-		// Default to the start dropping at the start of time and end dropping at the end of time
-		drop_period_t dropPeriod = { RTime32(0), ~RTime32(0) };
-
-		// Make sure we never put non-enabled items into loot lists
-		if ( iDef > 0 )
-		{
-			const CEconItemDefinition *pItemDef = GetItemSchema()->GetItemDefinition( iDef );
-			SCHEMA_INIT_CHECK( 
-				pItemDef != NULL,
-				"Loot list %s: Item definition index \"%s\" (%d) was not found", m_strName.Get(), pszName, iDef );
-
-			static CSchemaAttributeDefHandle pAttribDef_StartDropDate( "start drop date" );
-			static CSchemaAttributeDefHandle pAttribDef_EndDropDate( "end drop date" );
-
-			CAttribute_String value;
-			// Check for start drop date attribute on this item
-			if ( FindAttribute( pItemDef, pAttribDef_StartDropDate, &value ) )
-			{
-				const char* pszStartDate = value.value().c_str();
-				dropPeriod.m_DropStartDate = CRTime::RTime32FromFmtString( "YYYY-MM-DD hh:mm:ss" , pszStartDate );
-
-				// Check that if we convert back to a string, we get the same value
-				char rtimeBuf[k_RTimeRenderBufferSize];
-				SCHEMA_INIT_CHECK(
-					Q_strcmp( CRTime::RTime32ToString( dropPeriod.m_DropStartDate, rtimeBuf ), pszStartDate ) == 0,
-					"Malformed start drop date \"%s\" for item %s.  Must be of the form \"YYYY-MM-DD hh:mm:ss\"",
-					pszStartDate, pItemDef->GetDefinitionName() );
-			}
-
-			// Check for end drop date attribute on this item
-			if ( FindAttribute( pItemDef, pAttribDef_EndDropDate, &value ) )
-			{
-				const char* pszEndDate = value.value().c_str();
-				dropPeriod.m_DropEndDate = CRTime::RTime32FromFmtString( "YYYY-MM-DD hh:mm:ss" , pszEndDate );
-
-				// Check that if we convert back to a string, we get the same value
-				char rtimeBuf[k_RTimeRenderBufferSize];
-				SCHEMA_INIT_CHECK(
-					Q_strcmp( CRTime::RTime32ToString( dropPeriod.m_DropEndDate, rtimeBuf ), pszEndDate ) == 0,
-					"Malformed end drop date \"%s\" for item %s.  Must be of the form \"YYYY-MM-DD hh:mm:ss\"", pszEndDate, pItemDef->GetDefinitionName() );
-			}
-
-		}
-
-		float fItemWeight = 0.f;
-
-		// Add this item
-		drop_item_t dropItem = { iDef, fItemWeight, dropPeriod };
-		m_DropList.AddToTail( dropItem );
-	}
-
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CEconLootListDefinition::BPostInit( CUtlVector<CUtlString> *pVecErrors )
-{
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CEconLootListDefinition::AddLootlistJob( KeyValues *pLootlistJobKV, CEconItemSchema &pschema, CUtlVector<CUtlString> *pVecErrors /*= NULL*/ )
-{
-	const char *pszJobName = pLootlistJobKV->GetName();
-
-	// We've found the lootlist_jobs block. Parse it.
-	CLootlistJob *pJob = pschema.CreateLootlistJob( m_strName, pLootlistJobKV, pVecErrors );
-	
-	SCHEMA_INIT_CHECK(
-		NULL != pJob,
-		"Loot List %s: Failed to create CLootlistJob '%s'", m_strName.Get(), pszJobName );
-
-	m_jobs.AddToTail( pJob );
-
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool lootlist_attrib_t::BInitFromKV( const char *pszContext, KeyValues *pKVKey, CEconItemSchema &pschema, CUtlVector<CUtlString> *pVecErrors )
-{
-	SCHEMA_INIT_SUBSTEP( m_staticAttrib.BInitFromKV_MultiLine( pszContext, pKVKey, pVecErrors ) );
-
-
-	m_flWeight = pKVKey->GetFloat( "weight" );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: check if an item pass all criterias
-//-----------------------------------------------------------------------------
-bool lootlist_attrib_t::BItemPassAllCriteria( const CEconItemDefinition* pItemDef ) const
-{
-	// we should check HasCriterias before calling this function
-	Assert( m_pVecCriteria );
-	if ( !m_pVecCriteria )
-		return true;
-
-	for ( int iCriteria=0; iCriteria<m_pVecCriteria->Count(); ++iCriteria )
-	{
-		const CItemSelectionCriteria *pCriteria = m_pVecCriteria->Element( iCriteria );
-		if ( !pCriteria->BEvaluate( pItemDef ) )
-		{
-			return false;
-		}
-	}
-
-	return true;
-}
-
-
-CLootlistJob::CLootlistJob( const char *pszOwnerName )
-	: m_pszOwnerName( pszOwnerName )
-{
-}
-
-CLootlistJob::~CLootlistJob()
-{
-	// make sure we clean up custom attributes that are not from templates
-	FOR_EACH_VEC( m_vecAttributes, i )
-	{
-		if ( !m_vecAttributes[i].m_bFromTemplate )
-		{
-			delete m_vecAttributes[i].m_pRandomAttributes;
-			m_vecAttributes[i].m_pRandomAttributes = NULL;
-		}
-	}
-}
-
-bool CLootlistJob::BInitFromKV( const char *pszContext, KeyValues *pKVKey, CEconItemSchema &pschema, CUtlVector<CUtlString> *pVecErrors )
-{
-
-	m_flChanceToRunJob = pKVKey->GetFloat( "chance" );
-
-
-	FOR_EACH_TRUE_SUBKEY( pKVKey, pSubKey )
-	{
-		const char *pszName = pSubKey->GetName();
-
-		if ( !V_strcmp( pszName, "random_attributes" ) )
-		{
-			AddRandomAtrributes( pSubKey, pschema, pVecErrors );
-			continue;
-		}
-		else if ( !V_strcmp( pszName, "attribute_templates" ) )
-		{
-			FOR_EACH_SUBKEY( pSubKey, pKVAttributeTemplate )
-			{
-				if ( pKVAttributeTemplate->GetInt() == 0 )
-					continue;
-
-				bool bAdded = AddRandomAttributesFromTemplates( pKVAttributeTemplate, pschema, pVecErrors );
-				SCHEMA_INIT_CHECK( bAdded, "%s: Failed to attribute_templates '%s'", m_pszOwnerName, pKVAttributeTemplate->GetName() );
-			}
-
-			continue;
-		}
-		else if ( !V_strcmp( pszName, "additional_drop" ) )
-		{
-			bool		bPremiumOnly	   = pSubKey->GetBool( "premium_only", false );
-			const char *pszLootList		   = pSubKey->GetString( "loot_list", "" );
-			const char *pszRequiredHoliday = pSubKey->GetString( "required_holiday", NULL );
-			const char *pszDropPerdiodStartDate = pSubKey->GetString( "start_date", NULL );
-			const char *pszDropPerdiodEndDate	= pSubKey->GetString( "end_date", NULL );
-
-			int iRequiredHolidayIndex = pszRequiredHoliday
-									  ? EconHolidays_GetHolidayForString( pszRequiredHoliday )
-									  : kHoliday_None;
-
-			RTime32 dropStartDate = ( pszDropPerdiodStartDate && pszDropPerdiodStartDate[0] )
-							? CRTime::RTime32FromFmtString( "YYYY-MM-DD hh:mm:ss" , pszDropPerdiodStartDate )
-							: RTime32(0);	// Default to the start of time
-
-			// Check that if we convert back to a string, we get the same value
-			char rtimeBuf[k_RTimeRenderBufferSize];
-			SCHEMA_INIT_CHECK(
-				pszDropPerdiodStartDate == NULL || Q_strcmp( CRTime::RTime32ToString( dropStartDate, rtimeBuf ), pszDropPerdiodStartDate ) == 0,
-				"Malformed start drop date \"%s\" for additional_drop in lootlist %s.  Must be of the form \"YYYY-MM-DD hh:mm:ss\"", pszDropPerdiodStartDate, m_pszOwnerName );
-
-
-			RTime32 dropEndDate = ( pszDropPerdiodEndDate && pszDropPerdiodEndDate[0] )
-						  ? CRTime::RTime32FromFmtString( "YYYY-MM-DD hh:mm:ss" , pszDropPerdiodEndDate )
-						  : ~RTime32(0);	// Default to the end of time
-
-			// Check that if we convert back to a string, we get the same value
-			SCHEMA_INIT_CHECK(
-				pszDropPerdiodEndDate == NULL || Q_strcmp( CRTime::RTime32ToString( dropEndDate, rtimeBuf ), pszDropPerdiodEndDate ) == 0,
-				"Malformed end drop date \"%s\" for additional_drop in lootlist %s.  Must be of the form \"YYYY-MM-DD hh:mm:ss\"", pszDropPerdiodEndDate, m_pszOwnerName );
-
-			SCHEMA_INIT_CHECK(
-				pszLootList && pszLootList[0],
-				"Loot list %s: Missing \"additional_drop\" loot list name", m_pszOwnerName );
-
-			SCHEMA_INIT_CHECK(
-				(pszRequiredHoliday == NULL) == (iRequiredHolidayIndex == kHoliday_None),
-				"Loot list %s: Unknown or missing holiday \"%s\"", m_pszOwnerName, pszRequiredHoliday ? pszRequiredHoliday : "(null)" );
-
-			if ( pszLootList )
-			{
-				// just add it. we'll do validation check on PostInit
-				drop_period_t dropPeriod = { dropStartDate, dropEndDate };
-				loot_list_additional_drop_t additionalDrop = { bPremiumOnly, m_pszOwnerName, pszLootList, iRequiredHolidayIndex, dropPeriod };
-				m_vecAdditionalDrops.AddToTail( additionalDrop );
-			}
-			continue;
-		}
-	}
-
-	return true;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CLootlistJob::BPostInit( CUtlVector<CUtlString> *pVecErrors )
-{
-	// all lootlists in additional drops must be valid
-	FOR_EACH_VEC( m_vecAdditionalDrops, i )
-	{
-		const char *pszLootList = m_vecAdditionalDrops[i].m_pszLootListDefName;
-		const CEconLootListDefinition *pLootListDef = GetItemSchema()->GetLootListByName( pszLootList );
-		SCHEMA_INIT_CHECK(
-			pLootListDef != NULL,
-			"Loot list %s: Invalid \"additional_drop\" loot list \"%s\"", m_pszOwnerName, pszLootList );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-void CEconLootListDefinition::EnumerateUserFacingPotentialDrops( IEconLootListIterator *pIt ) const
-{
-	Assert( pIt );
-
-	// Loot lists have the option of specifying that their contents should not be publicly
-	// listed. This is used on the GC for things like the "rare item drop list" to prevent
-	// every single potentially-unusual hat from showing up.
-	if ( !BPublicListContents() )
-		return;
-
-	FOR_EACH_VEC( GetLootListContents(), i )
-	{
-		const int iID = GetLootListContents()[i].m_iItemOrLootlistDef;
-
-		// Nested loot lists are stored as negative indices.
-		if ( iID < 0 )
-		{
-			const CEconLootListDefinition *pLootListDef = GetItemSchema()->GetLootListByIndex( (-iID) - 1 );
-			if ( !pLootListDef )
-				continue;
-
-			pLootListDef->EnumerateUserFacingPotentialDrops( pIt );
-		}
-		else
-		{
-			pIt->OnIterate( iID );
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CLootlistJob::AddRandomAtrributes( KeyValues *pRandomAttributesKV, CEconItemSchema &pschema, CUtlVector<CUtlString> *pVecErrors /*= NULL*/ )
-{
-	const char *pszAttrName = pRandomAttributesKV->GetName();
-
-	// We've found the random attribute block. Parse it.
-	random_attrib_t *pRandomAttr = pschema.CreateRandomAttribute( m_pszOwnerName, pRandomAttributesKV, pVecErrors );
-	
-	SCHEMA_INIT_CHECK(
-		NULL != pRandomAttr,
-		"Loot List %s: Failed to create random_attrib_t '%s'", m_pszOwnerName, pszAttrName );
-
-	m_vecAttributes.AddToTail( RandomAttributeInfo_t{ pRandomAttr, false } );
-
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CLootlistJob::AddRandomAttributesFromTemplates( KeyValues *pRandomAttributesKV, CEconItemSchema &pschema, CUtlVector<CUtlString> *pVecErrors /*= NULL*/ )
-{
-	const char *pszAttrName = pRandomAttributesKV->GetName();
-
-	// try to find attr by template name
-	random_attrib_t *pRandomAttrTemplate = pschema.GetRandomAttributeTemplateByName( pszAttrName );
-	
-	SCHEMA_INIT_CHECK(
-		NULL != pRandomAttrTemplate,
-		"Loot List %s: Couldn't find random_attrib_t '%s' from attribute_templates", m_pszOwnerName, pszAttrName );
-
-	// craete a copy of the template and add to the list
-	random_attrib_t *pRandomAttr = new random_attrib_t;
-	*pRandomAttr = *pRandomAttrTemplate;
-	m_vecAttributes.AddToTail( RandomAttributeInfo_t{ pRandomAttr, true } );
-
-	return true;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool GetClientLootListInfo( const CEconLootListDefinition *pLootList, LootListInfo_t &lootListInfo )
-{
-	if ( !pLootList )
-		return true;
-
-	class CLootListItemsIterator : public IEconLootList::IEconLootListIterator
-	{
-	public:
-		virtual void OnIterate( item_definition_index_t unItemDefIndex ) OVERRIDE
-		{
-			if ( m_vecItems.Find( unItemDefIndex ) == m_vecItems.InvalidIndex() )
-			{
-				m_vecItems.AddToTail( unItemDefIndex );
-			}
-		}
-
-		CUtlVector< item_definition_index_t > m_vecItems;
-	};
-
-	CLootListItemsIterator itr;
-	pLootList->EnumerateUserFacingPotentialDrops( &itr );
-
-	// copy items from itr
-	lootListInfo.m_vecItems.AddVectorToTail( itr.m_vecItems );
-
-	const auto& jobs = pLootList->GetLootlistJobs();
-	FOR_EACH_VEC( jobs, iJob )
-	{
-		CLootlistJob *pJob = jobs[iJob];
-
-		const auto& attributes = pJob->GetAttributes();
-		FOR_EACH_VEC( attributes, iAttr )
-		{
-			lootListInfo.m_vecAttributes.AddToTail( attributes[iAttr].m_pRandomAttributes );
-		}
-
-		const auto& additionalDrops = pJob->GetAdditionalDrops();
-		FOR_EACH_VEC( additionalDrops, iDrop )
-		{
-			LootListInfo_t tempAdditionalDrop;
-			const char *pszAdditionalDropLootListName = additionalDrops[iDrop].m_pszLootListDefName;
-			GetClientLootListInfo( pszAdditionalDropLootListName, tempAdditionalDrop );
-			// add all unique item to additional item list
-			FOR_EACH_VEC( tempAdditionalDrop.m_vecItems, iTemp )
-			{
-				item_definition_index_t tempDefIndex = tempAdditionalDrop.m_vecItems[iTemp];
-				if ( lootListInfo.m_vecAdditionalItems.Find( tempDefIndex ) == lootListInfo.m_vecAdditionalItems.InvalidIndex() )
-				{
-					lootListInfo.m_vecAdditionalItems.AddToTail( tempDefIndex );
-				}
-			}
-			FOR_EACH_VEC( tempAdditionalDrop.m_vecAdditionalItems, iTemp )
-			{
-				item_definition_index_t tempDefIndex = tempAdditionalDrop.m_vecAdditionalItems[iTemp];
-				if ( lootListInfo.m_vecAdditionalItems.Find( tempDefIndex ) == lootListInfo.m_vecAdditionalItems.InvalidIndex() )
-				{
-					lootListInfo.m_vecAdditionalItems.AddToTail( tempDefIndex );
-				}
-			}
-		}
-	}
-
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool GetClientLootListInfo( const char *pszLootListName, LootListInfo_t &lootListInfo )
-{
-	const CEconLootListDefinition *pLootList = GetItemSchema()->GetLootListByName( pszLootListName );
-	return GetClientLootListInfo( pLootList, lootListInfo );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool GetClientLootListInfo( const IEconItemInterface *pEconItem, LootListInfo_t &lootListInfo )
-{
-	// global jobs from item definition
-	const CEconItemDefinition *pEconItemDef = pEconItem->GetItemDefinition();
-	if ( pEconItemDef )
-	{
-		const auto& jobs = pEconItemDef->GetLootlistJobs();
-		FOR_EACH_VEC( jobs, iJob )
-		{
-			CLootlistJob *pJob = jobs[iJob];
-
-			const auto& attributes = pJob->GetAttributes();
-			FOR_EACH_VEC( attributes, iAttr )
-			{
-				lootListInfo.m_vecAttributes.AddToTail( attributes[iAttr].m_pRandomAttributes );
-			}
-
-			// no need to include global additional drops info?
-			/*const auto& additionalDrops = pJob->GetAdditionalDrops();
-			FOR_EACH_VEC( additionalDrops, iDrop )
-			{
-				LootListInfo_t *pAdditionalDrop = lootListInfo.m_vecAdditionalItems.AddToTailGetPtr();
-				const char *pszAdditionalDropLootListName = additionalDrops[iDrop].m_pszLootListDefName;
-				GetClientLootListInfo( pszAdditionalDropLootListName, *pAdditionalDrop );
-			}*/
-		}
-	}
-
-	// copy items from itr
-	CCrateLootListWrapper LootListWrapper( pEconItem );
-	const CEconLootListDefinition *pLootList = dynamic_cast< const CEconLootListDefinition* >( LootListWrapper.GetEconLootList() );
-	return GetClientLootListInfo( pLootList, lootListInfo );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-/*static*/ CSchemaAttributeDefHandle CAttributeLineItemLootList::s_pAttrDef_RandomDropLineItems[] =
-{
-	CSchemaAttributeDefHandle( "random drop line item 0" ),
-	CSchemaAttributeDefHandle( "random drop line item 1" ),
-	CSchemaAttributeDefHandle( "random drop line item 2" ),
-	CSchemaAttributeDefHandle( "random drop line item 3" ),
-};
-
-CSchemaAttributeDefHandle CAttributeLineItemLootList::s_pAttrDef_RandomDropLineItemFooterDesc( "random drop line item footer desc" );	
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-void CAttributeLineItemLootList::EnumerateUserFacingPotentialDrops( IEconLootListIterator *pIt ) const
-{
-	Assert( pIt );
-	
-	for ( int i = 0; i < ARRAYSIZE( s_pAttrDef_RandomDropLineItems ); i++ )
-	{
-		uint32 unItemDef;
-		COMPILE_TIME_ASSERT( sizeof( unItemDef ) >= sizeof( item_definition_index_t ) );
-
-		// If we run out of attributes we have set we're done.
-		if ( !m_pEconItem->FindAttribute( s_pAttrDef_RandomDropLineItems[i], &unItemDef ) )
-			break;
-
-		pIt->OnIterate( unItemDef );
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-const char *CAttributeLineItemLootList::GetLootListHeaderLocalizationKey() const
-{
-	return g_pszDefaultRevolvingLootListHeader;
-}
-
-//-----------------------------------------------------------------------------
-const char *CAttributeLineItemLootList::GetLootListFooterLocalizationKey() const
-{
-	CAttribute_String sFooter;
-	const char* pszFooter = NULL;
-	if ( FindAttribute_UnsafeBitwiseCast<CAttribute_String>( m_pEconItem, s_pAttrDef_RandomDropLineItemFooterDesc, &pszFooter ) )
-	{
-		return pszFooter;
-	}
-	return NULL;
-}
-//-----------------------------------------------------------------------------
-const char *CAttributeLineItemLootList::GetLootListCollectionReference() const
-{
-	// TODO : Implement me!
-	return NULL;
-}
-//-----------------------------------------------------------------------------
-// Purpose:	
-//-----------------------------------------------------------------------------
-const CEconLootListDefinition* CEconItemSchema::GetLootListByName( const char* pListName, int *out_piIndex ) const
-{
-	auto idx = m_dictLootLists.Find( pListName );
-	if ( !m_dictLootLists.IsValidIndex( idx ) )
-		return NULL;
-
-	if ( out_piIndex )
-	{
-		*out_piIndex = idx;
-	}
-
-	return m_dictLootLists[idx];
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Constructor
-//-----------------------------------------------------------------------------
-CEconCraftingRecipeDefinition::CEconCraftingRecipeDefinition( void )
-	: m_nDefIndex( 0 )
-{
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initialize the attribute definition
-// Input:	pKVAttribute - The KeyValues representation of the attribute
-//			schema - The overall item schema for this attribute
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
-//-----------------------------------------------------------------------------
-bool CEconCraftingRecipeDefinition::BInitFromKV( KeyValues *pKVRecipe, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
-{
-	m_nDefIndex = Q_atoi( pKVRecipe->GetName() );
-	
-	// Check for required fields
-	SCHEMA_INIT_CHECK( 
-		NULL != pKVRecipe->FindKey( "input_items" ), 
-		"Recipe definition %d: Missing required field \"input_items\"", m_nDefIndex );
-
-	SCHEMA_INIT_CHECK( 
-		NULL != pKVRecipe->FindKey( "output_items" ), 
-		"Recipe definition %d: Missing required field \"output_items\"", m_nDefIndex );
-
-	m_bDisabled = pKVRecipe->GetBool( "disabled" );
-	m_strName = pKVRecipe->GetString( "name" );	
-	m_strN_A = pKVRecipe->GetString( "n_A" );	 
-	m_strDescInputs = pKVRecipe->GetString( "desc_inputs" );	
-	m_strDescOutputs = pKVRecipe->GetString( "desc_outputs" );	 
-	m_strDI_A = pKVRecipe->GetString( "di_A" );	 
-	m_strDI_B = pKVRecipe->GetString( "di_B" );	 
-	m_strDI_C = pKVRecipe->GetString( "di_C" );	 
-	m_strDO_A = pKVRecipe->GetString( "do_A" );	 
-	m_strDO_B = pKVRecipe->GetString( "do_B" );	 
-	m_strDO_C = pKVRecipe->GetString( "do_C" );	 
-
-	m_bRequiresAllSameClass = pKVRecipe->GetBool( "all_same_class" );
-	m_bRequiresAllSameSlot = pKVRecipe->GetBool( "all_same_slot" );
-	m_iCacheClassUsageForOutputFromItem = pKVRecipe->GetInt( "add_class_usage_to_output", -1 );
-	m_iCacheSlotUsageForOutputFromItem = pKVRecipe->GetInt( "add_slot_usage_to_output", -1 );
-	m_iCacheSetForOutputFromItem = pKVRecipe->GetInt( "add_set_to_output", -1 );
-	m_bPremiumAccountOnly = pKVRecipe->GetBool( "premium_only", false );
-	m_iCategory = (recipecategories_t)StringFieldToInt( pKVRecipe->GetString("category"), g_szRecipeCategoryStrings, ARRAYSIZE(g_szRecipeCategoryStrings) );
-
-	// Read in all the input items
-	KeyValues *pKVInputItems = pKVRecipe->FindKey( "input_items" );
-	if ( NULL != pKVInputItems )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVInputItems, pKVInputItem )
-		{
-			int index = m_InputItemsCriteria.AddToTail();
-			SCHEMA_INIT_SUBSTEP( m_InputItemsCriteria[index].BInitFromKV( pKVInputItem ) );
-
-			// Recipes ignore the enabled flag when generating items
-			m_InputItemsCriteria[index].SetIgnoreEnabledFlag( true );
-
-			index = m_InputItemDupeCounts.AddToTail();
-			m_InputItemDupeCounts[index] = atoi( pKVInputItem->GetName() );
-		}
-	}
-
-	// Read in all the output items
-	KeyValues *pKVOutputItems = pKVRecipe->FindKey( "output_items" );
-	if ( NULL != pKVOutputItems )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVOutputItems, pKVOutputItem )
-		{
-			int index = m_OutputItemsCriteria.AddToTail();
-			SCHEMA_INIT_SUBSTEP( m_OutputItemsCriteria[index].BInitFromKV( pKVOutputItem ) );
-
-			// Recipes ignore the enabled flag when generating items
-			m_OutputItemsCriteria[index].SetIgnoreEnabledFlag( true );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Serializes the criteria to and from messages
-//-----------------------------------------------------------------------------
-bool CEconCraftingRecipeDefinition::BSerializeToMsg( CSOItemRecipe & msg ) const
-{
-	msg.set_def_index( m_nDefIndex );
-	msg.set_name( m_strName );
-	msg.set_n_a( m_strN_A );
-	msg.set_desc_inputs( m_strDescInputs );
-	msg.set_desc_outputs( m_strDescOutputs );
-	msg.set_di_a( m_strDI_A );
-	msg.set_di_b( m_strDI_B );
-	msg.set_di_c( m_strDI_C );
-	msg.set_do_a( m_strDO_A );
-	msg.set_do_b( m_strDO_B );
-	msg.set_do_c( m_strDO_C );
-	msg.set_requires_all_same_class( m_bRequiresAllSameClass );
-	msg.set_requires_all_same_slot( m_bRequiresAllSameSlot );
-	msg.set_class_usage_for_output( m_iCacheClassUsageForOutputFromItem );
-	msg.set_slot_usage_for_output( m_iCacheSlotUsageForOutputFromItem );
-	msg.set_set_for_output( m_iCacheSetForOutputFromItem );
-
-	FOR_EACH_VEC( m_InputItemsCriteria, i )
-	{
-		CSOItemCriteria *pCrit = msg.add_input_items_criteria();
-		if ( !m_InputItemsCriteria[i].BSerializeToMsg( *pCrit ) )
-			return false;
-	}
-
-	FOR_EACH_VEC( m_InputItemDupeCounts, i )
-	{
-		msg.add_input_item_dupe_counts( m_InputItemDupeCounts[i] );
-	}
-
-	FOR_EACH_VEC( m_OutputItemsCriteria, i )
-	{
-		CSOItemCriteria *pCrit = msg.add_output_items_criteria();
-		if ( !m_OutputItemsCriteria[i].BSerializeToMsg( *pCrit ) )
-			return false;
-	}
-
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Serializes the criteria to and from messages
-//-----------------------------------------------------------------------------
-bool CEconCraftingRecipeDefinition::BDeserializeFromMsg( const CSOItemRecipe & msg )
-{
-	m_nDefIndex = msg.def_index();
-	m_strName = msg.name().c_str();
-	m_strN_A = msg.n_a().c_str();
-	m_strDescInputs = msg.desc_inputs().c_str();
-	m_strDescOutputs = msg.desc_outputs().c_str();
-	m_strDI_A = msg.di_a().c_str();
-	m_strDI_B = msg.di_b().c_str();
-	m_strDI_C = msg.di_c().c_str();
-	m_strDO_A = msg.do_a().c_str();
-	m_strDO_B = msg.do_b().c_str();
-	m_strDO_C = msg.do_c().c_str();
-
-	m_bRequiresAllSameClass = msg.requires_all_same_class();
-	m_bRequiresAllSameSlot = msg.requires_all_same_slot();
-	m_iCacheClassUsageForOutputFromItem = msg.class_usage_for_output();
-	m_iCacheSlotUsageForOutputFromItem = msg.slot_usage_for_output();
-	m_iCacheSetForOutputFromItem = msg.set_for_output();
-
-	// Read how many input items there are
-	uint32 unCount = msg.input_items_criteria_size();
-	m_InputItemsCriteria.SetSize( unCount );
-	for ( uint32 i = 0; i < unCount; i++ )
-	{
-		if ( !m_InputItemsCriteria[i].BDeserializeFromMsg( msg.input_items_criteria( i ) ) )
-			return false;
-	}
-
-	// Read how many input item dupe counts there are
-	unCount = msg.input_item_dupe_counts_size();
-	m_InputItemDupeCounts.SetSize( unCount );
-	for ( uint32 i = 0; i < unCount; i++ )
-	{
-		m_InputItemDupeCounts[i] = msg.input_item_dupe_counts( i );
-	}
-
-	// Read how many output items there are
-	unCount = msg.output_items_criteria_size();
-	m_OutputItemsCriteria.SetSize( unCount );
-	for ( uint32 i = 0; i < unCount; i++ )
-	{
-		if ( !m_OutputItemsCriteria[i].BDeserializeFromMsg( msg.output_items_criteria( i ) ) )
-			return false;
-	}
-
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Returns true if the vector contains a set of items that matches the inputs for this recipe
-//			Note it will fail if the vector contains extra items that aren't needed.
-//
-//-----------------------------------------------------------------------------
-bool CEconCraftingRecipeDefinition::ItemListMatchesInputs( CUtlVector<CEconItem*> *vecCraftingItems, KeyValues *out_pkvCraftParams, bool bIgnoreSlop, CUtlVector<uint64> *vecChosenItems ) const
-{
-	return false;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Constructor
-//-----------------------------------------------------------------------------
-int CEconCraftingRecipeDefinition::GetTotalInputItemsRequired( void ) const
-{
-	int iCount = 0;
-	FOR_EACH_VEC( m_InputItemsCriteria, i )
-	{
-		if ( m_InputItemDupeCounts[i] )
-		{
-			iCount += m_InputItemDupeCounts[i];
-		}
-		else
-		{
-			iCount++;
-		}
-	}
-	return iCount;
-}
 
 //-----------------------------------------------------------------------------
 // Purpose:
@@ -2257,10 +1229,7 @@ m_bEnabled( false ),
 m_unMinItemLevel( 1 ),
 m_unMaxItemLevel( 1 ),
 m_iArmoryRemap( 0 ),
-m_iStoreRemap( 0 ),
 m_nItemQuality( k_unItemQuality_Any ),
-m_nForcedItemQuality( k_unItemQuality_Any ),
-m_nDefaultDropQuantity( 1 ),
 m_bLoadOnDemand( false ),
 m_pTool( NULL ),
 m_rtExpiration( 0 ),
@@ -2268,11 +1237,8 @@ m_BundleInfo( NULL ),
 #ifdef TF_CLIENT_DLL
 m_unNumConcreteItems( 0 ),
 #endif // TF_CLIENT_DLL
-m_nPopularitySeed( 0 ),
 m_pszDefinitionName( NULL ),
 m_pszItemClassname( NULL ),
-m_pszClassToken( NULL ),
-m_pszSlotToken( NULL ),
 m_pszItemBaseName( NULL ),
 m_pszItemTypeName( NULL ),
 m_pszItemDesc( NULL ),
@@ -2304,21 +1270,14 @@ m_bIsPackItem( false ),
 m_bBaseItem( false ),
 m_pszItemLogClassname( NULL ),
 m_pszItemIconClassname( NULL ),
-m_pszDatabaseAuditTable( NULL ),
-m_bImported( false ),
 m_pItemSetDef( NULL ),
 m_pItemCollectionDef( NULL ),
 m_pszArmoryRemap( NULL ),
-m_pszStoreRemap( NULL ),
 m_unSetItemRemapDefIndex( INVALID_ITEM_DEF_INDEX ),
 m_pszXifierRemapClass( NULL ),
-m_pszBaseFunctionalItemName( NULL ),
 m_pszParticleSuffix( NULL ),
 m_pszCollectionReference( NULL ),
 m_nItemRarity( k_unItemRarity_Any ),
-m_unItemSeries( 0 ),
-m_bValidForShuffle( false ),
-m_bValidForSelfMade( true ),
 m_nRemappedDefIndex( INVALID_ITEM_DEF_INDEX )
 {
 	for ( int team = 0; team < TEAM_VISUAL_SECTIONS; team++ )
@@ -2986,25 +1945,6 @@ KeyValues *CEconItemSchema::FindDefinitionPrefabByName( const char *pszPrefabNam
 }
 
 //-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-const char *CEconItemSchema::FindStringTableEntry( const char *pszTableName, int iIndex ) const
-{
-	SchemaStringTableDict_t::IndexType_t i = m_dictStringTable.Find( pszTableName );
-	if ( !m_dictStringTable.IsValidIndex( i ) )
-		return NULL;
-
-	const CUtlVector< schema_string_table_entry_t >& vec = *m_dictStringTable[i];
-	FOR_EACH_VEC( vec, j )
-	{
-		if ( vec[j].m_iIndex == iIndex )
-			return vec[j].m_pszStr;
-	}
-
-	return NULL;
-}
-
-//-----------------------------------------------------------------------------
 // Purpose:	Initialize the item definition
 // Input:	pKVItem - The KeyValues representation of the item
 //			schema - The overall item schema for this item
@@ -3054,15 +1994,11 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_nDefIndex = Q_atoi( m_pKVItem->GetName() );
 	m_unMinItemLevel = (uint32)m_pKVItem->GetInt( "min_ilevel", GetItemSchema()->GetMinLevel() );
 	m_unMaxItemLevel = (uint32)m_pKVItem->GetInt( "max_ilevel", GetItemSchema()->GetMaxLevel() );
-	m_nDefaultDropQuantity = m_pKVItem->GetInt( "default_drop_quantity", 1 );
-
-	m_nPopularitySeed = m_pKVItem->GetInt( "popularity_seed", 0 );
 
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 	// We read this manually here in the game dlls. The GC reads it below while checking the global schema.
 	GetItemSchema()->BGetItemQualityFromName( m_pKVItem->GetString( "item_quality" ), &m_nItemQuality );
-	GetItemSchema()->BGetItemQualityFromName( m_pKVItem->GetString( "forced_item_quality" ), &m_nForcedItemQuality );
 #endif
 
 	// Check for required fields
@@ -3094,19 +2030,9 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 			"Item definition %s: Undefined item_rarity \"%s\"", GetDefinitionName(), m_pKVItem->GetString( "item_rarity" ) );
 	}
 
-	if ( m_pKVItem->FindKey( "item_series" ) )
-	{
-		// Make sure this is a valid series
-		SCHEMA_INIT_CHECK(
-			GetItemSchema()->BGetItemSeries( m_pKVItem->GetString( "item_series" ), &m_unItemSeries ),
-			"Item definition %s: Undefined item_series \"%s\"", GetDefinitionName(), m_pKVItem->GetString( "item_series" ) );
-	}
-
 	// Get the item class
 	m_pszItemClassname = m_pKVItem->GetString( "item_class", NULL );
 
-	m_pszClassToken = m_pKVItem->GetString( "class_token_id", NULL );
-	m_pszSlotToken = m_pKVItem->GetString( "slot_token_id", NULL );
 
 	// expiration data
 	const char *pchExpiration = m_pKVItem->GetString( "expiration_date", NULL );
@@ -3188,8 +2114,6 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_bBaseItem = m_pKVItem->GetInt( "baseitem", 0 ) != 0;
 	m_pszItemLogClassname = m_pKVItem->GetString( "item_logname", NULL );
 	m_pszItemIconClassname = m_pKVItem->GetString( "item_iconname", NULL );
-	m_pszDatabaseAuditTable = m_pKVItem->GetString( "database_audit_table", NULL );
-	m_bImported = m_pKVItem->FindKey( "import_from" ) != NULL;
 
 	// Tool data
 	m_pTool = NULL;
@@ -3270,14 +2194,10 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 
 	// cache item map names
 	m_pszArmoryRemap = m_pKVItem->GetString( "armory_remap", NULL );
-	m_pszStoreRemap = m_pKVItem->GetString( "store_remap", NULL );
 
 	m_pszXifierRemapClass = m_pKVItem->GetString( "xifier_class_remap", NULL );
-	m_pszBaseFunctionalItemName = m_pKVItem->GetString( "base_item_name", "" );
 	m_pszParticleSuffix = m_pKVItem->GetString( "particle_suffix", NULL );
 
-	m_bValidForShuffle = m_pKVItem->GetBool( "valid_for_shuffle", false );
-	m_bValidForSelfMade = m_pKVItem->GetBool( "valid_for_self_made", true );
 
 	m_pszRemappedDefItemName = m_pKVItem->GetString( "remapped_item_def_index", NULL );
 
@@ -3397,9 +2317,6 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		}
 	}
 
-	SCHEMA_INIT_SUBSTEP( BAddLootlistJobFromTemplates( m_pszItemBaseName, m_jobs, m_pKVItem->FindKey( "lootlist_job_templates" ), GetItemSchema(), pVecErrors ) );
-
-
 	return SCHEMA_INIT_SUCCESS();
 }
 
@@ -3505,20 +2422,6 @@ bool CEconItemDefinition::BInitItemMappings( CUtlVector<CUtlString> *pVecErrors 
 			"Item %s: Armory remap definition \"%s\" was not found", m_pszItemBaseName, m_pszArmoryRemap );
 	}
 
-	// Store remapping
-	if ( m_pszStoreRemap && m_pszStoreRemap[0] )
-	{
-		const CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( m_pszStoreRemap );
-		if ( pDef )
-		{
-			m_iStoreRemap = pDef->GetDefinitionIndex();
-		}
-
-		SCHEMA_INIT_CHECK(
-			pDef != NULL,
-			"Item %s: Store remap definition \"%s\" was not found", m_pszItemBaseName, m_pszStoreRemap );
-	}
-
 	return SCHEMA_INIT_SUCCESS();
 }
 
@@ -3540,11 +2443,6 @@ const char* CEconItemDefinition::GetIconURL( const char* pszKey ) const
 uint32 CEconItemDefinition::RollItemLevel( void ) const
 {
 	return RandomInt( GetMinLevel(), GetMaxLevel() );
-}
-
-const char *CEconItemDefinition::GetFirstSaleDate() const
-{
-	return GetDefinitionString( "first_sale_date", "1960/00/00" );
 }
 
 //-----------------------------------------------------------------------------
@@ -3657,123 +2555,6 @@ bool CEconItemDefinition::IsContentStreamable() const
 
 RETURN_ATTRIBUTE_STRING_F( CEconItemDefinition::GetIconDisplayModel, "icon display model", m_pszWorldDisplayModel );
 
-//-----------------------------------------------------------------------------
-// Purpose: Constructor
-//-----------------------------------------------------------------------------
-CTimedItemRewardDefinition::CTimedItemRewardDefinition( void )
-:	m_unMinFreq( 0 ),
-	m_unMaxFreq( UINT_MAX ),
-	m_flChance( 0.0f ),
-	m_pLootList( NULL ),
-	m_iRequiredItemDef(INVALID_ITEM_DEF_INDEX)
-{
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Copy constructor
-//-----------------------------------------------------------------------------
-CTimedItemRewardDefinition::CTimedItemRewardDefinition( const CTimedItemRewardDefinition &that )
-{
-	(*this) = that;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Operator=
-//-----------------------------------------------------------------------------
-CTimedItemRewardDefinition &CTimedItemRewardDefinition::operator=( const CTimedItemRewardDefinition &rhs )
-{
-	m_unMinFreq = rhs.m_unMinFreq;
-	m_unMaxFreq = rhs.m_unMaxFreq;
-	m_flChance = rhs.m_flChance;
-	m_criteria = rhs.m_criteria;
-	m_pLootList = rhs.m_pLootList;
-	m_iRequiredItemDef = rhs.m_iRequiredItemDef;
-
-	return *this;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initialize the attribute definition
-// Input:	pKVTimedReward - The KeyValues representation of the timed reward
-//			schema - The overall item schema
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
-//-----------------------------------------------------------------------------
-bool CTimedItemRewardDefinition::BInitFromKV( KeyValues *pKVTimedReward, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
-{
-	// Parse the basic values
-	m_flChance = pKVTimedReward->GetFloat( "pctChance" );
-	m_unMinFreq = pKVTimedReward->GetInt( "value_min", 0 );
-	m_unMaxFreq = pKVTimedReward->GetInt( "value_max", UINT_MAX );
-	m_iRequiredItemDef = INVALID_ITEM_DEF_INDEX;
-
-	const char *pszRequiredItem = pKVTimedReward->GetString( "required_item", NULL );
-	if ( pszRequiredItem )
-	{
-		// Find the ItemDef
-		const CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( pszRequiredItem );
-		SCHEMA_INIT_CHECK( pDef != NULL, "Invalid Item Def Required for a for TimedReward Definition");
-		m_iRequiredItemDef = pDef->GetDefinitionIndex();
-	}
-
-	// Check required fields
-	SCHEMA_INIT_CHECK( 
-		NULL != pKVTimedReward->FindKey( "value_min" ), 
-		"Time reward %s: Missing required field \"value_min\"", pKVTimedReward->GetName() );
-	SCHEMA_INIT_CHECK( 
-		NULL != pKVTimedReward->FindKey( "value_max" ), 
-		"Time reward %s: Missing required field \"value_max\"", pKVTimedReward->GetName() );
-
-	SCHEMA_INIT_CHECK( 
-		NULL != pKVTimedReward->FindKey( "pctChance" ), 
-		"Time reward %s: Missing required field \"pctChance\"", pKVTimedReward->GetName() );
-
-	SCHEMA_INIT_CHECK(
-		NULL == pKVTimedReward->FindKey( "criteria" ),
-		"Time reward %s: \"criteria\" is no longer supported. Restructure as \"loot_list\"?", pKVTimedReward->GetName() );
-		
-	SCHEMA_INIT_CHECK( 
-		NULL != pKVTimedReward->FindKey( "loot_list" ), 
-		"Time reward %s: Missing required field \"loot_list\" ", pKVTimedReward->GetName() );
-
-	// Parse the loot list
-	const char *pszLootList = pKVTimedReward->GetString("loot_list", NULL);
-	if ( pszLootList && pszLootList[0] )
-	{
-		m_pLootList = GetItemSchema()->GetLootListByName( pszLootList );
-
-		// Make sure the item index is correct because we use this index as a reference
-		SCHEMA_INIT_CHECK( 
-			NULL != m_pLootList,
-			"Time Reward %s: loot_list (%s) does not exist", pKVTimedReward->GetName(), pszLootList );
-	}
-
-	// Other integrity checks
-	SCHEMA_INIT_CHECK(
-		m_flChance >= 0.0f,
-		"Time Reward %s: pctChance (%f) must be greater or equal to 0.0", pKVTimedReward->GetName(), m_flChance );
-
-	SCHEMA_INIT_CHECK(
-		m_flChance <= 1.0f,
-		"Time Reward %s: pctChance (%f) must be less than or equal to 1.0", pKVTimedReward->GetName(), m_flChance );
-
-	SCHEMA_INIT_CHECK(
-		pKVTimedReward->GetInt( "value_min" ) > 0, 
-		"Time Reward %s: value_min (%d) must be greater than 0", pKVTimedReward->GetName(), m_unMinFreq );
-	SCHEMA_INIT_CHECK(
-		pKVTimedReward->GetInt( "value_max" ) > 0, 
-		"Time Reward %s: value_max (%d) must be greater than 0", pKVTimedReward->GetName(), m_unMaxFreq );
-	SCHEMA_INIT_CHECK(
-		(m_unMaxFreq >= m_unMinFreq), 
-		"Time Reward %s: value_max (%d) must be greater than or equal to value_min (%d)", pKVTimedReward->GetName(), m_unMaxFreq, m_unMinFreq );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
 
 //-----------------------------------------------------------------------------
 // Purpose: Adds a foreign item definition to local definition mapping for a 
@@ -3804,12 +2585,10 @@ const CEconItemDefinition *CForeignAppImports::FindMapping( uint16 unForeignDefI
 CEconItemSchema::CEconItemSchema( )
 : 	m_unResetCount( 0 )
 ,	m_pKVRawDefinition( NULL )
-,	m_mapItemSeries( DefLessFunc(int) )
 ,	m_mapRarities( DefLessFunc(int) )
 ,	m_mapQualities( DefLessFunc(int) )
 ,	m_mapAttributes( DefLessFunc(int) )
 ,	m_dictAttributesByName( k_eDictCompareTypeCaseInsensitive )
-,	m_mapRecipes( DefLessFunc(int) )
 ,	m_mapItemsSorted( DefLessFunc(int) )
 ,	m_mapToolsItems( DefLessFunc(int) )
 ,	m_mapPaintKitTools( DefLessFunc(uint32) )
@@ -3821,20 +2600,12 @@ CEconItemSchema::CEconItemSchema( )
 #endif
 ,	m_dictItemSets( k_eDictCompareTypeCaseInsensitive )
 ,	m_dictItemCollections( k_eDictCompareTypeCaseInsensitive )
-,	m_dictOperationDefinitions( k_eDictCompareTypeCaseInsensitive )
-,   m_dictLootLists( k_eDictCompareTypeCaseInsensitive )
-,	m_mapRevolvingLootLists( DefLessFunc(int) )
 ,	m_dictDefinitionPrefabs( k_eDictCompareTypeCaseInsensitive )
 ,	m_mapAchievementRewardsByData( DefLessFunc( uint32 ) )
 ,	m_mapAttributeControlledParticleSystems( DefLessFunc(int) )
 ,	m_dictDefaultBodygroupState( k_eDictCompareTypeCaseInsensitive )
 #if   defined(CLIENT_DLL) || defined(GAME_DLL)
 ,	m_pDelayedSchemaData( NULL )
-#endif
-,	m_mapKillEaterScoreTypes( DefLessFunc( unsigned int ) )
-,	m_mapCommunityMarketDefinitionIndexRemap( DefLessFunc( item_definition_index_t ) )
-#ifdef CLIENT_DLL
-,	m_mapSteamPackageLocalizationTokens( DefLessFunc( uint32 ) )
 #endif
 {
 	Reset();
@@ -4105,172 +2876,6 @@ CItemSelectionCriteria *CEconItemSchema::CreateItemCriteria( const char *pszCont
 	return NULL;
 }
 
-random_attrib_t	*CEconItemSchema::CreateRandomAttribute( const char *pszContext, KeyValues *pRandomAttributesKV, CUtlVector<CUtlString> *pVecErrors /*= NULL*/ )
-{
-	float flTotalAttributeWeight = 0.f;
-	LootListAttributeVec_t randomAttributes;
-	ItemSelectionCriteriaVec_t vecCriteria;
-	bool bAllowDuplicate = pRandomAttributesKV->GetBool( "allow_duplicate", false );
-
-	FOR_EACH_TRUE_SUBKEY( pRandomAttributesKV, pKVAttribute )
-	{
-		const char *pszName = pKVAttribute->GetName();
-
-		// Quick block list of attrs that have equal weight
-		if ( !V_strcmp( pszName, "item_criteria_templates" ) )
-		{
-			FOR_EACH_VALUE( pKVAttribute, pKVCriteria )
-			{
-				const char *pszCriteriaName = pKVCriteria->GetName();
-				int index = m_dictItemCriteriaTemplates.Find( pszCriteriaName );
-				if ( index == m_dictItemCriteriaTemplates.InvalidIndex() )
-				{
-					CUtlString msg;
-					msg.Format( "Failed to find %s from 'item_criteria_templates'", pszCriteriaName );
-					if ( pVecErrors )
-					{
-						pVecErrors->AddToTail( msg );
-					}
-					else
-					{
-						AssertMsg( index != m_dictItemCriteriaTemplates.InvalidIndex(), "%s", msg.String() );
-					}
-
-					return NULL;
-				}
-
-				CItemSelectionCriteria *pCriteria = m_dictItemCriteriaTemplates[index];
-				vecCriteria.AddToTail( pCriteria );
-			}
-		}
-		else if ( !V_strcmp( pszName, "is_even_chance_attr" ) )
-		{
-			FOR_EACH_VALUE( pKVAttribute, pKVListItem )
-			{
-				const CEconItemAttributeDefinition *pDef = GetAttributeDefinitionByName( pKVListItem->GetName() );
-				if ( pDef == NULL )
-				{
-					CUtlString msg;
-					msg.Format( "Attribute definition \"%s\" was not found", pszName );
-					if ( pVecErrors )
-					{
-						pVecErrors->AddToTail( msg );
-					}
-					else
-					{
-						AssertMsg( pDef != NULL, "%s", msg.String() );
-					}
-
-					return NULL;
-				}
-
-				lootlist_attrib_t lootListAttrib;
-				if ( !lootListAttrib.m_staticAttrib.BInitFromKV_SingleLine( __FUNCTION__, pKVListItem, pVecErrors, false ) )
-				{
-					if ( pVecErrors )
-					{
-						pVecErrors->AddToTail( CFmtStr( " %s: error initializing line-item attribute from lootlist definition (possible attr template).\n", __FUNCTION__ ).Get() );
-					}
-					return NULL;
-				}
-				// Weight is set to 1 for even chance attr				
-				lootListAttrib.m_flWeight = 1.0f;
-				flTotalAttributeWeight += 1.0f;
-				randomAttributes.AddToTail( lootListAttrib );
-			}
-		}
-		else if ( !V_strcmp( pszName, "even_chance_templates" ) )
-		{
-			FOR_EACH_VALUE( pKVAttribute, pKVTemplate )
-			{
-				random_attrib_t *pTemplate = GetRandomAttributeTemplateByName( pKVTemplate->GetName() );
-				if ( pTemplate == NULL )
-				{
-					CUtlString msg;
-					msg.Format( "Failed to parse 'templates' blog from '%s'. '%s' attribute template doesn't exist", pRandomAttributesKV->GetName(), pKVTemplate->GetName() );
-					if ( pVecErrors )
-					{
-						pVecErrors->AddToTail( msg );
-					}
-					else
-					{
-						AssertMsg( pTemplate != NULL, "%s", msg.String() );
-					}
-
-					return NULL;
-				}
-
-				// just add template to the list and sum the total weight
-				randomAttributes.AddVectorToTail( pTemplate->m_RandomAttributes );
-				vecCriteria.AddVectorToTail( pTemplate->m_vecCriteria );
-				flTotalAttributeWeight += pTemplate->m_flTotalAttributeWeight;
-			}
-		}
-		else
-		{
-			const CEconItemAttributeDefinition *pDef = GetAttributeDefinitionByName( pszName );
-			if ( pDef == NULL )
-			{
-				CUtlString msg;
-				msg.Format( "Attribute definition \"%s\" was not found", pszName );
-				if ( pVecErrors )
-				{
-					pVecErrors->AddToTail( msg );
-				}
-				else
-				{
-					AssertMsg( pDef != NULL, "%s", msg.String() );
-				}
-
-				return NULL;
-			}
-
-			lootlist_attrib_t lootListAttrib;
-			if ( !lootListAttrib.BInitFromKV( pszContext, pKVAttribute, *this, pVecErrors ) )
-			{
-				return NULL;
-			}
-
-			flTotalAttributeWeight += lootListAttrib.m_flWeight;
-			randomAttributes.AddToTail( lootListAttrib );
-		}
-	}
-
-	// make sure bAllowDuplicate flag gets chain to the top of the template stack
-	FOR_EACH_VEC( randomAttributes, i )
-	{
-		randomAttributes[i].m_bAllowDuplicate |= bAllowDuplicate;
-	}
-
-	random_attrib_t *pRandomAttr = new random_attrib_t;
-	pRandomAttr->m_flTotalAttributeWeight = flTotalAttributeWeight;
-	pRandomAttr->m_RandomAttributes = randomAttributes;
-	if ( vecCriteria.Count() > 0 )
-	{
-		pRandomAttr->m_vecCriteria = vecCriteria;
-
-		// all children should know about parent's criteria
-		FOR_EACH_VEC( pRandomAttr->m_RandomAttributes, i )
-		{
-			pRandomAttr->m_RandomAttributes[i].m_pVecCriteria = &pRandomAttr->m_vecCriteria;
-		}
-	}
-
-	return pRandomAttr;
-}
-
-CLootlistJob *CEconItemSchema::CreateLootlistJob( const char *pszContext, KeyValues *pLootlistJobKV, CUtlVector<CUtlString> *pVecErrors /*= NULL*/ )
-{
-	CLootlistJob *pJob = new CLootlistJob( pszContext );
-	if ( pJob->BInitFromKV( pszContext, pLootlistJobKV, *this, pVecErrors ) )
-	{
-		return pJob;
-	}
-
-	delete pJob;
-	return NULL;
-}
-
 
 //-----------------------------------------------------------------------------
 // Purpose:	Resets the schema to before BInit was called
@@ -4306,13 +2911,7 @@ void CEconItemSchema::Reset( void )
 	m_mapPaintKitTools.Purge();
 	m_mapPaintCanTools.Purge();
 	m_mapBaseItems.Purge();
-	m_mapRecipes.PurgeAndDeleteElements();
-	m_vecTimedRewards.Purge();
 	m_dictItemSets.PurgeAndDeleteElements();
-	m_dictLootLists.PurgeAndDeleteElements();
-	m_dictItemCriteriaTemplates.PurgeAndDeleteElements();
-	m_dictRandomAttributeTemplates.PurgeAndDeleteElements();
-	m_dictLootlistJobTemplates.PurgeAndDeleteElements();
 	m_mapAttributeControlledParticleSystems.Purge();
 	m_vecAttributeControlledParticleSystemsCosmetics.Purge();
 	m_vecAttributeControlledParticleSystemsWeapons.Purge();
@@ -4332,11 +2931,6 @@ void CEconItemSchema::Reset( void )
 	m_pDefaultItemDefinition = NULL;
 #endif
 
-	FOR_EACH_MAP_FAST( m_mapRecipes, i )
-	{
-		delete m_mapRecipes[i];
-	}
-
 	for ( int idx = m_dictDefinitionPrefabs.First(); m_dictDefinitionPrefabs.IsValidIndex( idx ); idx = m_dictDefinitionPrefabs.Next( idx ) )
 	{
 		m_dictDefinitionPrefabs[idx]->deleteThis();
@@ -4344,10 +2938,6 @@ void CEconItemSchema::Reset( void )
 	m_dictDefinitionPrefabs.Purge();
 
 	m_vecEquipRegionsList.Purge();
-	m_vecItemLevelingData.PurgeAndDeleteElements();
-
-	m_dictStringTable.PurgeAndDeleteElements();
-	m_mapCommunityMarketDefinitionIndexRemap.Purge();
 }
 
 
@@ -4664,14 +3254,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	// still makes sense to initialize it at this point.
 	SCHEMA_INIT_SUBSTEP( BInitAttributeTypes( pVecErrors ) );
 
-	// Initialize the item series block
-	KeyValues *pKVItemSeries = pKVRawDefinition->FindKey( "item_series_types" );
-	SCHEMA_INIT_CHECK( NULL != pKVItemSeries, "Required key \"item_series_types\" missing.\n" );
-	if ( NULL != pKVItemSeries )
-	{
-		SCHEMA_INIT_SUBSTEP( BInitItemSeries( pKVItemSeries, pVecErrors ) );
-	}
-
 	// Initialize the rarity block
 	KeyValues *pKVRarities = pKVRawDefinition->FindKey( "rarities" );
 	KeyValues *pKVRarityWeights = pKVRawDefinition->FindKey( "rarities_lootlist_weights" );
@@ -4725,17 +3307,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 		SCHEMA_INIT_SUBSTEP( BInitEquipRegionConflicts( pKVEquipRegionConflicts, pVecErrors ) );
 	}
 
-	// Parse the loot lists block (on the GC)
-	// Must be BEFORE Item defs
-	KeyValues *pKVItemCriteriaTemplates = pKVRawDefinition->FindKey( "item_criteria_templates" );
-	SCHEMA_INIT_SUBSTEP( BInitItemCriteriaTemplates( pKVItemCriteriaTemplates, pVecErrors ) );
-
-	KeyValues *pKVRandomAttributeTemplates = pKVRawDefinition->FindKey( "random_attribute_templates" );
-	SCHEMA_INIT_SUBSTEP( BInitRandomAttributeTemplates( pKVRandomAttributeTemplates, pVecErrors ) );
-
-	KeyValues *pKVLootlistJobTemplates = pKVRawDefinition->FindKey( "lootlist_job_template_definitions" );
-	SCHEMA_INIT_SUBSTEP( BInitLootlistJobTemplates( pKVLootlistJobTemplates, pVecErrors ) );
-
 	// Initialize the items block
 	KeyValues *pKVItems = pKVRawDefinition->FindKey( "items" );
 	SCHEMA_INIT_CHECK( NULL != pKVItems, "Required key \"items\" missing.\n" );
@@ -4746,9 +3317,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	}
 
 
-	// Verify base item names are proper in item schema
-	SCHEMA_INIT_SUBSTEP( BVerifyBaseItemNames( pVecErrors ) );
-
 	// Parse the item_sets block.
 	KeyValues *pKVItemSets = pKVRawDefinition->FindKey( "item_sets" );
 	SCHEMA_INIT_SUBSTEP( BInitItemSets( pKVItemSets, pVecErrors ) );
@@ -4757,38 +3325,15 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	KeyValues *pKVParticleSystems = pKVRawDefinition->FindKey( "attribute_controlled_attached_particles" );
 	SCHEMA_INIT_SUBSTEP( BInitAttributeControlledParticleSystems( pKVParticleSystems, pVecErrors ) );
 
-	// Parse any recipes block
-	KeyValues *pKVRecipes = pKVRawDefinition->FindKey( "recipes" );
-	SCHEMA_INIT_SUBSTEP( BInitRecipes( pKVRecipes, pVecErrors ) );
-
-	// Reset our loot lists.
-	m_dictLootLists.RemoveAll();
-
-	// Init Item Collections - Must be before lootlists since collections are lootlists themselves and are referenced by lootlists
+	// Init Item Collections
 	KeyValues *pKVItemCollections = pKVRawDefinition->FindKey( "item_collections" );
 	if ( NULL != pKVItemCollections )
 	{
 		SCHEMA_INIT_SUBSTEP( BInitItemCollections( pKVItemCollections, pVecErrors ) );
 	}
 
-
-	// Parse the client loot lists block (everywhere)
-	KeyValues *pKVClientLootLists = pKVRawDefinition->FindKey( "client_loot_lists" );
-	SCHEMA_INIT_SUBSTEP( BInitLootLists( pKVClientLootLists, pVecErrors ) );
-
-	// Parse the revolving loot lists block
-	KeyValues *pKVRevolvingLootLists = pKVRawDefinition->FindKey( "revolving_loot_lists" );
-	SCHEMA_INIT_SUBSTEP( BInitRevolvingLootLists( pKVRevolvingLootLists, pVecErrors ) );
-
 	// Init Items that may reference Collections
 	SCHEMA_INIT_SUBSTEP( BInitCollectionReferences( pVecErrors ) );
-
-	// Validate Operation Pass	
-	KeyValues *pKVOperationDefinitions = pKVRawDefinition->FindKey( "operations" );
-	if ( NULL != pKVOperationDefinitions )
-	{
-		SCHEMA_INIT_SUBSTEP( BInitOperationDefinitions( pKVGameInfo, pKVOperationDefinitions, pVecErrors ) );
-	}
 
 #if   defined( CLIENT_DLL ) || defined( GAME_DLL )
 	KeyValues *pKVArmoryData = pKVRawDefinition->FindKey( "armory_data" );
@@ -4802,28 +3347,7 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 #ifdef TF_CLIENT_DLL
 	// Compute the number of concrete items, for each item, and cache for quick access
 	SCHEMA_INIT_SUBSTEP( BInitConcreteItemCounts( pVecErrors ) );
-
-	// We don't have access to Steam's full library of app data on the client so initialize whichever packages
-	// we want to reference.
-	KeyValues *pKVSteamPackages = pKVRawDefinition->FindKey( "steam_packages" );
-	SCHEMA_INIT_SUBSTEP( BInitSteamPackageLocalizationToken( pKVSteamPackages, pVecErrors ) );
 #endif // TF_CLIENT_DLL
-
-	// Parse the item levels block
-	KeyValues *pKVItemLevels = pKVRawDefinition->FindKey( "item_levels" );
-	SCHEMA_INIT_SUBSTEP( BInitItemLevels( pKVItemLevels, pVecErrors ) );
-
-	// Parse the kill eater score types
-	KeyValues *pKVKillEaterScoreTypes = pKVRawDefinition->FindKey( "kill_eater_score_types" );
-	SCHEMA_INIT_SUBSTEP( BInitKillEaterScoreTypes( pKVKillEaterScoreTypes, pVecErrors ) );
-
-	// Initialize the string tables, if present
-	KeyValues *pKVStringTables = pKVRawDefinition->FindKey( "string_lookups" );
-	SCHEMA_INIT_SUBSTEP( BInitStringTables( pKVStringTables, pVecErrors ) );
-
-	// Initialize the community Market remaps, if present
-	KeyValues *pKVCommunityMarketRemaps = pKVRawDefinition->FindKey( "community_market_item_remaps" );
-	SCHEMA_INIT_SUBSTEP( BInitCommunityMarketRemaps( pKVCommunityMarketRemaps, pVecErrors ) );
 
 	double flTotalTime = Plat_FloatTime() - flInitSchemaTime;
 
@@ -4919,32 +3443,6 @@ bool CEconItemSchema::BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<
 	return SCHEMA_INIT_SUCCESS();
 }
 
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the Item Series section of the schema
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitItemSeries( KeyValues *pKVSeries, CUtlVector<CUtlString> *pVecErrors )
-{
-	// initialize the item definitions
-	if ( NULL != pKVSeries)
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVSeries, pKVItem )
-		{
-			int nSeriesIndex = pKVItem->GetInt( "value" );
-			int nMapIndex = m_mapItemSeries.Find( nSeriesIndex );
-
-			// Make sure the item index is correct because we use this index as a reference
-			SCHEMA_INIT_CHECK(
-				!m_mapItemSeries.IsValidIndex( nMapIndex ),
-				"Duplicate item series value (%d)", nSeriesIndex );
-
-			nMapIndex = m_mapItemSeries.Insert( nMapIndex );
-			SCHEMA_INIT_SUBSTEP( m_mapItemSeries[nMapIndex].BInitFromKV( pKVItem, pVecErrors ) );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
 
 //-----------------------------------------------------------------------------
 // Purpose:	Initializes the rarity section of the schema
@@ -5303,7 +3801,6 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 	m_mapPaintKitTools.Purge();
 	m_mapPaintCanTools.Purge();
 	m_mapBaseItems.Purge();
-	m_vecBundles.Purge();
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 	if ( m_pDefaultItemDefinition )
@@ -5388,9 +3885,6 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 				// Cache off bundles for the link phase below.
 				if ( pItemDef->IsBundle() )
 				{
-					// Cache off the item def for the bundle, since we'll need both the bundle info and the item def index later.
-					m_vecBundles.AddToTail( pItemDef );
-
 					// If the bundle is a pack bundle, mark all the contained items as pack items / link to the owning pack bundle
 					if ( pItemDef->IsPackBundle() )
 					{
@@ -5475,28 +3969,6 @@ bool CEconItemSchema::BInitItemSets( KeyValues *pKVItemSets, CUtlVector<CUtlStri
 }
 
 //-----------------------------------------------------------------------------
-bool CEconItemSchema::BVerifyBaseItemNames( CUtlVector<CUtlString> *pVecErrors )
-{
-	FOR_EACH_MAP_FAST( m_mapItems, i )
-	{
-		CEconItemDefinition *pItemDef = m_mapItems[i];
-
-		// get base item name
-		const char* pBaseName = pItemDef->GetBaseFunctionalItemName();
-
-		if ( !pBaseName || pBaseName[0] == '\0' )
-		{
-			continue;
-		}
-		
-		// look up base item name
-		SCHEMA_INIT_CHECK( GetItemDefinitionByName( pBaseName ) != NULL, "Base item name not found %s.", pBaseName );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
 bool CEconItemSchema::BInitItemCollections( KeyValues *pKVItemCollections, CUtlVector<CUtlString> *pVecErrors )
 {
 	m_dictItemCollections.Purge();
@@ -5561,246 +4033,6 @@ const CEconItemCollectionDefinition *CEconItemSchema::GetCollectionByName( const
 		}
 	}
 	return NULL;
-}
-
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitOperationDefinitions( KeyValues *pKVGameInfo, KeyValues *pKVOperationDefinitions, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_dictOperationDefinitions.Purge();
-
-	if ( NULL != pKVOperationDefinitions )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVOperationDefinitions, pKVOperation )
-		{
-			const char* setName = pKVOperation->GetName();
-			SCHEMA_INIT_CHECK( setName != NULL, "All operations must have names." );
-			SCHEMA_INIT_CHECK( m_dictOperationDefinitions.Find( setName ) == m_dictOperationDefinitions.InvalidIndex(), "Duplicate operation definition name (%s) found!", setName );
-
-			CEconOperationDefinition *pNewOperation = new CEconOperationDefinition();
-			SCHEMA_INIT_SUBSTEP( pNewOperation->BInitFromKV( pKVOperation, pVecErrors ) );
-
-			m_dictOperationDefinitions.Insert( setName, pNewOperation );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the timed rewards section of the schema
-// Input:	pKVTimedRewards - The timed_rewards section of the KeyValues 
-//				representation of the schema
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitTimedRewards( KeyValues *pKVTimedRewards, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_vecTimedRewards.RemoveAll();
-
-	// initialize the rewards sections
-	if ( NULL != pKVTimedRewards )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVTimedRewards, pKVTimedReward )
-		{
-			int index = m_vecTimedRewards.AddToTail();
-			SCHEMA_INIT_SUBSTEP( m_vecTimedRewards[index].BInitFromKV( pKVTimedReward, pVecErrors ) );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	
-//-----------------------------------------------------------------------------
-const CTimedItemRewardDefinition* CEconItemSchema::GetTimedReward( eTimedRewardType type ) const
-{
-	if ( (int)type < m_vecTimedRewards.Count() )
-	{
-		return &m_vecTimedRewards[type];
-	}
-	return NULL;
-}
-
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the loot lists section of the schema
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitLootLists( KeyValues *pKVLootLists, CUtlVector<CUtlString> *pVecErrors )
-{
-	if ( NULL != pKVLootLists )
-	{
- 		FOR_EACH_TRUE_SUBKEY( pKVLootLists, pKVLootList )
-		{
-			const char* pListName = pKVLootList->GetName();
-			SCHEMA_INIT_SUBSTEP( BInsertLootlist( pListName, pKVLootList, pVecErrors ) );
-		}
-	}
-
-	for ( int idx = m_dictLootLists.First(); m_dictLootLists.IsValidIndex( idx ); idx = m_dictLootLists.Next( idx ) )
-	{
-		const CEconLootListDefinition *pLootList = m_dictLootLists[idx];
-		BVerifyLootListItemDropDates( pLootList, pVecErrors );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInsertLootlist( const char *pListName, KeyValues *pKVLootList, CUtlVector<CUtlString> *pVecErrors )
-{
-	SCHEMA_INIT_CHECK( pListName != NULL, "All lootlists must have names." );
-
-	if ( m_dictLootLists.Count() > 0 )
-	{
-		SCHEMA_INIT_CHECK( GetLootListByName( pListName ) == NULL, "Duplicate lootlist name (%s) found!", pListName );
-	}
-
-	CEconLootListDefinition *pLootList = new CEconLootListDefinition;
-	SCHEMA_INIT_SUBSTEP( pLootList->BInitFromKV( pKVLootList, *this, pVecErrors ) );
-	m_dictLootLists.Insert( pListName, pLootList );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the revolving loot lists section of the schema
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitRevolvingLootLists( KeyValues *pKVLootLists, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_mapRevolvingLootLists.RemoveAll();
-
-	if ( NULL != pKVLootLists )
-	{
-		FOR_EACH_SUBKEY( pKVLootLists, pKVList )
-		{
-			int iListIdx = pKVList->GetInt();
-			const char* strListName = pKVList->GetName();
-			m_mapRevolvingLootLists.Insert( iListIdx, strListName );
-		}
-	}
-
- 	FOR_EACH_MAP_FAST( m_mapRevolvingLootLists, i )
-	{
-		const CEconLootListDefinition* pLootList = GetLootListByName(m_mapRevolvingLootLists[i]);
-		BVerifyLootListItemDropDates( pLootList, pVecErrors );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Verify that the contents of visible lootlist do not have drop dates
-//			associated with them.  The thinking being that we dont want to have
-//			items listed that could potentially not drop, or items disappear/appear
-//			in from a list.
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BVerifyLootListItemDropDates( const CEconLootListDefinition* pLootList, CUtlVector<CUtlString> *pVecErrors ) const
-{
-	if ( pLootList && pLootList->BPublicListContents() )
-	{
-		BRecurseiveVerifyLootListItemDropDates( pLootList, pLootList, pVecErrors );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Recursively dig through all entries in the passed in lootlist to see
-//			if any of the containted items have drop dates.
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BRecurseiveVerifyLootListItemDropDates( const CEconLootListDefinition* pLootList, const CEconLootListDefinition* pRootLootList, CUtlVector<CUtlString> *pVecErrors ) const
-{
-	FOR_EACH_VEC( pLootList->GetLootListContents(), j )
-	{
-		const drop_item_t& item = pLootList->GetLootListContents()[j];
-		// 0 and greater means item.  Less than 0 means nested lootlist
-		if( item.m_iItemOrLootlistDef >= 0 )
-		{
-			const CEconItemDefinition* pItemDef = GetItemSchema()->GetItemDefinition( item.m_iItemOrLootlistDef );
-			if( pItemDef )
-			{
-				static CSchemaAttributeDefHandle pAttribDef_StartDropDate( "start drop date" );
-				static CSchemaAttributeDefHandle pAttribDef_EndDropDate( "end drop date" );
-
-				CAttribute_String value;
-
-				// Check for start drop date attribute on this item
-				SCHEMA_INIT_CHECK( !FindAttribute( pItemDef, pAttribDef_StartDropDate, &value ),
-					"Lootlist \"%s\" contains lootlist \"%s\", which contains item \"%s\", which has start drop date.", pRootLootList->GetName(), pLootList->GetName(), pItemDef->GetDefinitionName() );
-				// Check for end drop date attribute on this item
-				SCHEMA_INIT_CHECK( !FindAttribute( pItemDef, pAttribDef_EndDropDate, &value ),
-					"Lootlist \"%s\" contains lootlist \"%s\", which contains item \"%s\", which has end drop date.", pRootLootList->GetName(), pLootList->GetName(), pItemDef->GetDefinitionName() );
-			}
-		}
-		else
-		{
-			// Get the nested lootlist
-			int iLLIndex = (item.m_iItemOrLootlistDef * -1) - 1;
-			const CEconLootListDefinition *pNestedLootList = GetItemSchema()->GetLootListByIndex( iLLIndex );
-			if ( !pNestedLootList )
-				return SCHEMA_INIT_SUCCESS();
-
-			// Dig through all of this lootlist's entries
-			BRecurseiveVerifyLootListItemDropDates( pNestedLootList, pRootLootList, pVecErrors );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the recipes section of the schema
-// Input:	pKVRecipes - The recipes section of the KeyValues 
-//				representation of the schema
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitRecipes( KeyValues *pKVRecipes, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_mapRecipes.RemoveAll();
-
-	// initialize the rewards sections
-	if ( NULL != pKVRecipes )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVRecipes, pKVRecipe )
-		{
-			int nRecipeIndex = Q_atoi( pKVRecipe->GetName() );
-			int nMapIndex = m_mapRecipes.Find( nRecipeIndex );
-
-			// Make sure the recipe index is correct because we use this index as a reference
-			SCHEMA_INIT_CHECK( 
-				!m_mapRecipes.IsValidIndex( nMapIndex ),
-				"Duplicate recipe definition (%d)", nRecipeIndex );
-
-			// Check to make sure the index is positive
-			SCHEMA_INIT_CHECK( 
-				nRecipeIndex >= 0,
-				"Recipe definition index %d must be greater than or equal to zero", nRecipeIndex );
-
-			CEconCraftingRecipeDefinition *recipeDef = CreateCraftingRecipeDefinition();
-			SCHEMA_INIT_SUBSTEP( recipeDef->BInitFromKV( pKVRecipe, pVecErrors ) );
-
-#ifdef _DEBUG
-			// Sanity check in debug builds so that we know we aren't putting the same recipe in
-			// multiple times.
-			FOR_EACH_MAP_FAST( m_mapRecipes, i )
-			{
-				Assert( i != nRecipeIndex );
-				Assert( m_mapRecipes[i] != recipeDef );
-			}
-#endif // _DEBUG
-
-			// Store this recipe.
-			m_mapRecipes.Insert( nRecipeIndex, recipeDef );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
 }
 
 
@@ -5902,8 +4134,6 @@ bool CEconItemSchema::BInitAchievementRewards( KeyValues *pKVAchievementRewards,
 			}
 
 
-
-
 			AchievementAward_t *pAward = new AchievementAward_t;
 			*pAward = award;
 
@@ -5913,67 +4143,6 @@ bool CEconItemSchema::BInitAchievementRewards( KeyValues *pKVAchievementRewards,
 	}
 
 	return SCHEMA_INIT_SUCCESS();
-}
-
-
-bool CEconItemSchema::BInitItemCriteriaTemplates( KeyValues *pKVItemCriteriaTemplates, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_dictItemCriteriaTemplates.PurgeAndDeleteElements();
-
-	FOR_EACH_TRUE_SUBKEY( pKVItemCriteriaTemplates, pKVItemCriteriaTemplate )
-	{
-		const char *pszCriteriaName = pKVItemCriteriaTemplate->GetName();
-
-		// try to create random attrib from template
-		CItemSelectionCriteria *pCriteria = CreateItemCriteria( __FUNCTION__, pKVItemCriteriaTemplate, pVecErrors );
-		SCHEMA_INIT_CHECK(
-			NULL != pCriteria,
-			"%s: Failed to create CItemSelectionCriteria '%s'", __FUNCTION__, pszCriteriaName );
-
-		m_dictItemCriteriaTemplates.Insert( pszCriteriaName, pCriteria );
-	}
-
-	return true;
-}
-
-bool CEconItemSchema::BInitRandomAttributeTemplates( KeyValues *pKVRandomAttributeTemplates, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_dictRandomAttributeTemplates.PurgeAndDeleteElements();
-
-	FOR_EACH_TRUE_SUBKEY( pKVRandomAttributeTemplates, pKVAttributeTemplate )
-	{
-		const char *pszAttrName = pKVAttributeTemplate->GetName();
-
-		// try to create random attrib from template
-		random_attrib_t *pRandomAttr = CreateRandomAttribute( __FUNCTION__, pKVAttributeTemplate, pVecErrors );
-		SCHEMA_INIT_CHECK(
-			NULL != pRandomAttr,
-			"%s: Failed to create random_attrib_t '%s'", __FUNCTION__, pszAttrName );
-
-		m_dictRandomAttributeTemplates.Insert( pszAttrName, pRandomAttr );
-	}
-
-	return true;
-}
-
-bool CEconItemSchema::BInitLootlistJobTemplates( KeyValues *pKVLootlistJobTemplates, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_dictLootlistJobTemplates.PurgeAndDeleteElements();
-
-	FOR_EACH_TRUE_SUBKEY( pKVLootlistJobTemplates, pKVJobTemplate )
-	{
-		const char *pszJobName = pKVJobTemplate->GetName();
-
-		// try to create random attrib from template
-		CLootlistJob *pJob = CreateLootlistJob( __FUNCTION__, pKVJobTemplate, pVecErrors );
-		SCHEMA_INIT_CHECK(
-			NULL != pJob,
-			"%s: Failed to create CreateLootlistJob '%s'", __FUNCTION__, pszJobName );
-
-		m_dictLootlistJobTemplates.Insert( pszJobName, pJob );
-	}
-
-	return true;
 }
 
 
@@ -6020,31 +4189,6 @@ int CEconItemSchema::CalculateNumberOfConcreteItems( const CEconItemDefinition *
 	return 1;
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitSteamPackageLocalizationToken( KeyValues *pKVSteamPackages, CUtlVector<CUtlString> *pVecErrors )
-{
-	if ( NULL != pKVSteamPackages )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVSteamPackages, pKVEntry )
-		{
-			// Check to make sure the index is positive
-			int iRawPackageId = atoi( pKVEntry->GetName() );
-			SCHEMA_INIT_CHECK( 
-				iRawPackageId > 0,
-				"Invalid package ID %i for localization", iRawPackageId );
-
-			// Store off our data.
-			uint32 unPackageId = (uint32)iRawPackageId;
-			const char *pszLocalizationToken = pKVEntry->GetString( "localization_key" );
-
-			m_mapSteamPackageLocalizationTokens.InsertOrReplace( unPackageId, pszLocalizationToken );
-
-		}
-	}
-	return SCHEMA_INIT_SUCCESS();
-}
 #endif // TF_CLIENT_DLL
 
 static const char *s_particle_controlpoint_names[] =
@@ -6146,138 +4290,6 @@ locchar_t *CEconItemSchema::GetParticleSystemLocalizedName( int index ) const
 }
 
 #endif
-//-----------------------------------------------------------------------------
-// Purpose: Inits data for items that can level up through kills, etc.
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitItemLevels( KeyValues *pKVItemLevels, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_vecItemLevelingData.RemoveAll();
-
-	// initialize the rewards sections
-	if ( NULL != pKVItemLevels )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVItemLevels, pKVItemLevelBlock )
-		{
-			const char *pszLevelBlockName = pKVItemLevelBlock->GetName();
-			SCHEMA_INIT_CHECK( GetItemLevelingData( pszLevelBlockName ) == NULL,
-				"Duplicate leveling data block named \"%s\".", pszLevelBlockName );
-
-			// Allocate a new structure for this block and assign it. We'll fill in the contents later.
-			CUtlVector<CItemLevelingDefinition> *pLevelingData = new CUtlVector<CItemLevelingDefinition>;
-			m_vecItemLevelingData.Insert( pszLevelBlockName, pLevelingData );
-
-			FOR_EACH_TRUE_SUBKEY( pKVItemLevelBlock, pKVItemLevel )
-			{
-				int index = pLevelingData->AddToTail();
-				SCHEMA_INIT_SUBSTEP( (*pLevelingData)[index].BInitFromKV( pKVItemLevel, pszLevelBlockName, pVecErrors ) );
-			}
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Inits data for kill eater types.
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitKillEaterScoreTypes( KeyValues *pKVKillEaterScoreTypes, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_mapKillEaterScoreTypes.RemoveAll();
-
-	// initialize the rewards sections
-	if ( NULL != pKVKillEaterScoreTypes )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVKillEaterScoreTypes, pKVScoreType )
-		{
-			unsigned int unIndex = (unsigned int)atoi( pKVScoreType->GetName() );
-			SCHEMA_INIT_CHECK( m_mapKillEaterScoreTypes.Find( unIndex ) == KillEaterScoreMap_t::InvalidIndex(),
-				"Duplicate kill eater score type index %u.", unIndex );
-			
-			kill_eater_score_type_t ScoreType;
-			ScoreType.m_pszTypeString = pKVScoreType->GetString( "type_name" );
-			ScoreType.m_bAllowBotVictims = pKVScoreType->GetBool( "allow_bot_victims", false );
-
-			const char *pszLevelBlockName = pKVScoreType->GetString( "level_data", "KillEaterRank" );
-			SCHEMA_INIT_CHECK( GetItemLevelingData( pszLevelBlockName ) != NULL,
-				"Unable to find leveling data block named \"%s\" for kill eater score type %u.", pszLevelBlockName, unIndex );
-
-			ScoreType.m_pszLevelBlockName = pszLevelBlockName;
-
-			m_mapKillEaterScoreTypes.Insert( unIndex, ScoreType );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitStringTables( KeyValues *pKVStringTables, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_dictStringTable.PurgeAndDeleteElements();
-	
-	// initialize the rewards sections
-	if ( NULL != pKVStringTables )
-	{
-		FOR_EACH_SUBKEY( pKVStringTables, pKVTable )
-		{
-			SCHEMA_INIT_CHECK( !m_dictStringTable.IsValidIndex( m_dictStringTable.Find( pKVTable->GetName() ) ),
-				"Duplicate string table name '%s'.", pKVTable->GetName() );
-
-			SchemaStringTableDict_t::IndexType_t i = m_dictStringTable.Insert( pKVTable->GetName(), new CUtlVector< schema_string_table_entry_t > );
-			FOR_EACH_SUBKEY( pKVTable, pKVEntry )
-			{
-				schema_string_table_entry_t s = { atoi( pKVEntry->GetName() ), pKVEntry->GetString() };
-				m_dictStringTable[i]->AddToTail( s );
-			}
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitCommunityMarketRemaps( KeyValues *pKVCommunityMarketRemaps, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_mapCommunityMarketDefinitionIndexRemap.Purge();
-
-	if ( NULL != pKVCommunityMarketRemaps )
-	{
-		FOR_EACH_SUBKEY( pKVCommunityMarketRemaps, pKVRemapBase )
-		{
-			const char *pszBaseDefName = pKVRemapBase->GetName();
-			const CEconItemDefinition *pBaseItemDef = GetItemSchema()->GetItemDefinitionByName( pszBaseDefName );
-			SCHEMA_INIT_CHECK( pBaseItemDef != NULL, "Unknown Market remap base definition '%s'.", pszBaseDefName );
-
-			FOR_EACH_SUBKEY( pKVRemapBase, pKVRemap )
-			{
-				const char *pszDefName = pKVRemap->GetName();
-				const CEconItemDefinition *pItemDef = GetItemSchema()->GetItemDefinitionByName( pszDefName );
-				SCHEMA_INIT_CHECK( pItemDef != NULL, "Unknown Market remap definition '%s' (under '%s').", pszDefName, pszBaseDefName );
-				SCHEMA_INIT_CHECK( m_mapCommunityMarketDefinitionIndexRemap.Find( pItemDef->GetDefinitionIndex() ) == m_mapCommunityMarketDefinitionIndexRemap.InvalidIndex(), "Duplicate Market remap definition '%s'.\n", pszDefName );
-
-				m_mapCommunityMarketDefinitionIndexRemap.Insert( pItemDef->GetDefinitionIndex(), pBaseItemDef->GetDefinitionIndex() );
-			}
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-item_definition_index_t CEconItemSchema::GetCommunityMarketRemappedDefinitionIndex( item_definition_index_t unSearchItemDef ) const
-{
-	CommunityMarketDefinitionRemapMap_t::IndexType_t index = m_mapCommunityMarketDefinitionIndexRemap.Find( unSearchItemDef );
-	if ( index == m_mapCommunityMarketDefinitionIndexRemap.InvalidIndex() )
-		return unSearchItemDef;
-
-	return m_mapCommunityMarketDefinitionIndexRemap[index];
-}
 
 //-----------------------------------------------------------------------------
 // Purpose:
@@ -6291,76 +4303,6 @@ const ISchemaAttributeType *CEconItemSchema::GetAttributeType( const char *pszAt
 	}
 
 	return NULL;
-}
-
-//-----------------------------------------------------------------------------
-// CItemLevelingDefinition Accessor
-//-----------------------------------------------------------------------------
-const CItemLevelingDefinition *CEconItemSchema::GetItemLevelForScore( const char *pszLevelBlockName, uint32 unScore ) const
-{
-	const CUtlVector<CItemLevelingDefinition> *pLevelingData = GetItemLevelingData( pszLevelBlockName );
-	if ( !pLevelingData )
-		return NULL;
-
-	if ( pLevelingData->Count() == 0 )
-		return NULL;
-
-	FOR_EACH_VEC( (*pLevelingData), i )
-	{
-		if ( unScore < (*pLevelingData)[i].GetRequiredScore() )
-			return &(*pLevelingData)[i];
-	}
-
-	return &(*pLevelingData).Tail();
-}
-
-//-----------------------------------------------------------------------------
-// Kill eater score type accessor
-//-----------------------------------------------------------------------------
-const kill_eater_score_type_t *CEconItemSchema::FindKillEaterScoreType( uint32 unScoreType ) const
-{
-	KillEaterScoreMap_t::IndexType_t i = m_mapKillEaterScoreTypes.Find( unScoreType );
-	if ( i == KillEaterScoreMap_t::InvalidIndex() )
-		return NULL;
-
-	return &m_mapKillEaterScoreTypes[i];
-}
-
-//-----------------------------------------------------------------------------
-// Kill eater score type accessor
-//-----------------------------------------------------------------------------
-const char *CEconItemSchema::GetKillEaterScoreTypeLocString( uint32 unScoreType ) const
-{
-	const kill_eater_score_type_t *pScoreType = FindKillEaterScoreType( unScoreType );
-
-	return pScoreType
-		 ? pScoreType->m_pszTypeString
-		 : NULL;
-}
-
-//-----------------------------------------------------------------------------
-// Kill eater score type accessor
-//-----------------------------------------------------------------------------
-const char *CEconItemSchema::GetKillEaterScoreTypeLevelingDataName( uint32 unScoreType ) const
-{
-	const kill_eater_score_type_t *pScoreType = FindKillEaterScoreType( unScoreType );
-
-	return pScoreType
-		 ? pScoreType->m_pszLevelBlockName
-		 : NULL;
-}
-
-//-----------------------------------------------------------------------------
-// Kill eater score type accessor
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::GetKillEaterScoreTypeAllowsBotVictims( uint32 unScoreType ) const
-{
-
-	const kill_eater_score_type_t *pScoreType = FindKillEaterScoreType( unScoreType );
-
-	return pScoreType
-		 ? pScoreType->m_bAllowBotVictims
-		 : false;
 }
 
 //-----------------------------------------------------------------------------
@@ -6633,30 +4575,6 @@ int CEconItemSchema::GetRarityIndex( const char* pszRarity )
 }
 
 //-----------------------------------------------------------------------------
-bool CEconItemSchema::BGetItemSeries( const char* pchName, uint8 *nItemSeries ) const
-{
-	FOR_EACH_MAP_FAST( m_mapItemSeries, i )
-	{
-		if ( 0 == Q_stricmp( m_mapItemSeries[i].GetName(), pchName ) )
-		{
-			*nItemSeries = m_mapItemSeries[i].GetDBValue();
-			return true;
-		}
-	}
-
-	return false;
-}
-
-//-----------------------------------------------------------------------------
-const CEconItemSeriesDefinition *CEconItemSchema::GetItemSeriesDefinition( int iSeries ) const
-{
-	int iIndex = m_mapItemSeries.Find( iSeries );
-	if ( m_mapItemSeries.IsValidIndex( iIndex ) )
-		return &m_mapItemSeries[iIndex];
-	return NULL;
-}
-
-//-----------------------------------------------------------------------------
 // Purpose:	Gets an item definition for the specified definition index
 // Input:	iItemIndex - The index of the desired definition.
 // Output:	A pointer to the desired definition, or NULL if it is not found.
@@ -6708,29 +4626,6 @@ const CEconItemDefinition *CEconItemSchema::GetItemDefinitionByName( const char 
 }
 
 
-random_attrib_t *CEconItemSchema::GetRandomAttributeTemplateByName( const char *pszAttrTemplateName ) const
-{
-	int index = m_dictRandomAttributeTemplates.Find( pszAttrTemplateName );
-	if ( index != m_dictRandomAttributeTemplates.InvalidIndex() )
-	{
-		return m_dictRandomAttributeTemplates[index];
-	}
-
-	return NULL;
-}
-
-CLootlistJob *CEconItemSchema::GetLootlistJobTemplateByName( const char *pszLootlistJobTemplateName ) const
-{
-	int index = m_dictLootlistJobTemplates.Find( pszLootlistJobTemplateName );
-	if ( index != m_dictLootlistJobTemplates.InvalidIndex() )
-	{
-		return m_dictLootlistJobTemplates[index];
-	}
-
-	return NULL;
-}
-
-
 //-----------------------------------------------------------------------------
 // Purpose:	Gets an attribute definition for an index
 // Input:	iAttribIndex - The index of the desired definition.
@@ -6764,19 +4659,6 @@ const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByNam
 }
 
 //-----------------------------------------------------------------------------
-// Purpose:	Gets a recipe definition for an index
-// Input:	iRecipeIndex - The index of the desired definition.
-// Output:	A pointer to the desired definition, or NULL if it is not found.
-//-----------------------------------------------------------------------------
-CEconCraftingRecipeDefinition *CEconItemSchema::GetRecipeDefinition( int iRecipeIndex )
-{ 
-	int iIndex = m_mapRecipes.Find( iRecipeIndex );
-	if ( m_mapRecipes.IsValidIndex( iIndex ) )
-		return m_mapRecipes[iIndex]; 
-	return NULL;
-}
-
-//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 CEconColorDefinition *CEconItemSchema::GetColorDefinitionByName( const char *pszDefName )
@@ -6792,20 +4674,6 @@ const CEconColorDefinition *CEconItemSchema::GetColorDefinitionByName( const cha
 {
 	return const_cast<CEconItemSchema *>(this)->GetColorDefinitionByName( pszDefName );
 }
-
-
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-const char *CEconItemSchema::GetSteamPackageLocalizationToken( uint32 unPackageId ) const
-{
-	SteamPackageLocalizationTokenMap_t::IndexType_t i = m_mapSteamPackageLocalizationTokens.Find( unPackageId );
-	if ( m_mapSteamPackageLocalizationTokens.IsValidIndex( i ) )
-		return m_mapSteamPackageLocalizationTokens[i]; 
-	return NULL;
-}
-#endif // CLIENT_DLL
 
 //-----------------------------------------------------------------------------
 // Purpose:	Return the attribute specified attachedparticlesystem_t* associated with the given id.
@@ -6825,23 +4693,6 @@ attachedparticlesystem_t* CEconItemSchema::FindAttributeControlledParticleSystem
 		if( !Q_stricmp( m_mapAttributeControlledParticleSystems[nSystem].pszSystemName, pchSystemName ) )
 			return &m_mapAttributeControlledParticleSystems[nSystem];
 	}
-	return NULL;
-}
-
-const CEconOperationDefinition* CEconItemSchema::GetOperationByName( const char* pszName ) const
-{
-	for ( int iOperation = m_dictOperationDefinitions.First(); m_dictOperationDefinitions.IsValidIndex( iOperation ); iOperation = m_dictOperationDefinitions.Next( iOperation ) )
-	{
-		CEconOperationDefinition *pOperation = m_dictOperationDefinitions[iOperation];
-		if ( pOperation )
-		{
-			if ( Q_stricmp( pOperation->GetName(), pszName ) == 0 )
-			{
-				return pOperation;
-			}
-		}
-	}
-
 	return NULL;
 }
 
@@ -6957,19 +4808,6 @@ void CEconItemSchema::Validate( CValidator &validator, const char *pchName )
 		ValidateObj( m_mapAttributes[i] );
 	}
 
-	ValidateObj( m_mapRecipes );
-
-	FOR_EACH_MAP_FAST( m_mapRecipes, i )
-	{
-		ValidateObj( m_mapRecipes[i] );
-	}
-
-	FOR_EACH_VEC( m_vecTimedRewards, i )
-	{
-		ValidateObj( m_vecTimedRewards[i] );
-	}
-	ValidateObj( m_vecTimedRewards );
-
 }
 #endif // DBGFLAG_VALIDATE
 
@@ -7009,65 +4847,8 @@ bool CEconItemSchema::BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors )
 		}
 	}
 
-	// make sure all lootlist are valid
-	for ( int idx = m_dictLootLists.First(); m_dictLootLists.IsValidIndex( idx ); idx = m_dictLootLists.Next( idx ) )
-	{
-		if ( !m_dictLootLists[idx]->BPostInit( pVecErrors ) )
-		{
-			bAllSuccess = false;
-		}
-	}
-
 
 	return bAllSuccess;
-}
-
-//-----------------------------------------------------------------------------
-// 
-//-----------------------------------------------------------------------------
-CItemLevelingDefinition::CItemLevelingDefinition( void )
-{
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Copy constructor
-//-----------------------------------------------------------------------------
-CItemLevelingDefinition::CItemLevelingDefinition( const CItemLevelingDefinition &that )
-{
-	(*this) = that;
-}
-
-//-----------------------------------------------------------------------------
-// 
-//-----------------------------------------------------------------------------
-CItemLevelingDefinition::~CItemLevelingDefinition()
-{
-	// Free up strdup() memory.
-	free( m_pszLocalizedName_LocalStorage );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Operator=
-//-----------------------------------------------------------------------------
-CItemLevelingDefinition &CItemLevelingDefinition::operator=( const CItemLevelingDefinition &other )
-{
-	m_unLevel = other.m_unLevel;
-	m_unRequiredScore = other.m_unRequiredScore;
-	m_pszLocalizedName_LocalStorage = strdup( other.m_pszLocalizedName_LocalStorage );
-
-	return *this;
-}
-
-//-----------------------------------------------------------------------------
-// 
-//-----------------------------------------------------------------------------
-bool CItemLevelingDefinition::BInitFromKV( KeyValues *pKVItemLevel, const char *pszLevelBlockName, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_unLevel = Q_atoi( pKVItemLevel->GetName() );
-	m_unRequiredScore = pKVItemLevel->GetInt( "score" );
-	m_pszLocalizedName_LocalStorage = strdup( pKVItemLevel->GetString( "rank_name", CFmtStr( "%s%i", pszLevelBlockName, m_unLevel ).Access() ) );
-
-	return SCHEMA_INIT_SUCCESS();
 }
 
 

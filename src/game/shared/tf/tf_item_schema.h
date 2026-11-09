@@ -184,18 +184,14 @@ public:
 	int			GetLoadoutSlot( int iLoadoutClass ) const;
 	bool		IsAWearable() const;
 	bool		IsContentStreamable() const;
-	const char* GetAdTextToken() const { return m_pszAdText; }
-	const char* GetAdResFile() const { return m_pszAdResFile; }
 	const CUtlVector< uint32 >& GetValidPaintkits() const;
 
 	CTFTauntInfo *GetTauntData() const { return m_pTauntData; }
 
 #ifdef CLIENT_DLL
 	bool		HasDetailedIcon() const { return m_bHasDetailedIcon; }
-	bool		CanBackpackInspect() const { return m_bCanBackpackInspect; }
 #endif // CLIENT_DLL
 
-	bool		IsChanceRestricted() const { return m_bChanceRestricted; }
 
 private:
 	void InternalInitialize();
@@ -211,21 +207,17 @@ private:
 	const char		*m_pszPlayerDisplayModel[LOADOUT_COUNT];
 	const char		*m_pszPlayerDisplayModelAlt[LOADOUT_COUNT];
 
-	const char* m_pszAdText;
-	const char* m_pszAdResFile;
 
 	// Specifies which class can use this item.
 	CBitVec<LOADOUT_COUNT> m_vbClassUsability;
 	int				m_iLoadoutSlots[LOADOUT_COUNT];		// Slot that each class places the item into.
 	EEquipType_t	m_eEquipType;
-	bool			m_bChanceRestricted = false;
 
 	mutable CUtlVector< uint32 > m_vecValidPaintkitDefs;
 	mutable bool m_bValidPaintkitsGenerated;
 
 #ifdef CLIENT_DLL
 	bool			m_bHasDetailedIcon;
-	bool			m_bCanBackpackInspect;
 #endif // CLIENT_DLL
 };
 
@@ -254,21 +246,6 @@ private:
 	// The .mdl file used for this item when it's being carried by a player.
 	const char		*m_pszPlayerDisplayModel[2][LOADOUT_COUNT];
 };
-
-class CTFCraftingRecipeDefinition : public CEconCraftingRecipeDefinition
-{
-public:
-	virtual bool ItemListMatchesInputs( CUtlVector<CEconItem*> *vecCraftingItems, KeyValues *out_pkvCraftParams, bool bIgnoreSlop, CUtlVector<uint64> *vecChosenItems ) const OVERRIDE;
-
-	// A client function for testing to see if the contents of the player's backpack can match against this recipe.
-	// Broken out into a separate function so we don't run the risk of its thorny logic introducing bugs into the backend crafting logic.
-	bool CanMatchAgainstBackpack( CUtlVector<CEconItem*> *vecAllItems, CUtlVector<CEconItem*> vecItemsByClass[LOADOUT_COUNT], CUtlVector<CEconItem*> vecItemsBySlot[ CLASS_LOADOUT_POSITION_COUNT ], CUtlVector<uint64> *vecChosenItems ) const;
-
-private:
-	bool CheckSubItemListAgainstBackpack( CUtlVector<CEconItem*> *vecCraftingItems, CUtlVector<uint64> *vecChosenItems ) const;
-};
-
-
 
 
 //-----------------------------------------------------------------------------
@@ -321,12 +298,10 @@ typedef uint32 MapDefIndex_t;
 
 struct MapDef_t
 {
-	MapDef_t( const char* pszMapStampDefName )
-		: mapStampDef( pszMapStampDefName )
-		, m_nStatsIdentifier( (MapDefIndex_t)-1 )
+	MapDef_t()
+		: m_nStatsIdentifier( (MapDefIndex_t)-1 )
 	{}
 
-	CSchemaItemDefHandle mapStampDef;
 	MapDefIndex_t m_nDefIndex;
 	const char* pszMapName;
 	const char* pszMapNameLocKey;
@@ -361,11 +336,6 @@ public:
 		return (CTFItemDefinition *)GetItemDefinition( iItemIndex );
 	}
 
-	CTFCraftingRecipeDefinition *GetTFCraftingRecipeDefinition( int iRecipeIndex )
-	{
-		return (CTFCraftingRecipeDefinition *)GetRecipeDefinition( iRecipeIndex );
-	}
-
 	const CUtlVector<const char *>& GetClassUsabilityStrings() const { return m_vecClassUsabilityStrings; }
 	const CUtlVector<const char *>& GetLoadoutStrings( EEquipType_t eType ) const { return eType == EQUIP_TYPE_CLASS ? m_vecClassLoadoutStrings : m_vecAccountLoadoutStrings; }
 	const CUtlVector<const char *>& GetLoadoutStringsForDisplay( EEquipType_t eType ) const { return eType == EQUIP_TYPE_CLASS ? m_vecClassLoadoutStringsForDisplay : m_vecAccountLoadoutStringsForDisplay; }
@@ -397,7 +367,6 @@ public:
 public:
 	// CEconItemSchema interface.
 	virtual CTFItemDefinition				*CreateEconItemDefinition()			{ return new CTFItemDefinition; }
-	virtual CEconCraftingRecipeDefinition	*CreateCraftingRecipeDefinition()	{ return new CTFCraftingRecipeDefinition; }
 	virtual CEconStyleInfo					*CreateEconStyleInfo()				{ return new CTFStyleInfo; }
 
 	virtual bool							 BCanStrangeFilterApplyToStrangeSlotInItem( uint32 /*strange_event_restriction_t*/ unRestrictionType, uint32 unRestrictionValue, const IEconItemInterface *pItem, int iStrangeSlot, uint32 *out_pOptionalScoreType ) const;

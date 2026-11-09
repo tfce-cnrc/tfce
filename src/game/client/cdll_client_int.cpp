@@ -394,7 +394,8 @@ public:
 
 	const char *GetOperationString()
 	{
-		return UTIL_GetActiveOperationString();
+		// Operations are not run by the mod
+		return NULL;
 	}
 };
 
