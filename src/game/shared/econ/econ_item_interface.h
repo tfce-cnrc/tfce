@@ -470,7 +470,6 @@ public:
 	virtual int				GetQuantity() const = 0;
 	virtual uint32			GetItemLevel() const = 0;
 	virtual bool			GetInUse() const = 0;			// is this item in use somewhere in the backend? (ie., cross-game trading)
-	uint8		GetRarity() const;
 	bool					BIsStrange() const;
 	bool					BIsUnusual() const;
 

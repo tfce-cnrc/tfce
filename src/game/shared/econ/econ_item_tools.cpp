@@ -949,18 +949,6 @@ bool CEconTool_Xifier::CanApplyTo( const IEconItemInterface *pTool, const IEconI
 			return false;
 	}
 
-	// if rarity restriction, target needs rarity of this or lower
-	// only paintkited items have rarity restriction
-	if ( m_ItemRarityRestriction != k_unItemRarity_Any )
-	{
-		uint8 unSubjectRarity = pToolSubject->GetRarity();
-		if ( unSubjectRarity == k_unItemRarity_Any || unSubjectRarity == 0 || unSubjectRarity > m_ItemRarityRestriction )
-			return false;
-
-		if ( !GetStattrak( pToolSubject ) )
-			return false;
-	}
-
 	// Check if we have a restriction as an attribute
 	static CSchemaAttributeDefHandle pAttribDef_ToolTargetItem( "tool target item" );
 	float value;
@@ -1009,8 +997,8 @@ bool CEconTool_Strangifier::CanApplyTo( const IEconItemInterface *pTool, const I
 	if ( pToolSubject->BIsStrange() )
 		return false;
 
-	// Don't allow for War Painted items if the rarity is not required
-	if ( GetPaintKitDefIndex( pToolSubject ) && GetRarityRestriction() == k_unItemRarity_Any )
+	// Don't allow for War Painted items
+	if ( GetPaintKitDefIndex( pToolSubject ) )
 		return false;
 
 	// Default rules
