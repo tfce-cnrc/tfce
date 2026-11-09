@@ -1,4 +1,5 @@
 # Files to ignore when considering what GIT should commit.
+game/mod_tf/cache/
 
 # Visual Studio 
 *.suo
