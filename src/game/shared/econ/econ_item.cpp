@@ -690,36 +690,10 @@ style_index_t CEconItem::GetStyle() const
 		return fStyleOverride;
 	}
 
+	// Styles that change with strange rank stay on the first one, as strange scores aren't tracked
 	static CSchemaAttributeDefHandle pAttrDef_ItemStyleStrange( "style changes on strange level" );
-	uint32 iMaxStyle = 0;
-	if ( pAttrDef_ItemStyleStrange && FindAttribute( pAttrDef_ItemStyleStrange, &iMaxStyle ) )
-	{
-		// Use the strange prefix if the weapon has one.
-		uint32 unScore = 0;
-		if ( !FindAttribute( GetKillEaterAttr_Score( 0 ), &unScore ) )
-			return 0;
-
-		// What type of event are we tracking and how does it describe itself?
-		uint32 unKillEaterEventType = 0;
-		// This will overwrite our default 0 value if we have a value set but leave it if not.
-		float fKillEaterEventType;
-		if ( FindAttribute_UnsafeBitwiseCast<attrib_value_t>( this, GetKillEaterAttr_Type( 0 ), &fKillEaterEventType ) )
-		{
-			unKillEaterEventType = fKillEaterEventType;
-		}
-
-		const char *pszLevelingDataName = GetItemSchema()->GetKillEaterScoreTypeLevelingDataName( unKillEaterEventType );
-		if ( !pszLevelingDataName )
-		{
-			pszLevelingDataName = KILL_EATER_RANK_LEVEL_BLOCK_NAME;
-		}
-
-		const CItemLevelingDefinition *pLevelDef = GetItemSchema()->GetItemLevelForScore( pszLevelingDataName, unScore );
-		if ( !pLevelDef )
-			return 0;
-
-		return Min( pLevelDef->GetLevel(), iMaxStyle );
-	}
+	if ( pAttrDef_ItemStyleStrange && FindAttribute( pAttrDef_ItemStyleStrange ) )
+		return 0;
 
 	return m_unStyle;
 }
@@ -1320,78 +1294,3 @@ void CEconItem::EnsureCustomDataExists()
 	}
 }
 
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CCrateLootListWrapper::BAttemptCrateSeriesInitialization( const IEconItemInterface *pEconItem )
-{
-	Assert( m_pLootList == NULL );
-
-	// Find out what series this crate belongs to.
-	static CSchemaAttributeDefHandle pAttr_CrateSeries( "set supply crate series" );
-	if ( !pAttr_CrateSeries )
-		return false;
-
-	int iCrateSeries;
-	{
-		float fCrateSeries;		// crate series ID is stored as a float internally because we hate ourselves
-		if ( !FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pEconItem, pAttr_CrateSeries, &fCrateSeries ) || fCrateSeries == 0.0f )
-			return false;
-
-		iCrateSeries = fCrateSeries;
-	}
-
-	// Our index is an index into the revolving-loot-lists list. From that list we'll be able to
-	// get a loot list name, which we'll use to look up the actual contents.
-	const CEconItemSchema::RevolvingLootListDefinitionMap_t& mapRevolvingLootLists = GetItemSchema()->GetRevolvingLootLists();
-	int idx = mapRevolvingLootLists.Find( iCrateSeries );
-	if ( !mapRevolvingLootLists.IsValidIndex( idx ) )
-		return false;
-
-	const char *pszLootList = mapRevolvingLootLists.Element( idx );
-
-	// Get the loot list.
-	m_pLootList = GetItemSchema()->GetLootListByName( pszLootList );
-	m_unAuditDetailData = iCrateSeries;
-		
-	return m_pLootList != NULL;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CCrateLootListWrapper::BAttemptLootListStringInitialization( const IEconItemInterface *pEconItem )
-{
-	Assert( m_pLootList == NULL );
-
-	// Find out what series this crate belongs to.
-	static CSchemaAttributeDefHandle pAttr_LootListName( "loot list name" );
-	if ( !pAttr_LootListName )
-		return false;
-
-	CAttribute_String str;
-	if ( !pEconItem->FindAttribute( pAttr_LootListName, &str ) )
-		return false;
-
-	m_pLootList = GetItemSchema()->GetLootListByName( str.value().c_str() );
-
-	return m_pLootList != NULL;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CCrateLootListWrapper::BAttemptLineItemInitialization( const IEconItemInterface *pEconItem )
-{
-	Assert( m_pLootList == NULL );
-
-	// Do we have at least one line item specified?
-	if ( !pEconItem->FindAttribute( CAttributeLineItemLootList::s_pAttrDef_RandomDropLineItems[0] ) )
-		return false;
-
-	m_pLootList = new CAttributeLineItemLootList( pEconItem );
-	m_bIsDynamicallyAllocatedLootList = true;
-		
-	return true;
-}

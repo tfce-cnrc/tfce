@@ -355,14 +355,9 @@ void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider
 		Generate_DynamicRecipe( pLocalizationProvider, pEconItem );
 #endif // PROJECT_TF
 		Generate_XifierToolTargetItem( pLocalizationProvider, pEconItem );
-		Generate_LootListDesc( pLocalizationProvider, pEconItem );
 		Generate_EventDetail( pLocalizationProvider, pEconItem );
 		Generate_ItemSetDesc( pLocalizationProvider, pEconItem );
-#ifdef PROJECT_TF
-		Generate_UnusualifierEffectList( pLocalizationProvider, pEconItem );
-#endif // PROJECT_TF
 		Generate_CollectionDesc( pLocalizationProvider, pEconItem );
-		Generate_BonusContentDesc( pLocalizationProvider, pEconItem );
 		Generate_ExpirationDesc( pLocalizationProvider, pEconItem );
 		Generate_DropPeriodDesc( pLocalizationProvider, pEconItem ); 
 
@@ -400,106 +395,6 @@ void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider
 bool ShouldDisplayCraftCounterValue( int iValue )
 {
 	return iValue > 0 && iValue <= 100;
-}
-
-// This function will return the localized string (ie., "Face-Melting") for a specific item based
-// on the score it has accumulated.
-
-class CStrangeRankLocalizationGenerator
-{
-public:
-	CStrangeRankLocalizationGenerator( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem, bool bHashContextOff );
-
-	bool IsValid() const { return m_bValid; }
-
-	const locchar_t *GetRankLocalized() const { Assert( m_bValid ); return m_loc_Rank; }
-	const locchar_t *GetRankSecondaryLocalized() const { Assert( m_bValid ); return m_loc_SecondaryRank; }
-
-	uint32 GetStrangeType() const { Assert( m_bValid ); return m_unType; }
-	uint32 GetStrangeScore() const { Assert( m_bValid ); return m_unScore; }
-	uint32 GetUsedStrangeSlot() const { Assert( m_bValid ); return m_unUsedStrangeSlot; }
-
-private:
-	bool m_bValid;
-
-	const locchar_t *m_loc_Rank;
-	const locchar_t *m_loc_SecondaryRank;
-
-	uint32 m_unType;
-	uint32 m_unScore;
-	uint32 m_unUsedStrangeSlot;
-};
-
-CStrangeRankLocalizationGenerator::CStrangeRankLocalizationGenerator( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem, bool bHashContextOff )
-	: m_bValid( false )
-	, m_loc_Rank( NULL )
-	, m_loc_SecondaryRank( NULL )
-	, m_unType( kKillEaterEvent_PlayerKill )
-	, m_unScore( 0 )
-	, m_unUsedStrangeSlot( 0 )
-{
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	static CSchemaAttributeDefHandle pAttrDef_StrangeScoreSelector( "strange score selector" );
-
-	// Do we have a strange score selector attribute? If so, the value of this attribute will tell us which strange
-	// attribute we're actually going to use to generate a name. Leaving this value as 0 will fall back to the
-	// default behavior of looking at the base "kill eater" attribute.
-	if ( pEconItem->FindAttribute( pAttrDef_StrangeScoreSelector, &m_unUsedStrangeSlot ) )
-	{
-		// Make sure the value we pulled from the database is within range.
-		m_unUsedStrangeSlot = MIN( m_unUsedStrangeSlot, static_cast<uint32>( GetKillEaterAttrCount() ) );
-	}
-
-
-	// Use the strange prefix if the weapon has one.
-	if ( !pEconItem->FindAttribute( GetKillEaterAttr_Score( m_unUsedStrangeSlot ), &m_unScore ) )
-		return;
-
-	// What type of event are we tracking and how does it describe itself?
-	m_unType = GetScoreTypeForKillEaterAttr( pEconItem, GetKillEaterAttr_Type( m_unUsedStrangeSlot ) );
-
-	const char *pszLevelingDataName = GetItemSchema()->GetKillEaterScoreTypeLevelingDataName( m_unType );
-	if ( !pszLevelingDataName )
-	{
-		pszLevelingDataName = KILL_EATER_RANK_LEVEL_BLOCK_NAME;
-	}
-
-	uint32 uUsedScore = m_unScore;
-
-	// For TF - Strange Scores reset on Trade, sharing that information is actually misleading so we'll always display base strange name
-
-	const CItemLevelingDefinition *pLevelDef = GetItemSchema()->GetItemLevelForScore( pszLevelingDataName, uUsedScore );
-	if ( !pLevelDef )
-		return;
-
-	// Primary rank established!
-	m_loc_Rank = pLocalizationProvider->Find( pLevelDef->GetNameLocalizationKey() );
-	m_bValid = true;
-
-	// Does this score slot have a restriction that adds additional text somewhere in the localization token?
-	uint32 unFilterType;
-	uint32 unFilterValue;
-	if ( pEconItem->FindAttribute( GetKillEaterAttr_Restriction( m_unUsedStrangeSlot ), &unFilterType ) &&
-		 pEconItem->FindAttribute( GetKillEaterAttr_RestrictionValue( m_unUsedStrangeSlot ), &unFilterValue ) )
-	{
-		// Game-specific code doesn't belong here. "We're shipping soon" hack fun!
-#ifdef PROJECT_TF
-		if ( unFilterType == kStrangeEventRestriction_Map )
-		{
-			const MapDef_t *pMap = GetItemSchema()->GetMasterMapDefByIndex( unFilterValue );
-			if ( pMap && pMap->pszStrangePrefixLocKey )
-			{
-				m_loc_SecondaryRank = pLocalizationProvider->Find( pMap->pszStrangePrefixLocKey );
-			}
-		}
-		else if (unFilterType == kStrangeEventRestriction_Competitive)
-		{
-			m_loc_SecondaryRank = pLocalizationProvider->Find( "TF_StrangeFilter_Prefix_Competitive" );
-		}
-#endif // PROJECT_TF
-	}
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------
@@ -750,36 +645,6 @@ static void GenerateLocalizedFullItemName
 				}
 			}
 		}
-
-		{
-			static CSchemaAttributeDefHandle pAttrDef_HideStrangePrefix( "hide_strange_prefix" );
-			if ( !pAttrDef_HideStrangePrefix || !pEconItem->FindAttribute( pAttrDef_HideStrangePrefix ) )
-			{
-				//
-				CStrangeRankLocalizationGenerator RankGenerator( pLocalizationProvider, pEconItem, bHashContextOff );
-				if ( RankGenerator.IsValid() )
-				{
-					// If the quality of this item is special (not just strange) persist and append that value
-					// Otherwise the ranker will replace the 'strange' quality tag with a strange rank
-					if ( unQuality == AE_STRANGE )
-					{
-						loc_scpy_safe( szQuality,
-								   CConstructLocalizedString( LOCCHAR("%s1%s2%s3"),
-															  RankGenerator.GetRankLocalized(),
-															  RankGenerator.GetRankSecondaryLocalized() ? RankGenerator.GetRankSecondaryLocalized() : LOCCHAR(""),
-															  pLocalizationProvider->FindSafe( "#Strange_Spacer" ) ) );
-					}
-					else // Strange Unusual Something
-					{
-						loc_scpy_safe( szQuality,
-								   CConstructLocalizedString( LOCCHAR("%s1%s2 %s3"),
-															  RankGenerator.GetRankLocalized(),
-															  RankGenerator.GetRankSecondaryLocalized() ? RankGenerator.GetRankSecondaryLocalized() : LOCCHAR(""),
-															  szQuality) );
-					}
-				}
-			}
-		}
 	}
 
 	static CSchemaAttributeDefHandle pAttrDef_IsAustralium( "is australium item" );
@@ -1006,21 +871,6 @@ void CEconItemDescription::Generate_ItemName( const CLocalizationProvider *pLoca
 
 		AddDescLine( loc_ItemName, /* this will be ignored: */ ATTRIB_COL_LEVEL, kDescLineFlag_Name );
 	}
-}
-
-// --------------------------------------------------------------------------
-// Purpose:
-// --------------------------------------------------------------------------
-const locchar_t *GetLocalizedStringForKillEaterTypeAttr( const CLocalizationProvider *pLocalizationProvider, uint32 unKillEaterEventType )
-{
-	Assert( pLocalizationProvider );
-	
-	// Generate localized string.
-	const char *pszLocString = GetItemSchema()->GetKillEaterScoreTypeLocString( unKillEaterEventType );
-
-	return pszLocString != NULL
-		 ? pLocalizationProvider->Find( pszLocString )
-		 : LOCCHAR("");
 }
 
 class CStrangeRestrictionAttrWrapper
@@ -1815,49 +1665,6 @@ void CEconItemDescription::Generate_DynamicRecipe( const CLocalizationProvider *
 	}
 }
 
-//-----------------------------------------------------------------------------
-void CEconItemDescription::Generate_UnusualifierEffectList( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-
-#ifdef TF_CLIENT_DLL
-	static CSchemaItemDefHandle pItemDef_Unusualifier( "Taunt Unusualifier" );
-	if ( pEconItem->GetItemDefinition() != pItemDef_Unusualifier )
-		return;
-
-	static CSchemaAttributeDefHandle pAttrDef_UnusualifierAttrTemplateName( "unusualifier_attribute_template_name" );
-	CAttribute_String sAttrTemplateName;
-	if ( !pEconItem->FindAttribute( pAttrDef_UnusualifierAttrTemplateName, &sAttrTemplateName ) )
-		return;
-
-	const char *pszResultAttribString = sAttrTemplateName.value().c_str();
-	random_attrib_t *pRandomAttr = GetItemSchema()->GetRandomAttributeTemplateByName( pszResultAttribString );
-	Assert( pRandomAttr );
-	if ( !pRandomAttr )
-		return;
-
-	const locchar_t *loc_unusualEffects = pLocalizationProvider->Find( "TF_Unusualifier_UnusualEffects" );
-
-	// Add a bit of spacing, this is only for the market
-	// Add empty line
-	AddEmptyDescLine();
-
-	AddDescLine( CConstructLocalizedString( LOCCHAR( "%s1" ), loc_unusualEffects ), ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc | kDescLineFlag_CaseBonusContent );
-
-	static CSchemaAttributeDefHandle pattrDef_TauntParticleEffect( "taunt only unusual effect" );
-	static CSchemaAttributeDefHandle pAttrDef_TauntParticle( "taunt attach particle index" );
-
-	FOR_EACH_VEC( pRandomAttr->m_RandomAttributes, iAttr )
-	{
-		if ( pRandomAttr->m_RandomAttributes[iAttr].m_staticAttrib.iDefIndex == pattrDef_TauntParticleEffect->GetDefinitionIndex() )
-		{
-			AddAttributeDescription( pLocalizationProvider, pAttrDef_TauntParticle, pRandomAttr->m_RandomAttributes[iAttr].m_staticAttrib.m_value.asUint32, NUM_ATTRIB_COLORS, kDescLineFlag_CaseBonusContent );
-		}
-	}
-
-	AddDescLine( CConstructLocalizedString( LOCCHAR( "%s1" ), pLocalizationProvider->Find( "TF_InspectForDetails" ) ), ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc | kDescLineFlag_MouseOverPanel );
-#endif // TF_CLIENT_DLL
-}
-
 #endif // PROJECT_TF
 
 //-----------------------------------------------------------------------------
@@ -2013,159 +1820,6 @@ void CEconItemDescription::Generate_Uses( const CLocalizationProvider *pLocaliza
 		
 		// Display our usage count.
 		AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "#Attrib_LimitedUse" ), &wszQuantity[0] ), ATTRIB_COL_LIMITED_USE, kDescLineFlag_Misc );
-	}
-}
-
-// --------------------------------------------------------------------------
-// Purpose:
-// --------------------------------------------------------------------------
-void CEconItemDescription::Generate_LootListDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	const CEconItemDefinition *pItemDef = pEconItem->GetItemDefinition();
-	if ( !pItemDef )
-		return;
-
-	// Don't add this description if the item is a special crate type.
-	const IEconTool *pEconTool = pItemDef->GetEconTool();
-	const bool bIsRestrictedCrate = pEconTool && pEconTool->GetUsageRestriction()
-								  ? !V_stricmp( pEconTool->GetUsageRestriction(), "winter" ) || !V_stricmp( pEconTool->GetUsageRestriction(), "summer" )
-								  : false;
-
-	if ( bIsRestrictedCrate )
-		return;
-
-	// Do we have a generation code we want to make public? We do this regardless of whether we're describing our
-	// loot list contents in detail.
-	{
-		static CSchemaAttributeDefHandle pAttrDef_CrateGenerationCode( "crate generation code" );
-		CAttribute_String sCrateGenerationCode;
-
-		const locchar_t *pszCrateGenerationCodeLoc = pLocalizationProvider->Find( "Attrib_CrateGenerationCode" );
-
-		if ( pEconItem->FindAttribute( pAttrDef_CrateGenerationCode, &sCrateGenerationCode ) && sCrateGenerationCode.value().length() > 0 )
-		{
-			CUtlConstStringBase<locchar_t> loc_sAttrValue;
-			pLocalizationProvider->ConvertUTF8ToLocchar( sCrateGenerationCode.value().c_str(), &loc_sAttrValue );
-
-			AddDescLine( CConstructLocalizedString( pszCrateGenerationCodeLoc, loc_sAttrValue.Get() ),
-						 ATTRIB_COL_POSITIVE,
-						 kDescLineFlag_Misc );
-		}
-	}
-
-	// Grab the actual contents of our loot list.
-	CCrateLootListWrapper LootListWrapper( pEconItem );
-	const IEconLootList *pLootList = LootListWrapper.GetEconLootList();
-
-	if ( pLootList == nullptr )
-		return;
-
-	// If our base loot list is set not to list contents, skip the header/footer as well and don't display anything.
-	if ( !pLootList->BPublicListContents() )
-		return;
-
-	AddEmptyDescLine();
-
-	if ( !pLootList->GetLootListCollectionReference() )
-	{
-		LocalizedAddDescLine( pLocalizationProvider, pLootList->GetLootListHeaderLocalizationKey(), ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc );
-	}
-	else
-	{
-
-		int iCollectionIndex = GetItemSchema()->GetItemCollections().Find( pLootList->GetLootListCollectionReference() );
-		if ( GetItemSchema()->GetItemCollections().IsValidIndex( iCollectionIndex ) )
-		{
-			LocalizedAddDescLine( pLocalizationProvider, (GetItemSchema()->GetItemCollections()[iCollectionIndex])->m_pszLocalizedDesc, ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc );
-		}
-	}
-
-	class CDescriptionLootListIterator : public IEconLootList::IEconLootListIterator
-	{
-	public:
-		CDescriptionLootListIterator( CEconItemDescription *pThis, const CLocalizationProvider *pLocalizationProvider, bool bUseProperName )
-			: m_pThis( pThis )
-			, m_pLocalizationProvider( pLocalizationProvider )
-			, m_bUseProperName( bUseProperName )
-		{
-		}
-
-		virtual void OnIterate( item_definition_index_t unItemDefIndex ) OVERRIDE
-		{
-			const CEconItemDefinition *pItemDef = GetItemSchema()->GetItemDefinition( unItemDefIndex );
-			if ( pItemDef )
-			{
-				// Check if this item is already owned
-				bool bOwned = false;
-				bool bUnusual = false;
-#ifdef CLIENT_DLL
-				CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-				if ( pLocalInv )
-				{
-					for ( int i = 0; i < pLocalInv->GetItemCount(); ++i )
-					{
-						CEconItemView *pItem = pLocalInv->GetItem( i );
-						if ( pItem->GetItemDefinition() == pItemDef )
-						{
-							bOwned = true;
-							// Check Quality
-							if ( pItem->BIsUnusual() ) 
-							{
-								bUnusual = true;
-								break;
-							}
-						}
-					}
-				}
-#endif
-				const locchar_t * pCheckmark = bOwned ? m_pLocalizationProvider->Find( "TF_Checkmark" ) : m_pLocalizationProvider->Find( "TF_LackOfCheckmark" );
-				if ( bOwned && bUnusual )
-				{
-					pCheckmark = m_pLocalizationProvider->Find( "TF_Checkmark_Unusual" );
-				}
-
-				attrib_colors_t colorRarity = ATTRIB_COL_RARITY_DEFAULT;
-				const CEconItemRarityDefinition* pItemRarity = GetItemSchema()->GetRarityDefinition( pItemDef->GetRarity() );
-				if ( pItemRarity )
-				{
-					colorRarity = pItemRarity->GetAttribColor();
-				}
-
-				m_pThis->AddDescLine(
-					CConstructLocalizedString( LOCCHAR( "%s1%s2" ), pCheckmark,
-					CEconItemLocalizedFullNameGenerator(
-					m_pLocalizationProvider,
-					pItemDef,
-					m_bUseProperName
-					).GetFullName() ),
-					colorRarity,
-					kDescLineFlag_Misc,
-					NULL,
-					pItemDef->GetDefinitionIndex()
-					);
-			}
-		}
-
-	private:
-		CEconItemDescription *m_pThis;		// look at me I'm a lambda!
-		const CLocalizationProvider *m_pLocalizationProvider;
-		bool m_bUseProperName;
-	};
-
-	CDescriptionLootListIterator it( this, pLocalizationProvider, TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG_BOOL_TRUE( m_pHashContext == NULL ) );
-	pLootList->EnumerateUserFacingPotentialDrops( &it );
-
-	if ( pLootList->GetLootListFooterLocalizationKey() )
-	{
-		LocalizedAddDescLine( pLocalizationProvider, pLootList->GetLootListFooterLocalizationKey(), ATTRIB_COL_POSITIVE, kDescLineFlag_Misc );
-	}
-	else
-	{
-		const char *pszRareLootListFooterLocalizationKey = pItemDef->GetDefinitionString( "loot_list_rare_item_footer", "#Econ_Revolving_Loot_List_Rare_Item" );
-		LocalizedAddDescLine( pLocalizationProvider, pszRareLootListFooterLocalizationKey, ATTRIB_COL_POSITIVE, kDescLineFlag_Misc );
 	}
 }
 
@@ -2494,78 +2148,6 @@ void CEconItemDescription::Generate_CollectionDesc( const CLocalizationProvider 
 			);
 		}
 	}
-}
-
-
-void CEconItemDescription::Generate_BonusContentDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	// only do this for case with collection
-	if ( pEconItem->GetItemDefinition()->GetCollectionReference() == NULL )
-		return;
-
-	LootListInfo_t lootlistInfo;
-	if ( !GetClientLootListInfo( pEconItem, lootlistInfo ) )
-		return;
-
-	// exclusive case bonus items
-	if ( lootlistInfo.m_vecAdditionalItems.Count() > 0 )
-	{
-		const locchar_t *loc_additionalItems = pLocalizationProvider->Find( "TF_CaseExclusiveBonusItems" );
-	
-		// Add a bit of spacing, this is only for the market
-		// Add empty line
-		AddEmptyDescLine();
-
-		AddDescLine( CConstructLocalizedString( LOCCHAR( "%s1" ), loc_additionalItems ), ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc | kDescLineFlag_CaseBonusContent );
-
-		FOR_EACH_VEC( lootlistInfo.m_vecAdditionalItems, i )
-		{
-			item_definition_index_t iDefIndex = lootlistInfo.m_vecAdditionalItems[i];
-			CEconItemDefinition *pLootItemDef = GetItemSchema()->GetItemDefinition( iDefIndex );
-			if ( !pLootItemDef )
-				continue;
-
-			LocalizedAddDescLine( pLocalizationProvider, pLootItemDef->GetItemBaseName(), ATTRIB_COL_RARITY_DEFAULT, kDescLineFlag_Misc | kDescLineFlag_CaseBonusContent, NULL, iDefIndex );
-		}
-	}
-
-	// global case unusual effects
-	if ( lootlistInfo.m_vecAttributes.Count() > 0 )
-	{
-		const locchar_t *loc_unusualEffects = pLocalizationProvider->Find( "TF_CaseGlobalUnusualEffects" );
-	
-		// Add a bit of spacing, this is only for the market
-		// Add empty line
-		AddEmptyDescLine();
-
-		AddDescLine( CConstructLocalizedString( LOCCHAR( "%s1" ), loc_unusualEffects ), ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc | kDescLineFlag_CaseBonusContent );
-
-		static CSchemaAttributeDefHandle pAttrDef_ParticleEffect( "attach particle effect" );
-		static CSchemaAttributeDefHandle pattrDef_HatParticleEffect( "hat only unusual effect" );
-
-		FOR_EACH_VEC( lootlistInfo.m_vecAttributes, i )
-		{
-			random_attrib_t *pRandom = lootlistInfo.m_vecAttributes[i];
-			FOR_EACH_VEC( pRandom->m_RandomAttributes, iAttr )
-			{
-				if ( pRandom->m_RandomAttributes[iAttr].m_staticAttrib.iDefIndex == pAttrDef_ParticleEffect->GetDefinitionIndex() || 
-					 pRandom->m_RandomAttributes[iAttr].m_staticAttrib.iDefIndex == pattrDef_HatParticleEffect->GetDefinitionIndex() )
-				{
-					AddAttributeDescription( pLocalizationProvider, pAttrDef_ParticleEffect, pRandom->m_RandomAttributes[iAttr].m_staticAttrib.m_value.asUint32, NUM_ATTRIB_COLORS, kDescLineFlag_CaseBonusContent );
-				}
-			}
-		}
-	}
-
-	// global case bonus items
-	AddEmptyDescLine();
-	AddDescLine( CConstructLocalizedString( LOCCHAR( "%s1" ), pLocalizationProvider->Find( "TF_CaseGlobalBonusItems" ) ), ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc | kDescLineFlag_CaseBonusContent );
-	AddDescLine( CConstructLocalizedString( LOCCHAR( "%s1" ), pLocalizationProvider->Find( "TF_CaseGlobalBonusItemsDesc" ) ), ATTRIB_COL_NEUTRAL, kDescLineFlag_Desc | kDescLineFlag_CaseBonusContent );
-
-	AddDescLine( CConstructLocalizedString( LOCCHAR( "%s1" ), pLocalizationProvider->Find( "TF_InspectForDetails" ) ), ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc | kDescLineFlag_MouseOverPanel );
 }
 
 
@@ -2901,21 +2483,8 @@ void CEconAttributeDescription::InternalConstruct
 		// Anywhere besides the client, we intentionally fall through to return immediately.
 #endif
 	case ATTDESCFORM_VALUE_IS_ITEM_DEF:			// referencing definitions is handled per-attribute
+	case ATTDESCFORM_VALUE_IS_FROM_LOOKUP_TABLE:	// only spell tools used lookup tables
 		return;
-
-	case ATTDESCFORM_VALUE_IS_FROM_LOOKUP_TABLE:
-		{
-			const char *pszLocalizationToken = GetItemSchema()->FindStringTableEntry( pAttribDef->GetDefinitionName(), (int)value_as_float );
-			if ( !pszLocalizationToken )
-				return;
-
-			const locchar_t *loc_Entry = pLocalizationProvider->Find( pszLocalizationToken );
-			if ( !loc_Entry )
-				return;
-
-			m_loc_sValue = loc_Entry;
-			break;
-		}
 	}
 
 	// Some attributes have a short description for the upgrade 

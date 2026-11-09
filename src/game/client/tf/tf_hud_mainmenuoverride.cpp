@@ -595,18 +595,8 @@ void CHudMainMenuOverride::LoadCharacterImageFile( void )
 	{
 		CUtlVector<KeyValues *> vecUseableCharacters;
 
+		// Operations are not run by the mod
 		bool bActiveOperation = false;
-
-		// Uncomment if another operation happens
-		//FOR_EACH_MAP_FAST( GetItemSchema()->GetOperationDefinitions(), iOperation )
-		//{
-		//	CEconOperationDefinition *pOperation = GetItemSchema()->GetOperationDefinitions()[iOperation];
-		//	if ( !pOperation || !pOperation->IsActive() || !pOperation->IsCampaign() )
-		//		continue;
-
-		//	bActiveOperation = true;
-		//	break;
-		//}
 
 		// Count the number of possible characters.
 		FOR_EACH_SUBKEY( pCharacterFile, pCharacter )

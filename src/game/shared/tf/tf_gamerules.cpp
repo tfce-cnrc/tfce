@@ -8666,10 +8666,6 @@ void EconEntity_NonEquippedItemKillTracking_NoPartner( CTFPlayer *pOwner, item_d
 {
 }
 
-void EconEntity_NonEquippedItemKillTracking_NoPartnerBatched( class CTFPlayer *pOwner, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue )
-{
-}
-
 void EconEntity_NonEquippedItemKillTracking( CTFPlayer *pOwner, CTFPlayer *pVictim, int nIncrementValue )
 {
 }

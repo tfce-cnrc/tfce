@@ -730,10 +730,6 @@ enum strange_event_restriction_t
 	kStrangeEventRestrictionCount
 };
 
-// Ugh -- these are shared between the GC and the client. Maybe #define is slightly better than
-// magic string literals?
-#define KILL_EATER_RANK_LEVEL_BLOCK_NAME		"KillEaterRank"
-
 #ifdef TF_DLL
 	class CTFWeaponBase *GetKilleaterWeaponFromDamageInfo( const class CTakeDamageInfo *pInfo );
 	// A specific CEconEntity caused a kill eater event to happen. For example, a weapon might cause a
@@ -747,7 +743,6 @@ enum strange_event_restriction_t
 	void HatAndMiscEconEntities_OnOwnerKillEaterEventNoParter( class CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue = 1 );
 
 	void EconEntity_NonEquippedItemKillTracking_NoPartner( class CTFPlayer *pOwner, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-	void EconEntity_NonEquippedItemKillTracking_NoPartnerBatched( class CTFPlayer *pOwner, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue = 1 );
 	// Batching system for frequent events (ie., damage dealing). The game server will flush all batches
 	// at specific time intervals and send up one composite message to avoid flooding the GC. Batched
 	// messages will only work correctly for types that support increment values. Because the game client
