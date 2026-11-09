@@ -106,8 +106,7 @@ void CBaseLoadoutPanel::ApplySettings( KeyValues *inResourceData )
 	}
 }
 
-extern const char *g_szItemBorders[AE_MAX_TYPES][5];
-extern ConVar cl_showbackpackrarities;
+extern const char *g_szItemBorders[5];
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -132,30 +131,17 @@ void CBaseLoadoutPanel::SetBorderForItem( CItemModelPanel *pItemPanel, bool bMou
 	}
 	else
 	{
-		int iRarity = 0;
-		if ( pItemPanel->HasItem() && cl_showbackpackrarities.GetBool() ) 
-		{
-			iRarity = pItemPanel->GetItem()->GetItemQuality() ;
-
-			uint8 nRarity = pItemPanel->GetItem()->GetItemDefinition()->GetRarity();
-			if ( ( nRarity != k_unItemRarity_Any ) && ( iRarity != AE_SELFMADE ) && ( iRarity != AE_UNUSUAL ) )
-			{
-				// translate this quality to rarity
-				iRarity = nRarity + AE_RARITY_DEFAULT;
-			}
-		}
-
 		if ( pItemPanel->IsSelected() )
 		{
-			pszBorder = g_szItemBorders[iRarity][2];
+			pszBorder = g_szItemBorders[2];
 		}
 		if ( bMouseOver )
 		{
-			pszBorder = g_szItemBorders[iRarity][1];
+			pszBorder = g_szItemBorders[1];
 		}
 		else
 		{
-			pszBorder = g_szItemBorders[iRarity][0];
+			pszBorder = g_szItemBorders[0];
 		}
 	}
 

@@ -2546,7 +2546,7 @@ void CImportPreviewItemPanel::UpdateActivity()
 	if ( m_bIsTaunt && ClassHasModels( m_nSelectedClass ) )
 	{
 		// use preview item if specified for taunt
-		tempItem.Init( PREVIEW_ITEM_DEFINITION_INDEX, AE_UNIQUE, AE_USE_SCRIPT_VALUE, true );
+		tempItem.Init( PREVIEW_ITEM_DEFINITION_INDEX, AE_USE_SCRIPT_VALUE, true );
 	}
 	else
 	{
@@ -7196,7 +7196,7 @@ bool CTFFileImportDialog::SetupPreviewData()
 	}
 
 	CEconItemView itemData;
-	itemData.Init( PREVIEW_ITEM_DEFINITION_INDEX, AE_UNIQUE, AE_USE_SCRIPT_VALUE, true );
+	itemData.Init( PREVIEW_ITEM_DEFINITION_INDEX, AE_USE_SCRIPT_VALUE, true );
 	itemData.SetClientItemFlags( kEconItemFlagClient_Preview );
 	m_pPreviewDialog->PreviewItem( 0, &itemData );
 

@@ -561,23 +561,14 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 	CAttribute_String attrModule;
 	if ( GetStattrak( m_pHeldItem, &attrModule ) )
 	{
-		// Allow for already strange items
+		// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
 		bool bIsStrange = false;
-		if ( m_pHeldItem->GetQuality() == AE_STRANGE )
+		for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
 		{
-			bIsStrange = true;
-		}
-
-		if ( !bIsStrange )
-		{
-			// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
-			for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
+			if ( m_pHeldItem->FindAttribute( GetKillEaterAttr_Score( i ) ) )
 			{
-				if ( m_pHeldItem->FindAttribute( GetKillEaterAttr_Score( i ) ) )
-				{
-					bIsStrange = true;
-					break;
-				}
+				bIsStrange = true;
+				break;
 			}
 		}
 
@@ -1668,16 +1659,6 @@ bool CTFPlayerModelPanel::UpdateCosmeticParticles(
 	{
 		const float& value_as_float = (float&)iValue;
 		pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( value_as_float );
-	}
-
-	if ( !pParticleSystem )
-	{
-		// do community_sparkle effect if this is a community item?
-		const int iQualityParticleType = pEconItem->GetQualityParticleType();
-		if ( iQualityParticleType > 0 )
-		{
-			pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( iQualityParticleType );
-		}
 	}
 
 	// failed to find any particle effect

@@ -526,7 +526,7 @@ void CCharInfoLoadoutSubPanel::OnCommand( const char *command )
 
 			// Open up the inspection panel with the random weapon we've chosen
 			CEconItemView itemTemp;
-			itemTemp.Init( vecWeaponDefs[ nRandomIndex ]->GetDefinitionIndex(), AE_UNIQUE, AE_USE_SCRIPT_VALUE, true );
+			itemTemp.Init( vecWeaponDefs[ nRandomIndex ]->GetDefinitionIndex(), AE_USE_SCRIPT_VALUE, true );
 
 			OpenToPaintkitPreview( &itemTemp, false, false );
 		}

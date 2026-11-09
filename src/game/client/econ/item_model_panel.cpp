@@ -39,36 +39,11 @@
 #endif // TF_CLIENT_DLL
 #include "KeyValues.h"
 
-// Array of borders for rarities. Three borders for each rarity: Base, Mouseover, and Selected
-const char *g_szItemBorders[][5] =
+// Item panel borders: base, mouse over, selected, greyed out, greyed out and selected
+const char *g_szItemBorders[5] =
 {
-	{ "BackpackItemBorder",				"BackpackItemMouseOverBorder",				"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder",				"BackpackItemGreyedOutSelectedBorder"				},		// AE_NORMAL = 0
-	{ "BackpackItemBorder_1",			"BackpackItemMouseOverBorder_1",			"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_1",			"BackpackItemGreyedOutSelectedBorder_1"				},		// AE_RARITY1 = 1
-	{ "BackpackItemBorder_2",			"BackpackItemMouseOverBorder_2",			"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_2",			"BackpackItemGreyedOutSelectedBorder_2"				},		// AE_RARITY2 = 2
-	{ "BackpackItemBorder_Vintage",		"BackpackItemMouseOverBorder_Vintage",		"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Vintage",		"BackpackItemGreyedOutSelectedBorder_Vintage"		},		// AE_VINTAGE = 3
-	{ "BackpackItemBorder_3",			"BackpackItemMouseOverBorder_3",			"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_3",			"BackpackItemGreyedOutSelectedBorder_3"				},		// AE_RARITY3
-	{ "BackpackItemBorder_4",			"BackpackItemMouseOverBorder_4",			"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_4",			"BackpackItemGreyedOutSelectedBorder_4"				},		// AE_RARITY4
-	{ "BackpackItemBorder_Unique",		"BackpackItemMouseOverBorder_Unique",		"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Unique",		"BackpackItemGreyedOutSelectedBorder_Unique"		},		// AE_UNIQUE
-	{ "BackpackItemBorder_Community",	"BackpackItemMouseOverBorder_Community",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Community",	"BackpackItemGreyedOutSelectedBorder_Community"		},		// AE_COMMUNITY
-	{ "BackpackItemBorder_Developer",	"BackpackItemMouseOverBorder_Developer",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Developer",	"BackpackItemGreyedOutSelectedBorder_Developer"		},		// AE_DEVELOPER
-	{ "BackpackItemBorder_SelfMade",	"BackpackItemMouseOverBorder_SelfMade",		"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_SelfMade",		"BackpackItemGreyedOutSelectedBorder_SelfMade"		},		// AE_SELFMADE
-	{ "BackpackItemBorder_Customized",	"BackpackItemMouseOverBorder_Customized",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Customized",	"BackpackItemGreyedOutSelectedBorder_Customized"	},		// AE_CUSTOMIZED
-	{ "BackpackItemBorder_Strange",		"BackpackItemMouseOverBorder_Strange",		"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Strange",		"BackpackItemGreyedOutSelectedBorder_Strange"		},		// AE_STRANGE
-	{ "BackpackItemBorder_Completed",	"BackpackItemMouseOverBorder_Completed",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Completed",	"BackpackItemGreyedOutSelectedBorder_Completed"		},		// AE_COMPLETED
-	{ "BackpackItemBorder_Haunted",		"BackpackItemMouseOverBorder_Haunted",		"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Haunted",		"BackpackItemGreyedOutSelectedBorder_Haunted"		},		// AE_HAUNTED
-	{ "BackpackItemBorder_Collectors",	"BackpackItemMouseOverBorder_Collectors",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_Collectors",	"BackpackItemGreyedOutSelectedBorder_Collectors"	},		// AE_COLLECTORS
-
-	{ "BackpackItemBorder_PaintkitWeapon",	"BackpackItemMouseOverBorder_PaintkitWeapon",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_PaintkitWeapon",	"BackpackItemGreyedOutSelectedBorder_PaintkitWeapon"	},	// AE_Paintkit
-	{ "BackpackItemBorder_RarityDefault",	"BackpackItemMouseOverBorder_RarityDefault",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_RarityDefault",	"BackpackItemGreyedOutSelectedBorder_RarityDefault"		}, // AE_RARITY_DEFAULT,
-	{ "BackpackItemBorder_RarityCommon",	"BackpackItemMouseOverBorder_RarityCommon",		"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_RarityCommon",		"BackpackItemGreyedOutSelectedBorder_RarityCommon"		}, // AE_RARITY_COMMON,
-	{ "BackpackItemBorder_RarityUncommon",	"BackpackItemMouseOverBorder_RarityUncommon",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_RarityUncommon",	"BackpackItemGreyedOutSelectedBorder_RarityUncommon"	}, // AE_RARITY_UNCOMMON,
-	{ "BackpackItemBorder_RarityRare",		"BackpackItemMouseOverBorder_RarityRare",		"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_RarityRare",		"BackpackItemGreyedOutSelectedBorder_RarityRare"		}, // AE_RARITY_RARE,
-	{ "BackpackItemBorder_RarityMythical",	"BackpackItemMouseOverBorder_RarityMythical",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_RarityMythical",	"BackpackItemGreyedOutSelectedBorder_RarityMythical"	}, // AE_RARITY_MYTHICAL,
-	{ "BackpackItemBorder_RarityLegendary",	"BackpackItemMouseOverBorder_RarityLegendary",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_RarityLegendary",	"BackpackItemGreyedOutSelectedBorder_RarityLegendary"	}, // AE_RARITY_LEGENDARY,
-	{ "BackpackItemBorder_RarityAncient",	"BackpackItemMouseOverBorder_RarityAncient",	"BackpackItemSelectedBorder",	"BackpackItemGreyedOutBorder_RarityAncient",	"BackpackItemGreyedOutSelectedBorder_RarityAncient"		}, // AE_RARITY_ANCIENT,
+	"BackpackItemBorder", "BackpackItemMouseOverBorder", "BackpackItemSelectedBorder", "BackpackItemGreyedOutBorder", "BackpackItemGreyedOutSelectedBorder"
 };
-
-ConVar cl_showbackpackrarities( "cl_showbackpackrarities", "0", FCVAR_ARCHIVE, "0 = Show no backpack icon border colors. 1 = Show item rarities within the backpack. 2 = Show item rarities only for Market-listable items." );
 
 ConVar tf_time_loading_item_panels( "tf_time_loading_item_panels", "0.0005", FCVAR_ARCHIVE, "The time to spend per frame loading data for item panels" );
 
@@ -515,21 +490,13 @@ void CEmbeddedItemModelPanel::SetItem( CEconItemView *pItem )
 				{
 					// Allow for already strange items
 					bool bIsStrange = false;
-					if ( m_pItem->GetQuality() == AE_STRANGE || m_pItem->GetItemQuality() == AE_STRANGE )
+					// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
+					for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
 					{
-						bIsStrange = true;
-					}
-
-					if ( !bIsStrange )
-					{
-						// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
-						for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
+						if ( m_pItem->FindAttribute( GetKillEaterAttr_Score( i ) ) )
 						{
-							if ( m_pItem->FindAttribute( GetKillEaterAttr_Score( i ) ) )
-							{
-								bIsStrange = true;
-								break;
-							}
+							bIsStrange = true;
+							break;
 						}
 					}
 
@@ -1133,26 +1100,16 @@ bool CEmbeddedItemModelPanel::UpdateParticle(
 
 	attachedparticlesystem_t *pParticleSystem = NULL;
 
-	// do community_sparkle effect if this is a community item?
-	const int iQualityParticleType = m_pItem->GetQualityParticleType();
-	if ( iQualityParticleType > 0 )
+	// does this hat even have a particle effect
+	static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
+	uint32 iValue = 0;
+	if ( !m_pItem->FindAttribute( pAttrDef_AttachParticleEffect, &iValue ) )
 	{
-		pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( iQualityParticleType );
+		return false;
 	}
 
-	if ( !pParticleSystem )
-	{
-		// does this hat even have a particle effect
-		static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
-		uint32 iValue = 0;
-		if ( !m_pItem->FindAttribute( pAttrDef_AttachParticleEffect, &iValue ) )
-		{
-			return false;
-		}
-
-		const float& value_as_float = (float&)iValue;
-		pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( value_as_float );
-	}
+	const float& value_as_float = (float&)iValue;
+	pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( value_as_float );
 
 	// failed to find any particle effect
 	if ( !pParticleSystem )
@@ -2303,9 +2260,8 @@ void CItemModelPanel::SetItem( const CEconItemView *pItem )
 				static CSchemaFieldHandle<CEconItemAttributeDefinition> pAttrib_ToolTarget( "tool target item" );
 				bMatch &= pItem->FindAttribute( pAttrib_ToolTarget );
 
-				// Our current item is a base item. Our new item needs to be base too, and match item indices and quality
+				// Our current item is a base item. Our new item needs to be base too, and match item indices
 				bMatch &= ( m_ItemData.GetItemDefIndex() == pItem->GetItemDefIndex() ) &&
-						  ( m_ItemData.GetItemQuality() == pItem->GetItemQuality() ) &&
 						  ( m_ItemData.GetSOCData() == pItem->GetSOCData() );
 			}
 		}
@@ -2435,7 +2391,6 @@ void CItemModelPanel::HideContainedItemPanel()
 void CItemModelPanel::SetEconItem( CEconItem* pItem )
 {
 	m_ItemData.SetItemDefIndex( pItem->GetDefinitionIndex() );
-	m_ItemData.SetItemQuality( pItem->GetQuality() );
 	m_ItemData.SetItemLevel( pItem->GetItemLevel() );
 	m_ItemData.SetItemID( pItem->GetItemID() );
 	m_ItemData.SetNonSOEconItem( pItem );
@@ -2716,10 +2671,9 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 		}
 		else 
 		{
-			const char *pszQualityColorString = EconQuality_GetColorString( AE_UNIQUE );
-			if ( m_ItemData.IsValid() && !m_bStandardTextColor && pszQualityColorString )
+			if ( m_ItemData.IsValid() && !m_bStandardTextColor )
 			{
-				m_pItemNameLabel->SetColorStr( pszQualityColorString );
+				m_pItemNameLabel->SetColorStr( "QualityColorUnique" );
 			}
 			else
 			{
@@ -3349,21 +3303,13 @@ void CItemModelPanel::UpdatePanels( void )
 		{
 			// Allow for already strange items
 			bool bIsStrange = false;
-			if ( m_ItemData.GetQuality() == AE_STRANGE )
+			// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
+			for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
 			{
-				bIsStrange = true;
-			}
-
-			if ( !bIsStrange )
-			{
-				// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
-				for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
+				if ( m_ItemData.FindAttribute( GetKillEaterAttr_Score( i ) ) )
 				{
-					if ( m_ItemData.FindAttribute( GetKillEaterAttr_Score( i ) ) )
-					{
-						bIsStrange = true;
-						break;
-					}
+					bIsStrange = true;
+					break;
 				}
 			}
 			if ( bIsStrange )

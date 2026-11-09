@@ -16,7 +16,6 @@
 
 	#define TF_ANTI_IDLEBOT_VERIFICATION_ONLY_COMMA
 	#define TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG( arg )
-	#define TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG_BOOL_TRUE( arg ) true
 
 
 
@@ -333,7 +332,6 @@ enum EGenerateLocalizedFullItemNameFlag_t
 	k_EGenerateLocalizedFullItemName_Default = 0,
 	k_EGenerateLocalizedFullItemName_WithPaintWear = ( 1 << 0 ),
 	k_EGenerateLocalizedFullItemName_WithoutCustomName = ( 1 << 1 ),
-	k_EGenerateLocalizedFullItemName_WithoutQuality = ( 1 << 2 ),
 };
 
 //-----------------------------------------------------------------------------
@@ -342,7 +340,7 @@ enum EGenerateLocalizedFullItemNameFlag_t
 class CEconItemLocalizedFullNameGenerator
 {
 public:
-	CEconItemLocalizedFullNameGenerator( const CLocalizationProvider *pLocalizationProvider, const CEconItemDefinition *pItemDef, bool bUseingHashContext = true, entityquality_t eQuality = AE_UNIQUE );
+	CEconItemLocalizedFullNameGenerator( const CLocalizationProvider *pLocalizationProvider, const CEconItemDefinition *pItemDef );
 
 	const locchar_t *GetFullName() const { return m_loc_LocalizedItemName; }
 
@@ -356,7 +354,7 @@ private:
 class CEconItemLocalizedMarketNameGenerator
 {
 public:
-	CEconItemLocalizedMarketNameGenerator( const CLocalizationProvider *pLocalizationProvider, IEconItemInterface *pItem, bool bUseingHashContext = true );
+	CEconItemLocalizedMarketNameGenerator( const CLocalizationProvider *pLocalizationProvider, IEconItemInterface *pItem );
 
 	const locchar_t *GetFullName() const { return m_loc_LocalizedItemName; }
 

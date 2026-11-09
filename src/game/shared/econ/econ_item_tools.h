@@ -273,8 +273,6 @@ public:
 		CUtlVector< CountChance_t > m_vecCountChances;
 		float m_flTotalWeights;
 
-		EEconItemQuality	m_eQuality;
-
 		enum EAttributesMatchingType_t
 		{
 			ATTRIBUTES_MATCH_NONE = 0,

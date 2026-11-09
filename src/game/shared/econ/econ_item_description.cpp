@@ -470,17 +470,14 @@ static void GenerateLocalizedFullItemName
 	locchar_t (&out_pItemName)[MAX_ITEM_NAME_LENGTH],
 	const CLocalizationProvider	*pLocalizationProvider,
 	const IEconItemInterface	*pEconItem,
-	EGenerateLocalizedFullItemNameFlag_t eFlagsMask,
-	bool						bHashContextOff
+	EGenerateLocalizedFullItemNameFlag_t eFlagsMask
 )
 {
 	tmZone( TELEMETRY_LEVEL1, TMZF_NONE, "%s", __FUNCTION__ );
-	bool bUseProperName = bHashContextOff;
 	Assert( pLocalizationProvider );
 	Assert( pEconItem );
 
 	static const locchar_t *s_pUnknownItemName = LOCCHAR("Unknown Item");
-	const uint8 unQuality = pEconItem->GetMarketQuality();
 
 	const CEconItemDefinition *pEconItemDefinition = pEconItem->GetItemDefinition();
 	if ( !pEconItemDefinition )
@@ -489,27 +486,15 @@ static void GenerateLocalizedFullItemName
 		return;
 	}
 
-	bool bIgnoreWear = false;
-	bool bIgnoreQuality = false;
+	// War painted items leave out their wear and killstreak by default
+	bool bShortPaintKitName = false;
 	bool bHasCustomName = false;
 	uint32 unPaintKitDefIndex = 0;
 	bool bIsPaintKitItem = GetPaintKitDefIndex( pEconItem, &unPaintKitDefIndex );
-	if ( bIsPaintKitItem )
+	if ( bIsPaintKitItem && eFlagsMask == k_EGenerateLocalizedFullItemName_Default )
 	{
-		if ( eFlagsMask == k_EGenerateLocalizedFullItemName_Default )
-		{
-			bIgnoreWear = true;
-
-			if ( ( unQuality != AE_STRANGE ) && ( unQuality != AE_SELFMADE ) )
-			{
-				bIgnoreQuality = true;
-			}
-		}
+		bShortPaintKitName = true;
 	}
-
-	// Figure out which localization pattern we're using. By default we assume we're using the common "[Quality] [Item Name]"
-	// format, but if we're a unique item with an article we'll change this later on.
-	const char *pszLocalizationPattern = "ItemNameFormat";
 
 	// Start with the base name.
 	locchar_t szItemName[ MAX_ITEM_NAME_LENGTH ];
@@ -537,7 +522,7 @@ static void GenerateLocalizedFullItemName
 	static CSchemaAttributeDefHandle pAttrDef_KillStreak( "killstreak tier" );
 	uint32 nKillStreakValue;
 
-	if ( pEconItem->FindAttribute( pAttrDef_KillStreak, &nKillStreakValue ) && !bIgnoreQuality )
+	if ( pEconItem->FindAttribute( pAttrDef_KillStreak, &nKillStreakValue ) && !bShortPaintKitName )
 	{
 		nKillStreakValue = (float&)(nKillStreakValue);
 
@@ -572,8 +557,6 @@ static void GenerateLocalizedFullItemName
 		if ( pKillStreakLocalizedString )
 		{
 			loc_scpy_safe( szKillStreak, pKillStreakLocalizedString );
-			//  If we're appending some sort of killstreak identifier, dont use the proper name
-			bUseProperName = false;
 		}
 	}
 
@@ -585,66 +568,6 @@ static void GenerateLocalizedFullItemName
 	if ( pAttrDef_IsFestivized && pEconItem->FindAttribute( pAttrDef_IsFestivized ) )
 	{
 		bFestivized = true;
-		bUseProperName = false;
-	}
-
-	// Check to see if we have a quality text override attribute.  We can get this when a temporary item
-	// comes in from a crafting recipe that needs to get its name generated, and wants to specify that it 
-	// takes in any quality
-	static CSchemaAttributeDefHandle pAttrDef_QualityTextOverride( "quality text override" );
-	CAttribute_String attrQualityTextOverride;
-	pEconItem->FindAttribute( pAttrDef_QualityTextOverride, &attrQualityTextOverride );
-
-	// Generate our quality string.
-	enum { kQualityLength = 128, };
-	locchar_t szQuality[ kQualityLength ] = LOCCHAR("");
-
-	// Unique names may have a prefix or not, and so use a different format. (This is less to deal
-	// with the space after "The" and more to deal with foreign languages that want to display unique
-	// and non-unique items differently.
-
-	if ( unQuality == AE_SELFMADE || ( !bIgnoreQuality ) )
-	{
-		tmZone( TELEMETRY_LEVEL1, TMZF_NONE, "%s - Quality", __FUNCTION__ );
-		// It's possible to get in here with a quality of -1 if we're dealing with an item view that has no
-		// associated item. In that case we're probably doing something like browsing the armory, and in any
-		// event don't have an item and so don't have a quality and so we just don't show a quality string.
-		// If we have a quality text override, use that.
-		const char *pszQualityLocalizationString = attrQualityTextOverride.has_value() 
-												 ? attrQualityTextOverride.value().c_str()
-												 : EconQuality_GetLocalizationString( (EEconItemQuality)unQuality );
-
-		if ( unQuality > 0 && pszQualityLocalizationString && unQuality != AE_PAINTKITWEAPON )
-		{
-			// Unique items use proper names, but not if we have a quality text override
-			if ( unQuality == AE_UNIQUE && !attrQualityTextOverride.has_value() )
-			{
-				const locchar_t *pszArticleContent = NULL;				
-				if ( bUseProperName && pEconItemDefinition->HasProperName() )
-				{
-					pszArticleContent = pLocalizationProvider->Find( "TF_Unique_Prepend_Proper" );
-				}
-				
-				// If the language isn't supposed to have articles or we just haven't provided one yet, fall
-				// back to the empty string.
-				if ( !pszArticleContent )
-				{
-					pszArticleContent = LOCCHAR("");
-				}
-
-				loc_scpy_safe( szQuality, pszArticleContent );
-			}
-			// Any quality besides unique ignores "proper name" articles.
-			else
-			{
-				const locchar_t *pQualityLocalizedString = pLocalizationProvider->Find( pszQualityLocalizationString );
-				if ( pQualityLocalizedString )
-				{
-					loc_scpy_safe( szQuality, pQualityLocalizedString );
-					loc_scat_safe( szQuality, pLocalizationProvider->FindSafe( "#Rarity_Spacer" ) );
-				}
-			}
-		}
 	}
 
 	static CSchemaAttributeDefHandle pAttrDef_IsAustralium( "is australium item" );
@@ -780,7 +703,7 @@ static void GenerateLocalizedFullItemName
 				else
 				{
 					locchar_t loc_ItemName[MAX_ITEM_NAME_LENGTH];
-					GenerateLocalizedFullItemName( loc_ItemName, pLocalizationProvider, &tempItem, k_EGenerateLocalizedFullItemName_Default, false );
+					GenerateLocalizedFullItemName( loc_ItemName, pLocalizationProvider, &tempItem, k_EGenerateLocalizedFullItemName_Default );
 			
 					loc_scpy_safe( szDynamicRecipeOutputName,
 						   CConstructLocalizedString( pLocalizationProvider->Find( "ItemNameDynamicRecipeTargetNameFormat" ),
@@ -802,7 +725,7 @@ static void GenerateLocalizedFullItemName
 			locchar_t *pPaintKitStr = pPaintKitDef ? pLocalizationProvider->FindSafe( pPaintKitDef->GetDescriptionToken() ) : NULL;
 
 			Econ_ConcatPaintKitName( szItemName, pPaintKitStr, pLocalizationProvider, pEconItemDefinition );
-			if ( !bIgnoreWear )
+			if ( !bShortPaintKitName )
 			{
 				float flWear = 0;
 				if ( GetPaintKitWear( pEconItem, flWear ) )
@@ -813,14 +736,15 @@ static void GenerateLocalizedFullItemName
 		}
 	}
 
-	locchar_t *pNameLocalizationFormat = pLocalizationProvider->Find( pszLocalizationPattern );
+	locchar_t *pNameLocalizationFormat = pLocalizationProvider->Find( "ItemNameFormat" );
 
 	if ( pNameLocalizationFormat )
 	{
+		// The format's first slot held the item quality, which items no longer have
 		ILocalize::ConstructString_safe( out_pItemName,
 									pNameLocalizationFormat,
 									6,
-									szQuality,
+									LOCCHAR(""),
 									szItemName,
 									szLocalizedCraftIndex,
 									szLocalizedCrateSeries,
@@ -867,7 +791,7 @@ void CEconItemDescription::Generate_ItemName( const CLocalizationProvider *pLoca
 		EGenerateLocalizedFullItemNameFlag_t eNameFlag = k_EGenerateLocalizedFullItemName_Default;
 	 
 
-		GenerateLocalizedFullItemName( loc_ItemName, pLocalizationProvider, pEconItem, eNameFlag, TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG_BOOL_TRUE( m_pHashContext == NULL ) );
+		GenerateLocalizedFullItemName( loc_ItemName, pLocalizationProvider, pEconItem, eNameFlag );
 
 		AddDescLine( loc_ItemName, /* this will be ignored: */ ATTRIB_COL_LEVEL, kDescLineFlag_Name );
 	}
@@ -1596,7 +1520,7 @@ void CEconItemDescription::Generate_DynamicRecipe( const CLocalizationProvider *
 
 			locchar_t lineItem[256];
 			locchar_t loc_ItemName[MAX_ITEM_NAME_LENGTH];
-			GenerateLocalizedFullItemName( loc_ItemName, pLocalizationProvider, &tempItem, k_EGenerateLocalizedFullItemName_Default, TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG_BOOL_TRUE( m_pHashContext == NULL ) );
+			GenerateLocalizedFullItemName( loc_ItemName, pLocalizationProvider, &tempItem, k_EGenerateLocalizedFullItemName_Default );
 
 			loc_sprintf_safe( lineItem,
 			                  ( LOCCHAR_FMT_LOCPRINTF LOCCHAR( " x %d" ) ),
@@ -1625,7 +1549,7 @@ void CEconItemDescription::Generate_DynamicRecipe( const CLocalizationProvider *
 		}
 
 		locchar_t loc_ItemName[MAX_ITEM_NAME_LENGTH];
-		GenerateLocalizedFullItemName( loc_ItemName, pLocalizationProvider, &tempItem, k_EGenerateLocalizedFullItemName_Default, TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG_BOOL_TRUE( m_pHashContext == NULL ) );
+		GenerateLocalizedFullItemName( loc_ItemName, pLocalizationProvider, &tempItem, k_EGenerateLocalizedFullItemName_Default );
 
 		AddDescLine( loc_ItemName, /* this will be ignored: */ ATTRIB_COL_ITEMSET_MISSING, kDescLineFlag_Misc );
 
@@ -1929,8 +1853,7 @@ void CEconItemDescription::Generate_ItemSetDesc( const CLocalizationProvider *pL
 
 			AddDescLine( CEconItemLocalizedFullNameGenerator( 
 				pLocalizationProvider, 
-				pFoundSetItemDef ? pFoundSetItemDef : pOtherSetItem,
-				TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG_BOOL_TRUE( m_pHashContext == NULL )
+				pFoundSetItemDef ? pFoundSetItemDef : pOtherSetItem
 			).GetFullName(), bItemPresent ? ATTRIB_COL_ITEMSET_EQUIPPED : ATTRIB_COL_ITEMSET_MISSING, kDescLineFlag_Set, &vecPotentialDescLines, usLinkItemDefIndex );
 
 			bAllItemsEquipped &= bItemPresent;
@@ -2138,8 +2061,7 @@ void CEconItemDescription::Generate_CollectionDesc( const CLocalizationProvider 
 				CConstructLocalizedString( LOCCHAR("%s1%s2"), pCheckmark,
 					CEconItemLocalizedFullNameGenerator(
 					pLocalizationProvider,
-					pTempItemDef,
-					TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG_BOOL_TRUE( m_pHashContext == NULL )
+					pTempItemDef
 				).GetFullName() ), 
 				colorRarity,
 				eFlag,
@@ -2223,7 +2145,6 @@ void CEconItemDescription::Generate_DropPeriodDesc( const CLocalizationProvider 
 // Purpose:
 // --------------------------------------------------------------------------
 #ifdef TF_CLIENT_DLL
-	extern ConVar cl_showbackpackrarities;
 	extern ConVar cl_show_market_data_on_items;
 #endif 
 
@@ -2628,9 +2549,8 @@ void CEconItemDescription::LocalizedAddDescLine( const CLocalizationProvider *pL
 class CGameItemDefinition_EconItemInterfaceWrapper : public CMaterialOverrideContainer< IEconItemInterface >
 {
 public:
-	CGameItemDefinition_EconItemInterfaceWrapper( const CEconItemDefinition *pEconItemDefinition, entityquality_t eQuality )
+	CGameItemDefinition_EconItemInterfaceWrapper( const CEconItemDefinition *pEconItemDefinition )
 		: m_pEconItemDefinition( pEconItemDefinition )
-		, m_eQuality( eQuality )
 	{
 		Assert( m_pEconItemDefinition );
 	}
@@ -2639,7 +2559,6 @@ public:
 
 	virtual itemid_t		GetID() const { return INVALID_ITEM_ID; }
 	virtual uint32			GetAccountID() const { return 0; }
-	virtual int32			GetQuality() const { return m_eQuality; }
 	virtual style_index_t	GetStyle() const { return INVALID_STYLE_INDEX; }
 	virtual uint8			GetFlags() const { return 0; }
 	virtual eEconItemOrigin GetOrigin() const { return kEconItemOrigin_Invalid; }
@@ -2662,18 +2581,17 @@ public:
 
 private:
 	const CEconItemDefinition *m_pEconItemDefinition;
-	entityquality_t m_eQuality;
 };
 
 // --------------------------------------------------------------------------
 // Purpose:
 // --------------------------------------------------------------------------
-CEconItemLocalizedFullNameGenerator::CEconItemLocalizedFullNameGenerator( const CLocalizationProvider *pLocalizationProvider, const CEconItemDefinition *pItemDef, bool bUseProperName, entityquality_t eQuality )
+CEconItemLocalizedFullNameGenerator::CEconItemLocalizedFullNameGenerator( const CLocalizationProvider *pLocalizationProvider, const CEconItemDefinition *pItemDef )
 {
 	Assert( pItemDef );
 
-	CGameItemDefinition_EconItemInterfaceWrapper EconItemDefinitionWrapper( pItemDef, eQuality );
-	GenerateLocalizedFullItemName( m_loc_LocalizedItemName, pLocalizationProvider, &EconItemDefinitionWrapper, k_EGenerateLocalizedFullItemName_Default, bUseProperName );
+	CGameItemDefinition_EconItemInterfaceWrapper EconItemDefinitionWrapper( pItemDef );
+	GenerateLocalizedFullItemName( m_loc_LocalizedItemName, pLocalizationProvider, &EconItemDefinitionWrapper, k_EGenerateLocalizedFullItemName_Default );
 }
 
 // --------------------------------------------------------------------------
@@ -2692,7 +2610,6 @@ public:
 
 	virtual itemid_t		GetID() const { return m_pItem->GetID(); }
 	virtual uint32			GetAccountID() const { return 0; }
-	virtual int32			GetQuality() const { return m_pItem->GetQuality(); }
 	virtual style_index_t	GetStyle() const { return INVALID_STYLE_INDEX; }
 	virtual uint8			GetFlags() const { return 0; }
 	virtual eEconItemOrigin GetOrigin() const { return kEconItemOrigin_Invalid; }
@@ -2810,12 +2727,12 @@ private:
 // --------------------------------------------------------------------------
 // Purpose:
 // --------------------------------------------------------------------------
-CEconItemLocalizedMarketNameGenerator::CEconItemLocalizedMarketNameGenerator( const CLocalizationProvider *pLocalizationProvider, IEconItemInterface *pItem, bool bUseProperName )
+CEconItemLocalizedMarketNameGenerator::CEconItemLocalizedMarketNameGenerator( const CLocalizationProvider *pLocalizationProvider, IEconItemInterface *pItem )
 {
 	Assert( pItem );
 
 	CMarketNameGenerator_EconItemInterfaceWrapper EconItemWrapper( pItem );
-	GenerateLocalizedFullItemName( m_loc_LocalizedItemName, pLocalizationProvider, &EconItemWrapper, k_EGenerateLocalizedFullItemName_WithPaintWear, bUseProperName );
+	GenerateLocalizedFullItemName( m_loc_LocalizedItemName, pLocalizationProvider, &EconItemWrapper, k_EGenerateLocalizedFullItemName_WithPaintWear );
 }
 
 #endif // BUILD_ITEM_NAME_AND_DESC

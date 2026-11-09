@@ -40,12 +40,11 @@ CItemGeneration::CItemGeneration( void )
 //-----------------------------------------------------------------------------
 CBaseEntity *CItemGeneration::GenerateRandomItem( CItemSelectionCriteria *pCriteria, const Vector &vecOrigin, const QAngle &vecAngles, const char* pszOverrideClassName, int classNum )
 {
-	entityquality_t iQuality;
-	int iChosenItem = ItemSystem()->GenerateRandomItem( pCriteria, &iQuality );
+	int iChosenItem = ItemSystem()->GenerateRandomItem( pCriteria );
 	if ( iChosenItem == INVALID_ITEM_DEF_INDEX )
 		return NULL;
 
-	return SpawnItem( iChosenItem, vecOrigin, vecAngles, pCriteria->GetItemLevel(), iQuality, pszOverrideClassName, classNum );
+	return SpawnItem( iChosenItem, vecOrigin, vecAngles, pCriteria->GetItemLevel(), pszOverrideClassName, classNum );
 }
 
 //-----------------------------------------------------------------------------
@@ -53,7 +52,7 @@ CBaseEntity *CItemGeneration::GenerateRandomItem( CItemSelectionCriteria *pCrite
 //-----------------------------------------------------------------------------
 CBaseEntity *CItemGeneration::GenerateItemFromDefIndex( int iDefIndex, const Vector &vecOrigin, const QAngle &vecAngles )
 {
-	return SpawnItem( iDefIndex, vecOrigin, vecAngles, 1, AE_UNIQUE, NULL );
+	return SpawnItem( iDefIndex, vecOrigin, vecAngles, 1, NULL );
 }
 
 //-----------------------------------------------------------------------------
@@ -73,13 +72,13 @@ CBaseEntity *CItemGeneration::GenerateBaseItem( struct baseitemcriteria_t *pCrit
 	if ( iChosenItem == INVALID_ITEM_DEF_INDEX )
 		return NULL;
 
-	return SpawnItem( iChosenItem, vec3_origin, vec3_angle, 1, AE_NORMAL, NULL );
+	return SpawnItem( iChosenItem, vec3_origin, vec3_angle, 1, NULL );
 }
 
 //-----------------------------------------------------------------------------
 // Purpose: Create a new instance of the chosen item
 //-----------------------------------------------------------------------------
-CBaseEntity *CItemGeneration::SpawnItem( int iChosenItem, const Vector &vecAbsOrigin, const QAngle &vecAbsAngles, int iItemLevel, entityquality_t entityQuality, const char *pszOverrideClassName, const int classNum )
+CBaseEntity *CItemGeneration::SpawnItem( int iChosenItem, const Vector &vecAbsOrigin, const QAngle &vecAbsAngles, int iItemLevel, const char *pszOverrideClassName, const int classNum )
 {
 	CEconItemDefinition *pData = ItemSystem()->GetStaticDataForItemByDefIndex( iChosenItem );
 	if ( !pData )
@@ -112,14 +111,14 @@ CBaseEntity *CItemGeneration::SpawnItem( int iChosenItem, const Vector &vecAbsOr
 	if ( !pItem )
 		return NULL;
 
-	// Set the item level & quality
+	// Set the item level
 	IHasAttributes *pItemInterface = GetAttribInterface( pItem );
 	Assert( pItemInterface );
 	if ( pItemInterface )
 	{
 		// Setup the script item. Don't generate attributes here, because it'll be done during entity spawn.
 		CEconItemView *pScriptItem = pItemInterface->GetAttributeContainer()->GetItem();
-		pScriptItem->Init( iChosenItem, entityQuality, iItemLevel, false );
+		pScriptItem->Init( iChosenItem, iItemLevel, false );
 	}
 
 	return PostSpawnItem( pItem, pItemInterface, vecAbsOrigin, vecAbsAngles );
@@ -145,7 +144,7 @@ CBaseEntity *CItemGeneration::SpawnItem( const CEconItemView *pData, const Vecto
 	if ( !pItem )
 		return NULL;
 
-	// Set the item level & quality
+	// Set the item data
 	IHasAttributes *pItemInterface = GetAttribInterface( pItem );
 	Assert( pItemInterface );
 	if ( pItemInterface )

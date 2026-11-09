@@ -190,74 +190,6 @@ static void ParseCapability( item_capabilities_t &capsBitfield, KeyValues* pEntr
 
 
 //-----------------------------------------------------------------------------
-// Purpose: Constructor
-//-----------------------------------------------------------------------------
-CEconItemQualityDefinition::CEconItemQualityDefinition( void )
-:	m_nValue( INT_MAX )
-,	m_bCanSupportSet( false )
-{
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Copy constructor
-//-----------------------------------------------------------------------------
-CEconItemQualityDefinition::CEconItemQualityDefinition( const CEconItemQualityDefinition &that )
-{
-	(*this) = that;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Operator=
-//-----------------------------------------------------------------------------
-CEconItemQualityDefinition &CEconItemQualityDefinition::operator=( const CEconItemQualityDefinition &rhs )
-{
-	m_nValue = rhs.m_nValue; 
-	m_strName =	rhs.m_strName; 
-	m_bCanSupportSet = rhs.m_bCanSupportSet;
-
-	return *this;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initialize the quality definition
-// Input:	pKVQuality - The KeyValues representation of the quality
-//			schema - The overall item schema for this attribute
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
-//-----------------------------------------------------------------------------
-bool CEconItemQualityDefinition::BInitFromKV( KeyValues *pKVQuality, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
-{
-
-	m_nValue = pKVQuality->GetInt( "value", -1 );
-	m_strName = pKVQuality->GetName();	
-	m_bCanSupportSet = pKVQuality->GetBool( "canSupportSet" );
-
-	// Check for required fields
-	SCHEMA_INIT_CHECK( 
-		NULL != pKVQuality->FindKey( "value" ), 
-		"Quality definition %s: Missing required field \"value\"", pKVQuality->GetName() );
-
-#if defined(CLIENT_DLL) || defined(GAME_DLL)
-	return SCHEMA_INIT_SUCCESS();
-#endif // GC_DLL
-
-	// Check for data consistency
-	SCHEMA_INIT_CHECK( 
-		0 != Q_stricmp( GetName(), "any" ), 
-		"Quality definition any: The quality name \"any\" is a reserved keyword and cannot be used." );
-
-	SCHEMA_INIT_CHECK( 
-		m_nValue != k_unItemQuality_Any, 
-		"Quality definition %s: Invalid value (%d). It is reserved for Any", GetName(), k_unItemQuality_Any );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
 // CEconItemRarityDefinition
 //-----------------------------------------------------------------------------
 CEconItemRarityDefinition::CEconItemRarityDefinition( void )
@@ -1229,7 +1161,6 @@ m_bEnabled( false ),
 m_unMinItemLevel( 1 ),
 m_unMaxItemLevel( 1 ),
 m_iArmoryRemap( 0 ),
-m_nItemQuality( k_unItemQuality_Any ),
 m_bLoadOnDemand( false ),
 m_pTool( NULL ),
 m_rtExpiration( 0 ),
@@ -1983,11 +1914,6 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_unMaxItemLevel = (uint32)m_pKVItem->GetInt( "max_ilevel", GetItemSchema()->GetMaxLevel() );
 
 
-#if defined(CLIENT_DLL) || defined(GAME_DLL)
-	// We read this manually here in the game dlls. The GC reads it below while checking the global schema.
-	GetItemSchema()->BGetItemQualityFromName( m_pKVItem->GetString( "item_quality" ), &m_nItemQuality );
-#endif
-
 	// Check for required fields
 	SCHEMA_INIT_CHECK( 
 		NULL != m_pKVItem->FindKey( "name" ), 
@@ -2573,7 +2499,6 @@ CEconItemSchema::CEconItemSchema( )
 : 	m_unResetCount( 0 )
 ,	m_pKVRawDefinition( NULL )
 ,	m_mapRarities( DefLessFunc(int) )
-,	m_mapQualities( DefLessFunc(int) )
 ,	m_mapAttributes( DefLessFunc(int) )
 ,	m_mapItemsSorted( DefLessFunc(int) )
 ,	m_mapToolsItems( DefLessFunc(int) )
@@ -2880,7 +2805,6 @@ void CEconItemSchema::Reset( void )
 	m_unMinLevel = 0;
 	m_unMaxLevel = 0;
 	m_unVersion = 0;
-	m_unSumQualityWeights = 0;
 	FOR_EACH_VEC( m_vecAttributeTypes, i )
 	{
 		delete m_vecAttributeTypes[i].m_pAttrType;
@@ -2890,7 +2814,6 @@ void CEconItemSchema::Reset( void )
 	m_mapItems.Purge();
 	m_mapItemsName.Purge();
 	m_mapRarities.Purge();
-	m_mapQualities.Purge();
 	m_mapItemsSorted.Purge();
 	m_mapToolsItems.Purge();
 	m_mapPaintKitTools.Purge();
@@ -3245,15 +3168,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 		SCHEMA_INIT_SUBSTEP( BInitRarities( pKVRarities, pKVRarityWeights, pVecErrors ) );
 	}
 
-	// Initialize the qualities block
-	KeyValues *pKVQualities = pKVRawDefinition->FindKey( "qualities" );
-	SCHEMA_INIT_CHECK( NULL != pKVQualities, "Required key \"qualities\" missing.\n" );
-
-	if ( NULL != pKVQualities )
-	{
-		SCHEMA_INIT_SUBSTEP( BInitQualities( pKVQualities, pVecErrors ) );
-	}
-
 	// Initialize the colors block
 	KeyValues *pKVColors = pKVRawDefinition->FindKey( "colors" );
 	SCHEMA_INIT_CHECK( NULL != pKVColors, "Required key \"colors\" missing.\n" );
@@ -3447,53 +3361,6 @@ bool CEconItemSchema::BInitRarities( KeyValues *pKVRarities, KeyValues *pKVRarit
 			nMapIndex = m_mapRarities.Insert( nRarityIndex );
 			SCHEMA_INIT_SUBSTEP( m_mapRarities[nMapIndex].BInitFromKV( pKVRarity, pKVRarityWeights, *this, pVecErrors ) );
 		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the qualities section of the schema
-// Input:	pKVQualities - The qualities section of the KeyValues 
-//				representation of the schema
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitQualities( KeyValues *pKVQualities, CUtlVector<CUtlString> *pVecErrors )
-{
-	// initialize the item definitions
-	if ( NULL != pKVQualities )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVQualities, pKVQuality )
-		{
-			int nQualityIndex = pKVQuality->GetInt( "value" );
-			int nMapIndex = m_mapQualities.Find( nQualityIndex );
-
-			// Make sure the item index is correct because we use this index as a reference
-			SCHEMA_INIT_CHECK( 
-				!m_mapQualities.IsValidIndex( nMapIndex ),
-				"Duplicate quality value (%d)", nQualityIndex );
-
-			nMapIndex = m_mapQualities.Insert( nQualityIndex );
-			SCHEMA_INIT_SUBSTEP( m_mapQualities[nMapIndex].BInitFromKV( pKVQuality, pVecErrors ) );
-		}
-	}
-
-	// Check the integrity of the quality definitions
-
-	// Check for duplicate quality names
-	CUtlRBTree<const char *> rbQualityNames( CaselessStringLessThan );
-	rbQualityNames.EnsureCapacity( m_mapQualities.Count() );
-	FOR_EACH_MAP_FAST( m_mapQualities, i )
-	{
-		int iIndex = rbQualityNames.Find( m_mapQualities[i].GetName() );
-		SCHEMA_INIT_CHECK( 
-			!rbQualityNames.IsValidIndex( iIndex ),
-			"Quality definition %d: Duplicate quality name %s", m_mapQualities[i].GetDBValue(), m_mapQualities[i].GetName() );
-
-		if( !rbQualityNames.IsValidIndex( iIndex ) )
-			rbQualityNames.Insert( m_mapQualities[i].GetName() );
 	}
 
 	return SCHEMA_INIT_SUCCESS();
@@ -4406,55 +4273,6 @@ bool CEconItemSchema::BGetItemRarityFromName( const char *pchName, uint8 *nRarit
 }
 
 
-//-----------------------------------------------------------------------------
-// Purpose:	Gets a quality value for a name.
-// Input:	pchName - The name to translate.
-//			nQuality - (out)The quality number for this name, if found.
-// Output:	True if the string matched a quality for this schema, false otherwise.
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BGetItemQualityFromName( const char *pchName, uint8 *nQuality ) const
-{
-	if ( 0 == Q_stricmp( "any", pchName ) )
-	{
-		*nQuality = k_unItemQuality_Any;
-		return true;
-	}
-
-	FOR_EACH_MAP_FAST( m_mapQualities, i )
-	{
-		if ( 0 == Q_stricmp( m_mapQualities[i].GetName(), pchName ) )
-		{
-			*nQuality = m_mapQualities[i].GetDBValue();
-			return true;
-		}
-	}
-
-	return false;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Gets a quality definition for an index
-// Input:	nQuality - The quality to get.
-// Output:	A pointer to the desired definition, or NULL if it is not found.
-//-----------------------------------------------------------------------------
-const CEconItemQualityDefinition *CEconItemSchema::GetQualityDefinition( int nQuality ) const
-{ 
-	int iIndex = m_mapQualities.Find( nQuality );
-	if ( m_mapQualities.IsValidIndex( iIndex ) )
-		return &m_mapQualities[iIndex]; 
-	return NULL;
-}
-
-const CEconItemQualityDefinition *CEconItemSchema::GetQualityDefinitionByName( const char *pszDefName ) const
-{
-	FOR_EACH_MAP_FAST( m_mapQualities, i )
-	{
-		if ( V_stricmp( pszDefName, m_mapQualities[i].GetName()) == 0 )
-			return &m_mapQualities[i]; 
-	}
-	return NULL;
-}
 
 //-----------------------------------------------------------------------------
 // ItemRarity
@@ -4735,13 +4553,6 @@ bool CEconItemSchema::BCanStrangeFilterApplyToStrangeSlotInItem( uint32 /*strang
 void CEconItemSchema::Validate( CValidator &validator, const char *pchName )
 {
 	VALIDATE_SCOPE();
-	ValidateObj( m_mapQualities );
-
-	FOR_EACH_MAP_FAST( m_mapQualities, i )
-	{
-		ValidateObj( m_mapQualities[i] );
-	}
-
 	ValidateObj( m_mapItems );
 
 	FOR_EACH_MAP_FAST( m_mapItems, i )

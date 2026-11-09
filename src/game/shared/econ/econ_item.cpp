@@ -162,7 +162,6 @@ CEconItem &CEconItem::operator=( const CEconItem& rhs )
 	m_unAccountID = rhs.m_unAccountID;
 	m_unDefIndex = rhs.m_unDefIndex;
 	m_unLevel = rhs.m_unLevel;
-	m_nQuality = rhs.m_nQuality;
 	m_unInventory = rhs.m_unInventory;
 	SetQuantity( rhs.GetQuantity() );
 	m_unFlags = rhs.m_unFlags;
@@ -1129,7 +1128,6 @@ void CEconItem::SerializeToProtoBufItem( CSOEconItem &msgItem ) const
 	msgItem.set_account_id( m_unAccountID );
 	msgItem.set_def_index( m_unDefIndex );
 	msgItem.set_level( m_unLevel );
-	msgItem.set_quality( m_nQuality );
 	msgItem.set_inventory( m_unInventory );	
 	msgItem.set_quantity( GetQuantity() );
 	msgItem.set_flags( m_unFlags );
@@ -1207,7 +1205,6 @@ void CEconItem::DeserializeFromProtoBufItem( const CSOEconItem &msgItem )
 	m_unAccountID = msgItem.account_id();
 	m_unDefIndex = msgItem.def_index();
 	m_unLevel = msgItem.level();
-	m_nQuality = msgItem.quality();
 	m_unInventory = msgItem.inventory();
 	SetQuantity( msgItem.quantity() );
 	m_unFlags = msgItem.flags();

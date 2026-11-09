@@ -934,7 +934,7 @@ void CHudUpgradePanel::CreateItemModelPanel( int iLoadoutSlot )
 			// Nothing in action slot or non-bottle in action slot
 			// Show a disabled powerup bottle instead
 			CEconItemView *pItemData = new CEconItemView();
-			pItemData->Init( pItemDef_PowerupCanteen->GetDefinitionIndex(), AE_UNIQUE, AE_USE_SCRIPT_VALUE, true );
+			pItemData->Init( pItemDef_PowerupCanteen->GetDefinitionIndex(), AE_USE_SCRIPT_VALUE, true );
 			pItemData->SetClientItemFlags( kEconItemFlagClient_Preview | kEconItemFlagClient_StoreItem );
 
 			pItemPanel->SetItem( pItemData );
@@ -991,12 +991,12 @@ void CHudUpgradePanel::OnItemPanelMousePressed( vgui::Panel *panel )
 //-----------------------------------------------------------------------------
 void CHudUpgradePanel::SetBorderForItem( CItemModelPanel *pItemPanel, bool bMouseOver )
 {
-	extern const char *g_szItemBorders[][5];
+	extern const char *g_szItemBorders[5];
 
 	if ( !pItemPanel )
 		return;
 
-	const char *pszBorder = g_szItemBorders[0][ bMouseOver ];
+	const char *pszBorder = g_szItemBorders[ bMouseOver ];
 	vgui::IScheme *pScheme = vgui::scheme()->GetIScheme( GetScheme() );
 	pItemPanel->SetBorder( pScheme->GetBorder( pszBorder ) );
 }

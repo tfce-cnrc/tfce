@@ -5367,7 +5367,6 @@ CBaseEntity	*CTFPlayer::GiveNamedItem( const char *pszName, int iSubType, const 
 	{
 		// Generate a base item of the specified type
 		CItemSelectionCriteria criteria;
-		criteria.SetQuality( AE_NORMAL );
 		criteria.BAddCondition( "name", k_EOperator_String_EQ, pszName, true );
 		pItem = ItemGeneration()->GenerateRandomItem( &criteria, GetAbsOrigin(), vec3_angle, pszName );
 	}
@@ -19571,7 +19570,7 @@ void CTFPlayer::ItemTesting_Start( KeyValues *pKV )
 		ItemSystem()->GetItemSchema()->ItemTesting_CreateTestDefinition( iReplacedItemDef, iNewDef, m_ItemsToTest[iNewItem].pKV );
 
 		// Build our test script item 
-		m_ItemsToTest[iNewItem].scriptItem.Init( iNewDef, AE_USE_SCRIPT_VALUE, AE_USE_SCRIPT_VALUE, false );
+		m_ItemsToTest[iNewItem].scriptItem.Init( iNewDef, AE_USE_SCRIPT_VALUE, false );
 		if ( !m_ItemsToTest[iNewItem].scriptItem.GetStaticData() )
 			return;
 

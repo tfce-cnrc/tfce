@@ -186,50 +186,6 @@ private:
 };
 
 //-----------------------------------------------------------------------------
-// CEconItemQualityDefinition
-// Template Definition of a randomly created item
-//-----------------------------------------------------------------------------
-class CEconItemQualityDefinition
-{
-public:
-	CEconItemQualityDefinition( void );
-	CEconItemQualityDefinition( const CEconItemQualityDefinition &that );
-	CEconItemQualityDefinition &operator=( const CEconItemQualityDefinition& rhs );
-
-	~CEconItemQualityDefinition( void ) { }
-
-	bool		BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL );
-
-
-	int32		GetDBValue( void ) const			{ return m_nValue; }
-	const char	*GetName( void ) const				{ return !m_strName.IsEmpty() ? m_strName.Get() : "unknown"; }
-	bool		CanSupportSet( void ) const			{ return m_bCanSupportSet; }
-	const char	*GetHexColor( void ) const			{ return !m_strHexColor.IsEmpty() ? m_strHexColor.Get() : "B2B2B2"; }
-
-#ifdef DBGFLAG_VALIDATE
-	void Validate( CValidator &validator, const char *pchName )
-	{
-		VALIDATE_SCOPE();
-		ValidateObj( m_strName );
-	}
-#endif // DBGFLAG_VALIDATE
-
-private:
-
-	// The value that the game/DB will know this quality by
-	int32			m_nValue;
-
-	// The English name of the quality
-	CUtlConstString	m_strName;
-
-	// if this is true the support tool is allowed to set this quality level on any item
-	bool			m_bCanSupportSet;
-
-	// A hex string representing the color this quality should display as. Used primarily for display on the Web.
-	CUtlConstString	m_strHexColor;
-};
-
-//-----------------------------------------------------------------------------
 // CEconColorDefinition
 //-----------------------------------------------------------------------------
 class CEconColorDefinition
@@ -875,7 +831,6 @@ public:
 	const char	*GetItemTypeName( void ) const		{ return m_pszItemTypeName; }
 	uint8		GetMinLevel( void ) const			{ return m_unMinItemLevel; }
 	uint8		GetMaxLevel( void ) const			{ return m_unMaxItemLevel; }
-	uint8		GetQuality( void ) const			{ return m_nItemQuality; }
 	void		SetRarity( uint8 nRarity )			{ Assert( m_nItemRarity == k_unItemRarity_Any ); m_nItemRarity = nRarity; } 
 	uint8		GetRarity( void ) const				{ return m_nItemRarity; }
 	KeyValues	*GetRawDefinition( void ) const		{ return m_pKVItem; }
@@ -1079,7 +1034,6 @@ private:
 	uint8		m_unMaxItemLevel;
 
 	// This specifies an item quality that items from this definition must be set to. Used mostly to specify unique item definitions.
-	uint8		m_nItemQuality;
 	uint8		m_nItemRarity;
 
 	// Static attributes (ones that are always on these items)
@@ -1966,7 +1920,6 @@ public:
 	bool SetupPreviewItemDefinition( KeyValues *pKV );
 #endif
 
-	const CUtlMap<int, CEconItemQualityDefinition, int > &GetQualityDefinitionMap() const { return m_mapQualities; }
 	const CUtlMap<int, CEconItemAttributeDefinition, int > &GetAttributeDefinitionMap() const { return m_mapAttributes; }
 
 
@@ -1989,7 +1942,6 @@ public:
 	const ArmoryStringDict_t	&GetArmoryDataAttributes() const { return m_dictArmoryAttributeDataStrings; }
 #endif
 
-	uint8 GetDefaultQuality() const { return AE_UNIQUE; }
 
 	void AssignDefaultBodygroupState( const char *pszBodygroupName, int iValue );
 
@@ -2017,9 +1969,6 @@ private:
 
 public:
 	// Common lookup methods
-	bool BGetItemQualityFromName( const char *pchName, uint8 *nQuality ) const;
-	const CEconItemQualityDefinition *GetQualityDefinition( int nQuality ) const;
-	const CEconItemQualityDefinition *GetQualityDefinitionByName( const char *pszDefName ) const;
 
 	bool BGetItemRarityFromName( const char* pchName, uint8 *nRarity ) const;
 	const CEconItemRarityDefinition *GetRarityDefinitionByMapIndex( int nRarityIndex ) const;
@@ -2109,7 +2058,6 @@ private:
 	bool BInitAttributeTypes( CUtlVector<CUtlString> *pVecErrors );
 	bool BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitRarities( KeyValues *pKVRarities, KeyValues *pKVRarityWeights, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitQualities( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitColors( KeyValues *pKVColors, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitEquipRegions( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
@@ -2160,7 +2108,6 @@ private:
 	uint32			m_unMaxLevel;
 
 	// Total value of all the weights of the qualities
-	uint32			m_unSumQualityWeights;
 
 	// Name-to-implementation list of all unique attribute types (ie., "wide strange score").
 	CUtlVector<attr_type_t>								m_vecAttributeTypes;
@@ -2171,7 +2118,6 @@ private:
 	CUtlMap<int, CEconItemRarityDefinition, int >		m_mapRarities;
 
 	// Contains the list of item definitions read in from all data files.
-	CUtlMap<int, CEconItemQualityDefinition, int >		m_mapQualities;
 
 	// Contains the list of item definitions read in from all data files.
 	ItemDefinitionMap_t									m_mapItems;
@@ -2338,18 +2284,6 @@ typedef CSchemaFieldHandle<CEconItemAttributeDefinition>	CSchemaAttributeDefHand
 typedef CSchemaFieldHandle<CEconItemDefinition>				CSchemaItemDefHandle;
 typedef CSchemaFieldHandle<attachedparticlesystem_t>		CSchemaParticleHandle;
 
-
-struct steam_market_gc_identifier_t
-{
-	item_definition_index_t m_unDefIndex;
-	uint8 m_unQuality;
-
-	bool operator<( const struct steam_market_gc_identifier_t& b ) const
-	{
-		return (m_unDefIndex < b.m_unDefIndex)
-			|| ((m_unDefIndex == b.m_unDefIndex) && (m_unQuality < b.m_unQuality));
-	}
-};
 
 // Implementation reliant on earlier class content.
 inline const CEconItemAttributeDefinition *static_attrib_t::GetAttributeDefinition() const
