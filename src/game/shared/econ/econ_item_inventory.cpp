@@ -1855,61 +1855,6 @@ CON_COMMAND_F( item_deleteall, "WARNING: Removes all of the items in your invent
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-int CPlayerInventory::GetRecipeCount() const
-{
-	const CUtlMap<int, CEconCraftingRecipeDefinition *, int>& mapRecipes = ItemSystem()->GetItemSchema()->GetRecipeDefinitionMap();
-
-	return mapRecipes.Count();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-const CEconCraftingRecipeDefinition *CPlayerInventory::GetRecipeDef( int iIndex )
-{
-	if ( !m_pSOCache )
-		return NULL;
-
-	if ( iIndex < 0 || iIndex >= GetRecipeCount() )
-		return NULL;
-
-	const CEconItemSchema::RecipeDefinitionMap_t& mapRecipes = GetItemSchema()->GetRecipeDefinitionMap();
-	
-	// Store off separate index for "number of items iterated over" in case something
-	// deletes from the recipes map out from under us.
-	int j = 0;
-	FOR_EACH_MAP_FAST( mapRecipes, i )
-	{
-		if ( j == iIndex )
-			return mapRecipes[i];
-
-		j++;
-	}
-
-	return NULL;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-const CEconCraftingRecipeDefinition *CPlayerInventory::GetRecipeDefByDefIndex( uint16 iDefIndex )
-{
-	if ( !m_pSOCache )
-		return NULL;
-
-	// check always-known recipes
-	const CUtlMap<int, CEconCraftingRecipeDefinition *, int>& mapRecipes = ItemSystem()->GetItemSchema()->GetRecipeDefinitionMap();
-	int i = mapRecipes.Find( iDefIndex );
-	if ( i != mapRecipes.InvalidIndex() )
-		return mapRecipes[i];
-
-	// there are no more SO recipes
-	return NULL;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 void CEconItemViewHandle::SetItem( CEconItemView* pItem )
 {
 	m_pItem = pItem;
