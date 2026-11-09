@@ -610,9 +610,9 @@ CArmoryPanel *CCharacterInfoPanel::GetArmoryPanel( void )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CCharacterInfoPanel::Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason, int iQuality )
+void CCharacterInfoPanel::Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason )
 {
-	C_CTF_GameStats.Event_ItemTransaction( eventID, item, pszReason, iQuality );
+	C_CTF_GameStats.Event_ItemTransaction( eventID, item, pszReason );
 }
 
 

@@ -1599,7 +1599,7 @@ bool CPlayerInventory::FilloutItemFromEconItem( CEconItemView *pScriptItem, CEco
 		return false;
 	}
 
-	pScriptItem->Init( pEconItem->GetDefinitionIndex(), pEconItem->GetQuality(), pEconItem->GetItemLevel(), pEconItem->GetAccountID() );
+	pScriptItem->Init( pEconItem->GetDefinitionIndex(), pEconItem->GetItemLevel(), pEconItem->GetAccountID() );
 	if ( !pScriptItem->IsValid() )
 		return false;
 

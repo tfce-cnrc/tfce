@@ -41,7 +41,7 @@ void Helper_LaunchPreviewWithPreviewDataBlock( CEconItemPreviewDataBlock const &
 	econItem.DeserializeFromProtoBufItem( protoData.econitem() );
 	
 	CEconItemView itemView;
-	itemView.Init( econItem.GetDefinitionIndex(), econItem.GetQuality(), econItem.GetItemLevel(), econItem.GetAccountID() );
+	itemView.Init( econItem.GetDefinitionIndex(), econItem.GetItemLevel(), econItem.GetAccountID() );
 	itemView.SetNonSOEconItem( &econItem );
 
 	// Inspect weapons that support it
@@ -902,7 +902,7 @@ void CTFItemInspectionPanel::UpdateItemFromControls()
 	uint32 nPaintkitDef = pPaintkitUserData->GetInt( "defindex", 0 );
 
 	CEconItemView tempItem;
-	tempItem.Init( unDefIndex, AE_UNIQUE, AE_USE_SCRIPT_VALUE, true );
+	tempItem.Init( unDefIndex, AE_USE_SCRIPT_VALUE, true );
 
 	// Wear seed
 	char szBuff[ 256 ];

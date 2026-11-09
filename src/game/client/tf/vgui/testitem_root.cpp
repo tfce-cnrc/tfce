@@ -417,13 +417,12 @@ int CTestItemRoot::FindReplaceableItemsForSelectedClass( CUtlVector<item_definit
 
 		// Never show:
 		//	- Hidden items
-		//	- Items that don't have fixed qualities
-		if ( !pDef || pDef->IsHidden() || pDef->GetQuality() == k_unItemQuality_Any )
+		if ( !pDef || pDef->IsHidden() )
 			continue;
 
-		//	- Skip normal quality items
+		//	- Skip stock items
 		//	- Skip items that haven't asked to be shown in the armory
-		if ( pDef->GetQuality() == AE_NORMAL || !pDef->ShouldShowInArmory() )
+		if ( pDef->IsBaseItem() || !pDef->ShouldShowInArmory() )
 			continue;
 
 		// Make sure it's the right type of item

@@ -46,7 +46,7 @@ public:
 	virtual void		SetPreventClosure( bool bPrevent ) = 0;
 
 	// Gamestats access (We should replace these with an Econ Gamestats)
-	virtual void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = NULL, int iQuality = 0 ) = 0;
+	virtual void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = NULL ) = 0;
 	virtual void		SetExperimentValue( uint64 experimentValue ) = 0;
 
 	// When the root UI is closed, send an "EconUIClosed" message to pListener.

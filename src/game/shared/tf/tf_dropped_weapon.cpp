@@ -346,28 +346,16 @@ IMaterial *CTFDroppedWeapon::GetEconWeaponMaterialOverride( int iTeam )
 //-----------------------------------------------------------------------------
 void CTFDroppedWeapon::SetupParticleEffect()
 {
-	attachedparticlesystem_t *pParticleSystem = NULL;
-
-	// do community_sparkle effect if this is a community item?
-	const int iQualityParticleType = m_Item.GetQualityParticleType();
-	if ( iQualityParticleType > 0 )
+	// does this hat even have a particle effect
+	static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
+	uint32 iValue = 0;
+	if ( !m_Item.FindAttribute( pAttrDef_AttachParticleEffect, &iValue ) )
 	{
-		pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( iQualityParticleType );
+		return;
 	}
 
-	if ( !pParticleSystem )
-	{
-		// does this hat even have a particle effect
-		static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
-		uint32 iValue = 0;
-		if ( !m_Item.FindAttribute( pAttrDef_AttachParticleEffect, &iValue ) )
-		{
-			return;
-		}
-
-		const float& value_as_float = (float&)iValue;
-		pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( value_as_float );
-	}
+	const float& value_as_float = (float&)iValue;
+	attachedparticlesystem_t *pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( value_as_float );
 
 	// failed to find any particle effect
 	if ( !pParticleSystem )

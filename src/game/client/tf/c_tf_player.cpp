@@ -2143,7 +2143,8 @@ public:
 EXPOSE_INTERFACE( CProxyModelGlowColor, IMaterialProxy, "ModelGlowColor" IMATERIAL_PROXY_INTERFACE_VERSION );
 
 //-----------------------------------------------------------------------------
-// Purpose: Proxy used to tell the material it's on a community weapon
+// Purpose: Proxy used to tell the material it's on a community weapon. Items have
+//			no community quality anymore, so it's never one. Kept so materials using it load.
 //-----------------------------------------------------------------------------
 class CProxyCommunityWeapon : public CResultProxy
 {
@@ -2151,27 +2152,6 @@ public:
 	void OnBind( void *pC_BaseEntity )
 	{
 		Assert( m_pResult );
-		if ( pC_BaseEntity )
-		{
-			C_BaseEntity *pEntity = BindArgToEntity( pC_BaseEntity );
-			if ( pEntity )
-			{
-				CEconEntity *pItem = dynamic_cast< CEconEntity* >( pEntity );
-				if ( pItem )
-				{
-					CEconItemView *pScriptItem = pItem->GetAttributeContainer()->GetItem();
-					if ( pScriptItem && pScriptItem->GetStaticData() )
-					{
-						if ( pScriptItem->GetItemQuality() == AE_COMMUNITY )
-						{
-							m_pResult->SetIntValue( 1 );
-							return;
-						}
-					}
-				}
-			}
-		}
-
 		m_pResult->SetIntValue( 0 );
 
 		if ( ToolsEnabled() )
@@ -4896,7 +4876,7 @@ void C_TFPlayer::UpdateTauntItem()
 	{
 		if ( m_iTauntItemDefIndex != INVALID_ITEM_DEF_INDEX )
 		{
-			m_TauntEconItemView.Init( m_iTauntItemDefIndex, AE_UNIQUE, 1 );
+			m_TauntEconItemView.Init( m_iTauntItemDefIndex, 1 );
 		}
 		else
 		{

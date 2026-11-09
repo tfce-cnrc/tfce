@@ -292,7 +292,7 @@ void CHudMenuTauntSelection::FindTauntKeyBinding( void )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-extern const char *g_szItemBorders[][5];
+extern const char *g_szItemBorders[5];
 void CHudMenuTauntSelection::UpdateItemModelPanels()
 {
 	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
@@ -314,13 +314,7 @@ void CHudMenuTauntSelection::UpdateItemModelPanels()
 		pItemModelPanel->SetItem( pOwnedItemInSlot );
 		pItemModelPanel->SetNoItemText( "#Hud_Menu_Taunt_NoItem" );
 
-		int iRarity = 0;
-		if ( pOwnedItemInSlot && pOwnedItemInSlot->IsValid() )
-			iRarity = pOwnedItemInSlot->GetItemQuality();
-
-		const char *pszBorder = g_szItemBorders[iRarity][0];
-		
-		IBorder *pBorder = pScheme->GetBorder( pszBorder );
+		IBorder *pBorder = pScheme->GetBorder( g_szItemBorders[0] );
 
 		pItemModelPanel->SetBorder( !bSteamController || i == (m_iSelectedItem - 1) ? pBorder : nullptr );
 
