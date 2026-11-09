@@ -80,7 +80,6 @@ CItemSelectionPanel::CItemSelectionPanel(Panel *parent) : CBaseLoadoutPanel(pare
 
 	m_bShowDuplicates = false;
 	m_bForceBackpack = false;
-	m_pOnlyAllowUniqueQuality = NULL;
 	m_pShowBackpack = NULL;
 	m_pShowSelection = NULL;
 	m_pNextPageButton = NULL;
@@ -122,26 +121,16 @@ void CItemSelectionPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 	LoadControlSettings( GetSchemeFile() );
 
 	m_pNoItemsInSelectionLabel = dynamic_cast<vgui::Label*>( FindChildByName("NoItemsLabel") );
-	m_pOnlyAllowUniqueQuality = dynamic_cast<vgui::CheckButton *>( FindChildByName("OnlyAllowUniqueQuality") );
 	m_pShowBackpack = dynamic_cast<CExButton*>( FindChildByName("ShowBackpack") );
 	m_pShowSelection = dynamic_cast<CExButton*>( FindChildByName("ShowSelection") );
 	m_pNextPageButton = dynamic_cast<CExButton*>( FindChildByName("NextPageButton") );
 	m_pPrevPageButton = dynamic_cast<CExButton*>( FindChildByName("PrevPageButton") );
 	m_pCurPageLabel = dynamic_cast<vgui::Label*>( FindChildByName("CurPageLabel") );
 
-	// Give individual selection panels the ability to specify whether or not they want to show the
-	// checkbox controlling quality filtering. It really only makes sense for things like crafting,
-	// not equipment selection.
-	if ( m_pOnlyAllowUniqueQuality )
+	// TF2's layout has a checkbox for filtering crafting inputs by item quality, which items no longer have
+	if ( vgui::Panel *pQualityFilter = FindChildByName( "OnlyAllowUniqueQuality" ) )
 	{
-		m_pOnlyAllowUniqueQuality->SetVisible( DisplayOnlyAllowUniqueQualityCheckbox() );
-
-		// By default, if the checkbox is visible, it's enabled. Users can disable it manually if
-		// they want to craft potentially-more-valuable items.
-		if ( m_pOnlyAllowUniqueQuality->IsVisible() )
-		{
-			m_pOnlyAllowUniqueQuality->SetSelected( true );
-		}
+		pQualityFilter->SetVisible( false );
 	}
 
 	
@@ -328,15 +317,6 @@ void CItemSelectionPanel::OnCommand( const char *command )
 	}
 
 	BaseClass::OnCommand( command );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CItemSelectionPanel::OnButtonChecked( KeyValues *pData )
-{
-	Assert( reinterpret_cast<vgui::Panel *>( pData->GetPtr("panel") ) == m_pOnlyAllowUniqueQuality );
-	UpdateModelPanels();
 }
 
 //-----------------------------------------------------------------------------
@@ -565,7 +545,7 @@ void CItemSelectionPanel::UpdateDuplicateCounts( void )
 			continue;
 		}
 
-		int iIndex = m_DuplicateCounts.Find( item_stack_type_t( pItem->GetItemDefIndex(), pItem->GetQuality() ) );
+		int iIndex = m_DuplicateCounts.Find( item_stack_type_t( pItem->GetItemDefIndex() ) );
 		if ( iIndex == m_DuplicateCounts.InvalidIndex() || m_DuplicateCounts[iIndex] <= 1 )
 		{
 			m_pDuplicateCountLabels[i]->SetVisible( false );
@@ -852,7 +832,7 @@ CEquippableItemsForSlotGenerator::CEquippableItemsForSlotGenerator( int iClass, 
 	{
 		CEconItemView *pItem = vecItems[i];
 
-		m_DuplicateCountsMap.InsertOrReplace( item_stack_type_t( pItem->GetItemDefIndex(), pItem->GetQuality() ), 1 );
+		m_DuplicateCountsMap.InsertOrReplace( item_stack_type_t( pItem->GetItemDefIndex() ), 1 );
 
 		// The stock item can be customized, so the listed version replaces the base item
 		const bool bIsStockItem = bBaseItemValid && TF_GetDefIndexFromSchemaItemID( pItem->GetItemID() ) == pBaseItem->GetItemDefIndex();
@@ -945,8 +925,6 @@ equip_region_mask_t GenerateEquipRegionConflictMask( int iClass, int iUpToSlot, 
 //-----------------------------------------------------------------------------
 void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 {
-	Assert( !DisplayOnlyAllowUniqueQualityCheckbox() );
-
 	const bool bShowEquippedItemFirst = true;
 
 	CEquippableItemsForSlotGenerator::EquippableResultsVec_t vecDisplayItems;
@@ -1246,7 +1224,7 @@ void CItemCriteriaSelectionPanel::UpdateModelPanelsForSelection( void )
 					continue;
 				}
 
-				item_stack_type_t stackType( iDefIndex, pItemData->GetQuality() );
+				item_stack_type_t stackType( iDefIndex );
 				int iIndex = m_DuplicateCounts.Find( stackType );
 				if ( iIndex == m_DuplicateCounts.InvalidIndex() )
 				{
@@ -1372,10 +1350,6 @@ const char *CCraftingItemSelectionPanel::GetItemNotSelectableReason( const CEcon
 	// Must not be marked no-craft
 	if ( !pItem->IsUsableInCrafting() )
 		return "#Econ_GreyOutReason_ItemNotCraftable";
-
-	// Are we filtering out items of non-unique quality that we might not want to accidentally craft?
-	if ( m_pOnlyAllowUniqueQuality && m_pOnlyAllowUniqueQuality->IsSelected() && pItem->GetQuality() != AE_UNIQUE )
-		return "#Econ_GreyOutReason_ItemSpecialQuality";
 
 	return BaseClass::GetItemNotSelectableReason( pItem );
 }

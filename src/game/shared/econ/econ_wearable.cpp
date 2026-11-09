@@ -836,7 +836,7 @@ void Dbg_TestDynamicWearableGibs( void )
 	pEntity->SetOwnerEntity( pLocalPlayer );
 	pEntity->ChangeTeam( pLocalPlayer->GetTeamNumber() );						// our gibs will match our team; this will probably not be used for anything besides team coloring
 	// Copy the script created item data over
-	pEntity->GetAttributeContainer()->GetItem()->Init( pDefn->GetDefinitionIndex(), pDefn->GetQuality(), pDefn->GetMinLevel(), true );
+	pEntity->GetAttributeContainer()->GetItem()->Init( pDefn->GetDefinitionIndex(), pDefn->GetMinLevel(), true );
 
 	if ( !pEntity->Initialize( false ) )
 	{

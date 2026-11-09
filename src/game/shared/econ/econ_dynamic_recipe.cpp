@@ -71,11 +71,6 @@ bool DefinedItemAttribMatch( const CAttribute_DynamicRecipeComponent& attribValu
 		( attribValue.def_index() != (uint32)pItem->GetItemDefIndex() ) )
 		return false;
 
-	// If the quality flag is set, and the item's quality doesn't match, then not a match
-	if ( ( attribValue.component_flags() & DYNAMIC_RECIPE_FLAG_PARAM_QUALITY_SET ) &&
-		( attribValue.item_quality() != (uint32)pItem->GetQuality() ) )
-		return false;
-
 	// check if we have ALL required attributes
 	if ( attribValue.component_flags() & DYNAMIC_RECIPE_FLAG_PARAM_ATTRIBUTE_SET_ALL )
 	{
@@ -185,34 +180,6 @@ bool DecodeItemFromEncodedAttributeString( const CAttribute_DynamicRecipeCompone
 		pItem->SetDynamicAttributeValue( pAttrDef_ItemNameTextOverride, attrStr );
 	}
 
-	// If the quality flag is set, take the quality
-	if ( attribValue.component_flags() & DYNAMIC_RECIPE_FLAG_PARAM_QUALITY_SET )
-	{
-		pItem->SetQuality( attribValue.item_quality() );
-
-		// If there's no item def set and the quality specified is "unique", we want to be explicit
-		// and have the item description actually say "unique item" so there's no confusion as to what
-		// item quality we want as an input.
-		if ( !( attribValue.component_flags() & DYNAMIC_RECIPE_FLAG_PARAM_ITEM_DEF_SET )
-			&& pItem->GetQuality() == AE_UNIQUE )
-		{
-			CAttribute_String attrStr;
-			attrStr.set_value( "#unique" );
-
-			static CSchemaAttributeDefHandle pAttrDef_QualityTextOverride( "quality text override" );
-			pItem->SetDynamicAttributeValue( pAttrDef_QualityTextOverride, attrStr );
-		}
-	}
-	else
-	{
-		// If no quality was specified, we want to explicity say that we'll accept ANY quality.
-		pItem->SetQuality( AE_UNIQUE );
-		CAttribute_String attrStr;
-		attrStr.set_value( "#TF_QualityText_Any" );
-
-		static CSchemaAttributeDefHandle pAttrDef_QualityTextOverride( "quality text override" );
-		pItem->SetDynamicAttributeValue( pAttrDef_QualityTextOverride, attrStr );
-	}
 	pItem->SetFlags( 0 );
 
 	// Get all the attributes encoded into the attribute

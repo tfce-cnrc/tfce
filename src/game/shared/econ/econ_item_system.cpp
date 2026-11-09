@@ -40,9 +40,6 @@ ConVar item_debug( "item_debug", "0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY )
 ConVar item_debug_validation( "item_debug_validation", "1", FCVAR_REPLICATED | FCVAR_ARCHIVE, "If set, CEconEntity::ValidateEntityAttachedToPlayer behaves as it would in release builds and also allows bot players to take the same code path as real players." );
 #endif
 
-static ConVar item_quality_chance_unique( "item_quality_chance_unique", "0.1", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "Percentage chance that a random item is unique." );
-static ConVar item_quality_chance_rare( "item_quality_chance_rare", "0.5", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "Percentage chance that a random item is a rare." );
-static ConVar item_quality_chance_common( "item_quality_chance_common", "1.0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "Percentage chance that a random item is common." );
 
 
 //-----------------------------------------------------------------------------
@@ -215,7 +212,7 @@ CON_COMMAND_F( item_show_whitelistable_definitions, "Lists the item definitions 
 	FOR_EACH_MAP( mapItemDefs, i )
 	{
 		const CEconItemDefinition *pItemDef = mapItemDefs[i];
-		if ( pItemDef && pItemDef->GetQuality() != AE_NORMAL && !pItemDef->IsHidden() )
+		if ( pItemDef && !pItemDef->IsBaseItem() && !pItemDef->IsHidden() )
 		{
 			Msg("   '%s'\n", pItemDef->GetDefinitionName() );
 		}
@@ -294,21 +291,13 @@ void CEconItemSystem::ParseItemSchemaFile( const char *pFilename )
 //-----------------------------------------------------------------------------
 // Purpose: Generate a random item matching the specified criteria
 //-----------------------------------------------------------------------------
-item_definition_index_t CEconItemSystem::GenerateRandomItem( CItemSelectionCriteria *pCriteria, entityquality_t *outEntityQuality )
+item_definition_index_t CEconItemSystem::GenerateRandomItem( CItemSelectionCriteria *pCriteria )
 {
-	// First, pick a random item quality (use the one passed in first)
-	if ( !pCriteria->BQualitySet() )
-	{
-		pCriteria->SetQuality( GetRandomQualityForItem() );
-	}
-
 	pCriteria->SetIgnoreEnabledFlag( true );
 
 	// Determine which item templates match the criteria
 	CUtlVector<item_definition_index_t> vecMatches;
 	const CEconItemSchema::ItemDefinitionMap_t &mapDefs = m_itemSchema.GetItemDefinitionMap();
-
-HackMakeValidList:
 	FOR_EACH_MAP_FAST( mapDefs, i )
 	{
 		if ( pCriteria->BEvaluate( mapDefs[i] ) )
@@ -320,15 +309,7 @@ HackMakeValidList:
 	// No valid items?
 	int iValidItems = vecMatches.Count();
 	if ( !iValidItems )
-	{
-		// If we were searching for a unique item, drop back to a non-unique
-		if ( pCriteria->GetQuality() == AE_UNIQUE )
-		{
-			pCriteria->SetQuality( GetRandomQualityForItem( true ) );
-			goto HackMakeValidList;
-		}
 		return INVALID_ITEM_DEF_INDEX;
-	}
 
 	// Choose a random match
 	int iChosenIdx = RandomInt( 0, (iValidItems-1) );
@@ -338,45 +319,13 @@ HackMakeValidList:
 	if ( !pItemDef )
 		return INVALID_ITEM_DEF_INDEX;
 
-	// If we haven't specified an entity quality, we want to use the item's specified one
-	if ( pCriteria->GetQuality() == AE_USE_SCRIPT_VALUE )
-	{
-		int32 iScriptQuality = pItemDef->GetQuality();
-		pCriteria->SetQuality( iScriptQuality == AE_UNDEFINED ? GetRandomQualityForItem( true ) : iScriptQuality );
-	}
-
 	// If we haven't specified an item level, we want to use the item's specified one.
 	if ( !pCriteria->BItemLevelSet() )
 	{
 		pCriteria->SetItemLevel( RandomInt( pItemDef->GetMinLevel(), pItemDef->GetMaxLevel() ) );
 	}
 
-	if ( outEntityQuality )
-	{
-		*outEntityQuality = pCriteria->GetQuality();
-	}
 	return iChosenItem;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Return a random quality for the item specified
-//-----------------------------------------------------------------------------
-entityquality_t CEconItemSystem::GetRandomQualityForItem( bool bPreventUnique )
-{
-	// Start on the rarest, and work backwards
-	if ( !bPreventUnique )
-	{
-		if ( RandomFloat(0,1) < item_quality_chance_unique.GetFloat() )
-			return AE_UNIQUE;
-	}
-
-	if ( RandomFloat(0,1) < item_quality_chance_rare.GetFloat() )
-		return AE_RARITY2;
-
-	if ( RandomFloat(0,1) < item_quality_chance_common.GetFloat() )
-		return AE_RARITY1;
-
-	return AE_NORMAL;
 }
 
 static ISteamHTTP *GetISteamHTTP()

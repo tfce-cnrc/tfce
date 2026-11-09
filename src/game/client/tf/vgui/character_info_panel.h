@@ -89,7 +89,7 @@ public:
 	// These are panels that are parented to the root EconUI.
 
 	// Gamestats access
-	virtual void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = NULL, int iQuality = 0 );
+	virtual void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = NULL );
 	virtual void		SetExperimentValue( uint64 experimentValue );
 
 	// Open separate economy panels (they're not parented to the root EconUI)

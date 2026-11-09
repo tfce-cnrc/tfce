@@ -431,7 +431,6 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 					// Create a fake, temp item to show the powerup
 					CEconItemView item;
 					item.SetItemDefIndex( itemDef->GetDefinitionIndex() );
-					item.SetItemQuality( AE_UNIQUE );	// Unique by default
 					item.SetItemLevel( 0 ); // Hide this?
 					item.SetInitialized( true );
 					item.SetItemOriginOverride( kEconItemOrigin_Invalid );

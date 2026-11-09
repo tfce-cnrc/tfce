@@ -200,7 +200,6 @@ public:
 
 	// IEconItemInterface implementation.
 	virtual itemid_t		GetID() const { return GetItemID(); }
-	virtual int32			GetQuality() const;
 	virtual style_index_t	GetStyle() const;
 	virtual uint8			GetFlags() const;
 	virtual eEconItemOrigin GetOrigin() const;
@@ -223,7 +222,7 @@ public:
 
 	// Initialize from the specified data
 	// client will load SO cache as needed
-	void					Init( int iDefIndex, int iQuality, int iLevel, uint32 iAccountID = 0 );
+	void					Init( int iDefIndex, int iLevel, uint32 iAccountID = 0 );
 	void					SetInitialized( bool bInit ) { m_bInitialized = bInit; }
 
 	// Get the static data contained in this item's definition
@@ -248,8 +247,6 @@ public:
 	virtual					item_definition_index_t	GetItemDefIndex( void ) const { return m_iItemDefinitionIndex; }
 
 	// Set & Get the quality & level of this item.
-	void					SetItemQuality( int iQuality ) { m_iEntityQuality = iQuality; MarkDescriptionDirty(); }
-	int						GetItemQuality( void ) const { return m_iEntityQuality; }
 	void					SetItemLevel( uint32 unLevel ) { m_iEntityLevel = unLevel; MarkDescriptionDirty(); }
 	uint32					GetItemLevel( void ) const { return m_iEntityLevel; }
 
@@ -321,7 +318,6 @@ public:
 	equipped_slot_t			GetEquippedPositionForClass( equipped_class_t unClass ) const { return GetSOCData() ? GetSOCData()->GetEquippedPositionForClass( unClass ) : INVALID_EQUIPPED_SLOT; }
 
 	// Attached particle systems
-	int						GetQualityParticleType() const;
 
 	int						GetSkin( int iTeam, bool bViewmodel = false ) const;
 
@@ -361,7 +357,6 @@ protected:
 	CNetworkVar( item_definition_index_t,	m_iItemDefinitionIndex );	
 
 	// The quality of this item.
-	CNetworkVar( int,		m_iEntityQuality );
 
 	// The level of this item.
 	CNetworkVar( uint32,	m_iEntityLevel );

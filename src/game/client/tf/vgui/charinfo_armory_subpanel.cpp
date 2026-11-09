@@ -228,7 +228,7 @@ void CArmoryPanel::JumpToItem( int iItemDef, armory_filters_t nFilter )
 			}
 
 			// If the item specified is a stock item, find the upgradeable version of it instead
-			else if ( pDef->GetQuality() == AE_NORMAL )
+			else if ( pDef->IsBaseItem() )
 			{
 				// Prepend the upgradeable string 
 				char szTmpName[256];
@@ -517,10 +517,9 @@ void CArmoryPanel::SetFilterTo( int iItemDef, armory_filters_t nFilter )
 
 			// Never show:
 			//	- Hidden items
-			//	- Items that don't have fixed qualities
-			//	- Normal quality items
+			//	- Stock items
 			//	- Items that haven't asked to be shown
-			if ( pDef->IsHidden() || pDef->GetQuality() == k_unItemQuality_Any || pDef->GetQuality() == AE_NORMAL || !pDef->ShouldShowInArmory() )
+			if ( pDef->IsHidden() || pDef->IsBaseItem() || !pDef->ShouldShowInArmory() )
 				continue;
 
 #ifdef DEBUG
@@ -694,7 +693,7 @@ void CArmoryPanel::UpdateItemList( void )
 			continue;
 		}
 
-		pItemData->Init( m_FilteredItemList[iItemPos], AE_USE_SCRIPT_VALUE, AE_USE_SCRIPT_VALUE, true );
+		pItemData->Init( m_FilteredItemList[iItemPos], AE_USE_SCRIPT_VALUE, true );
 		m_pThumbnailModelPanels[i]->SetItem( pItemData );
 		m_pThumbnailModelPanels[i]->SetVisible( true );
 	}
@@ -881,7 +880,7 @@ void CArmoryPanel::SetSelectedItem( CEconItemView* newItem )
 void CArmoryPanel::SetSelectedItem( int newIndex )
 {
 	m_PreviousItem = m_SelectedItem;
-	m_SelectedItem.Init( newIndex, AE_USE_SCRIPT_VALUE, AE_USE_SCRIPT_VALUE, true );
+	m_SelectedItem.Init( newIndex, AE_USE_SCRIPT_VALUE, true );
 	m_SelectedItem.SetClientItemFlags( kEconItemFlagClient_Preview );
 
 	if ( m_bEventLogging && m_SelectedItem.IsValid() && m_SelectedItem != m_PreviousItem )

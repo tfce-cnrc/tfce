@@ -32,14 +32,13 @@ class CItemModelPanel;
 //-----------------------------------------------------------------------------
 struct item_stack_type_t
 {
-	item_stack_type_t() : m_nDefIndex( INVALID_ITEM_DEF_INDEX ), m_nQuality( (uint8)-1 ) { }
-	item_stack_type_t( item_definition_index_t nDefIndex, uint8 nQuality ) : m_nDefIndex( nDefIndex ), m_nQuality( nQuality ) { }
+	item_stack_type_t() : m_nDefIndex( INVALID_ITEM_DEF_INDEX ) { }
+	item_stack_type_t( item_definition_index_t nDefIndex ) : m_nDefIndex( nDefIndex ) { }
 
-	bool operator<( const item_stack_type_t& other ) const { return m_nDefIndex < other.m_nDefIndex || m_nQuality < other.m_nQuality; }
-	bool operator==( const item_stack_type_t& other ) const { return m_nDefIndex == other.m_nDefIndex && m_nQuality == other.m_nQuality; }
+	bool operator<( const item_stack_type_t& other ) const { return m_nDefIndex < other.m_nDefIndex; }
+	bool operator==( const item_stack_type_t& other ) const { return m_nDefIndex == other.m_nDefIndex; }
 
 	item_definition_index_t m_nDefIndex;
-	uint8 m_nQuality;
 };
 
 class CItemSelectionPanel : public CBaseLoadoutPanel
@@ -60,7 +59,6 @@ public:
 	virtual void OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
 	virtual void OnKeyCodeReleased( vgui::KeyCode code ) OVERRIDE;
 	virtual void OnKeyCodeTyped( vgui::KeyCode code) OVERRIDE;
-	MESSAGE_FUNC_PARAMS( OnButtonChecked, "CheckButtonChecked", pData );
 
 	virtual int	 GetNumItemPanels( void ) { return m_bShowingEntireBackpack ? BACKPACK_SLOTS_PER_PAGE : SELECTION_DISPLAY_SLOTS_PER_PAGE; };
 	virtual void PositionItemPanel( CItemModelPanel *pPanel, int iIndex );
@@ -94,8 +92,6 @@ public:
 	void NotifySelectionReturned( CItemModelPanel *pItemPanel );
 	void SetCaller( Panel* pCaller ) { m_pCaller = pCaller; }
 
-	virtual bool	DisplayOnlyAllowUniqueQualityCheckbox() const { return false; }
-
 protected:
 	void	PostMessageSelectionReturned( itemid_t ulItemID );
 
@@ -103,7 +99,6 @@ protected:
 
 	KeyValues						*m_pSelectionItemModelPanelKVs;
 	KeyValues						*m_pDuplicateLabelKVs;
-	vgui::CheckButton				*m_pOnlyAllowUniqueQuality;
 	CExButton						*m_pShowBackpack;
 	CExButton						*m_pShowSelection;
 	bool							m_bForceBackpack;
@@ -195,8 +190,6 @@ public:
 	virtual bool	ShouldDeleteOnClose( void ) { return false; }
 
 	void			UpdateOnShow( const CItemSelectionCriteria *pCriteria, bool bForceBackpack, itemid_t pExceptions[] = NULL, int iNumExceptions = 0 );
-
-	virtual bool	DisplayOnlyAllowUniqueQualityCheckbox() const { return true; }
 };
 
 //-----------------------------------------------------------------------------

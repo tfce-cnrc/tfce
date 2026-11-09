@@ -313,8 +313,6 @@ public:
 	uint32 GetItemLevel() const { return m_unLevel; }
 	void SetItemLevel( uint32 unItemLevel ) { m_unLevel = unItemLevel; }
 
-	int32 GetQuality() const { return m_nQuality; }
-	void SetQuality( int32 nQuality ) { m_nQuality = nQuality; }
 
 	uint32 GetInventoryToken() const { return m_unInventory; }
 	void SetInventoryToken( uint32 unToken ) { m_unInventory = unToken; }
@@ -548,7 +546,6 @@ public:
 	uint32 m_unInventory;					// App managed int representing inventory placement
 	item_definition_index_t m_unDefIndex;	// Item definition index
 	uint8 m_unLevel;						// Item Level
-	uint8 m_nQuality;						// Item quality (rarity)
 	uint8 m_unFlags;						// Flags
 	uint8 m_unOrigin;						// Origin (eEconItemOrigin)
 	style_index_t m_unStyle;				// Style

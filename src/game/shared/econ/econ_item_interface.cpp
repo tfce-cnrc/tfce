@@ -123,10 +123,6 @@ bool IEconItemInterface::IsPermanentlyUntradable() const
 	if ( IsTemporaryItem() )
 		return true;
 
-	// certain quality levels are not tradable
-	if ( GetQuality() >= AE_COMMUNITY && GetQuality() <= AE_SELFMADE )
-		return true;
-
 	// explicitly marked cannot trade?
 	if ( ( kEconItemFlag_CannotTrade & GetFlags() ) != 0 )
 		return true;
@@ -251,10 +247,6 @@ bool IEconItemInterface::IsUsableInCrafting() const
 		break;
 	}
 
-	// certain quality levels are not craftable
-	if ( GetQuality() >= AE_COMMUNITY && GetQuality() <= AE_SELFMADE )
-		return false;
-
 	return true;
 }
 
@@ -294,17 +286,6 @@ bool IEconItemInterface::IsMarketable() const
 
 		// All crates are listable. Anything with the "decodable" flag is considered a crate.
 		if ( (pItemDef->GetCapabilities() & ITEM_CAP_DECODABLE) != 0 )
-			return true;
-
-		// Genuine-quality items come from time-limited purchase promos and are listable. Vintage
-		// items are from one-time transitions and are all finite quality. Haunted quality items are
-		// TF-Halloween-event specific. Some of the older haunted items didn't generate revenue, but
-		// the content is all old and there seems to be little harm in letting it be listed. The
-		// haunted items from 2013 all come from crates, which means they all generated revenue.
-		// Collectors items are created from a finite set of recipes.
-		// Paintkit Weapons are from cases or operations
-		if ( GetQuality() == AE_RARITY1 || GetQuality() == AE_VINTAGE || GetQuality() == AE_HAUNTED
-			|| GetQuality() == AE_COLLECTORS || GetQuality() == AE_PAINTKITWEAPON )
 			return true;
 
 		// All festive items are from time-limited holiday crates and are listable. This code seems
@@ -350,10 +331,6 @@ bool IEconItemInterface::IsMarketable() const
 		// Allow the Giving items (not a wrapped_gift but a gift, ie Secret Saxton, Pile O Gifts, Pallet of Keys)
 		const CEconTool_Gift *pEconToolGift = pItemDef->GetTypedEconTool<CEconTool_Gift>();
 		if ( pEconToolGift )
-			return true;
-
-		// Unusual Cosmetics and Taunts
-		if ( GetQuality() == AE_UNUSUAL && ( GetItemDefinition()->GetLoadoutSlot( 0 ) == LOADOUT_POSITION_MISC || GetItemDefinition()->GetLoadoutSlot( 0 ) == LOADOUT_POSITION_TAUNT ) )
 			return true;
 
 		// Strange items.  Dont just check for strange quality, actually check for a strange attribute.
@@ -407,43 +384,8 @@ uint8 IEconItemInterface::GetRarity() const
 	if ( pRarityItemDef )
 		return pRarityItemDef->GetRarity();
 
-	return AE_UNIQUE;
+	return k_unItemRarity_Any;
 }
-
-EEconItemQuality IEconItemInterface::GetMarketQuality() const
-{
-	const bool bIsPaintkit = GetPaintKitDefIndex( this );
-	// Paintkits need to do some special checks.  Everything else can
-	// just return the regular GetQuality()
-	if ( !bIsPaintkit )
-	{
-		return (EEconItemQuality)GetQuality();
-	}
-
-	// Paintkit items need to return AE_PAINTKITWEAPON if they're not
-	// Self-Made, Unusual, or Strange.
-	//
-	if ( GetQuality() == AE_SELFMADE )
-	{
-		return AE_SELFMADE;
-	}
-
-	// Unusual is more valuable than Strange, so check it first
-	if ( BIsUnusual() )
-	{
-		return AE_UNUSUAL;
-	}
-	
-	if ( BIsStrange() )
-	{
-		return AE_STRANGE;
-	}
-
-	// By default, return AE_PAINTKITWEAPON, regardless of what our item
-	// actually has set.
-	return AE_PAINTKITWEAPON;
-}
-
 
 bool IEconItemInterface::BIsStrange() const
 {

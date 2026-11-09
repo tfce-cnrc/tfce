@@ -184,7 +184,6 @@ BEGIN_NETWORK_TABLE_NOBASE( CEconItemView, DT_ScriptCreatedItem )
 	SendPropInt( SENDINFO( m_iItemIDHigh ), 32, SPROP_UNSIGNED ),
 	SendPropInt( SENDINFO( m_iItemIDLow ), 32, SPROP_UNSIGNED ),
 	SendPropInt( SENDINFO( m_iAccountID ), 32, SPROP_UNSIGNED ),
-	SendPropInt( SENDINFO( m_iEntityQuality ), 5 ),
 	SendPropBool( SENDINFO( m_bInitialized ) ),
 	SendPropBool( SENDINFO( m_bOnlyIterateItemViewAttributes) ),
 	SendPropDataTable(SENDINFO_DT(m_AttributeList), &REFERENCE_SEND_TABLE(DT_AttributeList)),
@@ -197,7 +196,6 @@ BEGIN_NETWORK_TABLE_NOBASE( CEconItemView, DT_ScriptCreatedItem )
 	RecvPropInt( RECVINFO( m_iItemIDHigh ) ),
 	RecvPropInt( RECVINFO( m_iItemIDLow ) ),
 	RecvPropInt( RECVINFO( m_iAccountID ) ),
-	RecvPropInt( RECVINFO( m_iEntityQuality ) ),
 	RecvPropBool( RECVINFO( m_bInitialized ) ),
 	RecvPropBool( RECVINFO( m_bOnlyIterateItemViewAttributes ) ),
 	RecvPropDataTable(RECVINFO_DT(m_AttributeList), 0, &REFERENCE_RECV_TABLE(DT_AttributeList)),
@@ -208,7 +206,6 @@ END_NETWORK_TABLE()
 
 BEGIN_DATADESC_NO_BASE( CEconItemView )
 	DEFINE_FIELD( m_iItemDefinitionIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( m_iEntityQuality, FIELD_INTEGER ),
 	DEFINE_FIELD( m_iEntityLevel, FIELD_INTEGER ),
 	DEFINE_FIELD( m_iItemID, FIELD_INTEGER ),
 	//	DEFINE_FIELD( m_wszItemName, FIELD_STRING ),		Regenerated post-save
@@ -228,7 +225,6 @@ END_DATADESC()
 CEconItemView::CEconItemView( void )
 {
 	m_iItemDefinitionIndex = INVALID_ITEM_DEF_INDEX;
-	m_iEntityQuality = (int)AE_UNDEFINED;
 	m_iEntityLevel = 0;
 	SetItemID( INVALID_ITEM_ID );
 	m_iInventoryPosition = 0;
@@ -310,7 +306,7 @@ CEconItemView::CEconItemView( const CEconItemView &src )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CEconItemView::Init( int iDefIndex, int iQuality, int iLevel, uint32 iAccountID )
+void CEconItemView::Init( int iDefIndex, int iLevel, uint32 iAccountID )
 {
 	m_AttributeList.Init();
 	m_NetworkedDynamicAttributesForDemos.Init();
@@ -327,26 +323,6 @@ void CEconItemView::Init( int iDefIndex, int iQuality, int iLevel, uint32 iAccou
 	m_bInitialized = true;
 	m_iAccountID = iAccountID;
 
-	if ( iQuality == AE_USE_SCRIPT_VALUE )
-	{
-		m_iEntityQuality = pData->GetQuality();
-
-		// Kyle says: this is a horrible hack because AE_UNDEFINED will get stuffed into a uint8 when
-		// loaded into the item definition, but then read back out into a regular int here.
-		if ( m_iEntityQuality == (uint8)AE_UNDEFINED )
-		{
-			m_iEntityQuality = (int)AE_NORMAL;
-		}
-	}
-	else if ( iQuality == k_unItemQuality_Any )
-	{
-		m_iEntityQuality = (int)AE_RARITY1;
-	}
-	else
-	{
-		m_iEntityQuality = iQuality;
-	}
-
 	if ( iLevel == AE_USE_SCRIPT_VALUE )
 	{
 		m_iEntityLevel = pData->RollItemLevel();
@@ -356,7 +332,7 @@ void CEconItemView::Init( int iDefIndex, int iQuality, int iLevel, uint32 iAccou
 		m_iEntityLevel = iLevel;
 	}
 
-	// We made changes to quality, level, etc. so mark the description as dirty.
+	// We made changes to level, etc. so mark the description as dirty.
 	MarkDescriptionDirty();
 }
 
@@ -366,7 +342,6 @@ void CEconItemView::Init( int iDefIndex, int iQuality, int iLevel, uint32 iAccou
 CEconItemView& CEconItemView::operator=( const CEconItemView& src )
 {
 	m_iItemDefinitionIndex = src.m_iItemDefinitionIndex;
-	m_iEntityQuality = src.m_iEntityQuality;
 	m_iEntityLevel = src.m_iEntityLevel;
 	SetItemID( src.GetItemID() );
 	m_iInventoryPosition = src.m_iInventoryPosition;
@@ -437,22 +412,6 @@ GameItemDefinition_t *CEconItemView::GetStaticData( void ) const
 	AssertMsg( pRet == pTypedRet, "Item definition of inappropriate type." );
 
 	return pTypedRet;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-int32 CEconItemView::GetQuality() const
-{
-	return GetSOCData()
-		 ? GetSOCData()->GetQuality()
-#ifdef TF_CLIENT_DLL
-		 : GetFlags() & kEconItemFlagClient_StoreItem
-		 ? AE_UNIQUE
-#endif
-		 : GetOrigin() != kEconItemOrigin_Invalid
-		 ? GetItemQuality()
-		 : AE_NORMAL;
 }
 
 //-----------------------------------------------------------------------------
@@ -1039,23 +998,6 @@ const char *CEconItemView::GetVisionFilteredDisplayModel() const
 		return NULL;
 
 	return pData->GetVisionFilteredDisplayModel();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-int CEconItemView::GetQualityParticleType() const
-{
-	static CSchemaParticleHandle pSparkleSystem( "community_sparkle" );
-	
-	CEconItem* pItem = GetSOCData();
-	if ( !pItem )
-		return 0;
-
-	if( GetSOCData()->GetQuality() == AE_SELFMADE || GetSOCData()->GetQuality() == AE_COMMUNITY )
-		return pSparkleSystem ? pSparkleSystem->nSystemID : 0;
-	else
-		return 0;
 }
 
 //-----------------------------------------------------------------------------

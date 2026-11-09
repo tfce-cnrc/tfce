@@ -137,10 +137,9 @@ public:
 class TF_Gamestats_ItemTransactionEvent : public TF_Gamestats_ItemEvent
 {
 public:
-	TF_Gamestats_ItemTransactionEvent( int in_eventNum, CEconItemView* in_item, const char* in_reason, int in_quality );
+	TF_Gamestats_ItemTransactionEvent( int in_eventNum, CEconItemView* in_item, const char* in_reason );
 
 	const char* reason;
-	int itemQuality;
 };
 
 // Trade Usage Tracking
@@ -200,7 +199,7 @@ public:
 	virtual void Event_PlayerFiredWeapon( C_TFPlayer *pPlayer, bool bCritical );
 	virtual void Event_Catalog( int eventID, const char* filter=NULL, CEconItemView* item=NULL );
 	virtual void Event_Crafting( int eventID, CEconItemView* item=NULL, int numAttempts=0, int recipeFound=0 );
-	virtual void Event_ItemTransaction( int eventID, CEconItemView* item, const char* pszReason=NULL, int iQuality=0 );
+	virtual void Event_ItemTransaction( int eventID, CEconItemView* item, const char* pszReason=NULL );
 	virtual void Event_Trading( int eventID, CEconItemView* item=NULL, bool localPlayerIsPartyA=false,
 		uint64 steamIDPartyA=0, uint64 steamIDPartyB=0, int iTradeRequests=0, int iTradeAttempts=0 );
 	virtual void Event_Trading( int eventID, uint64 steamIDRequested=0, int iTradeRequests=0, int iTradeAttempts=0 );

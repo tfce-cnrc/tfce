@@ -156,14 +156,6 @@ bool CEconTool_GiftWrap::CanApplyTo( const IEconItemInterface *pTool, const IEco
 	Assert( pTool );
 	Assert( pToolSubject );
 
-	if ( pToolSubject->GetQuality() == AE_SELFMADE ||
-		 pToolSubject->GetQuality() == AE_COMMUNITY ||
-		 pToolSubject->GetQuality() == AE_CUSTOMIZED ||
-		 pToolSubject->GetQuality() == AE_NORMAL )
-	{
-		return false;
-	}
-
 	// If an item is currently trade restricted, other flags don't matter (I think).
 	if ( ( pToolSubject->GetUntradabilityFlags() & k_Untradability_Temporary ) != 0 )
 		return false;
@@ -532,7 +524,6 @@ CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::CBaseRecipeComponent( bool bI
 	, m_flChanceOfApplying( 1.f )
 	, m_pParent( pParent )
 	, m_flTotalWeights( 0.f )
-	, m_eQuality( AE_UNDEFINED )
 	, m_attributesMatchingType( ATTRIBUTES_MATCH_NONE )
 {}
 
@@ -617,12 +608,6 @@ bool CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentDefinedItem::BFinishIni
 		bAnyDataSet = true;
 	}
 	else if ( BStringsEqual( m_strName, m_pszUseParentNameIdentifier ) || GetItemSchema()->GetItemDefinitionByName( m_strName ) )
-	{
-		bAnyDataSet = true;
-	}
-
-	// Quality?
-	if ( m_eQuality != AE_UNDEFINED )
 	{
 		bAnyDataSet = true;
 	}
@@ -850,15 +835,6 @@ bool CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::ParseComponents( KeyValu
 //-----------------------------------------------------------------------------
 bool CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors )
 {
-	// Get the quality string
-	const char* pszQuality = pKV->GetString( "quality", NULL );
-	if ( pszQuality )
-	{
-		// Convert the quality string to a item quality
-		m_eQuality = EconQuality_GetQualityFromString( pszQuality );
-		SCHEMA_INIT_CHECK( m_eQuality != AE_UNDEFINED, "Invalid item quality \"%s\" specified for component \"%s\"", pszQuality, m_strName.Get() );
-	}
-
 	const char* pszAttributesMatchingType = pKV->GetString( "attributes_matching_type", NULL );
 	if ( pszAttributesMatchingType )
 	{
@@ -1081,10 +1057,6 @@ bool CEconTool_Unusualifier::CanApplyTo( const IEconItemInterface *pTool, const 
 	Assert( pTool );
 	Assert( pToolSubject );
 
-	// don't stomp item that's already unusual
-	if ( pToolSubject->GetQuality() == AE_UNUSUAL )
-		return false;
-
 	// Default rules
 	return CEconTool_Xifier::CanApplyTo( pTool, pToolSubject );
 }
@@ -1204,13 +1176,6 @@ bool CEconTool_ClassTransmogrifier::CanApplyTo( const IEconItemInterface *pTool,
 	// Abort if we're trying to apply to a base item.
 	if ( pSubjectItemDef->IsBaseItem() )
 		return false;
-
-	// Abort if we're trying to apply to a Self-Made or Community item
-	if ( pToolSubject->GetQuality() == AE_SELFMADE ||
-		 pToolSubject->GetQuality() == AE_COMMUNITY )
-	{
-		return false;
-	}
 
 	// Abort if we somehow got here before we know what class we were trying to produce items for.
 	if ( m_iClass <= 0 || m_iClass >= LOADOUT_COUNT )
@@ -1341,7 +1306,7 @@ bool CEconTool_DuckToken::CanApplyTo( const IEconItemInterface *pTool, const IEc
 		return false;
 
 	// We are targetting the "Upgradeable" version of a base item and not a base item itself
-	if ( pToolSubjectDef->IsBaseItem() || pToolSubjectDef->IsHidden() || pToolSubjectDef->GetQuality() == AE_NORMAL || Q_strnicmp( pToolSubjectDef->GetDefinitionName(), "Upgradeable ", 12 ) )
+	if ( pToolSubjectDef->IsBaseItem() || pToolSubjectDef->IsHidden() || Q_strnicmp( pToolSubjectDef->GetDefinitionName(), "Upgradeable ", 12 ) )
 		return false;
 
 	return ToolCanApplyToDefinition( pToolDef, pToolSubjectDef );

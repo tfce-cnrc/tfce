@@ -349,12 +349,11 @@ void CTFItemCardPanel::UpdateDescription()
 	// If we dont have a rarity, then we assume we're an "old" item.
 	if ( !GetItemSchema()->GetRarityColor(pItemDef->GetRarity() ) )
 	{
-		// Items have no quality, so names share one color
-		const char *pszQualityColorString = EconQuality_GetColorString( AE_UNIQUE );
-		if ( m_pItem->IsValid() && pszQualityColorString )
+		// Item names share one color
+		if ( m_pItem->IsValid() )
 		{
 			IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
-			Color colorName = pScheme->GetColor( pszQualityColorString, Color( 0, 255, 0, 255 ) );
+			Color colorName = pScheme->GetColor( "QualityColorUnique", Color( 0, 255, 0, 255 ) );
 			m_pItemName->SetFgColor( colorName );
 		}
 	}

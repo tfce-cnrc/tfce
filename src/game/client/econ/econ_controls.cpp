@@ -1271,7 +1271,7 @@ void CEconItemDetailsRichText::DataText_AppendToolUsage( const CEconItemDefiniti
 		{
 			// we need an econ item view here for just the item name
 			CEconItemView tmpTool;
-			tmpTool.Init( m_ToolList[i], AE_USE_SCRIPT_VALUE, AE_USE_SCRIPT_VALUE, true );
+			tmpTool.Init( m_ToolList[i], AE_USE_SCRIPT_VALUE, true );
 
 			InsertItemLink( tmpTool.GetItemName(), pToolDef->GetDefinitionIndex() );
 		}
@@ -1421,7 +1421,7 @@ void CEconItemDetailsRichText::DataText_AppendBundleData( const CEconItemDefinit
 			}
 
 			CEconItemView bundleItemData;
-			bundleItemData.Init( pBundledItem->GetDefinitionIndex(), AE_UNIQUE, AE_USE_SCRIPT_VALUE, true );
+			bundleItemData.Init( pBundledItem->GetDefinitionIndex(), AE_USE_SCRIPT_VALUE, true );
 
 			InsertItemLink( bundleItemData.GetItemName(), bundleItemData.GetItemDefIndex() );
 		}

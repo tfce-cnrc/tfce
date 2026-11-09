@@ -1057,9 +1057,9 @@ TF_Gamestats_CraftingEvent::TF_Gamestats_CraftingEvent( int in_eventNum, CEconIt
 //----------------------------------------------------------------------------
 // Purpose: Records a general item transaction event.
 //-----------------------------------------------------------------------------
-void C_CTFGameStats::Event_ItemTransaction( int eventID, CEconItemView* item, const char* pszReason, int iQuality )
+void C_CTFGameStats::Event_ItemTransaction( int eventID, CEconItemView* item, const char* pszReason )
 {
-	TF_Gamestats_ItemTransactionEvent event( eventID, item, pszReason, iQuality );
+	TF_Gamestats_ItemTransactionEvent event( eventID, item, pszReason );
 	m_vecItemTransactionEvents.AddToTail( event );
 
 	KeyValues* pKVData = new KeyValues( "TF2ClientItemTransactionEvents" );
@@ -1084,40 +1084,16 @@ void C_CTFGameStats::Event_ItemTransaction( int eventID, CEconItemView* item, co
 		pKVData->SetString( "ItemTransReasonID", event.reason );
 	}
 
-	if ( event.itemQuality > 0 )
-	{
-		pKVData->SetInt( "ItemQuality", event.itemQuality );
-	}
-
 	GetSteamWorksSGameStatsUploader().AddStatsForUpload( pKVData );
 }
 
 //-----------------------------------------------------------------------------
 // Purpose: Transaction event recorder.
 //-----------------------------------------------------------------------------
-TF_Gamestats_ItemTransactionEvent::TF_Gamestats_ItemTransactionEvent( int in_eventNum, CEconItemView* in_item, const char* in_reason, int in_quality )
+TF_Gamestats_ItemTransactionEvent::TF_Gamestats_ItemTransactionEvent( int in_eventNum, CEconItemView* in_item, const char* in_reason )
 : TF_Gamestats_ItemEvent( in_eventNum, in_item )
 {
-	static CSchemaAttributeDefHandle pAttrDef_SupplyCrateSeries( "set supply crate series" );
-
 	reason = in_reason;
-	if ( in_item )
-	{
-		itemQuality = in_item->GetItemQuality();
-
-		// If this is a crate, quality is the series.
-		float fSeries;
-		if ( FindAttribute_UnsafeBitwiseCast<attrib_value_t>( in_item, pAttrDef_SupplyCrateSeries, &fSeries ) )
-		{
-			in_quality = fSeries;
-		}
-	}
-
-	if ( in_quality > 0 )
-	{
-		// For crates, indicates the series.
-		itemQuality = in_quality;
-	}
 }
 
 void C_CTFGameStats::Event_Trading( TF_Gamestats_TradeEvent& event )
