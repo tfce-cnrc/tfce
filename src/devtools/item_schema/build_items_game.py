@@ -115,12 +115,14 @@ COSMETIC_ATTRIBUTES = {
 }
 
 # Top-level sections nothing reads, or that only served crafting, crates, the store,
-# the market, strange tracking, quests, matchmaking and the War
+# the market, strange tracking, quests, matchmaking, the War, and item qualities and
+# grades (the attribute colors they used are built into the game)
 REMOVED_SECTIONS = (
 	'quest_objective_conditions', 'mvm_tours', 'matchmaking_categories', 'maps', 'war_definitions',
 	'recipes', 'steam_packages', 'community_market_item_remaps', 'item_series_types', 'item_levels',
 	'kill_eater_score_types', 'string_lookups', 'operations', 'client_loot_lists', 'revolving_loot_lists',
 	'lootlist_job_template_definitions', 'random_attribute_templates', 'item_criteria_templates',
+	'qualities', 'colors', 'rarities',
 )
 
 # Sections that name items, from which entries naming removed items are cut
@@ -156,7 +158,7 @@ REMOVED_ITEM_KEYS = {
 	'forced_item_quality', 'store_remap', 'import_from', 'database_audit_table', 'chance_restricted',
 	'disable_backpack_inspect', 'xifier_class_remap', 'base_item_name', 'class_token_id', 'slot_token_id', 'bundle',
 	'is_pack_bundle', 'map_name', 'event_desc_footer', 'loot_list_rare_item_footer', 'expiration_date',
-	'min_ilevel', 'max_ilevel',
+	'min_ilevel', 'max_ilevel', 'item_quality', 'item_rarity',
 	# Only read by the workshop importer, which isn't built
 	'qc_template', 'public_prefab', 'import_name', 'triangle_budget_lod*',
 }
@@ -175,7 +177,7 @@ REMOVED_ATTRIBUTES = (
 	'loot rarity', 'elevate quality', 'elevate to unusual if applicable', 'force level display',
 	'merasmus hat level display ONLY', 'quest earned *', 'duel loser account id', 'items traded in for',
 	'collection bits DEPRECATED', 'Halloween Spellbook Page: *', 'spellbook page attr id', 'decoded by itemdefindex',
-	'cosmetic_allow_inspect',
+	'cosmetic_allow_inspect', 'quality text override',
 )
 
 # Attributes of removed systems that code still names. Their definitions are kept so
@@ -409,6 +411,16 @@ def is_unused_item( schema, defindex ):
 	if name.startswith( REMOVED_ITEM_NAME_PREFIXES ) or any( part in name for part in REMOVED_ITEM_NAME_PARTS ):
 		return True
 	return schema.is_weapon( defindex ) and name.startswith( REMOVED_WEAPON_NAME_PREFIXES )
+
+
+def check_stock_items( schema ):
+	"""The Catalog used to hide items of Normal quality and now hides base items instead.
+	Stops if that would show an item the Catalog hid before."""
+	newly_shown = [ d for d, item in schema.items.items()
+		if item.get( 'item_quality', 'normal' ) == 'normal' and not schema.is_base_item( d )
+		and item.get( 'show_in_armory' ) == '1' and item.get( 'hidden' ) != '1' ]
+	if newly_shown:
+		sys.exit( 'Items of Normal quality would now show in the Catalog: ' + ', '.join( schema.name( d ) for d in sorted( newly_shown ) ) )
 
 
 def find_unused_items( schema, kept_names ):
@@ -713,6 +725,8 @@ def main():
 	newline = '\r\n' if '\r\n' in text else '\n'
 	schema = Schema( parse_keyvalues( text ) )
 
+	check_stock_items( schema )
+
 	removed = find_reissued( schema, os.path.join( args.tf, 'resource', 'tf_english.txt' ) )
 	variants = build_style_variants( schema, set( removed ) )
 	unselectable = build_unselectable( schema, set( removed ) )
@@ -775,6 +789,9 @@ def main():
 		node = schema.item_nodes[ defindex ]
 		prefabs = node.find( 'prefab' )
 		strip_item_keys( cutter, schema, node, schema.resolve( { 'prefab': prefabs.value } ) if prefabs is not None else {}, removed_names )
+	default_item = schema.items_node.find( 'default' )
+	if default_item is not None:
+		strip_item_keys( cutter, schema, default_item, {}, removed_names )
 
 	item_sets = schema.root.find( 'item_sets' )
 	for item_set in ( item_sets.children if item_sets is not None else [] ):
