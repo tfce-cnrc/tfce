@@ -71,69 +71,36 @@ bool EconWear_IsValidValue( int nWear )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: VGUI scheme color names for attribute and description lines, by attrib_colors_t
 //-----------------------------------------------------------------------------
-CSchemaColorDefHandle g_AttribColorDefs[] =
+static const char *g_szAttribColorNames[] =
 {
-	CSchemaColorDefHandle( "desc_level" ),				// ATTRIB_COL_LEVEL
-	CSchemaColorDefHandle( "desc_attrib_neutral" ),		// ATTRIB_COL_NEUTRAL
-	CSchemaColorDefHandle( "desc_attrib_positive" ),	// ATTRIB_COL_POSITIVE
-	CSchemaColorDefHandle( "desc_attrib_negative" ),	// ATTRIB_COL_NEGATIVE
-	CSchemaColorDefHandle( "desc_itemset_name" ),		// ATTRIB_COL_ITEMSET_NAME
-	CSchemaColorDefHandle( "desc_itemset_equipped" ),	// ATTRIB_COL_ITEMSET_EQUIPPED
-	CSchemaColorDefHandle( "desc_itemset_missing" ),	// ATTRIB_COL_ITEMSET_MISSING
-	CSchemaColorDefHandle( "desc_bundle" ),				// ATTRIB_COL_BUNDLE_ITEM
-	CSchemaColorDefHandle( "desc_limited_use" ),		// ATTRIB_COL_LIMITED_USE
-	CSchemaColorDefHandle( "desc_flags" ),				// ATTRIB_COL_component_flags
-	CSchemaColorDefHandle( "desc_limited_quantity" ),	// ATTRIB_COL_LIMITED_QUANTITY
-
-	CSchemaColorDefHandle( "desc_default" ),			// ATTRIB_COL_RARITY_DEFAULT
-	CSchemaColorDefHandle( "desc_common" ),				// ATTRIB_COL_RARITY_COMMON
-	CSchemaColorDefHandle( "desc_uncommon" ),			// ATTRIB_COL_RARITY_UNCOMMON
-	CSchemaColorDefHandle( "desc_rare" ),				// ATTRIB_COL_RARITY_RARE
-	CSchemaColorDefHandle( "desc_mythical" ),			// ATTRIB_COL_RARITY_MYTHICAL
-	CSchemaColorDefHandle( "desc_legendary" ),			// ATTRIB_COL_RARITY_LEGENDARY
-	CSchemaColorDefHandle( "desc_ancient" ),			// ATTRIB_COL_RARITY_ANCIENT
-	CSchemaColorDefHandle( "desc_immortal" ),			// ATTRIB_COL_RARITY_IMMORTAL
-	CSchemaColorDefHandle( "desc_arcana" ),				// ATTRIB_COL_RARITY_ARCANA
-
-	CSchemaColorDefHandle( "desc_strange" ),			// ATTRIB_COL_STRANGE
-	CSchemaColorDefHandle( "desc_unusual" ),			// ATTRIB_COL_UNUSUAL
+	"ItemAttribLevel",			// ATTRIB_COL_LEVEL
+	"ItemAttribNeutral",		// ATTRIB_COL_NEUTRAL
+	"ItemAttribPositive",		// ATTRIB_COL_POSITIVE
+	"ItemAttribNegative",		// ATTRIB_COL_NEGATIVE
+	"ItemSetName",				// ATTRIB_COL_ITEMSET_NAME
+	"ItemSetItemEquipped",		// ATTRIB_COL_ITEMSET_EQUIPPED
+	"ItemSetItemMissing",		// ATTRIB_COL_ITEMSET_MISSING
+	"ItemBundleItem",			// ATTRIB_COL_BUNDLE_ITEM
+	"ItemLimitedUse",			// ATTRIB_COL_LIMITED_USE
+	"ItemFlags",				// ATTRIB_COL_component_flags
+	"ItemLimitedQuantity",		// ATTRIB_COL_LIMITED_QUANTITY
+	"QualityColorStrange",		// ATTRIB_COL_STRANGE
+	"QualityColorrarity4",		// ATTRIB_COL_UNUSUAL
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_AttribColorDefs ) == NUM_ATTRIB_COLORS );
-
-attrib_colors_t GetAttribColorIndexForName( const char* pszName )
-{
-	for ( int i = 0; i < NUM_ATTRIB_COLORS; ++i )
-	{
-		if ( !Q_strcmp( g_AttribColorDefs[i].GetName(), pszName ) )
-			return (attrib_colors_t)i;
-	}
-
-	return (attrib_colors_t)0;
-}
+COMPILE_TIME_ASSERT( ARRAYSIZE( g_szAttribColorNames ) == NUM_ATTRIB_COLORS );
 
 const char *GetColorNameForAttribColor( attrib_colors_t unAttribColor )
 {
 	Assert( unAttribColor >= 0 );
 	Assert( unAttribColor < NUM_ATTRIB_COLORS );
 
-	return g_AttribColorDefs[unAttribColor]
-		 ? g_AttribColorDefs[unAttribColor]->GetColorName()
-		 : "ItemAttribNeutral";
+	return g_szAttribColorNames[unAttribColor];
 }
 
-const char *GetHexColorForAttribColor( attrib_colors_t unAttribColor )
-{
-	Assert( unAttribColor >= 0 );
-	Assert( unAttribColor < NUM_ATTRIB_COLORS );
-
-	return g_AttribColorDefs[unAttribColor]
-	     ? g_AttribColorDefs[unAttribColor]->GetHexColor()
-		 : "#ebe2ca";
-}
-
+//-----------------------------------------------------------------------------
 const char *g_szRecipeCategoryStrings[] =
 {
 	"crafting",		// RECIPE_CATEGORY_CRAFTINGITEMS = 0,

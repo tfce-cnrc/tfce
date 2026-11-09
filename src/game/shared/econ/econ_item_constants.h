@@ -508,16 +508,6 @@ enum attrib_colors_t
 	ATTRIB_COL_component_flags,
 	ATTRIB_COL_LIMITED_QUANTITY,
 
-	ATTRIB_COL_RARITY_DEFAULT,
-	ATTRIB_COL_RARITY_COMMON,
-	ATTRIB_COL_RARITY_UNCOMMON,
-	ATTRIB_COL_RARITY_RARE,
-	ATTRIB_COL_RARITY_MYTHICAL,
-	ATTRIB_COL_RARITY_LEGENDARY,
-	ATTRIB_COL_RARITY_ANCIENT,
-	ATTRIB_COL_RARITY_IMMORTAL,
-	ATTRIB_COL_RARITY_ARCANA,
-
 	ATTRIB_COL_STRANGE,
 	ATTRIB_COL_UNUSUAL,
 
@@ -527,9 +517,7 @@ enum attrib_colors_t
 
 #define AE_USE_SCRIPT_VALUE			9999		// Can't be -1, due to unsigned ints used on the backend
 
-extern attrib_colors_t GetAttribColorIndexForName( const char* pszName );
 extern const char *GetColorNameForAttribColor( attrib_colors_t unAttribColor );
-extern const char *GetHexColorForAttribColor( attrib_colors_t unAttribColor );
 
 enum recipecategories_t
 {
@@ -804,7 +792,6 @@ enum
 
 	kGCItemSort_SortByName			= 1,
 	kGCItemSort_SortByDefIndex		= 2,
-	kGCItemSort_SortByRarity		= 3,
 	kGCItemSort_SortByType			= 4,
 	kGCItemSort_SortByDate			= 5,
 
@@ -915,7 +902,6 @@ inline bool IsRentalCartItemType( ECartItemType eCartType )
 		|| eCartType == kCartItem_Rental_7Day;
 }
 
-const uint8	 k_unItemRarity_Any = 0xFF;
 
 typedef int		econ_tag_handle_t;
 

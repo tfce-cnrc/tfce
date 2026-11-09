@@ -190,59 +190,6 @@ static void ParseCapability( item_capabilities_t &capsBitfield, KeyValues* pEntr
 
 
 //-----------------------------------------------------------------------------
-// CEconItemRarityDefinition
-//-----------------------------------------------------------------------------
-CEconItemRarityDefinition::CEconItemRarityDefinition( void )
-	: m_nValue( INT_MAX )
-	, m_nLootlistWeight( 0 )
-{
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initialize the rarity definition
-//-----------------------------------------------------------------------------
-bool CEconItemRarityDefinition::BInitFromKV( KeyValues *pKVRarity, KeyValues *pKVRarityWeights, CEconItemSchema &pschema, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
-{
-	m_nValue = pKVRarity->GetInt( "value", -1 );
-	m_strName = pKVRarity->GetName();
-	m_strLocKey = pKVRarity->GetString( "loc_key" );
-	m_strWepLocKey = pKVRarity->GetString( "loc_key_weapon" );
-
-	m_iAttribColor = GetAttribColorIndexForName( pKVRarity->GetString( "color" ) );
-	m_strDropSound = pKVRarity->GetString( "drop_sound" );
-	m_strNextRarity = pKVRarity->GetString( "next_rarity" ); // Not required.
-
-	//
-
-	// Check for required fields
-	SCHEMA_INIT_CHECK(
-		NULL != pKVRarity->FindKey( "value" ),
-		"Rarity definition %s: Missing required field \"value\"", pKVRarity->GetName() );
-
-	SCHEMA_INIT_CHECK(
-		NULL != pKVRarity->FindKey( "loc_key" ),
-		"Rarity definition %s: Missing required field \"loc_key\"", pKVRarity->GetName() );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CEconColorDefinition::BInitFromKV( KeyValues *pKVColor, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
-{
-	m_strName		= pKVColor->GetName();
-	m_strColorName	= pKVColor->GetString( "color_name" );
-
-	SCHEMA_INIT_CHECK(
-		!m_strColorName.IsEmpty(),
-		"Quality definition %s: missing \"color_name\"", GetName() );
-
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
 // 
 //-----------------------------------------------------------------------------
 CEconItemSetDefinition::CEconItemSetDefinition( void )
@@ -393,75 +340,11 @@ CEconItemCollectionDefinition::CEconItemCollectionDefinition( void )
 	: m_strName( NULL )
 	, m_pszLocalizedName( NULL )
 	, m_pszLocalizedDesc( NULL )
-	, m_iRarityMin( k_unItemRarity_Any )
-	, m_iRarityMax( k_unItemRarity_Any )
 {
 }
 
 //-----------------------------------------------------------------------------
 // 
-
-//-----------------------------------------------------------------------------
-static int SortCollectionByRarity( item_definition_index_t const *a, item_definition_index_t const *b )
-{
-	Assert( a );
-	Assert( *a );
-	Assert( b );
-	Assert( *b );
-
-	CEconItemDefinition *pItemA = GetItemSchema()->GetItemDefinition( *a );
-	CEconItemDefinition *pItemB = GetItemSchema()->GetItemDefinition( *b );
-
-	if ( !pItemA || !pItemB )
-	{
-		AssertMsg( 0, "ItemDef Doesn't exist for sorting" );
-		return 1;
-	}
-
-	bool bIsRarityEqual = ( pItemA->GetRarity() == pItemB->GetRarity() );
-	
-	// If same Rarity, leave in current position?
-	uint32 unPaintKitDefIndexA, unPaintKitDefIndexB;
-	if ( bIsRarityEqual && GetPaintKitDefIndex( pItemA, &unPaintKitDefIndexA ) && GetPaintKitDefIndex( pItemB, &unPaintKitDefIndexB ) )
-	{
-#ifdef CLIENT_DLL
-		// Sort by localized name
-		// paintkits sort by paintkit name
-		const CPaintKitDefinition* pPaintKitDefA = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, unPaintKitDefIndexA ) ) );
-		const CPaintKitDefinition* pPaintKitDefB = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, unPaintKitDefIndexB ) ) );
-
-		locchar_t pPaintKitStrA[MAX_ITEM_NAME_LENGTH];
-		locchar_t pPaintKitStrB[MAX_ITEM_NAME_LENGTH];
-
-		const wchar_t *wpszFormatString = g_pVGuiLocalize->Find( "#ToolPaintKit_ItemDescFormat" );
-		if ( !wpszFormatString )
-		{
-			wpszFormatString = L"%s1 %s2";
-		}
-		g_pVGuiLocalize->ConstructString_safe( pPaintKitStrA,
-				wpszFormatString,
-				2,
-				g_pVGuiLocalize->Find( pPaintKitDefA->GetDescriptionToken() ),
-				g_pVGuiLocalize->Find( pItemA->GetItemBaseName() ) );
-
-		g_pVGuiLocalize->ConstructString_safe( pPaintKitStrB,
-				wpszFormatString,
-				2,
-				g_pVGuiLocalize->Find( pPaintKitDefB->GetDescriptionToken() ),
-				g_pVGuiLocalize->Find( pItemB->GetItemBaseName() ) );
-
-		return V_wcscmp( pPaintKitStrA, pPaintKitStrB );
-#else
-		return 0;
-#endif
-	}
-
-	// If same Rarity, leave in current position?
-	if ( bIsRarityEqual )
-		return 0;
-
-	return ( pItemA->GetRarity() > pItemB->GetRarity() ) ? -1 : 1;
-}
 
 
 //-----------------------------------------------------------------------------
@@ -478,15 +361,10 @@ bool CEconItemCollectionDefinition::BInitFromKV( KeyValues *pKVPItemCollection, 
 
 	if ( pKVItems )
 	{
-		// Traverse rarity items and set rarity
-		FOR_EACH_TRUE_SUBKEY( pKVItems, pKVRarity )
+		// TF2 groups collection items by grade, which the mod ignores
+		FOR_EACH_TRUE_SUBKEY( pKVItems, pKVGrade )
 		{
-			// Get the Rarity Value
-			const CEconItemRarityDefinition *pRarity = GetItemSchema()->GetRarityDefinitionByName( pKVRarity->GetName() );
-			SCHEMA_INIT_CHECK( pRarity != NULL, "Item collection %s: Rarity type \"%s\" was not found", m_strName.Get(), pKVRarity->GetName() );
-
-			// Items in the Rarity
-			FOR_EACH_VALUE( pKVRarity, pKVItem )
+			FOR_EACH_VALUE( pKVGrade, pKVItem )
 			{
 				const char *pszName = pKVItem->GetName();
 
@@ -512,9 +390,6 @@ bool CEconItemCollectionDefinition::BInitFromKV( KeyValues *pKVPItemCollection, 
 						"Item Collection %s: item definition \"%s\" specified in multiple item sets", m_strName.Get(), pszName );
 					pDef->SetItemCollectionDefinition( this );
 				}
-
-				// Item Rarity
-				pDef->SetRarity( pRarity->GetDBValue() );
 			}
 		}
 
@@ -554,31 +429,6 @@ bool CEconItemCollectionDefinition::BInitFromKV( KeyValues *pKVPItemCollection, 
 		"Item Collection %s: Collection contains no localized description", m_strName.Get() );
 	SCHEMA_INIT_CHECK( m_iItemDefs.Count() > 0,
 		"Item Collection %s: Collection contains no items", m_strName.Get() );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-bool CEconItemCollectionDefinition::BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors )
-{
-	// Sort by Rarity
-	m_iItemDefs.Sort( &SortCollectionByRarity );
-
-	// Sorted high to low
-	m_iRarityMax = GetItemSchema()->GetItemDefinition( m_iItemDefs[ 0 ] )->GetRarity();
-	m_iRarityMin = GetItemSchema()->GetItemDefinition( m_iItemDefs[ m_iItemDefs.Count() - 1] )->GetRarity();
-	// Verify that there is no gaps in the Rarity (would cause crafting problems and makes no sense)
-
-	if ( !m_bIsReferenceCollection )
-	{
-		int iRarityVerify = m_iRarityMax;
-		FOR_EACH_VEC( m_iItemDefs, i )
-		{
-			int iNextRarity = GetItemSchema()->GetItemDefinition( m_iItemDefs[i] )->GetRarity();
-			SCHEMA_INIT_CHECK( iRarityVerify - iNextRarity <= 1, "Items in Collection %s: Have a gap in rarity tiers", m_strName.Get() );
-			iRarityVerify = iNextRarity;
-		}
-	}
 
 	return SCHEMA_INIT_SUCCESS();
 }
@@ -1208,7 +1058,6 @@ m_unSetItemRemapDefIndex( INVALID_ITEM_DEF_INDEX ),
 m_pszXifierRemapClass( NULL ),
 m_pszParticleSuffix( NULL ),
 m_pszCollectionReference( NULL ),
-m_nItemRarity( k_unItemRarity_Any ),
 m_nRemappedDefIndex( INVALID_ITEM_DEF_INDEX )
 {
 	for ( int team = 0; team < TEAM_VISUAL_SECTIONS; team++ )
@@ -1934,15 +1783,6 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 
 	// Check for consistency
 
-	// Rarity
-	// Get Index from this string and save the index
-	if ( m_pKVItem->FindKey( "item_rarity" ) )
-	{
-		SCHEMA_INIT_CHECK(
-			GetItemSchema()->BGetItemRarityFromName( m_pKVItem->GetString( "item_rarity" ), &m_nItemRarity ),
-			"Item definition %s: Undefined item_rarity \"%s\"", GetDefinitionName(), m_pKVItem->GetString( "item_rarity" ) );
-	}
-
 	// Get the item class
 	m_pszItemClassname = m_pKVItem->GetString( "item_class", NULL );
 
@@ -2498,7 +2338,6 @@ const CEconItemDefinition *CForeignAppImports::FindMapping( uint16 unForeignDefI
 CEconItemSchema::CEconItemSchema( )
 : 	m_unResetCount( 0 )
 ,	m_pKVRawDefinition( NULL )
-,	m_mapRarities( DefLessFunc(int) )
 ,	m_mapAttributes( DefLessFunc(int) )
 ,	m_mapItemsSorted( DefLessFunc(int) )
 ,	m_mapToolsItems( DefLessFunc(int) )
@@ -2813,7 +2652,6 @@ void CEconItemSchema::Reset( void )
 	m_mapItems.PurgeAndDeleteElements();
 	m_mapItems.Purge();
 	m_mapItemsName.Purge();
-	m_mapRarities.Purge();
 	m_mapItemsSorted.Purge();
 	m_mapToolsItems.Purge();
 	m_mapPaintKitTools.Purge();
@@ -3159,24 +2997,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	// still makes sense to initialize it at this point.
 	SCHEMA_INIT_SUBSTEP( BInitAttributeTypes( pVecErrors ) );
 
-	// Initialize the rarity block
-	KeyValues *pKVRarities = pKVRawDefinition->FindKey( "rarities" );
-	KeyValues *pKVRarityWeights = pKVRawDefinition->FindKey( "rarities_lootlist_weights" );
-	SCHEMA_INIT_CHECK( NULL != pKVRarities, "Required key \"rarities\" missing.\n" );
-	if ( NULL != pKVRarities )
-	{
-		SCHEMA_INIT_SUBSTEP( BInitRarities( pKVRarities, pKVRarityWeights, pVecErrors ) );
-	}
-
-	// Initialize the colors block
-	KeyValues *pKVColors = pKVRawDefinition->FindKey( "colors" );
-	SCHEMA_INIT_CHECK( NULL != pKVColors, "Required key \"colors\" missing.\n" );
-
-	if ( NULL != pKVColors )
-	{
-		SCHEMA_INIT_SUBSTEP( BInitColors( pKVColors, pVecErrors ) );
-	}
-
 	// Initialize the attributes block
 	KeyValues *pKVAttributes = pKVRawDefinition->FindKey( "attributes" );
 	SCHEMA_INIT_CHECK( NULL != pKVAttributes, "Required key \"attributes\" missing.\n" );
@@ -3339,52 +3159,6 @@ bool CEconItemSchema::BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<
 	return SCHEMA_INIT_SUCCESS();
 }
 
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the rarity section of the schema
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitRarities( KeyValues *pKVRarities, KeyValues *pKVRarityWeights, CUtlVector<CUtlString> *pVecErrors )
-{
-	// initialize the item definitions
-	if ( NULL != pKVRarities )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVRarities, pKVRarity )
-		{
-			int nRarityIndex = pKVRarity->GetInt( "value" );
-			int nMapIndex = m_mapRarities.Find( nRarityIndex );
-
-			// Make sure the item index is correct because we use this index as a reference
-			SCHEMA_INIT_CHECK(
-				!m_mapRarities.IsValidIndex( nMapIndex ),
-				"Duplicate rarity value (%d)", nRarityIndex );
-
-			nMapIndex = m_mapRarities.Insert( nRarityIndex );
-			SCHEMA_INIT_SUBSTEP( m_mapRarities[nMapIndex].BInitFromKV( pKVRarity, pKVRarityWeights, *this, pVecErrors ) );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitColors( KeyValues *pKVColors, CUtlVector<CUtlString> *pVecErrors )
-{
-	// initialize the color definitions
-	if ( NULL != pKVColors )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVColors, pKVColor )
-		{
-			CEconColorDefinition *pNewColorDef = new CEconColorDefinition;
-
-			SCHEMA_INIT_SUBSTEP( pNewColorDef->BInitFromKV( pKVColor, pVecErrors ) );
-			m_vecColorDefs.AddToTail( pNewColorDef );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
 
 //-----------------------------------------------------------------------------
 // Purpose:
@@ -4249,95 +4023,7 @@ const AchievementAward_t *CEconItemSchema::GetAchievementRewardByDefIndex( uint1
 	return NULL;
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:	Gets a rarity value for a name.
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BGetItemRarityFromName( const char *pchName, uint8 *nRarity ) const
-{
-	if ( 0 == Q_stricmp( "any", pchName ) )
-	{
-		*nRarity = k_unItemRarity_Any;
-		return true;
-	}
 
-	FOR_EACH_MAP_FAST( m_mapRarities, i )
-	{
-		if ( 0 == Q_stricmp( m_mapRarities[i].GetName(), pchName ) )
-		{
-			*nRarity = m_mapRarities[i].GetDBValue();
-			return true;
-		}
-	}
-
-	return false;
-}
-
-
-
-//-----------------------------------------------------------------------------
-// ItemRarity
-//-----------------------------------------------------------------------------
-const CEconItemRarityDefinition *CEconItemSchema::GetRarityDefinitionByMapIndex( int nRarityIndex ) const
-{
-	if ( m_mapRarities.IsValidIndex( nRarityIndex ) )
-		return &m_mapRarities[nRarityIndex];
-
-	return NULL;
-}
-//-----------------------------------------------------------------------------
-const CEconItemRarityDefinition *CEconItemSchema::GetRarityDefinition( int nRarity ) const
-{
-	int iIndex = m_mapRarities.Find( nRarity );
-	if ( m_mapRarities.IsValidIndex( iIndex ) )
-		return &m_mapRarities[iIndex];
-	return NULL;
-}
-//-----------------------------------------------------------------------------
-const CEconItemRarityDefinition *CEconItemSchema::GetRarityDefinitionByName( const char *pszDefName ) const
-{
-	FOR_EACH_MAP_FAST( m_mapRarities, i )
-	{
-		if ( !strcmp( pszDefName, m_mapRarities[i].GetName() ) )
-			return &m_mapRarities[i];
-	}
-	return NULL;
-}
-//-----------------------------------------------------------------------------
-const char* CEconItemSchema::GetRarityName( uint8 iRarity )
-{
-	const CEconItemRarityDefinition* pItemRarity = GetRarityDefinition( iRarity );
-	if ( !pItemRarity )
-		return NULL;
-	else
-		return pItemRarity->GetName();
-}
-//-----------------------------------------------------------------------------
-const char* CEconItemSchema::GetRarityLocKey( uint8 iRarity )
-{
-	const CEconItemRarityDefinition* pItemRarity = GetRarityDefinition( iRarity );
-	if ( !pItemRarity )
-		return NULL;
-	else
-		return pItemRarity->GetLocKey();
-}
-//-----------------------------------------------------------------------------
-const char* CEconItemSchema::GetRarityColor( uint8 iRarity )
-{
-	const CEconItemRarityDefinition* pItemRarity = GetRarityDefinition( iRarity );
-	if ( !pItemRarity )
-		return NULL;
-	else
-		return GetColorNameForAttribColor( pItemRarity->GetAttribColor() );
-}
-//-----------------------------------------------------------------------------
-int CEconItemSchema::GetRarityIndex( const char* pszRarity )
-{
-	const CEconItemRarityDefinition* pRarity = GetRarityDefinitionByName( pszRarity );
-	if ( pRarity )
-		return pRarity->GetDBValue();
-	else
-		return 0;
-}
 
 //-----------------------------------------------------------------------------
 // Purpose:	Gets an item definition for the specified definition index
@@ -4429,23 +4115,6 @@ CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( con
 const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( const char *pszDefName ) const
 {
 	return const_cast<CEconItemSchema *>(this)->GetAttributeDefinitionByName( pszDefName );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-CEconColorDefinition *CEconItemSchema::GetColorDefinitionByName( const char *pszDefName )
-{
-	FOR_EACH_VEC( m_vecColorDefs, i )
-	{
-		if ( !Q_stricmp( m_vecColorDefs[i]->GetName(), pszDefName ) )
-			return m_vecColorDefs[i];
-	}
-	return NULL;
-}
-const CEconColorDefinition *CEconItemSchema::GetColorDefinitionByName( const char *pszDefName ) const
-{
-	return const_cast<CEconItemSchema *>(this)->GetColorDefinitionByName( pszDefName );
 }
 
 //-----------------------------------------------------------------------------
@@ -4600,14 +4269,6 @@ bool CEconItemSchema::BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors )
 	FOR_EACH_MAP_FAST( m_mapItems, i )
 	{
 		if ( !m_mapItems[i]->BPostInit( pVecErrors ) )
-		{
-			bAllSuccess = false;
-		}
-	}
-
-	for ( int idx = m_dictItemCollections.First(); m_dictItemCollections.IsValidIndex( idx ); idx = m_dictItemCollections.Next( idx ) )
-	{
-		if ( !m_dictItemCollections[idx]->BPostSchemaInit( pVecErrors ) )
 		{
 			bAllSuccess = false;
 		}

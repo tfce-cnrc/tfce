@@ -358,24 +358,6 @@ const char	*IEconItemInterface::GetDefinitionString( const char *pszKeyName, con
 	return pszDefaultValue;
 }
 
-uint8 IEconItemInterface::GetRarity() const
-{
-	const CEconItemDefinition* pRarityItemDef = GetItemDefinition();
-	uint32 unPaintKitDefIndex = 0;
-	auto pCollection = GetItemSchema()->GetPaintKitCollectionFromItem( this, &unPaintKitDefIndex );
-	if ( pCollection )
-	{
-		// treat this item as the paintkit tool
-		pRarityItemDef = GetItemSchema()->GetPaintKitItemDefinition( unPaintKitDefIndex );
-		Assert( pRarityItemDef );
-	}
-
-	if ( pRarityItemDef )
-		return pRarityItemDef->GetRarity();
-
-	return k_unItemRarity_Any;
-}
-
 bool IEconItemInterface::BIsStrange() const
 {
 	return BIsItemStrange( this );

@@ -2661,24 +2661,14 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 
 	if ( m_pItemNameLabel )
 	{
-		uint8 nRarity = m_ItemData.GetRarity();
-		const char* pszRarityColor = GetItemSchema()->GetRarityColor( nRarity );
-
-		// Items have no quality. War paints color the name by grade, everything else uses one color.
-		if ( pszRarityColor )
+		// Item names share one color
+		if ( m_ItemData.IsValid() && !m_bStandardTextColor )
 		{
-			m_pItemNameLabel->SetColorStr( pszRarityColor );
+			m_pItemNameLabel->SetColorStr( "QualityColorUnique" );
 		}
-		else 
+		else
 		{
-			if ( m_ItemData.IsValid() && !m_bStandardTextColor )
-			{
-				m_pItemNameLabel->SetColorStr( "QualityColorUnique" );
-			}
-			else
-			{
-				m_pItemNameLabel->SetColorStr( m_OrgItemTextColor );
-			}
+			m_pItemNameLabel->SetColorStr( m_OrgItemTextColor );
 		}
 		m_pItemNameLabel->SetVisible( !m_bAttribOnly );
 	}
@@ -2895,8 +2885,6 @@ inline wchar_t *CloneWString( const wchar_t *str )
 //-----------------------------------------------------------------------------
 void CItemModelPanel::SetNoItemText( const wchar_t *pwszTitleOverride, const wchar_t *pwszAttribs, int iNegAttribsBegin )
 { 
-	static CSchemaColorDefHandle pColorDef_DescAttribPositive( "desc_attrib_positive" );
-	static CSchemaColorDefHandle pColorDef_DescAttribNegative( "ItemAttribNegative" );
 
 	CleanupNoItemWChars();
 
@@ -2915,17 +2903,11 @@ void CItemModelPanel::SetNoItemText( const wchar_t *pwszTitleOverride, const wch
 			{
 				vgui::IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
 
-				if ( pColorDef_DescAttribPositive )
-				{
-					Color col = pScheme->GetColor( pColorDef_DescAttribPositive->GetColorName(), Color(255,255,255,255) );
-					m_pItemAttribLabel->GetTextImage()->AddColorChange( col, 0 );
-				}
+				Color colPositive = pScheme->GetColor( GetColorNameForAttribColor( ATTRIB_COL_POSITIVE ), Color(255,255,255,255) );
+				m_pItemAttribLabel->GetTextImage()->AddColorChange( colPositive, 0 );
 
-				if ( pColorDef_DescAttribNegative )
-				{
-					Color col = pScheme->GetColor( pColorDef_DescAttribNegative->GetColorName(), Color(255,255,255,255) );
-					m_pItemAttribLabel->GetTextImage()->AddColorChange( col, iNegAttribsBegin );
-				}
+				Color colNegative = pScheme->GetColor( GetColorNameForAttribColor( ATTRIB_COL_NEGATIVE ), Color(255,255,255,255) );
+				m_pItemAttribLabel->GetTextImage()->AddColorChange( colNegative, iNegAttribsBegin );
 			}
 		}
 	}

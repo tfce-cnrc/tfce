@@ -327,7 +327,6 @@ void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider
 	m_vecDescLines.Purge();
 
 	Generate_ItemName( pLocalizationProvider, pEconItem );
-	Generate_ItemRarityDesc( pLocalizationProvider, pEconItem );
 	Generate_ItemLevelDesc( pLocalizationProvider, pEconItem );
 	//Generate_WearAmountDesc( pLocalizationProvider, pEconItem );
 
@@ -960,35 +959,6 @@ void CEconItemDescription::Generate_HolidayRestriction( const CLocalizationProvi
 						  kDescLineFlag_Misc );
 }
 
-
-//-----------------------------------------------------------------------------
-void CEconItemDescription::Generate_ItemRarityDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	const CEconItemDefinition* pItemDef = pEconItem->GetItemDefinition();
-	const CEconItemRarityDefinition* pItemRarity = GetItemSchema()->GetRarityDefinition( pEconItem->GetRarity() );
-	if ( !pItemRarity )
-		return;
-	
-	const char *pszTooltip = "TFUI_InvTooltip_Rarity";
-
-	attrib_colors_t colorRarity = pItemRarity->GetAttribColor();
-
-	const locchar_t *loc_RarityText = pLocalizationProvider->Find( pItemRarity->GetLocKey() );
-	const locchar_t *locTypename = pLocalizationProvider->Find( pItemDef->GetItemTypeName() );
-	const locchar_t *loc_WearText = LOCCHAR("");
-
-	float flWear = 0;
-	if ( GetPaintKitWear( pEconItem, flWear ) )
-	{
-		loc_WearText = pLocalizationProvider->Find( GetWearLocalizationString( flWear ) );
-	}
-	else
-	{
-		pszTooltip = "TFUI_InvTooltip_RarityNoWear";
-	}
-
-	AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( pszTooltip ), loc_RarityText, locTypename, loc_WearText ), colorRarity, kDescLineFlag_Misc );
-}
 
 
 //-----------------------------------------------------------------------------
@@ -2050,20 +2020,13 @@ void CEconItemDescription::Generate_CollectionDesc( const CLocalizationProvider 
 				pCheckmark = pLocalizationProvider->Find( "TF_Checkmark_Unusual" );
 			}
 
-			attrib_colors_t colorRarity = ATTRIB_COL_RARITY_DEFAULT;
-			const CEconItemRarityDefinition* pItemRarity = GetItemSchema()->GetRarityDefinition( pTempItemDef->GetRarity() );
-			if ( pItemRarity )
-			{
-				colorRarity = pItemRarity->GetAttribColor();
-			}
-
 			AddDescLine( 
 				CConstructLocalizedString( LOCCHAR("%s1%s2"), pCheckmark,
 					CEconItemLocalizedFullNameGenerator(
 					pLocalizationProvider,
 					pTempItemDef
 				).GetFullName() ), 
-				colorRarity,
+				ATTRIB_COL_NEUTRAL,
 				eFlag,
 				NULL,
 				pTempItemDef->GetDefinitionIndex()

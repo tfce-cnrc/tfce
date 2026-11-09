@@ -141,75 +141,6 @@ public:
 };
 
 //-----------------------------------------------------------------------------
-// CEconItemRarityDefinition
-//-----------------------------------------------------------------------------
-class CEconItemRarityDefinition
-{
-public:
-	CEconItemRarityDefinition( void );
-	
-	~CEconItemRarityDefinition( void ) { }
-
-	bool		BInitFromKV( KeyValues *pKVItem, KeyValues *pKVRarityWeights, CEconItemSchema &pschema, CUtlVector<CUtlString> *pVecErrors = NULL );
-
-	int32		GetDBValue( void ) const			{ return m_nValue; }
-	const char	*GetName( void ) const				{ return !m_strName.IsEmpty() ? m_strName.String() : "unknown"; }
-	const char  *GetLocKey( void ) const			{ return m_strLocKey.String(); }
-	const char  *GetWepLocKey( void ) const			{ return m_strWepLocKey.String(); }
-	const char  *GetDropSound( void ) const			{ return m_strDropSound.String(); }
-	attrib_colors_t		GetAttribColor( void ) const		{ return m_iAttribColor; }
-	const char	*GetNextRarity( void ) const		{ return m_strNextRarity.String(); }
-	int32		GetLootlistWeight( void ) const		{ return m_nLootlistWeight; }
-
-private:
-
-	// The value that the game/DB will know this rarity by
-	int32		m_nValue;
-
-	attrib_colors_t		m_iAttribColor;
-
-	// The English name of the rarity
-	CUtlString	m_strName;
-
-	// The localization key for this rarity.
-	CUtlString  m_strLocKey;
-	// The localization key for this rarity, for weapons.
-	CUtlString  m_strWepLocKey;
-
-	// The loot list name associated with this rarity.
-	CUtlString  m_strDropSound;
-
-	CUtlString  m_strNextRarity;
-
-	int32		m_nLootlistWeight;
-
-};
-
-//-----------------------------------------------------------------------------
-// CEconColorDefinition
-//-----------------------------------------------------------------------------
-class CEconColorDefinition
-{
-public:
-	bool		BInitFromKV( KeyValues *pKVColor, CUtlVector<CUtlString> *pVecErrors = NULL );
-
-	const char *GetName( void ) const			{ return m_strName.Get(); }
-	const char *GetColorName( void ) const		{ return m_strColorName.Get(); }		// meant for passing into VGUI styles, etc.
-	const char *GetHexColor( void ) const		{ return m_strHexColor.Get(); }
-
-private:
-	// The English name of this color. Only used for lookup.
-	CUtlConstString m_strName;
-
-	// The VGUI name of the color in our schema. This will be used to set values
-	// for VGUI controls.
-	CUtlConstString m_strColorName;
-
-	// The hex string value of this color. This will be used for Web display.
-	CUtlConstString m_strHexColor;
-};
-
-//-----------------------------------------------------------------------------
 // CEconItemSetDefinition
 // Definition of an item set
 //-----------------------------------------------------------------------------
@@ -250,10 +181,6 @@ public:
 	~CEconItemCollectionDefinition( void ) {}
 
 	bool	BInitFromKV( KeyValues *pKVItemCollection, CUtlVector<CUtlString> *pVecErrors = NULL );
-	bool	BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors );
-
-	uint8	GetMinRarity() const { return m_iRarityMin; }
-	uint8	GetMaxRarity() const { return m_iRarityMax; }
 
 public:
 	CUtlString							    m_strName;
@@ -263,9 +190,6 @@ public:
 
 private:
 	bool	m_bIsReferenceCollection;
-
-	uint8	m_iRarityMin;
-	uint8	m_iRarityMax;
 };
 
 
@@ -831,8 +755,6 @@ public:
 	const char	*GetItemTypeName( void ) const		{ return m_pszItemTypeName; }
 	uint8		GetMinLevel( void ) const			{ return m_unMinItemLevel; }
 	uint8		GetMaxLevel( void ) const			{ return m_unMaxItemLevel; }
-	void		SetRarity( uint8 nRarity )			{ Assert( m_nItemRarity == k_unItemRarity_Any ); m_nItemRarity = nRarity; } 
-	uint8		GetRarity( void ) const				{ return m_nItemRarity; }
 	KeyValues	*GetRawDefinition( void ) const		{ return m_pKVItem; }
 	const char	*GetDefinitionString( const char *pszKeyName, const char *pszDefaultValue = "" ) const;
 	KeyValues	*GetDefinitionKey( const char *pszKeyName ) const;
@@ -1034,7 +956,6 @@ private:
 	uint8		m_unMaxItemLevel;
 
 	// This specifies an item quality that items from this definition must be set to. Used mostly to specify unique item definitions.
-	uint8		m_nItemRarity;
 
 	// Static attributes (ones that are always on these items)
 	CUtlVector<static_attrib_t> m_vecStaticAttributes;
@@ -1909,7 +1830,6 @@ public:
 	typedef CUtlDict<int> BodygroupStateMap_t;
 	const BodygroupStateMap_t  &GetDefaultBodygroupStateMap() const { return m_dictDefaultBodygroupState; }
 
-	typedef CUtlVector<CEconColorDefinition *>	ColorDefinitionsList_t;
 
 	typedef CUtlDict<KeyValues *> PrefabMap_t;
 
@@ -1970,15 +1890,6 @@ private:
 public:
 	// Common lookup methods
 
-	bool BGetItemRarityFromName( const char* pchName, uint8 *nRarity ) const;
-	const CEconItemRarityDefinition *GetRarityDefinitionByMapIndex( int nRarityIndex ) const;
-	const CEconItemRarityDefinition *GetRarityDefinition( int nRarity ) const;
-	const CEconItemRarityDefinition *GetRarityDefinitionByName( const char *pszDefName ) const;
-	virtual int GetRarityDefinitionCount( void ) const { return m_mapRarities.Count(); }
-	virtual const char* GetRarityName( uint8 iRarity );
-	virtual const char* GetRarityLocKey( uint8 iRarity );
-	virtual const char* GetRarityColor( uint8 iRarity );
-	virtual int GetRarityIndex( const char* pszRarity );
 
 	const CEconItemCollectionDefinition *GetCollectionByName( const char* pCollectionName );
 
@@ -1988,8 +1899,6 @@ public:
 	const CEconItemAttributeDefinition *GetAttributeDefinition( int iAttribIndex ) const;
 	CEconItemAttributeDefinition *GetAttributeDefinitionByName( const char *pszDefName );
 	const CEconItemAttributeDefinition *GetAttributeDefinitionByName( const char *pszDefName ) const;
-	CEconColorDefinition *GetColorDefinitionByName( const char *pszDefName );
-	const CEconColorDefinition *GetColorDefinitionByName( const char *pszDefName ) const;
 	
 	bool BCanGSCreateItems( uint32 unIP ) const;
 	const AchievementAward_t *GetAchievementRewardByDefIndex( uint16 usDefIndex ) const;
@@ -2057,8 +1966,6 @@ private:
 	bool BInitGameInfo( KeyValues *pKVGameInfo, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitAttributeTypes( CUtlVector<CUtlString> *pVecErrors );
 	bool BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitRarities( KeyValues *pKVRarities, KeyValues *pKVRarityWeights, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitColors( KeyValues *pKVColors, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitEquipRegions( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitEquipRegionConflicts( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
@@ -2112,11 +2019,6 @@ private:
 	// Name-to-implementation list of all unique attribute types (ie., "wide strange score").
 	CUtlVector<attr_type_t>								m_vecAttributeTypes;
 
-	// Contains the list of rarity definitions
-
-	// Contains the list of rarity definitions
-	CUtlMap<int, CEconItemRarityDefinition, int >		m_mapRarities;
-
 	// Contains the list of item definitions read in from all data files.
 
 	// Contains the list of item definitions read in from all data files.
@@ -2169,9 +2071,6 @@ private:
 	// Contains information about prefab KeyValues blocks that be can referenced elsewhere
 	// in the schema.
 	PrefabMap_t											m_dictDefinitionPrefabs;
-
-	// Contains runtime color information, looked-up by name.
-	ColorDefinitionsList_t								m_vecColorDefs;
 
 	// Contains information about: a) every bodygroup that appears anywhere in the schema, and
 	// b) whether they default to on or off.
@@ -2256,12 +2155,6 @@ private:
 };
 
 template < >
-inline const CEconColorDefinition *CSchemaFieldHandle<CEconColorDefinition>::GetTypedRef( void ) const
-{
-	return GEconItemSchema().GetColorDefinitionByName( m_szName );
-}
-
-template < >
 inline const CEconItemAttributeDefinition *CSchemaFieldHandle<CEconItemAttributeDefinition>::GetTypedRef( void ) const
 {
 	return GEconItemSchema().GetAttributeDefinitionByName( m_szName );
@@ -2279,7 +2172,6 @@ inline const attachedparticlesystem_t *CSchemaFieldHandle<attachedparticlesystem
 	return GEconItemSchema().FindAttributeControlledParticleSystem( m_szName );
 }
 
-typedef CSchemaFieldHandle<CEconColorDefinition>			CSchemaColorDefHandle;
 typedef CSchemaFieldHandle<CEconItemAttributeDefinition>	CSchemaAttributeDefHandle;
 typedef CSchemaFieldHandle<CEconItemDefinition>				CSchemaItemDefHandle;
 typedef CSchemaFieldHandle<attachedparticlesystem_t>		CSchemaParticleHandle;
