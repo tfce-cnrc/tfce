@@ -10,9 +10,15 @@ finds before TF2's. This script makes that copy from TF2's schema:
 - Items reissued under a "Reissued" name are removed.
 - MvM specific items are marked so players can't pick them. MvM robots are
   still given them by name.
+- Data for systems the mod removed is trimmed: sections nothing reads, items
+  that can never be equipped (medals, tools, crates, bundles, map stamps and
+  duplicates of other weapons), item keys nothing reads, and attributes of
+  strange tracking, crafting, crates and quests. Prefabs no item uses go too.
 
-Valve's formatting is kept: the script deletes the removed blocks and appends
-the "mod_loadout" block, nothing else.
+Valve's formatting is kept: the script deletes whole lines and appends the
+"mod_loadout" block, nothing else. Afterwards it parses its own output and
+checks every kept item resolves the same as before, apart from what was meant
+to be removed, and that nothing still names a removed item or attribute.
 
 Run it again whenever TF2's schema changes. It reports weapons that look like
 reskins but aren't in the tables below, so new ones can be reviewed.
@@ -20,6 +26,7 @@ reskins but aren't in the tables below, so new ones can be reviewed.
 
 import argparse
 import copy
+import fnmatch
 import os
 import re
 import sys
@@ -106,6 +113,80 @@ COSMETIC_ATTRIBUTES = {
 	'show paint description', 'meter_label', 'lunchbox adds minicrits', 'override projectile type',
 	'breadgloves properties',
 }
+
+# Top-level sections nothing reads, or that only served crafting, crates, the store,
+# the market, strange tracking, quests, matchmaking and the War
+REMOVED_SECTIONS = (
+	'quest_objective_conditions', 'mvm_tours', 'matchmaking_categories', 'maps', 'war_definitions',
+	'recipes', 'steam_packages', 'community_market_item_remaps', 'item_series_types', 'item_levels',
+	'kill_eater_score_types', 'string_lookups', 'operations', 'client_loot_lists', 'revolving_loot_lists',
+	'lootlist_job_template_definitions', 'random_attribute_templates', 'item_criteria_templates',
+)
+
+# Sections that name items, from which entries naming removed items are cut
+SECTIONS_NAMING_ITEMS = ( 'item_collections', 'item_sets', 'armory_data', 'mvm_maps' )
+
+# Keys cut from every entry of a section
+REMOVED_SECTION_KEYS = {
+	'master_maps_list':	{ 'maptoken' },		# Map stamps are removed
+}
+
+# Item classes that are never equipped
+REMOVED_ITEM_CLASSES = {
+	'tool', 'supply_crate', 'bundle', 'map_token', 'craft_item', 'class_token', 'slot_token', 'upgrade',
+	'tf_wearable_campaign_item',
+}
+
+# Tools that are still used: paint cans and war paints are applied in the loadout, and
+# MvM canteens are given by the game mode
+KEPT_TOOL_TYPES = { 'paint_can', 'paintkit', 'powerup_bottle' }
+
+# Tournament and community medals, thousands of them, none selectable
+REMOVED_ITEM_TYPE_NAMES = { '#TF_Wearable_TournamentMedal', '#TF_Wearable_CommunityMedal' }
+
+# Duplicates of other items. The loadout code already hides these, see TF_IsSchemaItemSelectable.
+REMOVED_ITEM_NAME_PREFIXES = ( 'Promo ', 'Autogrant ' )
+REMOVED_ITEM_NAME_PARTS = ( 'Botkiller', 'CheatDetected' )
+REMOVED_WEAPON_NAME_PREFIXES = ( 'Festive ', )
+
+# Item and prefab keys nothing reads anymore
+REMOVED_ITEM_KEYS = {
+	'drop_sound', 'first_sale_date', 'craft_class', 'craft_material_type', 'ad_text', 'ad_res_file', 'item_series',
+	'lootlist_job_templates', 'valid_for_shuffle', 'valid_for_self_made', 'popularity_seed', 'default_drop_quantity',
+	'forced_item_quality', 'store_remap', 'import_from', 'database_audit_table', 'chance_restricted',
+	'disable_backpack_inspect', 'xifier_class_remap', 'base_item_name', 'class_token_id', 'slot_token_id', 'bundle',
+	'is_pack_bundle', 'map_name', 'event_desc_footer', 'loot_list_rare_item_footer', 'expiration_date',
+	'min_ilevel', 'max_ilevel',
+	# Only read by the workshop importer, which isn't built
+	'qc_template', 'public_prefab', 'import_name', 'triangle_budget_lod*',
+}
+
+# The capabilities and tags that are still read, the others are cut
+KEPT_CAPABILITIES = { 'paintable', 'paintable_team_colors' }
+KEPT_TAGS = { 'can_be_festivized', 'ghost_wearable' }
+
+# Backpack icon size, cut where it's the default the game uses anyway
+DEFAULT_KEY_VALUES = { 'image_inventory_size_w': '128', 'image_inventory_size_h': '82' }
+
+# Attributes of strange tracking, crafting, crates, quests and tools, deleted along with
+# every use. Patterns as in fnmatch.
+REMOVED_ATTRIBUTES = (
+	'recipe component defined item *', 'random drop line item unusual *', 'shuffle crate *', 'can shuffle crate contents',
+	'loot rarity', 'elevate quality', 'elevate to unusual if applicable', 'force level display',
+	'merasmus hat level display ONLY', 'quest earned *', 'duel loser account id', 'items traded in for',
+	'collection bits DEPRECATED', 'Halloween Spellbook Page: *', 'spellbook page attr id', 'decoded by itemdefindex',
+	'cosmetic_allow_inspect',
+)
+
+# Attributes of removed systems that code still names. Their definitions are kept so
+# lookups by name keep working, but items no longer carry them.
+STRIPPED_ATTRIBUTES = (
+	'cannot trade', 'always tradable', 'is marketable', 'limited quantity item', 'never craftable', 'cannot restore',
+	'cannot giftwrap', 'tool target item', 'custom name attr', 'custom desc attr', 'set supply crate series',
+	'hide crate series number', 'series number', 'strange part new counter ID', 'kill eater', 'kill eater score type*',
+	'kill eater kill type', 'kill eater 2', 'kill eater 3', 'kill eater user*', 'strange restriction *',
+	'override item level desc string', 'purchased', 'is_operation_pass', 'deactive date', 'always_transmit_so',
+)
 
 
 #-----------------------------------------------------------------------------
@@ -275,6 +356,67 @@ def find_reissued( schema, english_path ):
 	return sorted( d for d, item in schema.items.items() if item.get( 'item_name', '' ).lstrip( '#' ).lower() in tokens )
 
 
+def matches_any( name, patterns ):
+	return any( fnmatch.fnmatchcase( name.lower(), pattern.lower() ) for pattern in patterns )
+
+
+CPP_TOKEN_RE = re.compile( r"'(?:[^'\\\n]|\\.)*'|\"((?:[^\"\\\n]|\\.)*)\"|//[^\n]*|/\*.*?\*/", re.DOTALL )
+
+
+def find_code_strings( src_dir ):
+	"""Every string literal in the game code outside comments, so names it looks up are kept"""
+	strings = set()
+	for dirpath, dirnames, filenames in os.walk( src_dir ):
+		for filename in filenames:
+			if not filename.endswith( ( '.cpp', '.h' ) ):
+				continue
+			with open( os.path.join( dirpath, filename ), 'r', encoding = 'utf-8', errors = 'replace' ) as f:
+				text = f.read()
+			strings.update( m.group( 1 ) for m in CPP_TOKEN_RE.finditer( text ) if m.group( 1 ) )
+	return strings
+
+
+def find_game_strings( game_dir, skip_dirs ):
+	"""Every quoted string in the mod's own scripts and population files, which can name items"""
+	strings = set()
+	for dirpath, dirnames, filenames in os.walk( game_dir ):
+		dirnames[ : ] = [ d for d in dirnames if os.path.join( dirpath, d ) not in skip_dirs ]
+		in_scripts = os.path.relpath( dirpath, game_dir ).split( os.sep )[ 0 ] == 'scripts'
+		for filename in filenames:
+			if not ( filename.endswith( '.pop' ) or ( in_scripts and filename.endswith( '.txt' ) ) ):
+				continue
+			with open( os.path.join( dirpath, filename ), 'rb' ) as f:
+				data = f.read()
+			text = data.decode( 'utf-16' ) if data[ :2 ] in ( b'\xff\xfe', b'\xfe\xff' ) else data.decode( 'utf-8', 'replace' )
+			strings.update( re.findall( r'"([^"\n]+)"', text ) )
+	return strings
+
+
+def is_unused_item( schema, defindex ):
+	"""Can this item never be equipped or otherwise used by the mod?"""
+	if schema.is_base_item( defindex ):
+		return False
+
+	item = schema.items[ defindex ]
+	tool = item.get( 'tool' )
+	if isinstance( tool, dict ) or item.get( 'item_class' ) in REMOVED_ITEM_CLASSES:
+		return not isinstance( tool, dict ) or tool.get( 'type' ) not in KEPT_TOOL_TYPES
+
+	if item.get( 'item_type_name' ) in REMOVED_ITEM_TYPE_NAMES:
+		return True
+
+	name = schema.name( defindex )
+	if name.startswith( REMOVED_ITEM_NAME_PREFIXES ) or any( part in name for part in REMOVED_ITEM_NAME_PARTS ):
+		return True
+	return schema.is_weapon( defindex ) and name.startswith( REMOVED_WEAPON_NAME_PREFIXES )
+
+
+def find_unused_items( schema, kept_names ):
+	# Items the tables above name are kept, whatever they are
+	kept = set( RESKINS ) | { d for ds in RESKINS.values() for d in ds } | set( ALL_CLASS_MELEES ) | set( MVM_UNSELECTABLE ) | KEEP_SEPARATE
+	return [ d for d in sorted( schema.items ) if d not in kept and schema.name( d ) not in kept_names and is_unused_item( schema, d ) ]
+
+
 def check_variant( schema, base, variant ):
 	for defindex in ( base, variant ):
 		if defindex not in schema.items:
@@ -382,6 +524,149 @@ def references_removed( node, removed ):
 	return bool( hits ), bool( hits ) and len( hits ) == len( refs )
 
 
+class Cutter:
+	"""Collects the nodes to cut. A block left with nothing in it is cut too."""
+	def __init__( self ):
+		self.cut = set()
+
+	def mark( self, node ):
+		self.cut.add( id( node ) )
+
+	def is_cut( self, node ):
+		return id( node ) in self.cut
+
+	def is_emptied( self, node ):
+		"""Is the node cut, or everything in it?"""
+		if self.is_cut( node ):
+			return True
+		return node.is_block() and bool( node.children ) and all( self.is_emptied( child ) for child in node.children )
+
+	def collapse( self, node ):
+		if self.is_cut( node ):
+			return True
+		if not node.is_block() or not node.children:
+			return False
+		# Every child is visited so nested blocks collapse too
+		remaining = [ child for child in node.children if not self.collapse( child ) ]
+		if not remaining:
+			self.mark( node )
+			return True
+		return False
+
+	def spans( self, text, node ):
+		"""The lines of the outermost cut nodes under node"""
+		if self.is_cut( node ):
+			return [ line_span( text, node ) ]
+		out = []
+		for child in node.children:
+			out += self.spans( text, child )
+		return out
+
+
+def strip_item_keys( cutter, schema, node, inherited, removed_names ):
+	"""Cuts the keys nothing reads from an item or prefab. inherited is what its prefabs give it."""
+	for child in node.children:
+		# Keys naming removed items, like an "armory_remap" to a removed tool
+		if matches_any( child.key, REMOVED_ITEM_KEYS ) or ( not child.is_block() and child.value in removed_names ):
+			cutter.mark( child )
+		elif child.key in DEFAULT_KEY_VALUES and child.value == DEFAULT_KEY_VALUES[ child.key ] \
+				and inherited.get( child.key, child.value ) == child.value:
+			cutter.mark( child )
+		elif child.key in ( 'capabilities', 'tags' ) and child.is_block():
+			kept = KEPT_CAPABILITIES if child.key == 'capabilities' else KEPT_TAGS
+			for entry in child.children:
+				if entry.key not in kept:
+					cutter.mark( entry )
+		elif child.key in ( 'attributes', 'static_attrs' ) and child.is_block():
+			strip_attributes( cutter, child )
+
+
+def strip_attributes( cutter, node ):
+	for attr in node.children:
+		if matches_any( attr.key, REMOVED_ATTRIBUTES + STRIPPED_ATTRIBUTES ):
+			cutter.mark( attr )
+
+
+def strip_item_names( cutter, node, names ):
+	"""Cuts every entry under node that names one of the items"""
+	for child in node.children:
+		if child.key in names or ( not child.is_block() and child.value in names ):
+			cutter.mark( child )
+		elif child.is_block():
+			strip_item_names( cutter, child, names )
+
+
+def prefabs_used( schema, kept_nodes ):
+	"""The prefabs the kept items use, directly or through other prefabs"""
+	def referenced( node ):
+		out = []
+		if not node.is_block():
+			return node.value.split() if node.key == 'prefab' else []
+		for child in node.children:
+			out += referenced( child )
+		return out
+
+	prefab_nodes = { node.key: node for node in schema.root.find( 'prefabs' ).children }
+	used = set()
+	pending = [ name for node in kept_nodes for name in referenced( node ) ]
+	while pending:
+		name = pending.pop()
+		if name in used or name not in prefab_nodes:
+			continue
+		used.add( name )
+		pending += referenced( prefab_nodes[ name ] )
+	return used
+
+
+def normalized( item, removed_names ):
+	"""An item as the game sees it, less what the trimming is meant to remove"""
+	out = {}
+	for key, value in item.items():
+		if matches_any( key, REMOVED_ITEM_KEYS ) or ( isinstance( value, str ) and value in removed_names ):
+			continue
+		if isinstance( value, dict ):
+			if key in ( 'capabilities', 'tags' ):
+				kept = KEPT_CAPABILITIES if key == 'capabilities' else KEPT_TAGS
+				value = { k: v for k, v in value.items() if k in kept }
+			elif key in ( 'attributes', 'static_attrs' ):
+				value = { k: v for k, v in value.items() if not matches_any( k, REMOVED_ATTRIBUTES + STRIPPED_ATTRIBUTES ) }
+			if not value:
+				continue
+		out[ key ] = value
+	for key, value in DEFAULT_KEY_VALUES.items():
+		out.setdefault( key, value )
+	return out
+
+
+def check_output( schema, output, kept_items, removed_names, removed_attributes ):
+	"""Parses the output and makes sure only what was meant to go is gone"""
+	trimmed = Schema( parse_keyvalues( output ) )
+	errors = []
+
+	if sorted( trimmed.items ) != kept_items:
+		errors.append( 'Items differ from the ones meant to be kept' )
+	else:
+		for defindex in kept_items:
+			if normalized( schema.items[ defindex ], removed_names ) != normalized( trimmed.items[ defindex ], removed_names ):
+				errors.append( 'Item %d %s changed' % ( defindex, schema.name( defindex ) ) )
+
+	# The game requires collections and sets to have items
+	for section in ( 'item_collections', 'item_sets' ):
+		node = trimmed.root.find( section )
+		for entry in ( node.children if node is not None else [] ):
+			items = entry.find( 'items' )
+			if items is None or not items.children:
+				errors.append( '%s "%s" has no items left' % ( section, entry.key ) )
+
+	# Anything still naming a removed item or attribute would fail to load
+	quoted = { m.group( 1 ) for m in re.finditer( r'"([^"\n]*)"', output ) }
+	errors += [ 'Removed item "%s" is still named' % name for name in sorted( removed_names & quoted ) ]
+	errors += [ 'Removed attribute "%s" is still named' % name for name in sorted( removed_attributes & quoted ) ]
+
+	if errors:
+		sys.exit( 'The trimmed schema is wrong:\n  ' + '\n  '.join( errors[ :50 ] ) )
+
+
 def build_mod_block( schema, variants, unselectable, newline ):
 	lines = [
 		'\t"mod_loadout"',
@@ -432,31 +717,121 @@ def main():
 	variants = build_style_variants( schema, set( removed ) )
 	unselectable = build_unselectable( schema, set( removed ) )
 
-	# Cut out the removed items and the achievement rewards that give them
-	spans = [ line_span( text, schema.item_nodes[ d ] ) for d in removed ]
+	# Names the game code or the mod's scripts look up are kept
+	output_dir = os.path.dirname( os.path.abspath( args.output ) )
+	game_dir = os.path.join( REPO_ROOT, 'game', 'mod_tf' )
+	code_strings = find_code_strings( os.path.join( REPO_ROOT, 'src', 'game' ) )
+	game_strings = find_game_strings( game_dir, { output_dir, os.path.dirname( DEFAULT_OUTPUT ), os.path.join( game_dir, 'cache' ) } )
+	unused = find_unused_items( schema, code_strings | game_strings )
+	removed_items = set( removed ) | set( unused )
+	removed_names = { schema.name( d ) for d in removed_items }
+
+	cutter = Cutter()
+
+	for name in REMOVED_SECTIONS:
+		node = schema.root.find( name )
+		if node is not None:
+			cutter.mark( node )
+
+	# Removed items, and the achievement rewards that give them
+	for defindex in removed_items:
+		cutter.mark( schema.item_nodes[ defindex ] )
 	rewards = schema.root.find( 'achievement_rewards' )
 	for reward in ( rewards.children if rewards is not None else [] ):
-		gives_removed, gives_only_removed = references_removed( reward, set( removed ) )
+		gives_removed, gives_only_removed = references_removed( reward, removed_items )
 		if gives_only_removed:
-			spans.append( line_span( text, reward ) )
+			cutter.mark( reward )
 		elif gives_removed:
 			sys.exit( 'Achievement reward "%s" gives removed and kept items, handle it by hand.' % reward.key )
 
-	end_of_schema = schema.root.end - 1	# The closing brace of "items_game"
-	mod_block = build_mod_block( schema, variants, unselectable, newline )
-	insert_at = text.rfind( '\n', 0, end_of_schema ) + 1
-	output = text[ :insert_at ] + mod_block + text[ insert_at: ]
-	for start, end in sorted( spans, reverse = True ):
+	# Prefabs nothing uses anymore
+	kept_items = [ d for d in sorted( schema.items ) if d not in removed_items ]
+	used_prefabs = prefabs_used( schema, [ schema.item_nodes[ d ] for d in kept_items ] )
+	kept_prefabs = []
+	for node in schema.root.find( 'prefabs' ).children:
+		if node.key in used_prefabs:
+			kept_prefabs.append( node )
+		else:
+			cutter.mark( node )
+
+	# Entries naming removed items. Collections left without items go too, and with them
+	# the references to them.
+	for name in SECTIONS_NAMING_ITEMS:
+		node = schema.root.find( name )
+		if node is not None:
+			strip_item_names( cutter, node, removed_names )
+	collections = schema.root.find( 'item_collections' )
+	for collection in ( collections.children if collections is not None else [] ):
+		items = collection.find( 'items' )
+		if items is not None and cutter.is_emptied( items ):
+			cutter.mark( collection )
+			removed_names.add( collection.key )
+
+	# Keys and attributes of the kept items and prefabs
+	for node in kept_prefabs:
+		parents = node.find( 'prefab' )
+		strip_item_keys( cutter, schema, node, schema.resolve( { 'prefab': parents.value } ) if parents is not None else {}, removed_names )
+	for defindex in kept_items:
+		node = schema.item_nodes[ defindex ]
+		prefabs = node.find( 'prefab' )
+		strip_item_keys( cutter, schema, node, schema.resolve( { 'prefab': prefabs.value } ) if prefabs is not None else {}, removed_names )
+
+	item_sets = schema.root.find( 'item_sets' )
+	for item_set in ( item_sets.children if item_sets is not None else [] ):
+		attributes = item_set.find( 'attributes' )
+		if attributes is not None:
+			strip_attributes( cutter, attributes )
+	for name, keys in REMOVED_SECTION_KEYS.items():
+		node = schema.root.find( name )
+		for entry in ( node.children if node is not None else [] ):
+			for child in entry.children:
+				if child.key in keys:
+					cutter.mark( child )
+
+	# Attribute definitions. Ones code or scripts name stay, so lookups by name keep working.
+	removed_attributes = set()
+	named_attributes = []
+	for node in schema.root.find( 'attributes' ).children:
+		name = node.find( 'name' )
+		if name is None or not matches_any( name.value, REMOVED_ATTRIBUTES ):
+			continue
+		if name.value in code_strings or name.value in game_strings:
+			named_attributes.append( name.value )
+		removed_attributes.add( name.value )
+		cutter.mark( node )
+	if named_attributes:
+		sys.exit( 'Attributes named in code or scripts, move them to STRIPPED_ATTRIBUTES: ' + ', '.join( named_attributes ) )
+
+	# Blocks emptied by the above, below the items, prefabs and sections themselves
+	for section in schema.root.children:
+		for entry in section.children:
+			if section.key in ( 'items', 'prefabs' ):
+				for child in entry.children:
+					cutter.collapse( child )
+			else:
+				cutter.collapse( entry )
+
+	output = text
+	for start, end in sorted( cutter.spans( text, schema.root ), reverse = True ):
 		output = output[ :start ] + output[ end: ]
+
+	end_of_schema = output.rfind( '}' )	# The closing brace of "items_game"
+	insert_at = output.rfind( '\n', 0, end_of_schema ) + 1
+	output = output[ :insert_at ] + build_mod_block( schema, variants, unselectable, newline ) + output[ insert_at: ]
+
+	check_output( schema, output, kept_items, removed_names, removed_attributes )
 
 	os.makedirs( os.path.dirname( args.output ), exist_ok = True )
 	with open( args.output, 'w', encoding = 'utf-8', newline = '' ) as f:
 		f.write( output )
 
 	print( 'Removed reissued items: ' + ', '.join( '%d %s' % ( d, schema.name( d ) ) for d in removed ) )
+	print( 'Removed unused items: %d' % len( unused ) )
+	print( 'Removed prefabs: %d, attributes: %d' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( removed_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
 	print( 'Unselectable MvM items: %d' % len( unselectable ) )
-	report_candidates( schema, variants, removed, unselectable )
+	report_candidates( schema, variants, sorted( removed_items ), unselectable )
+	print( 'Lines: %d -> %d' % ( text.count( '\n' ), output.count( '\n' ) ) )
 	print( 'Wrote ' + args.output )
 
 
