@@ -381,7 +381,6 @@ public:
 	CEconTool_Xifier( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
 		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) 
 		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : NULL )
-		, m_ItemRarityRestriction( k_unItemRarity_Any )
 	{
 		if ( pUsageKV )
 		{
@@ -393,8 +392,6 @@ public:
 					m_ItemDefTargetRestrictions.AddToTail( atoi(pKVTag->GetName()) );
 				}
 			}
-
-			m_ItemRarityRestriction = pUsageKV->GetInt( "itemrarity_restrictions", k_unItemRarity_Any );
 		}
 
 		m_sItemDescLocToken = pUsageKV ? pUsageKV->GetString( "item_desc_tool_target", "" ) : "";
@@ -409,17 +406,12 @@ public:
 	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 #endif // CLIENT_DLL
 
-protected:
-
-	uint8 GetRarityRestriction() const { return m_ItemRarityRestriction; }
-
 private:
 	bool ItemDefMatch( const CEconItemDefinition* pTargetItemDef, const CEconItemDefinition* pSubjectItemDef ) const;
 
 	CUtlString m_sItemDescLocToken;
 	CEconTool_TagsList m_RequiredTags;
 	CUtlVector<item_definition_index_t> m_ItemDefTargetRestrictions;
-	uint8 m_ItemRarityRestriction;
 };
 
 class CEconTool_Strangifier : public CEconTool_Xifier

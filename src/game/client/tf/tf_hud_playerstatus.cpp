@@ -323,13 +323,7 @@ void CTFHudPlayerClass::OnThink()
 					g_pVGuiLocalize->ConstructString_safe( wszLocString, L"%s1", 1, CEconItemLocalizedFullNameGenerator( GLocalizationProvider(), pItem->GetItemDefinition() ).GetFullName() );
 					m_pCarryingWeaponPanel->SetDialogVariable( "carrying", wszLocString );
 
-					// Get and set the rarity color of the weapon
-					const char* pszColorName = GetItemSchema()->GetRarityColor( pItem->GetItemDefinition()->GetRarity() );
-					pszColorName = pszColorName ? pszColorName : "TanLight";
-					if ( pszColorName )
-					{
-						m_pCarryingLabel->SetColorStr( pszColorName );
-					}
+					m_pCarryingLabel->SetColorStr( "TanLight" );
 
 					bool bHasOwner = false;
 					locchar_t wszPlayerName [128];

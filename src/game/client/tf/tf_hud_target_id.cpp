@@ -959,13 +959,10 @@ void CTargetID::UpdateID( void )
 							g_pVGuiLocalize->ConvertANSIToUnicode( pOwner->GetPlayerName(), wszPlayerName, sizeof(wszPlayerName) );
 							g_pVGuiLocalize->ConstructString_safe( sDataString, g_pVGuiLocalize->Find( "#TF_WhoDropped" ), 1, wszPlayerName );
 
-							// Get the rarity color
 							vgui::IScheme *pScheme = vgui::scheme()->GetIScheme( GetScheme() );
 							if ( pScheme )
 							{
-								const char* pszColorName = GetItemSchema()->GetRarityColor( pDroppedEconItem->GetItemDefinition()->GetRarity() );
-								pszColorName = pszColorName ? pszColorName : "TanLight";
-								colorName = pScheme->GetColor( pszColorName, Color( 255, 255, 255, 255 ) );
+								colorName = pScheme->GetColor( "TanLight", Color( 255, 255, 255, 255 ) );
 							}
 						}
 					}

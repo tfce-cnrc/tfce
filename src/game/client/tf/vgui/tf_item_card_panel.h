@@ -94,15 +94,13 @@ private:
 
 	ImagePanel *m_pBackground;
 	ImagePanel *m_pGrime;
-	ImagePanel *m_pRarityBackgroundOverlay;
 	EditablePanel *m_pMainContainer;
 	
 	EditablePanel *m_pCardTop;
 	CEmbeddedItemModelPanel *m_pItemModel;
 
-	EditablePanel *m_pRarityContainer;
+	EditablePanel *m_pNameContainer;
 	Label *m_pItemName;
-	Label *m_pRarityName;
 
 	EditablePanel *m_pInfoContainer;
 	Label *m_pClassLabel;
