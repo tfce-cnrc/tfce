@@ -5,7 +5,7 @@ This project is derived from the open source Source SDK for developing games on 
 Building the SDK produces two relevant binaries, these being shared libraries named `client` and `server`. Both can be run by the Source Engine executable on a client machine, while a server machine only uses the `server` binary. On Linux, all Source Engine binaries should be linked against the pertinent Steam runtime.
 
 # Before Making Changes
-Pull from the `upstream` remote, then ensure that the local `master` branch is rebased onto `upstream/master`. Ensure other branches that are to be worked on are similarly rebased onto the new `master` (i.e. `git rebase --onto master master@{1} <branch>`)
+Fetch the `upstream` remote. If `upstream/master` diverges, ensure that the local `master` branch is rebased onto `upstream/master`. Then, ensure other branches that are to be worked on are similarly rebased onto the new `master` (i.e. `git rebase --onto master master@{1} <branch>`)
 
 # Commands
 Build game binaries: Run `./src/buildallprojects`
