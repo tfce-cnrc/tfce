@@ -53,7 +53,6 @@ $Project
 			$File	"$SRCDIR\game\shared\econ\econ_holidays.h"
 			$File	"$SRCDIR\game\shared\econ\econ_item.cpp"
 			$File	"$SRCDIR\game\shared\econ\econ_item.h"
-			$File	"$SRCDIR\game\shared\econ\econ_item_preset.cpp"
 			$File	"$SRCDIR\game\shared\econ\econ_item_preset.h"
 			$File	"$SRCDIR\game\shared\econ\econ_item_constants.cpp"
 			$File	"$SRCDIR\game\shared\econ\econ_item_constants.h"

@@ -116,8 +116,6 @@ $Project "Client (TF)"
 			$File	"$SRCDIR\game\shared\tf\tf_proto_script_obj_def.h"
 			$File	"$SRCDIR\game\shared\tf\tf_proto_script_obj_def.cpp"
 
-			$File	"$SRCDIR\game\shared\tf\tf_notification.h"
-			$File	"$SRCDIR\game\shared\tf\tf_notification.cpp"
 		}
 
 		$Folder "Economy Client"
@@ -389,8 +387,6 @@ $Project "Client (TF)"
 			$File	"tf\c_monster_resource.h"
 			$File	"tf\c_tf_mvm_boss_progress_user.h"
 			$File	"tf\c_tf_mvm_boss_progress_user.cpp"
-			$File	"tf\c_tf_notification.h"
-			$File	"tf\c_tf_notification.cpp"
 			$File	"tf\c_tf_taunt_prop.h"
 			$File	"tf\c_tf_taunt_prop.cpp"
 			$File	"$SRCDIR\game\shared\tf\ihasgenericmeter.h"

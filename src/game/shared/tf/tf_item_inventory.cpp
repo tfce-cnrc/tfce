@@ -30,7 +30,6 @@
 #else
 #include "tf_player.h"
 #endif
-#include "econ_game_account_client.h"
 #include "gcsdk/gcclientsdk.h"
 #include "econ_gcmessages.h"
 #include "tf_gamerules.h"

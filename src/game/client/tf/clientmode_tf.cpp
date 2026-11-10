@@ -82,7 +82,6 @@
 #include "debugoverlay_shared.h"
 
 #include "hud_vote.h"
-#include "c_tf_notification.h"
 
 #if !defined( NO_STEAM )
 #include "steam/isteamtimeline.h"
