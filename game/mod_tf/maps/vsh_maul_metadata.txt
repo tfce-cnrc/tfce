@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Maul"
+	"localized_name"	"#TF_Map_Maul"
+	"game_type"	"#GameType_VSH"
+	"official"	"community"
+	"authors"	"#vsh_maul_authors"
+	"stats_identifier"	"13303808"
+	"defindex"	"203"
+}

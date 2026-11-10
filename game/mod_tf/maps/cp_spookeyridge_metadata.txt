@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Spookeyridge"
+	"localized_name"	"#TF_Map_Spookeyridge"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_spookeyridge_authors"
+	"stats_identifier"	"9109504"
+	"defindex"	"139"
+}

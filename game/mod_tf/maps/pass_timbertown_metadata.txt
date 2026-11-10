@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_pass_timbertown"
+	"stats_identifier"	"917505"
+	"defindex"	"51"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Crasher!"
+	"localized_name"	"#TF_Map_Crasher"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_crasher_authors"
+	"stats_identifier"	"8978432"
+	"defindex"	"137"
+}

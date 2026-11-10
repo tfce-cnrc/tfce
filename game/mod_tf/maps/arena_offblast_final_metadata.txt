@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Offblast"
+	"authors"	"#arena_offblast_final_authors"
+	"stats_identifier"	"655361"
+	"defindex"	"65"
+}

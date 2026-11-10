@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Gorge Event"
+	"localized_name"	"#TF_Map_GorgeEvent"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_gorge_event_authors"
+	"stats_identifier"	"1245190"
+	"defindex"	"74"
+}

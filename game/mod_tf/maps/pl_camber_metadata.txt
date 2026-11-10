@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Camber"
+	"localized_name"	"#TF_Map_Camber"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_camber_authors"
+	"stats_identifier"	"11796480"
+	"defindex"	"180"
+}

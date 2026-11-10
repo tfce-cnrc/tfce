@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Landfall"
+	"localized_name"	"#TF_Map_Landfall"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_landfall_authors"
+	"stats_identifier"	"851974"
+	"defindex"	"53"
+}

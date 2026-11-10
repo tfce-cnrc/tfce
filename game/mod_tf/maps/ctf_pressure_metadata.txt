@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Pressure"
+	"localized_name"	"#TF_Map_Pressure"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_pressure_authors"
+	"stats_identifier"	"13959168"
+	"defindex"	"213"
+}

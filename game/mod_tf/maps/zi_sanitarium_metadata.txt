@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Sanitarium"
+	"localized_name"	"#TF_Map_Sanitarium"
+	"game_type"	"#GameType_ZI"
+	"official"	"community"
+	"authors"	"#zi_sanitarium_authors"
+	"stats_identifier"	"11075584"
+	"defindex"	"169"
+}

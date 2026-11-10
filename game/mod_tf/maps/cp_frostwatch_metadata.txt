@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Frostwatch"
+	"localized_name"	"#TF_Map_Frostwatch"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_frostwatch_authors"
+	"stats_identifier"	"9175040"
+	"defindex"	"140"
+}

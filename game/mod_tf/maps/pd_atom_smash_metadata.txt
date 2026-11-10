@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Atom Smash"
+	"localized_name"	"#TF_Map_AtomSmash"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_atom_smash_authors"
+	"stats_identifier"	"12320768"
+	"defindex"	"188"
+}

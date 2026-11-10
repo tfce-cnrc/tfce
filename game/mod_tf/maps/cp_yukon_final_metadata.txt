@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Yukon"
+	"authors"	"#cp_yukon_final_authors"
+	"stats_identifier"	"262151"
+	"defindex"	"27"
+}

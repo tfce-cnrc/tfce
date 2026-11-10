@@ -13,6 +13,7 @@
 #include "tier1/utldict.h"
 #include "shareddefs.h"
 #include "tf_shareddefs.h"
+#include "tf_map_metadata.h"
 
 //=============================================================================
 //

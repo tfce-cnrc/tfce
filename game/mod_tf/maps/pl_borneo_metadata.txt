@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Borneo"
+	"localized_name"	"#TF_Map_Borneo"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_borneo_authors"
+	"stats_identifier"	"851969"
+	"defindex"	"61"
+}

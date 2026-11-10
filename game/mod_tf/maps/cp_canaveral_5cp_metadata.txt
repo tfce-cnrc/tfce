@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Canaveral"
+	"localized_name"	"#TF_Map_Canaveral"
+	"game_type"	"#Gametype_CP"
+	"official"	"community"
+	"authors"	"#cp_canaveral_5cp_authors"
+	"stats_identifier"	"12386304"
+	"defindex"	"189"
+}

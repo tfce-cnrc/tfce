@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Hoodoo"
+	"authors"	"#pl_hoodoo_final_authors"
+	"stats_identifier"	"3"
+	"defindex"	"23"
+}

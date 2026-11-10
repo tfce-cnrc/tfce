@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Distillery"
+	"localized_name"	"#TF_Map_Distillery"
+	"game_type"	"#GameType_VSH"
+	"official"	"community"
+	"authors"	"#vsh_distillery_authors"
+	"stats_identifier"	"10223616"
+	"defindex"	"156"
+}

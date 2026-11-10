@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_MVM_Map_Ghost_Town"
+	"stats_identifier"	"5832704"
+	"defindex"	"89"
+}

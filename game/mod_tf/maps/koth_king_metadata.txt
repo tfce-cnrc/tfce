@@ -1,0 +1,15 @@
+"MapMetadata"
+{
+	"display_name"	"Kong King"
+	"localized_name"	"#TF_KongKing"
+	"game_type"	"#Gametype_Koth"
+	"official"	"valve"
+	"authors"	"#koth_king_authors"
+	"stats_identifier"	"196614"
+	"defindex"	"44"
+	"soldier_statue"
+	{
+		"origin"	"715 -395 -224"
+		"angles"	"0 135 0"
+	}
+}

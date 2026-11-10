@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Rotunda"
+	"localized_name"	"#TF_Map_Rotunda"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_rotunda_authors"
+	"stats_identifier"	"9568256"
+	"defindex"	"146"
+}

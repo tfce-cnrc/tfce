@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Farmageddon"
+	"localized_name"	"#TF_Map_Farmageddon"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_farmageddon_authors"
+	"stats_identifier"	"7995392"
+	"defindex"	"122"
+}

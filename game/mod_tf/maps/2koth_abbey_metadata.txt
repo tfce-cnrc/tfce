@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Abbey"
+	"authors"	"#2koth_abbey_authors"
+	"stats_identifier"	"14548992"
+	"defindex"	"222"
+}

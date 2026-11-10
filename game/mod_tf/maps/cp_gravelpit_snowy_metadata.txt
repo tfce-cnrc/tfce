@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Coal Pit"
+	"localized_name"	"#TF_Map_CoalPit"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_gravelpit_snowy_authors"
+	"stats_identifier"	"9437184"
+	"defindex"	"144"
+}

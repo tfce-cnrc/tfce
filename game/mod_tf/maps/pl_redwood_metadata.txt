@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Redwood"
+	"authors"	"#pl_redwood_authors"
+	"stats_identifier"	"14942208"
+	"defindex"	"228"
+}

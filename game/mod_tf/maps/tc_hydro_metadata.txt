@@ -1,0 +1,9 @@
+"MapMetadata"
+{
+	"display_name"	"Hydro"
+	"localized_name"	"#TF_Map_tc_hydro"
+	"game_type"	"#TF_TerritoryControl"
+	"official"	"valve"
+	"stats_identifier"	"1048578"
+	"defindex"	"13"
+}

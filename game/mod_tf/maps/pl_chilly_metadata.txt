@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Chilly"
+	"localized_name"	"#TF_Map_Chilly"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_chilly_authors"
+	"stats_identifier"	"8519680"
+	"defindex"	"130"
+}

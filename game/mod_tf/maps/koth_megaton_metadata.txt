@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Megaton"
+	"localized_name"	"#TF_Map_Megaton"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_megaton_authors"
+	"stats_identifier"	"11993088"
+	"defindex"	"183"
+}

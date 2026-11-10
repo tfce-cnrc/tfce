@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Hightower"
+	"localized_name"	"#TF_Map_plr_hightower"
+	"game_type"	"#Gametype_EscortRace"
+	"official"	"valve"
+	"stats_identifier"	"327680"
+	"defindex"	"32"
+	"soldier_statue"
+	{
+		"origin"	"5632 7747 8"
+		"angles"	"0 0 0"
+	}
+}

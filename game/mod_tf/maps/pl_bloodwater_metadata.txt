@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Bloodwater"
+	"localized_name"	"#TF_Map_Bloodwater"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_bloodwater_authors"
+	"stats_identifier"	"7602176"
+	"defindex"	"116"
+}

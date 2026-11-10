@@ -939,9 +939,13 @@ MapStats_t &CTFStatPanel::GetMapStats( map_identifier_t iMapID )
 
 bool CTFStatPanel::IsValidMapID( map_identifier_t iMapID )
 {
-	for ( int i = 0; i < GetItemSchema()->GetMapCount(); i++ )
+	CUtlVector< const CTFMapMetadata * > vecMaps;
+	TFMapMetadata()->GetAll( vecMaps );
+	FOR_EACH_VEC( vecMaps, i )
 	{
-		const MapDef_t* pMap = GetItemSchema()->GetMasterMapDefByIndex( i );
+		const CTFMapMetadata *pMap = vecMaps[i];
+		if ( !pMap->HasStatsIdentifier() )
+			continue;
 		if ( iMapID == pMap->GetStatsIdentifier() )
 		{
 			return true;
@@ -953,12 +957,16 @@ bool CTFStatPanel::IsValidMapID( map_identifier_t iMapID )
 
 const char* CTFStatPanel::GetMapNameFromID( map_identifier_t iMapID )
 {
-	for ( int i = 0; i < GetItemSchema()->GetMapCount(); i++ )
+	CUtlVector< const CTFMapMetadata * > vecMaps;
+	TFMapMetadata()->GetAll( vecMaps );
+	FOR_EACH_VEC( vecMaps, i )
 	{
-		const MapDef_t* pMap = GetItemSchema()->GetMasterMapDefByIndex( i );
+		const CTFMapMetadata *pMap = vecMaps[i];
+		if ( !pMap->HasStatsIdentifier() )
+			continue;
 		if ( iMapID == pMap->GetStatsIdentifier() )
 		{
-			return pMap->pszMapName;
+			return pMap->GetMapName();
 		}
 	}
 

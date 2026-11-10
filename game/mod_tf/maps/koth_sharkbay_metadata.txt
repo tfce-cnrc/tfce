@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Sharkbay"
+	"localized_name"	"#TF_Map_Sharkbay"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_sharkbay_authors"
+	"stats_identifier"	"9502720"
+	"defindex"	"145"
+}

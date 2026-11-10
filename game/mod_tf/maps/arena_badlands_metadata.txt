@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_arena_badlands"
+	"stats_identifier"	"655362"
+	"defindex"	"66"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

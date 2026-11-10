@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Egypt"
+	"authors"	"#cp_egypt_final_authors"
+	"stats_identifier"	"131073"
+	"defindex"	"20"
+}

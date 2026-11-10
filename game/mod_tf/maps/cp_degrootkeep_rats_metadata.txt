@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Sandcastle"
+	"localized_name"	"#TF_Map_Sandcastle"
+	"game_type"	"#TF_MedievalAttackDefend"
+	"official"	"community"
+	"authors"	"#cp_degrootkeep_rats_authors"
+	"stats_identifier"	"10682368"
+	"defindex"	"163"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Mann Manor"
+	"localized_name"	"#TF_ManorEvent"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"valve"
+	"authors"	"#cp_manor_event_authors"
+	"stats_identifier"	"1245185"
+	"defindex"	"79"
+}

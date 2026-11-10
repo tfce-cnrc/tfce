@@ -1,0 +1,12 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Frontier"
+	"authors"	"#pl_frontier_authors"
+	"stats_identifier"	"1"
+	"defindex"	"38"
+	"soldier_statue"
+	{
+		"origin"	"3070 -3013 -193"
+		"angles"	"0 -90 0"
+	}
+}

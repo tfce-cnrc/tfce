@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Granary"
+	"localized_name"	"#TF_Map_cp_granary"
+	"game_type"	"#Gametype_CP"
+	"official"	"valve"
+	"stats_identifier"	"1114116"
+	"defindex"	"4"
+	"soldier_statue"
+	{
+		"origin"	"-544 -510 -416"
+		"angles"	"0 180 0"
+	}
+}

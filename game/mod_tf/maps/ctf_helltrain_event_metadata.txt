@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Helltrain"
+	"localized_name"	"#TF_Map_Helltrain"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_helltrain_event_authors"
+	"stats_identifier"	"8847360"
+	"defindex"	"135"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Hassle Castle"
+	"localized_name"	"#TF_Map_HassleCastle"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_hasslecastle_authors"
+	"stats_identifier"	"7536640"
+	"defindex"	"115"
+}

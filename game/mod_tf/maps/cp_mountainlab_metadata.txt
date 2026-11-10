@@ -1,0 +1,15 @@
+"MapMetadata"
+{
+	"display_name"	"Mountain Lab"
+	"localized_name"	"#TF_MountainLab"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"valve"
+	"authors"	"#cp_mountainlab_authors"
+	"stats_identifier"	"131077"
+	"defindex"	"35"
+	"soldier_statue"
+	{
+		"origin"	"-2930 1606 -1069"
+		"angles"	"0 90 0"
+	}
+}

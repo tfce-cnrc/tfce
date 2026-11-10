@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Barnblitz"
+	"localized_name"	"#TF_Map_pl_barnblitz"
+	"game_type"	"#Gametype_Escort"
+	"official"	"valve"
+	"stats_identifier"	"6"
+	"defindex"	"42"
+	"soldier_statue"
+	{
+		"origin"	"3415 -2144 -54"
+		"angles"	"0 90 0"
+	}
+}

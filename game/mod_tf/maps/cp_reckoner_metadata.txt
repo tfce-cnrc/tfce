@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Reckoner"
+	"localized_name"	"#TF_Map_Reckoner"
+	"game_type"	"#Gametype_CP"
+	"official"	"community"
+	"authors"	"#cp_reckoner_authors"
+	"stats_identifier"	"9830400"
+	"defindex"	"150"
+}

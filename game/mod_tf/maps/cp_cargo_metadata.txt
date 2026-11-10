@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Cargo"
+	"localized_name"	"#TF_Map_Cargo"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_cargo_authors"
+	"stats_identifier"	"13565952"
+	"defindex"	"207"
+}

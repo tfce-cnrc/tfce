@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Premuda"
+	"authors"	"#cp_premuda_authors"
+	"stats_identifier"	"15007744"
+	"defindex"	"229"
+}

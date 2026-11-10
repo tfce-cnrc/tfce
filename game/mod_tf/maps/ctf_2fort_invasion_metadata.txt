@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"2Fort Invasion"
+	"localized_name"	"#TF_Map_2FortInv"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_2fort_invasion_authors"
+	"stats_identifier"	"983040"
+	"defindex"	"55"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Cachoeira"
+	"localized_name"	"#TF_Map_Cachoeira"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_cachoeira_authors"
+	"stats_identifier"	"12058624"
+	"defindex"	"184"
+}

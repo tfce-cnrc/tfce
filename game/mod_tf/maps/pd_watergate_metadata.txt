@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Watergate"
+	"localized_name"	"#TF_Map_Watergate"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_watergate_authors"
+	"stats_identifier"	"1048577"
+	"defindex"	"63"
+}

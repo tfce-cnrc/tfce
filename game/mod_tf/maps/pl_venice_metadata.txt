@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Venice"
+	"localized_name"	"#TF_Map_Venice"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_venice_authors"
+	"stats_identifier"	"9764864"
+	"defindex"	"149"
+}

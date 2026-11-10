@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Highpass"
+	"localized_name"	"#TF_Map_Highpass"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_highpass_authors"
+	"stats_identifier"	"851975"
+	"defindex"	"59"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Devastation"
+	"localized_name"	"#TF_Map_Devastation"
+	"game_type"	"#GameType_ZI"
+	"official"	"community"
+	"authors"	"#zi_devastation_final1_authors"
+	"stats_identifier"	"11141120"
+	"defindex"	"170"
+}

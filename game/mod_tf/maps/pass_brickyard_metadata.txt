@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_pass_brickyard"
+	"stats_identifier"	"917504"
+	"defindex"	"50"
+}

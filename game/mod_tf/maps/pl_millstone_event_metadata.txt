@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Hellstone"
+	"localized_name"	"#TF_Map_MillstoneEvent"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_millstone_event_authors"
+	"stats_identifier"	"1245193"
+	"defindex"	"77"
+}

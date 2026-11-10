@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Afterlife"
+	"localized_name"	"#TF_Map_Afterlife"
+	"game_type"	"#Gametype_Arena"
+	"official"	"community"
+	"authors"	"#arena_afterlife_authors"
+	"stats_identifier"	"14155776"
+	"defindex"	"216"
+}

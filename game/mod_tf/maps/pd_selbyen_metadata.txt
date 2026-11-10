@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Selbyen"
+	"localized_name"	"#TF_Map_Selbyen"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_selbyen_authors"
+	"stats_identifier"	"10092544"
+	"defindex"	"154"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Boardwalk"
+	"localized_name"	"#TF_Map_Boardwalk"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_boardwalk_authors"
+	"stats_identifier"	"13697024"
+	"defindex"	"209"
+}

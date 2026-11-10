@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Viaduct"
+	"localized_name"	"#TF_Map_koth_viaduct"
+	"game_type"	"#Gametype_Koth"
+	"official"	"valve"
+	"stats_identifier"	"1114120"
+	"defindex"	"8"
+	"soldier_statue"
+	{
+		"origin"	"-979 0 240"
+		"angles"	"0 180 0"
+	}
+}

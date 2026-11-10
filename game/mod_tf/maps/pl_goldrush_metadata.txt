@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Gold Rush"
+	"localized_name"	"#TF_Map_pl_goldrush"
+	"game_type"	"#Gametype_Escort"
+	"official"	"valve"
+	"stats_identifier"	"2"
+	"defindex"	"15"
+	"soldier_statue"
+	{
+		"origin"	"-2780 -650 0"
+		"angles"	"0 90 0"
+	}
+}

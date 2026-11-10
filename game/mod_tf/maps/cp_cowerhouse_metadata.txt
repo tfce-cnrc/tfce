@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Cowerhouse"
+	"localized_name"	"#TF_Map_Cowerhouse"
+	"game_type"	"#Gametype_CP"
+	"official"	"community"
+	"authors"	"#cp_cowerhouse_authors"
+	"stats_identifier"	"14024704"
+	"defindex"	"214"
+}

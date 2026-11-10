@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Matterhorn"
+	"authors"	"#plr_matterhorn_authors"
+	"stats_identifier"	"14680064"
+	"defindex"	"224"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Snowtower"
+	"localized_name"	"#TF_Map_Snowtower"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_snowtower_authors"
+	"stats_identifier"	"11206656"
+	"defindex"	"171"
+}

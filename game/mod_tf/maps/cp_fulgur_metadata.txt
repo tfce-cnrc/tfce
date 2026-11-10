@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Fulgur"
+	"localized_name"	"#TF_Map_Fulgur"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_fulgur_authors"
+	"stats_identifier"	"13500416"
+	"defindex"	"206"
+}

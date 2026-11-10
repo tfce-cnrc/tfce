@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Corruption"
+	"localized_name"	"#TF_Map_Corruption"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_corruption_authors"
+	"stats_identifier"	"10813440"
+	"defindex"	"165"
+}

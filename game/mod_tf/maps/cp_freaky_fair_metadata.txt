@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Freaky Fair"
+	"localized_name"	"#TF_Map_FreakyFair"
+	"game_type"	"#Gametype_CP"
+	"official"	"community"
+	"authors"	"#cp_freaky_fair_authors"
+	"stats_identifier"	"12648448"
+	"defindex"	"193"
+}

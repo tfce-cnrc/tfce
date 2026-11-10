@@ -10,6 +10,9 @@
 #include "rtime.h"
 #include "econ_dynamic_recipe.h"
 #include "econ_paintkit.h"
+#ifdef PROJECT_TF
+#include "tf_map_metadata.h"
+#endif
 
 
 	#ifndef EXTERNALTESTS_DLL
@@ -733,9 +736,9 @@ const locchar_t *CEconItemDescription::GetLocalizedStringForStrangeRestrictionAt
 #ifdef PROJECT_TF
 	case kStrangeEventRestriction_Map:
 	{
-		const MapDef_t *pMap = GetItemSchema()->GetMasterMapDefByIndex( unRestrictionValue );
-		if ( pMap )
-			return pLocalizationProvider->Find( pMap->pszMapNameLocKey );
+		const CTFMapMetadata *pMap = TFMapMetadata()->FindByDefIndex( unRestrictionValue );
+		if ( pMap && pMap->GetLocalizedNameToken() )
+			return pLocalizationProvider->Find( pMap->GetLocalizedNameToken() );
 	}
 	case kStrangeEventRestriction_Competitive:
 	{

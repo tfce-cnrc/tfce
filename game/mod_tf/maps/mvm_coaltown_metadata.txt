@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_MVM_Map_CoalTown"
+	"stats_identifier"	"6160384"
+	"defindex"	"94"
+}

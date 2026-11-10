@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_ctf_sawmill"
+	"stats_identifier"	"65538"
+	"defindex"	"26"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

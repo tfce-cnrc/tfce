@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Brew"
+	"localized_name"	"#TF_Map_Brew"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_brew_authors"
+	"stats_identifier"	"11403264"
+	"defindex"	"174"
+}

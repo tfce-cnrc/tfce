@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Laughter"
+	"localized_name"	"#TF_Map_Laughter"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_slaughter_event_authors"
+	"stats_identifier"	"7340032"
+	"defindex"	"112"
+}

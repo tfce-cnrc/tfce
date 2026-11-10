@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Pit of Death"
+	"localized_name"	"#TF_Map_PitOfDeath"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_pit_of_death_authors"
+	"stats_identifier"	"1245196"
+	"defindex"	"100"
+}

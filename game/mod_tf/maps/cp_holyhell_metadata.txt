@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_HolyHell"
+	"authors"	"#cp_holyhell_authors"
+	"stats_identifier"	"15138816"
+	"defindex"	"231"
+}

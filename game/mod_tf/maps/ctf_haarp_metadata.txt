@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Haarp"
+	"localized_name"	"#TF_Map_Haarp"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#ctf_haarp_authors"
+	"stats_identifier"	"11337728"
+	"defindex"	"173"
+}

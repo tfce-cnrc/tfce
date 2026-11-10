@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Coldfront"
+	"authors"	"#cp_coldfront_authors"
+	"stats_identifier"	"262146"
+	"defindex"	"34"
+}

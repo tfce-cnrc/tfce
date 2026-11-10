@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Steel"
+	"authors"	"#cp_steel_authors"
+	"stats_identifier"	"131078"
+	"defindex"	"19"
+}

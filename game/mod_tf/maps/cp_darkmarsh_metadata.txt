@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Darkmarsh"
+	"localized_name"	"#TF_Map_Darkmarsh"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_darkmarsh_authors"
+	"stats_identifier"	"12582912"
+	"defindex"	"192"
+}

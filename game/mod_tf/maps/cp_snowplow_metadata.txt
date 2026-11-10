@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Snowplow"
+	"localized_name"	"#TF_Map_Snowplow"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_snowplow_authors"
+	"stats_identifier"	"1048580"
+	"defindex"	"54"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Snowfall"
+	"localized_name"	"#TF_Map_Snowfall"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_snowfall_final_authors"
+	"stats_identifier"	"7864320"
+	"defindex"	"120"
+}

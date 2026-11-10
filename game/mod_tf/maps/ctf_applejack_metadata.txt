@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Applejack"
+	"localized_name"	"#TF_Map_Applejack"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_applejack_authors"
+	"stats_identifier"	"12255232"
+	"defindex"	"187"
+}

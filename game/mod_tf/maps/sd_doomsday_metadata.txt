@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Doomsday"
+	"localized_name"	"#TF_Map_sd_doomsday"
+	"game_type"	"#Gametype_SD"
+	"official"	"valve"
+	"stats_identifier"	"1048576"
+	"defindex"	"43"
+	"soldier_statue"
+	{
+		"origin"	"-1025 675 128"
+		"angles"	"0 90 0"
+	}
+}

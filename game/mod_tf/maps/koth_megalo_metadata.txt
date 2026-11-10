@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Megalo"
+	"localized_name"	"#TF_Map_Megalo"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_megalo_authors"
+	"stats_identifier"	"7471104"
+	"defindex"	"114"
+}

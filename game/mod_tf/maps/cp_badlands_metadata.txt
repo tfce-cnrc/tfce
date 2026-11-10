@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Badlands"
+	"localized_name"	"#TF_Map_cp_badlands"
+	"game_type"	"#Gametype_CP"
+	"official"	"valve"
+	"stats_identifier"	"1114114"
+	"defindex"	"2"
+	"soldier_statue"
+	{
+		"origin"	"808 -1079 64"
+		"angles"	"0 135 0"
+	}
+}

@@ -1,0 +1,12 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Sunshine"
+	"authors"	"#cp_sunshine_authors"
+	"stats_identifier"	"1114121"
+	"defindex"	"47"
+	"soldier_statue"
+	{
+		"origin"	"-4725 5860 65"
+		"angles"	"0 180 0"
+	}
+}

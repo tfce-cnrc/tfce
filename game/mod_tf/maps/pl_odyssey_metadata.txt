@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Odyssey"
+	"localized_name"	"#TF_Map_Odyssey"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_odyssey_authors"
+	"stats_identifier"	"11927552"
+	"defindex"	"182"
+}

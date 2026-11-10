@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Brimstone"
+	"localized_name"	"#TF_Map_FifthCurveEvent"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_fifthcurve_event_authors"
+	"stats_identifier"	"1245195"
+	"defindex"	"99"
+}

@@ -1,0 +1,13 @@
+"MapMetadata"
+{
+	"display_name"	"Cactus Canyon"
+	"localized_name"	"TF_Map_pl_cactuscanyon"
+	"game_type"	"#Gametype_Escort"
+	"official"	"valve"
+	"stats_identifier"	"7"
+	"defindex"	"60"
+	"tags"
+	{
+		"beta"	"1"
+	}
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Terror"
+	"localized_name"	"#TF_Map_Terror"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_terror_event_authors"
+	"stats_identifier"	"8192000"
+	"defindex"	"125"
+}

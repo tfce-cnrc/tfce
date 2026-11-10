@@ -1,0 +1,18 @@
+"MapMetadata"
+{
+	"display_name"	"2Fort"
+	"localized_name"	"#TF_Map_ctf_2fort"
+	"game_type"	"#Gametype_CTF"
+	"official"	"valve"
+	"stats_identifier"	"65536"
+	"defindex"	"12"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+	"soldier_statue"
+	{
+		"origin"	"483 613 0"
+		"angles"	"0 180 0"
+	}
+}

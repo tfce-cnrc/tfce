@@ -1,0 +1,18 @@
+"MapMetadata"
+{
+	"display_name"	"Well"
+	"localized_name"	"#TF_Map_cp_well"
+	"game_type"	"#Gametype_CP"
+	"official"	"valve"
+	"stats_identifier"	"262150"
+	"defindex"	"11"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+	"soldier_statue"
+	{
+		"origin"	"1255 515 -512"
+		"angles"	"0 180 0"
+	}
+}

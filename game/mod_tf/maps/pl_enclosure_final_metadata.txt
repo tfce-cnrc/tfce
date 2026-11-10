@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Enclosure"
+	"localized_name"	"#TF_Map_Enclosure"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_enclosure_final_authors"
+	"stats_identifier"	"6881280"
+	"defindex"	"105"
+}

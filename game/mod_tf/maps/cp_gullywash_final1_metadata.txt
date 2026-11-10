@@ -1,0 +1,12 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Gullywash"
+	"authors"	"#cp_gullywash_final1_authors"
+	"stats_identifier"	"1114118"
+	"defindex"	"6"
+	"soldier_statue"
+	{
+		"origin"	"200 83 47"
+		"angles"	"0 -102 0"
+	}
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Cutter"
+	"localized_name"	"#TF_Map_Cutter"
+	"game_type"	"#Gametype_EscortRace"
+	"official"	"community"
+	"authors"	"#plr_cutter_authors"
+	"stats_identifier"	"13238272"
+	"defindex"	"202"
+}

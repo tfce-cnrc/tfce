@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Overgrown"
+	"localized_name"	"#TF_Map_Overgrown"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_overgrown_authors"
+	"stats_identifier"	"12124160"
+	"defindex"	"185"
+}

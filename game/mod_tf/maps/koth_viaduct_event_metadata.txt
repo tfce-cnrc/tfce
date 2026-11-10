@@ -1,0 +1,9 @@
+"MapMetadata"
+{
+	"display_name"	"Eyeaduct"
+	"localized_name"	"#TF_Map_koth_viaduct_event"
+	"game_type"	"#Gametype_Koth"
+	"official"	"valve"
+	"stats_identifier"	"1245186"
+	"defindex"	"78"
+}

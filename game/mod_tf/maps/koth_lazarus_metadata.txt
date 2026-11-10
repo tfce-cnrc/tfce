@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Lazarus"
+	"localized_name"	"#TF_Map_Lazarus"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_lazarus_authors"
+	"stats_identifier"	"6750208"
+	"defindex"	"103"
+}

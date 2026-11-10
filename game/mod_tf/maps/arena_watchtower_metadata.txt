@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_WatchTower"
+	"authors"	"#arena_watchtower_authors"
+	"stats_identifier"	"655360"
+	"defindex"	"64"
+}

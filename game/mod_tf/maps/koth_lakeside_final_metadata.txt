@@ -1,0 +1,11 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Lakeside"
+	"authors"	"#koth_lakeside_authors"
+	"stats_identifier"	"196610"
+	"defindex"	"40"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

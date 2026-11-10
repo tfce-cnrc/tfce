@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Snakewater"
+	"authors"	"#cp_snakewater_final1_authors"
+	"stats_identifier"	"1114119"
+	"defindex"	"7"
+}

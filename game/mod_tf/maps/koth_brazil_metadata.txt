@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Brazil"
+	"localized_name"	"#TF_Map_Brazil"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_brazil_authors"
+	"stats_identifier"	"6946816"
+	"defindex"	"106"
+}

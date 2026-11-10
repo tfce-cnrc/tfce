@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Nightfall"
+	"authors"	"#plr_nightfall_authors"
+	"stats_identifier"	"327682"
+	"defindex"	"39"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Tiny Rock"
+	"localized_name"	"#TF_Map_TinyRock"
+	"game_type"	"#GameType_VSH"
+	"official"	"community"
+	"authors"	"#vsh_tinyrock_authors"
+	"stats_identifier"	"10158080"
+	"defindex"	"155"
+}

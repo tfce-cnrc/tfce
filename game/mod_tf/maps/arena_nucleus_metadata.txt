@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_arena_nucleus"
+	"stats_identifier"	"655365"
+	"defindex"	"69"
+}

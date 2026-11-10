@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Byre"
+	"localized_name"	"#TF_Map_Byre"
+	"game_type"	"#Gametype_Arena"
+	"official"	"community"
+	"authors"	"#arena_byre_authors"
+	"stats_identifier"	"983042"
+	"defindex"	"73"
+}

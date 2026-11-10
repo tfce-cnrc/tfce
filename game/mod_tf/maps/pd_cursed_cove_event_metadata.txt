@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Cursed Cove"
+	"localized_name"	"#TF_Map_CursedCove"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_cursed_cove_event_authors"
+	"stats_identifier"	"7274496"
+	"defindex"	"111"
+}

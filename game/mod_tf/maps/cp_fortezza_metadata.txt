@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Fortezza"
+	"localized_name"	"#TF_Map_Fortezza"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_fortezza_authors"
+	"stats_identifier"	"13041664"
+	"defindex"	"199"
+}

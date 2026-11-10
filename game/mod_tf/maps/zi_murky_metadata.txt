@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Murky"
+	"localized_name"	"#TF_Map_Murky"
+	"game_type"	"#GameType_ZI"
+	"official"	"community"
+	"authors"	"#zi_murky_authors"
+	"stats_identifier"	"10878976"
+	"defindex"	"166"
+}

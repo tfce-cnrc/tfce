@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Dynamite"
+	"localized_name"	"#TF_Map_Dynamite"
+	"game_type"	"#GameType_TOW"
+	"official"	"community"
+	"authors"	"#tow_dynamite_authors"
+	"stats_identifier"	"12713984"
+	"defindex"	"194"
+}

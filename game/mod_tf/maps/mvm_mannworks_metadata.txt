@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_MVM_Map_Mannworks"
+	"stats_identifier"	"6225920"
+	"defindex"	"95"
+}

@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Nutcracker"
+	"authors"	"#pd_nutcracker_authors"
+	"stats_identifier"	"14352384"
+	"defindex"	"219"
+}

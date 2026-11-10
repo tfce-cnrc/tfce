@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Demolition"
+	"localized_name"	"#TF_Map_Demolition"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_demolition_authors"
+	"stats_identifier"	"13893632"
+	"defindex"	"212"
+}

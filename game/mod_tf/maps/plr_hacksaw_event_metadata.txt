@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Bonesaw"
+	"localized_name"	"#TF_Map_Bonesaw"
+	"game_type"	"#Gametype_EscortRace"
+	"official"	"community"
+	"authors"	"#plr_hacksaw_event_authors"
+	"stats_identifier"	"8912896"
+	"defindex"	"136"
+}

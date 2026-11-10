@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Badwater Basin"
+	"localized_name"	"#TF_Map_pl_badwater"
+	"game_type"	"#Gametype_Escort"
+	"official"	"valve"
+	"stats_identifier"	"1114124"
+	"defindex"	"18"
+	"soldier_statue"
+	{
+		"origin"	"2690 -416 131"
+		"angles"	"0 -90 0"
+	}
+}

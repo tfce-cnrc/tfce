@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Gravestone"
+	"localized_name"	"#TF_Map_RumbleEvent"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_rumble_event_authors"
+	"stats_identifier"	"7077888"
+	"defindex"	"108"
+}

@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Upward"
+	"localized_name"	"#TF_Map_pl_upward"
+	"game_type"	"#Gametype_Escort"
+	"official"	"valve"
+	"stats_identifier"	"5"
+	"defindex"	"31"
+	"soldier_statue"
+	{
+		"origin"	"-736 -2275 63"
+		"angles"	"0 0 0"
+	}
+}

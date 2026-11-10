@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_arena_ravine"
+	"stats_identifier"	"655366"
+	"defindex"	"70"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Emerge"
+	"localized_name"	"#TF_Map_Emerge"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_emerge_authors"
+	"stats_identifier"	"11730944"
+	"defindex"	"179"
+}

@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_koth_nucleus"
+	"stats_identifier"	"196611"
+	"defindex"	"25"
+}

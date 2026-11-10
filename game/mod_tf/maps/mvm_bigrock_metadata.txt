@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_MVM_Map_Bigrock"
+	"stats_identifier"	"6029312"
+	"defindex"	"92"
+}

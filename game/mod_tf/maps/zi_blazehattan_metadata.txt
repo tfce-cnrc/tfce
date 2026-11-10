@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Blazehattan"
+	"localized_name"	"#TF_Map_Blazehattan"
+	"game_type"	"#GameType_ZI"
+	"official"	"community"
+	"authors"	"#zi_blazehattan_authors"
+	"stats_identifier"	"12910592"
+	"defindex"	"197"
+}

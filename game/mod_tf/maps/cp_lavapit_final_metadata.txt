@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Lava Pit"
+	"localized_name"	"#TF_Map_LavaPit"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_lavapit_final_authors"
+	"stats_identifier"	"10551296"
+	"defindex"	"161"
+}

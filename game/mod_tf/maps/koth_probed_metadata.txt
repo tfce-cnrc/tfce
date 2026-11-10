@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Probed"
+	"localized_name"	"#TF_Map_Probed"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_probed_authors"
+	"stats_identifier"	"983043"
+	"defindex"	"58"
+}

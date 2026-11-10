@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Pelican Peak"
+	"localized_name"	"#TF_Map_PelicanPeak"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_pelican_peak_authors"
+	"stats_identifier"	"10027008"
+	"defindex"	"153"
+}

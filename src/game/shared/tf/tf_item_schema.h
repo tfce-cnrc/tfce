@@ -287,39 +287,6 @@ struct MvMMission_t
 };
 
 //-----------------------------------------------------------------------------
-// Maps
-//-----------------------------------------------------------------------------
-
-typedef uint32 map_identifier_t;
-
-typedef uint32 MapDefIndex_t;
-
-struct MapDef_t
-{
-	MapDef_t()
-		: m_nStatsIdentifier( (MapDefIndex_t)-1 )
-	{}
-
-	MapDefIndex_t m_nDefIndex;
-	const char* pszMapName;
-	const char* pszMapNameLocKey;
-	const char* pszAuthorsLocKey;		// if set, will be considered a community map in the UI
-	const char* pszStrangePrefixLocKey;
-
-	// The m_nStatsIdentifier field is used when looking up a map in a user's gamestats.
-	// It's a relic from the quickplay days and how the maps were defined in the schema back then.
-	// We've since switched to using a map defindex, which is easier to read and manage, but this
-	// field still needs to be used to lookup map gamestats because millions of customers
-	// have these maps identified by those numbers in their gamestats.  The old numbers for existing
-	// maps is already defined in _maps.txt newly defined maps don't need to specify a "statsidentifier"
-	// field, because they will generate their own unique identifier.
-	map_identifier_t m_nStatsIdentifier;
-	map_identifier_t GetStatsIdentifier() const { return m_nStatsIdentifier == -1 ? (m_nDefIndex << 16) : m_nStatsIdentifier; }
-	bool IsCommunityMap() const { return pszAuthorsLocKey != NULL; }
-	CUtlVector<econ_tag_handle_t>	vecTags;
-};
-
-//-----------------------------------------------------------------------------
 // CTFItemSchema
 //-----------------------------------------------------------------------------
 class CTFItemSchema : public CEconItemSchema
@@ -356,10 +323,6 @@ public:
 	/// Handles k_iMvmMissionIndex_Any and k_iMvmMissionIndex_NotInSchema
 	const char *GetMvmMissionName( int iChallengeIndex ) const;
 
-	int GetMapCount() const { return m_vecMasterListOfMaps.Count(); }
-	const MapDef_t *GetMasterMapDefByName( const char *pszSearchName ) const;
-	const MapDef_t *GetMasterMapDefByIndex( MapDefIndex_t unIndex ) const;
-	const CUtlVector<MapDef_t*>& GetMasterMapsList() const { return m_vecMasterListOfMaps; }
 
 
 public:
@@ -384,9 +347,7 @@ private:
 	void InitializeStringTable( const char **ppStringTable, unsigned int unStringCount, CUtlVector<const char *> *out_pvecStringTable );
 
 	bool BInitMvmMissions( KeyValues *pKVMvmMaps, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitMaps( KeyValues *pKVMaps, CUtlVector<CUtlString> *pVecErrors );
 
-	bool BPostInitMaps( CUtlVector<CUtlString> *pVecErrors );
 
 
 	CUtlVector<const char *> m_vecClassUsabilityStrings;
@@ -397,7 +358,6 @@ private:
 	CUtlVector<MvMMap_t> m_vecMvMMaps;
 	CUtlVector<MvMMission_t> m_vecMvMMissions;
 
-	CUtlVector<MapDef_t*> m_vecMasterListOfMaps;
 };
 
 #endif // TFITEMSCHEMA_H

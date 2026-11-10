@@ -7,6 +7,9 @@
 #include "econ_dynamic_recipe.h"
 #include "schemainitutils.h"
 #include "econ_paintkit.h"
+#if defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#include "tf_map_metadata.h"
+#endif
 
 
 
@@ -374,11 +377,11 @@ bool CEconTool_StrangePartRestriction::BFinishInitialization()
 			if ( !m_pszRestrictionValue )
 				return false;
 
-			const MapDef_t *pSchemaMap = GetItemSchema()->GetMasterMapDefByName( m_pszRestrictionValue );
-			if ( !pSchemaMap )
+			const CTFMapMetadata *pMap = TFMapMetadata()->Find( m_pszRestrictionValue );
+			if ( !pMap || !pMap->HasDefIndex() )
 				return false;
 
-			m_unRestrictionValue = pSchemaMap->m_nDefIndex;
+			m_unRestrictionValue = pMap->GetDefIndex();
 		}
 		break;
 		case kStrangeEventRestriction_Competitive:

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Graveyard"
+	"localized_name"	"#TF_Map_Graveyard"
+	"game_type"	"#Gametype_Arena"
+	"official"	"community"
+	"authors"	"#arena_lumberyard_event_authors"
+	"stats_identifier"	"8257536"
+	"defindex"	"126"
+}

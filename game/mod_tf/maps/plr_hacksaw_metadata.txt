@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Hacksaw"
+	"localized_name"	"#TF_Map_Hacksaw"
+	"game_type"	"#Gametype_EscortRace"
+	"official"	"community"
+	"authors"	"#plr_hacksaw_authors"
+	"stats_identifier"	"11468800"
+	"defindex"	"175"
+}

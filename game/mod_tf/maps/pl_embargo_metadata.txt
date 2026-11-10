@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Embargo"
+	"localized_name"	"#TF_Map_Embargo"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_embargo_authors"
+	"stats_identifier"	"11862016"
+	"defindex"	"181"
+}

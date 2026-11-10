@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Hadal"
+	"localized_name"	"#TF_Map_Hadal"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_hadal_authors"
+	"stats_identifier"	"12189696"
+	"defindex"	"186"
+}

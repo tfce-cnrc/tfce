@@ -1,0 +1,9 @@
+"MapMetadata"
+{
+	"display_name"	"Helltower"
+	"localized_name"	"#TF_Map_plr_hightower_event"
+	"game_type"	"#Gametype_EscortRace"
+	"official"	"valve"
+	"stats_identifier"	"1245188"
+	"defindex"	"82"
+}

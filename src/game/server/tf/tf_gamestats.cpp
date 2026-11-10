@@ -492,10 +492,14 @@ void CTFGameStats::SendStatsToPlayer( CTFPlayer *pPlayer, bool bIsAlive )
 	}
 	MessageEnd();
 
-	for ( int i = 0; i < GetItemSchema()->GetMapCount(); i++ )
+	CUtlVector< const CTFMapMetadata * > vecMaps;
+	TFMapMetadata()->GetAll( vecMaps );
+	FOR_EACH_VEC( vecMaps, i )
 	{
-		const MapDef_t *pMapDef = GetItemSchema()->GetMasterMapDefByIndex( i );
-		if ( V_strcmp( pMapDef->pszMapName, gpGlobals->mapname.ToCStr() ) == 0 )
+		const CTFMapMetadata *pMap = vecMaps[i];
+		if ( !pMap->HasStatsIdentifier() )
+			continue;
+		if ( V_stricmp( pMap->GetMapName(), gpGlobals->mapname.ToCStr() ) == 0 )
 		{
 			iStat = 0;
 			iSendBits = 0;
@@ -512,7 +516,7 @@ void CTFGameStats::SendStatsToPlayer( CTFPlayer *pPlayer, bool bIsAlive )
 
 			UserMessageBegin( filter, "MapStatsUpdate" );
 
-			WRITE_UBITLONG( pMapDef->GetStatsIdentifier(), 32 );	// write the mapid
+			WRITE_UBITLONG( pMap->GetStatsIdentifier(), 32 );	// write the mapid
 			WRITE_LONG( iSendBits );					// write the bit mask of which stats follow in the message
 
 			// write all the non-zero stats according to the bit mask
