@@ -39,9 +39,6 @@ enum EDescriptionLineMetaFlags
 	kDescLineFlag_Set		= 0x040,						// this line is associated with item sets somehow
 	kDescLineFlag_LimitedUse= 0x080,						// this is a limited use item
 	kDescLineFlag_SetName	= 0x100,						// this line is the title for an item set
-	kDescLineFlag_Collection			= 0x200,			// this line is associated with item collections
-	kDescLineFlag_CollectionCurrentItem	= 0x400,			// this line is the current item being describe
-	kDescLineFlag_CollectionName		= 0x800,			// this line is the collection name
 	kDescLineFlag_CaseBonusContent		= 0x1000,			// this line is the case bonus content
 	kDescLineFlag_MouseOverPanel		= 0x2000,			// this line is for mouse over panel only
 	kDescLineFlag_UserProvided			= 0x4000,			// user-generated content
@@ -228,12 +225,10 @@ private:
 	virtual void Generate_Uses( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	virtual void Generate_EventDetail( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	virtual void Generate_ItemSetDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
-	virtual void Generate_CollectionDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	virtual void Generate_ExpirationDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	virtual void Generate_DropPeriodDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	
 	virtual void Generate_VisibleAttributes( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
-	virtual void Generate_DirectX8Warning( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 
 	// Helpers for the above.
 	virtual void Generate_ItemLevelDesc_Default( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem, const locchar_t *locTypename );

@@ -261,11 +261,8 @@ void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider
 		Generate_XifierToolTargetItem( pLocalizationProvider, pEconItem );
 		Generate_EventDetail( pLocalizationProvider, pEconItem );
 		Generate_ItemSetDesc( pLocalizationProvider, pEconItem );
-		Generate_CollectionDesc( pLocalizationProvider, pEconItem );
 		Generate_ExpirationDesc( pLocalizationProvider, pEconItem );
 		Generate_DropPeriodDesc( pLocalizationProvider, pEconItem ); 
-
-		Generate_DirectX8Warning( pLocalizationProvider, pEconItem );
 	}
 }
 
@@ -505,8 +502,7 @@ static void GenerateLocalizedFullItemName
 	static CSchemaAttributeDefHandle pAttrDef_HideSeries( "hide crate series number" );
 	uint32 unHideSeriesNumber = 0;
 	bool bHideSeriesNumber = pAttrDef_HideSeries && FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pEconItem, pAttrDef_HideSeries, &unHideSeriesNumber ) && ( unHideSeriesNumber != 0 );
-	// do not display series number for crates that have a collection reference
-	if ( !bHideSeriesNumber && pAttrDef_SupplyCrateSeries && pEconItemDefinition->GetItemClass() && !Q_stricmp( pEconItemDefinition->GetItemClass(), "supply_crate" ) && !pEconItemDefinition->GetCollectionReference() )
+	if ( !bHideSeriesNumber && pAttrDef_SupplyCrateSeries && pEconItemDefinition->GetItemClass() && !Q_stricmp( pEconItemDefinition->GetItemClass(), "supply_crate" ) )
 	{
 		// It's a crate, find a series #
 		uint32 unSupplyCrateSeries;
@@ -794,8 +790,8 @@ void CEconItemDescription::Generate_ItemLevelDesc( const CLocalizationProvider *
 
 	const locchar_t *locTypename = pLocalizationProvider->Find( pItemDef->GetItemTypeName() );
 
-	// Not strange, but if you are paint kitted or have a collection reference dont create this
-	if ( GetPaintKitDefIndex( pEconItem ) || pItemDef->GetCollectionReference() )
+	// Not strange, but if you are paint kitted dont create this
+	if ( GetPaintKitDefIndex( pEconItem ) )
 		return;
 
 	// If we didn't generate a fancy strange name, we fall back to our default behavior.
@@ -1591,166 +1587,6 @@ void CEconItemDescription::Generate_ItemSetDesc( const CLocalizationProvider *pL
 }
 
 // --------------------------------------------------------------------------
-void CEconItemDescription::Generate_CollectionDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	tmZone( TELEMETRY_LEVEL1, TMZF_NONE, "%s", __FUNCTION__ );
-	VPROF_BUDGET( "CEconItemDescription::Generate_CollectionDesc()", g_pszEconDescriptionVprofGroup );
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	const CEconItemDefinition *pItemDef = pEconItem->GetItemDefinition();
-	if ( !pItemDef )
-		return;
-
-	// Adding a check for if the collection we are browsing contains cosmetics or decorated weapons.
-	// We can handle decorated weapons the same as cosmetics, since they have proper schema entries
-	bool bIsHatOrDecorated = false;
-
-	// For War Painted items (not War Paints themselves) we want highlight the row of the
-	// War Paint itself in the collection.  Look up our corresponding War Paint's item def
-	// and use that as our own if there is one.
-	uint32 nPaintkitDefindex = 0;
-	if ( GetPaintKitDefIndex( pEconItem, &nPaintkitDefindex ) )
-	{
-		auto pPaintkitItemDef = GetItemSchema()->GetPaintKitItemDefinition( nPaintkitDefindex );
-		if ( pPaintkitItemDef == NULL )
-		{
-			bIsHatOrDecorated = true;
-		}
-		pItemDef = pPaintkitItemDef ? pPaintkitItemDef : pItemDef;
-	}
-
-	const CEconItemCollectionDefinition *pCollection = GetCollection( pEconItem );
-	if ( !pCollection )
-		return;
-
-	// Collection Header .. 
-	const locchar_t *loc_name = pLocalizationProvider->Find( pCollection->m_pszLocalizedName );
-	
-	// Add a bit of spacing, this is only for the market
-	// Add empty line
-	AddDescLine( LOCCHAR( " " ), ATTRIB_COL_NEUTRAL, kDescLineFlag_CollectionName | kDescLineFlag_Empty );
-	AddDescLine( LOCCHAR( " " ), ATTRIB_COL_NEUTRAL, kDescLineFlag_CollectionName | kDescLineFlag_Empty );
-
-	AddDescLine(
-		CConstructLocalizedString( LOCCHAR( "%s1" ), loc_name ), 
-		ATTRIB_COL_NEUTRAL, 
-		kDescLineFlag_CollectionName 
-	);
-	
-	FOR_EACH_VEC( pCollection->m_iItemDefs, index )
-	{
-		int eFlag = kDescLineFlag_Collection;
-		const CEconItemDefinition *pTempItemDef = GetItemSchema()->GetItemDefinition( pCollection->m_iItemDefs[index] );
-		if ( pTempItemDef )
-		{
-			// Check if this item is already owned
-			bool bOwned = false;
-			bool bUnusual = false;
-
-			auto lambdaItemMatch = [&eFlag, &bOwned, &bUnusual]( const IEconItemInterface *pMatchingItem, EDescriptionLineMetaFlags eFlagsToAdd )
-			{
-				if ( !pMatchingItem )
-					return;
-
-				bOwned = true;
-				eFlag |= eFlagsToAdd;
-				if ( pMatchingItem->BIsUnusual() )
-				{
-					bUnusual = true;
-				}
-			};
-
-			if ( pTempItemDef == pItemDef )
-			{
-				lambdaItemMatch( pEconItem, kDescLineFlag_CollectionCurrentItem );
-			}
-#ifdef CLIENT_DLL
-			else 
-			{
-				CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-				if ( pLocalInv )
-				{
-					auto lambdaCheckHasItem = [ & ]( const CEconItemDefinition* pItemDef ) -> const CCopyableUtlVector< itemid_t >*
-					{
-						auto& vecItemsWithDefindex = pLocalInv->GetItemsWithDefindex( pItemDef->GetDefinitionIndex() );
-						if ( !vecItemsWithDefindex.IsEmpty() )
-							return &vecItemsWithDefindex;
-
-						uint32 unPaintkitDefidnex = 0;
-						if ( GetPaintKitDefIndex( pItemDef, &unPaintkitDefidnex ) && !bIsHatOrDecorated )
-						{
-							auto& vecItemsWithPaintkit = pLocalInv->GetItemsWithPaintkitDefindex( unPaintkitDefidnex );
-							if ( !vecItemsWithPaintkit.IsEmpty() )
-								return &vecItemsWithPaintkit;
-						}
-
-						return NULL;
-					};
-
-					const CEconItemCollectionDefinition *pRefCollection = GetItemSchema()->GetCollectionByName( pTempItemDef->GetCollectionReference() );
-					// if item has a collection reference, we are looking for all those items and this item
-					if ( pRefCollection )
-					{
-						tmZone( TELEMETRY_LEVEL1, TMZF_NONE, "%s - Collection Reference", __FUNCTION__ );
-						FOR_EACH_VEC( pRefCollection->m_iItemDefs, iRefCollectionItem  )
-						{
-							const CEconItemDefinition* pCollectionItemDef = GetItemSchema()->GetItemDefinition( pRefCollection->m_iItemDefs[ iRefCollectionItem ] );
-							if ( !pCollectionItemDef )
-							{
-								Assert( !"Collection references invalid defindex!" );
-								continue;
-							}
-
-							if ( !lambdaCheckHasItem( pCollectionItemDef ) )
-							{
-								bOwned = false;
-								break;
-							}
-						}
-					}
-					else 
-					{	
-						tmZone( TELEMETRY_LEVEL1, TMZF_NONE, "%s - Collection", __FUNCTION__ );
-						// Normal Backpack scan
-						auto pVecItems = lambdaCheckHasItem( pTempItemDef );
-						if ( pVecItems )
-						{
-							decltype( *pVecItems ) vecItems = *pVecItems;
-							FOR_EACH_VEC( vecItems, i )
-							{
-								auto pMatchingItem = pLocalInv->GetInventoryItemByItemID( vecItems[ i ] );
-								lambdaItemMatch( pMatchingItem, (EDescriptionLineMetaFlags)0 );
-							}
-						}
-					}
-				}
-			}
-#endif
-			
-			const locchar_t * pCheckmark = bOwned ? pLocalizationProvider->Find( "TF_Checkmark" ) : pLocalizationProvider->Find( "TF_LackOfCheckmark" );
-			if ( bOwned && bUnusual )
-			{
-				pCheckmark = pLocalizationProvider->Find( "TF_Checkmark_Unusual" );
-			}
-
-			AddDescLine( 
-				CConstructLocalizedString( LOCCHAR("%s1%s2"), pCheckmark,
-					CEconItemLocalizedFullNameGenerator(
-					pLocalizationProvider,
-					pTempItemDef
-				).GetFullName() ), 
-				ATTRIB_COL_NEUTRAL,
-				eFlag,
-				NULL,
-				pTempItemDef->GetDefinitionIndex()
-			);
-		}
-	}
-}
-
-
-// --------------------------------------------------------------------------
 // Purpose:
 // --------------------------------------------------------------------------
 void CEconItemDescription::Generate_ExpirationDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
@@ -1891,26 +1727,6 @@ void CEconItemDescription::Generate_VisibleAttributes( const CLocalizationProvid
 	AttributeDisplayer.SortAttributes();
 	AttributeDisplayer.Finalize( pEconItem, this, pLocalizationProvider );
 }
-
-// --------------------------------------------------------------------------
-void CEconItemDescription::Generate_DirectX8Warning( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-#ifdef CLIENT_DLL
-	static ConVarRef mat_dxlevel( "mat_dxlevel" );
-	const CEconItemDefinition *pEconItemDefinition = pEconItem->GetItemDefinition();
-	// If less than 90, we�re in DX8 mode. 
-	// Display warning if you are looking at a painthit item or case
-	if ( mat_dxlevel.GetInt() < 90 && pEconItemDefinition && ( pEconItemDefinition->GetItemCollectionDefinition() || pEconItemDefinition->GetCollectionReference() ) )
-	{
-		AddEmptyDescLine();
-		AddDescLine( pLocalizationProvider->Find( "#Attrib_DirectX8Warning" ),
-			ATTRIB_COL_NEGATIVE,
-			kDescLineFlag_Misc );
-	}
-
-#endif
-}
-
 
 bool CEconItemDescription::CRecipeNameAttributeDisplayer::OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value )
 {
