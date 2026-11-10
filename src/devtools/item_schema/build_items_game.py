@@ -521,22 +521,24 @@ def line_span( text, node ):
 	return ( start, len( text ) if end < 0 else end + 1 )
 
 
-def references_removed( node, removed ):
-	"""Does an achievement reward give a removed item? Returns (gives any, gives only removed)"""
-	refs = []
-	if not node.is_block():
-		refs.append( node.value )
-	else:
-		defindex = node.find( 'DefIndex' )
-		if defindex is not None:
-			refs.append( defindex.value )
-		items = node.find( 'Items' )
-		if items is not None:
-			refs.extend( child.key for child in items.children )
+def used_particle_effects( schema, kept_items ):
+	"""The attached particle effects that kept items and item sets name through attributes"""
+	particle_attributes = set()
+	for node in schema.root.find( 'attributes' ).children:
+		name, attribute_class = node.find( 'name' ), node.find( 'attribute_class' )
+		if name is not None and attribute_class is not None and attribute_class.value.startswith( 'set_attached_particle' ):
+			particle_attributes.add( name.value )
 
-	refs = [ int( r ) for r in refs if r.isdigit() ]
-	hits = [ r for r in refs if r in removed ]
-	return bool( hits ), bool( hits ) and len( hits ) == len( refs )
+	values = []
+	for defindex in kept_items:
+		values += [ value for name, value in schema.attributes( defindex ).items() if name in particle_attributes ]
+	item_sets = schema.root.find( 'item_sets' )
+	for item_set in ( item_sets.children if item_sets is not None else [] ):
+		attributes = ( item_set.to_dict().get( 'attributes' ) or {} )
+		for name, attr in attributes.items():
+			if name in particle_attributes:
+				values.append( attr.get( 'value' ) if isinstance( attr, dict ) else attr )
+	return { int( float( value ) ) for value in values if value and float( value ) > 0 }
 
 
 class Cutter:
@@ -563,12 +565,20 @@ class Cutter:
 		return False
 
 	def spans( self, text, node ):
-		"""The lines of the outermost cut nodes under node"""
+		"""The lines of the outermost cut nodes under node. Blank lines between cut
+		siblings go with them."""
 		if self.is_cut( node ):
 			return [ line_span( text, node ) ]
 		out = []
+		previous_cut = False
 		for child in node.children:
-			out += self.spans( text, child )
+			child_spans = self.spans( text, child )
+			cut = self.is_cut( child )
+			if cut and previous_cut and not text[ out[ -1 ][ 1 ]:child_spans[ 0 ][ 0 ] ].strip():
+				out[ -1 ] = ( out[ -1 ][ 0 ], child_spans[ 0 ][ 1 ] )
+			else:
+				out += child_spans
+			previous_cut = cut
 		return out
 
 
@@ -743,16 +753,9 @@ def main():
 		if node is not None:
 			cutter.mark( node )
 
-	# Removed items, and the achievement rewards that give them
+	# Removed items
 	for defindex in removed_items:
 		cutter.mark( schema.item_nodes[ defindex ] )
-	rewards = schema.root.find( 'achievement_rewards' )
-	for reward in ( rewards.children if rewards is not None else [] ):
-		gives_removed, gives_only_removed = references_removed( reward, removed_items )
-		if gives_only_removed:
-			cutter.mark( reward )
-		elif gives_removed:
-			sys.exit( 'Achievement reward "%s" gives removed and kept items, handle it by hand.' % reward.key )
 
 	# Prefabs nothing uses anymore
 	kept_items = [ d for d in sorted( schema.items ) if d not in removed_items ]
@@ -763,6 +766,25 @@ def main():
 			kept_prefabs.append( node )
 		else:
 			cutter.mark( node )
+
+	# Attached particle effects no kept item names, which includes every Unusual,
+	# killstreak and taunt effect
+	used_effects = used_particle_effects( schema, kept_items )
+	particles = schema.root.find( 'attribute_controlled_attached_particles' )
+	kept_effects = {}
+	for category in particles.children:
+		for effect in category.children:
+			if int( effect.key ) in used_effects:
+				system = effect.find( 'system' )
+				kept_effects[ int( effect.key ) ] = system.value if system is not None else ''
+			else:
+				cutter.mark( effect )
+	missing_effects = used_effects - set( kept_effects )
+	if missing_effects:
+		sys.exit( 'Items name particle effects the schema lacks: ' + ', '.join( map( str, sorted( missing_effects ) ) ) )
+	team_colored = [ e for e, system in kept_effects.items() if '_teamcolor_' in system ]
+	if team_colored:
+		sys.exit( 'Team colored effects also need their other team\'s effect kept: ' + ', '.join( map( str, sorted( team_colored ) ) ) )
 
 	# Entries naming removed items
 	for name in SECTIONS_NAMING_ITEMS:
