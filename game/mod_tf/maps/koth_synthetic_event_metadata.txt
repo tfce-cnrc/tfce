@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Sinthetic"
+	"localized_name"	"#TF_Map_Sinthetic"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_synthetic_event_authors"
+	"stats_identifier"	"8323072"
+	"defindex"	"127"
+}

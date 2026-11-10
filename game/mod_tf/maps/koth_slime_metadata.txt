@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Slime"
+	"localized_name"	"#TF_Map_Slime"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_slime_authors"
+	"stats_identifier"	"10485760"
+	"defindex"	"160"
+}

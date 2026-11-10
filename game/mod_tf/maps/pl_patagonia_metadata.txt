@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Patagonia"
+	"localized_name"	"#TF_Map_Patagonia"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_patagonia_authors"
+	"stats_identifier"	"13172736"
+	"defindex"	"201"
+}

@@ -1,0 +1,9 @@
+"MapMetadata"
+{
+	"display_name"	"Ghost Fort"
+	"localized_name"	"#TF_Map_koth_lakeside_event"
+	"game_type"	"#Gametype_Koth"
+	"official"	"valve"
+	"stats_identifier"	"1245187"
+	"defindex"	"81"
+}

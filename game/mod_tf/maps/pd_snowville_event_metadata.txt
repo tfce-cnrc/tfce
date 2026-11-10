@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"SnowVille"
+	"localized_name"	"#TF_Map_SnowVille"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_snowville_event_authors"
+	"stats_identifier"	"7798784"
+	"defindex"	"119"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Spineyard"
+	"localized_name"	"#TF_Map_Spineyard"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_spineyard_authors"
+	"stats_identifier"	"10747904"
+	"defindex"	"164"
+}

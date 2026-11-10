@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Galleria"
+	"localized_name"	"#TF_Map_Galleria"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_galleria_authors"
+	"stats_identifier"	"11665408"
+	"defindex"	"178"
+}

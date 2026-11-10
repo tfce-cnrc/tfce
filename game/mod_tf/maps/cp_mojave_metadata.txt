@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Mojave"
+	"authors"	"#cp_mojave_authors"
+	"stats_identifier"	"15073280"
+	"defindex"	"230"
+}

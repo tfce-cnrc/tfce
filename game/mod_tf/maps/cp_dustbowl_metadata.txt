@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Dustbowl"
+	"localized_name"	"#TF_Map_cp_dustbowl"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"valve"
+	"stats_identifier"	"131072"
+	"defindex"	"10"
+	"soldier_statue"
+	{
+		"origin"	"-596 2650 -256"
+		"angles"	"0 180 0"
+	}
+}

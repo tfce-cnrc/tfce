@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Hardwood"
+	"localized_name"	"#TF_Map_Hardwood"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_hardwood_final_authors"
+	"stats_identifier"	"9961472"
+	"defindex"	"152"
+}

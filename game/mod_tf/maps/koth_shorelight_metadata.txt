@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Shorelight"
+	"authors"	"#koth_shorelight_authors"
+	"stats_identifier"	"14876672"
+	"defindex"	"227"
+}

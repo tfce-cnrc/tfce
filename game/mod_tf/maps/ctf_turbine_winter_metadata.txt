@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Turbine Event"
+	"localized_name"	"#TF_Map_TurbineEvent"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_turbine_winter_authors"
+	"stats_identifier"	"11534336"
+	"defindex"	"176"
+}

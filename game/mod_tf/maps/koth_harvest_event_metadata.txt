@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_koth_harvest_event"
+	"stats_identifier"	"1245184"
+	"defindex"	"80"
+}

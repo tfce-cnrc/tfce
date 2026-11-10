@@ -1,0 +1,18 @@
+"MapMetadata"
+{
+	"display_name"	"Thunder Mountain"
+	"localized_name"	"#TF_Map_pl_thundermountain"
+	"game_type"	"#Gametype_Escort"
+	"official"	"valve"
+	"stats_identifier"	"4"
+	"defindex"	"33"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+	"soldier_statue"
+	{
+		"origin"	"-720 -1058 128"
+		"angles"	"0 -90 0"
+	}
+}

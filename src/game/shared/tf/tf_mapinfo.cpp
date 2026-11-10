@@ -7,6 +7,7 @@
 #include "cbase.h"
 
 #include "tf_mapinfo.h"
+#include "tf_map_metadata.h"
 #include <filesystem.h>
 #include "GameEventListener.h"
 #include "econ_item_system.h"
@@ -259,14 +260,15 @@ public:
 		if ( Q_strcmp( event->GetName(), "item_schema_initialized" ) != 0 )
 			return;
 
-		for ( int i = 0; i < GetItemSchema()->GetMapCount(); i++ )
+		CUtlVector< const CTFMapMetadata * > vecMaps;
+		TFMapMetadata()->GetAll( vecMaps );
+		FOR_EACH_VEC( vecMaps, i )
 		{
-			CLeaderboardInfo *pInfo = new CLeaderboardInfo( GetItemSchema()->GetMasterMapDefByIndex( i )->pszMapName );
+			CLeaderboardInfo *pInfo = new CLeaderboardInfo( vecMaps[i]->GetMapName() );
 			pInfo->m_kLeaderboardType = kMapLeaderboard;
 			m_vecMapInfos.AddToTail( pInfo );
 
-			const MapDef_t *pMapDef = GetItemSchema()->GetMasterMapDefByName( pInfo->GetLeaderboardName() );
-			if ( pMapDef && pMapDef->IsCommunityMap() )
+			if ( vecMaps[i]->IsCommunityMap() )
 			{
 				// retrieve leaderboard info
 				pInfo->RetrieveLeaderboardData();

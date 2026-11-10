@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_powerup_ctf_hellfire"
+	"stats_identifier"	"786435"
+	"defindex"	"88"
+}

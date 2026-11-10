@@ -1,0 +1,13 @@
+"MapMetadata"
+{
+	"display_name"	"Asteroid"
+	"localized_name"	"#TF_Map_rd_asteroid"
+	"game_type"	"#Gametype_RobotDestruction"
+	"official"	"valve"
+	"stats_identifier"	"720896"
+	"defindex"	"84"
+	"tags"
+	{
+		"beta"	"1"
+	}
+}

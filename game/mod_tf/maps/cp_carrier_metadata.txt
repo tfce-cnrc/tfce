@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Carrier"
+	"localized_name"	"#TF_Map_Carrier"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_carrier_authors"
+	"stats_identifier"	"11599872"
+	"defindex"	"177"
+}

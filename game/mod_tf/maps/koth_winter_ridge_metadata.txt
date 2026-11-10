@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_WinterRidge"
+	"authors"	"#koth_winter_ridge_authors"
+	"stats_identifier"	"14614528"
+	"defindex"	"223"
+}

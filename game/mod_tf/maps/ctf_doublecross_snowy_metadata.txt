@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Doublefrost"
+	"localized_name"	"#TF_Map_Doublefrost"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_doublecross_snowy_authors"
+	"stats_identifier"	"8716288"
+	"defindex"	"133"
+}

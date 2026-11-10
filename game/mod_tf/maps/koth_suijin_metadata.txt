@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Suijin"
+	"localized_name"	"#TF_Map_Suijin"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_suijin_authors"
+	"stats_identifier"	"851970"
+	"defindex"	"57"
+}

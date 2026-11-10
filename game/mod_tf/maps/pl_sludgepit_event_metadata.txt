@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Ghoulpit"
+	"localized_name"	"#TF_Map_Ghoulpit"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_sludgepit_event_authors"
+	"stats_identifier"	"9043968"
+	"defindex"	"138"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Cashworks"
+	"localized_name"	"#TF_Map_Cashworks"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_cashworks_authors"
+	"stats_identifier"	"9699328"
+	"defindex"	"148"
+}

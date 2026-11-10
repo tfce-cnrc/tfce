@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Mercenary Park"
+	"localized_name"	"#TF_Map_cp_mercenarypark"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"valve"
+	"stats_identifier"	"6619136"
+	"defindex"	"101"
+	"soldier_statue"
+	{
+		"origin"	"-2800 -775 -40"
+		"angles"	"0 0 0"
+	}
+}

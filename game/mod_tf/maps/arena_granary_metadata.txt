@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_arena_granary"
+	"stats_identifier"	"655363"
+	"defindex"	"67"
+}

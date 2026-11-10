@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Erebus"
+	"localized_name"	"#TF_Map_Erebus"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_ambush_event_authors"
+	"stats_identifier"	"8126464"
+	"defindex"	"124"
+}

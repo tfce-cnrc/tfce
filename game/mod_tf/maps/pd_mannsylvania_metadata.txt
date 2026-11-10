@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Mannsylvania"
+	"localized_name"	"#TF_Map_Mannsylvania"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_mannsylvania_authors"
+	"stats_identifier"	"10616832"
+	"defindex"	"162"
+}

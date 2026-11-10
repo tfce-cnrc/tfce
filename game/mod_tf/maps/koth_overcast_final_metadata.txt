@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Overcast"
+	"localized_name"	"#TF_Map_Overcast"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_overcast_final_authors"
+	"stats_identifier"	"12976128"
+	"defindex"	"198"
+}

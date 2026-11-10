@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Metalworks"
+	"authors"	"#cp_metalworks_authors"
+	"stats_identifier"	"1114122"
+	"defindex"	"48"
+}

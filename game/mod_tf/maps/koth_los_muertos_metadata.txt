@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Los Muertos"
+	"localized_name"	"#TF_Map_LosMuertos"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_los_muertos_authors"
+	"stats_identifier"	"8060928"
+	"defindex"	"123"
+}

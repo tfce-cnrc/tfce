@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Rumford"
+	"localized_name"	"#TF_Map_Rumford"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_rumford_event_authors"
+	"stats_identifier"	"9306112"
+	"defindex"	"142"
+}

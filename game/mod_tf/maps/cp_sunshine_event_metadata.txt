@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Sinshine"
+	"localized_name"	"#TF_Map_SunshineEvent"
+	"game_type"	"#Gametype_CP"
+	"official"	"community"
+	"authors"	"#cp_sunshine_event_authors"
+	"stats_identifier"	"1245191"
+	"defindex"	"75"
+}

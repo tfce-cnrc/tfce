@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Gorge"
+	"localized_name"	"#TF_Map_cp_gorge"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"valve"
+	"stats_identifier"	"1114113"
+	"defindex"	"1"
+	"soldier_statue"
+	{
+		"origin"	"-6970 5920 -42"
+		"angles"	"0 0 0"
+	}
+}

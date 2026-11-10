@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Mossrock"
+	"localized_name"	"#TF_Map_Mossrock"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_mossrock_authors"
+	"stats_identifier"	"6684672"
+	"defindex"	"102"
+}

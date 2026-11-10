@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Devilcross"
+	"localized_name"	"#TF_Map_Devilcross"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_doublecross_event_authors"
+	"stats_identifier"	"14221312"
+	"defindex"	"217"
+}

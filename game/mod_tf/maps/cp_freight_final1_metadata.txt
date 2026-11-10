@@ -1,0 +1,11 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Freight"
+	"authors"	"#cp_freight_final1_authors"
+	"stats_identifier"	"262148"
+	"defindex"	"30"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

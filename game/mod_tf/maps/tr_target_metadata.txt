@@ -1,0 +1,9 @@
+"MapMetadata"
+{
+	"display_name"	"Target"
+	"localized_name"	"#TF_Map_tr_target"
+	"game_type"	"#GameType_Training"
+	"official"	"valve"
+	"stats_identifier"	"6356992"
+	"defindex"	"97"
+}

@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Junction"
+	"authors"	"#cp_junction_final_authors"
+	"stats_identifier"	"131076"
+	"defindex"	"21"
+}

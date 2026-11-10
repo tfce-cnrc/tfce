@@ -7,6 +7,7 @@
 #include "cbase.h"
 #include "tf_gamerules.h"
 #include "tf_classdata.h"
+#include "tf_map_metadata.h"
 #include "ammodef.h"
 #include "KeyValues.h"
 #include "tf_item_schema_network.h"
@@ -148,504 +149,6 @@
 #define HELLTOWER_RARE_LINE_CHANCE	0.15	// 15%
 #define HELLTOWER_MISC_CHANCE		0.50	// 50%
 
-
-struct StatueInfo_t
-{
-	const char	*pDiskName;
-	Vector		vec_origin;
-	QAngle		vec_angle;
-};
-
-static StatueInfo_t s_StatueMaps[] = {
-	{ "ctf_2fort",				Vector( 483, 613, 0 ),			QAngle( 0, 180, 0 ) },
-	{ "cp_dustbowl",			Vector( -596, 2650, -256 ),		QAngle( 0, 180, 0 ) },
-	{ "cp_granary",				Vector( -544, -510, -416 ),		QAngle( 0, 180, 0 ) },
-	{ "cp_well",				Vector( 1255, 515, -512 ),		QAngle( 0, 180, 0 ) },
-	{ "cp_foundry",				Vector( -85, 912, 0 ),			QAngle( 0, -90, 0 ) },
-	{ "cp_gravelpit",			Vector( -4624, 660, -512 ),		QAngle( 0, 0, 0 ) },
-	{ "ctf_well",				Vector( 1000, -240, -512 ),		QAngle( 0, 180, 0 ) },
-	{ "cp_badlands",			Vector( 808, -1079, 64 ),		QAngle( 0, 135, 0 ) },
-	{ "pl_goldrush",			Vector( -2780, -650, 0 ),		QAngle( 0, 90, 0 ) },
-	{ "pl_badwater",			Vector( 2690, -416, 131 ),		QAngle( 0, -90, 0 ) },
-	{ "plr_pipeline",			Vector( 220, -2527, 128 ),		QAngle( 0, 90, 0 ) },
-	{ "cp_gorge",				Vector( -6970, 5920, -42 ),		QAngle( 0, 0, 0 ) },
-	{ "ctf_doublecross",		Vector( 1304, -206, 8 ),		QAngle( 0, 180, 0 ) },
-	{ "pl_thundermountain",		Vector( -720, -1058, 128 ),		QAngle( 0, -90, 0 ) },
-	{ "cp_mountainlab",			Vector( -2930, 1606, -1069 ),	QAngle( 0, 90, 0 ) },
-	{ "cp_degrootkeep",			Vector( -1000, 4580, -255 ),	QAngle( 0, -25, 0 ) },
-	{ "pl_barnblitz",			Vector( 3415, -2144, -54 ),		QAngle( 0, 90, 0 ) },
-	{ "pl_upward",				Vector( -736, -2275, 63 ),		QAngle( 0, 0, 0 ) },
-	{ "plr_hightower",			Vector( 5632, 7747, 8 ),		QAngle( 0, 0, 0 ) },
-	{ "koth_viaduct",			Vector( -979, 0, 240 ),			QAngle( 0, 180, 0 ) },
-	{ "koth_king",				Vector( 715, -395, -224 ),		QAngle( 0, 135, 0 ) },
-	{ "sd_doomsday",			Vector( -1025, 675, 128 ),		QAngle( 0, 90, 0 ) },
-	{ "cp_mercenarypark",		Vector( -2800, -775, -40 ),		QAngle( 0, 0, 0 ) },
-	{ "ctf_turbine",			Vector( 718, 0, -256 ),			QAngle( 0, 180, 0 ) },
-	{ "koth_harvest_final",		Vector( -1428, 220, -15 ),		QAngle( 0, 0, 0 ) },
-	{ "pl_swiftwater_final1",	Vector( 706, -2785, -934 ),		QAngle( 0, 0, 0 ) },
-	{ "pl_frontier_final",		Vector( 3070, -3013, -193 ),	QAngle( 0, -90, 0 ) },
-	{ "cp_process_final",		Vector( 650, -980, 535 ),		QAngle( 0, 90, 0 ) },
-	{ "cp_gullywash_final1",	Vector( 200, 83, 47 ),			QAngle( 0, -102, 0 ) },
-	{ "cp_sunshine",			Vector( -4725, 5860, 65 ),		QAngle( 0, 180, 0 ) },
-};
-
-struct MapInfo_t
-{
-	const char	*pDiskName;
-	const char	*pDisplayName;
-	const char	*pGameType;
-};
-
-static MapInfo_t s_ValveMaps[] = {
-	{ "ctf_2fort",	"2Fort",		"#Gametype_CTF" },
-	{ "cp_dustbowl",	"Dustbowl",		"#TF_AttackDefend" },
-	{ "cp_granary",	"Granary",		"#Gametype_CP" },
-	{ "cp_well",		"Well",			"#Gametype_CP" },
-	{ "cp_foundry",	"Foundry",		"#Gametype_CP" },
-	{ "cp_gravelpit", "Gravel Pit",	"#TF_AttackDefend" },
-	{ "tc_hydro",		"Hydro",		"#TF_TerritoryControl" },
-	{ "ctf_well",		"Well",			"#Gametype_CTF" },
-	{ "cp_badlands",	"Badlands",		"#Gametype_CP" },
-	{ "pl_goldrush",	"Gold Rush",	"#Gametype_Escort" },
-	{ "pl_badwater",	"Badwater Basin",	"#Gametype_Escort" },
-	{ "plr_pipeline",	"Pipeline",		"#Gametype_EscortRace" },
-	{ "cp_gorge",		"Gorge",		"#TF_AttackDefend" },
-	{ "ctf_doublecross",		"Double Cross",		"#Gametype_CTF" },
-	{ "pl_thundermountain",	"Thunder Mountain",	"#Gametype_Escort" },
-	{ "tr_target",	"Target",		"#GameType_Training" },
-	{ "tr_dustbowl",	"Dustbowl",		"#GameType_Training" },
-	{ "cp_manor_event",	"Mann Manor",	"#TF_AttackDefend" },
-	{ "cp_mountainlab",	"Mountain Lab",	"#TF_AttackDefend" },
-	{ "cp_degrootkeep",	"DeGroot Keep",	"#TF_MedievalAttackDefend" },
-	{ "pl_barnblitz",	"Barnblitz",	"#Gametype_Escort" },
-	{ "pl_upward",	"Upward",	"#Gametype_Escort" },
-	{ "plr_hightower",	"Hightower",	"#Gametype_EscortRace" },
-	{ "koth_viaduct",	"Viaduct",	"#Gametype_Koth" },
-	{ "koth_viaduct_event",	"Eyeaduct",	"#Gametype_Koth" },
-	{ "koth_king",	"Kong King",	"#Gametype_Koth" },
-	{ "koth_lakeside_event",	"Ghost Fort",	"#Gametype_Koth" },
-	{ "plr_hightower_event",	"Helltower",	"#Gametype_EscortRace" },
-	{ "rd_asteroid",	"Asteroid",	"#Gametype_RobotDestruction" },
-	{ "pl_cactuscanyon",	"Cactus Canyon",	"#Gametype_Escort" },
-	{ "sd_doomsday",	"Doomsday",	"#Gametype_SD" },
-	{ "sd_doomsday_event",	"Carnival of Carnage",	"#Gametype_SD" },
-	{ "cp_mercenarypark",	"Mercenary Park",	"#TF_AttackDefend" },
-};
-
-static MapInfo_t s_CommunityMaps[] = {
-	{ "pl_borneo", "Borneo", "#Gametype_Escort" },
-	{ "koth_suijin", "Suijin", "#Gametype_Koth" },
-	{ "cp_snowplow", "Snowplow", "#TF_AttackDefend" },
-	{ "koth_probed", "Probed", "#Gametype_Koth" },
-	{ "pd_watergate", "Watergate", "#Gametype_PlayerDestruction" },
-	{ "arena_byre", "Byre", "#Gametype_Arena" },
-	{ "ctf_2fort_invasion", "2Fort Invasion", "#Gametype_CTF" },
-	{ "cp_sunshine_event", "Sinshine", "#Gametype_CP" },
-	{ "pl_millstone_event", "Hellstone", "#Gametype_Escort" },
-	{ "cp_gorge_event", "Gorge Event", "#TF_AttackDefend" },
-	{ "koth_moonshine_event", "Moonshine Event", "#Gametype_Koth" },
-	{ "pl_snowycoast", "Snowycoast", "#Gametype_Escort" },
-	{ "cp_vanguard", "Vanguard", "#Gametype_CP" },
-	{ "ctf_landfall", "Landfall", "#Gametype_CTF" },
-	{ "koth_highpass", "Highpass", "#Gametype_Koth" },
-	{ "koth_maple_ridge_event", "Maple Ridge Event", "#Gametype_Koth" },
-	{ "pl_fifthcurve_event", "Brimstone", "#Gametype_Escort" },
-	{ "pd_pit_of_death_event", "Pit of Death", "#Gametype_PlayerDestruction" },
-	{ "cp_mossrock", "Mossrock", "#TF_AttackDefend" },
-	{ "koth_lazarus", "Lazarus", "#Gametype_Koth" },
-	{ "plr_bananabay", "Banana Bay", "#Gametype_EscortRace" },
-	{ "pl_enclosure_final", "Enclosure", "#Gametype_Escort" },
-	{ "koth_brazil", "Brazil", "#Gametype_Koth" },
-	{ "koth_bagel_event", "Cauldron", "#Gametype_Koth" },
-	{ "pl_rumble_event", "Gravestone", "#Gametype_Escort" },
-	{ "koth_slasher", "Slasher", "#Gametype_Koth" },
-	{ "pd_cursed_cove_event", "Cursed Cove", "#Gametype_PlayerDestruction" },
-	{ "pd_monster_bash", "Monster Bash", "#Gametype_PlayerDestruction" },
-	{ "koth_slaughter_event", "Laughter", "#Gametype_Koth" },
-	{ "pl_precipice_event_final", "Precipice", "#Gametype_Escort" },
-	{ "koth_megalo", "Megalo", "#Gametype_Koth" },
-	{ "pl_hasslecastle", "Hassle Castle", "#Gametype_Escort" },
-	{ "pl_bloodwater", "Bloodwater", "#Gametype_Escort" },
-	{ "koth_undergrove_event", "Moldergrove", "#Gametype_Koth" },
-	{ "pl_pier", "Pier", "#Gametype_Escort" },
-	{ "pd_snowville_event", "SnowVille", "#Gametype_PlayerDestruction" },
-	{ "ctf_snowfall_final", "Snowfall", "#Gametype_CTF" },
-	{ "pl_wutville_event", "Wutville", "#Gametype_Escort" },
-	{ "pd_farmageddon", "Farmageddon", "#Gametype_PlayerDestruction" },
-	{ "koth_los_muertos", "Los Muertos", "#Gametype_Koth" },
-	{ "cp_ambush_event", "Erebus", "#TF_AttackDefend" },
-	{ "pl_terror_event", "Terror", "#Gametype_Escort" },
-	{ "arena_lumberyard_event", "Graveyard", "#Gametype_Arena" },
-	{ "koth_synthetic_event", "Sinthetic", "#Gametype_Koth" },
-	{ "pl_coal_event", "Polar", "#Gametype_Escort" },
-	{ "pl_breadspace", "Bread Space", "#Gametype_Escort" },
-	{ "pl_chilly", "Chilly", "#Gametype_Escort" },
-	{ "koth_cascade", "Cascade", "#Gametype_Koth" },
-	{ "cp_altitude", "Altitude", "#TF_AttackDefend" },
-	{ "ctf_doublecross_snowy", "Doublefrost", "#Gametype_CTF" },
-	{ "ctf_crasher", "Crasher!", "#Gametype_CTF" },
-	{ "ctf_helltrain_event", "Helltrain", "#Gametype_CTF" },
-	{ "pl_sludgepit_event", "Ghoulpit", "#Gametype_Escort" },
-	{ "cp_spookeyridge", "Spookeyridge", "#TF_AttackDefend" },
-	{ "koth_sawmill_event", "Soul-Mill", "#Gametype_Koth" },
-	{ "plr_hacksaw_event", "Bonesaw", "#Gametype_EscortRace" },
-	{ "cp_frostwatch", "Frostwatch", "#TF_AttackDefend" },
-	{ "pl_frostcliff", "Frostcliff", "#Gametype_Escort" },
-	{ "pl_rumford_event", "Rumford", "#Gametype_Escort" },
-	{ "ctf_frosty", "Frosty", "#Gametype_CTF" },
-	{ "cp_gravelpit_snowy", "Coal Pit", "#TF_AttackDefend" },
-	{ "koth_sharkbay", "Sharkbay", "#Gametype_Koth" },
-	{ "koth_rotunda", "Rotunda", "#Gametype_Koth" },
-	{ "pl_phoenix", "Phoenix", "#Gametype_Escort" },
-	{ "pl_cashworks", "Cashworks", "#Gametype_Escort" },
-	{ "pl_venice", "Venice", "#Gametype_Escort" },
-	{ "cp_reckoner", "Reckoner", "#Gametype_CP" },
-	{ "cp_sulfur", "Sulfur", "#TF_AttackDefend" },
-	{ "cp_hardwood_final", "Hardwood", "#TF_AttackDefend" },
-	{ "ctf_pelican_peak", "Pelican Peak", "#Gametype_CTF" },
-	{ "pd_selbyen", "Selbyen", "#Gametype_PlayerDestruction" },
-	{ "vsh_tinyrock", "Tiny Rock", "#GameType_VSH" },
-	{ "vsh_distillery", "Distillery", "#GameType_VSH" },
-	{ "vsh_skirmish", "Skirmish", "#GameType_VSH" },
-	{ "vsh_nucleus", "Nucleus VSH", "#GameType_VSH" },
-	{ "arena_perks", "Perks", "#Gametype_Arena" },
-	{ "koth_slime", "Slime", "#Gametype_Koth" },
-	{ "cp_lavapit_final", "Lava Pit", "#TF_AttackDefend" },
-	{ "pd_mannsylvania", "Mannsylvania", "#Gametype_PlayerDestruction" },
-	{ "cp_degrootkeep_rats", "Sandcastle", "#TF_MedievalAttackDefend" },
-	{ "pl_spineyard", "Spineyard", "#Gametype_Escort" },
-	{ "pl_corruption", "Corruption", "#Gametype_Escort" },
-	{ "zi_murky", "Murky", "#GameType_ZI" },
-	{ "zi_atoll", "Atoll", "#GameType_ZI" },
-	{ "zi_woods", "Woods", "#GameType_ZI" },
-	{ "zi_sanitarium", "Sanitarium", "#GameType_ZI" },
-	{ "zi_devastation_final1", "Devastation", "#GameType_ZI" },
-	{ "koth_snowtower", "Snowtower", "#Gametype_Koth" },
-	{ "koth_krampus", "Krampus", "#Gametype_Koth" },
-	{ "ctf_haarp", "Haarp", "#TF_AttackDefend" },
-	{ "cp_brew", "Brew", "#TF_AttackDefend" },
-	{ "plr_hacksaw", "Hacksaw", "#Gametype_EscortRace" },
-	{ "ctf_turbine_winter", "Turbine Event", "#Gametype_CTF" },
-	{ "cp_carrier", "Carrier", "#TF_AttackDefend" },
-	{ "pd_galleria", "Galleria", "#Gametype_PlayerDestruction" },
-	{ "pl_emerge", "Emerge", "#Gametype_Escort" },
-	{ "pl_camber", "Camber", "#Gametype_Escort" },
-	{ "pl_embargo", "Embargo", "#Gametype_Escort" },
-	{ "pl_odyssey", "Odyssey", "#Gametype_Escort" },
-	{ "koth_megaton", "Megaton", "#Gametype_Koth" },
-	{ "koth_cachoeira", "Cachoeira", "#Gametype_Koth" },
-	{ "cp_overgrown", "Overgrown", "#TF_AttackDefend" },
-	{ "cp_hadal", "Hadal", "#TF_AttackDefend" },
-	{ "ctf_applejack", "Applejack", "#Gametype_CTF" },
-	{ "pd_atom_smash", "Atom Smash", "#Gametype_PlayerDestruction" },
-	{ "cp_canaveral_5cp", "Canaveral", "#Gametype_CP" },
-	{ "cp_burghausen", "Burghausen", "#TF_MedievalAttackDefend" },
-	{ "koth_toxic", "Toxic", "#Gametype_Koth" },
-	{ "cp_darkmarsh", "Darkmarsh", "#TF_AttackDefend" },
-	{ "cp_freaky_fair", "Freaky Fair", "#Gametype_CP" },
-	{ "tow_dynamite", "Dynamite", "#GameType_TOW" },
-	{ "pd_circus", "Circus", "#Gametype_PlayerDestruction" },
-	{ "vsh_outburst", "Outburst", "#GameType_VSH" },
-	{ "zi_blazehattan", "Blazehattan", "#GameType_ZI" },
-	{ "koth_overcast_final", "Overcast", "#Gametype_Koth" },
-	{ "cp_fortezza", "Fortezza", "#TF_AttackDefend" },
-	{ "ctf_penguin_peak", "Penguin Peak", "#Gametype_CTF" },
-	{ "pl_patagonia", "Patagonia", "#Gametype_Escort" },
-	{ "plr_cutter", "Cutter", "#Gametype_EscortRace" },
-	{ "vsh_maul", "Maul", "#GameType_VSH" },
-	{ "pl_citadel", "Citadel", "#Gametype_Escort" },
-	{ "pl_aquarius", "Aquarius", "#Gametype_Escort" },
-	{ "cp_fulgur", "Fulgur", "#TF_AttackDefend" },
-	{ "cp_cargo", "Cargo", "#TF_AttackDefend" },
-	{ "cp_conifer", "Conifer", "#TF_AttackDefend" },
-	{ "koth_boardwalk", "Boardwalk", "#Gametype_Koth" },
-	{ "koth_blowout", "Blowout", "#Gametype_Koth" },
-	{ "koth_mannhole", "Mannhole", "#Gametype_Koth" },
-	{ "koth_demolition", "Demolition", "#Gametype_Koth" },
-	{ "ctf_pressure", "Pressure", "#Gametype_CTF" },
-	{ "cp_cowerhouse", "Cowerhouse", "#Gametype_CP" },
-	{ "koth_dusker", "Dusker", "#Gametype_Koth" },
-	{ "arena_afterlife", "Afterlife", "#Gametype_Arena" },
-	{ "ctf_doublecross_event", "Devilcross", "#Gametype_CTF" },
-	{ "htf_marshlands", "Marshlands", "#GameType_HTF" },
-	{ "pd_nutcracker", "Nutcracker", "#Gametype_PlayerDestruction" },
-	{ "cppl_gavle", "Gavle", "#TF_AttackDefend" },
-	{ "ctf_sidewinder", "Sidewinder", "#Gametype_CTF" },
-	{ "2koth_abbey", "Abbey", "#Gametype_Koth" },
-	{ "koth_winter_ridge", "Winter Ridge", "#Gametype_Koth" },
-	{ "plr_matterhorn", "Matterhorn", "#Gametype_EscortRace" },
-	{ "koth_dryfield", "Dryfield", "#Gametype_Koth" },
-	{ "koth_camp_saxton", "Camp Saxton", "#Gametype_Koth" },
-	{ "koth_shorelight", "Shorelight", "#Gametype_Koth" },
-	{ "pl_redwood", "Redwood", "#Gametype_Escort" },
-	{ "cp_premuda", "Premuda", "#TF_AttackDefend" },
-	{ "cp_mojave", "Mojave", "#TF_AttackDefend" },
-	{ "cp_holyhell", "HolyHell", "#Gametype_CP" },
-	{ "pl_aridpass_event", "Scarypass", "#Gametype_Escort" },
-	{ "koth_trainsawlaser", "Trainsawlaser", "#Gametype_Koth" },
-	{ "ctf_medi_evil", "Medi-Evil", "#Gametype_CTF" },
-	{ "cp_wildcat_event", "Scaredy-Cat", "#TF_AttackDefend" },
-	{ "pl_permafrost", "Permafrost", "#Gametype_Escort" },
-	{ "pl_sawtooth", "Sawtooth", "#Gametype_Escort" },
-	{ "cp_outpost", "Outpost", "#TF_AttackDefend" },
-	{ "koth_fjord", "Fjord", "#Gametype_Koth" },
-	{ "koth_databank_snowy", "Snowbank", "#Gametype_Koth" },
-};
-
-/*
-
-  !! Commented out until we use this data, but we should keep updating it so its current when we need it
-
-struct FeaturedWorkshopMap_t
-{
-	// The name the map was shipped as in our files (e.g. it was available as maps/<this>.bsp)
-	// NOTE After maps are un-shipped we leave them here and don't change this value, this allows mapcycles that have
-	// this map to proper redirect to the workshop in the future
-	const char *pShippedName;
-	// The workshop ID of the map (The public one, not the the private upload they use to send us the sources)
-	PublishedFileId_t nWorkshopID;
-};
-
-static FeaturedWorkshopMap_t s_FeaturedWorkshopMaps[] = {
-	// !! DO NOT remove these after we stop shipping the file -- they exist to ensure users can refer to
-	// !! e.g. "koth_suijin" and get redirected to the workshop map once the file is no longer in our depots.
-
-	// Summer 2015 Operation
-	{ "pl_borneo",             454139147 },
-	{ "koth_suijin",           454188876 },
-	{ "cp_snowplow",           454116615 },
-
-	// September 2015 Invasion Community Update
-	{ "koth_probed",           454139808 },
-	{ "pd_watergate",          456016898 },
-	{ "arena_byre",            454142123 },
-	{ "ctf_2fort_invasion",    FIXME     }, // No public workshop entry yet
-
-	// Halloween 2015
-	{ "cp_sunshine_event",     532473747 },
-	{ "pl_millstone_event",    531384846 },
-	{ "cp_gorge_event",        527145539 },
-	{ "koth_moonshine_event",  534874830 },
-
-	// December 2015 Campaign
-	{ "pl_snowycoast",         469072819 },
-	{ "cp_vanguard",           462908782 },
-	{ "ctf_landfall",          459651881 },
-	{ "koth_highpass",         463803443 },
-
-	// Halloween 2016
-	{ "koth_maple_ridge_event",	537540619 },
-	{ "pl_fifthcurve_event",	764966851 },
-	{ "pd_pit_of_death_event",	537319626 },
-
-	// Campaign 3
-	{ "cp_mossrock",			956975347 },
-	{ "koth_lazarus",			922476326 },
-	{ "plr_bananabay",			951657912 },
-	{ "pl_enclosure_final",		851316292 },
-	{ "koth_brazil",			649797811 },
-
-	// Halloween 2018
-	{ "koth_bagel_event",		1159639999 },
-	{ "pl_rumble_event",		1142333364 },
-	{ "koth_slasher",			782407483 },
-	{ "pd_cursed_cove_event",	1498584149 },
-	{ "pd_monster_bash",		1171267245 },
-
-	// Halloween 2019
-	{ "koth_slaughter_event", 		1872236402 },
-	{ "pl_precipice_event_final", 	1822483095 },
-
-	// Halloween 2020
-	{ "koth_megalo", 			1164127973 },
-	{ "pl_hasslecastle", 		1185816939 },
-	{ "pl_bloodwater", 			766145891 },
-	{ "koth_undergrove_event", 	1870343974 },
-
-	// Smissmas 2020
-	{ "pl_pier", 				454117739 },
-	{ "pd_snowville_event", 	567055331 },
-	{ "ctf_snowfall_final", 	1915450727 },
-	{ "pl_wutville_event", 		816887895 },
-
-	// Halloween 2021
-	{ "pd_farmageddon", 		2237224308 },
-	{ "koth_los_muertos", 		2588447761 },
-	{ "cp_ambush_event", 		2140326607 },
-	{ "pl_terror_event", 		2237031915 },
-	{ "arena_lumberyard_event", 2590347649 },
-	{ "koth_synthetic_event", 	1878543768 },
-
-	// Smissmas 2021
-	{ "pl_coal_event", 			2628069759 },
-	{ "pl_breadspace", 			2243948848 },
-	{ "pl_chilly", 				2646789704 },
-	{ "koth_cascade", 			1133407330 },
-	{ "cp_altitude", 			2642977253 },
-	{ "ctf_doublecross_snowy",	2658301974 },
-
-	// Halloween 2022
-	{ "ctf_crasher", 			2858316394 },
-	{ "ctf_helltrain_event", 	1452570835 },
-	{ "pl_sludgepit_event", 	2550992151 },
-	{ "cp_spookeyridge", 		1156801718 },
-	{ "koth_sawmill_event", 	2845152717 },
-	{ "plr_hacksaw_event",		2858395944 },
-
-	// Smissmas 2022
-	{ "cp_frostwatch", 			2643481899 },
-	{ "pl_frostcliff", 			2885695341 },
-	{ "pl_rumford_event", 		2886531763 },
-	{ "ctf_frosty", 			1505740227 },
-	{ "cp_gravelpit_snowy", 	2302187131 },
-
-	// Summer 2023
-	{ "koth_sharkbay", 			2404226979 },
-	{ "koth_rotunda", 			2964421291 },
-	{ "pl_phoenix", 			2969509359 },
-	{ "pl_cashworks", 			2904065412 },
-	{ "pl_venice", 				2969631229 },
-	{ "cp_reckoner", 			674719999 },
-	{ "cp_sulfur", 				619869471 },
-	{ "cp_hardwood_final", 		2944867157 },
-	{ "ctf_pelican_peak", 		2886563496 },
-	{ "pd_selbyen", 			2889125525 },
-	{ "vsh_tinyrock", 			2959976540 },
-	{ "vsh_distillery", 		2967856987 },
-	{ "vsh_skirmish", 			2965961179 },
-	{ "vsh_nucleus", 			2973250677 },
-
-	// Halloween 2023
-	{ "arena_perks", 			3029918524 },
-	{ "koth_slime", 			3028227103 },
-	{ "cp_lavapit_final", 		2612605992 },
-	{ "pd_mannsylvania", 		3029652598 },
-	{ "cp_degrootkeep_rats", 	3031036719 },
-	{ "pl_spineyard", 			3028181847 },
-	{ "pl_corruption", 			2858934869 },
-	{ "zi_murky", 				3030503176 },
-	{ "zi_atoll", 				3030515121 },
-	{ "zi_woods", 				3030549855 },
-	{ "zi_sanitarium", 			3030548510 },
-	{ "zi_devastation_final1", 	3031246748 },
-
-	// Smissmas 2023
-	{ "koth_snowtower",			2781286631 },
-	{ "koth_krampus",			3063014386 },
-	{ "ctf_haarp",				456481752 },
-	{ "cp_brew",				2962755338 },
-	{ "plr_hacksaw",			2885653656 },
-	{ "ctf_turbine_winter",		2887605754 },
-	{ "cp_carrier",				2888176898 },
-	{ "pd_galleria",			3080331323 },
-	{ "pl_emerge",				888027758 },
-	{ "pl_camber",				1375766014 },
-
-	// Summer 2024
-	{ "pl_embargo",				3237930087 },
-	{ "pl_odyssey",				3236834988 },
-	{ "koth_megaton",			3237391660 },
-	{ "koth_cachoeira",			3237877144 },
-	{ "cp_overgrown",			503939302 },
-	{ "cp_hadal",				804251853 },
-	{ "ctf_applejack",			3219571335 },
-	{ "pd_atom_smash",			2890208830 },
-	{ "cp_canaveral_5cp",		2966121685 },
-	{ "cp_burghausen",			454268748 },
-
-	// Halloween 2024
-	{ "koth_toxic",				3319147412 },
-	{ "cp_darkmarsh",			2860559688 },
-	{ "cp_freaky_fair",			3326591381 },
-	{ "tow_dynamite",			3320549037 },
-	{ "pd_circus",				3025095795 },
-	{ "vsh_outburst",			3028713660 },
-	{ "zi_blazehattan",			3031862054 },
-
-	// Smissmas 2024
-	{ "koth_overcast_final",	3089995488 },
-	{ "cp_fortezza",			3358494285 },
-	{ "ctf_penguin_peak",		2888338683 },
-	{ "pl_patagonia",			3236427113 },
-	{ "plr_cutter",				3363801747 },
-	{ "vsh_maul",				3069796653 },
-
-	// Summer 2025
-	{ "pl_citadel",				3474587494 },
-	{ "pl_aquarius",			3478583193 },
-	{ "cp_fulgur",				2068252300 },
-	{ "cp_cargo",				3488669143 },
-	{ "cp_conifer",				1419048064 },
-	{ "koth_boardwalk",			3475789229 },
-	{ "koth_blowout",			3473248257 },
-	{ "koth_mannhole",			3478225408 },
-	{ "koth_demolition",		3473618662 },
-	{ "ctf_pressure",			3480634190 },
-
-	// Halloween 2025
-	{ "cp_cowerhouse",			3028277335 },
-	{ "koth_dusker",			3562630084 },
-	{ "arena_afterlife",		3557320996 },
-	{ "ctf_doublecross_event",	3024700002 },
-	{ "htf_marshlands",			3565681202 },
-
-	// Smissmas 2025
-	{ "pd_nutcracker",			3593391553 },
-	{ "cppl_gavle",				3362948939 },
-	{ "ctf_sidewinder",			3066697592 },
-	{ "2koth_abbey",			3603406052 },
-	{ "koth_winter_ridge",		3460960153 },
-	{ "plr_matterhorn",			3363695104 },
-
-	// Summer 2026
-	{ "koth_dryfield",			3462326252 },
-	{ "koth_camp_saxton",		2967708872 },
-	{ "koth_shorelight",		2808425307 },
-	{ "pl_redwood",				3717818537 },
-	{ "cp_premuda",				3608335815 },
-	{ "cp_mojave",				460544858 },
-
-	// Halloween 2026
-	{ "cp_holyhell",			3028289051 },
-	{ "pl_aridpass_event",		3795171524 },
-	{ "koth_trainsawlaser",		3566434696 },
-	{ "ctf_medi_evil",			3795568883 },
-	{ "cp_wildcat_event",		3563662184 },
-
-	// Smissmas 2026
-	{ "pl_permafrost",			3599730332 },
-	{ "pl_sawtooth",			3830928069 },
-	{ "cp_outpost",				3834254425 },
-	{ "koth_fjord",				3364324332 },
-	{ "koth_databank_snowy",	3068764773 },
-};
-
-*/
-
-bool IsValveMap( const char *pMapName )
-{
-	for ( int i = 0; i < ARRAYSIZE( s_ValveMaps ); ++i )
-	{
-		if ( !Q_stricmp( s_ValveMaps[i].pDiskName, pMapName ) )
-		{
-			return true;
-		}
-	}
-	return false;
-}
-
-
-bool IsCommunityMap( const char *pMapName )
-{
-	for ( int i = 0; i < ARRAYSIZE( s_CommunityMaps ); ++i )
-	{
-		if ( !Q_stricmp( s_CommunityMaps[i].pDiskName, pMapName ) )
-		{
-			return true;
-		}
-	}
-	return false;
-}
 
 extern ConVar mp_capstyle;
 extern ConVar sv_turbophysics;
@@ -3170,10 +2673,10 @@ void CTFGameRules::Activate()
 		engine->ServerCommand( "exec config_arena.cfg\n" );
 	}
 
-	// This is beta content if this map has "beta" as a tag in the schema
+	// This is beta content if this map has "beta" as a tag in its metadata
 	{
-		const MapDef_t* pMap = GetItemSchema()->GetMasterMapDefByName( STRING( gpGlobals->mapname ) );
-		if ( pMap && pMap->vecTags.HasElement( GetItemSchema()->GetHandleForTag( "beta" ) ) )
+		const CTFMapMetadata *pMetadata = TFMapMetadata()->Find( STRING( gpGlobals->mapname ) );
+		if ( pMetadata && pMetadata->HasTag( "beta" ) )
 		{
 			tf_beta_content.SetValue( 1 );
 		}
@@ -13699,10 +13202,8 @@ bool CTFGameRules::ShouldScorePerRound( void )
 //-----------------------------------------------------------------------------
 bool CTFGameRules::IsValveMap( void )
 { 
-	char szCurrentMap[MAX_MAP_NAME];
-	Q_strncpy( szCurrentMap, STRING( gpGlobals->mapname ), sizeof( szCurrentMap ) );
-
-	if ( ::IsValveMap( szCurrentMap ) )
+	const CTFMapMetadata *pMetadata = TFMapMetadata()->Find( STRING( gpGlobals->mapname ) );
+	if ( pMetadata && pMetadata->IsValveMap() )
 	{
 		return true;
 	}
@@ -13712,10 +13213,8 @@ bool CTFGameRules::IsValveMap( void )
 
 bool CTFGameRules::IsOfficialMap( void )
 { 
-	char szCurrentMap[MAX_MAP_NAME];
-	Q_strncpy( szCurrentMap, STRING( gpGlobals->mapname ), sizeof( szCurrentMap ) );
-
-	if ( ::IsValveMap( szCurrentMap ) || ::IsCommunityMap( szCurrentMap ) )
+	const CTFMapMetadata *pMetadata = TFMapMetadata()->Find( STRING( gpGlobals->mapname ) );
+	if ( pMetadata && pMetadata->IsOfficialMap() )
 	{
 		return true;
 	}
@@ -15869,21 +15368,10 @@ const char *GetMapDisplayName( const char *mapName, bool bTitleCase /* = false *
 	Q_strlower( szTempName );
 	pszSrc = szTempName;
 
-	for ( int i = 0; i < ARRAYSIZE( s_ValveMaps ); ++i )
+	const CTFMapMetadata *pMetadata = TFMapMetadata()->Find( pszSrc );
+	if ( pMetadata && pMetadata->GetDisplayName() )
 	{
-		if ( !Q_stricmp( s_ValveMaps[i].pDiskName, pszSrc ) )
-		{
-			return s_ValveMaps[i].pDisplayName;
-		}
-	}
-
-	// check the community maps that we've featured
-	for ( int i = 0; i < ARRAYSIZE( s_CommunityMaps ); ++i )
-	{
-		if ( !Q_stricmp( s_CommunityMaps[i].pDiskName, pszSrc ) )
-		{
-			return s_CommunityMaps[i].pDisplayName;
-		}
+		return pMetadata->GetDisplayName();
 	}
 
 	char *pszFinal = Q_strstr( pszSrc, "_final" );
@@ -15986,26 +15474,10 @@ const char *GetMapDisplayName( const char *mapName, bool bTitleCase /* = false *
 //-----------------------------------------------------------------------------
 const char *GetMapType( const char *mapName )
 {
-	int i;
-
-	if ( mapName )
+	const CTFMapMetadata *pMetadata = TFMapMetadata()->Find( mapName );
+	if ( pMetadata && pMetadata->GetGameType() )
 	{
-		for ( i = 0; i < ARRAYSIZE( s_ValveMaps ); ++i )
-		{
-			if ( !Q_stricmp( s_ValveMaps[i].pDiskName, mapName ) )
-			{
-				return s_ValveMaps[i].pGameType;
-			}
-		}
-
-		// check the community maps that we've featured
-		for ( i = 0; i < ARRAYSIZE( s_CommunityMaps ); ++i )
-		{
-			if ( !Q_stricmp( s_CommunityMaps[i].pDiskName, mapName ) )
-			{
-				return s_CommunityMaps[i].pGameType;
-			}
-		}
+		return pMetadata->GetGameType();
 	}
 
 	if ( !IsX360() )
@@ -18560,22 +18032,16 @@ void CTFGameRules::CreateSoldierStatue()
 	if ( !IsHolidayActive( kHoliday_Soldier ) )
 		return;
 
-	char szCurrentMap[MAX_MAP_NAME];
-	Q_strncpy( szCurrentMap, STRING( gpGlobals->mapname ), sizeof( szCurrentMap ) );
+	const CTFMapMetadata *pMetadata = TFMapMetadata()->Find( STRING( gpGlobals->mapname ) );
+	if ( !pMetadata || !pMetadata->HasSoldierStatue() )
+		return;
 
-	for ( int iIndex = 0; iIndex < ARRAYSIZE( s_StatueMaps ); ++iIndex )
+	m_hSoldierStatue = dynamic_cast< CEntitySoldierStatue * >( CreateEntityByName( "entity_soldier_statue" ) );
+	if ( m_hSoldierStatue )
 	{
-		if ( !Q_stricmp( s_StatueMaps[iIndex].pDiskName, szCurrentMap ) )
-		{
-			m_hSoldierStatue = dynamic_cast< CEntitySoldierStatue * >( CreateEntityByName( "entity_soldier_statue" ) );
-			if ( m_hSoldierStatue )
-			{
-				m_hSoldierStatue->SetAbsOrigin( s_StatueMaps[iIndex].vec_origin );
-				m_hSoldierStatue->SetAbsAngles( s_StatueMaps[iIndex].vec_angle );
-				DispatchSpawn( m_hSoldierStatue );
-			}
-			break;
-		}
+		m_hSoldierStatue->SetAbsOrigin( pMetadata->GetSoldierStatueOrigin() );
+		m_hSoldierStatue->SetAbsAngles( pMetadata->GetSoldierStatueAngles() );
+		DispatchSpawn( m_hSoldierStatue );
 	}
 }
 

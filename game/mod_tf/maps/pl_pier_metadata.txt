@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Pier"
+	"localized_name"	"#TF_Map_Pier"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_pier_authors"
+	"stats_identifier"	"7733248"
+	"defindex"	"118"
+}

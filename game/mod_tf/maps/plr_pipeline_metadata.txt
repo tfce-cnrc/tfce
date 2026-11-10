@@ -1,0 +1,18 @@
+"MapMetadata"
+{
+	"display_name"	"Pipeline"
+	"localized_name"	"#TF_Map_plr_pipeline"
+	"game_type"	"#Gametype_EscortRace"
+	"official"	"valve"
+	"stats_identifier"	"327681"
+	"defindex"	"22"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+	"soldier_statue"
+	{
+		"origin"	"220 -2527 128"
+		"angles"	"0 90 0"
+	}
+}

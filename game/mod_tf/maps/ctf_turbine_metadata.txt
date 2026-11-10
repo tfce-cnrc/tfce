@@ -1,0 +1,12 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Turbine"
+	"authors"	"#ctf_turbine_authors"
+	"stats_identifier"	"1114125"
+	"defindex"	"17"
+	"soldier_statue"
+	{
+		"origin"	"718 0 -256"
+		"angles"	"0 180 0"
+	}
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Precipice"
+	"localized_name"	"#TF_Map_Precipice"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_precipice_event_final_authors"
+	"stats_identifier"	"7405568"
+	"defindex"	"113"
+}

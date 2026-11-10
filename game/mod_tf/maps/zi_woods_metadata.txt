@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Woods"
+	"localized_name"	"#TF_Map_Woods"
+	"game_type"	"#GameType_ZI"
+	"official"	"community"
+	"authors"	"#zi_woods_authors"
+	"stats_identifier"	"11010048"
+	"defindex"	"168"
+}
