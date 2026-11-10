@@ -695,7 +695,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 				loadout_positions_t requiredLoadoutItem = LOADOUT_POSITION_INVALID;
 				if ( pRequiredItem )
 				{
-					requiredLoadoutItem = (loadout_positions_t)StringFieldToInt( pRequiredItem, ItemSystem()->GetItemSchema()->GetLoadoutStrings( pItem->GetItemDefinition()->GetEquipType() ) );
+					requiredLoadoutItem = (loadout_positions_t)StringFieldToInt( pRequiredItem, ItemSystem()->GetItemSchema()->GetLoadoutStrings() );
 				}
 				
 				EquipRequiredLoadoutSlot( requiredLoadoutItem );

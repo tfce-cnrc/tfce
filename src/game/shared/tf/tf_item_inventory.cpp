@@ -156,31 +156,21 @@ CEconNotification_HasNewItemsOnKill::CEconNotification_HasNewItemsOnKill( int iV
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-bool AreSlotsConsideredIdentical( EEquipType_t eEquipType, int iBaseSlot, int iTestSlot )
+bool AreSlotsConsideredIdentical( int iBaseSlot, int iTestSlot )
 {
-	if ( eEquipType == EQUIP_TYPE_CLASS )
+	if ( iBaseSlot == LOADOUT_POSITION_MISC )
 	{
-		if ( iBaseSlot == LOADOUT_POSITION_MISC )
-		{
-			return IsMiscSlot( iTestSlot );
-		}
-
-		if ( iBaseSlot == LOADOUT_POSITION_BUILDING )
-		{
-			return IsBuildingSlot( iTestSlot );
-		}
-
-		if ( iBaseSlot == LOADOUT_POSITION_TAUNT )
-		{
-			return IsTauntSlot( iTestSlot );
-		}
+		return IsMiscSlot( iTestSlot );
 	}
-	else if ( eEquipType == EQUIP_TYPE_ACCOUNT )
+
+	if ( iBaseSlot == LOADOUT_POSITION_BUILDING )
 	{
-		if ( iBaseSlot == ACCOUNT_LOADOUT_POSITION_ACCOUNT1 )
-		{
-			return IsQuestSlot( iTestSlot );
-		}
+		return IsBuildingSlot( iTestSlot );
+	}
+
+	if ( iBaseSlot == LOADOUT_POSITION_TAUNT )
+	{
+		return IsTauntSlot( iTestSlot );
 	}
 
 	return iBaseSlot == iTestSlot;
@@ -311,9 +301,6 @@ int	CTFInventoryManager::GetAllUsableItemsForSlot( int iClass, int iSlot, CUtlVe
 		if ( !pItemData )
 			continue;
 
-		if ( pItemData->GetEquipType() != EEquipType_t::EQUIP_TYPE_CLASS )
-			continue;
-
 		if ( !pItemData->CanBeUsedByClass(iClass) )
 			continue;
 
@@ -352,27 +339,6 @@ CEconItemView *CTFInventoryManager::GetItemInLoadoutForClass( int iClass, int iS
 		return GetBaseItemForClass( iClass, iSlot );
 
 	return pInv->GetItemInLoadout( iClass, iSlot );
-}
-
-CEconItemView *CTFInventoryManager::GetItemInLoadoutForAccount( int iSlot, CSteamID *pID )
-{
-#ifdef CLIENT_DLL
-	if ( !pID )
-	{
-		// If they didn't specify a steamID, use the local player
-		if ( !steamapicontext || !steamapicontext->SteamUser() )
-			return NULL;
-
-		CSteamID localSteamID = steamapicontext->SteamUser()->GetSteamID();
-		pID = &localSteamID;
-	}
-#endif
-
-	CTFPlayerInventory *pInv = GetInventoryForPlayer( *pID );
-	if ( !pInv )
-		return NULL;
-
-	return pInv->GetItemInLoadout( GEconItemSchema().GetAccountIndex(), iSlot );
 }
 
 //-----------------------------------------------------------------------------
@@ -430,15 +396,8 @@ void CTFInventoryManager::Update( float frametime )
 }
 #endif
 
-bool CTFInventoryManager::SlotContainsBaseItems( EEquipType_t eType, int iSlot )
+bool CTFInventoryManager::SlotContainsBaseItems( int iSlot )
 {
-	Assert( eType != EEquipType_t::EQUIP_TYPE_INVALID );
-
-	if ( eType == EEquipType_t::EQUIP_TYPE_ACCOUNT )
-	{
-		return !IsQuestSlot( iSlot );
-	}
-
 	// Passtime gun
 	if ( (iSlot == LOADOUT_POSITION_UTILITY) && TFGameRules() && TFGameRules()->IsPasstimeMode() )
 	{
@@ -463,10 +422,6 @@ bool CTFInventoryManager::SlotContainsBaseItems( EEquipType_t eType, int iSlot )
 //-----------------------------------------------------------------------------
 CEconItemView *CTFInventoryManager::GetBaseItemForClass( int iClass, int iSlot )
 {
-	// There is no base account item
-	if ( iClass == GEconItemSchema().GetAccountIndex() )
-		return m_pDefaultItem;
-
 	if ( !HushAsserts() )
 	{
 		AssertMsg( iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_CLASS_COUNT, "Invalid TF_CLASS_: %d", iClass );
@@ -627,7 +582,7 @@ void CTFInventoryManager::GetActiveSets( CUtlVector<const CEconItemSetDefinition
 void CTFInventoryManager::AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CItemSelectionCriteria *pSelectionCriteria )
 {
 	pSelectionCriteria->BAddCondition( "used_by_classes", k_EOperator_Subkey_Contains, ItemSystem()->GetItemSchema()->GetClassUsabilityStrings()[pCriteria->iClass], true );
-	pSelectionCriteria->BAddCondition( "item_slot", k_EOperator_String_EQ, ItemSystem()->GetItemSchema()->GetLoadoutStrings( EEquipType_t::EQUIP_TYPE_CLASS )[pCriteria->iSlot], true );
+	pSelectionCriteria->BAddCondition( "item_slot", k_EOperator_String_EQ, ItemSystem()->GetItemSchema()->GetLoadoutStrings()[pCriteria->iSlot], true );
 }
 
 

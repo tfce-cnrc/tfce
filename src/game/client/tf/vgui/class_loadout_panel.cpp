@@ -762,7 +762,7 @@ void CClassLoadoutPanel::PerformLayout( void )
 			}
 			
 
-			m_pItemModelPanels[i]->SetNoItemText( ItemSystem()->GetItemSchema()->GetLoadoutStringsForDisplay( EEquipType_t::EQUIP_TYPE_CLASS )[i] );
+			m_pItemModelPanels[i]->SetNoItemText( ItemSystem()->GetItemSchema()->GetLoadoutStringsForDisplay()[i] );
 
 			int iCenter = GetWide() * 0.5;
 			int iColumnHeight = 4;

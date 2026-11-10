@@ -420,7 +420,7 @@ void CEconItem::InternalVerifyEquipInstanceIntegrity() const
 void CEconItem::Equip( equipped_class_t unClass, equipped_slot_t unSlot )
 {
 	Assert( GetItemSchema()->IsValidClass( unClass ) );
-	Assert( GetItemSchema()->IsValidItemSlot( unSlot, unClass ) );
+	Assert( GetItemSchema()->IsValidItemSlot( unSlot ) );
 
 	// First, make sure we don't have this item already equipped for this class.
 	UnequipFromClass( unClass );

@@ -22,7 +22,7 @@
 
 #define LOADOUT_SLOT_USE_BASE_ITEM		0
 
-bool AreSlotsConsideredIdentical( EEquipType_t eEquipType, int iBaseSlot, int iTestSlot );
+bool AreSlotsConsideredIdentical( int iBaseSlot, int iTestSlot );
 
 namespace vgui
 {
@@ -198,8 +198,6 @@ public:
 
 	// Returns the item in the specified loadout slot for a given class
 	CEconItemView		*GetItemInLoadoutForClass( int iClass, int iSlot, CSteamID *pID = NULL );
-	
-	CEconItemView		*GetItemInLoadoutForAccount( int nSlot, CSteamID *pID = NULL );
 
 	// Fills out the vector with the sets that are currently active on the specified player & class
 	void				GetActiveSets( CUtlVector<const CEconItemSetDefinition *> *pItemSets, CSteamID steamIDForPlayer, int iClass );
@@ -207,7 +205,7 @@ public:
 	// We're generating a base item. We need to add the game-specific keys to the criteria so that it'll find the right base item.
 	virtual void		AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CItemSelectionCriteria *pSelectionCriteria );
 	
-	bool				SlotContainsBaseItems( EEquipType_t eType, int iSlot );
+	bool				SlotContainsBaseItems( int iSlot );
 
 	int					GetBaseItemCount( )			{ return m_pBaseLoadoutItems.Count(); }
 	CEconItemView*		GetBaseItem( int iIndex )	{ return m_pBaseLoadoutItems[iIndex]; }

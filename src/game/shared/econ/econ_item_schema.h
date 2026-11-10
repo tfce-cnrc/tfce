@@ -118,14 +118,6 @@ typedef uint8	equipped_preset_t;
 #define INVALID_STYLE_INDEX		((style_index_t)-1)
 #define INVALID_PRESET_INDEX	((equipped_preset_t)-1)
 
-enum EEquipType_t
-{
-	EQUIP_TYPE_CLASS = 0,
-	EQUIP_TYPE_ACCOUNT,
-
-	EQUIP_TYPE_INVALID,
-};
-
 // Streamable weapons cause stutters when people enter PVS. Turn it off for now.
 // #define WITH_STREAMABLE_WEAPONS
 
@@ -1795,17 +1787,8 @@ public:
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
 
 	// Accessors to the base properties
-	EEquipType_t		GetEquipTypeFromClassIndex( int iClass ) const;
-	equipped_class_t	GetAccountIndex() const								{ return m_unAccoutClassIndex; }
-	equipped_class_t	GetFirstValidClass() const							{ return m_unFirstValidClass; }
-	equipped_class_t	GetLastValidClass() const							{ return m_unLastValidClass; }
-	bool				IsValidClass( equipped_class_t unClass )			{ return ( unClass >= m_unFirstValidClass && unClass <= m_unLastValidClass ) || unClass == GetAccountIndex(); }
-	bool				IsValidItemSlot( equipped_slot_t unSlot, equipped_class_t unClass ) const { return IsValidItemSlot( unSlot, unClass == m_unAccoutClassIndex ? EQUIP_TYPE_ACCOUNT : EQUIP_TYPE_CLASS ); }
-	bool				IsValidItemSlot( equipped_slot_t unSlot, EEquipType_t eType ) const	
-	{
-		return eType == EQUIP_TYPE_ACCOUNT ? unSlot >= m_unFirstValidAccountItemSlot && unSlot <= m_unLastValidAccountItemSlot
-										   : unSlot >= m_unFirstValidClassItemSlot && unSlot <= m_unLastValidClassItemSlot; 
-	}
+	bool				IsValidClass( equipped_class_t unClass ) const;
+	bool				IsValidItemSlot( equipped_slot_t unSlot ) const;
 
 	enum { kMaxItemPresetCount = 4 };
 	uint32				GetNumAllowedItemPresets() const					{ return kMaxItemPresetCount; }
@@ -1963,7 +1946,6 @@ protected:
 #endif // TF_CLIENT_DLL
 
 private:
-	bool BInitGameInfo( KeyValues *pKVGameInfo, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitAttributeTypes( CUtlVector<CUtlString> *pVecErrors );
 	bool BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
@@ -1995,20 +1977,6 @@ private:
 	KeyValues		*m_pKVRawDefinition;
 	uint32			m_unVersion;
 	CSHA			m_schemaSHA;
-
-	// Class range
-	equipped_class_t	m_unFirstValidClass;
-	equipped_class_t	m_unLastValidClass;
-	equipped_class_t	m_unAccoutClassIndex;
-
-	// Item slot range
-	equipped_slot_t		m_unFirstValidClassItemSlot;
-	equipped_slot_t		m_unLastValidClassItemSlot;
-	equipped_slot_t		m_unFirstValidAccountItemSlot;
-	equipped_slot_t		m_unLastValidAccountItemSlot;
-
-	// Number of allowed presets
-	uint32			m_unNumItemPresets;
 
 	// Allowable range of item levels for this app
 	uint32			m_unMinLevel;
