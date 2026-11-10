@@ -30,9 +30,6 @@
 #endif
 
 #if defined(TF_CLIENT_DLL)
-#include "tf_duel_summary.h"
-#include "econ_contribution.h"
-#include "tf_player_info.h"
 #include "tf_gcmessages.h"
 #include "c_tf_player.h"
 

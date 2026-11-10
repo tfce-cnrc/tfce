@@ -1,6 +1,6 @@
 //========= Copyright Valve Corporation, All rights reserved. ============//
 //
-// Purpose: CEconItem, a shared object for econ items
+// Purpose: CEconItem, the full data of an econ item
 //
 //=============================================================================
 
@@ -58,8 +58,7 @@ int StringFieldToInt( const char *szValue, const CUtlVector<const char *>& vecVa
 // Purpose: 
 // --------------------------------------------------------------------------
 CEconItem::CEconItem()
-	: BaseClass( )
-	, m_pCustomData( NULL )
+	: m_pCustomData( NULL )
 	, m_ulID( INVALID_ITEM_ID )
 	, m_unStyle( 0 )
 	, m_pszSmallIcon( NULL )
@@ -69,8 +68,7 @@ CEconItem::CEconItem()
 }
 
 CEconItem::CEconItem( const CEconItem& rhs )
-	: BaseClass( )
-	, m_pCustomData( NULL )
+	: m_pCustomData( NULL )
 	, m_ulID( INVALID_ITEM_ID )
 	, m_unStyle( 0 )
 	, m_pszSmallIcon( NULL )
@@ -1025,83 +1023,6 @@ void CEconItem::OnReceivedFromMarket( bool bFromRollback )
 
 }
 
-// --------------------------------------------------------------------------
-// Purpose: Parses the bits required to create a econ item from the message. 
-//			Overloaded to include support for attributes.
-// --------------------------------------------------------------------------
-bool CEconItem::BParseFromMessage( const CUtlBuffer & buffer ) 
-{
-	CSOEconItem msgItem;
-	if( !msgItem.ParseFromArray( buffer.Base(), buffer.TellMaxPut() ) )
-		return false;
-
-	DeserializeFromProtoBufItem( msgItem );
-	return true;
-}
-
-// --------------------------------------------------------------------------
-// Purpose: Parses the bits required to create a econ item from the message. 
-//			Overloaded to include support for attributes.
-// --------------------------------------------------------------------------
-bool CEconItem::BParseFromMessage( const std::string &buffer ) 
-{
-	CSOEconItem msgItem;
-	if( !msgItem.ParseFromString( buffer ) )
-		return false;
-
-	DeserializeFromProtoBufItem( msgItem );
-	return true;
-}
-
-//----------------------------------------------------------------------------
-// Purpose: Overrides all the fields in msgLocal that are present in the 
-//			network message
-//----------------------------------------------------------------------------
-bool CEconItem::BUpdateFromNetwork( const CSharedObject & objUpdate )
-{
-	const CEconItem & econObjUpdate = (const CEconItem &)objUpdate;
-
-	*this = econObjUpdate;
-
-	return true;
-}
-
-
-//----------------------------------------------------------------------------
-// Purpose: Returns true if this is less than than the object in soRHS. This
-//			comparison is deterministic, but it may not be pleasing to a user
-//			since it is just going to compare raw memory. If you need a sort 
-//			that is user-visible you will need to do it at a higher level that
-//			actually knows what the data in these objects means.
-//----------------------------------------------------------------------------
-bool CEconItem::BIsKeyLess( const CSharedObject & soRHS ) const
-{
-	Assert( GetTypeID() == soRHS.GetTypeID() );
-	const CEconItem & soSchemaRHS = (const CEconItem &)soRHS;
-
-	return m_ulID < soSchemaRHS.m_ulID;
-}
-
-//----------------------------------------------------------------------------
-// Purpose: Copy the data from the specified schema shared object into this. 
-//			Both objects must be of the same type.
-//----------------------------------------------------------------------------
-void CEconItem::Copy( const CSharedObject & soRHS )
-{
-	*this = (const CEconItem &)soRHS;
-}
-
-//----------------------------------------------------------------------------
-// Purpose: Dumps diagnostic information about the shared object
-//----------------------------------------------------------------------------
-void CEconItem::Dump() const
-{
-	CSOEconItem msgItem;
-	SerializeToProtoBufItem( msgItem );
-	CProtoBufSharedObjectBase::Dump( msgItem );
-}
-
-
 //----------------------------------------------------------------------------
 // Purpose: Return short, identifying string about the object
 //----------------------------------------------------------------------------
@@ -1113,159 +1034,6 @@ CUtlString CEconItem::GetDebugString() const
 }
 
 
-
-
-// --------------------------------------------------------------------------
-// Purpose: 
-// --------------------------------------------------------------------------
-void CEconItem::SerializeToProtoBufItem( CSOEconItem &msgItem ) const
-{
-	VPROF_BUDGET( "CEconItem::SerializeToProtoBufItem()", VPROF_BUDGETGROUP_STEAM );
-
-	msgItem.set_id( m_ulID );
-	if( m_ulID != GetOriginalID() )
-		msgItem.set_original_id( GetOriginalID() );
-	msgItem.set_account_id( m_unAccountID );
-	msgItem.set_def_index( m_unDefIndex );
-	msgItem.set_level( m_unLevel );
-	msgItem.set_inventory( m_unInventory );	
-	msgItem.set_quantity( GetQuantity() );
-	msgItem.set_flags( m_unFlags );
-	msgItem.set_origin( m_unOrigin );
-	msgItem.set_style( m_unStyle );
-	msgItem.set_in_use( m_dirtyBits.m_bInUse );
-
-	for( int nAttr = 0; nAttr < GetDynamicAttributeCountInternal(); nAttr++ )
-	{
-		const attribute_t & attr = GetDynamicAttributeInternal( nAttr );
-		
-		// skip over attributes we don't understand
-		const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinition( attr.m_unDefinitionIndex );
-		if ( !pAttrDef )
-			continue;
-
-		const ISchemaAttributeType *pAttrType = pAttrDef->GetAttributeType();
-		Assert( pAttrType );
-
-		CSOEconItemAttribute *pMsgAttr = msgItem.add_attribute();
-		pMsgAttr->set_def_index( attr.m_unDefinitionIndex );
-
-		std::string sBytes;
-		pAttrType->ConvertEconAttributeValueToByteStream( attr.m_value, &sBytes );
-		pMsgAttr->set_value_bytes( sBytes );
-	}
-
-	msgItem.set_contains_equipped_state_v2( true );
-	for ( int i = 0; i < GetEquippedInstanceCount(); i++ )
-	{
-		const EquippedInstance_t &instance = GetEquippedInstance( i );
-		CSOEconItemEquipped *pMsgEquipped = msgItem.add_equipped_state();
-		pMsgEquipped->set_new_class( instance.m_unEquippedClass );
-		pMsgEquipped->set_new_slot( instance.m_unEquippedSlot );
-	}
-
-	if ( m_pCustomData )
-	{
-		const char *pszCustomName = GetCustomName();
-		if ( pszCustomName )
-		{
-			msgItem.set_custom_name( pszCustomName );
-		}
-
-		const char *pszCustomDesc = GetCustomDesc();
-		if ( pszCustomDesc )
-		{
-			msgItem.set_custom_desc( pszCustomDesc );
-		}
-
-		const CEconItem *pInteriorItem = GetInteriorItem();
-		if ( pInteriorItem )
-		{
-			CSOEconItem *pMsgInteriorItem = msgItem.mutable_interior_item();
-			pInteriorItem->SerializeToProtoBufItem( *pMsgInteriorItem );
-		}
-	}
-}
-
-// --------------------------------------------------------------------------
-// Purpose: 
-// --------------------------------------------------------------------------
-void CEconItem::DeserializeFromProtoBufItem( const CSOEconItem &msgItem )
-{
-	VPROF_BUDGET( "CEconItem::DeserializeFromProtoBufItem()", VPROF_BUDGETGROUP_STEAM );
-
-	// Start by resetting
-	SAFE_DELETE( m_pCustomData );
-	m_dirtyBits.m_bHasAttribSingleton = false;
-	m_dirtyBits.m_bHasEquipSingleton = false;
-
-	// Now copy from the message
-	m_ulID = msgItem.id();
-	SetOriginalID( msgItem.has_original_id() ? msgItem.original_id() : m_ulID );
-	m_unAccountID = msgItem.account_id();
-	m_unDefIndex = msgItem.def_index();
-	m_unLevel = msgItem.level();
-	m_unInventory = msgItem.inventory();
-	SetQuantity( msgItem.quantity() );
-	m_unFlags = msgItem.flags();
-	m_unOrigin = msgItem.origin();
-	m_unStyle = msgItem.style();
-
-	m_dirtyBits.m_bInUse = msgItem.in_use() ? 1 : 0;
-
-	// set name if any
-	if( msgItem.has_custom_name() )
-	{
-		SetCustomName( msgItem.custom_name().c_str() );
-	}
-
-	// set desc if any
-	if( msgItem.has_custom_desc() )
-	{
-		SetCustomDesc( msgItem.custom_desc().c_str() );
-	}
-
-	// read the attributes
-	for( int nAttr = 0; nAttr < msgItem.attribute_size(); nAttr++ )
-	{
-		// skip over old-format messages
-		const CSOEconItemAttribute& msgAttr = msgItem.attribute( nAttr );
-		if ( msgAttr.has_value() || !msgAttr.has_value_bytes() )
-			continue;
-
-		// skip over attributes we don't understand
-		const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinition( msgAttr.def_index() );
-		if ( !pAttrDef )
-			continue;
-
-		const ISchemaAttributeType *pAttrType = pAttrDef->GetAttributeType();
-		Assert( pAttrType );
-
-		pAttrType->LoadByteStreamToEconAttributeValue( this, pAttrDef, msgAttr.value_bytes() );
-	}
-
-	// Check to see if the item has an interior object.
-	if ( msgItem.has_interior_item() )
-	{
-		EnsureCustomDataExists();
-
-		m_pCustomData->m_pInteriorItem = new CEconItem();
-		m_pCustomData->m_pInteriorItem->DeserializeFromProtoBufItem( msgItem.interior_item() );
-	}
-
-	// update equipped state
-	if ( msgItem.has_contains_equipped_state_v2() && msgItem.contains_equipped_state_v2() )
-	{
-		// unequip from everything...
-		Unequip();
-
-		// ...and re-equip to whatever our current state is
-		for ( int i = 0; i < msgItem.equipped_state_size(); i++ )
-		{
-			Equip( msgItem.equipped_state(i).new_class(), msgItem.equipped_state(i).new_slot() );
-		}
-	}
-}
 
 
 // --------------------------------------------------------------------------

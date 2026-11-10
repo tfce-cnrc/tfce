@@ -131,7 +131,6 @@ protected:
 
 private:
 
-	void SOEvent( const CSharedObject* pObject );
 
 	void		PerformKeyRebindings( void );
 

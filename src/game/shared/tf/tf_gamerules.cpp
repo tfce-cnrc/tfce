@@ -104,7 +104,6 @@
 	#include "tf_weapon_laser_pointer.h"
 	#include "effect_dispatch_data.h"
 	#include "tf_fx.h"
-	#include "econ_game_account_server.h"
 	#include "tf_logic_halloween_2014.h"
 	#include "tf_obj_sentrygun.h"
 	#include "entity_halloween_pickup.h"

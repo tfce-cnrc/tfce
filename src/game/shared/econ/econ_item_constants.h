@@ -43,38 +43,6 @@ enum testitem_itemtypes_t
 #define TESTITEM_DEFINITIONS_BEGIN_AT		40000
 
 //-----------------------------------------------------------------------------
-// Type IDs for economy classes. These are part of the client-GC protocol and
-// should not change if it can be helped
-//-----------------------------------------------------------------------------
-enum EEconTypeID
-{
-	k_EEconTypeItem							=1,
-	k_EEconTypePlayerInfo					=2,
-	k_EEconTypeClaimCode					=3,
-	k_EEconTypeRecipe						=5,
-	k_EEconTypeGameAccountClient			=7,
-	k_EEconTypeGameAccount					=8,
-	k_EEconTypeDuelSummary					=19,
-	k_EEconTypeExperiment					=20,
-	k_EEconTypeMapContribution				=28,
-	k_EEconTypeGameServerAccount			=29,
-	k_EEconTypeCoachRating					=30,
-//	k_EEconTypeEquipInstance				=31,		// DEPRECATED
-	k_EEconTypeSelectedItemPreset			=35,
-	k_EEconTypeItemPresetInstance			=36,
-	k_EEconTypeGameAccountForGameServers	=37,
-	k_EEConTypeWarData						=38,
-	k_EEConTypeLadderData					=39,
-	k_EEConTypeMatchResultPlayerInfo		=40,
-	k_EEconTypeXPSource						=41,
-	k_EEconTypeNotification					=42,
-	k_EEconTypeQuestMap						=43,
-	k_EEconTypeQuestMapNode					=44,
-	k_EEConTypeQuest						=45,
-	k_EEconTypeQuestMapRewardPurchase		=46,
-};
-
-//-----------------------------------------------------------------------------
 // Actions for the ItemAudit table
 //-----------------------------------------------------------------------------
 // WARNING!!! Values stored in DB. Do not renumber!
