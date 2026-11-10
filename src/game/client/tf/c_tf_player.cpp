@@ -3925,7 +3925,6 @@ C_TFPlayer::C_TFPlayer() :
 
 	m_iPreviousMetal = 0;
 	m_bIsDisplayingNemesisIcon = false;
-	m_bIsDisplayingDuelingIcon = false;
 	m_bIsDisplayingIconForIT = false;
 	m_bShouldShowBirthdayEffect = false;
 
@@ -4044,7 +4043,6 @@ C_TFPlayer::C_TFPlayer() :
 C_TFPlayer::~C_TFPlayer()
 {
 	ShowNemesisIcon( false );
-	ShowDuelingIcon( false );
 	m_PlayerAnimState->Release();
 
 	CSoundEnvelopeController &controller = CSoundEnvelopeController::GetController();
@@ -4293,10 +4291,6 @@ void C_TFPlayer::SetDormant( bool bDormant )
 		if ( m_bIsDisplayingNemesisIcon )
 		{
 			ShowNemesisIcon( false );
-		}
-		if ( m_bIsDisplayingDuelingIcon )
-		{
-			ShowDuelingIcon( false );
 		}
 		if ( m_bIsDisplayingIconForIT )
 		{
@@ -4547,14 +4541,8 @@ void C_TFPlayer::OnDataChanged( DataUpdateType_t updateType )
 			ShowBirthdayEffect( bShouldShowBirthdayEffect );
 		}
 
-		bool bShouldShowDuelingIcon = ShouldShowDuelingIcon();
-		if ( bShouldShowDuelingIcon != m_bIsDisplayingDuelingIcon )
-		{
-			ShowDuelingIcon( bShouldShowDuelingIcon );
-		}
-
 		// See if we should show or hide nemesis icon for this player
-		bool bShouldDisplayNemesisIcon = ( !bShouldShowDuelingIcon && !m_bIsDisplayingIconForIT && ShouldShowNemesisIcon() );
+		bool bShouldDisplayNemesisIcon = ( !m_bIsDisplayingIconForIT && ShouldShowNemesisIcon() );
 		if ( bShouldDisplayNemesisIcon != m_bIsDisplayingNemesisIcon )
 		{
 			ShowNemesisIcon( bShouldDisplayNemesisIcon );
@@ -5232,7 +5220,6 @@ void C_TFPlayer::OnPlayerClassChange( void )
 		g_ItemEffectMeterManager.SetPlayer( this );
 	}
 	ShowNemesisIcon( false );
-	ShowDuelingIcon( false );
 
 	SetAppropriateCamera( this );
 }
@@ -5385,36 +5372,6 @@ void C_TFPlayer::ShowNemesisIcon( bool bShow )
 		RemoveOverheadEffect( "particle_nemesis_blue", true );
 	}
 	m_bIsDisplayingNemesisIcon = bShow;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Displays a dueling icon on this player to the local player
-//-----------------------------------------------------------------------------
-void C_TFPlayer::ShowDuelingIcon( bool bShow )
-{
-	if ( bShow )
-	{
-		const char *pszEffect = NULL;
-		switch ( GetTeamNumber() )
-		{
-		case TF_TEAM_RED:
-			pszEffect = "duel_red";
-			break;
-		case TF_TEAM_BLUE:
-			pszEffect = "duel_blue";
-			break;
-		default:
-			return;	// shouldn't get called if we're not on a team; bail out if it does
-		}
-		AddOverheadEffect( pszEffect );
-	}
-	else
-	{
-		// stop effects for both team colors (to make sure we remove effects in event of team change)
-		RemoveOverheadEffect( "duel_red", true );
-		RemoveOverheadEffect( "duel_blue", true );
-	}
-	m_bIsDisplayingDuelingIcon = bShow;
 }
 
 //-----------------------------------------------------------------------------
@@ -9283,21 +9240,6 @@ bool C_TFPlayer::IsNemesisOfLocalPlayer()
 extern ConVar tf_tournament_hide_domination_icons;
 
 //-----------------------------------------------------------------------------
-// Purpose: Returns whether we should show the dueling icon for this player
-//-----------------------------------------------------------------------------
-bool C_TFPlayer::ShouldShowDuelingIcon()
-{
-	if ( TFGameRules() && TFGameRules()->IsInTournamentMode() && tf_tournament_hide_domination_icons.GetBool() )
-		return false;
-
-	if ( m_PlayerClass.HasCustomModel() )
-		return false;
-
-	// Duels were started with an item, so there are none
-	return false;
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: Returns whether we should show the nemesis icon for this player
 //-----------------------------------------------------------------------------
 bool C_TFPlayer::ShouldShowNemesisIcon()
@@ -11536,37 +11478,6 @@ void C_TFPlayer::ClientAdjustVOPitch( int& pitch )
 	}
 }
 
-
-//------------------------------------------------------------------------------
-// The serverbrowser has just added a server to the favorite list.
-// Send this information to the GC.
-static void cc_tf_register_favorite_with_gc( const CCommand &args )
-{
-	netadr_t netaddr( args.ArgS() );
-
-	CGCMsg< MsgGCServerBrowser_Server_t > msg( k_EMsgGCServerBrowser_FavoriteServer );
-	msg.Body().m_unIP = netaddr.GetIPNetworkByteOrder(); // <<<< Note: this is wrong.  But it was wrong before.  And we can fix the data if it is *consistently* wrong.
-	msg.Body().m_usPort = netaddr.GetPort();
-	msg.Body().m_ubSource = k_EGCMsgServerBrowser_FromServerBrowser;
-	GCClientSystem()->BSendMessage( msg );
-}
-static ConCommand tf_register_favorite_with_gc( "rfgc", cc_tf_register_favorite_with_gc, "", FCVAR_HIDDEN );
-
-
-//------------------------------------------------------------------------------
-// The serverbrowser has just added a server to the blacklist.
-// Send this information to the GC.
-static void cc_tf_register_blacklist_with_gc( const CCommand &args )
-{
-	netadr_t netaddr( args.ArgS() );
-
-	CGCMsg< MsgGCServerBrowser_Server_t > msg( k_EMsgGCServerBrowser_BlacklistServer );
-	msg.Body().m_unIP = netaddr.GetIPNetworkByteOrder(); // <<<< Note: this is wrong.  But it was wrong before.  And we can fix the data if it is *consistently* wrong.
-	msg.Body().m_usPort = netaddr.GetPort();
-	msg.Body().m_ubSource = k_EGCMsgServerBrowser_FromServerBrowser;
-	GCClientSystem()->BSendMessage( msg );
-}
-static ConCommand tf_register_blacklist_with_gc( "rbgc", cc_tf_register_blacklist_with_gc, "", FCVAR_HIDDEN );
 
 static void cc_taunt_by_name( const CCommand &args )
 {

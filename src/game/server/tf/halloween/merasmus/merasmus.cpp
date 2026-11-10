@@ -385,9 +385,6 @@ void CMerasmus::UpdateOnRemove()
 	RemoveAllFakeProps();
 
 	BaseClass::UpdateOnRemove();
-
-	// Report Stats
-	SW_ReportMerasmusStats();
 }
 
 
@@ -1036,129 +1033,6 @@ void CMerasmus::StartRespawnTimer() const
 	}
 }
 
-//---------------------------------------------------------------------------------------------
-void CMerasmus::SW_ReportMerasmusStats( void )
-{
-	if ( !GCClientSystem() )
-		return;
-
-	static uint8 unEventCounter = 0;
-	
-	GCSDK::CProtoBufMsg<CMsgHalloween_Merasmus2012> msg( k_EMsgGC_Halloween_Merasmus2012 );
-	msg.Body().set_time_submitted( CRTime::RTime32TimeCur() );
-	msg.Body().set_is_valve_server( false );
-	msg.Body().set_boss_level( GetLevel() );
-	msg.Body().set_spawned_health( GetMaxHealth() );
-	msg.Body().set_remaining_health( GetHealth() );
-	msg.Body().set_life_time( (int)m_lifeTimer.GetElapsedTime() );					// Amount of time in seconds, boss was alive for
-	msg.Body().set_bomb_kills( m_bossStats.m_nBombKills );				// Kills from Bombs
-	msg.Body().set_staff_kills( m_bossStats.m_nStaffKills );					// kills from staff attack
-	msg.Body().set_pvp_kills( m_bossStats.m_nPvpKills );						// Number of kills from players while Boss is out (Jerk factor)
-	msg.Body().set_prophunt_time1( m_bossStats.m_flPropHuntTime1 );
-	msg.Body().set_prophunt_time2( m_bossStats.m_flPropHuntTime2 );
-
-	msg.Body().set_dmg_scout( m_bossStats.m_arrClassDamage[ TF_CLASS_SCOUT ] );			// Amount of damage done by each class
-	msg.Body().set_dmg_sniper( m_bossStats.m_arrClassDamage[ TF_CLASS_SNIPER] );	
-	msg.Body().set_dmg_soldier( m_bossStats.m_arrClassDamage[ TF_CLASS_SOLDIER] );	
-	msg.Body().set_dmg_demo( m_bossStats.m_arrClassDamage[ TF_CLASS_DEMOMAN] );	
-	msg.Body().set_dmg_medic( m_bossStats.m_arrClassDamage[ TF_CLASS_MEDIC ] );	
-	msg.Body().set_dmg_heavy( m_bossStats.m_arrClassDamage[ TF_CLASS_HEAVYWEAPONS ] );	
-	msg.Body().set_dmg_pyro( m_bossStats.m_arrClassDamage[ TF_CLASS_PYRO ] );	
-	msg.Body().set_dmg_spy( m_bossStats.m_arrClassDamage[ TF_CLASS_SPY ] );	
-	msg.Body().set_dmg_engineer( m_bossStats.m_arrClassDamage[ TF_CLASS_ENGINEER ] );	
-
-	// Class counts
-	CUtlVector< CTFPlayer * > playerVector;
-	CollectPlayers( &playerVector ); 
-	
-	int nClassCounts[ TF_LAST_NORMAL_CLASS ];
-	V_memset( nClassCounts, 0, sizeof( nClassCounts ) );
-	FOR_EACH_VEC( playerVector, index )
-	{
-		int iClass = playerVector[index]->GetPlayerClass()->GetClassIndex();
-		if ( iClass > TF_CLASS_UNDEFINED && iClass < TF_LAST_NORMAL_CLASS )
-		{
-			nClassCounts[iClass]++;
-		}
-	}
-
-	msg.Body().set_scout_count( nClassCounts[TF_CLASS_SCOUT] );				// Class and player break down at the point of boss despawn
-	msg.Body().set_sniper_count( nClassCounts[TF_CLASS_SNIPER] );
-	msg.Body().set_solider_count( nClassCounts[TF_CLASS_SOLDIER] );
-	msg.Body().set_demo_count( nClassCounts[TF_CLASS_DEMOMAN] );
-	msg.Body().set_medic_count( nClassCounts[TF_CLASS_MEDIC] );
-	msg.Body().set_heavy_count( nClassCounts[TF_CLASS_HEAVYWEAPONS] );
-	msg.Body().set_pyro_count( nClassCounts[TF_CLASS_PYRO] );
-	msg.Body().set_spy_count( nClassCounts[TF_CLASS_SPY] );
-	msg.Body().set_engineer_count( nClassCounts[TF_CLASS_ENGINEER] );
-
-	GCClientSystem()->BSendMessage( msg );
-	
-
-// OGS Version 
-//
-//#if !defined(NO_STEAM)
-//	KeyValues* pKVData = new KeyValues( "TF2Halloween2012MerasmusBossStats" );
-//
-//	// Auto Values
-//	// ID
-//	// SessionID
-//	// TimeSubmitted
-//	//pKVData->SetBool( "IsValveServer", false );
-//
-//	pKVData->SetInt( "BossLevel", GetLevel() );
-//	pKVData->SetInt( "SpawnedHealth", GetMaxHealth() );
-//	pKVData->SetInt( "RemainingHealth", GetHealth() );							// 0 == Boss was killed
-//
-//	pKVData->SetInt( "LifeTime", (int)m_lifeTimer.GetElapsedTime() );			// Amount of time in seconds, boss was alive for
-//	pKVData->SetInt( "BombKills", m_bossStats.m_nBombKills );					// Kills from Bombs
-//	pKVData->SetInt( "StaffKills", m_bossStats.m_nStaffKills );					// kills from staff account
-//	pKVData->SetInt( "PvPKills", m_bossStats.m_nPvpKills );						// Number of kills from players while Boss is out (Jerk factor)
-//	pKVData->SetInt( "PropHuntTime1", m_bossStats.m_flPropHuntTime1 );		
-//	pKVData->SetInt( "PropHuntTime2", m_bossStats.m_flPropHuntTime2 );
-//
-//	// Class Damage
-//	pKVData->SetInt( "DmgFromScout", m_bossStats.m_arrClassDamage[ TF_CLASS_SCOUT ] );			// Amount of damage done by each class
-//	pKVData->SetInt( "DmgFromSniper", m_bossStats.m_arrClassDamage[ TF_CLASS_SNIPER ] );
-//	pKVData->SetInt( "DmgFromSoldier", m_bossStats.m_arrClassDamage[ TF_CLASS_SOLDIER ] );
-//	pKVData->SetInt( "DmgFromDemo", m_bossStats.m_arrClassDamage[ TF_CLASS_DEMOMAN ] );
-//	pKVData->SetInt( "DmgFromMedic", m_bossStats.m_arrClassDamage[ TF_CLASS_MEDIC ] );
-//	pKVData->SetInt( "DmgFromHeavy", m_bossStats.m_arrClassDamage[ TF_CLASS_HEAVYWEAPONS ] );
-//	pKVData->SetInt( "DmgFromPyro", m_bossStats.m_arrClassDamage[ TF_CLASS_PYRO ] );
-//	pKVData->SetInt( "DmgFromSpy", m_bossStats.m_arrClassDamage[ TF_CLASS_SPY ] );
-//	pKVData->SetInt( "DmgFromEngineer", m_bossStats.m_arrClassDamage[ TF_CLASS_ENGINEER ] );
-//
-//	// Class counts
-//	CUtlVector< CTFPlayer * > playerVector;
-//	CollectPlayers( &playerVector ); 
-//
-//	int nClassCounts[ TF_LAST_NORMAL_CLASS ];
-//	V_memset( nClassCounts, 0, sizeof( nClassCounts ) );
-//	FOR_EACH_VEC( playerVector, index )
-//	{
-//		int iClass = playerVector[index]->GetPlayerClass()->GetClassIndex();
-//		if ( iClass > TF_CLASS_UNDEFINED && iClass < TF_LAST_NORMAL_CLASS )
-//		{
-//			nClassCounts[iClass]++;
-//		}
-//	}
-//
-//	pKVData->SetInt( "ScoutCount", nClassCounts[TF_CLASS_SCOUT] );				// Class and player break down at the point of boss despawn
-//	pKVData->SetInt( "SniperCount", nClassCounts[TF_CLASS_SNIPER] );
-//	pKVData->SetInt( "SoldierCount", nClassCounts[TF_CLASS_SOLDIER] );
-//	pKVData->SetInt( "DemoCount", nClassCounts[TF_CLASS_DEMOMAN] );
-//	pKVData->SetInt( "MedicCount", nClassCounts[TF_CLASS_MEDIC] );
-//	pKVData->SetInt( "HeavyCount", nClassCounts[TF_CLASS_HEAVYWEAPONS] );
-//	pKVData->SetInt( "PyroCount", nClassCounts[TF_CLASS_PYRO] );
-//	pKVData->SetInt( "SpyCount", nClassCounts[TF_CLASS_SPY] );
-//	pKVData->SetInt( "EngineerCount", nClassCounts[TF_CLASS_ENGINEER] );
-//
-//	//GetSteamWorksSGameStatsUploader().AddStatsForUpload( pKVData );
-//#endif
-
-	m_bossStats.ResetStats();
-}
-
 
 void CollectTargets( CBaseCombatCharacter *pCaster, float flSpellRange, int nTargetTeam, int nMaxTarget, CUtlVector< CHandle< CBaseEntity > > &vecTargets )
 {
@@ -1291,32 +1165,6 @@ public:
 					}
 				}
 
-				// Award hat levels based on Merasmus' level when he dies, but only to people who were
-				// around when Merasmus spawned.
-				const CUtlVector< CHandle<CTFPlayer> >& vecStartingAttackers = me->GetStartingAttackers();
-				if ( GCClientSystem() )
-				{
-					// GC message
-					// Notify the GC that this occurred to possibly level up your hat if you have one
-					GCSDK::CProtoBufMsg<CMsgUpdateHalloweenMerasmusLootLevel> msg( k_EMsgGC_Halloween_UpdateMerasmusLootLevel );
-					msg.Body().set_merasmus_level( me->GetLevel() );
-
-					FOR_EACH_VEC( vecStartingAttackers, i )
-					{
-						CTFPlayer* pPlayer = vecStartingAttackers[i];
-						if ( pPlayer )
-						{
-							CSteamID steamID;
-							if ( pPlayer->GetSteamID( &steamID ) && steamID.IsValid() && steamID.BIndividualAccount() )
-							{
-								CMsgUpdateHalloweenMerasmusLootLevel_Player *pMsgPlayer = msg.Body().add_players();
-								pMsgPlayer->set_steam_id( steamID.ConvertToUint64() );
-							}
-							
-						}
-					}
-					GCClientSystem()->BSendMessage( msg );
-				}
 			}
 
 			// nobody is IT any longer

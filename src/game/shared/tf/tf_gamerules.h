@@ -465,7 +465,6 @@ public:
 
 	bool			ShouldMakeChristmasAmmoPack( void );
 
-	void			UpdatePeriodicEvent( CTFPlayer *pPlayer, eEconPeriodicScoreEvents eEvent, uint32 nCount );
 
 	void			HandleMapEvent( inputdata_t &inputdata );
 

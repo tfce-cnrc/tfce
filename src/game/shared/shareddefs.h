@@ -170,10 +170,6 @@ typedef enum
 	VOTE_FAILED_INVALID_ARGUMENT,
 } vote_create_failed_t;
 
-enum
-{
-	SERVER_MODIFICATION_ITEM_DURATION_IN_MINUTES = 120
-};
 
 #define MAX_VOTE_DETAILS_LENGTH 64
 #define INVALID_ISSUE			-1

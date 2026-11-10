@@ -43,7 +43,6 @@
 	#include "player_resource.h"
 	#include "entity_tfstart.h"
 	#include "filesystem.h"
-	#include "minigames/tf_duel.h"
 	#include "tf_obj.h"
 	#include "tf_objective_resource.h"
 	#include "tf_player_resource.h"
@@ -731,8 +730,6 @@ ConVar tf_test_special_ducks( "tf_test_special_ducks", "1", FCVAR_DEVELOPMENTONL
 
 #endif // GAME_DLL
 
-static float g_fEternaweenAutodisableTime = 0.0f;
-
 ConVar tf_spec_xray( "tf_spec_xray", "1", FCVAR_NOTIFY | FCVAR_REPLICATED, "Allows spectators to see player glows. 1 = same team, 2 = both teams" );
 ConVar tf_spawn_glows_duration( "tf_spawn_glows_duration", "10", FCVAR_NOTIFY | FCVAR_REPLICATED, "How long should teammates glow after respawning\n" );
 
@@ -751,11 +748,6 @@ void cc_tf_forced_holiday_changed( IConVar *pConVar, const char *pOldString, flo
 ConVar tf_forced_holiday( "tf_forced_holiday", "0", FCVAR_REPLICATED, "Forced holiday, \n   Birthday = 1\n   Halloween = 2\n" //  Christmas = 3\n   Valentines = 4\n   MeetThePyro = 5\n   FullMoon=6
 #ifdef GAME_DLL
 , cc_tf_forced_holiday_changed
-#endif // GAME_DLL
-);
-ConVar tf_item_based_forced_holiday( "tf_item_based_forced_holiday", "0", FCVAR_REPLICATED, "" 	// like a clone of tf_forced_holiday, but controlled by client consumable item use
-#ifdef GAME_DLL
-	, cc_tf_forced_holiday_changed
 #endif // GAME_DLL
 );
 ConVar tf_force_holidays_off( "tf_force_holidays_off", "0", FCVAR_NOTIFY | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, ""
@@ -1008,9 +1000,6 @@ bool TF_IsHolidayActive( /*EHoliday*/ int eHoliday )
 		return false;
 
 	if ( BIsCvarIndicatingHolidayIsActive( tf_forced_holiday.GetInt(), eHoliday ) )
-		return true;
-
-	if ( BIsCvarIndicatingHolidayIsActive( tf_item_based_forced_holiday.GetInt(), eHoliday ) )
 		return true;
 
 	if ( ( eHoliday == kHoliday_TFBirthday ) && tf_birthday.GetBool() )
@@ -2492,7 +2481,6 @@ CTFGameRules::CTFGameRules()
 	ListenForGameEvent( "teamplay_flag_event" );
 	ListenForGameEvent( "teamplay_round_start" );
 	ListenForGameEvent( "player_escort_score" );
-	ListenForGameEvent( "player_disconnect" );
 	ListenForGameEvent( "teamplay_setup_finished" );
 	ListenForGameEvent( "recalculate_truce" );
 
@@ -6661,8 +6649,6 @@ void CTFGameRules::LevelShutdown()
 	TheTFBots().LevelShutdown();
 	hide_server.Revert();
 
-	DuelMiniGame_LevelShutdown();
-
 	g_TFGameModeHistory.SetPrevState( m_nGameType );
 
 	if ( m_pUpgrades )
@@ -6766,20 +6752,6 @@ void CTFGameRules::Think()
 	{
 		ManageServerSideVoteCreation();
 	}
-
-	// ...
-	if ( tf_item_based_forced_holiday.GetInt() == kHoliday_Halloween && engine->Time() >= g_fEternaweenAutodisableTime )
-	{
-		if ( GCClientSystem() )
-		{
-			GCSDK::CProtoBufMsg<CMsgGC_GameServer_ServerModificationItemExpired> msg( k_EMsgGC_GameServer_ServerModificationItemExpired );
-			msg.Body().set_modification_type( kGameServerModificationItem_Halloween );
-			GCClientSystem()->BSendMessage( msg );
-		}
-
-		tf_item_based_forced_holiday.SetValue( kHoliday_None );
-		FlushAllAttributeCaches();
-	}	
 
 	// play the bomb alarm if we need to
 	if ( m_bMannVsMachineAlarmStatus )
@@ -7945,8 +7917,6 @@ void CTFGameRules::SetWinningTeam( int team, int iWinReason, bool bForceMapReset
 		}
 	}
 
-	DuelMiniGame_AssignWinners();
-
 	SetBirthdayPlayer( NULL );
 
 #ifdef GAME_DLL
@@ -8020,8 +7990,6 @@ void CTFGameRules::SetWinningTeam( int team, int iWinReason, bool bForceMapReset
 //-----------------------------------------------------------------------------
 void CTFGameRules::SetStalemate( int iReason, bool bForceMapReset /* = true */, bool bSwitchTeams /* = false */ )
 {
-	DuelMiniGame_AssignWinners();
-
 	if ( IsPasstimeMode() )
 	{
 		CTF_GameStats.m_passtimeStats.summary.bStalemate = true;
@@ -9011,16 +8979,6 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 		}
 	}
 
-	// credit for dueling
-	if ( pTFPlayerScorer != NULL && pTFPlayerScorer != pTFPlayerVictim )
-	{
-		DuelMiniGame_NotifyKill( pTFPlayerScorer, pTFPlayerVictim );
-	}
-	if ( pTFPlayerAssister && pTFPlayerAssister != pTFPlayerVictim )
-	{
-		DuelMiniGame_NotifyAssist( pTFPlayerAssister, pTFPlayerVictim );
-	}
-
 	// Count kills from powerup carriers to detect imbalances
 	if ( IFuncPowerupVolumeAutoList::AutoList().Count() != 0 ) // If there are no func_powerupvolumes in the map, there's no point in checking for imbalances
 	{
@@ -9464,7 +9422,6 @@ void CTFGameRules::CreateStandardEntities()
 	NewGlobalIssue< CExtendLevelIssue >();
 	NewGlobalIssue< CScrambleTeams >();
 	NewGlobalIssue< CMannVsMachineChangeChallengeIssue >();
-	NewGlobalIssue< CEnableTemporaryHalloweenIssue >();
 	NewGlobalIssue< CTeamAutoBalanceIssue >();
 	NewGlobalIssue< CClassLimitsIssue >();
 	NewGlobalIssue< CPauseGameIssue >();
@@ -13291,11 +13248,6 @@ void CTFGameRules::HandleScrambleTeams( void )
 			playerVector.Remove( i );
 			continue;
 		}
-		else if ( DuelMiniGame_IsInDuel( playerVector[i] ) ) // don't include them if they're in a duel
-		{
-			playerVector.Remove( i );
-			continue;
-		}
 
 		playerVector[i]->ForceChangeTeam( TEAM_SPECTATOR );
 	}
@@ -14904,22 +14856,6 @@ bool CTFGameRules::ShouldMakeChristmasAmmoPack( void )
 	return ( RandomInt( 0, 100 ) < 10 );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: **** DO NOT SHIP THIS IN REL/HL2 ****
-//-----------------------------------------------------------------------------
-void CTFGameRules::UpdatePeriodicEvent( CTFPlayer *pPlayer, eEconPeriodicScoreEvents eEvent, uint32 nCount )
-{
-	CSteamID steamID;
-	if ( !pPlayer || !pPlayer->GetSteamID( &steamID ) || !steamID.IsValid() )
-		return;
-
-	GCSDK::CProtoBufMsg<CMsgUpdatePeriodicEvent> msg( k_EMsgGC_UpdatePeriodicEvent );
-	msg.Body().set_account_id( steamID.GetAccountID() );
-	msg.Body().set_event_type( eEvent );
-	msg.Body().set_amount( nCount );
-	GCClientSystem()->BSendMessage( msg );
-}
-
 #endif // GAME_DLL
 
 #ifndef CLIENT_DLL
@@ -15205,20 +15141,6 @@ void CTFGameRules::FireGameEvent( IGameEvent *event )
 
 				int nAmount = CalculateCurrencyAmount_ByType( TF_CURRENCY_ESCORT_REWARD );
 				DistributeCurrencyAmount( ( nAmount * iPoints ), pPlayer, false );
-			}
-		}
-	}
-	else if ( !Q_strcmp( eventName, "player_disconnect" ) )
-	{
-		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByUserId( event->GetInt("userid") ) );
-
-		// @note Tom Bui: this really sucks, but we don't know the reason other than the string...
-		const char *pReason = event->GetString( "reason" );
-		if ( !Q_strncmp( pReason, "Kicked", ARRAYSIZE( "Kicked" ) - 1 ) )
-		{
-			if ( pPlayer )
-			{
-				DuelMiniGame_NotifyPlayerDisconnect( pPlayer, true );
 			}
 		}
 	}
@@ -17170,59 +17092,6 @@ void CTFGameRules::OnPlayerSpawned( CTFPlayer *pPlayer )
 #endif
 }
 
-
-class CGCUseServerModificationItemJob : public GCSDK::CGCClientJob
-{
-public:
-	CGCUseServerModificationItemJob( GCSDK::CGCClient *pClient ) : GCSDK::CGCClientJob( pClient ) {}
-
-	virtual bool BYieldingRunGCJob( GCSDK::IMsgNetPacket *pNetPacket )
-	{
-		GCSDK::CProtoBufMsg<CMsgGC_GameServer_UseServerModificationItem> msg( pNetPacket );
-
-		// If this server doesn't have the capability to call a vote right now for whatever reason, we
-		// give up and return immediate failure to the GC. If the vote gets called, we'll send up pass/fail
-		// when it finishes.
-		if ( !g_voteControllerGlobal || !g_voteControllerGlobal->CreateVote( DEDICATED_SERVER, "eternaween", "" ) )
-		{
-			GCSDK::CProtoBufMsg<CMsgGC_GameServer_UseServerModificationItem_Response> msgResponse( k_EMsgGC_GameServer_UseServerModificationItem_Response );
-			msgResponse.Body().set_server_response_code( CMsgGC_GameServer_UseServerModificationItem_Response::kServerModificationItemServerResponse_NoVoteCalled );
-			m_pGCClient->BSendMessage( msgResponse );
-		}
-
-		return true;
-	}
-};
-GC_REG_JOB( GCSDK::CGCClient, CGCUseServerModificationItemJob, "CGCUseServerModificationItemJob", k_EMsgGC_GameServer_UseServerModificationItem, GCSDK::k_EServerTypeGCClient );
-
-class CGCUpdateServerModificationItemStateJob : public GCSDK::CGCClientJob
-{
-public:
-	CGCUpdateServerModificationItemStateJob( GCSDK::CGCClient *pClient ) : GCSDK::CGCClientJob( pClient ) {}
-
-	virtual bool BYieldingRunGCJob( GCSDK::IMsgNetPacket *pNetPacket )
-	{
-		GCSDK::CProtoBufMsg<CMsgGC_GameServer_ServerModificationItem> msg( pNetPacket );
-
-		switch ( msg.Body().modification_type() )
-		{
-		case kGameServerModificationItem_Halloween:
-			tf_item_based_forced_holiday.SetValue( msg.Body().active() ? kHoliday_Halloween : kHoliday_None );
-			g_fEternaweenAutodisableTime = engine->Time() + (SERVER_MODIFICATION_ITEM_DURATION_IN_MINUTES * 60.0f);
-			if ( TFGameRules() )
-			{
-				TFGameRules()->FlushAllAttributeCaches();
-			}
-			break;
-		default:
-			Warning( "%s: unknown modification type %u for server item.\n", __FUNCTION__, msg.Body().modification_type() );
-			break;
-		}
-		
-		return true;
-	}
-};
-GC_REG_JOB( GCSDK::CGCClient, CGCUpdateServerModificationItemStateJob, "CGCUpdateServerModificationItemStateJob", k_EMsgGC_GameServer_ModificationItemState, GCSDK::k_EServerTypeGCClient );
 
 //-----------------------------------------------------------------------------
 // Purpose: Activates 100% crits for an entire team for a short period of time

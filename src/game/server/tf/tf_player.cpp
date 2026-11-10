@@ -84,7 +84,6 @@
 #include "tier0/icommandline.h"
 #include "entity_healthkit.h"
 #include "choreoevent.h"
-#include "minigames/tf_duel.h"
 #include "tf_bot_temp.h"
 #include "tf_objective_resource.h"
 #include "tf_weapon_pipebomblauncher.h"
@@ -5987,7 +5986,6 @@ void CTFPlayer::HandleCommand_JoinTeam( const char *pTeamName )
 		}
 
 		m_bArenaSpectator = bArenaSpectator;
-		DuelMiniGame_NotifyPlayerChangedTeam( this, TEAM_SPECTATOR, true );
 		ChangeTeam( TEAM_SPECTATOR );
 
 		if ( m_bArenaSpectator == true )
@@ -6039,7 +6037,6 @@ void CTFPlayer::HandleCommand_JoinTeam( const char *pTeamName )
 			return;
 		}
 
-		DuelMiniGame_NotifyPlayerChangedTeam( this, iTeam, true );
 		bool bSilent = TFGameRules() && TFGameRules()->IsPVEModeActive() && IsBot();
 
 #ifndef _DEBUG
@@ -6116,13 +6113,6 @@ void CTFPlayer::ForceChangeTeam( int iTeamNum, bool bFullTeamSwitch )
 	// if this is our current team, just abort
 	if ( iNewTeam == iOldTeam )
 		return;
-
-	// can't change teams if in a duel
-	if ( DuelMiniGame_IsInDuel( this ) )
-	{
-		return;
-		//DuelMiniGame_NotifyPlayerChangedTeam( this, iTeamNum, true );
-	}
 
 	RemoveAllOwnedEntitiesFromWorld( true );
 	
@@ -6304,8 +6294,6 @@ void CTFPlayer::ChangeTeam( int iTeamNum, bool bAutoTeam, bool bSilent, bool bAu
 	}
 	
 	m_Shared.RemoveAllCond();
-	DuelMiniGame_NotifyPlayerChangedTeam( this, iTeamNum, false );
-
 }
 
 //-----------------------------------------------------------------------------
@@ -6472,14 +6460,6 @@ void CTFPlayer::HandleCommand_JoinClass( const char *pClassName, bool bAllowSpaw
 	if ( TFGameRules()->IsInArenaMode() && tf_arena_use_queue.GetBool() == true && GetTeamNumber() <= LAST_SHARED_TEAM )
 	{
 		TFGameRules()->AddPlayerToQueue( this );
-	}
-
-	// @note Tom Bui: we need to restrict the UI somehow
-	// if there's a class restriction on duels...
-	int iDuelClass = DuelMiniGame_GetRequiredPlayerClass( this );
-	if ( iDuelClass >= TF_FIRST_NORMAL_CLASS && iDuelClass < TF_LAST_NORMAL_CLASS )
-	{
-		iClass = iDuelClass;
 	}
 
 	SetDesiredPlayerClassIndex( iClass );
@@ -12104,8 +12084,6 @@ void CTFPlayer::TeamFortress_ClientDisconnected( void )
 
 	TFGameRules()->RemovePlayerFromQueue( this );
 	TFGameRules()->PlayerHistory_AddPlayer( this );
-
-	DuelMiniGame_NotifyPlayerDisconnect( this );
 
 	// notify the vote controller
 	if ( g_voteControllerGlobal )
@@ -18316,9 +18294,6 @@ bool CTFPlayer::CanHearAndReadChatFrom( CBasePlayer *pPlayer )
 //-----------------------------------------------------------------------------
 bool CTFPlayer::CanBeAutobalanced()
 {
-	if ( DuelMiniGame_IsInDuel( this ) )
-		return false;
-
 	if ( IsBot() )
 		return false;
 
