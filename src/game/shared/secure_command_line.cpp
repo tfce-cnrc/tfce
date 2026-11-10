@@ -183,36 +183,6 @@ void TFUnsafeCmdLineProcessor( const char *pchUnsafeCmdLine, int cubSize, CSteam
 		return;
 	}
 
-	//
-	// Handle tf_econ_item_preview
-	//
-	if ( char const *szItemId = StringAfterPrefix( pchUnsafeCmdLine, "+tf_econ_item_preview " ) )
-	{
-		Msg( "CClientSteamContext OnGameJoinRequested tf_econ_item_preview" );
-
-		bool bItemIdValid = ( srcSteamID.GetAccountID() == ~0u );
-		while ( *szItemId )
-		{
-			if ( ( ( *szItemId >= '0' ) && ( *szItemId <= '9' ) ) ||
-				( ( *szItemId >= 'A' ) && ( *szItemId <= 'S' ) ) )
-				++szItemId;	// support new encoding for owner steamid and assetid
-			else
-			{
-				bItemIdValid = false;
-				break;
-			}
-		}
-		if ( bItemIdValid )
-		{
-			engine->ClientCmd( pchUnsafeCmdLine + 1 );
-		}
-		else
-		{
-			Warning( "Invalid rich presence preview string: \"%s\"\n", pchUnsafeCmdLine );
-		}
-		return;
-	}
-
 	// Handle +connect.
 	{
 		if ( char const* ipconnect = StringAfterPrefix( pchUnsafeCmdLine, "+connect " ) )
