@@ -1379,17 +1379,6 @@ void CEconItemDetailsRichText::DataText_AppendItemData( const CEconItemDefinitio
 		}
 	}
 
-	// Can this item be earned by an achievement?
-	const AchievementAward_t *pAchievementAward = GetItemSchema()->GetAchievementRewardByDefIndex( pDef->GetDefinitionIndex() );
-	if( pAchievementAward )
-	{
-		wchar_t *pszAchName = ACHIEVEMENT_LOCALIZED_NAME_FROM_STR( pAchievementAward->m_sNativeName.String() );
-		if ( pszAchName )
-		{
-			AddDataText( "#TF_Armory_Item_AchievementReward", true, pszAchName );
-		}
-	}
-
 	// Is this a Holiday item?
 	if ( pDef->GetHolidayRestriction() )
 	{
