@@ -1535,28 +1535,6 @@ inline int CEconItemDefinition::GetBestVisualTeamData( int iTeam ) const
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
 
 //-----------------------------------------------------------------------------
-// AchievementAward_t
-// Holds the item to give away and the Data value to audit it with ( for cross
-// game achievements)
-//-----------------------------------------------------------------------------
-struct AchievementAward_t
-{
-	AchievementAward_t( const AchievementAward_t & rhs )
-		: m_sNativeName( rhs.m_sNativeName ),
-		m_unSourceAppId( rhs.m_unSourceAppId ),
-		m_unAuditData( rhs.m_unAuditData )
-	{
-		m_vecDefIndex.CopyArray( rhs.m_vecDefIndex.Base(), rhs.m_vecDefIndex.Count() );
-	}
-	AchievementAward_t(  ) {}
-
-	CUtlString m_sNativeName;
-	AppId_t m_unSourceAppId;
-	uint32 m_unAuditData;
-	CUtlVector<uint16> m_vecDefIndex;
-};
-
-//-----------------------------------------------------------------------------
 // CForeignAppImports
 // Defines the way a single foreign app's items are mapped into this app
 //-----------------------------------------------------------------------------
@@ -1852,10 +1830,7 @@ public:
 	const CEconItemAttributeDefinition *GetAttributeDefinitionByName( const char *pszDefName ) const;
 	
 	bool BCanGSCreateItems( uint32 unIP ) const;
-	const AchievementAward_t *GetAchievementRewardByDefIndex( uint16 usDefIndex ) const;
-	bool BHasAchievementRewards( void ) const { return (m_dictAchievementRewards.Count() > 0); }
 
-	static CUtlString ComputeAchievementName( AppId_t unAppID, const char *pchNativeAchievementName );
 
 	// Iterating over the item definitions. Game needs this to precache data.
 	CEconItemDefinition *GetItemDefinitionByName( const char *pszDefName );
@@ -1921,7 +1896,6 @@ private:
 	bool BInitEquipRegionConflicts( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitItems( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitItemSets( KeyValues *pKVItemSets, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitAchievementRewards( KeyValues *pKVTimeRewards, CUtlVector<CUtlString> *pVecErrors );
 
 #ifdef TF_CLIENT_DLL
 	bool BInitConcreteItemCounts( CUtlVector<CUtlString> *pVecErrors );
@@ -1985,10 +1959,6 @@ private:
 
 	// Contains the list of item sets.
 	ItemSetMap_t										m_dictItemSets;
-
-	// list of items that will be awarded from achievements
-	CUtlDict< AchievementAward_t *, int >				m_dictAchievementRewards;
-	CUtlMap< uint32, AchievementAward_t * >				m_mapAchievementRewardsByData;
 
 	// Contains information for attribute attached particle systems
 	CUtlMap<int, attachedparticlesystem_t >				m_mapAttributeControlledParticleSystems;
