@@ -12,7 +12,7 @@
 #include "character_info_panel.h"
 #include "playerspawncache.h"
 #include "iclientmode.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "vgui/IInput.h"
 #include <vgui_controls/PanelListPanel.h>
 #include <vgui_controls/ScrollBarSlider.h>

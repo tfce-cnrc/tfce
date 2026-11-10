@@ -16,7 +16,8 @@
 
 #include "econ_item_view.h"
 #include "ihasattributes.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
+#include "tier0/vprof.h"
 
 // Provider types
 enum attributeprovidertypes_t

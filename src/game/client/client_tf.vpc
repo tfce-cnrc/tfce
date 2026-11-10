@@ -9,7 +9,6 @@ $Macro GAMENAME 	"mod_tf"
 //$Conditional WORKSHOP_IMPORT_ENABLE
 
 $Include "$SRCDIR\game\client\client_base.vpc"
-$include "$SRCDIR\game\shared\tf\tf_gcmessages_include.vpc"
 $include "$SRCDIR\game\shared\tf\tf_proto_def_messages_include.vpc"
 $Include "$SRCDIR\game\client\client_econ_base.vpc"
 $Include "$SRCDIR\utils\itemtest_lib\itemtest_lib_support.vpc" [$WORKSHOP_IMPORT_ENABLE]
@@ -18,7 +17,7 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	".\tf;.\tf\vgui;..\statemachine;$SRCDIR\game\shared\tf;$SRCDIR\gcsdk\steamextra;$BASE;.\econ"
+		$AdditionalIncludeDirectories	".\tf;.\tf\vgui;..\statemachine;$SRCDIR\game\shared\tf;$BASE;.\econ"
 		$PreprocessorDefinitions		"$BASE;USES_ECON_ITEMS;GLOWS_ENABLE;USE_DYNAMIC_ASSET_LOADING;VOTING_ENABLED;NEXT_BOT"
 		// TODO: Replace `TF_CLIENT_DLL` with `CLIENT_DLL`
 		$PreprocessorDefinitions		"$BASE;TF_CLIENT_DLL"

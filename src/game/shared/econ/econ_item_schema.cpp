@@ -11,7 +11,6 @@
 #include "tier2/tier2.h"
 #include "filesystem.h"
 #include "schemainitutils.h"
-#include "gcsdk/gcsdk_auto.h"
 #include "rtime.h"
 #include "item_selection_criteria.h"
 #include "checksum_sha1.h"
@@ -43,7 +42,7 @@
 	#include "activitylist.h"
 
 	#if defined(TF_CLIENT_DLL) || defined(TF_DLL)
-		#include "tf_gcmessages.h"
+		#include "econ_item_data.h"
 	#endif
 #endif
 
@@ -52,7 +51,6 @@
 #include "tier0/memdbgon.h"
 
 
-using namespace GCSDK;
 
 
 CEconItemSchema & GEconItemSchema()
@@ -3232,7 +3230,7 @@ void CEconItemSchema::AssignDefaultBodygroupState( const char *pszBodygroupName,
 	if ( (m_dictDefaultBodygroupState.IsValidIndex( iIndex ) && m_dictDefaultBodygroupState[iIndex] != iDefaultValue) ||
 		 (iValue < 0 || iValue > 1) )
 	{
-		EmitWarning( SPEW_GC, 4, "Unable to get accurate read on whether bodygroup '%s' is enabled or disabled by default. (The schema is fine, but the code is confused and could stand to be made smarter.)\n", pszBodygroupName );
+		Warning( "Unable to get accurate read on whether bodygroup '%s' is enabled or disabled by default. (The schema is fine, but the code is confused and could stand to be made smarter.)\n", pszBodygroupName );
 	}
 
 	if ( !m_dictDefaultBodygroupState.IsValidIndex( iIndex ) )

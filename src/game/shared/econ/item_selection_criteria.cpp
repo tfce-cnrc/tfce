@@ -11,15 +11,21 @@
 
 
 #if defined(TF_CLIENT_DLL) || defined(TF_DLL)
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #endif
 
-#include "gcsdk/enumutils.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-ENUMSTRINGS_START( EItemCriteriaOperator )
+struct SItemCriteriaOperatorName
+{
+	EItemCriteriaOperator m_eOperator;
+	const char *m_pszName;
+};
+
+static const SItemCriteriaOperatorName s_ItemCriteriaOperatorNames[] =
+{
 { k_EOperator_String_EQ,		"string==" },
 { k_EOperator_String_Not_EQ,	"!string==" },
 { k_EOperator_Float_EQ,			"float==" },
@@ -34,9 +40,19 @@ ENUMSTRINGS_START( EItemCriteriaOperator )
 { k_EOperator_Float_Not_GTE,	"!float>=" },
 { k_EOperator_Subkey_Contains,	"contains" },
 { k_EOperator_Subkey_Not_Contains, "!contains" },
-ENUMSTRINGS_REVERSE( EItemCriteriaOperator, k_EItemCriteriaOperator_Count )
+};
 
-using namespace GCSDK;
+EItemCriteriaOperator EItemCriteriaOperatorFromName( const char *pch )
+{
+	for ( int i = 0; i < ARRAYSIZE( s_ItemCriteriaOperatorNames ); i++ )
+	{
+		if ( !Q_stricmp( s_ItemCriteriaOperatorNames[i].m_pszName, pch ) )
+			return s_ItemCriteriaOperatorNames[i].m_eOperator;
+	}
+
+	return k_EItemCriteriaOperator_Count;
+}
+
 
 //-----------------------------------------------------------------------------
 // Purpose: Copy Constructor

@@ -15,7 +15,7 @@
 #include "item_model_panel.h"
 #include "econ_controls.h"
 #include "tf_controls.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "econ_ui.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

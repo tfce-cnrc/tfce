@@ -35,7 +35,7 @@
 
 #ifdef TF_CLIENT_DLL
 #include "ienginevgui.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "c_tf_player.h"
 #include "econ_notifications.h"
 #include "confirm_dialog.h"

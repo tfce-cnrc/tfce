@@ -8,15 +8,13 @@
 #include "econ_item.h"
 #include "econ_item_schema.h"
 #include "rtime.h"
-#include "gcsdk/enumutils.h"
 #include "smartptr.h"
 
 
 #if defined( TF_CLIENT_DLL ) || defined( TF_DLL )
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #endif
 
-using namespace GCSDK;
 
 
 // memdbgon must be the last include file in a .cpp file!!!

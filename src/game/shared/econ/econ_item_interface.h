@@ -12,6 +12,7 @@
 #endif
 
 #include "game_item_schema.h"			// needed for GameItemDefinition_t
+#include "tier0/vprof.h"
 
 class CAttribute_String;
 class CAttribute_DynamicRecipeComponent;

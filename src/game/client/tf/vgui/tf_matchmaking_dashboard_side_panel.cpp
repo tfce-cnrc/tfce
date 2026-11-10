@@ -19,7 +19,6 @@
 #include "util_misc.h"
 
 using namespace vgui;
-using namespace GCSDK;
 
 CMatchMakingDashboardSidePanel::CMatchMakingDashboardSidePanel( Panel *parent, 
 																const char *panelName,

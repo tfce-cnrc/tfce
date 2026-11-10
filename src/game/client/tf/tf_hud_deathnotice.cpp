@@ -17,8 +17,7 @@
 #include <KeyValues.h>
 #include "c_baseplayer.h"
 #include "c_team.h"
-#include "gcsdk/gcclientsdk.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "tf_item_inventory.h"
 
 #include "hud_basedeathnotice.h"
