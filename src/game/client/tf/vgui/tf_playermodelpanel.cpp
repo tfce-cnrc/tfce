@@ -135,10 +135,8 @@ CTFPlayerModelPanel::CTFPlayerModelPanel( vgui::Panel *pParent, const char *pNam
 		m_aParticleSystems[i] = NULL;
 	}
 
-	m_bPlaySparks = false;
-	m_pszEyeGlowParticleName[0] = '\0';
+	m_bUpdateEyeGlow = false;
 	m_bDrawActionSlotEffects = false;
-	m_bDrawTauntParticles = false;
 	m_strPlayerModelOverride = "";
 
 	m_StatTrackModel.m_bDisabled = true;
@@ -666,7 +664,6 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem )
 	const char *pScene = NULL;
 	const char *pSequence = NULL;
 	const char *pRequiredItem = NULL;
-	bool bRemoveTauntParticles = true;
 
 	if ( IsTauntItem( pItem->GetStaticData(), GetTeam(), m_iCurrentClassIndex, &pSequence, &pRequiredItem, &pScene ) )
 	{	
@@ -718,23 +715,6 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem )
 				SetSequenceLayers( tmpSequenceLayers, 1 );
 			}
 		}
-
-		// Taunt Particles
-		static CSchemaAttributeDefHandle pAttrDef_TauntAttachParticleIndex( "taunt attach particle index" );
-		uint32 unUnusualEffectIndex = 0;
-		if ( pItem->FindAttribute( pAttrDef_TauntAttachParticleIndex, &unUnusualEffectIndex ) && unUnusualEffectIndex > 0 )
-		{
-			const attachedparticlesystem_t *pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( unUnusualEffectIndex );
-			if ( pParticleSystem )
-			{
-				SafeDeleteParticleData( &m_aParticleSystems[ SYSTEM_TAUNT ] );
-				m_aParticleSystems[ SYSTEM_TAUNT ] = CreateParticleData( pParticleSystem->pszSystemName );
-				m_flTauntParticleRefireTime = gpGlobals->curtime + pParticleSystem->fRefireTime;
-				m_flTauntParticleRefireRate = pParticleSystem->fRefireTime;
-				m_bDrawTauntParticles = true;
-				bRemoveTauntParticles = false;
-			}
-		}
 	}
 
 	// update poseparam
@@ -751,13 +731,6 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem )
 		SetPoseParameterByName( "r_hand_grip", 0.f );
 	}
 
-	// Clear out taunt particles
-	if ( bRemoveTauntParticles && m_aParticleSystems[SYSTEM_TAUNT] )
-	{
-		m_bDrawTauntParticles = false;
-		SafeDeleteParticleData( &m_aParticleSystems[SYSTEM_TAUNT] );
-	}
-
 	// Check for hand particles (spell book)
 	// always nuke
 	if ( m_aParticleSystems[ SYSTEM_ACTIONSLOT ] )
@@ -771,7 +744,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem )
 	}
 
 	// update eyeglows
-	m_bUpdateEyeGlows = true;
+	m_bUpdateEyeGlow = true;
 }
 
 //-----------------------------------------------------------------------------
@@ -1413,30 +1386,7 @@ void CTFPlayerModelPanel::PostPaint3D( IMatRenderContext *pRenderContext )
 		modelrender->ForcedMaterialOverride( NULL );
 	}
 
-	static bool bAlternate = false;
-	Vector vColor = bAlternate ? m_vEyeGlowColor1 : m_vEyeGlowColor2;
-	bAlternate = !bAlternate;
-	// Eye glows
-	if ( m_aParticleSystems[ SYSTEM_EYEGLOW_RIGHT ] )
-	{
-		m_aParticleSystems[ SYSTEM_EYEGLOW_RIGHT ]->m_pParticleSystem->SetControlPoint( CUSTOM_COLOR_CP1, vColor );
-	}
-	if ( m_aParticleSystems[ SYSTEM_EYESPARK_RIGHT ] )
-	{
-		m_aParticleSystems[ SYSTEM_EYESPARK_RIGHT ]->m_pParticleSystem->SetControlPoint( CUSTOM_COLOR_CP1, vColor );
-	}
-
-	if ( m_aParticleSystems[ SYSTEM_EYEGLOW_LEFT ] )
-	{
-		m_aParticleSystems[ SYSTEM_EYEGLOW_LEFT ]->m_pParticleSystem->SetControlPoint( CUSTOM_COLOR_CP1, vColor );
-	}
-	if ( m_aParticleSystems[ SYSTEM_EYESPARK_LEFT ])
-	{
-		m_aParticleSystems[ SYSTEM_EYESPARK_LEFT ]->m_pParticleSystem->SetControlPoint( CUSTOM_COLOR_CP1, vColor );
-	}
-
-	m_bUpdateEyeGlows = false;
-	m_bPlaySparks = false;
+	m_bUpdateEyeGlow = false;
 
 	// remove all particles that are not up-to-date before simulating the updated ones in the base
 	for ( int i = 0; i < ARRAYSIZE( m_aParticleSystems ); i++ )
@@ -1460,14 +1410,10 @@ void CTFPlayerModelPanel::RenderingRootModel( IMatRenderContext *pRenderContext,
 		return;
 
 	// Eye Glows
-	UpdateEyeGlows( pRenderContext, pStudioHdr, mdlHandle, pWorldMatrix, true );
-	UpdateEyeGlows( pRenderContext, pStudioHdr, mdlHandle, pWorldMatrix, false );
+	UpdateEyeGlow( pStudioHdr, pWorldMatrix );
 
 	// Right hand
 	UpdateActionSlotEffects( pRenderContext, pStudioHdr, mdlHandle, pWorldMatrix );
-	
-	// Taunt Effects
-	UpdateTauntEffects( pRenderContext, pStudioHdr, mdlHandle, pWorldMatrix );
 }
 
 CEconItemView *CTFPlayerModelPanel::GetLoadoutItemFromMDLHandle( loadout_positions_t iPosition, MDLHandle_t mdlHandle )
@@ -1788,78 +1734,33 @@ bool CTFPlayerModelPanel::UpdateCosmeticParticles(
 
 
 //-----------------------------------------------------------------------------
-void CTFPlayerModelPanel::UpdateEyeGlows( 
-	IMatRenderContext *pRenderContext, 
-	CStudioHdr *pStudioHdr, 
-	MDLHandle_t mdlHandle, 
-	matrix3x4_t *pWorldMatrix, 
-	bool bIsRightEye
-) {
-	float flOffset = 0;
-	modelpanel_particle_system_t eyeSystem = bIsRightEye ? SYSTEM_EYEGLOW_RIGHT : SYSTEM_EYEGLOW_LEFT;
-	modelpanel_particle_system_t sparkSystem = bIsRightEye ? SYSTEM_EYESPARK_RIGHT : SYSTEM_EYESPARK_LEFT;
-	const char* pszAttach = bIsRightEye ? "eyeglow_R" : "eyeglow_L";
-
-	// is this a model we care about?
-	int iAttachment = Studio_FindAttachment( pStudioHdr, pszAttach );
+void CTFPlayerModelPanel::UpdateEyeGlow( CStudioHdr *pStudioHdr, matrix3x4_t *pWorldMatrix )
+{
+	// Only the Demoman's eye glows, with Eyelander heads
+	int iAttachment = Studio_FindAttachment( pStudioHdr, "eyeglow_L" );
 	if ( iAttachment == INVALID_PARTICLE_ATTACHMENT || iAttachment == -1 )
 		return;
 
-	if ( m_bUpdateEyeGlows )
+	if ( m_bUpdateEyeGlow )
 	{
-		const char* pszGlowEffectName = m_pszEyeGlowParticleName;
+		SafeDeleteParticleData( &m_aParticleSystems[ SYSTEM_EYEGLOW ] );
 
-		// kill old effects
-		SafeDeleteParticleData( &m_aParticleSystems[ eyeSystem ] );
-
-		if ( !bIsRightEye && GetPlayerClass() == TF_CLASS_DEMOMAN )
+		C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
+		if ( pPlayer && GetPlayerClass() == TF_CLASS_DEMOMAN )
 		{
-			// demo man has a green eyeglow for eyelander if applicable
-			C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
-			if ( pPlayer )
+			const char *pszGlowEffectName = pPlayer->GetDemomanEyeEffectName( pPlayer->m_Shared.GetDecapitations() );
+			if ( pszGlowEffectName && pszGlowEffectName[0] != '\0' )
 			{
-				int iDecaps = pPlayer->m_Shared.GetDecapitations();
-				pszGlowEffectName = pPlayer->GetDemomanEyeEffectName( iDecaps );
+				m_aParticleSystems[ SYSTEM_EYEGLOW ] = CreateParticleData( pszGlowEffectName );
 			}
 		}
-
-		if ( pszGlowEffectName && pszGlowEffectName[0] != '\0' )
-		{
-			m_aParticleSystems[ eyeSystem ] = CreateParticleData( pszGlowEffectName );
-		}
 	}
 
-	if ( m_bPlaySparks && !m_vEyeGlowColor1.IsZero() )
+	if ( m_aParticleSystems[ SYSTEM_EYEGLOW ] )
 	{
-		SafeDeleteParticleData( &m_aParticleSystems[ sparkSystem ] );
-
-		// Generate an eye spark as well not for demo
-		m_aParticleSystems[ sparkSystem ] = CreateParticleData( "killstreak_t0_lvl1_flash" );
-	}
-
-	// Tick Update on position
-	if ( m_aParticleSystems[ eyeSystem ] || m_aParticleSystems[ sparkSystem ] )
-	{
-		// Figure out where our attach point is
-		matrix3x4_t matAttachToWorld;
-
 		CUtlVector< int > vecAttachments;
 		vecAttachments.AddToTail( iAttachment );
-
-		// Update control points which is updating the position of the particles
-		Vector vecForward;
-		MatrixGetColumn( matAttachToWorld, 0, vecForward );
-
-		Vector vecParticleOffset = vecForward * flOffset;
-		if ( m_aParticleSystems[ eyeSystem ] )
-		{
-			m_aParticleSystems[ eyeSystem ]->UpdateControlPoints( pStudioHdr, pWorldMatrix, vecAttachments, 0, vecParticleOffset );
-		}
-		
-		if ( m_aParticleSystems[ sparkSystem ] )
-		{
-			m_aParticleSystems[ sparkSystem ]->UpdateControlPoints( pStudioHdr, pWorldMatrix, vecAttachments, 0, vecParticleOffset );
-		}
+		m_aParticleSystems[ SYSTEM_EYEGLOW ]->UpdateControlPoints( pStudioHdr, pWorldMatrix, vecAttachments );
 	}
 }
 
@@ -1890,70 +1791,6 @@ void CTFPlayerModelPanel::UpdateActionSlotEffects(
 	vecAttachments.AddToTail( iAttachment );
 
 	m_aParticleSystems[ SYSTEM_ACTIONSLOT ]->UpdateControlPoints( pStudioHdr, pWorldMatrix, vecAttachments );
-}
-
-//-----------------------------------------------------------------------------
-void CTFPlayerModelPanel::UpdateTauntEffects(
-	IMatRenderContext *pRenderContext,
-	CStudioHdr *pStudioHdr,
-	MDLHandle_t mdlHandle,
-	matrix3x4_t *pWorldMatrix
-	) {
-	if ( !m_bDrawTauntParticles )
-		return;
-
-	if ( !m_aParticleSystems[SYSTEM_TAUNT] )
-		return;
-
-	// Check if refire is needed
-	if ( m_flTauntParticleRefireRate > 0 && m_flTauntParticleRefireTime < gpGlobals->curtime )
-	{
-		m_flTauntParticleRefireTime = gpGlobals->curtime + m_flTauntParticleRefireRate;
-
-		// safe off current particle name
-		CUtlString strParticleName = m_aParticleSystems[SYSTEM_TAUNT]->m_pParticleSystem->GetName();
-
-		// remove old particle
-		SafeDeleteParticleData( &m_aParticleSystems[SYSTEM_TAUNT] );
-
-		// create new particle
-		m_aParticleSystems[SYSTEM_TAUNT] = CreateParticleData( strParticleName.String() );
-	}
-
-	matrix3x4_t matAttachToWorld;
-	SetIdentityMatrix( matAttachToWorld );
-
-	CUtlVector< int > vecAttachments;
-	m_aParticleSystems[SYSTEM_TAUNT]->UpdateControlPoints( pStudioHdr, &matAttachToWorld, vecAttachments, 0, m_vecPlayerPos );
-}
-
-//-----------------------------------------------------------------------------
-// Called Externally
-//-----------------------------------------------------------------------------
-void CTFPlayerModelPanel::SetEyeGlowEffect( const char *pEffectName, Vector vColor1, Vector vColor2, bool bForceUpdate, bool bPlaySparks )
-{
-	m_vEyeGlowColor1 = vColor1;
-	m_vEyeGlowColor2 = vColor2;
-	m_bPlaySparks = bPlaySparks;
-
-	if ( bForceUpdate )
-	{
-		m_bUpdateEyeGlows = true;
-	}
-
-	if ( !pEffectName )
-	{
-		if ( m_pszEyeGlowParticleName[0] != '\0' )
-		{
-			m_bUpdateEyeGlows = true;
-		}
-		m_pszEyeGlowParticleName[0] = '\0';
-	}
-	else if ( !FStrEq( m_pszEyeGlowParticleName, pEffectName) )
-	{
-		V_strcpy_safe( m_pszEyeGlowParticleName, pEffectName );
-		m_bUpdateEyeGlows = true;
-	}
 }
 
 //-----------------------------------------------------------------------------

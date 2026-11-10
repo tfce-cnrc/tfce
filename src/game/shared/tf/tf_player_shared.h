@@ -399,7 +399,6 @@ public:
 	int		GetTeamTeleporterUsed( void ) { return m_nTeamTeleporterUsed; }
 
 	void	ClientDemoBuffThink( void );
-	void	ClientKillStreakBuffThink( void );
 #endif
 
 	int		CalculateObjectCost( CTFPlayer* pBuilder, int iObjectType );
@@ -737,12 +736,6 @@ private:
 
 private:
 
-#ifdef CLIENT_DLL
-	typedef std::pair<const char *, float> taunt_particle_state_t;
-	taunt_particle_state_t GetClientTauntParticleDesiredState() const;
-	void FireClientTauntParticleEffects();
-#endif // CLIENT_DLL
-
 	void ImpactWaterTrace( trace_t &trace, const Vector &vecStart );
 
 	void OnAddZoomed( void );
@@ -1053,9 +1046,6 @@ private:
 	CNetworkVar( int, m_iTauntConcept );
 	CNetworkVar( uint32, m_unTauntSourceItemID_Low );
 	CNetworkVar( uint32, m_unTauntSourceItemID_High );
-#ifdef CLIENT_DLL
-	float					m_flTauntParticleRefireTime;
-#endif // CLIENT_DLL
 
 	float					m_flDisguiseCompleteTime;
 	float					m_flTmpDamageBonusAmount;
@@ -1158,9 +1148,6 @@ private:
 	CNetworkArray( int, m_nStreaks, kTFStreak_COUNT );
 
 	int m_nLastDuckStreakIncrement;
-
-	int m_iOldKillStreak;
-	int m_iOldKillStreakWepSlot;
 
 	CNetworkVar( int, m_iRevengeCrits );
 

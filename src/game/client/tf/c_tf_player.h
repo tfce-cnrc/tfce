@@ -497,9 +497,6 @@ public:
 
 	virtual void UpdateMVMEyeGlowEffect( bool bVisible );
 
-	void	UpdateKillStreakEffects( int iCount, bool bKillScored = false );
-	const char *GetEyeGlowEffect() { return m_pszEyeGlowEffectName; }
-	Vector GetEyeGlowColor( bool bAlternate ) { return bAlternate? m_vEyeGlowColor1 : m_vEyeGlowColor2 ; }
 
 	// Bounty Mode
 	int	 GetExperienceLevel( void ) { return m_nExperienceLevel; }
@@ -740,9 +737,6 @@ public:
 	// Speed boost
 	HPARTICLEFFECT		m_pSpeedBoostEffect;
 
-	// Taunt effects
-	HPARTICLEFFECT		m_pTauntEffect;
-
 	// Temp HACK for crit boost
 	HPARTICLEFFECT m_pCritBoostEffect;
 
@@ -763,10 +757,6 @@ public:
 	HPARTICLEFFECT m_pMVMEyeGlowEffect[ 2 ];
 
 	// KillStreak Weapons
-	char m_pszEyeGlowEffectName[MAX_PATH];
-	Vector m_vEyeGlowColor1;
-	Vector m_vEyeGlowColor2;
-	HPARTICLEFFECT m_pEyeGlowEffect[ 2 ];
 	float m_flNextSheenStartTime;
 	
 	HPARTICLEFFECT m_pMVMBotRadiowave;

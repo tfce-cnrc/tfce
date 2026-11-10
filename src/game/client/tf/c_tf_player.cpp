@@ -197,8 +197,6 @@ ConVar tf_sheen_framerate( "tf_sheen_framerate", "25", FCVAR_NONE | FCVAR_HIDDEN
 extern ConVar tf_killstreak_alwayson;
 
 ConVar tf_sheen_alpha_firstperson( "tf_sheen_alpha_firstperson", "0.1", FCVAR_NONE, "Set the Alpha Value for first person sheens" );
-ConVar tf_killstreakeyes_minkills( "tf_killstreakeyes_minkills", "5", FCVAR_DEVELOPMENTONLY, "min kills to get base eyeglow" );
-ConVar tf_killstreakeyes_maxkills( "tf_killstreakeyes_maxkills", "10", FCVAR_DEVELOPMENTONLY, "kills to get the max eye glow effect" );
 
 //ConVar spectate_random_server_basetime( "spectate_random_server_basetime", "240", FCVAR_DEVELOPMENTONLY );
 
@@ -3874,11 +3872,6 @@ C_TFPlayer::C_TFPlayer() :
 	m_pMVMEyeGlowEffect[ 0 ] = NULL;
 	m_pMVMEyeGlowEffect[ 1 ] = NULL;
 
-	m_pEyeGlowEffect[ 0 ] = NULL;
-	m_pEyeGlowEffect[ 1 ] = NULL;
-	m_pszEyeGlowEffectName[0] = '\0';
-	m_vEyeGlowColor1.Zero();
-	m_vEyeGlowColor2.Zero();
 	m_flNextSheenStartTime = 0;
 	
 	m_pTeleporterEffect = NULL;
@@ -5470,7 +5463,6 @@ void C_TFPlayer::TurnOnTauntCam( void )
 	
 		::input->CAM_ToThirdPerson();
 		ThirdPersonSwitch( true );
-		UpdateKillStreakEffects( m_Shared.GetStreak( CTFPlayerShared::kTFStreak_Kills ) );
 	}
 
 	m_bTauntInterpolating = true;
@@ -5530,7 +5522,6 @@ void C_TFPlayer::TurnOffTauntCam_Finish( void )
 	{
 		::input->CAM_ToFirstPerson();
 		ThirdPersonSwitch( false );
-		UpdateKillStreakEffects( m_Shared.GetStreak( CTFPlayerShared::kTFStreak_Kills ) );
 		angles = vec3_angle;
 	}
 
@@ -5950,8 +5941,6 @@ void C_TFPlayer::ClientThink()
 			GetGlowObject()->SetEntity( this );
 		}
 	}
-
-	m_Shared.ClientKillStreakBuffThink();
 
 /*
 	if ( m_LeaveServerTimer.HasStarted() && m_LeaveServerTimer.IsElapsed() )
@@ -7852,8 +7841,6 @@ void C_TFPlayer::ClientPlayerRespawn( void )
 	DestroyBoneAttachments();
 
 	UpdateDemomanEyeEffect( 0 );
-
-	UpdateKillStreakEffects( 0 );
 
 	UpdateMVMEyeGlowEffect( true );
 
@@ -10252,230 +10239,6 @@ const char *C_TFPlayer::GetDemomanEyeEffectName( int iDecapitations )
 		return "eye_powerup_green_lvl_3";
 	default:
 		return "eye_powerup_green_lvl_4";
-	}
-}
-
-//-----------------------------------------------------------------------------
-void GetVectorColorForParticleSystem ( int iSystem, bool bIsBlueTeam, bool bUseColor2, Vector &vecColor )
-{
-	if ( iSystem < 0 || iSystem >= ARRAYSIZE( g_KillStreakEffectsBase ) )
-		return;
-
-	killstreak_params_t params = g_KillStreakEffectsBase[iSystem];
-
-	if ( bIsBlueTeam && g_KillStreakEffectsBase[iSystem].m_bHasTeamColor )
-	{
-		Assert( iSystem > 0 && iSystem < ARRAYSIZE( g_KillStreakEffectsBlue ) );
-		params = g_KillStreakEffectsBlue[iSystem];
-	}
-	
-	if ( bUseColor2 )
-	{
-		vecColor = Vector( params.m_color2_r, params.m_color2_g, params.m_color2_b );
-	}
-	else
-	{
-		vecColor = Vector( params.m_color1_r, params.m_color1_g, params.m_color1_b );
-	}
-	return;
-}
-
-//-----------------------------------------------------------------------------
-void C_TFPlayer::UpdateKillStreakEffects( int iCount, bool bKillScored /* = false */ )
-{
-	const int HIGH_GLOW = 20000;
-
-	// Staging only hack to test eye glows on players
-	if ( m_pEyeGlowEffect[0] )
-	{
-		ParticleProp()->StopEmission( m_pEyeGlowEffect[ 0 ] );
-		m_pEyeGlowEffect[ 0 ] = NULL;
-	}
-	if ( m_pEyeGlowEffect[1] )
-	{
-		ParticleProp()->StopEmission( m_pEyeGlowEffect[ 1 ] );
-		m_pEyeGlowEffect[ 1 ] = NULL;
-	}
-
-	CTFWeaponBase *pActiveWeapon = GetActiveTFWeapon();
-	if ( !pActiveWeapon )
-		return;
-
-	// Disguised Spies, Use targets kill streak.  Otherwise nothing
-	if ( m_Shared.InCond( TF_COND_DISGUISED ) )
-	{
-		C_TFPlayer *pDisguiseTarget = m_Shared.GetDisguiseTarget();
-		if ( pDisguiseTarget )
-			iCount = pDisguiseTarget->m_Shared.GetStreak( CTFPlayerShared::kTFStreak_Kills );
-		else
-			iCount = 0;
-	}
-
-
-	// Check if they have the appropriate attribute.
-	int iKillStreakEffectIndex = 0;
-	CALL_ATTRIB_HOOK_INT_ON_OTHER( pActiveWeapon, iKillStreakEffectIndex, killstreak_effect );
-
-	int iKillStreakColorIndex = 0;
-	CALL_ATTRIB_HOOK_INT_ON_OTHER( pActiveWeapon, iKillStreakColorIndex, killstreak_idleeffect );
-
-	// !TEST!
-
-	// Need a color and eyeeffect to continue, otherwise you only have a sheen at best
-	if ( iKillStreakColorIndex == 0 || iKillStreakEffectIndex == 0 )
-	{
-		// Just in case search weapon wearables for killstreak effects
-		// This only applies for soldier (mantreads) and the demoshields
-		if ( IsPlayerClass( TF_CLASS_SOLDIER ) || IsPlayerClass( TF_CLASS_DEMOMAN ) )
-		{
-			// Iterate over all of our wearables
-			for ( int i = 0; i < GetNumWearables(); ++i )
-			{
-				CEconWearable *pWearable = GetWearable( i );
-				if ( pWearable && pWearable->GetAttributeContainer( )->GetItem( )->GetStaticData( )->GetLoadoutSlot( GetPlayerClass( )->GetClassIndex( ) ) == LOADOUT_POSITION_SECONDARY )
-				{
-					CALL_ATTRIB_HOOK_INT_ON_OTHER( pWearable, iKillStreakEffectIndex, killstreak_effect );
-					CALL_ATTRIB_HOOK_INT_ON_OTHER( pWearable, iKillStreakColorIndex, killstreak_idleeffect );
-					break;
-				}
-			}
-		}
-	}
-
-	if ( iKillStreakColorIndex == 0 || iKillStreakEffectIndex == 0 )
-	{
-		m_pszEyeGlowEffectName[0] = '\0';
-		m_vEyeGlowColor1.Zero();
-		return;
-	}
-
-	// Play the pop effect on all kills
-	GetVectorColorForParticleSystem( iKillStreakColorIndex, GetTeamNumber() == TF_TEAM_BLUE, false, m_vEyeGlowColor1 );
-	GetVectorColorForParticleSystem( iKillStreakColorIndex, GetTeamNumber() == TF_TEAM_BLUE, true, m_vEyeGlowColor2 );
-
-	// Do not render in first person
-	if ( !pActiveWeapon->IsFirstPersonView() && bKillScored )
-	{
-		int iAttachment = 0;	
-		iAttachment = LookupAttachment( "eyeglow_R" );
-		if ( iAttachment != INVALID_PARTICLE_ATTACHMENT )
-		{
-			CNewParticleEffect* pEffect = ParticleProp()->Create( "killstreak_t0_lvl1_flash", PATTACH_POINT_FOLLOW, iAttachment );
-			if ( pEffect )
-			{
-				pEffect->SetControlPoint( CUSTOM_COLOR_CP1, m_vEyeGlowColor1 );
-			}
-		}
-
-		if ( GetPlayerClass()->GetClassIndex() != TF_CLASS_DEMOMAN )
-		{
-			iAttachment = LookupAttachment( "eyeglow_L" );
-			if ( iAttachment != INVALID_PARTICLE_ATTACHMENT )
-			{
-				CNewParticleEffect* pEffect = ParticleProp()->Create( "killstreak_t0_lvl1_flash", PATTACH_POINT_FOLLOW, iAttachment );
-				if ( pEffect )
-				{
-					pEffect->SetControlPoint( CUSTOM_COLOR_CP1, m_vEyeGlowColor1 );
-				}
-			}
-		}
-	}
-	
-	// only render eye glows if they have enough kills
-	if ( iCount < tf_killstreakeyes_minkills.GetInt() || m_Shared.InCond( TF_COND_STEALTHED ) )
-	{
-		m_pszEyeGlowEffectName[0] = '\0';
-		return;
-	}
-
-	bool bForceEyeGlow = false;
-
-	int iEyeGlowEffectIndex = iKillStreakEffectIndex;
-	if ( ( iEyeGlowEffectIndex > 0 && iCount > 0 ) || bForceEyeGlow )
-	{
-		// 2,4,6,8 for effects
-		const char* pszEffect = NULL;
-
-		// Verify the system is in the desired range
-
-		// This is the wrong type, value is too large should not exist so just bail
-		if ( iEyeGlowEffectIndex > HIGH_GLOW )
-			return;
-
-		// Hack do not have eyeglows for tier0
-		if ( iEyeGlowEffectIndex == 2001 )
-			return;
-
-		// Should we be using a High_glow
-		if ( iCount >= tf_killstreakeyes_maxkills.GetInt() )
-		{
-			iEyeGlowEffectIndex += HIGH_GLOW;
-		}
-
-		attachedparticlesystem_t *pSystem = GetItemSchema()->GetAttributeControlledParticleSystem( iEyeGlowEffectIndex );
-
-		if ( pSystem )
-		{
-			// Check for TeamColor EyeGlows
-			if ( GetTeamNumber() == TF_TEAM_BLUE && V_stristr( pSystem->pszSystemName, "_teamcolor_red" ))
-			{
-				static char pBlue[256];
-				V_StrSubst( pSystem->pszSystemName, "_teamcolor_red", "_teamcolor_blue", pBlue, 256 );
-				pSystem = GetItemSchema()->FindAttributeControlledParticleSystem( pBlue );
-			}
-			else if ( GetTeamNumber() == TF_TEAM_RED && V_stristr( pSystem->pszSystemName, "_teamcolor_blue" ))
-			{
-				// Guard against accidentally giving out the blue team color (support tool)
-				static char pRed[256];
-				V_StrSubst( pSystem->pszSystemName, "_teamcolor_blue", "_teamcolor_red", pRed, 256 );
-				pSystem = GetItemSchema()->FindAttributeControlledParticleSystem( pRed );
-			}
-		}
-
-		if ( pSystem )
-		{
-			pszEffect = pSystem->pszSystemName;
-		}
-
-		
-		if ( pszEffect )
-		{
-			// Do not render in first person
-			if ( !pActiveWeapon->IsFirstPersonView() )
-			{
-				int iAttachment = 0;	
-				iAttachment = LookupAttachment( "eyeglow_R" );
-				if ( iAttachment != INVALID_PARTICLE_ATTACHMENT )
-				{
-					CNewParticleEffect* pEffect = ParticleProp()->Create( pszEffect, PATTACH_POINT_FOLLOW, iAttachment );
-					if ( pEffect )
-					{
-						pEffect->SetControlPoint( CUSTOM_COLOR_CP1, m_vEyeGlowColor1 );
-					}
-					m_pEyeGlowEffect[0] = pEffect;
-				} 
-				
-				// do not put glow on left eye, that is reserved for eyelander
-				if ( GetPlayerClass()->GetClassIndex() != TF_CLASS_DEMOMAN )
-				{
-					iAttachment = LookupAttachment( "eyeglow_L" );
-					if ( iAttachment != INVALID_PARTICLE_ATTACHMENT )
-					{
-						CNewParticleEffect* pEffect = ParticleProp()->Create( pszEffect, PATTACH_POINT_FOLLOW, iAttachment );
-						if ( pEffect )
-						{
-							pEffect->SetControlPoint( CUSTOM_COLOR_CP1, m_vEyeGlowColor1 );
-						}
-						m_pEyeGlowEffect[1] = pEffect;
-					}
-				}
-			}
-			V_strcpy_safe( m_pszEyeGlowEffectName, pszEffect );
-		}
-	}
-	else
-	{
-		m_pszEyeGlowEffectName[0] = '\0';
 	}
 }
 

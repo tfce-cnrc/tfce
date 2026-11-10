@@ -81,12 +81,6 @@ CTFDroppedWeapon::~CTFDroppedWeapon()
 		m_worldmodelStatTrakAddon->Remove();
 	}
 
-	if ( m_effect )
-	{
-		ParticleProp()->StopEmission( m_effect );
-		m_effect = NULL;
-	}
-
 	DestroyGlowEffect();
 #endif // CLIENT_DLL
 }
@@ -255,8 +249,6 @@ void CTFDroppedWeapon::OnDataChanged( DataUpdateType_t updateType )
 					}
 				}
 			}
-
-			SetupParticleEffect();
 		}
 
 		SetNextClientThink( CLIENT_THINK_ALWAYS );
@@ -341,66 +333,6 @@ IMaterial *CTFDroppedWeapon::GetEconWeaponMaterialOverride( int iTeam )
 		return NULL;
 
 	return pItemView->GetMaterialOverride( iTeam );
-}
-
-//-----------------------------------------------------------------------------
-void CTFDroppedWeapon::SetupParticleEffect()
-{
-	// does this hat even have a particle effect
-	static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
-	uint32 iValue = 0;
-	if ( !m_Item.FindAttribute( pAttrDef_AttachParticleEffect, &iValue ) )
-	{
-		return;
-	}
-
-	const float& value_as_float = (float&)iValue;
-	attachedparticlesystem_t *pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( value_as_float );
-
-	// failed to find any particle effect
-	if ( !pParticleSystem )
-	{
-		return;
-	}
-
-	// Team Color
-	if ( GetTeamNumber() == TF_TEAM_BLUE && V_stristr( pParticleSystem->pszSystemName, "_teamcolor_red" ))
-	{
-		static char pBlue[256];
-		V_StrSubst( pParticleSystem->pszSystemName, "_teamcolor_red", "_teamcolor_blue", pBlue, 256 );
-		pParticleSystem = GetItemSchema()->FindAttributeControlledParticleSystem( pBlue );
-		if ( !pParticleSystem )
-		{
-			return;
-		}
-	}
-
-	// World model effect
-	// Stop it on both the viewmodel & the world model, because it may be removed due to first/thirdperson switch
-	static char pszTempName[256];
-	const char* pszSystemName = pParticleSystem->pszSystemName;
-
-	// Weapon Remap for a Base Effect to be used on a specific weapon
-	if ( pParticleSystem->bUseSuffixName && m_Item.GetItemDefinition()->GetParticleSuffix() )
-	{
-		V_strcpy_safe( pszTempName, pszSystemName );
-		V_strcat_safe( pszTempName, "_" );
-		V_strcat_safe( pszTempName, m_Item.GetItemDefinition()->GetParticleSuffix() );
-		pszSystemName = pszTempName;
-	}
-
-	m_effect = ParticleProp()->Create( pszSystemName, PATTACH_ABSORIGIN_FOLLOW );
-	if ( m_effect )
-	{
-		for ( int i=0; i<ARRAYSIZE( pParticleSystem->pszControlPoints ); ++i )
-		{
-			const char *pszAttachmentName = pParticleSystem->pszControlPoints[i];
-			if ( pszAttachmentName && pszAttachmentName[0] != '\0' )
-			{
-				ParticleProp()->AddControlPoint( m_effect, i, this, PATTACH_POINT_FOLLOW, pParticleSystem->pszControlPoints[i] );
-			}
-		}
-	}
 }
 
 //-----------------------------------------------------------------------------
