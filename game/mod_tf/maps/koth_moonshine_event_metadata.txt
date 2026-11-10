@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Moonshine Event"
+	"localized_name"	"#TF_Map_MoonshineEvent"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_moonshine_event_authors"
+	"stats_identifier"	"1245192"
+	"defindex"	"76"
+}

@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Sidewinder"
+	"authors"	"#ctf_sidewinder_authors"
+	"stats_identifier"	"14483456"
+	"defindex"	"221"
+}

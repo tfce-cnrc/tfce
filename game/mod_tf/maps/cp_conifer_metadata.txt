@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Conifer"
+	"localized_name"	"#TF_Map_Conifer"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_conifer_authors"
+	"stats_identifier"	"13631488"
+	"defindex"	"208"
+}

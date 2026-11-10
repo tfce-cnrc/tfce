@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_arena_well"
+	"stats_identifier"	"655368"
+	"defindex"	"72"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

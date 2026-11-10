@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_cp_powerhouse"
+	"stats_identifier"	"851971"
+	"defindex"	"56"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

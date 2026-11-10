@@ -1,0 +1,12 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Swiftwater"
+	"authors"	"#pl_swiftwater_final1_authors"
+	"stats_identifier"	"1114123"
+	"defindex"	"49"
+	"soldier_statue"
+	{
+		"origin"	"706 -2785 -934"
+		"angles"	"0 0 0"
+	}
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Atoll"
+	"localized_name"	"#TF_Map_Atoll"
+	"game_type"	"#GameType_ZI"
+	"official"	"community"
+	"authors"	"#zi_atoll_authors"
+	"stats_identifier"	"10944512"
+	"defindex"	"167"
+}

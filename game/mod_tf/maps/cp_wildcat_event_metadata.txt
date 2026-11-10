@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_ScaredyCat"
+	"authors"	"#cp_wildcat_event_authors"
+	"stats_identifier"	"15400960"
+	"defindex"	"235"
+}

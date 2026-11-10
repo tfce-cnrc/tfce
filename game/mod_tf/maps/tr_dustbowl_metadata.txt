@@ -1,0 +1,9 @@
+"MapMetadata"
+{
+	"display_name"	"Dustbowl"
+	"localized_name"	"#TF_Map_tr_dustbowl"
+	"game_type"	"#GameType_Training"
+	"official"	"valve"
+	"stats_identifier"	"6291456"
+	"defindex"	"96"
+}

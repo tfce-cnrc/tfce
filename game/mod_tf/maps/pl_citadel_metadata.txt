@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Citadel"
+	"localized_name"	"#TF_Map_Citadel"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_citadel_authors"
+	"stats_identifier"	"13369344"
+	"defindex"	"204"
+}

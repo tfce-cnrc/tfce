@@ -1,0 +1,9 @@
+"MapMetadata"
+{
+	"display_name"	"Carnival of Carnage"
+	"localized_name"	"#TF_Map_sd_doomsday_event"
+	"game_type"	"#Gametype_SD"
+	"official"	"valve"
+	"stats_identifier"	"1245189"
+	"defindex"	"83"
+}

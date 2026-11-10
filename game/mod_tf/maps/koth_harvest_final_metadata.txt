@@ -1,0 +1,12 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Harvest"
+	"authors"	"#koth_harvest_final_authors"
+	"stats_identifier"	"196609"
+	"defindex"	"28"
+	"soldier_statue"
+	{
+		"origin"	"-1428 220 -15"
+		"angles"	"0 0 0"
+	}
+}

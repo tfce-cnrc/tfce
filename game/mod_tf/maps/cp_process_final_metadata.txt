@@ -1,0 +1,12 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Process"
+	"authors"	"#cp_process_final_authors"
+	"stats_identifier"	"1114112"
+	"defindex"	"46"
+	"soldier_statue"
+	{
+		"origin"	"650 -980 535"
+		"angles"	"0 90 0"
+	}
+}

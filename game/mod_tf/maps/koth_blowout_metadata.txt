@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Blowout"
+	"localized_name"	"#TF_Map_Blowout"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_blowout_authors"
+	"stats_identifier"	"13762560"
+	"defindex"	"210"
+}

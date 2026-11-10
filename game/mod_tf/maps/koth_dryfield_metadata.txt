@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Dryfield"
+	"authors"	"#koth_dryfield_authors"
+	"stats_identifier"	"14745600"
+	"defindex"	"225"
+}

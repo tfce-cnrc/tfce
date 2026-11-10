@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Banana Bay"
+	"localized_name"	"#TF_Map_BananaBay"
+	"game_type"	"#Gametype_EscortRace"
+	"official"	"community"
+	"authors"	"#plr_bananabay_authors"
+	"stats_identifier"	"6815744"
+	"defindex"	"104"
+}

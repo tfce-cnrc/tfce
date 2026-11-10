@@ -10,6 +10,7 @@
 #include "schemainitutils.h"
 #include "tf_shareddefs.h"
 #include "tf_item_tools.h"
+#include "tf_map_metadata.h"
 #include "in_buttons.h"
 #include "econ_holidays.h"
 #include "econ_paintkit.h"
@@ -1135,11 +1136,6 @@ bool CTFItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlStr
 	KeyValues *pKVMvmMaps = pKVRawDefinition->FindKey( "mvm_maps" );
 	SCHEMA_INIT_SUBSTEP( BInitMvmMissions( pKVMvmMaps, pVecErrors ) );
 
-	KeyValues *pKVMasterMaps = pKVRawDefinition->FindKey( "master_maps_list" );
-	SCHEMA_INIT_SUBSTEP( BInitMaps( pKVMasterMaps, pVecErrors ) );
-
-	SCHEMA_INIT_SUBSTEP( BPostInitMaps( pVecErrors ) );
-
 #ifdef GAME_DLL
 	IGameEvent * event = gameeventmanager->CreateEvent( "schema_updated" );
 	if ( event )
@@ -1169,49 +1165,6 @@ bool CTFItemSchema::BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors )
 const char CTFItemSchema::k_rchOverrideItemLevelDescStringAttribName[] = "override item level desc string";
 
 const char CTFItemSchema::k_rchMvMPowerupBottleItemDefName[] = "Power Up Canteen (MvM)";
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CTFItemSchema::BInitMaps( KeyValues *pKVMaps, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_vecMasterListOfMaps.PurgeAndDeleteElements();
-
-	FOR_EACH_TRUE_SUBKEY( pKVMaps, pKVMap )
-	{
-		MapDef_t* pMap = new MapDef_t();
-
-		pMap->pszMapName = pKVMap->GetString( "name", NULL );
-		SCHEMA_INIT_CHECK( pMap->pszMapName != NULL,
-			"BInitMaps(): missing map name for master map entry %s.", pKVMap->GetName() );
-	
-		pMap->m_nDefIndex				= V_atoi( pKVMap->GetName() );
-		pMap->pszMapNameLocKey			= pKVMap->GetString( "localizedname", NULL );
-		pMap->pszAuthorsLocKey			= pKVMap->GetString( "authors", NULL );
-		pMap->pszStrangePrefixLocKey	= pKVMap->GetString( "strangeprefixtoken", NULL );
-		pMap->m_nStatsIdentifier		= pKVMap->GetInt( "statsidentifier", -1 );
-
-		// initialize from optional "tags" block
-		KeyValues *pKVTags = pKVMap->FindKey( "tags" );
-		if ( pKVTags )
-		{
-			FOR_EACH_SUBKEY( pKVTags, pKVTag )
-			{
-				pMap->vecTags.AddToTail( GetHandleForTag( pKVTag->GetName() ) );
-			}
-		}
-
-		m_vecMasterListOfMaps.AddToTail( pMap );
-	}
-
-	return true;
-}
-
-bool CTFItemSchema::BPostInitMaps( CUtlVector<CUtlString> *pVecErrors )
-{
-	return true;
-}
-
 
 //-----------------------------------------------------------------------------
 // Purpose: Inits data for MVM maps / missions
@@ -1306,30 +1259,6 @@ int CTFItemSchema::FindMvmMissionByName( const char *pszMissionName ) const
 			return i;
 	}
 	return k_iMvmMissionIndex_NotInSchema;
-}
-
-//-----------------------------------------------------------------------------
-const MapDef_t *CTFItemSchema::GetMasterMapDefByName( const char *pszSearchName ) const
-{
-	FOR_EACH_VEC( m_vecMasterListOfMaps, i )
-	{
-		if ( !V_stricmp( m_vecMasterListOfMaps[i]->pszMapName, pszSearchName ) )
-			return m_vecMasterListOfMaps[i];
-	}
-
-	return NULL;
-}
-
-//-----------------------------------------------------------------------------
-const MapDef_t *CTFItemSchema::GetMasterMapDefByIndex( MapDefIndex_t unIndex ) const
-{
-	FOR_EACH_VEC( m_vecMasterListOfMaps, i )
-	{
-		if ( m_vecMasterListOfMaps[i]->m_nDefIndex == unIndex )
-			return m_vecMasterListOfMaps[i];
-	}
-
-	return NULL;
 }
 
 #ifdef TF_CLIENT_DLL
@@ -1431,22 +1360,22 @@ bool CTFItemSchema::BCanStrangeFilterApplyToStrangeSlotInItem( uint32 /*strange_
 
 	if ( unRestrictionType == kStrangeEventRestriction_Map )
 	{
-		const MapDef_t *pSchemaMap = GetItemSchema()->GetMasterMapDefByIndex( unRestrictionValue );
-		if ( !pSchemaMap )
+		const CTFMapMetadata *pMap = TFMapMetadata()->FindByDefIndex( unRestrictionValue );
+		if ( !pMap )
 			return false;
 
 		if ( unStrangeScoreType == kKillEaterEvent_UnderwaterKill )
 		{
 			// Don't allow this filter to apply to underwater kills if it's set to filter to a level where
 			// no-one can go underwater.
-			if ( !pSchemaMap->vecTags.HasElement( GetItemSchema()->GetHandleForTag( "map_has_deep_water" ) ) )
+			if ( !pMap->HasTag( "map_has_deep_water" ) )
 				return false;
 		}
 		else if ( unStrangeScoreType == kKillEaterEvent_DefenderKill )
 		{
 			// All TF game modes besides arena have some sort of objective that will count for defender
 			// kills -- a flag, a capture point, or a cart.
-			if ( pSchemaMap->pszMapName && !V_strnicmp( pSchemaMap->pszMapName, "arena_", 6 ) )
+			if ( !V_strnicmp( pMap->GetMapName(), "arena_", 6 ) )
 				return false;
 		}
 	}

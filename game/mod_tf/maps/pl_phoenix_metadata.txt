@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Phoenix"
+	"localized_name"	"#TF_Map_Phoenix"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_phoenix_authors"
+	"stats_identifier"	"9633792"
+	"defindex"	"147"
+}

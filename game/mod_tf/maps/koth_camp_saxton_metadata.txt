@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_CampSaxton"
+	"authors"	"#koth_camp_saxton_authors"
+	"stats_identifier"	"14811136"
+	"defindex"	"226"
+}

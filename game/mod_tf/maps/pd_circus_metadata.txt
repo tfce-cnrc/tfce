@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Circus"
+	"localized_name"	"#TF_Map_Circus"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_circus_authors"
+	"stats_identifier"	"12779520"
+	"defindex"	"195"
+}

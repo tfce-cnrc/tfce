@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Penguin Peak"
+	"localized_name"	"#TF_Map_PenguinPeak"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_penguin_peak_authors"
+	"stats_identifier"	"13107200"
+	"defindex"	"200"
+}

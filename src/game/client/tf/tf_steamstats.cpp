@@ -257,9 +257,13 @@ void CTFSteamStats::FireGameEvent( IGameEvent *event )
 			}
 		}
 
-		for ( int i = 0; i < GetItemSchema()->GetMapCount(); i++ )
+		CUtlVector< const CTFMapMetadata * > vecMaps;
+		TFMapMetadata()->GetAll( vecMaps );
+		FOR_EACH_VEC( vecMaps, i )
 		{
-			const MapDef_t* pMap = GetItemSchema()->GetMasterMapDefByIndex( i );
+			const CTFMapMetadata *pMap = vecMaps[i];
+			if ( !pMap->HasStatsIdentifier() )
+				continue;
 
 			// Grab generic stats:
 			MapStats_t &mapStats = CTFStatPanel::GetMapStats( pMap->GetStatsIdentifier() );
@@ -268,7 +272,7 @@ void CTFSteamStats::FireGameEvent( IGameEvent *event )
 				char szStatName[256];
 				int iData;
 
-				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s",  pMap->pszMapName, g_SteamMapStats[iStat].pszName );
+				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s",  pMap->GetMapName(), g_SteamMapStats[iStat].pszName );
 				if ( steamapicontext->SteamUserStats()->GetStat( szStatName, &iData ) )
 				{					
 					mapStats.accumulated.m_iStat[g_SteamMapStats[iStat].iStat] = iData;					
@@ -356,9 +360,13 @@ void CTFSteamStats::UploadStats()
 	}
 
 	// Stomp local steam context stats with those in the stat panel.
-	for ( int i = 0; i < GetItemSchema()->GetMapCount(); i++ )
+	CUtlVector< const CTFMapMetadata * > vecMaps;
+	TFMapMetadata()->GetAll( vecMaps );
+	FOR_EACH_VEC( vecMaps, i )
 	{
-		const MapDef_t* pMap = GetItemSchema()->GetMasterMapDefByIndex( i );
+		const CTFMapMetadata *pMap = vecMaps[i];
+		if ( !pMap->HasStatsIdentifier() )
+			continue;
 
 		// Set generic stats:
 		MapStats_t &mapStats = CTFStatPanel::GetMapStats( pMap->GetStatsIdentifier() );
@@ -366,7 +374,7 @@ void CTFSteamStats::UploadStats()
 		{
 			char szStatName[256];
 
-			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s", pMap->pszMapName, g_SteamMapStats[iStat].pszName );
+			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s", pMap->GetMapName(), g_SteamMapStats[iStat].pszName );
 			steamapicontext->SteamUserStats()->SetStat( szStatName, mapStats.accumulated.m_iStat[g_SteamMapStats[iStat].iStat] );
 		}
 	}

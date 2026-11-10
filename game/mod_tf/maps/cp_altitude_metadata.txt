@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Altitude"
+	"localized_name"	"#TF_Map_Altitude"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_altitude_authors"
+	"stats_identifier"	"8650752"
+	"defindex"	"132"
+}

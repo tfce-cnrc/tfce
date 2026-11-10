@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Wutville"
+	"localized_name"	"#TF_Map_Wutville"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_wutville_event_authors"
+	"stats_identifier"	"7929856"
+	"defindex"	"121"
+}

@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Gravel Pit"
+	"localized_name"	"#TF_Map_cp_gravelpit"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"valve"
+	"stats_identifier"	"131075"
+	"defindex"	"9"
+	"soldier_statue"
+	{
+		"origin"	"-4624 660 -512"
+		"angles"	"0 0 0"
+	}
+}

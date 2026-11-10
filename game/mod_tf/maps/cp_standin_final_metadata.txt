@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Standin"
+	"authors"	"#cp_standin_final_authors"
+	"stats_identifier"	"262155"
+	"defindex"	"45"
+}

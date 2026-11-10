@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Fastlane"
+	"authors"	"#cp_fastlane_authors"
+	"stats_identifier"	"262147"
+	"defindex"	"16"
+}

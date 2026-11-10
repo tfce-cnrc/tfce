@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Frostcliff"
+	"localized_name"	"#TF_Map_Frostcliff"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_frostcliff_authors"
+	"stats_identifier"	"9240576"
+	"defindex"	"141"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_arena_sawmill"
+	"stats_identifier"	"655367"
+	"defindex"	"71"
+	"tags"
+	{
+		"map_has_deep_water"	"1"
+	}
+}

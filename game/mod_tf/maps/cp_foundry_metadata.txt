@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Foundry"
+	"localized_name"	"#TF_Map_cp_foundry"
+	"game_type"	"#Gametype_CP"
+	"official"	"valve"
+	"stats_identifier"	"1114117"
+	"defindex"	"5"
+	"soldier_statue"
+	{
+		"origin"	"-85 912 0"
+		"angles"	"0 -90 0"
+	}
+}

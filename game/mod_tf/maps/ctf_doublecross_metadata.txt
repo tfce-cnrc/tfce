@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"Double Cross"
+	"localized_name"	"#TF_Map_ctf_doublecross"
+	"game_type"	"#Gametype_CTF"
+	"official"	"valve"
+	"stats_identifier"	"65537"
+	"defindex"	"29"
+	"soldier_statue"
+	{
+		"origin"	"1304 -206 8"
+		"angles"	"0 180 0"
+	}
+}

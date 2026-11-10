@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Nucleus VSH"
+	"localized_name"	"#TF_Map_Nucleus"
+	"game_type"	"#GameType_VSH"
+	"official"	"community"
+	"authors"	"#vsh_nucleus_authors"
+	"stats_identifier"	"10354688"
+	"defindex"	"158"
+}

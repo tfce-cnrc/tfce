@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Bread Space"
+	"localized_name"	"#TF_Map_BreadSpace"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_breadspace_authors"
+	"stats_identifier"	"8454144"
+	"defindex"	"129"
+}

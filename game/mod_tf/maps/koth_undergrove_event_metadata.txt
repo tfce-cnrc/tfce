@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Moldergrove"
+	"localized_name"	"#TF_Map_UndergroveEvent"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_undergrove_event_authors"
+	"stats_identifier"	"7667712"
+	"defindex"	"117"
+}

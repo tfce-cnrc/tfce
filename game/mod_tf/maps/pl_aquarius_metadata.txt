@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Aquarius"
+	"localized_name"	"#TF_Map_Aquarius"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+	"authors"	"#pl_aquarius_authors"
+	"stats_identifier"	"13434880"
+	"defindex"	"205"
+}

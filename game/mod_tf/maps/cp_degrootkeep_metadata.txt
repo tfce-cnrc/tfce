@@ -1,0 +1,14 @@
+"MapMetadata"
+{
+	"display_name"	"DeGroot Keep"
+	"localized_name"	"#TF_Map_cp_degrootkeep"
+	"game_type"	"#TF_MedievalAttackDefend"
+	"official"	"valve"
+	"stats_identifier"	"1048579"
+	"defindex"	"36"
+	"soldier_statue"
+	{
+		"origin"	"-1000 4580 -255"
+		"angles"	"0 -25 0"
+	}
+}

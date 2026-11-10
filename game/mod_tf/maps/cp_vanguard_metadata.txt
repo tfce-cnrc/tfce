@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Vanguard"
+	"localized_name"	"#TF_Map_Vanguard"
+	"game_type"	"#Gametype_CP"
+	"official"	"community"
+	"authors"	"#cp_vanguard_authors"
+	"stats_identifier"	"1114115"
+	"defindex"	"3"
+}

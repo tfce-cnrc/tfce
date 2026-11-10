@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Frosty"
+	"localized_name"	"#TF_Map_Frosty"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
+	"authors"	"#ctf_frosty_authors"
+	"stats_identifier"	"9371648"
+	"defindex"	"143"
+}

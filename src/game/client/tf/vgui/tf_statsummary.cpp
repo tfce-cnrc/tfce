@@ -21,6 +21,7 @@
 #include <game/client/iviewport.h>
 #include "tf_tips.h"
 #include "tf_mapinfo.h"
+#include "tf_map_metadata.h"
 #include "vgui_avatarimage.h"
 #include "VGuiMatSurface/IMatSystemSurface.h"
 
@@ -535,11 +536,11 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 	bool bIsCommunityMap = false;
 	const char *pAuthors = NULL;
 	
-	const MapDef_t *pMapInfo = GetItemSchema()->GetMasterMapDefByName( pMapName );
+	const CTFMapMetadata *pMapInfo = TFMapMetadata()->Find( pMapName );
 	if ( pMapInfo )
 	{
 		bIsCommunityMap = pMapInfo->IsCommunityMap();
-		pAuthors = pMapInfo->pszAuthorsLocKey;
+		pAuthors = pMapInfo->GetAuthorsToken();
 	}
 	
 	ShowMapInfo( true, bIsMVM, ( pszBackgroundOverride != NULL ) );

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Burghausen"
+	"localized_name"	"#TF_Map_Burghausen"
+	"game_type"	"#TF_MedievalAttackDefend"
+	"official"	"community"
+	"authors"	"#cp_burghausen_authors"
+	"stats_identifier"	"12451840"
+	"defindex"	"190"
+}

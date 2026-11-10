@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_pass_district"
+	"stats_identifier"	"917506"
+	"defindex"	"52"
+}

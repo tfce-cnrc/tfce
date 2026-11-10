@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_powerup_ctf_gorge"
+	"stats_identifier"	"786433"
+	"defindex"	"86"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Toxic"
+	"localized_name"	"#TF_Map_Toxic"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_toxic_authors"
+	"stats_identifier"	"12517376"
+	"defindex"	"191"
+}

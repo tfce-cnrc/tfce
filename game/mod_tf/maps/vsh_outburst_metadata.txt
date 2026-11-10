@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Outburst"
+	"localized_name"	"#TF_Map_Outburst"
+	"game_type"	"#GameType_VSH"
+	"official"	"community"
+	"authors"	"#vsh_outburst_authors"
+	"stats_identifier"	"12845056"
+	"defindex"	"196"
+}

@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Krampus"
+	"localized_name"	"#TF_Map_Krampus"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+	"authors"	"#koth_krampus_authors"
+	"stats_identifier"	"11272192"
+	"defindex"	"172"
+}

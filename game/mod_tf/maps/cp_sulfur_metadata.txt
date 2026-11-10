@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Sulfur"
+	"localized_name"	"#TF_Map_Sulfur"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+	"authors"	"#cp_sulfur_authors"
+	"stats_identifier"	"9895936"
+	"defindex"	"151"
+}

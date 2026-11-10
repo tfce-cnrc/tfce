@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Monster Bash"
+	"localized_name"	"#TF_Map_MonsterBash"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
+	"authors"	"#pd_monster_bash_authors"
+	"stats_identifier"	"7143424"
+	"defindex"	"109"
+}

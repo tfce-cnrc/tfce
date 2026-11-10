@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Perks"
+	"localized_name"	"#TF_Map_Perks"
+	"game_type"	"#Gametype_Arena"
+	"official"	"community"
+	"authors"	"#arena_perks_authors"
+	"stats_identifier"	"10420224"
+	"defindex"	"159"
+}

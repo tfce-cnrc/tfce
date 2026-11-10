@@ -1,0 +1,10 @@
+"MapMetadata"
+{
+	"display_name"	"Skirmish"
+	"localized_name"	"#TF_Map_Skirmish"
+	"game_type"	"#GameType_VSH"
+	"official"	"community"
+	"authors"	"#vsh_skirmish_authors"
+	"stats_identifier"	"10289152"
+	"defindex"	"157"
+}

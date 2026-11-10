@@ -1,0 +1,7 @@
+"MapMetadata"
+{
+	"localized_name"	"#TF_Map_Scarypass"
+	"authors"	"#pl_aridpass_event_authors"
+	"stats_identifier"	"15204352"
+	"defindex"	"232"
+}
