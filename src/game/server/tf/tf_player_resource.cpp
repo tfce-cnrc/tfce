@@ -14,7 +14,6 @@
 
 #include "tf_mann_vs_machine_stats.h"
 #include "player_vs_environment/tf_population_manager.h"
-#include "tf_gc_server.h"
 
 #define STATS_SEND_FREQUENCY 1.f
 

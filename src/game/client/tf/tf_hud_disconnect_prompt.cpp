@@ -5,9 +5,9 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
+#include "econ/confirm_dialog.h"
 #include "tf_hud_disconnect_prompt.h"
 #include "econ_controls.h"
-#include "tf_gc_client.h"
 #include "tf_gamerules.h"
 
 using namespace vgui;

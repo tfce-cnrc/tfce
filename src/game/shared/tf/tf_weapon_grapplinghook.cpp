@@ -10,7 +10,6 @@
 // Client specific.
 #ifdef CLIENT_DLL
 #include "c_tf_player.h"
-#include "gc_clientsystem.h"
 #include "prediction.h"
 #include "soundenvelope.h"
 // Server specific.

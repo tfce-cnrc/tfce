@@ -24,7 +24,6 @@
 #include "hudelement.h"
 #include "item_quickswitch.h"
 #include "econ_gcmessages.h"
-#include "gc_clientsystem.h"
 #include "loadout_preset_panel.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

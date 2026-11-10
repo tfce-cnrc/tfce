@@ -10,7 +10,6 @@
 #include "KeyValues.h"
 #include "multiplay_gamerules.h"
 #if defined ( TF_CLIENT_DLL )
-#include "tf_gc_client.h"
 #include "hud_basechat.h"
 #include "hud_chat.h"
 #endif // TF_CLIENT_DLL

@@ -90,10 +90,9 @@
 #include "player_voice_listener.h"
 
 #ifdef TF_DLL
-#include "gc_clientsystem.h"
 #include "econ_item_inventory.h"
 #include "steamworks_gamestats.h"
-#include "tf/tf_gc_server.h"
+#include "rtime.h"
 #include "tf_gamerules.h"
 #include "player_vs_environment/tf_population_manager.h"
 #include "maps_workshop.h"
@@ -1127,7 +1126,6 @@ void CServerGameDLL::GameServerSteamAPIActivated( void )
 #endif
 
 #ifdef TF_DLL
-	GCClientSystem()->GameServerActivate();
 	InventoryManager()->GameServerSteamAPIActivated();
 	TFMapsWorkshop()->GameServerSteamAPIActivated();
 #endif
@@ -1143,9 +1141,6 @@ void CServerGameDLL::GameServerSteamAPIShutdown( void )
 	{
 		steamgameserverapicontext->Clear();
 	}
-#endif
-#ifdef TF_DLL
-	GCClientSystem()->Shutdown();
 #endif
 }
 
@@ -1268,7 +1263,12 @@ void CServerGameDLL::PreClientUpdate( bool simulating )
 //#ifdef _DEBUG  - allow this in release for now
 	DrawAllDebugOverlays();
 //#endif
-	
+
+#ifdef TF_DLL
+	CRTime::UpdateRealTime();
+	TF_UpdateMvMVisibleMaxPlayers();
+#endif
+
 	IGameSystem::PreClientUpdateAllSystems();
 
 #ifdef _DEBUG
@@ -1743,10 +1743,6 @@ bool CServerGameDLL::ShouldHideServer( void )
 	if ( gpGlobals->eLoadType == MapLoad_Background )
 		return true;
 
-	#if defined( TF_DLL )
-		if ( GTFGCClientSystem()->ShouldHideServer() )
-			return true;
-	#endif
 	return false;
 }
 
@@ -1780,10 +1776,6 @@ IServerGCLobby *CServerGameDLL::GetServerGCLobby()
 void CServerGameDLL::SetServerHibernation( bool bHibernating )
 {
 	m_bIsHibernating = bHibernating;
-
-#ifdef TF_DLL
-	GTFGCClientSystem()->SetHibernation( bHibernating );
-#endif
 }
 
 const char *CServerGameDLL::GetServerBrowserMapOverride()
@@ -2492,25 +2484,6 @@ void CServerGameClients::ClientActive( edict_t *pEdict, bool bLoadGame )
 	CBasePlayer *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
 	CSoundEnvelopeController::GetController().CheckLoopingSoundsForPlayer( pPlayer );
 	SceneManager_ClientActive( pPlayer );
-
-	#if defined( TF_DLL )
-		Assert( pPlayer );
-		if ( pPlayer && !pPlayer->IsFakeClient() && !pPlayer->IsHLTV() && !pPlayer->IsReplay() )
-		{
-			CSteamID steamID;
-			if ( pPlayer->GetSteamID( &steamID ) )
-			{
-				GTFGCClientSystem()->ClientActive( steamID );
-			}
-			else
-			{
-				if ( !pPlayer->IsReplay() && !pPlayer->IsHLTV() )
-				{
-					Log("WARNING: ClientActive, but we don't know his SteamID?\n");
-				}
-			}
-		}
-	#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2571,23 +2544,6 @@ void CServerGameClients::ClientDisconnect( edict_t *pEdict )
 		// Make sure anything we "own" is simulated by the server from now on
 		player->ClearPlayerSimulationList();
 #endif
-		#if defined( TF_DLL )
-			if ( !player->IsFakeClient() )
-			{
-				CSteamID steamID;
-				if ( player->GetSteamID( &steamID ) )
-				{
-					GTFGCClientSystem()->ClientDisconnected( steamID );
-				}
-				else
-				{
-					if ( !player->IsReplay() && !player->IsHLTV() )
-					{
-						Log("WARNING: ClientDisconnected, but we don't know his SteamID?\n");
-					}
-				}
-			}
-		#endif
 	}
 }
 

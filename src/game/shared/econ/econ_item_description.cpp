@@ -17,16 +17,11 @@
 	#endif
 
 	#ifdef CLIENT_DLL
-		#include "gc_clientsystem.h"
 		#include "econ_ui.h"							// for money-value-to-display-string formatting
 	#endif // CLIENT_DLL
 
 
 #ifdef PROJECT_TF
-	#include "tf_duel_summary.h"
-	#include "econ_contribution.h"
-	#include "tf_player_info.h"
-
 	#ifdef TF_CLIENT_DLL
 		#include "tf_gamerules.h"
 		#include "tf_mapinfo.h"
@@ -194,73 +189,11 @@ const locchar_t *CEconItemDescription::FindAccountPersonaName( uint32 unAccountI
 // --------------------------------------------------------------------------
 // Purpose:
 // --------------------------------------------------------------------------
-void CEconItemDescription::YieldingFillOutAccountTypeCache( uint32 unAccountID, int nClassID )
-{
-	if( !unAccountID )
-		return;
-
-	EUniverse eUniverse = GetUniverse();
-
-	if ( eUniverse == k_EUniverseInvalid )
-		return;
-
-	GCSDK::CGCClientSharedObjectCache *pSOCache = GCClientSystem()->GetSOCache( CSteamID( unAccountID, eUniverse, k_EAccountTypeIndividual ) );
-	if ( !pSOCache )
-		return;
-
-	GCSDK::CSharedObjectTypeCache *pTypeCache = pSOCache->FindTypeCache( nClassID );
-	if ( !pTypeCache )
-		return;
-
-	CEconItemDescription::steam_account_type_cache_t& AccountTypeCache = vecTypeCaches[ vecTypeCaches.AddToTail() ];
-
-	AccountTypeCache.unAccountID = unAccountID;
-	AccountTypeCache.nClassID	 = nClassID;
-	AccountTypeCache.pTypeCache	 = pTypeCache;
-}
-
-// --------------------------------------------------------------------------
-// Purpose:
-// --------------------------------------------------------------------------
-GCSDK::CSharedObjectTypeCache *CEconItemDescription::FindAccountTypeCache( uint32 unAccountID, int nClassID ) const
-{
-	FOR_EACH_VEC( vecTypeCaches, i )
-	{
-		if ( vecTypeCaches[i].unAccountID == unAccountID &&
-			 vecTypeCaches[i].nClassID == nClassID )
-		{
-			return vecTypeCaches[i].pTypeCache;
-		}
-	}
-
-	return NULL;
-}
-
-// --------------------------------------------------------------------------
-// Purpose:
-// --------------------------------------------------------------------------
-template < typename T >
-const T *CEconItemDescription::FindAccountTypeCacheSingleton( uint32 unAccountID, int nClassID ) const
-{
-	GCSDK::CSharedObjectTypeCache *pSOTypeCache = FindAccountTypeCache( unAccountID, nClassID );
-	if ( !pSOTypeCache )
-		return NULL;
-
-	if ( pSOTypeCache->GetCount() != 1 )
-		return NULL;
-
-	return dynamic_cast<T *>( pSOTypeCache->GetObject( 0 ) );
-}
-
-// --------------------------------------------------------------------------
-// Purpose:
-// --------------------------------------------------------------------------
 void CEconItemDescription::YieldingCacheDescriptionData( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
 {
 	VPROF_BUDGET( "CEconItemDescription::YieldingCacheDescriptionData()", g_pszEconDescriptionVprofGroup );
 	
 	vecPersonaNames.Purge();
-	vecTypeCaches.Purge();
 
 	// For each attribute that is set to display as an account ID, load the persona name for that account
 	// ID in advance so that we don't yield somewhere crazy down below.
@@ -290,31 +223,6 @@ void CEconItemDescription::YieldingCacheDescriptionData( const CLocalizationProv
 		}
 	}
 
-#ifdef PROJECT_TF
-	uint32 unAccountID = pEconItem->GetAccountID();
-
-	// Duel summary.
-	{
-		// We'll need to access other information about our duel stats later, but we also need to precache
-		// the account name of whoever our last kill was beforehand.
-		YieldingFillOutAccountTypeCache( unAccountID, CTFDuelSummary::k_nTypeID );
-
-		// In TF, we also store information about our previous duel target, stored way way down inside some
-		// other structures.
-		const CTFDuelSummary *pDuelSummary = FindAccountTypeCacheSingleton<CTFDuelSummary>( unAccountID, CTFDuelSummary::k_nTypeID );
-
-		if ( pDuelSummary )
-		{
-			YieldingFillOutAccountPersonaName( pLocalizationProvider, pDuelSummary->Obj().last_duel_account_id() );
-		}
-	}
-
-	// Map contributions.
-	YieldingFillOutAccountTypeCache( unAccountID, CTFMapContribution::k_nTypeID );
-
-	// New users helped.
-	YieldingFillOutAccountTypeCache( unAccountID, CTFPlayerInfo::k_nTypeID );
-#endif // PROJECT_TF
 }
 
 void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
@@ -347,10 +255,7 @@ void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider
 		Generate_Bundle( pLocalizationProvider, pEconItem );
 		Generate_GiftedBy( pLocalizationProvider, pEconItem );
 #ifdef PROJECT_TF
-		Generate_DuelingMedal( pLocalizationProvider, pEconItem );
-		Generate_MapContributor( pLocalizationProvider, pEconItem );
 		Generate_MapStampBundleTooltip( pLocalizationProvider, pEconItem );
-		Generate_FriendlyHat( pLocalizationProvider, pEconItem );
 		Generate_DynamicRecipe( pLocalizationProvider, pEconItem );
 #endif // PROJECT_TF
 		Generate_XifierToolTargetItem( pLocalizationProvider, pEconItem );
@@ -1166,168 +1071,6 @@ void CEconItemDescription::Generate_GiftedBy( const CLocalizationProvider *pLoca
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-static bool IsDuelingMedal( const GameItemDefinition_t *pItemDef )
-{
-	static CSchemaItemDefHandle pAttrDef_DuelingMedals[] =
-	{
-		CSchemaItemDefHandle( "Duel Medal Bronze" ),	
-		CSchemaItemDefHandle( "Duel Medal Silver" ),
-		CSchemaItemDefHandle( "Duel Medal Gold" ),
-		CSchemaItemDefHandle( "Duel Medal Plat" ),
-	};
-
-	Assert( pItemDef );
-
-	for ( int i = 0; i < ARRAYSIZE( pAttrDef_DuelingMedals ); i++ )
-		if ( pItemDef == pAttrDef_DuelingMedals[i] )
-			return true;
-
-	return false;
-}
-
-void CEconItemDescription::Generate_DuelingMedal( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	static CSchemaAttributeDefHandle pAttrDef_EventDate( "event date" );
-
-	const GameItemDefinition_t *pItemDef = pEconItem->GetItemDefinition();
-	if ( !pItemDef )
-		return;
-
-	if ( !IsDuelingMedal( pItemDef ) )
-		return;
-
-	const CTFDuelSummary *pDuelSummary = FindAccountTypeCacheSingleton<CTFDuelSummary>( pEconItem->GetAccountID(), CTFDuelSummary::k_nTypeID );
-	if ( !pDuelSummary )
-		return;
-
-	// Add the date received first.
-	attrib_value_t value;
-	if ( !pEconItem->FindAttribute( pAttrDef_EventDate, &value ) )
-		return;
-
-	// We feed our format-string parameters in via KeyValues.
-	KeyValues *pKeyValues = new KeyValues( "DuelStrings" );
-
-	CLocalizedRTime32 time = { pDuelSummary->Obj().last_duel_timestamp(), false, pLocalizationProvider TF_ANTI_IDLEBOT_VERIFICATION_ONLY_COMMA TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG( m_pHashContext ) };
-
-	TypedKeyValuesStringHelper<locchar_t>::Write( pKeyValues, "last_date",	 CLocalizedStringArg<CLocalizedRTime32>( time ).GetLocArg() );
-	TypedKeyValuesStringHelper<locchar_t>::Write( pKeyValues, "wins",		 CLocalizedStringArg<uint32>( pDuelSummary->Obj().duel_wins() ).GetLocArg() );
-	TypedKeyValuesStringHelper<locchar_t>::Write( pKeyValues, "last_target", FindAccountPersonaName( pDuelSummary->Obj().last_duel_account_id() ) );
-
-	// What happened in our last duel? This will be used as a format string to wrap the above data.
-	const char *pszTextFormat;
-	switch ( pDuelSummary->Obj().last_duel_status() )
-	{
-	case kDuelStatus_Loss: 
-		pszTextFormat = "#TF_Duel_Desc_Lost";
-		break;
-	case kDuelStatus_Tie:
-		pszTextFormat = "#TF_Duel_Desc_Tied";
-		break;
-	case kDuelStatus_Win:
-	default:
-		pszTextFormat = "#TF_Duel_Desc_Won";
-		break;
-	}
-
-	// Output our whole description.
-	AddEmptyDescLine();
-	AddAttributeDescription( pLocalizationProvider, pAttrDef_EventDate, value );
-	AddEmptyDescLine();
-	AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( pszTextFormat ), pKeyValues ), ATTRIB_COL_NEUTRAL, kDescLineFlag_Misc );
-
-	pKeyValues->deleteThis();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CEconItemDescription::Generate_MapContributor( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	static CSchemaItemDefHandle pItemDef_WorldTraveler( "World Traveler" );
-	if ( !pItemDef_WorldTraveler || pEconItem->GetItemDefinition() != pItemDef_WorldTraveler )
-		return;
-
-	GCSDK::CSharedObjectTypeCache *pTypeCache = FindAccountTypeCache( pEconItem->GetAccountID(), CTFMapContribution::k_nTypeID );
-	if ( !pTypeCache )
-		return;
-
-	static const char *kDonationLevels[] =
-	{
-		"#TF_MapDonationLevel_Bronze",
-		"#TF_MapDonationLevel_Silver",
-		"#TF_MapDonationLevel_Gold",
-		"#TF_MapDonationLevel_Platinum",
-		"#TF_MapDonationLevel_Diamond",
-		"#TF_MapDonationLevel_Australium1",
-		"#TF_MapDonationLevel_Australium2",
-		"#TF_MapDonationLevel_Australium3",
-		"#TF_MapDonationLevel_Unobtainium"
-	};
-	const int kNumDonationLevels = ARRAYSIZE( kDonationLevels );
-	const int kNumDonationsPerLevel = 25;
-
-	CUtlVector<const CTFMapContribution *> vecContributionsPerLevel[ kNumDonationLevels ];
-
-	for ( uint32 i = 0; i < pTypeCache->GetCount(); ++i )
-	{
-		CTFMapContribution *pMapContribution = (CTFMapContribution*)( pTypeCache->GetObject( i ) );
-		const CEconItemDefinition *pMapItemDef = GetItemSchema()->GetItemDefinition( pMapContribution->Obj().def_index() );
-		if ( pMapItemDef )
-		{
-			int iLevel = MIN( pMapContribution->Obj().contribution_level() / kNumDonationsPerLevel, kNumDonationLevels - 1 );
-			vecContributionsPerLevel[iLevel].AddToTail( pMapContribution );
-		}
-	}
-	for ( int i = 0; i < kNumDonationLevels; ++i )
-	{
-		const CUtlVector<const CTFMapContribution *>& vecContributions = vecContributionsPerLevel[i];
-		if ( vecContributions.Count() > 0 )
-		{
-			// Add header like "Silver:" to show the level of contribution for each of the maps following.
-			LocalizedAddDescLine( pLocalizationProvider, kDonationLevels[i], ATTRIB_COL_ITEMSET_NAME, kDescLineFlag_Misc );
-
-			// Add a label showing the map names and number of contributions for each map.
-			locchar_t tempDescription[MAX_ITEM_DESCRIPTION_LENGTH] = { 0 };
-			FOR_EACH_VEC( vecContributions, j )
-			{
-				const CTFMapContribution *pMapContribution = vecContributions[j];
-				const CEconItemDefinition *pMapItemDef = GetItemSchema()->GetItemDefinition( pMapContribution->Obj().def_index() );
-				Assert( pMapItemDef );
-
-				const char *pszMapNameLocalizationToken = pMapItemDef->GetDefinitionString( "map_name", NULL );
-				if ( pszMapNameLocalizationToken )
-				{
-					loc_sncat( tempDescription,	
-							   CConstructLocalizedString( pLocalizationProvider->Find( "#Attrib_MapDonation" ),
-														  pLocalizationProvider->Find( pszMapNameLocalizationToken ),
-														  (uint32)pMapContribution->Obj().contribution_level() ),
-							   MAX_ITEM_DESCRIPTION_LENGTH );
-
-					if ( j < ( vecContributions.Count() - 1 ) )
-					{
-						loc_sncat( tempDescription, LOCCHAR( ", " ), MAX_ITEM_DESCRIPTION_LENGTH );
-					}
-				}
-			}
-
-			if ( tempDescription[0] )
-			{
-				AddDescLine( tempDescription, ATTRIB_COL_POSITIVE, kDescLineFlag_Misc );
-			}
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 void CEconItemDescription::Generate_MapStampBundleTooltip( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
 {
 	Assert( pLocalizationProvider );
@@ -1373,25 +1116,6 @@ void CEconItemDescription::Generate_MapStampBundleTooltip( const CLocalizationPr
 	{
 		AddDescLine( tempDescription, ATTRIB_COL_BUNDLE_ITEM, kDescLineFlag_Misc );
 	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CEconItemDescription::Generate_FriendlyHat( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
-{
-	Assert( pLocalizationProvider );
-	Assert( pEconItem );
-
-	static CSchemaItemDefHandle pItemDef_FriendlyHat( "Friendly Item" );
-	if ( !pItemDef_FriendlyHat || pEconItem->GetItemDefinition() != pItemDef_FriendlyHat )
-		return;
-
-	const CTFPlayerInfo *pPlayerInfo = FindAccountTypeCacheSingleton<CTFPlayerInfo>( pEconItem->GetAccountID(), CTFPlayerInfo::k_nTypeID );
-	if ( !pPlayerInfo )
-		return;
-
-	AddDescLine( CConstructLocalizedString( pLocalizationProvider->Find( "#Attrib_NewUsersHelped" ), (uint32)pPlayerInfo->Obj().num_new_users_helped() ), ATTRIB_COL_POSITIVE, kDescLineFlag_Misc );
 }
 
 //-----------------------------------------------------------------------------

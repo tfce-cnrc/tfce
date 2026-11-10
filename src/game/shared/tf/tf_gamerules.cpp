@@ -29,7 +29,6 @@
 	#include "tf_autorp.h"
 	#include "player_vs_environment/c_tf_upgrades.h"
 	#include "video/ivideoservices.h"
-	#include "tf_gc_client.h"
 	#include "c_tf_playerresource.h"
 #else
 	#include "basemultiplayerplayer.h"
@@ -93,7 +92,6 @@
 	#include "player_vs_environment/tf_population_manager.h"
 	#include "player_vs_environment/monster_resource.h"
 	#include "util_shared.h"
-	#include "gc_clientsystem.h"
 
 	#include "player_vs_environment/tf_mann_vs_machine_logic.h"
 	#include "player_vs_environment/tf_upgrades.h"
@@ -117,7 +115,6 @@
 	#include "cdll_int.h"
 	#include "halloween/halloween_gift_spawn_locations.h"
 	#include "tf_weapon_invis.h"
-	#include "tf_gc_server.h"
 	#include "gcsdk/msgprotobuf.h"
 	#include "tf_autobalance.h"
 	#include "player_voice_listener.h"
@@ -6660,6 +6657,73 @@ void CTFGameRules::LevelShutdown()
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+// Purpose: MvM needs 32 player slots, and the server browser should only
+//			advertise the defender slots plus any human spectators.
+//-----------------------------------------------------------------------------
+static bool g_bWarnedAboutMaxplayersInMVM = false;
+static bool g_bOverridingVisibleMaxPlayers = false;
+static int g_iSavedVisibleMaxPlayers = -1;
+
+void TF_UpdateMvMVisibleMaxPlayers()
+{
+	static ConVarRef sv_visiblemaxplayers( "sv_visiblemaxplayers" );
+	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
+	{
+		// Abort the server if they don't have enough maxplayers
+		if ( gpGlobals->maxClients < 32 )
+		{
+			if ( !g_bWarnedAboutMaxplayersInMVM )
+			{
+				// Prevent this warning from endlessly spamming the console...
+				g_bWarnedAboutMaxplayersInMVM = true;
+				Warning( "You must set maxplayers to 32 to host Mann vs. Machine\n" );
+			}
+
+			if ( engine->IsDedicatedServer() )
+			{
+				engine->ServerCommand( "exit\n" );
+			}
+			return;
+		}
+
+		// Count only non-bot spectators
+		CUtlVector<CTFPlayer *> spectatorVector;
+		CollectPlayers( &spectatorVector, TEAM_SPECTATOR );
+		int spectatorCount = 0;
+		FOR_EACH_VEC( spectatorVector, iIndex )
+		{
+			if ( !spectatorVector[iIndex]->IsBot() && !spectatorVector[iIndex]->IsReplay() && !spectatorVector[iIndex]->IsHLTV() )
+			{
+				spectatorCount++;
+			}
+		}
+
+		int playerCount = tf_mvm_defenders_team_size.GetInt() + spectatorCount;
+		if ( sv_visiblemaxplayers.GetInt() <= 0 || sv_visiblemaxplayers.GetInt() != playerCount )
+		{
+			Msg( "Setting sv_visiblemaxplayers to %d for MvM\n", playerCount );
+
+			// save off visible players
+			if ( !g_bOverridingVisibleMaxPlayers )
+			{
+				g_bOverridingVisibleMaxPlayers = true;
+				g_iSavedVisibleMaxPlayers = sv_visiblemaxplayers.GetInt();
+			}
+
+			sv_visiblemaxplayers.SetValue( playerCount );
+		}
+	}
+	else if ( g_bOverridingVisibleMaxPlayers )
+	{
+		// Not in MvM. Restore sv_visiblemaxplayers
+		Msg( "Restoring sv_visiblemaxplayers to %d\n", g_iSavedVisibleMaxPlayers );
+		sv_visiblemaxplayers.SetValue( g_iSavedVisibleMaxPlayers );
+		g_bOverridingVisibleMaxPlayers = false;
+		g_iSavedVisibleMaxPlayers = -1;
+	}
+}
+
 void CTFGameRules::Think()
 {
 	if ( m_bMapCycleNeedsUpdate )
@@ -14822,17 +14886,7 @@ bool CTFGameRules::ClientConnected( edict_t *pEntity, const char *pszName, const
 			return false;
 	}
 
-	bool bRet = BaseClass::ClientConnected( pEntity, pszName, pszAddress, reject, maxrejectlen );
-	if ( bRet )
-	{
-		const CSteamID *steamID = engine->GetClientSteamID( pEntity );
-		if ( steamID && steamID->IsValid() )
-		{
-			// Invalid steamIDs wont be known to the GC system, but it has a SteamIDAllowedToConnect() hook that would
-			// allow it to reject the connect in the first place in a matchmaking scenario where cares.
-			GTFGCClientSystem()->ClientConnected( *steamID, pEntity );
-		}
-	}
+	BaseClass::ClientConnected( pEntity, pszName, pszAddress, reject, maxrejectlen );
 	return true;
 }
 

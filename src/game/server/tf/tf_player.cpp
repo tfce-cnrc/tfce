@@ -6,6 +6,7 @@
 //=============================================================================
 
 #include "cbase.h"
+#include "vote_controller.h"
 #include "tf_player.h"
 #include "tf_gamerules.h"
 #include "tf_gamestats.h"
@@ -100,7 +101,6 @@
 #include "eventlist.h"
 #include "entity_rune.h"
 #include "entity_halloween_pickup.h"
-#include "tf_gc_server.h"
 #include "tf_logic_halloween_2014.h"
 #include "tf_weapon_knife.h"
 #include "tf_weapon_grapplinghook.h"
@@ -127,7 +127,6 @@
 // NVNT haptic utils
 #include "haptics/haptic_utils.h"
 
-#include "gc_clientsystem.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

@@ -643,7 +643,6 @@ public:
 	// IInventoryUpdateListener
 	virtual void InventoryUpdated( CPlayerInventory *pInventory );
 
-	virtual void SOCacheUnsubscribed( const CSteamID & steamIDOwner ) { m_Shared.SetLoadoutUnavailable( true ); }
 
 	// Inventory access
 	CTFPlayerInventory	*Inventory( void ) { return &m_Inventory; }

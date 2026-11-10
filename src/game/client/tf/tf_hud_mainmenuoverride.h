@@ -25,10 +25,10 @@
 #include "tf_controls.h"
 #include "item_model_panel.h"
 #include "gcsdk/gcclientsdk.h"
-#include "local_steam_shared_object_listener.h"
 
 
 #include "mute_player_dialog.h"
+#include "GameEventListener.h"
 
 using namespace vgui;
 using namespace GCSDK;

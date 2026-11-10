@@ -665,9 +665,9 @@ bool CEconEntity::ValidateEntityAttachedToPlayer( bool &bShouldRetry )
 		}
 	}
 
-	// If we've lost connection to the GC, let's just trust the server to avoid breaking the appearance for everyone.
+	// There is no authoritative item backend to check against, so trust the server to avoid breaking the appearance for everyone.
 	bool bSkipInventoryCheck = bItemDebugValidation && bOwnerIsBot; // will always be false in release builds
-	if ( ( !pInv->GetSOC() || !pInv->GetSOC()->BIsInitialized() ) && !bSkipInventoryCheck )
+	if ( !bSkipInventoryCheck )
 	{
 		bShouldRetry = true;
 		return true;
