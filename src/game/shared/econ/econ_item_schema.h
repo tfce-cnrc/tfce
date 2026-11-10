@@ -165,25 +165,6 @@ public:
 	CUtlVector<itemset_attrib_t>	m_iAttributes;
 };
 
-//-----------------------------------------------------------------------------
-class CEconItemCollectionDefinition
-{
-public:
-	CEconItemCollectionDefinition( void );
-	~CEconItemCollectionDefinition( void ) {}
-
-	bool	BInitFromKV( KeyValues *pKVItemCollection, CUtlVector<CUtlString> *pVecErrors = NULL );
-
-public:
-	CUtlString							    m_strName;
-	const char							   *m_pszLocalizedName;
-	const char							   *m_pszLocalizedDesc;
-	CUtlVector<item_definition_index_t>		m_iItemDefs;
-
-private:
-	bool	m_bIsReferenceCollection;
-};
-
 
 //-----------------------------------------------------------------------------
 // Purpose: Attribute definition details
@@ -779,9 +760,6 @@ public:
 	const CEconItemSetDefinition *GetItemSetDefinition( void ) const { return m_pItemSetDef; }
 	void		SetItemSetDefinition( const CEconItemSetDefinition *pItemSetDef ) { Assert( !m_pItemSetDef ); m_pItemSetDef = pItemSetDef; }
 
-	const CEconItemCollectionDefinition *GetItemCollectionDefinition( void ) const { return m_pItemCollectionDef; }
-	void  SetItemCollectionDefinition( const CEconItemCollectionDefinition *pItemCollectionDef ) { Assert( !m_pItemCollectionDef ); m_pItemCollectionDef = pItemCollectionDef; }
-
 	perteamvisuals_t	*GetPerTeamVisual( int iTeam ) const	{ return m_PerTeamVisuals[iTeam]; }
 
 	bool IsTool() const									{ return m_bIsTool; }
@@ -815,7 +793,6 @@ public:
 	const char	*GetBasePlayerDisplayModel() const				{ return m_pszBaseDisplayModel; }
 	int			GetDefaultSkin() const							{ return m_iDefaultSkin; }
 	const char  *GetWorldDisplayModel() const					{ return m_pszWorldDisplayModel; }
-	const char  *GetCollectionReference() const					{ return m_pszCollectionReference; }
 
 	// Some weapons need a custom model for icon generation. If this value is not present, the world model is used.
 	virtual const char  *GetIconDisplayModel()	const;
@@ -996,8 +973,6 @@ private:
 	const char		*m_pszWorldExtraWearableViewModel;	// Some weapons attach an extra wearable view model item to the player
 	const char		*m_pszVisionFilteredDisplayModel;	// Some weapons display differently depending on the viewer's filters
 
-	const char		*m_pszCollectionReference;			// Reference a colletion
-
 	// If set, we use the base hands model for a viewmodel, and bonemerge the above player model
 	bool			m_bAttachToHands;
 	bool			m_bAttachToHandsVMOnly;
@@ -1016,7 +991,6 @@ private:
 
 	// The set this item is a member of
 	const CEconItemSetDefinition *m_pItemSetDef;
-	const CEconItemCollectionDefinition *m_pItemCollectionDef;
 
 	// A list of per-team visual data used to modify base model for visual recognition
 	perteamvisuals_t	*m_PerTeamVisuals[TEAM_VISUAL_SECTIONS];
@@ -1829,13 +1803,9 @@ public:
 	typedef CUtlDict<CEconItemSetDefinition*> ItemSetMap_t;
 	const ItemSetMap_t &GetItemSets() const { return m_dictItemSets; }
 
-	typedef CUtlDict<CEconItemCollectionDefinition*> ItemCollectionMap_t;
-	const ItemCollectionMap_t &GetItemCollections() const { return m_dictItemCollections; }
-
 
 	typedef CUtlMap< uint32, const CEconItemDefinition* > PaintKitItemDefinitionMap_t;
 	const CEconItemDefinition *GetPaintKitItemDefinition( uint32 unPaintKitDefIndex ) const;
-	const CEconItemCollectionDefinition *GetPaintKitCollectionFromItem( const IEconItemInterface *pItem, uint32 *pUnPaintKitDefIndex = NULL ) const;
 	
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
@@ -1873,8 +1843,6 @@ private:
 public:
 	// Common lookup methods
 
-
-	const CEconItemCollectionDefinition *GetCollectionByName( const char* pCollectionName );
 
 	CEconItemDefinition *GetItemDefinition( int iItemIndex );
 	const CEconItemDefinition *GetItemDefinition( int iItemIndex ) const;
@@ -1954,8 +1922,6 @@ private:
 	bool BInitItems( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitItemSets( KeyValues *pKVItemSets, CUtlVector<CUtlString> *pVecErrors );
 	bool BInitAchievementRewards( KeyValues *pKVTimeRewards, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitItemCollections( KeyValues *pKVItemSets, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitCollectionReferences( CUtlVector<CUtlString> *pVecErrors );
 
 #ifdef TF_CLIENT_DLL
 	bool BInitConcreteItemCounts( CUtlVector<CUtlString> *pVecErrors );
@@ -2019,7 +1985,6 @@ private:
 
 	// Contains the list of item sets.
 	ItemSetMap_t										m_dictItemSets;
-	ItemCollectionMap_t									m_dictItemCollections;
 
 	// list of items that will be awarded from achievements
 	CUtlDict< AchievementAward_t *, int >				m_dictAchievementRewards;

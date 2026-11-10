@@ -515,7 +515,6 @@ bool GetPaintKitDefIndex( const TAttributeContainerType *pAttrContainer, uint32 
 
 bool GetStattrak( const IEconItemInterface *pItem, CAttribute_String *pAttrModule = NULL );
 const char *GetPaintKitMaterialOverride( const IEconItemInterface *pItem );
-const CEconItemCollectionDefinition* GetCollection( const IEconItemInterface* pItem );
 
 //-----------------------------------------------------------------------------
 // Purpose: Classes that want default behavior for GetMaterialOverride, which 

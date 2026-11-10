@@ -443,35 +443,3 @@ const char *GetPaintKitMaterialOverride( const IEconItemInterface *pItem )
 
 	return NULL;
 }
-
-const CEconItemCollectionDefinition* GetCollection( const IEconItemInterface* pItem )
-{
-	auto pItemDef = pItem->GetItemDefinition();
-	if ( !pItemDef )
-	{
-		Assert( false );
-		return NULL;
-	}
-
-	const CEconItemCollectionDefinition *pCollection = pItemDef->GetItemCollectionDefinition();
-	if ( pCollection )
-	{
-		return pCollection;
-	}
-
-	// see if this is part of paintkit collection
-	uint32 unPaintKitDefIndex = 0;
-	pCollection = GetItemSchema()->GetPaintKitCollectionFromItem( pItem, &unPaintKitDefIndex );
-	if ( pCollection )
-	{
-		// treat this item as the paintkit tool
-		auto pPaintkitItemDef = GetItemSchema()->GetPaintKitItemDefinition( unPaintKitDefIndex );
-		Assert( pPaintkitItemDef );
-		if ( pPaintkitItemDef )
-		{
-			return pPaintkitItemDef->GetItemCollectionDefinition();
-		}
-	}
-
-	return NULL;
-}

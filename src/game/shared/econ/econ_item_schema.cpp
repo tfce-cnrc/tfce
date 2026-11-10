@@ -334,104 +334,6 @@ void CEconItemSetDefinition::IterateAttributes( class IEconItemAttributeIterator
 	}
 }
 
-//-----------------------------------------------------------------------------
-CEconItemCollectionDefinition::CEconItemCollectionDefinition( void )
-	: m_strName( NULL )
-	, m_pszLocalizedName( NULL )
-	, m_pszLocalizedDesc( NULL )
-{
-}
-
-//-----------------------------------------------------------------------------
-// 
-
-
-//-----------------------------------------------------------------------------
-bool CEconItemCollectionDefinition::BInitFromKV( KeyValues *pKVPItemCollection, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_strName = pKVPItemCollection->GetName();
-
-	m_pszLocalizedName = pKVPItemCollection->GetString( "name", NULL );
-	m_pszLocalizedDesc = pKVPItemCollection->GetString( "description", NULL );
-
-	m_bIsReferenceCollection = pKVPItemCollection->GetBool( "is_reference_collection", false );
-
-	KeyValues *pKVItems = pKVPItemCollection->FindKey( "items" );
-
-	if ( pKVItems )
-	{
-		// TF2 groups collection items by grade, which the mod ignores
-		FOR_EACH_TRUE_SUBKEY( pKVItems, pKVGrade )
-		{
-			FOR_EACH_VALUE( pKVGrade, pKVItem )
-			{
-				const char *pszName = pKVItem->GetName();
-
-				CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( pszName );
-
-				SCHEMA_INIT_CHECK(
-					pDef != NULL,
-					"Item set %s: Item definition \"%s\" was not found", m_strName.Get(), pszName );
-
-				const item_definition_index_t unDefIndex = pDef->GetDefinitionIndex();
-
-				SCHEMA_INIT_CHECK(
-					!m_iItemDefs.IsValidIndex( m_iItemDefs.Find( unDefIndex ) ),
-					"Item Collection %s: item definition \"%s\" appears multiple times", m_strName.Get(), pszName );
-
-				m_iItemDefs.AddToTail( unDefIndex );
-
-				// Collection Reference
-				if ( !m_bIsReferenceCollection )
-				{
-					SCHEMA_INIT_CHECK(
-						!pDef->GetItemCollectionDefinition(),
-						"Item Collection %s: item definition \"%s\" specified in multiple item sets", m_strName.Get(), pszName );
-					pDef->SetItemCollectionDefinition( this );
-				}
-			}
-		}
-
-		// Loose Items
-		FOR_EACH_VALUE( pKVItems, pKVItem )
-		{
-			const char *pszName = pKVItem->GetName();
-
-			CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( pszName );
-
-			SCHEMA_INIT_CHECK(
-				pDef != NULL,
-				"Item set %s: Item definition \"%s\" was not found", m_strName.Get(), pszName );
-
-			const item_definition_index_t unDefIndex = pDef->GetDefinitionIndex();
-
-			SCHEMA_INIT_CHECK(
-				!m_iItemDefs.IsValidIndex( m_iItemDefs.Find( unDefIndex ) ),
-				"Item Collection %s: item definition \"%s\" appears multiple times", m_strName.Get(), pszName );
-			
-			m_iItemDefs.AddToTail( unDefIndex );
-
-			if ( !m_bIsReferenceCollection )
-			{
-				SCHEMA_INIT_CHECK(
-					!pDef->GetItemCollectionDefinition(),
-					"Item Collection %s: item definition \"%s\" specified in multiple item sets", m_strName.Get(), pszName );
-				pDef->SetItemCollectionDefinition( this );
-			}
-		}
-	}
-
-	// Sanity check.
-	SCHEMA_INIT_CHECK( m_pszLocalizedName != NULL,
-		"Item Collection %s: Collection contains no localized name", m_strName.Get() );
-	SCHEMA_INIT_CHECK( m_pszLocalizedDesc != NULL,
-		"Item Collection %s: Collection contains no localized description", m_strName.Get() );
-	SCHEMA_INIT_CHECK( m_iItemDefs.Count() > 0,
-		"Item Collection %s: Collection contains no items", m_strName.Get() );
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
 
 //-----------------------------------------------------------------------------
 // Purpose:
@@ -1051,12 +953,10 @@ m_bBaseItem( false ),
 m_pszItemLogClassname( NULL ),
 m_pszItemIconClassname( NULL ),
 m_pItemSetDef( NULL ),
-m_pItemCollectionDef( NULL ),
 m_pszArmoryRemap( NULL ),
 m_unSetItemRemapDefIndex( INVALID_ITEM_DEF_INDEX ),
 m_pszXifierRemapClass( NULL ),
 m_pszParticleSuffix( NULL ),
-m_pszCollectionReference( NULL ),
 m_nRemappedDefIndex( INVALID_ITEM_DEF_INDEX )
 {
 	for ( int team = 0; team < TEAM_VISUAL_SECTIONS; team++ )
@@ -1858,7 +1758,6 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_bActAsWeapon = m_pKVItem->GetInt( "act_as_weapon", 0 ) != 0;
 	m_bIsTool = m_pKVItem->GetBool( "is_tool", 0 ) || ( GetItemClass() && !V_stricmp( GetItemClass(), "tool" ) );
 	m_iDropType = StringFieldToInt( m_pKVItem->GetString("drop_type"), g_szDropTypeStrings, ARRAYSIZE(g_szDropTypeStrings) );
-	m_pszCollectionReference = m_pKVItem->GetString( "collection_reference", NULL );
 
 	// Creation data
 	m_bHidden = m_pKVItem->GetInt( "hidden", 0 ) != 0;
@@ -2347,7 +2246,6 @@ CEconItemSchema::CEconItemSchema( )
 ,	m_pDefaultItemDefinition( NULL )
 #endif
 ,	m_dictItemSets( k_eDictCompareTypeCaseInsensitive )
-,	m_dictItemCollections( k_eDictCompareTypeCaseInsensitive )
 ,	m_dictDefinitionPrefabs( k_eDictCompareTypeCaseInsensitive )
 ,	m_mapAchievementRewardsByData( DefLessFunc( uint32 ) )
 ,	m_mapAttributeControlledParticleSystems( DefLessFunc(int) )
@@ -3022,16 +2920,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	KeyValues *pKVParticleSystems = pKVRawDefinition->FindKey( "attribute_controlled_attached_particles" );
 	SCHEMA_INIT_SUBSTEP( BInitAttributeControlledParticleSystems( pKVParticleSystems, pVecErrors ) );
 
-	// Init Item Collections
-	KeyValues *pKVItemCollections = pKVRawDefinition->FindKey( "item_collections" );
-	if ( NULL != pKVItemCollections )
-	{
-		SCHEMA_INIT_SUBSTEP( BInitItemCollections( pKVItemCollections, pVecErrors ) );
-	}
-
-	// Init Items that may reference Collections
-	SCHEMA_INIT_SUBSTEP( BInitCollectionReferences( pVecErrors ) );
-
 #if   defined( CLIENT_DLL ) || defined( GAME_DLL )
 	KeyValues *pKVArmoryData = pKVRawDefinition->FindKey( "armory_data" );
 	SCHEMA_INIT_SUBSTEP( BInitArmoryData( pKVArmoryData, pVecErrors ) );
@@ -3508,73 +3396,6 @@ bool CEconItemSchema::BInitItemSets( KeyValues *pKVItemSets, CUtlVector<CUtlStri
 	}
 
 	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitItemCollections( KeyValues *pKVItemCollections, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_dictItemCollections.Purge();
-
-	if ( NULL != pKVItemCollections )
-	{
-		FOR_EACH_TRUE_SUBKEY( pKVItemCollections, pKVItemCollection )
-		{
-			const char* setName = pKVItemCollection->GetName();
-
-			SCHEMA_INIT_CHECK( setName != NULL, "All item collections must have names." );
-			SCHEMA_INIT_CHECK( m_dictItemCollections.Find( setName ) == m_dictItemCollections.InvalidIndex(), "Duplicate item collection name (%s) found!", setName );
-
-			int idx = m_dictItemCollections.Insert( setName, new CEconItemCollectionDefinition );
-			SCHEMA_INIT_SUBSTEP( m_dictItemCollections[idx]->BInitFromKV( pKVItemCollection, pVecErrors ) );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitCollectionReferences( CUtlVector<CUtlString> *pVecErrors )
-{
-	FOR_EACH_MAP_FAST( m_mapItems, i )
-	{
-		CEconItemDefinition *pItemDef = m_mapItems[i];
-		const char *pszCollectionName = pItemDef->GetCollectionReference();
-		if ( pszCollectionName )
-		{
-			// Find the collection
-			bool bFound = false;
-			for ( int iCollectionIndex = m_dictItemCollections.First(); m_dictItemCollections.IsValidIndex( iCollectionIndex ); iCollectionIndex = m_dictItemCollections.Next( iCollectionIndex ) )
-			{
-				const char * pszTemp = m_dictItemCollections[iCollectionIndex]->m_strName;
-
-				if ( !V_strcmp( pszTemp, pszCollectionName) )
-				{
-					bFound = true;
-					pItemDef->SetItemCollectionDefinition( m_dictItemCollections[iCollectionIndex] );
-					break;
-				}
-			}
-			SCHEMA_INIT_CHECK( bFound == true, "Collection %s referenced by item %s not found", pszCollectionName, pItemDef->GetDefinitionName() );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-//-----------------------------------------------------------------------------
-const CEconItemCollectionDefinition *CEconItemSchema::GetCollectionByName( const char* pCollectionName )
-{
-	if ( !pCollectionName )
-		return NULL;
-
-	for ( int iCollectionIndex = m_dictItemCollections.First(); m_dictItemCollections.IsValidIndex( iCollectionIndex ); iCollectionIndex = m_dictItemCollections.Next( iCollectionIndex ) )
-	{
-		const char * pszTemp = m_dictItemCollections[iCollectionIndex]->m_strName;
-		if ( !V_strcmp( pszTemp, pCollectionName ) )
-		{
-			return m_dictItemCollections[iCollectionIndex];
-		}
-	}
-	return NULL;
 }
 
 
@@ -4293,27 +4114,4 @@ const CEconItemDefinition *CEconItemSchema::GetPaintKitItemDefinition( uint32 un
 	return NULL;
 }
 
-
-const CEconItemCollectionDefinition *CEconItemSchema::GetPaintKitCollectionFromItem( const IEconItemInterface *pItem, uint32 *pUnPaintKitDefIndex /*= NULL*/ ) const
-{
-	Assert( pItem );
-	
-	const CEconItemCollectionDefinition *pCollection = NULL;
-	uint32 unPaintKitDef;
-	if ( GetPaintKitDefIndex( pItem, &unPaintKitDef ) )
-	{
-		const CEconItemDefinition *pPaintKitItemDef = GetPaintKitItemDefinition( unPaintKitDef );
-		if ( pPaintKitItemDef )
-		{
-			pCollection = pPaintKitItemDef->GetItemCollectionDefinition();
-		}
-
-		if ( pUnPaintKitDefIndex )
-		{
-			*pUnPaintKitDefIndex = unPaintKitDef;
-		}
-	}
-
-	return pCollection;
-}
 
