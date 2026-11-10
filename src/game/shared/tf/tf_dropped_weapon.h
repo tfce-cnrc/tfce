@@ -85,9 +85,6 @@ private:
 #endif // GAME_DLL
 
 #ifdef CLIENT_DLL
-	void SetupParticleEffect();
-	HPARTICLEFFECT		m_effect;
-
 	CHandle< C_BaseAnimating > m_worldmodelStatTrakAddon;
 
 	void UpdateGlowEffect( void );

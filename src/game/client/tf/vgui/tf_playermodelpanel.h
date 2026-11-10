@@ -70,7 +70,7 @@ public:
 	// IModelLoadCallback
 	virtual void	OnModelLoadComplete( const model_t *pModel );
 
-	void			SetEyeGlowEffect ( const char *pEffectName, Vector vColor1, Vector vColor2, bool bForceUpdate, bool bPlaySparks );
+	void			RefreshEyeGlow() { m_bUpdateEyeGlow = true; }
 
 	void	InvalidateParticleEffects();
 
@@ -91,11 +91,7 @@ private:
 		SYSTEM_MISC2,
 		SYSTEM_WEAPON, // there can only be one weapon equipped
 		SYSTEM_ACTIONSLOT,
-		SYSTEM_EYEGLOW_LEFT,
-		SYSTEM_EYEGLOW_RIGHT,
-		SYSTEM_EYESPARK_LEFT,
-		SYSTEM_EYESPARK_RIGHT,
-		SYSTEM_TAUNT,
+		SYSTEM_EYEGLOW,
 		SYSTEM_COUNT,
 	};
 
@@ -149,9 +145,8 @@ private:
 		CEconItemView					*pEconItem
 	);
 
-	void	UpdateEyeGlows( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix, bool bIsRightEye );
+	void	UpdateEyeGlow( CStudioHdr *pStudioHdr, matrix3x4_t *pWorldMatrix );
 	void	UpdateActionSlotEffects( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix );
-	void	UpdateTauntEffects( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix );
 
 	int				m_iCurrentClassIndex;
 	int				m_iCurrentSlotIndex;
@@ -197,17 +192,8 @@ private:
 	// The particle system to draw
 	particle_data_t *m_aParticleSystems[ SYSTEM_COUNT ];
 
-	bool m_bUpdateEyeGlows;
-	bool m_bPlaySparks;
-
-	char m_pszEyeGlowParticleName[MAX_PATH];
-	Vector m_vEyeGlowColor1;
-	Vector m_vEyeGlowColor2;
+	bool m_bUpdateEyeGlow;
 	bool m_bDrawActionSlotEffects;
-	bool m_bDrawTauntParticles;
-
-	float m_flTauntParticleRefireTime;
-	float m_flTauntParticleRefireRate;
 
 	CUtlString m_strPlayerModelOverride;
 

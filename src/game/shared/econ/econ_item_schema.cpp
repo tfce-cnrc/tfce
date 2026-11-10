@@ -3934,7 +3934,6 @@ static CSchemaAttributeDefHandle s_pAttrDef_Unusual[] =
 	CSchemaAttributeDefHandle( "attach particle effect" ),
 	CSchemaAttributeDefHandle( "hat only unusual effect" ),
 	CSchemaAttributeDefHandle( "taunt only unusual effect" ),
-	CSchemaAttributeDefHandle( "taunt attach particle index" ),
 };
 
 bool IsUnusualAttribute( const CEconItemAttributeDefinition *pAttrDef )
