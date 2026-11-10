@@ -689,7 +689,7 @@ bool CEquipSlotItemSelectionPanel::ShouldItemPanelBeVisible( CItemModelPanel *pP
 	// If we don't have an item, but we're the first model panel on a slot
 	// that has no base item, we still want to be visible because we're the 
 	// panel that allows players to select "Empty" for the slot.
-	return ( pPanel->HasItem() || (iPanelIndex == 0 && !TFInventoryManager()->SlotContainsBaseItems( GEconItemSchema().GetEquipTypeFromClassIndex( m_iClass ), m_iSlot )) );
+	return ( pPanel->HasItem() || (iPanelIndex == 0 && !TFInventoryManager()->SlotContainsBaseItems( m_iSlot )) );
 }
 
 //-----------------------------------------------------------------------------
@@ -791,27 +791,17 @@ CEquippableItemsForSlotGenerator::CEquippableItemsForSlotGenerator( int iClass, 
 	// Misc and building slot items have multiple positions they can be assigned to in the loadout
 	// screen but internally they're all tagged as "misc slot" items so that's what we search for.
 	int iSearchSlot = iSlot;
-	if ( GEconItemSchema().GetAccountIndex() == iClass )
+	if ( IsMiscSlot( iSearchSlot ) )
 	{
-		if ( IsQuestSlot( iSearchSlot ) )
-		{
-			iSearchSlot = ACCOUNT_LOADOUT_POSITION_ACCOUNT1;
-		}
+		iSearchSlot = LOADOUT_POSITION_MISC;
 	}
-	else
+	else if ( IsBuildingSlot( iSearchSlot ) )
 	{
-		if ( IsMiscSlot( iSearchSlot ) )
-		{
-			iSearchSlot = LOADOUT_POSITION_MISC;
-		}
-		else if ( IsBuildingSlot( iSearchSlot ) )
-		{
-			iSearchSlot = LOADOUT_POSITION_BUILDING;
-		}
-		else if ( IsTauntSlot( iSearchSlot ) )
-		{
-			iSearchSlot = LOADOUT_POSITION_TAUNT;
-		}
+		iSearchSlot = LOADOUT_POSITION_BUILDING;
+	}
+	else if ( IsTauntSlot( iSearchSlot ) )
+	{
+		iSearchSlot = LOADOUT_POSITION_TAUNT;
 	}
 	
 	
@@ -983,7 +973,7 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 	}
 
 	// If the loadout slot is one that players can have empty, put a "nothing" entry at the end of the list. 
-	if ( !TFInventoryManager()->SlotContainsBaseItems( GEconItemSchema().GetEquipTypeFromClassIndex( m_iClass ), m_iSlot ) )
+	if ( !TFInventoryManager()->SlotContainsBaseItems( m_iSlot ) )
 	{
 		vecDisplayItems.AddToHead( NULL );
 	}
@@ -1075,8 +1065,8 @@ const char *CEquipSlotItemSelectionPanel::GetItemNotSelectableReason( const CEco
 	if ( !pItemData->CanBeUsedByClass(m_iClass) )
 		return "#Econ_GreyOutReason_CannotBeUsedByThisClass";
 
-	extern bool AreSlotsConsideredIdentical( EEquipType_t eEquipType, int iBaseSlot, int iTestSlot );
-	if ( !AreSlotsConsideredIdentical( pItem->GetStaticData()->GetEquipType(), pItemData->GetLoadoutSlot(m_iClass), m_iSlot ) )
+	extern bool AreSlotsConsideredIdentical( int iBaseSlot, int iTestSlot );
+	if ( !AreSlotsConsideredIdentical( pItemData->GetLoadoutSlot(m_iClass), m_iSlot ) )
 		return "#Econ_GreyOutReason_CannotBeUsedInThisSlot";
 
 	// Should we gray out this item? This will happen if we're coming from the loadout and we have equip region
@@ -1352,52 +1342,4 @@ const char *CCraftingItemSelectionPanel::GetItemNotSelectableReason( const CEcon
 		return "#Econ_GreyOutReason_ItemNotCraftable";
 
 	return BaseClass::GetItemNotSelectableReason( pItem );
-}
-
-
-//=====================================================================================================================
-// ACCOUNT SLOT ITEM SELECTION PANEL
-//=====================================================================================================================
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CAccountSlotItemSelectionPanel::CAccountSlotItemSelectionPanel( Panel *pParent, int iSlot, const char *pszTitleToken ) 
-	: CEquipSlotItemSelectionPanel( pParent, GEconItemSchema().GetAccountIndex(), iSlot )
-	, m_pszTitleToken( pszTitleToken )
-{}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CAccountSlotItemSelectionPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
-{
-	BaseClass::BaseClass::ApplySchemeSettings( pScheme );
-
-	m_pWeaponLabel = dynamic_cast<vgui::Label*>( FindChildByName("ItemSlotLabel") );
-	if ( m_pWeaponLabel )
-	{
-		m_pWeaponLabel->SetVisible( false );
-	}
-
-	SetDialogVariable( "loadoutclass", g_pVGuiLocalize->Find( m_pszTitleToken ) );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-const char *CAccountSlotItemSelectionPanel::GetItemNotSelectableReason( const CEconItemView *pItem ) const
-{
-	if ( !pItem )
-		return NULL;
-
-	CTFItemDefinition *pItemData = pItem->GetStaticData();
-
-	if ( pItemData->GetEquipType() != EEquipType_t::EQUIP_TYPE_ACCOUNT ) 
-		return "#Econ_GreyOutReason_CannotBeUsedByThisClass";
-
-	extern bool AreSlotsConsideredIdentical( EEquipType_t eEquipType, int iBaseSlot, int iTestSlot );
-	if ( !AreSlotsConsideredIdentical( pItem->GetStaticData()->GetEquipType(), pItemData->GetLoadoutSlot(m_iClass), m_iSlot ) )
-		return "#Econ_GreyOutReason_CannotBeUsedInThisSlot";
-
-	return NULL;
 }

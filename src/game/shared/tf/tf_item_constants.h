@@ -86,15 +86,6 @@ const loadout_positions_t LAST_LOADOUT_SLOT_WITH_CHARGE_METER( LOADOUT_POSITION_
 const char *GetLoadoutPositionName( loadout_positions_t iLoadout );
 loadout_positions_t GetLoadoutPositionByName( const char *pszLoadoutPositionName );
 
-enum account_loadout_positions_t
-{
-	ACCOUNT_LOADOUT_POSITION_ACCOUNT1,
-	ACCOUNT_LOADOUT_POSITION_ACCOUNT2,
-	ACCOUNT_LOADOUT_POSITION_ACCOUNT3,
-
-	ACCOUNT_LOADOUT_POSITION_COUNT,
-};
-
 // We use this to determine the maximum number of wearable instances we'll send from the server down to
 // connected clients. This was previously hardcoded to be 8 and because of the way RecvPropUtlVector works
 // we can't easily change this without doing some kludgy work and breaking network/demo compatibility. In
@@ -134,13 +125,6 @@ inline bool IsWearableSlot( int iSlot )
 		|| iSlot == LOADOUT_POSITION_ACTION
 		|| IsMiscSlot( iSlot )
 		|| IsTauntSlot( iSlot );
-}
-
-inline bool IsQuestSlot( int iSlot )
-{
-	return iSlot == ACCOUNT_LOADOUT_POSITION_ACCOUNT1
-		|| iSlot == ACCOUNT_LOADOUT_POSITION_ACCOUNT2
-		|| iSlot == ACCOUNT_LOADOUT_POSITION_ACCOUNT3;
 }
 
 inline bool IsValidItemSlot( int iSlot )
