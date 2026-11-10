@@ -14,7 +14,6 @@
 #include "clientmode_tf.h"
 
 using namespace vgui;
-using namespace GCSDK;
 
 bool BSteamIDIsPlayingTF2( const CSteamID& steamID )
 {

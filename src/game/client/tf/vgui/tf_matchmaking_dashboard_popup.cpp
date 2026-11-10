@@ -18,7 +18,6 @@
 #include "tf_matchmaking_dashboard_parent_manager.h"
 
 using namespace vgui;
-using namespace GCSDK;
 
 ConVar tf_mm_dashboard_spew_enabled( "tf_mm_dashboard_spew_enabled", "0", FCVAR_ARCHIVE );
 #define MMDashboardSpew(...)																		\

@@ -14,7 +14,6 @@
 #include "tf_matchmaking_dashboard_parent_manager.h"
 
 using namespace vgui;
-using namespace GCSDK;
 
 
 CTFDashboardNotification::CTFDashboardNotification( ENotificationType eType,

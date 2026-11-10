@@ -23,6 +23,9 @@ char* strptime(const char *s, const char *format, struct tm *tm);
 class CSTime;
 
 // Invalid time values
+const unsigned int k_nSecondsPerDay = 60 * 60 * 24;
+const int k_cSecondsPerWeek = 60 * 60 * 24 * 7;
+
 const RTime32 k_RTime32Nil = 0;
 // time values between Nil and MinValid are available for special constants
 const RTime32 k_RTime32MinValid = 10;

@@ -25,7 +25,6 @@
 #include "tf_matchmaking_dashboard_explanations.h"
 
 using namespace vgui;
-using namespace GCSDK;
 
 extern ConVar tf_mm_next_map_vote_time;
 ConVar tf_mm_dashboard_slide_panel_step( "tf_mm_dashboard_slide_panel_step", "20", FCVAR_ARCHIVE );

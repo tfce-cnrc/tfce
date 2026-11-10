@@ -509,6 +509,44 @@ void ClearNonInheritedFields( ::google::protobuf::Message* pMsgPrefab )
 	}
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Returns whether the given singular field holds the same value in both messages
+//-----------------------------------------------------------------------------
+static bool BProtoBufFieldsEqual( const google::protobuf::Message& msgA,
+								  const google::protobuf::Message& msgB,
+								  const google::protobuf::FieldDescriptor* pField )
+{
+	const google::protobuf::Reflection* pReflectionA = msgA.GetReflection();
+	const google::protobuf::Reflection* pReflectionB = msgB.GetReflection();
+
+	switch ( pField->cpp_type() )
+	{
+	case google::protobuf::FieldDescriptor::CPPTYPE_INT32:
+		return pReflectionA->GetInt32( msgA, pField ) == pReflectionB->GetInt32( msgB, pField );
+	case google::protobuf::FieldDescriptor::CPPTYPE_INT64:
+		return pReflectionA->GetInt64( msgA, pField ) == pReflectionB->GetInt64( msgB, pField );
+	case google::protobuf::FieldDescriptor::CPPTYPE_UINT32:
+		return pReflectionA->GetUInt32( msgA, pField ) == pReflectionB->GetUInt32( msgB, pField );
+	case google::protobuf::FieldDescriptor::CPPTYPE_UINT64:
+		return pReflectionA->GetUInt64( msgA, pField ) == pReflectionB->GetUInt64( msgB, pField );
+	case google::protobuf::FieldDescriptor::CPPTYPE_DOUBLE:
+		return pReflectionA->GetDouble( msgA, pField ) == pReflectionB->GetDouble( msgB, pField );
+	case google::protobuf::FieldDescriptor::CPPTYPE_FLOAT:
+		return pReflectionA->GetFloat( msgA, pField ) == pReflectionB->GetFloat( msgB, pField );
+	case google::protobuf::FieldDescriptor::CPPTYPE_BOOL:
+		return pReflectionA->GetBool( msgA, pField ) == pReflectionB->GetBool( msgB, pField );
+	case google::protobuf::FieldDescriptor::CPPTYPE_ENUM:
+		return pReflectionA->GetEnum( msgA, pField )->number() == pReflectionB->GetEnum( msgB, pField )->number();
+	case google::protobuf::FieldDescriptor::CPPTYPE_STRING:
+		return pReflectionA->GetString( msgA, pField ) == pReflectionB->GetString( msgB, pField );
+	case google::protobuf::FieldDescriptor::CPPTYPE_MESSAGE:
+		return pReflectionA->GetMessage( msgA, pField ).SerializeAsString() == pReflectionB->GetMessage( msgB, pField ).SerializeAsString();
+	}
+
+	Assert( !"Unhandled protobuf field type" );
+	return false;
+}
+
 int GetRepeatedIndexForInheritedMessage( const google::protobuf::Message* pMsgToSearch,
 											const google::protobuf::Message* pMsgToInherit,
 											const google::protobuf::FieldDescriptor* pField )
@@ -527,9 +565,7 @@ int GetRepeatedIndexForInheritedMessage( const google::protobuf::Message* pMsgTo
 	{
 		const google::protobuf::Message* pMsgSearchRepeatedMessage = &pReflection->GetRepeatedMessage( *pMsgToSearch, pField, i );
 
-		// If we're both not less than each other, then we're equal.  
-		if ( !GCSDK::IsProtoBufFieldLess( *pMsgToInherit, *pMsgSearchRepeatedMessage, pKeyField, pKeyField ) &&
-			 !GCSDK::IsProtoBufFieldLess( *pMsgSearchRepeatedMessage, *pMsgToInherit, pKeyField, pKeyField ) )
+		if ( BProtoBufFieldsEqual( *pMsgToInherit, *pMsgSearchRepeatedMessage, pKeyField ) )
 		{
 			// If we're equal, then THIS is the matching message that we want to merge with.
 			return i;

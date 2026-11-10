@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 #include "tier1/KeyValues.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "econ_item_system.h"
 #include "econ_item_inventory.h"
 #include "game_item_schema.h"

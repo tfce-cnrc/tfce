@@ -10,7 +10,7 @@
 #include "tier3/tier3.h"
 #include "econ_item_system.h"
 #include "econ_item.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "shareddefs.h"
 #include "filesystem.h"
 #include "econ_item_description.h"				// only for CSteamAccountIDAttributeCollector
@@ -28,14 +28,12 @@
 #endif
 
 #if defined(TF_CLIENT_DLL) || defined(TF_DLL)
-#include "tf_gcmessages.h"
 #endif
 
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-using namespace GCSDK;
 
 #ifdef _DEBUG
 ConVar item_inventory_debug( "item_inventory_debug", "0", FCVAR_REPLICATED | FCVAR_CHEAT );

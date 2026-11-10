@@ -10,8 +10,13 @@
 #pragma once
 #endif
 
-#include "gcsdk/gcclientsdk.h"
-#include "base_gcmessages.pb.h"
+#include "tier0/vprof.h"
+#include "tier1/utlmap.h"
+#include "tier1/utlstring.h"
+#include "tier1/utlbuffer.h"
+#include "tier1/fmtstr.h"
+#include "steam/steam_api.h"
+#include "econ_item_data.h"
 
 #include "econ_item_constants.h"
 #include "econ_item_interface.h"

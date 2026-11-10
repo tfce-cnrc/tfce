@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "game_item_schema.h"
 #include "econ_item.h"
 

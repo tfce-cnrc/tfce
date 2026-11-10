@@ -21,7 +21,7 @@
 #ifdef CLIENT_DLL
 #include "c_tf_player.h"
 #include "c_func_capture_zone.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 
 #define CCaptureZone C_CaptureZone
 #else

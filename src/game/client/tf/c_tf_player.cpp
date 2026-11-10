@@ -79,8 +79,7 @@
 // for rescue ranger
 #include "materialsystem/imaterialproxy.h"
 
-#include "gcsdk/gcclientsdk.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "rtime.h"
 #include "networkstringtable_clientdll.h"
 #include "replay/ireplaymanager.h"
@@ -136,7 +135,6 @@
 #include "tier0/memdbgon.h"
 
 
-using namespace GCSDK;
 
 static_assert( TEAM_UNASSIGNED == 0, "If this assert fires, update the assert and the enum in ctexturecompositor.cpp which specifies team colors" );
 static_assert( TF_TEAM_RED == 2, "If this assert fires, update the assert and the enum in ctexturecompositor.cpp which specifies team colors" );

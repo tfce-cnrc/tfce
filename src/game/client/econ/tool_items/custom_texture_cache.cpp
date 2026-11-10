@@ -8,7 +8,7 @@
 #include "checksum_md5.h"
 #include "imageutils.h"
 #include "toolframework_client.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "econ_item_inventory.h"
 #if defined( TF_CLIENT_DLL )
 #include "tf_dropped_weapon.h"

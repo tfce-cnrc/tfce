@@ -4,7 +4,7 @@
 //
 //=============================================================================
 
-#include "stdafx.h"
+#include "cbase.h"
 #ifdef POSIX
 #include <sys/time.h>
 #else
@@ -250,7 +250,7 @@ void CRTime::UpdateRealTime()
 	if ( sm_nTimeCur < nTimePrev )
 	{
 		// time can go backwards sometimes if clock sync adjusts system time; warn when this happens
-		EmitInfo( SPEW_SYSTEM_MISC, SPEW_ALWAYS, LOG_ALWAYS, "Warning: system time went backward by %d seconds\n", ( nTimePrev - sm_nTimeCur ) );
+		Warning( "System time went backward by %d seconds\n", ( nTimePrev - sm_nTimeCur ) );
 	}
 
 	// update our time from file time once per second
@@ -288,7 +288,7 @@ void CRTime::SetSystemClock( RTime32 rTime32Current )
 	FILETIME fileTime;
 	SYSTEMTIME systemTime = {0};
 	// convert from seconds since 1/1/1970 to filetime (100 nanoseconds since 1/1/1601) with this magic formula courtesy of MSDN
-    uint64 ulTmp = ( ( (uint64) rTime32Current ) * 10 * k_nMillion ) + 116444736000000000;
+    uint64 ulTmp = ( ( (uint64) rTime32Current ) * 10 * 1000000 ) + 116444736000000000;
 	fileTime.dwLowDateTime = (DWORD) ulTmp;
     fileTime.dwHighDateTime = ulTmp >> 32;
 

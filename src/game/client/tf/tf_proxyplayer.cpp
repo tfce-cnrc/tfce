@@ -12,7 +12,7 @@
 #include "materialsystem/itexture.h"
 #include "pixelwriter.h"
 #include "toolframework_client.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "tf_item_inventory.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

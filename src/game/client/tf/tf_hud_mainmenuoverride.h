@@ -24,14 +24,12 @@
 #include "tf_gamestats_shared.h"
 #include "tf_controls.h"
 #include "item_model_panel.h"
-#include "gcsdk/gcclientsdk.h"
 
 
 #include "mute_player_dialog.h"
 #include "GameEventListener.h"
 
 using namespace vgui;
-using namespace GCSDK;
 
 class CExButton;
 class HTML;

@@ -12,7 +12,6 @@
 #include "clientmode_tf.h"
 
 using namespace vgui;
-using namespace GCSDK;
 
 CExplanationPopup* ShowDashboardExplanation( const char* pszExplanation )
 {

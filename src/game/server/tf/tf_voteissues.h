@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "vote_controller.h"
 #include "GameEventListener.h"
 

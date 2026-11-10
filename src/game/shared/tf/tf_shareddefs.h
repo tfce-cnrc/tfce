@@ -12,6 +12,7 @@
 
 #include "shareddefs.h"
 #include "mp_shareddefs.h"
+#include "steam/steamclientpublic.h"
 
 // Using MAP_DEBUG mode?
 #ifdef MAP_DEBUG

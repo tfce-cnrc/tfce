@@ -30,17 +30,14 @@
 #else
 #include "tf_player.h"
 #endif
-#include "gcsdk/gcclientsdk.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "tf_gamerules.h"
-#include "tf_gcmessages.h"
 #include "econ_item.h"
 #include "game_item_schema.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-using namespace GCSDK;
 
 #define LOCAL_LOADOUT_FILE		"cfg/loadout.txt"
 

@@ -11,12 +11,9 @@
 #include "tf_gamerules.h"
 #include "tf_statsummary.h"
 #include "rtime.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "econ_notifications.h"
-#include "econ_gcmessages.h"
 #include "econ_item_inventory.h"
-#include "gcsdk/gcclient.h"
-#include "gcsdk/gcclientjob.h"
 #include "econ_item_system.h"
 #include <vgui_controls/AnimationController.h>
 #include <vgui_controls/ScrollBarSlider.h>

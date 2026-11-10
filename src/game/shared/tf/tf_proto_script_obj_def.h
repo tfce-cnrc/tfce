@@ -11,7 +11,6 @@
 #pragma once
 #endif
 
-#include "gcsdk/protobufsharedobject.h"
 #include "tf_proto_def_messages.h"
 #include <google/protobuf/text_format.h>
 

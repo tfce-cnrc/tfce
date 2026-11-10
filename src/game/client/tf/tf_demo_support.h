@@ -60,9 +60,16 @@ private:
 	float m_flLastKill;
 	float m_flScreenshotTime;
 	FileHandle_t m_hGlobalEventList;
-	GCSDK::CWebAPIResponse m_DemoSpecificEventList;
-	GCSDK::CWebAPIValues *m_pRoot;
-	GCSDK::CWebAPIValues *m_pChildArray;
+	// Events recorded for the current demo, written to its .json file when recording ends
+	struct SDemoEvent
+	{
+		const char *m_pszName;
+		CUtlString m_strValue;
+		int m_nTick;
+	};
+	void WriteDemoEventsJSON( CUtlBuffer &buffer ) const;
+	bool m_bLoggingDemoEvents;
+	CUtlVector< SDemoEvent > m_vecDemoEvents;
 	bool m_bAlreadyAutoRecordedOnce;
 	float m_flNextRecordStartCheckTime;
 	bool m_bFirstEvent;

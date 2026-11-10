@@ -689,8 +689,6 @@ public:
 
 	bool HaveStopWatchWinner( void ) { return m_bStopWatchWinner; }
 
-	int GetGameTeamForGCTeam( TF_GC_TEAM nGCTeam );
-	TF_GC_TEAM GetGCTeamForGameTeam( int nGameTeam );
 
 	enum ENextMapVotingState
 	{

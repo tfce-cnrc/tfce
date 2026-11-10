@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include <filesystem.h>
 #include "ienginevgui.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "tf_mouseforwardingpanel.h"
 #include "c_tf_gamestats.h"
 #include "tf_hud_mainmenuoverride.h"

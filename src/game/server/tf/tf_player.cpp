@@ -74,8 +74,7 @@
 #include "tf_item_powerup_bottle.h"
 #include "nav_mesh/tf_nav_mesh.h"
 #include "tier0/vprof.h"
-#include "econ_gcmessages.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "tf_obj_sentrygun.h"
 #include "tf_weapon_shovel.h"
 #include "bot/tf_bot.h"
@@ -109,7 +108,6 @@
 #include "tf_weapon_passtime_gun.h"
 #include "player_resource.h"
 #include "tf_player_resource.h"
-#include "gcsdk/gcclient_sharedobjectcache.h"
 
 #include "entity_currencypack.h"
 #include "tf_mann_vs_machine_stats.h"

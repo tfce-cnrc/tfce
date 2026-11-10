@@ -25,7 +25,7 @@
 #include "filesystem.h" // for temp passtime local stats logging
 #include "passtime_convars.h"
 
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "rtime.h"
 #include "team_train_watcher.h"
 

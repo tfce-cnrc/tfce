@@ -15,7 +15,7 @@
 #include "inetchannelinfo.h"
 #include "tf_gamestats.h"
 
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "player_vs_environment/tf_population_manager.h"
 #include "tf_mann_vs_machine_stats.h"
 #include "tf_objective_resource.h"

@@ -4,15 +4,13 @@
 //	Project Script
 //-----------------------------------------------------------------------------
 
-$Include "$SRCDIR\gcsdk\gcsdk_game_include.vpc"
-$Include "$SRCDIR\game\shared\base_gcmessages_include.vpc"
-$Include "$SRCDIR\game\shared\econ_gcmessages_include.vpc"
+$Include "$SRCDIR\game\shared\econ_item_data_include.vpc"
 
 $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\game\shared\econ;$SRCDIR\gcsdk\steamextra;.\econ"
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\game\shared\econ;.\econ"
 		$PreprocessorDefinitions		"$BASE;USES_ECON_ITEMS"
 	}
 
@@ -46,12 +44,14 @@ $Project
 			$File	"$SRCDIR\game\shared\econ\econ_entity_creation.h"
 			$File	"$SRCDIR\game\shared\econ\econ_item_inventory.cpp"
 			$File	"$SRCDIR\game\shared\econ\econ_item_inventory.h"
-			$File	"$SRCDIR\game\shared\econ\econ_gcmessages.h"
 			$File	"$SRCDIR\game\shared\econ\econ_wearable.cpp"
 			$File	"$SRCDIR\game\shared\econ\econ_wearable.h"
 			$File	"$SRCDIR\game\shared\econ\econ_holidays.cpp"
 			$File	"$SRCDIR\game\shared\econ\econ_holidays.h"
 			$File	"$SRCDIR\game\shared\econ\econ_item.cpp"
+			$File	"$SRCDIR\game\shared\rtime.cpp"
+			$File	"$SRCDIR\game\shared\rtime.h"
+			$File	"$SRCDIR\game\shared\murmurhash3.cpp"
 			$File	"$SRCDIR\game\shared\econ\econ_item.h"
 			$File	"$SRCDIR\game\shared\econ\econ_item_preset.h"
 			$File	"$SRCDIR\game\shared\econ\econ_item_constants.cpp"
