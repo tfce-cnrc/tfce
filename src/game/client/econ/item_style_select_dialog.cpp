@@ -17,7 +17,6 @@
 #include "tf_controls.h"
 #include "econ_gcmessages.h"
 #include "econ_ui.h"
-#include "gc_clientsystem.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>

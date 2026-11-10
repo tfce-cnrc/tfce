@@ -10,6 +10,7 @@
 //
 //=============================================================================
 #include "cbase.h"
+#include "netadr.h"
 #include "hud.h"
 #include "clientmode_tf.h"
 #include "cdll_client_int.h"
@@ -76,9 +77,7 @@
 
 #include "econ_gcmessages.h"
 
-#include "gc_clientsystem.h"
 #include "tf_gcmessages.h"
-#include "tf_gc_client.h"
 
 #include "debugoverlay_shared.h"
 

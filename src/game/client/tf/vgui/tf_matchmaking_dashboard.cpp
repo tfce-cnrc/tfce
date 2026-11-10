@@ -6,6 +6,7 @@
 
 
 #include "cbase.h"
+#include "econ/confirm_dialog.h"
 #include "tf_shareddefs.h"
 #include "tf_matchmaking_dashboard.h"
 #include "tf_gamerules.h"
@@ -13,7 +14,6 @@
 #include "vgui/IInput.h"
 #include "clientmode_tf.h"
 #include "tf_hud_disconnect_prompt.h"
-#include "tf_gc_client.h"
 #include <vgui/ISurface.h>
 #include "vgui_avatarimage.h"
 #include "tf_hud_mainmenuoverride.h"

@@ -39,7 +39,6 @@
 #include "c_tf_player.h"
 #include "econ_notifications.h"
 #include "confirm_dialog.h"
-#include "gc_clientsystem.h"
 #include "tf_gamerules.h"
 #include "c_playerresource.h"
 #include "c_tf_objective_resource.h"

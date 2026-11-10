@@ -4,6 +4,7 @@
 // Michael Booth, April 2011
 
 #include "cbase.h"
+#include "GameEventListener.h"
 
 #include "tf_population_manager.h"
 #include "tf_team.h"
@@ -16,7 +17,6 @@
 #include "econ_wearable.h"
 #include "tf_upgrades.h"
 #include "tf_item_powerup_bottle.h"
-#include "tf_gc_server.h"
 #include "vote_controller.h"
 #include "tf_gamestats.h"
 #include "tf_gamerules.h"

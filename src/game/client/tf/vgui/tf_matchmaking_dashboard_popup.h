@@ -14,7 +14,7 @@
 #include <vgui_controls/EditablePanel.h>
 #include "tf_controls.h"
 #include <vgui_controls/PHandle.h>
-#include "local_steam_shared_object_listener.h"
+#include "GameEventListener.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Popup that goes underneath the dashboard and displays anything

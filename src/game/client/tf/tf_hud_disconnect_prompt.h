@@ -12,7 +12,6 @@
 #endif
 
 #include "confirm_dialog.h"
-#include "tf_gc_client.h"
 
 enum eDisconnectReason
 {

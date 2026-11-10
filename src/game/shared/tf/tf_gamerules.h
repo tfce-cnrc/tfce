@@ -1728,6 +1728,10 @@ public:
 };
 
 void ApplyProjectileImpulseToPhysicsProp( CBaseEntity *pTarget, const Vector &vecDir, const Vector &vecPos, float flScale = 1.0f );
+
+// Enforces the MvM player count requirements and keeps sv_visiblemaxplayers in
+// sync with the defender team size. Called every server frame.
+void TF_UpdateMvMVisibleMaxPlayers();
 #endif
 
 #endif // TF_GAMERULES_H

@@ -17,12 +17,11 @@
 
 #ifdef CLIENT_DLL
 #include <igameevents.h>
-#include "econ_game_account_client.h"
 #include "ienginevgui.h"
 #include "econ_ui.h"
 #include "econ/econ_item_preset.h"
 #include "econ/confirm_dialog.h"
-#include "tf_notification.h"
+#include "clientsteamcontext.h"
 #else
 #include "props_shared.h"
 #include "basemultiplayerplayer.h"
@@ -30,9 +29,6 @@
 
 #if defined(TF_CLIENT_DLL) || defined(TF_DLL)
 #include "tf_gcmessages.h"
-#include "tf_duel_summary.h"
-#include "econ_contribution.h"
-#include "tf_player_info.h"
 #endif
 
 
@@ -123,8 +119,8 @@ CInventoryManager::CInventoryManager( void )
 #ifdef CLIENT_DLL
 	m_pkvItemClientAckFile = NULL;
 	m_bClientAckDirty = false;
-	m_iPredictedDiscards = 0;
 	m_flNextLoadPresetChange = 0.0f;
+	m_bLoggedOnToSteam = false;
 #endif
 }
 
@@ -231,18 +227,8 @@ bool CInventoryManager::LoadPreset( equipped_class_t unClass, equipped_preset_t 
 	if ( !IsPresetIndexValid( unPreset ) )
 		return false;
 
-	if ( !GetLocalInventory()->GetSOC() )
-		return false;
-
-	if ( m_flNextLoadPresetChange > gpGlobals->realtime )
-	{
-		Msg( "Loadout change denied. Changing presets too quickly.\n" );
-		return false;
-	}
-
-	m_flNextLoadPresetChange = gpGlobals->realtime + 0.5f;
-
-	return true;
+	// Presets are stored by the game-specific inventory manager
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -287,40 +273,6 @@ bool CInventoryManager::Init( void )
 void CInventoryManager::PostInit( void )
 {
 	ItemSystem()->PostInit();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CInventoryManager::PreInitGC()
-{
-	REG_SHARED_OBJECT_SUBCLASS( CEconItem );
-	
-#if defined (CLIENT_DLL)
-	REG_SHARED_OBJECT_SUBCLASS( CEconGameAccountClient );
-	REG_SHARED_OBJECT_SUBCLASS( CEconItemPerClassPresetData );
-	REG_SHARED_OBJECT_SUBCLASS( CTFNotification );
-#endif
-
-#if defined(TF_CLIENT_DLL) || defined(TF_DLL)
-	REG_SHARED_OBJECT_SUBCLASS( CTFDuelSummary );
-	REG_SHARED_OBJECT_SUBCLASS( CTFMapContribution );
-	REG_SHARED_OBJECT_SUBCLASS( CTFPlayerInfo );
-#endif
-
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CInventoryManager::PostInitGC()
-{
-#ifdef CLIENT_DLL
-	// The client immediately loads the local player's inventory
-	UpdateLocalInventory();
-#endif
 }
 
 
@@ -455,58 +407,6 @@ void CInventoryManager::RemovePendingRequest( CSteamID *pSteamID )
 
 #ifdef CLIENT_DLL
 //-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CInventoryManager::DropItem( itemid_t iItemID )
-{
-	static CSchemaAttributeDefHandle pAttrDef_NoDelete( "cannot delete" );
-
-	// Double check that this item can be delete
-	CEconItemView *pItem = GetLocalInventory()->GetInventoryItemByItemID( iItemID );
-	if ( !pItem || !pAttrDef_NoDelete || pItem->FindAttribute( pAttrDef_NoDelete ) )
-	{
-		return;
-	}
-
-	// Keep track of how many items we've discarded, but haven't received responses for.
-	m_iPredictedDiscards++;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Delete any items we can't find static data for. This can happen when we're testing
-//			internally, and then remove an item. Shouldn't ever happen in the wild.
-//-----------------------------------------------------------------------------
-int	CInventoryManager::DeleteUnknowns( CPlayerInventory *pInventory )
-{
-	// We need to manually walk the main inventory's SOC, because unknown items won't be in the inventory
-	GCSDK::CGCClientSharedObjectCache *pSOC = pInventory->GetSOC();
-	if ( pSOC )
-	{
-		int iBadItems = 0;
-		CGCClientSharedObjectTypeCache *pTypeCache = pSOC->FindTypeCache( CEconItem::k_nTypeID );
-		if( pTypeCache )
-		{
-			for( uint32 unItem = 0; unItem < pTypeCache->GetCount(); unItem++ )
-			{
-				CEconItem *pItem = (CEconItem *)pTypeCache->GetObject( unItem );
-				if ( pItem )
-				{
-					CEconItemDefinition *pData = ItemSystem()->GetStaticDataForItemByDefIndex( pItem->GetDefinitionIndex() );
-					if ( !pData )
-					{
-						DropItem( pItem->GetItemID() );
-						iBadItems++;
-					}
-				}
-			}
-		}
-		return iBadItems;
-	}		
-
-	return 0;
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: Tries to move the specified item into the player's backpack.
 //			FAILS if the backpack is full. Returns false in that case.
 //-----------------------------------------------------------------------------
@@ -569,10 +469,6 @@ bool CInventoryManager::SetItemBackpackPosition( CEconItemView *pItem, uint32 iP
 
 	//Warning("Moved item %llu to backpack slot: %d\n", pItem->GetItemID(), iPosition );
 
-	uint32 iBackendPosition = bForceUnequip ? 0 : pItem->GetInventoryPosition();
-	SetBackpackPosition( &iBackendPosition, iPosition );
-	UpdateInventoryPosition( pInventory, pItem->GetItemID(), iBackendPosition );
-
 	m_PredictedFilledSlots.AddToTail( iPosition );
 	return true;
 }
@@ -599,60 +495,17 @@ void CInventoryManager::MoveItemToBackpackPosition( CEconItemView *pItem, int iB
 
 
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CInventoryManager::UpdateInventoryPosition( CPlayerInventory *pInventory, uint64 ulItemID, uint32 unNewInventoryPos )
-{
-	if ( !pInventory->GetInventoryItemByItemID( ulItemID ) )
-	{
-		Warning("Attempt to update inventory position failure: %s.\n", "could not find matching item ID");
-		return;
-	}
-	if ( !pInventory->GetSOCDataForItem( ulItemID ) )
-	{
-		Warning("Attempt to update inventory position failure: %s\n", "could not find SOC data for item");
-		return;
-	}
-
-	// In the incredibly rare case where the GC crashed while sorting our backpack, we won't have gotten
-	// a k_EMsgGCBackpackSortFinished message. Assume that if we're requesting a manual move of an item, we're not sorting anymore.
-
-	// TF has multiple ways of using the inventory position bits. For all inventory positions moving forward, assume
-	// they're in the new format.
-#if defined(TF_CLIENT_DLL) || defined(TF_DLL)
-	if ( unNewInventoryPos != 0 )
-	{
-		unNewInventoryPos |= kBackendPosition_NewFormat;
-	}
-#endif // defined(TF_CLIENT_DLL) || defined(TF_DLL)
-}
-
 void CInventoryManager::Update( float frametime )
 {
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CInventoryManager::UpdateInventoryEquippedState( CPlayerInventory *pInventory, uint64 ulItemID, equipped_class_t unClass, equipped_slot_t unSlot )
-{
-	// passing in INVALID_ITEM_ID means "unequip from this slot"
-	if ( ulItemID != INVALID_ITEM_ID )
+	// The local player's inventory belongs to whoever is logged on to Steam, so
+	// (re)load it whenever we become logged on.
+	bool bLoggedOn = ClientSteamContext().BLoggedOn();
+	if ( bLoggedOn && !m_bLoggedOnToSteam )
 	{
-		if ( !pInventory->GetInventoryItemByItemID( ulItemID ) )
-		{
-			//Warning("Attempt to update equipped state failure: %s.\n", "could not find matching item ID");
-			return;
-		}
-		if ( !pInventory->GetSOCDataForItem( ulItemID ) )
-		{
-			//Warning("Attempt to update equipped state failure: %s\n", "could not find SOC data for item");
-			return;
-		}
+		UpdateLocalInventory();
 	}
+	m_bLoggedOnToSteam = bLoggedOn;
 }
-
 
 //-----------------------------------------------------------------------------
 // Purpose: Client Acknowledges an item and moves it in to the backpack
@@ -965,7 +818,6 @@ CPlayerInventory::CPlayerInventory( void )
 	m_bGotItemsFromSteam = false;
 	m_iPendingRequests = 0;
 	m_aInventoryItems.Purge();
-	m_pSOCache = NULL;
 }
 
 //-----------------------------------------------------------------------------
@@ -997,7 +849,6 @@ CPlayerInventory::~CPlayerInventory()
 void CPlayerInventory::SOClear()
 {
 	m_vecListeners.Purge();
-	m_pSOCache = NULL;
 	m_bGotItemsFromSteam = false;
 }
 
@@ -1090,7 +941,7 @@ void CPlayerInventory::RequestInventory( CSteamID pSteamID )
 	m_bGotItemsFromSteam = true;
 }
 
-void CPlayerInventory::AddListener( GCSDK::ISharedObjectListener *pListener )
+void CPlayerInventory::AddListener( IInventoryUpdateListener *pListener )
 {
 	Assert( m_OwnerID.IsValid() );
 	if ( m_vecListeners.Find( pListener ) < 0 )
@@ -1100,7 +951,7 @@ void CPlayerInventory::AddListener( GCSDK::ISharedObjectListener *pListener )
 }
 
 
-void CPlayerInventory::RemoveListener( GCSDK::ISharedObjectListener *pListener )
+void CPlayerInventory::RemoveListener( IInventoryUpdateListener *pListener )
 {
 	m_vecListeners.FindAndFastRemove( pListener );
 }
@@ -1112,7 +963,7 @@ void CPlayerInventory::NotifyListeners()
 {
 	FOR_EACH_VEC( m_vecListeners, i )
 	{
-		m_vecListeners[i]->SOCacheSubscribed( m_OwnerID, GCSDK::eSOCacheEvent_Subscribed );
+		m_vecListeners[i]->InventoryUpdated( NULL );
 	}
 
 	SendInventoryUpdateEvent();
@@ -1129,269 +980,6 @@ void AddToMapVec( MapType& mapVec, const CEconItemView* pItem, KeyType key )
 	mapVec[ idx ].AddToTail( pItem->GetItemID() );
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: Helper function to add a new item for a econ item
-//-----------------------------------------------------------------------------
-bool CPlayerInventory::AddEconItem( CEconItem * pItem, bool bUpdateAckFile, bool bWriteAckFile, bool bCheckForNewItems )
-{
-	CEconItemView newItem;
-	if( !FilloutItemFromEconItem( &newItem, pItem ) )
-	{
-		return false;
-	}
-
-	int iIdx = m_aInventoryItems.Insert( newItem );
-
-	DirtyItemHandles();
-
-	ItemHasBeenUpdated( &m_aInventoryItems[iIdx], bUpdateAckFile, bWriteAckFile );
-
-#ifdef CLIENT_DLL
-
-	// Update map of item defs to items
-	AddToMapVec( m_mapItemDefsToItems, &m_aInventoryItems[iIdx], newItem.GetItemDefIndex() );
-
-	// Update map of paintkits to items
-	uint32 nPaintkitDefindex = 0;
-	if ( GetPaintKitDefIndex( &newItem, &nPaintkitDefindex ) )
-	{
-		AddToMapVec( m_mapPaintkitsToItems, &m_aInventoryItems[iIdx], nPaintkitDefindex );
-	}
-
-	if ( bCheckForNewItems && InventoryManager()->GetLocalInventory() == this )
-	{
-		bool bNotify = IsUnacknowledged( pItem->GetInventoryToken() );
-		// ignore Halloween drops
-		bNotify &= pItem->GetOrigin() != kEconItemOrigin_HalloweenDrop;
-		// only notify for specific reasons
-		unacknowledged_item_inventory_positions_t reason = GetUnacknowledgedReason( pItem->GetInventoryToken() );
-		switch ( reason )
-		{
-			case UNACK_ITEM_UNKNOWN:
-			case UNACK_ITEM_DROPPED:
-			case UNACK_ITEM_SUPPORT:
-			case UNACK_ITEM_EARNED:
-			case UNACK_ITEM_REFUNDED:
-			case UNACK_ITEM_COLLECTION_REWARD:
-			case UNACK_ITEM_TRADED:
-			case UNACK_ITEM_GIFTED:
-			case UNACK_ITEM_QUEST_LOANER:
-			case UNACK_ITEM_CYOA_BLOOD_MONEY_PURCHASE:
-			case UNACK_ITEM_VIRAL_COMPETITIVE_BETA_PASS_SPREAD:
-				break;
-			default:
-				bNotify = false;
-				break;
-		}
-
-		if ( bNotify && !pItem->GetItemDefinition()->IsHidden() )
-		{
-			OnHasNewItems();
-		}		
-	}
-#endif
-	return true;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Creates a script item and associates it with this econ item
-//-----------------------------------------------------------------------------
-void CPlayerInventory::SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent )
-{
-	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
-
-	if( pObject->GetTypeID() != CEconItem::k_nTypeID )
-		return;
-	Assert( steamIDOwner == m_OwnerID );
-	if ( steamIDOwner != m_OwnerID )
-		return;
-
-	// We shouldn't get these notifications unless we're subscribed, right?
-	if ( m_pSOCache == NULL)
-	{
-		Assert( m_pSOCache );
-		return;
-	}
-
-	// Don't bother unless it's an incremental notification.
-	// For mass updates, we'll do everything more efficiently in one place
-	if ( eEvent != GCSDK::eSOCacheEvent_Incremental )
-	{
-		Assert( eEvent == GCSDK::eSOCacheEvent_Subscribed || eEvent == GCSDK::eSOCacheEvent_Resubscribed || eEvent == GCSDK::eSOCacheEvent_ListenerAdded );
-		return;
-	}
-
-	CEconItem *pItem = (CEconItem *)pObject;
-	AddEconItem( pItem, true, true, true );
-	SendInventoryUpdateEvent();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Updates the script item associated with this econ item
-//-----------------------------------------------------------------------------
-void CPlayerInventory::SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent )
-{
-	if( pObject->GetTypeID() != CEconItem::k_nTypeID )
-		return;
-	Assert( steamIDOwner == m_OwnerID );
-	if ( steamIDOwner != m_OwnerID )
-		return;
-
-	// We shouldn't get these notifications unless we're subscribed, right?
-	if ( m_pSOCache == NULL)
-	{
-		Assert( m_pSOCache );
-		return;
-	}
-
-	// Don't bother unless it's an incremental notification.
-	// For mass updates, we'll do everything more efficiently in one place
-	if ( eEvent != GCSDK::eSOCacheEvent_Incremental )
-	{
-		Assert( eEvent == GCSDK::eSOCacheEvent_Subscribed || eEvent == GCSDK::eSOCacheEvent_Resubscribed );
-		return;
-	}
-
-	CEconItem *pEconItem = (CEconItem *)pObject;
-
-	bool bChanged = false;
-	CEconItemView *pScriptItem = GetInventoryItemByItemID( pEconItem->GetItemID() );
-	if ( pScriptItem )
-	{
-		if ( FilloutItemFromEconItem( pScriptItem, pEconItem ) )
-		{
-			ItemHasBeenUpdated( pScriptItem, false, false );
-		}
-
-		bChanged = true;
-	}
-	else
-	{
-		// The item isn't in this inventory right now. But it may need to be 
-		// after the update, so try adding it and see if the inventory wants it.
-		bChanged = AddEconItem( pEconItem, false, false, false );
-	}
-
-	if ( bChanged )
-	{
-		ResortInventory();
-
-		DirtyItemHandles();
-
-		SendInventoryUpdateEvent();
-#ifdef _DEBUG
-		if ( item_inventory_debug.GetBool() )
-		{
-			DumpInventoryToConsole( true );
-		}
-#endif
-	}
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Removes the script item associated with this econ item
-//-----------------------------------------------------------------------------
-void CPlayerInventory::SODestroyed( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent )
-{
-	if( pObject->GetTypeID() != CEconItem::k_nTypeID )
-		return;
-	Assert( steamIDOwner == m_OwnerID );
-	if ( steamIDOwner != m_OwnerID )
-		return;
-
-	// We shouldn't get these notifications unless we're subscribed, right?
-	if ( m_pSOCache == NULL)
-	{
-		Assert( m_pSOCache );
-		return;
-	}
-
-	// Don't bother unless it's an incremental notification.
-	// For mass updates, we'll do everything more efficiently in one place
-	if ( eEvent != GCSDK::eSOCacheEvent_Incremental )
-	{
-		Assert( eEvent == GCSDK::eSOCacheEvent_Subscribed || eEvent == GCSDK::eSOCacheEvent_Resubscribed );
-		return;
-	}
-
-	CEconItem *pEconItem = (CEconItem *)pObject;
-	RemoveItem( pEconItem->GetItemID() );
-
-#ifdef CLIENT_DLL
-	InventoryManager()->OnItemDeleted( this );
-#endif
-
-	SendInventoryUpdateEvent();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: This is our initial notification that this cache has been received
-//			from the server.
-//-----------------------------------------------------------------------------
-void CPlayerInventory::SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent )
-{
-	// Make sure we expect notifications about this guy
-	Assert( steamIDOwner == m_OwnerID );
-	if ( steamIDOwner != m_OwnerID )
-		return;
-
-	#ifdef _DEBUG
-		Msg("CPlayerInventory::SOCacheSubscribed\n");
-	#endif
-
-	// Clear our old inventory
-	m_aInventoryItems.Purge();
-
-	DirtyItemHandles();
-
-	// Locate the cache that was just subscribed to
-	m_pSOCache = GCClientSystem()->GetSOCache( m_OwnerID );
-	if ( m_pSOCache == NULL )
-	{
-		Assert( m_pSOCache != NULL );
-		return;
-	}
-
-	// add all the items already in the inventory
-	CSharedObjectTypeCache *pTypeCache = m_pSOCache->FindTypeCache( CEconItem::k_nTypeID );
-	if( pTypeCache )
-	{
-		for( uint32 unItem = 0; unItem < pTypeCache->GetCount(); unItem++ )
-		{
-			CEconItem *pItem = (CEconItem *)pTypeCache->GetObject( unItem );
-			AddEconItem(pItem, true, false, true );
-		}
-	}
-
-	m_bGotItemsFromSteam = true;
-
-#ifdef CLIENT_DLL
-	if ( InventoryManager()->GetLocalInventory() == this )
-	{
-		// Only validate the local player inventory
-		ValidateInventoryPositions();
-
-		// tell the entire client that we're ready to look at items
-		CInventoryManager::SendItemSystemConnectedEvent();
-	}
-#endif
-
-	ResortInventory();
-
-#ifdef CLIENT_DLL
-	// Now that we've read all the items in, write out the ack file (only if we're the local inventory)
-	if ( InventoryManager()->GetLocalInventory() == this )
-	{
-		InventoryManager()->CleanAckFile();
-		InventoryManager()->SaveAckFile();
-	}
-#endif
-}
-
 bool CInventoryManager::IsValidPlayerClass( equipped_class_t unClass )
 {
 	const bool bResult = ItemSystem()->GetItemSchema()->IsValidClass( unClass );
@@ -1404,12 +992,6 @@ bool CInventoryManager::IsValidPlayerClass( equipped_class_t unClass )
 //-----------------------------------------------------------------------------
 void CPlayerInventory::ValidateInventoryPositions( void )
 {
-#ifdef TF2
-	if ( engine->GetAppID() == 520 )
-	{
-		TFInventoryManager()->DeleteUnknowns( this );
-	}
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1428,19 +1010,6 @@ void CPlayerInventory::ItemHasBeenUpdated( CEconItemView *pItem, bool bUpdateAck
 	}
 #endif
 }
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-void CPlayerInventory::SOCacheUnsubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent )
-{
-	m_pSOCache = NULL;
-	m_bGotItemsFromSteam = false;
-	m_aInventoryItems.Purge();
-
-	DirtyItemHandles();
-}
-
 
 //-----------------------------------------------------------------------------
 // Purpose: On the client this sends the "inventory_updated" event. On the server
@@ -1462,60 +1031,6 @@ void CPlayerInventory::SendInventoryUpdateEvent()
 
 
 //-----------------------------------------------------------------------------
-// Purpose: Fills out all the fields in the script item based on what's in the
-//			econ item
-//-----------------------------------------------------------------------------
-bool CPlayerInventory::FilloutItemFromEconItem( CEconItemView *pScriptItem, CEconItem *pEconItem )
-{
-	// We need to detect the case where items have been updated & moved bags / positions.
-	uint32 iOldPos = pScriptItem->GetInventoryPosition();
-	bool bWasInThisBag = ItemShouldBeIncluded( iOldPos );
-
-	// Ignore items that this inventory doesn't care about
-	if ( !ItemShouldBeIncluded( pEconItem->GetInventoryToken() ) )
-	{
-		// The item has been moved out of this bag. Ensure our derived inventory classes know.
-		if ( bWasInThisBag )
-		{
-			// We need to update it before it's removed.
-			ItemHasBeenUpdated( pScriptItem, false, false );
-
-			RemoveItem( pEconItem->GetItemID() );
-		}
-
-		return false;
-	}
-
-	pScriptItem->Init( pEconItem->GetDefinitionIndex(), pEconItem->GetItemLevel(), pEconItem->GetAccountID() );
-	if ( !pScriptItem->IsValid() )
-		return false;
-
-	pScriptItem->SetItemID( pEconItem->GetItemID() );
-
-	pScriptItem->SetInventoryPosition( pEconItem->GetInventoryToken() );
-	OnItemChangedPosition( pScriptItem, iOldPos );
-
-#if BUILD_ITEM_NAME_AND_DESC
-	// Precache account names if we have any. We do this way in advance of any code that might
-	// use it (ie., description text building) so that by the time we try that we already have
-	// the data setup.
-	//
-	// We don't worry about yielding here because this inventory code only runs on game
-	// clients/servers, not the GC.
-	CSteamAccountIDAttributeCollector AccountIDCollector;
-	pEconItem->IterateAttributes( &AccountIDCollector );
-
-	FOR_EACH_VEC( AccountIDCollector.GetAccountIDs(), i )
-	{
-		InventoryManager()->PersonaName_Precache( (AccountIDCollector.GetAccountIDs())[i] );
-	}
-#endif
-
-	return true;
-}
-
-
-//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 void CPlayerInventory::DumpInventoryToConsole( bool bRoot )
@@ -1527,7 +1042,6 @@ void CPlayerInventory::DumpInventoryToConsole( bool bRoot )
 #else
 		Msg("(SERVER) Inventory for account (%d):\n", m_OwnerID.GetAccountID() );
 #endif
-		Msg("  Version: %llu:\n", m_pSOCache ? m_pSOCache->GetVersion() : -1 );
 	}
 
 	int iCount = m_aInventoryItems.Count();
@@ -1706,40 +1220,6 @@ void CPlayerInventory::DirtyItemHandles()
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Get the item object cache data for the specified item
-//-----------------------------------------------------------------------------
-CEconItem	*CPlayerInventory::GetSOCDataForItem( itemid_t iItemID ) 
-{ 
-	if ( !m_pSOCache )
-		return NULL;
-
-	CEconItem soIndex;
-	soIndex.SetItemID( iItemID );
-	return (CEconItem *)m_pSOCache->FindSharedObject( soIndex );
-}
-
-#if defined (_DEBUG) && defined(CLIENT_DLL)
-CON_COMMAND_F( item_deleteall, "WARNING: Removes all of the items in your inventory.", FCVAR_CHEAT )
-{
-	CPlayerInventory *pInventory = InventoryManager()->GetLocalInventory();
-	if ( !pInventory )
-		return;
-
-	int iCount = pInventory->GetItemCount();
-	for ( int i = 0; i < iCount; i++ )
-	{
-		CEconItemView *pItem = pInventory->GetItem(i);
-		if ( pItem )
-		{
-			InventoryManager()->DropItem( pItem->GetItemID() );
-		}
-	}
-
-	InventoryManager()->UpdateLocalInventory();
-}
-#endif
-
-//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 void CEconItemViewHandle::SetItem( CEconItemView* pItem )
@@ -1785,99 +1265,6 @@ CEconItemView* CEconItemViewHandle::Get() const
 	}
 
 	return m_pItem;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Unsubscribe us from future updates
-//-----------------------------------------------------------------------------
-CEconItemHandle::~CEconItemHandle()
-{
-	UnsubscribeFromSOEvents();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Save a pointer to the item and register us for SOCache events
-//-----------------------------------------------------------------------------
-void CEconItemHandle::SetItem( CEconItem* pItem )
-{
-	UnsubscribeFromSOEvents();
-
-	m_pItem = NULL;
-	m_iItemID = INVALID_ITEM_ID;
-
-	if ( pItem )
-	{
-		auto* pInv = InventoryManager()->GetInventoryForAccount( pItem->GetAccountID() );
-		if ( pInv )
-		{
-			m_OwnerSteamID.SetFromUint64( pInv->GetOwner().ConvertToUint64() );
-			GCClientSystem()->GetGCClient()->AddSOCacheListener( m_OwnerSteamID, this );
-		}
-
-		m_pItem = pItem;
-		m_iItemID = pItem->GetID();
-	}
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Check if out item got deleted.  If it did, mark our pointer as NULL
-//			so future dereferences will get NULL instead of a stale pointer.
-//-----------------------------------------------------------------------------
-void CEconItemHandle::SODestroyed( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent )
-{ 
-	if( pObject->GetTypeID() != CEconItem::k_nTypeID || m_pItem == NULL )
-		return;
-
-	const CEconItem *pItem = (CEconItem *)pObject;
-
-	if ( m_iItemID == pItem->GetID() )
-	{
-		UnsubscribeFromSOEvents();
-		m_pItem = NULL;
-		m_iItemID = INVALID_ITEM_ID;
-	}
-}
-
-void CEconItemHandle::SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent )
-{
-	if( pObject->GetTypeID() != CEconItem::k_nTypeID )
-		return;
-	
-	CEconItem *pItem = (CEconItem *)pObject;
-
-	if ( m_iItemID == pItem->GetID() )
-	{
-		SetItem( pItem );
-	}
-}
-
-void CEconItemHandle::SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent )
-{
-	if ( pObject->GetTypeID() != CEconItem::k_nTypeID )
-		return;
-
-	CEconItem *pItem = (CEconItem *)pObject;
-
-	if ( m_iItemID == pItem->GetID() )
-	{
-		SetItem( pItem );
-	}
-}
-
-void CEconItemHandle::SOCacheUnsubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent )
-{
-	UnsubscribeFromSOEvents();
-}
-
-void CEconItemHandle::UnsubscribeFromSOEvents()
-{
-	if ( m_OwnerSteamID.GetAccountID() != 0 )
-	{
-		GCClientSystem()->GetGCClient()->RemoveSOCacheListener( m_OwnerSteamID, this );
-	}
 }
 
 

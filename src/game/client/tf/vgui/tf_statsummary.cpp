@@ -28,7 +28,6 @@
 #include <convar.h>
 #include "fmtstr.h"
 #include "tf_gamerules.h"
-#include "tf_gc_client.h"
 
 using namespace vgui;
 

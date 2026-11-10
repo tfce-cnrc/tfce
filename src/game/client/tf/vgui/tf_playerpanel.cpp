@@ -32,7 +32,6 @@
 #include "tf_gamerules.h"
 #include "tf_playerpanel.h"
 
-#include "tf_gc_client.h"
 
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>

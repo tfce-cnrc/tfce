@@ -20,7 +20,6 @@
 	#include "iclientmode.h"
 	#include <vgui_controls/AnimationController.h>
 	#include "econ_notifications.h"
-	#include "gc_clientsystem.h"
 	#include "tf_logic_halloween_2014.h"
 	#include "tf_hud_itemeffectmeter.h"
 	#include "dlight.h"

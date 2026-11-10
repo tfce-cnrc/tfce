@@ -13,7 +13,6 @@
 #include "tf_objective_resource.h"
 #include "eventqueue.h"
 #include "tf_tank_boss.h"
-#include "tf_gc_server.h"
 #include "tf_gamerules.h"
 #include "etwprof.h"
 #include "team_control_point_master.h"

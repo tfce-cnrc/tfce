@@ -29,7 +29,6 @@
 #include "tf_tips.h"
 #include "econ_ui.h"
 #include "econ_item_preset.h"
-#include "gc_clientsystem.h"
 #include "tf_hud_statpanel.h"
 #include "tf_mann_vs_machine_stats.h"
 #include "c_tf_playerresource.h"
@@ -1836,8 +1835,7 @@ bool CHudUpgradePanel::QuickEquipBottle( void )
 	if ( !pPlayerInventory )
 		return false;
 
-	GCSDK::CGCClientSharedObjectCache *pSOCache = pPlayerInventory->GetSOC();
-	if ( !pSOCache )
+	if ( !pPlayerInventory->RetrievedInventoryFromSteam() )
 		return false;
 
 	int nClass = m_hPlayer->GetPlayerClass()->GetClassIndex();

@@ -14,11 +14,11 @@
 #include <vgui_controls/EditablePanel.h>
 #include "tf_controls.h"
 #include <vgui_controls/PHandle.h>
-#include "local_steam_shared_object_listener.h"
 #include "tf_matchmaking_dashboard_side_panel.h"
 #include "vgui_controls/PHandle.h"
 #include "econ_notifications.h"
 #include "tf_matchmaking_dashboard_notification.h"
+#include "GameEventListener.h"
 
 namespace vgui
 {

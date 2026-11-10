@@ -14,7 +14,6 @@
 
 #include <vgui_controls/EditablePanel.h>
 #include "tf_controls.h"
-#include "tf_gc_client.h"
 
 enum EStackSide_t
 {

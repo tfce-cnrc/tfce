@@ -20,10 +20,6 @@
 
 
 class IEconItemInterface;
-namespace GCSDK
-{
-	class CSharedObjectTypeCache;
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: Generate a description block for an IEconItemInterface. What the
@@ -223,10 +219,7 @@ private:
 	virtual void Generate_Bundle( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	virtual void Generate_GiftedBy( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 #ifdef PROJECT_TF
-	virtual void Generate_DuelingMedal( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
-	virtual void Generate_MapContributor( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	virtual void Generate_MapStampBundleTooltip( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
-	virtual void Generate_FriendlyHat( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	virtual void Generate_SaxxyAwardDesc( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 	virtual void Generate_DynamicRecipe( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem );
 #endif // PROJECT_TF
@@ -250,13 +243,6 @@ private:
 	void YieldingFillOutAccountPersonaName( const CLocalizationProvider *pLocalizationProvider, uint32 unAccountID );
 	const locchar_t *FindAccountPersonaName( uint32 unAccountID ) const;
 
-	void YieldingFillOutAccountTypeCache( uint32 unAccountID, int nClassID );
-	GCSDK::CSharedObjectTypeCache *FindAccountTypeCache( uint32 unAccountID, int nClassID ) const;
-
-	// Defined in source file -- not meant for external access.
-	template < typename T >
-	const T *FindAccountTypeCacheSingleton( uint32 unAccountID, int nClassID ) const;
-
 	// Precache data.
 	struct steam_account_persona_name_t
 	{
@@ -265,15 +251,6 @@ private:
 	};
 
 	CUtlVector<steam_account_persona_name_t> vecPersonaNames;
-
-	struct steam_account_type_cache_t
-	{
-		uint32							unAccountID;
-		int								nClassID;
-		GCSDK::CSharedObjectTypeCache  *pTypeCache;
-	};
-
-	CUtlVector<steam_account_type_cache_t> vecTypeCaches;
 
 	bool m_bUnknownPlayer;
 	bool m_bIsToolTip;

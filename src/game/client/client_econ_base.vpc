@@ -70,8 +70,6 @@ $Project
 			$File	"$SRCDIR\game\shared\econ\econ_paintkit.h"
 			
 			
-			$File	"$SRCDIR\game\shared\gc_clientsystem.h"
-			$File	"$SRCDIR\game\shared\gc_clientsystem.cpp"
 
 			$File	"$SRCDIR\game\shared\econ\localization_provider.cpp"
 			$File	"$SRCDIR\game\shared\econ\localization_provider.h"
@@ -94,8 +92,6 @@ $Project
 			$File	"econ\econ_controls.h"
 			$File	"econ\econ_notifications.cpp"
 			$File	"econ\econ_notifications.h"
-			$File	"econ\local_steam_shared_object_listener.cpp"
-			$File	"econ\local_steam_shared_object_listener.h"
 			
 			// Temp UI to allow you to test
 			

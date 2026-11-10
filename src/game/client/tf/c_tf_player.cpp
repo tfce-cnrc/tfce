@@ -84,7 +84,6 @@
 #include "rtime.h"
 #include "networkstringtable_clientdll.h"
 #include "replay/ireplaymanager.h"
-#include "gc_clientsystem.h"
 #include "c_entitydissolve.h"
 #include "tf_viewmodel.h"
 #include "player_vs_environment/c_tf_upgrades.h"

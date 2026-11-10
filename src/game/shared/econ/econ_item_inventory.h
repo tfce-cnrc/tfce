@@ -16,7 +16,6 @@
 #include "econ_item_view.h"
 #include "UtlSortVector.h"
 #include "econ_gcmessages.h"
-#include "gc_clientsystem.h"
 
 #if !defined(NO_STEAM)
 #include "steam/steam_api.h"
@@ -41,18 +40,10 @@ public:
 };
 
 // A class that wants notifications when an inventory is updated
-class IInventoryUpdateListener : public GCSDK::ISharedObjectListener
+class IInventoryUpdateListener
 {
 public:
 	virtual void InventoryUpdated( CPlayerInventory *pInventory ) = 0;
-
-	virtual void SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { InventoryUpdated( NULL ); }
-	virtual void PreSOUpdate( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { /* do nothing */ }
-	virtual void SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { /* do nothing */ }
-	virtual void PostSOUpdate( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { InventoryUpdated( NULL ); }
-	virtual void SODestroyed( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { InventoryUpdated( NULL ); }
-	virtual void SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { InventoryUpdated( NULL ); }
-	virtual void SOCacheUnsubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { InventoryUpdated( NULL ); }
 };
 
 //-----------------------------------------------------------------------------
@@ -60,7 +51,7 @@ public:
 //		On the client, the inventory manager contains an instance of this for the local player.
 //		On the server, each player contains an instance of this.
 //-----------------------------------------------------------------------------
-class CPlayerInventory : public GCSDK::ISharedObjectListener
+class CPlayerInventory
 {
 	DECLARE_CLASS_NOBASE( CPlayerInventory );
 public:
@@ -82,12 +73,8 @@ public:
 
 	virtual CEconItemView	*GetItemInLoadout( int iClass, int iSlot ) { AssertMsg( 0, "Implement me!" ); return NULL; }
 	
-	// Get the item object cache data for the specified item
-	CEconItem			*GetSOCDataForItem( itemid_t iItemID );
-	GCSDK::CGCClientSharedObjectCache	*GetSOC( void ) { return m_pSOCache; }
-
-	// tells the GC systems to forget about this listener
-	void				RemoveListener( GCSDK::ISharedObjectListener *pListener );
+	// Stops sending inventory updates to this listener
+	void				RemoveListener( IInventoryUpdateListener *pListener );
 
 	// Tells listeners and the client UI that the inventory contents changed
 	void				NotifyListeners();
@@ -138,21 +125,11 @@ protected:
 	// Inventory updating, called by the Inventory Manager only. If you want an inventory updated,
 	// use the SteamRequestX functions in CInventoryManager.
 	void				RequestInventory( CSteamID pSteamID );
-	void				AddListener( GCSDK::ISharedObjectListener *pListener );
-	virtual bool		AddEconItem( CEconItem * pItem, bool bUpdateAckFile, bool bWriteAckFile, bool bCheckForNewItems );
+	void				AddListener( IInventoryUpdateListener *pListener );
 	virtual void		RemoveItem( itemid_t iItemID );
-	bool				FilloutItemFromEconItem( CEconItemView *pScriptItem, CEconItem *pEconItem );
 	void				SendInventoryUpdateEvent();
 	virtual void		OnHasNewItems() {}
 	virtual void		OnItemChangedPosition( CEconItemView *pItem, uint32 iOldPos ) { return; }
-
-	virtual void		SOCreated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void		PreSOUpdate( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { /* do nothing */ }
-	virtual void		SOUpdated( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void		PostSOUpdate( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE { /* do nothing */ }
-	virtual void		SODestroyed( const CSteamID & steamIDOwner, const GCSDK::CSharedObject *pObject, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void		SOCacheSubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
-	virtual void		SOCacheUnsubscribed( const CSteamID & steamIDOwner, GCSDK::ESOCacheEvent eEvent ) OVERRIDE;
 
 	void				ResortInventory( void ) { m_aInventoryItems.RedoSort( true ); }
 	virtual void		ValidateInventoryPositions( void );
@@ -179,9 +156,7 @@ protected:
 	int			m_iPendingRequests;
 	bool		m_bGotItemsFromSteam;
 
-	GCSDK::CGCClientSharedObjectCache	  *m_pSOCache;
-
-	CUtlVector<GCSDK::ISharedObjectListener *> m_vecListeners;
+	CUtlVector<IInventoryUpdateListener *> m_vecListeners;
 
 	CUtlVector< CEconItemViewHandle* > m_vecItemHandles;
 
@@ -202,13 +177,6 @@ public:
 	// NOTE: This fires off a request to Steam. The data will not be filled out immediately.
 	void SteamRequestInventory( CPlayerInventory *pInventory, CSteamID pSteamID, IInventoryUpdateListener *pListener = NULL );
 
-	void PreInitGC();
-	void PostInitGC();
-
-#ifdef CLIENT_DLL
-	void	DropItem( itemid_t iItemID );
-	int		DeleteUnknowns( CPlayerInventory *pInventory );
-#endif
 
 public:
 	//-----------------------------------------------------------------------
@@ -245,8 +213,7 @@ public:
 	// Is the given preset index valid?
 	bool				IsPresetIndexValid( equipped_preset_t unPreset );
 
-	// Equip all items for the given class and preset (all the work is done on the GC -- this just
-	// sends the message up)
+	// Equip all items for the given class and preset
 	virtual bool		LoadPreset( equipped_class_t unClass, equipped_preset_t unPreset );
 
 	//-----------------------------------------------------------------------
@@ -258,11 +225,6 @@ public:
 	//-----------------------------------------------------------------------
 	virtual void				UpdateLocalInventory( void );
 	virtual CPlayerInventory	*GetLocalInventory( void ) { return NULL; }
-
-	// The local inventory is used to track discards & responses to. We need to
-	// make a decision about inventory space right after sending a delete request,
-	// so we predict the request will work.
-	void				OnItemDeleted( CPlayerInventory *pInventory ) { if ( pInventory == GetLocalInventory() ) m_iPredictedDiscards--; }
 
 	virtual void		PersonaName_Precache( uint32 unAccountID );
 	virtual const char *PersonaName_Get( uint32 unAccountID );
@@ -283,9 +245,7 @@ public:
 	void				PredictedBackpackPosFilled( int iBackpackPos ) { m_PredictedFilledSlots.FindAndRemove( iBackpackPos ); }
 
 	// Tell the backend to move an item to a specified backend position
-	virtual void		UpdateInventoryPosition( CPlayerInventory *pInventory, uint64 ulItemID, uint32 unNewInventoryPos );
 
-	virtual void		UpdateInventoryEquippedState( CPlayerInventory *pInventory, uint64 ulItemID, equipped_class_t unClass, equipped_slot_t unSlot );
 
 
 	//-----------------------------------------------------------------------
@@ -363,8 +323,8 @@ protected:
 	bool			IsValidPlayerClass( equipped_class_t unClass );
 
 #ifdef CLIENT_DLL
-	// Keep track of the number of items we've tried to discard, but haven't recieved responses on
-	int			m_iPredictedDiscards;
+	// Whether Steam reported us as logged on last frame
+	bool		m_bLoggedOnToSteam;
 
 	typedef CUtlMap< uint32, CUtlString, int > tPersonaNamesByAccountID;
 	tPersonaNamesByAccountID m_mapPersonaNamesCache;

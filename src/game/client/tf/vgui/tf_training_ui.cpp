@@ -9,7 +9,6 @@
 #include "ienginevgui.h"
 #include "tf_gcmessages.h"
 #include "tf_mouseforwardingpanel.h"
-#include "gc_clientsystem.h"
 #include "c_tf_gamestats.h"
 #include "tf_hud_mainmenuoverride.h"
 #include "tf_gamerules.h"

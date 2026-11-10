@@ -24,13 +24,12 @@
 #include "materialsystem/itexture.h"
 #include "tier3/mdlutils.h"
 #include "tf_item_schema_network.h"
+#include "econ/confirm_dialog.h"
 
-#include "tf_gc_client.h"
 
 #else
 #include "tf_player.h"
 #endif
-#include "gc_clientsystem.h"
 #include "econ_game_account_client.h"
 #include "gcsdk/gcclientsdk.h"
 #include "econ_gcmessages.h"

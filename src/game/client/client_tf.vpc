@@ -730,14 +730,6 @@ $Project "Client (TF)"
 				$File	"$SRCDIR\game\shared\tf\tf_upgrades_shared.cpp"
 				$File	"$SRCDIR\game\shared\tf\tf_upgrades_shared.h"
 			}
-
-			$Folder	"Matchmaking"
-			{
-				$File	"$SRCDIR\game\client\tf\tf_gc_client.cpp"
-				$File	"$SRCDIR\game\client\tf\tf_gc_client.h"
-				$File	"$SRCDIR\game\shared\tf\tf_gc_shared.h"
-				$File	"$SRCDIR\game\shared\tf\tf_gc_shared.cpp"
-			}
 		}
 
 		$Folder	"game_controls"

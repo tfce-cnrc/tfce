@@ -31,7 +31,6 @@
 #include "tf_mann_vs_machine_stats.h"
 #include "tf_gamerules.h"
 #include "tf_hud_mann_vs_machine_stats.h"
-#include "tf_gc_client.h"
 
 class CTFParticlePanel;
 

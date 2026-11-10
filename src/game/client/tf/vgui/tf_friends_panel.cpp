@@ -6,7 +6,6 @@
 
 
 #include "cbase.h"
-#include "tf_gc_client.h"
 #include "tf_friends_panel.h"
 #include "vgui_avatarimage.h"
 #include "vgui_controls/Menu.h"

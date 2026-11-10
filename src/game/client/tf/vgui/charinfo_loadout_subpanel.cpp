@@ -16,7 +16,6 @@
 #include "c_tf_objective_resource.h"
 #include "tf_gamerules.h"
 #include "tf_item_inventory.h"
-#include "gc_clientsystem.h"
 #include "tf_item_system.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
