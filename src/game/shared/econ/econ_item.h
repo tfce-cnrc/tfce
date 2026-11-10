@@ -1,6 +1,6 @@
 //========= Copyright Valve Corporation, All rights reserved. ============//
 //
-// Purpose: CEconItem, a shared object for econ items
+// Purpose: CEconItem, the full data of an econ item
 //
 //=============================================================================
 
@@ -22,13 +22,7 @@
 #define ENABLE_TYPED_ATTRIBUTE_PARANOIA		1
 
 
-namespace GCSDK
-{
-	class CColumnSet;
-};
-
 class CEconItem;
-class CSOEconItem;
 class CEconItemCustomData;
 class CEconSessionItemAudit;
 
@@ -250,12 +244,10 @@ template < typename T >	uint32 WrapDeprecatedUntypedEconItemAttribute( T tValue 
 template < typename TAttribInMemoryType >
 schema_attribute_stat_bucket_t ISchemaAttributeTypeBase<TAttribInMemoryType>::s_InstanceStats;
 
-class CEconItem : public GCSDK::CSharedObject, public CMaterialOverrideContainer< IEconItemInterface >
+class CEconItem : public CMaterialOverrideContainer< IEconItemInterface >
 {
 
 public:
-	typedef GCSDK::CSharedObject BaseClass;
-
 	struct attribute_t
 	{
 		attrib_definition_index_t m_unDefinitionIndex;			// stored as ints here for memory efficiency on the GC
@@ -273,9 +265,6 @@ public:
 		equipped_slot_t m_unEquippedSlot;
 	};
 
-
-	const static int k_nTypeID = k_EEconTypeItem;
-	virtual int GetTypeID() const { return k_nTypeID; }
 
 	CEconItem();
 	CEconItem( const CEconItem& rhs );
@@ -471,19 +460,7 @@ public:
 
 
 
-	// these are overridden to handle attributes
-	virtual bool BParseFromMessage( const CUtlBuffer &buffer ) OVERRIDE;
-	virtual bool BParseFromMessage( const std::string &buffer ) OVERRIDE;
-	virtual bool BUpdateFromNetwork( const CSharedObject & objUpdate ) OVERRIDE;
-
-
-	virtual bool BIsKeyLess( const CSharedObject & soRHS ) const ;
-	virtual void Copy( const CSharedObject & soRHS );
-	virtual void Dump() const;
-	virtual CUtlString GetDebugString() const OVERRIDE;
-
-	void SerializeToProtoBufItem( CSOEconItem &msgItem ) const;
-	void DeserializeFromProtoBufItem( const CSOEconItem &msgItem );
+	CUtlString GetDebugString() const;
 
 
 	// Return the ID of the interior item, regardless of if it is loaded.
@@ -503,13 +480,7 @@ protected:
 	// Call this when the appearance of this item changes (ex. paintkit, style, festive). This will
 	// cause the icon to be lazily re-evaluated (ie. so that changing the style will change the icon)
 	void DirtyIconURL() { m_pszLargeIcon = NULL; m_pszSmallIcon = NULL; } 
-	// CSharedObject
-	// adapted from CSchemaSharedObject
-	void GetDirtyColumnSet( const CUtlVector< int > &fields, GCSDK::CColumnSet &cs ) const;
-
 	void EnsureCustomDataExists();
-	
-	bool BYieldingLoadInteriorItem();	
 
 	void OnTransferredOwnership();
 
@@ -622,9 +593,5 @@ template < typename TAttribInMemoryType >
 	pTargetItem->SetDynamicAttributeValue( pAttrDef, GetTypedValueContentsFromEconAttributeValue( value ) );
 }
 
-
-void YieldingAddAuditRecord( GCSDK::CSQLAccess *sqlAccess, CEconItem *pItem, uint32 unOwnerID, EItemAction eAction, uint32 unData );
-void YieldingAddAuditRecord( GCSDK::CSQLAccess *sqlAccess, uint64 ulItemID, uint32 unOwnerID, EItemAction eAction, uint32 unData );
-bool YieldingAddItemToDatabase( CEconItem *pItem, const CSteamID & steamID, EItemAction eAction, uint32 unData );
 
 #endif // ECONITEM_H

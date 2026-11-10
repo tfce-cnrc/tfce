@@ -42,7 +42,6 @@
 
 class CEconItemSchema;
 class CEconItem;
-class CEconSharedObjectCache;
 
 union attribute_data_union_t
 {
