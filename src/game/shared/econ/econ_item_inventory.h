@@ -15,11 +15,10 @@
 #include "gamestringpool.h"
 #include "econ_item_view.h"
 #include "UtlSortVector.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 
 #if !defined(NO_STEAM)
 #include "steam/steam_api.h"
-#include "gcsdk/gcclientsdk.h"
 #endif // NO_STEAM
 
 

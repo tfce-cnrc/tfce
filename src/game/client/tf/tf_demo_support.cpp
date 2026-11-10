@@ -6,7 +6,6 @@
 
 #include "cbase.h"
 #include "filesystem.h"
-#include "gcsdk/webapi_response.h"
 #include "c_tf_player.h"
 #include "tf_weapon_medigun.h"
 #include "tf_demo_support.h"
@@ -77,10 +76,7 @@ CTFDemoSupport::CTFDemoSupport() : CAutoGameSystemPerFrame( "CTFDemoSupport" )
 	m_flLastKill = -1.f;
 	m_bRecording = false;
 	m_hGlobalEventList = FILESYSTEM_INVALID_HANDLE;
-	m_DemoSpecificEventList.Clear();
-	m_DemoSpecificEventList.SetStatusCode( k_EHTTPStatusCode200OK );
-	m_pRoot = NULL;
-	m_pChildArray = NULL;
+	m_bLoggingDemoEvents = false;
 	m_flScreenshotTime = -1.f;
 	m_bAlreadyAutoRecordedOnce = false;
 	m_flNextRecordStartCheckTime = -1.f;
@@ -294,12 +290,12 @@ void CTFDemoSupport::LogEvent( EDemoEventType eType, int nValue /* = 0 */, const
 			ptm->tm_year + 1900, ptm->tm_mon + 1, ptm->tm_mday, ptm->tm_hour, ptm->tm_min, g_aDemoEventNames[eType], szArg, m_szFilename, nTickCount );
 	}
 
-	if ( m_pChildArray )
+	if ( m_bLoggingDemoEvents )
 	{
-		GCSDK::CWebAPIValues *pChildObject = m_pChildArray->AddChildObjectToArray();
-		pChildObject->CreateChildObject( "name" )->SetStringValue( g_aDemoEventNames[eType] );
-		pChildObject->CreateChildObject( "value" )->SetStringValue( szArg );
-		pChildObject->CreateChildObject( "tick" )->SetInt32Value( nTickCount );
+		SDemoEvent &demoEvent = m_vecDemoEvents[ m_vecDemoEvents.AddToTail() ];
+		demoEvent.m_pszName = g_aDemoEventNames[eType];
+		demoEvent.m_strValue = szArg;
+		demoEvent.m_nTick = nTickCount;
 		m_bHasAtLeastOneEvent = true;
 	}
 
@@ -502,11 +498,8 @@ bool CTFDemoSupport::StartRecording( void )
 	m_hGlobalEventList = g_pFullFileSystem->Open( szGobalFile, "at", "GAME" );
 	m_bFirstEvent = true;
 
-	m_DemoSpecificEventList.Clear();
-	m_DemoSpecificEventList.SetStatusCode( k_EHTTPStatusCode200OK );
-	m_pRoot = m_DemoSpecificEventList.CreateRootValue( "summary" );
-	m_DemoSpecificEventList.SetJSONAnonymousRootNode( true );
-	m_pChildArray = m_pRoot->CreateChildArray( "events", "event" );
+	m_vecDemoEvents.Purge();
+	m_bLoggingDemoEvents = true;
 
 	m_bRecording = true;
 	m_bAlreadyAutoRecordedOnce = true;
@@ -586,15 +579,72 @@ void CTFDemoSupport::StopRecording( bool bFromEngine /* = false */ )
 			V_sprintf_safe( szTempFilename, "%s.json", m_szFolderAndFilename );
 
 			CUtlBuffer buffer( 0, 0, CUtlBuffer::TEXT_BUFFER | CUtlBuffer::EXTERNAL_GROWABLE );
-			m_DemoSpecificEventList.BEmitFormattedOutput( GCSDK::k_EWebAPIOutputFormat_JSON, buffer, 0 );
+			WriteDemoEventsJSON( buffer );
 			g_pFullFileSystem->WriteFile( szTempFilename, "GAME", buffer );
 		}
 	}
 
-	m_DemoSpecificEventList.Clear();
-	m_pRoot = NULL;
-	m_pChildArray = NULL;
+	m_vecDemoEvents.Purge();
+	m_bLoggingDemoEvents = false;
 	m_bHasAtLeastOneEvent = false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Writes a string as a quoted, escaped JSON string
+//-----------------------------------------------------------------------------
+static void PutJSONString( CUtlBuffer &buffer, const char *pszString )
+{
+	buffer.PutChar( '"' );
+	for ( const char *pch = pszString; *pch; pch++ )
+	{
+		unsigned char ch = (unsigned char)*pch;
+		switch ( ch )
+		{
+		case '"':	buffer.PutString( "\\\"" ); break;
+		case '\\':	buffer.PutString( "\\\\" ); break;
+		case '\n':	buffer.PutString( "\\n" ); break;
+		case '\r':	buffer.PutString( "\\r" ); break;
+		case '\t':	buffer.PutString( "\\t" ); break;
+		default:
+			if ( ch < 0x20 )
+			{
+				buffer.Printf( "\\u%04x", ch );
+			}
+			else
+			{
+				buffer.PutChar( ch );
+			}
+			break;
+		}
+	}
+	buffer.PutChar( '"' );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Writes the recorded events in the same layout demo tools already read
+//-----------------------------------------------------------------------------
+void CTFDemoSupport::WriteDemoEventsJSON( CUtlBuffer &buffer ) const
+{
+	buffer.PutString( "{\n\t\"events\": [\n" );
+
+	FOR_EACH_VEC( m_vecDemoEvents, i )
+	{
+		const SDemoEvent &demoEvent = m_vecDemoEvents[i];
+
+		buffer.PutString( "\t\t{\n\t\t\t\"name\": " );
+		PutJSONString( buffer, demoEvent.m_pszName );
+		buffer.PutString( ",\n\t\t\t\"value\": " );
+		PutJSONString( buffer, demoEvent.m_strValue.Get() );
+		buffer.Printf( ",\n\t\t\t\"tick\": %d\n\t\t}", demoEvent.m_nTick );
+		buffer.PutString( i < m_vecDemoEvents.Count() - 1 ? ",\n" : "\n" );
+	}
+
+	if ( m_vecDemoEvents.Count() == 0 )
+	{
+		buffer.PutString( "\n" );
+	}
+
+	buffer.PutString( "\t]\n\t\n}" );
 }
 
 

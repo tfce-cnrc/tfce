@@ -33,7 +33,7 @@
 #include "merasmus_behavior/merasmus_teleport.h"
 
 #include "rtime.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 
 #include "tf_fx.h"
 

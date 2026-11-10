@@ -11,7 +11,7 @@
 #include "econ_item_inventory.h"
 
 #include "rtime.h"
-#include "econ_gcmessages.h"
+#include "econ_item_data.h"
 #include "gamestringpool.h"
 
 // For localization
@@ -30,7 +30,6 @@
 #endif
 
 #if defined(TF_CLIENT_DLL)
-#include "tf_gcmessages.h"
 #include "c_tf_player.h"
 
 static ConVar tf_hide_custom_decals( "tf_hide_custom_decals", "0", FCVAR_ARCHIVE );

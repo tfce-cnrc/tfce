@@ -24,6 +24,7 @@
 #include "KeyValues.h"
 #include "tier1/utldict.h"
 #include "tier1/utlhashmaplarge.h"
+#include "steam/steamclientpublic.h"
 #include "econ_item_constants.h"
 
 #include "item_selection_criteria.h"

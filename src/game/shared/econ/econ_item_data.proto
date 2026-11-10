@@ -1,0 +1,80 @@
+// Protobuf messages used to store item data and attribute values
+
+option optimize_for = SPEED;
+option cc_generic_services = false;
+
+//
+// Item selection criteria
+//
+message CSOItemCriteriaCondition
+{
+	optional int32		op = 1;
+	optional string		field = 2;
+	optional bool		required = 3;
+	optional float		float_value = 4;
+	optional string		string_value = 5;
+}
+
+message CSOItemCriteria
+{
+	optional uint32		item_level = 1;
+	optional int32		item_quality = 2;
+
+	optional bool		item_level_set = 3;
+	optional bool		item_quality_set = 4;
+	optional uint32		initial_inventory = 5;
+	optional uint32		initial_quantity = 6;
+	optional bool		ignore_enabled_flag = 8;
+
+	repeated CSOItemCriteriaCondition	conditions = 9;
+
+	optional bool		recent_only = 10;
+	optional string		tags = 11;
+	optional string		equip_regions = 12;
+}
+
+//
+// Attribute value types
+//
+message CAttribute_String
+{
+	optional string value = 1;
+}
+
+message CAttribute_DynamicRecipeComponent
+{
+	optional uint32 def_index = 1;
+	optional uint32 item_quality = 2;
+	optional uint32 component_flags = 3;
+	optional string attributes_string = 4;
+	optional uint32 num_required = 5;
+	optional uint32 num_fulfilled = 6;
+}
+
+message CAttribute_ItemSlotCriteria
+{
+	optional string tags = 1;
+}
+
+message CAttribute_WorldItemPlacement
+{
+	optional uint64 original_item_id = 1;
+	optional float pos_x = 2;
+	optional float pos_y = 3;
+	optional float pos_z = 4;
+	optional float ang_x = 5;
+	optional float ang_y = 6;
+	optional float ang_z = 7;
+}
+
+//
+// Vote kick reasons
+//
+enum TFVoteKickReason
+{
+	TFVoteKickReason_Invalid  = -1;
+	TFVoteKickReason_Other    = 0;
+	TFVoteKickReason_Cheating = 1;
+	TFVoteKickReason_Idle     = 2;
+	TFVoteKickReason_Scamming = 3;
+}

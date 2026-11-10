@@ -27,7 +27,7 @@
 #include "vgui_avatarimage.h"
 #include "item_model_panel.h"
 #include "c_playerresource.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 #include "tf_mann_vs_machine_stats.h"
 #include "tf_gamerules.h"
 #include "tf_hud_mann_vs_machine_stats.h"

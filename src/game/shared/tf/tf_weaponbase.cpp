@@ -13,9 +13,7 @@
 #include "econ_item_system.h"
 #include "activitylist.h"
 
-#include "gcsdk/gcmsg.h"
-#include "econ_gcmessages.h"
-#include "tf_gcmessages.h"
+#include "econ_item_data.h"
 
 #include "tf_weapon_wrench.h"
 

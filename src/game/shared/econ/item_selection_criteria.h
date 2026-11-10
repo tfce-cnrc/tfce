@@ -39,7 +39,6 @@ enum EItemCriteriaOperator
 
 
 EItemCriteriaOperator EItemCriteriaOperatorFromName( const char *pch );
-const char *PchNameFromEItemCriteriaOperator( int eItemCriteriaOperator );
 
 class CEconItemSchema;
 class CEconItemDefinition;
