@@ -2262,7 +2262,6 @@ CEconItemSchema::CEconItemSchema( )
 #endif
 ,	m_dictItemSets( k_eDictCompareTypeCaseInsensitive )
 ,	m_dictDefinitionPrefabs( k_eDictCompareTypeCaseInsensitive )
-,	m_mapAchievementRewardsByData( DefLessFunc( uint32 ) )
 ,	m_mapAttributeControlledParticleSystems( DefLessFunc(int) )
 ,	m_dictDefaultBodygroupState( k_eDictCompareTypeCaseInsensitive )
 #if   defined(CLIENT_DLL) || defined(GAME_DLL)
@@ -2943,10 +2942,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	SCHEMA_INIT_SUBSTEP( BInitArmoryData( pKVArmoryData, pVecErrors ) );
 #endif // GC_DLL
 
-	// Parse any achievement rewards
-	KeyValues *pKVAchievementRewards = pKVRawDefinition->FindKey( "achievement_rewards" );
-	SCHEMA_INIT_SUBSTEP( BInitAchievementRewards( pKVAchievementRewards, pVecErrors ) );
-
 #ifdef TF_CLIENT_DLL
 	// Compute the number of concrete items, for each item, and cache for quick access
 	SCHEMA_INIT_SUBSTEP( BInitConcreteItemCounts( pVecErrors ) );
@@ -3449,116 +3444,6 @@ bool CEconItemSchema::BInitItemSets( KeyValues *pKVItemSets, CUtlVector<CUtlStri
 }
 
 
-//-----------------------------------------------------------------------------
-// Purpose:	Builds the name of a achievement in the form App<ID>.<AchName>
-// Input:	unAppID - native app ID
-//			pchNativeAchievementName - name of the achievement in its native app
-// Returns: The combined achievement name
-//-----------------------------------------------------------------------------
-CUtlString CEconItemSchema::ComputeAchievementName( AppId_t unAppID, const char *pchNativeAchievementName ) 
-{
-	return CFmtStr1024( "App%u.%s", unAppID, pchNativeAchievementName ).Access();
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the achievement rewards section of the schema
-// Input:	pKVAchievementRewards - The achievement_rewards section of the KeyValues 
-//				representation of the schema
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitAchievementRewards( KeyValues *pKVAchievementRewards, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_dictAchievementRewards.RemoveAll();
-	m_mapAchievementRewardsByData.PurgeAndDeleteElements();
-
-	// initialize the rewards sections
-	if ( NULL != pKVAchievementRewards )
-	{
-		FOR_EACH_SUBKEY( pKVAchievementRewards, pKVReward )
-		{
-			AchievementAward_t award;
-			if( pKVReward->GetDataType() == KeyValues::TYPE_NONE )
-			{
-				int32 nItemIndex = pKVReward->GetInt( "DefIndex", -1 );
-				if( nItemIndex != -1 )
-				{
-					award.m_vecDefIndex.AddToTail( (uint16)nItemIndex );			
-				}
-				else
-				{
-					KeyValues *pkvItems = pKVReward->FindKey( "Items" );
-					SCHEMA_INIT_CHECK( 
-						pkvItems != NULL,
-						"Complex achievement %s must have an Items key or a DefIndex field", pKVReward->GetName() );
-					if( !pkvItems )
-					{
-						continue;
-					}
-
-					FOR_EACH_VALUE( pkvItems, pkvItem )
-					{
-						award.m_vecDefIndex.AddToTail( (uint16)Q_atoi( pkvItem->GetName() ) );
-					}
-				}
-
-			}
-			else
-			{
-				award.m_vecDefIndex.AddToTail( (uint16)pKVReward->GetInt("", -1 ) );
-			} 
-		
-			// make sure all the item types are valid
-			bool bFoundAllItems = true;
-			FOR_EACH_VEC( award.m_vecDefIndex, nItem )
-			{
-				const CEconItemDefinition *pDefn = GetItemDefinition( award.m_vecDefIndex[nItem] );
-				SCHEMA_INIT_CHECK( 
-					pDefn != NULL,
-					"Item definition index %d in achievement reward %s was not found", award.m_vecDefIndex[nItem], pKVReward->GetName() );
-				if( !pDefn )
-				{
-					bFoundAllItems = false;
-				}
-			}
-			if( !bFoundAllItems )
-				continue;
-
-			SCHEMA_INIT_CHECK( 
-				award.m_vecDefIndex.Count() > 0,
-				"Achievement reward %s has no items!", pKVReward->GetName() );
-			if( award.m_vecDefIndex.Count() == 0 )
-				continue;
-
-			award.m_unSourceAppId = k_uAppIdInvalid;
-			if( pKVReward->GetDataType() == KeyValues::TYPE_NONE )
-			{
-				// cross game achievement
-				award.m_sNativeName = pKVReward->GetName();
-				award.m_unAuditData = pKVReward->GetInt( "AuditData", 0 );
-				award.m_unSourceAppId = pKVReward->GetInt( "SourceAppID", award.m_unSourceAppId );
-			}
-			else
-			{
-				award.m_sNativeName = pKVReward->GetName();
-				award.m_unAuditData = 0;
-			}
-
-
-			AchievementAward_t *pAward = new AchievementAward_t;
-			*pAward = award;
-
-			m_dictAchievementRewards.Insert( ComputeAchievementName( pAward->m_unSourceAppId, pAward->m_sNativeName ), pAward );
-			m_mapAchievementRewardsByData.Insert( pAward->m_unAuditData, pAward );
-		}
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-
 #ifdef TF_CLIENT_DLL
 //-----------------------------------------------------------------------------
 // Purpose: Go through all items and cache the number of concrete items in each.
@@ -3830,23 +3715,6 @@ bool CEconItemSchema::BInitArmoryData( KeyValues *pKVArmoryData, CUtlVector<CUtl
 }
 #endif
 
-
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Returns the achievement award that matches the provided defindex or NULL
-//			if there is no such award.
-// Input:	unData - The data field that would be stored in ItemAudit
-//-----------------------------------------------------------------------------
-const AchievementAward_t *CEconItemSchema::GetAchievementRewardByDefIndex( uint16 usDefIndex ) const
-{
-	FOR_EACH_MAP_FAST( m_mapAchievementRewardsByData, nIndex )
-	{
-		if( m_mapAchievementRewardsByData[nIndex]->m_vecDefIndex.HasElement( usDefIndex ) )
-			return m_mapAchievementRewardsByData[nIndex];
-	}
-	return NULL;
-}
 
 
 
