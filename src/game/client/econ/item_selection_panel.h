@@ -192,21 +192,4 @@ public:
 	void			UpdateOnShow( const CItemSelectionCriteria *pCriteria, bool bForceBackpack, itemid_t pExceptions[] = NULL, int iNumExceptions = 0 );
 };
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-class CAccountSlotItemSelectionPanel : public CEquipSlotItemSelectionPanel
-{
-	DECLARE_CLASS_SIMPLE( CAccountSlotItemSelectionPanel, CEquipSlotItemSelectionPanel );
-public:
-	CAccountSlotItemSelectionPanel( Panel *pParent, int iSlot, const char *pszTitleToken );
-
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-
-	virtual const char *GetItemNotSelectableReason( const CEconItemView *pItem ) const OVERRIDE;
-
-protected:
-	const char * m_pszTitleToken;
-};
-
 #endif // ITEM_SELECTION_PANEL_H

@@ -2455,7 +2455,7 @@ void CImportPreviewItemPanel::UpdateActivityUI()
 				CEconItemView *pItem = TFInventoryManager()->GetBaseItemForClass( m_iCurrentClass, iLoadoutPosition );
 				if ( pItem && pItem->IsValid() )
 				{
-					const char *pszLabel = ItemSystem()->GetItemSchema()->GetLoadoutStringsForDisplay( pItem->GetItemDefinition()->GetEquipType() )[ iLoadoutPosition ];
+					const char *pszLabel = ItemSystem()->GetItemSchema()->GetLoadoutStringsForDisplay()[ iLoadoutPosition ];
 					pKeyValues->SetInt( "loadout", iLoadoutPosition );
 					int nRow = m_pLoadoutComboBox->AddItem( pszLabel, pKeyValues );
 					if ( iLoadoutPosition == m_nCurrentLoadout )

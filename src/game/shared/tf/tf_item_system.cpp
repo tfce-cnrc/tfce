@@ -18,7 +18,7 @@ item_definition_index_t CTFItemSystem::GenerateBaseItem( baseitemcriteria_t *pCr
 	Assert( pCriteria->iSlot != LOADOUT_POSITION_INVALID );
 
 	// Some slots don't have base items (i.e. were added after launch)
-	if ( !TFInventoryManager()->SlotContainsBaseItems( GEconItemSchema().GetEquipTypeFromClassIndex( pCriteria->iClass ), pCriteria->iSlot ) )
+	if ( !TFInventoryManager()->SlotContainsBaseItems( pCriteria->iSlot ) )
 		return INVALID_ITEM_DEF_INDEX;
 
 	CItemSelectionCriteria criteria;

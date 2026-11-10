@@ -174,9 +174,8 @@ public:
 	int			GetDefaultLoadoutSlot( void ) const { return m_iDefaultLoadoutSlot; }
 	const CBitVec<LOADOUT_COUNT> *GetClassUsability( void ) const { return &m_vbClassUsability; }
 	void		FilloutSlotUsage( CBitVec<LOADOUT_COUNT> *pBV ) const;
-	bool		CanBeUsedByClass( int iClass ) const { return iClass == GEconItemSchema().GetAccountIndex() ? m_eEquipType == EQUIP_TYPE_ACCOUNT : m_vbClassUsability.IsBitSet( iClass ); }
+	bool		CanBeUsedByClass( int iClass ) const { return m_vbClassUsability.IsBitSet( iClass ); }
 	bool		CanBeUsedByAllClasses( void ) const;
-	EEquipType_t	GetEquipType( void ) const { return m_eEquipType; }
 	bool		CanBePlacedInSlot( int nSlot ) const;
 	const char	*GetPlayerDisplayModel( int iClass ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_pszPlayerDisplayModel[iClass]; }
 	virtual const char	*GetPlayerDisplayModelAlt( int iClass = 0 ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_pszPlayerDisplayModelAlt[iClass]; }
@@ -211,7 +210,6 @@ private:
 	// Specifies which class can use this item.
 	CBitVec<LOADOUT_COUNT> m_vbClassUsability;
 	int				m_iLoadoutSlots[LOADOUT_COUNT];		// Slot that each class places the item into.
-	EEquipType_t	m_eEquipType;
 
 	mutable CUtlVector< uint32 > m_vecValidPaintkitDefs;
 	mutable bool m_bValidPaintkitsGenerated;
@@ -337,8 +335,8 @@ public:
 	}
 
 	const CUtlVector<const char *>& GetClassUsabilityStrings() const { return m_vecClassUsabilityStrings; }
-	const CUtlVector<const char *>& GetLoadoutStrings( EEquipType_t eType ) const { return eType == EQUIP_TYPE_CLASS ? m_vecClassLoadoutStrings : m_vecAccountLoadoutStrings; }
-	const CUtlVector<const char *>& GetLoadoutStringsForDisplay( EEquipType_t eType ) const { return eType == EQUIP_TYPE_CLASS ? m_vecClassLoadoutStringsForDisplay : m_vecAccountLoadoutStringsForDisplay; }
+	const CUtlVector<const char *>& GetLoadoutStrings() const { return m_vecClassLoadoutStrings; }
+	const CUtlVector<const char *>& GetLoadoutStringsForDisplay() const { return m_vecClassLoadoutStringsForDisplay; }
 	const CUtlVector<const char *>& GetWeaponTypeSubstrings() const { return m_vecWeaponTypeSubstrings; }
 
 	static const char k_rchOverrideItemLevelDescStringAttribName[];
@@ -394,8 +392,6 @@ private:
 	CUtlVector<const char *> m_vecClassUsabilityStrings;
 	CUtlVector<const char *> m_vecClassLoadoutStrings;
 	CUtlVector<const char *> m_vecClassLoadoutStringsForDisplay;
-	CUtlVector<const char *> m_vecAccountLoadoutStrings;
-	CUtlVector<const char *> m_vecAccountLoadoutStringsForDisplay;
 	CUtlVector<const char *> m_vecWeaponTypeSubstrings;
 
 	CUtlVector<MvMMap_t> m_vecMvMMaps;

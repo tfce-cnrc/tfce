@@ -475,7 +475,6 @@ bool CTFTauntInfo::BInitFromKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErro
 void CTFItemDefinition::InternalInitialize()
 {
 	m_bValidPaintkitsGenerated = false;
-	m_eEquipType = EQUIP_TYPE_INVALID;
 	m_iDefaultLoadoutSlot = LOADOUT_POSITION_INVALID;
 	m_iAnimationSlot = -1;
 
@@ -510,19 +509,6 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 	// Reset default properties.
 	InternalInitialize();
 
-	CUtlDict< EEquipType_t > dictEquipType;
-	dictEquipType.Insert( "account", EQUIP_TYPE_ACCOUNT );
-	dictEquipType.Insert( "class", EQUIP_TYPE_CLASS );
-	// Default to class equip type
-	const char *pszEquipType = pKVInitValues->GetString( "equip_type", "class" );
-	auto idx = dictEquipType.Find( pszEquipType );
-	if ( idx != dictEquipType.InvalidIndex() )
-	{
-		m_eEquipType = dictEquipType[ idx ];
-	}
-	SCHEMA_INIT_CHECK( m_eEquipType != EQUIP_TYPE_INVALID,
-		"Item definition %i \"%s\" used uknown equip type: %s!", GetDefinitionIndex(), GetItemBaseName(), pszEquipType );
-
 	// Get the default loadout slot
 	const char *pszLoadoutSlot = pKVInitValues->GetString("item_slot", "");
 	if ( *pszLoadoutSlot )
@@ -532,7 +518,7 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 			pszLoadoutSlot = "misc";
 		}
 
-		m_iDefaultLoadoutSlot = StringFieldToInt( pszLoadoutSlot, GetItemSchema()->GetLoadoutStrings( m_eEquipType ), true );
+		m_iDefaultLoadoutSlot = StringFieldToInt( pszLoadoutSlot, GetItemSchema()->GetLoadoutStrings(), true );
 		SCHEMA_INIT_CHECK(
 			m_iDefaultLoadoutSlot >= 0,
 			"Item definition %i \"%s\" used unknown loadout slot: %s!", GetDefinitionIndex(), GetItemBaseName(), pszLoadoutSlot );
@@ -555,7 +541,7 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 				const char *pszValue = pKVClass->GetString();
 				if ( pszValue[0] != '1' )
 				{
-					int iSlot = StringFieldToInt( pszValue, GetItemSchema()->GetLoadoutStrings( EQUIP_TYPE_CLASS ) );
+					int iSlot = StringFieldToInt( pszValue, GetItemSchema()->GetLoadoutStrings() );
 					Assert( iSlot != -1 );
 					if ( iSlot != -1 )
 					{
@@ -849,11 +835,6 @@ const char *CTFStyleInfo::GetPlayerDisplayModel( int iClass, int iTeam ) const
 //-----------------------------------------------------------------------------
 int CTFItemDefinition::GetLoadoutSlot( int iLoadoutClass ) const
 {
-	if ( iLoadoutClass == GEconItemSchema().GetAccountIndex() )
-	{
-		return GetDefaultLoadoutSlot();
-	}
-
 	if ( iLoadoutClass <= 0 || iLoadoutClass >= LOADOUT_COUNT )
 		return m_iDefaultLoadoutSlot;
 
@@ -1069,24 +1050,6 @@ const char *g_szLoadoutStringsForDisplay[] =
 };
 COMPILE_TIME_ASSERT( ARRAYSIZE( g_szLoadoutStringsForDisplay ) == CLASS_LOADOUT_POSITION_COUNT );
 
-// Loadout positions
-const char *g_szAccountLoadoutStrings[] = 
-{
-	"quest",
-	""
-	""
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szAccountLoadoutStrings ) <= ACCOUNT_LOADOUT_POSITION_COUNT );	// we don't support mapping directly to slots like "misc2", "taunt2-8", etc.
-
-// Loadout positions used to display loadout slots to players (localized)
-const char *g_szAccountLoadoutStringsForDisplay[] =
-{
-	"#LoadoutSlot_Account1",
-	"#LoadoutSlot_Account2",
-	"#LoadoutSlot_Account3",
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szAccountLoadoutStringsForDisplay ) == ACCOUNT_LOADOUT_POSITION_COUNT );
-
 // Weapon types
 const char *g_szWeaponTypeSubstrings[] =
 {
@@ -1162,12 +1125,6 @@ bool CTFItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlStr
 
 		InitializeStringTable( &g_szLoadoutStringsForDisplay[0],	ARRAYSIZE(g_szLoadoutStringsForDisplay),	&m_vecClassLoadoutStringsForDisplay );
 		Assert( m_vecClassLoadoutStringsForDisplay.Size() == CLASS_LOADOUT_POSITION_COUNT );
-
-		InitializeStringTable( &g_szAccountLoadoutStrings[0],		ARRAYSIZE(g_szAccountLoadoutStrings),				&m_vecAccountLoadoutStrings );
-		Assert( m_vecAccountLoadoutStrings.Size() <= ACCOUNT_LOADOUT_POSITION_COUNT );
-
-		InitializeStringTable( &g_szAccountLoadoutStringsForDisplay[0],	ARRAYSIZE(g_szAccountLoadoutStringsForDisplay),	&m_vecAccountLoadoutStringsForDisplay );
-		Assert( m_vecAccountLoadoutStringsForDisplay.Size() == ACCOUNT_LOADOUT_POSITION_COUNT );
 
 		InitializeStringTable( &g_szWeaponTypeSubstrings[0],		ARRAYSIZE(g_szWeaponTypeSubstrings),		&m_vecWeaponTypeSubstrings );
 		Assert( m_vecWeaponTypeSubstrings.Size() == TF_WPN_TYPE_COUNT );

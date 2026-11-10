@@ -585,7 +585,7 @@ void CItemQuickSwitchPanel::UpdateEquippedItem( void )
 				}
 			}
 		}
-		else if ( !TFInventoryManager()->SlotContainsBaseItems( GEconItemSchema().GetEquipTypeFromClassIndex( m_iClass ), m_iSlot ) )
+		else if ( !TFInventoryManager()->SlotContainsBaseItems( m_iSlot ) )
 		{
 			for ( int i = 0; i < m_pItemPanels.Count(); i++ )
 			{
@@ -641,7 +641,7 @@ void CItemQuickSwitchPanel::UpdateModelPanels( void )
 		}
 	}
 
-	if ( !TFInventoryManager()->SlotContainsBaseItems( GEconItemSchema().GetEquipTypeFromClassIndex( m_iClass ), m_iSlot ) )
+	if ( !TFInventoryManager()->SlotContainsBaseItems( m_iSlot ) )
 	{
 		SetButtonToItem( iButton++, NULL );
 	}

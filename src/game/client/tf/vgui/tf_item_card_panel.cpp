@@ -438,7 +438,7 @@ void CTFItemCardPanel::UpdateDescription()
 		int nEquipSlot =  pItemDef->GetDefaultLoadoutSlot();
 		if ( nEquipSlot != -1 )
 		{
-			m_pEquipSlotLabel->SetText( g_pVGuiLocalize->Find( GetItemSchema()->GetLoadoutStringsForDisplay( pItemDef->GetEquipType() )[ nEquipSlot ] ) );
+			m_pEquipSlotLabel->SetText( g_pVGuiLocalize->Find( GetItemSchema()->GetLoadoutStringsForDisplay()[ nEquipSlot ] ) );
 		}
 		else
 		{

@@ -213,9 +213,6 @@ bool TF_IsSchemaItemSelectable( const CTFItemDefinition *pDef )
 	if ( !pDef || pDef->IsHidden() )
 		return false;
 
-	if ( pDef->GetEquipType() != EQUIP_TYPE_CLASS )
-		return false;
-
 	// Stock weapons are selectable so they can be customized. Stock items in other slots
 	// (spellbook, grappling hook, canteen) are handed out by the game mode instead.
 	if ( pDef->IsBaseItem() && pDef->GetDefaultLoadoutSlot() >= LOADOUT_POSITION_HEAD )
@@ -299,7 +296,7 @@ void TF_GetItemVariants( const CTFItemDefinition *pDef, int iClass, CUtlVector< 
 			if ( !pDef->CanBeUsedByClass( iClass ) || !pVariantDef->CanBeUsedByClass( iClass ) )
 				continue;
 
-			if ( !AreSlotsConsideredIdentical( pDef->GetEquipType(), pVariantDef->GetLoadoutSlot( iClass ), pDef->GetLoadoutSlot( iClass ) ) )
+			if ( !AreSlotsConsideredIdentical( pVariantDef->GetLoadoutSlot( iClass ), pDef->GetLoadoutSlot( iClass ) ) )
 				continue;
 		}
 
@@ -562,7 +559,7 @@ static const CTFItemDefinition *FindItemReskinnedBy( const CTFItemDefinition *pV
 		if ( !TF_IsItemVariantOf( pDef, pVariantDef->GetDefinitionIndex() ) )
 			continue;
 
-		if ( !pDef->CanBeUsedByClass( iClass ) || !AreSlotsConsideredIdentical( pDef->GetEquipType(), pDef->GetLoadoutSlot( iClass ), iSlot ) )
+		if ( !pDef->CanBeUsedByClass( iClass ) || !AreSlotsConsideredIdentical( pDef->GetLoadoutSlot( iClass ), iSlot ) )
 			continue;
 
 		TF_GetItemVariants( pDef, iClass, vecVariants );
@@ -605,7 +602,7 @@ bool TF_ValidateLoadoutEntry( int iClass, int iSlot, SLoadoutEntry &entry )
 		&& iSlot >= 0 && iSlot < CLASS_LOADOUT_POSITION_COUNT
 		&& TF_IsSchemaItemSelectable( pDef )
 		&& pDef->CanBeUsedByClass( iClass )
-		&& AreSlotsConsideredIdentical( pDef->GetEquipType(), pDef->GetLoadoutSlot( iClass ), iSlot );
+		&& AreSlotsConsideredIdentical( pDef->GetLoadoutSlot( iClass ), iSlot );
 
 	if ( !bValid )
 	{

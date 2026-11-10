@@ -14,6 +14,7 @@
 #include "rtime.h"
 #include "item_selection_criteria.h"
 #include "checksum_sha1.h"
+#include "tf_shareddefs.h"
 
 #include <google/protobuf/text_format.h>
 #include <string.h>
@@ -2646,14 +2647,6 @@ void CEconItemSchema::Reset( void )
 {
 	++m_unResetCount;
 
-	m_unFirstValidClass = 0;
-	m_unLastValidClass = 0;
-	m_unAccoutClassIndex = 0;
-	m_unFirstValidClassItemSlot = 0;
-	m_unLastValidClassItemSlot = 0;
-	m_unFirstValidAccountItemSlot = 0;
-	m_unLastValidAccountItemSlot = 0;
-	m_unNumItemPresets = 0;
 	m_unMinLevel = 0;
 	m_unMaxLevel = 0;
 	m_unVersion = 0;
@@ -2962,15 +2955,14 @@ uint32 CEconItemSchema::CalculateKeyValuesVersion( KeyValues *pKV )
 	return crc;
 }
 
-EEquipType_t CEconItemSchema::GetEquipTypeFromClassIndex( int iClass ) const
+bool CEconItemSchema::IsValidClass( equipped_class_t unClass ) const
 {
-	if ( iClass == GetAccountIndex() )
-		return EEquipType_t::EQUIP_TYPE_ACCOUNT;
+	return IsValidTFPlayerClass( unClass );
+}
 
-	if ( iClass >= GetFirstValidClass() && iClass <= GetLastValidClass() )
-		return EEquipType_t::EQUIP_TYPE_CLASS;
-
-	return EEquipType_t::EQUIP_TYPE_INVALID;
+bool CEconItemSchema::IsValidItemSlot( equipped_slot_t unSlot ) const
+{
+	return ::IsValidItemSlot( unSlot );
 }
 
 //-----------------------------------------------------------------------------
@@ -2998,15 +2990,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	if ( NULL != pKVPrefabs )
 	{
 		SCHEMA_INIT_SUBSTEP( BInitDefinitionPrefabs( pKVPrefabs, pVecErrors ) );
-	}
-
-	// Initialize the game info block
-	KeyValues *pKVGameInfo = pKVRawDefinition->FindKey( "game_info" );
-	SCHEMA_INIT_CHECK( NULL != pKVGameInfo, "Required key \"game_info\" missing.\n" );
-
-	if ( NULL != pKVGameInfo )
-	{
-		SCHEMA_INIT_SUBSTEP( BInitGameInfo( pKVGameInfo, pVecErrors ) );
 	}
 
 	// Initialize our attribute types. We don't actually pull this data from the schema right now but it
@@ -3090,36 +3073,6 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 #else // GC_DLL
 	DevMsg( "*********GC InitSchema time = %f\n", flTotalTime );
 #endif
-
-	return SCHEMA_INIT_SUCCESS();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:	Initializes the "game_info" section of the schema
-//-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitGameInfo( KeyValues *pKVGameInfo, CUtlVector<CUtlString> *pVecErrors )
-{
-	m_unFirstValidClass = pKVGameInfo->GetInt( "first_valid_class", 0 );
-	m_unLastValidClass = pKVGameInfo->GetInt( "last_valid_class", 0 );
-	SCHEMA_INIT_CHECK( 0 < m_unFirstValidClass, "First valid class must be greater than 0." );
-	SCHEMA_INIT_CHECK( m_unFirstValidClass <= m_unLastValidClass, "First valid class must be less than or equal to last valid class." );
-	m_unAccoutClassIndex = pKVGameInfo->GetInt( "account_class_index", 0 );
-	SCHEMA_INIT_CHECK( m_unAccoutClassIndex > m_unLastValidClass, "Account class index must be greater than 'last_valid_class'" );
-
-	m_unFirstValidClassItemSlot = pKVGameInfo->GetInt( "first_valid_item_slot", INVALID_EQUIPPED_SLOT );
-	m_unLastValidClassItemSlot = pKVGameInfo->GetInt( "last_valid_item_slot", INVALID_EQUIPPED_SLOT );
-	SCHEMA_INIT_CHECK( INVALID_EQUIPPED_SLOT != m_unFirstValidClassItemSlot, "first_valid_item_slot not set!" );
-	SCHEMA_INIT_CHECK( INVALID_EQUIPPED_SLOT != m_unFirstValidClassItemSlot, "last_valid_item_slot not set!" );
-	SCHEMA_INIT_CHECK( m_unFirstValidClassItemSlot <= m_unLastValidClassItemSlot, "First valid item slot must be less than or equal to last valid item slot." );
-
-	m_unFirstValidAccountItemSlot = pKVGameInfo->GetInt( "account_first_valid_item_slot", INVALID_EQUIPPED_SLOT );
-	m_unLastValidAccountItemSlot  = pKVGameInfo->GetInt( "account_last_valid_item_slot", INVALID_EQUIPPED_SLOT );
-	SCHEMA_INIT_CHECK( INVALID_EQUIPPED_SLOT != m_unFirstValidAccountItemSlot, "account_first_valid_item_slot not set!" );
-	SCHEMA_INIT_CHECK( INVALID_EQUIPPED_SLOT != m_unLastValidAccountItemSlot, "account_last_valid_item_slot not set!" );
-	SCHEMA_INIT_CHECK( m_unFirstValidAccountItemSlot <= m_unLastValidAccountItemSlot, "First vlid account item slot must be less than or equal to the last valid account item slot." );
-
-	m_unNumItemPresets = pKVGameInfo->GetInt( "num_item_presets", -1 );
-	SCHEMA_INIT_CHECK( (uint32)-1 != m_unNumItemPresets, "num_item_presets not set!" );
 
 	return SCHEMA_INIT_SUCCESS();
 }
