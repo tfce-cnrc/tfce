@@ -37,10 +37,8 @@
 	#include "tf_gamerules.h"
 	#ifdef GAME_DLL
 		#include "player_vs_environment/tf_population_manager.h"
-		#include "../server/tf/tf_gc_server.h"
 		#include "../server/tf/tf_objective_resource.h"
 	#else
-		#include "../client/tf/tf_gc_client.h"
 		#include "../client/tf/c_tf_objective_resource.h"
 	#endif // GAME_DLL
 #endif

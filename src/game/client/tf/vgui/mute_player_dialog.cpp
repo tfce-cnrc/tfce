@@ -6,7 +6,6 @@
 //=============================================================================//
 #include "cbase.h"
 #include "mute_player_dialog.h"
-#include "gc_clientsystem.h"
 #include "ienginevgui.h"
 #include "c_tf_playerresource.h"
 #include "c_tf_player.h"

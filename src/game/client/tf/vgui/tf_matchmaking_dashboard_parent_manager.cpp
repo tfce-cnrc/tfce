@@ -12,7 +12,6 @@
 #include "ienginevgui.h"
 #include "clientmode_tf.h"
 #include "tf_hud_disconnect_prompt.h"
-#include "tf_gc_client.h"
 #include <vgui/ISurface.h>
 #include "tf_hud_mainmenuoverride.h"
 #include "tf_matchmaking_dashboard_parent_manager.h"

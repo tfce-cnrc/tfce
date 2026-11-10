@@ -35,7 +35,6 @@
 #include "c_tf_objective_resource.h"
 #include "tf_time_panel.h"
 
-#include "tf_gc_client.h"
 
 #include "inputsystem/iinputsystem.h"
 

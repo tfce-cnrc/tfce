@@ -10,7 +10,6 @@
 #include "econ_item_system.h"
 #include "econ_item_inventory.h"
 #include "game_item_schema.h"
-#include "gc_clientsystem.h"
 
 #include "utldict.h"
 #include "filesystem.h"

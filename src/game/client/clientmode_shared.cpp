@@ -58,7 +58,6 @@ extern ConVar replay_rendersetting_renderglow;
 #endif
 
 #if defined( TF_CLIENT_DLL )
-#include "tf_gc_client.h"
 #include "c_tf_player.h"
 #include "econ_item_description.h"
 #include "c_tf_team.h"

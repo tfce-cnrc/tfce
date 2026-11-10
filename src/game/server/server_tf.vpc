@@ -841,14 +841,6 @@ $Project "Server (TF)"
 				$File	"tf\player_vs_environment\tf_tank_boss_body.h"
 				$File	"tf\player_vs_environment\tf_point_weapon_mimic.cpp"
 			}
-
-			$Folder	"Matchmaking"
-			{
-				$File	"$SRCDIR\game\server\tf\tf_gc_server.cpp"
-				$File	"$SRCDIR\game\server\tf\tf_gc_server.h"
-				$File	"$SRCDIR\game\shared\tf\tf_gc_shared.h"
-				$File	"$SRCDIR\game\shared\tf\tf_gc_shared.cpp"
-			}
 		}
 
 		$Folder "NextBot"

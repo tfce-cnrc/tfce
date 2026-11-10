@@ -228,7 +228,7 @@ public:
 	// Get the static data contained in this item's definition
 	GameItemDefinition_t	*GetStaticData( void ) const;
 
-	void					SetNonSOEconItem( CEconItem* pItem ) { m_pNonSOEconItem.SetItem( pItem ); }
+	void					SetNonSOEconItem( CEconItem* pItem ) { m_pNonSOEconItem = pItem; }
 
 	void					OnAttributeValuesChanged()
 	{
@@ -373,7 +373,7 @@ protected:
 	CNetworkVar( uint32,	m_iInventoryPosition );
 
 	// This is an alternate source of data, if this item models something that isn't in the SO cache.
-	CEconItemHandle			m_pNonSOEconItem;
+	CEconItem				*m_pNonSOEconItem;
 
 #if defined( CLIENT_DLL )
 	// exist on the client only

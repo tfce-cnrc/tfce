@@ -28,7 +28,7 @@
 #include "vgui_avatarimage.h"
 #include "tf_hud_mann_vs_machine_status.h"
 #include "tf_mann_vs_machine_stats.h"
-#include "tf_gc_client.h"
+#include "GameEventListener.h"
 
 //=========================================================
 class CMvMScoreboardEnemyInfo : public vgui::EditablePanel

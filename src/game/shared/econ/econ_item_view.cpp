@@ -44,9 +44,6 @@ static ConVar tf_hide_custom_decals( "tf_hide_custom_decals", "0", FCVAR_ARCHIVE
 
 #include "activitylist.h"
 
-#ifdef CLIENT_DLL
-#include "gc_clientsystem.h"
-#endif // CLIENT_DLL
 
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -770,23 +767,7 @@ void CEconItemView::SetItemOriginOverride( eEconItemOrigin unNewOriginOverride )
 //-----------------------------------------------------------------------------
 CEconItem *CEconItemView::GetSOCData( void ) const
 {
-	if ( m_pNonSOEconItem )
-		return m_pNonSOEconItem;
-
-#ifdef CLIENT_DLL
-	// We need to find the inventory that contains this item. If we're not connected 
-	// to a server, and the owner is the same as the local player, use the local inventory.
-	// We need to do this for trading, since we are subscribed to the other person's cache.
-	if ( !engine->IsInGame() && InventoryManager()->GetLocalInventory()->GetOwner().GetAccountID() == m_iAccountID )
-		return InventoryManager()->GetLocalInventory()->GetSOCDataForItem( GetItemID() );
-#endif // CLIENT_DLL
-
-	// We're in-game. Find the inventory with our account ID.
-	CPlayerInventory *pInventory = InventoryManager()->GetInventoryForAccount( m_iAccountID );
-	if ( pInventory )
-		return pInventory->GetSOCDataForItem( GetItemID() );
-
-	return NULL;
+	return m_pNonSOEconItem;
 }
 
 //-----------------------------------------------------------------------------

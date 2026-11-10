@@ -19,11 +19,9 @@
 #include "gcsdk/gcclientjob.h"
 #include "econ_item_system.h"
 #include <vgui_controls/AnimationController.h>
-#include "gc_clientsystem.h"
 #include <vgui_controls/ScrollBarSlider.h>
 #include "filesystem.h"
 #include "tf_hud_disconnect_prompt.h"
-#include "tf_gc_client.h"
 #include "sourcevr/isourcevirtualreality.h"
 #include "materialsystem/imaterialsystem.h"
 #include "materialsystem/materialsystem_config.h"

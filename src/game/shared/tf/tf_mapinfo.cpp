@@ -13,7 +13,6 @@
 #include "tf_item_inventory.h"
 #include "econ_contribution.h"
 #include "tf_duel_summary.h"
-#include "gc_clientsystem.h"
 #include "tf_gamerules.h"
 
 #ifdef CLIENT_DLL

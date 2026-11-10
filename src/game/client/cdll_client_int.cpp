@@ -136,9 +136,6 @@
 #include "haptics/haptic_utils.h"
 #include "haptics/haptic_msgs.h"
 
-#if defined( TF_CLIENT_DLL )
-#include "tf_gc_client.h"
-#endif
 
 #ifdef USES_ECON_ITEMS
 #include "econ_item_system.h"

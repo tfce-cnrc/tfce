@@ -15,9 +15,6 @@
 #include "tf_proto_def_messages.h"
 #include <google/protobuf/text_format.h>
 
-#if defined (CLIENT_DLL) || defined (GAME_DLL)
-	#include "gc_clientsystem.h"
-#endif
 
 
 // Forward declaration

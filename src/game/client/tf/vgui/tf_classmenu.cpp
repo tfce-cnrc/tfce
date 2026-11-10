@@ -13,7 +13,6 @@
 #include "playerspawncache.h"
 #include "iclientmode.h"
 #include "econ_gcmessages.h"
-#include "gc_clientsystem.h"
 #include "vgui/IInput.h"
 #include <vgui_controls/PanelListPanel.h>
 #include <vgui_controls/ScrollBarSlider.h>

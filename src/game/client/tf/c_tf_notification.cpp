@@ -6,10 +6,11 @@
 //=============================================================================//
 
 #include "cbase.h"
+#include "econ/confirm_dialog.h"
+#include "rtime.h"
 
 #include "tf_notification.h"
 #include "c_tf_notification.h"
-#include "tf_gc_client.h"
 #include "econ/econ_notifications.h"
 
 ///

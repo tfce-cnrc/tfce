@@ -6,6 +6,7 @@
 //=============================================================================//
 
 #include "cbase.h"
+#include "rtime.h"
 
 #include "tf_mann_vs_machine_stats.h"
 #include "filesystem.h"
@@ -19,7 +20,6 @@
 	#include "dt_utlvector_send.h"
 	#include "tf_gamerules.h"
 	#include "tf_player.h"
-	#include "tf_gc_server.h"
 #else
 	#include "dt_utlvector_recv.h"
 	#include "c_tf_player.h"
