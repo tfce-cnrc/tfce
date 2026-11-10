@@ -242,11 +242,6 @@ bool CInventoryManager::LoadPreset( equipped_class_t unClass, equipped_preset_t 
 
 	m_flNextLoadPresetChange = gpGlobals->realtime + 0.5f;
 
-	GCSDK::CProtoBufMsg<CMsgSelectPresetForClass> msg( k_EMsgGCPresets_SelectPresetForClass );
-	msg.Body().set_class_id( unClass );
-	msg.Body().set_preset_id( unPreset );
-	GCClientSystem()->BSendMessage( msg );
-
 	return true;
 }
 
@@ -436,35 +431,6 @@ void CInventoryManager::SendItemSystemConnectedEvent( void )
 #endif
 
 
-#if !defined(NO_STEAM)
-//-----------------------------------------------------------------------------
-// Purpose: GC Msg handler to receive the dev "new item" response
-//-----------------------------------------------------------------------------
-class CGCDev_NewItemRequestResponse : public GCSDK::CGCClientJob
-{
-public:
-	CGCDev_NewItemRequestResponse( GCSDK::CGCClient *pClient ) : GCSDK::CGCClientJob( pClient ) {}
-
-	virtual bool BYieldingRunGCJob( GCSDK::IMsgNetPacket *pNetPacket )
-	{
-		GCSDK::CGCMsg<MsgGCStandardResponse_t> msg( pNetPacket );
-
-		if ( msg.Body().m_eResponse == k_EGCMsgResponseOK )
-		{
-			Msg("Received new item acknowledgement: %s\n", GCResultString[msg.Body().m_eResponse] );
-		}
-		else
-		{
-			Warning("Failed to generate new item: %s\n", GCResultString[msg.Body().m_eResponse] );
-		}
-		return true;
-	}
-
-};
-GC_REG_JOB( GCSDK::CGCClient, CGCDev_NewItemRequestResponse, "CGCDev_NewItemRequestResponse", k_EMsgGCDev_NewItemRequestResponse, GCSDK::k_EServerTypeGCClient );
-
-#endif	// NO_STEAM
-
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
@@ -501,10 +467,6 @@ void CInventoryManager::DropItem( itemid_t iItemID )
 	{
 		return;
 	}
-	
-	GCSDK::CGCMsg<MsgGCDelete_t> msg( k_EMsgGCDelete );
-	msg.Body().m_unItemID = iItemID;
-	GCClientSystem()->BSendMessage( msg );
 
 	// Keep track of how many items we've discarded, but haven't received responses for.
 	m_iPredictedDiscards++;
@@ -664,37 +626,10 @@ void CInventoryManager::UpdateInventoryPosition( CPlayerInventory *pInventory, u
 		unNewInventoryPos |= kBackendPosition_NewFormat;
 	}
 #endif // defined(TF_CLIENT_DLL) || defined(TF_DLL)
-
-	// Queue a message to be sent to the GC
-	CMsgSetItemPositions_ItemPosition *pMsg = m_msgPendingSetItemPositions.add_item_positions();
-	pMsg->set_item_id( ulItemID );
-	pMsg->set_position( unNewInventoryPos );
 }
 
 void CInventoryManager::Update( float frametime )
 {
-
-	// Check if we have any pending item position changes that we need to flush out
-	if ( m_msgPendingSetItemPositions.item_positions_size() > 0 )
-	{
-		// !KLUDGE! It would be nice if we could just send this in one line instead of making a copy
-		CProtoBufMsg<CMsgSetItemPositions> msg( k_EMsgGCSetItemPositions );
-		msg.Body() = m_msgPendingSetItemPositions;
-		GCClientSystem()->BSendMessage( msg );
-
-		m_msgPendingSetItemPositions.Clear();
-	}
-
-	// Check if we have any pending account lookups to batch up
-	if ( m_msgPendingLookupAccountNames.accountids_size() > 0 )
-	{
-		// !KLUDGE! It would be nice if we could just send this in one line instead of making a copy
-		CProtoBufMsg< CMsgLookupMultipleAccountNames > msg( k_EMsgGCLookupMultipleAccountNames );
-		msg.Body() = m_msgPendingLookupAccountNames;
-		GCClientSystem()->BSendMessage( msg );
-
-		m_msgPendingLookupAccountNames.Clear();
-	}
 }
 
 //-----------------------------------------------------------------------------
@@ -716,12 +651,6 @@ void CInventoryManager::UpdateInventoryEquippedState( CPlayerInventory *pInvento
 			return;
 		}
 	}
-
-	CProtoBufMsg<CMsgAdjustItemEquippedState> msg( k_EMsgGCAdjustItemEquippedState );
-	msg.Body().set_item_id( ulItemID );
-	msg.Body().set_new_class( unClass );
-	msg.Body().set_new_slot( unSlot );
-	GCClientSystem()->BSendMessage( msg );
 }
 
 
@@ -922,53 +851,11 @@ void CInventoryManager::SaveAckFile( void )
 	}
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: GC sent name of account down
-//-----------------------------------------------------------------------------
-class CGCLookupAccountNameResponse : public GCSDK::CGCClientJob
-{
-public:
-	CGCLookupAccountNameResponse( GCSDK::CGCClient *pClient ) : GCSDK::CGCClientJob( pClient ) {}
-	virtual bool BYieldingRunGCJob( GCSDK::IMsgNetPacket *pNetPacket )
-	{
-		GCSDK::CGCMsg<MsgGCLookupAccountNameResponse_t> msg( pNetPacket );
-
-		CUtlString playerName;
-		if ( msg.BReadStr( &playerName ) )
-		{
-			InventoryManager()->PersonaName_Store( msg.Body().m_unAccountID, playerName.Get() );
-		}
-		return true;
-	}
-};
-GC_REG_JOB( GCSDK::CGCClient, CGCLookupAccountNameResponse, "CGCLookupAccountNameResponse", k_EMsgGCLookupAccountNameResponse, GCSDK::k_EServerTypeGCClient );
-
-class CGCLookupMultipleAccountsNameResponse : public GCSDK::CGCClientJob
-{
-public:
-	CGCLookupMultipleAccountsNameResponse( GCSDK::CGCClient *pClient ) : GCSDK::CGCClientJob( pClient ) {}
-	virtual bool BYieldingRunGCJob( GCSDK::IMsgNetPacket *pNetPacket )
-	{
-		CProtoBufMsg<CMsgLookupMultipleAccountNamesResponse> msg( pNetPacket );
-		for ( int i = 0 ; i < msg.Body().accounts_size() ; ++i )
-		{
-			const CMsgLookupMultipleAccountNamesResponse_Account &account = msg.Body().accounts( i );
-			InventoryManager()->PersonaName_Store( account.accountid(), account.persona().c_str() );
-		}
-
-		return true;
-	}
-};
-GC_REG_JOB( GCSDK::CGCClient, CGCLookupMultipleAccountsNameResponse, "CGCLookupMultipleAccountsNameResponse", k_EMsgGCLookupMultipleAccountNamesResponse, GCSDK::k_EServerTypeGCClient );
-
 void CInventoryManager::PersonaName_Precache( uint32 unAccountID )
 {
 	const char *pszName = PersonaName_Get( unAccountID );
 	if ( pszName == NULL )
 	{
-		// Queue request name from GC
-		m_msgPendingLookupAccountNames.add_accountids( unAccountID );
-
 		// insert empty string so we don't ask again
 		m_mapPersonaNamesCache.Insert( unAccountID, "" );
 	}
@@ -2032,79 +1919,6 @@ CON_COMMAND_F( item_dumpschema, "Dump the expanded schema for items to a file in
 		Msg("Dump complete, saved in game/tf/%s\n", args[1]);
 	else
 		Msg("Dump failed (?)\n");
-}
-
-CON_COMMAND_F( item_giveitem, "Give an item to the local player. Format: item_giveitem <item definition name> or <item def index>", FCVAR_NONE )
-{
-	if ( !steamapicontext || !steamapicontext->SteamUser() )
-	{
-		Msg("Not connected to Steam.\n");
-		return;
-	}
-	CSteamID steamIDForPlayer = steamapicontext->SteamUser()->GetSteamID();
-	if ( !steamIDForPlayer.IsValid() )
-	{
-		Msg("Failed to find a valid steamID for the local player.\n");
-		return;
-	}
-
-	int iItemCount = args.ArgC();
-	for ( int i = 1; i < iItemCount; ++i )
-	{
-		// Check to see if args[1] is a number (itemdefid) and if so, translate it to actual itemname
-		const char *pszItemname = NULL;
-		if ( V_isdigit( args[i][0] ) )
-		{
-			int iDef = V_atoi( args[i] );
-			CEconItemDefinition *pItemDef = GetItemSchema()->GetItemDefinition( iDef );
-			if ( pItemDef )
-			{
-				pszItemname = pItemDef->GetItemDefinitionName();
-			}
-		}
-		else
-		{
-			pszItemname = args[i];
-		}
-
-		Msg("Sending request to generate '%s' for Local Player (%llu)\n", pszItemname, steamIDForPlayer.ConvertToUint64() );
-
-		CItemSelectionCriteria criteria;
-
-		GCSDK::CProtoBufMsg<CMsgDevNewItemRequest> msg( k_EMsgGCDev_NewItemRequest );
-		msg.Body().set_receiver( steamIDForPlayer.ConvertToUint64() );
-
-		criteria.SetIgnoreEnabledFlag( true );
-		if ( !criteria.BAddCondition( "name", k_EOperator_String_EQ, pszItemname, true ) ||
-			!criteria.BSerializeToMsg( *msg.Body().mutable_criteria() ) )
-		{
-			Msg("Failed to add condition and/or serialize item grant request. This is probably caused by having a string that's too long.\n" );
-			return;
-		}
-		GCClientSystem()->BSendMessage( msg );
-	}
-}
-
-CON_COMMAND_F( item_rolllootlist, "Force a loot list rool for the local player. Format: item_rolllootlist <loot list definition name>", FCVAR_NONE )
-{
-	if ( !steamapicontext || !steamapicontext->SteamUser() )
-	{
-		Msg("Not connected to Steam.\n");
-		return;
-	}
-	CSteamID steamIDForPlayer = steamapicontext->SteamUser()->GetSteamID();
-	if ( !steamIDForPlayer.IsValid() )
-	{
-		Msg("Failed to find a valid steamID for the local player.\n");
-		return;
-	}
-
-	Msg("Sending request to roll '%s' for Local Player (%llu)\n", args[1], steamIDForPlayer.ConvertToUint64() );
-
-	GCSDK::CProtoBufMsg<CMsgDevDebugRollLootRequest> msg( k_EMsgGCDev_DebugRollLootRequest );
-	msg.Body().set_receiver( steamIDForPlayer.ConvertToUint64() );
-	msg.Body().set_loot_list_name( args[1] );
-	GCClientSystem()->BSendMessage( msg );
 }
 
 #include "econ_item_description.h"

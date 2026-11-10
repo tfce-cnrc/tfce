@@ -452,12 +452,6 @@ $Project "Server (TF)"
 				$File	"$SRCDIR\game\shared\tf\tf_weapon_rocketpack.h"
 			}
 
-			$Folder	"MiniGames"
-			{
-				$File	"tf\minigames\tf_duel.cpp"
-				$File	"tf\minigames\tf_duel.h"
-			}
-
 			$Folder	"Bot"
 			{
 				$Folder	"Behavior"

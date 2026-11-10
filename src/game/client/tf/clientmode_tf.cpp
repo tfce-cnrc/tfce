@@ -334,9 +334,7 @@ void CTFModeManager::LevelShutdown( void )
 	g_pClientMode->LevelShutdown();
 
 	extern void CL_Training_LevelShutdown();
-	extern void CL_Halloween_LevelShutdown();
 	CL_Training_LevelShutdown();
-	CL_Halloween_LevelShutdown();
 }
 
 //-----------------------------------------------------------------------------
@@ -1552,13 +1550,6 @@ void OnAskFavoriteDialogButtonPressed( bool bConfirm, void *pContext )
 															  GetClientModeTFNormal()->GetLastConnectedServerPort(),
 															  k_unFavoriteFlagFavorite, 
 															  CRTime::RTime32TimeCur() );
-
-		// Send it to the GC
-		GCSDK::CGCMsg< MsgGCServerBrowser_Server_t > msg( k_EMsgGCServerBrowser_FavoriteServer );
-		msg.Body().m_unIP = GetClientModeTFNormal()->GetLastConnectedServerIP();
-		msg.Body().m_usPort = GetClientModeTFNormal()->GetLastConnectedServerPort();
-		msg.Body().m_ubSource = k_EGCMsgServerBrowser_FromAutoAskDialog;
-		GCClientSystem()->BSendMessage( msg );
 	}
 }
 
@@ -1577,13 +1568,6 @@ void OnAskBlacklistDialogButtonPressed( bool bConfirm, void *pContext )
 							 GetClientModeTFNormal()->GetLastConnectedServerPort() );
 
 		blackList.SaveToFile( BLACKLIST_DEFAULT_SAVE_FILE );
-
-		// Send it to the GC
-		GCSDK::CGCMsg< MsgGCServerBrowser_Server_t > msg( k_EMsgGCServerBrowser_BlacklistServer );
-		msg.Body().m_unIP = GetClientModeTFNormal()->GetLastConnectedServerIP();
-		msg.Body().m_usPort = GetClientModeTFNormal()->GetLastConnectedServerPort();
-		msg.Body().m_ubSource = k_EGCMsgServerBrowser_FromAutoAskDialog;
-		GCClientSystem()->BSendMessage( msg );
 	}
 }
 

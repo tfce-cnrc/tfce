@@ -24,7 +24,6 @@
 #include "tf_gamestats_shared.h"
 #include "tf_controls.h"
 #include "item_model_panel.h"
-#include "motd.h"
 #include "gcsdk/gcclientsdk.h"
 #include "local_steam_shared_object_listener.h"
 
@@ -100,14 +99,7 @@ public:
 	void		 SetNotificationsPanelVisible( bool bVisible );
 	void		 AdjustNotificationsPanelHeight();
 
-	void		 SetMOTDButtonVisible( bool bVisible );
-	void		 SetMOTDVisible( bool bVisible );
 //	void		 SetWatchStreamVisible( bool bVisible );
-	void		 UpdateMOTD( bool bNewMOTDs );
-	bool		 ReloadedAllMOTDs( void ) { return m_bReloadedAllMOTDs; }
-	CMOTDManager & GetMOTDManager() { return m_MOTDManager; }
-	RTime32		 GetLastMOTDRequestTime( void ) { return m_nLastMOTDRequestAt; }
-	ELanguage	 GetLastMOTDRequestLanguage( void ) { return m_nLastMOTDRequestLanguage; }
 
 	void		 UpdatePromotionalCodes( void );
 
@@ -156,34 +148,6 @@ private:
 	vgui::ScrollableEditablePanel	*m_pNotificationsScroller;
 	int								m_iNumNotifications;
 	int								m_iNotiPanelWide;
-
-	// MOTDs
-	vgui::EditablePanel				*m_pMOTDShowPanel;
-	vgui::EditablePanel				*m_pMOTDPanel;
-	vgui::Label						*m_pMOTDHeaderLabel;
-	vgui::ImagePanel				*m_pMOTDHeaderIcon;
-	vgui::ScrollableEditablePanel	*m_pMOTDTextScroller;
-	vgui::EditablePanel				*m_pMOTDTextPanel;
-	vgui::Label						*m_pMOTDTextLabel;
-	vgui::Label						*m_pMOTDTitleLabel;
-	vgui::EditablePanel				*m_pMOTDTitleImageContainer;
-	vgui::ImagePanel				*m_pMOTDTitleImage;
-	
-	int								m_hTitleLabelFont;
-	bool							m_bInitMOTD;
-
-	CExImageButton					*m_pMOTDNextButton;
-	CExImageButton					*m_pMOTDPrevButton;
-	CExButton						*m_pMOTDURLButton;
-
-	// MOTD handling
-	static CMOTDManager		m_MOTDManager;
-	bool					m_bHaveNewMOTDs;
-	RTime32					m_nLastMOTDRequestAt;
-	ELanguage				m_nLastMOTDRequestLanguage;
-	bool					m_bReloadedAllMOTDs;
-	int						m_iCurrentMOTD;
-	bool					m_bMOTDShownAtStartup;
 
 	vgui::ImagePanel		*m_pCharacterImagePanel;
 	int						 m_iCharacterImageIdx;

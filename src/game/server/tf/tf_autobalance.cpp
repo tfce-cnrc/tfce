@@ -9,7 +9,6 @@
 #include "tf_autobalance.h"
 #include "tf_gamerules.h"
 #include "team.h"
-#include "minigames/tf_duel.h"
 #include "player_resource.h"
 #include "tf_player_resource.h"
 

@@ -189,28 +189,6 @@ private:
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-class CEnableTemporaryHalloweenIssue : public CBaseTFIssue
-{
-public:
-	CEnableTemporaryHalloweenIssue( CVoteController *pVoteController ) : CBaseTFIssue( "Eternaween", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_Eternaween")
-
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual void		OnVoteFailed( int iEntityHoldingVote ) OVERRIDE;
-
-	virtual bool		IsYesNoVote( void ) OVERRIDE						{ return true; }
-	virtual bool		IsEnabled( void ) OVERRIDE							{ return false; }					// we'll manually set up this vote when an item gets used
-	virtual const char *GetDisplayString( void ) OVERRIDE					{ return "#TF_vote_eternaween"; }
-	virtual const char *GetVotePassedString( void ) OVERRIDE				{ return "#TF_vote_passed_eternaween"; }
-
-	virtual bool		BRecordVoteFailureEventForEntity( int iVoteCallingEntityIndex ) const OVERRIDE	{ return true; }
-
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
-};
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 class CTeamAutoBalanceIssue : public CBaseTFIssue
 {
 public:

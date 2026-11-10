@@ -253,7 +253,6 @@ public:
 
 	// Stats
 	void RecordDisguiseTime( );
-	void SW_ReportMerasmusStats( void );
 private:
 
 

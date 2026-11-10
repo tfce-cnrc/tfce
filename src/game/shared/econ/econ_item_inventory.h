@@ -372,8 +372,6 @@ protected:
 
 	float		m_flNextLoadPresetChange;
 
-	CMsgSetItemPositions m_msgPendingSetItemPositions;
-	CMsgLookupMultipleAccountNames m_msgPendingLookupAccountNames;
 
 	void OnPersonaStateChanged( PersonaStateChange_t *info );
 	CCallback< CInventoryManager, PersonaStateChange_t, false > m_sPersonaStateChangedCallback;

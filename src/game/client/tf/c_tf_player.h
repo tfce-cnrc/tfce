@@ -284,7 +284,6 @@ public:
 
 	bool			IsEnemyPlayer( void );
 	void			ShowNemesisIcon( bool bShow );
-	void			ShowDuelingIcon( bool bShow );
 	void			ShowIconForIT( bool bShow );
 
 	void			ShowBirthdayEffect( bool bShow );
@@ -483,7 +482,6 @@ public:
 
 	CMaterialReference *GetInvulnMaterialRef( void ) { return &m_InvulnerableMaterial; }
 	bool IsNemesisOfLocalPlayer();
-	bool ShouldShowDuelingIcon();
 	bool ShouldShowNemesisIcon();
 
 	virtual	IMaterial *GetHeadLabelMaterial( void );
@@ -655,7 +653,6 @@ public:
 
 	int				m_iOldPlayerClass;	// Used to detect player class changes
 	bool			m_bIsDisplayingNemesisIcon;
-	bool			m_bIsDisplayingDuelingIcon;
 	bool			m_bIsDisplayingIconForIT;
 	bool			m_bIsDisplayingTranqMark;
 	bool			m_bShouldShowBirthdayEffect;

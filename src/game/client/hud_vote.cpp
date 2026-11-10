@@ -587,19 +587,6 @@ void CVoteSetupDialog::OnCommand(const char *command)
 								const char *pReasonString = m_pComboBox->GetActiveItemUserData() ? m_pComboBox->GetActiveItemUserData()->GetName() : "other";
 								Q_snprintf( szVoteCommand, sizeof( szVoteCommand ), "callvote %s \"%d %s\"\n;", szIssueRaw, g_PR->GetUserID( iPlayerIndex ), pReasonString );
 								engine->ClientCmd( szVoteCommand );
-#ifdef TF_CLIENT_DLL
-								#if 0 // No longer being collected, see GC job comment
-								uint32 unSteamID = g_TF_PR->GetAccountID( iPlayerIndex );
-								if ( unSteamID != 0 )
-								{
-									GCSDK::CProtoBufMsg<CMsgTFVoteKickBanPlayer> msg( k_EMsgGCVoteKickBanPlayer );
-									uint32 reason = GetKickBanPlayerReason( pReasonString );
-									msg.Body().set_account_id_subject( unSteamID );
-									msg.Body().set_kick_reason( reason );
-									GCClientSystem()->BSendMessage( msg );
-								}
-								#endif // 0
-#endif
 							}
 						}
 					}
