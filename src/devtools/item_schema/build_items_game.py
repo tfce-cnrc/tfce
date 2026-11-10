@@ -117,10 +117,11 @@ COSMETIC_ATTRIBUTES = {
 # Top-level sections nothing reads, or that only served crafting, crates, the store,
 # the market, strange tracking, quests, matchmaking, the War, and item qualities and
 # grades (the attribute colors they used are built into the game). The class and
-# loadout slot ranges in game_info are fixed in the game's code, and collections
-# were only listed in item tooltips.
+# loadout slot ranges in game_info are fixed in the game's code, collections
+# were only listed in item tooltips, and maps are described by the per-map files
+# in game/mod_tf/maps.
 REMOVED_SECTIONS = (
-	'game_info', 'item_collections',
+	'game_info', 'item_collections', 'master_maps_list',
 	'quest_objective_conditions', 'mvm_tours', 'matchmaking_categories', 'maps', 'war_definitions',
 	'recipes', 'steam_packages', 'community_market_item_remaps', 'item_series_types', 'item_levels',
 	'kill_eater_score_types', 'string_lookups', 'operations', 'client_loot_lists', 'revolving_loot_lists',
@@ -133,7 +134,6 @@ SECTIONS_NAMING_ITEMS = ( 'item_sets', 'armory_data', 'mvm_maps' )
 
 # Keys cut from every entry of a section
 REMOVED_SECTION_KEYS = {
-	'master_maps_list':	{ 'maptoken' },		# Map stamps are removed
 }
 
 # Item classes that are never equipped
