@@ -1855,10 +1855,6 @@ public:
 	typedef CUtlMap<int, attachedparticlesystem_t > ParticleDefinitionMap_t;
 	const ParticleDefinitionMap_t& GetAttributeControlledParticleSystems() const { return m_mapAttributeControlledParticleSystems; }
 
-	const CUtlVector< int > *GetWeaponUnusualParticleIndexes() const { return &m_vecAttributeControlledParticleSystemsWeapons; }
-	const CUtlVector< int > *GetCosmeticUnusualParticleIndexes() const { return &m_vecAttributeControlledParticleSystemsCosmetics; }
-	const CUtlVector< int > *GetTauntUnusualParticleIndexes() const { return &m_vecAttributeControlledParticleSystemsTaunts; }
-
 #ifdef CLIENT_DLL
 	locchar_t *GetParticleSystemLocalizedName( int index ) const;
 #endif // CLIENT_DLL
@@ -1985,9 +1981,6 @@ private:
 
 	// Contains information for attribute attached particle systems
 	CUtlMap<int, attachedparticlesystem_t >				m_mapAttributeControlledParticleSystems;
-	CUtlVector< int >									m_vecAttributeControlledParticleSystemsCosmetics;
-	CUtlVector< int >									m_vecAttributeControlledParticleSystemsWeapons;
-	CUtlVector< int >									m_vecAttributeControlledParticleSystemsTaunts;
 
 
 	// Contains information on which equip regions conflict with each other regions and how to
