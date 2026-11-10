@@ -2546,9 +2546,6 @@ void CEconItemSchema::Reset( void )
 	m_mapBaseItems.Purge();
 	m_dictItemSets.PurgeAndDeleteElements();
 	m_mapAttributeControlledParticleSystems.Purge();
-	m_vecAttributeControlledParticleSystemsCosmetics.Purge();
-	m_vecAttributeControlledParticleSystemsWeapons.Purge();
-	m_vecAttributeControlledParticleSystemsTaunts.Purge();
 
 	m_mapAttributes.Purge();
 	if ( m_pKVRawDefinition )
@@ -3456,39 +3453,12 @@ static const char *s_particle_controlpoint_names[] =
 bool CEconItemSchema::BInitAttributeControlledParticleSystems( KeyValues *pKVParticleSystems, CUtlVector<CUtlString> *pVecErrors )
 {
 	m_mapAttributeControlledParticleSystems.RemoveAll();
-	m_vecAttributeControlledParticleSystemsCosmetics.RemoveAll();
-	m_vecAttributeControlledParticleSystemsWeapons.RemoveAll();
-	m_vecAttributeControlledParticleSystemsTaunts.RemoveAll();
-	
-	CUtlVector< int > *pVec = NULL;
-
-	// Addictional groups we are tracking for.
-	// "cosmetic_unusual_effects"
-	// "weapon_unusual_effects"
-	// "taunt_unusual_effects"
 
 	if ( NULL != pKVParticleSystems )
 	{
+		// Effects are grouped into categories, which the mod ignores
 		FOR_EACH_TRUE_SUBKEY( pKVParticleSystems, pKVCategory )
 		{
-			// There is 3 Categories we want to track with additional info
-			if ( !V_strcmp( pKVCategory->GetName(), "cosmetic_unusual_effects" ) )
-			{
-				pVec = &m_vecAttributeControlledParticleSystemsCosmetics;
-			} 
-			else if ( !V_strcmp( pKVCategory->GetName(), "weapon_unusual_effects" ) )
-			{
-				pVec = &m_vecAttributeControlledParticleSystemsWeapons;
-			}
-			else if ( !V_strcmp( pKVCategory->GetName(), "taunt_unusual_effects" ) )
-			{
-				pVec = &m_vecAttributeControlledParticleSystemsTaunts;
-			}
-			else
-			{
-				pVec = NULL; // reset
-			}
-			
 			FOR_EACH_TRUE_SUBKEY( pKVCategory, pKVEntry )
 			{
 				int32 nItemIndex = atoi( pKVEntry->GetName() );
@@ -3512,11 +3482,6 @@ bool CEconItemSchema::BInitAttributeControlledParticleSystems( KeyValues *pKVPar
 				for ( int i=0; i<ARRAYSIZE( system.pszControlPoints ); ++i )
 				{
 					system.pszControlPoints[i] = pKVEntry->GetString( s_particle_controlpoint_names[i], NULL );
-				}
-
-				if ( pVec )
-				{
-					pVec->AddToTail( nItemIndex );
 				}
 			}
 		}
