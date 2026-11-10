@@ -117,9 +117,10 @@ COSMETIC_ATTRIBUTES = {
 # Top-level sections nothing reads, or that only served crafting, crates, the store,
 # the market, strange tracking, quests, matchmaking, the War, and item qualities and
 # grades (the attribute colors they used are built into the game). The class and
-# loadout slot ranges in game_info are fixed in the game's code.
+# loadout slot ranges in game_info are fixed in the game's code, and collections
+# were only listed in item tooltips.
 REMOVED_SECTIONS = (
-	'game_info',
+	'game_info', 'item_collections',
 	'quest_objective_conditions', 'mvm_tours', 'matchmaking_categories', 'maps', 'war_definitions',
 	'recipes', 'steam_packages', 'community_market_item_remaps', 'item_series_types', 'item_levels',
 	'kill_eater_score_types', 'string_lookups', 'operations', 'client_loot_lists', 'revolving_loot_lists',
@@ -128,7 +129,7 @@ REMOVED_SECTIONS = (
 )
 
 # Sections that name items, from which entries naming removed items are cut
-SECTIONS_NAMING_ITEMS = ( 'item_collections', 'item_sets', 'armory_data', 'mvm_maps' )
+SECTIONS_NAMING_ITEMS = ( 'item_sets', 'armory_data', 'mvm_maps' )
 
 # Keys cut from every entry of a section
 REMOVED_SECTION_KEYS = {
@@ -549,12 +550,6 @@ class Cutter:
 	def is_cut( self, node ):
 		return id( node ) in self.cut
 
-	def is_emptied( self, node ):
-		"""Is the node cut, or everything in it?"""
-		if self.is_cut( node ):
-			return True
-		return node.is_block() and bool( node.children ) and all( self.is_emptied( child ) for child in node.children )
-
 	def collapse( self, node ):
 		if self.is_cut( node ):
 			return True
@@ -664,13 +659,12 @@ def check_output( schema, output, kept_items, removed_names, removed_attributes 
 			if normalized( schema.items[ defindex ], removed_names ) != normalized( trimmed.items[ defindex ], removed_names ):
 				errors.append( 'Item %d %s changed' % ( defindex, schema.name( defindex ) ) )
 
-	# The game requires collections and sets to have items
-	for section in ( 'item_collections', 'item_sets' ):
-		node = trimmed.root.find( section )
-		for entry in ( node.children if node is not None else [] ):
-			items = entry.find( 'items' )
-			if items is None or not items.children:
-				errors.append( '%s "%s" has no items left' % ( section, entry.key ) )
+	# The game requires sets to have items
+	item_sets = trimmed.root.find( 'item_sets' )
+	for entry in ( item_sets.children if item_sets is not None else [] ):
+		items = entry.find( 'items' )
+		if items is None or not items.children:
+			errors.append( 'item_sets "%s" has no items left' % entry.key )
 
 	# Anything still naming a removed item or attribute would fail to load
 	quoted = { m.group( 1 ) for m in re.finditer( r'"([^"\n]*)"', output ) }
@@ -770,18 +764,11 @@ def main():
 		else:
 			cutter.mark( node )
 
-	# Entries naming removed items. Collections left without items go too, and with them
-	# the references to them.
+	# Entries naming removed items
 	for name in SECTIONS_NAMING_ITEMS:
 		node = schema.root.find( name )
 		if node is not None:
 			strip_item_names( cutter, node, removed_names )
-	collections = schema.root.find( 'item_collections' )
-	for collection in ( collections.children if collections is not None else [] ):
-		items = collection.find( 'items' )
-		if items is not None and cutter.is_emptied( items ):
-			cutter.mark( collection )
-			removed_names.add( collection.key )
 
 	# Keys and attributes of the kept items and prefabs
 	for node in kept_prefabs:
