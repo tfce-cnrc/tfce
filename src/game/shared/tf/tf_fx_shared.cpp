@@ -20,12 +20,12 @@
 #include "tf_passtime_logic.h"
 #endif
 
-ConVar tf_weaponspreads_type( "tf_weaponspreads_type", "0", FCVAR_REPLICATED | FCVAR_NOTIFY,
+ConVar tf_weaponspreads_type( "tf_weaponspreads_type", "2", FCVAR_REPLICATED | FCVAR_NOTIFY,
 	"0 - Weapons that fire multiple pellets per shot will use a random pattern distribution.\n"
 	"1 - Weapons that fire multiple pellets per shot will use a fixed pattern pellet distribution.\n"
 	"2 - Weapons that fire multiple pellets per shot will use a uniformly discrete random pellet distribution.",
 	true, WEAPON_SPREAD_RANDOM, true, WEAPON_SPREAD_COUNT - 1 );
-ConVar tf_weaponspreads_shape( "tf_weaponspreads_shape", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "Shape of the pellet distribution. 0 = square, 1 = disk.", true, 0.f, true, 1.f );
+ConVar tf_weaponspreads_shape( "tf_weaponspreads_shape", "1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Shape of the pellet distribution. 0 = square, 1 = disk.", true, 0.f, true, 1.f );
 ConVar tf_weaponspreads_jitter( "tf_weaponspreads_jitter", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "Random per-pellet offset, in unit spread, added to fixed and uniformly discrete random pellet distribution.", true, 0.f, true, 1.f );
 
 // Client specific.
