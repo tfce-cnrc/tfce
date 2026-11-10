@@ -105,7 +105,6 @@ CTFHudPlayerClass::CTFHudPlayerClass( Panel *parent, const char *name ) : Editab
 	m_nDisguiseClass = TF_CLASS_UNDEFINED;
 	m_hDisguiseWeapon = NULL;
 	m_flNextThink = 0.0f;
-	m_nKillStreak = 0;
 	m_nVisionFilterFlags = 0;
 
 	m_bUsePlayerModel = cl_hud_playerclass_use_playermodel.GetBool();
@@ -412,16 +411,9 @@ void CTFHudPlayerClass::OnThink()
 		m_pCarryingWeaponPanel->SetVisible( bShowCarryingWeaponPanel );
 	}
 
-	if ( m_bUsePlayerModel && m_pPlayerModelPanel )
+	if ( m_bUsePlayerModel && m_pPlayerModelPanel && bForceEyeUpdate )
 	{
-		bool bPlaySparks = false;
-		int iKillStreak = pPlayer->m_Shared.GetStreak( CTFPlayerShared::kTFStreak_Kills );
-		if ( iKillStreak != m_nKillStreak && iKillStreak > 0 )
-		{
-			bPlaySparks = true;
-		}
-		m_nKillStreak = iKillStreak;
-		m_pPlayerModelPanel->SetEyeGlowEffect( pPlayer->GetEyeGlowEffect(), pPlayer->GetEyeGlowColor( false ), pPlayer->GetEyeGlowColor( true ), bForceEyeUpdate, bPlaySparks );
+		m_pPlayerModelPanel->RefreshEyeGlow();
 	}
 }
 

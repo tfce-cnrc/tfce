@@ -832,8 +832,6 @@ CTFPlayerShared::CTFPlayerShared()
 	m_bParachuteEquipped = false;
 
 	m_iDecapitations = m_iOldDecapitations = 0;
-	m_iOldKillStreak = 0;
-	m_iOldKillStreakWepSlot = 0;
 
 	m_flNextNoiseMakerTime = 0;
 	m_iSpawnRoomTouchCount = 0;
@@ -941,8 +939,6 @@ void CTFPlayerShared::Init( CTFPlayer *pPlayer )
 	m_bParachuteEquipped = false;
 
 	m_iDecapitations = m_iOldDecapitations = 0;
-	m_iOldKillStreak = 0;
-	m_iOldKillStreakWepSlot = 0;
 
 	SetJumping( false );
 	SetAssist( NULL );
@@ -3266,13 +3262,6 @@ void CTFPlayerShared::ConditionThink( void )
 #endif
 
 	CheckDisguiseTimer();
-
-#ifdef CLIENT_DLL
-	if ( InCond( TF_COND_TAUNTING ) && m_flTauntParticleRefireTime > 0.0f && gpGlobals->curtime >= m_flTauntParticleRefireTime )
-	{
-		FireClientTauntParticleEffects();
-	}
-#endif // CLIENT_DLL
 }
 
 //-----------------------------------------------------------------------------
@@ -3835,119 +3824,6 @@ void CTFPlayerShared::OnRemoveMadMilk( void )
 #endif
 }
 
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-CTFPlayerShared::taunt_particle_state_t CTFPlayerShared::GetClientTauntParticleDesiredState() const
-{
-	const itemid_t unTauntSourceItemID = GetTauntSourceItemID();
-	if ( unTauntSourceItemID != INVALID_ITEM_ID )
-	{
-		CSteamID steamIDForPlayer;
-		m_pOuter->GetSteamID( &steamIDForPlayer );
-
-		CPlayerInventory *pInventory = InventoryManager()->GetInventoryForAccount( steamIDForPlayer.GetAccountID() );
-		CEconItemView *pTauntItem = pInventory ? pInventory->GetInventoryItemByItemID( unTauntSourceItemID ) : NULL;
-
-		if ( pTauntItem )
-		{
-			static CSchemaAttributeDefHandle pAttrDef_TauntAttachParticleIndex( "taunt attach particle index" );
-			uint32 unUnusualEffectIndex = 0;
-			if ( pTauntItem->FindAttribute( pAttrDef_TauntAttachParticleIndex, &unUnusualEffectIndex ) && unUnusualEffectIndex > 0 )
-			{
-				const attachedparticlesystem_t *pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( unUnusualEffectIndex );
-				if ( pParticleSystem )
-				{
-					// TF Team Color Particles
-					if ( m_pOuter->GetTeamNumber() == TF_TEAM_BLUE && V_stristr( pParticleSystem->pszSystemName, "_teamcolor_red" ) )
-					{
-						static char pBlue[256];
-						V_StrSubst( pParticleSystem->pszSystemName, "_teamcolor_red", "_teamcolor_blue", pBlue, 256 );
-						pParticleSystem = GetItemSchema()->FindAttributeControlledParticleSystem( pBlue );
-					}
-					else if ( m_pOuter->GetTeamNumber() == TF_TEAM_RED && V_stristr( pParticleSystem->pszSystemName, "_teamcolor_blue" ) )
-					{
-						// Guard against accidentally giving out the blue team color (support tool)
-						static char pRed[256];
-						V_StrSubst( pParticleSystem->pszSystemName, "_teamcolor_blue", "_teamcolor_red", pRed, 256 );
-						pParticleSystem = GetItemSchema()->FindAttributeControlledParticleSystem( pRed );
-					}
-
-					return taunt_particle_state_t( pParticleSystem->pszSystemName, pParticleSystem->fRefireTime );
-				}
-			}
-
-			for ( int i=0; i<m_pOuter->GetNumWearables(); ++i )
-			{
-				C_EconWearable *pWearable = m_pOuter->GetWearable( i );
-				CEconItemView *pItem = pWearable && pWearable->GetAttributeContainer() && pWearable->GetAttributeContainer()->GetItem() ? pWearable->GetAttributeContainer()->GetItem() : NULL;
-				
-				// check for Unusual Cap def index (1173)
-				if ( pItem && pItem->GetItemDefIndex() == 1173 && pItem->FindAttribute( pAttrDef_TauntAttachParticleIndex, &unUnusualEffectIndex ) && unUnusualEffectIndex > 0 )
-				{
-					const attachedparticlesystem_t *pParticleSystem = GetItemSchema()->GetAttributeControlledParticleSystem( unUnusualEffectIndex );
-					if ( pParticleSystem )
-					{
-						// TF Team Color Particles
-						if ( m_pOuter->GetTeamNumber() == TF_TEAM_BLUE && V_stristr( pParticleSystem->pszSystemName, "_teamcolor_red" ) )
-						{
-							static char pBlue[256];
-							V_StrSubst( pParticleSystem->pszSystemName, "_teamcolor_red", "_teamcolor_blue", pBlue, 256 );
-							pParticleSystem = GetItemSchema()->FindAttributeControlledParticleSystem( pBlue );
-						}
-						else if ( m_pOuter->GetTeamNumber() == TF_TEAM_RED && V_stristr( pParticleSystem->pszSystemName, "_teamcolor_blue" ) )
-						{
-							// Guard against accidentally giving out the blue team color (support tool)
-							static char pRed[256];
-							V_StrSubst( pParticleSystem->pszSystemName, "_teamcolor_blue", "_teamcolor_red", pRed, 256 );
-							pParticleSystem = GetItemSchema()->FindAttributeControlledParticleSystem( pRed );
-						}
-
-						return taunt_particle_state_t( pParticleSystem->pszSystemName, pParticleSystem->fRefireTime );
-					}
-				}
-			}
-		}
-	}
-
-	return taunt_particle_state_t( NULL, 0.0f );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayerShared::FireClientTauntParticleEffects()
-{
-	taunt_particle_state_t TauntParticleState = GetClientTauntParticleDesiredState();
-	if ( TauntParticleState.first )
-	{
-		if ( m_pOuter->m_pTauntEffect )
-		{
-			m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pTauntEffect );
-		}
-
-		if ( !m_pOuter->GetTauntEconItemView() )
-			return;
-
-		if ( !m_pOuter->GetTauntEconItemView()->GetStaticData() )
-			return;
-
-		if ( !m_pOuter->GetTauntEconItemView()->GetStaticData()->GetTauntData() )
-			return;
-
-		const char *pszAttachment = m_pOuter->GetTauntEconItemView()->GetStaticData()->GetTauntData()->GetParticleAttachment();
-		int iAttachment = pszAttachment ? m_pOuter->LookupAttachment( pszAttachment ) : INVALID_PARTICLE_ATTACHMENT;
-		m_pOuter->m_pTauntEffect = m_pOuter->ParticleProp()->Create( TauntParticleState.first, iAttachment != INVALID_PARTICLE_ATTACHMENT ? PATTACH_POINT_FOLLOW : PATTACH_ABSORIGIN_FOLLOW, iAttachment, vec3_origin );
-
-		if ( TauntParticleState.second > 0.0f )
-		{
-			m_flTauntParticleRefireTime = gpGlobals->curtime + TauntParticleState.second;
-		}
-	}
-}
-#endif // CLIENT_DLL
-
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
@@ -3985,8 +3861,6 @@ void CTFPlayerShared::OnAddTaunting( void )
 
 #ifdef GAME_DLL
 	m_pOuter->PlayWearableAnimsForPlaybackEvent( WAP_START_TAUNTING );
-#else
-	FireClientTauntParticleEffects();
 #endif
 }
 
@@ -4056,14 +3930,6 @@ void CTFPlayerShared::OnRemoveTaunting( void )
 
 	int nMapDonationAmount = MapInfo_GetDonationAmount( steamIDForPlayer.GetAccountID(), engine->GetLevelName() );
 	m_pOuter->SetFootStamps( nMapDonationAmount );
-
-	if ( m_pOuter->m_pTauntEffect )
-	{
-		m_pOuter->ParticleProp()->StopEmissionAndDestroyImmediately( m_pOuter->m_pTauntEffect );
-		m_pOuter->m_pTauntEffect = NULL;
-	}
-
-	m_flTauntParticleRefireTime = 0.0f;
 #endif
 
 	m_pOuter->m_PlayerAnimState->ResetGestureSlot( GESTURE_SLOT_VCD );
@@ -6451,39 +6317,6 @@ void CTFPlayerShared::ClientDemoBuffThink( void )
 		}
 	}
 }
-
-//-----------------------------------------------------------------------------
-void CTFPlayerShared::ClientKillStreakBuffThink( void )
-{
-	int nLoadoutSlot = m_pOuter->GetActiveTFWeapon() ? m_pOuter->GetActiveTFWeapon()->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( m_pOuter->GetPlayerClass()->GetClassIndex() ) : LOADOUT_POSITION_PRIMARY;
-	int nKillStreak = GetStreak(kTFStreak_Kills);
-	if ( nKillStreak != m_iOldKillStreak || m_iOldKillStreakWepSlot != nLoadoutSlot )
-	{
-		m_pOuter->UpdateKillStreakEffects( nKillStreak, m_iOldKillStreak < nKillStreak );
-		m_iOldKillStreak = nKillStreak;
-		m_iOldKillStreakWepSlot = nLoadoutSlot;
-	}
-	else if ( !m_pOuter->IsAlive() )
-	{
-		m_pOuter->UpdateKillStreakEffects( 0, false );
-	}
-	else
-	{
-		static bool bAlternate = false;
-		Vector vColor = bAlternate ? m_pOuter->m_vEyeGlowColor1 : m_pOuter->m_vEyeGlowColor2;
-
-		if ( m_pOuter->m_pEyeGlowEffect[0] )
-		{
-			m_pOuter->m_pEyeGlowEffect[0]->SetControlPoint( CUSTOM_COLOR_CP1, vColor );
-		}
-		if ( m_pOuter->m_pEyeGlowEffect[1] )
-		{
-			m_pOuter->m_pEyeGlowEffect[1]->SetControlPoint( CUSTOM_COLOR_CP1, vColor );
-		}
-		//
-		bAlternate = !bAlternate;
-	}
-}
 #endif
 
 //-----------------------------------------------------------------------------
@@ -6969,7 +6802,6 @@ void CTFPlayerShared::OnAddStealthed( void )
 		m_pOuter->ParticleProp()->StopParticlesNamed( "balloontoss_drip", true );
 
 		m_pOuter->UpdateSpyStateChange();
-		m_pOuter->UpdateKillStreakEffects( GetStreak( kTFStreak_Kills ) );
 	}
 #endif
 
@@ -7057,7 +6889,6 @@ void CTFPlayerShared::OnRemoveStealthed( void )
 	if ( bFirstPrediction )
 	{
 		m_pOuter->UpdateSpyStateChange();
-		m_pOuter->UpdateKillStreakEffects( GetStreak( kTFStreak_Kills ) );
 	}
 #endif
 

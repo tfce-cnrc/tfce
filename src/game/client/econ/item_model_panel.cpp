@@ -3037,11 +3037,9 @@ void CItemModelPanel::UpdatePanels( void )
 		m_pIsUnusualImage->SetVisible( false );
 	
 		static CSchemaAttributeDefHandle pAttrDef_ParticleEffect( "attach particle effect" );
-		static CSchemaAttributeDefHandle pAttrDef_TauntParticle( "taunt attach particle index" );
-		if ( pAttrDef_ParticleEffect && pAttrDef_TauntParticle && !m_bIsMouseOverPanel )
+		if ( pAttrDef_ParticleEffect && !m_bIsMouseOverPanel )
 		{
-			// Cant use quality cause of old legacy items.  Quality is just a quick test
-			if ( m_ItemData.FindAttribute( pAttrDef_ParticleEffect ) || m_ItemData.FindAttribute( pAttrDef_TauntParticle ) )
+			if ( m_ItemData.FindAttribute( pAttrDef_ParticleEffect ) )
 			{
 				m_pIsUnusualImage->SetImage( "viewmode_unusual" );
 				m_pIsUnusualImage->SetVisible( true );
