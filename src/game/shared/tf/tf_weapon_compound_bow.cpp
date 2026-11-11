@@ -376,9 +376,33 @@ bool CTFCompoundBow::Holster( CBaseCombatWeapon *pSwitchingTo )
 		pPlayer->m_Shared.RemoveCond( TF_COND_AIMING );
 		pPlayer->TeamFortress_SetSpeed();
 	}
+
 	m_bNoFire = false;
 	SetArrowAlight( false );
+
 	SetInternalChargeBeginTime( 0 );
+
+	// Allow bow to silently reload like the flaregun
+	// Copied from crossbow code w/o edit
+	if ( m_iClip1 == 0 )
+	{
+		// These Values need to match the anim times since all this stuff is actually driven by animation sequence time in the base code
+		float flFireDelay = ApplyFireDelay( m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeFireDelay );
+
+		float flReloadTime = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeReload;
+		CALL_ATTRIB_HOOK_FLOAT( flReloadTime, mult_reload_time );
+		CALL_ATTRIB_HOOK_FLOAT( flReloadTime, mult_reload_time_hidden );
+		CALL_ATTRIB_HOOK_FLOAT( flReloadTime, fast_reload );
+
+		float flIdleTime = GetLastPrimaryAttackTime() + flFireDelay + flReloadTime;
+		if ( GetWeaponIdleTime() < flIdleTime )
+		{
+			SetWeaponIdleTime( flIdleTime );
+			m_flNextPrimaryAttack = flIdleTime;
+		}
+
+		IncrementAmmo();
+	}
 
 	return BaseClass::Holster( pSwitchingTo );
 }
