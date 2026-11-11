@@ -22,6 +22,8 @@
 
 #define COMPOUND_BOW_ATTACHMENT_POINT "muzzle"
 
+static constexpr float COMPOUND_BOW_CHARGE_TIME_MAX = 2.0f;
+
 //=============================================================================
 //
 // Weapon tables.
@@ -209,7 +211,7 @@ void CTFCompoundBow::PrimaryAttack( void )
 
 		SendWeaponAnim( ACT_VM_PULLBACK );
 
-		float flRateMultiplyer = ApplyFireDelay( 1.0f );
+		float flRateMultiplyer = ApplyFireDelay( GetChargeMaxTime() );
 		ApplyRefireSpeedModifications( flRateMultiplyer );
 		if ( flRateMultiplyer > 0.0f )
 		{
@@ -269,7 +271,7 @@ void CTFCompoundBow::PrimaryAttack( void )
 float CTFCompoundBow::GetChargeMaxTime( void )
 {
 	// It takes less time to charge if the fire rate is higher
-	float flChargeMaxTime = ApplyFireDelay( 1.0f );
+	float flChargeMaxTime = ApplyFireDelay( COMPOUND_BOW_CHARGE_TIME_MAX );
 	ApplyRefireSpeedModifications( flChargeMaxTime );
 
 	return flChargeMaxTime;
@@ -283,7 +285,7 @@ float CTFCompoundBow::GetCurrentCharge( void )
 	if ( GetInternalChargeBeginTime() == 0 )
 		return 0;
 	else
-		return MIN( gpGlobals->curtime - GetInternalChargeBeginTime(), 1.f );
+		return MIN( gpGlobals->curtime - GetInternalChargeBeginTime(), COMPOUND_BOW_CHARGE_TIME_MAX );
 }
 
 //-----------------------------------------------------------------------------
@@ -305,7 +307,7 @@ float CTFCompoundBow::GetProjectileDamage( void )
 //-----------------------------------------------------------------------------
 float CTFCompoundBow::GetProjectileSpeed( void )
 {
-	return RemapValClamped( GetCurrentCharge(), 0.0f, GetChargeMaxTime(), 1800, 2600 );
+	return RemapValClamped( GetCurrentCharge() / GetChargeMaxTime(), 0.0f, 1.0f, 1800, 2600 );
 }
 
 //-----------------------------------------------------------------------------
@@ -313,7 +315,7 @@ float CTFCompoundBow::GetProjectileSpeed( void )
 //-----------------------------------------------------------------------------
 float CTFCompoundBow::GetProjectileGravity( void )
 {
-	return RemapValClamped( GetCurrentCharge(), 0.0f, GetChargeMaxTime(), 0.5, 0.1 );
+	return RemapValClamped( GetCurrentCharge() / GetChargeMaxTime(), 0.0f, 1.0f, 0.5, 0.1 );
 }
 
 
