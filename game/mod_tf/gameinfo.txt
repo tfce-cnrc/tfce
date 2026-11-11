@@ -1,6 +1,8 @@
 "GameInfo"
 {
-	game					"Frog Fortress 2"
+	game					"Team Fortress: Canaric Edition"
+	title					"Team Fortress: Canaric Edition"
+	developer				"Canaric"
 	type 					multiplayer_only
 	nomodels				1
 	nohimodel 				1
