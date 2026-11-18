@@ -84,6 +84,7 @@ public:
 #include "hudtexturehandle.h"
 
 class CHudElement;
+class KeyValues;
 class CHudRenderGroup;
 
 //-----------------------------------------------------------------------------
@@ -208,6 +209,7 @@ extern CHud gHUD;
 extern vgui::HFont g_hFontTrebuchet24;
 
 void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, const char *szFilenameWithoutExtension, const unsigned char *pICEKey );
+void LoadHudTexturesFromKeyValues( CUtlDict< CHudTexture *, int >& list, KeyValues *pKeyValuesData );
 
 void GetHudSize( int& w, int &h );
 

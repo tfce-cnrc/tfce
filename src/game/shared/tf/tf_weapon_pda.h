@@ -69,9 +69,6 @@ public:
 	virtual bool	CanInspect() const OVERRIDE { return false; }
 
 
-public:	
-	CTFWeaponInfo	*m_pWeaponInfo;
-
 private:
 #ifdef CLIENT_DLL
 	void HideBuildMenu() const;

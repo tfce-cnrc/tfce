@@ -300,6 +300,31 @@ bool ReadWeaponDataFromFileForSlot( IFileSystem* pFilesystem, const char *szWeap
 
 
 //-----------------------------------------------------------------------------
+// Purpose: Parse weapon info from data that didn't come from a script file
+//-----------------------------------------------------------------------------
+WEAPON_FILE_INFO_HANDLE RegisterWeaponInfoFromKeyValues( const char *pszName, const char *pszWeaponName, KeyValues *pKeyValuesData, bool bReparse )
+{
+	WEAPON_FILE_INFO_HANDLE hWeaponInfo = FindWeaponInfoSlot( pszName );
+	FileWeaponInfo_t *pFileInfo = GetFileWeaponInfoFromHandle( hWeaponInfo );
+	Assert( pFileInfo );
+
+	if ( pFileInfo->bParsedScript && !bReparse )
+		return hWeaponInfo;
+
+	if ( pFileInfo->m_pSourceData )
+	{
+		pFileInfo->m_pSourceData->deleteThis();
+	}
+	pFileInfo->Reset();
+
+	pFileInfo->Parse( pKeyValuesData, pszWeaponName );
+	pFileInfo->m_pSourceData = pKeyValuesData->MakeCopy();
+
+	return hWeaponInfo;
+}
+
+
+//-----------------------------------------------------------------------------
 // FileWeaponInfo_t implementation.
 //-----------------------------------------------------------------------------
 
@@ -342,6 +367,12 @@ FileWeaponInfo_t::FileWeaponInfo_t()
 	bShowUsageHint = false;
 	m_bAllowFlipping = true;
 	m_bBuiltRightHanded = true;
+	m_pSourceData = NULL;
+}
+
+void FileWeaponInfo_t::Reset()
+{
+	*this = FileWeaponInfo_t();
 }
 
 #ifdef CLIENT_DLL

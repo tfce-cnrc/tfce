@@ -73,6 +73,10 @@ public:
 	// Each game can override this to get whatever values it wants from the script.
 	virtual void Parse( KeyValues *pKeyValuesData, const char *szWeaponName );
 
+	// Puts every value back to its default, so the info can be parsed again.
+	// Each game that derives its own info overrides this to reset its own values too.
+	virtual void Reset();
+
 	
 public:	
 	bool					bParsedScript;
@@ -125,6 +129,10 @@ public:
 	CHudTexture 					*iconZoomedAutoaim;
 	CHudTexture						*iconSmall;
 
+	// The data this info was parsed from, when it didn't come from a script file.
+	// The client loads HUD sprites from its TextureData.
+	KeyValues				*m_pSourceData;
+
 // TF2 specific
 	bool					bShowUsageHint;							// if true, then when you receive the weapon, show a hint about it
 
@@ -135,6 +143,12 @@ public:
 // The weapon parse function
 bool ReadWeaponDataFromFileForSlot( IFileSystem* filesystem, const char *szWeaponName, 
 	WEAPON_FILE_INFO_HANDLE *phandle, const unsigned char *pICEKey = NULL );
+
+// Parse weapon info for a weapon class from data that didn't come from a script file. It's kept
+// under pszName, which can differ from the class name to keep several versions of a weapon's data.
+// Data already parsed under that name is kept, unless bReparse is set. The handle stays the
+// same either way, so weapons holding it see the new data.
+WEAPON_FILE_INFO_HANDLE RegisterWeaponInfoFromKeyValues( const char *pszName, const char *pszWeaponName, KeyValues *pKeyValuesData, bool bReparse = false );
 
 // If weapon info has been loaded for the specified class name, this returns it.
 WEAPON_FILE_INFO_HANDLE LookupWeaponInfoSlot( const char *name );

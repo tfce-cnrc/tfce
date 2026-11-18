@@ -8,6 +8,7 @@
 #include "tf_player_shared.h"
 #include "takedamageinfo.h"
 #include "tf_weaponbase.h"
+#include "tf_weapon_schema_data.h"
 #include "effect_dispatch_data.h"
 #include "tf_item.h"
 #include "entity_capture_flag.h"
@@ -8230,10 +8231,8 @@ void CTFPlayerShared::DetermineDisguiseWeapon( bool bForcePrimary )
 				continue;
 			const char *pWpnName = WeaponIdToAlias( pData->m_aWeapons[i] );
 			pWpnName = TranslateWeaponEntForClass( pWpnName, m_nDisguiseClass );
-			WEAPON_FILE_INFO_HANDLE	hWpnInfo = LookupWeaponInfoSlot( pWpnName );
-			Assert( hWpnInfo != GetInvalidWeaponInfoHandle() );
-			CTFWeaponInfo *pWeaponInfo = dynamic_cast<CTFWeaponInfo*>( GetFileWeaponInfoFromHandle( hWpnInfo ) );
-			if ( pWeaponInfo->iSlot == iCurrentSlot )
+			CTFWeaponInfo *pWeaponInfo = TF_GetWeaponInfo( pWpnName );
+			if ( pWeaponInfo && pWeaponInfo->iSlot == iCurrentSlot )
 			{
 				strDisguiseWeapon = pWeaponInfo->szClassName;
 			}

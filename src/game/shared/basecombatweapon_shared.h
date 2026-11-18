@@ -363,6 +363,12 @@ public:
 	// derive this function if you mod uses encrypted weapon info files
 	virtual const unsigned char *GetEncryptionKey( void );
 
+	// Finds this weapon's info and stores its handle. By default it's read from the script named after the classname.
+	virtual bool			LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo );
+	// Loads the weapon info and applies what it says about ammo types and HUD sprites
+	bool					ReadWeaponInfo( void );
+	WEAPON_FILE_INFO_HANDLE	GetWeaponFileInfoHandle() const { return m_hWeaponFileInfo; }
+
 	virtual int				GetPrimaryAmmoType( void )  const { return m_iPrimaryAmmoType; }
 	virtual int				GetSecondaryAmmoType( void )  const { return m_iSecondaryAmmoType; }
 	virtual int				Clip1() { return m_iClip1; }
@@ -500,7 +506,6 @@ public:
 	virtual void			GetViewmodelBoneControllers(C_BaseViewModel *pViewModel, float controllers[MAXSTUDIOBONECTRLS]) { return; }
 
 	virtual void			NotifyShouldTransmit( ShouldTransmitState_t state );
-	WEAPON_FILE_INFO_HANDLE	GetWeaponFileInfoHandle() { return m_hWeaponFileInfo; }
 
 	virtual int				GetWorldModelIndex( void );
 

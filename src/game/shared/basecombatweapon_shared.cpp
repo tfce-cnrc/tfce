@@ -237,6 +237,58 @@ const unsigned char *CBaseCombatWeapon::GetEncryptionKey( void )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Find this weapon's info, by default from the script named after its classname
+//-----------------------------------------------------------------------------
+bool CBaseCombatWeapon::LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo )
+{
+	return ReadWeaponDataFromFileForSlot( filesystem, GetClassname(), phWeaponFileInfo, GetEncryptionKey() );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Load the weapon info and resolve the ammo types and HUD sprites it names
+//-----------------------------------------------------------------------------
+bool CBaseCombatWeapon::ReadWeaponInfo( void )
+{
+	m_iPrimaryAmmoType = m_iSecondaryAmmoType = -1;
+
+	if ( !LoadWeaponInfo( &m_hWeaponFileInfo ) )
+		return false;
+
+	// Get the ammo indexes for the ammo's specified in the data file
+	if ( GetWpnData().szAmmo1[0] )
+	{
+		m_iPrimaryAmmoType = GetAmmoDef()->Index( GetWpnData().szAmmo1 );
+		if (m_iPrimaryAmmoType == -1)
+		{
+			Msg("ERROR: Weapon (%s) using undefined primary ammo type (%s)\n",GetClassname(), GetWpnData().szAmmo1);
+		}
+ #if defined ( TF_DLL ) || defined ( TF_CLIENT_DLL )
+		// Ammo override
+		int iModUseMetalOverride = 0;
+		CALL_ATTRIB_HOOK_INT( iModUseMetalOverride, mod_use_metal_ammo_type );
+		if ( iModUseMetalOverride )
+		{
+			m_iPrimaryAmmoType = (int)TF_AMMO_METAL;
+		}
+#endif
+	}
+	if ( GetWpnData().szAmmo2[0] )
+	{
+		m_iSecondaryAmmoType = GetAmmoDef()->Index( GetWpnData().szAmmo2 );
+		if (m_iSecondaryAmmoType == -1)
+		{
+			Msg("ERROR: Weapon (%s) using undefined secondary ammo type (%s)\n",GetClassname(),GetWpnData().szAmmo2);
+		}
+
+	}
+#if defined( CLIENT_DLL )
+	gWR.LoadWeaponSprites( GetWeaponFileInfoHandle() );
+#endif
+
+	return true;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 void CBaseCombatWeapon::Precache( void )
@@ -245,42 +297,9 @@ void CBaseCombatWeapon::Precache( void )
 	Assert( Q_strlen( GetClassname() ) > 0 );
 	// Msg( "Client got %s\n", GetClassname() );
 #endif
-	m_iPrimaryAmmoType = m_iSecondaryAmmoType = -1;
-
 	// Add this weapon to the weapon registry, and get our index into it
-	// Get weapon data from script file
-	if ( ReadWeaponDataFromFileForSlot( filesystem, GetClassname(), &m_hWeaponFileInfo, GetEncryptionKey() ) )
+	if ( ReadWeaponInfo() )
 	{
-		// Get the ammo indexes for the ammo's specified in the data file
-		if ( GetWpnData().szAmmo1[0] )
-		{
-			m_iPrimaryAmmoType = GetAmmoDef()->Index( GetWpnData().szAmmo1 );
-			if (m_iPrimaryAmmoType == -1)
-			{
-				Msg("ERROR: Weapon (%s) using undefined primary ammo type (%s)\n",GetClassname(), GetWpnData().szAmmo1);
-			}
- #if defined ( TF_DLL ) || defined ( TF_CLIENT_DLL )
-			// Ammo override
-			int iModUseMetalOverride = 0;
-			CALL_ATTRIB_HOOK_INT( iModUseMetalOverride, mod_use_metal_ammo_type );
-			if ( iModUseMetalOverride )
-			{
-				m_iPrimaryAmmoType = (int)TF_AMMO_METAL;
-			}
-#endif
- 		}
-		if ( GetWpnData().szAmmo2[0] )
-		{
-			m_iSecondaryAmmoType = GetAmmoDef()->Index( GetWpnData().szAmmo2 );
-			if (m_iSecondaryAmmoType == -1)
-			{
-				Msg("ERROR: Weapon (%s) using undefined secondary ammo type (%s)\n",GetClassname(),GetWpnData().szAmmo2);
-			}
-
-		}
-#if defined( CLIENT_DLL )
-		gWR.LoadWeaponSprites( GetWeaponFileInfoHandle() );
-#endif
 		// Precache models (preload to avoid hitch)
 		m_iViewModelIndex = 0;
 		m_iWorldModelIndex = 0;

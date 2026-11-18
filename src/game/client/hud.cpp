@@ -57,10 +57,21 @@ struct HudTextureFileRef
 
 void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, const char *szFilenameWithoutExtension, const unsigned char *pICEKey )
 {
-	KeyValues *pTemp, *pTextureSection;
-
 	KeyValues *pKeyValuesData = ReadEncryptedKVFile( filesystem, szFilenameWithoutExtension, pICEKey );
 	if ( pKeyValuesData )
+	{
+		LoadHudTexturesFromKeyValues( list, pKeyValuesData );
+		pKeyValuesData->deleteThis();
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Read the TextureFileRefs and TextureData blocks of already loaded data
+//-----------------------------------------------------------------------------
+void LoadHudTexturesFromKeyValues( CUtlDict< CHudTexture *, int >& list, KeyValues *pKeyValuesData )
+{
+	KeyValues *pTemp, *pTextureSection;
+
 	{
 		CUtlVector<HudTextureFileRef> hudTextureFileRefs;
 
@@ -135,9 +146,6 @@ void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, const char *szFilena
 			}
 		}
 	}
-
-	// Failed for some reason. Delete the Key data and abort.
-	pKeyValuesData->deleteThis();
 }
 
 //-----------------------------------------------------------------------------

@@ -16,9 +16,10 @@
 #include "econ_item_system.h"
 #include "c_tf_fx.h"
 #include "networkstringtabledefs.h"
+#include "tf_weapon_schema_data.h"
 
 //--------------------------------------------------------------------------------------------------------------
-CTFWeaponInfo *GetTFWeaponInfo( int iWeapon )
+CTFWeaponInfo *GetTFWeaponInfo( int iWeapon, int nDefID /*= -1*/ )
 {
 	// Get the weapon information.
 	const char *pszWeaponAlias = WeaponIdToAlias( iWeapon );
@@ -27,14 +28,9 @@ CTFWeaponInfo *GetTFWeaponInfo( int iWeapon )
 		return NULL;
 	}
 
-	WEAPON_FILE_INFO_HANDLE	hWpnInfo = LookupWeaponInfoSlot( pszWeaponAlias );
-	if ( hWpnInfo == GetInvalidWeaponInfoHandle() )
-	{
-		return NULL;
-	}
-
-	CTFWeaponInfo *pWeaponInfo = static_cast<CTFWeaponInfo*>( GetFileWeaponInfoFromHandle( hWpnInfo ) );
-	return pWeaponInfo;
+	// With the item's own changes to the weapon's data, if there's an item
+	const CEconItemDefinition *pItemDef = nDefID >= 0 ? ItemSystem()->GetStaticDataForItemByDefIndex( nDefID ) : NULL;
+	return TF_GetWeaponInfo( pszWeaponAlias, pItemDef );
 }
 
 //-----------------------------------------------------------------------------
@@ -49,13 +45,13 @@ void TFExplosionCallback( const Vector &vecOrigin, const Vector &vecNormal, int 
 	case TF_WEAPON_GRENADE_PIPEBOMB:
 	case TF_WEAPON_GRENADE_DEMOMAN:
 	case TF_WEAPON_PUMPKIN_BOMB:
-		pWeaponInfo = GetTFWeaponInfo( TF_WEAPON_PIPEBOMBLAUNCHER );
+		pWeaponInfo = GetTFWeaponInfo( TF_WEAPON_PIPEBOMBLAUNCHER, nDefID );
 		break;
 	case TF_WEAPON_FLAMETHROWER_ROCKET:
-		pWeaponInfo = GetTFWeaponInfo( TF_WEAPON_FLAMETHROWER );
+		pWeaponInfo = GetTFWeaponInfo( TF_WEAPON_FLAMETHROWER, nDefID );
 		break;
 	default:
-		pWeaponInfo = GetTFWeaponInfo( iWeaponID );
+		pWeaponInfo = GetTFWeaponInfo( iWeaponID, nDefID );
 		break;
 	}
 

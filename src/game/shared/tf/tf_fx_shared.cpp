@@ -6,6 +6,7 @@
 #include "cbase.h"
 #include "tf_fx_shared.h"
 #include "tf_weaponbase.h"
+#include "tf_weapon_schema_data.h"
 #include "takedamageinfo.h"
 #include "tf_gamerules.h"
 #include "tf_spread_pattern.h"
@@ -173,17 +174,6 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 		return;
 	}
 
-	WEAPON_FILE_INFO_HANDLE	hWpnInfo = LookupWeaponInfoSlot( pszWeaponAlias );
-	if ( hWpnInfo == GetInvalidWeaponInfoHandle() )
-	{
-		DevMsg( 1, "FX_FireBullets: LookupWeaponInfoSlot failed for weapon %s\n", pszWeaponAlias );
-		return;
-	}
-
-	CTFWeaponInfo *pWeaponInfo = static_cast<CTFWeaponInfo*>( GetFileWeaponInfoFromHandle( hWpnInfo ) );
-	if( !pWeaponInfo )
-		return;
-
 	bool bDoEffects = false;
 
 #ifdef CLIENT_DLL
@@ -193,6 +183,16 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 #endif
 	if ( !pPlayer )
 		return;
+
+	// The data of the weapon that fired, which has its item's changes. Other clients
+	// only get the weapon ID, so they look for the player's weapon of that ID.
+	CTFWeaponBase *pFiringWeapon = pWpn ? pWpn : pPlayer->Weapon_OwnsThisID( iWeapon );
+	const CTFWeaponInfo *pWeaponInfo = pFiringWeapon ? &pFiringWeapon->GetTFWpnData() : TF_GetWeaponInfo( pszWeaponAlias );
+	if ( !pWeaponInfo )
+	{
+		DevMsg( 1, "FX_FireBullets: no weapon data for weapon %s\n", pszWeaponAlias );
+		return;
+	}
 
 // Client specific.
 #ifdef CLIENT_DLL

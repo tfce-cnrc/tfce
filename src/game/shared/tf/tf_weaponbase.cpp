@@ -7,6 +7,7 @@
 #include "in_buttons.h"
 #include "takedamageinfo.h"
 #include "tf_weaponbase.h"
+#include "tf_weapon_schema_data.h"
 #include "ammodef.h"
 #include "tf_gamerules.h"
 #include "eventlist.h"
@@ -65,7 +66,7 @@
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imaterialvar.h"
 
-extern CTFWeaponInfo *GetTFWeaponInfo( int iWeapon );
+extern CTFWeaponInfo *GetTFWeaponInfo( int iWeapon, int nDefID = -1 );
 #endif
 
 
@@ -294,6 +295,9 @@ CTFWeaponBase::CTFWeaponBase()
 
 	// Initialize the weapon modes.
 	m_iWeaponMode = TF_WEAPON_PRIMARY_MODE;
+
+	m_pWeaponInfo = NULL;
+	m_unWeaponInfoItemDef = INVALID_ITEM_DEF_INDEX;
 	m_iReloadMode.Set( TF_RELOAD_START );
 
 	m_iAltFireHint = 0;
@@ -375,12 +379,9 @@ void CTFWeaponBase::Spawn()
 	// Set this here to allow players to shoot dropped weapons.
 	SetCollisionGroup( COLLISION_GROUP_WEAPON );
 
-	// Get the weapon information.
-	WEAPON_FILE_INFO_HANDLE	hWpnInfo = LookupWeaponInfoSlot( GetClassname() );
-	Assert( hWpnInfo != GetInvalidWeaponInfoHandle() );
-	CTFWeaponInfo *pWeaponInfo = dynamic_cast<CTFWeaponInfo*>( GetFileWeaponInfoFromHandle( hWpnInfo ) );
-	Assert( pWeaponInfo && "Failed to get CTFWeaponInfo in weapon spawn" );
-	m_pWeaponInfo = pWeaponInfo;
+	// Get the weapon information. Precache found it already.
+	m_pWeaponInfo = dynamic_cast<CTFWeaponInfo*>( GetFileWeaponInfoFromHandle( GetWeaponFileInfoHandle() ) );
+	Assert( m_pWeaponInfo && "Failed to get CTFWeaponInfo in weapon spawn" );
 
 	if ( GetPlayerOwner() )
 	{
@@ -535,6 +536,30 @@ const CTFWeaponInfo &CTFWeaponBase::GetTFWpnData() const
 	const CTFWeaponInfo *pTFInfo = dynamic_cast< const CTFWeaponInfo* >( pWeaponInfo );
 	Assert( pTFInfo );
 	return *pTFInfo;
+}
+
+// -----------------------------------------------------------------------------
+// Purpose: Weapon data comes from the item schema, with this weapon's item
+//			definition's changes
+// -----------------------------------------------------------------------------
+bool CTFWeaponBase::LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo )
+{
+	const CEconItemView *pItem = GetAttributeContainer()->GetItem();
+	const bool bHasItem = pItem && pItem->IsValid();
+	const CEconItemDefinition *pItemDef = bHasItem ? pItem->GetStaticData() : NULL;
+	m_unWeaponInfoItemDef = bHasItem ? pItem->GetItemDefIndex() : INVALID_ITEM_DEF_INDEX;
+
+	return TF_LoadWeaponInfo( GetClassname(), pItemDef, phWeaponFileInfo );
+}
+
+// -----------------------------------------------------------------------------
+// Purpose: Find the weapon data again, for when the item definition changed
+// -----------------------------------------------------------------------------
+void CTFWeaponBase::BindWeaponInfo()
+{
+	ReadWeaponInfo();
+	m_pWeaponInfo = dynamic_cast<CTFWeaponInfo*>( GetFileWeaponInfoFromHandle( GetWeaponFileInfoHandle() ) );
+	Assert( m_pWeaponInfo );
 }
 
 // -----------------------------------------------------------------------------
@@ -3467,6 +3492,14 @@ void CTFWeaponBase::WeaponReset( void )
 //-----------------------------------------------------------------------------
 void CTFWeaponBase::PostDataUpdate( DataUpdateType_t updateType )
 {
+	// The weapon data was found when this spawned, before the item definition was received
+	const CEconItemView *pItem = GetAttributeContainer()->GetItem();
+	const item_definition_index_t unItemDef = ( pItem && pItem->IsValid() ) ? pItem->GetItemDefIndex() : INVALID_ITEM_DEF_INDEX;
+	if ( unItemDef != m_unWeaponInfoItemDef )
+	{
+		BindWeaponInfo();
+	}
+
 	UpdateModelIndex();
 
 	BaseClass::PostDataUpdate( updateType );

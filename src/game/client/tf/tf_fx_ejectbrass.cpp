@@ -14,7 +14,7 @@
 #define TE_RIFLE_SHELL 1024
 #define TE_PISTOL_SHELL 2048
 
-extern CTFWeaponInfo *GetTFWeaponInfo( int iWeapon );
+extern CTFWeaponInfo *GetTFWeaponInfo( int iWeapon, int nDefID = -1 );
 
 //-----------------------------------------------------------------------------
 // Purpose: TF Eject Brass
@@ -40,7 +40,7 @@ void TF_EjectBrassCallback( const CEffectData &data )
 	// Otherwise, use the weapon default
 	if ( !pszBrassModel || !pszBrassModel[0] )
 	{
-		CTFWeaponInfo *pWeaponInfo = GetTFWeaponInfo( data.m_nHitBox );
+		CTFWeaponInfo *pWeaponInfo = GetTFWeaponInfo( data.m_nHitBox, data.m_nDamageType ? data.m_nDamageType : -1 );
 		if ( pWeaponInfo )
 		{
 			pszBrassModel = pWeaponInfo->m_szBrassModel;
