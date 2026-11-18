@@ -78,10 +78,6 @@ public:
 
 	virtual char const		*GetShootSound( int iIndex ) const;
 
-public:	
-
-	CTFWeaponInfo	*m_pWeaponInfo;
-
 protected:
 
 	virtual void	Swing( CTFPlayer *pPlayer );

@@ -27,6 +27,10 @@
 #include "iservervehicle.h"
 #include "func_break.h"
 
+#ifdef TF_DLL
+#include "tf_weapon_schema_data.h"
+#endif
+
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -91,7 +95,12 @@ extern ConVar ai_debug_shoot_positions;
 //-----------------------------------------------------------------------------
 void W_Precache(void)
 {
+#ifdef TF_DLL
+	// TF reads weapon data from the item schema
+	TF_PrecacheWeaponInfo();
+#else
 	PrecacheFileWeaponInfoDatabase( filesystem, g_pGameRules->GetEncryptionKey() );
+#endif
 
 #ifndef TF_DLL
 	g_sModelIndexFireball = CBaseEntity::PrecacheModel ("sprites/zerogxplode.vmt");// fireball

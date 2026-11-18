@@ -2610,19 +2610,10 @@ bool CTFBot::IsAmmoLow( void ) const
 		}
 
 		// no projectile, no ammo needed
-		const char *weaponAlias = WeaponIdToAlias( myWeapon->GetWeaponID() );
-		if ( weaponAlias )
+		if ( myWeapon->GetTFWpnData().GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_iProjectile == TF_PROJECTILE_NONE )
 		{
-			WEAPON_FILE_INFO_HANDLE	weaponInfoHandle = LookupWeaponInfoSlot( weaponAlias );
-			if ( weaponInfoHandle != GetInvalidWeaponInfoHandle() )
-			{
-				CTFWeaponInfo *weaponInfo = static_cast< CTFWeaponInfo * >( GetFileWeaponInfoFromHandle( weaponInfoHandle ) );
-				if ( weaponInfo && weaponInfo->GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_iProjectile == TF_PROJECTILE_NONE )
-				{
-					// we don't shoot anything, so we don't need ammo
-					return false;
-				}
-			}
+			// we don't shoot anything, so we don't need ammo
+			return false;
 		}
 
 		float ratio = (float)GetAmmoCount( TF_AMMO_PRIMARY ) / (float)( const_cast< CTFBot * >( this )->GetMaxAmmo( TF_AMMO_PRIMARY ) );
@@ -2669,19 +2660,10 @@ bool CTFBot::IsAmmoFull( void ) const
 		}
 
 		// no projectile, no ammo needed
-		const char *weaponAlias = WeaponIdToAlias( myWeapon->GetWeaponID() );
-		if ( weaponAlias )
+		if ( myWeapon->GetTFWpnData().GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_iProjectile == TF_PROJECTILE_NONE )
 		{
-			WEAPON_FILE_INFO_HANDLE	weaponInfoHandle = LookupWeaponInfoSlot( weaponAlias );
-			if ( weaponInfoHandle != GetInvalidWeaponInfoHandle() )
-			{
-				CTFWeaponInfo *weaponInfo = static_cast< CTFWeaponInfo * >( GetFileWeaponInfoFromHandle( weaponInfoHandle ) );
-				if ( weaponInfo && weaponInfo->GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_iProjectile == TF_PROJECTILE_NONE )
-				{
-					// we don't shoot anything, so we don't need ammo
-					return true;
-				}
-			}
+			// we don't shoot anything, so we don't need ammo
+			return true;
 		}
 
 		bool isPrimaryFull = GetAmmoCount( TF_AMMO_PRIMARY ) >= const_cast< CTFBot * >( this )->GetMaxAmmo( TF_AMMO_PRIMARY );
