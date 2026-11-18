@@ -388,17 +388,6 @@ public:
 
 	static void	OnPlayerWarningDlgConfirm( bool bConfirmed, void *pContext );	
 
-	enum eYouTubeStatus
-	{
-		kYouTubeStatus_Private,
-		kYouTubeStatus_RetrievingInfo,
-		kYouTubeStatus_RetrievedInfo,
-		kYouTubeStatus_CouldNotRetrieveInfo,
-		kYouTubeStatus_NotUploaded		
-	};
-
-	void SetYouTubeStatus( eYouTubeStatus status );
-
 	EditablePanel		*m_pInsetPanel;				// Parent to most child panels listed here - narrower than screen width
 	EditablePanel		*m_pInfoPanel;				// Container for info panels
 	ScrollableEditablePanel *m_pScrollPanel;
@@ -417,9 +406,6 @@ public:
 	CExButton			*m_pRenderButton;
 	CExButton			*m_pPlayButton;
 	CExButton			*m_pExportMovie;
-	CExButton			*m_pYouTubeUpload;
-	CExButton			*m_pYouTubeView;
-	CExButton			*m_pYouTubeShareURL;
 	CExImageButton		*m_pShowRenderInfoButton;
 	QueryableReplayItemHandle_t		m_hReplayItem;
 	ReplayHandle_t		m_hReplay;
