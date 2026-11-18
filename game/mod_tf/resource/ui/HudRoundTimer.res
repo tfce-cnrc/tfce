@@ -18,5 +18,26 @@
 		"NegativeColor"			"255 0 0 255"
 		"delta_lifetime"		"1.5"
 		"delta_item_font"		"HudFontMedium"
+
+		"TimePanelValue"
+		{
+			"ControlName"	"CExLabel"
+			"fieldName"		"TimePanelValue"
+			"font"			"HudFontMediumSmall"
+			"font_minmode"	"HudFontSmall"
+			"fgcolor"		"TanLight"
+			"xpos"			"23"
+			"xpos_minmode"	"39"
+			"ypos"			"11"
+			"ypos_minmode"	"6"
+			"zpos"			"3"
+			"wide"			"45"
+			"wide_minmode"	"30"
+			"tall"			"31"
+			"visible"		"1"
+			"enabled"		"1"
+			"textAlignment"	"center"
+			"labelText"		"0:00"
+		}
 	}
 }
