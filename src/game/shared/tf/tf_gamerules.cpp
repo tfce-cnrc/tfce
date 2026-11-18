@@ -10172,7 +10172,11 @@ void CTFGameRules::ClientDisconnected( edict_t *pClient )
 // Falling damage stuff.
 #define TF_PLAYER_MAX_SAFE_FALL_SPEED	650		
 
-ConVar tf_fall_damage_disablespread( "tf_fall_damage_disablespread", "0", FCVAR_NOTIFY | FCVAR_REPLICATED, "Toggles damage spread for player fall damage" );
+ConVar tf_fall_damage_spread( "tf_fall_damage_spread", "1", FCVAR_NOTIFY | FCVAR_REPLICATED,
+    "Toggles random damage spread for player fall damage:\n"
+    "0 - Disabled\n"
+    "1 - Enabled"
+);
 
 float CTFGameRules::FlPlayerFallDamage( CBasePlayer *pPlayer )
 {
@@ -10207,7 +10211,7 @@ float CTFGameRules::FlPlayerFallDamage( CBasePlayer *pPlayer )
 		float flRatio = (float)pPlayer->GetMaxHealth() / 100.0;
 		flFallDamage *= flRatio;
 
-		if ( !tf_fall_damage_disablespread.GetBool() )
+		if ( !tf_fall_damage_spread.GetBool() )
 			flFallDamage *= random->RandomFloat( 0.8, 1.2 );
 
 		int iCancelFallingDamage = 0;
