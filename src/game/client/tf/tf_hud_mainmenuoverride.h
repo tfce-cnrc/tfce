@@ -97,8 +97,6 @@ public:
 	void		 SetNotificationsPanelVisible( bool bVisible );
 	void		 AdjustNotificationsPanelHeight();
 
-//	void		 SetWatchStreamVisible( bool bVisible );
-
 	void		 UpdatePromotionalCodes( void );
 
 	void		 CheckTrainingStatus( void );
@@ -186,7 +184,6 @@ private:
 	CMainMenuToolTip		*m_pToolTip;
 	vgui::EditablePanel		*m_pToolTipEmbeddedPanel;
 
-	EditablePanel	*m_pWatchStreamButton;
 	EditablePanel	*m_pQuestLogButton;
 	EditablePanel	*m_pEventPromoContainer;
 	EditablePanel	*m_pSafeModeContainer;
