@@ -309,8 +309,9 @@ public:
 #endif
 	
     // TODO: Both of these should be updated to work with floats instead of ints.
-	int				GetReturnTime( int nMaxReturnTime );
+	float			GetReturnTime( int nMaxReturnTime );
     int             GetMaxReturnTime( void );
+	bool			ShouldPauseReturnTimeWhenCarried( void ) const;
 	
 	void			Capture( CTFPlayer *pPlayer, int nCapturePoint );
 	virtual void	PickUp( CTFPlayer *pPlayer, bool bInvisible );

@@ -2779,9 +2779,27 @@ void CCaptureFlag::RemoveFollower( CTFBot* pBot )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-int	CCaptureFlag::GetReturnTime( int nMaxReturnTime )
+float CCaptureFlag::GetReturnTime( int nMaxReturnTime )
 {
+	// Resume the return timer from where it was when the flag was picked up
+	if ( ShouldPauseReturnTimeWhenCarried() )
+	{
+		return clamp( m_flLastResetDuration, 0.f, (float)nMaxReturnTime );
+	}
+
     return GetReturnTimeShotClockMode( nMaxReturnTime );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: In Capture the Flag, the flag's return timer is paused while the
+// flag is carried and resumes once it's dropped, rather than restarting
+//-----------------------------------------------------------------------------
+bool CCaptureFlag::ShouldPauseReturnTimeWhenCarried( void ) const
+{
+	if ( m_nType != TF_FLAGTYPE_CTF || m_bUseShotClockMode )
+		return false;
+
+	return TFGameRules() && TFGameRules()->GetGameType() == TF_GAMETYPE_CTF;
 }
 
 //-----------------------------------------------------------------------------
