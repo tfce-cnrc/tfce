@@ -15,8 +15,11 @@
 #include "c_tf_playerresource.h"
 #include "tf_playerpanel.h"
 #include "tf_teamstatus.h"
+#include "tf_hud_freezepanel.h"
 
 using namespace vgui;
+
+ConVar tf_hud_team_status( "tf_hud_team_status", "1", FCVAR_ARCHIVE, "Display the class, health and life state of each player at the top of the screen." );
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -508,18 +511,23 @@ void CTFTeamStatus::Reset()
 //-----------------------------------------------------------------------------
 bool CTFTeamStatus::ShouldDraw( void )
 {
-	// Get the player and active weapon.
-	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
+	if ( !tf_hud_team_status.GetBool() )
+		return false;
 
-	if ( !pPlayer )
+	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
+	if ( !pPlayer || !g_TF_PR || !TFGameRules() )
 		return false;
 
 	int iLocalTeam = g_TF_PR->GetTeam( pPlayer->entindex() );
 	if ( iLocalTeam < FIRST_GAME_TEAM )
 		return false;
 
-	//if ( !ShouldUseMatchHUD() )
-	//		return false;
+	// MvM has its own player status display, and training has a dedicated HUD
+	if ( TFGameRules()->IsMannVsMachineMode() || TFGameRules()->IsInTraining() )
+		return false;
+
+	if ( IsTakingAFreezecamScreenshot() )
+		return false;
 
 	return true;
 }
