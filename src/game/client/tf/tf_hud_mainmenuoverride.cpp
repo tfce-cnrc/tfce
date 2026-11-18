@@ -359,13 +359,6 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 		m_pStoreButton->SetVisible(false);
 	}
 
-	m_pWatchStreamButton = dynamic_cast<EditablePanel*>(FindChildByName("WatchStreamButton"));
-	if (m_pWatchStreamButton)
-	{
-		m_pWatchStreamButton->SetVisible(false);
-		m_pWatchStreamButton->SetEnabled(false);
-	}
-
 	m_pQuestLogButton = dynamic_cast<EditablePanel*>(FindChildByName("QuestLogButton"));
 	if (m_pQuestLogButton)
 	{
@@ -901,20 +894,6 @@ void CHudMainMenuOverride::OnConfirm( KeyValues *pParams )
 	}
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-//void CHudMainMenuOverride::SetWatchStreamVisible( bool bVisible )
-//{
-//	m_pWatchStreamsPanel->SetVisible( bVisible );
-//
-//	if ( bVisible )
-//	{
-//		SetMOTDVisible( false );
-//		SetNotificationsPanelVisible( false );
-//	}
-//}
-
 bool CHudMainMenuOverride::CheckAndWarnForPREC( void )
 {
 	enum check_state
@@ -1040,8 +1019,6 @@ void CHudMainMenuOverride::SetNotificationsPanelVisible( bool bVisible )
 			m_pNotificationsScroller->InvalidateLayout();
 			m_pNotificationsScroller->GetScrollbar()->InvalidateLayout();
 			m_pNotificationsScroller->GetScrollbar()->SetValue( 0 );
-
-			//SetWatchStreamVisible( false );
 
 			m_pNotificationsShowPanel->SetVisible( false );
 
@@ -1299,11 +1276,6 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 
 		pEditor->Exit_ShowDialogs();
 #endif // REPLAY_ENABLED
-	}
-	else if ( FStrEq( "watch_stream", command ) )
-	{
-		//SetWatchStreamVisible( !m_pWatchStreamsPanel->IsVisible() );
-		vgui::system()->ShellExecute( "open", "https://www.twitch.tv/directory/game/Team%20Fortress%202" );
 	}
 	else if ( FStrEq( "view_update_page", command ) )
 	{
