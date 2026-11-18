@@ -36,6 +36,8 @@
 #include "tf_hud_robot_destruction_status.h"
 #include "tf_hud_passtime.h"
 #include "c_tf_passtime_logic.h"
+#include "tf_teamstatus.h"
+#include "tf_time_panel.h"
 
 void AddSubKeyNamed( KeyValues *pKeys, const char *pszName );
 
@@ -60,6 +62,9 @@ CTFHudObjectiveStatus::CTFHudObjectiveStatus( const char *pElementName )
 	, m_pMultipleEscortPanel( NULL )
 	, m_pTrainingPanel( NULL )
 	, m_pRobotDestructionPanel( NULL )
+	, m_pHudPasstime( NULL )
+	, m_pTeamStatus( NULL )
+	, m_pTimePanel( NULL )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -72,6 +77,8 @@ CTFHudObjectiveStatus::CTFHudObjectiveStatus( const char *pElementName )
 	m_pTrainingPanel = new CTFHudTraining(this, "ObjectiveStatusTraining" );
 	m_pRobotDestructionPanel = NULL;
 	m_pHudPasstime = new CTFHudPasstime( this );
+	m_pTeamStatus = new CTFTeamStatus( this, "TeamStatus" );
+	m_pTimePanel = new CTFHudTimeStatus( this, "ObjectiveStatusTimePanel" );
 
 	SetHiddenBits( 0 );
 
@@ -93,6 +100,17 @@ void CTFHudObjectiveStatus::ApplySchemeSettings( IScheme *pScheme )
 
 	// load control settings...
 	LoadControlSettings( "resource/UI/HudObjectiveStatus.res" );
+
+	// The team status bar and round timer have their own layouts, independent of the stock objective status layout
+	if ( m_pTeamStatus )
+	{
+		m_pTeamStatus->LoadControlSettings( "resource/UI/HudTeamStatus.res" );
+	}
+
+	if ( m_pTimePanel )
+	{
+		m_pTimePanel->LoadControlSettings( "resource/UI/HudRoundTimer.res" );
+	}
 
 	if ( !m_pControlPointIconsPanel )
 	{
@@ -141,6 +159,16 @@ void CTFHudObjectiveStatus::Reset()
 	if ( m_pHudPasstime )
 	{
 		m_pHudPasstime->Reset();
+	}
+
+	if ( m_pTeamStatus )
+	{
+		m_pTeamStatus->Reset();
+	}
+
+	if ( m_pTimePanel )
+	{
+		m_pTimePanel->Reset();
 	}
 }
 
@@ -322,6 +350,55 @@ void CTFHudObjectiveStatus::Think()
 		return;
 
 	SetVisiblePanels();
+	UpdateTimePanel();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Track the round timer that should be shown in the HUD, and show
+//			or hide the time panel to match
+//-----------------------------------------------------------------------------
+void CTFHudObjectiveStatus::UpdateTimePanel( void )
+{
+	if ( !m_pTimePanel )
+		return;
+
+	// Don't draw in freezecam, or while waiting for players in tournament mode
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	bool bDisplayTimer = !( pPlayer && pPlayer->GetObserverMode() == OBS_MODE_FREEZECAM );
+
+	if ( TFGameRules()->IsInTournamentMode() && TFGameRules()->IsInWaitingForPlayers() )
+	{
+		bDisplayTimer = false;
+	}
+
+	if ( bDisplayTimer )
+	{
+		// Is the time panel still pointing at an active timer?
+		CTeamRoundTimer *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( m_pTimePanel->GetTimerIndex() ) );
+
+		if ( !pTimer || pTimer->IsDormant() || pTimer->IsDisabled() || !pTimer->ShowInHud() )
+		{
+			// Check for a different timer
+			int iActiveTimer = ObjectiveResource() ? ObjectiveResource()->GetTimerToShowInHUD() : 0;
+
+			pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iActiveTimer ) );
+			bDisplayTimer = ( iActiveTimer != 0 && pTimer && !pTimer->IsDormant() );
+			m_pTimePanel->SetTimerIndex( iActiveTimer );
+		}
+	}
+
+	// KOTH has its own pair of timers, so only show this one while waiting for players
+	bool bVisible = bDisplayTimer && ( !TFGameRules()->IsInKothMode() || TFGameRules()->IsInWaitingForPlayers() );
+	if ( m_pTimePanel->IsVisible() != bVisible )
+	{
+		m_pTimePanel->SetVisible( bVisible );
+
+		// The spectator GUI positions its reinforcement label around the timer
+		if ( g_pSpectatorGUI )
+		{
+			g_pSpectatorGUI->InvalidateLayout();
+		}
+	}
 }
 
 
