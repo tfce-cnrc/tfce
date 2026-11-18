@@ -120,13 +120,9 @@ void CTFWeaponBaseMelee::Spawn()
 {
 	Precache();
 
-	// Get the weapon information.
-	WEAPON_FILE_INFO_HANDLE	hWpnInfo = LookupWeaponInfoSlot( GetClassname() );
-	Assert( hWpnInfo != GetInvalidWeaponInfoHandle() );
-	CTFWeaponInfo *pWeaponInfo = dynamic_cast< CTFWeaponInfo* >( GetFileWeaponInfoFromHandle( hWpnInfo ) );
-	Assert( pWeaponInfo && "Failed to get CTFWeaponInfo in melee weapon spawn" );
-	m_pWeaponInfo = pWeaponInfo;
-	Assert( m_pWeaponInfo );
+	// Get the weapon information. Precache found it.
+	m_pWeaponInfo = dynamic_cast< CTFWeaponInfo* >( GetFileWeaponInfoFromHandle( GetWeaponFileInfoHandle() ) );
+	Assert( m_pWeaponInfo && "Failed to get CTFWeaponInfo in melee weapon spawn" );
 
 	// No ammo.
 	m_iClip1 = -1;

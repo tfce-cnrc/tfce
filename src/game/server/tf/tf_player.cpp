@@ -15,6 +15,7 @@
 #include "client.h"
 #include "team.h"
 #include "tf_weaponbase.h"
+#include "tf_weapon_schema_data.h"
 #include "tf_client.h"
 #include "tf_team.h"
 #include "tf_viewmodel.h"
@@ -5189,9 +5190,8 @@ void CTFPlayer::ManageRegularWeaponsLegacy( TFPlayerClassData_t *pData )
 
 			CTFWeaponBase *pWeapon = (CTFWeaponBase *)GetWeapon( iWeapon );
 
-			WEAPON_FILE_INFO_HANDLE	hWpnInfo = LookupWeaponInfoSlot( pszWeaponName );
-			Assert( hWpnInfo != GetInvalidWeaponInfoHandle() );
-			CTFWeaponInfo *pWeaponInfo = dynamic_cast<CTFWeaponInfo*>( GetFileWeaponInfoFromHandle( hWpnInfo ) );
+			CTFWeaponInfo *pWeaponInfo = TF_GetWeaponInfo( pszWeaponName );
+			Assert( pWeaponInfo );
 			int iLoadoutSlot = pWeaponInfo->m_iWeaponType;
 
 			// HACK: Convert engineer's second PDA to using the second pda slot

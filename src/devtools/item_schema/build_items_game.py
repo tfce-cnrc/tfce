@@ -10,13 +10,17 @@ finds before TF2's. This script makes that copy from TF2's schema:
 - Items reissued under a "Reissued" name are removed.
 - MvM specific items are marked so players can't pick them. MvM robots are
   still given them by name.
+- Every weapon script (the encrypted scripts/tf_weapon_*.ctx files in TF2's
+  misc VPK) is added as a "weapon_script_<classname>" prefab holding a
+  "weapon_data" block, which the game reads instead of the script. Items can
+  override any of it with a "weapon_data" block of their own.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
   that can never be equipped (medals, tools, crates, bundles, map stamps and
   duplicates of other weapons), item keys nothing reads, and attributes of
   strange tracking, crafting, crates and quests. Prefabs no item uses go too.
 
-Valve's formatting is kept: the script deletes whole lines and appends the
-"mod_loadout" block, nothing else. Afterwards it parses its own output and
+Valve's formatting is kept: the script deletes whole lines, inserts the weapon
+script prefabs and appends the "mod_loadout" block, nothing else. Afterwards it parses its own output and
 checks every kept item resolves the same as before, apart from what was meant
 to be removed, and that nothing still names a removed item or attribute.
 
@@ -29,6 +33,7 @@ import copy
 import fnmatch
 import os
 import re
+import struct
 import sys
 
 DEFAULT_TF_DIR = os.path.expanduser( '~/.local/share/Steam/steamapps/common/Team Fortress 2/tf' )
@@ -112,6 +117,32 @@ COSMETIC_ATTRIBUTES = {
 	'taunt attack time', 'taunt success sound', 'taunt success sound offset', 'taunt force weapon slot',
 	'show paint description', 'meter_label', 'lunchbox adds minicrits', 'override projectile type',
 	'breadgloves properties',
+}
+
+# Item classes the game turns into a per-class weapon, see pszWpnEntTranslationList
+# in tf_shareddefs.cpp. Each needs a weapon script for every class that can use it.
+TRANSLATED_ITEM_CLASSES = {
+	'tf_weapon_shotgun': {
+		'soldier': 'tf_weapon_shotgun_soldier', 'heavy': 'tf_weapon_shotgun_hwg', 'pyro': 'tf_weapon_shotgun_pyro',
+		'engineer': 'tf_weapon_shotgun_primary',
+	},
+	'tf_weapon_pistol': { 'scout': 'tf_weapon_pistol_scout', 'engineer': 'tf_weapon_pistol' },
+	'tf_weapon_shovel': { 'soldier': 'tf_weapon_shovel', 'demoman': 'tf_weapon_bottle' },
+	'tf_weapon_bottle': { 'soldier': 'tf_weapon_shovel', 'demoman': 'tf_weapon_bottle' },
+	'saxxy': {
+		'scout': 'tf_weapon_bat', 'sniper': 'tf_weapon_club', 'soldier': 'tf_weapon_shovel', 'demoman': 'tf_weapon_bottle',
+		'medic': 'tf_weapon_bonesaw', 'heavy': 'tf_weapon_fireaxe', 'pyro': 'tf_weapon_fireaxe', 'spy': 'tf_weapon_knife',
+		'engineer': 'tf_weapon_wrench',
+	},
+	'tf_weapon_throwable': {
+		'scout': 'tf_weapon_throwable_secondary', 'sniper': 'tf_weapon_throwable_secondary',
+		'soldier': 'tf_weapon_throwable_secondary', 'demoman': 'tf_weapon_throwable_secondary',
+		'medic': 'tf_weapon_throwable_primary', 'heavy': 'tf_weapon_throwable_secondary',
+		'pyro': 'tf_weapon_throwable_secondary', 'spy': 'tf_weapon_throwable_secondary',
+		'engineer': 'tf_weapon_throwable_secondary',
+	},
+	'tf_weapon_parachute': { 'soldier': 'tf_weapon_parachute_secondary', 'demoman': 'tf_weapon_parachute_primary' },
+	'tf_weapon_revolver': { 'spy': 'tf_weapon_revolver', 'engineer': 'tf_weapon_revolver_secondary' },
 }
 
 # Top-level sections nothing reads, or that only served crafting, crates, the store,
@@ -348,6 +379,220 @@ class Schema:
 		if not bases:
 			raise ValueError( 'No stock %s weapon for %s' % ( slot, player_class ) )
 		return min( bases )
+
+
+#-----------------------------------------------------------------------------
+# Weapon scripts, read from TF2's VPK and decrypted
+#-----------------------------------------------------------------------------
+WEAPON_SCRIPT_ICE_KEY = b'E2NcUkG2'	# GetTFEncryptionKey in tf_shareddefs.cpp
+
+
+class IceKey:
+	"""ICE at level 0 ("Thin-ICE", 8 rounds), as in src/mathlib/IceKey.cpp"""
+	SMOD = ( ( 333, 313, 505, 369 ), ( 379, 375, 319, 391 ), ( 361, 445, 451, 397 ), ( 397, 425, 395, 505 ) )
+	SXOR = ( ( 0x83, 0x85, 0x9b, 0xcd ), ( 0xcc, 0xa7, 0xad, 0x41 ), ( 0x4b, 0x2e, 0xd4, 0x33 ), ( 0xea, 0xcb, 0x2e, 0x04 ) )
+	PBOX = (
+		0x00000001, 0x00000080, 0x00000400, 0x00002000, 0x00080000, 0x00200000, 0x01000000, 0x40000000,
+		0x00000008, 0x00000020, 0x00000100, 0x00004000, 0x00010000, 0x00800000, 0x04000000, 0x20000000,
+		0x00000004, 0x00000010, 0x00000200, 0x00008000, 0x00020000, 0x00400000, 0x08000000, 0x10000000,
+		0x00000002, 0x00000040, 0x00000800, 0x00001000, 0x00040000, 0x00100000, 0x02000000, 0x80000000,
+	)
+	KEYROT = ( 0, 1, 2, 3, 2, 1, 3, 0 )
+	sbox = None
+
+	@staticmethod
+	def gf_mult( a, b, m ):
+		res = 0
+		while b:
+			if b & 1:
+				res ^= a
+			a <<= 1
+			b >>= 1
+			if a >= 256:
+				a ^= m
+		return res
+
+	@classmethod
+	def gf_exp7( cls, b, m ):
+		if b == 0:
+			return 0
+		x = cls.gf_mult( b, b, m )
+		x = cls.gf_mult( b, x, m )
+		x = cls.gf_mult( x, x, m )
+		return cls.gf_mult( b, x, m )
+
+	@classmethod
+	def perm32( cls, x ):
+		res = 0
+		i = 0
+		while x:
+			if x & 1:
+				res |= cls.PBOX[ i ]
+			i += 1
+			x >>= 1
+		return res
+
+	@classmethod
+	def init_sboxes( cls ):
+		cls.sbox = [ [ 0 ] * 1024 for _ in range( 4 ) ]
+		for i in range( 1024 ):
+			col = ( i >> 1 ) & 0xff
+			row = ( i & 0x1 ) | ( ( i & 0x200 ) >> 8 )
+			for box, shift in enumerate( ( 24, 16, 8, 0 ) ):
+				cls.sbox[ box ][ i ] = cls.perm32( cls.gf_exp7( col ^ cls.SXOR[ box ][ row ], cls.SMOD[ box ][ row ] ) << shift )
+
+	def __init__( self, key ):
+		if IceKey.sbox is None:
+			IceKey.init_sboxes()
+		kb = [ 0 ] * 4
+		for i in range( 4 ):
+			kb[ 3 - i ] = ( key[ i * 2 ] << 8 ) | key[ i * 2 + 1 ]
+		self.schedule = []
+		for kr in self.KEYROT:
+			sk = [ 0, 0, 0 ]
+			for j in range( 15 ):
+				for k in range( 4 ):
+					index = ( kr + k ) & 3
+					bit = kb[ index ] & 1
+					sk[ j % 3 ] = ( sk[ j % 3 ] << 1 ) | bit
+					kb[ index ] = ( kb[ index ] >> 1 ) | ( ( bit ^ 1 ) << 15 )
+			self.schedule.append( sk )
+
+	def f( self, p, sk ):
+		tl = ( ( p >> 16 ) & 0x3ff ) | ( ( ( p >> 14 ) | ( p << 18 ) ) & 0xffc00 )
+		tr = ( p & 0x3ff ) | ( ( p << 2 ) & 0xffc00 )
+		al = sk[ 2 ] & ( tl ^ tr )
+		ar = al ^ tr
+		al ^= tl
+		al ^= sk[ 0 ]
+		ar ^= sk[ 1 ]
+		s = self.sbox
+		return s[ 0 ][ al >> 10 ] | s[ 1 ][ al & 0x3ff ] | s[ 2 ][ ar >> 10 ] | s[ 3 ][ ar & 0x3ff ]
+
+	def decrypt_block( self, block ):
+		l = int.from_bytes( block[ 0:4 ], 'big' )
+		r = int.from_bytes( block[ 4:8 ], 'big' )
+		for i in range( len( self.schedule ) - 1, 0, -2 ):
+			l ^= self.f( r, self.schedule[ i ] )
+			r ^= self.f( l, self.schedule[ i - 1 ] )
+		return r.to_bytes( 4, 'big' ) + l.to_bytes( 4, 'big' )
+
+	def decrypt( self, data ):
+		"""Like UTIL_DecodeICE: whole blocks are decrypted, a partial last block is kept as is"""
+		whole = len( data ) - len( data ) % 8
+		out = bytearray()
+		for i in range( 0, whole, 8 ):
+			out += self.decrypt_block( data[ i:i + 8 ] )
+		return bytes( out ) + data[ whole: ]
+
+
+class Vpk:
+	"""Reads files from a version 1 or 2 VPK, given its _dir.vpk"""
+	def __init__( self, dir_path ):
+		self.dir_path = dir_path
+		self.entries = {}
+		with open( dir_path, 'rb' ) as f:
+			data = f.read()
+		signature, version, tree_size = struct.unpack_from( '<III', data, 0 )
+		if signature != 0x55aa1234 or version not in ( 1, 2 ):
+			raise ValueError( '%s isn\'t a VPK directory' % dir_path )
+		offset = 12 if version == 1 else 28
+		self.data_start = offset + tree_size
+		self.dir_data = data
+
+		def read_string():
+			nonlocal offset
+			end = data.index( b'\0', offset )
+			value = data[ offset:end ].decode( 'utf-8' )
+			offset = end + 1
+			return value
+
+		while True:
+			extension = read_string()
+			if not extension:
+				break
+			while True:
+				path = read_string()
+				if not path:
+					break
+				while True:
+					name = read_string()
+					if not name:
+						break
+					crc, preload_size, archive, entry_offset, length, terminator = struct.unpack_from( '<IHHIIH', data, offset )
+					offset += 18
+					preload = data[ offset:offset + preload_size ]
+					offset += preload_size
+					full = ( name + '.' + extension ) if path == ' ' else ( path + '/' + name + '.' + extension )
+					self.entries[ full.lower() ] = ( preload, archive, entry_offset, length )
+
+	def read( self, path ):
+		entry = self.entries.get( path.lower() )
+		if entry is None:
+			return None
+		preload, archive, offset, length = entry
+		if not length:
+			return preload
+		if archive == 0x7fff:
+			return preload + self.dir_data[ self.data_start + offset:self.data_start + offset + length ]
+		archive_path = self.dir_path[ :-len( '_dir.vpk' ) ] + '_%03d.vpk' % archive
+		with open( archive_path, 'rb' ) as f:
+			f.seek( offset )
+			return preload + f.read( length )
+
+
+def read_weapon_scripts( tf_dir ):
+	"""The WeaponData block of each weapon script, by classname. Loose scripts are
+	read before the VPK's, like ReadEncryptedKVFile does."""
+	vpk = Vpk( os.path.join( tf_dir, 'tf2_misc_dir.vpk' ) )
+	ice = IceKey( WEAPON_SCRIPT_ICE_KEY )
+	names = sorted( { m.group( 1 ) for m in ( re.fullmatch( r'scripts/(tf_weapon_[^/]*)\.ctx', path ) for path in vpk.entries ) if m } )
+	scripts = {}
+	for name in names:
+		loose = os.path.join( tf_dir, 'scripts', name + '.txt' )
+		if os.path.exists( loose ):
+			with open( loose, 'r', encoding = 'utf-8' ) as f:
+				text = f.read()
+		else:
+			text = ice.decrypt( vpk.read( 'scripts/%s.ctx' % name ) ).decode( 'utf-8' )
+		root = parse_keyvalues( text )
+		if len( root.children ) != 1 or not root.children[ 0 ].is_block():
+			raise ValueError( 'Weapon script %s doesn\'t hold a single block' % name )
+		scripts[ name ] = root.children[ 0 ]
+	if not scripts:
+		raise ValueError( 'No weapon scripts found in ' + vpk.dir_path )
+	return scripts
+
+
+def write_keyvalues( node, depth, lines ):
+	tabs = '\t' * depth
+	for child in node.children:
+		if '"' in child.key or ( not child.is_block() and '"' in child.value ):
+			raise ValueError( 'Can\'t write a quote in "%s"' % child.key )
+		if child.is_block():
+			lines.append( '%s"%s"' % ( tabs, child.key ) )
+			lines.append( tabs + '{' )
+			write_keyvalues( child, depth + 1, lines )
+			lines.append( tabs + '}' )
+		else:
+			lines.append( '%s"%s"\t"%s"' % ( tabs, child.key, child.value ) )
+
+
+def build_weapon_script_prefabs( scripts, newline ):
+	lines = [
+		'\t\t// Generated by src/devtools/item_schema/build_items_game.py from the weapon scripts.',
+		'\t\t// The game reads a weapon\'s data from the prefab named after its entity, with the',
+		'\t\t// "weapon_data" of its item definition on top.',
+	]
+	for name in sorted( scripts ):
+		lines.append( '\t\t"weapon_script_%s"' % name )
+		lines.append( '\t\t{' )
+		lines.append( '\t\t\t"weapon_data"' )
+		lines.append( '\t\t\t{' )
+		write_keyvalues( scripts[ name ], 4, lines )
+		lines.append( '\t\t\t}' )
+		lines.append( '\t\t}' )
+	return newline.join( lines ) + newline
 
 
 #-----------------------------------------------------------------------------
@@ -657,7 +902,7 @@ def normalized( item, removed_names ):
 	return out
 
 
-def check_output( schema, output, kept_items, removed_names, removed_attributes ):
+def check_output( schema, output, kept_items, removed_names, removed_attributes, scripts ):
 	"""Parses the output and makes sure only what was meant to go is gone"""
 	trimmed = Schema( parse_keyvalues( output ) )
 	errors = []
@@ -680,6 +925,24 @@ def check_output( schema, output, kept_items, removed_names, removed_attributes 
 	quoted = { m.group( 1 ) for m in re.finditer( r'"([^"\n]*)"', output ) }
 	errors += [ 'Removed item "%s" is still named' % name for name in sorted( removed_names & quoted ) ]
 	errors += [ 'Removed attribute "%s" is still named' % name for name in sorted( removed_attributes & quoted ) ]
+
+	# Every weapon gets its data from a weapon script prefab
+	for name in sorted( scripts ):
+		prefab = trimmed.prefabs.get( 'weapon_script_' + name )
+		if not isinstance( prefab, dict ) or not isinstance( prefab.get( 'weapon_data' ), dict ):
+			errors.append( 'Weapon script %s has no prefab' % name )
+	for defindex in kept_items:
+		item_class = trimmed.items[ defindex ].get( 'item_class', '' )
+		if not item_class.startswith( 'tf_weapon_' ) and item_class != 'saxxy':
+			continue
+		translations = TRANSLATED_ITEM_CLASSES.get( item_class )
+		if translations is None:
+			entities = { item_class }
+		else:
+			entities = { translations[ c ] for c in trimmed.classes( defindex ) if c in translations }
+		for entity in sorted( entities ):
+			if entity not in scripts:
+				errors.append( 'Item %d %s is a %s, which has no weapon script' % ( defindex, schema.name( defindex ), entity ) )
 
 	if errors:
 		sys.exit( 'The trimmed schema is wrong:\n  ' + '\n  '.join( errors[ :50 ] ) )
@@ -843,11 +1106,18 @@ def main():
 	for start, end in sorted( cutter.spans( text, schema.root ), reverse = True ):
 		output = output[ :start ] + output[ end: ]
 
+	# The weapon scripts, at the top of the prefabs
+	scripts = read_weapon_scripts( args.tf )
+	prefabs_start = re.search( r'\n\t"prefabs"[ \t]*\r?\n\t\{[ \t]*\r?\n', output )
+	if prefabs_start is None:
+		sys.exit( 'Can\'t find the start of the prefabs' )
+	output = output[ :prefabs_start.end() ] + build_weapon_script_prefabs( scripts, newline ) + output[ prefabs_start.end(): ]
+
 	end_of_schema = output.rfind( '}' )	# The closing brace of "items_game"
 	insert_at = output.rfind( '\n', 0, end_of_schema ) + 1
 	output = output[ :insert_at ] + build_mod_block( schema, variants, unselectable, newline ) + output[ insert_at: ]
 
-	check_output( schema, output, kept_items, removed_names, removed_attributes )
+	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts )
 
 	os.makedirs( os.path.dirname( args.output ), exist_ok = True )
 	with open( args.output, 'w', encoding = 'utf-8', newline = '' ) as f:
@@ -858,6 +1128,7 @@ def main():
 	print( 'Removed prefabs: %d, attributes: %d' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( removed_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
 	print( 'Unselectable MvM items: %d' % len( unselectable ) )
+	print( 'Weapon scripts added as prefabs: %d' % len( scripts ) )
 	report_candidates( schema, variants, sorted( removed_items ), unselectable )
 	print( 'Lines: %d -> %d' % ( text.count( '\n' ), output.count( '\n' ) ) )
 	print( 'Wrote ' + args.output )

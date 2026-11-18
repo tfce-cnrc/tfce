@@ -289,6 +289,8 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	// Weapon Data.
 	CTFWeaponInfo const	&GetTFWpnData() const;
+	virtual bool LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo ) OVERRIDE;
+	void BindWeaponInfo();
 	virtual int GetWeaponID( void ) const;
 	bool IsWeapon( int iWeapon ) const;
 	virtual int	GetDamageType() const { return g_aWeaponDamageTypes[ GetWeaponID() ]; }
@@ -687,6 +689,7 @@ protected:
 	CNetworkVar(	int,	m_iReloadMode );
 	CNetworkVar( float, m_flReloadPriorNextFire );
 	CTFWeaponInfo	*m_pWeaponInfo;
+	item_definition_index_t	m_unWeaponInfoItemDef;	// Item definition m_pWeaponInfo was found for
 	bool			m_bInAttack;
 	bool			m_bInAttack2;
 	bool			m_bCurrentAttackIsCrit;
