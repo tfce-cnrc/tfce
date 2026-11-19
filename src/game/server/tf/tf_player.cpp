@@ -105,8 +105,6 @@
 #include "tf_weapon_knife.h"
 #include "tf_weapon_grapplinghook.h"
 #include "tf_dropped_weapon.h"
-#include "tf_passtime_logic.h"
-#include "tf_weapon_passtime_gun.h"
 #include "player_resource.h"
 #include "tf_player_resource.h"
 
@@ -8190,13 +8188,6 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 
 	bool bIsObject = info.GetInflictor() && info.GetInflictor()->IsBaseObject(); 
 
-// need to check this now, before dying
-	bool bHadBallBeforeDamage = false;
-	if ( TFGameRules() && TFGameRules()->IsPasstimeMode() )
-	{
-		bHadBallBeforeDamage = m_Shared.HasPasstimeBall();
-	}
-
 	// damage may not come from a weapon (ie: Bosses, etc)
 	// The existing code below already checked for NULL pWeapon, anyways
 	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( inputInfo.GetWeapon() );
@@ -8974,20 +8965,6 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 				PlayFlinch( info );
 			}
 		}
-
-		// PASSTIME intense flinch to make it hard to throw straight while taking damage
-		extern ConVar tf_passtime_flinch_boost;
-		if( TFGameRules() && TFGameRules()->IsPasstimeMode() && (tf_passtime_flinch_boost.GetInt() > 0) )
-		{
-			int iFlinch = tf_passtime_flinch_boost.GetInt();
-			CTFWeaponBase *pMyWeapon = GetActiveTFWeapon();
-			if( pMyWeapon && pMyWeapon->GetWeaponID() == TF_WEAPON_PASSTIME_GUN )
-			{
-				QAngle punch;
-				punch.Random( -iFlinch, iFlinch );
-				SetPunchAngle( punch );
-			}
-		}
 	}
 
 	// Do special explosion damage effect
@@ -9304,12 +9281,6 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 				}
 			}
 		}
-	}
-
-	// bHadBallBeforeDamage will always be false in non-passtime modes
-	if ( bTookDamage && bHadBallBeforeDamage )
-	{
-		g_pPasstimeLogic->OnBallCarrierDamaged( this, pTFAttacker, info );
 	}
 
 	return info.GetDamage();
@@ -11980,11 +11951,6 @@ void CTFPlayer::PlayerDeathThink( void )
 //-----------------------------------------------------------------------------
 void CTFPlayer::RemoveAllItems( bool removeSuit )
 {
-	if ( TFGameRules() && TFGameRules()->IsPasstimeMode() && m_Shared.HasPasstimeBall() )
-	{
-		g_pPasstimeLogic->EjectBall( this, this );
-	}
-
 	// If the player has a capture flag, drop it.
 	if ( HasItem() )
 	{
@@ -14637,51 +14603,6 @@ void CTFPlayer::RemoveInvisibility( void )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-bool CTFPlayer::SayAskForBall() 
-{
-	if ( !TFGameRules() || !TFGameRules()->IsPasstimeMode() 
-		|| ( m_Shared.AskForBallTime() > gpGlobals->curtime ) )
-	{
-		return false;
-	}
-
-	CPasstimeBall *pBall = g_pPasstimeLogic->GetBall();
-	if ( !pBall )
-	{
-		return false;
-	}
-
-	CTFPlayer *pBallCarrier = pBall->GetCarrier();
-	if ( !pBallCarrier )
-	{
-		return false;
-	}
-
-	HudNotification_t cantCarryReason;
-	if ( !CPasstimeGun::BValidPassTarget( pBallCarrier, this, &cantCarryReason ) )
-	{
-		if ( cantCarryReason ) 
-		{
-			CSingleUserReliableRecipientFilter filter( this );
-			TFGameRules()->SendHudNotification( filter, cantCarryReason );
-		}
-		return false;
-	}
-
-	CRecipientFilter filter;
-	filter.AddRecipient( this );
-	filter.AddRecipient( pBallCarrier );
-	filter.MakeReliable();
-	EmitSound( filter, entindex(), "Passtime.AskForBall" );
-
-	++CTF_GameStats.m_passtimeStats.summary.nTotalPassRequests;
-	m_Shared.SetAskForBallTime( gpGlobals->curtime + 5.0f );
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 void CTFPlayer::SaveMe( void )
 {
 	if ( !IsAlive() || IsPlayerClass( TF_CLASS_UNDEFINED ) || GetTeamNumber() < TF_TEAM_RED )
@@ -15283,20 +15204,6 @@ void CTFPlayer::CheckObserverSettings()
 			return;
 		}
 
-		if ( TFGameRules()->IsPasstimeMode() && g_pPasstimeLogic && (GetObserverMode() == OBS_MODE_POI)  )
-		{
-			CPasstimeBall *pBall = g_pPasstimeLogic->GetBall();
-			if ( !pBall || ((m_hObserverTarget.Get() == pBall) && pBall->BOutOfPlay()) )
-			{
-				FindInitialObserverTarget();
-			}
-			else if ( !pBall->BOutOfPlay() && (GetObserverTarget() != TFGameRules()->GetObjectiveObserverTarget()) )
-			{
-				SetObserverTarget( TFGameRules()->GetObjectiveObserverTarget() );
-			}
-			return;
-		}
-		
 		// make sure we're not trying to spec the train during a team win
 		// if we are, switch to spectating the last control point instead (where the train ended)
 		if ( m_hObserverTarget && m_hObserverTarget->IsBaseTrain() && TFGameRules()->State_Get() == GR_STATE_TEAM_WIN )
@@ -18347,10 +18254,7 @@ bool CTFPlayer::SpeakConceptIfAllowed( int iConcept, const char *modifiers, char
 	}
 
 	if ( iConcept == MP_CONCEPT_PLAYER_ASK_FOR_BALL )
-	{
-		if ( !SayAskForBall() ) 
-			return false;
-	}
+		return false;
 
 	// Save the current concept.
 	m_iCurrentConcept = iConcept;

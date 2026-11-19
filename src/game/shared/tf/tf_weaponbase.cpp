@@ -18,8 +18,6 @@
 
 #include "tf_weapon_wrench.h"
 
-#include "passtime_convars.h"
-
 // Server specific.
 #if !defined( CLIENT_DLL )
 #include "tf_player.h"
