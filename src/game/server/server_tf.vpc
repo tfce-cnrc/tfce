@@ -59,12 +59,6 @@ $Project "Server (TF)"
 		$File	"trigger_area_capture.cpp"
 		$File	"trigger_area_capture.h"
 
-		$Folder "Common"
-		{
-			$File	"$SRCDIR\common\protoutils.cpp"
-			$File	"$SRCDIR\common\protoutils.h"
-		}
-
 		$Folder	"Economy"
 		{
 			$File	"$SRCDIR\game\shared\tf\tf_item_inventory.cpp"
