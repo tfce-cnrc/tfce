@@ -7,11 +7,17 @@
 //			"ItemSchema" string table.
 //
 //			A client whose schema version differs applies a cached copy of
-//			that version before entities are created. Without one, it asks
+//			that schema before entities are created. Without one, it asks
 //			the server for the LZMA compressed schema once it's in game,
 //			receives it as reliable user messages a window at a time, caches
 //			it and reconnects to use it. Clients go back to their local
 //			schema after disconnecting.
+//
+//			The header carries a SHA-256 digest of the compressed schema.
+//			Cached schemas are named by that digest and checked against it,
+//			and the schema's version is checked against the header once it
+//			is parsed. A client that can't get a schema matching the header
+//			disconnects rather than play with a different one.
 //
 //=============================================================================
 
@@ -34,10 +40,13 @@ class CTFPlayer;
 #define TF_ITEM_SCHEMA_CHUNK_SIZE		240			// Bytes of compressed schema per user message (255 max with our fields)
 #define TF_ITEM_SCHEMA_WINDOW_SIZE		( TF_ITEM_SCHEMA_CHUNK_SIZE * 64 )	// Bytes sent per acknowledgement
 
+#define TF_ITEM_SCHEMA_DIGEST_SIZE		32			// SHA-256
+
 struct SItemSchemaNetHeader
 {
-	uint32 m_unVersion;				// CEconItemSchema::GetVersion() of the server's schema
-	uint32 m_unCompressedSize;		// Size of the LZMA compressed schema
+	uint32 m_unVersion;									// CEconItemSchema::GetVersion() of the server's schema
+	uint32 m_unCompressedSize;							// Size of the LZMA compressed schema
+	uint8 m_rgubDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];	// SHA-256 of the LZMA compressed schema
 };
 
 #ifdef GAME_DLL
