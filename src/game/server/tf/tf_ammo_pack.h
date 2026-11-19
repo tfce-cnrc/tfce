@@ -46,6 +46,7 @@ public:
 
 	void MakeEmptyPack( void ) { m_bEmptyPack = true; }
 	void MakeHolidayPack( void );
+	void MakeCrumpkinPack( void );
 	void SetBonusScale( float flBonusScale = 1.f );
 	void SetPickupThinkTime( float flNewThinkTime );
 

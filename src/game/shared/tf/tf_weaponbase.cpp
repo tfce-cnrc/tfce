@@ -1641,7 +1641,7 @@ bool CTFWeaponBase::CalcIsAttackCriticalHelper()
 		return false;
 
 	float flCritChance = 0.f;
-	float flPlayerCritMult = pPlayer->GetCritMult();
+	float flPlayerCritChance = pPlayer->GetRandomCritChance( false );
 
 	if ( !CanFireCriticalShot() )
 		return false;
@@ -1650,10 +1650,13 @@ bool CTFWeaponBase::CalcIsAttackCriticalHelper()
 	if ( pPlayer->m_Shared.IsCritBoosted() )
 		return true;
 
-	// For rapid fire weapons, allow crits while period is active
+	// For rapid fire weapons, allow crits while period is active. The period is only ever started by a random crit roll.
 	bool bRapidFire = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_bUseRapidFireCrits;
 	if ( bRapidFire && m_flCritTime > gpGlobals->curtime )
+	{
+		m_bCurrentCritIsRandom = true;
 		return true;
+	}
 
 	// --- Random crits from this point on ---
 	
@@ -1698,7 +1701,10 @@ bool CTFWeaponBase::CalcIsAttackCriticalHelper()
 		}
 
 		// get the total crit chance (ratio of total shots fired we want to be crits)
-		float flTotalCritChance = clamp( TF_DAMAGE_CRIT_CHANCE_RAPID * flPlayerCritMult, 0.01f, 0.99f );
+		if ( flPlayerCritChance <= 0.f )
+			return false;
+
+		float flTotalCritChance = Min( flPlayerCritChance, 0.99f );
 		// get the fixed amount of time that we start firing crit shots for	
 		float flCritDuration = TF_DAMAGE_CRIT_DURATION_RAPID;
 		// calculate the amount of time, on average, that we want to NOT fire crit shots for in order to achieve the total crit chance we want
@@ -1728,7 +1734,7 @@ bool CTFWeaponBase::CalcIsAttackCriticalHelper()
 	else
 	{
 		// single-shot weapon, just use random pct per shot
-		flCritChance = TF_DAMAGE_CRIT_CHANCE * flPlayerCritMult;
+		flCritChance = flPlayerCritChance;
 		CALL_ATTRIB_HOOK_FLOAT( flCritChance, mult_crit_chance );
 
 		// mess with the crit chance seed so it's not based solely on the prediction seed

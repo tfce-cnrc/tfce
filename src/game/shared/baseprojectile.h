@@ -57,6 +57,9 @@ public:
 #ifdef TF_DLL
 	void RecordEnemyPlayerHit( const CBaseEntity* pHitPlayer, bool bDirect );
 	virtual bool IsBaseProjectile( void ) const OVERRIDE { return true; }	
+
+	// Whether this projectile was launched with a random crit, as opposed to a guaranteed one
+	bool IsRandomCritical( void ) const { return m_bRandomCritical; }
 #endif // TF_DLL
 
 	virtual bool IsDestroyable( bool bOrbAttack = false ) { return false; }
@@ -85,6 +88,8 @@ private:
 #ifdef TF_DLL
 	CUtlVector< int > m_vecEntsHit;
 	CUtlVector< int > m_vecEntsDirectHit;
+
+	bool m_bRandomCritical;
 #endif
 };
 
