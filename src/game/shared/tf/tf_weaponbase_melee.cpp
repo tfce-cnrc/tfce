@@ -1059,8 +1059,7 @@ bool CTFWeaponBaseMelee::CalcIsAttackCriticalHelper( void )
 	if ( pPlayer->m_Shared.IsCritBoosted() )
 		return true;
 
-	float flPlayerCritMult = pPlayer->GetCritMult();
-	float flCritChance = TF_DAMAGE_CRIT_CHANCE_MELEE * flPlayerCritMult;
+	float flCritChance = pPlayer->GetRandomCritChance( true );
 	CALL_ATTRIB_HOOK_FLOAT( flCritChance, mult_crit_chance );
 
 	// mess with the crit chance seed so it's not based solely on the prediction seed

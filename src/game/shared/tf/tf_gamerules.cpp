@@ -218,7 +218,7 @@ ConVar tf_player_drop_bonus_ducks( "tf_player_drop_bonus_ducks", "-1", FCVAR_REP
 
 ConVar tf_allow_player_name_change( "tf_allow_player_name_change", "1", FCVAR_NOTIFY, "Allow player name changes." );
 
-ConVar tf_weapon_criticals_distance_falloff( "tf_weapon_criticals_distance_falloff", "0", FCVAR_CHEAT, "Critical weapon damage will take distance into account." );
+ConVar tf_weapon_criticals_distance_falloff( "tf_weapon_criticals_distance_falloff", "0", FCVAR_NOTIFY, "Whether critical weapon damage takes distance into account. 0 - Crits ignore distance (no falloff or ramp-up). 1 - All crits use falloff. 2 - Only random crits use falloff.", true, 0, true, 2 );
 ConVar tf_weapon_minicrits_distance_falloff( "tf_weapon_minicrits_distance_falloff", "0", FCVAR_CHEAT, "Mini-crit weapon damage will take distance into account." );
 
 ConVar mp_spectators_restricted( "mp_spectators_restricted", "0", FCVAR_NONE, "Prevent players on game teams from joining team spectator if it would unbalance the teams." );
@@ -4171,9 +4171,23 @@ void CTFGameRules::RadiusDamage( const CTakeDamageInfo &info, const Vector &vecS
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Whether critical damage originates from a random crit roll
 //-----------------------------------------------------------------------------
-bool CTFGameRules::ApplyOnDamageModifyRules( CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, bool bAllowDamage )
+static bool IsRandomCritDamage( const CTakeDamageInfo &info, CTFWeaponBase *pWeapon )
+{
+	// Projectiles remember the roll of the attack that launched them
+	CBaseEntity *pInflictor = info.GetInflictor();
+	if ( pInflictor && pInflictor->IsBaseProjectile() )
+		return static_cast< CBaseProjectile* >( pInflictor )->IsRandomCritical();
+
+	// Hitscan and melee damage is dealt during the attack itself
+	return pWeapon && pWeapon->IsCurrentAttackARandomCrit();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, bool bAllowDamage )
 {
 	if ( !info.GetDamageForForceCalc() )
 	{
@@ -4785,9 +4799,23 @@ bool CTFGameRules::ApplyOnDamageModifyRules( CTakeDamageInfo &info, CBaseEntity 
 		int iForceCritDmgFalloff = 0;
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iForceCritDmgFalloff, crit_dmg_falloff );
 
+		bool bCritUsesFalloff = false;
+		if ( bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI )
+		{
+			switch ( tf_weapon_criticals_distance_falloff.GetInt() )
+			{
+			case 1:
+				bCritUsesFalloff = true;
+				break;
+			case 2:
+				bCritUsesFalloff = IsRandomCritDamage( info, pWeapon );
+				break;
+			}
+		}
+
 		// Minicrits still get short range damage bonus
 		bool bForceCritFalloff = ( bitsDamage & DMG_USEDISTANCEMOD ) && 
-								 ( ( bCrit && tf_weapon_criticals_distance_falloff.GetBool() ) || 
+								 ( bCritUsesFalloff || 
 								 ( info.GetCritType() == CTakeDamageInfo::CRIT_MINI && tf_weapon_minicrits_distance_falloff.GetBool() ) || 
 								 ( iForceCritDmgFalloff ) );
 		bool bDoShortRangeDistanceIncrease = !bCrit || info.GetCritType() == CTakeDamageInfo::CRIT_MINI ;

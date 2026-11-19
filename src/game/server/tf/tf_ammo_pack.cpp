@@ -40,6 +40,8 @@ PRECACHE_REGISTER( tf_ammo_pack );
 #define HALLOWEEN_MODEL "models/props_halloween/pumpkin_loot.mdl"
 #define CHRISTMAS_MODEL "models/items/tf_gift.mdl"
 
+ConVar tf_crumpkin_drop_chance( "tf_crumpkin_drop_chance", "0", FCVAR_NOTIFY, "Chance [0, 1] for a crumpkin (crit pumpkin) to drop from players when they are killed, in addition to holiday drops.", true, 0.0f, true, 1.0f );
+
 void CTFAmmoPack::Spawn( void )
 {
 	Precache();
@@ -80,15 +82,14 @@ void CTFAmmoPack::Precache( void )
 {
 	PrecacheModel( "models/items/ammopack_medium.mdl" );
 
+	// Crumpkins can drop outside of Halloween
+	PrecacheModel( HALLOWEEN_MODEL );
+	PrecacheScriptSound( "Halloween.PumpkinDrop" );
+	PrecacheScriptSound( "Halloween.PumpkinPickup" );
+
 	if ( TFGameRules() )
 	{
-		if ( TFGameRules()->IsHolidayActive( kHoliday_Halloween ) )
-		{
-			PrecacheModel( HALLOWEEN_MODEL );
-			PrecacheScriptSound( "Halloween.PumpkinDrop" );
-			PrecacheScriptSound( "Halloween.PumpkinPickup" );
-		}
-		else if ( TFGameRules()->IsHolidayActive( kHoliday_Christmas ) )
+		if ( TFGameRules()->IsHolidayActive( kHoliday_Christmas ) )
 		{
 			PrecacheModel( CHRISTMAS_MODEL );
 			PrecacheScriptSound( "Christmas.GiftDrop" );
@@ -119,8 +120,13 @@ void CTFAmmoPack::InitAmmoPack( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, int 
 
 	if ( !bEmpty )
 	{
+		// Might be a crumpkin dropped on death
+		if ( !bIsSuicide && pWeapon && RandomFloat() < tf_crumpkin_drop_chance.GetFloat() )
+		{
+			MakeCrumpkinPack();
+		}
 		// Might be a holiday pack.
-		if ( !bIsSuicide && ( TFGameRules()->IsHolidayActive( kHoliday_Halloween ) || TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) ) )
+		else if ( !bIsSuicide && ( TFGameRules()->IsHolidayActive( kHoliday_Halloween ) || TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) ) )
 		{
 			float frand = (float)rand() / VALVE_RAND_MAX;
 			if ( frand < 0.3f )
@@ -195,9 +201,7 @@ void CTFAmmoPack::MakeHolidayPack( void )
 		&& TFGameRules()->IsHolidayMap( kHoliday_Halloween ) 
 		&& !TFGameRules()->IsHalloweenScenario( CTFGameRules::HALLOWEEN_SCENARIO_HIGHTOWER ) )
 	{
-		m_PackType = AP_HALLOWEEN;
-		SetModelIndex( modelinfo->GetModelIndex( HALLOWEEN_MODEL ) );
-		SetContextThink( &CTFAmmoPack::DropSoundThink, gpGlobals->curtime + 0.1f, "DROP_SOUND_THINK" );
+		MakeCrumpkinPack();
 	}
 	else if ( TFGameRules()->ShouldMakeChristmasAmmoPack() )
 	{
@@ -205,6 +209,14 @@ void CTFAmmoPack::MakeHolidayPack( void )
 		SetModelIndex( modelinfo->GetModelIndex( CHRISTMAS_MODEL ) );
 		SetContextThink( &CTFAmmoPack::DropSoundThink, gpGlobals->curtime + 0.1f, "DROP_SOUND_THINK" );
 	}
+}
+
+
+void CTFAmmoPack::MakeCrumpkinPack( void )
+{
+	m_PackType = AP_HALLOWEEN;
+	SetModelIndex( modelinfo->GetModelIndex( HALLOWEEN_MODEL ) );
+	SetContextThink( &CTFAmmoPack::DropSoundThink, gpGlobals->curtime + 0.1f, "DROP_SOUND_THINK" );
 }
 
 

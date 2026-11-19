@@ -158,6 +158,12 @@ ConVar tf_allow_sliding_taunt( "tf_allow_sliding_taunt", "0", FCVAR_NONE, "1 - A
 
 #endif // GAME_DLL
 
+ConVar tf_weapon_criticals_chance( "tf_weapon_criticals_chance", "0.02", FCVAR_REPLICATED | FCVAR_NOTIFY, "Base random crit chance [0, 1] for non-melee weapons.", true, 0.0f, true, 1.0f );
+ConVar tf_weapon_criticals_chance_melee( "tf_weapon_criticals_chance_melee", "0.15", FCVAR_REPLICATED | FCVAR_NOTIFY, "Base random crit chance [0, 1] for melee weapons.", true, 0.0f, true, 1.0f );
+ConVar tf_weapon_criticals_chance_max_offset( "tf_weapon_criticals_chance_max_offset", "0.06", FCVAR_REPLICATED | FCVAR_NOTIFY, "Offset [-1, 1] added to tf_weapon_criticals_chance once a player has dealt tf_weapon_criticals_damage_max damage within tf_weapon_criticals_damage_window seconds. Scales linearly with damage dealt. 0 always uses the base chance.", true, -1.0f, true, 1.0f );
+ConVar tf_weapon_criticals_chance_melee_max_offset( "tf_weapon_criticals_chance_melee_max_offset", "0.45", FCVAR_REPLICATED | FCVAR_NOTIFY, "Offset [-1, 1] added to tf_weapon_criticals_chance_melee once a player has dealt tf_weapon_criticals_damage_max damage within tf_weapon_criticals_damage_window seconds. Scales linearly with damage dealt. 0 always uses the base chance.", true, -1.0f, true, 1.0f );
+ConVar tf_weapon_criticals_damage_max( "tf_weapon_criticals_damage_max", "800", FCVAR_REPLICATED | FCVAR_NOTIFY, "Damage total at which the random crit chance offset is fully applied.", true, 0.0f, false, 0.0f );
+ConVar tf_weapon_criticals_damage_window( "tf_weapon_criticals_damage_window", "20", FCVAR_REPLICATED | FCVAR_NOTIFY, "Time window, in seconds, of damage dealt that counts towards tf_weapon_criticals_damage_max.", true, TF_DAMAGE_CRITMOD_MINTIME, false, 0.0f );
 
 ConVar tf_useparticletracers( "tf_useparticletracers", "1", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Use particle tracers instead of old style ones." );
 ConVar tf_spy_cloak_consume_rate( "tf_spy_cloak_consume_rate", "10.0", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "cloak to use per second while cloaked, from 100 max )" );	// 10 seconds of invis
@@ -9183,16 +9189,21 @@ void CTFPlayerShared::SetAirDash( int iAirDash )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-float CTFPlayerShared::GetCritMult( void )
+float CTFPlayerShared::GetCritDamageFraction( void )
 {
-	float flRemapCritMul = RemapValClamped( m_iCritMult, 0, 255, 1.0, 4.0 );
-/*#ifdef CLIENT_DLL
-	Msg("CLIENT: Crit mult %.2f - %d\n",flRemapCritMul, m_iCritMult);
-#else
-	Msg("SERVER: Crit mult %.2f - %d\n", flRemapCritMul, m_iCritMult );
-#endif*/
+	return RemapValClamped( m_iCritMult, 0, 255, 0.0f, 1.0f );
+}
 
-	return flRemapCritMul;
+//-----------------------------------------------------------------------------
+// Purpose: Random crit chance for this player, offset linearly from the base
+//			chance by the damage they have recently dealt.
+//-----------------------------------------------------------------------------
+float CTFPlayerShared::GetRandomCritChance( bool bMelee )
+{
+	const float flBase = bMelee ? tf_weapon_criticals_chance_melee.GetFloat() : tf_weapon_criticals_chance.GetFloat();
+	const float flMaxOffset = bMelee ? tf_weapon_criticals_chance_melee_max_offset.GetFloat() : tf_weapon_criticals_chance_max_offset.GetFloat();
+
+	return clamp( flBase + flMaxOffset * GetCritDamageFraction(), 0.0f, 1.0f );
 }
 
 #ifdef GAME_DLL
@@ -9201,14 +9212,15 @@ float CTFPlayerShared::GetCritMult( void )
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::UpdateCritMult( void )
 {
-	const float flMinMult = 1.0;
-	const float flMaxMult = TF_DAMAGE_CRITMOD_MAXMULT;
-
+	// A damage max of 0 means the full crit chance offset always applies
 	if ( m_DamageEvents.Count() == 0 )
 	{
-		m_iCritMult = RemapValClamped( flMinMult, 1.0, 4.0, 0, 255 );
+		m_iCritMult = tf_weapon_criticals_damage_max.GetFloat() > 0.0f ? 0 : 255;
 		return;
 	}
+
+	const float flWindow = tf_weapon_criticals_damage_window.GetFloat();
+	const float flTrackFor = Max( tf_damage_events_track_for.GetFloat(), flWindow );
 
 	//Msg( "Crit mult update for %s\n", m_pOuter->GetPlayerName() );
 	//Msg( "   Entries: %d\n", m_DamageEvents.Count() );
@@ -9218,7 +9230,7 @@ void CTFPlayerShared::UpdateCritMult( void )
 	for ( int i = m_DamageEvents.Count() - 1; i >= 0; i-- )
 	{
 		float flDelta = gpGlobals->curtime - m_DamageEvents[i].flTime;
-		if ( flDelta > tf_damage_events_track_for.GetFloat() )
+		if ( flDelta > flTrackFor )
 		{
 			//Msg( "      Discarded (%d: time %.2f, now %.2f)\n", i, m_DamageEvents[i].flTime, gpGlobals->curtime );
 			m_DamageEvents.Remove(i);
@@ -9233,7 +9245,7 @@ void CTFPlayerShared::UpdateCritMult( void )
 			continue;
 		}
 
-		if ( flDelta > TF_DAMAGE_CRITMOD_MAXTIME )
+		if ( flDelta > flWindow )
 			continue;
 
 		//Msg( "      Added %.2f (%d: time %.2f, now %.2f)\n", m_DamageEvents[i].flDamage, i, m_DamageEvents[i].flTime, gpGlobals->curtime );
@@ -9241,11 +9253,11 @@ void CTFPlayerShared::UpdateCritMult( void )
 		flTotalDamage += m_DamageEvents[i].flDamage * m_DamageEvents[i].flDamageCritScaleMultiplier;
 	}
 
-	float flMult = RemapValClamped( flTotalDamage, 0, TF_DAMAGE_CRITMOD_DAMAGE, flMinMult, flMaxMult );
+	// Fraction of the damage total needed to fully apply the crit chance offset
+	const float flDamageMax = tf_weapon_criticals_damage_max.GetFloat();
+	float flFraction = flDamageMax > 0.0f ? clamp( flTotalDamage / flDamageMax, 0.0f, 1.0f ) : 1.0f;
 
-//	Msg( "   TotalDamage: %.2f   -> Mult %.2f\n", flTotalDamage, flMult );
-
-	m_iCritMult = (int)RemapValClamped( flMult, flMinMult, flMaxMult, 0, 255 );
+	m_iCritMult = (int)( flFraction * 255.0f );
 }
 
 #define CRIT_DAMAGE_TIME		0.1f
@@ -9335,7 +9347,7 @@ void CTFPlayerShared::AddTempCritBonus( float flAmount )
 	}
 
 	int iIndex = m_DamageEvents.AddToTail();
-	m_DamageEvents[iIndex].flDamage = RemapValClamped( flAmount, 0, 1, 0, TF_DAMAGE_CRITMOD_DAMAGE ) / (TF_DAMAGE_CRITMOD_MAXMULT - 1.0);
+	m_DamageEvents[iIndex].flDamage = RemapValClamped( flAmount, 0, 1, 0, tf_weapon_criticals_damage_max.GetFloat() ) / (TF_DAMAGE_CRITMOD_MAXMULT - 1.0);
 	m_DamageEvents[iIndex].flDamageCritScaleMultiplier = 1.0f;
 	m_DamageEvents[iIndex].nDamageType = DMG_GENERIC;
 	m_DamageEvents[iIndex].flTime = gpGlobals->curtime;
