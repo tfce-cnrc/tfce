@@ -363,7 +363,7 @@ public:
 	C_TFItem		*GetItem( void ) const;
 	bool			HasTheFlag( ETFFlagType exceptionTypes[] = NULL, int nNumExceptions = 0 ) const;
 	virtual bool	IsAllowedToPickUpFlag( void ) const;
-	float			GetCritMult( void ) { return m_Shared.GetCritMult(); }
+	float			GetRandomCritChance( bool bMelee ) { return m_Shared.GetRandomCritChance( bMelee ); }
 
 	virtual void	ItemPostFrame( void );
 

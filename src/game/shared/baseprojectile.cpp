@@ -13,6 +13,10 @@
 	#include "iscorer.h"
 #endif
 
+#ifdef TF_DLL
+	#include "tf_weaponbase.h"
+#endif
+
 IMPLEMENT_NETWORKCLASS_ALIASED( BaseProjectile, DT_BaseProjectile )
 
 BEGIN_NETWORK_TABLE( CBaseProjectile, DT_BaseProjectile )
@@ -55,6 +59,9 @@ CBaseProjectile::CBaseProjectile()
 #ifdef GAME_DLL
 	m_iDestroyableHitCount = 0;
 	m_bCanCollideWithTeammates = false;
+#endif
+#ifdef TF_DLL
+	m_bRandomCritical = false;
 #endif
 	m_hOriginalLauncher = NULL;
 
@@ -105,6 +112,12 @@ void CBaseProjectile::SetLauncher( CBaseEntity *pLauncher )
 	if ( m_hOriginalLauncher == NULL )
 	{
 		m_hOriginalLauncher = pLauncher;
+
+#ifdef TF_DLL
+		// Weapons roll for crits before launching, so remember whether this projectile carries a random crit
+		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( pLauncher );
+		m_bRandomCritical = pWeapon && pWeapon->IsCurrentAttackARandomCrit();
+#endif // TF_DLL
 	}
 
 #ifdef GAME_DLL
