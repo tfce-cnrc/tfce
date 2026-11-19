@@ -9,6 +9,7 @@
 #include "decals.h"
 #include "tf_gamerules.h"
 #include "tf_pumpkin_bomb.h"
+#include "tf_weapon_schema_data.h"
 
 // Client specific.
 #ifdef CLIENT_DLL
@@ -1835,7 +1836,7 @@ public:
 		Vector vecOrigin = GetAbsOrigin();
 		// Particle
 		CPVSFilter filter( vecOrigin );
-		TE_TFExplosion( filter, 0.0f, vecOrigin, pTrace->plane.normal, TF_WEAPON_GRENADE_PIPEBOMB, kInvalidEHandleExplosion, -1, SPECIAL1, INVALID_STRING_INDEX );
+		TE_TFExplosion( filter, 0.0f, vecOrigin, pTrace->plane.normal, TF_WEAPON_GRENADE_PIPEBOMB, kInvalidEHandleExplosion, TF_GetStockWeaponDefIndex( TF_CLASS_DEMOMAN, LOADOUT_POSITION_SECONDARY ), SPECIAL1, INVALID_STRING_INDEX );
 
 		return true;
 	}

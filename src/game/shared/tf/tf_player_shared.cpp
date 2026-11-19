@@ -8063,7 +8063,6 @@ void CTFPlayerShared::DetermineDisguiseWeapon( bool bForcePrimary )
 	const char* strDisguiseWeapon = NULL;
 
 	CTFPlayer *pDisguiseTarget = ToTFPlayer( m_hDisguiseTarget.Get() );
-	TFPlayerClassData_t *pData = GetPlayerClassData( m_nDisguiseClass );
 	if ( pDisguiseTarget && (pDisguiseTarget->GetPlayerClass()->GetClassIndex() != m_nDisguiseClass) )
 	{
 		pDisguiseTarget = NULL;
@@ -8127,20 +8126,22 @@ void CTFPlayerShared::DetermineDisguiseWeapon( bool bForcePrimary )
 		}
 	}
 
-	if ( !pItemWeapon && pData )
+	CEconItemView *pBaseItem = NULL;
+	if ( !pItemWeapon )
 	{
-		// We have not found our item yet, so cycle through the class's default weapons
+		// We have not found our item yet, so cycle through the class's stock weapons
 		// to find a match.
-		for ( int i=0; i<TF_PLAYER_WEAPON_COUNT; ++i )
+		for ( int iLoadoutSlot = LOADOUT_POSITION_PRIMARY; iLoadoutSlot <= LOADOUT_POSITION_PDA2; ++iLoadoutSlot )
 		{
-			if ( pData->m_aWeapons[i] == TF_WEAPON_NONE )
+			CEconItemView *pItem = TFInventoryManager()->GetBaseItemForClass( m_nDisguiseClass, iLoadoutSlot );
+			if ( !pItem || !pItem->IsValid() )
 				continue;
-			const char *pWpnName = WeaponIdToAlias( pData->m_aWeapons[i] );
-			pWpnName = TranslateWeaponEntForClass( pWpnName, m_nDisguiseClass );
-			CTFWeaponInfo *pWeaponInfo = TF_GetWeaponInfo( pWpnName );
+
+			CTFWeaponInfo *pWeaponInfo = TF_GetWeaponInfo( pItem->GetStaticData(), m_nDisguiseClass );
 			if ( pWeaponInfo && pWeaponInfo->iSlot == iCurrentSlot )
 			{
 				strDisguiseWeapon = pWeaponInfo->szClassName;
+				pBaseItem = pItem;
 			}
 		}
 	}
@@ -8150,7 +8151,7 @@ void CTFPlayerShared::DetermineDisguiseWeapon( bool bForcePrimary )
 		// Remove the old disguise weapon, if any.
 		RemoveDisguiseWeapon();
 
-		CEconItemView *pItem = NULL;
+		CEconItemView *pItem = pBaseItem;
 		if ( pItemWeapon )
 		{
 			// We are copying a generated, non-base item.

@@ -4286,175 +4286,168 @@ void CTFPlayer::ManageRegularWeapons( TFPlayerClassData_t *pData )
 		GiveAmmo( GetMaxAmmo(iAmmo), iAmmo, true, kAmmoSource_Resupply );
 	}
 
-	if ( IsX360() )
+	// Loop through our current wearables and ensure we're supposed to have them.
+	ValidateWearables( pData );
+
+	// Loop through all our current weapons, and ensure we're supposed to have them.
+	ValidateWeapons( pData, true );
+
+	// Create a copy of currently equipped items, if we equip something new report player loadout
+	bool bItemsChanged = false;
+
+	// Now Loop through our inventory for the current class, and give us any items we don't have.
+	int iClass = GetPlayerClass()->GetClassIndex();
+	if ( iClass > TF_CLASS_UNDEFINED && iClass < TF_CLASS_COUNT )
 	{
-		ManageRegularWeaponsLegacy( pData );
-	}
-	else
-	{
-		// Loop through our current wearables and ensure we're supposed to have them.
-		ValidateWearables( pData );
+		CSteamID ownerSteamID;
+		GetSteamID( &ownerSteamID );
 
-		// Loop through all our current weapons, and ensure we're supposed to have them.
-		ValidateWeapons( pData, true );
-
-		// Create a copy of currently equipped items, if we equip something new report player loadout
-		bool bItemsChanged = false;
-
-		// Now Loop through our inventory for the current class, and give us any items we don't have.
-		int iClass = GetPlayerClass()->GetClassIndex();
-		if ( iClass > TF_CLASS_UNDEFINED && iClass < TF_CLASS_COUNT )
+		for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT; i++ )
 		{
-			CSteamID ownerSteamID;
-			GetSteamID( &ownerSteamID );
-
-			for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT; i++ )
-			{
-				// bots don't need the action slot item for MvM (canteen)
+			// bots don't need the action slot item for MvM (canteen)
  				if ( ( i == LOADOUT_POSITION_ACTION ) && IsBot() && TFGameRules() && TFGameRules()->IsMannVsMachineMode() && ( GetTeamNumber() == TF_TEAM_PVE_INVADERS ) )
  					continue;
 
-				m_EquippedLoadoutItems[i].Invalidate();
+			m_EquippedLoadoutItems[i].Invalidate();
 
-				// use base items in training mode
-				CEconItemView *pItem = GetLoadoutItem( iClass, i, true );
-				if ( !pItem || !pItem->IsValid() )
-					continue;
+			// use base items in training mode
+			CEconItemView *pItem = GetLoadoutItem( iClass, i, true );
+			if ( !pItem || !pItem->IsValid() )
+				continue;
 
-				if ( !ItemIsAllowed( pItem ) )
-					continue;
+			if ( !ItemIsAllowed( pItem ) )
+				continue;
 
-				// Only do this for taunts, because other items will be caught by the dynamic model loading system. 
-				if ( IsTauntSlot( i ) )
+			// Only do this for taunts, because other items will be caught by the dynamic model loading system. 
+			if ( IsTauntSlot( i ) )
+			{
+				tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s - Precaching taunts, etc", __FUNCTION__ );
+				// This has to be done before the continue for "no_entity", because we're trying to precache taunts which
+				// explicitly bail out there.
+				precacheStrings.RemoveAll();
+				pItem->GetItemDefinition()->GeneratePrecacheModelStrings( false, &precacheStrings );
+				FOR_EACH_VEC( precacheStrings, iModel )
 				{
-					tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s - Precaching taunts, etc", __FUNCTION__ );
-					// This has to be done before the continue for "no_entity", because we're trying to precache taunts which
-					// explicitly bail out there.
-					precacheStrings.RemoveAll();
-					pItem->GetItemDefinition()->GeneratePrecacheModelStrings( false, &precacheStrings );
-					FOR_EACH_VEC( precacheStrings, iModel )
+					if ( precacheStrings[iModel] && ( *precacheStrings[iModel] ) )
 					{
-						if ( precacheStrings[iModel] && ( *precacheStrings[iModel] ) )
-						{
-							PrecacheModel( precacheStrings[iModel], false );
-						}
+						PrecacheModel( precacheStrings[iModel], false );
 					}
 				}
+			}
 
-				// Track the non-stock items given to this player instance
-				if ( pItem->GetItemID() != INVALID_ITEM_ID )
+			// Track the non-stock items given to this player instance
+			if ( pItem->GetItemID() != INVALID_ITEM_ID )
+			{
+				m_EquippedLoadoutItems[i] = *pItem;
+			}
+
+			Assert( pItem->GetStaticData()->GetItemClass() );
+			if ( pItem->GetStaticData()->GetItemClass() && FStrEq( pItem->GetStaticData()->GetItemClass(), "no_entity" ) )
+				continue;
+
+			CTFWeaponBase *pCurrentWeaponOfType = NULL;
+			bool bAlreadyHave = false;
+			// Don't need to check weapons if it's a wearable-only slot
+			if ( !IsWearableSlot(i) || pItem->GetItemDefinition()->IsActingAsAWeapon() )
+			{
+				// Weapon slot. Check out weapons to see if we have it.
+				for ( int wpn = 0; wpn < MAX_WEAPONS; wpn++ )
 				{
-					m_EquippedLoadoutItems[i] = *pItem;
-				}
+					CTFWeaponBase *pWeapon = (CTFWeaponBase *)GetWeapon(wpn);
+					if ( !pWeapon )
+						continue;
 
-				Assert( pItem->GetStaticData()->GetItemClass() );
-				if ( pItem->GetStaticData()->GetItemClass() && FStrEq( pItem->GetStaticData()->GetItemClass(), "no_entity" ) )
-					continue;
-
-				CTFWeaponBase *pCurrentWeaponOfType = NULL;
-				bool bAlreadyHave = false;
-				// Don't need to check weapons if it's a wearable-only slot
-				if ( !IsWearableSlot(i) || pItem->GetItemDefinition()->IsActingAsAWeapon() )
-				{
-					// Weapon slot. Check out weapons to see if we have it.
-					for ( int wpn = 0; wpn < MAX_WEAPONS; wpn++ )
+					if ( ItemsMatch( pData, pWeapon->GetAttributeContainer()->GetItem(), pItem, pWeapon ) )
 					{
-						CTFWeaponBase *pWeapon = (CTFWeaponBase *)GetWeapon(wpn);
-						if ( !pWeapon )
-							continue;
-
-						if ( ItemsMatch( pData, pWeapon->GetAttributeContainer()->GetItem(), pItem, pWeapon ) )
-						{
-							pCurrentWeaponOfType = pWeapon;
-							bAlreadyHave = true;
-							break;
-						}
+						pCurrentWeaponOfType = pWeapon;
+						bAlreadyHave = true;
+						break;
 					}
 				}
+			}
 
-				CEconWearable *pWearable = NULL;
-				if ( !bAlreadyHave )
+			CEconWearable *pWearable = NULL;
+			if ( !bAlreadyHave )
+			{
+				// We couldn't find a matching weapon. See if we have a matching wearable.
+				for ( int wbl = 0; wbl < m_hMyWearables.Count(); wbl++ )
 				{
-					// We couldn't find a matching weapon. See if we have a matching wearable.
-					for ( int wbl = 0; wbl < m_hMyWearables.Count(); wbl++ )
-					{
-						pWearable = m_hMyWearables[wbl];
-						if ( !pWearable )
-							continue;
+					pWearable = m_hMyWearables[wbl];
+					if ( !pWearable )
+						continue;
 
-						CEconItemView *pWearableView = pWearable->GetAttributeContainer()->GetItem();
-						if ( ItemsMatch( pData, pWearableView, pItem ) )
-						{
-							bAlreadyHave = true;
-							break;
-						}
+					CEconItemView *pWearableView = pWearable->GetAttributeContainer()->GetItem();
+					if ( ItemsMatch( pData, pWearableView, pItem ) )
+					{
+						bAlreadyHave = true;
+						break;
 					}
 				}
+			}
 
-				if ( !bAlreadyHave && pItem->GetStaticData()->GetItemClass() )
+			if ( !bAlreadyHave && pItem->GetStaticData()->GetItemClass() )
+			{
+				CEconEntity *pNewItem = dynamic_cast<CEconEntity*>(GiveNamedItem( pItem->GetStaticData()->GetItemClass(), 0, pItem ));
+				Assert( pNewItem );
+				if ( pNewItem )
 				{
-					CEconEntity *pNewItem = dynamic_cast<CEconEntity*>(GiveNamedItem( pItem->GetStaticData()->GetItemClass(), 0, pItem ));
-					Assert( pNewItem );
-					if ( pNewItem )
+					pNewItem->GetAttributeContainer()->GetItem()->SetOverrideAccountID( ownerSteamID.GetAccountID() );
+
+					CTFWeaponBuilder *pBuilder = dynamic_cast<CTFWeaponBuilder*>( (CBaseEntity*)pNewItem );
+					if ( pBuilder )
 					{
-						pNewItem->GetAttributeContainer()->GetItem()->SetOverrideAccountID( ownerSteamID.GetAccountID() );
+						pBuilder->SetSubType( pData->m_aBuildable[0] );
+					}
 
-						CTFWeaponBuilder *pBuilder = dynamic_cast<CTFWeaponBuilder*>( (CBaseEntity*)pNewItem );
-						if ( pBuilder )
-						{
-							pBuilder->SetSubType( pData->m_aBuildable[0] );
-						}
+					CBaseCombatWeapon* pWeapon = dynamic_cast< CBaseCombatWeapon* >( pNewItem );
+					if ( pWeapon )
+					{
+						pWeapon->SetSoundsEnabled( false );
+					}
+					
+					pNewItem->GiveTo( this );
 
-						CBaseCombatWeapon* pWeapon = dynamic_cast< CBaseCombatWeapon* >( pNewItem );
-						if ( pWeapon )
-						{
-							pWeapon->SetSoundsEnabled( false );
-						}
-						
-						pNewItem->GiveTo( this );
+					// set the default item charge meter value for this new weapon
+					m_Shared.SetItemChargeMeter( loadout_positions_t( i ), pNewItem->GetDefaultItemChargeMeterValue() );
 
-						// set the default item charge meter value for this new weapon
-						m_Shared.SetItemChargeMeter( loadout_positions_t( i ), pNewItem->GetDefaultItemChargeMeterValue() );
-
-						if ( pWeapon )
-						{
-							pWeapon->SetSoundsEnabled( true );
-						}
+					if ( pWeapon )
+					{
+						pWeapon->SetSoundsEnabled( true );
 					}
 				}
-				else
+			}
+			else
+			{
+				if ( pCurrentWeaponOfType )
 				{
-					if ( pCurrentWeaponOfType )
-					{
-						pCurrentWeaponOfType->UpdateExtraWearables();
+					pCurrentWeaponOfType->UpdateExtraWearables();
 
-						// We need to ensure all hands pointers are updated for all weapons.
-						// Otherwise we could end up using animation sequences from the wrong class hands.
-						pCurrentWeaponOfType->UpdateHands();
-					}
+					// We need to ensure all hands pointers are updated for all weapons.
+					// Otherwise we could end up using animation sequences from the wrong class hands.
+					pCurrentWeaponOfType->UpdateHands();
 				}
+			}
 
-				bItemsChanged |= !bAlreadyHave;
-			} // For each item in load out
-		}
-
-		if ( bItemsChanged )
-		{
-			CTF_GameStats.Event_PlayerLoadoutChanged( this, false );			
-		}
-		// We may have added weapons that make others invalid. Recheck.
-		ValidateWeapons( pData, false );
-
-		if ( m_hActiveWeapon.Get() != pCurrentWeapon && m_hActiveWeapon )
-		{
-			m_hActiveWeapon->WeaponSound( DEPLOY );
-		}
-
-		CSingleUserRecipientFilter filter( this );
-		UserMessageBegin( filter, "PlayerLoadoutUpdated" );
-			WRITE_BYTE( entindex() );
-		MessageEnd();
+			bItemsChanged |= !bAlreadyHave;
+		} // For each item in load out
 	}
+
+	if ( bItemsChanged )
+	{
+		CTF_GameStats.Event_PlayerLoadoutChanged( this, false );			
+	}
+	// We may have added weapons that make others invalid. Recheck.
+	ValidateWeapons( pData, false );
+
+	if ( m_hActiveWeapon.Get() != pCurrentWeapon && m_hActiveWeapon )
+	{
+		m_hActiveWeapon->WeaponSound( DEPLOY );
+	}
+
+	CSingleUserRecipientFilter filter( this );
+	UserMessageBegin( filter, "PlayerLoadoutUpdated" );
+		WRITE_BYTE( entindex() );
+	MessageEnd();
 
 
 	// On equip, legacy source code will autoswitch to new weapons.
@@ -5147,161 +5140,6 @@ void CTFPlayer::PostInventoryApplication( void )
 	m_iPlayerSkinOverride = iPlayerSkinOverride;
 
 	m_Inventory.ClearClassLoadoutChangeTracking();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPlayer::ManageRegularWeaponsLegacy( TFPlayerClassData_t *pData )
-{
-	CSteamID steamIDForPlayer;
-	GetSteamID( &steamIDForPlayer );
-
-	for ( int iWeapon = 0; iWeapon < TF_PLAYER_WEAPON_COUNT; ++iWeapon )
-	{
-		if ( pData->m_aWeapons[iWeapon] != TF_WEAPON_NONE )
-		{
-			int iWeaponID = pData->m_aWeapons[iWeapon];
-			const char *pszWeaponName = WeaponIdToAlias( iWeaponID );
-
-			CTFWeaponBase *pWeapon = (CTFWeaponBase *)GetWeapon( iWeapon );
-
-			CTFWeaponInfo *pWeaponInfo = TF_GetWeaponInfo( pszWeaponName );
-			Assert( pWeaponInfo );
-			int iLoadoutSlot = pWeaponInfo->m_iWeaponType;
-
-			// HACK: Convert engineer's second PDA to using the second pda slot
-			if ( iWeaponID == TF_WEAPON_PDA_ENGINEER_DESTROY || iWeaponID == TF_WEAPON_INVIS )
-			{
-				iLoadoutSlot = LOADOUT_POSITION_PDA2;
-			}
-
-
-			// Do we have a custom weapon in this slot?
-			CEconItemView *pItem = TFInventoryManager()->GetItemInLoadoutForClass( GetPlayerClass()->GetClassIndex(), iLoadoutSlot, &steamIDForPlayer );
-			bool bHasNonBaseWeapon = pItem ? pItem->GetItemID() != INVALID_ITEM_ID : false;
-
-			if ( pWeapon )
-			{
-				bool bShouldRemove = false;
-
-				if ( pItem )
-				{
-					// If the item isn't the one we're supposed to have, nuke it
-					if ( pWeapon->GetAttributeContainer()->GetItem()->GetItemID() != pItem->GetItemID() )
-					{
-						bShouldRemove = true;
-
-						/*
-						Msg("Removing %s because its global index (%d) doesn't match the loadout's (%d)\n", pWeapon->GetDebugName(), 
-						pWeapon->GetAttributeContainer()->GetItem()->GetItemID(),
-						pItem->GetItemID() );
-						*/
-					}
-				}
-				else
-				{
-					// We should have a base item in our loadout.
-					if ( pWeapon->GetAttributeContainer()->GetItem()->GetItemID() != INVALID_ITEM_ID )
-					{
-						bShouldRemove = true;
-						//Msg("Removing %s because it's a non-base item, and the loadout specifies a base item.\n", pWeapon->GetDebugName() );
-					}
-				}
-
-				// If we already have a weapon in this slot but is not the same type, nuke it (changed classes)
-				// We don't do this if the weapon in this slot isn't a base item, because items like the flaregun
-				// don't have matching weaponIDs, yet they shouldn't be removed. The inventory system has already
-				// ensured that the weapon is valid in this slot.
-				if ( !bShouldRemove && pWeapon->GetWeaponID() != iWeaponID && !bHasNonBaseWeapon )
-				{
-					bShouldRemove = true;
-					//Msg("Removing %s because it's not the right type for the class.\n", pWeapon->GetDebugName() );
-				}
-
-				if ( bShouldRemove )
-				{
-					Weapon_Detach( pWeapon );
-					UTIL_Remove( pWeapon );
-					pWeapon = NULL;
-				}
-			}
-
-			if ( !bHasNonBaseWeapon )
-			{
-				pWeapon = dynamic_cast<CTFWeaponBase*>(Weapon_OwnsThisID( iWeaponID ));
-			}
-
-			if ( pWeapon )
-			{
-				Assert( pWeapon->GetAttributeContainer()->GetItem()->GetItemID() == ( pItem ? pItem->GetItemID() : INVALID_ITEM_ID ) );
-
-				pWeapon->ChangeTeam( GetTeamNumber() );
-				pWeapon->GiveDefaultAmmo();
-
-				if ( m_bRegenerating == false )
-				{
-					pWeapon->WeaponReset();
-				}
-
-				//char tempstr[1024];
-				//g_pVGuiLocalize->ConvertUnicodeToANSI( pWeapon->GetAttributeContainer()->GetItem()->GetItemName(), tempstr, sizeof(tempstr) );
-				//Msg("Updated %s for %s\n", tempstr, GetPlayerName() );
-			}
-			else
-			{
-				CEconEntity* pNewItem = dynamic_cast<CEconEntity*>(GiveNamedItem( pszWeaponName, 0, pItem ));
-				Assert( pNewItem );
-				if ( pNewItem )
-				{
-					//char tempstr[1024];
-					//g_pVGuiLocalize->ConvertUnicodeToANSI( pWeapon->GetAttributeContainer()->GetItem()->GetItemName(), tempstr, sizeof(tempstr) );
-					//Msg("Created %s for %s\n", tempstr, GetPlayerName() );
-					//pWeapon->DebugDescribe();
-
-					pNewItem->GiveTo( this );
-				}
-			}
-		}
-		else
-		{
-			//I shouldn't have any weapons in this slot, so get rid of it
-			CTFWeaponBase *pCarriedWeapon = (CTFWeaponBase *)GetWeapon( iWeapon );
-
-			//Don't nuke builders since they will be nuked if we don't need them later.
-			if ( pCarriedWeapon && pCarriedWeapon->GetWeaponID() != TF_WEAPON_BUILDER )
-			{
-				Weapon_Detach( pCarriedWeapon );
-				UTIL_Remove( pCarriedWeapon );
-			}
-		}
-	}
-
-	// If we lack a primary or secondary weapon, start with our melee weapon ready.
-	// This is for supporting new unlockables that take up weapon slots and leave our character with nothing to wield.
-	int iMainWeaponCount = 0;
-	CTFWeaponBase* pMeleeWeapon = NULL;
-	for ( int i = 0; i < MAX_WEAPONS; i++ )
-	{
-		CTFWeaponBase *pWeapon = (CTFWeaponBase*) GetWeapon(i);
-
-		if ( pWeapon == NULL )
-			continue;
-
-		if ( pWeapon->GetTFWpnData().m_iWeaponType == TF_WPN_TYPE_PRIMARY ||
-			 pWeapon->GetTFWpnData().m_iWeaponType == TF_WPN_TYPE_SECONDARY )
-		{
-			++iMainWeaponCount;
-		}
-		else if ( pWeapon->GetTFWpnData().m_iWeaponType == TF_WPN_TYPE_MELEE )
-		{
-			pMeleeWeapon = pWeapon;
-		}
-	}
-	if ( pMeleeWeapon && (iMainWeaponCount==0) )
-	{
-		Weapon_Switch( pMeleeWeapon );
-	}
 }
 
 //-----------------------------------------------------------------------------
@@ -16812,7 +16650,7 @@ void CTFPlayer::DoTauntAttack( void )
 			GetBonePosition( iRightHand, bonePos, boneAngles );
 
 			CPVSFilter filter( bonePos );
-			TE_TFExplosion( filter, 0.0f, bonePos, Vector(0,0,1), TF_WEAPON_GRENADELAUNCHER, entindex() );
+			TE_TFExplosion( filter, 0.0f, bonePos, Vector(0,0,1), TF_WEAPON_GRENADELAUNCHER, entindex(), TF_GetStockWeaponDefIndex( TF_CLASS_DEMOMAN, LOADOUT_POSITION_PRIMARY ) );
 
 			CTakeDamageInfo info( this, this, GetActiveTFWeapon(), vec3_origin, bonePos, 200.f, DMG_BLAST | DMG_USEDISTANCEMOD, TF_DMG_CUSTOM_TAUNTATK_GRENADE, &bonePos );
 			CTFRadiusDamageInfo radiusinfo( &info, bonePos, 100.f );
@@ -17101,7 +16939,7 @@ void CTFPlayer::DoTauntAttack( void )
 		Vector origin( GetAbsOrigin() );
 
 		CPVSFilter filter( origin );
-		TE_TFExplosion( filter, 0.0f, origin, Vector( 0.0f, 0.0f, 1.0f ), TF_WEAPON_GRENADELAUNCHER, entindex() );
+		TE_TFExplosion( filter, 0.0f, origin, Vector( 0.0f, 0.0f, 1.0f ), TF_WEAPON_GRENADELAUNCHER, entindex(), TF_GetStockWeaponDefIndex( TF_CLASS_DEMOMAN, LOADOUT_POSITION_PRIMARY ) );
 
 		int nRandomPick[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 		CUtlVector< CTFPlayer* > vecDamagedPlayers;

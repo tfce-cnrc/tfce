@@ -64,7 +64,6 @@
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imaterialvar.h"
 
-extern CTFWeaponInfo *GetTFWeaponInfo( int iWeapon, int nDefID = -1 );
 #endif
 
 
@@ -364,6 +363,17 @@ CTFWeaponBase::~CTFWeaponBase()
 // -----------------------------------------------------------------------------
 void CTFWeaponBase::Spawn()
 {
+#ifdef GAME_DLL
+	// Weapon data comes from the item definition, so a weapon without one, like one
+	// placed in a map or made with ent_create, can't work
+	if ( !GetAttributeContainer()->GetItem()->IsValid() )
+	{
+		Warning( "%s has no item definition to get weapon data from, removing it\n", GetClassname() );
+		UTIL_Remove( this );
+		return;
+	}
+#endif
+
 	// Called manually, because CBaseCombatWeapon::Spawn doesn't call back.
 	InitializeAttributes();
 
@@ -537,8 +547,7 @@ const CTFWeaponInfo &CTFWeaponBase::GetTFWpnData() const
 }
 
 // -----------------------------------------------------------------------------
-// Purpose: Weapon data comes from the item schema, with this weapon's item
-//			definition's changes
+// Purpose: Weapon data comes from this weapon's item definition
 // -----------------------------------------------------------------------------
 bool CTFWeaponBase::LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo )
 {
@@ -547,15 +556,27 @@ bool CTFWeaponBase::LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo )
 	const CEconItemDefinition *pItemDef = bHasItem ? pItem->GetStaticData() : NULL;
 	m_unWeaponInfoItemDef = bHasItem ? pItem->GetItemDefIndex() : INVALID_ITEM_DEF_INDEX;
 
-	return TF_LoadWeaponInfo( GetClassname(), pItemDef, phWeaponFileInfo );
+	CTFPlayer *pOwner = GetTFPlayerOwner();
+	const int iOwnerClass = pOwner ? pOwner->GetPlayerClass()->GetClassIndex() : TF_CLASS_UNDEFINED;
+	const bool bFound = TF_LoadWeaponInfo( pItemDef, GetClassname(), iOwnerClass, phWeaponFileInfo );
+
+#ifdef CLIENT_DLL
+	// A weapon spawns on the client before its item definition arrives, which binds the
+	// data again. Until then it has empty data.
+	if ( !bHasItem )
+		return true;
+#endif
+
+	return bFound;
 }
 
 // -----------------------------------------------------------------------------
-// Purpose: Find the weapon data again, for when the item definition changed
+// Purpose: Find the weapon data again, for when the item definition changed, and
+//			precache what it names
 // -----------------------------------------------------------------------------
 void CTFWeaponBase::BindWeaponInfo()
 {
-	ReadWeaponInfo();
+	Precache();
 	m_pWeaponInfo = dynamic_cast<CTFWeaponInfo*>( GetFileWeaponInfoFromHandle( GetWeaponFileInfoHandle() ) );
 	Assert( m_pWeaponInfo );
 }
@@ -5011,7 +5032,7 @@ bool CTFWeaponBase::OnFireEvent( C_BaseViewModel *pViewModel, const Vector& orig
 		{
 			pViewModel->GetAttachment( atoi(options), data.m_vOrigin, data.m_vAngles );
 		}
-		data.m_nDamageType = GetAttributeContainer()->GetItem() ? GetAttributeContainer()->GetItem()->GetItemDefIndex() : 0;
+		data.m_nDamageType = GetAttributeContainer()->GetItem()->IsValid() ? GetAttributeContainer()->GetItem()->GetItemDefIndex() : INVALID_ITEM_DEF_INDEX;
 		data.m_nHitBox = GetWeaponID();
 		DispatchEffect( "TF_EjectBrass", data );
 		return true;

@@ -17,6 +17,7 @@
 #include "tf_player.h"
 #include "tf_fx.h"
 #include "tf_gamerules.h"
+#include "tf_weapon_schema_data.h"
 #endif
 
 //=============================================================================
@@ -252,7 +253,7 @@ void CTFStickBomb::Smack( void )
 				}
 			}
 
-			TE_TFExplosion( filter, 0.0f, explosion, Vector(0,0,1), TF_WEAPON_GRENADELAUNCHER, pTFPlayer->entindex(), -1, SPECIAL1, iCustomParticleIndex );
+			TE_TFExplosion( filter, 0.0f, explosion, Vector(0,0,1), TF_WEAPON_GRENADELAUNCHER, pTFPlayer->entindex(), TF_GetStockWeaponDefIndex( TF_CLASS_DEMOMAN, LOADOUT_POSITION_PRIMARY ), SPECIAL1, iCustomParticleIndex );
 
 			int dmgType = DMG_BLAST | DMG_USEDISTANCEMOD | DMG_MELEE;
 			if ( IsCurrentAttackACrit() )

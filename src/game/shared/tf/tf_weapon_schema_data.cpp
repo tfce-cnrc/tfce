@@ -6,17 +6,17 @@
 #include "cbase.h"
 #include "tf_weapon_schema_data.h"
 #include "tf_weapon_parse.h"
+#include "tf_item_schema.h"
+#include "tf_item_inventory.h"
 #include "econ_item_system.h"
-#include "econ_item_schema.h"
 #include "KeyValues.h"
 #include "utlstring.h"
 
-#ifdef CLIENT_DLL
-#include "weapons_resource.h"
-#endif
-
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
+
+// The weapon info of item definitions with no weapon data
+#define TF_EMPTY_WEAPON_INFO_NAME	"weapon_data#none"
 
 //-----------------------------------------------------------------------------
 // Purpose: Every weapon info built from the schema, so it can be built again
@@ -24,12 +24,28 @@
 //-----------------------------------------------------------------------------
 struct SSchemaWeaponInfo
 {
-	CUtlString				m_strClassname;
-	item_definition_index_t	m_unItemDefIndex;	// INVALID_ITEM_DEF_INDEX for the entity's own data
+	item_definition_index_t	m_unItemDefIndex;
+	int						m_iClass;			// TF_CLASS_UNDEFINED when it's the same for every class
 };
 
 static CUtlVector< SSchemaWeaponInfo > g_vecSchemaWeaponInfos;
 static uint32 g_unWeaponInfoSchemaGeneration = (uint32)-1;
+
+//-----------------------------------------------------------------------------
+// Purpose: Is this key of weapon_data a player class block?
+//-----------------------------------------------------------------------------
+static int GetClassOfBlock( KeyValues *pKey )
+{
+	if ( !pKey->GetFirstSubKey() )
+		return TF_CLASS_UNDEFINED;
+
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; ++iClass )
+	{
+		if ( !V_stricmp( pKey->GetName(), GetPlayerClassName( iClass ) ) )
+			return iClass;
+	}
+	return TF_CLASS_UNDEFINED;
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: Copy src's keys into dest, merging blocks key by key like prefabs do
@@ -51,16 +67,6 @@ static void MergeWeaponData( KeyValues *pDest, KeyValues *pSrc )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: The weapon_data block of the entity's prefab
-//-----------------------------------------------------------------------------
-static KeyValues *FindEntityWeaponData( const char *pszClassname )
-{
-	CFmtStr strPrefab( TF_WEAPON_SCRIPT_PREFAB_PREFIX "%s", pszClassname );
-	KeyValues *pPrefab = GetItemSchema()->FindDefinitionPrefabByName( strPrefab );
-	return pPrefab ? pPrefab->FindKey( "weapon_data" ) : NULL;
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: The weapon_data block of an item definition, through its prefabs
 //-----------------------------------------------------------------------------
 static KeyValues *FindItemWeaponData( item_definition_index_t unItemDefIndex )
@@ -77,23 +83,109 @@ static KeyValues *FindItemWeaponData( item_definition_index_t unItemDefIndex )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Does the weapon data have a block for any player class?
+//-----------------------------------------------------------------------------
+static bool HasClassBlocks( KeyValues *pWeaponData )
+{
+	FOR_EACH_TRUE_SUBKEY( pWeaponData, pSubKey )
+	{
+		if ( GetClassOfBlock( pSubKey ) != TF_CLASS_UNDEFINED )
+			return true;
+	}
+	return false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The player class whose block applies to an item definition spawned as
+//			an entity: one the definition becomes that entity for, the owner's if
+//			it's one of them
+//-----------------------------------------------------------------------------
+static int ChooseWeaponClass( const CEconItemDefinition *pItemDef, const char *pszEntityClassname, int iOwnerClass )
+{
+	if ( !pszEntityClassname )
+		return iOwnerClass;
+
+	const CTFItemDefinition *pTFItemDef = static_cast< const CTFItemDefinition * >( pItemDef );
+	const char *pszItemClass = pItemDef->GetItemClass();
+	int iFirstClass = TF_CLASS_UNDEFINED;
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; ++iClass )
+	{
+		if ( !pTFItemDef->CanBeUsedByClass( iClass ) )
+			continue;
+
+		const char *pszEntity = pszItemClass ? TranslateWeaponEntForClass( pszItemClass, iClass ) : NULL;
+		if ( !pszEntity || V_stricmp( pszEntity, pszEntityClassname ) )
+			continue;
+
+		if ( iClass == iOwnerClass )
+			return iClass;
+
+		if ( iFirstClass == TF_CLASS_UNDEFINED )
+		{
+			iFirstClass = iClass;
+		}
+	}
+	return iFirstClass;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The entity an item definition becomes for a player class
+//-----------------------------------------------------------------------------
+static const char *GetWeaponEntity( const CEconItemDefinition *pItemDef, int iClass )
+{
+	const char *pszItemClass = pItemDef->GetItemClass() ? pItemDef->GetItemClass() : "";
+	if ( iClass == TF_CLASS_UNDEFINED || !static_cast< const CTFItemDefinition * >( pItemDef )->CanBeUsedByClass( iClass ) )
+		return pszItemClass;
+
+	const char *pszEntity = TranslateWeaponEntForClass( pszItemClass, iClass );
+	return pszEntity ? pszEntity : pszItemClass;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Name of a weapon info in the weapon info database
 //-----------------------------------------------------------------------------
-static CUtlString WeaponInfoName( const char *pszClassname, item_definition_index_t unItemDefIndex )
+static CUtlString WeaponInfoName( item_definition_index_t unItemDefIndex, int iClass )
 {
-	if ( unItemDefIndex == INVALID_ITEM_DEF_INDEX )
-		return CUtlString( pszClassname );
+	if ( iClass == TF_CLASS_UNDEFINED )
+		return CUtlString( CFmtStr( "item#%d", unItemDefIndex ) );
 
-	return CUtlString( CFmtStr( "%s#%d", pszClassname, unItemDefIndex ) );
+	return CUtlString( CFmtStr( "item#%d#%s", unItemDefIndex, GetPlayerClassName( iClass ) ) );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The weapon info of item definitions with no weapon data
+//-----------------------------------------------------------------------------
+static WEAPON_FILE_INFO_HANDLE GetEmptyWeaponInfo()
+{
+	WEAPON_FILE_INFO_HANDLE hWeaponInfo = LookupWeaponInfoSlot( TF_EMPTY_WEAPON_INFO_NAME );
+	if ( hWeaponInfo != GetInvalidWeaponInfoHandle() )
+		return hWeaponInfo;
+
+	KeyValues *pEmpty = new KeyValues( "weapon_data" );
+	hWeaponInfo = RegisterWeaponInfoFromKeyValues( TF_EMPTY_WEAPON_INFO_NAME, "", pEmpty, false );
+	pEmpty->deleteThis();
+
+	// Empty data, like a missing weapon script leaves
+	FileWeaponInfo_t *pWeaponInfo = GetFileWeaponInfoFromHandle( hWeaponInfo );
+	pWeaponInfo->m_pSourceData->deleteThis();
+	pWeaponInfo->m_pSourceData = NULL;
+	return hWeaponInfo;
 }
 
 //-----------------------------------------------------------------------------
 // Purpose: Parse a weapon info from the schema. With bReparse, data parsed
 //			before is replaced, otherwise it's kept.
 //-----------------------------------------------------------------------------
-static bool ParseWeaponInfo( const char *pszClassname, item_definition_index_t unItemDefIndex, bool bReparse, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
+static bool ParseWeaponInfo( item_definition_index_t unItemDefIndex, int iClass, bool bReparse, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
 {
-	CUtlString strName = WeaponInfoName( pszClassname, unItemDefIndex );
+	KeyValues *pItemData = FindItemWeaponData( unItemDefIndex );
+	if ( !pItemData )
+	{
+		*phWeaponInfo = GetEmptyWeaponInfo();
+		return false;
+	}
+
+	CUtlString strName = WeaponInfoName( unItemDefIndex, iClass );
 
 	if ( !bReparse )
 	{
@@ -101,39 +193,34 @@ static bool ParseWeaponInfo( const char *pszClassname, item_definition_index_t u
 		if ( hWeaponInfo != GetInvalidWeaponInfoHandle() && GetFileWeaponInfoFromHandle( hWeaponInfo )->bParsedScript )
 		{
 			*phWeaponInfo = hWeaponInfo;
-			return GetFileWeaponInfoFromHandle( hWeaponInfo )->m_pSourceData != NULL;
+			return true;
 		}
 
 		SSchemaWeaponInfo &info = g_vecSchemaWeaponInfos[ g_vecSchemaWeaponInfos.AddToTail() ];
-		info.m_strClassname = pszClassname;
 		info.m_unItemDefIndex = unItemDefIndex;
+		info.m_iClass = iClass;
 	}
 
-	KeyValues *pEntityData = FindEntityWeaponData( pszClassname );
-	KeyValues *pWeaponData = pEntityData ? pEntityData->MakeCopy() : new KeyValues( "weapon_data" );
-	if ( !pEntityData )
+	// The keys for every class, then the class's own block over them
+	KeyValues *pWeaponData = new KeyValues( "weapon_data" );
+	FOR_EACH_SUBKEY( pItemData, pSubKey )
 	{
-		Warning( "No weapon data for %s, the item schema lacks a \"" TF_WEAPON_SCRIPT_PREFAB_PREFIX "%s\" prefab\n", pszClassname, pszClassname );
+		if ( GetClassOfBlock( pSubKey ) == TF_CLASS_UNDEFINED )
+		{
+			pWeaponData->AddSubKey( pSubKey->MakeCopy() );
+		}
 	}
-
-	KeyValues *pItemData = FindItemWeaponData( unItemDefIndex );
-	if ( pItemData )
+	FOR_EACH_TRUE_SUBKEY( pItemData, pSubKey )
 	{
-		MergeWeaponData( pWeaponData, pItemData );
+		if ( iClass != TF_CLASS_UNDEFINED && GetClassOfBlock( pSubKey ) == iClass )
+		{
+			MergeWeaponData( pWeaponData, pSubKey );
+		}
 	}
 
-	*phWeaponInfo = RegisterWeaponInfoFromKeyValues( strName, pszClassname, pWeaponData, bReparse );
+	const CEconItemDefinition *pItemDef = GetItemSchema()->GetItemDefinition( unItemDefIndex );
+	*phWeaponInfo = RegisterWeaponInfoFromKeyValues( strName, GetWeaponEntity( pItemDef, iClass ), pWeaponData, bReparse );
 	pWeaponData->deleteThis();
-
-	if ( !pEntityData )
-	{
-		// Empty data, like a missing weapon script leaves
-		FileWeaponInfo_t *pWeaponInfo = GetFileWeaponInfoFromHandle( *phWeaponInfo );
-		pWeaponInfo->m_pSourceData->deleteThis();
-		pWeaponInfo->m_pSourceData = NULL;
-		return false;
-	}
-
 	return true;
 }
 
@@ -154,37 +241,49 @@ static void UpdateWeaponInfos()
 	FOR_EACH_VEC( g_vecSchemaWeaponInfos, i )
 	{
 		WEAPON_FILE_INFO_HANDLE hWeaponInfo;
-		ParseWeaponInfo( g_vecSchemaWeaponInfos[i].m_strClassname, g_vecSchemaWeaponInfos[i].m_unItemDefIndex, true, &hWeaponInfo );
+		ParseWeaponInfo( g_vecSchemaWeaponInfos[i].m_unItemDefIndex, g_vecSchemaWeaponInfos[i].m_iClass, true, &hWeaponInfo );
 	}
 }
 
 //-----------------------------------------------------------------------------
-// Purpose:
+// Purpose: Find the weapon info of an item definition for a player class
 //-----------------------------------------------------------------------------
-bool TF_LoadWeaponInfo( const char *pszClassname, const CEconItemDefinition *pItemDef, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
+static bool LoadItemWeaponInfo( const CEconItemDefinition *pItemDef, int iClass, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
 {
 	UpdateWeaponInfos();
 
-	// Items that don't change anything share the entity's data
-	item_definition_index_t unItemDefIndex = INVALID_ITEM_DEF_INDEX;
-	if ( pItemDef && FindItemWeaponData( pItemDef->GetDefinitionIndex() ) )
+	KeyValues *pItemData = pItemDef ? FindItemWeaponData( pItemDef->GetDefinitionIndex() ) : NULL;
+	if ( !pItemData )
 	{
-		unItemDefIndex = pItemDef->GetDefinitionIndex();
+		*phWeaponInfo = GetEmptyWeaponInfo();
+		return false;
 	}
 
-	return ParseWeaponInfo( pszClassname, unItemDefIndex, false, phWeaponInfo );
+	// Data with no class blocks is the same for every class that spawns the same entity
+	if ( iClass != TF_CLASS_UNDEFINED && !HasClassBlocks( pItemData ) && !V_stricmp( GetWeaponEntity( pItemDef, iClass ), GetWeaponEntity( pItemDef, TF_CLASS_UNDEFINED ) ) )
+	{
+		iClass = TF_CLASS_UNDEFINED;
+	}
+
+	return ParseWeaponInfo( pItemDef->GetDefinitionIndex(), iClass, false, phWeaponInfo );
 }
 
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-CTFWeaponInfo *TF_GetWeaponInfo( const char *pszClassname, const CEconItemDefinition *pItemDef )
+bool TF_LoadWeaponInfo( const CEconItemDefinition *pItemDef, const char *pszEntityClassname, int iOwnerClass, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
 {
-	if ( !pszClassname || !pszClassname[0] )
-		return NULL;
+	const int iClass = pItemDef ? ChooseWeaponClass( pItemDef, pszEntityClassname, iOwnerClass ) : TF_CLASS_UNDEFINED;
+	return LoadItemWeaponInfo( pItemDef, iClass, phWeaponInfo );
+}
 
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+CTFWeaponInfo *TF_GetWeaponInfo( const CEconItemDefinition *pItemDef, int iClass )
+{
 	WEAPON_FILE_INFO_HANDLE hWeaponInfo;
-	if ( !TF_LoadWeaponInfo( pszClassname, pItemDef, &hWeaponInfo ) )
+	if ( !LoadItemWeaponInfo( pItemDef, iClass, &hWeaponInfo ) )
 		return NULL;
 
 	return static_cast< CTFWeaponInfo * >( GetFileWeaponInfoFromHandle( hWeaponInfo ) );
@@ -193,24 +292,8 @@ CTFWeaponInfo *TF_GetWeaponInfo( const char *pszClassname, const CEconItemDefini
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-void TF_PrecacheWeaponInfo()
+int TF_GetStockWeaponDefIndex( int iClass, int iLoadoutSlot )
 {
-	UpdateWeaponInfos();
-
-	const int nPrefixLength = V_strlen( TF_WEAPON_SCRIPT_PREFAB_PREFIX );
-	const CEconItemSchema::PrefabMap_t &prefabs = GetItemSchema()->GetPrefabMap();
-	FOR_EACH_DICT_FAST( prefabs, i )
-	{
-		const char *pszPrefab = prefabs.GetElementName( i );
-		if ( V_strnicmp( pszPrefab, TF_WEAPON_SCRIPT_PREFAB_PREFIX, nPrefixLength ) )
-			continue;
-
-		WEAPON_FILE_INFO_HANDLE hWeaponInfo;
-		if ( TF_LoadWeaponInfo( pszPrefab + nPrefixLength, NULL, &hWeaponInfo ) )
-		{
-#ifdef CLIENT_DLL
-			gWR.LoadWeaponSprites( hWeaponInfo );
-#endif
-		}
-	}
+	CEconItemView *pItem = TFInventoryManager()->GetBaseItemForClass( iClass, iLoadoutSlot );
+	return ( pItem && pItem->IsValid() ) ? pItem->GetItemDefIndex() : -1;
 }

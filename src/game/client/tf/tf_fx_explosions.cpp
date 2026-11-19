@@ -19,18 +19,15 @@
 #include "tf_weapon_schema_data.h"
 
 //--------------------------------------------------------------------------------------------------------------
-CTFWeaponInfo *GetTFWeaponInfo( int iWeapon, int nDefID /*= -1*/ )
+// Purpose: The weapon data of the item definition an effect came from. Effects with no item have none.
+//--------------------------------------------------------------------------------------------------------------
+CTFWeaponInfo *GetTFWeaponInfo( int nDefID )
 {
-	// Get the weapon information.
-	const char *pszWeaponAlias = WeaponIdToAlias( iWeapon );
-	if ( !pszWeaponAlias )
-	{
+	if ( nDefID < 0 || nDefID == INVALID_ITEM_DEF_INDEX )
 		return NULL;
-	}
 
-	// With the item's own changes to the weapon's data, if there's an item
-	const CEconItemDefinition *pItemDef = nDefID >= 0 ? ItemSystem()->GetStaticDataForItemByDefIndex( nDefID ) : NULL;
-	return TF_GetWeaponInfo( pszWeaponAlias, pItemDef );
+	const CEconItemDefinition *pItemDef = ItemSystem()->GetStaticDataForItemByDefIndex( nDefID );
+	return pItemDef ? TF_GetWeaponInfo( pItemDef, TF_CLASS_UNDEFINED ) : NULL;
 }
 
 //-----------------------------------------------------------------------------
@@ -38,22 +35,8 @@ CTFWeaponInfo *GetTFWeaponInfo( int iWeapon, int nDefID /*= -1*/ )
 //-----------------------------------------------------------------------------
 void TFExplosionCallback( const Vector &vecOrigin, const Vector &vecNormal, int iWeaponID, ClientEntityHandle_t hEntity, int nDefID, int nSound, int iCustomParticleIndex )
 {
-	// Get the weapon information.
-	CTFWeaponInfo *pWeaponInfo = NULL;
-	switch( iWeaponID )
-	{
-	case TF_WEAPON_GRENADE_PIPEBOMB:
-	case TF_WEAPON_GRENADE_DEMOMAN:
-	case TF_WEAPON_PUMPKIN_BOMB:
-		pWeaponInfo = GetTFWeaponInfo( TF_WEAPON_PIPEBOMBLAUNCHER, nDefID );
-		break;
-	case TF_WEAPON_FLAMETHROWER_ROCKET:
-		pWeaponInfo = GetTFWeaponInfo( TF_WEAPON_FLAMETHROWER, nDefID );
-		break;
-	default:
-		pWeaponInfo = GetTFWeaponInfo( iWeaponID, nDefID );
-		break;
-	}
+	// The data of the weapon the explosion came from
+	CTFWeaponInfo *pWeaponInfo = GetTFWeaponInfo( nDefID );
 
 	bool bIsPlayer = false;
 	if ( hEntity.Get() )
