@@ -33,4 +33,26 @@ sed -i 's/-fpredictive-commoning//g; s/-fvar-tracking-assignments//g' "$build_di
 
 ninja -C "$build_dir" -j$(nproc)
 
+# Split debug info out of the binaries copied into the game directory. Each
+# stripped binary gets a .debug file beside it, linked via .gnu_debuglink so
+# GDB loads its symbols automatically. Both are produced from the unstripped
+# originals under _vpc_/ninja/<mode>/objs so re-running is idempotent.
+if [[ "$VPC_NINJA_BUILD_MODE" == "release" ]]; then
+    game_bin="$mod_base_dir/game/mod_tf/bin/linux64"
+    for target in client_tf/game/client/client.so server_tf/game/server/server.so; do
+        original="_vpc_/ninja/$VPC_NINJA_BUILD_MODE/objs/$target"
+        name=$(basename -- "$target")
+
+        # Skip binaries that were not relinked since the last split, as long as
+        # the game copy is still the stripped one (ninja may re-copy it).
+        if [[ ! "$original" -nt "$game_bin/$name.debug" ]] \
+            && readelf -S -- "$game_bin/$name" 2> /dev/null | grep -q '\.gnu_debuglink'; then
+            continue
+        fi
+
+        objcopy --only-keep-debug "$original" "$game_bin/$name.debug"
+        objcopy --strip-debug --add-gnu-debuglink="$game_bin/$name.debug" "$original" "$game_bin/$name"
+    done
+fi
+
 popd
