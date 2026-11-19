@@ -10,17 +10,22 @@ finds before TF2's. This script makes that copy from TF2's schema:
 - Items reissued under a "Reissued" name are removed.
 - MvM specific items are marked so players can't pick them. MvM robots are
   still given them by name.
-- Every weapon script (the encrypted scripts/tf_weapon_*.ctx files in TF2's
-  misc VPK) is added as a "weapon_script_<classname>" prefab holding a
-  "weapon_data" block, which the game reads instead of the script. Items can
-  override any of it with a "weapon_data" block of their own.
+- The weapon scripts (the encrypted scripts/tf_weapon_*.ctx files in TF2's
+  misc VPK) become "weapon_script_<item class>" prefabs holding a "weapon_data"
+  block, and every weapon item lists the one for its item class last among its
+  prefabs. The game reads a weapon's data only from its item definition, so a
+  schema writer can give an item weapon data in the item itself or in any
+  prefab it lists. An item class that becomes a different entity per player
+  class, like the shotgun or the Saxxy, keeps what its entities share at the
+  top of "weapon_data" and the rest in a block per class.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
   that can never be equipped (medals, tools, crates, bundles, map stamps,
   duplicates of other weapons and weapons of removed game modes), item keys nothing reads, and attributes of
   strange tracking, crafting, crates and quests. Prefabs no item uses go too.
 
-Valve's formatting is kept: the script deletes whole lines, inserts the weapon
-script prefabs and appends the "mod_loadout" block, nothing else. Afterwards it parses its own output and
+Valve's formatting is kept: the script deletes whole lines, adds the weapon
+script prefab to the weapon items' "prefab" lines, inserts the weapon script
+prefabs and appends the "mod_loadout" block, nothing else. Afterwards it parses its own output and
 checks every kept item resolves the same as before, apart from what was meant
 to be removed, and that nothing still names a removed item or attribute.
 
@@ -121,6 +126,8 @@ COSMETIC_ATTRIBUTES = {
 
 # Item classes the game turns into a per-class weapon, see pszWpnEntTranslationList
 # in tf_shareddefs.cpp. Each needs a weapon script for every class that can use it.
+PLAYER_CLASSES = ( 'scout', 'sniper', 'soldier', 'demoman', 'medic', 'heavy', 'pyro', 'spy', 'engineer' )
+
 TRANSLATED_ITEM_CLASSES = {
 	'tf_weapon_shotgun': {
 		'soldier': 'tf_weapon_shotgun_soldier', 'heavy': 'tf_weapon_shotgun_hwg', 'pyro': 'tf_weapon_shotgun_pyro',
@@ -336,7 +343,8 @@ class Schema:
 		if name not in self.prefab_cache:
 			prefab = self.prefabs.get( name, {} )
 			out = {}
-			for parent in prefab.get( 'prefab', '' ).split():
+			# Like MergeDefinitionPrefab, the first prefab listed is applied last and wins
+			for parent in reversed( prefab.get( 'prefab', '' ).split() ):
 				merge( out, self.resolve_prefab( parent ) )
 			merge( out, { k: v for k, v in prefab.items() if k != 'prefab' } )
 			self.prefab_cache[ name ] = out
@@ -344,7 +352,7 @@ class Schema:
 
 	def resolve( self, item ):
 		out = {}
-		for name in item.get( 'prefab', '' ).split():
+		for name in reversed( item.get( 'prefab', '' ).split() ):
 			merge( out, self.resolve_prefab( name ) )
 		merge( out, { k: v for k, v in item.items() if k != 'prefab' } )
 		return out
@@ -568,35 +576,104 @@ def read_weapon_scripts( tf_dir ):
 	return scripts
 
 
-def write_keyvalues( node, depth, lines ):
+def write_keyvalues( values, depth, lines ):
 	tabs = '\t' * depth
-	for child in node.children:
-		if '"' in child.key or ( not child.is_block() and '"' in child.value ):
-			raise ValueError( 'Can\'t write a quote in "%s"' % child.key )
-		if child.is_block():
-			lines.append( '%s"%s"' % ( tabs, child.key ) )
+	for key, value in values.items():
+		if '"' in key or ( not isinstance( value, dict ) and '"' in value ):
+			raise ValueError( 'Can\'t write a quote in "%s"' % key )
+		if isinstance( value, dict ):
+			lines.append( '%s"%s"' % ( tabs, key ) )
 			lines.append( tabs + '{' )
-			write_keyvalues( child, depth + 1, lines )
+			write_keyvalues( value, depth + 1, lines )
 			lines.append( tabs + '}' )
 		else:
-			lines.append( '%s"%s"\t"%s"' % ( tabs, child.key, child.value ) )
+			lines.append( '%s"%s"\t"%s"' % ( tabs, key, value ) )
 
 
-def build_weapon_script_prefabs( scripts, newline ):
+def weapon_entities( item_class, player_classes ):
+	"""The weapon entity an item class spawns for each of the player classes. None when
+	it's the same entity for every class."""
+	entities = TRANSLATED_ITEM_CLASSES.get( item_class )
+	if entities is None:
+		return None
+	return { c: entities[ c ] for c in player_classes if c in entities }
+
+
+def shared_values( datas ):
+	"""The keys every one of the blocks has with the same value, recursing into sub-blocks"""
+	out = {}
+	for key, value in datas[ 0 ].items():
+		values = [ data.get( key ) for data in datas ]
+		if all( isinstance( v, dict ) for v in values ):
+			common = shared_values( values )
+			if common:
+				out[ key ] = common
+		elif all( v == value for v in values ):
+			out[ key ] = value
+	return out
+
+
+def values_not_in( data, shared ):
+	"""What data has beyond shared"""
+	out = {}
+	for key, value in data.items():
+		if key not in shared:
+			out[ key ] = value
+		elif isinstance( value, dict ):
+			rest = values_not_in( value, shared[ key ] )
+			if rest:
+				out[ key ] = rest
+	return out
+
+
+def build_weapon_data( item_class, player_classes, scripts ):
+	"""The weapon_data block of an item class's prefab, for the player classes its items are for"""
+	entities = weapon_entities( item_class, player_classes )
+	if entities is None:
+		return scripts[ item_class ].to_dict()
+
+	by_class = { player_class: scripts[ entity ].to_dict() for player_class, entity in entities.items() }
+	data = shared_values( list( by_class.values() ) )
+	for player_class, entity_data in by_class.items():
+		rest = values_not_in( entity_data, data )
+		if rest:
+			data[ player_class ] = rest
+	return data
+
+
+def resolve_weapon_data( weapon_data, player_class ):
+	"""weapon_data as the game builds it for a player class: the shared keys with the class's block on top"""
+	out = { k: copy.deepcopy( v ) for k, v in weapon_data.items() if k.lower() not in PLAYER_CLASSES }
+	block = next( ( v for k, v in weapon_data.items() if k.lower() == player_class ), None )
+	if isinstance( block, dict ):
+		merge( out, block )
+	return out
+
+
+def build_weapon_script_prefabs( weapon_data, newline ):
 	lines = [
 		'\t\t// Generated by src/devtools/item_schema/build_items_game.py from the weapon scripts.',
-		'\t\t// The game reads a weapon\'s data from the prefab named after its entity, with the',
-		'\t\t// "weapon_data" of its item definition on top.',
+		'\t\t// Every weapon item lists the prefab for its item class. An item class that becomes',
+		'\t\t// a different entity per player class has a block for each class, applied over',
+		'\t\t// the keys its entities share.',
 	]
-	for name in sorted( scripts ):
-		lines.append( '\t\t"weapon_script_%s"' % name )
+	for item_class in sorted( weapon_data ):
+		lines.append( '\t\t"%s"' % weapon_script_prefab( item_class ) )
 		lines.append( '\t\t{' )
 		lines.append( '\t\t\t"weapon_data"' )
 		lines.append( '\t\t\t{' )
-		write_keyvalues( scripts[ name ], 4, lines )
+		write_keyvalues( weapon_data[ item_class ], 4, lines )
 		lines.append( '\t\t\t}' )
 		lines.append( '\t\t}' )
 	return newline.join( lines ) + newline
+
+
+def weapon_script_prefab( item_class ):
+	return 'weapon_script_' + item_class
+
+
+def is_weapon_class( item_class ):
+	return item_class.startswith( 'tf_weapon_' ) or item_class == 'saxxy'
 
 
 #-----------------------------------------------------------------------------
@@ -894,6 +971,8 @@ def normalized( item, removed_names ):
 	for key, value in item.items():
 		if matches_any( key, REMOVED_ITEM_KEYS ) or ( isinstance( value, str ) and value in removed_names ):
 			continue
+		if key == 'weapon_data':	# Added from the weapon scripts, checked on its own
+			continue
 		if isinstance( value, dict ):
 			if key in ( 'capabilities', 'tags' ):
 				kept = KEPT_CAPABILITIES if key == 'capabilities' else KEPT_TAGS
@@ -908,7 +987,7 @@ def normalized( item, removed_names ):
 	return out
 
 
-def check_output( schema, output, kept_items, removed_names, removed_attributes, scripts ):
+def check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes ):
 	"""Parses the output and makes sure only what was meant to go is gone"""
 	trimmed = Schema( parse_keyvalues( output ) )
 	errors = []
@@ -932,23 +1011,26 @@ def check_output( schema, output, kept_items, removed_names, removed_attributes,
 	errors += [ 'Removed item "%s" is still named' % name for name in sorted( removed_names & quoted ) ]
 	errors += [ 'Removed attribute "%s" is still named' % name for name in sorted( removed_attributes & quoted ) ]
 
-	# Every weapon gets its data from a weapon script prefab
-	for name in sorted( scripts ):
-		prefab = trimmed.prefabs.get( 'weapon_script_' + name )
-		if not isinstance( prefab, dict ) or not isinstance( prefab.get( 'weapon_data' ), dict ):
-			errors.append( 'Weapon script %s has no prefab' % name )
+	# Each weapon script prefab gives every player class exactly its entity's script
+	def lowered( values ):
+		return { k.lower(): lowered( v ) if isinstance( v, dict ) else v for k, v in values.items() }
+	for item_class in sorted( weapon_data ):
+		prefab = trimmed.prefabs.get( weapon_script_prefab( item_class ) )
+		data = prefab.get( 'weapon_data' ) if isinstance( prefab, dict ) else None
+		if not isinstance( data, dict ):
+			errors.append( 'Item class %s has no weapon script prefab' % item_class )
+			continue
+		entities = weapon_entities( item_class, weapon_classes[ item_class ] ) or { c: item_class for c in weapon_classes[ item_class ] }
+		for player_class, entity in sorted( entities.items() ):
+			if lowered( resolve_weapon_data( data, player_class ) ) != lowered( scripts[ entity ].to_dict() ):
+				errors.append( 'The %s prefab doesn\'t give %s the %s script' % ( weapon_script_prefab( item_class ), player_class, entity ) )
+
+	# Every weapon item lists its item class's prefab
 	for defindex in kept_items:
 		item_class = trimmed.items[ defindex ].get( 'item_class', '' )
-		if not item_class.startswith( 'tf_weapon_' ) and item_class != 'saxxy':
-			continue
-		translations = TRANSLATED_ITEM_CLASSES.get( item_class )
-		if translations is None:
-			entities = { item_class }
-		else:
-			entities = { translations[ c ] for c in trimmed.classes( defindex ) if c in translations }
-		for entity in sorted( entities ):
-			if entity not in scripts:
-				errors.append( 'Item %d %s is a %s, which has no weapon script' % ( defindex, schema.name( defindex ), entity ) )
+		prefab = trimmed.item_nodes[ defindex ].find( 'prefab' )	# The game reads the first, if there are two
+		if is_weapon_class( item_class ) and ( prefab is None or weapon_script_prefab( item_class ) not in prefab.value.split() ):
+			errors.append( 'Item %d %s doesn\'t list %s' % ( defindex, schema.name( defindex ), weapon_script_prefab( item_class ) ) )
 
 	if errors:
 		sys.exit( 'The trimmed schema is wrong:\n  ' + '\n  '.join( errors[ :50 ] ) )
@@ -1108,22 +1190,55 @@ def main():
 			else:
 				cutter.collapse( entry )
 
-	output = text
-	for start, end in sorted( cutter.spans( text, schema.root ), reverse = True ):
-		output = output[ :start ] + output[ end: ]
-
-	# The weapon scripts, at the top of the prefabs
+	# Weapon data from the weapon scripts, as a prefab per item class that every weapon item lists
 	scripts = read_weapon_scripts( args.tf )
+	weapon_items = { d: schema.items[ d ][ 'item_class' ] for d in kept_items if is_weapon_class( schema.items[ d ].get( 'item_class', '' ) ) }
+	weapon_classes = {}
+	for defindex, item_class in weapon_items.items():
+		weapon_classes.setdefault( item_class, set() ).update( c for c in schema.classes( defindex ) if c in PLAYER_CLASSES )
+	weapon_classes = { item_class: sorted( classes, key = PLAYER_CLASSES.index ) for item_class, classes in weapon_classes.items() }
+	missing_scripts = sorted( { '%s (%s)' % ( entity, item_class ) for item_class, classes in weapon_classes.items()
+		for entity in ( weapon_entities( item_class, classes ) or { None: item_class } ).values() if entity not in scripts } )
+	if missing_scripts:
+		sys.exit( 'Weapon entities without a weapon script: ' + ', '.join( missing_scripts ) )
+	weapon_data = { item_class: build_weapon_data( item_class, classes, scripts ) for item_class, classes in weapon_classes.items() }
+
+	# Edits to the source text: the cuts, and the prefab added to each weapon item
+	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ]
+	for defindex, item_class in weapon_items.items():
+		node = schema.item_nodes[ defindex ]
+		prefab = node.find( 'prefab' )
+		if prefab is not None:
+			# The last prefab listed is applied first, so anything else the item has wins
+			if text[ prefab.end - 1 ] != '"':
+				sys.exit( 'Item %d has an unquoted prefab' % defindex )
+			edits.append( ( prefab.end - 1, prefab.end - 1, ' ' + weapon_script_prefab( item_class ) ) )
+		else:
+			line_end = text.index( '\n', text.index( '{', node.start ) ) + 1
+			edits.append( ( line_end, line_end, '\t\t\t"prefab"\t"%s"%s' % ( weapon_script_prefab( item_class ), newline ) ) )
+	edits.sort( key = lambda edit: ( edit[ 0 ], edit[ 1 ] ) )
+	for ( _, end ), ( start, _ ) in zip( [ e[ :2 ] for e in edits ], [ e[ :2 ] for e in edits[ 1: ] ] ):
+		if start < end:
+			sys.exit( 'Overlapping edits at offset %d' % start )
+
+	output = text
+	for start, end, replacement in reversed( edits ):
+		output = output[ :start ] + replacement + output[ end: ]
+
+	# The weapon script prefabs, at the top of the prefabs
 	prefabs_start = re.search( r'\n\t"prefabs"[ \t]*\r?\n\t\{[ \t]*\r?\n', output )
 	if prefabs_start is None:
 		sys.exit( 'Can\'t find the start of the prefabs' )
-	output = output[ :prefabs_start.end() ] + build_weapon_script_prefabs( scripts, newline ) + output[ prefabs_start.end(): ]
+	output = output[ :prefabs_start.end() ] + build_weapon_script_prefabs( weapon_data, newline ) + output[ prefabs_start.end(): ]
 
 	end_of_schema = output.rfind( '}' )	# The closing brace of "items_game"
 	insert_at = output.rfind( '\n', 0, end_of_schema ) + 1
 	output = output[ :insert_at ] + build_mod_block( schema, variants, unselectable, newline ) + output[ insert_at: ]
 
-	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts )
+	if not output.endswith( newline ):
+		output += newline
+
+	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes )
 
 	os.makedirs( os.path.dirname( args.output ), exist_ok = True )
 	with open( args.output, 'w', encoding = 'utf-8', newline = '' ) as f:
@@ -1134,7 +1249,7 @@ def main():
 	print( 'Removed prefabs: %d, attributes: %d' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( removed_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
 	print( 'Unselectable MvM items: %d' % len( unselectable ) )
-	print( 'Weapon scripts added as prefabs: %d' % len( scripts ) )
+	print( 'Weapon script prefabs: %d, for %d weapon items' % ( len( weapon_data ), len( weapon_items ) ) )
 	report_candidates( schema, variants, sorted( removed_items ), unselectable )
 	print( 'Lines: %d -> %d' % ( text.count( '\n' ), output.count( '\n' ) ) )
 	print( 'Wrote ' + args.output )
