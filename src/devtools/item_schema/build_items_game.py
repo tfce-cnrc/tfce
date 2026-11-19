@@ -15,8 +15,8 @@ finds before TF2's. This script makes that copy from TF2's schema:
   "weapon_data" block, which the game reads instead of the script. Items can
   override any of it with a "weapon_data" block of their own.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
-  that can never be equipped (medals, tools, crates, bundles, map stamps and
-  duplicates of other weapons), item keys nothing reads, and attributes of
+  that can never be equipped (medals, tools, crates, bundles, map stamps,
+  duplicates of other weapons and weapons of removed game modes), item keys nothing reads, and attributes of
   strange tracking, crafting, crates and quests. Prefabs no item uses go too.
 
 Valve's formatting is kept: the script deletes whole lines, inserts the weapon
@@ -172,6 +172,10 @@ REMOVED_ITEM_CLASSES = {
 	'tool', 'supply_crate', 'bundle', 'map_token', 'craft_item', 'class_token', 'slot_token', 'upgrade',
 	'tf_wearable_campaign_item',
 }
+
+# Weapon classes of game modes the mod removed. Their items and weapon scripts are cut,
+# base items included.
+REMOVED_WEAPON_CLASSES = { 'tf_weapon_passtime_gun' }
 
 # Tools that are still used: paint cans and war paints are applied in the loadout, and
 # MvM canteens are given by the game mode
@@ -546,7 +550,7 @@ def read_weapon_scripts( tf_dir ):
 	read before the VPK's, like ReadEncryptedKVFile does."""
 	vpk = Vpk( os.path.join( tf_dir, 'tf2_misc_dir.vpk' ) )
 	ice = IceKey( WEAPON_SCRIPT_ICE_KEY )
-	names = sorted( { m.group( 1 ) for m in ( re.fullmatch( r'scripts/(tf_weapon_[^/]*)\.ctx', path ) for path in vpk.entries ) if m } )
+	names = sorted( { m.group( 1 ) for m in ( re.fullmatch( r'scripts/(tf_weapon_[^/]*)\.ctx', path ) for path in vpk.entries ) if m } - REMOVED_WEAPON_CLASSES )
 	scripts = {}
 	for name in names:
 		loose = os.path.join( tf_dir, 'scripts', name + '.txt' )
@@ -674,7 +678,9 @@ def check_stock_items( schema ):
 def find_unused_items( schema, kept_names ):
 	# Items the tables above name are kept, whatever they are
 	kept = set( RESKINS ) | { d for ds in RESKINS.values() for d in ds } | set( ALL_CLASS_MELEES ) | set( MVM_UNSELECTABLE ) | KEEP_SEPARATE
-	return [ d for d in sorted( schema.items ) if d not in kept and schema.name( d ) not in kept_names and is_unused_item( schema, d ) ]
+	# Weapons of removed game modes go even when code names them, as the weapon ID name table does
+	return [ d for d in sorted( schema.items ) if schema.items[ d ].get( 'item_class' ) in REMOVED_WEAPON_CLASSES
+		or ( d not in kept and schema.name( d ) not in kept_names and is_unused_item( schema, d ) ) ]
 
 
 def check_variant( schema, base, variant ):
