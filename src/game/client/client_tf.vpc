@@ -54,8 +54,6 @@ $Project "Client (TF)"
 
 		$Folder "Common"
 		{
-			$File	"$SRCDIR\common\protoutils.cpp"
-			$File	"$SRCDIR\common\protoutils.h"
 			$File	"$SRCDIR\common\ServerBrowser\blacklisted_server_manager.h"
 			$File	"$SRCDIR\common\ServerBrowser\blacklisted_server_manager.cpp"
 			{
