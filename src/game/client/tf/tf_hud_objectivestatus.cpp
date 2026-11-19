@@ -8,6 +8,7 @@
 #include "hudelement.h"
 #include "iclientmode.h"
 #include <KeyValues.h>
+#include "filesystem.h"
 #include <vgui/IScheme.h>
 #include <vgui/ISurface.h>
 #include <vgui/ISystem.h>
@@ -107,9 +108,20 @@ void CTFHudObjectiveStatus::ApplySchemeSettings( IScheme *pScheme )
 		m_pTeamStatus->LoadControlSettings( "resource/UI/HudTeamStatus.res" );
 	}
 
+	// The round timer builds its own controls from HudObjectiveTimePanel.res and keeps pointers to them.
+	// Loading another file into its build group would delete those controls, so only apply the settings.
 	if ( m_pTimePanel )
 	{
-		m_pTimePanel->LoadControlSettings( "resource/UI/HudRoundTimer.res" );
+		KeyValues *pTimerSettings = new KeyValues( "HudRoundTimer" );
+		if ( pTimerSettings->LoadFromFile( g_pFullFileSystem, "resource/UI/HudRoundTimer.res", "GAME" ) )
+		{
+			KeyValues *pPanelSettings = pTimerSettings->FindKey( m_pTimePanel->GetName() );
+			if ( pPanelSettings )
+			{
+				m_pTimePanel->ApplySettings( pPanelSettings );
+			}
+		}
+		pTimerSettings->deleteThis();
 	}
 
 	if ( !m_pControlPointIconsPanel )
