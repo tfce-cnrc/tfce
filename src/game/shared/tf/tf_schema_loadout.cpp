@@ -26,6 +26,7 @@ public:
 		: m_unSchemaGeneration( (uint32)-1 )
 		, m_mapUpgradeableVariants( DefLessFunc( item_definition_index_t ) )
 		, m_mapStyleVariants( DefLessFunc( item_definition_index_t ) )
+		, m_mapStyleVariantBases( DefLessFunc( item_definition_index_t ) )
 		, m_setStyleVariants( DefLessFunc( item_definition_index_t ) )
 		, m_setUnselectable( DefLessFunc( item_definition_index_t ) )
 	{
@@ -41,6 +42,7 @@ public:
 		m_mapUpgradeableVariants.Purge();
 		m_vecPaintDefs.Purge();
 		m_mapStyleVariants.Purge();
+		m_mapStyleVariantBases.Purge();
 		m_setStyleVariants.Purge();
 		m_setUnselectable.Purge();
 
@@ -110,6 +112,14 @@ public:
 		return idx == m_mapStyleVariants.InvalidIndex() ? NULL : &m_mapStyleVariants[idx];
 	}
 
+	// Definitions that offer a reskin as a style, in definition index order. NULL if there are none.
+	const CUtlVector< item_definition_index_t > *GetStyleVariantBases( const CTFItemDefinition *pVariantDef )
+	{
+		Update();
+		auto idx = m_mapStyleVariantBases.Find( pVariantDef->GetDefinitionIndex() );
+		return idx == m_mapStyleVariantBases.InvalidIndex() ? NULL : &m_mapStyleVariantBases[idx];
+	}
+
 	bool IsStyleVariant( const CTFItemDefinition *pDef )
 	{
 		Update();
@@ -165,6 +175,28 @@ private:
 					m_mapStyleVariants.InsertOrReplace( unBaseDef, vecVariants );
 				}
 			}
+
+			// The reverse lookup, from a reskin to the definitions offering it
+			FOR_EACH_MAP_FAST( m_mapStyleVariants, i )
+			{
+				const item_definition_index_t unBaseDef = m_mapStyleVariants.Key( i );
+				const CCopyableUtlVector< item_definition_index_t > &vecVariants = m_mapStyleVariants[i];
+				FOR_EACH_VEC( vecVariants, j )
+				{
+					auto idx = m_mapStyleVariantBases.Find( vecVariants[j] );
+					if ( idx == m_mapStyleVariantBases.InvalidIndex() )
+					{
+						idx = m_mapStyleVariantBases.Insert( vecVariants[j] );
+					}
+					m_mapStyleVariantBases[idx].AddToTail( unBaseDef );
+				}
+			}
+
+			// Keep definition index order, so the first match is the same as a scan of the schema finds
+			FOR_EACH_MAP_FAST( m_mapStyleVariantBases, i )
+			{
+				m_mapStyleVariantBases[i].Sort( []( const item_definition_index_t *pA, const item_definition_index_t *pB ) { return (int)*pA - (int)*pB; } );
+			}
 		}
 
 		KeyValues *pUnselectable = pModLoadout->FindKey( "unselectable" );
@@ -181,6 +213,7 @@ private:
 	CUtlMap< item_definition_index_t, item_definition_index_t > m_mapUpgradeableVariants;
 	CUtlVector< const CTFItemDefinition * > m_vecPaintDefs;
 	CUtlMap< item_definition_index_t, CCopyableUtlVector< item_definition_index_t > > m_mapStyleVariants;
+	CUtlMap< item_definition_index_t, CCopyableUtlVector< item_definition_index_t > > m_mapStyleVariantBases;
 	CUtlRBTree< item_definition_index_t > m_setStyleVariants;
 	CUtlRBTree< item_definition_index_t > m_setUnselectable;
 };
@@ -551,12 +584,15 @@ bool TF_SanitizeCustomization( const CTFItemDefinition *pDef, SLoadoutCustomizat
 //-----------------------------------------------------------------------------
 static const CTFItemDefinition *FindItemReskinnedBy( const CTFItemDefinition *pVariantDef, int iClass, int iSlot )
 {
+	const CUtlVector< item_definition_index_t > *pBases = s_SchemaLoadoutCache.GetStyleVariantBases( pVariantDef );
+	if ( !pBases )
+		return NULL;
+
 	CUtlVector< const CTFItemDefinition * > vecVariants;
-	const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
-	FOR_EACH_MAP( mapItems, i )
+	FOR_EACH_VEC( *pBases, i )
 	{
-		const CTFItemDefinition *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
-		if ( !TF_IsItemVariantOf( pDef, pVariantDef->GetDefinitionIndex() ) )
+		const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( (*pBases)[i] );
+		if ( !pDef )
 			continue;
 
 		if ( !pDef->CanBeUsedByClass( iClass ) || !AreSlotsConsideredIdentical( pDef->GetLoadoutSlot( iClass ), iSlot ) )
