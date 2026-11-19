@@ -15,7 +15,7 @@
 typedef enum
 {	
 	AP_NORMAL = 0,
-	AP_HALLOWEEN,
+	AP_CRIT_CAN,
 	AP_CHRISTMAS,
 
 } AmmoPackType_t;
@@ -29,6 +29,7 @@ public:
 	CTFAmmoPack()
 	{
 		m_PackType = AP_NORMAL;
+		m_bCritCanPumpkin = false;
 	}
 
 	virtual void Spawn();
@@ -46,7 +47,7 @@ public:
 
 	void MakeEmptyPack( void ) { m_bEmptyPack = true; }
 	void MakeHolidayPack( void );
-	void MakeCrumpkinPack( void );
+	void MakeCritCanPack( void );
 	void SetBonusScale( float flBonusScale = 1.f );
 	void SetPickupThinkTime( float flNewThinkTime );
 
@@ -73,6 +74,7 @@ private:
 	bool m_bNoPickup;
 	float m_flBonusScale;
 	AmmoPackType_t m_PackType;
+	bool m_bCritCanPumpkin;	// If true, this Crit-Can uses the Halloween pumpkin look and sounds
 	CNetworkVector( m_vecInitialVelocity );
 
 private:

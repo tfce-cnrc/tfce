@@ -38,9 +38,10 @@ LINK_ENTITY_TO_CLASS( tf_ammo_pack, CTFAmmoPack );
 PRECACHE_REGISTER( tf_ammo_pack );
 
 #define HALLOWEEN_MODEL "models/props_halloween/pumpkin_loot.mdl"
+#define CRIT_CAN_MODEL "models/player/items/mvm_loot/all_class/mvm_flask_krit.mdl"
 #define CHRISTMAS_MODEL "models/items/tf_gift.mdl"
 
-ConVar tf_crumpkin_drop_chance( "tf_crumpkin_drop_chance", "0", FCVAR_NOTIFY, "Chance [0, 1] for a crumpkin (crit pumpkin) to drop from players when they are killed, in addition to holiday drops.", true, 0.0f, true, 1.0f );
+ConVar tf_crit_can_drop_chance( "tf_crit_can_drop_chance", "0", FCVAR_NOTIFY, "Chance [0, 1] for a Crit-Can to drop from players when they are killed, in addition to holiday drops.", true, 0.0f, true, 1.0f );
 
 void CTFAmmoPack::Spawn( void )
 {
@@ -82,8 +83,10 @@ void CTFAmmoPack::Precache( void )
 {
 	PrecacheModel( "models/items/ammopack_medium.mdl" );
 
-	// Crumpkins can drop outside of Halloween
+	// Crit-Cans can drop outside of Halloween
+	PrecacheModel( CRIT_CAN_MODEL );
 	PrecacheModel( HALLOWEEN_MODEL );
+	PrecacheScriptSound( "AmmoPack.Touch" );
 	PrecacheScriptSound( "Halloween.PumpkinDrop" );
 	PrecacheScriptSound( "Halloween.PumpkinPickup" );
 
@@ -120,10 +123,10 @@ void CTFAmmoPack::InitAmmoPack( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, int 
 
 	if ( !bEmpty )
 	{
-		// Might be a crumpkin dropped on death
-		if ( !bIsSuicide && pWeapon && RandomFloat() < tf_crumpkin_drop_chance.GetFloat() )
+		// Might be a Crit-Can dropped on death
+		if ( !bIsSuicide && pWeapon && RandomFloat() < tf_crit_can_drop_chance.GetFloat() )
 		{
-			MakeCrumpkinPack();
+			MakeCritCanPack();
 		}
 		// Might be a holiday pack.
 		else if ( !bIsSuicide && ( TFGameRules()->IsHolidayActive( kHoliday_Halloween ) || TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) ) )
@@ -201,7 +204,7 @@ void CTFAmmoPack::MakeHolidayPack( void )
 		&& TFGameRules()->IsHolidayMap( kHoliday_Halloween ) 
 		&& !TFGameRules()->IsHalloweenScenario( CTFGameRules::HALLOWEEN_SCENARIO_HIGHTOWER ) )
 	{
-		MakeCrumpkinPack();
+		MakeCritCanPack();
 	}
 	else if ( TFGameRules()->ShouldMakeChristmasAmmoPack() )
 	{
@@ -212,11 +215,21 @@ void CTFAmmoPack::MakeHolidayPack( void )
 }
 
 
-void CTFAmmoPack::MakeCrumpkinPack( void )
+void CTFAmmoPack::MakeCritCanPack( void )
 {
-	m_PackType = AP_HALLOWEEN;
-	SetModelIndex( modelinfo->GetModelIndex( HALLOWEEN_MODEL ) );
-	SetContextThink( &CTFAmmoPack::DropSoundThink, gpGlobals->curtime + 0.1f, "DROP_SOUND_THINK" );
+	m_PackType = AP_CRIT_CAN;
+
+	// Crit-Cans are pumpkins during Halloween, and Crit Power Up Canteens otherwise
+	m_bCritCanPumpkin = TFGameRules()->IsHolidayActive( kHoliday_Halloween );
+	if ( m_bCritCanPumpkin )
+	{
+		SetModelIndex( modelinfo->GetModelIndex( HALLOWEEN_MODEL ) );
+		SetContextThink( &CTFAmmoPack::DropSoundThink, gpGlobals->curtime + 0.1f, "DROP_SOUND_THINK" );
+	}
+	else
+	{
+		SetModelIndex( modelinfo->GetModelIndex( CRIT_CAN_MODEL ) );
+	}
 }
 
 
@@ -230,12 +243,17 @@ void CTFAmmoPack::SetInitialVelocity( Vector &vecVelocity )
 { 
 	if ( m_PackType != AP_NORMAL )
 	{
-		// Unusual physics for the halloween/christmas packs to make them noticable.
+		// Unusual physics for the Crit-Can/christmas packs to make them noticable.
 		SetMoveType( MOVETYPE_FLYGRAVITY );
 		SetAbsVelocity( vecVelocity * 2.f + Vector(0,0,200) );
 		SetAbsAngles( QAngle(0,0,0) );
 		UseClientSideAnimation();
-		ResetSequence( LookupSequence("idle") );
+
+		int iIdleSequence = LookupSequence( "idle" );
+		if ( iIdleSequence >= 0 )
+		{
+			ResetSequence( iIdleSequence );
+		}
 	}
 	m_vecInitialVelocity = vecVelocity;
 }
@@ -260,7 +278,7 @@ int CTFAmmoPack::GiveAmmo( int iCount, int iAmmoType )
 
 void CTFAmmoPack::DropSoundThink( void )
 {
-	if ( m_PackType == AP_HALLOWEEN )
+	if ( m_PackType == AP_CRIT_CAN && m_bCritCanPumpkin )
 	{
 		EmitSound( "Halloween.PumpkinDrop" );
 	}
@@ -399,14 +417,17 @@ void CTFAmmoPack::PackTouch( CBaseEntity *pOther )
 		iAmmoTaken += pPlayer->GiveAmmo( ceil(iMaxGrenades1 * m_flAmmoRatio), TF_AMMO_GRENADES1 );
 	}
 
-	if ( m_PackType == AP_HALLOWEEN )
+	if ( m_PackType == AP_CRIT_CAN )
 	{
-		// Send a message for the achievement tracking.
-		IGameEvent *event = gameeventmanager->CreateEvent( "halloween_pumpkin_grab" );
-		if ( event )
+		if ( m_bCritCanPumpkin )
 		{
-			event->SetInt( "userid", pPlayer->GetUserID() );
-			gameeventmanager->FireEvent( event );
+			// Send a message for the achievement tracking.
+			IGameEvent *event = gameeventmanager->CreateEvent( "halloween_pumpkin_grab" );
+			if ( event )
+			{
+				event->SetInt( "userid", pPlayer->GetUserID() );
+				gameeventmanager->FireEvent( event );
+			}
 		}
 
 		float flBuffDuration = m_flBonusScale * 3.f;
@@ -414,7 +435,7 @@ void CTFAmmoPack::PackTouch( CBaseEntity *pOther )
 		{
 			pPlayer->m_Shared.AddCond( TF_COND_CRITBOOSTED_PUMPKIN, flBuffDuration );
 		}
-		pPlayer->EmitSound( "Halloween.PumpkinPickup" );
+		pPlayer->EmitSound( m_bCritCanPumpkin ? "Halloween.PumpkinPickup" : "AmmoPack.Touch" );
 		m_PackType = AP_NORMAL; // Touch once.
 		iAmmoTaken++;
 	}
