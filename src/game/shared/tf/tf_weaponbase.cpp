@@ -5430,7 +5430,7 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 				if ( !pTFPlayer->IsBot() )
 					continue;
 
-				if ( pVictim->m_Shared.InCond( TF_COND_PHASE ) || pVictim->m_Shared.InCond( TF_COND_PASSTIME_INTERCEPTION ) )
+				if ( pVictim->m_Shared.InCond( TF_COND_PHASE ) )
 					continue;
 
 				if ( pVictim->m_Shared.IsInvulnerable() )

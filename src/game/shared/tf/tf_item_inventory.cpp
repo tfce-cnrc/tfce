@@ -398,12 +398,6 @@ void CTFInventoryManager::Update( float frametime )
 
 bool CTFInventoryManager::SlotContainsBaseItems( int iSlot )
 {
-	// Passtime gun
-	if ( (iSlot == LOADOUT_POSITION_UTILITY) && TFGameRules() && TFGameRules()->IsPasstimeMode() )
-	{
-		return true;
-	}
-
 	// Halloween spellbook
 	if ( iSlot == LOADOUT_POSITION_ACTION )
 	{

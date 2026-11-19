@@ -742,7 +742,7 @@ void CTFProjectile_MechanicalArmOrb::CheckForPlayers( int nNumToZap )
 		CTFPlayer *pTFPlayer = ToTFPlayer( pTarget );
 		if ( pTFPlayer )
 		{
-			if ( pTFPlayer->m_Shared.InCond( TF_COND_PHASE ) || pTFPlayer->m_Shared.InCond( TF_COND_PASSTIME_INTERCEPTION ) )
+			if ( pTFPlayer->m_Shared.InCond( TF_COND_PHASE ) )
 				continue;
 
 			if ( pTFPlayer->m_Shared.IsInvulnerable() )

@@ -155,9 +155,6 @@ public:
 	// Robot Destruction Struct
 	RobotDestructionStats_t		m_rdStats;
 
-	// Passtime
-	PasstimeStats_t				m_passtimeStats;
-
 private:
 	CUtlMap< CUtlConstString, int > m_MapsPlaytime;
 	char						m_szNextMap[32];

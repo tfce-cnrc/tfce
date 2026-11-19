@@ -209,13 +209,6 @@ enum TFStunAnimState_t
 	STUN_ANIM_END
 };
 
-enum TFPassTimeThrowAnimState_t
-{
-	PASSTIME_THROW_ANIM_NONE = 0,
-	PASSTIME_THROW_ANIM_LOOP,
-	PASSTIME_THROW_ANIM_END
-};
-
 enum TFCYOAPDAAnimState_t
 {
 	CYOA_PDA_ANIM_NONE = 0,
@@ -803,7 +796,6 @@ private:
 	void OnAddHalloweenKartCage( void );
 	void OnAddRuneResist( void );
 	void OnAddGrapplingHookLatched( void );
-	void OnAddPasstimeInterception( void );
 	void OnAddRunePlague( void );
 	void OnAddPlague( void );
 	void OnAddKingBuff( void );
@@ -880,7 +872,6 @@ private:
 	void OnRemoveHalloweenKartCage( void );
 	void OnRemoveRuneResist( void );
 	void OnRemoveGrapplingHookLatched( void );
-	void OnRemovePasstimeInterception( void );
 	void OnRemoveRunePlague( void );
 	void OnRemovePlague( void );
 	void OnRemoveRuneKing( void );
@@ -1239,30 +1230,11 @@ public:
 
 	CNetworkVar( bool, m_bArenaFirstBloodBoost );
 
-// passtime
 public:
-	void SetHasPasstimeBall( bool has ) { m_bHasPasstimeBall = has; }
-	bool HasPasstimeBall() const { return m_bHasPasstimeBall; }
-	
-	bool IsTargetedForPasstimePass() const { return m_bIsTargetedForPasstimePass; }
-	void SetPasstimePassTarget( CTFPlayer *ent );
-	CTFPlayer *GetPasstimePassTarget() const;
-	
-	void SetAskForBallTime( float time ) { m_askForBallTime = time; }
-	float AskForBallTime() const { return m_askForBallTime; }
-
-	float m_flPasstimeThrowAnimStateTime;
-	TFPassTimeThrowAnimState_t	m_iPasstimeThrowAnimState;
-
 	float m_flCYOAPDAAnimStateTime;
 	TFCYOAPDAAnimState_t m_iCYOAPDAAnimState;
 
 private:
-	CNetworkVar( bool, m_bHasPasstimeBall );
-	CNetworkVar( bool, m_bIsTargetedForPasstimePass );
-	CNetworkHandle( CTFPlayer, m_hPasstimePassTarget );
-	CNetworkVar( float, m_askForBallTime );
-
 	CNetworkVar( float, m_flHolsterAnimTime );
 	CNetworkHandle( CBaseCombatWeapon, m_hSwitchTo );
 };
