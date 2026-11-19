@@ -10,6 +10,7 @@
 #include "tf_player.h"
 #include "tf_weapon_flaregun.h"
 #include "tf_gamerules.h"
+#include "tf_weapon_schema_data.h"
 
 //=============================================================================
 //
@@ -484,7 +485,9 @@ void CTFProjectile_Flare::ImpactThink( void )
 		{
 			Vector vecOrigin = GetAbsOrigin();
 			CPVSFilter filter( vecOrigin );
-			TE_TFExplosion( filter, 0.0f, vecOrigin, m_vecImpactNormal, GetWeaponID(), m_hEnemy.Get()->entindex() );
+			CTFWeaponBase *pLauncher = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
+			const int nDefID = pLauncher ? pLauncher->GetAttributeContainer()->GetItem()->GetItemDefIndex() : -1;
+			TE_TFExplosion( filter, 0.0f, vecOrigin, m_vecImpactNormal, GetWeaponID(), m_hEnemy.Get()->entindex(), nDefID );
 		}
 
 		SendDeathNotice();
