@@ -112,9 +112,6 @@ public:
 	void SW_CapEvent( int iPoint, int iPlayer, const char* pszEventID, int iPoints );
 	void SW_WriteHostsRow();
 
-	// Passtime
-	void SW_PasstimeRoundEnded();
-
 	// PowerUp Mode
 	void Event_PowerUpModeDeath( CTFPlayer *pKiller, CTFPlayer *pVictim );
 	void Event_PowerUpRuneDuration( CTFPlayer *pKiller, int iDuration, int nRune );

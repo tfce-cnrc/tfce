@@ -31,7 +31,6 @@
 #include "econ_entity_creation.h"
 #include "tf_mapinfo.h"
 #include "tf_dropped_weapon.h"
-#include "tf_weapon_passtime_gun.h"
 #include "tf_weapon_rocketpack.h"
 #include <functional>
 
@@ -61,7 +60,6 @@
 
 #include "c_tf_objective_resource.h"
 #include "tf_weapon_buff_item.h"
-#include "c_tf_passtime_logic.h"
 
 // Server specific.
 #else
@@ -86,8 +84,6 @@
 #include "tf_objective_resource.h"
 #include "halloween/tf_weapon_spellbook.h"
 #include "tf_weapon_buff_item.h"
-#include "tf_passtime_logic.h"
-#include "tf_weapon_passtime_gun.h"
 #include "entity_healthkit.h"
 #include "halloween/merasmus/merasmus.h"
 #include "tf_weapon_grapplinghook.h"
@@ -10754,18 +10750,6 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 
 void CTFPlayer::TeamFortress_SetSpeed()
 {
-#ifdef GAME_DLL
-	if ( TFGameRules() && TFGameRules()->IsPasstimeMode() && g_pPasstimeLogic )
-	{
-		float flPackSpeed = g_pPasstimeLogic->GetPackSpeed( this );
-		if ( flPackSpeed > 0 ) 
-		{
-			SetMaxSpeed( flPackSpeed );
-			return;
-		}
-	}
-#endif
-
 	const float fMaxSpeed = TeamFortress_CalculateMaxSpeed();
 
 	// Set the speed

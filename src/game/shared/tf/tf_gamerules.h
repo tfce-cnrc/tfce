@@ -766,7 +766,6 @@ public:
 
 	bool CheckWinLimit( bool bAllowEnd = true, int nAddValueWhenChecking = 0 ) OVERRIDE;
 	bool SetCtfWinningTeam();
-	bool SetPasstimeWinningTeam();
 	bool CheckCapsPerRound();
 	virtual void CheckRespawnWaves();
 	virtual void PlayWinSong( int team ) OVERRIDE;

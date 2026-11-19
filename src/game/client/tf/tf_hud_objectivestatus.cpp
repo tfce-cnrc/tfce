@@ -35,8 +35,6 @@
 #include "tf_hud_arena_player_count.h"
 #include "c_tf_playerresource.h"
 #include "tf_hud_robot_destruction_status.h"
-#include "tf_hud_passtime.h"
-#include "c_tf_passtime_logic.h"
 #include "tf_teamstatus.h"
 #include "tf_time_panel.h"
 
@@ -63,7 +61,6 @@ CTFHudObjectiveStatus::CTFHudObjectiveStatus( const char *pElementName )
 	, m_pMultipleEscortPanel( NULL )
 	, m_pTrainingPanel( NULL )
 	, m_pRobotDestructionPanel( NULL )
-	, m_pHudPasstime( NULL )
 	, m_pTeamStatus( NULL )
 	, m_pTimePanel( NULL )
 {
@@ -77,7 +74,6 @@ CTFHudObjectiveStatus::CTFHudObjectiveStatus( const char *pElementName )
 	m_pMultipleEscortPanel = new CTFHudMultipleEscort( this, "ObjectiveStatusMultipleEscort" );
 	m_pTrainingPanel = new CTFHudTraining(this, "ObjectiveStatusTraining" );
 	m_pRobotDestructionPanel = NULL;
-	m_pHudPasstime = new CTFHudPasstime( this );
 	m_pTeamStatus = new CTFTeamStatus( this, "TeamStatus" );
 	m_pTimePanel = new CTFHudTimeStatus( this, "ObjectiveStatusTimePanel" );
 
@@ -166,11 +162,6 @@ void CTFHudObjectiveStatus::Reset()
 	if ( m_pRobotDestructionPanel )
 	{
 		m_pRobotDestructionPanel->Reset();
-	}
-
-	if ( m_pHudPasstime )
-	{
-		m_pHudPasstime->Reset();
 	}
 
 	if ( m_pTeamStatus )
@@ -279,12 +270,6 @@ void CTFHudObjectiveStatus::SetVisiblePanels( void )
 		{
 			m_pMultipleEscortPanel->SetVisible( false );
 		}
-		
-		if ( m_pHudPasstime )
-		{
-			m_pHudPasstime->SetVisible( false );
-			m_pHudPasstime->SetEnabled( false );
-		}
 
 		return;
 	}
@@ -339,13 +324,6 @@ void CTFHudObjectiveStatus::SetVisiblePanels( void )
 		{
 			m_pMultipleEscortPanel->SetVisible( false );
 		}
-	}
-
-	if ( m_pHudPasstime )
-	{
-		bool bIsPasstime = iGameType == TF_GAMETYPE_PASSTIME;
-		m_pHudPasstime->SetVisible( bIsPasstime );
-		m_pHudPasstime->SetEnabled( bIsPasstime );
 	}
 
 	//=============================================================================
