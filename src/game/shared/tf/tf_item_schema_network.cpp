@@ -18,12 +18,119 @@
 #else
 #include "tier1/lzmaDecoder.h"
 #include "usermessages.h"
+#include "confirm_dialog.h"
 #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
 #define TF_ITEM_SCHEMA_FILE		"scripts/items/items_game.txt"
+
+//=============================================================================
+// SHA-256 (FIPS 180-4) of the compressed schema
+//=============================================================================
+
+static const uint32 s_rgunSHA256RoundConstants[64] =
+{
+	0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+	0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+	0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+	0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+	0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+	0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+	0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+	0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+};
+
+static inline uint32 SHA256_RotateRight( uint32 x, int n )
+{
+	return ( x >> n ) | ( x << ( 32 - n ) );
+}
+
+static void SHA256_Transform( uint32 *pState, const uint8 *pBlock )
+{
+	uint32 w[64];
+	for ( int i = 0; i < 16; i++ )
+	{
+		w[i] = ( (uint32)pBlock[ i * 4 ] << 24 ) | ( (uint32)pBlock[ i * 4 + 1 ] << 16 ) | ( (uint32)pBlock[ i * 4 + 2 ] << 8 ) | (uint32)pBlock[ i * 4 + 3 ];
+	}
+
+	for ( int i = 16; i < 64; i++ )
+	{
+		const uint32 s0 = SHA256_RotateRight( w[ i - 15 ], 7 ) ^ SHA256_RotateRight( w[ i - 15 ], 18 ) ^ ( w[ i - 15 ] >> 3 );
+		const uint32 s1 = SHA256_RotateRight( w[ i - 2 ], 17 ) ^ SHA256_RotateRight( w[ i - 2 ], 19 ) ^ ( w[ i - 2 ] >> 10 );
+		w[i] = w[ i - 16 ] + s0 + w[ i - 7 ] + s1;
+	}
+
+	uint32 a = pState[0], b = pState[1], c = pState[2], d = pState[3];
+	uint32 e = pState[4], f = pState[5], g = pState[6], h = pState[7];
+
+	for ( int i = 0; i < 64; i++ )
+	{
+		const uint32 S1 = SHA256_RotateRight( e, 6 ) ^ SHA256_RotateRight( e, 11 ) ^ SHA256_RotateRight( e, 25 );
+		const uint32 ch = ( e & f ) ^ ( ~e & g );
+		const uint32 t1 = h + S1 + ch + s_rgunSHA256RoundConstants[i] + w[i];
+		const uint32 S0 = SHA256_RotateRight( a, 2 ) ^ SHA256_RotateRight( a, 13 ) ^ SHA256_RotateRight( a, 22 );
+		const uint32 maj = ( a & b ) ^ ( a & c ) ^ ( b & c );
+		const uint32 t2 = S0 + maj;
+
+		h = g;
+		g = f;
+		f = e;
+		e = d + t1;
+		d = c;
+		c = b;
+		b = a;
+		a = t1 + t2;
+	}
+
+	pState[0] += a; pState[1] += b; pState[2] += c; pState[3] += d;
+	pState[4] += e; pState[5] += f; pState[6] += g; pState[7] += h;
+}
+
+static void ComputeItemSchemaDigest( const void *pData, uint32 unSize, uint8 *pubDigest )
+{
+	uint32 rgunState[8] = { 0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19 };
+
+	const uint8 *pubData = (const uint8 *)pData;
+	uint32 unRemaining = unSize;
+	while ( unRemaining >= 64 )
+	{
+		SHA256_Transform( rgunState, pubData );
+		pubData += 64;
+		unRemaining -= 64;
+	}
+
+	// Pad with a 1 bit, zeros and the message length in bits
+	uint8 rgubTail[128];
+	V_memset( rgubTail, 0, sizeof( rgubTail ) );
+	if ( unRemaining )
+	{
+		V_memcpy( rgubTail, pubData, unRemaining );
+	}
+	rgubTail[ unRemaining ] = 0x80;
+
+	const int nTailSize = ( unRemaining + 1 + 8 <= 64 ) ? 64 : 128;
+	const uint64 unBits = (uint64)unSize * 8;
+	for ( int i = 0; i < 8; i++ )
+	{
+		rgubTail[ nTailSize - 1 - i ] = (uint8)( unBits >> ( i * 8 ) );
+	}
+
+	SHA256_Transform( rgunState, rgubTail );
+	if ( nTailSize == 128 )
+	{
+		SHA256_Transform( rgunState, rgubTail + 64 );
+	}
+
+	for ( int i = 0; i < 8; i++ )
+	{
+		pubDigest[ i * 4 ]     = (uint8)( rgunState[i] >> 24 );
+		pubDigest[ i * 4 + 1 ] = (uint8)( rgunState[i] >> 16 );
+		pubDigest[ i * 4 + 2 ] = (uint8)( rgunState[i] >> 8 );
+		pubDigest[ i * 4 + 3 ] = (uint8)( rgunState[i] );
+	}
+}
 
 #ifdef GAME_DLL
 //=============================================================================
@@ -35,6 +142,7 @@ static INetworkStringTable *s_pItemSchemaTable = NULL;
 // The compressed schema is cached since compressing it takes a moment
 static CUtlBuffer s_bufCompressedSchema;
 static uint32 s_unCompressedSchemaVersion = 0;
+static uint8 s_rgubCompressedSchemaDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
 static bool s_bCompressedSchemaValid = false;
 
 // Progress of each player's download
@@ -74,6 +182,8 @@ static bool CompressItemSchema( uint32 unVersion )
 	s_bufCompressedSchema.Put( pCompressed, unCompressedSize );
 	free( pCompressed );
 
+	ComputeItemSchemaDigest( s_bufCompressedSchema.Base(), s_bufCompressedSchema.TellPut(), s_rgubCompressedSchemaDigest );
+
 	DevMsg( "Compressed item schema %08X: %d -> %d bytes\n", unVersion, bufText.TellPut(), s_bufCompressedSchema.TellPut() );
 
 	s_unCompressedSchemaVersion = unVersion;
@@ -100,6 +210,7 @@ void TF_CreateItemSchemaStringTable( void )
 	SItemSchemaNetHeader header;
 	header.m_unVersion = unVersion;
 	header.m_unCompressedSize = s_bufCompressedSchema.TellPut();
+	V_memcpy( header.m_rgubDigest, s_rgubCompressedSchemaDigest, sizeof( header.m_rgubDigest ) );
 	s_pItemSchemaTable->AddString( true, TF_ITEM_SCHEMA_HEADER_NAME, sizeof( header ), &header );
 }
 
@@ -190,14 +301,28 @@ void TF_HandleItemSchemaAck( CTFPlayer *pPlayer, KeyValues *pKeyValues )
 
 static bool s_bServerSchemaPending = false;		// A received schema waits for the next level init
 static bool s_bUsingServerSchema = false;		// We're running a schema a server sent us
+static bool s_bServerSchemaFailed = false;		// The last server schema we tried to apply was invalid
 
 // The server's schema we don't have yet
+static bool s_bHeaderExpected = false;			// The server has a schema table but hasn't sent its header yet
 static bool s_bDownloadNeeded = false;
 static bool s_bDownloadStarted = false;
 static SItemSchemaNetHeader s_DownloadHeader;
 static CUtlBuffer s_bufDownload;
 static double s_flLastDownloadProgress = 0.0;
-static uint32 s_unReconnectedForVersion = 0;	// Don't keep reconnecting if the cache doesn't work
+
+// The schema we last downloaded, in case it couldn't be written to the cache, and so we
+// don't keep reconnecting for a schema we can't use
+static bool s_bReconnectedForDownload = false;
+static uint8 s_rgubReconnectedDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
+static CUtlBuffer s_bufLastDownload;
+
+// The schema we're applying, so a cached copy that turns out to be invalid can be removed
+static uint8 s_rgubApplyingDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
+
+// Set when we disconnect because we couldn't get the server's schema, shown once we're out
+static bool s_bAbortingConnection = false;
+static const char *s_pszAbortReason = NULL;
 
 static ConVar tf_item_schema_always_apply( "tf_item_schema_always_apply", "0", FCVAR_HIDDEN, "Apply the server's item schema even if it matches ours (for testing)." );
 
@@ -207,39 +332,107 @@ static ConVar tf_item_schema_always_apply( "tf_item_schema_always_apply", "0", F
 class CDelayedSchemaData_Text : public IDelayedSchemaData
 {
 public:
-	CDelayedSchemaData_Text( CUtlBuffer &buf, uint32 unExpectedVersion )
+	CDelayedSchemaData_Text( CUtlBuffer &buf, uint32 unExpectedVersion, bool bFromServer )
 		: m_bufText( 0, 0, CUtlBuffer::TEXT_BUFFER )
 		, m_unExpectedVersion( unExpectedVersion )
+		, m_bFromServer( bFromServer )
 	{
 		m_bufText.Put( buf.Base(), buf.TellPut() );
 	}
 
 	virtual bool InitializeSchema( CEconItemSchema *pItemSchema ) OVERRIDE
 	{
-		return InitializeSchemaInternal( pItemSchema, m_bufText, false, m_unExpectedVersion );
+		if ( !m_bFromServer )
+			return InitializeSchemaInternal( pItemSchema, m_bufText, false, m_unExpectedVersion );
+
+		// A server's schema has to be exactly the one it advertised, so a version mismatch is
+		// an error here rather than a warning
+		CUtlVector< CUtlString > vecErrors;
+		bool bSuccess = pItemSchema->BInitTextBuffer( m_bufText, &vecErrors );
+		if ( bSuccess && pItemSchema->GetVersion() != m_unExpectedVersion )
+		{
+			Warning( "The server's item schema is version %08X, but it advertised %08X.\n", pItemSchema->GetVersion(), m_unExpectedVersion );
+			bSuccess = false;
+		}
+
+		s_bServerSchemaFailed = !bSuccess;
+		if ( bSuccess )
+			return true;
+
+		Warning( "Unable to apply the server's item schema.\n" );
+		FOR_EACH_VEC( vecErrors, i )
+		{
+			Warning( "%s\n", vecErrors[i].Get() );
+		}
+
+		// Go back to the local schema, loaded the same way as at startup
+		vecErrors.Purge();
+		if ( !pItemSchema->BInit( TF_ITEM_SCHEMA_FILE, "GAME", &vecErrors ) )
+		{
+			FOR_EACH_VEC( vecErrors, i )
+			{
+				Warning( "%s\n", vecErrors[i].Get() );
+			}
+		}
+		return false;
 	}
 
 private:
 	CUtlBuffer	m_bufText;
 	uint32		m_unExpectedVersion;
+	bool		m_bFromServer;
 };
 
 //-----------------------------------------------------------------------------
-// Purpose:
+// Purpose: Cached schemas are named by the digest of their compressed data
 //-----------------------------------------------------------------------------
-static void GetItemSchemaCacheFile( uint32 unVersion, char *pszFile, int nSize )
+static void GetItemSchemaCacheFile( const uint8 *pubDigest, char *pszFile, int nSize )
 {
-	V_snprintf( pszFile, nSize, TF_ITEM_SCHEMA_CACHE_DIR "/%08X.lzma", unVersion );
+	char szDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE * 2 + 1 ];
+	V_binarytohex( pubDigest, TF_ITEM_SCHEMA_DIGEST_SIZE, szDigest, sizeof( szDigest ) );
+	V_snprintf( pszFile, nSize, TF_ITEM_SCHEMA_CACHE_DIR "/%s.lzma", szDigest );
+}
+
+static bool ItemSchemaDigestsMatch( const uint8 *pubDigestA, const uint8 *pubDigestB )
+{
+	return V_memcmp( pubDigestA, pubDigestB, TF_ITEM_SCHEMA_DIGEST_SIZE ) == 0;
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Decompresses a schema, checking the data is sane first since it
+// Purpose: Disconnects because we can't get a valid schema from the server.
+//			The reason is shown once we're out.
+//-----------------------------------------------------------------------------
+static void AbortItemSchemaConnection( const char *pszReasonToken, const char *pszDetails )
+{
+	Warning( "Disconnecting: %s\n", pszDetails );
+
+	s_bDownloadNeeded = false;
+	s_bDownloadStarted = false;
+	s_bufDownload.Purge();
+	s_bHeaderExpected = false;
+
+	if ( s_bAbortingConnection )
+		return;
+
+	s_bAbortingConnection = true;
+	s_pszAbortReason = pszReasonToken;
+	engine->ClientCmd_Unrestricted( "disconnect\n" );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Checks that compressed data is exactly the schema in the header,
+//			then decompresses it, checking the data is sane first since it
 //			came from a server
 //-----------------------------------------------------------------------------
-static bool DecompressItemSchema( CUtlBuffer &bufCompressed, CUtlBuffer &bufText )
+static bool DecompressItemSchema( CUtlBuffer &bufCompressed, const SItemSchemaNetHeader &header, CUtlBuffer &bufText )
 {
 	const unsigned int unCompressed = bufCompressed.TellPut();
-	if ( unCompressed < sizeof( lzma_header_t ) )
+	if ( unCompressed != header.m_unCompressedSize || unCompressed < sizeof( lzma_header_t ) )
+		return false;
+
+	uint8 rgubDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
+	ComputeItemSchemaDigest( bufCompressed.Base(), unCompressed, rgubDigest );
+	if ( !ItemSchemaDigestsMatch( rgubDigest, header.m_rgubDigest ) )
 		return false;
 
 	unsigned char *pCompressed = (unsigned char *)bufCompressed.Base();
@@ -264,18 +457,62 @@ static bool DecompressItemSchema( CUtlBuffer &bufCompressed, CUtlBuffer &bufText
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Removes every copy we have of a schema that turned out to be invalid
+//-----------------------------------------------------------------------------
+static void ForgetItemSchema( const uint8 *pubDigest )
+{
+	char szCacheFile[ MAX_PATH ];
+	GetItemSchemaCacheFile( pubDigest, szCacheFile, sizeof( szCacheFile ) );
+	g_pFullFileSystem->RemoveFile( szCacheFile, "MOD" );
+
+	if ( s_bReconnectedForDownload && ItemSchemaDigestsMatch( pubDigest, s_rgubReconnectedDigest ) )
+	{
+		s_bufLastDownload.Purge();
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Disconnects if the server schema we just applied was invalid
+//-----------------------------------------------------------------------------
+static void OnServerItemSchemaApplied( void )
+{
+	if ( !s_bServerSchemaFailed )
+	{
+		s_bUsingServerSchema = true;
+		return;
+	}
+
+	s_bServerSchemaFailed = false;
+	s_bUsingServerSchema = false;
+	ForgetItemSchema( s_rgubApplyingDigest );
+	AbortItemSchemaConnection( "#TF_ItemSchema_Error_Invalid", "The server's item schema is invalid or doesn't match the version it advertised." );
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Hands a schema to the item system, applying it now if that's safe
 //-----------------------------------------------------------------------------
-static void QueueItemSchema( CUtlBuffer &bufText, uint32 unExpectedVersion )
+static void QueueItemSchema( CUtlBuffer &bufText, uint32 unExpectedVersion, const uint8 *pubServerDigest )
 {
-	if ( GetItemSchema()->MaybeInitFromBuffer( new CDelayedSchemaData_Text( bufText, unExpectedVersion ) ) )
+	const bool bFromServer = pubServerDigest != NULL;
+	if ( bFromServer )
+	{
+		V_memcpy( s_rgubApplyingDigest, pubServerDigest, sizeof( s_rgubApplyingDigest ) );
+	}
+
+	s_bServerSchemaFailed = false;
+	if ( GetItemSchema()->MaybeInitFromBuffer( new CDelayedSchemaData_Text( bufText, unExpectedVersion, bFromServer ) ) )
 	{
 		s_bServerSchemaPending = false;
 		TFInventoryManager()->OnItemSchemaChanged();
+
+		if ( bFromServer )
+		{
+			OnServerItemSchemaApplied();
+		}
 	}
 	else
 	{
-		s_bServerSchemaPending = true;
+		s_bServerSchemaPending = bFromServer;
 	}
 }
 
@@ -290,12 +527,15 @@ static void ResetItemSchemaDownload( void )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Uses our cached copy of the server's schema, or downloads it once
-//			we're in game
+// Purpose: Uses our copy of the server's schema, or downloads it once we're in game
 //-----------------------------------------------------------------------------
 static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 {
 	ResetItemSchemaDownload();
+	s_bHeaderExpected = false;
+
+	if ( s_bAbortingConnection )
+		return;
 
 	// The header can be seen twice while connecting, don't apply the same schema again
 	const bool bForce = tf_item_schema_always_apply.GetBool() && !s_bUsingServerSchema;
@@ -305,18 +545,33 @@ static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 		return;
 	}
 
+	if ( header.m_unCompressedSize < sizeof( lzma_header_t ) || header.m_unCompressedSize > TF_ITEM_SCHEMA_MAX_SIZE )
+	{
+		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Invalid", "The server advertised an item schema with an invalid size." );
+		return;
+	}
+
+	CUtlBuffer bufText;
+
+	// The schema we just downloaded, if it couldn't be cached
+	if ( s_bReconnectedForDownload && ItemSchemaDigestsMatch( header.m_rgubDigest, s_rgubReconnectedDigest )
+		&& s_bufLastDownload.TellPut() > 0 && DecompressItemSchema( s_bufLastDownload, header, bufText ) )
+	{
+		Msg( "Using the server's item schema (%08X).\n", header.m_unVersion );
+		QueueItemSchema( bufText, header.m_unVersion, header.m_rgubDigest );
+		return;
+	}
+
 	char szCacheFile[ MAX_PATH ];
-	GetItemSchemaCacheFile( header.m_unVersion, szCacheFile, sizeof( szCacheFile ) );
+	GetItemSchemaCacheFile( header.m_rgubDigest, szCacheFile, sizeof( szCacheFile ) );
 
 	CUtlBuffer bufCompressed;
-	CUtlBuffer bufText;
 	if ( g_pFullFileSystem->ReadFile( szCacheFile, "MOD", bufCompressed ) )
 	{
-		if ( DecompressItemSchema( bufCompressed, bufText ) )
+		if ( DecompressItemSchema( bufCompressed, header, bufText ) )
 		{
 			Msg( "Using the server's item schema (%08X).\n", header.m_unVersion );
-			s_bUsingServerSchema = true;
-			QueueItemSchema( bufText, header.m_unVersion );
+			QueueItemSchema( bufText, header.m_unVersion, header.m_rgubDigest );
 			return;
 		}
 
@@ -324,15 +579,10 @@ static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 		g_pFullFileSystem->RemoveFile( szCacheFile, "MOD" );
 	}
 
-	if ( s_unReconnectedForVersion == header.m_unVersion )
+	// We already downloaded this schema and reconnected to use it, so downloading it again won't help
+	if ( s_bReconnectedForDownload && ItemSchemaDigestsMatch( header.m_rgubDigest, s_rgubReconnectedDigest ) )
 	{
-		Warning( "Unable to use the downloaded item schema %s, keeping our own.\n", szCacheFile );
-		return;
-	}
-
-	if ( header.m_unCompressedSize == 0 || header.m_unCompressedSize > TF_ITEM_SCHEMA_MAX_SIZE )
-	{
-		Warning( "Server item schema has an invalid size, keeping our own.\n" );
+		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Download", "Unable to load the item schema downloaded from the server." );
 		return;
 	}
 
@@ -358,28 +608,30 @@ static void SendItemSchemaAck( uint32 unOffset )
 static void FinishItemSchemaDownload( void )
 {
 	CUtlBuffer bufText;
-	if ( !DecompressItemSchema( s_bufDownload, bufText ) )
+	if ( !DecompressItemSchema( s_bufDownload, s_DownloadHeader, bufText ) )
 	{
-		Warning( "Unable to decompress the server item schema, keeping our own.\n" );
-		ResetItemSchemaDownload();
+		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Download", "The item schema downloaded from the server doesn't match the one it advertised." );
 		return;
 	}
 
+	// Keep it in memory as well, so we can still use it if it can't be cached
+	s_bReconnectedForDownload = true;
+	V_memcpy( s_rgubReconnectedDigest, s_DownloadHeader.m_rgubDigest, sizeof( s_rgubReconnectedDigest ) );
+	s_bufLastDownload.Purge();
+	s_bufLastDownload.Put( s_bufDownload.Base(), s_bufDownload.TellPut() );
+
 	char szCacheFile[ MAX_PATH ];
-	GetItemSchemaCacheFile( s_DownloadHeader.m_unVersion, szCacheFile, sizeof( szCacheFile ) );
+	GetItemSchemaCacheFile( s_DownloadHeader.m_rgubDigest, szCacheFile, sizeof( szCacheFile ) );
 	g_pFullFileSystem->CreateDirHierarchy( TF_ITEM_SCHEMA_CACHE_DIR, "MOD" );
 	if ( !g_pFullFileSystem->WriteFile( szCacheFile, "MOD", s_bufDownload ) )
 	{
-		Warning( "Unable to save the server item schema to %s, keeping our own.\n", szCacheFile );
-		ResetItemSchemaDownload();
-		return;
+		Warning( "Unable to save the server item schema to %s, using it from memory.\n", szCacheFile );
 	}
 
 	ResetItemSchemaDownload();
 
 	// The schema can only change before entities are created, so connect again to use it
 	Msg( "Downloaded the server's item schema (%08X), reconnecting to use it.\n", s_DownloadHeader.m_unVersion );
-	s_unReconnectedForVersion = s_DownloadHeader.m_unVersion;
 	engine->ClientCmd_Unrestricted( "retry\n" );
 }
 
@@ -402,8 +654,7 @@ static void __MsgFunc_ItemSchemaData( bf_read &msg )
 	if ( unOffset != unReceived || nLength <= 0 || nLength > TF_ITEM_SCHEMA_CHUNK_SIZE
 		|| unReceived + nLength > s_DownloadHeader.m_unCompressedSize )
 	{
-		Warning( "Received a bad piece of the server item schema, keeping our own.\n" );
-		ResetItemSchemaDownload();
+		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Download", "Received a bad piece of the server's item schema." );
 		return;
 	}
 
@@ -435,7 +686,10 @@ static void OnItemSchemaTableChanged( void *object, INetworkStringTable *pTable,
 	int nLength = 0;
 	const void *pData = pTable->GetStringUserData( stringNumber, &nLength );
 	if ( !pData || nLength != sizeof( SItemSchemaNetHeader ) )
+	{
+		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Incompatible", "The server's item schema header is from an incompatible version of the game." );
 		return;
+	}
 
 	SItemSchemaNetHeader header;
 	V_memcpy( &header, pData, sizeof( header ) );
@@ -458,6 +712,8 @@ void TF_InstallItemSchemaStringTable( INetworkStringTable *pTable )
 	if ( !pTable )
 		return;
 
+	// The server sends its schema with this table, so it must send the header
+	s_bHeaderExpected = true;
 	pTable->SetStringChangedCallback( NULL, OnItemSchemaTableChanged );
 
 	// The table can arrive already filled in, without calling the callback
@@ -477,8 +733,10 @@ void TF_ApplyPendingItemSchema( void )
 		return;
 
 	s_bServerSchemaPending = false;
+	s_bServerSchemaFailed = false;
 	GetItemSchema()->BInitFromDelayedBuffer();
 	TFInventoryManager()->OnItemSchemaChanged();
+	OnServerItemSchemaApplied();
 }
 
 //-----------------------------------------------------------------------------
@@ -487,6 +745,11 @@ void TF_ApplyPendingItemSchema( void )
 //-----------------------------------------------------------------------------
 void TF_UpdateItemSchemaConnectionState( void )
 {
+	if ( engine->IsInGame() && s_bHeaderExpected )
+	{
+		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Invalid", "The server didn't advertise its item schema." );
+	}
+
 	if ( s_bDownloadNeeded && engine->IsInGame() )
 	{
 		if ( !s_bDownloadStarted )
@@ -500,17 +763,28 @@ void TF_UpdateItemSchemaConnectionState( void )
 		}
 		else if ( Plat_FloatTime() - s_flLastDownloadProgress > TF_ITEM_SCHEMA_DOWNLOAD_TIMEOUT )
 		{
-			Warning( "Timed out downloading the server item schema, keeping our own.\n" );
-			ResetItemSchemaDownload();
+			AbortItemSchemaConnection( "#TF_ItemSchema_Error_Download", "Timed out downloading the server's item schema." );
 		}
 	}
 
-	if ( !engine->IsConnected() )
+	if ( engine->IsConnected() )
+		return;
+
+	ResetItemSchemaDownload();
+	s_bHeaderExpected = false;
+
+	// Tell the player why we left once we're out
+	if ( s_bAbortingConnection )
 	{
-		ResetItemSchemaDownload();
+		s_bAbortingConnection = false;
+		if ( s_pszAbortReason )
+		{
+			ShowMessageBox( "#TF_ItemSchema_Error_Title", s_pszAbortReason );
+			s_pszAbortReason = NULL;
+		}
 	}
 
-	if ( !s_bUsingServerSchema || engine->IsConnected() )
+	if ( !s_bUsingServerSchema )
 		return;
 
 	s_bUsingServerSchema = false;
@@ -523,7 +797,7 @@ void TF_UpdateItemSchemaConnectionState( void )
 	}
 
 	Msg( "Restoring the local item schema.\n" );
-	QueueItemSchema( bufText, 0 );
+	QueueItemSchema( bufText, 0, NULL );
 }
 
 #endif // CLIENT_DLL
