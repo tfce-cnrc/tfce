@@ -4202,12 +4202,6 @@ bool CTFPlayer::ItemIsAllowed( CEconItemView *pItem )
 	int iClass = GetPlayerClass()->GetClassIndex();
 	int iSlot = pItem->GetStaticData()->GetLoadoutSlot(iClass);
 
-	// The PASS Time gun is still in the item schema, but its weapon class no longer exists
-	if ( V_stristr( pItem->GetItemDefinition()->GetDefinitionName(), "passtime" ) )
-	{
-		return false;
-	}
-
 	// Holiday Restriction
 	CEconItemDefinition* pData = pItem->GetStaticData();
 	if ( TFGameRules() && pData && pData->GetHolidayRestriction() )
