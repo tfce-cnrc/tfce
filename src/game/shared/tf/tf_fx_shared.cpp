@@ -6,7 +6,6 @@
 #include "cbase.h"
 #include "tf_fx_shared.h"
 #include "tf_weaponbase.h"
-#include "tf_weapon_schema_data.h"
 #include "takedamageinfo.h"
 #include "tf_gamerules.h"
 #include "tf_spread_pattern.h"
@@ -183,10 +182,10 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 	if ( !pPlayer )
 		return;
 
-	// The data of the weapon that fired, which has its item's changes. Other clients
-	// only get the weapon ID, so they look for the player's weapon of that ID.
+	// The data of the weapon that fired. Other clients only get the weapon ID, so they
+	// look for the player's weapon of that ID.
 	CTFWeaponBase *pFiringWeapon = pWpn ? pWpn : pPlayer->Weapon_OwnsThisID( iWeapon );
-	const CTFWeaponInfo *pWeaponInfo = pFiringWeapon ? &pFiringWeapon->GetTFWpnData() : TF_GetWeaponInfo( pszWeaponAlias );
+	const CTFWeaponInfo *pWeaponInfo = pFiringWeapon ? &pFiringWeapon->GetTFWpnData() : NULL;
 	if ( !pWeaponInfo )
 	{
 		DevMsg( 1, "FX_FireBullets: no weapon data for weapon %s\n", pszWeaponAlias );

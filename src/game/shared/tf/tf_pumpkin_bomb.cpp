@@ -15,6 +15,7 @@
 #include "basegrenade_shared.h"
 #include "tf_gamerules.h"
 #include "tf_weaponbase_rocket.h"
+#include "tf_weapon_schema_data.h"
 #endif
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -249,7 +250,7 @@ void CTFPumpkinBomb::Event_Killed( const CTakeDamageInfo &info )
 	Vector vecOrigin = GetAbsOrigin();
 	QAngle vecAngles = GetAbsAngles();
 	CPVSFilter filter( vecOrigin );
-	TE_TFExplosion( filter, 0.0f, vecOrigin, tr.plane.normal, TF_WEAPON_PUMPKIN_BOMB, -1 );
+	TE_TFExplosion( filter, 0.0f, vecOrigin, tr.plane.normal, TF_WEAPON_PUMPKIN_BOMB, -1, TF_GetStockWeaponDefIndex( TF_CLASS_DEMOMAN, LOADOUT_POSITION_SECONDARY ) );
 	TE_TFParticleEffect( filter, 0.0f, "pumpkin_explode", vecOrigin, vecAngles );
 
 	// Deal damage.
