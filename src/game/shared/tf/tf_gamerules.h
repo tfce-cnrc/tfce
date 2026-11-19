@@ -412,9 +412,7 @@ public:
 	virtual void	PlayTrainCaptureAlert( CTeamControlPoint *pPoint, bool bFinalPointInMap );
 
 	void			SetRequiredObserverTarget( CBaseEntity *pEnt ){ m_hRequiredObserverTarget = pEnt; }
-	void			SetObjectiveObserverTarget( CBaseEntity *pEnt ) { m_hObjectiveObserverTarget = pEnt; }
 	EHANDLE			GetRequiredObserverTarget( void ){ return m_hRequiredObserverTarget.Get(); }
-	EHANDLE			GetObjectiveObserverTarget( void ){ return m_hObjectiveObserverTarget.Get(); }
 
 	virtual void	GetTaggedConVarList( KeyValues *pCvarTagList );
 
@@ -588,7 +586,6 @@ public:
 	bool GameModeUsesMiniBosses( void ) { return IsMannVsMachineMode() || IsBountyMode(); }
 	bool GameModeUsesEscortPushLogic( void );
 
-	bool IsPasstimeMode() const { return m_nGameType == TF_GAMETYPE_PASSTIME; }
 
 	bool IsMannVsMachineRespecEnabled( void ) { return IsMannVsMachineMode() && tf_mvm_respec_enabled.GetBool(); }
 	bool CanPlayerUseRespec( CTFPlayer *pTFPlayer );
@@ -780,7 +777,6 @@ public:
 //=============================================================================
 
 	virtual void SetWinningTeam( int team, int iWinReason, bool bForceMapReset = true, bool bSwitchTeams = false, bool bDontAddScore = false, bool bFinal = false ) OVERRIDE;
-	virtual void SetStalemate( int iReason, bool bForceMapReset = true, bool bSwitchTeams = false );
 
 	void CheckTauntAchievement( CTFPlayer *pAchiever, int nGibs, int *pTauntCamAchievements );
 
@@ -991,7 +987,6 @@ private:
 	CTeamRoundTimer* GetStopWatchTimer( void ) { return (CTeamRoundTimer*)m_hStopWatchTimer.Get(); }
 
 	EHANDLE m_hRequiredObserverTarget;
-	EHANDLE m_hObjectiveObserverTarget;
 
 	CHandle<CTFGameRulesProxy> m_hGamerulesProxy;
 

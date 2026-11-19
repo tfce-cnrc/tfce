@@ -463,9 +463,6 @@ public:
 			case PLAYERANIMEVENT_STUN_BEGIN:
 			case PLAYERANIMEVENT_STUN_MIDDLE:
 			case PLAYERANIMEVENT_STUN_END:
-			case PLAYERANIMEVENT_PASSTIME_THROW_BEGIN:
-			case PLAYERANIMEVENT_PASSTIME_THROW_MIDDLE:
-			case PLAYERANIMEVENT_PASSTIME_THROW_END:
 			case PLAYERANIMEVENT_CYOAPDA_BEGIN:
 			case PLAYERANIMEVENT_CYOAPDA_MIDDLE:
 			case PLAYERANIMEVENT_CYOAPDA_END:
@@ -5099,7 +5096,7 @@ void C_TFPlayer::UpdatedMarkedForDeathEffect( bool bForceStop )
 	if ( IsLocalPlayer() )
 		return;
 
-	bool bShow = m_Shared.InCond( TF_COND_MARKEDFORDEATH ) || m_Shared.InCond( TF_COND_MARKEDFORDEATH_SILENT ) || m_Shared.InCond( TF_COND_PASSTIME_PENALTY_DEBUFF );
+	bool bShow = m_Shared.InCond( TF_COND_MARKEDFORDEATH ) || m_Shared.InCond( TF_COND_MARKEDFORDEATH_SILENT );
 
 	// force stop
 	if ( bForceStop || m_Shared.IsStealthed() || m_Shared.InCond( TF_COND_DISGUISED ) )
@@ -6522,9 +6519,6 @@ bool C_TFPlayer::PlayAnimEventInPrediction( PlayerAnimEvent_t event )
 	case PLAYERANIMEVENT_STUN_BEGIN:
 	case PLAYERANIMEVENT_STUN_MIDDLE:
 	case PLAYERANIMEVENT_STUN_END:
-	case PLAYERANIMEVENT_PASSTIME_THROW_BEGIN:
-	case PLAYERANIMEVENT_PASSTIME_THROW_MIDDLE:
-	case PLAYERANIMEVENT_PASSTIME_THROW_END:
 	case PLAYERANIMEVENT_CYOAPDA_BEGIN:
 	case PLAYERANIMEVENT_CYOAPDA_MIDDLE:
 	case PLAYERANIMEVENT_CYOAPDA_END:
@@ -9309,12 +9303,6 @@ bool C_TFPlayer::IsAllowedToSwitchWeapons( void )
 {
 	if ( IsWeaponLowered() == true )
 		return false;
-
-	if ( TFGameRules() )
-	{
-		if ( TFGameRules()->IsPasstimeMode() && m_Shared.HasPasstimeBall() )
-			return false;
-	}
 
 	// Can't weapon switch during a taunt.
 	if( m_Shared.InCond( TF_COND_TAUNTING ) && tf_allow_taunt_switch.GetInt() <= 1 )

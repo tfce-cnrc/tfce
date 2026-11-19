@@ -566,7 +566,6 @@ ConVar tf_gamemode_tc ( "tf_gamemode_tc", "0", FCVAR_REPLICATED | FCVAR_NOTIFY |
 ConVar tf_beta_content ( "tf_beta_content", "0", FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DEVELOPMENTONLY );
 ConVar tf_gamemode_payload ( "tf_gamemode_payload", "0", FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DEVELOPMENTONLY );
 ConVar tf_gamemode_mvm ( "tf_gamemode_mvm", "0", FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DEVELOPMENTONLY );
-ConVar tf_gamemode_passtime ( "tf_gamemode_passtime", "0", FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DEVELOPMENTONLY );
 ConVar tf_gamemode_misc ( "tf_gamemode_misc", "0", FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DEVELOPMENTONLY );
 
 ConVar tf_bot_count( "tf_bot_count", "0", FCVAR_NOTIFY | FCVAR_DEVELOPMENTONLY );
@@ -2645,7 +2644,6 @@ void CTFGameRules::Activate()
 	tf_gamemode_pd.SetValue( 0 );
 	tf_gamemode_tc.SetValue( 0 );
 	tf_beta_content.SetValue( 0 );
-	tf_gamemode_passtime.SetValue( 0 );
 	tf_gamemode_misc.SetValue( 0 );
 
 	tf_bot_count.SetValue( 0 );
@@ -4411,8 +4409,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 
 			if ( pVictim && ( pVictim->m_Shared.InCond( TF_COND_URINE ) ||
 			                  pVictim->m_Shared.InCond( TF_COND_MARKEDFORDEATH ) ||
-			                  pVictim->m_Shared.InCond( TF_COND_MARKEDFORDEATH_SILENT ) ||
-			                  pVictim->m_Shared.InCond( TF_COND_PASSTIME_PENALTY_DEBUFF ) ) )
+			                  pVictim->m_Shared.InCond( TF_COND_MARKEDFORDEATH_SILENT ) ) )
 			{
 				bAllSeeCrit = true;
 				info.SetCritType( CTakeDamageInfo::CRIT_MINI );
@@ -7529,14 +7526,6 @@ void CTFGameRules::SetWinningTeam( int team, int iWinReason, bool bForceMapReset
 	}
 
 	CTeamplayRoundBasedRules::SetWinningTeam( team, iWinReason, bForceMapReset, bSwitchTeams, bDontAddScore, bFinal );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFGameRules::SetStalemate( int iReason, bool bForceMapReset /* = true */, bool bSwitchTeams /* = false */ )
-{
-	BaseClass::SetStalemate( iReason, bForceMapReset, bSwitchTeams );
 }
 
 //-----------------------------------------------------------------------------
@@ -14072,7 +14061,7 @@ void CTFGameRules::GetTeamGlowColor( int nTeam, float &r, float &g, float &b )
 //-----------------------------------------------------------------------------
 int CTFGameRules::GetClassLimit( int iClass )
 {
-	if ( IsInTournamentMode() || IsPasstimeMode() )
+	if ( IsInTournamentMode() )
 	{
 		switch ( iClass )
 		{
@@ -15103,7 +15092,6 @@ convar_tags_t convars_to_check_for_tags[] =
 	{ "tf_medieval", "medieval", NULL },
 	{ "mp_holiday_nogifts", "nogifts" },
 	{ "tf_powerup_mode", "powerup", NULL },
-	{ "tf_gamemode_passtime", "passtime", NULL },
 	{ "tf_gamemode_misc", "misc", NULL }, // catch-all for matchmaking to identify sd, tc, and pd servers via sv_tags
 };
 
@@ -15470,10 +15458,6 @@ const char *GetMapType( const char *mapName )
 		else if ( !Q_strnicmp( mapName, "mvm_", 4 ) )
 		{
 			return "#Gametype_MVM";
-		}
-		else if ( !Q_strnicmp( mapName, "pass_", 5 ) )
-		{
-			return "#GameType_Passtime";
 		}
 		else if ( !Q_strnicmp( mapName, "rd_", 3 ) )
 		{
@@ -18201,7 +18185,7 @@ bool	ScriptIsQuickBuildTime()									{ return TFGameRules()->IsQuickBuildTime()
 bool	ScriptGameModeUsesUpgrades()								{ return TFGameRules()->GameModeUsesUpgrades(); }
 bool	ScriptGameModeUsesCurrency()								{ return TFGameRules()->GameModeUsesCurrency(); }
 bool	ScriptGameModeUsesMiniBosses()								{ return TFGameRules()->GameModeUsesMiniBosses(); }
-bool	ScriptIsPasstimeMode()										{ return TFGameRules()->IsPasstimeMode(); }
+bool	ScriptIsPasstimeMode()										{ return false; } // PASS Time was removed; kept so existing scripts still resolve
 bool	ScriptIsMannVsMachineRespecEnabled()						{ return TFGameRules()->IsMannVsMachineRespecEnabled(); }
 bool	ScriptIsPowerupMode()										{ return TFGameRules()->IsPowerupMode(); }
 bool	ScriptIsAttackDefenseMode()									{ return TFGameRules()->IsAttackDefenseMode(); }

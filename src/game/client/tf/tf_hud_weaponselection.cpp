@@ -1034,7 +1034,7 @@ void CHudWeaponSelection::CycleToNextWeapon( void )
 	if ( pPlayer->IsAlive() == false )
 		return;
 
-	// PASSTIME don't CycleToNextWeapon if it's not allowed
+	// Don't CycleToNextWeapon if it's not allowed
 	if ( !pPlayer->IsAllowedToSwitchWeapons() )
 		return;
 
@@ -1098,7 +1098,7 @@ void CHudWeaponSelection::CycleToPrevWeapon( void )
 	if ( pPlayer->IsAlive() == false )
 		return;
 
-	// PASSTIME don't CycleToNextWeapon if it's not allowed
+	// Don't CycleToNextWeapon if it's not allowed
 	if ( !pPlayer->IsAllowedToSwitchWeapons() )
 		return;
 
@@ -1483,9 +1483,6 @@ void CHudWeaponSelection::SwitchToLastWeapon()
 {
 	C_TFPlayer *pTFPlayer = ToTFPlayer( C_BasePlayer::GetLocalPlayer() );
 	if ( !pTFPlayer )
-		return;
-
-	if (TFGameRules() && TFGameRules()->IsPasstimeMode() && pTFPlayer->m_Shared.HasPasstimeBall() )
 		return;
 
 	CBaseHudWeaponSelection::SwitchToLastWeapon();

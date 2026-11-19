@@ -995,7 +995,6 @@ CTFPlayer::CTFPlayer()
 	m_flVehicleReverseTime = FLT_MAX;
 	m_iCampaignMedals = 0;
 
-	m_bPasstimeBallSlippery = false;
 	m_flNextScorePointForPD = -1;
 
 	m_iPlayerSkinOverride = 0;
@@ -3373,13 +3372,6 @@ int	CTFPlayer::ShouldTransmit( const CCheckTransmitInfo *pInfo )
 	// always send information to student or client
 	if ( pInfo->m_pClientEnt )
 	{
-		if ( TFGameRules() && TFGameRules()->IsPasstimeMode() )
-		{
-			// TODO it should be possible to restrict this further based on
-			// the values of tf_passtime_player_reticles_friends/enemies
-			return FL_EDICT_ALWAYS;
-		}
-
 		CBaseEntity *pRecipientEntity = CBaseEntity::Instance( pInfo->m_pClientEnt );
 		if ( pRecipientEntity && pRecipientEntity->ShouldForceTransmitsForTeam( GetTeamNumber() ) )
 			return FL_EDICT_ALWAYS;
@@ -3495,12 +3487,6 @@ void CTFPlayer::Spawn()
 
 		if ( !m_bSeenRoundInfo )
 		{
-			if ( TFGameRules() && TFGameRules()->IsPasstimeMode() )
-			{
-				CSingleUserRecipientFilter filter( this );
-				TFGameRules()->SendHudNotification( filter, HUD_NOTIFY_PASSTIME_HOWTO );
-			}
-
 			TFGameRules()->ShowRoundInfoPanel( this );
 			m_bSeenRoundInfo = true;
 		}
@@ -4216,10 +4202,10 @@ bool CTFPlayer::ItemIsAllowed( CEconItemView *pItem )
 	int iClass = GetPlayerClass()->GetClassIndex();
 	int iSlot = pItem->GetStaticData()->GetLoadoutSlot(iClass);
 
-	// Passtime hack to allow passtime gun
+	// The PASS Time gun is still in the item schema, but its weapon class no longer exists
 	if ( V_stristr( pItem->GetItemDefinition()->GetDefinitionName(), "passtime" ) )
 	{
-		return TFGameRules() && TFGameRules()->IsPasstimeMode();
+		return false;
 	}
 
 	// Holiday Restriction
@@ -8675,7 +8661,7 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 	}
 
 	//Don't take damage while I'm phasing.
-	if ( ( m_Shared.InCond( TF_COND_PHASE ) || m_Shared.InCond( TF_COND_PASSTIME_INTERCEPTION ) ) && bAllowDamage == false )
+	if ( m_Shared.InCond( TF_COND_PHASE ) && bAllowDamage == false )
 	{
 		SpeakConceptIfAllowed( MP_CONCEPT_DODGE_SHOT );
 
@@ -9257,7 +9243,7 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 
 					CTFPlayer *pTFBlastVictim = ToTFPlayer( pObjects[i] );
 
-					if ( pTFBlastVictim->m_Shared.InCond( TF_COND_PHASE ) || pTFBlastVictim->m_Shared.InCond( TF_COND_PASSTIME_INTERCEPTION ) )
+					if ( pTFBlastVictim->m_Shared.InCond( TF_COND_PHASE ) )
 						continue;
 
 					if ( pTFBlastVictim->m_Shared.IsInvulnerable() )
@@ -10001,7 +9987,7 @@ int CTFPlayer::OnTakeDamage_Alive( const CTakeDamageInfo &info )
 			float flJarateTime = pSniper->GetJarateTime();
 			if ( flJarateTime >= 1.f )
 			{
-				if ( !m_Shared.IsInvulnerable() && !m_Shared.InCond( TF_COND_PHASE ) && !m_Shared.InCond( TF_COND_PASSTIME_INTERCEPTION ) )
+				if ( !m_Shared.IsInvulnerable() && !m_Shared.InCond( TF_COND_PHASE ) )
 				{
 					Vector vecOrigin = info.GetDamagePosition();
 					CPVSFilter filter( vecOrigin );
@@ -11406,22 +11392,6 @@ void CTFPlayer::Event_Killed( const CTakeDamageInfo &info )
 		SaveLastWeaponSlot();
 	}
 
-	if ( pPlayerAttacker && ( pPlayerAttacker != this ) && TFGameRules() && TFGameRules()->IsPasstimeMode() )
-	{
-		if ( m_Shared.HasPasstimeBall() )
-		{
-			CTFPlayer *pTFAssister = ToTFPlayer( TFGameRules()->GetAssister( this, pPlayerAttacker, info.GetInflictor() ) );
-			IGameEvent *event = gameeventmanager->CreateEvent( "killed_ball_carrier" );
-			if ( event )
-			{
-				event->SetInt( "attacker", pPlayerAttacker->entindex() );
-				event->SetInt( "victim", entindex() );
-				event->SetInt( "assister", pTFAssister ? pTFAssister->entindex() : -1 );
-				gameeventmanager->FireEvent( event );
-			}
-		}
-	}
-
 	// Remove all items...
 	RemoveAllItems( true );
 
@@ -12392,13 +12362,10 @@ bool CTFPlayer::SetObserverMode(int mode)
 	if ( mode < OBS_MODE_NONE || mode >= NUM_OBSERVER_MODES )
 		return false;
 
-	// Skip over OBS_MODE_POI if we're not in Passtime mode
+	// OBS_MODE_POI only had a target in PASS Time, so treat it as roaming
 	if ( mode == OBS_MODE_POI )
 	{
-		if ( !TFGameRules()->IsPasstimeMode() )
-		{
-			mode = OBS_MODE_ROAMING;
-		}
+		mode = OBS_MODE_ROAMING;
 	}
 
 	// Skip over OBS_MODE_ROAMING for dead players
@@ -12462,11 +12429,6 @@ bool CTFPlayer::SetObserverMode(int mode)
 		SetMoveType( MOVETYPE_OBSERVER );
 		break;
 
-	case OBS_MODE_POI : // PASSTIME
-		SetObserverTarget( TFGameRules()->GetObjectiveObserverTarget() );	
-		SetMoveType( MOVETYPE_OBSERVER );
-		break;
-
 	case OBS_MODE_ROAMING :
 		SetFOV( this, 0 );	// Reset FOV
 		SetObserverTarget( m_hObserverTarget );
@@ -12511,14 +12473,7 @@ void CTFPlayer::StateEnterOBSERVER( void )
 	// force the initial mode to last mode
 	if ( m_iObserverMode <= OBS_MODE_FREEZECAM )
 	{
-		if ( TFGameRules() && TFGameRules()->IsPasstimeMode() )
-		{
-			m_iObserverMode = OBS_MODE_POI;
-		}
-		else
-		{
-			m_iObserverMode = m_iObserverLastMode;
-		}
+		m_iObserverMode = m_iObserverLastMode;
 	}
 
 	// If we're in fixed mode, but we found an observer target, move to non fixed.
@@ -12639,14 +12594,7 @@ void CTFPlayer::StateThinkDYING( void )
 
 				FindInitialObserverTarget();
 
-				if ( TFGameRules() && TFGameRules()->IsPasstimeMode() )
-				{
-					SetObserverMode( OBS_MODE_POI );
-				}
-				else
-				{
-					SetObserverMode( OBS_MODE_CHASE );
-				}
+				SetObserverMode( OBS_MODE_CHASE );
 				ShowViewPortPanel( "specgui" , ModeWantsSpectatorGUI(OBS_MODE_CHASE) );
 			}
 		}
@@ -14890,9 +14838,6 @@ bool CTFPlayer::IsValidObserverTarget( CBaseEntity * target )
 {
 	if ( !target || ( target == this ) )
 		return false;
-
-	if ( TFGameRules()->IsPasstimeMode() && ( target == TFGameRules()->GetObjectiveObserverTarget() ) )
-		return true;
 
 	if ( !target->IsPlayer() )
 	{
@@ -17674,7 +17619,7 @@ void CTFPlayer::ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet )
 
 	criteriaSet.AppendCriteria( "stunned", m_Shared.IsControlStunned() ? "1" : "0" );
 	criteriaSet.AppendCriteria( "snared",  m_Shared.IsSnared() ? "1" : "0" );
-	criteriaSet.AppendCriteria( "dodging",  (m_Shared.InCond( TF_COND_PHASE ) || m_Shared.InCond( TF_COND_PASSTIME_INTERCEPTION )) ? "1" : "0" );
+	criteriaSet.AppendCriteria( "dodging",  m_Shared.InCond( TF_COND_PHASE ) ? "1" : "0" );
 	criteriaSet.AppendCriteria( "doublejumping", (m_Shared.GetAirDash()>0) ? "1" : "0" );
 
 	switch ( GetTFTeam()->GetRole() )

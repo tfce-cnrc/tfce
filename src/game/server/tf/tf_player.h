@@ -1554,11 +1554,7 @@ private:
 
 	bool m_bAlreadyUsedExtendFreezeThisDeath = false;
 	
-	// begin passtime
 public:
-	bool m_bPasstimeBallSlippery;
-	// end passtime
-
 	virtual bool ShouldForceTransmitsForTeam( int iTeam ) OVERRIDE;
 
 	virtual bool IsTruceValidForEnt( void ) const OVERRIDE;
