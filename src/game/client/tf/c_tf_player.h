@@ -37,8 +37,6 @@ class C_CaptureZone;
 class C_MerasmusBombEffect;
 class CTFReviveDialog;
 class C_TFDroppedWeapon;
-class C_PasstimePlayerReticle;
-class C_PasstimeAskForBallReticle;
 
 extern ConVar tf_medigun_autoheal;
 extern ConVar cl_autorezoom;
@@ -947,9 +945,6 @@ private:
 	CNetworkVar( bool, m_bTyping );
 
 	bool m_bNotifiedWeaponInspectThisLife;
-
-	C_PasstimePlayerReticle *m_pPasstimePlayerReticle;
-	C_PasstimeAskForBallReticle *m_pPasstimeAskForBallReticle;
 
 	CUtlMap< const char *, HPARTICLEFFECT > m_mapOverheadEffects;
 	float m_flOverheadEffectStartTime;

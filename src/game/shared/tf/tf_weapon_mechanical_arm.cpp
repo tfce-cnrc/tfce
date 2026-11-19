@@ -16,7 +16,6 @@
 #include "tf_fx.h"
 #include "tf_weapon_grenade_pipebomb.h"
 #include "tf_team.h"
-#include "tf_passtime_logic.h"
 #include "tf_gamerules.h"
 #else
 #include "c_tf_player.h"
@@ -157,9 +156,6 @@ bool CTFMechanicalArm::IsValidVictim( CTFPlayer *pOwner, CBaseEntity *pTarget )
 		return false;
 
 	if ( pOwner->FVisible( pTarget, MASK_SOLID_BRUSHONLY ) == false )
-		return false;
-
-	if ( g_pPasstimeLogic && ( g_pPasstimeLogic->GetBall() == pTarget ) )
 		return false;
 
 	return true;

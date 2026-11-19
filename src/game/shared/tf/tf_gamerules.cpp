@@ -110,7 +110,6 @@
 	#include "entity_rune.h"
 	#include "func_powerupvolume.h"
 	#include "maps_workshop.h"
-	#include "tf_passtime_logic.h"
 	#include "cdll_int.h"
 	#include "halloween/halloween_gift_spawn_locations.h"
 	#include "tf_weapon_invis.h"
@@ -133,8 +132,6 @@
 #include "econ_holidays.h"
 #include "rtime.h"
 #include "tf_revive.h"
-
-#include "passtime_convars.h"
 
 #include "tier3/tier3.h"
 // memdbgon must be the last include file in a .cpp file!!!
@@ -2735,13 +2732,6 @@ void CTFGameRules::Activate()
 		tf_gamemode_cp.SetValue( 1 );
 	}
 	
-	auto *pPasstime = dynamic_cast<CTFPasstimeLogic*> ( gEntList.FindEntityByClassname( NULL, "passtime_logic" ) );
-	if ( pPasstime )
-	{
-		m_nGameType.Set( TF_GAMETYPE_PASSTIME );
-		tf_gamemode_passtime.SetValue( 1 );
-	}
-
 	// the game is in training mode if this entity is found
 	m_hTrainingModeLogic = dynamic_cast< CTrainingModeLogic * > ( gEntList.FindEntityByClassname( NULL, "tf_logic_training_mode" ) );
 	if ( NULL != m_hTrainingModeLogic )
@@ -7212,42 +7202,7 @@ void CTFGameRules::FrameUpdatePostEntityThink()
 //-----------------------------------------------------------------------------
 bool CTFGameRules::CheckCapsPerRound()
 {
-	return IsPasstimeMode() 
-		? SetPasstimeWinningTeam()
-		: SetCtfWinningTeam();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CTFGameRules::SetPasstimeWinningTeam()
-{
-	Assert( IsPasstimeMode() );
-
-	int iScoreLimit = tf_passtime_scores_per_round.GetInt();
-	if ( iScoreLimit <= 0 )
-	{
-		// no score limit set, play forever
-		return false;
-	}
-
-	// TODO need to generalize the "flag captures" parts of CTFTeam to avoid 
-	// this confusing overload of the flag captures concept, or maybe defer 
-	// this logic to the specific object that manages the mode.
-	CTFTeamManager *pTeamMgr = TFTeamMgr();
-	int iBlueScore = pTeamMgr->GetFlagCaptures( TF_TEAM_BLUE );
-	int iRedScore = pTeamMgr->GetFlagCaptures( TF_TEAM_RED );
-	if ( ( iBlueScore < iScoreLimit ) && ( iRedScore < iScoreLimit ) )
-	{
-		// no team has exceeded the score limit
-		return false;
-	}
-
-	int iWinnerTeam = ( iBlueScore > iRedScore )
-		? TF_TEAM_BLUE
-		: TF_TEAM_RED;
-	SetWinningTeam( iWinnerTeam, WINREASON_SCORED );
-	return true;
+	return SetCtfWinningTeam();
 }
 
 //-----------------------------------------------------------------------------
@@ -7255,7 +7210,6 @@ bool CTFGameRules::SetPasstimeWinningTeam()
 //-----------------------------------------------------------------------------
 bool CTFGameRules::SetCtfWinningTeam()
 {
-	Assert( !IsPasstimeMode() );
 	if ( tf_flag_caps_per_round.GetInt() > 0 )
 	{
 		int iMaxCaps = -1;
@@ -7557,23 +7511,6 @@ void CTFGameRules::SetWinningTeam( int team, int iWinReason, bool bForceMapReset
 		}
 	}
 
-	if ( IsPasstimeMode() )
-	{
-		CTF_GameStats.m_passtimeStats.summary.nRoundEndReason = iWinReason;
-		CTF_GameStats.m_passtimeStats.summary.nRoundRemainingSec = GetActiveRoundTimer() ? (int) GetActiveRoundTimer()->GetTimeRemaining() : 0;
-		CTF_GameStats.m_passtimeStats.summary.nScoreBlue = GetGlobalTFTeam( TF_TEAM_BLUE )->GetFlagCaptures();
-		CTF_GameStats.m_passtimeStats.summary.nScoreRed = GetGlobalTFTeam( TF_TEAM_RED )->GetFlagCaptures();
-
-		// stats reporting happens as a result of BaseClass::SetWinningTeam, but we need to make sure to
-		// update ball carry data before stats are reported.
-		// FIXME: refactor this so we're not calling it just for its side effects :/
-		CPasstimeBall *pBall = g_pPasstimeLogic->GetBall();
-		if ( pBall )
-		{
-			pBall->SetStateOutOfPlay();
-		}
-	}
-
 	CTeamplayRoundBasedRules::SetWinningTeam( team, iWinReason, bForceMapReset, bSwitchTeams, bDontAddScore, bFinal );
 }
 
@@ -7582,13 +7519,6 @@ void CTFGameRules::SetWinningTeam( int team, int iWinReason, bool bForceMapReset
 //-----------------------------------------------------------------------------
 void CTFGameRules::SetStalemate( int iReason, bool bForceMapReset /* = true */, bool bSwitchTeams /* = false */ )
 {
-	if ( IsPasstimeMode() )
-	{
-		CTF_GameStats.m_passtimeStats.summary.bStalemate = true;
-		CTF_GameStats.m_passtimeStats.summary.bSuddenDeath = mp_stalemate_enable.GetBool();
-		CTF_GameStats.m_passtimeStats.summary.bMeleeOnlySuddenDeath = mp_stalemate_meleeonly.GetBool();
-	}
-
 	BaseClass::SetStalemate( iReason, bForceMapReset, bSwitchTeams );
 }
 
@@ -10493,7 +10423,7 @@ void CTFGameRules::SendWinPanelInfo( bool bGameOver )
 		winEvent->SetInt( "winreason", m_iWinReason );
 		winEvent->SetString( "cappers",  ( m_iWinReason == WINREASON_ALL_POINTS_CAPTURED || m_iWinReason == WINREASON_FLAG_CAPTURE_LIMIT ) ?
 							 m_szMostRecentCappers : "" );
-		winEvent->SetInt( "flagcaplimit", IsPasstimeMode() ? tf_passtime_scores_per_round.GetInt() : tf_flag_caps_per_round.GetInt() );
+		winEvent->SetInt( "flagcaplimit", tf_flag_caps_per_round.GetInt() );
 		winEvent->SetInt( "blue_score", iBlueScore );
 		winEvent->SetInt( "red_score", iRedScore );
 		winEvent->SetInt( "blue_score_prev", iBlueScorePrev );
@@ -10656,7 +10586,7 @@ int CTFGameRules::PlayerArenaRoundScoreSortFunc( const PlayerArenaRoundScore_t *
 //-----------------------------------------------------------------------------
 void CTFGameRules::FillOutTeamplayRoundWinEvent( IGameEvent *event )
 {
-	event->SetInt( "flagcaplimit", IsPasstimeMode() ? tf_passtime_scores_per_round.GetInt() : tf_flag_caps_per_round.GetInt() );
+	event->SetInt( "flagcaplimit", tf_flag_caps_per_round.GetInt() );
 
 	// determine the losing team
 	int iLosingTeam;

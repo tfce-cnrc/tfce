@@ -1556,7 +1556,6 @@ private:
 	
 	// begin passtime
 public:
-	bool SayAskForBall();
 	bool m_bPasstimeBallSlippery;
 	// end passtime
 

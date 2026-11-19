@@ -24,7 +24,6 @@
 //-----------------------------------------------------------------------------
 // Purpose:  Parent panel for the various objective displays
 //-----------------------------------------------------------------------------
-class CTFHudPasstime;
 class CTFTeamStatus;
 class CTFHudTimeStatus;
 class CTFHudObjectiveStatus : public CHudElement, public vgui::EditablePanel
@@ -68,7 +67,6 @@ private:
 	CTFHudEscort			*m_pEscortPanel;
 	CTFHudMultipleEscort	*m_pMultipleEscortPanel;
 	class CTFHUDRobotDestruction	*m_pRobotDestructionPanel;
-	CTFHudPasstime			*m_pHudPasstime;
 	CTFTeamStatus			*m_pTeamStatus;
 	CTFHudTimeStatus		*m_pTimePanel;
 	
