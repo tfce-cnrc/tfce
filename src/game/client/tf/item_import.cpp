@@ -6679,15 +6679,10 @@ KeyValues *CTFFileImportDialog::BuildItemSchema( const char *pszItemName )
 	}
 	else if ( IsLoopableTaunt() )
 	{
-		KeyValues *pAttributesKey = pData->FindKey( "attributes", true );
+		KeyValues *pAttributesKey = pData->FindKey( "static_attrs", true );
 		if ( pAttributesKey )
 		{
-			KeyValues *pLoopAttrKey = pAttributesKey->FindKey( "taunt is press and hold", true );
-			if ( pLoopAttrKey )
-			{
-				pLoopAttrKey->SetString( "attribute_class", "enable_misc2_holdtaunt" );
-				pLoopAttrKey->SetInt( "value", 1 );
-			}
+			pAttributesKey->SetInt( "taunt is press and hold", 1 );
 		}
 	}
 
