@@ -1946,6 +1946,25 @@ bool CTFWeaponBase::CanOverload( void ) const
 	return ( nCanOverload != 0 );
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Multi-pellet weapons regain the bonus all at once after the cooldown.
+//			Single bullet weapons converge linearly to it, starting once the
+//			attack delay lapses and finishing when the cooldown lapses.
+//-----------------------------------------------------------------------------
+float CTFWeaponBase::GetFirstShotAccuracyRecovery( float flTime, int nBulletsPerShot ) const
+{
+	float flTimeSinceLastShot = flTime - m_flLastFireTime;
+	float flCooldown = GetFirstShotAccuracyCooldown( nBulletsPerShot );
+
+	if ( nBulletsPerShot > 1 )
+		return flTimeSinceLastShot > flCooldown ? 1.f : 0.f;
+
+	float flFireDelay = ApplyFireDelay( m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeFireDelay );
+	float flRecoveryStart = Min( flFireDelay, flCooldown );
+
+	return RemapValClamped( flTimeSinceLastShot, flRecoveryStart, flCooldown, 0.f, 1.f );
+}
+
 float CTFWeaponBase::ApplyFireDelay( float flDelay ) const
 {
 	float flDelayMult = 1.0f;
