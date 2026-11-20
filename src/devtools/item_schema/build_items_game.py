@@ -1025,6 +1025,13 @@ def check_output( schema, output, kept_items, removed_names, removed_attributes,
 			if lowered( resolve_weapon_data( data, player_class ) ) != lowered( scripts[ entity ].to_dict() ):
 				errors.append( 'The %s prefab doesn\'t give %s the %s script' % ( weapon_script_prefab( item_class ), player_class, entity ) )
 
+	# Every prefab named exists
+	for node in list( trimmed.item_nodes.values() ) + trimmed.root.find( 'prefabs' ).children:
+		for line in ( child for child in node.children if child.key.lower() == 'prefab' and not child.is_block() ):
+			for name in line.value.split():
+				if name not in trimmed.prefabs:
+					errors.append( '%s names the missing prefab %s' % ( node.key, name ) )
+
 	# Every weapon item lists its item class's prefab
 	for defindex in kept_items:
 		item_class = trimmed.items[ defindex ].get( 'item_class', '' )
@@ -1203,19 +1210,52 @@ def main():
 		sys.exit( 'Weapon entities without a weapon script: ' + ', '.join( missing_scripts ) )
 	weapon_data = { item_class: build_weapon_data( item_class, classes, scripts ) for item_class, classes in weapon_classes.items() }
 
-	# Edits to the source text: the cuts, and the prefab added to each weapon item
-	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ]
-	for defindex, item_class in weapon_items.items():
-		node = schema.item_nodes[ defindex ]
-		prefab = node.find( 'prefab' )
-		if prefab is not None:
-			# The last prefab listed is applied first, so anything else the item has wins
-			if text[ prefab.end - 1 ] != '"':
-				sys.exit( 'Item %d has an unquoted prefab' % defindex )
-			edits.append( ( prefab.end - 1, prefab.end - 1, ' ' + weapon_script_prefab( item_class ) ) )
-		else:
+	# Prefabs with nothing of their own once trimmed, like "valve" or "marketable", and ones that
+	# only list other prefabs. The "prefab" lines naming them name their parents instead.
+	prefab_nodes = { node.key: node for node in kept_prefabs }
+	expansions = {}
+	def expand( name ):
+		if name not in expansions:
+			node = prefab_nodes.get( name )
+			if node is None or any( child.key.lower() != 'prefab' and not cutter.is_cut( child ) for child in node.children ):
+				expansions[ name ] = [ name ]
+			else:
+				parents = node.find( 'prefab' )
+				expansions[ name ] = [ n for parent in ( parents.value.split() if parents is not None else [] ) for n in expand( parent ) ]
+		return expansions[ name ]
+	empty_prefabs = { name for name in prefab_nodes if expand( name ) != [ name ] }
+	for name in empty_prefabs:
+		cutter.mark( prefab_nodes[ name ] )
+	kept_prefabs = [ node for node in kept_prefabs if node.key not in empty_prefabs ]
+
+	# The new "prefab" lines: the empty prefabs replaced, and each weapon item's weapon script
+	# prefab added last, so anything else the item has wins
+	prefab_edits = []
+	for node in kept_prefabs + [ schema.item_nodes[ d ] for d in kept_items ]:
+		weapon_prefab = weapon_script_prefab( weapon_items[ int( node.key ) ] ) if node.key.isdigit() and int( node.key ) in weapon_items else None
+		prefab_lines = [ child for child in node.children if child.key.lower() == 'prefab' and not child.is_block() ]
+		for i, line in enumerate( prefab_lines ):
+			names = []
+			for name in ( n for listed in line.value.split() for n in expand( listed ) ):
+				if name not in names:
+					names.append( name )
+			if weapon_prefab and i == 0:	# The game only reads the first "prefab"
+				names.append( weapon_prefab )
+			if names == line.value.split():
+				continue
+			if not names:
+				cutter.mark( line )
+				continue
+			if text[ line.end - 1 ] != '"':
+				sys.exit( '%s has an unquoted prefab' % node.key )
+			value_start = text.rindex( '"', line.start, line.end - 1 ) + 1
+			prefab_edits.append( ( value_start, line.end - 1, ' '.join( names ) ) )
+		if weapon_prefab and not prefab_lines:
 			line_end = text.index( '\n', text.index( '{', node.start ) ) + 1
-			edits.append( ( line_end, line_end, '\t\t\t"prefab"\t"%s"%s' % ( weapon_script_prefab( item_class ), newline ) ) )
+			prefab_edits.append( ( line_end, line_end, '\t\t\t"prefab"\t"%s"%s' % ( weapon_prefab, newline ) ) )
+
+	# Edits to the source text: the cuts and the "prefab" lines
+	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ] + prefab_edits
 	edits.sort( key = lambda edit: ( edit[ 0 ], edit[ 1 ] ) )
 	for ( _, end ), ( start, _ ) in zip( [ e[ :2 ] for e in edits ], [ e[ :2 ] for e in edits[ 1: ] ] ):
 		if start < end:
@@ -1246,7 +1286,7 @@ def main():
 
 	print( 'Removed reissued items: ' + ', '.join( '%d %s' % ( d, schema.name( d ) ) for d in removed ) )
 	print( 'Removed unused items: %d' % len( unused ) )
-	print( 'Removed prefabs: %d, attributes: %d' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( removed_attributes ) ) )
+	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
 	print( 'Unselectable MvM items: %d' % len( unselectable ) )
 	print( 'Weapon script prefabs: %d, for %d weapon items' % ( len( weapon_data ), len( weapon_items ) ) )
