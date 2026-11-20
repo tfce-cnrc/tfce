@@ -6258,6 +6258,8 @@ void TF_UpdateMvMVisibleMaxPlayers()
 
 void CTFGameRules::Think()
 {
+	TF_UpdateItemSchemaTransfers();
+
 	if ( m_bMapCycleNeedsUpdate )
 	{
 		m_bMapCycleNeedsUpdate = false;
@@ -10080,6 +10082,9 @@ void CTFGameRules::ClientDisconnected( edict_t *pClient )
 
 		// Notify gamestats that the player left.
 		CTF_GameStats.Event_PlayerDisconnectedTF( pPlayer );
+
+		// Whoever takes this slot next starts their schema download fresh
+		TF_ResetItemSchemaTransfer( pPlayer );
 
 		// Check Ready status for the player
 		if ( UsePlayerReadyStatusMode() )
