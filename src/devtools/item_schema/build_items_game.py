@@ -18,14 +18,19 @@ finds before TF2's. This script makes that copy from TF2's schema:
   prefab it lists. An item class that becomes a different entity per player
   class, like the shotgun or the Saxxy, keeps what its entities share at the
   top of "weapon_data" and the rest in a block per class.
+- Item definitions and prefabs list their attributes only in "static_attrs".
+  Each "attributes" block becomes lines there, and integer-stored attributes
+  that were in one are made float-stored, since "attributes" read every value
+  as a float. Prefabs left with nothing of their own once trimmed are removed,
+  their parents named in their place.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
   that can never be equipped (medals, tools, crates, bundles, map stamps,
   duplicates of other weapons and weapons of removed game modes), item keys nothing reads, and attributes of
   strange tracking, crafting, crates and quests. Prefabs no item uses go too.
 
-Valve's formatting is kept: the script deletes whole lines, adds the weapon
-script prefab to the weapon items' "prefab" lines, inserts the weapon script
-prefabs and appends the "mod_loadout" block, nothing else. Afterwards it parses its own output and
+Valve's formatting is kept: the script deletes whole lines, rewrites "prefab"
+lines, turns "attributes" blocks into "static_attrs" lines, inserts the weapon
+script prefabs and appends the "mod_loadout" block, nothing else. Afterwards it parses its own output and
 checks every kept item resolves the same as before, apart from what was meant
 to be removed, and that nothing still names a removed item or attribute.
 
@@ -978,10 +983,17 @@ def normalized( item, removed_names ):
 				kept = KEPT_CAPABILITIES if key == 'capabilities' else KEPT_TAGS
 				value = { k: v for k, v in value.items() if k in kept }
 			elif key in ( 'attributes', 'static_attrs' ):
-				value = { k: v for k, v in value.items() if not matches_any( k, REMOVED_ATTRIBUTES + STRIPPED_ATTRIBUTES ) }
+				continue	# Compared together below, as "attributes" blocks become "static_attrs" lines
 			if not value:
 				continue
 		out[ key ] = value
+	attributes = {}
+	for name, attr in ( item.get( 'attributes' ) or {} ).items():
+		attributes[ name ] = attr.get( 'value' ) if isinstance( attr, dict ) else attr
+	attributes.update( item.get( 'static_attrs' ) or {} )
+	attributes = { k: v for k, v in attributes.items() if not matches_any( k, REMOVED_ATTRIBUTES + STRIPPED_ATTRIBUTES ) }
+	if attributes:
+		out[ 'all attributes' ] = attributes
 	for key, value in DEFAULT_KEY_VALUES.items():
 		out.setdefault( key, value )
 	return out
@@ -1024,6 +1036,11 @@ def check_output( schema, output, kept_items, removed_names, removed_attributes,
 		for player_class, entity in sorted( entities.items() ):
 			if lowered( resolve_weapon_data( data, player_class ) ) != lowered( scripts[ entity ].to_dict() ):
 				errors.append( 'The %s prefab doesn\'t give %s the %s script' % ( weapon_script_prefab( item_class ), player_class, entity ) )
+
+	# Item definitions and prefabs only have "static_attrs"
+	for node in list( trimmed.item_nodes.values() ) + trimmed.root.find( 'prefabs' ).children:
+		if node.find( 'attributes' ) is not None:
+			errors.append( '%s still has an "attributes" block' % node.key )
 
 	# Every prefab named exists
 	for node in list( trimmed.item_nodes.values() ) + trimmed.root.find( 'prefabs' ).children:
@@ -1254,8 +1271,52 @@ def main():
 			line_end = text.index( '\n', text.index( '{', node.start ) ) + 1
 			prefab_edits.append( ( line_end, line_end, '\t\t\t"prefab"\t"%s"%s' % ( weapon_prefab, newline ) ) )
 
-	# Edits to the source text: the cuts and the "prefab" lines
-	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ] + prefab_edits
+	# Each "attributes" block becomes lines in "static_attrs", the block renamed if there's none.
+	# "attributes" reads every value as a float, so integer-stored attributes moved out of it are
+	# made float-stored to keep their values. Attribute hooks read every value as a float anyway.
+	attribute_edits = []
+	moved_integer_attributes = set()
+	integer_attributes = { node.find( 'name' ).value for node in schema.root.find( 'attributes' ).children
+		if node.find( 'name' ) is not None and ( node.find( 'stored_as_integer' ) or Node( '', 0 ) ).value == '1' }
+	for node in kept_prefabs + [ schema.item_nodes[ d ] for d in kept_items ]:
+		# An item can have more than one block, which the game merges
+		blocks = [ child for child in node.children if child.key.lower() == 'attributes' and child.is_block() and not cutter.is_cut( child ) ]
+		if not blocks:
+			continue
+		values = {}	# By name, the later value winning like the game's merge
+		for attributes in blocks:
+			for entry in attributes.children:
+				if cutter.is_cut( entry ):
+					continue
+				value = entry.find( 'value' )
+				if not entry.is_block() or value is None:
+					sys.exit( '%s has an attribute "%s" without a value' % ( node.key, entry.key ) )
+				values[ entry.key ] = value.value
+				if entry.key in integer_attributes:
+					moved_integer_attributes.add( entry.key )
+				cutter.mark( entry )
+		static_attrs = next( ( child for child in node.children if child.key.lower() == 'static_attrs' and child.is_block() and not cutter.is_cut( child ) ), None )
+		if static_attrs is not None:
+			target = static_attrs
+		else:
+			target = blocks.pop( 0 )
+			if text[ target.start:target.start + len( '"attributes"' ) ] != '"attributes"':
+				sys.exit( '%s has an unquoted "attributes" key' % node.key )
+			attribute_edits.append( ( target.start, target.start + len( '"attributes"' ), '"static_attrs"' ) )
+		for attributes in blocks:
+			cutter.mark( attributes )
+		closing_line = text.rfind( '\n', 0, target.end - 1 ) + 1
+		attribute_edits.append( ( closing_line, closing_line, ''.join( '\t\t\t\t"%s"\t"%s"%s' % ( k, v, newline ) for k, v in values.items() ) ) )
+	for node in schema.root.find( 'attributes' ).children:
+		name = node.find( 'name' )
+		if name is not None and name.value in moved_integer_attributes:
+			stored = node.find( 'stored_as_integer' )
+			if text[ stored.end - 3:stored.end ] != '"1"':
+				sys.exit( 'Can\'t make attribute "%s" float-stored' % name.value )
+			attribute_edits.append( ( stored.end - 2, stored.end - 1, '0' ) )
+
+	# Edits to the source text: the cuts, the "prefab" lines and the attribute moves
+	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ] + prefab_edits + attribute_edits
 	edits.sort( key = lambda edit: ( edit[ 0 ], edit[ 1 ] ) )
 	for ( _, end ), ( start, _ ) in zip( [ e[ :2 ] for e in edits ], [ e[ :2 ] for e in edits[ 1: ] ] ):
 		if start < end:

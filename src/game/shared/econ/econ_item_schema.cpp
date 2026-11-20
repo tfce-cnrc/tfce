@@ -1918,7 +1918,7 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		}
 	}
 
-	// Single-line static attribute parsing.
+	// Static attributes, one line each
 	{
 		KeyValues *pKVStaticAttrsKey = m_pKVItem->FindKey( "static_attrs" );
 		if ( pKVStaticAttrsKey )
@@ -1936,21 +1936,10 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		}
 	}
 
-	// Old style attribute parsing. Really only useful now for GC-generated attributes.
-	KeyValues *pKVAttribKey = m_pKVItem->FindKey( "attributes" );
-	if ( pKVAttribKey )
-	{
-		FOR_EACH_SUBKEY( pKVAttribKey, pKVKey )
-		{
-			static_attrib_t staticAttrib;
-
-			SCHEMA_INIT_SUBSTEP( staticAttrib.BInitFromKV_MultiLine( GetDefinitionName(), pKVKey, pVecErrors ) );
-			m_vecStaticAttributes.AddToTail( staticAttrib );
-
-			// Does this attribute specify a tag to apply to this item definition?
-			Assert( staticAttrib.GetAttributeDefinition() );
-		}
-	}
+	// Attributes were once also given in "attributes" blocks, which are no longer read
+	SCHEMA_INIT_CHECK(
+		!m_pKVItem->FindKey( "attributes" ),
+		"Item definition %s: \"attributes\" is no longer read, list them in \"static_attrs\"", GetDefinitionName() );
 
 	// Initialize tags based on all static attributes for this item.
 	for ( const static_attrib_t& attr : m_vecStaticAttributes )
@@ -2002,38 +1991,6 @@ bool CEconItemDefinition::BPostInit( CUtlVector<CUtlString> *pVecErrors /*= NULL
 	return SCHEMA_INIT_SUCCESS();
 }
 
-
-bool static_attrib_t::BInitFromKV_MultiLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors )
-{
-	const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pKVAttribute->GetName() );
-
-	SCHEMA_INIT_CHECK( 
-		NULL != pAttrDef,
-		"Context '%s': Attribute \"%s\" in \"attributes\" did not match any attribute definitions", pszContext, pKVAttribute->GetName() );
-
-	if ( pAttrDef )
-	{
-		iDefIndex = pAttrDef->GetDefinitionIndex();
-			
-		const ISchemaAttributeType *pAttrType = pAttrDef->GetAttributeType();
-		Assert( pAttrType );
-
-		pAttrType->InitializeNewEconAttributeValue( &m_value );
-
-		const char *pszValue = pKVAttribute->GetString( "value", NULL );
-		const bool bSuccessfullyLoadedValue = pAttrType->BConvertStringToEconAttributeValue( pAttrDef, pszValue, &m_value, true );
-
-		SCHEMA_INIT_CHECK(
-			bSuccessfullyLoadedValue,
-			"Context '%s': Attribute \"%s\" could not parse value \"%s\"!", pszContext, pKVAttribute->GetName(), pszValue ? pszValue : "(null)" );
-
-		SCHEMA_INIT_CHECK(
-			!pAttrDef->BIsSetBonusAttribute(),
-			"Context '%s': Attribute \"%s\" is a set bonus attribute and not supported here", pszContext, pKVAttribute->GetName() );
-	}
-
-	return SCHEMA_INIT_SUCCESS();
-}
 
 bool static_attrib_t::BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode /* = true */ )
 {

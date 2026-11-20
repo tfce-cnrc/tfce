@@ -600,21 +600,6 @@ void CTestItemDialog::SetupPaintColorComboBox( void )
 
 		pKeyValues->SetInt( "paintcan_index", pDef->GetDefinitionIndex() );
 		m_pPaintColorComboBox->AddItem( g_pVGuiLocalize->Find( pDef->GetItemBaseName() ), pKeyValues );
-
-		// Make sure it has valid colors (to skip the store version of the paint can)
-		KeyValues *pAttribs = pDef->GetDefinitionKey( "attributes" );
-		if ( !pAttribs )
-			continue;
-
-		KeyValues *pRGBAttrib = pAttribs->FindKey( "set_item_tint_rgb" );
-		if ( !pRGBAttrib )
-			continue;
-
-		int iModifiedRGB = pRGBAttrib->GetInt( "value", -1 );
-		if ( iModifiedRGB != -1 )
-		{
-			m_pPaintColorComboBox->AddItem( g_pVGuiLocalize->Find( pDef->GetItemBaseName() ), pKeyValues );
-		}
 	}
 
 	m_pPaintColorComboBox->SilentActivateItemByRow( 0 );
