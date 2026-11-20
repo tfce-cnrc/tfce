@@ -7449,17 +7449,17 @@ float CTFPlayer::GetObjectBuildSpeedMultiplier( int iObjectType, bool bIsRedeplo
 	{
 	case OBJ_SENTRYGUN:
 		CALL_ATTRIB_HOOK_FLOAT( flBuildRate, sentry_build_rate_multiplier );
-		flBuildRate += bIsRedeploy ? 2.0 : 0.0f;
+		flBuildRate += bIsRedeploy ? OBJECT_REDEPLOY_BUILD_RATE_BONUS : 0.0f;
 		break;
 
 	case OBJ_TELEPORTER:
 		CALL_ATTRIB_HOOK_FLOAT( flBuildRate, teleporter_build_rate_multiplier );
-		flBuildRate += bIsRedeploy ? 3.0 : 0.0f;
+		flBuildRate += bIsRedeploy ? OBJECT_REDEPLOY_BUILD_RATE_BONUS : 0.0f;
 		break;
 
 	case OBJ_DISPENSER:
 		CALL_ATTRIB_HOOK_FLOAT( flBuildRate, teleporter_build_rate_multiplier );
-		flBuildRate += bIsRedeploy ? 3.0 : 0.0f;
+		flBuildRate += bIsRedeploy ? OBJECT_REDEPLOY_BUILD_RATE_BONUS : 0.0f;
 		break;
 	}
 

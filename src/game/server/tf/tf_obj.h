@@ -36,7 +36,8 @@ struct animevent_t;
 
 // Construction
 #define OBJECT_CONSTRUCTION_INTERVAL			0.1
-#define OBJECT_CONSTRUCTION_STARTINGHEALTH		0.1
+#define OBJECT_CONSTRUCTION_STARTINGHEALTH		50
+#define OBJECT_REDEPLOY_BUILD_RATE_BONUS		2.0f	// Added to the construction rate when redeploying
 
 extern ConVar object_verbose;
 extern ConVar obj_child_range_factor;
@@ -65,6 +66,9 @@ enum
 
 #define SHIELD_NORMAL_VALUE		0.33f
 #define SHIELD_MAX_VALUE		0.10f
+
+#define OBJECT_BLAST_DAMAGE_MULT	1.25f
+#define OBJECT_BUCKSHOT_DAMAGE_MULT	0.75f
 
 // ------------------------------------------------------------------------ //
 // Resupply object that's built by the player
