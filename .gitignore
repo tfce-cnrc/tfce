@@ -2,6 +2,9 @@
 game/mod_tf/cache/
 game/mod_tf/cfg/
 
+# Bot nav meshes
+*.nav
+
 # Visual Studio 
 *.suo
 *.user
