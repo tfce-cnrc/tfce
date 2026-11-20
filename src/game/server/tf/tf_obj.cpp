@@ -1891,6 +1891,23 @@ int CBaseObject::OnTakeDamage( const CTakeDamageInfo &info )
 
 	float flDamage = info.GetDamage();
 
+	// Apply weapon ramp-up and falloff. Crits do not deal bonus damage to buildings.
+	if ( info.GetAttacker() && TFGameRules() )
+	{
+		bool bIgnoreLongRangeDmgEffects = ( info.GetCritType() == CTakeDamageInfo::CRIT_NONE ) && CTFGameRules::IgnoresLongRangeDmgEffects( info, this );
+		flDamage = TFGameRules()->ApplyDistanceDamageModifyRules( info, this, info.GetDamageType(), flDamage, bIgnoreLongRangeDmgEffects );
+	}
+
+	// Buildings are weak to blast damage and resistant to buckshot.
+	if ( info.GetDamageType() & DMG_BLAST )
+	{
+		flDamage *= OBJECT_BLAST_DAMAGE_MULT;
+	}
+	if ( info.GetDamageType() & DMG_BUCKSHOT )
+	{
+		flDamage *= OBJECT_BUCKSHOT_DAMAGE_MULT;
+	}
+
 	// Buildings are resistant to plasma damage.
 	if ( info.GetDamageCustom() == TF_DMG_CUSTOM_PLASMA )
 	{

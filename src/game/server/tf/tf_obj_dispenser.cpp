@@ -91,9 +91,9 @@ PRECACHE_REGISTER(obj_dispenser);
 float g_flDispenserHealRates[4] = 
 {
 	0,
-	10.0,
-	15.0,
-	20.0
+	14.0,
+	19.0,
+	24.0
 };
 
 float g_flDispenserAmmoRates[4] = 

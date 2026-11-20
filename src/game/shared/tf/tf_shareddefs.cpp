@@ -1429,6 +1429,9 @@ static void SpewFileInfo( IBaseFileSystem *pFileSystem, const char *resourceName
 	}
 }
 
+// Base construction time in seconds for dispensers and teleporters
+#define OBJECT_UTILITY_BUILD_TIME	15.0f
+
 void LoadObjectInfos( IBaseFileSystem *pFileSystem )
 {
 	const char *pFilename = "scripts/objects.txt";
@@ -1488,6 +1491,12 @@ void LoadObjectInfos( IBaseFileSystem *pFileSystem )
 			Error( "Missing data for object '%s' in %s.", pInfo->m_pObjectName, pFilename );
 			pValues->deleteThis();
 			return;
+		}
+
+		// Dispensers and teleporters build faster than objects.txt specifies
+		if ( iObj == OBJ_DISPENSER || iObj == OBJ_TELEPORTER )
+		{
+			pInfo->m_flBuildTime = OBJECT_UTILITY_BUILD_TIME;
 		}
 
 		pInfo->m_pClassName = ReadAndAllocStringValue( pSub, "ClassName", pFilename );
