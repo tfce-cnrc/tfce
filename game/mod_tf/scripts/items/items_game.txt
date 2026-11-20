@@ -6753,157 +6753,9 @@
 			"mouse_pressed_sound"	"ui/item_default_pickup.wav"
 		}
 
-		"weapon_atom_launcher"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_rocketlauncher_airstrike"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_RocketLauncher"
-			"propername"	"1"
-			"item_name"	"#TF_Weapon_AirStrike"
-			"item_logname"	"airstrike"
-			"item_iconname"	"airstrike"
-			"item_slot"	"primary"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_atom_launcher/c_atom_launcher"
-			"model_player"	"models/workshop/weapons/c_models/c_atom_launcher/c_atom_launcher.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "60"
-			"used_by_classes"
-			{
-				"soldier"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 -3 -10"
-				"Blast radius decreased"	"0.90"
-				"damage penalty"	"0.85"
-				"rocket jump damage reduction"	"0.85"
-				"rocketjump attackrate bonus"	"0.35"
-				"mini rockets"	"1"
-				"clipsize increase on kill"	"4"
-				"disable fancy class select anim"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"		"Weapon_Airstrike.AltFire"
-				"sound_special1"		"Weapon_Airstrike.Explosion"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_ambassador"
-		{
- 			"enabled"	"1"
-			"item_class"	"tf_weapon_revolver"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Revolver"
-			"item_name"	"#TF_Unique_Achievement_Revolver"
-			"item_slot"	"secondary"
-			"propername"	"1"
-			"item_logname"	"ambassador"
-			"item_iconname"	"ambassador"
-			"image_inventory"	"backpack/weapons/c_models/c_ambassador/parts/c_ambassador_opt"
-			"model_player"	"models/weapons/c_models/c_ambassador/c_ambassador.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "32"
-			"used_by_classes"
-			{
-				"spy"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 0 -6"
-				"crit_dmg_falloff"			"1"
-				"revolver use hit locations"	"1"
-				"damage penalty"	"0.85"
-				"fire rate penalty"	"1.2"
-				"crit mod disabled"	"0"
-			}
-			"visuals"
-			{
-				"sound_single_shot" "Weapon_Ambassador.Single"
-				"sound_burst" "Weapon_Ambassador.SingleCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
-		}
 
- 		"weapon_amputator"
-		{
-			"enabled"		"1"
-			"item_class"		"tf_weapon_bonesaw"
-			"item_logname"		"amputator"
-			"item_iconname"		"amputator"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Bonesaw"
-			"item_name"		"#TF_Amputator"
-			"item_slot"		"melee"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_amputator/c_amputator"
-			"model_player"		"models/workshop/weapons/c_models/c_amputator/c_amputator.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "42"
-			"propername"		"1"
-			"used_by_classes"
-			{
-				"medic"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"			"10 0 -12"
-				"weapon_stattrak_module_scale"		"0.608"				
-				"provide on active"	"1"
-				"damage penalty"	"0.80"
-				"enables aoe heal"	"1"
-				"health regen"	"3"
-				"special taunt"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-		}
 
- 		"weapon_annihilator"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_breakable_sign"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"item_logname"	"annihilator"
-			"item_iconname"	"annihilator"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Sign"
-			"item_name"	"#TF_SD_Sign"
-			"item_slot"	"melee"
-			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_sd_neonsign/c_sd_neonsign"
-			"model_player"	"models/workshop_partner/weapons/c_models/c_sd_neonsign/c_sd_neonsign.mdl"
-			"attach_to_hands"	"1"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -15"				
-				"dmg penalty vs players"	"0.80"
-				"ragdolls plasma effect"	"1"
-				"crit vs wet players"	"1"
-				"damage applies to sappers"	"1"
-				"crit mod disabled"	"0"
-			}
-			"visuals"
-			{
-				"sound_melee_hit"	"Neon_Sign.ImpactFlesh"
-				"sound_melee_hit_world"	"Neon_Sign.ImpactWorld"
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/workshop_partner/weapons/c_models/c_sd_neonsign/c_sd_neonsign_festivizer.mdl"
-					}
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
-		}
 
 		"weapon_axtinguisher"
 		{
@@ -6934,34 +6786,6 @@
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
 
-		"weapon_back_scratcher"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_fireaxe"
-			"item_logname"	"back_scratcher"
-			"item_iconname"	"back_scratcher"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_GardenRake"
-			"item_name"	"#TF_BackScratcher"
-			"item_slot"	"melee"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_back_scratcher/c_back_scratcher"
-			"model_player"	"models/workshop/weapons/c_models/c_back_scratcher/c_back_scratcher.mdl"
-			"attach_to_hands"	"1"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"weapon_stattrak_module_scale"				"0.455"				
-				"damage bonus"	"1.25"
-				"health from healers reduced"	"0.25"
-				"health from packs increased"	"1.5"
-			}
-			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
-		}
 
 		"weapon_baseflamethrower"
 		{
@@ -7002,33 +6826,6 @@
 			}
 		}
 
-		"weapon_backburner"
-		{
-			"enabled"	"1"	
-			"prefab"	"weapon_baseflamethrower"
-			"item_logname"	"backburner"
-			"item_iconname"	"backburner"
-			"show_in_armory"	"1"
-			"item_name"	"#TF_Unique_Achievement_Flamethrower"
-			"image_inventory"	"backpack/weapons/c_models/c_backburner/c_backburner"
-			"model_player"	"models/weapons/c_models/c_flamethrower/c_backburner.mdl"
-			"attach_to_hands"	"1"
-			"propername"	"1"
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 -3 -10"
-				"airblast cost increased"				"2.5"
-				"mod flamethrower back crit"			"1"
-				"crit mod disabled hidden"				"0"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_BackBurner.FireStart"
-				"sound_special1"	"Weapon_BackBurner.FireLoop"
-				"sound_burst"	"Weapon_BackBurner.FireLoopCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
 		"weapon_bat"
 		{
@@ -7074,142 +6871,8 @@
 			}
 		}
 
-		"weapon_battleaxe"
-		{
-			"prefab"	"weapon_sword"
-			"item_logname"	"battleaxe"
-			"item_iconname"	"battleaxe"
-			"item_type_name"	"#TF_Weapon_Axe"
-			"item_name"	"#TF_Unique_BattleAxe"
-			"item_description"		"#TF_Unique_BattleAxe_desc"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_battleaxe/c_battleaxe"
-			"image_inventory_size_h"		"96"
-			"model_player"	"models/workshop/weapons/c_models/c_battleaxe/c_battleaxe.mdl"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"			"10 -3 -10"
-				"weapon_stattrak_module_scale"		"0.455"				
-				"is_a_sword"	"72"
-				"provide on active"	"1"
-				"damage bonus"	"1.2"
-				"move speed penalty"	"0.85"
-			}
-			"visuals"
-			{
-				"sound_melee_miss"	"Weapon_Sword.Swing"
-				"sound_melee_hit"	"Weapon_Sword.HitFlesh"
-				"sound_melee_hit_world"	"Weapon_Sword.HitWorld"
-				"sound_burst"		"Weapon_Sword.SwingCrit"
-				"sound_special1"	"Sword.Hit"
-				"sound_special2"	"Sword.Idle"
-			}
-			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
-		}
 
-		"weapon_bazaar_sniper"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_sniperrifle_decap"
-			"item_logname"	"bazaar_bargain"
-			"item_iconname"	"bazaar_bargain"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_SniperRifle"
-			"item_name"	"#TF_BazaarBargain"
-			"item_description"	"#TF_BazaarBargain_Desc"
-			"item_slot"	"primary"
-			"propername"	"1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_bazaar_sniper/c_bazaar_sniper"
-			"model_player"	"models/workshop/weapons/c_models/c_bazaar_sniper/c_bazaar_sniper.mdl"
-			"attach_to_hands"	"1"
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_Bazaar_Bargain.Single"
-				"sound_burst"	"Weapon_Bazaar_Bargain.SingleCrit"
-			}
-			"used_by_classes"
-			{
-				"sniper"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"			"5 0 -8"
-				"weapon_stattrak_module_scale"		"0.676"				
-				"mult sniper charge penalty DISPLAY ONLY"	"1.5"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_blackbox"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_rocketlauncher"
-			"item_logname"	"blackbox"
-			"item_iconname"	"blackbox"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_RocketLauncher"
-			"item_name"	"#TF_TheBlackBox"
-			"item_slot"	"primary"
-			"propername"	"1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_blackbox/c_blackbox"
-			"model_player"	"models/workshop/weapons/c_models/c_blackbox/c_blackbox.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "55"
-			"used_by_classes"
-			{
-				"soldier"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"12 -4 -8"
-				"health on radius damage"	"20"
-				"clip size penalty"	"0.75"
-				"disable fancy class select anim"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_RPG_BlackBox.Single"
-				"sound_burst"		"Weapon_RPG_BlackBox.SingleCrit"
-				"sound_special1"	"Weapon_RPG_BlackBox.Explode"
-				"animation_replacement"
-				{
-					"ACT_VM_RELOAD"	"ACT_PRIMARY_VM_RELOAD_2"
-					"ACT_RELOAD_START"	"ACT_PRIMARY_RELOAD_START_2"
-					"ACT_RELOAD_FINISH"	"ACT_PRIMARY_RELOAD_FINISH_2"
-					"ACT_MP_RELOAD_STAND"	"ACT_MP_RELOAD_STAND_PRIMARY_2"
-					"ACT_MP_RELOAD_STAND_LOOP"	"ACT_MP_RELOAD_STAND_PRIMARY_2"
-					"ACT_MP_RELOAD_STAND_END"	"ACT_MP_RELOAD_STAND_PRIMARY_END_2"
-					"ACT_MP_RELOAD_CROUCH"	"ACT_MP_RELOAD_CROUCH_PRIMARY_2"
-					"ACT_MP_RELOAD_CROUCH_END"	"ACT_MP_RELOAD_CROUCH_PRIMARY_END_2"
-					"ACT_MP_RELOAD_CROUCH_LOOP"	"ACT_MP_RELOAD_CROUCH_PRIMARY_LOOP_2"
-					"ACT_MP_RELOAD_AIRWALK"	"ACT_MP_RELOAD_AIRWALK_PRIMARY_2"
-					"ACT_MP_RELOAD_AIRWALK_END"	"ACT_MP_RELOAD_AIRWALK_PRIMARY_END_2"
-					"ACT_MP_RELOAD_AIRWALK_LOOP"	"ACT_MP_RELOAD_AIRWALK_PRIMARY_LOOP_2"
-				}
-				"styles"
-				{
-					"0"
-					{
-						"skin_red"	"0"
-						"skin_blu"	"1"
-						"selectable"	"0"
-					}
-					"1"
-					{
-						"skin_red"	"2"
-						"skin_blu"	"3"
-						"selectable"	"0"
-						"image_inventory"	"backpack/workshop/weapons/c_models/c_blackbox/c_blackbox_gold"
-					}
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-			"particle_suffix"		"blackbox"
-		}
 
 		"weapon_bonesaw"
 		{
@@ -7234,14 +6897,6 @@
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
 
-		"weapon_bonk"
-		{
-			"prefab"	"weapon_scout_drink"
-			"item_name"	"#TF_Unique_Achievement_EnergyDrink"
-			"inspect_panel_dist" 			"20"
-			"image_inventory"	"backpack/weapons/c_models/c_energy_drink/c_energy_drink"
-			"model_player"	"models/weapons/c_models/c_energy_drink/c_energy_drink.mdl"
-		}
 
 		"weapon_bottle"
 		{
@@ -7279,84 +6934,7 @@
 			}
 		}
 
- 		"weapon_buff_banner"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_buff_item"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Battle_Banner"
-			"item_name"	"#TF_Unique_Achievement_SoldierBuff"
-			"item_description"	"#TF_Unique_Achievement_SoldierBuff_Desc"
-			"item_slot"	"secondary"
-			"equip_region"	"back"
-			"anim_slot"	"melee"
-			"propername"	"1"
-			"image_inventory"	"backpack/weapons/c_models/c_buffpack/c_buffpack"
-			"inspect_panel_dist" 			"35"
-			"model_player"	"models/weapons/c_models/c_bugle/c_bugle.mdl"
-			"attach_to_hands" "1"
-			"extra_wearable" "models/weapons/c_models/c_buffpack/c_buffpack.mdl"
-			"used_by_classes"
-			{
-				"soldier"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 -2 -5"
-				"mod soldier buff type"	"1"
-				"allowed in medieval mode"	"1"
-			}
-			"visuals"
-			{
-				"animation_replacement"
-				{
-					"ACT_MP_ATTACK_STAND_MELEE_SECONDARY"	"ACT_MP_ATTACK_STAND_ITEM1_SECONDARY"
-					"ACT_MP_ATTACK_CROUCH_MELEE_SECONDARY"	"ACT_MP_ATTACK_STAND_ITEM1_SECONDARY"
-					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_ITEM1_VM_INSPECT_START"
-					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_ITEM1_VM_INSPECT_IDLE"
-					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_ITEM1_VM_INSPECT_END"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_pack_pickup.wav"
-		}
 
-		"weapon_claidheamohmor"
-		{
-			"prefab"	"weapon_sword"
-			"item_logname"	"claidheamohmor"
-			"item_iconname"	"claidheamohmor"
-			"item_name"	"#TF_Claidheamohmor"
-			"item_description"	"#TF_Claidheamohmor_Desc"
-			"propername"	"1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_claidheamohmor/c_claidheamohmor"
-			"model_player"	"models/workshop/weapons/c_models/c_claidheamohmor/c_claidheamohmor.mdl"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 -3 -10"	
-				"weapon_stattrak_module_scale"			"0.455"			
-				"kill refills meter"	"0.25"
-				"is_a_sword"	"72"
-				"charge time increased"	"0.5"
-				"provide on active"	"1"
-				"dmg taken increased"	"1.15"
-				"crit mod disabled"	"0"
-				"special taunt"	"1"
-			}
-			"visuals"
-			{
-				"sound_melee_miss"	"Weapon_Sword.Swing"
-				"sound_melee_hit"	"Weapon_Sword.HitFlesh"
-				"sound_melee_hit_world"	"Weapon_Sword.HitWorld"
-				"sound_burst"		"Weapon_Sword.SwingCrit"
-				"sound_special1"	"Sword.Hit"
-				"sound_special2"	"Sword.Idle"
-			}
-			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
-		}
 
 		"weapon_club"
 		{
@@ -7379,168 +6957,9 @@
 			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
 		}
 
-		"weapon_crusaders_crossbow"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_crossbow"
-			"item_type_name"	"#TF_Weapon_Crossbow"
-			"item_name"	"#TF_CrusadersCrossbow"
-			"item_description"	"#TF_CrusadersCrossbow_desc"
-			"item_logname"	"crusaders_crossbow"
-			"item_iconname"	"crusaders_crossbow"
-			"item_slot"	"primary"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_crusaders_crossbow/c_crusaders_crossbow"
-			"model_player"	"models/workshop/weapons/c_models/c_crusaders_crossbow/c_crusaders_crossbow.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "42"
-			"used_by_classes"
-			{
-				"medic"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 0 -14"
-				"weapon_stattrak_module_scale"			"0.608"
-				"sniper no headshots"	"1"
-				"maxammo primary reduced"	"0.25"
-				"allowed in medieval mode"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_CrusadersCrossbow.Single"
-				"sound_burst"	"Weapon_CrusadersCrossbow.SingleCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
-		}
 
-		"weapon_degreaser"
-		{
-			"enabled"	"1"
-			"prefab"	"weapon_baseflamethrower"
-			"item_logname"	"degreaser"
-			"item_iconname"	"degreaser"
-			"show_in_armory"	"1"
-			"item_name"	"#TF_TheDegreaser"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_degreaser/c_degreaser"
-			"model_player"	"models/workshop/weapons/c_models/c_degreaser/c_degreaser.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "91"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"single wep deploy time decreased"		"0.4"
-				"switch from wep deploy time decreased"	"0.7"
-				"weapon burn dmg reduced"				"0.34"
-				"airblast cost increased"				"1.25"
-			}
-			"visuals"
-			{
-				"attached_models"
-				{
-					"0"
-					{
-						"model"	"models/workshop/weapons/c_models/c_degreaser/c_degreaser_pilotlight.mdl"
-					}
-				}
-				"sound_single_shot"	"Weapon_Degreaser.FireStart"
-				"sound_special1"	"Weapon_Degreaser.FireLoop"
-				"sound_burst"	"Weapon_Degreaser.FireLoopCrit"
-				"sound_special3"	"Weapon_Degreaser.FireEnd"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_demo_cannon"
-		{
-			"enabled"		"1"
-			"item_class"		"tf_weapon_cannon"
-			"show_in_armory"	"1"
-			"item_logname"	"loose_cannon"
-			"item_iconname"	"loose_cannon_explosion"
-			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
-			"item_name"		"#TF_Weapon_Cannon"
-			"item_description"		"#TF_Weapon_Cannon_desc"
-			"item_slot"		"primary"
-			"anim_slot"		"secondary"
-			"propername"		"1"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "50"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_demo_cannon/c_demo_cannon"
-			"model_player"	"models/workshop/weapons/c_models/c_demo_cannon/c_demo_cannon.mdl"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"override projectile type"	"17"
-				"grenade launcher mortar mode"	"1"
-				"grenade not explode on impact"	"1"
-				"Projectile speed increased"	"1.2"
-				"cannonball push back"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-			"visuals"
-			{
-				"animation_replacement"
-				{
-					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_PRIMARY_ALT1_VM_INSPECT_START"
-					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_PRIMARY_ALT1_VM_INSPECT_IDLE"
-					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_PRIMARY_ALT1_VM_INSPECT_END"
-				}
-			}
-		}
 
-		"weapon_demo_sultan_sword"
-		{
-			"prefab"	"weapon_sword"
-			"item_name"	"#TF_PersianPersuader"
-			"item_description"	"#TF_PersianPersuader_Desc"
-			"item_logname"	"persian_persuader"
-			"item_iconname"	"persian_persuader"
-			"propername"	"1"
-			"image_inventory" "backpack/workshop/weapons/c_models/c_demo_sultan_sword/c_demo_sultan_sword"
-			"model_player"	"models/workshop/weapons/c_models/c_demo_sultan_sword/c_demo_sultan_sword.mdl"
-			"anim_slot" "MELEE_ALLCLASS"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 -3 -10"
-				"weapon_stattrak_module_scale"			"0.455"				
-				"is_a_sword"	"72"
-				"maxammo primary reduced"	"0.20"
-				"maxammo secondary reduced"	"0.20"
-				"ammo gives charge"	"1"
-				"charge meter on hit"	"0.20"
-				"crit mod disabled"	"0"
-				"special taunt"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
-			"visuals"
-			{
-				"sound_melee_miss"	"Weapon_Sword.Swing"
-				"sound_melee_hit"	"Weapon_Sword.HitFlesh"
-				"sound_melee_hit_world"	"Weapon_Sword.HitWorld"
-				"sound_burst"		"Weapon_Sword.SwingCrit"
-				"sound_special1"	"Sword.Hit"
-				"sound_special2"	"Sword.Idle"
-				"animation_replacement"
-				{
-					"ACT_MELEE_VM_INSPECT_START"	"ACT_MELEE_ALLCLASS_VM_INSPECT_START"
-					"ACT_MELEE_VM_INSPECT_IDLE"		"ACT_MELEE_ALLCLASS_VM_INSPECT_IDLE"
-					"ACT_MELEE_VM_INSPECT_END"		"ACT_MELEE_ALLCLASS_VM_INSPECT_END"
-				}
-			}
-		}
 
 		"weapon_demoman_boots"
 		{
@@ -7576,91 +6995,7 @@
 			"mouse_pressed_sound" 	"ui/item_hat_pickup.wav"
 		}
 
-		"weapon_detonator"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_flaregun"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Flaregun"
-			"item_logname" "detonator"
-			"item_iconname" "detonator"
-			"item_name"		"#TF_Weapon_Flaregun_Detonator"
-			"item_description"	"#TF_Weapon_Flaregun_Detonator_Desc"
-			"item_slot"	"secondary"
-			"anim_slot"	"ITEM1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_detonator/c_detonator"
-			"model_player"	"models/workshop/weapons/c_models/c_detonator/c_detonator.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "40"
-			"propername"	"0"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 0 -10"
-				"weapon_stattrak_module_scale"			"0.608"				
-				"hidden secondary max ammo penalty"	"0.5"
-				"blast dmg to self increased"	"1.50"
-				"damage penalty"	"0.75"
-				"minicrit vs burning player"	"1"
-				"lunchbox adds minicrits"	"1"
-				"special taunt"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_Detonator.Fire"
-				"sound_special1"	"Weapon_Detonator.Detonate"
-				"sound_special3"	"Weapon_Detonator.DetonateWorld"
 
-				"animation_replacement"
-				{
-					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_ITEM1_VM_INSPECT_START"
-					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_ITEM1_VM_INSPECT_IDLE"
-					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_ITEM1_VM_INSPECT_END"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
-		}
-
-		"weapon_disciplinary_action"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_shovel"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Riding_Crop"
-			"item_name"	"#TF_DisciplinaryAction"
-			"item_logname"	"disciplinary_action"
-			"item_iconname"	"disciplinary_action"
-			"item_slot"	"melee"
-			"propername"	"1"
-			"image_inventory" "backpack/workshop/weapons/c_models/c_riding_crop/c_riding_crop"
-			"model_player"	"models/workshop/weapons/c_models/c_riding_crop/c_riding_crop.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "50"
-			"used_by_classes"
-			{
-				"soldier"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 -5 -20"
-				"weapon_stattrak_module_scale"			"0.455"
-				"damage penalty"	"0.75"
-				"speed buff ally"	"1"
-				"melee range multiplier"	"1.7"
-				"melee bounds multiplier"	"1.55"
-			}
-			"visuals"
-			{
-				"sound_melee_miss"		"DisciplineDevice.Swing"
-				"sound_melee_hit"		"DisciplineDevice.Impact"
-				"sound_melee_hit_world"	"DisciplineDevice.HitWorld"
-				"sound_melee_burst"		"DisciplineDevice.ImpactCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-		}
 
 		"weapon_spy_knife_item2"
 		{
@@ -7847,178 +7182,9 @@
 			"particle_suffix"		"flamethrower"
 		}
 
-		"weapon_flaregun"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_flaregun"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Flaregun"
-			"item_name"	"#TF_Unique_Achievement_Flaregun"
-			"item_description"	"#TF_Unique_Achievement_Flaregun_desc"
-			"item_slot"	"secondary"
-			"anim_slot"	"ITEM1"
-			"image_inventory"	"backpack/weapons/c_models/c_flaregun_pyro/c_flaregun_pyro"
-			"inspect_panel_dist" "40"
-			"model_player"	"models/weapons/c_models/c_flaregun_pyro/c_flaregun_pyro.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "30"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"hidden secondary max ammo penalty"	"0.5"
-				"special taunt"	"1"
-				"crit_vs_burning_FLARES_DISPLAY_ONLY"	"1"
-			}
-			"visuals"
-			{
-				"animation_replacement"
-				{
-					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_ITEM1_VM_INSPECT_START"
-					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_ITEM1_VM_INSPECT_IDLE"
-					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_ITEM1_VM_INSPECT_END"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
-		}
 
-		"weapon_force_a_nature"
-		{
 
-			"enabled"	"1"
-			"item_class"	"tf_weapon_scattergun"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Scattergun"
-			"item_name"	"#TF_Unique_Achievement_Scattergun_Double"
-			"item_description"	"#TF_Unique_Achievement_Scattergun_Double_desc"
-			"item_logname"	"force_a_nature"
-			"item_iconname"	"force_a_nature"
-			"item_slot"	"primary"
-			"anim_slot"	"item2"
-			"propername"	"1"
-			"image_inventory"	"backpack/weapons/c_models/c_double_barrel"
-			"model_player"	"models/weapons/c_models/c_double_barrel.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "38"
-			"used_by_classes"
-			{
-				"scout"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"scattergun has knockback"	"1"
-				"fire rate bonus"	"0.5"
-				"bullets per shot bonus"	"1.2"
-				"damage penalty"	"0.9"
-				"clip size penalty"	"0.34"
-				"scattergun no reload single"	"1"
-				"disable fancy class select anim"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_Scatter_Gun_Double.Single"
-				"sound_burst"	"Weapon_Scatter_Gun_Double.SingleCrit"
-				"muzzle_flash"	"muzzle_bignasty"
-				"tracer_effect"	"bullet_bignasty_tracer01"
 
-				"animation_replacement"
-				{
-					"ACT_VM_IDLE"						"ACT_ITEM2_VM_IDLE"
-					"ACT_VM_DRAW"						"ACT_ITEM2_VM_DRAW"
-					"ACT_VM_HOLSTER"					"ACT_ITEM2_VM_HOLSTER"
-					"ACT_VM_PULLBACK"					"ACT_ITEM2_VM_PULLBACK"
-					"ACT_VM_PRIMARYATTACK"				"ACT_ITEM2_VM_PRIMARYATTACK"
-					"ACT_VM_SECONDARYATTACK"			"ACT_ITEM2_VM_SECONDARYATTACK"
-					"ACT_VM_RELOAD"						"ACT_ITEM2_VM_RELOAD"
-					"ACT_VM_DRYFIRE"					"ACT_ITEM2_VM_DRYFIRE"
-					"ACT_VM_IDLE_TO_LOWERED"			"ACT_ITEM2_VM_IDLE_TO_LOWERED"
-					"ACT_VM_IDLE_LOWERED"				"ACT_ITEM2_VM_IDLE_LOWERED"
-					"ACT_VM_LOWERED_TO_IDLE"			"ACT_ITEM2_VM_LOWERED_TO_IDLE"
-					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_ITEM2_VM_INSPECT_START"
-					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_ITEM2_VM_INSPECT_IDLE"
-					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_ITEM2_VM_INSPECT_END"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
-
-		"weapon_frontier_justice"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_sentry_revenge"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Shotgun"
-			"item_name"	"#TF_Unique_Sentry_Shotgun"
-			"item_slot"	"primary"
-			"item_logname"	"frontier_justice"
-			"item_iconname"	"frontier_kill"
-			"image_inventory"	"backpack/weapons/c_models/c_frontierjustice/c_frontierjustice"
-			"model_player"	"models/weapons/c_models/c_frontierjustice/c_frontierjustice.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "60"
-			"used_by_classes"
-			{
-				"engineer"	"1"
-			}
-			"static_attrs"
-			{
-				"mod sentry killed revenge"	"1"
-				"lose revenge crits on death DISPLAY ONLY"	"1"
-				"crit mod disabled"	"0"
-				"clip size penalty"	"0.5"
-				"special taunt"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_FrontierJustice.Single"
-				"sound_burst"	"Weapon_FrontierJustice.SingleCrit"
-			}			
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
-
-		"weapon_gatling_gun"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_minigun"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Minigun"
-			"item_name"	"#TF_GatlingGun"
-			"item_slot"	"primary"
-			"item_logname"	"brass_beast"
-			"item_iconname"	"brass_beast"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_gatling_gun/c_gatling_gun"
-			"model_player"	"models/workshop/weapons/c_models/c_gatling_gun/c_gatling_gun.mdl"
-			"attach_to_hands"	"1"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"damage bonus"	"1.20"
-				"minigun spinup time increased"	"1.5"
-				"aiming movespeed decreased"	"0.4"
-				"spunup_damage_resistance"	"0.80"
-			}
-			"visuals"
-			{
-				"sound_reload"	"Weapon_Gatling.Reload"
-				"sound_empty"	"Weapon_Gatling.ClipEmpty"
-				"sound_double_shot"	"Weapon_Gatling.Fire"
-				"sound_special1"	"Weapon_Gatling.WindUp"
-				"sound_special2"	"Weapon_Gatling.WindDown"
-				"sound_special3"	"Weapon_Gatling.Spin"
-				"sound_burst"	"Weapon_Gatling.FireCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
 		"weapon_grenade_launcher"
 		{
@@ -8094,123 +7260,8 @@
 			"mouse_pressed_sound" "ui/item_boxing_gloves_pickup.wav"
 		}
 
-		"weapon_gunboats"
-		{
-			"enabled"		"1"
-			"item_class"		"tf_wearable"
-			"loadondemand" "1"
-			"show_in_armory"	"1"
-			"item_type_name" 	"#TF_Wearable_Boots"
-			"item_name"		"#TF_Unique_Blast_Boots"
-			"item_slot"		"secondary"
-			"equip_region"	"feet"
-			"anim_slot"		"FORCE_NOT_USED"
-			"propername"	"1"
-			"image_inventory"	"backpack/weapons/c_models/c_rocketboots_soldier"
-			"model_player"		"models/weapons/c_models/c_rocketboots_soldier.mdl"
-			"act_as_wearable" "1"
-			"used_by_classes"
-			{
-				"soldier"	"1"
-			}
-			"static_attrs"
-			{
-				"rocket jump damage reduction"	"0.4"
-				"allowed in medieval mode"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-		}
 
- 		"weapon_guillotine"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_cleaver"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Cleaver"
-			"item_name"	"#TF_SD_Cleaver"
-			"item_logname"	"guillotine"
-			"item_iconname"	"guillotine"
-			"item_slot"	"secondary"
-			"anim_slot"	"item1"
-			"propername"	"1"
-			"attach_to_hands"	"1"
-			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_sd_cleaver/c_sd_cleaver"
-			"model_player"	"models/workshop_partner/weapons/c_models/c_sd_cleaver/c_sd_cleaver.mdl"
-			"used_by_classes"
-			{
-				"scout"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -8"
-				"cleaver description"	"1"
-				"crit mod disabled"	"0"
-				"allowed in medieval mode"	"1"
-			}
-			"visuals"
-			{
-				"sound_deploy"		"Cleaver.Draw"
-				"sound_single_shot"	"Cleaver.Single"
 
-				"styles"
-				{
-					"0"
-					{
-						"skin"	"0"
-						"name"	"#TF_SD_Cleaver_Style0"
-					}
-					"1"
-					{
-						"skin"	"1"
-						"name"	"#TF_SD_Cleaver_Style1"
-					}
-				}
-				"animation_replacement"
-				{
-					"ACT_VM_IDLE"						"ACT_ITEM3_VM_IDLE"
-					"ACT_VM_DRAW"						"ACT_ITEM3_VM_DRAW"
-					"ACT_VM_PRIMARYATTACK"				"ACT_ITEM3_VM_THROW"
-					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_SECONDARY_ALT1_VM_INSPECT_START"
-					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_SECONDARY_ALT1_VM_INSPECT_IDLE"
-					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_SECONDARY_ALT1_VM_INSPECT_END"
-
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-		}
-
-		"weapon_holymackerel"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_bat_fish"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Fish"
-			"item_name"	"#TF_TheHolyMackerel"
-			"item_description"	"#TF_TheHolyMackerel_Desc"
-			"item_slot"	"melee"
-			"item_logname"	"holymackerel"
-			"item_iconname"	"holymackerel"
-			"propername"	"1"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "35"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_holymackerel/c_holymackerel"
-			"model_player"	"models/workshop/weapons/c_models/c_holymackerel/c_holymackerel.mdl"
-			"used_by_classes"
-			{
-				"scout"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 0 -7"
-				"weapon_stattrak_module_scale"			"0.455"
-			}
-			"visuals"
-			{
-				"sound_melee_hit"	"Weapon_HolyMackerel.HitFlesh"
-				"sound_melee_hit_world"	"Weapon_HolyMackerel.HitWorld"
-			}
-			"mouse_pressed_sound"	"ui/item_gooey_pickup.wav"
-		}
 
 		"weapon_huntsman"
 		{
@@ -8283,37 +7334,6 @@
 			"mouse_pressed_sound"	"ui/item_watch_pickup.wav"
 		}
 
-		"weapon_jag"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_wrench"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Wrench"
-			"item_name"	"#TF_Jag"
-			"item_slot"	"melee"
-			"propername"	"1"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "45"
-			"item_logname"	"wrench_jag"
-			"item_iconname"	"wrench_jag"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_jag/c_jag"
-			"model_player"	"models/workshop/weapons/c_models/c_jag/c_jag.mdl"
-			"used_by_classes"
-			{
-				"engineer"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"			"10 -2 -9"	
-				"weapon_stattrak_module_scale"		"0.756"			
-				"Construction rate increased"	"1.3"
-				"fire rate bonus"	"0.85"
-				"Repair rate decreased"	"0.80"
-				"damage penalty"	"0.75"
-				"dmg penalty vs buildings"	"0.67"
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-		}
 
 		"weapon_jarate"
 		{
@@ -8384,159 +7404,8 @@
 			"particle_suffix"		"knife"
 		}
 
-		"weapon_kritzkrieg"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_medigun"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Medigun"
-			"item_name"	"#TF_Unique_Achievement_Medigun1"
-			"item_slot"	"secondary"
-			"equip_region"	"medigun_backpack"
-			"image_inventory"	"backpack/weapons/c_models/c_overhealer/c_overhealer"
-			"model_player"	"models/weapons/c_models/c_medigun/c_medigun.mdl"
-			"attach_to_hands"	"1"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"medic"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"medigun charge is crit boost"	"1"
-				"ubercharge rate bonus"	"1.25"
-				"special taunt"	"1"
-			}
-			"visuals_red"
-			{
-				"attached_models"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_overhealer/c_overhealer.mdl"
-					}
-				}
-				"custom_particlesystem"
-				{
-					"system"	"medicgun_beam_attrib_overheal_red"
-				}
-			}
-			"visuals_blu"
-			{
-				"attached_models"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_overhealer/c_overhealer.mdl"
-					}
-				}
-				"custom_particlesystem"
-				{
-					"system"	"medicgun_beam_attrib_overheal_blue"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_lochnload"
-		{
-			"enabled"		"1"
-			"item_class"		"tf_weapon_grenadelauncher"
-			"show_in_armory"	"1"
-			"item_logname"	"loch_n_load"
-			"item_iconname"	"loch_n_load"
-			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
-			"item_name"		"#TF_LochNLoad"
-			"item_slot"		"primary"
-			"anim_slot"		"secondary"
-			"propername"		"1"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "55"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_lochnload/c_lochnload"
-			"model_player"	"models/workshop/weapons/c_models/c_lochnload/c_lochnload.mdl"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"clip size penalty"	"0.75"
-				"dmg bonus vs buildings"	"1.2"
-				"Projectile speed increased"	"1.25"
-				"Blast radius decreased"	"0.75"
-				"sticky air burst mode"	"2"
-				"grenade no spin"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_LochnLoad.Single"
-				"sound_burst"			"Weapon_LochnLoad.SingleCrit"
-				"animation_replacement"
-				{
-					"ACT_RELOAD_START"		"ACT_PRIMARY_RELOAD_START_2"
-					"ACT_VM_RELOAD"			"ACT_PRIMARY_VM_RELOAD_2"
-					"ACT_RELOAD_FINISH"		"ACT_PRIMARY_RELOAD_FINISH_2"
 
-					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_PRIMARY_ALT1_VM_INSPECT_START"
-					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_PRIMARY_ALT1_VM_INSPECT_IDLE"
-					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_PRIMARY_ALT1_VM_INSPECT_END"
-				}
-			}
-		}
-
-		"weapon_long_heatmaker"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_minigun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Minigun"
-			"item_name"	"#TF_SD_Minigun"
-			"item_slot"	"primary"
-			"item_logname"	"long_heatmaker"
-			"item_iconname"	"long_heatmaker"
-			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_canton/c_canton"
-			"model_player"	"models/workshop_partner/weapons/c_models/c_canton/c_canton.mdl"
-			"attach_to_hands"	"1"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-			"visuals"
-			{
-				"sound_double_shot"	"Dragon_Minigun.Fire"
-				"sound_special1"	"Dragon_Minigun.WindUp"
-				"sound_special2"	"Dragon_Minigun.WindDown"
-				"sound_special3"	"Dragon_Minigun.Spin"
-				"sound_burst"		"Dragon_Minigun.FireCrit"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"ring of fire while aiming"	"12"
-				"uses ammo while aiming"	"4"
-				"damage penalty"	"0.9"
-				"damage bonus vs burning"	"1.25"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/workshop_partner/weapons/c_models/c_canton/c_canton_festivizer.mdl"
-					}
-				}
-			}
-		}
 
 		"weapon_sniperrifle_alt1"
 		{
@@ -8700,30 +7569,6 @@
 			"particle_suffix"		"minigun"
 		}
 
-		"weapon_pda"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_pda_engineer_build"
-			"item_name"	"#TF_Weapon_PDA_Engineer_Builder"
-			"item_type_name"	"#TF_Weapon_PDA_Engineer"
-			"item_slot"	"pda"
-			"attach_to_hands" "1"
-			"image_inventory"	"backpack/weapons/w_models/w_builder"
-			"model_player"	"models/weapons/c_models/c_builder/c_builder.mdl"
-			"used_by_classes"
-			{
-				"engineer"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-			"visuals"
-			{
-				"animation_replacement"
-				{
-					"ACT_VM_IDLE"	"ACT_ENGINEER_PDA2_VM_IDLE"
-					"ACT_VM_DRAW"	"ACT_ENGINEER_PDA2_VM_DRAW"
-				}
-			}
-		}
 
 		"weapon_pistol"
 		{
@@ -8752,205 +7597,10 @@
 			"particle_suffix"		"pistol"
 		}
 
-		"weapon_powerjack"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_fireaxe"
-			"item_logname"	"powerjack"
-			"item_iconname"	"powerjack"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_SledgeHammer"
-			"item_name"	"#TF_ThePowerjack"
-			"item_slot"	"melee"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_powerjack/c_powerjack"
-			"model_player"	"models/workshop/weapons/c_models/c_powerjack/c_powerjack.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "65"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 2 -9"
-				"weapon_stattrak_module_scale"			"0.6"
-				"heal on kill"	"25"
-				"move speed bonus"	"1.15"
-				"dmg taken increased"	"1.2"
-				"provide on active"	"1"
-			}
-			"visuals"
-			{
-				"sound_melee_hit"	"Weapon_Machete.HitFlesh"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_quadball"
-		{
-			"enabled"	"1"
-			"item_class"		"tf_weapon_grenadelauncher"
-			"show_in_armory"	"1"
-			"item_logname"	"iron_bomber"
-			"item_iconname"	"iron_bomber"
-			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
-			"item_name"		"#TF_Weapon_Iron_bomber"
-			"item_slot"		"primary"
-			"anim_slot"		"secondary"
-			"propername"		"1"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "55"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_quadball/c_quadball"
-			"model_player"	"models/workshop/weapons/c_models/c_quadball/c_quadball.mdl"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 0 -10"				
-				"Blast radius decreased"	"0.85"
-				"grenade no bounce"	"1"
-				"custom projectile model"	"models/workshop/weapons/c_models/c_quadball/w_quadball_grenade.mdl"
-				"fuse bonus"	"0.7"
-			}
-			"visuals"
-			{
-				"sound_single_shot"		"Weapon_TackyGrenadier.Single"
-				"sound_burst"			"Weapon_TackyGrenadier.SingleCrit"
-				"sound_special1"		"Weapon_Airstrike.Explosion"
-				"animation_replacement"
-				{
-					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_PRIMARY_ALT1_VM_INSPECT_START"
-					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_PRIMARY_ALT1_VM_INSPECT_IDLE"
-					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_PRIMARY_ALT1_VM_INSPECT_END"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_red_tape_recorder"
-		{
-			"enabled"	"0"
-			"item_class"	"tf_weapon_sapper"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Spy_Sapper"
-			"item_name"	"#TF_SD_Sapper"
-			"item_slot"	"building"
-			"item_logname"	"recorder"
-			"item_iconname"	"recorder"
-			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_sd_sapper/c_sd_sapper"
-			"inspect_panel_dist" 			"25"
-			"anim_slot"	"building"
-			"attach_to_hands"	"0"
-			"propername"	"1"
-			"attach_to_hands"	"1"
-			"model_player"	"models/workshop_partner/weapons/c_models/c_sd_sapper/c_sd_sapper.mdl"
-			"used_by_classes"
-			{
-				"spy"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"5 -2 -4"
-				"sapper degenerates buildings"	"0.5"
-				"sapper damage penalty"	"0.0"
-			}
-			"visuals"
-			{
-				"animation_replacement"
-				{
-					"ACT_VM_DRAW"			"ACT_ITEM3_VM_DRAW"
-					"ACT_VM_DRAW_DEPLOYED"	"ACT_ITEM3_VM_DRAW"
-					"ACT_VM_IDLE"			"ACT_ITEM3_VM_IDLE"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-		}
 
-		"weapon_rescue_ranger"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_shotgun_building_rescue"
-			"show_in_armory"	"1"
-			"item_logname"	"rescue_ranger"
-			"item_iconname"	"rescue_ranger"
-			"item_type_name"	"#TF_Weapon_Shotgun"
-			"item_name"	"#TF_Weapon_Shotgun_Building_Rescue"
-			"item_slot"	"primary"
-			"propername"	"1"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "45"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_tele_shotgun/c_tele_shotgun"
-			"model_player"	"models/workshop/weapons/c_models/c_tele_shotgun/c_tele_shotgun.mdl"
-			"used_by_classes"
-			{
-				"engineer"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"			"10 0 -10"
-				"weapon_stattrak_module_scale"		"0.608"
-				"engineer building teleporting pickup"	"100"
-				"arrow heals buildings"	"60"
-				"override projectile type"	"18"
-				"mark for death on building pickup"	"1"
-				"maxammo primary reduced"	"0.5"
-				"clip size penalty"	"0.66"
-				"repair health to metal ratio DISPLAY ONLY"	"4"
-			}
-			"visuals"
-			{
-				"attached_models"
-				{
-					"0"
-					{
-						"model"	"models/workshop/weapons/c_models/c_tele_shotgun/c_tele_shotgun_screen.mdl"
-					}
-				}
-				"sound_single_shot"	"Weapon_RescueRanger.Single"
-				"sound_burst"    "Weapon_RescueRanger.SingleCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_reserve_shooter"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_shotgun"
-			"item_type_name"	"#TF_Weapon_Shotgun"
-			"item_name"	"#TF_ReserveShooter"
-			"item_slot"	"secondary"
-			"item_logname"	"reserve_shooter"
-			"item_iconname"	"reserve_shooter"
-			"show_in_armory"	"1"
-			"propername"	"1"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "45"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_reserve_shooter/c_reserve_shooter"
-			"used_by_classes"
-			{
-				"soldier"	"1"
-				"pyro"		"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"weapon_stattrak_module_scale"				"0.608"				
-				"clip size penalty"	"0.66"
-				"mod mini-crit airborne"	"1"
-				"single wep deploy time decreased"	"0.80"
-				"special taunt"	"1"
-			}
-			"model_player"	"models/workshop/weapons/c_models/c_reserve_shooter/c_reserve_shooter.mdl"
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_Reserve_Shooter.Single"
-				"sound_burst"		"Weapon_Reserve_Shooter.SingleCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
 		"weapon_revolver"
 		{
@@ -9008,40 +7658,6 @@
 			"particle_suffix"		"rocketlauncher"
 		}
 
-		"weapon_russian_riot"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_shotgun"
-			"item_type_name"	"#TF_Weapon_Shotgun"
-			"item_logname" "family_business"
-			"item_iconname" "family_business"
-			"item_name"	"#TF_RussianRiot"
-			"item_slot"	"secondary"
-			"show_in_armory"	"1"
-			"propername"	"1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_russian_riot/c_russian_riot"
-			"model_player"	"models/workshop/weapons/c_models/c_russian_riot/c_russian_riot.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "45"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 0 -10"
-				"weapon_stattrak_module_scale"			"0.608"
-				"damage penalty"	"0.85"
-				"clip size bonus"	"1.33"
-				"fire rate bonus"	"0.85"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_FamilyBusiness.Single"
-				"sound_burst"	"Weapon_FamilyBusiness.SingleCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
 		"weapon_lunchbox"
 		{
@@ -9138,80 +7754,7 @@
 			"particle_suffix"		"scattergun"
 		}
 
-		"weapon_scimitar"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_club"
-			"item_logname"	"shahanshah"
-			"item_iconname"	"shahanshah"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Club"
-			"item_name"	"#TF_Shahanshah"
-			"item_slot"	"melee"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_scimitar/c_scimitar"
-			"model_player"	"models/workshop/weapons/c_models/c_scimitar/c_scimitar.mdl"
-			"attach_to_hands"	"1"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"sniper"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 0 -6"
-				"weapon_stattrak_module_scale"			"0.455"				
-				"dmg bonus while half dead"	"1.25"
-				"dmg penalty while half alive"	"0.75"
-			}
-			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
-		}
 
-		"weapon_scorch_shot"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_flaregun"
-			"item_logname"	"scorch_shot"
-			"item_iconname"	"scorch_shot"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Flaregun"
-			"item_name"	"#TF_ScorchShot"
-			"item_description"	"#TF_ScorchShot_Desc"
-			"item_slot"	"secondary"
-			"anim_slot"	"ITEM1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_scorch_shot/c_scorch_shot"
-			"model_player"	"models/workshop/weapons/c_models/c_scorch_shot/c_scorch_shot.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "30"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"				"10 0 -10"
-				"weapon_stattrak_module_scale"			"0.608"
-				"hidden secondary max ammo penalty"	"0.5"
-				"self dmg push force decreased"	"0.65"
-				"minicrit vs burning player"	"1"
-				"damage penalty"	"0.65"
-				"mod flaregun fires pellets with knockback"	"3"
-				"special taunt"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_ScorchShot.Single"
-				"sound_burst"		"Weapon_ScorchShot.SingleCrit"
-
-				"animation_replacement"
-				{
-					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_ITEM1_VM_INSPECT_START"
-					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_ITEM1_VM_INSPECT_IDLE"
-					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_ITEM1_VM_INSPECT_END"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
-		}
 
 		"weapon_scout_drink"
 		{
@@ -9251,66 +7794,6 @@
 			"mouse_pressed_sound"	"ui/item_soda_can_pickup.wav"
 		}
 
-		"weapon_shortstop"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_handgun_scout_primary"
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -11"
-				"weapon_stattrak_module_scale"				"0.66"
-
-				"provide on active"	"1"
-				"reload time increased hidden"	"1.5"
-				"disable fancy class select anim"	"1"
-				"damage force increase text"	"1"
-				"damage force increase hidden"	"1.2"
-				"airblast vulnerability multiplier hidden"	"1.2"
-			}
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Peppergun"
-			"item_description"	"#TF_TheShortstop_Desc"
-			"item_name"	"#TF_TheShortstop"
-			"item_slot"	"primary"
-			"anim_slot"	"secondary"
-			"item_logname"	"shortstop"
-			"item_iconname"	"shortstop"
-			"propername"	"1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_shortstop/c_shortstop"
-			"model_player"	"models/workshop/weapons/c_models/c_shortstop/c_shortstop.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "27"
-			"used_by_classes"
-			{
-				"scout"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_Short_Stop.Single"
-				"sound_burst"	"Weapon_Short_Stop.SingleCrit"
-				"sound_reload"		"Weapon_Short_Stop.Reload"
-				"muzzle_flash"	"muzzle_bignasty"
-				"tracer_effect"	"bullet_bignasty_tracer01"
-				"animation_replacement"
-				{
-					"ACT_VM_IDLE"	"ACT_SECONDARY_VM_IDLE_2"
-					"ACT_VM_DRAW"	"ACT_SECONDARY_VM_DRAW_2"
-					"ACT_VM_PRIMARYATTACK"	"ACT_SECONDARY_VM_PRIMARYATTACK_2"
-					"ACT_MP_ATTACK_STAND_SECONDARYFIRE" "ACT_MP_PUSH_STAND_SECONDARY"
-					"ACT_MP_ATTACK_CROUCH_SECONDARYFIRE""ACT_MP_PUSH_CROUCH_SECONDARY"
-					"ACT_MP_ATTACK_SWIM_SECONDARYFIRE"	"ACT_MP_PUSH_SWIM_SECONDARY"
-					"ACT_VM_RELOAD"	"ACT_SECONDARY_VM_RELOAD_2"
-					"ACT_MP_RELOAD_STAND"	"ACT_MP_RELOAD_STAND_SECONDARY_2"
-					"ACT_MP_RELOAD_CROUCH"	"ACT_MP_RELOAD_CROUCH_SECONDARY_2"
-					"ACT_MP_RELOAD_SWIM"	"ACT_MP_RELOAD_SWIM_SECONDARY_2"
-					"ACT_MP_RELOAD_AIRWALK"	"ACT_MP_RELOAD_AIRWALK_SECONDARY_2"
-					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_PRIMARY_ALT1_VM_INSPECT_START"
-					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_PRIMARY_ALT1_VM_INSPECT_IDLE"
-					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_PRIMARY_ALT1_VM_INSPECT_END"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
-		}
 
 		"weapon_shotgun"
 		{
@@ -9451,64 +7934,6 @@
 			"particle_suffix"		"sniperrifle"
 		}
 
-		"weapon_soda_popper"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_soda_popper"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Scattergun"
-			"item_name"	"#TF_SodaPopper"
-			"item_description"	"#TF_SodaPopper_Desc"
-			"item_logname"	"soda_popper"
-			"item_iconname"	"soda_popper"
-			"item_slot"	"primary"
-			"anim_slot"	"item2"
-			"propername"	"1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_soda_popper/c_soda_popper"
-			"model_player"	"models/workshop/weapons/c_models/c_soda_popper/c_soda_popper.mdl"
-			"attach_to_hands" "1"
-			"inspect_panel_dist" "34"
-			"used_by_classes"
-			{
-				"scout"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"weapon_stattrak_module_scale"				"0.5"
-				"Reload time decreased"	"0.75"
-				"fire rate bonus"	"0.5"
-				"clip size penalty"	"0.34"
-				"scattergun no reload single"	"1"
-				"hype on damage"	"1"
-				"disable fancy class select anim"	"1"
-			}
-			"visuals"
-			{
-				"animation_replacement"
-				{
-					"ACT_VM_IDLE"					"ACT_ITEM2_VM_IDLE"
-					"ACT_VM_DRAW"					"ACT_ITEM2_VM_DRAW"
-					"ACT_VM_HOLSTER"				"ACT_ITEM2_VM_HOLSTER"
-					"ACT_VM_PULLBACK"				"ACT_ITEM2_VM_PULLBACK"
-					"ACT_VM_PRIMARYATTACK"			"ACT_ITEM2_VM_PRIMARYATTACK"
-					"ACT_VM_SECONDARYATTACK"		"ACT_ITEM2_VM_SECONDARYATTACK"
-					"ACT_VM_RELOAD"					"ACT_ITEM2_VM_RELOAD"
-					"ACT_VM_DRYFIRE"				"ACT_ITEM2_VM_DRYFIRE"
-					"ACT_VM_IDLE_TO_LOWERED"		"ACT_ITEM2_VM_IDLE_TO_LOWERED"
-					"ACT_VM_IDLE_LOWERED"			"ACT_ITEM2_VM_IDLE_LOWERED"
-					"ACT_VM_LOWERED_TO_IDLE"		"ACT_ITEM2_VM_LOWERED_TO_IDLE"
-					"ACT_PRIMARY_VM_INSPECT_START"	"ACT_ITEM2_VM_INSPECT_START"
-					"ACT_PRIMARY_VM_INSPECT_IDLE"	"ACT_ITEM2_VM_INSPECT_IDLE"
-					"ACT_PRIMARY_VM_INSPECT_END"	"ACT_ITEM2_VM_INSPECT_END"
-				}
-				"sound_single_shot"	"Weapon_Soda_Popper.Single"
-				"sound_burst"	"Weapon_Soda_Popper.SingleCrit"
-				"muzzle_flash"	"muzzle_bignasty"
-				"tracer_effect"	"bullet_bignasty_tracer01"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
 		"weapon_stickybomb_launcher"
 		{
@@ -9559,202 +7984,10 @@
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 		}
 
-		"weapon_targe"
-		{
-			"enabled"		"1"
-			"item_class"		"tf_wearable_demoshield"
-			"show_in_armory"	"1"
-			"item_type_name" 	"#TF_Wearable_Shield"
-			"item_name"		"#TF_Unique_Achievement_Shield"
-			"item_description"	"#TF_Unique_Achievement_Shield_Desc"
-			"item_slot"		"secondary"
-			"equip_region"	"arms"
-			"anim_slot"		"FORCE_NOT_USED"
-			"propername"	"1"
-			"item_logname"	"demoshield"
-			"item_iconname"	"demoshield"
-			"image_inventory"	"backpack/weapons/c_models/c_targe/c_targe"
-			"inspect_panel_dist" 			"33"
-			"model_player"	"models/weapons/c_models/c_targe/c_targe.mdl"
-			"act_as_wearable" "1"
-			"attach_to_hands"	"0"
-			"attach_to_hands_vm_only"	"1"
-			"drop_type"	"drop"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-			"static_attrs"
-			{
-				"dmg taken from fire reduced"	"0.5"
-				"dmg taken from blast reduced"	"0.7"
-				"allowed in medieval mode"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
-		}
 
-		"weapon_tomislav"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_minigun"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Minigun"
-			"item_name"	"#TF_Tomislav"
-			"item_slot"	"primary"
-			"item_logname"	"tomislav"
-			"item_iconname"	"tomislav"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_tomislav/c_tomislav"
-			"model_player"	"models/workshop/weapons/c_models/c_tomislav/c_tomislav.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "88"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"minigun spinup time decreased"	"0.8"
-				"minigun no spin sounds"	"1"
-				"fire rate penalty"	"1.2"
-				"weapon spread bonus"	"0.8"
-			}
-			"visuals"
-			{
-				"sound_reload"	"Weapon_Gatling.Reload"
-				"sound_empty"	"Weapon_Tomislav.WindDown"
-				"sound_double_shot"	"Weapon_Tomislav.Fire"
-				"sound_burst"	"Weapon_Tomislav.FireCrit"
-				"sound_special1"	"Weapon_Tomislav.WindUp"
-				"sound_special2"	"Weapon_Tomislav.WindDown"
-				"styles"
-				{
-					"0"
-					{
-						"skin_red" "0"
-						"skin_blu" "1"
-						"selectable"	"0"
-					}
-					"1"
-					{
-						"skin_red"	"2"
-						"skin_blu"	"3"
-						"selectable"	"0"
-						"image_inventory"	"backpack/workshop/weapons/c_models/c_tomislav/c_tomislav_gold"
-					}
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_trenchgun"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_shotgun"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Shotgun"
-			"item_name"	"#TF_Weapon_PanicAttack"
-			"item_logname"	"panic_attack"
-			"item_iconname"	"panic_attack"
-			"item_slot"	"primary"
-			"propername"		"1"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "40"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_trenchgun/c_trenchgun"
-			"model_player"	"models/workshop/weapons/c_models/c_trenchgun/c_trenchgun.mdl"
-			"used_by_classes"
-			{
-				"engineer"	"primary"
-				"pyro" "secondary"
-				"soldier" "secondary"
-				"heavy" "secondary"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -11"
-				"weapon_stattrak_module_scale"				"0.608"				
-				"damage penalty"	"0.8"
-				"single wep deploy time decreased"	"0.5"
-				"mult_spread_scales_consecutive"	"1"
-				"bullets per shot bonus"	"1.5"
-				"fixed_shot_pattern"	"1"
-			}
-			"visuals"
-			{
-				"sound_single_shot"		"Weapon_BackShot_Shotty.Single"
-				"sound_burst"			"Weapon_BackShot_Shotty.SingleCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-		}
 
-		"weapon_ubersaw"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_bonesaw"
-			"item_logname"	"ubersaw"
-			"item_iconname"	"ubersaw"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Bonesaw"
-			"item_name"	"#TF_Unique_Achievement_Bonesaw1"
-			"item_slot"	"melee"
-			"image_inventory"	"backpack/weapons/c_models/c_ubersaw/c_ubersaw"
-			"model_player"	"models/weapons/c_models/c_ubersaw/c_ubersaw.mdl"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "42"
-			"propername"	"1"
-			"used_by_classes"
-			{
-				"medic"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 0 -12"
-				"weapon_stattrak_module_scale"		"0.608"
-				"add uber charge on hit"	"0.25"
-				"fire rate penalty"	"1.2"
-				"lunchbox adds minicrits"	"1"
-				"special taunt"	"1"
-			}
-			"visuals"
-			{
-				"sound_melee_hit"	"Weapon_UberSaw.HitFlesh"
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-		}
 
-		"weapon_winger_pistol"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_handgun_scout_secondary"
-			"item_type_name"	"#TF_Weapon_Pistol"
-			"item_logname" "the_winger"
-			"item_iconname" "the_winger"
-			"item_name"	"#TF_Winger"
-			"item_slot"	"secondary"
-			"attach_to_hands"	"1"
-			"inspect_panel_dist" "31"
-			"propername" "1"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_winger_pistol/c_winger_pistol"
-			"model_player"	"models/workshop/weapons/c_models/c_winger_pistol/c_winger_pistol.mdl"
-			"used_by_classes"
-			{
-				"scout"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"weapon_stattrak_module_scale"				"0.723"
-				"damage bonus"	"1.15"
-				"clip size penalty"	"0.4"
-				"increased jump height from weapon"	"1.25"
-			}
-			"visuals"
-			{
-				"sound_single_shot"	"Weapon_Winger.Single"
-				"sound_burst"	"Weapon_Winger.SingleCrit"
-			}
-			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
-		}
 
 		"weapon_wrangler"
 		{
@@ -9847,28 +8080,6 @@
 			"mouse_pressed_sound" 	"ui/item_hat_pickup.wav"
 		}
 
-		"ttg_maxgun"
-		{
-			"enabled"	"0"
-			"item_class"	"tf_weapon_pistol"
-			"prefab"	"weapon_pistol"
-			"show_in_armory"	"0"
-			"item_type_name"	"#TF_Weapon_Pistol"
-			"item_name"	"#TF_TTG_MaxGun"
-			"item_description"	"#TF_TTG_MaxGun_Desc"
-			"item_slot"	"secondary"
-			"item_logname"	"maxgun"
-			"item_iconname"	"maxgun"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_ttg_max_gun/c_ttg_max_gun"
-			"model_player"	"models/workshop/weapons/c_models/c_ttg_max_gun/c_ttg_max_gun.mdl"
-			"attach_to_hands"	"1"
-			"used_by_classes"
-			{
-				"scout"	"1"
-				"engineer"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
-		}
 
 		"ttg_glasses"
 		{
@@ -9924,59 +8135,7 @@
 			"mouse_pressed_sound"	"ui/item_hat_pickup.wav"
 		}
 
-		"ttg_watch"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_invis"
-			"prefab"	"weapon_invis"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Watch"
-			"item_name"	"#TF_TTG_Watch"
-			"item_slot"	"pda2"
-			"anim_slot"	"FORCE_NOT_USED"
-			"image_inventory"	"backpack/weapons/c_models/c_ttg_watch/c_ttg_watch"
-			"model_player"	"models/weapons/v_models/v_ttg_watch_spy.mdl"
-			"used_by_classes"
-			{
-				"spy"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_watch_pickup.wav"
-		}
 
-		"iron_curtain"
-		{
-			"enabled"	"1"
-			"item_class"	"tf_weapon_minigun"
-			"prefab"	"weapon_minigun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_Minigun"
-			"item_name"	"#TF_Iron_Curtain"
-			"item_slot"	"primary"
-			"item_logname"	"iron_curtain"
-			"item_iconname"	"iron_curtain"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_iron_curtain/c_iron_curtain"
-			"model_player"	"models/workshop/weapons/c_models/c_iron_curtain/c_iron_curtain.mdl"
-			"attach_to_hands"	"1"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/workshop/weapons/c_models/c_iron_curtain/c_iron_curtain_festivizer.mdl"
-					}
-				}
-			}
-		}
 
 		"paintkit_base"
 		{
@@ -10463,7 +8622,8 @@
 		"737"
 		{
 			"name"	"Upgradeable TF_WEAPON_PDA_ENGINEER_BUILD"
-			"prefab"	"weapon_pda weapon_script_tf_weapon_pda_engineer_build"
+			"prefab"	"weapon_script_tf_weapon_pda_engineer_build"
+			"enabled"	"1"
 			"item_class"	"tf_weapon_pda_engineer_build"
 			"item_name"	"#TF_Weapon_PDA_Engineer_Builder"
 			"item_type_name"	"#TF_Weapon_PDA_Engineer"
@@ -10479,7 +8639,7 @@
 			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"				
+				"min_viewmodel_offset"					"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
@@ -10557,13 +8717,47 @@
 		"35"
 		{
 			"name"	"The Kritzkrieg"
-			"prefab"	"weapon_kritzkrieg weapon_script_tf_weapon_medigun"
+			"prefab"	"weapon_script_tf_weapon_medigun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_medigun"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Medigun"
+			"item_name"	"#TF_Unique_Achievement_Medigun1"
+			"item_slot"	"secondary"
+			"equip_region"	"medigun_backpack"
+			"image_inventory"	"backpack/weapons/c_models/c_overhealer/c_overhealer"
+			"model_player"	"models/weapons/c_models/c_medigun/c_medigun.mdl"
+			"attach_to_hands"	"1"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"medic"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"10 0 -9"
+				"medigun charge is crit boost"	"1"
+				"ubercharge rate bonus"	"1.25"
+				"special taunt"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"tags"
 			{
 				"can_be_festivized"		"1"
 			}
 			"visuals_red"
 			{
+				"attached_models"
+				{
+					"0"
+					{
+						"model"	"models/weapons/c_models/c_overhealer/c_overhealer.mdl"
+					}
+				}
+				"custom_particlesystem"
+				{
+					"system"	"medicgun_beam_attrib_overheal_red"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -10574,6 +8768,17 @@
 			}
 			"visuals_blu"
 			{
+				"attached_models"
+				{
+					"0"
+					{
+						"model"	"models/weapons/c_models/c_overhealer/c_overhealer.mdl"
+					}
+				}
+				"custom_particlesystem"
+				{
+					"system"	"medicgun_beam_attrib_overheal_blue"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -10644,7 +8849,34 @@
 		"37"
 		{
 			"name"	"The Ubersaw"
-			"prefab"	"weapon_ubersaw paintkit_base weapon_script_tf_weapon_bonesaw"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_bonesaw"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_bonesaw"
+			"item_logname"	"ubersaw"
+			"item_iconname"	"ubersaw"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Bonesaw"
+			"item_name"	"#TF_Unique_Achievement_Bonesaw1"
+			"item_slot"	"melee"
+			"image_inventory"	"backpack/weapons/c_models/c_ubersaw/c_ubersaw"
+			"model_player"	"models/weapons/c_models/c_ubersaw/c_ubersaw.mdl"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "42"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"medic"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"10 0 -12"
+				"weapon_stattrak_module_scale"		"0.608"
+				"add uber charge on hit"	"0.25"
+				"fire rate penalty"	"1.2"
+				"lunchbox adds minicrits"	"1"
+				"special taunt"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"ubersaw"
 			"tags"
 			{
@@ -10652,6 +8884,7 @@
 			}
 			"visuals"
 			{
+				"sound_melee_hit"	"Weapon_UberSaw.HitFlesh"
 				"attached_models_festive"
 				{
 					"0"
@@ -10703,13 +8936,44 @@
 		"39"
 		{
 			"name"	"The Flare Gun"
-			"prefab"	"weapon_flaregun weapon_script_tf_weapon_flaregun"
+			"prefab"	"weapon_script_tf_weapon_flaregun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_flaregun"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Flaregun"
+			"item_name"	"#TF_Unique_Achievement_Flaregun"
+			"item_description"	"#TF_Unique_Achievement_Flaregun_desc"
+			"item_slot"	"secondary"
+			"anim_slot"	"ITEM1"
+			"image_inventory"	"backpack/weapons/c_models/c_flaregun_pyro/c_flaregun_pyro"
+			"inspect_panel_dist" "30"
+			"model_player"	"models/weapons/c_models/c_flaregun_pyro/c_flaregun_pyro.mdl"
+			"attach_to_hands"	"1"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"pyro"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"hidden secondary max ammo penalty"	"0.5"
+				"special taunt"	"1"
+				"crit_vs_burning_FLARES_DISPLAY_ONLY"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"tags"
 			{
 				"can_be_festivized"		"1"
 			}
 			"visuals"
 			{
+				"animation_replacement"
+				{
+					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_ITEM1_VM_INSPECT_START"
+					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_ITEM1_VM_INSPECT_IDLE"
+					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_ITEM1_VM_INSPECT_END"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -10722,7 +8986,8 @@
 		"40"
 		{
 			"name"	"The Backburner"
-			"prefab"	"weapon_backburner weapon_script_tf_weapon_flamethrower"
+			"prefab"	"weapon_baseflamethrower weapon_script_tf_weapon_flamethrower"
+			"enabled"	"1"
 			"item_class"	"tf_weapon_flamethrower"
 			"tags"
 			{
@@ -10744,7 +9009,10 @@
 			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 -3 -10"		
+				"airblast cost increased"				"2.5"
+				"mod flamethrower back crit"			"1"
+				"crit mod disabled hidden"				"0"
+				"min_viewmodel_offset"					"10 -3 -10"
 			}
 			"visuals"
 			{
@@ -10935,13 +9203,65 @@
 		"45"
 		{
 			"name"	"The Force-a-Nature"
-			"prefab"	"weapon_force_a_nature weapon_script_tf_weapon_scattergun"
+			"prefab"	"weapon_script_tf_weapon_scattergun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_scattergun"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Scattergun"
+			"item_name"	"#TF_Unique_Achievement_Scattergun_Double"
+			"item_description"	"#TF_Unique_Achievement_Scattergun_Double_desc"
+			"item_logname"	"force_a_nature"
+			"item_iconname"	"force_a_nature"
+			"item_slot"	"primary"
+			"anim_slot"	"item2"
+			"propername"	"1"
+			"image_inventory"	"backpack/weapons/c_models/c_double_barrel"
+			"model_player"	"models/weapons/c_models/c_double_barrel.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "38"
+			"used_by_classes"
+			{
+				"scout"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"scattergun has knockback"	"1"
+				"fire rate bonus"	"0.5"
+				"bullets per shot bonus"	"1.2"
+				"damage penalty"	"0.9"
+				"clip size penalty"	"0.34"
+				"scattergun no reload single"	"1"
+				"disable fancy class select anim"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"tags"
 			{
 				"can_be_festivized"		"1"
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_Scatter_Gun_Double.Single"
+				"sound_burst"	"Weapon_Scatter_Gun_Double.SingleCrit"
+				"muzzle_flash"	"muzzle_bignasty"
+				"tracer_effect"	"bullet_bignasty_tracer01"
+				"animation_replacement"
+				{
+					"ACT_VM_IDLE"						"ACT_ITEM2_VM_IDLE"
+					"ACT_VM_DRAW"						"ACT_ITEM2_VM_DRAW"
+					"ACT_VM_HOLSTER"					"ACT_ITEM2_VM_HOLSTER"
+					"ACT_VM_PULLBACK"					"ACT_ITEM2_VM_PULLBACK"
+					"ACT_VM_PRIMARYATTACK"				"ACT_ITEM2_VM_PRIMARYATTACK"
+					"ACT_VM_SECONDARYATTACK"			"ACT_ITEM2_VM_SECONDARYATTACK"
+					"ACT_VM_RELOAD"						"ACT_ITEM2_VM_RELOAD"
+					"ACT_VM_DRYFIRE"					"ACT_ITEM2_VM_DRYFIRE"
+					"ACT_VM_IDLE_TO_LOWERED"			"ACT_ITEM2_VM_IDLE_TO_LOWERED"
+					"ACT_VM_IDLE_LOWERED"				"ACT_ITEM2_VM_IDLE_LOWERED"
+					"ACT_VM_LOWERED_TO_IDLE"			"ACT_ITEM2_VM_LOWERED_TO_IDLE"
+					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_ITEM2_VM_INSPECT_START"
+					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_ITEM2_VM_INSPECT_IDLE"
+					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_ITEM2_VM_INSPECT_END"
+				}
 				"styles"
 				{
 					"0"
@@ -10970,7 +9290,8 @@
 		"46"
 		{
 			"name"	"Bonk! Atomic Punch"
-			"prefab"	"weapon_bonk weapon_script_tf_weapon_lunchbox_drink"
+			"prefab"	"weapon_scout_drink weapon_script_tf_weapon_lunchbox_drink"
+			"inspect_panel_dist" 			"20"
 			"item_name"	"#TF_Unique_Achievement_EnergyDrink"
 			"item_description" "#TF_Unique_Achievement_EnergyDrink_desc"
 			"image_inventory"	"backpack/weapons/c_models/c_energy_drink/c_energy_drink"
@@ -11313,13 +9634,42 @@
 		"61"
 		{
 			"name"	"The Ambassador"
-			"prefab"	"weapon_ambassador weapon_script_tf_weapon_revolver"
+			"prefab"	"weapon_script_tf_weapon_revolver"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_revolver"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Revolver"
+			"item_name"	"#TF_Unique_Achievement_Revolver"
+			"item_slot"	"secondary"
+			"propername"	"1"
+			"item_logname"	"ambassador"
+			"item_iconname"	"ambassador"
+			"image_inventory"	"backpack/weapons/c_models/c_ambassador/parts/c_ambassador_opt"
+			"model_player"	"models/weapons/c_models/c_ambassador/c_ambassador.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "32"
+			"used_by_classes"
+			{
+				"spy"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"10 0 -6"
+				"crit_dmg_falloff"			"1"
+				"revolver use hit locations"	"1"
+				"damage penalty"	"0.85"
+				"fire rate penalty"	"1.2"
+				"crit mod disabled"	"0"
+			}
+			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"tags"
 			{
 				"can_be_festivized"		"1"
 			}
 			"visuals"
 			{
+				"sound_single_shot" "Weapon_Ambassador.Single"
+				"sound_burst" "Weapon_Ambassador.SingleCrit"
 				"styles"
 				{
 					"0"
@@ -12252,7 +10602,44 @@
 		"129"
 		{
 			"name"	"The Buff Banner"
-			"prefab"	"weapon_buff_banner weapon_script_tf_weapon_buff_item"
+			"prefab"	"weapon_script_tf_weapon_buff_item"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_buff_item"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Battle_Banner"
+			"item_name"	"#TF_Unique_Achievement_SoldierBuff"
+			"item_description"	"#TF_Unique_Achievement_SoldierBuff_Desc"
+			"item_slot"	"secondary"
+			"equip_region"	"back"
+			"anim_slot"	"melee"
+			"propername"	"1"
+			"image_inventory"	"backpack/weapons/c_models/c_buffpack/c_buffpack"
+			"inspect_panel_dist" 			"35"
+			"model_player"	"models/weapons/c_models/c_bugle/c_bugle.mdl"
+			"attach_to_hands" "1"
+			"extra_wearable" "models/weapons/c_models/c_buffpack/c_buffpack.mdl"
+			"used_by_classes"
+			{
+				"soldier"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"10 -2 -5"
+				"mod soldier buff type"	"1"
+				"allowed in medieval mode"	"1"
+			}
+			"visuals"
+			{
+				"animation_replacement"
+				{
+					"ACT_MP_ATTACK_STAND_MELEE_SECONDARY"	"ACT_MP_ATTACK_STAND_ITEM1_SECONDARY"
+					"ACT_MP_ATTACK_CROUCH_MELEE_SECONDARY"	"ACT_MP_ATTACK_STAND_ITEM1_SECONDARY"
+					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_ITEM1_VM_INSPECT_START"
+					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_ITEM1_VM_INSPECT_IDLE"
+					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_ITEM1_VM_INSPECT_END"
+				}
+			}
+			"mouse_pressed_sound"	"ui/item_pack_pickup.wav"
 		}
 		"130"
 		{
@@ -12303,7 +10690,36 @@
 		"131"
 		{
 			"name"			"The Chargin' Targe"
-			"prefab"	"weapon_targe"
+			"enabled"		"1"
+			"item_class"		"tf_wearable_demoshield"
+			"show_in_armory"	"1"
+			"item_type_name" 	"#TF_Wearable_Shield"
+			"item_name"		"#TF_Unique_Achievement_Shield"
+			"item_description"	"#TF_Unique_Achievement_Shield_Desc"
+			"item_slot"		"secondary"
+			"equip_region"	"arms"
+			"anim_slot"		"FORCE_NOT_USED"
+			"propername"	"1"
+			"item_logname"	"demoshield"
+			"item_iconname"	"demoshield"
+			"image_inventory"	"backpack/weapons/c_models/c_targe/c_targe"
+			"inspect_panel_dist" 			"33"
+			"model_player"	"models/weapons/c_models/c_targe/c_targe.mdl"
+			"act_as_wearable" "1"
+			"attach_to_hands"	"0"
+			"attach_to_hands_vm_only"	"1"
+			"drop_type"	"drop"
+			"used_by_classes"
+			{
+				"demoman"	"1"
+			}
+			"static_attrs"
+			{
+				"dmg taken from fire reduced"	"0.5"
+				"dmg taken from blast reduced"	"0.7"
+				"allowed in medieval mode"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
 		"132"
 		{
@@ -12353,7 +10769,7 @@
 		"133"
 		{
 			"name"			"The Gunboats"
-			"prefab"	"weapon_gunboats"
+			"enabled"		"1"
 			"item_class"		"tf_wearable"
 			"loadondemand" "1"
 			"show_in_armory"	"1"
@@ -12633,13 +11049,37 @@
 		"141"
 		{
 			"name"	"The Frontier Justice"
-			"prefab"	"weapon_frontier_justice weapon_script_tf_weapon_sentry_revenge"
+			"prefab"	"weapon_script_tf_weapon_sentry_revenge"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_sentry_revenge"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Shotgun"
+			"item_name"	"#TF_Unique_Sentry_Shotgun"
+			"item_slot"	"primary"
+			"item_logname"	"frontier_justice"
+			"item_iconname"	"frontier_kill"
+			"image_inventory"	"backpack/weapons/c_models/c_frontierjustice/c_frontierjustice"
+			"model_player"	"models/weapons/c_models/c_frontierjustice/c_frontierjustice.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "60"
+			"used_by_classes"
+			{
+				"engineer"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"static_attrs"
 			{
+				"mod sentry killed revenge"	"1"
+				"lose revenge crits on death DISPLAY ONLY"	"1"
+				"crit mod disabled"	"0"
+				"clip size penalty"	"0.5"
+				"special taunt"	"1"
 				"min_viewmodel_offset"		"10 0 -9"
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_FrontierJustice.Single"
+				"sound_burst"	"Weapon_FrontierJustice.SingleCrit"
 				"styles"
 				{
 					"0"
@@ -13637,7 +12077,30 @@
 		"172"
 		{
 			"name"	"The Scotsman's Skullcutter"
-			"prefab"	"weapon_battleaxe paintkit_base weapon_script_tf_weapon_sword"
+			"prefab"	"weapon_sword paintkit_base weapon_script_tf_weapon_sword"
+			"item_logname"	"battleaxe"
+			"item_iconname"	"battleaxe"
+			"item_type_name"	"#TF_Weapon_Axe"
+			"item_name"	"#TF_Unique_BattleAxe"
+			"item_description"		"#TF_Unique_BattleAxe_desc"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_battleaxe/c_battleaxe"
+			"image_inventory_size_h"		"96"
+			"model_player"	"models/workshop/weapons/c_models/c_battleaxe/c_battleaxe.mdl"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"demoman"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"			"10 -3 -10"
+				"weapon_stattrak_module_scale"		"0.455"
+				"is_a_sword"	"72"
+				"provide on active"	"1"
+				"damage bonus"	"1.2"
+				"move speed penalty"	"0.85"
+			}
+			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"scotsmans_skullcutter"
 			"tags"
 			{
@@ -13645,6 +12108,12 @@
 			}
 			"visuals"
 			{
+				"sound_melee_miss"	"Weapon_Sword.Swing"
+				"sound_melee_hit"	"Weapon_Sword.HitFlesh"
+				"sound_melee_hit_world"	"Weapon_Sword.HitWorld"
+				"sound_burst"		"Weapon_Sword.SwingCrit"
+				"sound_special1"	"Sword.Hit"
+				"sound_special2"	"Sword.Idle"
 				"attached_models_festive"
 				{
 					"0"
@@ -14880,7 +13349,34 @@
 		"214"
 		{
 			"name"	"The Powerjack"
-			"prefab" "weapon_powerjack paintkit_base weapon_script_tf_weapon_fireaxe"
+			"prefab" "paintkit_base weapon_script_tf_weapon_fireaxe"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_fireaxe"
+			"item_logname"	"powerjack"
+			"item_iconname"	"powerjack"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_SledgeHammer"
+			"item_name"	"#TF_ThePowerjack"
+			"item_slot"	"melee"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_powerjack/c_powerjack"
+			"model_player"	"models/workshop/weapons/c_models/c_powerjack/c_powerjack.mdl"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "65"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"pyro"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 2 -9"
+				"weapon_stattrak_module_scale"			"0.6"
+				"heal on kill"	"25"
+				"move speed bonus"	"1.15"
+				"dmg taken increased"	"1.2"
+				"provide on active"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"powerjack"
 			"tags"
 			{
@@ -14888,6 +13384,7 @@
 			}
 			"visuals"
 			{
+				"sound_melee_hit"	"Weapon_Machete.HitFlesh"
 				"attached_models_festive"
 				{
 					"0"
@@ -14900,7 +13397,30 @@
 		"215"
 		{
 			"name"	"The Degreaser"
-			"prefab" "weapon_degreaser paintkit_base weapon_script_tf_weapon_flamethrower"
+			"prefab" "weapon_baseflamethrower paintkit_base weapon_script_tf_weapon_flamethrower"
+			"enabled"	"1"
+			"item_logname"	"degreaser"
+			"item_iconname"	"degreaser"
+			"show_in_armory"	"1"
+			"item_name"	"#TF_TheDegreaser"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_degreaser/c_degreaser"
+			"model_player"	"models/workshop/weapons/c_models/c_degreaser/c_degreaser.mdl"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "91"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"pyro"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"single wep deploy time decreased"		"0.4"
+				"switch from wep deploy time decreased"	"0.7"
+				"weapon burn dmg reduced"				"0.34"
+				"airblast cost increased"				"1.25"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"degreaser"
 			"tags"
 			{
@@ -14908,6 +13428,17 @@
 			}
 			"visuals"
 			{
+				"attached_models"
+				{
+					"0"
+					{
+						"model"	"models/workshop/weapons/c_models/c_degreaser/c_degreaser_pilotlight.mdl"
+					}
+				}
+				"sound_single_shot"	"Weapon_Degreaser.FireStart"
+				"sound_special1"	"Weapon_Degreaser.FireLoop"
+				"sound_burst"	"Weapon_Degreaser.FireLoopCrit"
+				"sound_special3"	"Weapon_Degreaser.FireEnd"
 				"attached_models_festive"
 				{
 					"0"
@@ -14985,7 +13516,38 @@
 		"220"
 		{
 			"name"	"The Shortstop"
-			"prefab" "weapon_shortstop paintkit_base weapon_script_tf_weapon_handgun_scout_primary"
+			"prefab" "paintkit_base weapon_script_tf_weapon_handgun_scout_primary"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_handgun_scout_primary"
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -11"
+				"weapon_stattrak_module_scale"				"0.66"
+				"provide on active"	"1"
+				"reload time increased hidden"	"1.5"
+				"disable fancy class select anim"	"1"
+				"damage force increase text"	"1"
+				"damage force increase hidden"	"1.2"
+				"airblast vulnerability multiplier hidden"	"1.2"
+			}
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Peppergun"
+			"item_description"	"#TF_TheShortstop_Desc"
+			"item_name"	"#TF_TheShortstop"
+			"item_slot"	"primary"
+			"anim_slot"	"secondary"
+			"item_logname"	"shortstop"
+			"item_iconname"	"shortstop"
+			"propername"	"1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_shortstop/c_shortstop"
+			"model_player"	"models/workshop/weapons/c_models/c_shortstop/c_shortstop.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "27"
+			"used_by_classes"
+			{
+				"scout"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"shortstop"
 			"tags"
 			{
@@ -14993,6 +13555,28 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_Short_Stop.Single"
+				"sound_burst"	"Weapon_Short_Stop.SingleCrit"
+				"sound_reload"		"Weapon_Short_Stop.Reload"
+				"muzzle_flash"	"muzzle_bignasty"
+				"tracer_effect"	"bullet_bignasty_tracer01"
+				"animation_replacement"
+				{
+					"ACT_VM_IDLE"	"ACT_SECONDARY_VM_IDLE_2"
+					"ACT_VM_DRAW"	"ACT_SECONDARY_VM_DRAW_2"
+					"ACT_VM_PRIMARYATTACK"	"ACT_SECONDARY_VM_PRIMARYATTACK_2"
+					"ACT_MP_ATTACK_STAND_SECONDARYFIRE" "ACT_MP_PUSH_STAND_SECONDARY"
+					"ACT_MP_ATTACK_CROUCH_SECONDARYFIRE""ACT_MP_PUSH_CROUCH_SECONDARY"
+					"ACT_MP_ATTACK_SWIM_SECONDARYFIRE"	"ACT_MP_PUSH_SWIM_SECONDARY"
+					"ACT_VM_RELOAD"	"ACT_SECONDARY_VM_RELOAD_2"
+					"ACT_MP_RELOAD_STAND"	"ACT_MP_RELOAD_STAND_SECONDARY_2"
+					"ACT_MP_RELOAD_CROUCH"	"ACT_MP_RELOAD_CROUCH_SECONDARY_2"
+					"ACT_MP_RELOAD_SWIM"	"ACT_MP_RELOAD_SWIM_SECONDARY_2"
+					"ACT_MP_RELOAD_AIRWALK"	"ACT_MP_RELOAD_AIRWALK_SECONDARY_2"
+					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_PRIMARY_ALT1_VM_INSPECT_START"
+					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_PRIMARY_ALT1_VM_INSPECT_IDLE"
+					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_PRIMARY_ALT1_VM_INSPECT_END"
+				}
 				"styles"
 				{
 					"0"
@@ -15014,7 +13598,31 @@
 		"221"
 		{
 			"name"	"The Holy Mackerel"
-			"prefab"	"weapon_holymackerel paintkit_base weapon_script_tf_weapon_bat_fish"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_bat_fish"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_bat_fish"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Fish"
+			"item_name"	"#TF_TheHolyMackerel"
+			"item_description"	"#TF_TheHolyMackerel_Desc"
+			"item_slot"	"melee"
+			"item_logname"	"holymackerel"
+			"item_iconname"	"holymackerel"
+			"propername"	"1"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "35"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_holymackerel/c_holymackerel"
+			"model_player"	"models/workshop/weapons/c_models/c_holymackerel/c_holymackerel.mdl"
+			"used_by_classes"
+			{
+				"scout"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 0 -7"
+				"weapon_stattrak_module_scale"			"0.455"
+			}
+			"mouse_pressed_sound"	"ui/item_gooey_pickup.wav"
 			"particle_suffix"	"holy_mackerel"
 			"tags"
 			{
@@ -15022,6 +13630,8 @@
 			}
 			"visuals"
 			{
+				"sound_melee_hit"	"Weapon_HolyMackerel.HitFlesh"
+				"sound_melee_hit_world"	"Weapon_HolyMackerel.HitWorld"
 				"attached_models_festive"
 				{
 					"0"
@@ -15231,7 +13841,32 @@
 		"228"
 		{
 			"name"	"The Black Box"
-			"prefab" "weapon_blackbox paintkit_base weapon_script_tf_weapon_rocketlauncher"
+			"prefab" "paintkit_base weapon_script_tf_weapon_rocketlauncher"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_rocketlauncher"
+			"item_logname"	"blackbox"
+			"item_iconname"	"blackbox"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_RocketLauncher"
+			"item_name"	"#TF_TheBlackBox"
+			"item_slot"	"primary"
+			"propername"	"1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_blackbox/c_blackbox"
+			"model_player"	"models/workshop/weapons/c_models/c_blackbox/c_blackbox.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "55"
+			"used_by_classes"
+			{
+				"soldier"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"12 -4 -8"
+				"health on radius damage"	"20"
+				"clip size penalty"	"0.75"
+				"disable fancy class select anim"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"black_box"
 			"tags"
 			{
@@ -15239,6 +13874,40 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_RPG_BlackBox.Single"
+				"sound_burst"		"Weapon_RPG_BlackBox.SingleCrit"
+				"sound_special1"	"Weapon_RPG_BlackBox.Explode"
+				"animation_replacement"
+				{
+					"ACT_VM_RELOAD"	"ACT_PRIMARY_VM_RELOAD_2"
+					"ACT_RELOAD_START"	"ACT_PRIMARY_RELOAD_START_2"
+					"ACT_RELOAD_FINISH"	"ACT_PRIMARY_RELOAD_FINISH_2"
+					"ACT_MP_RELOAD_STAND"	"ACT_MP_RELOAD_STAND_PRIMARY_2"
+					"ACT_MP_RELOAD_STAND_LOOP"	"ACT_MP_RELOAD_STAND_PRIMARY_2"
+					"ACT_MP_RELOAD_STAND_END"	"ACT_MP_RELOAD_STAND_PRIMARY_END_2"
+					"ACT_MP_RELOAD_CROUCH"	"ACT_MP_RELOAD_CROUCH_PRIMARY_2"
+					"ACT_MP_RELOAD_CROUCH_END"	"ACT_MP_RELOAD_CROUCH_PRIMARY_END_2"
+					"ACT_MP_RELOAD_CROUCH_LOOP"	"ACT_MP_RELOAD_CROUCH_PRIMARY_LOOP_2"
+					"ACT_MP_RELOAD_AIRWALK"	"ACT_MP_RELOAD_AIRWALK_PRIMARY_2"
+					"ACT_MP_RELOAD_AIRWALK_END"	"ACT_MP_RELOAD_AIRWALK_PRIMARY_END_2"
+					"ACT_MP_RELOAD_AIRWALK_LOOP"	"ACT_MP_RELOAD_AIRWALK_PRIMARY_LOOP_2"
+				}
+				"styles"
+				{
+					"0"
+					{
+						"skin_red"	"0"
+						"skin_blu"	"1"
+						"selectable"	"0"
+					}
+					"1"
+					{
+						"skin_red"	"2"
+						"skin_blu"	"3"
+						"selectable"	"0"
+						"image_inventory"	"backpack/workshop/weapons/c_models/c_blackbox/c_blackbox_gold"
+					}
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -16965,7 +15634,25 @@
 		"294"
 		{
 			"name"	"TTG Max Pistol - Poker Night"
-			"prefab"	"ttg_maxgun weapon_script_tf_weapon_pistol"
+			"prefab"	"weapon_pistol weapon_script_tf_weapon_pistol"
+			"enabled"	"0"
+			"item_class"	"tf_weapon_pistol"
+			"show_in_armory"	"0"
+			"item_type_name"	"#TF_Weapon_Pistol"
+			"item_name"	"#TF_TTG_MaxGun"
+			"item_description"	"#TF_TTG_MaxGun_Desc"
+			"item_slot"	"secondary"
+			"item_logname"	"maxgun"
+			"item_iconname"	"maxgun"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_ttg_max_gun/c_ttg_max_gun"
+			"model_player"	"models/workshop/weapons/c_models/c_ttg_max_gun/c_ttg_max_gun.mdl"
+			"attach_to_hands"	"1"
+			"used_by_classes"
+			{
+				"scout"	"1"
+				"engineer"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"propername"	"1"
 		}
 		"295"
@@ -16981,13 +15668,57 @@
 		"297"
 		{
 			"name"	"TTG Watch"
-			"prefab"	"ttg_watch weapon_script_tf_weapon_invis"
+			"prefab"	"weapon_invis weapon_script_tf_weapon_invis"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_invis"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Watch"
+			"item_name"	"#TF_TTG_Watch"
+			"item_slot"	"pda2"
+			"anim_slot"	"FORCE_NOT_USED"
+			"image_inventory"	"backpack/weapons/c_models/c_ttg_watch/c_ttg_watch"
+			"model_player"	"models/weapons/v_models/v_ttg_watch_spy.mdl"
+			"used_by_classes"
+			{
+				"spy"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_watch_pickup.wav"
 			"propername"	"1"
 		}
 		"298"
 		{
 			"name"	"Iron Curtain"
-			"prefab"	"iron_curtain weapon_script_tf_weapon_minigun"
+			"prefab"	"weapon_minigun weapon_script_tf_weapon_minigun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_minigun"
+			"tags"
+			{
+				"can_be_festivized"		"1"
+			}
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Minigun"
+			"item_name"	"#TF_Iron_Curtain"
+			"item_slot"	"primary"
+			"item_logname"	"iron_curtain"
+			"item_iconname"	"iron_curtain"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_iron_curtain/c_iron_curtain"
+			"model_player"	"models/workshop/weapons/c_models/c_iron_curtain/c_iron_curtain.mdl"
+			"attach_to_hands"	"1"
+			"used_by_classes"
+			{
+				"heavy"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
+			"visuals"
+			{
+				"attached_models_festive"
+				{
+					"0"
+					{
+						"model"	"models/workshop/weapons/c_models/c_iron_curtain/c_iron_curtain_festivizer.mdl"
+					}
+				}
+			}
 		}
 		"299"
 		{
@@ -17085,7 +15816,35 @@
 		"304"
 		{
 			"name"			"The Amputator"
-			"prefab"		"weapon_amputator paintkit_base weapon_script_tf_weapon_bonesaw"
+			"prefab"		"paintkit_base weapon_script_tf_weapon_bonesaw"
+			"enabled"		"1"
+			"item_class"		"tf_weapon_bonesaw"
+			"item_logname"		"amputator"
+			"item_iconname"		"amputator"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Bonesaw"
+			"item_name"		"#TF_Amputator"
+			"item_slot"		"melee"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_amputator/c_amputator"
+			"model_player"		"models/workshop/weapons/c_models/c_amputator/c_amputator.mdl"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "42"
+			"propername"		"1"
+			"used_by_classes"
+			{
+				"medic"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"			"10 0 -12"
+				"weapon_stattrak_module_scale"		"0.608"
+				"provide on active"	"1"
+				"damage penalty"	"0.80"
+				"enables aoe heal"	"1"
+				"health regen"	"3"
+				"special taunt"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"amputator"
 			"tags"
 			{
@@ -17105,7 +15864,32 @@
 		"305"
 		{
 			"name"	"The Crusader's Crossbow"
-			"prefab" "weapon_crusaders_crossbow paintkit_base weapon_script_tf_weapon_crossbow"
+			"prefab" "paintkit_base weapon_script_tf_weapon_crossbow"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_crossbow"
+			"item_type_name"	"#TF_Weapon_Crossbow"
+			"item_name"	"#TF_CrusadersCrossbow"
+			"item_description"	"#TF_CrusadersCrossbow_desc"
+			"item_logname"	"crusaders_crossbow"
+			"item_iconname"	"crusaders_crossbow"
+			"item_slot"	"primary"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_crusaders_crossbow/c_crusaders_crossbow"
+			"model_player"	"models/workshop/weapons/c_models/c_crusaders_crossbow/c_crusaders_crossbow.mdl"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "42"
+			"used_by_classes"
+			{
+				"medic"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 0 -14"
+				"weapon_stattrak_module_scale"			"0.608"
+				"sniper no headshots"	"1"
+				"maxammo primary reduced"	"0.25"
+				"allowed in medieval mode"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"show_in_armory"	"1"
 			"particle_suffix"	"crusaders_crossbow"
 			"tags"
@@ -17114,6 +15898,8 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_CrusadersCrossbow.Single"
+				"sound_burst"	"Weapon_CrusadersCrossbow.SingleCrit"
 				"attached_models_festive"
 				{
 					"0"
@@ -17191,7 +15977,36 @@
 		"308"
 		{
 			"name"			"The Loch-n-Load"
-			"prefab" "weapon_lochnload paintkit_base weapon_script_tf_weapon_grenadelauncher"
+			"prefab" "paintkit_base weapon_script_tf_weapon_grenadelauncher"
+			"enabled"		"1"
+			"item_class"		"tf_weapon_grenadelauncher"
+			"show_in_armory"	"1"
+			"item_logname"	"loch_n_load"
+			"item_iconname"	"loch_n_load"
+			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
+			"item_name"		"#TF_LochNLoad"
+			"item_slot"		"primary"
+			"anim_slot"		"secondary"
+			"propername"		"1"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "55"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_lochnload/c_lochnload"
+			"model_player"	"models/workshop/weapons/c_models/c_lochnload/c_lochnload.mdl"
+			"used_by_classes"
+			{
+				"demoman"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"clip size penalty"	"0.75"
+				"dmg bonus vs buildings"	"1.2"
+				"Projectile speed increased"	"1.25"
+				"Blast radius decreased"	"0.75"
+				"sticky air burst mode"	"2"
+				"grenade no spin"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"loch_n_load"
 			"tags"
 			{
@@ -17199,6 +16014,17 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_LochnLoad.Single"
+				"sound_burst"			"Weapon_LochnLoad.SingleCrit"
+				"animation_replacement"
+				{
+					"ACT_RELOAD_START"		"ACT_PRIMARY_RELOAD_START_2"
+					"ACT_VM_RELOAD"			"ACT_PRIMARY_VM_RELOAD_2"
+					"ACT_RELOAD_FINISH"		"ACT_PRIMARY_RELOAD_FINISH_2"
+					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_PRIMARY_ALT1_VM_INSPECT_START"
+					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_PRIMARY_ALT1_VM_INSPECT_IDLE"
+					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_PRIMARY_ALT1_VM_INSPECT_END"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -17302,7 +16128,32 @@
 		"312"
 		{
 			"name"	"The Brass Beast"
-			"prefab"	"weapon_gatling_gun paintkit_base weapon_script_tf_weapon_minigun"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_minigun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_minigun"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Minigun"
+			"item_name"	"#TF_GatlingGun"
+			"item_slot"	"primary"
+			"item_logname"	"brass_beast"
+			"item_iconname"	"brass_beast"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_gatling_gun/c_gatling_gun"
+			"model_player"	"models/workshop/weapons/c_models/c_gatling_gun/c_gatling_gun.mdl"
+			"attach_to_hands"	"1"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"heavy"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"10 0 -9"
+				"damage bonus"	"1.20"
+				"minigun spinup time increased"	"1.5"
+				"aiming movespeed decreased"	"0.4"
+				"spunup_damage_resistance"	"0.80"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"brass_beast"
 			"tags"
 			{
@@ -17310,6 +16161,13 @@
 			}
 			"visuals"
 			{
+				"sound_reload"	"Weapon_Gatling.Reload"
+				"sound_empty"	"Weapon_Gatling.ClipEmpty"
+				"sound_double_shot"	"Weapon_Gatling.Fire"
+				"sound_special1"	"Weapon_Gatling.WindUp"
+				"sound_special2"	"Weapon_Gatling.WindDown"
+				"sound_special3"	"Weapon_Gatling.Spin"
+				"sound_burst"	"Weapon_Gatling.FireCrit"
 				"attached_models_festive"
 				{
 					"0"
@@ -17707,7 +16565,32 @@
 		"326"
 		{
 			"name"	"The Back Scratcher"
-			"prefab"	"weapon_back_scratcher paintkit_base weapon_script_tf_weapon_fireaxe"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_fireaxe"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_fireaxe"
+			"item_logname"	"back_scratcher"
+			"item_iconname"	"back_scratcher"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_GardenRake"
+			"item_name"	"#TF_BackScratcher"
+			"item_slot"	"melee"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_back_scratcher/c_back_scratcher"
+			"model_player"	"models/workshop/weapons/c_models/c_back_scratcher/c_back_scratcher.mdl"
+			"attach_to_hands"	"1"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"pyro"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"weapon_stattrak_module_scale"				"0.455"
+				"damage bonus"	"1.25"
+				"health from healers reduced"	"0.25"
+				"health from packs increased"	"1.5"
+			}
+			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"particle_suffix"	"back_scratcher"
 			"tags"
 			{
@@ -17727,7 +16610,31 @@
 		"327"
 		{
 			"name"	"The Claidheamohmor"
-			"prefab"	"weapon_claidheamohmor paintkit_base weapon_script_tf_weapon_sword"
+			"prefab"	"weapon_sword paintkit_base weapon_script_tf_weapon_sword"
+			"item_logname"	"claidheamohmor"
+			"item_iconname"	"claidheamohmor"
+			"item_name"	"#TF_Claidheamohmor"
+			"item_description"	"#TF_Claidheamohmor_Desc"
+			"propername"	"1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_claidheamohmor/c_claidheamohmor"
+			"model_player"	"models/workshop/weapons/c_models/c_claidheamohmor/c_claidheamohmor.mdl"
+			"used_by_classes"
+			{
+				"demoman"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 -3 -10"
+				"weapon_stattrak_module_scale"			"0.455"
+				"kill refills meter"	"0.25"
+				"is_a_sword"	"72"
+				"charge time increased"	"0.5"
+				"provide on active"	"1"
+				"dmg taken increased"	"1.15"
+				"crit mod disabled"	"0"
+				"special taunt"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"claidheamohmor"
 			"tags"
 			{
@@ -17735,6 +16642,12 @@
 			}
 			"visuals"
 			{
+				"sound_melee_miss"	"Weapon_Sword.Swing"
+				"sound_melee_hit"	"Weapon_Sword.HitFlesh"
+				"sound_melee_hit_world"	"Weapon_Sword.HitWorld"
+				"sound_burst"		"Weapon_Sword.SwingCrit"
+				"sound_special1"	"Sword.Hit"
+				"sound_special2"	"Sword.Idle"
 				"attached_models_festive"
 				{
 					"0"
@@ -17747,7 +16660,35 @@
 		"329"
 		{
 			"name"	"The Jag"
-			"prefab"	"weapon_jag paintkit_base weapon_script_tf_weapon_wrench"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_wrench"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_wrench"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Wrench"
+			"item_name"	"#TF_Jag"
+			"item_slot"	"melee"
+			"propername"	"1"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "45"
+			"item_logname"	"wrench_jag"
+			"item_iconname"	"wrench_jag"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_jag/c_jag"
+			"model_player"	"models/workshop/weapons/c_models/c_jag/c_jag.mdl"
+			"used_by_classes"
+			{
+				"engineer"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"			"10 -2 -9"
+				"weapon_stattrak_module_scale"		"0.756"
+				"Construction rate increased"	"1.3"
+				"fire rate bonus"	"0.85"
+				"Repair rate decreased"	"0.80"
+				"damage penalty"	"0.75"
+				"dmg penalty vs buildings"	"0.67"
+			}
+			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"jag"
 			"tags"
 			{
@@ -18452,7 +17393,38 @@
 		"351"
 		{
 			"name"	"The Detonator"
-			"prefab"	"weapon_detonator paintkit_base weapon_script_tf_weapon_flaregun"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_flaregun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_flaregun"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Flaregun"
+			"item_logname" "detonator"
+			"item_iconname" "detonator"
+			"item_name"		"#TF_Weapon_Flaregun_Detonator"
+			"item_description"	"#TF_Weapon_Flaregun_Detonator_Desc"
+			"item_slot"	"secondary"
+			"anim_slot"	"ITEM1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_detonator/c_detonator"
+			"model_player"	"models/workshop/weapons/c_models/c_detonator/c_detonator.mdl"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "40"
+			"propername"	"0"
+			"used_by_classes"
+			{
+				"pyro"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 0 -10"
+				"weapon_stattrak_module_scale"			"0.608"
+				"hidden secondary max ammo penalty"	"0.5"
+				"blast dmg to self increased"	"1.50"
+				"damage penalty"	"0.75"
+				"minicrit vs burning player"	"1"
+				"lunchbox adds minicrits"	"1"
+				"special taunt"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"detonator"
 			"tags"
 			{
@@ -18460,6 +17432,15 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_Detonator.Fire"
+				"sound_special1"	"Weapon_Detonator.Detonate"
+				"sound_special3"	"Weapon_Detonator.DetonateWorld"
+				"animation_replacement"
+				{
+					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_ITEM1_VM_INSPECT_START"
+					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_ITEM1_VM_INSPECT_IDLE"
+					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_ITEM1_VM_INSPECT_END"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -19494,7 +18475,31 @@
 		"401"
 		{
 			"name"	"The Shahanshah"
-			"prefab"	"weapon_scimitar paintkit_base weapon_script_tf_weapon_club"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_club"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_club"
+			"item_logname"	"shahanshah"
+			"item_iconname"	"shahanshah"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Club"
+			"item_name"	"#TF_Shahanshah"
+			"item_slot"	"melee"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_scimitar/c_scimitar"
+			"model_player"	"models/workshop/weapons/c_models/c_scimitar/c_scimitar.mdl"
+			"attach_to_hands"	"1"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"sniper"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 0 -6"
+				"weapon_stattrak_module_scale"			"0.455"
+				"dmg bonus while half dead"	"1.25"
+				"dmg penalty while half alive"	"0.75"
+			}
+			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
 			"particle_suffix"	"shahanshah"
 			"tags"
 			{
@@ -19514,7 +18519,31 @@
 		"402"
 		{
 			"name"	"The Bazaar Bargain"
-			"prefab"	"weapon_bazaar_sniper paintkit_base weapon_script_tf_weapon_sniperrifle_decap"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_sniperrifle_decap"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_sniperrifle_decap"
+			"item_logname"	"bazaar_bargain"
+			"item_iconname"	"bazaar_bargain"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_SniperRifle"
+			"item_name"	"#TF_BazaarBargain"
+			"item_description"	"#TF_BazaarBargain_Desc"
+			"item_slot"	"primary"
+			"propername"	"1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_bazaar_sniper/c_bazaar_sniper"
+			"model_player"	"models/workshop/weapons/c_models/c_bazaar_sniper/c_bazaar_sniper.mdl"
+			"attach_to_hands"	"1"
+			"used_by_classes"
+			{
+				"sniper"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"			"5 0 -8"
+				"weapon_stattrak_module_scale"		"0.676"
+				"mult sniper charge penalty DISPLAY ONLY"	"1.5"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"bazaar_bargain"
 			"tags"
 			{
@@ -19522,6 +18551,8 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_Bazaar_Bargain.Single"
+				"sound_burst"	"Weapon_Bazaar_Bargain.SingleCrit"
 				"attached_models_festive"
 				{
 					"0"
@@ -19561,7 +18592,32 @@
 		"404"
 		{
 			"name"	"The Persian Persuader"
-			"prefab"	"weapon_demo_sultan_sword paintkit_base weapon_script_tf_weapon_sword"
+			"prefab"	"weapon_sword paintkit_base weapon_script_tf_weapon_sword"
+			"item_name"	"#TF_PersianPersuader"
+			"item_description"	"#TF_PersianPersuader_Desc"
+			"item_logname"	"persian_persuader"
+			"item_iconname"	"persian_persuader"
+			"propername"	"1"
+			"image_inventory" "backpack/workshop/weapons/c_models/c_demo_sultan_sword/c_demo_sultan_sword"
+			"model_player"	"models/workshop/weapons/c_models/c_demo_sultan_sword/c_demo_sultan_sword.mdl"
+			"anim_slot" "MELEE_ALLCLASS"
+			"used_by_classes"
+			{
+				"demoman"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 -3 -10"
+				"weapon_stattrak_module_scale"			"0.455"
+				"is_a_sword"	"72"
+				"maxammo primary reduced"	"0.20"
+				"maxammo secondary reduced"	"0.20"
+				"ammo gives charge"	"1"
+				"charge meter on hit"	"0.20"
+				"crit mod disabled"	"0"
+				"special taunt"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"persian_persuader"
 			"tags"
 			{
@@ -19569,6 +18625,18 @@
 			}
 			"visuals"
 			{
+				"sound_melee_miss"	"Weapon_Sword.Swing"
+				"sound_melee_hit"	"Weapon_Sword.HitFlesh"
+				"sound_melee_hit_world"	"Weapon_Sword.HitWorld"
+				"sound_burst"		"Weapon_Sword.SwingCrit"
+				"sound_special1"	"Sword.Hit"
+				"sound_special2"	"Sword.Idle"
+				"animation_replacement"
+				{
+					"ACT_MELEE_VM_INSPECT_START"	"ACT_MELEE_ALLCLASS_VM_INSPECT_START"
+					"ACT_MELEE_VM_INSPECT_IDLE"		"ACT_MELEE_ALLCLASS_VM_INSPECT_IDLE"
+					"ACT_MELEE_VM_INSPECT_END"		"ACT_MELEE_ALLCLASS_VM_INSPECT_END"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -20011,7 +19079,35 @@
 		"415"
 		{
 			"name"	"The Reserve Shooter"
-			"prefab"	"weapon_reserve_shooter paintkit_base weapon_script_tf_weapon_shotgun"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_shotgun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_shotgun"
+			"item_type_name"	"#TF_Weapon_Shotgun"
+			"item_name"	"#TF_ReserveShooter"
+			"item_slot"	"secondary"
+			"item_logname"	"reserve_shooter"
+			"item_iconname"	"reserve_shooter"
+			"show_in_armory"	"1"
+			"propername"	"1"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "45"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_reserve_shooter/c_reserve_shooter"
+			"used_by_classes"
+			{
+				"soldier"	"1"
+				"pyro"		"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"weapon_stattrak_module_scale"				"0.608"
+				"clip size penalty"	"0.66"
+				"mod mini-crit airborne"	"1"
+				"single wep deploy time decreased"	"0.80"
+				"special taunt"	"1"
+			}
+			"model_player"	"models/workshop/weapons/c_models/c_reserve_shooter/c_reserve_shooter.mdl"
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"reserve_shooter"
 			"tags"
 			{
@@ -20019,6 +19115,8 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_Reserve_Shooter.Single"
+				"sound_burst"		"Weapon_Reserve_Shooter.SingleCrit"
 				"attached_models_festive"
 				{
 					"0"
@@ -20242,7 +19340,32 @@
 		"424"
 		{
 			"name"	"Tomislav"
-			"prefab" "weapon_tomislav paintkit_base weapon_script_tf_weapon_minigun"
+			"prefab" "paintkit_base weapon_script_tf_weapon_minigun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_minigun"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Minigun"
+			"item_name"	"#TF_Tomislav"
+			"item_slot"	"primary"
+			"item_logname"	"tomislav"
+			"item_iconname"	"tomislav"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_tomislav/c_tomislav"
+			"model_player"	"models/workshop/weapons/c_models/c_tomislav/c_tomislav.mdl"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "88"
+			"used_by_classes"
+			{
+				"heavy"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"10 0 -9"
+				"minigun spinup time decreased"	"0.8"
+				"minigun no spin sounds"	"1"
+				"fire rate penalty"	"1.2"
+				"weapon spread bonus"	"0.8"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"tomislav"
 			"tags"
 			{
@@ -20250,6 +19373,28 @@
 			}
 			"visuals"
 			{
+				"sound_reload"	"Weapon_Gatling.Reload"
+				"sound_empty"	"Weapon_Tomislav.WindDown"
+				"sound_double_shot"	"Weapon_Tomislav.Fire"
+				"sound_burst"	"Weapon_Tomislav.FireCrit"
+				"sound_special1"	"Weapon_Tomislav.WindUp"
+				"sound_special2"	"Weapon_Tomislav.WindDown"
+				"styles"
+				{
+					"0"
+					{
+						"skin_red" "0"
+						"skin_blu" "1"
+						"selectable"	"0"
+					}
+					"1"
+					{
+						"skin_red"	"2"
+						"skin_blu"	"3"
+						"selectable"	"0"
+						"image_inventory"	"backpack/workshop/weapons/c_models/c_tomislav/c_tomislav_gold"
+					}
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -20262,7 +19407,33 @@
 		"425"
 		{
 			"name"	"The Family Business"
-			"prefab"	"weapon_russian_riot paintkit_base weapon_script_tf_weapon_shotgun"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_shotgun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_shotgun"
+			"item_type_name"	"#TF_Weapon_Shotgun"
+			"item_logname" "family_business"
+			"item_iconname" "family_business"
+			"item_name"	"#TF_RussianRiot"
+			"item_slot"	"secondary"
+			"show_in_armory"	"1"
+			"propername"	"1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_russian_riot/c_russian_riot"
+			"model_player"	"models/workshop/weapons/c_models/c_russian_riot/c_russian_riot.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "45"
+			"used_by_classes"
+			{
+				"heavy"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 0 -10"
+				"weapon_stattrak_module_scale"			"0.608"
+				"damage penalty"	"0.85"
+				"clip size bonus"	"1.33"
+				"fire rate bonus"	"0.85"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"family_business"
 			"tags"
 			{
@@ -20270,6 +19441,8 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_FamilyBusiness.Single"
+				"sound_burst"	"Weapon_FamilyBusiness.SingleCrit"
 				"attached_models_festive"
 				{
 					"0"
@@ -20893,7 +20066,34 @@
 		"447"
 		{
 			"name"	"The Disciplinary Action"
-			"prefab" "weapon_disciplinary_action paintkit_base weapon_script_tf_weapon_shovel"
+			"prefab" "paintkit_base weapon_script_tf_weapon_shovel"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_shovel"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Riding_Crop"
+			"item_name"	"#TF_DisciplinaryAction"
+			"item_logname"	"disciplinary_action"
+			"item_iconname"	"disciplinary_action"
+			"item_slot"	"melee"
+			"propername"	"1"
+			"image_inventory" "backpack/workshop/weapons/c_models/c_riding_crop/c_riding_crop"
+			"model_player"	"models/workshop/weapons/c_models/c_riding_crop/c_riding_crop.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "50"
+			"used_by_classes"
+			{
+				"soldier"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 -5 -20"
+				"weapon_stattrak_module_scale"			"0.455"
+				"damage penalty"	"0.75"
+				"speed buff ally"	"1"
+				"melee range multiplier"	"1.7"
+				"melee bounds multiplier"	"1.55"
+			}
+			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"disciplinary_action"
 			"tags"
 			{
@@ -20901,6 +20101,10 @@
 			}
 			"visuals"
 			{
+				"sound_melee_miss"		"DisciplineDevice.Swing"
+				"sound_melee_hit"		"DisciplineDevice.Impact"
+				"sound_melee_hit_world"	"DisciplineDevice.HitWorld"
+				"sound_melee_burst"		"DisciplineDevice.ImpactCrit"
 				"attached_models_festive"
 				{
 					"0"
@@ -20913,7 +20117,38 @@
 		"448"
 		{
 			"name"	"The Soda Popper"
-			"prefab" "weapon_soda_popper paintkit_base weapon_script_tf_weapon_soda_popper"
+			"prefab" "paintkit_base weapon_script_tf_weapon_soda_popper"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_soda_popper"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Scattergun"
+			"item_name"	"#TF_SodaPopper"
+			"item_description"	"#TF_SodaPopper_Desc"
+			"item_logname"	"soda_popper"
+			"item_iconname"	"soda_popper"
+			"item_slot"	"primary"
+			"anim_slot"	"item2"
+			"propername"	"1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_soda_popper/c_soda_popper"
+			"model_player"	"models/workshop/weapons/c_models/c_soda_popper/c_soda_popper.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "34"
+			"used_by_classes"
+			{
+				"scout"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"weapon_stattrak_module_scale"				"0.5"
+				"Reload time decreased"	"0.75"
+				"fire rate bonus"	"0.5"
+				"clip size penalty"	"0.34"
+				"scattergun no reload single"	"1"
+				"hype on damage"	"1"
+				"disable fancy class select anim"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"soda_popper"
 			"tags"
 			{
@@ -20921,6 +20156,27 @@
 			}
 			"visuals"
 			{
+				"animation_replacement"
+				{
+					"ACT_VM_IDLE"					"ACT_ITEM2_VM_IDLE"
+					"ACT_VM_DRAW"					"ACT_ITEM2_VM_DRAW"
+					"ACT_VM_HOLSTER"				"ACT_ITEM2_VM_HOLSTER"
+					"ACT_VM_PULLBACK"				"ACT_ITEM2_VM_PULLBACK"
+					"ACT_VM_PRIMARYATTACK"			"ACT_ITEM2_VM_PRIMARYATTACK"
+					"ACT_VM_SECONDARYATTACK"		"ACT_ITEM2_VM_SECONDARYATTACK"
+					"ACT_VM_RELOAD"					"ACT_ITEM2_VM_RELOAD"
+					"ACT_VM_DRYFIRE"				"ACT_ITEM2_VM_DRYFIRE"
+					"ACT_VM_IDLE_TO_LOWERED"		"ACT_ITEM2_VM_IDLE_TO_LOWERED"
+					"ACT_VM_IDLE_LOWERED"			"ACT_ITEM2_VM_IDLE_LOWERED"
+					"ACT_VM_LOWERED_TO_IDLE"		"ACT_ITEM2_VM_LOWERED_TO_IDLE"
+					"ACT_PRIMARY_VM_INSPECT_START"	"ACT_ITEM2_VM_INSPECT_START"
+					"ACT_PRIMARY_VM_INSPECT_IDLE"	"ACT_ITEM2_VM_INSPECT_IDLE"
+					"ACT_PRIMARY_VM_INSPECT_END"	"ACT_ITEM2_VM_INSPECT_END"
+				}
+				"sound_single_shot"	"Weapon_Soda_Popper.Single"
+				"sound_burst"	"Weapon_Soda_Popper.SingleCrit"
+				"muzzle_flash"	"muzzle_bignasty"
+				"tracer_effect"	"bullet_bignasty_tracer01"
 				"attached_models_festive"
 				{
 					"0"
@@ -20942,7 +20198,32 @@
 		"449"
 		{
 			"name"	"The Winger"
-			"prefab"	"weapon_winger_pistol paintkit_base weapon_script_tf_weapon_handgun_scout_secondary"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_handgun_scout_secondary"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_handgun_scout_secondary"
+			"item_type_name"	"#TF_Weapon_Pistol"
+			"item_logname" "the_winger"
+			"item_iconname" "the_winger"
+			"item_name"	"#TF_Winger"
+			"item_slot"	"secondary"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "31"
+			"propername" "1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_winger_pistol/c_winger_pistol"
+			"model_player"	"models/workshop/weapons/c_models/c_winger_pistol/c_winger_pistol.mdl"
+			"used_by_classes"
+			{
+				"scout"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"weapon_stattrak_module_scale"				"0.723"
+				"damage bonus"	"1.15"
+				"clip size penalty"	"0.4"
+				"increased jump height from weapon"	"1.25"
+			}
+			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"show_in_armory"	"1"
 			"particle_suffix"	"winger"
 			"tags"
@@ -20951,6 +20232,8 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_Winger.Single"
+				"sound_burst"	"Weapon_Winger.SingleCrit"
 				"attached_models_festive"
 				{
 					"0"
@@ -27337,7 +26620,38 @@
 		"740"
 		{
 			"name"	"The Scorch Shot"
-			"prefab" "weapon_scorch_shot paintkit_base weapon_script_tf_weapon_flaregun"
+			"prefab" "paintkit_base weapon_script_tf_weapon_flaregun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_flaregun"
+			"item_logname"	"scorch_shot"
+			"item_iconname"	"scorch_shot"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Flaregun"
+			"item_name"	"#TF_ScorchShot"
+			"item_description"	"#TF_ScorchShot_Desc"
+			"item_slot"	"secondary"
+			"anim_slot"	"ITEM1"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_scorch_shot/c_scorch_shot"
+			"model_player"	"models/workshop/weapons/c_models/c_scorch_shot/c_scorch_shot.mdl"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "30"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"pyro"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"				"10 0 -10"
+				"weapon_stattrak_module_scale"			"0.608"
+				"hidden secondary max ammo penalty"	"0.5"
+				"self dmg push force decreased"	"0.65"
+				"minicrit vs burning player"	"1"
+				"damage penalty"	"0.65"
+				"mod flaregun fires pellets with knockback"	"3"
+				"special taunt"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"scorch_shot"
 			"tags"
 			{
@@ -27345,6 +26659,14 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"	"Weapon_ScorchShot.Single"
+				"sound_burst"		"Weapon_ScorchShot.SingleCrit"
+				"animation_replacement"
+				{
+					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_ITEM1_VM_INSPECT_START"
+					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_ITEM1_VM_INSPECT_IDLE"
+					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_ITEM1_VM_INSPECT_END"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -28748,24 +28070,196 @@
 		"810"
 		{
 			"name"	"The Red-Tape Recorder"
-			"prefab"		"weapon_red_tape_recorder weapon_script_tf_weapon_sapper"
+			"prefab"		"weapon_script_tf_weapon_sapper"
+			"enabled"	"0"
+			"item_class"	"tf_weapon_sapper"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Spy_Sapper"
+			"item_name"	"#TF_SD_Sapper"
+			"item_slot"	"building"
+			"item_logname"	"recorder"
+			"item_iconname"	"recorder"
+			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_sd_sapper/c_sd_sapper"
+			"inspect_panel_dist" 			"25"
+			"anim_slot"	"building"
+			"attach_to_hands"	"1"
+			"propername"	"1"
+			"model_player"	"models/workshop_partner/weapons/c_models/c_sd_sapper/c_sd_sapper.mdl"
+			"used_by_classes"
+			{
+				"spy"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"5 -2 -4"
+				"sapper degenerates buildings"	"0.5"
+				"sapper damage penalty"	"0.0"
+			}
+			"visuals"
+			{
+				"animation_replacement"
+				{
+					"ACT_VM_DRAW"			"ACT_ITEM3_VM_DRAW"
+					"ACT_VM_DRAW_DEPLOYED"	"ACT_ITEM3_VM_DRAW"
+					"ACT_VM_IDLE"			"ACT_ITEM3_VM_IDLE"
+				}
+			}
+			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
 		"811"
 		{
 			"name"	"The Huo Long Heatmaker"
-			"prefab"		"weapon_long_heatmaker weapon_script_tf_weapon_minigun"
+			"prefab"		"weapon_script_tf_weapon_minigun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_minigun"
+			"tags"
+			{
+				"can_be_festivized"		"1"
+			}
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Minigun"
+			"item_name"	"#TF_SD_Minigun"
+			"item_slot"	"primary"
+			"item_logname"	"long_heatmaker"
+			"item_iconname"	"long_heatmaker"
+			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_canton/c_canton"
+			"model_player"	"models/workshop_partner/weapons/c_models/c_canton/c_canton.mdl"
+			"attach_to_hands"	"1"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"heavy"	"1"
+			}
+			"visuals"
+			{
+				"sound_double_shot"	"Dragon_Minigun.Fire"
+				"sound_special1"	"Dragon_Minigun.WindUp"
+				"sound_special2"	"Dragon_Minigun.WindDown"
+				"sound_special3"	"Dragon_Minigun.Spin"
+				"sound_burst"		"Dragon_Minigun.FireCrit"
+				"attached_models_festive"
+				{
+					"0"
+					{
+						"model"	"models/workshop_partner/weapons/c_models/c_canton/c_canton_festivizer.mdl"
+					}
+				}
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"10 0 -9"
+				"ring of fire while aiming"	"12"
+				"uses ammo while aiming"	"4"
+				"damage penalty"	"0.9"
+				"damage bonus vs burning"	"1.25"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"inspect_panel_dist" "88"
 		}
- 		"812"
+		"812"
 		{
 			"name"	"The Flying Guillotine"
-			"prefab"		"weapon_guillotine weapon_script_tf_weapon_cleaver"
+			"prefab"		"weapon_script_tf_weapon_cleaver"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_cleaver"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Cleaver"
+			"item_name"	"#TF_SD_Cleaver"
+			"item_logname"	"guillotine"
+			"item_iconname"	"guillotine"
+			"item_slot"	"secondary"
+			"anim_slot"	"item1"
+			"propername"	"1"
+			"attach_to_hands"	"1"
+			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_sd_cleaver/c_sd_cleaver"
+			"model_player"	"models/workshop_partner/weapons/c_models/c_sd_cleaver/c_sd_cleaver.mdl"
+			"used_by_classes"
+			{
+				"scout"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -8"
+				"cleaver description"	"1"
+				"crit mod disabled"	"0"
+				"allowed in medieval mode"	"1"
+			}
+			"visuals"
+			{
+				"sound_deploy"		"Cleaver.Draw"
+				"sound_single_shot"	"Cleaver.Single"
+				"styles"
+				{
+					"0"
+					{
+						"skin"	"0"
+						"name"	"#TF_SD_Cleaver_Style0"
+					}
+					"1"
+					{
+						"skin"	"1"
+						"name"	"#TF_SD_Cleaver_Style1"
+					}
+				}
+				"animation_replacement"
+				{
+					"ACT_VM_IDLE"						"ACT_ITEM3_VM_IDLE"
+					"ACT_VM_DRAW"						"ACT_ITEM3_VM_DRAW"
+					"ACT_VM_PRIMARYATTACK"				"ACT_ITEM3_VM_THROW"
+					"ACT_SECONDARY_VM_INSPECT_START"	"ACT_SECONDARY_ALT1_VM_INSPECT_START"
+					"ACT_SECONDARY_VM_INSPECT_IDLE"		"ACT_SECONDARY_ALT1_VM_INSPECT_IDLE"
+					"ACT_SECONDARY_VM_INSPECT_END"		"ACT_SECONDARY_ALT1_VM_INSPECT_END"
+				}
+			}
+			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"inspect_panel_dist" 			"40"
 		}
- 		"813"
+		"813"
 		{
 			"name"	"The Neon Annihilator"
-			"prefab"		"weapon_annihilator weapon_script_tf_weapon_breakable_sign"
+			"prefab"		"weapon_script_tf_weapon_breakable_sign"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_breakable_sign"
+			"tags"
+			{
+				"can_be_festivized"		"1"
+			}
+			"item_logname"	"annihilator"
+			"item_iconname"	"annihilator"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Sign"
+			"item_name"	"#TF_SD_Sign"
+			"item_slot"	"melee"
+			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_sd_neonsign/c_sd_neonsign"
+			"model_player"	"models/workshop_partner/weapons/c_models/c_sd_neonsign/c_sd_neonsign.mdl"
+			"attach_to_hands"	"1"
+			"propername"	"1"
+			"used_by_classes"
+			{
+				"pyro"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -15"
+				"dmg penalty vs players"	"0.80"
+				"ragdolls plasma effect"	"1"
+				"crit vs wet players"	"1"
+				"damage applies to sappers"	"1"
+				"crit mod disabled"	"0"
+			}
+			"visuals"
+			{
+				"sound_melee_hit"	"Neon_Sign.ImpactFlesh"
+				"sound_melee_hit_world"	"Neon_Sign.ImpactWorld"
+				"attached_models_festive"
+				{
+					"0"
+					{
+						"model"	"models/workshop_partner/weapons/c_models/c_sd_neonsign/c_sd_neonsign_festivizer.mdl"
+					}
+				}
+			}
+			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"inspect_panel_dist" 	"95"
 		}
 		"814"
@@ -32128,7 +31622,36 @@
 		"996"
 		{
 			"name"			"The Loose Cannon"
-			"prefab"		"weapon_demo_cannon paintkit_base weapon_script_tf_weapon_cannon"
+			"prefab"		"paintkit_base weapon_script_tf_weapon_cannon"
+			"enabled"		"1"
+			"item_class"		"tf_weapon_cannon"
+			"show_in_armory"	"1"
+			"item_logname"	"loose_cannon"
+			"item_iconname"	"loose_cannon_explosion"
+			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
+			"item_name"		"#TF_Weapon_Cannon"
+			"item_description"		"#TF_Weapon_Cannon_desc"
+			"item_slot"		"primary"
+			"anim_slot"		"secondary"
+			"propername"		"1"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "50"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_demo_cannon/c_demo_cannon"
+			"model_player"	"models/workshop/weapons/c_models/c_demo_cannon/c_demo_cannon.mdl"
+			"used_by_classes"
+			{
+				"demoman"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -10"
+				"override projectile type"	"17"
+				"grenade launcher mortar mode"	"1"
+				"grenade not explode on impact"	"1"
+				"Projectile speed increased"	"1.2"
+				"cannonball push back"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix" 	"loose_cannon"
 			"tags"
 			{
@@ -32136,6 +31659,12 @@
 			}
 			"visuals"
 			{
+				"animation_replacement"
+				{
+					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_PRIMARY_ALT1_VM_INSPECT_START"
+					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_PRIMARY_ALT1_VM_INSPECT_IDLE"
+					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_PRIMARY_ALT1_VM_INSPECT_END"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -32148,7 +31677,37 @@
 		"997"
 		{
 			"name"	"The Rescue Ranger"
-			"prefab" "weapon_rescue_ranger paintkit_base weapon_script_tf_weapon_shotgun_building_rescue"
+			"prefab" "paintkit_base weapon_script_tf_weapon_shotgun_building_rescue"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_shotgun_building_rescue"
+			"show_in_armory"	"1"
+			"item_logname"	"rescue_ranger"
+			"item_iconname"	"rescue_ranger"
+			"item_type_name"	"#TF_Weapon_Shotgun"
+			"item_name"	"#TF_Weapon_Shotgun_Building_Rescue"
+			"item_slot"	"primary"
+			"propername"	"1"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "45"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_tele_shotgun/c_tele_shotgun"
+			"model_player"	"models/workshop/weapons/c_models/c_tele_shotgun/c_tele_shotgun.mdl"
+			"used_by_classes"
+			{
+				"engineer"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"			"10 0 -10"
+				"weapon_stattrak_module_scale"		"0.608"
+				"engineer building teleporting pickup"	"100"
+				"arrow heals buildings"	"60"
+				"override projectile type"	"18"
+				"mark for death on building pickup"	"1"
+				"maxammo primary reduced"	"0.5"
+				"clip size penalty"	"0.66"
+				"repair health to metal ratio DISPLAY ONLY"	"4"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"rescue_ranger"
 			"tags"
 			{
@@ -32156,6 +31715,15 @@
 			}
 			"visuals"
 			{
+				"attached_models"
+				{
+					"0"
+					{
+						"model"	"models/workshop/weapons/c_models/c_tele_shotgun/c_tele_shotgun_screen.mdl"
+					}
+				}
+				"sound_single_shot"	"Weapon_RescueRanger.Single"
+				"sound_burst"    "Weapon_RescueRanger.SingleCrit"
 				"attached_models_festive"
 				{
 					"0"
@@ -34393,7 +33961,36 @@
 		"1104"
 		{
 			"name"	"The Air Strike"
-			"prefab" "weapon_atom_launcher paintkit_base weapon_script_tf_weapon_rocketlauncher_airstrike"
+			"prefab" "paintkit_base weapon_script_tf_weapon_rocketlauncher_airstrike"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_rocketlauncher_airstrike"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_RocketLauncher"
+			"propername"	"1"
+			"item_name"	"#TF_Weapon_AirStrike"
+			"item_logname"	"airstrike"
+			"item_iconname"	"airstrike"
+			"item_slot"	"primary"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_atom_launcher/c_atom_launcher"
+			"model_player"	"models/workshop/weapons/c_models/c_atom_launcher/c_atom_launcher.mdl"
+			"attach_to_hands" "1"
+			"inspect_panel_dist" "60"
+			"used_by_classes"
+			{
+				"soldier"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 -3 -10"
+				"Blast radius decreased"	"0.90"
+				"damage penalty"	"0.85"
+				"rocket jump damage reduction"	"0.85"
+				"rocketjump attackrate bonus"	"0.35"
+				"mini rockets"	"1"
+				"clipsize increase on kill"	"4"
+				"disable fancy class select anim"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"air_strike"
 			"tags"
 			{
@@ -34401,6 +33998,8 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"		"Weapon_Airstrike.AltFire"
+				"sound_special1"		"Weapon_Airstrike.Explosion"
 				"attached_models_festive"
 				{
 					"0"
@@ -35726,7 +35325,34 @@
 		"1151"
 		{
 			"name"	"The Iron Bomber"
-			"prefab"	"weapon_quadball paintkit_base weapon_script_tf_weapon_grenadelauncher"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_grenadelauncher"
+			"enabled"	"1"
+			"item_class"		"tf_weapon_grenadelauncher"
+			"show_in_armory"	"1"
+			"item_logname"	"iron_bomber"
+			"item_iconname"	"iron_bomber"
+			"item_type_name"	"#TF_Weapon_GrenadeLauncher"
+			"item_name"		"#TF_Weapon_Iron_bomber"
+			"item_slot"		"primary"
+			"anim_slot"		"secondary"
+			"propername"		"1"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "55"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_quadball/c_quadball"
+			"model_player"	"models/workshop/weapons/c_models/c_quadball/c_quadball.mdl"
+			"used_by_classes"
+			{
+				"demoman"	"1"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"		"10 0 -10"
+				"Blast radius decreased"	"0.85"
+				"grenade no bounce"	"1"
+				"custom projectile model"	"models/workshop/weapons/c_models/c_quadball/w_quadball_grenade.mdl"
+				"fuse bonus"	"0.7"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"iron_bomber"
 			"tags"
 			{
@@ -35734,6 +35360,15 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"		"Weapon_TackyGrenadier.Single"
+				"sound_burst"			"Weapon_TackyGrenadier.SingleCrit"
+				"sound_special1"		"Weapon_Airstrike.Explosion"
+				"animation_replacement"
+				{
+					"ACT_PRIMARY_VM_INSPECT_START"		"ACT_PRIMARY_ALT1_VM_INSPECT_START"
+					"ACT_PRIMARY_VM_INSPECT_IDLE"		"ACT_PRIMARY_ALT1_VM_INSPECT_IDLE"
+					"ACT_PRIMARY_VM_INSPECT_END"		"ACT_PRIMARY_ALT1_VM_INSPECT_END"
+				}
 				"attached_models_festive"
 				{
 					"0"
@@ -35747,7 +35382,38 @@
 		"1153"
 		{
 			"name"	"Panic Attack Shotgun"
-			"prefab"	"weapon_trenchgun paintkit_base weapon_script_tf_weapon_shotgun"
+			"prefab"	"paintkit_base weapon_script_tf_weapon_shotgun"
+			"enabled"	"1"
+			"item_class"	"tf_weapon_shotgun"
+			"show_in_armory"	"1"
+			"item_type_name"	"#TF_Weapon_Shotgun"
+			"item_name"	"#TF_Weapon_PanicAttack"
+			"item_logname"	"panic_attack"
+			"item_iconname"	"panic_attack"
+			"item_slot"	"primary"
+			"propername"		"1"
+			"attach_to_hands"	"1"
+			"inspect_panel_dist" "40"
+			"image_inventory"	"backpack/workshop/weapons/c_models/c_trenchgun/c_trenchgun"
+			"model_player"	"models/workshop/weapons/c_models/c_trenchgun/c_trenchgun.mdl"
+			"used_by_classes"
+			{
+				"engineer"	"primary"
+				"pyro" "secondary"
+				"soldier" "secondary"
+				"heavy" "secondary"
+			}
+			"static_attrs"
+			{
+				"min_viewmodel_offset"					"10 0 -11"
+				"weapon_stattrak_module_scale"				"0.608"
+				"damage penalty"	"0.8"
+				"single wep deploy time decreased"	"0.5"
+				"mult_spread_scales_consecutive"	"1"
+				"bullets per shot bonus"	"1.5"
+				"fixed_shot_pattern"	"1"
+			}
+			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"panic_attack"
 			"tags"
 			{
@@ -35755,6 +35421,8 @@
 			}
 			"visuals"
 			{
+				"sound_single_shot"		"Weapon_BackShot_Shotty.Single"
+				"sound_burst"			"Weapon_BackShot_Shotty.SingleCrit"
 				"attached_models_festive"
 				{
 					"0"
