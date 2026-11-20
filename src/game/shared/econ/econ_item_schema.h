@@ -72,27 +72,6 @@ struct static_attrib_t
 	attrib_definition_index_t	iDefIndex;
 	attribute_data_union_t m_value;
 
-	// Parses a single subsection from a multi-line attribute block that looks like:
-	//
-	//		"attributes"
-	//		{
-	//			"cannot trade"
-	//			{
-	//				"attribute_class"	"cannot_trade"
-	//				"value"				"1"
-	//			}
-	//			"kill eater"
-	//			{
-	//				"attribute_class"	"kill_eater"
-	//				"force_gc_to_generate" "1"
-	//				"use_custom_logic"	"gifts_given_out"
-	//			}
-	//		}
-	//
-	// The "force_gc_to_generate" and "use_custom_logic" fields will only be parsed on the GC. Will return
-	// true/false based on whether the whole attribute and value parsed successfully.
-	bool BInitFromKV_MultiLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors );
-
 	// Parses a single subsection from a single-line attribute block that looks like:
 	//
 	//		CharacterAttributes 
