@@ -145,11 +145,23 @@ static uint32 s_unCompressedSchemaVersion = 0;
 static uint8 s_rgubCompressedSchemaDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
 static bool s_bCompressedSchemaValid = false;
 
+// Acknowledgements cost a client next to nothing, so windows are paced to this rate
+// rather than sent the moment they're asked for, and a client may only start the
+// download a few times per connection. A client that needs the schema downloads it
+// once and reconnects.
+static ConVar tf_item_schema_send_rate( "tf_item_schema_send_rate", "131072", FCVAR_NONE, "Bytes per second of compressed item schema sent to each downloading client.", true, TF_ITEM_SCHEMA_WINDOW_SIZE, false, 0.0f );
+#define TF_ITEM_SCHEMA_MAX_STARTS		3		// Downloads a client may start per connection
+#define TF_ITEM_SCHEMA_RESTART_DELAY	2.0		// Seconds between starts
+
 // Progress of each player's download
 struct SItemSchemaTransfer
 {
 	uint32	m_unNextOffset;		// End of the last window we sent
+	uint32	m_unPendingOffset;	// Window the client asked for before it was due
+	bool	m_bWindowPending;	// m_unPendingOffset is waiting to be sent
+	int		m_nStarts;			// Downloads started this connection
 	double	m_flLastStart;		// When the player last (re)started the download
+	double	m_flNextWindowTime;	// Earliest time the next window may be sent
 };
 static SItemSchemaTransfer s_Transfers[MAX_PLAYERS + 1];
 
@@ -237,7 +249,10 @@ static void SendItemSchemaWindow( CTFPlayer *pPlayer, uint32 unOffset )
 		MessageEnd();
 	}
 
-	s_Transfers[ pPlayer->entindex() ].m_unNextOffset = unEnd;
+	SItemSchemaTransfer &transfer = s_Transfers[ pPlayer->entindex() ];
+	transfer.m_unNextOffset = unEnd;
+	transfer.m_bWindowPending = false;
+	transfer.m_flNextWindowTime = Plat_FloatTime() + (double)( unEnd - unOffset ) / tf_item_schema_send_rate.GetFloat();
 }
 
 //-----------------------------------------------------------------------------
@@ -262,29 +277,81 @@ void TF_HandleItemSchemaAck( CTFPlayer *pPlayer, KeyValues *pKeyValues )
 	}
 
 	SItemSchemaTransfer &transfer = s_Transfers[ iPlayer ];
+	const double flNow = Plat_FloatTime();
 	const uint32 unOffset = (uint32)pKeyValues->GetInt( "offset" );
 	if ( unOffset == 0 )
 	{
 		// Starting over, which nobody needs to do often
-		const double flNow = Plat_FloatTime();
-		if ( transfer.m_flLastStart != 0.0 && flNow - transfer.m_flLastStart < 2.0 )
+		if ( transfer.m_nStarts >= TF_ITEM_SCHEMA_MAX_STARTS
+			|| ( transfer.m_nStarts > 0 && flNow - transfer.m_flLastStart < TF_ITEM_SCHEMA_RESTART_DELAY ) )
 		{
 			DevMsg( 2, "Ignoring item schema restart from %s\n", pPlayer->GetPlayerName() );
 			return;
 		}
 
+		transfer.m_nStarts++;
 		transfer.m_flLastStart = flNow;
 		DevMsg( "Sending the item schema to %s\n", pPlayer->GetPlayerName() );
 	}
-	else if ( unOffset != transfer.m_unNextOffset || unOffset >= (uint32)s_bufCompressedSchema.TellPut() )
+	else if ( transfer.m_nStarts == 0 || transfer.m_bWindowPending
+		|| unOffset != transfer.m_unNextOffset || unOffset >= (uint32)s_bufCompressedSchema.TellPut() )
 	{
 		// Only send each window once, when the previous one arrived
 		DevMsg( 2, "Ignoring item schema ack at %u from %s (expected %u)\n", unOffset, pPlayer->GetPlayerName(), transfer.m_unNextOffset );
 		return;
 	}
 
+	if ( flNow < transfer.m_flNextWindowTime )
+	{
+		// Too soon after the last window, TF_UpdateItemSchemaTransfers() sends it when it's due
+		transfer.m_unPendingOffset = unOffset;
+		transfer.m_bWindowPending = true;
+		return;
+	}
+
 	DevMsg( 2, "Sending item schema window at %u to %s\n", unOffset, pPlayer->GetPlayerName() );
 	SendItemSchemaWindow( pPlayer, unOffset );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Sends windows that were asked for before they were due
+//-----------------------------------------------------------------------------
+void TF_UpdateItemSchemaTransfers( void )
+{
+	if ( !s_bCompressedSchemaValid )
+		return;
+
+	const double flNow = Plat_FloatTime();
+	for ( int iPlayer = 1; iPlayer <= gpGlobals->maxClients && iPlayer <= MAX_PLAYERS; iPlayer++ )
+	{
+		SItemSchemaTransfer &transfer = s_Transfers[ iPlayer ];
+		if ( !transfer.m_bWindowPending || flNow < transfer.m_flNextWindowTime )
+			continue;
+
+		transfer.m_bWindowPending = false;
+
+		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( iPlayer ) );
+		if ( !pPlayer || !pPlayer->IsConnected() )
+			continue;
+
+		DevMsg( 2, "Sending item schema window at %u to %s\n", transfer.m_unPendingOffset, pPlayer->GetPlayerName() );
+		SendItemSchemaWindow( pPlayer, transfer.m_unPendingOffset );
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Forgets a player's download so whoever takes their slot starts fresh
+//-----------------------------------------------------------------------------
+void TF_ResetItemSchemaTransfer( CTFPlayer *pPlayer )
+{
+	if ( !pPlayer )
+		return;
+
+	const int iPlayer = pPlayer->entindex();
+	if ( iPlayer < 1 || iPlayer > MAX_PLAYERS )
+		return;
+
+	V_memset( &s_Transfers[ iPlayer ], 0, sizeof( s_Transfers[ iPlayer ] ) );
 }
 
 #endif // GAME_DLL

@@ -55,6 +55,12 @@ void TF_CreateItemSchemaStringTable( void );
 
 // Handles a client asking for (the next window of) the compressed schema
 void TF_HandleItemSchemaAck( CTFPlayer *pPlayer, KeyValues *pKeyValues );
+
+// Sends windows that clients asked for before they were due. Called every frame.
+void TF_UpdateItemSchemaTransfers( void );
+
+// Forgets a disconnecting player's download
+void TF_ResetItemSchemaTransfer( CTFPlayer *pPlayer );
 #endif
 
 #ifdef CLIENT_DLL
