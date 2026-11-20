@@ -23,6 +23,8 @@ finds before TF2's. This script makes that copy from TF2's schema:
   that were in one are made float-stored, since "attributes" read every value
   as a float. Prefabs left with nothing of their own once trimmed are removed,
   their parents named in their place.
+- Prefabs only one weapon item uses, other than the weapon script prefabs, are
+  moved into that item, so a weapon's own data is in its definition.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
   that can never be equipped (medals, tools, crates, bundles, map stamps,
   duplicates of other weapons and weapons of removed game modes), item keys nothing reads, and attributes of
@@ -30,7 +32,9 @@ finds before TF2's. This script makes that copy from TF2's schema:
 
 Valve's formatting is kept: the script deletes whole lines, rewrites "prefab"
 lines, turns "attributes" blocks into "static_attrs" lines, inserts the weapon
-script prefabs and appends the "mod_loadout" block, nothing else. Afterwards it parses its own output and
+script prefabs and appends the "mod_loadout" block. Weapon items that prefabs
+are moved into are written out again, keeping each line's text. Nothing else
+changes. Afterwards it parses its own output and
 checks every kept item resolves the same as before, apart from what was meant
 to be removed, and that nothing still names a removed item or attribute.
 
@@ -999,6 +1003,167 @@ def normalized( item, removed_names ):
 	return out
 
 
+#-----------------------------------------------------------------------------
+# Prefabs only one weapon uses, moved into that weapon's definition
+#-----------------------------------------------------------------------------
+class Entry:
+	"""A key of an item or prefab as text to write back: a whole line, or a block's key and entries"""
+	def __init__( self, key, text, children = None ):
+		self.key = key
+		self.text = text
+		self.children = children
+
+	@staticmethod
+	def from_node( text, node ):
+		if not node.is_block():
+			return Entry( node.key, text[ node.start:node.end ] )
+		key_text = re.match( r'"[^"]*"|\S+', text[ node.start: ] ).group( 0 )
+		return Entry( node.key, key_text, merge_entries( [], [ Entry.from_node( text, child ) for child in node.children ] ) )
+
+
+def merge_entries( base, over, after_key = None ):
+	"""The entries of base with those of over applied, as RecursiveInheritKeyValues does: a later
+	value wins and blocks of the same name are merged. Keys only base has go after the after_key
+	entry of over, or first."""
+	def combine( first, later ):
+		if first.children is None and later.children is None:
+			return later
+		if first.children is None or later.children is None:
+			sys.exit( '"%s" is a value in one place and a block in another' % first.key )
+		return Entry( later.key, later.text, merge_entries( first.children, later.children ) )
+
+	out = []
+	for entry in over:
+		match = next( ( i for i, e in enumerate( out ) if e.key.lower() == entry.key.lower() ), None )
+		if match is None:
+			out.append( entry )
+		else:
+			out[ match ] = combine( out[ match ], entry )
+	if not base:
+		return out
+	over_keys = { e.key.lower() for e in out }
+	inherited = []
+	for entry in merge_entries( [], base ):
+		match = next( ( i for i, e in enumerate( out ) if e.key.lower() == entry.key.lower() ), None )
+		if match is None:
+			inherited.append( entry )
+		else:
+			out[ match ] = combine( entry, out[ match ] )
+	at = next( ( i + 1 for i, e in enumerate( out ) if after_key and e.key.lower() == after_key ), 0 )
+	assert all( e.key.lower() not in over_keys for e in inherited )
+	return out[ :at ] + inherited + out[ at: ]
+
+
+def write_entries( entries, depth, newline ):
+	out = ''
+	for entry in entries:
+		out += '\t' * depth + entry.text + newline
+		if entry.children is not None:
+			out += '\t' * depth + '{' + newline + write_entries( entry.children, depth + 1, newline ) + '\t' * depth + '}' + newline
+	return out
+
+
+def check_no_comments( text, node ):
+	"""Entries are written back from their keys and values, so comments and conditionals would be lost"""
+	for line in text[ node.start:node.end ].split( '\n' ):
+		if re.search( r'//|\[', re.sub( r'"(?:[^"\\]|\\.)*"', '', line ) ):
+			sys.exit( 'Can\'t move prefabs into "%s" with a comment or conditional: %s' % ( node.key, line.strip() ) )
+
+
+def whole_lines( text, start, end ):
+	"""The span of the lines from start to end, with their indentation and line ending"""
+	return text.rfind( '\n', 0, start ) + 1, text.index( '\n', end ) + 1
+
+
+def prefab_lines( node ):
+	return [ child for child in node.children if child.key.lower() == 'prefab' and not child.is_block() ]
+
+
+def inline_unique_prefabs( output, weapon_items, newline ):
+	"""Moves each prefab only one weapon item uses into that item, apart from the weapon script
+	prefabs. The item's own keys win over the prefab's and blocks they both have are merged, like
+	MergeDefinitionPrefab, and the prefab's own prefabs take its place on the "prefab" line. A
+	prefab is only moved when it comes first on the line, or after other moved prefabs with no
+	prefabs of their own, so nothing changes priority. Repeats until there are none, as a prefab
+	only a moved prefab used becomes one only the item uses."""
+	before = Schema( parse_keyvalues( output ) ).items
+	moved = []
+	while True:
+		root = parse_keyvalues( output ).find( 'items_game' )
+		prefab_nodes = { node.key: node for node in root.find( 'prefabs' ).children }
+		users = {}
+		for section in ( 'prefabs', 'items' ):
+			for node in root.find( section ).children:
+				for line in prefab_lines( node ):
+					for name in line.value.split():
+						users.setdefault( name, [] ).append( node )
+		def is_unique( name, item ):
+			return name in prefab_nodes and not name.startswith( weapon_script_prefab( '' ) ) and users[ name ] == [ item ]
+
+		edits = []
+		for item in root.find( 'items' ).children:
+			if not item.key.isdigit() or int( item.key ) not in weapon_items:
+				continue
+			lines = prefab_lines( item )
+			if len( lines ) != 1:
+				continue
+			names = lines[ 0 ].value.split()
+			to_move = []
+			for name in names:
+				if not is_unique( name, item ):
+					break
+				to_move.append( name )
+				if prefab_lines( prefab_nodes[ name ] ):
+					break
+			if not to_move:
+				continue
+
+			for node in [ item ] + [ prefab_nodes[ name ] for name in to_move ]:
+				check_no_comments( output, node )
+			parents = [ n for name in to_move for line in prefab_lines( prefab_nodes[ name ] ) for n in line.value.split() ]
+			new_names = []
+			for name in parents + names[ len( to_move ): ]:
+				if name not in new_names:
+					new_names.append( name )
+
+			# The first listed wins, so merge from the last
+			inherited = []
+			for name in reversed( to_move ):
+				prefab = prefab_nodes[ name ]
+				inherited = merge_entries( inherited, [ Entry.from_node( output, child ) for child in prefab.children if child.key.lower() != 'prefab' ] )
+				edits.append( whole_lines( output, prefab.start, prefab.end ) + ( '', ) )
+			own = []
+			for child in item.children:
+				entry = Entry.from_node( output, child )
+				if child is lines[ 0 ]:
+					if not new_names:
+						continue
+					entry.text = re.sub( r'"[^"]*"$', lambda m: '"%s"' % ' '.join( new_names ), entry.text )
+				own.append( entry )
+			entries = merge_entries( inherited, own, 'prefab' if new_names else 'name' )
+			start, end = whole_lines( output, item.start, item.end )
+			edits.append( ( start, end, write_entries( [ Entry( item.key, output[ item.start:text_end( output, item.start ) ], entries ) ], 2, newline ) ) )
+			moved += to_move
+		if not edits:
+			break
+		for start, end, replacement in sorted( edits, reverse = True ):
+			output = output[ :start ] + replacement + output[ end: ]
+
+	# Every item resolves just as it did
+	def lowered( values ):
+		return { k.lower(): lowered( v ) if isinstance( v, dict ) else v for k, v in values.items() if k.lower() != 'prefab' }
+	after = Schema( parse_keyvalues( output ) ).items
+	changed = [ str( d ) for d in before if lowered( before[ d ] ) != lowered( after.get( d, {} ) ) ]
+	if changed:
+		sys.exit( 'Moving prefabs into items changed items: ' + ', '.join( changed ) )
+	return output, moved
+
+
+def text_end( text, start ):
+	"""The end of the token at start"""
+	return start + len( re.match( r'"[^"]*"|\S+', text[ start: ] ).group( 0 ) )
+
+
 def check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes ):
 	"""Parses the output and makes sure only what was meant to go is gone"""
 	trimmed = Schema( parse_keyvalues( output ) )
@@ -1339,6 +1504,9 @@ def main():
 	if not output.endswith( newline ):
 		output += newline
 
+	# Prefabs only one weapon uses, moved into it
+	output, moved_prefabs = inline_unique_prefabs( output, { d for d in kept_items if schema.is_weapon( d ) }, newline )
+
 	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes )
 
 	os.makedirs( os.path.dirname( args.output ), exist_ok = True )
@@ -1351,6 +1519,7 @@ def main():
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
 	print( 'Unselectable MvM items: %d' % len( unselectable ) )
 	print( 'Weapon script prefabs: %d, for %d weapon items' % ( len( weapon_data ), len( weapon_items ) ) )
+	print( 'Prefabs moved into the one weapon using them: %d' % len( moved_prefabs ) )
 	report_candidates( schema, variants, sorted( removed_items ), unselectable )
 	print( 'Lines: %d -> %d' % ( text.count( '\n' ), output.count( '\n' ) ) )
 	print( 'Wrote ' + args.output )
