@@ -313,26 +313,15 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 	float flFirstBulletVariance = flDefaultVariance;
 	if ( pWpn )
 	{
-		bool bAccuracyBonus = false;
-		float flTimeSinceLastShot = ( gpGlobals->curtime - pWpn->m_flLastFireTime );
-
-		if ( nBulletsPerShot > 1 && flTimeSinceLastShot > 0.25f )
-		{
-			bAccuracyBonus = true;
-		}
-		else if ( nBulletsPerShot == 1 && flTimeSinceLastShot > 1.25f )
-		{
-			bAccuracyBonus = true;
-		}
-
-		if ( bAccuracyBonus )
+		float flRecovery = pWpn->GetFirstShotAccuracyRecovery( gpGlobals->curtime, nBulletsPerShot );
+		if ( flRecovery > 0.f )
 		{
 			float flMult = 0.f;
 
 			// By default, all guns have perfect accuracy on the first shot (unless this attribute is present).
 			CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWpn, flMult, mult_spread_scale_first_shot );
 
-			flFirstBulletVariance = flMult;
+			flFirstBulletVariance = Lerp( flRecovery, flDefaultVariance, flMult );
 		}
 	}
 

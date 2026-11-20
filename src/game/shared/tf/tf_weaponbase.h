@@ -393,6 +393,11 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	// Fire Rate
 	virtual float ApplyFireDelay( float flDelay ) const;
 
+	// Fraction of the first shot accuracy bonus regained since the last shot, from 0 (none) to 1 (full).
+	float GetFirstShotAccuracyRecovery( float flTime, int nBulletsPerShot ) const;
+	// Time after a shot by which the first shot accuracy bonus is fully regained.
+	virtual float GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const { return nBulletsPerShot > 1 ? 0.25f : 1.25f; }
+
 	// Sound.
 	bool PlayEmptySound();
 	bool IsSilentKiller();

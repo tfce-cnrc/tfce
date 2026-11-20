@@ -182,22 +182,15 @@ void CTFRevolver::PrimaryAttack( void )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose:
 //-----------------------------------------------------------------------------
-float CTFRevolver::GetWeaponSpread( void )
+float CTFRevolver::GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const
 {
-	float fSpread = BaseClass::GetWeaponSpread();
-
+	// Headshot capable revolvers become accurate in time to land a headshot.
 	if ( CanHeadshot() )
-	{
-		// We are highly accurate for our first shot.
-		float flTimeSinceCheck = gpGlobals->curtime - m_flLastAccuracyCheck;
-		fSpread = RemapValClamped( flTimeSinceCheck, 1.0f, 0.5f, 0.f, fSpread );
-	}
+		return 1.f;
 
-	//DevMsg( "Spread: base %3.5f mod: %3.5f\n", BaseClass::GetWeaponSpread(), fSpread );
-
-	return fSpread;
+	return BaseClass::GetFirstShotAccuracyCooldown( nBulletsPerShot );
 }
 
 #ifdef CLIENT_DLL
@@ -213,8 +206,7 @@ void CTFRevolver::GetWeaponCrosshairScale( float &flScale )
 	if ( CanHeadshot() )
 	{
 		float curtime = pTFPlayer->GetFinalPredictedTime() + ( gpGlobals->interpolation_amount * TICK_INTERVAL );
-		float flTimeSinceCheck = curtime - m_flLastAccuracyCheck;
-		flScale = RemapValClamped( flTimeSinceCheck, 1.0f, 0.5f, 0.75f, 2.5f );
+		flScale = RemapValClamped( GetFirstShotAccuracyRecovery( curtime, 1 ), 0.f, 1.f, 2.5f, 0.75f );
 	}
 	else
 	{

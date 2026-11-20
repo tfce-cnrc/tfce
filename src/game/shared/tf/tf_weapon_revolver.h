@@ -42,7 +42,7 @@ public:
 	virtual bool	CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget = NULL ) OVERRIDE;
 
 	virtual void	PrimaryAttack( void );
-	virtual	float	GetWeaponSpread( void );
+	virtual float	GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const OVERRIDE;
 
 	virtual bool	DefaultReload( int iClipSize1, int iClipSize2, int iActivity );
 
