@@ -720,7 +720,6 @@ public:
 	bool		IsAllowedInMatch( void ) const		{ return m_bAllowedInThisMatch; }
 	bool		IsBaseItem( void ) const			{ return m_bBaseItem; }
 	bool		IsBundle( void ) const				{ return m_BundleInfo != NULL; }
-	bool		HasProperName( void ) const			{ return m_bProperName; }
 	bool		ShouldAttachToHands( void ) const	{ return m_bAttachToHands; }
 	bool		ShouldAttachToHandsVMOnly( void ) const	{ return m_bAttachToHandsVMOnly; }
 	bool		ShouldFlipViewmodels( void ) const	{ return m_bFlipViewModel; }
@@ -913,7 +912,6 @@ private:
 	// ---------------------------------------------
 	// The base name of this item. i.e. "The Kritz-Krieg".
 	const char		*m_pszItemBaseName;
-	bool			m_bProperName;		// If set, the name will have "The" prepended to it, unless it's got a non-unique quality
 										// in which case it'll have "A" prepended to the quality. i.e. A Community Kritzkrieg
 
 	// The base type of this item. i.e. "Rocket Launcher" or "Shotgun".
