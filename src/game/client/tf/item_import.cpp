@@ -6667,12 +6667,6 @@ KeyValues *CTFFileImportDialog::BuildItemSchema( const char *pszItemName )
 		pData->SetString( "equip_region", GetItemValues()->GetString( kEquipRegion ) );
 	}
 	
-	const char *kThe = "The ";
-	if ( V_strncasecmp( pszTFEnglishName, kThe, V_strlen( kThe ) ) == 0 )
-	{
-		pData->SetBool( "propername", true );
-	}
-
 	if ( m_nPrefab != PREFAB_TAUNT )
 	{
 		KeyValues *pItemBodygroups = GetItemValues()->FindKey( kBodygroup );

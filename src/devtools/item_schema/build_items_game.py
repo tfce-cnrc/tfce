@@ -27,8 +27,10 @@ finds before TF2's. This script makes that copy from TF2's schema:
   moved into that item, so a weapon's own data is in its definition.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
   that can never be equipped (medals, tools, crates, bundles, map stamps,
-  duplicates of other weapons and weapons of removed game modes), item keys nothing reads, and attributes of
-  strange tracking, crafting, crates and quests. Prefabs no item uses go too.
+  duplicates of other weapons and weapons of removed game modes), item keys nothing reads
+  or that hold the game's default, attributes of strange tracking, crafting, crates and
+  quests, and attribute definitions nothing lists or names. Prefabs no item uses go too,
+  as do the weapon script keys nothing reads.
 
 Valve's formatting is kept: the script deletes whole lines, rewrites "prefab"
 lines, turns "attributes" blocks into "static_attrs" lines, inserts the weapon
@@ -212,17 +214,23 @@ REMOVED_ITEM_KEYS = {
 	'forced_item_quality', 'store_remap', 'import_from', 'database_audit_table', 'chance_restricted',
 	'disable_backpack_inspect', 'xifier_class_remap', 'base_item_name', 'class_token_id', 'slot_token_id', 'bundle',
 	'is_pack_bundle', 'map_name', 'event_desc_footer', 'loot_list_rare_item_footer', 'expiration_date',
-	'min_ilevel', 'max_ilevel', 'item_quality', 'item_rarity',
+	'min_ilevel', 'max_ilevel', 'item_quality', 'item_rarity', 'propername',
 	# Only read by the workshop importer, which isn't built
 	'qc_template', 'public_prefab', 'import_name', 'triangle_budget_lod*',
 }
+
+# Keys anywhere in an item's "visuals" blocks, their styles included, that nothing reads
+REMOVED_VISUALS_KEYS = { 'show_player_bodygroup_name', 'use_coin_particle_effect', 'additional_forced_bodygroups' }
 
 # The capabilities and tags that are still read, the others are cut
 KEPT_CAPABILITIES = { 'paintable', 'paintable_team_colors' }
 KEPT_TAGS = { 'can_be_festivized', 'ghost_wearable' }
 
-# Backpack icon size, cut where it's the default the game uses anyway
-DEFAULT_KEY_VALUES = { 'image_inventory_size_w': '128', 'image_inventory_size_h': '82' }
+# Values cut where they're the default the game uses anyway, like the backpack icon size
+DEFAULT_KEY_VALUES = {
+	'image_inventory_size_w': '128', 'image_inventory_size_h': '82', 'hidden': '0', 'show_in_armory': '0',
+	'attach_to_hands': '0',
+}
 
 # Attributes of strange tracking, crafting, crates, quests and tools, deleted along with
 # every use. Patterns as in fnmatch.
@@ -231,7 +239,7 @@ REMOVED_ATTRIBUTES = (
 	'loot rarity', 'elevate quality', 'elevate to unusual if applicable', 'force level display',
 	'merasmus hat level display ONLY', 'quest earned *', 'duel loser account id', 'items traded in for',
 	'collection bits DEPRECATED', 'Halloween Spellbook Page: *', 'spellbook page attr id', 'decoded by itemdefindex',
-	'cosmetic_allow_inspect', 'quality text override',
+	'cosmetic_allow_inspect', 'quality text override', 'cannot_transmute', 'display duck leaderboard', 'thermal_thruster',
 )
 
 # Attributes of removed systems that code still names. Their definitions are kept so
@@ -562,6 +570,25 @@ class Vpk:
 			return preload + f.read( length )
 
 
+# Weapon script keys nothing reads: the weapon selection sprites, as TF's weapon selection
+# shows item icons, and a team skin flag only the viewmodel version of is read
+REMOVED_WEAPON_SCRIPT_KEYS = ( 'TextureData/weapon', 'TextureData/weapon_s', 'HasTeamSkins' )
+
+
+def remove_weapon_script_keys( node ):
+	for path in REMOVED_WEAPON_SCRIPT_KEYS:
+		*parents, key = path.lower().split( '/' )
+		blocks = [ node ]
+		for parent in parents:
+			blocks = [ child for block in blocks for child in block.children if child.key.lower() == parent and child.is_block() ]
+		for block in blocks:
+			kept = [ child for child in block.children if child.key.lower() != key ]
+			if block is not node and not kept and block.children:
+				kept = None	# Emptied, so it goes too
+			block.children = kept
+	node.children = [ child for child in node.children if child.children is not None ]
+
+
 def read_weapon_scripts( tf_dir ):
 	"""The WeaponData block of each weapon script, by classname. Loose scripts are
 	read before the VPK's, like ReadEncryptedKVFile does."""
@@ -579,6 +606,7 @@ def read_weapon_scripts( tf_dir ):
 		root = parse_keyvalues( text )
 		if len( root.children ) != 1 or not root.children[ 0 ].is_block():
 			raise ValueError( 'Weapon script %s doesn\'t hold a single block' % name )
+		remove_weapon_script_keys( root.children[ 0 ] )
 		scripts[ name ] = root.children[ 0 ]
 	if not scripts:
 		raise ValueError( 'No weapon scripts found in ' + vpk.dir_path )
@@ -716,6 +744,37 @@ def find_code_strings( src_dir ):
 	return strings
 
 
+def find_code_words( src_dir ):
+	"""Every identifier in the game code, as attribute hooks name attribute classes unquoted"""
+	words = set()
+	for dirpath, dirnames, filenames in os.walk( src_dir ):
+		for filename in filenames:
+			if filename.endswith( ( '.cpp', '.h' ) ):
+				with open( os.path.join( dirpath, filename ), 'r', encoding = 'utf-8', errors = 'replace' ) as f:
+					words.update( re.findall( r'[A-Za-z_]\w*', f.read() ) )
+	return words
+
+
+def decode_script( data ):
+	return data.decode( 'utf-16' ) if data[ :2 ] in ( b'\xff\xfe', b'\xfe\xff' ) else data.decode( 'utf-8', 'replace' )
+
+
+def find_tf2_script_strings( tf_dir ):
+	"""Every quoted string in TF2's own scripts and populations, which the mod also loads, like
+	the MvM upgrades naming attributes"""
+	strings = set()
+	vpk = Vpk( os.path.join( tf_dir, 'tf2_misc_dir.vpk' ) )
+	for path in vpk.entries:
+		if path.startswith( 'scripts/' ) and path.endswith( ( '.txt', '.pop' ) ) and path != 'scripts/items/items_game.txt':
+			strings.update( re.findall( r'"([^"\n]+)"', decode_script( vpk.read( path ) ) ) )
+	for dirpath, dirnames, filenames in os.walk( os.path.join( tf_dir, 'scripts' ) ):
+		for filename in filenames:
+			if filename.endswith( ( '.txt', '.pop' ) ) and filename != 'items_game.txt':
+				with open( os.path.join( dirpath, filename ), 'rb' ) as f:
+					strings.update( re.findall( r'"([^"\n]+)"', decode_script( f.read() ) ) )
+	return strings
+
+
 def find_game_strings( game_dir, skip_dirs ):
 	"""Every quoted string in the mod's own scripts and population files, which can name items"""
 	strings = set()
@@ -727,8 +786,7 @@ def find_game_strings( game_dir, skip_dirs ):
 				continue
 			with open( os.path.join( dirpath, filename ), 'rb' ) as f:
 				data = f.read()
-			text = data.decode( 'utf-16' ) if data[ :2 ] in ( b'\xff\xfe', b'\xfe\xff' ) else data.decode( 'utf-8', 'replace' )
-			strings.update( re.findall( r'"([^"\n]+)"', text ) )
+			strings.update( re.findall( r'"([^"\n]+)"', decode_script( data ) ) )
 	return strings
 
 
@@ -935,6 +993,20 @@ def strip_item_keys( cutter, schema, node, inherited, removed_names ):
 					cutter.mark( entry )
 		elif child.key in ( 'attributes', 'static_attrs' ) and child.is_block():
 			strip_attributes( cutter, child )
+		elif child.key.startswith( 'visuals' ) and child.is_block():
+			strip_visuals( cutter, child )
+
+
+def strip_visuals( cutter, node ):
+	for child in node.children:
+		if child.key.lower() in REMOVED_VISUALS_KEYS:
+			cutter.mark( child )
+		elif child.is_block():
+			strip_visuals( cutter, child )
+
+
+def without_visuals_keys( values ):
+	return { k: without_visuals_keys( v ) if isinstance( v, dict ) else v for k, v in values.items() if k.lower() not in REMOVED_VISUALS_KEYS }
 
 
 def strip_attributes( cutter, node ):
@@ -986,6 +1058,8 @@ def normalized( item, removed_names ):
 			if key in ( 'capabilities', 'tags' ):
 				kept = KEPT_CAPABILITIES if key == 'capabilities' else KEPT_TAGS
 				value = { k: v for k, v in value.items() if k in kept }
+			elif key.startswith( 'visuals' ):
+				value = without_visuals_keys( value )
 			elif key in ( 'attributes', 'static_attrs' ):
 				continue	# Compared together below, as "attributes" blocks become "static_attrs" lines
 			if not value:
@@ -1370,6 +1444,34 @@ def main():
 	if named_attributes:
 		sys.exit( 'Attributes named in code or scripts, move them to STRIPPED_ATTRIBUTES: ' + ', '.join( named_attributes ) )
 
+	# Attribute definitions nothing uses: no kept item, prefab or other section lists them, and
+	# neither the code (by name, or by class in an attribute hook) nor the mod's or TF2's scripts,
+	# like the MvM upgrades and populations, name them
+	schema_names = set()
+	def add_names( node ):
+		for child in node.children:
+			if not cutter.is_cut( child ):
+				schema_names.add( child.key )
+				if child.is_block():
+					add_names( child )
+				else:
+					schema_names.add( child.value )
+	for section in schema.root.children:
+		if section.key != 'attributes' and not cutter.is_cut( section ):
+			add_names( section )
+	named = code_strings | game_strings | find_tf2_script_strings( args.tf )
+	code_words = find_code_words( os.path.join( REPO_ROOT, 'src', 'game' ) )
+	unused_attributes = []
+	for node in schema.root.find( 'attributes' ).children:
+		name = node.find( 'name' )
+		attribute_class = node.find( 'attribute_class' )
+		if name is None or cutter.is_cut( node ) or name.value in schema_names or name.value in named \
+				or ( attribute_class is not None and attribute_class.value in code_words ):
+			continue
+		unused_attributes.append( name.value )
+		removed_attributes.add( name.value )
+		cutter.mark( node )
+
 	# Blocks emptied by the above, below the items, prefabs and sections themselves
 	for section in schema.root.children:
 		for entry in section.children:
@@ -1515,7 +1617,7 @@ def main():
 
 	print( 'Removed reissued items: ' + ', '.join( '%d %s' % ( d, schema.name( d ) ) for d in removed ) )
 	print( 'Removed unused items: %d' % len( unused ) )
-	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ) ) )
+	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d (%d unused)' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ), len( unused_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
 	print( 'Unselectable MvM items: %d' % len( unselectable ) )
 	print( 'Weapon script prefabs: %d, for %d weapon items' % ( len( weapon_data ), len( weapon_items ) ) )

@@ -939,7 +939,6 @@ m_pszBrassModelOverride( NULL ),
 m_bHideBodyGroupsDeployedOnly( false ),
 m_bAttachToHands( false ),
 m_bAttachToHandsVMOnly( false ),
-m_bProperName( false ),
 m_bFlipViewModel( false ),
 m_bActAsWearable( false ),
 m_bActAsWeapon( false ),
@@ -1765,7 +1764,6 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_bHideBodyGroupsDeployedOnly = m_pKVItem->GetBool( "hide_bodygroups_deployed_only" );
 	m_bAttachToHands = m_pKVItem->GetInt( "attach_to_hands", 0 ) != 0;
 	m_bAttachToHandsVMOnly = m_pKVItem->GetInt( "attach_to_hands_vm_only", 0 ) != 0;
-	m_bProperName = m_pKVItem->GetInt( "propername", 0 ) != 0;
 	m_bFlipViewModel = m_pKVItem->GetInt( "flip_viewmodel", 0 ) != 0;
 	m_bActAsWearable = m_pKVItem->GetInt( "act_as_wearable", 0 ) != 0;
 	m_bActAsWeapon = m_pKVItem->GetInt( "act_as_weapon", 0 ) != 0;
