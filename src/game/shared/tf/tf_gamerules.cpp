@@ -4193,6 +4193,206 @@ static bool IsRandomCritDamage( const CTakeDamageInfo &info, CTFWeaponBase *pWea
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Don't do long range distance falloff for some attacks
+//-----------------------------------------------------------------------------
+bool CTFGameRules::IgnoresLongRangeDmgEffects( const CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity )
+{
+	CBaseEntity *pAttacker = info.GetAttacker();
+
+	// Rocket Specialist direct hits on an enemy
+	CTFBaseRocket *pBaseRocket = dynamic_cast< CTFBaseRocket* >( info.GetInflictor() );
+	if ( pBaseRocket && pBaseRocket->GetEnemy() && pBaseRocket->GetEnemy() == pVictimBaseEntity )
+	{
+		int iRocketSpecialist = 0;
+		CALL_ATTRIB_HOOK_INT_ON_OTHER( pAttacker, iRocketSpecialist, rocket_specialist );
+		if ( iRocketSpecialist )
+			return true;
+	}
+
+	// Some Powerups remove distance damage falloff
+	CTFPlayer *pTFAttacker = ToTFPlayer( pAttacker );
+	if ( pTFAttacker && ( pTFAttacker->m_Shared.GetCarryingRuneType() == RUNE_STRENGTH || pTFAttacker->m_Shared.GetCarryingRuneType() == RUNE_PRECISION ) )
+		return true;
+
+	return false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Apply distance (ramp-up and falloff) and random damage modification
+//          to flDamage. bitsDamage may differ from the info's damage type when
+//          the attack was promoted to a crit.
+//-----------------------------------------------------------------------------
+float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, int bitsDamage, float flDamage, bool bIgnoreLongRangeDmgEffects, float *pflDmgVariance, bool *pbForceCritFalloff )
+{
+	bool bDebug = tf_debug_damage.GetBool();
+	CBaseEntity *pAttacker = info.GetAttacker();
+	CTFPlayer *pTFAttacker = ToTFPlayer( pAttacker );
+	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
+	bool bCrit = ( bitsDamage & DMG_CRITICAL ) ? true : false;
+
+
+	int iForceCritDmgFalloff = 0;
+	CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iForceCritDmgFalloff, crit_dmg_falloff );
+
+	bool bCritUsesFalloff = false;
+	if ( bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI )
+	{
+		switch ( tf_weapon_criticals_distance_falloff.GetInt() )
+		{
+		case 1:
+			bCritUsesFalloff = true;
+			break;
+		case 2:
+			bCritUsesFalloff = IsRandomCritDamage( info, pWeapon );
+			break;
+		}
+	}
+
+	// Minicrits still get short range damage bonus
+	bool bForceCritFalloff = ( bitsDamage & DMG_USEDISTANCEMOD ) && 
+							 ( bCritUsesFalloff || 
+							 ( info.GetCritType() == CTakeDamageInfo::CRIT_MINI && tf_weapon_minicrits_distance_falloff.GetBool() ) || 
+							 ( iForceCritDmgFalloff ) );
+	bool bDoShortRangeDistanceIncrease = !bCrit || info.GetCritType() == CTakeDamageInfo::CRIT_MINI ;
+	bool bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects && ( bForceCritFalloff || ( !bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI  ) );
+
+	// If we're doing any distance modification, we need to do that first
+	float flRandomDamage = info.GetDamage() * tf_damage_range.GetFloat();
+
+	float flRandomDamageSpread = 0.10f;
+	float flMin = 0.5 - flRandomDamageSpread;
+	float flMax = 0.5 + flRandomDamageSpread;
+
+	if ( bitsDamage & DMG_USEDISTANCEMOD )
+	{
+		Vector vAttackerPos = pAttacker->WorldSpaceCenter();
+		float flOptimalDistance = 512.0;
+
+		// Use Sentry position for distance mod. Sentry rockets have the sentry as their launcher.
+		CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( info.GetInflictor() );
+		if ( !pSentry )
+		{
+			pSentry = dynamic_cast<CObjectSentrygun*>( info.GetWeapon() );
+		}
+		if ( pSentry )
+		{
+			vAttackerPos = pSentry->WorldSpaceCenter();
+			// Sentries have a much further optimal distance
+			flOptimalDistance = SENTRY_MAX_RANGE;
+		}
+		// The base sniper rifle doesn't have DMG_USEDISTANCEMOD, so this isn't used. Unlockable rifle had it for a bit.
+		else if ( pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
+		{
+			flOptimalDistance *= 2.5f;
+		}
+
+		float flDistance = MAX( 1.0, ( pVictimBaseEntity->WorldSpaceCenter() - vAttackerPos).Length() );
+			
+		float flCenter = RemapValClamped( flDistance / flOptimalDistance, 0.0, 2.0, 1.0, 0.0 );
+		if ( ( flCenter > 0.5 && bDoShortRangeDistanceIncrease ) || flCenter <= 0.5 )
+		{
+			if ( bitsDamage & DMG_NOCLOSEDISTANCEMOD )
+			{
+				if ( flCenter > 0.5 )
+				{
+					// Reduce the damage bonus at close range
+					flCenter = RemapVal( flCenter, 0.5, 1.0, 0.5, 0.65 );
+				}
+			}
+			flMin = MAX( 0.0, flCenter - flRandomDamageSpread );
+			flMax = MIN( 1.0, flCenter + flRandomDamageSpread );
+
+			if ( bDebug )
+			{
+				Warning("    RANDOM: Dist %.2f, Ctr: %.2f, Min: %.2f, Max: %.2f\n", flDistance, flCenter, flMin, flMax );
+			}
+		}
+		else
+		{
+			if ( bDebug )
+			{
+				Warning("    NO DISTANCE MOD: Dist %.2f, Ctr: %.2f, Min: %.2f, Max: %.2f\n", flDistance, flCenter, flMin, flMax );
+			}
+		}
+	}
+	//Msg("Range: %.2f - %.2f\n", flMin, flMax );
+	float flRandomRangeVal;
+	if ( tf_damage_disablespread.GetBool() || ( pTFAttacker && pTFAttacker->m_Shared.GetCarryingRuneType() == RUNE_PRECISION ) )
+	{
+		flRandomRangeVal = flMin + flRandomDamageSpread;
+	}
+	else
+	{
+		flRandomRangeVal = RandomFloat( flMin, flMax );
+	}
+
+	//if ( bDebug )
+	//{
+	//	Warning( "            Val: %.2f\n", flRandomRangeVal );
+	//}
+
+	// Weapon Based Damage Mod
+	if ( pWeapon && pAttacker && pAttacker->IsPlayer() )
+	{
+		switch ( pWeapon->GetWeaponID() )
+		{
+		// Rocket launcher only has half the bonus of the other weapons at short range
+		// Rocket Launchers
+		case TF_WEAPON_ROCKETLAUNCHER :
+		case TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT :
+		case TF_WEAPON_PARTICLE_CANNON :
+			if ( flRandomRangeVal > 0.5 )
+			{
+				flRandomDamage *= 0.5f;
+			}
+			break;
+		case TF_WEAPON_PIPEBOMBLAUNCHER :	// Stickies
+		case TF_WEAPON_GRENADELAUNCHER :
+		case TF_WEAPON_CANNON :
+		case TF_WEAPON_STICKBOMB:
+			if ( !( bitsDamage & DMG_NOCLOSEDISTANCEMOD ) )
+			{
+				flRandomDamage *= 0.2f;
+			}
+			break;
+		case TF_WEAPON_SCATTERGUN :
+		case TF_WEAPON_SODA_POPPER :
+		case TF_WEAPON_PEP_BRAWLER_BLASTER :
+		//case TF_WEAPON_HANDGUN_SCOUT_PRIMARY :		// Shortstop
+			// Scattergun gets 50% bonus at short range
+			if ( flRandomRangeVal > 0.5 )
+			{
+				flRandomDamage *= 1.5f;
+			}
+			break;
+		}
+	}
+
+	// Random damage variance.
+	float flDmgVariance = SimpleSplineRemapValClamped( flRandomRangeVal, 0, 1, -flRandomDamage, flRandomDamage );
+	if ( ( bDoShortRangeDistanceIncrease && flDmgVariance > 0.f ) || bDoLongRangeDistanceDecrease )
+	{
+		flDamage += flDmgVariance;
+	}
+
+	if ( bDebug )
+	{
+		Warning("            Out: %.2f -> Final %.2f\n", flDmgVariance, flDamage );
+	}
+
+	if ( pflDmgVariance )
+	{
+		*pflDmgVariance = flDmgVariance;
+	}
+	if ( pbForceCritFalloff )
+	{
+		*pbForceCritFalloff = bForceCritFalloff;
+	}
+
+	return flDamage;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, bool bAllowDamage )
@@ -4579,20 +4779,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 				}
 			}
 
-			// Don't do long range distance falloff when pAttacker has Rocket Specialist attrib and directly hits an enemy
-			if ( pBaseRocket && pBaseRocket->GetEnemy() && pBaseRocket->GetEnemy() == pVictimBaseEntity )
-			{
-				int iRocketSpecialist = 0;
-				CALL_ATTRIB_HOOK_INT_ON_OTHER( pAttacker, iRocketSpecialist, rocket_specialist );
-				if ( iRocketSpecialist )
-					bIgnoreLongRangeDmgEffects = true;
-			}
-
-			// Some Powerups remove distance damage falloff
-			if ( pTFAttacker && ( pTFAttacker->m_Shared.GetCarryingRuneType() == RUNE_STRENGTH || pTFAttacker->m_Shared.GetCarryingRuneType() == RUNE_PRECISION ) )
-			{
-				bIgnoreLongRangeDmgEffects = true;
-			}
+			bIgnoreLongRangeDmgEffects = IgnoresLongRangeDmgEffects( info, pVictimBaseEntity );
 
 			if ( pTFAttacker && pVictim )
 			{
@@ -4799,159 +4986,8 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 	if ( pAttacker != pVictimBaseEntity && !(bitsDamage & (DMG_DROWN | DMG_FALL)) ) 
 	{
 		float flDmgVariance = 0.f;
-
-		int iForceCritDmgFalloff = 0;
-		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iForceCritDmgFalloff, crit_dmg_falloff );
-
-		bool bCritUsesFalloff = false;
-		if ( bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI )
-		{
-			switch ( tf_weapon_criticals_distance_falloff.GetInt() )
-			{
-			case 1:
-				bCritUsesFalloff = true;
-				break;
-			case 2:
-				bCritUsesFalloff = IsRandomCritDamage( info, pWeapon );
-				break;
-			}
-		}
-
-		// Minicrits still get short range damage bonus
-		bool bForceCritFalloff = ( bitsDamage & DMG_USEDISTANCEMOD ) && 
-								 ( bCritUsesFalloff || 
-								 ( info.GetCritType() == CTakeDamageInfo::CRIT_MINI && tf_weapon_minicrits_distance_falloff.GetBool() ) || 
-								 ( iForceCritDmgFalloff ) );
-		bool bDoShortRangeDistanceIncrease = !bCrit || info.GetCritType() == CTakeDamageInfo::CRIT_MINI ;
-		bool bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects && ( bForceCritFalloff || ( !bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI  ) );
-
-		// If we're doing any distance modification, we need to do that first
-		float flRandomDamage = info.GetDamage() * tf_damage_range.GetFloat();
-
-		float flRandomDamageSpread = 0.10f;
-		float flMin = 0.5 - flRandomDamageSpread;
-		float flMax = 0.5 + flRandomDamageSpread;
-
-		if ( bitsDamage & DMG_USEDISTANCEMOD )
-		{
-			Vector vAttackerPos = pAttacker->WorldSpaceCenter();
-			float flOptimalDistance = 512.0;
-
-			// Use Sentry position for distance mod
-			CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( info.GetInflictor() );
-			if ( pSentry )
-			{
-				vAttackerPos = pSentry->WorldSpaceCenter();
-				// Sentries have a much further optimal distance
-				flOptimalDistance = SENTRY_MAX_RANGE;
-			}
-			// The base sniper rifle doesn't have DMG_USEDISTANCEMOD, so this isn't used. Unlockable rifle had it for a bit.
-			else if ( pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
-			{
-				flOptimalDistance *= 2.5f;
-			}
-
-			float flDistance = MAX( 1.0, ( pVictimBaseEntity->WorldSpaceCenter() - vAttackerPos).Length() );
-				
-			float flCenter = RemapValClamped( flDistance / flOptimalDistance, 0.0, 2.0, 1.0, 0.0 );
-			if ( ( flCenter > 0.5 && bDoShortRangeDistanceIncrease ) || flCenter <= 0.5 )
-			{
-				if ( bitsDamage & DMG_NOCLOSEDISTANCEMOD )
-				{
-					if ( flCenter > 0.5 )
-					{
-						// Reduce the damage bonus at close range
-						flCenter = RemapVal( flCenter, 0.5, 1.0, 0.5, 0.65 );
-					}
-				}
-				flMin = MAX( 0.0, flCenter - flRandomDamageSpread );
-				flMax = MIN( 1.0, flCenter + flRandomDamageSpread );
-
-				if ( bDebug )
-				{
-					Warning("    RANDOM: Dist %.2f, Ctr: %.2f, Min: %.2f, Max: %.2f\n", flDistance, flCenter, flMin, flMax );
-				}
-			}
-			else
-			{
-				if ( bDebug )
-				{
-					Warning("    NO DISTANCE MOD: Dist %.2f, Ctr: %.2f, Min: %.2f, Max: %.2f\n", flDistance, flCenter, flMin, flMax );
-				}
-			}
-		}
-		//Msg("Range: %.2f - %.2f\n", flMin, flMax );
-		float flRandomRangeVal;
-		if ( tf_damage_disablespread.GetBool() || ( pTFAttacker && pTFAttacker->m_Shared.GetCarryingRuneType() == RUNE_PRECISION ) )
-		{
-			flRandomRangeVal = flMin + flRandomDamageSpread;
-		}
-		else
-		{
-			flRandomRangeVal = RandomFloat( flMin, flMax );
-		}
-
-		//if ( bDebug )
-		//{
-		//	Warning( "            Val: %.2f\n", flRandomRangeVal );
-		//}
-
-		// Weapon Based Damage Mod
-		if ( pWeapon && pAttacker && pAttacker->IsPlayer() )
-		{
-			switch ( pWeapon->GetWeaponID() )
-			{
-			// Rocket launcher only has half the bonus of the other weapons at short range
-			// Rocket Launchers
-			case TF_WEAPON_ROCKETLAUNCHER :
-			case TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT :
-			case TF_WEAPON_PARTICLE_CANNON :
-				if ( flRandomRangeVal > 0.5 )
-				{
-					flRandomDamage *= 0.5f;
-				}
-				break;
-			case TF_WEAPON_PIPEBOMBLAUNCHER :	// Stickies
-			case TF_WEAPON_GRENADELAUNCHER :
-			case TF_WEAPON_CANNON :
-			case TF_WEAPON_STICKBOMB:
-				if ( !( bitsDamage & DMG_NOCLOSEDISTANCEMOD ) )
-				{
-					flRandomDamage *= 0.2f;
-				}
-				break;
-			case TF_WEAPON_SCATTERGUN :
-			case TF_WEAPON_SODA_POPPER :
-			case TF_WEAPON_PEP_BRAWLER_BLASTER :
-			//case TF_WEAPON_HANDGUN_SCOUT_PRIMARY :		// Shortstop
-				// Scattergun gets 50% bonus at short range
-				if ( flRandomRangeVal > 0.5 )
-				{
-					flRandomDamage *= 1.5f;
-				}
-				break;
-			}
-		}
-
-		// Random damage variance.
-		flDmgVariance = SimpleSplineRemapValClamped( flRandomRangeVal, 0, 1, -flRandomDamage, flRandomDamage );
-		if ( ( bDoShortRangeDistanceIncrease && flDmgVariance > 0.f ) || bDoLongRangeDistanceDecrease )
-		{
-			flDamage += flDmgVariance;
-		}
-
-		if ( bDebug )
-		{
-			Warning("            Out: %.2f -> Final %.2f\n", flDmgVariance, flDamage );
-		}
-
-		/*
-		for ( float flVal = flMin; flVal <= flMax; flVal += 0.05 )
-		{
-			float flOut = SimpleSplineRemapValClamped( flVal, 0, 1, -flRandomDamage, flRandomDamage );
-			Msg("Val: %.2f, Out: %.2f, Dmg: %.2f\n", flVal, flOut, info.GetDamage() + flOut );
-		}
-		*/
+		bool bForceCritFalloff = false;
+		flDamage = ApplyDistanceDamageModifyRules( info, pVictimBaseEntity, bitsDamage, flDamage, bIgnoreLongRangeDmgEffects, &flDmgVariance, &bForceCritFalloff );
 
 		// Burn sounds are handled in ConditionThink()
 		if ( !(bitsDamage & DMG_BURN ) && pVictim )

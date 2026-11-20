@@ -831,6 +831,8 @@ public:
 	void	RadiusDamage( CTFRadiusDamageInfo &info );
 
 	bool ApplyOnDamageModifyRules( CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, bool bAllowDamage );
+	static bool IgnoresLongRangeDmgEffects( const CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity );
+	float ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, int bitsDamage, float flDamage, bool bIgnoreLongRangeDmgEffects, float *pflDmgVariance = NULL, bool *pbForceCritFalloff = NULL );
 
 	struct DamageModifyExtras_t
 	{
