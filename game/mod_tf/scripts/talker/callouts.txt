@@ -1,0 +1,55 @@
+// Voice callouts added by this mod
+
+Rule PlayerSniperScout
+{
+	criteria ConceptPlayerSniper IsScout
+	Response PlayerIncomingScout
+}
+
+Rule PlayerSniperSoldier
+{
+	criteria ConceptPlayerSniper IsSoldier
+	Response MvMSniperCalloutSoldier
+}
+
+Rule PlayerSniperPyro
+{
+	criteria ConceptPlayerSniper IsPyro
+	Response PlayerIncomingPyro
+}
+
+Rule PlayerSniperDemoman
+{
+	criteria ConceptPlayerSniper IsDemoman
+	Response PlayerIncomingDemoman
+}
+
+Rule PlayerSniperHeavy
+{
+	criteria ConceptPlayerSniper IsHeavy
+	Response MvMSniperCalloutHeavy
+}
+
+Rule PlayerSniperEngineer
+{
+	criteria ConceptPlayerSniper IsEngineer
+	Response MvMSniperCalloutEngineer
+}
+
+Rule PlayerSniperMedic
+{
+	criteria ConceptPlayerSniper IsMedic
+	Response MvMSniperCalloutMedic
+}
+
+Rule PlayerSniperSniper
+{
+	criteria ConceptPlayerSniper IsSniper
+	Response PlayerIncomingSniper
+}
+
+Rule PlayerSniperSpy
+{
+	criteria ConceptPlayerSniper IsSpy
+	Response PlayerIncomingSpy
+}
