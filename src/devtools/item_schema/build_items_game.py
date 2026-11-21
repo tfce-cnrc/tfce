@@ -262,6 +262,9 @@ KEPT_COSMETICS = {
 }
 KEPT_COSMETIC_NAME_PREFIXES = ( 'Voodoo-Cursed ', )
 
+# Strings in the code that match an item's name without naming the item, like a bot name
+NOT_ITEM_NAMES = { 'Chucklenuts' }
+
 # Attributes that only change how a weapon looks or sounds, ignored when looking for reskins
 COSMETIC_ATTRIBUTES = {
 	'kill eater score type', 'kill eater score type 2', 'kill eater score type 3', 'kill eater kill type',
@@ -1593,7 +1596,7 @@ def main():
 		os.path.join( game_dir, 'scripts', 'talker' ) } )
 	unused = find_unused_items( schema, code_strings | game_strings )
 	english = english_names( schema, os.path.join( args.tf, 'resource', 'tf_english.txt' ) )
-	removed_cosmetics = find_removed_cosmetics( schema, english, code_strings | game_strings | find_tf2_population_strings( args.tf ) )
+	removed_cosmetics = find_removed_cosmetics( schema, english, ( code_strings | game_strings | find_tf2_population_strings( args.tf ) ) - NOT_ITEM_NAMES )
 	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics )
 	removed_names = { schema.name( d ) for d in removed_items }
 	unselectable = [ d for d in unselectable if d not in removed_items ]

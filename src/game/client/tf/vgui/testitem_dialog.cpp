@@ -390,7 +390,7 @@ void CTestItemDialog::CloseAndUpdateItem( void )
 			iItemDef = ItemSystem()->GetItemSchema()->GetItemDefinitionByName("Football Helmet")->GetDefinitionIndex();
 			break;
 		case TI_TYPE_MISC1:
-			iItemDef = ItemSystem()->GetItemSchema()->GetItemDefinitionByName("Employee Badge A")->GetDefinitionIndex();
+			iItemDef = ItemSystem()->GetItemSchema()->GetItemDefinitionByName("Tux")->GetDefinitionIndex();
 			break;
 		case TI_TYPE_MISC2:
 			iItemDef = ItemSystem()->GetItemSchema()->GetItemDefinitionByName("High Five Taunt")->GetDefinitionIndex();

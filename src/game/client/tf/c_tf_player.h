@@ -506,8 +506,6 @@ public:
 	void	HalloweenBombHeadUpdate( void );
 
 
-	bool	IsUsingVRHeadset( void ){ return m_bUsingVRHeadset; }
-
 	bool	ShouldPlayerDrawParticles( void );
 
 	bool	IsPlayerOnSteamFriendsList( C_BasePlayer *pPlayer );
@@ -880,8 +878,6 @@ private:
 	float	m_flNextMiniCritEffectTime[ kBonusEffect_Count ];
 
 	CNetworkVar( bool, m_bUseBossHealthBar );
-
-	CNetworkVar( bool, m_bUsingVRHeadset );
 
 	CNetworkVar( bool, m_bForcedSkin );
 	CNetworkVar( int, m_nForcedSkin );

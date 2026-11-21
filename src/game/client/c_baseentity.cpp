@@ -2500,15 +2500,6 @@ void C_BaseEntity::ValidateModelIndex( void )
 		}
 	}
 
-	if ( IsLocalPlayerUsingVisionFilterFlags( TF_VISION_FILTER_ROME ) )
-	{
-		if ( m_nModelIndexOverrides[VISION_MODE_ROME] > 0 )
-		{
-			SetModelByIndex( m_nModelIndexOverrides[VISION_MODE_ROME] );
-			return;
-		}
-	}
-
 	if ( m_nModelIndexOverrides[VISION_MODE_NONE] > 0 ) 
 	{
 		SetModelByIndex( m_nModelIndexOverrides[VISION_MODE_NONE] );		

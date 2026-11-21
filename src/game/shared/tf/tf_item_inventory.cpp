@@ -19,7 +19,6 @@
 #include "c_tf_gamestats.h"
 #include "econ_notifications.h"
 #include "econ/econ_item_preset.h"
-#include "tf_shared_content_manager.h"
 #include "c_playerresource.h"
 #include "materialsystem/itexture.h"
 #include "tier3/mdlutils.h"

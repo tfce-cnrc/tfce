@@ -9892,6 +9892,8 @@
 				}
 			}
 		}
+
+
 		"264"
 		{
 			"name"	"Frying Pan"
@@ -20515,38 +20517,6 @@
 			}
 			"mouse_pressed_sound" 	"ui/item_helmet_pickup.wav"
 		}
-		"164"
-		{
-			"name"	"Employee Badge A"
-			"loadondemand"	"1"
-			"item_class"	"tf_wearable"
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Wearable_Badge"
-			"item_name"	"#TF_Employee_Badge_A"
-			"item_description"	"#TF_Employee_Badge_A_Desc"
-			"item_slot"	"misc"
-			"equip_region"	"medal"
-			"image_inventory"	"backpack/player/items/all_class/id_badge_gold"
-			"model_player"	"models/player/items/all_class/id_badge.mdl"
-			"used_by_classes"
-			{
-				"scout"	"1"
-				"sniper"	"1"
-				"soldier"	"1"
-				"demoman"	"1"
-				"medic"	"1"
-				"heavy"	"1"
-				"spy" "1"
-				"engineer" "1"
-				"pyro" "1"
-			}
-			"visuals"
-			{
-				"skin" "0"
-				"use_per_class_bodygroups" "1"
-			}
-			"mouse_pressed_sound"	"ui/item_medal_pickup.wav"
-		}
 		"178"
 		{
 			"name"	"Engineer Earmuffs"
@@ -20913,40 +20883,6 @@
 			}
 			"mouse_pressed_sound"	"ui/item_leather_pickup.wav"
 		}
-		"240"
-		{
-			"name"	"Worms Gear"
-			"loadondemand"	"1"
-			"item_class"	"tf_wearable"
-			"show_in_armory"	"1"
-			"item_type_name" "#TF_Wearable_Helmet"
-			"item_name"	"#TF_Worms_Gear"
-			"item_description"	"#TF_Worms_Gear_Desc"
-			"item_slot"	"head"
-			"equip_regions"
-			{
-				"hat"	"1"
-				"grenades"	"1"
-			}
-			"image_inventory"	"backpack/player/items/soldier/worms_gear"
-			"model_player"	"models/player/items/soldier/worms_gear.mdl"
-			"drop_type"	"none"
-			"used_by_classes"
-			{
-				"soldier"	"1"
-			}
-			"visuals"
-			{
-				"player_bodygroups"
-				{
-					"hat"			"1"
-					"grenades"		"1"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_helmet_pickup.wav"
-		}
-
-
 		"246"
 		{
 			"name"	"Pugilist's Protector"
@@ -23068,59 +23004,6 @@
 			}
 			"mouse_pressed_sound"	"ui/item_hat_pickup.wav"
 		}
-
-		"543"
-		{
-			"name"		"Hair of the Dog"
-			"prefab"	"halloween_costume_piece_2011"
-			"item_name"	"#TF_Hwn_DemoHat"
-			"item_description"	"#TF_Hwn_DemoHat_Desc"
-			"item_slot"	"head"
-			"equip_region"	"hat"
-			"image_inventory"	"backpack/player/items/demo/hwn_demo_hat"
-			"model_player"	"models/player/items/demo/hwn_demo_hat.mdl"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-		}
-		"544"
-		{
-			"name"	"Scottish Snarl"
-			"prefab"	"halloween_costume_piece_2011"
-			"item_name"	"#TF_Hwn_DemoMisc1"
-			"item_description"	"#TF_Hwn_DemoMisc1_Desc"
-			"item_slot"	"misc"
-			"equip_region"	"face"
-			"image_inventory"	"backpack/player/items/demo/hwn_demo_misc1"
-			"model_player"	"models/player/items/demo/hwn_demo_misc1.mdl"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-		}
-		"545"
-		{
-			"name"	"Pickled Paws"
-			"prefab"	"halloween_costume_piece_2011"
-			"item_name"	"#TF_Hwn_DemoMisc2"
-			"item_description"	"#TF_Hwn_DemoMisc2_Desc"
-			"item_slot"	"misc"
-			"equip_region"	"feet"
-			"image_inventory"	"backpack/player/items/demo/hwn_demo_misc2"
-			"model_player"	"models/player/items/demo/hwn_demo_misc2.mdl"
-			"used_by_classes"
-			{
-				"demoman"	"1"
-			}
-			"visuals"
-			{
-				"player_bodygroups"
-				{
-					"shoes"			"1"
-				}
-			}
-		}
 		"555"
 		{
 			"name"	"Idiot Box"
@@ -23171,51 +23054,6 @@
 			"used_by_classes"
 			{
 				"soldier"	"1"
-			}
-		}
-		"561"
-		{
-			"name"	"Can Opener"
-			"prefab"	"halloween_costume_piece_2011"
-			"item_name"	"#TF_Hwn_HeavyHat"
-			"item_description"	"#TF_Hwn_HeavyHat_Desc"
-			"item_slot"	"head"
-			"equip_region"	"hat"
-			"image_inventory"	"backpack/player/items/heavy/hwn_heavy_hat"
-			"model_player"	"models/player/items/heavy/hwn_heavy_hat.mdl"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-		}
-		"562"
-		{
-			"name"	"Soviet Stitch-Up"
-			"prefab"	"halloween_costume_piece_2011"
-			"item_name"	"#TF_Hwn_HeavyMisc1"
-			"item_description"	"#TF_Hwn_HeavyMisc1_Desc"
-			"item_slot"	"misc"
-			"equip_region"	"sleeves"
-			"image_inventory"	"backpack/player/items/heavy/hwn_heavy_misc1"
-			"model_player"	"models/player/items/heavy/hwn_heavy_misc1.mdl"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-		}
-		"563"
-		{
-			"name"	"Steel-Toed Stompers"
-			"prefab"	"halloween_costume_piece_2011"
-			"item_name"	"#TF_Hwn_HeavyMisc2"
-			"item_description"	"#TF_Hwn_HeavyMisc2_Desc"
-			"item_slot"	"misc"
-			"equip_region"	"feet"
-			"image_inventory"	"backpack/player/items/heavy/hwn_heavy_misc2"
-			"model_player"	"models/player/items/heavy/hwn_heavy_misc2.mdl"
-			"used_by_classes"
-			{
-				"heavy"	"1"
 			}
 		}
 		"596"
@@ -24846,65 +24684,6 @@
 			}
 			"mouse_pressed_sound"	"ui/item_robot_arm_pickup.wav"
 		}
-		"930"
-		{
-			"name"	"The Grand Duchess Tutu"
-			"prefab"	"halloween misc"
-			"capabilities"
-			{
-				"paintable"	"1"
-			}
-			"equip_region"	"heavy_belt"
-			"item_type_name"	"#TF_Wearable_Costume"
-			"item_name"	"#TF_GrandDuchessTutu"
-			"item_description"	"#TF_GrandDuchessTutu_Desc"
-			"image_inventory"	"backpack/player/items/heavy/heavy_fairy_tutu"
-			"model_player"		"models/player/items/heavy/heavy_fairy_tutu.mdl"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_hat_pickup.wav"
-		}
-		"931"
-		{
-			"name"	"The Grand Duchess Fairy Wings"
-			"prefab"	"halloween misc"
-			"capabilities"
-			{
-				"paintable"	"1"
-			}
-			"equip_region"	"back"
-			"item_type_name"	"#TF_Wearable_Costume"
-			"item_name"	"#TF_GrandDuchessFairyWings"
-			"item_description"	"#TF_GrandDuchessFairyWings_Desc"
-			"image_inventory"	"backpack/player/items/heavy/heavy_fairy_wings"
-			"model_player"		"models/player/items/heavy/heavy_fairy_wings.mdl"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_hat_pickup.wav"
-		}
-		"932"
-		{
-			"name"	"The Grand Duchess Tiara"
-			"prefab"	"halloween hat"
-			"capabilities"
-			{
-				"paintable"	"1"
-			}
-			"item_name"	"#TF_GrandDuchessTiara"
-			"item_type_name"	"#TF_Wearable_Costume"
-			"item_description"	"#TF_GrandDuchessTiara_Desc"
-			"image_inventory"	"backpack/player/items/heavy/heavy_fairy_tiara"
-			"model_player"		"models/player/items/heavy/heavy_fairy_tiara.mdl"
-			"used_by_classes"
-			{
-				"heavy"	"1"
-			}
-			"mouse_pressed_sound"	"ui/item_metal_tiny_pickup.wav"
-		}
 		"936"
 		{
 			"name"	"The Exorcizor"
@@ -25444,109 +25223,6 @@
 				"sniper"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_hat_pickup.wav"
-		}
-		"1033"
-		{
-			"name"	"The TF2VRH"
-			"loadondemand"	"1"
-			"item_class"	"tf_wearable"
-			"show_in_armory"	"1"
-			"item_type_name" "#TF_Wearable_Headset"
-			"item_name"	"#TF_TF2VRH"
-			"item_description"	"#TF_TF2VRH_Desc"
-			"equip_region"	"glasses"
-			"item_slot"	"misc"
-			"image_inventory"	"backpack/player/items/all_class/all_class_oculus_demo"
-			"drop_type"	"none"
-			"model_player_per_class"
-			{
-				"basename"	"models/player/items/all_class/all_class_oculus_%s.mdl"
-			}
-			"model_player_per_class_alt"
-			{
-				"scout"		"models/player/items/all_class/all_class_oculus_scout_on.mdl"
-				"sniper"	"models/player/items/all_class/all_class_oculus_sniper_on.mdl"
-				"soldier"	"models/player/items/all_class/all_class_oculus_soldier_on.mdl"
-				"demoman"	"models/player/items/all_class/all_class_oculus_demo_on.mdl"
-				"medic"		"models/player/items/all_class/all_class_oculus_medic_on.mdl"
-				"heavy"		"models/player/items/all_class/all_class_oculus_heavy_on.mdl"
-				"spy"		"models/player/items/all_class/all_class_oculus_spy_on.mdl"
-				"engineer"	"models/player/items/all_class/all_class_oculus_engineer_on.mdl"
-				"pyro"		"models/player/items/all_class/all_class_oculus_pyro_on.mdl"
-			}
-			"used_by_classes"
-			{
-				"scout"	"1"
-				"sniper"	"1"
-				"soldier"	"1"
-				"demoman"	"1"
-				"medic"	"1"
-				"heavy"	"1"
-				"spy" "1"
-				"engineer" "1"
-				"pyro" "1"
-			}
-			"visuals"
-			{
-				"player_bodygroups"
-				{
-					"hat"			"1"
-				}
-				"styles"
-				{
-					"0"
-					{
-						"model_player_per_class"
-						{
-							"basename"	"models/player/items/all_class/all_class_oculus_%s.mdl"
-						}
-						"model_player_per_class_alt"
-						{
-							"scout"		"models/player/items/all_class/all_class_oculus_scout_on.mdl"
-							"sniper"	"models/player/items/all_class/all_class_oculus_sniper_on.mdl"
-							"soldier"	"models/player/items/all_class/all_class_oculus_soldier_on.mdl"
-							"demoman"	"models/player/items/all_class/all_class_oculus_demo_on.mdl"
-							"medic"		"models/player/items/all_class/all_class_oculus_medic_on.mdl"
-							"heavy"		"models/player/items/all_class/all_class_oculus_heavy_on.mdl"
-							"spy"		"models/player/items/all_class/all_class_oculus_spy_on.mdl"
-							"engineer"	"models/player/items/all_class/all_class_oculus_engineer_on.mdl"
-							"pyro"		"models/player/items/all_class/all_class_oculus_pyro_on.mdl"
-						}
-						"name"	"#TF_TF2VRH_Style0"
-					}
-					"1"
-					{
-						"model_player_per_class"
-						{
-							"scout"		"models/player/items/all_class/all_class_oculus_scout_on.mdl"
-							"sniper"	"models/player/items/all_class/all_class_oculus_sniper_on.mdl"
-							"soldier"	"models/player/items/all_class/all_class_oculus_soldier_on.mdl"
-							"demoman"	"models/player/items/all_class/all_class_oculus_demo_on.mdl"
-							"medic"		"models/player/items/all_class/all_class_oculus_medic_on.mdl"
-							"heavy"		"models/player/items/all_class/all_class_oculus_heavy_on.mdl"
-							"spy"		"models/player/items/all_class/all_class_oculus_spy_on.mdl"
-							"engineer"	"models/player/items/all_class/all_class_oculus_engineer_on.mdl"
-							"pyro"		"models/player/items/all_class/all_class_oculus_pyro_on.mdl"
-						}
-						"model_player_per_class_alt"
-						{
-							"scout"		"models/player/items/all_class/all_class_oculus_scout_on.mdl"
-							"sniper"	"models/player/items/all_class/all_class_oculus_sniper_on.mdl"
-							"soldier"	"models/player/items/all_class/all_class_oculus_soldier_on.mdl"
-							"demoman"	"models/player/items/all_class/all_class_oculus_demo_on.mdl"
-							"medic"		"models/player/items/all_class/all_class_oculus_medic_on.mdl"
-							"heavy"		"models/player/items/all_class/all_class_oculus_heavy_on.mdl"
-							"spy"		"models/player/items/all_class/all_class_oculus_spy_on.mdl"
-							"engineer"	"models/player/items/all_class/all_class_oculus_engineer_on.mdl"
-							"pyro"		"models/player/items/all_class/all_class_oculus_pyro_on.mdl"
-						}
-						"skin_red" "0"
-						"skin_blu" "1"
-						"name"	"#TF_TF2VRH_Style1"
-					}
-				}
-			}
-			"mouse_pressed_sound" 	"ui/item_helmet_pickup.wav"
 		}
 
 
@@ -26892,319 +26568,6 @@
 			}
 			"mouse_pressed_sound"		"ui/item_hat_pickup.wav"
 		}
-		"30143"
-		{
-			"name"		"tw_demobot_armor"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_demobot_armor"
-			"item_description"		"#TF_tw_demobot_armor_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/demo/tw_demobot_armor/tw_demobot_armor"
-			"model_player"		"models/workshop/player/items/demo/tw_demobot_armor/tw_demobot_armor.mdl"
-			"used_by_classes"
-			{
-				"demoman"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30144"
-		{
-			"name"		"tw_demobot_helmet"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_demobot_helmet"
-			"item_description"		"#TF_tw_demobot_helmet_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/demo/tw_demobot_helmet/tw_demobot_helmet"
-			"model_player"		"models/workshop/player/items/demo/tw_demobot_helmet/tw_demobot_helmet.mdl"
-			"used_by_classes"
-			{
-				"demoman"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30145"
-		{
-			"name"		"tw_engineerbot_armor"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_engineerbot_armor"
-			"item_description"		"#TF_tw_engineerbot_armor_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/engineer/tw_engineerbot_armor/tw_engineerbot_armor"
-			"model_player"		"models/workshop/player/items/engineer/tw_engineerbot_armor/tw_engineerbot_armor.mdl"
-			"used_by_classes"
-			{
-				"engineer"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30146"
-		{
-			"name"		"tw_engineerbot_helmet"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_engineerbot_helmet"
-			"item_description"		"#TF_tw_engineerbot_helmet_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/engineer/tw_engineerbot_helmet/tw_engineerbot_helmet"
-			"model_player"		"models/workshop/player/items/engineer/tw_engineerbot_helmet/tw_engineerbot_helmet.mdl"
-			"used_by_classes"
-			{
-				"engineer"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30147"
-		{
-			"name"		"tw_heavybot_armor"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_heavybot_armor"
-			"item_description"		"#TF_tw_heavybot_armor_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/heavy/tw_heavybot_armor/tw_heavybot_armor"
-			"model_player"		"models/workshop/player/items/heavy/tw_heavybot_armor/tw_heavybot_armor.mdl"
-			"used_by_classes"
-			{
-				"heavy"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30148"
-		{
-			"name"		"tw_heavybot_helmet"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_heavybot_helmet"
-			"item_description"		"#TF_tw_heavybot_helmet_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/heavy/tw_heavybot_helmet/tw_heavybot_helmet"
-			"model_player"		"models/workshop/player/items/heavy/tw_heavybot_helmet/tw_heavybot_helmet.mdl"
-			"used_by_classes"
-			{
-				"heavy"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30149"
-		{
-			"name"		"tw_medibot_chariot"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_medibot_chariot"
-			"item_description"		"#TF_tw_medibot_chariot_Desc"
-			"equip_region"		"feet"
-			"image_inventory"		"backpack/workshop/player/items/medic/tw_medibot_chariot/tw_medibot_chariot"
-			"model_player"		"models/workshop/player/items/medic/tw_medibot_chariot/tw_medibot_chariot.mdl"
-			"used_by_classes"
-			{
-				"medic"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30150"
-		{
-			"name"		"tw_medibot_hat"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_medibot_hat"
-			"item_description"		"#TF_tw_medibot_hat_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/medic/tw_medibot_hat/tw_medibot_hat"
-			"model_player"		"models/workshop/player/items/medic/tw_medibot_hat/tw_medibot_hat.mdl"
-			"used_by_classes"
-			{
-				"medic"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30151"
-		{
-			"name"		"tw_pyrobot_armor"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_pyrobot_armor"
-			"item_description"		"#TF_tw_pyrobot_armor_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/pyro/tw_pyrobot_armor/tw_pyrobot_armor"
-			"model_player"		"models/workshop/player/items/pyro/tw_pyrobot_armor/tw_pyrobot_armor.mdl"
-			"used_by_classes"
-			{
-				"pyro"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30152"
-		{
-			"name"		"tw_pyrobot_helmet"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_pyrobot_helmet"
-			"item_description"		"#TF_tw_pyrobot_helmet_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/pyro/tw_pyrobot_helmet/tw_pyrobot_helmet"
-			"model_player"		"models/workshop/player/items/pyro/tw_pyrobot_helmet/tw_pyrobot_helmet.mdl"
-			"used_by_classes"
-			{
-				"pyro"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30153"
-		{
-			"name"		"tw_scoutbot_armor"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_scoutbot_armor"
-			"item_description"		"#TF_tw_scoutbot_armor_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/scout/tw_scoutbot_armor/tw_scoutbot_armor"
-			"model_player"		"models/workshop/player/items/scout/tw_scoutbot_armor/tw_scoutbot_armor.mdl"
-			"used_by_classes"
-			{
-				"scout"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30154"
-		{
-			"name"		"tw_scoutbot_hat"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_scoutbot_hat"
-			"item_description"		"#TF_tw_scoutbot_hat_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/scout/tw_scoutbot_hat/tw_scoutbot_hat"
-			"model_player"		"models/workshop/player/items/scout/tw_scoutbot_hat/tw_scoutbot_hat.mdl"
-			"used_by_classes"
-			{
-				"scout"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30155"
-		{
-			"name"		"tw_sniperbot_armor"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_sniperbot_armor"
-			"item_description"		"#TF_tw_sniperbot_armor_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/sniper/tw_sniperbot_armor/tw_sniperbot_armor"
-			"model_player"		"models/workshop/player/items/sniper/tw_sniperbot_armor/tw_sniperbot_armor.mdl"
-			"used_by_classes"
-			{
-				"sniper"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30156"
-		{
-			"name"		"tw_sniperbot_helmet"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_sniperbot_helmet"
-			"item_description"		"#TF_tw_sniperbot_helmet_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/sniper/tw_sniperbot_helmet/tw_sniperbot_helmet"
-			"model_player"		"models/workshop/player/items/sniper/tw_sniperbot_helmet/tw_sniperbot_helmet.mdl"
-			"used_by_classes"
-			{
-				"sniper"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30157"
-		{
-			"name"		"tw_soldierbot_armor"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_soldierbot_armor"
-			"item_description"		"#TF_tw_soldierbot_armor_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/soldier/tw_soldierbot_armor/tw_soldierbot_armor"
-			"model_player"		"models/workshop/player/items/soldier/tw_soldierbot_armor/tw_soldierbot_armor.mdl"
-			"used_by_classes"
-			{
-				"soldier"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30158"
-		{
-			"name"		"tw_soldierbot_helmet"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_soldierbot_helmet"
-			"item_description"		"#TF_tw_soldierbot_helmet_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/soldier/tw_soldierbot_helmet/tw_soldierbot_helmet"
-			"model_player"		"models/workshop/player/items/soldier/tw_soldierbot_helmet/tw_soldierbot_helmet.mdl"
-			"used_by_classes"
-			{
-				"soldier"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30159"
-		{
-			"name"		"tw_spybot_armor"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_type_name"		"#TF_Wearable_Armor"
-			"item_name"		"#TF_tw_spybot_armor"
-			"item_description"		"#TF_tw_spybot_armor_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/spy/tw_spybot_armor/tw_spybot_armor"
-			"model_player"		"models/workshop/player/items/spy/tw_spybot_armor/tw_spybot_armor.mdl"
-			"used_by_classes"
-			{
-				"spy"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30160"
-		{
-			"name"		"tw_spybot_hood"
-			"prefab"		"hat"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_spybot_hood"
-			"item_description"		"#TF_tw_spybot_hood_Desc"
-			"equip_region"		"hat"
-			"image_inventory"		"backpack/workshop/player/items/spy/tw_spybot_hood/tw_spybot_hood"
-			"model_player"		"models/workshop/player/items/spy/tw_spybot_hood/tw_spybot_hood.mdl"
-			"used_by_classes"
-			{
-				"spy"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
-		"30161"
-		{
-			"name"		"tw_sentrybuster"
-			"prefab"		"misc"
-			"show_in_armory"		"0"
-			"item_name"		"#TF_tw_sentrybuster"
-			"item_description"		"#TF_tw_sentrybuster_Desc"
-			"equip_region"		"shirt"
-			"image_inventory"		"backpack/workshop/player/items/demo/tw_sentrybuster/tw_sentrybuster"
-			"model_player"		"models/workshop/player/items/demo/tw_sentrybuster/tw_sentrybuster.mdl"
-			"used_by_classes"
-			{
-				"demoman"		"1"
-			}
-			"vision_filter_flags"		"4"
-		}
 		"30162"
 		{
 			"name"		"The Bone Dome"
@@ -28100,30 +27463,6 @@
 					}
 				}
 			}
-		}
-		"30320"
-		{
-			"name"		"Chucklenuts"
-			"prefab"		"misc"
-			"item_type_name"		"#TF_Wearable_Mascot"
-			"item_name"		"#TF_xms2013_scout_squirrel"
-			"item_description"		"#TF_xms2013_scout_squirrel_Desc"
-			"equip_region"		"left_shoulder"
-			"image_inventory"		"backpack/workshop/player/items/scout/xms2013_scout_squirrel/xms2013_scout_squirrel"
-			"capabilities"
-			{
-				"paintable"		"1"
-			}
-			"model_player"		"models/workshop/player/items/scout/xms2013_scout_squirrel/xms2013_scout_squirrel.mdl"
-			"used_by_classes"
-			{
-				"scout"		"1"
-			}
-			"static_attrs"
-			{
-				"counts as assister is some kind of pet this update is going to be awesome"	"1"
-			}
-			"mouse_pressed_sound"		"ui/item_hat_pickup.wav"
 		}
 		"30328"
 		{
@@ -32918,62 +32257,6 @@
 			}
 			"mouse_pressed_sound"		"ui/item_hat_pickup.wav"
 		}
-
-
-
-
-		"1899"
-		{
-			"name"	"World Traveler"
-			"loadondemand"	"1"
-			"item_class"	"tf_wearable"
-			"capabilities"
-			{
-				"paintable"		"1"
-			}
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Wearable_Hat"
-			"item_name"	"#TF_WorldTraveler"
-			"item_description"	"#TF_WorldTraveler_Desc"
-			"item_slot"	"head"
-			"equip_region"	"hat"
-			"image_inventory"	"backpack/player/items/all_class/world_traveller"
-			"model_player_per_class"
-			{
-				"basename"	"models/player/items/all_class/world_traveller_%s.mdl"
-			}
-			"drop_type"	"drop"
-			"used_by_classes"
-			{
-				"scout"	"1"
-				"sniper"	"1"
-				"soldier"	"1"
-				"demoman"	"1"
-				"medic"	"1"
-				"heavy"	"1"
-				"spy" "1"
-				"engineer" "1"
-				"pyro" "1"
-			}
-			"static_attrs"
-			{
-				"attach particle effect"	"20"
-			}
-			"visuals"
-			{
-				"player_bodygroups"
-				{
-					"hat"			"1"
-					"headphones"	"1"
-				}
-				"code_controlled_bodygroup"
-				{
-					"function"	"map_contributor"
-					"bodygroup"	"medal"
-				}
-			}
-			"mouse_pressed_sound"	"ui/item_hat_pickup.wav"
-		}
 		"5616"
 		{
 			"name"		"Voodoo-Cursed Soul (Armory)"
@@ -33121,31 +32404,6 @@
 			}
 			"item_description"	"#TF_Item_ZombieSniper_Desc"
 			"image_inventory"	"backpack/player/items/sniper/sniper_zombie"
-		}
-
-		"8938"
-		{
-			"name"					"Glitched Circuit Board"
-			"item_slot"				"misc"
-			"item_class"			"tf_wearable"
-			"show_in_armory"		"1"
-			"item_type_name"	"#TF_CircuitBoard_Type"
-			"item_name"	"#TF_Item_GlitchedCircuitBoard"
-			"item_description"	"#TF_Item_GlitchedCircuitBoard_Desc"
-			"image_inventory"	"backpack/crafting/glitched_circuit_board"
-			"used_by_classes"
-			{
-				"scout"	"1"
-				"sniper"	"1"
-				"soldier"	"1"
-				"demoman"	"1"
-				"medic"	"1"
-				"heavy"	"1"
-				"pyro" "1"
-				"spy" "1"
-				"engineer" "1"
-			}
-			"mouse_pressed_sound"	"ui/item_paper_pickup.wav"
 		}
 		"167"
 		{
@@ -40276,7 +39534,6 @@
 			}
 		}
 
-		
 		
 
 
@@ -47438,16 +46695,6 @@
 				"The Bootlegger"			"1"
 			}
 		}
-		"demo_halloween_2011"
-		{
-			"name" "#TF_Set_Demo_Halloween_2011"
-			"items"
-			{
-				"Hair of the Dog"		"1"
-				"Scottish Snarl"		"1"
-				"Pickled Paws"		"1"
-			}
-		}
 		"soldier_halloween_2011"
 		{
 			"name" "#TF_Set_Soldier_Halloween_2011"
@@ -47456,26 +46703,6 @@
 				"Idiot Box"			"1"
 				"Steel Pipes"		"1"
 				"Shoestring Budget"		"1"
-			}
-		}
-		"heavy_halloween_2011"
-		{
-			"name" "#TF_Set_Heavy_Halloween_2011"
-			"items"
-			{
-				"Can Opener"			"1"
-				"Soviet Stitch-Up"		"1"
-				"Steel-Toed Stompers"		"1"
-			}
-		}
-		"heavy_fairy"
-		{
-			"name" "#TF_Set_Heavy_Fairy"
-			"items"
-			{
-				"The Grand Duchess Tutu"		"1"
-				"The Grand Duchess Fairy Wings"	"1"
-				"The Grand Duchess Tiara"		"1"
 			}
 		}
 		"soldier_dumpster_diver"
@@ -47682,11 +46909,6 @@
 		
 		"cosmetic_unusual_effects"
 		{
-			"20"
-			{
-				"system"			"stamp_spin"
-				"attach_to_rootbone"	"1"
-			}
 			"28"
 			{
 				"system"				"drg_pipe_smoke"

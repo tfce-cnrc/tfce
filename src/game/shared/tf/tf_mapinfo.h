@@ -80,13 +80,6 @@ bool MapInfo_GetLeaderboardInfo( const char *pMapName, CUtlVector< LeaderboardEn
 int MapInfo_GetDonationAmount( uint32 unAccountID, const char *pLevelName );
 
 /**
- * @param unAccountID
- * @param pLevelName
- * return true if the player donated to the current map, false otherwise
- */
-bool MapInfo_DidPlayerDonate( uint32 unAccountID, const char *pLevelName );
-
-/**
  * Retrieve the duel wins leaderboard
  * @param scores
  * @param bGlobal

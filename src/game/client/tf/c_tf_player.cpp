@@ -90,7 +90,6 @@
 #include "tempent.h"
 #include "confirm_dialog.h"
 #include "c_tf_weapon_builder.h"
-#include "tf_shared_content_manager.h"
 #include "baseanimatedtextureproxy.h"
 #include "econ_entity.h"
 #include "halloween/tf_weapon_spellbook.h"
@@ -168,7 +167,6 @@ CON_COMMAND_F ( tf_test_bomb, "Test halloween bomb", 0 )
 
 ConVar test_vision_off( "test_vision_off", "0", FCVAR_NONE, "Force vision modes off!", VisionMode_ChangeCallback );
 ConVar test_pyrovision( "test_pyrovision", "0", FCVAR_NONE, "Force Pyrovision on!", VisionMode_ChangeCallback );
-ConVar test_romevision( "test_romevision", "0", FCVAR_NONE, "Force Romevision on!", VisionMode_ChangeCallback );
 ConVar test_halloweenvision( "test_halloweenvision", "0", FCVAR_NONE, "Force halloween vision on!", VisionMode_ChangeCallback );
 #endif
 
@@ -210,9 +208,6 @@ ConVar tf_spectate_pyrovision( "tf_spectate_pyrovision", "0", FCVAR_ARCHIVE, "Wh
 ConVar tf_replay_pyrovision( "tf_replay_pyrovision", "0", FCVAR_ARCHIVE, "When on, replays will be seen with Pyrovision active", VisionMode_ChangeCallback );
 
 ConVar tf_taunt_first_person( "tf_taunt_first_person", "0", FCVAR_NONE, "1 = taunts remain first-person" );
-
-ConVar tf_romevision_opt_in( "tf_romevision_opt_in", "0", FCVAR_ARCHIVE, "Enable Romevision in Mann vs. Machine mode when available." );
-ConVar tf_romevision_skip_prompt( "tf_romevision_skip_prompt", "0", FCVAR_ARCHIVE, "If nonzero, skip the prompt about sharing Romevision." );
 
 ConVar tf_chat_particle( "tf_chat_particle", "1", FCVAR_ARCHIVE, "Show typing bubble above player heads" );
 
@@ -3798,8 +3793,6 @@ IMPLEMENT_CLIENTCLASS_DT( C_TFPlayer, DT_TFPlayer, CTFPlayer )
 
 	RecvPropBool( RECVINFO( m_bUseBossHealthBar ) ),
 
-	RecvPropBool( RECVINFO( m_bUsingVRHeadset ) ),
-
 	RecvPropBool( RECVINFO( m_bForcedSkin ) ),
 	RecvPropInt( RECVINFO( m_nForcedSkin ) ),
 
@@ -3968,7 +3961,6 @@ C_TFPlayer::C_TFPlayer() :
 
 	m_bIsMiniBoss = false;
 	m_bUseBossHealthBar = false;
-	m_bUsingVRHeadset = false;
 
 	m_bForcedSkin = false;
 	m_nForcedSkin = 0;
@@ -4614,13 +4606,6 @@ void C_TFPlayer::OnDataChanged( DataUpdateType_t updateType )
 				{
 					engine->ChangeTeam( pTeam );
 				}
-			}
-
-			// let the server know that we're using a VR headset
-			if ( UseVR() )
-			{
-				KeyValues *kv = new KeyValues( "UsingVRHeadset" );
-				engine->ServerCmdKeyValues( kv );
 			}
 		}
 
@@ -7866,11 +7851,6 @@ int C_TFPlayer::GetVisionFilterFlags( bool bWeaponsCheck /*= false */  )
 			nFlags |= TF_VISION_FILTER_HALLOWEEN;
 		}
 
-		if ( test_romevision.GetBool() )
-		{
-			nFlags |= TF_VISION_FILTER_ROME;
-		}
-
 		if ( nFlags != 0 )
 		{
 			return nFlags;
@@ -7896,14 +7876,6 @@ int C_TFPlayer::GetVisionFilterFlags( bool bWeaponsCheck /*= false */  )
 	if ( TFGameRules()->IsHolidayActive( kHoliday_HalloweenOrFullMoon ) )
 	{
 		nVisionOptInFlags |= TF_VISION_FILTER_HALLOWEEN;
-	}
-
-	// opt-in for romevision?
-	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() && 
-		 TFSharedContentManager() && TFSharedContentManager()->IsSharedVisionAvailable( TF_VISION_FILTER_ROME ) && 
-		 tf_romevision_opt_in.GetBool() )
-	{
-		nVisionOptInFlags |= TF_VISION_FILTER_ROME;
 	}
 
 	return nVisionOptInFlags;
