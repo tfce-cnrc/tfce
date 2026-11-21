@@ -25,6 +25,11 @@ finds before TF2's. This script makes that copy from TF2's schema:
   their parents named in their place.
 - Prefabs only one weapon item uses, other than the weapon script prefabs, are
   moved into that item, so a weapon's own data is in its definition.
+- Only the cosmetics in KEPT_COSMETICS are kept, with Voodoo-Cursed souls, the
+  ones robots wear in TF2's MvM missions and ones code names. Item sets left
+  with no items go too.
+- Item definitions are ordered weapons first, then cosmetics and other
+  wearables, then taunts, then everything else, each group in Valve's order.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
   that can never be equipped (medals, tools, crates, bundles, map stamps,
   duplicates of other weapons and weapons of removed game modes), item keys nothing reads
@@ -34,7 +39,8 @@ finds before TF2's. This script makes that copy from TF2's schema:
 
 Valve's formatting is kept: the script deletes whole lines, rewrites "prefab"
 lines, turns "attributes" blocks into "static_attrs" lines, inserts the weapon
-script prefabs and appends the "mod_loadout" block. Weapon items that prefabs
+script prefabs, appends the "mod_loadout" block and moves whole item
+definitions into their groups. Weapon items that prefabs
 are moved into are written out again, keeping each line's text. Nothing else
 changes. Afterwards it parses its own output and
 checks every kept item resolves the same as before, apart from what was meant
@@ -118,6 +124,143 @@ MVM_UNSELECTABLE = [
 	30535,	# Kritz Or Treat Canteen
 ]
 MVM_UNSELECTABLE_NAME_PREFIXES = ( 'MvM GateBot ', 'Tour of Duty Badge' )
+
+# Cosmetics are items worn in these slots
+COSMETIC_SLOTS = ( 'head', 'misc' )
+
+# The cosmetics kept, by their English names, under the classes they were picked for.
+# Every other cosmetic is removed, unless its English name starts with one of
+# KEPT_COSMETIC_NAME_PREFIXES, robots wear it in TF2's MvM missions, or code names it.
+KEPT_COSMETICS = {
+	'scout': [
+		"Batter's Helmet", "Baseball Bill's Sports Shine", 'Bonk Helm', 'Ye Olde Baker Boy',
+		"Troublemaker's Tossle Cap", 'Milkman', 'Flipped Trilby', 'Essential Accessories', 'Superfan',
+		'El Jefe', 'Backwards Ballcap', 'Ball-Kicking Boots', 'Hermes', 'Boston Boom-Bringer', 'Fast Learner',
+		'Front Runner', "Dillinger's Duffel", "Fed-Fightin' Fedora", 'Triad Trinket', 'Track Terrorizer',
+		'Digit Divulger', 'Mutton Mann', 'Buck Turner All-Stars', 'Bigg Mann on Campus', 'Cool Cat Cardigan',
+		"Delinquent's Down Vest", 'Greased Lightning', 'Flapjack', "Frenchman's Formals", 'Weight Room Warmer',
+		'Ticket Boy', 'Argyle Ace', 'Paisley Pro', 'Pomade Prince', 'Red Socks', 'Southie Shinobi',
+		'Thirst Blood', 'Brooklyn Booties', 'Thermal Tracker', 'Flak Jack', 'Fortunate Son',
+		'Thrilling Tracksuit', "Death Racer's Helmet", "Bonk Batter's Backup", 'Airborne Attire',
+		'Aloha Apparel', 'Jungle Jersey', 'Transparent Trousers', "Trucker's Topper", 'Snowwing',
+		"Punk's Pomp", 'Wipe Out Wraps', "Catcher's Companion", "Juvenile's Jumper", 'Poolside Polo',
+		'California Cap', 'Brimmed Bootlegger', 'Prohibition Opposition', 'Commonwealth Commando',
+		'Epilogue Locks', 'Sole Providers', "Willis' Warmer", "Batter's Jersey", 'Strikeout',
+		'Voodoo-Cursed Scout Soul',
+		# Possible keeps
+		"Tanker's Top",
+	],
+	'soldier': [
+		"Soldier's Stash", "Sergeant's Drill Hat", "Grenadier's Softcap", 'Exquisite Rack',
+		"Honcho's Headgear", 'Armored Authority', 'Fancy Dress Uniform', "Jumper's Jeepcap",
+		'Hat with No Name', 'Idiot Box', 'Shoestring Budget', 'Steel Pipes', "Soldier's Stogie", 'War Pig',
+		'Voodoo-Cursed Soldier Soul', 'Mutton Mann', "Soldier's Slope Scopers", 'Cloud Crasher', 'Compatriot',
+		'Founding Father', 'Hornblower', 'Rebel Rouser', 'Valley Forge', 'Freedom Feathers', 'Hidden Dragon',
+		'Shaolin Sash', 'Antarctic Parka', 'Toy Soldier', "Killer's Kit", 'Classified Coif', 'Man in Slacks',
+		'Spook Specs', 'Coldfront Curbstompers', 'Condor Cap', 'Mistaken Movember', "Screamin' Eagle",
+		'Cold Snap Coat', "Patriot's Pouches", 'Nuke', 'Shellmet', 'Head Hedge', 'Jarhead', 'Trench Warfarer',
+		# Possible keeps
+		'Macho Mann', "Shogun's Shoulder Guard", "Killer's Kabuto",
+	],
+	'pyro': [
+		'Brigade Helm', 'Vintage Merryweather', 'Attendant', "Napper's Respite", 'Old Guadalajara',
+		"Pyromancer's Mask", "Connoisseur's Cap", 'Flamboyant Flamenco', 'Moonman Backpack', 'Pyrobotics Pack',
+		'Exorcizor', 'Voodoo-Cursed Pyro Soul', 'Nose Candy', 'Winter Wonderland Wrap', 'Plutonidome',
+		'Mair Mask', 'Burning Bandana', 'Soot Suit', 'Air Raider', 'Special Eyes', "Trickster's Turnout Gear",
+		'Hollowhead', 'Bone Dome', 'Blizzard Breather', 'Sub Zero Suit', 'Employee of the Mmmph', 'Frymaster',
+		'Gas Guzzler', "Lunatic's Leathers", 'Smoking Skid Lid', 'Mishap Mercenary', 'North Polar Fleece',
+		'Wartime Warmth', "Pyromancer's Hood", "Pyromancer's Raiments", 'Face of Mercy', 'Phobos Filter',
+		'Airtight Arsonist', "Fireman's Essentials", 'Burning Question', 'Hot Case', 'Impact Impaler',
+		'Fire Marshal', 'Oxygen Provider', 'Abyss Diver', 'Tropical Torcher',
+		# Possible keeps
+		'HazMat Headcase', 'Hard-Headed Hardware', "Frogmann's Fittings",
+	],
+	'demoman': [
+		"Demoman's Fro", 'Glengarry Bonnet', "Tippler's Tricorne", "Prince Tavish's Crown", 'Scotch Bonnet',
+		'Sober Stuntman', 'Reggaelator', "Tam O' Shanter", "Buccaneer's Bicorne", 'Hat with No Name',
+		'Snapped Pupil', 'Bird-Man of Aberdeen', 'King of Scotland Cape', 'Voodoo-Cursed Demoman Soul',
+		'Cool Breeze', 'Mutton Mann', 'Black Watch', 'Gaelic Garb', 'Gaelic Golf Bag', 'Pirate Bandana',
+		'Glasgow Great Helm', 'Whiskey Bib', 'Mann-Bird of Aberdeen', 'Sub Zero Suit', 'Tartan Tyrolean',
+		'Bushi-Dou', 'Sangu Sleeves', 'Allbrero', "Bomber's Bucket Hat", 'Double Dog Dare Demo Pants',
+		'Snow Sleeves', 'Scot Bonnet', 'Double Dynamite', 'Storm Stompers', 'Outta Sight', 'Shin Shredders',
+		'Hawaiian Hangover', 'Glasgow Bankroll',
+		# Possible keeps
+		'Tavish DeGroot Experience', 'Weight Room Warmer', 'Polly Putrid', 'Highland High Heels',
+		'Barefoot Brawler',
+	],
+	'heavy': [
+		"Officer's Ushanka", "Tough Guy's Toque", 'Hound Dog', 'Heavy Duty Rag', "Pugilist's Protector",
+		'Big Chief', "Coupe D'isaster", 'Magnificent Mongolian', "Capo's Capper", 'Security Shades', 'Pilotka',
+		'Gym Rat', 'Toss-Proof Towel', "Apparatchik's Apparel", 'Triad Trinket', 'Soviet Gentleman',
+		'Voodoo-Cursed Heavy Soul', 'Siberian Sophisticate', 'Bear Necessities', 'Borscht Belt',
+		'Red Army Robin', 'Chicken Kiev', 'Heavy-Weight Champ', 'Macho Mann', 'Cuban Bristle Crisis',
+		'Weight Room Warmer', 'Bullet Buzz', 'Minnesota Slick', 'Gone Commando', 'Heavy Lifter', 'War Goggles',
+		"Yuri's Revenge", 'Unshaved Bear', 'Hunter Heavy', 'Fur-Lined Fighter', 'Snow Sleeves',
+		"Commissar's Coat", 'Heavy Tourism', 'Airborne Attire', "Fat Man's Field Cap", 'Nuke', "Crook's Cap",
+		"Brute's Braces", 'Barbeque Bacon Britches',
+		# Possible keeps
+		"Copper's Hard Top", 'Dread Knot', 'One-Man Army', 'Katyusha', "Eliminator's Safeguard",
+		'Warmth Preserver', 'Siberian Sweater', 'Heavy Harness', 'Paka Parka', 'Combat Casual',
+		"Squatter's Right",
+	],
+	'engineer': [
+		'Mining Light', "Engineer's Cap", "Texas Slim's Dome Shine", 'Texas Ten Gallon', 'Hotrod',
+		"Safe'n'Sound", "Buckaroo's Hat", 'Big Country', 'Hat with No Name', 'Pencil Pusher',
+		'Virtual Reality Headset', 'Texas Half-Pants', 'Voodoo-Cursed Engineer Soul', 'Mutton Mann',
+		'Flared Frontiersman', 'Gold Digger', 'Ein', 'Scotch Saver', "Trencher's Tunic", 'Endothermic Exowear',
+		'Tools of the Trade', "Peacenik's Ponytail", 'Insulated Inventor', 'Snow Stompers',
+		'Wild West Waistcoat', 'Dad Duds', 'Aloha Apparel', 'Eingineer', 'Cargo Constructor', 'Hazard Handler',
+		'Westcoat', 'Alpine Apparel', 'Desk Engineer',
+		# Possible keeps
+		'Teufort Tooth Kicker', "Pardner's Pompadour", 'Special Eyes', 'Holstered Heaters', 'Rocket Operator',
+		'Standing Offer',
+	],
+	'medic': [
+		'Prussian Pickelhaube', "Otolaryngologist's Mirror", 'Vintage Tyrolean', "Physician's Procedure Mask",
+		"Gentleman's Gatsby", 'Blighted Beak', 'German Gonzila', 'Grimm Hatte', "Medic's Mountain Cap",
+		'Private Eye', "Surgeon's Stahlhelm", "Surgeon's Stethoscope", 'Dr. Whoa', 'Nine-Pipe Problem',
+		"Gentleman's Ushanka", 'Archimedes', 'Medi-Mask', 'Voodoo-Cursed Medic Soul', 'Der Wintermantel',
+		"Doc's Holiday", 'Mutton Mann', 'Baron von Havenaplane', 'Das Fantzipantzen', 'Ward', 'Medimedes',
+		"Colonel's Coat", 'Heat of Winter', 'Smock Surgeon', 'Medicine Manpurse', 'Ze Übermensch',
+		"Physician's Protector", 'Vascular Vestment', 'Gauzed Gaze', 'Surgical Survivalist', 'Field Practice',
+		'Lavish Labwear', 'Surgeon General', 'Shadow of Doubt', 'Viscera Visor',
+		# Possible keeps
+		"Surgeon's Side Satchel", 'Das Gutenkutteharen', 'Das Metalmeatencasen', 'Slick Cut',
+		'Fashionable Megalomaniac', 'Über-Wear', 'Puffed Practitioner', "Cardiologist's Cardigan",
+	],
+	'sniper': [
+		'Trophy Belt', "Master's Yellow Belt", "Professional's Panama", "Ritzy Rick's Hair Fixative",
+		"Shooter's Sola Topi", "Bloke's Bucket Hat", "Ol' Snaggletooth", "Villain's Veil", 'Crocodile Smile',
+		'Hat with No Name', "Swagman's Swatter", 'Outback Intellectual', "Liquidator's Lid", 'Sir Hootsalot',
+		'Voodoo-Cursed Sniper Soul', 'Mutton Mann', 'Cold Killer', 'Sydney Straw Boat',
+		'Birdman of Australiacatraz', 'Wet Works', 'Sir Shootsalot', 'Five-Month Shadow', 'Extra Layer',
+		'Snow Scoper', "Archer's Groundings", "Huntsman's Essentials", "Scoper's Smoke",
+		"Triggerman's Tacticals", 'Snow Sleeves', "Poacher's Safari Jacket", "Marksman's Mohair",
+		'Airborne Attire', 'Conspicuous Camouflage', 'Classy Capper', 'Cammy Jammies', 'Most Dangerous Mane',
+		'Down Tundra Coat', 'Puffy Polar Cap', 'Hawaiian Hunter', 'Night Riders',
+		# Possible keeps
+		'Desert Marauder', 'Chronomancer', 'Deep Cover Operator', 'Handsome Hitman', 'Crosshair Cardigan',
+		'Tropical Camo', 'Handsome Ranger',
+	],
+	'spy': [
+		'Fancy Fedora', "Frenchman's Beret", 'Familiar Fez', 'Détective Noir', 'Cosa Nostra Cap', 'Made Man',
+		"Rogue's Col Roule", 'Triad Trinket', 'Business Casual', 'Dr. Whoa', 'Hat of Cards',
+		'Cut Throat Concierge', 'Voodoo-Cursed Spy Soul', 'Pom-Pommed Provocateur', "Frenchman's Formals",
+		"L'homme Burglerre", 'Au Courant Assassin', 'A Hat to Kill For', "Lurker's Leathers", 'Stealthy Scarf',
+		'Puffy Provocateur', 'Aloha Apparel', 'Aristotle', "Assassin's Attire", 'Sneaky Blinder', 'Spy Ties',
+		# Possible keeps
+		"Charmer's Chapeau", 'Blood Banker', 'Deep Cover Operator', 'Chicago Overcoat', 'Turncoat',
+	],
+	'all': [
+		'Eye-Catcher', 'B.M.O.C.', 'Neckwear Headwear', 'Dead of Night', 'Graybanns', 'Well-Rounded Rifleman',
+		'Tux', "Merc's Muffler", 'Party Hat', 'Summer Shades', 'Proof of Purchase', 'Summer Hat', 'Scout Mask',
+		'Soldier Mask', 'Pyro Mask', 'Demoman Mask', 'Heavy Mask', 'Engineer Mask', 'Medic Mask',
+		'Sniper Mask', 'Spy Mask', 'Saxton Hale Mask',
+		# Possible keeps
+		"Bruiser's Bandanna", 'Brotherhood of Arms', 'Breakneck Baggies',
+	],
+}
+KEPT_COSMETIC_NAME_PREFIXES = ( 'Voodoo-Cursed ', )
 
 # Attributes that only change how a weapon looks or sounds, ignored when looking for reskins
 COSMETIC_ATTRIBUTES = {
@@ -724,6 +867,62 @@ def find_reissued( schema, english_path ):
 	return sorted( d for d, item in schema.items.items() if item.get( 'item_name', '' ).lstrip( '#' ).lower() in tokens )
 
 
+def english_names( schema, english_path ):
+	"""Each item's name as English players see it"""
+	with open( english_path, 'rb' ) as f:
+		text = decode_script( f.read() )
+	tokens = {}
+	for m in re.finditer( r'^\s*"([^"]+)"\s+"((?:[^"\\\n]|\\.)*)"', text, re.MULTILINE ):
+		tokens.setdefault( m.group( 1 ).lower(), m.group( 2 ) )
+	return { d: tokens.get( item.get( 'item_name', '' ).lstrip( '#' ).lower(), schema.name( d ) ) for d, item in schema.items.items() }
+
+
+def comparable_name( name ):
+	"""English names compared without case, curly apostrophes and a leading "The" """
+	return re.sub( r'^the ', '', name.replace( '’', '\'' ).strip().lower() )
+
+
+def is_cosmetic( schema, defindex ):
+	item = schema.items[ defindex ]
+	return item.get( 'item_slot' ) in COSMETIC_SLOTS and item.get( 'item_class', '' ).startswith( 'tf_wearable' )
+
+
+def find_removed_cosmetics( schema, english, kept_names ):
+	"""The cosmetics not in KEPT_COSMETICS or otherwise kept. Stops if a name there matches no
+	cosmetic, or one the class it's listed under can't use."""
+	cosmetics = {}
+	for defindex in schema.items:
+		if is_cosmetic( schema, defindex ):
+			cosmetics.setdefault( comparable_name( english[ defindex ] ), [] ).append( defindex )
+
+	listed = set()
+	errors = []
+	for player_class, names in KEPT_COSMETICS.items():
+		for name in names:
+			matches = cosmetics.get( comparable_name( name ) )
+			if not matches:
+				errors.append( 'No cosmetic is named "%s"' % name )
+				continue
+			listed.update( matches )
+			if player_class != 'all' and not any( player_class in schema.classes( d ) for d in matches ):
+				errors.append( '"%s" is listed for %s, who can\'t use it' % ( name, player_class ) )
+	if errors:
+		sys.exit( 'KEPT_COSMETICS is wrong:\n  ' + '\n  '.join( errors ) )
+
+	return [ d for ds in cosmetics.values() for d in ds if d not in listed
+		and not english[ d ].startswith( KEPT_COSMETIC_NAME_PREFIXES ) and schema.name( d ) not in kept_names ]
+
+
+def find_tf2_population_strings( tf_dir ):
+	"""Every quoted string in TF2's MvM missions, which name the items robots are given"""
+	strings = set()
+	vpk = Vpk( os.path.join( tf_dir, 'tf2_misc_dir.vpk' ) )
+	for path in vpk.entries:
+		if path.startswith( 'scripts/population/' ) and path.endswith( '.pop' ):
+			strings.update( re.findall( r'"([^"\n]+)"', decode_script( vpk.read( path ) ) ) )
+	return strings
+
+
 def matches_any( name, patterns ):
 	return any( fnmatch.fnmatchcase( name.lower(), pattern.lower() ) for pattern in patterns )
 
@@ -1233,6 +1432,40 @@ def inline_unique_prefabs( output, weapon_items, newline ):
 	return output, moved
 
 
+ITEM_GROUPS = ( 'weapons', 'cosmetics and other wearables', 'taunts', 'other items' )
+
+
+def item_group( schema, defindex ):
+	"""Where an item goes in the items section, as an index into ITEM_GROUPS"""
+	item = schema.items[ defindex ]
+	slot = item.get( 'item_slot' )
+	item_class = item.get( 'item_class', '' )
+	if slot in WEAPON_SLOTS or ( slot and is_weapon_class( item_class ) ):
+		return 0
+	if item_class.startswith( 'tf_wearable' ):
+		return 1
+	if slot == 'taunt':
+		return 2
+	return 3
+
+
+def reorder_items( output, groups ):
+	"""Moves the item definitions into their groups, keeping their order within each. groups maps
+	each item's index to its group. Entries other than items, like "default", stay first."""
+	items = parse_keyvalues( output ).find( 'items_game' ).find( 'items' ).children
+	starts = [ output.rfind( '\n', 0, node.start ) + 1 for node in items ]
+	ends = starts[ 1: ] + [ whole_lines( output, items[ -1 ].start, items[ -1 ].end )[ 1 ] ]
+	chunks = []
+	for node, start, end in zip( items, starts, ends ):
+		# Only blank lines may follow an item before the next
+		if output[ whole_lines( output, node.start, node.end )[ 1 ]:end ].strip():
+			sys.exit( 'Can\'t reorder the items, there\'s more than whitespace after "%s"' % node.key )
+		group = groups[ int( node.key ) ] if node.key.isdigit() else -1
+		chunks.append( ( group, len( chunks ), output[ start:end ] ) )
+	chunks.sort()
+	return output[ :starts[ 0 ] ] + ''.join( text for group, index, text in chunks ) + output[ ends[ -1 ]: ]
+
+
 def text_end( text, start ):
 	"""The end of the token at start"""
 	return start + len( re.match( r'"[^"]*"|\S+', text[ start: ] ).group( 0 ) )
@@ -1355,10 +1588,22 @@ def main():
 	output_dir = os.path.dirname( os.path.abspath( args.output ) )
 	game_dir = os.path.join( REPO_ROOT, 'game', 'mod_tf' )
 	code_strings = find_code_strings( os.path.join( REPO_ROOT, 'src', 'game' ) )
-	game_strings = find_game_strings( game_dir, { output_dir, os.path.dirname( DEFAULT_OUTPUT ), os.path.join( game_dir, 'cache' ) } )
+	# Voice line criteria naming an item just never match once it's gone, so they don't keep it
+	game_strings = find_game_strings( game_dir, { output_dir, os.path.dirname( DEFAULT_OUTPUT ), os.path.join( game_dir, 'cache' ),
+		os.path.join( game_dir, 'scripts', 'talker' ) } )
 	unused = find_unused_items( schema, code_strings | game_strings )
-	removed_items = set( removed ) | set( unused )
+	english = english_names( schema, os.path.join( args.tf, 'resource', 'tf_english.txt' ) )
+	removed_cosmetics = find_removed_cosmetics( schema, english, code_strings | game_strings | find_tf2_population_strings( args.tf ) )
+	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics )
 	removed_names = { schema.name( d ) for d in removed_items }
+	unselectable = [ d for d in unselectable if d not in removed_items ]
+
+	# Item sets left with no items go, along with the keys naming them
+	item_sets = schema.root.find( 'item_sets' )
+	for item_set in ( item_sets.children if item_sets is not None else [] ):
+		set_items = item_set.find( 'items' )
+		if set_items is not None and all( child.key in removed_names for child in set_items.children ):
+			removed_names.add( item_set.key )
 
 	cutter = Cutter()
 
@@ -1609,6 +1854,13 @@ def main():
 	# Prefabs only one weapon uses, moved into it
 	output, moved_prefabs = inline_unique_prefabs( output, { d for d in kept_items if schema.is_weapon( d ) }, newline )
 
+	# Weapons first, then cosmetics, taunts and everything else
+	groups = { d: item_group( schema, d ) for d in kept_items }
+	output = reorder_items( output, groups )
+	order = [ int( node.key ) for node in parse_keyvalues( output ).find( 'items_game' ).find( 'items' ).children if node.key.isdigit() ]
+	if order != sorted( order, key = lambda d: groups[ d ] ):
+		sys.exit( 'The items aren\'t in their groups' )
+
 	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes )
 
 	os.makedirs( os.path.dirname( args.output ), exist_ok = True )
@@ -1616,7 +1868,8 @@ def main():
 		f.write( output )
 
 	print( 'Removed reissued items: ' + ', '.join( '%d %s' % ( d, schema.name( d ) ) for d in removed ) )
-	print( 'Removed unused items: %d' % len( unused ) )
+	print( 'Removed unused items: %d, cosmetics not kept: %d' % ( len( unused ), len( set( removed_cosmetics ) - set( unused ) - set( removed ) ) ) )
+	print( 'Items: ' + ', '.join( '%d %s' % ( list( groups.values() ).count( i ), name ) for i, name in enumerate( ITEM_GROUPS ) ) )
 	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d (%d unused)' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ), len( unused_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
 	print( 'Unselectable MvM items: %d' % len( unselectable ) )
