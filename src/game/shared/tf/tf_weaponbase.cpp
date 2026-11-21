@@ -560,12 +560,12 @@ bool CTFWeaponBase::LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo )
 	const int iOwnerClass = pOwner ? pOwner->GetPlayerClass()->GetClassIndex() : TF_CLASS_UNDEFINED;
 	const bool bFound = TF_LoadWeaponInfo( pItemDef, GetClassname(), iOwnerClass, phWeaponFileInfo );
 
-#ifdef CLIENT_DLL
-	// A weapon spawns on the client before its item definition arrives, which binds the
-	// data again. Until then it has empty data.
+	// A weapon without an item has empty data, which isn't an error: the level start
+	// precache of each weapon entity has no item, and a weapon spawns on the client before
+	// its item definition arrives, which binds the data again. A weapon the server spawns
+	// without an item is removed in Spawn.
 	if ( !bHasItem )
 		return true;
-#endif
 
 	return bFound;
 }
