@@ -63,7 +63,7 @@ public:
 	virtual int			InternalDrawModel( int flags );
 	virtual bool		ShouldDraw();
 	virtual bool		ShouldDrawWhenPlayerIsDead() { return ( GetWeaponAssociatedWith() == NULL ); }
-	virtual bool		ShouldDrawParticleSystems( void );		// can't be const because it potentially mutates m_eParticleSystemVisibility state
+	virtual bool		ShouldDrawParticleSystems( void );
 	virtual int			GetWorldModelIndex( void );
 	virtual void		ValidateModelIndex( void );
 
@@ -91,14 +91,6 @@ private:
 #endif // GAME_DLL
 
 #if defined( CLIENT_DLL )
-	enum eParticleSystemVisibility
-	{
-		kParticleSystemVisibility_Undetermined,
-		kParticleSystemVisibility_Shown,
-		kParticleSystemVisibility_Hidden,
-	};
-	eParticleSystemVisibility m_eParticleSystemVisibility;
-
 	short		m_nWorldModelIndex;
 #endif
 };

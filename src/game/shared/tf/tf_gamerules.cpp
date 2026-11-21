@@ -9110,14 +9110,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 	}
 	else if ( info.GetDamageCustom() == TF_DMG_CUSTOM_TAUNTATK_GRENADE )
 	{
-		if ( pTFKiller && pTFKiller->IsWormsGearEquipped() )
-		{
-			killer_weapon_name = "tf_weapon_taunt_soldier_lumbricus";
-		}
-		else
-		{
-			killer_weapon_name = "tf_weapon_taunt_soldier";
-		}
+		killer_weapon_name = "tf_weapon_taunt_soldier";
 	}
 	else if ( info.GetDamageCustom() == TF_DMG_CUSTOM_TAUNTATK_ENGINEER_GUITAR_SMASH )
 	{
@@ -11871,27 +11864,7 @@ void CTFGameRules::ClientCommandKeyValues( edict_t *pEntity, KeyValues *pKeyValu
 	char const *pszCommand = pKeyValues->GetName();
 	if ( pszCommand && pszCommand[0] )
 	{
-        if ( FStrEq( pszCommand, "UsingVRHeadset" ) )
-		{
-			static CSchemaItemDefHandle pItemDef_OculusRiftHeadset( "The TF2VRH" );
-
-			// make sure they actually have the headset equipped before setting the flag
-			// we're only using this message to set the alt model for the TF2VRH model on the client
-			for ( int nWearable = 0; nWearable < pTFPlayer->GetNumWearables(); nWearable++ )
-			{
-				CEconWearable *pWearable = pTFPlayer->GetWearable( nWearable );
-				if ( pWearable && pWearable->GetAttributeContainer() )
-				{
-					CEconItemView *pItem = pWearable->GetAttributeContainer()->GetItem();
-					if ( pItem && pItem->GetStaticData() == pItemDef_OculusRiftHeadset )
-					{
-						pTFPlayer->SetUsingVRHeadset( true );
-						break;
-					}
-				}
-			}
-		}
-		else if ( FStrEq( pszCommand, "TestItems" ) )
+		if ( FStrEq( pszCommand, "TestItems" ) )
 		{
 			// KeyValues from ClientCommand don't use the global symbol table and their strings/symbols vanish, which
 			// breaks the itemtest machinery.  This behavior is to avoid malicious clients filling our string cache, but

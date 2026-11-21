@@ -22,24 +22,10 @@ static const char *s_TankModel[ TANK_DAMAGE_MODEL_COUNT ] =
 	"models/bots/boss_bot/boss_tank_damage3.mdl"
 };
 
-static const char *s_TankModelRome[ TANK_DAMAGE_MODEL_COUNT ] =
-{
-	"models/bots/tw2/boss_bot/boss_tank.mdl",
-	"models/bots/tw2/boss_bot/boss_tank_damage1.mdl",
-	"models/bots/tw2/boss_bot/boss_tank_damage2.mdl",
-	"models/bots/tw2/boss_bot/boss_tank_damage3.mdl"
-};
-
 #define TANK_LEFT_TRACK_MODEL	"models/bots/boss_bot/tank_track_L.mdl"
 #define TANK_RIGHT_TRACK_MODEL	"models/bots/boss_bot/tank_track_R.mdl"
 #define TANK_BOMB				"models/bots/boss_bot/bomb_mechanism.mdl"
 #define TANK_DESTRUCTION		"models/bots/boss_bot/boss_tank_part1_destruction.mdl"
-
-#define TANK_LEFT_TRACK_MODEL_ROME	"models/bots/tw2/boss_bot/tank_track_L.mdl"
-#define TANK_RIGHT_TRACK_MODEL_ROME	"models/bots/tw2/boss_bot/tank_track_R.mdl"
-#define TANK_BOMB_ROME				"models/bots/boss_bot/bomb_mechanism.mdl"
-#define TANK_DESTRUCTION_ROME		"models/bots/tw2/boss_bot/boss_tank_part1_destruction.mdl"
-
 
 #define MVM_DESTROY_TANK_QUICKLY_TIME 25.0f
 
@@ -90,7 +76,6 @@ CTFTankDestruction::CTFTankDestruction( void )
 void CTFTankDestruction::Precache( void )
 {
 	PrecacheModel( TANK_DESTRUCTION );
-	PrecacheModel( TANK_DESTRUCTION_ROME );
 
 	PrecacheParticleSystem( "explosionTrail_seeds_mvm" );
 	PrecacheParticleSystem( "fluidSmokeExpl_ring_mvm" );
@@ -104,7 +89,6 @@ void CTFTankDestruction::Spawn( void )
 {
 	SetModel( TANK_DESTRUCTION );
 	SetModelIndexOverride( VISION_MODE_NONE, modelinfo->GetModelIndex( TANK_DESTRUCTION ) );
-	SetModelIndexOverride( VISION_MODE_ROME, modelinfo->GetModelIndex( TANK_DESTRUCTION_ROME ) );
 
 	BaseClass::Spawn();
 
@@ -260,16 +244,11 @@ void CTFTankBoss::Precache( void )
 	for( int i=0; i<TANK_DAMAGE_MODEL_COUNT; ++i )
 	{
 		PrecacheModel( s_TankModel[i] );
-		PrecacheModel( s_TankModelRome[i] );
 	}
 
 	PrecacheModel( TANK_BOMB );
 	PrecacheModel( TANK_LEFT_TRACK_MODEL );
 	PrecacheModel( TANK_RIGHT_TRACK_MODEL );
-
-	PrecacheModel( TANK_BOMB_ROME );
-	PrecacheModel( TANK_LEFT_TRACK_MODEL_ROME );
-	PrecacheModel( TANK_RIGHT_TRACK_MODEL_ROME );
 
 	PrecacheParticleSystem( "smoke_train" );
 	PrecacheParticleSystem( "bot_impact_light" );
@@ -337,7 +316,6 @@ void CTFTankBoss::Spawn( void )
 	m_damageModelIndex = 0;
 	SetModel( s_TankModel[ m_damageModelIndex ] );
 	SetModelIndexOverride( VISION_MODE_NONE, modelinfo->GetModelIndex( s_TankModel[ m_damageModelIndex ] ) );
-	SetModelIndexOverride( VISION_MODE_ROME, modelinfo->GetModelIndex( s_TankModelRome[ m_damageModelIndex ] ) );
 	m_lastHealth = GetMaxHealth();
 
 	AddGlowEffect();
@@ -347,7 +325,6 @@ void CTFTankBoss::Spawn( void )
 	{
 		m_leftTracks->SetModel( TANK_LEFT_TRACK_MODEL );
 		m_leftTracks->SetModelIndexOverride( VISION_MODE_NONE, modelinfo->GetModelIndex( TANK_LEFT_TRACK_MODEL ) );
-		m_leftTracks->SetModelIndexOverride( VISION_MODE_ROME, modelinfo->GetModelIndex( TANK_LEFT_TRACK_MODEL_ROME ) );
 
 		// bonemerge into our model
 		m_leftTracks->FollowEntity( this, true );
@@ -369,7 +346,6 @@ void CTFTankBoss::Spawn( void )
 	{
 		m_rightTracks->SetModel( TANK_RIGHT_TRACK_MODEL );
 		m_rightTracks->SetModelIndexOverride( VISION_MODE_NONE, modelinfo->GetModelIndex( TANK_RIGHT_TRACK_MODEL ) );
-		m_rightTracks->SetModelIndexOverride( VISION_MODE_ROME, modelinfo->GetModelIndex( TANK_RIGHT_TRACK_MODEL_ROME ) );
 
 		// bonemerge into our model
 		m_rightTracks->FollowEntity( this, true );
@@ -391,7 +367,6 @@ void CTFTankBoss::Spawn( void )
 	{
 		m_bomb->SetModel( TANK_BOMB );
 		m_bomb->SetModelIndexOverride( VISION_MODE_NONE, modelinfo->GetModelIndex( TANK_BOMB ) );
-		m_bomb->SetModelIndexOverride( VISION_MODE_ROME, modelinfo->GetModelIndex( TANK_BOMB_ROME ) );
 
 		// bonemerge into our model
 		m_bomb->FollowEntity( this, true );
@@ -628,7 +603,6 @@ void CTFTankBoss::TankBossThink( void )
 			m_damageModelIndex = desiredModelIndex;
 			SetModel( s_TankModel[ m_damageModelIndex ] );
 			SetModelIndexOverride( VISION_MODE_NONE, modelinfo->GetModelIndex( s_TankModel[ m_damageModelIndex ] ) );
-			SetModelIndexOverride( VISION_MODE_ROME, modelinfo->GetModelIndex( s_TankModelRome[ m_damageModelIndex ] ) );
 
 			int nAnimSequence = LookupSequence( pchSequence );
 			if ( nAnimSequence > 0 )

@@ -596,11 +596,7 @@ public:
 
 	void DoNoiseMaker(); // Halloween event item support.
 
-	bool IsWormsGearEquipped( void ) const;
 	bool IsRobotCostumeEquipped( void ) const;
-	bool IsDemowolf( void ) const;
-	bool IsFrankenHeavy( void ) const;
-	bool IsFairyHeavy( void ) const;
 	bool IsZombieCostumeEquipped( void ) const;
 	bool HasWearablesEquipped( const CSchemaItemDefHandle *ppItemDefs, int nWearables ) const;
 
@@ -620,8 +616,6 @@ public:
 	void ApplyGenericPushbackImpulse( const Vector &vecImpulse, CTFPlayer *pAttacker );
 
 	void SetUseBossHealthBar( bool bUseBossHealthBar ) { m_bUseBossHealthBar = bUseBossHealthBar; }
-
-	void SetUsingVRHeadset( bool bState ){ m_bUsingVRHeadset = bState; }
 
 	static bool m_bTFPlayerNeedsPrecache;
 
@@ -1440,8 +1434,6 @@ private:
 	CountdownTimer		m_booTimer;
 
 	CNetworkVar( bool, m_bUseBossHealthBar );
-
-	CNetworkVar( bool, m_bUsingVRHeadset );
 
 	CNetworkVar( bool, m_bForcedSkin );
 	CNetworkVar( int, m_nForcedSkin );
