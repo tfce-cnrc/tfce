@@ -739,9 +739,18 @@ void CBaseObject::DeterminePlaybackRate( void )
 
 	if ( IsBuilding() )
 	{
-		// Default half rate, author build anim as if one player is building
-		// ConstructionMultiplier already contains the reverse
-		SetPlaybackRate( GetConstructionMultiplier() * 0.5 );	
+		// Stretch the build animation over the construction time, so its sounds
+		// line up with build progress. ConstructionMultiplier already contains the reverse
+		float flSequenceDuration = SequenceDuration();
+		if ( m_flTotalConstructionTime > 0.0f && flSequenceDuration > 0.0f )
+		{
+			SetPlaybackRate( GetConstructionMultiplier() * flSequenceDuration / m_flTotalConstructionTime );
+		}
+		else
+		{
+			// Default half rate, author build anim as if one player is building
+			SetPlaybackRate( GetConstructionMultiplier() * 0.5 );
+		}
 	}
 	else
 	{

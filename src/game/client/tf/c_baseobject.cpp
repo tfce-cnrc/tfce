@@ -223,7 +223,9 @@ void C_BaseObject::OnDataChanged( DataUpdateType_t updateType )
 		}
 	}
 
-	if ( !IsBuilding() && m_iHealth != m_iOldHealth )
+	// Placement and construction health isn't damage, so wait until the building is up.
+	// Recalculate when construction finishes, as health may not change at that moment.
+	if ( !IsBuilding() && !IsPlacing() && ( m_iHealth != m_iOldHealth || m_bWasBuilding ) )
 	{
 		// recalc our damage particle state
 		BuildingDamageLevel_t damageLevel = CalculateDamageLevel();
