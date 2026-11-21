@@ -149,37 +149,6 @@ const char g_szBotBossModels[][ MAX_PATH ] =
 
 const char g_szBotBossSentryBusterModel[ MAX_PATH ] = "models/bots/demo/bot_sentry_buster.mdl";
 
-// Rome 2 promo models
-const char g_szRomePromoItems_Hat[][ MAX_PATH ] = 
-{
-	"", //TF_CLASS_UNDEFINED
-
-	"tw_scoutbot_hat",
-	"tw_sniperbot_helmet",
-	"tw_soldierbot_helmet",
-	"tw_demobot_helmet",
-	"tw_medibot_hat",
-	"tw_heavybot_helmet",
-	"tw_pyrobot_helmet",
-	"tw_spybot_hood",
-	"tw_engineerbot_helmet",
-};
-
-const char g_szRomePromoItems_Misc[][ MAX_PATH ] = 
-{
-	"", //TF_CLASS_UNDEFINED
-
-	"tw_scoutbot_armor",
-	"tw_sniperbot_armor",
-	"tw_soldierbot_armor",
-	"tw_demobot_armor",
-	"tw_medibot_chariot",
-	"tw_heavybot_armor",
-	"tw_pyrobot_armor",
-	"tw_spybot_armor",
-	"tw_engineerbot_armor",
-};
-
 const char *g_pszBreadModels[] = 
 {
 	"models/weapons/c_models/c_bread/c_bread_baguette.mdl",		// Spy
@@ -1045,7 +1014,6 @@ static const char* taunt_attack_name[] =
 	"TAUNTATK_ENGINEER_ARM_IMPALE",
 	"TAUNTATK_ENGINEER_ARM_KILL",
 	"TAUNTATK_ENGINEER_ARM_BLEND",
-	"TAUNTATK_SOLDIER_GRENADE_KILL_WORMSIGN",
 	"TAUNTATK_SHOW_ITEM",
 	"TAUNTATK_MEDIC_RELEASE_DOVES",
 	"TAUNTATK_PYRO_ARMAGEDDON",

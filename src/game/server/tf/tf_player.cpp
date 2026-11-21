@@ -791,8 +791,6 @@ IMPLEMENT_SERVERCLASS_ST( CTFPlayer, DT_TFPlayer )
 
 	SendPropBool( SENDINFO( m_bUseBossHealthBar ) ),
 
-	SendPropBool( SENDINFO( m_bUsingVRHeadset ) ),
-
 	SendPropBool( SENDINFO( m_bForcedSkin ) ),
 	SendPropInt( SENDINFO( m_nForcedSkin ), ANIMATION_SKIN_BITS ),
 
@@ -974,8 +972,6 @@ CTFPlayer::CTFPlayer()
 	m_bIsMiniBoss = false;
 
 	m_bUseBossHealthBar = false;
-
-	m_bUsingVRHeadset = false;
 
 	m_bForcedSkin = false;
 	m_nForcedSkin = 0;
@@ -2630,8 +2626,6 @@ void CTFPlayer::PrecacheMvM()
 	PrecacheModel( "models/items/currencypack_medium.mdl" );
 	PrecacheModel( "models/items/currencypack_large.mdl" );
 
-	PrecacheModel( "models/bots/tw2/boss_bot/twcarrier_addon.mdl" );
-    
 	PrecacheModel( "models/player/gibs/gibs_bolt.mdl" );
 
 	PrecacheParticleSystem( "bot_impact_light" );
@@ -15463,58 +15457,12 @@ bool CTFPlayer::IsAllowedToInitiateTauntWithPartner( const CEconItemView *pEconI
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-bool CTFPlayer::IsWormsGearEquipped( void ) const
-{
-	// If we have the Worms Gear equipped, play their custom sound
-	static CSchemaItemDefHandle ppItemDefWearables[] = { CSchemaItemDefHandle( "Worms Gear" ) };
-	return HasWearablesEquipped( ppItemDefWearables, ARRAYSIZE( ppItemDefWearables ) );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 bool CTFPlayer::IsRobotCostumeEquipped( void ) const
 {
 	if ( GetPlayerClass()->GetClassIndex() != TF_CLASS_SOLDIER )
 		return false;
 
 	static CSchemaItemDefHandle ppItemDefWearables[] = { CSchemaItemDefHandle( "Idiot Box" ), CSchemaItemDefHandle( "Steel Pipes" ), CSchemaItemDefHandle( "Shoestring Budget" ) };
-	return HasWearablesEquipped( ppItemDefWearables, ARRAYSIZE( ppItemDefWearables ) );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CTFPlayer::IsDemowolf( void ) const
-{
-	if ( GetPlayerClass()->GetClassIndex() != TF_CLASS_DEMOMAN )
-		return false;
-
-	static CSchemaItemDefHandle ppItemDefWearables[] = { CSchemaItemDefHandle( "Hair of the Dog" ), CSchemaItemDefHandle( "Scottish Snarl" ), CSchemaItemDefHandle( "Pickled Paws" ) };
-	return HasWearablesEquipped( ppItemDefWearables, ARRAYSIZE( ppItemDefWearables ) );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CTFPlayer::IsFrankenHeavy( void ) const
-{
-	if ( GetPlayerClass()->GetClassIndex() != TF_CLASS_HEAVYWEAPONS )
-		return false;
-
-	static CSchemaItemDefHandle ppItemDefWearables[] = { CSchemaItemDefHandle( "Can Opener" ), CSchemaItemDefHandle( "Soviet Stitch-Up" ), CSchemaItemDefHandle( "Steel-Toed Stompers" ) };
-	return HasWearablesEquipped( ppItemDefWearables, ARRAYSIZE( ppItemDefWearables ) );
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CTFPlayer::IsFairyHeavy( void ) const
-{
-	if ( GetPlayerClass()->GetClassIndex() != TF_CLASS_HEAVYWEAPONS )
-		return false;
-
-	static CSchemaItemDefHandle ppItemDefWearables[] = { CSchemaItemDefHandle( "The Grand Duchess Tutu" ), CSchemaItemDefHandle( "The Grand Duchess Fairy Wings" ), CSchemaItemDefHandle( "The Grand Duchess Tiara" ) };
 	return HasWearablesEquipped( ppItemDefWearables, ARRAYSIZE( ppItemDefWearables ) );
 }
 
@@ -16263,13 +16211,6 @@ void CTFPlayer::Taunt( taunts_t iTauntIndex, int iTauntConcept )
 	{
 		if ( !V_stricmp( szResponse, "scenes/player/soldier/low/taunt05.vcd" ) )
 		{
-			if ( IsWormsGearEquipped() )
-			{
-				m_flTauntAttackTime = gpGlobals->curtime + 1.4f;
-				m_iTauntAttack = TAUNTATK_SOLDIER_GRENADE_KILL_WORMSIGN;
-				return;
-			}
-
 			m_flTauntAttackTime = gpGlobals->curtime + 3.5f;
 			m_iTauntAttack = TAUNTATK_SOLDIER_GRENADE_KILL;
 		}
@@ -16637,12 +16578,6 @@ void CTFPlayer::DoTauntAttack( void )
 		{
 			NDebugOverlay::Box( vecCenter, -vecSize, vecSize, 0, 255, 0, 40, 10 );
 		}
-	}
-	else if ( iTauntAttack == TAUNTATK_SOLDIER_GRENADE_KILL_WORMSIGN )
-	{
-		EmitSound( "Taunt.WormsHHG" );
-		m_iTauntAttack = TAUNTATK_SOLDIER_GRENADE_KILL;
-		m_flTauntAttackTime = gpGlobals->curtime + 2.1;
 	}
 	else if ( iTauntAttack == TAUNTATK_SOLDIER_GRENADE_KILL )
 	{
@@ -17719,14 +17654,6 @@ void CTFPlayer::ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet )
 		{
 			criteriaSet.AppendCriteria( "IsRobotCostume", "1" );
 		}
-		else if ( IsDemowolf() )
-		{
-			criteriaSet.AppendCriteria( "IsDemowolf", "1" );
-		}
-		else if ( IsFrankenHeavy() )
-		{
-			criteriaSet.AppendCriteria( "IsFrankenHeavy", "1" );
-		}
 		// Single items with response rules
 		else
 		{
@@ -17771,14 +17698,6 @@ void CTFPlayer::ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet )
 	}
 	criteriaSet.AppendCriteria( "IsInHell", bInHell ? "1" : "0" );
 
-	if ( TFGameRules()->IsHolidayActive( kHoliday_HalloweenOrFullMoonOrValentines ) )
-	{
-		if ( IsFairyHeavy() )
-		{
-			criteriaSet.AppendCriteria( "IsFairyHeavy", "1" );
-		}
-	}
-	
 	if ( TFGameRules()->IsMannVsMachineMode() )
 	{
 		if ( GetTeamNumber() == TF_TEAM_PVE_DEFENDERS )

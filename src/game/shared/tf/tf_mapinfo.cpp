@@ -364,12 +364,6 @@ bool MapInfo_GetLeaderboardInfo( const char *pMapName, CUtlVector< LeaderboardEn
 	return false;
 }
 
-bool MapInfo_DidPlayerDonate( uint32 unAccountID, const char *pLevelName )
-{
-	// Donations were tracked with map stamps, which the mod doesn't have
-	return false;
-}
-
 int MapInfo_GetDonationAmount( uint32 unAccountID, const char *pLevelName )
 {
 	// Donations were tracked with map stamps, which the mod doesn't have

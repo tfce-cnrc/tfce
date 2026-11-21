@@ -313,11 +313,6 @@ bool IEconItemInterface::IsMarketable() const
 		if ( FindAttribute( pAttrDef_IsAustralium ) )
 			return true;
 
-		// Glitch GateHat Replacement Item
-		static CSchemaItemDefHandle pItemDef_GlitchedCircuit( "Glitched Circuit Board" );
-		if ( pItemDef == pItemDef_GlitchedCircuit )
-			return true;
-
 		// Anything that says it wants to be marketable.
 		static CSchemaAttributeDefHandle pAttrDef_IsMarketable( "is marketable" );
 		if ( FindAttribute( pAttrDef_IsMarketable ) )

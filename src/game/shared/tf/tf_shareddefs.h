@@ -235,9 +235,6 @@ extern const char g_szBotModels[TF_LAST_NORMAL_CLASS][ MAX_PATH ];
 extern const char g_szBotBossModels[TF_LAST_NORMAL_CLASS][ MAX_PATH ];
 extern const char g_szBotBossSentryBusterModel[ MAX_PATH ];
 
-extern const char g_szRomePromoItems_Hat[TF_LAST_NORMAL_CLASS][ MAX_PATH ];
-extern const char g_szRomePromoItems_Misc[TF_LAST_NORMAL_CLASS][ MAX_PATH ];
-
 int GetClassIndexFromString( const char *pClassName, int nLastClassIndex = TF_LAST_NORMAL_CLASS );
 
 // menu buttons are not in the same order as the defines
@@ -956,7 +953,6 @@ enum taunt_attack_t
 	TAUNTATK_ENGINEER_ARM_IMPALE,
 	TAUNTATK_ENGINEER_ARM_KILL,
 	TAUNTATK_ENGINEER_ARM_BLEND,
-	TAUNTATK_SOLDIER_GRENADE_KILL_WORMSIGN,
 	TAUNTATK_SHOW_ITEM,
 	TAUNTATK_MEDIC_RELEASE_DOVES,
 	TAUNTATK_PYRO_ARMAGEDDON,

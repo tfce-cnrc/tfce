@@ -73,7 +73,6 @@ CTFWearable::CTFWearable() : CEconWearable()
 	m_bDisguiseWearable = false;
 	m_hWeaponAssociatedWith = NULL;
 #if defined( CLIENT_DLL )
-	m_eParticleSystemVisibility = kParticleSystemVisibility_Undetermined;
 	m_nWorldModelIndex = 0;
 #endif
 
@@ -421,52 +420,13 @@ bool CTFWearable::ShouldDrawParticleSystems( void )
 	// otherwise we could get two particles showing at once (disguise wearable + real wearable).
 	Assert( !pPlayer->m_Shared.InCond( TF_COND_DISGUISED ) || IsDisguiseWearable() );
 
-	if ( bStealthed )
-	{
-		return false;
-	}
-
-	if ( m_eParticleSystemVisibility == kParticleSystemVisibility_Undetermined )
-	{
-		static CSchemaItemDefHandle pItemDef_MapLoverHat( "World Traveler" );
-
-		m_eParticleSystemVisibility = kParticleSystemVisibility_Shown;
-
-		const CEconItemView *pItem = GetAttributeContainer()->GetItem();
-		if ( pItem && pItem->GetStaticData() == pItemDef_MapLoverHat )
-		{
-			if ( MapInfo_DidPlayerDonate( pItem->GetAccountID(), engine->GetLevelName() ) == false )
-			{
-				m_eParticleSystemVisibility = kParticleSystemVisibility_Hidden;
-			}
-		}
-	}
-
-	return m_eParticleSystemVisibility == kParticleSystemVisibility_Shown;
+	return !bStealthed;
 }
 
 int CTFWearable::GetWorldModelIndex( void )
 {
 	if ( m_nWorldModelIndex == 0 )
 		return m_nModelIndex;
-
-	static CSchemaItemDefHandle pItemDef_OculusRiftHeadset( "The TF2VRH" );
-	const CEconItemView *pItem = GetAttributeContainer()->GetItem();
-	if ( pItem && pItem->GetStaticData() == pItemDef_OculusRiftHeadset )
-	{
-		CTFPlayer *pTFPlayer = ToTFPlayer( GetOwnerEntity() );
-		if ( pTFPlayer )
-		{
-			if ( pTFPlayer->IsUsingVRHeadset() && pTFPlayer->GetPlayerClass() )
-			{
-				const char *pszReplacementModel = pItem->GetStaticData()->GetPlayerDisplayModelAlt( pTFPlayer->GetPlayerClass()->GetClassIndex() );
-				if ( pszReplacementModel && pszReplacementModel[0] )
-				{
-					return modelinfo->GetModelIndex( pszReplacementModel );
-				}
-			}
-		}
-	}
 
 	//*********************************************************************************
 	// Parachute states
