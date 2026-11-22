@@ -15694,52 +15694,6 @@
 				"charge recharge rate increased"	"1.5"
 			}
 		}
-		"15000"
-		{
-			"name"		"concealedkiller_sniperrifle_nightowl"
-			"prefab"		"paintkit_weapon weapon_sniperrifle weapon_script_tf_weapon_sniperrifle"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_sniperrifle/c_sniperrifle_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"14"
-			}
-		}
-		"15001"
-		{
-			"name"		"concealedkiller_smg_woodsywidowmaker"
-			"prefab"		"paintkit_weapon weapon_smg weapon_script_tf_weapon_smg"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_smg/c_smg_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"13"
-			}
-		}
 		"15002"
 		{
 			"name"		"concealedkiller_scattergun_nightterror"
@@ -15761,29 +15715,6 @@
 			"static_attrs"
 			{
 				"paintkit_proto_def_index"		"11"
-			}
-		}
-		"15003"
-		{
-			"name"		"concealedkiller_shotgun_backwoodsboomstick"
-			"prefab"		"paintkit_weapon weapon_shotgun_multiclass weapon_script_tf_weapon_shotgun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_shotgun/c_shotgun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"12"
 			}
 		}
 		"15004"
@@ -15809,52 +15740,6 @@
 				"paintkit_proto_def_index"		"10"
 			}
 		}
-		"15005"
-		{
-			"name"		"concealedkiller_flamethrower_forestfire"
-			"prefab"		"paintkit_weapon_flamethrower weapon_script_tf_weapon_flamethrower"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_flamethrower/c_flamethrower_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"9"
-			}
-		}
-		"15006"
-		{
-			"name"		"concealedkiller_rocketlauncher_woodlandwarrior"
-			"prefab"		"paintkit_weapon weapon_rocketlauncher weapon_script_tf_weapon_rocketlauncher"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_rocketlauncher/c_rocketlauncher_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"6"
-			}
-		}
 		"15007"
 		{
 			"name"		"concealedkiller_sniperrifle_purplerange"
@@ -15876,29 +15761,6 @@
 			"static_attrs"
 			{
 				"paintkit_proto_def_index"		"7"
-			}
-		}
-		"15008"
-		{
-			"name"		"concealedkiller_medigun_maskedmender"
-			"prefab"		"paintkit_weapon weapon_medigun weapon_script_tf_weapon_medigun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_medigun/c_medigun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"5"
 			}
 		}
 		"15009"
@@ -15924,30 +15786,6 @@
 				"paintkit_proto_def_index"		"8"
 			}
 		}
-		"15010"
-		{
-			"name"		"concealedkiller_medigun_wrappedreviver"
-			"prefab"		"paintkit_weapon weapon_medigun weapon_script_tf_weapon_medigun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_medigun/c_medigun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"has team color paintkit"		"1"
-				"paintkit_proto_def_index"		"2"
-			}
-		}
 		"15011"
 		{
 			"name"		"concealedkiller_revolver_psychedelicslugger"
@@ -15969,30 +15807,6 @@
 			"static_attrs"
 			{
 				"paintkit_proto_def_index"		"3"
-			}
-		}
-		"15012"
-		{
-			"name"		"concealedkiller_stickybomblauncher_carpetbomber"
-			"prefab"		"paintkit_weapon weapon_stickybomb_launcher weapon_script_tf_weapon_pipebomblauncher"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_stickybomb_launcher/c_stickybomb_launcher_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"has team color paintkit"		"1"
-				"paintkit_proto_def_index"		"4"
 			}
 		}
 		"15013"
@@ -16161,29 +15975,6 @@
 				"paintkit_proto_def_index"		"19"
 			}
 		}
-		"15020"
-		{
-			"name"		"craftsmann_minigun_ironwood"
-			"prefab"		"paintkit_weapon weapon_minigun weapon_script_tf_weapon_minigun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_minigun/c_minigun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"20"
-			}
-		}
 		"15021"
 		{
 			"name"		"craftsmann_scattergun_countrycrusher"
@@ -16205,30 +15996,6 @@
 			"static_attrs"
 			{
 				"paintkit_proto_def_index"		"21"
-			}
-		}
-		"15022"
-		{
-			"name"		"craftsmann_smg_plaidpotshotter"
-			"prefab"		"paintkit_weapon weapon_smg weapon_script_tf_weapon_smg"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_smg/c_smg_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"has team color paintkit"		"1"
-				"paintkit_proto_def_index"		"22"
 			}
 		}
 		"15023"
@@ -16393,29 +16160,6 @@
 			"static_attrs"
 			{
 				"paintkit_proto_def_index"		"29"
-			}
-		}
-		"15030"
-		{
-			"name"		"teufort_flamethrower_bovineblazemaker"
-			"prefab"		"paintkit_weapon_flamethrower weapon_script_tf_weapon_flamethrower"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_flamethrower/c_flamethrower_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"30"
 			}
 		}
 		"15031"
@@ -16608,30 +16352,6 @@
 				"paintkit_proto_def_index"		"38"
 			}
 		}
-		"15039"
-		{
-			"name"		"teufort_medigun_civilservant"
-			"prefab"		"paintkit_weapon weapon_medigun weapon_script_tf_weapon_medigun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_medigun/c_medigun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"has team color paintkit"		"1"
-				"paintkit_proto_def_index"		"39"
-			}
-		}
 		"15040"
 		{
 			"name"		"teufort_minigun_citizenpain"
@@ -16701,54 +16421,6 @@
 			{
 				"has team color paintkit"		"1"
 				"paintkit_proto_def_index"		"42"
-			}
-		}
-		"15043"
-		{
-			"name"		"teufort_rocketlauncher_smalltownbringdown"
-			"prefab"		"paintkit_weapon weapon_rocketlauncher weapon_script_tf_weapon_rocketlauncher"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_rocketlauncher/c_rocketlauncher_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"has team color paintkit"		"1"
-				"paintkit_proto_def_index"		"43"
-			}
-		}
-		"15044"
-		{
-			"name"		"teufort_shotgun_civicduty"
-			"prefab"		"paintkit_weapon weapon_shotgun_multiclass weapon_script_tf_weapon_shotgun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_shotgun/c_shotgun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"has team color paintkit"		"1"
-				"paintkit_proto_def_index"		"44"
 			}
 		}
 		"15045"
@@ -16888,29 +16560,6 @@
 			{
 				"has team color paintkit"		"1"
 				"paintkit_proto_def_index"		"50"
-			}
-		}
-		"15051"
-		{
-			"name"		"powerhouse_revolver_deadreckoner"
-			"prefab"		"paintkit_weapon weapon_revolver weapon_script_tf_weapon_revolver"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_revolver/c_revolver_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"51"
 			}
 		}
 		"15052"
@@ -17099,52 +16748,6 @@
 				"paintkit_proto_def_index"		"59"
 			}
 		}
-		"15060"
-		{
-			"name"		"harvest_pistol_macabreweb"
-			"prefab"		"paintkit_weapon_pistol weapon_script_tf_weapon_pistol"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_pistol/c_pistol_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"63"
-			}
-		}
-		"15061"
-		{
-			"name"		"harvest_pistol_nutcracker"
-			"prefab"		"paintkit_weapon_pistol weapon_script_tf_weapon_pistol"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_pistol/c_pistol_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"61"
-			}
-		}
 		"15062"
 		{
 			"name"		"harvest_revolver_boneyard"
@@ -17192,75 +16795,6 @@
 				"paintkit_proto_def_index"		"65"
 			}
 		}
-		"15064"
-		{
-			"name"		"harvest_revolver_macabreweb"
-			"prefab"		"paintkit_weapon weapon_revolver weapon_script_tf_weapon_revolver"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_revolver/c_revolver_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"63"
-			}
-		}
-		"15065"
-		{
-			"name"		"harvest_scattergun_macabreweb"
-			"prefab"		"paintkit_weapon weapon_scattergun weapon_script_tf_weapon_scattergun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_scattergun/c_scattergun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"63"
-			}
-		}
-		"15066"
-		{
-			"name"		"harvest_flamethrower_autumn"
-			"prefab"		"paintkit_weapon_flamethrower weapon_script_tf_weapon_flamethrower"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_flamethrower/c_flamethrower_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"60"
-			}
-		}
 		"15067"
 		{
 			"name"		"harvest_flamethrower_pumpkinpatch"
@@ -17282,52 +16816,6 @@
 			"static_attrs"
 			{
 				"paintkit_proto_def_index"		"62"
-			}
-		}
-		"15068"
-		{
-			"name"		"harvest_flamethrower_nutcracker"
-			"prefab"		"paintkit_weapon_flamethrower weapon_script_tf_weapon_flamethrower"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_flamethrower/c_flamethrower_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"61"
-			}
-		}
-		"15069"
-		{
-			"name"		"harvest_scattergun_nutcracker"
-			"prefab"		"paintkit_weapon weapon_scattergun weapon_script_tf_weapon_scattergun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_scattergun/c_scattergun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"61"
 			}
 		}
 		"15070"
@@ -17400,52 +16888,6 @@
 				"paintkit_proto_def_index"		"65"
 			}
 		}
-		"15073"
-		{
-			"name"		"harvest_wrench_nutcracker"
-			"prefab"		"paintkit_weapon weapon_wrench weapon_script_tf_weapon_wrench"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_wrench/c_wrench_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"61"
-			}
-		}
-		"15074"
-		{
-			"name"		"harvest_wrench_autumn"
-			"prefab"		"paintkit_weapon weapon_wrench weapon_script_tf_weapon_wrench"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_wrench/c_wrench_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"60"
-			}
-		}
 		"15075"
 		{
 			"name"		"harvest_wrench_boneyard"
@@ -17493,29 +16935,6 @@
 				"paintkit_proto_def_index"		"65"
 			}
 		}
-		"15077"
-		{
-			"name"		"harvest_grenadelauncher_autumn"
-			"prefab"		"paintkit_weapon weapon_grenade_launcher weapon_script_tf_weapon_grenadelauncher"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_grenadelauncher/c_grenadelauncher_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"60"
-			}
-		}
 		"15078"
 		{
 			"name"		"harvest_medigun_wildwood"
@@ -17538,29 +16957,6 @@
 			{
 				"has team color paintkit"		"1"
 				"paintkit_proto_def_index"		"65"
-			}
-		}
-		"15079"
-		{
-			"name"		"harvest_grenadelauncher_macabreweb"
-			"prefab"		"paintkit_weapon weapon_grenade_launcher weapon_script_tf_weapon_grenadelauncher"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_grenadelauncher/c_grenadelauncher_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"63"
 			}
 		}
 		"15080"
@@ -17586,52 +16982,6 @@
 				"paintkit_proto_def_index"		"64"
 			}
 		}
-		"15081"
-		{
-			"name"		"harvest_rocketlauncher_autumn"
-			"prefab"		"paintkit_weapon weapon_rocketlauncher weapon_script_tf_weapon_rocketlauncher"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_rocketlauncher/c_rocketlauncher_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"60"
-			}
-		}
-		"15082"
-		{
-			"name"		"harvest_stickybomblauncher_autumn"
-			"prefab"		"paintkit_weapon weapon_stickybomb_launcher weapon_script_tf_weapon_pipebomblauncher"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_stickybomb_launcher/c_stickybomb_launcher_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"60"
-			}
-		}
 		"15083"
 		{
 			"name"		"harvest_stickybomblauncher_pumpkinpatch"
@@ -17655,75 +17005,6 @@
 				"paintkit_proto_def_index"		"62"
 			}
 		}
-		"15084"
-		{
-			"name"		"harvest_stickybomblauncher_macabreweb"
-			"prefab"		"paintkit_weapon weapon_stickybomb_launcher weapon_script_tf_weapon_pipebomblauncher"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_stickybomb_launcher/c_stickybomb_launcher_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"63"
-			}
-		}
-		"15085"
-		{
-			"name"		"harvest_shotgun_autumn"
-			"prefab"		"paintkit_weapon weapon_shotgun_multiclass weapon_script_tf_weapon_shotgun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_shotgun/c_shotgun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"60"
-			}
-		}
-		"15086"
-		{
-			"name"		"harvest_minigun_macabreweb"
-			"prefab"		"paintkit_weapon weapon_minigun weapon_script_tf_weapon_minigun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_minigun/c_minigun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"63"
-			}
-		}
 		"15087"
 		{
 			"name"		"harvest_minigun_pumpkinpatch"
@@ -17745,29 +17026,6 @@
 			"static_attrs"
 			{
 				"paintkit_proto_def_index"		"62"
-			}
-		}
-		"15088"
-		{
-			"name"		"harvest_minigun_nutcracker"
-			"prefab"		"paintkit_weapon weapon_minigun weapon_script_tf_weapon_minigun"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/weapons/c_models/c_minigun/c_minigun_festivizer.mdl"
-					}
-				}
-			}
-			"static_attrs"
-			{
-				"paintkit_proto_def_index"		"61"
 			}
 		}
 		"15089"
@@ -34424,11 +33682,6 @@
 			"item_name"	"#TF_dec25_ornament"
 			"image_inventory"	"backpack/workshop/smissmas_ball"
 		}
-
-
-
-
-
 		"9536"
 		{
 			"name"	"Paintkit"
@@ -44115,8 +43368,9 @@
 	{
 		// Generated by src/devtools/item_schema/build_items_game.py
 		//
-		// Weapons that only reskin another weapon, offered as styles of it in this order.
-		// Picking one equips the reskin's own definition.
+		// Weapons that only reskin another weapon, offered as styles of it in this order,
+		// and weapons with a war paint built in, offered in its War Paint menu.
+		// Picking one equips that weapon's own definition.
 		"style_variants"
 		{
 			"0"	// TF_WEAPON_BAT
@@ -44215,8 +43469,6 @@
 			{
 				"1123"	"1"	// Necro Smasher
 				"30758"	"1"	// Prinny Machete
-				"15073"	"1"	// harvest_wrench_nutcracker
-				"15074"	"1"	// harvest_wrench_autumn
 				"15075"	"1"	// harvest_wrench_boneyard
 				"15114"	"1"	// pyroland_wrench_torquedtohell
 				"15139"	"1"	// gentlemanne_wrench_dressedtokill
@@ -44237,11 +43489,8 @@
 			}
 			"9"	// TF_WEAPON_SHOTGUN_PRIMARY
 			{
-				"15003"	"1"	// concealedkiller_shotgun_backwoodsboomstick
 				"15016"	"1"	// craftsmann_shotgun_rusticruiner
-				"15044"	"1"	// teufort_shotgun_civicduty
 				"15047"	"1"	// powerhouse_shotgun_lightningrod
-				"15085"	"1"	// harvest_shotgun_autumn
 				"15109"	"1"	// pyroland_shotgun_flowerpower
 				"15132"	"1"	// gentlemanne_shotgun_coffinnail
 				"15133"	"1"	// gentlemanne_shotgun_dressedtokill
@@ -44249,11 +43498,8 @@
 			}
 			"10"	// TF_WEAPON_SHOTGUN_SOLDIER
 			{
-				"15003"	"1"	// concealedkiller_shotgun_backwoodsboomstick
 				"15016"	"1"	// craftsmann_shotgun_rusticruiner
-				"15044"	"1"	// teufort_shotgun_civicduty
 				"15047"	"1"	// powerhouse_shotgun_lightningrod
-				"15085"	"1"	// harvest_shotgun_autumn
 				"15109"	"1"	// pyroland_shotgun_flowerpower
 				"15132"	"1"	// gentlemanne_shotgun_coffinnail
 				"15133"	"1"	// gentlemanne_shotgun_dressedtokill
@@ -44261,11 +43507,8 @@
 			}
 			"11"	// TF_WEAPON_SHOTGUN_HWG
 			{
-				"15003"	"1"	// concealedkiller_shotgun_backwoodsboomstick
 				"15016"	"1"	// craftsmann_shotgun_rusticruiner
-				"15044"	"1"	// teufort_shotgun_civicduty
 				"15047"	"1"	// powerhouse_shotgun_lightningrod
-				"15085"	"1"	// harvest_shotgun_autumn
 				"15109"	"1"	// pyroland_shotgun_flowerpower
 				"15132"	"1"	// gentlemanne_shotgun_coffinnail
 				"15133"	"1"	// gentlemanne_shotgun_dressedtokill
@@ -44273,11 +43516,8 @@
 			}
 			"12"	// TF_WEAPON_SHOTGUN_PYRO
 			{
-				"15003"	"1"	// concealedkiller_shotgun_backwoodsboomstick
 				"15016"	"1"	// craftsmann_shotgun_rusticruiner
-				"15044"	"1"	// teufort_shotgun_civicduty
 				"15047"	"1"	// powerhouse_shotgun_lightningrod
-				"15085"	"1"	// harvest_shotgun_autumn
 				"15109"	"1"	// pyroland_shotgun_flowerpower
 				"15132"	"1"	// gentlemanne_shotgun_coffinnail
 				"15133"	"1"	// gentlemanne_shotgun_dressedtokill
@@ -44291,8 +43531,6 @@
 				"15029"	"1"	// craftsmann_scattergun_backcountryblaster
 				"15036"	"1"	// teufort_scattergun_sprucedeuce
 				"15053"	"1"	// powerhouse_scattergun_currentevent
-				"15065"	"1"	// harvest_scattergun_macabreweb
-				"15069"	"1"	// harvest_scattergun_nutcracker
 				"15106"	"1"	// pyroland_scattergun_bluemew
 				"15107"	"1"	// pyroland_scattergun_flowerpower
 				"15108"	"1"	// pyroland_scattergun_shottohell
@@ -44303,7 +43541,6 @@
 			"14"	// TF_WEAPON_SNIPERRIFLE
 			{
 				"851"	"1"	// The AWPer Hand
-				"15000"	"1"	// concealedkiller_sniperrifle_nightowl
 				"15007"	"1"	// concealedkiller_sniperrifle_purplerange
 				"15019"	"1"	// craftsmann_sniperrifle_lumberfromdownunder
 				"15023"	"1"	// craftsmann_sniperrifle_shotinthedark
@@ -44322,14 +43559,11 @@
 			{
 				"298"	"1"	// Iron Curtain
 				"15004"	"1"	// concealedkiller_minigun_kingofthejungle
-				"15020"	"1"	// craftsmann_minigun_ironwood
 				"15026"	"1"	// craftsmann_minigun_antiqueannihilator
 				"15031"	"1"	// teufort_minigun_warroom
 				"15040"	"1"	// teufort_minigun_citizenpain
 				"15055"	"1"	// powerhouse_minigun_brickhouse
-				"15086"	"1"	// harvest_minigun_macabreweb
 				"15087"	"1"	// harvest_minigun_pumpkinpatch
-				"15088"	"1"	// harvest_minigun_nutcracker
 				"15098"	"1"	// pyroland_minigun_braincandy
 				"15099"	"1"	// pyroland_minigun_mistercuddles
 				"15123"	"1"	// gentlemanne_minigun_coffinnail
@@ -44339,8 +43573,6 @@
 			}
 			"16"	// TF_WEAPON_SMG
 			{
-				"15001"	"1"	// concealedkiller_smg_woodsywidowmaker
-				"15022"	"1"	// craftsmann_smg_plaidpotshotter
 				"15032"	"1"	// teufort_smg_treadplatetormenter
 				"15037"	"1"	// teufort_smg_teamsprayer
 				"15058"	"1"	// powerhouse_smg_lowprofile
@@ -44351,13 +43583,10 @@
 			}
 			"18"	// TF_WEAPON_ROCKETLAUNCHER
 			{
-				"15006"	"1"	// concealedkiller_rocketlauncher_woodlandwarrior
 				"15014"	"1"	// concealedkiller_rocketlauncher_sandcannon
 				"15028"	"1"	// craftsmann_rocketlauncher_americanpastoral
-				"15043"	"1"	// teufort_rocketlauncher_smalltownbringdown
 				"15052"	"1"	// powerhouse_rocketlauncher_shellshocker
 				"15057"	"1"	// powerhouse_rocketlauncher_aquamarine
-				"15081"	"1"	// harvest_rocketlauncher_autumn
 				"15104"	"1"	// pyroland_rocketlauncher_bluemew
 				"15105"	"1"	// pyroland_rocketlauncher_braincandy
 				"15129"	"1"	// gentlemanne_rocketlauncher_coffinnail
@@ -44366,8 +43595,6 @@
 			}
 			"19"	// TF_WEAPON_GRENADELAUNCHER
 			{
-				"15077"	"1"	// harvest_grenadelauncher_autumn
-				"15079"	"1"	// harvest_grenadelauncher_macabreweb
 				"15091"	"1"	// pyroland_grenadelauncher_rainbow
 				"15092"	"1"	// pyroland_grenadelauncher_sweetdreams
 				"15116"	"1"	// gentlemanne_grenadelauncher_coffinnail
@@ -44378,14 +43605,11 @@
 			"20"	// TF_WEAPON_PIPEBOMBLAUNCHER
 			{
 				"15009"	"1"	// concealedkiller_stickybomblauncher_suddenflurry
-				"15012"	"1"	// concealedkiller_stickybomblauncher_carpetbomber
 				"15024"	"1"	// craftsmann_stickybomblauncher_blastedbombardier
 				"15038"	"1"	// teufort_stickybomblauncher_rooftopwrangler
 				"15045"	"1"	// powerhouse_stickybomblauncher_liquidasset
 				"15048"	"1"	// powerhouse_stickybomblauncher_pinkelephant
-				"15082"	"1"	// harvest_stickybomblauncher_autumn
 				"15083"	"1"	// harvest_stickybomblauncher_pumpkinpatch
-				"15084"	"1"	// harvest_stickybomblauncher_macabreweb
 				"15113"	"1"	// pyroland_stickybomblauncher_sweetdreams
 				"15137"	"1"	// gentlemanne_stickybomblauncher_coffinnail
 				"15138"	"1"	// gentlemanne_stickybomblauncher_dressedtokill
@@ -44395,15 +43619,11 @@
 			{
 				"741"	"1"	// The Rainblower
 				"30474"	"1"	// The Nostromo Napalmer
-				"15005"	"1"	// concealedkiller_flamethrower_forestfire
 				"15017"	"1"	// craftsmann_flamethrower_barnburner
-				"15030"	"1"	// teufort_flamethrower_bovineblazemaker
 				"15034"	"1"	// teufort_flamethrower_earthskyandfire
 				"15049"	"1"	// powerhouse_flamethrower_flashfryer
 				"15054"	"1"	// powerhouse_flamethrower_turbinetorcher
-				"15066"	"1"	// harvest_flamethrower_autumn
 				"15067"	"1"	// harvest_flamethrower_pumpkinpatch
-				"15068"	"1"	// harvest_flamethrower_nutcracker
 				"15089"	"1"	// pyroland_flamethrower_balloonicorn
 				"15090"	"1"	// pyroland_flamethrower_rainbow
 				"15115"	"1"	// gentlemanne_flamethrower_coffinnail
@@ -44420,8 +43640,6 @@
 				"15041"	"1"	// teufort_pistol_localhero
 				"15046"	"1"	// powerhouse_pistol_blackdahlia
 				"15056"	"1"	// powerhouse_pistol_sandstonespecial
-				"15060"	"1"	// harvest_pistol_macabreweb
-				"15061"	"1"	// harvest_pistol_nutcracker
 				"15100"	"1"	// pyroland_pistol_bluemew
 				"15101"	"1"	// pyroland_pistol_braincandy
 				"15102"	"1"	// pyroland_pistol_shottohell
@@ -44434,10 +43652,8 @@
 				"15011"	"1"	// concealedkiller_revolver_psychedelicslugger
 				"15027"	"1"	// craftsmann_revolver_oldcountry
 				"15042"	"1"	// teufort_revolver_mayor
-				"15051"	"1"	// powerhouse_revolver_deadreckoner
 				"15062"	"1"	// harvest_revolver_boneyard
 				"15063"	"1"	// harvest_revolver_wildwood
-				"15064"	"1"	// harvest_revolver_macabreweb
 				"15103"	"1"	// pyroland_revolver_flowerpower
 				"15127"	"1"	// gentlemanne_revolver_coffinnail
 				"15128"	"1"	// gentlemanne_revolver_topshelf
@@ -44445,10 +43661,7 @@
 			}
 			"29"	// TF_WEAPON_MEDIGUN
 			{
-				"15008"	"1"	// concealedkiller_medigun_maskedmender
-				"15010"	"1"	// concealedkiller_medigun_wrappedreviver
 				"15025"	"1"	// craftsmann_medigun_reclaimedreanimator
-				"15039"	"1"	// teufort_medigun_civilservant
 				"15050"	"1"	// powerhouse_medigun_sparkoflife
 				"15078"	"1"	// harvest_medigun_wildwood
 				"15097"	"1"	// pyroland_medigun_flowerpower

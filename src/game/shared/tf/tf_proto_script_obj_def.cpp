@@ -19,6 +19,7 @@
 #ifdef CLIENT_DLL
 	#include "icommandline.h"
 	#include <vgui/ILocalize.h>
+	#include "econ_paintkit.h"
 #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -630,9 +631,46 @@ bool CProtoBufScriptObjectDefinitionManager::Init()
 
 	{
 		BInitDefinitions();
+#if CLIENT_DLL
+		RemoveWarPaintNameSuffixes();
+#endif
 		return true;
 	}
 }
+
+#if CLIENT_DLL
+//-----------------------------------------------------------------------------
+// Purpose: War paints re-released for every weapon are named "<name> Mk.II". The
+//			originals locked to one weapon are gone, so the suffix is dropped. Most
+//			languages don't translate it; ones that do keep it.
+//-----------------------------------------------------------------------------
+void CProtoBufScriptObjectDefinitionManager::RemoveWarPaintNameSuffixes()
+{
+	if ( !g_pVGuiLocalize )
+		return;
+
+	const wchar_t wszSuffix[] = L" Mk.II";
+	const int nSuffixLen = V_ARRAYSIZE( wszSuffix ) - 1;
+
+	const DefinitionMap_t &mapDefs = GetDefinitionMapForType( DEF_TYPE_PAINTKIT_DEFINITION );
+	FOR_EACH_MAP_FAST( mapDefs, i )
+	{
+		const char *pszToken = assert_cast< const CPaintKitDefinition * >( mapDefs[i] )->GetDescriptionToken();
+		const wchar_t *pwszName = pszToken && *pszToken ? g_pVGuiLocalize->Find( pszToken ) : NULL;
+		if ( !pwszName )
+			continue;
+
+		const int nLen = V_wcslen( pwszName );
+		if ( nLen <= nSuffixLen || V_wcscmp( pwszName + nLen - nSuffixLen, wszSuffix ) )
+			continue;
+
+		wchar_t wszName[ 256 ];
+		V_wcsncpy( wszName, pwszName, sizeof( wszName ) );
+		wszName[ Min( nLen - nSuffixLen, (int)V_ARRAYSIZE( wszName ) - 1 ) ] = L'\0';
+		g_pVGuiLocalize->AddString( pszToken, wszName, NULL );
+	}
+}
+#endif
 
 void CProtoBufScriptObjectDefinitionManager::PostInit()
 {
