@@ -280,6 +280,9 @@ public:
 	virtual void PostInit();
 
 	bool BInitDefinitions();
+#ifdef CLIENT_DLL
+	void RemoveWarPaintNameSuffixes();
+#endif
 	bool BDefinitionsLoaded() const { return m_bDefinitionsLoaded && m_bDefinitionsPostDataLoadedCalled; }
 	bool BPostDefinitionsLoaded();
 	bool BPostDefinitionsCalled() const { return m_bDefinitionsPostDataLoadedCalled; }

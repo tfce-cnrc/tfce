@@ -29,6 +29,10 @@ finds before TF2's. This script makes that copy from TF2's schema:
   ones robots wear in TF2's MvM missions and ones code names. Item sets left
   with no items go too.
 - Only the taunts in KEPT_TAUNTS are kept, with ones code names.
+- Weapons with a war paint built in become styles of the stock weapon they're
+  painted on, which the loadout offers in its War Paint menu. Ones whose war
+  paint was re-released as a "Mk.II" war paint that applies to the same stock
+  weapon are removed, read from TF2's scripts/protodefs/proto_defs.vpd.
 - Item definitions are ordered weapons first, then cosmetics and other
   wearables, then taunts, then everything else, each group in Valve's order.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
@@ -950,6 +954,137 @@ def find_removed_unlisted( schema, english, kept_names, kind, is_kind, kept_tabl
 		and not english[ d ].startswith( kept_prefixes ) and schema.name( d ) not in kept_names ]
 
 
+#-----------------------------------------------------------------------------
+# War paints, read from TF2's compiled proto definitions
+#-----------------------------------------------------------------------------
+PROTO_DEF_TYPE_PAINTKIT_ITEM_DEFINITION = 8
+PROTO_DEF_TYPE_PAINTKIT_DEFINITION = 9
+PAINTKIT_ITEM_FIELDS = range( 5, 51 )	# CMsgPaintKit_Definition's "item" list and its per-weapon items
+
+
+def protobuf_fields( data ):
+	"""The ( field number, value ) pairs of a protobuf message. Length delimited values are bytes."""
+	def varint( i ):
+		value = shift = 0
+		while True:
+			byte = data[ i ]
+			i += 1
+			value |= ( byte & 0x7f ) << shift
+			shift += 7
+			if byte < 0x80:
+				return value, i
+
+	fields = []
+	i = 0
+	while i < len( data ):
+		key, i = varint( i )
+		wire_type = key & 7
+		if wire_type == 0:
+			value, i = varint( i )
+		elif wire_type == 1:
+			value, i = data[ i:i + 8 ], i + 8
+		elif wire_type == 2:
+			length, i = varint( i )
+			value, i = data[ i:i + length ], i + length
+		elif wire_type == 5:
+			value, i = data[ i:i + 4 ], i + 4
+		else:
+			sys.exit( 'Unsupported protobuf wire type %d' % wire_type )
+		fields.append( ( key >> 3, value ) )
+	return fields
+
+
+def protobuf_values( fields, number ):
+	return [ value for field, value in fields if field == number ]
+
+
+def read_paintkits( tf_dir ):
+	"""Each war paint's definition index -> ( English name, the item definitions it can be applied
+	to ). Reads scripts/protodefs/proto_defs.vpd the way CProtoBufScriptObjectDefinitionManager does."""
+	with open( os.path.join( tf_dir, 'scripts', 'protodefs', 'proto_defs.vpd' ), 'rb' ) as f:
+		data = f.read()
+	defs = {}
+	i = 0
+	while i < len( data ):
+		def_type, count = struct.unpack_from( '<ii', data, i )
+		i += 8
+		for _ in range( count ):
+			size, = struct.unpack_from( '<i', data, i )
+			fields = protobuf_fields( data[ i + 4:i + 4 + size ] )
+			i += 4 + size
+			header = protobuf_fields( protobuf_values( fields, 1 )[ 0 ] )
+			defs[ ( def_type, protobuf_values( header, 1 )[ 0 ] ) ] = ( fields, header )
+
+	def template_item( template ):
+		# A CMsgProtoDefID, either naming a paintkit item definition or holding one
+		ref = protobuf_fields( template )
+		instance = protobuf_values( ref, 11 )
+		if instance:
+			item = protobuf_fields( instance[ 0 ] )
+		else:
+			item = defs[ ( PROTO_DEF_TYPE_PAINTKIT_ITEM_DEFINITION, protobuf_values( ref, 1 )[ 0 ] ) ][ 0 ]
+		return protobuf_values( item, 2 )[ 0 ]
+
+	def items( defindex ):
+		fields, header = defs[ ( PROTO_DEF_TYPE_PAINTKIT_DEFINITION, defindex ) ]
+		out = set()
+		for number in PAINTKIT_ITEM_FIELDS:
+			for item in protobuf_values( fields, number ):
+				item_fields = protobuf_fields( item )
+				item_data = protobuf_values( item_fields, 5 )
+				can_apply = protobuf_values( protobuf_fields( item_data[ 0 ] ), 2 ) if item_data else []
+				if not can_apply or can_apply[ 0 ]:
+					out.add( template_item( protobuf_values( item_fields, 1 )[ 0 ] ) )
+		for prefab in protobuf_values( header, 3 ):
+			out |= items( protobuf_values( protobuf_fields( prefab ), 1 )[ 0 ] )
+		return out
+
+	with open( os.path.join( tf_dir, 'resource', 'tf_proto_obj_defs_english.txt' ), 'rb' ) as f:
+		text = decode_script( f.read() )
+	names = { m.group( 1 ): m.group( 2 ) for m in re.finditer( r'^\s*"([^"]+)"\s+"((?:[^"\\\n]|\\.)*)"', text, re.MULTILINE ) }
+
+	paintkits = {}
+	for ( def_type, defindex ), ( fields, header ) in defs.items():
+		prefab_only = protobuf_values( header, 5 )
+		if def_type != PROTO_DEF_TYPE_PAINTKIT_DEFINITION or ( prefab_only and prefab_only[ 0 ] ):
+			continue
+		name = names.get( '%d_%d_field { field_number: 2 }' % ( def_type, defindex ), '' )
+		paintkits[ defindex ] = ( name, items( defindex ) )
+	return paintkits
+
+
+def war_paint_target( schema, stock ):
+	"""The definition a stock weapon is war painted as: its "Upgradeable" version, or the one for its
+	item class its classes can use. Matches CSchemaLoadoutCache::Update."""
+	upgradeable = [ d for d in schema.items if schema.name( d ).startswith( 'Upgradeable ' ) ]
+	for d in upgradeable:
+		if schema.name( d ) == 'Upgradeable ' + schema.name( stock ):
+			return d
+	item_class = schema.items[ stock ].get( 'item_class' )
+	for d in sorted( upgradeable ):
+		if schema.items[ d ].get( 'item_class' ) == item_class and set( schema.classes( stock ) ) <= set( schema.classes( d ) ):
+			return d
+	return stock
+
+
+def find_replaced_war_paint_weapons( schema, paintkits ):
+	"""Weapons with a war paint built in that was re-released as a "Mk.II" war paint, which every
+	class using the weapon can apply to its stock weapon instead"""
+	by_name = { name: items for name, items in paintkits.values() if name }
+	replaced = []
+	for defindex in sorted( schema.items ):
+		paintkit = schema.attributes( defindex ).get( 'paintkit_proto_def_index' )
+		if not schema.is_weapon( defindex ) or paintkit is None or int( float( paintkit ) ) not in paintkits:
+			continue
+		mk2_items = by_name.get( paintkits[ int( float( paintkit ) ) ][ 0 ] + ' Mk.II' )
+		if mk2_items is None:
+			continue
+		stocks = [ schema.stock_weapon( c, schema.slot_for_class( defindex, c ) ) for c in schema.classes( defindex ) ]
+		if all( war_paint_target( schema, stock ) in mk2_items for stock in stocks ):
+			replaced.append( defindex )
+	return replaced
+
+
 def find_tf2_population_strings( tf_dir ):
 	"""Every quoted string in TF2's MvM missions, which name the items robots are given"""
 	strings = set()
@@ -1092,7 +1227,8 @@ def build_style_variants( schema, removed ):
 		for player_class in schema.classes( variant ):
 			add( schema.stock_weapon( player_class, 'melee' ), variant )
 
-	# Weapons with a war paint built in become styles of the stock weapon they're painted on
+	# Weapons with a war paint built in become styles of the stock weapon they're painted on. The
+	# loadout offers them in its War Paint menu instead of its Style menu.
 	for defindex in sorted( schema.items ):
 		if not schema.is_weapon( defindex ) or 'paintkit_proto_def_index' not in schema.attributes( defindex ):
 			continue
@@ -1575,8 +1711,9 @@ def build_mod_block( schema, variants, unselectable, newline ):
 		'\t{',
 		'\t\t// Generated by src/devtools/item_schema/build_items_game.py',
 		'\t\t//',
-		'\t\t// Weapons that only reskin another weapon, offered as styles of it in this order.',
-		'\t\t// Picking one equips the reskin\'s own definition.',
+		'\t\t// Weapons that only reskin another weapon, offered as styles of it in this order,',
+		'\t\t// and weapons with a war paint built in, offered in its War Paint menu.',
+		'\t\t// Picking one equips that weapon\'s own definition.',
 		'\t\t"style_variants"',
 		'\t\t{',
 	]
@@ -1618,7 +1755,8 @@ def main():
 	check_stock_items( schema )
 
 	removed = find_reissued( schema, os.path.join( args.tf, 'resource', 'tf_english.txt' ) )
-	variants = build_style_variants( schema, set( removed ) )
+	replaced_war_paints = [ d for d in find_replaced_war_paint_weapons( schema, read_paintkits( args.tf ) ) if d not in removed ]
+	variants = build_style_variants( schema, set( removed ) | set( replaced_war_paints ) )
 	unselectable = build_unselectable( schema, set( removed ) )
 
 	# Names the game code or the mod's scripts look up are kept
@@ -1633,7 +1771,7 @@ def main():
 	removed_cosmetics = find_removed_unlisted( schema, english, ( code_strings | game_strings | find_tf2_population_strings( args.tf ) ) - NOT_ITEM_NAMES,
 		'cosmetic', is_cosmetic, KEPT_COSMETICS, 'KEPT_COSMETICS', KEPT_COSMETIC_NAME_PREFIXES )
 	removed_taunts = find_removed_unlisted( schema, english, ( code_strings | game_strings ) - NOT_ITEM_NAMES, 'taunt', is_taunt, KEPT_TAUNTS, 'KEPT_TAUNTS' )
-	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics ) | set( removed_taunts )
+	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics ) | set( removed_taunts ) | set( replaced_war_paints )
 	removed_names = { schema.name( d ) for d in removed_items }
 	unselectable = [ d for d in unselectable if d not in removed_items ]
 
@@ -1909,6 +2047,7 @@ def main():
 	print( 'Removed reissued items: ' + ', '.join( '%d %s' % ( d, schema.name( d ) ) for d in removed ) )
 	print( 'Removed unused items: %d, cosmetics not kept: %d, taunts not kept: %d' % ( len( unused ), len( set( removed_cosmetics ) - set( unused ) - set( removed ) ),
 		len( set( removed_taunts ) - set( unused ) - set( removed ) ) ) )
+	print( 'Removed weapons whose war paint has a Mk.II: %d' % len( replaced_war_paints ) )
 	print( 'Items: ' + ', '.join( '%d %s' % ( list( groups.values() ).count( i ), name ) for i, name in enumerate( ITEM_GROUPS ) ) )
 	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d (%d unused)' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ), len( unused_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )

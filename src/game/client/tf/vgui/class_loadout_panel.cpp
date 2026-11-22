@@ -260,20 +260,48 @@ static void AddStyleMenuItems( vgui::Menu *pMenu, vgui::Panel *pTarget, const CT
 	}
 }
 
-// The name a reskin is listed under. Pre-painted weapons are named after their war paint.
+// The name a reskin is listed under
 static const wchar_t *GetVariantMenuName( const CTFItemDefinition *pVariantDef )
 {
-	uint32 unPaintKit = 0;
-	if ( TF_IsPrePaintedItem( pVariantDef ) && GetPaintKitDefIndex( pVariantDef, &unPaintKit ) )
-	{
-		const CPaintKitDefinition *pPaintKit = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, unPaintKit ) ) );
-		const wchar_t *pwszName = pPaintKit ? g_pVGuiLocalize->Find( pPaintKit->GetDescriptionToken() ) : NULL;
-		if ( pwszName )
-			return pwszName;
-	}
-
 	const wchar_t *pwszName = g_pVGuiLocalize->Find( pVariantDef->GetItemBaseName() );
 	return pwszName ? pwszName : L"?";
+}
+
+// The name a war paint is listed under
+static const wchar_t *GetPaintKitMenuName( uint32 unPaintKit )
+{
+	const CPaintKitDefinition *pPaintKit = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, unPaintKit ) ) );
+	const wchar_t *pwszName = pPaintKit ? g_pVGuiLocalize->Find( pPaintKit->GetDescriptionToken() ) : NULL;
+	return pwszName ? pwszName : L"?";
+}
+
+static bool IsPrePaintedVariantPicked( const SLoadoutCustomization &custom )
+{
+	return custom.HasVariant() && TF_IsPrePaintedItem( GetItemSchema()->GetTFItemDefinition( custom.m_unVariantDef ) );
+}
+
+// Has a war paint been picked, either one applied to the item or a pre-painted weapon?
+static bool HasWarPaint( const SLoadoutCustomization &custom )
+{
+	return custom.m_unPaintKit != 0 || IsPrePaintedVariantPicked( custom );
+}
+
+// Picking another war paint replaces a picked pre-painted weapon
+static void ClearPrePaintedVariant( SLoadoutCustomization &custom )
+{
+	if ( IsPrePaintedVariantPicked( custom ) )
+	{
+		custom.m_unVariantDef = INVALID_ITEM_DEF_INDEX;
+		custom.m_unStyle = 0;
+	}
+}
+
+static int CompareMenuNames( const wchar_t *pwszA, const wchar_t *pwszB )
+{
+	for ( ; *pwszA && towlower( *pwszA ) == towlower( *pwszB ); pwszA++, pwszB++ )
+	{
+	}
+	return (int)towlower( *pwszA ) - (int)towlower( *pwszB );
 }
 
 //-----------------------------------------------------------------------------
@@ -306,7 +334,11 @@ void CLoadoutItemOptionsPanel::OpenStyleMenu( void )
 	TF_GetItemVariants( pDef, m_iCurrentClassIndex, vecVariants );
 	FOR_EACH_VEC( vecVariants, i )
 	{
+		// Pre-painted weapons are offered in the war paint menu
 		const CTFItemDefinition *pVariantDef = vecVariants[i];
+		if ( TF_IsPrePaintedItem( pVariantDef ) )
+			continue;
+
 		AddStyleMenuItems( pMenu, this, pVariantDef, CFmtStr( "variant_%d_", pVariantDef->GetDefinitionIndex() ), GetVariantMenuName( pVariantDef ),
 			custom.m_unVariantDef == pVariantDef->GetDefinitionIndex(), custom.m_unStyle );
 	}
@@ -350,20 +382,57 @@ void CLoadoutItemOptionsPanel::OpenWarPaintMenu( void )
 	vgui::Menu *pMenu = CreateOptionsMenu();
 	pMenu->AddMenuItem( "NoWarPaint", "#TF_Loadout_NoWarPaint", "warpaint_none", this );
 
-	// War paints are applied to the "Upgradeable" variant of stock weapons, or the picked reskin
+	struct SWarPaintMenuItem
+	{
+		const wchar_t	*m_pwszName;
+		CUtlString		m_strCommand;
+	};
+	CUtlVector< SWarPaintMenuItem > vecItems;
+
+	// War paints are applied to the "Upgradeable" variant of stock weapons, or the picked reskin.
+	// A picked pre-painted weapon is replaced by the war paint, so it doesn't count as a reskin.
 	SLoadoutCustomization paintedCustom = GetCustomization();
+	const CTFItemDefinition *pPickedVariant = paintedCustom.HasVariant() ? GetItemSchema()->GetTFItemDefinition( paintedCustom.m_unVariantDef ) : NULL;
+	const bool bReskinPicked = pPickedVariant && !TF_IsPrePaintedItem( pPickedVariant );
+	if ( !bReskinPicked )
+	{
+		paintedCustom.m_unVariantDef = INVALID_ITEM_DEF_INDEX;
+	}
 	paintedCustom.m_unPaintKit = 1;
 	const CTFItemDefinition *pVariantDef = TF_GetCustomizedItemDef( pDef, paintedCustom );
 
-	const CUtlVector< uint32 > &vecPaintKits = pVariantDef->GetValidPaintkits();
-	FOR_EACH_VEC( vecPaintKits, i )
+	if ( TF_CanWarPaintItem( pVariantDef ) )
 	{
-		const CPaintKitDefinition *pPaintKit = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, vecPaintKits[i] ) ) );
-		if ( !pPaintKit )
-			continue;
+		const CUtlVector< uint32 > &vecPaintKits = pVariantDef->GetValidPaintkits();
+		FOR_EACH_VEC( vecPaintKits, i )
+		{
+			SWarPaintMenuItem *pItem = vecItems.AddToTailGetPtr();
+			pItem->m_pwszName = GetPaintKitMenuName( vecPaintKits[i] );
+			pItem->m_strCommand.Format( "warpaint_%u", vecPaintKits[i] );
+		}
+	}
 
-		const wchar_t *pwszName = g_pVGuiLocalize->Find( pPaintKit->GetDescriptionToken() );
-		pMenu->AddMenuItem( "WarPaint", pwszName ? pwszName : L"?", CFmtStr( "warpaint_%u", vecPaintKits[i] ), this );
+	// War paints only sold on a particular weapon come with their own definition
+	if ( !bReskinPicked )
+	{
+		CUtlVector< const CTFItemDefinition * > vecPrePainted;
+		TF_GetPrePaintedVariants( pDef, m_iCurrentClassIndex, vecPrePainted );
+		FOR_EACH_VEC( vecPrePainted, i )
+		{
+			uint32 unPaintKit = 0;
+			if ( !GetPaintKitDefIndex( vecPrePainted[i], &unPaintKit ) )
+				continue;
+
+			SWarPaintMenuItem *pItem = vecItems.AddToTailGetPtr();
+			pItem->m_pwszName = GetPaintKitMenuName( unPaintKit );
+			pItem->m_strCommand.Format( "warpaint_variant_%d", vecPrePainted[i]->GetDefinitionIndex() );
+		}
+	}
+
+	vecItems.Sort( []( const SWarPaintMenuItem *pA, const SWarPaintMenuItem *pB ) { return CompareMenuNames( pA->m_pwszName, pB->m_pwszName ); } );
+	FOR_EACH_VEC( vecItems, i )
+	{
+		pMenu->AddMenuItem( "WarPaint", vecItems[i].m_pwszName, vecItems[i].m_strCommand.Get(), this );
 	}
 
 	vgui::Menu::PlaceContextMenu( this, pMenu );
@@ -433,16 +502,32 @@ void CLoadoutItemOptionsPanel::OnCommand( const char *command )
 	else if ( FStrEq( command, "warpaint_none" ) )
 	{
 		custom.m_unPaintKit = 0;
+		ClearPrePaintedVariant( custom );
+		ApplyCustomization( custom );
+	}
+	else if ( !V_strncmp( command, "warpaint_variant_", 17 ) )
+	{
+		// A war paint that comes with its own definition, picked like a reskin
+		if ( !HasWarPaint( custom ) )
+		{
+			custom.m_flWear = TF_LOADOUT_DEFAULT_WEAR;
+			custom.m_unSeed = ( (uint64)RandomInt( 0, INT_MAX ) << 32 ) | (uint32)RandomInt( 0, INT_MAX );
+		}
+		custom.m_unVariantDef = (item_definition_index_t)V_atoi( command + 17 );
+		custom.m_unStyle = 0;
+		custom.m_unPaintKit = 0;
+		custom.m_bAustralium = false;
 		ApplyCustomization( custom );
 	}
 	else if ( !V_strncmp( command, "warpaint_", 9 ) )
 	{
-		if ( custom.m_unPaintKit == 0 )
+		if ( !HasWarPaint( custom ) )
 		{
 			custom.m_flWear = TF_LOADOUT_DEFAULT_WEAR;
 			custom.m_unSeed = ( (uint64)RandomInt( 0, INT_MAX ) << 32 ) | (uint32)RandomInt( 0, INT_MAX );
 		}
 		custom.m_unPaintKit = (uint32)V_atoi( command + 9 );
+		ClearPrePaintedVariant( custom );
 		ApplyCustomization( custom );
 	}
 	else if ( !V_strncmp( command, "wear_", 5 ) )
@@ -533,9 +618,12 @@ void CLoadoutItemOptionsPanel::UpdateItemOptionsUI()
 
 		// War paint stays listed, but disabled, for styles that can't be war painted
 		const bool bCanWarPaint = TF_CanWarPaintItem( pTarget ) && !custom.m_bAustralium;
-		if ( bCanWarPaint || TF_CanWarPaintItem( pDef ) )
+		SLoadoutCustomization unreskinnedCustom = custom;
+		unreskinnedCustom.m_unVariantDef = INVALID_ITEM_DEF_INDEX;
+		const bool bHasWarPaintChoices = TF_HasWarPaintChoices( pDef, custom, m_iCurrentClassIndex ) && !custom.m_bAustralium;
+		if ( bHasWarPaintChoices || TF_HasWarPaintChoices( pDef, unreskinnedCustom, m_iCurrentClassIndex ) )
 		{
-			m_pWarPaintButton->SetEnabled( bCanWarPaint );
+			m_pWarPaintButton->SetEnabled( bHasWarPaintChoices );
 			AddControl( m_pWarPaintButton );
 		}
 
@@ -1271,7 +1359,7 @@ bool CClassLoadoutPanel::AnyOptionsAvailableForItem( const CEconItemView *pItem,
 	const CTFItemDefinition *pTarget = TF_GetCustomizationTarget( pDef, custom );
 	return TF_HasItemStyleChoices( pDef, iClass )
 		|| TF_CanPaintItem( pTarget )
-		|| TF_CanWarPaintItem( pDef )
+		|| TF_HasWarPaintChoices( pDef, SLoadoutCustomization(), iClass )
 		|| TF_CanFestivizeItem( pTarget )
 		|| !custom.IsDefault();
 }

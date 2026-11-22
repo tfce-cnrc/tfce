@@ -48,6 +48,7 @@ public:
 
 		ParseModLoadoutBlock();
 
+		CUtlVector< const CTFItemDefinition * > vecUpgradeableDefs;
 		const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
 		FOR_EACH_MAP( mapItems, i )
 		{
@@ -58,6 +59,8 @@ public:
 			const char *pszName = pDef->GetDefinitionName();
 			if ( pszName && !V_strnicmp( pszName, "Upgradeable ", 12 ) )
 			{
+				vecUpgradeableDefs.AddToTail( pDef );
+
 				const CEconItemDefinition *pBaseDef = GetItemSchema()->GetItemDefinitionByName( pszName + 12 );
 				if ( pBaseDef && pBaseDef->IsBaseItem() )
 				{
@@ -72,6 +75,38 @@ public:
 				if ( pAttrDef_PaintRGB && ::FindAttribute( pDef, pAttrDef_PaintRGB ) )
 				{
 					m_vecPaintDefs.AddToTail( pDef );
+				}
+			}
+		}
+
+		// Some classes' stock weapons share one "Upgradeable" counterpart named after another
+		// class's, like the shotgun and the pistol. Pair them with the one for their item class.
+		FOR_EACH_MAP( mapItems, i )
+		{
+			const CTFItemDefinition *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
+			if ( !pDef->IsBaseItem() || m_mapUpgradeableVariants.Find( pDef->GetDefinitionIndex() ) != m_mapUpgradeableVariants.InvalidIndex() )
+				continue;
+
+			const char *pszItemClass = pDef->GetItemClass();
+			if ( !pszItemClass )
+				continue;
+
+			FOR_EACH_VEC( vecUpgradeableDefs, j )
+			{
+				const CTFItemDefinition *pUpgradeableDef = vecUpgradeableDefs[j];
+				if ( !pUpgradeableDef->GetItemClass() || V_stricmp( pUpgradeableDef->GetItemClass(), pszItemClass ) )
+					continue;
+
+				bool bUsableByAll = true;
+				for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS && bUsableByAll; iClass++ )
+				{
+					bUsableByAll = !pDef->CanBeUsedByClass( iClass ) || pUpgradeableDef->CanBeUsedByClass( iClass );
+				}
+
+				if ( bUsableByAll )
+				{
+					m_mapUpgradeableVariants.InsertOrReplace( pDef->GetDefinitionIndex(), pUpgradeableDef->GetDefinitionIndex() );
+					break;
 				}
 			}
 		}
@@ -425,8 +460,47 @@ bool TF_HasItemStyleChoices( const CTFItemDefinition *pDef, int iClass )
 	if ( TF_CanSelectItemStyle( pDef ) || TF_CanAustraliumItem( pDef ) )
 		return true;
 
+	// Pre-painted weapons are offered as war paints instead
 	CUtlVector< const CTFItemDefinition * > vecVariants;
 	TF_GetItemVariants( pDef, iClass, vecVariants );
+	FOR_EACH_VEC( vecVariants, i )
+	{
+		if ( !TF_IsPrePaintedItem( vecVariants[i] ) )
+			return true;
+	}
+	return false;
+}
+
+void TF_GetPrePaintedVariants( const CTFItemDefinition *pDef, int iClass, CUtlVector< const CTFItemDefinition * > &vecVariants )
+{
+	TF_GetItemVariants( pDef, iClass, vecVariants );
+	FOR_EACH_VEC_BACK( vecVariants, i )
+	{
+		if ( !TF_IsPrePaintedItem( vecVariants[i] ) )
+		{
+			vecVariants.Remove( i );
+		}
+	}
+}
+
+bool TF_HasWarPaintChoices( const CTFItemDefinition *pDef, const SLoadoutCustomization &custom, int iClass )
+{
+	if ( !pDef )
+		return false;
+
+	const CTFItemDefinition *pTarget = TF_GetCustomizationTarget( pDef, custom );
+	if ( TF_CanWarPaintItem( pTarget ) || TF_IsPrePaintedItem( pTarget ) )
+		return true;
+
+	// A picked reskin can only take its own war paints
+	if ( pTarget != pDef )
+		return false;
+
+	if ( TF_CanWarPaintItem( pDef ) )
+		return true;
+
+	CUtlVector< const CTFItemDefinition * > vecVariants;
+	TF_GetPrePaintedVariants( pDef, iClass, vecVariants );
 	return vecVariants.Count() > 0;
 }
 
