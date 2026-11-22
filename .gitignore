@@ -5,6 +5,9 @@ game/mod_tf/cfg/
 # Bot nav meshes
 *.nav
 
+# TGA files (purely for Steam icons, which are generated)
+*.tga
+
 # Visual Studio 
 *.suo
 *.user
