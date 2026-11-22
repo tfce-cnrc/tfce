@@ -50,15 +50,8 @@ static bool IsTauntItem( GameItemDefinition_t *pItemDef, const int iTeam, const 
 	{
 		if ( ppScene )
 		{
-			if ( pItemDef->GetDefinitionIndex() == 1183 )
-			{
-				*ppScene = "scenes/player/items/taunts/yeti_taunt.vcd";
-			}
-			else
-			{
-				int iTauntIndex = RandomInt( 0, pTauntData->GetIntroSceneCount( iClass ) - 1 );
-				*ppScene = pTauntData->GetIntroScene( iClass, iTauntIndex );
-			}
+			int iTauntIndex = RandomInt( 0, pTauntData->GetIntroSceneCount( iClass ) - 1 );
+			*ppScene = pTauntData->GetIntroScene( iClass, iTauntIndex );
 		}
 
 		if ( ppRequiredItem )
@@ -526,27 +519,14 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 	m_AttachedModels.Purge();
 
 	m_pHeldItem = pItem;
-	// force yeti model for yeti taunt item
-	bool bYeti = false;
 	if ( m_pHeldItem )
 	{
-		if ( m_pHeldItem->GetItemDefinition()->GetDefinitionIndex() == 1183 )
-		{
-			SetToPlayerClass( m_iCurrentClassIndex, false, "models/player/items/taunts/yeti/yeti.mdl" );
-			bYeti = true;
-		}
-		else
-		{
-			SetToPlayerClass( m_iCurrentClassIndex, false, bPreserveModelOverride ? m_strPlayerModelOverride.Get() : NULL, bPreserveModelOverride );
-		}
+		SetToPlayerClass( m_iCurrentClassIndex, false, bPreserveModelOverride ? m_strPlayerModelOverride.Get() : NULL, bPreserveModelOverride );
 	}
 
 	// Clear out visible items, and re-equip out wearables
 	RemoveAdditionalModels();
-	if ( !bYeti )
-	{
-		EquipAllWearables( pItem );
-	}
+	EquipAllWearables( pItem );
 
 	// Then equip the held item
 	EquipItem( pItem );
