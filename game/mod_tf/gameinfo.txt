@@ -4,6 +4,7 @@
 	title					"Team Fortress: Canaric Edition"
 	developer				"Canaric"
 	type 					multiplayer_only
+	icon					"icon"
 	nomodels				1
 	nohimodel 				1
 	nocrosshair				0
