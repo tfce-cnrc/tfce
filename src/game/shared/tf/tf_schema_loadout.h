@@ -95,6 +95,13 @@ bool TF_IsItemVariantOf( const CTFItemDefinition *pDef, item_definition_index_t 
 // Weapons with a war paint built in
 bool TF_IsPrePaintedItem( const CTFItemDefinition *pDef );
 
+// The pre-painted weapons among a definition's variants. They are offered as its war paints, not as styles.
+void TF_GetPrePaintedVariants( const CTFItemDefinition *pDef, int iClass, CUtlVector< const CTFItemDefinition * > &vecVariants );
+
+// Can a war paint be picked for the definition with these customizations? Its own war paints,
+// or the pre-painted variants offered as war paints when no reskin is picked.
+bool TF_HasWarPaintChoices( const CTFItemDefinition *pDef, const SLoadoutCustomization &custom, int iClass );
+
 // The definition to check customization capabilities against: the picked reskin, if any
 const CTFItemDefinition *TF_GetCustomizationTarget( const CTFItemDefinition *pDef, const SLoadoutCustomization &custom );
 
