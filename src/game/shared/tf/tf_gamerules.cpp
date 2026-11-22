@@ -9304,10 +9304,6 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 			killer_weapon_name = "megaton";
 		}
 	}
-	else if ( info.GetDamageCustom() == TF_DMG_CUSTOM_TAUNTATK_TRICKSHOT )
-	{
-		killer_weapon_name = "tf_weapon_taunt_trickshot";
-	}
 	else if ( info.GetDamageCustom() == TF_DMG_CUSTOM_NUTCRACKER )
 	{
 		killer_weapon_name = "nutcracker";

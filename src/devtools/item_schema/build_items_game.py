@@ -28,6 +28,7 @@ finds before TF2's. This script makes that copy from TF2's schema:
 - Only the cosmetics in KEPT_COSMETICS are kept, with Voodoo-Cursed souls, the
   ones robots wear in TF2's MvM missions and ones code names. Item sets left
   with no items go too.
+- Only the taunts in KEPT_TAUNTS are kept, with ones code names.
 - Item definitions are ordered weapons first, then cosmetics and other
   wearables, then taunts, then everything else, each group in Valve's order.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
@@ -261,6 +262,35 @@ KEPT_COSMETICS = {
 	],
 }
 KEPT_COSMETIC_NAME_PREFIXES = ( 'Voodoo-Cursed ', )
+
+# The taunts kept, by their English names without "Taunt:", under the classes they were picked for.
+# Every other taunt is removed, unless code names it.
+KEPT_TAUNTS = {
+	'scout': [
+		"Homerunner's Hobby", 'Healthcare Hog',
+		# Possible keeps
+		'Boston Breakdance', 'Peace Out',
+	],
+	'soldier': [ 'Fresh Brewed Victory', "Soldier's Requiem", 'Fubar Fanfare', 'Can It!', "Buffoon's Bivouac" ],
+	'pyro': [ 'Cremators Condolences', 'Friendly Fire', 'Sear You Later', 'Roasty Toasty' ],
+	'demoman': [ 'Pooped Deck', "Dead Mann's Drink", 'Oblooterated' ],
+	'heavy': [ 'Ring King', 'Crushing Defeat', 'Bare Knuckle Beatdown', 'Proletariat Posedown' ],
+	'engineer': [ 'Rancho Relaxo' ],
+	'medic': [ 'Meet the Medic', 'Results Are In', 'Time Out Therapy', 'Hippocratic Hypocrite' ],
+	'sniper': [ 'I See You', 'Killer Solo', 'Most Wanted', 'Straight Shooter Tutor', "Shooter's Stakeout" ],
+	'spy': [
+		'Buy a Life', 'Luxury Lounge', 'Curtain Call',
+		# Possible keeps
+		'Box Trot',
+	],
+	'all': [
+		"Director's Vision", 'Schadenfreude', 'High Five!', 'Shred Alert', 'Conga', 'Rock, Paper, Scissors',
+		'Skullcracker', 'Kazotsky Kick', 'Fist Bump', 'Scaredy-Cat!', 'Mourning Mercs', 'Unleashed Rage',
+		'Critical Fail',
+		# Possible keeps
+		'Cheers!', 'Killer Joke',
+	],
+}
 
 # Strings in the code that match an item's name without naming the item, like a bot name
 NOT_ITEM_NAMES = { 'Chucklenuts' }
@@ -881,8 +911,8 @@ def english_names( schema, english_path ):
 
 
 def comparable_name( name ):
-	"""English names compared without case, curly apostrophes and a leading "The" """
-	return re.sub( r'^the ', '', name.replace( '’', '\'' ).strip().lower() )
+	"""English names compared without case, curly apostrophes, a leading "Taunt:" and a leading "The" """
+	return re.sub( r'^(taunt: *)?(the )?', '', name.replace( '’', '\'' ).strip().lower() )
 
 
 def is_cosmetic( schema, defindex ):
@@ -890,30 +920,34 @@ def is_cosmetic( schema, defindex ):
 	return item.get( 'item_slot' ) in COSMETIC_SLOTS and item.get( 'item_class', '' ).startswith( 'tf_wearable' )
 
 
-def find_removed_cosmetics( schema, english, kept_names ):
-	"""The cosmetics not in KEPT_COSMETICS or otherwise kept. Stops if a name there matches no
-	cosmetic, or one the class it's listed under can't use."""
-	cosmetics = {}
+def is_taunt( schema, defindex ):
+	return schema.items[ defindex ].get( 'item_slot' ) == 'taunt'
+
+
+def find_removed_unlisted( schema, english, kept_names, kind, is_kind, kept_table, table_name, kept_prefixes = () ):
+	"""The items of a kind not in its kept table or otherwise kept. Stops if a name there matches no
+	item of that kind, or one the class it's listed under can't use."""
+	items = {}
 	for defindex in schema.items:
-		if is_cosmetic( schema, defindex ):
-			cosmetics.setdefault( comparable_name( english[ defindex ] ), [] ).append( defindex )
+		if is_kind( schema, defindex ):
+			items.setdefault( comparable_name( english[ defindex ] ), [] ).append( defindex )
 
 	listed = set()
 	errors = []
-	for player_class, names in KEPT_COSMETICS.items():
+	for player_class, names in kept_table.items():
 		for name in names:
-			matches = cosmetics.get( comparable_name( name ) )
+			matches = items.get( comparable_name( name ) )
 			if not matches:
-				errors.append( 'No cosmetic is named "%s"' % name )
+				errors.append( 'No %s is named "%s"' % ( kind, name ) )
 				continue
 			listed.update( matches )
 			if player_class != 'all' and not any( player_class in schema.classes( d ) for d in matches ):
 				errors.append( '"%s" is listed for %s, who can\'t use it' % ( name, player_class ) )
 	if errors:
-		sys.exit( 'KEPT_COSMETICS is wrong:\n  ' + '\n  '.join( errors ) )
+		sys.exit( '%s is wrong:\n  ' % table_name + '\n  '.join( errors ) )
 
-	return [ d for ds in cosmetics.values() for d in ds if d not in listed
-		and not english[ d ].startswith( KEPT_COSMETIC_NAME_PREFIXES ) and schema.name( d ) not in kept_names ]
+	return [ d for ds in items.values() for d in ds if d not in listed
+		and not english[ d ].startswith( kept_prefixes ) and schema.name( d ) not in kept_names ]
 
 
 def find_tf2_population_strings( tf_dir ):
@@ -1596,8 +1630,10 @@ def main():
 		os.path.join( game_dir, 'scripts', 'talker' ) } )
 	unused = find_unused_items( schema, code_strings | game_strings )
 	english = english_names( schema, os.path.join( args.tf, 'resource', 'tf_english.txt' ) )
-	removed_cosmetics = find_removed_cosmetics( schema, english, ( code_strings | game_strings | find_tf2_population_strings( args.tf ) ) - NOT_ITEM_NAMES )
-	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics )
+	removed_cosmetics = find_removed_unlisted( schema, english, ( code_strings | game_strings | find_tf2_population_strings( args.tf ) ) - NOT_ITEM_NAMES,
+		'cosmetic', is_cosmetic, KEPT_COSMETICS, 'KEPT_COSMETICS', KEPT_COSMETIC_NAME_PREFIXES )
+	removed_taunts = find_removed_unlisted( schema, english, ( code_strings | game_strings ) - NOT_ITEM_NAMES, 'taunt', is_taunt, KEPT_TAUNTS, 'KEPT_TAUNTS' )
+	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics ) | set( removed_taunts )
 	removed_names = { schema.name( d ) for d in removed_items }
 	unselectable = [ d for d in unselectable if d not in removed_items ]
 
@@ -1871,7 +1907,8 @@ def main():
 		f.write( output )
 
 	print( 'Removed reissued items: ' + ', '.join( '%d %s' % ( d, schema.name( d ) ) for d in removed ) )
-	print( 'Removed unused items: %d, cosmetics not kept: %d' % ( len( unused ), len( set( removed_cosmetics ) - set( unused ) - set( removed ) ) ) )
+	print( 'Removed unused items: %d, cosmetics not kept: %d, taunts not kept: %d' % ( len( unused ), len( set( removed_cosmetics ) - set( unused ) - set( removed ) ),
+		len( set( removed_taunts ) - set( unused ) - set( removed ) ) ) )
 	print( 'Items: ' + ', '.join( '%d %s' % ( list( groups.values() ).count( i ), name ) for i, name in enumerate( ITEM_GROUPS ) ) )
 	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d (%d unused)' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ), len( unused_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
