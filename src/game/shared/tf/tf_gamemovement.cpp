@@ -610,18 +610,6 @@ bool CTFGameMovement::StunMove()
 		return true;
 	}
 
-	// One cannot move with the ConTracker open.
-	// Do this here to avoid the inevitable hack that prevents players 
-	// from receiving a flag or condition by stalling thinks, etc.
-	if ( m_pTFPlayer->IsViewingCYOAPDA() )
-	{
-		mv->m_flForwardMove = 0.f;
-		mv->m_flSideMove = 0.f;
-		mv->m_flUpMove = 0.f;
-		mv->m_nButtons = 0;
-		m_pTFPlayer->m_nButtons = mv->m_nButtons;
-	}
-
 	return false;
 }
 

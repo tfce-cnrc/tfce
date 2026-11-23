@@ -907,8 +907,6 @@ CTFPlayerShared::CTFPlayerShared()
 	m_flHolsterAnimTime = 0.f;
 	m_hSwitchTo = NULL;
 
-	m_iCYOAPDAAnimState = CYOA_PDA_ANIM_NONE;
-
 	// make sure we have all conditions in the list
 	m_ConditionData.EnsureCount( TF_COND_LAST );
 }
@@ -928,8 +926,6 @@ void CTFPlayerShared::Init( CTFPlayer *pPlayer )
 	m_iWeaponKnockbackID = -1;
 	m_hStunner = NULL;
 
-
-	m_iCYOAPDAAnimState = CYOA_PDA_ANIM_NONE;
 
 	m_bMotionCloak = false;
 
@@ -10460,9 +10456,6 @@ bool CTFPlayer::CanPlayerMove() const
 	if ( GetMoveType() == MOVETYPE_NOCLIP )
 		return true;
 
-	if ( IsViewingCYOAPDA() )
-		return false;
-
 	bool bFreezeOnRestart = tf_player_movement_restart_freeze.GetBool();
 	if ( bFreezeOnRestart )
 	{
@@ -11858,9 +11851,6 @@ bool CTFPlayer::CanAttack( int iCanAttackFlags )
 
 	Assert( pRules );
 
-	if ( IsViewingCYOAPDA() )
-		return false;
-
 	if ( ( m_Shared.GetStealthNoAttackExpireTime() > gpGlobals->curtime && !m_Shared.InCond( TF_COND_STEALTHED_USER_BUFF ) ) || m_Shared.InCond( TF_COND_STEALTHED ) )
 	{
 		if ( !( iCanAttackFlags & TF_CAN_ATTACK_FLAG_GRAPPLINGHOOK ) )
@@ -12782,9 +12772,6 @@ bool CTFPlayer::ShouldStopTaunting()
 {
 	// stop taunt if we're under water
 	if ( GetWaterLevel() > WL_Waist )
-		return true;
-
-	if ( IsViewingCYOAPDA() )
 		return true;
 
 	return false;
