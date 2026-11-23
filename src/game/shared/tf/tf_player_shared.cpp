@@ -2375,8 +2375,9 @@ void CTFPlayerShared::ConditionGameRulesThink( void )
 	// If we're being healed, heal ourselves
 	if ( InCond( TF_COND_HEALTH_BUFF ) )
 	{
-		// No out of combat healing bonus
-		float flScale = 1.f;
+		// Heal faster if we haven't been in combat for a while
+		float flTimeSinceDamage = gpGlobals->curtime - m_pOuter->GetLastDamageReceivedTime();
+		float flScale = RemapValClamped( flTimeSinceDamage, 10.f, 15.f, 1.f, 3.f );
 		float flAttribModScale = 1.f;
 		
 		// Any attributes affecting heal rate?
