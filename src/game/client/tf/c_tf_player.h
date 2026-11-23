@@ -404,6 +404,7 @@ public:
 	bool	EndClassSpecialSkill( void );
 	bool	CanGoInvisible( bool bAllowWhileCarryingFlag = false );
 	int		GetMaxAmmo( int iAmmoIndex, int iClassIndex = -1 );
+	int		GetObjectMaxUpgradeLevel( int iObjectType );
 
 	//-----------------------------------------------------------------------------------------------------
 	// Return true if we are a "mini boss" in Mann Vs Machine mode

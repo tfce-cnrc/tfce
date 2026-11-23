@@ -15,6 +15,9 @@
 #include "tf_player.h"
 #endif
 
+// Time holstered before the clip is passively reloaded, matching the reload animation
+#define SYRINGEGUN_PASSIVE_RELOAD_TIME	1.6f
+
 //=============================================================================
 //
 // Weapon Syringe Gun tables.
@@ -77,7 +80,40 @@ bool CTFSyringeGun::Holster( CBaseCombatWeapon *pSwitchingTo )
 		ToTFPlayer( pOwner )->TeamFortress_SetSpeed();
 	}
 
+	m_flHolsterTime = gpGlobals->curtime;
+
 	return BaseClass::Holster( pSwitchingTo );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Passively reload the whole clip after being holstered for a reload's duration
+//-----------------------------------------------------------------------------
+void CTFSyringeGun::ItemHolsterFrame( void )
+{
+	BaseClass::ItemHolsterFrame();
+
+#ifdef GAME_DLL
+	if ( m_iClip1 >= GetMaxClip1() )
+		return;
+
+	CTFPlayer *pPlayer = GetTFPlayerOwner();
+	if ( !pPlayer )
+		return;
+
+	float flReloadTime = SYRINGEGUN_PASSIVE_RELOAD_TIME;
+	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, mult_reload_time );
+	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, mult_reload_time_hidden );
+	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, fast_reload );
+	if ( gpGlobals->curtime - m_flHolsterTime < flReloadTime )
+		return;
+
+	int iAmmo = Min( GetMaxClip1() - m_iClip1, pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) );
+	if ( iAmmo > 0 )
+	{
+		m_iClip1 += iAmmo;
+		pPlayer->RemoveAmmo( iAmmo, m_iPrimaryAmmoType );
+	}
+#endif
 }
 
 void CTFSyringeGun::RemoveProjectileAmmo( CTFPlayer *pPlayer )

@@ -40,7 +40,7 @@ public:
 	DECLARE_DATADESC();
 #endif
 
-	CTFSyringeGun() {}
+	CTFSyringeGun() : m_flHolsterTime( 0.f ) {}
 	~CTFSyringeGun() {}
 
 	virtual void	Precache();
@@ -48,11 +48,14 @@ public:
 	int				GetSyringeType( void ) const		{ int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 	virtual bool	Deploy( void );
 	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
+	virtual void	ItemHolsterFrame( void );
 
 	virtual void RemoveProjectileAmmo( CTFPlayer *pPlayer );
 	virtual bool HasPrimaryAmmo( void );
 
 private:
+
+	float			m_flHolsterTime;
 
 	CTFSyringeGun( const CTFSyringeGun & ) {}
 };

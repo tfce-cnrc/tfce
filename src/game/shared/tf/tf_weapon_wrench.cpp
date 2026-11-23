@@ -252,9 +252,29 @@ void CTFWrench::Equip( CBaseCombatCharacter *pOwner )
 				pSentry->DetonateObject();
 			}
 		}
+
+		// Wrenches with their own kind of teleporter replace the old teleporters
+		if ( ChangesTeleporters() )
+		{
+			pPlayer->DetonateObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_ENTRANCE, true );
+			pPlayer->DetonateObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_EXIT, true );
+		}
 	}
 
 	BaseClass::Equip( pOwner );
+
+	// Buildings above the level this wrench allows are lost
+	if ( pPlayer )
+	{
+		for ( int i = pPlayer->GetObjectCount() - 1; i >= 0; i-- )
+		{
+			CBaseObject *pObject = pPlayer->GetObject( i );
+			if ( pObject && pObject->GetUpgradeLevel() > pObject->GetMaxUpgradeLevel() )
+			{
+				pObject->DetonateObject();
+			}
+		}
+	}
 }
 //-----------------------------------------------------------------------------
 // Purpose: Kill all buildings when wrench is changed.
@@ -291,10 +311,27 @@ void CTFWrench::Detach( void )
 					pSentry->DetonateObject();
 				}
 			}
+
+			// This wrench's own kind of teleporters go away with it
+			if ( ChangesTeleporters() )
+			{
+				pPlayer->DetonateObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_ENTRANCE, true );
+				pPlayer->DetonateObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_EXIT, true );
+			}
 		}
 	}
 
 	BaseClass::Detach();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Does this wrench build its own kind of teleporter, like the Eureka Effect?
+//-----------------------------------------------------------------------------
+bool CTFWrench::ChangesTeleporters( void )
+{
+	int iTeleporterLevels = 0;
+	CALL_ATTRIB_HOOK_INT( iTeleporterLevels, add_teleporter_max_level );
+	return iTeleporterLevels != 0;
 }
 
 
@@ -320,7 +357,7 @@ void CTFWrench::ApplyBuildingHealthUpgrade( void )
 #endif
 
 // STAGING_ENGY
-ConVar tf_construction_build_rate_multiplier( "tf_construction_build_rate_multiplier", "1.5f", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
+ConVar tf_construction_build_rate_multiplier( "tf_construction_build_rate_multiplier", "1.0f", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
 float CTFWrench::GetConstructionValue( void )
 {
 	float flValue = tf_construction_build_rate_multiplier.GetFloat();

@@ -31,7 +31,6 @@ class CObjectSapper;
 struct animevent_t;
 
 #define WRENCH_DMG_VS_SAPPER	65
-#define OBJ_MAX_UPGRADE_LEVEL	3
 #define OBJECT_REPAIR_RATE		10			// Health healed per second while repairing
 
 // Construction
@@ -64,10 +63,14 @@ enum
 	SHIELD_MAX,		// 10% damage taken, tracking
 };
 
-#define SHIELD_NORMAL_VALUE		0.33f
+// Wrangled sentries take less damage, get less from repairs and refill ammo slower
+#define SHIELD_NORMAL_DAMAGE_VALUE	0.5f
+#define SHIELD_NORMAL_REPAIR_VALUE	0.7f
+#define SHIELD_NORMAL_AMMO_VALUE	0.33f
 #define SHIELD_MAX_VALUE		0.10f
 
 #define OBJECT_BLAST_DAMAGE_MULT	1.25f
+#define OBJECT_SAPPER_SPY_DAMAGE_MULT	0.7f	// Part of an enemy Spy's non-melee damage to a sapped building that its sapper also takes
 #define OBJECT_BUCKSHOT_DAMAGE_MULT	0.75f
 
 // ------------------------------------------------------------------------ //
@@ -172,6 +175,7 @@ public:
 	// ID functions
 	virtual bool	IsAnUpgrade( void )			{ return false; }
 	virtual bool	IsHostileUpgrade( void )	{ return false; }	// Attaches to enemy buildings
+	virtual bool	CanBeDamagedByTeammate( const CTakeDamageInfo &info ) { return false; }
 
 	// Inputs
 	void			InputSetHealth( inputdata_t &inputdata );
@@ -276,7 +280,7 @@ public:
 	float			GetUpgradeDuration( void );
 	void			DoReverseBuild( void );
 	float			GetReversesBuildingConstructionSpeed( void );
-	virtual int		GetMaxUpgradeLevel( void ) { return OBJ_MAX_UPGRADE_LEVEL; }
+	virtual int		GetMaxUpgradeLevel( void );
 	int				GetUpgradeAmountPerHit( void );
 
 	// Carrying

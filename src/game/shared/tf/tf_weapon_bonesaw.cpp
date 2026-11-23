@@ -16,7 +16,6 @@
 
 
 #define UBERSAW_CHARGE_POSEPARAM		"syringe_charge_level"
-#define VITASAW_CHARGE_PER_HIT 0.15f
 
 //=============================================================================
 //
@@ -97,19 +96,6 @@ void CTFBonesaw::DoMeleeDamage( CBaseEntity* ent, trace_t& trace )
 					pTFOwner->m_Shared.SetDecapitations( iDecaps );
 					pTFOwner->TeamFortress_SetSpeed();
 				}
-
-				float flPreserveUber = 0.f;
-				CALL_ATTRIB_HOOK_FLOAT( flPreserveUber, ubercharge_preserved_on_spawn_max );
-				if ( flPreserveUber )
-				{
-					pTFOwner->m_Shared.SetDecapitations( iDecaps );
-
-					CWeaponMedigun *pMedigun = dynamic_cast< CWeaponMedigun* >( pTFOwner->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
-					if ( pMedigun )
-					{
-						pMedigun->SetChargeLevelToPreserve( ( iDecaps * VITASAW_CHARGE_PER_HIT ) );
-					}
-				}
 			}
 		}
 	}
@@ -152,14 +138,7 @@ void CTFBonesaw::OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info )
 	CALL_ATTRIB_HOOK_INT( iTakeHeads, add_head_on_kill );
 	if ( iTakeHeads )
 	{
-		int nOrgans = pTFOwner->m_Shared.GetDecapitations() + 1;
-		pTFOwner->m_Shared.SetDecapitations( nOrgans );
-
-		CWeaponMedigun *pMedigun = dynamic_cast< CWeaponMedigun* >( pTFOwner->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
-		if ( pMedigun )
-		{
-			pMedigun->SetChargeLevelToPreserve( ( nOrgans * VITASAW_CHARGE_PER_HIT ) );
-		}
+		pTFOwner->m_Shared.SetDecapitations( pTFOwner->m_Shared.GetDecapitations() + 1 );
 	}
 }
 #endif

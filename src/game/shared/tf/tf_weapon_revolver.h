@@ -45,6 +45,7 @@ public:
 	virtual float	GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const OVERRIDE;
 
 	virtual bool	DefaultReload( int iClipSize1, int iClipSize2, int iActivity );
+	virtual bool	ShouldReloadSilently() OVERRIDE;
 
 	bool			CanHeadshot( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return (iMode == 1); };
 
@@ -68,7 +69,6 @@ private:
 
 	CTFRevolver( const CTFRevolver & ) {}
 
-	float			m_flLastAccuracyCheck;
 	float			m_flAccuracyCheckTime;
 };
 

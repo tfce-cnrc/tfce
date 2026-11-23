@@ -510,7 +510,7 @@ void C_ObjectSentrygun::DisplayHintTo( C_BasePlayer *pPlayer )
 		if ( pTFPlayer->IsPlayerClass( TF_CLASS_ENGINEER ) )
 		{
 			// If the sentrygun can be upgraded, and I can afford it, let me know
-			if ( GetHealth() == GetMaxHealth() && GetUpgradeLevel() < 3 )
+			if ( GetHealth() == GetMaxHealth() && GetUpgradeLevel() < GetMaxUpgradeLevel() )
 			{
 				if ( pTFPlayer->GetBuildResources() >= SENTRYGUN_UPGRADE_COST )
 				{
