@@ -599,7 +599,8 @@ bool CTFWeaponBaseMelee::OnSwingHit( trace_t &trace )
 				}
 			}
 		} 
-		if(! bPlayMvMHitOnly )
+		// Silent killers don't make a sound when hitting players
+		if ( !bPlayMvMHitOnly && !IsSilentKiller() )
 		{
 			WeaponSound( MELEE_HIT );
 		}

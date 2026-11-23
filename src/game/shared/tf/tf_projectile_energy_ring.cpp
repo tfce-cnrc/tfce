@@ -98,7 +98,7 @@ float CTFProjectile_EnergyRing::GetGravity( void )
 
 float CTFProjectile_EnergyRing::GetInitialVelocity( void )
 {
-	return 1200.f; 
+	return ShouldPenetrate() ? BISON_PROJECTILE_SPEED : POMSON_PROJECTILE_SPEED;
 }
 
 //-----------------------------------------------------------------------------
@@ -141,6 +141,13 @@ CTFProjectile_EnergyRing *CTFProjectile_EnergyRing::Create( CTFWeaponBaseGun *pL
 	{
 		pRing->SetTruceValidForEnt( pScorer->IsTruceValidForEnt() );
 	}
+
+	// Pomson projectiles are long, so check for anything crossing their tail
+	if ( !pRing->ShouldPenetrate() )
+	{
+		pRing->m_vecLaunchOrigin = vecOrigin;
+		pRing->SetContextThink( &CTFProjectile_EnergyRing::TailThink, gpGlobals->curtime, "PomsonTailThink" );
+	}
 #endif
 
 #ifdef CLIENT_DLL
@@ -153,13 +160,13 @@ CTFProjectile_EnergyRing *CTFProjectile_EnergyRing::Create( CTFWeaponBaseGun *pL
 		if ( pRaygun->GetWeaponID() == TF_WEAPON_DRG_POMSON )
 		{
 			pRing = static_cast<CTFProjectile_EnergyRing*>( CTFBaseProjectile::Create( "tf_projectile_energy_ring", vecOrigin, vecAngles, pOwner, 
-																					   1200.f, g_sModelIndexRing, 
+																					   POMSON_PROJECTILE_SPEED, g_sModelIndexRing, 
 																					   ENERGY_RING_DISPATCH_EFFECT_POMSON, pScorer, bCritical, vColor1, vColor2 ) );
 		}
 		else
 		{
 			pRing = static_cast<CTFProjectile_EnergyRing*>( CTFBaseProjectile::Create( "tf_projectile_energy_ring", vecOrigin, vecAngles, pOwner, 
-																					   1200.f, g_sModelIndexRing, 
+																					   BISON_PROJECTILE_SPEED, g_sModelIndexRing, 
 																					   ENERGY_RING_DISPATCH_EFFECT, pScorer, bCritical, vColor1, vColor2 ) );
 		}
 
@@ -260,37 +267,7 @@ void CTFProjectile_EnergyRing::ProjectileTouch( CBaseEntity *pOther )
 		if ( ShouldPenetrate() && ( pOther->InSameTeam( this ) || ( gpGlobals->curtime - m_flLastHitTime ) < tf_bison_tick_time.GetFloat() ) )
 			return;
 
-		m_flLastHitTime = gpGlobals->curtime;
-
-		const int nDamage = GetDamage();
-
-		CTakeDamageInfo info( this, pOwner, GetLauncher(), nDamage, GetDamageType(), TF_DMG_CUSTOM_PLASMA );
-		info.SetReportedPosition( pOwner->GetAbsOrigin() );
-		info.SetDamagePosition( pTrace->endpos );
-
-		if ( info.GetDamageType() & DMG_CRITICAL )
-		{
-			info.SetCritType( CTakeDamageInfo::CRIT_FULL );
-		}
-
-		trace_t traceAttack;
-		UTIL_TraceLine( WorldSpaceCenter(), pOther->WorldSpaceCenter(), MASK_SOLID|CONTENTS_HITBOX, this, COLLISION_GROUP_NONE, &traceAttack );
-
-		pOther->DispatchTraceAttack( info, GetAbsVelocity(), &traceAttack );
-
-		ApplyMultiDamage();
-
-		// Get a position on whatever we hit
-		Vector vecDelta = pOther->GetAbsOrigin() - GetAbsOrigin();
-		Vector vecNormalVel = GetAbsVelocity().Normalized();
-		Vector vecNewPos = ( DotProduct( vecDelta, vecNormalVel ) * vecNormalVel ) + GetAbsOrigin();
-
-		PlayImpactEffects( vecNewPos, pOther->IsPlayer() );
-
-		if ( ShouldPenetrate() )
-			return;
-		
-		UTIL_Remove( this );
+		HitCombatEntity( pOther, pTrace->endpos );
 		return;
 	}
 
@@ -304,6 +281,83 @@ void CTFProjectile_EnergyRing::ProjectileTouch( CBaseEntity *pOther )
 	
 	// Remove by default.  Fixes this entity living forever on things like doors.
 	UTIL_Remove( this );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Damage something we collided with
+//-----------------------------------------------------------------------------
+void CTFProjectile_EnergyRing::HitCombatEntity( CBaseEntity *pOther, const Vector &vecHitPos )
+{
+	CBaseEntity *pOwner = GetOwnerEntity();
+	if ( !pOwner )
+		return;
+
+	m_flLastHitTime = gpGlobals->curtime;
+
+	const int nDamage = GetDamage();
+
+	CTakeDamageInfo info( this, pOwner, GetLauncher(), nDamage, GetDamageType(), TF_DMG_CUSTOM_PLASMA );
+	info.SetReportedPosition( pOwner->GetAbsOrigin() );
+	info.SetDamagePosition( vecHitPos );
+
+	if ( info.GetDamageType() & DMG_CRITICAL )
+	{
+		info.SetCritType( CTakeDamageInfo::CRIT_FULL );
+	}
+
+	trace_t traceAttack;
+	UTIL_TraceLine( WorldSpaceCenter(), pOther->WorldSpaceCenter(), MASK_SOLID|CONTENTS_HITBOX, this, COLLISION_GROUP_NONE, &traceAttack );
+
+	pOther->DispatchTraceAttack( info, GetAbsVelocity(), &traceAttack );
+
+	ApplyMultiDamage();
+
+	// Get a position on whatever we hit
+	Vector vecDelta = pOther->GetAbsOrigin() - GetAbsOrigin();
+	Vector vecNormalVel = GetAbsVelocity().Normalized();
+	Vector vecNewPos = ( DotProduct( vecDelta, vecNormalVel ) * vecNormalVel ) + GetAbsOrigin();
+
+	PlayImpactEffects( vecNewPos, pOther->IsPlayer() );
+
+	if ( ShouldPenetrate() )
+		return;
+	
+	UTIL_Remove( this );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Hit enemies that cross the length of a Pomson projectile behind its head
+//-----------------------------------------------------------------------------
+void CTFProjectile_EnergyRing::TailThink( void )
+{
+	Vector vecHead = GetAbsOrigin();
+	Vector vecDir = GetAbsVelocity();
+	if ( VectorNormalize( vecDir ) <= 0.f )
+		return;
+
+	float flTailLength = Min( POMSON_PROJECTILE_LENGTH, ( vecHead - m_vecLaunchOrigin ).Length() );
+	if ( flTailLength > 1.f )
+	{
+		Ray_t ray;
+		ray.Init( vecHead - vecDir * flTailLength, vecHead, WorldAlignMins(), WorldAlignMaxs() );
+
+		CBaseEntity *pList[32];
+		int nCount = UTIL_EntitiesAlongRay( pList, ARRAYSIZE( pList ), ray, FL_CLIENT | FL_OBJECT );
+		for ( int i = 0; i < nCount; i++ )
+		{
+			CBaseEntity *pEntity = pList[i];
+			if ( !pEntity || pEntity == GetOwnerEntity() || !pEntity->IsAlive() || pEntity->InSameTeam( this ) )
+				continue;
+
+			if ( !pEntity->IsPlayer() && !pEntity->IsBaseObject() )
+				continue;
+
+			HitCombatEntity( pEntity, pEntity->WorldSpaceCenter() );
+			return;
+		}
+	}
+
+	SetContextThink( &CTFProjectile_EnergyRing::TailThink, gpGlobals->curtime + TICK_INTERVAL, "PomsonTailThink" );
 }
 
 void CTFProjectile_EnergyRing::ResolveFlyCollisionCustom( trace_t &trace, Vector &vecVelocity )

@@ -10,6 +10,9 @@
 
 extern bool UseHWMorphModels();
 
+// Spy speed, overriding scripts/playerclasses/spy.txt (110% of 300 HU)
+#define TF_SPY_MAX_SPEED				330.0f
+
 // Player class files
 #define TF_CLASS_UNDEFINED_FILE			""
 #define TF_CLASS_SCOUT_FILE				"scripts/playerclasses/scout"
@@ -246,6 +249,9 @@ bool CTFPlayerClassDataMgr::Init( void )
 		Assert( pClassData );
 		pClassData->Parse( s_aPlayerClassFiles[iClass] );
 	}
+
+	// Overrides the class script
+	m_aTFPlayerClassData[TF_CLASS_SPY].m_flMaxSpeed = TF_SPY_MAX_SPEED;
 
 	return true;
 }

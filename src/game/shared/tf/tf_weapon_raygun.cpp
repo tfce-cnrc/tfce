@@ -6,6 +6,7 @@
 #include "tf_weapon_raygun.h"
 #include "tf_fx_shared.h"
 #include "in_buttons.h"
+#include "tf_projectile_energy_ring.h"
 
 // Client specific.
 #ifdef CLIENT_DLL
@@ -17,7 +18,6 @@
 #include "particle_parse.h"
 #include "tf_fx.h"
 #include "tf_gamestats.h"
-#include "tf_projectile_energy_ring.h"
 #endif
 
 
@@ -213,7 +213,15 @@ void CTFRaygun::ClientEffectsThink( void )
 //-----------------------------------------------------------------------------
 float CTFRaygun::GetProjectileSpeed( void )
 {
-	return 1200.f;
+	return BISON_PROJECTILE_SPEED;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+float CTFDRGPomson::GetProjectileSpeed( void )
+{
+	return POMSON_PROJECTILE_SPEED;
 }
 
 //-----------------------------------------------------------------------------

@@ -91,6 +91,7 @@ public:
 	virtual void		Precache();
 
 	virtual int			GetWeaponID( void ) const				{ return TF_WEAPON_DRG_POMSON; }
+	virtual float		GetProjectileSpeed( void ) OVERRIDE;
 	const char*			GetEffectLabelText( void )				{ return "#TF_POMSON_HUD"; }
 
 	virtual const char *GetMuzzleFlashParticleEffect( void )	{ return "drg_pomson_muzzleflash"; }

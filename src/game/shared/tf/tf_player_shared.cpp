@@ -162,7 +162,7 @@ ConVar tf_weapon_criticals_damage_max( "tf_weapon_criticals_damage_max", "800", 
 ConVar tf_weapon_criticals_damage_window( "tf_weapon_criticals_damage_window", "20", FCVAR_REPLICATED | FCVAR_NOTIFY, "Time window, in seconds, of damage dealt that counts towards tf_weapon_criticals_damage_max.", true, TF_DAMAGE_CRITMOD_MINTIME, false, 0.0f );
 
 ConVar tf_useparticletracers( "tf_useparticletracers", "1", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Use particle tracers instead of old style ones." );
-ConVar tf_spy_cloak_consume_rate( "tf_spy_cloak_consume_rate", "10.0", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "cloak to use per second while cloaked, from 100 max )" );	// 10 seconds of invis
+ConVar tf_spy_cloak_consume_rate( "tf_spy_cloak_consume_rate", "0.0", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "cloak to use per second while cloaked, from 100 max )" );	// Cloak never runs out. Feign death watches use TF_SPY_FEIGN_CLOAK_CONSUME_RATE
 ConVar tf_spy_cloak_regen_rate( "tf_spy_cloak_regen_rate", "3.3", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "cloak to regen per second, up to 100 max" );		// 30 seconds to full charge
 ConVar tf_spy_cloak_no_attack_time( "tf_spy_cloak_no_attack_time", "2.0", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "time after uncloaking that the spy is prohibited from attacking" );
 ConVar tf_tournament_hide_domination_icons( "tf_tournament_hide_domination_icons", "0", FCVAR_REPLICATED, "Tournament mode server convar that forces clients to not display the domination icons above players dominating them." );
@@ -176,8 +176,8 @@ ConVar tf_demoman_charge_regen_rate( "tf_demoman_charge_regen_rate", "8.3", FCVA
 ConVar tf_demoman_charge_drain_time( "tf_demoman_charge_drain_time", "1.5", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "" );
 
 // STAGING_SPY
-ConVar tf_feign_death_duration( "tf_feign_death_duration", "3.0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY | FCVAR_CHEAT, "Time that feign death buffs last." );
-ConVar tf_feign_death_speed_duration( "tf_feign_death_speed_duration", "3.0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY | FCVAR_CHEAT, "Time that feign death speed boost last." );
+ConVar tf_feign_death_duration( "tf_feign_death_duration", "2.0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY | FCVAR_CHEAT, "Time that feign death buffs last." );
+ConVar tf_feign_death_speed_duration( "tf_feign_death_speed_duration", "2.0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY | FCVAR_CHEAT, "Time that feign death speed boost last." );
 
 ConVar tf_allow_taunt_switch( "tf_allow_taunt_switch", "0", FCVAR_REPLICATED, "0 - players are not allowed to switch weapons while taunting, 1 - players can switch weapons at the start of a taunt (old bug behavior), 2 - players can switch weapons at any time during a taunt." );
 
@@ -211,6 +211,11 @@ extern ConVar mp_developer;
 //ConVar tf_spy_stealth_blink_time( "tf_spy_stealth_blink_time", "0.3", FCVAR_DEVELOPMENTONLY, "time after being hit the spy blinks into view" );
 //ConVar tf_spy_stealth_blink_scale( "tf_spy_stealth_blink_scale", "0.85", FCVAR_DEVELOPMENTONLY, "percentage visible scalar after being hit the spy blinks into view" );
 #define TF_SPY_STEALTH_BLINKTIME   0.3f
+#define TF_SPY_CLOAK_FLICKER_DAMAGE			10		// Hits over this much damage make the cloak flicker
+#define TF_SPY_CLOAKED_AFTERBURN_MULT		0.5f	// Cloaked Spies take this much of the afterburn they're given
+#define TF_SPY_STEALTH_BURN_REVEAL_TIME		5.f		// Uncloaked equivalent afterburn that reveals a cloaked Spy
+#define TF_TIMED_SPEED_BONUS				1.2f
+#define TF_SPY_QUIET_CLOAK_VOLUME			0.4f	// Volume of the cloak sound for items with a quieter decloak
 #define TF_SPY_STEALTH_BLINKSCALE  0.85f
 
 #define TF_BUILDING_PICKUP_RANGE 150
@@ -403,6 +408,9 @@ BEGIN_RECV_TABLE_NOBASE( CTFPlayerShared, DT_TFPlayerShared )
 	RecvPropEHandle( RECVINFO ( m_hDisguiseTarget ) ),
 	RecvPropInt( RECVINFO( m_iDisguiseHealth ) ),
 	RecvPropBool( RECVINFO( m_bFeignDeathReady ) ),
+	RecvPropTime( RECVINFO( m_flTimedSpeedBonusEndTime ) ),
+	RecvPropBool( RECVINFO( m_bUseOwnSpeedWhileDisguised ) ),
+	RecvPropBool( RECVINFO( m_bStealthBurnRevealed ) ),
 	RecvPropEHandle( RECVINFO( m_hDisguiseWeapon ) ),
 	RecvPropInt( RECVINFO( m_nTeamTeleporterUsed ) ),
 	RecvPropFloat( RECVINFO( m_flCloakMeter ) ),
@@ -461,6 +469,8 @@ BEGIN_PREDICTION_DATA_NO_BASE( CTFPlayerShared )
 	DEFINE_PRED_FIELD( m_nDesiredDisguiseClass, FIELD_INTEGER, FTYPEDESC_INSENDTABLE  ),
 	DEFINE_PRED_FIELD( m_bLastDisguisedAsOwnTeam, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE  ),
 	DEFINE_PRED_FIELD( m_bFeignDeathReady, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flTimedSpeedBonusEndTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_bUseOwnSpeedWhileDisguised, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_nPlayerCondEx, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_nPlayerCondEx2, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_nPlayerCondEx3, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
@@ -573,6 +583,9 @@ BEGIN_SEND_TABLE_NOBASE( CTFPlayerShared, DT_TFPlayerShared )
 	SendPropEHandle( SENDINFO( m_hDisguiseTarget ) ),
 	SendPropInt( SENDINFO( m_iDisguiseHealth ), -1, SPROP_VARINT ),
 	SendPropBool( SENDINFO( m_bFeignDeathReady ) ),
+	SendPropTime( SENDINFO( m_flTimedSpeedBonusEndTime ) ),
+	SendPropBool( SENDINFO( m_bUseOwnSpeedWhileDisguised ) ),
+	SendPropBool( SENDINFO( m_bStealthBurnRevealed ) ),
 	SendPropEHandle( SENDINFO( m_hDisguiseWeapon ) ),
 	SendPropInt( SENDINFO( m_nTeamTeleporterUsed ), 3, SPROP_UNSIGNED ),
 	SendPropFloat( SENDINFO( m_flCloakMeter ), 16, SPROP_NOSCALE, 0.0, 100.0 ),
@@ -782,6 +795,10 @@ CTFPlayerShared::CTFPlayerShared()
 	m_bScattergunJump = false;
 
 	m_bFeignDeathReady = false;
+	m_flTimedSpeedBonusEndTime = 0.f;
+	m_bUseOwnSpeedWhileDisguised = false;
+	m_bStealthBurnRevealed = false;
+	m_flStealthAfterburnReceived = 0.f;
 
 	m_fCloakConsumeRate = tf_spy_cloak_consume_rate.GetFloat();
 	m_fCloakRegenRate = tf_spy_cloak_regen_rate.GetFloat();
@@ -1091,6 +1108,12 @@ void CTFPlayerShared::AddCond( ETFCond eCond, float flDuration /* = PERMANENT_CO
 		return;
 	}
 #endif
+
+	// Players immune to liquids can't be coated
+	if ( ( eCond == TF_COND_URINE || eCond == TF_COND_MAD_MILK || eCond == TF_COND_GAS ) && !m_pOuter->CanGetWet() )
+	{
+		return;
+	}
 
 	// Which bitfield are we tracking this condition variable in? Which bit within
 	// that variable will we track it as?
@@ -2352,9 +2375,8 @@ void CTFPlayerShared::ConditionGameRulesThink( void )
 	// If we're being healed, heal ourselves
 	if ( InCond( TF_COND_HEALTH_BUFF ) )
 	{
-		// Heal faster if we haven't been in combat for a while
-		float flTimeSinceDamage = gpGlobals->curtime - m_pOuter->GetLastDamageReceivedTime();
-		float flScale = RemapValClamped( flTimeSinceDamage, 10.f, 15.f, 1.f, 3.f );
+		// No out of combat healing bonus
+		float flScale = 1.f;
 		float flAttribModScale = 1.f;
 		
 		// Any attributes affecting heal rate?
@@ -3062,6 +3084,24 @@ void CTFPlayerShared::ConditionThink( void )
 	}
 
 	VehicleThink();
+
+	// Timed speed bonuses end on their own
+	if ( m_flTimedSpeedBonusEndTime > 0.f && !HasTimedSpeedBonus() )
+	{
+		m_flTimedSpeedBonusEndTime = 0.f;
+		m_pOuter->TeamFortress_SetSpeed();
+	}
+
+#ifdef GAME_DLL
+	// Cloaked Spies who took enough afterburn keep flickering until it runs out
+	if ( m_bStealthBurnRevealed && InCond( TF_COND_STEALTHED ) )
+	{
+		m_flLastStealthExposeTime = gpGlobals->curtime;
+		AddCond( TF_COND_STEALTHED_BLINK );
+	}
+#else
+	UpdateBurningEffectVisibility();
+#endif
 
 	if ( m_pOuter->GetFlags() & FL_ONGROUND )
 	{
@@ -6330,6 +6370,14 @@ void CTFPlayerShared::Burn( CTFPlayer *pAttacker, CTFWeaponBase *pWeapon, float 
 		AddCond( TF_COND_BURNING, -1.f, pAttacker );
 		m_flFlameBurnTime = gpGlobals->curtime + TF_BURNING_FREQUENCY;
 		m_flAfterburnDuration = pWeapon ? pWeapon->GetInitialAfterburnDuration() : 0.f;
+		m_flStealthAfterburnReceived = 0.f;
+
+		// Cloaked Spies take less afterburn
+		if ( IsStealthed() )
+		{
+			m_flStealthAfterburnReceived += m_flAfterburnDuration;
+			m_flAfterburnDuration *= TF_SPY_CLOAKED_AFTERBURN_MULT;
+		}
 		
 		// Reduces direct healing effectiveness
 		AddCond( TF_COND_HEALING_DEBUFF, m_flAfterburnDuration, pAttacker );
@@ -6422,10 +6470,22 @@ void CTFPlayerShared::Burn( CTFPlayer *pAttacker, CTFWeaponBase *pWeapon, float 
 	// otherwise stack the duration
 	else
 	{
+		// Cloaked Spies take less afterburn, but enough of it reveals them
+		if ( IsStealthed() )
+		{
+			m_flStealthAfterburnReceived += flFlameLife;
+			flFlameLife *= TF_SPY_CLOAKED_AFTERBURN_MULT;
+		}
+
 		m_flAfterburnDuration += flFlameLife;
 	}
 
 	m_flAfterburnDuration = Clamp( m_flAfterburnDuration, 0.f, tf_afterburn_max_duration );
+
+	if ( m_flStealthAfterburnReceived >= TF_SPY_STEALTH_BURN_REVEAL_TIME )
+	{
+		m_bStealthBurnRevealed = true;
+	}
 
 #ifdef DEBUG
 	if ( tf_afterburn_debug.GetBool() )
@@ -6468,6 +6528,12 @@ void CTFPlayerShared::MakeBleed( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, flo
 #else
 	// Don't bother if they are dead
 	if ( !m_pOuter->IsAlive() )
+		return;
+
+	// Some items make the wearer immune to bleeding
+	int iBleedImmune = 0;
+	CALL_ATTRIB_HOOK_INT_ON_OTHER( m_pOuter, iBleedImmune, bleed_immunity );
+	if ( iBleedImmune )
 		return;
 
 	// Required for the CTakeDamageInfo we create later
@@ -6538,6 +6604,10 @@ void CTFPlayerShared::StopBleed( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon )
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::OnRemoveBurning( void )
 {
+	// Burning cloaked Spies stay revealed until the afterburn runs out
+	m_bStealthBurnRevealed = false;
+	m_flStealthAfterburnReceived = 0.f;
+
 #ifdef CLIENT_DLL
 	m_pOuter->StopBurningSound();
 
@@ -6642,7 +6712,21 @@ void CTFPlayerShared::OnAddStealthed( void )
 	{
 		if ( !InCond( TF_COND_FEIGN_DEATH ) )
 		{
-			m_pOuter->EmitSound( "Player.Spy_Cloak" );
+			// Items with a quieter decloak also cloak more quietly
+			int iReducedCloak = 0;
+			CALL_ATTRIB_HOOK_INT_ON_OTHER( m_pOuter, iReducedCloak, set_quiet_unstealth );
+			CSoundParameters params;
+			if ( iReducedCloak == 1 && CBaseEntity::GetParametersForSound( "Player.Spy_Cloak", params, NULL ) )
+			{
+				CPASAttenuationFilter filter( m_pOuter, params.soundlevel );
+				EmitSound_t ep( params );
+				ep.m_flVolume *= TF_SPY_QUIET_CLOAK_VOLUME;
+				m_pOuter->EmitSound( filter, m_pOuter->entindex(), ep );
+			}
+			else
+			{
+				m_pOuter->EmitSound( "Player.Spy_Cloak" );
+			}
 		}
 		m_pOuter->RemoveAllDecals();
 		UpdateCritBoostEffect();
@@ -6862,7 +6946,7 @@ void CTFPlayerShared::OnAddFeignDeath( void )
 
 	// STAGING_SPY
 	// Add a speed boost while feigned and afterburn immunity while running away
-	AddCond( TF_COND_SPEED_BOOST, tf_feign_death_speed_duration.GetFloat() );
+	AddTimedSpeedBonus( tf_feign_death_speed_duration.GetFloat() );
 	AddCond( TF_COND_AFTERBURN_IMMUNE, tf_feign_death_speed_duration.GetFloat() );
 
 	SetFeignDeathReady( false );
@@ -6967,6 +7051,26 @@ void CTFPlayerShared::OnRemoveDisguised( void )
 
 	m_pOuter->TeamFortress_SetSpeed();
 }
+
+#ifdef CLIENT_DLL
+//-----------------------------------------------------------------------------
+// Purpose: Cloaked Spies only show flames once enough afterburn reveals them
+//-----------------------------------------------------------------------------
+void CTFPlayerShared::UpdateBurningEffectVisibility( void )
+{
+	bool bShowFlames = InCond( TF_COND_BURNING ) && ( !IsStealthed() || m_bStealthBurnRevealed );
+	if ( !bShowFlames && m_pOuter->m_pBurningEffect )
+	{
+		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pBurningEffect );
+		m_pOuter->m_pBurningEffect = NULL;
+	}
+	else if ( bShowFlames && !m_pOuter->m_pBurningEffect && !( IsLocalPlayerUsingVisionFilterFlags( TF_VISION_FILTER_PYRO ) && m_pOuter->IsLocalPlayer() ) )
+	{
+		const char *pEffectName = ( m_pOuter->GetTeamNumber() == TF_TEAM_RED ) ? "burningplayer_red" : "burningplayer_blue";
+		m_pOuter->m_pBurningEffect = m_pOuter->ParticleProp()->Create( pEffectName, PATTACH_ABSORIGIN_FOLLOW );
+	}
+}
+#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -7449,14 +7553,45 @@ bool CTFPlayerShared::IsSpyDisguisedAsMyTeam( CTFPlayer *pPlayer )
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-void CTFPlayerShared::NoteLastDamageTime( int nDamage )
+void CTFPlayerShared::NoteLastDamageTime( int nDamage, int bitsDamageType /*= 0*/ )
 {
-	// we took damage
-	if ( ( nDamage > 5 || InCond( TF_COND_BLEEDING ) ) && !InCond( TF_COND_FEIGN_DEATH ) && InCond( TF_COND_STEALTHED ) )
+	if ( InCond( TF_COND_FEIGN_DEATH ) || !InCond( TF_COND_STEALTHED ) )
+		return;
+
+	// Some items keep the wearer's cloak from flickering when hurt
+	int iNoDamageFlicker = 0;
+	CALL_ATTRIB_HOOK_INT_ON_OTHER( m_pOuter, iNoDamageFlicker, cloak_no_damage_flicker );
+	if ( iNoDamageFlicker )
+		return;
+
+	// Some items make the wearer's cloak flicker from any damage
+	int iAlwaysFlicker = 0;
+	CALL_ATTRIB_HOOK_INT_ON_OTHER( m_pOuter, iAlwaysFlicker, cloak_flicker_on_damage );
+
+	// Big hits and direct flames (but not afterburn) make the cloak flicker
+	if ( nDamage > TF_SPY_CLOAK_FLICKER_DAMAGE || ( bitsDamageType & DMG_IGNITE ) || InCond( TF_COND_BLEEDING ) || iAlwaysFlicker )
 	{
 		m_flLastStealthExposeTime = gpGlobals->curtime;
 		AddCond( TF_COND_STEALTHED_BLINK );
 	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Move TF_TIMED_SPEED_BONUS faster for a while
+//-----------------------------------------------------------------------------
+void CTFPlayerShared::AddTimedSpeedBonus( float flDuration )
+{
+	m_flTimedSpeedBonusEndTime = Max( (float)m_flTimedSpeedBonusEndTime, gpGlobals->curtime + flDuration );
+	m_pOuter->TeamFortress_SetSpeed();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Switch between the disguise's speed and our own speed while disguised
+//-----------------------------------------------------------------------------
+void CTFPlayerShared::ToggleDisguiseSpeed( void )
+{
+	m_bUseOwnSpeedWhileDisguised = !m_bUseOwnSpeedWhileDisguised;
+	m_pOuter->TeamFortress_SetSpeed();
 }
 
 //-----------------------------------------------------------------------------
@@ -9639,25 +9774,20 @@ void CTFPlayer::MaybeDrawRailgunBeam( IRecipientFilter *pFilter, CTFWeaponBase *
 #endif
 	Assert( pWeapon );
 
+	// Visible tracers draw a laser trail, hidden tracers draw a faint air trail
 	int iShouldFireTracer = 0;
 	CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iShouldFireTracer, sniper_fires_tracer );
 
+	int iShouldFireFaintTracer = 0;
 	if ( !iShouldFireTracer )
 	{
-		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iShouldFireTracer, sniper_fires_tracer_HIDDEN );
+		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iShouldFireFaintTracer, sniper_fires_tracer_HIDDEN );
 	}
 
-	// Check for heatmaker
-	if ( !iShouldFireTracer )
-	{
-		iShouldFireTracer = m_Shared.InCond( TF_COND_SNIPERCHARGE_RAGE_BUFF ) && pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() );
-	}
-
-	if ( iShouldFireTracer )
+	if ( iShouldFireTracer || iShouldFireFaintTracer )
 	{
 		const char *pParticleSystemName = pWeapon->GetTeamNumber() == TF_TEAM_BLUE ? "dxhr_sniper_rail_blue" : "dxhr_sniper_rail_red";
-		CTFSniperRifle *pRifle = dynamic_cast< CTFSniperRifle* >( pWeapon );
-		if ( pRifle && ( pRifle->GetRifleType() == RIFLE_CLASSIC ) )
+		if ( iShouldFireFaintTracer )
 		{
 			pParticleSystemName = "tfc_sniper_distortion_trail";
 		}
@@ -10398,7 +10528,7 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 	{
 		maxfbspeed = 0.0f;
 	}
-	else if ( m_Shared.InCond( TF_COND_DISGUISED ) && !m_Shared.IsStealthed() )
+	else if ( m_Shared.InCond( TF_COND_DISGUISED ) && !m_Shared.IsStealthed() && !m_Shared.UsesOwnSpeedWhileDisguised() )
 	{
 		float flMaxDisguiseSpeed = GetPlayerClassData( m_Shared.GetDisguiseClass() )->m_flMaxSpeed;
 		maxfbspeed = MIN( flMaxDisguiseSpeed, maxfbspeed );
@@ -10446,6 +10576,11 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 		}
 	}
 #endif
+
+	if ( m_Shared.HasTimedSpeedBonus() )
+	{
+		maxfbspeed *= TF_TIMED_SPEED_BONUS;
+	}
 
 	if ( m_Shared.InCond( TF_COND_STEALTHED ) )
 	{
@@ -12372,6 +12507,21 @@ bool CTFPlayer::CanAirDash( void ) const
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Highest level this player's buildings of the given type can reach
+//-----------------------------------------------------------------------------
+int CTFPlayer::GetObjectMaxUpgradeLevel( int iObjectType )
+{
+	int iMaxLevel = OBJ_MAX_UPGRADE_LEVEL;
+	CALL_ATTRIB_HOOK_INT( iMaxLevel, add_building_max_level );
+	if ( iObjectType == OBJ_TELEPORTER )
+	{
+		CALL_ATTRIB_HOOK_INT( iMaxLevel, add_teleporter_max_level );
+	}
+
+	return clamp( iMaxLevel, 1, OBJ_MAX_UPGRADE_LEVEL );
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Should be immune to Jarate and Mad Milk?
 //-----------------------------------------------------------------------------
 bool CTFPlayer::CanGetWet( void ) const
@@ -12442,6 +12592,15 @@ bool CTFPlayer::CanDisguise( void )
 	CALL_ATTRIB_HOOK_INT( iCannotDisguise, set_cannot_disguise );
 	if ( iCannotDisguise == 1 )
 		return false;
+
+	// Some items prevent disguising while cloaked
+	if ( m_Shared.IsStealthed() )
+	{
+		int iNoCloakedDisguise = 0;
+		CALL_ATTRIB_HOOK_INT( iNoCloakedDisguise, disguise_blocked_while_cloaked );
+		if ( iNoCloakedDisguise )
+			return false;
+	}
 
 	return true;
 }
@@ -13639,6 +13798,10 @@ void CTFPlayerShared::UpdateCloakMeter( void )
 		float flReduction = gpGlobals->frametime * 0.75f;
 		for ( int i = 0; g_aDebuffConditions[i] != TF_COND_LAST; i++ )
 		{
+			// A Spy revealed by afterburn burns for the full duration
+			if ( m_bStealthBurnRevealed && g_aDebuffConditions[i] == TF_COND_BURNING )
+				continue;
+
 			if ( InCond( g_aDebuffConditions[i] ) )
 			{
 				if ( m_ConditionData[g_aDebuffConditions[i]].m_flExpireTime != PERMANENT_CONDITION )

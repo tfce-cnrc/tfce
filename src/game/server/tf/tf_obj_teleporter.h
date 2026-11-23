@@ -106,7 +106,7 @@ public:
 
 	virtual void	SetObjectMode( int iVal );
 
-	virtual int		GetBaseHealth( void ) { return TELEPORTER_MAX_HEALTH; }
+	virtual int		GetBaseHealth( void );
 
 	virtual int		GetUpgradeMetalRequired();
 

@@ -1879,7 +1879,7 @@ int CBaseObject::OnTakeDamage( const CTakeDamageInfo &info )
 	// Check teams
 	if ( info.GetAttacker() )
 	{
-		if ( InSameTeam(info.GetAttacker()) )
+		if ( InSameTeam(info.GetAttacker()) && !CanBeDamagedByTeammate( info ) )
 			return 0;
 
 		if ( TFGameRules() && TFGameRules()->IsTruceActive() )
@@ -1981,6 +1981,17 @@ int CBaseObject::OnTakeDamage( const CTakeDamageInfo &info )
 					pAttacker->TakeHealth( iModHealthOnHit, DMG_GENERIC );
 				}
 			}
+		}
+	}
+
+	// Non-melee weapons of enemy Spies also damage the sapper on this building
+	if ( HasSapper() && !IsHostileUpgrade() && pWeapon && !( info.GetDamageType() & DMG_MELEE ) )
+	{
+		CTFPlayer *pSpy = ToTFPlayer( info.GetAttacker() );
+		CObjectSapper *pSapper = GetSapper();
+		if ( pSapper && pSpy && pSpy->IsPlayerClass( TF_CLASS_SPY ) )
+		{
+			pSapper->TakeSpyWeaponDamage( info, flDamage * OBJECT_SAPPER_SPY_DAMAGE_MULT );
 		}
 	}
 
@@ -2902,6 +2913,18 @@ bool CBaseObject::CheckUpgradeOnHit( CTFPlayer *pPlayer )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Some items lower the level the owner's buildings can reach
+//-----------------------------------------------------------------------------
+int CBaseObject::GetMaxUpgradeLevel( void )
+{
+	CTFPlayer *pOwner = GetOwner();
+	if ( pOwner && !m_bWasMapPlaced )
+		return pOwner->GetObjectMaxUpgradeLevel( GetType() );
+
+	return OBJ_MAX_UPGRADE_LEVEL;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 bool CBaseObject::CanBeUpgraded( CTFPlayer *pPlayer )
@@ -2918,7 +2941,7 @@ bool CBaseObject::CanBeUpgraded( CTFPlayer *pPlayer )
 		return false;
 
 	// max upgraded
-	if ( m_iUpgradeLevel >= OBJ_MAX_UPGRADE_LEVEL )
+	if ( m_iUpgradeLevel >= GetMaxUpgradeLevel() )
 		return false;
 
 	return true;
@@ -3644,7 +3667,7 @@ void CBaseObject::DoQuickBuild( bool bForceMax /* = false */ )
 		FinishedBuilding();
 	}
 
-	int iTargetLevel = ( ( ( TFGameRules() && TFGameRules()->IsQuickBuildTime() ) || bForceMax ) ? OBJ_MAX_UPGRADE_LEVEL : GetUpgradeLevel() );
+	int iTargetLevel = ( ( ( TFGameRules() && TFGameRules()->IsQuickBuildTime() ) || bForceMax ) ? GetMaxUpgradeLevel() : GetUpgradeLevel() );
 
 	if ( CanBeUpgraded( GetOwner() ) )
 	{

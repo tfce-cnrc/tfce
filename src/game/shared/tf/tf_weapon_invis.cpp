@@ -19,6 +19,9 @@ extern ConVar tf_spy_invis_unstealth_time;
 extern ConVar tf_spy_cloak_consume_rate;
 extern ConVar tf_spy_cloak_regen_rate;
 
+// Cloak used per second by feign death watches, from 100 max (12 seconds of cloak)
+#define TF_SPY_FEIGN_CLOAK_CONSUME_RATE		( 100.f / 12.f )
+
 //=============================================================================
 //
 // TFWeaponBase Melee tables.
@@ -189,6 +192,7 @@ void CTFWeaponInvis::SecondaryAttack( void )
 void CTFWeaponInvis::ItemPostFrame( void )
 {
 	CheckHideTime();
+	CheckFeignArmedCloak();
 	BaseClass::ItemPostFrame();
 }
 
@@ -196,7 +200,25 @@ void CTFWeaponInvis::ItemPostFrame( void )
 void CTFWeaponInvis::ItemBusyFrame( void )
 {
 	CheckHideTime();
+	CheckFeignArmedCloak();
 	// intentionally don't call base
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Primary attack while a feign death watch is armed cloaks normally instead
+//-----------------------------------------------------------------------------
+void CTFWeaponInvis::CheckFeignArmedCloak( void )
+{
+	CTFPlayer *pOwner = ToTFPlayer( GetOwner() );
+	if ( !pOwner || !HasFeignDeath() || !pOwner->m_Shared.IsFeignDeathReady() )
+		return;
+
+	if ( !( pOwner->m_nButtons & IN_ATTACK ) || !pOwner->CanGoInvisible() )
+		return;
+
+	pOwner->m_Shared.AddCond( TF_COND_STEALTHED, -1.f, pOwner );
+	SetFeignDeathState( false );
+	pOwner->m_Shared.SetNextStealthTime( gpGlobals->curtime + 0.5 );
 }
 
 //-----------------------------------------------------------------------------
@@ -323,7 +345,8 @@ void CTFWeaponInvis::SetCloakRates( void )
 {
 	CTFPlayer *pOwner = ToTFPlayer( GetOwner() );
 
-	float fCloakConsumeRate = tf_spy_cloak_consume_rate.GetFloat();
+	// Cloak normally never runs out, but feign death watches still use it up
+	float fCloakConsumeRate = HasFeignDeath() ? TF_SPY_FEIGN_CLOAK_CONSUME_RATE : tf_spy_cloak_consume_rate.GetFloat();
 	float fCloakConsumeFactor = 1.0f;
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pOwner, fCloakConsumeFactor, mult_cloak_meter_consume_rate );	// Ask the owner since this attr may come from another weapon
 	

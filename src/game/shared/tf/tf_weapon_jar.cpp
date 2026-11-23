@@ -358,6 +358,12 @@ void JarExplode( int iEntIndex, CTFPlayer *pAttacker, CBaseEntity *pOriginalWeap
 				if ( pPlayer->m_Shared.InCond( TF_COND_PHASE ) )
 					continue;
 
+				// Jarate puts out burning enemies too
+				if ( cond == TF_COND_URINE && pPlayer->m_Shared.InCond( TF_COND_BURNING ) )
+				{
+					pPlayer->m_Shared.RemoveCond( TF_COND_BURNING );
+				}
+
 				if ( !pPlayer->CanGetWet() )
 					continue;
 
@@ -484,7 +490,16 @@ void CTFProjectile_Jar::Explode( trace_t *pTrace, int bitsDamageType )
 	}
 
 	CTFPlayer *pThrower = ToTFPlayer( GetThrower() );
-	JarExplode( entindex(), pThrower, GetOriginalLauncher(), GetLauncher(), GetAbsOrigin(), GetTeamNumber(), GetDamageRadius(), GetEffectCondition(), 10.f, GetImpactEffect(), GetExplodeSound() );
+
+	// Some jars coat for longer
+	float flDuration = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( GetOriginalLauncher(), flDuration, jar_coating_duration );
+	if ( flDuration <= 0.f )
+	{
+		flDuration = 10.f;
+	}
+
+	JarExplode( entindex(), pThrower, GetOriginalLauncher(), GetLauncher(), GetAbsOrigin(), GetTeamNumber(), GetDamageRadius(), GetEffectCondition(), flDuration, GetImpactEffect(), GetExplodeSound() );
 
 	// Debug radius draw.
 	//DrawRadius( GetDamageRadius() );

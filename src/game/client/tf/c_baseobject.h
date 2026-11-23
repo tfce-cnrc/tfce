@@ -143,6 +143,7 @@ public:
 
 	// Upgrading
 	virtual int		GetUpgradeLevel( void ) { return m_iUpgradeLevel; }
+	int				GetMaxUpgradeLevel( void );
 	int				GetUpgradeMetal( void ) { return m_iUpgradeMetal; }
 	virtual int		GetUpgradeMetalRequired( void ) { return m_iUpgradeMetalRequired; }
 	virtual void	UpgradeLevelChanged() { return; }

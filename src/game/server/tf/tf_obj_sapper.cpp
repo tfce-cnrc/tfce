@@ -40,10 +40,10 @@ END_SEND_TABLE();
 LINK_ENTITY_TO_CLASS(obj_attachment_sapper, CObjectSapper);
 PRECACHE_REGISTER(obj_attachment_sapper);
 
-ConVar	obj_sapper_amount( "obj_sapper_amount", "25", FCVAR_NONE, "Amount of health inflicted by a Sapper object per second" );
+ConVar	obj_sapper_amount( "obj_sapper_amount", "30", FCVAR_NONE, "Amount of health inflicted by a Sapper object per second" );
 
 #define SAPPER_THINK_CONTEXT		"SapperThink"
-#define SAPPER_REMOVE_DISABLE_TIME			0.5f
+#define SAPPER_REMOVE_DISABLE_TIME			1.0f
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -58,6 +58,7 @@ CObjectSapper::CObjectSapper()
 	SetMaxHealth( m_iHealth );
 
 	m_flSelfDestructTime = 0;
+	m_bTakingSpyWeaponDamage = false;
 
 	UseClientSideAnimation();
 }
@@ -571,11 +572,40 @@ void CObjectSapper::SapperThink( void )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Take part of the damage an enemy Spy's weapon did to the sapped building
+//-----------------------------------------------------------------------------
+void CObjectSapper::TakeSpyWeaponDamage( const CTakeDamageInfo &info, float flDamage )
+{
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( GetBuilder(), flDamage, mult_sapper_spy_damage_taken );
+	if ( flDamage <= 0.f )
+		return;
+
+	// The damage was already modified for the building, so don't modify it again
+	CTakeDamageInfo sapperInfo = info;
+	sapperInfo.SetDamage( flDamage );
+	sapperInfo.SetDamageType( ( info.GetDamageType() & ~( DMG_USEDISTANCEMOD | DMG_BLAST | DMG_BUCKSHOT | DMG_CRITICAL ) ) | DMG_FROM_OTHER_SAPPER );
+	sapperInfo.SetCritType( CTakeDamageInfo::CRIT_NONE );
+	sapperInfo.SetWeapon( NULL );
+
+	m_bTakingSpyWeaponDamage = true;
+	TakeDamage( sapperInfo );
+	m_bTakingSpyWeaponDamage = false;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 int CObjectSapper::OnTakeDamage( const CTakeDamageInfo &info )
 {
-	if ( info.GetDamageCustom() != TF_DMG_WRENCH_FIX )
+	// Shots from Spies on our team hit the sapped building, which passes part of the damage back to us
+	CTFPlayer *pAttacker = ToTFPlayer( info.GetAttacker() );
+	if ( !m_bTakingSpyWeaponDamage && pAttacker && pAttacker->IsPlayerClass( TF_CLASS_SPY ) && InSameTeam( pAttacker ) && 
+		 info.GetWeapon() && !( info.GetDamageType() & DMG_MELEE ) && GetParentObject() )
+	{
+		return GetParentObject()->TakeDamage( info );
+	}
+
+	if ( info.GetDamageCustom() != TF_DMG_WRENCH_FIX && !m_bTakingSpyWeaponDamage )
 	{
 		// See if the weapon has a "I damage sappers" attribute on it
 		int iDmgSappers = 0;

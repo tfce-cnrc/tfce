@@ -495,6 +495,10 @@ END_RECV_TABLE()
 // Client ragdoll entity.
 // ----------------------------------------------------------------------------- //
 ConVar cl_ragdoll_physics_enable( "cl_ragdoll_physics_enable", "1", 0, "Enable/disable ragdoll physics." );
+
+// How fast a cloaked backstab victim corpse disappears (fully invisible after 0.5 seconds)
+#define TF_RAGDOLL_BACKSTAB_CLOAK_RATE	2.f
+
 ConVar cl_ragdoll_fade_time( "cl_ragdoll_fade_time", "15", FCVAR_CLIENTDLL );
 ConVar cl_ragdoll_forcefade( "cl_ragdoll_forcefade", "0", FCVAR_CLIENTDLL );
 ConVar cl_ragdoll_pronecheck_distance( "cl_ragdoll_pronecheck_distance", "64", FCVAR_GAMEDLL );
@@ -1375,7 +1379,9 @@ void C_TFRagdoll::ClientThink( void )
 
 	if ( m_bCloaked && m_flPercentInvisible < 1.f )
 	{
-		m_flPercentInvisible += gpGlobals->frametime;
+		// Backstab victims of disguise-taking knives cloak away faster
+		float flCloakRate = ( m_iDamageCustom == TF_DMG_CUSTOM_BACKSTAB ) ? TF_RAGDOLL_BACKSTAB_CLOAK_RATE : 1.f;
+		m_flPercentInvisible += gpGlobals->frametime * flCloakRate;
 		if ( m_flPercentInvisible > 1.f )
 		{
 			m_flPercentInvisible = 1.f;
