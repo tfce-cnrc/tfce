@@ -458,9 +458,6 @@ public:
 			case PLAYERANIMEVENT_STUN_BEGIN:
 			case PLAYERANIMEVENT_STUN_MIDDLE:
 			case PLAYERANIMEVENT_STUN_END:
-			case PLAYERANIMEVENT_CYOAPDA_BEGIN:
-			case PLAYERANIMEVENT_CYOAPDA_MIDDLE:
-			case PLAYERANIMEVENT_CYOAPDA_END:
 				break; // ignore these
 			default:
 				pPlayer->DoAnimationEvent( animEvent, m_nData );
@@ -3815,7 +3812,6 @@ IMPLEMENT_CLIENTCLASS_DT( C_TFPlayer, DT_TFPlayer, CTFPlayer )
 	RecvPropFloat( RECVINFO( m_flHelpmeButtonPressTime ) ),
 	RecvPropInt( RECVINFO( m_iCampaignMedals ) ),
 	RecvPropInt( RECVINFO( m_iPlayerSkinOverride ) ),
-	RecvPropBool( RECVINFO( m_bViewingCYOAPDA ) ),
 	RecvPropBool( RECVINFO( m_bRegenerating ) ),
 	RecvPropEHandle( RECVINFO( m_hOffHandWeapon ) ),
 	RecvPropBool( RECVINFO( m_bTyping ) ),
@@ -3987,7 +3983,6 @@ C_TFPlayer::C_TFPlayer() :
 	m_flInspectTime = 0.f;
 
 	m_flHelpmeButtonPressTime = 0.f;
-	m_bViewingCYOAPDA = false;
 	m_bRegenerating = false;
 	m_bTyping = false;
 
@@ -6521,9 +6516,6 @@ bool C_TFPlayer::PlayAnimEventInPrediction( PlayerAnimEvent_t event )
 	case PLAYERANIMEVENT_STUN_BEGIN:
 	case PLAYERANIMEVENT_STUN_MIDDLE:
 	case PLAYERANIMEVENT_STUN_END:
-	case PLAYERANIMEVENT_CYOAPDA_BEGIN:
-	case PLAYERANIMEVENT_CYOAPDA_MIDDLE:
-	case PLAYERANIMEVENT_CYOAPDA_END:
 		return true;
 	default:
 		return false;

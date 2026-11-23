@@ -209,13 +209,6 @@ enum TFStunAnimState_t
 	STUN_ANIM_END
 };
 
-enum TFCYOAPDAAnimState_t
-{
-	CYOA_PDA_ANIM_NONE = 0,
-	CYOA_PDA_ANIM_IDLE,
-	CYOA_PDA_ANIM_OUTRO
-};
-
 //=============================================================================
 //
 // Shared player class.
@@ -1249,8 +1242,6 @@ public:
 	CNetworkVar( bool, m_bArenaFirstBloodBoost );
 
 public:
-	float m_flCYOAPDAAnimStateTime;
-	TFCYOAPDAAnimState_t m_iCYOAPDAAnimState;
 
 private:
 	CNetworkVar( float, m_flHolsterAnimTime );
