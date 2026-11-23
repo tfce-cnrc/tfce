@@ -733,8 +733,8 @@ void CBuildingStatusItem_SentryGun::PerformLayout( void )
 	m_pUpgradeProgress->SetProgress( flUpgrade );
 
 	// upgrade label only in 1 or 2
-	m_pUpgradeIcon->SetVisible( iUpgradeLevel < 3 );
-	m_pUpgradeProgress->SetVisible( iUpgradeLevel < 3 );
+	m_pUpgradeIcon->SetVisible( iUpgradeLevel < pSentrygun->GetMaxUpgradeLevel() );
+	m_pUpgradeProgress->SetVisible( iUpgradeLevel < pSentrygun->GetMaxUpgradeLevel() );
 
 	// rockets label only in 3
 	m_pRocketIcon->SetVisible( iUpgradeLevel == 3 );
@@ -956,7 +956,7 @@ void CBuildingStatusItem_Dispenser::PerformLayout( void )
 	m_pUpgradeProgress->SetProgress( flProgress );
 	
 	// upgrade label only in 1 or 2
-	bool bShowUpgradeInfo = iUpgradeLevel < 3;
+	bool bShowUpgradeInfo = iUpgradeLevel < pDispenser->GetMaxUpgradeLevel();
 	m_pUpgradeIcon->SetVisible( bShowUpgradeInfo );
 	m_pUpgradeProgress->SetVisible( bShowUpgradeInfo );
 }
@@ -1043,8 +1043,8 @@ void CBuildingStatusItem_TeleporterEntrance::PerformLayout( void )
 	m_pUpgradeProgress->SetProgress( flUpgrade );
 
 	// upgrade label only in 1 or 2
-	m_pUpgradeIcon->SetVisible( iUpgradeLevel < 3 );
-	m_pUpgradeProgress->SetVisible( iUpgradeLevel < 3 );
+	m_pUpgradeIcon->SetVisible( iUpgradeLevel < pTeleporter->GetMaxUpgradeLevel() );
+	m_pUpgradeProgress->SetVisible( iUpgradeLevel < pTeleporter->GetMaxUpgradeLevel() );
 }
 
 //============================================================================
@@ -1082,8 +1082,8 @@ void CBuildingStatusItem_TeleporterExit::PerformLayout( void )
 	m_pUpgradeProgress->SetProgress( flUpgrade );
 
 	// upgrade label only in 1 or 2
-	m_pUpgradeIcon->SetVisible( iUpgradeLevel < 3 );
-	m_pUpgradeProgress->SetVisible( iUpgradeLevel < 3 );
+	m_pUpgradeIcon->SetVisible( iUpgradeLevel < pTeleporter->GetMaxUpgradeLevel() );
+	m_pUpgradeProgress->SetVisible( iUpgradeLevel < pTeleporter->GetMaxUpgradeLevel() );
 }
 
 

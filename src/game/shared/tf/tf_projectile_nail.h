@@ -27,6 +27,16 @@ public:
 	virtual unsigned int PhysicsSolidMaskForEntity( void ) const;
 	virtual const char *GetProjectileModelName( void )	{ return "models/weapons/w_models/w_syringe_proj.mdl"; }
 	virtual float GetGravity( void );
+
+#ifdef GAME_DLL
+	void StartSlowdown( void );
+
+private:
+	void SlowdownThink( void );
+
+	float m_flSlowdownStartTime;
+	float m_flSpeedScale;
+#endif
 };
 
 

@@ -412,6 +412,7 @@ public:
 	void DetonateObjectOfType( int iObjectType, int iObjectMode = 0, bool bIgnoreSapperState = false );
 	void StartBuildingObjectOfType( int iType, int iObjectMode = 0 );
 	float GetObjectBuildSpeedMultiplier( int iObjectType, bool bIsRedeploy ) const;
+	int GetObjectMaxUpgradeLevel( int iObjectType );
 
 	void OnSapperPlaced( CBaseEntity *sappedObject );			// invoked when we place a sapper on an enemy building
 	bool IsPlacingSapper( void ) const;							// return true if we are a spy who placed a sapper on a building in the last few moments

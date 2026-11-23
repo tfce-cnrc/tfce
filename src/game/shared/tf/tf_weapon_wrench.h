@@ -45,6 +45,7 @@ public:
 #ifdef GAME_DLL
 	virtual void		Equip( CBaseCombatCharacter *pOwner );
 	virtual void		Detach();
+	bool				ChangesTeleporters( void );
 
 	void				ApplyBuildingHealthUpgrade( void );
 

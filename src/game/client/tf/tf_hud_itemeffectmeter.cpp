@@ -33,7 +33,6 @@
 #include "tf_logic_halloween_2014.h"
 #include <game/client/iviewport.h>
 #include "tf_weapon_rocketpack.h"
-#include "tf_weapon_bonesaw.h"
 #include "tf_weapon_slap.h"
 
 #include <vgui_controls/ImagePanel.h>
@@ -340,7 +339,6 @@ void CHudItemEffectMeter::CreateHudElementsForClass( C_TFPlayer* pPlayer, CUtlVe
 	}
 	case TF_CLASS_MEDIC:
 		DECLARE_ITEM_EFFECT_METER( CWeaponMedigun, TF_WEAPON_MEDIGUN, true, "resource/UI/HudItemEffectMeter_Scout.res" );
-		DECLARE_ITEM_EFFECT_METER( CTFBonesaw, TF_WEAPON_BONESAW, false, "resource/UI/HUDItemEffectMeter_Organs.res" );
 		break;
 	}
 
@@ -1509,36 +1507,6 @@ bool CHudItemEffectMeter_Rune::ShouldDraw( void )
 {
 	return m_pPlayer && m_pPlayer->m_Shared.CanRuneCharge();
 }
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-template <>
-bool CHudItemEffectMeter_Weapon< CTFBonesaw >::IsEnabled( void )
-{
-	if ( !m_pPlayer )
-		return false;
-
-	float flPreserveUber = 0.f;
-	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( m_pPlayer, flPreserveUber, ubercharge_preserved_on_spawn_max );
-	if ( !flPreserveUber )
-		return false;
-
-	return true;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-template <>
-int CHudItemEffectMeter_Weapon< CTFBonesaw >::GetCount( void )
-{
-	if ( !m_pPlayer )
-		return 0;
-
-	return m_pPlayer->m_Shared.GetDecapitations();
-}
-
 
 //-----------------------------------------------------------------------------
 // Rocket Launcher AirStrike Headcounter

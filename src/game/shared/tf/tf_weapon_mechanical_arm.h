@@ -57,6 +57,7 @@ public:
 private:
 
 	bool ShockAttack( void );
+	int GetOrbCost( void );
 #ifdef GAME_DLL
 	bool IsValidVictim( CTFPlayer *pOwner, CBaseEntity *pTarget );
 	void ShockVictim( CTFPlayer *pOwner, CBaseEntity *pTarget );

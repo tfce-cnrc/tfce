@@ -675,7 +675,7 @@ void CTFProjectile_Arrow::BuildingHealingArrow( CBaseEntity *pOther )
 	// if building is shielded, reduce health gain
 	if ( pBuilding->GetShieldLevel() == SHIELD_NORMAL )
 	{
-		iArrowHealAmount *= SHIELD_NORMAL_VALUE;
+		iArrowHealAmount *= SHIELD_NORMAL_REPAIR_VALUE;
 	}
 
 	int nHealed = pBuilding->Command_Repair( pTFAttacker, iArrowHealAmount, 1.f, 4.f, true );

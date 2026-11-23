@@ -2281,12 +2281,15 @@ bool CTFWeaponBase::DefaultReload( int iClipSize1, int iClipSize2, int iActivity
 		return false;
 
 	// Play reload
+	if ( !ShouldReloadSilently() )
+	{
 #ifdef CLIENT_DLL
-	if ( ShouldPlayClientReloadSound() )
-		WeaponSound( RELOAD );
+		if ( ShouldPlayClientReloadSound() )
+			WeaponSound( RELOAD );
 #else
-	WeaponSound( RELOAD );
+		WeaponSound( RELOAD );
 #endif
+	}
 
 	// Play the player's reload animation
 	pPlayer->DoAnimationEvent( PLAYERANIMEVENT_RELOAD );

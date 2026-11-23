@@ -2480,7 +2480,7 @@
 				"weight"	"3"
 				"WeaponType"	"secondary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
-				"Damage"	"24"
+				"Damage"	"20"
 				"Range"	"450"
 				"TimeFireDelay"	"0.5"
 				"TimeIdle"	"5.0"
@@ -4219,7 +4219,7 @@
 				"Range"	"8192"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
-				"TimeFireDelay"	"1.5"
+				"TimeFireDelay"	"2.0"
 				"ProjectileType"	"projectile_bullet"
 				"DoInstantEjectBrass"	"0"
 				"BrassModel"	"models/weapons/shells/shell_sniperrifle.mdl"
@@ -4281,7 +4281,7 @@
 				"Range"	"8192"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
-				"TimeFireDelay"	"1.5"
+				"TimeFireDelay"	"2.0"
 				"ProjectileType"	"projectile_bullet"
 				"DoInstantEjectBrass"	"0"
 				"BrassModel"	"models/weapons/shells/shell_sniperrifle.mdl"
@@ -4343,7 +4343,7 @@
 				"Range"	"8192"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
-				"TimeFireDelay"	"1.5"
+				"TimeFireDelay"	"2.0"
 				"ProjectileType"	"projectile_bullet"
 				"DoInstantEjectBrass"	"0"
 				"BrassModel"	"models/weapons/shells/shell_sniperrifle.mdl"
@@ -5355,8 +5355,8 @@
 				"silent killer"	"1"
 				"lunchbox adds minicrits"	"1"
 				"special taunt"	"1"
-				"mult cloak meter consume rate"	"1.33"
-				"mod_disguise_consumes_cloak"	"1"
+				"mult cloak rate"	"0.3"
+				"no disguise while cloaked"	"1"
 			}
 		}
 
@@ -5664,6 +5664,7 @@
 				"min_viewmodel_offset"		"10 0 -9"
 				"jarate description"	"1"
 				"extinguish reduces cooldown"	"0.8"
+				"jar coating duration"	"12"
 			}
 			"visuals"
 			{
@@ -5748,11 +5749,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"5 0 -8"
-				"sniper penetrate players when charged"	"1"
 				"sniper only fire zoomed"	"1"
-				"sniper full charge damage bonus"	"1.15"
 				"sniper fires tracer"	"1"
-				"lunchbox adds minicrits"	"2"
+				"projectile penetration"	"1"
+				"sniper no headshots"	"1"
+				"sniper charge per sec"	"0.667"
+				"maxammo primary reduced"	"0.8"
 			}
 			"visuals"
 			{
@@ -6234,6 +6236,8 @@
 			{
 				"weapon_stattrak_module_scale"			"0.676"
 				"min_viewmodel_offset"					"10 0 -10"
+				"sniper fires tracer HIDDEN"	"1"
+				"maxammo primary reduced"	"0.8"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"sniperrifle"
@@ -7026,6 +7030,7 @@
 				"min_viewmodel_offset"		"10 0 -12"				
 				"heal on hit for rapidfire"	"3"
 				"health drain medic"	"-2"
+				"Projectile speed decreased"	"0.75"
 			}
 			"visuals"
 			{
@@ -7079,10 +7084,10 @@
 			{
 				"min_viewmodel_offset"		"10 0 -12"
 				"weapon_stattrak_module_scale"		"0.608"
-				"add uber charge on hit"	"0.25"
-				"fire rate penalty"	"1.2"
+				"add uber charge on hit"	"0.2"
 				"lunchbox adds minicrits"	"1"
 				"special taunt"	"1"
+				"damage penalty"	"0.8"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"ubersaw"
@@ -7543,7 +7548,8 @@
 				"meter_label"							"#TF_Unique_Backstab_Shield"
 				"backstab shield"	"1"
 				"allowed in medieval mode"	"1"
-				"patient overheal penalty"	"0.0"
+				"move speed bonus"	"1.1"
+				"dmg taken from melee reduced"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
@@ -7572,8 +7578,7 @@
 			{
 				"min_viewmodel_offset"					"8 0 -6"	
 				"set cloak is feign death"	"1"
-				"cloak consume rate decreased"	"0.6"
-				"cloak_consume_on_feign_death_activate"	"0.5"
+				"cloak_consume_on_feign_death_activate"	"0.33"
 				"mult cloak meter regen rate"	"1.5"
 				"mod_cloak_no_regen_from_items"	"1"
 			}
@@ -7598,10 +7603,8 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"8 0 -6"	
-				"set cloak is movement based"	"2"
-				"mult cloak meter regen rate"	"2.0"
-				"NoCloakWhenCloaked"	"1"
-				"ReducedCloakFromAmmo"	"0.65"
+				"mult decloak rate"	"0.5"
+				"cloak blink time penalty"	"1.7"
 			}
 			"mouse_pressed_sound"	"ui/item_watch_pickup.wav"
 		}
@@ -7988,9 +7991,10 @@
 				"mod sentry killed revenge"	"1"
 				"lose revenge crits on death DISPLAY ONLY"	"1"
 				"crit mod disabled"	"0"
-				"clip size penalty"	"0.5"
+				"clip size penalty"	"0.67"
 				"special taunt"	"1"
 				"min_viewmodel_offset"		"10 0 -9"
+				"fire rate bonus"	"0.8"
 			}
 			"visuals"
 			{
@@ -8181,8 +8185,10 @@
 			{
 				"min_viewmodel_offset"		"10 -2 -9"				
 				"crit mod disabled"	"0"
-				"bleeding duration"	"5"
-				"dmg taken from fire increased"	"1.20"
+				"damage bonus"	"1.2"
+				"engy building health bonus"	"1.2"
+				"building max level penalty"	"-1"
+				"redeploy time decreased"	"0.5"
 			}
 			"visuals"
 			{
@@ -8349,8 +8355,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -6"				
-				"bleeding duration"	"6"
-				"damage penalty"	"0.5"
+				"bleeding duration"	"8"
+				"damage penalty"	"0.7"
+				"single wep deploy time decreased"	"0.75"
 			}
 			"visuals"
 			{
@@ -8439,9 +8446,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -12"
-				"ubercharge_preserved_on_spawn_max"	"0.6"
-				"max health additive penalty"	"-10"
+				"ubercharge_preserved_on_spawn_max"	"0.7"
+				"max health additive penalty"	"-25"
 				"lunchbox adds minicrits"	"2"
+				"damage penalty"	"0.5"
+				"heal on hit for slowfire"	"30"
 			}
 			"visuals"
 			{
@@ -9520,9 +9529,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -6"				
-				"add cloak on hit"	"15"
-				"damage penalty"	"0.8"
-				"cloak consume rate decreased"	"0.6"
+				"damage penalty"	"0.5"
+				"reload while cloaked"	"1"
+				"no cloak damage flicker"	"1"
+				"quiet unstealth"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"visuals"
@@ -9728,13 +9738,22 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"5 0 -8"				
-				"sniper no headshots"	"1"
-				"jarate duration"	"5"
+				"jarate duration"	"15"
 				"crit mod disabled"	"0"
-				"sniper charge per sec"	"1.25"
+				"damage penalty"	"0.75"
+				"fire rate bonus"	"0.4"
+				"sniper fires tracer HIDDEN"	"1"
+				"maxammo primary reduced"	"0.8"
+				"crit damage penalty"	"0.67"
+				"headshot slows target"	"2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"brass_eject_model"	""	
+			"weapon_data"
+			{
+				"clip_size"	"4"
+				"default_clip"	"4"
+			}
 		}
 		"231"
 		{
@@ -9756,8 +9775,9 @@
 			"static_attrs"
 			{
 				"afterburn immunity"	"1"
-				"dmg taken from fire reduced"	"0.5"
 				"allowed in medieval mode"	"1"
+				"wet immunity"	"1"
+				"bleed immunity"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_leather_pickup.wav"
 		}
@@ -10625,7 +10645,7 @@
 				"weapon_stattrak_module_scale"		"0.756"
 				"Construction rate increased"	"1.3"
 				"fire rate bonus"	"0.85"
-				"Repair rate decreased"	"0.80"
+				"Repair rate decreased"	"0.70"
 				"damage penalty"	"0.75"
 				"dmg penalty vs buildings"	"0.67"
 			}
@@ -10959,9 +10979,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -6"
-				"sanguisuge"	"1"
-				"max health additive penalty"	"-55"
+				"max health additive penalty"	"-25"
 				"special taunt"	"1"
+				"heal on backstab kill"	"125"
+				"backstab angle widened"	"-0.5"
+				"no cloak damage resistance"	"1"
 			}
 			"visuals"
 			{
@@ -11075,7 +11097,8 @@
 			{
 				"min_viewmodel_offset"			"5 0 -8"
 				"weapon_stattrak_module_scale"		"0.676"
-				"mult sniper charge penalty DISPLAY ONLY"	"1.5"
+				"sniper fires tracer HIDDEN"	"1"
+				"maxammo primary reduced"	"0.8"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"bazaar_bargain"
@@ -11250,9 +11273,8 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"lunchbox adds minicrits"	"2"
-				"heal rate bonus"	"1.4"
+				"heal rate bonus"	"1.5"
 				"medigun charge is megaheal"	"2"
-				"ubercharge rate bonus"	"1.1"
 				"overheal penalty"	"0.5"
 			}
 			"visuals"
@@ -11320,9 +11342,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -14"				
-				"move speed bonus resource level"	"1.2"
 				"lunchbox adds minicrits"	"1"
-				"damage penalty"	"0.85"
+				"damage penalty"	"0.9"
+				"mult_player_movespeed_active"	"1.1"
+				"clip size bonus"	"1.25"
 			}
 			"visuals"
 			{
@@ -11392,8 +11415,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 -4 -12"				
-				"fire rate penalty"	"1.1"
+				"fire rate penalty"	"1.2"
 				"mod see enemy health"	"1"
+				"single wep deploy time increased"	"1.3"
 			}
 			"visuals"
 			{
@@ -12256,7 +12280,9 @@
 				"dmg pierces resists absorbs"	"1"
 				"crit mod disabled"	"0"
 				"fire rate penalty"	"1.2"
-				"damage bonus while disguised"	"1.2"
+				"damage bonus"	"1.25"
+				"clip size penalty"	"0.84"
+				"cloak flicker on any damage"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"visuals"
@@ -12289,10 +12315,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -6"
-				"add cloak on kill"	"30"
-				"max health additive penalty"	"-25"
 				"special taunt"	"1"
-				"speed_boost_on_kill"	"3"
+				"move speed bonus"	"1.05"
+				"damage penalty"	"0.5"
+				"single wep holster time increased"	"1.5"
+				"speed boost on backstab kill"	"3"
 			}
 			"visuals"
 			{
@@ -12554,8 +12581,9 @@
 			{
 				"min_viewmodel_offset"		"10 0 -6"				
 				"sapper kills collect crits"	"1"
-				"damage penalty"	"0.85"
+				"damage penalty"	"0.7"
 				"crit mod disabled"	"0"
+				"Reload time increased"	"1.4"
 			}
 			"visuals"
 			{
@@ -12681,13 +12709,13 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -8"
-				"mod ammo per shot"	"5"
-				"electrical airblast DISPLAY ONLY"	"1"
+				"mod ammo per shot"	"65"
 				"mod use metal ammo type"	"1"
 				"mod no reload DISPLAY ONLY"	"1"
 				"mod max primary clip override"	"-1"
 				"crit mod disabled"	"0"
 				"disable weapon hiding for animations"	"1"
+				"no metal from dispensers while active"	"1"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -12893,9 +12921,10 @@
 				"min_viewmodel_offset"		"10 0 -10"
 				"energy weapon no ammo"	"1"
 				"energy weapon no deflect"	"1"
-				"subtract victim medigun charge on hit"	"10"
-				"subtract victim cloak on hit"	"20"
 				"energy weapon no hurt building"	"1"
+				"Reload time increased"	"1.2"
+				"crit mod disabled"	"0"
+				"dmg falloff reduced no rampup"	"0.3"
 			}
 			"visuals"
 			{
@@ -12960,9 +12989,10 @@
 				"min_viewmodel_offset"					"10 -2 -9"				
 				"alt fire teleport to spawn"	"1"
 				"special taunt"	"1"
-				"Construction rate decreased"	"0.50"
-				"metal_pickup_decreased"	"0.8"
-				"mod teleporter cost"	"0.5"
+				"mod teleporter cost"	"3.0"
+				"teleporter max level penalty"	"-2"
+				"teleporter health penalty"	"0.8"
+				"teleporter recharge time decreased"	"0.4"
 			}
 			"visuals"
 			{
@@ -13279,9 +13309,9 @@
 			"static_attrs"
 			{
 				"health regen"	"4"
-				"aiming knockback resistance"	"0.80"
-				"aiming no flinch"	"1"
+				"aiming knockback resistance"	"0"
 				"allowed in medieval mode"	"1"
+				"aiming flinch reduced"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_pack_pickup.wav"
 		}
@@ -13724,11 +13754,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -7"							
-				"fire rate penalty"	"1.25"
+				"fire rate penalty"	"1.3"
 				"clip size penalty"	"0.80"
 				"crit mod disabled"	"0"
 				"minicrit_boost_charge_rate"	"1"
 				"minicrit_boost_when_charged"	"8"
+				"weapon spread bonus"	"0.85"
 			}
 			"visuals"
 			{
@@ -13772,11 +13803,11 @@
 			{
 				"min_viewmodel_offset"		"5 0 -8"				
 				"decapitate type"	"1"
-				"damage penalty on bodyshot"	"0.80"
-				"rage on kill"	"35"
-				"rage on assists"	"15"
-				"mod soldier buff type"	"6"
-				"sniper rage DISPLAY ONLY"	"0"
+				"damage bonus"	"1.25"
+				"fire rate bonus"	"0.65"
+				"maxammo primary increased"	"1.2"
+				"sniper charge per sec"	"0"
+				"sniper headshot delay"	"-0.2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"visuals"
@@ -13921,7 +13952,7 @@
 		{
 			"name"	"The Red-Tape Recorder"
 			"prefab"		"weapon_script_tf_weapon_sapper"
-			"enabled"	"0"
+			"enabled"	"1"
 			"item_class"	"tf_weapon_sapper"
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Spy_Sapper"
@@ -13941,8 +13972,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"5 -2 -4"
-				"sapper degenerates buildings"	"0.5"
+				"sapper degenerates buildings"	"0.3"
 				"sapper damage penalty"	"0.0"
+				"sapper health bonus"	"1.9"
+				"sapper spy damage vulnerability"	"2"
 			}
 			"visuals"
 			{
@@ -14532,16 +14565,15 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"lunchbox adds minicrits"	"3"
-				"ubercharge rate bonus"	"1.67"
-				"ubercharge overheal rate penalty"	"0.67"
-				"overheal fill rate reduced"	"0.34"
+				"ubercharge rate bonus"	"1.5"
 				"medigun charge is resists"	"3"
-				"medigun bullet resist passive"	"0.1"
-				"medigun bullet resist deployed"	"0.75"
-				"medigun blast resist passive"	"0.1"
-				"medigun blast resist deployed"	"0.75"
-				"medigun fire resist passive"	"0.1"
-				"medigun fire resist deployed"	"0.75"
+				"medigun bullet resist passive"	"0.15"
+				"medigun bullet resist deployed"	"0.8"
+				"medigun blast resist passive"	"0.15"
+				"medigun blast resist deployed"	"0.8"
+				"medigun fire resist passive"	"0.15"
+				"medigun fire resist deployed"	"0.8"
+				"heal rate penalty"	"0.5"
 			}
 			"visuals"
 			{
@@ -14788,11 +14820,14 @@
 			{
 				"min_viewmodel_offset"		"5 0 -8"				
 				"crit on hard hit"	"1"
-				"damage penalty on bodyshot"	"0.90"
-				"sniper no headshot without full charge"	"1"
 				"sniper crit no scope"	"1"
 				"sniper fires tracer HIDDEN"	"1"
 				"lunchbox adds minicrits"	"3"
+				"crit kill will gib"	"1"
+				"aiming movespeed increased"	"1.5"
+				"damage bonus"	"1.25"
+				"maxammo primary reduced"	"0.8"
+				"sniper no headshot without full charge"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 		}
@@ -40587,7 +40622,7 @@
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"negative"
-			"stored_as_integer"	"1"
+			"stored_as_integer"	"0"
 		}
 		"615"
 		{
@@ -42605,6 +42640,256 @@
 
 
 
+		"4000"
+		{
+			"name"	"sniper headshot delay"
+			"attribute_class"	"add_sniper_headshot_delay"
+			"description_string"	"#Attrib_SniperHeadshotDelay"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4001"
+		{
+			"name"	"crit damage penalty"
+			"attribute_class"	"mult_crit_dmg"
+			"description_string"	"#Attrib_CritDamagePenalty"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4002"
+		{
+			"name"	"headshot slows target"
+			"attribute_class"	"headshot_slow_duration"
+			"description_string"	"#Attrib_HeadshotSlowsTarget"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4003"
+		{
+			"name"	"wet immunity"
+			"attribute_class"	"wet_immunity"
+			"description_string"	"#Attrib_WetImmunity"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4004"
+		{
+			"name"	"bleed immunity"
+			"attribute_class"	"bleed_immunity"
+			"description_string"	"#Attrib_BleedImmunity"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4005"
+		{
+			"name"	"dmg taken from melee reduced"
+			"attribute_class"	"mult_dmgtaken_from_melee"
+			"description_string"	"#Attrib_DmgTakenFromMeleeReduced"
+			"description_format"	"value_is_inverted_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4006"
+		{
+			"name"	"aiming flinch reduced"
+			"attribute_class"	"mult_aiming_flinch"
+			"description_string"	"#Attrib_AimingFlinchReduced"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4007"
+		{
+			"name"	"jar coating duration"
+			"attribute_class"	"jar_coating_duration"
+			"description_string"	"#Attrib_JarCoatingDuration"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4008"
+		{
+			"name"	"dmg falloff reduced no rampup"
+			"attribute_class"	"mult_dmg_distance_falloff"
+			"description_string"	"#Attrib_DmgFalloffReducedNoRampup"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4009"
+		{
+			"name"	"building max level penalty"
+			"attribute_class"	"add_building_max_level"
+			"description_string"	"#Attrib_BuildingMaxLevelPenalty"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4010"
+		{
+			"name"	"teleporter max level penalty"
+			"attribute_class"	"add_teleporter_max_level"
+			"description_string"	"#Attrib_TeleporterMaxLevelPenalty"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4011"
+		{
+			"name"	"redeploy time decreased"
+			"attribute_class"	"mult_redeploy_time"
+			"description_string"	"#Attrib_RedeployTimeDecreased"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4012"
+		{
+			"name"	"teleporter health penalty"
+			"attribute_class"	"mult_teleporter_health"
+			"description_string"	"#Attrib_TeleporterHealthPenalty"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4013"
+		{
+			"name"	"teleporter recharge time decreased"
+			"attribute_class"	"mult_teleporter_recharge_rate"
+			"description_string"	"#Attrib_TeleporterRechargeTimeDecreased"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4014"
+		{
+			"name"	"heal on backstab kill"
+			"attribute_class"	"heal_on_backstab_kill"
+			"description_string"	"#Attrib_HealOnBackstabKill"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4015"
+		{
+			"name"	"backstab angle widened"
+			"attribute_class"	"add_backstab_cos"
+			"description_string"	"#Attrib_BackstabAngleWidened"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4016"
+		{
+			"name"	"no cloak damage resistance"
+			"attribute_class"	"cloak_no_damage_resistance"
+			"description_string"	"#Attrib_NoCloakDamageResistance"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4017"
+		{
+			"name"	"no disguise while cloaked"
+			"attribute_class"	"disguise_blocked_while_cloaked"
+			"description_string"	"#Attrib_NoDisguiseWhileCloaked"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4018"
+		{
+			"name"	"speed boost on backstab kill"
+			"attribute_class"	"speed_boost_on_backstab_kill"
+			"description_string"	"#Attrib_SpeedBoostOnBackstabKill"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4019"
+		{
+			"name"	"cloak flicker on any damage"
+			"attribute_class"	"cloak_flicker_on_damage"
+			"description_string"	"#Attrib_CloakFlickerOnDamage"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4020"
+		{
+			"name"	"reload while cloaked"
+			"attribute_class"	"cloak_silent_reload"
+			"description_string"	"#Attrib_ReloadWhileCloaked"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4021"
+		{
+			"name"	"no cloak damage flicker"
+			"attribute_class"	"cloak_no_damage_flicker"
+			"description_string"	"#Attrib_NoCloakDamageFlicker"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4022"
+		{
+			"name"	"sapper spy damage vulnerability"
+			"attribute_class"	"mult_sapper_spy_damage_taken"
+			"description_string"	"#Attrib_SapperSpyDamageVulnerability"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4023"
+		{
+			"name"	"cloak blink time penalty"
+			"attribute_class"	"cloak_blink_time_penalty"
+			"description_string"	"#Attrib_CloakBlinkTimePenalty"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4024"
+		{
+			"name"	"quiet unstealth"
+			"attribute_class"	"set_quiet_unstealth"
+			"description_string"	"#Attrib_QuietUnstealth"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
 	}
 	"item_sets"
 	{

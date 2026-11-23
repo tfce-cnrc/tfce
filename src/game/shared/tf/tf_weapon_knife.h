@@ -90,6 +90,8 @@ private:
 	float				m_flBlockedTime;
 	bool				m_bAllowHolsterBecauseForced;
 	CHandle<CTFPlayer>	m_hBackstabVictim;
+	CHandle<CTFPlayer>	m_hLastBackstabTarget;	// Last target in a backstab position, and when
+	float				m_flLastBackstabTime;
 	CNetworkVar( bool,	m_bReadyToBackstab );
 	CNetworkVar( bool,	m_bKnifeExists );
 	CNetworkVar( float, m_flKnifeRegenerateDuration );

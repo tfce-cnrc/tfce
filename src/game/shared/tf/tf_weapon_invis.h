@@ -62,6 +62,7 @@ public:
 
 	virtual void	ItemPostFrame( void );
 	virtual void	ItemBusyFrame( void );
+	void			CheckFeignArmedCloak( void );
 
 	int				GetInvisType( void ) { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 	virtual bool	HasFeignDeath( void ) { return (GetInvisType() == INVIS_FEIGN_DEATH); }

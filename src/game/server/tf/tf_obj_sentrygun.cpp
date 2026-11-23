@@ -61,14 +61,12 @@ extern ConVar tf_nav_in_combat_range;
 #define SENTRYGUN_MINIGUN_RESIST_LVL_2		0.15
 #define SENTRYGUN_MINIGUN_RESIST_LVL_3		0.20
 
-#define SENTRYGUN_SAPPER_OWNER_DAMAGE_MODIFIER	0.66f
-
 #define SENTRYGUN_MAX_LEVEL_MINI			1
 #define MINI_SENTRY_SCALE			0.75f
 #define DISPOSABLE_SCALE			0.65f
 #define SMALL_SENTRY_SCALE			0.80f
 
-#define WRANGLER_DISABLE_TIME		3.0f
+#define WRANGLER_DISABLE_TIME		1.5f
 
 enum
 {	
@@ -617,7 +615,7 @@ bool CObjectSentrygun::OnWrenchHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vect
 		float flRepairAmount = pWrench->GetRepairAmount();
 		if ( m_nShieldLevel == SHIELD_NORMAL )
 		{
-			flRepairAmount *= SHIELD_NORMAL_VALUE;
+			flRepairAmount *= SHIELD_NORMAL_REPAIR_VALUE;
 		}
 		
 		if ( Command_Repair( pPlayer, flRepairAmount, 1.f ) )
@@ -659,7 +657,7 @@ bool CObjectSentrygun::OnWrenchHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vect
 			// Mod Ammo if shielded
 			if ( m_nShieldLevel == SHIELD_NORMAL )
 			{
-				iAmountToAdd *= SHIELD_NORMAL_VALUE;
+				iAmountToAdd *= SHIELD_NORMAL_AMMO_VALUE;
 			}
 
 			pPlayer->RemoveAmmo( iAmountToAdd * tf_sentrygun_metal_per_shell.GetInt(), TF_AMMO_METAL );
@@ -685,7 +683,7 @@ bool CObjectSentrygun::OnWrenchHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vect
 			// Mod Ammo if shielded
 			if ( m_nShieldLevel == SHIELD_NORMAL )
 			{
-				iAmountToAdd *= SHIELD_NORMAL_VALUE;
+				iAmountToAdd *= SHIELD_NORMAL_AMMO_VALUE;
 			}
 
 			pPlayer->RemoveAmmo( iAmountToAdd * tf_sentrygun_metal_per_rocket.GetFloat(), TF_AMMO_METAL );
@@ -1941,22 +1939,8 @@ int CObjectSentrygun::OnTakeDamage( const CTakeDamageInfo &info )
 	if ( bFullyShielded )
 	{
 		float flDamage = newInfo.GetDamage();
-		flDamage *= ( m_nShieldLevel == SHIELD_NORMAL ) ? SHIELD_NORMAL_VALUE : SHIELD_MAX_VALUE;
+		flDamage *= ( m_nShieldLevel == SHIELD_NORMAL ) ? SHIELD_NORMAL_DAMAGE_VALUE : SHIELD_MAX_VALUE;
 		newInfo.SetDamage( flDamage );
-	}
-
-	// Check to see if we are being sapped.
-	if ( HasSapper() )
-	{
-		// Get the sapper owner.
-		CBaseObject *pSapper = GetObjectOfTypeOnMe( OBJ_ATTACHMENT_SAPPER );
-
-		// Take less damage if the owner is causing additional damage.
-		if ( pSapper && ( info.GetAttacker() == pSapper->GetOwner() ) )
-		{
-			float flDamage = newInfo.GetDamage() * SENTRYGUN_SAPPER_OWNER_DAMAGE_MODIFIER;
-			newInfo.SetDamage( flDamage );
-		}
 	}
 
 	int iDamageTaken = BaseClass::OnTakeDamage( newInfo );

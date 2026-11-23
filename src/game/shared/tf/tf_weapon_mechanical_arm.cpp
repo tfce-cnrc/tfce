@@ -44,10 +44,12 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_mechanical_arm );
 
 const float tf_mecharm_orb_size = 100.f;
 const float tf_mecharm_orb_speed = 700.f;
+const float tf_mecharm_orb_range = 500.f;
 const int tf_mecharm_orb_cost = 65;
 const int tf_mecharm_orb_zap_targets = 2;
-const int tf_mecharm_orb_zap_damage = 15;
-const float tf_mecharm_orb_lifetime = 1.2f;
+const int tf_mecharm_orb_zap_damage = 20;
+const float tf_mecharm_orb_lifetime = tf_mecharm_orb_range / tf_mecharm_orb_speed;
+const float tf_mecharm_orb_refire = 0.67f;
 
 
 //=============================================================================
@@ -115,7 +117,7 @@ bool CTFMechanicalArm::ShockAttack( void )
 		return false;
 
 	// Enough ammo to shock at least one target?
-	if ( pOwner->GetAmmoCount( m_iPrimaryAmmoType ) < tf_mecharm_orb_cost )
+	if ( pOwner->GetAmmoCount( m_iPrimaryAmmoType ) < GetOrbCost() )
 		return false;
 
 #ifdef GAME_DLL
@@ -125,7 +127,7 @@ bool CTFMechanicalArm::ShockAttack( void )
 	}
 
 	// Remove the base cost for attempting to fire, regardless of what we hit
-	pOwner->RemoveAmmo( tf_mecharm_orb_cost, m_iPrimaryAmmoType );
+	pOwner->RemoveAmmo( GetOrbCost(), m_iPrimaryAmmoType );
 #endif
 
 	return true;
@@ -191,23 +193,23 @@ void CTFMechanicalArm::ShockVictim( CTFPlayer *pOwner, CBaseEntity *pTarget )
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-void CTFMechanicalArm::SecondaryAttack( void )
+void CTFMechanicalArm::PrimaryAttack( void )
 {
 	CTFPlayer *pOwner = ToTFPlayer( GetPlayerOwner() );
 	if ( !pOwner )
 		return;
 
 	// Are we capable of firing again?
-	if ( m_flNextSecondaryAttack > gpGlobals->curtime )
+	if ( m_flNextPrimaryAttack > gpGlobals->curtime )
 		return;
 
 	if ( m_iPrimaryAmmoType == TF_AMMO_METAL )
 	{
-		if ( ( GetAmmoPerShot() > GetOwner()->GetAmmoCount( m_iPrimaryAmmoType ) ) ||
+		if ( ( GetOrbCost() > GetOwner()->GetAmmoCount( m_iPrimaryAmmoType ) ) ||
 			( pOwner->GetWaterLevel() == WL_Eyes ) )
 		{
 			WeaponSound( EMPTY );
-			m_flNextSecondaryAttack = gpGlobals->curtime + 0.67f;
+			m_flNextPrimaryAttack = gpGlobals->curtime + tf_mecharm_orb_refire;
 			return;
 		}
 	}
@@ -274,8 +276,25 @@ void CTFMechanicalArm::SecondaryAttack( void )
 
 	pOwner->SetAnimation( PLAYER_ATTACK1 );
 
-	m_flNextPrimaryAttack = gpGlobals->curtime + 0.67f;
-	m_flNextSecondaryAttack = gpGlobals->curtime + 0.67f;
+	m_flNextPrimaryAttack = gpGlobals->curtime + tf_mecharm_orb_refire;
+	m_flNextSecondaryAttack = gpGlobals->curtime + tf_mecharm_orb_refire;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The orb is fired with primary attack, so secondary attack does nothing
+//-----------------------------------------------------------------------------
+void CTFMechanicalArm::SecondaryAttack( void )
+{
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Metal used to fire an orb
+//-----------------------------------------------------------------------------
+int CTFMechanicalArm::GetOrbCost( void )
+{
+	int iCost = 0;
+	CALL_ATTRIB_HOOK_INT( iCost, mod_ammo_per_shot );
+	return ( iCost > 0 ) ? iCost : tf_mecharm_orb_cost;
 }
 
 #ifdef CLIENT_DLL
@@ -398,75 +417,6 @@ void CTFMechanicalArm::UpdateParticleBeam()
 	}
 }
 #endif // CLIENT_DLL
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-void CTFMechanicalArm::PrimaryAttack()
-{
-	CTFPlayer *pOwner = ToTFPlayer( GetPlayerOwner() );
-	if ( !pOwner )
-		return;
-
-	float flFireDelay = ApplyFireDelay( m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeFireDelay );
-
-	if ( m_iPrimaryAmmoType == TF_AMMO_METAL )
-	{
-		if ( ( GetAmmoPerShot() > GetOwner()->GetAmmoCount( m_iPrimaryAmmoType ) ) ||
-			( pOwner->GetWaterLevel( ) == WL_Eyes ) )
-		{
-			WeaponSound( EMPTY );
-			m_flNextPrimaryAttack = gpGlobals->curtime + flFireDelay;
-			return;
-		}
-	}
-
-	// Are we capable of firing again?
-	if ( m_flNextPrimaryAttack > gpGlobals->curtime )
-		return;
-
-	// Get the player owning the weapon.
-	CTFPlayer *pPlayer = ToTFPlayer( GetPlayerOwner() );
-	if ( !pPlayer )
-		return;
-
-	if ( !CanAttack() )
-		return;
-
-#ifdef GAME_DLL
-	CTF_GameStats.Event_PlayerFiredWeapon( pPlayer, false );
-
-	int iAmmoPerShot = 0;
-	CALL_ATTRIB_HOOK_INT( iAmmoPerShot, mod_ammo_per_shot );
-	pOwner->RemoveAmmo( iAmmoPerShot, m_iPrimaryAmmoType );
-	
-	//int nAmmoToTake = bShocked ? 0 : GetAmmoPerShot();
-	//pOwner->RemoveAmmo( nAmmoToTake, m_iPrimaryAmmoType );
-
-	FireProjectile( pPlayer );
-#endif
-
-#ifdef CLIENT_DLL
-	// Play an effect on the client so they have some kind of visual feedback that something happened
-	int iParticleAttachment = LookupAttachment( "muzzle" );
-	CNewParticleEffect* pEffect = ParticleProp()->Create( "dxhr_sniper_fizzle", PATTACH_POINT_FOLLOW, iParticleAttachment );
-	ParticleProp()->AddControlPoint( pEffect, 1, this,  PATTACH_POINT_FOLLOW, "muzzle" );
-#endif
-
-	WeaponSound( SINGLE );
-
-	// Set the weapon mode.
-	m_iWeaponMode = TF_WEAPON_PRIMARY_MODE;
-
-	SendWeaponAnim( ACT_VM_PRIMARYATTACK );
-
-	pPlayer->SetAnimation( PLAYER_ATTACK1 );
-
-	// Set next attack times.
-	m_flNextPrimaryAttack = gpGlobals->curtime + flFireDelay;
-
-	SetWeaponIdleTime( gpGlobals->curtime + SequenceDuration() );
-}
 
 //-----------------------------------------------------------------------------
 // Purpose:

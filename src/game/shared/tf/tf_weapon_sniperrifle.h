@@ -150,7 +150,7 @@ public:
 	virtual bool	IsJarateRifle( void ) const;
 	virtual float	GetJarateTime( void ) const;
 
-	virtual float	SniperRifleChargeRateMod() { return 0.f; }
+	virtual float	SniperRifleChargeRateMult() { return 1.f; }
 
 	virtual int		GetBuffType() { int iBuffType = 0; CALL_ATTRIB_HOOK_INT( iBuffType, set_buff_type ); return iBuffType; }
 
@@ -184,7 +184,15 @@ protected:
 
 	void HandleNoScopeFireDeny( void );
 
+	// Rifles with a clip reload it all at once
+	bool HasAmmoToFire( CTFPlayer *pPlayer ) const;
+	bool CanScopeIn( CTFPlayer *pPlayer ) const;
+	bool IsReloadingClip( void ) const { return m_flClipReloadEndTime > 0.f; }
+	bool HandleClipReload( CTFPlayer *pPlayer );
+
 	CNetworkVar( float,	m_flChargedDamage );
+	CNetworkVar( float, m_flClipReloadEndTime );
+	bool m_bRezoomAfterReload;
 
 #ifdef GAME_DLL
 	CHandle<CSniperDot>		m_hSniperDot;
@@ -217,10 +225,10 @@ public:
 	virtual int	GetWeaponID( void ) const			{ return TF_WEAPON_SNIPERRIFLE_DECAP; }
 
 #ifdef GAME_DLL
-	virtual void	OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info );
+	void			OnSniperHit( bool bHeadshot );
 #endif // GAME_DLL
 
-	virtual float	SniperRifleChargeRateMod() OVERRIDE;
+	virtual float	SniperRifleChargeRateMult() OVERRIDE;
 	const char*		GetEffectLabelText( void ) { return "#TF_BERZERK"; }
 	float		GetProgress( void ) { return 0.f; }
 	int			GetCount( void );

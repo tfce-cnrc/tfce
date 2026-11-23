@@ -172,6 +172,9 @@ EHANDLE g_pLastSpawnPoints[TF_TEAM_COUNT];
 
 EHANDLE	g_hTestSub;
 
+// Movement speed reduction from the headshot_slow_duration attribute
+#define TF_HEADSHOT_SLOW_AMOUNT		0.4f
+
 ConVar tf_playerstatetransitions( "tf_playerstatetransitions", "-2", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "tf_playerstatetransitions <ent index or -1 for all>. Show player state transitions." );
 ConVar tf_playergib( "tf_playergib", "1", FCVAR_NOTIFY, "Allow player gibbing. 0: never, 1: normal, 2: always", true, 0, true, 2 );
 
@@ -3246,26 +3249,13 @@ void CTFPlayer::ApplyGenericPushbackImpulse( const Vector &vecImpulse, CTFPlayer
 //-----------------------------------------------------------------------------
 bool CTFPlayer::ApplyPunchImpulseX ( float flImpulse ) 
 {
-	// Check for No Aim Flinch
-	bool bFlinch = true;
+	// Check for reduced flinch while aiming
 	if ( IsPlayerClass( TF_CLASS_SNIPER ) && m_Shared.InCond( TF_COND_AIMING ) )
-	{	
-		CTFWeaponBase *pWeapon = GetActiveTFWeapon();
-		if ( pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
-		{
-			CTFSniperRifle *pRifle = static_cast< CTFSniperRifle* >( pWeapon );
-			if ( pRifle->IsFullyCharged() )
-			{
-				int iAimingNoFlinch = 0;
-				CALL_ATTRIB_HOOK_INT( iAimingNoFlinch, aiming_no_flinch );
-				if ( iAimingNoFlinch > 0 )
-				{
-					bFlinch = false;
-				}
-			}
-		}
+	{
+		CALL_ATTRIB_HOOK_FLOAT( flImpulse, mult_aiming_flinch );
 	}
-	
+
+	bool bFlinch = ( flImpulse != 0.f );
 	if ( bFlinch )
 	{
 		m_Local.m_vecPunchAngle.SetX( flImpulse );
@@ -6990,6 +6980,15 @@ bool CTFPlayer::ClientCommand( const CCommand &args )
 		}
 		return true;
 	}
+	else if ( FStrEq( pcmd, "disguise_speed_toggle" ) )
+	{
+		// Disguised Spies switch between their own speed and their disguise's
+		if ( IsPlayerClass( TF_CLASS_SPY ) )
+		{
+			m_Shared.ToggleDisguiseSpeed();
+		}
+		return true;
+	}
 	else if ( FStrEq( pcmd, "eureka_teleport" ) )
 	{
 		if ( ShouldRunRateLimitedCommand( args ) )
@@ -7011,7 +7010,7 @@ bool CTFPlayer::ClientCommand( const CCommand &args )
 			{
 				if ( args.ArgC() == 2 )
 				{
-					m_eEurekaTeleportTarget = (eEurekaTeleportTargets)atoi( args[1] );
+					m_eEurekaTeleportTarget = (eEurekaTeleportTargets)clamp( atoi( args[1] ), (int)EUREKA_FIRST_TARGET, (int)EUREKA_LAST_TARGET );
 				}
 				else
 				{
@@ -7458,6 +7457,14 @@ float CTFPlayer::GetObjectBuildSpeedMultiplier( int iObjectType, bool bIsRedeplo
 		break;
 	}
 
+	// Some items shorten redeploys
+	if ( bIsRedeploy )
+	{
+		float flRedeployTime = 1.f;
+		CALL_ATTRIB_HOOK_FLOAT( flRedeployTime, mult_redeploy_time );
+		flBuildRate /= Max( flRedeployTime, 0.01f );
+	}
+
 	return flBuildRate - 1.0f; // sub out the initial 1 so the final result is added
 }
 
@@ -7520,11 +7527,21 @@ void CTFPlayer::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, 
 		{
 			CTFWeaponBase *pWpn = pAttacker->GetActiveTFWeapon();
 			bool bCritical = true;
+			bool bMiniCritical = false;
 			bIsHeadshot = true;
 
 			if ( pWpn && !pWpn->CanFireCriticalShot( true, this ) )
 			{
 				bCritical = false;
+
+				// Rifles that need full charge to crit on headshots minicrit instead when not fully charged
+				int iFullChargeHeadShotPenalty = 0;
+				CALL_ATTRIB_HOOK_INT_ON_OTHER( pWpn, iFullChargeHeadShotPenalty, sniper_no_headshot_without_full_charge );
+				CTFSniperRifle *pRifle = dynamic_cast< CTFSniperRifle* >( pWpn );
+				if ( iFullChargeHeadShotPenalty && pRifle && !pRifle->IsFullyCharged() )
+				{
+					bMiniCritical = true;
+				}
 			}
 
 			int iBackheadshot = 0;
@@ -7543,6 +7560,7 @@ void CTFPlayer::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, 
 				if ( DotProduct( toEnt, entForward ) < 0.5f )	// 60 degrees from center (total of 120)
 				{
 					bCritical = false;
+					bMiniCritical = false;
 					bIsHeadshot = false;
 				}
 			}
@@ -7572,6 +7590,34 @@ void CTFPlayer::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, 
 				{
 					pWpn->WeaponSound( BURST );
 				}
+			}
+			else if ( bMiniCritical )
+			{
+				info_modified.SetCritType( CTakeDamageInfo::CRIT_MINI );
+				info_modified.SetDamageCustom( TF_DMG_CUSTOM_HEADSHOT );
+			}
+		}
+	}
+
+	// Sniper rifle hit effects
+	if ( pAttacker )
+	{
+		CBaseEntity *pHitWeapon = info.GetWeapon() ? info.GetWeapon() : pAttacker->GetActiveTFWeapon();
+
+		// The Bazaar Bargain stores heads on headshots and loses them on other hits
+		CTFSniperRifleDecap *pDecap = dynamic_cast< CTFSniperRifleDecap* >( pHitWeapon );
+		if ( pDecap )
+		{
+			pDecap->OnSniperHit( bIsHeadshot );
+		}
+
+		if ( bIsHeadshot && !m_Shared.InCond( TF_COND_INVULNERABLE ) )
+		{
+			float flSlowDuration = 0.f;
+			CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pHitWeapon, flSlowDuration, headshot_slow_duration );
+			if ( flSlowDuration > 0.f )
+			{
+				m_Shared.StunPlayer( flSlowDuration, TF_HEADSHOT_SLOW_AMOUNT, TF_STUN_MOVEMENT, pAttacker );
 			}
 		}
 	}
@@ -8254,44 +8300,6 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 	m_lastDamageAmount = info.GetDamage();
 	m_LastDamageType = info.GetDamageType();
 	
-	if ( pTFAttacker && pTFAttacker->IsPlayerClass( TF_CLASS_MEDIC ) && pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_BONESAW )
-	{
-		CTFBonesaw *pBoneSaw = static_cast< CTFBonesaw* >( pWeapon );
-		if ( pBoneSaw->GetBonesawType() == BONESAW_UBER_SAVEDONDEATH )
-		{
-			// Spawn their spleen
-			CPhysicsProp *pRandomInternalOrgan = dynamic_cast< CPhysicsProp* >( CreateEntityByName( "prop_physics_override" ) );
-			if ( pRandomInternalOrgan )
-			{
-				pRandomInternalOrgan->SetCollisionGroup( COLLISION_GROUP_DEBRIS );
-				pRandomInternalOrgan->AddFlag( FL_GRENADE );
-				char buf[512];
-				Q_snprintf( buf, sizeof( buf ), "%.10f %.10f %.10f", GetAbsOrigin().x, GetAbsOrigin().y, GetAbsOrigin().z );
-				pRandomInternalOrgan->KeyValue( "origin", buf );
-				Q_snprintf( buf, sizeof( buf ), "%.10f %.10f %.10f", GetAbsAngles().x, GetAbsAngles().y, GetAbsAngles().z );
-				pRandomInternalOrgan->KeyValue( "angles", buf );
-				pRandomInternalOrgan->KeyValue( "model", "models/player/gibs/random_organ.mdl" );
-				pRandomInternalOrgan->KeyValue( "fademindist", "-1" );
-				pRandomInternalOrgan->KeyValue( "fademaxdist", "0" );
-				pRandomInternalOrgan->KeyValue( "fadescale", "1" );
-				pRandomInternalOrgan->KeyValue( "inertiaScale", "1.0" );
-				pRandomInternalOrgan->KeyValue( "physdamagescale", "0.1" );
-				DispatchSpawn( pRandomInternalOrgan );
-				pRandomInternalOrgan->m_takedamage = DAMAGE_YES;	// Take damage, otherwise this can block trains
-				pRandomInternalOrgan->SetHealth( 100 );
-				pRandomInternalOrgan->Activate();
-
-				Vector vecImpulse = RandomVector( -1.f, 1.f );
-				vecImpulse.z = 1.f;
-				VectorNormalize( vecImpulse );
-				Vector vecVelocity = vecImpulse * 250.0;
-				pRandomInternalOrgan->ApplyAbsVelocityImpulse( vecVelocity );
-
-				pRandomInternalOrgan->ThinkSet( &CBaseEntity::SUB_Remove, gpGlobals->curtime + 5.f, "DieContext" );
-			}
-		}
-	}
-
 	if ( bIsSoldierRocketJumping || bIsDemomanPipeJumping )
 	{
 		int nJumpType = 0;
@@ -8833,7 +8841,7 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 		}
 		else if ( !( info.GetDamageType() & DMG_FALL ) )
 		{
-			m_Shared.NoteLastDamageTime( m_lastDamageAmount );
+			m_Shared.NoteLastDamageTime( m_lastDamageAmount, info.GetDamageType() );
 		}
 	}
 
@@ -10509,6 +10517,17 @@ void CTFPlayer::OnKilledOther_Effects( CBaseEntity *pVictim, const CTakeDamageIn
 	{
 		m_Shared.AddCond( TF_COND_SPEED_BOOST, iSpeedBoostOnKill );
 	}
+
+	// Some knives give a short speed boost on backstab kills
+	if ( info.GetDamageCustom() == TF_DMG_CUSTOM_BACKSTAB )
+	{
+		float flBackstabSpeedBoost = 0.f;
+		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flBackstabSpeedBoost, speed_boost_on_backstab_kill );
+		if ( flBackstabSpeedBoost > 0.f )
+		{
+			m_Shared.AddTimedSpeedBonus( flBackstabSpeedBoost );
+		}
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -10658,6 +10677,12 @@ void CTFPlayer::Event_Killed( const CTakeDamageInfo &info )
 		CWeaponMedigun* pMedigun = assert_cast<CWeaponMedigun*>( Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
 		float flChargeLevel = pMedigun ? pMedigun->GetChargeLevel() : 0.f;
 		float flMinChargeLevel = pMedigun ? pMedigun->GetMinChargeAmount() : 1.f;
+
+		// Items like the Vita-Saw keep part of the charge through death
+		if ( pMedigun )
+		{
+			pMedigun->SetChargeLevelToPreserve( flChargeLevel );
+		}
 
 		bool bCharged = flChargeLevel >= flMinChargeLevel;
 
@@ -11308,6 +11333,17 @@ void CTFPlayer::Event_Killed( const CTakeDamageInfo &info )
 	if ( info.GetWeapon() )
 	{
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( info.GetWeapon(), iCritOnHardHit, crit_on_hard_hit );
+	}
+
+	// Backstab kills from knives that take the victim's disguise leave a corpse that quickly cloaks away
+	if ( info.GetWeapon() && ( info.GetDamageCustom() == TF_DMG_CUSTOM_BACKSTAB ) )
+	{
+		int iDisguiseOnBackstab = 0;
+		CALL_ATTRIB_HOOK_INT_ON_OTHER( info.GetWeapon(), iDisguiseOnBackstab, set_disguise_on_backstab );
+		if ( iDisguiseOnBackstab )
+		{
+			bCloakedCorpse = true;
+		}
 	}
 
 	// Create the ragdoll entity.
@@ -14056,7 +14092,10 @@ void CTFPlayer::SpyDeadRingerDeath( const CTakeDamageInfo& info )
 	if ( !CanGoInvisible( true ) || ( m_Shared.GetSpyCloakMeter() < 100.0f ) )
 		return;
 
-	m_Shared.SetSpyCloakMeter( 50.0f );
+	// Feigning death uses up part of the cloak meter, set by the watch
+	float flFeignCloakCost = 1.f;
+	CALL_ATTRIB_HOOK_FLOAT( flFeignCloakCost, cloak_consume_on_feign_death_activate );
+	m_Shared.SetSpyCloakMeter( 100.0f * clamp( 1.0f - flFeignCloakCost, 0.f, 1.f ) );
 
 	m_bGoingFeignDeath = true; 
 
@@ -14089,6 +14128,15 @@ void CTFPlayer::FeignDeath( const CTakeDamageInfo& info, bool bDeathnotice )
 	// Stop us from burning and other effects that would give the game away.
 	m_Shared.RemoveCond( TF_COND_BURNING );
 	m_Shared.RemoveCond( TF_COND_BLEEDING );
+
+	// Feigning death clears all negative effects
+	if ( bDeathnotice )
+	{
+		for ( int i = 0; g_aDebuffConditions[i] != TF_COND_LAST; i++ )
+		{
+			m_Shared.RemoveCond( g_aDebuffConditions[i] );
+		}
+	}
 	RemoveTeleportEffect();
 
 	// Fake death audio.
@@ -17036,7 +17084,7 @@ void CTFPlayer::DoTauntAttack( void )
 					CWeaponMedigun *pMedigun = (CWeaponMedigun *) Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
 					if ( pMedigun )
 					{
-						pMedigun->AddCharge( 0.5f );
+						pMedigun->AddCharge( 0.6f ); // Totals +80% with the Ubersaw's on hit uber
 					}
 				}
 			}

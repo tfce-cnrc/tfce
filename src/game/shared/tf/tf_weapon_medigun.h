@@ -190,7 +190,6 @@ protected:
 	float					m_flNextTargetCheckTime;
 	bool					m_bCanChangeTarget; // used to track the PrimaryAttack key being released for AutoHeal mode
 	bool					m_bAttack2Down;
-	bool					m_bAttack3Down;
 	bool					m_bReloadDown;
 	float					m_flEndResistCharge;
 	

@@ -680,6 +680,21 @@ C_TFPlayer *C_BaseObject::GetOwner()
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Matches CBaseObject::GetMaxUpgradeLevel
+//-----------------------------------------------------------------------------
+int C_BaseObject::GetMaxUpgradeLevel( void )
+{
+	if ( IsMiniBuilding() || IsDisposableBuilding() )
+		return 1;
+
+	C_TFPlayer *pOwner = GetBuilder();
+	if ( pOwner && !m_bWasMapPlaced )
+		return pOwner->GetObjectMaxUpgradeLevel( GetType() );
+
+	return OBJ_MAX_UPGRADE_LEVEL;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 bool C_BaseObject::IsOwnedByLocalPlayer() const
@@ -983,7 +998,7 @@ void C_BaseObject::GetTargetIDDataString( OUT_Z_BYTECAP(iMaxLenInBytes) wchar_t 
 		wszLevel[ ARRAYSIZE(wszLevel)-1 ] = '\0';
 	}
 
-	if ( m_iUpgradeLevel >= 3 )
+	if ( m_iUpgradeLevel >= GetMaxUpgradeLevel() )
 	{
 		if ( bShowLevel )
 		{

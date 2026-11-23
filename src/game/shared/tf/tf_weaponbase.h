@@ -444,6 +444,8 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	CBasePlayer *GetPlayerOwner() const;
 	CTFPlayer *GetTFPlayerOwner() const;
 
+	virtual bool	ShouldReloadSilently() { return false; }
+
 #ifdef CLIENT_DLL
 	virtual bool	ShouldPlayClientReloadSound() { return false; }
 

@@ -55,6 +55,10 @@ public:
 	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
 	virtual void	Killed( const CTakeDamageInfo &info );
 
+	// Enemy Spies (the sapper's own team) can shoot sappers
+	void			TakeSpyWeaponDamage( const CTakeDamageInfo &info, float flDamage );
+	virtual bool	CanBeDamagedByTeammate( const CTakeDamageInfo &info ) OVERRIDE { return m_bTakingSpyWeaponDamage; }
+
 	virtual int		GetBaseHealth( void );
 
 	void			ApplyRoboSapper( CTFPlayer *pTarget, float flDuration, int nRadius = 200 );
@@ -64,6 +68,7 @@ public:
 	float			GetReversesBuildingConstructionSpeed( void );
 
 private:
+	bool m_bTakingSpyWeaponDamage;
 	float m_flSapperDamageAccumulator;
 	float m_flLastThinkTime;
 	float m_flLastHealthLeachTime;

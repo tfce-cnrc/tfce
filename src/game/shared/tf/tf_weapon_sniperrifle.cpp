@@ -32,14 +32,21 @@ void ToolFramework_RecordMaterialParams( IMaterial *pMaterial );
 #include "tf_fx.h"
 #endif
 
-#define TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC	50.0
+#define	TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN		40
+#define TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX		120
+#define TF_WEAPON_SNIPERRIFLE_CHARGE_TIME		3.0f	// Time from when charging starts until full charge
+#define TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC	( TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX / TF_WEAPON_SNIPERRIFLE_CHARGE_TIME )
 #define TF_WEAPON_SNIPERRIFLE_UNCHARGE_PER_SEC	75.0
-#define	TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN		50
-#define TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX		150
-#define TF_WEAPON_SNIPERRIFLE_RELOAD_TIME		1.5f
-#define TF_WEAPON_SNIPERRIFLE_ZOOM_TIME			0.3f
+#define TF_WEAPON_SNIPERRIFLE_ZOOM_TIME			0.4f	// Charging starts this long after scoping in
 
-#define TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME	0.2f
+#define TF_WEAPON_SNIPERRIFLE_DAMAGE_CHARGE_DELAY		0.7f	// Charge only adds damage this long after scoping in
+#define TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME	0.4f
+#define TF_WEAPON_SNIPERRIFLE_JARATE_MIN_TIME			4.f		// Jarate duration from an uncharged shot
+#define TF_WEAPON_SNIPERRIFLE_CLIP_RELOAD_TIME			2.f	// Time to reload the clip of rifles that have one
+
+#define TF_WEAPON_SNIPERRIFLE_DECAP_MAX_HEADS			3
+#define TF_WEAPON_SNIPERRIFLE_DECAP_BASE_CHARGE_TIME	1.2f	// Charge time without heads, relative to other rifles
+#define TF_WEAPON_SNIPERRIFLE_DECAP_HEAD_CHARGE_TIME	0.3f	// Charge time each head removes, relative to other rifles
 
 #define SNIPER_DOT_SPRITE_RED		"effects/sniperdot_red.vmt"
 #define SNIPER_DOT_SPRITE_BLUE		"effects/sniperdot_blue.vmt"
@@ -60,8 +67,10 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFSniperRifle, DT_TFSniperRifle )
 BEGIN_NETWORK_TABLE_NOBASE( CTFSniperRifle, DT_SniperRifleLocalData )
 #if !defined( CLIENT_DLL )
 	SendPropFloat( SENDINFO(m_flChargedDamage), 0, SPROP_NOSCALE | SPROP_CHANGES_OFTEN ),
+	SendPropTime( SENDINFO(m_flClipReloadEndTime) ),
 #else
 	RecvPropFloat( RECVINFO(m_flChargedDamage) ),
+	RecvPropTime( RECVINFO(m_flClipReloadEndTime) ),
 #endif
 END_NETWORK_TABLE()
 
@@ -79,6 +88,8 @@ BEGIN_PREDICTION_DATA( CTFSniperRifle )
 	DEFINE_PRED_FIELD( m_flRezoomTime, FIELD_FLOAT, 0 ),
 	DEFINE_PRED_FIELD( m_bRezoomAfterShot, FIELD_BOOLEAN, 0 ),
 	DEFINE_PRED_FIELD( m_flChargedDamage, FIELD_FLOAT, 0 ),
+	DEFINE_PRED_FIELD( m_flClipReloadEndTime, FIELD_FLOAT, 0 ),
+	DEFINE_PRED_FIELD( m_bRezoomAfterReload, FIELD_BOOLEAN, 0 ),
 #endif
 END_PREDICTION_DATA()
 
@@ -148,6 +159,8 @@ CTFSniperRifle::CTFSniperRifle()
 	m_bCurrentShotIsHeadshot = false;
 	m_flChargedDamage = 0.0f;
 	m_flChargePerSec = TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC;
+	m_flClipReloadEndTime = 0.f;
+	m_bRezoomAfterReload = false;
 
 	m_bWasAimedAtEnemy = false;
 }
@@ -249,6 +262,10 @@ bool CTFSniperRifle::Holster( CBaseCombatWeapon *pSwitchingTo )
 #endif
 	ResetTimers();
 
+	// Clip reloads are only done while the rifle is out
+	m_flClipReloadEndTime = 0.f;
+	m_bRezoomAfterReload = false;
+
 	return BaseClass::Holster( pSwitchingTo );
 }
 
@@ -260,6 +277,8 @@ void CTFSniperRifle::WeaponReset( void )
 
 	m_bCurrentShotIsHeadshot = false;
 	m_flChargePerSec = TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC;
+	m_flClipReloadEndTime = 0.f;
+	m_bRezoomAfterReload = false;
 }
 
 //-----------------------------------------------------------------------------
@@ -301,9 +320,10 @@ void CTFSniperRifle::HandleZooms( void )
 
 	if ( m_flRezoomTime > 0 )
 	{
-		if ( gpGlobals->curtime > m_flRezoomTime )
+		// Wait to rezoom until the rifle can fire again
+		if ( gpGlobals->curtime > m_flRezoomTime && CanScopeIn( pPlayer ) )
 		{
-            ZoomIn();
+			ZoomIn();
 			m_flRezoomTime = -1;
 		}
 	}
@@ -349,6 +369,10 @@ void CTFSniperRifle::ItemPostFrame( void )
 
 	HandleZooms();
 
+	// Nothing else to do while reloading a clip
+	if ( UsesClipsForAmmo1() && HandleClipReload( pPlayer ) )
+		return;
+
 #ifdef GAME_DLL
 	// Update the sniper dot position if we have one
 	if ( m_hSniperDot )
@@ -377,10 +401,10 @@ void CTFSniperRifle::ItemPostFrame( void )
 		{
 			float fSniperRifleChargePerSec = m_flChargePerSec;
 			ApplyChargeSpeedModifications( fSniperRifleChargePerSec );
-			fSniperRifleChargePerSec += SniperRifleChargeRateMod();
+			fSniperRifleChargePerSec *= SniperRifleChargeRateMult();
 
 			// we don't want sniper charge rate to go too high.
-			fSniperRifleChargePerSec = clamp( fSniperRifleChargePerSec, 0, 2.f * TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC );
+			fSniperRifleChargePerSec = clamp( fSniperRifleChargePerSec, 0, 4.f * TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC );
 
 			m_flChargedDamage = MIN( m_flChargedDamage + gpGlobals->frametime * fSniperRifleChargePerSec, TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX );
 
@@ -487,6 +511,9 @@ void CTFSniperRifle::Zoom( void )
 			return;
 	}
 
+	if ( pPlayer && !IsZoomed() && !CanScopeIn( pPlayer ) )
+		return;
+
 	ToggleZoom();
 
 	// at least 0.1 seconds from now, but don't stomp a previous value
@@ -529,7 +556,7 @@ void CTFSniperRifle::ZoomIn( void )
 	if ( !pPlayer )
 		return;
 
-	if ( pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 )
+	if ( !CanScopeIn( pPlayer ) )
 		return;
 
 	BaseClass::ZoomIn();
@@ -774,8 +801,11 @@ ETFDmgCustom CTFSniperRifle::GetPenetrateType() const
 //-----------------------------------------------------------------------------
 void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 {
-	// Check the ammo.  We don't use clip ammo, check the primary ammo type.
-	if ( pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 )
+	// Check the ammo. Most rifles don't use clip ammo, and fire from the primary ammo type.
+	if ( IsReloadingClip() )
+		return;
+
+	if ( !HasAmmoToFire( pPlayer ) )
 	{
 		HandleFireOnEmpty();
 		return;
@@ -800,7 +830,7 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 	if ( IsZoomed() )
 	{
 		// If we have more bullets, zoom out, play the bolt animation and zoom back in
-		if ( pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) > 0 )
+		if ( HasAmmoToFire( pPlayer ) )
 		{
 			// do not zoom out if we're under rage or about to enter it
 			if ( !( pPlayer->m_Shared.InCond( TF_COND_SNIPERCHARGE_RAGE_BUFF ) ) )
@@ -821,6 +851,9 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 		{
 			//just zoom out
 			SetRezoom( false, 0.5f );	// just zoom out in 0.5 seconds
+
+			// Rifles with a clip zoom back in after reloading it
+			m_bRezoomAfterReload = UsesClipsForAmmo1() && pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) > 0 && pPlayer->ShouldAutoRezoom();
 		}
 	}
 	else
@@ -845,6 +878,78 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Can we fire without reloading?
+//-----------------------------------------------------------------------------
+bool CTFSniperRifle::HasAmmoToFire( CTFPlayer *pPlayer ) const
+{
+	if ( UsesClipsForAmmo1() )
+		return m_iClip1 > 0;
+
+	return pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) > 0;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Rifles only scope in when they could fire right away
+//-----------------------------------------------------------------------------
+bool CTFSniperRifle::CanScopeIn( CTFPlayer *pPlayer ) const
+{
+	return !IsReloadingClip() && HasAmmoToFire( pPlayer ) && m_flNextPrimaryAttack <= gpGlobals->curtime;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Reload the whole clip when it's empty or when asked to. Returns true while reloading.
+//-----------------------------------------------------------------------------
+bool CTFSniperRifle::HandleClipReload( CTFPlayer *pPlayer )
+{
+	if ( IsReloadingClip() )
+	{
+		if ( gpGlobals->curtime < m_flClipReloadEndTime )
+			return true;
+
+		int iAmmo = Min( GetMaxClip1() - m_iClip1, pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) );
+		if ( iAmmo > 0 )
+		{
+			m_iClip1 += iAmmo;
+			pPlayer->RemoveAmmo( iAmmo, m_iPrimaryAmmoType );
+		}
+		m_flClipReloadEndTime = 0.f;
+
+		// Scope back in if we were scoped when the reload started
+		if ( m_bRezoomAfterReload && !IsZoomed() )
+		{
+			Zoom();
+		}
+		m_bRezoomAfterReload = false;
+		return false;
+	}
+
+	bool bWantsReload = ( m_iClip1 <= 0 ) || ( ( pPlayer->m_nButtons & IN_RELOAD ) && m_iClip1 < GetMaxClip1() );
+	if ( !bWantsReload || pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 || m_flNextPrimaryAttack > gpGlobals->curtime )
+		return false;
+
+	m_bRezoomAfterReload = m_bRezoomAfterReload || ( ( IsZoomed() || m_bRezoomAfterShot ) && pPlayer->ShouldAutoRezoom() );
+	if ( IsZoomed() )
+	{
+		ZoomOut();
+	}
+	ResetTimers();
+
+	float flReloadTime = TF_WEAPON_SNIPERRIFLE_CLIP_RELOAD_TIME;
+	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, mult_reload_time );
+	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, mult_reload_time_hidden );
+	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, fast_reload );
+
+	m_flClipReloadEndTime = gpGlobals->curtime + flReloadTime;
+	m_flNextPrimaryAttack = m_flClipReloadEndTime;
+	m_flNextSecondaryAttack = m_flClipReloadEndTime;
+
+	WeaponSound( RELOAD );
+	pPlayer->DoAnimationEvent( PLAYERANIMEVENT_RELOAD );
+
+	return true;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 void CTFSniperRifle::SetRezoom( bool bRezoom, float flDelay )
@@ -860,7 +965,14 @@ void CTFSniperRifle::SetRezoom( bool bRezoom, float flDelay )
 //-----------------------------------------------------------------------------
 float CTFSniperRifle::GetProjectileDamage( void )
 {
-	float flDamage = MAX( m_flChargedDamage, TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN );
+	// The charge meter scales damage from the minimum to the maximum, but only once we've been scoped in for a moment
+	float flDamage = TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN;
+	CTFPlayer *pOwner = GetTFPlayerOwner();
+	bool bChargeDelayed = pOwner && pOwner->m_Shared.InCond( TF_COND_ZOOMED ) && ( gpGlobals->curtime - pOwner->GetFOVTime() ) < TF_WEAPON_SNIPERRIFLE_DAMAGE_CHARGE_DELAY;
+	if ( !bChargeDelayed )
+	{
+		flDamage = RemapValClamped( m_flChargedDamage, 0.f, TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX, TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN, TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX );
+	}
 
 	float flDamageMod = 1.f;
 	CALL_ATTRIB_HOOK_FLOAT( flDamageMod, mult_dmg );
@@ -897,12 +1009,15 @@ float CTFSniperRifle::GetProjectileDamage( void )
 //-----------------------------------------------------------------------------
 int	CTFSniperRifle::GetDamageType( void ) const
 {
+	// Rifles are affected by distance, see CTFGameRules::ApplyDistanceDamageModifyRules
+	int nDamageType = BaseClass::GetDamageType() | DMG_USEDISTANCEMOD;
+
 	// Only do hit location damage if we're zoomed
 	CTFPlayer *pPlayer = ToTFPlayer( GetPlayerOwner() );
 	if ( pPlayer && pPlayer->m_Shared.InCond( TF_COND_ZOOMED ) )
-		return BaseClass::GetDamageType();
+		return nDamageType;
 
-	int nDamageType = BaseClass::GetDamageType() & ~DMG_USE_HITLOCATIONS;
+	nDamageType &= ~DMG_USE_HITLOCATIONS;
 
 	return nDamageType;
 }
@@ -1037,8 +1152,10 @@ bool CTFSniperRifle::CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget
 				return false;
 			}
 
-			// no crits for 0.2 seconds after starting to zoom
-			if ( ( gpGlobals->curtime - pPlayer->GetFOVTime() ) < TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME )
+			// no crits for a moment after starting to zoom
+			float flHeadshotDelay = TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME;
+			CALL_ATTRIB_HOOK_FLOAT( flHeadshotDelay, add_sniper_headshot_delay );
+			if ( ( gpGlobals->curtime - pPlayer->GetFOVTime() ) < flHeadshotDelay )
 			{
 				return false;
 			}
@@ -1196,12 +1313,7 @@ bool CTFSniperRifle::IsJarateRifle( void ) const
 //-----------------------------------------------------------------------------
 float CTFSniperRifle::GetJarateTime( void ) const
 {
-	if ( m_flChargedDamage > 0.f )
-	{
-		return GetJarateTimeInternal();
-	}
-	else
-		return 0.0f;
+	return GetJarateTimeInternal();
 }
 
 //-----------------------------------------------------------------------------
@@ -1213,8 +1325,7 @@ float CTFSniperRifle::GetJarateTimeInternal( void ) const
 	CALL_ATTRIB_HOOK_FLOAT( flMaxJarateTime, jarate_duration );
 	if ( flMaxJarateTime > 0 )
 	{
-		const float flMinJarateTime = 2.f;
-		float flDuration = RemapValClamped( m_flChargedDamage, TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN, TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX, flMinJarateTime, flMaxJarateTime );
+		float flDuration = RemapValClamped( m_flChargedDamage, 0.f, TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX, TF_WEAPON_SNIPERRIFLE_JARATE_MIN_TIME, flMaxJarateTime );
 		return flDuration;
 	}
 
@@ -1712,29 +1823,28 @@ void CSniperDot::OnDataChanged( DataUpdateType_t updateType )
 
 #ifdef GAME_DLL
 
-void CTFSniperRifleDecap::OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info )
+//-----------------------------------------------------------------------------
+// Purpose: Headshot hits store heads, other hits lose one
+//-----------------------------------------------------------------------------
+void CTFSniperRifleDecap::OnSniperHit( bool bHeadshot )
 {
-	BaseClass::OnPlayerKill( pVictim, info );
-
 	CTFPlayer *pPlayer = ToTFPlayer( GetOwnerEntity() );
-	if ( pPlayer && IsHeadshot( info.GetDamageCustom() ) )
-	{
-		// If we got a headshot kill, increment our number of decapitations.
-		int iDecaps = pPlayer->m_Shared.GetDecapitations() + 1;
-		pPlayer->m_Shared.SetDecapitations( iDecaps );
-	}
+	if ( !pPlayer )
+		return;
+
+	int iDecaps = pPlayer->m_Shared.GetDecapitations() + ( bHeadshot ? 1 : -1 );
+	pPlayer->m_Shared.SetDecapitations( clamp( iDecaps, 0, TF_WEAPON_SNIPERRIFLE_DECAP_MAX_HEADS ) );
 }
 
 #endif // GAME_DLL
 
-static const int MAX_HEAD_BONUS = 6;
-
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Charges slower than other rifles without heads, and faster with each head
 //-----------------------------------------------------------------------------
-float CTFSniperRifleDecap::SniperRifleChargeRateMod()
+float CTFSniperRifleDecap::SniperRifleChargeRateMult()
 {
-	return ( .25f * ( MIN( GetCount(), MAX_HEAD_BONUS ) - 2 ) ) * TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC;
+	int iHeads = MIN( GetCount(), TF_WEAPON_SNIPERRIFLE_DECAP_MAX_HEADS );
+	return 1.f / ( TF_WEAPON_SNIPERRIFLE_DECAP_BASE_CHARGE_TIME - TF_WEAPON_SNIPERRIFLE_DECAP_HEAD_CHARGE_TIME * iHeads );
 }
 
 //-----------------------------------------------------------------------------
@@ -1805,7 +1915,7 @@ void CTFSniperRifleClassic::ZoomIn( void )
 	if ( !pPlayer )
 		return;
 
-	if ( pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 )
+	if ( !CanScopeIn( pPlayer ) )
 		return;
 
 	CTFWeaponBaseGun::ZoomIn(); // intentionally skipping CTFSniperRifle::ZoomIn()
@@ -1816,6 +1926,10 @@ void CTFSniperRifleClassic::ZoomIn( void )
 //-----------------------------------------------------------------------------
 void CTFSniperRifleClassic::Zoom( void )
 {
+	CTFPlayer *pPlayer = GetTFPlayerOwner();
+	if ( pPlayer && !IsZoomed() && !CanScopeIn( pPlayer ) )
+		return;
+
 	ToggleZoom();
 
 	// at least 0.1 seconds from now, but don't stomp a previous value
@@ -1914,10 +2028,10 @@ void CTFSniperRifleClassic::ItemPostFrame( void )
 
 		float fSniperRifleChargePerSec = m_flChargePerSec;
 		ApplyChargeSpeedModifications( fSniperRifleChargePerSec );
-		fSniperRifleChargePerSec += SniperRifleChargeRateMod();
+		fSniperRifleChargePerSec *= SniperRifleChargeRateMult();
 
 		// we don't want sniper charge rate to go too high.
-		fSniperRifleChargePerSec = clamp( fSniperRifleChargePerSec, 0, 2.f * TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC );
+		fSniperRifleChargePerSec = clamp( fSniperRifleChargePerSec, 0, 4.f * TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC );
 
 		m_flChargedDamage = MIN( m_flChargedDamage + gpGlobals->frametime * fSniperRifleChargePerSec, TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX );
 
@@ -1962,7 +2076,7 @@ void CTFSniperRifleClassic::ItemPostFrame( void )
 //-----------------------------------------------------------------------------
 int	CTFSniperRifleClassic::GetDamageType( void ) const
 {
-	return CTFWeaponBaseGun::GetDamageType(); // intentionally skipping CTFSniperRifle::GetDamageType()
+	return CTFWeaponBaseGun::GetDamageType() | DMG_USEDISTANCEMOD; // intentionally skipping CTFSniperRifle::GetDamageType()
 }
 
 //-----------------------------------------------------------------------------

@@ -141,6 +141,13 @@
 #define ITEM_RESPAWN_TIME	10.0f
 #define MASK_RADIUS_DAMAGE  ( MASK_SHOT & ~( CONTENTS_HITBOX ) )
 
+// Damage from a backstab blocked by a shield such as the Razorback, before crits and melee resistance
+#define TF_BLOCKED_BACKSTAB_DAMAGE			65.f
+
+// Scoped sniper rifle shots do full damage up to the start distance, then fall off linearly until the end distance
+#define TF_SNIPERRIFLE_SCOPED_FALLOFF_START	1024.f
+#define TF_SNIPERRIFLE_SCOPED_FALLOFF_END	2048.f
+
 // Halloween 2013 VO defines for plr_hightower_event
 #define HELLTOWER_TIMER_INTERVAL	( 60 + RandomInt( -30, 30 )	)
 #define HELLTOWER_RARE_LINE_CHANCE	0.15	// 15%
@@ -169,8 +176,8 @@ extern ConVar mp_idlemaxtime;
 extern ConVar mp_autoteambalance;
 
 // STAGING_SPY
-ConVar tf_feign_death_activate_damage_scale( "tf_feign_death_activate_damage_scale", "0.25", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
-ConVar tf_feign_death_damage_scale( "tf_feign_death_damage_scale", "0.35", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
+ConVar tf_feign_death_activate_damage_scale( "tf_feign_death_activate_damage_scale", "0.1", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
+ConVar tf_feign_death_damage_scale( "tf_feign_death_damage_scale", "0.5", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 ConVar tf_stealth_damage_reduction( "tf_stealth_damage_reduction", "0.8", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 
 // training
@@ -4236,6 +4243,18 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 	bool bDoShortRangeDistanceIncrease = !bCrit || info.GetCritType() == CTakeDamageInfo::CRIT_MINI ;
 	bool bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects && ( bForceCritFalloff || ( !bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI  ) );
 
+	// Sniper rifles never ramp up, and their headshot crits always fall off.
+	// Scoped shots keep full damage up to long range, see TF_SNIPERRIFLE_SCOPED_FALLOFF_START.
+	bool bScopedSniperShot = false;
+	float flScopedSniperFalloff = 0.f;
+	if ( ( bitsDamage & DMG_USEDISTANCEMOD ) && pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
+	{
+		bForceCritFalloff = true;
+		bDoShortRangeDistanceIncrease = false;
+		bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects;
+		bScopedSniperShot = pTFAttacker && pTFAttacker->m_Shared.InCond( TF_COND_ZOOMED );
+	}
+
 	// If we're doing any distance modification, we need to do that first
 	float flRandomDamage = info.GetDamage() * tf_damage_range.GetFloat();
 
@@ -4260,13 +4279,12 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 			// Sentries have a much further optimal distance
 			flOptimalDistance = SENTRY_MAX_RANGE;
 		}
-		// The base sniper rifle doesn't have DMG_USEDISTANCEMOD, so this isn't used. Unlockable rifle had it for a bit.
-		else if ( pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
-		{
-			flOptimalDistance *= 2.5f;
-		}
 
 		float flDistance = MAX( 1.0, ( pVictimBaseEntity->WorldSpaceCenter() - vAttackerPos).Length() );
+		if ( bScopedSniperShot )
+		{
+			flScopedSniperFalloff = RemapValClamped( flDistance, TF_SNIPERRIFLE_SCOPED_FALLOFF_START, TF_SNIPERRIFLE_SCOPED_FALLOFF_END, 0.f, 1.f );
+		}
 			
 		float flCenter = RemapValClamped( flDistance / flOptimalDistance, 0.0, 2.0, 1.0, 0.0 );
 		if ( ( flCenter > 0.5 && bDoShortRangeDistanceIncrease ) || flCenter <= 0.5 )
@@ -4350,6 +4368,24 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 
 	// Random damage variance.
 	float flDmgVariance = SimpleSplineRemapValClamped( flRandomRangeVal, 0, 1, -flRandomDamage, flRandomDamage );
+	if ( bScopedSniperShot )
+	{
+		// Linear falloff from full damage to the usual maximum falloff
+		flDmgVariance = -flRandomDamage * flScopedSniperFalloff;
+
+		if ( bDebug )
+		{
+			Warning( "    SCOPED SNIPER FALLOFF: %.2f\n", flScopedSniperFalloff );
+		}
+	}
+
+	// Some weapons are less affected by falloff, and get no ramp-up
+	float flFalloffMult = 1.f;
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flFalloffMult, mult_dmg_distance_falloff );
+	if ( flFalloffMult != 1.f && ( bitsDamage & DMG_USEDISTANCEMOD ) )
+	{
+		flDmgVariance = ( flDmgVariance > 0.f ) ? 0.f : flDmgVariance * flFalloffMult;
+	}
 	if ( ( bDoShortRangeDistanceIncrease && flDmgVariance > 0.f ) || bDoLongRangeDistanceDecrease )
 	{
 		flDamage += flDmgVariance;
@@ -5042,7 +5078,11 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			if ( info.GetCritType() != CTakeDamageInfo::CRIT_MINI  )
 			{
 				COMPILE_TIME_ASSERT( TF_DAMAGE_CRIT_MULTIPLIER > 1.f );
-				flCritDamage = ( TF_DAMAGE_CRIT_MULTIPLIER - 1.f ) * flDamage;
+
+				// Some weapons scale their total critical damage
+				float flCritMult = 1.f;
+				CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flCritMult, mult_crit_dmg );
+				flCritDamage = Max( TF_DAMAGE_CRIT_MULTIPLIER * flCritMult - 1.f, 0.f ) * flDamage;
 			}
 
 			if ( bDebug )
@@ -5135,8 +5175,25 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 
 		if ( pVictim && pVictim->CheckBlockBackstab( pTFAttacker ) )
 		{
-			// The backstab was absorbed by a shield.
-			flDamage = 0.f;
+			// The backstab was absorbed by a shield, leaving a regular melee hit.
+			// The backstab's own crit doesn't apply, but crit and minicrit boosts do. Melee resistance applies later.
+			flDamage = TF_BLOCKED_BACKSTAB_DAMAGE;
+			bitsDamage &= ~DMG_CRITICAL;
+			info.SetDamageType( info.GetDamageType() & ~DMG_CRITICAL );
+			info.SetCritType( CTakeDamageInfo::CRIT_NONE );
+			if ( pTFAttacker && pTFAttacker->m_Shared.IsCritBoosted() )
+			{
+				flDamage *= TF_DAMAGE_CRIT_MULTIPLIER;
+				bitsDamage |= DMG_CRITICAL;
+				info.AddDamageType( DMG_CRITICAL );
+				info.SetCritType( CTakeDamageInfo::CRIT_FULL );
+			}
+			else if ( pVictim->m_Shared.InCond( TF_COND_URINE ) || pVictim->m_Shared.InCond( TF_COND_MARKEDFORDEATH ) || pVictim->m_Shared.InCond( TF_COND_MARKEDFORDEATH_SILENT ) ||
+					  ( pTFAttacker && ( pTFAttacker->m_Shared.InCond( TF_COND_OFFENSEBUFF ) || pTFAttacker->m_Shared.InCond( TF_COND_NOHEALINGDAMAGEBUFF ) || pTFAttacker->m_Shared.InCond( TF_COND_ENERGY_BUFF ) ) ) )
+			{
+				flDamage *= TF_DAMAGE_MINICRIT_MULTIPLIER;
+				info.SetCritType( CTakeDamageInfo::CRIT_MINI );
+			}
 
 			// Shake nearby players' screens.
 			UTIL_ScreenShake( pVictim->GetAbsOrigin(), 25.f, 150.0, 1.0, 50.f, SHAKE_START );
@@ -5701,13 +5758,13 @@ float CTFGameRules::ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, 
 			// Reduce damage taken if we have recently feigned death.
 			if ( pVictim->m_Shared.InCond( TF_COND_FEIGN_DEATH ) || pVictim->m_Shared.IsFeignDeathReady() )
 			{
-				// Damage reduction is proportional to cloak remaining (60%->20%)
-				float flDamageReduction = RemapValClamped( pVictim->m_Shared.GetSpyCloakMeter(), 50.0f, 0.0f, tf_feign_death_damage_scale.GetFloat(), tf_stealth_damage_reduction.GetFloat() );
+				// Flat damage reduction while feigning
+				float flDamageReduction = tf_feign_death_damage_scale.GetFloat();
 
-				// On Activate Reduce Remaining Cloak by 50%
+				// The hit that activates feign death does little damage, except for backstabs
 				if ( pVictim->m_Shared.IsFeignDeathReady() )
 				{
-					flDamageReduction = tf_feign_death_activate_damage_scale.GetFloat();
+					flDamageReduction = ( info.GetDamageCustom() == TF_DMG_CUSTOM_BACKSTAB ) ? 1.f : tf_feign_death_activate_damage_scale.GetFloat();
 				}
 				outParams.bSendPreFeignDamage = true;
 
@@ -5730,10 +5787,15 @@ float CTFGameRules::ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, 
 					}
 				}
 			}
-			// Standard Stealth gives small damage reduction
+			// Standard Stealth gives small damage reduction, which some items remove
 			else if ( pVictim->m_Shared.InCond( TF_COND_STEALTHED ) )
 			{
-				flRealDamage *= tf_stealth_damage_reduction.GetFloat();
+				int iNoCloakResistance = 0;
+				CALL_ATTRIB_HOOK_INT_ON_OTHER( pVictim, iNoCloakResistance, cloak_no_damage_resistance );
+				if ( !iNoCloakResistance )
+				{
+					flRealDamage *= tf_stealth_damage_reduction.GetFloat();
+				}
 			}
 		}
 

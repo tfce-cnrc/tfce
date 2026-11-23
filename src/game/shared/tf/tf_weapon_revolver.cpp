@@ -27,7 +27,6 @@ END_NETWORK_TABLE()
 
 #ifdef CLIENT_DLL
 BEGIN_PREDICTION_DATA( CTFRevolver )
-DEFINE_PRED_FIELD( m_flLastAccuracyCheck, FIELD_FLOAT, 0 ),
 END_PREDICTION_DATA()
 #endif
 
@@ -48,7 +47,6 @@ END_DATADESC()
 
 CTFRevolver::CTFRevolver()
 {
-	m_flLastAccuracyCheck = 0.f;
 	m_flAccuracyCheckTime = 0.f;
 }
 
@@ -64,7 +62,8 @@ bool CTFRevolver::DefaultReload( int iClipSize1, int iClipSize2, int iActivity )
 
 	if ( pPlayer->IsPlayerClass( TF_CLASS_SPY ) )
 	{
-		if ( pPlayer->m_Shared.InCond( TF_COND_STEALTHED ) )
+		// Some revolvers can reload while cloaked
+		if ( pPlayer->m_Shared.InCond( TF_COND_STEALTHED ) && !ShouldReloadSilently() )
 		{
 			return false;
 		}
@@ -78,11 +77,26 @@ bool CTFRevolver::DefaultReload( int iClipSize1, int iClipSize2, int iActivity )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Revolvers that can reload while cloaked do so silently
+//-----------------------------------------------------------------------------
+bool CTFRevolver::ShouldReloadSilently()
+{
+	CTFPlayer *pPlayer = GetTFPlayerOwner();
+	if ( !pPlayer || !pPlayer->m_Shared.InCond( TF_COND_STEALTHED ) )
+		return false;
+
+	int iReloadWhileCloaked = 0;
+	CALL_ATTRIB_HOOK_INT( iReloadWhileCloaked, cloak_silent_reload );
+	return iReloadWhileCloaked != 0;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 int	CTFRevolver::GetDamageType( void ) const
 {
-	if ( CanHeadshot() && (gpGlobals->curtime - m_flLastAccuracyCheck > 1.f) )
+	// Headshot capable revolvers can headshot on any shot
+	if ( CanHeadshot() )
 	{
 		int iDamageType = BaseClass::GetDamageType() | DMG_USE_HITLOCATIONS;
 		return iDamageType;
@@ -153,8 +167,6 @@ void CTFRevolver::PrimaryAttack( void )
 			pPlayer->m_Shared.RemoveCond( TF_COND_CRITBOOSTED );
 		}
 	}
-
-	m_flLastAccuracyCheck = gpGlobals->curtime;
 
 	if ( SapperKillsCollectCrits() )
 	{

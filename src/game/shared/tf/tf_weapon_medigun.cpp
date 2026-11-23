@@ -86,7 +86,7 @@ ConVar tf_medigun_autoheal( "tf_medigun_autoheal", "1", FCVAR_CLIENTDLL | FCVAR_
 ConVar tf_medigun_lagcomp(  "tf_medigun_lagcomp", "1", FCVAR_DEVELOPMENTONLY );
 #endif
 
-ConVar weapon_vaccinator_resist_duration( "weapon_vaccinator_resist_duration", "3", FCVAR_CHEAT | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "Amount of time it takes the a full charge of the vaccinator to be released." );
+ConVar weapon_vaccinator_resist_duration( "weapon_vaccinator_resist_duration", "4", FCVAR_CHEAT | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "Amount of time it takes the a full charge of the vaccinator to be released." );
 
 static const char *s_pszMedigunHealTargetThink = "MedigunHealTargetThink";
 
@@ -301,7 +301,6 @@ void CWeaponMedigun::WeaponReset( void )
 	RemoveHealingTarget( true );
 
 	m_bAttack2Down	= false;
-	m_bAttack3Down	= false;
 	m_bReloadDown	= false;
 
 	m_nChargeResistType = 0;
@@ -784,7 +783,7 @@ int CWeaponMedigun::GetMedigunType( void ) const
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Keep a fraction of the given charge level through death, set by an attribute
 //-----------------------------------------------------------------------------
 void CWeaponMedigun::SetChargeLevelToPreserve( float flAmount )
 {
@@ -792,7 +791,7 @@ void CWeaponMedigun::SetChargeLevelToPreserve( float flAmount )
 
 	float flPreserveUber = 0.f;
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pOwner, flPreserveUber, ubercharge_preserved_on_spawn_max );
-	m_flChargeLevelToPreserve = Min( flAmount, flPreserveUber );
+	m_flChargeLevelToPreserve = flAmount * flPreserveUber;
 }
 
 //-----------------------------------------------------------------------------
@@ -1438,7 +1437,8 @@ void CWeaponMedigun::DrainCharge( void )
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pOwner, flUberTime, add_uber_time );
 
 		float flChargeAmount = gpGlobals->frametime / flUberTime;
-		float flExtraPlayerCost = flChargeAmount * 0.5;
+		// The Quick-Fix doesn't drain any faster when changing targets
+		float flExtraPlayerCost = ( GetMedigunType() == MEDIGUN_QUICKFIX ) ? 0.f : flChargeAmount * 0.5;
 
 		// Drain faster the more targets we're applying to. Extra targets count for 50% drain to still reward juggling somewhat.
 		for ( int i = m_DetachedTargets.Count()-1; i >= 0; i-- )
@@ -1601,21 +1601,19 @@ void CWeaponMedigun::ItemPostFrame( void )
 		m_bAttack2Down = false;
 	}
 
-	if( (pOwner->m_nButtons & IN_ATTACK3) && !m_bAttack3Down )
-	{
-		CreateMedigunShield();
-		m_bAttack3Down = true;
-	}
-	else if( !(pOwner->m_nButtons & IN_ATTACK3) && m_bAttack3Down )
-	{
-		m_bAttack3Down = false;
-	}
-
 	if ( pOwner->m_nButtons & IN_RELOAD && !m_bReloadDown )
 	{
+		// The Vaccinator uses reload to cycle resists and has no projectile shield
+		if ( GetMedigunType() == MEDIGUN_RESIST )
+		{
 #ifdef GAME_DLL
-		CycleResistType();
+			CycleResistType();
 #endif
+		}
+		else
+		{
+			CreateMedigunShield();
+		}
 		m_bReloadDown = true;
 	}
 	else if ( !(pOwner->m_nButtons & IN_RELOAD) && m_bReloadDown )
@@ -1816,16 +1814,13 @@ void CWeaponMedigun::SecondaryAttack( void )
 	}
 
 	// STAGING_MEDIC
-	// Resist gun early outs if the patient and medic both have the condition (or medic with no patient has condition)
+	// The resist bubble only goes to the patient, so the resist gun early outs without a patient or if the patient already has the condition
 	if ( GetMedigunType() == MEDIGUN_RESIST )
 	{
 		ETFCond uberCond = g_MedigunResistConditions[GetResistType()].uberCond;
-		if ( pOwner->m_Shared.InCond( uberCond ) ) 
+		if ( !m_hHealingTarget || ( pTFPlayerPatient && pTFPlayerPatient->m_Shared.InCond( uberCond ) ) )
 		{
-			if ( !pTFPlayerPatient || pTFPlayerPatient->m_Shared.InCond( uberCond ) )
-			{
-				return;
-			}
+			return;
 		}
 	}
 
@@ -1959,12 +1954,11 @@ void CWeaponMedigun::SecondaryAttack( void )
 	// STAGING_MEDIC
 	if ( GetMedigunType() == MEDIGUN_RESIST )
 	{
-		// Remove charge immediately and just give target and yourself the conditions
+		// Remove charge immediately and just give the target the condition
 		m_bChargeRelease = false;
 #ifdef GAME_DLL
 		float flResistDuration = weapon_vaccinator_resist_duration.GetFloat();
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pOwner, flResistDuration, add_uber_time );
-		pOwner->m_Shared.AddCond( g_MedigunResistConditions[GetResistType()].uberCond, flResistDuration, pOwner );
 		m_flChargeLevel -= flChunkSize;
 		if ( pTFPlayerPatient )
 		{

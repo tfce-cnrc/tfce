@@ -453,7 +453,7 @@ public:
 	void	FadeInvis( float fAdditionalRateScale );
 	float	GetPercentInvisible( void ) const;
 	float	GetPercentInvisiblePrevious( void ) { return m_flPrevInvisibility; }
-	void	NoteLastDamageTime( int nDamage );
+	void	NoteLastDamageTime( int nDamage, int bitsDamageType = 0 );
 	void	OnSpyTouchedByEnemy( void );
 	float	GetLastStealthExposedTime( void ) { return m_flLastStealthExposeTime; }
 	void	SetNextStealthTime( float flTime ) { m_flStealthNextChangeTime = flTime; }
@@ -624,6 +624,20 @@ public:
 
 	void SetFeignDeathReady( bool bVal ) { m_bFeignDeathReady = bVal; }
 	bool IsFeignDeathReady( void ) const { return m_bFeignDeathReady; }
+
+	// A short speed boost of TF_TIMED_SPEED_BONUS, such as after feigning death
+	void AddTimedSpeedBonus( float flDuration );
+	bool HasTimedSpeedBonus( void ) const { return m_flTimedSpeedBonusEndTime > gpGlobals->curtime; }
+
+	// Disguised Spies can choose to keep their own speed instead of matching their disguise
+	void ToggleDisguiseSpeed( void );
+	bool UsesOwnSpeedWhileDisguised( void ) const { return m_bUseOwnSpeedWhileDisguised; }
+
+	// Cloaked Spies who took enough afterburn are visibly on fire
+	bool IsStealthBurnRevealed( void ) const { return m_bStealthBurnRevealed; }
+#ifdef CLIENT_DLL
+	void UpdateBurningEffectVisibility( void );
+#endif
 	void ReduceFeignDeathDuration( float flAmount ) { m_flFeignDeathEnd -= flAmount; }
 
 	void SetShieldEquipped( bool bVal ) { m_bShieldEquipped = bVal; }
@@ -1065,6 +1079,10 @@ private:
 	// Feign Death
 	float					m_flFeignDeathEnd;
 	CNetworkVar( bool, m_bFeignDeathReady );
+	CNetworkVar( float, m_flTimedSpeedBonusEndTime );
+	CNetworkVar( bool, m_bUseOwnSpeedWhileDisguised );
+	CNetworkVar( bool, m_bStealthBurnRevealed );
+	float m_flStealthAfterburnReceived;	// Uncloaked equivalent afterburn received while cloaked
 
 	CNetworkVar( int, m_iDesiredPlayerClass );
 

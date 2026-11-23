@@ -6,6 +6,7 @@
 #include "tf_weapon_smg.h"
 
 static const float DAMAGE_TO_FILL_MINICRIT_METER = 100.0f;
+static const float HITS_TO_FILL_MINICRIT_METER = 12.0f;
 
 // Client specific.
 #ifdef CLIENT_DLL
@@ -183,10 +184,10 @@ void CTFChargedSMG::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 		CTFPlayer *pPlayer = ToTFPlayer( GetOwner() );
 		if ( pPlayer && !pPlayer->m_Shared.InCond( TF_COND_ENERGY_BUFF ) )
 		{
-			float damage = info.GetDamage();
+			// Every hit fills the same part of the meter, regardless of damage
 			float flChargeRate = 0.0f;
 			CALL_ATTRIB_HOOK_FLOAT( flChargeRate, minicrit_boost_charge_rate );
-			m_flMinicritCharge += damage * flChargeRate;
+			m_flMinicritCharge += ( DAMAGE_TO_FILL_MINICRIT_METER / HITS_TO_FILL_MINICRIT_METER ) * flChargeRate;
 			if ( m_flMinicritCharge > DAMAGE_TO_FILL_MINICRIT_METER )
 			{
 				m_flMinicritCharge = DAMAGE_TO_FILL_MINICRIT_METER;

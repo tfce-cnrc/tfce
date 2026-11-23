@@ -46,6 +46,20 @@ int g_iTeleporterRechargeTimes[4] =
 	3
 };
 
+//-----------------------------------------------------------------------------
+// Purpose: Some items change teleporter health
+//-----------------------------------------------------------------------------
+int CObjectTeleporter::GetBaseHealth( void )
+{
+	float flHealth = TELEPORTER_MAX_HEALTH;
+	if ( GetOwner() && !IsMapPlaced() )
+	{
+		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( GetOwner(), flHealth, mult_teleporter_health );
+	}
+
+	return (int)flHealth;
+}
+
 IMPLEMENT_SERVERCLASS_ST( CObjectTeleporter, DT_ObjectTeleporter )
 	SendPropInt( SENDINFO(m_iState), 5 ),
 	SendPropTime( SENDINFO(m_flRechargeTime) ),

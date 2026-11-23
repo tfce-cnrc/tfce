@@ -21,6 +21,12 @@
 #include "ilagcompensationmanager.h"
 #endif
 
+// Backstabs are valid within this cosine of the angle from the target's back (60 degrees)
+#define TF_KNIFE_BACKSTAB_ANGLE_COS				0.5f
+
+// Ticks after a target was last in a backstab position that a backstab still counts
+#define TF_KNIFE_BACKSTAB_TOLERANCE_TICKS		2
+
 //=============================================================================
 //
 // Weapon Knife tables.
@@ -64,6 +70,7 @@ CTFKnife::CTFKnife()
 	m_bReadyToBackstab = false;
 	m_flBlockedTime = 0.f;
 	m_bAllowHolsterBecauseForced = false;
+	m_flLastBackstabTime = 0.f;
 
 	ResetVars();
 }
@@ -267,12 +274,17 @@ void CTFKnife::PrimaryAttack( void )
 #ifdef GAME_DLL
 	int iSanguisuge = 0;
 	CALL_ATTRIB_HOOK_INT( iSanguisuge, sanguisuge );
-	if ( bSuccessfulBackstab && iSanguisuge > 0 )
+	int iBackstabKillHeal = 0;
+	CALL_ATTRIB_HOOK_INT( iBackstabKillHeal, heal_on_backstab_kill );
+	if ( bSuccessfulBackstab && ( iSanguisuge > 0 || iBackstabKillHeal > 0 ) )
 	{
+		// Either a set amount of health or the victim's health
+		int iHealthGain = ( iBackstabKillHeal > 0 ) ? iBackstabKillHeal : iBackstabVictimHealth;
+
 		// Our health cap is 3x our default maximum health cap. This is so high to make up for
 		// the fact that our default is lowered by equipping the weapon.
 		int iBaseMaxHealth = ( pPlayer->GetMaxHealth() - pPlayer->GetRuneHealthBonus() ) * 3,
-			iNewHealth	   = MIN( pPlayer->GetHealth() + iBackstabVictimHealth, iBaseMaxHealth ),
+			iNewHealth	   = MIN( pPlayer->GetHealth() + iHealthGain, iBaseMaxHealth ),
 			iDeltaHealth   = iNewHealth - pPlayer->GetHealth();
 
 		if ( TFGameRules() && TFGameRules()->IsPowerupMode() && ( nBackStabVictimRuneType == RUNE_REFLECT ) )
@@ -426,6 +438,14 @@ bool CTFKnife::CanPerformBackstabAgainstTarget( CTFPlayer *pTarget )
 	
 	// Behind and facing target's back?
 	if ( IsBehindAndFacingTarget( pTarget ) )
+	{
+		m_hLastBackstabTarget = pTarget;
+		m_flLastBackstabTime = gpGlobals->curtime;
+		return true;
+	}
+
+	// Allow a short tolerance after the target was last in a backstab position, to make up for sudden turns
+	if ( m_hLastBackstabTarget == pTarget && ( gpGlobals->curtime - m_flLastBackstabTime ) <= TF_KNIFE_BACKSTAB_TOLERANCE_TICKS * TICK_INTERVAL )
 		return true;
 
 	// Is target (bot) disabled via a sapper?
@@ -478,7 +498,11 @@ bool CTFKnife::IsBehindAndFacingTarget( CTFPlayer *pTarget )
 	// 	NDebugOverlay::HorzArrow( pOwner->WorldSpaceCenter(), pOwner->WorldSpaceCenter() + 50.0f * vecOwnerForward, 5.0f, 0, 255, 0, 255, true, NDEBUG_PERSIST_TILL_NEXT_SERVER );
 	// 	DevMsg( "PosDot: %3.2f FacingDot: %3.2f AnglesDot: %3.2f\n", flPosVsTargetViewDot, flPosVsOwnerViewDot, flViewAnglesDot );
 
-	return ( flPosVsTargetViewDot > 0.f && flPosVsOwnerViewDot > 0.5 && flViewAnglesDot > -0.3f );
+	// Behind means within TF_KNIFE_BACKSTAB_ANGLE_COS of the target's back, which some knives widen
+	float flBehindCos = TF_KNIFE_BACKSTAB_ANGLE_COS;
+	CALL_ATTRIB_HOOK_FLOAT( flBehindCos, add_backstab_cos );
+
+	return ( flPosVsTargetViewDot > flBehindCos && flPosVsOwnerViewDot > 0.5 && flViewAnglesDot > -0.3f );
 }
 
 //-----------------------------------------------------------------------------
