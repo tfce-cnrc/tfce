@@ -14035,7 +14035,7 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"ring of fire while aiming"	"12"
-				"uses ammo while aiming"	"1"
+				"uses ammo while aiming"	"3"
 				"damage penalty"	"0.6"
 				"bullets per shot bonus"	"1.5"
 				"spread penalty"	"1.3"
