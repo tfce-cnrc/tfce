@@ -152,7 +152,7 @@ enum
 #define TF_DAMAGE_CRITMOD_MAXMULT			6
 
 #define TF_DAMAGE_CRIT_MULTIPLIER			3.0f
-#define TF_DAMAGE_MINICRIT_MULTIPLIER		1.35f
+#define TF_DAMAGE_MINICRIT_MULTIPLIER		1.5f
 
 //-----------------------------------------------------------------------------
 // TF-specific viewport panels
