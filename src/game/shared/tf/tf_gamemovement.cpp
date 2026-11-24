@@ -122,6 +122,7 @@ public:
 	bool			GrapplingHookMove( void );
 	bool			ChargeMove( void );
 	bool			StunMove( void );
+	void			CapMoveToMaxSpeed( void );
 	bool			TauntMove( void );
 	void			VehicleMove( void );
 	bool			HighMaxSpeedMove( void );
@@ -533,6 +534,23 @@ bool CTFGameMovement::ChargeMove()
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
+void CTFGameMovement::CapMoveToMaxSpeed()
+{
+	// Movement input can be faster than the player can move. Cap it first so slows take
+	// their full percentage off the player's own speed, rather than off the raw input.
+	float flMaxSpeed = mv->m_flClientMaxSpeed;
+	float flMoveSpeed = sqrt( mv->m_flForwardMove * mv->m_flForwardMove + mv->m_flSideMove * mv->m_flSideMove );
+	if ( flMaxSpeed > 0.f && flMoveSpeed > flMaxSpeed )
+	{
+		float flScale = flMaxSpeed / flMoveSpeed;
+		mv->m_flForwardMove *= flScale;
+		mv->m_flSideMove *= flScale;
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
 bool CTFGameMovement::StunMove()
 {
 	// Handle control stun.
@@ -572,6 +590,7 @@ bool CTFGameMovement::StunMove()
 			m_pTFPlayer->m_Shared.m_bStunNeedsFadeOut = true;
 		}
 
+		CapMoveToMaxSpeed();
 		mv->m_flForwardMove *= 1.f - flStunAmount;
 		mv->m_flSideMove *= 1.f - flStunAmount;
 		if ( m_pTFPlayer->m_Shared.GetStunFlags() & TF_STUN_MOVEMENT_FORWARD_ONLY )
@@ -594,6 +613,7 @@ bool CTFGameMovement::StunMove()
 		if ( flCurStun )
 		{
 			float flRemap = m_pTFPlayer->m_Shared.m_flStunLerpTarget * flCurStun;
+			CapMoveToMaxSpeed();
 			mv->m_flForwardMove *= (1.0 - flRemap);
 			mv->m_flSideMove *= (1.0 - flRemap);
 			if ( m_pTFPlayer->m_Shared.GetStunFlags() & TF_STUN_MOVEMENT_FORWARD_ONLY )
