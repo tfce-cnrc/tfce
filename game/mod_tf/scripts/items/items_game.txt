@@ -11334,7 +11334,6 @@
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_SyringeGun_Prototype"
 			"item_name"		"#TF_Overdose"
-			"item_description"	"#TF_Overdose_Desc"
 			"item_slot"	"primary"
 			"image_inventory"	"backpack/weapons/c_models/c_proto_syringegun/c_proto_syringegun"
 			"model_player"	"models/weapons/c_models/c_proto_syringegun/c_proto_syringegun.mdl"
