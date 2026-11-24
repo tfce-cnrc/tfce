@@ -31,6 +31,8 @@
 #define MAX_BARREL_SPIN_VELOCITY	20
 #define TF_MINIGUN_SPINUP_TIME 0.75f
 #define TF_MINIGUN_PENALTY_PERIOD 1.f
+#define TF_MINIGUN_MIN_AFTERBURN 1.f			// Afterburn from a minigun_afterburn_per_bullet hit on a target that isn't burning
+#define TF_MINIGUN_RING_OF_FIRE_HEIGHT 96.f	// How far above the wearer's feet the ring of fire reaches
 
 //=============================================================================
 //
@@ -426,7 +428,8 @@ void CTFMinigun::SharedAttack()
 
 	if ( pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) > 0 )
 	{
-		if ( m_iWeaponState > AC_STATE_STARTFIRING )
+		// The ring of fire only burns while firing
+		if ( m_iWeaponState == AC_STATE_FIRING )
 		{
 			int nRingOfFireWhileAiming = 0;
 			CALL_ATTRIB_HOOK_INT( nRingOfFireWhileAiming, ring_of_fire_while_aiming );
@@ -507,10 +510,10 @@ void CTFMinigun::RingOfFireAttack( int nDamage )
 		if ( !pVictim || InSameTeam( pVictim ) || pVictim->m_Shared.InCond( TF_COND_INVULNERABLE ) )
 			continue;
 
-		// Make sure their bounding box is near our ground plane
+		// Make sure their bounding box overlaps the flames, which rise from our feet
 		Vector vMins = pVictim->GetPlayerMins();
 		Vector vMaxs = pVictim->GetPlayerMaxs();
-		if ( !( vOrigin.z > pVictim->GetAbsOrigin().z + vMins.z - 32.0f && vOrigin.z < pVictim->GetAbsOrigin().z + vMaxs.z ) )
+		if ( !( pVictim->GetAbsOrigin().z + vMins.z < vOrigin.z + TF_MINIGUN_RING_OF_FIRE_HEIGHT && vOrigin.z < pVictim->GetAbsOrigin().z + vMaxs.z ) )
 		{
 			continue;
 		}
@@ -674,6 +677,14 @@ void CTFMinigun::ActivatePushBackAttackMode( void )
 //-----------------------------------------------------------------------------
 float CTFMinigun::GetInitialAfterburnDuration() const
 {
+	// Hits that ignite start at the minimum afterburn, counting the first bullet
+	float flAfterburnPerBullet = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT( flAfterburnPerBullet, minigun_afterburn_per_bullet );
+	if ( flAfterburnPerBullet > 0.f )
+	{
+		return Max( TF_MINIGUN_MIN_AFTERBURN - flAfterburnPerBullet, 0.f );
+	}
+
 	int nRingOfFireWhileAiming = 0;
 	CALL_ATTRIB_HOOK_INT( nRingOfFireWhileAiming, ring_of_fire_while_aiming );
 	if ( nRingOfFireWhileAiming != 0 )
@@ -682,6 +693,54 @@ float CTFMinigun::GetInitialAfterburnDuration() const
 	}
 
 	return BaseClass::GetInitialAfterburnDuration();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Note who each bullet of the current shot hits
+//-----------------------------------------------------------------------------
+void CTFMinigun::OnBulletHit( CBaseEntity *pTarget )
+{
+	CTFPlayer *pVictim = ToTFPlayer( pTarget );
+	if ( pVictim )
+	{
+		m_BulletHitPlayers.AddToTail( pVictim );
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Fire a shot, then ignite enemies with afterburn for each bullet that hit them
+//-----------------------------------------------------------------------------
+void CTFMinigun::FireBullet( CTFPlayer *pPlayer )
+{
+	m_BulletHitPlayers.RemoveAll();
+
+	BaseClass::FireBullet( pPlayer );
+
+	float flAfterburnPerBullet = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT( flAfterburnPerBullet, minigun_afterburn_per_bullet );
+	if ( flAfterburnPerBullet <= 0.f )
+		return;
+
+	while ( m_BulletHitPlayers.Count() )
+	{
+		CTFPlayer *pVictim = m_BulletHitPlayers[0].Get();
+
+		// Count and drop every hit on this player
+		int nHits = 0;
+		FOR_EACH_VEC_BACK( m_BulletHitPlayers, i )
+		{
+			if ( m_BulletHitPlayers[i].Get() == pVictim )
+			{
+				nHits++;
+				m_BulletHitPlayers.Remove( i );
+			}
+		}
+
+		if ( !pVictim || !pVictim->IsAlive() || InSameTeam( pVictim ) || pVictim->m_Shared.IsInvulnerable() || pVictim->GetWaterLevel() >= WL_Waist )
+			continue;
+
+		pVictim->m_Shared.Burn( pPlayer, this, flAfterburnPerBullet * nHits );
+	}
 }
 #endif // GAME_DLL
 
@@ -839,6 +898,21 @@ void CTFMinigun::WindDown( void )
 
 	SendWeaponAnim( ACT_MP_ATTACK_STAND_POSTFIRE );
 
+	// The spin down lasts as long as the wind down animation, which holds off holstering
+	float flSpinDownTime = 1.f;
+	CALL_ATTRIB_HOOK_FLOAT( flSpinDownTime, mult_minigun_spindown_time );
+	if ( flSpinDownTime != 1.f )
+	{
+		float flPlaybackRate = 1.f / Max( flSpinDownTime, 0.00001f );
+		for ( int i = 0; i < MAX_VIEWMODELS; i++ )
+		{
+			if ( pPlayer->GetViewModel( i ) )
+			{
+				pPlayer->GetViewModel( i )->SetPlaybackRate( flPlaybackRate );
+			}
+		}
+	}
+
 #ifdef CLIENT_DLL
 	if ( !HasSpinSounds() && m_iWeaponState == AC_STATE_FIRING )
 	{
@@ -966,26 +1040,16 @@ void CTFMinigun::HandleFireOnEmpty( void )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Spread is wider until we've been spun up for a moment
 //-----------------------------------------------------------------------------
-float CTFMinigun::GetProjectileDamage( void )
+float CTFMinigun::GetSpinUpSpreadMult( void )
 {
-	float flDamage = BaseClass::GetProjectileDamage();
-
 	// How long have we been spun up - sans the min period required to fire
 	float flPreFireWindUp = GetWindUpDuration() - TF_MINIGUN_SPINUP_TIME;
 	float flSpinTime = Max( flPreFireWindUp, GetFiringDuration() );
-	// DevMsg( "PreFireTime: %.2f\n", flPreFireWindUp );
 
-	if ( flSpinTime < TF_MINIGUN_PENALTY_PERIOD )
-	{
-		float flMod = 1.f;
-		flMod = RemapValClamped( flSpinTime, 0.2f, TF_MINIGUN_PENALTY_PERIOD, 0.5f, 1.f );
-		flDamage *= flMod;
-		//DevMsg( "DmgMod: %.2f\n", flMod );
-	}
-	
-	return flDamage;
+	const float flMaxSpread = 1.5f;
+	return RemapValClamped( flSpinTime, 0.f, TF_MINIGUN_PENALTY_PERIOD, flMaxSpread, 1.f );
 }
 
 //-----------------------------------------------------------------------------
@@ -993,24 +1057,18 @@ float CTFMinigun::GetProjectileDamage( void )
 //-----------------------------------------------------------------------------
 float CTFMinigun::GetWeaponSpread( void )
 {
-	float flSpread = BaseClass::GetWeaponSpread();
-
-	// How long have we been spun up - sans the min period required to fire
-	float flPreFireWindUp = GetWindUpDuration() - TF_MINIGUN_SPINUP_TIME;
-	float flSpinTime = Max( flPreFireWindUp, GetFiringDuration() );
-	//DevMsg( "PreFireTime: %.2f\n", flPreFireWindUp );
-
-	if ( flSpinTime < TF_MINIGUN_PENALTY_PERIOD )
-	{
-		const float flMaxSpread = 1.5f;
-		float flMod = RemapValClamped( flSpinTime, 0.f, TF_MINIGUN_PENALTY_PERIOD, flMaxSpread, 1.f );
-		//DevMsg( "SpreadMod: %.2f\n", flMod );
-
-		flSpread *= flMod;
-	}
-	
-	return flSpread;
+	return BaseClass::GetWeaponSpread() * GetSpinUpSpreadMult();
 }
+
+#ifdef CLIENT_DLL
+//-----------------------------------------------------------------------------
+// Purpose: The crosshair shrinks as the spread tightens while spun up
+//-----------------------------------------------------------------------------
+void CTFMinigun::GetWeaponCrosshairScale( float &flScale )
+{
+	flScale = GetSpinUpSpreadMult();
+}
+#endif
 
 
 #ifdef CLIENT_DLL

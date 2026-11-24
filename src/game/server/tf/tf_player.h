@@ -1524,6 +1524,7 @@ private:
 
 	float m_flLastRuneChargeUpdate;
 	float m_flLastDamageResistSoundTime;
+	float m_flHealthGainRemainder;		// Fraction of health kept back by mult_health_gain
 
 	void UpdateCustomAttributes();
 	void RemoveAllCustomAttributes();

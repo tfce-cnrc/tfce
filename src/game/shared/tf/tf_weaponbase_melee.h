@@ -91,6 +91,9 @@ protected:
 
 #ifdef GAME_DLL
 	CUtlVector< CHandle< CTFPlayer > > m_potentialVictimVector;
+
+	// Last enemy hit while an attack button has stayed held, for crit_on_consecutive_hit
+	CHandle< CTFPlayer > m_hConsecutiveHitTarget;
 #endif
 
 private:

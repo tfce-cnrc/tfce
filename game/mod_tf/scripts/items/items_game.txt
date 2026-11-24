@@ -1394,6 +1394,7 @@
 				"DontDrop"	"1"
 				"Damage"	"90"
 				"TimeFireDelay"	"1.05"
+				"SmackDelay"	"0.3"
 				"TimeIdle"	"5.0"
 				"primary_ammo"	"None"
 				"secondary_ammo"	"None"
@@ -5541,10 +5542,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 0 -10"
-				"mult_player_movespeed_active"	"1.3"
-				"mod_maxhealth_drain_rate"		"10.0"
 				"lunchbox adds minicrits"	"2"
-				"single wep holster time increased"	"1.5"
+				"move speed bonus while active"	"0.3"
+				"damage penalty"	"0.75"
+				"self mark for death"	"3"
+				"slow self on holster"	"2"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -7273,11 +7275,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -9"
-				"slow enemy on hit"	"1.0"
-				"damage penalty"	"0.75"
-				"minigun spinup time increased"	"1.3"
 				"lunchbox adds minicrits"	"1"
-				"spunup_damage_resistance"	"0.80"
+				"bullets per shot bonus"	"0.75"
+				"fire rate penalty"	"1.2"
+				"minigun spindown time decreased"	"0.6"
 			}
 			"visuals"
 			{
@@ -10337,10 +10338,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -11"
-				"provide on active"	"1"
-				"reduced_healing_from_medics"	"0.3"
 				"damage bonus"	"1.2"
 				"heal on kill"	"50"
+				"health gain penalty"	"0.7"
 			}
 			"visuals"
 			{
@@ -10406,9 +10406,9 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"damage bonus"	"1.20"
-				"minigun spinup time increased"	"1.5"
-				"aiming movespeed decreased"	"0.4"
-				"spunup_damage_resistance"	"0.80"
+				"minigun spinup time increased"	"1.3"
+				"minigun spindown time increased"	"1.3"
+				"spun up move speed penalty"	"-0.2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"brass_beast"
@@ -10692,11 +10692,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"mult_patient_overheal_penalty_active"	"0.6"
-				"mult_health_fromhealers_penalty_active""0.6"
-				"dmg from ranged reduced"	"0.6"
-				"dmg from melee increased"	"2.0"
+				"dmg from ranged reduced"	"0.7"
+				"dmg from melee increased"	"1.8"
 				"single wep holster time increased"	"2.0"
+				"single wep deploy time increased"	"2.0"
+				"melee attack delay increased"	"1.3"
 			}	
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -11645,10 +11645,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -9"
-				"minigun spinup time decreased"	"0.8"
 				"minigun no spin sounds"	"1"
-				"fire rate penalty"	"1.2"
-				"weapon spread bonus"	"0.8"
+				"weapon spread bonus"	"0.7"
+				"bullets per shot bonus"	"0.5"
+				"damage bonus"	"1.2"
+				"minigun spinup time decreased"	"0.7"
+				"spun up move speed bonus"	"0.2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"tomislav"
@@ -11758,10 +11760,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 0 -8"
-				"mult_player_movespeed_active"	"1.15"
-				"damage penalty"	"0.4"
-				"fire rate bonus"	"0.6"
-				"speed_boost_on_hit"	"3"
+				"damage penalty"	"0.3"
+				"fire rate bonus"	"0.4"
+				"provide on active"	"1"
+				"melee attack delay decreased"	"0.5"
+				"move speed bonus while active"	"0.15"
+				"dmg taken increased"	"1.2"
 			}
 			"visuals"
 			{
@@ -13462,10 +13466,11 @@
 			{
 				"min_viewmodel_offset"		"10 0 -10"
 				"crit forces victim to laugh"	"1"
-				"crit from behind"	"1"
 				"crit does no damage"	"1"
-				"tickle enemies wielding same weapon"	"1"
 				"special taunt"	"1"
+				"damage penalty"	"0.2"
+				"fire rate bonus"	"0.8"
+				"crit on consecutive hit"	"1"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -14030,9 +14035,11 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"ring of fire while aiming"	"12"
-				"uses ammo while aiming"	"4"
-				"damage penalty"	"0.9"
-				"damage bonus vs burning"	"1.25"
+				"uses ammo while aiming"	"1"
+				"damage penalty"	"0.6"
+				"bullets per shot bonus"	"1.5"
+				"spread penalty"	"1.3"
+				"minigun afterburn per bullet"	"0.4"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"inspect_panel_dist" "88"
@@ -42885,6 +42892,116 @@
 			"name"	"quiet unstealth"
 			"attribute_class"	"set_quiet_unstealth"
 			"description_string"	"#Attrib_QuietUnstealth"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4025"
+		{
+			"name"	"melee attack delay increased"
+			"attribute_class"	"mult_melee_smack_delay"
+			"description_string"	"#Attrib_MeleeAttackDelayIncreased"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4026"
+		{
+			"name"	"melee attack delay decreased"
+			"attribute_class"	"mult_melee_smack_delay"
+			"description_string"	"#Attrib_MeleeAttackDelayDecreased"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4027"
+		{
+			"name"	"move speed bonus while active"
+			"attribute_class"	"add_player_movespeed_active"
+			"description_string"	"#Attrib_MoveSpeedBonusWhileActive"
+			"description_format"	"value_is_additive_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4028"
+		{
+			"name"	"spun up move speed bonus"
+			"attribute_class"	"add_player_aiming_movespeed"
+			"description_string"	"#Attrib_SpunUpMoveSpeedBonus"
+			"description_format"	"value_is_additive_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4029"
+		{
+			"name"	"spun up move speed penalty"
+			"attribute_class"	"add_player_aiming_movespeed"
+			"description_string"	"#Attrib_SpunUpMoveSpeedPenalty"
+			"description_format"	"value_is_additive_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4030"
+		{
+			"name"	"minigun spindown time decreased"
+			"attribute_class"	"mult_minigun_spindown_time"
+			"description_string"	"#Attrib_MinigunSpindownTimeDecreased"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4031"
+		{
+			"name"	"minigun spindown time increased"
+			"attribute_class"	"mult_minigun_spindown_time"
+			"description_string"	"#Attrib_MinigunSpindownTimeIncreased"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4032"
+		{
+			"name"	"crit on consecutive hit"
+			"attribute_class"	"crit_on_consecutive_hit"
+			"description_string"	"#Attrib_CritOnConsecutiveHit"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4033"
+		{
+			"name"	"health gain penalty"
+			"attribute_class"	"mult_health_gain"
+			"description_string"	"#Attrib_HealthGainPenalty"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4034"
+		{
+			"name"	"slow self on holster"
+			"attribute_class"	"slow_self_on_holster"
+			"description_string"	"#Attrib_SlowSelfOnHolster"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4035"
+		{
+			"name"	"minigun afterburn per bullet"
+			"attribute_class"	"minigun_afterburn_per_bullet"
+			"description_string"	"#Attrib_MinigunAfterburnPerBullet"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"positive"
