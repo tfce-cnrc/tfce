@@ -565,6 +565,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	virtual float	GetInitialAfterburnDuration() const { return 0.f; }
 	virtual float	GetAfterburnRateOnHit() const { return 0.f; }
+	virtual void	OnBulletHit( CBaseEntity *pTarget ) {}	// Each bullet that hits something, before damage is applied
 
 // Client specific.
 #else

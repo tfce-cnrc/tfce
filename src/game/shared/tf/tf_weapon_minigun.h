@@ -74,9 +74,12 @@ public:
 	virtual bool	Lower( void );
 	virtual void	HandleFireOnEmpty( void );
 	virtual void	WeaponReset( void );
-	virtual float	GetProjectileDamage( void );
 	virtual bool	ShouldDoMuzzleFlash( void ) { return false; }
 	virtual float	GetWeaponSpread( void );
+	float			GetSpinUpSpreadMult( void );
+#ifdef CLIENT_DLL
+	virtual void	GetWeaponCrosshairScale( float &flScale ) OVERRIDE;
+#endif
 
 	virtual void	FireGameEvent( IGameEvent *event );
 
@@ -107,6 +110,8 @@ public:
 #ifdef GAME_DLL
 	virtual CDmgAccumulator	*GetDmgAccumulator( void ) { return &m_Accumulator; }
 	virtual float GetInitialAfterburnDuration() const OVERRIDE;
+	virtual void FireBullet( CTFPlayer *pPlayer ) OVERRIDE;
+	virtual void OnBulletHit( CBaseEntity *pTarget ) OVERRIDE;
 #endif // GAME_DLL
 
 #ifdef CLIENT_DLL
@@ -122,6 +127,9 @@ private:
 
 #ifdef GAME_DLL
 	CDmgAccumulator m_Accumulator;
+
+	// Players hit by each bullet of the current shot, for minigun_afterburn_per_bullet
+	CUtlVector< CHandle< CTFPlayer > > m_BulletHitPlayers;
 #endif // GAME_DLL
 
 #ifdef CLIENT_DLL

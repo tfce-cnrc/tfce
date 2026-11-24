@@ -401,7 +401,7 @@ void CTFLunchBox::ApplyBiteEffects( CTFPlayer *pPlayer )
 	}
 	else if ( nLunchBoxType == LUNCHBOX_ADDS_MINICRITS )
 	{
-		static const float s_fSteakSandwichDuration = 16.0f;
+		static const float s_fSteakSandwichDuration = 20.0f;
 
 		// Steak sandvich.
 		pPlayer->m_Shared.AddCond( TF_COND_ENERGY_BUFF, s_fSteakSandwichDuration );
