@@ -206,6 +206,13 @@ void CTFPipebombLauncher::PrimaryAttack( void )
 		// save that we had the attack button down
 		m_flChargeBeginTime = gpGlobals->curtime;
 
+		// Launchers that can't be charged fire as soon as the attack starts
+		if ( !CanCharge() )
+		{
+			LaunchGrenade();
+			return;
+		}
+
 		SendWeaponAnim( ACT_VM_PULLBACK );
 
 #ifdef CLIENT_DLL
@@ -548,9 +555,9 @@ bool CTFPipebombLauncher::DetonateRemotePipebombs( bool bFizzle )
 
 			if ( bFizzle == false )
 			{
-				if ( ( gpGlobals->curtime - pTemp->m_flCreationTime ) < pTemp->GetLiveTime() )
+				if ( !pTemp->IsArmed() )
 				{
-					if ( pTemp->GetLiveTime() <= 0.5f )
+					if ( pTemp->GetLiveTime() <= 0.5f && !pTemp->RequiresSurfaceToArm() )
 					{
 						pTemp->SetDetonateOnPulse( true );
 					}
@@ -597,7 +604,7 @@ bool CTFPipebombLauncher::ModifyPipebombsInView( int iEffect )
 		AngleVectors( pPlayer->EyeAngles(), &vecPlayerForward, NULL, NULL );
 		vecPlayerForward.NormalizeInPlace();
 
-		bool bArmed = ( ( gpGlobals->curtime - pTemp->m_flCreationTime ) > pTemp->GetLiveTime() );
+		bool bArmed = pTemp->IsArmed();
 		float flDist = pPlayer->GetAbsOrigin().DistTo( pTemp->GetAbsOrigin() );
 		float flDot = DotProduct( vecToTarget, vecPlayerForward );
 
