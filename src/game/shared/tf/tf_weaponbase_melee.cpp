@@ -8,6 +8,7 @@
 #include "tf_weaponbase_melee.h"
 #include "effect_dispatch_data.h"
 #include "tf_gamerules.h"
+#include "in_buttons.h"
 
 // Server specific.
 #if !defined( CLIENT_DLL )
@@ -52,6 +53,9 @@ ConVar tf_meleeattackforcescale( "tf_meleeattackforcescale", "80.0", FCVAR_CHEAT
 #ifdef _DEBUG
 extern ConVar tf_weapon_criticals_force_random;
 #endif // _DEBUG
+
+// Movement slow from slow_self_on_holster, the same as the Sandman's
+#define TF_MELEE_HOLSTER_SLOW_AMOUNT	0.5f
 
 //=============================================================================
 //
@@ -151,7 +155,20 @@ bool CTFWeaponBaseMelee::Holster( CBaseCombatWeapon *pSwitchingTo )
 		{
 			pPlayer->m_Shared.AddCond( TF_COND_MARKEDFORDEATH_SILENT, iSelfMark );
 		}
+
+#ifdef GAME_DLL
+		float flSelfSlowTime = 0.f;
+		CALL_ATTRIB_HOOK_FLOAT( flSelfSlowTime, slow_self_on_holster );
+		if ( flSelfSlowTime > 0.f )
+		{
+			pPlayer->m_Shared.StunPlayer( flSelfSlowTime, TF_MELEE_HOLSTER_SLOW_AMOUNT, TF_STUN_MOVEMENT );
+		}
+#endif
 	}
+
+#ifdef GAME_DLL
+	m_hConsecutiveHitTarget = NULL;
+#endif
 
 	return BaseClass::Holster( pSwitchingTo );
 }
@@ -368,6 +385,15 @@ void CTFWeaponBaseMelee::ItemPreFrame( void )
 //-----------------------------------------------------------------------------
 void CTFWeaponBaseMelee::ItemPostFrame()
 {
+#ifdef GAME_DLL
+	// Releasing both attack buttons ends a consecutive hit streak
+	CTFPlayer *pOwner = GetTFPlayerOwner();
+	if ( pOwner && !( pOwner->m_nButtons & ( IN_ATTACK | IN_ATTACK2 ) ) )
+	{
+		m_hConsecutiveHitTarget = NULL;
+	}
+#endif
+
 	// Check for smack.
 	if ( m_flSmackTime > 0.0f && gpGlobals->curtime > m_flSmackTime )
 	{
@@ -731,6 +757,9 @@ void CTFWeaponBaseMelee::Smack( void )
 		bool bIsCleanMiss = true;
 
 #ifdef GAME_DLL
+		// A miss ends a consecutive hit streak
+		m_hConsecutiveHitTarget = NULL;
+
 		for( int i=0; i<m_potentialVictimVector.Count(); ++i )
 		{
 			if ( m_potentialVictimVector[i] != NULL && m_potentialVictimVector[i]->IsAlive() )
@@ -759,7 +788,9 @@ void CTFWeaponBaseMelee::Smack( void )
 
 float CTFWeaponBaseMelee::GetSmackTime( int iWeaponMode )
 {
-	return gpGlobals->curtime + m_pWeaponInfo->GetWeaponData( iWeaponMode ).m_flSmackDelay;
+	float flSmackDelay = m_pWeaponInfo->GetWeaponData( iWeaponMode ).m_flSmackDelay;
+	CALL_ATTRIB_HOOK_FLOAT( flSmackDelay, mult_melee_smack_delay );
+	return gpGlobals->curtime + flSmackDelay;
 }
 
 void CTFWeaponBaseMelee::DoMeleeDamage( CBaseEntity* ent, trace_t& trace )
@@ -797,6 +828,30 @@ void CTFWeaponBaseMelee::DoMeleeDamage( CBaseEntity* ent, trace_t& trace, float 
 		if ( DotProduct( toEnt, entForward ) > 0.7071f )
 		{
 			iDmgType |= DMG_CRITICAL;
+		}
+	}
+
+	// The second hit in a row on the same enemy crits, as long as an attack button stays held
+	int iCritOnConsecutiveHit = 0;
+	CALL_ATTRIB_HOOK_INT( iCritOnConsecutiveHit, crit_on_consecutive_hit );
+	if ( iCritOnConsecutiveHit > 0 )
+	{
+		CTFPlayer *pVictim = ToTFPlayer( ent );
+		if ( pVictim && pVictim != pPlayer && pVictim->GetTeamNumber() != pPlayer->GetTeamNumber() )
+		{
+			if ( m_hConsecutiveHitTarget == pVictim )
+			{
+				iDmgType |= DMG_CRITICAL;
+				m_hConsecutiveHitTarget = NULL;
+			}
+			else
+			{
+				m_hConsecutiveHitTarget = pVictim;
+			}
+		}
+		else
+		{
+			m_hConsecutiveHitTarget = NULL;
 		}
 	}
 
@@ -855,7 +910,8 @@ void CTFWeaponBaseMelee::DoMeleeDamage( CBaseEntity* ent, trace_t& trace, float 
 		{
 			CTFPlayer *pVictimPlayer = ToTFPlayer( ent );
 
-			if ( pVictimPlayer && pVictimPlayer->CanBeForcedToLaugh() && ( pPlayer->GetTeamNumber() != pVictimPlayer->GetTeamNumber() ) )
+			// Only grounded victims can be forced to laugh
+			if ( pVictimPlayer && pVictimPlayer->CanBeForcedToLaugh() && ( pVictimPlayer->GetFlags() & FL_ONGROUND ) && ( pPlayer->GetTeamNumber() != pVictimPlayer->GetTeamNumber() ) )
 			{
 				// force victim to laugh!
 				pVictimPlayer->Taunt( TAUNT_MISC_ITEM, MP_CONCEPT_TAUNT_LAUGH );

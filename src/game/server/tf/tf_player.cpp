@@ -999,6 +999,7 @@ CTFPlayer::CTFPlayer()
 
 	m_nPrevRoundTeamNum = TEAM_UNASSIGNED;
 	m_flLastDamageResistSoundTime = -1.f;
+	m_flHealthGainRemainder = 0.f;
 	m_hLastDamageDoneEntity = NULL;
 	
 	m_mapCustomAttributes.SetLessFunc( UtlStringCaseInsensitiveLessFunc );
@@ -7661,6 +7662,17 @@ int CTFPlayer::TakeHealth( float flHealth, int bitsDamageType )
 		float flHealingBonus = 1.f;
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flHealingBonus, mult_healing_received );
 		flHealth *= flHealingBonus;
+	}
+
+	// Some items scale health from every source. Keep the fraction so small heals add up.
+	float flHealthGainMult = 1.f;
+	CALL_ATTRIB_HOOK_FLOAT( flHealthGainMult, mult_health_gain );
+	if ( flHealthGainMult != 1.f && flHealth > 0.f )
+	{
+		flHealth = flHealth * flHealthGainMult + m_flHealthGainRemainder;
+		float flWholeHealth = floorf( flHealth );
+		m_flHealthGainRemainder = flHealth - flWholeHealth;
+		flHealth = flWholeHealth;
 	}
 
 	// Medigun healing and player/class regen use an accumulator, so they've already factored in debuffs.

@@ -215,6 +215,8 @@ extern ConVar mp_developer;
 #define TF_SPY_CLOAKED_AFTERBURN_MULT		0.5f	// Cloaked Spies take this much of the afterburn they're given
 #define TF_SPY_STEALTH_BURN_REVEAL_TIME		5.f		// Uncloaked equivalent afterburn that reveals a cloaked Spy
 #define TF_TIMED_SPEED_BONUS				1.2f
+#define TF_MOVESPEED_PERCENT_HU				300.f	// Movement speed that a +100% movement speed bonus adds
+#define TF_HEAVY_ENERGY_BUFF_SPEED_BONUS	0.3f	// Movement speed bonus while Heavy's energy buff lasts, as a fraction of TF_MOVESPEED_PERCENT_HU
 #define TF_SPY_QUIET_CLOAK_VOLUME			0.4f	// Volume of the cloak sound for items with a quieter decloak
 #define TF_SPY_STEALTH_BLINKSCALE  0.85f
 
@@ -10084,6 +10086,12 @@ void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, 
 				CalculateBulletDamageForce( &dmgInfo, info.m_iAmmoType, info.m_vecDirShooting, pTraceToUse->endpos, 1.0 );
 				dmgInfo.SetPlayerPenetrationCount( iPenetratedPlayerCount );
 				pTarget->DispatchTraceAttack( dmgInfo, info.m_vecDirShooting, pTraceToUse, GetActiveWeapon() ? GetActiveWeapon()->GetDmgAccumulator() : NULL );
+#ifdef GAME_DLL
+				if ( pWpn )
+				{
+					pWpn->OnBulletHit( pTarget );
+				}
+#endif
 
 				const bool bIsPenetratingPlayer = pTargetPlayer != NULL;
 				if ( bIsPenetratingPlayer )
@@ -10126,6 +10134,12 @@ void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, 
 			ModifyDamageInfo( &dmgInfo, trace.m_pEnt );
 			CalculateBulletDamageForce( &dmgInfo, info.m_iAmmoType, info.m_vecDirShooting, trace.endpos, 1.0 );
 			trace.m_pEnt->DispatchTraceAttack( dmgInfo, info.m_vecDirShooting, &trace );
+#ifdef GAME_DLL
+			if ( pWpn )
+			{
+				pWpn->OnBulletHit( trace.m_pEnt );
+			}
+#endif
 			if ( trace.m_pEnt->IsPlayer() && OnOpposingTFTeams( GetTeamNumber(), trace.m_pEnt->GetTeamNumber() ) )
 			{
 				iEnemyPlayersHit++;
@@ -10554,6 +10568,11 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 				}
 			}
 			
+			// Some items add to the aiming speed, as a fraction of TF_MOVESPEED_PERCENT_HU
+			float flAimSpeedBonus = 0.f;
+			CALL_ATTRIB_HOOK_FLOAT( flAimSpeedBonus, add_player_aiming_movespeed );
+			flAimMax = Max( flAimMax + flAimSpeedBonus * TF_MOVESPEED_PERCENT_HU, 0.f );
+
 			CALL_ATTRIB_HOOK_FLOAT( flAimMax, mult_player_aiming_movespeed );
 			maxfbspeed = MIN( maxfbspeed, flAimMax );
 		}
@@ -10711,18 +10730,22 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 		maxfbspeed *= flItemSpeedMod;
 	}
 
+	// Some items add speed while active, as a fraction of TF_MOVESPEED_PERCENT_HU
+	float flItemSpeedBonus = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flItemSpeedBonus, add_player_movespeed_active );
+	if ( flItemSpeedBonus != 0.f )
+	{
+		maxfbspeed = Max( maxfbspeed + flItemSpeedBonus * TF_MOVESPEED_PERCENT_HU, 1.f );
+	}
+
 	// If we're a heavy with berzerker mode...
 	if ( playerclass == TF_CLASS_HEAVYWEAPONS )
 	{
-		float heavy_max_speed = default_speed * 1.35f;
 		if ( m_Shared.InCond( TF_COND_ENERGY_BUFF ) )
 		{
-			maxfbspeed *= 1.3f;
-			if ( maxfbspeed > heavy_max_speed )
-			{
-				// Prevent other speed modifiers like GRU from making berzerker mode too fast.
-				maxfbspeed = heavy_max_speed;
-			}
+			// Prevent other speed modifiers like GRU from making berzerker mode too fast.
+			float flBuffSpeed = TF_HEAVY_ENERGY_BUFF_SPEED_BONUS * TF_MOVESPEED_PERCENT_HU;
+			maxfbspeed = Min( maxfbspeed + flBuffSpeed, default_speed + flBuffSpeed );
 		}
 	}
 
