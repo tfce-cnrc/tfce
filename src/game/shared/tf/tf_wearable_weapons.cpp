@@ -213,13 +213,6 @@ float CTFWearableDemoShield::CalculateChargeDamage( float flCurrentChargeMeter )
 	if ( !pOwner )
 		return flImpactDamage;
 
-	// Cap at 5 decapitations for dmg bonus
-	int iDecaps = Min( pOwner->m_Shared.GetDecapitations(), 5 );
-	if ( iDecaps > 0 )
-	{
-		flImpactDamage *= (1.0f + iDecaps * 0.1f );
-	}
-
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pOwner, flImpactDamage, charge_impact_damage );
 
 	return flImpactDamage;

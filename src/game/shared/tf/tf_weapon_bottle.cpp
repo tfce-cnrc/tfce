@@ -83,9 +83,11 @@ void RecvProxy_Detonated( const CRecvProxyData *pData, void *pStruct, void *pOut
 
 BEGIN_NETWORK_TABLE( CTFStickBomb, DT_TFWeaponStickBomb )
 #if defined( CLIENT_DLL )
-	RecvPropInt( RECVINFO( m_iDetonated ), 0, RecvProxy_Detonated )
+	RecvPropInt( RECVINFO( m_iDetonated ), 0, RecvProxy_Detonated ),
+	RecvPropTime( RECVINFO( m_flExplosiveReadyTime ) ),
 #else
-	SendPropInt( SENDINFO( m_iDetonated ), 1, SPROP_UNSIGNED )
+	SendPropInt( SENDINFO( m_iDetonated ), 1, SPROP_UNSIGNED ),
+	SendPropTime( SENDINFO( m_flExplosiveReadyTime ) ),
 #endif
 END_NETWORK_TABLE()
 
@@ -97,6 +99,7 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_stickbomb );
 
 #define TF_WEAPON_STICKBOMB_NORMAL_MODEL	"models/workshop/weapons/c_models/c_caber/c_caber.mdl"
 #define TF_WEAPON_STICKBOMB_BROKEN_MODEL	"models/workshop/weapons/c_models/c_caber/c_caber_exploded.mdl"
+#define TF_WEAPON_STICKBOMB_EXPLOSION_DAMAGE	65.f
 
 //=============================================================================
 
@@ -207,6 +210,7 @@ CTFStickBomb::CTFStickBomb()
 : CTFBreakableMelee()
 {
 	m_iDetonated = 0;
+	m_flExplosiveReadyTime = 0.f;
 }
 
 void CTFStickBomb::Precache( void )
@@ -221,12 +225,15 @@ void CTFStickBomb::Smack( void )
 {
 	CTFWeaponBaseMelee::Smack();
 
-	// Stick bombs detonate once, on impact.
+	// Stick bombs detonate on impact, then recharge
 	if ( m_iDetonated == 0 && ConnectedHit() )
 	{
 		m_iDetonated = 1;
 		m_bBroken = true;
 		SwitchBodyGroups();
+
+		float flRechargeTime = GetExplosiveRechargeTime();
+		m_flExplosiveReadyTime = ( flRechargeTime > 0.f ) ? gpGlobals->curtime + flRechargeTime : 0.f;
 
 #ifdef GAME_DLL
 		CTFPlayer *pTFPlayer = ToTFPlayer( GetOwner() );
@@ -259,7 +266,7 @@ void CTFStickBomb::Smack( void )
 			if ( IsCurrentAttackACrit() )
 				dmgType |= DMG_CRITICAL;
 
-			float flDamage = 75.0f;
+			float flDamage = TF_WEAPON_STICKBOMB_EXPLOSION_DAMAGE;
 			CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg );
 
 			CTakeDamageInfo info( pTFPlayer, pTFPlayer, this, explosion, explosion, flDamage, dmgType, TF_DMG_CUSTOM_STICKBOMB_EXPLOSION, &explosion );
@@ -279,6 +286,7 @@ void CTFStickBomb::WeaponReset( void )
 	BaseClass::WeaponReset();
 
 	m_iDetonated = 0;
+	m_flExplosiveReadyTime = 0.f;
 
 	SwitchBodyGroups();
 }
@@ -288,6 +296,7 @@ void CTFStickBomb::WeaponRegenerate( void )
 	BaseClass::WeaponRegenerate();
 
 	m_iDetonated = 0;
+	m_flExplosiveReadyTime = 0.f;
 
 	SetContextThink( &CTFStickBomb::SwitchBodyGroups, gpGlobals->curtime + 0.01f, "SwitchBodyGroups" );
 }
@@ -339,6 +348,78 @@ int CTFStickBomb::GetWorldModelIndex( void )
 	}
 }
 #endif
+
+//-----------------------------------------------------------------------------
+// Purpose: Hits while the explosive is recharging deal less damage
+//-----------------------------------------------------------------------------
+float CTFStickBomb::GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage )
+{
+	float flDamage = BaseClass::GetMeleeDamage( pTarget, piDamageType, piCustomDamage );
+
+	if ( m_iDetonated )
+	{
+		CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg_stickbomb_unready );
+	}
+
+	return flDamage;
+}
+
+float CTFStickBomb::GetExplosiveRechargeTime( void )
+{
+	float flRechargeTime = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT( flRechargeTime, stickbomb_recharge_time );
+	return flRechargeTime;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Makes the explosive ready again once it has recharged
+//-----------------------------------------------------------------------------
+void CTFStickBomb::CheckExplosiveRecharge( void )
+{
+#ifdef GAME_DLL
+	if ( m_iDetonated && m_flExplosiveReadyTime > 0.f && gpGlobals->curtime >= m_flExplosiveReadyTime )
+	{
+		m_iDetonated = 0;
+		m_flExplosiveReadyTime = 0.f;
+		m_bBroken = false;
+		SwitchBodyGroups();
+		CTFBreakableMelee::SwitchBodyGroups();
+	}
+#endif
+}
+
+void CTFStickBomb::ItemPostFrame( void )
+{
+	CheckExplosiveRecharge();
+	BaseClass::ItemPostFrame();
+}
+
+void CTFStickBomb::ItemBusyFrame( void )
+{
+	CheckExplosiveRecharge();
+	BaseClass::ItemBusyFrame();
+}
+
+void CTFStickBomb::ItemHolsterFrame( void )
+{
+	CheckExplosiveRecharge();
+	BaseClass::ItemHolsterFrame();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Recharge meter progress, from 0 to 1
+//-----------------------------------------------------------------------------
+float CTFStickBomb::GetProgress( void )
+{
+	if ( !m_iDetonated )
+		return 1.f;
+
+	float flRechargeTime = GetExplosiveRechargeTime();
+	if ( flRechargeTime <= 0.f || m_flExplosiveReadyTime <= 0.f )
+		return 0.f;
+
+	return RemapValClamped( m_flExplosiveReadyTime - gpGlobals->curtime, flRechargeTime, 0.f, 0.f, 1.f );
+}
 
 #ifdef CLIENT_DLL
 

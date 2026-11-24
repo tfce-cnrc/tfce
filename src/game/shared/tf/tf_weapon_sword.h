@@ -86,7 +86,7 @@ public:
 	virtual ~CTFSword() {}
 
 	virtual void		WeaponReset( void );
-	virtual float		GetSwordSpeedMod( void );
+	virtual float		GetSwordSpeedBonus( void );
 	virtual int			GetSwordHealthMod();
 	virtual int			GetSwingRange( void );
 	virtual void		OnDecapitation( CTFPlayer *pDeadPlayer );

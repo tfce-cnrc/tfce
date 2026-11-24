@@ -79,6 +79,8 @@ typedef struct
 ConVar hud_combattext( "hud_combattext", "1", FCVAR_USERINFO | FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX );
 ConVar hud_combattext_healing( "hud_combattext_healing", "1", FCVAR_USERINFO | FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX, "Shows health restored per-second over heal targets." );
 ConVar hud_combattext_batching( "hud_combattext_batching", "0", FCVAR_USERINFO | FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX, "If set to 1, numbers that are too close together are merged." );
+#define TF_COMBATTEXT_MERGE_WINDOW		0.1f	// Batch window for damage numbers that are always merged with the previous one
+
 ConVar hud_combattext_batching_window( "hud_combattext_batching_window", "0.2", FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX, "Maximum delay between damage events in order to batch numbers.", true, 0.1, true, 2.0 );
 ConVar hud_combattext_doesnt_block_overhead_text( "hud_combattext_doesnt_block_overhead_text", "1", FCVAR_USERINFO | FCVAR_ARCHIVE, "If set to 1, allow text like \"CRIT\" to still show over a victim's head." );
 ConVar hud_combattext_red( "hud_combattext_red", "255", FCVAR_USERINFO | FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX );
@@ -516,7 +518,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Purpose: 
 	//-----------------------------------------------------------------------------
-	void DisplayDamageFeedback( CTFPlayer *pAttacker, CBaseCombatCharacter *pVictim, int iDamage, int iHealth, bool bIsCrit )
+	void DisplayDamageFeedback( CTFPlayer *pAttacker, CBaseCombatCharacter *pVictim, int iDamage, int iHealth, bool bIsCrit, bool bMergeWithPrevious = false )
 	{
 		if ( iDamage <= 0 ) // zero value (invuln?)
 			return;
@@ -633,6 +635,12 @@ public:
 						pNewAccount->m_bWorldSpace = true;
 						pNewAccount->m_nSourceID = pVictim->entindex();
 						pNewAccount->m_flBatchWindow = hud_combattext_batching.GetBool() ? hud_combattext_batching_window.GetFloat() : 0.f;
+
+						// Some damage is shown together with the hit before it on the same target
+						if ( bMergeWithPrevious )
+						{
+							pNewAccount->m_flBatchWindow = Max( pNewAccount->m_flBatchWindow, TF_COMBATTEXT_MERGE_WINDOW );
+						}
 						pNewAccount->m_bLargeFont = bIsCrit;
 						//	V_swprintf_safe( pNewAccount->m_wzText, L" (%d)", m_nQueuedDamageEvents );
 					}
@@ -687,7 +695,12 @@ public:
 				bLargeText |= event->GetBool( "minicrit", false );
 			}
 
-			DisplayDamageFeedback( pAttacker, pVictim, iDamage, iHealth, bLargeText );
+			// Some damage is shown as one number with the hit before it: the Caber's explosion
+			// with its melee hit, and a roller's contact damage with its explosion
+			const int iCustom = event->GetInt( "custom" );
+			bool bMergeWithPrevious = ( iCustom == TF_DMG_CUSTOM_STICKBOMB_EXPLOSION || iCustom == TF_DMG_CUSTOM_GRENADE_ROLLER_CONTACT );
+
+			DisplayDamageFeedback( pAttacker, pVictim, iDamage, iHealth, bLargeText, bMergeWithPrevious );
 		}
 		else if ( FStrEq( event->GetName(), "npc_hurt" ) )
 		{

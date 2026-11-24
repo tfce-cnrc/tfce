@@ -153,6 +153,7 @@ enum
 
 #define TF_DAMAGE_CRIT_MULTIPLIER			3.0f
 #define TF_DAMAGE_MINICRIT_MULTIPLIER		1.5f
+#define TF_SHIELD_CHARGE_PROJECTILE_SPEED_MULT	1.3f	// Projectiles fired during a shield charge are faster
 
 //-----------------------------------------------------------------------------
 // TF-specific viewport panels
@@ -959,6 +960,7 @@ enum taunt_attack_t
 	TAUNTATK_ALLCLASS_GUITAR_RIFF,
 	TAUNTATK_MEDIC_HEROIC_TAUNT,
 	TAUNTATK_PYRO_GASBLAST,
+	TAUNTATK_DEMOMAN_CABER_EXPLOSION,
 
 	//
 	// INSERT NEW ITEMS HERE TO AVOID BREAKING DEMOS
@@ -1257,6 +1259,7 @@ enum ETFDmgCustom
 	TF_DMG_CUSTOM_KRAMPUS_MELEE,
 	TF_DMG_CUSTOM_KRAMPUS_RANGED,
 	TF_DMG_CUSTOM_NUTCRACKER,
+	TF_DMG_CUSTOM_GRENADE_ROLLER_CONTACT,
 	//
 	// INSERT NEW ITEMS HERE TO AVOID BREAKING DEMOS
 	//

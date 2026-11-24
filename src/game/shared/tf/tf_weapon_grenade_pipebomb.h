@@ -72,6 +72,8 @@ public:
 	virtual void	SetCustomPipebombModel() {}
 
 	virtual float	GetLiveTime( void );
+	bool			RequiresSurfaceToArm( void );
+	bool			IsArmed( void );
 	virtual float	GetDamageRadius() OVERRIDE;
 
 	void			SetDetonateOnPulse( bool bDet ) { m_bDetonateOnPulse = bDet; }

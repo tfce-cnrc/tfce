@@ -11,6 +11,7 @@
 #include "tf_weapon_jar.h"
 #include "tf_weapon_jar_gas.h"
 #include "tf_weapon_sword.h"
+#include "tf_weapon_bottle.h"
 #include "tf_weapon_buff_item.h"
 #include "tf_weapon_lunchbox.h"
 #include "tf_weapon_shotgun.h"
@@ -297,6 +298,7 @@ void CHudItemEffectMeter::CreateHudElementsForClass( C_TFPlayer* pPlayer, CUtlVe
 	}
 	case TF_CLASS_DEMOMAN:
 		DECLARE_ITEM_EFFECT_METER( CTFSword, TF_WEAPON_SWORD, false, "resource/UI/HudItemEffectMeter_Demoman.res" );
+		DECLARE_ITEM_EFFECT_METER( CTFStickBomb, TF_WEAPON_STICKBOMB, true, NULL );
 		break;
 
 	case TF_CLASS_SOLDIER:

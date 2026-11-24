@@ -1715,7 +1715,7 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"HasTeamSkins_Viewmodel"	"1"
 				"damage"	"100"
-				"DamageRadius"	"146"
+				"DamageRadius"	"180"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
 				"PunchAngle"	"3.0"
@@ -2951,8 +2951,8 @@
 				"WeaponType"	"secondary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"HasTeamSkins_Viewmodel"	"1"
-				"damage"	"120"
-				"DamageRadius"	"146"
+				"damage"	"90"
+				"DamageRadius"	"140"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
 				"PunchAngle"	"3.0"
@@ -4534,7 +4534,7 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"HasTeamSkins_Viewmodel"	"1"
 				"HasTeamSkins_Worldmodel"	"1"
-				"Damage"	"55"
+				"Damage"	"65"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
 				"primary_ammo"	"None"
@@ -5181,6 +5181,11 @@
 					"ACT_MELEE_VM_INSPECT_END"		"ACT_SPECIAL_VM_INSPECT_END"
 				}
 			}
+			"static_attrs"
+			{
+				"single wep deploy time increased"	"1.75"
+				"single wep holster time increased"	"1.75"
+			}
 		}
 
 
@@ -5293,8 +5298,8 @@
 				"mult charge turn control"	"3"
 				"max health additive bonus"	"25"
 				"allowed in medieval mode"	"1"
-				"kill refills meter"	"0.25"
-				"move speed bonus shield required"	"1.10"
+				"damage force reduction"	"0.5"
+				"move speed bonus additive"	"0.15"
 			}
 			"visuals"
 			{
@@ -5380,6 +5385,7 @@
 				"max health additive penalty"	"-25"
 				"decapitate type"	"1"
 				"special taunt"	"1"
+				"max health per head"	"15"
 			}
 			"visuals"
 			{
@@ -7835,12 +7841,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -10"				
-				"fire rate bonus"	"0.75"
 				"sticky detonate mode"	"1"
-				"stickies detonate stickies"	"1"
-				"maxammo secondary increased"	"1.5"
-				"max pipebombs increased"	"6"
-				"sticky arm time penalty"	"0.8"
+				"fire rate bonus"	"0.5"
+				"sticky arm on surface only"	"1"
+				"stickybomb no charge"	"1"
+				"blast dmg to self decreased"	"0.7"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 		}
@@ -7870,9 +7875,9 @@
 			}
 			"static_attrs"
 			{
-				"dmg taken from fire reduced"	"0.5"
-				"dmg taken from blast reduced"	"0.7"
 				"allowed in medieval mode"	"1"
+				"dmg taken from blast reduced"	"0.65"
+				"charge impact damage increased"	"1.5"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
@@ -10241,9 +10246,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"12 0 -17"				
-				"fire rate penalty"	"1.2"
-				"single wep deploy time increased"	"2.0"
 				"crit mod disabled"	"0"
+				"explosive recharge time"	"16"
+				"damage penalty while explosive unready"	"0.65"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
@@ -10281,12 +10286,13 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"clip size penalty"	"0.75"
-				"dmg bonus vs buildings"	"1.2"
-				"Projectile speed increased"	"1.25"
-				"Blast radius decreased"	"0.75"
-				"sticky air burst mode"	"2"
 				"grenade no spin"	"1"
+				"Projectile speed increased"	"1.3"
+				"dmg bonus vs buildings"	"1.25"
+				"clip size penalty"	"0.5"
+				"Blast radius decreased"	"0.7"
+				"grenade explode on world contact"	"1"
+				"splash damage penalty"	"0.6"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"loch_n_load"
@@ -11022,6 +11028,8 @@
 				"crit mod disabled"	"0"
 				"honorbound"	"1"
 				"special taunt"	"1"
+				"max health per head"	"15"
+				"move speed per head"	"0.075"
 			}
 			"model_player_per_class"
 			{
@@ -11137,14 +11145,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 -3 -10"
-				"weapon_stattrak_module_scale"			"0.455"
 				"is_a_sword"	"72"
-				"maxammo primary reduced"	"0.20"
-				"maxammo secondary reduced"	"0.20"
-				"ammo gives charge"	"1"
 				"charge meter on hit"	"0.20"
-				"crit mod disabled"	"0"
 				"special taunt"	"1"
+				"decapitate type"	"1"
+				"move speed per head"	"0.04"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"persian_persuader"
@@ -11210,11 +11215,10 @@
 			}
 			"static_attrs"
 			{
-				"charge recharge rate increased"	"1.5"
-				"charge impact damage increased"	"1.7"
-				"dmg taken from fire reduced"	"0.8"
-				"dmg taken from blast reduced"	"0.8"
 				"allowed in medieval mode"	"1"
+				"dmg taken from fire reduced"	"0.8"
+				"dmg taken from bullets reduced"	"0.8"
+				"charge recharge rate increased"	"1.35"
 			}
 			"visuals"
 			{
@@ -15291,13 +15295,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -10"				
-				"sticky arm time bonus"	"-0.2"
-				"stickybomb charge rate"	"0.3"
-				"stickybomb_charge_damage_increase"	"1.35"
-				"stickies detonate stickies"	"1"
-				"clip size penalty"	"0.5"
-				"damage penalty"	"0.85"
 				"custom projectile model"	"models/workshop/weapons/c_models/c_kingmaker_sticky/w_kingmaker_stickybomb.mdl"
+				"damage penalty"	"0.8"
+				"sticky arm time bonus"	"-0.32"
+				"stickybomb charge rate"	"0.5"
+				"clip size penalty"	"0.5"
+				"max pipebombs decreased"	"-6"
 			}
 			"visuals"
 			{
@@ -43005,6 +43008,116 @@
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4036"
+		{
+			"name"	"blast dmg to self decreased"
+			"attribute_class"	"blast_dmg_to_self"
+			"description_string"	"#Attrib_BlastDamageToSelfDecreased"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4037"
+		{
+			"name"	"sticky arm on surface only"
+			"attribute_class"	"sticky_arm_on_surface_only"
+			"description_string"	"#Attrib_StickyArmOnSurfaceOnly"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4038"
+		{
+			"name"	"stickybomb no charge"
+			"attribute_class"	"stickybomb_no_charge"
+			"description_string"	"#Attrib_StickybombNoCharge"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4039"
+		{
+			"name"	"grenade explode on world contact"
+			"attribute_class"	"grenade_explode_on_world_contact"
+			"description_string"	"#Attrib_GrenadeExplodeOnWorldContact"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4040"
+		{
+			"name"	"initial reload time decreased"
+			"attribute_class"	"mult_reload_time_start"
+			"description_string"	"#Attrib_InitialReloadTimeDecreased"
+			"description_format"	"value_is_inverted_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4041"
+		{
+			"name"	"max health per head"
+			"attribute_class"	"decapitation_health_bonus"
+			"description_string"	"#Attrib_MaxHealthPerHead"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4042"
+		{
+			"name"	"move speed per head"
+			"attribute_class"	"decapitation_move_speed_bonus"
+			"description_string"	"#Attrib_MoveSpeedPerHead"
+			"description_format"	"value_is_additive_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4043"
+		{
+			"name"	"move speed bonus additive"
+			"attribute_class"	"add_player_movespeed"
+			"description_string"	"#Attrib_MoveSpeedBonusAdditive"
+			"description_format"	"value_is_additive_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4044"
+		{
+			"name"	"explosive recharge time"
+			"attribute_class"	"stickbomb_recharge_time"
+			"description_string"	"#Attrib_ExplosiveRechargeTime"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4045"
+		{
+			"name"	"damage penalty while explosive unready"
+			"attribute_class"	"mult_dmg_stickbomb_unready"
+			"description_string"	"#Attrib_DmgPenaltyExplosiveUnready"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4046"
+		{
+			"name"	"splash damage penalty"
+			"attribute_class"	"mult_dmg_splash_indirect"
+			"description_string"	"#Attrib_SplashDamagePenalty"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
 	}

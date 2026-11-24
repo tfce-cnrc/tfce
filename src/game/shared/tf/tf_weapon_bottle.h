@@ -99,13 +99,25 @@ public:
 #ifdef CLIENT_DLL
 	virtual int			GetWorldModelIndex( void ) OVERRIDE;
 #endif
+	virtual float		GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage ) OVERRIDE;
+	virtual void		ItemPostFrame( void ) OVERRIDE;
+	virtual void		ItemBusyFrame( void ) OVERRIDE;
+	virtual void		ItemHolsterFrame( void ) OVERRIDE;
 
 	void				SetDetonated( int iVal ) { m_iDetonated = iVal; }
 	int					GetDetonated( void ) { return m_iDetonated; }
 
+	// Recharge meter
+	float				GetProgress( void );
+	const char*			GetEffectLabelText( void ) { return "#TF_Caber"; }
+
 private:
 
+	float				GetExplosiveRechargeTime( void );
+	void				CheckExplosiveRecharge( void );
+
 	CNetworkVar( int,	m_iDetonated ); // int, not bool so we can use a recv proxy
+	CNetworkVar( float,	m_flExplosiveReadyTime );	// When a detonated explosive is ready again, or 0 if it never recharges
 };
 
 #endif // TF_WEAPON_BOTTLE_H

@@ -697,6 +697,13 @@ CBaseEntity *CTFWeaponBaseGun::FirePipeBomb( CTFPlayer *pPlayer, int iPipeBombTy
 
 	float flLaunchSpeed = GetProjectileSpeed();
 	CALL_ATTRIB_HOOK_FLOAT( flLaunchSpeed, mult_projectile_range );
+
+	// Shield charges speed up projectiles fired during them
+	if ( pPlayer->m_Shared.InCond( TF_COND_SHIELD_CHARGE ) )
+	{
+		flLaunchSpeed *= TF_SHIELD_CHARGE_PROJECTILE_SPEED_MULT;
+	}
+
 	Vector vecVelocity = ( vecForward * flLaunchSpeed ) + ( vecUp * 200.0f ) + ( random->RandomFloat( -10.0f, 10.0f ) * vecRight ) +		
 		( random->RandomFloat( -10.0f, 10.0f ) * vecUp );
 

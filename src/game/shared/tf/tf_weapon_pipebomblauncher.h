@@ -18,7 +18,7 @@
 #define CTFPipebombLauncher C_TFPipebombLauncher
 #endif
 
-#define TF_PIPEBOMB_MAX_CHARGE_TIME	 4.0f
+#define TF_PIPEBOMB_MAX_CHARGE_TIME	 3.0f
 
 #define TF_DETONATE_MODE_STANDARD	0
 #define TF_DETONATE_MODE_DOT		1
@@ -70,7 +70,7 @@ public:
 
 public:
 	// ITFChargeUpWeapon
-	virtual bool CanCharge() { return true; }
+	virtual bool CanCharge() { int iNoCharge = 0; CALL_ATTRIB_HOOK_INT( iNoCharge, stickybomb_no_charge ); return iNoCharge == 0; }
 	virtual float GetChargeBeginTime( void ) { return m_flChargeBeginTime; }
 	virtual float GetChargeMaxTime( void ) { float flChargeTime = TF_PIPEBOMB_MAX_CHARGE_TIME;	CALL_ATTRIB_HOOK_FLOAT( flChargeTime, stickybomb_charge_rate )	return flChargeTime; }
 	virtual float GetChargeForceReleaseTime( void ) { return GetChargeMaxTime(); }
