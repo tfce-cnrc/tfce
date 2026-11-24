@@ -4090,6 +4090,12 @@ int CTFRadiusDamageInfo::ApplyToEntity( CBaseEntity *pEntity )
 	flAdjustedDamage = RemapValClamped( flDistanceToEntity, 0, flRadius, dmgInfo->GetDamage(), dmgInfo->GetDamage() * flFalloff );
 
 	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>(dmgInfo->GetWeapon());
+
+	// Some weapons deal less splash damage to everything but the entity they hit directly
+	if ( pWeapon && !( pInflictor && ( pEntity == pInflictor->GetEnemy() ) ) )
+	{
+		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flAdjustedDamage, mult_dmg_splash_indirect );
+	}
 	
 	// Grenades & Pipebombs do less damage to ourselves.
 	if ( pEntity == dmgInfo->GetAttacker() && pWeapon )

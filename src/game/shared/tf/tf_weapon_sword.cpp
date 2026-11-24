@@ -290,22 +290,26 @@ int	CTFSword::GetSwingRange( void )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: A speed mod that is applied even if the weapon isn't in hand.
+// Purpose: A speed bonus from heads, as a fraction of TF_MOVESPEED_PERCENT_HU, that is
+//			applied even if the weapon isn't in hand.
 //-----------------------------------------------------------------------------
-float CTFSword::GetSwordSpeedMod( void )
+float CTFSword::GetSwordSpeedBonus( void )
 {
 	if ( m_bHolstering )
-		return 1.f;
+		return 0.f;
 
 	CTFPlayer *pOwner = ToTFPlayer( GetOwner() );
 	if ( !pOwner )
-		return 0;
+		return 0.f;
 
 	if ( !CanDecapitate() )
-		return 1.f;
+		return 0.f;
+
+	float flSpeedPerHead = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT( flSpeedPerHead, decapitation_move_speed_bonus );
 
 	int iDecaps = MIN( MAX_DECAPITATIONS, pOwner->m_Shared.GetDecapitations() );
-	return 1.f + (iDecaps * 0.08f);
+	return iDecaps * flSpeedPerHead;
 }
 
 //-----------------------------------------------------------------------------
@@ -318,10 +322,13 @@ int CTFSword::GetSwordHealthMod( void )
 		return 0;
 
 	if ( !CanDecapitate() )
-		return 0.f;
+		return 0;
+
+	float flHealthPerHead = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT( flHealthPerHead, decapitation_health_bonus );
 
 	int iDecaps = MIN( MAX_DECAPITATIONS, pOwner->m_Shared.GetDecapitations() );
-	return (iDecaps * 15);
+	return RoundFloatToInt( iDecaps * flHealthPerHead );
 }
 
 //-----------------------------------------------------------------------------
@@ -347,7 +354,8 @@ void CTFSword::OnDecapitation( CTFPlayer *pDeadPlayer )
 		{
 			iDecap += pDeadPlayer->m_Shared.GetDecapitations();
 		}
-		pOwner->m_Shared.SetDecapitations( ++iDecap );
+		// Heads are capped
+		pOwner->m_Shared.SetDecapitations( MIN( MAX_DECAPITATIONS, iDecap + 1 ) );
 		pOwner->TeamFortress_SetSpeed();
 		if ( pOwner->m_Shared.GetBestOverhealDecayMult() == -1.f )
 		{

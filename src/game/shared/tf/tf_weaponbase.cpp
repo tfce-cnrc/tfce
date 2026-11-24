@@ -2050,12 +2050,12 @@ bool CTFWeaponBase::ReloadSingly( void )
 			// Play weapon and player animations.
 			if ( SendWeaponAnim( ACT_RELOAD_START ) )
 			{
-				SetReloadTimer( SequenceDuration() );
+				SetReloadTimer( SequenceDuration() * GetInitialReloadTimeScale() );
 			}
 			else
 			{
 				// Update the reload timers with script values.
-				UpdateReloadTimers( true );
+				SetReloadTimer( m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeReloadStart * GetInitialReloadTimeScale() );
 			}
 
 			// Next reload the shells.
@@ -2083,21 +2083,24 @@ bool CTFWeaponBase::ReloadSingly( void )
 
 			m_bReloadedThroughAnimEvent = false;
 
+			// The first round of a reload can be faster than the rest
+			float flRoundTimeScale = ( Clip1() == m_iReloadStartClipAmount ) ? GetInitialReloadTimeScale() : 1.f;
+
 			if ( SendWeaponAnim( ACT_VM_RELOAD ) )
 			{
 				if ( GetWeaponID() == TF_WEAPON_GRENADELAUNCHER )
 				{
-					SetReloadTimer( GetTFWpnData().m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flTimeReload );
+					SetReloadTimer( GetTFWpnData().m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flTimeReload * flRoundTimeScale );
 				}
 				else
 				{
-					SetReloadTimer( SequenceDuration() );
+					SetReloadTimer( SequenceDuration() * flRoundTimeScale );
 				}
 			}
 			else
 			{
 				// Update the reload timers.
-				UpdateReloadTimers( false );
+				SetReloadTimer( m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeReload * flRoundTimeScale );
 			}
 
 			// Play reload
@@ -2334,6 +2337,16 @@ void CTFWeaponBase::UpdateReloadTimers( bool bStart )
 	{
 		SetReloadTimer( m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flTimeReload );
 	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Scale for the start of a reload and its first round
+//-----------------------------------------------------------------------------
+float CTFWeaponBase::GetInitialReloadTimeScale( void )
+{
+	float flScale = 1.f;
+	CALL_ATTRIB_HOOK_FLOAT( flScale, mult_reload_time_start );
+	return flScale;
 }
 
 //-----------------------------------------------------------------------------

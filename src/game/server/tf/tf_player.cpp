@@ -244,6 +244,15 @@ ConVar tf_halloween_kart_stun_enabled( "tf_halloween_kart_stun_enabled", "1", FC
 
 ConVar tf_tauntcam_fov_override( "tf_tauntcam_fov_override", "0", FCVAR_CHEAT );
 
+// Ullapool Caber taunt kill
+#define TF_CABER_TAUNT_SCENE				"scenes/player/demoman/low/taunt04"	// Matches the _v1 and _v2 scenes
+#define TF_CABER_TAUNT_ATTACK_TIME			4.0f	// Seconds into the taunt that the kill zone is checked
+#define TF_CABER_TAUNT_EXPLOSION_FORWARD	56.f	// Explosion distance in front of the wielder
+#define TF_CABER_TAUNT_EXPLOSION_HEIGHT		80.f	// Explosion height above the bottom of the wielder
+#define TF_CABER_TAUNT_KILL_RADIUS			48.f	// Enemies this close to the explosion point trigger it
+#define TF_CABER_TAUNT_EXPLOSION_RADIUS		64.f
+#define TF_CABER_TAUNT_EXPLOSION_DAMAGE		1000.f	// Lethal to enemies in the explosion and to the wielder
+
 ConVar tf_nav_in_combat_range( "tf_nav_in_combat_range", "1000", FCVAR_CHEAT );
 
 ConVar tf_halloween_kart_punting_ghost_force_scale( "tf_halloween_kart_punting_ghost_force_scale", "4", FCVAR_CHEAT );
@@ -16256,6 +16265,12 @@ void CTFPlayer::Taunt( taunts_t iTauntIndex, int iTauntConcept )
 			m_flTauntAttackTime = gpGlobals->curtime + 2.55f;
 			m_iTauntAttack = TAUNTATK_DEMOMAN_BARBARIAN_SWING;
 		}
+		else if ( pActiveWeapon && pActiveWeapon->GetWeaponID() == TF_WEAPON_STICKBOMB &&
+				  !V_strnicmp( szResponse, TF_CABER_TAUNT_SCENE, V_strlen( TF_CABER_TAUNT_SCENE ) ) )
+		{
+			m_flTauntAttackTime = gpGlobals->curtime + TF_CABER_TAUNT_ATTACK_TIME;
+			m_iTauntAttack = TAUNTATK_DEMOMAN_CABER_EXPLOSION;
+		}
 	}
 	else if ( IsPlayerClass( TF_CLASS_ENGINEER ) )
 	{
@@ -16611,6 +16626,42 @@ void CTFPlayer::DoTauntAttack( void )
 		if ( tf_debug_damage.GetBool() )
 		{
 			NDebugOverlay::Box( vecCenter, -vecSize, vecSize, 0, 255, 0, 40, 10 );
+		}
+	}
+	else if ( iTauntAttack == TAUNTATK_DEMOMAN_CABER_EXPLOSION )
+	{
+		// The explosion only happens if an enemy is in the kill zone in front of the wielder
+		QAngle angYaw( 0.f, EyeAngles().y, 0.f );
+		Vector vecForward;
+		AngleVectors( angYaw, &vecForward );
+		Vector vecExplosion = GetAbsOrigin() + vecForward * TF_CABER_TAUNT_EXPLOSION_FORWARD + Vector( 0.f, 0.f, TF_CABER_TAUNT_EXPLOSION_HEIGHT );
+
+		bool bEnemyInZone = false;
+		CBaseEntity *pList[ 32 ];
+		int nCount = UTIL_EntitiesInSphere( pList, ARRAYSIZE( pList ), vecExplosion, TF_CABER_TAUNT_KILL_RADIUS, FL_CLIENT );
+		for ( int i = 0; i < nCount; i++ )
+		{
+			CTFPlayer *pVictim = ToTFPlayer( pList[i] );
+			if ( pVictim && pVictim->IsAlive() && pVictim->GetTeamNumber() > LAST_SHARED_TEAM && pVictim->GetTeamNumber() != GetTeamNumber() )
+			{
+				bEnemyInZone = true;
+				break;
+			}
+		}
+
+		if ( bEnemyInZone )
+		{
+			CPVSFilter filter( vecExplosion );
+			TE_TFExplosion( filter, 0.0f, vecExplosion, Vector( 0, 0, 1 ), TF_WEAPON_GRENADELAUNCHER, entindex(), TF_GetStockWeaponDefIndex( TF_CLASS_DEMOMAN, LOADOUT_POSITION_PRIMARY ) );
+
+			CTakeDamageInfo info( this, this, GetActiveTFWeapon(), vec3_origin, vecExplosion, TF_CABER_TAUNT_EXPLOSION_DAMAGE, DMG_BLAST, TF_DMG_CUSTOM_STICKBOMB_EXPLOSION, &vecExplosion );
+			CTFRadiusDamageInfo radiusinfo( &info, vecExplosion, TF_CABER_TAUNT_EXPLOSION_RADIUS, this );
+			TFGameRules()->RadiusDamage( radiusinfo );
+
+			// Like the Soldier's grenade taunt, the explosion also kills the wielder. This is dealt
+			// directly so it doesn't depend on distance falloff or self-damage reductions.
+			CTakeDamageInfo selfInfo( this, this, GetActiveTFWeapon(), vec3_origin, vecExplosion, TF_CABER_TAUNT_EXPLOSION_DAMAGE, DMG_BLAST | DMG_PREVENT_PHYSICS_FORCE, TF_DMG_CUSTOM_STICKBOMB_EXPLOSION, &vecExplosion );
+			TakeDamage( selfInfo );
 		}
 	}
 	else if ( iTauntAttack == TAUNTATK_SOLDIER_GRENADE_KILL )

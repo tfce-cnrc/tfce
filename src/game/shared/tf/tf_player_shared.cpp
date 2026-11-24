@@ -172,7 +172,7 @@ ConVar tf_scout_energydrink_regen_rate( "tf_scout_energydrink_regen_rate", "3.3"
 ConVar tf_scout_energydrink_consume_rate( "tf_scout_energydrink_consume_rate", "12.5", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "energy drink to use per second while boosted, from 100 max" );
 ConVar tf_scout_energydrink_activation( "tf_scout_energydrink_activation", "0.0", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "how long it takes for the energy buff to become active" );
 
-ConVar tf_demoman_charge_regen_rate( "tf_demoman_charge_regen_rate", "8.3", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "" );
+ConVar tf_demoman_charge_regen_rate( "tf_demoman_charge_regen_rate", "11.11", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "" );
 ConVar tf_demoman_charge_drain_time( "tf_demoman_charge_drain_time", "1.5", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "" );
 
 // STAGING_SPY
@@ -10627,12 +10627,20 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 		maxfbspeed *= pWeapon->GetSpeedMod();
 	}
 
+	// Some items add speed while equipped, as a fraction of TF_MOVESPEED_PERCENT_HU
+	float flPassiveSpeedBonus = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT( flPassiveSpeedBonus, add_player_movespeed );
+	if ( flPassiveSpeedBonus != 0.f )
+	{
+		maxfbspeed = Max( maxfbspeed + flPassiveSpeedBonus * TF_MOVESPEED_PERCENT_HU, 1.f );
+	}
+
 	if ( playerclass == TF_CLASS_DEMOMAN )
 	{
 		CTFSword *pSword = dynamic_cast<CTFSword*>(Weapon_OwnsThisID( TF_WEAPON_SWORD ));
 		if ( pSword )
 		{
-			maxfbspeed *= pSword->GetSwordSpeedMod();
+			maxfbspeed += pSword->GetSwordSpeedBonus() * TF_MOVESPEED_PERCENT_HU;
 		}
 
 		if ( !bIgnoreSpecialAbility && m_Shared.InCond( TF_COND_SHIELD_CHARGE ) )

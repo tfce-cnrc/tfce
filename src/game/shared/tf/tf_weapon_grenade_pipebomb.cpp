@@ -42,6 +42,9 @@
 #define TF_WEAPON_PIPEBOMB_ELASTICITY	0.45f
 
 #define TF_WEAPON_PIPEBOMB_TIMER_DMG_REDUCTION		0.6
+#define TF_WEAPON_GRENADE_ROLLER_DMG_REDUCTION		0.4		// Grenades that aren't direct hits explode for 40% damage
+#define TF_WEAPON_GRENADE_ROLLER_CONTACT_DAMAGE		20.f	// Extra damage a roller deals to the enemy it explodes on
+#define TF_WEAPON_STICKYBOMB_AIR_DET_DMG_MULT		0.7f	// Damage of stickybombs detonated before attaching to a surface
 
 extern ConVar tf_grenadelauncher_max_chargetime;
 ConVar tf_grenadelauncher_chargescale( "tf_grenadelauncher_chargescale", "1.0", FCVAR_CHEAT | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
@@ -144,18 +147,8 @@ int CTFGrenadePipebombProjectile::GetWeaponID( void ) const
 //-----------------------------------------------------------------------------
 int	CTFGrenadePipebombProjectile::GetDamageType( void )
 {
-	int iDmgType = BaseClass::GetDamageType();
-
-	// If we're a pipebomb, we do distance based damage falloff for just the first few seconds of our life
-	if ( m_iType == TF_GL_MODE_REMOTE_DETONATE )
-	{
-		if ( gpGlobals->curtime - m_flCreationTime < 5.0 )
-		{
-			iDmgType |= DMG_USEDISTANCEMOD;
-		}
-	}
-
-	return iDmgType;
+	// Stickybombs don't get distance falloff based on how far they are from the wielder
+	return BaseClass::GetDamageType();
 }
 
 //-----------------------------------------------------------------------------
@@ -348,7 +341,7 @@ void CTFGrenadePipebombProjectile::Simulate( void )
 
 	if ( m_bPulsed == false )
 	{
-		if ( (gpGlobals->curtime - m_flCreationTime) >= GetLiveTime() )
+		if ( IsArmed() )
 		{
 			if ( GetTeamNumber() == TF_TEAM_RED )
 			{
@@ -470,7 +463,8 @@ CTFGrenadePipebombProjectile* CTFGrenadePipebombProjectile::Create( const Vector
 		{
 			// Some hackery here. Reduce the damage, so that if we explode on timeout,
 			// we'll do less damage. If we explode on contact, we'll restore this to full damage.
-			pGrenade->SetDamage( pGrenade->GetDamage() * TF_WEAPON_PIPEBOMB_TIMER_DMG_REDUCTION );
+			float flTimerDmgReduction = ( pGrenade->m_iType == TF_GL_MODE_REGULAR ) ? TF_WEAPON_GRENADE_ROLLER_DMG_REDUCTION : TF_WEAPON_PIPEBOMB_TIMER_DMG_REDUCTION;
+			pGrenade->SetDamage( pGrenade->GetDamage() * flTimerDmgReduction );
 		}
 
 		pGrenade->ApplyLocalAngularVelocityImpulse( angVelocity );
@@ -600,6 +594,12 @@ void CTFGrenadePipebombProjectile::Detonate()
 		}
 	}
 
+	// Stickybombs detonated in the air deal less damage
+	if ( !m_bFizzle && m_iType == TF_GL_MODE_REMOTE_DETONATE && !m_bTouched )
+	{
+		SetDamage( GetDamage() * TF_WEAPON_STICKYBOMB_AIR_DET_DMG_MULT );
+	}
+
 	if ( m_bFizzle )
 	{
 		g_pEffects->Sparks( GetAbsOrigin(), 1, 2 );
@@ -717,9 +717,27 @@ void CTFGrenadePipebombProjectile::PipebombTouch( CBaseEntity *pOther )
 		return;
 	}
 
-	//If we already touched a surface then we're not exploding on contact anymore.
+	// Grenades that already touched a surface (rollers) still explode on enemy contact, at roller damage,
+	// and deal extra damage to the enemy they touched
 	if ( m_bTouched == true )
+	{
+		if ( m_iType == TF_GL_MODE_REGULAR && pOther->IsCombatCharacter() && pOther->GetTeamNumber() && pOther->GetTeamNumber() != GetTeamNumber() && pOther->m_takedamage != DAMAGE_NO )
+		{
+			int iDmgType = GetDamageType();
+
+			m_hEnemy = pOther;
+			Explode( &pTrace, iDmgType );
+
+			// Dealt after the explosion, so the HUD can add it to the explosion's damage number
+			CBaseEntity *pAttacker = GetThrower();
+			if ( pAttacker && pOther->IsAlive() )
+			{
+				CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vOrigin, TF_WEAPON_GRENADE_ROLLER_CONTACT_DAMAGE, iDmgType | DMG_PREVENT_PHYSICS_FORCE, TF_DMG_CUSTOM_GRENADE_ROLLER_CONTACT );
+				pOther->TakeDamage( info );
+			}
+		}
 		return;
+	}
 
 	bool bExploded = false;
 
@@ -851,6 +869,20 @@ void CTFGrenadePipebombProjectile::VPhysicsCollision( int index, gamevcollisione
 		if ( m_bTouched == false )
 		{
 			SetDamage( GetDamageScaleOnWorldContact() * GetDamage() );
+
+			// Some launchers' grenades explode on their first contact with a surface, with
+			// the full damage of a hit on a player
+			if ( m_iType == TF_GL_MODE_REGULAR && GetLauncher() )
+			{
+				int iExplodeOnWorld = 0;
+				CALL_ATTRIB_HOOK_INT_ON_OTHER( GetLauncher(), iExplodeOnWorld, grenade_explode_on_world_contact );
+				if ( iExplodeOnWorld )
+				{
+					SetDamage( m_flFullDamage );
+					SetThink( &CTFGrenadePipebombProjectile::Detonate );
+					SetNextThink( gpGlobals->curtime );
+				}
+			}
 
 			int iNoBounce = 0;
 			if ( GetLauncher() )
@@ -1156,6 +1188,27 @@ float CTFGrenadePipebombProjectile::GetLiveTime( void )
 	}
 
 	return flLiveTime;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Some launchers only arm their stickybombs once they're stuck to a surface
+//-----------------------------------------------------------------------------
+bool CTFGrenadePipebombProjectile::RequiresSurfaceToArm( void )
+{
+	int iSurfaceOnly = 0;
+	CALL_ATTRIB_HOOK_INT_ON_OTHER( GetLauncher(), iSurfaceOnly, sticky_arm_on_surface_only );
+	return iSurfaceOnly != 0;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: A stickybomb that reaches its arm time in the air arms as soon as it attaches
+//-----------------------------------------------------------------------------
+bool CTFGrenadePipebombProjectile::IsArmed( void )
+{
+	if ( ( gpGlobals->curtime - m_flCreationTime ) < GetLiveTime() )
+		return false;
+
+	return m_bTouched || !RequiresSurfaceToArm();
 }
 
 #ifdef GAME_DLL
