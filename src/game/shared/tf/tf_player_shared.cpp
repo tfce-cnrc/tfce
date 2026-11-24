@@ -10741,11 +10741,10 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 	// If we're a heavy with berzerker mode...
 	if ( playerclass == TF_CLASS_HEAVYWEAPONS )
 	{
+		// Stacks with other speed bonuses, such as the GRU's
 		if ( m_Shared.InCond( TF_COND_ENERGY_BUFF ) )
 		{
-			// Prevent other speed modifiers like GRU from making berzerker mode too fast.
-			float flBuffSpeed = TF_HEAVY_ENERGY_BUFF_SPEED_BONUS * TF_MOVESPEED_PERCENT_HU;
-			maxfbspeed = Min( maxfbspeed + flBuffSpeed, default_speed + flBuffSpeed );
+			maxfbspeed += TF_HEAVY_ENERGY_BUFF_SPEED_BONUS * TF_MOVESPEED_PERCENT_HU;
 		}
 	}
 
