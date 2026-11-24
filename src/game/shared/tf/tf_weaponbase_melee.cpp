@@ -56,6 +56,7 @@ extern ConVar tf_weapon_criticals_force_random;
 
 // Movement slow from slow_self_on_holster, the same as the Sandman's
 #define TF_MELEE_HOLSTER_SLOW_AMOUNT	0.5f
+#define TF_MELEE_SWING_RANGE			56
 
 //=============================================================================
 //
@@ -188,7 +189,7 @@ int	CTFWeaponBaseMelee::GetSwingRange( void )
 		{
 			return 72; // swords are typically 72
 		}
-		return 48;
+		return TF_MELEE_SWING_RANGE;
 	}
 }
 
@@ -808,7 +809,7 @@ void CTFWeaponBaseMelee::DoMeleeDamage( CBaseEntity* ent, trace_t& trace, float 
 	Vector vecForward; 
 	AngleVectors( pPlayer->EyeAngles(), &vecForward );
 	Vector vecSwingStart = pPlayer->Weapon_ShootPosition();
-	Vector vecSwingEnd = vecSwingStart + vecForward * 48;
+	Vector vecSwingEnd = vecSwingStart + vecForward * TF_MELEE_SWING_RANGE;
 
 #ifndef CLIENT_DLL
 	// Do Damage.
