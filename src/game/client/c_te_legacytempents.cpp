@@ -87,6 +87,8 @@ C_LocalTempEntity::C_LocalTempEntity()
 	m_vecTempEntAcceleration.Init();
 	m_pfnDrawHelper = 0;
 	m_pszImpactEffect = NULL;
+	m_bTickMovement = false;
+	m_bHullCollision = false;
 }
 
 
@@ -124,6 +126,8 @@ void C_LocalTempEntity::Prepare( const model_t *pmodel, float time )
 	bounceFactor = 1;
 	m_nFlickerFrame = 0;
 	m_bParticleCollision = false;
+	m_bTickMovement = false;
+	m_bHullCollision = false;
 }
 
 //-----------------------------------------------------------------------------
@@ -286,6 +290,64 @@ bool C_LocalTempEntity::IsActive( void )
 	return active;
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Move like a server entity, see SimulateMovementTick
+//-----------------------------------------------------------------------------
+void C_LocalTempEntity::StartTickMovement( float flSlowdownTime, float flEndScale )
+{
+	m_bTickMovement = true;
+	m_flSlowdownTime = flSlowdownTime;
+	m_flSlowdownEndScale = flEndScale;
+	m_flSpeedScale = 1.f;
+	m_nMovementTicks = 0;
+	m_flTickRemainder = 0.f;
+	m_vecTickPrevOrigin = m_vecTickNextOrigin = GetLocalOrigin();
+	SimulateMovementTick();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void C_LocalTempEntity::SetCollisionHull( const Vector &vecMins, const Vector &vecMaxs, unsigned int nMask, int nCollisionGroup )
+{
+	m_bHullCollision = true;
+	m_vecHullMins = vecMins;
+	m_vecHullMaxs = vecMaxs;
+	m_nHullMask = nMask;
+	m_nHullCollisionGroup = nCollisionGroup;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Simulate one tick: slow down, then move the way PhysicsAddGravityMove does
+//-----------------------------------------------------------------------------
+void C_LocalTempEntity::SimulateMovementTick( void )
+{
+	float flSpeedScale = RemapValClamped( TICKS_TO_TIME( m_nMovementTicks ), 0.f, m_flSlowdownTime, 1.f, m_flSlowdownEndScale );
+	m_vecTempEntVelocity *= flSpeedScale / m_flSpeedScale;
+	m_flSpeedScale = flSpeedScale;
+	m_nMovementTicks++;
+
+	Vector vecNewVelocity = m_vecTempEntVelocity + m_vecTempEntAcceleration * TICK_INTERVAL;
+	m_vecTickPrevOrigin = m_vecTickNextOrigin;
+	m_vecTickNextOrigin += ( m_vecTempEntVelocity + vecNewVelocity ) * ( 0.5f * TICK_INTERVAL );
+	m_vecTempEntVelocity = vecNewVelocity;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Run the ticks that fit in this frame and place the entity between the last two
+//-----------------------------------------------------------------------------
+void C_LocalTempEntity::SimulateTickMovement( float frametime )
+{
+	m_flTickRemainder += frametime;
+	while ( m_flTickRemainder >= TICK_INTERVAL )
+	{
+		m_flTickRemainder -= TICK_INTERVAL;
+		SimulateMovementTick();
+	}
+
+	SetLocalOrigin( Lerp( m_flTickRemainder / TICK_INTERVAL, m_vecTickPrevOrigin, m_vecTickNextOrigin ) );
+}
+
 bool C_LocalTempEntity::Frame( float frametime, int framenumber )
 {
 	float fastFreq = gpGlobals->curtime * 5.5;
@@ -297,7 +359,10 @@ bool C_LocalTempEntity::Frame( float frametime, int framenumber )
 
 	m_vecPrevLocalOrigin = GetLocalOrigin();
 
-	m_vecTempEntVelocity = m_vecTempEntVelocity + ( m_vecTempEntAcceleration * frametime );
+	if ( !m_bTickMovement )
+	{
+		m_vecTempEntVelocity = m_vecTempEntVelocity + ( m_vecTempEntAcceleration * frametime );
+	}
 
 	if ( flags & FTENT_PLYRATTACHMENT )
 	{
@@ -325,6 +390,10 @@ bool C_LocalTempEntity::Frame( float frametime, int framenumber )
 			m_vecTempEntVelocity[0] * frametime + 8 * sin( gpGlobals->curtime * 20 ),
 			m_vecTempEntVelocity[1] * frametime + 4 * sin( gpGlobals->curtime * 30 ),
 			m_vecTempEntVelocity[2] * frametime ) );
+	}
+	else if ( m_bTickMovement )
+	{
+		SimulateTickMovement( frametime );
 	}
 	else
 	{
@@ -387,7 +456,7 @@ bool C_LocalTempEntity::Frame( float frametime, int framenumber )
 		{
 			Vector vPrevOrigin = m_vecPrevLocalOrigin;
 
-			if ( cl_fasttempentcollision.GetInt() > 0 && flags & FTENT_USEFASTCOLLISIONS )
+			if ( !m_bHullCollision && cl_fasttempentcollision.GetInt() > 0 && flags & FTENT_USEFASTCOLLISIONS )
 			{
 				if ( m_iLastCollisionFrame + cl_fasttempentcollision.GetInt() > gpGlobals->framecount )
 				{
@@ -414,7 +483,14 @@ bool C_LocalTempEntity::Frame( float frametime, int framenumber )
 					collisionGroup = GetCollisionGroup();
 				}
 
-				UTIL_TraceLine( vPrevOrigin, GetLocalOrigin(), MASK_SOLID, GetOwnerEntity(), collisionGroup, &trace );
+				if ( m_bHullCollision )
+				{
+					UTIL_TraceHull( vPrevOrigin, GetLocalOrigin(), m_vecHullMins, m_vecHullMaxs, m_nHullMask, GetOwnerEntity(), m_nHullCollisionGroup, &trace );
+				}
+				else
+				{
+					UTIL_TraceLine( vPrevOrigin, GetLocalOrigin(), MASK_SOLID, GetOwnerEntity(), collisionGroup, &trace );
+				}
 
 				if ( (flags & FTENT_COLLIDEPROPS) && trace.m_pEnt )
 				{
@@ -532,6 +608,7 @@ bool C_LocalTempEntity::Frame( float frametime, int framenumber )
 				{
 					m_vecTempEntVelocity = vec3_origin;
 					m_vecTempEntAcceleration = vec3_origin;
+					m_bTickMovement = false;
 
 					// Remove movement flags so we don't keep tracing
 					flags &= ~(FTENT_COLLIDEALL | FTENT_COLLIDEWORLD);

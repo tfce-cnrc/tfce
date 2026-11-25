@@ -8,6 +8,7 @@
 #include "effect_dispatch_data.h"
 #include "tf_shareddefs.h"
 #include "tf_gamerules.h"
+#include "movevars_shared.h"
 
 #ifdef GAME_DLL
 #include "te_effect_dispatch.h"
@@ -301,7 +302,7 @@ int CTFBaseProjectile::DrawModel( int flags )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float flGravityBase, const char *pszParticleName )
+C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float flGravityBase, const char *pszParticleName, bool bStartAtMuzzle )
 {
 	// Create a nail temp ent, and give it an impact callback to use
 	C_BaseEntity *pEnt = C_BaseEntity::Instance( data.m_hEntity );
@@ -315,7 +316,7 @@ C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float 
 	Vector vecSrc = data.m_vOrigin;
 
 	// If we're seeing another player shooting the nails, move their start point to the weapon origin
-	if ( pEnt && pEnt->IsPlayer() )
+	if ( bStartAtMuzzle && pEnt->IsPlayer() )
 	{
 		C_BasePlayer *pLocalPlayer = C_BasePlayer::GetLocalPlayer();
 		if ( pLocalPlayer != pEnt || C_BasePlayer::ShouldDrawLocalPlayer() )
@@ -363,7 +364,7 @@ C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float 
 	}
 
 
-	float flGravity = ( flGravityBase * 800 );
+	float flGravity = ( flGravityBase * GetCurrentGravity() );
 
 	Vector vecGravity(0,0,-flGravity);
 

@@ -29,12 +29,12 @@ public:
 	virtual float GetGravity( void );
 
 #ifdef GAME_DLL
-	void StartSlowdown( void );
+	CTFProjectile_Syringe();
+
+	virtual void PhysicsSimulate( void ) OVERRIDE;
 
 private:
-	void SlowdownThink( void );
-
-	float m_flSlowdownStartTime;
+	int m_nMovementTicks;
 	float m_flSpeedScale;
 #endif
 };
