@@ -37,6 +37,9 @@ CREATE_SIMPLE_WEAPON_TABLE( TFSodaPopper, tf_weapon_soda_popper )
 CREATE_SIMPLE_WEAPON_TABLE( TFPEPBrawlerBlaster, tf_weapon_pep_brawler_blaster )
 CREATE_SIMPLE_WEAPON_TABLE( TFShotgunBuildingRescue, tf_weapon_shotgun_building_rescue )
 
+#define SHOTGUN_PELLET_SLOW_MIN_DURATION	0.2f
+#define SHOTGUN_PELLET_SLOW_AMOUNT			0.4f
+
 #define SCATTERGUN_KNOCKBACK_MIN_DMG		30.0f
 #define SCATTERGUN_KNOCKBACK_MIN_RANGE_SQ	160000.0f //400x400
 //=============================================================================
@@ -79,8 +82,66 @@ void CTFShotgun::PrimaryAttack()
 	// Set the weapon mode.
 	m_iWeaponMode = TF_WEAPON_PRIMARY_MODE;
 
+#ifdef GAME_DLL
+	m_vecPelletHits.RemoveAll();
+#endif
+
 	BaseClass::PrimaryAttack();
+
+#ifdef GAME_DLL
+	float flMaxSlowDuration = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT( flMaxSlowDuration, pellet_hit_slow_duration );
+	if ( flMaxSlowDuration > 0.f )
+	{
+		ApplyPelletHitSlow( flMaxSlowDuration );
+	}
+	m_vecPelletHits.RemoveAll();
+#endif
 }
+
+#ifdef GAME_DLL
+//-----------------------------------------------------------------------------
+// Purpose: Count the pellets that hit each player
+//-----------------------------------------------------------------------------
+void CTFShotgun::OnBulletHit( CBaseEntity *pTarget )
+{
+	CTFPlayer *pVictim = ToTFPlayer( pTarget );
+	if ( !pVictim || InSameTeam( pVictim ) )
+		return;
+
+	FOR_EACH_VEC( m_vecPelletHits, i )
+	{
+		if ( m_vecPelletHits[i].m_hVictim == pVictim )
+		{
+			m_vecPelletHits[i].m_nPellets++;
+			return;
+		}
+	}
+
+	SPelletHits &hits = m_vecPelletHits[ m_vecPelletHits.AddToTail() ];
+	hits.m_hVictim = pVictim;
+	hits.m_nPellets = 1;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Slow players for longer the more pellets hit them
+//-----------------------------------------------------------------------------
+void CTFShotgun::ApplyPelletHitSlow( float flMaxDuration )
+{
+	float flPellets = m_pWeaponInfo->GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_nBulletsPerShot;
+	CALL_ATTRIB_HOOK_FLOAT( flPellets, mult_bullets_per_shot );
+
+	FOR_EACH_VEC( m_vecPelletHits, i )
+	{
+		CTFPlayer *pVictim = m_vecPelletHits[i].m_hVictim;
+		if ( !pVictim || !pVictim->IsAlive() || pVictim->m_Shared.IsInvulnerable() )
+			continue;
+
+		float flDuration = RemapValClamped( m_vecPelletHits[i].m_nPellets, 1.f, flPellets, SHOTGUN_PELLET_SLOW_MIN_DURATION, flMaxDuration );
+		pVictim->m_Shared.StunPlayer( flDuration, SHOTGUN_PELLET_SLOW_AMOUNT, TF_STUN_MOVEMENT, GetTFPlayerOwner() );
+	}
+}
+#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -316,7 +377,7 @@ extern float AirBurstDamageForce( const Vector &size, float damage, float scale 
 //-----------------------------------------------------------------------------
 void CTFScatterGun::FireBullet( CTFPlayer *pPlayer )
 {
-	if ( HasKnockback() )
+	if ( HasSelfKnockback() )
 	{
 		// Perform some knock back.
 		CTFPlayer *pOwner = ToTFPlayer( GetPlayerOwner() );
@@ -438,6 +499,16 @@ bool CTFScatterGun::HasKnockback( void )
 		return true;
 	else
 		return false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Does firing this weapon in the air push its wielder?
+//-----------------------------------------------------------------------------
+bool CTFScatterGun::HasSelfKnockback( void )
+{
+	int iSelfKnockback = 0;
+	CALL_ATTRIB_HOOK_INT( iSelfKnockback, set_scattergun_self_knockback );
+	return iSelfKnockback || HasKnockback();
 }
 
 #ifdef GAME_DLL

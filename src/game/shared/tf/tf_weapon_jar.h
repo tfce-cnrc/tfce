@@ -240,7 +240,7 @@ public:
 	virtual void		SetCustomPipebombModel() OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual float		GetDamage() OVERRIDE { return 50.f; }
+	virtual float		GetDamage() OVERRIDE { return 60.f; }
 	virtual void		OnHit( CBaseEntity *pOther ) OVERRIDE;
 	virtual void		Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
 	virtual void		Detonate() OVERRIDE;
