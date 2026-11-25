@@ -149,6 +149,10 @@ CTFProjectile_EnergyRing *CTFProjectile_EnergyRing::Create( CTFWeaponBaseGun *pL
 		pRing->m_vecLaunchOrigin = vecOrigin;
 		pRing->SetContextThink( &CTFProjectile_EnergyRing::TailThink, gpGlobals->curtime, "PomsonTailThink" );
 	}
+	else
+	{
+		pRing->SetContextThink( &CTFProjectile_EnergyRing::WideHitThink, gpGlobals->curtime, "BisonWideHitThink" );
+	}
 #endif
 
 #ifdef CLIENT_DLL
@@ -264,6 +268,10 @@ void CTFProjectile_EnergyRing::ProjectileTouch( CBaseEntity *pOther )
 
 	if ( bCombatEntity )
 	{
+		// Players are hit by the Bison's wider box, see WideHitThink
+		if ( ShouldPenetrate() && pOther->IsPlayer() )
+			return;
+
 		// Bison projectiles shouldn't collide with friendly things
 		if ( ShouldPenetrate() && ( pOther->InSameTeam( this ) || ( gpGlobals->curtime - m_flLastHitTime ) < tf_bison_tick_time.GetFloat() ) )
 			return;
@@ -363,6 +371,68 @@ void CTFProjectile_EnergyRing::TailThink( void )
 	}
 
 	SetContextThink( &CTFProjectile_EnergyRing::TailThink, gpGlobals->curtime + TICK_INTERVAL, "PomsonTailThink" );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Hit enemy players with a thin box, wider than the projectile, facing the direction of a Bison
+//			projectile. Its thickness stays small so that a pass through a player
+//			takes no longer than it would otherwise.
+//-----------------------------------------------------------------------------
+void CTFProjectile_EnergyRing::WideHitThink( void )
+{
+	SetContextThink( &CTFProjectile_EnergyRing::WideHitThink, gpGlobals->curtime + TICK_INTERVAL, "BisonWideHitThink" );
+
+	if ( ( gpGlobals->curtime - m_flLastHitTime ) < tf_bison_tick_time.GetFloat() )
+		return;
+
+	Vector vecForward = GetAbsVelocity();
+	if ( VectorNormalize( vecForward ) <= 0.f )
+		return;
+
+	Vector vecRight, vecUp;
+	VectorVectors( vecForward, vecRight, vecUp );
+
+	const Vector vecCenter = GetAbsOrigin();
+	const Vector vecAxes[] = { vecForward, vecRight, vecUp };
+	const float flHalfSizes[] = { 1.f, BISON_HIT_HALF_WIDTH, BISON_HIT_HALF_HEIGHT };
+
+	for ( int i = 1; i <= gpGlobals->maxClients; i++ )
+	{
+		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
+		if ( !pPlayer || pPlayer == GetOwnerEntity() || !pPlayer->IsAlive() || pPlayer->InSameTeam( this ) )
+			continue;
+
+		if ( !pPlayer->IsSolid() )
+			continue;
+
+		const Vector vecPlayerCenter = pPlayer->WorldSpaceCenter();
+		const Vector vecPlayerHalf = pPlayer->WorldAlignSize() * 0.5f;
+		const Vector vecDelta = vecPlayerCenter - vecCenter;
+
+		bool bOverlaps = true;
+		for ( int j = 0; j < ARRAYSIZE( vecAxes ); j++ )
+		{
+			const float flPlayerHalf = vecPlayerHalf.x * fabs( vecAxes[j].x ) + vecPlayerHalf.y * fabs( vecAxes[j].y ) + vecPlayerHalf.z * fabs( vecAxes[j].z );
+			if ( fabs( DotProduct( vecDelta, vecAxes[j] ) ) > flHalfSizes[j] + flPlayerHalf )
+			{
+				bOverlaps = false;
+				break;
+			}
+		}
+
+		if ( !bOverlaps )
+			continue;
+
+		// Not through walls
+		Vector vecNearest;
+		pPlayer->CollisionProp()->CalcNearestPoint( vecCenter, &vecNearest );
+		trace_t tr;
+		UTIL_TraceLine( vecCenter, vecNearest, MASK_SOLID_BRUSHONLY, this, COLLISION_GROUP_NONE, &tr );
+		if ( tr.fraction < 1.f )
+			continue;
+
+		HitCombatEntity( pPlayer, vecNearest );
+	}
 }
 
 void CTFProjectile_EnergyRing::ResolveFlyCollisionCustom( trace_t &trace, Vector &vecVelocity )

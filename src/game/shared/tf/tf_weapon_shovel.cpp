@@ -43,6 +43,9 @@ CTFShovel::CTFShovel()
 {
 	m_bHolstering = false;
 	m_flLastHealthRatio = 1.f;
+#ifdef GAME_DLL
+	m_bSwungWhileBlastJumping = false;
+#endif
 }
 
 // -----------------------------------------------------------------------------
@@ -89,6 +92,30 @@ void CTFShovel::PrimaryAttack()
 
 	BaseClass::PrimaryAttack();
 }
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFShovel::Swing( CTFPlayer *pPlayer )
+{
+#ifdef GAME_DLL
+	m_bSwungWhileBlastJumping = pPlayer->InAirDueToExplosion();
+#endif
+
+	BaseClass::Swing( pPlayer );
+}
+
+#ifdef GAME_DLL
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+bool CTFShovel::IsBlastJumpSwing( void )
+{
+	CTFPlayer *pOwner = GetTFPlayerOwner();
+
+	return m_bSwungWhileBlastJumping || ( pOwner && pOwner->InAirDueToExplosion() );
+}
+#endif
+
 // -----------------------------------------------------------------------------
 // Purpose:
 // -----------------------------------------------------------------------------
@@ -103,6 +130,17 @@ void CTFShovel::ItemPreFrame( void )
 float CTFShovel::GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage )
 {
 	float flDamage = BaseClass::GetMeleeDamage( pTarget, piDamageType, piCustomDamage );
+
+#ifdef GAME_DLL
+	if ( IsBlastJumpSwing() )
+	{
+		CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg_blastjumping );
+	}
+	else
+	{
+		CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg_not_blastjumping );
+	}
+#endif
 
 	if ( !HasDamageBoost() )
 		return flDamage;
@@ -137,9 +175,9 @@ float CTFShovel::GetSpeedMod( void )
 	else if ( flOwnerHealthRatio > 0.4 )
 		return 1.2f;
 	else if ( flOwnerHealthRatio > 0.2 )
-		return 1.4f;
+		return 1.35f;
 	else
-		return 1.6f;
+		return 1.5f;
 }
 
 //-----------------------------------------------------------------------------

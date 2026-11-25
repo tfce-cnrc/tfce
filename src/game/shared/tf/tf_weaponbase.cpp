@@ -2084,7 +2084,15 @@ bool CTFWeaponBase::ReloadSingly( void )
 			m_bReloadedThroughAnimEvent = false;
 
 			// The first round of a reload can be faster than the rest
-			float flRoundTimeScale = ( Clip1() == m_iReloadStartClipAmount ) ? GetInitialReloadTimeScale() : 1.f;
+			float flRoundTimeScale = 1.f;
+			if ( Clip1() == m_iReloadStartClipAmount )
+			{
+				flRoundTimeScale = GetInitialReloadTimeScale();
+			}
+			else
+			{
+				CALL_ATTRIB_HOOK_FLOAT( flRoundTimeScale, mult_reload_time_consecutive );
+			}
 
 			if ( SendWeaponAnim( ACT_VM_RELOAD ) )
 			{
@@ -5245,6 +5253,9 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 		float flScale = Clamp( info.GetDamage() / info.GetBaseDamage(), 0.f, 1.0f );
 		iModHealthOnHit = Max( 3, (int)( (float)iModHealthOnHit * flScale ) );
 	}
+
+	// Unscaled heal on hits
+	CALL_ATTRIB_HOOK_INT( iModHealthOnHit, add_onhit_addhealth_flat );
 
 	// Charge meter on hit
 	float flChargeRefill = 0.0f;
