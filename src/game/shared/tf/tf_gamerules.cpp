@@ -4951,6 +4951,20 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flDamage, mult_dmg_vs_nonburning );
 	}
 
+	// Melee damage modifiers for the victim's state. These come before the crit bonus so that crits scale with them.
+	if ( pWeapon && pVictim && ( info.GetDamageType() & DMG_MELEE ) )
+	{
+		if ( pVictim->m_Shared.InCond( TF_COND_BURNING ) )
+		{
+			CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flDamage, mult_melee_dmg_vs_burning );
+		}
+
+		if ( !IsPlayerWet( pVictim ) )
+		{
+			CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flDamage, mult_dmg_vs_not_wet );
+		}
+	}
+
 	// Alien Isolation SetBonus Checking
 	if ( pVictim && pTFAttacker && pWeapon )
 	{
@@ -5633,11 +5647,6 @@ float CTFGameRules::ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, 
 			if ( pTFAttacker && pVictim && pVictim->m_Shared.InCond( TF_COND_BURNING ) )
 			{
 				CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pTFAttacker->GetActiveWeapon(), flDamageBase, mult_dmg_vs_burning );
-			}
-
-			if ( pTFAttacker && pVictim && !IsPlayerWet( pVictim ) )
-			{
-				CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pTFAttacker->GetActiveWeapon(), flDamageBase, mult_dmg_vs_not_wet );
 			}
 
 			if ( (info.GetDamageType() & (DMG_BLAST) ) )

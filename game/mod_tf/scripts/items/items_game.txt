@@ -12974,8 +12974,8 @@
 				"damage all connected"	"1"
 				"ragdolls become ash"	"1"
 				"crit vs connected players"	"1"
-				"damage penalty"	"0.8"
-				"dmg penalty vs burning"	"0.6"
+				"damage penalty"	"0.6"
+				"dmg penalty vs burning"	"0.6667"
 			}
 			"visuals"
 			{
@@ -13082,7 +13082,7 @@
 				"special taunt"	"1"
 				"damage penalty"	"0.8"
 				"weapon burn time reduced"	"0.25"
-				"fire rate penalty"	"2.0"
+				"fire rate bonus"	"0.25"
 			}
 			"visuals"
 			{
@@ -43030,7 +43030,7 @@
 		"4052"
 		{
 			"name"	"dmg penalty vs burning"
-			"attribute_class"	"mult_dmg_vs_burning"
+			"attribute_class"	"mult_melee_dmg_vs_burning"
 			"description_string"	"#Attrib_DmgPenaltyVsBurning"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
