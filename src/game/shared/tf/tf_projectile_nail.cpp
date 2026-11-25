@@ -50,13 +50,10 @@ PRECACHE_REGISTER_FN(PrecacheSyringe);
 #define SYRINGE_VELOCITY_END	900.0f
 #define SYRINGE_SLOWDOWN_TIME	1.0f
 
-//-----------------------------------------------------------------------------
-// Purpose: Fraction of the launch speed a syringe moves at after flying for flAge seconds
-//-----------------------------------------------------------------------------
-static float GetSyringeSpeedScale( float flAge )
-{
-	return RemapValClamped( flAge, 0.f, SYRINGE_SLOWDOWN_TIME, 1.f, SYRINGE_VELOCITY_END / SYRINGE_VELOCITY_START );
-}
+// Same for the server projectile and the one clients see
+#define SYRINGE_SOLID_MASK		( MASK_SOLID | CONTENTS_HITBOX | CONTENTS_REDTEAM | CONTENTS_BLUETEAM )
+#define SYRINGE_HULL_MINS		Vector( -1.0f, -1.0f, -1.0f )
+#define SYRINGE_HULL_MAXS		Vector( 1.0f, 1.0f, 1.0f )
 
 //-----------------------------------------------------------------------------
 // Purpose:
@@ -75,44 +72,35 @@ CTFBaseProjectile *CTFProjectile_Syringe::Create(
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pLauncher, flVelocity, mult_projectile_speed );
 	}
 
-	CTFBaseProjectile *pProjectile = CTFBaseProjectile::Create( "tf_projectile_syringe", vecOrigin, vecAngles, pOwner, flVelocity, g_sModelIndexSyringe, SYRINGE_DISPATCH_EFFECT, pScorer, bCritical );
-
-#ifdef GAME_DLL
-	CTFProjectile_Syringe *pSyringe = dynamic_cast< CTFProjectile_Syringe* >( pProjectile );
-	if ( pSyringe )
-	{
-		pSyringe->StartSlowdown();
-	}
-#endif
-
-	return pProjectile;
+	return CTFBaseProjectile::Create( "tf_projectile_syringe", vecOrigin, vecAngles, pOwner, flVelocity, g_sModelIndexSyringe, SYRINGE_DISPATCH_EFFECT, pScorer, bCritical );
 }
 
 #ifdef GAME_DLL
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-void CTFProjectile_Syringe::StartSlowdown( void )
+CTFProjectile_Syringe::CTFProjectile_Syringe()
 {
-	m_flSlowdownStartTime = gpGlobals->curtime;
+	m_nMovementTicks = 0;
 	m_flSpeedScale = 1.f;
-	SetContextThink( &CTFProjectile_Syringe::SlowdownThink, gpGlobals->curtime, "SyringeSlowdownThink" );
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Slow down to cruising speed, matching ClientsideProjectileSyringeCallback
+// Purpose: Slow down to cruising speed. Counts simulated ticks, because the time a
+//			player fires at isn't the server's simulation time. The client's
+//			syringe matches this, see C_LocalTempEntity::SimulateMovementTick.
 //-----------------------------------------------------------------------------
-void CTFProjectile_Syringe::SlowdownThink( void )
+void CTFProjectile_Syringe::PhysicsSimulate( void )
 {
-	float flAge = gpGlobals->curtime - m_flSlowdownStartTime;
-	float flSpeedScale = GetSyringeSpeedScale( flAge );
-	SetAbsVelocity( GetAbsVelocity() * ( flSpeedScale / m_flSpeedScale ) );
-	m_flSpeedScale = flSpeedScale;
-
-	if ( flAge < SYRINGE_SLOWDOWN_TIME )
+	if ( m_nSimulationTick != gpGlobals->tickcount )
 	{
-		SetContextThink( &CTFProjectile_Syringe::SlowdownThink, gpGlobals->curtime + TICK_INTERVAL, "SyringeSlowdownThink" );
+		float flSpeedScale = RemapValClamped( TICKS_TO_TIME( m_nMovementTicks ), 0.f, SYRINGE_SLOWDOWN_TIME, 1.f, SYRINGE_VELOCITY_END / SYRINGE_VELOCITY_START );
+		SetAbsVelocity( GetAbsVelocity() * ( flSpeedScale / m_flSpeedScale ) );
+		m_flSpeedScale = flSpeedScale;
+		m_nMovementTicks++;
 	}
+
+	BaseClass::PhysicsSimulate();
 }
 #endif
 
@@ -121,7 +109,7 @@ void CTFProjectile_Syringe::SlowdownThink( void )
 //-----------------------------------------------------------------------------
 unsigned int CTFProjectile_Syringe::PhysicsSolidMaskForEntity( void ) const
 { 
-	return BaseClass::PhysicsSolidMaskForEntity() | CONTENTS_REDTEAM | CONTENTS_BLUETEAM;
+	return SYRINGE_SOLID_MASK;
 }
 
 //-----------------------------------------------------------------------------
@@ -174,66 +162,6 @@ void GetSyringeTrailParticleName( CTFPlayer *pPlayer, CAttribute_String *attrPar
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Slows client side syringes down the same way the server does
-//-----------------------------------------------------------------------------
-class CSyringeSlowdownSystem : public CAutoGameSystemPerFrame
-{
-public:
-	CSyringeSlowdownSystem() : CAutoGameSystemPerFrame( "CSyringeSlowdownSystem" ) {}
-
-	void AddSyringe( C_LocalTempEntity *pSyringe )
-	{
-		int i = m_Syringes.AddToTail();
-		m_Syringes[i].m_hSyringe = pSyringe->GetRefEHandle();
-		m_Syringes[i].m_flStartTime = gpGlobals->curtime;
-		m_Syringes[i].m_flSpeedScale = 1.f;
-	}
-
-	virtual void Update( float frametime ) OVERRIDE
-	{
-		FOR_EACH_VEC_BACK( m_Syringes, i )
-		{
-			SyringeSlowdown_t &syringe = m_Syringes[i];
-
-			// The handle goes stale once the temp entity is freed
-			C_LocalTempEntity *pSyringe = static_cast< C_LocalTempEntity* >( ClientEntityList().GetBaseEntityFromHandle( syringe.m_hSyringe ) );
-			if ( !pSyringe )
-			{
-				m_Syringes.FastRemove( i );
-				continue;
-			}
-
-			float flAge = gpGlobals->curtime - syringe.m_flStartTime;
-			float flSpeedScale = GetSyringeSpeedScale( flAge );
-			pSyringe->SetVelocity( pSyringe->GetVelocity() * ( flSpeedScale / syringe.m_flSpeedScale ) );
-			syringe.m_flSpeedScale = flSpeedScale;
-
-			if ( flAge >= SYRINGE_SLOWDOWN_TIME )
-			{
-				m_Syringes.FastRemove( i );
-			}
-		}
-	}
-
-	virtual void LevelShutdownPreEntity() OVERRIDE
-	{
-		m_Syringes.Purge();
-	}
-
-private:
-	struct SyringeSlowdown_t
-	{
-		CBaseHandle m_hSyringe;
-		float m_flStartTime;
-		float m_flSpeedScale;
-	};
-
-	CUtlVector< SyringeSlowdown_t > m_Syringes;
-};
-
-static CSyringeSlowdownSystem s_SyringeSlowdownSystem;
-
-//-----------------------------------------------------------------------------
 // Purpose: For Synrgine Projectiles, Add effects
 //-----------------------------------------------------------------------------
 void ClientsideProjectileSyringeCallback( const CEffectData &data )
@@ -242,7 +170,7 @@ void ClientsideProjectileSyringeCallback( const CEffectData &data )
 	C_TFPlayer *pPlayer = dynamic_cast<C_TFPlayer*>( ClientEntityList().GetBaseEntityFromHandle( data.m_hEntity ) );
 	if ( pPlayer )
 	{
-		C_LocalTempEntity *pSyringe = ClientsideProjectileCallback( data, SYRINGE_GRAVITY );
+		C_LocalTempEntity *pSyringe = ClientsideProjectileCallback( data, SYRINGE_GRAVITY, NULL, false );
 		if ( pSyringe )
 		{
 			CAttribute_String attrParticleName;
@@ -253,13 +181,8 @@ void ClientsideProjectileSyringeCallback( const CEffectData &data )
 
 			pSyringe->AddParticleEffect( attrParticleName.value().c_str() );
 			pSyringe->AddEffects( EF_NOSHADOW );
-			pSyringe->flags |= FTENT_USEFASTCOLLISIONS;
-
-			// Only track syringes the client entity list knows about, which GetRefEHandle relies on
-			if ( pSyringe->flags & FTENT_CLIENTSIDEPARTICLES )
-			{
-				s_SyringeSlowdownSystem.AddSyringe( pSyringe );
-			}
+			pSyringe->SetCollisionHull( SYRINGE_HULL_MINS, SYRINGE_HULL_MAXS, SYRINGE_SOLID_MASK, COLLISION_GROUP_PROJECTILE );
+			pSyringe->StartTickMovement( SYRINGE_SLOWDOWN_TIME, SYRINGE_VELOCITY_END / SYRINGE_VELOCITY_START );
 		}
 	}
 }

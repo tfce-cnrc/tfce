@@ -82,6 +82,13 @@ public:
 	void SetAcceleration( const Vector &vecAccel );
 	const Vector &GetAcceleration() const { return m_vecTempEntAcceleration; }
 
+	// Moves like a server MOVETYPE_FLYGRAVITY entity, one tick at a time, while slowing to flEndScale of the launch speed.
+	// Uses the current origin, velocity and acceleration.
+	void							StartTickMovement( float flSlowdownTime, float flEndScale );
+
+	// Collides with a hull instead of a line. Every frame, regardless of FTENT_USEFASTCOLLISIONS.
+	void							SetCollisionHull( const Vector &vecMins, const Vector &vecMaxs, unsigned int nMask, int nCollisionGroup );
+
 	void							SetDrawHelper( pfnDrawHelper helper ) { m_pfnDrawHelper = helper; }
 	void							OnRemoveTempEntity();
 
@@ -139,6 +146,24 @@ private:
 	Vector							m_vecPrevLocalOrigin;
 
 	Vector							m_vecTempEntAcceleration;
+
+	void							SimulateMovementTick( void );
+	void							SimulateTickMovement( float frametime );
+
+	bool							m_bTickMovement;
+	float							m_flSlowdownTime;
+	float							m_flSlowdownEndScale;
+	float							m_flSpeedScale;
+	int								m_nMovementTicks;
+	float							m_flTickRemainder;
+	Vector							m_vecTickPrevOrigin;
+	Vector							m_vecTickNextOrigin;
+
+	bool							m_bHullCollision;
+	Vector							m_vecHullMins;
+	Vector							m_vecHullMaxs;
+	unsigned int					m_nHullMask;
+	int								m_nHullCollisionGroup;
 
 	// Draw tempent as a studio model
 	int								DrawStudioModel( int flags );
