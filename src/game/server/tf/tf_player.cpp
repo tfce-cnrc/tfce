@@ -10831,7 +10831,14 @@ void CTFPlayer::Event_Killed( const CTakeDamageInfo &info )
 
 	// Drop a pack with their leftover ammo
 	// Arena: Only do this if the match hasn't started yet.
-	if ( ShouldDropAmmoPack() )
+	// Some items' kills drop a health pack instead
+	int iDropHealthInsteadOfAmmo = 0;
+	if ( pPlayerAttacker )
+	{
+		CALL_ATTRIB_HOOK_INT_ON_OTHER( pPlayerAttacker, iDropHealthInsteadOfAmmo, drop_health_pack_on_kill );
+	}
+
+	if ( ShouldDropAmmoPack() && !iDropHealthInsteadOfAmmo )
 	{
 		DropAmmoPack( info, false, false );
 	}
@@ -14197,7 +14204,14 @@ void CTFPlayer::FeignDeath( const CTakeDamageInfo& info, bool bDeathnotice )
 	}
 
 	// Drop an empty ammo pack!
-	if ( ShouldDropAmmoPack() )
+	CTFPlayer *pFeignKiller = ToTFPlayer( info.GetAttacker() );
+	int iDropHealthOnKill = 0;
+	if ( pFeignKiller )
+	{
+		CALL_ATTRIB_HOOK_INT_ON_OTHER( pFeignKiller, iDropHealthOnKill, drop_health_pack_on_kill );
+	}
+
+	if ( ShouldDropAmmoPack() && !iDropHealthOnKill )
 	{
 		DropAmmoPack( info, true /*Empty*/, bDisguised );
 	}
@@ -14207,14 +14221,9 @@ void CTFPlayer::FeignDeath( const CTakeDamageInfo& info, bool bDeathnotice )
 		DropHealthPack( info, true );
 	}
 
-	if ( GetActiveTFWeapon() )
+	if ( iDropHealthOnKill )
 	{
-		int iDropHealthOnKill = 0;
-		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( GetActiveTFWeapon(), iDropHealthOnKill, drop_health_pack_on_kill );
-		if ( iDropHealthOnKill == 1 )
-		{
-			DropHealthPack( info, true );
-		}
+		DropHealthPack( info, true );
 	}
 
 	CTFPlayer *pTFPlayer = ToTFPlayer( info.GetAttacker() );

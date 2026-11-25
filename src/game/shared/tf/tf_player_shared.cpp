@@ -411,6 +411,8 @@ BEGIN_RECV_TABLE_NOBASE( CTFPlayerShared, DT_TFPlayerShared )
 	RecvPropInt( RECVINFO( m_iDisguiseHealth ) ),
 	RecvPropBool( RECVINFO( m_bFeignDeathReady ) ),
 	RecvPropTime( RECVINFO( m_flTimedSpeedBonusEndTime ) ),
+	RecvPropTime( RECVINFO( m_flAirDashSlowEndTime ) ),
+	RecvPropTime( RECVINFO( m_flNextParachuteToggleTime ) ),
 	RecvPropBool( RECVINFO( m_bUseOwnSpeedWhileDisguised ) ),
 	RecvPropBool( RECVINFO( m_bStealthBurnRevealed ) ),
 	RecvPropEHandle( RECVINFO( m_hDisguiseWeapon ) ),
@@ -472,6 +474,8 @@ BEGIN_PREDICTION_DATA_NO_BASE( CTFPlayerShared )
 	DEFINE_PRED_FIELD( m_bLastDisguisedAsOwnTeam, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE  ),
 	DEFINE_PRED_FIELD( m_bFeignDeathReady, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_flTimedSpeedBonusEndTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flAirDashSlowEndTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flNextParachuteToggleTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_bUseOwnSpeedWhileDisguised, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_nPlayerCondEx, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_nPlayerCondEx2, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
@@ -586,6 +590,8 @@ BEGIN_SEND_TABLE_NOBASE( CTFPlayerShared, DT_TFPlayerShared )
 	SendPropInt( SENDINFO( m_iDisguiseHealth ), -1, SPROP_VARINT ),
 	SendPropBool( SENDINFO( m_bFeignDeathReady ) ),
 	SendPropTime( SENDINFO( m_flTimedSpeedBonusEndTime ) ),
+	SendPropTime( SENDINFO( m_flAirDashSlowEndTime ) ),
+	SendPropTime( SENDINFO( m_flNextParachuteToggleTime ) ),
 	SendPropBool( SENDINFO( m_bUseOwnSpeedWhileDisguised ) ),
 	SendPropBool( SENDINFO( m_bStealthBurnRevealed ) ),
 	SendPropEHandle( SENDINFO( m_hDisguiseWeapon ) ),
@@ -798,6 +804,8 @@ CTFPlayerShared::CTFPlayerShared()
 
 	m_bFeignDeathReady = false;
 	m_flTimedSpeedBonusEndTime = 0.f;
+	m_flAirDashSlowEndTime = 0.f;
+	m_flNextParachuteToggleTime = 0.f;
 	m_bUseOwnSpeedWhileDisguised = false;
 	m_bStealthBurnRevealed = false;
 	m_flStealthAfterburnReceived = 0.f;
@@ -3088,6 +3096,12 @@ void CTFPlayerShared::ConditionThink( void )
 	if ( m_flTimedSpeedBonusEndTime > 0.f && !HasTimedSpeedBonus() )
 	{
 		m_flTimedSpeedBonusEndTime = 0.f;
+		m_pOuter->TeamFortress_SetSpeed();
+	}
+
+	if ( m_flAirDashSlowEndTime > 0.f && !HasAirDashSlow() )
+	{
+		m_flAirDashSlowEndTime = 0.f;
 		m_pOuter->TeamFortress_SetSpeed();
 	}
 
@@ -7585,6 +7599,15 @@ void CTFPlayerShared::AddTimedSpeedBonus( float flDuration )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Cap the player's speed for a while after an air jump
+//-----------------------------------------------------------------------------
+void CTFPlayerShared::AddAirDashSlow( float flDuration )
+{
+	m_flAirDashSlowEndTime = gpGlobals->curtime + flDuration;
+	m_pOuter->TeamFortress_SetSpeed();
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Switch between the disguise's speed and our own speed while disguised
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::ToggleDisguiseSpeed( void )
@@ -10630,6 +10653,14 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 	// Some items add speed while equipped, as a fraction of TF_MOVESPEED_PERCENT_HU
 	float flPassiveSpeedBonus = 0.f;
 	CALL_ATTRIB_HOOK_FLOAT( flPassiveSpeedBonus, add_player_movespeed );
+
+	// Some only while carrying the flag in CTF
+	ETFFlagType eNonCTFFlags[] = { TF_FLAGTYPE_PLAYER_DESTRUCTION, TF_FLAGTYPE_ROBOT_DESTRUCTION };
+	if ( HasTheFlag( eNonCTFFlags, ARRAYSIZE( eNonCTFFlags ) ) )
+	{
+		CALL_ATTRIB_HOOK_FLOAT( flPassiveSpeedBonus, add_flag_carrier_movespeed );
+	}
+
 	if ( flPassiveSpeedBonus != 0.f )
 	{
 		maxfbspeed = Max( maxfbspeed + flPassiveSpeedBonus * TF_MOVESPEED_PERCENT_HU, 1.f );
@@ -10768,6 +10799,11 @@ float CTFPlayer::TeamFortress_CalculateMaxSpeed( bool bIgnoreSpecialAbility /*= 
 // 		{
 // 			maxfbspeed *= 1.25f;
 // 		}
+	}
+
+	if ( m_Shared.HasAirDashSlow() )
+	{
+		maxfbspeed = Min( maxfbspeed, TF_AIR_DASH_SLOW_SPEED );
 	}
 
 	// Mann Vs Machine mode has a speed penalty for carrying the flag

@@ -1645,7 +1645,7 @@ wpntranslation_class_weapons_t pszWpnEntTranslationList[] =
 			"tf_weapon_bottle",			// TF_CLASS_DEMOMAN,
 			"",							// TF_CLASS_MEDIC,
 			"",							// TF_CLASS_HEAVYWEAPONS,
-			"",							// TF_CLASS_PYRO,
+			"tf_weapon_fireaxe",		// TF_CLASS_PYRO,
 			"",							// TF_CLASS_SPY,
 			"",							// TF_CLASS_ENGINEER,		
 		}
