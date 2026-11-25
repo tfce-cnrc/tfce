@@ -25,12 +25,13 @@
 #define CTFGasManager C_TFGasManager
 #endif
 
-#define TF_GAS_LIFETIME	5.f
+#define TF_GAS_LIFETIME	6.f
 #define TF_GAS_POINT_RADIUS	25.f
 #define TF_GAS_AFTERBURN_RATE 10.f
 #define TF_GAS_PROJ_SPEED 2000.f
 #define TF_GAS_FALLRATE 5.f
 #define TF_GAS_MOVE_DISTANCE 10.f
+#define TF_GAS_EXPLOSION_DAMAGE 50.f	// Dealt to enemies in the cloud when fire from the thrower's team sets it off
 
 #define TF_WEAPON_JAR_GAS_JAR_MODEL	"models/weapons/c_models/c_gascan/c_gascan.mdl"
 #define TF_WEAPON_JAR_GAS_JAR_MODEL_FESTIVIZED	"models/weapons/c_models/c_gascan/c_gascan_festivizer_projectile.mdl"
@@ -52,7 +53,6 @@ public:
 	virtual CTFProjectile_Jar* CreateJarProjectile( const Vector &position, const QAngle &angles, const Vector &velocity, const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo ) OVERRIDE;
 	virtual float GetAfterburnRateOnHit() const OVERRIDE;
 	virtual void OnResourceMeterFilled() OVERRIDE;
-	virtual float GetDefaultItemChargeMeterValue( void ) const OVERRIDE { return 0.f; }
 #else
 	virtual const char* ModifyEventParticles( const char* token ) OVERRIDE;
 	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) OVERRIDE;
@@ -118,6 +118,9 @@ public:
 	static CTFGasManager* Create( CBaseEntity *pOwner, const Vector& vPos );
 	void AddGas();
 	virtual void OnCollide( CBaseEntity *pEnt, int iPointIndex ) OVERRIDE;
+
+	bool IsTouchedByTeamFire( void ) const;
+	void Ignite( void );
 #else
 	virtual void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
 #endif // GAME_DLL

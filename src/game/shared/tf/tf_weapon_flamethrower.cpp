@@ -66,7 +66,7 @@ const float	tf_flamethrower_airblast_cone_angle = 35.0f;
 
 const float	tf_flamethrower_new_flame_fire_delay = 0.02f;
 const float	tf_flamethrower_damage_per_tick = 13.f;
-ConVar  tf_flamethrower_burstammo("tf_flamethrower_burstammo", "20", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "How much ammo does the air burst use per shot." );
+ConVar  tf_flamethrower_burstammo("tf_flamethrower_burstammo", "40", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "How much ammo does the air burst use per shot." );
 ConVar  tf_flamethrower_flametime("tf_flamethrower_flametime", "0.5", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Time to live of flame damage entities." );
 
 
@@ -138,6 +138,10 @@ ConVar tf_airblast_cray_pitch_control( "tf_airblast_cray_pitch_control", "0", FC
 #define TF_FLAMETHROWER_MUZZLEPOS_UP			-12.0f
 
 #define TF_FLAMETHROWER_AMMO_PER_SECOND_PRIMARY_ATTACK		14.0f
+
+#define TF_FLAMETHROWER_FLAME_COOLDOWN_TIME		0.2f	// Time from the end of one flame burst to the start of the next
+#define TF_FLAMETHROWER_AIRBLAST_REFIRE_TIME	1.1f	// Time between airblasts
+#define TF_FLAMETHROWER_AIRBLAST_TO_FIRE_TIME	0.7f	// Time from an airblast to the next flame burst
 
 #define TF_FLAMETHROWER_HITACCURACY_MED			40.0f
 #define TF_FLAMETHROWER_HITACCURACY_HIGH		60.0f
@@ -607,6 +611,11 @@ void CTFFlameThrower::ItemPostFrame()
 			SetWeaponState( FT_STATE_IDLE );
 			m_bCritFire = false;
 			m_bHitTarget = false;
+
+			// The next burst can't start right away
+			float flCooldown = TF_FLAMETHROWER_FLAME_COOLDOWN_TIME;
+			CALL_ATTRIB_HOOK_FLOAT( flCooldown, mult_flame_cooldown_time );
+			m_flNextPrimaryAttack = Max( m_flNextPrimaryAttack.Get(), gpGlobals->curtime + flCooldown );
 		}
 
 		if ( bSpinDown )
@@ -1026,8 +1035,8 @@ void CTFFlameThrower::FireAirBlast( int iAmmoPerShot )
 		fAirblastRefireTimeScale *= 0.5f;
 	}
 
-	m_flNextSecondaryAttack = gpGlobals->curtime + (0.75f * fAirblastRefireTimeScale);	
-	m_flNextPrimaryAttack = gpGlobals->curtime + (1.0f * fAirblastRefireTimeScale * fAirblastPrimaryRefireTimeScale);
+	m_flNextSecondaryAttack = gpGlobals->curtime + ( TF_FLAMETHROWER_AIRBLAST_REFIRE_TIME * fAirblastRefireTimeScale );
+	m_flNextPrimaryAttack = gpGlobals->curtime + ( TF_FLAMETHROWER_AIRBLAST_TO_FIRE_TIME * fAirblastRefireTimeScale * fAirblastPrimaryRefireTimeScale );
 	m_flResetBurstEffect = gpGlobals->curtime + 0.05f;
 
 	pOwner->RemoveAmmo( iAmmoPerShot, m_iPrimaryAmmoType );
@@ -1185,6 +1194,10 @@ void CTFFlameThrower::SecondaryAttack()
 	}
 
 	if ( iAmmo < iAmmoPerShot )
+		return;
+
+	// No airblast while flames are coming out
+	if ( m_iWeaponState == FT_STATE_STARTFIRING || m_iWeaponState == FT_STATE_FIRING )
 		return;
 
 	// normal air blast?

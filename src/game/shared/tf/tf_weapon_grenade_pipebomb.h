@@ -52,8 +52,6 @@ public:
 	virtual int			GetDamageType();
 	bool				HasStickyEffects() const { return m_iType == TF_GL_MODE_REMOTE_DETONATE || m_iType == TF_GL_MODE_REMOTE_DETONATE_PRACTICE; }
 
-	bool				ShouldMiniCritOnReflect() const;
-
 	void				SetChargeTime( float flChargeTime )				{ m_flChargeTime = flChargeTime; }
 
 	CNetworkVar( bool, m_bTouched );
@@ -135,6 +133,9 @@ public:
 
 	virtual bool	IsDeflectable( void ) OVERRIDE { return true; }
 	virtual void	Deflected( CBaseEntity *pDeflectedBy, Vector& vecDir );
+
+	// Does what this does on hit depend on how long it has been flying? Reflecting it starts that time over.
+	virtual bool	HasFlightTimeEffects( void ) const { return false; }
 
 	virtual int		GetDamageCustom();
 	float			GetTouchedTime()	{ return m_flTouchedTime; }

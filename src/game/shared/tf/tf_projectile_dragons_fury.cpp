@@ -32,13 +32,16 @@
 #endif
 
 ConVar tf_fireball_distance( "tf_fireball_distance", "500", FCVAR_REPLICATED | FCVAR_CHEAT ); // 375 = 3000 * 0.125, which is the speed and lifetime we tested with
-ConVar tf_fireball_speed( "tf_fireball_speed", "3000", FCVAR_REPLICATED | FCVAR_CHEAT );
-ConVar tf_fireball_damage( "tf_fireball_damage", "25", FCVAR_REPLICATED | FCVAR_CHEAT );
+ConVar tf_fireball_speed( "tf_fireball_speed", "2000", FCVAR_REPLICATED | FCVAR_CHEAT );
+ConVar tf_fireball_damage( "tf_fireball_damage", "40", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar tf_fireball_burn_duration( "tf_fireball_burn_duration", "2", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar tf_fireball_radius( "tf_fireball_radius", "22.5", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar tf_fireball_draw_debug_radius( "tf_fireball_draw_debug_radius", "0", FCVAR_REPLICATED | FCVAR_CHEAT );
-ConVar tf_fireball_burning_bonus( "tf_fireball_burning_bonus", "3", FCVAR_REPLICATED | FCVAR_CHEAT );
+ConVar tf_fireball_burning_bonus( "tf_fireball_burning_bonus", "2", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar tf_fireball_max_lifetime( "tf_fireball_max_lifetime", "0.5", FCVAR_REPLICATED | FCVAR_CHEAT );
+
+// Damage multiplier against buildings and anything else that can't burn
+#define TF_FIREBALL_NONPLAYER_DAMAGE_MULT	2.f
 
 
 class CTFProjectile_BallOfFire : public CTFProjectile_Rocket
@@ -231,17 +234,19 @@ public:
 		StopAndFizzle();
 	}
 
-	void RefundAmmo()
+	virtual void UpdateOnRemove() OVERRIDE
 	{
-		if ( !m_bRefunded )
+		// Let the launcher know nothing was hit
+		if ( !m_bHitEnemy )
 		{
 			CTFWeaponFlameBall* pFlameLauncher = dynamic_cast< CTFWeaponFlameBall* >( GetLauncher() );
 			if ( pFlameLauncher )
 			{
-				pFlameLauncher->RefundAmmo( 1 );
-				m_bRefunded = true;
+				pFlameLauncher->OnFireballMissed();
 			}
 		}
+
+		BaseClass::UpdateOnRemove();
 	}
 
 	virtual const char *GetExplodeEffectSound()	const		{ return "Halloween.spell_fireball_impact"; }
@@ -364,12 +369,23 @@ public:
 			// to get in range as a Pyro you deserve to destroy it.  We're going to give the bonus
 			// damage always against these targets to help with this.
 			bBonusDamage = true;
-			info.SetDamage( GetDamage() * tf_fireball_burning_bonus.GetFloat() );
+			info.SetDamage( GetDamage() * TF_FIREBALL_NONPLAYER_DAMAGE_MULT );
 			info.SetDamageCustom( TF_DMG_CUSTOM_DRAGONS_FURY_BONUS_BURNING );
 		}
 
+		m_bHitEnemy = true;
 
-		RefundAmmo();
+		// Hitting a burning player shortens the time to the next shot, once per fireball
+		if ( pTFPlayer && bBonusDamage && !m_bHitBurningPlayer )
+		{
+			m_bHitBurningPlayer = true;
+
+			CTFWeaponFlameBall* pFlameLauncher = dynamic_cast< CTFWeaponFlameBall* >( GetLauncher() );
+			if ( pFlameLauncher )
+			{
+				pFlameLauncher->OnFireballHitBurningPlayer();
+			}
+		}
 		
 		// Hurt 'em.
 		Vector dir;
@@ -559,7 +575,8 @@ private:
 	CNetworkVector( m_vecInitialVelocity );
 
 #ifdef GAME_DLL
-	bool m_bRefunded = false;
+	bool m_bHitEnemy = false;
+	bool m_bHitBurningPlayer = false;
 	bool m_bFizzling = false;
 	bool m_bImpactSoundPlayed = false;
 	bool m_bBonusSoundPlayed = false;

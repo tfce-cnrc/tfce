@@ -36,7 +36,6 @@ public:
 	virtual bool		Deploy( void ) OVERRIDE;
 	virtual void		StartHolsterAnim( void ) OVERRIDE;
 	virtual bool		CanDeploy( void ) OVERRIDE { return true; }
-	virtual bool		CanHolster( void ) const OVERRIDE;
 	virtual bool		VisibleInWeaponSelection( void ) { return true; }
 	virtual const CEconItemView *GetTauntItem() const OVERRIDE;
 	virtual bool		CanInspect() const OVERRIDE { return false; }
@@ -81,7 +80,6 @@ private:
 #endif // CLIENT_DLL
 
 	CNetworkVar( float, m_flInitLaunchTime );
-	CNetworkVar( float, m_flLaunchTime );
 	CNetworkVar( float, m_flToggleEndTime );
 	CNetworkVar( bool, m_bPassengerHookDeployed );
 	CNetworkVar( bool, m_bEnabled );

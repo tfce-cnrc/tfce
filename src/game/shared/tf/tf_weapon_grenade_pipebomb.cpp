@@ -154,14 +154,6 @@ int	CTFGrenadePipebombProjectile::GetDamageType( void )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-bool CTFGrenadePipebombProjectile::ShouldMiniCritOnReflect() const
-{
-	return GetType() == TF_GL_MODE_REGULAR;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 void CTFGrenadePipebombProjectile::UpdateOnRemove( void )
 {
 	// Tell our launcher that we were removed
@@ -1255,6 +1247,11 @@ void CTFGrenadePipebombProjectile::Deflected( CBaseEntity *pDeflectedBy, Vector&
 		if ( pTFDeflector->m_Shared.IsCritBoosted() )
 		{
 			SetCritical( true );
+		}
+
+		if ( HasFlightTimeEffects() )
+		{
+			m_flCreationTime = gpGlobals->curtime;
 		}
 	}
 

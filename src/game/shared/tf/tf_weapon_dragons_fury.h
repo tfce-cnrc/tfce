@@ -47,8 +47,8 @@ public:
 	virtual CBaseEntity *FireProjectile( CTFPlayer *pPlayer );
 
 	virtual void	PrimaryAttack( void ) OVERRIDE;
-	virtual void	SecondaryAttack( void ) OVERRIDE;
 	virtual void	ItemPostFrame( void ) OVERRIDE;
+	virtual void	WeaponReset( void ) OVERRIDE;
 
 	bool HasFullCharge() const;
 
@@ -57,7 +57,10 @@ public:
 
 #ifdef GAME_DLL
 	virtual float GetInitialAfterburnDuration() const OVERRIDE { return 0.f; }
-	void RefundAmmo( int nAmmo );
+
+	// A fireball hitting a burning player shortens the time between shots, a miss lengthens it back
+	void OnFireballHitBurningPlayer( void );
+	void OnFireballMissed( void );
 #else
 	virtual void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 	virtual bool	ShouldDrawMeter() const OVERRIDE;
@@ -72,7 +75,8 @@ private:
 	void StopPressureSound();
 #endif
 
-	CNetworkVar( float, m_flRechargeScale );
+	// Time between shots, as a fraction of the base time
+	CNetworkVar( float, m_flFireIntervalScale );
 
 	int m_nNeedlePoseParam = -1;
 	int m_nBarrelPoseParam = -1;

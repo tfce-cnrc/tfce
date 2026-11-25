@@ -20,7 +20,6 @@
 	#include "ilagcompensationmanager.h"
 #endif
 
-extern ConVar tf_flamethrower_burstammo;
 extern ConVar tf_fireball_distance;
 
 //=============================================================================
@@ -30,9 +29,9 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFWeaponFlameBall, DT_WeaponFlameBall )
 
 BEGIN_NETWORK_TABLE( CTFWeaponFlameBall, DT_WeaponFlameBall )
 #ifdef CLIENT_DLL
-	RecvPropFloat( RECVINFO( m_flRechargeScale ) ),
+	RecvPropFloat( RECVINFO( m_flFireIntervalScale ) ),
 #else
-	SendPropFloat( SENDINFO( m_flRechargeScale ) ),
+	SendPropFloat( SENDINFO( m_flFireIntervalScale ), 0, SPROP_NOSCALE ),
 #endif
 END_NETWORK_TABLE()
 
@@ -54,12 +53,12 @@ END_DATADESC()
 #define DRAGONS_FURY_NEEDLE_POSEPARAM "charge_level"
 #define DRAGONS_FURY_BARREL_RECOIL "reload"
 
-ConVar tf_fireball_airblast_recharge_penalty( "tf_fireball_airblast_recharge_penalty", "0.5", FCVAR_REPLICATED | FCVAR_CHEAT );
-ConVar tf_fireball_hit_recharge_boost( "tf_fireball_hit_recharge_boost", "1.5", FCVAR_REPLICATED | FCVAR_CHEAT );
+#define TF_FIREBALL_INTERVAL_STEP		0.2f	// Change to the time between shots on a burning player hit or a miss
+#define TF_FIREBALL_INTERVAL_SCALE_MIN	0.5f	// Shortest time between shots, as a fraction of the base time
 
 CTFWeaponFlameBall::CTFWeaponFlameBall()
 {
-	m_flRechargeScale = 1.f;
+	m_flFireIntervalScale = 1.f;
 	
 #ifdef GAME_DLL
 	m_pSndPressure = NULL;
@@ -193,46 +192,6 @@ CBaseEntity* CTFWeaponFlameBall::FireProjectile( CTFPlayer *pPlayer )
 	return NULL;
 }
 
-void CTFWeaponFlameBall::SecondaryAttack( void )
-{
-	// Dragon's Fury requires full-pressure (primary meter) to be able to fire
-	if ( !HasFullCharge() )
-		return;
-
-	// Get the player owning the weapon.
-	CTFPlayer *pPlayer = ToTFPlayer( GetPlayerOwner() );
-	if ( !pPlayer )
-		return;
-
-	int iAmmo = pPlayer->GetAmmoCount( m_iPrimaryAmmoType );
-
-	// charged airblast
-	int iChargedAirblast = 0;
-	CALL_ATTRIB_HOOK_INT( iChargedAirblast, set_charged_airblast );
-	float flMultAmmoPerShot = 1.0f;
-	CALL_ATTRIB_HOOK_FLOAT( flMultAmmoPerShot, mult_airblast_cost );
-	int iAmmoPerShot = tf_flamethrower_burstammo.GetInt() * flMultAmmoPerShot;
-
-
-	if ( iAmmo < iAmmoPerShot )
-		return;
-
-	BaseClass::SecondaryAttack();
-
-#ifdef CLIENT_DLL
-	if ( prediction->InPrediction() && prediction->IsFirstTimePredicted() )
-#endif
-	{
-		Assert( m_flRechargeScale == 1.f );
-	}
-	m_flRechargeScale = tf_fireball_airblast_recharge_penalty.GetFloat();
-	pPlayer->m_Shared.SetItemChargeMeter( LOADOUT_POSITION_PRIMARY, 0.f );
-#ifdef GAME_DLL
-	StartPressureSound();
-	CSoundEnvelopeController::GetController().SoundChangePitch( m_pSndPressure, 80, 0.3f );
-#endif
-}
-
 bool CTFWeaponFlameBall::HasFullCharge() const
 {
 	CTFPlayer *pOwner = ToTFPlayer( GetPlayerOwner() );
@@ -277,9 +236,15 @@ void CTFWeaponFlameBall::ItemPostFrame( void )
 	}
 }
 
+void CTFWeaponFlameBall::WeaponReset( void )
+{
+	BaseClass::WeaponReset();
+
+	m_flFireIntervalScale = 1.f;
+}
+
 void CTFWeaponFlameBall::OnResourceMeterFilled()
 {
-	m_flRechargeScale = 1.f;
 #ifdef GAME_DLL
 	StopPressureSound();
 	EmitSound( "Weapon_DragonsFury.PressureBuildStop" );
@@ -288,25 +253,26 @@ void CTFWeaponFlameBall::OnResourceMeterFilled()
 
 float CTFWeaponFlameBall::GetMeterMultiplier() const
 {
-	return m_flRechargeScale;
+	// The meter fills over the time between shots
+	return 1.f / m_flFireIntervalScale;
 }
 
 #ifdef GAME_DLL
 
-void CTFWeaponFlameBall::RefundAmmo( int nAmmo )
+void CTFWeaponFlameBall::OnFireballHitBurningPlayer( void )
 {
-	if ( HasFullCharge() )
-		return;
+	m_flFireIntervalScale = Max( m_flFireIntervalScale - TF_FIREBALL_INTERVAL_STEP, TF_FIREBALL_INTERVAL_SCALE_MIN );
 
-	Assert( m_flRechargeScale == 1.f );
-	m_flRechargeScale = tf_fireball_hit_recharge_boost.GetFloat();
-
-	// When we get a successful refund, we want to pitch-up the repressurization sound
-	// so the user gets the idea that it's going faster (because it is)
-	if ( m_pSndPressure )
+	// Pitch up the repressurization sound so the user gets the idea that it's going faster (because it is)
+	if ( m_pSndPressure && !HasFullCharge() )
 	{
 		CSoundEnvelopeController::GetController().SoundChangePitch( m_pSndPressure, 120.f, 0.2f );
 	}
+}
+
+void CTFWeaponFlameBall::OnFireballMissed( void )
+{
+	m_flFireIntervalScale = Min( m_flFireIntervalScale + TF_FIREBALL_INTERVAL_STEP, 1.f );
 }
 
 void CTFWeaponFlameBall::StartPressureSound()

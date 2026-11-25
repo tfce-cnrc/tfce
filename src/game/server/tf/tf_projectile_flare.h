@@ -45,6 +45,7 @@ public:
 	virtual void	Explode( trace_t *pTrace, CBaseEntity *pOther );
 	void			Explode_Air( trace_t *pTrace, int bitsDamageType, bool bSelfOnly = false );
 	void			Detonate( bool bSelfOnly = false );
+	void			DestroyStickybombs( const Vector &vecOrigin, float flRadius, CBaseEntity *pAttacker );
 	virtual float	GetRadius( void );
 	void			SendDeathNotice( void );
 

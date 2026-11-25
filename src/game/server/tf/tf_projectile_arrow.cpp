@@ -1188,6 +1188,9 @@ void CTFProjectile_Arrow::Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir )
 	IncrementDeflected();
 	SetScorer( pTFDeflector );
 
+	// Healing bolt damage grows with flight time, which starts over
+	m_flInitTime = gpGlobals->curtime;
+
 	// Purge our hit list so we can hit everyone again
 	m_HitEntities.Purge();
 	// Add ourselves so we dont hit ourselves

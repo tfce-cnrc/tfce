@@ -9,6 +9,7 @@
 #include "tf_fx.h"
 #include "tf_player.h"
 #include "tf_weapon_flaregun.h"
+#include "tf_weapon_grenade_pipebomb.h"
 #include "tf_gamerules.h"
 #include "tf_weapon_schema_data.h"
 
@@ -19,6 +20,8 @@
 #define FLARE_MODEL					"models/weapons/w_models/w_flaregun_shell.mdl"
 #define FLARE_GRAVITY				0.3f
 #define FLARE_SPEED					2000.0f
+#define FLARE_SLOW_AMOUNT			0.4f	// Movement speed reduction from slow_enemy_on_hit_duration
+#define FLARE_SCORCHSHOT_KNOCKBACK	400.0f
 
 #define FLARE_THINK_CONTEXT			"CTFProjectile_FlareThink"
 
@@ -107,6 +110,13 @@ void CTFProjectile_Flare::Spawn()
 {
 	SetModel( FLARE_MODEL );
 	BaseClass::Spawn();
+
+	// Scorch Shot flares are as wide as grenades
+	CTFFlareGun *pFlareGun = dynamic_cast< CTFFlareGun* >( GetLauncher() );
+	if ( pFlareGun && pFlareGun->GetFlareGunType() == FLAREGUN_SCORCHSHOT )
+	{
+		UTIL_SetSize( this, TF_GRENADE_PROJECTILE_MINS, TF_GRENADE_PROJECTILE_MAXS );
+	}
 
 	float flHeatSeekPower = GetHeatSeekPower();
 
@@ -236,8 +246,6 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 
 				Vector vVelocity = GetAbsVelocity();
 
-				// Check if burning before damage
-				bool bIsBurningVictim = pTFVictim->m_Shared.InCond( TF_COND_BURNING );
 				int iDamageType = GetDamageType();
 				
 				// Prevent the normal push force cause we are going to add it
@@ -262,8 +270,14 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 						pTFVictim->m_Shared.StunPlayer( 0.5, 1.f, TF_STUN_MOVEMENT, ToTFPlayer( pAttacker ) );
 					}
 					
-					float flForce = bIsBurningVictim ? 400.0f : 100.0f;
-					pTFVictim->ApplyGenericPushbackImpulse( vecToTarget * flForce, ToTFPlayer( pAttacker ) );
+					pTFVictim->ApplyGenericPushbackImpulse( vecToTarget * FLARE_SCORCHSHOT_KNOCKBACK, ToTFPlayer( pAttacker ) );
+
+					float flSlowDuration = 0.f;
+					CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pFlareGun, flSlowDuration, slow_enemy_on_hit_duration );
+					if ( flSlowDuration > 0.f )
+					{
+						pTFVictim->m_Shared.StunPlayer( flSlowDuration, FLARE_SLOW_AMOUNT, TF_STUN_MOVEMENT, ToTFPlayer( pAttacker ) );
+					}
 				}
 
 				// It loses almost all of its speed and pops into the air
@@ -361,11 +375,10 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 		// Stick into and object and fizzle a little while.
 		SetContextThink( &CTFProjectile_Flare::ImpactThink, gpGlobals->curtime, FLARE_THINK_CONTEXT );
 
-		// Only do this for the Detonator
+		// Detonator and Scorch Shot flares explode on surfaces
 		if ( bDetonate )
 		{
-			// Scorch Shot can still light others in this case
-			Detonate( pFlareGun->GetFlareGunType() != FLAREGUN_SCORCHSHOT );
+			Detonate( false );
 		}
 	}
 	else
@@ -422,6 +435,11 @@ void CTFProjectile_Flare::Explode_Air( trace_t *pTrace, int bitsDamageType, bool
 		CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, GetDamage(), bitsDamageType | DMG_HALF_FALLOFF, TF_DMG_CUSTOM_FLARE_EXPLOSION );
 		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, NULL, TF_FLARE_RADIUS_FOR_FJS );
 		TFGameRules()->RadiusDamage( radiusinfo );
+
+		if ( !bSelfOnly )
+		{
+			DestroyStickybombs( vecOrigin, flRadius, pAttacker );
+		}
 	}
 
 	const char *pszParticle = bSelfOnly ? "Explosions_MA_FlyingEmbers" : "ExplosionCore_MidAir_Flare";
@@ -431,6 +449,36 @@ void CTFProjectile_Flare::Explode_Air( trace_t *pTrace, int bitsDamageType, bool
 
 	SendDeathNotice();
 	UTIL_Remove( this );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Explosions of flares with explosion_destroys_stickybombs destroy enemy stickybombs in range
+//-----------------------------------------------------------------------------
+void CTFProjectile_Flare::DestroyStickybombs( const Vector &vecOrigin, float flRadius, CBaseEntity *pAttacker )
+{
+	int iDestroyStickybombs = 0;
+	CALL_ATTRIB_HOOK_INT_ON_OTHER( m_hLauncher, iDestroyStickybombs, explosion_destroys_stickybombs );
+	if ( !iDestroyStickybombs || !pAttacker )
+		return;
+
+	CBaseEntity *pEntities[256];
+	int nCount = UTIL_EntitiesInSphere( pEntities, ARRAYSIZE( pEntities ), vecOrigin, flRadius, FL_GRENADE );
+	for ( int i = 0; i < nCount; i++ )
+	{
+		CTFGrenadePipebombProjectile *pStickybomb = dynamic_cast< CTFGrenadePipebombProjectile* >( pEntities[i] );
+		if ( !pStickybomb || !pStickybomb->HasStickyEffects() || pStickybomb->InSameTeam( pAttacker ) )
+			continue;
+
+		// Walls block the explosion
+		trace_t tr;
+		UTIL_TraceLine( vecOrigin, pStickybomb->WorldSpaceCenter(), MASK_SOLID_BRUSHONLY, this, COLLISION_GROUP_NONE, &tr );
+		if ( tr.fraction < 1.f )
+			continue;
+
+		// Blast fire damage breaks stickybombs, see CTFGrenadePipebombProjectile::OnTakeDamage
+		CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, 1.f, DMG_BLAST | DMG_IGNITE, TF_DMG_CUSTOM_FLARE_EXPLOSION );
+		pStickybomb->TakeDamage( info );
+	}
 }
 
 //-----------------------------------------------------------------------------
