@@ -26,6 +26,7 @@
 #include "particle_parse.h"
 #include "tf_projectile_base.h"
 #include "tf_gamerules.h"
+#include "entity_healthkit.h"
 #endif
 
 const float DEFAULT_ORNAMENT_EXPLODE_RADIUS = 50.0f;
@@ -92,6 +93,34 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_bat_giftwrap );
 // -- CTFBat_Giftwrap
 
 
+// CTFBat_Fireball --
+IMPLEMENT_NETWORKCLASS_ALIASED( TFBat_Fireball, DT_TFWeaponBat_Fireball )
+
+BEGIN_NETWORK_TABLE( CTFBat_Fireball, DT_TFWeaponBat_Fireball )
+END_NETWORK_TABLE()
+
+BEGIN_PREDICTION_DATA( CTFBat_Fireball )
+END_PREDICTION_DATA()
+
+LINK_ENTITY_TO_CLASS( tf_weapon_bat_fireball, CTFBat_Fireball );
+PRECACHE_WEAPON_REGISTER( tf_weapon_bat_fireball );
+// -- CTFBat_Fireball
+
+
+// CTFBat_Snack --
+IMPLEMENT_NETWORKCLASS_ALIASED( TFBat_Snack, DT_TFWeaponBat_Snack )
+
+BEGIN_NETWORK_TABLE( CTFBat_Snack, DT_TFWeaponBat_Snack )
+END_NETWORK_TABLE()
+
+BEGIN_PREDICTION_DATA( CTFBat_Snack )
+END_PREDICTION_DATA()
+
+LINK_ENTITY_TO_CLASS( tf_weapon_bat_snack, CTFBat_Snack );
+PRECACHE_WEAPON_REGISTER( tf_weapon_bat_snack );
+// -- CTFBat_Snack
+
+
 // TFStunBall --
 IMPLEMENT_NETWORKCLASS_ALIASED( TFStunBall, DT_TFProjectile_StunBall )
 BEGIN_NETWORK_TABLE( CTFStunBall, DT_TFProjectile_StunBall )
@@ -104,9 +133,10 @@ PRECACHE_WEAPON_REGISTER( tf_projectile_stun_ball );
 #define TF_WEAPON_STUNBALL_MODEL			"models/weapons/w_models/w_baseball.mdl"
 
 #if defined( GAME_DLL )
-ConVar tf_scout_stunball_base_duration( "tf_scout_stunball_base_duration", "6.0", FCVAR_DEVELOPMENTONLY );
+ConVar tf_scout_stunball_base_duration( "tf_scout_stunball_base_duration", "4.0", FCVAR_DEVELOPMENTONLY );
 ConVar tf_scout_stunball_base_speed( "tf_scout_stunball_base_speed", "3000", FCVAR_DEVELOPMENTONLY );
-ConVar sv_proj_stunball_damage( "sv_proj_stunball_damage", "15", FCVAR_DEVELOPMENTONLY );
+ConVar sv_proj_stunball_damage( "sv_proj_stunball_damage", "30", FCVAR_DEVELOPMENTONLY );
+ConVar sv_proj_ornament_damage( "sv_proj_ornament_damage", "15", FCVAR_DEVELOPMENTONLY );
 #endif
 // -- TFStunBall
 
@@ -122,6 +152,30 @@ PRECACHE_WEAPON_REGISTER( tf_projectile_ball_ornament );
 #define TF_WEAPON_BALL_ORNAMENT_VM_MODEL		"models/weapons/c_models/c_xms_festive_ornament.mdl"
 #define TF_WEAPON_BALL_ORNAMENT_MODEL			"models/weapons/c_models/c_xms_festive_ornament.mdl"
 // -- CTFBall_Ornament
+
+
+// CTFProjectile_BatFireball --
+IMPLEMENT_NETWORKCLASS_ALIASED( TFProjectile_BatFireball, DT_TFProjectile_BatFireball )
+BEGIN_NETWORK_TABLE( CTFProjectile_BatFireball, DT_TFProjectile_BatFireball )
+END_NETWORK_TABLE()
+
+LINK_ENTITY_TO_CLASS( tf_projectile_bat_fireball, CTFProjectile_BatFireball );
+PRECACHE_WEAPON_REGISTER( tf_projectile_bat_fireball );
+
+#define TF_BAT_FIREBALL_SPEED				2000.f
+#define TF_BAT_FIREBALL_DAMAGE				15.f
+#define TF_BAT_FIREBALL_AFTERBURN			4.f
+#define TF_BAT_FIREBALL_SOUND				"Weapon_FlareGun.Single"
+#define TF_BAT_FIREBALL_BURNOUT_PARTICLE	"ExplosionCore_MidAir_Flare"
+// -- CTFProjectile_BatFireball
+
+
+#define TF_BAT_SNACK_SPEED					500.f
+#define TF_BAT_SNACK_PITCH					-10.f
+#define TF_BAT_SNACK_MINS					Vector( -17, -17, -10 )
+#define TF_BAT_SNACK_MAXS					Vector( 17, 17, 10 )
+#define TF_BAT_SNACK_THROWER_TOUCH_DELAY	0.3f
+#define TF_BAT_SNACK_SOUND					"Weapon_BaseballBat.HitBall"
 
 
 
@@ -409,13 +463,21 @@ void CTFBat_Wood::RemoveBallChild()
 #endif
 
 //-----------------------------------------------------------------------------
+// Purpose: Does this bat's alternate fire launch anything?
+//-----------------------------------------------------------------------------
+bool CTFBat_Wood::CanLaunchBalls( void )
+{
+	int iWeaponMod = 0;
+	CALL_ATTRIB_HOOK_INT( iWeaponMod, set_weapon_mode );
+	return ( iWeaponMod != 0 );
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Determines if there is space to create a ball.
 //-----------------------------------------------------------------------------
 bool CTFBat_Wood::CanCreateBall( CTFPlayer* pPlayer )
 {
-	int iWeaponMod = 0;
-	CALL_ATTRIB_HOOK_INT( iWeaponMod, set_weapon_mode );
-	if ( iWeaponMod == 0 )
+	if ( !CanLaunchBalls() )
 		return false;
 
 	if ( pPlayer->GetWaterLevel() == WL_Eyes )
@@ -501,6 +563,16 @@ CBaseEntity* CTFBat_Wood::CreateBall( void )
 	if ( !pBall )
 		return NULL;
 
+	InitBall( pBall, vecVelocity, angImpulse, pPlayer );
+
+	return pBall;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Launch a newly created ball
+//-----------------------------------------------------------------------------
+void CTFBat_Wood::InitBall( CTFStunBall *pBall, const Vector &vecVelocity, const AngularImpulse &angImpulse, CTFPlayer *pPlayer )
+{
 	CalcIsAttackCritical();
 
 	pBall->m_iOriginalOwnerID = m_iEnemyBallID;
@@ -510,9 +582,7 @@ CBaseEntity* CTFBat_Wood::CreateBall( void )
 	pBall->InitGrenade( vecVelocity, angImpulse, pPlayer, GetTFWpnData() );
 	pBall->SetLauncher( this );
 	pBall->SetOwnerEntity( pPlayer );
-	pBall->SetInitialSpeed( tf_scout_stunball_base_speed.GetInt() );
-
-	return pBall;
+	pBall->SetInitialSpeed( vecVelocity.Length() );
 }
 
 // -- SERVER ONLY
@@ -664,7 +734,7 @@ void CTFStunBall::Spawn( void )
 	SetContextThink( &CBaseEntity::SUB_Remove, gpGlobals->curtime + 15, "DieContext" );
 
 	// Draw the trail for the Baseball on spawn
-	if ( !m_pBallTrail )
+	if ( !m_pBallTrail && HasBallTrail() )
 	{
 		const char *pTrailTeamName = ( GetTeamNumber() == TF_TEAM_RED ) ? "effects/baseballtrail_red.vmt" : "effects/baseballtrail_blu.vmt";
 		CSpriteTrail *pTempTrail = NULL;
@@ -698,6 +768,7 @@ void CTFStunBall::Explode( trace_t *pTrace, int bitsDamageType )
 // Purpose: Stun the person we smashed into.
 //-----------------------------------------------------------------------------
 #define FLIGHT_TIME_TO_MAX_STUN	0.8f
+#define TF_STUNBALL_LONG_RANGE_DURATION	5.f
 void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 {
 	if ( !pOther || !pOther->IsPlayer() )
@@ -724,12 +795,28 @@ void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 	if ( flLifeTimeRatio > 0.1f )
 	{
 		bool bMax = flLifeTimeRatio >= 1.f;
-		int iStunFlags = ( bMax ) ? TF_STUN_SPECIAL_SOUND | TF_STUN_MOVEMENT : TF_STUN_SOUND | TF_STUN_MOVEMENT;
+		bool bBoss = TFGameRules() && TFGameRules()->GameModeUsesMiniBosses() && ( pPlayer->IsMiniBoss() || pPlayer->GetModelScale() > 1.0f );
+
+		// The longer the ball travels, the longer it slows its victim
+		int iStunFlags = TF_STUN_SOUND | TF_STUN_MOVEMENT;
 		float flStunAmount = 0.5f;
-		float flStunDuration = Max( 2.f, tf_scout_stunball_base_duration.GetFloat() * flLifeTimeRatio );
+		float flStunDuration = tf_scout_stunball_base_duration.GetFloat() * flLifeTimeRatio;
+
+		// Long range hits stop the victim from moving or attacking instead, and mark them for death
 		if ( bMax )
 		{
-			flStunDuration += 1.0;
+			iStunFlags = TF_STUN_SPECIAL_SOUND | TF_STUN_MOVEMENT;
+			flStunDuration = TF_STUNBALL_LONG_RANGE_DURATION;
+
+			if ( !bBoss )
+			{
+				// Control stuns add the time of their recovery animation
+				iStunFlags |= TF_STUN_CONTROLS;
+				flStunAmount = 1.f;
+				flStunDuration -= CONTROL_STUN_ANIM_TIME;
+			}
+
+			pPlayer->m_Shared.AddCond( TF_COND_MARKEDFORDEATH, TF_STUNBALL_LONG_RANGE_DURATION, pOwner );
 		}
 
 		// MvM bots
@@ -737,12 +824,6 @@ void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 		{
 			// Distance mod
 			flStunAmount = ( bMax ) ? 1.f : RemapValClamped( flLifeTimeRatio, 0.1f, 0.99f, 0.5f, 0.75 );
-
-			bool bBoss = TFGameRules() && TFGameRules()->GameModeUsesMiniBosses() && ( pPlayer->IsMiniBoss() || pPlayer->GetModelScale() > 1.0f );
-			if ( bMax && !bBoss )
-			{
-				iStunFlags |= TF_STUN_CONTROLS; 
-			}
 		}
 
 		CTF_GameStats.Event_PlayerStunBall( pOwner, ( bMax ) ? true : false );
@@ -762,7 +843,7 @@ void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 	info.SetAttacker( GetOwnerEntity() );
 	info.SetInflictor( pInflictor ); 
 	info.SetWeapon( pInflictor );
-	info.SetDamage( ( flLifeTimeRatio >= 1.f ) ? GetDamage() * 1.5f : GetDamage() );
+	info.SetDamage( GetDamage() );
 	info.SetDamageCustom( TF_DMG_CUSTOM_BASEBALL );
 	info.SetDamageForce( GetDamageForce() );
 	info.SetDamagePosition( GetAbsOrigin() );
@@ -827,14 +908,16 @@ void CTFStunBall::PipebombTouch( CBaseEntity *pOther )
 	if ( m_bTouched )
 	{
 		CTFPlayer* pPlayer = ToTFPlayer( pOther );
+		CTFBat_Wood *pPlayerBat = pPlayer ? dynamic_cast< CTFBat_Wood* >( pPlayer->Weapon_OwnsThisID( TF_WEAPON_BAT_WOOD ) ) : NULL;
 		if ( pPlayer && pPlayer->IsPlayerClass( TF_CLASS_SCOUT ) &&
+			( !pPlayerBat || pPlayerBat->CanPickUpBalls() ) &&
 			(pPlayer->GetAmmoCount( TF_AMMO_GRENADES1 ) < pPlayer->GetMaxAmmo( TF_AMMO_GRENADES1 )) )
 		{
 			pPlayer->GiveAmmo( 1, TF_AMMO_GRENADES1 );
 			RemoveBallTrail();
 			UTIL_Remove( this );
 
-			CTFBat_Wood *pBat = (CTFBat_Wood *) pPlayer->Weapon_OwnsThisID( TF_WEAPON_BAT_WOOD );
+			CTFBat_Wood *pBat = pPlayerBat;
 			if ( pBat )
 			{
 				// If this ball came from an enemy scout, remember who they were...
@@ -1068,16 +1151,7 @@ CBaseEntity *CTFBat_Giftwrap::CreateBall( void )
 	if ( !pBall )
 		return NULL;
 
-	CalcIsAttackCritical();
-
-	pBall->m_iOriginalOwnerID = m_iEnemyBallID;
-	m_iEnemyBallID = 0;
-
-	pBall->SetCritical( IsCurrentAttackACrit() );
-	pBall->InitGrenade( vecVelocity, angImpulse, pPlayer, GetTFWpnData() );
-	pBall->SetLauncher( this );
-	pBall->SetOwnerEntity( pPlayer );
-	pBall->SetInitialSpeed( tf_scout_stunball_base_speed.GetInt() );
+	InitBall( pBall, vecVelocity, angImpulse, pPlayer );
 	pBall->m_nSkin = ( pPlayer->GetTeamNumber() == TF_TEAM_BLUE ) ? 1 : 0;
 
 	return pBall;
@@ -1302,5 +1376,329 @@ void CTFBall_Ornament::Explode( trace_t *pTrace, int bitsDamageType )
 	UTIL_Remove( this );
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+float CTFBall_Ornament::GetDamage( void )
+{
+	return sv_proj_ornament_damage.GetFloat();
+}
+
 #endif
 
+
+//=============================================================================
+//
+// CTFBat_Fireball
+//
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFBat_Fireball::Precache( void )
+{
+	BaseClass::Precache();
+
+	PrecacheScriptSound( TF_BAT_FIREBALL_SOUND );
+
+#ifdef GAME_DLL
+	UTIL_PrecacheOther( "tf_projectile_bat_fireball" );
+#endif
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: There is no ball to toss up first, so this is an ordinary swing
+//-----------------------------------------------------------------------------
+void CTFBat_Fireball::SecondaryAttackAnim( CTFPlayer *pPlayer )
+{
+	pPlayer->DoAnimationEvent( PLAYERANIMEVENT_ATTACK_PRIMARY );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+bool CTFBat_Fireball::SendWeaponAnim( int iActivity )
+{
+	if ( iActivity == ACT_VM_PRIMARYATTACK )
+	{
+		iActivity = ACT_VM_HITCENTER;
+	}
+
+	return CTFBat::SendWeaponAnim( iActivity );
+}
+
+#ifdef GAME_DLL
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+CBaseEntity *CTFBat_Fireball::CreateBall( void )
+{
+	CTFPlayer *pPlayer = GetTFPlayerOwner();
+	if ( !pPlayer || !CanCreateBall( pPlayer ) )
+		return NULL;
+
+	Vector vecLocation, vecVelocity, vecForward;
+	QAngle vecAngles;
+	AngularImpulse angImpulse;
+	GetBallDynamics( vecLocation, vecAngles, vecVelocity, angImpulse, pPlayer );
+
+	// The fireball flies straight, so launch it from the eyes to where the player is aiming
+	AngleVectors( pPlayer->EyeAngles(), &vecForward );
+	vecLocation = pPlayer->EyePosition() + vecForward * ( 32.f * pPlayer->GetModelScale() );
+	vecVelocity = vecForward * TF_BAT_FIREBALL_SPEED;
+
+	CTFProjectile_BatFireball *pFireball = static_cast< CTFProjectile_BatFireball* >( CBaseAnimating::CreateNoSpawn( "tf_projectile_bat_fireball", vecLocation, vecAngles, pPlayer ) );
+	if ( !pFireball )
+		return NULL;
+
+	DispatchSpawn( pFireball );
+	InitBall( pFireball, vecVelocity, angImpulse, pPlayer );
+	pPlayer->EmitSound( TF_BAT_FIREBALL_SOUND );
+
+	return pFireball;
+}
+#endif
+
+
+//=============================================================================
+//
+// CTFBat_Snack
+//
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFBat_Snack::Precache( void )
+{
+	BaseClass::Precache();
+
+	PrecacheScriptSound( TF_BAT_SNACK_SOUND );
+
+#ifdef GAME_DLL
+	UTIL_PrecacheOther( "item_healthkit_snack" );
+#endif
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFBat_Snack::SecondaryAttackAnim( CTFPlayer *pPlayer )
+{
+	pPlayer->DoAnimationEvent( PLAYERANIMEVENT_ATTACK_PRIMARY );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+bool CTFBat_Snack::SendWeaponAnim( int iActivity )
+{
+	if ( iActivity == ACT_VM_PRIMARYATTACK )
+	{
+		iActivity = ACT_VM_HITCENTER;
+	}
+
+	return CTFBat::SendWeaponAnim( iActivity );
+}
+
+#ifdef GAME_DLL
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+CBaseEntity *CTFBat_Snack::CreateBall( void )
+{
+	CTFPlayer *pPlayer = GetTFPlayerOwner();
+	if ( !pPlayer || !CanCreateBall( pPlayer ) )
+		return NULL;
+
+	// Only one at a time, like a thrown Sandvich
+	if ( m_hThrownSnack )
+	{
+		UTIL_Remove( m_hThrownSnack );
+	}
+
+	Vector vecForward;
+	QAngle angLaunch = pPlayer->EyeAngles() + QAngle( TF_BAT_SNACK_PITCH, 0, 0 );
+	AngleVectors( angLaunch, &vecForward );
+	Vector vecVelocity = vecForward * TF_BAT_SNACK_SPEED;
+
+	// Upright, so that it plays its idle animation like any other health kit
+	CHealthKitSnack *pSnack = assert_cast< CHealthKitSnack* >( CBaseEntity::Create( "item_healthkit_snack", pPlayer->EyePosition() + Vector( 0, 0, -8 ), vec3_angle, pPlayer ) );
+	if ( !pSnack )
+		return NULL;
+
+	pSnack->SetSize( TF_BAT_SNACK_MINS, TF_BAT_SNACK_MAXS );
+	pSnack->DropSingleInstance( vecVelocity, pPlayer, TF_BAT_SNACK_THROWER_TOUCH_DELAY );
+	pPlayer->EmitSound( TF_BAT_SNACK_SOUND );
+
+	m_hThrownSnack = pSnack;
+
+	return pSnack;
+}
+
+
+//=============================================================================
+//
+// CTFProjectile_BatFireball
+//
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFProjectile_BatFireball::Precache( void )
+{
+	PrecacheParticleSystem( "flaregun_trail_red" );
+	PrecacheParticleSystem( "flaregun_trail_blue" );
+	PrecacheParticleSystem( "flaregun_trail_crit_red" );
+	PrecacheParticleSystem( "flaregun_trail_crit_blue" );
+	PrecacheParticleSystem( TF_BAT_FIREBALL_BURNOUT_PARTICLE );
+
+	BaseClass::Precache();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFProjectile_BatFireball::Spawn( void )
+{
+	BaseClass::Spawn();
+
+	// Flies straight
+	IPhysicsObject *pPhysicsObject = VPhysicsGetObject();
+	if ( pPhysicsObject )
+	{
+		pPhysicsObject->EnableGravity( false );
+		pPhysicsObject->EnableDrag( false );
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+float CTFProjectile_BatFireball::GetDamage( void )
+{
+	return TF_BAT_FIREBALL_DAMAGE;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFProjectile_BatFireball::PipebombTouch( CBaseEntity *pOther )
+{
+	if ( m_bTouched || !ShouldBallTouch( pOther ) )
+		return;
+
+	if ( pOther == GetThrower() || InSameTeam( pOther ) || pOther->m_takedamage == DAMAGE_NO )
+		return;
+
+	// The collision think handles anything that isn't a player or a building
+	if ( !pOther->IsPlayer() && !pOther->IsBaseObject() )
+		return;
+
+	ApplyBallImpactEffectOnVictim( pOther );
+	BurnOut();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Disappears on its first hit
+//-----------------------------------------------------------------------------
+void CTFProjectile_BatFireball::VPhysicsCollision( int index, gamevcollisionevent_t *pEvent )
+{
+	if ( m_bTouched )
+		return;
+
+	// Can't apply damage or remove ourselves in the collision callback
+	m_hCollided = pEvent->pEntities[ !index ];
+	SetContextThink( &CTFProjectile_BatFireball::CollisionThink, gpGlobals->curtime, "FireballCollisionThink" );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFProjectile_BatFireball::CollisionThink( void )
+{
+	if ( m_bTouched )
+		return;
+
+	CBaseEntity *pOther = m_hCollided;
+	if ( pOther && pOther != GetThrower() && !InSameTeam( pOther ) && pOther->m_takedamage != DAMAGE_NO )
+	{
+		ApplyBallImpactEffectOnVictim( pOther );
+	}
+
+	BurnOut();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFProjectile_BatFireball::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
+{
+	CTFPlayer *pAttacker = ToTFPlayer( GetThrower() );
+	if ( !pOther || !pAttacker )
+		return;
+
+	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( GetLauncher() );
+
+	CTakeDamageInfo info( GetLauncher(), pAttacker, GetLauncher(), GetDamageForce(), GetAbsOrigin(), GetDamage(), GetDamageType() );
+	if ( IsCritical() )
+	{
+		info.AddDamageType( DMG_CRITICAL );
+	}
+
+	// Damage first, so the fireball's own afterburn doesn't make it a critical hit
+	pOther->TakeDamage( info );
+
+	CTFPlayer *pVictim = ToTFPlayer( pOther );
+	if ( pVictim && pVictim->IsAlive() && !pVictim->m_Shared.IsInvulnerable() && pVictim->GetWaterLevel() < WL_Waist )
+	{
+		pVictim->m_Shared.Burn( pAttacker, pWeapon, TF_BAT_FIREBALL_AFTERBURN );
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFProjectile_BatFireball::BurnOut( void )
+{
+	m_bTouched = true;
+
+	DispatchParticleEffect( TF_BAT_FIREBALL_BURNOUT_PARTICLE, GetAbsOrigin(), GetAbsAngles() );
+	SetTouch( NULL );
+	UTIL_Remove( this );
+}
+
+#else
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+const char *CTFProjectile_BatFireball::GetTrailParticleName( void )
+{
+	int iTeamNumber = GetTeamNumber();
+
+	CTFPlayer *pDeflector = GetDeflected() ? ToTFPlayer( GetDeflectOwner() ) : NULL;
+	if ( pDeflector )
+	{
+		iTeamNumber = pDeflector->GetTeamNumber();
+	}
+
+	if ( iTeamNumber == TF_TEAM_BLUE )
+		return m_bCritical ? "flaregun_trail_crit_blue" : "flaregun_trail_blue";
+
+	return m_bCritical ? "flaregun_trail_crit_red" : "flaregun_trail_red";
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFProjectile_BatFireball::CreateTrailParticles( void )
+{
+	if ( pEffectTrail )
+	{
+		ParticleProp()->StopEmission( pEffectTrail );
+	}
+
+	pEffectTrail = ParticleProp()->Create( GetTrailParticleName(), PATTACH_ABSORIGIN_FOLLOW );
+}
+
+#endif

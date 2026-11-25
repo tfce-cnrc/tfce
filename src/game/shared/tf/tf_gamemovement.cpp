@@ -54,8 +54,10 @@ ConVar  tf_parachute_gravity( "tf_parachute_gravity", "0.2f", FCVAR_DEVELOPMENTO
 ConVar  tf_parachute_maxspeed_xy( "tf_parachute_maxspeed_xy", "300.0f", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Max XY Speed while Parachute is deployed" );
 ConVar  tf_parachute_maxspeed_z( "tf_parachute_maxspeed_z", "-100.0f", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Max Z Speed while Parachute is deployed" );
 ConVar  tf_parachute_maxspeed_onfire_z( "tf_parachute_maxspeed_onfire_z", "-100.0f", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Max Z Speed when on Fire and Parachute is deployed" );
-ConVar  tf_parachute_aircontrol( "tf_parachute_aircontrol", "2.5f", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Multiplier for how much air control players have when Parachute is deployed" );
-ConVar	tf_parachute_deploy_toggle_allowed( "tf_parachute_deploy_toggle_allowed", "0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
+ConVar  tf_parachute_aircontrol( "tf_parachute_aircontrol", "1.0f", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Multiplier for how much air control players have when Parachute is deployed" );
+ConVar	tf_parachute_deploy_toggle_allowed( "tf_parachute_deploy_toggle_allowed", "1", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
+
+#define TF_PARACHUTE_TOGGLE_DELAY	1.f
 
 ConVar  tf_halloween_kart_aircontrol( "tf_halloween_kart_aircontrol", "1.2f", FCVAR_CHEAT | FCVAR_REPLICATED, "Multiplier for how much air control players have when in Kart Mode" );
 ConVar	tf_ghost_up_speed( "tf_ghost_up_speed", "300.f", FCVAR_CHEAT | FCVAR_REPLICATED, "Speed that ghost go upward while holding jump key" );
@@ -1029,6 +1031,14 @@ void CTFGameMovement::AirDash( void )
 
   	float flDashZ = 268.3281572999747f * flJumpMod;
 
+	// Weapons can scale the height of air jumps, which is proportional to the square of the jump velocity
+	if ( pWpn )
+	{
+		float flDashHeightMod = 1.f;
+		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWpn, flDashHeightMod, mult_air_dash_height );
+		flDashZ *= FastSqrt( Max( flDashHeightMod, 0.f ) );
+	}
+
 	// Get the wish direction.
 	Vector vecForward, vecRight;
 	AngleVectors( mv->m_vecViewAngles, &vecForward, &vecRight, NULL );
@@ -1046,6 +1056,20 @@ void CTFGameMovement::AirDash( void )
 		                     ( ( vecForward.y * flForwardMove ) + ( vecRight.y * flSideMove ) ), 
 		                     0.0f );
 	
+	// Some items slow air jumpers for a while
+	float flAirDashSlowDuration = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( m_pTFPlayer, flAirDashSlowDuration, air_dash_slow_duration );
+	if ( flAirDashSlowDuration > 0.f )
+	{
+		m_pTFPlayer->m_Shared.AddAirDashSlow( flAirDashSlowDuration );
+
+		float flWishSpeed = vecWishDirection.Length();
+		if ( flWishSpeed > TF_AIR_DASH_SLOW_SPEED )
+		{
+			vecWishDirection *= TF_AIR_DASH_SLOW_SPEED / flWishSpeed;
+		}
+	}
+
 	// Update the velocity on the scout.
 	mv->m_vecVelocity = vecWishDirection;
 	mv->m_vecVelocity.z += flDashZ;
@@ -1142,10 +1166,14 @@ void CTFGameMovement::ToggleParachute()
 	CALL_ATTRIB_HOOK_INT_ON_OTHER( m_pTFPlayer, iParachute, parachute_attribute );
 	if ( iParachute )
 	{
+		if ( gpGlobals->curtime < m_pTFPlayer->m_Shared.m_flNextParachuteToggleTime )
+			return;
+
 		// Toggle between the conditions
 		if ( m_pTFPlayer->m_Shared.InCond( TF_COND_PARACHUTE_ACTIVE ) )
 		{
 			m_pTFPlayer->m_Shared.RemoveCond( TF_COND_PARACHUTE_ACTIVE );
+			m_pTFPlayer->m_Shared.m_flNextParachuteToggleTime = gpGlobals->curtime + TF_PARACHUTE_TOGGLE_DELAY;
 		}
 		else
 		{
@@ -1156,6 +1184,7 @@ void CTFGameMovement::ToggleParachute()
 			{
 				m_pTFPlayer->m_Shared.AddCond( TF_COND_PARACHUTE_ACTIVE );
 				m_pTFPlayer->m_Shared.AddCond( TF_COND_PARACHUTE_DEPLOYED );
+				m_pTFPlayer->m_Shared.m_flNextParachuteToggleTime = gpGlobals->curtime + TF_PARACHUTE_TOGGLE_DELAY;
 			}
 		}
 	}

@@ -98,6 +98,15 @@ public:
 	}
 };
 
+// The Candy Cane's snack
+class CHealthKitSnack : public CHealthKitSmall
+{
+public:
+	DECLARE_CLASS( CHealthKitSnack, CHealthKitSmall );
+
+	virtual bool MyTouch( CBasePlayer *pPlayer );
+};
+
 class CHealthKitMedium : public CHealthKit
 {
 public:

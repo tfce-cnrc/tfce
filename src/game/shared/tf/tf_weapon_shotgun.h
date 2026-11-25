@@ -53,6 +53,7 @@ public:
 	virtual void	PlayWeaponShootSound( void );
 
 #ifdef GAME_DLL
+	virtual void	OnBulletHit( CBaseEntity *pTarget ) OVERRIDE;
 	virtual CDmgAccumulator	*GetDmgAccumulator( void ) { return &m_Accumulator; }
 #endif // GAME_DLL
 	
@@ -66,7 +67,16 @@ private:
 	CTFShotgun( const CTFShotgun & ) {}
 
 #ifdef GAME_DLL
+	void			ApplyPelletHitSlow( float flMaxDuration );
+
 	CDmgAccumulator m_Accumulator;
+
+	struct SPelletHits
+	{
+		CHandle< CTFPlayer >	m_hVictim;
+		int						m_nPellets;
+	};
+	CUtlVector< SPelletHits > m_vecPelletHits;	// Players hit by the current shot
 #endif // GAME_DLL
 };
 
@@ -114,6 +124,7 @@ public:
 	virtual void	ApplyPostHitEffects( const CTakeDamageInfo &inputInfo, CTFPlayer *pPlayer );
 	virtual void	FinishReload( void );
 	virtual bool	HasKnockback( void );
+	bool			HasSelfKnockback( void );
 
 #ifdef GAME_DLL
 	virtual void	Equip( CBaseCombatCharacter *pOwner );

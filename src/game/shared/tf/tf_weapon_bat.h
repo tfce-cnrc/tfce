@@ -23,6 +23,9 @@
 #define CTFStunBall C_TFStunBall
 #define CTFBat_Giftwrap C_TFBat_Giftwrap
 #define CTFBall_Ornament C_TFBall_Ornament
+#define CTFBat_Fireball C_TFBat_Fireball
+#define CTFBat_Snack C_TFBat_Snack
+#define CTFProjectile_BatFireball C_TFProjectile_BatFireball
 #endif
 
 
@@ -30,6 +33,8 @@
 //
 // Bat class.
 //
+class CTFStunBall;
+
 class CTFBat : public CTFWeaponBaseMelee
 {
 public:
@@ -81,9 +86,11 @@ public:
 	virtual bool		BatDeflects() { return false; }
 
 	virtual void		SecondaryAttack( void );
-	void				SecondaryAttackAnim( CTFPlayer *pPlayer );
+	virtual void		SecondaryAttackAnim( CTFPlayer *pPlayer );
 	virtual bool		SendWeaponAnim( int iActivity );
 
+	virtual bool		CanLaunchBalls( void );
+	virtual bool		CanPickUpBalls( void )				{ return true; }
 	virtual bool		CanCreateBall( CTFPlayer* pPlayer );
 	virtual void		LaunchBall( void );
 	void				LaunchBallThink( void );
@@ -103,7 +110,7 @@ public:
 	virtual void		WeaponReset( void );
 	virtual void		UpdateOnRemove( void );
 	virtual void		OnDataChanged( DataUpdateType_t updateType );
-	void				AddBallChild( void );
+	virtual void		AddBallChild( void );
 	void				RemoveBallChild( void );
 #endif
 
@@ -116,6 +123,7 @@ public:
 
 #ifdef GAME_DLL
 	virtual CBaseEntity* CreateBall( void );
+	void				InitBall( CTFStunBall *pBall, const Vector &vecVelocity, const AngularImpulse &angImpulse, CTFPlayer *pPlayer );
 #endif
 
 	int					m_iEnemyBallID;
@@ -165,6 +173,7 @@ public:
 	
 	virtual bool		IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? false : true ); }
 	virtual bool		ShouldBallTouch( CBaseEntity *pOther );
+	virtual bool		HasBallTrail( void ) const			{ return true; }
 
 	int					m_iOriginalOwnerID;
 
@@ -224,6 +233,7 @@ public:
 	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_GRENADE_ORNAMENT_BALL; }
 	virtual const char *GetBallModelName( void ) const;
 	virtual const char *GetBallViewModelName( void ) const;
+	virtual float		GetDamage( void ) OVERRIDE;
 
 	virtual bool		IsAllowedToExplode( void ) OVERRIDE { return true; }
 	virtual void		Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
@@ -239,6 +249,95 @@ protected:
 #endif
 };
 
+
+
+//=============================================================================
+//
+// Sun-on-a-Stick. Its alternate fire launches a fireball.
+//
+class CTFBat_Fireball : public CTFBat_Wood
+{
+public:
+	DECLARE_CLASS( CTFBat_Fireball, CTFBat_Wood );
+	DECLARE_NETWORKCLASS();
+	DECLARE_PREDICTABLE();
+
+	virtual void		Precache( void );
+	virtual bool		CanLaunchBalls( void )				{ return true; }
+	virtual bool		CanPickUpBalls( void )				{ return false; }
+	virtual void		SecondaryAttackAnim( CTFPlayer *pPlayer );
+	virtual bool		SendWeaponAnim( int iActivity );
+	virtual float		InternalGetEffectBarRechargeTime( void ) { return 15.f; }
+	virtual const char	*GetEffectLabelText( void )			{ return "#TF_Fireball"; }
+
+#ifdef GAME_DLL
+	virtual CBaseEntity	*CreateBall( void );
+#else
+	virtual void		AddBallChild( void ) {}
+#endif
+};
+
+
+//=============================================================================
+//
+// Candy Cane. Its alternate fire launches a snack that heals whoever it hits.
+//
+class CTFBat_Snack : public CTFBat_Wood
+{
+public:
+	DECLARE_CLASS( CTFBat_Snack, CTFBat_Wood );
+	DECLARE_NETWORKCLASS();
+	DECLARE_PREDICTABLE();
+
+	virtual void		Precache( void );
+	virtual bool		CanLaunchBalls( void )				{ return true; }
+	virtual bool		CanPickUpBalls( void )				{ return false; }
+	virtual void		SecondaryAttackAnim( CTFPlayer *pPlayer );
+	virtual bool		SendWeaponAnim( int iActivity );
+	virtual const char	*GetEffectLabelText( void )			{ return "#TF_Snack"; }
+
+#ifdef GAME_DLL
+	virtual CBaseEntity	*CreateBall( void );
+
+	EHANDLE				m_hThrownSnack;
+#else
+	virtual void		AddBallChild( void ) {}
+#endif
+};
+
+
+//=============================================================================
+//
+// Fireball class.
+//
+class CTFProjectile_BatFireball : public CTFStunBall
+{
+public:
+	DECLARE_CLASS( CTFProjectile_BatFireball, CTFStunBall );
+	DECLARE_NETWORKCLASS();
+
+#ifdef GAME_DLL
+	virtual void		Precache( void );
+	virtual void		Spawn( void );
+
+	virtual bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return false; }
+	virtual bool		HasBallTrail( void ) const			{ return false; }
+	virtual float		GetDamage( void );
+	virtual int			GetDamageType( void )				{ return DMG_BURN; }
+	virtual void		PipebombTouch( CBaseEntity *pOther );
+	virtual void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
+	virtual void		ApplyBallImpactEffectOnVictim( CBaseEntity *pOther );
+
+private:
+	void				CollisionThink( void );
+	void				BurnOut( void );
+
+	EHANDLE				m_hCollided;
+#else
+	virtual const char	*GetTrailParticleName( void );
+	virtual void		CreateTrailParticles( void );
+#endif
+};
 
 
 #endif // TF_WEAPON_BAT_H

@@ -391,7 +391,7 @@ void CTFWeaponBaseGun::RemoveProjectileAmmo( CTFPlayer *pPlayer )
 
 	if ( m_iClip1 != -1 )
 	{
-		m_iClip1 -= GetAmmoPerShot();
+		m_iClip1 = Max( m_iClip1 - GetAmmoPerShot(), 0 );
 	}
 	else
 	{

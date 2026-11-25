@@ -202,6 +202,8 @@ public:
 
 #define CONTROL_STUN_ANIM_TIME	1.5f
 
+#define TF_AIR_DASH_SLOW_SPEED	340.f
+
 enum TFStunAnimState_t
 {
 	STUN_ANIM_NONE = 0,
@@ -621,6 +623,10 @@ public:
 	// A short speed boost of TF_TIMED_SPEED_BONUS, such as after feigning death
 	void AddTimedSpeedBonus( float flDuration );
 	bool HasTimedSpeedBonus( void ) const { return m_flTimedSpeedBonusEndTime > gpGlobals->curtime; }
+
+	// A short cap of TF_AIR_DASH_SLOW_SPEED on the player's speed after an air jump
+	void AddAirDashSlow( float flDuration );
+	bool HasAirDashSlow( void ) const { return m_flAirDashSlowEndTime > gpGlobals->curtime; }
 
 	// Disguised Spies can choose to keep their own speed instead of matching their disguise
 	void ToggleDisguiseSpeed( void );
@@ -1073,6 +1079,7 @@ private:
 	float					m_flFeignDeathEnd;
 	CNetworkVar( bool, m_bFeignDeathReady );
 	CNetworkVar( float, m_flTimedSpeedBonusEndTime );
+	CNetworkVar( float, m_flAirDashSlowEndTime );
 	CNetworkVar( bool, m_bUseOwnSpeedWhileDisguised );
 	CNetworkVar( bool, m_bStealthBurnRevealed );
 	float m_flStealthAfterburnReceived;	// Uncloaked equivalent afterburn received while cloaked
@@ -1205,6 +1212,7 @@ private:
 
 public:
 	bool m_bScattergunJump;
+	CNetworkVar( float, m_flNextParachuteToggleTime );
 
 	float	m_flStunFade;
 	float	m_flStunEnd;

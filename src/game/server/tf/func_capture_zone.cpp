@@ -212,7 +212,9 @@ void CCaptureZone::PlayerDestructionThink( void )
 							CTFPlayerDestructionLogic::GetPlayerDestructionLogic()->CalcTeamLeader( pTFPlayer->GetTeamNumber() );
 						}
 
-						pTFPlayer->SetNextScorePointForPD( gpGlobals->curtime + flCaptureDelay );
+						float flDepositSpeed = 1.f;
+						CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pTFPlayer, flDepositSpeed, mult_pd_deposit_speed );
+						pTFPlayer->SetNextScorePointForPD( gpGlobals->curtime + flCaptureDelay / Max( flDepositSpeed, 0.01f ) );
 					}
 				}
 			}

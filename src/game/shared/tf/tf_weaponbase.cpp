@@ -5589,7 +5589,12 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 				pAttacker->m_pMarkedForDeathTarget->m_Shared.RemoveCond( TF_COND_MARKEDFORDEATH );
 			}
 
-			float flDuration = pVictim->IsMiniBoss() ? tf_dev_marked_for_death_lifetime.GetFloat() / 2 : tf_dev_marked_for_death_lifetime.GetFloat();
+			// Attribute values above 1 set the duration
+			float flDuration = ( iMarkForDeath > 1 ) ? iMarkForDeath : tf_dev_marked_for_death_lifetime.GetFloat();
+			if ( pVictim->IsMiniBoss() )
+			{
+				flDuration /= 2;
+			}
 			pVictim->m_Shared.AddCond( TF_COND_MARKEDFORDEATH, flDuration, pAttacker );
 
 			pAttacker->m_pMarkedForDeathTarget = pVictim;

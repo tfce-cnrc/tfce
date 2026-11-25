@@ -28,6 +28,7 @@
 LINK_ENTITY_TO_CLASS( item_healthkit_full, CHealthKit );
 LINK_ENTITY_TO_CLASS( item_healthkit_small, CHealthKitSmall );
 LINK_ENTITY_TO_CLASS( item_healthkit_medium, CHealthKitMedium );
+LINK_ENTITY_TO_CLASS( item_healthkit_snack, CHealthKitSnack );
 
 LINK_ENTITY_TO_CLASS( item_healthammokit, CHealthAmmoKit );
 
@@ -217,6 +218,23 @@ float CHealthKit::GetRespawnDelay( void )
 	return g_pGameRules->FlItemRespawnTime( this );
 }
 
+
+//-----------------------------------------------------------------------------
+// Purpose: Like a Sandvich, the snack goes back to its thrower instead of healing them
+//-----------------------------------------------------------------------------
+bool CHealthKitSnack::MyTouch( CBasePlayer *pPlayer )
+{
+	if ( pPlayer != GetOwnerEntity() )
+		return BaseClass::MyTouch( pPlayer );
+
+	if ( !ValidTouch( pPlayer ) || !pPlayer->GiveAmmo( 1, TF_AMMO_GRENADES1, false ) )
+		return false;
+
+	CSingleUserRecipientFilter user( pPlayer );
+	EmitSound( user, entindex(), TF_HEALTHKIT_PICKUP_SOUND );
+
+	return true;
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: MyTouch function for the health-ammo kit

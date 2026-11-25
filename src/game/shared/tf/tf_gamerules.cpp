@@ -4522,7 +4522,8 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		int iCritDamageTypes = 0;
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iCritDamageTypes, or_crit_vs_playercond );
 
-		if ( iCritDamageTypes )
+		// Afterburn doesn't crit its own victim
+		if ( iCritDamageTypes && info.GetDamageCustom() != TF_DMG_CUSTOM_BURNING )
 		{
 			// iCritDamageTypes is an or'd list of types. We need to pull each bit out and
 			// then test against what that bit in the items_master file maps to.
@@ -4790,20 +4791,6 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			{
 				eBonusEffect = kBonusEffect_DragonsFury;
 			}
-			else if ( pTFAttacker && pTFAttacker->IsPlayerClass( TF_CLASS_SCOUT ) && !( pTFAttacker->GetFlags() & FL_ONGROUND ) )
-			{
-				// Make sure the weapon that did this damage is the same as the one that grants mini-crits
-				if ( info.GetWeapon() == pTFAttacker->GetActiveTFWeapon() )
-				{
-					int iDashCount = 0;
-					CALL_ATTRIB_HOOK_INT_ON_OTHER( pTFAttacker->GetActiveTFWeapon(), iDashCount, air_dash_count );
-					if ( iDashCount )
-					{
-						info.SetCritType( CTakeDamageInfo::CRIT_MINI );
-						eBonusEffect = kBonusEffect_MiniCrit;
-					}
-				}
-			}
 			else if ( pVictim && pTFAttacker && pTFAttacker->IsPlayerClass( TF_CLASS_SNIPER ) && pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
 			{
 				if ( IsHeadshot( info.GetDamageCustom() ) || pVictim->LastHitGroup() == HITGROUP_HEAD )
@@ -4898,6 +4885,16 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 
 			if ( pTFAttacker && pVictim )
 			{
+				// Mini-crit victims that could be backstabbed from here, at any range
+				int iMiniCritBackstabAngle = 0;
+				CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iMiniCritBackstabAngle, backattack_minicrits );
+				if ( iMiniCritBackstabAngle && CTFKnife::IsBehindAndFacingTarget( pTFAttacker, pVictim, TF_KNIFE_BACKSTAB_ANGLE_COS ) )
+				{
+					bAllSeeCrit = true;
+					info.SetCritType( CTakeDamageInfo::CRIT_MINI );
+					eBonusEffect = kBonusEffect_MiniCrit;
+				}
+
 				// MiniCrit a victims back at close range
 				int iMiniCritBackAttack = 0;
 				CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iMiniCritBackAttack, closerange_backattack_minicrits );

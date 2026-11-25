@@ -11,6 +11,8 @@
 
 #include "tf_weaponbase_melee.h"
 
+#define TF_KNIFE_BACKSTAB_ANGLE_COS				0.5f
+
 #ifdef CLIENT_DLL
 #define CTFKnife C_TFKnife
 #endif
@@ -54,6 +56,7 @@ public:
 
 	bool				CanPerformBackstabAgainstTarget( CTFPlayer *pTarget );		// "backstab" sometimes means "frontstab"
 	bool				IsBehindAndFacingTarget( CTFPlayer *pTarget );
+	static bool			IsBehindAndFacingTarget( CTFPlayer *pAttacker, CTFPlayer *pTarget, float flBehindCos );
 	bool				IsBackstab( void ) { return (m_hBackstabVictim.Get() != NULL); }
 	void				BackstabBlocked( void );
 	bool				ShouldDisguiseOnBackstab( void );

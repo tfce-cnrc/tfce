@@ -22,7 +22,6 @@
 #endif
 
 // Backstabs are valid within this cosine of the angle from the target's back (60 degrees)
-#define TF_KNIFE_BACKSTAB_ANGLE_COS				0.5f
 
 // Ticks after a target was last in a backstab position that a backstab still counts
 #define TF_KNIFE_BACKSTAB_TOLERANCE_TICKS		2
@@ -470,6 +469,18 @@ bool CTFKnife::IsBehindAndFacingTarget( CTFPlayer *pTarget )
 	if ( !pOwner )
 		return false;
 
+	// Behind means within TF_KNIFE_BACKSTAB_ANGLE_COS of the target's back, which some knives widen
+	float flBehindCos = TF_KNIFE_BACKSTAB_ANGLE_COS;
+	CALL_ATTRIB_HOOK_FLOAT( flBehindCos, add_backstab_cos );
+
+	return IsBehindAndFacingTarget( pOwner, pTarget, flBehindCos );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Determine if an attacker is behind and reasonably facing a target.
+//-----------------------------------------------------------------------------
+bool CTFKnife::IsBehindAndFacingTarget( CTFPlayer *pOwner, CTFPlayer *pTarget, float flBehindCos )
+{
 	// Get a vector from owner origin to target origin
 	Vector vecToTarget;
 	vecToTarget = pTarget->WorldSpaceCenter() - pOwner->WorldSpaceCenter();
@@ -497,10 +508,6 @@ bool CTFKnife::IsBehindAndFacingTarget( CTFPlayer *pTarget )
 	// 	NDebugOverlay::HorzArrow( pTarget->WorldSpaceCenter(), pTarget->WorldSpaceCenter() + 50.0f * vecTargetForward, 5.0f, 0, 255, 0, 255, true, NDEBUG_PERSIST_TILL_NEXT_SERVER );
 	// 	NDebugOverlay::HorzArrow( pOwner->WorldSpaceCenter(), pOwner->WorldSpaceCenter() + 50.0f * vecOwnerForward, 5.0f, 0, 255, 0, 255, true, NDEBUG_PERSIST_TILL_NEXT_SERVER );
 	// 	DevMsg( "PosDot: %3.2f FacingDot: %3.2f AnglesDot: %3.2f\n", flPosVsTargetViewDot, flPosVsOwnerViewDot, flViewAnglesDot );
-
-	// Behind means within TF_KNIFE_BACKSTAB_ANGLE_COS of the target's back, which some knives widen
-	float flBehindCos = TF_KNIFE_BACKSTAB_ANGLE_COS;
-	CALL_ATTRIB_HOOK_FLOAT( flBehindCos, add_backstab_cos );
 
 	return ( flPosVsTargetViewDot > flBehindCos && flPosVsOwnerViewDot > 0.5 && flViewAnglesDot > -0.3f );
 }
