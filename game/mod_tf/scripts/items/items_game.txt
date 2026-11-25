@@ -5090,10 +5090,11 @@
 			}
 			"static_attrs"
 			{
-				"attack_minicrits_and_consumes_burning"	"1"
-				"damage penalty"						"0.67"
-				"single wep holster time increased"		"1.35"
+				"damage penalty"	"0.55"
+				"single wep holster time increased"	"1.4"
 				"crit mod disabled"						"0"
+				"crit vs burning players"	"1"
+				"extinguish burning on hit"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -5490,16 +5491,11 @@
 			"attach_to_hands"	"1"
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"1"
 				"min_viewmodel_offset"					"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"flamethrower"
 		}
-
-
-
-
 
 		"weapon_grenade_launcher"
 		{
@@ -5520,7 +5516,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"1"
 				"min_viewmodel_offset"					"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -5705,7 +5700,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.455"
 				"min_viewmodel_offset"					"5 0 -4"
 			}
 			"visuals"
@@ -5831,7 +5825,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"1"
 				"min_viewmodel_offset"					"10 0 -9"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -5878,7 +5871,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"1"
 				"min_viewmodel_offset"					"10 0 -9"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -5906,7 +5898,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.723"
 				"min_viewmodel_offset"				"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
@@ -5936,7 +5927,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.497"
 				"min_viewmodel_offset"					"10 0 -6"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
@@ -5967,7 +5957,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"1"
 				"min_viewmodel_offset"					"10 -3 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -6062,7 +6051,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.608"
 				"min_viewmodel_offset"					"10 0 -11"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -6151,7 +6139,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.608"
 				"min_viewmodel_offset"					"5 -2 -10"
 				"special taunt"	"1"
 			}
@@ -6219,7 +6206,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.505"
 				"min_viewmodel_offset"					"10 0 -7"
 			}
 			"particle_suffix"		"smg"
@@ -6242,7 +6228,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.676"
 				"min_viewmodel_offset"					"10 0 -10"
 				"sniper fires tracer HIDDEN"	"1"
 				"maxammo primary reduced"	"0.8"
@@ -6272,7 +6257,6 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.9"
 				"min_viewmodel_offset"					"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -6363,17 +6347,11 @@
 			}
 			"static_attrs"
 			{
-				"weapon_stattrak_module_scale"			"0.756"
 				"min_viewmodel_offset"					"10 -2 -9"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"		"wrench"
 		}
-
-
-
-
-
 
 		"paintkit_base"
 		{
@@ -6408,7 +6386,6 @@
 			"static_attrs"
 			{
 				"texture_wear_default"		"0"
-				"weapon_stattrak_module_scale"			"2"
 			}
 			"item_name"			"#TF_PaintKitTool"
 			"item_description"	"#TF_PaintKitTool_desc"
@@ -7091,7 +7068,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -12"
-				"weapon_stattrak_module_scale"		"0.608"
 				"add uber charge on hit"	"0.2"
 				"lunchbox adds minicrits"	"1"
 				"special taunt"	"1"
@@ -7228,10 +7204,11 @@
 			}
 			"static_attrs"
 			{
-				"airblast cost increased"				"2.5"
+				"airblast cost increased"	"2.0"
 				"mod flamethrower back crit"			"1"
-				"crit mod disabled hidden"				"0"
 				"min_viewmodel_offset"					"10 -3 -10"
+				"flame cooldown time increased"	"1.5"
+				"airblast cannot reflect projectiles"	"1"
 			}
 			"visuals"
 			{
@@ -8094,9 +8071,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -9"				
-				"dmg bonus vs buildings"	"2.0"
-				"dmg penalty vs players"	"0.75"
-				"damage applies to sappers"	"1"
+				"damage bonus"	"1.5"
+				"single wep deploy time increased"	"1.3"
+				"melee attack delay increased"	"1.3"
+				"fire rate penalty"	"2.0"
 			}
 			"visuals"
 			{
@@ -8396,7 +8374,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 -3 -10"
-				"weapon_stattrak_module_scale"		"0.455"
 				"is_a_sword"	"72"
 				"provide on active"	"1"
 				"damage bonus"	"1.2"
@@ -9277,11 +9254,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 2 -9"
-				"weapon_stattrak_module_scale"			"0.6"
-				"heal on kill"	"25"
-				"move speed bonus"	"1.15"
-				"dmg taken increased"	"1.2"
-				"provide on active"	"1"
+				"heal on kill"	"30"
+				"move speed bonus"	"1.1"
+				"damage penalty"	"0.75"
+				"max health additive penalty"	"-25"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"powerjack"
@@ -9323,8 +9299,9 @@
 				"min_viewmodel_offset"					"10 0 -10"
 				"single wep deploy time decreased"		"0.4"
 				"switch from wep deploy time decreased"	"0.7"
-				"weapon burn dmg reduced"				"0.34"
-				"airblast cost increased"				"1.25"
+				"damage penalty"	"0.75"
+				"airblast cost decreased"	"0.75"
+				"airblast refire time decreased"	"0.7"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"degreaser"
@@ -9363,7 +9340,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -11"
-				"weapon_stattrak_module_scale"				"0.66"
 				"provide on active"	"1"
 				"reload time increased hidden"	"1.5"
 				"disable fancy class select anim"	"1"
@@ -9459,7 +9435,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -7"
-				"weapon_stattrak_module_scale"			"0.455"
 			}
 			"mouse_pressed_sound"	"ui/item_gooey_pickup.wav"
 			"particle_suffix"	"holy_mackerel"
@@ -10147,7 +10122,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 0 -12"
-				"weapon_stattrak_module_scale"		"0.608"
 				"provide on active"	"1"
 				"damage penalty"	"0.80"
 				"enables aoe heal"	"1"
@@ -10194,7 +10168,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -14"
-				"weapon_stattrak_module_scale"			"0.608"
 				"sniper no headshots"	"1"
 				"maxammo primary reduced"	"0.25"
 				"allowed in medieval mode"	"1"
@@ -10554,7 +10527,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"weapon_stattrak_module_scale"				"0.455"
 				"damage bonus"	"1.25"
 				"health from healers reduced"	"0.25"
 				"health from packs increased"	"1.5"
@@ -10593,7 +10565,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 -3 -10"
-				"weapon_stattrak_module_scale"			"0.455"
 				"kill refills meter"	"0.25"
 				"is_a_sword"	"72"
 				"charge time increased"	"0.5"
@@ -10648,7 +10619,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 -2 -9"
-				"weapon_stattrak_module_scale"		"0.756"
 				"Construction rate increased"	"1.3"
 				"fire rate bonus"	"0.85"
 				"Repair rate decreased"	"0.70"
@@ -10733,48 +10703,6 @@
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 		}
 
-		"348"
-		{
-			"prefab"	"weapon_script_tf_weapon_fireaxe"
-			"name"	"Sharpened Volcano Fragment"
-			"item_class"	"tf_weapon_fireaxe"
-			"tags"
-			{
-				"can_be_festivized"		"1"
-			}
-			"show_in_armory"	"1"
-			"item_type_name"	"#TF_Weapon_RiftFireAxe"
-			"item_name"	"#TF_Unique_RiftFireAxe"
-			"item_description"	"#TF_RiftFireAxe_Desc"
-			"item_slot"	"melee"
-			"item_logname"	"lava_axe"
-			"item_iconname"	"lava_axe"
-			"image_inventory"	"backpack/workshop/weapons/c_models/c_rift_fire_axe/c_rift_fire_axe"
-			"inspect_panel_dist" 			"55"
-			"model_player"	"models/workshop/weapons/c_models/c_rift_fire_axe/c_rift_fire_axe.mdl"
-			"attach_to_hands"	"1"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"					"10 0 -11"				
-				"Set DamageType Ignite"	"1"
-				"damage penalty"	"0.8"
-			}
-			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
-			"visuals"
-			{
-				"attached_models_festive"
-				{
-					"0"
-					{
-						"model"	"models/workshop/weapons/c_models/c_rift_fire_axe/c_rift_fire_axe_festivizer.mdl"
-					}
-				}
-			}
-		}
 		"349"
 		{
 			"prefab"	"weapon_script_tf_weapon_bat"
@@ -10844,13 +10772,14 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -10"
-				"weapon_stattrak_module_scale"			"0.608"
 				"hidden secondary max ammo penalty"	"0.5"
 				"blast dmg to self increased"	"1.50"
-				"damage penalty"	"0.75"
 				"minicrit vs burning player"	"1"
 				"lunchbox adds minicrits"	"1"
 				"special taunt"	"1"
+				"damage bonus"	"1.5"
+				"weapon burn time increased"	"1.6"
+				"explosion destroys stickybombs"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"detonator"
@@ -11060,7 +10989,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -6"
-				"weapon_stattrak_module_scale"			"0.455"
 				"dmg bonus while half dead"	"1.25"
 				"dmg penalty while half alive"	"0.75"
 			}
@@ -11104,7 +11032,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"5 0 -8"
-				"weapon_stattrak_module_scale"		"0.676"
 				"sniper fires tracer HIDDEN"	"1"
 				"maxammo primary reduced"	"0.8"
 			}
@@ -11503,7 +11430,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"weapon_stattrak_module_scale"				"0.608"
 				"clip size penalty"	"0.66"
 				"mod mini-crit airborne"	"1"
 				"single wep deploy time decreased"	"0.80"
@@ -11717,7 +11643,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -10"
-				"weapon_stattrak_module_scale"			"0.608"
 				"damage penalty"	"0.85"
 				"clip size bonus"	"1.33"
 				"fire rate bonus"	"0.85"
@@ -11972,7 +11897,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 -5 -20"
-				"weapon_stattrak_module_scale"			"0.455"
 				"damage penalty"	"0.75"
 				"speed buff ally"	"1"
 				"melee range multiplier"	"1.7"
@@ -12024,7 +11948,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"weapon_stattrak_module_scale"				"0.5"
 				"Reload time decreased"	"0.75"
 				"fire rate bonus"	"0.5"
 				"clip size penalty"	"0.34"
@@ -12101,7 +12024,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"weapon_stattrak_module_scale"				"0.723"
 				"damage bonus"	"1.15"
 				"clip size penalty"	"0.4"
 				"increased jump height from weapon"	"1.25"
@@ -12365,9 +12287,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"15 2 -12"				
-				"dmg bonus vs buildings"	"2.0"
-				"dmg penalty vs players"	"0.75"
-				"damage applies to sappers"	"1"
+				"damage bonus"	"1.5"
+				"single wep deploy time increased"	"1.3"
+				"melee attack delay increased"	"1.3"
+				"fire rate penalty"	"2.0"
 			}
 			"visuals"
 			{
@@ -13050,6 +12973,9 @@
 				"min_viewmodel_offset"					"10 0 -9"				
 				"damage all connected"	"1"
 				"ragdolls become ash"	"1"
+				"crit vs connected players"	"1"
+				"damage penalty"	"0.8"
+				"dmg penalty vs burning"	"0.6"
 			}
 			"visuals"
 			{
@@ -13151,13 +13077,12 @@
 			{
 				"min_viewmodel_offset"					"10 0 -10"				
 				"energy weapon no ammo"	"1"
-				"Projectile speed increased"	"1.5"
-				"extinguish earns revenge crits"	"1"
-				"crit mod disabled"	"0"
 				"ragdolls become ash"	"1"
 				"lunchbox adds minicrits"	"2"
 				"special taunt"	"1"
-				"extinguish restores health"	"20"
+				"damage penalty"	"0.8"
+				"weapon burn time reduced"	"0.25"
+				"fire rate penalty"	"2.0"
 			}
 			"visuals"
 			{
@@ -13660,13 +13585,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -10"
-				"weapon_stattrak_module_scale"			"0.608"
 				"hidden secondary max ammo penalty"	"0.5"
-				"self dmg push force decreased"	"0.65"
-				"minicrit vs burning player"	"1"
-				"damage penalty"	"0.65"
 				"mod flaregun fires pellets with knockback"	"3"
 				"special taunt"	"1"
+				"damage bonus"	"1.5"
+				"fire rate penalty"	"1.3"
+				"slow enemy on hit duration"	"2"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"scorch_shot"
@@ -14130,11 +14054,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -15"
-				"dmg penalty vs players"	"0.80"
 				"ragdolls plasma effect"	"1"
 				"crit vs wet players"	"1"
 				"damage applies to sappers"	"1"
-				"crit mod disabled"	"0"
+				"dmg penalty vs sappers"	"0.5"
+				"dmg penalty vs non wet players"	"0.3"
+				"melee range increased"	"1.3"
 			}
 			"visuals"
 			{
@@ -14513,7 +14438,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 0 -10"
-				"weapon_stattrak_module_scale"		"0.608"
 				"engineer building teleporting pickup"	"100"
 				"arrow heals buildings"	"60"
 				"override projectile type"	"18"
@@ -15398,7 +15322,6 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -11"
-				"weapon_stattrak_module_scale"				"0.608"
 				"damage penalty"	"0.8"
 				"single wep deploy time decreased"	"0.5"
 				"mult_spread_scales_consecutive"	"1"
@@ -15457,7 +15380,7 @@
 				"item_meter_charge_rate"				"0.8"
 				"meter_label"							"#TF_Pressure"
 				"hidden primary max ammo bonus"			"0.2"
-				"airblast cost scale hidden"			"0.25"
+				"airblast cost scale hidden"	"0.2"
 				"dragons fury neutral properties"		"1"
 				"dragons fury positive properties"		"1"
 				"dragons fury negative properties"		"1"
@@ -15532,8 +15455,8 @@
 				"taunt attack time"		"4.7"
 				"item_meter_charge_type"						"1"
 				"item_meter_charge_rate"			"30"
-				"holster_anim_time"		"0.8"
 				"falling_impact_radius_pushback"	"1"
+				"single wep holster time increased"	"2.0"
 			}
 			"taunt"
 			{
@@ -15578,11 +15501,10 @@
 			{
 				"min_viewmodel_offset"					"10 3 -7"				
 				"item_meter_charge_type"						"3"
-				"item_meter_charge_rate"			"60"
-				"item_meter_damage_for_full_charge"			"750"
+				"item_meter_charge_rate"	"30"
+				"item_meter_damage_for_full_charge"	"500"
 				"item_meter_resupply_denied"		"1"
 				"grenades1_resupply_denied"				"1"
-				"item_meter_starts_empty_DISPLAY_ONLY"	"1"
 				"item_meter_charge_type_3_DISPLAY_ONLY"	"1"
 				"meter_label"							"#TF_Gas"
 			}
@@ -15613,62 +15535,6 @@
 				"sound_special1"		"Weapon_GasCan.Explode"  
 			}
 			"mouse_pressed_sound"	"ui/item_bottle_pickup.wav"
-		}
-		"1181"
-		{
-			"prefab"	"weapon_script_tf_weapon_slap"
-			"name"	"The Hot Hand"
-			"item_class"	"tf_weapon_slap"
-			"item_type_name"	"#TF_Weapon_Slap"
-			"item_name"	"#TF_Weapon_HotHand"
-			"item_description"	"#TF_Weapon_HotHand_Desc"
-			"item_slot"	"melee"
-			"anim_slot"	"MELEE_ALLCLASS"
-			"item_logname"	"hot_hand"
-			"item_iconname"	"hot_hand"
-			"show_in_armory"	"1"
-			"image_inventory"	"backpack/weapons/c_models/c_slapping_glove/w_slapping_glove"
-			"model_player"		"models/weapons/c_models/c_slapping_glove/c_slapping_glove.mdl"
-			"model_world"		"models/weapons/c_models/c_slapping_glove/w_slapping_glove.mdl"	 
-			"attach_to_hands" "1"
-			"used_by_classes"
-			{
-				"pyro"	"1"
-			}
-			"static_attrs"
-			{
-				"damage penalty"					"0.8"
-				"speed_boost_on_hit_enemy"			"1.0"
-				"disable weapon hiding for animations"	"1"
-			}
-			"visuals"
-			{
-				"animation_replacement"
-				{
-					"ACT_VM_IDLE"				"ACT_ITEM3_VM_IDLE"
-					"ACT_VM_DRAW"				"ACT_ITEM3_VM_DRAW"
-					"ACT_VM_HITCENTER"			"ACT_ITEM3_VM_PRIMARYATTACK"
-					"ACT_VM_SWINGHARD"			"ACT_ITEM3_VM_PRIMARYATTACK"
-					"ACT_MELEE_VM_INSPECT_START"		"ACT_ITEM3_VM_INSPECT_START"
-					"ACT_MELEE_VM_INSPECT_IDLE"			"ACT_ITEM3_VM_INSPECT_IDLE"
-					"ACT_MELEE_VM_INSPECT_END"			"ACT_ITEM3_VM_INSPECT_END"
-
-
-					"ACT_MP_ATTACK_STAND_MELEE_ALLCLASS"		"ACT_MP_ATTACK_STAND_ITEM3"
-					"ACT_MP_ATTACK_CROUCH_MELEE_ALLCLASS"		"ACT_MP_ATTACK_CROUCH_ITEM3"
-					"ACT_MP_ATTACK_SWIM_MELEE_ALLCLASS"			"ACT_MP_ATTACK_SWIM_ITEM3"
-				}
-				"player_poseparam"
-				{
-					"r_hand_grip"		"15"
-					"r_arm"				"3"
-				}
-				"sound_deploy"	"Weapon_Slap.Draw"
-				"sound_melee_miss"	"Weapon_Slap.Swing"
-				"sound_burst"	"Weapon_Slap.SwingCrit"
-				"sound_special1"	"Weapon_Slap.SwingFire"
-				"sound_special2"	"Weapon_Slap.SwingFireCrit"
-			}
 		}
 		"1184"
 		{
@@ -41084,14 +40950,6 @@
 			"description_format"	"value_is_additive"
 			"hidden"	"1"
 		}
-		"724"
-		{
-			"name"	"weapon_stattrak_module_scale"
-			"attribute_class"	"weapon_stattrak_module_scale"
-			"description_format"	"value_is_percentage"
-			"hidden"	"1"
-			"stored_as_integer"	"0"
-		}
 		"725"
 		{
 			"name"	"set_item_texture_wear"
@@ -43115,6 +42973,116 @@
 			"attribute_class"	"mult_dmg_splash_indirect"
 			"description_string"	"#Attrib_SplashDamagePenalty"
 			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4047"
+		{
+			"name"	"flame cooldown time increased"
+			"attribute_class"	"mult_flame_cooldown_time"
+			"description_string"	"#Attrib_FlameCooldownTimeIncreased"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4048"
+		{
+			"name"	"melee range increased"
+			"attribute_class"	"melee_range_multiplier"
+			"description_string"	"#Attrib_MeleeRangeMultiplier"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4049"
+		{
+			"name"	"dmg penalty vs non wet players"
+			"attribute_class"	"mult_dmg_vs_not_wet"
+			"description_string"	"#Attrib_DmgPenaltyVsNonWet"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4050"
+		{
+			"name"	"dmg penalty vs sappers"
+			"attribute_class"	"mult_dmg_vs_sappers"
+			"description_string"	"#Attrib_DmgPenaltyVsSappers"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4051"
+		{
+			"name"	"crit vs connected players"
+			"attribute_class"	"crit_vs_healing_connected"
+			"description_string"	"#Attrib_CritVsHealConnected"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4052"
+		{
+			"name"	"dmg penalty vs burning"
+			"attribute_class"	"mult_dmg_vs_burning"
+			"description_string"	"#Attrib_DmgPenaltyVsBurning"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4053"
+		{
+			"name"	"extinguish burning on hit"
+			"attribute_class"	"extinguish_burning_on_hit"
+			"description_string"	"#Attrib_ExtinguishBurningOnHit"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4054"
+		{
+			"name"	"slow enemy on hit duration"
+			"attribute_class"	"slow_enemy_on_hit_duration"
+			"description_string"	"#Attrib_SlowEnemyOnHitDuration"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4055"
+		{
+			"name"	"explosion destroys stickybombs"
+			"attribute_class"	"explosion_destroys_stickybombs"
+			"description_string"	"#Attrib_ExplosionDestroysStickybombs"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4056"
+		{
+			"name"	"airblast refire time decreased"
+			"attribute_class"	"mult_airblast_refire_time"
+			"description_string"	"#Attrib_AirblastRefireTimeDecreased"
+			"description_format"	"value_is_inverted_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4057"
+		{
+			"name"	"airblast cannot reflect projectiles"
+			"attribute_class"	"airblast_deflect_projectiles_disabled"
+			"description_string"	"#Attrib_AirblastCannotReflect"
+			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"negative"
 			"stored_as_integer"	"0"

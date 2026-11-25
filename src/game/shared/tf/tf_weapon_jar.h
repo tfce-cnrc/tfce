@@ -158,6 +158,7 @@ public:
 	virtual int			GetProjectileType() const OVERRIDE			{ return m_iProjectileType; }
 
 	virtual int			GetWeaponID( void ) const OVERRIDE			{ return TF_WEAPON_GRENADE_JAR; }
+	virtual bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return true; }
 	virtual float		GetDamage()									{ return 0.f; }
 	virtual bool		ExplodesOnHit()								{ return true; }
 

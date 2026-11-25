@@ -71,6 +71,7 @@ public:
 	void HookAttributes();
 	void UpdateDamage( int iDmgType, float flDamage, float flBurnFrequency, bool bCritFromBehind );
 	bool BCanBurnEntityThisFrame( CBaseEntity *pEnt ) const;
+	bool IsFlameHittingBack( CBaseEntity *pEnt ) const;
 #endif // GAME_DLL
 
 	void StartFiring();
@@ -174,6 +175,9 @@ private:
 	CNetworkVar( float,	m_flFlameUp );
 
 	CNetworkVar( bool,	m_bIsFiring );
+
+	// How far damage has ramped up on the target burnt the longest, 0 to 1. Flames look stronger as it grows.
+	CNetworkVar( float,	m_flHeatRamp );
 
 #ifdef WATERFALL_FLAMETHROWER_TEST
 	CNetworkVar( int,	m_iWaterfallMode );

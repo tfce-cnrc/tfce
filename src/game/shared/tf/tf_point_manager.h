@@ -61,6 +61,9 @@ public:
 
 	void ClearPoints( void );
 
+	// Does any point overlap the sphere?
+	bool IsTouchingSphere( const Vector &vecCenter, float flRadius ) const;
+
 protected:
 	virtual void InitializePoint( tf_point_t *pPoint, int nPointIndex );
 	virtual Vector GetInitialPosition() const { return vec3_origin; }

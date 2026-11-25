@@ -34,12 +34,10 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFRocketPack, DT_TFWeaponRocketPack )
 BEGIN_NETWORK_TABLE( CTFRocketPack, DT_TFWeaponRocketPack )
 #ifdef CLIENT_DLL
 	RecvPropFloat( RECVINFO( m_flInitLaunchTime ) ),
-	RecvPropFloat( RECVINFO( m_flLaunchTime ) ),
 	RecvPropFloat( RECVINFO( m_flToggleEndTime ) ),
 	RecvPropBool( RECVINFO( m_bEnabled ) ),	
 #else
 	SendPropFloat( SENDINFO( m_flInitLaunchTime ) ),
-	SendPropFloat( SENDINFO( m_flLaunchTime ) ),
 	SendPropFloat( SENDINFO( m_flToggleEndTime ) ),
 	SendPropBool( SENDINFO( m_bEnabled ) ),	
 #endif
@@ -48,7 +46,6 @@ END_NETWORK_TABLE()
 #ifdef CLIENT_DLL
 BEGIN_PREDICTION_DATA( CTFRocketPack )
 	DEFINE_PRED_FIELD( m_flInitLaunchTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( m_flLaunchTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_flToggleEndTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
 	DEFINE_PRED_FIELD( m_flRefireTime, FIELD_FLOAT, 0 ),
 	DEFINE_PRED_FIELD( m_bLaunchedFromGround, FIELD_BOOLEAN, 0 ),
@@ -60,7 +57,6 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_rocketpack );
 
 // Todo: Mark as cheat prior to shipping
 ConVar tf_rocketpack_cost( "tf_rocketpack_cost", "50", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_HIDDEN );
-ConVar tf_rocketpack_launch_delay( "tf_rocketpack_launch_delay", "0.65", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_HIDDEN );
 ConVar tf_rocketpack_refire_delay( "tf_rocketpack_refire_delay", "1.2", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_HIDDEN );
 ConVar tf_rocketpack_toggle_duration( "tf_rocketpack_toggle_duration", "1.0", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_HIDDEN );
 ConVar tf_rocketpack_delay_launch( "tf_rocketpack_delay_launch", "0", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_HIDDEN );
@@ -82,7 +78,6 @@ CTFRocketPack::CTFRocketPack()
 {
 	m_flRefireTime = 0.f;
 	m_flInitLaunchTime = 0.f;
-	m_flLaunchTime = 0.f;
 	m_flToggleEndTime = -1.f;
 
 	m_bEnabled = false;
@@ -391,35 +386,8 @@ Vector CTFRocketPack::CalcRocketForceFromPlayer( CTFPlayer *pPlayer )
 	const float flPushScale = 1.8f;
 	const float flVertPushScale = ( bOnGround ) ? 0.7f : 0.25f;	// Less vertical force while airborne
 
-	Vector vecForward, vecRight;
-	QAngle angAim = pPlayer->EyeAngles();
-	AngleVectors( angAim, &vecForward, &vecRight, NULL );
-	bool bNone = !( pPlayer->m_nButtons & IN_FORWARD ) &&
-		!( pPlayer->m_nButtons & IN_BACK ) /* &&
-		!( pPlayer->m_nButtons & IN_MOVELEFT ) &&
-		!( pPlayer->m_nButtons & IN_MOVERIGHT ) */;
-
-	vecDir = vecForward;
-
-	if ( bNone || ( pPlayer->m_nButtons & IN_FORWARD ) )
-	{
-		//vecDir = vecForward;
-	}
-	else if ( pPlayer->m_nButtons & IN_BACK )
-	{
-		vecForward.Negate();
-		vecDir = vecForward;
-	}
-
-// 	if ( pPlayer->m_nButtons & IN_MOVELEFT )
-// 	{
-// 		vecRight.Negate();
-// 		vecDir += vecRight;
-// 	}
-// 	else if ( pPlayer->m_nButtons & IN_MOVERIGHT )
-// 	{
-// 		vecDir += vecRight;
-// 	}
+	// Launch in the direction the player aims
+	AngleVectors( pPlayer->EyeAngles(), &vecDir );
 
 	// Remove down if we're on the ground and aiming down
 	if ( bOnGround && vecDir.z < 0.f )
@@ -489,19 +457,6 @@ bool CTFRocketPack::PreLaunch( void )
 	pOwner->DoAnimationEvent( PLAYERANIMEVENT_CUSTOM, ACT_MP_ATTACK_STAND_PRIMARYFIRE );
 	SendWeaponAnim( ACT_VM_PRIMARYATTACK );
 
-	// Negate any fall
-	Vector vecVel = pOwner->GetAbsVelocity();
-	if ( vecVel.z < 0.f )
-	{
-		vecVel.z = 0.f;
-		pOwner->SetAbsVelocity( vecVel );
-	}
-
-	// Pop them off the ground
-	Vector vForward( 0.f, 0.f, 350.f );
-	pOwner->ApplyAbsVelocityImpulse( vForward );
-	pOwner->m_Shared.AddCond( TF_COND_PARACHUTE_ACTIVE );
-
 #ifdef GAME_DLL
 	const Vector &vecOrigin = pOwner->GetAbsOrigin();
 	CPVSFilter filter( vecOrigin );
@@ -509,8 +464,6 @@ bool CTFRocketPack::PreLaunch( void )
 	DispatchParticleEffect( "rocketjump_smoke", PATTACH_POINT_FOLLOW, pOwner, "foot_L" );
 	DispatchParticleEffect( "rocketjump_smoke", PATTACH_POINT_FOLLOW, pOwner, "foot_R" );
 #endif // GAME_DLL
-
-	m_flLaunchTime = gpGlobals->curtime + tf_rocketpack_launch_delay.GetFloat();
 
 	return true;
 }
@@ -525,9 +478,6 @@ bool CTFRocketPack::Launch( void )
 		return false;
 
 	pOwner->StopSound( "Weapon_LooseCannon.Charge" );
-
-	m_flLaunchTime = 0.f;
-	pOwner->m_Shared.RemoveCond( TF_COND_PARACHUTE_ACTIVE );
 
 #ifdef CLIENT_DLL
 	Vector m_vecLaunchDir;
@@ -759,8 +709,6 @@ void CTFRocketPack::ItemPostFrame( void )
 	// Transitioning
 	if ( IsInTransition() )
 	{
-		m_flLaunchTime = 0.f;
-
 		// Completed
 		if ( IsTransitionCompleted() )
 		{
@@ -805,24 +753,20 @@ void CTFRocketPack::ItemPostFrame( void )
 
 	if ( m_flInitLaunchTime > 0.f )
 	{
-		if ( !m_bEnabled || pOwner->m_afButtonPressed & IN_JUMP )
+		if ( !m_bEnabled )
 		{
 			// rocketpack was disabled while waiting for player, just turn it off
 			m_flInitLaunchTime = 0.f;
-			m_flNextSecondaryAttack = gpGlobals->curtime + tf_rocketpack_launch_delay.GetFloat();
-			pOwner->m_Shared.RemoveCond( TF_COND_PARACHUTE_ACTIVE );
 		}
 		else
 		{
+			// No liftoff: the blast launches the player right away
 			m_bLaunchedFromGround = ( pOwner->GetFlags() & FL_ONGROUND ) > 0;
 			PreLaunch();
+			Launch();
 			m_flInitLaunchTime = 0.f;
 			m_flNextSecondaryAttack = gpGlobals->curtime + tf_rocketpack_refire_delay.GetFloat();
 		}
-	}
-	else if ( m_flLaunchTime > 0.f && m_flLaunchTime <= gpGlobals->curtime )
-	{
-		Launch();
 	}
 	else if ( ( pOwner->m_afButtonPressed & IN_ATTACK ) || ( pOwner->m_afButtonPressed & IN_ATTACK2 ) )
 	{
@@ -903,17 +847,6 @@ void CTFRocketPack::StartHolsterAnim( void )
 	}
 }
 
-
-// -----------------------------------------------------------------------------
-// Purpose:
-// -----------------------------------------------------------------------------
-bool CTFRocketPack::CanHolster( void ) const
-{
-	if ( m_flLaunchTime > 0.f )
-		return false;
-
-	return BaseClass::CanHolster();
-}
 
 // -----------------------------------------------------------------------------
 // Purpose:

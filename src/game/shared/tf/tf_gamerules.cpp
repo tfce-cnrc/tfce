@@ -4415,6 +4415,31 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Wet players: covered in Jarate, Mad Milk or gas, in water or just out of it
+//-----------------------------------------------------------------------------
+static bool IsPlayerWet( CTFPlayer *pPlayer )
+{
+	float flWaterExitTime = pPlayer->GetWaterExitTime();
+
+	return pPlayer->m_Shared.InCond( TF_COND_URINE ) ||
+		   pPlayer->m_Shared.InCond( TF_COND_MAD_MILK ) ||
+		   pPlayer->m_Shared.InCond( TF_COND_GAS ) ||
+		   ( pPlayer->GetWaterLevel() > WL_NotInWater ) ||
+		   ( ( flWaterExitTime > 0 ) && ( gpGlobals->curtime - flWaterExitTime < 5.0f ) ); // or they exited the water in the last few seconds
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Players connected by healing: healed by a Medic or Dispenser, or a Medic healing someone
+//-----------------------------------------------------------------------------
+static bool IsPlayerConnectedByHealing( CTFPlayer *pPlayer )
+{
+	if ( pPlayer->m_Shared.GetNumHealers() > 0 )
+		return true;
+
+	return pPlayer->IsPlayerClass( TF_CLASS_MEDIC ) && pPlayer->MedicGetHealTarget() != NULL;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, bool bAllowDamage )
@@ -4501,13 +4526,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iCritVsWet, crit_vs_wet_players );
 		if ( iCritVsWet )
 		{
-			float flWaterExitTime = pVictim->GetWaterExitTime();
-
-			if ( pVictim->m_Shared.InCond( TF_COND_URINE ) ||
-				 pVictim->m_Shared.InCond( TF_COND_MAD_MILK ) ||
-				 pVictim->m_Shared.InCond( TF_COND_GAS ) ||
-			   ( pVictim->GetWaterLevel() > WL_NotInWater ) ||
-			   ( ( flWaterExitTime > 0 ) && ( gpGlobals->curtime - flWaterExitTime < 5.0f ) ) ) // or they exited the water in the last few seconds
+			if ( IsPlayerWet( pVictim ) )
 			{
 				bitsDamage |= DMG_CRITICAL;
 				info.AddDamageType( DMG_CRITICAL );
@@ -4518,6 +4537,15 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 					pWeapon->SetBroken( true );
 				}
 			}
+		}
+
+		int iCritVsConnected = 0;
+		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iCritVsConnected, crit_vs_healing_connected );
+		if ( iCritVsConnected && IsPlayerConnectedByHealing( pVictim ) )
+		{
+			bitsDamage |= DMG_CRITICAL;
+			info.AddDamageType( DMG_CRITICAL );
+			info.SetCritType( CTakeDamageInfo::CRIT_FULL );
 		}
  
 		// Crit against players that don't have these conditions
@@ -4626,11 +4654,21 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			}
 		}
 
+		// extinguish_burning_on_hit
+		if ( pWeapon && pVictim && pVictim->m_Shared.InCond( TF_COND_BURNING ) && ( info.GetDamageType() & DMG_MELEE ) )
+		{
+			int iExtinguish = 0;
+			CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iExtinguish, extinguish_burning_on_hit );
+			if ( iExtinguish )
+			{
+				pVictim->m_Shared.RemoveCond( TF_COND_BURNING );
+				pVictim->EmitSound( "TFPlayer.FlameOut" );
+			}
+		}
+
 		if ( info.GetCritType() == CTakeDamageInfo::CRIT_NONE )
 		{
 			CBaseEntity *pInflictor = info.GetInflictor();
-			CTFGrenadePipebombProjectile *pBaseGrenade = dynamic_cast< CTFGrenadePipebombProjectile* >( pInflictor );
-			CTFBaseRocket *pBaseRocket = dynamic_cast< CTFBaseRocket* >( pInflictor );
 
 			if ( pVictim && ( pVictim->m_Shared.InCond( TF_COND_URINE ) ||
 			                  pVictim->m_Shared.InCond( TF_COND_MARKEDFORDEATH ) ||
@@ -4664,12 +4702,6 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 				info.SetCritType( CTakeDamageInfo::CRIT_MINI );
 				eBonusEffect = kBonusEffect_MiniCrit;
 			}
-			else if ( ( pInflictor && pInflictor->IsPlayer() == false ) && ( ( pBaseRocket && pBaseRocket->GetDeflected() ) || ( pBaseGrenade && pBaseGrenade->GetDeflected() && ( pBaseGrenade->ShouldMiniCritOnReflect() ) ) ) )
-			{
-				// Reflected rockets, grenades (non-remote detonate), arrows always mini-crit
-				info.SetCritType( CTakeDamageInfo::CRIT_MINI );
-				eBonusEffect = kBonusEffect_MiniCrit;
-			}
 			else if ( info.GetDamageCustom() == TF_DMG_CUSTOM_PLASMA_CHARGED )
 			{
 				// Charged plasma shots do minicrits.
@@ -4691,7 +4723,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			else if ( ( info.GetDamageType() & DMG_IGNITE ) && pVictim && pVictim->m_Shared.InCond( TF_COND_BURNING ) && info.GetDamageCustom() == TF_DMG_CUSTOM_BURNING_FLARE )
 			{
 				CTFFlareGun *pFlareGun = dynamic_cast< CTFFlareGun* >( pWeapon );
-				if ( pFlareGun && pFlareGun->GetFlareGunType() != FLAREGUN_GRORDBORT )
+				if ( pFlareGun && pFlareGun->GetFlareGunType() != FLAREGUN_GRORDBORT && pFlareGun->GetFlareGunType() != FLAREGUN_SCORCHSHOT )
 				{
 					info.SetCritType( CTakeDamageInfo::CRIT_MINI );
 					eBonusEffect = kBonusEffect_MiniCrit;
@@ -5601,6 +5633,11 @@ float CTFGameRules::ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, 
 			if ( pTFAttacker && pVictim && pVictim->m_Shared.InCond( TF_COND_BURNING ) )
 			{
 				CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pTFAttacker->GetActiveWeapon(), flDamageBase, mult_dmg_vs_burning );
+			}
+
+			if ( pTFAttacker && pVictim && !IsPlayerWet( pVictim ) )
+			{
+				CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pTFAttacker->GetActiveWeapon(), flDamageBase, mult_dmg_vs_not_wet );
 			}
 
 			if ( (info.GetDamageType() & (DMG_BLAST) ) )
