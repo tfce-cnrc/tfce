@@ -8210,7 +8210,11 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 			CTFPlayer *pOther = ToTFPlayer( GetGroundEntity() );
 			if ( pOther && pOther->GetTeamNumber() != GetTeamNumber() )
 			{
-				float flStompDamage = 10.0f + info.GetDamage() * 3.f;
+				float flStompDamage = info.GetDamage() * 3.f;
+				if ( m_Shared.InCond( TF_COND_ROCKETPACK ) )
+				{
+					flStompDamage += 10.0f;
+				}
 
 				CTakeDamageInfo infoInner( this, this, GetEquippedWearableForLoadoutSlot( LOADOUT_POSITION_SECONDARY ), flStompDamage, DMG_FALL, TF_DMG_CUSTOM_BOOTS_STOMP );
 				pOther->TakeDamage( infoInner );
@@ -8222,6 +8226,13 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 
 				bHitEnemy = true;
 			}
+		}
+
+		if ( !bHitEnemy )
+		{
+			float flFallDamage = info.GetDamage();
+			CALL_ATTRIB_HOOK_FLOAT( flFallDamage, mult_dmgtaken_from_fall );
+			info.SetDamage( flFallDamage );
 		}
 
 /*
@@ -9424,6 +9435,12 @@ void CTFPlayer::ApplyPushFromDamage( const CTakeDamageInfo &info, Vector vecDir 
 			// Rocket Jump
 			if ( (info.GetDamageType() & DMG_BLAST) )
 			{
+				CTFBaseRocket *pRocket = dynamic_cast< CTFBaseRocket* >( info.GetInflictor() );
+				if ( pRocket && pRocket->HasRocketLauncherBlast() )
+				{
+					flSelfPushMult *= TF_ROCKETLAUNCHER_JUMP_FORCE_MULT;
+				}
+
 				if ( GetFlags() & FL_ONGROUND )
 				{
 					vecForce = vecDir * -DamageForce( vecSize, flDamageForForce, tf_damageforcescale_self_soldier_badrj.GetFloat() ) * flSelfPushMult;

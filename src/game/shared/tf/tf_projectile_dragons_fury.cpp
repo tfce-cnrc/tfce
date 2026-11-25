@@ -31,7 +31,7 @@
 #endif
 
 ConVar tf_fireball_distance( "tf_fireball_distance", "500", FCVAR_REPLICATED | FCVAR_CHEAT ); // 375 = 3000 * 0.125, which is the speed and lifetime we tested with
-ConVar tf_fireball_speed( "tf_fireball_speed", "2000", FCVAR_REPLICATED | FCVAR_CHEAT );
+ConVar tf_fireball_speed( "tf_fireball_speed", "1700", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar tf_fireball_damage( "tf_fireball_damage", "40", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar tf_fireball_burn_duration( "tf_fireball_burn_duration", "2", FCVAR_REPLICATED | FCVAR_CHEAT );
 ConVar tf_fireball_radius( "tf_fireball_radius", "22.5", FCVAR_REPLICATED | FCVAR_CHEAT );

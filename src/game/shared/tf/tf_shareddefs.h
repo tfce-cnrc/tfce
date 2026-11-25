@@ -2150,9 +2150,9 @@ struct RageBuffType
 static const RageBuffType g_RageBuffTypes[] =
 {
 	{ kRageBuffFlag_None,					0.f,	10 },	// default/unknown buff type
-	{ kRageBuffFlag_OnDamageDealt,			1.f,	10 },	// buff type 1
-	{ kRageBuffFlag_OnDamageDealt,			1.f,	10 },	// buff type 2
-	{ kRageBuffFlag_OnDamageDealt,			1.25f,	10 },	// buff type 3
+	{ kRageBuffFlag_OnDamageDealt,			600.f / 500.f,	10 },	// buff type 1: Buff Banner, full after 500 damage
+	{ kRageBuffFlag_OnDamageDealt,			600.f / 450.f,	10 },	// buff type 2: Battalion's Backup, full after 450 damage
+	{ kRageBuffFlag_OnDamageDealt,			600.f / 400.f,	10 },	// buff type 3: Concheror, full after 400 damage
 	{ kRageBuffFlag_OnMedicHealingReceived,	1.f,	10 },	// buff type 4
 	{ kRageBuffFlag_OnBurnDamageDealt,		0.6f,	8 },	// pyro rage: 500 flame damage fills it, crits for 8 seconds
 	{ kRageBuffFlag_OnHeal,					1.f,	10 },	// medic healing

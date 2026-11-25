@@ -35,9 +35,9 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFRocketLauncher, DT_WeaponRocketLauncher )
 
 BEGIN_NETWORK_TABLE( CTFRocketLauncher, DT_WeaponRocketLauncher )
 #ifndef CLIENT_DLL
-//	SendPropInt( SENDINFO( m_iSecondaryShotsFired ) ),
+	SendPropInt( SENDINFO( m_nOverloads ), 3, SPROP_UNSIGNED ),
 #else
-//	RecvPropInt( RECVINFO( m_iSecondaryShotsFired ) ),
+	RecvPropInt( RECVINFO( m_nOverloads ) ),
 #endif
 END_NETWORK_TABLE()
 
@@ -88,6 +88,10 @@ BEGIN_NETWORK_TABLE( CTFRocketLauncher_AirStrike, DT_WeaponRocketLauncher_AirStr
 END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( CTFRocketLauncher_AirStrike )
+#ifdef CLIENT_DLL
+	DEFINE_PRED_FIELD( m_flSlowNextAttack, FIELD_FLOAT, 0 ),
+	DEFINE_PRED_FIELD( m_flBlastJumpNextAttack, FIELD_FLOAT, 0 ),
+#endif
 END_PREDICTION_DATA()
 
 LINK_ENTITY_TO_CLASS( tf_weapon_rocketlauncher_airstrike, CTFRocketLauncher_AirStrike );
@@ -158,10 +162,7 @@ CTFRocketLauncher::CTFRocketLauncher()
 {
 	m_bReloadsSingly = true;
 	m_nReloadPitchStep = 0;
-
-#ifdef GAME_DLL
-	m_bIsOverloading = false;
-#endif //GAME_DLL
+	m_nOverloads = 0;
 }
 
 //-----------------------------------------------------------------------------
@@ -180,6 +181,7 @@ void CTFRocketLauncher::Precache()
 {
 	BaseClass::Precache();
 	PrecacheParticleSystem( "rocketbackblast" );
+	PrecacheScriptSound( "Weapon_Detonator.Detonate" );
 
 	// FIXME: DO WE STILL NEED THESE??
 	PrecacheScriptSound( "MVM.GiantSoldierRocketShoot" );
@@ -243,6 +245,10 @@ void CTFRocketLauncher::Misfire( void )
 			UTIL_TraceLine( pRocket->GetAbsOrigin(), pPlayer->EyePosition(), MASK_SOLID, pRocket, COLLISION_GROUP_NONE, &tr );
 			pRocket->Explode( &tr, pPlayer );
 		}
+
+		// The misfired rocket comes out of the reserve, so the clip stays loaded
+		m_iClip1 += GetAmmoPerShot();
+		pPlayer->RemoveAmmo( GetAmmoPerShot(), m_iPrimaryAmmoType );
 	}
 #endif
 }
@@ -254,30 +260,51 @@ bool CTFRocketLauncher::CheckReloadMisfire( void )
 		return false;
 
 #ifdef GAME_DLL
-	CTFPlayer *pPlayer = GetTFPlayerOwner();
+	if ( Clip1() < GetMaxClip1() )
+	{
+		m_nOverloads = 0;
+		return false;
+	}
 
-	if ( m_bIsOverloading )
+	// Each rocket loaded over the clip size misfires
+	if ( !IsLoadingExhausted() )
 	{
-		if ( Clip1() > 0 )
-		{
-			Misfire();
-			return true;
-		}
-		else
-		{
-			m_bIsOverloading = false;
-		}
-	}
-	else if ( Clip1() >= GetMaxClip1() || ( Clip1() > 0 && pPlayer && pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) == 0 ) )
-	{
+		m_nOverloads++;
 		Misfire();
-		m_bIsOverloading = true;
-		return true;
 	}
+	return true;
 #endif // GAME_DLL
 	return false;
 }
 
+
+//-----------------------------------------------------------------------------
+// Purpose: An overloadable launcher loads up to a few rockets over its clip
+//			size and then holds the clip until it's released
+//-----------------------------------------------------------------------------
+bool CTFRocketLauncher::IsLoadingExhausted( void )
+{
+	if ( !CanOverload() || Clip1() <= 0 )
+		return false;
+
+	CTFPlayer *pPlayer = GetTFPlayerOwner();
+	if ( pPlayer && pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 )
+		return true;
+
+	return Clip1() >= GetMaxClip1() && m_nOverloads >= TF_ROCKETLAUNCHER_MAX_OVERLOADS;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFRocketLauncher::ReloadSingly( void )
+{
+	// Nothing left to load
+	if ( m_iReloadMode == TF_RELOADING && IsLoadingExhausted() )
+		return false;
+
+	return BaseClass::ReloadSingly();
+}
 
 //-----------------------------------------------------------------------------
 bool CTFRocketLauncher::ShouldBlockPrimaryFire()
@@ -314,7 +341,7 @@ CBaseEntity *CTFRocketLauncher::FireProjectile( CTFPlayer *pPlayer )
 		iProjectile = GetWeaponProjectileType();
 	}
 
-	m_bIsOverloading = false;
+	m_nOverloads = 0;
 #endif
 
 	if ( TFGameRules()->GameModeUsesUpgrades() )
@@ -391,37 +418,52 @@ int	CTFRocketLauncher::GetWeaponProjectileType( void ) const
 //----------------------------------------------------------------------------------------------------------------------------------------------------------
 CTFRocketLauncher_AirStrike::CTFRocketLauncher_AirStrike()
 {
-	//m_iSecondaryShotsFired = 0;
+	m_flSlowNextAttack = -1.f;
+	m_flBlastJumpNextAttack = -1.f;
 }
-
-#ifdef GAME_DLL
-//----------------------------------------------------------------------------------------------------------------------------------------------------------
-void CTFRocketLauncher_AirStrike::OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info )
-{
-	BaseClass::OnPlayerKill( pVictim, info );
-
-	CTFPlayer *pOwner = ToTFPlayer( GetOwner() );
-	if ( !pOwner )
-		return;
-
-	int iDecap = pOwner->m_Shared.GetDecapitations() + 1;
-	if ( pVictim )
-	{
-		iDecap += pVictim->m_Shared.GetDecapitations();
-	}
-	pOwner->m_Shared.SetDecapitations( iDecap );
-}
-//----------------------------------------------------------------------------------------------------------------------------------------------------------
-#endif
 
 //-----------------------------------------------------------------------------
-int CTFRocketLauncher_AirStrike::GetCount( void )
+// Purpose: Remember when the next rocket could have been fired if the owner
+//			had been blast jumping for this shot
+//-----------------------------------------------------------------------------
+void CTFRocketLauncher_AirStrike::PrimaryAttack( void )
 {
-	CTFPlayer *pOwner = ToTFPlayer( GetOwner() );
-	if ( !pOwner )
-		return 0;
+	float flPrevNextAttack = m_flNextPrimaryAttack;
 
-	return pOwner->m_Shared.GetDecapitations();
+	BaseClass::PrimaryAttack();
+
+	CTFPlayer *pOwner = GetTFPlayerOwner();
+	if ( !pOwner || m_flNextPrimaryAttack == flPrevNextAttack || pOwner->m_Shared.InCond( TF_COND_BLASTJUMPING ) )
+		return;
+
+	float flBlastJumpMult = 1.f;
+	CALL_ATTRIB_HOOK_FLOAT( flBlastJumpMult, rocketjump_attackrate_bonus );
+	float flGroundMult = 1.f;
+	CALL_ATTRIB_HOOK_FLOAT( flGroundMult, mul_nonrocketjump_attackrate );
+	if ( flGroundMult <= 0.f || flBlastJumpMult >= flGroundMult )
+		return;
+
+	m_flSlowNextAttack = m_flNextPrimaryAttack;
+	m_flBlastJumpNextAttack = gpGlobals->curtime + ( m_flNextPrimaryAttack - gpGlobals->curtime ) * ( flBlastJumpMult / flGroundMult );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Starting a blast jump also shortens the wait since the last shot
+//-----------------------------------------------------------------------------
+void CTFRocketLauncher_AirStrike::ItemPostFrame( void )
+{
+	CTFPlayer *pOwner = GetTFPlayerOwner();
+	if ( pOwner && m_flSlowNextAttack > 0.f && pOwner->m_Shared.InCond( TF_COND_BLASTJUMPING ) )
+	{
+		// Only if nothing else has changed the next attack time since that shot
+		if ( fabs( m_flNextPrimaryAttack - m_flSlowNextAttack ) < 0.001f && m_flBlastJumpNextAttack < m_flNextPrimaryAttack )
+		{
+			m_flNextPrimaryAttack = m_flBlastJumpNextAttack;
+		}
+		m_flSlowNextAttack = -1.f;
+	}
+
+	BaseClass::ItemPostFrame();
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------

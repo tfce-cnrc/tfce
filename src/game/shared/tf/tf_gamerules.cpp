@@ -123,6 +123,7 @@
 #include "tf_item_powerup_bottle.h"
 #include "tf_weaponbase_gun.h"
 #include "tf_weaponbase_melee.h"
+#include "tf_weapon_shovel.h"
 #include "tf_wearable_weapons.h"
 #include "tf_weapon_buff_item.h"
 #include "tf_weapon_flamethrower.h"
@@ -4091,8 +4092,19 @@ int CTFRadiusDamageInfo::ApplyToEntity( CBaseEntity *pEntity )
 
 	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>(dmgInfo->GetWeapon());
 
-	// Some weapons deal less splash damage to everything but the entity they hit directly
-	if ( pWeapon && !( pInflictor && ( pEntity == pInflictor->GetEnemy() ) ) )
+	bool bDirectHit = pInflictor && ( pEntity == pInflictor->GetEnemy() );
+	CTFBaseRocket *pRocket = dynamic_cast< CTFBaseRocket* >( pInflictor );
+	bool bLauncherRocket = pRocket && pRocket->HasRocketLauncherBlast();
+
+	// Rocket launchers deal extra damage to the opponent they hit directly
+	if ( bDirectHit && bLauncherRocket && !pEntity->InSameTeam( dmgInfo->GetAttacker() ) )
+	{
+		flAdjustedDamage *= TF_ROCKETLAUNCHER_DIRECT_HIT_MULT;
+	}
+
+	// Some weapons deal less splash damage to everything but the entity they hit directly.
+	// This doesn't weaken rocket jumps.
+	if ( pWeapon && !bDirectHit && !( bLauncherRocket && pEntity == dmgInfo->GetAttacker() ) )
 	{
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flAdjustedDamage, mult_dmg_splash_indirect );
 	}
@@ -4307,6 +4319,14 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 		}
 
 		float flDistance = MAX( 1.0, ( pVictimBaseEntity->WorldSpaceCenter() - vAttackerPos).Length() );
+
+		// Rockets from launchers use their time in flight instead
+		CTFBaseRocket *pRocket = dynamic_cast< CTFBaseRocket* >( info.GetInflictor() );
+		if ( pRocket && pRocket->IsFromRocketLauncher() )
+		{
+			flDistance = MAX( 1.0, pRocket->GetFalloffDistance() );
+		}
+
 		if ( bScopedSniperShot )
 		{
 			flScopedSniperFalloff = RemapValClamped( flDistance, TF_SNIPERRIFLE_SCOPED_FALLOFF_START, TF_SNIPERRIFLE_SCOPED_FALLOFF_END, 0.f, 1.f );
@@ -4411,6 +4431,12 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 	if ( flFalloffMult != 1.f && ( bitsDamage & DMG_USEDISTANCEMOD ) )
 	{
 		flDmgVariance = ( flDmgVariance > 0.f ) ? 0.f : flDmgVariance * flFalloffMult;
+	}
+
+	// Others are less affected by falloff, but keep their ramp-up
+	if ( flDmgVariance < 0.f && ( bitsDamage & DMG_USEDISTANCEMOD ) )
+	{
+		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flDmgVariance, mult_dmg_long_range_falloff );
 	}
 	if ( ( bDoShortRangeDistanceIncrease && flDmgVariance > 0.f ) || bDoLongRangeDistanceDecrease )
 	{
@@ -4556,6 +4582,15 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			}
 		}
 
+		float flCritHealthFraction = 0.f;
+		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flCritHealthFraction, crit_vs_health_fraction );
+		if ( flCritHealthFraction > 0.f && pAttacker != pVictim && (float)pVictim->GetHealth() < pVictim->GetMaxHealth() * flCritHealthFraction )
+		{
+			bitsDamage |= DMG_CRITICAL;
+			info.AddDamageType( DMG_CRITICAL );
+			info.SetCritType( CTakeDamageInfo::CRIT_FULL );
+		}
+
 		int iCritVsConnected = 0;
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iCritVsConnected, crit_vs_healing_connected );
 		if ( iCritVsConnected && IsPlayerConnectedByHealing( pVictim ) )
@@ -4630,7 +4665,8 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iCritWhileAirborne, crit_while_airborne );
 		if ( iCritWhileAirborne && pTFAttacker )
 		{
-			if ( pTFAttacker->InAirDueToExplosion() )
+			CTFShovel *pShovel = dynamic_cast< CTFShovel* >( pWeapon );
+			if ( pTFAttacker->InAirDueToExplosion() || ( pShovel && pShovel->IsBlastJumpSwing() && ( info.GetDamageType() & DMG_MELEE ) ) )
 			{
 				bitsDamage |= DMG_CRITICAL;
 				info.AddDamageType( DMG_CRITICAL );
@@ -4811,6 +4847,28 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 					int iForceMiniCritOnBurning = 0;
 					CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iForceMiniCritOnBurning, or_minicrit_vs_playercond_burning );
 					if ( iForceMiniCritOnBurning == 1 && pVictim && pVictim->m_Shared.InCond( TF_COND_BURNING ) && !( info.GetDamageType() & DMG_BURN ) )
+					{
+						bAllSeeCrit = true;
+						info.SetCritType( CTakeDamageInfo::CRIT_MINI );
+						eBonusEffect = kBonusEffect_MiniCrit;
+						break;
+					}
+
+					// Some weapons mini-crit targets launched by explosions, airblasts or grappling hooks, in any mode
+					int iMiniCritAirborneAny = 0;
+					CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iMiniCritAirborneAny, mini_crit_airborne_any );
+					if ( iMiniCritAirborneAny && pVictim && pVictim->InAirDueToKnockback() )
+					{
+						bAllSeeCrit = true;
+						info.SetCritType( CTakeDamageInfo::CRIT_MINI );
+						eBonusEffect = kBonusEffect_MiniCrit;
+						break;
+					}
+
+					// Some weapons mini-crit targets low on health
+					float flMiniCritHealthFraction = 0.f;
+					CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flMiniCritHealthFraction, minicrit_vs_health_fraction );
+					if ( flMiniCritHealthFraction > 0.f && pVictim && (float)pVictim->GetHealth() < pVictim->GetMaxHealth() * flMiniCritHealthFraction )
 					{
 						bAllSeeCrit = true;
 						info.SetCritType( CTakeDamageInfo::CRIT_MINI );

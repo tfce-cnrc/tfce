@@ -24,6 +24,10 @@
 
 #define TF_ROCKET_RADIUS_FOR_RJS	(110.0f * 1.1f)	// radius * TF scale up factor (121) - Used when applying damage to attacker.
 #define TF_ROCKET_RADIUS			(146)			// Radius used when applying damage to others
+#define TF_ROCKETLAUNCHER_RADIUS	(160)			// Same, for rockets fired by rocket launchers
+#define TF_ROCKET_SPEED				1100.0f
+#define TF_ROCKETLAUNCHER_DIRECT_HIT_MULT	( 90.0f / 65.0f )	// 90 damage to the opponent a launcher's rocket hits directly, with 65 base damage
+#define TF_ROCKETLAUNCHER_JUMP_FORCE_MULT	( 90.0f / 65.0f )	// Keeps rocket jumps as strong as with 90 base damage
 #define TF_FLARE_DET_RADIUS			(110)			// Special version of the flare that can be detonated by the player
 #define TF_FLARE_RADIUS_FOR_FJS		(100.0f)
 #define TF_ROCKET_DESTROYABLE_TIMER	(0.25)
@@ -127,10 +131,22 @@ public:
 
 	CBaseEntity		*GetOwnerPlayer( void ) const;
 
+	// Whether a player's rocket launcher fired this rocket, as opposed to a sentry gun, energy weapon, etc.
+	bool			IsFromRocketLauncher( void );
+
+	// Whether this rocket has a launcher rocket's blast radius, direct hit bonus and jump force
+	virtual bool	HasRocketLauncherBlast( void )		{ return IsFromRocketLauncher(); }
+
+	// Distance covered at launch speed in the time since launch (or the last deflection). Falloff time is thus
+	// inversely proportional to speed, and rockets of any speed fall off over the same distance.
+	float			GetFalloffDistance( void ) const;
+	void			ResetLaunchTime( void )				{ m_flLaunchTime = gpGlobals->curtime; }
+
 protected:
 
 	// Not networked.
 	float					m_flDamage;
+	float					m_flLaunchTime;
 
 	CNetworkHandle( CBaseEntity, m_hLauncher );
 
