@@ -632,8 +632,9 @@ CBaseEntity *CTFWeaponBaseGun::FireNail( CTFPlayer *pPlayer, int iSpecificNail )
 		{
 			Vector vecOffset( 16, 6, -8 );
 			GetProjectileFireSetup( pPlayer, vecOffset, &vecSrc, &angForward );
-			angForward.x += RandomFloat( -flSpread, flSpread );
-			angForward.y += RandomFloat( -flSpread, flSpread );
+			// Seeded by the command, so that the shooter sees the same spread as the server
+			angForward.x += SharedRandomFloat( "SyringeSpreadPitch", -flSpread, flSpread );
+			angForward.y += SharedRandomFloat( "SyringeSpreadYaw", -flSpread, flSpread );
 			pProjectile = CTFProjectile_Syringe::Create( vecSrc, angForward, this, pPlayer, pPlayer, IsCurrentAttackACrit() );
 		}
 		break;

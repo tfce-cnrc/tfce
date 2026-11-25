@@ -23,7 +23,7 @@
 
 #ifdef CLIENT_DLL
 #define CTFBaseProjectile C_TFBaseProjectile
-C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float flGravityBase, const char *pszParticleName = NULL );
+C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float flGravityBase, const char *pszParticleName = NULL, bool bStartAtMuzzle = true );
 #endif
 
 /*
