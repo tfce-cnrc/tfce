@@ -50,6 +50,8 @@ public:
 	virtual int		GetDamageCustom();
 	virtual int		GetDamageType();
 
+	virtual bool	HasRocketLauncherBlast( void ) OVERRIDE	{ return true; }
+
 	virtual bool	IsDeflectable() { return true; }
 	virtual void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir );
 

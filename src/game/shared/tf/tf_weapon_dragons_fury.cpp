@@ -30,8 +30,10 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFWeaponFlameBall, DT_WeaponFlameBall )
 BEGIN_NETWORK_TABLE( CTFWeaponFlameBall, DT_WeaponFlameBall )
 #ifdef CLIENT_DLL
 	RecvPropFloat( RECVINFO( m_flFireIntervalScale ) ),
+	RecvPropFloat( RECVINFO( m_flFireIntervalSetTime ) ),
 #else
 	SendPropFloat( SENDINFO( m_flFireIntervalScale ), 0, SPROP_NOSCALE ),
+	SendPropFloat( SENDINFO( m_flFireIntervalSetTime ), 0, SPROP_NOSCALE ),
 #endif
 END_NETWORK_TABLE()
 
@@ -54,11 +56,13 @@ END_DATADESC()
 #define DRAGONS_FURY_BARREL_RECOIL "reload"
 
 #define TF_FIREBALL_INTERVAL_STEP		0.2f	// Change to the time between shots on a burning player hit or a miss
-#define TF_FIREBALL_INTERVAL_SCALE_MIN	0.5f	// Shortest time between shots, as a fraction of the base time
+#define TF_FIREBALL_INTERVAL_RECOVERY	0.04f	// Rise of the time between shots per second, up to the base time
+#define TF_FIREBALL_INTERVAL_SCALE_MIN	0.6f	// Shortest time between shots, as a fraction of the base time
 
 CTFWeaponFlameBall::CTFWeaponFlameBall()
 {
 	m_flFireIntervalScale = 1.f;
+	m_flFireIntervalSetTime = 0.f;
 	
 #ifdef GAME_DLL
 	m_pSndPressure = NULL;
@@ -240,7 +244,19 @@ void CTFWeaponFlameBall::WeaponReset( void )
 {
 	BaseClass::WeaponReset();
 
-	m_flFireIntervalScale = 1.f;
+	SetFireIntervalScale( 1.f );
+}
+
+float CTFWeaponFlameBall::GetFireIntervalScale( void ) const
+{
+	float flElapsed = Max( gpGlobals->curtime - m_flFireIntervalSetTime, 0.f );
+	return Min( m_flFireIntervalScale + flElapsed * TF_FIREBALL_INTERVAL_RECOVERY, 1.f );
+}
+
+void CTFWeaponFlameBall::SetFireIntervalScale( float flScale )
+{
+	m_flFireIntervalScale = flScale;
+	m_flFireIntervalSetTime = gpGlobals->curtime;
 }
 
 void CTFWeaponFlameBall::OnResourceMeterFilled()
@@ -254,14 +270,14 @@ void CTFWeaponFlameBall::OnResourceMeterFilled()
 float CTFWeaponFlameBall::GetMeterMultiplier() const
 {
 	// The meter fills over the time between shots
-	return 1.f / m_flFireIntervalScale;
+	return 1.f / GetFireIntervalScale();
 }
 
 #ifdef GAME_DLL
 
 void CTFWeaponFlameBall::OnFireballHitBurningPlayer( void )
 {
-	m_flFireIntervalScale = Max( m_flFireIntervalScale - TF_FIREBALL_INTERVAL_STEP, TF_FIREBALL_INTERVAL_SCALE_MIN );
+	SetFireIntervalScale( Max( GetFireIntervalScale() - TF_FIREBALL_INTERVAL_STEP, TF_FIREBALL_INTERVAL_SCALE_MIN ) );
 
 	// Pitch up the repressurization sound so the user gets the idea that it's going faster (because it is)
 	if ( m_pSndPressure && !HasFullCharge() )
@@ -272,7 +288,7 @@ void CTFWeaponFlameBall::OnFireballHitBurningPlayer( void )
 
 void CTFWeaponFlameBall::OnFireballMissed( void )
 {
-	m_flFireIntervalScale = Min( m_flFireIntervalScale + TF_FIREBALL_INTERVAL_STEP, 1.f );
+	SetFireIntervalScale( Min( GetFireIntervalScale() + TF_FIREBALL_INTERVAL_STEP, 1.f ) );
 }
 
 void CTFWeaponFlameBall::StartPressureSound()

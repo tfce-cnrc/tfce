@@ -15,6 +15,7 @@
 #include "tf_gamerules.h"
 #include "func_nogrenades.h"
 #include "tf_obj_sentrygun.h"
+#include "tf_weaponbase.h"
 
 extern void SendProxy_Origin( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID );
 extern void SendProxy_Angles( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID );
@@ -94,6 +95,7 @@ CTFBaseRocket::CTFBaseRocket()
 
 	m_flDamage = 0.0f;
 	m_flDestroyableTime = 0.0f;
+	m_flLaunchTime = 0.0f;
 	m_bStunOnImpact = false;
 	m_flDamageForceScale = 1.0f;
 
@@ -170,6 +172,7 @@ void CTFBaseRocket::Spawn( void )
 	AddFlag( FL_GRENADE );
 
 	m_flDestroyableTime = gpGlobals->curtime + TF_ROCKET_DESTROYABLE_TIMER;
+	ResetLaunchTime();
 	m_bCritical = false;
 
 #endif
@@ -271,7 +274,7 @@ CTFBaseRocket *CTFBaseRocket::Create( CBaseEntity *pLauncher, const char *pszCla
 	Vector vecForward, vecRight, vecUp;
 	AngleVectors( vecAngles, &vecForward, &vecRight, &vecUp );
 
-	float flLaunchSpeed = 1100.0f;
+	float flLaunchSpeed = TF_ROCKET_SPEED;
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pLauncher, flLaunchSpeed, mult_projectile_speed );
 
 	// Hack: This attribute represents a bucket of attributes - one of which is projectile speed.
@@ -506,9 +509,27 @@ void CTFBaseRocket::Explode( trace_t *pTrace, CBaseEntity *pOther )
 			RecordEnemyPlayerHit( pTarget, true );
 		}
 
+		// A direct hit kill on an airborne player sets off fireworks. Check before the blast moves them.
+		CHandle< CTFPlayer > hFireworksTarget;
+		if ( pTarget && !pTarget->InSameTeam( pAttacker ) && pTarget->InAirDueToKnockback() )
+		{
+			int iMiniCritAirborneAny = 0;
+			CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iMiniCritAirborneAny, mini_crit_airborne_any );
+			if ( iMiniCritAirborneAny && pTarget->IsAlive() )
+			{
+				hFireworksTarget = pTarget;
+			}
+		}
+
 		CTakeDamageInfo info( this, pAttacker, GetOriginalLauncher(), vec3_origin, vecOrigin, GetDamage(), GetDamageType(), GetDamageCustom() );
 		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, NULL, TF_ROCKET_RADIUS_FOR_RJS, GetDamageForceScale() );
 		TFGameRules()->RadiusDamage( radiusinfo );
+
+		if ( hFireworksTarget && !hFireworksTarget->IsAlive() )
+		{
+			CPASFilter soundFilter( vecOrigin );
+			EmitSound( soundFilter, hFireworksTarget->entindex(), "Weapon_Detonator.Detonate", &vecOrigin );
+		}
 	}
 
 
@@ -572,7 +593,7 @@ int CTFBaseRocket::GetStunLevel( void )
 //-----------------------------------------------------------------------------
 float CTFBaseRocket::GetRadius() 
 { 
-	float flRadius = TF_ROCKET_RADIUS;
+	float flRadius = HasRocketLauncherBlast() ? TF_ROCKETLAUNCHER_RADIUS : TF_ROCKET_RADIUS;
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( m_hLauncher, flRadius, mult_explosion_radius );
 
 	CBaseEntity *pAttacker = GetOwnerPlayer();
@@ -592,24 +613,37 @@ float CTFBaseRocket::GetRadius()
 				m_bStunOnImpact = true;
 			}
 		}
-
-		CTFPlayer *pTFPlayer = ToTFPlayer( pAttacker );
-		// Airstrike gets a small blast radius penalty while Rjing
-		if ( pTFPlayer && pTFPlayer->m_Shared.InCond( TF_COND_BLASTJUMPING ) )
-		{
-			// Using this attr to key in the AirStrike
-			float flRocketJumpAttackBonus = 1.0f;
-			CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pAttacker, flRocketJumpAttackBonus, rocketjump_attackrate_bonus );
-			if ( flRocketJumpAttackBonus != 1.0f )
-			{
-				flRadius *= 0.80;
-			}
-		}
 	}
 
 	return flRadius; 
 }
 
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+float CTFBaseRocket::GetFalloffDistance( void ) const
+{
+	float flSpeed = m_vInitialVelocity.Get().Length();
+	if ( flSpeed <= 0.f )
+	{
+		flSpeed = TF_ROCKET_SPEED;
+	}
+
+	return ( gpGlobals->curtime - m_flLaunchTime ) * flSpeed;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Deflected rockets still belong to the launcher that fired them
+//-----------------------------------------------------------------------------
+bool CTFBaseRocket::IsFromRocketLauncher( void )
+{
+	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
+	if ( !pWeapon )
+		return false;
+
+	return pWeapon->GetWeaponID() == TF_WEAPON_ROCKETLAUNCHER || pWeapon->GetWeaponID() == TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT;
+}
 
 //-----------------------------------------------------------------------------
 // Checks if the owner is a sentry gun, if so returns the sentry guns owner

@@ -75,8 +75,12 @@ private:
 	void StopPressureSound();
 #endif
 
-	// Time between shots, as a fraction of the base time
-	CNetworkVar( float, m_flFireIntervalScale );
+	// Time between shots, as a fraction of the base time. It goes back up over time.
+	float GetFireIntervalScale( void ) const;
+	void SetFireIntervalScale( float flScale );
+
+	CNetworkVar( float, m_flFireIntervalScale );	// Value when last set
+	CNetworkVar( float, m_flFireIntervalSetTime );
 
 	int m_nNeedlePoseParam = -1;
 	int m_nBarrelPoseParam = -1;

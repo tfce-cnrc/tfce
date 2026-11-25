@@ -305,7 +305,6 @@ void CHudItemEffectMeter::CreateHudElementsForClass( C_TFPlayer* pPlayer, CUtlVe
 		DECLARE_ITEM_EFFECT_METER( CTFBuffItem, TF_WEAPON_BUFF_ITEM, true, NULL );
 		DECLARE_ITEM_EFFECT_METER( CTFParticleCannon, TF_WEAPON_PARTICLE_CANNON, false, "resource/UI/HUDItemEffectMeter_ParticleCannon.res" );
 		DECLARE_ITEM_EFFECT_METER( CTFRaygun, TF_WEAPON_RAYGUN, false, "resource/UI/HUDItemEffectMeter_Raygun.res" );
-		DECLARE_ITEM_EFFECT_METER( CTFRocketLauncher_AirStrike, TF_WEAPON_ROCKETLAUNCHER, false, "resource/UI/HudItemEffectMeter_Demoman.res" );
 		break;
 
 	case TF_CLASS_SPY:
@@ -1508,23 +1507,6 @@ bool CHudItemEffectMeter_Rune::ShouldFlash( void )
 bool CHudItemEffectMeter_Rune::ShouldDraw( void )
 {
 	return m_pPlayer && m_pPlayer->m_Shared.CanRuneCharge();
-}
-
-//-----------------------------------------------------------------------------
-// Rocket Launcher AirStrike Headcounter
-//-----------------------------------------------------------------------------
-template <>
-int CHudItemEffectMeter_Weapon<CTFRocketLauncher_AirStrike>::GetCount( void )
-{
-	CTFRocketLauncher_AirStrike *pWeapon = GetWeapon();
-	if ( pWeapon )
-	{
-		return pWeapon->GetCount();
-	}
-	else
-	{
-		return 0;
-	}
 }
 
 //-----------------------------------------------------------------------------

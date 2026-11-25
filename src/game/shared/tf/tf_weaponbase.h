@@ -683,7 +683,7 @@ protected:
 	void UpdateReloadTimers( bool bStart );
 	void SetReloadTimer( float flReloadTime );
 	float GetInitialReloadTimeScale( void );
-	bool ReloadSingly( void );
+	virtual bool ReloadSingly( void );
 	void ReloadSinglyPostFrame( void );
 	void IncrementAmmo( void );
 

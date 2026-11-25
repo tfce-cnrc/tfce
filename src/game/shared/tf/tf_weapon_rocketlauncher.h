@@ -28,6 +28,8 @@
 #define CTFCrossbow C_TFCrossbow
 #endif // CLIENT_DLL
 
+#define TF_ROCKETLAUNCHER_MAX_OVERLOADS		3
+
 //=============================================================================
 //
 // TF Weapon Rocket Launcher.
@@ -68,6 +70,8 @@ public:
 
 	virtual bool	ShouldBlockPrimaryFire() OVERRIDE;
 
+	virtual bool	ReloadSingly( void ) OVERRIDE;
+
 #ifdef CLIENT_DLL
 	virtual void CreateMuzzleFlashEffects( C_BaseEntity *pAttachEnt, int nIndex );
 #endif
@@ -75,15 +79,16 @@ public:
 	virtual bool	CanInspect() const OVERRIDE;
 
 private:
+	bool	IsLoadingExhausted( void );
+
 	float	m_flShowReloadHintAt;
 
 	// Since the ammo in the clip can be predicted/networked out of order from when the reload sound happens
 	// We need to keep track of this invividually on client and server to modify the pitch
 	int		m_nReloadPitchStep;
 
-#ifdef GAME_DLL
-	bool	m_bIsOverloading;
-#endif
+	// Rockets loaded over the clip size since the clip was filled
+	CNetworkVar( int, m_nOverloads );
 
 	CTFRocketLauncher( const CTFRocketLauncher & ) {}
 };
@@ -120,12 +125,13 @@ public:
 	CTFRocketLauncher_AirStrike();
 
 	virtual int		GetWeaponID( void ) const		{ return TF_WEAPON_ROCKETLAUNCHER; }
-	const char*		GetEffectLabelText( void )		{ return "#TF_KILLS"; }
-	virtual int		GetCount( void );
 
-#ifdef GAME_DLL
-	virtual void	OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info );
-#endif
+	virtual void	PrimaryAttack( void ) OVERRIDE;
+	virtual void	ItemPostFrame( void ) OVERRIDE;
+
+private:
+	float			m_flSlowNextAttack;			// Next attack time set by the last shot fired while not blast jumping
+	float			m_flBlastJumpNextAttack;	// What it would have been while blast jumping
 };
 
 // ------------------------------------------------------------------------------------------------------------------------
