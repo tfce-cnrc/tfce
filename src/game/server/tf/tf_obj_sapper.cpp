@@ -651,7 +651,12 @@ int CObjectSapper::OnTakeDamage( const CTakeDamageInfo &info )
 		}
 	}
 
-	return BaseClass::OnTakeDamage( info );
+	CTakeDamageInfo sapperInfo = info;
+	float flSapperDamageMult = 1.f;
+	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( info.GetWeapon(), flSapperDamageMult, mult_dmg_vs_sappers );
+	sapperInfo.ScaleDamage( flSapperDamageMult );
+
+	return BaseClass::OnTakeDamage( sapperInfo );
 }
 
 //-----------------------------------------------------------------------------

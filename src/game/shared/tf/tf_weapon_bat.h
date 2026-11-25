@@ -145,6 +145,7 @@ public:
 	void				SetInitialSpeed( float flSpd )		{ m_flInitialSpeed = flSpd; }
 
 	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_GRENADE_STUNBALL; }
+	virtual bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return true; }
 	virtual const char *GetBallModelName( void ) const;
 	virtual const char *GetBallViewModelName( void ) const;
 

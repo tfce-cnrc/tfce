@@ -37,7 +37,8 @@ finds before TF2's. This script makes that copy from TF2's schema:
   wearables, then taunts, then everything else, each group in Valve's order.
 - Data for systems the mod removed is trimmed: sections nothing reads, items
   that can never be equipped (medals, tools, crates, bundles, map stamps,
-  duplicates of other weapons and weapons of removed game modes), item keys nothing reads
+  duplicates of other weapons, weapons of removed game modes and weapons the rebalance
+  removes), item keys nothing reads
   or that hold the game's default, attributes of strange tracking, crafting, crates and
   quests, and attribute definitions nothing lists or names. Prefabs no item uses go too,
   as do the weapon script keys nothing reads.
@@ -374,6 +375,9 @@ REMOVED_ITEM_CLASSES = {
 # Weapon classes of game modes the mod removed. Their items and weapon scripts are cut,
 # base items included.
 REMOVED_WEAPON_CLASSES = { 'tf_weapon_passtime_gun' }
+
+# Weapons the mod's rebalance removes: the Sharpened Volcano Fragment and the Hot Hand
+REMOVED_WEAPONS = { 348, 1181 }
 
 # Tools that are still used: paint cans and war paints are applied in the loadout, and
 # MvM canteens are given by the game mode
@@ -1195,6 +1199,7 @@ def find_unused_items( schema, kept_names ):
 	kept = set( RESKINS ) | { d for ds in RESKINS.values() for d in ds } | set( ALL_CLASS_MELEES ) | set( MVM_UNSELECTABLE ) | KEEP_SEPARATE
 	# Weapons of removed game modes go even when code names them, as the weapon ID name table does
 	return [ d for d in sorted( schema.items ) if schema.items[ d ].get( 'item_class' ) in REMOVED_WEAPON_CLASSES
+		or d in REMOVED_WEAPONS
 		or ( d not in kept and schema.name( d ) not in kept_names and is_unused_item( schema, d ) ) ]
 
 

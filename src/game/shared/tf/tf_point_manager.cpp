@@ -416,3 +416,15 @@ void CTFPointManager::ClearPoints( void )
 {
 	m_vecPoints.PurgeAndDeleteElements();
 }
+
+bool CTFPointManager::IsTouchingSphere( const Vector &vecCenter, float flRadius ) const
+{
+	FOR_EACH_VEC( m_vecPoints, i )
+	{
+		float flTouchDist = flRadius + GetRadius( m_vecPoints[i] );
+		if ( m_vecPoints[i]->m_vecPosition.DistToSqr( vecCenter ) <= flTouchDist * flTouchDist )
+			return true;
+	}
+
+	return false;
+}

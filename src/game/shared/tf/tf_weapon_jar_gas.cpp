@@ -29,7 +29,12 @@
 #include "tf_flame.h"
 #include "dt_utlvector_send.h"
 #include "collisionutils.h"
+#include "tf_projectile_arrow.h"
+#include "tf_obj.h"
 #endif
+
+#define TF_GAS_EXPLOSION_EFFECT	"ExplosionCore_MidAir_Flare"
+#define TF_GAS_EXPLOSION_SOUND	"Weapon_Grenade_Pipebomb.Explode"
 
 
 IMPLEMENT_NETWORKCLASS_ALIASED( TFJarGas, DT_TFWeaponJarGas )
@@ -126,7 +131,9 @@ void CTFProjectile_JarGas::Precache()
 	PrecacheModel(TF_WEAPON_JAR_GAS_JAR_MODEL_FESTIVIZED);
 	PrecacheParticleSystem( "gas_can_blue" );
 	PrecacheParticleSystem( "gas_can_red" );
+	PrecacheParticleSystem( TF_GAS_EXPLOSION_EFFECT );
 	PrecacheScriptSound( TF_WEAPON_JARGAS_EXPLODE_SOUND );
+	PrecacheScriptSound( TF_GAS_EXPLOSION_SOUND );
 
 	BaseClass::Precache();
 }
@@ -393,6 +400,108 @@ void CTFGasManager::OnCollide( CBaseEntity *pEnt, int iPointIndex )
 
 	m_Touched.AddToTail( pTFPlayer );
 }
+
+//-----------------------------------------------------------------------------
+// Purpose: Is fire from the thrower's team in the cloud? Flames, flares,
+//			Dragon's Fury fireballs, burning arrows and burning players set it off.
+//-----------------------------------------------------------------------------
+bool CTFGasManager::IsTouchedByTeamFire( void ) const
+{
+	const float flPlayerRadius = 32.f;
+
+	FOR_EACH_VEC( ITFFlameManager::AutoList(), i )
+	{
+		CTFFlameManager *pFlameManager = static_cast< CTFFlameManager* >( ITFFlameManager::AutoList()[i] );
+		if ( pFlameManager->GetTeamNumber() != GetTeamNumber() )
+			continue;
+
+		FOR_EACH_VEC( GetPointVec(), j )
+		{
+			if ( pFlameManager->IsTouchingSphere( GetPointVec()[j]->m_vecPosition, TF_GAS_POINT_RADIUS ) )
+				return true;
+		}
+	}
+
+	FOR_EACH_VEC( IBaseProjectileAutoList::AutoList(), i )
+	{
+		CBaseProjectile *pProjectile = static_cast< CBaseProjectile* >( IBaseProjectileAutoList::AutoList()[i] );
+		if ( pProjectile->GetTeamNumber() != GetTeamNumber() )
+			continue;
+
+		CTFProjectile_Arrow *pArrow = dynamic_cast< CTFProjectile_Arrow* >( pProjectile );
+		bool bFire = FClassnameIs( pProjectile, "tf_projectile_flare" ) || FClassnameIs( pProjectile, "tf_projectile_balloffire" ) || ( pArrow && pArrow->IsAlight() );
+		if ( bFire && IsTouchingSphere( pProjectile->GetAbsOrigin(), 0.f ) )
+			return true;
+	}
+
+	CUtlVector< CTFPlayer* > vecPlayers;
+	CollectPlayers( &vecPlayers, GetTeamNumber(), COLLECT_ONLY_LIVING_PLAYERS );
+	FOR_EACH_VEC( vecPlayers, i )
+	{
+		if ( vecPlayers[i]->m_Shared.InCond( TF_COND_BURNING ) && IsTouchingSphere( vecPlayers[i]->WorldSpaceCenter(), flPlayerRadius ) )
+			return true;
+	}
+
+	return false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The cloud explodes, hurting enemies and their buildings in it, and is gone
+//-----------------------------------------------------------------------------
+void CTFGasManager::Ignite( void )
+{
+	const float flTargetRadius = 32.f;
+
+	CTFPlayer *pThrower = ToTFPlayer( GetOwnerEntity() );
+	CTFWeaponBase *pGasCan = pThrower ? dynamic_cast< CTFWeaponBase* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_SECONDARY ) ) : NULL;
+	if ( pGasCan && pGasCan->GetWeaponID() != TF_WEAPON_JAR_GAS )
+	{
+		pGasCan = NULL;
+	}
+
+	if ( pThrower )
+	{
+		CUtlVector< CBaseCombatCharacter* > vecTargets;
+
+		CUtlVector< CTFPlayer* > vecPlayers;
+		CollectPlayers( &vecPlayers, GetEnemyTeam( GetTeamNumber() ), COLLECT_ONLY_LIVING_PLAYERS );
+		FOR_EACH_VEC( vecPlayers, i )
+		{
+			vecTargets.AddToTail( vecPlayers[i] );
+		}
+
+		FOR_EACH_VEC( IBaseObjectAutoList::AutoList(), i )
+		{
+			CBaseObject *pObject = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+			if ( pObject->GetTeamNumber() != GetTeamNumber() )
+			{
+				vecTargets.AddToTail( pObject );
+			}
+		}
+
+		FOR_EACH_VEC( vecTargets, i )
+		{
+			CBaseCombatCharacter *pTarget = vecTargets[i];
+			if ( !IsTouchingSphere( pTarget->WorldSpaceCenter(), flTargetRadius ) )
+				continue;
+
+			CTakeDamageInfo info( this, pThrower, pGasCan, vec3_origin, GetAbsOrigin(), TF_GAS_EXPLOSION_DAMAGE, DMG_BLAST | DMG_IGNITE );
+			pTarget->TakeDamage( info );
+		}
+	}
+
+	// A few explosions spread over the cloud
+	const int nEffects = 5;
+	int nStep = Max( 1, GetPointVec().Count() / nEffects );
+	for ( int i = 0; i < GetPointVec().Count(); i += nStep )
+	{
+		DispatchParticleEffect( TF_GAS_EXPLOSION_EFFECT, GetPointVec()[i]->m_vecPosition, vec3_angle );
+	}
+	EmitSound( TF_GAS_EXPLOSION_SOUND );
+
+	ClearPoints();
+	SetContextThink( &CTFGasManager::SUB_Remove, gpGlobals->curtime, "RemoveThink" );
+}
 #endif // GAME_DLL
 
 //-----------------------------------------------------------------------------
@@ -437,6 +546,14 @@ void CTFGasManager::Update()
 
 		return;
 	}
+
+#ifdef GAME_DLL
+	if ( IsTouchedByTeamFire() )
+	{
+		Ignite();
+		return;
+	}
+#endif // GAME_DLL
 
 	// store the previous position
 	FOR_EACH_VEC( GetPointVec(), i )

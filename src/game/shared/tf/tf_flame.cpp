@@ -27,6 +27,9 @@ const float tf_flame_burn_index_per_collide_remap_x = 10.f;
 const float tf_flame_burn_index_per_collide_remap_y = 50.f;
 const float tf_flame_burn_index_damage_scale_min = 0.5f;
 
+// How much bigger flames look at full damage ramp up
+#define TF_FLAME_RAMP_VISUAL_SIZE_BONUS	0.3f
+
 ConVar tf_flame_dmg_mode_dist( "tf_flame_dmg_mode_dist", "0", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_HIDDEN );
 
 #ifdef WATERFALL_FLAMETHROWER_TEST
@@ -78,6 +81,7 @@ BEGIN_NETWORK_TABLE( CTFFlameManager, DT_TFFlameManager )
 	SendPropFloat(	SENDINFO( m_flFlameUp ) ),
 
 	SendPropBool(	SENDINFO( m_bIsFiring ) ),
+	SendPropFloat(	SENDINFO( m_flHeatRamp ), 8, SPROP_ROUNDDOWN, 0.f, 1.f ),
 
 
 #ifdef WATERFALL_FLAMETHROWER_TEST
@@ -107,6 +111,7 @@ BEGIN_NETWORK_TABLE( CTFFlameManager, DT_TFFlameManager )
 	RecvPropFloat(	RECVINFO( m_flFlameUp ) ),
 
 	RecvPropBool(	RECVINFO( m_bIsFiring ) ),
+	RecvPropFloat(	RECVINFO( m_flHeatRamp ) ),
 
 
 #ifdef WATERFALL_FLAMETHROWER_TEST
@@ -155,6 +160,7 @@ CTFFlameManager::CTFFlameManager()
 	m_flFlameUp = 0.f;
 
 	m_bIsFiring = false;
+	m_flHeatRamp = 0.f;
 
 #ifdef WATERFALL_FLAMETHROWER_TEST
 	m_iWaterfallMode = 0;
@@ -356,12 +362,22 @@ void CTFFlameManager::PostEntityThink( void )
 		}
 	}
 
+	float flHeatRamp = 0.f;
 	FOR_EACH_MAP_FAST( m_mapEntitiesBurnt, i )
 	{
 		// Decay heat index (colliding refreshes it)
 		// TODO(driller): factor in time since last think
 		m_mapEntitiesBurnt[i].m_flHeatIndex = Max( m_mapEntitiesBurnt[i].m_flHeatIndex - tf_flame_burn_index_drain_rate, 0.f );
+
+		// Damage ramps up only on enemy players, see GetFlameDamageScale
+		CBaseEntity *pBurnt = m_mapEntitiesBurnt.Key( i );
+		if ( pBurnt && pBurnt->IsPlayer() && !pBurnt->InSameTeam( this ) )
+		{
+			flHeatRamp = Max( flHeatRamp, RemapValClamped( m_mapEntitiesBurnt[i].m_flHeatIndex,
+				tf_flame_burn_index_per_collide_remap_x, tf_flame_burn_index_per_collide_remap_y, 0.f, 1.f ) );
+		}
 	}
+	m_flHeatRamp = flHeatRamp;
 
 	CTFFlameThrower *pFlameThrower = NULL;
 	if ( m_hWeapon.Get() && m_hWeapon.Get()->GetWeaponID() == TF_WEAPON_FLAMETHROWER )
@@ -562,6 +578,53 @@ bool CTFFlameManager::BCanBurnEntityThisFrame( CBaseEntity *pEnt ) const
 	return ( gpGlobals->curtime - flLastBurnTime >= m_flBurnFrequency );
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Is any flame touching the entity a hit from behind? Touch only reports
+//			the oldest touching flame, which has often passed through the victim.
+//			A flame must travel within 60 degrees of the direction the victim faces
+//			and touch the back half of their hull.
+//-----------------------------------------------------------------------------
+bool CTFFlameManager::IsFlameHittingBack( CBaseEntity *pEnt ) const
+{
+	const float flBehindThreshold = 0.5f;
+
+	Vector vOtherForward;
+	AngleVectors( pEnt->GetAbsAngles(), &vOtherForward );
+	vOtherForward.z = 0;
+	vOtherForward.NormalizeInPlace();
+
+	const Vector vCenter = pEnt->WorldSpaceCenter();
+
+	FOR_EACH_VEC( GetPointVec(), iPoint )
+	{
+		const flame_point_t *pFlame = static_cast< const flame_point_t * >( GetPointVec()[iPoint] );
+
+		// get direction of touching flame from initial pos to current pos
+		Vector vFlameGeneralDir = ( pFlame->m_vecPosition - pFlame->m_vecInitialPos ).Normalized();
+		if ( DotProduct( vFlameGeneralDir, vOtherForward ) <= flBehindThreshold )
+			continue;
+
+		Vector vFromCenter = pFlame->m_vecPosition - vCenter;
+		vFromCenter.z = 0;
+		if ( DotProduct( vFromCenter, vOtherForward ) >= 0.f )
+			continue;
+
+		float flRadius = GetRadius( pFlame );
+		Vector vMins = flRadius * Vector( -1, -1, -1 );
+		Vector vMaxs = flRadius * Vector( 1, 1, 1 );
+
+		Ray_t ray;
+		ray.Init( pFlame->m_vecPrevPosition, pFlame->m_vecPosition, vMins, vMaxs );
+
+		trace_t trEnt;
+		enginetrace->ClipRayToEntity( ray, MASK_SOLID | CONTENTS_HITBOX, pEnt, &trEnt );
+		if ( trEnt.DidHit() )
+			return true;
+	}
+
+	return false;
+}
+
 void CTFFlameManager::SetHitTarget( void )
 {
 	if ( !m_hWeapon.Get() )
@@ -722,23 +785,10 @@ void CTFFlameManager::OnCollide( CBaseEntity *pEnt, int iPointIndex )
 		{
 			pVictim = ToTFPlayer( pEnt );
 
-			// get direction of touching flame from initial pos to current pos
-			Vector vFlameGeneralDir = ( pFlame->m_vecPosition - pFlame->m_vecInitialPos ).Normalized();
-
-			Vector vOtherForward;
-			AngleVectors( pEnt->GetAbsAngles(), &vOtherForward ); 
-			vOtherForward.z = 0;
-			vOtherForward.NormalizeInPlace();
-
-			const float flBehindThreshold = 0.8f;
-
 			// check if we're behind the victim
-			if ( DotProduct( vFlameGeneralDir, vOtherForward ) > flBehindThreshold )
+			if ( m_bCritFromBehind && IsFlameHittingBack( pEnt ) )
 			{
-				if ( m_bCritFromBehind == true )
-				{
-					iDamageType |= DMG_CRITICAL;
-				}
+				iDamageType |= DMG_CRITICAL;
 			}
 
 			// Pyro-specific
@@ -912,7 +962,7 @@ void CTFFlameManager::UpdateFlameParticleControlPoint( const flame_point_t *pFla
 {
 	Assert( pFlame );
 
-	float flRadius = GetRadius( pFlame );
+	float flRadius = GetRadius( pFlame ) * ( 1.f + TF_FLAME_RAMP_VISUAL_SIZE_BONUS * m_flHeatRamp );
 	float flAge = gpGlobals->curtime - pFlame->m_flSpawnTime;
 
 	if ( m_hParticleEffect )

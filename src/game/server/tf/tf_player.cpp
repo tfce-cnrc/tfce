@@ -8617,6 +8617,21 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 				CUtlVector<CTFPlayer*> pTempPlayerQueue;
 				AddConnectedPlayers( pTempPlayerQueue, this );
 
+				// Dispensers healing anyone on the chain are hit too
+				CUtlVector<CBaseEntity*> vecDispensers;
+				for ( int iCount = 0 ; iCount < pTempPlayerQueue.Count() ; iCount++ )
+				{
+					CTFPlayer *pTFPlayer = pTempPlayerQueue[iCount];
+					for ( int iHealer = 0 ; pTFPlayer && iHealer < pTFPlayer->m_Shared.GetNumHealers() ; iHealer++ )
+					{
+						CBaseEntity *pHealer = pTFPlayer->m_Shared.GetHealerByIndex( iHealer );
+						if ( pHealer && pHealer->IsBaseObject() && vecDispensers.Find( pHealer ) == vecDispensers.InvalidIndex() )
+						{
+							vecDispensers.AddToTail( pHealer );
+						}
+					}
+				}
+
 				gs_pRecursivePlayerCheck = this;
 				for ( int iCount = 0 ; iCount < pTempPlayerQueue.Count() ; iCount++ )
 				{
@@ -8625,6 +8640,10 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 					{
 						pTFPlayer->TakeDamage( inputInfo );
 					}
+				}
+				for ( int iCount = 0 ; iCount < vecDispensers.Count() ; iCount++ )
+				{
+					vecDispensers[iCount]->TakeDamage( inputInfo );
 				}
 				gs_pRecursivePlayerCheck = NULL;
 			}
@@ -8876,8 +8895,10 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 			HandleRageGain( this, kRageBuffFlag_OnDamageReceived, info.GetDamage() * flRageScale, 3.5f );
 		}
 
-		// Buff 5: our pyro attacker get rage when we're damaged by fire
-		if ( ( info.GetDamageType() & DMG_BURN ) != 0 || ( info.GetDamageType() & DMG_PLASMA ) != 0 )
+		// Buff 5: our pyro attacker get rage when we're damaged by fire from the flamethrower's own flames
+		// (their inflictor is the weapon), not by afterburn or projectiles
+		bool bFlamethrowerFlames = info.GetWeapon() && info.GetInflictor() == info.GetWeapon();
+		if ( bFlamethrowerFlames && ( ( info.GetDamageType() & DMG_BURN ) != 0 || ( info.GetDamageType() & DMG_PLASMA ) != 0 ) )
 		{
 			float flInverseRageGainScale = TFGameRules()->IsMannVsMachineMode() ? 12.f : 3.f;
 			HandleRageGain( pTFAttacker, kRageBuffFlag_OnBurnDamageDealt, info.GetDamage() * flRageScale, flInverseRageGainScale );
