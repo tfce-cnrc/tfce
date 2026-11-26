@@ -1,0 +1,161 @@
+# Meson build for the Linux game binaries, a prototype replacement for VPC.
+#
+# Configure and build inside the Steam Runtime 3 (Sniper) SDK, as ./buildmeson does:
+#   CC=x86_64-linux-gnu-gcc CXX=x86_64-linux-gnu-g++ meson setup _meson_/release -Dsdk_config=release
+#   meson compile -C _meson_/release
+#   meson install -C _meson_/release    # copies binaries into ../game
+#
+# Compiler and linker flags mirror the VPC Ninja generator's output
+# (vpc_scripts/source_posix_ninja.vpc). Meson's own defaults that VPC does not
+# use are switched off below so the flags stay under this file's control.
+
+project('source-sdk-2013-tf', 'c', 'cpp',
+	meson_version: '>=1.0.0',
+	default_options: [
+		'buildtype=plain',
+		'cpp_std=c++11',
+		'warning_level=0',
+		'b_asneeded=false',
+		'b_lundef=false',
+		'b_pch=true',
+		'b_staticpic=true',
+	],
+)
+
+fs = import('fs')
+cxx = meson.get_compiler('cpp')
+
+src_root = meson.current_source_dir()
+game_dir = get_option('game_dir') != '' ? get_option('game_dir') : fs.parent(src_root) / 'game'
+mod_bin_dir = game_dir / 'mod_tf' / 'bin' / 'linux64'
+game_bin_dir = game_dir / 'bin' / 'linux64'
+version_script = files('devtools/version_script.linux.txt')
+
+#
+# Compiler flags
+#
+
+if get_option('sdk_config') == 'release'
+	opt_args = [
+		'-O2', '-g', '-fno-strict-aliasing', '-ffast-math', '-fno-omit-frame-pointer',
+		'-fno-delete-null-pointer-checks', '-ftree-vectorize', '-fpredictive-commoning', '-funswitch-loops',
+	]
+	config_defines = ['-DNDEBUG']
+else
+	opt_args = ['-O0', '-ggdb3', '-fno-delete-null-pointer-checks']
+	config_defines = ['-DDEBUG', '-D_DEBUG']
+endif
+
+common_args = [
+	opt_args,
+	'-march=nocona', '-march=core2',
+	'-Wall', '-Wno-multichar', '-Wno-write-strings', '-Wno-unused-variable', '-Wno-unused-function',
+	'-Winvalid-pch', '-Wswitch', '-Wno-sign-compare', '-Wno-nonnull-compare', '-Wno-ignored-attributes',
+	'-Wno-misleading-indentation', '-Wno-unused-but-set-variable', '-Wno-unused-local-typedefs',
+	'-Wno-switch', '-Wno-parentheses', '-Wno-unknown-pragmas', '-Wno-unused-parameter', '-Wno-unused-value',
+	'-Wno-comment', '-Wno-float-equal', '-Werror=return-type', '-Wformat', '-Wformat-security',
+	'-fpch-preprocess', '-fvar-tracking-assignments',
+	'-DVPROF_LEVEL=1', '-DGNUC', '-DNO_HOOK_MALLOC', '-D_FILE_OFFSET_BITS=64',
+	'-fPIC', '-pipe', '-fdiagnostics-show-option', # b_colorout adds -fdiagnostics-color=always
+	# Platform defines every VPC project receives. Meson mistakes the two ending
+	# in ".so" for libraries and wraps them in -Wl,--start-group/--end-group in
+	# compile commands, where the compiler ignores those linker flags.
+	'-DSOURCESDK', '-DSOURCE_HAS_FREETYPE', config_defines,
+	'-DGNUC', '-DPOSIX', '-DCOMPILER_GCC', '-D_DLL_EXT=.so', '-D_LINUX', '-DLINUX', '-DPLATFORM_64BITS',
+	'-D_POSIX', '-DBINK_VIDEO', '-DGL_GLEXT_PROTOTYPES', '-DDX_TO_GL_ABSTRACTION', '-DUSE_SDL', '-DDEV_BUILD',
+	'-DFRAME_POINTER_OMISSION_DISABLED', '-D_DLL_PREFIX=lib', '-D_EXTERNAL_DLL_EXT=.so', '-D_LINUX=1',
+	'-D_LINUXSTEAMRT64=1', '-D_POSIX=1', '-DLINUX=1', '-DLINUX64=1', '-DLINUXSTEAMRT64=1', '-DPOSIX=1',
+]
+cpp_only_args = [
+	'-Wno-overloaded-virtual', '-Wno-placement-new', '-Wno-c++20-compat', '-Wno-mismatched-new-delete',
+	'-Wno-class-memaccess', '-Wno-conversion-null', '-Wno-invalid-offsetof', '-Wno-reorder',
+]
+
+# VPC compiles everything, including tier1's one C file (LzmaDec.c), with g++.
+# Meson picks the compiler by extension, so that file is built as C. Its header
+# declares the functions extern "C", so the symbols are the same either way.
+add_project_arguments(common_args, language: ['c', 'cpp'])
+add_project_arguments(cpp_only_args, language: 'cpp')
+
+# VPC appends these after each project's own defines, cancelling the
+# strncpy/sprintf/PROTECTED_THINGS_ENABLE poisoning on POSIX. Every target adds
+# them last in its cpp_args so they keep that effect.
+post_define_args = ['-Usprintf', '-Ustrncpy', '-UPROTECTED_THINGS_ENABLE']
+
+freetype_inc = include_directories('/usr/include/freetype2')
+sdl2_inc = include_directories('/usr/include/SDL2')
+
+#
+# Linker flags
+#
+
+# Redirect filesystem calls through tier0's path-case-insensitivity wrappers.
+path_wrap_args = []
+foreach fn : [
+	'fopen', 'freopen', 'open', 'creat', 'access', '__xstat', 'stat', 'stat64', 'lstat', 'fopen64',
+	'open64', 'opendir', 'chmod', 'chown', 'lchown', 'symlink', 'link', '__lxstat64', 'mknod', 'utimes',
+	'unlink', 'rename', 'utime', '__xstat64', 'mount', 'mkfifo', 'mkdir', 'rmdir', 'scandir', 'realpath',
+	'__lxstat',
+]
+	path_wrap_args += '-Wl,--wrap=' + fn
+endforeach
+
+# The optimization flags are repeated at link time as VPC does; with
+# -ffast-math this links crtfastmath.o, which enables flush-to-zero.
+add_project_link_arguments(
+	opt_args,
+	'-Wl,--build-id', '-Wl,-z,noexecstack',
+	path_wrap_args,
+	'-static-libgcc',
+	'-lm', '-ldl', '-lpthread', '-luuid',
+	language: 'cpp',
+)
+
+shlib_link_args = [
+	'-Wl,--no-undefined',
+	'-Wl,--version-script=' + (src_root / 'devtools' / 'version_script.linux.txt'),
+]
+
+#
+# Prebuilt and system libraries
+#
+
+lib_public = src_root / 'lib' / 'public' / 'linux64'
+lib_common = src_root / 'lib' / 'common' / 'linux64'
+
+# libtier0.so and libvstdlib.so have no SONAME, so they must be linked with -l
+# for DT_NEEDED to name the library instead of the path it was linked from.
+tier0_dep = declare_dependency(link_args: ['-L' + lib_public, '-ltier0'])
+vstdlib_dep = declare_dependency(link_args: ['-L' + lib_public, '-lvstdlib'])
+steam_api_dep = declare_dependency(link_args: ['-L' + lib_public, '-lsteam_api'])
+protobuf_dep = declare_dependency(link_args: src_root / 'thirdparty' / 'protobuf-2.6.1' / 'bin' / 'linux64' / 'libprotobuf.a')
+
+rt_dep = cxx.find_library('rt')
+z_dep = cxx.find_library('z')
+sdl2_dep = cxx.find_library('SDL2')
+
+# Static libraries shipped prebuilt with the SDK. Their names lack the "lib"
+# prefix, so they are linked by path rather than found with find_library().
+prebuilt = {}
+foreach name : ['bitmap', 'choreoobjects', 'dmxloader', 'particles', 'shaderlib', 'tier2', 'tier3', 'vtf']
+	prebuilt += {name: declare_dependency(link_args: lib_public / name + '.a')}
+endforeach
+foreach name : ['jpeglib', 'libspng', 'lzma', 'replay_common']
+	prebuilt += {name: declare_dependency(link_args: lib_common / name + '.a')}
+endforeach
+
+#
+# Projects
+#
+
+subdir('tier1')
+subdir('mathlib')
+subdir('raytrace')
+subdir('vgui2/vgui_controls')
+subdir('vgui2/matsys_controls')
+subdir('game/shared/proto')
+subdir('game/client')
+subdir('game/server')
+subdir('utils/serverplugin_sample')
+subdir('materialsystem/stdshaders')
+subdir('launcher_main')
