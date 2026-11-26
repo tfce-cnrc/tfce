@@ -1,13 +1,13 @@
-# Meson build for the Linux game binaries, a prototype replacement for VPC.
+# Meson build for the Linux game binaries.
 #
 # Configure and build inside the Steam Runtime 3 (Sniper) SDK, as ./buildmeson does:
 #   CC=x86_64-linux-gnu-gcc CXX=x86_64-linux-gnu-g++ meson setup _meson_/release -Dsdk_config=release
 #   meson compile -C _meson_/release
 #   meson install -C _meson_/release    # copies binaries into ../game
 #
-# Compiler and linker flags mirror the VPC Ninja generator's output
-# (vpc_scripts/source_posix_ninja.vpc). Meson's own defaults that VPC does not
-# use are switched off below so the flags stay under this file's control.
+# The compiler and linker flags carry over the ones Valve's VPC generator used.
+# Meson's own defaults are switched off below so the flags stay under this
+# file's control.
 
 project('source-sdk-2013-tf', 'c', 'cpp',
 	meson_version: '>=1.0.0',
@@ -57,7 +57,7 @@ common_args = [
 	'-fpch-preprocess', '-fvar-tracking-assignments',
 	'-DVPROF_LEVEL=1', '-DGNUC', '-DNO_HOOK_MALLOC', '-D_FILE_OFFSET_BITS=64',
 	'-fPIC', '-pipe', '-fdiagnostics-show-option', # b_colorout adds -fdiagnostics-color=always
-	# Platform defines every VPC project receives. Meson mistakes the two ending
+	# Platform defines every project receives. Meson mistakes the two ending
 	# in ".so" for libraries and wraps them in -Wl,--start-group/--end-group in
 	# compile commands, where the compiler ignores those linker flags.
 	'-DSOURCESDK', '-DSOURCE_HAS_FREETYPE', config_defines,
@@ -71,15 +71,14 @@ cpp_only_args = [
 	'-Wno-class-memaccess', '-Wno-conversion-null', '-Wno-invalid-offsetof', '-Wno-reorder',
 ]
 
-# VPC compiles everything, including tier1's one C file (LzmaDec.c), with g++.
-# Meson picks the compiler by extension, so that file is built as C. Its header
-# declares the functions extern "C", so the symbols are the same either way.
+# tier1's one C file (LzmaDec.c) is built as C; VPC compiled it as C++. Its
+# header declares the functions extern "C", so the symbols are the same.
 add_project_arguments(common_args, language: ['c', 'cpp'])
 add_project_arguments(cpp_only_args, language: 'cpp')
 
-# VPC appends these after each project's own defines, cancelling the
-# strncpy/sprintf/PROTECTED_THINGS_ENABLE poisoning on POSIX. Every target adds
-# them last in its cpp_args so they keep that effect.
+# These cancel the strncpy/sprintf/PROTECTED_THINGS_ENABLE poisoning that some
+# targets define, which the POSIX builds have never used. Every target adds
+# them last in its cpp_args so they come after its own defines.
 post_define_args = ['-Usprintf', '-Ustrncpy', '-UPROTECTED_THINGS_ENABLE']
 
 freetype_inc = include_directories('/usr/include/freetype2')
@@ -100,8 +99,7 @@ foreach fn : [
 	path_wrap_args += '-Wl,--wrap=' + fn
 endforeach
 
-# The optimization flags are repeated at link time as VPC does; with
-# -ffast-math this links crtfastmath.o, which enables flush-to-zero.
+# The optimization flags are also passed when linking, as the VPC build did.
 add_project_link_arguments(
 	opt_args,
 	'-Wl,--build-id', '-Wl,-z,noexecstack',

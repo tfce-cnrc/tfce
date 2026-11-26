@@ -1,4 +1,4 @@
-# matsys_controls: converted from the VPC project 'matsys_controls'.
+# matsys_controls: static library of material system VGUI controls.
 
 matsys_controls_sources = files(
 	# vgui2/matsys_controls

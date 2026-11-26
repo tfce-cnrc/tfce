@@ -1,5 +1,4 @@
-# server: converted from the VPC project 'server_tf'.
-# VPC also listed these nonexistent include directories: game/server/tf/vgui, statemachine
+# server.so: the game server DLL.
 
 # Embed the VScript sources as C arrays.
 python = find_program('python3')
@@ -1255,7 +1254,7 @@ server_args = [
 	'-DINVENTORY_VIA_WEBAPI',
 ] + post_define_args
 
-# VPC builds these sources without the precompiled header. Meson can only
+# These sources are built without the precompiled header. Meson can only
 # set that per target, so they go into a static library linked in whole.
 server_nopch_lib = static_library('server_nopch', server_nopch_sources, proto_sources, proto_headers, nut_headers,
 	include_directories: server_inc,
@@ -1271,7 +1270,7 @@ server_module = shared_module('server', server_sources, proto_headers, nut_heade
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
 	link_whole: server_nopch_lib,
-	# Same order as VPC: tier0 must precede tier1, whose pathmatch.cpp
+	# Order matters: tier0 must precede tier1, whose pathmatch.cpp
 	# also defines the filesystem wrappers that tier0 exports.
 	dependencies: [
 		tier0_dep,

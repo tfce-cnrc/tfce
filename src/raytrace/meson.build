@@ -1,4 +1,4 @@
-# raytrace: converted from the VPC project 'raytrace'.
+# raytrace: static ray tracing library.
 
 raytrace_sources = files(
 	# raytrace
