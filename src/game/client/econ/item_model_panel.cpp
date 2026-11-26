@@ -2452,7 +2452,7 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 		// Item names share one color
 		if ( m_ItemData.IsValid() && !m_bStandardTextColor )
 		{
-			m_pItemNameLabel->SetColorStr( "QualityColorUnique" );
+			m_pItemNameLabel->SetColorStr( "QualityColorNormal" );
 		}
 		else
 		{
