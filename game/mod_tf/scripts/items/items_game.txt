@@ -10943,7 +10943,7 @@
 				"min_viewmodel_offset"		"10 0 -6"
 				"max health additive penalty"	"-25"
 				"special taunt"	"1"
-				"heal on backstab kill"	"125"
+				"heal on backstab kill"	"75"
 				"backstab angle widened"	"-0.5"
 				"no cloak damage resistance"	"1"
 			}

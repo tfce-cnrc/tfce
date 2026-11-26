@@ -12,6 +12,7 @@
 #include "tf_weaponbase_melee.h"
 
 #define TF_KNIFE_BACKSTAB_ANGLE_COS				0.5f
+#define TF_KNIFE_BACKSTAB_HEAL_MAX_HEALTH_MULT	2		// Set health gains on backstab kills overheal up to this many times max health
 
 #ifdef CLIENT_DLL
 #define CTFKnife C_TFKnife
