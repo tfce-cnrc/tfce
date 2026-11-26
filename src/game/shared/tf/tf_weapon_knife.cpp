@@ -280,9 +280,10 @@ void CTFKnife::PrimaryAttack( void )
 		// Either a set amount of health or the victim's health
 		int iHealthGain = ( iBackstabKillHeal > 0 ) ? iBackstabKillHeal : iBackstabVictimHealth;
 
-		// Our health cap is 3x our default maximum health cap. This is so high to make up for
-		// the fact that our default is lowered by equipping the weapon.
-		int iBaseMaxHealth = ( pPlayer->GetMaxHealth() - pPlayer->GetRuneHealthBonus() ) * 3,
+		// Health from the victim can overheal up to 3x our maximum health. This is so high to make up
+		// for the fact that our default is lowered by equipping the weapon. A set amount caps lower.
+		int iHealthCapMult = ( iBackstabKillHeal > 0 ) ? TF_KNIFE_BACKSTAB_HEAL_MAX_HEALTH_MULT : 3;
+		int iBaseMaxHealth = ( pPlayer->GetMaxHealth() - pPlayer->GetRuneHealthBonus() ) * iHealthCapMult,
 			iNewHealth	   = MIN( pPlayer->GetHealth() + iHealthGain, iBaseMaxHealth ),
 			iDeltaHealth   = iNewHealth - pPlayer->GetHealth();
 
