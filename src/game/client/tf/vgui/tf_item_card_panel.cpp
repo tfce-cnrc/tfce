@@ -348,10 +348,9 @@ void CTFItemCardPanel::UpdateDescription()
 	if ( m_pItem->IsValid() )
 	{
 		IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
-		Color colorName = pScheme->GetColor( "QualityColorUnique", Color( 0, 255, 0, 255 ) );
+		Color colorName = pScheme->GetColor( "QualityColorNormal", Color( 0, 255, 0, 255 ) );
 		m_pItemName->SetFgColor( colorName );
 	}
-
 
 	// Set highlighting on the class icons
 	{
