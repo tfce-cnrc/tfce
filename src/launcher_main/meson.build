@@ -1,4 +1,4 @@
-# mod_tf_linux64: converted from the VPC project 'launcher_main_mod_tf'.
+# mod_tf_linux64: the mod launcher executable.
 
 launcher_sources = files(
 	# launcher_main

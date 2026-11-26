@@ -1,5 +1,6 @@
 #!/bin/bash
-# Build the game binaries with Meson, a prototype replacement for buildallprojects.
+# Build the game binaries with Meson inside the Steam Runtime 3 (Sniper) SDK.
+# Usage: ./buildmeson [debug|release]
 
 set -euo pipefail
 
@@ -27,28 +28,54 @@ meson compile -C "$build_dir"
 # Point editor tooling at the build, with container paths made relative.
 sed 's|/my_mod/src|.|g' "$build_dir/compile_commands.json" > compile_commands.json
 
-# Copy binaries into the game directory. Unchanged binaries are skipped, so
-# the stripped copies made below are not overwritten until they are relinked.
-meson install -C "$build_dir" --no-rebuild --only-changed --quiet
+# Copy binaries into the game directory. --only-changed skips binaries whose
+# installed copy is newer, so the stripped copies made below survive until a
+# relink. Because it only compares timestamps, it would also keep the other
+# configuration's binaries after switching between debug and release, so the
+# last installed configuration is recorded and a switch reinstalls everything.
+install_stamp="_meson_/installed_config"
+install_args=(--no-rebuild)
+if [[ "$(cat -- "$install_stamp" 2> /dev/null)" == "$mode" ]]; then
+    install_args+=(--only-changed)
+fi
+meson install -C "$build_dir" "${install_args[@]}"
+echo "$mode" > "$install_stamp"
+
+# Prints the GNU build ID of an ELF file, or nothing if it has none or is missing.
+build_id() {
+    readelf -n -- "$1" 2> /dev/null | awk '/Build ID:/ { print $3 }'
+}
 
 # Split debug info out of the binaries copied into the game directory. Each
 # stripped binary gets a .debug file beside it, linked via .gnu_debuglink so
 # GDB loads its symbols automatically. Both are produced from the unstripped
-# originals in the build directory so re-running is idempotent.
+# originals in the build directory.
+#
+# A binary is only split again when it changed: the build ID hashes the linked
+# contents, so the stripped copy and .debug file are current when both carry
+# the fresh build's ID and the copy is still the stripped one (meson install
+# puts back an unstripped copy whenever the build is newer).
+game_bin="$mod_base_dir/game/mod_tf/bin/linux64"
 if [[ "$mode" == "release" ]]; then
-    game_bin="$mod_base_dir/game/mod_tf/bin/linux64"
     for target in game/client/client.so game/server/server.so; do
         original="$build_dir/$target"
-        name=$(basename -- "$target")
+        installed="$game_bin/$(basename -- "$target")"
+        id=$(build_id "$original")
+        sections=$(readelf -S -- "$installed" 2> /dev/null || true)
 
-        if [[ ! "$original" -nt "$game_bin/$name.debug" ]] \
-            && readelf -S -- "$game_bin/$name" 2> /dev/null | grep -q '\.gnu_debuglink'; then
+        if [[ -n "$id" && "$(build_id "$installed")" == "$id" && "$(build_id "$installed.debug")" == "$id" \
+            && "$sections" == *.gnu_debuglink* ]]; then
             continue
         fi
 
-        objcopy --only-keep-debug "$original" "$game_bin/$name.debug"
-        objcopy --strip-debug --add-gnu-debuglink="$game_bin/$name.debug" "$original" "$game_bin/$name"
+        echo "Splitting debug info out of $(basename -- "$installed")."
+        objcopy --only-keep-debug "$original" "$installed.debug"
+        objcopy --strip-debug --add-gnu-debuglink="$installed.debug" "$original" "$installed"
     done
+else
+    # Debug binaries keep their debug info, so .debug files left by a release
+    # build would only describe binaries that are no longer installed.
+    rm -f -- "$game_bin/client.so.debug" "$game_bin/server.so.debug"
 fi
 
 popd

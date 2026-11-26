@@ -8,7 +8,7 @@ Building the SDK produces two relevant binaries, these being shared libraries na
 Fetch the `upstream` remote. If `upstream/master` diverges, ensure that the local `master` branch is rebased onto `upstream/master`. Then, ensure other branches that are to be worked on are similarly rebased onto the new `master` (i.e. `git rebase --onto master master@{1} <branch>`)
 
 # Commands
-Build game binaries: Run `./src/buildmeson` - As a legacy option, `./src/buildallprojects` can also be run if the former fails
+Build game binaries: Run `./src/buildmeson` (optionally `debug` or `release`, the default)
 Debugging with GDB: Use `gdbserver` from the Steam Linux 3.0 (Sniper) runtime via `GAME_DEBUGGER="gdbserver 127.0.0.1:1234" ./game/mod_tf.sh` and debug via `gdb --eval-command="target remote localhost:1234"`
 
 # Code Style

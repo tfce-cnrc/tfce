@@ -1,4 +1,4 @@
-# serverplugin_empty: converted from the VPC project 'server_plugin_empty'.
+# serverplugin_empty.so: sample server plugin.
 
 serverplugin_empty_sources = files(
 	# public/tier0
@@ -27,7 +27,7 @@ serverplugin_empty_module = shared_module('serverplugin_empty', serverplugin_emp
 	cpp_args: serverplugin_empty_args,
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
-	# Same order as VPC: tier0 must precede tier1, whose pathmatch.cpp
+	# Order matters: tier0 must precede tier1, whose pathmatch.cpp
 	# also defines the filesystem wrappers that tier0 exports.
 	dependencies: [
 		tier0_dep,

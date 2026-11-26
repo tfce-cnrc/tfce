@@ -31,7 +31,6 @@ ipch
 # OSX/Linux build products
 *.a
 *.mak
-*.mak.vpc_crc
 game/*_linux64
 game/*_linux
 *.xcodeproj/
@@ -121,14 +120,8 @@ Debug_*/
 
 *_nut.h # vscript autogen file
 
-*.vpc.sentinel
-*.vpc_crc
-*.vpc_cache
-
 *_nut.h
 
-__vpc__/
-_vpc_/
 _meson_/
 
 ## Ignore Visual Studio temporary files, build results, and

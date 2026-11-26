@@ -1,5 +1,4 @@
-# vgui_controls: converted from the VPC project 'vgui_controls'.
-# VPC also listed these nonexistent include directories: vgui2/vgui_controls/generated_proto, thirdparty/cef
+# vgui_controls: static library of VGUI controls.
 
 vgui_controls_sources = files(
 	# vgui2/vgui_controls

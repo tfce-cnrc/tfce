@@ -1,5 +1,4 @@
-# client: converted from the VPC project 'client_tf'.
-# VPC also listed these nonexistent include directories: game/statemachine, vgui2/include, vgui2/controls
+# client.so: the game client DLL.
 
 client_sources = files(
 	# game/client/replay
@@ -1123,7 +1122,7 @@ client_args = [
 	'-DINVENTORY_VIA_WEBAPI',
 ] + post_define_args
 
-# VPC builds these sources without the precompiled header. Meson can only
+# These sources are built without the precompiled header. Meson can only
 # set that per target, so they go into a static library linked in whole.
 client_nopch_lib = static_library('client_nopch', client_nopch_sources, proto_sources, proto_headers,
 	include_directories: client_inc,
@@ -1139,7 +1138,7 @@ client_module = shared_module('client', client_sources, proto_headers,
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
 	link_whole: client_nopch_lib,
-	# Same order as VPC: tier0 must precede tier1, whose pathmatch.cpp
+	# Order matters: tier0 must precede tier1, whose pathmatch.cpp
 	# also defines the filesystem wrappers that tier0 exports.
 	dependencies: [
 		rt_dep,

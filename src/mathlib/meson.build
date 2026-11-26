@@ -1,4 +1,4 @@
-# mathlib: converted from the VPC project 'mathlib'.
+# mathlib: static math library.
 
 mathlib_sources = files(
 	# mathlib

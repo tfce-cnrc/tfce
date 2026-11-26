@@ -1,4 +1,4 @@
-# game_shader_generic_example: converted from the VPC project 'game_shaders_tf'.
+# game_shader_generic_example.so: example shader DLL.
 
 game_shader_generic_example_sources = files(
 	# public/tier0
@@ -31,7 +31,7 @@ game_shader_generic_example_module = shared_module('game_shader_generic_example'
 	cpp_args: game_shader_generic_example_args,
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
-	# Same order as VPC: tier0 must precede tier1, whose pathmatch.cpp
+	# Order matters: tier0 must precede tier1, whose pathmatch.cpp
 	# also defines the filesystem wrappers that tier0 exports.
 	dependencies: [
 		tier0_dep,

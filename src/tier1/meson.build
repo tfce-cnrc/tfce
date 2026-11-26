@@ -1,4 +1,4 @@
-# tier1: converted from the VPC project 'tier1'.
+# tier1: static library of core utilities.
 
 tier1_sources = files(
 	# tier1

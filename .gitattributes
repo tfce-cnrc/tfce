@@ -1,5 +1,4 @@
-buildallprojects text
-vpc binary
+buildmeson text
 
 *.sh text
 *.bat text
@@ -9,8 +8,6 @@ vpc binary
 *.H text
 *.cc text
 *.cpp text
-*.vpc text
-*.vgc text
 *.nut text
 *.awk text
 *.pl text
