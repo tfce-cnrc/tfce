@@ -158,13 +158,6 @@ void OnBotTeleported( CTFBot* bot )
 	if ( gpGlobals->curtime - s_flLastTeleportTime > 0.1f  )
 	{
 		CPVSFilter filter( origin );
-#if 0
-		// These are pretty, but they're chewing into our particle budget (1000 particles each!)
-		// They're also basically invisible because bots spawn in ubered.
-
-		TE_TFParticleEffect( filter, 0.0, "teleported_blue", origin, vec3_angle );
-		TE_TFParticleEffect( filter, 0.0, "player_sparkles_blue", origin, vec3_angle );
-#endif
 		s_lastTeleporter->EmitSound( "MVM.Robot_Teleporter_Deliver" );
 
 		s_flLastTeleportTime = gpGlobals->curtime;

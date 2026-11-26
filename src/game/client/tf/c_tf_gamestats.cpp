@@ -193,7 +193,7 @@ bool C_CTFGameStats::AddDataForSend( KeyValues *pKV, StatSendType_t sendType )
 bool C_CTFGameStats::Init( void )
 {
 	// If we are on the PC and have access to all the interfaces we need
-	if ( !IsX360() && engine && vgui::system() && steamapicontext && steamapicontext->SteamUtils() )
+	if ( engine && vgui::system() && steamapicontext && steamapicontext->SteamUtils() )
 	{
 		// We want to track the country code to help with localization. The countrycode is empty when testing on SteamBeta, so we won't get
 		// data until users in the wild play

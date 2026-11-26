@@ -270,7 +270,7 @@ bool IEconItemInterface::IsMarketable() const
 		return false;
 
 	// Initially, only TF2 supports listing items in the Marketplace.
-#if defined( TF_DLL ) || defined( TF_CLIENT_DLL ) || defined( TF_GC_DLL )
+#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 	{
 		// User-created wrapped gifts are untradeable for the moment. This would provide a backdoor
 		// for users to sell anything they wanted, which is interesting but not what we want in
@@ -338,7 +338,7 @@ bool IEconItemInterface::IsMarketable() const
 			}
 		}
 	}
-#endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL ) || defined( TF_GC_DLL )
+#endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 
 	// By default, items aren't listable.
 	return false;

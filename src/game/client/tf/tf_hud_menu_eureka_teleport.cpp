@@ -223,7 +223,7 @@ int	CHudEurekaEffectTeleportMenu::HudElementKeyInput( int down, ButtonCode_t key
 		return 1;
 	}
 
-	bool bConsoleController = ( IsConsole() || ( keynum >= JOYSTICK_FIRST && !IsSteamControllerCode(keynum)) );
+	bool bConsoleController = ( keynum >= JOYSTICK_FIRST && !IsSteamControllerCode(keynum) );
 
 	if ( bConsoleController )
 	{

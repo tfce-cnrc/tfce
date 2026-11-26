@@ -229,7 +229,7 @@ void CTFMapInfoMenu::OnCommand( const char *command )
 	if ( !Q_strcmp( command, "back" ) )
 	{
 		 // only want to go back to the Welcome menu if we're not already on a team
-		if ( !IsX360() && ( GetLocalPlayerTeam() == TEAM_UNASSIGNED ) )
+		if ( GetLocalPlayerTeam() == TEAM_UNASSIGNED )
 		{
 			m_pViewPort->ShowPanel( this, false );
 			m_pViewPort->ShowPanel( PANEL_INFO, true );
@@ -249,11 +249,7 @@ void CTFMapInfoMenu::OnCommand( const char *command )
 		{
 			// On console, we may already have a team due to the lobby assigning us one.
 			// We tell the server we're done with the map info menu, and it decides what to do with us.
-			if ( IsX360() )
-			{
-				engine->ClientCmd( "closedwelcomemenu" );
-			}
-			else if ( GetLocalPlayerTeam() == TEAM_UNASSIGNED )
+			if ( GetLocalPlayerTeam() == TEAM_UNASSIGNED )
 			{
 				if ( TFGameRules()->IsInArenaMode() == true && tf_arena_use_queue.GetBool() == true )
 				{

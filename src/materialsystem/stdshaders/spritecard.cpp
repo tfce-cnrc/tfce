@@ -146,7 +146,7 @@ SHADER_INIT_PARAMS()
 	}
 	if ( !params[USEINSTANCING]->IsDefined() )
 	{
-		params[ USEINSTANCING ]->SetIntValue( IsX360() ? 1 : 0 );
+		params[ USEINSTANCING ]->SetIntValue( 0 );
 	}
 	SET_FLAGS2( MATERIAL_VAR2_IS_SPRITECARD );
 }
@@ -217,9 +217,6 @@ SHADER_DRAW
 			bBlendFrames = false;
 		}
 		bool bAddSelf = params[ADDSELF]->GetFloatValue() != 0.0;
-		bool bUseInstancing = IsX360() ? ( params[ USEINSTANCING ]->GetIntValue() != 0 ) : false;
-		if ( nSplineType )
-			bUseInstancing = false;
 
 		// draw back-facing because of yaw spin
 		pShaderShadow->EnableCulling( false );
@@ -341,7 +338,7 @@ SHADER_DRAW
 				SET_STATIC_VERTEX_SHADER_COMBO( DUALSEQUENCE, bSecondSequence );
 				SET_STATIC_VERTEX_SHADER_COMBO( ZOOM_ANIMATE_SEQ2, bZoomSeq2 );
 				SET_STATIC_VERTEX_SHADER_COMBO( EXTRACTGREENALPHA, bExtractGreenAlpha );
-				SET_STATIC_VERTEX_SHADER_COMBO( USE_INSTANCING, bUseInstancing );
+				SET_STATIC_VERTEX_SHADER_COMBO( USE_INSTANCING, 0 );
 				SET_STATIC_VERTEX_SHADER( spritecard_vs20 );
 			}
 

@@ -819,25 +819,6 @@ void CPrediction::RunPostThink( C_BasePlayer *player )
 //-----------------------------------------------------------------------------
 void CPrediction::CheckMovingGround( C_BasePlayer *player, double frametime )
 {
-#if 0
-	CBaseEntity	    *groundentity;
-
-	if ( player->GetFlags() & FL_ONGROUND )
-	{
-		groundentity = player->GetGroundEntity();
-		if ( groundentity && ( groundentity->GetFlags() & FL_CONVEYOR) )
-		{
-			Vector vecNewVelocity;
-			groundentity->GetGroundVelocityToApply( vecNewVelocity );
-			if ( player->GetFlags() & FL_BASEVELOCITY )
-			{
-				vecNewVelocity += player->GetBaseVelocity();
-			}
-			player->SetBaseVelocity( vecNewVelocity );
-			player->AddFlag( FL_BASEVELOCITY );
-		}
-	}
-#endif
 
 	if ( !( player->GetFlags() & FL_BASEVELOCITY ) )
 	{
@@ -976,8 +957,6 @@ void CPrediction::SetIdealPitch ( C_BasePlayer *player, const Vector& origin, co
 		return;
 	
 	// Don't do this on the 360..
-	if ( IsX360() )
-		return;
 
 	AngleVectors( angles, &forward );
 	forward[2] = 0;

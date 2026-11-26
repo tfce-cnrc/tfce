@@ -502,7 +502,7 @@ extern const char *g_szRecipeCategoryStrings[NUM_RECIPE_CATEGORIES];
 // Kill eater support.
 // Strange counters and strange parts
 //-----------------------------------------------------------------------------
-#if defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 enum kill_eater_event_t
 {
 	kKillEaterEvent_PlayerKill = 0,			// default; items with no event type specified use this
@@ -624,16 +624,16 @@ enum kill_eater_event_t
 	// projects that actually want to implement kill-eater functionality will want to put their list somewhere around here,
 	// but unfortunately the base code relies on this specific definition being entry 0
 	static const uint32 kKillEaterEvent_PlayerKill = 0;
-#endif // defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 
 enum strange_event_restriction_t
 {
 	kStrangeEventRestriction_None = 0,				// default -- unassigned, all events pass
 	kStrangeEventRestriction_VictimSteamAccount,	// the victim must have a specific Steam ID
-#if defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 	kStrangeEventRestriction_Map,					// must be playing on a certain map when the event takes place
 	kStrangeEventRestriction_Competitive,			// must be playing in a competitive game
-#endif // defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 	kStrangeEventRestrictionCount
 };
 

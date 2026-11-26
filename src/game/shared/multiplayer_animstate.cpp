@@ -1929,14 +1929,6 @@ void CMultiPlayerAnimState::DebugShowAnimStateForPlayer( bool bIsServer )
 	// Write out the main sequence and its data.
 	Anim_StatePrintf( iLine++, "Main: %s, Cycle: %.2f\n", GetSequenceName( GetBasePlayer()->GetModelPtr(), GetBasePlayer()->GetSequence() ), GetBasePlayer()->GetCycle() );
 
-#if 0
-	if ( m_bPlayingGesture )
-	{
-		Anim_StatePrintf( iLine++, "Gesture: %s, Cycle: %.2f\n",
-			GetSequenceName( GetBasePlayer()->GetModelPtr(), m_iGestureSequence ),
-			m_flGestureCycle );
-	}
-#endif
 
 	// Write out the layers and their data.
 	for ( int iAnim = 0; iAnim < GetBasePlayer()->GetNumAnimOverlays(); ++iAnim )
