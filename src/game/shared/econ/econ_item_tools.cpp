@@ -7,7 +7,7 @@
 #include "econ_dynamic_recipe.h"
 #include "schemainitutils.h"
 #include "econ_paintkit.h"
-#if defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 #include "tf_map_metadata.h"
 #endif
 
@@ -288,7 +288,7 @@ bool CEconTool_StrangePart::CanApplyTo( const IEconItemInterface *pTool, const I
 	if ( !pSubjectItemDef )
 		return false;
 
-#if defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 	// Strange Cosmetics can take on any part
 	if ( pSubjectItemDef->GetDefaultLoadoutSlot() == LOADOUT_POSITION_MISC )
 	{
@@ -325,10 +325,10 @@ static const char *s_pszStrangeRestrictionTypes[] =
 {
 	"",										// kStrangeEventRestriction_None
 	"victim_account_id",					// kStrangeEventRestriction_VictimSteamAccount
-#if defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 	"map",									// kStrangeEventRestriction_Map
 	"competitive",							// kStrangeEventRestriction_Competitive
-#endif // defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 };
 
 COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszStrangeRestrictionTypes ) == kStrangeEventRestrictionCount );
@@ -371,7 +371,7 @@ bool CEconTool_StrangePartRestriction::BFinishInitialization()
 			m_unRestrictionValue = 0;
 			break;
 
-#if defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 		case kStrangeEventRestriction_Map:
 		{
 			if ( !m_pszRestrictionValue )
@@ -393,7 +393,7 @@ bool CEconTool_StrangePartRestriction::BFinishInitialization()
 			m_unRestrictionValue = V_atoi(m_pszRestrictionValue);
 		}
 		break;
-#endif // defined( TF_DLL ) || defined( TF_GC_DLL ) || defined( TF_CLIENT_DLL )
+#endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 
 		default:
 			AssertMsg1( false, "CEconTool_StrangePartRestriction() doesn't understand how to parse restriction type %i.", m_eRestrictionType );

@@ -46,9 +46,6 @@ public:
 	void RemoveSoundscapeEntity( CEnvSoundscape *pSoundscape );
 	void PrintDebugInfo( void );
 
-	void AddSoundscapeSounds( KeyValues *pSoundscape, int soundscapeIndex );
-	void PrecacheSounds( int soundscapeIndex );
-
 private:
 	CStringRegistry							m_soundscapes;
 	int										m_soundscapeCount;
@@ -56,7 +53,6 @@ private:
 	CUtlVector<clusterSoundscapeList_t>		m_soundscapesInCluster;
 	CUtlVector<unsigned short>				m_soundscapeIndexList;
 	int										m_activeIndex;
-	CUtlVector< CUtlVector< CUtlString > >	m_soundscapeSounds;
 };
 
 extern CSoundscapeSystem g_SoundscapeSystem;

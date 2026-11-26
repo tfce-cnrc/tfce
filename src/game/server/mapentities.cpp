@@ -52,10 +52,6 @@ CBaseEntity *CreateEntityByName( const char *className, int iForceEdictIndex )
 	CBaseEntity *pEntity = pNetwork->GetBaseEntity();
 	Assert( pEntity );
 
-#if 0
-	if ( g_pScriptVM )
-		g_VScriptGameEventListener.RunGameEventCallbacks( "OnEntityCreated", ToHScript( pEntity ) );
-#endif
 
 	return pEntity;
 }

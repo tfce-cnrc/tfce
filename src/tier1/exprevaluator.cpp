@@ -40,7 +40,7 @@ bool DefaultConditionalSymbolProc( const char *pKey )
 	
 	if ( !V_stricmp( pKey, "X360" ) )
 	{
-		return IsX360();
+		return false;
 	}
 
 	if ( !V_stricmp( pKey, "PS3" ) )
@@ -65,7 +65,7 @@ bool DefaultConditionalSymbolProc( const char *pKey )
 	
 	if ( !V_stricmp( pKey, "GAMECONSOLE" ) )
 	{
-		return IsGameConsole();
+		return false;
 	}
 
 	if ( !V_stricmp( pKey, "DEMO" ) )

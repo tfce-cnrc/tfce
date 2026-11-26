@@ -632,14 +632,6 @@ bool CBaseGameStats_Driver::Init()
 		gamestats->m_bLogging = CommandLine()->FindParm( "-gamestatslogging" ) ? true : false;
 	}
 
-#if 0
-	// This should only impact us internally!!!
-	if ( IsPC() && !filesystem->IsSteam() )
-	{
-		Warning( "Forcing gamestats logging to file, remove before shipping!!!\n" );
-		gamestats->m_bLoggingToFile = true;
-	}
-#endif
 
 	if ( gamestatsuploader )
 	{

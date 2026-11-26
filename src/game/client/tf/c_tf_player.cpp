@@ -1979,19 +1979,6 @@ public:
 		if ( !pEntity )
 		{
 			Vector vResult = Vector( 1, 1, 1 );
-#if 0 // It looks like this code path is never used
-			if ( g_PlayerPreviewEffect.GetEffect() == C_TFPlayerPreviewEffect::PREVIEW_EFFECT_CRIT )
-			{
-				if ( g_PlayerPreviewEffect.GetTeam() == TF_TEAM_RED )
-				{
-					vResult = Vector ( 80, 8, 5 );
-				}
-				else	
-				{
-					vResult = Vector ( 5, 20, 80 );
-				}
-			}
-#endif // 0
 			m_pResult->SetVecValue( vResult.x, vResult.y, vResult.z );
 			return;
 		}
@@ -4563,29 +4550,6 @@ void C_TFPlayer::OnDataChanged( DataUpdateType_t updateType )
 			{
 				gameeventmanager->FireEventClientSide( event );
 			}
-			if ( IsX360() )
-			{
-				const char *pTeam = NULL;
-				switch( GetTeamNumber() )
-				{
-					case TF_TEAM_RED:
-						pTeam = "red";
-						break;
-
-					case TF_TEAM_BLUE:
-						pTeam = "blue";
-						break;
-
-					case TEAM_SPECTATOR:
-						pTeam = "spectate";
-						break;
-				}
-
-				if ( pTeam )
-				{
-					engine->ChangeTeam( pTeam );
-				}
-			}
 		}
 
 		if ( !IsPlayerClass(m_iOldClass) )
@@ -5042,11 +5006,7 @@ void C_TFPlayer::UpdateRecentlyTeleportedEffect( void )
 
 			if ( TFGameRules()->IsMannVsMachineMode() && IsABot() )
 			{
-#if 0 // Nice idea, but it's chewing into our particle budget, and because bots currently spawn in ubered it's nearly invisible.
-				pszEffectName = "bot_recent_teleport_blue";
-#else
 				pszEffectName = NULL;
-#endif
 			}
 
 			if ( pszEffectName )

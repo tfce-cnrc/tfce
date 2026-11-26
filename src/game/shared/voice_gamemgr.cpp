@@ -48,29 +48,6 @@ CVoiceGameMgr g_VoiceGameMgr;
 // ------------------------------------------------------------------------ //
 
 // Find a player with a case-insensitive name search.
-#if 0
-static CBasePlayer* FindPlayerByName(const char *pTestName)
-{
-	for(int i=1; i <= gpGlobals->maxClients; i++)
-	{
-		edict_t *pEdict = engine->PEntityOfEntIndex(i);
-		if(pEdict)
-		{
-			CBaseEntity *pEnt = CBaseEntity::Instance(pEdict);
-			if(pEnt && pEnt->IsPlayer())
-			{			
-				const char *pNetName = STRING(pEnt->GetEntityName());
-				if(stricmp(pNetName, pTestName) == 0)
-				{
-					return (CBasePlayer*)pEnt;
-				}
-			}
-		}
-	}
-
-	return NULL;
-}
-#endif
 
 static void VoiceServerDebug( const char *pFmt, ... )
 {

@@ -462,15 +462,12 @@ void CTFWeaponPDAExpansion_Teleporter::UnEquip( CBasePlayer *pOwner )
 //-----------------------------------------------------------------------------
 bool	CTFWeaponPDA_Engineer_Destroy::VisibleInWeaponSelection( void )
 {
-	if ( IsConsole()
 #ifdef CLIENT_DLL
-		|| ::input->IsSteamControllerActive()
-		|| tf_build_menu_controller_mode.GetBool()
-#endif 
-		)
+	if ( ::input->IsSteamControllerActive() || tf_build_menu_controller_mode.GetBool() )
 	{
 		return false;
 	}
+#endif
 
 	return BaseClass::VisibleInWeaponSelection();
 }

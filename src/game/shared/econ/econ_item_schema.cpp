@@ -2699,7 +2699,7 @@ bool CEconItemSchema::BInitFromDelayedBuffer()
 
 	return bSuccess;
 }
-#endif // !GC_DLL
+#endif // CLIENT_DLL || GAME_DLL
 
 static void CalculateKeyValuesCRCRecursive( KeyValues *pKV, CRC32_t *crc, bool bIgnoreName = false )
 {
@@ -2871,10 +2871,10 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	KeyValues *pKVParticleSystems = pKVRawDefinition->FindKey( "attribute_controlled_attached_particles" );
 	SCHEMA_INIT_SUBSTEP( BInitAttributeControlledParticleSystems( pKVParticleSystems, pVecErrors ) );
 
-#if   defined( CLIENT_DLL ) || defined( GAME_DLL )
+#if defined( CLIENT_DLL ) || defined( GAME_DLL )
 	KeyValues *pKVArmoryData = pKVRawDefinition->FindKey( "armory_data" );
 	SCHEMA_INIT_SUBSTEP( BInitArmoryData( pKVArmoryData, pVecErrors ) );
-#endif // GC_DLL
+#endif // CLIENT_DLL || GAME_DLL
 
 #ifdef TF_CLIENT_DLL
 	// Compute the number of concrete items, for each item, and cache for quick access
@@ -2885,10 +2885,8 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 
 #ifdef GAME_DLL
 	DevMsg( "*********Server InitSchema time = %f\n", flTotalTime );
-#elif CLIENT_DLL
+#else
 	DevMsg( "*********Client InitSchema time = %f\n", flTotalTime );
-#else // GC_DLL
-	DevMsg( "*********GC InitSchema time = %f\n", flTotalTime );
 #endif
 
 	return SCHEMA_INIT_SUCCESS();
@@ -3600,9 +3598,9 @@ CEconItemDefinition *CEconItemSchema::GetItemDefinition( int iItemIndex )
 	if ( m_mapItems.IsValidIndex( iIndex ) )
 		return m_mapItems[iIndex]; 
 
-#if defined( GC_DLL ) || defined( EXTERNALTESTS_DLL )
+#if defined( EXTERNALTESTS_DLL )
 	return NULL;
-#else // !GC_DLL
+#else // !EXTERNALTESTS_DLL
 	if ( GetDefaultItemDefinition() )
 		return GetDefaultItemDefinition();
 
@@ -3611,7 +3609,7 @@ CEconItemDefinition *CEconItemSchema::GetItemDefinition( int iItemIndex )
 	static CEconItemDefinition *s_pEmptyDefinition = CreateEconItemDefinition();
 	return s_pEmptyDefinition;
 
-#endif // GC_DLL
+#endif // EXTERNALTESTS_DLL
 }
 const CEconItemDefinition *CEconItemSchema::GetItemDefinition( int iItemIndex ) const
 {

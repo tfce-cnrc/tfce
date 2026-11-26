@@ -1044,8 +1044,6 @@ CParticleMgr::CParticleMgr()
 	m_bUpdatingEffects = false;
 	m_bRenderParticleEffects = true;
 	m_pMaterialSystem = NULL;
-	m_pThreadPool[0] = 0;
-	m_pThreadPool[1] = 0;
 	memset( &m_DirectionalLight, 0, sizeof( m_DirectionalLight ) );
 
 	m_FrameCode = 1;
@@ -1088,25 +1086,6 @@ bool CParticleMgr::Init(unsigned long count, IMaterialSystem *pMaterials)
 	ParseParticleEffects( true, false );
 
 #ifdef TF_CLIENT_DLL
-	if ( IsX360() )
-	{
-		//m_pThreadPool[0] = CreateThreadPool();
-		m_pThreadPool[1] = CreateThreadPool();
-
-		ThreadPoolStartParams_t startParams;
-		startParams.nThreads = 3;
-		startParams.nStackSize = 128*1024;
-		startParams.fDistribute = TRS_TRUE;
-		startParams.bUseAffinityTable = true;    
-		startParams.iAffinityTable[0] = XBOX_PROCESSOR_1;
-		startParams.iAffinityTable[1] = XBOX_PROCESSOR_3;
-		startParams.iAffinityTable[2] = XBOX_PROCESSOR_5;
-		//m_pThreadPool[0]->Start( startParams );
-
-		startParams.nThreads = 2;
-		startParams.iAffinityTable[1] = CommandLine()->FindParm( "-swapcores" ) ? XBOX_PROCESSOR_5 : XBOX_PROCESSOR_3;
-		m_pThreadPool[1]->Start( startParams );
-	}
 #endif
 
 	return true;
@@ -1146,19 +1125,6 @@ void CParticleMgr::Term()
 		m_pMaterialSystem->UncacheUnusedMaterials();
 	}
 	m_pMaterialSystem = NULL;
-	
-	if ( m_pThreadPool[0] )
-	{
-		m_pThreadPool[0]->Stop();
-		DestroyThreadPool( m_pThreadPool[0] );
-		m_pThreadPool[0] = NULL;
-	}
-	if ( m_pThreadPool[1] )
-	{
-		m_pThreadPool[1]->Stop();
-		DestroyThreadPool( m_pThreadPool[1] );
-		m_pThreadPool[1] = NULL;
-	}
 
 	Assert( m_nCurrentParticlesAllocated == 0 );
 }
@@ -1761,8 +1727,6 @@ bool CParticleMgr::EarlyRetireParticleSystems( int nCount, ParticleSimListEntry_
 	return bRetiredCollections;
 }
 
-static ConVar particle_sim_alt_cores( "particle_sim_alt_cores", "2" );
-
 void CParticleMgr::BuildParticleSimList( CUtlVector< ParticleSimListEntry_t > &list )
 {
 	float flNow = g_pParticleSystemMgr->GetLastSimulationTime();
@@ -1878,21 +1842,7 @@ void CParticleMgr::UpdateNewEffects( float flTimeDelta )
 		}
 		else
 		{
-			int nAltCore = IsX360() && particle_sim_alt_cores.GetInt();
-			if ( !m_pThreadPool[1] || nAltCore == 0 )
-			{
-				ParallelProcess( "CParticleMgr::UpdateNewEffects", particlesToSimulate.Base(), nCount, ProcessPSystem );
-			}
-			else
-			{
-				if ( nAltCore > 2 )
-				{
-					nAltCore = 2;
-				}
-				CParallelProcessor<ParticleSimListEntry_t, CFuncJobItemProcessor<ParticleSimListEntry_t> > processor( "CParticleMgr::UpdateNewEffects" );
-				processor.m_ItemProcessor.Init( ProcessPSystem, NULL, NULL );
-				processor.Run( particlesToSimulate.Base(), nCount, INT_MAX, m_pThreadPool[nAltCore-1] );
-			}
+			ParallelProcess( "CParticleMgr::UpdateNewEffects", particlesToSimulate.Base(), nCount, ProcessPSystem );
 		}
 	}
 

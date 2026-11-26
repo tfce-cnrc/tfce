@@ -400,7 +400,7 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 	}
 
 	bool bIsAlphaTested = IS_FLAG_SET( MATERIAL_VAR_ALPHATEST ) != 0;
-	bool bHasDiffuseWarp = (!bHasFlashlight || IsX360() ) && hasDiffuseLighting && (info.m_nDiffuseWarpTexture != -1) && params[info.m_nDiffuseWarpTexture]->IsTexture();
+	bool bHasDiffuseWarp = !bHasFlashlight && hasDiffuseLighting && (info.m_nDiffuseWarpTexture != -1) && params[info.m_nDiffuseWarpTexture]->IsTexture();
 	bool bHasLightmapTexture = IsTextureSet( info.m_nLightmap, params );
 	bool bHasMatLuxel = bHasLightmapTexture && mat_luxels.GetBool();
 
@@ -446,9 +446,9 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 	{
 		nBlendType = pShader->EvaluateBlendRequirements( info.m_nEnvmapMask, false );
 	}
-	bool bFullyOpaque = (nBlendType != BT_BLENDADD) && (nBlendType != BT_BLEND) && !bIsAlphaTested && (!bHasFlashlight || IsX360() ); //dest alpha is free for special use
+	bool bFullyOpaque = (nBlendType != BT_BLENDADD) && (nBlendType != BT_BLEND) && !bIsAlphaTested && !bHasFlashlight; //dest alpha is free for special use
 
-	bool bHasEnvmap = (!bHasFlashlight || IsX360() ) && info.m_nEnvmap != -1 && params[info.m_nEnvmap]->IsTexture();
+	bool bHasEnvmap = !bHasFlashlight && info.m_nEnvmap != -1 && params[info.m_nEnvmap]->IsTexture();
 
 	
 	bool bHasVertexColor = bVertexLitGeneric ? false : IS_FLAG_SET( MATERIAL_VAR_VERTEXCOLOR );
@@ -462,8 +462,8 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 		bool bSeamlessBase = IsBoolSet( info.m_nSeamlessBase, params ) && !bTreeSway;
 		bool bSeamlessDetail = IsBoolSet( info.m_nSeamlessDetail, params ) && !bTreeSway;
 		bool bDistanceAlpha = IsBoolSet( info.m_nDistanceAlpha, params );
-		bool bHasSelfIllum = (!bHasFlashlight || IsX360() ) && IS_FLAG_SET( MATERIAL_VAR_SELFILLUM );
-		bool bHasEnvmapMask = (!bHasFlashlight || IsX360() ) && info.m_nEnvmapMask != -1 && params[info.m_nEnvmapMask]->IsTexture();
+		bool bHasSelfIllum = !bHasFlashlight && IS_FLAG_SET( MATERIAL_VAR_SELFILLUM );
+		bool bHasEnvmapMask = !bHasFlashlight && info.m_nEnvmapMask != -1 && params[info.m_nEnvmapMask]->IsTexture();
 		bool bHasSelfIllumFresnel = ( !IsTextureSet( info.m_nDetail, params ) ) && ( bHasSelfIllum ) && ( info.m_nSelfIllumFresnel != -1 ) && ( params[info.m_nSelfIllumFresnel]->GetIntValue() != 0 );
 
 		bool bHasSelfIllumMask = bHasSelfIllum && IsTextureSet( info.m_nSelfIllumMask, params );
@@ -492,7 +492,7 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 				hasNormalMapAlphaEnvmapMask = false;
 			}
 
-			bool bHasEnvmap = (!bHasFlashlight || IsX360() ) && ( info.m_nEnvmap != -1 ) && params[info.m_nEnvmap]->IsTexture();
+			bool bHasEnvmap = !bHasFlashlight && ( info.m_nEnvmap != -1 ) && params[info.m_nEnvmap]->IsTexture();
 			bool bHasLegacyEnvSphereMap = bHasEnvmap && IS_FLAG_SET(MATERIAL_VAR_ENVMAPSPHERE);
 			bool bHasNormal = bVertexLitGeneric || bHasEnvmap || bHasFlashlight || bSeamlessBase || bSeamlessDetail;
 			if ( IsPC() )
@@ -518,35 +518,28 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 					nShadowFilterMode = g_pHardwareConfig->GetShadowFilterMode();	// Based upon vendor and device dependent formats
 				}
 
-				if ( !IsX360() )
+				if (params[info.m_nBaseTexture]->IsTexture())
 				{
-					if (params[info.m_nBaseTexture]->IsTexture())
-					{
-						pShader->SetAdditiveBlendingShadowState( info.m_nBaseTexture, true );
-					}
-					else
-					{
-						pShader->SetAdditiveBlendingShadowState( info.m_nEnvmapMask, false );
-					}
-
-					if ( bIsAlphaTested )
-					{
-						// disable alpha test and use the zfunc zequals since alpha isn't guaranteed to 
-						// be the same on both the regular pass and the flashlight pass.
-						pShaderShadow->EnableAlphaTest( false );
-						pShaderShadow->DepthFunc( SHADER_DEPTHFUNC_EQUAL );
-					}
-
-					// Be sure not to write to dest alpha
-					pShaderShadow->EnableAlphaWrites( false );
-
-					pShaderShadow->EnableBlending( true );
-					pShaderShadow->EnableDepthWrites( false );
+					pShader->SetAdditiveBlendingShadowState( info.m_nBaseTexture, true );
 				}
 				else
 				{
-					pShader->SetBlendingShadowState( nBlendType );
+					pShader->SetAdditiveBlendingShadowState( info.m_nEnvmapMask, false );
 				}
+
+				if ( bIsAlphaTested )
+				{
+					// disable alpha test and use the zfunc zequals since alpha isn't guaranteed to 
+					// be the same on both the regular pass and the flashlight pass.
+					pShaderShadow->EnableAlphaTest( false );
+					pShaderShadow->DepthFunc( SHADER_DEPTHFUNC_EQUAL );
+				}
+
+				// Be sure not to write to dest alpha
+				pShaderShadow->EnableAlphaWrites( false );
+
+				pShaderShadow->EnableBlending( true );
+				pShaderShadow->EnableDepthWrites( false );
 			}
 			else
 			{
@@ -627,8 +620,7 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 /*^*/ // 	printf("\t\t[%1d] VERTEX_COLOR\n",(flags&VERTEX_COLOR)!=0);
 /*^*/ // 	printf("\t\t[%1d] VERTEX_COLOR_STREAM_1\n",(flags&VERTEX_COLOR_STREAM_1)!=0);
 
-
-			if( bHasDiffuseWarp && (!bHasFlashlight || IsX360() ) && !bHasSelfIllumFresnel )
+			if( bHasDiffuseWarp && !bHasFlashlight && !bHasSelfIllumFresnel )
 			{
 				pShaderShadow->EnableTexture( SHADER_SAMPLER9, true );	// Diffuse warp texture
 			}
@@ -904,7 +896,7 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 #endif
 			}
 
-			if ( bHasFlashlight && !IsX360() )
+			if ( bHasFlashlight )
 			{
 				pShader->FogToBlack();
 			}
@@ -1105,7 +1097,7 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 				pContextData->m_SemiStaticCmdsOut.BindTexture( pShader, SHADER_SAMPLER4, info.m_nEnvmapMask, info.m_nEnvmapMaskFrame );
 			}
 
-			if ( bHasSelfIllumFresnel && (!bHasFlashlight || IsX360() ) )
+			if ( bHasSelfIllumFresnel && !bHasFlashlight )
 			{
 				float vConstScaleBiasExp[4] = { 1.0f, 0.0f, 1.0f, 0.0f };
 				float flMin = IS_PARAM_DEFINED( info.m_nSelfIllumFresnelMinMaxExp ) ? params[info.m_nSelfIllumFresnelMinMaxExp]->GetVecValue()[0] : 0.0f;
@@ -1120,7 +1112,7 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 				pContextData->m_SemiStaticCmdsOut.SetPixelShaderConstant( 11, vConstScaleBiasExp );
 			}
 
-			if( bHasDiffuseWarp && (!bHasFlashlight || IsX360() ) && !bHasSelfIllumFresnel )
+			if( bHasDiffuseWarp && !bHasFlashlight && !bHasSelfIllumFresnel )
 			{
 				if ( r_lightwarpidentity.GetBool() )
 				{
@@ -1181,7 +1173,7 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 				pShaderAPI->SetPixelShaderConstant( 31, vScreenScale, 1 );
 			}
 
-			if ( ( !bHasFlashlight || IsX360() ) && ( info.m_nEnvmapContrast != -1 ) )
+			if ( !bHasFlashlight && info.m_nEnvmapContrast != -1 )
 				pContextData->m_SemiStaticCmdsOut.SetPixelShaderConstant( 2, info.m_nEnvmapContrast );
 
 			// mat_fullbright 2 handling
@@ -1249,7 +1241,7 @@ static void DrawVertexLitGeneric_DX9_Internal( CBaseVSShader *pShader, IMaterial
 
 		// Set up light combo state
 		LightState_t lightState = { 0, false, false, false };
-		if ( bVertexLitGeneric && (!bHasFlashlight || IsX360() ) )
+		if ( bVertexLitGeneric && !bHasFlashlight )
 		{
 			pShaderAPI->GetDX9LightState( &lightState );
 		}
@@ -1518,13 +1510,7 @@ void DrawVertexLitGeneric_DX9( CBaseVSShader *pShader, IMaterialVar** params, IS
 		return;
 	}
 	
-	bool bReceiveFlashlight = bVertexLitGeneric;
-	bool bNewFlashlight = IsX360();
-	if ( bNewFlashlight )
-	{
-		bReceiveFlashlight = bReceiveFlashlight || ( GetIntParam( info.m_nReceiveFlashlight, params ) != 0 );
-	}
-	bool bHasFlashlight = bReceiveFlashlight && pShader->UsingFlashlight( params );
+	bool bHasFlashlight = bVertexLitGeneric && pShader->UsingFlashlight( params );
 
 	DrawVertexLitGeneric_DX9_Internal( pShader, params, pShaderAPI,
 		pShaderShadow, bVertexLitGeneric, bHasFlashlight, info, vertexCompression, pContextDataPtr );

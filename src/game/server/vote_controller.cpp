@@ -289,42 +289,11 @@ CON_COMMAND( callvote, "Start a vote on an issue." )
 		return;
 
 	bool bActiveVote = pVoteController->IsVoteActive();
-#if 1
 	if ( bActiveVote )
 	{
 		ClientPrint( pVoteCaller, HUD_PRINTCENTER, "#GameUI_vote_failed_vote_in_progress" );
 		return;
 	}
-#else
-	// Josh:
-	// Right now TF2's UI only supports showing 1 vote at once.
-	//
-	// If there's a team vote active, don't allow calling whatever
-	// halloween enablement vote people are trying, as the kick
-	// is way more important.
-	bool bIsTeamVote = pVoteController == g_voteControllerRed || pVoteController == g_voteControllerBlu;
-	bool bActiveTeamVote = g_voteControllerRed->IsVoteActive() || g_voteControllerBlu->IsVoteActive();
-	bool bActiveGlobalVote = g_voteControllerGlobal->IsVoteActive();
-
-	if ( bActiveVote || ( bActiveTeamVote && !bIsTeamVote ) )
-	{
-		ClientPrint( pVoteCaller, HUD_PRINTCENTER, "#GameUI_vote_failed_vote_in_progress" );
-		return;
-	}
-
-	// Josh:
-	// Additionally, I can already pre-empt what bots will do,
-	// they will just start spam-voting random global events like Halloween
-	// or Changelevel, etc to avoid getting kicked.
-	// Always let a team-vote cancel an on-going global vote.
-	if ( bActiveGlobalVote && bIsTeamVote )
-	{
-		SendVoteFailedToPassMessage( VOTE_FAILED_VOTE_IN_PROGRESS );
-		g_voteControllerGlobal->m_potentialIssues[m_iActiveIssueIndex]->OnVoteFailed( m_iEntityHoldingVote );
-		g_voteControllerGlobal->m_potentialIssues[m_iActiveIssueIndex]->OnVoteEnded();
-		g_voteControllerGlobal->ResetData();
-	}
-#endif
 
 	// Ask the controller if this is allowed
 	int nCooldown = 0;
