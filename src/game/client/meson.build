@@ -559,9 +559,6 @@ client_sources = files(
 	'game_controls/vguitextwindow.cpp',
 	'game_controls/IconPanel.cpp',
 
-	# game/client
-	'mp3player.cpp',
-
 	# public/tools
 	'../../public/tools/bonelist.cpp',
 

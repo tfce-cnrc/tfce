@@ -838,7 +838,6 @@ server_sources = files(
 	# game/server/tf
 	'tf/tf_tactical_mission.cpp',
 	'tf/tf_team.cpp',
-	'tf/tf_turret.cpp',
 	'tf/tf_triggers.cpp',
 	'tf/tf_entity_spawner.cpp',
 	'tf/tf_taunt_prop.cpp',

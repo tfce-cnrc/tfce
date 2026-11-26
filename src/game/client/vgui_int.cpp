@@ -30,9 +30,6 @@
 
 using namespace vgui;
 
-void MP3Player_Create( vgui::VPANEL parent );
-void MP3Player_Destroy();
-
 #include <vgui/IInputInternal.h>
 vgui::IInputInternal *g_InputInternal = NULL;
 
@@ -208,16 +205,11 @@ void VGui_CreateGlobalPanels( void )
 #endif
 	netgraphpanel->Create( toolParent );
 	debugoverlaypanel->Create( gameToolParent );
-
-	// Create mp3 player off of tool parent panel
-	MP3Player_Create( toolParent );
 }
 
 void VGui_Shutdown()
 {
 	VGUI_DestroyClientDLLRootPanel();
-
-	MP3Player_Destroy();
 
 	netgraphpanel->Destroy();
 	debugoverlaypanel->Destroy();

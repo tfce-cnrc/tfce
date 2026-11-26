@@ -627,11 +627,6 @@ $Project
 
 	}
 
-	$Folder	"MP3" [$WINDOWS||$POSIX]
-	{
-		$File	"mp3player.cpp"
-		$File	"mp3player.h"
-	}
 	
 	$Folder	"Tool Framework"
 	{
