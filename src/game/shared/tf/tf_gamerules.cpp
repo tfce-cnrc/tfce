@@ -240,6 +240,7 @@ ConVar tf_test_special_ducks( "tf_test_special_ducks", "1", FCVAR_DEVELOPMENTONL
 
 ConVar tf_spec_xray( "tf_spec_xray", "1", FCVAR_NOTIFY | FCVAR_REPLICATED, "Allows spectators to see player glows. 1 = same team, 2 = both teams" );
 ConVar tf_spawn_glows_duration( "tf_spawn_glows_duration", "10", FCVAR_NOTIFY | FCVAR_REPLICATED, "How long should teammates glow after respawning\n" );
+ConVar tf_killstreaks_universal( "tf_killstreaks_universal", "1", FCVAR_NOTIFY | FCVAR_REPLICATED, "Track killstreaks for all weapons, not only those with the Killstreak attribute." );
 
 #ifdef GAME_DLL
 void cc_tf_forced_holiday_changed( IConVar *pConVar, const char *pOldString, float flOldValue )
@@ -10149,7 +10150,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 				event->SetInt( "duck_streak_total", pScorer->m_Shared.GetStreak( CTFPlayerShared::kTFStreak_Ducks ) );
 				event->SetInt( "ducks_streaked", pScorer->m_Shared.GetLastDuckStreakIncrement() );
 
-				// Check if they have the appropriate attribute.
+				// Track the streak if universal killstreaks are on or the weapon has the Killstreak attribute.
 				int iKillStreak = 0;
 				int iKills = 0;
 				CBaseEntity *pKillStreakTarget = NULL;
@@ -10179,7 +10180,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 					CALL_ATTRIB_HOOK_INT_ON_OTHER( pKillStreakTarget, iKillStreak, killstreak_tier );
 					// Always track killstreak regardless of the attribute for data collection purposes
 					pScorer->m_Shared.IncrementStreak( CTFPlayerShared::kTFStreak_KillsAll, 1 );
-					if ( iKillStreak )
+					if ( iKillStreak || tf_killstreaks_universal.GetBool() )
 					{
 						iKills = pScorer->m_Shared.IncrementStreak( CTFPlayerShared::kTFStreak_Kills, 1 );
 						event->SetInt( "kill_streak_total", iKills );
@@ -10221,7 +10222,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 						{
 							iKillStreak = 0;
 							CALL_ATTRIB_HOOK_INT_ON_OTHER( pAssisterWpn, iKillStreak, killstreak_tier );
-							if ( iKillStreak )
+							if ( iKillStreak || tf_killstreaks_universal.GetBool() )
 							{
 								iKills = pAssister->m_Shared.IncrementStreak( CTFPlayerShared::kTFStreak_Kills, 1 );
 								event->SetInt( "kill_streak_assist", iKills );
