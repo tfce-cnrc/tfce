@@ -223,8 +223,16 @@ ConVar tf_player_drop_bonus_ducks( "tf_player_drop_bonus_ducks", "-1", FCVAR_REP
 
 ConVar tf_allow_player_name_change( "tf_allow_player_name_change", "1", FCVAR_NOTIFY, "Allow player name changes." );
 
-ConVar tf_weapon_criticals_distance_falloff( "tf_weapon_criticals_distance_falloff", "0", FCVAR_NOTIFY, "Whether critical weapon damage takes distance into account. 0 - Crits ignore distance (no falloff or ramp-up). 1 - All crits use falloff. 2 - Only random crits use falloff.", true, 0, true, 2 );
-ConVar tf_weapon_minicrits_distance_falloff( "tf_weapon_minicrits_distance_falloff", "0", FCVAR_CHEAT, "Mini-crit weapon damage will take distance into account." );
+ConVar tf_weapon_criticals_distance_falloff( "tf_weapon_criticals_distance_falloff", "1", FCVAR_NOTIFY,
+	"Whether critical weapon damage takes distance into account.\n"
+	"0 - Crits ignore distance (no falloff or ramp-up).\n"
+	"1 - All crits use falloff.\n"
+	"2 - Only random crits use falloff.",
+	true, 0, true, 2 );
+ConVar tf_weapon_minicrits_distance_falloff( "tf_weapon_minicrits_distance_falloff", "1", FCVAR_NOTIFY,
+    "Whether mini-crit weapon damage takes distance into account.\n"
+    "0 - Mini-crits ignore distance (no falloff or ramp-up).\n"
+    "1 - All mini-crits use falloff");
 
 ConVar mp_spectators_restricted( "mp_spectators_restricted", "0", FCVAR_NONE, "Prevent players on game teams from joining team spectator if it would unbalance the teams." );
 
