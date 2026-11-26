@@ -1,0 +1,54 @@
+#!/bin/bash
+# Build the game binaries with Meson, a prototype replacement for buildallprojects.
+
+set -euo pipefail
+
+script=$(readlink -f -- "$0")
+pushd "$(dirname -- "$script")" > /dev/null
+
+source sdk_container
+run_in_sniper "$@"
+
+mode="${1:-release}"
+if [[ "$mode" != "release" && "$mode" != "debug" ]]; then
+    echo "Usage: $0 [debug|release]"
+    exit 1
+fi
+
+build_dir="_meson_/$mode"
+
+if [[ ! -e "$build_dir/build.ninja" ]]; then
+    CC=x86_64-linux-gnu-gcc CXX=x86_64-linux-gnu-g++ \
+        meson setup "$build_dir" -Dsdk_config="$mode"
+fi
+
+meson compile -C "$build_dir"
+
+# Point editor tooling at the build, with container paths made relative.
+sed 's|/my_mod/src|.|g' "$build_dir/compile_commands.json" > compile_commands.json
+
+# Copy binaries into the game directory. Unchanged binaries are skipped, so
+# the stripped copies made below are not overwritten until they are relinked.
+meson install -C "$build_dir" --no-rebuild --only-changed --quiet
+
+# Split debug info out of the binaries copied into the game directory. Each
+# stripped binary gets a .debug file beside it, linked via .gnu_debuglink so
+# GDB loads its symbols automatically. Both are produced from the unstripped
+# originals in the build directory so re-running is idempotent.
+if [[ "$mode" == "release" ]]; then
+    game_bin="$mod_base_dir/game/mod_tf/bin/linux64"
+    for target in game/client/client.so game/server/server.so; do
+        original="$build_dir/$target"
+        name=$(basename -- "$target")
+
+        if [[ ! "$original" -nt "$game_bin/$name.debug" ]] \
+            && readelf -S -- "$game_bin/$name" 2> /dev/null | grep -q '\.gnu_debuglink'; then
+            continue
+        fi
+
+        objcopy --only-keep-debug "$original" "$game_bin/$name.debug"
+        objcopy --strip-debug --add-gnu-debuglink="$game_bin/$name.debug" "$original" "$game_bin/$name"
+    done
+fi
+
+popd

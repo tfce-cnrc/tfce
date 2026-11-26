@@ -1,0 +1,4 @@
+option('sdk_config', type: 'combo', choices: ['release', 'debug'], value: 'release',
+	description: 'Build configuration, matching the VPC Release and Debug configurations')
+option('game_dir', type: 'string', value: '',
+	description: 'Game directory that meson install copies binaries into (default: ../game)')
