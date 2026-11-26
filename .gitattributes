@@ -40,3 +40,6 @@ protoc binary
 ccache binary
 
 *_english.txt binary
+
+# Generated UTF-16 localization files (scripts/build_localization.py)
+game/tfce/resource/tfce_*.txt binary
