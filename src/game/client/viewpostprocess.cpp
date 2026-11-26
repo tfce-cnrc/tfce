@@ -43,7 +43,7 @@ ConVar mat_hdr_level( "mat_hdr_level", "2", FCVAR_ARCHIVE );
 ConVar mat_bloomamount_rate( "mat_bloomamount_rate", "0.05f", FCVAR_CHEAT );
 static ConVar debug_postproc( "mat_debug_postprocessing_effects", "0", FCVAR_NONE, "0 = off, 1 = show post-processing passes in quadrants of the screen, 2 = only apply post-processing to the centre of the screen" );
 static ConVar split_postproc( "mat_debug_process_halfscreen", "0", FCVAR_CHEAT );
-static ConVar mat_postprocessing_combine( "mat_postprocessing_combine", "1", FCVAR_NONE, "Combine bloom, software anti-aliasing and color correction into one post-processing pass" );
+static ConVar mat_postprocessing_combine( "mat_postprocessing_combine", "1", FCVAR_NONE, "Combine bloom and color correction into one post-processing pass" );
 static ConVar mat_dynamic_tonemapping( "mat_dynamic_tonemapping", "1", FCVAR_CHEAT );
 static ConVar mat_show_ab_hdr( "mat_show_ab_hdr", "0" );
 static ConVar mat_tonemapping_occlusion_use_stencil( "mat_tonemapping_occlusion_use_stencil", "0" );
@@ -1162,14 +1162,6 @@ static void SetToneMapScale(IMatRenderContext *pRenderContext, float newvalue, f
 // Engine_Post material proxy ============================================================================================
 //=====================================================================================================================
 
-static ConVar mat_software_aa_strength( "mat_software_aa_strength", "-1.0", FCVAR_ARCHIVE, "Software AA - perform a software anti-aliasing post-process (an alternative/supplement to MSAA). This value sets the strength of the effect: (0.0 - off), (1.0 - full)" );
-static ConVar mat_software_aa_quality( "mat_software_aa_quality", "0", FCVAR_ARCHIVE, "Software AA quality mode: (0 - 5-tap filter), (1 - 9-tap filter)" );
-static ConVar mat_software_aa_edge_threshold( "mat_software_aa_edge_threshold", "1.0", FCVAR_ARCHIVE, "Software AA - adjusts the sensitivity of the software AA shader's edge detection (default 1.0 - a lower value will soften more edges, a higher value will soften fewer)" );
-static ConVar mat_software_aa_blur_one_pixel_lines( "mat_software_aa_blur_one_pixel_lines", "0.5", FCVAR_ARCHIVE, "How much software AA should blur one-pixel thick lines: (0.0 - none), (1.0 - lots)" );
-static ConVar mat_software_aa_tap_offset( "mat_software_aa_tap_offset", "1.0", FCVAR_ARCHIVE, "Software AA - adjusts the displacement of the taps used by the software AA shader (default 1.0 - a lower value will make the image sharper, higher will make it blurrier)" );
-static ConVar mat_software_aa_debug( "mat_software_aa_debug", "0", FCVAR_NONE, "Software AA debug mode: (0 - off), (1 - show number of 'unlike' samples: 0->black, 1->red, 2->green, 3->blue), (2 - show anti-alias blend strength), (3 - show averaged 'unlike' colour)" );
-static ConVar mat_software_aa_strength_vgui( "mat_software_aa_strength_vgui", "-1.0", FCVAR_ARCHIVE, "Same as mat_software_aa_strength, but forced to this value when called by the post vgui AA pass." );
-
 class CEnginePostMaterialProxy : public CEntityMaterialProxy
 {
 public:
@@ -1191,11 +1183,11 @@ private:
 
 public:
 	static IMaterial * SetupEnginePostMaterial( const Vector4D & fullViewportBloomUVs, const Vector4D & fullViewportFBUVs, const Vector2D & destTexSize,
-												bool bPerformSoftwareAA, bool bPerformBloom, bool bPerformColCorrect, float flAAStrength );
-	static void SetupEnginePostMaterialAA( bool bPerformSoftwareAA, float flAAStrength );
+												bool bPerformBloom, bool bPerformColCorrect );
 	static void SetupEnginePostMaterialTextureTransform( const Vector4D & fullViewportBloomUVs, const Vector4D & fullViewportFBUVs, Vector2D destTexSize );
 
 private:
+	// Software AA parameters for Engine_Post. Software AA is never enabled, and its zero strength disables it in the shader.
 	static float s_vBloomAAValues[4];
 	static float s_vBloomAAValues2[4];
 	static float s_vBloomUVTransform[4];
@@ -1263,32 +1255,6 @@ IMaterial *CEnginePostMaterialProxy::GetMaterial()
 	return m_pMaterialParam_AAValues->GetOwningMaterial();
 }
 
-void CEnginePostMaterialProxy::SetupEnginePostMaterialAA( bool bPerformSoftwareAA, float flAAStrength )
-{
-	if ( bPerformSoftwareAA )
-	{
-		// Pass ConVars to the material by proxy
-		//  - the strength of the AA effect (from 0 to 1)
-		//  - how much to allow 1-pixel lines to be blurred (from 0 to 1)
-		//  - pick one of the two quality modes (5-tap or 9-tap filter)
-		//  - optionally enable one of several debug modes (via dynamic combos)
-		// NOTE: this order matches pixel shader constants in Engine_Post_ps2x.fxc
-		s_vBloomAAValues[0]  = flAAStrength;
-		s_vBloomAAValues[1]  = 1.0f - mat_software_aa_blur_one_pixel_lines.GetFloat();
-		s_vBloomAAValues[2]  = mat_software_aa_quality.GetInt();
-		s_vBloomAAValues[3]  = mat_software_aa_debug.GetInt();
-		s_vBloomAAValues2[0] = mat_software_aa_edge_threshold.GetFloat();
-		s_vBloomAAValues2[1] = mat_software_aa_tap_offset.GetFloat();
-		//s_vBloomAAValues2[2] = unused;
-		//s_vBloomAAValues2[3] = unused;
-	}
-	else
-	{
-		// Zero-strength AA is interpreted as "AA disabled"
-		s_vBloomAAValues[0] = 0.0f;
-	}
-}
-
 void CEnginePostMaterialProxy::SetupEnginePostMaterialTextureTransform( const Vector4D & fullViewportBloomUVs, const Vector4D & fullViewportFBUVs, Vector2D fbSize )
 {
 	// Engine_Post uses a UV transform (from (quarter-res) bloom texture coords ('1')
@@ -1325,16 +1291,14 @@ void CEnginePostMaterialProxy::SetupEnginePostMaterialTextureTransform( const Ve
 }
 
 IMaterial * CEnginePostMaterialProxy::SetupEnginePostMaterial(	const Vector4D & fullViewportBloomUVs, const Vector4D & fullViewportFBUVs, const Vector2D & destTexSize,
-																bool bPerformSoftwareAA, bool bPerformBloom, bool bPerformColCorrect, float flAAStrength )
+																bool bPerformBloom, bool bPerformColCorrect )
 {
 	// Shouldn't get here if none of the effects are enabled
-	Assert( bPerformSoftwareAA || bPerformBloom || bPerformColCorrect );
+	Assert( bPerformBloom || bPerformColCorrect );
 
 	s_PostBloomEnable		= bPerformBloom ? 1 : 0;
 
-	SetupEnginePostMaterialAA( bPerformSoftwareAA, flAAStrength );
-
-	if ( bPerformSoftwareAA || bPerformColCorrect )
+	if ( bPerformColCorrect )
 	{
 		SetupEnginePostMaterialTextureTransform( fullViewportBloomUVs, fullViewportFBUVs, destTexSize );
 		return materials->FindMaterial( "dev/engine_post", TEXTURE_GROUP_OTHER, true);
@@ -2183,26 +2147,9 @@ void DoEnginePostProcessing( int x, int y, int w, int h, bool bFlashlightIsOn, b
 				DoPreBloomTonemapping( pRenderContext, x, y, w, h, flAutoExposureMin, flAutoExposureMax );
 			}
 
-			// Set software-AA on by default for 360
-			if ( mat_software_aa_strength.GetFloat() == -1.0f )
-			{
-				mat_software_aa_strength.SetValue( 0.0f );
-			}
-
-			// Same trick for setting up the vgui aa strength
-			if ( mat_software_aa_strength_vgui.GetFloat() == -1.0f )
-			{
-				mat_software_aa_strength_vgui.SetValue( 1.0f );
-			}
-
-			float flAAStrength;
-
-			// We do a second AA blur pass over the TF intro menus. use mat_software_aa_strength_vgui there instead
-			flAAStrength = mat_software_aa_strength.GetFloat();
-
 			static ConVarRef mat_colorcorrection( "mat_colorcorrection" );
 
-			// bloom, software-AA and colour-correction (applied in 1 pass, after generation of the bloom texture)
+			// bloom and colour-correction (applied in 1 pass, after generation of the bloom texture)
 			bool  bPerformBloom			= !bPostVGui && ( flBloomScale > 0.0f ) && ( engine->GetDXSupportLevel() >= 90 );
 			bool  bPerformColCorrect	= !bPostVGui && 
 										  ( g_pMaterialSystemHardwareConfig->GetDXSupportLevel() >= 90) &&
@@ -2234,8 +2181,8 @@ void DoEnginePostProcessing( int x, int y, int w, int h, bool bFlashlightIsOn, b
 					Generate8BitBloomTexture( pRenderContext, flBloomScale, x, y, w, h );
 				}
 
-				// Now add bloom (dest_rt0) to the framebuffer and perform software anti-aliasing and
-				// colour correction, all in one pass (improves performance, reduces quantization errors)
+				// Now add bloom (dest_rt0) to the framebuffer and perform colour correction,
+				// all in one pass (improves performance, reduces quantization errors)
 				//
 				// First, set up texel coords (in the bloom and fb textures) at the centres of the outer pixel of the viewport:
 				Vector4D fullViewportPostSrcCorners(	0.0f,	-0.5f,	nSrcWidth/4-1,	nSrcHeight/4-1 );
@@ -2281,7 +2228,7 @@ void DoEnginePostProcessing( int x, int y, int w, int h, bool bFlashlightIsOn, b
 					{
 						// Perform post-processing in one combined pass
 
-						IMaterial *post_mat = CEnginePostMaterialProxy::SetupEnginePostMaterial( fullViewportPostSrcCorners, fullViewportPostDestCorners, destTexSize, false, bPerformBloom, bPerformColCorrect, flAAStrength );
+						IMaterial *post_mat = CEnginePostMaterialProxy::SetupEnginePostMaterial( fullViewportPostSrcCorners, fullViewportPostDestCorners, destTexSize, bPerformBloom, bPerformColCorrect );
 
 						if (bSplitScreenHDR)
 						{
@@ -2309,7 +2256,7 @@ void DoEnginePostProcessing( int x, int y, int w, int h, bool bFlashlightIsOn, b
 						// Perform post-processing in three separate passes
 						if ( bPerformBloom )
 						{
-							IMaterial *bloom_mat = CEnginePostMaterialProxy::SetupEnginePostMaterial( fullViewportPostSrcCorners, fullViewportPostDestCorners, destTexSize, false, bPerformBloom, false, flAAStrength );
+							IMaterial *bloom_mat = CEnginePostMaterialProxy::SetupEnginePostMaterial( fullViewportPostSrcCorners, fullViewportPostDestCorners, destTexSize, bPerformBloom, false );
 
 							if (bSplitScreenHDR)
 							{
@@ -2340,7 +2287,7 @@ void DoEnginePostProcessing( int x, int y, int w, int h, bool bFlashlightIsOn, b
 								UpdateScreenEffectTexture( 0, x, y, w, h, false, &actualRect );
 							}
 
-							IMaterial *colcorrect_mat = CEnginePostMaterialProxy::SetupEnginePostMaterial( fullViewportPostSrcCorners, fullViewportPostDestCorners, destTexSize, false, false, bPerformColCorrect, flAAStrength );
+							IMaterial *colcorrect_mat = CEnginePostMaterialProxy::SetupEnginePostMaterial( fullViewportPostSrcCorners, fullViewportPostDestCorners, destTexSize, false, bPerformColCorrect );
 
 							if (bSplitScreenHDR)
 							{
