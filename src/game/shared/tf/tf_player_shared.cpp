@@ -154,10 +154,10 @@ ConVar tf_allow_sliding_taunt( "tf_allow_sliding_taunt", "0", FCVAR_NONE, "1 - A
 
 #endif // GAME_DLL
 
-ConVar tf_weapon_criticals_chance( "tf_weapon_criticals_chance", "0.02", FCVAR_REPLICATED | FCVAR_NOTIFY, "Base random crit chance [0, 1] for non-melee weapons.", true, 0.0f, true, 1.0f );
-ConVar tf_weapon_criticals_chance_melee( "tf_weapon_criticals_chance_melee", "0.15", FCVAR_REPLICATED | FCVAR_NOTIFY, "Base random crit chance [0, 1] for melee weapons.", true, 0.0f, true, 1.0f );
-ConVar tf_weapon_criticals_chance_max_offset( "tf_weapon_criticals_chance_max_offset", "0.06", FCVAR_REPLICATED | FCVAR_NOTIFY, "Offset [-1, 1] added to tf_weapon_criticals_chance once a player has dealt tf_weapon_criticals_damage_max damage within tf_weapon_criticals_damage_window seconds. Scales linearly with damage dealt. 0 always uses the base chance.", true, -1.0f, true, 1.0f );
-ConVar tf_weapon_criticals_chance_melee_max_offset( "tf_weapon_criticals_chance_melee_max_offset", "0.45", FCVAR_REPLICATED | FCVAR_NOTIFY, "Offset [-1, 1] added to tf_weapon_criticals_chance_melee once a player has dealt tf_weapon_criticals_damage_max damage within tf_weapon_criticals_damage_window seconds. Scales linearly with damage dealt. 0 always uses the base chance.", true, -1.0f, true, 1.0f );
+ConVar tf_weapon_criticals_chance( "tf_weapon_criticals_chance", "0.08", FCVAR_REPLICATED | FCVAR_NOTIFY, "Base random crit chance [0, 1] for non-melee weapons.", true, 0.0f, true, 1.0f );
+ConVar tf_weapon_criticals_chance_melee( "tf_weapon_criticals_chance_melee", "0.4", FCVAR_REPLICATED | FCVAR_NOTIFY, "Base random crit chance [0, 1] for melee weapons.", true, 0.0f, true, 1.0f );
+ConVar tf_weapon_criticals_chance_max_offset( "tf_weapon_criticals_chance_max_offset", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "Offset [-1, 1] added to tf_weapon_criticals_chance once a player has dealt tf_weapon_criticals_damage_max damage within tf_weapon_criticals_damage_window seconds. Scales linearly with damage dealt. 0 always uses the base chance.", true, -1.0f, true, 1.0f );
+ConVar tf_weapon_criticals_chance_melee_max_offset( "tf_weapon_criticals_chance_melee_max_offset", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "Offset [-1, 1] added to tf_weapon_criticals_chance_melee once a player has dealt tf_weapon_criticals_damage_max damage within tf_weapon_criticals_damage_window seconds. Scales linearly with damage dealt. 0 always uses the base chance.", true, -1.0f, true, 1.0f );
 ConVar tf_weapon_criticals_damage_max( "tf_weapon_criticals_damage_max", "800", FCVAR_REPLICATED | FCVAR_NOTIFY, "Damage total at which the random crit chance offset is fully applied.", true, 0.0f, false, 0.0f );
 ConVar tf_weapon_criticals_damage_window( "tf_weapon_criticals_damage_window", "20", FCVAR_REPLICATED | FCVAR_NOTIFY, "Time window, in seconds, of damage dealt that counts towards tf_weapon_criticals_damage_max.", true, TF_DAMAGE_CRITMOD_MINTIME, false, 0.0f );
 
