@@ -357,7 +357,7 @@ public:
 	//-----------------------------------------------------------------------------
 	void SetClass( int iClass )
 	{
-		const char *pPathID = IsX360() ? "MOD" : "GAME";
+		const char *pPathID = "GAME";
 		m_fmtResFilename.sprintf( "classes/%s.res", g_aRawPlayerClassNames[ iClass ] );
 		if ( !g_pFullFileSystem->FileExists( m_fmtResFilename.Access(), pPathID ) &&
 			g_pFullFileSystem->FileExists( "classes/default.res", pPathID ) )

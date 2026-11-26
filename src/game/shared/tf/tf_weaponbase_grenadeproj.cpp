@@ -503,41 +503,6 @@ void CTFWeaponBaseGrenadeProj::ResolveFlyCollisionCustom( trace_t &trace, Vector
 		flSurfaceElasticity = 0.3;
 	}
 
-#if 0
-	// if its breakable glass and we kill it, don't bounce.
-	// give some damage to the glass, and if it breaks, pass 
-	// through it.
-	bool breakthrough = false;
-
-	if( trace.m_pEnt && FClassnameIs( trace.m_pEnt, "func_breakable" ) )
-	{
-		breakthrough = true;
-	}
-
-	if( trace.m_pEnt && FClassnameIs( trace.m_pEnt, "func_breakable_surf" ) )
-	{
-		breakthrough = true;
-	}
-
-	if (breakthrough)
-	{
-		CTakeDamageInfo info( this, this, 10, DMG_CLUB );
-		trace.m_pEnt->DispatchTraceAttack( info, GetAbsVelocity(), &trace );
-
-		ApplyMultiDamage();
-
-		if( trace.m_pEnt->m_iHealth <= 0 )
-		{
-			// slow our flight a little bit
-			Vector vel = GetAbsVelocity();
-
-			vel *= 0.4;
-
-			SetAbsVelocity( vel );
-			return;
-		}
-	}
-#endif
 
 	float flTotalElasticity = GetElasticity() * flSurfaceElasticity;
 	flTotalElasticity = clamp( flTotalElasticity, 0.0f, 0.9f );
@@ -612,16 +577,6 @@ void CTFWeaponBaseGrenadeProj::ResolveFlyCollisionCustom( trace_t &trace, Vector
 
 	BounceSound();
 
-#if 0
-	// tell the bots a grenade has bounced
-	CCSPlayer *player = ToCSPlayer(GetThrower());
-	if ( player )
-	{
-		KeyValues *event = new KeyValues( "grenade_bounce" );
-		event->SetInt( "userid", player->GetUserID() );
-		gameeventmanager->FireEventServerOnly( event );
-	}
-#endif
 }
 
 bool CTFWeaponBaseGrenadeProj::ShouldNotDetonate( void )

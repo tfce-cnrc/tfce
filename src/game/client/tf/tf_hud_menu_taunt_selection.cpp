@@ -156,7 +156,7 @@ int	CHudMenuTauntSelection::HudElementKeyInput( int down, ButtonCode_t keynum, c
 		}
 	}
 
-	bool bController = ( IsConsole() || ( keynum >= JOYSTICK_FIRST ) );
+	bool bController = ( keynum >= JOYSTICK_FIRST );
 
 	if ( bController )
 	{

@@ -141,11 +141,6 @@ protected:
 	LocalFlexController_t	FlexControllerLocalToGlobal( const flexsettinghdr_t *pSettinghdr, int key );
 
 public:
-#if 0
-	// Returns the script instance of the scene entity associated with our oldest ("top level") scene event
-	HSCRIPT		ScriptGetOldestScene( void );
-	HSCRIPT		ScriptGetSceneByIndex( int index );
-#endif
 	float		ScriptPlayScene( const char *pszScene, float flDelay = 0.0f );
 
 private:

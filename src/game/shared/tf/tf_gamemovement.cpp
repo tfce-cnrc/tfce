@@ -152,12 +152,6 @@ private:
 	void		CheckKartWallBumping();
 
 	// Ducking.
-#if 0
-	// New duck tests!
-	void			HandleDuck( int nButtonsPressed );
-	void			HandleUnDuck( int nButtonsReleased );
-	void			TestDuck();
-#endif
 	void DuckOverrides();
 	void OnDuck( int nButtonsPressed );
 	void OnUnDuck( int nButtonsReleased );
@@ -1715,46 +1709,6 @@ void CTFGameMovement::WaterMove( void )
 
 		if (!pm.startsolid && !pm.allsolid)
 		{	
-#if 0
-			float stepDist = pm.endpos.z - mv->GetAbsOrigin().z;
-			mv->m_outStepHeight += stepDist;
-			// walked up the step, so just keep result and exit
-
-			Vector vecNewWaterPoint;
-			VectorCopy( m_vecWaterPoint, vecNewWaterPoint );
-			vecNewWaterPoint.z += ( dest.z - mv->GetAbsOrigin().z );
-			bool bOutOfWater = !( enginetrace->GetPointContents( vecNewWaterPoint ) & MASK_WATER );
-			if ( bOutOfWater && ( mv->m_vecVelocity.z > 0.0f ) && ( pm.fraction == 1.0f )  )
-			{
-				// Check the waist level water positions.
-				trace_t traceWater;
-				UTIL_TraceLine( vecNewWaterPoint, m_vecWaterPoint, CONTENTS_WATER, player, COLLISION_GROUP_NONE, &traceWater );
-				if( traceWater.fraction < 1.0f )
-				{
-					float flFraction = 1.0f - traceWater.fraction;
-
-//					Vector vecSegment;
-//					VectorSubtract( mv->GetAbsOrigin(), dest, vecSegment );
-//					VectorMA( mv->GetAbsOrigin(), flFraction, vecSegment, mv->GetAbsOrigin() );
-					float flZDiff = dest.z - mv->GetAbsOrigin().z;
-					float flSetZ = mv->GetAbsOrigin().z + ( flFraction * flZDiff );
-					flSetZ -= 0.0325f;
-
-					VectorCopy (pm.endpos, mv->GetAbsOrigin());
-					mv->GetAbsOrigin().z = flSetZ;
-					VectorSubtract( mv->m_vecVelocity, player->GetBaseVelocity(), mv->m_vecVelocity );
-					mv->m_vecVelocity.z = 0.0f;
-				}
-
-			}
-			else
-			{
-				VectorCopy (pm.endpos, mv->GetAbsOrigin());
-				VectorSubtract( mv->m_vecVelocity, player->GetBaseVelocity(), mv->m_vecVelocity );
-			}
-
-			return;
-#endif
 			float stepDist = pm.endpos.z - mv->GetAbsOrigin().z;
 			mv->m_outStepHeight += stepDist;
 			// walked up the step, so just keep result and exit
@@ -1980,22 +1934,6 @@ void CTFGameMovement::WalkMove( void )
 	// NOTE YWB 7/5/07: Don't do this here, our version of CategorizePosition encompasses this test
 	// StayOnGround();
 
-#if 0
-	// Debugging!!!
-	Vector vecTestVelocity = mv->m_vecVelocity;
-	vecTestVelocity.z = 0.0f;
-	float flTestSpeed = VectorLength( vecTestVelocity );
-	if ( baseVelocity.IsZero() && ( flTestSpeed > ( flAdjustedMaxSpeed + 1.0f ) ) )
-	{
-		Msg( "Step Max Speed < %f\n", flTestSpeed );
-	}
-
-	if ( tf_showspeed.GetBool() )
-	{
-		Msg( "Speed=%f\n", flTestSpeed );
-	}
-
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -2525,7 +2463,6 @@ void CTFGameMovement::CheckWaterJump( void )
 	// Must be moving
 	curspeed = VectorNormalize( flatvelocity );
 	
-#if 1
 	// Copy movement amounts
 	float fmove = mv->m_flForwardMove;
 	float smove = mv->m_flSideMove;
@@ -2534,11 +2471,6 @@ void CTFGameMovement::CheckWaterJump( void )
 	{
 		flatforward[iAxis] = forward[iAxis] * fmove + right[iAxis] * smove;
 	}
-#else
-	// see if near an edge
-	flatforward[0] = forward[0];
-	flatforward[1] = forward[1];
-#endif
 	flatforward[2] = 0;
 	VectorNormalize( flatforward );
 
@@ -3040,173 +2972,6 @@ void CTFGameMovement::PlayerRoughLandingEffects( float fvol )
 	BaseClass::PlayerRoughLandingEffects( fvol );
 }
 
-#if 0
-// Not being used currently - part of TestDuck!
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFGameMovement::HandleDuck( int nButtonsPressed )
-{
-	// XBOX SERVER ONLY
-#if !defined(CLIENT_DLL)
-	if ( IsX360() && nButtonsPressed & IN_DUCK )
-	{
-		// Hinting logic
-		if ( player->GetToggledDuckState() && player->m_nNumCrouches < NUM_CROUCH_HINTS )
-		{
-			UTIL_HudHintText( player, "#Valve_Hint_Crouch" );
-			player->m_nNumCrouches++;
-		}
-	}
-#endif
-
-	bool bInAir = ( player->GetGroundEntity() == NULL );
-	bool bInDuck = ( player->GetFlags() & FL_DUCKING ) ? true : false;
-
-	// Starting a duck.
-	if ( ( nButtonsPressed & IN_DUCK ) && !bInDuck )
-	{
-		if ( !player->m_Local.m_bDucking )
-		{
-			player->m_Local.m_flDucktime = TIME_TO_DUCK_MS;
-			player->m_Local.m_bDucking = true;
-		}
-		else
-		{
-			// Find unduck percentage and calcluate the duck time.
-			float flPercentage = player->m_Local.m_flDucktime /  TIME_TO_UNDUCK_MS;
-			player->m_Local.m_flDucktime = TIME_TO_DUCK_MS * ( 1.0f - flPercentage );
-		}
-
-		if ( m_pTFPlayer->m_Shared.GetAirDash() > 0 )
-		{
-			m_pTFPlayer->DoAnimationEvent( PLAYERANIMEVENT_DOUBLEJUMP_CROUCH );
-		}
-	}
-
-	// Handle the ducking.
-	if ( player->m_Local.m_bDucking )
-	{
-		// Finish in duck transition when transition time is over, in "duck", in air.
-		if ( ( player->m_Local.m_flDucktime <= 0.0f ) || bInDuck || bInAir )
-		{
-			FinishDuck();
-		}
-		else
-		{
-			// Calculate the eye offset.
-			float flDuckFraction = SimpleSpline( 1.0f - ( player->m_Local.m_flDucktime / TIME_TO_DUCK_MS ) );
-			SetDuckedEyeOffset( flDuckFraction );
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFGameMovement::HandleUnDuck( int nButtonsReleased )
-{
-	if ( !player->m_Local.m_bAllowAutoMovement )
-		return;
-
-	bool bInAir = ( player->GetGroundEntity() == NULL );
-	bool bInDuck = ( player->GetFlags() & FL_DUCKING ) ? true : false;
-
-	// Ending a duck (or trying to).
-	if ( nButtonsReleased & IN_DUCK )
-	{
-		if ( bInDuck )
-		{
-			player->m_Local.m_flDucktime = TIME_TO_UNDUCK_MS;
-			player->m_Local.m_bDucking = true;
-		}
-		else if ( player->m_Local.m_bDucking )
-		{
-			// Find unduck percentage and calcluate the duck time.
-			float flPercentage = player->m_Local.m_flDucktime / TIME_TO_DUCK_MS;
-			player->m_Local.m_flDucktime = TIME_TO_UNDUCK_MS * ( 1.0f - flPercentage );
-		}
-	}
-
-	// Check to see if we are capable of unducking given our environment.
-	if ( CanUnduck() )
-	{
-		if ( ( player->m_Local.m_bDucking || player->m_Local.m_bDucked ) )
-		{
-			// We are unducking now.
-			player->m_Local.m_bDucking = true;
-
-			// Finish ducking immediately if duck time is over or we are in the air.
-			if ( player->m_Local.m_flDucktime <= 0.0f || bInAir )
-			{
-				FinishUnDuck();
-			}
-			else
-			{
-				// Calculate the eye offset.
-				float flDuckFraction = SimpleSpline( ( player->m_Local.m_flDucktime / TIME_TO_UNDUCK_MS ) );
-				SetDuckedEyeOffset( flDuckFraction );
-			}
-		}
-	}
-	else
-	{
-		// Under something where we cannot unduck - rest.
-		if ( player->m_Local.m_flDucktime != TIME_TO_UNDUCK_MS )
-		{
-			player->m_Local.m_flDucktime = TIME_TO_UNDUCK_MS;
-			player->m_Local.m_bDucked = true;
-			player->m_Local.m_bDucking = false;
-			player->AddFlag( FL_DUCKING );
-
-			// Reset the eye offset.
-			SetDuckedEyeOffset( 1.0f );
-		}
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFGameMovement::TestDuck(  )
-{
-
-	// Handle buttons.
-	int nButtonsChanged	= ( mv->m_nOldButtons ^ mv->m_nButtons );
-	int nButtonsPressed	= nButtonsChanged & mv->m_nButtons;
-	int nButtonsReleased = nButtonsChanged & mv->m_nOldButtons;
-	if ( mv->m_nButtons & IN_DUCK )
-	{
-		mv->m_nOldButtons |= IN_DUCK;
-	}
-	else
-	{
-		mv->m_nOldButtons &= ~IN_DUCK;
-	}
-
-	// Handle death.
-	if ( IsDead() )
-		return;
-	// Slow down ducked players.
-	HandleDuckingSpeedCrop();
-
-	// In some ducked state - button press to duck, duck transitions, or fully ducked.
-	bool bInDuck = ( player->GetFlags() & FL_DUCKING ) ? true : false;
-	if ( ( mv->m_nButtons & IN_DUCK ) || player->m_Local.m_bDucking || bInDuck )
-	{
-		// Duck State
-		if ( ( mv->m_nButtons & IN_DUCK ) )
-		{
-			HandleDuck( nButtonsPressed );
-		}
-		// Unduck State.
-		else
-		{
-			HandleUnDuck( nButtonsReleased );
-		}
-	}
-}
-#endif
 
 
 //-----------------------------------------------------------------------------
@@ -3270,15 +3035,6 @@ void CTFGameMovement::OnDuck( int nButtonsPressed )
 
 	// XBOX SERVER ONLY
 #if !defined(CLIENT_DLL)
-	if ( IsX360() && nButtonsPressed & IN_DUCK )
-	{
-		// Hinting logic
-		if ( player->GetToggledDuckState() && player->m_nNumCrouches < NUM_CROUCH_HINTS )
-		{
-			UTIL_HudHintText( player, "#Valve_Hint_Crouch" );
-			player->m_nNumCrouches++;
-		}
-	}
 #endif
 
 	// Have the duck button pressed, but the player currently isn't in the duck position.

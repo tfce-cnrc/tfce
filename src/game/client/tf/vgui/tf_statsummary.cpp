@@ -437,17 +437,6 @@ void CTFStatsSummaryPanel::ApplySchemeSettings(vgui::IScheme *pScheme)
 //-----------------------------------------------------------------------------
 void CTFStatsSummaryPanel::OnKeyCodePressed( KeyCode code )
 {
-	if ( IsX360() )
-	{
-		if ( code == KEY_XBUTTON_A || code == STEAMCONTROLLER_A )
-		{
-			OnCommand(  "nexttip" )	;
-		}
-		else if ( code == KEY_XBUTTON_B || code == STEAMCONTROLLER_B )
-		{
-			OnCommand( "vguicancel" );
-		}
-	}
 }
 
 //-----------------------------------------------------------------------------
@@ -1048,33 +1037,30 @@ void CTFStatsSummaryPanel::UpdateControls()
 	m_pTipText->SetVisible( bShowPlayerData );
 	m_pTipImage->SetVisible( bShowPlayerData );
 
-	if ( !IsX360() )
+	if ( !m_bInteractive )
 	{
-		if ( !m_bInteractive )
+		char szTemp[128];
+
+		// update our non-interactive headers to match the current combo box selections
+		Label *pLabel = dynamic_cast<Label *>( m_pNonInteractiveHeaders->FindChildByName( "BarChartLabelA" ) );
+		if ( pLabel && m_pBarChartComboBoxA )
 		{
-			char szTemp[128];
+			m_pBarChartComboBoxA->GetItemText( m_pBarChartComboBoxA->GetActiveItem(), szTemp, sizeof( szTemp ) );
+			pLabel->SetText( szTemp );
+		}
 
-			// update our non-interactive headers to match the current combo box selections
-			Label *pLabel = dynamic_cast<Label *>( m_pNonInteractiveHeaders->FindChildByName( "BarChartLabelA" ) );
-			if ( pLabel && m_pBarChartComboBoxA )
-			{
-				m_pBarChartComboBoxA->GetItemText( m_pBarChartComboBoxA->GetActiveItem(), szTemp, sizeof( szTemp ) );
-				pLabel->SetText( szTemp );
-			}
+		pLabel = dynamic_cast<Label *>( m_pNonInteractiveHeaders->FindChildByName( "BarChartLabelB" ) );
+		if ( pLabel && m_pBarChartComboBoxB )
+		{
+			m_pBarChartComboBoxB->GetItemText( m_pBarChartComboBoxB->GetActiveItem(), szTemp, sizeof( szTemp ) );
+			pLabel->SetText( szTemp );
+		}
 
-			pLabel = dynamic_cast<Label *>( m_pNonInteractiveHeaders->FindChildByName( "BarChartLabelB" ) );
-			if ( pLabel && m_pBarChartComboBoxB )
-			{
-				m_pBarChartComboBoxB->GetItemText( m_pBarChartComboBoxB->GetActiveItem(), szTemp, sizeof( szTemp ) );
-				pLabel->SetText( szTemp );
-			}
-
-			pLabel = dynamic_cast<Label *>( m_pNonInteractiveHeaders->FindChildByName( "OverallRecordLabel" ) );
-			if ( pLabel && m_pClassComboBox )
-			{
-				m_pClassComboBox->GetItemText( m_pClassComboBox->GetActiveItem(), szTemp, sizeof( szTemp ) );
-				pLabel->SetText( szTemp );
-			}
+		pLabel = dynamic_cast<Label *>( m_pNonInteractiveHeaders->FindChildByName( "OverallRecordLabel" ) );
+		if ( pLabel && m_pClassComboBox )
+		{
+			m_pClassComboBox->GetItemText( m_pClassComboBox->GetActiveItem(), szTemp, sizeof( szTemp ) );
+			pLabel->SetText( szTemp );
 		}
 	}
 

@@ -236,20 +236,3 @@ void CCriticalPanel::OnThink()
 	}
 }
 
-#if 0
-//-----------------------------------------------------------------------------
-// Purpose: 
-// Input  : 
-//-----------------------------------------------------------------------------
-void CCriticalPanel::Paint() 
-{
-	if ( cl_showcrit.GetInt() )
-	{
-		unsigned char ucColor[3];
-		GetCritColor( m_CritData.m_flCurrent, ucColor );
-		g_pMatSystemSurface->DrawColoredText( m_hFont, 0, 2, ucColor[0], ucColor[1], ucColor[2], 255, 
-			"%2.2f (Avg:%2.2f, Low:%2.2f, High:%2.2f)", 
-			m_CritData.m_flCurrent, m_CritData.m_flAverage, m_CritData.m_flLow, m_CritData.m_flHigh );
-	}
-}
-#endif

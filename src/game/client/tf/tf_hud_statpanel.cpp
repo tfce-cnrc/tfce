@@ -526,11 +526,6 @@ void CTFStatPanel::WriteStats( void )
 
 	CleanupDMX( pPlayerStats );
 
-	if ( IsX360() )
-	{
-		xboxsystem->FinishContainerWrites();
-	}
-
 	m_bStatsChanged = false;
 }
 

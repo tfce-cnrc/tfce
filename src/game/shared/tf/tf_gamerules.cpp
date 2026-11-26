@@ -506,7 +506,7 @@ bool IsCustomGameMode()
 // This version can be used outside of gameplay, ie., for matchmaking
 bool TF_IsHolidayActive( /*EHoliday*/ int eHoliday )
 {
-	if ( IsX360() || tf_force_holidays_off.GetBool() )
+	if ( tf_force_holidays_off.GetBool() )
 		return false;
 
 	if ( BIsCvarIndicatingHolidayIsActive( tf_forced_holiday.GetInt(), eHoliday ) )
@@ -544,7 +544,7 @@ bool TF_IsHolidayActive( /*EHoliday*/ int eHoliday )
 
 ConVar hide_server( "hide_server", "0", FCVAR_GAMEDLL, "Whether the server should be hidden from the master server" );
 
-ConVar mp_waitingforplayers_time( "mp_waitingforplayers_time", (IsX360()?"15":"30"), FCVAR_GAMEDLL | WAITING_FOR_PLAYERS_FLAGS, "WaitingForPlayers time length in seconds" );
+ConVar mp_waitingforplayers_time( "mp_waitingforplayers_time", "30", FCVAR_GAMEDLL | WAITING_FOR_PLAYERS_FLAGS, "WaitingForPlayers time length in seconds" );
 
 ConVar tf_gamemode_arena ( "tf_gamemode_arena", "0", FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DEVELOPMENTONLY );
 ConVar tf_gamemode_cp ( "tf_gamemode_cp", "0", FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DEVELOPMENTONLY );
@@ -13748,9 +13748,6 @@ int	CTFGameRules::CalcPlayerSupportScore( RoundStats_t *pRoundStats, int iPlayer
 //-----------------------------------------------------------------------------
 bool CTFGameRules::IsBirthday( void ) const
 {
-	if ( IsX360() )
-		return false;
-
 	return tf_birthday.GetBool() || IsHolidayActive( kHoliday_TFBirthday );
 }
 
@@ -15617,63 +15614,60 @@ const char *GetMapType( const char *mapName )
 		return pMetadata->GetGameType();
 	}
 
-	if ( !IsX360() )
+	// we haven't found a "friendly" map name, so let's just clean up what we have
+	if ( !Q_strnicmp( mapName, "cp_", 3 ) )
 	{
-		// we haven't found a "friendly" map name, so let's just clean up what we have
-		if ( !Q_strnicmp( mapName, "cp_", 3 ) )
+		return "#Gametype_CP";
+	}
+	else if ( !Q_strnicmp( mapName, "tc_", 3 ) )
+	{
+		return "#TF_TerritoryControl";
+	}
+	else if ( !Q_strnicmp( mapName, "pl_", 3 ) ) 
+	{
+		return "#Gametype_Escort";
+	}
+	else if ( !Q_strnicmp( mapName, "plr_", 4 ) ) 
+	{
+		return "#Gametype_EscortRace";
+	}
+	else if ( !Q_strnicmp( mapName, "ad_", 3 ) )
+	{
+		return "#TF_AttackDefend";
+	}
+	else if ( !Q_strnicmp( mapName, "ctf_", 4 ) )
+	{
+		return "#Gametype_CTF";
+	}
+	else if ( !Q_strnicmp( mapName, "koth_", 5 ) )
+	{
+		return "#Gametype_Koth";
+	}
+	else if ( !Q_strnicmp( mapName, "arena_", 6 ) )
+	{
+		return "#Gametype_Arena";
+	}
+	else if ( !Q_strnicmp( mapName, "sd_", 3 ) )
+	{
+		return "#Gametype_SD";
+	}
+	else if ( !Q_strnicmp( mapName, "mvm_", 4 ) )
+	{
+		return "#Gametype_MVM";
+	}
+	else if ( !Q_strnicmp( mapName, "rd_", 3 ) )
+	{
+		return "#Gametype_RobotDestruction";
+	}
+	else if ( !Q_strnicmp( mapName, "pd_", 3 ) )
+	{
+		return "#Gametype_PlayerDestruction";
+	}
+	else
+	{
+		if ( TFGameRules() )
 		{
-			return "#Gametype_CP";
-		}
-		else if ( !Q_strnicmp( mapName, "tc_", 3 ) )
-		{
-			return "#TF_TerritoryControl";
-		}
-		else if ( !Q_strnicmp( mapName, "pl_", 3 ) ) 
-		{
-			return "#Gametype_Escort";
-		}
-		else if ( !Q_strnicmp( mapName, "plr_", 4 ) ) 
-		{
-			return "#Gametype_EscortRace";
-		}
-		else if ( !Q_strnicmp( mapName, "ad_", 3 ) )
-		{
-			return "#TF_AttackDefend";
-		}
-		else if ( !Q_strnicmp( mapName, "ctf_", 4 ) )
-		{
-			return "#Gametype_CTF";
-		}
-		else if ( !Q_strnicmp( mapName, "koth_", 5 ) )
-		{
-			return "#Gametype_Koth";
-		}
-		else if ( !Q_strnicmp( mapName, "arena_", 6 ) )
-		{
-			return "#Gametype_Arena";
-		}
-		else if ( !Q_strnicmp( mapName, "sd_", 3 ) )
-		{
-			return "#Gametype_SD";
-		}
-		else if ( !Q_strnicmp( mapName, "mvm_", 4 ) )
-		{
-			return "#Gametype_MVM";
-		}
-		else if ( !Q_strnicmp( mapName, "rd_", 3 ) )
-		{
-			return "#Gametype_RobotDestruction";
-		}
-		else if ( !Q_strnicmp( mapName, "pd_", 3 ) )
-		{
-			return "#Gametype_PlayerDestruction";
-		}
-		else
-		{
-			if ( TFGameRules() )
-			{
-				return TFGameRules()->GetGameTypeName();
-			}
+			return TFGameRules()->GetGameTypeName();
 		}
 	}
 

@@ -249,7 +249,7 @@ CHudElement::CHudElement( const char *pElementName )
 	m_bIsParentedToClientDLLRootPanel = false;
 
 	// Make this for all hud elements, but when its a bit safer
-#if defined( TF_CLIENT_DLL ) || defined( DOD_DLL )
+#if defined( TF_CLIENT_DLL )
 	RegisterForRenderGroup( "global" );
 #endif
 }
@@ -572,14 +572,6 @@ CHud::~CHud()
 void CHudTexture::Precache( void )
 {
 	// costly function, used selectively on specific hud elements to get font pages built out at load time
-	if ( IsX360() && bRenderUsingFont && !bPrecached && hFont != vgui::INVALID_FONT )
-	{
-		wchar_t wideChars[2];
-		wideChars[0] = (wchar_t)cCharacterInFont;
-		wideChars[1] = 0;
-		vgui::surface()->PrecacheFontCharacters( hFont, wideChars );
-		bPrecached = true;
-	}
 }
 
 void CHudTexture::DrawSelf( int x, int y, const Color& clr ) const

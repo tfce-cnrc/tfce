@@ -317,12 +317,6 @@ void CTFSteamStats::FireGameEvent( IGameEvent *event )
 //-----------------------------------------------------------------------------
 void CTFSteamStats::UploadStats()
 {
-	if ( IsX360() )
-	{
-		ReportLiveStats();
-		return;
-	}
-
 	// Only upload if Steam is running & the achievement manager exists.
 	if ( !steamapicontext->SteamUserStats() )
 		return; 

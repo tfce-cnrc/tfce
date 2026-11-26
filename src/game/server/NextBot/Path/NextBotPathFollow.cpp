@@ -1249,21 +1249,6 @@ bool PathFollower::Climbing( INextBot *bot, const Path::Segment *goal, const Vec
 
 
 	// can't do this - we have to find the ledge to deal with breakable railings
-#if 0
-	// If our path requires a climb, do the climb.
-	// This solves some issues where there are several possible climbable ledges at a given
-	// location, and we need to know which ledge to climb - just use the preplanned path's choice.
-	const Segment *ledge = NextSegment( m_goal );
-	if ( m_goal->type == CLIMB_UP && ledge )
-	{
-		const float startClimbRange = body->GetHullWidth();
-		if ( ( m_goal->pos - mover->GetFeet() ).IsLengthLessThan( startClimbRange ) )
-		{
-			mover->ClimbUpToLedge( ledge->pos, climbDirection );
-			return true;
-		}
-	}
-#endif 
 
 
 	

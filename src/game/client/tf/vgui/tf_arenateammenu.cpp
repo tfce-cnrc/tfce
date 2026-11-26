@@ -155,16 +155,6 @@ void CTFArenaTeamMenu::ShowPanel( bool bShow )
 	else
 	{
 		SetVisible( false );
-
-		if ( IsConsole() )
-		{
-			// Close the door behind us
-			CTFArenaTeamMenu *pButton = dynamic_cast< CTFArenaTeamMenu *> ( GetFocusNavGroup().GetCurrentFocus() );
-			if ( pButton )
-			{
-				pButton->OnCursorExited();
-			}
-		}
 	}
 }
 

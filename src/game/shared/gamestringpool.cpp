@@ -133,7 +133,7 @@ void PurgeDeferredPooledStrings()
 	g_GameStringPool.PurgeDeferredDeleteList();
 }
 
-#if !defined(CLIENT_DLL) && !defined( GC )
+#if !defined(CLIENT_DLL)
 //------------------------------------------------------------------------------
 // Purpose: 
 //------------------------------------------------------------------------------

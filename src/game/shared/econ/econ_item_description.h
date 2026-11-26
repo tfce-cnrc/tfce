@@ -9,7 +9,7 @@
 
 #include "localization_provider.h"		// needed for locchar_t type
 
-#if defined( TF_DLL ) || defined( TF_CLIENT_DLL ) || defined( TF_GC_DLL )
+#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 	#define PROJECT_TF
 #endif
 
@@ -89,7 +89,7 @@ protected:
 // This will be defined as either 1 or 0 depending on which project we're in. We test its value explicitly
 // rather than just checking defined() because otherwise failing to include this header file will silently
 // result in it appearing to be undefined.
-#define BUILD_ITEM_NAME_AND_DESC (defined( CLIENT_DLL ) || defined( GC_DLL ))
+#define BUILD_ITEM_NAME_AND_DESC defined( CLIENT_DLL )
 
 #if BUILD_ITEM_NAME_AND_DESC
 //-----------------------------------------------------------------------------

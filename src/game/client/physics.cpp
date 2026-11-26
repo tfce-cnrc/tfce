@@ -150,11 +150,6 @@ bool PhysicsDLLInit( CreateInterfaceFn physicsFactory )
 		return false;
 	}
 
-	if ( IsX360() )
-	{
-		// Reduce timescale to save perf on 360
-		cl_phys_timescale.SetValue(0.9f);
-	}
 	PhysParseSurfaceData( physprops, filesystem );
 	return true;
 }
@@ -253,12 +248,6 @@ int CCollisionEvent::ShouldCollide_2( IPhysicsObject *pObj0, IPhysicsObject *pOb
 	if ( g_EntityCollisionHash->IsObjectPairInHash( pObj0, pObj1 ) )
 		return 0;
 
-#if 0
-	int solid0 = pEntity0->GetSolid();
-	int solid1 = pEntity1->GetSolid();
-	int nSolidFlags0 = pEntity0->GetSolidFlags();
-	int nSolidFlags1 = pEntity1->GetSolidFlags();
-#endif
 
 	int movetype0 = pEntity0->GetMoveType();
 	int movetype1 = pEntity1->GetMoveType();

@@ -141,7 +141,6 @@ class CUtlMemoryPool;
 class CEffectMaterial;
 class CParticleSimulateIterator;
 class CParticleRenderIterator;
-class IThreadPool;
 class CParticleSystemDefinition;
 class CParticleMgr;
 class CNewParticleEffect;
@@ -764,7 +763,6 @@ private:
 
 	int m_nToolParticleEffectId;
 
-	IThreadPool *m_pThreadPool[2];
 };
 
 inline int CParticleMgr::AllocateToolParticleEffectId()

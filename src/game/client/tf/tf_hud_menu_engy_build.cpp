@@ -149,7 +149,7 @@ CHudMenuEngyBuild::CHudMenuEngyBuild( const char *pElementName )
 void CHudMenuEngyBuild::ApplySchemeSettings( IScheme *pScheme )
 {
 	bool bSteamController = ::input->IsSteamControllerActive();
-	bool b360Style = ( bSteamController || IsConsole() || tf_build_menu_controller_mode.GetBool() );
+	bool b360Style = ( bSteamController || tf_build_menu_controller_mode.GetBool() );
 
 	// load control settings...
 
@@ -305,7 +305,7 @@ int	CHudMenuEngyBuild::HudElementKeyInput( int down, ButtonCode_t keynum, const 
 		return 1;
 	}
 
-	bool bController = ( IsConsole() || ( keynum >= JOYSTICK_FIRST ) );
+	bool bController = ( keynum >= JOYSTICK_FIRST );
 
 	if ( bController )
 	{
@@ -591,7 +591,7 @@ void CHudMenuEngyBuild::SetVisible( bool state )
 		// close the weapon selection menu
 		engine->ClientCmd( "cancelselect" );
 
-		bool bConsoleMode = ( IsConsole() || tf_build_menu_controller_mode.GetBool() );
+		bool bConsoleMode = tf_build_menu_controller_mode.GetBool();
 
 		if ( bConsoleMode != m_bInConsoleMode )
 		{

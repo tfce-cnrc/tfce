@@ -615,38 +615,6 @@ void CReplayRenderer::SetupDOFMatrixSkewView( const Vector &pos, const QAngle &a
 		viewSetup.origin = vPosition;
 	}
 
-#if 0
-	if ( IsDepthOfFieldEnabled() || m_bForceCheapDoF )											// DoF (independent of AA jitter)
-	{
-		// Try to match the amount of blurriness from legacy fulcrum method
-		const float flDoFHack = 0.0008f;
-		Vector2D vDoFJitter = DepthOfFieldJitter( nSample ) * pCamera->GetAperture() * flDoFHack;
-
-		float fov43 = pCamera->GetFOVx();
-		float fHalfAngleRadians43 = DEG2RAD( 0.5f * fov43 );
-		float t = tan( fHalfAngleRadians43 ) * (viewSetup.m_flAspectRatio / ( 4.0f / 3.0f ));
-
-		float flZFocalWidth = t * pCamera->GetFocalDistance() * 2.0f;									// Width of Viewport at Focal plane
-		Vector2D vFocalZJitter = vDoFJitter * flZFocalWidth;
-
-		viewSetup.m_flOffCenterBottom += vDoFJitter.y;
-		viewSetup.m_flOffCenterTop    += vDoFJitter.y;
-		viewSetup.m_flOffCenterLeft   += vDoFJitter.x;
-		viewSetup.m_flOffCenterRight  += vDoFJitter.x;
-
-		viewSetup.origin = vPosition + vViewLeft * vFocalZJitter.x - vViewUp * vFocalZJitter.y * (1.0f / viewSetup.m_flAspectRatio);
-
-		if ( !m_bForceCheapDoF )
-		{
-			Vector2D vAAJitter = g_vJitterTable32[nSample % 32];										// Jitter in addition to DoF offset
-			const float fHalfPixelRadius = 0.6f;
-			viewSetup.m_flOffCenterBottom += (vAAJitter.y / (float) viewSetup.height) * fHalfPixelRadius;
-			viewSetup.m_flOffCenterTop    += (vAAJitter.y / (float) viewSetup.height) * fHalfPixelRadius;
-			viewSetup.m_flOffCenterLeft   += (vAAJitter.x / (float) viewSetup.width)  * fHalfPixelRadius;
-			viewSetup.m_flOffCenterRight  += (vAAJitter.x / (float) viewSetup.width)  * fHalfPixelRadius;
-		}
-	}
-#endif
 
 	MatrixAngles( matViewMatrix, viewSetup.angles );
 }

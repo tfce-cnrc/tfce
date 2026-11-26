@@ -171,34 +171,6 @@ bool CPhysicsHook::Init( void )
 
 
 // a little debug wrapper to help fix bugs when entity pointers get trashed
-#if 0
-struct physcheck_t
-{
-	IPhysicsObject *pPhys;
-	char			string[512];
-};
-
-CUtlVector< physcheck_t > physCheck;
-
-void PhysCheckAdd( IPhysicsObject *pPhys, const char *pString )
-{
-	physcheck_t tmp;
-	tmp.pPhys = pPhys;
-	Q_strncpy( tmp.string, pString ,sizeof(tmp.string));
-	physCheck.AddToTail( tmp );
-}
-
-const char *PhysCheck( IPhysicsObject *pPhys )
-{
-	for ( int i = 0; i < physCheck.Size(); i++ )
-	{
-		if ( physCheck[i].pPhys == pPhys )
-			return physCheck[i].string;
-	}
-
-	return "unknown";
-}
-#endif
 
 void CPhysicsHook::LevelInitPreEntity() 
 {
@@ -2099,20 +2071,6 @@ void CCollisionEvent::UpdateDamageEvents( void )
 		int iEntBits = event.pEntity->IsAlive() ? 0x0001 : 0;
 		iEntBits |= event.pEntity->IsMarkedForDeletion() ? 0x0002 : 0;
 		iEntBits |= (event.pEntity->GetSolidFlags() & FSOLID_NOT_SOLID) ? 0x0004 : 0;
-#if 0
-		// Go ahead and compute the current static stress when hit by a large object (with a force high enough to do damage).  
-		// That way you die from the impact rather than the stress of the object resting on you whenever possible. 
-		// This makes the damage effects cleaner.
-		if ( event.pInflictorPhysics && event.pInflictorPhysics->GetMass() > VPHYSICS_LARGE_OBJECT_MASS )
-		{
-			CBaseCombatCharacter *pCombat = event.pEntity->MyCombatCharacterPointer();
-			if ( pCombat )
-			{
-				vphysics_objectstress_t stressOut;
-				event.info.AddDamage( pCombat->CalculatePhysicsStressDamage( &stressOut, pCombat->VPhysicsGetObject() ) );
-			}
-		}
-#endif
 
 		event.pEntity->TakeDamage( event.info );
 		int iEntBits2 = event.pEntity->IsAlive() ? 0x0001 : 0;
@@ -2789,53 +2747,4 @@ void DebugDrawContactPoints(IPhysicsObject *pPhysics)
 
 
 
-#if 0
-
-#include "filesystem.h"
-//-----------------------------------------------------------------------------
-// Purpose: This will append a collide to a glview file.  Then you can view the 
-//			collisionmodels with glview.
-// Input  : *pCollide - collision model
-//			&origin - position of the instance of this model
-//			&angles - orientation of instance
-//			*pFilename - output text file
-//-----------------------------------------------------------------------------
-// examples:
-// world:
-//	DumpCollideToGlView( pWorldCollide->solids[0], vec3_origin, vec3_origin, "jaycollide.txt" );
-// static_prop:
-//	DumpCollideToGlView( info.m_pCollide->solids[0], info.m_Origin, info.m_Angles, "jaycollide.txt" );
-//
-//-----------------------------------------------------------------------------
-void DumpCollideToGlView( CPhysCollide *pCollide, const Vector &origin, const QAngle &angles, const char *pFilename )
-{
-	if ( !pCollide )
-		return;
-
-	printf("Writing %s...\n", pFilename );
-	Vector *outVerts;
-	int vertCount = physcollision->CreateDebugMesh( pCollide, &outVerts );
-	FileHandle_t fp = filesystem->Open( pFilename, "ab" );
-	int triCount = vertCount / 3;
-	int vert = 0;
-	VMatrix tmp = SetupMatrixOrgAngles( origin, angles );
-	int i;
-	for ( i = 0; i < vertCount; i++ )
-	{
-		outVerts[i] = tmp.VMul4x3( outVerts[i] );
-	}
-	for ( i = 0; i < triCount; i++ )
-	{
-		filesystem->FPrintf( fp, "3\n" );
-		filesystem->FPrintf( fp, "%6.3f %6.3f %6.3f 1 0 0\n", outVerts[vert].x, outVerts[vert].y, outVerts[vert].z );
-		vert++;
-		filesystem->FPrintf( fp, "%6.3f %6.3f %6.3f 0 1 0\n", outVerts[vert].x, outVerts[vert].y, outVerts[vert].z );
-		vert++;
-		filesystem->FPrintf( fp, "%6.3f %6.3f %6.3f 0 0 1\n", outVerts[vert].x, outVerts[vert].y, outVerts[vert].z );
-		vert++;
-	}
-	filesystem->Close( fp );
-	physcollision->DestroyDebugMesh( vertCount, outVerts );
-}
-#endif
 

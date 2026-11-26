@@ -409,7 +409,7 @@ const char *EconHolidays_GetActiveHolidayString()
 	return NULL;
 }
 
-#if defined(TF_CLIENT_DLL) || defined(TF_DLL) || defined(TF_GC_DLL)
+#if defined(TF_CLIENT_DLL) || defined(TF_DLL)
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
@@ -417,4 +417,4 @@ RTime32 EconHolidays_TerribleHack_GetHalloweenEndData()
 {
 	return g_Holiday_Halloween.GetEndRTime();
 }
-#endif // defined(TF_CLIENT_DLL) || defined(TF_DLL) || defined(TF_GC_DLL)
+#endif // defined(TF_CLIENT_DLL) || defined(TF_DLL)

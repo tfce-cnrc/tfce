@@ -259,7 +259,7 @@ void TFViewport::ApplySchemeSettings( vgui::IScheme *pScheme )
 	SetPaintBackgroundEnabled( false );
 
 	// Precache some font characters for the 360
- 	if ( IsX360() || CommandLine()->CheckParm( "-precachefontchars" ) || CommandLine()->CheckParm( "-precachefontintlchars" ) )
+ 	if ( CommandLine()->CheckParm( "-precachefontchars" ) || CommandLine()->CheckParm( "-precachefontintlchars" ) )
  	{
  		const wchar_t *pAllChars = L"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,.!:";
  		const wchar_t *pNumbers = L"0123456789";
@@ -388,11 +388,6 @@ void TFViewport::CreateDefaultPanels( void )
 int TFViewport::GetDeathMessageStartHeight( void )
 {
 	int y = YRES(2);
-
-	if ( IsX360() )
-	{
-		y = YRES(36);
-	}
 
 	if ( g_pSpectatorGUI && g_pSpectatorGUI->IsVisible() )
 	{
