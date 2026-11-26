@@ -71,6 +71,7 @@ static const char *GetDefaultMeterTextForLoadoutPosition( int iLoadout )
 
 
 extern ConVar tf_rocketpack_cost;
+extern ConVar tf_killstreaks_universal;
 
 
 using namespace vgui;
@@ -724,6 +725,9 @@ bool CHudItemEffectMeter_Weapon<CTFWeaponBase>::IsEnabled( void )
 
 	if ( pTFPlayer )
 	{
+		if ( tf_killstreaks_universal.GetBool() )
+			return true;
+
 		int iKillStreak = 0;
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pTFPlayer, iKillStreak, killstreak_tier );
 		return iKillStreak != 0;
