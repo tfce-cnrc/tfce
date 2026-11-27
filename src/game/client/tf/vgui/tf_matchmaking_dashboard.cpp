@@ -23,6 +23,7 @@
 #include "tf_matchmaking_dashboard_parent_manager.h"
 #include "tf_matchmaking_dashboard_side_panel.h"
 #include "tf_matchmaking_dashboard_explanations.h"
+#include "tf_server_browser.h"
 
 using namespace vgui;
 
@@ -488,8 +489,7 @@ void CTFMatchmakingDashboard::OnPlayTraining()
 void CTFMatchmakingDashboard::OnPlayCommunity()
 {
 	ClearAllStacks();
-	// Just call the command directly
-	engine->ClientCmd_Unrestricted( "gamemenucommand openserverbrowser" );
+	TFServerBrowser_Open();
 }
 
 void CTFMatchmakingDashboard::OnCreateServer()

@@ -41,6 +41,7 @@
 
 #include "c_tf_gamestats.h"
 #include "tf_options_page.h"
+#include "tf_server_browser.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -1201,6 +1202,11 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 	else if ( !Q_stricmp( command, "OpenOptionsDialog" ) )
 	{
 		TFOptions_Open();
+		return;
+	}
+	else if ( !Q_stricmp( command, "OpenServerBrowser" ) )
+	{
+		TFServerBrowser_Open();
 		return;
 	}
 	else if ( !Q_stricmp( command, "noti_show" ) )
