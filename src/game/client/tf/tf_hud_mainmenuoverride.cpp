@@ -40,6 +40,7 @@
 
 
 #include "c_tf_gamestats.h"
+#include "tf_options_page.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -1194,7 +1195,13 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 	}
 	else if ( !Q_stricmp( command, "opentf2options" ) )
 	{
-		GetClientModeTFNormal()->GameUI()->SendMainMenuCommand( "engine opentf2options" );
+		TFOptions_Open( "advanced" );
+		return;
+	}
+	else if ( !Q_stricmp( command, "OpenOptionsDialog" ) )
+	{
+		TFOptions_Open();
+		return;
 	}
 	else if ( !Q_stricmp( command, "noti_show" ) )
 	{

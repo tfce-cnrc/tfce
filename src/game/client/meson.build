@@ -947,6 +947,10 @@ client_sources = files(
 	'tf/vgui/tf_classmenu.cpp',
 	'tf/vgui/tf_clientscoreboard.cpp',
 	'tf/vgui/tf_controls.cpp',
+	'tf/vgui/menus/tf_menu_page.cpp',
+	'tf/vgui/menus/tf_cvar_controls.cpp',
+	'tf/vgui/menus/tf_options_page.cpp',
+	'tf/vgui/menus/tf_options_advanced.cpp',
 	'tf/vgui/tf_friends_panel.cpp',
 	'tf/vgui/tf_mapinfomenu.cpp',
 	'tf/vgui/tf_playermodelpanel.cpp',
@@ -1093,7 +1097,7 @@ client_nopch_sources = files(
 
 client_inc = [
 	freetype_inc,
-	include_directories('tf', 'tf/vgui', '../shared/tf', '.', '../../common', '../../public', '../../public/tier0', '../../public/tier1'),
+	include_directories('tf', 'tf/vgui', 'tf/vgui/menus', '../shared/tf', '.', '../../common', '../../public', '../../public/tier0', '../../public/tier1'),
 	sdl2_inc,
 	proto_inc,
 	include_directories('../../thirdparty/protobuf-2.6.1/src', '../shared', 'game_controls', '../shared/econ', 'econ'),
