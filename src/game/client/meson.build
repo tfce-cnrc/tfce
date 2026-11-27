@@ -958,6 +958,7 @@ client_sources = files(
 	'tf/vgui/menus/tf_spray_import.cpp',
 	'tf/vgui/menus/tf_server_browser.cpp',
 	'tf/vgui/menus/tf_server_dialogs.cpp',
+	'tf/vgui/menus/tf_create_server.cpp',
 	'tf/vgui/tf_friends_panel.cpp',
 	'tf/vgui/tf_mapinfomenu.cpp',
 	'tf/vgui/tf_playermodelpanel.cpp',

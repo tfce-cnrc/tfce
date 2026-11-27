@@ -24,6 +24,7 @@
 #include "tf_matchmaking_dashboard_side_panel.h"
 #include "tf_matchmaking_dashboard_explanations.h"
 #include "tf_server_browser.h"
+#include "tf_create_server.h"
 
 using namespace vgui;
 
@@ -495,8 +496,7 @@ void CTFMatchmakingDashboard::OnPlayCommunity()
 void CTFMatchmakingDashboard::OnCreateServer()
 {
 	ClearAllStacks();
-	// Just call the command directly
-	engine->ClientCmd_Unrestricted( "gamemenucommand OpenCreateMultiplayerGameDialog" );
+	TFCreateServer_Open();
 }
 
 void CTFMatchmakingDashboard::OnCloseSideStack( KeyValues* pParams )
