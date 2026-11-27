@@ -951,6 +951,7 @@ client_sources = files(
 	'tf/vgui/menus/tf_cvar_controls.cpp',
 	'tf/vgui/menus/tf_options_page.cpp',
 	'tf/vgui/menus/tf_options_advanced.cpp',
+	'tf/vgui/menus/tf_script_options.cpp',
 	'tf/vgui/menus/tf_options_tabs.cpp',
 	'tf/vgui/menus/tf_options_keyboard.cpp',
 	'tf/vgui/menus/tf_options_video.cpp',

@@ -8,50 +8,25 @@
 #pragma once
 #endif
 
-#include <vgui_controls/PropertyPage.h>
-#include "GameUI/scriptobject.h"
+#include "tf_script_options.h"
 
-class CTFTextToolTip;
-
-namespace vgui
+class CTFOptionsSubAdvanced : public CTFScriptOptionsTab
 {
-	class PanelListPanel;
-}
-
-class CTFOptionsSubAdvanced : public vgui::PropertyPage
-{
-	DECLARE_CLASS_SIMPLE( CTFOptionsSubAdvanced, vgui::PropertyPage );
+	DECLARE_CLASS_SIMPLE( CTFOptionsSubAdvanced, CTFScriptOptionsTab );
 
 public:
 	CTFOptionsSubAdvanced( vgui::Panel *pParent );
 	~CTFOptionsSubAdvanced();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
 	virtual void	OnResetData() OVERRIDE;
 	virtual void	OnApplyChanges() OVERRIDE;
 	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
 
+protected:
+	virtual void	OnCreatingControls() OVERRIDE;
+
 private:
-	void			CreateControls();
-	void			DestroyControls();
-	void			GatherCurrentValues();
-	void			SaveValues();
-
-	MESSAGE_FUNC( OnControlModified, "ControlModified" );
-	MESSAGE_FUNC_PTR( OnCheckButtonChecked, "CheckButtonChecked", panel ) { OnControlModified(); }
-	MESSAGE_FUNC_PTR( OnTextChanged, "TextChanged", panel ) { OnControlModified(); }
-
-	CInfoDescription		*m_pDescription;
-	mpcontrol_t				*m_pList;
-	vgui::PanelListPanel	*m_pListPanel;
-	CTFTextToolTip			*m_pToolTip;
-	vgui::EditablePanel		*m_pToolTipEmbeddedPanel;
-	bool					m_bCreatingControls;
-
-	CPanelAnimationVarAliasType( int, m_iControlW, "control_w", "0", "proportional_int" );
-	CPanelAnimationVarAliasType( int, m_iControlH, "control_h", "0", "proportional_int" );
-	CPanelAnimationVarAliasType( int, m_iSliderW, "slider_w", "0", "proportional_int" );
-	CPanelAnimationVarAliasType( int, m_iSliderH, "slider_h", "0", "proportional_int" );
+	CInfoDescription	*m_pDescription;
 };
 
 #endif // TF_OPTIONS_ADVANCED_H
