@@ -34,6 +34,8 @@ public:
 
 	void			SetCvar( const char *pszCvar, bool bInverted = false );
 	void			SetValues( float flOn, float flOff ) { m_flValueOn = flOn; m_flValueOff = flOff; }
+	// Sets the state the control is compared against, without reporting a change
+	void			SetInitialState( bool bState );
 
 	void			Reset();
 	void			ApplyChanges();
@@ -66,6 +68,8 @@ public:
 	void			SetCvar( const char *pszCvar ) { m_strCvar = pszCvar; }
 	void			AddValue( const char *pszLabel, const char *pszValue );
 	void			ClearValues();
+	// Selects a row and treats it as unmodified, without reporting a change
+	void			SetInitialRow( int nRow );
 
 	void			Reset();
 	void			ApplyChanges();
@@ -83,7 +87,6 @@ private:
 	CUtlString				m_strCvar;
 	CUtlVector< CUtlString >	m_vecValues;
 	int						m_nStartRow;
-	bool					m_bResetting;
 };
 
 //-----------------------------------------------------------------------------
@@ -140,14 +143,33 @@ public:
 	virtual void	OnResetData() OVERRIDE;
 	virtual void	OnApplyChanges() OVERRIDE;
 
+	// The page was closed without keeping changes. Sliders write their cvar as
+	// soon as a drag ends, so their values from when the page opened are put
+	// back here.
+	virtual void	OnPageCancel();
+
 protected:
 	// Tells the page a setting changed
 	void			NotifyModified();
 
+	// Shows each slider's value in a sibling label named "<slider>Value"
+	void			UpdateSliderValueLabels();
+
+	virtual void	OnSliderMoved( vgui::Panel *pSlider ) { UpdateSliderValueLabels(); }
+
 	MESSAGE_FUNC( OnControlModified, "ControlModified" );
+	MESSAGE_FUNC_PTR( OnSliderMovedMessage, "SliderMoved", panel ) { OnSliderMoved( panel ); }
+	MESSAGE_FUNC( OnPageCancelMessage, "PageCancel" ) { OnPageCancel(); }
 
 private:
 	CUtlString		m_strResFile;
+
+	struct SSavedCvar
+	{
+		CUtlString	m_strName;
+		CUtlString	m_strValue;
+	};
+	CUtlVector< SSavedCvar >	m_vecSavedSliderCvars;
 };
 
 #endif // TF_CVAR_CONTROLS_H
