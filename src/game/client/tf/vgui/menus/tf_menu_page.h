@@ -45,6 +45,9 @@ public:
 	virtual void	FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
 
 protected:
+	// Tells every tab ("PageCancel") that its changes are being discarded
+	virtual void	OnCancel() OVERRIDE;
+
 	virtual const char *GetResFile() const = 0;
 
 	// Called after the page closes, whether changes were kept or not

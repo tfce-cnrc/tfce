@@ -173,6 +173,13 @@ void CTFMenuPage::OnKeyCodePressed( KeyCode code )
 //-----------------------------------------------------------------------------
 void CTFMenuPage::OnClose()
 {
+	// Let the visible tab stop anything it runs while shown (e.g. a mic test)
+	Panel *pActive = GetActivePage();
+	if ( pActive )
+	{
+		ivgui()->PostMessage( pActive->GetVPanel(), new KeyValues( "PageHide" ), GetPropertySheet()->GetVPanel() );
+	}
+
 	BaseClass::OnClose();
 	SetVisible( false );
 	OnPageClosed();
@@ -189,6 +196,24 @@ void CTFMenuPage::FireGameEvent( IGameEvent *pEvent )
 		// as backing out.
 		OnCancel();
 		Close();
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFMenuPage::OnCancel()
+{
+	BaseClass::OnCancel();
+
+	PropertySheet *pSheet = GetPropertySheet();
+	for ( int i = 0; i < pSheet->GetNumPages(); i++ )
+	{
+		Panel *pPage = pSheet->GetPage( i );
+		if ( pPage )
+		{
+			ivgui()->PostMessage( pPage->GetVPanel(), new KeyValues( "PageCancel" ), GetVPanel() );
+		}
 	}
 }
 
