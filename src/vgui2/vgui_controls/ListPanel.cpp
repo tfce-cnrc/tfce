@@ -1095,6 +1095,10 @@ void ListPanel::IndexItem(int itemID)
 	int maxCount = min(m_ColumnsHistory.Count(), newitem->m_SortedTreeIndexes.Count());
 	for (int i = 0; i < maxCount; i++)
 	{
+		// RemoveColumn leaves an invalid index behind in the history
+		if ( m_ColumnsHistory[i] == m_ColumnsData.InvalidIndex() )
+			continue;
+
 		IndexRBTree_t &rbtree = m_ColumnsData[m_ColumnsHistory[i]].m_SortedTree;
 		rbtree.RemoveAt(newitem->m_SortedTreeIndexes[i]);
 	}
@@ -1235,6 +1239,10 @@ void ListPanel::RemoveAll()
 	// remove all sort indexes
 	for (int i = 0; i < m_ColumnsHistory.Count(); i++)
 	{
+		// RemoveColumn leaves an invalid index behind in the history
+		if ( m_ColumnsHistory[i] == m_ColumnsData.InvalidIndex() )
+			continue;
+
 		m_ColumnsData[m_ColumnsHistory[i]].m_SortedTree.RemoveAll();
 	}
 
