@@ -29,7 +29,8 @@ CTFMenuPage::CTFMenuPage( const char *pszName ) : BaseClass( NULL, pszName )
 
 	SetMoveable( false );
 	SetSizeable( false );
-	SetTitleBarVisible( false );
+	// The title bar shows the page title. A layout can hide it with
+	// "settitlebarvisible" "0", but nothing can show it again once hidden.
 	SetMenuButtonVisible( false );
 	SetCloseButtonVisible( false );
 	SetMinimizeButtonVisible( false );
@@ -40,6 +41,7 @@ CTFMenuPage::CTFMenuPage( const char *pszName ) : BaseClass( NULL, pszName )
 	SetProportional( true );
 
 	m_pMenuApplyButton = NULL;
+	m_bLayoutLoaded = false;
 
 	ListenForGameEvent( "gameui_hidden" );
 }
@@ -76,6 +78,27 @@ void CTFMenuPage::PerformLayout()
 	}
 
 	BaseClass::PerformLayout();
+
+	// A scheme change (e.g. a new resolution) reloads every tab's layout,
+	// which shows them all
+	ShowOnlyActiveTab();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Hides every tab but the active one
+//-----------------------------------------------------------------------------
+void CTFMenuPage::ShowOnlyActiveTab()
+{
+	PropertySheet *pSheet = GetPropertySheet();
+	Panel *pActive = pSheet->GetActivePage();
+	for ( int i = 0; i < pSheet->GetNumPages(); i++ )
+	{
+		Panel *pPage = pSheet->GetPage( i );
+		if ( pPage )
+		{
+			pPage->SetVisible( pPage == pActive );
+		}
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -83,8 +106,14 @@ void CTFMenuPage::PerformLayout()
 //-----------------------------------------------------------------------------
 void CTFMenuPage::ShowPage()
 {
-	// Make sure the layout (and so every tab) exists before re-reading values
-	InvalidateLayout( true, true );
+	// Every tab must have loaded its layout before its values are re-read.
+	// Only force that once: re-applying a tab's layout makes it visible again.
+	if ( !m_bLayoutLoaded )
+	{
+		InvalidateLayout( true, true );
+		m_bLayoutLoaded = true;
+	}
+	ShowOnlyActiveTab();
 
 	ResetAllData();
 	SetMenuApplyEnabled( false );
@@ -108,8 +137,6 @@ void CTFMenuPage::ShowPage()
 //-----------------------------------------------------------------------------
 void CTFMenuPage::ShowPageAtTab( Panel *pTab )
 {
-	InvalidateLayout( true, true );
-
 	if ( pTab && GetActivePage() != pTab )
 	{
 		GetPropertySheet()->SetActivePage( pTab );

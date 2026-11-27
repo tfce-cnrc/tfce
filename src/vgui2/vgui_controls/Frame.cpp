@@ -1412,6 +1412,7 @@ bool Frame::IsSizeable()
 void Frame::GetClientArea(int &x, int &y, int &wide, int &tall)
 {
 	x = m_iClientInsetX;
+	y = 0;
 
 	GetSize(wide, tall);
 

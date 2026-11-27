@@ -56,9 +56,11 @@ protected:
 	MESSAGE_FUNC( OnApplyButtonEnable, "ApplyButtonEnable" );
 
 	void			SetMenuApplyEnabled( bool bEnabled );
+	void			ShowOnlyActiveTab();
 
 private:
 	CExButton		*m_pMenuApplyButton;
+	bool			m_bLayoutLoaded;
 };
 
 #endif // TF_MENU_PAGE_H
