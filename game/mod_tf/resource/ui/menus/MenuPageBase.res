@@ -50,8 +50,8 @@
 	{
 		"ControlName"	"EditablePanel"
 		"fieldName"		"Sheet"
-		"tabxindent"	"80"
-		"tabxdelta"		"10"
+		"tabxindent"	"40"
+		"tabxdelta"		"6"
 		"tabwidth"		"120"
 		"tabheight"		"20"
 		"transition_time" "0"
@@ -74,8 +74,8 @@
 
 		"tabskv"
 		{
-			"textinsetx"		"20"
-			"font"				"HudFontMediumSmallBold"
+			"textinsetx"		"12"
+			"font"				"HudFontSmallBold"
 			"selectedcolor"		"200 187 161 255"
 			"unselectedcolor"	"130 120 104 255"
 			"defaultBgColor_override"	"46 43 42 255"
