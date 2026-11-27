@@ -278,7 +278,8 @@ void CTFOptionsSubAdvanced::CreateControls()
 					pCombo->AddItem( pListItem->szItemText, NULL );
 				}
 
-				pCombo->ActivateItemByRow( iRow );
+				// Silent, so filling the list doesn't count as an edit
+				pCombo->SilentActivateItemByRow( iRow );
 				pCombo->SetFont( hTextFont );
 				pCtrl->pControl = pCombo;
 				break;

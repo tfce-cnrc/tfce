@@ -1,0 +1,136 @@
+// Purpose: Mouse, Audio, Voice and Multiplayer tabs of the options page.
+//          Most of their controls are cvar-bound and laid out in .res files;
+//          these classes handle the settings that don't map onto one cvar.
+
+#ifndef TF_OPTIONS_TABS_H
+#define TF_OPTIONS_TABS_H
+#ifdef _WIN32
+#pragma once
+#endif
+
+#include "tf_cvar_controls.h"
+#include "ivoicetweak.h"
+
+class CTFCvarCheckButton;
+class CTFCvarComboBox;
+
+namespace vgui
+{
+	class Slider;
+	class ImagePanel;
+	class ComboBox;
+	class ContinuousProgressBar;
+	class FileOpenDialog;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Mouse and joystick
+//-----------------------------------------------------------------------------
+class CTFOptionsSubMouse : public CTFOptionsTab
+{
+	DECLARE_CLASS_SIMPLE( CTFOptionsSubMouse, CTFOptionsTab );
+
+public:
+	CTFOptionsSubMouse( vgui::Panel *pParent );
+
+	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	virtual void	OnResetData() OVERRIDE;
+	virtual void	OnApplyChanges() OVERRIDE;
+
+private:
+	// Invert is the sign of m_pitch, so it isn't a plain on/off cvar
+	CTFCvarCheckButton	*m_pReverseMouse;
+};
+
+//-----------------------------------------------------------------------------
+// Purpose: Volumes, speakers, sound quality and captions
+//-----------------------------------------------------------------------------
+class CTFOptionsSubAudio : public CTFOptionsTab
+{
+	DECLARE_CLASS_SIMPLE( CTFOptionsSubAudio, CTFOptionsTab );
+
+public:
+	CTFOptionsSubAudio( vgui::Panel *pParent );
+
+	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	virtual void	OnResetData() OVERRIDE;
+	virtual void	OnApplyChanges() OVERRIDE;
+
+private:
+	// Sound quality sets snd_pitchquality and dsp_slow_cpu together;
+	// captions set closecaption and cc_subtitles together
+	CTFCvarComboBox	*m_pSoundQuality;
+	CTFCvarComboBox	*m_pCaptions;
+};
+
+//-----------------------------------------------------------------------------
+// Purpose: Voice chat and microphone test
+//-----------------------------------------------------------------------------
+class CTFOptionsSubVoice : public CTFOptionsTab
+{
+	DECLARE_CLASS_SIMPLE( CTFOptionsSubVoice, CTFOptionsTab );
+
+public:
+	CTFOptionsSubVoice( vgui::Panel *pParent );
+	~CTFOptionsSubVoice();
+
+	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	virtual void	OnResetData() OVERRIDE;
+	virtual void	OnApplyChanges() OVERRIDE;
+	virtual void	OnPageCancel() OVERRIDE;
+	virtual void	OnPageHide() OVERRIDE;
+	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
+	virtual void	OnTick() OVERRIDE;
+
+protected:
+	virtual void	OnSliderMoved( vgui::Panel *pSlider ) OVERRIDE;
+
+private:
+	void			StartMicTest();
+	void			EndMicTest();
+
+	IVoiceTweak		*m_pVoiceTweak;
+	bool			m_bTestingMic;
+
+	// Microphone level and boost belong to the engine's voice tweak API,
+	// not to cvars
+	vgui::Slider	*m_pMicVolume;
+	CTFCvarCheckButton	*m_pMicBoost;
+	vgui::ContinuousProgressBar	*m_pMicMeter;
+	vgui::Button	*m_pTestMicButton;
+	float			m_flStartMicVolume;
+	bool			m_bStartMicBoost;
+};
+
+//-----------------------------------------------------------------------------
+// Purpose: Spray and download settings
+//-----------------------------------------------------------------------------
+class CTFOptionsSubMultiplayer : public CTFOptionsTab
+{
+	DECLARE_CLASS_SIMPLE( CTFOptionsSubMultiplayer, CTFOptionsTab );
+
+public:
+	CTFOptionsSubMultiplayer( vgui::Panel *pParent );
+
+	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	virtual void	OnResetData() OVERRIDE;
+	virtual void	OnApplyChanges() OVERRIDE;
+	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
+
+private:
+	MESSAGE_FUNC_PTR( OnTextChanged, "TextChanged", panel );
+	MESSAGE_FUNC_CHARPTR( OnFileSelected, "FileSelected", fullpath );
+
+	void			RefreshSprayList( const char *pszSelect );
+	void			UpdateSprayPreview();
+	const char		*GetSelectedSpray();
+
+	vgui::ComboBox		*m_pSprayList;
+	vgui::ImagePanel	*m_pSprayPreview;
+	CUtlVector< CUtlString >	m_vecSprays;
+	CUtlString			m_strStartSpray;
+	bool				m_bRefreshing;
+	vgui::DHANDLE< vgui::FileOpenDialog >	m_hImportDialog;
+};
+
+#endif // TF_OPTIONS_TABS_H

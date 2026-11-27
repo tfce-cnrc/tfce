@@ -5,6 +5,7 @@
 #include "GameUI/cvarslider.h"
 #include <vgui/IScheme.h>
 #include <vgui_controls/Menu.h>
+#include <vgui_controls/Label.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -112,6 +113,15 @@ void CTFCvarCheckButton::ApplyChanges()
 	m_bStartValue = IsSelected();
 }
 
+void CTFCvarCheckButton::SetInitialState( bool bState )
+{
+	m_bStartValue = bState;
+
+	m_bResetting = true;
+	SetSelected( bState );
+	m_bResetting = false;
+}
+
 bool CTFCvarCheckButton::HasBeenModified() const
 {
 	return const_cast< CTFCvarCheckButton * >( this )->IsSelected() != m_bStartValue;
@@ -135,7 +145,6 @@ CTFCvarComboBox::CTFCvarComboBox( Panel *pParent, const char *pszName, const cha
 {
 	m_strCvar = pszCvar ? pszCvar : "";
 	m_nStartRow = -1;
-	m_bResetting = false;
 }
 
 void CTFCvarComboBox::ApplySettings( KeyValues *pResourceData )
@@ -178,6 +187,12 @@ void CTFCvarComboBox::ClearValues()
 	m_nStartRow = -1;
 }
 
+void CTFCvarComboBox::SetInitialRow( int nRow )
+{
+	m_nStartRow = nRow;
+	SilentActivateItemByRow( Max( nRow, 0 ) );
+}
+
 int CTFCvarComboBox::FindRowForValue( const char *pszValue ) const
 {
 	// Exact text match first, then numeric so "1" matches "1.000000"
@@ -209,9 +224,9 @@ void CTFCvarComboBox::Reset()
 
 	m_nStartRow = FindRowForValue( var.GetString() );
 
-	m_bResetting = true;
-	ActivateItemByRow( Max( m_nStartRow, 0 ) );
-	m_bResetting = false;
+	// Silent: a normal activation reports the change later, as if the user
+	// picked the row
+	SilentActivateItemByRow( Max( m_nStartRow, 0 ) );
 }
 
 void CTFCvarComboBox::ApplyChanges()
@@ -240,10 +255,8 @@ void CTFCvarComboBox::OnMenuItemSelected()
 {
 	BaseClass::OnMenuItemSelected();
 
-	if ( !m_bResetting )
-	{
-		PostActionSignal( new KeyValues( "ControlModified" ) );
-	}
+	// Only user picks get here; Reset and SetInitialRow activate silently
+	PostActionSignal( new KeyValues( "ControlModified" ) );
 }
 
 //=============================================================================
@@ -407,11 +420,73 @@ void CTFOptionsTab::ApplySchemeSettings( IScheme *pScheme )
 void CTFOptionsTab::OnResetData()
 {
 	TFOptions_ResetCvarControls( this );
+	UpdateSliderValueLabels();
+
+	// Remember slider cvars as they were when the page opened
+	m_vecSavedSliderCvars.Purge();
+	ForEachCvarControl( this, [this]( Panel *pPanel )
+	{
+		CCvarSlider *pSlider = dynamic_cast< CCvarSlider * >( pPanel );
+		if ( !pSlider )
+			return;
+
+		KeyValues *pSettings = new KeyValues( "settings" );
+		pSlider->GetSettings( pSettings );
+		const char *pszCvar = pSettings->GetString( "cvar_name" );
+
+		ConVarRef var( pszCvar, true );
+		if ( pszCvar[0] && var.IsValid() )
+		{
+			SSavedCvar &saved = m_vecSavedSliderCvars[ m_vecSavedSliderCvars.AddToTail() ];
+			saved.m_strName = pszCvar;
+			saved.m_strValue = var.GetString();
+		}
+
+		pSettings->deleteThis();
+	} );
+}
+
+void CTFOptionsTab::OnPageCancel()
+{
+	FOR_EACH_VEC( m_vecSavedSliderCvars, i )
+	{
+		ConVarRef var( m_vecSavedSliderCvars[i].m_strName.Get(), true );
+		if ( var.IsValid() )
+		{
+			var.SetValue( m_vecSavedSliderCvars[i].m_strValue.Get() );
+		}
+	}
+}
+
+void CTFOptionsTab::UpdateSliderValueLabels()
+{
+	for ( int i = 0; i < GetChildCount(); i++ )
+	{
+		CCvarSlider *pSlider = dynamic_cast< CCvarSlider * >( GetChild( i ) );
+		if ( !pSlider )
+			continue;
+
+		Label *pLabel = dynamic_cast< Label * >( FindChildByName( CFmtStr( "%sValue", pSlider->GetName() ) ) );
+		if ( pLabel )
+		{
+			pLabel->SetText( CFmtStr( "%.2f", pSlider->GetSliderValue() ) );
+		}
+	}
 }
 
 void CTFOptionsTab::OnApplyChanges()
 {
 	TFOptions_ApplyCvarControls( this );
+
+	// What was applied is the new baseline for Cancel
+	FOR_EACH_VEC( m_vecSavedSliderCvars, i )
+	{
+		ConVarRef var( m_vecSavedSliderCvars[i].m_strName.Get(), true );
+		if ( var.IsValid() )
+		{
+			m_vecSavedSliderCvars[i].m_strValue = var.GetString();
+		}
+	}
 }
 
 void CTFOptionsTab::NotifyModified()

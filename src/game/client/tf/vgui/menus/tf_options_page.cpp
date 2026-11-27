@@ -3,6 +3,9 @@
 #include "cbase.h"
 #include "tf_options_page.h"
 #include "tf_options_advanced.h"
+#include "tf_options_tabs.h"
+#include "tf_options_keyboard.h"
+#include "tf_options_video.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -16,7 +19,13 @@ static DHANDLE< CTFOptionsPage > g_hOptionsPage;
 //-----------------------------------------------------------------------------
 CTFOptionsPage::CTFOptionsPage() : BaseClass( "OptionsPage" )
 {
-	AddTab( "advanced", new CTFOptionsSubAdvanced( this ), "#TF_AdvancedOptions" );
+	AddTab( "keyboard", new CTFOptionsSubKeyboard( this ), "#GameUI_Keyboard" );
+	AddTab( "mouse", new CTFOptionsSubMouse( this ), "#GameUI_Mouse" );
+	AddTab( "audio", new CTFOptionsSubAudio( this ), "#GameUI_Audio" );
+	AddTab( "voice", new CTFOptionsSubVoice( this ), "#GameUI_Voice" );
+	AddTab( "video", new CTFOptionsSubVideo( this ), "#GameUI_Video" );
+	AddTab( "multiplayer", new CTFOptionsSubMultiplayer( this ), "#GameUI_Multiplayer" );
+	AddTab( "advanced", new CTFOptionsSubAdvanced( this ), "#GameUI_AdvancedNoEllipsis" );
 }
 
 //-----------------------------------------------------------------------------
