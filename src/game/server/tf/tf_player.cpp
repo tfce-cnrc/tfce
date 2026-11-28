@@ -734,6 +734,14 @@ BEGIN_SEND_TABLE_NOBASE( CTFPlayer, DT_TFNonLocalPlayerExclusive )
 END_SEND_TABLE()
 
 //-----------------------------------------------------------------------------
+// Purpose: Sent to the player's team only
+//-----------------------------------------------------------------------------
+BEGIN_SEND_TABLE_NOBASE( CTFPlayer, DT_TFTeamExclusive )
+	// Enemies mustn't know when a player is busy typing
+	SendPropBool( SENDINFO( m_bTyping ) ),
+END_SEND_TABLE()
+
+//-----------------------------------------------------------------------------
 // Purpose: Sent to attached medics
 //-----------------------------------------------------------------------------
 BEGIN_SEND_TABLE_NOBASE( CTFPlayer, DT_TFSendHealersDataTable )
@@ -783,6 +791,9 @@ IMPLEMENT_SERVERCLASS_ST( CTFPlayer, DT_TFPlayer )
 	// Data that gets sent to all other players
 	SendPropDataTable( "tfnonlocaldata", 0, &REFERENCE_SEND_TABLE(DT_TFNonLocalPlayerExclusive), SendProxy_SendNonLocalDataTable ),
 
+	// Data that only gets sent to the player's team
+	SendPropDataTable( "tfteamdata", 0, &REFERENCE_SEND_TABLE(DT_TFTeamExclusive), SendProxy_OnlyToTeam ),
+
 	SendPropBool( SENDINFO( m_bAllowMoveDuringTaunt ) ),
 	SendPropBool( SENDINFO( m_bIsReadyToHighFive ) ),
 	SendPropEHandle( SENDINFO( m_hHighFivePartner ) ),
@@ -822,7 +833,6 @@ IMPLEMENT_SERVERCLASS_ST( CTFPlayer, DT_TFPlayer )
 	SendPropInt( SENDINFO( m_iPlayerSkinOverride ) ),
 	SendPropBool( SENDINFO( m_bRegenerating ) ),
 	SendPropEHandle( SENDINFO( m_hOffHandWeapon ) ),
-	SendPropBool( SENDINFO( m_bTyping ) ),
 END_SEND_TABLE()
 
 // -------------------------------------------------------------------------------- //
@@ -16557,17 +16567,31 @@ void CTFPlayer::DoTauntAttack( void )
 		AngleVectors( angYaw, &vecForward );
 		Vector vecExplosion = GetAbsOrigin() + vecForward * TF_CABER_TAUNT_EXPLOSION_FORWARD + Vector( 0.f, 0.f, TF_CABER_TAUNT_EXPLOSION_HEIGHT );
 
+		// Keep the explosion on the wielder's side of any wall in front of them
+		trace_t trWall;
+		UTIL_TraceLine( EyePosition(), vecExplosion, MASK_SOLID_BRUSHONLY, this, COLLISION_GROUP_NONE, &trWall );
+		if ( trWall.fraction < 1.f )
+		{
+			vecExplosion = trWall.endpos + trWall.plane.normal * 1.f;
+		}
+
 		bool bEnemyInZone = false;
 		CBaseEntity *pList[ 32 ];
 		int nCount = UTIL_EntitiesInSphere( pList, ARRAYSIZE( pList ), vecExplosion, TF_CABER_TAUNT_KILL_RADIUS, FL_CLIENT );
 		for ( int i = 0; i < nCount; i++ )
 		{
 			CTFPlayer *pVictim = ToTFPlayer( pList[i] );
-			if ( pVictim && pVictim->IsAlive() && pVictim->GetTeamNumber() > LAST_SHARED_TEAM && pVictim->GetTeamNumber() != GetTeamNumber() )
-			{
-				bEnemyInZone = true;
-				break;
-			}
+			if ( !pVictim || !pVictim->IsAlive() || pVictim->GetTeamNumber() <= LAST_SHARED_TEAM || pVictim->GetTeamNumber() == GetTeamNumber() )
+				continue;
+
+			// The explosion must be able to reach them
+			trace_t trVictim;
+			UTIL_TraceLine( vecExplosion, pVictim->WorldSpaceCenter(), MASK_SOLID_BRUSHONLY, this, COLLISION_GROUP_NONE, &trVictim );
+			if ( trVictim.fraction < 1.f )
+				continue;
+
+			bEnemyInZone = true;
+			break;
 		}
 
 		if ( bEnemyInZone )

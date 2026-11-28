@@ -1447,6 +1447,14 @@ CBaseEntity *CTFBat_Fireball::CreateBall( void )
 	vecLocation = pPlayer->EyePosition() + vecForward * ( 32.f * pPlayer->GetModelScale() );
 	vecVelocity = vecForward * TF_BAT_FIREBALL_SPEED;
 
+	// CanCreateBall checked the way to where a baseball starts, not this point, so make sure
+	// the fireball doesn't start on the far side of a wall, ceiling or door
+	trace_t trace;
+	CTraceFilterSimple traceFilter( this, COLLISION_GROUP_NONE );
+	UTIL_TraceHull( pPlayer->EyePosition(), vecLocation, -Vector( 8, 8, 8 ), Vector( 8, 8, 8 ), MASK_SOLID_BRUSHONLY, &traceFilter, &trace );
+	if ( trace.fraction < 1.f || trace.startsolid || ( trace.m_pEnt && dynamic_cast< CBaseDoor* >( trace.m_pEnt ) ) )
+		return NULL;
+
 	CTFProjectile_BatFireball *pFireball = static_cast< CTFProjectile_BatFireball* >( CBaseAnimating::CreateNoSpawn( "tf_projectile_bat_fireball", vecLocation, vecAngles, pPlayer ) );
 	if ( !pFireball )
 		return NULL;
