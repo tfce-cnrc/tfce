@@ -118,8 +118,6 @@ void RegisterUserMessages()
 	usermessages->Register( "BonusDucks", 2 );	// ent index, ignoretimer
 	usermessages->Register( "EOTLDuckEvent", 7 ); // IsCreated (vs IsPickedUp), ID of Creator, ID of Victim, ID of Toucher, iDuckTeam, Count, IsGolden
 
-	usermessages->Register( "PlayerPickupWeapon", -1 );
-
 	usermessages->Register( "SdkRequestEquipment", -1 );
 	usermessages->Register( "ItemSchemaData", -1 );	// version, offset, length, compressed item schema
 

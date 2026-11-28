@@ -2085,8 +2085,6 @@ const char *GetPowerupIconName( RuneTypes_t type, int iTeam );
 
 #define TOURNAMENT_NOCANCEL_TIME 10
 
-#define TF_WEAPON_PICKUP_RANGE 150
-
 enum CampaignMedalDisplayType_t
 {
 	CAMPAIGN_MEDAL_DISPLAY_TYPE_NONE = 0,

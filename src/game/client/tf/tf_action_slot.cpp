@@ -40,13 +40,6 @@ static void StartUseActionSlotItem( const CCommand &args )
 		}
 	}
 
-	// Picking up a dropped weapon is handled by the server
-	if ( pLocalPlayer->GetDroppedWeaponInRange() != NULL )
-	{
-		engine->ServerCmdKeyValues( new KeyValues( "+use_action_slot_item_server" ) );
-		return;
-	}
-
 	if ( TFGameRules() && TFGameRules()->IsUsingGrapplingHook() )
 	{
 		CTFGrapplingHook *pGrapplingHook = dynamic_cast< CTFGrapplingHook * >( pLocalPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
