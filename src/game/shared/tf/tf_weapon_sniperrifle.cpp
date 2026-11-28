@@ -1809,7 +1809,7 @@ void CSniperDot::OnDataChanged( DataUpdateType_t updateType )
 #ifdef GAME_DLL
 
 //-----------------------------------------------------------------------------
-// Purpose: Headshot hits store heads, other hits lose one
+// Purpose: Headshot crits store heads, other hits lose one
 //-----------------------------------------------------------------------------
 void CTFSniperRifleDecap::OnSniperHit( bool bHeadshot )
 {

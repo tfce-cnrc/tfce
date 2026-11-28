@@ -753,8 +753,14 @@ CEconItemView *CTFPlayerInventory::GetItemInLoadout( int iClass, int iSlot )
 //			Format: "loadout" { "<class>" { "<slot>" { "def" <defindex> <customizations> } } }
 //			Any class & slot that isn't listed uses the stock item.
 //-----------------------------------------------------------------------------
-bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV )
+bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV, int *pnRejected )
 {
+	int nRejected = 0;
+	if ( pnRejected )
+	{
+		*pnRejected = 0;
+	}
+
 	if ( !pKV )
 		return false;
 
@@ -766,6 +772,7 @@ bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV )
 		if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS )
 		{
 			DevMsg( "Loadout: ignoring unknown class \"%s\"\n", pClassKV->GetName() );
+			nRejected++;
 			continue;
 		}
 
@@ -775,6 +782,7 @@ bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV )
 			if ( iSlot < 0 || iSlot >= CLASS_LOADOUT_POSITION_COUNT )
 			{
 				DevMsg( "Loadout: ignoring unknown slot \"%s\" for class %d\n", pSlotKV->GetName(), iClass );
+				nRejected++;
 				continue;
 			}
 
@@ -791,7 +799,10 @@ bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV )
 		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 		{
 			SLoadoutEntry &entry = newEntries[iClass][iSlot];
-			TF_ValidateLoadoutEntry( iClass, iSlot, entry );
+			if ( !TF_ValidateLoadoutEntry( iClass, iSlot, entry ) )
+			{
+				nRejected++;
+			}
 
 			if ( !entry.IsStock() )
 			{
@@ -806,6 +817,11 @@ bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV )
 
 			SetLoadoutEntry( iClass, iSlot, entry );
 		}
+	}
+
+	if ( pnRejected )
+	{
+		*pnRejected = nRejected;
 	}
 
 	return true;

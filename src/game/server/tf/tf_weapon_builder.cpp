@@ -1030,7 +1030,7 @@ void CTFWeaponBuilder::StartPlacement( void )
 
 		if ( !bIsCarried )
 		{
-			m_hObjectBeingBuilt->m_iHealth = OBJECT_CONSTRUCTION_STARTINGHEALTH;
+			m_hObjectBeingBuilt->m_iHealth = m_hObjectBeingBuilt->GetConstructionStartingHealth();
 		}
 	}
 }

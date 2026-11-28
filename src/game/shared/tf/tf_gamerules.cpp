@@ -228,9 +228,9 @@ ConVar tf_weapon_criticals_distance_falloff( "tf_weapon_criticals_distance_fallo
 	"2 - Only random crits use falloff.",
 	true, 0, true, 2 );
 ConVar tf_weapon_minicrits_distance_falloff( "tf_weapon_minicrits_distance_falloff", "1", FCVAR_NOTIFY,
-    "Whether mini-crit weapon damage takes distance into account.\n"
-    "0 - Mini-crits ignore distance (no falloff or ramp-up).\n"
-    "1 - All mini-crits use falloff");
+	"Whether mini-crit weapon damage takes distance into account.\n"
+	"0 - Mini-crits ignore distance (no falloff or ramp-up).\n"
+	"1 - All mini-crits use falloff");
 
 ConVar mp_spectators_restricted( "mp_spectators_restricted", "0", FCVAR_NONE, "Prevent players on game teams from joining team spectator if it would unbalance the teams." );
 
