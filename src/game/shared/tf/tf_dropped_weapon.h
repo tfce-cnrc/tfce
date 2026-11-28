@@ -35,10 +35,6 @@ public:
 #ifdef CLIENT_DLL
 	virtual void OnPreDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void ClientThink() OVERRIDE;
-
-	// target id
-	virtual bool IsVisibleToTargetID( void ) const OVERRIDE;
 
 	// Draw Attachment models
 	virtual bool			OnInternalDrawModel( ClientModelRenderInfo_t *pInfo );
@@ -49,8 +45,7 @@ public:
 
 #ifdef GAME_DLL
 	static CTFDroppedWeapon *Create( CTFPlayer *pLastOwner, const Vector &vecOrigin, const QAngle &vecAngles, const char *pszModelName, const CEconItemView *pItem );
-	void InitDroppedWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, bool bSwap, bool bIsSuicide = false );
-	void InitPickedUpWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon );
+	void InitDroppedWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, bool bIsSuicide = false );
 
 	void ChargeLevelDegradeThink();
 #endif // GAME_DLL
@@ -69,28 +64,11 @@ private:
 
 	CHandle< CTFPlayer > m_hPlayer;
 
-	// preserve weapon ammo in the clip
 	void SetItem( const CEconItemView *pItem );
-
-	// preserve ammo count
-	int m_nClip;
-	int m_nAmmo;
-	int m_nDetonated;
-	float m_flEnergy;
-	float m_flEffectBarRegenTime;
-	float m_flNextPrimaryAttack;
-	float m_flNextSecondaryAttack;
-	bool m_bBroken;
-	float m_flMeter;
 #endif // GAME_DLL
 
 #ifdef CLIENT_DLL
 	CHandle< C_BaseAnimating > m_worldmodelStatTrakAddon;
-
-	void UpdateGlowEffect( void );
-	void DestroyGlowEffect( void );
-	CGlowObject *m_pGlowEffect;
-	bool m_bShouldGlowForLocalPlayer;
 
 	CUtlVector<AttachedModelData_t> m_vecAttachedModels;
 

@@ -19,7 +19,6 @@
 #include "tf_weaponbase.h"
 #include "tf_weapon_medigun.h"
 #include "tf_gamerules.h"
-#include "tf_weapon_bottle.h"
 #endif // GAME_DLL
 
 
@@ -51,21 +50,8 @@ IMPLEMENT_AUTO_LIST( IDroppedWeaponAutoList );
 
 //-----------------------------------------------------------------------------
 CTFDroppedWeapon::CTFDroppedWeapon()
-#ifdef GAME_DLL
-	: m_nClip( 0 )
-	, m_nAmmo( 0 )
-	, m_nDetonated( 0 )
-	, m_flEnergy( 0.f )
-	, m_flEffectBarRegenTime( 0.f )
-	, m_flNextPrimaryAttack ( 0.f )
-	, m_flNextSecondaryAttack( 0.f )
-	, m_bBroken( false )
-	, m_flMeter( 0.f )
-#endif
 {
 #ifdef CLIENT_DLL
-	m_pGlowEffect = NULL;
-	m_bShouldGlowForLocalPlayer = false;
 	m_flOldChargeLevel = 0.f;
 #endif // CLIENT_DLL
 
@@ -80,8 +66,6 @@ CTFDroppedWeapon::~CTFDroppedWeapon()
 	{
 		m_worldmodelStatTrakAddon->Remove();
 	}
-
-	DestroyGlowEffect();
 #endif // CLIENT_DLL
 }
 
@@ -250,8 +234,6 @@ void CTFDroppedWeapon::OnDataChanged( DataUpdateType_t updateType )
 				}
 			}
 		}
-
-		SetNextClientThink( CLIENT_THINK_ALWAYS );
 	}
 
 	if ( m_flOldChargeLevel != m_flChargeLevel )
@@ -335,71 +317,6 @@ IMaterial *CTFDroppedWeapon::GetEconWeaponMaterialOverride( int iTeam )
 	return pItemView->GetMaterialOverride( iTeam );
 }
 
-//-----------------------------------------------------------------------------
-void CTFDroppedWeapon::ClientThink()
-{
-	C_TFPlayer *pTFPlayer = C_TFPlayer::GetLocalTFPlayer();
-	bool bShouldGlowForLocalPlayer = pTFPlayer && pTFPlayer->IsAlive() && pTFPlayer->CanPickupDroppedWeapon( this ) && pTFPlayer->IsLineOfSightClear( this );
-	if ( bShouldGlowForLocalPlayer )
-	{
-		// ignore the item that the player's equipped
-		int iLoadoutSlot = 0;
-		CTFItemDefinition *pItemDef = m_Item.GetStaticData();
-		if ( pItemDef )
-		{
-			int iClass = pTFPlayer->GetPlayerClass()->GetClassIndex();
-			iLoadoutSlot = pItemDef->GetLoadoutSlot( iClass );
-			CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( pTFPlayer->GetEntityForLoadoutSlot( iLoadoutSlot ) );
-			if ( pWeapon && *pWeapon->GetAttributeContainer()->GetItem() == m_Item )
-			{
-				bShouldGlowForLocalPlayer = false;
-			}
-		}
-	}
-
-	if ( m_bShouldGlowForLocalPlayer != bShouldGlowForLocalPlayer )
-	{
-		m_bShouldGlowForLocalPlayer = bShouldGlowForLocalPlayer;
-		UpdateGlowEffect();
-	}
-}
-
-//-----------------------------------------------------------------------------
-void CTFDroppedWeapon::UpdateGlowEffect( void )
-{
-	// destroy the existing effect
-	if ( m_pGlowEffect )
-	{
-		DestroyGlowEffect();
-	}
-
-	// create a new effect if we have a cart
-	if ( m_bShouldGlowForLocalPlayer )
-	{
-		Vector color = Vector( 0.745f, 0.773f, 0.157f );
-		m_pGlowEffect = new CGlowObject( this, color, 1.0, true );
-	}
-}
-
-//-----------------------------------------------------------------------------
-void CTFDroppedWeapon::DestroyGlowEffect( void )
-{
-	if ( m_pGlowEffect )
-	{
-		delete m_pGlowEffect;
-		m_pGlowEffect = NULL;
-	}
-}
-
-//-----------------------------------------------------------------------------
-bool CTFDroppedWeapon::IsVisibleToTargetID( void ) const
-{
-	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
-	if ( !pLocalPlayer )
-		return false;
-	return pLocalPlayer->CanPickupDroppedWeapon( this );
-}
-
 #endif // CLIENT_DLL
 
 #ifdef GAME_DLL
@@ -450,31 +367,18 @@ CTFDroppedWeapon *CTFDroppedWeapon::Create( CTFPlayer *pLastOwner, const Vector 
 }
 
 //-----------------------------------------------------------------------------
-void CTFDroppedWeapon::InitDroppedWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon,  bool bSwap, bool bIsSuicide /*= false*/ )
+void CTFDroppedWeapon::InitDroppedWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, bool bIsSuicide /*= false*/ )
 {
 	m_hPlayer = pPlayer;
 
 	// Calculate the initial impulse on the weapon.
+	Vector vecRight, vecUp;
+	AngleVectors( EyeAngles(), NULL, &vecRight, &vecUp );
 	Vector vecImpulse( 0.0f, 0.0f, 0.0f );
-	float flImpulseScale = 0.f;
-	if ( bSwap && pPlayer )
-	{
-		Vector vecForward, vecUp;
-		AngleVectors( pPlayer->EyeAngles(), &vecForward, NULL, &vecUp );
-		vecImpulse += Vector(0,0,1.5); //vecUp * 0.5f;
-		vecImpulse += vecForward * 1.0f;
-		flImpulseScale = 250.f;
-	}
-	else
-	{
-		Vector vecRight, vecUp;
-		AngleVectors( EyeAngles(), NULL, &vecRight, &vecUp );
-		vecImpulse += vecUp * random->RandomFloat( -0.25, 0.25 );
-		vecImpulse += vecRight * random->RandomFloat( -0.25, 0.25 );
-		flImpulseScale = random->RandomFloat( 100.f, 150.f );
-	}
+	vecImpulse += vecUp * random->RandomFloat( -0.25, 0.25 );
+	vecImpulse += vecRight * random->RandomFloat( -0.25, 0.25 );
 	VectorNormalize( vecImpulse );
-	vecImpulse *= flImpulseScale;
+	vecImpulse *= random->RandomFloat( 100.f, 150.f );
 	vecImpulse += GetAbsVelocity();
 
 	if ( VPhysicsGetObject() )
@@ -486,32 +390,10 @@ void CTFDroppedWeapon::InitDroppedWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWe
 	}
 
 	m_nSkin = pWeapon->GetSkin();
-	
-	m_nClip = pWeapon->IsEnergyWeapon() ? pWeapon->GetMaxClip1() : pWeapon->Clip1();
-	m_nAmmo = pPlayer->GetAmmoCount( pWeapon->GetPrimaryAmmoType() );
-	m_flEnergy = pWeapon->Energy_GetEnergy();
-	m_flNextPrimaryAttack = pWeapon->m_flNextPrimaryAttack;
-	m_flNextSecondaryAttack = pWeapon->m_flNextSecondaryAttack;
-
-	m_bBroken = pWeapon->IsBroken();
 	m_nBody = pWeapon->m_nBody;
 
-	CEconItemView *pEconItemView = pWeapon->GetAttributeContainer() ? pWeapon->GetAttributeContainer()->GetItem() : NULL;
-	if ( pEconItemView )
-	{
-		CTFItemDefinition *pItemDef = pEconItemView->GetStaticData();
-		if ( pItemDef )
-		{
-			loadout_positions_t eLoadoutPosition = ( loadout_positions_t )( pItemDef->GetLoadoutSlot( pPlayer->GetPlayerClass()->GetClassIndex() ) );
-			m_flMeter = pPlayer->m_Shared.GetItemChargeMeter( eLoadoutPosition );
-		}
-	}
-
-	if ( bIsSuicide )
-	{
-		m_flChargeLevel = 0.f;
-	}
-	else
+	// A dropped medigun shows its remaining charge draining away.
+	if ( !bIsSuicide )
 	{
 		CWeaponMedigun *pMedigun = dynamic_cast< CWeaponMedigun* >( pWeapon );
 		if ( pMedigun )
@@ -521,73 +403,6 @@ void CTFDroppedWeapon::InitDroppedWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWe
 			{
 				SetContextThink( &CTFDroppedWeapon::ChargeLevelDegradeThink, gpGlobals->curtime + 0.1f, "ChargeLevelDegradeThink" );
 			}
-		}
-	}
-
-	CTFStickBomb *pStickBomb = dynamic_cast< CTFStickBomb* >( pWeapon );
-	if ( pStickBomb )
-	{
-		m_nDetonated = pStickBomb->GetDetonated();
-	}
-
-	// Capture bar regen (Jarate, base ball)
-	m_flEffectBarRegenTime = pWeapon->m_flEffectBarRegenTime;
-
-	//DevMsg( "Dropped weapon with: clip[%d] ammo[%d] energy[%f]\n", m_nClip, m_nAmmo, m_flEnergy );
-}
-
-//-----------------------------------------------------------------------------
-void CTFDroppedWeapon::InitPickedUpWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon )
-{
-	// clear the context think
-	SetContextThink( NULL, 0, "ChargeLevelDegradeThink" );
-
-	// preserve the ammo
-	int nCurrentMetal = pPlayer->GetAmmoCount( TF_AMMO_METAL );
-	pWeapon->m_iClip1 = m_nClip;
-	if ( pWeapon->GetPrimaryAmmoType() != -1 )
-	{
-		int nMaxTotalAmmo = pPlayer->GetMaxAmmo( pWeapon->GetPrimaryAmmoType() );
-		pPlayer->SetAmmoCount( Min( m_nAmmo, nMaxTotalAmmo ), pWeapon->GetPrimaryAmmoType() );
-	}
-	// SetAmmoCount can override metal for some weapon
-	// Make sure engineer don't gain metal by picking up weapon
-	pPlayer->SetAmmoCount( nCurrentMetal, TF_AMMO_METAL );
-	pWeapon->Energy_SetEnergy( m_flEnergy );
-
-	CWeaponMedigun *pMedigun = dynamic_cast< CWeaponMedigun* >( pWeapon );
-	if ( pMedigun )
-	{
-		pMedigun->SetChargeLevel( m_flChargeLevel );
-	}
-
-	CTFStickBomb *pStickBomb = dynamic_cast< CTFStickBomb* >( pWeapon );
-	if ( pStickBomb )
-	{
-		pStickBomb->SetDetonated( m_nDetonated );
-	}
-
-	// stomp the team color
-	if ( pWeapon->GetAttributeContainer() && pWeapon->GetAttributeContainer()->GetItem() )
-	{
-		pWeapon->GetAttributeContainer()->GetItem()->SetTeamNumber( GetItem()->GetTeamNumber() );
-	}
-
-	pWeapon->m_flEffectBarRegenTime = m_flEffectBarRegenTime;
- 	pWeapon->m_flNextPrimaryAttack = m_flNextPrimaryAttack;
- 	pWeapon->m_flNextSecondaryAttack = m_flNextSecondaryAttack;
-
-	pWeapon->SetBroken( m_bBroken );
-	pWeapon->m_nBody = m_nBody;
-
-	CEconItemView *pEconItemView = pWeapon->GetAttributeContainer() ? pWeapon->GetAttributeContainer()->GetItem() : NULL;
-	if ( pEconItemView )
-	{
-		CTFItemDefinition *pItemDef = pEconItemView->GetStaticData();
-		if ( pItemDef )
-		{
-			loadout_positions_t eLoadoutPosition = ( loadout_positions_t ) ( pItemDef->GetLoadoutSlot( pPlayer->GetPlayerClass()->GetClassIndex() ) );
-			pPlayer->m_Shared.SetItemChargeMeter( eLoadoutPosition, m_flMeter );
 		}
 	}
 }
