@@ -111,7 +111,6 @@ CTFHudPlayerClass::CTFHudPlayerClass( Panel *parent, const char *name ) : Editab
 
 	ListenForGameEvent( "localplayer_changedisguise" );
 	ListenForGameEvent( "post_inventory_application" );
-	ListenForGameEvent( "localplayer_pickup_weapon" );
 
 	for ( int i = 0; i < TF_CLASS_COUNT_ALL; i++ )
 	{
@@ -586,10 +585,6 @@ void CTFHudPlayerClass::FireGameEvent( IGameEvent * event )
 		{
 			UpdateModelPanel();
 		}
-	}
-	else if ( FStrEq( "localplayer_pickup_weapon", pszEventName ) )
-	{
-		UpdateModelPanel();
 	}
 }
 

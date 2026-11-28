@@ -641,8 +641,6 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	bool			IsHonorBound( void ) const;
 
-	virtual bool	CanPickupOtherWeapon() const { return true; }
-
 	EWeaponStrangeType_t	GetStrangeType();
 	bool					BHasStatTrakModule();
 #ifdef CLIENT_DLL
@@ -806,8 +804,6 @@ private:
 	CNetworkVar( float, m_flInspectAnimEndTime );
 	CNetworkVar( int, m_nInspectStage );
 	bool m_bInspecting;
-
-	friend class CTFDroppedWeapon;
 
 #ifdef CLIENT_DLL
 	bool m_bInitViewmodelOffset;

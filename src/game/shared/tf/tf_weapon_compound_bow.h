@@ -78,8 +78,6 @@ public:
 	// The bow doesn't actually reload, it instead uses the AE_WPN_INCREMENTAMMO anim event in the fire to reload the clip.
 	virtual bool	CanReload( void ){ return false; }
 
-	virtual bool	CanPickupOtherWeapon() const { return GetInternalChargeBeginTime() == 0.f; }
-	
 #ifdef CLIENT_DLL
 	virtual void	OnDataChanged( DataUpdateType_t type );
 	virtual void	UpdateOnRemove( void );
