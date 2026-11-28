@@ -96,7 +96,6 @@ const char *g_ItemEventNames[] =
 	"store2_entered",	// This gets written *in addition* to IE_STORE_ENTERED
 
 	// THESE STORED AS INTEGERS IN THE DATABASE SO THESE ARE NEW
-	"item_reset_counters",
 	"item_put_into_collection",
 
 	""	// IE_COUNT

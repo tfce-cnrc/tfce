@@ -6370,7 +6370,6 @@
 		{
 			"static_attrs"
 			{
-				"weapon_uses_stattrak_module"		"models/weapons/c_models/stattrack.mdl"
 				"weapon_allow_inspect"				"1"
 			}
 		}
@@ -37546,18 +37545,6 @@
 			"effect_type"	"negative"
 			"stored_as_integer"	"1"
 		}
-
-
-		"214"
-		{
-			"name"	"kill eater"
-			"attribute_class"	"kill_eater"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-			"can_affect_market_name"	"1"			
-		}
 		"215"
 		{
 			"name"	"apply z velocity on damage"
@@ -38222,33 +38209,6 @@
 			"hidden"	"1"
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"292"
-		{
-			"name"	"kill eater score type"
-			"attribute_class"	"kill_eater_score_type"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"293"
-		{
-			"name"	"kill eater score type 2"
-			"attribute_class"	"kill_eater_score_type_2"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"294"
-		{
-			"name"	"kill eater 2"
-			"attribute_class"	"kill_eater_2"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
 		}
 		"295"
 		{
@@ -39016,69 +38976,6 @@
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
 		}
-		"379"
-		{
-			"name"	"kill eater user 1"
-			"attribute_class"	"kill_eater_user_1"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"380"
-		{
-			"name"	"kill eater user score type 1"
-			"attribute_class"	"kill_eater_user_score_type_1"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"381"
-		{
-			"name"	"kill eater user 2"
-			"attribute_class"	"kill_eater_user_2"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"382"
-		{
-			"name"	"kill eater user score type 2"
-			"attribute_class"	"kill_eater_user_score_type_2"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"383"
-		{
-			"name"	"kill eater user 3"
-			"attribute_class"	"kill_eater_user_3"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"384"
-		{
-			"name"	"kill eater user score type 3"
-			"attribute_class"	"kill_eater_user_score_type_3"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"385"
-		{
-			"name"	"strange part new counter ID"
-			"attribute_class"	"strange_part_new_counter_id"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
 		"387"
 		{
 			"name"	"rage on kill"
@@ -39088,15 +38985,6 @@
 			"hidden"	"0"
 			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
-		}
-		"388"
-		{
-			"name"	"kill eater kill type"
-			"attribute_class"	"kill_eater_kill_type"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
 		"390"
@@ -39663,96 +39551,6 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"454"
-		{
-			"name"	"strange restriction type 1"
-			"attribute_class"	"strange_restriction_type_1"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"455"
-		{
-			"name"	"strange restriction value 1"
-			"attribute_class"	"strange_restriction_value_1"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"456"
-		{
-			"name"	"strange restriction type 2"
-			"attribute_class"	"strange_restriction_type_2"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"457"
-		{
-			"name"	"strange restriction value 2"
-			"attribute_class"	"strange_restriction_value_2"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"458"
-		{
-			"name"	"strange restriction user type 1"
-			"attribute_class"	"strange_restriction_user_type_1"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"459"
-		{
-			"name"	"strange restriction user value 1"
-			"attribute_class"	"strange_restriction_user_value_1"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"460"
-		{
-			"name"	"strange restriction user type 2"
-			"attribute_class"	"strange_restriction_user_type_2"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"461"
-		{
-			"name"	"strange restriction user value 2"
-			"attribute_class"	"strange_restriction_user_value_2"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"462"
-		{
-			"name"	"strange restriction user type 3"
-			"attribute_class"	"strange_restriction_user_type_3"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"463"
-		{
-			"name"	"strange restriction user value 3"
-			"attribute_class"	"strange_restriction_user_value_3"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
 		"464"
 		{
 			"name"	"engineer sentry build rate multiplier"
@@ -40002,42 +39800,6 @@
 			"hidden"	"0"
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"494"
-		{
-			"name"	"kill eater 3"
-			"attribute_class"	"kill_eater_3"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"495"
-		{
-			"name"	"kill eater score type 3"
-			"attribute_class"	"kill_eater_score_type_3"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"496"
-		{
-			"name"	"strange restriction type 3"
-			"attribute_class"	"strange_restriction_type_3"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
-		}
-		"497"
-		{
-			"name"	"strange restriction value 3"
-			"attribute_class"	"strange_restriction_value_3"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"positive"
-			"stored_as_integer"	"1"
 		}
 		"498"
 		{
@@ -40977,22 +40739,6 @@
 			"hidden"	"1"
 			"effect_type"	"positive"
 		}
-		"719"
-		{
-			"name"	"weapon_uses_stattrak_module"
-			"attribute_class"	"weapon_uses_stattrak_module"
-			"attribute_type"	"string"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-			"effect_type"	"strange"
-		}
-		"723"
-		{
-			"name"	"is_operation_pass"
-			"attribute_class"	"is_operation_pass"
-			"description_format"	"value_is_additive"
-			"hidden"	"1"
-		}
 		"725"
 		{
 			"name"	"set_item_texture_wear"
@@ -41142,20 +40888,6 @@
 			"effect_type"	"positive"
 			"armory_desc"	"on_hit"
 			"stored_as_integer"	"0"
-		}
-		"742"
-		{
-			"name"					"style changes on strange level"
-			"attribute_class"		"style_changes_on_strange_level"
-			"hidden"				"1"
-			"stored_as_integer"	"1"
-		}
-		"743"
-		{
-			"name"					"cannot restore"
-			"attribute_class"		"cannot_restore"
-			"hidden"				"1"
-			"stored_as_integer"	"1"
 		}
 		"744"
 		{

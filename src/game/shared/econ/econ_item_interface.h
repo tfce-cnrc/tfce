@@ -470,7 +470,6 @@ public:
 	virtual int				GetQuantity() const = 0;
 	virtual uint32			GetItemLevel() const = 0;
 	virtual bool			GetInUse() const = 0;			// is this item in use somewhere in the backend? (ie., cross-game trading)
-	bool					BIsStrange() const;
 	bool					BIsUnusual() const;
 
 	virtual const char	   *GetCustomName() const = 0;		// get a user-generated name, if present, otherwise NULL; return value is UTF8
@@ -515,7 +514,6 @@ bool GetPaintKitDefIndex( const TAttributeContainerType *pAttrContainer, uint32 
 	return false;
 }
 
-bool GetStattrak( const IEconItemInterface *pItem, CAttribute_String *pAttrModule = NULL );
 const char *GetPaintKitMaterialOverride( const IEconItemInterface *pItem );
 
 //-----------------------------------------------------------------------------

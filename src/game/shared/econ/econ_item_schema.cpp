@@ -123,7 +123,6 @@ const char *g_AttributeDescriptionFormats[] =
 const char *g_EffectTypes[NUM_EFFECT_TYPES] =
 {
 	"unusual",		// ATTRIB_EFFECT_UNUSUAL,
-	"strange",		// ATTRIB_EFFECT_STRANGE,
 	"neutral",		// ATTRIB_EFFECT_NEUTRAL = 0,
 	"positive",		// ATTRIB_EFFECT_POSITIVE,
 	"negative",		// ATTRIB_EFFECT_NEGATIVE,
@@ -148,9 +147,7 @@ const char *g_Capabilities[] =
 	"can_craft_mark",			// ITEM_CAP_CAN_CRAFT_MARK
 	"paintable_team_colors",	// ITEM_CAP_PAINTABLE_TEAM_COLORS
 	"can_be_restored",			// ITEM_CAP_CAN_BE_RESTORED
-	"strange_parts",			// ITEM_CAP_CAN_USE_STRANGE_PARTS
 	"can_card_upgrade",			// ITEM_CAP_CAN_CARD_UPGRADE
-	"can_strangify",			// ITEM_CAP_CAN_STRANGIFY
 	"can_killstreakify",		// ITEM_CAP_CAN_KILLSTREAKIFY
 	"can_consume",				// ITEM_CAP_CAN_CONSUME_ITEMS
 	"can_spell_page",			// ITEM_CAP_CAN_SPELLBOOK_PAGE
@@ -2368,37 +2365,12 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 			return new CEconTool_WeddingRing( pszToolType, pszUseString, unCapabilities );
 		}
 
-		if ( !V_stricmp( pszToolType, "strange_part" ) )
-		{
-			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			
-			return new CEconTool_StrangePart( pszToolType, pszUseString, unCapabilities, pUsageKV );
-		}
-
-		if ( !V_stricmp( pszToolType, "strange_part_restriction" ) )
-		{
-			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( !pUsageKV )							return NULL;		// required
-			
-			return new CEconTool_StrangePartRestriction( pszToolType, pszUseString, unCapabilities, pUsageKV );
-		}
-
 		if ( !V_stricmp( pszToolType, "apply_custom_attrib" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
 			if ( pszUsageRestriction )					return NULL;
 			
 			return new CEconTool_UpgradeCard( pszToolType, pszUseString, unCapabilities, pUsageKV );
-		}
-
-		if ( !V_stricmp( pszToolType, "strangifier" ) )
-		{
-			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-
-			return new CEconTool_Strangifier( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
 
 		if ( !V_stricmp( pszToolType, "killstreakifier" ) )
@@ -2448,15 +2420,6 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 			if ( pszUsageRestriction )					return NULL;
 
 			return new CEconTool_GrantOperationPass( pszToolType, pszUseString, unCapabilities, pUsageKV );
-		}
-
-		if ( !V_stricmp( pszToolType, "strange_count_transfer" ) )
-		{
-			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( pUsageKV )								return NULL;
-
-			return new CEconTool_StrangeCountTransfer( pszToolType, unCapabilities );
 		}
 
 		if ( !V_stricmp( pszToolType, "paintkit_weapon_festivizer" ) )
@@ -3760,60 +3723,6 @@ bool CEconItemSchema::SetupPreviewItemDefinition( KeyValues *pKV )
 }
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
 
-
-bool CEconItemSchema::BCanStrangeFilterApplyToStrangeSlotInItem( uint32 /*strange_event_restriction_t*/ unRestrictionType, uint32 unRestrictionValue, const IEconItemInterface *pItem, int iStrangeSlot, uint32 *out_pOptionalScoreType ) const
-{
-	Assert( unRestrictionType != kStrangeEventRestriction_None );
-
-	// Do we have a type for this slot? If not, move on, with the exception: all user-custom scores
-	// we expect to have types, but certain weapons may not specify a base type and just use
-	// kills implicitly.
-	uint32 unStrangeScoreTypeBits = kKillEaterEvent_PlayerKill;
-	if ( !pItem->FindAttribute( GetKillEaterAttr_Type( iStrangeSlot ), &unStrangeScoreTypeBits ) && iStrangeSlot != 0 )
-		return false;
-
-	// Do we have a restriction already in this slot? If so, move on.
-	if ( pItem->FindAttribute( GetKillEaterAttr_Restriction( iStrangeSlot ) ) )
-		return false;
-
-	// We've found an open slot. Make sure that adding our restriction to this slot
-	// won't result in a duplicate score-type/restriction-type entry.
-	for ( int j = 0; j < GetKillEaterAttrCount(); j++ )
-	{
-		// Don't compare against ourself.
-		if ( iStrangeSlot == j )
-			continue;
-
-		// Ignore this entry if we don't have a score type or if the score type differs from
-		// our search criteria above.
-		uint32 unAltStrangeScoreType;
-		if ( !pItem->FindAttribute( GetKillEaterAttr_Type( j ), &unAltStrangeScoreType ) ||
-			 unAltStrangeScoreType != unStrangeScoreTypeBits )
-		{
-			continue;
-		}
-
-		// This entry does have the same type, so tag us as a duplicate if we also have the same
-		// restriction that we're trying to apply.
-		uint32 unAltRestrictionType;
-		uint32 unAltRestrictionValue;
-		if ( pItem->FindAttribute( GetKillEaterAttr_Restriction( j ), &unAltRestrictionType ) &&
-			 unAltRestrictionType == unRestrictionType &&
-			 pItem->FindAttribute( GetKillEaterAttr_RestrictionValue( j ), &unAltRestrictionValue ) &&
-			 unAltRestrictionValue == unRestrictionValue )
-		{
-			return false;
-		}
-	}	
-
-	if ( out_pOptionalScoreType )
-	{
-		*out_pOptionalScoreType = *(float *)&unStrangeScoreTypeBits;
-	}
-
-	// Everything seems alright.
-	return true;
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: Ensure that all of our internal structures are consistent, and

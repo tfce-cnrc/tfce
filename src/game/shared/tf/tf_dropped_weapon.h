@@ -17,6 +17,7 @@
 
 #ifdef GAME_DLL
 class CTFPlayer;
+class CTFWeaponBase;
 #endif // GAME_DLL
 
 DECLARE_AUTO_LIST( IDroppedWeaponAutoList );
@@ -68,8 +69,6 @@ private:
 #endif // GAME_DLL
 
 #ifdef CLIENT_DLL
-	CHandle< C_BaseAnimating > m_worldmodelStatTrakAddon;
-
 	CUtlVector<AttachedModelData_t> m_vecAttachedModels;
 
 	float m_flOldChargeLevel;
