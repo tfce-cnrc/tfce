@@ -53,7 +53,6 @@ public:
 	virtual float	GetDamage();
 	virtual bool	CanHeadshot();
 
-	virtual void	OnArrowMissAllPlayers( void );
 	virtual void	ArrowTouch( CBaseEntity *pOther );
 	virtual void	CheckSkyboxImpact( CBaseEntity *pOther );
 	bool			CheckRagdollPinned( const Vector &start, const Vector &vel, int boneIndexAttached, int physicsBoneIndex, CBaseEntity *pOther, int iHitGroup, int iVictim );
@@ -145,7 +144,6 @@ public:
 	virtual void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL ) OVERRIDE;
 	virtual void	OnArrowImpact( mstudiobbox_t *pBox, CBaseEntity *pOther, CBaseEntity *pAttacker ) OVERRIDE;
 	virtual bool	OnArrowImpactObject( CBaseEntity *pOther ) OVERRIDE;
-	virtual void	OnArrowMissAllPlayers( void ) OVERRIDE {}
 	virtual void	CheckSkyboxImpact( CBaseEntity *pOther ) OVERRIDE;
 	
 	virtual void	BreakArrow() { /*DO NOTHING*/ }

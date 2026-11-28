@@ -323,8 +323,6 @@ ConVar tf_autobalance_xp_bonus( "tf_autobalance_xp_bonus", "500", FCVAR_REPLICAT
 
 #ifdef GAME_DLL
 
-static const float g_flStrangeEventBatchProcessInterval = 30.0f;
-
 ConVar mp_humans_must_join_team("mp_humans_must_join_team", "any", FCVAR_REPLICATED, "Restricts human players to a single team {any, blue, red, spectator}" );
 
 void cc_tf_medieval_changed( IConVar *pConVar, const char *pOldString, float flOldValue )
@@ -1975,8 +1973,7 @@ int CTFGameRules::GetCostForUpgrade( CMannVsMachineUpgrades *pUpgrade, int iItem
 //-----------------------------------------------------------------------------
 CTFGameRules::CTFGameRules()
 #ifdef GAME_DLL
-	: m_flNextStrangeEventProcessTime( g_flStrangeEventBatchProcessInterval )
-	, m_mapTeleportLocations( DefLessFunc(string_t) )
+	: m_mapTeleportLocations( DefLessFunc(string_t) )
 	, m_bMapCycleNeedsUpdate( false )
 	, m_flSafeToLeaveTimer( -1.f )
 	, m_bMapForcedTruceDuringBossFight( false )
@@ -4810,7 +4807,6 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 					info.SetCritType( CTakeDamageInfo::CRIT_MINI );
 					eBonusEffect = kBonusEffect_DoubleDonk;
 					flDamage = Max( flDamage, info.GetMaxDamage() ); // Double donk victims score max damage
-					EconEntity_OnOwnerKillEaterEvent( pGrenadeLauncher, pTFAttacker, pVictim, kKillEaterEvent_DoubleDonks );
 				}
 			}
 			else if ( pTFAttacker && pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_FLAME_BALL && info.GetDamageCustom() == TF_DMG_CUSTOM_DRAGONS_FURY_BONUS_BURNING )
@@ -6701,13 +6697,6 @@ void CTFGameRules::Think()
 		}
 	}
 
-	// Batched strange event message processing?
-	if ( engine->Time() > m_flNextStrangeEventProcessTime )
-	{
-		KillEaterEvents_FlushBatches();
-		m_flNextStrangeEventProcessTime = engine->Time() + g_flStrangeEventBatchProcessInterval;
-	}
-
 #endif // GAME_DLL
 
 //=============================================================================
@@ -8286,138 +8275,6 @@ bool CTFGameRules::CanHaveAmmo( CBaseCombatCharacter *pPlayer, int iAmmoIndex )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Returns the weapon credited for a kill
-//-----------------------------------------------------------------------------
-CTFWeaponBase *GetKilleaterWeaponFromDamageInfo( const CTakeDamageInfo *pInfo )
-{
-	CTFWeaponBase *pTFWeapon = dynamic_cast<CTFWeaponBase *>( pInfo->GetWeapon() );
-	CBaseEntity* pInflictor = pInfo->GetInflictor();
-
-	// If there's no weapon specified, it might have been from a sentry
-	if ( !pTFWeapon )
-	{
-		// If a sentry did the damage with bullets, it's the inflictor
-		CObjectSentrygun *pSentrygun = dynamic_cast<CObjectSentrygun *>( pInflictor );
-		if ( !pSentrygun )
-		{
-			// If a sentry's rocket did the damage, then the rocket is the inflictor, and the sentry is the rocket's owner
-			pSentrygun = pInflictor ? dynamic_cast<CObjectSentrygun *>( pInflictor->GetOwnerEntity() ) : NULL;
-		}
-
-		if ( pSentrygun )
-		{
-			// Maybe they were using a Wrangler?  The builder is the player who owns the sentry
-			CTFPlayer *pBuilder = pSentrygun->GetBuilder();
-			if ( pBuilder )
-			{
-				// Check if they have a Wrangler and were aiming with it
-				CTFLaserPointer* pLaserPointer = dynamic_cast< CTFLaserPointer * >( pBuilder->GetEntityForLoadoutSlot( LOADOUT_POSITION_SECONDARY ) );
-				if ( pLaserPointer && pLaserPointer->HasLaserDot() )
-				{
-					pTFWeapon =  pLaserPointer;
-				}
-			}
-		}
-	}
-
-	// need to check for deflected projectiles so the weapon that did the most recent
-	// deflection will get the killeater credit instead of the original launcher
-	if ( pInflictor )
-	{
-		CTFWeaponBaseGrenadeProj *pBaseGrenade = dynamic_cast< CTFWeaponBaseGrenadeProj* >( pInflictor );
-		if ( pBaseGrenade )
-		{
-			if ( pBaseGrenade->GetDeflected() && pBaseGrenade->GetLauncher() )
-			{
-				pTFWeapon = dynamic_cast< CTFWeaponBase* >( pBaseGrenade->GetLauncher() );
-			}
-		}
-		else
-		{
-			CTFBaseRocket *pRocket = dynamic_cast< CTFBaseRocket* >( pInflictor );
-			if ( pRocket )
-			{
-				if ( pRocket->GetDeflected() && pRocket->GetLauncher() )
-				{
-					pTFWeapon = dynamic_cast< CTFWeaponBase* >( pRocket->GetLauncher() );
-				}
-			}
-		}
-	}
-
-	return pTFWeapon;
-}
-
-
-//-----------------------------------------------------------------------------
-// Strange (kill eater) tracking was reported to the item server. Items are
-// no longer owned, so these events are intentionally ignored.
-//-----------------------------------------------------------------------------
-void EconEntity_ValidateAndSendStrangeMessageToGC( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
-{
-}
-
-void EconEntity_OnOwnerKillEaterEvent( CEconEntity *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
-{
-}
-
-void EconItemInterface_OnOwnerKillEaterEvent( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
-{
-}
-
-void EconEntity_OnOwnerKillEaterEventNoPartner( CEconEntity *pEconEntity, CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
-{
-}
-
-void EconItemInterface_OnOwnerKillEaterEventNoPartner( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
-{
-}
-
-void EconEntity_ValidateAndSendStrangeMessageToGC_Batched( IEconItemInterface *pEconInterface, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
-{
-}
-
-void EconEntity_OnOwnerKillEaterEvent_Batched( CEconEntity *pEconEntity, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
-{
-}
-
-void EconItemInterface_OnOwnerKillEaterEvent_Batched( IEconItemInterface *pEconInterface, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue /*= 1*/ )
-{
-}
-
-void KillEaterEvents_FlushBatches()
-{
-}
-
-void HatAndMiscEconEntities_OnOwnerKillEaterEventNoParter( class CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue )
-{
-}
-
-void HatAndMiscEconEntities_OnOwnerKillEaterEvent( class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue )
-{
-}
-
-void EconEntity_OnOwnerUniqueEconEvent( IEconItemInterface *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType )
-{
-}
-
-void EconEntity_OnOwnerUniqueEconEvent( CEconEntity *pEconEntity, CTFPlayer *pOwner, CTFPlayer *pVictim, kill_eater_event_t eEventType )
-{
-}
-
-void EconEntity_NonEquippedItemKillTracking( CTFPlayer *pOwner, CTFPlayer *pVictim, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue = 1 )
-{
-}
-
-void EconEntity_NonEquippedItemKillTracking_NoPartner( CTFPlayer *pOwner, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue )
-{
-}
-
-void EconEntity_NonEquippedItemKillTracking( CTFPlayer *pOwner, CTFPlayer *pVictim, int nIncrementValue )
-{
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: Sends a soul with the specified value to every living member of the
 //			specified team, originating from vecPosition.
 //-----------------------------------------------------------------------------
@@ -8492,38 +8349,6 @@ void CTFGameRules::DropSpellPickup( const Vector& vPosition, int nTier /*= 0*/ )
 		pSpellPickup->DropSingleInstance( vecVelocity, NULL, 0 );
 	}
 }
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-static kill_eater_event_t g_eClassKillEvents[] =
-{
-	kKillEaterEvent_ScoutKill,					// TF_CLASS_SCOUT
-	kKillEaterEvent_SniperKill,					// TF_CLASS_SNIPER
-	kKillEaterEvent_SoldierKill,				// TF_CLASS_SOLDIER
-	kKillEaterEvent_DemomanKill,				// TF_CLASS_DEMOMAN
-	kKillEaterEvent_MedicKill,					// TF_CLASS_MEDIC
-	kKillEaterEvent_HeavyKill,					// TF_CLASS_HEAVYWEAPONS
-	kKillEaterEvent_PyroKill,					// TF_CLASS_PYRO
-	kKillEaterEvent_SpyKill,					// TF_CLASS_SPY
-	kKillEaterEvent_EngineerKill,				// TF_CLASS_ENGINEER
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_eClassKillEvents ) == (TF_LAST_NORMAL_CLASS - TF_FIRST_NORMAL_CLASS) );
-
-//-----------------------------------------------------------------------------
-static kill_eater_event_t g_eRobotClassKillEvents[] =
-{
-	kKillEaterEvent_RobotScoutKill,					// TF_CLASS_SCOUT
-	kKillEaterEvent_RobotSniperKill,				// TF_CLASS_SNIPER
-	kKillEaterEvent_RobotSoldierKill,				// TF_CLASS_SOLDIER
-	kKillEaterEvent_RobotDemomanKill,				// TF_CLASS_DEMOMAN
-	kKillEaterEvent_RobotMedicKill,					// TF_CLASS_MEDIC
-	kKillEaterEvent_RobotHeavyKill,					// TF_CLASS_HEAVYWEAPONS
-	kKillEaterEvent_RobotPyroKill,					// TF_CLASS_PYRO
-	kKillEaterEvent_RobotSpyKill,					// TF_CLASS_SPY
-	kKillEaterEvent_RobotEngineerKill,				// TF_CLASS_ENGINEER
-};
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_eRobotClassKillEvents ) == (TF_LAST_NORMAL_CLASS - TF_FIRST_NORMAL_CLASS) );
 
 void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &info )
 {
@@ -8744,274 +8569,10 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 		}
 	}
 
-	// credit for kill-eating weapons and anything else that might care
 	if ( pTFPlayerScorer && pTFPlayerVictim && pTFPlayerScorer != pTFPlayerVictim )
 	{
-		// Increment the server-side kill count for this weapon -- this is used for honorbound
-		// weapons and has nothing to do with strange weapons/stats.
+		// Increment the server-side kill count for this weapon -- this is used for honorbound weapons.
 		pTFPlayerScorer->IncrementKillCountSinceLastDeploy( info );
-
-		CTFWeaponBase *pTFWeapon = GetKilleaterWeaponFromDamageInfo( &info );
-		
-		kill_eater_event_t eKillEaterEvent = pTFWeapon														// if we have a weapon...
-											? pTFWeapon->GetKillEaterKillEventType()							// ...then ask it what type of event to report
-											: info.GetDamageCustom() == TF_DMG_CUSTOM_BOOTS_STOMP			// if we don't have a weapon, and we're hacking for kill types from wearables (!)...
-											? kKillEaterEvent_PlayerKillByBootStomp							// ...then use our hard-coded event
-											: kKillEaterEvent_PlayerKill;									// otherwise default to a normal player kill
-		
-		CEconEntity *pAttackerEconWeapon = NULL;
-
-		// Cosmetic Kill like manntreads or demo shield
-		if ( !pTFWeapon )
-		{
-			pAttackerEconWeapon = dynamic_cast< CEconEntity * >( info.GetWeapon() );
-		}
-		else
-		{
-			pAttackerEconWeapon = dynamic_cast< CEconEntity * >( pTFWeapon );
-		}
-		
-
-		if ( pAttackerEconWeapon )
-		{
-			if ( !( IsPVEModeActive() && pTFPlayerVictim->GetTeamNumber() == TF_TEAM_PVE_INVADERS ) )
-			{
-				// Any type of non-robot kill!
-				EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, eKillEaterEvent );
-
-				// Cosmetic any kill type tracking
-				{
-					HatAndMiscEconEntities_OnOwnerKillEaterEvent( pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_CosmeticKills );
-
-					// Halloween silliness: overworld kills for Merasmus carnival.
-					if ( IsHalloweenScenario( HALLOWEEN_SCENARIO_DOOMSDAY ) && !pTFPlayerScorer->m_Shared.InCond( TF_COND_HALLOWEEN_IN_HELL ) )
-					{
-						HatAndMiscEconEntities_OnOwnerKillEaterEvent( pTFPlayerScorer,
-																	  pTFPlayerVictim,
-																	  kKillEaterEvent_Halloween_OverworldKills );
-					}
-				}
-
-				// Operation Kills
-				EconEntity_NonEquippedItemKillTracking( pTFPlayerScorer, pTFPlayerVictim, 1 );
-
-				// Unique kill tracking?
-				// XXX(JohnS) - Disabling.  No longer collecting this on GC, never shipped code using this. See ECON_UNIQUE_EVENT_SUPPORT define
-				// EconEntity_OnOwnerUniqueEconEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_UniqueEvent__KilledAccountWithItem );
-
-				// Optional Taunt Kill tracking
-				if ( IsTauntDmg( info.GetDamageCustom() ) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_TauntKill );
-				}
-				// Scorch Shot Taunt is Different
-				else if ( info.GetDamageCustom() == TF_DMG_CUSTOM_FLARE_PELLET )
-				{
-					CBaseEntity *pInflictor = info.GetInflictor();
-					CTFProjectile_Flare *pFlare = dynamic_cast<CTFProjectile_Flare*>(pInflictor);
-					if ( pFlare && pFlare->IsFromTaunt() )
-					{
-						EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_TauntKill );
-					}
-				}
-
-				// Optional: also track "killed X players of this specific class".
-				int iVictimClassIndex = pTFPlayerVictim->GetPlayerClass()->GetClassIndex();
-				if ( iVictimClassIndex >= TF_FIRST_NORMAL_CLASS && iVictimClassIndex <= TF_LAST_NORMAL_CLASS )
-				{
-					const kill_eater_event_t eClassKillType = g_eClassKillEvents[ iVictimClassIndex - TF_FIRST_NORMAL_CLASS ];
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, eClassKillType );
-				}
-
-				// Optional : Kills while in Victory / Bonus time
-				if ( State_Get() == GR_STATE_TEAM_WIN && GetWinningTeam() != pTFPlayerVictim->GetTeamNumber() )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_VictoryTimeKill );
-				}
-
-				// Optional: also track "killed X players while they were in the air".
-				if ( !(pTFPlayerVictim->GetFlags() & FL_ONGROUND) && (pTFPlayerVictim->GetWaterLevel() == WL_NotInWater) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_AirborneEnemyKill );
-				}
-
-				// Optional: also track "killed X players with headshots".
-				if ( IsHeadshot( info.GetDamageCustom() ) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_HeadshotKill );
-				}
-
-				// Optional: also track "gibbed X players".
-				if ( pTFPlayerVictim->ShouldGib( info ) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_GibKill );
-				}
-
-				// Optional: also track "killed X players during full moons". We intentionally don't call into the
-				// game rules here because we don't want server variables to override this. Setting local time on the
-				// server will still allow it to happen but it at least takes a little effort.
-				if ( UTIL_IsHolidayActive( kHoliday_FullMoon ) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_PlayerKillDuringFullMoon );
-				}
-
-				// Optional: also track kills we make while we're dead (afterburn, pre-death-fired rocket, etc.)
-				if ( !pTFPlayerScorer->IsAlive() )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_PlayerKillPosthumous );
-				}
-
-				// Optional: also track kills that were specifically criticals.
-				if ( (info.GetDamageType() & DMG_CRITICAL) != 0 )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_PlayerKillCritical );
-				}
-				else 
-				{
-					// Not special at all kill
-					if ( pTFPlayerVictim->GetAttackBonusEffect() == kBonusEffect_None )
-					{
-						EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_NonCritKills );
-					}
-				}
-
-				// Optional: also track kills that were made while we were launched into the air from an explosion (ie., rocket-jumping).
-				if ( pTFPlayerScorer->InAirDueToExplosion() )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_PlayerKillWhileExplosiveJumping );
-				}
-
-				// Optional: also track kills where the victim was a spy who was invisible at the time of death.
-				if ( iVictimClassIndex == TF_CLASS_SPY && pTFPlayerVictim->m_Shared.GetPercentInvisible() > 0 )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_InvisibleSpiesKilled );
-				}
-
-				// Optional: also track kills where the victim was a medic with 100% uber.
-				if ( pTFPlayerVictim->MedicGetChargeLevel() >= 1.0f )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_MedicsWithFullUberKilled );
-				}
-
-				// Optional: also track kills where the killer was at low health when they dealt the final damage. Don't count
-				// kills with 0 or fewer health -- those would be post-mortem kills instead.
-				if ( ((float)pTFPlayerScorer->GetHealth() / (float)pTFPlayerScorer->GetMaxHealth()) <= 0.1f && pTFPlayerScorer->GetHealth() > 0 )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_KillWhileLowHealth );
-				}
-
-				// Optional: also track kills that take place during the Halloween holiday. We intentionally *do* check against
-				// the game rules logic here -- if folks want to enable Halloween mode on a server and play around, I don't see any
-				// reason why we benefit from stopping their fun.
-				if ( TF_IsHolidayActive( kHoliday_Halloween ) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_HalloweenKill );
-				}
-
-				// Optional: also track kills where the victim was completely underwater.
-				if ( pTFPlayerVictim->GetWaterLevel() >= WL_Eyes )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_UnderwaterKill );
-				}
-
-				// Optional: also track kills where we're under the effects of a medic's ubercharge.
-				if ( pTFPlayerScorer->m_Shared.InCond( TF_COND_INVULNERABLE ) || pTFPlayerScorer->m_Shared.InCond( TF_COND_INVULNERABLE_WEARINGOFF ) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_KillWhileUbercharged );
-				}
-
-				// Optional: also track kills where the victim was in the process of carrying the intel, capturing a point, or pushing
-				// the cart. The actual logic for "killed a flag carrier" is handled elsewhere because by this point we've forgotten
-				// if we had a flag before we died.
-				if ( pTFPlayerVictim->IsCapturingPoint() )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_DefenderKill );
-				}
-
-				// Optional: also track kills where the victim was at least N units from the person dealing the damage, where N is "however far
-				// you have to be to get the crowd chear noise". This also specifically checks to make sure the damage dealer is alive to avoid
-				// casing where you spectate far away, etc.
-				if ( pTFPlayerScorer->IsAlive() && (pTFPlayerScorer->GetAbsOrigin() - pTFPlayerVictim->GetAbsOrigin()).Length() >= 2000.0f )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_LongDistanceKill );
-				}
-
-				// Optional: also track kills where the victim was on fire at the time that they died. We can't check the condition flag
-				// here because that may or may not be active after they die, but instead we test to see whether they still had a burn queued
-				// up for the future as a proxy for "was on fire at this point".
-				if ( pTFPlayerVictim->m_Shared.GetFlameBurnTime() >= gpGlobals->curtime )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_BurningEnemyKill );
-				}
-
-				// Optional: also track kills where this kill ended someone else's killstreak, where "killstreak" starts when the first
-				// announcement happens. If Mike gets to hard-code constants, I do, too.
-				enum { kFirstKillStreakAnnouncement = 5 };
-				if ( pTFPlayerVictim->m_Shared.GetStreak( CTFPlayerShared::kTFStreak_Kills ) >= kFirstKillStreakAnnouncement )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_KillstreaksEnded );
-				}
-
-				// Optional: also track kills where the killer and the victim were basically right next to each other. This is hard-coded to
-				// 1.5x default melee swing range.
-				if ( pTFPlayerScorer->IsAlive() && (pTFPlayerScorer->GetAbsOrigin() - pTFPlayerVictim->GetAbsOrigin()).Length() <= 72.0f )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_PointBlankKills );
-				}
-
-				// Optional : Fullhealth kills
-				if ( pTFPlayerScorer->GetHealth() >= pTFPlayerScorer->GetMaxHealth() )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_FullHealthKills );
-				}
-
-				// Optional : Taunting Player kills
-				if ( pTFPlayerVictim->IsTaunting() )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_TauntingPlayerKills );
-				}
-			}
-			else
-			{
-				Assert( pTFPlayerVictim->GetTeamNumber() == TF_TEAM_PVE_INVADERS );
-
-				// Optional: also track kills where the victim was a robot in MvM
-				EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_RobotsDestroyed );
-
-				// Optional: also track "killed X Robots of this specific class".
-				int iVictimClassIndex = pTFPlayerVictim->GetPlayerClass()->GetClassIndex();
-				if ( iVictimClassIndex >= TF_FIRST_NORMAL_CLASS && iVictimClassIndex <= TF_LAST_NORMAL_CLASS )
-				{
-					const kill_eater_event_t eClassKillType = g_eRobotClassKillEvents[ iVictimClassIndex - TF_FIRST_NORMAL_CLASS ];
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, eClassKillType );
-				}
-
-				// Optional: specifically track miniboss kills separately from base robot kills.
-				if ( pTFPlayerVictim->IsMiniBoss() )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_MinibossRobotsDestroyed );
-				}
-
-				// Optional: track whether this shot killed a robot *after* penetrating something else.
-				if ( info.GetPlayerPenetrationCount() > 0 )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_RobotsDestroyedAfterPenetration );
-				}
-
-				// Optional: also track "killed X players with headshots", but for robots specifically.
-				if ( IsHeadshot( info.GetDamageCustom() ) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_RobotHeadshotKills );
-				}
-
-				// Optional: also track kills that take place during the Halloween holiday. See note for kKillEaterEvent_HalloweenKill
-				// regarding calling into game rules here.
-				if ( TF_IsHolidayActive( kHoliday_Halloween ) )
-				{
-					EconEntity_OnOwnerKillEaterEvent( pAttackerEconWeapon, pTFPlayerScorer, pTFPlayerVictim, kKillEaterEvent_HalloweenKillRobot );
-				}
-			}
-		}
 	}
 
 	BaseClass::PlayerKilled( pVictim, info );
@@ -9042,8 +8603,6 @@ void CTFGameRules::CalcDominationAndRevenge( CTFPlayer *pAttacker, CBaseEntity *
 	if ( IsPVEModeActive() )
 		return;
 
-	CEconEntity *pEconWeapon = dynamic_cast<CEconEntity *>( pWeapon );
-	
 	int nAttackerEntIdx = pAttacker->entindex();
 	if ( !IsIndexIntoPlayerArrayValid(nAttackerEntIdx) )
 		return;
@@ -9062,9 +8621,6 @@ void CTFGameRules::CalcDominationAndRevenge( CTFPlayer *pAttacker, CBaseEntity *
 
 		// record stats
 		CTF_GameStats.Event_PlayerDominatedOther( pAttacker );
-
-		// strange weapon stat tracking?
-		EconEntity_OnOwnerKillEaterEvent( pEconWeapon, pAttacker, pVictim, kKillEaterEvent_PlayerKillStartDomination );
 
 		IGameEvent *pDominationEvent = gameeventmanager->CreateEvent( "player_domination" );
 		if ( pDominationEvent )
@@ -9093,16 +8649,6 @@ void CTFGameRules::CalcDominationAndRevenge( CTFPlayer *pAttacker, CBaseEntity *
 
 		// record stats
 		CTF_GameStats.Event_PlayerRevenge( pAttacker );
-
-		// strange weapon stat tracking?
-		EconEntity_OnOwnerKillEaterEvent( pEconWeapon, pAttacker, pVictim, kKillEaterEvent_PlayerKillRevenge );
-	}
-	else if ( pAttacker->m_Shared.IsPlayerDominated( pVictim->entindex() ) )
-	{
-		// the killer killed someone who they were already dominating
-
-		// strange weapon stat tracking?
-		EconEntity_OnOwnerKillEaterEvent( pEconWeapon, pAttacker, pVictim, kKillEaterEvent_PlayerKillAlreadyDominated );
 	}
 }
 
@@ -9901,47 +9447,6 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 	int iWeaponID;
 	const char *killer_weapon_name = GetKillingWeaponName( info, pTFPlayerVictim, &iWeaponID );
 	const char *killer_weapon_log_name = killer_weapon_name;
-
-	// Kill eater events.
-	{
-		// Was this a sentry kill? If the sentry did the kill itself with bullets then it'll be the inflictor.
-		// If it got the kill by firing a rocket, the rocket will be the inflictor and the sentry will be the
-		// owner of the rocket.
-		//
-		// dynamic_cast quagmire of sadness below.
-		CObjectSentrygun *pSentrygun = dynamic_cast<CObjectSentrygun *>( pInflictor );
-		if ( !pSentrygun )
-		{
-			pSentrygun = pInflictor ? dynamic_cast<CObjectSentrygun *>( pInflictor->GetOwnerEntity() ) : NULL;
-		}
-
-		if ( pSentrygun )
-		{
-			// Try to grab the wrench that the engineer has equipped right now. We destroy sentries when wrenches
-			// get changed so whatever they have equipped right now counts for the wrench that built this sentry.
-			CTFPlayer *pBuilder = pSentrygun->GetBuilder();
-			if ( pBuilder )
-			{
-				EconEntity_OnOwnerKillEaterEvent( dynamic_cast<CEconEntity *>( pBuilder->GetEntityForLoadoutSlot( LOADOUT_POSITION_MELEE ) ), pScorer, pTFPlayerVictim, kKillEaterEvent_PlayerKillsBySentry );
-				// PDA's Also count Sentry kills
-				EconEntity_OnOwnerKillEaterEvent( dynamic_cast<CEconEntity *>( pBuilder->GetEntityForLoadoutSlot( LOADOUT_POSITION_PDA ) ), pScorer, pTFPlayerVictim, kKillEaterEvent_PlayerKillsBySentry );
-
-				// Check if the engineer is using a Wrangler on this sentry
-				CTFLaserPointer* pLaserPointer = dynamic_cast< CTFLaserPointer * >( pBuilder->GetEntityForLoadoutSlot( LOADOUT_POSITION_SECONDARY ) );
-				if ( pLaserPointer && pLaserPointer->HasLaserDot() )
-				{
-					EconEntity_OnOwnerKillEaterEvent( dynamic_cast<CEconEntity *>( pLaserPointer ), pScorer, pTFPlayerVictim, kKillEaterEvent_PlayerKillsByManualControlOfSentry );
-				}
-			}
-		}
-
-		// Should we award an assist kill to someone?
-		if ( pAssister )
-		{
-			EconEntity_OnOwnerKillEaterEvent( dynamic_cast<CEconEntity *>( pAssister->GetActiveWeapon() ), pAssister, pTFPlayerVictim, kKillEaterEvent_PlayerKillAssist );
-			HatAndMiscEconEntities_OnOwnerKillEaterEvent( pAssister, pTFPlayerVictim, kKillEaterEvent_CosmeticAssists );
-		}
-	}
 
 	if ( pScorer )	// Is the killer a client?
 	{

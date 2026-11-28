@@ -685,11 +685,6 @@ style_index_t CEconItem::GetStyle() const
 		return fStyleOverride;
 	}
 
-	// Styles that change with strange rank stay on the first one, as strange scores aren't tracked
-	static CSchemaAttributeDefHandle pAttrDef_ItemStyleStrange( "style changes on strange level" );
-	if ( pAttrDef_ItemStyleStrange && FindAttribute( pAttrDef_ItemStyleStrange ) )
-		return 0;
-
 	return m_unStyle;
 }
 
@@ -707,7 +702,7 @@ const char* CEconItem::FindIconURL( bool bLarge ) const
 	// NOTE:  These are not currently composable, so they return out when
 	//		  a match is found.  Once items are more composable, we'll want
 	//		  to keep adding all the components together to get the fully
-	//		  composed icon (ie. add the strange token, and the festive token, etc.)
+	//		  composed icon (ie. add the festive token, etc.)
 	uint32 unPaintKitDefIndex;
 	if ( GetPaintKitDefIndex( this, &unPaintKitDefIndex ) )
 	{
@@ -989,24 +984,6 @@ void CEconItem::OnTraded( uint32 unTradabilityDelaySeconds )
 // --------------------------------------------------------------------------
 void CEconItem::OnTransferredOwnership()
 {
-	// Reset all our strange scores.
-	for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-	{
-		const CEconItemAttributeDefinition *pAttrDef = GetKillEaterAttr_Score(i);
-
-		// Skip over any attributes our schema doesn't understand. We ideally wouldn't ever
-		// have this happen but if it does we don't want to ignore other valid attributes.
-		if ( !pAttrDef )
-			continue;
-
-		// Ignore any attributes we don't have on this item.
-		if ( !FindAttribute( pAttrDef ) )
-			continue;
-
-		// Zero out the value of this stat attribute.
-		SetDynamicAttributeValue( pAttrDef, 0u );
-	}
-
 	// Free accounts have the ability to trade any item out that they received in a trade.
 	SetFlag( kEconItemFlag_CanBeTradedByFreeAccounts );
 }

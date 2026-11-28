@@ -273,8 +273,6 @@ void CEmbeddedItemModelPanel::SetItem( CEconItemView *pItem )
 	SetMDL( MDLHANDLE_INVALID );
 	m_ItemModel.m_bDisabled = true;
 	m_ItemModel.m_MDL.SetMDL( MDLHANDLE_INVALID );
-	m_StatTrackModel.m_bDisabled = true;
-	m_StatTrackModel.m_MDL.SetMDL( MDLHANDLE_INVALID );
 
 	m_AttachedModels.Purge();
 
@@ -481,49 +479,6 @@ void CEmbeddedItemModelPanel::SetItem( CEconItemView *pItem )
 							attachedmodel_t	*pModel = m_pItem->GetItemDefinition()->GetAttachedModelDataFestivized( iTeam, i );
 							LoadAttachedModel( pModel );
 						}
-					}
-				}
-
-				// Stattrak
-				CAttribute_String attrModule;
-				if ( GetStattrak( m_pItem, &attrModule ) )
-				{
-					// Allow for already strange items
-					bool bIsStrange = false;
-					// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
-					for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-					{
-						if ( m_pItem->FindAttribute( GetKillEaterAttr_Score( i ) ) )
-						{
-							bIsStrange = true;
-							break;
-						}
-					}
-
-					if ( bIsStrange )
-					{
-						static CSchemaAttributeDefHandle pAttr_moduleScale( "weapon_stattrak_module_scale" );
-						// Does it have a stat track module
-						m_flStatTrackScale = 1.0f;
-						uint32 unFloatAsUint32 = 1;
-						if ( m_pItem->FindAttribute( pAttr_moduleScale, &unFloatAsUint32 ) )
-						{
-							m_flStatTrackScale = (float&)unFloatAsUint32;
-						}
-
-						MDLHandle_t hStatTrackMDL = mdlcache->FindMDL( attrModule.value().c_str() );
-						if ( mdlcache->IsErrorModel( hStatTrackMDL ) )
-						{
-							hStatTrackMDL = MDLHANDLE_INVALID;
-						}
-						m_StatTrackModel.m_MDL.SetMDL( hStatTrackMDL );
-						m_StatTrackModel.m_MDL.m_nSkin = m_ItemModel.m_MDL.m_nSkin;
-						mdlcache->Release( hStatTrackMDL ); // counterbalance addref from within FindMDL
-
-						m_StatTrackModel.m_MDL.m_pProxyData = static_cast<IClientRenderable*>(pItem);
-						m_StatTrackModel.m_bDisabled = false;
-						m_StatTrackModel.m_MDL.m_nSequence = ACT_IDLE;
-						SetIdentityMatrix( m_StatTrackModel.m_MDLToWorld );
 					}
 				}
 			}
@@ -908,14 +863,14 @@ void CEmbeddedItemModelPanel::Paint( void )
 
 			surface()->DrawSetTexture( m_iToolTargetItemTextureID );
 			
-			int iStrangeX = x + ( iWidth  * m_vecToolTargetItemImageOffset.x );
-			int iStrangeY = y + ( iHeight * m_vecToolTargetItemImageOffset.y );
+			int iTargetX = x + ( iWidth  * m_vecToolTargetItemImageOffset.x );
+			int iTargetY = y + ( iHeight * m_vecToolTargetItemImageOffset.y );
 			float flScale = m_vecToolTargetItemImageOffset.z;
 
-			surface()->DrawTexturedSubRect( iStrangeX,
-											iStrangeY,
-											iStrangeX + (iWidth * flScale),
-											iStrangeY + (iHeight * flScale),
+			surface()->DrawTexturedSubRect( iTargetX,
+											iTargetY,
+											iTargetX + (iWidth * flScale),
+											iTargetY + (iHeight * flScale),
 											flTexX,
 											flTexY,
 											flTexX + (flTexW ),
@@ -1212,39 +1167,6 @@ bool CEmbeddedItemModelPanel::UpdateParticle(
 }
 
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CEmbeddedItemModelPanel::RenderStatTrack( CStudioHdr *pStudioHdr, matrix3x4_t *pWorldMatrix )
-{
-	// Draw the merge MDLs.
-	if ( !m_StatTrackModel.m_bDisabled )
-	{
-		matrix3x4_t matMergeBoneToWorld[MAXSTUDIOBONES];
-
-		// Get the merge studio header.
-		studiohdr_t *pStatTrackStudioHdr = m_StatTrackModel.m_MDL.GetStudioHdr();
-		matrix3x4_t *pMergeBoneToWorld = &matMergeBoneToWorld[0];
-
-		// If we have a valid mesh, bonemerge it. If we have an invalid mesh we can't bonemerge because
-		// it'll crash trying to pull data from the missing header.
-		if ( pStatTrackStudioHdr != NULL )
-		{
-			CStudioHdr mergeHdr( pStatTrackStudioHdr, g_pMDLCache );
-			m_StatTrackModel.m_MDL.SetupBonesWithBoneMerge( &mergeHdr, pMergeBoneToWorld, pStudioHdr, pWorldMatrix, m_StatTrackModel.m_MDLToWorld );
-			for ( int i=0; i<mergeHdr.numbones(); ++i )
-			{
-				MatrixScaleBy( m_flStatTrackScale, pMergeBoneToWorld[i] );
-			}
-			m_StatTrackModel.m_MDL.Draw( m_StatTrackModel.m_MDLToWorld, pMergeBoneToWorld );
-		}
-
-		return true;
-	}
-
-	return false;
-}
-
 bool CEmbeddedItemModelPanel::RenderAttachedModels( CStudioHdr *pStudioHdr, matrix3x4_t *pWorldMatrix )
 {
 	// Draw the merge MDLs.
@@ -1278,7 +1200,6 @@ void CEmbeddedItemModelPanel::RenderingRootModel( IMatRenderContext *pRenderCont
 	{
 		// no model means not using pedestal. just use pStudioHdr to find the attachment points
 		UpdateParticle( pRenderContext, pStudioHdr, mdlHandle, pWorldMatrix );
-		RenderStatTrack( pStudioHdr, pWorldMatrix );
 		RenderAttachedModels( pStudioHdr, pWorldMatrix );
 		return;
 	}
@@ -1320,7 +1241,6 @@ void CEmbeddedItemModelPanel::RenderingRootModel( IMatRenderContext *pRenderCont
 
 		// update particle with the actual item model pItemStudioHdr
 		UpdateParticle( pRenderContext, &HDR, mdlHandle, pBoneToWorld );
-		RenderStatTrack( &HDR, pBoneToWorld );
 		RenderAttachedModels( &HDR, pBoneToWorld );
 	}
 }
@@ -1370,7 +1290,6 @@ CItemModelPanel::CItemModelPanel( vgui::Panel *parent, const char *name ) : vgui
 	m_pItemEquippedLabel = NULL;
 	m_pItemQuantityLabel = NULL;
 	m_pVisionRestrictionImage = NULL;
-	m_pIsStrangeImage = NULL;
 	m_pIsUnusualImage = NULL;
 	m_pIsLoanerImage = NULL;
 	m_pSeriesLabel = NULL;
@@ -1439,7 +1358,6 @@ void CItemModelPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 	m_pItemEquippedLabel = NULL;
 	m_pItemQuantityLabel = NULL;
 	m_pVisionRestrictionImage = NULL;
-	m_pIsStrangeImage = NULL;
 	m_pIsUnusualImage = NULL;
 	m_pIsLoanerImage = NULL;
 	m_pSeriesLabel = NULL;
@@ -1524,7 +1442,6 @@ void CItemModelPanel::LoadResFileForCurrentItem( bool bForceLoad )
 	m_pItemQuantityLabel = dynamic_cast<vgui::Label*>( FindChildByName( "quantitylabel", true ) );
 	m_pVisionRestrictionImage = dynamic_cast<vgui::ImagePanel*>( FindChildByName( "vision_restriction_icon", true ) );
 
-	m_pIsStrangeImage = dynamic_cast<vgui::ImagePanel*>( FindChildByName( "is_strange_icon", true ) );
 	m_pIsUnusualImage = dynamic_cast<vgui::ImagePanel*>( FindChildByName( "is_unusual_icon", true ) );
 	m_pIsLoanerImage = dynamic_cast<vgui::ImagePanel*>( FindChildByName( "is_loaner_icon", true ) );
 
@@ -1547,11 +1464,6 @@ void CItemModelPanel::LoadResFileForCurrentItem( bool bForceLoad )
 	{
 		m_pVisionRestrictionImage->SetKeyBoardInputEnabled( false );
 		m_pVisionRestrictionImage->SetMouseInputEnabled( false );
-	}
-	if ( m_pIsStrangeImage )
-	{
-		m_pIsStrangeImage->SetKeyBoardInputEnabled( false );
-		m_pIsStrangeImage->SetMouseInputEnabled( false );
 	}
 	if ( m_pIsUnusualImage )
 	{
@@ -1816,11 +1728,6 @@ void CItemModelPanel::PerformLayout( void )
 		m_pIsUnusualImage->SetPos( xpos - m_pIsUnusualImage->GetWide(), ypos );
 		ypos += m_pIsUnusualImage->GetTall() * 0.9;
 	}
-	if ( m_pIsStrangeImage && m_pIsStrangeImage->IsVisible() )
-	{
-		m_pIsStrangeImage->SetPos( xpos - m_pIsStrangeImage->GetWide(), ypos );
-		ypos += m_pIsStrangeImage->GetTall() * 0.9;
-	}
 	if ( m_pIsLoanerImage && m_pIsLoanerImage->IsVisible() )
 	{
 		m_pIsLoanerImage->SetPos( xpos - m_pIsLoanerImage->GetWide(), ypos );
@@ -2039,14 +1946,7 @@ void CItemModelPanel::SetItem( const CEconItemView *pItem )
 
 	if ( pItem && pItem->IsValid() )
 	{
-		// Items with kill eater attributes never match the previous version of themselves. This stops
-		// the code from otherwise being intelligent and preventing the complicated update of the item
-		// description, but in this case our kill count is part of that description and we want it to
-		// get updated.
-		static CSchemaFieldHandle<CEconItemAttributeDefinition> pAttrib_KillEater( "kill eater" );
-		const bool bCanMatch = !pItem->FindAttribute( pAttrib_KillEater );
-
-		if ( bCanMatch && m_ItemData.IsValid() )
+		if ( m_ItemData.IsValid() )
 		{
 			if ( m_ItemData.GetItemID() != INVALID_ITEM_ID )
 			{
@@ -2130,8 +2030,6 @@ void CItemModelPanel::SetItem( const CEconItemView *pItem )
 	{
 		UpdatePanels();
 	}
-
-	// TODO: Update only description for strange item in the same panel
 }
 
 //-----------------------------------------------------------------------------
@@ -2429,10 +2327,10 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 				if ( !m_bIsMouseOverPanel && line.unMetaType & kDescLineFlag_MouseOverPanel )
 					continue;
 
-				// m_bSpecialAttributesOnly, only show purple and orange text, ignore rest
+				// m_bSpecialAttributesOnly, only show purple text, ignore rest
 				if ( m_bSpecialAttributesOnly )
 				{
-					if ( line.eColor == ATTRIB_COL_UNUSUAL || line.eColor == ATTRIB_COL_STRANGE )
+					if ( line.eColor == ATTRIB_COL_UNUSUAL )
 					{
 						V_wcscat_safe( wszAttribBuffer, unWrittenLines++ == 0 ? L"" : L"\n" );					// add empty lines everywhere except before the first line
 						V_wcscat_safe( wszAttribBuffer, line.sText.Get() );
@@ -2507,10 +2405,10 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 
 			Color col = pScheme->GetColor( GetColorNameForAttribColor( line.eColor ), Color( 255, 255, 255, 255 ) );
 
-			// m_bSpecialAttributesOnly, only show purple and orange text, ignore rest
+			// m_bSpecialAttributesOnly, only show purple text, ignore rest
 			if ( m_bSpecialAttributesOnly )
 			{
-				if ( ( line.eColor != ATTRIB_COL_UNUSUAL && line.eColor != ATTRIB_COL_STRANGE ) )
+				if ( line.eColor != ATTRIB_COL_UNUSUAL )
 				{
 					continue;
 				}
@@ -2664,10 +2562,6 @@ void CItemModelPanel::HideAllModifierIcons()
 	if ( m_pVisionRestrictionImage )
 	{
 		m_pVisionRestrictionImage->SetVisible( false );
-	}
-	if ( m_pIsStrangeImage )
-	{
-		m_pIsStrangeImage->SetVisible( false );
 	}
 	if ( m_pIsUnusualImage )
 	{
@@ -2998,39 +2892,6 @@ void CItemModelPanel::UpdatePanels( void )
 		}
 	}
 
-	// Strange Icon
-	if ( m_pIsStrangeImage )
-	{
-		m_pIsStrangeImage->SetVisible( false );
-
-		if ( !m_bIsMouseOverPanel )
-		{
-			// Allow for already strange items
-			bool bIsStrange = false;
-			// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
-			for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-			{
-				if ( m_ItemData.FindAttribute( GetKillEaterAttr_Score( i ) ) )
-				{
-					bIsStrange = true;
-					break;
-				}
-			}
-			if ( bIsStrange )
-			{
-				if ( GetStattrak( &m_ItemData ) )
-				{
-					m_pIsStrangeImage->SetImage( "viewmode_statclock" );
-				}
-				else
-				{
-					m_pIsStrangeImage->SetImage( "viewmode_strange" );
-				}
-				m_pIsStrangeImage->SetVisible( true );
-			}
-		}
-	}
-	
 	// Unusual Icon
 	if ( m_pIsUnusualImage )
 	{

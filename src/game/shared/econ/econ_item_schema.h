@@ -168,7 +168,6 @@ enum
 enum attrib_effect_types_t
 {
 	ATTRIB_EFFECT_UNUSUAL = 0,
-	ATTRIB_EFFECT_STRANGE,
 	ATTRIB_EFFECT_NEUTRAL,
 	ATTRIB_EFFECT_POSITIVE,
 	ATTRIB_EFFECT_NEGATIVE,
@@ -596,19 +595,17 @@ enum item_capabilities_t
 	ITEM_CAP_CAN_CRAFT_MARK			= 1 << 11,
 	ITEM_CAP_PAINTABLE_TEAM_COLORS	= 1 << 12,
 	ITEM_CAP_CAN_BE_RESTORED		= 1 << 13,		// can users remove properties (paint, nametag, etc.) from this item via the in-game UI?
-	ITEM_CAP_CAN_USE_STRANGE_PARTS	= 1 << 14,
-	ITEM_CAP_CAN_CARD_UPGRADE		= 1 << 15,
-	ITEM_CAP_CAN_STRANGIFY			= 1 << 16,
-	ITEM_CAP_CAN_KILLSTREAKIFY		= 1 << 17,
-	ITEM_CAP_CAN_CONSUME			= 1 << 18,
-	ITEM_CAP_CAN_SPELLBOOK_PAGE		= 1 << 19,		// IT'S A VERB OKAY
-	ITEM_CAP_HAS_SLOTS				= 1 << 20,
-	ITEM_CAP_DUCK_UPGRADABLE		= 1 << 21,
-	ITEM_CAP_CAN_UNUSUALIFY			= 1 << 22,
-	NUM_ITEM_CAPS					= 23,
+	ITEM_CAP_CAN_CARD_UPGRADE		= 1 << 14,
+	ITEM_CAP_CAN_KILLSTREAKIFY		= 1 << 15,
+	ITEM_CAP_CAN_CONSUME			= 1 << 16,
+	ITEM_CAP_CAN_SPELLBOOK_PAGE		= 1 << 17,		// IT'S A VERB OKAY
+	ITEM_CAP_HAS_SLOTS				= 1 << 18,
+	ITEM_CAP_DUCK_UPGRADABLE		= 1 << 19,
+	ITEM_CAP_CAN_UNUSUALIFY			= 1 << 20,
+	NUM_ITEM_CAPS					= 21,
 };
 
-enum { ITEM_CAP_DEFAULT		 = ITEM_CAP_CAN_CRAFT_MARK | ITEM_CAP_CAN_BE_RESTORED | ITEM_CAP_CAN_USE_STRANGE_PARTS | ITEM_CAP_CAN_CARD_UPGRADE | ITEM_CAP_CAN_STRANGIFY | ITEM_CAP_CAN_KILLSTREAKIFY | ITEM_CAP_CAN_CONSUME | ITEM_CAP_CAN_GIFT_WRAP };	// what are the default capabilities on an item?
+enum { ITEM_CAP_DEFAULT		 = ITEM_CAP_CAN_CRAFT_MARK | ITEM_CAP_CAN_BE_RESTORED | ITEM_CAP_CAN_CARD_UPGRADE | ITEM_CAP_CAN_KILLSTREAKIFY | ITEM_CAP_CAN_CONSUME | ITEM_CAP_CAN_GIFT_WRAP };	// what are the default capabilities on an item?
 enum { ITEM_CAP_TOOL_DEFAULT = ITEM_CAP_NONE };																										// what are the default capabilities of a tool?
 
 struct bundleinfo_t
@@ -1849,8 +1846,6 @@ public:
 	virtual IEconTool						*CreateEconToolImpl( const char *pszToolType, const char *pszUseString, const char *pszUsageRestriction, item_capabilities_t unCapabilities, KeyValues *pUsageKV );
 
 	virtual CItemSelectionCriteria			*CreateItemCriteria( const char *pszContext, KeyValues *pItemCriteriaKV, CUtlVector<CUtlString> *pVecErrors = NULL );
-
-	virtual bool							BCanStrangeFilterApplyToStrangeSlotInItem( uint32 /*strange_event_restriction_t*/ unRestrictionType, uint32 unRestrictionValue, const IEconItemInterface *pItem, int iStrangeSlot, uint32 *out_pOptionalScoreType ) const;
 
 protected:
 	virtual void Reset( void );

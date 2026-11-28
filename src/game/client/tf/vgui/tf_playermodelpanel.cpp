@@ -532,65 +532,6 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 	EquipItem( pItem );
 	m_iCurrentSlotIndex = pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex );
 
-	m_StatTrackModel.m_bDisabled = true;
-	m_StatTrackModel.m_MDL.SetMDL( MDLHANDLE_INVALID );
-	m_StatTrackModel.m_pStudioHdr = NULL;  // ADDED: Clear the studio header
-
-	CAttribute_String attrModule;
-	if ( GetStattrak( m_pHeldItem, &attrModule ) )
-	{
-		// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
-		bool bIsStrange = false;
-		for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-		{
-			if ( m_pHeldItem->FindAttribute( GetKillEaterAttr_Score( i ) ) )
-			{
-				bIsStrange = true;
-				break;
-			}
-		}
-
-		if ( bIsStrange )
-		{
-			static CSchemaAttributeDefHandle pAttr_moduleScale( "weapon_stattrak_module_scale" );
-			// Does it have a stat track module
-			m_flStatTrackScale = 1.0f;
-			uint32 unFloatAsUint32 = 1;
-			if ( m_pHeldItem->FindAttribute( pAttr_moduleScale, &unFloatAsUint32 ) )
-			{
-				m_flStatTrackScale = (float&)unFloatAsUint32;
-			}
-
-			MDLHandle_t hStatTrackMDL = mdlcache->FindMDL( attrModule.value().c_str() );
-			if ( mdlcache->IsErrorModel( hStatTrackMDL ) )
-			{
-				hStatTrackMDL = MDLHANDLE_INVALID;
-			}
-
-			if ( hStatTrackMDL != MDLHANDLE_INVALID )
-			{
-				m_StatTrackModel.m_MDL.SetMDL( hStatTrackMDL );
-
-				studiohdr_t* pStudioHdr = mdlcache->GetStudioHdr( hStatTrackMDL );
-				if ( pStudioHdr )
-				{
-					if ( !m_StatTrackModel.m_pStudioHdr )
-					{
-						m_StatTrackModel.m_pStudioHdr = new CStudioHdr();
-					}
-					m_StatTrackModel.m_pStudioHdr->Init( pStudioHdr, mdlcache );
-				}
-
-				mdlcache->Release( hStatTrackMDL );
-
-				m_StatTrackModel.m_MDL.m_pProxyData = static_cast<IClientRenderable*>( pItem );
-				m_StatTrackModel.m_bDisabled = false;
-				m_StatTrackModel.m_MDL.m_nSequence = ACT_IDLE;
-				SetIdentityMatrix( m_StatTrackModel.m_MDLToWorld );
-			}
-		}
-	}
-
 	SetSequenceLayers( NULL, 0 );
 
 	// See if our VCD is overridden
@@ -1253,14 +1194,6 @@ void CTFPlayerModelPanel::UpdatePreviewVisuals()
 		SetMDLSkinForTeam( GetMergeMDL( m_MergeMDL ), GetPreviewItem( m_pHeldItem ), m_iTeam );
 	}
 
-	// Set the StatTrack model skin
-	if ( !m_StatTrackModel.m_bDisabled )
-	{
-		int iSkin = 0;
-		iSkin = m_iTeam == TF_TEAM_RED ? 0 : 1;
-		m_StatTrackModel.m_MDL.m_nSkin = iSkin;
-	}
-
 	// Set the skin for all other equipped items (wearables, etc).
 	for ( int i=0; i<m_vecDynamicAssetsLoaded.Count(); i++ )
 	{
@@ -1467,7 +1400,6 @@ void CTFPlayerModelPanel::RenderingMergedModel( IMatRenderContext *pRenderContex
 	//render the attached models ONLY if the current slot is the position for this item, OR if the current slot is a taunt AND this item is a weapon
 	if ( m_iCurrentSlotIndex == iPosition || ( m_iCurrentSlotIndex >= LOADOUT_POSITION_TAUNT && iSystem == SYSTEM_WEAPON ) )
 	{
-		RenderStatTrack( pStudioHdr, pWorldMatrix );
 		RenderAttachedModels( pStudioHdr, pWorldMatrix );
 	}
 }
@@ -1494,53 +1426,6 @@ IMaterial* CTFPlayerModelPanel::GetOverrideMaterial( MDLHandle_t mdlHandle )
 	return NULL;
 }
 
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-bool CTFPlayerModelPanel::RenderStatTrack( CStudioHdr *pStudioHdr, matrix3x4_t *pWorldMatrix )
-{
-	// Draw the merge MDLs.
-	if ( !m_StatTrackModel.m_bDisabled )
-	{
-		matrix3x4_t matMergeBoneToWorld[MAXSTUDIOBONES];
-
-		// Get the StatTrak model's studio header from the MDL cache
-		CStudioHdr* pStatTrackStudioHdr = m_StatTrackModel.m_pStudioHdr;
-
-		// If m_pStudioHdr isn't set, try to get it from the MDL directly
-		if ( !pStatTrackStudioHdr )
-		{
-			MDLHandle_t hStatTrackMDL = m_StatTrackModel.m_MDL.GetMDL();
-			if ( hStatTrackMDL != MDLHANDLE_INVALID )
-			{
-				pStatTrackStudioHdr = GetMergeMDLStudioHdr( hStatTrackMDL );
-			}
-		}
-
-		matrix3x4_t* pMergeBoneToWorld = &matMergeBoneToWorld[0];
-
-		// If we have a valid mesh, bonemerge it. If we have an invalid mesh we can't bonemerge because
-		// it'll crash trying to pull data from the missing header.
-		if ( pStatTrackStudioHdr != NULL && pStudioHdr != NULL )
-		{
-			// The StatTrak model should bone-merge with the WEAPON (pStudioHdr), not the player model
-			// Parameters: (source header, output matrices, parent header, parent matrices, local transform)
-			m_StatTrackModel.m_MDL.SetupBonesWithBoneMerge( pStatTrackStudioHdr, pMergeBoneToWorld, pStudioHdr, pWorldMatrix, m_StatTrackModel.m_MDLToWorld );
-
-			// Scale the StatTrak model's bones, not the player model bones
-			for ( int i = 0; i < pStatTrackStudioHdr->numbones(); ++i )
-			{
-				MatrixScaleBy( m_flStatTrackScale, pMergeBoneToWorld[i] );
-			}
-			m_StatTrackModel.m_MDL.Draw( m_StatTrackModel.m_MDLToWorld, pMergeBoneToWorld );
-		}
-
-		return true;
-	}
-
-	return false;
-}
-
 bool CTFPlayerModelPanel::RenderAttachedModels( CStudioHdr* pStudioHdr, matrix3x4_t* pWorldMatrix )
 {
 	// Draw the merge MDLs.
@@ -1564,7 +1449,6 @@ bool CTFPlayerModelPanel::RenderAttachedModels( CStudioHdr* pStudioHdr, matrix3x
 	return true;
 }
 
-//-----------------------------------------------------------------------------
 bool CTFPlayerModelPanel::UpdateCosmeticParticles( 
 	IMatRenderContext				*pRenderContext, 
 	CStudioHdr						*pStudioHdr, 

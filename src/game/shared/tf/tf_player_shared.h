@@ -968,11 +968,6 @@ private:
 	float m_fCloakConsumeRate;
 	float m_fCloakRegenRate;
 	bool  m_bMotionCloak;
-#ifdef GAME_DLL
-	// Cloak Strange Tracking
-	float m_flCloakStartTime;
-#endif
-
 	float m_fEnergyDrinkConsumeRate;
 	float m_fEnergyDrinkRegenRate;
 
