@@ -1288,9 +1288,6 @@ void ExtinguishPlayer( CEconEntity *pExtinguisher, CTFPlayer *pOwner, CTFPlayer 
 		gameeventmanager->FireEvent( event, true );
 	}
 
-	// stats
-	EconEntity_OnOwnerKillEaterEvent( pExtinguisher, pOwner, pTarget, kKillEaterEvent_BurningAllyExtinguished );
-
 	UTIL_LogPrintf( "\"%s<%i><%s><%s>\" triggered \"player_extinguished\" against \"%s<%i><%s><%s>\" with \"%s\" (attacker_position \"%d %d %d\") (victim_position \"%d %d %d\")\n",    
 				pOwner->GetPlayerName(), pOwner->GetUserID(), pOwner->GetNetworkIDString(), pOwner->GetTeam()->GetName(),
 				pTarget->GetPlayerName(), pTarget->GetUserID(), pTarget->GetNetworkIDString(), pTarget->GetTeam()->GetName(),
@@ -1915,31 +1912,6 @@ bool CTFFlameThrower::DeflectEntity( CBaseEntity *pTarget, CTFPlayer *pOwner, Ve
 		return false;
 	}
 
-	// Grab the owner of the projectile *before* we reflect it.
-	CTFPlayer *pTFPlayerVictim = dynamic_cast< CTFPlayer * >( pTarget->GetOwnerEntity() );
-	if ( !pTFPlayerVictim )
-	{
-		// We can't use OwnerEntity for grenades, because then the owner can't shoot them with his hitscan weapons (due to collide rules)
-		// Thrower is used to store the person who threw the grenade, for damage purposes.
-		CBaseGrenade *pBaseGrenade = dynamic_cast< CBaseGrenade* >( pTarget );
-		if ( pBaseGrenade )
-		{
-			pTFPlayerVictim = dynamic_cast< CTFPlayer * >( pBaseGrenade->GetThrower() );
-		}
-	}
-	if ( !pTFPlayerVictim )
-	{
-		// Is the OwnerEntity() a base object, like a sentry gun shooting rockets at us?
-		if ( pTarget->GetOwnerEntity() && pTarget->GetOwnerEntity()->IsBaseObject() )
-		{
-			CBaseObject *pObj = dynamic_cast< CBaseObject * >( pTarget->GetOwnerEntity() );
-			if ( pObj )
-			{
-				pTFPlayerVictim = dynamic_cast< CTFPlayer * >( pObj->GetOwner() );
-			}
-		}
-	}
-
 	bool bDeflected = BaseClass::DeflectEntity( pTarget, pOwner, vecForward );
 	if ( bDeflected )
 	{
@@ -1952,7 +1924,6 @@ bool CTFFlameThrower::DeflectEntity( CBaseEntity *pTarget, CTFPlayer *pOwner, Ve
 		else
 		{
 			pTarget->EmitSound( "Weapon_FlameThrower.AirBurstAttackDeflect" );
-			EconEntity_OnOwnerKillEaterEvent( this, pOwner, pTFPlayerVictim, kKillEaterEvent_ProjectileReflect );
 		}
 	}
 	return bDeflected;

@@ -709,19 +709,6 @@ int	CTFProjectile_Arrow::GetArrowSkin() const
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTFProjectile_Arrow::OnArrowMissAllPlayers()
-{
-	CTFPlayer* pOwner = ToTFPlayer( GetOwnerEntity() );
-	if( pOwner && pOwner->IsPlayerClass( TF_CLASS_SNIPER ) )
-	{
-		EconEntity_OnOwnerKillEaterEventNoPartner( assert_cast<CEconEntity *>( m_hLauncher.Get() ), pOwner, kKillEaterEvent_NEGATIVE_SniperShotsMissed );
-	}
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
 void CTFProjectile_Arrow::ArrowTouch( CBaseEntity *pOther )
 {
 	// Safety net hack:
@@ -766,13 +753,6 @@ void CTFProjectile_Arrow::ArrowTouch( CBaseEntity *pOther )
 	{
 		// Check to see if we struck the skybox.
 		CheckSkyboxImpact( pOther );
-
-		// If we've only got 1 entity in the hit list (the attacker by default) and we've not been deflected
-		// then we can consider this arrow to have completely missed all players.
-		if( m_HitEntities.Count() == 1 && GetDeflected() == 0 )
-		{
-			OnArrowMissAllPlayers();
-		}
 
 		return;
 	}
@@ -1302,8 +1282,6 @@ void CTFProjectile_HealingBolt::ImpactTeamPlayer( CTFPlayer *pOther )
 		pMedigun->AddCharge( ( iActualHealed / flGainRate ) * gpGlobals->frametime );
 	}
 	pOther->m_Shared.AddCond( TF_COND_HEALTH_OVERHEALED, 1.2f );
-
-	EconEntity_OnOwnerKillEaterEvent_Batched( dynamic_cast<CEconEntity *>( GetLauncher() ), pOwner, pOther, kKillEaterEvent_AllyHealingDone, flHealth );
 }
 
 

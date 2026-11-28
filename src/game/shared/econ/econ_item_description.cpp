@@ -211,21 +211,6 @@ void CEconItemDescription::YieldingCacheDescriptionData( const CLocalizationProv
 	{
 		YieldingFillOutAccountPersonaName( pLocalizationProvider, vecSteamAccountIDs[i] );
 	}
-
-	// Look up the persona names for each account referencing an attribute indirectly (ie., just stuffed
-	// into 32 bits).
-	for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-	{
-		uint32 unRestrictionType;
-		if ( pEconItem->FindAttribute( GetKillEaterAttr_Restriction(i), &unRestrictionType ) &&
-			 unRestrictionType == kStrangeEventRestriction_VictimSteamAccount )
-		{
-			uint32 unAccountID;
-			DbgVerify( pEconItem->FindAttribute( GetKillEaterAttr_RestrictionValue(i), &unAccountID ) );
-			YieldingFillOutAccountPersonaName( pLocalizationProvider, unAccountID );
-		}
-	}
-
 }
 
 void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
@@ -274,24 +259,6 @@ void CEconItemDescription::GenerateDescriptionLines( const CLocalizationProvider
 //			strings, custom renaming, craft numbers, and anything else we decide
 //			to throw at it.
 // --------------------------------------------------------------------------
-
-/*static*/ uint32 GetScoreTypeForKillEaterAttr( const IEconItemInterface *pEconItem, const CEconItemAttributeDefinition *pAttribDef )
-{
-	// What sort of event are we tracking? If we don't have an attribute at all we're one of the
-	// old kill-eater weapons that didn't specify what it was tracking.
-	uint32 unKillEaterEventType = 0;
-
-	// This will overwrite our default 0 value if we have a value set but leave it if not.
-	{
-		float fKillEaterEventType;
-		if ( FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pEconItem, pAttribDef, &fKillEaterEventType ) )
-		{
-			unKillEaterEventType = fKillEaterEventType;
-		}
-	}
-
-	return unKillEaterEventType;
-}
 
 // The item backend may add craft numbers well past what we want to display in the game. This
 // function determines whether a given number should be visible rather than always showing
@@ -702,58 +669,6 @@ void CEconItemDescription::Generate_ItemName( const CLocalizationProvider *pLoca
 	}
 }
 
-class CStrangeRestrictionAttrWrapper
-{
-public:
-	CStrangeRestrictionAttrWrapper( const CLocalizationProvider *pLocalizationProvider, const locchar_t *loc_In )
-		: m_str( loc_In ? pLocalizationProvider->Find( "ItemTypeDescStrangeFilterSubStr" ) : LOCCHAR(""), loc_In ? loc_In : LOCCHAR("") )
-	{
-		//
-	}
-
-	const locchar_t *operator *() const
-	{
-		return static_cast<const locchar_t *>( m_str );
-	}
-
-private:
-	CConstructLocalizedString m_str;
-};
-
-const locchar_t *CEconItemDescription::GetLocalizedStringForStrangeRestrictionAttr( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem, int iAttrIndex ) const
-{
-	uint32 unRestrictionType;
-	uint32 unRestrictionValue;
-	if ( !pEconItem->FindAttribute( GetKillEaterAttr_Restriction( iAttrIndex ), &unRestrictionType ) ||
-		 !pEconItem->FindAttribute( GetKillEaterAttr_RestrictionValue( iAttrIndex ), &unRestrictionValue ) ||
-		 unRestrictionType == kStrangeEventRestriction_None )
-	{
-		return NULL;
-	}
-
-	switch ( unRestrictionType )
-	{
-#ifdef PROJECT_TF
-	case kStrangeEventRestriction_Map:
-	{
-		const CTFMapMetadata *pMap = TFMapMetadata()->FindByDefIndex( unRestrictionValue );
-		if ( pMap && pMap->GetLocalizedNameToken() )
-			return pLocalizationProvider->Find( pMap->GetLocalizedNameToken() );
-	}
-	case kStrangeEventRestriction_Competitive:
-	{
-		return pLocalizationProvider->Find( "ItemTypeDescStrangeFilterCompetitive" );
-	}
-#endif // PROJECT_TF
-
-	case kStrangeEventRestriction_VictimSteamAccount:
-		return FindAccountPersonaName( unRestrictionValue );
-	}
-
-	return NULL;
-}
-
-
 // --------------------------------------------------------------------------
 // Purpose:
 // --------------------------------------------------------------------------
@@ -793,11 +708,10 @@ void CEconItemDescription::Generate_ItemLevelDesc( const CLocalizationProvider *
 
 	const locchar_t *locTypename = pLocalizationProvider->Find( pItemDef->GetItemTypeName() );
 
-	// Not strange, but if you are paint kitted dont create this
+	// War Painted items don't show a type line
 	if ( GetPaintKitDefIndex( pEconItem ) )
 		return;
 
-	// If we didn't generate a fancy strange name, we fall back to our default behavior.
 	Generate_ItemLevelDesc_Default( pLocalizationProvider, pEconItem, locTypename );
 }
 
@@ -1752,7 +1666,6 @@ static attrib_colors_t GetAttributeDefaultColor( const CEconItemAttributeDefinit
 	case ATTRIB_EFFECT_NEUTRAL:			return ATTRIB_COL_NEUTRAL;
 	case ATTRIB_EFFECT_POSITIVE:		return ATTRIB_COL_POSITIVE;
 	case ATTRIB_EFFECT_NEGATIVE:		return ATTRIB_COL_NEGATIVE;
-	case ATTRIB_EFFECT_STRANGE:			return ATTRIB_COL_STRANGE;
 	case ATTRIB_EFFECT_UNUSUAL:			return ATTRIB_COL_UNUSUAL;
 	}
 

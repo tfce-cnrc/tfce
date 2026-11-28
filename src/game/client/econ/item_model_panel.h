@@ -168,15 +168,10 @@ private:
 	void					UpdateCameraForIcon();
 	int						m_iCameraAttachment;
 
-	bool					RenderStatTrack( CStudioHdr *pStudioHdr, matrix3x4_t *pWorldMatrix );
-	MDLData_t				m_StatTrackModel;
-
 	bool					RenderAttachedModels( CStudioHdr *pStudioHdr, matrix3x4_t *pWorldMatrix );
 	void					LoadAttachedModel( attachedmodel_t *pModel );
 
 	CUtlVector< MDLData_t > m_AttachedModels;
-
-	float					m_flStatTrackScale;
 
 	CPanelAnimationVar( bool, m_bForceUseModel, "force_use_model", "0" );
 	CPanelAnimationVar( bool, m_bUseItemRenderTarget, "use_item_rendertarget", "0" );
@@ -318,7 +313,6 @@ private:
 	vgui::Label			*m_pItemEquippedLabel;
 	vgui::Label			*m_pItemQuantityLabel;
 	vgui::ImagePanel	*m_pVisionRestrictionImage;
-	vgui::ImagePanel	*m_pIsStrangeImage;
 	vgui::ImagePanel	*m_pIsUnusualImage;
 	vgui::ImagePanel	*m_pIsLoanerImage;
 	vgui::Label			*m_pSeriesLabel;

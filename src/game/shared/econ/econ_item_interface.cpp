@@ -278,8 +278,8 @@ bool IEconItemInterface::IsMarketable() const
 		if ( pItemDef->GetTypedEconTool<CEconTool_WrappedGift>() )
 			return false;
 
-		// All other tools are listable. This includes keys, paints, backpack expanders, strange
-		// parts, Halloween spells, wedding rings, etc. It does not includes gifts (see above),
+		// All other tools are listable. This includes keys, paints, backpack expanders,
+		// Halloween spells, wedding rings, etc. It does not includes gifts (see above),
 		// noisemakers, or crates (see below).
 		if ( pItemDef->IsTool() )
 			return true;
@@ -327,16 +327,6 @@ bool IEconItemInterface::IsMarketable() const
 		const CEconTool_Gift *pEconToolGift = pItemDef->GetTypedEconTool<CEconTool_Gift>();
 		if ( pEconToolGift )
 			return true;
-
-		// Strange items.  Dont just check for strange quality, actually check for a strange attribute.
-		// See if we've got any strange attributes.
-		for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-		{
-			if ( FindAttribute( GetKillEaterAttr_Score( i ) ) )
-			{
-				return true;
-			}
-		}
 	}
 #endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 
@@ -362,11 +352,6 @@ const char	*IEconItemInterface::GetDefinitionString( const char *pszKeyName, con
 	if ( pDef )
 		return pDef->GetDefinitionString( pszKeyName, pszDefaultValue );
 	return pszDefaultValue;
-}
-
-bool IEconItemInterface::BIsStrange() const
-{
-	return BIsItemStrange( this );
 }
 
 bool IEconItemInterface::BIsUnusual() const
@@ -408,27 +393,6 @@ bool GetPaintKitWear( const IEconItemInterface *pItem, float &flWear )
 	AssertMsg( !bHasPaintkit, "No Wear Found on Item [%llu - %s] that has a Paintkit!", pItem->GetID(), pItem->GetItemDefinition()->GetDefinitionName() );
 
 	return bHasPaintkit;
-}
-
-bool GetStattrak( const IEconItemInterface *pItem, CAttribute_String *pAttrModule /*= NULL*/ )
-{
-	// only paintkited item can have stattrack
-	if ( !GetPaintKitDefIndex( pItem ) )
-	{
-		return false;
-	}
-
-	// check if this can be stattrack
-	static CSchemaAttributeDefHandle pAttribDef_StatModule( "weapon_uses_stattrak_module" );
-	CAttribute_String attrModule;
-	bool bRet = pAttribDef_StatModule && pItem->FindAttribute( pAttribDef_StatModule, &attrModule ) && attrModule.has_value();
-
-	if ( pAttrModule )
-	{
-		*pAttrModule = attrModule;
-	}
-
-	return bRet;
 }
 
 const char *GetPaintKitMaterialOverride( const IEconItemInterface *pItem )

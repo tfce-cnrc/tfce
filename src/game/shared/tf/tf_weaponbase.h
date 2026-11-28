@@ -34,7 +34,6 @@
 // Client specific.
 #if defined( CLIENT_DLL )
 #define CTFWeaponBase C_TFWeaponBase
-#define CTFWeaponAttachmentModel C_TFWeaponAttachmentModel
 #define CTFWeaponBaseGrenadeProj C_TFWeaponBaseGrenadeProj
 #include "tf_fx_muzzleflash.h"
 #include "GameEventListener.h"
@@ -49,7 +48,6 @@
 class CTFPlayer;
 class CBaseObject;
 class CTFWeaponBaseGrenadeProj;
-class CTFWeaponAttachmentModel;
 
 // Given an ammo type (like from a weapon's GetPrimaryAmmoType()), this compares it
 // against the ammo name you specify.
@@ -83,20 +81,6 @@ struct BobState_t
 	float m_flLastSpeed;
 	float m_flVerticalBob;
 	float m_flLateralBob;
-};
-
-enum EWeaponStrangeType_t
-{
-	STRANGE_UNKNOWN = -1,
-	STRANGE_NOT_STRANGE = 0,
-	STRANGE_IS_STRANGE = 1,
-};
-
-enum EWeaponStatTrakModuleType_t
-{
-	MODULE_UNKNOWN = -1,
-	MODULE_NONE = 0,
-	MODULE_FOUND = 1,
 };
 
 #ifdef CLIENT_DLL
@@ -436,8 +420,6 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	virtual float	GetJarateTime() { return 0.f; }
 
 	void			ApplyItemRegen( void );
-
-	kill_eater_event_t GetKillEaterKillEventType() const;
 #endif
 
 	// Utility.
@@ -641,19 +623,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	bool			IsHonorBound( void ) const;
 
-	EWeaponStrangeType_t	GetStrangeType();
-	bool					BHasStatTrakModule();
 #ifdef CLIENT_DLL
-	// StatTrak View Model Test
-	void					UpdateAllViewmodelAddons( void );
-
-	void					AddStatTrakModel( CEconItemView *pItem, int nStatTrakType, AccountID_t holderAcctId );
-	void					RemoveViewmodelStatTrak( void );
-	void					RemoveWorldmodelStatTrak( void );
-
-	CHandle< CTFWeaponAttachmentModel > m_viewmodelStatTrakAddon;
-	CHandle< CTFWeaponAttachmentModel > m_worldmodelStatTrakAddon;
-
 	virtual const Vector&	GetViewmodelOffset() OVERRIDE;
 #endif
 
@@ -703,8 +673,6 @@ protected:
 	bool			m_bCurrentCritIsRandom;
 	bool			m_bCurrentAttackIsDuringDemoCharge;
 
-	EWeaponStrangeType_t			m_eStrangeType;
-	EWeaponStatTrakModuleType_t		m_eStatTrakModuleType;
 
 	CNetworkVar(	bool,	m_bLowered );
 
@@ -815,31 +783,5 @@ bool WeaponID_IsSniperRifle( int iWeaponID );
 bool WeaponID_IsSniperRifleOrBow( int iWeaponID );
 
 #define WEAPON_RANDOM_RANGE 10000
-
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// CTFWeaponAttachmentModel 
-//-----------------------------------------------------------------------------
-class CTFWeaponAttachmentModel : public CBaseAnimating, public IHasOwner
-{
-	DECLARE_CLASS( CTFWeaponAttachmentModel, CBaseAnimating );
-public:
-	CTFWeaponAttachmentModel() { m_bIsViewModelAttachment = false; m_hWeaponAssociatedWith = NULL; }
-
-	virtual bool ShouldDraw( void );
-	
-	void				Init( CBaseEntity *pParent, CTFWeaponBase *pAssociatedWeapon, bool bIsViewModel );
-	void				SetWeaponAssociatedWith( CTFWeaponBase *pWeapon ) { m_hWeaponAssociatedWith = pWeapon; }
-	CBaseEntity*		GetWeaponAssociatedWith( void ) const { return m_hWeaponAssociatedWith.Get(); }
-
-	bool BIsViewModelAttachment() { return m_bIsViewModelAttachment; }
-	
-	virtual CBaseEntity	*GetOwnerViaInterface( void ) OVERRIDE { return m_hWeaponAssociatedWith.Get() ? m_hWeaponAssociatedWith.Get()->GetOwner() : NULL; }
-private:
-
-	bool m_bIsViewModelAttachment;
-	CHandle< CTFWeaponBase > m_hWeaponAssociatedWith;
-};
-#endif // CLIENT_DLL
 
 #endif // TF_WEAPONBASE_H

@@ -108,23 +108,11 @@ enum EItemAction
 	k_EItemActionSupportDescribe_Add		 = 56,
 	k_EItemActionSupportDescribe_Remove		 = 57,
 
-	k_EItemActionStrangePartApply_Add		 = 58,
-	k_EItemActionStrangePartApply_Remove	 = 59,
-	k_EItemActionStrangeScoreReset_Add		 = 60,
-	k_EItemActionStrangeScoreReset_Remove	 = 61,
-	k_EItemActionStrangePartRemove_Add		 = 62,
-	k_EItemActionStrangePartRemove_Remove	 = 63,
-
-	k_EItemActionSupportStrangify_Add		 = 64,
-	k_EItemActionSupportStrangify_Remove	 = 65,
-
 	k_EItemActionUpgradeCardApply_Add		 = 66,
 	k_EItemActionUpgradeCardApply_Remove	 = 67,
 	k_EItemActionUpgradeCardRemove_Add		 = 68,
 	k_EItemActionUpgradeCardRemove_Remove	 = 69,
 
-	k_EItemActionStrangeRestrictionApply_Add	= 70,
-	k_EItemActionStrangeRestrictionApply_Remove	= 71,
 	k_EItemActionTransmogrify_Add				= 72,
 	k_EItemActionTransmogrify_Remove			= 73,
 	k_EItemActionHalloweenSpellPageAdd_Add		= 74,
@@ -154,8 +142,6 @@ enum EItemAction
 	k_EItemActionWeddingRing_AddPartner		 = 119,
 	k_EItemActionEconSetUnowned				 = 120,
 	k_EItemActionEconSetOwned				 = 121,
-	k_EItemActionStrangifyItem_Add			 = 122,
-	k_EItemActionStrangifyItem_Remove		 = 123,
 	k_EItemActionConsumeItem_Consume_ToolRemove		= 124,
 	k_EItemActionConsumeItem_Consume_ToolAdd		= 125,
 	k_EItemActionConsumeItem_Consume_InputRemove	= 126,
@@ -218,8 +204,6 @@ enum EItemAction
 	k_EItemAction_QuestComplete_Remove				= 214,
 
 	k_EItemAction_QuestLoaner_Add					= 215,
-	k_EItemActionStrangeCountTransfer_Add			= 216,
-	k_EItemActionStrangeCountTransfer_Remove		= 217,
 
 	k_EItemActionCraftCollectionUpgrade_Add			= 218,
 	k_EItemActionCraftCollectionUpgrade_Remove		= 219,
@@ -238,9 +222,6 @@ enum EItemAction
 
 	k_EItemActionRemoveItemDynamicAttr_Add			= 228,
 	k_EItemActionRemoveItemDynamicAttr_Remove		= 229,
-
-	k_EItemActionCraftStatClockTradeUp_Add			= 230,
-	k_EItemActionCraftStatClockTradeUp_Remove		= 231,
 
 	k_EItemActionViralCompetitiveBetaPass_Drop		= 232,
 
@@ -476,7 +457,6 @@ enum attrib_colors_t
 	ATTRIB_COL_component_flags,
 	ATTRIB_COL_LIMITED_QUANTITY,
 
-	ATTRIB_COL_STRANGE,
 	ATTRIB_COL_UNUSUAL,
 
 	NUM_ATTRIB_COLORS,
@@ -497,178 +477,6 @@ enum recipecategories_t
 	NUM_RECIPE_CATEGORIES
 };
 extern const char *g_szRecipeCategoryStrings[NUM_RECIPE_CATEGORIES];
-
-//-----------------------------------------------------------------------------
-// Kill eater support.
-// Strange counters and strange parts
-//-----------------------------------------------------------------------------
-#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
-enum kill_eater_event_t
-{
-	kKillEaterEvent_PlayerKill = 0,			// default; items with no event type specified use this
-	kKillEaterEvent_UberActivated,
-	kKillEaterEvent_PlayerKillAssist,
-	kKillEaterEvent_PlayerKillsBySentry,	// your sentry you built with this item killed someone
-	kKillEaterEvent_PeeVictims,				// this game is great
-	kKillEaterEvent_BackstabAbsorbed,		// you're a sniper and you got a spy to stab your Razorback
-	kKillEaterEvent_HeadsTaken,				// this also tracks kills but with different flavor text
-	kKillEaterEvent_Humiliations,			// fish kills!
-	kKillEaterEvent_GiftsGiven,				// number of gifts given
-	kKillEaterEvent_DeathsFeigned,			// number of deaths successfully feigned with the Dead Ringer
-	kKillEaterEvent_ScoutKill,		// = 10 // (part)
-	kKillEaterEvent_SniperKill,				// (part)
-	kKillEaterEvent_SoldierKill,			// (part)
-	kKillEaterEvent_DemomanKill,			// (part)
-	kKillEaterEvent_HeavyKill,				// (part)
-	kKillEaterEvent_PyroKill,				// (part)
-	kKillEaterEvent_SpyKill,				// (part)
-	kKillEaterEvent_EngineerKill,			// (part)
-	kKillEaterEvent_MedicKill,				// (part)
-	kKillEaterEvent_BuildingDestroyed,		// (part)
-	kKillEaterEvent_ProjectileReflect,	// = 20	// (part)
-	kKillEaterEvent_HeadshotKill,			// (part)
-	kKillEaterEvent_AirborneEnemyKill,		// (part) (enemy is in the air when they die)
-	kKillEaterEvent_GibKill,				// (part)
-	kKillEaterEvent_BuildingSapped,			// a sapper was doing damage to this building while it was destroyed
-	kKillEaterEvent_PlayerTickle,			// we used our comedy holiday gloves to force someone else to laugh
-	kKillEaterEvent_PlayerKillByBootStomp,	// we killed a player by transferring our falling damage onto them
-	kKillEaterEvent_PlayerKillDuringFullMoon,				// (part) we killed a player during the full moon holiday event (GC-updated)
-	kKillEaterEvent_PlayerKillStartDomination,				// (part) we killed a player and this kill was enough to start our domination of them
-	kKillEaterEvent_PlayerKillAlreadyDominated,				// (part) we killed a player with this weapon that we were already dominating
-	kKillEaterEvent_PlayerKillRevenge,			// = 30		// (part) we killed a player with this weapon when that player was dominating us
-	kKillEaterEvent_PlayerKillPosthumous,					// (part) we killed a player after we were already dead (afterburn, stray rocket, etc.)
-	kKillEaterEvent_BurningAllyExtinguished,				// (part) we used urine/milk/flamethrower/whatever to put out the fire on an ally that was burning
-	kKillEaterEvent_PlayerKillCritical,						// (part) we killed a player with a shot that was a critical
-	kKillEaterEvent_PlayerKillWhileExplosiveJumping,		// (part) we killed a player while we were rocket/sticky-jumping
-	kKillEaterEvent_PlayerKillFriend,						// (part) we killed a player who is a Steam friend (GC-updated)
-	kKillEaterEvent_SapperDestroyed,						// (part) we destroyed a sapper that was on a friendly building
-	kKillEaterEvent_InvisibleSpiesKilled,					// (part) we killed an invisible spy
-	kKillEaterEvent_MedicsWithFullUberKilled,				// (part) we killed a fully ubered medic
-	kKillEaterEvent_RobotsDestroyed,						// (part) we killed a robot in MvM
-	kKillEaterEvent_MinibossRobotsDestroyed,	// = 40		// (part) we killed a miniboss robot in MvM
-	kKillEaterEvent_RobotsDestroyedAfterPenetration,		// (part) we killed a robot with a shot that had already penetrated another robot
-	kKillEaterEvent_RobotHeadshotKills,						// (part) like kKillEaterEvent_HeadshotKill, but only for robots
-	kKillEaterEvent_RobotsSlowed,							// (part) we hit some robots with Jarate and now they're slow
-	kKillEaterEvent_KillWhileLowHealth,						// (part) we killed someone while we had <10% max health
-	kKillEaterEvent_HalloweenKill,							// (part) we killed someone during the Halloween holiday
-	kKillEaterEvent_HalloweenKillRobot,						// (part) we killed a robot in MvM during the Halloween holiday
-	kKillEaterEvent_DefenderKill,							// (part) we killed someone carrying the intel, pushing the cart, or capping a point
-	kKillEaterEvent_UnderwaterKill,							// (part) we killed someone who was completely submerged
-	kKillEaterEvent_KillWhileUbercharged,					// (part) we killed someone while we were invulnerable
-	kKillEaterEvent_FoodEaten,					// = 50		// We ate our food
-	kKillEaterEvent_BannersDeployed,						// We deployed a banner buff
-	kKillEaterEvent_NEGATIVE_SniperShotsMissed,				// (part) we shot our sniper rifle and didnt hit anything
-	kKillEaterEvent_NEGATIVE_UbersDropped,					// (part) we died with a full ubercharge
-	kKillEaterEvent_NEGATIVE_DeathsWhileCarryingBuilding,	// (part) we died while carrying a building
-	kKillEaterEvent_NEGATIVE_DeathsFromCratering,			// (part) we died from cratering
-	kKillEaterEvent_NEGATIVE_DeathsFromEnvironment,			// (part) we died from environmental damage
-	kKillEaterEvent_NEGATIVE_Deaths,						// (part) we died :(
-	kKillEaterEvent_TimeCloaked,							// Time we are cloaked
-	kKillEaterEvent_HealingProvided,						// Health Provided to Allies
-	kKillEaterEvent_TeleportsProvided,			// = 60		// Teleports Provided to Allies
-	kKillEaterEvent_TanksDestroyed,							// (part) we dealt the killing blow to a tank in MvM
-	kKillEaterEvent_LongDistanceKill,						// (part) we dealt the killing blow (while alive) from far away
-	kKillEaterEvent_UniqueEvent__KilledAccountWithItem,					// (part) (unique event) how many individual accounts have we killed?
-	kKillEaterEvent_PointsScored,						// How many score points we've accumulated
-	kKillEaterEvent_DoubleDonks,						// Double-Donks scored with the loose cannon
-	kKillEaterEvent_TeammatesWhipped,					// Whipped Teammates with the Disciplinary Action
-	kKillEaterEvent_VictoryTimeKill,					// Kills while in Victory / Bonus Time
-	kKillEaterEvent_RobotScoutKill,				// (part)
-	kKillEaterEvent_RobotSniperKill,			// (part) Not yet shipped
-	kKillEaterEvent_RobotSoldierKill,			// = 70 // (part) Not yet shipped
-	kKillEaterEvent_RobotDemomanKill,			// (part) Not yet shipped
-	kKillEaterEvent_RobotHeavyKill,				// (part) Not yet shipped
-	kKillEaterEvent_RobotPyroKill,				// (part) Not yet shipped
-	kKillEaterEvent_RobotSpyKill,				// (part)
-	kKillEaterEvent_RobotEngineerKill,			// (part) Not yet shipped
-	kKillEaterEvent_RobotMedicKill,				// (part) Not yet shipped
-	kKillEaterEvent_TauntKill,					// Taunt Kills
-	kKillEaterEvent_PlayersWearingUnusualKill,	// (part) we killed someone wearing an unusual hat (!)
-	kKillEaterEvent_BurningEnemyKill,			// (part) we killed someone who was on fire up until they died
-	kKillEaterEvent_KillstreaksEnded,			// = 80 // (part) we killed someone who was on a killstreak
-	kKillEaterEvent_KillcamTaunts,				// (cosmetic part) we appeared wearing this item in the killcam taunting
-	kKillEaterEvent_DamageDealt,				// (part) we have dealt this much damage to people
-	kKillEaterEvent_FiresSurvived,				// (cosmetic part) we were lit on fire wearing this item and then the fire went out and we were still alive
-	kKillEaterEvent_AllyHealingDone,			// (part) we have healed this much (directly, so doesn't count Mad Milk, etc. because we lose the item pointer at some point); also ignores self heal (ie., Concheror buff, MvM upgrades)
-	kKillEaterEvent_PointBlankKills,			// (part) we killed someone while standing right next to them
-	kKillEaterEvent_PlayerKillsByManualControlOfSentry,	// Kills from wrangled a sentry
-	kKillEaterEvent_CosmeticKills,				// (cosmetic part) kills
-	kKillEaterEvent_FullHealthKills,			// (part) Kills while at fullhealth
-	kKillEaterEvent_TauntingPlayerKills,		// (part) Taunting Player Kills
-	kKillEaterEvent_Halloween_OverworldKills, // = 90
-	kKillEaterEvent_Halloween_UnderworldKills,
-	kKillEaterEvent_Halloween_MinigamesWon,
-	kKillEaterEvent_NonCritKills,				// part kills that are not crit or mini crit
-	kKillEaterEvent_PlayersHit,					// part
-	kKillEaterEvent_CosmeticAssists,			// Cosmetic part
-	kKillEaterEvent_CosmeticOperationContractsCompleted, // Operation Stat Tracker
-	kKillEaterEvent_CosmeticOperationKills, // Operation Stat Tracker
-	kKillEaterEvent_CosmeticOperationContractsPoints,
-	kKillEaterEvent_CosmeticOperationBonusPoints,
-	kKillEaterEvent_TauntsPerformed, // = 100	// Strange Taunts
-	kKillEaterEvent_InvasionKills,				// Kills During Invasion Event.  Locked after Operation
-	kKillEaterEvent_InvasionKillsOnMap01,
-	kKillEaterEvent_InvasionKillsOnMap02,
-	kKillEaterEvent_InvasionKillsOnMap03,
-	kKillEaterEvent_InvasionKillsOnMap04,
-	kKillEaterEvent_HalloweenSouls,				// Halloween
-	kKillEaterEvent_HalloweenContractsCompleted,
-	kKillEaterEvent_HalloweenOfferings,
-	kKillEaterEvent_PowerupBottlesUsed,
-	kKillEaterEvent_ContractPointsEarned, // = 110
-	kKillEaterEvent_ContractPointsContributedToFriends,
-
-	// NEW ENTRIES MUST BE ADDED AT THE BOTTOM
-};
-#else
-	// projects that actually want to implement kill-eater functionality will want to put their list somewhere around here,
-	// but unfortunately the base code relies on this specific definition being entry 0
-	static const uint32 kKillEaterEvent_PlayerKill = 0;
-#endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
-
-enum strange_event_restriction_t
-{
-	kStrangeEventRestriction_None = 0,				// default -- unassigned, all events pass
-	kStrangeEventRestriction_VictimSteamAccount,	// the victim must have a specific Steam ID
-#if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
-	kStrangeEventRestriction_Map,					// must be playing on a certain map when the event takes place
-	kStrangeEventRestriction_Competitive,			// must be playing in a competitive game
-#endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
-	kStrangeEventRestrictionCount
-};
-
-#ifdef TF_DLL
-	class CTFWeaponBase *GetKilleaterWeaponFromDamageInfo( const class CTakeDamageInfo *pInfo );
-	// A specific CEconEntity caused a kill eater event to happen. For example, a weapon might cause a
-	// player kill event so we want to update the stats for that specific weapon.
-	void EconEntity_OnOwnerKillEaterEvent( class CEconEntity *pEconEntity, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-	void EconItemInterface_OnOwnerKillEaterEvent( class IEconItemInterface *pEconEntity, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-	void EconEntity_OnOwnerKillEaterEventNoPartner( class CEconEntity *pEconEntity, class CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-	void EconItemInterface_OnOwnerKillEaterEventNoPartner( class IEconItemInterface *pEconEntity, class CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-
-	void HatAndMiscEconEntities_OnOwnerKillEaterEvent( class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-	void HatAndMiscEconEntities_OnOwnerKillEaterEventNoParter( class CTFPlayer *pOwner, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-
-	void EconEntity_NonEquippedItemKillTracking_NoPartner( class CTFPlayer *pOwner, item_definition_index_t iDefIndex, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-	// Batching system for frequent events (ie., damage dealing). The game server will flush all batches
-	// at specific time intervals and send up one composite message to avoid flooding the GC. Batched
-	// messages will only work correctly for types that support increment values. Because the game client
-	// and game server don't know which event types support increment values we can't do any checking
-	// before we send the message.
-	void EconEntity_OnOwnerKillEaterEvent_Batched( class CEconEntity *pEconEntity, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-	void EconItemInterface_OnOwnerKillEaterEvent_Batched( class IEconItemInterface *pEconEntity, class CTFPlayer *pOwner, class CTFPlayer *pVictim, kill_eater_event_t eEventType, int nIncrementValue = 1 );
-	void KillEaterEvents_FlushBatches();
-#endif // TF_DLL
-
-int GetKillEaterAttrCount();
-int GetKillEaterAttrCount_UserCustomizable();
-const class CEconItemAttributeDefinition *GetKillEaterAttr_Score( int i );
-const class CEconItemAttributeDefinition *GetKillEaterAttr_Type( int i );
-const class CEconItemAttributeDefinition *GetKillEaterAttr_Restriction( int i );
-const class CEconItemAttributeDefinition *GetKillEaterAttr_RestrictionValue( int i );
-bool GetKillEaterAttr_IsUserCustomizable( int i );
-bool GetKilleaterValueByEvent( const class IEconItemInterface* pItem, const kill_eater_event_t& EEventType, uint32& value );
-bool BIsItemStrange( const class IEconItemInterface *pItem );
 
 int GetMaxCardUpgradesPerItem();
 const class CEconItemAttributeDefinition *GetCardUpgradeForIndex( const class IEconItemInterface *pItem, int i );

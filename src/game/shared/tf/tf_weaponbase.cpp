@@ -343,8 +343,6 @@ CTFWeaponBase::CTFWeaponBase()
 	ClearKillComboCount();
 
 	m_flLastPrimaryAttackTime = 0.f;
-	m_eStrangeType = STRANGE_UNKNOWN;
-	m_eStatTrakModuleType = MODULE_UNKNOWN;
 
 	m_flInspectAnimEndTime = -1.f;
 	m_nInspectStage = INSPECT_INVALID;
@@ -352,10 +350,6 @@ CTFWeaponBase::CTFWeaponBase()
 
 CTFWeaponBase::~CTFWeaponBase()
 {
-#ifdef CLIENT_DLL
-	RemoveWorldmodelStatTrak();
-	RemoveViewmodelStatTrak();
-#endif
 }
 
 // -----------------------------------------------------------------------------
@@ -531,8 +525,6 @@ void CTFWeaponBase::Precache()
 		CBaseEntity::PrecacheScriptSound( "Weapon_Upgrade.DamageBonus3" );
 		CBaseEntity::PrecacheScriptSound( "Weapon_Upgrade.DamageBonus4" );
 	}
-
-	PrecacheModel( "models/weapons/c_models/stattrack.mdl" );
 }
 
 // -----------------------------------------------------------------------------
@@ -1117,17 +1109,6 @@ void CTFWeaponBase::UpdateExtraWearablesVisibility()
 	if ( m_hExtraWearableViewModel.Get() )
 	{
 		m_hExtraWearableViewModel->UpdateVisibility();
-	}
-
-	if ( m_viewmodelStatTrakAddon.Get() )
-	{
-		m_viewmodelStatTrakAddon->UpdateVisibility();
-	}
-
-	if ( m_worldmodelStatTrakAddon.Get() )
-	{
-		m_worldmodelStatTrakAddon->UpdateVisibility();
-		m_worldmodelStatTrakAddon->CreateShadow();
 	}
 }
 #endif // GAME_DLL
@@ -6268,13 +6249,6 @@ void CTFWeaponBase::ApplyItemRegen( void )
 }
 
 
-kill_eater_event_t CTFWeaponBase::GetKillEaterKillEventType() const
-{
-	uint32 unEventType = kKillEaterEvent_PlayerKill;
-	CALL_ATTRIB_HOOK_INT( unEventType, kill_eater_kill_type );
-	return (kill_eater_event_t)unEventType;
-}
-
 #endif // GAME_DLL
 
 bool CTFWeaponBase::IsSilentKiller()
@@ -6724,218 +6698,7 @@ bool CTFWeaponBase::IsHonorBound( void ) const
 	return iHonorbound != 0;
 }
 
-EWeaponStrangeType_t CTFWeaponBase::GetStrangeType()
-{
-	// verify stattrak module and add if necessary
-	if ( m_eStrangeType == STRANGE_UNKNOWN )
-	{
-		CEconItemView *pItem = GetAttributeContainer()->GetItem();
-		if ( !pItem )
-			return STRANGE_UNKNOWN;
-
-		int iStrangeType = -1;
-		for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-		{
-			if ( pItem->FindAttribute( GetKillEaterAttr_Score( i ) ) )
-			{
-				iStrangeType = i;
-				break;
-			}
-		}
-
-		m_eStrangeType = iStrangeType == -1 ? STRANGE_NOT_STRANGE : STRANGE_IS_STRANGE;
-	}
-
-	return m_eStrangeType;
-}
-
-bool CTFWeaponBase::BHasStatTrakModule()
-{
-	if ( m_eStatTrakModuleType == MODULE_UNKNOWN )
-	{
-		CEconItemView *pItem = GetAttributeContainer()->GetItem();
-		if ( !pItem )
-			return false;
-
-		EWeaponStrangeType_t eStrangeType = GetStrangeType();
-		if ( eStrangeType != STRANGE_IS_STRANGE)
-		{
-			m_eStatTrakModuleType = MODULE_NONE;
-			return false;
-		}
-
-		// Does it have a module
-		if ( GetStattrak( pItem ) )
-		{
-			m_eStatTrakModuleType = MODULE_FOUND;
-			return true;
-		}
-	}
-
-	if ( m_eStatTrakModuleType != MODULE_FOUND )
-		return false;
-
-	return true;
-
-}
 #ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-void CTFWeaponBase::UpdateAllViewmodelAddons( void )
-{
-	C_TFPlayer *pPlayer = ToTFPlayer( GetOwner() );
-
-	// Remove any view model add ons if we're spectating.
-	if ( !pPlayer )
-	{
-		RemoveViewmodelStatTrak();
-		return;
-	}
-
-	// econ-related addons follow, so bail out if we can't get at the econitemview
-	CEconItemView *pItem = GetAttributeContainer()->GetItem();
-	if ( !pItem )
-	{
-		RemoveViewmodelStatTrak();
-		return;
-	}
-
-	if ( GetStrangeType() > -1 )
-	{
-		CSteamID HolderSteamID;
-		pPlayer->GetSteamID( &HolderSteamID );
-		AddStatTrakModel( pItem, m_eStrangeType, HolderSteamID.GetAccountID() );
-	}
-	else
-	{
-		RemoveViewmodelStatTrak();
-	}
-}
-
-// StatTrak Module Testing
-void CTFWeaponBase::AddStatTrakModel( CEconItemView *pItem, int nStatTrakType, AccountID_t holderAcctId )
-{
-	// Already has module, just early out
-	if ( m_viewmodelStatTrakAddon && m_viewmodelStatTrakAddon.Get() && m_viewmodelStatTrakAddon->GetMoveParent() )
-	{
-		return;
-	}
-
-	// Something is missing, remove and return
-	if ( !pItem )
-	{
-		RemoveViewmodelStatTrak();
-		RemoveWorldmodelStatTrak();
-		return;
-	}
-	
-	if ( GetStrangeType() != STRANGE_IS_STRANGE )
-	{
-		RemoveViewmodelStatTrak();
-		RemoveWorldmodelStatTrak();
-		return;
-	}
-
-	if ( !BHasStatTrakModule() )
-	{
-		RemoveViewmodelStatTrak();
-		RemoveWorldmodelStatTrak();
-		return;
-	}
-
-	// Get Module Data
-	CAttribute_String attrModule;
-	if ( !GetStattrak( pItem, &attrModule ) )
-	{
-		RemoveViewmodelStatTrak();
-		RemoveWorldmodelStatTrak();
-		return;
-	}
-
-	float flScale = 1.0f;
-	CALL_ATTRIB_HOOK_FLOAT( flScale, weapon_stattrak_module_scale );
-
-	// Skin
-	int nSkin = pItem->GetTeamNumber() - TF_TEAM_RED;
-	if ( pItem->GetAccountID() != holderAcctId )
-	{
-		nSkin += 2;	// sad skin
-	}
-
-	// View Model / third person
-	if ( GetViewmodelAttachment() )
-	{
-		// Already has a module, early out
-		if ( !( m_viewmodelStatTrakAddon && m_viewmodelStatTrakAddon.Get() && m_viewmodelStatTrakAddon->GetMoveParent() ) )
-		{
-			RemoveViewmodelStatTrak();
-		
-			CTFWeaponAttachmentModel *pStatTrakEnt = new class CTFWeaponAttachmentModel;
-			if ( pStatTrakEnt )
-			{
-				pStatTrakEnt->InitializeAsClientEntity( attrModule.value().c_str(), RENDER_GROUP_VIEW_MODEL_OPAQUE );
-				
-				pStatTrakEnt->Init( GetViewmodelAttachment(), this, true );
-				pStatTrakEnt->m_nSkin = nSkin;
-				m_viewmodelStatTrakAddon = pStatTrakEnt;
-				
-				if ( TeamFortress_ShouldFlipClientViewModel() )
-				{
-					pStatTrakEnt->SetBodygroup( 1, 1 ); // use a special mirror-image stattrak module that appears correct for lefties
-					flScale *= -1.0f;					// flip scale
-				}
-
-				pStatTrakEnt->SetModelScale( flScale );
-				//RemoveEffects( EF_NODRAW );
-			}
-		}
-	}
-
-	// World Model
-	if ( !(m_worldmodelStatTrakAddon && m_worldmodelStatTrakAddon.Get() && m_worldmodelStatTrakAddon->GetMoveParent() ) )
-	{
-		RemoveWorldmodelStatTrak();
-
-		CTFWeaponAttachmentModel *pStatTrakEnt = new class CTFWeaponAttachmentModel;
-		if ( pStatTrakEnt )
-		{
-			pStatTrakEnt->InitializeAsClientEntity( attrModule.value().c_str(), RENDER_GROUP_OPAQUE_ENTITY );
-			pStatTrakEnt->SetModelScale( flScale );
-			pStatTrakEnt->Init( this, this, false );
-			pStatTrakEnt->m_nSkin = nSkin;
-			m_worldmodelStatTrakAddon = pStatTrakEnt;
-			
-			
-			//	//if ( !cl_flipviewmodels.GetBool() )
-			//	//{
-			//	//	pStatTrakEnt->SetBodygroup( 0, 1 ); // use a special mirror-image stattrak module that appears correct for lefties
-			//	//}
-
-			//RemoveEffects( EF_NODRAW );
-		}
-	}
-	
-}
-
-//-----------------------------------------------------------------------------
-void CTFWeaponBase::RemoveViewmodelStatTrak( void )
-{
-	if ( m_viewmodelStatTrakAddon.Get() )
-	{
-		m_viewmodelStatTrakAddon->Remove();
-		m_viewmodelStatTrakAddon = NULL;
-	}
-}
-
-//-----------------------------------------------------------------------------
-void CTFWeaponBase::RemoveWorldmodelStatTrak( void )
-{
-	if ( m_worldmodelStatTrakAddon )
-	{
-		m_worldmodelStatTrakAddon->Remove();
-		m_worldmodelStatTrakAddon = NULL;
-	}
-}
-
 //-----------------------------------------------------------------------------
 const Vector& CTFWeaponBase::GetViewmodelOffset()
 {
@@ -6953,77 +6716,6 @@ const Vector& CTFWeaponBase::GetViewmodelOffset()
 	}
 
 	return m_vecViewmodelOffset;
-}
-
-//-----------------------------------------------------------------------------
-// CTFWeaponAttachmentModel
-//-----------------------------------------------------------------------------
-void CTFWeaponAttachmentModel::Init( CBaseEntity *pParent, CTFWeaponBase *pAssociatedWeapon, bool bIsViewModel )
-{
-	SetParent( pParent );
-	SetLocalOrigin( vec3_origin );
-	UpdatePartitionListEntry();
-	CollisionProp()->MarkPartitionHandleDirty();
-	//UpdateVisibility();
-	SetWeaponAssociatedWith( pAssociatedWeapon );
-
-	AddEffects( EF_BONEMERGE );
-	AddEffects( EF_BONEMERGE_FASTCULL );
-	AddEffects( EF_NODRAW );
-
-	m_bIsViewModelAttachment = bIsViewModel;
-}
-
-//-----------------------------------------------------------------------------
-bool CTFWeaponAttachmentModel::ShouldDraw( void )
-{
-	// Follow my associated weapon
-	if ( !m_hWeaponAssociatedWith.Get() )
-		return false;
-
-	// some code is overriding the weapon model (taunt), don't show the attachment model
-	if ( m_hWeaponAssociatedWith->IsUsingOverrideModel() )
-		return false;
-
-	if ( m_hWeaponAssociatedWith->IsFirstPersonView() && !m_bIsViewModelAttachment )
-	{
-		return false;
-	}
-
-	bool bShouldDraw = m_hWeaponAssociatedWith->ShouldDraw();
-	if ( bShouldDraw )
-	{
-		return !m_bIsViewModelAttachment;
-	}
-	return false;
-
-	//if ( pWeapon )
-	//{
-	//	// If the weapon isn't active, don't draw
-	//	if ( pOwner && pOwner->GetActiveWeapon() != pWeapon )
-	//	{
-	//		return false;
-	//	}
-
-	//	if ( !IsViewModelWearable() )
-	//	{
-	//		// If it's the 3rd person wearable, don't draw it when the weapon is hidden
-	//		if ( !pWeapon->ShouldDraw() )
-	//		{
-	//			return false;
-	//		}
-	//	}
-
-	//	// If the weapon is being repurposed for a taunt dont draw.
-	//	// The Brutal Legend taunt changes your weapon's model to be the guitar,
-	//	// but we dont want things like bot-killer skulls or festive lights
-	//	// to continue to draw
-	//	if ( pWeapon->IsBeingRepurposedForTaunt() )
-	//	{
-	//		return false;
-	//	}
-	//}
-	//
 }
 
 #endif // CLIENT_DLL

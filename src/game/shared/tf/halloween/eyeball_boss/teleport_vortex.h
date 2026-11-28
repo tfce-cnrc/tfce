@@ -87,6 +87,8 @@ protected:
 
 #ifndef CLIENT_DLL
 
+class CTFPlayer;
+
 void SendPlayerToTheUnderworld( CTFPlayer *teleportingPlayer, const char *where );
 
 #endif

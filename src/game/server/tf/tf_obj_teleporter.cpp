@@ -144,17 +144,8 @@ void CObjectTeleporter::TeleporterSend( CTFPlayer *pPlayer )
 
 	m_hReservedForPlayer = NULL;
 
-	// Strange - Teleports Provided to Allies
 	if ( GetBuilder() && GetBuilder()->GetTeam() == pPlayer->GetTeam() )
 	{
-		// Strange Health Provided to Allies
-		EconEntity_OnOwnerKillEaterEvent( 
-			dynamic_cast<CEconEntity *>( GetBuilder()->GetEntityForLoadoutSlot( LOADOUT_POSITION_PDA ) ),
-			GetBuilder(),
-			pPlayer,
-			kKillEaterEvent_TeleportsProvided
-		);
-
 		if ( GetBuilder() != pPlayer &&
 			 TFGameRules() && 
 			 TFGameRules()->GameModeUsesUpgrades() &&

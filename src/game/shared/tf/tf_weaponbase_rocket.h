@@ -22,6 +22,8 @@
 #define CTFBaseRocket C_TFBaseRocket
 #endif
 
+class CTFPlayer;
+
 #define TF_ROCKET_RADIUS_FOR_RJS	(110.0f * 1.1f)	// radius * TF scale up factor (121) - Used when applying damage to attacker.
 #define TF_ROCKET_RADIUS			(146)			// Radius used when applying damage to others
 #define TF_ROCKETLAUNCHER_RADIUS	(160)			// Same, for rockets fired by rocket launchers

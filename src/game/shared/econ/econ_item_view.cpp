@@ -695,12 +695,6 @@ style_index_t CEconItemView::GetItemStyle() const
 		return fStyleOverride;
 	}
 
-	// Styles that change with strange rank stay on the first one, as strange scores aren't tracked
-	static CSchemaAttributeDefHandle pAttrDef_ItemStyleStrange( "style changes on strange level" );
-	if ( pAttrDef_ItemStyleStrange && FindAttribute( pAttrDef_ItemStyleStrange ) )
-		return 0;
-
-
 	CEconItem *pSOCData = GetSOCData();
 	if ( pSOCData )
 		return pSOCData->GetStyle();

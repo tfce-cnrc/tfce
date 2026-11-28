@@ -115,77 +115,6 @@ private:
 };
 
 //---------------------------------------------------------------------------------------
-// Purpose:
-//---------------------------------------------------------------------------------------
-class CEconTool_StrangeCountTransfer : public IEconTool
-{
-public:
-	CEconTool_StrangeCountTransfer( const char *pszTypeName, item_capabilities_t unCapabilities );
-	
-	static bool AreItemsEligibleForStrangeCountTransfer( const IEconItemInterface *pItem1, const IEconItemInterface *pItem2 );
-
-#ifdef CLIENT_DLL
-	//virtual void OnClientApplyCommit( CEconItemView *pTool, CEconItemView *pSubject ) const;
-
-	bool SetItems( CEconItemView *pItem1, CEconItemView *pItem2 );
-
-	CEconItemView *m_pItemSrc;
-	CEconItemView *m_pItemDest;
-#endif
-};
-
-//---------------------------------------------------------------------------------------
-// Purpose:
-//---------------------------------------------------------------------------------------
-class CEconTool_StrangePart : public IEconTool
-{
-public:
-	CEconTool_StrangePart( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) 
-		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : NULL )
-		, m_RequiredMissingTags( pUsageKV ? pUsageKV->FindKey( "required_missing_tags" ) : NULL )
-	{
-		//
-	}
-
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
-
-#ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
-
-#endif // CLIENT_DLL
- 
-private:
-	CEconTool_TagsList m_RequiredTags;
-	CEconTool_TagsList m_RequiredMissingTags;
-};
-
-//---------------------------------------------------------------------------------------
-// Purpose:
-//---------------------------------------------------------------------------------------
-class CEconTool_StrangePartRestriction : public IEconTool
-{
-public:
-	CEconTool_StrangePartRestriction( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV );
-
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
-	virtual bool BFinishInitialization() OVERRIDE;
-#ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
-
-#endif // CLIENT_DLL
-
-	unsigned int GetRestrictionType() const { return m_eRestrictionType; }
-	unsigned int GetRestrictionValue() const { return m_unRestrictionValue; }
- 
-private:
-	unsigned int /*strange_event_restriction_t*/ m_eRestrictionType;
-
-	const char *m_pszRestrictionValue;			// points to memory inside our init KV -- only valid between the constructor call and the BFinishInitialization() call (this is messy but Fletcher and I agree it makes more sense than switching to a full two-pass schema parse just for this)
-	unsigned int m_unRestrictionValue;
-};
-
-//---------------------------------------------------------------------------------------
 // Purpose: New crafting!  This new systems allows for dynamic crafting recipes to be
 //			generated in the form of an item itself.  Players can "feed" in items on the
 //			recipe's input list, either all at once or once at a time, until the inputs
@@ -373,7 +302,7 @@ private:
 };
 
 //---------------------------------------------------------------------------------------
-// Purpose: Turns valid target items in to strange
+// Purpose: Turns valid target items in to a variant of themselves
 //---------------------------------------------------------------------------------------
 class CEconTool_Xifier : public IEconTool
 {
@@ -414,17 +343,6 @@ private:
 	CUtlVector<item_definition_index_t> m_ItemDefTargetRestrictions;
 };
 
-class CEconTool_Strangifier : public CEconTool_Xifier
-{
-public:
-	CEconTool_Strangifier( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-		: CEconTool_Xifier( pszTypeName, pszUseString, unCapabilities, pUsageKV ) {}
-
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
-
-
-
-};
 //---------------------------------------------------------------------------------------
 class CEconTool_KillStreakifier : public CEconTool_Xifier
 {

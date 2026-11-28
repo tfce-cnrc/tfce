@@ -47,17 +47,6 @@ int EconWear_ToIntCategory( float flWear )
 	return 3; // default wear
 }
 
-// -------------------------------------------------------------------------
-// Shim to return a value for buckets.  For strange we bucket all of them in to 1 non-instance data group
-int EconStrange_ToStrangeBucket( float value )
-{
-	return 0;
-}
-float EconStrange_FromStrangeBucket( int value )
-{
-	return 0;
-}
-
 //-----------------------------------------------------------------------------
 const char *GetWearLocalizationString( float flWear )
 {
@@ -86,7 +75,6 @@ static const char *g_szAttribColorNames[] =
 	"ItemLimitedUse",			// ATTRIB_COL_LIMITED_USE
 	"ItemFlags",				// ATTRIB_COL_component_flags
 	"ItemLimitedQuantity",		// ATTRIB_COL_LIMITED_QUANTITY
-	"QualityColorStrange",		// ATTRIB_COL_STRANGE
 	"QualityColorrarity4",		// ATTRIB_COL_UNUSUAL
 };
 
@@ -229,178 +217,6 @@ const char *g_pszItemFoundMethodStrings[] =
 
 COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszItemFoundMethodStrings ) == (UNACK_NUM_METHODS - 1) );
 
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-struct strange_attr_set_t
-{
-	strange_attr_set_t( const char *pScoreAttrName, const char *pTypeAttrName, const char *pRestrictionAttrName, const char *pRestrictionValueAttrName, bool bIsUserCustomizable )
-		: m_attrScore( pScoreAttrName )
-		, m_attrType( pTypeAttrName )
-		, m_attrRestriction( pRestrictionAttrName )
-		, m_attrRestrictionValue( pRestrictionValueAttrName )
-		, m_bIsUserCustomizable( bIsUserCustomizable )
-	{
-		//
-	}
-
-	CSchemaAttributeDefHandle m_attrScore;
-	CSchemaAttributeDefHandle m_attrType;
-	CSchemaAttributeDefHandle m_attrRestriction;
-	CSchemaAttributeDefHandle m_attrRestrictionValue;
-	bool m_bIsUserCustomizable;
-};
-
-strange_attr_set_t g_KillEaterAttr[] =
-{
-	strange_attr_set_t( "kill eater",			"kill eater score type",		"strange restriction type 1",		"strange restriction value 1",		false ),
-	strange_attr_set_t( "kill eater 2",			"kill eater score type 2",		"strange restriction type 2",		"strange restriction value 2",		false ),
-	strange_attr_set_t( "kill eater 3",			"kill eater score type 3",		"strange restriction type 3",		"strange restriction value 3",		false ),
-
-	// assumption: all of the user-customizable attributes will follow all of the schema-specified attributes
-	strange_attr_set_t( "kill eater user 1",	"kill eater user score type 1",	"strange restriction user type 1",	"strange restriction user value 1",	true ),
-	strange_attr_set_t( "kill eater user 2",	"kill eater user score type 2", "strange restriction user type 2",	"strange restriction user value 2",	true ),
-	strange_attr_set_t( "kill eater user 3",	"kill eater user score type 3", "strange restriction user type 3",	"strange restriction user value 3",	true ),
-};
-
-int GetKillEaterAttrCount()
-{
-#ifdef DBGFLAG_ASSERT
-	// Verify our commented assumption that all of the non-user-customizable attributes will be followed by
-	// all of the user-customizable attributes.
-	bool bInUserCustomizableBlock = false;
-
-	for ( int i = 0; i < ARRAYSIZE( g_KillEaterAttr ); i++ )
-	{
-		if ( bInUserCustomizableBlock )
-		{
-			AssertMsg( g_KillEaterAttr[i].m_bIsUserCustomizable, "Ordering assumption for g_KillEaterAttr violated! User-customizable attributes should all be at the end of the list!" );
-		}
-
-		bInUserCustomizableBlock |= g_KillEaterAttr[i].m_bIsUserCustomizable;
-	}
-#endif
-
-	return ARRAYSIZE( g_KillEaterAttr );
-}
-
-int GetKillEaterAttrCount_UserCustomizable()
-{
-	int iCount = 0;
-	for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-	{
-		if ( GetKillEaterAttr_IsUserCustomizable( i ) )
-		{
-			iCount++;
-		}
-	}
-
-	return iCount;
-}
-
-const CEconItemAttributeDefinition *GetKillEaterAttr_Score( int i )
-{
-	Assert( i >= 0 );
-	Assert( i < GetKillEaterAttrCount() );
-
-	const CEconItemAttributeDefinition *pAttrRes = g_KillEaterAttr[i].m_attrScore;
-	AssertMsg1( pAttrRes, "Missing Killeater attr score %s", g_KillEaterAttr[ i ].m_attrScore.GetName() );
-	
-	return pAttrRes;
-}
-
-const CEconItemAttributeDefinition *GetKillEaterAttr_Type( int i )
-{
-	Assert( i >= 0 );
-	Assert( i < GetKillEaterAttrCount() );
-
-	const CEconItemAttributeDefinition *pAttrRes = g_KillEaterAttr[i].m_attrType;
-	AssertMsg1( pAttrRes, "Missing Killeater attr type %s", g_KillEaterAttr[ i ].m_attrType.GetName() );
-
-	return pAttrRes;
-}
-
-const CEconItemAttributeDefinition *GetKillEaterAttr_Restriction( int i )
-{
-	Assert( i >= 0 );
-	Assert( i < GetKillEaterAttrCount() );
-
-	const CEconItemAttributeDefinition *pAttrRes = g_KillEaterAttr[i].m_attrRestriction;
-	AssertMsg1( pAttrRes, "Missing Killeater attr restriction %s", g_KillEaterAttr[ i ].m_attrRestriction.GetName() );
-
-	return pAttrRes;
-}
-
-const CEconItemAttributeDefinition *GetKillEaterAttr_RestrictionValue( int i )
-{
-	Assert( i >= 0 );
-	Assert( i < GetKillEaterAttrCount() );
-
-	const CEconItemAttributeDefinition *pAttrRes = g_KillEaterAttr[i].m_attrRestrictionValue;
-	AssertMsg1( pAttrRes, "Missing Killeater attr restriction value %s", g_KillEaterAttr[ i ].m_attrRestrictionValue.GetName() );
-	
-	return pAttrRes;
-}
-
-bool GetKillEaterAttr_IsUserCustomizable( int i )
-{
-	Assert( i >= 0 );
-	Assert( i < GetKillEaterAttrCount() );
-
-	return g_KillEaterAttr[i].m_bIsUserCustomizable;
-}
-
-
-bool GetKilleaterValueByEvent( const IEconItemInterface* pItem, const kill_eater_event_t& EEventType, uint32& value )
-{
-	for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-	{
-		const CEconItemAttributeDefinition *pAttribKillEater		  = GetKillEaterAttr_Score( i );
-		const CEconItemAttributeDefinition *pAttribKillEaterScoreType = GetKillEaterAttr_Type( i );
-		
-		Assert( pAttribKillEater && pAttribKillEaterScoreType );
-		if ( !pAttribKillEater || !pAttribKillEaterScoreType )
-			return false;
-
-		// make sure this item even has a kill count attribute we're looking for
-		uint32 unKillEaterAttrValue;
-		if ( !pItem->FindAttribute( pAttribKillEater, &unKillEaterAttrValue ) )
-			continue;
-		
-		uint32 unKillEaterScoreTypeAttrValue = kKillEaterEvent_PlayerKill;
-
-		float fKillEaterScoreTypeAttrValue;
-		if ( FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pItem, pAttribKillEaterScoreType, &fKillEaterScoreTypeAttrValue ) )
-		{
-			unKillEaterScoreTypeAttrValue = (uint32)fKillEaterScoreTypeAttrValue;
-		}
-
-		// this isn't the attribute we're trying to find
-		if ( EEventType != (kill_eater_event_t)unKillEaterScoreTypeAttrValue )
-			continue;
-
-		value = unKillEaterAttrValue;
-		return true;
-	}
-
-	return false;
-}
-
-// Does this thing have kill eater
-bool BIsItemStrange( const IEconItemInterface *pItem )
-{
-	// Go over the attributes of the item, if it has any strange attributes the item is strange and don't apply
-	uint32 unKillEaterAttr;
-	for ( int i = 0; i < GetKillEaterAttrCount(); i++ )
-	{
-		if ( pItem->FindAttribute( GetKillEaterAttr_Score( i ), &unKillEaterAttr ) )
-		{
-			return true;
-		}
-	}
-	return false;
-}
 
 //-----------------------------------------------------------------------------
 // Purpose:

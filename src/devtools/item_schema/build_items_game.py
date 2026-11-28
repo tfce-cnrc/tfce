@@ -424,16 +424,17 @@ REMOVED_ATTRIBUTES = (
 	'merasmus hat level display ONLY', 'quest earned *', 'duel loser account id', 'items traded in for',
 	'collection bits DEPRECATED', 'Halloween Spellbook Page: *', 'spellbook page attr id', 'decoded by itemdefindex',
 	'cosmetic_allow_inspect', 'quality text override', 'cannot_transmute', 'display duck leaderboard', 'thermal_thruster',
+	'strange part new counter ID', 'kill eater', 'kill eater score type*', 'kill eater kill type', 'kill eater 2',
+	'kill eater 3', 'kill eater user*', 'strange restriction *', 'weapon_uses_stattrak_module', 'weapon_stattrak_module_scale',
+	'style changes on strange level', 'cannot restore', 'is_operation_pass',
 )
 
 # Attributes of removed systems that code still names. Their definitions are kept so
 # lookups by name keep working, but items no longer carry them.
 STRIPPED_ATTRIBUTES = (
-	'cannot trade', 'always tradable', 'is marketable', 'limited quantity item', 'never craftable', 'cannot restore',
-	'cannot giftwrap', 'tool target item', 'custom name attr', 'custom desc attr', 'set supply crate series',
-	'hide crate series number', 'series number', 'strange part new counter ID', 'kill eater', 'kill eater score type*',
-	'kill eater kill type', 'kill eater 2', 'kill eater 3', 'kill eater user*', 'strange restriction *',
-	'override item level desc string', 'purchased', 'is_operation_pass', 'deactive date', 'always_transmit_so',
+	'cannot trade', 'always tradable', 'is marketable', 'limited quantity item', 'never craftable', 'cannot giftwrap',
+	'tool target item', 'custom name attr', 'custom desc attr', 'set supply crate series', 'hide crate series number',
+	'series number', 'override item level desc string', 'purchased', 'deactive date', 'always_transmit_so',
 )
 
 
