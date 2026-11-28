@@ -717,12 +717,15 @@ void CTFGrenadePipebombProjectile::PipebombTouch( CBaseEntity *pOther )
 		{
 			int iDmgType = GetDamageType();
 
+			// Explode() only fizzles the grenade where it can't detonate, such as in a func_nogrenades
+			const bool bDetonates = !ShouldNotDetonate();
+
 			m_hEnemy = pOther;
 			Explode( &pTrace, iDmgType );
 
 			// Dealt after the explosion, so the HUD can add it to the explosion's damage number
 			CBaseEntity *pAttacker = GetThrower();
-			if ( pAttacker && pOther->IsAlive() )
+			if ( bDetonates && pAttacker && pOther->IsAlive() )
 			{
 				CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vOrigin, TF_WEAPON_GRENADE_ROLLER_CONTACT_DAMAGE, iDmgType | DMG_PREVENT_PHYSICS_FORCE, TF_DMG_CUSTOM_GRENADE_ROLLER_CONTACT );
 				pOther->TakeDamage( info );

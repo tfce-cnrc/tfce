@@ -3342,6 +3342,13 @@ BEGIN_RECV_TABLE_NOBASE( C_TFPlayer, DT_TFNonLocalPlayerExclusive )
 END_RECV_TABLE()
 
 //-----------------------------------------------------------------------------
+// Purpose: Data that only gets sent to the player's team
+//-----------------------------------------------------------------------------
+BEGIN_RECV_TABLE_NOBASE( C_TFPlayer, DT_TFTeamExclusive )
+	RecvPropBool( RECVINFO( m_bTyping ) ),
+END_RECV_TABLE()
+
+//-----------------------------------------------------------------------------
 // Purpose: Data that gets sent to attached medics
 //-----------------------------------------------------------------------------
 BEGIN_RECV_TABLE_NOBASE( C_TFPlayer, DT_TFSendHealersDataTable )
@@ -3364,6 +3371,7 @@ IMPLEMENT_CLIENTCLASS_DT( C_TFPlayer, DT_TFPlayer, CTFPlayer )
 
 	RecvPropDataTable( "tflocaldata", 0, 0, &REFERENCE_RECV_TABLE(DT_TFLocalPlayerExclusive) ),
 	RecvPropDataTable( "tfnonlocaldata", 0, 0, &REFERENCE_RECV_TABLE(DT_TFNonLocalPlayerExclusive) ),
+	RecvPropDataTable( "tfteamdata", 0, 0, &REFERENCE_RECV_TABLE(DT_TFTeamExclusive) ),
 
 	RecvPropBool( RECVINFO( m_bAllowMoveDuringTaunt ) ),
 	RecvPropBool( RECVINFO( m_bIsReadyToHighFive ) ),
@@ -3406,7 +3414,6 @@ IMPLEMENT_CLIENTCLASS_DT( C_TFPlayer, DT_TFPlayer, CTFPlayer )
 	RecvPropInt( RECVINFO( m_iPlayerSkinOverride ) ),
 	RecvPropBool( RECVINFO( m_bRegenerating ) ),
 	RecvPropEHandle( RECVINFO( m_hOffHandWeapon ) ),
-	RecvPropBool( RECVINFO( m_bTyping ) ),
 END_RECV_TABLE()
 
 
@@ -7557,7 +7564,7 @@ void C_TFPlayer::UpdateTypingEffect()
 		&& !GetClientVoiceMgr()->IsPlayerSpeaking( entindex() )
 		&& IsAlive() 
 		&& !InFirstPersonView()
-		&& ( !m_Shared.IsStealthed() || !IsEnemyPlayer() ) )
+		&& !IsEnemyPlayer() )	// Only teammates are sent m_bTyping, so an enemy's may be stale from before a team change
 	{
 		ToggleTypingEffect( true );
 	}
