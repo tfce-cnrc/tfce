@@ -1406,7 +1406,7 @@ bool CBaseObject::StartBuilding( CBaseEntity *pBuilder )
 	}
 	else
 	{
-		SetHealth( OBJECT_CONSTRUCTION_STARTINGHEALTH );
+		SetHealth( GetConstructionStartingHealth() );
 	}
 	m_flPercentageConstructed = 0;
 
@@ -1532,12 +1532,21 @@ void CBaseObject::MakeDisposableBuilding( CTFPlayer *pPlayer )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: The health construction starts from. It stays below max health, so
+//			buildings with little health still have health left to build.
+//-----------------------------------------------------------------------------
+int CBaseObject::GetConstructionStartingHealth( void )
+{
+	return Clamp( GetMaxHealth() - 1, 0, OBJECT_CONSTRUCTION_STARTINGHEALTH );
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Continue construction of this object
 //-----------------------------------------------------------------------------
 void CBaseObject::BuildingThink( void )
 {
 	// Continue construction
-	Construct( (GetMaxHealth() - OBJECT_CONSTRUCTION_STARTINGHEALTH) / m_flTotalConstructionTime * OBJECT_CONSTRUCTION_INTERVAL );
+	Construct( (float)( GetMaxHealth() - GetConstructionStartingHealth() ) / m_flTotalConstructionTime * OBJECT_CONSTRUCTION_INTERVAL );
 }
 
 //-----------------------------------------------------------------------------
@@ -2129,7 +2138,7 @@ bool CBaseObject::Construct( float flHealth )
 	if ( IsBuilding() )
 	{
 		// Reduce the construction time by the correct amount for the health passed in
-		float flConstructionTime = flHealth / ((GetMaxHealth() - OBJECT_CONSTRUCTION_STARTINGHEALTH) / m_flTotalConstructionTime);
+		float flConstructionTime = flHealth / ( (float)( GetMaxHealth() - GetConstructionStartingHealth() ) / m_flTotalConstructionTime );
 		if ( flConstructionTime < 0.0f )
 		{
 			flConstructionTime *= -1.0f;

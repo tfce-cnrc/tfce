@@ -3324,9 +3324,17 @@ void CTFPlayer::ApplyPendingLoadout( void )
 
 	const bool bRespawn = pKV->GetBool( "respawn", true );
 	const bool bFirstLoadout = !m_bReceivedLoadout;
-	if ( m_Inventory.ApplyLoadoutFromKV( pKV->FindKey( "items", true ) ) )
+	int nRejected = 0;
+	if ( m_Inventory.ApplyLoadoutFromKV( pKV->FindKey( "items" ), &nRejected ) )
 	{
 		m_bReceivedLoadout = true;
+
+		// Clients only send what their schema offers, so anything dropped is worth knowing about
+		if ( nRejected > 0 )
+		{
+			Warning( "Dropped %d invalid loadout entries from %s\n", nRejected, GetPlayerName() );
+			KeyValuesDumpAsDevMsg( pKV );
+		}
 
 		if ( developer.GetBool() )
 		{
@@ -7402,7 +7410,7 @@ float CTFPlayer::GetObjectBuildSpeedMultiplier( int iObjectType, bool bIsRedeplo
 		break;
 
 	case OBJ_DISPENSER:
-		CALL_ATTRIB_HOOK_FLOAT( flBuildRate, teleporter_build_rate_multiplier );
+		CALL_ATTRIB_HOOK_FLOAT( flBuildRate, dispenser_build_rate_multiplier );
 		flBuildRate += bIsRedeploy ? OBJECT_REDEPLOY_BUILD_RATE_BONUS : 0.0f;
 		break;
 	}
@@ -7470,6 +7478,7 @@ void CTFPlayer::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, 
 	// Ignore hitboxes for all weapons except the sniper rifle
 	CTakeDamageInfo info_modified = info;
 	bool bIsHeadshot = false;
+	bool bIsHeadshotCrit = false;
 
 	if ( info_modified.GetDamageType() & DMG_USE_HITLOCATIONS )
 	{
@@ -7522,6 +7531,7 @@ void CTFPlayer::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, 
 
 			if ( bCritical )
 			{
+				bIsHeadshotCrit = true;
 				info_modified.AddDamageType( DMG_CRITICAL );
 
 				int iDecapType = 0;
@@ -7554,11 +7564,12 @@ void CTFPlayer::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, 
 	{
 		CBaseEntity *pHitWeapon = info.GetWeapon() ? info.GetWeapon() : pAttacker->GetActiveTFWeapon();
 
-		// The Bazaar Bargain stores heads on headshots and loses them on other hits
+		// The Bazaar Bargain stores heads on headshot crits and loses them on other hits.
+		// Hits on invulnerable targets do neither.
 		CTFSniperRifleDecap *pDecap = dynamic_cast< CTFSniperRifleDecap* >( pHitWeapon );
-		if ( pDecap )
+		if ( pDecap && !m_Shared.IsInvulnerable() )
 		{
-			pDecap->OnSniperHit( bIsHeadshot );
+			pDecap->OnSniperHit( bIsHeadshotCrit );
 		}
 
 		if ( bIsHeadshot && !m_Shared.InCond( TF_COND_INVULNERABLE ) )

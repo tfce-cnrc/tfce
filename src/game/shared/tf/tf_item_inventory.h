@@ -64,7 +64,9 @@ public:
 
 #ifdef GAME_DLL
 	// Applies the loadout a client sent. Returns false if the message was malformed.
-	bool				ApplyLoadoutFromKV( KeyValues *pKV );
+	// Applies the valid entries of a loadout. Returns false if there is no loadout at all.
+	// pnRejected counts the class, slot and item entries it had to drop.
+	bool				ApplyLoadoutFromKV( KeyValues *pKV, int *pnRejected = NULL );
 #endif
 
 #ifdef CLIENT_DLL
