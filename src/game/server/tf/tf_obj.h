@@ -156,6 +156,7 @@ public:
 
 	void			OnConstructionHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vector hitLoc );
 	virtual float	GetConstructionMultiplier( void );
+	int				GetConstructionStartingHealth( void );	// Health construction starts from, always below max health
 
 	// Destruction
 	virtual void	DetonateObject( void );
