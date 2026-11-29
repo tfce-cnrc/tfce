@@ -47,8 +47,8 @@ public:
 							~CFleckParticles();
 	static CSmartPtr<CFleckParticles> Create( const char *pDebugName, const Vector &vCenter, const Vector &extents );
 
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 	//Setup for point emission
 	virtual void		Setup( const Vector &origin, const Vector *direction, float angularSpread, float minSpeed, float maxSpeed, float gravity, float dampen, int flags = 0 );

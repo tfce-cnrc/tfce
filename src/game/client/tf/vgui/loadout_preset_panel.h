@@ -28,11 +28,11 @@ public:
 	void			SetClass( int iClass );
 	void			EnableVerticalDisplay( bool bVertical );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void	ApplySettings( KeyValues *pInResourceData );
-	virtual void	PerformLayout();
-	virtual void	OnCommand( const char *command );
-	virtual void	OnTick() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void	ApplySettings( KeyValues *pInResourceData ) override;
+	void	PerformLayout() override;
+	void	OnCommand( const char *command ) override;
+	void	OnTick() OVERRIDE;
 
 	bool			HandlePresetKeyPressed( vgui::KeyCode code );
 

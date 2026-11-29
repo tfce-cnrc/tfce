@@ -21,7 +21,7 @@ class CRuleEntity : public CBaseEntity
 public:
 	DECLARE_CLASS( CRuleEntity, CBaseEntity );
 
-	void	Spawn( void );
+	void	Spawn( void ) override;
 
 	DECLARE_DATADESC();
 
@@ -73,7 +73,7 @@ public:
 	DECLARE_CLASS( CRulePointEntity, CRuleEntity );
 
 	int		m_Score;
-	void		Spawn( void );
+	void		Spawn( void ) override;
 };
 
 //---------------------------------------------------------
@@ -102,7 +102,7 @@ class CRuleBrushEntity : public CRuleEntity
 public:
 	DECLARE_CLASS( CRuleBrushEntity, CRuleEntity );
 
-	void		Spawn( void );
+	void		Spawn( void ) override;
 
 private:
 };
@@ -128,9 +128,9 @@ public:
 	DECLARE_CLASS( CGameScore, CRulePointEntity );
 	DECLARE_DATADESC();
 
-	void	Spawn( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
-	bool	KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	inline	int		Points( void ) { return m_Score; }
 	inline	bool	AllowNegativeScore( void ) { return m_spawnflags & SF_SCORE_NEGATIVE; }
@@ -224,7 +224,7 @@ public:
 	DECLARE_DATADESC();
 
 	void	InputGameEnd( inputdata_t &inputdata );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 private:
 };
 
@@ -264,7 +264,7 @@ class CGameText : public CRulePointEntity
 public:
 	DECLARE_CLASS( CGameText, CRulePointEntity );
 
-	bool	KeyValue( const char *szKeyName, const char *szValue );
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	DECLARE_DATADESC();
 
@@ -275,7 +275,7 @@ public:
 	void InputDisplay( inputdata_t &inputdata );
 	void Display( CBaseEntity *pActivator );
 
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value )
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override
 	{
 		Display( pActivator );
 	}
@@ -581,9 +581,9 @@ class CGamePlayerEquip : public CRulePointEntity
 public:
 	DECLARE_CLASS( CGamePlayerEquip, CRulePointEntity );
 
-	bool		KeyValue( const char *szKeyName, const char *szValue );
-	void		Touch( CBaseEntity *pOther );
-	void		Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	bool		KeyValue( const char *szKeyName, const char *szValue ) override;
+	void		Touch( CBaseEntity *pOther ) override;
+	void		Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	inline bool	UseOnly( void ) { return (m_spawnflags & SF_PLAYEREQUIP_USEONLY) ? true : false; }
 
@@ -684,7 +684,7 @@ class CGamePlayerTeam : public CRulePointEntity
 public:
 	DECLARE_CLASS( CGamePlayerTeam, CRulePointEntity );
 
-	void		Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void		Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 private:
 

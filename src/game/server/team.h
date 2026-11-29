@@ -26,10 +26,10 @@ public:
 
 	DECLARE_SERVERCLASS();
 
-	virtual void Precache( void ) { return; };
+	void Precache( void ) override { return; };
 
-	virtual void Think( void );
-	virtual int  UpdateTransmitState( void );
+	void Think( void ) override;
+	int  UpdateTransmitState( void ) override;
 
 	//-----------------------------------------------------------------------------
 	// Initialization

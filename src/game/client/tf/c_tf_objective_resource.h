@@ -26,10 +26,10 @@ public:
 					C_TFObjectiveResource();
 	virtual			~C_TFObjectiveResource();
 
-	const char		*GetGameSpecificCPCappingSwipe( int index, int iCappingTeam );
-	const char		*GetGameSpecificCPBarFG( int index, int iOwningTeam );
-	const char		*GetGameSpecificCPBarBG( int index, int iCappingTeam );
-	void			SetCappingTeam( int index, int team );
+	const char		*GetGameSpecificCPCappingSwipe( int index, int iCappingTeam ) override;
+	const char		*GetGameSpecificCPBarFG( int index, int iOwningTeam ) override;
+	const char		*GetGameSpecificCPBarBG( int index, int iCappingTeam ) override;
+	void			SetCappingTeam( int index, int team ) override;
 	
 	int				GetMannVsMachineMaxWaveCount( void ) { return m_nMannVsMachineMaxWaveCount; }
 	int				GetMannVsMachineWaveCount( void ) { return m_nMannVsMachineWaveCount; }

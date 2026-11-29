@@ -29,8 +29,8 @@ public:
 
 	bool	Initialize( const char *pszModelName, C_BaseEntity *pParent, int iAttachment, Vector vecOffset, float flLifetime, int iFlags );
 	void	SetLifetime( float flLifetime );
-	void	ClientThink( void );
-	void	ApplyBoneMatrixTransform( matrix3x4_t& transform );
+	void	ClientThink( void ) override;
+	void	ApplyBoneMatrixTransform( matrix3x4_t& transform ) override;
 
 private:
 	float	m_flExpiresAt;

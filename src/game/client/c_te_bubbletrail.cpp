@@ -26,7 +26,7 @@ public:
 					C_TEBubbleTrail( void );
 	virtual			~C_TEBubbleTrail( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector			m_vecMins;

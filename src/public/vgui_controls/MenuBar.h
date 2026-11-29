@@ -35,11 +35,11 @@ public:
 	virtual void GetContentSize( int& w, int&h );
 
 protected:
-	virtual void OnKeyCodeTyped(KeyCode code);
-	virtual void OnKeyTyped(wchar_t unichar);
-	virtual void ApplySchemeSettings(IScheme *pScheme);
-	virtual void PerformLayout();
-	virtual void Paint();
+	void OnKeyCodeTyped(KeyCode code) override;
+	void OnKeyTyped(wchar_t unichar) override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
+	void PerformLayout() override;
+	void Paint() override;
 	MESSAGE_FUNC( OnMenuClose, "MenuClose" );
 #ifdef PLATFORM_64BITS
 	MESSAGE_FUNC_PTR( OnCursorEnteredMenuButton, "CursorEnteredMenuButton", VPanel );

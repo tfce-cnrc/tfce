@@ -21,23 +21,23 @@ class CBasePresence : public IPresence, public CAutoGameSystemPerFrame
 {
 public:
 	// CBaseGameSystemPerFrame overrides
-	virtual bool		Init( void );
-	virtual void		Shutdown( void );
-	virtual void		Update( float frametime );
-	virtual char const	*Name( void ) { return "presence"; }
+	bool		Init( void ) override;
+	void		Shutdown( void ) override;
+	void		Update( float frametime ) override;
+	char const	*Name( void ) override { return "presence"; }
 
 	// IPresence Interface
-	virtual void 		UserSetContext( unsigned int nUserIndex, unsigned int nContextId, unsigned int nContextValue, bool bAsync = false );
-	virtual void 		UserSetProperty( unsigned int nUserIndex, unsigned int nPropertyId, unsigned int nBytes, const void *pvValue, bool bAsync = false );
-	virtual void		SetupGameProperties( CUtlVector< XUSER_CONTEXT > &contexts, CUtlVector< XUSER_PROPERTY > &properties );
-	virtual uint		GetPresenceID( const char *pIdName );
-	virtual void		GetPropertyDisplayString( uint id, uint value, char *pOutput, int nBytes );
-	virtual const char	*GetPropertyIdString( const uint id );
+	void 		UserSetContext( unsigned int nUserIndex, unsigned int nContextId, unsigned int nContextValue, bool bAsync = false ) override;
+	void 		UserSetProperty( unsigned int nUserIndex, unsigned int nPropertyId, unsigned int nBytes, const void *pvValue, bool bAsync = false ) override;
+	void		SetupGameProperties( CUtlVector< XUSER_CONTEXT > &contexts, CUtlVector< XUSER_PROPERTY > &properties ) override;
+	uint		GetPresenceID( const char *pIdName ) override;
+	void		GetPropertyDisplayString( uint id, uint value, char *pOutput, int nBytes ) override;
+	const char	*GetPropertyIdString( const uint id ) override;
 
 	// Stats reporting
-	virtual void		StartStatsReporting( HANDLE handle, bool bArbitrated );
-	virtual void		SetStat( uint iPropertyId, int iPropertyValue, int dataType );
-	virtual void		UploadStats();
+	void		StartStatsReporting( HANDLE handle, bool bArbitrated ) override;
+	void		SetStat( uint iPropertyId, int iPropertyValue, int dataType ) override;
+	void		UploadStats() override;
 
 protected:
 	bool							m_bArbitrated;

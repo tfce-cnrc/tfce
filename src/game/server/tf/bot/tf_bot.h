@@ -60,48 +60,48 @@ public:
 	CTFBot();
 	virtual ~CTFBot();
 
-	virtual void		Spawn();
-	virtual void		FireGameEvent( IGameEvent *event );
-	virtual void		Event_Killed( const CTakeDamageInfo &info );
-	virtual void		PhysicsSimulate( void );
-	virtual void		Touch( CBaseEntity *pOther );
-	virtual void		AvoidPlayers( CUserCmd *pCmd );				// some game types allow players to pass through each other, this method pushes them apart
-	virtual void		UpdateOnRemove( void );
-	virtual int			ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
-	virtual void		ChangeTeam( int iTeamNum, bool bAutoTeam, bool bSilent, bool bAutoBalance = false ) OVERRIDE;
-	virtual bool		ShouldGib( const CTakeDamageInfo &info ) OVERRIDE;
+	void		Spawn() override;
+	void		FireGameEvent( IGameEvent *event ) override;
+	void		Event_Killed( const CTakeDamageInfo &info ) override;
+	void		PhysicsSimulate( void ) override;
+	void		Touch( CBaseEntity *pOther ) override;
+	void		AvoidPlayers( CUserCmd *pCmd ) override;				// some game types allow players to pass through each other, this method pushes them apart
+	void		UpdateOnRemove( void ) override;
+	int			ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
+	void		ChangeTeam( int iTeamNum, bool bAutoTeam, bool bSilent, bool bAutoBalance = false ) OVERRIDE;
+	bool		ShouldGib( const CTakeDamageInfo &info ) OVERRIDE;
 
-	virtual int			DrawDebugTextOverlays(void);
+	int			DrawDebugTextOverlays(void) override;
 
-	virtual bool IsAllowedToPickUpFlag( void ) const;
+	bool IsAllowedToPickUpFlag( void ) const override;
 
-	virtual void		InitClass( void );				// set health/etc 
+	void		InitClass( void ) override;				// set health/etc 
 	void				ModifyMaxHealth( int nNewMaxHealth, bool bSetCurrentHealth = true, bool bAllowModelScaling = true );
 
-	virtual int GetBotType( void ) const;				// return a unique int representing the type of bot instance this is
+	int GetBotType( void ) const override;				// return a unique int representing the type of bot instance this is
 
-	virtual CTFNavArea *GetLastKnownArea( void ) const		{ return static_cast< CTFNavArea * >( BaseClass::GetLastKnownArea() ); }		// return the last nav area the player occupied - NULL if unknown
+	CTFNavArea *GetLastKnownArea( void ) const override		{ return static_cast< CTFNavArea * >( BaseClass::GetLastKnownArea() ); }		// return the last nav area the player occupied - NULL if unknown
 
 	// NextBotPlayer
 	static CBasePlayer *AllocatePlayerEntity( edict_t *pEdict, const char *playerName );
 
-	virtual void PressFireButton( float duration = -1.0f ) OVERRIDE;
-	virtual void PressAltFireButton( float duration = -1.0f ) OVERRIDE;
-	virtual void PressSpecialFireButton( float duration = -1.0f ) OVERRIDE;
+	void PressFireButton( float duration = -1.0f ) OVERRIDE;
+	void PressAltFireButton( float duration = -1.0f ) OVERRIDE;
+	void PressSpecialFireButton( float duration = -1.0f ) OVERRIDE;
 
 	// INextBot
-	virtual CTFBotLocomotion	*GetLocomotionInterface( void ) const	{ return m_locomotor; }
-	virtual CTFBotBody			*GetBodyInterface( void ) const			{ return m_body; }
-	virtual CTFBotVision		*GetVisionInterface( void ) const		{ return m_vision; }
+	CTFBotLocomotion	*GetLocomotionInterface( void ) const override	{ return m_locomotor; }
+	CTFBotBody			*GetBodyInterface( void ) const override			{ return m_body; }
+	CTFBotVision		*GetVisionInterface( void ) const override		{ return m_vision; }
 	DECLARE_INTENTION_INTERFACE( CTFBot );
 
-	virtual bool IsDormantWhenDead( void ) const;			// should this player-bot continue to update itself when dead (respawn logic, etc)
+	bool IsDormantWhenDead( void ) const override;			// should this player-bot continue to update itself when dead (respawn logic, etc)
 
-	virtual void OnWeaponFired( CBaseCombatCharacter *whoFired, CBaseCombatWeapon *weapon );		// when someone fires their weapon
+	void OnWeaponFired( CBaseCombatCharacter *whoFired, CBaseCombatWeapon *weapon ) override;		// when someone fires their weapon
 
-	virtual bool IsDebugFilterMatch( const char *name ) const;	// return true if we match the given debug symbol
+	bool IsDebugFilterMatch( const char *name ) const override;	// return true if we match the given debug symbol
 
-	virtual int	GetAllowedTauntPartnerTeam() const OVERRIDE { return GetTeamNumber(); }
+	int	GetAllowedTauntPartnerTeam() const OVERRIDE { return GetTeamNumber(); }
 
 	// CTFBot specific
 	CTeamControlPoint *GetMyControlPoint( void ) const;				// return point we want to capture, or need to defend
@@ -914,7 +914,7 @@ public:
 		m_maxDropHeight = me->GetLocomotionInterface()->GetDeathDropHeight();
 	}
 
-	virtual float operator()( CNavArea *baseArea, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const
+	float operator()( CNavArea *baseArea, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
 		VPROF_BUDGET( "CTFBotPathCost::operator()", "NextBot" );
 

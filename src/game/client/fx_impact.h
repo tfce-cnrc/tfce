@@ -56,7 +56,7 @@ public:
 	CRagdollEnumerator( Ray_t& shot, int iDamageType );
 
 	// Actual work code
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity );
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override;
 
 	bool Hit( void ) const { return m_bHit; }
 

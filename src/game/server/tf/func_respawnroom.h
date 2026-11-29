@@ -19,7 +19,7 @@ class CFuncRespawnRoomShim : public CBaseTrigger
 {
 	virtual void RespawnRoomTouch( CBaseEntity *pOther ) = 0;
 public:
-	void	Touch( CBaseEntity *pOther ) { return RespawnRoomTouch( pOther ) ; }
+	void	Touch( CBaseEntity *pOther ) override { return RespawnRoomTouch( pOther ) ; }
 };
 
 //-----------------------------------------------------------------------------
@@ -39,13 +39,13 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
 
-	virtual void Spawn( void );
-	virtual void Activate( void );
-	virtual void ChangeTeam( int iTeamNum ) OVERRIDE;
+	void Spawn( void ) override;
+	void Activate( void ) override;
+	void ChangeTeam( int iTeamNum ) OVERRIDE;
 
-	virtual void RespawnRoomTouch( CBaseEntity *pOther ) OVERRIDE;
-	virtual void StartTouch(CBaseEntity *pOther) OVERRIDE;
-	virtual void EndTouch(CBaseEntity *pOther) OVERRIDE;
+	void RespawnRoomTouch( CBaseEntity *pOther ) OVERRIDE;
+	void StartTouch(CBaseEntity *pOther) OVERRIDE;
+	void EndTouch(CBaseEntity *pOther) OVERRIDE;
 
 	// Inputs
 	void	InputSetActive( inputdata_t &inputdata );

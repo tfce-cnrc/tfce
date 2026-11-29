@@ -81,51 +81,51 @@ public:
 	C_TFPlayer();
 	~C_TFPlayer();
 
-	virtual void Spawn();
+	void Spawn() override;
 
 	static C_TFPlayer* GetLocalTFPlayer();
 
-	virtual void UpdateOnRemove( void );
+	void UpdateOnRemove( void ) override;
 
-	virtual const QAngle& GetRenderAngles();
-	virtual void UpdateClientSideAnimation();
-	virtual void SetDormant( bool bDormant );
-	virtual void OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void OnDataChanged( DataUpdateType_t updateType );
-	virtual void ProcessMuzzleFlashEvent();
-	virtual void ValidateModelIndex( void );
-	void Touch( CBaseEntity *pOther );
+	const QAngle& GetRenderAngles() override;
+	void UpdateClientSideAnimation() override;
+	void SetDormant( bool bDormant ) override;
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	void ProcessMuzzleFlashEvent() override;
+	void ValidateModelIndex( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
 
-	virtual Vector GetObserverCamOrigin( void );
-	virtual int DrawModel( int flags );
+	Vector GetObserverCamOrigin( void ) override;
+	int DrawModel( int flags ) override;
 
-	virtual void ApplyBoneMatrixTransform( matrix3x4_t& transform );
-	virtual void BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed );
+	void ApplyBoneMatrixTransform( matrix3x4_t& transform ) override;
+	void BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed ) override;
 
-	virtual bool CreateMove( float flInputSampleTime, CUserCmd *pCmd ) OVERRIDE;
+	bool CreateMove( float flInputSampleTime, CUserCmd *pCmd ) OVERRIDE;
 	void CreateVehicleMove( float flInputSampleTime, CUserCmd *pCmd );
 
-	virtual bool		IsAllowedToSwitchWeapons( void );
+	bool		IsAllowedToSwitchWeapons( void ) override;
 
 	void    StopViewModelParticles( C_BaseEntity *pParticleEnt );
 
-	virtual void PreThink( void );
-	virtual void ClientThink();
+	void PreThink( void ) override;
+	void ClientThink() override;
 
 	void	UpdateTimers();
 
 	// Deal with recording
-	virtual void GetToolRecordingState( KeyValues *msg );
+	void GetToolRecordingState( KeyValues *msg ) override;
 
 	CTFWeaponBase *GetActiveTFWeapon( void ) const;
 	int GetPassiveWeapons( CUtlVector<CTFWeaponBase*>& vecOut );
 	bool IsActiveTFWeapon( CEconItemDefinition *weaponHandle ) const;
 	bool IsActiveTFWeapon( const CSchemaItemDefHandle &weaponHandle ) const;
 
-	virtual void Simulate( void );
-	virtual void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) OVERRIDE;
-	virtual void UpdateStepSound( surfacedata_t *psurface, const Vector &vecOrigin, const Vector &vecVelocity ) OVERRIDE;
-	virtual void PlayStepSound( Vector &vecOrigin, surfacedata_t *psurface, float fvol, bool force );
+	void Simulate( void ) override;
+	void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) OVERRIDE;
+	void UpdateStepSound( surfacedata_t *psurface, const Vector &vecOrigin, const Vector &vecVelocity ) OVERRIDE;
+	void PlayStepSound( Vector &vecOrigin, surfacedata_t *psurface, float fvol, bool force ) override;
 
 	CNewParticleEffect *SpawnHalloweenSpellFootsteps( ParticleAttachment_t eParticleAttachment, int iHalloweenFootstepType );
 
@@ -140,10 +140,10 @@ public:
 	const C_TFPlayerClass *GetPlayerClass( void ) const	{ return &m_PlayerClass; }
 	C_TFPlayerClass *GetPlayerClass( void )				{ return &m_PlayerClass; }
 	bool IsPlayerClass( int iClass ) const;
-	virtual int GetMaxHealth( void ) const;
+	int GetMaxHealth( void ) const override;
 	int			GetMaxHealthForBuffing()  const;
 
-	virtual int GetRenderTeamNumber( void );
+	int GetRenderTeamNumber( void ) override;
 
 	bool IsWeaponLowered( void );
 
@@ -157,14 +157,14 @@ public:
 	int GetIDTarget() const;
 	void SetForcedIDTarget( int iTarget );
 
-	void SetAnimation( PLAYER_ANIM playerAnim );
+	void SetAnimation( PLAYER_ANIM playerAnim ) override;
 
-	virtual float GetMinFOV() const;
+	float GetMinFOV() const override;
 
-	virtual const QAngle& EyeAngles();
+	const QAngle& EyeAngles() override;
 
 	bool	ShouldDrawSpyAsDisguised();
-	virtual int GetBody( void );
+	int GetBody( void ) override;
 
 	int GetBuildResources( void );
 
@@ -178,12 +178,12 @@ public:
 
 	void FlushAllPlayerVisibilityState();
 
-	virtual void ComputeFxBlend( void );
+	void ComputeFxBlend( void ) override;
 
 	// Taunts/VCDs
-	virtual bool	StartSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event, CChoreoActor *actor, C_BaseEntity *pTarget );
-	virtual	bool	ClearSceneEvent( CSceneEventInfo *info, bool fastKill, bool canceled );
-	virtual void	CalcView( Vector &eyeOrigin, QAngle &eyeAngles, float &zNear, float &zFar, float &fov );
+	bool	StartSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event, CChoreoActor *actor, C_BaseEntity *pTarget ) override;
+	bool	ClearSceneEvent( CSceneEventInfo *info, bool fastKill, bool canceled ) override;
+	void	CalcView( Vector &eyeOrigin, QAngle &eyeAngles, float &zNear, float &zFar, float &fov ) override;
 	bool			StartGestureSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event, CChoreoActor *actor, CBaseEntity *pTarget );
 	bool			StopGestureSceneEvent( CSceneEventInfo *info, bool fastKill, bool canceled );
 	void			TurnOnTauntCam( void );
@@ -194,7 +194,7 @@ public:
 
 	bool			IsRegenerating( void ) const { return m_bRegenerating; }
 
-	virtual void	InitPhonemeMappings();
+	void	InitPhonemeMappings() override;
 
 	// Gibs.
 	void InitPlayerGibs( void );
@@ -208,25 +208,25 @@ public:
 	C_BaseObject *GetObjectOfType( int iObjectType, int iObjectMode=0 ) const;
 	int GetNumObjects( int iObjectType, int iObjectMode=0 );
 
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const override;
 
 	float GetPercentInvisible( void );
 	float GetEffectiveInvisibilityLevel( void );	// takes viewer into account
-	virtual bool IsTransparent( void ) OVERRIDE { return GetPercentInvisible() > 0.f; }
+	bool IsTransparent( void ) OVERRIDE { return GetPercentInvisible() > 0.f; }
 
-	virtual void AddDecal( const Vector& rayStart, const Vector& rayEnd,
-		const Vector& decalCenter, int hitbox, int decalIndex, bool doTrace, trace_t& tr, int maxLODToDecal = ADDDECAL_TO_ALL_LODS );
+	void AddDecal( const Vector& rayStart, const Vector& rayEnd,
+		const Vector& decalCenter, int hitbox, int decalIndex, bool doTrace, trace_t& tr, int maxLODToDecal = ADDDECAL_TO_ALL_LODS ) override;
 
-	virtual void CalcDeathCamView(Vector& eyeOrigin, QAngle& eyeAngles, float& fov);
-	virtual Vector GetChaseCamViewOffset( CBaseEntity *target );
+	void CalcDeathCamView(Vector& eyeOrigin, QAngle& eyeAngles, float& fov) override;
+	Vector GetChaseCamViewOffset( CBaseEntity *target ) override;
 	virtual Vector GetDeathViewPosition();
 
 	void ClientPlayerRespawn( void );
 
-	virtual bool	ShouldDraw();
+	bool	ShouldDraw() override;
 
-	virtual int		GetVisionFilterFlags( bool bWeaponsCheck = false );
-	virtual void	CalculateVisionUsingCurrentFlags( void );
+	int		GetVisionFilterFlags( bool bWeaponsCheck = false ) override;
+	void	CalculateVisionUsingCurrentFlags( void ) override;
 
 	void CreateSaveMeEffect( MedicCallerType nType = CALLER_TYPE_NORMAL );
 	void StopSaveMeEffect( bool bForceRemoveInstantly = false );
@@ -249,8 +249,8 @@ public:
 
 	bool IsAllowedToTaunt( void );
 	
-	virtual bool	IsOverridingViewmodel( void );
-	virtual int		DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags );
+	bool	IsOverridingViewmodel( void ) override;
+	int		DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags ) override;
 
 	void			SetHealer( C_TFPlayer *pHealer, float flChargeLevel );
 	void			SetWasHealedByLocalPlayer( bool bState )	{ m_bWasHealedByLocalPlayer = bState; }
@@ -303,51 +303,51 @@ public:
 	bool			CanDisguise( void );
 	bool			CanDisguise_OnKill( void );
 
-	virtual void OverrideView( CViewSetup *pSetup );
+	void OverrideView( CViewSetup *pSetup ) override;
 
 	bool			CanAirDash( void ) const;
 	bool			CanGetWet() const;
 
 	void			CreateBoneAttachmentsFromWearables( C_TFRagdoll *pRagdoll, bool bDisguised );
 
-	bool			CanUseFirstPersonCommand( void );
+	bool			CanUseFirstPersonCommand( void ) override;
 
 	bool			IsEffectRateLimited( EBonusEffectFilter_t effect, const C_TFPlayer* pAttacker ) const;
 	bool			ShouldPlayEffect( EBonusEffectFilter_t filter, const C_TFPlayer* pAttacker, const C_TFPlayer* pVictim ) const;
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	FireGameEvent( IGameEvent *event ) override;
 
-	virtual const char* ModifyEventParticles( const char* token );
+	const char* ModifyEventParticles( const char* token ) override;
 
 	// Set the distances the camera should use. 
 	void			SetTauntCameraTargets( float back, float up );
 
 	// TF-specific color values for GlowEffect
-	virtual void	GetGlowEffectColor( float *r, float *g, float *b );
+	void	GetGlowEffectColor( float *r, float *g, float *b ) override;
 	void UpdateGlowColor( void );
 
-	virtual const Vector&	GetRenderOrigin( void );
+	const Vector&	GetRenderOrigin( void ) override;
 
 //	RTime32			GetSpottedInPVSTime() const { return m_rtSpottedInPVSTime; }
 //	RTime32			GetJoinedSpectatorTeamTime() const { return m_rtJoinedSpectatorTeam; }
 //	RTime32			GetJoinedNormalTeamTime() const { return m_rtJoinedNormalTeam; }
 
 	// IHasAttributes
-	CAttributeManager		*GetAttributeManager( void ) { return &m_AttributeManager; }
-	CAttributeContainer		*GetAttributeContainer( void ) { return NULL; }
-	CBaseEntity				*GetAttributeOwner( void ) { return NULL; }
-	CAttributeList			*GetAttributeList( void ) { return &m_AttributeList; }
-	virtual void			ReapplyProvision( void ) { return; }
+	CAttributeManager		*GetAttributeManager( void ) override { return &m_AttributeManager; }
+	CAttributeContainer		*GetAttributeContainer( void ) override { return NULL; }
+	CBaseEntity				*GetAttributeOwner( void ) override { return NULL; }
+	CAttributeList			*GetAttributeList( void ) override { return &m_AttributeList; }
+	void			ReapplyProvision( void ) override { return; }
 
 	// ITFMvMBossProgressUser
-	virtual const char* GetBossProgressImageName() const OVERRIDE;
-	virtual float GetBossStatusProgress() const OVERRIDE;
+	const char* GetBossProgressImageName() const OVERRIDE;
+	float GetBossStatusProgress() const OVERRIDE;
 
 protected:
 	CNetworkVarEmbedded(	CAttributeContainerPlayer, m_AttributeManager );
 
 	// IClientNetworkable implementation.
 public:
-	virtual void	NotifyShouldTransmit( ShouldTransmitState_t state );
+	void	NotifyShouldTransmit( ShouldTransmitState_t state ) override;
 
 public:
 	// Shared functions
@@ -362,7 +362,7 @@ public:
 	virtual bool	IsAllowedToPickUpFlag( void ) const;
 	float			GetRandomCritChance( bool bMelee ) { return m_Shared.GetRandomCritChance( bMelee ); }
 
-	virtual void	ItemPostFrame( void );
+	void	ItemPostFrame( void ) override;
 
 	void			SetOffHandWeapon( CTFWeaponBase *pWeapon );
 	void			HolsterOffHandWeapon( void );
@@ -370,34 +370,34 @@ public:
 
 	void			GetActiveSets( CUtlVector<const CEconItemSetDefinition *> *pItemSets );
 
-	virtual int GetSkin();
+	int GetSkin() override;
 
 	float GetLastDamageTimeMvMOnly( void ) const { return m_flMvMLastDamageTime; }
 
-	virtual bool		Weapon_CanSwitchTo( CBaseCombatWeapon *pWeapon );
+	bool		Weapon_CanSwitchTo( CBaseCombatWeapon *pWeapon ) override;
 
-	virtual bool		Weapon_ShouldSetLast( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon ) OVERRIDE;
-	virtual	bool		Weapon_Switch( C_BaseCombatWeapon *pWeapon, int viewmodelindex = 0 ) OVERRIDE;
-	virtual void 		SelectItem( const char *pstr, int iSubType = 0 ) OVERRIDE;
+	bool		Weapon_ShouldSetLast( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon ) OVERRIDE;
+	bool		Weapon_Switch( C_BaseCombatWeapon *pWeapon, int viewmodelindex = 0 ) OVERRIDE;
+	void 		SelectItem( const char *pstr, int iSubType = 0 ) OVERRIDE;
 
 	void				Weapon_PoseParamOverride( CTFWeaponBase *pOldWeapon, CTFWeaponBase *pNewWeapon );
 
-	virtual void		UpdateWearables() OVERRIDE;
+	void		UpdateWearables() OVERRIDE;
 	CTFWearable			*GetEquippedWearableForLoadoutSlot( int iLoadoutSlot );
 	CBaseEntity			*GetEntityForLoadoutSlot( int iLoadoutSlot, bool bForceCheckWearable = false );			//Gets whatever entity is associated with the loadout slot (wearable or weapon)
 
 	CTFWeaponBase		*Weapon_OwnsThisID( int iWeaponID ) const;
 	CTFWeaponBase		*Weapon_GetWeaponByType( int iType );
 
-	virtual void		GetStepSoundVelocities( float *velwalk, float *velrun );
-	virtual void		SetStepSoundTime( stepsoundtimes_t iStepSoundTime, bool bWalking );
-	virtual const char *GetOverrideStepSound( const char *pszBaseStepSoundName );
+	void		GetStepSoundVelocities( float *velwalk, float *velrun ) override;
+	void		SetStepSoundTime( stepsoundtimes_t iStepSoundTime, bool bWalking ) override;
+	const char *GetOverrideStepSound( const char *pszBaseStepSoundName ) override;
 
-	virtual void		OnEmitFootstepSound( const CSoundParameters& params, const Vector& vecOrigin, float fVolume );
+	void		OnEmitFootstepSound( const CSoundParameters& params, const Vector& vecOrigin, float fVolume ) override;
 
-	virtual void		ModifyEmitSoundParams( EmitSound_t &params );
+	void		ModifyEmitSoundParams( EmitSound_t &params ) override;
 
-	virtual void		ThirdPersonSwitch( bool bThirdperson );
+	void		ThirdPersonSwitch( bool bThirdperson ) override;
 
 	bool	DoClassSpecialSkill( void );
 	bool	EndClassSpecialSkill( void );
@@ -409,7 +409,7 @@ public:
 	// Return true if we are a "mini boss" in Mann Vs Machine mode
 	bool IsMiniBoss( void ) const;
 	bool ShouldTauntHintIconBeVisible() const;
-	virtual bool IsHealthBarVisible( void ) const OVERRIDE;
+	bool IsHealthBarVisible( void ) const OVERRIDE;
 
 	bool	CanStartPhase( void );
 
@@ -459,8 +459,8 @@ public:
 	static void AdjustSkinIndexForZombie( int iClassIndex, int &iSkinIndex );
 
 	// Ragdolls.
-	virtual C_BaseAnimating *BecomeRagdollOnClient();
-	virtual IRagdoll		*GetRepresentativeRagdoll() const;
+	C_BaseAnimating *BecomeRagdollOnClient() override;
+	IRagdoll		*GetRepresentativeRagdoll() const override;
 	EHANDLE	m_hRagdoll;
 	Vector m_vecRagdollVelocity;
 
@@ -468,22 +468,22 @@ public:
 	int CanBuild( int iObjectType, int iObjectMode=0 );
 	CUtlVector< CHandle<C_BaseObject> > m_aObjects;
 
-	virtual CStudioHdr *OnNewModel( void );
+	CStudioHdr *OnNewModel( void ) override;
 
 	void				DisplaysHintsForTarget( C_BaseEntity *pTarget );
 
 	// Shadows
-	virtual ShadowType_t ShadowCastType( void ) ;
-	virtual void GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType );
-	virtual void GetRenderBounds( Vector& theMins, Vector& theMaxs );
-	virtual bool GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const;
+	ShadowType_t ShadowCastType( void ) override ;
+	void GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType ) override;
+	void GetRenderBounds( Vector& theMins, Vector& theMaxs ) override;
+	bool GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const override;
 
 	CMaterialReference *GetInvulnMaterialRef( void ) { return &m_InvulnerableMaterial; }
 	bool IsNemesisOfLocalPlayer();
 	bool ShouldShowNemesisIcon();
 
-	virtual	IMaterial *GetHeadLabelMaterial( void );
-	virtual bool ShouldShowHeadLabel();
+	IMaterial *GetHeadLabelMaterial( void ) override;
+	bool ShouldShowHeadLabel() override;
 
 	// Spy Cigarette
 	bool CanLightCigarette( void );
@@ -514,10 +514,10 @@ protected:
 
 	void ResetFlexWeights( CStudioHdr *pStudioHdr );
 
-	virtual void CalcInEyeCamView( Vector& eyeOrigin, QAngle& eyeAngles, float& fov );
+	void CalcInEyeCamView( Vector& eyeOrigin, QAngle& eyeAngles, float& fov ) override;
 
-	virtual void UpdateGlowEffect( void );
-	virtual void DestroyGlowEffect( void );
+	void UpdateGlowEffect( void ) override;
+	void DestroyGlowEffect( void ) override;
 
 private:
 
@@ -817,7 +817,7 @@ public:
 	// INVENTORY MANAGEMENT
 public:
 	// IInventoryUpdateListener
-	virtual void InventoryUpdated( CPlayerInventory *pInventory );
+	void InventoryUpdated( CPlayerInventory *pInventory ) override;
 	void		 UpdateInventory( bool bInit );
 
 	// Inventory access
@@ -920,8 +920,8 @@ public:
 
 	int GetSkinOverride() const { return m_iPlayerSkinOverride; }
 
-	virtual void ClientAdjustStartSoundParams( EmitSound_t &params ) override;
-	virtual void ClientAdjustStartSoundParams( StartSoundParams_t& params ) override;
+	void ClientAdjustStartSoundParams( EmitSound_t &params ) override;
+	void ClientAdjustStartSoundParams( StartSoundParams_t& params ) override;
 
 private:
 	void ClientAdjustVOPitch( int& pitch );
@@ -1005,16 +1005,16 @@ public:
 	C_TFRagdoll();
 	~C_TFRagdoll();
 
-	virtual void OnDataChanged( DataUpdateType_t type );
+	void OnDataChanged( DataUpdateType_t type ) override;
 
 	IRagdoll* GetIRagdoll() const;
 
-	void ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName );
+	void ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName ) override;
 
-	void ClientThink( void );
+	void ClientThink( void ) override;
 
 	// Deal with recording
-	virtual void GetToolRecordingState( KeyValues *msg );
+	void GetToolRecordingState( KeyValues *msg ) override;
 
 	void StartFadeOut( float fDelay );
 	void EndFadeOut();
@@ -1025,15 +1025,15 @@ public:
 	bool IsRagdollVisible();
 	float GetBurnStartTime() { return m_flBurnEffectStartTime; }
 
-	virtual void BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed );
+	void BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed ) override;
 
-	virtual void SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
+	void SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) override;
 
 	bool IsDeathAnim() { return m_bDeathAnim; }
 
 	int GetDamageCustom() { return m_iDamageCustom; }
 
-	virtual bool GetAttachment( int iAttachment, matrix3x4_t &attachmentToWorld );
+	bool GetAttachment( int iAttachment, matrix3x4_t &attachmentToWorld ) override;
 
 	int GetClass() { return m_iClass; }
 
@@ -1057,12 +1057,12 @@ private:
 	void CreateWearableGibs( bool bDisguiseWearables );
 	void CreateTFHeadGib();
 
-	virtual float FrameAdvance( float flInterval );
+	float FrameAdvance( float flInterval ) override;
 
 	bool IsDecapitation();
 	bool IsHeadSmash();
 
-	virtual int	InternalDrawModel( int flags );
+	int	InternalDrawModel( int flags ) override;
 
 private:
 

@@ -9,12 +9,12 @@
 class CTFBotScenarioMonitor : public Action< CTFBot >
 {
 public:
-	virtual Action< CTFBot > *InitialContainedAction( CTFBot *me );
+	Action< CTFBot > *InitialContainedAction( CTFBot *me ) override;
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "ScenarioMonitor"; }
+	const char *GetName( void ) const override	{ return "ScenarioMonitor"; }
 
 private:
 	CountdownTimer m_ignoreLostFlagTimer;

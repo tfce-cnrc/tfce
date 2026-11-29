@@ -161,11 +161,11 @@ public:
 	}
 
 	// CEconItemDefinition interface.
-	virtual bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
+	bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-	virtual bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = NULL ) OVERRIDE;
-	virtual void	CopyPolymorphic( const CEconItemDefinition *pSourceDef );
-	virtual void	GeneratePrecacheModelStrings( bool bDynamicLoad, CUtlVector<const char *> *out_pVecModelStrings ) const;
+	bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = NULL ) OVERRIDE;
+	void	CopyPolymorphic( const CEconItemDefinition *pSourceDef ) override;
+	void	GeneratePrecacheModelStrings( bool bDynamicLoad, CUtlVector<const char *> *out_pVecModelStrings ) const override;
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
 
 	int			GetAnimSlot( void ) const			{ return m_iAnimationSlot; }
@@ -182,7 +182,7 @@ public:
 
 	int			GetLoadoutSlot( int iLoadoutClass ) const;
 	bool		IsAWearable() const;
-	bool		IsContentStreamable() const;
+	bool		IsContentStreamable() const override;
 	const CUtlVector< uint32 >& GetValidPaintkits() const;
 
 	CTFTauntInfo *GetTauntData() const { return m_pTauntData; }
@@ -233,9 +233,9 @@ public:
 		}
 	}
 
-	virtual void BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
+	void BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-	virtual void GeneratePrecacheModelStringsForStyle( CUtlVector<const char *> *out_pVecModelStrings ) const OVERRIDE;
+	void GeneratePrecacheModelStringsForStyle( CUtlVector<const char *> *out_pVecModelStrings ) const OVERRIDE;
 #endif
 
 	const char *GetPlayerDisplayModel( int iClass, int iTeam ) const;
@@ -294,7 +294,7 @@ class CTFItemSchema : public CEconItemSchema
 public:
 	CTFItemSchema();
 
-	virtual void Reset();
+	void Reset() override;
 
 	CTFItemDefinition *GetTFItemDefinition( int iItemIndex )
 	{
@@ -327,18 +327,18 @@ public:
 
 public:
 	// CEconItemSchema interface.
-	virtual CEconItemDefinition				*CreateEconItemDefinition()			{ return new CTFItemDefinition; }
-	virtual CEconStyleInfo					*CreateEconStyleInfo()				{ return new CTFStyleInfo; }
+	CEconItemDefinition				*CreateEconItemDefinition() override			{ return new CTFItemDefinition; }
+	CEconStyleInfo					*CreateEconStyleInfo() override				{ return new CTFStyleInfo; }
 
-	virtual IEconTool						*CreateEconToolImpl( const char *pszToolType, const char *pszUseString, const char *pszUsageRestriction, item_capabilities_t unCapabilities, KeyValues *pUsageKV ) OVERRIDE;
+	IEconTool						*CreateEconToolImpl( const char *pszToolType, const char *pszUseString, const char *pszUsageRestriction, item_capabilities_t unCapabilities, KeyValues *pUsageKV ) OVERRIDE;
 
-	virtual bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
-	virtual bool BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
+	bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
+	bool BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
 
-	virtual RTime32 GetCustomExpirationDate( const char *pszExpirationDate ) const OVERRIDE;
+	RTime32 GetCustomExpirationDate( const char *pszExpirationDate ) const OVERRIDE;
 protected:
 #ifdef TF_CLIENT_DLL
-	virtual int CalculateNumberOfConcreteItems( const CEconItemDefinition *pItemDef );
+	int CalculateNumberOfConcreteItems( const CEconItemDefinition *pItemDef ) override;
 #endif // TF_CLIENT_DLL
 
 private:

@@ -28,7 +28,7 @@ public:
 	C_TFProjectile_EnergyBall();
 	~C_TFProjectile_EnergyBall();
 
-	virtual void	CreateTrails( void );
+	void	CreateTrails( void ) override;
 	virtual const char *GetTrailParticleName( void );
 
 private:

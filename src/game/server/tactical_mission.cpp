@@ -21,7 +21,7 @@ CTacticalMissionManager &TheTacticalMissions( void )
 class CListMissions : public CTacticalMissionManager::IForEachMission 
 {
 public:
-	virtual bool Inspect( const CTacticalMission &mission )
+	bool Inspect( const CTacticalMission &mission ) override
 	{
 		Msg( "%s\n", mission.GetName() );
 		return true;
@@ -43,7 +43,7 @@ CON_COMMAND_F( mission_list, "List all available tactical missions", FCVAR_GAMED
 class CShowZone : public IForEachNavArea
 {
 public:
-	virtual bool Inspect( const CNavArea *area )
+	bool Inspect( const CNavArea *area ) override
 	{
 		area->DrawFilled( 255, 255, 0, 255, 9999.9f );
 		return true;

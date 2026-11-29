@@ -41,21 +41,21 @@ public:
 
 //C_BaseEntity
 public:
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	ClientThink();
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	ClientThink() override;
 
 //IPrototypeAppEffect
 public:
-	virtual void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs);
-	virtual bool	GetPropEditInfo(RecvTable **ppTable, void **ppObj);
+	void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs) override;
+	bool	GetPropEditInfo(RecvTable **ppTable, void **ppObj) override;
 
 
 //IParticleEffect
 public:
-	virtual void	Update(float fTimeDelta);
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
-	virtual void	StartRender( VMatrix &effectMatrix );
+	void	Update(float fTimeDelta) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
+	void	StartRender( VMatrix &effectMatrix ) override;
 
 
 private:

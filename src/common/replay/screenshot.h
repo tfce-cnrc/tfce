@@ -33,10 +33,10 @@ public:
 		}
 	}
 
-	virtual bool		Read( KeyValues *pIn );
-	virtual void		Write( KeyValues *pOut );
-	virtual const char	*GetSubKeyTitle() const;
-	virtual const char	*GetPath() const;
+	bool		Read( KeyValues *pIn ) override;
+	void		Write( KeyValues *pOut ) override;
+	const char	*GetSubKeyTitle() const override;
+	const char	*GetPath() const override;
 
 	int		m_nWidth;				// Screenshot width (does not include power-of-2 padding)
 	int		m_nHeight;				// Screenshot height (does not include power-of-2 padding)

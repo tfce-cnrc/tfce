@@ -39,32 +39,32 @@ public:
 	CTFWeaponFlameBall();
 
 #ifndef CLIENT_DLL
-	virtual void	Precache();
+	void	Precache() override;
 #endif
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_FLAME_BALL; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_FLAME_BALL; }
 
-	virtual CBaseEntity *FireProjectile( CTFPlayer *pPlayer );
+	CBaseEntity *FireProjectile( CTFPlayer *pPlayer ) override;
 
-	virtual void	PrimaryAttack( void ) OVERRIDE;
-	virtual void	ItemPostFrame( void ) OVERRIDE;
-	virtual void	WeaponReset( void ) OVERRIDE;
+	void	PrimaryAttack( void ) OVERRIDE;
+	void	ItemPostFrame( void ) OVERRIDE;
+	void	WeaponReset( void ) OVERRIDE;
 
 	bool HasFullCharge() const;
 
-	virtual void	OnResourceMeterFilled() OVERRIDE;
-	virtual float	GetMeterMultiplier() const OVERRIDE;
+	void	OnResourceMeterFilled() OVERRIDE;
+	float	GetMeterMultiplier() const OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual float GetInitialAfterburnDuration() const OVERRIDE { return 0.f; }
+	float GetInitialAfterburnDuration() const OVERRIDE { return 0.f; }
 
 	// A fireball hitting a burning player shortens the time between shots, a miss lengthens it back
 	void OnFireballHitBurningPlayer( void );
 	void OnFireballMissed( void );
 #else
-	virtual void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual bool	ShouldDrawMeter() const OVERRIDE;
-	virtual void	GetPoseParameters( CStudioHdr *pStudioHdr, float poseParameter[MAXSTUDIOPOSEPARAM] );
+	void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	bool	ShouldDrawMeter() const OVERRIDE;
+	void	GetPoseParameters( CStudioHdr *pStudioHdr, float poseParameter[MAXSTUDIOPOSEPARAM] ) override;
 	void			UpdatePoseParams();
 #endif
 

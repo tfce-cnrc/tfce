@@ -43,15 +43,15 @@ public:
 	CTFSyringeGun() : m_flHolsterTime( 0.f ) {}
 	~CTFSyringeGun() {}
 
-	virtual void	Precache();
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SYRINGEGUN_MEDIC; }
+	void	Precache() override;
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SYRINGEGUN_MEDIC; }
 	int				GetSyringeType( void ) const		{ int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
-	virtual bool	Deploy( void );
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual void	ItemHolsterFrame( void );
+	bool	Deploy( void ) override;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	void	ItemHolsterFrame( void ) override;
 
-	virtual void RemoveProjectileAmmo( CTFPlayer *pPlayer );
-	virtual bool HasPrimaryAmmo( void );
+	void RemoveProjectileAmmo( CTFPlayer *pPlayer ) override;
+	bool HasPrimaryAmmo( void ) override;
 
 private:
 

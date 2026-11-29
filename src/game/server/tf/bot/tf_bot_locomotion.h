@@ -20,25 +20,25 @@ public:
 
 	virtual ~CTFBotLocomotion() { }
 
-	virtual void Update( void );								// (EXTEND) update internal state
+	void Update( void ) override;								// (EXTEND) update internal state
 
-	virtual void Approach( const Vector &pos, float goalWeight = 1.0f );	// move directly towards the given position
+	void Approach( const Vector &pos, float goalWeight = 1.0f ) override;	// move directly towards the given position
 
-	virtual float GetMaxJumpHeight( void ) const;				// return maximum height of a jump
-	virtual float GetDeathDropHeight( void ) const;			// distance at which we will die if we fall
+	float GetMaxJumpHeight( void ) const override;				// return maximum height of a jump
+	float GetDeathDropHeight( void ) const override;			// distance at which we will die if we fall
 
-	virtual float GetRunSpeed( void ) const;				// get maximum running speed
+	float GetRunSpeed( void ) const override;				// get maximum running speed
 
-	virtual bool IsAreaTraversable( const CNavArea *baseArea ) const;	// return true if given area can be used for navigation
-	virtual bool IsEntityTraversable( CBaseEntity *obstacle, TraverseWhenType when = EVENTUALLY ) const;
+	bool IsAreaTraversable( const CNavArea *baseArea ) const override;	// return true if given area can be used for navigation
+	bool IsEntityTraversable( CBaseEntity *obstacle, TraverseWhenType when = EVENTUALLY ) const override;
 
 	//
 	// ILocomotion modifiers
 	//
-	virtual void Jump( void ) OVERRIDE;								// initiate a simple undirected jump in the air
+	void Jump( void ) OVERRIDE;								// initiate a simple undirected jump in the air
 
 protected:
-	virtual void AdjustPosture( const Vector &moveGoal ) { }	// never crouch to navigate
+	void AdjustPosture( const Vector &moveGoal ) override { }	// never crouch to navigate
 };
 
 inline float CTFBotLocomotion::GetMaxJumpHeight( void ) const

@@ -47,7 +47,7 @@ public:
 		return pEmitter;
 	}
 
-	virtual void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		g_pSimpleSingleton[0] = InitSingleton( CSimpleEmitter::Create( "Simple Particle Singleton" ) );
 		g_pSimpleSingleton[1] = InitSingleton( CSimpleEmitter::Create( "Simple Particle Singleton [sky]" ) );
@@ -63,7 +63,7 @@ public:
 	}
 
 
-	virtual void LevelShutdownPreEntity()
+	void LevelShutdownPreEntity() override
 	{
 		g_pSimpleSingleton[0] = g_pSimpleSingleton[1] = NULL;
 		g_pEmberSingleton[0] = g_pEmberSingleton[1] = NULL;

@@ -15,11 +15,11 @@ class CHudBossHealthMeter : public CHudElement, public vgui::EditablePanel
 public:
 	CHudBossHealthMeter( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual bool	ShouldDraw( void );
-	virtual void	Init( void );
+	void	ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
+	void	Init( void ) override;
 
-	virtual void	OnTick( void );
+	void	OnTick( void ) override;
 
 	void Update( void );		// update HUD due to data changes
 

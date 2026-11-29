@@ -559,7 +559,7 @@ public:
 		m_checkHash = g_EntityCollisionHash->IsObjectInHash(pEntity);
 	}
 
-	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pHandleEntity );
 		if ( !pEntity )
@@ -604,7 +604,7 @@ public:
 	{
 	}
 
-	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		if ( pHandleEntity == m_pIgnoreOther )
 			return false;

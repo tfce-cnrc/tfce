@@ -32,7 +32,7 @@ public:
 
 	bool IsAvailableForSelection( CTFPlayer *pRequestingPlayer ) const;
 
-	virtual HintType GetHintType() const OVERRIDE { return HINT_SENTRYGUN; }
+	HintType GetHintType() const OVERRIDE { return HINT_SENTRYGUN; }
 
 private:
 	bool m_isSticky;

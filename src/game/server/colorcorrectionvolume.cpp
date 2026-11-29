@@ -30,21 +30,21 @@ public:
 
 	CColorCorrectionVolume();
 
-	void Spawn( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	int  UpdateTransmitState();
+	void Spawn( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	int  UpdateTransmitState() override;
 
 	void ThinkFunc();
 
-	virtual bool PassesTriggerFilters(CBaseEntity *pOther);
-	virtual void StartTouch( CBaseEntity *pEntity );
-	virtual void EndTouch( CBaseEntity *pEntity );
+	bool PassesTriggerFilters(CBaseEntity *pOther) override;
+	void StartTouch( CBaseEntity *pEntity ) override;
+	void EndTouch( CBaseEntity *pEntity ) override;
 
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 	
 	// Inputs
-	void	InputEnable( inputdata_t &inputdata );
-	void	InputDisable( inputdata_t &inputdata );
+	void	InputEnable( inputdata_t &inputdata ) override;
+	void	InputDisable( inputdata_t &inputdata ) override;
 
 private:
 

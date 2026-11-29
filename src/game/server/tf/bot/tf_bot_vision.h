@@ -18,19 +18,19 @@ public:
 
 	virtual ~CTFBotVision() { }
 
-	virtual void Update( void );								// update internal state
+	void Update( void ) override;								// update internal state
 
 	/**
 	 * Populate "potentiallyVisible" with the set of all entities we could potentially see. 
 	 * Entities in this set will be tested for visibility/recognition in IVision::Update()
 	 */
-	virtual void CollectPotentiallyVisibleEntities( CUtlVector< CBaseEntity * > *potentiallyVisible );
+	void CollectPotentiallyVisibleEntities( CUtlVector< CBaseEntity * > *potentiallyVisible ) override;
 
-	virtual bool IsIgnored( CBaseEntity *subject ) const;		// return true to completely ignore this entity (may not be in sight when this is called)
-	virtual bool IsVisibleEntityNoticed( CBaseEntity *subject ) const;		// return true if we 'notice' the subject, even though we have LOS to it
+	bool IsIgnored( CBaseEntity *subject ) const override;		// return true to completely ignore this entity (may not be in sight when this is called)
+	bool IsVisibleEntityNoticed( CBaseEntity *subject ) const override;		// return true if we 'notice' the subject, even though we have LOS to it
 
-	virtual float GetMaxVisionRange( void ) const;				// return maximum distance vision can reach
-	virtual float GetMinRecognizeTime( void ) const;			// return VISUAL reaction time
+	float GetMaxVisionRange( void ) const override;				// return maximum distance vision can reach
+	float GetMinRecognizeTime( void ) const override;			// return VISUAL reaction time
 
 private:
 	CUtlVector< CHandle< CBaseCombatCharacter > > m_potentiallyVisibleNPCVector;

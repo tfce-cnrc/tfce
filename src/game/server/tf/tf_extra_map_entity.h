@@ -24,8 +24,8 @@ class CExtraMapEntity : public CBaseAnimating, public IExtraMapEntityAutoList
 public:
 	DECLARE_DATADESC();
 
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual void	Precache( void ) OVERRIDE;
+	void	Spawn( void ) OVERRIDE;
+	void	Precache( void ) OVERRIDE;
 	virtual const char *GetDefaultModel( void ) = 0;
 	virtual void	PrepareModelName( const char *szModelName );
 
@@ -45,36 +45,36 @@ class CExtraMapEntity_Rocket : public CExtraMapEntity
 {
 	DECLARE_CLASS( CExtraMapEntity_Rocket, CExtraMapEntity );
 public:
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual const char *GetDefaultModel( void ) OVERRIDE { return ENTITYROCKET_DEFAULT_MODEL; }
+	void	Spawn( void ) OVERRIDE;
+	const char *GetDefaultModel( void ) OVERRIDE { return ENTITYROCKET_DEFAULT_MODEL; }
 
 protected:
-	virtual void	Precache_Internal( void ) OVERRIDE;
+	void	Precache_Internal( void ) OVERRIDE;
 };
 
 class CExtraMapEntity_Carrier : public CExtraMapEntity
 {
 	DECLARE_CLASS( CExtraMapEntity_Carrier, CExtraMapEntity );
 public:
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual const char *GetDefaultModel( void ) OVERRIDE { return ENTITYCARRIER_DEFAULT_MODEL; }
+	void	Spawn( void ) OVERRIDE;
+	const char *GetDefaultModel( void ) OVERRIDE { return ENTITYCARRIER_DEFAULT_MODEL; }
 };
 
 class CExtraMapEntity_Sign : public CExtraMapEntity
 {
 	DECLARE_CLASS( CExtraMapEntity_Sign, CExtraMapEntity );
 public:
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual const char *GetDefaultModel( void ) OVERRIDE { return ENTITYSIGN_DEFAULT_MODEL; }
+	void	Spawn( void ) OVERRIDE;
+	const char *GetDefaultModel( void ) OVERRIDE { return ENTITYSIGN_DEFAULT_MODEL; }
 };
 
 class CExtraMapEntity_Saucer : public CExtraMapEntity
 {
 	DECLARE_CLASS( CExtraMapEntity_Saucer, CExtraMapEntity );
 public:
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual const char *GetDefaultModel( void ) OVERRIDE{ return ENTITYSAUCER_DEFAULT_MODEL; }
-	virtual bool	ShouldAnimate( void ){ return true; }
+	void	Spawn( void ) OVERRIDE;
+	const char *GetDefaultModel( void ) OVERRIDE{ return ENTITYSAUCER_DEFAULT_MODEL; }
+	bool	ShouldAnimate( void ) override{ return true; }
 };
 
 #endif // EXTRA_MAP_ENTITY_H

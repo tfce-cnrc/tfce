@@ -47,16 +47,16 @@ public:
 	CTFStatPanel( const char *pElementName );
 	virtual ~CTFStatPanel();
 
-	virtual void Reset();
-	virtual void Init();
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void FireGameEvent( IGameEvent * event );
-	virtual void OnTick();
-	virtual void LevelShutdown();
+	void Reset() override;
+	void Init() override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void FireGameEvent( IGameEvent * event ) override;
+	void OnTick() override;
+	void LevelShutdown() override;
 	void Show();
 	void Hide();
-	virtual bool ShouldDraw( void );
+	bool ShouldDraw( void ) override;
 
 	void		ShowStatPanel( int iClass, int iTeam, int iCurStatValue, TFStatType_t statType, RecordBreakType_t recordBreakType,
 								bool bAlive );
@@ -79,7 +79,7 @@ public:
 	void MsgFunc_PlayerStatsUpdate( bf_read &msg );
 	void MsgFunc_MapStatsUpdate( bf_read &msg );
 
-	virtual int GetRenderGroupPriority() { return 40; }	// less than winpanel, build menu
+	int GetRenderGroupPriority() override { return 40; }	// less than winpanel, build menu
 
 private:
 	void		GetStatValueAsString( int iValue, TFStatType_t statType, char *value, int valuelen );

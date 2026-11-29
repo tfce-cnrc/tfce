@@ -34,15 +34,15 @@ public:
 
 	CTFParachute();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_PARACHUTE; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_PARACHUTE; }
 
-	virtual bool	VisibleInWeaponSelection( void )				{ return false; }
-	virtual bool	CanBeSelected( void )							{ return false; }
-	virtual bool	CanDeploy( void )								{ return false; }
-	virtual void	CreateBanner();
+	bool	VisibleInWeaponSelection( void ) override				{ return false; }
+	bool	CanBeSelected( void ) override							{ return false; }
+	bool	CanDeploy( void ) override								{ return false; }
+	void	CreateBanner() override;
 
 #ifdef CLIENT_DLL
-	virtual void	ClientThink( void );
+	void	ClientThink( void ) override;
 	void			ParachuteAnimThink( void );
 #endif // CLIENT_DLL
 

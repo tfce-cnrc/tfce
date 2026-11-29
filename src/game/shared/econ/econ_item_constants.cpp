@@ -243,7 +243,7 @@ const CEconItemAttributeDefinition *GetCardUpgradeForIndex( const IEconItemInter
 		{
 		}
 
-		virtual bool OnIterateAttributeValueUntyped( const CEconItemAttributeDefinition *pAttrDef ) OVERRIDE
+		bool OnIterateAttributeValueUntyped( const CEconItemAttributeDefinition *pAttrDef ) OVERRIDE
 		{
 			if ( pAttrDef->GetUserGenerationType() != 0 && m_iCount-- == 0 )
 			{

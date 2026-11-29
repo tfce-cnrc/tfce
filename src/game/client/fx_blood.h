@@ -28,7 +28,7 @@ public:
 		m_flGravity = flGravity;
 	}
 
-	virtual	float UpdateRoll( SimpleParticle *pParticle, float timeDelta )
+	float UpdateRoll( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		pParticle->m_flRoll += pParticle->m_flRollDelta * timeDelta;
 		
@@ -45,7 +45,7 @@ public:
 		return pParticle->m_flRoll;
 	}
 
-	virtual void UpdateVelocity( SimpleParticle *pParticle, float timeDelta )
+	void UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		if ( !( pParticle->m_iFlags & SIMPLE_PARTICLE_FLAG_NO_VEL_DECAY ) )
 		{

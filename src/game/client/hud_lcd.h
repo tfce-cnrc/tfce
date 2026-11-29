@@ -79,7 +79,7 @@ public:
 		m_Type = LCDITEM_TEXT;
 	}
 
-	virtual void Create( IG15 *lcd );
+	void Create( IG15 *lcd ) override;
 
 	CUtlString	m_OriginalText;
 	bool		m_bHasWildcard;
@@ -98,7 +98,7 @@ public:
 		m_Type = LCDITEM_ICON;
 	}
 
-	virtual void Create( IG15 *lcd );
+	void Create( IG15 *lcd ) override;
 
 	CUtlString	m_IconName;
 	void		*m_icon;
@@ -117,8 +117,8 @@ public:
 		m_Type = LCDITEM_AGGREGATE;
 	}
 
-	virtual void Create( IG15 *lcd );
-	virtual void Wipe( IG15 *lcd );
+	void Create( IG15 *lcd ) override;
+	void Wipe( IG15 *lcd ) override;
 
 	void WipeChildrenOnly( IG15 *lcd );
 
@@ -147,7 +147,7 @@ public:
 	{
 	}
 
-	virtual void Create( IG15 *lcd )
+	void Create( IG15 *lcd ) override
 	{
 	}
 
@@ -200,8 +200,8 @@ public:
 						~CLCD();
 
 	// Implement IHudLCD
-	virtual void	SetGlobalStat( char const *name, char const *value );
-	virtual void	AddChatLine( char const *txt );
+	void	SetGlobalStat( char const *name, char const *value ) override;
+	void	AddChatLine( char const *txt ) override;
 
 	// Exposed as a ConCommand
 	void				Reload();

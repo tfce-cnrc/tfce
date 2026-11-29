@@ -38,37 +38,37 @@ public:
 					ClientModeTFNormal();
 	virtual			~ClientModeTFNormal();
 
-	virtual void	Init();
-	virtual void	InitViewport();
-	virtual void	Shutdown();
+	void	Init() override;
+	void	InitViewport() override;
+	void	Shutdown() override;
 
-	virtual void	LevelInit( const char *newmap ) OVERRIDE;
+	void	LevelInit( const char *newmap ) OVERRIDE;
 
 //	virtual int		KeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 
-	virtual float	GetViewModelFOV( void );
-	virtual bool	ShouldDrawViewModel();
-	virtual bool	ShouldDrawCrosshair( void );
-	virtual bool	ShouldBlackoutAroundHUD() OVERRIDE;
-	virtual HeadtrackMovementMode_t ShouldOverrideHeadtrackControl() OVERRIDE;
+	float	GetViewModelFOV( void ) override;
+	bool	ShouldDrawViewModel() override;
+	bool	ShouldDrawCrosshair( void ) override;
+	bool	ShouldBlackoutAroundHUD() OVERRIDE;
+	HeadtrackMovementMode_t ShouldOverrideHeadtrackControl() OVERRIDE;
 
 	int				GetDeathMessageStartHeight( void );
 
-	virtual void	FireGameEvent( IGameEvent *event );
-	virtual void	PostRenderVGui();
+	void	FireGameEvent( IGameEvent *event ) override;
+	void	PostRenderVGui() override;
 
-	virtual bool	CreateMove( float flInputSampleTime, CUserCmd *cmd );
+	bool	CreateMove( float flInputSampleTime, CUserCmd *cmd ) override;
 
-	virtual int		HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
-	virtual int		HandleSpectatorKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
+	int		HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding ) override;
+	int		HandleSpectatorKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding ) override;
 
-	virtual bool	DoPostScreenSpaceEffects( const CViewSetup *pSetup );
-	virtual void	Update();
-	virtual void	ComputeVguiResConditions( KeyValues *pkvConditions ) OVERRIDE;
+	bool	DoPostScreenSpaceEffects( const CViewSetup *pSetup ) override;
+	void	Update() override;
+	void	ComputeVguiResConditions( KeyValues *pkvConditions ) OVERRIDE;
 
-	virtual bool	IsInfoPanelAllowed() OVERRIDE;
-	virtual void	InfoPanelDisplayed() OVERRIDE;
-	virtual bool	IsHTMLInfoPanelAllowed() OVERRIDE;
+	bool	IsInfoPanelAllowed() OVERRIDE;
+	void	InfoPanelDisplayed() OVERRIDE;
+	bool	IsHTMLInfoPanelAllowed() OVERRIDE;
 
 	IGameUI			*GameUI( void ) { return m_pGameUI; }
 
@@ -106,8 +106,8 @@ public:
 		                                      pszMatchGroupLocToken, pszPrettyMapName );
 	}
 
-	virtual void OnDemoRecordStart( char const* pDemoBaseName ) OVERRIDE;
-	virtual void OnDemoRecordStop() OVERRIDE;
+	void OnDemoRecordStart( char const* pDemoBaseName ) OVERRIDE;
+	void OnDemoRecordStop() OVERRIDE;
 
 	bool BIsFriend( C_TFPlayer *pPlayer );
 

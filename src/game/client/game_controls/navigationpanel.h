@@ -45,11 +45,11 @@ public:
 	void UpdateButtonSelectionStates( int iButton );
 
 protected:
-	virtual void PerformLayout();
-	virtual void ApplySettings( KeyValues *pInResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnCommand( const char *pCommand );
-	virtual void OnThink();
+	void PerformLayout() override;
+	void ApplySettings( KeyValues *pInResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnCommand( const char *pCommand ) override;
+	void OnThink() override;
 
 	CUtlVector< CNavButton * > m_vecButtons;
 	bool		m_bAutoLayout;

@@ -226,7 +226,7 @@ protected:
 	virtual void OnRefRound( const ProtoDefID_t& defID ) {}
 	virtual void OnDerivedFound( const ProtoDefID_t& defID ) {}
 
-	virtual void Update( float frametime ) OVERRIDE;
+	void Update( float frametime ) OVERRIDE;
 
 	int m_nCurrentReferenceSearchType = 0;
 	int m_nCurrentReferenceSearchDefindex = 0;
@@ -276,8 +276,8 @@ class CProtoBufScriptObjectDefinitionManager
 public:
 	CProtoBufScriptObjectDefinitionManager();
 
-	virtual bool Init() OVERRIDE;
-	virtual void PostInit();
+	bool Init() OVERRIDE;
+	void PostInit() override;
 
 	bool BInitDefinitions();
 #ifdef CLIENT_DLL
@@ -347,7 +347,7 @@ public:
 		: IProtoBufScriptObjectFactory( pszName, eType )
 	{}
 
-	virtual IProtoBufScriptObjectDefinition* CreateNewObject() const OVERRIDE
+	IProtoBufScriptObjectDefinition* CreateNewObject() const OVERRIDE
 	{
 		IProtoBufScriptObjectDefinition* pNewDef = new Type();
 		return pNewDef;

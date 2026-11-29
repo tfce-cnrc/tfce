@@ -53,26 +53,26 @@ public:
 	CTFPipebombLauncher();
 	~CTFPipebombLauncher();
 
-	virtual void	Spawn( void );
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_PIPEBOMBLAUNCHER; }
-	virtual CBaseEntity *FireProjectile( CTFPlayer *pPlayer );
-	virtual void	ItemBusyFrame( void );
-	virtual void	ItemPostFrame( void );
-	virtual void	SecondaryAttack();
+	void	Spawn( void ) override;
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_PIPEBOMBLAUNCHER; }
+	CBaseEntity *FireProjectile( CTFPlayer *pPlayer ) override;
+	void	ItemBusyFrame( void ) override;
+	void	ItemPostFrame( void ) override;
+	void	SecondaryAttack() override;
 
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual bool	Deploy( void );
-	virtual void	PrimaryAttack( void );
-	virtual void	WeaponIdle( void );
-	virtual float	GetProjectileSpeed( void );
-	virtual bool	Reload( void );
-	virtual void	WeaponReset( void );
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	bool	Deploy( void ) override;
+	void	PrimaryAttack( void ) override;
+	void	WeaponIdle( void ) override;
+	float	GetProjectileSpeed( void ) override;
+	bool	Reload( void ) override;
+	void	WeaponReset( void ) override;
 
 public:
 	// ITFChargeUpWeapon
-	virtual bool CanCharge() { int iNoCharge = 0; CALL_ATTRIB_HOOK_INT( iNoCharge, stickybomb_no_charge ); return iNoCharge == 0; }
-	virtual float GetChargeBeginTime( void ) { return m_flChargeBeginTime; }
-	virtual float GetChargeMaxTime( void ) { float flChargeTime = TF_PIPEBOMB_MAX_CHARGE_TIME;	CALL_ATTRIB_HOOK_FLOAT( flChargeTime, stickybomb_charge_rate )	return flChargeTime; }
+	bool CanCharge() override { int iNoCharge = 0; CALL_ATTRIB_HOOK_INT( iNoCharge, stickybomb_no_charge ); return iNoCharge == 0; }
+	float GetChargeBeginTime( void ) override { return m_flChargeBeginTime; }
+	float GetChargeMaxTime( void ) override { float flChargeTime = TF_PIPEBOMB_MAX_CHARGE_TIME;	CALL_ATTRIB_HOOK_FLOAT( flChargeTime, stickybomb_charge_rate )	return flChargeTime; }
 	virtual float GetChargeForceReleaseTime( void ) { return GetChargeMaxTime(); }
 	int	GetPipeBombCount( void ) { return m_iPipebombCount; }
 	const CUtlVector< CHandle< CTFGrenadePipebombProjectile > > &GetPipeBombVector( void ) const;
@@ -92,8 +92,8 @@ public:
 #endif
 
 #ifdef GAME_DLL
-	void			UpdateOnRemove( void );
-	virtual void	ApplyPostHitEffects( const CTakeDamageInfo &inputInfo, CTFPlayer *pPlayer );
+	void			UpdateOnRemove( void ) override;
+	void	ApplyPostHitEffects( const CTakeDamageInfo &inputInfo, CTFPlayer *pPlayer ) override;
 
 protected:
 

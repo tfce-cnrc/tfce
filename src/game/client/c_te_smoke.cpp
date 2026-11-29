@@ -28,7 +28,7 @@ public:
 					C_TESmoke( void );
 	virtual			~C_TESmoke( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector			m_vecOrigin;

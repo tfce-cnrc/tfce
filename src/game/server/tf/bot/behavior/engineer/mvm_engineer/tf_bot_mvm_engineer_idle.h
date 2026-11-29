@@ -14,14 +14,14 @@ class CTFBotHintEngineerNest;
 class CTFBotMvMEngineerIdle : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;							// is it time to retreat?
-	virtual QueryResultType	ShouldHurry( const INextBot *me ) const;							// are we in a hurry?
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;							// is it time to retreat?
+	QueryResultType	ShouldHurry( const INextBot *me ) const override;							// are we in a hurry?
 
-	virtual const char *GetName( void ) const	{ return "MvMEngineerIdle"; };
+	const char *GetName( void ) const override	{ return "MvMEngineerIdle"; };
 
 private:
 	PathFollower m_path;

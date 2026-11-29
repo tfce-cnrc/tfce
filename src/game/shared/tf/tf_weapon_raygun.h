@@ -27,29 +27,29 @@ public:
 
 	CTFRaygun();
 
-	virtual void		Precache();
+	void		Precache() override;
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_RAYGUN; }
-	virtual float		GetProjectileSpeed( void );
-	virtual float		GetProjectileGravity( void );
-	virtual bool		IsViewModelFlipped( void );
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_RAYGUN; }
+	float		GetProjectileSpeed( void ) override;
+	float		GetProjectileGravity( void ) override;
+	bool		IsViewModelFlipped( void ) override;
 
 	const char*			GetEffectLabelText( void )			{ return "#TF_BISON"; }
 	float				GetProgress( void );
 
-	virtual bool		Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual bool		Deploy( void );
-	virtual void		ItemPostFrame( void );
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	bool		Deploy( void ) override;
+	void		ItemPostFrame( void ) override;
 
-	virtual void		PrimaryAttack( void );
-	virtual void		ModifyProjectile( CBaseEntity* pProj );
+	void		PrimaryAttack( void ) override;
+	void		ModifyProjectile( CBaseEntity* pProj ) override;
 
-	virtual const char*	GetMuzzleFlashParticleEffect( void );
+	const char*	GetMuzzleFlashParticleEffect( void ) override;
 
 	virtual float		GetDamage( void ) { return 20.f; }
 
-	virtual bool		IsEnergyWeapon( void ) const { return true; }
-	virtual float		Energy_GetShotCost( void ) const
+	bool		IsEnergyWeapon( void ) const override { return true; }
+	float		Energy_GetShotCost( void ) const override
 	{
 		int iNoDrain = 0;
 		CALL_ATTRIB_HOOK_INT( iNoDrain, energy_weapon_no_drain );
@@ -60,12 +60,12 @@ public:
 
 		return 5.f; 
 	}
-	virtual float		Energy_GetRechargeCost( void ) const { return 5.f; }
+	float		Energy_GetRechargeCost( void ) const override { return 5.f; }
 
 #ifdef CLIENT_DLL
-	virtual void		DispatchMuzzleFlash( const char* effectName, C_BaseEntity* pAttachEnt );
+	void		DispatchMuzzleFlash( const char* effectName, C_BaseEntity* pAttachEnt ) override;
 	void				ClientEffectsThink( void );
-	virtual bool		ShouldPlayClientReloadSound() { return true; }
+	bool		ShouldPlayClientReloadSound() override { return true; }
 	virtual const char *GetIdleParticleEffect( void ) { return "drg_bison_idle"; }
 #endif
 
@@ -88,16 +88,16 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual void		Precache();
+	void		Precache() override;
 
-	virtual int			GetWeaponID( void ) const				{ return TF_WEAPON_DRG_POMSON; }
-	virtual float		GetProjectileSpeed( void ) OVERRIDE;
+	int			GetWeaponID( void ) const override				{ return TF_WEAPON_DRG_POMSON; }
+	float		GetProjectileSpeed( void ) OVERRIDE;
 	const char*			GetEffectLabelText( void )				{ return "#TF_POMSON_HUD"; }
 
-	virtual const char *GetMuzzleFlashParticleEffect( void )	{ return "drg_pomson_muzzleflash"; }
+	const char *GetMuzzleFlashParticleEffect( void ) override	{ return "drg_pomson_muzzleflash"; }
 	virtual const char *GetIdleParticleEffect( void )			{ return "drg_pomson_idle"; }
 
-	virtual void GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffset, Vector *vecSrc, QAngle *angForward, bool bHitTeammates = true, float flEndDist = 2000.f );
+	void GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffset, Vector *vecSrc, QAngle *angForward, bool bHitTeammates = true, float flEndDist = 2000.f ) override;
 };
 
 

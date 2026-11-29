@@ -135,7 +135,7 @@ public:
 
 	int				GetCount( void );
 
-	virtual void	ApplySchemeSettings(vgui::IScheme *pScheme);
+	void	ApplySchemeSettings(vgui::IScheme *pScheme) override;
 
 	vgui::HFont		GetFont() { return m_hFont; }
 
@@ -183,7 +183,7 @@ public:
 
 	CHudChatHistory( vgui::Panel *pParent, const char *panelName );
 
-	virtual void	ApplySchemeSettings(vgui::IScheme *pScheme);
+	void	ApplySchemeSettings(vgui::IScheme *pScheme) override;
 };
 
 class CHudChatFilterButton : public vgui::Button
@@ -194,7 +194,7 @@ public:
 
 	CHudChatFilterButton(  vgui::Panel *pParent, const char *pName, const char *pText );
 
-	virtual void DoClick( void );
+	void DoClick( void ) override;
 };
 
 class CHudChatFilterCheckButton : public vgui::CheckButton
@@ -233,10 +233,10 @@ public:
 	virtual void	CreateChatInputLine( void );
 	virtual void	CreateChatLines( void );
 	
-	virtual void	Init( void );
+	void	Init( void ) override;
 
 	void			LevelInit( const char *newmap );
-	void			LevelShutdown( void );
+	void			LevelShutdown( void ) override;
 
 	void			MsgFunc_TextMsg(const char *pszName, int iSize, void *pbuf);
 	
@@ -250,10 +250,10 @@ public:
 	MESSAGE_FUNC( OnChatEntrySend, "ChatEntrySend" );
 	MESSAGE_FUNC( OnChatEntryStopMessageMode, "ChatEntryStopMessageMode" );
 
-	virtual void	ApplySchemeSettings(vgui::IScheme *pScheme);
-	virtual void	Paint( void );
-	virtual void	OnTick( void );
-	virtual void	Reset();
+	void	ApplySchemeSettings(vgui::IScheme *pScheme) override;
+	void	Paint( void ) override;
+	void	OnTick( void ) override;
+	void	Reset() override;
 
 	vgui::Panel		*GetInputPanel( void );
 
@@ -262,7 +262,7 @@ public:
 	virtual int		GetChatInputOffset( void );
 
 	// IGameEventListener interface:
-	virtual void FireGameEvent( IGameEvent *event);
+	void FireGameEvent( IGameEvent *event) override;
 
 	CHudChatHistory			*GetChatHistory();
 
@@ -342,14 +342,14 @@ public:
 		m_pHudChat = pChat;
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme )
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings(pScheme);
 
 		SetPaintBorderEnabled( false );
 	}
 
-	virtual void OnKeyCodeTyped(vgui::KeyCode code)
+	void OnKeyCodeTyped(vgui::KeyCode code) override
 	{
 		if ( code == KEY_ENTER || code == KEY_PAD_ENTER || code == KEY_ESCAPE )
 		{
@@ -397,13 +397,13 @@ public:
 	void			SetEntry( const wchar_t *entry );
 	void			GetMessageText( OUT_Z_BYTECAP(buffersizebytes) wchar_t *buffer, int buffersizebytes );
 
-	virtual void	PerformLayout();
-	virtual void	ApplySchemeSettings(vgui::IScheme *pScheme);
+	void	PerformLayout() override;
+	void	ApplySchemeSettings(vgui::IScheme *pScheme) override;
 
 	vgui::Panel		*GetInputPanel( void );
-	virtual vgui::VPANEL GetCurrentKeyFocus() { return m_pInput->GetVPanel(); } 
+	vgui::VPANEL GetCurrentKeyFocus() override { return m_pInput->GetVPanel(); } 
 
-	virtual void Paint()
+	void Paint() override
 	{
 		BaseClass::Paint();
 	}
@@ -424,12 +424,12 @@ public:
 
 	CHudChatFilterPanel(  vgui::Panel *pParent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	MESSAGE_FUNC_PTR( OnFilterButtonChecked, "CheckButtonChecked", panel );
 
 	CBaseHudChat *GetChatParent( void ) { return dynamic_cast < CBaseHudChat * > ( GetParent() ); }
 
-	virtual void SetVisible(bool state);
+	void SetVisible(bool state) override;
 
 private:
 

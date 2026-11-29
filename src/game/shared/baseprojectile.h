@@ -42,7 +42,7 @@ public:
 	CBaseProjectile();
 	virtual ~CBaseProjectile();
 
-	virtual void Spawn();
+	void Spawn() override;
 
 #ifdef GAME_DLL
 	virtual int GetBaseProjectileType() const { return -1; } // no base
@@ -56,7 +56,7 @@ public:
 
 #ifdef TF_DLL
 	void RecordEnemyPlayerHit( const CBaseEntity* pHitPlayer, bool bDirect );
-	virtual bool IsBaseProjectile( void ) const OVERRIDE { return true; }	
+	bool IsBaseProjectile( void ) const OVERRIDE { return true; }	
 
 	// Whether this projectile was launched with a random crit, as opposed to a guaranteed one
 	bool IsRandomCritical( void ) const { return m_bRandomCritical; }
@@ -106,7 +106,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 		if ( pEntity && dynamic_cast< CBaseProjectile* >( pEntity ) )

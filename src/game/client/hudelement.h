@@ -108,7 +108,7 @@ public:
 
 public: // IGameEventListener Interface
 	
-	virtual void FireGameEvent( IGameEvent * event ) {}
+	void FireGameEvent( IGameEvent * event ) override {}
 
 public:
 

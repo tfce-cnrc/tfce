@@ -22,28 +22,28 @@ public:
 	CBaseMultiplayerPlayer();
 	~CBaseMultiplayerPlayer();
 
-	virtual void		Spawn( void );
+	void		Spawn( void ) override;
 
-	virtual void		PostConstructor( const char *szClassname );
-	virtual void		ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet );
+	void		PostConstructor( const char *szClassname ) override;
+	void		ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet ) override;
 
 	virtual bool			SpeakIfAllowed( AIConcept_t concept, const char *modifiers = NULL, char *pszOutResponseChosen = NULL, size_t bufsize = 0, IRecipientFilter *filter = NULL );
-	virtual IResponseSystem *GetResponseSystem();
+	IResponseSystem *GetResponseSystem() override;
 	bool					SpeakConcept( AI_Response& response, int iConcept );
 	virtual bool			SpeakConceptIfAllowed( int iConcept, const char *modifiers = NULL, char *pszOutResponseChosen = NULL, size_t bufsize = 0, IRecipientFilter *filter = NULL );
 
-	virtual bool		CanHearAndReadChatFrom( CBasePlayer *pPlayer );
-	virtual bool		CanSpeak( void ) { return true; }
+	bool		CanHearAndReadChatFrom( CBasePlayer *pPlayer ) override;
+	bool		CanSpeak( void ) override { return true; }
 	virtual bool		CanBeAutobalanced() { return true; }
 
-	virtual void		Precache( void )
+	void		Precache( void ) override
 	{
 		PrecacheParticleSystem( "achieved" );
 
 		BaseClass::Precache();
 	}
 
-	virtual bool		ClientCommand( const CCommand &args );
+	bool		ClientCommand( const CCommand &args ) override;
 
 	virtual bool		CanSpeakVoiceCommand( void ) { return true; }
 	virtual bool		ShouldShowVoiceSubtitleToEnemy( void );
@@ -60,7 +60,7 @@ public:
 
 	//---------------------------------
 	// Speech support
-	virtual CAI_Expresser *GetExpresser() { return m_pExpresser; }
+	CAI_Expresser *GetExpresser() override { return m_pExpresser; }
 	virtual CMultiplayer_Expresser *GetMultiplayerExpresser() { return m_pExpresser; }
 
 	void SetLastForcedChangeTeamTimeToNow( void ) { m_flLastForcedChangeTeamTime = gpGlobals->curtime; }

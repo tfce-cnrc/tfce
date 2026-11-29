@@ -272,9 +272,9 @@ public:
 	CGenericNotificationToast( vgui::Panel *parent, int iNotificationID, bool bMainMenu );
 	virtual ~CGenericNotificationToast();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void PerformLayout() OVERRIDE;
-	virtual void OnThink() OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void PerformLayout() OVERRIDE;
+	void OnThink() OVERRIDE;
 protected:
 
 	void UpdateKVs( CEconNotification* pNotification );
@@ -445,7 +445,7 @@ public:
 	{
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme )
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override
 	{
 		CEconNotification *pNotification = g_notificationQueue.GetNotification( m_iNotificationID );
 
@@ -560,7 +560,7 @@ public:
 		}
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 		m_pChild->PerformLayout();
@@ -638,7 +638,7 @@ public:
 		SetSize( m_iOriginalWidth, m_iOverrideHeight != 0 ? m_iOverrideHeight : iContainerHeight );
 	}
 
-	virtual void OnCommand( const char *command )
+	void OnCommand( const char *command ) override
 	{
 		CEconNotification *pNotification = g_notificationQueue.GetNotification( m_iNotificationID );
 		
@@ -728,7 +728,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldDraw( void )
+	bool ShouldDraw( void ) override
 	{
 		if ( !CHudElement::ShouldDraw() )
 		{
@@ -754,7 +754,7 @@ public:
 		return m_mapNotificationPanels.Count() > 0 || g_notificationQueue.HasItems();
 	}
 
-	virtual void PerformLayout( void )
+	void PerformLayout( void ) override
 	{
 		BaseClass::PerformLayout();
 
@@ -834,7 +834,7 @@ public:
 		SetTall( ScreenHeight() - m_iOriginalY );
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme )
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override
 	{
 		LoadControlSettings( "Resource/UI/Econ/NotificationQueuePanel.res" );
 		GetBounds( m_iOriginalX, m_iOriginalY, m_iOriginalWidth, m_iOriginalHeight );
@@ -842,7 +842,7 @@ public:
 		BaseClass::ApplySchemeSettings( scheme );
 	}
 
-	virtual void OnThink()
+	void OnThink() override
 	{
 		BaseClass::OnThink();
 		
@@ -1121,7 +1121,7 @@ public:
 		vgui::ivgui()->RemoveTickSignal( GetVPanel() );
 	}
 
-	virtual void PerformLayout( void )
+	void PerformLayout( void ) override
 	{
 		BaseClass::PerformLayout();
 
@@ -1168,7 +1168,7 @@ public:
 		}
 	}
 
-	virtual void OnTick()
+	void OnTick() override
 	{
 		if ( m_iNumItems != g_notificationQueue.GetItems().Count() )
 		{
@@ -1177,7 +1177,7 @@ public:
 		}
 	}
 
-	virtual void OnThink()
+	void OnThink() override
 	{
 		BaseClass::OnThink();
 		
@@ -1255,7 +1255,7 @@ public:
 	{
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme )
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 		
@@ -1268,7 +1268,7 @@ public:
 		}
 	}
 	
-	virtual void OnMousePressed(vgui::MouseCode code)
+	void OnMousePressed(vgui::MouseCode code) override
 	{
 		if ( code != MOUSE_LEFT )
 			return;

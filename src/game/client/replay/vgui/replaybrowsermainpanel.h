@@ -41,14 +41,14 @@ public:
 
 	virtual void	CleanupUIForReplayItem( ReplayItemHandle_t hReplay );	// After a replay has been deleted - deletes all UI (thumbnail, but maybe also row and/or collection as well)
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void	PerformLayout( void );
-	virtual void	OnCommand( const char *command );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void	PerformLayout( void ) override;
+	void	OnCommand( const char *command ) override;
 	virtual void	ShowPanel( bool bShow, ReplayHandle_t hReplayDetails = REPLAY_HANDLE_INVALID, int iPerformance = -1 );
-	virtual void	OnKeyCodeTyped(vgui::KeyCode code);
-	virtual void	OnKeyCodePressed(vgui::KeyCode code);
+	void	OnKeyCodeTyped(vgui::KeyCode code) override;
+	void	OnKeyCodePressed(vgui::KeyCode code) override;
 
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	FireGameEvent( IGameEvent *event ) override;
 
 	MESSAGE_FUNC_PARAMS( OnConfirmDelete, "ConfirmDlgResult", data );
 

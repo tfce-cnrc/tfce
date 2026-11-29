@@ -16,8 +16,8 @@ public:
 	CAnimatedEntityTextureProxy() {}
 	virtual ~CAnimatedEntityTextureProxy() {}
 
-	virtual float GetAnimationStartTime( void* pBaseEntity );
-	virtual void AnimationWrapped( void* pC_BaseEntity );
+	float GetAnimationStartTime( void* pBaseEntity ) override;
+	void AnimationWrapped( void* pC_BaseEntity ) override;
 
 };
 

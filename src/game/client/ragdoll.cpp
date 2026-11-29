@@ -380,20 +380,20 @@ public:
 
 	C_ServerRagdoll( void );
 
-	virtual void PostDataUpdate( DataUpdateType_t updateType );
+	void PostDataUpdate( DataUpdateType_t updateType ) override;
 
-	virtual int InternalDrawModel( int flags );
-	virtual CStudioHdr *OnNewModel( void );
-	virtual unsigned char GetClientSideFade();
-	virtual void	SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
+	int InternalDrawModel( int flags ) override;
+	CStudioHdr *OnNewModel( void ) override;
+	unsigned char GetClientSideFade() override;
+	void	SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) override;
 
-	void GetRenderBounds( Vector& theMins, Vector& theMaxs );
-	virtual void AddEntity( void );
-	virtual void AccumulateLayers( IBoneSetup &boneSetup, Vector pos[], Quaternion q[], float currentTime );
-	virtual void BuildTransformations( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], const matrix3x4_t &cameraTransform, int boneMask, CBoneBitList &boneComputed );
+	void GetRenderBounds( Vector& theMins, Vector& theMaxs ) override;
+	void AddEntity( void ) override;
+	void AccumulateLayers( IBoneSetup &boneSetup, Vector pos[], Quaternion q[], float currentTime ) override;
+	void BuildTransformations( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], const matrix3x4_t &cameraTransform, int boneMask, CBoneBitList &boneComputed ) override;
 	IPhysicsObject *GetElement( int elementNum );
-	virtual void UpdateOnRemove();
-	virtual float LastBoneChangedTime();
+	void UpdateOnRemove() override;
+	float LastBoneChangedTime() override;
 
 	// Incoming from network
 	Vector		m_ragPos[RAGDOLL_MAX_ELEMENTS];
@@ -698,7 +698,7 @@ public:
 		m_vecOffset.Init();
 	}
 	DECLARE_CLIENTCLASS();
-	bool SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime )
+	bool SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime ) override
 	{
 		if ( GetMoveParent() )
 		{
@@ -715,7 +715,7 @@ public:
 		return BaseClass::SetupBones( pBoneToWorldOut, nMaxBones, boneMask, currentTime );
 	}
 
-	virtual void BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed )
+	void BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed ) override
 	{
 		VPROF_BUDGET( "C_ServerRagdollAttached::SetupBones", VPROF_BUDGETGROUP_CLIENT_ANIMATION );
 
@@ -767,8 +767,8 @@ public:
 			MatrixSetColumn( vPos, 3, matrix );
 		}
 	}
-	void OnDataChanged( DataUpdateType_t updateType );
-	virtual float LastBoneChangedTime() { return FLT_MAX; }
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	float LastBoneChangedTime() override { return FLT_MAX; }
 
 	Vector		m_attachmentPointBoneSpace;
 	Vector		m_vecOffset;

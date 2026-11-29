@@ -23,13 +23,13 @@ DECLARE_CLASS( CHangRope, CRopePhysics<512> );
 // CRopePhysics overrides.
 public:
 
-	virtual void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel )
+	void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel ) override
 	{
 		pAccel->Init( ROPE_GRAVITY );
 	}
 
 	
-	virtual void ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes )
+	void ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes ) override
 	{
 		// Apply spring forces.
 		BaseClass::ApplyConstraints( pNodes, nNodes );

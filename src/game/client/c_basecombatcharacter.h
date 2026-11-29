@@ -33,11 +33,11 @@ public:
 					C_BaseCombatCharacter( void );
 	virtual			~C_BaseCombatCharacter( void );
 
-	virtual void	OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual bool	IsBaseCombatCharacter( void ) { return true; };
-	virtual C_BaseCombatCharacter *MyCombatCharacterPointer( void ) { return this; }
+	bool	IsBaseCombatCharacter( void ) override { return true; };
+	C_BaseCombatCharacter *MyCombatCharacterPointer( void ) override { return this; }
 
 	// -----------------------
 	// Vision
@@ -87,12 +87,12 @@ public:
 	float				GetNextAttack() const { return m_flNextAttack; }
 	void				SetNextAttack( float flWait ) { m_flNextAttack = flWait; }
 
-	virtual int			BloodColor();
+	int			BloodColor() override;
 
 	// Blood color (see BLOOD_COLOR_* macros in baseentity.h)
 	void SetBloodColor( int nBloodColor );
 
-	virtual void		DoMuzzleFlash();
+	void		DoMuzzleFlash() override;
 
 #ifdef GLOWS_ENABLE
 	CGlowObject			*GetGlowObject( void ){ return m_pGlowEffect; }

@@ -625,7 +625,7 @@ public:
 		m_pShooter = pShooter;
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		// If it hit an edict that isn't the target and is on our team, then the ray is blocked.
 		CBaseEntity *pEnt = static_cast<CBaseEntity*>(pHandleEntity);

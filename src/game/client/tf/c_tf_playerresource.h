@@ -24,7 +24,7 @@ public:
 	C_TF_PlayerResource();
 	virtual ~C_TF_PlayerResource();
 
-	virtual int	GetTeam( int index ) OVERRIDE;
+	int	GetTeam( int index ) OVERRIDE;
 
 	int	GetTotalScore( int iIndex ) { return GetArrayValue( iIndex, m_iTotalScore, 0 ); }
 	int GetMaxHealth( int iIndex )   { return GetArrayValue( iIndex, m_iMaxHealth, TF_HEALTH_UNDEFINED ); }

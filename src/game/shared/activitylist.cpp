@@ -2532,7 +2532,7 @@ class CActivityDataOps : public CDefSaveRestoreOps
 {
 public:
 	// save data type interface
-	virtual void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) 
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override 
 	{
 		int activityIndex = *((int *)fieldInfo.pField);
 		const char *pActivityName = ActivityList_NameForIndex( activityIndex );
@@ -2551,7 +2551,7 @@ public:
 		pSave->WriteString( pActivityName );
 	}
 
-	virtual void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) 
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override 
 	{
 		char nameBuf[1024];
 
@@ -2573,13 +2573,13 @@ public:
 		}
 	}
 
-	virtual bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) 
+	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override 
 	{ 
 		int *pActivityIndex = (int *)fieldInfo.pField;
 		return (*pActivityIndex == 0);
 	}
 
-	virtual void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) 
+	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override 
 	{
 		int *pActivityIndex = (int *)fieldInfo.pField;
 		*pActivityIndex = 0;

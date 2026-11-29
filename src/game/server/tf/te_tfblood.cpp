@@ -21,7 +21,7 @@ public:
 
 	CTETFBlood( const char *name );
 
-	virtual void Test( const Vector& current_origin, const QAngle& current_angles ) {}
+	void Test( const Vector& current_origin, const QAngle& current_angles ) override {}
 
 public:
 	Vector m_vecOrigin;

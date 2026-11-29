@@ -39,7 +39,7 @@ public:
 	void			ClearExistingMeters();
 	void			SetPlayer( C_TFPlayer* pPlayer );
 	void			Update( C_TFPlayer* pPlayer );
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	FireGameEvent( IGameEvent *event ) override;
 	int				GetNumEnabled( void );
 
 private:
@@ -61,13 +61,13 @@ public:
 	static void		CreateHudElementsForClass( C_TFPlayer* pPlayer, CUtlVector< vgui::DHANDLE< CHudItemEffectMeter > >& outMeters );
 
 	// Hud Element
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual void	PerformLayout() OVERRIDE;
-	virtual bool	ShouldDraw( void );
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	void	PerformLayout() OVERRIDE;
+	bool	ShouldDraw( void ) override;
 	virtual void	Update( C_TFPlayer* pPlayer );
 
 	// Effect Meter Logic
-	virtual bool		IsEnabled( void )		{ return m_bEnabled; }
+	bool		IsEnabled( void ) override		{ return m_bEnabled; }
 	virtual const char*	GetLabelText( void );
 	virtual const char*	GetIconName( void )		{ return "../hud/ico_stickybomb_red"; }
 	virtual float		GetProgress( void );
@@ -127,31 +127,31 @@ public:
 
 	T*					GetWeapon( void );
 
-	virtual void		PerformLayout() OVERRIDE { CHudItemEffectMeter::PerformLayout(); }
+	void		PerformLayout() OVERRIDE { CHudItemEffectMeter::PerformLayout(); }
 
-	virtual void		Update( C_TFPlayer *pPlayer ) OVERRIDE;
+	void		Update( C_TFPlayer *pPlayer ) OVERRIDE;
 
 	// Effect Meter Logic
-	virtual bool		IsEnabled( void );
-	virtual const char*	GetLabelText( void ) { return m_hWeapon ? m_hWeapon->GetEffectLabelText() : ""; }
-	virtual const char*	GetIconName( void ) { return "../hud/ico_stickybomb_red"; }
-	virtual float		GetProgress( void );
-	virtual bool		ShouldBeep( void ) { return m_bBeeps; }
-	virtual const char*	GetBeepSound( void ) OVERRIDE { return CHudItemEffectMeter::GetBeepSound(); }
-	virtual const char *GetResFile( void );
-	virtual int			GetCount( void ) { return -1; }
-	virtual bool		ShouldFlash( void ) { return false; }
+	bool		IsEnabled( void ) override;
+	const char*	GetLabelText( void ) override { return m_hWeapon ? m_hWeapon->GetEffectLabelText() : ""; }
+	const char*	GetIconName( void ) override { return "../hud/ico_stickybomb_red"; }
+	float		GetProgress( void ) override;
+	bool		ShouldBeep( void ) override { return m_bBeeps; }
+	const char*	GetBeepSound( void ) OVERRIDE { return CHudItemEffectMeter::GetBeepSound(); }
+	const char *GetResFile( void ) override;
+	int			GetCount( void ) override { return -1; }
+	bool		ShouldFlash( void ) override { return false; }
 
-	virtual int			GetNumProgressBar( void ) const OVERRIDE { return 1; }
-	virtual Color		GetProgressBarColor( void ) OVERRIDE { return Color( 255, 255, 255, 255 ); }
-	virtual Color		GetLabelTextColor( void ) OVERRIDE { return Color( 255, 255, 255, 255 ); }
-	virtual int			GetState( void ) OVERRIDE { return -1; }
+	int			GetNumProgressBar( void ) const OVERRIDE { return 1; }
+	Color		GetProgressBarColor( void ) OVERRIDE { return Color( 255, 255, 255, 255 ); }
+	Color		GetLabelTextColor( void ) OVERRIDE { return Color( 255, 255, 255, 255 ); }
+	int			GetState( void ) OVERRIDE { return -1; }
 
-	virtual bool		ShouldDraw( void );
-	virtual bool		ShowPercentSymbol( void )	{ return false; }
-	virtual bool		IsKillstreakMeter( void )	{ return false; }
+	bool		ShouldDraw( void ) override;
+	bool		ShowPercentSymbol( void ) override	{ return false; }
+	bool		IsKillstreakMeter( void ) override	{ return false; }
 
-	virtual bool		ShouldAutoAdjustPosition() const OVERRIDE { return true; }
+	bool		ShouldAutoAdjustPosition() const OVERRIDE { return true; }
 
 private:
 	CHandle<T>			m_hWeapon;
@@ -167,14 +167,14 @@ public:
 	CHudItemEffectMeter_Rune( const char *pszElementName, C_TFPlayer *pPlayer );
 
 	// Effect Meter Logic
-	virtual bool		IsEnabled( void );
-	virtual float		GetProgress( void );
-	virtual bool		ShouldDraw( void );
+	bool		IsEnabled( void ) override;
+	float		GetProgress( void ) override;
+	bool		ShouldDraw( void ) override;
 
-	virtual const char*	GetLabelText( void ) { return "Powerup"; }
-	virtual const char *GetResFile( void )		{ return "resource/UI/HudPowerupEffectMeter.res"; }
+	const char*	GetLabelText( void ) override { return "Powerup"; }
+	const char *GetResFile( void ) override		{ return "resource/UI/HudPowerupEffectMeter.res"; }
 
-	virtual bool		ShouldFlash( void );
+	bool		ShouldFlash( void ) override;
 };
 
 
@@ -186,11 +186,11 @@ public:
 	const IHasGenericMeter	*GetItem();
 
 	// Effect Meter Logic
-	virtual const char*	GetLabelText(void) OVERRIDE { return m_strLabelText.Get() ? m_strLabelText.Get() : ""; }
-	virtual float		GetProgress( void ) OVERRIDE;
-	virtual bool		ShouldBeep( void ) OVERRIDE { return m_bBeeps; }
-	virtual bool		ShouldDraw(void) OVERRIDE;
-	virtual void		OnTick( void ) OVERRIDE;
+	const char*	GetLabelText(void) OVERRIDE { return m_strLabelText.Get() ? m_strLabelText.Get() : ""; }
+	float		GetProgress( void ) OVERRIDE;
+	bool		ShouldBeep( void ) OVERRIDE { return m_bBeeps; }
+	bool		ShouldDraw(void) OVERRIDE;
+	void		OnTick( void ) OVERRIDE;
 
 private:
 	CHandle< CBaseEntity >	m_hEntity;

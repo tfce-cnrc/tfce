@@ -57,14 +57,14 @@ public:
 	~CWheelOfDoom( void );
 
 	// Initialization
-	virtual void Spawn( void );
-	virtual void Precache( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
 
 	// Thinks
 	void IdleThink( void );
 	void SpinThink( void );
 
-	virtual void FireGameEvent( IGameEvent *gameEvent );
+	void FireGameEvent( IGameEvent *gameEvent ) override;
 
 	void StartSpin( void );
 	void Spin( inputdata_t& inputdata );
@@ -187,7 +187,7 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelCrits";
 		};
 
-		void ActivateEffect( EffectData_t& data );
+		void ActivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_UberEffect : public WOD_BaseEffect
@@ -200,8 +200,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelUber";
 		};
 
-		void InitEffect( float flDefaultExpireTime );
-		void ActivateEffect( EffectData_t& data );
+		void InitEffect( float flDefaultExpireTime ) override;
+		void ActivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_SuperSpeedEffect : public WOD_BaseEffect
@@ -214,8 +214,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelSuperSpeed";
 		};
 
-		void ActivateEffect( EffectData_t& data );
-		void DeactivateEffect( EffectData_t& data );
+		void ActivateEffect( EffectData_t& data ) override;
+		void DeactivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_SuperJumpEffect : public WOD_BaseEffect
@@ -228,8 +228,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelSuperJump";
 		}
 
-		void ActivateEffect( EffectData_t& data );
-		void DeactivateEffect( EffectData_t& data );
+		void ActivateEffect( EffectData_t& data ) override;
+		void DeactivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_BigHeadEffect : public WOD_BaseEffect
@@ -242,8 +242,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelBigHead";
 		}
 
-		void ActivateEffect( EffectData_t& data );
-		void DeactivateEffect( EffectData_t& data );
+		void ActivateEffect( EffectData_t& data ) override;
+		void DeactivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_SmallHeadEffect : public WOD_BaseEffect
@@ -256,8 +256,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelShrunkHead";
 		}
 
-		void ActivateEffect( EffectData_t& data );
-		void DeactivateEffect( EffectData_t& data );
+		void ActivateEffect( EffectData_t& data ) override;
+		void DeactivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_LowGravityEffect : public WOD_BaseEffect
@@ -270,8 +270,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelGravity";
 		}
 
-		void ActivateEffect( EffectData_t& data );
-		void DeactivateEffect( EffectData_t& data );
+		void ActivateEffect( EffectData_t& data ) override;
+		void DeactivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_Pee : public WOD_BaseEffect
@@ -284,8 +284,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelJarate";
 		}
 
-		void ActivateEffect( EffectData_t& data );
-		void UpdateEffect( EffectData_t& data );
+		void ActivateEffect( EffectData_t& data ) override;
+		void UpdateEffect( EffectData_t& data ) override;
 
 	private:
 
@@ -303,8 +303,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelBurn";
 		}
 
-		void InitEffect( float flDefaultDuration );
-		void ActivateEffect( EffectData_t& data );
+		void InitEffect( float flDefaultDuration ) override;
+		void ActivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_Ghosts : public WOD_BaseEffect
@@ -317,8 +317,8 @@ private:
 			m_pszEffectAnnouncementSound = "Halloween.MerasmusWheelGhosts";
 		}
 
-		void ActivateEffect( EffectData_t& data );
-		void DeactivateEffect( EffectData_t& data );
+		void ActivateEffect( EffectData_t& data ) override;
+		void DeactivateEffect( EffectData_t& data ) override;
 	};
 
 	class WOD_Dance : public WOD_BaseEffect
@@ -332,10 +332,10 @@ private:
 			m_flNextDanceTime = 0.f;
 		}
 
-		void InitEffect( float flExpireTime );
+		void InitEffect( float flExpireTime ) override;
 
-		void UpdateEffect( EffectData_t& data );
-		void DeactivateEffect( EffectData_t& data );
+		void UpdateEffect( EffectData_t& data ) override;
+		void DeactivateEffect( EffectData_t& data ) override;
 
 	private:
 		int GetNumOFTeamDancing( int nTeam ) const;

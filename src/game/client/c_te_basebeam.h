@@ -30,8 +30,8 @@ public:
 					C_TEBaseBeam( void );
 	virtual			~C_TEBaseBeam( void );
 
-	virtual void	PreDataUpdate( DataUpdateType_t updateType );
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PreDataUpdate( DataUpdateType_t updateType ) override;
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	int				m_nModelIndex;

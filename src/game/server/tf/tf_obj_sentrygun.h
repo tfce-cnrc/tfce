@@ -50,27 +50,27 @@ public:
 
 	static CObjectSentrygun* Create(const Vector &vOrigin, const QAngle &vAngles);
 
-	virtual void	Spawn();
-	virtual void	FirstSpawn();
-	virtual void	Precache();
-	virtual void	OnGoActive( void );
-	virtual int		DrawDebugTextOverlays(void);
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
-	virtual void	Killed( const CTakeDamageInfo &info );
-	virtual void	SetModel( const char *pModel );
+	void	Spawn() override;
+	void	FirstSpawn() override;
+	void	Precache() override;
+	void	OnGoActive( void ) override;
+	int		DrawDebugTextOverlays(void) override;
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
+	void	Killed( const CTakeDamageInfo &info ) override;
+	void	SetModel( const char *pModel ) override;
 
-	virtual bool	StartBuilding( CBaseEntity *pBuilder );
-	virtual void	SetStartBuildingModel( void );
-	virtual void	StartPlacement( CTFPlayer *pPlayer );
+	bool	StartBuilding( CBaseEntity *pBuilder ) override;
+	void	SetStartBuildingModel( void ) override;
+	void	StartPlacement( CTFPlayer *pPlayer ) override;
 
 	// Engineer hit me with a wrench
-	virtual bool	OnWrenchHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vector hitLoc );
-	virtual void	OnStartDisabled( void );
-	virtual void	OnEndDisabled( void );
+	bool	OnWrenchHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vector hitLoc ) override;
+	void	OnStartDisabled( void ) override;
+	void	OnEndDisabled( void ) override;
 
-	virtual int		GetTracerAttachment( void );
+	int		GetTracerAttachment( void ) override;
 
-	virtual bool	IsUpgrading( void ) const { return m_iState == SENTRY_STATE_UPGRADING; }
+	bool	IsUpgrading( void ) const override { return m_iState == SENTRY_STATE_UPGRADING; }
 
 	virtual float	GetTimeSinceLastFired( void ) const		{ return m_timeSinceLastFired.GetElapsedTime();	}
 
@@ -89,8 +89,8 @@ public:
 
 	void            OnKilledEnemy(CBasePlayer* pVictim);
 	
-	virtual void	MakeMiniBuilding( CTFPlayer* pPlayer );
-	virtual void	MakeCarriedObject( CTFPlayer *pCarrier );
+	void	MakeMiniBuilding( CTFPlayer* pPlayer ) override;
+	void	MakeCarriedObject( CTFPlayer *pCarrier ) override;
 	void			MakeScaledBuilding( CTFPlayer* pPlayer );
 
 	float			GetPushMultiplier();
@@ -100,23 +100,23 @@ public:
 
 	CTFPlayer *		GetAssistingTeammate( float maxAssistDuration = -1.0f ) const;
 
-	virtual int		GetBaseHealth( void ) { return SENTRYGUN_MAX_HEALTH; }
+	int		GetBaseHealth( void ) override { return SENTRYGUN_MAX_HEALTH; }
 
 	void			SetShieldLevel( int nLevel, float flDuration ) { m_nShieldLevel = nLevel; m_flShieldFadeTime = gpGlobals->curtime + flDuration; }
 
-	virtual int		GetMaxUpgradeLevel( void ) OVERRIDE;
+	int		GetMaxUpgradeLevel( void ) OVERRIDE;
 
-	virtual int		GetMiniBuildingStartingHealth( void ) OVERRIDE { return SENTRYGUN_MINI_MAX_HEALTH; }
+	int		GetMiniBuildingStartingHealth( void ) OVERRIDE { return SENTRYGUN_MINI_MAX_HEALTH; }
 
 	void RemoveAllAmmo();
 
-	virtual int		GetMaxHealthForCurrentLevel( void );
-	virtual int		GetUpgradeMetalRequired();
+	int		GetMaxHealthForCurrentLevel( void ) override;
+	int		GetUpgradeMetalRequired() override;
 	bool			IsScaledSentry() { return m_flScaledSentry != 1.0f; }
 
-	virtual int	GetShieldLevel() { return m_nShieldLevel; }
+	int	GetShieldLevel() override { return m_nShieldLevel; }
 
-	virtual bool	IsTruceValidForEnt( void ) const OVERRIDE { return true; }
+	bool	IsTruceValidForEnt( void ) const OVERRIDE { return true; }
 
 private:
 	Vector GetEnemyAimPosition( CBaseEntity* pEnemy ) const;
@@ -125,9 +125,9 @@ private:
 	void SentryThink( void );
 
 	// If the players hit us with a wrench, should we upgrade
-	bool CanBeUpgraded( CTFPlayer *pPlayer );
-	void StartUpgrading( void );
-	void FinishUpgrading( void );
+	bool CanBeUpgraded( CTFPlayer *pPlayer ) override;
+	void StartUpgrading( void ) override;
+	void FinishUpgrading( void ) override;
 
 	// Target acquisition
 	bool FindTarget( void );
@@ -136,7 +136,7 @@ private:
 	bool ValidTargetBot( CBaseCombatCharacter *pBot, const Vector &vecStart, const Vector &vecEnd );
 
 	void FoundTarget( CBaseEntity *pTarget, const Vector &vecSoundCenter, bool bNoSound=false );
-	bool FInViewCone ( CBaseEntity *pEntity );
+	bool FInViewCone ( CBaseEntity *pEntity ) override;
 	int Range( CBaseEntity *pTarget );
 
 	// Rotations
@@ -145,14 +145,14 @@ private:
 
 	// Attack
 	void Attack( void );
-	void MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType );
+	void MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType ) override;
 	bool Fire( void );
 	bool FireRocket( void );
-	virtual void ModifyFireBulletsDamage( CTakeDamageInfo* dmgInfo );
+	void ModifyFireBulletsDamage( CTakeDamageInfo* dmgInfo ) override;
 
 	int GetBaseTurnRate( void );
 	
-	virtual void	MakeDisposableBuilding( CTFPlayer *pPlayer );
+	void	MakeDisposableBuilding( CTFPlayer *pPlayer ) override;
 
 	CNetworkVar( int, m_iState );
 
@@ -232,12 +232,12 @@ public:
 
 	CTFProjectile_SentryRocket();
 
-	virtual int GetProjectileType() const OVERRIDE { return TF_PROJECTILE_SENTRY_ROCKET; }
+	int GetProjectileType() const OVERRIDE { return TF_PROJECTILE_SENTRY_ROCKET; }
 
 	// Creation.
 	static CTFProjectile_SentryRocket *Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
 
-	virtual void Spawn();
+	void Spawn() override;
 };
 
 #endif // TF_OBJ_SENTRYGUN_H

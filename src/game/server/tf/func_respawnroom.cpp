@@ -33,14 +33,14 @@ public:
 
 	CFuncRespawnRoomVisualizer();
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 	void	InputRoundActivate( inputdata_t &inputdata );
-	int		DrawDebugTextOverlays( void );
+	int		DrawDebugTextOverlays( void ) override;
 	CFuncRespawnRoom *GetRespawnRoom( void ) { return m_hRespawnRoom; }
 
-	virtual int		UpdateTransmitState( void );
-	virtual int		ShouldTransmit( const CCheckTransmitInfo *pInfo );
-	virtual bool	ShouldCollide( int collisionGroup, int contentsMask ) const;
+	int		UpdateTransmitState( void ) override;
+	int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
+	bool	ShouldCollide( int collisionGroup, int contentsMask ) const override;
 
 	void			InputSetSolid( inputdata_t &inputdata );
 

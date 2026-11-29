@@ -24,10 +24,10 @@ class CLitSmokeEmitter : public CSimpleEmitter
 public:
 	CLitSmokeEmitter( const char *pDebugName );
 
-	virtual void	Update( float flTimeDelta );
-	virtual void	StartRender( VMatrix &effectMatrix );
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void	Update( float flTimeDelta ) override;
+	void	StartRender( VMatrix &effectMatrix ) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 	virtual	void	Init( const char *materialName, Vector sortOrigin );
 	

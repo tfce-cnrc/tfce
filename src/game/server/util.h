@@ -126,13 +126,13 @@ public:
 		EntityFactoryDictionary()->InstallFactory( this, pClassName );
 	}
 
-	IServerNetworkable *Create( const char *pClassName )
+	IServerNetworkable *Create( const char *pClassName ) override
 	{
 		T* pEnt = _CreateEntityTemplate((T*)NULL, pClassName);
 		return pEnt->NetworkProp();
 	}
 
-	void Destroy( IServerNetworkable *pNetworkable )
+	void Destroy( IServerNetworkable *pNetworkable ) override
 	{
 		if ( pNetworkable )
 		{
@@ -140,7 +140,7 @@ public:
 		}
 	}
 
-	virtual size_t GetEntitySize()
+	size_t GetEntitySize() override
 	{
 		return sizeof(T);
 	}
@@ -267,7 +267,7 @@ public:
 
 	// This gets called	by the enumeration methods with each element
 	// that passes the test.
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity );
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override;
 	
 	int GetCount() { return m_count; }
 	bool AddToList( CBaseEntity *pEntity );

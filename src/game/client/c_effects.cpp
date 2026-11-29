@@ -95,8 +95,8 @@ public:
 
 	static AshDebrisEffect* Create( const char *pDebugName );
 
-	virtual float UpdateAlpha( const SimpleParticle *pParticle );
-	virtual	float UpdateRoll( SimpleParticle *pParticle, float timeDelta );
+	float UpdateAlpha( const SimpleParticle *pParticle ) override;
+	float UpdateRoll( SimpleParticle *pParticle, float timeDelta ) override;
 
 private:
 	AshDebrisEffect( const AshDebrisEffect & );
@@ -119,7 +119,7 @@ public:
 	virtual ~CClient_Precipitation();
 
 	// Inherited from C_BaseEntity
-	virtual void Precache( );
+	void Precache( ) override;
 
 	void Render();
 
@@ -128,8 +128,8 @@ private:
 	// Creates a single particle
 	CPrecipitationParticle* CreateParticle();
 
-	virtual void OnDataChanged( DataUpdateType_t updateType );
-	virtual void ClientThink();
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	void ClientThink() override;
 
 	void Simulate( float dt );
 
@@ -1124,7 +1124,7 @@ public:
 		m_bLevelInitted = false;
 	}
 
-	virtual void LevelInitPostEntity()
+	void LevelInitPostEntity() override
 	{
 		if ( r_RainHack.GetInt() )
 		{
@@ -1135,7 +1135,7 @@ public:
 		m_bLevelInitted = true;
 	}
 	
-	virtual void LevelShutdownPreEntity()
+	void LevelShutdownPreEntity() override
 	{
 		if ( r_RainHack.GetInt() && g_pPrecipHackEnt )
 		{
@@ -1144,7 +1144,7 @@ public:
 		m_bLevelInitted = false;
 	}
 
-	virtual void Update( float frametime )
+	void Update( float frametime ) override
 	{
 		// Handle changes to the cvar at runtime.
 		if ( m_bLevelInitted )
@@ -1171,10 +1171,10 @@ public:
 	DECLARE_CLIENTCLASS();
 	DECLARE_CLASS( C_EnvWind, C_BaseEntity );
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual bool	ShouldDraw( void ) { return false; }
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	bool	ShouldDraw( void ) override { return false; }
 
-	virtual void	ClientThink( );
+	void	ClientThink( ) override;
 
 private:
 	C_EnvWind( const C_EnvWind & );
@@ -1243,8 +1243,8 @@ class CEmberEmitter : public CSimpleEmitter
 public:
 							CEmberEmitter( const char *pDebugName );
 	static CSmartPtr<CEmberEmitter>	Create( const char *pDebugName );
-	virtual void			UpdateVelocity( SimpleParticle *pParticle, float timeDelta );
-	virtual Vector			UpdateColor( const SimpleParticle *pParticle );
+	void			UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override;
+	Vector			UpdateColor( const SimpleParticle *pParticle ) override;
 
 private:
 							CEmberEmitter( const CEmberEmitter & );
@@ -1315,9 +1315,9 @@ public:
 
 	void	Start( void );
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual bool	ShouldDraw( void );
-	virtual void	AddEntity( void );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	bool	ShouldDraw( void ) override;
+	void	AddEntity( void ) override;
 
 	//Server-side
 	int		m_nDensity;
@@ -1466,10 +1466,10 @@ public:
 	DECLARE_CLASS( C_QuadraticBeam, C_BaseEntity );
 
 	//virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual bool	ShouldDraw( void ) { return true; }
-	virtual int		DrawModel( int );
+	bool	ShouldDraw( void ) override { return true; }
+	int		DrawModel( int ) override;
 
-	virtual void	GetRenderBounds( Vector& mins, Vector& maxs )
+	void	GetRenderBounds( Vector& mins, Vector& maxs ) override
 	{
 		ClearBounds( mins, maxs );
 		AddPointToBounds( vec3_origin, mins, maxs );
@@ -1520,7 +1520,7 @@ public:
 		return new SnowFallEffect( pDebugName );
 	}
 
-	void UpdateVelocity( SimpleParticle *pParticle, float timeDelta )
+	void UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		float flSpeed = VectorNormalize( pParticle->m_vecVelocity );
 		flSpeed -= timeDelta;
@@ -1536,7 +1536,7 @@ public:
 		pParticle->m_vecVelocity += ( vecWindVelocity * r_SnowWindScale.GetFloat() );
 	}
 
-	void SimulateParticles( CParticleSimulateIterator *pIterator )
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override
 	{
 		float timeDelta = pIterator->GetTimeDelta();
 	
@@ -1592,8 +1592,8 @@ public:
 
 	bool CreateEmitter( void );
 
-	void SpawnClientEntity( void );
-	void ClientThink();
+	void SpawnClientEntity( void ) override;
+	void ClientThink() override;
 
 	void AddSnowFallEntity( CClient_Precipitation *pSnowEntity );
 
@@ -1605,7 +1605,7 @@ public:
 		SNOWFALL_IN_ENTITY,
 	};
 
-	bool IsTransparent( void )		{ return false; }
+	bool IsTransparent( void ) override		{ return false; }
 
 private:
 

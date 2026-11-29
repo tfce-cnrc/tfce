@@ -32,11 +32,11 @@ public:
 	{
 	}
 
-	virtual const char *GetResFilename( void ) 
+	const char *GetResFilename( void ) override 
 	{ 
 		return "resource/UI/SpectatorGUIHealth.res"; 
 	}
-	virtual void OnThink()
+	void OnThink() override
 	{
 		// Do nothing. We're just preventing the base health panel from updating.
 	}
@@ -55,24 +55,24 @@ public:
 	CTFSpectatorGUI( IViewPort *pViewPort );
 	~CTFSpectatorGUI( void );
 		
-	virtual void Reset( void );
-	virtual void PerformLayout( void );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
+	void Reset( void ) override;
+	void PerformLayout( void ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
 
-	virtual void Update( void );
-	virtual bool NeedsUpdate( void );
-	virtual bool ShouldShowPlayerLabel( int specmode ) { return false; }
+	void Update( void ) override;
+	bool NeedsUpdate( void ) override;
+	bool ShouldShowPlayerLabel( int specmode ) override { return false; }
 	void		 UpdateReinforcements( void );
-	virtual void ShowPanel(bool bShow);
-	virtual Color GetBlackBarColor( void ) { return Color(52,48,45, 255); }
+	void ShowPanel(bool bShow) override;
+	Color GetBlackBarColor( void ) override { return Color(52,48,45, 255); }
 
 	void		UpdateKeyLabels( void );
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 	void		UpdateItemPanel( bool bForce = false );
 	void		ForceItemPanelCycle( void );
-	virtual const char *GetResFile( void );
+	const char *GetResFile( void ) override;
 
 	// Tournament mode handling
 	bool		InTournamentGUI( void );
@@ -80,9 +80,9 @@ public:
 	void		UpdatePlayerPanels( void );
 	void		SelectSpec( int iSlot );
 
-	virtual int GetTopBarHeight();
+	int GetTopBarHeight() override;
 
-	virtual GameActionSet_t GetPreferredActionSet() { return GAME_ACTION_SET_SPECTATOR; }
+	GameActionSet_t GetPreferredActionSet() override { return GAME_ACTION_SET_SPECTATOR; }
 
 protected:	
 	int		m_nLastSpecMode;

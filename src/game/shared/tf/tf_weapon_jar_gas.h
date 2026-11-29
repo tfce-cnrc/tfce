@@ -44,23 +44,23 @@ public:
 	DECLARE_CLASS( CTFJarGas, CTFJar );
 	DECLARE_NETWORKCLASS();
 
-	virtual int GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_JAR_GAS; }
-	virtual float GetProjectileSpeed( void ) OVERRIDE;
-	virtual void Equip( CBaseCombatCharacter* pOwner ) OVERRIDE;
-	virtual bool CanAttack() OVERRIDE;
+	int GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_JAR_GAS; }
+	float GetProjectileSpeed( void ) OVERRIDE;
+	void Equip( CBaseCombatCharacter* pOwner ) OVERRIDE;
+	bool CanAttack() OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual CTFProjectile_Jar* CreateJarProjectile( const Vector &position, const QAngle &angles, const Vector &velocity, const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo ) OVERRIDE;
-	virtual float GetAfterburnRateOnHit() const OVERRIDE;
-	virtual void OnResourceMeterFilled() OVERRIDE;
+	CTFProjectile_Jar* CreateJarProjectile( const Vector &position, const QAngle &angles, const Vector &velocity, const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo ) OVERRIDE;
+	float GetAfterburnRateOnHit() const OVERRIDE;
+	void OnResourceMeterFilled() OVERRIDE;
 #else
-	virtual const char* ModifyEventParticles( const char* token ) OVERRIDE;
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) OVERRIDE;
+	const char* ModifyEventParticles( const char* token ) OVERRIDE;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) OVERRIDE;
 #endif // GAME_DLL
 
 	virtual const char* GetEffectLabelText( void ) OVERRIDE { return "#TF_Gas"; }
-	virtual bool ShouldUpdateMeter() const OVERRIDE;
-	virtual float InternalGetEffectBarRechargeTime( void ) OVERRIDE { return 0.f; }
+	bool ShouldUpdateMeter() const OVERRIDE;
+	float InternalGetEffectBarRechargeTime( void ) OVERRIDE { return 0.f; }
 
 private:
 	void RemoveJarGas( CBaseCombatCharacter *pOwner );
@@ -77,17 +77,17 @@ public:
 	static CTFProjectile_JarGas *Create( const Vector &position, const QAngle &angles, const Vector &velocity,
 		const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo );
 
-	virtual void		SetCustomPipebombModel() OVERRIDE;
+	void		SetCustomPipebombModel() OVERRIDE;
 
-	virtual const char* GetImpactEffect() OVERRIDE { return ( GetTeamNumber() == TF_TEAM_BLUE ) ? "gas_can_impact_blue" : "gas_can_impact_red"; }
-	virtual ETFCond		GetEffectCondition( void ) OVERRIDE { return TF_COND_GAS; }
-	virtual const char* GetExplodeSound() OVERRIDE { return TF_WEAPON_JARGAS_EXPLODE_SOUND; }
+	const char* GetImpactEffect() OVERRIDE { return ( GetTeamNumber() == TF_TEAM_BLUE ) ? "gas_can_impact_blue" : "gas_can_impact_red"; }
+	ETFCond		GetEffectCondition( void ) OVERRIDE { return TF_COND_GAS; }
+	const char* GetExplodeSound() OVERRIDE { return TF_WEAPON_JARGAS_EXPLODE_SOUND; }
 
-	virtual void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
+	void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
 #endif
 
-	virtual int GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_GRENADE_JAR_GAS; }
-	virtual void Precache() OVERRIDE;
+	int GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_GRENADE_JAR_GAS; }
+	void Precache() OVERRIDE;
 };
 
 #ifdef CLIENT_DLL
@@ -112,33 +112,33 @@ public:
 	DECLARE_DATADESC();
 
 	CTFGasManager();
-	virtual void UpdateOnRemove( void ) OVERRIDE;
+	void UpdateOnRemove( void ) OVERRIDE;
 
 #ifdef GAME_DLL
 	static CTFGasManager* Create( CBaseEntity *pOwner, const Vector& vPos );
 	void AddGas();
-	virtual void OnCollide( CBaseEntity *pEnt, int iPointIndex ) OVERRIDE;
+	void OnCollide( CBaseEntity *pEnt, int iPointIndex ) OVERRIDE;
 
 	bool IsTouchedByTeamFire( void ) const;
 	void Ignite( void );
 #else
-	virtual void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
+	void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
 #endif // GAME_DLL
 
-	virtual void Update() OVERRIDE;
+	void Update() OVERRIDE;
 
 protected:
-	virtual Vector	GetInitialPosition() const OVERRIDE;
+	Vector	GetInitialPosition() const OVERRIDE;
 
-	virtual float	GetLifeTime() const OVERRIDE { return TF_GAS_LIFETIME; }
-	virtual Vector	GetAdditionalVelocity( const tf_point_t *pPoint ) const OVERRIDE { return vec3_origin; }
-	virtual float	GetRadius( const tf_point_t *pPoint ) const OVERRIDE { return TF_GAS_POINT_RADIUS; }
-	virtual int		GetMaxPoints() const OVERRIDE { return 20; }
-	virtual bool	ShouldIgnoreStartSolid( void ) OVERRIDE{ return true; }
-	virtual bool	OnPointHitWall( tf_point_t *pPoint, Vector &vecNewPos, Vector &vecNewVelocity, const trace_t& tr, float flDT ) OVERRIDE;
+	float	GetLifeTime() const OVERRIDE { return TF_GAS_LIFETIME; }
+	Vector	GetAdditionalVelocity( const tf_point_t *pPoint ) const OVERRIDE { return vec3_origin; }
+	float	GetRadius( const tf_point_t *pPoint ) const OVERRIDE { return TF_GAS_POINT_RADIUS; }
+	int		GetMaxPoints() const OVERRIDE { return 20; }
+	bool	ShouldIgnoreStartSolid( void ) OVERRIDE{ return true; }
+	bool	OnPointHitWall( tf_point_t *pPoint, Vector &vecNewPos, Vector &vecNewVelocity, const trace_t& tr, float flDT ) OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual bool	ShouldCollide( CBaseEntity *pEnt ) const OVERRIDE;
+	bool	ShouldCollide( CBaseEntity *pEnt ) const OVERRIDE;
 #endif // GAME_DLL
 
 private:

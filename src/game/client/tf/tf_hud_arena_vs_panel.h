@@ -27,11 +27,11 @@ class CHudArenaVsPanel : public CHudElement, public EditablePanel
 public:
 	CHudArenaVsPanel( const char *pElementName );
 
-	virtual void	Init( void );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
-	virtual void	OnTick( void );
-	virtual void	FireGameEvent( IGameEvent * event );
+	void	Init( void ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
+	void	OnTick( void ) override;
+	void	FireGameEvent( IGameEvent * event ) override;
 
 private:
 	bool m_bVisible;

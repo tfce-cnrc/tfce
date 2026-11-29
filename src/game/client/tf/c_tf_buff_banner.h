@@ -32,9 +32,9 @@ public:
 	
 	void SetBuffItem( C_TFBuffItem* newBuffItem ) { m_hBuffItem = newBuffItem; }
 
-	virtual void NotifyBoneAttached( C_BaseAnimating* attachTarget );
+	void NotifyBoneAttached( C_BaseAnimating* attachTarget ) override;
 
-	virtual void ClientThink( void );
+	void ClientThink( void ) override;
 
 	void SetBuffType( int iBuffType ) { m_iBuffType = iBuffType; }
 private:

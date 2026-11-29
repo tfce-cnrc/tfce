@@ -22,24 +22,24 @@ public:
 	virtual ~CEffectsClient();
 
 	// Members of the IEffect interface
-	virtual void Beam( const Vector &Start, const Vector &End, int nModelIndex, 
+	void Beam( const Vector &Start, const Vector &End, int nModelIndex, 
 		int nHaloIndex, unsigned char frameStart, unsigned char frameRate,
 		float flLife, unsigned char width, unsigned char endWidth, unsigned char fadeLength, 
 		unsigned char noise, unsigned char red, unsigned char green,
-		unsigned char blue, unsigned char brightness, unsigned char speed);
-	virtual void Smoke( const Vector &origin, int modelIndex, float scale, float framerate );
-	virtual void Sparks( const Vector &position, int nMagnitude = 1, int nTrailLength = 1, const Vector *pvecDir = NULL );
-	virtual void Dust( const Vector &pos, const Vector &dir, float size, float speed );
-	virtual void MuzzleFlash( const Vector &origin, const QAngle &angles, float fScale, int type );
-	virtual void MetalSparks( const Vector &position, const Vector &direction ); 
-	virtual void EnergySplash( const Vector &position, const Vector &direction, bool bExplosive = false );
-	virtual void Ricochet( const Vector &position, const Vector &direction );
+		unsigned char blue, unsigned char brightness, unsigned char speed) override;
+	void Smoke( const Vector &origin, int modelIndex, float scale, float framerate ) override;
+	void Sparks( const Vector &position, int nMagnitude = 1, int nTrailLength = 1, const Vector *pvecDir = NULL ) override;
+	void Dust( const Vector &pos, const Vector &dir, float size, float speed ) override;
+	void MuzzleFlash( const Vector &origin, const QAngle &angles, float fScale, int type ) override;
+	void MetalSparks( const Vector &position, const Vector &direction ) override; 
+	void EnergySplash( const Vector &position, const Vector &direction, bool bExplosive = false ) override;
+	void Ricochet( const Vector &position, const Vector &direction ) override;
 
 	// FIXME: Should these methods remain in this interface? Or go in some 
 	// other client-server neutral interface?
-	virtual float Time();
-	virtual bool IsServer();
-	virtual void SuppressEffectsSounds( bool bSuppress );
+	float Time() override;
+	bool IsServer() override;
+	void SuppressEffectsSounds( bool bSuppress ) override;
 
 private:
 	//-----------------------------------------------------------------------------

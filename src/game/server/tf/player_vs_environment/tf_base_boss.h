@@ -18,11 +18,11 @@ public:
 	CTFBaseBossLocomotion( INextBot *bot ) : NextBotGroundLocomotion( bot ) { m_flStepHeight = m_flMaxJumpHeight = 100.0f; }
 	virtual ~CTFBaseBossLocomotion() { }
 
-	virtual float GetRunSpeed( void ) const;							// get maximum running speed
-	virtual float GetStepHeight( void ) const		{ return m_flStepHeight; }	// if delta Z is greater than this, we have to jump to get up
-	virtual float GetMaxJumpHeight( void ) const	{ return m_flMaxJumpHeight; }	// return maximum height of a jump
+	float GetRunSpeed( void ) const override;							// get maximum running speed
+	float GetStepHeight( void ) const override		{ return m_flStepHeight; }	// if delta Z is greater than this, we have to jump to get up
+	float GetMaxJumpHeight( void ) const override	{ return m_flMaxJumpHeight; }	// return maximum height of a jump
 
-	virtual void FaceTowards( const Vector &target );	// rotate body to face towards "target"
+	void FaceTowards( const Vector &target ) override;	// rotate body to face towards "target"
 
 	void SetStepHeight( float flStepHeight ) { m_flStepHeight = flStepHeight; }
 	void SetMaxJumpHeight( float flMaxJumpHeight ) { m_flMaxJumpHeight = flMaxJumpHeight; }
@@ -45,22 +45,22 @@ public:
 	CTFBaseBoss();
 	virtual ~CTFBaseBoss();
 
-	virtual void Precache( void );
-	virtual void Spawn( void );
-	int UpdateTransmitState( void );
+	void Precache( void ) override;
+	void Spawn( void ) override;
+	int UpdateTransmitState( void ) override;
 
 	virtual void UpdateCollisionBounds( void ) {}
 
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
-	virtual int OnTakeDamage_Alive( const CTakeDamageInfo &info );
-	virtual void Event_Killed( const CTakeDamageInfo &info );
-	virtual void UpdateOnRemove();
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
+	int OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
+	void Event_Killed( const CTakeDamageInfo &info ) override;
+	void UpdateOnRemove() override;
 
-	virtual bool IsRemovedOnReset( void ) const { return false; }	// remove this bot when the NextBot manager calls Reset
+	bool IsRemovedOnReset( void ) const override { return false; }	// remove this bot when the NextBot manager calls Reset
 
-	virtual CTFBaseBossLocomotion *GetLocomotionInterface( void ) const	{ return m_locomotor; }
+	CTFBaseBossLocomotion *GetLocomotionInterface( void ) const override	{ return m_locomotor; }
 
-	virtual void Touch( CBaseEntity *pOther );
+	void Touch( CBaseEntity *pOther ) override;
 
 	virtual int GetCurrencyValue( void ){ return TF_BASE_BOSS_CURRENCY; }
 

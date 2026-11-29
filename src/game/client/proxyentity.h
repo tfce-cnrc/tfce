@@ -19,8 +19,8 @@ class IMaterialVar;
 abstract_class CEntityMaterialProxy : public IMaterialProxy
 {
 public:
-	virtual void Release( void );
-	virtual void OnBind( void *pC_BaseEntity );
+	void Release( void ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 protected:
 	// base classes should implement these

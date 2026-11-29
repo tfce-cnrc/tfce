@@ -396,7 +396,7 @@ public:
 	}
 
 	// Transmit ragdolls to everyone.
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		UseClientSideAnimation();
 		return SetTransmitState( FL_EDICT_ALWAYS );
@@ -12441,7 +12441,7 @@ class CIntroViewpoint : public CPointEntity
 public:
 	DECLARE_DATADESC();
 
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
@@ -17744,7 +17744,7 @@ public:
 		m_maxDropHeight = 200.0f;
 	}
 
-	virtual float operator()( CNavArea *baseArea, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const
+	float operator()( CNavArea *baseArea, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
 		VPROF_BUDGET( "CTFPlayertPathCost::operator()", "NextBot" );
 

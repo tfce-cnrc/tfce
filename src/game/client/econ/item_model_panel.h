@@ -82,7 +82,7 @@ public:
 	virtual ~CItemMaterialCustomizationIconPanel();
 
 	// Custom painting
-	virtual void PaintBackground( void );
+	void PaintBackground( void ) override;
 	void DrawQuad( int iSubtileIndex, int iSubtileCount );
 
 	int m_iPaintSplat;
@@ -106,11 +106,11 @@ public:
 	CEmbeddedItemModelPanel( vgui::Panel *pParent, const char *pName );
 	virtual ~CEmbeddedItemModelPanel();
 
-	virtual void	PerformLayout( void ) OVERRIDE;
+	void	PerformLayout( void ) OVERRIDE;
 
-	virtual void	Paint( void );
-	virtual void	RenderingRootModel( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix ) OVERRIDE;
-	virtual IMaterial *GetOverrideMaterial( MDLHandle_t mdlHandle ) OVERRIDE;
+	void	Paint( void ) override;
+	void	RenderingRootModel( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix ) OVERRIDE;
+	IMaterial *GetOverrideMaterial( MDLHandle_t mdlHandle ) OVERRIDE;
 	
 	CEconItemView*	GetItem() const { return m_pItem; }
 	void			SetItem( CEconItemView *pItem );
@@ -203,11 +203,11 @@ public:
 	CItemModelPanel( vgui::Panel *parent, const char *name );
 	virtual ~CItemModelPanel( void );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void	PerformLayout( void ) OVERRIDE;
-	virtual void	PaintTraverse( bool forceRepaint, bool allowForce ) OVERRIDE;
-	virtual void	OnSizeChanged( int newWide, int newTall );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void	PerformLayout( void ) OVERRIDE;
+	void	PaintTraverse( bool forceRepaint, bool allowForce ) OVERRIDE;
+	void	OnSizeChanged( int newWide, int newTall ) override;
 
 	void	ResizeLabels( void );
 	virtual void	SetItem( const CEconItemView *pItem );
@@ -216,7 +216,7 @@ public:
 	CEconItemView *GetItem( void ) { return ( m_ItemData.IsValid() ? &m_ItemData : NULL ); }
 	bool	ModelIsHidden( void ) const { return m_bHideModel; }
 	void	SetModelIsHidden( bool bHideModel );
-	virtual void OnTick() OVERRIDE;
+	void OnTick() OVERRIDE;
 	void	SetNeedsToLoad();
 	bool	LoadData();
 	void	LoadDataCompleted();
@@ -229,14 +229,14 @@ public:
 
 	// Button functionality
 	void	SetActAsButton( bool bClickable, bool bMouseOver );
-	virtual void NavigateTo();
-	virtual void NavigateFrom();
-	virtual void OnCursorEntered();
-	virtual void OnCursorExited();
-	virtual void OnMousePressed(vgui::MouseCode code);
-	virtual void OnMouseDoublePressed(vgui::MouseCode code);
-	virtual void OnMouseReleased(vgui::MouseCode code);
-	virtual void OnKeyCodePressed( vgui::KeyCode code );
+	void NavigateTo() override;
+	void NavigateFrom() override;
+	void OnCursorEntered() override;
+	void OnCursorExited() override;
+	void OnMousePressed(vgui::MouseCode code) override;
+	void OnMouseDoublePressed(vgui::MouseCode code) override;
+	void OnMouseReleased(vgui::MouseCode code) override;
+	void OnKeyCodePressed( vgui::KeyCode code ) override;
 	MESSAGE_FUNC_INT_INT( OnCursorMoved, "OnCursorMoved", x, y );
 
 	void	SetSelected( bool bSelected ) { m_bSelected = bSelected; }
@@ -277,7 +277,7 @@ public:
 	void	UpdateDescription( bool bIsToolTip = false );
 	void	DirtyDescription();
 
-	virtual void OnCommand( const char *command ) OVERRIDE;
+	void OnCommand( const char *command ) OVERRIDE;
 
 	void	MakeFakeButton() { m_bFakeButton = true; }
 	
@@ -412,12 +412,12 @@ class CItemModelPanelToolTip : public vgui::BaseTooltip
 public:
 	CItemModelPanelToolTip(vgui::Panel *parent, const char *text = NULL);
 
-	void SetText(const char *text) { return; }
-	const char *GetText() { return NULL; }
+	void SetText(const char *text) override { return; }
+	const char *GetText() override { return NULL; }
 
-	virtual void PerformLayout();
-	virtual void ShowTooltip( vgui::Panel *currentPanel );
-	virtual void HideTooltip();
+	void PerformLayout() override;
+	void ShowTooltip( vgui::Panel *currentPanel ) override;
+	void HideTooltip() override;
 
 	void SetupPanels( vgui::Panel *pParentPanel, CItemModelPanel *pMouseOverItemPanel ) { m_pParentPanel = pParentPanel; m_pMouseOverItemPanel = pMouseOverItemPanel; }
 	void SetPositioningStrategy( itempanel_tooltip_strategies_t iStrat ) { m_iPositioningStrategy = iStrat; }

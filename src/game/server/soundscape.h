@@ -31,13 +31,13 @@ public:
 	CEnvSoundscape();
 	~CEnvSoundscape();
 
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	void Spawn( void );
-	void Precache( void );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void Spawn( void ) override;
+	void Precache( void ) override;
 	void UpdateForPlayer( ss_update_t &update );
 	void WriteAudioParamsTo( audioparams_t &audio );
 	bool InRangeOfPlayer( CBasePlayer *pPlayer );
-	void DrawDebugGeometryOverlays( void );
+	void DrawDebugGeometryOverlays( void ) override;
 
 	void InputEnable( inputdata_t &inputdata );
 	void InputDisable( inputdata_t &inputdata );
@@ -79,11 +79,11 @@ public:
 	DECLARE_DATADESC();
 
 	CEnvSoundscapeProxy();
-	virtual void Activate();
+	void Activate() override;
 
 	// Here just to stop it falling back to CEnvSoundscape's, and
 	// printing bogus errors about missing soundscapes.
-	virtual void Precache() { return; }
+	void Precache() override { return; }
 
 private:
 	string_t m_MainSoundscapeName;
@@ -101,7 +101,7 @@ public:
 	CEnvSoundscapeTriggerable();
 	
 	// Overrides the base class's think and prevents it from running at all.
-	virtual void Think();
+	void Think() override;
 
 
 private:

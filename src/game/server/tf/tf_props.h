@@ -22,20 +22,20 @@ public:
 
 	DECLARE_DATADESC()
 
-	virtual void Precache();
-	virtual void Spawn();
+	void Precache() override;
+	void Spawn() override;
 
 	// Here's the deal.  The ball is a trigger, but triggers are not allowed to touch other triggers.  To get around this,
 	// we're going to specify the names of the triggers we actually want to touch and then we're going to manually try to 
 	// touch them.  Our collision system is a vortex of insanity.
 	void TriggerTouchThink();
-	virtual void Activate() OVERRIDE;
-	virtual bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
-	virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ){}
+	void Activate() OVERRIDE;
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override{}
 	void BallTouch( CBaseEntity *pOther );
 	CTFPlayer *GetLastToucher( void ){ return m_hLastToucher.Get(); }
 
-	virtual bool ShouldBlockNav() const OVERRIDE { return false; }
+	bool ShouldBlockNav() const OVERRIDE { return false; }
 
 private:
 	string_t m_iszTriggers;

@@ -37,7 +37,7 @@ class CTriggerAreaCaptureShim : public CBaseTrigger
 {
 	virtual void AreaTouch( CBaseEntity *pOther ) = 0;
 public:
-	void	Touch( CBaseEntity *pOther ) { return AreaTouch( pOther ) ; }
+	void	Touch( CBaseEntity *pOther ) override { return AreaTouch( pOther ) ; }
 };
 
 DECLARE_AUTO_LIST( ITriggerAreaCaptureAutoList );
@@ -58,9 +58,9 @@ public:
 	virtual void OnStartCapture( int iTeam ) { return; }
 
 public:
-	virtual void Spawn( void );
-	virtual void Precache( void );
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	bool	IsActive( void );
 	bool	CheckIfDeathCausesBlock( CBaseMultiplayerPlayer *pVictim, CBaseMultiplayerPlayer *pKiller );
@@ -83,8 +83,8 @@ public:
 	void	SetTrainWatcher( CTeamTrainWatcher *pTrainWatcher ){ m_hTrainWatcher = pTrainWatcher; } // used for train watchers that control train movement
 	CTeamTrainWatcher *GetTrainWatcher( void ) const { return m_hTrainWatcher; }
 
-	virtual void StartTouch(CBaseEntity *pOther) OVERRIDE;
-	virtual void EndTouch(CBaseEntity *pOther) OVERRIDE;
+	void StartTouch(CBaseEntity *pOther) OVERRIDE;
+	void EndTouch(CBaseEntity *pOther) OVERRIDE;
 
 	float GetCapTime() const { return m_flCapTime; }
 
@@ -93,7 +93,7 @@ protected:
 	virtual bool CaptureModeScalesWithPlayers() const;
 
 private:
-	virtual void AreaTouch( CBaseEntity *pOther ) OVERRIDE;
+	void AreaTouch( CBaseEntity *pOther ) OVERRIDE;
 	void	CaptureThink( void );
 
 	void	StartCapture( int team, int capmode );

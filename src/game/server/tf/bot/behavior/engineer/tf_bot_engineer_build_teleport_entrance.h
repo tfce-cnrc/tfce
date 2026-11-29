@@ -9,12 +9,12 @@
 class CTFBotEngineerBuildTeleportEntrance : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual EventDesiredResult< CTFBot > OnStuck( CTFBot *me );
+	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
 
-	virtual const char *GetName( void ) const	{ return "EngineerBuildTeleportEntrance"; };
+	const char *GetName( void ) const override	{ return "EngineerBuildTeleportEntrance"; };
 
 private:
 	PathFollower m_path;

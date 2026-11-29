@@ -212,7 +212,7 @@ protected:
 private:
 	// --------------------------------
 
-	virtual bool IsValidResponse( ResponseType_t type, const char *pszValue );
+	bool IsValidResponse( ResponseType_t type, const char *pszValue ) override;
 
 	// --------------------------------
 	
@@ -256,7 +256,7 @@ public:
 	CMultiplayer_Expresser( CBaseFlex *pOuter = NULL );
 	//~CMultiplayer_Expresser();
 
-	virtual bool IsSpeaking();
+	bool IsSpeaking() override;
 
 	void AllowMultipleScenes();
 	void DisallowMultipleScenes();

@@ -44,71 +44,71 @@ public:
 							CInput( void );
 							~CInput( void );
 
-	virtual		void		Init_All( void );
-	virtual		void		Shutdown_All( void );
-	virtual		int			GetButtonBits( int );
-	virtual		void		CreateMove ( int sequence_number, float input_sample_frametime, bool active );
-	virtual		void		ExtraMouseSample( float frametime, bool active );
-	virtual		bool		WriteUsercmdDeltaToBuffer( bf_write *buf, int from, int to, bool isnewcommand );
-	virtual		void		EncodeUserCmdToBuffer( bf_write& buf, int slot );
-	virtual		void		DecodeUserCmdFromBuffer( bf_read& buf, int slot );
+	void		Init_All( void ) override;
+	void		Shutdown_All( void ) override;
+	int			GetButtonBits( int ) override;
+	void		CreateMove ( int sequence_number, float input_sample_frametime, bool active ) override;
+	void		ExtraMouseSample( float frametime, bool active ) override;
+	bool		WriteUsercmdDeltaToBuffer( bf_write *buf, int from, int to, bool isnewcommand ) override;
+	void		EncodeUserCmdToBuffer( bf_write& buf, int slot ) override;
+	void		DecodeUserCmdFromBuffer( bf_read& buf, int slot ) override;
 
-	virtual		CUserCmd	*GetUserCmd( int sequence_number );
+	CUserCmd	*GetUserCmd( int sequence_number ) override;
 
-	virtual		void		MakeWeaponSelection( C_BaseCombatWeapon *weapon );
+	void		MakeWeaponSelection( C_BaseCombatWeapon *weapon ) override;
 
-	virtual		float		KeyState( kbutton_t *key );
-	virtual		int			KeyEvent( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
-	virtual		kbutton_t	*FindKey( const char *name );
+	float		KeyState( kbutton_t *key ) override;
+	int			KeyEvent( int down, ButtonCode_t keynum, const char *pszCurrentBinding ) override;
+	kbutton_t	*FindKey( const char *name ) override;
 
-	virtual		void		ControllerCommands( void );
-	virtual		void		Joystick_Advanced( void );
-	virtual		void		Joystick_SetSampleTime(float frametime);
-	virtual		void		IN_SetSampleTime( float frametime );
+	void		ControllerCommands( void ) override;
+	void		Joystick_Advanced( void ) override;
+	void		Joystick_SetSampleTime(float frametime) override;
+	void		IN_SetSampleTime( float frametime ) override;
 
-	virtual		void		AccumulateMouse( void );
-	virtual		void		ActivateMouse( void );
-	virtual		void		DeactivateMouse( void );
+	void		AccumulateMouse( void ) override;
+	void		ActivateMouse( void ) override;
+	void		DeactivateMouse( void ) override;
 
-	virtual		void		ClearStates( void );
-	virtual		float		GetLookSpring( void );
+	void		ClearStates( void ) override;
+	float		GetLookSpring( void ) override;
 
-	virtual		void		GetFullscreenMousePos( int *mx, int *my, int *unclampedx = NULL, int *unclampedy = NULL );
-	virtual		void		SetFullscreenMousePos( int mx, int my );
-	virtual		void		ResetMouse( void );
+	void		GetFullscreenMousePos( int *mx, int *my, int *unclampedx = NULL, int *unclampedy = NULL ) override;
+	void		SetFullscreenMousePos( int mx, int my ) override;
+	void		ResetMouse( void ) override;
 
 //	virtual		bool		IsNoClipping( void );
-	virtual		float		GetLastForwardMove( void );
-	virtual		float		Joystick_GetForward( void );
-	virtual		float		Joystick_GetSide( void );
-	virtual		float		Joystick_GetPitch( void );
-	virtual		float		Joystick_GetYaw( void );
-	virtual		void		ClearInputButton( int bits );
+	float		GetLastForwardMove( void ) override;
+	float		Joystick_GetForward( void ) override;
+	float		Joystick_GetSide( void ) override;
+	float		Joystick_GetPitch( void ) override;
+	float		Joystick_GetYaw( void ) override;
+	void		ClearInputButton( int bits ) override;
 
-	virtual		void		CAM_Think( void );
-	virtual		int			CAM_IsThirdPerson( void );
-	virtual		void		CAM_ToThirdPerson(void);
-	virtual		void		CAM_ToFirstPerson(void);
-	virtual		void		CAM_StartMouseMove(void);
-	virtual		void		CAM_EndMouseMove(void);
-	virtual		void		CAM_StartDistance(void);
-	virtual		void		CAM_EndDistance(void);
-	virtual		int			CAM_InterceptingMouse( void );
+	void		CAM_Think( void ) override;
+	int			CAM_IsThirdPerson( void ) override;
+	void		CAM_ToThirdPerson(void) override;
+	void		CAM_ToFirstPerson(void) override;
+	void		CAM_StartMouseMove(void) override;
+	void		CAM_EndMouseMove(void) override;
+	void		CAM_StartDistance(void) override;
+	void		CAM_EndDistance(void) override;
+	int			CAM_InterceptingMouse( void ) override;
 
 	// orthographic camera info
-	virtual		void		CAM_ToOrthographic();
-	virtual		bool		CAM_IsOrthographic() const;
-	virtual		void		CAM_OrthographicSize( float& w, float& h ) const;
+	void		CAM_ToOrthographic() override;
+	bool		CAM_IsOrthographic() const override;
+	void		CAM_OrthographicSize( float& w, float& h ) const override;
 
 	virtual		float		CAM_CapYaw( float fVal ) const { return fVal; }
 	virtual		float		CAM_CapPitch( float fVal ) const { return fVal; }
 	
-	virtual		void		LevelInit( void );
+	void		LevelInit( void ) override;
 
-	virtual		void		CAM_SetCameraThirdData( CameraThirdData_t *pCameraData, const QAngle &vecCameraOffset );
-	virtual		void		CAM_CameraThirdThink( void );	
+	void		CAM_SetCameraThirdData( CameraThirdData_t *pCameraData, const QAngle &vecCameraOffset ) override;
+	void		CAM_CameraThirdThink( void ) override;	
 
-	virtual	bool		EnableJoystickMode();
+	bool		EnableJoystickMode() override;
 
 	// SteamController
 	bool		InitializeSteamControllerGameActionSets();
@@ -118,11 +118,11 @@ public:
 	Vector2D	PerformSteamControllerCameraMove( ESteamControllerPad ePad, Vector2D vecPadPosition, bool bFingerDown, float flFrametime );
 	void		ApplySteamControllerCameraMove( QAngle& viewangles, CUserCmd *cmd, Vector2D vecPosition );
 
-	virtual void	SetPreferredGameActionSet( GameActionSet_t action_set );
-	virtual GameActionSet_t GetPreferredGameActionSet();
-	virtual void	SetGameActionSetFlags( GameActionSetFlags_t action_set_flags );
+	void	SetPreferredGameActionSet( GameActionSet_t action_set ) override;
+	GameActionSet_t GetPreferredGameActionSet() override;
+	void	SetGameActionSetFlags( GameActionSetFlags_t action_set_flags ) override;
 
-	virtual bool IsSteamControllerActive();
+	bool IsSteamControllerActive() override;
 
 // Private Implementation
 protected:

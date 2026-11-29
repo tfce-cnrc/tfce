@@ -239,18 +239,18 @@ public:
 	DECLARE_CLASS( CAttributeContainer, CAttributeManager );
 	DECLARE_EMBEDDED_NETWORKVAR();
 
-	virtual void InitializeAttributes( CBaseEntity *pEntity );
+	void InitializeAttributes( CBaseEntity *pEntity ) override;
 
 	//--------------------------------------------------------
 	// Attribute hook. Use the CALL_ATTRIB_HOOK macros above.
-	virtual float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
-	virtual string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
+	float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
+	string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
 
 	CEconItemView *GetItem( void ) { return &m_Item; }
 	const CEconItemView *GetItem( void ) const { return &m_Item; }
 	void		SetItem( const CEconItemView *pItem ) { m_Item.CopyFrom( *pItem ); }
 
-	virtual void OnAttributeValuesChanged()
+	void OnAttributeValuesChanged() override
 	{
 		BaseClass::OnAttributeValuesChanged();
 
@@ -272,13 +272,13 @@ public:
 	DECLARE_CLASS( CAttributeContainerPlayer, CAttributeManager );
 	DECLARE_EMBEDDED_NETWORKVAR();
 
-	virtual float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
-	virtual string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
+	float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
+	string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
 
 	CBasePlayer*	GetPlayer( void ) { return m_hPlayer; }
 	void			SetPlayer( CBasePlayer *pPlayer ) { m_hPlayer = pPlayer; }
 
-	virtual void OnAttributeValuesChanged()
+	void OnAttributeValuesChanged() override
 	{
 		BaseClass::OnAttributeValuesChanged();
 

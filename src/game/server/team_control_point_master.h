@@ -40,11 +40,11 @@ public:
 	virtual const char *GetControlPointRoundName( void ) { return "team_control_point_round"; }
 
 public:
-	virtual void Spawn( void );	
-	virtual void UpdateOnRemove( void );
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
-	virtual void Precache( void );	
-	virtual void Activate( void );	
+	void Spawn( void ) override;	
+	void UpdateOnRemove( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void Precache( void ) override;	
+	void Activate( void ) override;	
 
 	void RoundRespawn( void );
 	void Reset( void );

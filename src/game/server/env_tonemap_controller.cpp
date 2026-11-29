@@ -27,8 +27,8 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
 
-	void	Spawn( void );
-	int		UpdateTransmitState( void );
+	void	Spawn( void ) override;
+	int		UpdateTransmitState( void ) override;
 	void	UpdateTonemapScaleBlend( void );
 
 	// Inputs

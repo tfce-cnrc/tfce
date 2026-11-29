@@ -1528,7 +1528,7 @@ class CBulletsTraceFilter : public CTraceFilterSimpleList
 public:
 	CBulletsTraceFilter( int collisionGroup ) : CTraceFilterSimpleList( collisionGroup ) {}
 
-	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		if ( m_PassEntities.Count() )
 		{

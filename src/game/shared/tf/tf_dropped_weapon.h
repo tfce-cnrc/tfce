@@ -31,17 +31,17 @@ public:
 	CTFDroppedWeapon();
 	~CTFDroppedWeapon();
 
-	virtual void Spawn() OVERRIDE;
+	void Spawn() OVERRIDE;
 
 #ifdef CLIENT_DLL
-	virtual void OnPreDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void OnPreDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 
 	// Draw Attachment models
-	virtual bool			OnInternalDrawModel( ClientModelRenderInfo_t *pInfo );
+	bool			OnInternalDrawModel( ClientModelRenderInfo_t *pInfo ) override;
 
-	virtual IMaterial		*GetEconWeaponMaterialOverride( int iTeam ) OVERRIDE;
-	virtual void			ModifyEmitSoundParams( EmitSound_t &params ) OVERRIDE;
+	IMaterial		*GetEconWeaponMaterialOverride( int iTeam ) OVERRIDE;
+	void			ModifyEmitSoundParams( EmitSound_t &params ) OVERRIDE;
 #endif // CLIENT_DLL
 
 #ifdef GAME_DLL

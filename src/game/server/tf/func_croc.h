@@ -23,7 +23,7 @@ public:
 
 	CEntityCroc();
 	void InitCroc( CBaseEntity *pOther, const char *pszModel );
-	virtual void Think( void ) OVERRIDE;
+	void Think( void ) OVERRIDE;
 
 private:
 	void CrocAttack( void );
@@ -38,13 +38,13 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual void Spawn( void ) OVERRIDE;
-	virtual void Precache( void ) OVERRIDE;
-	virtual int UpdateTransmitState( void ) OVERRIDE;
-	virtual int ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
+	void Spawn( void ) OVERRIDE;
+	void Precache( void ) OVERRIDE;
+	int UpdateTransmitState( void ) OVERRIDE;
+	int ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
 
-	virtual void StartTouch( CBaseEntity *pOther ) OVERRIDE;
+	void StartTouch( CBaseEntity *pOther ) OVERRIDE;
 
 	void FireOutputs( CTFPlayer *pTFPlayer );
 

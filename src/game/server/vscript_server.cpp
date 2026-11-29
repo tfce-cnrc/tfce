@@ -626,7 +626,7 @@ public:
 		::DispatchSpawn( ToEnt( hEntity ), false );
 	}
 
-	bool ShouldFindEntity( CBaseEntity *pEntity )
+	bool ShouldFindEntity( CBaseEntity *pEntity ) override
 	{
 		if ( !pEntity )
 			return true;
@@ -641,7 +641,7 @@ public:
 		return true;
 	}
 
-	CBaseEntity *GetFilterResult( void )
+	CBaseEntity *GetFilterResult( void ) override
 	{
 		return NULL;
 	}
@@ -3683,7 +3683,7 @@ class CVScriptGameSystem : public CAutoGameSystemPerFrame
 {
 public:
 	// Inherited from IAutoServerSystem
-	virtual void LevelInitPreEntity( void )
+	void LevelInitPreEntity( void ) override
 	{
 		ClearScriptGameEventListeners();
 		g_ScriptErrorScreenOverlay.Clear();
@@ -3697,18 +3697,18 @@ public:
 		VScriptServerInit();
 	}
 
-	virtual void LevelInitPostEntity( void )
+	void LevelInitPostEntity( void ) override
 	{
 		m_bAllowEntityCreationInScripts = false;
 	}
 
-	virtual void LevelShutdownPostEntity( void )
+	void LevelShutdownPostEntity( void ) override
 	{
 		ClearScriptGameEventListeners();
 		VScriptServerTerm();
 	}
 
-	virtual void FrameUpdatePostEntityThink() 
+	void FrameUpdatePostEntityThink() override 
 	{ 
 		if ( g_pScriptVM )
 			g_pScriptVM->Frame( gpGlobals->frametime );
@@ -3738,14 +3738,14 @@ public:
 		m_InstanceMap( DefLessFunc(const char *) )
 	{
 	}
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return "VScriptServer";
 	}
 
 	//---------------------------------
 
-	void Save( ISave *pSave )
+	void Save( ISave *pSave ) override
 	{
 		pSave->StartBlock();
 
@@ -3770,14 +3770,14 @@ public:
 
 	//---------------------------------
 
-	void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		pSave->WriteShort( &VSCRIPT_SERVER_SAVE_RESTORE_VERSION );
 	}
 
 	//---------------------------------
 
-	void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		// No reason why any future version shouldn't try to retain backward compatability. The default here is to not do so.
 		short version;
@@ -3787,7 +3787,7 @@ public:
 
 	//---------------------------------
 
-	void Restore( IRestore *pRestore, bool createPlayers )
+	void Restore( IRestore *pRestore, bool createPlayers ) override
 	{
 		if ( !m_fDoLoad && g_pScriptVM )
 		{
@@ -3819,7 +3819,7 @@ public:
 		pRestore->EndBlock();
 	}
 
-	void PostRestore( void )
+	void PostRestore( void ) override
 	{
 		for ( int i = m_InstanceMap.FirstInorder(); i != m_InstanceMap.InvalidIndex(); i = m_InstanceMap.NextInorder( i ) )
 		{

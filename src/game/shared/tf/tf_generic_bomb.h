@@ -17,7 +17,7 @@ class CTFGenericBombShim : public CBaseAnimating
 {
 	virtual void GenericTouch( CBaseEntity *pOther ) = 0;
 public:
-	void	Touch( CBaseEntity *pOther ) { return GenericTouch( pOther ) ; }
+	void	Touch( CBaseEntity *pOther ) override { return GenericTouch( pOther ) ; }
 };
 
 DECLARE_AUTO_LIST( ITFGenericBomb );
@@ -37,15 +37,15 @@ public:
 	CTFGenericBomb();
 	~CTFGenericBomb() {}
 
-	virtual void	Precache( void );
-	virtual void	Spawn( void );
-	virtual void	GenericTouch( CBaseEntity *pOther ) OVERRIDE;
+	void	Precache( void ) override;
+	void	Spawn( void ) override;
+	void	GenericTouch( CBaseEntity *pOther ) OVERRIDE;
 
 #ifdef GAME_DLL
 	DECLARE_DATADESC();
 
-	virtual void	Event_Killed( const CTakeDamageInfo &info );
-	virtual bool	IsProjectileCollisionTarget( void ) const OVERRIDE { return true; }
+	void	Event_Killed( const CTakeDamageInfo &info ) override;
+	bool	IsProjectileCollisionTarget( void ) const OVERRIDE { return true; }
 #endif
 
 private:

@@ -115,7 +115,7 @@ public:
 	{
 	}
 
-	virtual void Shutdown()
+	void Shutdown() override
 	{
 		if ( !CBaseCombatCharacter::m_DefaultRelationship )
 			return;

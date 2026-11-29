@@ -25,13 +25,13 @@ public:
 
 	CWaterLODControl();
 
-	void Spawn( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	int  UpdateTransmitState();
+	void Spawn( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	int  UpdateTransmitState() override;
 	void SetCheapWaterStartDistance( inputdata_t &inputdata );
 	void SetCheapWaterEndDistance( inputdata_t &inputdata );
 
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();

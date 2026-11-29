@@ -32,9 +32,9 @@ public:
 					C_TEProjectedDecal( void );
 	virtual			~C_TEProjectedDecal( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 
 public:
 	Vector			m_vecOrigin;

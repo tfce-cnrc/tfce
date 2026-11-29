@@ -44,8 +44,8 @@ class CEnemyCountPanel : public vgui::EditablePanel, public CGameEventListener
 public:
 	CEnemyCountPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void FireGameEvent( IGameEvent *event );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void SetFlashing( bool bState );
 	bool IsFlashing( void ){ return m_bFlashing; }
@@ -65,8 +65,8 @@ class CMvMBossProgressBar : public vgui::EditablePanel
 public:
 	CMvMBossProgressBar( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
 	void SetPercentage( float flPercentage );
 	void SetImage( const char* pszImageName );
 
@@ -96,8 +96,8 @@ class CMvMBossStatusPanel : public vgui::EditablePanel
 public:
 	CMvMBossStatusPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
 
 private:
 	vgui::ScalableImagePanel *m_pBackground;
@@ -120,9 +120,9 @@ class CCurrencyStatusPanel : public CHudElement, public vgui::EditablePanel
 public:
 	CCurrencyStatusPanel( const char *pszElementName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
-	virtual bool ShouldDraw( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
+	bool ShouldDraw( void ) override;
 
 	virtual bool UpdateHUD( void );
 
@@ -138,8 +138,8 @@ class CInWorldCurrencyStatus : public vgui::EditablePanel
 public:
 	CInWorldCurrencyStatus( Panel *parent, const char *name );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
 
 private:
 
@@ -154,8 +154,8 @@ class CWaveStatusPanel : public vgui::EditablePanel
 public:
 	CWaveStatusPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
 
 private:
 	void UpdateEnemyCounts( void );
@@ -208,8 +208,8 @@ class CWarningSwoop : public vgui::ImagePanel
 public:
 	CWarningSwoop( Panel *parent, const char *name );
 
-	virtual void PaintBackground( void );
-	virtual bool IsVisible( void );
+	void PaintBackground( void ) override;
+	bool IsVisible( void ) override;
 
 	void StartSwoop( void );
 
@@ -226,8 +226,8 @@ class CWaveCompleteSummaryPanel : public vgui::EditablePanel
 public:
 	CWaveCompleteSummaryPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
 
 	void ShowWaveSummary( int nWaveNumber );
 
@@ -282,8 +282,8 @@ class CVictorySplash : public vgui::EditablePanel
 public:
 	CVictorySplash( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
 
 private:
 	
@@ -296,7 +296,7 @@ class CMvMBombCarrierProgress : public vgui::EditablePanel
 public:
 	CMvMBombCarrierProgress( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 };
 
@@ -308,10 +308,10 @@ class CTFHudMannVsMachineStatus : public CHudElement, public vgui::EditablePanel
 public:
 	CTFHudMannVsMachineStatus( const char *pElementName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void FireGameEvent( IGameEvent *event );
-	virtual bool ShouldDraw( void );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void FireGameEvent( IGameEvent *event ) override;
+	bool ShouldDraw( void ) override;
+	void OnTick( void ) override;
 	//virtual void OnCommand( const char *command );
 
 	void WaveFailed( void );
@@ -328,7 +328,7 @@ public:
 		return m_pVictoryContainer && m_pVictoryContainer->IsVictoryPanelVisible();
 	}
 
-	virtual GameActionSet_t GetPreferredActionSet() { return IsActive() ? (IsVictoryPanelVisible() ? GAME_ACTION_SET_MENUCONTROLS : CHudElement::GetPreferredActionSet()) : GAME_ACTION_SET_NONE; }
+	GameActionSet_t GetPreferredActionSet() override { return IsActive() ? (IsVictoryPanelVisible() ? GAME_ACTION_SET_MENUCONTROLS : CHudElement::GetPreferredActionSet()) : GAME_ACTION_SET_NONE; }
 
 	bool IsWaveCompletePanelVisible()
 	{

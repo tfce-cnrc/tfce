@@ -25,9 +25,9 @@ public:
 
 	C_ParticleSystem();
 
-	void PreDataUpdate( DataUpdateType_t updateType );
-	void PostDataUpdate( DataUpdateType_t updateType );
-	void ClientThink( void );
+	void PreDataUpdate( DataUpdateType_t updateType ) override;
+	void PostDataUpdate( DataUpdateType_t updateType ) override;
+	void ClientThink( void ) override;
 
 protected:
 	int			m_iEffectIndex;

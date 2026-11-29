@@ -30,8 +30,8 @@ protected:
 public:
 	virtual ~CComboBoxBackpackOverlayDialogBase() { }
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual void	OnCommand( const char *command );
+	void	ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	void	OnCommand( const char *command ) override;
 	void			Show();
 
 protected:
@@ -62,10 +62,10 @@ public:
 	CStyleSelectDialog( vgui::Panel *pParent, CEconItemView *pItem ) : CComboBoxBackpackOverlayDialogBase( pParent, pItem ) { }
 
 protected:
-	virtual void PopulateComboBoxOptions();
-	virtual void OnComboBoxApplication();
-	virtual void OnComboBoxChanged( int iNewSelection );
-	virtual const char *GetTitleLabelLocalizationToken() const { return "#TF_Item_SelectStyle"; }
+	void PopulateComboBoxOptions() override;
+	void OnComboBoxApplication() override;
+	void OnComboBoxChanged( int iNewSelection ) override;
+	const char *GetTitleLabelLocalizationToken() const override { return "#TF_Item_SelectStyle"; }
 };
 
 #endif // ITEM_STYLE_SELECT_DIALOG_H

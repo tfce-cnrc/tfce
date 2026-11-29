@@ -22,16 +22,16 @@ public:
 
 	DECLARE_SERVERCLASS();
 
-	virtual int RequiredEdictIndex( void ) { return 0; }   // the world always needs to be in slot 0
+	int RequiredEdictIndex( void ) override { return 0; }   // the world always needs to be in slot 0
 	
 	static void RegisterSharedActivities( void );
 	static void RegisterSharedEvents( void );
-	virtual void Spawn( void );
-	virtual void Precache( void );
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
-	virtual void DecalTrace( trace_t *pTrace, char const *decalName );
-	virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) {}
-	virtual void VPhysicsFriction( IPhysicsObject *pObject, float energy, int surfaceProps, int surfacePropsHit ) {}
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void DecalTrace( trace_t *pTrace, char const *decalName ) override;
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override {}
+	void VPhysicsFriction( IPhysicsObject *pObject, float energy, int surfaceProps, int surfacePropsHit ) override {}
 
 	inline void GetWorldBounds( Vector &vecMins, Vector &vecMaxs )
 	{

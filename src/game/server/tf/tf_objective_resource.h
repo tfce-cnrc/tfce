@@ -24,7 +24,7 @@ public:
 	CTFObjectiveResource();
 	~CTFObjectiveResource();
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
 	void SetMannVsMachineMaxWaveCount( int nCount ) { m_nMannVsMachineMaxWaveCount = nCount; }
 	int GetMannVsMachineMaxWaveCount( void ) { return m_nMannVsMachineMaxWaveCount; }

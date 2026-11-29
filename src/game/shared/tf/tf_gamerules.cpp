@@ -708,7 +708,7 @@ void cc_RandomMap( const CCommand& args )
 class CTFGameModeHistory : public CAutoGameSystem
 {
 public:
-	virtual bool Init()
+	bool Init() override
 	{
 		m_nPrevState = 0;
 		return true;
@@ -3884,7 +3884,7 @@ public:
 		m_pExceptionEntity = pExceptionEntity;
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 
@@ -6043,7 +6043,7 @@ float CTFGameRules::ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, 
 class CVoiceGameMgrHelper : public IVoiceGameMgrHelper
 {
 public:
-	virtual bool		CanPlayerHearPlayer( CBasePlayer *pListener, CBasePlayer *pTalker, bool &bProximity )
+	bool		CanPlayerHearPlayer( CBasePlayer *pListener, CBasePlayer *pTalker, bool &bProximity ) override
 	{
 		return TFGameRules()->TFVoiceManager( pListener, pTalker );
 	}
@@ -6055,7 +6055,7 @@ IVoiceGameMgrHelper *g_pVoiceGameMgrHelper = &g_VoiceGameMgrHelper;
 class CObjectsFileLoad : public CAutoGameSystem
 {
 public:
-	virtual bool Init()
+	bool Init() override
 	{
 		LoadObjectInfos( filesystem );
 		return true;

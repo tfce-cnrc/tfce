@@ -97,7 +97,7 @@ public:
 	void MoveToTopOfLRU( CBaseAnimating *pRagdoll, bool bImportant = false );
 	void SetMaxRagdollCount( int iMaxCount ){ m_iMaxRagdolls = iMaxCount; }
 
-	virtual void LevelInitPreEntity( void );
+	void LevelInitPreEntity( void ) override;
 	int CountRagdolls( bool bOnlySimulatingRagdolls ) { return bOnlySimulatingRagdolls ? m_iSimulatedRagdollCount : m_iRagdollCount; }
 
 private:

@@ -27,11 +27,11 @@ public:
 	C_SpotlightEnd();
 
 public:
-	void	OnDataChanged(DataUpdateType_t updateType);
-	bool	ShouldDraw();
-	void	ClientThink( void );
+	void	OnDataChanged(DataUpdateType_t updateType) override;
+	bool	ShouldDraw() override;
+	void	ClientThink( void ) override;
 
-	virtual bool ShouldInterpolate();
+	bool ShouldInterpolate() override;
 
 
 //	Vector	m_vSpotlightOrg;

@@ -32,9 +32,9 @@ public:
 
 	void	SetKeybindingsSaveFile( char const *filename, char const *pathID = 0 );
 
-	virtual void	OnKeyCodeTyped(vgui::KeyCode code);
+	void	OnKeyCodeTyped(vgui::KeyCode code) override;
 
-	virtual void	ApplySchemeSettings( IScheme *scheme );
+	void	ApplySchemeSettings( IScheme *scheme ) override;
 
 	void			OnSaveChanges();
 	void			OnRevert();
@@ -44,7 +44,7 @@ protected:
 
 	virtual void	OnPageHide();
 
-	virtual void	OnCommand( char const *cmd );
+	void	OnCommand( char const *cmd ) override;
 
 	void			PopulateList();
 
@@ -122,7 +122,7 @@ public:
 
 	void			SetKeybindingsSaveFile( char const *filename, char const *pathID = 0 );
 
-	virtual void	OnCommand( char const *cmd );
+	void	OnCommand( char const *cmd ) override;
 
 private:
 	CKeyBoardEditorSheet		*m_pKBEditor;

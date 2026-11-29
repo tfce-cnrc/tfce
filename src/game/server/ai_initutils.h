@@ -60,11 +60,11 @@ class CNodeEnt : public CServerOnlyPointEntity
 	DECLARE_CLASS( CNodeEnt, CServerOnlyPointEntity );
 
 public:
-	virtual void SetOwnerEntity( CBaseEntity* pOwner ) { BaseClass::SetOwnerEntity( NULL ); }
+	void SetOwnerEntity( CBaseEntity* pOwner ) override { BaseClass::SetOwnerEntity( NULL ); }
 
 	static int			m_nNodeCount;
 
-	void	Spawn( void );
+	void	Spawn( void ) override;
 	int		Spawn( const char *pMapData );
 
 	DECLARE_DATADESC();
@@ -92,11 +92,11 @@ public:
 	static void				ReturnTestHull(void);					// Return the test hull
 
 	bool					bInUse;
-	virtual void			Precache();
-	void					Spawn(void);
-	virtual int				ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~(FCAP_ACROSS_TRANSITION|FCAP_DONT_SAVE); }
+	void			Precache() override;
+	void					Spawn(void) override;
+	int				ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~(FCAP_ACROSS_TRANSITION|FCAP_DONT_SAVE); }
 
-	virtual bool			IsJumpLegal(const Vector &startPos, const Vector &apex, const Vector &endPos) const;
+	bool			IsJumpLegal(const Vector &startPos, const Vector &apex, const Vector &endPos) const override;
 
 	~CAI_TestHull(void);
 };

@@ -173,8 +173,8 @@ public:
 	CPropData( void );
 
 	// Inherited from IAutoServerSystem
-	virtual void LevelInitPreEntity( void );
-	virtual void LevelShutdownPostEntity( void );
+	void LevelInitPreEntity( void ) override;
+	void LevelShutdownPostEntity( void ) override;
 
 	// Read in the data from the prop data file
 	void ParsePropDataFile( void );

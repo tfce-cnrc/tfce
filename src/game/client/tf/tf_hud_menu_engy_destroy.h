@@ -47,18 +47,18 @@ class CHudMenuEngyDestroy : public CHudBaseBuildMenu
 public:
 	CHudMenuEngyDestroy( const char *pElementName );
 
-	virtual void	LevelInit( void );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
+	void	LevelInit( void ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
 
-	virtual void	SetVisible( bool state );
+	void	SetVisible( bool state ) override;
 
 	int	HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 
-	virtual void	OnTick( void );
+	void	OnTick( void ) override;
 
 	void ErrorSound( void );
 
-	virtual int GetRenderGroupPriority() { return 50; }
+	int GetRenderGroupPriority() override { return 50; }
 
 	int			CalcCustomDestroyMenuLayout( void );
 

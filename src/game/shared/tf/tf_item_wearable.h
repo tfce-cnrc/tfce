@@ -39,36 +39,36 @@ public:
 
 	CTFWearable();
 
-	virtual void		Equip( CBasePlayer* pOwner );
-	virtual void		UnEquip( CBasePlayer* pOwner );
-	virtual bool		CanEquip( CBaseEntity *pOther );
+	void		Equip( CBasePlayer* pOwner ) override;
+	void		UnEquip( CBasePlayer* pOwner ) override;
+	bool		CanEquip( CBaseEntity *pOther ) override;
 	void				SetDisguiseWearable( bool bState ) { m_bDisguiseWearable = bState; }
 	bool				IsDisguiseWearable( void ) const { return m_bDisguiseWearable; }
 	void				SetWeaponAssociatedWith( CBaseEntity *pWeapon ) { m_hWeaponAssociatedWith = pWeapon; }
 	CBaseEntity*		GetWeaponAssociatedWith( void ) const { return m_hWeaponAssociatedWith.Get(); }
-	virtual bool		UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState );
-	virtual void		ReapplyProvision( void );
+	bool		UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState ) override;
+	void		ReapplyProvision( void ) override;
 
 #if defined( GAME_DLL )
 	void				Break( void );
-	virtual int			CalculateVisibleClassFor( CBaseCombatCharacter *pPlayer );
-	virtual int			UpdateTransmitState();
-	virtual	int			ShouldTransmit( const CCheckTransmitInfo *pInfo );
+	int			CalculateVisibleClassFor( CBaseCombatCharacter *pPlayer ) override;
+	int			UpdateTransmitState() override;
+	int			ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
 
 	int					GetKillStreak ( )			{ return m_iKillStreak; }
 	void				SetKillStreak ( int value ) { m_iKillStreak = value; };
 #endif
 
 #if defined( CLIENT_DLL )
-	virtual int			InternalDrawModel( int flags );
-	virtual bool		ShouldDraw();
-	virtual bool		ShouldDrawWhenPlayerIsDead() { return ( GetWeaponAssociatedWith() == NULL ); }
-	virtual bool		ShouldDrawParticleSystems( void );
+	int			InternalDrawModel( int flags ) override;
+	bool		ShouldDraw() override;
+	bool		ShouldDrawWhenPlayerIsDead() override { return ( GetWeaponAssociatedWith() == NULL ); }
+	bool		ShouldDrawParticleSystems( void ) override;
 	virtual int			GetWorldModelIndex( void );
-	virtual void		ValidateModelIndex( void );
+	void		ValidateModelIndex( void ) override;
 
-	virtual void		OnDataChanged( DataUpdateType_t updateType );
-	virtual void		FireGameEvent( IGameEvent *event );
+	void		OnDataChanged( DataUpdateType_t updateType ) override;
+	void		FireGameEvent( IGameEvent *event ) override;
 #endif
 
 	virtual int			GetSkin( void );
@@ -76,7 +76,7 @@ public:
 	void				AddHiddenBodyGroup( const char* bodygroup );
 
 protected:
-	virtual void		InternalSetPlayerDisplayModel( void );
+	void		InternalSetPlayerDisplayModel( void ) override;
 
 private:
 	void				UpdateDisguiseBodygroups( CTFPlayer *pTFOwner, CTFPlayer *pDisguiseTarget, CEconItemView *pItem, int iTeam, int iState );
@@ -101,10 +101,10 @@ class CTFWearableVM : public CTFWearable
 public:
 	DECLARE_NETWORKCLASS();
 
-	virtual bool IsViewModelWearable( void ) { return true; }
+	bool IsViewModelWearable( void ) override { return true; }
 
 #if defined( CLIENT_DLL )
-	virtual ShadowType_t ShadowCastType( void );
+	ShadowType_t ShadowCastType( void ) override;
 #endif
 };
 

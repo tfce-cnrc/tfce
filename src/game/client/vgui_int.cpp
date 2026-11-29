@@ -54,7 +54,7 @@ void SetVGUICursorPos( int x, int y )
 class CHudTextureHandleProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		CHudTextureHandle *pHandle = ( CHudTextureHandle * )data;
@@ -70,7 +70,7 @@ public:
 		}
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		
@@ -88,7 +88,7 @@ public:
 		}
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 

@@ -35,11 +35,11 @@ public:
 	void DoModal( KeyValues *pContextKeyValues = NULL );
 
 protected:
-	virtual void PerformLayout();
+	void PerformLayout() override;
 	virtual void PerformLayout( int x, int y, int w, int h ) {}
 
 	// command buttons
-	virtual void OnCommand( const char *command );
+	void OnCommand( const char *command ) override;
 
 	void CleanUpContextKeyValues();
 	KeyValues		*m_pContextKeyValues;
@@ -61,7 +61,7 @@ public:
 	~InputMessageBox();
 
 protected:
-	virtual void PerformLayout( int x, int y, int w, int h );
+	void PerformLayout( int x, int y, int w, int h ) override;
 
 private:
 	vgui::Label			*m_pPrompt;
@@ -90,10 +90,10 @@ public:
 	void AllowNumericInputOnly( bool bOnlyNumeric );
 
 protected:
-	virtual void PerformLayout( int x, int y, int w, int h );
+	void PerformLayout( int x, int y, int w, int h ) override;
 
 	// command buttons
-	virtual void OnCommand(const char *command);
+	void OnCommand(const char *command) override;
 
 private:
 	vgui::Label			*m_pPrompt;

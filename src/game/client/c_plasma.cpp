@@ -47,7 +47,7 @@ public:
 	C_Plasma();
 	~C_Plasma();
 
-	void	AddEntity( void );
+	void	AddEntity( void ) override;
 
 protected:
 	void	Update( void );
@@ -62,8 +62,8 @@ protected:
 //C_BaseEntity
 public:
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual bool	ShouldDraw();
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	bool	ShouldDraw() override;
 
 //From the server
 public:

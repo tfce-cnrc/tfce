@@ -43,7 +43,7 @@ public:
 
 	CParticleEffectBinding&	GetBinding()	{ return m_ParticleEffect; }
 
-	const char *GetEffectName();
+	const char *GetEffectName() override;
 
 	void AddFlags( int iFlags ) { m_Flags |= iFlags; }
 	void RemoveFlags( int iFlags ) { m_Flags &= ~iFlags; }
@@ -60,17 +60,17 @@ public:
 public:
 
 	virtual void				SetParticleCullRadius( float radius );
-	virtual void				NotifyRemove( void );
-	virtual const Vector &		GetSortOrigin();
-	virtual void				NotifyDestroyParticle( Particle* pParticle );
-	virtual void				Update( float flTimeDelta );
+	void				NotifyRemove( void ) override;
+	const Vector &		GetSortOrigin() override;
+	void				NotifyDestroyParticle( Particle* pParticle ) override;
+	void				Update( float flTimeDelta ) override;
 
 	// All Create() functions should call this so the effect deletes itself
 	// when it is removed from the particle manager.
 	void						SetDynamicallyAllocated( bool bDynamic=true );
 
-	virtual bool				ShouldSimulate() const { return m_bSimulate; }
-	virtual void				SetShouldSimulate( bool bSim ) { m_bSimulate = bSim; }
+	bool				ShouldSimulate() const override { return m_bSimulate; }
+	void				SetShouldSimulate( bool bSim ) override { m_bSimulate = bSim; }
 
 	int							AllocateToolParticleEffectId();
 	int							GetToolParticleEffectId() const;
@@ -169,8 +169,8 @@ public:
 
 	static CSmartPtr<CSimpleEmitter>	Create( const char *pDebugName );
 
-	virtual void	SimulateParticles( CParticleSimulateIterator *pIterator );
-	virtual void	RenderParticles( CParticleRenderIterator *pIterator );
+	void	SimulateParticles( CParticleSimulateIterator *pIterator ) override;
+	void	RenderParticles( CParticleRenderIterator *pIterator ) override;
 
 	void			SetNearClip( float nearClipMin, float nearClipMax );
 
@@ -206,8 +206,8 @@ public:
 							CEmberEffect( const char *pDebugName );
 	static CSmartPtr<CEmberEffect>	Create( const char *pDebugName );
 
-	virtual void UpdateVelocity( SimpleParticle *pParticle, float timeDelta );
-	virtual Vector UpdateColor( const SimpleParticle *pParticle );
+	void UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override;
+	Vector UpdateColor( const SimpleParticle *pParticle ) override;
 
 private:
 	CEmberEffect( const CEmberEffect & ); // not defined, not accessible
@@ -224,8 +224,8 @@ public:
 								CFireSmokeEffect( const char *pDebugName );
 	static CSmartPtr<CFireSmokeEffect>	Create( const char *pDebugName );
 
-	virtual void UpdateVelocity( SimpleParticle *pParticle, float timeDelta );
-	virtual float UpdateAlpha( const SimpleParticle *pParticle );
+	void UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override;
+	float UpdateAlpha( const SimpleParticle *pParticle ) override;
 
 protected:
 	VPlane	m_planeClip;
@@ -245,7 +245,7 @@ public:
 							CFireParticle( const char *pDebugName );
 	static CSmartPtr<CFireParticle>	Create( const char *pDebugName );
 	
-	virtual Vector UpdateColor( const SimpleParticle *pParticle );
+	Vector UpdateColor( const SimpleParticle *pParticle ) override;
 
 private:
 	CFireParticle( const CFireParticle & ); // not defined, not accessible

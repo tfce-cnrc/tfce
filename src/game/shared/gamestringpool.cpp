@@ -21,9 +21,9 @@
 //-----------------------------------------------------------------------------
 class CGameStringPool : public CStringPool,	public CBaseGameSystem
 {
-	virtual char const *Name() { return "CGameStringPool"; }
+	char const *Name() override { return "CGameStringPool"; }
 
-	virtual void LevelShutdownPostEntity() 
+	void LevelShutdownPostEntity() override 
 	{
 		Cleanup();
 	}

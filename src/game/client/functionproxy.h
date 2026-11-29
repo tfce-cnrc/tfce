@@ -40,9 +40,9 @@ class CResultProxy : public IMaterialProxy
 public:
 	CResultProxy();
 	virtual ~CResultProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void Release( void ) { delete this; }
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void Release( void ) override { delete this; }
+	IMaterial *GetMaterial() override;
 
 protected:
 	C_BaseEntity *BindArgToEntity( void *pArg );
@@ -61,7 +61,7 @@ class CFunctionProxy : public CResultProxy
 public:
 	CFunctionProxy();
 	virtual ~CFunctionProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
 
 protected:
 	void ComputeResultType( MaterialVarType_t& resultType, int& vecSize );

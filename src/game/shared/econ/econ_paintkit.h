@@ -52,7 +52,7 @@ public:
 	}
 	virtual ~CPaintKitDefinition( void ) {}
 
-	virtual const char* GetDisplayName() const OVERRIDE { return GetDescriptionToken(); }
+	const char* GetDisplayName() const OVERRIDE { return GetDescriptionToken(); }
 
 	const char *GetDescriptionToken( void ) const { return m_msgData.loc_desctoken().c_str(); }
 	bool BHasTeamTextures() const { return m_msgData.has_team_textures(); }

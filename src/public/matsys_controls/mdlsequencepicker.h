@@ -40,9 +40,9 @@ public:
 
 	// overridden frame functions
 	virtual void Activate();
-	virtual void OnClose();
-	virtual void PerformLayout();
-	virtual void OnTick();
+	void OnClose() override;
+	void PerformLayout() override;
+	void OnTick() override;
 
 	char const *GetModelName();
 	char const *GetSequenceName();
@@ -97,11 +97,11 @@ public:
 	CMDLSequencePickerFrame( vgui::Panel *parent, char const *title );
 	virtual ~CMDLSequencePickerFrame();
 
-	virtual void PerformLayout();
+	void PerformLayout() override;
 
 protected:
 
-	virtual void OnTick();
+	void OnTick() override;
 
 	MESSAGE_FUNC( OnOK, "OnOK" );
 	MESSAGE_FUNC( OnCancel, "OnCancel" );

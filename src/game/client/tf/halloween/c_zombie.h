@@ -17,11 +17,11 @@ public:
 
 	C_Zombie();
 
-	virtual bool IsNextBot() { return true; }
+	bool IsNextBot() override { return true; }
 
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const override;
 
-	virtual void BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed ) OVERRIDE;
+	void BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed ) OVERRIDE;
 
 private:
 	C_Zombie( const C_Zombie & );				// not defined, not accessible

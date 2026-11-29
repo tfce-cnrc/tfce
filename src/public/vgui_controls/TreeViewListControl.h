@@ -69,12 +69,12 @@ public:
 public:
 
 	// This is where it recalculates the row infos.
-	virtual void PerformLayout();
+	void PerformLayout() override;
 	
 	// Usually, you'll want to override paint. After calling the base, use GetNumRows() to 
 	// iterate over the data in the tree control and fill in the other columns.
-	virtual void Paint();
-	virtual void PostChildPaint();
+	void Paint() override;
+	void PostChildPaint() override;
 
 	// You can override this to change the way the title bars are drawn.
 	virtual void DrawTitleBars();

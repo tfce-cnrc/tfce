@@ -565,7 +565,7 @@ void CBaseEntityOutput::DeleteAllElements( void )
 
 class CEventsSaveDataOps : public ISaveRestoreOps
 {
-	virtual void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave )
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CEventsSaveDataOps does not support arrays");
 
@@ -582,7 +582,7 @@ class CEventsSaveDataOps : public ISaveRestoreOps
 		}
 	}
 
-	virtual void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore )
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CEventsSaveDataOps does not support arrays");
 
@@ -598,7 +598,7 @@ class CEventsSaveDataOps : public ISaveRestoreOps
 		}
 	}
 
-	virtual bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CEventsSaveDataOps does not support arrays");
 		
@@ -616,13 +616,13 @@ class CEventsSaveDataOps : public ISaveRestoreOps
 		return 1;
 	}
 
-	virtual void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		// Don't no how to. This is okay, since objects of this type
 		// are always born clean before restore, and not reused
 	}
 
-	virtual bool Parse( const SaveRestoreFieldInfo_t &fieldInfo, char const* szValue )
+	bool Parse( const SaveRestoreFieldInfo_t &fieldInfo, char const* szValue ) override
 	{
 		CBaseEntityOutput *ev = (CBaseEntityOutput*)fieldInfo.pField;
 		ev->ParseEventAction( szValue );
@@ -747,7 +747,7 @@ class CEventQueueSaveLoadProxy : public CLogicalEntity
 {
 	DECLARE_CLASS( CEventQueueSaveLoadProxy, CLogicalEntity );
 
-	int Save( ISave &save )
+	int Save( ISave &save ) override
 	{
 		if ( !BaseClass::Save(save) )
 			return 0;
@@ -757,7 +757,7 @@ class CEventQueueSaveLoadProxy : public CLogicalEntity
 	}
 
 
-	int Restore( IRestore &restore )
+	int Restore( IRestore &restore ) override
 	{
 		if ( !BaseClass::Restore(restore) )
 			return 0;
@@ -783,28 +783,28 @@ static short EVENTQUEUE_SAVE_RESTORE_VERSION = 1;
 class CEventQueue_SaveRestoreBlockHandler : public CDefSaveRestoreBlockHandler
 {
 public:
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return "EventQueue";
 	}
 
 	//---------------------------------
 
-	void Save( ISave *pSave )
+	void Save( ISave *pSave ) override
 	{
 		g_EventQueue.Save( *pSave );
 	}
 
 	//---------------------------------
 
-	void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		pSave->WriteShort( &EVENTQUEUE_SAVE_RESTORE_VERSION );
 	}
 
 	//---------------------------------
 
-	void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		// No reason why any future version shouldn't try to retain backward compatability. The default here is to not do so.
 		short version;
@@ -814,7 +814,7 @@ public:
 
 	//---------------------------------
 
-	void Restore( IRestore *pRestore, bool createPlayers )
+	void Restore( IRestore *pRestore, bool createPlayers ) override
 	{
 		if ( m_fDoLoad )
 		{
@@ -1718,7 +1718,7 @@ typedescription_t variant_t::m_SaveMatrix3x4Worldspace[] =
 class CVariantSaveDataOps : public CDefSaveRestoreOps
 {
 	// saves the entire array of variables
-	virtual void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave )
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		variant_t *var = (variant_t*)fieldInfo.pField;
 
@@ -1770,7 +1770,7 @@ class CVariantSaveDataOps : public CDefSaveRestoreOps
 	}
 
 	// restores a single instance of the variable
-	virtual void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore )
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		variant_t *var = (variant_t*)fieldInfo.pField;
 
@@ -1822,7 +1822,7 @@ class CVariantSaveDataOps : public CDefSaveRestoreOps
 	}
 
 
-	virtual bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		// check all the elements of the array (usually only 1)
 		variant_t *var = (variant_t*)fieldInfo.pField;
@@ -1836,7 +1836,7 @@ class CVariantSaveDataOps : public CDefSaveRestoreOps
 		return 1;
 	}
 
-	virtual void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		// Don't no how to. This is okay, since objects of this type
 		// are always born clean before restore, and not reused

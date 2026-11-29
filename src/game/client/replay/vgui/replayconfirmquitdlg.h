@@ -26,10 +26,10 @@ class CReplayConfirmQuitDialog : public CReplayBasePanel
 public:
 	CReplayConfirmQuitDialog( Panel *pParent );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void	OnCommand( const char *pCommand );
-	virtual void	OnKeyCodeTyped( vgui::KeyCode code );
-	virtual void	OnKeyCodePressed( vgui::KeyCode code );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void	OnCommand( const char *pCommand ) override;
+	void	OnKeyCodeTyped( vgui::KeyCode code ) override;
+	void	OnKeyCodePressed( vgui::KeyCode code ) override;
 
 private:
 	vgui::CheckButton			*m_pDontShowAgain;

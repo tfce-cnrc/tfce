@@ -62,10 +62,10 @@ public:
 	CTFMiniGame();
 	
 #ifdef GAME_DLL
-	virtual void Spawn() OVERRIDE;
-	virtual void Precache() OVERRIDE;
-	virtual void FireGameEvent( IGameEvent * event ) OVERRIDE;
-	virtual int UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_ALWAYS ); }
+	void Spawn() OVERRIDE;
+	void Precache() OVERRIDE;
+	void FireGameEvent( IGameEvent * event ) OVERRIDE;
+	int UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_ALWAYS ); }
 
 	void InputScoreTeamRed( inputdata_t &inputdata );
 	void InputScoreTeamBlue( inputdata_t &inputdata );
@@ -129,12 +129,12 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual void Spawn() OVERRIDE;
-	virtual void FireGameEvent( IGameEvent * event ) OVERRIDE;
+	void Spawn() OVERRIDE;
+	void FireGameEvent( IGameEvent * event ) OVERRIDE;
 
-	virtual void TeleportAllPlayers() OVERRIDE;
-	virtual void OnTeleportPlayerToMinigame( CTFPlayer *pPlayer ) OVERRIDE;
-	virtual void ReturnAllPlayers() OVERRIDE;
+	void TeleportAllPlayers() OVERRIDE;
+	void OnTeleportPlayerToMinigame( CTFPlayer *pPlayer ) OVERRIDE;
+	void ReturnAllPlayers() OVERRIDE;
 
 	void InputKartWinAnimationRed( inputdata_t &inputdata );
 	void InputKartWinAnimationBlue( inputdata_t &inputdata );
@@ -145,7 +145,7 @@ public:
 	void InputDisableSpawnBoss( inputdata_t &inputdata );
 
 protected:
-	virtual void InternalHandleInputScore( inputdata_t &inputdata ) OVERRIDE;
+	void InternalHandleInputScore( inputdata_t &inputdata ) OVERRIDE;
 
 private:
 
@@ -168,7 +168,7 @@ public:
 	DECLARE_DATADESC();
 
 	void InputChoosePlatform( inputdata_t &inputdata );
-	virtual void FireGameEvent( IGameEvent * event ) OVERRIDE;
+	void FireGameEvent( IGameEvent * event ) OVERRIDE;
 
 	COutputInt m_OutputSafePlatform;
 	COutputInt m_OutputRemovePlatform;
@@ -190,7 +190,7 @@ public:
 	CTFMiniGame *GetActiveMinigame() const { return m_hActiveMinigame; }
 #ifdef GAME_DLL
 	DECLARE_DATADESC();
-	virtual int UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_ALWAYS ); }
+	int UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_ALWAYS ); }
 
 	void InputReturnFromMinigame( inputdata_t &inputdata );
 	void InputTeleportToMinigame( inputdata_t &inputdata );
@@ -236,8 +236,8 @@ public:
 	CTFHalloweenFortuneTeller();
 	~CTFHalloweenFortuneTeller();
 
-	virtual void Spawn() OVERRIDE;
-	virtual void UpdateOnRemove() OVERRIDE;
+	void Spawn() OVERRIDE;
+	void UpdateOnRemove() OVERRIDE;
 
 #ifdef GAME_DLL
 	void InputEnableFortuneTelling( inputdata_t & );
@@ -247,10 +247,10 @@ public:
 #endif // GAME_DLL
 
 protected:
-	virtual void Precache() OVERRIDE;
+	void Precache() OVERRIDE;
 
 #ifdef GAME_DLL
-	void FireGameEvent( IGameEvent* pEvent );
+	void FireGameEvent( IGameEvent* pEvent ) override;
 	void UpdateFortuneTellerTime();
 	void PauseTimer();
 	void ResetTimer();

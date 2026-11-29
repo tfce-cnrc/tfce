@@ -31,8 +31,8 @@ class CServerNotConnectedToSteamDialog : public vgui::EditablePanel
 public:
 	CServerNotConnectedToSteamDialog( vgui::Panel *pParent, const char *pElementName );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual void	OnCommand( const char *command );
+	void	ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	void	OnCommand( const char *command ) override;
 };
 
 //-----------------------------------------------------------------------------
@@ -45,8 +45,8 @@ class CCheatDetectionDialog : public vgui::EditablePanel
 public:
 	CCheatDetectionDialog( vgui::Panel *pParent, const char *pElementName );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual void	OnCommand( const char *command );
+	void	ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	void	OnCommand( const char *command ) override;
 };
 
 //-----------------------------------------------------------------------------
@@ -59,20 +59,20 @@ public:
 	CCharacterInfoPanel( Panel *parent );
 	virtual ~CCharacterInfoPanel();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout( void );
-	virtual void OnCommand( const char *command );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout( void ) override;
+	void OnCommand( const char *command ) override;
 	virtual void ShowPanel( bool bShow );
-	virtual void OnKeyCodeTyped(vgui::KeyCode code) OVERRIDE;
-	virtual void OnKeyCodePressed(vgui::KeyCode code) OVERRIDE;
-	virtual void OnThink();
+	void OnKeyCodeTyped(vgui::KeyCode code) OVERRIDE;
+	void OnKeyCodePressed(vgui::KeyCode code) OVERRIDE;
+	void OnThink() override;
 
 	void		 OpenLoadoutToClass( int iClassIndex, bool bOpenClassLoadout );
 	void		 OpenLoadoutToArmory( void );
 	void		 OpenToPaintkitPreview( CEconItemView* pItem, bool bFixedItem, bool bFixedPaintkit );
 	void		 SetCheckForRoomOnExit( bool bCheck ) { m_bCheckForRoomOnExit = bCheck; }
 
-	void		 FireGameEvent( IGameEvent *event );
+	void		 FireGameEvent( IGameEvent *event ) override;
 	
 	CArmoryPanel   *GetArmoryPanel( void );
 
@@ -80,32 +80,32 @@ public:
 
 	//---------------------------------------
 	// IEconRootUI
-	virtual IEconRootUI	*OpenEconUI( int iDirectToPage = 0, bool bCheckForInventorySpaceOnExit = false );
-	virtual void		CloseEconUI( void );
-	virtual bool		IsUIPanelVisible( EconBaseUIPanels_t iPanel );
-	virtual void		SetPreventClosure( bool bPrevent ) OVERRIDE;
+	IEconRootUI	*OpenEconUI( int iDirectToPage = 0, bool bCheckForInventorySpaceOnExit = false ) override;
+	void		CloseEconUI( void ) override;
+	bool		IsUIPanelVisible( EconBaseUIPanels_t iPanel ) override;
+	void		SetPreventClosure( bool bPrevent ) OVERRIDE;
 
 	// Sub panel access.
 	// These are panels that are parented to the root EconUI.
 
 	// Gamestats access
-	virtual void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = NULL );
-	virtual void		SetExperimentValue( uint64 experimentValue );
+	void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = NULL ) override;
+	void		SetExperimentValue( uint64 experimentValue ) override;
 
 	// Open separate economy panels (they're not parented to the root EconUI)
 	// This is here so that games can customize the implementation of these panels.
 
 	// When the root UI is closed, send an "EconUIClosed" message to pListener.
-	virtual void		AddPanelCloseListener( vgui::Panel *pListener );
+	void		AddPanelCloseListener( vgui::Panel *pListener ) override;
 
 	// The panel at which we want back to actually close the UI - defaults to the root panel - a negative value can be passed in for class loadout panels
-	virtual void		SetClosePanel( int iPanel );
+	void		SetClosePanel( int iPanel ) override;
 
 	// Call this to set which team the class loadout should display
-	virtual void		SetDefaultTeam( int iTeam );
+	void		SetDefaultTeam( int iTeam ) override;
 
 private:
-	void Close();
+	void Close() override;
 	void NotifyListenersOfCloseEvent();
 
 	vgui::Panel					*m_pNotificationsPresentPanel;

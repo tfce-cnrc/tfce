@@ -11,8 +11,8 @@ public:
 	C_CurrencyPack();
 	~C_CurrencyPack();
 
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void ClientThink();
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void ClientThink() override;
 
 private:
 

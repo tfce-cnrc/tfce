@@ -11,13 +11,13 @@
 class CHeadlessHatmanAttack : public Action< CHeadlessHatman >
 {
 public:
-	virtual ActionResult< CHeadlessHatman >	OnStart( CHeadlessHatman *me, Action< CHeadlessHatman > *priorAction );
-	virtual ActionResult< CHeadlessHatman >	Update( CHeadlessHatman *me, float interval );
+	ActionResult< CHeadlessHatman >	OnStart( CHeadlessHatman *me, Action< CHeadlessHatman > *priorAction ) override;
+	ActionResult< CHeadlessHatman >	Update( CHeadlessHatman *me, float interval ) override;
 
-	virtual EventDesiredResult< CHeadlessHatman > OnStuck( CHeadlessHatman *me );
-	virtual EventDesiredResult< CHeadlessHatman > OnContact( CHeadlessHatman *me, CBaseEntity *other, CGameTrace *result = NULL );
+	EventDesiredResult< CHeadlessHatman > OnStuck( CHeadlessHatman *me ) override;
+	EventDesiredResult< CHeadlessHatman > OnContact( CHeadlessHatman *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
 
-	virtual const char *GetName( void ) const	{ return "Attack"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Attack"; }		// return name of this action
 
 private:
 	PathFollower m_path;

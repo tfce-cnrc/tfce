@@ -201,7 +201,7 @@ public:
 	CAI_AllySpeechManager();
 	~CAI_AllySpeechManager();
 	
-	void Spawn();
+	void Spawn() override;
 
 	void AddCustomConcept( const ConceptInfo_t &conceptInfo );
 	ConceptCategoryInfo_t *GetConceptCategoryInfo( ConceptCategory_t category );
@@ -261,51 +261,51 @@ class CAI_PlayerAlly : public CAI_BaseActor
 public:
 	//---------------------------------
 
-	int			ObjectCaps( void ) { return UsableNPCObjectCaps(BaseClass::ObjectCaps()); }
+	int			ObjectCaps( void ) override { return UsableNPCObjectCaps(BaseClass::ObjectCaps()); }
 	void		TalkInit( void );				
 
 	//---------------------------------
 	// Behavior
 	//---------------------------------
-	void		GatherConditions( void );
-	void		GatherEnemyConditions( CBaseEntity *pEnemy );
-	void		OnStateChange( NPC_STATE OldState, NPC_STATE NewState );
-	void		PrescheduleThink( void );
-	int			SelectSchedule( void );
+	void		GatherConditions( void ) override;
+	void		GatherEnemyConditions( CBaseEntity *pEnemy ) override;
+	void		OnStateChange( NPC_STATE OldState, NPC_STATE NewState ) override;
+	void		PrescheduleThink( void ) override;
+	int			SelectSchedule( void ) override;
 	int			SelectNonCombatSpeech( AISpeechSelection_t *pSelection );
 	virtual int	SelectNonCombatSpeechSchedule();
-	int			TranslateSchedule( int scheduleType );
-	void		OnStartSchedule( int scheduleType );
-	void		StartTask( const Task_t *pTask );
-	void		RunTask( const Task_t *pTask );
-	void		TaskFail( AI_TaskFailureCode_t );
+	int			TranslateSchedule( int scheduleType ) override;
+	void		OnStartSchedule( int scheduleType ) override;
+	void		StartTask( const Task_t *pTask ) override;
+	void		RunTask( const Task_t *pTask ) override;
+	void		TaskFail( AI_TaskFailureCode_t ) override;
 	void		TaskFail( const char *pszGeneralFailText )	{ BaseClass::TaskFail( pszGeneralFailText ); }
 	void		ClearTransientConditions();
-	void		Touch(	CBaseEntity *pOther );
+	void		Touch(	CBaseEntity *pOther ) override;
 
 	//---------------------------------
 	// Combat
 	//---------------------------------
-	void		OnKilledNPC( CBaseCombatCharacter *pKilled );
+	void		OnKilledNPC( CBaseCombatCharacter *pKilled ) override;
 
 	//---------------------------------
 	// Damage handling
 	//---------------------------------
-	void		TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
-	int			OnTakeDamage_Alive( const CTakeDamageInfo &info );
-	int			TakeHealth( float flHealth, int bitsDamageType );
-	void		Event_Killed( const CTakeDamageInfo &info );
-	bool		CreateVPhysics();
+	void		TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
+	int			OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
+	int			TakeHealth( float flHealth, int bitsDamageType ) override;
+	void		Event_Killed( const CTakeDamageInfo &info ) override;
+	bool		CreateVPhysics() override;
 
 	//---------------------------------
 
-	virtual void PainSound( const CTakeDamageInfo &info );
+	void PainSound( const CTakeDamageInfo &info ) override;
 
 	//---------------------------------
 	// Speech & Acting
 	//---------------------------------
-	CBaseEntity	*EyeLookTarget( void );		// Override to look at talk target
-	CBaseEntity	*FindNamedEntity( const char *pszName, IEntityFindFilter *pFilter = NULL );
+	CBaseEntity	*EyeLookTarget( void ) override;		// Override to look at talk target
+	CBaseEntity	*FindNamedEntity( const char *pszName, IEntityFindFilter *pFilter = NULL ) override;
 
 	CBaseEntity *FindSpeechTarget( int flags );
 	virtual bool IsValidSpeechTarget( int flags, CBaseEntity *pEntity );
@@ -340,8 +340,8 @@ public:
 
 	//---------------------------------
 	
-	bool		CanPlaySentence( bool fDisregardState );
-	int			PlayScriptedSentence( const char *pszSentence, float delay, float volume, soundlevel_t soundlevel, bool bConcurrent, CBaseEntity *pListener );
+	bool		CanPlaySentence( bool fDisregardState ) override;
+	int			PlayScriptedSentence( const char *pszSentence, float delay, float volume, soundlevel_t soundlevel, bool bConcurrent, CBaseEntity *pListener ) override;
 
 	//---------------------------------
 	
@@ -360,7 +360,7 @@ public:
 	bool		ShouldSpeakRandom( AIConcept_t concept, int iChance );
 	bool		IsAllowedToSpeak( AIConcept_t concept, bool bRespondingToPlayer = false );
 	virtual bool SpeakIfAllowed( AIConcept_t concept, const char *modifiers = NULL, bool bRespondingToPlayer = false, char *pszOutResponseChosen = NULL, size_t bufsize = 0 );
-	void		ModifyOrAppendCriteria( AI_CriteriaSet& set );
+	void		ModifyOrAppendCriteria( AI_CriteriaSet& set ) override;
 
 	//---------------------------------
 	
@@ -368,18 +368,18 @@ public:
 
 	//---------------------------------
 	// NPC Event Response System
-	virtual bool CanRespondToEvent( const char *ResponseConcept );
-	virtual bool RespondedTo( const char *ResponseConcept, bool bForce, bool bCancelScene );
+	bool CanRespondToEvent( const char *ResponseConcept ) override;
+	bool RespondedTo( const char *ResponseConcept, bool bForce, bool bCancelScene ) override;
 
 	//---------------------------------
 
-	void		OnSpokeConcept( AIConcept_t concept, AI_Response *response );
-	void		OnStartSpeaking();
+	void		OnSpokeConcept( AIConcept_t concept, AI_Response *response ) override;
+	void		OnStartSpeaking() override;
 
 	// Inputs
 	virtual void InputIdleRespond( inputdata_t &inputdata ) {};
 	void InputSpeakResponseConcept( inputdata_t &inputdata );
-	virtual bool SpeakMapmakerInterruptConcept( string_t iszConcept );
+	bool SpeakMapmakerInterruptConcept( string_t iszConcept ) override;
 
 	void			DisplayDeathMessage( void );
 	virtual const char		*GetDeathMessageText( void ) { return "GAMEOVER_ALLY"; }

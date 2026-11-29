@@ -27,8 +27,8 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
 
-	virtual void	Spawn( void );
-	virtual void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 
 protected:
 
@@ -53,7 +53,7 @@ public:
 	CNetworkVar( int, m_nType );		// Type of steam (normal, heatwave)
 	CNetworkVar( float, m_flRollSpeed );
 
-	virtual void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 };
 
 #endif // STEAMJET_H

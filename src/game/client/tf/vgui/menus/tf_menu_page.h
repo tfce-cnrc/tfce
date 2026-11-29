@@ -35,18 +35,18 @@ public:
 	// Shows the page with the named tab in front
 	void			ShowPageAtTab( vgui::Panel *pTab );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	PerformLayout() OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
-	virtual void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
-	virtual void	OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
-	virtual void	OnClose() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	PerformLayout() OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
+	void	OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
+	void	OnClose() OVERRIDE;
 
-	virtual void	FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
+	void	FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
 
 protected:
 	// Tells every tab ("PageCancel") that its changes are being discarded
-	virtual void	OnCancel() OVERRIDE;
+	void	OnCancel() OVERRIDE;
 
 	virtual const char *GetResFile() const = 0;
 

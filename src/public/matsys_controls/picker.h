@@ -74,7 +74,7 @@ public:
 	void SetStringList( const PickerList_t &list ); 
 
 	// Purpose: 
-	virtual void OnKeyCodePressed( vgui::KeyCode code );
+	void OnKeyCodePressed( vgui::KeyCode code ) override;
 
 	// Returns the selected string
 	PickerChoiceType_t GetSelectionType() const;
@@ -113,7 +113,7 @@ public:
 	~CPickerFrame();
 
 	// Inherited from Frame
-	virtual void OnCommand( const char *pCommand );
+	void OnCommand( const char *pCommand ) override;
 
 	// Purpose: Activate the dialog
 	// The message "Picked" will be sent if something is picked.

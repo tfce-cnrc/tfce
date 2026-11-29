@@ -39,13 +39,13 @@ public:
 	bool Init( KeyValues* pInitData );
 
 	// initialization from build-mode dialog style .res files
-	virtual void ApplySettings(KeyValues *inResourceData);
+	void ApplySettings(KeyValues *inResourceData) override;
 
-	virtual void Paint( void );
-	virtual void PaintBackground( void ) {}
+	void Paint( void ) override;
+	void PaintBackground( void ) override {}
 
-	virtual void OnCursorEntered();
-	virtual void OnCursorExited();
+	void OnCursorEntered() override;
+	void OnCursorExited() override;
 
 	// Setup for panels that aren't created by the commander overlay factory (i.e. aren't parsed from a keyvalues file)
 	virtual void SetImage( BitmapImage *pImage );

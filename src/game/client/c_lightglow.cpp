@@ -16,7 +16,7 @@ class C_LightGlowOverlay : public CGlowOverlay
 {
 public:
 
-	virtual void CalcSpriteColorAndSize( float flDot, CGlowSprite *pSprite, float *flHorzSize, float *flVertSize, Vector *vColor )
+	void CalcSpriteColorAndSize( float flDot, CGlowSprite *pSprite, float *flHorzSize, float *flVertSize, Vector *vColor ) override
 	{
 		*flHorzSize = pSprite->m_flHorzSize;
 		*flVertSize = pSprite->m_flVertSize;
@@ -87,9 +87,9 @@ public:
 // C_BaseEntity overrides.
 public:
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	Simulate( void );
-	virtual void	ClientThink( void );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	Simulate( void ) override;
+	void	ClientThink( void ) override;
 
 public:
 	

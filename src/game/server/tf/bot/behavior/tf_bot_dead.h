@@ -11,10 +11,10 @@
 class CTFBotDead : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "Dead"; };
+	const char *GetName( void ) const override	{ return "Dead"; };
 
 private:
 	IntervalTimer m_deadTimer;

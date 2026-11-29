@@ -26,14 +26,14 @@ public:
 
 	virtual void DrawDebugGeometryOverlays();
 
-	virtual void Spawn() OVERRIDE;
+	void Spawn() OVERRIDE;
 
 	static int GetDismountCount();
 	static CInfoLadderDismount* GetDismount( int index );
 	static CUtlVector< CInfoLadderDismount* >	s_Dismounts;
 
 #ifdef GAME_DLL
-	virtual int UpdateTransmitState();
+	int UpdateTransmitState() override;
 #endif
 };
 
@@ -56,7 +56,7 @@ public:
 	CFuncLadder();
 	~CFuncLadder();
 
-	virtual void Spawn();
+	void Spawn() override;
 
 	virtual void DrawDebugGeometryOverlays(void);
 
@@ -77,7 +77,7 @@ public:
 	void	PlayerGotOn( CBasePlayer *pPlayer );
 	void	PlayerGotOff( CBasePlayer *pPlayer );
 
-	virtual void Activate();
+	void Activate() override;
 
 	bool	DontGetOnLadder( void ) const;
 
@@ -113,7 +113,7 @@ private:
 	COutputEvent	m_OnPlayerGotOnLadder;
 	COutputEvent	m_OnPlayerGotOffLadder;
 
-	virtual int UpdateTransmitState();
+	int UpdateTransmitState() override;
 #endif
 };
 

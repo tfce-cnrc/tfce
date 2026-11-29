@@ -30,7 +30,7 @@ public:
 					C_TEBeamSpline( void );
 	virtual			~C_TEBeamSpline( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector			m_vecPoints[ MAX_SPLINE_POINTS ];

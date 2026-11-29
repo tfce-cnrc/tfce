@@ -29,7 +29,7 @@ public:
 					C_TEBeamFollow( void );
 	virtual			~C_TEBeamFollow( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 	
 public:
 

@@ -36,19 +36,19 @@ public:
 	// should this panel be drawn this frame?
 	virtual bool	ShouldDraw( void ) { return true;}
 
-	virtual void	PaintBackground( void );
+	void	PaintBackground( void ) override;
 
 	virtual	void	SetTexture( const char *texname, bool tiled = false );
 
 	virtual void	SetReflectMouse( bool reflect );
 	// If reflect mouse is true, then pass these up to parent
-	virtual void	OnCursorMoved(int x,int y);
-	virtual void	OnMousePressed(vgui::MouseCode code);
-	virtual void	OnMouseDoublePressed(vgui::MouseCode code);
-	virtual void	OnMouseReleased(vgui::MouseCode code);
-	virtual void	OnMouseWheeled(int delta);
+	void	OnCursorMoved(int x,int y) override;
+	void	OnMousePressed(vgui::MouseCode code) override;
+	void	OnMouseDoublePressed(vgui::MouseCode code) override;
+	void	OnMouseReleased(vgui::MouseCode code) override;
+	void	OnMouseWheeled(int delta) override;
 
-	virtual void	OnTick( void );
+	void	OnTick( void ) override;
 
 protected:
 	bool			m_bTexturedBackground;
@@ -68,7 +68,7 @@ class CHudLabel : public vgui::Label
 	typedef vgui::Label BaseClass;
 public:
 	CHudLabel( vgui::Panel *parent, const char *panelName, const char *text );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	
 	// Selection highlight
 	void	SetSelected( bool bSelected );

@@ -25,10 +25,10 @@ class CLogicAuto : public CBaseEntity
 public:
 	DECLARE_CLASS( CLogicAuto, CBaseEntity );
 
-	void Activate(void);
-	void Think(void);
+	void Activate(void) override;
+	void Think(void) override;
 
-	int ObjectCaps(void) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	int ObjectCaps(void) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 
 	DECLARE_DATADESC();
 

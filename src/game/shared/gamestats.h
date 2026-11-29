@@ -365,18 +365,18 @@ public:
 	typedef CAutoGameSystemPerFrame BaseClass;
 
 	// IGameSystem overloads
-	virtual bool Init();
-	virtual void Shutdown();
+	bool Init() override;
+	void Shutdown() override;
 
 	// Level init, shutdown
-	virtual void LevelInitPreEntity();
-	virtual void LevelShutdownPreEntity();
-	virtual void LevelShutdownPreClearSteamAPIContext();
+	void LevelInitPreEntity() override;
+	void LevelShutdownPreEntity() override;
+	void LevelShutdownPreClearSteamAPIContext() override;
 	virtual void LevelShutdown();
 	// Called during game save
-	virtual void OnSave();
+	void OnSave() override;
 	// Called during game restore, after the local player has connected and entities have been fully restored
-	virtual void OnRestore();
+	void OnRestore() override;
 
 	virtual void FrameUpdatePostEntityThink();
 

@@ -21,7 +21,7 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
 	enum TaskType
 	{
@@ -35,8 +35,8 @@ public:
 	CBaseEntity *GetTaskEntity( void );
 	float GetTaskValue( void ) const;
 
-	void InputEnable( inputdata_t &inputdata );
-	void InputDisable( inputdata_t &inputdata );
+	void InputEnable( inputdata_t &inputdata ) override;
+	void InputDisable( inputdata_t &inputdata ) override;
 	bool IsEnabled( void ) const { return !m_isDisabled; }
 
 protected:

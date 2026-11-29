@@ -31,14 +31,14 @@ public:
 	virtual ~CPopulationManager();
 
 	// CPointEntity
-	virtual void Spawn( void );				// entity spawn
+	void Spawn( void ) override;				// entity spawn
 
 	// CGameEventListener
-	virtual void FireGameEvent( IGameEvent *gameEvent );
+	void FireGameEvent( IGameEvent *gameEvent ) override;
 
 	virtual void Reset( void );
 	virtual bool Initialize( void );
-	virtual void Precache( void );
+	void Precache( void ) override;
 
 	const char *GetPopulationFilename( void );
 	const char *GetPopulationFilenameShort( void );

@@ -1975,24 +1975,24 @@ public:
 		Assert( m_pEconItemDefinition );
 	}
 
-	virtual const GameItemDefinition_t *GetItemDefinition() const { return assert_cast<const GameItemDefinition_t *>( m_pEconItemDefinition ); }
+	const GameItemDefinition_t *GetItemDefinition() const override { return assert_cast<const GameItemDefinition_t *>( m_pEconItemDefinition ); }
 
-	virtual itemid_t		GetID() const { return INVALID_ITEM_ID; }
-	virtual uint32			GetAccountID() const { return 0; }
-	virtual style_index_t	GetStyle() const { return INVALID_STYLE_INDEX; }
-	virtual uint8			GetFlags() const { return 0; }
-	virtual eEconItemOrigin GetOrigin() const { return kEconItemOrigin_Invalid; }
-	virtual int				GetQuantity() const { return 1; }
-	virtual uint32			GetItemLevel() const { return 0; }
-	virtual bool			GetInUse() const { return false; }
+	itemid_t		GetID() const override { return INVALID_ITEM_ID; }
+	uint32			GetAccountID() const override { return 0; }
+	style_index_t	GetStyle() const override { return INVALID_STYLE_INDEX; }
+	uint8			GetFlags() const override { return 0; }
+	eEconItemOrigin GetOrigin() const override { return kEconItemOrigin_Invalid; }
+	int				GetQuantity() const override { return 1; }
+	uint32			GetItemLevel() const override { return 0; }
+	bool			GetInUse() const override { return false; }
 
-	virtual const char	   *GetCustomName() const { return NULL; }
-	virtual const char	   *GetCustomDesc() const { return NULL; }
+	const char	   *GetCustomName() const override { return NULL; }
+	const char	   *GetCustomDesc() const override { return NULL; }
 
 	// IEconItemInterface attribute iteration interface. This is not meant to be used for
 	// attribute lookup! This is meant for anything that requires iterating over the full
 	// attribute list.
-	virtual void IterateAttributes( class IEconItemAttributeIterator *pIterator ) const OVERRIDE
+	void IterateAttributes( class IEconItemAttributeIterator *pIterator ) const OVERRIDE
 	{
 		Assert( pIterator );
 
@@ -2026,26 +2026,26 @@ public:
 		Assert( m_pItem );
 	}
 
-	virtual const GameItemDefinition_t *GetItemDefinition() const { return m_pItem->GetItemDefinition(); }
+	const GameItemDefinition_t *GetItemDefinition() const override { return m_pItem->GetItemDefinition(); }
 
-	virtual itemid_t		GetID() const { return m_pItem->GetID(); }
-	virtual uint32			GetAccountID() const { return 0; }
-	virtual style_index_t	GetStyle() const { return INVALID_STYLE_INDEX; }
-	virtual uint8			GetFlags() const { return 0; }
-	virtual eEconItemOrigin GetOrigin() const { return kEconItemOrigin_Invalid; }
-	virtual int				GetQuantity() const { return 1; }
-	virtual uint32			GetItemLevel() const { return 0; }
-	virtual bool			GetInUse() const { return false; }
+	itemid_t		GetID() const override { return m_pItem->GetID(); }
+	uint32			GetAccountID() const override { return 0; }
+	style_index_t	GetStyle() const override { return INVALID_STYLE_INDEX; }
+	uint8			GetFlags() const override { return 0; }
+	eEconItemOrigin GetOrigin() const override { return kEconItemOrigin_Invalid; }
+	int				GetQuantity() const override { return 1; }
+	uint32			GetItemLevel() const override { return 0; }
+	bool			GetInUse() const override { return false; }
 
-	virtual const char	   *GetCustomName() const { return NULL; }
-	virtual const char	   *GetCustomDesc() const { return NULL; }
+	const char	   *GetCustomName() const override { return NULL; }
+	const char	   *GetCustomDesc() const override { return NULL; }
 
-	virtual IMaterial	   *GetMaterialOverride( int iTeam ) OVERRIDE { return m_pItem->GetMaterialOverride( iTeam ); }
+	IMaterial	   *GetMaterialOverride( int iTeam ) OVERRIDE { return m_pItem->GetMaterialOverride( iTeam ); }
 
 	// IEconItemInterface attribute iteration interface. This is not meant to be used for
 	// attribute lookup! This is meant for anything that requires iterating over the full
 	// attribute list.
-	virtual void IterateAttributes( class IEconItemAttributeIterator *pIterator ) const OVERRIDE
+	void IterateAttributes( class IEconItemAttributeIterator *pIterator ) const OVERRIDE
 	{
 		Assert( pIterator );
 
@@ -2068,7 +2068,7 @@ private:
 			: m_pIterator( pIterator )
 		{}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) OVERRIDE
 		{
 			if( pAttrDef->CanAffectMarketName() )
 			{
@@ -2078,7 +2078,7 @@ private:
 			return true;
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, float value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, float value ) OVERRIDE
 		{
 			if( pAttrDef->CanAffectMarketName() )
 			{
@@ -2088,7 +2088,7 @@ private:
 			return true;
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const uint64& value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const uint64& value ) OVERRIDE
 		{
 			if( pAttrDef->CanAffectMarketName() )
 			{
@@ -2098,7 +2098,7 @@ private:
 			return true;
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_String& value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_String& value ) OVERRIDE
 		{
 			if( pAttrDef->CanAffectMarketName() )
 			{
@@ -2108,7 +2108,7 @@ private:
 			return true;
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_DynamicRecipeComponent& value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_DynamicRecipeComponent& value ) OVERRIDE
 		{
 			if( pAttrDef->CanAffectMarketName() )
 			{
@@ -2118,7 +2118,7 @@ private:
 			return true;
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_ItemSlotCriteria& value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_ItemSlotCriteria& value ) OVERRIDE
 		{
 			if( pAttrDef->CanAffectMarketName() )
 			{
@@ -2128,7 +2128,7 @@ private:
 			return true;
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_WorldItemPlacement& value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_WorldItemPlacement& value ) OVERRIDE
 		{
 			if ( pAttrDef->CanAffectMarketName() )
 			{

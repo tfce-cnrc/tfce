@@ -18,19 +18,19 @@ public:
 	CTFTankBoss();
 	virtual ~CTFTankBoss();
 
-	virtual void Precache( void );
-	virtual void Spawn( void );
+	void Precache( void ) override;
+	void Spawn( void ) override;
 	virtual void SetSkin( int nSkin ) { if ( m_body ) m_body->SetSkin( nSkin ); }
 
-	virtual void UpdateOnRemove( void );
+	void UpdateOnRemove( void ) override;
 
-	virtual void UpdateCollisionBounds( void );
+	void UpdateCollisionBounds( void ) override;
 
-	virtual CTFTankBossBody *GetBodyInterface( void ) const { return m_body; }
+	CTFTankBossBody *GetBodyInterface( void ) const override { return m_body; }
 
-	virtual int OnTakeDamage_Alive( const CTakeDamageInfo &rawInfo );
+	int OnTakeDamage_Alive( const CTakeDamageInfo &rawInfo ) override;
 
-	virtual void Event_Killed( const CTakeDamageInfo &info );
+	void Event_Killed( const CTakeDamageInfo &info ) override;
 
 	void TankBossThink( void );
 
@@ -41,7 +41,7 @@ public:
 
 	void SetWaveSpawnPopulator( CWaveSpawnPopulator *pWave ){ m_pWaveSpawnPopulator = pWave; }
 
-	virtual int GetCurrencyValue( void );
+	int GetCurrencyValue( void ) override;
 
 	// Input handlers
 	void InputDestroyIfAtCapturePoint( inputdata_t &inputdata );
@@ -53,7 +53,7 @@ public:
 	void		SetClassIconName( string_t iszClassIcon ) { m_iszClassIcon = iszClassIcon; }
 
 protected:
-	virtual void ModifyDamage( CTakeDamageInfo *info ) const;
+	void ModifyDamage( CTakeDamageInfo *info ) const override;
 
 private:
 

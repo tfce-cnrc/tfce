@@ -29,14 +29,14 @@ class C_EnvScreenOverlay : public C_BaseEntity
 public:
 	DECLARE_CLIENTCLASS();
 
-	void	PreDataUpdate( DataUpdateType_t updateType );
-	void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PreDataUpdate( DataUpdateType_t updateType ) override;
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 	void	HandleOverlaySwitch( void );
 	void	StartOverlays( void );
 	void	StopOverlays( void );
 	void	StartCurrentOverlay( void );
-	void	ClientThink( void );
+	void	ClientThink( void ) override;
 
 protected:
 	char	m_iszOverlayNames[ MAX_SCREEN_OVERLAYS ][255];
@@ -203,7 +203,7 @@ class C_EnvScreenEffect : public C_BaseEntity
 public:
 	DECLARE_CLIENTCLASS();
 
-	virtual void ReceiveMessage( int classID, bf_read &msg );
+	void ReceiveMessage( int classID, bf_read &msg ) override;
 
 private:
 	float	m_flDuration;

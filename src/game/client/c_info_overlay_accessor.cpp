@@ -23,7 +23,7 @@ public:
 
 	C_InfoOverlayAccessor();
 
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 
 private:
 

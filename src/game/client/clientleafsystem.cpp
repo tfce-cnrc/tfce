@@ -62,87 +62,87 @@ static void CallComputeFXBlend( IClientRenderable *&pRenderable )
 class CClientLeafSystem : public IClientLeafSystem, public ISpatialLeafEnumerator
 {
 public:
-	virtual char const *Name() { return "CClientLeafSystem"; }
+	char const *Name() override { return "CClientLeafSystem"; }
 
 	// constructor, destructor
 	CClientLeafSystem();
 	virtual ~CClientLeafSystem();
 
 	// Methods of IClientSystem
-	bool Init() { return true; }
-	void PostInit() {}
-	void Shutdown() {}
+	bool Init() override { return true; }
+	void PostInit() override {}
+	void Shutdown() override {}
 
-	virtual bool IsPerFrame() { return true; }
+	bool IsPerFrame() override { return true; }
 
-	void PreRender();
-	void PostRender() { }
-	void Update( float frametime ) { }
+	void PreRender() override;
+	void PostRender() override { }
+	void Update( float frametime ) override { }
 
-	void LevelInitPreEntity();
-	void LevelInitPostEntity() {}
-	void LevelShutdownPreEntity();
-	void LevelShutdownPostEntity();
+	void LevelInitPreEntity() override;
+	void LevelInitPostEntity() override {}
+	void LevelShutdownPreEntity() override;
+	void LevelShutdownPostEntity() override;
 
-	virtual void OnSave() {}
-	virtual void OnRestore() {}
-	virtual void SafeRemoveIfDesired() {}
+	void OnSave() override {}
+	void OnRestore() override {}
+	void SafeRemoveIfDesired() override {}
 
 // Methods of IClientLeafSystem
 public:
 	
-	virtual void AddRenderable( IClientRenderable* pRenderable, RenderGroup_t group );
-	virtual bool IsRenderableInPVS( IClientRenderable *pRenderable );
-	virtual void CreateRenderableHandle( IClientRenderable* pRenderable, bool bIsStaticProp );
-	virtual void RemoveRenderable( ClientRenderHandle_t handle );
+	void AddRenderable( IClientRenderable* pRenderable, RenderGroup_t group ) override;
+	bool IsRenderableInPVS( IClientRenderable *pRenderable ) override;
+	void CreateRenderableHandle( IClientRenderable* pRenderable, bool bIsStaticProp ) override;
+	void RemoveRenderable( ClientRenderHandle_t handle ) override;
 
 
-	virtual void SetSubSystemDataInLeaf( int leaf, int nSubSystemIdx, CClientLeafSubSystemData *pData );
-	virtual CClientLeafSubSystemData *GetSubSystemDataInLeaf( int leaf, int nSubSystemIdx );
+	void SetSubSystemDataInLeaf( int leaf, int nSubSystemIdx, CClientLeafSubSystemData *pData ) override;
+	CClientLeafSubSystemData *GetSubSystemDataInLeaf( int leaf, int nSubSystemIdx ) override;
 
 	// FIXME: There's an incestuous relationship between DetailObjectSystem
 	// and the ClientLeafSystem. Maybe they should be the same system?
-	virtual void GetDetailObjectsInLeaf( int leaf, int& firstDetailObject, int& detailObjectCount );
- 	virtual void SetDetailObjectsInLeaf( int leaf, int firstDetailObject, int detailObjectCount );
-	virtual void DrawDetailObjectsInLeaf( int leaf, int frameNumber, int& nFirstDetailObject, int& nDetailObjectCount );
-	virtual bool ShouldDrawDetailObjectsInLeaf( int leaf, int frameNumber );
-	virtual void RenderableChanged( ClientRenderHandle_t handle );
-	virtual void SetRenderGroup( ClientRenderHandle_t handle, RenderGroup_t group );
-	virtual void ComputeTranslucentRenderLeaf( int count, const LeafIndex_t *pLeafList, const LeafFogVolume_t *pLeafFogVolumeList, int frameNumber, int viewID );
-	virtual void CollateViewModelRenderables( CUtlVector< IClientRenderable * >& opaque, CUtlVector< IClientRenderable * >& translucent );
-	virtual void BuildRenderablesList( const SetupRenderInfo_t &info );
+	void GetDetailObjectsInLeaf( int leaf, int& firstDetailObject, int& detailObjectCount ) override;
+ 	void SetDetailObjectsInLeaf( int leaf, int firstDetailObject, int detailObjectCount ) override;
+	void DrawDetailObjectsInLeaf( int leaf, int frameNumber, int& nFirstDetailObject, int& nDetailObjectCount ) override;
+	bool ShouldDrawDetailObjectsInLeaf( int leaf, int frameNumber ) override;
+	void RenderableChanged( ClientRenderHandle_t handle ) override;
+	void SetRenderGroup( ClientRenderHandle_t handle, RenderGroup_t group ) override;
+	void ComputeTranslucentRenderLeaf( int count, const LeafIndex_t *pLeafList, const LeafFogVolume_t *pLeafFogVolumeList, int frameNumber, int viewID ) override;
+	void CollateViewModelRenderables( CUtlVector< IClientRenderable * >& opaque, CUtlVector< IClientRenderable * >& translucent ) override;
+	void BuildRenderablesList( const SetupRenderInfo_t &info ) override;
 			void CollateRenderablesInLeaf( int leaf, int worldListLeafIndex, const SetupRenderInfo_t &info );
-	virtual void DrawStaticProps( bool enable );
-	virtual void DrawSmallEntities( bool enable );
-	virtual void EnableAlternateSorting( ClientRenderHandle_t handle, bool bEnable );
+	void DrawStaticProps( bool enable ) override;
+	void DrawSmallEntities( bool enable ) override;
+	void EnableAlternateSorting( ClientRenderHandle_t handle, bool bEnable ) override;
 
 	// Adds a renderable to a set of leaves
-	virtual void AddRenderableToLeaves( ClientRenderHandle_t handle, int nLeafCount, unsigned short *pLeaves );
+	void AddRenderableToLeaves( ClientRenderHandle_t handle, int nLeafCount, unsigned short *pLeaves ) override;
 
 	// The following methods are related to shadows...
-	virtual ClientLeafShadowHandle_t AddShadow( ClientShadowHandle_t userId, unsigned short flags );
-	virtual void RemoveShadow( ClientLeafShadowHandle_t h );
+	ClientLeafShadowHandle_t AddShadow( ClientShadowHandle_t userId, unsigned short flags ) override;
+	void RemoveShadow( ClientLeafShadowHandle_t h ) override;
 
-	virtual void ProjectShadow( ClientLeafShadowHandle_t handle, int nLeafCount, const int *pLeafList );
-	virtual void ProjectFlashlight( ClientLeafShadowHandle_t handle, int nLeafCount, const int *pLeafList );
+	void ProjectShadow( ClientLeafShadowHandle_t handle, int nLeafCount, const int *pLeafList ) override;
+	void ProjectFlashlight( ClientLeafShadowHandle_t handle, int nLeafCount, const int *pLeafList ) override;
 
 	// Find all shadow casters in a set of leaves
-	virtual void EnumerateShadowsInLeaves( int leafCount, LeafIndex_t* pLeaves, IClientLeafShadowEnum* pEnum );
+	void EnumerateShadowsInLeaves( int leafCount, LeafIndex_t* pLeaves, IClientLeafShadowEnum* pEnum ) override;
 
 	// methods of ISpatialLeafEnumerator
 public:
 
-	bool EnumerateLeaf( int leaf, intp context );
+	bool EnumerateLeaf( int leaf, intp context ) override;
 
 	// Adds a shadow to a leaf
 	void AddShadowToLeaf( int leaf, ClientLeafShadowHandle_t handle );
 
 	// Fill in a list of the leaves this renderable is in.
 	// Returns -1 if the handle is invalid.
-	int GetRenderableLeaves( ClientRenderHandle_t handle, int leaves[128] );
+	int GetRenderableLeaves( ClientRenderHandle_t handle, int leaves[128] ) override;
 
 	// Get leaves this renderable is in
-	virtual bool GetRenderableLeaf ( ClientRenderHandle_t handle, int* pOutLeaf, const int* pInIterator = 0, int* pOutIterator = 0 );
+	bool GetRenderableLeaf ( ClientRenderHandle_t handle, int* pOutLeaf, const int* pInIterator = 0, int* pOutIterator = 0 ) override;
 
 	// Singleton instance...
 	static CClientLeafSystem s_ClientLeafSystem;
@@ -176,7 +176,7 @@ private:
 
 	// Used to change renderables from translucent to opaque
 	// Only really used by the static prop fading...
-	void ChangeRenderableRenderGroup( ClientRenderHandle_t handle, RenderGroup_t group );
+	void ChangeRenderableRenderGroup( ClientRenderHandle_t handle, RenderGroup_t group ) override;
 
 	// Adds a shadow to a leaf/removes shadow from renderable
 	void AddShadowToRenderable( ClientRenderHandle_t renderHandle, ClientLeafShadowHandle_t shadowHandle );

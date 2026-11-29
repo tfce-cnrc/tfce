@@ -26,7 +26,7 @@ public:
 	CTFPlayerModelPanel( vgui::Panel *pParent, const char *pName );
 	~CTFPlayerModelPanel( void );
 
-	void	ApplySettings( KeyValues *inResourceData );
+	void	ApplySettings( KeyValues *inResourceData ) override;
 
 	void	SetToPlayerClass( int iClass, bool bForceRefresh = false, const char *pszPlayerModelOverride = NULL, bool bOverrideUsesClassAnimations = false );
 	bool	HoldItemInSlot( int iSlot, bool bPreserveModelOverride = false );
@@ -41,7 +41,7 @@ public:
 	void	PlayVCD( const char *pszVCD, const char *pszWeaponEntityRequired = NULL, bool bLoopVCD = true, bool bFileNameOnly = true );
 
 	// Handle animation events
-	virtual void FireEvent( const char *pszEventName, const char *pszEventOptions );
+	void FireEvent( const char *pszEventName, const char *pszEventOptions ) override;
 
 	const CUtlVector<CEconItemView*> &GetCarriedItems() { return m_ItemsToCarry; }
 	int		GetNumCarriedItems() const { return m_ItemsToCarry.Count(); }
@@ -57,18 +57,18 @@ public:
 	void	UpdatePreviewVisuals( void );
 
 	// From IChoreoEventCallback
-	virtual void	StartEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual void	EndEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual void	ProcessEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual bool	CheckEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual void	SetupFlexWeights( void );
+	void	StartEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	void	EndEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	void	ProcessEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	bool	CheckEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	void	SetupFlexWeights( void ) override;
 
 	// IHasLocalToGlobalFlexSettings
-	virtual void	EnsureTranslations( const flexsettinghdr_t *pSettinghdr );
+	void	EnsureTranslations( const flexsettinghdr_t *pSettinghdr ) override;
 	int				FlexControllerLocalToGlobal( const flexsettinghdr_t *pSettinghdr, int key );
 
 	// IModelLoadCallback
-	virtual void	OnModelLoadComplete( const model_t *pModel );
+	void	OnModelLoadComplete( const model_t *pModel ) override;
 
 	void			RefreshEyeGlow() { m_bUpdateEyeGlow = true; }
 
@@ -76,11 +76,11 @@ public:
 
 protected:
 	// From CBaseModelPanel
-	virtual void	PrePaint3D( IMatRenderContext *pRenderContext ) OVERRIDE;
-	virtual void	PostPaint3D( IMatRenderContext *pRenderContext ) OVERRIDE;
-	virtual void	RenderingRootModel( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix );
-	virtual void	RenderingMergedModel( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix );
-	virtual IMaterial* GetOverrideMaterial( MDLHandle_t mdlHandle ) OVERRIDE;
+	void	PrePaint3D( IMatRenderContext *pRenderContext ) OVERRIDE;
+	void	PostPaint3D( IMatRenderContext *pRenderContext ) OVERRIDE;
+	void	RenderingRootModel( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix ) override;
+	void	RenderingMergedModel( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix ) override;
+	IMaterial* GetOverrideMaterial( MDLHandle_t mdlHandle ) OVERRIDE;
 
 private:
 

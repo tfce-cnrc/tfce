@@ -66,10 +66,10 @@ public:
 	CUpgradeBuyPanel( Panel *parent, const char *panelName );
 	virtual ~CUpgradeBuyPanel();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void PerformLayout( void );
-	virtual void OnCommand( const char *command );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void PerformLayout( void ) override;
+	void OnCommand( const char *command ) override;
 
 	bool ValidateUpgradeStepData( void );
 
@@ -172,16 +172,16 @@ public:
 	CHudUpgradePanel( const char *pElementName );
 	virtual ~CHudUpgradePanel();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual void	ApplySettings( KeyValues *inResourceData );
-	virtual void	PerformLayout( void );
-	virtual bool	ShouldDraw( void );
-	virtual void	SetVisible( bool bVisible );
-	virtual void	SetActive( bool bActive );
-	virtual int		GetRenderGroupPriority( void ) { return 35; }	// less than statpanel
-	virtual void	OnCommand( const char *command );
-	virtual void	OnTick( void );
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	void	ApplySettings( KeyValues *inResourceData ) override;
+	void	PerformLayout( void ) override;
+	bool	ShouldDraw( void ) override;
+	void	SetVisible( bool bVisible ) override;
+	void	SetActive( bool bActive ) override;
+	int		GetRenderGroupPriority( void ) override { return 35; }	// less than statpanel
+	void	OnCommand( const char *command ) override;
+	void	OnTick( void ) override;
+	void	FireGameEvent( IGameEvent *event ) override;
 	void			InspectUpgradesForPlayer( C_TFPlayer *pPlayer ) { m_hPlayer = pPlayer; m_bInspectMode = true; m_bShowUpgradeMenu = true; }
 	C_TFPlayer		*GetPlayer( void ) { return m_hPlayer; }
 	void			PlayerInventoryChanged( C_TFPlayer *pPlayer );
@@ -190,7 +190,7 @@ public:
 	MESSAGE_FUNC_PTR( OnItemPanelExited, "ItemPanelExited", panel );
 	MESSAGE_FUNC_PTR( OnItemPanelMousePressed, "ItemPanelMousePressed", panel );
 
-	virtual GameActionSet_t GetPreferredActionSet() { return IsActive() ? GAME_ACTION_SET_MENUCONTROLS : GAME_ACTION_SET_NONE; }
+	GameActionSet_t GetPreferredActionSet() override { return IsActive() ? GAME_ACTION_SET_MENUCONTROLS : GAME_ACTION_SET_NONE; }
 
 protected:
 	void			CreateItemModelPanel( int iLoadoutSlot );

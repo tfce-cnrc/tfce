@@ -31,9 +31,9 @@ class CBuildingHealthBar : public vgui::ProgressBar
 public:
 	CBuildingHealthBar(Panel *parent, const char *panelName);
 
-	virtual void Paint();
-	virtual void PaintBackground();
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
+	void Paint() override;
+	void PaintBackground() override;
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
 
 private:
 	Color m_cHealthColor;
@@ -50,10 +50,10 @@ class CBuildingStatusAlertTray : public vgui::Panel
 public:
 	CBuildingStatusAlertTray(Panel *parent, const char *panelName);
 
-	void ApplySettings( KeyValues *inResourceData );
+	void ApplySettings( KeyValues *inResourceData ) override;
 
-	virtual void Paint( void );
-	virtual void PaintBackground( void );
+	void Paint( void ) override;
+	void PaintBackground( void ) override;
 
 	void LevelInit( void );
 
@@ -92,12 +92,12 @@ public:
 	// actual panel constructor
 	CBuildingStatusItem( Panel *parent, const char *szLayout, int iObjectType, int iObjectMode );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void Paint( void );
-	virtual void PaintBackground( void );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void Paint( void ) override;
+	void PaintBackground( void ) override;
+	void OnTick( void ) override;
 
-	virtual void PerformLayout( void );
+	void PerformLayout( void ) override;
 
 	virtual void LevelInit( void );
 
@@ -175,12 +175,12 @@ class CBuildingStatusItem_SentryGun : public CBuildingStatusItem
 public:
 	CBuildingStatusItem_SentryGun( Panel *parent );
 
-	virtual void OnTick( void );
-	virtual void PerformLayout( void );
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme );
+	void OnTick( void ) override;
+	void PerformLayout( void ) override;
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override;
 
-	virtual const char *GetBackgroundImage( void );
-	virtual const char *GetInactiveBackgroundImage( void );
+	const char *GetBackgroundImage( void ) override;
+	const char *GetInactiveBackgroundImage( void ) override;
 
 private:
 
@@ -210,12 +210,12 @@ class CBuildingStatusItem_SentryGun_Disposable : public CBuildingStatusItem
 public:
 	CBuildingStatusItem_SentryGun_Disposable( Panel *parent );
 
-	virtual void OnTick( void );
-	virtual void PerformLayout( void );
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme );
+	void OnTick( void ) override;
+	void PerformLayout( void ) override;
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override;
 
-	virtual const char *GetBackgroundImage( void );
-	virtual const char *GetInactiveBackgroundImage( void );
+	const char *GetBackgroundImage( void ) override;
+	const char *GetInactiveBackgroundImage( void ) override;
 
 private:
 
@@ -241,7 +241,7 @@ class CBuildingStatusItem_Dispenser : public CBuildingStatusItem
 public:
 	CBuildingStatusItem_Dispenser( Panel *parent );
 
-	virtual void PerformLayout( void );
+	void PerformLayout( void ) override;
 
 private:
 
@@ -261,8 +261,8 @@ class CBuildingStatusItem_TeleporterEntrance : public CBuildingStatusItem
 
 public:
 	CBuildingStatusItem_TeleporterEntrance( Panel *parent );
-	virtual void OnTick( void );
-	virtual void PerformLayout( void );
+	void OnTick( void ) override;
+	void PerformLayout( void ) override;
 
 private:
 
@@ -291,7 +291,7 @@ class CBuildingStatusItem_TeleporterExit : public CBuildingStatusItem
 
 public:
 	CBuildingStatusItem_TeleporterExit( Panel *parent );
-	virtual void PerformLayout( void );
+	void PerformLayout( void ) override;
 
 private:
 
@@ -310,7 +310,7 @@ class CBuildingStatusItem_Sapper : public CBuildingStatusItem
 public:
 	CBuildingStatusItem_Sapper( Panel *parent );
 
-	virtual void PerformLayout( void );
+	void PerformLayout( void ) override;
 
 private:
 	// Health of target building
@@ -332,11 +332,11 @@ class CHudBuildingStatusContainer : public CHudElement, public vgui::Panel
 public:
 	CHudBuildingStatusContainer( const char *pElementName );
 
-	virtual bool ShouldDraw( void );
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual void OnTick( void );
+	bool ShouldDraw( void ) override;
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	void OnTick( void ) override;
 
-	virtual void LevelInit( void );
+	void LevelInit( void ) override;
 
 	void AddBuildingPanel( int iBuildingType, int iBuildingMode=0 );
 	CBuildingStatusItem *CreateItemPanel( int iObjectType, int iObjectMode );
@@ -346,7 +346,7 @@ public:
 
 	void RepositionObjectPanels();
 
-	void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void RecalculateAlertState( void );
 
@@ -372,7 +372,7 @@ class CHudBuildingStatusContainer_Spy : public CHudBuildingStatusContainer
 public:
 	CHudBuildingStatusContainer_Spy( const char *pElementName );
 
-	virtual bool ShouldDraw( void );
+	bool ShouldDraw( void ) override;
 };
 
 //-----------------------------------------------------------------------------
@@ -385,9 +385,9 @@ class CHudBuildingStatusContainer_Engineer : public CHudBuildingStatusContainer
 public:
 	CHudBuildingStatusContainer_Engineer( const char *pElementName );
 
-	virtual bool ShouldDraw( void );
+	bool ShouldDraw( void ) override;
 
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 };
 
 #endif //TF_HUD_BUILDING_STATUS_H

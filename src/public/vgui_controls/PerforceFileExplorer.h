@@ -41,8 +41,8 @@ public:
 	~PerforceFileExplorer();
 
 	// Inherited from Frame
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 protected:
 	MESSAGE_FUNC_PARAMS( OnTextChanged, "TextChanged", kv );

@@ -23,8 +23,8 @@ class CTempEntTester : public CPointEntity
 public:
 	DECLARE_CLASS( CTempEntTester, CPointEntity );
 
-	void				Spawn( void );
-	void				Think( void );
+	void				Spawn( void ) override;
+	void				Think( void ) override;
 
 	static	CBaseEntity *Create( const Vector &vecOrigin, const QAngle &vecAngles, const char *lifetime, const char *single_te );
 private:

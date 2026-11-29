@@ -28,18 +28,18 @@ public:
 	}
 
 	// Roll
-	virtual	float UpdateRoll( SimpleParticle *pParticle, float timeDelta );
+	float UpdateRoll( SimpleParticle *pParticle, float timeDelta ) override;
 
 	// Velocity
-	virtual void UpdateVelocity( SimpleParticle *pParticle, float timeDelta );
+	void UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override;
 
 	// Alpha
-	virtual float UpdateAlpha( const SimpleParticle *pParticle );
+	float UpdateAlpha( const SimpleParticle *pParticle ) override;
 
 	void SetClipHeight( float flClipHeight );
 
 	// Simulation
-	void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 private:
 	CSplashParticle( const CSplashParticle & );
@@ -55,7 +55,7 @@ public:
 
 	static WaterDebrisEffect* Create( const char *pDebugName );
 
-	virtual float UpdateAlpha( const SimpleParticle *pParticle );
+	float UpdateAlpha( const SimpleParticle *pParticle ) override;
 
 private:
 	WaterDebrisEffect( const WaterDebrisEffect & );

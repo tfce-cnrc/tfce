@@ -440,7 +440,7 @@ public:
 	DECLARE_CLASS( C_TEPlayerAnimEvent, C_BaseTempEntity );
 	DECLARE_CLIENTCLASS();
 
-	virtual void PostDataUpdate( DataUpdateType_t updateType )
+	void PostDataUpdate( DataUpdateType_t updateType ) override
 	{
 		VPROF( "C_TEPlayerAnimEvent::PostDataUpdate" );
 
@@ -1653,9 +1653,9 @@ class CSpyInvisProxy : public CBaseInvisMaterialProxy
 {
 public:
 	CSpyInvisProxy( void );
-	virtual bool		Init( IMaterial *pMaterial, KeyValues* pKeyValues ) OVERRIDE;
-	virtual void		OnBind( C_BaseEntity *pBaseEntity ) OVERRIDE;
-	virtual void		OnBindNotEntity( void *pRenderable ) OVERRIDE;
+	bool		Init( IMaterial *pMaterial, KeyValues* pKeyValues ) OVERRIDE;
+	void		OnBind( C_BaseEntity *pBaseEntity ) OVERRIDE;
+	void		OnBindNotEntity( void *pRenderable ) OVERRIDE;
 
 private:
 	IMaterialVar		*m_pCloakColorTint;
@@ -1756,7 +1756,7 @@ EXPOSE_INTERFACE( CSpyInvisProxy, IMaterialProxy, "spy_invis" IMATERIAL_PROXY_IN
 class CProxyInvulnLevel : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 
@@ -1810,7 +1810,7 @@ EXPOSE_INTERFACE( CProxyInvulnLevel, IMaterialProxy, "InvulnLevel" IMATERIAL_PRO
 class CProxyBurnLevel : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 
@@ -1888,7 +1888,7 @@ EXPOSE_INTERFACE( CProxyBurnLevel, IMaterialProxy, "BurnLevel" IMATERIAL_PROXY_I
 class CProxyUrineLevel : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 
@@ -1970,7 +1970,7 @@ EXPOSE_INTERFACE( CProxyUrineLevel, IMaterialProxy, "YellowLevel" IMATERIAL_PROX
 class CProxyModelGlowColor : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 
@@ -2099,7 +2099,7 @@ EXPOSE_INTERFACE( CProxyModelGlowColor, IMaterialProxy, "ModelGlowColor" IMATERI
 class CProxyCommunityWeapon : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 		m_pResult->SetIntValue( 0 );
@@ -2120,7 +2120,7 @@ EXPOSE_INTERFACE( CProxyCommunityWeapon, IMaterialProxy, "CommunityWeapon" IMATE
 class CProxyHeartbeatScale : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 
@@ -2175,7 +2175,7 @@ public:
 // Add this member (default to something safe)
     float m_flScrollSpeed = -0.1f;
 
-    virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues )
+    bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override
     {
         // Call base init first if needed
         if ( !CResultProxy::Init( pMaterial, pKeyValues ) )
@@ -2189,7 +2189,7 @@ public:
 
         return true;
     }
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 
@@ -2261,7 +2261,7 @@ EXPOSE_INTERFACE(CProxyBuildingRescueLevel, IMaterialProxy, "BuildingRescueLevel
 class CProxyResistShield : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 
@@ -2298,7 +2298,7 @@ EXPOSE_INTERFACE( CProxyResistShield, IMaterialProxy, "ShieldFalloff" IMATERIAL_
 class CProxyWheatlyEyeGlow : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 
@@ -2470,7 +2470,7 @@ public:
 	CProxyAnimatedWeaponSheen() {}
 	virtual ~CProxyAnimatedWeaponSheen() {}
 
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues )
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override
 	{
 		bool foundVar = false;
 		m_flNextStartTime = 0;
@@ -2529,7 +2529,7 @@ public:
 		return CBaseAnimatedTextureProxy::Init( pMaterial, pKeyValues );
 	}
 
-	void OnBind( void *pEntity )
+	void OnBind( void *pEntity ) override
 	{
 		Assert( m_AnimatedTextureVar );
 		if ( m_AnimatedTextureVar->GetType() != MATERIAL_VAR_TYPE_TEXTURE )
@@ -2796,7 +2796,7 @@ public:
 	}
 
 	// the last time the animation was run (or will allowed to be run)
-	float GetAnimationStartTime( void* pBaseEntity )
+	float GetAnimationStartTime( void* pBaseEntity ) override
 	{
 		return 0;
 	}
@@ -2998,7 +2998,7 @@ public:
 		return true;
 	}
 
-	virtual bool Init( IMaterial *pMaterial, KeyValues* pKeyValues )
+	bool Init( IMaterial *pMaterial, KeyValues* pKeyValues ) override
 	{
 		// We don't support DX8
 		ConVarRef mat_dxlevel( "mat_dxlevel" );
@@ -3022,7 +3022,7 @@ public:
 
 	}
 
-	virtual void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
 
@@ -3247,8 +3247,8 @@ public:
 
 	}
 
-	virtual void Release() { delete this; }
-	virtual IMaterial *	GetMaterial() { return m_pMaterial; }
+	void Release() override { delete this; }
+	IMaterial *	GetMaterial() override { return m_pMaterial; }
 
 private:
 	IMaterial			*m_pMaterial;

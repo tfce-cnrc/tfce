@@ -192,7 +192,7 @@ public:
 		memset( &m_findDuelLeaderboardResults, 0, sizeof( m_findDuelLeaderboardResults ) );
 	}
 
-	virtual char const *Name()
+	char const *Name() override
 	{
 		return "CMapInfoContainer";
 	}
@@ -206,13 +206,13 @@ public:
 
 #ifdef CLIENT_DLL
 
-	virtual void LevelShutdownPreEntity() 
+	void LevelShutdownPreEntity() override 
 	{
 		// upload scores on level leave
 	}
 
 	// Gets called each frame
-	virtual void Update( float frametime )
+	void Update( float frametime ) override
 	{}
 #endif // CLIENT_DLL
 
@@ -249,13 +249,13 @@ public:
 	}
 
 	//-----------------------------------------------------------------------------
-	virtual bool Init()
+	bool Init() override
 	{
 		ListenForGameEvent( "item_schema_initialized" );
 		return true;
 	}
 
-	virtual void FireGameEvent( IGameEvent *event )
+	void FireGameEvent( IGameEvent *event ) override
 	{
 		if ( Q_strcmp( event->GetName(), "item_schema_initialized" ) != 0 )
 			return;

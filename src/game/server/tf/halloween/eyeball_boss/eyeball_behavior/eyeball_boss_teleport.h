@@ -11,10 +11,10 @@
 class CEyeballBossTeleport : public Action< CEyeballBoss >
 {
 public:
-	virtual ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval );
+	ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "Teleport"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Teleport"; }		// return name of this action
 
 private:
 	enum TeleportState
@@ -32,10 +32,10 @@ private:
 class CEyeballBossEscape : public Action< CEyeballBoss >
 {
 public:
-	virtual ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval );
+	ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "Escape"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Escape"; }		// return name of this action
 
 private:
 	CountdownTimer m_timer;

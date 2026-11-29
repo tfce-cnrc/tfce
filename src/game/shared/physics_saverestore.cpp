@@ -132,21 +132,21 @@ public:
 		SetDefLessFunc( m_PhysCollideBBoxModels );
 	}
 
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return "Physics";
 	}
 
 	//---------------------------------
 
-	virtual void PreSave( CSaveRestoreData * ) 
+	void PreSave( CSaveRestoreData * ) override 
 	{
 		m_blockHeader.Clear();
 	}
 	
 	//---------------------------------
 
-	virtual void Save( ISave *pSave ) 
+	void Save( ISave *pSave ) override 
 	{
 		m_blockHeader.pWorldObject = g_PhysWorldObject;
 		m_blockHeader.nSaved = m_QueuedSaves.Count();
@@ -182,7 +182,7 @@ public:
 	
 	//---------------------------------
 
-	virtual void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		pSave->WriteShort( &PHYS_SAVE_RESTORE_VERSION );
 		pSave->WriteAll( &m_blockHeader );
@@ -190,14 +190,14 @@ public:
 	
 	//---------------------------------
 
-	virtual void PostSave() 
+	void PostSave() override 
 	{
 		m_QueuedSaves.Purge();
 	}
 	
 	//---------------------------------
 
-	virtual void PreRestore() 
+	void PreRestore() override 
 	{
 #if !defined( CLIENT_DLL )
 		gEntList.AddListenerEntity( this );
@@ -214,7 +214,7 @@ public:
 	
 	//---------------------------------
 
-	virtual void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		// No reason why any future version shouldn't try to retain backward compatability. The default here is to not do so.
 		short version = pRestore->ReadShort();
@@ -225,7 +225,7 @@ public:
 
 	//---------------------------------
 	
-	virtual void Restore( IRestore *pRestore, bool ) 
+	void Restore( IRestore *pRestore, bool ) override 
 	{
 		if ( m_fDoLoad )
 		{
@@ -396,7 +396,7 @@ public:
 	
 	//---------------------------------
 	
-	virtual void PostRestore() 
+	void PostRestore() override 
 	{
 		if ( physenv )
 			physenv->PostRestore();
@@ -522,13 +522,13 @@ public:
 	//-----------------------------------------------------
 	// IEntityListener methods
 	// This object is only a listener during restore	
-	virtual void OnEntityCreated( CBaseEntity *pEntity )
+	void OnEntityCreated( CBaseEntity *pEntity ) override
 	{
 	}
 
 	//---------------------------------
 	
-	virtual void OnEntityDeleted( CBaseEntity *pEntity )
+	void OnEntityDeleted( CBaseEntity *pEntity ) override
 	{
 		unsigned short iEntitySet = m_QueuedRestores.Find( pEntity );
 		
@@ -543,7 +543,7 @@ public:
 	//-----------------------------------------------------
 	// IPhysSaveRestoreManager methods
 	
-	virtual void NoteBBox( const Vector &mins, const Vector &maxs, CPhysCollide *pCollide )
+	void NoteBBox( const Vector &mins, const Vector &maxs, CPhysCollide *pCollide ) override
 	{
 		if ( pCollide && m_PhysCollideBBoxModels.Find( pCollide ) == m_PhysCollideBBoxModels.InvalidIndex() )
 		{
@@ -556,7 +556,7 @@ public:
 
 	//---------------------------------
 	
-	virtual void AssociateModel( IPhysicsObject *pObject, int modelIndex )
+	void AssociateModel( IPhysicsObject *pObject, int modelIndex ) override
 	{
 		Assert( m_PhysObjectModels.Find( pObject ) == m_PhysObjectModels.InvalidIndex() );
 		m_PhysObjectModels.Insert( pObject, modelIndex );
@@ -564,7 +564,7 @@ public:
 
 	//---------------------------------
 	
-	virtual void AssociateModel( IPhysicsObject *pObject, const CPhysCollide *pModel )
+	void AssociateModel( IPhysicsObject *pObject, const CPhysCollide *pModel ) override
 	{
 		Assert( m_PhysObjectCustomModels.Find( pObject ) == m_PhysObjectCustomModels.InvalidIndex() );
 		m_PhysObjectCustomModels.Insert( pObject, pModel );
@@ -572,7 +572,7 @@ public:
 
 	//---------------------------------
 	
-	virtual void ForgetModel( IPhysicsObject *pObject )
+	void ForgetModel( IPhysicsObject *pObject ) override
 	{
 		if ( !m_PhysObjectModels.Remove( pObject ) )
 			m_PhysObjectCustomModels.Remove( pObject );
@@ -580,7 +580,7 @@ public:
 
 	//---------------------------------
 
-	virtual void ForgetAllModels()
+	void ForgetAllModels() override
 	{
 		m_PhysObjectModels.RemoveAll();
 		m_PhysObjectCustomModels.RemoveAll();
@@ -724,7 +724,7 @@ static bool IsValidEntityPointer( void *ptr )
 class CPhysObjSaveRestoreOps : public CDefSaveRestoreOps
 {
 public:
-	virtual void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave )
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		CBaseEntity *pOwnerEntity = pSave->GetGameSaveRestoreInfo()->GetCurrentEntityContext();
 
@@ -754,7 +754,7 @@ public:
 		g_PhysSaveRestoreBlockHandler.QueueSave( pOwnerEntity, fieldInfo.pTypeDesc, (void **)fieldInfo.pField, m_type );
 	}
 	
-	virtual void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore )
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		CBaseEntity *pOwnerEntity = pRestore->GetGameSaveRestoreInfo()->GetCurrentEntityContext();
 
@@ -785,12 +785,12 @@ public:
 		g_PhysSaveRestoreBlockHandler.QueueRestore( pOwnerEntity, fieldInfo.pTypeDesc, (void **)fieldInfo.pField, m_type );
 	}
 	
-	virtual void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		memset( fieldInfo.pField, 0, fieldInfo.pTypeDesc->fieldSize * sizeof( void * ) );
 	}
 	
-	virtual bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		void **ppPhysObj = (void **)fieldInfo.pField;
 		int nObjects = fieldInfo.pTypeDesc->fieldSize;

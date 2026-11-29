@@ -1278,7 +1278,7 @@ void CTFGrenadePipebombProjectile::Deflected( CBaseEntity *pDeflectedBy, Vector&
 class CProxyStickybombGlowColor : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 

@@ -5581,11 +5581,11 @@ public:
 	DECLARE_CLASS( CSprayCan, CPointEntity );
 
 	void	Spawn ( CBasePlayer *pOwner );
-	void	Think( void );
+	void	Think( void ) override;
 
-	virtual void Precache();
+	void Precache() override;
 
-	virtual int	ObjectCaps( void ) { return FCAP_DONT_SAVE; }
+	int	ObjectCaps( void ) override { return FCAP_DONT_SAVE; }
 };
 
 LINK_ENTITY_TO_CLASS( spraycan, CSprayCan );
@@ -5634,7 +5634,7 @@ public:
 	DECLARE_CLASS( CBloodSplat, CPointEntity );
 
 	void	Spawn ( CBaseEntity *pOwner );
-	void	Think ( void );
+	void	Think ( void ) override;
 };
 
 void CBloodSplat::Spawn ( CBaseEntity *pOwner )
@@ -7504,7 +7504,7 @@ class CRevertSaved : public CPointEntity
 {
 	DECLARE_CLASS( CRevertSaved, CPointEntity );
 public:
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	void	LoadThink( void );
 
 	DECLARE_DATADESC();

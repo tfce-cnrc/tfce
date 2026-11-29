@@ -41,7 +41,7 @@ public:
 	void SetConstantForce( const Vector &linear, const AngularImpulse &angular );
 	void ScaleConstantForce( float scale );
 	
-	IMotionEvent::simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular );
+	IMotionEvent::simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override;
 	IMotionEvent::simresult_e	m_controlType;
 	Vector			m_linear;
 	AngularImpulse	m_angular;
@@ -97,9 +97,9 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual void OnRestore( );
-	void Spawn( void );
-	void Activate( void );
+	void OnRestore( ) override;
+	void Spawn( void ) override;
+	void Activate( void ) override;
 
 	void ForceOn( void );
 	void ForceOff( void );
@@ -324,8 +324,8 @@ class CPhysThruster : public CPhysForce
 public:
 	DECLARE_DATADESC();
 
-	virtual void OnActivate( void );
-	virtual void SetupForces( IPhysicsObject *pPhys, Vector &linear, AngularImpulse &angular );
+	void OnActivate( void ) override;
+	void SetupForces( IPhysicsObject *pPhys, Vector &linear, AngularImpulse &angular ) override;
 
 private:	
 	Vector			m_localOrigin;
@@ -420,8 +420,8 @@ class CPhysTorque : public CPhysForce
 	DECLARE_CLASS( CPhysTorque, CPhysForce );
 public:
 	DECLARE_DATADESC();
-	void Spawn( void );
-	virtual void SetupForces( IPhysicsObject *pPhys, Vector &linear, AngularImpulse &angular );
+	void Spawn( void ) override;
+	void SetupForces( IPhysicsObject *pPhys, Vector &linear, AngularImpulse &angular ) override;
 private:	
 	Vector m_axis;
 };
@@ -473,7 +473,7 @@ class CMotorController : public IMotionEvent
 	DECLARE_SIMPLE_DATADESC();
 
 public:
-	IMotionEvent::simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular );
+	IMotionEvent::simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override;
 	float		m_speed;
 	float		m_maxTorque;
 	Vector		m_axis;
@@ -586,13 +586,13 @@ class CPhysMotor : public CLogicalEntity
 public:
 	~CPhysMotor();
 	DECLARE_DATADESC();
-	void Spawn( void );
-	void Activate( void );
-	void Think( void );
+	void Spawn( void ) override;
+	void Activate( void ) override;
+	void Think( void ) override;
 
 	void TurnOn( void );
 	void TargetSpeedChanged( void );
-	void OnRestore();
+	void OnRestore() override;
 
 	void InputSetTargetSpeed( inputdata_t &inputdata );
 	void InputTurnOn( inputdata_t &inputdata );
@@ -848,11 +848,11 @@ public:
 
 	CKeepUpright();
 	~CKeepUpright();
-	void Spawn();
-	void Activate();
+	void Spawn() override;
+	void Activate() override;
 
 	// IMotionEvent
-	virtual simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular );
+	simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override;
 
 	// Inputs
 	void InputTurnOn( inputdata_t &inputdata )

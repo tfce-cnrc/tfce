@@ -39,8 +39,8 @@ private:
 	class CPhysicsDelegate : public CSimplePhysics::IHelper
 	{
 	public:
-		virtual void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel );
-		virtual void	ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes );
+		void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel ) override;
+		void	ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes ) override;
 	
 		C_RopeKeyframe	*m_pKeyframe;
 	};
@@ -124,17 +124,17 @@ public:
 // C_BaseEntity overrides.
 public:
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	ClientThink();
-	virtual int		DrawModel( int flags );
-	virtual bool	ShouldDraw();
-	virtual const Vector& WorldSpaceCenter() const;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	ClientThink() override;
+	int		DrawModel( int flags ) override;
+	bool	ShouldDraw() override;
+	const Vector& WorldSpaceCenter() const override;
 
 	// Specify ROPE_ATTACHMENT_START_POINT or ROPE_ATTACHMENT_END_POINT for the attachment.
-	virtual	bool	GetAttachment( int number, Vector &origin, QAngle &angles );
-	virtual bool	GetAttachment( int number, matrix3x4_t &matrix );
-	virtual bool	GetAttachment( int number, Vector &origin );
-	virtual bool	GetAttachmentVelocity( int number, Vector &originVel, Quaternion &angleVel );
+	bool	GetAttachment( int number, Vector &origin, QAngle &angles ) override;
+	bool	GetAttachment( int number, matrix3x4_t &matrix ) override;
+	bool	GetAttachment( int number, Vector &origin ) override;
+	bool	GetAttachmentVelocity( int number, Vector &originVel, Quaternion &angleVel ) override;
 
 private:
 	
@@ -157,7 +157,7 @@ private:
 	Vector			*GetRopeSubdivVectors( int *nSubdivs );
 	void			CalcLightValues();
 
-	void			ReceiveMessage( int classID, bf_read &msg );
+	void			ReceiveMessage( int classID, bf_read &msg ) override;
 	bool			CalculateEndPointAttachment( C_BaseEntity *pEnt, int iAttachment, Vector &vPos, QAngle *pAngles );
 
 

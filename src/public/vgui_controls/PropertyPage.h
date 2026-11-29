@@ -39,10 +39,10 @@ public:
 	MESSAGE_FUNC( OnPageShow, "PageShow" );
 	MESSAGE_FUNC( OnPageHide, "PageHide" );
 
-	virtual void OnKeyCodeTyped(KeyCode code);
-	virtual bool HasUserConfigSettings() { return true; }
+	void OnKeyCodeTyped(KeyCode code) override;
+	bool HasUserConfigSettings() override { return true; }
 
-	virtual void SetVisible(bool state);
+	void SetVisible(bool state) override;
 
 protected:
 	// called to be notified of the tab button used to Activate this page

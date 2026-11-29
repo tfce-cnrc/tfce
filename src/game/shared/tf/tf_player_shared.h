@@ -719,7 +719,7 @@ public:
 	
 	void	RecalculatePlayerBodygroups( void );
 
-	void	FireGameEvent( IGameEvent *event );
+	void	FireGameEvent( IGameEvent *event ) override;
 	
 #ifdef GAME_DLL
 	float	GetFlameBurnTime( void ) const { return m_flFlameBurnTime; }
@@ -1261,7 +1261,7 @@ public:
 	CTraceFilterIgnoreTeammatesAndTeamObjects( const IHandleEntity *passentity, int collisionGroup, int iIgnoreTeam )
 		: CTraceFilterSimple( passentity, collisionGroup ), m_iIgnoreTeam( iIgnoreTeam ) {}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override;
 
 private:
 	int m_iIgnoreTeam;
@@ -1282,7 +1282,7 @@ class CTargetOnlyFilter : public CTraceFilterSimple
 {
 public:
 	CTargetOnlyFilter( CBaseEntity *pShooter, CBaseEntity *pTarget );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 	CBaseEntity	*m_pShooter;
 	CBaseEntity	*m_pTarget;
 };

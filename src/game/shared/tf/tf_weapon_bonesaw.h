@@ -39,15 +39,15 @@ public:
 	DECLARE_PREDICTABLE();
 
 	CTFBonesaw() {}
-	virtual void		Activate( void );
-	virtual int			GetWeaponID( void ) const { return TF_WEAPON_BONESAW; }
+	void		Activate( void ) override;
+	int			GetWeaponID( void ) const override { return TF_WEAPON_BONESAW; }
 
-	virtual void		SecondaryAttack();
+	void		SecondaryAttack() override;
 
-	virtual bool		DefaultDeploy( char *szViewModel, char *szWeaponModel, int iActivity, char *szAnimExt );
+	bool		DefaultDeploy( char *szViewModel, char *szWeaponModel, int iActivity, char *szAnimExt ) override;
 	int					GetBonesawType( void ) const		{ int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 
-	virtual void		DoMeleeDamage( CBaseEntity* ent, trace_t& trace ) OVERRIDE;
+	void		DoMeleeDamage( CBaseEntity* ent, trace_t& trace ) OVERRIDE;
 	
 	float				GetProgress( void ) { return 0.f; }
 	const char*			GetEffectLabelText( void ) { return "#TF_ORGANS"; }
@@ -55,12 +55,12 @@ public:
 	float				GetBoneSawSpeedMod( void );
 
 #ifdef GAME_DLL
-	virtual void		OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info ) OVERRIDE;
+	void		OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info ) OVERRIDE;
 #else
-	virtual void		OnDataChanged( DataUpdateType_t updateType );
+	void		OnDataChanged( DataUpdateType_t updateType ) override;
 	void				UpdateChargePoseParam( void );
-	virtual void		GetPoseParameters( CStudioHdr *pStudioHdr, float poseParameter[MAXSTUDIOPOSEPARAM] );
-	virtual void		UpdateAttachmentModels( void );
+	void		GetPoseParameters( CStudioHdr *pStudioHdr, float poseParameter[MAXSTUDIOPOSEPARAM] ) override;
+	void		UpdateAttachmentModels( void ) override;
 #endif
 
 private:

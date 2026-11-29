@@ -36,7 +36,7 @@ class CInfoTarget : public CPointEntity
 public:
 	DECLARE_CLASS( CInfoTarget, CPointEntity );
 
-	void	Spawn( void );
+	void	Spawn( void ) override;
 };
 
 //info targets are like point entities except you can force them to spawn on the client

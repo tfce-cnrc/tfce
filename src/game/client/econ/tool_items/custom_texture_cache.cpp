@@ -156,7 +156,7 @@ struct SCustomImageCacheEntry : private ITextureRegenerator
 	/// Gets called when our ITextureRegenerator interface gets detached from the texture.
 	/// We should be the only ones doing this --- so that means we had better have already
 	/// cleared our texture at this point!
-	virtual void Release()
+	void Release() override
 	{
 		Assert( m_pTexture == NULL );
 	}
@@ -164,7 +164,7 @@ struct SCustomImageCacheEntry : private ITextureRegenerator
 	/// Inherited from ITextureRegenerator
 	///
 	/// The main interface function that actually supplies the texture bits
-	virtual void RegenerateTextureBits( ITexture *pTexture, IVTFTexture *pVTFTexture, Rect_t *pRect )
+	void RegenerateTextureBits( ITexture *pTexture, IVTFTexture *pVTFTexture, Rect_t *pRect ) override
 	{
 		if ( pVTFTexture->FrameCount() != 1 || pVTFTexture->FaceCount() != 1 || pTexture != m_pTexture || pTexture->IsMipmapped() )
 		{
@@ -655,10 +655,10 @@ public:
 	CCustomTextureOnItemProxy();
 	virtual ~CCustomTextureOnItemProxy();
 
-	virtual bool Init( IMaterial* pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
-	virtual void Release();
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial* pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
+	void Release() override;
+	IMaterial *GetMaterial() override;
 
 protected:
 	virtual void	OnBindInternal( CEconItemView *pScriptItem );
@@ -834,16 +834,16 @@ public:
 	//
 	// CAutoGameSystemPerFrame overrides
 	//
-	virtual char const *Name()
+	char const *Name() override
 	{
 		return "CCustomTextureToolCache";
 	}
-	virtual bool Init()
+	bool Init() override
 	{
 		return true;
 	}
 
-	virtual void Shutdown()
+	void Shutdown() override
 	{
 
 		// Destroy all the cache entries
@@ -862,7 +862,7 @@ public:
 	// that large and is in regular virtual memory which is easily
 	// swapped out if stale.  But the video RAM we want to be more
 	// agressive at cleaning out.
-	virtual void LevelShutdownPreEntity()
+	void LevelShutdownPreEntity() override
 	{
 		// Destroy all the cache entries
 		for ( SCustomImageCacheEntry *pEntry = mruCustomImageEntry ; pEntry ; pEntry = pEntry->m_pNext )
@@ -875,7 +875,7 @@ public:
 #ifdef CLIENT_DLL
 
 	// Do our frame-time processing after rendering
-	virtual void PostRender()
+	void PostRender() override
 	{
 		// !FIXME! Here's where we should scan the list and eject
 		// entries that haven't been used recently to limit the

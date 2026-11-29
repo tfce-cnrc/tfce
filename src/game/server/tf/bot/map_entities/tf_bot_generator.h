@@ -15,7 +15,7 @@ public:
 	CTFBotGenerator( void );
 	virtual ~CTFBotGenerator() { }
 
-	virtual void Activate();
+	void Activate() override;
 
 	void GeneratorThink( void );
 	void SpawnBot( void );
@@ -78,7 +78,7 @@ public:
  	CTFBotActionPoint( void );
  	virtual ~CTFBotActionPoint() { }
 
-	virtual void Activate();
+	void Activate() override;
 
 	bool IsWithinRange( CBaseEntity *entity );
 	void ReachedActionPoint( CTFBot* pBot );

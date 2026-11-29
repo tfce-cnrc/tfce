@@ -80,13 +80,13 @@ class CFire : public CBaseEntity
 public:
 	DECLARE_CLASS( CFire, CBaseEntity );
 	
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	CFire( void );
 	
-	virtual void UpdateOnRemove( void );
+	void UpdateOnRemove( void ) override;
 
-	void	Precache( void );
+	void	Precache( void ) override;
 	void	Init( const Vector &position, float scale, float attackTime, float fuel, int flags, int fireType );
 	bool	GoOut();
 	
@@ -98,7 +98,7 @@ public:
 	
 	void	Scale( float end, float time );
 	void	AddHeat( float heat, bool selfHeat = false );
-	int		OnTakeDamage( const CTakeDamageInfo &info );
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
 
 	bool	IsBurning( void ) const;
 
@@ -109,8 +109,8 @@ public:
 
 	virtual	void Update( float simTime );
 
-	void	Spawn( void );
-	void	Activate( void );
+	void	Spawn( void ) override;
+	void	Activate( void ) override;
 	void	StartFire( void );
 	void	Start();
 	void	SetToOutSize()
@@ -120,9 +120,9 @@ public:
 
 	float	GetHeatLevel()	{ return m_flHeatLevel; }
 
-	virtual int UpdateTransmitState();
+	int UpdateTransmitState() override;
 
-	void DrawDebugGeometryOverlays(void) 
+	void DrawDebugGeometryOverlays(void) override 
 	{
 		if (m_debugOverlays & OVERLAY_BBOX_BIT) 
 		{	
@@ -203,7 +203,7 @@ public:
 	CFireSphere( CFire **pList, int listMax, bool onlyActiveFires, const Vector &origin, float radius );
 	// This gets called	by the enumeration methods with each element
 	// that passes the test.
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity );
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override;
 	
 	int GetCount() { return m_count; }
 	bool AddToList( CFire *pEntity );
@@ -1221,8 +1221,8 @@ class CEnvFireSource : public CBaseEntity
 {
 	DECLARE_CLASS( CEnvFireSource, CBaseEntity );
 public:
-	void Spawn();
-	void Think();
+	void Spawn() override;
+	void Think() override;
 	void TurnOn();
 	void TurnOff();
 	void InputEnable( inputdata_t &inputdata );
@@ -1312,8 +1312,8 @@ class CEnvFireSensor : public CBaseEntity
 {
 	DECLARE_CLASS( CEnvFireSensor, CBaseEntity );
 public:
-	void Spawn();
-	void Think();
+	void Spawn() override;
+	void Think() override;
 	void TurnOn();
 	void TurnOff();
 	void InputEnable( inputdata_t &inputdata );

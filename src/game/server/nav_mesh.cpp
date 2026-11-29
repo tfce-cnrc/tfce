@@ -1278,7 +1278,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 		if ( FClassnameIs( pEntity, "prop_door" ) ||

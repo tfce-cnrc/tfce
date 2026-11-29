@@ -61,9 +61,9 @@ public:
 
 	C_MaterialModifyControl();
 
-	void OnPreDataChanged( DataUpdateType_t updateType );
-	void OnDataChanged( DataUpdateType_t updateType );
-	bool ShouldDraw();
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	bool ShouldDraw() override;
 
 	IMaterial *GetMaterial( void )					{ return m_pMaterial; }
 	const char *GetMaterialVariableName( void )		{ return m_szMaterialVar; }
@@ -214,16 +214,16 @@ class CMaterialModifyProxy : public CBaseAnimatedTextureProxy
 public:
 	CMaterialModifyProxy();
 	virtual ~CMaterialModifyProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pEntity );
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pEntity ) override;
+	IMaterial *GetMaterial() override;
 
 private:
 	void OnBindSetVar( C_MaterialModifyControl *pControl );
 	void OnBindAnimatedTexture( C_MaterialModifyControl *pControl );
 	void OnBindFloatLerp( C_MaterialModifyControl *pControl );
-	float GetAnimationStartTime( void* pArg );
-	void AnimationWrapped( void* pArg );
+	float GetAnimationStartTime( void* pArg ) override;
+	void AnimationWrapped( void* pArg ) override;
 
 	IMaterial	*m_pMaterial;
 	
@@ -592,11 +592,11 @@ class CMaterialModifyAnimatedProxy : public CBaseAnimatedTextureProxy
 public:
 	CMaterialModifyAnimatedProxy() {};
 	virtual ~CMaterialModifyAnimatedProxy() {};
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pEntity ) override;
 
-	virtual float GetAnimationStartTime( void* pBaseEntity );
-	virtual void AnimationWrapped( void* pC_BaseEntity );
+	float GetAnimationStartTime( void* pBaseEntity ) override;
+	void AnimationWrapped( void* pC_BaseEntity ) override;
 
 private:
 	IMaterial	*m_pMaterial;

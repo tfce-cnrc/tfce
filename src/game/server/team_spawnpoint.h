@@ -22,7 +22,7 @@ class CTeamSpawnPoint : public CPointEntity
 public:
 	DECLARE_CLASS( CTeamSpawnPoint, CPointEntity );
 
-	void	Activate( void );
+	void	Activate( void ) override;
 	virtual bool	IsValid( CBasePlayer *pPlayer );
 
 	COutputEvent m_OnPlayerSpawn;
@@ -44,7 +44,7 @@ class CTeamVehicleSpawnPoint : public CTeamSpawnPoint
 {
 	DECLARE_CLASS( CTeamVehicleSpawnPoint, CTeamSpawnPoint );
 public:
-	void	Activate( void );
+	void	Activate( void ) override;
 	bool	IsValid( void );
 
 	COutputEvent m_OnVehicleSpawn;

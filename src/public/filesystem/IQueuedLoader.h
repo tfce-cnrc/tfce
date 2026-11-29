@@ -88,9 +88,9 @@ public:
 // Default implementation
 class CResourcePreload : public IResourcePreload
 {
-	void PurgeUnreferencedResources()	{}
-	void OnEndMapLoading( bool bAbort )	{}
-	void PurgeAll() {}
+	void PurgeUnreferencedResources() override	{}
+	void OnEndMapLoading( bool bAbort ) override	{}
+	void PurgeAll() override {}
 };
 
 // UI can install progress notification

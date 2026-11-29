@@ -19,13 +19,13 @@ class CSpellPickup : public CTFPowerup
 public:
 	CSpellPickup();
 
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual void	Precache() OVERRIDE;
+	void	Spawn( void ) OVERRIDE;
+	void	Precache() OVERRIDE;
 
-	virtual bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
-	virtual const char *GetPowerupModel( void ) OVERRIDE;
-	virtual const char *GetDefaultPowerupModel( void ) OVERRIDE { return "models/props_halloween/hwn_spellbook_upright.mdl"; }
-	virtual bool	ItemCanBeTouchedByPlayer( CBasePlayer *pPlayer ) OVERRIDE;
+	bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	const char *GetPowerupModel( void ) OVERRIDE;
+	const char *GetDefaultPowerupModel( void ) OVERRIDE { return "models/props_halloween/hwn_spellbook_upright.mdl"; }
+	bool	ItemCanBeTouchedByPlayer( CBasePlayer *pPlayer ) OVERRIDE;
 
 	void SetTier( int nTier ) { m_nTier = nTier; }
 

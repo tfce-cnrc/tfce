@@ -58,30 +58,30 @@ public:
 		m_flNextTurnAct = 0.0f;
 	}
 
-	void 	MoveClimbStart( const Vector &climbDest, const Vector &climbDir, float climbDist, float yaw );
-	void 	MoveJumpStart( const Vector &velocity );
+	void 	MoveClimbStart( const Vector &climbDest, const Vector &climbDir, float climbDist, float yaw ) override;
+	void 	MoveJumpStart( const Vector &velocity ) override;
 
-	void	ResetMoveCalculations();
-	void	MoveStart();
+	void	ResetMoveCalculations() override;
+	void	MoveStart() override;
 	void	ResetGoalSequence();
-	void	MoveStop();
-	void	MovePaused();
+	void	MoveStop() override;
+	void	MovePaused() override;
 	void	MoveContinue();
 
-	float	OverrideMaxYawSpeed( Activity activity );
-	void	UpdateYaw( int speed );
-	void	RecalculateYawSpeed(); 
+	float	OverrideMaxYawSpeed( Activity activity ) override;
+	void	UpdateYaw( int speed ) override;
+	void	RecalculateYawSpeed() override; 
 
 	bool	IsDeceleratingToGoal() const	{ return m_bDeceleratingToGoal; }
 	float	GetMoveScriptTotalTime();
 
-	void	MaintainTurnActivity( void );
-	bool	AddTurnGesture( float flYD );
+	void	MaintainTurnActivity( void ) override;
+	bool	AddTurnGesture( float flYD ) override;
 
 
 private:
-	AIMotorMoveResult_t MoveGroundExecute( const AILocalMoveGoal_t &move, AIMoveTrace_t *pTraceResult );
-	AIMotorMoveResult_t MoveFlyExecute( const AILocalMoveGoal_t &move, AIMoveTrace_t *pTraceResult );
+	AIMotorMoveResult_t MoveGroundExecute( const AILocalMoveGoal_t &move, AIMoveTrace_t *pTraceResult ) override;
+	AIMotorMoveResult_t MoveFlyExecute( const AILocalMoveGoal_t &move, AIMoveTrace_t *pTraceResult ) override;
 
 
 	// --------------------------------

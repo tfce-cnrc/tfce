@@ -20,13 +20,13 @@ public:
 
 	CEntitySpawnPoint() {}
 
-	virtual void	Spawn( void );
-	virtual void	UpdateOnRemove( void );
+	void	Spawn( void ) override;
+	void	UpdateOnRemove( void ) override;
 	bool			IsUsed( void ) { return (m_hMyEntity.Get() != NULL); }
 	void			SetEntity( CBaseEntity* pEnt ) { m_hMyEntity = pEnt; }
 	void			RespawnNotifyThink( void );
 
-	virtual void	OnEntityDeleted( CBaseEntity* pEntity );
+	void	OnEntityDeleted( CBaseEntity* pEntity ) override;
 
 private:
 	string_t		m_iszSpawnManagerName;
@@ -44,9 +44,9 @@ public:
 
 	CEntitySpawnManager() {}
 
-	virtual void	Spawn( void );
+	void	Spawn( void ) override;
 	void			RegisterSpawnPoint( CEntitySpawnPoint* pNewPoint );
-	virtual void	Activate( void );
+	void	Activate( void ) override;
 	void			SpawnAllEntities( void );
 	bool			SpawnEntity( void );
 	int				GetRespawnTime( void ) { return m_iRespawnTime; }

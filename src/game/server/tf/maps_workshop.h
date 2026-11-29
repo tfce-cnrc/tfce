@@ -94,7 +94,7 @@ public:
 
 	bool Init( void ) OVERRIDE;
 	void Shutdown( void ) OVERRIDE;
-	virtual const char* Name( void ) OVERRIDE { return "TFMapsWorkshop"; }
+	const char* Name( void ) OVERRIDE { return "TFMapsWorkshop"; }
 
 	// Recheck subscriptions and on-disk maps for sync
 	void Refresh();

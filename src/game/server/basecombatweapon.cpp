@@ -260,7 +260,7 @@ public:
 			}
 		}
 	}
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = (CBaseEntity *)pServerEntity;
 
@@ -639,7 +639,7 @@ public:
 	}
 
 
-	virtual void LevelShutdownPostEntity()  
+	void LevelShutdownPostEntity() override  
 	{ 
 		m_list.Purge();
 	}

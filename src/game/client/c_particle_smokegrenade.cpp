@@ -75,23 +75,23 @@ public:
 
 // C_BaseEntity.
 public:
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual void	CleanupToolRecordingState( KeyValues *msg );
+	void	CleanupToolRecordingState( KeyValues *msg ) override;
 
 // IPrototypeAppEffect.
 public:
-	virtual void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs);
+	void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs) override;
 
 
 // IParticleEffect.
 public:
-	virtual void	Update(float fTimeDelta);
-	virtual void	RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void	SimulateParticles( CParticleSimulateIterator *pIterator );
-	virtual void	NotifyRemove();
+	void	Update(float fTimeDelta) override;
+	void	RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void	SimulateParticles( CParticleSimulateIterator *pIterator ) override;
+	void	NotifyRemove() override;
 	virtual void	GetParticlePosition( Particle *pParticle, Vector& worldpos );
-	virtual void	ClientThink();
+	void	ClientThink() override;
 
 
 // Proxies.

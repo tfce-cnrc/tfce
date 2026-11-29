@@ -140,8 +140,8 @@ class CDragDropHelperPanel : public Panel
 public:
 	CDragDropHelperPanel();
 
-	virtual VPANEL IsWithinTraverse(int x, int y, bool traversePopups);
-	virtual void PostChildPaint();
+	VPANEL IsWithinTraverse(int x, int y, bool traversePopups) override;
+	void PostChildPaint() override;
 
 	void AddPanel( Panel *current );
 
@@ -5766,19 +5766,19 @@ bool Panel::IsMouseInputEnabled()
 class CFloatProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		kv->SetFloat( entry->name(), *(float *)data );
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		*(float *)data = kv->GetFloat( entry->name() );
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		*(float *)data = atof( entry->defaultvalue() );
@@ -5788,7 +5788,7 @@ public:
 class CProportionalFloatProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		float f = *(float *)data;
@@ -5796,7 +5796,7 @@ public:
 		kv->SetFloat( entry->name(), f );
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		float f = kv->GetFloat( entry->name() );
@@ -5804,7 +5804,7 @@ public:
 		*(float *)data = f;
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		float f = atof( entry->defaultvalue() );
@@ -5816,19 +5816,19 @@ public:
 class CIntProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		kv->SetInt( entry->name(), *(int *)data );
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		*(int *)data = kv->GetInt( entry->name() );
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		*(int *)data = atoi( entry->defaultvalue() );
@@ -5838,7 +5838,7 @@ public:
 class CProportionalIntProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		int i = *(int *)data;
@@ -5846,14 +5846,14 @@ public:
 		kv->SetInt( entry->name(), i );
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		int i = kv->GetInt( entry->name() );
 		i = scheme()->GetProportionalScaledValueEx( panel->GetScheme(), i );
 		*(int *)data = i;
 	}
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		int i = atoi( entry->defaultvalue() );
@@ -5893,18 +5893,18 @@ public:
 		return pPanel->GetWide();
 	}
 
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		// Won't work with this, don't use it.
 		Assert(0);
 	}
 
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		*(int *)data = ExtractValue( panel, kv->GetString( entry->name() ) );
 	}
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		*(int *)data = ExtractValue( panel, entry->defaultvalue() );
@@ -5914,7 +5914,7 @@ public:
 class CProportionalIntWithScreenspacePropertyY : public CProportionalIntWithScreenspacePropertyX
 {
 public:
-	virtual int GetScreenSize( Panel *pPanel ) const OVERRIDE
+	int GetScreenSize( Panel *pPanel ) const OVERRIDE
 	{
 		int nParentWide, nParentTall;
 		if (pPanel->IsProportional() && pPanel->GetParent())
@@ -5930,7 +5930,7 @@ public:
 		return nParentTall;
 	}
 
-	virtual int GetPanelDimension(Panel *pPanel) const OVERRIDE
+	int GetPanelDimension(Panel *pPanel) const OVERRIDE
 	{
 		return pPanel->GetTall();
 	}
@@ -5963,18 +5963,18 @@ public:
 		return Compute( pPanel, nBuildFlags, pszKey, nParentWide, nParentTall, false );
 	}
 
-	virtual void GetData(Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry)
+	void GetData(Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry) override
 	{
 		// Won't work with this, don't use it.
 		Assert(0);
 	}
 
-	virtual void SetData(Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry)
+	void SetData(Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry) override
 	{
 		void *data = (void *)((*entry->m_pfnLookup)(panel));
 		*(int *)data = ExtractValue(panel, kv->GetString(entry->name()));
 	}
-	virtual void InitFromDefault(Panel *panel, PanelAnimationMapEntry *entry)
+	void InitFromDefault(Panel *panel, PanelAnimationMapEntry *entry) override
 	{
 		void *data = (void *)((*entry->m_pfnLookup)(panel));
 		*(int *)data = ExtractValue(panel, entry->defaultvalue());
@@ -5994,7 +5994,7 @@ private:
 class CProportionalHeightProperty : public CProportionalWidthProperty
 {
 private:
-	virtual int Compute(Panel* pPanel, unsigned int& nBuildFlags, const char *pszKey, int nParentWide, int nParentTall, bool bComputingOther) OVERRIDE
+	int Compute(Panel* pPanel, unsigned int& nBuildFlags, const char *pszKey, int nParentWide, int nParentTall, bool bComputingOther) OVERRIDE
 	{
 		KeyValuesAD kv( "temp" );
 		kv->SetString( "tall", pszKey );
@@ -6007,13 +6007,13 @@ private:
 class CColorProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		kv->SetColor( entry->name(), *(Color *)data );
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		vgui::IScheme *scheme = vgui::scheme()->GetIScheme( panel->GetScheme() );
 		Assert( scheme );
@@ -6033,7 +6033,7 @@ public:
 		}
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		vgui::IScheme *scheme = vgui::scheme()->GetIScheme( panel->GetScheme() );
 		Assert( scheme );
@@ -6048,19 +6048,19 @@ public:
 class CBoolProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		kv->SetInt( entry->name(), *(bool *)data ? 1 : 0 );
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		*(bool *)data = kv->GetInt( entry->name() ) ? true : false;
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		bool b = false;
@@ -6077,19 +6077,19 @@ public:
 class CStringProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		kv->SetString( entry->name(), (char *)data );
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		strcpy( (char *)data, kv->GetString( entry->name() ) );
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		strcpy( ( char * )data, entry->defaultvalue() );
@@ -6099,7 +6099,7 @@ public:
 class CHFontProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		vgui::IScheme *scheme = vgui::scheme()->GetIScheme( panel->GetScheme() );
 		Assert( scheme );
@@ -6111,7 +6111,7 @@ public:
 		}
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		vgui::IScheme *scheme = vgui::scheme()->GetIScheme( panel->GetScheme() );
 		Assert( scheme );
@@ -6123,7 +6123,7 @@ public:
 		}
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		vgui::IScheme *scheme = vgui::scheme()->GetIScheme( panel->GetScheme() );
 		Assert( scheme );
@@ -6138,7 +6138,7 @@ public:
 class CTextureIdProperty : public vgui::IPanelAnimationPropertyConverter
 {
 public:
-	virtual void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		int currentId = *(int *)data;
@@ -6156,7 +6156,7 @@ public:
 		}
 	}
 	
-	virtual void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry )
+	void SetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 
@@ -6176,7 +6176,7 @@ public:
 		*(int *)data = currentId;
 	}
 
-	virtual void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry )
+	void InitFromDefault( Panel *panel, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 

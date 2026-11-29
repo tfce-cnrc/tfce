@@ -38,7 +38,7 @@ public:
 		ivgui()->AddTickSignal( GetVPanel(), 100 );
 	}
 
-	virtual void OnTick()
+	void OnTick() override
 	{
 		BaseClass::OnThink();
 

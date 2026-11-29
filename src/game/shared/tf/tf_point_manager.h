@@ -41,22 +41,22 @@ public:
 
 	CTFPointManager();
 
-	virtual void Spawn( void ) OVERRIDE;
+	void Spawn( void ) OVERRIDE;
 
-	virtual void UpdateOnRemove( void ) OVERRIDE;
+	void UpdateOnRemove( void ) OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual void Touch( CBaseEntity *pOther ) OVERRIDE;
+	void Touch( CBaseEntity *pOther ) OVERRIDE;
 
-	virtual int UpdateTransmitState() OVERRIDE;
-	virtual unsigned int PhysicsSolidMaskForEntity( void ) const OVERRIDE;
+	int UpdateTransmitState() OVERRIDE;
+	unsigned int PhysicsSolidMaskForEntity( void ) const OVERRIDE;
 
 	virtual bool AddPoint( int iCurrentTick );
 	void PointThink();
 #else
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void ClientThink() OVERRIDE;
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
+	void ClientThink() OVERRIDE;
 #endif // GAME_DLL
 
 	void ClearPoints( void );

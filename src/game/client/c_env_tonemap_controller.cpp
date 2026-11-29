@@ -26,7 +26,7 @@ public:
 
 	C_EnvTonemapController();
 	~C_EnvTonemapController();
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 private:
 	bool m_bUseCustomAutoExposureMin;

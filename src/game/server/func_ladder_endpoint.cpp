@@ -18,7 +18,7 @@ class CFuncLadderEndPoint : public CBaseEntity
 public:
 	DECLARE_CLASS( CFuncLadderEndPoint, CBaseEntity );
 
-	virtual void Activate();
+	void Activate() override;
 
 private:
 	bool		Validate();

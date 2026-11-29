@@ -34,11 +34,11 @@ public:
 
 	CColorCorrection();
 
-	void Spawn( void );
-	int  UpdateTransmitState();
-	void Activate( void );
+	void Spawn( void ) override;
+	int  UpdateTransmitState() override;
+	void Activate( void ) override;
 
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 
 	// Inputs
 	void	InputEnable( inputdata_t &inputdata );

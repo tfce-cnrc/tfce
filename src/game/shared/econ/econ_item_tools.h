@@ -61,7 +61,7 @@ class CEconTool_WrappedGift : public IEconTool
 public:
 	CEconTool_WrappedGift( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV );
 
-	virtual bool BFinishInitialization() OVERRIDE;
+	bool BFinishInitialization() OVERRIDE;
 
 	bool BIsGlobalGift() const { return m_bIsGlobalGift; }
 	// Allows the item to be directly used rather than via the trading system
@@ -86,7 +86,7 @@ class CEconTool_WeddingRing : public IEconTool
 public:
 	CEconTool_WeddingRing( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) { }
 
-	virtual bool RequiresToolEscrowPeriod() const { return false; }
+	bool RequiresToolEscrowPeriod() const override { return false; }
 
 
 };
@@ -151,11 +151,11 @@ public:
 	CEconTool_ItemDynamicRecipe( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV );
 	~CEconTool_ItemDynamicRecipe();
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
-	virtual bool BFinishInitialization() OVERRIDE;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
+	bool BFinishInitialization() OVERRIDE;
 
 #ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
+	bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 #endif // CLIENT_DLL
 
 
@@ -229,10 +229,10 @@ public:
 	public:
 		CDynamicRecipeComponentDefinedItem( bool bIsOutput, const CBaseRecipeComponent* pParent );
 		virtual ~CDynamicRecipeComponentDefinedItem();
-		virtual bool BFinishInitialization_Internal( CUtlVector<CUtlString>* pVecErrors, ComponentAttribVector_t* attribVec ) OVERRIDE;
+		bool BFinishInitialization_Internal( CUtlVector<CUtlString>* pVecErrors, ComponentAttribVector_t* attribVec ) OVERRIDE;
 	protected:
 
-		virtual bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
+		bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
 
 		friend class CDynamicRecipeComponentLootList;
 	};
@@ -247,9 +247,9 @@ public:
 	public:
 		CDynamicRecipeComponentLootList( bool bIsOutput, const CBaseRecipeComponent* pParent );
 		virtual ~CDynamicRecipeComponentLootList();
-		virtual bool BFinishInitialization_Internal( CUtlVector<CUtlString>* pVecErrors, ComponentAttribVector_t* attribVec ) OVERRIDE;
+		bool BFinishInitialization_Internal( CUtlVector<CUtlString>* pVecErrors, ComponentAttribVector_t* attribVec ) OVERRIDE;
 	protected:
-		virtual bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
+		bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
 	
 	private:
 	};
@@ -258,7 +258,7 @@ public:
 	{
 	public:
 		CRecipeComponentInputDefIndexIterator( EItemDefUniqueness_t eUniqueness );
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef,
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef,
 											  const CAttribute_DynamicRecipeComponent& value ) OVERRIDE;
 
 		const CUtlVector< item_definition_index_t >& GetMatchingComponentInputs() const { return m_vecInputItemDefs; }
@@ -284,7 +284,7 @@ class CWorldItemPlacementAttributeIterator : public CEconItemSpecificAttributeIt
 public:
 	CWorldItemPlacementAttributeIterator() {}
 
-	virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_WorldItemPlacement &value ) OVERRIDE
+	bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_WorldItemPlacement &value ) OVERRIDE
 	{
 		Assert( pAttrDef );
 		if ( pAttrDef )
@@ -326,13 +326,13 @@ public:
 		m_sItemDescLocToken = pUsageKV ? pUsageKV->GetString( "item_desc_tool_target", "" ) : "";
 	}
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
 
 	const char *GetItemDescToolTargetLocToken() const { return m_sItemDescLocToken.String(); }
 
 
 #ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
+	bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 #endif // CLIENT_DLL
 
 private:
@@ -350,7 +350,7 @@ public:
 	CEconTool_KillStreakifier( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
 		: CEconTool_Xifier( pszTypeName, pszUseString, unCapabilities, pUsageKV ) {}
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
 
 
 };
@@ -363,7 +363,7 @@ public:
 	{
 	}
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
 
 
 };
@@ -375,7 +375,7 @@ public:
 	CEconTool_Unusualifier( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
 		: CEconTool_Xifier( pszTypeName, pszUseString, unCapabilities, pUsageKV ) {}
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
 
 
 };
@@ -407,10 +407,10 @@ public:
 
 	int GetChargesForItemDefId ( item_definition_index_t defIndex ) const;
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
 
 #ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
+	bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 #endif // CLIENT_DLL
 
 
@@ -473,7 +473,7 @@ public:
 		}
 	}
 
-	virtual bool BFinishInitialization() OVERRIDE
+	bool BFinishInitialization() OVERRIDE
 	{
 		// Make sure we didn't fail to find any attributes.
 		FOR_EACH_VEC( m_vecAttributes, i )
@@ -490,10 +490,10 @@ public:
 
 	const UpgradeCardAttributeVec_t& GetAttributes() const { return m_vecAttributes; }
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const OVERRIDE;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const OVERRIDE;
 
 #ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
+	bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 
 #endif // CLIENT_DLL
  
@@ -520,7 +520,7 @@ public:
 		}
 	}
 
-	virtual bool BFinishInitialization() OVERRIDE
+	bool BFinishInitialization() OVERRIDE
 	{
 		return m_iClass > 0
 			&& m_iClass < LOADOUT_COUNT
@@ -530,10 +530,10 @@ public:
 	int GetOutputClass() const { return m_iClass; }
 	const CEconTool_TagsList& GetRequiredTags() const { return m_RequiredTags; }
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
 
 #ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
+	bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 
 #endif // CLIENT_DLL
 
@@ -558,7 +558,7 @@ public:
 		}
 	}
 
-	virtual bool BFinishInitialization() OVERRIDE
+	bool BFinishInitialization() OVERRIDE
 	{
 		return m_iBackpackSlots > 0
 			&& IEconTool::BFinishInitialization();
@@ -589,7 +589,7 @@ class CEconTool_DuckToken: public IEconTool
 public:
 	CEconTool_DuckToken( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
 
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
 
 
 };
@@ -632,7 +632,7 @@ public:
 		}
 	}
 
-	virtual bool BFinishInitialization() OVERRIDE
+	bool BFinishInitialization() OVERRIDE
 	{
 		return m_pszClaimType
 			&& IEconTool::BFinishInitialization();
@@ -674,7 +674,7 @@ public:
 		}
 	}
 
-	virtual bool BFinishInitialization() OVERRIDE
+	bool BFinishInitialization() OVERRIDE
 	{
 		return m_pszLootListName
 			&& m_iMaxRecipients > 0
@@ -711,9 +711,9 @@ class CEconTool_GiftWrap : public IEconTool
 public:
 	CEconTool_GiftWrap( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV );
 
-	virtual bool BFinishInitialization() OVERRIDE;
-	virtual bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const;
-	virtual bool RequiresToolEscrowPeriod() const { return false; }
+	bool BFinishInitialization() OVERRIDE;
+	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
+	bool RequiresToolEscrowPeriod() const override { return false; }
 
 	const CEconItemDefinition *GetWrappedItemDefinition() const { Assert( m_pWrappedGiftItemDef ); return m_pWrappedGiftItemDef; }
 
@@ -781,7 +781,7 @@ public:
 		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) {}
 
 #ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
+	bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }
 #endif // CLIENT_DLL
 };
 
@@ -809,7 +809,7 @@ class CCountUserGeneratedAttributeIterator : public IEconItemUntypedAttributeIte
 public:
 	CCountUserGeneratedAttributeIterator() : m_iCount( 0 ) { }
 
-	virtual bool OnIterateAttributeValueUntyped( const CEconItemAttributeDefinition *pAttrDef ) OVERRIDE
+	bool OnIterateAttributeValueUntyped( const CEconItemAttributeDefinition *pAttrDef ) OVERRIDE
 	{
 		if ( pAttrDef->GetUserGenerationType() != 0 )
 		{

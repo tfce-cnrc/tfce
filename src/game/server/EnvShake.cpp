@@ -20,7 +20,7 @@ class CPhysicsShake : public IMotionEvent
 	DECLARE_SIMPLE_DATADESC();
 
 public:
-	virtual simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular )
+	simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override
 	{
 		Vector contact;
 		if ( !pObject->GetContactPoint( &contact, NULL ) )
@@ -62,8 +62,8 @@ public:
 	DECLARE_CLASS( CEnvShake, CPointEntity );
 
 			~CEnvShake( void );
-	virtual void	Spawn( void );
-	virtual void	OnRestore( void );
+	void	Spawn( void ) override;
+	void	OnRestore( void ) override;
 
 	inline	float	Amplitude( void ) { return m_Amplitude; }
 	inline	float	Frequency( void ) { return m_Frequency; }
@@ -74,7 +74,7 @@ public:
 	inline	void	SetDuration( float duration ) { m_Duration = duration; }
 	inline	void	SetRadius( float radius ) { m_Radius = radius; }
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	// Input handlers
 	void InputStartShake( inputdata_t &inputdata );
@@ -84,7 +84,7 @@ public:
 
 	// Causes the camera/physics shakes to happen:
 	void ApplyShake( ShakeCommand_t command ); 
-	void Think( void );
+	void Think( void ) override;
 };
 
 LINK_ENTITY_TO_CLASS( env_shake, CEnvShake );

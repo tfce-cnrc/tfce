@@ -630,7 +630,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		if ( !PassServerEntityFilter( pHandleEntity, m_pPassEnt ) )
 			return false;

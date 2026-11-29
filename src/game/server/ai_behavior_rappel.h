@@ -29,20 +29,20 @@ class CAI_RappelBehavior : public CAI_SimpleBehavior
 public:
 	CAI_RappelBehavior();
 	
-	void Precache( void );
-	virtual const char *GetName() {	return "Rappel"; }
+	void Precache( void ) override;
+	const char *GetName() override {	return "Rappel"; }
 
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
-	virtual bool 	CanSelectSchedule();
-	void GatherConditions();
-	void CleanupOnDeath( CBaseEntity *pCulprit = NULL, bool bFireDeathOutput = true );
+	bool 	CanSelectSchedule() override;
+	void GatherConditions() override;
+	void CleanupOnDeath( CBaseEntity *pCulprit = NULL, bool bFireDeathOutput = true ) override;
 	
 	//virtual void	BeginScheduleSelection();
 	//virtual void	EndScheduleSelection();
 
-	void StartTask( const Task_t *pTask );
-	void RunTask( const Task_t *pTask );
+	void StartTask( const Task_t *pTask ) override;
+	void RunTask( const Task_t *pTask ) override;
 
 	bool IsWaitingToRappel() { return m_bWaitingToRappel; }
 	void BeginRappel();
@@ -77,7 +77,7 @@ public:
 public:
 
 private:
-	virtual int		SelectSchedule();
+	int		SelectSchedule() override;
 
 	//---------------------------------
 	bool	m_bWaitingToRappel;

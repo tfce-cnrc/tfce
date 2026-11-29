@@ -251,7 +251,7 @@ public:
 	void							operator delete( void *pMem, int nBlockUse, const char *pFileName, int nLine ) { operator delete( pMem ); }
 
 	// This just picks one of the routes to IClientUnknown.
-	IClientUnknown*					GetIClientUnknown()	{ return this; }
+	IClientUnknown*					GetIClientUnknown() override	{ return this; }
 	virtual C_BaseAnimating*		GetBaseAnimating() { return NULL; }
 	virtual void					SetClassname( const char *className );
 
@@ -260,8 +260,8 @@ public:
 // IClientUnknown overrides.
 public:
 
-	virtual void SetRefEHandle( const CBaseHandle &handle );
-	virtual const CBaseHandle& GetRefEHandle() const;
+	void SetRefEHandle( const CBaseHandle &handle ) override;
+	const CBaseHandle& GetRefEHandle() const override;
 
 	void					SetToolHandle( HTOOLHANDLE handle );
 	HTOOLHANDLE				GetToolHandle() const;
@@ -272,48 +272,48 @@ public:
 	void					SetToolRecording( bool recording );
 	bool					IsToolRecording() const;
 	bool					HasRecordedThisFrame() const;
-	virtual void			RecordToolMessage();
+	void			RecordToolMessage() override;
 
 	// used to exclude entities from being recorded in the SFM tools
 	void					DontRecordInTools();
 	bool					ShouldRecordInTools() const;
 
-	virtual void					Release();
-	virtual ICollideable*			GetCollideable()		{ return &m_Collision; }
-	virtual IClientNetworkable*		GetClientNetworkable()	{ return this; }
-	virtual IClientRenderable*		GetClientRenderable()	{ return this; }
-	virtual IClientEntity*			GetIClientEntity()		{ return this; }
-	virtual C_BaseEntity*			GetBaseEntity()			{ return this; }
-	virtual IClientThinkable*		GetClientThinkable()	{ return this; }
+	void					Release() override;
+	ICollideable*			GetCollideable() override		{ return &m_Collision; }
+	IClientNetworkable*		GetClientNetworkable() override	{ return this; }
+	IClientRenderable*		GetClientRenderable() override	{ return this; }
+	IClientEntity*			GetIClientEntity() override		{ return this; }
+	C_BaseEntity*			GetBaseEntity() override			{ return this; }
+	IClientThinkable*		GetClientThinkable() override	{ return this; }
 
 
 // Methods of IClientRenderable
 public:
 
-	virtual const Vector&			GetRenderOrigin( void );
-	virtual const QAngle&			GetRenderAngles( void );
+	const Vector&			GetRenderOrigin( void ) override;
+	const QAngle&			GetRenderAngles( void ) override;
 	virtual Vector					GetObserverCamOrigin( void ) { return GetRenderOrigin(); }	// Return the origin for player observers tracking this target
-	virtual const matrix3x4_t &		RenderableToWorldTransform();
-	virtual bool					IsTransparent( void );
-	virtual bool					IsTwoPass( void );
-	virtual bool					UsesPowerOfTwoFrameBufferTexture();
-	virtual bool					UsesFullFrameBufferTexture();
-	virtual bool					IgnoresZBuffer( void ) const;
-	virtual const model_t			*GetModel( void ) const;
-	virtual int						DrawModel( int flags );
-	virtual void					ComputeFxBlend( void );
-	virtual int						GetFxBlend( void );
-	virtual bool					LODTest() { return true; }   // NOTE: UNUSED
-	virtual void					GetRenderBounds( Vector& mins, Vector& maxs );
-	virtual IPVSNotify*				GetPVSNotifyInterface();
-	virtual void					GetRenderBoundsWorldspace( Vector& absMins, Vector& absMaxs );
+	const matrix3x4_t &		RenderableToWorldTransform() override;
+	bool					IsTransparent( void ) override;
+	bool					IsTwoPass( void ) override;
+	bool					UsesPowerOfTwoFrameBufferTexture() override;
+	bool					UsesFullFrameBufferTexture() override;
+	bool					IgnoresZBuffer( void ) const override;
+	const model_t			*GetModel( void ) const override;
+	int						DrawModel( int flags ) override;
+	void					ComputeFxBlend( void ) override;
+	int						GetFxBlend( void ) override;
+	bool					LODTest() override { return true; }   // NOTE: UNUSED
+	void					GetRenderBounds( Vector& mins, Vector& maxs ) override;
+	IPVSNotify*				GetPVSNotifyInterface() override;
+	void					GetRenderBoundsWorldspace( Vector& absMins, Vector& absMaxs ) override;
 
-	virtual void					GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType );
+	void					GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType ) override;
 
 	// Determine the color modulation amount
-	virtual void					GetColorModulation( float* color );
+	void					GetColorModulation( float* color ) override;
 
-	virtual void OnThreadedDrawSetup() {}
+	void OnThreadedDrawSetup() override {}
 public:
 	virtual bool					TestCollision( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
 	virtual bool					TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
@@ -331,22 +331,22 @@ public:
 
 // IClientNetworkable implementation.
 public:
-	virtual void					NotifyShouldTransmit( ShouldTransmitState_t state );
+	void					NotifyShouldTransmit( ShouldTransmitState_t state ) override;
 
 	// save out interpolated values
-	virtual void					PreDataUpdate( DataUpdateType_t updateType );
-	virtual void					PostDataUpdate( DataUpdateType_t updateType );
-	virtual void					OnDataUnchangedInPVS();
+	void					PreDataUpdate( DataUpdateType_t updateType ) override;
+	void					PostDataUpdate( DataUpdateType_t updateType ) override;
+	void					OnDataUnchangedInPVS() override;
 
 	virtual void					ValidateModelIndex( void );
 
 	// pvs info. NOTE: Do not override these!!
 	virtual void					SetDormant( bool bDormant );
-	virtual bool					IsDormant( void );
+	bool					IsDormant( void ) override;
 
 	// Tells the entity that it's about to be destroyed due to the client receiving
 	// an uncompressed update that's caused it to destroy all entities & recreate them.
-	virtual void					SetDestroyedOnRecreateEntities( void );
+	void					SetDestroyedOnRecreateEntities( void ) override;
 
 	virtual int				GetEFlags() const;
 	virtual void			SetEFlags( int iEFlags );
@@ -357,24 +357,24 @@ public:
 	// checks to see if the entity is marked for deletion
 	bool							IsMarkedForDeletion( void );
 
-	virtual int						entindex( void ) const;
+	int						entindex( void ) const override;
 	
 	// This works for client-only entities and returns the GetEntryIndex() of the entity's handle,
 	// so the sound system can get an IClientEntity from it.
 	int GetSoundSourceIndex() const;	
 
 	// Server to client message received
-	virtual void					ReceiveMessage( int classID, bf_read &msg );
+	void					ReceiveMessage( int classID, bf_read &msg ) override;
 
-	virtual void*					GetDataTableBasePtr();
+	void*					GetDataTableBasePtr() override;
 
 // IClientThinkable.
 public:
 	// Called whenever you registered for a think message (with SetNextClientThink).
-	virtual void					ClientThink();
+	void					ClientThink() override;
 
-	virtual ClientThinkHandle_t		GetThinkHandle();
-	virtual void					SetThinkHandle( ClientThinkHandle_t hThink );
+	ClientThinkHandle_t		GetThinkHandle() override;
+	void					SetThinkHandle( ClientThinkHandle_t hThink ) override;
 
 
 public:
@@ -450,16 +450,16 @@ public:
 
 // IClientEntity implementation.
 public:
-	virtual bool					SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime );
-	virtual void					SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
-	virtual bool					UsesFlexDelayedWeights() { return false; }
-	virtual void					DoAnimationEvents( void );
+	bool					SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime ) override;
+	void					SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) override;
+	bool					UsesFlexDelayedWeights() override { return false; }
+	void					DoAnimationEvents( void ) override;
 
 	// Add entity to visible entities list?
 	virtual void					AddEntity( void );
 
-	virtual const Vector&			GetAbsOrigin( void ) const;
-	virtual const QAngle&			GetAbsAngles( void ) const;
+	const Vector&			GetAbsOrigin( void ) const override;
+	const QAngle&			GetAbsAngles( void ) const override;
 
 	const Vector&					GetNetworkOrigin() const;
 	const QAngle&					GetNetworkAngles() const;
@@ -558,17 +558,17 @@ public:
 	void							RemoveSolidFlags( int nFlags );
 	bool							IsSolid() const;
 
-	virtual class CMouthInfo		*GetMouth( void );
+	class CMouthInfo		*GetMouth( void ) override;
 
 	// Retrieve sound spatialization info for the specified sound on this entity
 	// Return false to indicate sound is not audible
-	virtual bool					GetSoundSpatialization( SpatializationInfo_t& info );
+	bool					GetSoundSpatialization( SpatializationInfo_t& info ) override;
 
 	// Attachments
-	virtual int						LookupAttachment( const char *pAttachmentName ) { return -1; }
-	virtual bool					GetAttachment( int number, matrix3x4_t &matrix );
+	int						LookupAttachment( const char *pAttachmentName ) override { return -1; }
+	bool					GetAttachment( int number, matrix3x4_t &matrix ) override;
 	virtual bool					GetAttachment( int number, Vector &origin );
-	virtual	bool					GetAttachment( int number, Vector &origin, QAngle &angles );
+	bool					GetAttachment( int number, Vector &origin, QAngle &angles ) override;
 	virtual bool					GetAttachmentVelocity( int number, Vector &originVel, Quaternion &angleVel );
 
 	// Team handling
@@ -651,10 +651,10 @@ public:
 	// This event is triggered during the simulation phase if an entity's data has changed. It is 
 	// better to hook this instead of PostDataUpdate() because in PostDataUpdate(), server entity origins
 	// are incorrect and attachment points can't be used.
-	virtual void					OnDataChanged( DataUpdateType_t type );
+	void					OnDataChanged( DataUpdateType_t type ) override;
 
 	// This is called once per frame before any data is read in from the server.
-	virtual void					OnPreDataChanged( DataUpdateType_t type );
+	void					OnPreDataChanged( DataUpdateType_t type ) override;
 
 	bool IsStandable() const;
 	bool IsBSPModel() const;
@@ -687,7 +687,7 @@ public:
 	// is put into the spatial partition.
 	virtual CollideType_t			GetCollideType( void );
 
-	virtual bool					ShouldDraw();
+	bool					ShouldDraw() override;
 	inline	bool					IsVisible() const { return m_hRender != INVALID_CLIENT_RENDER_HANDLE; }
 	virtual void					UpdateVisibility();
 	
@@ -753,17 +753,17 @@ public:
 	float							HealthFraction() const;
 
 	// Should this object cast shadows?
-	virtual ShadowType_t			ShadowCastType();
+	ShadowType_t			ShadowCastType() override;
 
 	// Should this object receive shadows?
-	virtual bool					ShouldReceiveProjectedTextures( int flags );
+	bool					ShouldReceiveProjectedTextures( int flags ) override;
 
 	// Shadow-related methods
-	virtual bool IsShadowDirty( );
-	virtual void MarkShadowDirty( bool bDirty );
-	virtual IClientRenderable *GetShadowParent();
-	virtual IClientRenderable *FirstShadowChild();
-	virtual IClientRenderable *NextShadowPeer();
+	bool IsShadowDirty( ) override;
+	void MarkShadowDirty( bool bDirty ) override;
+	IClientRenderable *GetShadowParent() override;
+	IClientRenderable *FirstShadowChild() override;
+	IClientRenderable *NextShadowPeer() override;
 
 	// Sets up a render handle so the leaf system will draw this entity.
 	void							AddToLeafSystem();
@@ -1108,8 +1108,8 @@ public:
 	CBaseEntity			*GetFollowedEntity();
 
 	// For shadows rendering the correct body + sequence...
-	virtual int GetBody() { return 0; }
-	virtual int GetSkin() { return 0; }
+	int GetBody() override { return 0; }
+	int GetSkin() override { return 0; }
 
 	// Stubs on client
 	void	NetworkStateManualMode( bool activate )		{ }
@@ -1161,13 +1161,13 @@ public:
 #endif
 
 	// Gets the model instance + shadow handle
-	virtual ModelInstanceHandle_t GetModelInstance() { return m_ModelInstance; }
+	ModelInstanceHandle_t GetModelInstance() override { return m_ModelInstance; }
 	void SetModelInstance( ModelInstanceHandle_t hInstance) { m_ModelInstance = hInstance; }
 	bool SnatchModelInstance( C_BaseEntity * pToEntity );
-	virtual ClientShadowHandle_t GetShadowHandle() const	{ return m_ShadowHandle; }
-	virtual ClientRenderHandle_t&	RenderHandle();
+	ClientShadowHandle_t GetShadowHandle() const override	{ return m_ShadowHandle; }
+	ClientRenderHandle_t&	RenderHandle() override;
 
-	void CreateModelInstance();
+	void CreateModelInstance() override;
 
 	// Sets the origin + angles to match the last position received
 	void MoveToLastReceivedPosition( bool force = false );
@@ -1373,8 +1373,8 @@ public:
 	int								GetTextureFrameIndex( void );
 	void							SetTextureFrameIndex( int iIndex );
 
-	virtual bool					GetShadowCastDistance( float *pDist, ShadowType_t shadowType ) const;
-	virtual bool					GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const;
+	bool					GetShadowCastDistance( float *pDist, ShadowType_t shadowType ) const override;
+	bool					GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const override;
 	virtual C_BaseEntity 			*GetShadowUseOtherEntity( void ) const;
 	virtual void					SetShadowUseOtherEntity( C_BaseEntity *pEntity );
 
@@ -1668,7 +1668,7 @@ private:
 public:
 	float							m_fRenderingClipPlane[4]; //world space clip plane when drawing
 	bool							m_bEnableRenderingClipPlane; //true to use the custom clip plane when drawing
-	float *							GetRenderClipPlane( void ); // Rendering clip plane, should be 4 floats, return value of NULL indicates a disabled render clip plane
+	float *							GetRenderClipPlane( void ) override; // Rendering clip plane, should be 4 floats, return value of NULL indicates a disabled render clip plane
 
 protected:
 

@@ -18,12 +18,12 @@ class CTFSteamStats : public CAutoGameSystem, public CGameEventListener
 {
 public:
 	CTFSteamStats();
-	virtual void PostInit();
-	virtual void LevelShutdownPreEntity();
+	void PostInit() override;
+	void LevelShutdownPreEntity() override;
 	virtual void UploadStats();
 
 private:
-	void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 	void SetNextForceUploadTime();
 	void ReportLiveStats();	// Xbox 360
 	float m_flTimeNextForceUpload;

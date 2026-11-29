@@ -29,12 +29,12 @@ public:
 					C_RecipientFilter();
 	virtual			~C_RecipientFilter();
 
-	virtual bool	IsReliable( void ) const;
+	bool	IsReliable( void ) const override;
 
-	virtual int		GetRecipientCount( void ) const;
-	virtual int		GetRecipientIndex( int slot ) const;
+	int		GetRecipientCount( void ) const override;
+	int		GetRecipientIndex( int slot ) const override;
 
-	virtual bool	IsInitMessage( void ) const { return false; };
+	bool	IsInitMessage( void ) const override { return false; };
 
 public:
 

@@ -47,9 +47,9 @@ public:
 	void					InitializeAttributes( void );
 	void					DebugDescribe( void );
 	Activity				TranslateViewmodelHandActivity( Activity actBase );
-	virtual void			UpdateOnRemove( void );
+	void			UpdateOnRemove( void ) override;
 
-	virtual CStudioHdr *	OnNewModel();
+	CStudioHdr *	OnNewModel() override;
 
 #if !defined( CLIENT_DLL )
 	virtual void 			GiveTo( CBaseEntity *pOther ) {}
@@ -70,21 +70,21 @@ public:
 		PARTICLE_SYSTEM_STATE_VISIBLE_VM
 	};
 
-	virtual void			Release();
-	virtual void			SetDormant( bool bDormant );
-	virtual void			OnPreDataChanged( DataUpdateType_t type );
-	virtual void			OnDataChanged( DataUpdateType_t updateType );
+	void			Release() override;
+	void			SetDormant( bool bDormant ) override;
+	void			OnPreDataChanged( DataUpdateType_t type ) override;
+	void			OnDataChanged( DataUpdateType_t updateType ) override;
 	virtual bool			ShouldShowToolTip( void	) { return true; }
-	virtual bool			InitializeAsClientEntity( const char *pszModelName, RenderGroup_t renderGroup );
-	virtual bool			OnInternalDrawModel( ClientModelRenderInfo_t *pInfo );
-	virtual IMaterial		*GetEconWeaponMaterialOverride( int iTeam ) OVERRIDE;
-	virtual void			FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options );
+	bool			InitializeAsClientEntity( const char *pszModelName, RenderGroup_t renderGroup ) override;
+	bool			OnInternalDrawModel( ClientModelRenderInfo_t *pInfo ) override;
+	IMaterial		*GetEconWeaponMaterialOverride( int iTeam ) OVERRIDE;
+	void			FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) override;
 	virtual bool			OnFireEvent( C_BaseViewModel *pViewModel, const Vector& origin, const QAngle& angles, int event, const char *options );
 	bool					InternalFireEvent( const Vector& origin, const QAngle& angles, int event, const char *options );
 
 	// Custom flex controllers
-	virtual bool			UsesFlexDelayedWeights( void );
-	virtual	void			SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
+	bool			UsesFlexDelayedWeights( void ) override;
+	void			SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) override;
 	float					m_flFlexDelayTime;
 	float *					m_flFlexDelayedWeight;
 	int						m_cFlexDelayedWeight;
@@ -100,10 +100,10 @@ public:
 	void					GetEconParticleSystems( CUtlVector<const attachedparticlesystem_t *> *out_pvecParticleSystems ) const;
 
 	// Model swaping
-	bool					ShouldDraw( void );
+	bool					ShouldDraw( void ) override;
 	bool					ShouldHideForVisionFilterFlags( void );
 
-	virtual bool			IsTransparent( void ) OVERRIDE;
+	bool			IsTransparent( void ) OVERRIDE;
 
 	// Viewmodel overriding
 	virtual bool			ViewModel_IsTransparent( void );
@@ -113,37 +113,37 @@ public:
 
 	// Attachments
 	bool					WantsToOverrideViewmodelAttachments( void ) { return (m_hViewmodelAttachment != NULL); }
-	virtual int				LookupAttachment( const char *pAttachmentName );
+	int				LookupAttachment( const char *pAttachmentName ) override;
 	virtual bool			GetAttachment( const char *szName, Vector &absOrigin ) { return BaseClass::GetAttachment(szName,absOrigin); }
 	virtual bool			GetAttachment( const char *szName, Vector &absOrigin, QAngle &absAngles ) { return BaseClass::GetAttachment(szName,absOrigin,absAngles); }
-	virtual bool			GetAttachment( int number, matrix3x4_t &matrix );
-	virtual bool			GetAttachment( int number, Vector &origin );
-	virtual	bool			GetAttachment( int number, Vector &origin, QAngle &angles );
-	virtual bool			GetAttachmentVelocity( int number, Vector &originVel, Quaternion &angleVel );
+	bool			GetAttachment( int number, matrix3x4_t &matrix ) override;
+	bool			GetAttachment( int number, Vector &origin ) override;
+	bool			GetAttachment( int number, Vector &origin, QAngle &angles ) override;
+	bool			GetAttachmentVelocity( int number, Vector &originVel, Quaternion &angleVel ) override;
 
 	C_BaseAnimating			*GetViewmodelAttachment( void ) { return m_hViewmodelAttachment.Get(); }
 	virtual void			ViewModelAttachmentBlending( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask ) {}
 
 	void					SetWaitingToLoad( bool bWaiting );
 
-	virtual bool			ValidateEntityAttachedToPlayer( bool &bShouldRetry );
+	bool			ValidateEntityAttachedToPlayer( bool &bShouldRetry ) override;
 
 	virtual void			SetMaterialOverride( int team, const char *pszMaterial );
 	virtual void			SetMaterialOverride( int team, CMaterialReference &ref );
 
 	// Deal with recording
-	virtual void GetToolRecordingState( KeyValues *msg );
+	void GetToolRecordingState( KeyValues *msg ) override;
 
 #endif
 
 public:
 	// IHasAttributes
-	CAttributeManager			*GetAttributeManager( void ) { return &m_AttributeManager; }
-	CAttributeContainer			*GetAttributeContainer( void ) { return &m_AttributeManager; }
+	CAttributeManager			*GetAttributeManager( void ) override { return &m_AttributeManager; }
+	CAttributeContainer			*GetAttributeContainer( void ) override { return &m_AttributeManager; }
 	const CAttributeContainer	*GetAttributeContainer( void ) const { return &m_AttributeManager; }
-	CBaseEntity					*GetAttributeOwner( void ) { return GetOwnerEntity(); }
-	CAttributeList				*GetAttributeList( void ) { return m_AttributeManager.GetItem()->GetAttributeList(); }
-	virtual void				ReapplyProvision( void );
+	CBaseEntity					*GetAttributeOwner( void ) override { return GetOwnerEntity(); }
+	CAttributeList				*GetAttributeList( void ) override { return m_AttributeManager.GetItem()->GetAttributeList(); }
+	void				ReapplyProvision( void ) override;
 	float						ScriptGetAttribute( const char *pName, float flFallbackValue );
 
 	void AddAttribute( const char *pszAttributeName, float flVal, float flDuration )
@@ -231,16 +231,16 @@ class C_ViewmodelAttachmentModel : public C_BaseAnimating, public IHasOwner
 public:
 	void SetOuter( CEconEntity *pOuter );
 	CHandle<CEconEntity> GetOuter( void ) { return m_hOuter; }
-	bool InitializeAsClientEntity( const char *pszModelName, RenderGroup_t renderGroup );
-	int  InternalDrawModel( int flags );
-	bool OnPostInternalDrawModel( ClientModelRenderInfo_t *pInfo );
-	virtual void StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask );
+	bool InitializeAsClientEntity( const char *pszModelName, RenderGroup_t renderGroup ) override;
+	int  InternalDrawModel( int flags ) override;
+	bool OnPostInternalDrawModel( ClientModelRenderInfo_t *pInfo ) override;
+	void StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask ) override;
 	
-	virtual CBaseEntity	*GetOwnerViaInterface( void ) { return GetOuter()->GetAttributeOwner(); }
+	CBaseEntity	*GetOwnerViaInterface( void ) override { return GetOuter()->GetAttributeOwner(); }
 
-	virtual void FormatViewModelAttachment( int nAttachment, matrix3x4_t &attachmentToWorld );
+	void FormatViewModelAttachment( int nAttachment, matrix3x4_t &attachmentToWorld ) override;
 
-	virtual int GetSkin( void );
+	int GetSkin( void ) override;
 
 private:
 	CHandle<CEconEntity>  m_hOuter;

@@ -33,25 +33,25 @@ public:
 
 	CTFWrench();
 
-	virtual void		Spawn();
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_WRENCH; }
-	virtual void		Smack( void );
+	void		Spawn() override;
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_WRENCH; }
+	void		Smack( void ) override;
 
-	virtual bool		Holster( CBaseCombatWeapon *pSwitchingTo );
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
 	bool				IsPDQ( void ) { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, wrench_builds_minisentry ); return iMode==1; };
 	float				GetConstructionValue( void );
 	float				GetRepairAmount( void );
 #ifdef GAME_DLL
-	virtual void		Equip( CBaseCombatCharacter *pOwner );
-	virtual void		Detach();
+	void		Equip( CBaseCombatCharacter *pOwner ) override;
+	void		Detach() override;
 	bool				ChangesTeleporters( void );
 
 	void				ApplyBuildingHealthUpgrade( void );
 
 	void				OnFriendlyBuildingHit( CBaseObject *pObject, CTFPlayer *pPlayer, Vector hitLoc );
 #else
-	virtual void		ItemPostFrame();
+	void		ItemPostFrame() override;
 #endif
 
 
@@ -73,25 +73,25 @@ public:
 
 	CTFRobotArm();
 
-	virtual void		Precache();
+	void		Precache() override;
 
 #ifdef GAME_DLL
-	virtual void		Equip( CBaseCombatCharacter *pOwner );
-	virtual void		Drop( const Vector &vecVelocity );
-	virtual void		UpdateOnRemove( void );
+	void		Equip( CBaseCombatCharacter *pOwner ) override;
+	void		Drop( const Vector &vecVelocity ) override;
+	void		UpdateOnRemove( void ) override;
 	void				RemoveRobotArm();
-	virtual void		OnActiveStateChanged( int iOldState );
-	virtual int			GetDamageCustom();
-	virtual float		GetForceScale( void );
-	virtual bool 		HideAttachmentsAndShowBodygroupsWhenPerformingWeaponIndependentTaunt() const OVERRIDE { return false; }
+	void		OnActiveStateChanged( int iOldState ) override;
+	int			GetDamageCustom() override;
+	float		GetForceScale( void ) override;
+	bool 		HideAttachmentsAndShowBodygroupsWhenPerformingWeaponIndependentTaunt() const OVERRIDE { return false; }
 #endif
 
-	virtual void		PrimaryAttack();
+	void		PrimaryAttack() override;
 
-	virtual void		Smack( void );
-	virtual void		WeaponIdle( void );
+	void		Smack( void ) override;
+	void		WeaponIdle( void ) override;
 
-	virtual void		DoViewModelAnimation( void );
+	void		DoViewModelAnimation( void ) override;
 
 private:
 	CNetworkHandle( CTFWearable, m_hRobotArm );

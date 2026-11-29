@@ -66,16 +66,16 @@ public:
 	void LevelShutdown( void );
 
 	// IPhysicsCollisionEvent
-	void PreCollision( vcollisionevent_t *pEvent );
-	void PostCollision( vcollisionevent_t *pEvent );
-	void Friction( IPhysicsObject *pObject, float energy, int surfaceProps, int surfacePropsHit, IPhysicsCollisionData *pData );
-	void StartTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData );
-	void EndTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData );
-	void FluidStartTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid );
-	void FluidEndTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid );
-	void PostSimulationFrame();
-	void ObjectEnterTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject );
-	void ObjectLeaveTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject );
+	void PreCollision( vcollisionevent_t *pEvent ) override;
+	void PostCollision( vcollisionevent_t *pEvent ) override;
+	void Friction( IPhysicsObject *pObject, float energy, int surfaceProps, int surfacePropsHit, IPhysicsCollisionData *pData ) override;
+	void StartTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData ) override;
+	void EndTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData ) override;
+	void FluidStartTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid ) override;
+	void FluidEndTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid ) override;
+	void PostSimulationFrame() override;
+	void ObjectEnterTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject ) override;
+	void ObjectLeaveTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject ) override;
 	
 	bool GetTriggerEvent( triggerevent_t *pEvent, CBaseEntity *pTriggerEntity );
 	void BufferTouchEvents( bool enable ) { m_bBufferTouchEvents = enable; }
@@ -86,11 +86,11 @@ public:
 	void FlushQueuedOperations();
 
 	// IPhysicsCollisionSolver
-	int		ShouldCollide( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1 );
-	int		ShouldSolvePenetration( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1, float dt );
-	bool	ShouldFreezeObject( IPhysicsObject *pObject );
+	int		ShouldCollide( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1 ) override;
+	int		ShouldSolvePenetration( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1, float dt ) override;
+	bool	ShouldFreezeObject( IPhysicsObject *pObject ) override;
 	static const char *ModuleName() { return CBaseEntity::IsServer() ? "SERVER" : "CLIENT"; }
-	int		AdditionalCollisionChecksThisTick( int currentChecksDone ) 
+	int		AdditionalCollisionChecksThisTick( int currentChecksDone ) override 
 	{
 		//CallbackContext check(this);
 		if ( currentChecksDone < 1200 )
@@ -101,14 +101,14 @@ public:
 		DevMsg(1,"%s: VPhysics exceeded collision check limit (%d)!!!\nInterpenetration may result!\n", ModuleName(), currentChecksDone );
 		return 0; 
 	}
-	bool ShouldFreezeContacts( IPhysicsObject **pObjectList, int objectCount );
+	bool ShouldFreezeContacts( IPhysicsObject **pObjectList, int objectCount ) override;
 
 	// IPhysicsObjectEvent
 	// these can be used to optimize out queries on sleeping objects
 	// Called when an object is woken after sleeping
-	virtual void ObjectWake( IPhysicsObject *pObject );
+	void ObjectWake( IPhysicsObject *pObject ) override;
 	// called when an object goes to sleep (no longer simulating)
-	virtual void ObjectSleep( IPhysicsObject *pObject );
+	void ObjectSleep( IPhysicsObject *pObject ) override;
 
 
 	// locals

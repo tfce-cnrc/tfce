@@ -23,9 +23,9 @@ public:
 
 	CTeamMaterialProxy();
 	virtual ~CTeamMaterialProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues* pKeyValues );
-	virtual void OnBind( C_BaseEntity *pEnt );
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues* pKeyValues ) override;
+	void OnBind( C_BaseEntity *pEnt ) override;
+	IMaterial *GetMaterial() override;
 
 private:
 

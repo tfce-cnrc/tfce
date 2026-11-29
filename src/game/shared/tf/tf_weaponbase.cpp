@@ -5079,7 +5079,7 @@ bool CTFWeaponBase::OnFireEvent( C_BaseViewModel *pViewModel, const Vector& orig
 class CWeaponInvisProxy : public CBaseInvisMaterialProxy
 {
 public:
-	virtual void OnBind( C_BaseEntity *pBaseEntity ) OVERRIDE;
+	void OnBind( C_BaseEntity *pBaseEntity ) OVERRIDE;
 };
 
 
@@ -6071,7 +6071,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *passentity, int contentsMask ) OVERRIDE
+	bool ShouldHitEntity( IHandleEntity *passentity, int contentsMask ) OVERRIDE
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( passentity );
 		if ( !pEntity )

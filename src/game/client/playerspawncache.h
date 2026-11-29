@@ -56,7 +56,7 @@ public:
 private:
 	CPlayerSpawnCache();
 
-	virtual void FireGameEvent( IGameEvent *pEvent );
+	void FireGameEvent( IGameEvent *pEvent ) override;
 
 	void Reset();
 };

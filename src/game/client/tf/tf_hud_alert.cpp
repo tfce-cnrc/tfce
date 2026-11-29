@@ -35,13 +35,13 @@ class CHudAlert : public CHudElement, public EditablePanel
 public:
 	CHudAlert( const char *pElementName );
 
-	virtual void	Init( void );
-	virtual void	OnTick( void );
-	virtual void	LevelInit( void );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
+	void	Init( void ) override;
+	void	OnTick( void ) override;
+	void	LevelInit( void ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
 
-	virtual void	FireGameEvent( IGameEvent * event );
+	void	FireGameEvent( IGameEvent * event ) override;
 	void			SetupAlertPanel( int iAlertType );
 
 private:

@@ -46,7 +46,7 @@ public:
 
 	bool IsViewable(void) { return false; }
 
-	virtual void					UpdateOnRemove( void );
+	void					UpdateOnRemove( void ) override;
 
 	// Weapon client handling
 	virtual void			SendViewModelMatchingSequence( int sequence );
@@ -63,9 +63,9 @@ public:
 	// Returns which viewmodel it is
 	int						ViewModelIndex( ) const;
 
-	virtual void			Precache( void );
+	void			Precache( void ) override;
 
-	virtual void			Spawn( void );
+	void			Spawn( void ) override;
 
 	virtual CBaseEntity *GetOwner( void ) { return m_hOwner; };
 
@@ -79,7 +79,7 @@ public:
 
 	virtual CBaseCombatWeapon *GetOwningWeapon( void );
 	
-	virtual CBaseEntity	*GetOwnerViaInterface( void ) { return GetOwner(); }
+	CBaseEntity	*GetOwnerViaInterface( void ) override { return GetOwner(); }
 
 	virtual bool			IsSelfAnimating()
 	{
@@ -89,65 +89,65 @@ public:
 	Vector					m_vecLastFacing;
 
 #if !defined( CLIENT_DLL )
-	virtual int				UpdateTransmitState( void );
-	virtual int				ShouldTransmit( const CCheckTransmitInfo *pInfo );
-	virtual void			SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
+	int				UpdateTransmitState( void ) override;
+	int				ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
+	void			SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
 #else
 
-	virtual RenderGroup_t	GetRenderGroup();
+	RenderGroup_t	GetRenderGroup() override;
 
-	virtual void			FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options );
+	void			FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) override;
 
-	virtual void			OnDataChanged( DataUpdateType_t updateType );
-	virtual void			PostDataUpdate( DataUpdateType_t updateType );
+	void			OnDataChanged( DataUpdateType_t updateType ) override;
+	void			PostDataUpdate( DataUpdateType_t updateType ) override;
 
-	virtual bool			Interpolate( float currentTime );
+	bool			Interpolate( float currentTime ) override;
 
-	virtual bool			ShouldFlipViewModel() OVERRIDE;
+	bool			ShouldFlipViewModel() OVERRIDE;
 	void					UpdateAnimationParity( void );
 
-	virtual void			ApplyBoneMatrixTransform( matrix3x4_t& transform );
+	void			ApplyBoneMatrixTransform( matrix3x4_t& transform ) override;
 
-	virtual bool			ShouldDraw();
-	virtual int				DrawModel( int flags );
-	virtual int				InternalDrawModel( int flags );
+	bool			ShouldDraw() override;
+	int				DrawModel( int flags ) override;
+	int				InternalDrawModel( int flags ) override;
 	int						DrawOverriddenViewmodel( int flags );
-	virtual int				GetFxBlend( void );
-	virtual bool			IsTransparent( void );
-	virtual bool			UsesPowerOfTwoFrameBufferTexture( void );
+	int				GetFxBlend( void ) override;
+	bool			IsTransparent( void ) override;
+	bool			UsesPowerOfTwoFrameBufferTexture( void ) override;
 	
 	// Should this object cast shadows?
-	virtual ShadowType_t	ShadowCastType() { return SHADOWS_NONE; }
+	ShadowType_t	ShadowCastType() override { return SHADOWS_NONE; }
 
 	// Should this object receive shadows?
-	virtual bool			ShouldReceiveProjectedTextures( int flags )
+	bool			ShouldReceiveProjectedTextures( int flags ) override
 	{
 		return false;
 	}
 
 	// Add entity to visible view models list?
-	virtual void			AddEntity( void );
+	void			AddEntity( void ) override;
 
-	virtual void			GetBoneControllers(float controllers[MAXSTUDIOBONECTRLS]);
+	void			GetBoneControllers(float controllers[MAXSTUDIOBONECTRLS]) override;
 
 	// See C_StudioModel's definition of this.
-	virtual void			UncorrectViewModelAttachment( Vector &vOrigin );
+	void			UncorrectViewModelAttachment( Vector &vOrigin ) override;
 
 	// (inherited from C_BaseAnimating)
-	virtual void			FormatViewModelAttachment( int nAttachment, matrix3x4_t &attachmentToWorld );
-	virtual bool			IsViewModel() const;
+	void			FormatViewModelAttachment( int nAttachment, matrix3x4_t &attachmentToWorld ) override;
+	bool			IsViewModel() const override;
 	
 	CBaseCombatWeapon		*GetWeapon() const { return m_hWeapon.Get(); }
 
 #ifdef CLIENT_DLL
-	virtual bool			ShouldResetSequenceOnNewModel( void ) { return false; }
+	bool			ShouldResetSequenceOnNewModel( void ) override { return false; }
 
 	// Attachments
-	virtual int				LookupAttachment( const char *pAttachmentName );
-	virtual bool			GetAttachment( int number, matrix3x4_t &matrix );
-	virtual bool			GetAttachment( int number, Vector &origin );
-	virtual	bool			GetAttachment( int number, Vector &origin, QAngle &angles );
-	virtual bool			GetAttachmentVelocity( int number, Vector &originVel, Quaternion &angleVel );
+	int				LookupAttachment( const char *pAttachmentName ) override;
+	bool			GetAttachment( int number, matrix3x4_t &matrix ) override;
+	bool			GetAttachment( int number, Vector &origin ) override;
+	bool			GetAttachment( int number, Vector &origin, QAngle &angles ) override;
+	bool			GetAttachmentVelocity( int number, Vector &originVel, Quaternion &angleVel ) override;
 #endif
 
 private:

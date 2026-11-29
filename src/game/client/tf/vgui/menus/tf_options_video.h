@@ -18,10 +18,10 @@ public:
 	CTFOptionsSubVideo( vgui::Panel *pParent );
 	~CTFOptionsSubVideo();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
-	virtual void	OnTick() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
+	void	OnTick() OVERRIDE;
 
 	// From the "keep these settings?" prompt after a display mode change
 	void			OnKeepModeAnswered( bool bKeep );

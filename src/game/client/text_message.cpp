@@ -27,9 +27,9 @@
 class CHudTextMessage : public IHudTextMessage
 {
 public:
-	virtual char *LocaliseTextString( const char *msg, char *dst_buffer, int buffer_size );
-	virtual char *BufferedLocaliseTextString( const char *msg );
-	virtual char *LookupString( const char *msg_name, int *msg_dest = NULL );
+	char *LocaliseTextString( const char *msg, char *dst_buffer, int buffer_size ) override;
+	char *BufferedLocaliseTextString( const char *msg ) override;
+	char *LookupString( const char *msg_name, int *msg_dest = NULL ) override;
 };
 
 // Singleton

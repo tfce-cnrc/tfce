@@ -46,21 +46,21 @@ public:
 	DECLARE_SERVERCLASS();
 	DECLARE_ENT_SCRIPTDESC();
 
-	virtual void SetModel( const char *szModelName );
-	virtual void Activate();
-	virtual void Spawn();
-	virtual void Precache();
-	virtual void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
+	void SetModel( const char *szModelName ) override;
+	void Activate() override;
+	void Spawn() override;
+	void Precache() override;
+	void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
 
-	virtual int	 Restore( IRestore &restore );
-	virtual void OnRestore();
+	int	 Restore( IRestore &restore ) override;
+	void OnRestore() override;
 
 	CStudioHdr *GetModelPtr( void );
 	void InvalidateMdlCache();
 
-	virtual CStudioHdr *OnNewModel();
+	CStudioHdr *OnNewModel() override;
 
-	virtual CBaseAnimating*	GetBaseAnimating() { return this; }
+	CBaseAnimating*	GetBaseAnimating() override { return this; }
 
 	// Cycle access
 	void SetCycle( float flCycle );
@@ -139,7 +139,7 @@ public:
 	virtual void GetBoneTransform( int iBone, matrix3x4_t &pBoneToWorld );
 	virtual void SetupBones( matrix3x4_t *pBoneToWorld, int boneMask );
 	virtual void CalculateIKLocks( float currentTime );
-	virtual void Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity );
+	void Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity ) override;
 
 	bool HasAnimEvent( int nSequence, int nEvent );
 	virtual	void DispatchAnimEvents ( CBaseAnimating *eventHandler ); // Handle events that have happend since last time called up until X seconds into the future
@@ -256,7 +256,7 @@ public:
 	// Maps the angle/position value you specify into the bone's start/end and sets the specified controller to the value.
 	float					SetBoneController ( int iController, float flValue );
 	
-	void					GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity);
+	void					GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity) override;
 
 	// these two need to move somewhere else
 	LocalFlexController_t GetNumFlexControllers( void );
@@ -275,12 +275,12 @@ public:
 	bool HasMovement( int iSequence );
 
 	void ReportMissingActivity( int iActivity );
-	virtual bool TestCollision( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
-	virtual bool TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
+	bool TestCollision( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr ) override;
+	bool TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr ) override;
 	class CBoneCache *GetBoneCache( void );
 	void InvalidateBoneCache();
 	void InvalidateBoneCacheIfOlderThan( float deltaTime );
-	virtual int DrawDebugTextOverlays( void );
+	int DrawDebugTextOverlays( void ) override;
 	
 	// See note in code re: bandwidth usage!!!
 	void				DrawServerHitboxes( float duration = 0.0f, bool monocolor = false );
@@ -300,9 +300,9 @@ public:
 	// for ragdoll vs. car
 	int GetHitboxesFrontside( int *boxList, int boxMax, const Vector &normal, float dist );
 
-	void	GetInputDispatchEffectPosition( const char *sInputString, Vector &pOrigin, QAngle &pAngles );
+	void	GetInputDispatchEffectPosition( const char *sInputString, Vector &pOrigin, QAngle &pAngles ) override;
 
-	virtual void	ModifyOrAppendCriteria( AI_CriteriaSet& set );
+	void	ModifyOrAppendCriteria( AI_CriteriaSet& set ) override;
 
 	// Send a muzzle flash event to the client for this entity.
 	void DoMuzzleFlash();
@@ -401,8 +401,8 @@ protected:
 	int					m_iIKCounter;
 
 public:
-	Vector	GetStepOrigin( void ) const;
-	QAngle	GetStepAngles( void ) const;
+	Vector	GetStepOrigin( void ) const override;
+	QAngle	GetStepAngles( void ) const override;
 
 private:
 	bool				m_bSequenceFinished;// flag set when StudioAdvanceFrame moves across a frame boundry

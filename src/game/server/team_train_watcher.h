@@ -46,8 +46,8 @@ public:
 	CTeamTrainWatcher();
 	~CTeamTrainWatcher();
 
-	virtual void UpdateOnRemove( void );
-	virtual int UpdateTransmitState();
+	void UpdateOnRemove( void ) override;
+	int UpdateTransmitState() override;
 
 	void InputRoundActivate( inputdata_t &inputdata );
 	void InputEnable( inputdata_t &inputdata );
@@ -78,7 +78,7 @@ public:
 
 	void SetNumTrainCappers( int iNumCappers, CBaseEntity *pTrigger );  // only used for train watchers that control the train movement
 
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 
 	int GetCapturerCount( void ) const;			// return the number of players who are "capturing" the payload, or -1 if the payload is blocked
 

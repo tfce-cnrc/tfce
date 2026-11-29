@@ -31,10 +31,10 @@ public:
 	C_ColorCorrection();
 	virtual ~C_ColorCorrection();
 
-	void OnDataChanged(DataUpdateType_t updateType);
-	bool ShouldDraw();
+	void OnDataChanged(DataUpdateType_t updateType) override;
+	bool ShouldDraw() override;
 
-	void ClientThink();
+	void ClientThink() override;
 
 private:
 	Vector	m_vecOrigin;

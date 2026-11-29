@@ -35,9 +35,9 @@ class CObjectControlPanel : public CVGuiScreenPanel
 public:
 	CObjectControlPanel( vgui::Panel *parent, const char *panelName );
 
-	virtual bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData );
-	virtual void OnCommand( const char *command );
-	virtual void OnTick();
+	bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData ) override;
+	void OnCommand( const char *command ) override;
+	void OnTick() override;
 
 protected:
 	// Method to add controls to particular panels
@@ -74,7 +74,7 @@ public:
 		SetPaintBackgroundEnabled( false );
 	}
 
-	void OnCommand( const char *command )
+	void OnCommand( const char *command ) override
 	{
 		BaseClass::OnCommand( command );
 		if (GetParent())
@@ -95,10 +95,10 @@ class CRotatingObjectControlPanel : public CObjectControlPanel
 public:
 	CRotatingObjectControlPanel( vgui::Panel *parent, const char *panelName );
 
-	virtual bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData );
+	bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData ) override;
 
 protected:
-	virtual void OnTickActive( C_BaseObject *pObj, C_TFPlayer *pLocalPlayer );
+	void OnTickActive( C_BaseObject *pObj, C_TFPlayer *pLocalPlayer ) override;
 
 private:
 	CRotationSlider *m_pRotationSlider;

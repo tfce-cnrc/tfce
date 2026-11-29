@@ -28,18 +28,18 @@ public:
 	CHalloweenSoulPack();
 	~CHalloweenSoulPack();
 
-	virtual void Spawn() OVERRIDE;
-	virtual void Precache() OVERRIDE;
+	void Spawn() OVERRIDE;
+	void Precache() OVERRIDE;
 
 #ifdef GAME_DLL
 	void SetAmount( int nAmount )			{ m_nAmount = nAmount; }
 	void SetFlyDuration( float flDuration ) { m_flDuration = flDuration; }
 	void SetTarget( CBaseEntity *pTarget ) 	{ m_hTarget = pTarget; }
 	void ItemTouch( CBaseEntity *pOther );
-	virtual int UpdateTransmitState() OVERRIDE;
+	int UpdateTransmitState() OVERRIDE;
 #else
-	virtual void OnDataChanged( DataUpdateType_t type ) OVERRIDE;
-	virtual void ClientThink() OVERRIDE;
+	void OnDataChanged( DataUpdateType_t type ) OVERRIDE;
+	void ClientThink() OVERRIDE;
 #endif
 private:
 	void FlyThink( void );

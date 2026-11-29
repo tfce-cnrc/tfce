@@ -153,7 +153,7 @@ public:
 	}
 
 	// For entities...
-	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity )
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override
 	{
 		if ( m_nEntityCount >= m_aEntityList.Count() )
 		{

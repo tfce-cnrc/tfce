@@ -23,8 +23,8 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_CLASS( CFuncNavCost, CBaseEntity );
 
-	virtual void Spawn( void );
-	virtual void UpdateOnRemove( void );
+	void Spawn( void ) override;
+	void UpdateOnRemove( void ) override;
 
 	void InputEnable( inputdata_t &inputdata );
 	void InputDisable( inputdata_t &inputdata );
@@ -58,7 +58,7 @@ class CFuncNavAvoid : public CFuncNavCost
 public:
 	DECLARE_CLASS( CFuncNavAvoid, CFuncNavCost );
 
-	virtual float GetCostMultiplier( CBaseCombatCharacter *who ) const;		// return pathfind cost multiplier for the given actor
+	float GetCostMultiplier( CBaseCombatCharacter *who ) const override;		// return pathfind cost multiplier for the given actor
 };
 
 
@@ -68,7 +68,7 @@ class CFuncNavPrefer : public CFuncNavCost
 public:
 	DECLARE_CLASS( CFuncNavPrefer, CFuncNavCost );
 
-	virtual float GetCostMultiplier( CBaseCombatCharacter *who ) const;		// return pathfind cost multiplier for the given actor
+	float GetCostMultiplier( CBaseCombatCharacter *who ) const override;		// return pathfind cost multiplier for the given actor
 };
 
 
@@ -84,8 +84,8 @@ class CFuncNavBlocker : public CBaseEntity
 	DECLARE_CLASS( CFuncNavBlocker, CBaseEntity );
 
 public:
-	void Spawn();
-	virtual void UpdateOnRemove( void );
+	void Spawn() override;
+	void UpdateOnRemove( void ) override;
 
 	void InputBlockNav( inputdata_t &inputdata );
 	void InputUnblockNav( inputdata_t &inputdata );
@@ -107,7 +107,7 @@ public:
 		return m_isBlockingNav[ teamNumber ];
 	}
 
-	int DrawDebugTextOverlays( void );
+	int DrawDebugTextOverlays( void ) override;
 
 	bool operator()( CNavArea *area );	// functor that blocks areas in our extent
 

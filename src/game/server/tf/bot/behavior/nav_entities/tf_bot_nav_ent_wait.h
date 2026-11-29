@@ -14,10 +14,10 @@ class CTFBotNavEntWait : public Action< CTFBot >
 public:
 	CTFBotNavEntWait( const CFuncNavPrerequisite *prereq );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "NavEntWait"; };
+	const char *GetName( void ) const override	{ return "NavEntWait"; };
 
 private:
 	CHandle< CFuncNavPrerequisite > m_prereq;

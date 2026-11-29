@@ -35,7 +35,7 @@ public:
 
 	int				GetFlagCaptures( void ) { return m_nFlagCaptures; }
 	int				GetRole( void ) { return m_iRole; }
-	char			*Get_Name( void );
+	char			*Get_Name( void ) override;
 
 	int				GetNumObjects( int iObjectType = -1 );
 	CBaseObject		*GetObject( int num );
@@ -46,12 +46,12 @@ public:
 	void			UpdateTeamName( void );
 	const wchar_t *Get_Localized_Name( void ){ return m_wzTeamname; };
 
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 
 	bool IsUsingCustomTeamName( void ) { return m_bUsingCustomTeamName; }
 
 	// IClientThinkable override
-	virtual	void	ClientThink();
+	void	ClientThink() override;
 
 private:
 

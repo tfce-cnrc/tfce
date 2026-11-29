@@ -33,9 +33,9 @@ class C_FuncRespawnRoomVisualizer : public C_BaseEntity
 public:
 	DECLARE_CLIENTCLASS();
 
-	virtual int DrawModel( int flags );
+	int DrawModel( int flags ) override;
 
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const override;
 };
 
 IMPLEMENT_CLIENTCLASS_DT( C_FuncRespawnRoomVisualizer, DT_FuncRespawnRoomVisualizer, CFuncRespawnRoomVisualizer )

@@ -412,7 +412,7 @@ public:
 	{
 	}
 
-	virtual void LevelShutdownPostEntity( void )
+	void LevelShutdownPostEntity( void ) override
 	{
 		Templates_RemoveAll();
 	}
@@ -429,14 +429,14 @@ static short TEMPLATE_SAVE_RESTORE_VERSION = 1;
 class CTemplate_SaveRestoreBlockHandler : public CDefSaveRestoreBlockHandler
 {
 public:
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return "Templates";
 	}
 
 	//---------------------------------
 
-	void Save( ISave *pSave )
+	void Save( ISave *pSave ) override
 	{
 		pSave->WriteInt( &g_iCurrentTemplateInstance );
 
@@ -453,14 +453,14 @@ public:
 
 	//---------------------------------
 
-	void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		pSave->WriteShort( &TEMPLATE_SAVE_RESTORE_VERSION );
 	}
 	
 	//---------------------------------
 
-	void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		// No reason why any future version shouldn't try to retain backward compatability. The default here is to not do so.
 		short version;
@@ -470,7 +470,7 @@ public:
 
 	//---------------------------------
 
-	void Restore( IRestore *pRestore, bool createPlayers )
+	void Restore( IRestore *pRestore, bool createPlayers ) override
 	{
 		if ( m_fDoLoad )
 		{

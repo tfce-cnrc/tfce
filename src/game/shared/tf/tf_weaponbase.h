@@ -115,7 +115,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 
@@ -141,7 +141,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 		if ( pEntity && pEntity->IsPlayer() )
@@ -162,7 +162,7 @@ public:
 		m_bCallerIsProjectile = bIsProjectile;
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 
@@ -202,7 +202,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		if ( !PassServerEntityFilter( pHandleEntity, m_pPassEnt ) )
 			return false;
@@ -264,55 +264,55 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	CTFWeaponBase();
 	~CTFWeaponBase();
 
-	virtual void Spawn();
-	virtual void Activate( void );
+	void Spawn() override;
+	void Activate( void ) override;
 	virtual void GiveDefaultAmmo( void );
-	virtual void Precache();
-	virtual bool IsPredicted() const			{ return true; }
+	void Precache() override;
+	bool IsPredicted() const override			{ return true; }
 	virtual void FallInit( void );
 
 	// Weapon Data.
 	CTFWeaponInfo const	&GetTFWpnData() const;
-	virtual bool LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo ) OVERRIDE;
+	bool LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo ) OVERRIDE;
 	void BindWeaponInfo();
 	virtual int GetWeaponID( void ) const;
 	bool IsWeapon( int iWeapon ) const;
 	virtual int	GetDamageType() const { return g_aWeaponDamageTypes[ GetWeaponID() ]; }
 	virtual int GetCustomDamageType() const { return TF_DMG_CUSTOM_NONE; }
-	virtual int	GetMaxClip1( void ) const;
-	virtual int GetDefaultClip1( void ) const;
+	int	GetMaxClip1( void ) const override;
+	int GetDefaultClip1( void ) const override;
 	virtual bool UsesPrimaryAmmo();
 	virtual float UberChargeAmmoPerShot( void ) { float fAmmo = 0; CALL_ATTRIB_HOOK_FLOAT( fAmmo, ubercharge_ammo ); return fAmmo * 0.01f; }
 
-	virtual int	Clip1() { return IsEnergyWeapon() ? Energy_GetEnergy() : m_iClip1; }
-	virtual int	Clip2() { return m_iClip2; }
+	int	Clip1() override { return IsEnergyWeapon() ? Energy_GetEnergy() : m_iClip1; }
+	int	Clip2() override { return m_iClip2; }
 
-	virtual bool HasAmmo( void );
+	bool HasAmmo( void ) override;
 
 	// View model.
-	virtual const char *GetViewModel( int iViewModel = 0 ) const;
-	virtual const char *GetWorldModel( void ) const;
+	const char *GetViewModel( int iViewModel = 0 ) const override;
+	const char *GetWorldModel( void ) const override;
 
-	virtual Activity ActivityOverride( Activity baseAct, bool *pRequired ) OVERRIDE;
+	Activity ActivityOverride( Activity baseAct, bool *pRequired ) OVERRIDE;
 	
 	virtual poseparamtable_t* GetPlayerPoseParamList( int &iPoseParamCount );
 	virtual poseparamtable_t* GetItemPoseParamList( int &iPoseParamCount );
 
-	virtual bool SendWeaponAnim( int iActivity ) OVERRIDE;
+	bool SendWeaponAnim( int iActivity ) OVERRIDE;
 
-	virtual CBaseEntity	*GetOwnerViaInterface( void ) { return GetOwner(); }
+	CBaseEntity	*GetOwnerViaInterface( void ) override { return GetOwner(); }
 
-	virtual void Equip( CBaseCombatCharacter *pOwner );
-	virtual void Drop( const Vector &vecVelocity );
-	virtual void UpdateOnRemove( void );
-	virtual bool CanHolster( void ) const;
+	void Equip( CBaseCombatCharacter *pOwner ) override;
+	void Drop( const Vector &vecVelocity ) override;
+	void UpdateOnRemove( void ) override;
+	bool CanHolster( void ) const override;
 	virtual void StartHolsterAnim( void );
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
-	virtual bool Deploy( void );
-	virtual bool ForceWeaponSwitch() const OVERRIDE;
-	virtual void Detach( void );
-	virtual void OnActiveStateChanged( int iOldState );
-	virtual bool VisibleInWeaponSelection( void );
+	bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool Deploy( void ) override;
+	bool ForceWeaponSwitch() const OVERRIDE;
+	void Detach( void ) override;
+	void OnActiveStateChanged( int iOldState ) override;
+	bool VisibleInWeaponSelection( void ) override;
 	virtual void UpdateHands( void );
 
 	void EnableAttack();
@@ -331,7 +331,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	// Extra wearables.
 #ifdef GAME_DLL
-	virtual void ChangeTeam( int iTeamNum ) OVERRIDE;	
+	void ChangeTeam( int iTeamNum ) OVERRIDE;	
 	virtual void UpdateExtraWearables();
 	virtual void ExtraWearableEquipped( CTFWearable *pExtraWearableItem );
 	virtual void ExtraWearableViewModelEquipped( CTFWearable *pExtraWearableItem );
@@ -342,8 +342,8 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	// Attacks.
 	virtual void Misfire( void );
 	virtual void FireFullClipAtOnce( void );
-	virtual void PrimaryAttack();
-	virtual void SecondaryAttack();
+	void PrimaryAttack() override;
+	void SecondaryAttack() override;
 	void CalcIsAttackCritical( void );
 	virtual bool CalcIsAttackCriticalHelper();
 	virtual bool CalcIsAttackCriticalHelperNoCrits();
@@ -354,19 +354,19 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	virtual void GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffset, Vector *vecSrc, QAngle *angForward, bool bHitTeammates = true, float flEndDist = 2000.f );
 	virtual QAngle GetSpreadAngles( void );
 	float GetLastPrimaryAttackTime( void ) const { return m_flLastPrimaryAttackTime; }
-	virtual bool CanPerformSecondaryAttack() const OVERRIDE;
+	bool CanPerformSecondaryAttack() const OVERRIDE;
 	virtual bool IsFiring( void ) const { return false; }
 	virtual bool AreRandomCritsEnabled( void );
 
 	// Reloads.
-	virtual bool Reload( void );
-	virtual void AbortReload( void );
+	bool Reload( void ) override;
+	void AbortReload( void ) override;
 	virtual bool DefaultReload( int iClipSize1, int iClipSize2, int iActivity );
 	void SendReloadEvents();
 	virtual bool IsReloading() const;			// is the weapon reloading right now?
 	virtual float GetReloadSpeedScale() const { return 1.f; }
 
-	virtual bool AutoFiresFullClip( void ) const OVERRIDE;
+	bool AutoFiresFullClip( void ) const OVERRIDE;
 	bool AutoFiresFullClipAllAtOnce( void ) const;
 	bool CanOverload( void ) const;
 	virtual bool CheckReloadMisfire( void ) { return false; }
@@ -387,16 +387,16 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	bool IsSilentKiller();
 
 	// Activities.
-	virtual void ItemBusyFrame( void );
-	virtual void ItemPostFrame( void );
-	virtual void ItemHolsterFrame( void );
+	void ItemBusyFrame( void ) override;
+	void ItemPostFrame( void ) override;
+	void ItemHolsterFrame( void ) override;
 
-	virtual void SetWeaponVisible( bool visible );
+	void SetWeaponVisible( bool visible ) override;
 
 	virtual int GetActivityWeaponRole() const;
-	virtual acttable_t *ActivityList( int &iActivityCount ) OVERRIDE;
+	acttable_t *ActivityList( int &iActivityCount ) OVERRIDE;
 
-	virtual Activity	TranslateViewmodelHandActivityInternal( Activity actBase );
+	Activity	TranslateViewmodelHandActivityInternal( Activity actBase ) override;
 	virtual int			GetViewModelWeaponRole() { return GetTFWpnData().m_iWeaponType; }
 
 #ifdef GAME_DLL
@@ -407,7 +407,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	virtual void	ApplyPostHitEffects( const CTakeDamageInfo &inputInfo, CTFPlayer *pPlayer );
 	virtual void	ApplyOnInjuredAttributes( CTFPlayer *pVictim, CTFPlayer *pAttacker, const CTakeDamageInfo &info );		// when owner of this weapon is hit
 
-	virtual void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	virtual bool	DeflectProjectiles();
 	virtual bool	DeflectPlayer( CTFPlayer *pTarget, CTFPlayer *pOwner, Vector &vecForward );
@@ -433,10 +433,10 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	C_BaseEntity *GetWeaponForEffect();
 
-	virtual const char* ModifyEventParticles( const char* token ) { return token; }
+	const char* ModifyEventParticles( const char* token ) override { return token; }
 
 	// Shadows
-	virtual ShadowType_t ShadowCastType( void ) OVERRIDE;
+	ShadowType_t ShadowCastType( void ) OVERRIDE;
 #endif
 
 	virtual bool	CanAttack();
@@ -444,10 +444,10 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	// Raising & Lowering for grenade throws
 	bool			WeaponShouldBeLowered( void );
-	virtual bool	Ready( void );
-	virtual bool	Lower( void );
+	bool	Ready( void ) override;
+	bool	Lower( void ) override;
 
-	virtual void	WeaponIdle( void );
+	void	WeaponIdle( void ) override;
 
 	virtual void	WeaponReset( void );
 	virtual void	WeaponRegenerate( void );
@@ -459,19 +459,19 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	virtual float	GetMuzzleFlashModelLifetime( void );
 	virtual const char *GetMuzzleFlashParticleEffect( void );
 
-	virtual const char	*GetTracerType( void );
+	const char	*GetTracerType( void ) override;
 
 	virtual void Operator_HandleAnimEvent( animevent_t *pEvent, CBaseCombatCharacter *pOperator );
 
 	// CEconEntity
 	virtual const char *GetInventoryModel( void );
-	virtual void		ReapplyProvision( void );
+	void		ReapplyProvision( void ) override;
 	virtual float		GetSpeedMod( void ) { return 1.f; };
 
 	virtual bool		CanFireCriticalShot( bool bIsHeadshot = false, CBaseEntity *pTarget = NULL );
 	virtual bool		CanFireRandomCriticalShot( float flCritChance );
 
-	virtual char const	*GetShootSound( int iIndex ) const;
+	char const	*GetShootSound( int iIndex ) const override;
 	void			UpdateHiddenParentBodygroup( bool bHide );
 
 	virtual void		OnControlStunned( void );
@@ -502,8 +502,8 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	virtual Vector		GetParticleColor( int iColor );
 
-	virtual void		CheckReload( void );
-	virtual void		FinishReload( void );
+	void		CheckReload( void ) override;
+	void		FinishReload( void ) override;
 
 	virtual bool		HasLastShotCritical( void ) { return false; }
 
@@ -516,9 +516,9 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 #if !defined( CLIENT_DLL )
 
 	// Spawning.
-	virtual void CheckRespawn();
-	virtual CBaseEntity* Respawn();
-	void Materialize();
+	void CheckRespawn() override;
+	CBaseEntity* Respawn() override;
+	void Materialize() override;
 	void AttemptToMaterialize();
 
 	// Death.
@@ -529,7 +529,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	void DisguiseWeaponThink( void );
 
 	// Ammo.
-	virtual const Vector& GetBulletSpread();
+	const Vector& GetBulletSpread() override;
 
 	// Hit tracking for achievements
 	// Track the number of kills we've had since we missed. Only works for bullet firing weapons right now.
@@ -556,33 +556,33 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	bool			UsingViewModel();
 	C_BaseAnimating *GetAppropriateWorldOrViewModel();
 
-	virtual bool	ShouldDraw( void ) OVERRIDE;
-	virtual void	UpdateVisibility( void ) OVERRIDE;
+	bool	ShouldDraw( void ) OVERRIDE;
+	void	UpdateVisibility( void ) OVERRIDE;
 
-	virtual void	ProcessMuzzleFlashEvent( void );
+	void	ProcessMuzzleFlashEvent( void ) override;
 	virtual void	DispatchMuzzleFlash( const char* effectName, C_BaseEntity* pAttachEnt );
-	virtual int		InternalDrawModel( int flags );
-	virtual bool	OnInternalDrawModel( ClientModelRenderInfo_t *pInfo ) OVERRIDE;
+	int		InternalDrawModel( int flags ) override;
+	bool	OnInternalDrawModel( ClientModelRenderInfo_t *pInfo ) OVERRIDE;
 
-	virtual bool	ShouldPredict();
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	bool	ShouldPredict() override;
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 	void			UpdateModelIndex();
-	virtual void	OnDataChanged( DataUpdateType_t type );
-	virtual void	OnPreDataChanged( DataUpdateType_t updateType );
-	virtual int		GetWorldModelIndex( void );
-	virtual bool	ShouldDrawCrosshair( void );
-	virtual void	Redraw( void );
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	OnDataChanged( DataUpdateType_t type ) override;
+	void	OnPreDataChanged( DataUpdateType_t updateType ) override;
+	int		GetWorldModelIndex( void ) override;
+	bool	ShouldDrawCrosshair( void ) override;
+	void	Redraw( void ) override;
+	void	FireGameEvent( IGameEvent *event ) override;
 
-	virtual void	AddViewmodelBob( CBaseViewModel *viewmodel, Vector &origin, QAngle &angles );
-	virtual	float	CalcViewmodelBob( void );
+	void	AddViewmodelBob( CBaseViewModel *viewmodel, Vector &origin, QAngle &angles ) override;
+	float	CalcViewmodelBob( void ) override;
 	BobState_t		*GetBobState();
-	virtual bool	AttachmentModelsShouldBeVisible( void ) OVERRIDE { return (m_iState == WEAPON_IS_ACTIVE) && !IsBeingRepurposedForTaunt(); }
-	virtual void	UpdateAttachmentModels( void ) OVERRIDE;
+	bool	AttachmentModelsShouldBeVisible( void ) OVERRIDE { return (m_iState == WEAPON_IS_ACTIVE) && !IsBeingRepurposedForTaunt(); }
+	void	UpdateAttachmentModels( void ) OVERRIDE;
 
 	virtual bool ShouldEjectBrass() { return true; }
 
-	bool OnFireEvent( C_BaseViewModel *pViewModel, const Vector& origin, const QAngle& angles, int event, const char *options );
+	bool OnFireEvent( C_BaseViewModel *pViewModel, const Vector& origin, const QAngle& angles, int event, const char *options ) override;
 
 	// ItemEffect Hud defaults
 	virtual const char * GetEffectLabelText()	{ return ""; }
@@ -624,7 +624,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	bool			IsHonorBound( void ) const;
 
 #ifdef CLIENT_DLL
-	virtual const Vector&	GetViewmodelOffset() OVERRIDE;
+	const Vector&	GetViewmodelOffset() OVERRIDE;
 #endif
 
 	virtual bool ShouldRemoveInvisibilityOnPrimaryAttack() const { return true; }
@@ -743,7 +743,7 @@ public:
 	
 	virtual void HookAttributes( void ) {};
 	virtual void OnUpgraded( void ) { HookAttributes(); }
-	virtual float GetNextSecondaryAttackDelay( void ) OVERRIDE;
+	float GetNextSecondaryAttackDelay( void ) OVERRIDE;
 
 	enum TFWeaponInspectStage
 	{
@@ -757,7 +757,7 @@ public:
 	TFWeaponInspectStage GetInspectStage() const { return (TFWeaponInspectStage)m_nInspectStage.Get(); }
 	float GetInspectAnimEndTime() const { return m_flInspectAnimEndTime; }
 
-	virtual bool UsesCenterFireProjectile( void ) const OVERRIDE;
+	bool UsesCenterFireProjectile( void ) const OVERRIDE;
 
 private:
 	CTFWeaponBase( const CTFWeaponBase & );

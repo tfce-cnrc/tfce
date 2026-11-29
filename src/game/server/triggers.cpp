@@ -605,8 +605,8 @@ class CTriggerRemove : public CBaseTrigger
 public:
 	DECLARE_CLASS( CTriggerRemove, CBaseTrigger );
 
-	void Spawn( void );
-	void Touch( CBaseEntity *pOther );
+	void Spawn( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
 	
 	DECLARE_DATADESC();
 	
@@ -1010,7 +1010,7 @@ class CTriggerOnce : public CTriggerMultiple
 	DECLARE_CLASS( CTriggerOnce, CTriggerMultiple );
 public:
 
-	void Spawn( void );
+	void Spawn( void ) override;
 };
 
 LINK_ENTITY_TO_CLASS( trigger_once, CTriggerOnce );
@@ -1046,11 +1046,11 @@ public:
 	bool m_bTimeoutFired;		// True if the OnTimeout output fired since the last StartTouch.
 	EHANDLE m_hActivator;		// The entity that triggered us.
 
-	void Spawn( void );
-	void Touch( CBaseEntity *pOther );
-	void StartTouch(CBaseEntity *pOther);
-	void EndTouch( CBaseEntity *pOther );
-	int	 DrawDebugTextOverlays(void);
+	void Spawn( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
+	void StartTouch(CBaseEntity *pOther) override;
+	void EndTouch( CBaseEntity *pOther ) override;
+	int	 DrawDebugTextOverlays(void) override;
 
 	DECLARE_DATADESC();
 
@@ -1282,7 +1282,7 @@ class CTriggerVolume : public CPointEntity	// Derive from point entity so this d
 public:
 	DECLARE_CLASS( CTriggerVolume, CPointEntity );
 
-	void		Spawn( void );
+	void		Spawn( void ) override;
 };
 
 LINK_ENTITY_TO_CLASS( trigger_transition, CTriggerVolume );
@@ -1323,9 +1323,9 @@ class CChangeLevel : public CBaseTrigger
 public:
 	DECLARE_CLASS( CChangeLevel, CBaseTrigger );
 
-	void Spawn( void );
-	void Activate( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	void Spawn( void ) override;
+	void Activate( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	static int ChangeList( levellist_t *pLevelList, int maxList );
 
@@ -2172,9 +2172,9 @@ class CTriggerPush : public CBaseTrigger
 public:
 	DECLARE_CLASS( CTriggerPush, CBaseTrigger );
 
-	void Spawn( void );
-	void Activate( void );
-	void Touch( CBaseEntity *pOther );
+	void Spawn( void ) override;
+	void Activate( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
 	void Untouch( CBaseEntity *pOther );
 
 	Vector m_vecPushDir;
@@ -2323,8 +2323,8 @@ class CTriggerTeleport : public CBaseTrigger
 public:
 	DECLARE_CLASS( CTriggerTeleport, CBaseTrigger );
 
-	virtual void Spawn( void ) OVERRIDE;
-	virtual void Touch( CBaseEntity *pOther ) OVERRIDE;
+	void Spawn( void ) OVERRIDE;
+	void Touch( CBaseEntity *pOther ) OVERRIDE;
 
 	string_t m_iLandmark;
 
@@ -2425,8 +2425,8 @@ class CTriggerTeleportRelative : public CBaseTrigger
 public:
 	DECLARE_CLASS(CTriggerTeleportRelative, CBaseTrigger);
 
-	virtual void Spawn( void ) OVERRIDE;
-	virtual void Touch( CBaseEntity *pOther ) OVERRIDE;
+	void Spawn( void ) OVERRIDE;
+	void Touch( CBaseEntity *pOther ) OVERRIDE;
 
 	Vector m_TeleportOffset;
 
@@ -2465,15 +2465,15 @@ class CTriggerToggleSave : public CBaseTrigger
 public:
 	DECLARE_CLASS( CTriggerToggleSave, CBaseTrigger );
 
-	void Spawn( void );
-	void Touch( CBaseEntity *pOther );
+	void Spawn( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
 
-	void InputEnable( inputdata_t &inputdata )
+	void InputEnable( inputdata_t &inputdata ) override
 	{
 		m_bDisabled = false;
 	}
 
-	void InputDisable( inputdata_t &inputdata )
+	void InputDisable( inputdata_t &inputdata ) override
 	{
 		m_bDisabled = true;
 	}
@@ -2535,8 +2535,8 @@ class CTriggerSave : public CBaseTrigger
 public:
 	DECLARE_CLASS( CTriggerSave, CBaseTrigger );
 
-	void Spawn( void );
-	void Touch( CBaseEntity *pOther );
+	void Spawn( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
 	DECLARE_DATADESC();
 
 	bool m_bForceNewLevelUnit;
@@ -2626,7 +2626,7 @@ public:
 	DECLARE_CLASS( CTriggerGravity, CBaseTrigger );
 	DECLARE_DATADESC();
 
-	void Spawn( void );
+	void Spawn( void ) override;
 	void GravityTouch( CBaseEntity *pOther );
 };
 LINK_ENTITY_TO_CLASS( trigger_gravity, CTriggerGravity );
@@ -2664,7 +2664,7 @@ public:
 	// Input handlers.
 	void InputActivate( inputdata_t &inputdata );
 
-	int ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	int ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 
 	DECLARE_DATADESC();
 
@@ -2713,7 +2713,7 @@ class CAI_ChangeHintGroup : public CBaseEntity
 public:
 	DECLARE_CLASS( CAI_ChangeHintGroup, CBaseEntity );
 
-	int ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	int ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 
 	// Input handlers.
 	void InputActivate( inputdata_t &inputdata );
@@ -2816,16 +2816,16 @@ class CTriggerCamera : public CBaseEntity
 public:
 	DECLARE_CLASS( CTriggerCamera, CBaseEntity );
 
-	void Spawn( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	void Spawn( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 	void Enable( void );
 	void Disable( void );
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	void FollowTarget( void );
 	void Move(void);
 
 	// Always transmit to clients so they know where to move the view to
-	virtual int UpdateTransmitState();
+	int UpdateTransmitState() override;
 	
 	DECLARE_DATADESC();
 
@@ -3362,11 +3362,11 @@ class CTriggerCDAudio : public CBaseTrigger
 public:
 	DECLARE_CLASS( CTriggerCDAudio, CBaseTrigger );
 
-	void Spawn( void );
+	void Spawn( void ) override;
 
-	virtual void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	void PlayTrack( void );
-	void Touch ( CBaseEntity *pOther );
+	void Touch ( CBaseEntity *pOther ) override;
 };
 
 LINK_ENTITY_TO_CLASS( trigger_cdaudio, CTriggerCDAudio );
@@ -3460,10 +3460,10 @@ public:
 
 	DECLARE_CLASS( CTriggerProximity, CBaseTrigger );
 
-	virtual void Spawn(void);
-	virtual void Activate(void);
-	virtual void StartTouch(CBaseEntity *pOther);
-	virtual void EndTouch(CBaseEntity *pOther);
+	void Spawn(void) override;
+	void Activate(void) override;
+	void StartTouch(CBaseEntity *pOther) override;
+	void EndTouch(CBaseEntity *pOther) override;
 
 	void MeasureThink(void);
 
@@ -3655,7 +3655,7 @@ class CPhysicsWind : public IMotionEvent
 	DECLARE_SIMPLE_DATADESC();
 
 public:
-	simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular )
+	simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override
 	{
 		// If we have no windspeed, we're not doing anything
 		if ( !m_flWindSpeed )
@@ -3703,15 +3703,15 @@ class CTriggerWind : public CBaseVPhysicsTrigger
 public:
 	DECLARE_DATADESC();
 
-	void	Spawn( void );
-	bool	KeyValue( const char *szKeyName, const char *szValue );
-	void	OnRestore();
-	void	UpdateOnRemove();
-	bool	CreateVPhysics();
-	void	StartTouch( CBaseEntity *pOther );
-	void	EndTouch( CBaseEntity *pOther );
+	void	Spawn( void ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
+	void	OnRestore() override;
+	void	UpdateOnRemove() override;
+	bool	CreateVPhysics() override;
+	void	StartTouch( CBaseEntity *pOther ) override;
+	void	EndTouch( CBaseEntity *pOther ) override;
 	void	WindThink( void );
-	int		DrawDebugTextOverlays( void );
+	int		DrawDebugTextOverlays( void ) override;
 
 	// Input handlers
 	void	InputEnable( inputdata_t &inputdata );
@@ -3995,8 +3995,8 @@ public:
 	float	m_flNoise;
 	float	m_flViewkick;
 
-	void	Spawn( void );
-	void	StartTouch( CBaseEntity *pOther );
+	void	Spawn( void ) override;
+	void	StartTouch( CBaseEntity *pOther ) override;
 
 	// Inputs
 	void InputSetMagnitude( inputdata_t &inputdata );
@@ -4006,7 +4006,7 @@ public:
 	COutputVector	m_pOutputForce;		// Output force in case anyone else wants to use it
 
 	// Debug
-	int		DrawDebugTextOverlays(void);
+	int		DrawDebugTextOverlays(void) override;
 };
 
 LINK_ENTITY_TO_CLASS( trigger_impact, CTriggerImpact );
@@ -4128,9 +4128,9 @@ class CTriggerPlayerMovement : public CBaseTrigger
 	DECLARE_CLASS( CTriggerPlayerMovement, CBaseTrigger );
 public:
 
-	void Spawn( void );
-	void StartTouch( CBaseEntity *pOther );
-	void EndTouch( CBaseEntity *pOther );
+	void Spawn( void ) override;
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 	
 	DECLARE_DATADESC();
 
@@ -4405,17 +4405,17 @@ class CTriggerVPhysicsMotion : public CBaseVPhysicsTrigger, public IMotionEvent
 	DECLARE_CLASS( CTriggerVPhysicsMotion, CBaseVPhysicsTrigger );
 
 public:
-	void Spawn();
-	void Precache();
-	virtual void UpdateOnRemove();
-	bool CreateVPhysics();
-	void OnRestore();
+	void Spawn() override;
+	void Precache() override;
+	void UpdateOnRemove() override;
+	bool CreateVPhysics() override;
+	void OnRestore() override;
 
 	// UNDONE: Pass trigger event in or change Start/EndTouch.  Add ITriggerVPhysics perhaps?
 	// BUGBUG: If a player touches two of these, his movement will screw up.
 	// BUGBUG: If a player uses crouch/uncrouch it will generate touch events and clear the motioncontroller flag
-	void StartTouch( CBaseEntity *pOther );
-	void EndTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 
 	void InputSetVelocityLimitTime( inputdata_t &inputdata );
 
@@ -4431,7 +4431,7 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular );
+	simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override;
 
 private:
 	IPhysicsMotionController	*m_pController;
@@ -4742,9 +4742,9 @@ class CServerRagdollTrigger : public CBaseTrigger
 
 public:
 
-	virtual void StartTouch( CBaseEntity *pOther );
-	virtual void EndTouch( CBaseEntity *pOther );
-	virtual void Spawn( void );
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
+	void Spawn( void ) override;
 
 };
 
@@ -4799,7 +4799,7 @@ public:
 
 	CTriggerApplyImpulse();
 
-	void Spawn( void );
+	void Spawn( void ) override;
 
 	void InputApplyImpulse( inputdata_t& );
 

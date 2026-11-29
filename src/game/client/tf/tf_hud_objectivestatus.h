@@ -32,12 +32,12 @@ class CTFHudObjectiveStatus : public CHudElement, public vgui::EditablePanel
 
 public:
 	CTFHudObjectiveStatus( const char *pElementName );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void Reset();
-	virtual void Think();
-	virtual bool ShouldDraw() OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void Reset() override;
+	void Think() override;
+	bool ShouldDraw() OVERRIDE;
 
-	virtual int GetRenderGroupPriority( void ) { return 60; }	// higher than build menus
+	int GetRenderGroupPriority( void ) override { return 60; }	// higher than build menus
 
 	CControlPointProgressBar *GetControlPointProgressBar( void );
 

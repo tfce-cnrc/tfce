@@ -78,11 +78,11 @@ public:
 	CHudScopeCharge( const char *pElementName );
 	virtual ~CHudScopeCharge( void );
 
-	void	Init( void );
+	void	Init( void ) override;
 
 protected:
-	virtual void ApplySchemeSettings(vgui::IScheme *scheme);
-	virtual void Paint( void );
+	void ApplySchemeSettings(vgui::IScheme *scheme) override;
+	void Paint( void ) override;
 
 private:
 	int m_iChargeupTexture;
@@ -236,13 +236,13 @@ public:
 	CHudScope( const char *pElementName );
 	virtual ~CHudScope( void );
 	
-	void	Init( void );
+	void	Init( void ) override;
 
 protected:
-	virtual void ApplySchemeSettings(vgui::IScheme *scheme);
-	virtual void Paint( void );
-	virtual bool ShouldDraw( void );
-	virtual bool CanAnimate() const OVERRIDE { return false; }
+	void ApplySchemeSettings(vgui::IScheme *scheme) override;
+	void Paint( void ) override;
+	bool ShouldDraw( void ) override;
+	bool CanAnimate() const OVERRIDE { return false; }
 
 private:
 	int m_iScopeTexture[4];

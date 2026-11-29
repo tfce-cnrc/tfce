@@ -316,7 +316,7 @@ public:
 	virtual		~C_TEDust();
 
 public:
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 	virtual	bool	ShouldDraw() { return true; }
 
 public:

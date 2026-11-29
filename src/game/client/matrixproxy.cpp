@@ -26,8 +26,8 @@ class C_BaseEntity;
 class CTextureTransformProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	IMaterialVar *m_pCenterVar;
@@ -128,8 +128,8 @@ EXPOSE_INTERFACE( CTextureTransformProxy, IMaterialProxy, "TextureTransform" IMA
 class CMatrixRotateProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput	m_Angle;

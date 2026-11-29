@@ -1107,16 +1107,16 @@ class CPushable : public CBreakable
 public:
 	DECLARE_CLASS( CPushable, CBreakable );
 
-	void	Spawn ( void );
-	bool	CreateVPhysics( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Spawn ( void ) override;
+	bool	CreateVPhysics( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_ONOFF_USE; }
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_ONOFF_USE; }
 
 	// breakables use an overridden takedamage
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
-	virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
-	unsigned int PhysicsSolidMaskForEntity( void ) const { return MASK_PLAYERSOLID; }
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
+	unsigned int PhysicsSolidMaskForEntity( void ) const override { return MASK_PLAYERSOLID; }
 };
 
 

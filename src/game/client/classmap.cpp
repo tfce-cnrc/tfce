@@ -40,10 +40,10 @@ private:
 class CClassMap : public IClassMap
 {
 public:
-	virtual void			Add( const char *mapname, const char *classname, int size, DISPATCHFUNCTION factory /*= 0*/ );
-	virtual const char		*Lookup( const char *classname );
-	virtual C_BaseEntity	*CreateEntity( const char *mapname );
-	virtual int				GetClassSize( const char *classname );
+	void			Add( const char *mapname, const char *classname, int size, DISPATCHFUNCTION factory /*= 0*/ ) override;
+	const char		*Lookup( const char *classname ) override;
+	C_BaseEntity	*CreateEntity( const char *mapname ) override;
+	int				GetClassSize( const char *classname ) override;
 
 private:
 	CUtlDict< classentry_t, unsigned short > m_ClassDict;

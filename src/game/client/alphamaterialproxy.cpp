@@ -18,9 +18,9 @@ class CAlphaMaterialProxy : public CEntityMaterialProxy
 public:
 	CAlphaMaterialProxy();
 	virtual ~CAlphaMaterialProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( C_BaseEntity *pEntity );
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( C_BaseEntity *pEntity ) override;
+	IMaterial *GetMaterial() override;
 
 private:
 	IMaterialVar *m_AlphaVar;

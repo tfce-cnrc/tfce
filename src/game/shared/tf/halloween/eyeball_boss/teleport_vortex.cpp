@@ -557,7 +557,7 @@ class CHightower_TeleportVortex : public CTeleportVortex
 	DECLARE_CLASS( CHightower_TeleportVortex, CTeleportVortex );
 
 public:
-	virtual void Spawn()
+	void Spawn() override
 	{
 		BaseClass::Spawn();
 #ifdef GAME_DLL
@@ -567,7 +567,7 @@ public:
 #endif
 	}
 
-	virtual void Touch( CBaseEntity *pOther )
+	void Touch( CBaseEntity *pOther ) override
 	{
 #ifdef GAME_DLL
 		const char *pszTarget = CFmtStr( "%s_%s", m_pszDestinationBaseName, ( pOther->GetTeamNumber() == m_nWinningTeam ) ? "winner" : "loser" );

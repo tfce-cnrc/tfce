@@ -69,9 +69,9 @@ public:
 		surface()->PlaySound( "replay\\replaydialog_warn.wav" );
 	}
 
-	const wchar_t *GetText() { return g_pVGuiLocalize->Find( "#Replay_ConfirmDisconnectFromServer" ); }
+	const wchar_t *GetText() override { return g_pVGuiLocalize->Find( "#Replay_ConfirmDisconnectFromServer" ); }
 
-	void ApplySchemeSettings( vgui::IScheme *pScheme )
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 

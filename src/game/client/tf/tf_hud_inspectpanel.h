@@ -22,10 +22,10 @@ class CHudInspectPanel : public CHudElement, public EditablePanel
 public:
 	CHudInspectPanel( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
 
-	virtual int		GetRenderGroupPriority( void ) { return 35; }	// less than statpanel
+	int		GetRenderGroupPriority( void ) override { return 35; }	// less than statpanel
 	void		UserCmd_InspectTarget( void );
 	C_TFPlayer		*GetInspectTarget( C_TFPlayer *pLocalTFPlayer );
 

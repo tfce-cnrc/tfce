@@ -26,7 +26,7 @@ public:
 	void InputRoundSpawn( inputdata_t &inputdata );
 	void InputRoundActivate( inputdata_t &inputdata );
 
-	inline bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity );
+	inline bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override;
 
 private:
 
@@ -110,7 +110,7 @@ class CFilterTFCanCap : public CBaseFilter
 
 public:
 
-	inline bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity )
+	inline bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( pEntity );
 
@@ -159,13 +159,13 @@ class FilterDamagedByWeaponInSlot : public CBaseFilter
 
 protected:
 
-	bool PassesFilterImpl(CBaseEntity *pCaller, CBaseEntity *pEntity )
+	bool PassesFilterImpl(CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		ASSERT( false );
 		return true;
 	}
 
-	bool PassesDamageFilterImpl(const CTakeDamageInfo &info)
+	bool PassesDamageFilterImpl(const CTakeDamageInfo &info) override
 	{
 		if ( info.GetWeapon() )
 		{
@@ -199,7 +199,7 @@ class CFilterTFBotHasTag : public CBaseFilter
 	DECLARE_DATADESC();
 public:
 
-	inline virtual void Spawn()
+	inline void Spawn() override
 	{
 		BaseClass::Spawn();
 
@@ -211,7 +211,7 @@ public:
 		}
 	}
 
-	inline bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity )
+	inline bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		CTFBot *pBot = ToTFBot( pEntity );
 
@@ -266,7 +266,7 @@ class CFilterTFCondition : public CBaseFilter
 
 public:
 
-	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity )
+	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		if ( !pEntity->IsPlayer() )
 			return false;
@@ -299,7 +299,7 @@ class CFilterTFClass : public CBaseFilter
 
 public:
 
-	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity )
+	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		if ( !pEntity->IsPlayer() )
 			return false;

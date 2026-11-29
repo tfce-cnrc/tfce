@@ -9,8 +9,8 @@ class CPointHurt : public CPointEntity
 	DECLARE_CLASS( CPointHurt, CPointEntity );
 
 public:
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 	void	HurtThink( void );
 
 	// Input handlers

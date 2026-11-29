@@ -45,14 +45,14 @@ class CBaseTrigger : public CBaseToggle
 public:
 	CBaseTrigger();
 	
-	void Activate( void );
-	virtual void PostClientActive( void );
+	void Activate( void ) override;
+	void PostClientActive( void ) override;
 	void InitTrigger( void );
 
 	void Enable( void );
 	void Disable( void );
-	void Spawn( void );
-	void UpdateOnRemove( void );
+	void Spawn( void ) override;
+	void UpdateOnRemove( void ) override;
 	void TouchTest(  void );
 
 	// Input handlers
@@ -67,15 +67,15 @@ public:
 
 	virtual bool UsesFilter( void ){ return ( m_hFilter.Get() != NULL ); }
 	virtual bool PassesTriggerFilters(CBaseEntity *pOther);
-	virtual void StartTouch(CBaseEntity *pOther);
-	virtual void EndTouch(CBaseEntity *pOther);
+	void StartTouch(CBaseEntity *pOther) override;
+	void EndTouch(CBaseEntity *pOther) override;
 	virtual void StartTouchAll() {}
 	virtual void EndTouchAll() {}
 	virtual bool IsTouching( const CBaseEntity *pOther ) const;
 
 	CBaseEntity *GetTouchedEntityOfType( const char *sClassName );
 
-	int	 DrawDebugTextOverlays(void);
+	int	 DrawDebugTextOverlays(void) override;
 
 	// by default, triggers don't deal with TraceAttack
 	void TraceAttack(CBaseEntity *pAttacker, float flDamage, const Vector &vecDir, trace_t *ptr, int bitsDamageType) {}
@@ -111,7 +111,7 @@ class CTriggerMultiple : public CBaseTrigger
 {
 	DECLARE_CLASS( CTriggerMultiple, CBaseTrigger );
 public:
-	void Spawn( void );
+	void Spawn( void ) override;
 	void MultiTouch( CBaseEntity *pOther );
 	void MultiWaitOver( void );
 	void ActivateMultiTrigger(CBaseEntity *pActivator);
@@ -140,17 +140,17 @@ class CBaseVPhysicsTrigger : public CBaseEntity
 public:
 	DECLARE_DATADESC();
 
-	virtual void Spawn();
-	virtual void UpdateOnRemove();
-	virtual bool CreateVPhysics();
-	virtual void Activate( void );
+	void Spawn() override;
+	void UpdateOnRemove() override;
+	bool CreateVPhysics() override;
+	void Activate( void ) override;
 	virtual bool PassesTriggerFilters(CBaseEntity *pOther);
 
 	// UNDONE: Pass trigger event in or change Start/EndTouch.  Add ITriggerVPhysics perhaps?
 	// BUGBUG: If a player touches two of these, his movement will screw up.
 	// BUGBUG: If a player uses crouch/uncrouch it will generate touch events and clear the motioncontroller flag
-	virtual void StartTouch( CBaseEntity *pOther );
-	virtual void EndTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 
 	void InputToggle( inputdata_t &inputdata );
 	void InputEnable( inputdata_t &inputdata );
@@ -192,11 +192,11 @@ public:
 
 	DECLARE_CLASS( CTriggerHurt, CTriggerHurtShim );
 
-	void Spawn( void );
-	void RadiationThink( void );
-	void HurtThink( void );
-	void Touch( CBaseEntity *pOther );
-	void EndTouch( CBaseEntity *pOther );
+	void Spawn( void ) override;
+	void RadiationThink( void ) override;
+	void HurtThink( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 	bool HurtEntity( CBaseEntity *pOther, float damage );
 	int HurtAllTouchers( float dt );
 

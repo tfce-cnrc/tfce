@@ -20,11 +20,11 @@ class CHudChat : public CBaseHudChat
 public:
 	CHudChat( const char *pElementName );
 
-	virtual void	Init( void );
+	void	Init( void ) override;
 
-	void			MsgFunc_SayText(bf_read &msg);
-	void			MsgFunc_SayText2( bf_read &msg );
-	void			MsgFunc_TextMsg(bf_read &msg);
+	void			MsgFunc_SayText(bf_read &msg) override;
+	void			MsgFunc_SayText2( bf_read &msg ) override;
+	void			MsgFunc_TextMsg(bf_read &msg) override;
 };
 
 #endif	//HUD_CHAT_H

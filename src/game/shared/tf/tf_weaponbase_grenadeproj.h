@@ -34,14 +34,14 @@ public:
 
 							CTFWeaponBaseGrenadeProj();
 	virtual					~CTFWeaponBaseGrenadeProj();
-	virtual void			Spawn();
-	virtual void			Precache() OVERRIDE;
+	void			Spawn() override;
+	void			Precache() OVERRIDE;
 
 #ifdef GAME_DLL
 	virtual void			InitGrenade( const Vector &velocity, const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo );
 	virtual void			InitGrenade( const Vector &velocity, const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const int iDamage, const float flRadius );
 
-	virtual int				GetBaseProjectileType() const { return TF_BASE_PROJECTILE_GRENADE; }
+	int				GetBaseProjectileType() const override { return TF_BASE_PROJECTILE_GRENADE; }
 #endif
 
 	// Unique identifier.
@@ -52,20 +52,20 @@ public:
 	// so the projectile starts out moving right off the bat.
 	CNetworkVector( m_vInitialVelocity );
 
-	virtual float		GetShakeAmplitude( void ) { return 10.0; }
-	virtual float		GetShakeRadius( void ) { return 300.0; }
+	float		GetShakeAmplitude( void ) override { return 10.0; }
+	float		GetShakeRadius( void ) override { return 300.0; }
 
 	void				SetCritical( bool bCritical ) { m_bCritical = bCritical; }
 	virtual int			GetDamageType();
 
-	virtual void		SetLauncher( CBaseEntity *pLauncher ) OVERRIDE { m_hLauncher = pLauncher; BaseClass::SetLauncher( pLauncher ); }
+	void		SetLauncher( CBaseEntity *pLauncher ) OVERRIDE { m_hLauncher = pLauncher; BaseClass::SetLauncher( pLauncher ); }
 	CBaseEntity			*GetLauncher( void ) { return m_hLauncher; }
 	virtual void		IncrementDeflected( void ) { m_iDeflected++; }
 	void				ResetDeflected( void ) { m_iDeflected = 0; }
 	int					GetDeflected( void ) { return m_iDeflected; }
 	void				SetDeflectOwner( CBaseEntity *pPlayer ) { m_hDeflectOwner = pPlayer; }
 	CBaseEntity			*GetDeflectOwner( void ) { return m_hDeflectOwner; }
-	virtual float		GetDamageRadius();
+	float		GetDamageRadius() override;
 	virtual int			GetDamageCustom();
 	virtual int			GetCustomParticleIndex() { return INVALID_STRING_INDEX; }
 	void				BounceOff( IPhysicsObject *pPhysics );
@@ -85,7 +85,7 @@ private:
 
 public:
 
-	virtual void			OnDataChanged( DataUpdateType_t type );
+	void			OnDataChanged( DataUpdateType_t type ) override;
 
 	float					m_flSpawnTime;
 	bool					m_bCritical;
@@ -101,33 +101,33 @@ public:
 				const Vector &velocity, const AngularImpulse &angVelocity, 
 				CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo, int iFlags );
 
-	int						OnTakeDamage( const CTakeDamageInfo &info );
+	int						OnTakeDamage( const CTakeDamageInfo &info ) override;
 
 	virtual void			DetonateThink( void );
-	void					Detonate( void );
+	void					Detonate( void ) override;
 
 	void					SetupInitialTransmittedGrenadeVelocity( const Vector &velocity )	{ m_vInitialVelocity = velocity; }
 
 	bool					ShouldNotDetonate( void );
-	virtual void 			Destroy( bool bBlinkOut = true, bool bBreak = false ) OVERRIDE;
+	void 			Destroy( bool bBlinkOut = true, bool bBreak = false ) OVERRIDE;
 
 	void					SetTimer( float time ){ m_flDetonateTime = time; }
 	float					GetDetonateTime( void ){ return m_flDetonateTime; }
 
 	void					SetDetonateTimerLength( float timer );
 
-	void					VPhysicsUpdate( IPhysicsObject *pPhysics );
+	void					VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
 
 	virtual bool			IsAllowedToExplode( void ) { return true; }
-	void					Explode( trace_t *pTrace, int bitsDamageType );
+	void					Explode( trace_t *pTrace, int bitsDamageType ) override;
 
 	bool					UseImpactNormal()							{ return m_bUseImpactNormal; }
 	const Vector			&GetImpactNormal( void ) const				{ return m_vecImpactNormal; }
 
 	bool					IsCritical() { return m_bCritical; }
-	virtual bool			IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? ( gpGlobals->curtime > m_flDestroyableTime ) : true ); }
+	bool			IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? ( gpGlobals->curtime > m_flDestroyableTime ) : true ); }
 
-	virtual CBaseEntity		*GetEnemy( void )			{ return m_hEnemy; }
+	CBaseEntity		*GetEnemy( void ) override			{ return m_hEnemy; }
 
 protected:
 
@@ -136,7 +136,7 @@ protected:
 	Vector					m_vecImpactNormal;
 
 	// Custom collision to allow for constant elasticity on hit surfaces.
-	virtual void			ResolveFlyCollisionCustom( trace_t &trace, Vector &vecVelocity ) OVERRIDE;
+	void			ResolveFlyCollisionCustom( trace_t &trace, Vector &vecVelocity ) OVERRIDE;
 
 	float					m_flDetonateTime;
 	CHandle<CBaseEntity>	m_hEnemy;

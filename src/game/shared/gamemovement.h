@@ -44,14 +44,14 @@ public:
 	CGameMovement( void );
 	virtual			~CGameMovement( void );
 
-	virtual void	ProcessMovement( CBasePlayer *pPlayer, CMoveData *pMove );
+	void	ProcessMovement( CBasePlayer *pPlayer, CMoveData *pMove ) override;
 
-	virtual void	StartTrackPredictionErrors( CBasePlayer *pPlayer );
-	virtual void	FinishTrackPredictionErrors( CBasePlayer *pPlayer );
-	virtual void	DiffPrint( PRINTF_FORMAT_STRING char const *fmt, ... );
-	virtual Vector	GetPlayerMins( bool ducked ) const;
-	virtual Vector	GetPlayerMaxs( bool ducked ) const;
-	virtual Vector	GetPlayerViewOffset( bool ducked ) const;
+	void	StartTrackPredictionErrors( CBasePlayer *pPlayer ) override;
+	void	FinishTrackPredictionErrors( CBasePlayer *pPlayer ) override;
+	void	DiffPrint( PRINTF_FORMAT_STRING char const *fmt, ... ) override;
+	Vector	GetPlayerMins( bool ducked ) const override;
+	Vector	GetPlayerMaxs( bool ducked ) const override;
+	Vector	GetPlayerViewOffset( bool ducked ) const override;
 
 // For sanity checking getting stuck on CMoveData::SetAbsOrigin
 	virtual void	TracePlayerBBox( const Vector& start, const Vector& end, unsigned int fMask, int collisionGroup, trace_t& pm );

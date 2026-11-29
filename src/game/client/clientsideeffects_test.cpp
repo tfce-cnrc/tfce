@@ -189,7 +189,7 @@ public:
 	{
 	}
 
-	void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		m_nextWhizTime = 0;
 	}

@@ -26,7 +26,7 @@ public:
 					C_TEKillPlayerAttachments( void );
 	virtual			~C_TEKillPlayerAttachments( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	int				m_nPlayer;

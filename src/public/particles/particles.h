@@ -834,35 +834,35 @@ public:
 		m_bIsObsolete = bIsObsolete;
 	}
 
-	virtual const char *GetName() const
+	const char *GetName() const override
 	{
 		return m_pFactoryName;
 	}
 
-	virtual ParticleOperatorId_t GetId() const
+	ParticleOperatorId_t GetId() const override
 	{
 		return m_Id;
 	}
 
-	virtual CParticleOperatorInstance *CreateInstance( const DmObjectId_t &id ) const
+	CParticleOperatorInstance *CreateInstance( const DmObjectId_t &id ) const override
 	{
 		CParticleOperatorInstance *pOp = new T;
 		pOp->SetDefinition( this, id );
 		return pOp;
 	}
 
-	virtual const DmxElementUnpackStructure_t* GetUnpackStructure() const
+	const DmxElementUnpackStructure_t* GetUnpackStructure() const override
 	{
 		return m_pUnpackParams;
 	}
 
 	// Editor won't display obsolete operators
-	virtual bool IsObsolete() const 
+	bool IsObsolete() const override 
 	{ 
 		return m_bIsObsolete; 
 	}
 
-	virtual size_t GetClassSize() const
+	size_t GetClassSize() const override
 	{
 		return sizeof( T );
 	}

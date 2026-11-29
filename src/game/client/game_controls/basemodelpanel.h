@@ -26,7 +26,7 @@ public:
 	CModelPanelModel(){}
 	DECLARE_CLASS( CModelPanelModel, C_BaseFlex );
 
-	virtual bool IsMenuModel() const{ return true; }
+	bool IsMenuModel() const override{ return true; }
 };
 
 //-----------------------------------------------------------------------------
@@ -174,9 +174,9 @@ public:
 	CModelPanel( vgui::Panel *parent, const char *name );
 	virtual ~CModelPanel();
 
-	virtual void Paint();
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void OnCommand( const char *command ) OVERRIDE;
+	void Paint() override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void OnCommand( const char *command ) OVERRIDE;
 	virtual void DeleteVCDData( void );
 	virtual void DeleteModelData( void );
 
@@ -201,7 +201,7 @@ public:
 
 	void		UpdateModel();
 public: // IGameEventListener:
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 
 protected:
 	virtual void SetupModel( void );

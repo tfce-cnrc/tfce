@@ -20,8 +20,8 @@ class CInfoIntermission:public CPointEntity
 public:
 	DECLARE_CLASS( CInfoIntermission, CPointEntity );
 
-	void Spawn( void );
-	void Think( void );
+	void Spawn( void ) override;
+	void Think( void ) override;
 };
 
 void CInfoIntermission::Spawn( void )

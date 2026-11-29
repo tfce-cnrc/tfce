@@ -13,7 +13,7 @@
 class CTimeMaterialProxy : public CResultProxy
 {
 public:
-	virtual void OnBind( void *pC_BaseEntity );
+	void OnBind( void *pC_BaseEntity ) override;
 };					    
 
 void CTimeMaterialProxy::OnBind( void *pC_BaseEntity )

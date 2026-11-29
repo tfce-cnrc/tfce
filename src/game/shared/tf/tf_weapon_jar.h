@@ -47,16 +47,16 @@ public:
 	DECLARE_PREDICTABLE();
 
 	CTFJar();
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_JAR; }
-	virtual float		GetProjectileSpeed( void );
-	virtual void		PrimaryAttack( void );
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_JAR; }
+	float		GetProjectileSpeed( void ) override;
+	void		PrimaryAttack( void ) override;
 
 	float				GetProgress( void ) { return GetEffectBarProgress(); }
 
-	virtual CBaseEntity *FireJar( CTFPlayer *pPlayer );
+	CBaseEntity *FireJar( CTFPlayer *pPlayer ) override;
 	virtual void		TossJarThink( void );
 
-	virtual float		InternalGetEffectBarRechargeTime( void ) { return 20.1; }
+	float		InternalGetEffectBarRechargeTime( void ) override { return 20.1; }
 
 	virtual const char*			GetEffectLabelText( void ) { return "#TF_JAR"; }
 
@@ -90,16 +90,16 @@ public:
 	DECLARE_CLASS( CTFJarMilk, CTFJar );
 	DECLARE_NETWORKCLASS(); 
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_JAR_MILK; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_JAR_MILK; }
 
 #ifdef GAME_DLL
-	virtual CTFProjectile_Jar	*CreateJarProjectile( const Vector &position, const QAngle &angles, const Vector &velocity, 
-		const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo );
+	CTFProjectile_Jar	*CreateJarProjectile( const Vector &position, const QAngle &angles, const Vector &velocity, 
+		const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo ) override;
 #endif
 
 #ifdef CLIENT_DLL
-	const char*			ModifyEventParticles( const char* token );
-	virtual bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
+	const char*			ModifyEventParticles( const char* token ) override;
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
 #endif
 };
 
@@ -110,28 +110,28 @@ public:
 	DECLARE_CLASS( CTFCleaver, CTFJar );
 	DECLARE_NETWORKCLASS(); 
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_CLEAVER; }
-	virtual float		GetProjectileSpeed( void );
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_CLEAVER; }
+	float		GetProjectileSpeed( void ) override;
 
-	virtual void		SecondaryAttack( void );
+	void		SecondaryAttack( void ) override;
 
 	virtual const char*			GetEffectLabelText( void ) { return "#TF_CLEAVER"; }
 
-	virtual float		InternalGetEffectBarRechargeTime( void ) { return 5.1; }
+	float		InternalGetEffectBarRechargeTime( void ) override { return 5.1; }
 
 #ifdef GAME_DLL
-	virtual const AngularImpulse GetAngularImpulse( void ){ return AngularImpulse( 0, 500, 0 ); }
-	virtual Vector GetVelocityVector( const Vector &vecForward, const Vector &vecRight, const Vector &vecUp );
+	const AngularImpulse GetAngularImpulse( void ) override{ return AngularImpulse( 0, 500, 0 ); }
+	Vector GetVelocityVector( const Vector &vecForward, const Vector &vecRight, const Vector &vecUp ) override;
 
-	virtual bool		ShouldSpeakWhenFiring( void ){ return false; }
+	bool		ShouldSpeakWhenFiring( void ) override{ return false; }
 
-	virtual CTFProjectile_Jar	*CreateJarProjectile( const Vector &position, const QAngle &angles, const Vector &velocity, 
-		const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo );
+	CTFProjectile_Jar	*CreateJarProjectile( const Vector &position, const QAngle &angles, const Vector &velocity, 
+		const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo ) override;
 #endif
 
 #ifdef CLIENT_DLL
-	const char*			ModifyEventParticles( const char* token );
-	virtual bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
+	const char*			ModifyEventParticles( const char* token ) override;
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
 #endif
 };
 
@@ -146,7 +146,7 @@ public:
 	DECLARE_NETWORKCLASS();
 
 #ifdef CLIENT_DLL
-	virtual const char*			GetTrailParticleName( void );
+	const char*			GetTrailParticleName( void ) override;
 #endif
 
 #ifdef GAME_DLL
@@ -155,24 +155,24 @@ public:
 	static CTFProjectile_Jar *Create( const Vector &position, const QAngle &angles, const Vector &velocity, 
 	const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo );
 
-	virtual int			GetProjectileType() const OVERRIDE			{ return m_iProjectileType; }
+	int			GetProjectileType() const OVERRIDE			{ return m_iProjectileType; }
 
-	virtual int			GetWeaponID( void ) const OVERRIDE			{ return TF_WEAPON_GRENADE_JAR; }
-	virtual bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return true; }
-	virtual float		GetDamage()									{ return 0.f; }
+	int			GetWeaponID( void ) const OVERRIDE			{ return TF_WEAPON_GRENADE_JAR; }
+	bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return true; }
+	float		GetDamage() override									{ return 0.f; }
 	virtual bool		ExplodesOnHit()								{ return true; }
 
-	virtual void		Precache() OVERRIDE;
-	virtual void		SetCustomPipebombModel() OVERRIDE;
+	void		Precache() OVERRIDE;
+	void		SetCustomPipebombModel() OVERRIDE;
 
-	virtual float		GetDamageRadius()							{ return JAR_EXPLODE_RADIUS ; }
+	float		GetDamageRadius() override							{ return JAR_EXPLODE_RADIUS ; }
 	virtual void		OnHit( CBaseEntity *pOther )				{}
 	virtual void		OnHitWorld( void )							{}
-	virtual void		Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
+	void		Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
 	
 
-	virtual void		PipebombTouch( CBaseEntity *pOther ) OVERRIDE;
-	virtual void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) OVERRIDE;
+	void		PipebombTouch( CBaseEntity *pOther ) OVERRIDE;
+	void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) OVERRIDE;
 	void				VPhysicsCollisionThink( void );
 
 	void OnBreadMonsterHit( CBaseEntity *pOther, trace_t *pTrace );
@@ -204,15 +204,15 @@ public:
 	static CTFProjectile_JarMilk *Create( const Vector &position, const QAngle &angles, const Vector &velocity, 
 		const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo );
 
-	virtual void		SetCustomPipebombModel() OVERRIDE;
+	void		SetCustomPipebombModel() OVERRIDE;
 
-	virtual const char* GetImpactEffect() OVERRIDE { return "peejar_impact_milk"; }
-	virtual ETFCond		GetEffectCondition( void ) OVERRIDE { return TF_COND_MAD_MILK; }
+	const char* GetImpactEffect() OVERRIDE { return "peejar_impact_milk"; }
+	ETFCond		GetEffectCondition( void ) OVERRIDE { return TF_COND_MAD_MILK; }
 #endif
 
-	virtual int			GetWeaponID( void ) const OVERRIDE			{ return TF_WEAPON_GRENADE_JAR_MILK; }
+	int			GetWeaponID( void ) const OVERRIDE			{ return TF_WEAPON_GRENADE_JAR_MILK; }
 
-	virtual void		Precache() OVERRIDE;
+	void		Precache() OVERRIDE;
 	
 };
 
@@ -224,7 +224,7 @@ public:
 	DECLARE_NETWORKCLASS();
 
 #ifdef CLIENT_DLL
-	virtual const char*			GetTrailParticleName( void );
+	const char*			GetTrailParticleName( void ) override;
 #endif
 
 #ifdef GAME_DLL
@@ -234,18 +234,18 @@ public:
 
 	CTFProjectile_Cleaver();
 
-	virtual int			GetWeaponID( void ) const OVERRIDE		{ return TF_WEAPON_GRENADE_CLEAVER; }
+	int			GetWeaponID( void ) const OVERRIDE		{ return TF_WEAPON_GRENADE_CLEAVER; }
 
-	virtual void		Precache() OVERRIDE;
-	virtual void		SetCustomPipebombModel() OVERRIDE;
+	void		Precache() OVERRIDE;
+	void		SetCustomPipebombModel() OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual float		GetDamage() OVERRIDE { return 60.f; }
-	virtual void		OnHit( CBaseEntity *pOther ) OVERRIDE;
-	virtual void		Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
-	virtual void		Detonate() OVERRIDE;
-	virtual const char* GetImpactEffect() OVERRIDE { return ""; }
-	virtual ETFCond		GetEffectCondition( void ) OVERRIDE { return TF_COND_BLEEDING; }
+	float		GetDamage() OVERRIDE { return 60.f; }
+	void		OnHit( CBaseEntity *pOther ) OVERRIDE;
+	void		Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
+	void		Detonate() OVERRIDE;
+	const char* GetImpactEffect() OVERRIDE { return ""; }
+	ETFCond		GetEffectCondition( void ) OVERRIDE { return TF_COND_BLEEDING; }
 	
 	void				RemoveCleaver( void );
 

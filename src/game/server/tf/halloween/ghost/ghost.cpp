@@ -153,7 +153,7 @@ class CGhostBehavior : public Action< CGhost >
 {
 public:
 	//---------------------------------------------------------------------------------------------
-	virtual ActionResult< CGhost > OnStart( CGhost *me, Action< CGhost > *priorAction )
+	ActionResult< CGhost > OnStart( CGhost *me, Action< CGhost > *priorAction ) override
 	{
 		m_lifeTimer.Start();
 		m_stuckAnchor = me->GetAbsOrigin();
@@ -168,7 +168,7 @@ public:
 
 
 	//---------------------------------------------------------------------------------------------
-	virtual ActionResult< CGhost > Update( CGhost *me, float interval )
+	ActionResult< CGhost > Update( CGhost *me, float interval ) override
 	{
 		if ( m_lifeTimer.IsGreaterThen( me->GetLifetime() ) || m_stuckTimer.IsElapsed() )
 		{
@@ -291,7 +291,7 @@ public:
 		}
 	}
 
-	virtual const char *GetName( void ) const	{ return "Behavior"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Behavior"; }		// return name of this action
 
 private:
 	IntervalTimer m_lifeTimer;

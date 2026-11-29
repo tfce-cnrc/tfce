@@ -22,13 +22,13 @@ class CMouseMessageForwardingPanel : public vgui::EditablePanel
 public:
 	CMouseMessageForwardingPanel( Panel *parent, const char *name );
 
-	virtual void PerformLayout( void );
-	virtual void OnCursorEntered();
-	virtual void OnCursorExited();
-	virtual void OnMousePressed( vgui::MouseCode code );
-	virtual void OnMouseReleased( vgui::MouseCode code );
-	virtual void OnMouseDoublePressed( vgui::MouseCode code );
-	virtual void OnMouseWheeled(int delta);
+	void PerformLayout( void ) override;
+	void OnCursorEntered() override;
+	void OnCursorExited() override;
+	void OnMousePressed( vgui::MouseCode code ) override;
+	void OnMouseReleased( vgui::MouseCode code ) override;
+	void OnMouseDoublePressed( vgui::MouseCode code ) override;
+	void OnMouseWheeled(int delta) override;
 };
 
 #endif // TF_MOUSEFORWARDINGPANEL_H

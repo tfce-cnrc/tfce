@@ -37,10 +37,10 @@ public:
 	virtual const char *GetControlPointMasterName( void ) { return "team_control_point_master"; }
 
 public:
-	virtual void Spawn( void );
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
-	virtual void Precache( void );
-	virtual int  DrawDebugTextOverlays( void );
+	void Spawn( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void Precache( void ) override;
+	int  DrawDebugTextOverlays( void ) override;
 
 	//Inputs
 	inline void Enable( inputdata_t &input )	{ SetActive( false ); }
@@ -104,7 +104,7 @@ public:
 	void		CaptureStart( int iCapTeam, int iNumCappingPlayers, int *pCappingPlayers );
 	void		CaptureInterrupted( bool bBlocked );
 
-	virtual void StopLoopingSounds( void );
+	void StopLoopingSounds( void ) override;
 
 	bool		IsLocked( void ){ return m_bLocked; }
 	bool		ShouldBotsIgnore( void ) { return m_bBotsIgnore; }

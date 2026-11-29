@@ -24,9 +24,9 @@ public:
 	CCrossfadableImagePanel( Panel* pParent, const char *pName );
 	~CCrossfadableImagePanel();
 
-	virtual void ApplySettings( KeyValues *pInResourceData );
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySettings( KeyValues *pInResourceData ) override;
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	// A duplicate of the ImagePanel interface - the only difference being that
 	// here we have blend times for SetImage().
@@ -48,8 +48,8 @@ public:
 	virtual void InstallMouseHandler( Panel *pHandler );
 
 private:
-	virtual void OnSizeChanged( int nWide, int nTall );
-	virtual void OnTick();
+	void OnSizeChanged( int nWide, int nTall ) override;
+	void OnTick() override;
 
 	inline ImagePanel *SrcImg()	{ return m_pImages[  m_iSrcImg ]; }
 	inline ImagePanel *DstImg() { return m_pImages[ !m_iSrcImg ]; }
@@ -89,9 +89,9 @@ public:
 	int GetImageCount() const							{ return m_vecImages.Count(); }
 
 private:
-	virtual void ApplySettings( KeyValues *pInResourceData );
-	virtual void OnSizeChanged( int nWide, int nTall );
-	virtual void OnTick();
+	void ApplySettings( KeyValues *pInResourceData ) override;
+	void OnSizeChanged( int nWide, int nTall ) override;
+	void OnTick() override;
 	void UpdateNextTransitionTime();
 
 	CCrossfadableImagePanel		*m_pImagePanel;

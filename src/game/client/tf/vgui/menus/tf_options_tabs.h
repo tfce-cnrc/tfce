@@ -33,9 +33,9 @@ class CTFOptionsSubMouse : public CTFOptionsTab
 public:
 	CTFOptionsSubMouse( vgui::Panel *pParent );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
 
 private:
 	// Invert is the sign of m_pitch, so it isn't a plain on/off cvar
@@ -52,9 +52,9 @@ class CTFOptionsSubAudio : public CTFOptionsTab
 public:
 	CTFOptionsSubAudio( vgui::Panel *pParent );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
 
 private:
 	// Sound quality sets snd_pitchquality and dsp_slow_cpu together;
@@ -74,16 +74,16 @@ public:
 	CTFOptionsSubVoice( vgui::Panel *pParent );
 	~CTFOptionsSubVoice();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
-	virtual void	OnPageCancel() OVERRIDE;
-	virtual void	OnPageHide() OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
-	virtual void	OnTick() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
+	void	OnPageCancel() OVERRIDE;
+	void	OnPageHide() OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	OnTick() OVERRIDE;
 
 protected:
-	virtual void	OnSliderMoved( vgui::Panel *pSlider ) OVERRIDE;
+	void	OnSliderMoved( vgui::Panel *pSlider ) OVERRIDE;
 
 private:
 	void			StartMicTest();
@@ -112,10 +112,10 @@ class CTFOptionsSubMultiplayer : public CTFOptionsTab
 public:
 	CTFOptionsSubMultiplayer( vgui::Panel *pParent );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
 
 private:
 	MESSAGE_FUNC_PTR( OnTextChanged, "TextChanged", panel );

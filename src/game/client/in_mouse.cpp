@@ -50,7 +50,7 @@ public:
 	{
 	}
 	
-	virtual float GetFloat() const
+	float GetFloat() const override
 	{
 		if ( !sv_cheats )
 			sv_cheats = cvar->FindVar( "sv_cheats" );
@@ -105,7 +105,7 @@ public:
 	{
 	}
 
-	virtual void PostInit() OVERRIDE
+	void PostInit() OVERRIDE
 	{
 		if ( !m_rawinput_onetime_reset.GetBool() )
 		{

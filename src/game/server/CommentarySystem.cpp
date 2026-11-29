@@ -68,21 +68,21 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
 
-	void Spawn( void );
-	void Precache( void );
-	void Activate( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void Activate( void ) override;
 	void SpinThink( void );
 	void StartCommentary( void );
 	void FinishCommentary( bool bBlendOut = true );
 	void CleanupPostCommentary( void );
 	void UpdateViewThink( void );
 	void UpdateViewPostThink( void );
-	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
 	bool HasViewTarget( void ) { return (m_hViewTarget != NULL || m_hViewPosition.Get() != NULL); }
 	bool PreventsMovement( void );
 	bool CannotBeStopped( void ) { return (m_bUnstoppable || m_bPreventChangesWhileMoving); }
-	int  UpdateTransmitState( void );
-	void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
+	int  UpdateTransmitState( void ) override;
+	void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
 	void SetDisabled( bool bDisabled );
 	void SetNodeNumber( int iCount ) { m_iNodeNumber = iCount; }
 
@@ -197,7 +197,7 @@ class CCommentaryViewPosition : public CSprite
 {
 	DECLARE_CLASS( CCommentaryViewPosition, CSprite );
 public:
-	virtual void Spawn( void )
+	void Spawn( void ) override
 	{
 		Precache();
 		SetModelName( MAKE_STRING("sprites/redglow1.vmt") );
@@ -210,7 +210,7 @@ public:
 		UTIL_SetSize( this, vec3_origin, vec3_origin );
 	}
 
-	virtual void Precache( void )
+	void Precache( void ) override
 	{
 		PrecacheModel( "sprites/redglow1.vmt" );
 	}
@@ -256,7 +256,7 @@ public:
 		m_iCommentaryNodeCount = 0;
 	}
 
-	virtual void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		m_hCurrentNode = NULL;
 		m_bCommentaryConvarsChanging = false;
@@ -290,7 +290,7 @@ public:
 		}
 	}
 
-	virtual void LevelShutdownPreEntity()
+	void LevelShutdownPreEntity() override
 	{
 		ShutDownCommentary();
 	}
@@ -338,7 +338,7 @@ public:
 		}
 	}
 
-	virtual void LevelInitPostEntity( void )
+	void LevelInitPostEntity( void ) override
 	{
 		if ( !IsInCommentaryMode() )
 			return;
@@ -731,7 +731,7 @@ public:
 		}
 	}
 
-	void OnRestore( void )
+	void OnRestore( void ) override
 	{
 		cvar->RemoveGlobalChangeCallback( CV_GlobalChange_Commentary );
 
@@ -1506,14 +1506,14 @@ static short COMMENTARY_SAVE_RESTORE_VERSION = 2;
 class CCommentary_SaveRestoreBlockHandler : public CDefSaveRestoreBlockHandler
 {
 public:
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return "Commentary";
 	}
 
 	//---------------------------------
 
-	void Save( ISave *pSave )
+	void Save( ISave *pSave ) override
 	{
 		pSave->WriteBool( &g_bInCommentaryMode );
 		if ( IsInCommentaryMode() )
@@ -1525,14 +1525,14 @@ public:
 
 	//---------------------------------
 
-	void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		pSave->WriteShort( &COMMENTARY_SAVE_RESTORE_VERSION );
 	}
 
 	//---------------------------------
 
-	void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		// No reason why any future version shouldn't try to retain backward compatability. The default here is to not do so.
 		short version;
@@ -1542,7 +1542,7 @@ public:
 
 	//---------------------------------
 
-	void Restore( IRestore *pRestore, bool createPlayers )
+	void Restore( IRestore *pRestore, bool createPlayers ) override
 	{
 		if ( m_fDoLoad )
 		{
@@ -1583,8 +1583,8 @@ class CCommentaryAuto : public CBaseEntity
 public:
 	DECLARE_DATADESC();
 
-	void Spawn(void);
-	void Think(void);
+	void Spawn(void) override;
+	void Think(void) override;
 
 	void InputMultiplayerSpawned( inputdata_t &inputdata );
 

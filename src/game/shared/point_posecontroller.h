@@ -37,9 +37,9 @@ public:
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
-	void Think( void );
+	void Think( void ) override;
 
 	void BuildPropList( void );
 	void BuildPoseIndexList( void );
@@ -114,10 +114,10 @@ public:
 	DECLARE_CLASS( C_PoseController, C_BaseEntity );
 	DECLARE_CLIENTCLASS();
 
-	virtual void	Spawn( void );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	Spawn( void ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual void	ClientThink( void );
+	void	ClientThink( void ) override;
 
 private:
 

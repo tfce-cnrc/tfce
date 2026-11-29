@@ -121,39 +121,39 @@ public:
 	CNPC_VehicleDriver( void );
 	~CNPC_VehicleDriver( void );
 
-	virtual void	Spawn( void );
-	virtual void	Precache( void );
-	virtual void	Activate( void );
-	virtual void	OnRestore();
-	virtual void	UpdateOnRemove( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Activate( void ) override;
+	void	OnRestore() override;
+	void	UpdateOnRemove( void ) override;
 	
 	// AI
-	void			UpdateEfficiency( bool bInPVS )	{ SetEfficiency( ( GetSleepState() != AISS_AWAKE ) ? AIE_DORMANT : AIE_NORMAL ); SetMoveEfficiency( AIME_NORMAL ); }
-	virtual void	PrescheduleThink( void );
-	virtual int		TranslateSchedule( int scheduleType );
-	virtual int		SelectSchedule( void );
-	virtual void	StartTask( const Task_t *pTask );
-	virtual void	RunTask( const Task_t *pTask );
-	virtual void	GatherEnemyConditions( CBaseEntity *pEnemy );
-	virtual int		RangeAttack1Conditions( float flDot, float flDist );
-	virtual int		RangeAttack2Conditions( float flDot, float flDist );
+	void			UpdateEfficiency( bool bInPVS ) override	{ SetEfficiency( ( GetSleepState() != AISS_AWAKE ) ? AIE_DORMANT : AIE_NORMAL ); SetMoveEfficiency( AIME_NORMAL ); }
+	void	PrescheduleThink( void ) override;
+	int		TranslateSchedule( int scheduleType ) override;
+	int		SelectSchedule( void ) override;
+	void	StartTask( const Task_t *pTask ) override;
+	void	RunTask( const Task_t *pTask ) override;
+	void	GatherEnemyConditions( CBaseEntity *pEnemy ) override;
+	int		RangeAttack1Conditions( float flDot, float flDist ) override;
+	int		RangeAttack2Conditions( float flDot, float flDist ) override;
 
 	// Driving
 	virtual void	DriveVehicle( void );
-	virtual bool	OverrideMove( float flInterval );
+	bool	OverrideMove( float flInterval ) override;
 	bool			OverridePathMove( float flInterval );
 	void			CalculatePostPoints( void );
 	bool			WaypointReached( void );
-	float			GetDefaultNavGoalTolerance();
+	float			GetDefaultNavGoalTolerance() override;
 	void			RecalculateSpeeds( void );
 	void			ClearWaypoints( void );
 	void			CheckForTeleport( void );
 
-	int				BloodColor( void ) { return DONT_BLEED; }
+	int				BloodColor( void ) override { return DONT_BLEED; }
 
-	Class_T			Classify( void ) { return CLASS_NONE; }
+	Class_T			Classify( void ) override { return CLASS_NONE; }
 
-	Disposition_t	IRelationType( CBaseEntity *pTarget );
+	Disposition_t	IRelationType( CBaseEntity *pTarget ) override;
 
 	// Inputs
 	void			InputSetDriversMaxSpeed( inputdata_t &inputdata );

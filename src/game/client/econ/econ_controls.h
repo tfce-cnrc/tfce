@@ -72,11 +72,11 @@ public:
 	{
 		m_pControlledPanel = NULL;
 	}
-	void SetText(const char *text) { return; }
-	const char *GetText() { return NULL; }
+	void SetText(const char *text) override { return; }
+	const char *GetText() override { return NULL; }
 
-	virtual void ShowTooltip( vgui::Panel *currentPanel ) { if ( m_pControlledPanel ) m_pControlledPanel->SetVisible( true ); }
-	virtual void HideTooltip() { if ( m_pControlledPanel ) m_pControlledPanel->SetVisible( false ); }
+	void ShowTooltip( vgui::Panel *currentPanel ) override { if ( m_pControlledPanel ) m_pControlledPanel->SetVisible( true ); }
+	void HideTooltip() override { if ( m_pControlledPanel ) m_pControlledPanel->SetVisible( false ); }
 	void SetControlledPanel( vgui::EditablePanel *pPanel ) { m_pControlledPanel = pPanel; }
 
 protected:
@@ -94,16 +94,16 @@ public:
 	CExButton( vgui::Panel *parent, const char *name, const char *text, vgui::Panel *pActionSignalTarget = NULL, const char *cmd = NULL );
 	CExButton( vgui::Panel *parent, const char *name, const wchar_t *wszText, vgui::Panel *pActionSignalTarget = NULL, const char *cmd = NULL );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
+	void ApplySettings( KeyValues *inResourceData ) override;
 
 	void SetFontStr( const char *pFont );
 	void SetColorStr( const char *pColor );
 
-	virtual vgui::IBorder *GetBorder(bool depressed, bool armed, bool selected, bool keyfocus);
+	vgui::IBorder *GetBorder(bool depressed, bool armed, bool selected, bool keyfocus) override;
 
-	virtual void OnMouseFocusTicked() OVERRIDE;
-	virtual void OnCursorEntered() OVERRIDE;
-	virtual void OnCursorExited() OVERRIDE;
+	void OnMouseFocusTicked() OVERRIDE;
+	void OnCursorEntered() OVERRIDE;
+	void OnCursorExited() OVERRIDE;
 	void		PassMouseTicksTo( vgui::Panel *pPanel, bool bCursorEnterExitEvent = false ) 
 	{ 
 		m_hMouseTickTarget.Set( pPanel ? pPanel->GetVPanel() : NULL );
@@ -134,12 +134,12 @@ public:
 	CExImageButton( vgui::Panel *parent, const char *name, const wchar_t *wszText = L"", vgui::Panel *pActionSignalTarget = NULL, const char *cmd = NULL );
 	~CExImageButton( void );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
-	virtual void SetArmed(bool state);
-	virtual void SetEnabled(bool state);
-	virtual void SetSelected(bool state);
+	void SetArmed(bool state) override;
+	void SetEnabled(bool state) override;
+	void SetSelected(bool state) override;
 	void		 SetSubImage( const char *pszImage );
 
 	void		 SetImageDefault( const char *pszImageDefault );
@@ -174,8 +174,8 @@ public:
 	CExLabel( vgui::Panel *parent, const char *panelName, const char *text );
 	CExLabel( vgui::Panel *parent, const char *panelName, const wchar_t *wszText );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	void SetColorStr( const char *pColor );
 	void SetColorStr( Color cColor );
@@ -194,13 +194,13 @@ public:
 
 	CExRichText( vgui::Panel *parent, const char *panelName );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout();
-	virtual void SetText( const char *text );
-	virtual void SetText( const wchar_t *text );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout() override;
+	void SetText( const char *text ) override;
+	void SetText( const wchar_t *text ) override;
 
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 	void SetScrollBarImagesVisible( bool visible );
 
 	void SetFontStr( const char *pFont );
@@ -250,8 +250,8 @@ public:
 
 	CEconItemDetailsRichText( vgui::Panel *parent, const char *panelName );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	void	UpdateDetailsForItem( const CEconItemDefinition *pDef );
 
@@ -312,7 +312,7 @@ public:
 		m_iArrowC[1] = iCy;
 	}
 
-	virtual void	Paint( void );
+	void	Paint( void ) override;
 
 private:
 	int m_iArrowA[2];
@@ -337,16 +337,16 @@ public:
 	const char	*GetNextExplanation( void ) { return m_szNextExplanation; }
 	void	SetPrevExplanation( const char *pszPrev );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void OnCommand( const char *command );
-	virtual void OnTick( void );
-	virtual void OnKeyCodeTyped( vgui::KeyCode code );
-	virtual void OnKeyCodePressed( vgui::KeyCode code );
-	virtual void OnSizeChanged( int newWide, int newTall ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void OnCommand( const char *command ) override;
+	void OnTick( void ) override;
+	void OnKeyCodeTyped( vgui::KeyCode code ) override;
+	void OnKeyCodePressed( vgui::KeyCode code ) override;
+	void OnSizeChanged( int newWide, int newTall ) OVERRIDE;
 
 	void	PositionCallout( float flElapsed );
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	FireGameEvent( IGameEvent *event ) override;
 
 private:
 	int		m_iCalloutSide;
@@ -416,9 +416,9 @@ public:
 	void ShowStatusUpdate( bool bAnimateEllipses, bool bAllowClose, float flMaxWaitTime = 0 );
 
 protected:
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnCommand( const char *command );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnCommand( const char *command ) override;
+	void OnTick( void ) override;
 	virtual void OnTimeout();
 	virtual void OnUserClose();
 	virtual const char *GetResFile() const { return "resource/UI/econ/GenericWaitingDialog.res"; }

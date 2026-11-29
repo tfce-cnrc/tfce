@@ -80,11 +80,11 @@ public:
 	CTFBotManager();
 	virtual ~CTFBotManager();
 
-	virtual void Update();
+	void Update() override;
 	void LevelShutdown();
 
-	virtual void OnMapLoaded( void );						// when the server has changed maps
-	virtual void OnRoundRestart( void );					// when the scenario restarts
+	void OnMapLoaded( void ) override;						// when the server has changed maps
+	void OnRoundRestart( void ) override;					// when the scenario restarts
 
 	bool IsAllBotTeam( int iTeam );
 	bool IsInOfflinePractice() const;

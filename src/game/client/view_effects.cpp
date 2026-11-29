@@ -95,21 +95,21 @@ public:
 		ClearAllFades();
 	}
 
-	virtual void	Init( void );
-	virtual void	LevelInit( void );
-	virtual void	GetFadeParams( byte *r, byte *g, byte *b, byte *a, bool *blend );
-	virtual void	CalcShake( void );
-	virtual void	ApplyShake( Vector& origin, QAngle& angles, float factor );
+	void	Init( void ) override;
+	void	LevelInit( void ) override;
+	void	GetFadeParams( byte *r, byte *g, byte *b, byte *a, bool *blend ) override;
+	void	CalcShake( void ) override;
+	void	ApplyShake( Vector& origin, QAngle& angles, float factor ) override;
 
-	virtual void	Shake( ScreenShake_t &data );
-	virtual void	Fade( ScreenFade_t &data );
-	virtual void	ClearPermanentFades( void );
+	void	Shake( ScreenShake_t &data ) override;
+	void	Fade( ScreenFade_t &data ) override;
+	void	ClearPermanentFades( void ) override;
 	virtual void	FadeCalculate( void );
-	virtual void	ClearAllFades( void );
+	void	ClearAllFades( void ) override;
 
 	// Save / Restore
-	virtual void	Save( ISave *pSave );
-	virtual void	Restore( IRestore *pRestore, bool fCreatePlayers );
+	void	Save( ISave *pSave ) override;
+	void	Restore( IRestore *pRestore, bool fCreatePlayers ) override;
 
 private:
 
@@ -719,46 +719,46 @@ public:
 	{
 	}
 
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return "ViewEffects";
 	}
 
 	//---------------------------------
 
-	virtual void PreSave( CSaveRestoreData * ) 
+	void PreSave( CSaveRestoreData * ) override 
 	{
 	}
 	
 	//---------------------------------
 
-	virtual void Save( ISave *pSave ) 
+	void Save( ISave *pSave ) override 
 	{
 		vieweffects->Save( pSave );
 	}
 	
 	//---------------------------------
 
-	virtual void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		pSave->WriteShort( &VIEWEFFECTS_SAVE_RESTORE_VERSION );
 	}
 	
 	//---------------------------------
 
-	virtual void PostSave() 
+	void PostSave() override 
 	{
 	}
 	
 	//---------------------------------
 
-	virtual void PreRestore() 
+	void PreRestore() override 
 	{
 	}
 	
 	//---------------------------------
 
-	virtual void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		// No reason why any future version shouldn't try to retain backward compatability. The default here is to not do so.
 		short version = pRestore->ReadShort();
@@ -767,7 +767,7 @@ public:
 
 	//---------------------------------
 	
-	virtual void Restore( IRestore *pRestore, bool fCreatePlayers ) 
+	void Restore( IRestore *pRestore, bool fCreatePlayers ) override 
 	{
 		if ( m_bDoLoad )
 		{
@@ -777,7 +777,7 @@ public:
 	
 	//---------------------------------
 	
-	virtual void PostRestore() 
+	void PostRestore() override 
 	{
 	}
 	

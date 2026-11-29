@@ -411,7 +411,7 @@ public:
 
 	// We intentionally override the convert-to-/convert-from-string functions for strings so that string literals can be
 	// specified in the schema, etc. without worrying about the protobuf text format.
-	virtual bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
+	bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_pValue );
@@ -424,7 +424,7 @@ public:
 		return true;
 	}
 
-	virtual void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
+	void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_ps );
@@ -457,7 +457,7 @@ class CSchemaAttributeType_ItemSlotCriteria : public CSchemaAttributeTypeProtobu
 {
 public:
 
-	virtual bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
+	bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_pValue );
@@ -472,7 +472,7 @@ public:
 		return true;
 	}
 
-	virtual void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
+	void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_ps );
@@ -489,7 +489,7 @@ class CSchemaAttributeType_WorldItemPlacement : public CSchemaAttributeTypeProto
 {
 public:
 
-	virtual bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
+	bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_pValue );
@@ -520,7 +520,7 @@ public:
 		return true;
 	}
 
-	virtual void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
+	void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_ps );
@@ -536,7 +536,7 @@ class CSchemaAttributeType_Float : public CSchemaAttributeTypeBase< GC_SCH_REFER
 {
 public:
 
-	virtual bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
+	bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_pValue );
@@ -545,7 +545,7 @@ public:
 		return true;
 	}
 
-	virtual void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
+	void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_ps );
@@ -553,7 +553,7 @@ public:
 		*out_ps = CFmtStr( "%f", value.asFloat ).Get();
 	}
 	
-	virtual void ConvertTypedValueToByteStream( const float& typedValue, ::std::string *out_psBytes ) const OVERRIDE
+	void ConvertTypedValueToByteStream( const float& typedValue, ::std::string *out_psBytes ) const OVERRIDE
 	{
 		Assert( out_psBytes );
 		Assert( out_psBytes->size() == 0 );
@@ -562,7 +562,7 @@ public:
 		*reinterpret_cast<float *>( &((*out_psBytes)[0]) ) = typedValue;		// overwrite string contents (sizeof( float ) bytes)
 	}
 
-	virtual void ConvertByteStreamToTypedValue( const ::std::string& sBytes, float *out_pTypedValue ) const OVERRIDE
+	void ConvertByteStreamToTypedValue( const ::std::string& sBytes, float *out_pTypedValue ) const OVERRIDE
 	{
 		Assert( out_pTypedValue );
 		Assert( sBytes.size() == sizeof( float ) );
@@ -570,7 +570,7 @@ public:
 		*out_pTypedValue = *reinterpret_cast<const float *>( &sBytes[0] );
 	}
 
-	virtual bool BSupportsGameplayModificationAndNetworking() const OVERRIDE
+	bool BSupportsGameplayModificationAndNetworking() const OVERRIDE
 	{
 		return true;
 	}
@@ -584,7 +584,7 @@ class CSchemaAttributeType_UInt64 : public CSchemaAttributeTypeBase< GC_SCH_REFE
 {
 public:
 
-	virtual bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
+	bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_pValue );
@@ -593,7 +593,7 @@ public:
 		return true;
 	}
 
-	virtual void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
+	void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_ps );
@@ -604,7 +604,7 @@ public:
 		*out_ps = CFmtStr( "%llu", ulValue ).Get();
 	}
 	
-	virtual void ConvertTypedValueToByteStream( const uint64& typedValue, ::std::string *out_psBytes ) const OVERRIDE
+	void ConvertTypedValueToByteStream( const uint64& typedValue, ::std::string *out_psBytes ) const OVERRIDE
 	{
 		Assert( out_psBytes );
 		Assert( out_psBytes->size() == 0 );
@@ -613,7 +613,7 @@ public:
 		*reinterpret_cast<uint64 *>( &((*out_psBytes)[0]) ) = typedValue;		// overwrite string contents (sizeof( uint64 ) bytes)
 	}
 
-	virtual void ConvertByteStreamToTypedValue( const ::std::string& sBytes, uint64 *out_pTypedValue ) const OVERRIDE
+	void ConvertByteStreamToTypedValue( const ::std::string& sBytes, uint64 *out_pTypedValue ) const OVERRIDE
 	{
 		Assert( out_pTypedValue );
 		Assert( sBytes.size() == sizeof( uint64 ) );
@@ -630,7 +630,7 @@ class CSchemaAttributeType_Default : public CSchemaAttributeTypeBase< GC_SCH_REF
 {
 public:
 
-	virtual bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
+	bool BConvertStringToEconAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, union attribute_data_union_t *out_pValue, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_pValue );
@@ -663,7 +663,7 @@ public:
 		return true;
 	}
 
-	virtual void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
+	void ConvertEconAttributeValueToString( const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value, std::string *out_ps ) const OVERRIDE
 	{
 		Assert( pAttrDef );
 		Assert( out_ps );
@@ -682,7 +682,7 @@ public:
 		}
 	}
 	
-	virtual void ConvertTypedValueToByteStream( const attrib_value_t& typedValue, ::std::string *out_psBytes ) const OVERRIDE
+	void ConvertTypedValueToByteStream( const attrib_value_t& typedValue, ::std::string *out_psBytes ) const OVERRIDE
 	{
 		Assert( out_psBytes );
 		Assert( out_psBytes->size() == 0 );
@@ -691,7 +691,7 @@ public:
 		*reinterpret_cast<attrib_value_t *>( &((*out_psBytes)[0]) ) = typedValue;		// overwrite string contents (sizeof( attrib_value_t ) bytes)
 	}
 
-	virtual void ConvertByteStreamToTypedValue( const ::std::string& sBytes, attrib_value_t *out_pTypedValue ) const OVERRIDE
+	void ConvertByteStreamToTypedValue( const ::std::string& sBytes, attrib_value_t *out_pTypedValue ) const OVERRIDE
 	{
 		Assert( out_pTypedValue );
 		// Game clients and servers may have partially out-of-date information, or may have downloaded a new schema
@@ -707,7 +707,7 @@ public:
 		*out_pTypedValue = *reinterpret_cast<const attrib_value_t *>( &sBytes[0] );
 	}
 
-	virtual bool BSupportsGameplayModificationAndNetworking() const OVERRIDE
+	bool BSupportsGameplayModificationAndNetworking() const OVERRIDE
 	{
 		return true;
 	}

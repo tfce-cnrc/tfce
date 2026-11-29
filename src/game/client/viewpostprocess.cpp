@@ -1167,9 +1167,9 @@ class CEnginePostMaterialProxy : public CEntityMaterialProxy
 public:
 	CEnginePostMaterialProxy();
 	virtual ~CEnginePostMaterialProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( C_BaseEntity *pEntity );
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( C_BaseEntity *pEntity ) override;
+	IMaterial *GetMaterial() override;
 
 private:
 	IMaterialVar *m_pMaterialParam_AAValues;
@@ -2436,9 +2436,9 @@ class CMotionBlurMaterialProxy : public CEntityMaterialProxy
 public:
 	CMotionBlurMaterialProxy();
 	virtual ~CMotionBlurMaterialProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( C_BaseEntity *pEntity );
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( C_BaseEntity *pEntity ) override;
+	IMaterial *GetMaterial() override;
 
 private:
 	IMaterialVar *m_pMaterialParam;

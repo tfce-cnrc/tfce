@@ -121,7 +121,7 @@ class ISurface : public IAppSystem
 {
 public:
 	// call to Shutdown surface; surface can no longer be used after this is called
-	virtual void Shutdown() = 0;
+	void Shutdown() override = 0;
 
 	// frame
 	virtual void RunFrame() = 0;

@@ -25,16 +25,16 @@ public:
 
 	CTFBreakableMelee();
 
-	virtual void		Smack( void ) OVERRIDE;
-	virtual void		WeaponReset( void ) OVERRIDE;
-	virtual bool		DefaultDeploy( char *szViewModel, char *szWeaponModel, int iActivity, char *szAnimExt ) OVERRIDE;
+	void		Smack( void ) OVERRIDE;
+	void		WeaponReset( void ) OVERRIDE;
+	bool		DefaultDeploy( char *szViewModel, char *szWeaponModel, int iActivity, char *szAnimExt ) OVERRIDE;
 
 	virtual void		SwitchBodyGroups( void );
 
-	virtual bool		UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState ) OVERRIDE;
+	bool		UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState ) OVERRIDE;
 
-	virtual bool		IsBroken( void ) const OVERRIDE { return m_bBroken; }
-	virtual void		SetBroken( bool bBroken ) OVERRIDE;
+	bool		IsBroken( void ) const OVERRIDE { return m_bBroken; }
+	void		SetBroken( bool bBroken ) OVERRIDE;
 
 #ifdef CLIENT_DLL
 	static void RecvProxy_Broken( const CRecvProxyData *pData, void *pStruct, void *pOut );
@@ -57,7 +57,7 @@ public:
 	DECLARE_NETWORKCLASS_OVERRIDE();
 	DECLARE_PREDICTABLE_OVERRIDE();
 
-	virtual int			GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_BOTTLE; }
+	int			GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_BOTTLE; }
 };
 
 //=============================================================================
@@ -72,7 +72,7 @@ public:
 	DECLARE_NETWORKCLASS_OVERRIDE();
 	DECLARE_PREDICTABLE_OVERRIDE();
 
-	virtual int			GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_BREAKABLE_SIGN; }
+	int			GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_BREAKABLE_SIGN; }
 };
 
 //=============================================================================
@@ -89,20 +89,20 @@ public:
 
 	CTFStickBomb();
 
-	virtual void		Precache( void ) OVERRIDE;
-	virtual int			GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_STICKBOMB; }
-	virtual void		Smack( void ) OVERRIDE;
-	virtual void		WeaponReset( void ) OVERRIDE;
-	virtual void		WeaponRegenerate( void ) OVERRIDE;
-	virtual void		SwitchBodyGroups( void ) OVERRIDE;
-	virtual const char*	GetWorldModel( void ) const OVERRIDE;
+	void		Precache( void ) OVERRIDE;
+	int			GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_STICKBOMB; }
+	void		Smack( void ) OVERRIDE;
+	void		WeaponReset( void ) OVERRIDE;
+	void		WeaponRegenerate( void ) OVERRIDE;
+	void		SwitchBodyGroups( void ) OVERRIDE;
+	const char*	GetWorldModel( void ) const OVERRIDE;
 #ifdef CLIENT_DLL
-	virtual int			GetWorldModelIndex( void ) OVERRIDE;
+	int			GetWorldModelIndex( void ) OVERRIDE;
 #endif
-	virtual float		GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage ) OVERRIDE;
-	virtual void		ItemPostFrame( void ) OVERRIDE;
-	virtual void		ItemBusyFrame( void ) OVERRIDE;
-	virtual void		ItemHolsterFrame( void ) OVERRIDE;
+	float		GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage ) OVERRIDE;
+	void		ItemPostFrame( void ) OVERRIDE;
+	void		ItemBusyFrame( void ) OVERRIDE;
+	void		ItemHolsterFrame( void ) OVERRIDE;
 
 	void				SetDetonated( int iVal ) { m_iDetonated = iVal; }
 	int					GetDetonated( void ) { return m_iDetonated; }

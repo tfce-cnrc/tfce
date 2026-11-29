@@ -57,27 +57,27 @@ public:
 	CHudWeaponSelection( const char *pElementName );
 	virtual ~CHudWeaponSelection( void );
 
-	virtual bool ShouldDraw();
-	virtual void OnWeaponPickup( C_BaseCombatWeapon *pWeapon );
-	virtual void SwitchToLastWeapon( void ) OVERRIDE;
-	virtual void CycleToNextWeapon( void );
-	virtual void CycleToPrevWeapon( void );
+	bool ShouldDraw() override;
+	void OnWeaponPickup( C_BaseCombatWeapon *pWeapon ) override;
+	void SwitchToLastWeapon( void ) OVERRIDE;
+	void CycleToNextWeapon( void ) override;
+	void CycleToPrevWeapon( void ) override;
 
-	virtual C_BaseCombatWeapon *GetWeaponInSlot( int iSlot, int iSlotPos );
-	virtual void SelectWeaponSlot( int iSlot );
+	C_BaseCombatWeapon *GetWeaponInSlot( int iSlot, int iSlotPos ) override;
+	void SelectWeaponSlot( int iSlot ) override;
 
-	virtual C_BaseCombatWeapon	*GetSelectedWeapon( void );
+	C_BaseCombatWeapon	*GetSelectedWeapon( void ) override;
 
-	virtual void OpenSelection( void );
-	virtual void HideSelection( void );
+	void OpenSelection( void ) override;
+	void HideSelection( void ) override;
 
-	virtual void Init();
-	virtual void LevelInit();
-	virtual void LevelShutdown( void );
+	void Init() override;
+	void LevelInit() override;
+	void LevelShutdown( void ) override;
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
-	virtual void Reset(void)
+	void Reset(void) override
 	{
 		CBaseHudWeaponSelection::Reset();
 
@@ -85,7 +85,7 @@ public:
 		m_flSelectionTime = gpGlobals->curtime - ( FASTSWITCH_DISPLAY_TIMEOUT + FASTSWITCH_FADEOUT_TIME + 0.1 );
 	}
 
-	virtual void SelectSlot( int iSlot );
+	void SelectSlot( int iSlot ) override;
 
 	void _cdecl UserCmd_Slot11( void );
 	void _cdecl UserCmd_Slot12( void );
@@ -99,14 +99,14 @@ protected:
 	};
 	void ComputeSlotLayout( SlotLayout_t *rSlot, int nActiveSlot, int nSelectionMode );
 
-	virtual void OnThink();
-	virtual void PerformLayout( void );
-	virtual void PostChildPaint();
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
+	void OnThink() override;
+	void PerformLayout( void ) override;
+	void PostChildPaint() override;
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
 
 	void		 DrawSelection( C_BaseCombatWeapon *pSelectedWeapon );
 
-	virtual bool IsWeaponSelectable()
+	bool IsWeaponSelectable() override
 	{ 
 		if (IsInSelectionMode())
 			return true;

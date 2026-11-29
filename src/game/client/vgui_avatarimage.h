@@ -81,35 +81,35 @@ public:
 
 	// Call to Paint the image
 	// Image will draw within the current panel context at the specified position
-	virtual void Paint( void );
+	void Paint( void ) override;
 
 	// Set the position of the image
-	virtual void SetPos(int x, int y)
+	void SetPos(int x, int y) override
 	{
 		m_nX = x;
 		m_nY = y;
 	}
 
 	// Gets the size of the content
-	virtual void GetContentSize(int &wide, int &tall)
+	void GetContentSize(int &wide, int &tall) override
 	{
 		wide = m_wide;
 		tall = m_tall;
 	}
 
 	// Get the size the image will actually draw in (usually defaults to the content size)
-	virtual void GetSize(int &wide, int &tall)
+	void GetSize(int &wide, int &tall) override
 	{
 		GetContentSize( wide, tall );
 	}
 
 	// Sets the size of the image
-	virtual void SetSize(int wide, int tall);
+	void SetSize(int wide, int tall) override;
 
 	void SetAvatarSize(int wide, int tall);
 
 	// Set the draw color
-	virtual void SetColor(Color col)
+	void SetColor(Color col) override
 	{
 		m_Color = col;
 	}
@@ -134,11 +134,11 @@ public:
 	// HPE_END
 	//=============================================================================
 
-	virtual bool Evict();
-	virtual int GetNumFrames();
-	virtual void SetFrame( int nFrame );
-	virtual vgui::HTexture GetID();
-	virtual void SetRotation( int iRotation ) { return; }
+	bool Evict() override;
+	int GetNumFrames() override;
+	void SetFrame( int nFrame ) override;
+	vgui::HTexture GetID() override;
+	void SetRotation( int iRotation ) override { return; }
 
 protected:
 	void InitFromRGBA( int iAvatar, const byte *rgba, int width, int height );
@@ -228,22 +228,22 @@ public:
 	// specify a fallback image to use
 	void SetDefaultAvatar(vgui::IImage* pDefaultAvatar);
 
-	virtual void OnSizeChanged(int newWide, int newTall);
+	void OnSizeChanged(int newWide, int newTall) override;
 
 	//=============================================================================
 	// HPE_END
 	//=============================================================================
 
-	virtual void OnMousePressed(vgui::MouseCode code);
+	void OnMousePressed(vgui::MouseCode code) override;
 
-	virtual void PaintBackground();
+	void PaintBackground() override;
 	bool	IsValid() { return (m_pImage->IsValid()); }
 
 	void SetClickable( bool bClickable ) { m_bClickable = bClickable; }
 
 protected:
 	CPanelAnimationVar( Color, m_clrOutline, "color_outline", "Black" );
-	virtual void ApplySettings(KeyValues *inResourceData);
+	void ApplySettings(KeyValues *inResourceData) override;
 
 	void UpdateSize();
 

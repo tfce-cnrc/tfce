@@ -49,15 +49,15 @@ public:
 
 	CTFHudPlayerClass( Panel *parent, const char *name );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	virtual void Reset();
 
 public: // IGameEventListener Interface
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 
 protected:
 
-	virtual void OnThink();
+	void OnThink() override;
 
 private:
 	void UpdateModelPanel();
@@ -97,7 +97,7 @@ public:
 	DECLARE_CLASS_SIMPLE( CTFHealthPanel, vgui::Panel );
 
 	CTFHealthPanel( vgui::Panel *parent, const char *name );
-	virtual void Paint();
+	void Paint() override;
 	void SetHealth( float flHealth ){ m_flHealth = ( flHealth <= 1.0 ) ? flHealth : 1.0f; }
 
 private:
@@ -166,7 +166,7 @@ public:
 	~CTFHudPlayerHealth();
 
 	virtual const char *GetResFilename( void ) { return "resource/UI/HudPlayerHealth.res"; }
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	virtual void Reset();
 
 	void	SetHealth( int iNewHealth, int iMaxHealth, int iMaxBuffedHealth );
@@ -177,7 +177,7 @@ public:
 
 protected:
 
-	virtual void OnThink();
+	void OnThink() override;
 
 protected:
 	float				m_flNextThink;
@@ -227,9 +227,9 @@ class CTFHudPlayerStatus : public CHudElement, public vgui::EditablePanel
 
 public:
 	CTFHudPlayerStatus( const char *pElementName );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void Reset();
-	virtual bool ShouldDraw( void ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void Reset() override;
+	bool ShouldDraw( void ) OVERRIDE;
 
 private:
 

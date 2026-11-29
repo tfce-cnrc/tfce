@@ -11,19 +11,19 @@ class CObjectTeleporter;
 class CTFBotTacticalMonitor : public Action< CTFBot >
 {
 public:
-	virtual Action< CTFBot > *InitialContainedAction( CTFBot *me );
+	Action< CTFBot > *InitialContainedAction( CTFBot *me ) override;
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual EventDesiredResult< CTFBot > OnNavAreaChanged( CTFBot *me, CNavArea *newArea, CNavArea *oldArea );
-	virtual EventDesiredResult< CTFBot > OnOtherKilled( CTFBot *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info );
+	EventDesiredResult< CTFBot > OnNavAreaChanged( CTFBot *me, CNavArea *newArea, CNavArea *oldArea ) override;
+	EventDesiredResult< CTFBot > OnOtherKilled( CTFBot *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info ) override;
 
 	// @note Tom Bui: Currently used for the training stuff, but once we get that interface down, we will turn that
 	// into a proper API
-	virtual EventDesiredResult< CTFBot > OnCommandString( CTFBot *me, const char *command );
+	EventDesiredResult< CTFBot > OnCommandString( CTFBot *me, const char *command ) override;
 
-	virtual const char *GetName( void ) const	{ return "TacticalMonitor"; }
+	const char *GetName( void ) const override	{ return "TacticalMonitor"; }
 
 private:
 	CountdownTimer m_maintainTimer;

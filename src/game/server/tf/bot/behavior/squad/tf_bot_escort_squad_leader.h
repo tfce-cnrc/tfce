@@ -18,11 +18,11 @@ public:
 	CTFBotEscortSquadLeader( Action< CTFBot > *actionToDoAfterSquadDisbands = NULL );
 	virtual ~CTFBotEscortSquadLeader() { }
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
 
-	virtual const char *GetName( void ) const	{ return "EscortSquadLeader"; };
+	const char *GetName( void ) const override	{ return "EscortSquadLeader"; };
 
 private:
 	Action< CTFBot > *m_actionToDoAfterSquadDisbands;
@@ -42,10 +42,10 @@ class CTFBotWaitForOutOfPositionSquadMember : public Action< CTFBot >
 public:
 	virtual ~CTFBotWaitForOutOfPositionSquadMember() { }
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "WaitForOutOfPositionSquadMember"; };
+	const char *GetName( void ) const override	{ return "WaitForOutOfPositionSquadMember"; };
 
 private:
 	CountdownTimer m_waitTimer;

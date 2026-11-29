@@ -24,8 +24,8 @@ public:
 		float flStartTime, int nDissolveType = 0, bool *pRagdollCreated = NULL );
 	static CEntityDissolve	*Create( CBaseEntity *pTarget, CBaseEntity *pSource );
 	
-	void	Precache();
-	void	Spawn();
+	void	Precache() override;
+	void	Spawn() override;
 	void	AttachToEntity( CBaseEntity *pTarget );
 	void	SetStartTime( float flStartTime );
 	void	SetDissolverOrigin( Vector vOrigin ) { m_vDissolverOrigin = vOrigin; }

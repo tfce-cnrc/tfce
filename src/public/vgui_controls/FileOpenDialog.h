@@ -75,10 +75,10 @@ public:
 	*/
 
 protected:
-	virtual void OnCommand( const char *command );
-	virtual void ApplySchemeSettings(IScheme *pScheme);
-	virtual void OnClose();
-	virtual void OnKeyCodeTyped(KeyCode code);
+	void OnCommand( const char *command ) override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
+	void OnClose() override;
+	void OnKeyCodeTyped(KeyCode code) override;
 
 	// handles the open button being pressed
 	// checks on what has changed and acts accordingly

@@ -30,21 +30,21 @@ public:
 							CRegistry( void );
 	virtual					~CRegistry( void );
 
-	virtual bool			Init( const char *platformName );
+	bool			Init( const char *platformName ) override;
 	virtual bool			DirectInit( const char *subDirectoryUnderValve );
-	virtual void			Shutdown( void );
+	void			Shutdown( void ) override;
 	
-	virtual int				ReadInt( const char *key, int defaultValue = 0);
-	virtual void			WriteInt( const char *key, int value );
+	int				ReadInt( const char *key, int defaultValue = 0) override;
+	void			WriteInt( const char *key, int value ) override;
 
-	virtual const char		*ReadString( const char *key, const char *defaultValue = NULL );
-	virtual void			WriteString( const char *key, const char *value );
+	const char		*ReadString( const char *key, const char *defaultValue = NULL ) override;
+	void			WriteString( const char *key, const char *value ) override;
 
 	// Read/write helper methods
-	virtual int				ReadInt( const char *pKeyBase, const char *pKey, int defaultValue = 0 );
-	virtual void			WriteInt( const char *pKeyBase, const char *key, int value );
-	virtual const char		*ReadString( const char *pKeyBase, const char *key, const char *defaultValue );
-	virtual void			WriteString( const char *pKeyBase, const char *key, const char *value );
+	int				ReadInt( const char *pKeyBase, const char *pKey, int defaultValue = 0 ) override;
+	void			WriteInt( const char *pKeyBase, const char *key, int value ) override;
+	const char		*ReadString( const char *pKeyBase, const char *key, const char *defaultValue ) override;
+	void			WriteString( const char *pKeyBase, const char *key, const char *value ) override;
 
 private:
 	bool			m_bValid;

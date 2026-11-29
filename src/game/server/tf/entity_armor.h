@@ -22,11 +22,11 @@ class CArmor : public CTFPowerup
 public:
 	DECLARE_CLASS( CArmor, CTFPowerup );
 
-	void	Spawn( void );
-	void	Precache( void );
-	bool	MyTouch( CBasePlayer *pPlayer );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	bool	MyTouch( CBasePlayer *pPlayer ) override;
 
-	virtual const char *GetDefaultPowerupModel( void ) { return "models/items/car_battery01.mdl"; }
+	const char *GetDefaultPowerupModel( void ) override { return "models/items/car_battery01.mdl"; }
 };
 
 #endif // ENTITY_ARMOR_H

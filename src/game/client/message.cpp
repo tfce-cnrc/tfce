@@ -92,10 +92,10 @@ public:
 	CHudMessage( const char *pElementName );
 	~CHudMessage();
 
-	void Init( void );
-	void VidInit( void );
-	bool ShouldDraw( void );
-	virtual void Paint();
+	void Init( void ) override;
+	void VidInit( void ) override;
+	bool ShouldDraw( void ) override;
+	void Paint() override;
 	void MsgFunc_HudText(bf_read &msg);
 	void MsgFunc_GameTitle(bf_read &msg);
 	void MsgFunc_HudMsg(bf_read &msg);
@@ -108,21 +108,21 @@ public:
 	void MessageDrawScan( client_textmessage_t *pMessage, float time );
 	void MessageScanStart( void );
 	void MessageScanNextChar( void );
-	void Reset( void );
+	void Reset( void ) override;
 
-	virtual void ApplySchemeSettings( IScheme *scheme );
+	void ApplySchemeSettings( IScheme *scheme ) override;
 
 	void SetFont( HScheme scheme, const char *pFontName );
 
 public: // ITextMessage
-	virtual void		SetPosition( int x, int y );
-	virtual void		AddChar( int r, int g, int b, int a, wchar_t ch );
+	void		SetPosition( int x, int y ) override;
+	void		AddChar( int r, int g, int b, int a, wchar_t ch ) override;
 
-	virtual void		GetLength( int *wide, int *tall, const char *string );
-	virtual int			GetFontInfo( FONTABC *pABCs, vgui::HFont hFont );
+	void		GetLength( int *wide, int *tall, const char *string ) override;
+	int			GetFontInfo( FONTABC *pABCs, vgui::HFont hFont ) override;
 
-	virtual void		SetFont( vgui::HFont hCustomFont );
-	virtual void		SetDefaultFont( void );
+	void		SetFont( vgui::HFont hCustomFont ) override;
+	void		SetDefaultFont( void ) override;
 
 private:
 

@@ -44,7 +44,7 @@ public:
 		m_team = team;
 	}
 
-	virtual bool IsAllowed( CBaseEntity *entity ) const
+	bool IsAllowed( CBaseEntity *entity ) const override
 	{
 		if ( entity && entity->IsPlayer() && entity->GetTeamNumber() == m_team )
 		{

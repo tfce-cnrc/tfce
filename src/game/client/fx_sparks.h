@@ -78,8 +78,8 @@ public:
 	
 	static CTrailParticles	*Create( const char *pDebugName )	{	return new CTrailParticles( pDebugName );	}
 
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 	//Setup for point emission
 	virtual void	Setup( const Vector &origin, const Vector *direction, float angularSpread, float minSpeed, float maxSpeed, float gravity, float dampen, int flags, bool bNotCollideable = false );
@@ -111,9 +111,9 @@ class CSphereTrails : public CSimpleEmitter
 public:
 	CSphereTrails( const char *pDebugName, const Vector &origin, float innerRadius, float outerRadius, float speed, int entityIndex, int attachment );
 	
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void Update( float flTimeDelta );
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void Update( float flTimeDelta ) override;
 	virtual void StartRender();
 
 	void AddStreaks( float count );
@@ -144,8 +144,8 @@ public:
 	CSimpleGlowEmitter( const char *pDebugName, const Vector &sortOrigin, float flDeathTime );
 	static CSimpleGlowEmitter	*Create( const char *pDebugName, const Vector &sortOrigin, float flDeathTime );
 
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
 protected:
 
 	bool WasTestedInView( unsigned char viewMask );

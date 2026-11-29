@@ -18,8 +18,8 @@ public:
 	CTFTankBossBody( INextBot *bot );
 	virtual ~CTFTankBossBody() { }
 
-	virtual void Update( void );
-	virtual unsigned int GetSolidMask( void ) const;					// return the bot's collision mask (hack until we get a general hull trace abstraction here or in the locomotion interface)
+	void Update( void ) override;
+	unsigned int GetSolidMask( void ) const override;					// return the bot's collision mask (hack until we get a general hull trace abstraction here or in the locomotion interface)
 
 	bool StartSequence( const char *name );
 	void SetSkin( int nSkin );

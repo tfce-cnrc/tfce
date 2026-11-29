@@ -1455,7 +1455,7 @@ public:
 		m_foeScore = 0;
 	}
 
-	virtual bool Inspect( const CKnownEntity &known )
+	bool Inspect( const CKnownEntity &known ) override
 	{
 		if ( known.GetEntity()->IsAlive() )
 		{

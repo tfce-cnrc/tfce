@@ -26,13 +26,13 @@ class CDebugHistory : public CBaseEntity
 public:
 	DECLARE_DATADESC();
 
-	void	Spawn();
+	void	Spawn() override;
 	void	AddDebugHistoryLine( int iCategory, const char *szLine );
 	void	ClearHistories( void );
 	void	DumpDebugHistory( int iCategory );
 
-	int		Save( ISave &save );
-	int		Restore( IRestore &restore );
+	int		Save( ISave &save ) override;
+	int		Restore( IRestore &restore ) override;
 
 private:
 	char m_DebugLines[MAX_HISTORY_CATEGORIES][MAX_DEBUG_HISTORY_LENGTH];

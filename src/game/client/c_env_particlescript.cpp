@@ -28,25 +28,25 @@ public:
 
 // IParticleEffect overrides.
 public:
-	virtual bool	ShouldSimulate() const { return m_bSimulate; }
-	virtual void	SetShouldSimulate( bool bSim ) { m_bSimulate = bSim; }
+	bool	ShouldSimulate() const override { return m_bSimulate; }
+	void	SetShouldSimulate( bool bSim ) override { m_bSimulate = bSim; }
 
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
-	virtual const Vector &GetSortOrigin();
+	const Vector &GetSortOrigin() override;
 
 // C_BaseAnimating overrides
 public:
 	// NOTE: Ths enclosed particle effect binding will do all the drawing
 	// But we have to return true, unlike other particle systems, for the animation events to work
-	virtual bool ShouldDraw() { return true; }
-	virtual int	DrawModel( int flags ) { return 0; }
-	virtual int	GetFxBlend( void ) { return 0; }
+	bool ShouldDraw() override { return true; }
+	int	DrawModel( int flags ) override { return 0; }
+	int	GetFxBlend( void ) override { return 0; }
 
-	virtual void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options );
-	virtual void OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) override;
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 	
 private:
 

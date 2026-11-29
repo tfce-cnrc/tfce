@@ -180,11 +180,11 @@ public:
 	virtual ~CPanelMetaClassMgrImp();
 
 	// Members of IPanelMetaClassMgr
-	virtual void LoadMetaClassDefinitionFile( const char* pLevelName );
-	virtual void InstallPanelType( const char* pPanelName, IPanelFactory* pFactory );
-	virtual vgui::Panel *CreatePanelMetaClass( const char* pMetaClassName,
-		int sortorder, void *pInitData, vgui::Panel *pParent, const char *pChainName );
-	virtual void DestroyPanelMetaClass( vgui::Panel *pPanel );
+	void LoadMetaClassDefinitionFile( const char* pLevelName ) override;
+	void InstallPanelType( const char* pPanelName, IPanelFactory* pFactory ) override;
+	vgui::Panel *CreatePanelMetaClass( const char* pMetaClassName,
+		int sortorder, void *pInitData, vgui::Panel *pParent, const char *pChainName ) override;
+	void DestroyPanelMetaClass( vgui::Panel *pPanel ) override;
 
 private:
 	struct MetaClassDict_t

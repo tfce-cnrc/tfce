@@ -17,11 +17,11 @@ abstract_class CBaseInvisMaterialProxy : public CEntityMaterialProxy
 public:
 	CBaseInvisMaterialProxy();
 
-	virtual bool Init( IMaterial *pMaterial, KeyValues* pKeyValues ) OVERRIDE;	
-	virtual void Release() OVERRIDE;
-	virtual IMaterial* GetMaterial() OVERRIDE;
+	bool Init( IMaterial *pMaterial, KeyValues* pKeyValues ) OVERRIDE;	
+	void Release() OVERRIDE;
+	IMaterial* GetMaterial() OVERRIDE;
 protected:
-	virtual void OnBindNotEntity( void *pRenderable ) OVERRIDE;
+	void OnBindNotEntity( void *pRenderable ) OVERRIDE;
 	IMaterialVar *m_pPercentInvisible;
 };
 

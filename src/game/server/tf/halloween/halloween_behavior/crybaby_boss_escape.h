@@ -11,12 +11,12 @@
 class CCryBabyBossEscape : public Action< CHeadlessHatman >
 {
 public:
-	virtual ActionResult< CHeadlessHatman >	OnStart( CHeadlessHatman *me, Action< CHeadlessHatman > *priorAction );
-	virtual ActionResult< CHeadlessHatman >	Update( CHeadlessHatman *me, float interval );
+	ActionResult< CHeadlessHatman >	OnStart( CHeadlessHatman *me, Action< CHeadlessHatman > *priorAction ) override;
+	ActionResult< CHeadlessHatman >	Update( CHeadlessHatman *me, float interval ) override;
 
-	virtual EventDesiredResult< CHeadlessHatman > OnMoveToSuccess( CHeadlessHatman *me, const Path *path );
+	EventDesiredResult< CHeadlessHatman > OnMoveToSuccess( CHeadlessHatman *me, const Path *path ) override;
 
-	virtual const char *GetName( void ) const	{ return "CryBabyBossEscape"; };
+	const char *GetName( void ) const override	{ return "CryBabyBossEscape"; };
 
 private:
 	PathFollower m_path;

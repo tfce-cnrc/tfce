@@ -83,12 +83,12 @@ public:
 		m_Ents.AddToTail( ent );
 	}
 
-	virtual void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		m_Ents.RemoveAll();
 	}
 
-	virtual void Shutdown()
+	void Shutdown() override
 	{
 		m_Ents.RemoveAll();
 	}

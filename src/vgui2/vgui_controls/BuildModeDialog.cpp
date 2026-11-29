@@ -58,7 +58,7 @@ public:
 	{
 	}
 
-	virtual void ApplySchemeSettings( IScheme *scheme )
+	void ApplySchemeSettings( IScheme *scheme ) override
 	{
 		BaseClass::ApplySchemeSettings( scheme );
 
@@ -158,18 +158,18 @@ public:
 	}
 
 private:
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 	}
 
-	virtual void OnClose()
+	void OnClose() override
 	{
 		input()->SetAppModalSurface(NULL);
 		BaseClass::OnClose();
 		//PostActionSignal(new KeyValues("Command"
 	}
 
-	virtual void OnCommand(const char *command)
+	void OnCommand(const char *command) override
 	{
 		if (!stricmp(command, "OK"))
 		{
@@ -294,7 +294,7 @@ public:
 		m_hContext = context;
 	}
 	
-	virtual void OnShowMenu(Menu *menu)
+	void OnShowMenu(Menu *menu) override
 	{
 		menu->DeleteAllItems();
 		if ( !m_hContext.Get() )

@@ -108,10 +108,10 @@ public:
 	CMissionPopulator( CPopulationManager *manager );
 	virtual ~CMissionPopulator() { }
 
-	virtual bool Parse( KeyValues *data );
+	bool Parse( KeyValues *data ) override;
 
-	virtual void Update( void );			// continuously invoked to modify population over time
-	virtual void UnpauseSpawning( void );
+	void Update( void ) override;			// continuously invoked to modify population over time
+	void UnpauseSpawning( void ) override;
 
 	int BeginAtWave( void ) { return m_beginAtWaveIndex; }
 	int StopAtWave( void ) { return m_stopAtWaveIndex; }
@@ -153,9 +153,9 @@ public:
 	CRandomPlacementPopulator( CPopulationManager *manager );
 	virtual ~CRandomPlacementPopulator() { }
 
-	virtual bool Parse( KeyValues *data );
+	bool Parse( KeyValues *data ) override;
 
-	virtual void PostInitialize( void );		// create initial population at start of scenario
+	void PostInitialize( void ) override;		// create initial population at start of scenario
 
 	int m_count;
 	float m_minSeparation;
@@ -171,11 +171,11 @@ public:
 	CPeriodicSpawnPopulator( CPopulationManager *manager );
 	virtual ~CPeriodicSpawnPopulator() { }
 
-	virtual bool Parse( KeyValues *data );
+	bool Parse( KeyValues *data ) override;
 
-	virtual void PostInitialize( void );		// create initial population at start of scenario
-	virtual void Update( void );			// continuously invoked to modify population over time
-	virtual void UnpauseSpawning( void );
+	void PostInitialize( void ) override;		// create initial population at start of scenario
+	void Update( void ) override;			// continuously invoked to modify population over time
+	void UnpauseSpawning( void ) override;
 
 	CSpawnLocation m_where;
 	float m_minInterval;
@@ -194,11 +194,11 @@ public:
 	CWaveSpawnPopulator( CPopulationManager *manager );
 	virtual ~CWaveSpawnPopulator();
 
-	virtual bool Parse( KeyValues *data );
+	bool Parse( KeyValues *data ) override;
 
-	virtual void Update( void );			// continuously invoked to modify population over time
+	void Update( void ) override;			// continuously invoked to modify population over time
 
-	virtual void OnPlayerKilled( CTFPlayer *corpse );
+	void OnPlayerKilled( CTFPlayer *corpse ) override;
 
 	CSpawnLocation m_where;
 	int m_totalCount;
@@ -310,12 +310,12 @@ public:
 	CWave( CPopulationManager *manager );
 	virtual ~CWave();
 
-	virtual bool Parse( KeyValues *data );
-	virtual void Update( void );
+	bool Parse( KeyValues *data ) override;
+	void Update( void ) override;
 
-	virtual void OnPlayerKilled( CTFPlayer *corpse );
+	void OnPlayerKilled( CTFPlayer *corpse ) override;
 
-	virtual bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
+	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
 
 	void ForceFinish();							// used when forcing a wave to finish
 	void ForceReset();							// used when forcing a wave to start

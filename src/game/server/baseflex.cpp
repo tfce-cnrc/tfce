@@ -934,7 +934,7 @@ public:
 	{
 	}
 
-	virtual bool Init()
+	bool Init() override
 	{
 		// Trakcer 16692:  Preload these at startup to avoid hitch first time we try to load them during actual gameplay
 		FindSceneFile( NULL, "phonemes", true );
@@ -946,7 +946,7 @@ public:
 	// Tracker 14992:  We used to load 18K of .vfes for every CBaseFlex who lipsynced, but now we only load those files once globally.
 	// Note, we could wipe these between levels, but they don't ever load more than the weak/normal/strong phoneme classes that I can tell
 	//  so I'll just leave them loaded forever for now
-	virtual void Shutdown()
+	void Shutdown() override
 	{
 		DeleteSceneFiles();
 	}
@@ -2098,15 +2098,15 @@ public:
 
 	CFlexCycler() { m_iszSentence = NULL_STRING; m_sentence = 0; }
 	void GenericCyclerSpawn(char *szModel, Vector vecMin, Vector vecMax);
-	virtual int	ObjectCaps( void ) { return (BaseClass::ObjectCaps() | FCAP_IMPULSE_USE); }
-	int OnTakeDamage( const CTakeDamageInfo &info );
-	void Spawn( void );
-	void Think( void );
+	int	ObjectCaps( void ) override { return (BaseClass::ObjectCaps() | FCAP_IMPULSE_USE); }
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
+	void Spawn( void ) override;
+	void Think( void ) override;
 
-	virtual void ProcessSceneEvents( void );
+	void ProcessSceneEvents( void ) override;
 
 	// Don't treat as a live target
-	virtual bool IsAlive( void ) { return FALSE; }
+	bool IsAlive( void ) override { return FALSE; }
 
 	float m_flextime;
 	LocalFlexController_t m_flexnum;
@@ -2150,7 +2150,7 @@ class CGenericFlexCycler : public CFlexCycler
 public:
 	DECLARE_CLASS( CGenericFlexCycler, CFlexCycler );
 
-	void Spawn( void ) { GenericCyclerSpawn( (char *)STRING( GetModelName() ), Vector(-16, -16, 0), Vector(16, 16, 72) ); }
+	void Spawn( void ) override { GenericCyclerSpawn( (char *)STRING( GetModelName() ), Vector(-16, -16, 0), Vector(16, 16, 72) ); }
 };
 
 LINK_ENTITY_TO_CLASS( cycler_flex, CGenericFlexCycler );

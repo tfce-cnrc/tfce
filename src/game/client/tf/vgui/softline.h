@@ -17,7 +17,7 @@ class SoftLine : public vgui::Panel
 	DECLARE_CLASS_SIMPLE( SoftLine, vgui::Panel );
 public:
 	SoftLine(vgui::Panel *parent, const char *panelName, Color col);
-	virtual void Paint();
+	void Paint() override;
 	void DrawSoftLine(float x, float y, float x2, float y2, Color c);
 	void SetCornerType(int i) { m_iCornerType = i; }
 

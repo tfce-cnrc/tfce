@@ -22,25 +22,25 @@ public:
 	{
 	}
 
-	virtual char const *Name() { return "CViewportClientSystem"; }
-	virtual bool IsPerFrame() { return false; }
+	char const *Name() override { return "CViewportClientSystem"; }
+	bool IsPerFrame() override { return false; }
 
 	// Init, shutdown
-	virtual bool Init()
+	bool Init() override
 	{
 		g_pClientMode->Layout();
 		return true;
 	}
-	virtual void PostInit() {}
-	virtual void Shutdown() {}
-	virtual void LevelInitPreEntity() {}
-	virtual void LevelInitPostEntity() {}
-	virtual void LevelShutdownPreEntity() {}
-	virtual void LevelShutdownPostEntity() {}
-	virtual void SafeRemoveIfDesired() {}
+	void PostInit() override {}
+	void Shutdown() override {}
+	void LevelInitPreEntity() override {}
+	void LevelInitPostEntity() override {}
+	void LevelShutdownPreEntity() override {}
+	void LevelShutdownPostEntity() override {}
+	void SafeRemoveIfDesired() override {}
 
-	virtual void OnSave() {}
-	virtual void OnRestore() {}
+	void OnSave() override {}
+	void OnRestore() override {}
 
 };
 

@@ -32,25 +32,25 @@ public:
 					CPrediction( void );
 	virtual			~CPrediction( void );
 
-	virtual void	Init( void );
-	virtual void	Shutdown( void );
+	void	Init( void ) override;
+	void	Shutdown( void ) override;
 
 // Implement IPrediction
 public:
 
-	virtual void	Update
+	void	Update
 					( 
 						int startframe,		// World update ( un-modded ) most recently received
 						bool validframe,		// Is frame data valid
 						int incoming_acknowledged, // Last command acknowledged to have been run by server (un-modded)
 						int outgoing_command	// Last command (most recent) sent to server (un-modded)
-					);
+					) override;
 
-	virtual void	OnReceivedUncompressedPacket( void );
+	void	OnReceivedUncompressedPacket( void ) override;
 
-	virtual void	PreEntityPacketReceived( int commands_acknowledged, int current_world_update_packet );
-	virtual void	PostEntityPacketReceived( void );
-	virtual void	PostNetworkDataReceived( int commands_acknowledged );
+	void	PreEntityPacketReceived( int commands_acknowledged, int current_world_update_packet ) override;
+	void	PostEntityPacketReceived( void ) override;
+	void	PostNetworkDataReceived( int commands_acknowledged ) override;
 
 	virtual bool	InPrediction( void ) const;
 	virtual bool	IsFirstTimePredicted( void ) const;
@@ -65,13 +65,13 @@ public:
 	}
 
 	// The engine needs to be able to access a few predicted values
-	virtual void	GetViewOrigin( Vector& org );
-	virtual void	SetViewOrigin( Vector& org );
-	virtual void	GetViewAngles( QAngle& ang );
-	virtual void	SetViewAngles( QAngle& ang );
+	void	GetViewOrigin( Vector& org ) override;
+	void	SetViewOrigin( Vector& org ) override;
+	void	GetViewAngles( QAngle& ang ) override;
+	void	SetViewAngles( QAngle& ang ) override;
 
-	virtual void	GetLocalViewAngles( QAngle& ang );
-	virtual void	SetLocalViewAngles( QAngle& ang );
+	void	GetLocalViewAngles( QAngle& ang ) override;
+	void	SetLocalViewAngles( QAngle& ang ) override;
 
 	virtual void	RunCommand( C_BasePlayer *player, CUserCmd *ucmd, IMoveHelper *moveHelper );
 

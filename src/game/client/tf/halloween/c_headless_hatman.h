@@ -19,14 +19,14 @@ public:
 	virtual ~C_HeadlessHatman();
 
 public:	
-	virtual void Spawn( void );
-	virtual bool IsNextBot() { return true; }
+	void Spawn( void ) override;
+	bool IsNextBot() override { return true; }
 
-	virtual Vector GetObserverCamOrigin( void );	// Return the origin for player observers tracking this target
+	Vector GetObserverCamOrigin( void ) override;	// Return the origin for player observers tracking this target
 
-	virtual void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options );
+	void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) override;
 
-	virtual void					ClientThink();
+	void					ClientThink() override;
 
 private:
 	C_HeadlessHatman( const C_HeadlessHatman & );				// not defined, not accessible
