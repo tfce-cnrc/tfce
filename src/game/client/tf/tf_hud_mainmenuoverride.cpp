@@ -553,19 +553,19 @@ void CHudMainMenuOverride::LoadMenuEntries( void )
 			continue;
 		}
 
-		// Create the new editable panel (first, see if we have one already)
+		// Each entry's panel comes from our .res file. An entry the layout leaves
+		// out is skipped. A stand-in panel made here would be found again by
+		// name after RemoveAllMenuEntries marks it for deletion, leaving the
+		// entry pointing at a deleted panel.
 		auto *pPanel = dynamic_cast<vgui::EditablePanel *>( FindChildByName( name, true ) );
-		if ( !pPanel )
+		if ( !pPanel || pPanel->IsMarkedForDeletion() )
 		{
-			Assert( false );	// We don't want to do this anymore.  We need an actual hierarchy so things can slide
-								// around when the play buttin is pressed and the play options expand
-			pPanel = new vgui::EditablePanel( this, name );
+			DevMsg( "Main menu entry \"%s\" has no panel in MainMenuOverride.res; skipping it\n", name );
+			continue;
 		}
-		else
-		{
-			// It already exists in our .res file. Note that it's a custom button.
-			iStyle = MMBS_CUSTOM;
-		}
+
+		// It already exists in our .res file. Note that it's a custom button.
+		iStyle = MMBS_CUSTOM;
 
 		if ( pPanel )
 		{
