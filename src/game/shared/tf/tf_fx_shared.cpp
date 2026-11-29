@@ -305,7 +305,7 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 	// The spread type and shape only apply to weapons that fire multiple pellets per shot.
 	bool bPellets = ( nDamageType & DMG_BUCKSHOT ) && ( nBulletsPerShot > 1 );
 	EWeaponSpreadType eSpreadType = bPellets ? GetWeaponSpreadType( pWpn ) : WEAPON_SPREAD_RANDOM;
-	ESpreadDomain eSpreadDomain = tf_weaponspreads_shape.GetInt() == 1 ? SPREAD_DOMAIN_DISK : SPREAD_DOMAIN_SQUARE;
+	ESpreadDomain eSpreadDomain = tf_weaponspreads_shape.GetInt() == 1 ? ESpreadDomain::Disk : ESpreadDomain::Square;
 	float flSpreadJitter = tf_weaponspreads_jitter.GetFloat();
 
 	// Default spread variance, and the variance of the first bullet after the first shot accuracy bonus.

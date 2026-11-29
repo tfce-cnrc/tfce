@@ -75,13 +75,13 @@ class CTFServerListTab : public vgui::PropertyPage, public ISteamMatchmakingServ
 	DECLARE_CLASS_SIMPLE( CTFServerListTab, vgui::PropertyPage );
 
 public:
-	enum EListType
+	enum class EListType : uint8
 	{
-		LIST_INTERNET,
-		LIST_FAVORITES,
-		LIST_HISTORY,
-		LIST_FRIENDS,
-		LIST_LAN,
+		Internet,
+		Favorites,
+		History,
+		Friends,
+		LAN,
 	};
 
 	CTFServerListTab( vgui::Panel *pParent, const char *pszName, EListType eType );

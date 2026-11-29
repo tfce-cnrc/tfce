@@ -42,7 +42,7 @@ static const int	k_nSpreadGridRes		= 32;
 //-----------------------------------------------------------------------------
 bool IsInSpreadDomain( const Vector2D &vecPoint, ESpreadDomain eDomain )
 {
-	if ( eDomain == SPREAD_DOMAIN_DISK )
+	if ( eDomain == ESpreadDomain::Disk )
 		return vecPoint.LengthSqr() <= 1.0f;
 
 	return fabsf( vecPoint.x ) <= 1.0f && fabsf( vecPoint.y ) <= 1.0f;
@@ -53,7 +53,7 @@ bool IsInSpreadDomain( const Vector2D &vecPoint, ESpreadDomain eDomain )
 //-----------------------------------------------------------------------------
 void ClampToSpreadDomain( Vector2D &vecPoint, ESpreadDomain eDomain )
 {
-	if ( eDomain == SPREAD_DOMAIN_DISK )
+	if ( eDomain == ESpreadDomain::Disk )
 	{
 		float flLengthSqr = vecPoint.LengthSqr();
 		if ( flLengthSqr > 1.0f )
@@ -193,7 +193,7 @@ static Vector2D MapTorusToSpreadDomain( const Vector2D &vecTorus, ESpreadDomain 
 	float flA = vecTorus.x * 2.0f - 1.0f;
 	float flB = vecTorus.y * 2.0f - 1.0f;
 
-	if ( eDomain != SPREAD_DOMAIN_DISK )
+	if ( eDomain != ESpreadDomain::Disk )
 		return Vector2D( flA, flB );
 
 	// Shirley-Chiu concentric map: square rings map to circles of the same area fraction.
@@ -277,7 +277,7 @@ CON_COMMAND_F( tf_spread_pattern_dump, "Print a uniformly discrete random pellet
 	}
 
 	int nPoints = clamp( atoi( args[1] ), 1, TF_SPREAD_PATTERN_MAX_POINTS );
-	ESpreadDomain eDomain = ( args.ArgC() > 2 && atoi( args[2] ) ) ? SPREAD_DOMAIN_DISK : SPREAD_DOMAIN_SQUARE;
+	ESpreadDomain eDomain = ( args.ArgC() > 2 && atoi( args[2] ) ) ? ESpreadDomain::Disk : ESpreadDomain::Square;
 	int iSeed = args.ArgC() > 3 ? atoi( args[3] ) : 0;
 	bool bPinCenter = args.ArgC() > 4 && atoi( args[4] ) != 0;
 
@@ -296,7 +296,7 @@ CON_COMMAND_F( tf_spread_pattern_dump, "Print a uniformly discrete random pellet
 	}
 
 	// Hexagonal packing distance for nPoints points over the domain area.
-	float flArea = eDomain == SPREAD_DOMAIN_DISK ? M_PI_F : 4.0f;
+	float flArea = eDomain == ESpreadDomain::Disk ? M_PI_F : 4.0f;
 	float flHexDist = sqrtf( 2.0f * flArea / ( sqrtf( 3.0f ) * nPoints ) );
 	Msg( "Min distance: %.4f (hexagonal packing reference: %.4f)\n", nPoints > 1 ? sqrtf( flMinDistSqr ) : 0.0f, flHexDist );
 }

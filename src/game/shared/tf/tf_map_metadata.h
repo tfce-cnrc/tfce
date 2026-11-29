@@ -16,17 +16,17 @@
 typedef uint32 MapDefIndex_t;
 typedef uint32 map_identifier_t;
 
-enum EMapMetadataSource
+enum class EMapMetadataSource : uint8
 {
-	k_EMapMetadataSource_Loose,		// Game directory; trusted
-	k_EMapMetadataSource_BSP,		// Packed into the current map; can't grant official status
+	Loose,		// Game directory; trusted
+	BSP,		// Packed into the current map; can't grant official status
 };
 
-enum EMapOfficialStatus
+enum class EMapOfficialStatus : uint8
 {
-	k_EMapOfficialStatus_None,
-	k_EMapOfficialStatus_Valve,
-	k_EMapOfficialStatus_Community,
+	None,
+	Valve,
+	Community,
 };
 
 class CTFMapMetadata
@@ -44,8 +44,8 @@ public:
 	const char *GetAuthorsToken() const { return StringOrNull( m_strAuthors ); }
 
 	// Valve and featured community maps
-	bool IsValveMap() const { return m_eOfficialStatus == k_EMapOfficialStatus_Valve; }
-	bool IsOfficialMap() const { return m_eOfficialStatus != k_EMapOfficialStatus_None; }
+	bool IsValveMap() const { return m_eOfficialStatus == EMapOfficialStatus::Valve; }
+	bool IsOfficialMap() const { return m_eOfficialStatus != EMapOfficialStatus::None; }
 
 	// Credits authors in the UI, whether or not it's official
 	bool IsCommunityMap() const { return !m_strAuthors.IsEmpty(); }
