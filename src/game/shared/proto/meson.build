@@ -3,8 +3,9 @@
 
 protoc = find_program(src_root / 'thirdparty' / 'protobuf-2.6.1' / 'bin' / 'linux32' / 'protoc')
 
-# Only the generated headers live in this include directory's build half.
-proto_inc = include_directories('.')
+# Only the generated headers live in this include directory's build half. They
+# are protoc's output, so like protobuf's own headers they are system headers.
+proto_inc = include_directories('.', is_system: true)
 
 proto_sources = []
 proto_headers = []

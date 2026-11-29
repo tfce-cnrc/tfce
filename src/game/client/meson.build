@@ -1108,7 +1108,8 @@ client_inc = [
 	include_directories('tf', 'tf/vgui', 'tf/vgui/menus', '../shared/tf', '.', '../../common', '../../public', '../../public/tier0', '../../public/tier1'),
 	sdl2_inc,
 	proto_inc,
-	include_directories('../../thirdparty/protobuf-2.6.1/src', '../shared', 'game_controls', '../shared/econ', 'econ'),
+	protobuf_inc,
+	include_directories('../shared', 'game_controls', '../shared/econ', 'econ'),
 ]
 
 client_args = [
@@ -1136,9 +1137,18 @@ client_args = [
 
 # These sources are built without the precompiled header. Meson can only
 # set that per target, so they go into a static library linked in whole.
-client_nopch_lib = static_library('client_nopch', client_nopch_sources, proto_sources, proto_headers,
+client_nopch_lib = static_library('client_nopch', client_nopch_sources, proto_headers,
 	include_directories: client_inc,
 	cpp_args: client_args,
+	gnu_symbol_visibility: 'hidden',
+	implicit_include_directories: false,
+)
+
+# protoc's generated sources include their own header from beside them, where it
+# isn't a system header, so their warnings are silenced here instead
+client_proto_lib = static_library('client_proto', proto_sources, proto_headers,
+	include_directories: client_inc,
+	cpp_args: client_args + ['-Wno-suggest-override'],
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
 )
@@ -1149,7 +1159,7 @@ client_module = shared_module('client', client_sources, proto_headers,
 	cpp_args: client_args,
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
-	link_whole: client_nopch_lib,
+	link_whole: [client_nopch_lib, client_proto_lib],
 	# Order matters: tier0 must precede tier1, whose pathmatch.cpp
 	# also defines the filesystem wrappers that tier0 exports.
 	dependencies: [

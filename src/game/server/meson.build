@@ -1227,7 +1227,8 @@ server_inc = [
 	include_directories('../../common', '../../public', '../../public/tier0', '../../public/tier1'),
 	sdl2_inc,
 	proto_inc,
-	include_directories('../../thirdparty/protobuf-2.6.1/src', '.', '../shared', '../../utils/common', '../shared/econ', 'NextBot', 'tf', '../shared/tf'),
+	protobuf_inc,
+	include_directories('.', '../shared', '../../utils/common', '../shared/econ', 'NextBot', 'tf', '../shared/tf'),
 ]
 
 server_args = [
@@ -1256,9 +1257,18 @@ server_args = [
 
 # These sources are built without the precompiled header. Meson can only
 # set that per target, so they go into a static library linked in whole.
-server_nopch_lib = static_library('server_nopch', server_nopch_sources, proto_sources, proto_headers, nut_headers,
+server_nopch_lib = static_library('server_nopch', server_nopch_sources, proto_headers, nut_headers,
 	include_directories: server_inc,
 	cpp_args: server_args,
+	gnu_symbol_visibility: 'hidden',
+	implicit_include_directories: false,
+)
+
+# protoc's generated sources include their own header from beside them, where it
+# isn't a system header, so their warnings are silenced here instead
+server_proto_lib = static_library('server_proto', proto_sources, proto_headers,
+	include_directories: server_inc,
+	cpp_args: server_args + ['-Wno-suggest-override'],
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
 )
@@ -1269,7 +1279,7 @@ server_module = shared_module('server', server_sources, proto_headers, nut_heade
 	cpp_args: server_args,
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
-	link_whole: server_nopch_lib,
+	link_whole: [server_nopch_lib, server_proto_lib],
 	# Order matters: tier0 must precede tier1, whose pathmatch.cpp
 	# also defines the filesystem wrappers that tier0 exports.
 	dependencies: [

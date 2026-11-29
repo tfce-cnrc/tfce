@@ -91,7 +91,8 @@ vgui_controls_inc = [
 	freetype_inc,
 	include_directories('../../common', '../../public', '../../public/tier0', '../../public/tier1'),
 	sdl2_inc,
-	include_directories('../../thirdparty/protobuf-2.6.1/src', '../../thirdparty'),
+	protobuf_inc,
+	include_directories('../../thirdparty'),
 ]
 
 vgui_controls_args = [

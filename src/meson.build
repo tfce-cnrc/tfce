@@ -129,6 +129,8 @@ tier0_dep = declare_dependency(link_args: ['-L' + lib_public, '-ltier0'])
 vstdlib_dep = declare_dependency(link_args: ['-L' + lib_public, '-lvstdlib'])
 steam_api_dep = declare_dependency(link_args: ['-L' + lib_public, '-lsteam_api'])
 protobuf_dep = declare_dependency(link_args: src_root / 'thirdparty' / 'protobuf-2.6.1' / 'bin' / 'linux64' / 'libprotobuf.a')
+# Included as system headers so their warnings, such as -Wsuggest-override, stay quiet
+protobuf_inc = include_directories('thirdparty/protobuf-2.6.1/src', is_system: true)
 
 rt_dep = cxx.find_library('rt')
 z_dep = cxx.find_library('z')
