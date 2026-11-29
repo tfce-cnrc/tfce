@@ -35,8 +35,8 @@ class CHudTrainingMsg : public CHudElement, public EditablePanel
 public:
 	CHudTrainingMsg( const char *pElementName );
 
-	virtual void	Init( void );
-	virtual bool	ShouldDraw( void );
+	void	Init( void ) override;
+	bool	ShouldDraw( void ) override;
 
 	void			MsgFunc_TrainingMsg( bf_read &msg );
 	void			MsgFunc_TrainingObjective( bf_read &msg );

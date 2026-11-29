@@ -28,8 +28,8 @@ public:
 
 	static CWindowPane* CreateWindowPane(  const Vector &vecOrigin, const QAngle &vecAngles );
 
-	void			Spawn( void );
-	void			Precache( void );
+	void			Spawn( void ) override;
+	void			Precache( void ) override;
 	void			PaneTouch( CBaseEntity *pOther );
 	void			Die( void );
 	DECLARE_DATADESC();
@@ -84,15 +84,15 @@ public:
 								 float flWidth,			  float flHeight,
 								 int   nShardSize);
 
-	void			Spawn(void);
-	void			Precache(void);
+	void			Spawn(void) override;
+	void			Precache(void) override;
 	void			Die( CBaseEntity *pBreaker, const Vector &vAttackDir );
 	void			BreakThink(void);
 	void			Event_Killed( CBaseEntity *pInflictor, CBaseEntity *pAttacker, float flDamage, int bitsDamageType );
-	void			TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
-	int				OnTakeDamage( const CTakeDamageInfo &info );
+	void			TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
+	int				OnTakeDamage( const CTakeDamageInfo &info ) override;
 	void			InputShatter( inputdata_t &inputdata );
-	void			VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
+	void			VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
 private:
 	// One bit per pane
 	CNetworkArray( bool, m_RawPanelBitVec, MAX_NUM_PANELS * MAX_NUM_PANELS );

@@ -62,10 +62,10 @@ public:
 	explicit CP4File_Dummy( char const *szFilename ) : CP4File( szFilename ) {}
 
 public:
-	virtual bool Edit( void ) { return true; }
-	virtual bool Add( void ) { return true; }
-	virtual bool IsFileInPerforce() { return false; }
-	virtual bool SetFileType(const CUtlString& desiredFileType) { return true; }
+	bool Edit( void ) override { return true; }
+	bool Add( void ) override { return true; }
+	bool IsFileInPerforce() override { return false; }
+	bool SetFileType(const CUtlString& desiredFileType) override { return true; }
 };
 
 

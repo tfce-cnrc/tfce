@@ -48,8 +48,8 @@ static ConVar ui_posedebug_fade_out_time( "ui_posedebug_fade_out_time", "0.8",
 class CPoseDebuggerStub : public IPoseDebugger
 {
 public:
-	virtual void StartBlending( IClientNetworkable *pEntity, const CStudioHdr *pStudioHdr ) { }
-	virtual void AccumulatePose(
+	void StartBlending( IClientNetworkable *pEntity, const CStudioHdr *pStudioHdr ) override { }
+	void AccumulatePose(
 		const CStudioHdr *pStudioHdr,
 		CIKContext *pIKContext,
 		Vector pos[], 
@@ -60,7 +60,7 @@ public:
 		int boneMask,
 		float flWeight,
 		float flTime
-		) { }
+		) override { }
 };
 
 static CPoseDebuggerStub s_PoseDebuggerStub;
@@ -318,8 +318,8 @@ public:
 	bool IsModelShown( int iEntNum ) const;
 
 public:
-	virtual void StartBlending( IClientNetworkable *pEntity, const CStudioHdr *pStudioHdr );
-	virtual void AccumulatePose(
+	void StartBlending( IClientNetworkable *pEntity, const CStudioHdr *pStudioHdr ) override;
+	void AccumulatePose(
 		const CStudioHdr *pStudioHdr,
 		CIKContext *pIKContext,
 		Vector pos[], 
@@ -330,7 +330,7 @@ public:
 		int boneMask,
 		float flWeight,
 		float flTime
-		);
+		) override;
 
 protected:
 	typedef CUtlMap< CStudioHdr const *, ModelPoseDebugInfo > MapModel;

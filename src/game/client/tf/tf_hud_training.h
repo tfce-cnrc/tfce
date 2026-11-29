@@ -41,11 +41,11 @@ public:
 
 	static bool   FormatTrainingText( const char* input, wchar_t* output );
 
-	virtual void  ApplySchemeSettings( vgui::IScheme *pScheme );
+	void  ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	virtual void  Reset();
-	virtual void  FireGameEvent( IGameEvent *event );
-	virtual bool  IsVisible( void );
-	virtual void  OnTick();
+	void  FireGameEvent( IGameEvent *event ) override;
+	bool  IsVisible( void ) override;
+	void  OnTick() override;
 
 	void          SetTrainingText( char *msg );
 	void          SetTrainingObjective( char *msg );

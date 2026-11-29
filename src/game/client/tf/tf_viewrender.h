@@ -23,8 +23,8 @@ class CTFViewRender : public CViewRender
 public:
 	CTFViewRender();
 
-	virtual void Init( void );
-	virtual void Render2DEffectsPostHUD( const CViewSetup &view );
+	void Init( void ) override;
+	void Render2DEffectsPostHUD( const CViewSetup &view ) override;
 };
 
 #endif //TF_VIEWRENDER_H

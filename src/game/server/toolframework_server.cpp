@@ -17,20 +17,20 @@
 class CToolFrameworkServer : public CAutoGameSystemPerFrame, public IToolFrameworkServer
 {
 public:
-	virtual bool Init();
+	bool Init() override;
 	// Level init, shutdown
-	virtual void LevelInitPreEntity();
+	void LevelInitPreEntity() override;
 	// entities are created / spawned / precached here
-	virtual void LevelInitPostEntity();
-	virtual void LevelShutdownPreEntity();
+	void LevelInitPostEntity() override;
+	void LevelShutdownPreEntity() override;
 	// Entities are deleted / released here...
-	virtual void LevelShutdownPostEntity();
+	void LevelShutdownPostEntity() override;
 	// Called each frame before entities think
-	virtual void FrameUpdatePreEntityThink();
+	void FrameUpdatePreEntityThink() override;
 	// called after entities think
-	virtual void FrameUpdatePostEntityThink();
-	virtual void PreClientUpdate();
-	virtual void PreSetupVisibility();
+	void FrameUpdatePostEntityThink() override;
+	void PreClientUpdate() override;
+	void PreSetupVisibility() override;
 
 
 	IServerEngineTools	*m_pTools;

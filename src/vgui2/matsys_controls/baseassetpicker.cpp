@@ -54,8 +54,8 @@ public:
 	CAssetTreeView( vgui::Panel *parent, const char *name, const char *pRootFolderName, const char *pRootDir );
 
 	// Inherited from base classes
-	virtual void GenerateChildrenOfNode( int itemIndex );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void GenerateChildrenOfNode( int itemIndex ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	// Opens and selects the root folder
 	void OpenRoot();

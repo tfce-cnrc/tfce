@@ -1363,15 +1363,15 @@ public:
 
 	CAI_LeadBehavior *GetLeadBehavior();
 
-	virtual const char *GetConceptModifiers( const char *pszConcept );
+	const char *GetConceptModifiers( const char *pszConcept ) override;
 
-	virtual void InputActivate( inputdata_t &inputdata );
-	virtual void InputDeactivate( inputdata_t &inputdata );
+	void InputActivate( inputdata_t &inputdata ) override;
+	void InputDeactivate( inputdata_t &inputdata ) override;
 	
 	DECLARE_DATADESC();
 private:
 
-	virtual void OnEvent( int event );
+	void OnEvent( int event ) override;
 	void InputSetSuccess( inputdata_t &inputdata );
 	void InputSetFailure( inputdata_t &inputdata );
 	
@@ -1617,8 +1617,8 @@ class CAI_LeadGoal_Weapon : public CAI_LeadGoal
 	DECLARE_CLASS( CAI_LeadGoal_Weapon, CAI_LeadGoal );
 public:
 
-	virtual const char *GetConceptModifiers( const char *pszConcept );
-	virtual void InputActivate( inputdata_t &inputdata );
+	const char *GetConceptModifiers( const char *pszConcept ) override;
+	void InputActivate( inputdata_t &inputdata ) override;
 
 private:
 	string_t	m_iszWeaponName;

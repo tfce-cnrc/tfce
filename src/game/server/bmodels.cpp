@@ -32,9 +32,9 @@ class CFuncWall : public CBaseEntity
 public:
 	DECLARE_DATADESC();
 	DECLARE_CLASS( CFuncWall, CBaseEntity );
-	void	Spawn( void );
-	bool	CreateVPhysics( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Spawn( void ) override;
+	bool	CreateVPhysics( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	int		m_nState;
 };
@@ -101,8 +101,8 @@ public:
 
 	DECLARE_DATADESC();
 
-	void	Spawn( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Spawn( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	void	InputToggle( inputdata_t &inputdata );
 
@@ -195,8 +195,8 @@ public:
 	DECLARE_CLASS( CFuncVehicleClip, CBaseEntity );
 	DECLARE_DATADESC();
 
-	void Spawn();
-	bool CreateVPhysics( void );
+	void Spawn() override;
+	bool CreateVPhysics( void ) override;
 
 	void InputEnable( inputdata_t &data );
 	void InputDisable( inputdata_t &data );
@@ -272,11 +272,11 @@ public:
 
 	CFuncConveyor();
 
-	void	Spawn( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Spawn( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	void	UpdateSpeed( float flNewSpeed );
 
-	void	GetGroundVelocityToApply( Vector &vecGroundVel );
+	void	GetGroundVelocityToApply( Vector &vecGroundVel ) override;
 
 	// Input handlers.
 	void	InputToggleDirection( inputdata_t &inputdata );
@@ -376,7 +376,7 @@ class CFuncIllusionary : public CBaseEntity
 {
 	DECLARE_CLASS( CFuncIllusionary, CBaseEntity );
 public:
-	void Spawn( void );
+	void Spawn( void ) override;
 };
 
 LINK_ENTITY_TO_CLASS( func_illusionary, CFuncIllusionary );
@@ -406,22 +406,22 @@ class CFuncRotating : public CBaseEntity
 	DECLARE_CLASS( CFuncRotating, CBaseEntity );
 public:
 	// basic functions
-	void Spawn( void  );
-	void Precache( void  );
-	bool CreateVPhysics( void );
+	void Spawn( void  ) override;
+	void Precache( void  ) override;
+	bool CreateVPhysics( void ) override;
 	void SpinUpMove( void );
 	void SpinDownMove( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 	void HurtTouch ( CBaseEntity *pOther );
 	void RotatingUse( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 	void RotateMove( void );
 	void ReverseMove( void );
 	void RampPitchVol( void );
-	void Blocked( CBaseEntity *pOther );
+	void Blocked( CBaseEntity *pOther ) override;
 	void SetTargetSpeed( float flSpeed );
 	void UpdateSpeed( float flNewSpeed );
 	
-	int	 DrawDebugTextOverlays(void);
+	int	 DrawDebugTextOverlays(void) override;
 
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
@@ -1371,12 +1371,12 @@ class CFuncVPhysicsClip : public CBaseEntity
 	DECLARE_CLASS( CFuncVPhysicsClip, CBaseEntity );
 
 public:
-	void Spawn();
-	void Activate();
-	bool CreateVPhysics( void );
+	void Spawn() override;
+	void Activate() override;
+	bool CreateVPhysics( void ) override;
 
 	bool EntityPassesFilter( CBaseEntity *pOther );
-	bool ForceVPhysicsCollide( CBaseEntity *pEntity );
+	bool ForceVPhysicsCollide( CBaseEntity *pEntity ) override;
 
 	void InputEnable( inputdata_t &inputdata );
 	void InputDisable( inputdata_t &inputdata );

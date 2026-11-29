@@ -30,9 +30,9 @@ private:
 public:
 	CImageButton( vgui::Panel *parent, const char *panelName );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnSizeChanged( int newWide, int newTall );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnSizeChanged( int newWide, int newTall ) override;
 
 	void SetActiveImage( const char *imagename );
 	void SetInactiveImage( const char *imagename );
@@ -40,7 +40,7 @@ public:
 	void SetInactiveImage( vgui::IImage *image );
 
 public:
-	virtual void Paint();
+	void Paint() override;
 
 private:
 	vgui::IImage *m_pActiveImage;	
@@ -79,10 +79,10 @@ public:
 	CCharInfoLoadoutSubPanel(Panel *parent);
 	virtual ~CCharInfoLoadoutSubPanel();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void	OnCommand( const char *command );
-	virtual void	PerformLayout( void );
-	virtual void	OnCursorMoved( int x, int y );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void	OnCommand( const char *command ) override;
+	void	PerformLayout( void ) override;
+	void	OnCursorMoved( int x, int y ) override;
 
 	void			SetClassIndex( int iClassIndex, bool bOpenClassLoadout );
 	void			SetTeamIndex( int iTeamIndex );
@@ -97,12 +97,12 @@ public:
 
 	void UpdateLabelFromClass( int nClass );
 	void UpdateLabelFromSubButton( int nButton );
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 	void	RecalculateTargetClassLayout( void );
 	void	RecalculateTargetClassLayoutAtPos( int x, int y );
 	void MoveCharacterSelection( int nDirection );
-	void	OnKeyCodeTyped( vgui::KeyCode code );
-	void	OnKeyCodePressed( vgui::KeyCode code );
+	void	OnKeyCodeTyped( vgui::KeyCode code ) override;
+	void	OnKeyCodePressed( vgui::KeyCode code ) override;
 
 	bool		 ShouldShowExplanations( void ) { return (m_iShowingPanel == CHAP_LOADOUT && m_iCurrentClassIndex == TF_CLASS_UNDEFINED); }
 

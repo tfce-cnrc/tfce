@@ -96,7 +96,7 @@ public:
 					C_TEExplosion( void );
 	virtual			~C_TEExplosion( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 	virtual void RenderParticles( CParticleRenderIterator *pIterator );
 	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
 

@@ -187,7 +187,7 @@ public:
 	COutputEvent m_OnTruceStart;
 	COutputEvent m_OnTruceEnd;
 
-	virtual void Activate();
+	void Activate() override;
 
 private:
 
@@ -207,7 +207,7 @@ private:
 #endif
 
 public: // IGameEventListener Interface
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 };
 
 class CTFRadiusDamageInfo
@@ -294,100 +294,100 @@ public:
 
 	CTFGameRules();
 
-	virtual void	LevelInitPostEntity( void );
-	virtual float	GetRespawnTimeScalar( int iTeam );
-	virtual float	GetRespawnWaveMaxLength( int iTeam, bool bScaleWithNumPlayers = true );
+	void	LevelInitPostEntity( void ) override;
+	float	GetRespawnTimeScalar( int iTeam ) override;
+	float	GetRespawnWaveMaxLength( int iTeam, bool bScaleWithNumPlayers = true ) override;
 
 	// Damage Queries.
-	virtual bool	Damage_IsTimeBased( int iDmgType );			// Damage types that are time-based.
-	virtual bool	Damage_ShowOnHUD( int iDmgType );				// Damage types that have client HUD art.
-	virtual bool	Damage_ShouldNotBleed( int iDmgType );			// Damage types that don't make the player bleed.
+	bool	Damage_IsTimeBased( int iDmgType ) override;			// Damage types that are time-based.
+	bool	Damage_ShowOnHUD( int iDmgType ) override;				// Damage types that have client HUD art.
+	bool	Damage_ShouldNotBleed( int iDmgType ) override;			// Damage types that don't make the player bleed.
 	// TEMP:
-	virtual int		Damage_GetTimeBased( void );		
-	virtual int		Damage_GetShowOnHud( void );
-	virtual int		Damage_GetShouldNotBleed( void );
+	int		Damage_GetTimeBased( void ) override;		
+	int		Damage_GetShowOnHud( void ) override;
+	int		Damage_GetShouldNotBleed( void ) override;
 
 	int				GetFarthestOwnedControlPoint( int iTeam, bool bWithSpawnpoints );
-	virtual bool	TeamMayCapturePoint( int iTeam, int iPointIndex );
-	virtual bool	PlayerMayCapturePoint( CBasePlayer *pPlayer, int iPointIndex, char *pszReason = NULL, int iMaxReasonLength = 0 );
-	virtual bool	PlayerMayBlockPoint( CBasePlayer *pPlayer, int iPointIndex, char *pszReason = NULL, int iMaxReasonLength = 0 );
+	bool	TeamMayCapturePoint( int iTeam, int iPointIndex ) override;
+	bool	PlayerMayCapturePoint( CBasePlayer *pPlayer, int iPointIndex, char *pszReason = NULL, int iMaxReasonLength = 0 ) override;
+	bool	PlayerMayBlockPoint( CBasePlayer *pPlayer, int iPointIndex, char *pszReason = NULL, int iMaxReasonLength = 0 ) override;
 
 	static int		CalcPlayerScore( RoundStats_t *pRoundStats, CTFPlayer *pPlayer );
 	static int		CalcPlayerSupportScore( RoundStats_t *pRoundStats, int iPlayerIdx );
 
 	bool			IsBirthday( void ) const;
 	bool			IsBirthdayOrPyroVision( void ) const;
-	virtual bool	IsHolidayActive( /*EHoliday*/ int eHoliday ) const;
+	bool	IsHolidayActive( /*EHoliday*/ int eHoliday ) const override;
 
-	virtual const unsigned char *GetEncryptionKey( void ) { return GetTFEncryptionKey(); }
+	const unsigned char *GetEncryptionKey( void ) override { return GetTFEncryptionKey(); }
 
 	int				GetClassLimit( int iClass );
 	bool			CanPlayerChooseClass( CBasePlayer *pPlayer, int iClass );
 
-	virtual bool	ShouldBalanceTeams( void );
+	bool	ShouldBalanceTeams( void ) override;
 
-	virtual int		GetBonusRoundTime( bool bGameOver = false ) OVERRIDE;
+	int		GetBonusRoundTime( bool bGameOver = false ) OVERRIDE;
 
-	virtual bool	PointsMayBeCaptured( void ) OVERRIDE;
+	bool	PointsMayBeCaptured( void ) OVERRIDE;
 
 #ifdef GAME_DLL
 public:
 	DECLARE_SIMPLE_DATADESC();
-	virtual datamap_t *GetNetPropDataMap( void ) OVERRIDE { return &m_DataMap; }
+	datamap_t *GetNetPropDataMap( void ) OVERRIDE { return &m_DataMap; }
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 
 	// Override this to prevent removal of game specific entities that need to persist
-	virtual bool	RoundCleanupShouldIgnore( CBaseEntity *pEnt );
-	virtual bool	ShouldCreateEntity( const char *pszClassName );
-	virtual void	CleanUpMap( void );
+	bool	RoundCleanupShouldIgnore( CBaseEntity *pEnt ) override;
+	bool	ShouldCreateEntity( const char *pszClassName ) override;
+	void	CleanUpMap( void ) override;
 
-	virtual void	FrameUpdatePostEntityThink();
+	void	FrameUpdatePostEntityThink() override;
 
-	virtual void	RespawnPlayers( bool bForceRespawn, bool bTeam = false, int iTeam = TEAM_UNASSIGNED ) OVERRIDE;
+	void	RespawnPlayers( bool bForceRespawn, bool bTeam = false, int iTeam = TEAM_UNASSIGNED ) OVERRIDE;
 
 	// Called when a new round is being initialized
-	virtual void	SetupOnRoundStart( void );
+	void	SetupOnRoundStart( void ) override;
 
 	// Called when a new round is off and running
-	virtual void	SetupOnRoundRunning( void );
+	void	SetupOnRoundRunning( void ) override;
 
 	// Called before a new round is started (so the previous round can end)
-	virtual void	PreviousRoundEnd( void );
+	void	PreviousRoundEnd( void ) override;
 
 	// Send the team scores down to the client
-	virtual void	SendTeamScoresEvent( void ) { return; }
+	void	SendTeamScoresEvent( void ) override { return; }
 
 	// Send the end of round info displayed in the win panel
-	virtual void	SendWinPanelInfo( bool bGameOver ) OVERRIDE;
+	void	SendWinPanelInfo( bool bGameOver ) OVERRIDE;
 	void			SendArenaWinPanelInfo( void );
 	void			SendPVEWinPanelInfo( void );
 
 	// Setup spawn points for the current round before it starts
-	virtual void	SetupSpawnPointsForRound( void );
+	void	SetupSpawnPointsForRound( void ) override;
 
 	// Called when a round has entered stalemate mode (timer has run out)
-	virtual void	SetupOnStalemateStart( void );
-	virtual void	SetupOnStalemateEnd( void );
+	void	SetupOnStalemateStart( void ) override;
+	void	SetupOnStalemateEnd( void ) override;
 
-	virtual void	RecalculateControlPointState( void );
+	void	RecalculateControlPointState( void ) override;
 
 	void			TeamPlayerCountChanged( CTFTeam *pTeam );
 	void			PowerupTeamImbalance( int nTeam );
 	int				GetAssignedHumanTeam( void );
-	virtual void	HandleSwitchTeams( void );
-	virtual void	HandleScrambleTeams( void );
+	void	HandleSwitchTeams( void ) override;
+	void	HandleScrambleTeams( void ) override;
 	bool			CanChangeClassInStalemate( void );
 	bool			CanChangeTeam( int iCurrentTeam ) const;
 
-	virtual void	SetRoundOverlayDetails( void );	
+	void	SetRoundOverlayDetails( void ) override;	
 	virtual void	ShowRoundInfoPanel( CTFPlayer *pPlayer = NULL ); // NULL pPlayer means show the panel to everyone
 
-	virtual bool	TimerMayExpire( void );
+	bool	TimerMayExpire( void ) override;
 
 	virtual void	Activate();
 
-	virtual bool	AllowDamage( CBaseEntity *pVictim, const CTakeDamageInfo &info );
+	bool	AllowDamage( CBaseEntity *pVictim, const CTakeDamageInfo &info ) override;
 
 	void			SetTeamGoalString( int iTeam, const char *pszGoal );
 //=============================================================================
@@ -401,34 +401,34 @@ public:
 //=============================================================================
 
 	// Speaking, vcds, voice commands.
-	virtual void	InitCustomResponseRulesDicts();
-	virtual void	ShutdownCustomResponseRulesDicts();
+	void	InitCustomResponseRulesDicts() override;
+	void	ShutdownCustomResponseRulesDicts() override;
 
-	virtual bool	HasPassedMinRespawnTime( CBasePlayer *pPlayer );
-	virtual bool	ShouldRespawnQuickly( CBasePlayer *pPlayer );
+	bool	HasPassedMinRespawnTime( CBasePlayer *pPlayer ) override;
+	bool	ShouldRespawnQuickly( CBasePlayer *pPlayer ) override;
 
-	bool			ShouldScorePerRound( void );
+	bool			ShouldScorePerRound( void ) override;
 
-	virtual bool	IsValveMap( void );
-	virtual bool 	IsOfficialMap();
+	bool	IsValveMap( void ) override;
+	bool 	IsOfficialMap() override;
 
-	virtual void	PlayTrainCaptureAlert( CTeamControlPoint *pPoint, bool bFinalPointInMap );
+	void	PlayTrainCaptureAlert( CTeamControlPoint *pPoint, bool bFinalPointInMap ) override;
 
 	void			SetRequiredObserverTarget( CBaseEntity *pEnt ){ m_hRequiredObserverTarget = pEnt; }
 	EHANDLE			GetRequiredObserverTarget( void ){ return m_hRequiredObserverTarget.Get(); }
 
-	virtual void	GetTaggedConVarList( KeyValues *pCvarTagList );
+	void	GetTaggedConVarList( KeyValues *pCvarTagList ) override;
 
-	virtual bool	PointsMayAlwaysBeBlocked(){ return ( GetGameType() == TF_GAMETYPE_ESCORT ); }
+	bool	PointsMayAlwaysBeBlocked() override{ return ( GetGameType() == TF_GAMETYPE_ESCORT ); }
 
-	virtual void	PlaySpecialCapSounds( int iCappingTeam, CTeamControlPoint *pPoint );
+	void	PlaySpecialCapSounds( int iCappingTeam, CTeamControlPoint *pPoint ) override;
 
-	virtual CTacticalMissionManager *TacticalMissionManagerFactory( void );
+	CTacticalMissionManager *TacticalMissionManagerFactory( void ) override;
 
-	virtual bool	ShouldSwitchTeams( void );
-	virtual bool	ShouldScrambleTeams( void );
+	bool	ShouldSwitchTeams( void ) override;
+	bool	ShouldScrambleTeams( void ) override;
 
-	virtual void	ClientCommandKeyValues( edict_t *pEntity, KeyValues *pKeyValues );
+	void	ClientCommandKeyValues( edict_t *pEntity, KeyValues *pKeyValues ) override;
 
 	bool            CanBotChangeClass( CBasePlayer* pPlayer );
 	bool            CanBotChooseClass( CBasePlayer *pPlayer, int iClass );
@@ -454,9 +454,9 @@ public:
 	CObjectSentrygun *FindSentryGunWithMostKills( int team = TEAM_ANY ) const;
 
 	// Client connection/disconnection
-	virtual bool ClientConnected( edict_t *pEntity, const char *pszName, const char *pszAddress, char *reject, int maxrejectlen );
+	bool ClientConnected( edict_t *pEntity, const char *pszName, const char *pszAddress, char *reject, int maxrejectlen ) override;
 
-	virtual bool ShouldSkipAutoScramble( void ) OVERRIDE
+	bool ShouldSkipAutoScramble( void ) OVERRIDE
 	{
 		return IsPVEModeActive();
 	}
@@ -468,7 +468,7 @@ public:
 
 	void			SetCustomUpgradesFile( inputdata_t &inputdata );
 
-	virtual bool	ShouldWaitToStartRecording( void );
+	bool	ShouldWaitToStartRecording( void ) override;
 
 	void			SetGravityMultiplier( float flValue ){ m_flGravityMultiplier.Set( flValue ); }
 
@@ -477,7 +477,7 @@ public:
 
 	void			TeleportPlayersToTargetEntities( int iTeam, const char *pszEntTargetName, CUtlVector< CTFPlayer * > *pTeleportedPlayers );
 
-	virtual void LoadMapCycleFileIntoVector ( const char *pszMapCycleFile, CUtlVector<char *> &mapList ) OVERRIDE;
+	void LoadMapCycleFileIntoVector ( const char *pszMapCycleFile, CUtlVector<char *> &mapList ) OVERRIDE;
 
 	void			OnWorkshopMapUpdated( PublishedFileId_t nWorkshopID );
 
@@ -488,7 +488,7 @@ public:
 
 	void			CreateSoldierStatue();
 
-	virtual void	BroadcastSound( int iTeam, const char *sound, int iAdditionalSoundFlags = 0, CBasePlayer *pPlayer = NULL ) override;
+	void	BroadcastSound( int iTeam, const char *sound, int iAdditionalSoundFlags = 0, CBasePlayer *pPlayer = NULL ) override;
 
 	void			RegisterScriptFunctions() override;
 
@@ -496,29 +496,29 @@ public:
 
 protected:
 
-	virtual void LoadMapCycleFile( void ) OVERRIDE;
+	void LoadMapCycleFile( void ) OVERRIDE;
 	void TrackWorkshopMapsInMapCycle( void );
 
-	virtual const char* GetStalemateSong( int nTeam ) OVERRIDE;
-	virtual const char* WinSongName( int nTeam ) OVERRIDE;
-	virtual const char* LoseSongName( int nTeam ) OVERRIDE;
+	const char* GetStalemateSong( int nTeam ) OVERRIDE;
+	const char* WinSongName( int nTeam ) OVERRIDE;
+	const char* LoseSongName( int nTeam ) OVERRIDE;
 
-	virtual void	InitTeams( void );
+	void	InitTeams( void ) override;
 
-	virtual void	RoundRespawn( void );
-	virtual void	RespawnTeam( int iTeam );
+	void	RoundRespawn( void ) override;
+	void	RespawnTeam( int iTeam ) override;
 
-	virtual void	InternalHandleTeamWin( int iWinningTeam );
+	void	InternalHandleTeamWin( int iWinningTeam ) override;
 	
 	static int		PlayerRoundScoreSortFunc( const PlayerRoundScore_t *pRoundScore1, const PlayerRoundScore_t *pRoundScore2 );
 	static int		PlayerArenaRoundScoreSortFunc( const PlayerArenaRoundScore_t *pRoundScore1, const PlayerArenaRoundScore_t *pRoundScore2 );
 
-	virtual void FillOutTeamplayRoundWinEvent( IGameEvent *event );
+	void FillOutTeamplayRoundWinEvent( IGameEvent *event ) override;
 
-	virtual bool CanChangelevelBecauseOfTimeLimit( void );
-	virtual bool CanGoToStalemate( void );
+	bool CanChangelevelBecauseOfTimeLimit( void ) override;
+	bool CanGoToStalemate( void ) override;
 
-	virtual void RestoreActiveTimer( void );
+	void RestoreActiveTimer( void ) override;
 
 	void BroadcastDrawLine( CTFPlayer *pTFPlayer, KeyValues *pKeyValues );
 
@@ -527,41 +527,41 @@ protected:
 public:
 	// Bonus round handling
 #ifdef GAME_DLL
-	virtual bool	ShouldGoToBonusRound( void );
-	virtual void	SetupOnBonusStart( void );
-	virtual void	SetupOnBonusEnd( void );
-	virtual void	BonusStateThink( void );
+	bool	ShouldGoToBonusRound( void ) override;
+	void	SetupOnBonusStart( void ) override;
+	void	SetupOnBonusEnd( void ) override;
+	void	BonusStateThink( void ) override;
 	void			BonusStateAbort( void );
 	void			SetBonusItem( itemid_t iItemID );
 
 	// Between rounds handling
-	virtual void	BetweenRounds_Start( void );
-	virtual void	BetweenRounds_End( void );
-	virtual void	BetweenRounds_Think( void );
-	virtual void	PreRound_Start( void ) OVERRIDE;
-	virtual void	PreRound_End( void ) OVERRIDE;
+	void	BetweenRounds_Start( void ) override;
+	void	BetweenRounds_End( void ) override;
+	void	BetweenRounds_Think( void ) override;
+	void	PreRound_Start( void ) OVERRIDE;
+	void	PreRound_End( void ) OVERRIDE;
 #endif
 
 public:
 	// Return the value of this player towards capturing a point
-	virtual int		GetCaptureValueForPlayer( CBasePlayer *pPlayer );
+	int		GetCaptureValueForPlayer( CBasePlayer *pPlayer ) override;
 
 	// Collision and Damage rules.
-	virtual bool	ShouldCollide( int collisionGroup0, int collisionGroup1 );
+	bool	ShouldCollide( int collisionGroup0, int collisionGroup1 ) override;
 	
 	int GetTimeLeft( void );
 
 	// Get the view vectors for this mod.
-	virtual const CViewVectors *GetViewVectors() const;
+	const CViewVectors *GetViewVectors() const override;
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
-	virtual const char *GetGameTypeName( void );
-	virtual int GetGameType( void ){ return m_nGameType; }
+	const char *GetGameTypeName( void ) override;
+	int GetGameType( void ) override{ return m_nGameType; }
 
-	virtual void ClientSpawned( edict_t * pPlayer );
+	void ClientSpawned( edict_t * pPlayer ) override;
 
-	virtual void OnFileReceived( const char * fileName, unsigned int transferID );
+	void OnFileReceived( const char * fileName, unsigned int transferID ) override;
 
 	virtual bool FlagsMayBeCapped( void );
 
@@ -572,8 +572,8 @@ public:
 	int		GetStopWatchState( void ) { return m_nStopWatchState; }
 	
 	// Game Modes
-	virtual bool IsInArenaMode( void ) const OVERRIDE;
-	virtual bool IsInKothMode( void ) const OVERRIDE { return m_bPlayingKoth; }
+	bool IsInArenaMode( void ) const OVERRIDE;
+	bool IsInKothMode( void ) const OVERRIDE { return m_bPlayingKoth; }
 	bool IsInMedievalMode( void ) const { return m_bPlayingMedieval; }
 	bool IsHolidayMap( int nHoliday ) const { return m_nMapHolidayType == nHoliday; }
 	
@@ -623,7 +623,7 @@ public:
 // HPE_BEGIN:
 // [msmith]	Training Status. And HUD type.
 //=============================================================================
-	bool IsInTraining( void ){ return m_bIsInTraining; }
+	bool IsInTraining( void ) override{ return m_bIsInTraining; }
 	bool AllowTrainingAchievements() { return m_bAllowTrainingAchievements; }
 	void SetAllowTrainingAchievements( bool bAllow) { m_bAllowTrainingAchievements = bAllow; }
 	bool IsWaitingForTrainingContinue() { return m_bIsWaitingForTrainingContinue; }
@@ -635,7 +635,7 @@ public:
 	bool IsTrainingHUDVisible( void ) { return IsInTraining() && m_bIsTrainingHUDVisible; }
 	void SetTrainingHUDVisible( bool bVisible ) { m_bIsTrainingHUDVisible.Set( bVisible ); }
 
-	virtual bool	IsInItemTestingMode( void ) { return m_bIsInItemTestingMode; }
+	bool	IsInItemTestingMode( void ) override { return m_bIsInItemTestingMode; }
 	void			SetInItemTestingMode( bool bInTesting ) { m_bIsInItemTestingMode.Set( bInTesting ); }
 	int				ItemTesting_GetBotAnim( void ) { return m_iItemTesting_BotAnim; }
 	float			ItemTesting_GetBotAnimSpeed( void );
@@ -648,7 +648,7 @@ public:
 	bool IsPlayingSpecialDeliveryMode( void ) const { return m_bPlayingSpecialDeliveryMode; }
 	bool IsPlayingRobotDestructionMode( void ) const { return m_bPlayingRobotDestructionMode; }
 
-	virtual bool AllowThirdPersonCamera( void ) { return IsInMedievalMode(); }
+	bool AllowThirdPersonCamera( void ) override { return IsInMedievalMode(); }
 
 	// Bonus rounds
 	CBonusRoundLogic *GetBonusLogic( void ) { return m_hBonusLogic.Get(); }
@@ -665,7 +665,7 @@ public:
 
 	float GetGravityMultiplier(  void ){ return m_flGravityMultiplier; }
 
-	virtual bool IsConnectedUserInfoChangeAllowed( CBasePlayer *pPlayer );
+	bool IsConnectedUserInfoChangeAllowed( CBasePlayer *pPlayer ) override;
 
 	void SetPlayersInHell( bool bState ){ m_bHelltowerPlayersInHell.Set( bState ); } // used for Halloween 2013 state of the game (players in the underworld fighting)
 	bool ArePlayersInHell( void ) const { return m_bHelltowerPlayersInHell; }
@@ -721,8 +721,8 @@ public:
 
 	virtual ~CTFGameRules();
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	HandleOvertimeBegin();
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	HandleOvertimeBegin() override;
 
 	bool			ShouldShowTeamGoal( void );
 
@@ -734,18 +734,18 @@ public:
 
 	bool			UseSillyGibs( void );
 
-	virtual bool	AllowMapParticleEffect( const char *pszParticleEffect );
+	bool	AllowMapParticleEffect( const char *pszParticleEffect ) override;
 
-	virtual bool	AllowWeatherParticles( void );
+	bool	AllowWeatherParticles( void ) override;
 
-	virtual bool AllowMapVisionFilterShaders( void );
-	virtual const char* TranslateEffectForVisionFilter( const char *pchEffectType, const char *pchEffectName );
+	bool AllowMapVisionFilterShaders( void ) override;
+	const char* TranslateEffectForVisionFilter( const char *pchEffectType, const char *pchEffectName ) override;
 
-	virtual void	ModifySentChat( char *pBuf, int iBufSize );
+	void	ModifySentChat( char *pBuf, int iBufSize ) override;
 
-	virtual void	GetTeamGlowColor( int nTeam, float &r, float &g, float &b );
+	void	GetTeamGlowColor( int nTeam, float &r, float &g, float &b ) override;
 
-	virtual bool ShouldConfirmOnDisconnect() { return false; };
+	bool ShouldConfirmOnDisconnect() override { return false; };
 
 	bool ShouldShowPreRoundDoors() const;
 	bool RecievedBaseline() const { return m_bRecievedBaseline; }
@@ -756,19 +756,19 @@ public:
 	
 	virtual ~CTFGameRules();
 
-	virtual void LevelShutdown();
-	virtual bool ClientCommand( CBaseEntity *pEdict, const CCommand &args );
-	virtual void Think();
+	void LevelShutdown() override;
+	bool ClientCommand( CBaseEntity *pEdict, const CCommand &args ) override;
+	void Think() override;
 
 	void PeriodicHalloweenUpdate();
 
-	virtual bool SwitchToNextBestWeapon( CBaseCombatCharacter *pPlayer, CBaseCombatWeapon *pCurrentWeapon );
+	bool SwitchToNextBestWeapon( CBaseCombatCharacter *pPlayer, CBaseCombatWeapon *pCurrentWeapon ) override;
 
 	bool CheckWinLimit( bool bAllowEnd = true, int nAddValueWhenChecking = 0 ) OVERRIDE;
 	bool SetCtfWinningTeam();
 	bool CheckCapsPerRound();
-	virtual void CheckRespawnWaves();
-	virtual void PlayWinSong( int team ) OVERRIDE;
+	void CheckRespawnWaves() override;
+	void PlayWinSong( int team ) OVERRIDE;
 
 //=============================================================================
 // HPE_BEGIN:
@@ -779,48 +779,48 @@ public:
 // HPE_END
 //=============================================================================
 
-	virtual void SetWinningTeam( int team, int iWinReason, bool bForceMapReset = true, bool bSwitchTeams = false, bool bDontAddScore = false, bool bFinal = false ) OVERRIDE;
+	void SetWinningTeam( int team, int iWinReason, bool bForceMapReset = true, bool bSwitchTeams = false, bool bDontAddScore = false, bool bFinal = false ) OVERRIDE;
 
 	void CheckTauntAchievement( CTFPlayer *pAchiever, int nGibs, int *pTauntCamAchievements );
 
-	virtual bool FPlayerCanTakeDamage( CBasePlayer *pPlayer, CBaseEntity *pAttacker, const CTakeDamageInfo &info );
+	bool FPlayerCanTakeDamage( CBasePlayer *pPlayer, CBaseEntity *pAttacker, const CTakeDamageInfo &info ) override;
 
 	// Spawing rules.
-	CBaseEntity *GetPlayerSpawnSpot( CBasePlayer *pPlayer );
+	CBaseEntity *GetPlayerSpawnSpot( CBasePlayer *pPlayer ) override;
 	bool IsSpawnPointValid( CBaseEntity *pSpot, CBasePlayer *pPlayer, bool bIgnorePlayers, PlayerTeamSpawnMode_t nSpawndMode = PlayerTeamSpawnMode_Normal );
 
-	virtual int ItemShouldRespawn( CItem *pItem );
-	virtual float FlItemRespawnTime( CItem *pItem );
-	virtual Vector VecItemRespawnSpot( CItem *pItem );
-	virtual QAngle VecItemRespawnAngles( CItem *pItem );
+	int ItemShouldRespawn( CItem *pItem ) override;
+	float FlItemRespawnTime( CItem *pItem ) override;
+	Vector VecItemRespawnSpot( CItem *pItem ) override;
+	QAngle VecItemRespawnAngles( CItem *pItem ) override;
 
-	virtual const char *GetChatFormat( bool bTeamOnly, CBasePlayer *pPlayer );
-	void ClientSettingsChanged( CBasePlayer *pPlayer );
+	const char *GetChatFormat( bool bTeamOnly, CBasePlayer *pPlayer ) override;
+	void ClientSettingsChanged( CBasePlayer *pPlayer ) override;
 	void ChangePlayerName( CTFPlayer *pPlayer, const char *pszNewName );
 
-	virtual VoiceCommandMenuItem_t *VoiceCommand( CBaseMultiplayerPlayer *pPlayer, int iMenu, int iItem ); 
+	VoiceCommandMenuItem_t *VoiceCommand( CBaseMultiplayerPlayer *pPlayer, int iMenu, int iItem ) override; 
 
 	float GetPreMatchEndTime() const;	// Returns the time at which the prematch will be over.
-	void GoToIntermission( void );
+	void GoToIntermission( void ) override;
 
-	virtual int GetAutoAimMode()	{ return AUTOAIM_NONE; }
-	void SetSetup( bool bSetup );
+	int GetAutoAimMode() override	{ return AUTOAIM_NONE; }
+	void SetSetup( bool bSetup ) override;
 	void ManageStopwatchTimer( bool bInSetup );
-	virtual void HandleTeamScoreModify( int iTeam, int iScore);
+	void HandleTeamScoreModify( int iTeam, int iScore) override;
 
-	bool CanHaveAmmo( CBaseCombatCharacter *pPlayer, int iAmmoIndex );
+	bool CanHaveAmmo( CBaseCombatCharacter *pPlayer, int iAmmoIndex ) override;
 
-	virtual const char *GetGameDescription( void ){ return "Team Fortress"; }
+	const char *GetGameDescription( void ) override{ return "Team Fortress"; }
 
-	virtual void Status( void (*print) (PRINTF_FORMAT_STRING const char *fmt, ...) );
+	void Status( void (*print) (PRINTF_FORMAT_STRING const char *fmt, ...) ) override;
 
 	// Sets up g_pPlayerResource.
-	virtual void CreateStandardEntities();
+	void CreateStandardEntities() override;
 
-	virtual void PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &info );
-	virtual void DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &info );
+	void PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &info ) override;
+	void DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &info ) override;
 	virtual void DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &info, const char* eventName );
-	virtual CBasePlayer *GetDeathScorer( CBaseEntity *pKiller, CBaseEntity *pInflictor, CBaseEntity *pVictim );
+	CBasePlayer *GetDeathScorer( CBaseEntity *pKiller, CBaseEntity *pInflictor, CBaseEntity *pVictim ) override;
 
 	void CalcDominationAndRevenge( CTFPlayer *pAttacker, CBaseEntity *pWeapon, CTFPlayer *pVictim, bool bIsAssist, int *piDeathFlags );
 
@@ -828,9 +828,9 @@ public:
 	CBasePlayer *GetAssister( CBasePlayer *pVictim, CBasePlayer *pScorer, CBaseEntity *pInflictor );
 	CTFPlayer *GetRecentDamager( CTFPlayer *pVictim, int iDamager, float flMaxElapsed );
 
-	virtual void ClientDisconnected( edict_t *pClient );
+	void ClientDisconnected( edict_t *pClient ) override;
 
-	virtual void  RadiusDamage( const CTakeDamageInfo &info, const Vector &vecSrc, float flRadius, int iClassIgnore, CBaseEntity *pEntityIgnore );
+	void  RadiusDamage( const CTakeDamageInfo &info, const Vector &vecSrc, float flRadius, int iClassIgnore, CBaseEntity *pEntityIgnore ) override;
 	void	RadiusDamage( CTFRadiusDamageInfo &info );
 
 	bool ApplyOnDamageModifyRules( CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, bool bAllowDamage );
@@ -846,23 +846,23 @@ public:
 	};
 	float ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, DamageModifyExtras_t& outParams );
 
-	virtual float FlPlayerFallDamage( CBasePlayer *pPlayer );
+	float FlPlayerFallDamage( CBasePlayer *pPlayer ) override;
 
-	virtual bool  FlPlayerFallDeathDoesScreenFade( CBasePlayer *pl ) { return false; }
+	bool  FlPlayerFallDeathDoesScreenFade( CBasePlayer *pl ) override { return false; }
 
-	virtual bool UseSuicidePenalty() { return false; }
+	bool UseSuicidePenalty() override { return false; }
 
 	int		GetPreviousRoundWinners( void ) { return m_iPreviousRoundWinners; }
 
 	void	SendHudNotification( IRecipientFilter &filter, HudNotification_t iType, bool bForceShow = false  );
 	void	SendHudNotification( IRecipientFilter &filter, const char *pszText, const char *pszIcon, int iTeam = TEAM_UNASSIGNED );
-	void	StopWatchModeThink( void );
+	void	StopWatchModeThink( void ) override;
 
-	virtual		void RestartTournament( void );
+	void RestartTournament( void ) override;
 
 	bool	TFVoiceManager( CBasePlayer *pListener, CBasePlayer *pTalker );
 
-	void	OnNavMeshLoad( void );
+	void	OnNavMeshLoad( void ) override;
 	void	OnDispenserBuilt( CBaseEntity *dispenser );
 	void	OnDispenserDestroyed( CBaseEntity *dispenser );
 	void	OnPlayerSpawned( CTFPlayer *pPlayer );
@@ -871,7 +871,7 @@ public:
 	void		AddPlayerToQueue( CTFPlayer *pPlayer );
 	void		AddPlayerToQueueHead( CTFPlayer *pPlayer );
 	void		RemovePlayerFromQueue( CTFPlayer *pPlayer );
-	virtual bool BHavePlayers( void ) OVERRIDE;
+	bool BHavePlayers( void ) OVERRIDE;
 
 	void		Arena_RunTeamLogic( void );
 	void		Arena_ResetLosersScore( bool bResetAll );
@@ -891,14 +891,14 @@ public:
 	int		CalculateCurrencyAmount_ByType( CurrencyRewards_t nType );									// How much to give players for specific items and events, i.e. cash collection bonus, small packs
 	int		DistributeCurrencyAmount( int nAmount, CTFPlayer *pTFPlayer = NULL, bool bShared = true, bool bCountAsDropped = false, bool bIsBonus = false );	// Distributes nAmount to a specific player or team
 
-	virtual bool StopWatchShouldBeTimedWin( void ) OVERRIDE;
+	bool StopWatchShouldBeTimedWin( void ) OVERRIDE;
 
 public:
 	CTrainingModeLogic *GetTrainingModeLogic() { return m_hTrainingModeLogic; }
 	CTFHolidayEntity *GetHolidayLogic() const { return m_hHolidayLogic; }
 
 	void	HandleCTFCaptureBonus( int nTeam );
-	bool	TournamentModeCanEndWithTimelimit( void ){ return ( GetStopWatchTimer() == NULL ); }
+	bool	TournamentModeCanEndWithTimelimit( void ) override{ return ( GetStopWatchTimer() == NULL ); }
 
 	CTeamRoundTimer *GetKothTeamTimer( int iTeam )
 	{
@@ -940,7 +940,7 @@ public:
 	CHandle< CTeamTrainWatcher > GetPayloadToPush( int pushingTeam ) const;			// return the train watcher for the Payload cart the given team needs to push to win, or NULL if none currently exists
 	CHandle< CTeamTrainWatcher > GetPayloadToBlock( int blockingTeam ) const;		// return the train watcher for the Payload cart the given team needs to block from advancing, or NULL if none currently exists
 
-	virtual void ProcessVerboseLogOutput( void );
+	void ProcessVerboseLogOutput( void ) override;
 
 	void PushAllPlayersAway( const Vector& vFromThisPoint, float flRange, float flForce, int nTeam, CUtlVector< CTFPlayer* > *pPushedPlayers = NULL );
 
@@ -953,7 +953,7 @@ public:
 	int GetTeamAssignmentOverride( CTFPlayer *pTFPlayer, int iDesiredTeam, bool bAutoBalance = false );
 private:
 
-	int DefaultFOV( void ) { return 90; }
+	int DefaultFOV( void ) override { return 90; }
 
 	void StopWatchShouldBeTimedWin_Calculate( void );
 	
@@ -1121,7 +1121,7 @@ public:
 
 	float	GetCapturePointTime( void ) { return m_flCapturePointEnableTime; }
 
-	virtual bool ShouldDrawHeadLabels() override;
+	bool ShouldDrawHeadLabels() override;
 
 	enum HalloweenScenarioType
 	{
@@ -1370,7 +1370,7 @@ public:
 	void SetNextMvMPopfile ( const char * next );
 	const char * GetNextMvMPopfile ();
 
-	virtual void BalanceTeams( bool bRequireSwitcheesToBeDead );
+	void BalanceTeams( bool bRequireSwitcheesToBeDead ) override;
 #endif
 };
 
@@ -1415,13 +1415,13 @@ class CArenaLogic : public CPointEntity
 public:
 	DECLARE_DATADESC();
 
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
 
 	virtual void ArenaLogicThink( void );
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
 	COutputEvent	m_OnArenaRoundStart;
 	float			m_flTimeToEnableCapPoint;
@@ -1518,7 +1518,7 @@ class CMultipleEscort : public CPointEntity
 	DECLARE_CLASS( CMultipleEscort, CPointEntity );
 public:
 
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
@@ -1529,7 +1529,7 @@ class CMedievalLogic : public CPointEntity
 	DECLARE_CLASS( CMedievalLogic, CPointEntity );
 public:
 
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
@@ -1540,7 +1540,7 @@ class CHybridMap_CTF_CP : public CPointEntity
 	DECLARE_CLASS( CHybridMap_CTF_CP, CPointEntity );
 public:
 
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
@@ -1565,7 +1565,7 @@ public:
 	{
 	}
 
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
@@ -1576,7 +1576,7 @@ public:
 	void InputHalloweenSetUsingSpells( inputdata_t &inputdata );
 	void InputHalloweenTeleportToHell( inputdata_t &inputdata );
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void ResetWinner() { m_nWinningTeam = TF_TEAM_COUNT; }
 	int GetWinningTeam() const { return m_nWinningTeam; }
@@ -1607,7 +1607,7 @@ public:
 		m_hRedTimer = NULL;
 		m_hBlueTimer = NULL;
 	}
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
@@ -1646,13 +1646,13 @@ public:
 	
 		SetContextThink( &CCPTimerLogic::Think, gpGlobals->curtime + 0.15, CP_TIMER_THINK );
 	}
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
 
 	void InputRoundSpawn( inputdata_t &inputdata );
-	void Think( void );
+	void Think( void ) override;
 	bool TimerMayExpire( void );
 
 private:
@@ -1684,7 +1684,7 @@ public:
 #ifdef GAME_DLL
 	bool		InitBonusRound( void );
 	void		SetBonusItem( itemid_t iItemID );
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}

@@ -65,11 +65,11 @@ public:
 public:
 	
 	// don't cross transitions
-	virtual int		ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
-	virtual void	Activate();
-	virtual void	Precache();
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
-	virtual bool	KeyValue( const char *szKeyName, const char *szValue );
+	int		ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	void	Activate() override;
+	void	Precache() override;
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	void			PropagateForce(CBaseEntity *pActivator, CBaseEntity *pCaller, CBaseEntity *pFirstLink, float x, float y, float z);
 
@@ -79,9 +79,9 @@ public:
 	// Kill myself when I next come to rest
 	void			DieAtNextRest( void );
 
-	virtual int		UpdateTransmitState(void);
-	virtual void	SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
-	virtual void	SetParent( CBaseEntity *pParentEntity, int iAttachment );
+	int		UpdateTransmitState(void) override;
+	void	SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
+	void	SetParent( CBaseEntity *pParentEntity, int iAttachment ) override;
 
 // Input functions.
 public:
@@ -118,7 +118,7 @@ public:
 
 
 	// IPositionWatcher
-	virtual void NotifyPositionChanged( CBaseEntity *pEntity );
+	void NotifyPositionChanged( CBaseEntity *pEntity ) override;
 
 private:
 

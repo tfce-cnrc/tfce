@@ -32,14 +32,14 @@ public:
 // Overrides.
 public:
 
-	virtual void	Spawn();
-	virtual void	Activate();
+	void	Spawn() override;
+	void	Activate() override;
 
 
 // CFuncAreaPortalBase stuff.
 public:
 
-	virtual bool	UpdateVisibility( const Vector &vOrigin, float fovDistanceAdjustFactor, bool &bIsOpenOnClient );
+	bool	UpdateVisibility( const Vector &vOrigin, float fovDistanceAdjustFactor, bool &bIsOpenOnClient ) override;
 
 
 public:

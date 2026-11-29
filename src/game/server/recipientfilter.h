@@ -26,11 +26,11 @@ public:
 					CRecipientFilter();
 	virtual 		~CRecipientFilter();
 
-	virtual bool	IsReliable( void ) const;
-	virtual bool	IsInitMessage( void ) const;
+	bool	IsReliable( void ) const override;
+	bool	IsInitMessage( void ) const override;
 
-	virtual int		GetRecipientCount( void ) const;
-	virtual int		GetRecipientIndex( int slot ) const;
+	int		GetRecipientCount( void ) const override;
+	int		GetRecipientIndex( int slot ) const override;
 
 public:
 

@@ -37,22 +37,22 @@ public:
 	CTFWeaponBaseMelee();
 
 	// We say yes to this so the weapon system lets us switch to it.
-	virtual bool	HasPrimaryAmmo()								{ return true; }
-	virtual bool	CanBeSelected()									{ return true; }
-	virtual void	Precache();
-	virtual void	ItemPreFrame();
-	virtual void	ItemPostFrame();
-	virtual void	Spawn();
-	virtual void	PrimaryAttack();
-	virtual void	SecondaryAttack();
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual int		GetWeaponID( void ) const						{ return TF_WEAPON_NONE; }
+	bool	HasPrimaryAmmo() override								{ return true; }
+	bool	CanBeSelected() override									{ return true; }
+	void	Precache() override;
+	void	ItemPreFrame() override;
+	void	ItemPostFrame() override;
+	void	Spawn() override;
+	void	PrimaryAttack() override;
+	void	SecondaryAttack() override;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	int		GetWeaponID( void ) const override						{ return TF_WEAPON_NONE; }
 	virtual int		GetSwingRange( void );
-	virtual void	WeaponReset( void );
-	virtual bool	CanHolster( void ) const;
+	void	WeaponReset( void ) override;
+	bool	CanHolster( void ) const override;
 
-	virtual bool	CalcIsAttackCriticalHelper( void );
-	virtual bool	CalcIsAttackCriticalHelperNoCrits( void );
+	bool	CalcIsAttackCriticalHelper( void ) override;
+	bool	CalcIsAttackCriticalHelperNoCrits( void ) override;
 
 	virtual void	DoViewModelAnimation( void );
 
@@ -76,7 +76,7 @@ public:
 
 	bool			ConnectedHit( void ) { return m_bConnected; }
 
-	virtual char const		*GetShootSound( int iIndex ) const;
+	char const		*GetShootSound( int iIndex ) const override;
 
 protected:
 

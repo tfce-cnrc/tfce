@@ -28,10 +28,10 @@ class CMvMWaveLossPanel :  public vgui::EditablePanel
 public:
 	CMvMWaveLossPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	virtual void FireGameEvent( IGameEvent *event );
-	virtual void OnTick( void );
-	virtual void OnCommand( const char *command );
+	void OnTick( void ) override;
+	void OnCommand( const char *command ) override;
 
 	void ShowPanel();
 

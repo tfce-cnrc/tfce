@@ -43,9 +43,9 @@ public:
 	CFPSPanel( vgui::VPANEL parent );
 	virtual			~CFPSPanel( void );
 
-	virtual void	ApplySchemeSettings(vgui::IScheme *pScheme);
-	virtual void	Paint();
-	virtual void	OnTick( void );
+	void	ApplySchemeSettings(vgui::IScheme *pScheme) override;
+	void	Paint() override;
+	void	OnTick( void ) override;
 
 	virtual bool	ShouldDraw( void );
 
@@ -383,12 +383,12 @@ public:
 		fpsPanel = NULL;
 	}
 
-	void Create( vgui::VPANEL parent )
+	void Create( vgui::VPANEL parent ) override
 	{
 		fpsPanel = new CFPSPanel( parent );
 	}
 
-	void Destroy( void )
+	void Destroy( void ) override
 	{
 		if ( fpsPanel )
 		{

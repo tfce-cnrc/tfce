@@ -14,16 +14,16 @@ class CTFBotDestroyEnemySentry : public Action< CTFBot >
 public:
 	static bool IsPossible( CTFBot *me );			// return true if this Action has what it needs to perform right now
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
-	virtual QueryResultType ShouldHurry( const INextBot *me ) const;					// are we in a hurry?
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;					// is it time to retreat?
-	virtual QueryResultType	ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;	// should we attack "them"?
+	QueryResultType ShouldHurry( const INextBot *me ) const override;					// are we in a hurry?
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;					// is it time to retreat?
+	QueryResultType	ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;	// should we attack "them"?
 
-	virtual const char *GetName( void ) const	{ return "DestroyEnemySentry"; };
+	const char *GetName( void ) const override	{ return "DestroyEnemySentry"; };
 
 private:
 	PathFollower m_path;
@@ -53,15 +53,15 @@ public:
 	CTFBotUberAttackEnemySentry( CObjectSentrygun *sentryTarget );
 	virtual ~CTFBotUberAttackEnemySentry() { }
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
 
-	virtual QueryResultType ShouldHurry( const INextBot *me ) const;					// are we in a hurry?
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;					// is it time to retreat?
-	virtual QueryResultType	ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;	// should we attack "them"?
+	QueryResultType ShouldHurry( const INextBot *me ) const override;					// are we in a hurry?
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;					// is it time to retreat?
+	QueryResultType	ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;	// should we attack "them"?
 
-	virtual const char *GetName( void ) const	{ return "UberAttackEnemySentry"; };
+	const char *GetName( void ) const override	{ return "UberAttackEnemySentry"; };
 
 private:
 	bool m_wasIgnoringEnemies;

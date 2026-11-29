@@ -2518,7 +2518,7 @@ public:
 		m_collectionVector = collectionVector;
 	}
 
-	virtual bool operator() ( CNavArea *area, CNavArea *priorArea, float travelDistanceSoFar )
+	bool operator() ( CNavArea *area, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
 		// do any of the potential objects overlap this area?
 		FOR_EACH_VEC( m_potentialVector, it )
@@ -2537,7 +2537,7 @@ public:
 		return true;
 	}
 
-	virtual bool ShouldSearch( CNavArea *adjArea, CNavArea *currentArea, float travelDistanceSoFar )
+	bool ShouldSearch( CNavArea *adjArea, CNavArea *currentArea, float travelDistanceSoFar ) override
 	{
 		if ( adjArea->IsBlocked( m_me->GetTeamNumber() ) )
 		{
@@ -2983,7 +2983,7 @@ public:
 		m_vantageArea = NULL;
 	}
 
-	virtual bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar )
+	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
 		CTFNavArea *area = (CTFNavArea *)baseArea;
 

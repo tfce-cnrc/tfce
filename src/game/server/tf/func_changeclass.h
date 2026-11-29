@@ -23,18 +23,18 @@ public:
 
 	CChangeClassZone();
 
-	void	Spawn( void );
-	void	Precache( void );
-	void	Touch( CBaseEntity *pOther );
-	void	EndTouch( CBaseEntity *pOther );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Touch( CBaseEntity *pOther ) override;
+	void	EndTouch( CBaseEntity *pOther ) override;
 
 	bool	IsDisabled( void );
 	void	SetDisabled( bool bDisabled );
 
 	// Input handlers
-	void	InputEnable( inputdata_t &inputdata );
-	void	InputDisable( inputdata_t &inputdata );
-	void	InputToggle( inputdata_t &inputdata );
+	void	InputEnable( inputdata_t &inputdata ) override;
+	void	InputDisable( inputdata_t &inputdata ) override;
+	void	InputToggle( inputdata_t &inputdata ) override;
 
 private:
 	bool	m_bDisabled;

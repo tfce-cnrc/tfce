@@ -41,9 +41,9 @@ public:
 	void			ApplyChanges();
 	bool			HasBeenModified() const;
 
-	virtual void	ApplySettings( KeyValues *pResourceData ) OVERRIDE;
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	SetSelected( bool bState ) OVERRIDE;
+	void	ApplySettings( KeyValues *pResourceData ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	SetSelected( bool bState ) OVERRIDE;
 
 private:
 	CUtlString		m_strCvar;
@@ -75,8 +75,8 @@ public:
 	void			ApplyChanges();
 	bool			HasBeenModified() const;
 
-	virtual void	ApplySettings( KeyValues *pResourceData ) OVERRIDE;
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	ApplySettings( KeyValues *pResourceData ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
 
 protected:
 	MESSAGE_FUNC( OnMenuItemSelected, "MenuItemSelected" );
@@ -105,11 +105,11 @@ public:
 	void			ApplyChanges();
 	bool			HasBeenModified();
 
-	virtual void	ApplySettings( KeyValues *pResourceData ) OVERRIDE;
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	ApplySettings( KeyValues *pResourceData ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
 
 protected:
-	virtual void	FireActionSignal() OVERRIDE;
+	void	FireActionSignal() OVERRIDE;
 
 private:
 	CUtlString		m_strCvar;
@@ -139,9 +139,9 @@ class CTFOptionsTab : public vgui::PropertyPage
 public:
 	CTFOptionsTab( vgui::Panel *pParent, const char *pszName, const char *pszResFile );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
 
 	// The page was closed without keeping changes. Sliders write their cvar as
 	// soon as a drag ends, so their values from when the page opened are put

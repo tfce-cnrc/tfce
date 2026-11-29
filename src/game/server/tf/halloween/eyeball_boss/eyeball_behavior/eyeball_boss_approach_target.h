@@ -11,11 +11,11 @@
 class CEyeballBossApproachTarget : public Action< CEyeballBoss >
 {
 public:
-	virtual ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval );
-	virtual void OnEnd( CEyeballBoss *me, Action< CEyeballBoss > *nextAction );
+	ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval ) override;
+	void OnEnd( CEyeballBoss *me, Action< CEyeballBoss > *nextAction ) override;
 
-	virtual const char *GetName( void ) const	{ return "ApproachTarget"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "ApproachTarget"; }		// return name of this action
 
 private:
 	CountdownTimer m_lingerTimer;

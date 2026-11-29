@@ -408,7 +408,7 @@ public:
 	{
 	}
 
-	virtual void ApplySettings( KeyValues *pInResourceData )
+	void ApplySettings( KeyValues *pInResourceData ) override
 	{
 		BaseClass::ApplySettings( pInResourceData );
 
@@ -431,7 +431,7 @@ public:
 		return false;
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -460,7 +460,7 @@ public:
 		}
 	}
 
-	virtual void OnCommand( const char *pCommand )
+	void OnCommand( const char *pCommand ) override
 	{
 		if ( FStrEq( pCommand, "goprev" ) )
 		{
@@ -476,7 +476,7 @@ public:
 		}
 	}
 
-	virtual void OnKeyCodePressed( KeyCode nCode )
+	void OnKeyCodePressed( KeyCode nCode ) override
 	{
 		ButtonCode_t nButtonCode = GetBaseButtonCode( nCode );
 
@@ -579,7 +579,7 @@ public:
 	{
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -605,7 +605,7 @@ public:
 		}
 	}
 
-	virtual void OnCommand( const char *pCommand )
+	void OnCommand( const char *pCommand ) override
 	{
 		if ( FStrEq( pCommand, "goprev" ) )
 		{
@@ -621,7 +621,7 @@ public:
 		}
 	}
 
-	virtual void OnKeyCodePressed( KeyCode nCode )
+	void OnKeyCodePressed( KeyCode nCode ) override
 	{
 		ButtonCode_t nButtonCode = GetBaseButtonCode( nCode );
 
@@ -645,7 +645,7 @@ public:
 		}
 	}
 
-	void GoPrev()
+	void GoPrev() override
 	{
 		--m_iPage;
 
@@ -657,7 +657,7 @@ public:
 		InvalidateLayout( false, true );
 	}
 
-	void GoNext()
+	void GoNext() override
 	{
 		m_iPage = ( m_iPage + 1 ) % GetNumPages();
 
@@ -688,7 +688,7 @@ public:
 	{
 	}
 
-	virtual void ApplySettings( KeyValues *pInResourceData )
+	void ApplySettings( KeyValues *pInResourceData ) override
 	{
 		BaseClass::ApplySettings( pInResourceData );
 		
@@ -698,7 +698,7 @@ public:
 		m_strStartCommand = pInResourceData->GetString( "startcommand", NULL );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -725,7 +725,7 @@ public:
 		SetupButtonActionSignalTarget( this, "StartButton", m_strStartCommand.Get() );
 	}
 
-	virtual void PerformLayout( void )
+	void PerformLayout( void ) override
 	{
 		BaseClass::PerformLayout();
 
@@ -753,19 +753,19 @@ public:
 		SetProportional( true );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
 		LoadControlSettings( "resource/ui/training/modeselection/modeselection.res" );
 	}
 
-	virtual bool IsFirstPage() const
+	bool IsFirstPage() const override
 	{
 		return true;
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -805,7 +805,7 @@ public:
 		SetProportional( true );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -822,7 +822,7 @@ public:
 		m_pProgressLabel = dynamic_cast< CExLabel * >( FindChildByName( "ProgressLabel" ) );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -942,7 +942,7 @@ public:
 		}
 	}
 
-	virtual void ApplySettings( KeyValues *pInResourceData )
+	void ApplySettings( KeyValues *pInResourceData ) override
 	{
 		BaseClass::ApplySettings( pInResourceData );
 
@@ -961,14 +961,14 @@ public:
 		PRINT_KEY_VALUES( pInResourceData );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
 		LoadControlSettings( "resource/ui/training/basictraining/classselection.res" );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -1021,7 +1021,7 @@ public:
 		SetNavToRelay( g_pClassPanelNames[ 0 ] );
 	}
 
-	virtual bool ShouldShowGradient() const
+	bool ShouldShowGradient() const override
 	{
 		return true;
 	}
@@ -1053,7 +1053,7 @@ public:
 		SetProportional( true );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -1098,7 +1098,7 @@ public:
 		m_pStartTrainingButton = SetupButtonActionSignalTarget( this, "StartTrainingButton" );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -1134,12 +1134,12 @@ public:
 		}
 	}
 
-	virtual bool ShouldShowGradient() const
+	bool ShouldShowGradient() const override
 	{
 		return true;
 	}
 
-	virtual const char *GetGoCommand() const
+	const char *GetGoCommand() const override
 	{
 		if ( !m_pStartTrainingButton )
 			return NULL;
@@ -1199,7 +1199,7 @@ public:
 		SetProportional( true );
 	}
 
-	virtual void ApplySettings( KeyValues *pInResourceData )
+	void ApplySettings( KeyValues *pInResourceData ) override
 	{
 		BaseClass::ApplySettings( pInResourceData );
 
@@ -1221,7 +1221,7 @@ public:
 		PRINT_KEY_VALUES( pInResourceData );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -1243,7 +1243,7 @@ public:
 		SetDialogVariable( "curpage", fmtCurPageLabelText.Access() );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -1261,7 +1261,7 @@ public:
 		NavigateTo();
 	}
 
-	virtual int GetNumPages() const
+	int GetNumPages() const override
 	{
 		return NUM_PRACTICE_MODES;
 	}
@@ -1355,7 +1355,7 @@ public:
 		return GetSelectedMapInfo()->m_strName.Get();
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		LoadControlSettings( "resource/ui/training/offlinepractice/mapselection.res" );
 
@@ -1412,7 +1412,7 @@ public:
 		UpdateControlsFromSavedData( m_pDifficultyComboBox, pNumPlayersTextEntry );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -1430,7 +1430,7 @@ public:
 		NavigateTo();
 	}
 
-	virtual void OnKeyCodePressed( KeyCode nCode )
+	void OnKeyCodePressed( KeyCode nCode ) override
 	{
 		ButtonCode_t nButtonCode = GetBaseButtonCode( nCode );
 
@@ -1461,7 +1461,7 @@ public:
 		}
 	}
 	
-	virtual int GetNumPages() const
+	int GetNumPages() const override
 	{
 		return GetMapCount();
 	}
@@ -1524,7 +1524,7 @@ public:
 	}
 
 private:
-	virtual KeyValues *GetTitleFormatData() const
+	KeyValues *GetTitleFormatData() const override
 	{
 		KeyValues *pResult = new KeyValues( "data" );
 		if ( pResult )
@@ -1535,7 +1535,7 @@ private:
 		return pResult;
 	}
 
-	virtual void OnBackPressed()
+	void OnBackPressed() override
 	{
 		SaveSettings();
 	}
@@ -1766,22 +1766,22 @@ public:
 		ivgui()->RemoveTickSignal( GetVPanel() );
 	}
 
-	virtual void SetDialogVariable( const char *pVarName, const char *pValue )
+	void SetDialogVariable( const char *pVarName, const char *pValue ) override
 	{
 		m_pContainer->SetDialogVariable( pVarName, pValue );
 	}
 
-	virtual void SetDialogVariable( const char *pVarName, const wchar_t *pValue )
+	void SetDialogVariable( const char *pVarName, const wchar_t *pValue ) override
 	{
 		m_pContainer->SetDialogVariable( pVarName, pValue );
 	}
 
-	virtual void SetDialogVariable( const char *pVarName, int nValue )
+	void SetDialogVariable( const char *pVarName, int nValue ) override
 	{
 		m_pContainer->SetDialogVariable( pVarName, nValue );
 	}
 
-	virtual void SetDialogVariable( const char *pVarName, float flValue )
+	void SetDialogVariable( const char *pVarName, float flValue ) override
 	{
 		m_pContainer->SetDialogVariable( pVarName, flValue );
 	}
@@ -1810,12 +1810,12 @@ public:
 		TFModalStack()->PushModal( this );
 	}
 
-	virtual void OnThink()
+	void OnThink() override
 	{
 		BaseClass::OnThink();
 	}
 
-	virtual void OnCommand( const char *pCommand )
+	void OnCommand( const char *pCommand ) override
 	{
 		C_CTFGameStats::ImmediateWriteInterfaceEvent( "on_command(training)", pCommand );
 
@@ -1953,7 +1953,7 @@ public:
 		m_bContinue = false;
 	}
 
-	virtual void Think()
+	void Think() override
 	{
 		if ( !m_bStartTraining )
 			return;
@@ -2055,7 +2055,7 @@ public:
 		Close();
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 		
@@ -2074,7 +2074,7 @@ public:
 		m_pCurrentPagePanel = m_pModeSelectionPanel;
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -2111,7 +2111,7 @@ public:
 		}
 	}
 
-	virtual void OnKeyCodePressed( KeyCode code )
+	void OnKeyCodePressed( KeyCode code ) override
 	{
 		ButtonCode_t nButtonCode = GetBaseButtonCode( code );
 		if ( code == KEY_ESCAPE )

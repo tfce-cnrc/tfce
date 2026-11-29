@@ -22,58 +22,58 @@ class CServerTools : public IServerTools
 {
 public:
 	// Inherited from IServerTools
-	virtual IServerEntity *GetIServerEntity( IClientEntity *pClientEntity );
-	virtual bool GetPlayerPosition( Vector &org, QAngle &ang, IClientEntity *pClientPlayer = NULL );
-	virtual bool SnapPlayerToPosition( const Vector &org, const QAngle &ang, IClientEntity *pClientPlayer = NULL );
-	virtual int GetPlayerFOV( IClientEntity *pClientPlayer = NULL );
-	virtual bool SetPlayerFOV( int fov, IClientEntity *pClientPlayer = NULL );
-	virtual bool IsInNoClipMode( IClientEntity *pClientPlayer = NULL );
-	virtual CBaseEntity *FirstEntity( void );
-	virtual CBaseEntity *NextEntity( CBaseEntity *pEntity );
-	virtual CBaseEntity *FindEntityByHammerID( int iHammerID );
-	virtual bool GetKeyValue( CBaseEntity *pEntity, const char *szField, char *szValue, int iMaxLen );
-	virtual bool SetKeyValue( CBaseEntity *pEntity, const char *szField, const char *szValue );
-	virtual bool SetKeyValue( CBaseEntity *pEntity, const char *szField, float flValue );
-	virtual bool SetKeyValue( CBaseEntity *pEntity, const char *szField, const Vector &vecValue );
-	virtual CBaseEntity *CreateEntityByName( const char *szClassName );
-	virtual void DispatchSpawn( CBaseEntity *pEntity );
-	virtual void ReloadParticleDefintions( const char *pFileName, const void *pBufData, int nLen );
-	virtual void AddOriginToPVS( const Vector &org );
-	virtual void MoveEngineViewTo( const Vector &vPos, const QAngle &vAngles );
-	virtual bool DestroyEntityByHammerId( int iHammerID );
-	virtual CBaseEntity *GetBaseEntityByEntIndex( int iEntIndex );
-	virtual void RemoveEntity( CBaseEntity *pEntity );
-	virtual void RemoveEntityImmediate( CBaseEntity *pEntity );
-	virtual IEntityFactoryDictionary *GetEntityFactoryDictionary( void );
-	virtual void SetMoveType( CBaseEntity *pEntity, int val );
-	virtual void SetMoveType( CBaseEntity *pEntity, int val, int moveCollide );
-	virtual void ResetSequence( CBaseAnimating *pEntity, int nSequence );
-	virtual void ResetSequenceInfo( CBaseAnimating *pEntity );
-	virtual void ClearMultiDamage( void );
-	virtual void ApplyMultiDamage( void );
-	virtual void AddMultiDamage( const CTakeDamageInfo &pTakeDamageInfo, CBaseEntity *pEntity );
-	virtual void RadiusDamage( const CTakeDamageInfo &info, const Vector &vecSrc, float flRadius, int iClassIgnore, CBaseEntity *pEntityIgnore );
+	IServerEntity *GetIServerEntity( IClientEntity *pClientEntity ) override;
+	bool GetPlayerPosition( Vector &org, QAngle &ang, IClientEntity *pClientPlayer = NULL ) override;
+	bool SnapPlayerToPosition( const Vector &org, const QAngle &ang, IClientEntity *pClientPlayer = NULL ) override;
+	int GetPlayerFOV( IClientEntity *pClientPlayer = NULL ) override;
+	bool SetPlayerFOV( int fov, IClientEntity *pClientPlayer = NULL ) override;
+	bool IsInNoClipMode( IClientEntity *pClientPlayer = NULL ) override;
+	CBaseEntity *FirstEntity( void ) override;
+	CBaseEntity *NextEntity( CBaseEntity *pEntity ) override;
+	CBaseEntity *FindEntityByHammerID( int iHammerID ) override;
+	bool GetKeyValue( CBaseEntity *pEntity, const char *szField, char *szValue, int iMaxLen ) override;
+	bool SetKeyValue( CBaseEntity *pEntity, const char *szField, const char *szValue ) override;
+	bool SetKeyValue( CBaseEntity *pEntity, const char *szField, float flValue ) override;
+	bool SetKeyValue( CBaseEntity *pEntity, const char *szField, const Vector &vecValue ) override;
+	CBaseEntity *CreateEntityByName( const char *szClassName ) override;
+	void DispatchSpawn( CBaseEntity *pEntity ) override;
+	void ReloadParticleDefintions( const char *pFileName, const void *pBufData, int nLen ) override;
+	void AddOriginToPVS( const Vector &org ) override;
+	void MoveEngineViewTo( const Vector &vPos, const QAngle &vAngles ) override;
+	bool DestroyEntityByHammerId( int iHammerID ) override;
+	CBaseEntity *GetBaseEntityByEntIndex( int iEntIndex ) override;
+	void RemoveEntity( CBaseEntity *pEntity ) override;
+	void RemoveEntityImmediate( CBaseEntity *pEntity ) override;
+	IEntityFactoryDictionary *GetEntityFactoryDictionary( void ) override;
+	void SetMoveType( CBaseEntity *pEntity, int val ) override;
+	void SetMoveType( CBaseEntity *pEntity, int val, int moveCollide ) override;
+	void ResetSequence( CBaseAnimating *pEntity, int nSequence ) override;
+	void ResetSequenceInfo( CBaseAnimating *pEntity ) override;
+	void ClearMultiDamage( void ) override;
+	void ApplyMultiDamage( void ) override;
+	void AddMultiDamage( const CTakeDamageInfo &pTakeDamageInfo, CBaseEntity *pEntity ) override;
+	void RadiusDamage( const CTakeDamageInfo &info, const Vector &vecSrc, float flRadius, int iClassIgnore, CBaseEntity *pEntityIgnore ) override;
 
-	virtual ITempEntsSystem *GetTempEntsSystem( void );
-	virtual CBaseTempEntity *GetTempEntList( void );
-	virtual CGlobalEntityList *GetEntityList( void );
-	virtual bool IsEntityPtr( void *pTest );
-	virtual CBaseEntity *FindEntityByClassname( CBaseEntity *pStartEntity, const char *szName );
-	virtual CBaseEntity *FindEntityByName( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL, IEntityFindFilter *pFilter = NULL );
-	virtual CBaseEntity *FindEntityInSphere( CBaseEntity *pStartEntity, const Vector &vecCenter, float flRadius );
-	virtual CBaseEntity *FindEntityByTarget( CBaseEntity *pStartEntity, const char *szName );
-	virtual CBaseEntity *FindEntityByModel( CBaseEntity *pStartEntity, const char *szModelName );
-	virtual CBaseEntity *FindEntityByNameNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
-	virtual CBaseEntity *FindEntityByNameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
-	virtual CBaseEntity *FindEntityByClassnameNearest( const char *szName, const Vector &vecSrc, float flRadius );
-	virtual CBaseEntity *FindEntityByClassnameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius );
-	virtual CBaseEntity *FindEntityByClassnameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecMins, const Vector &vecMaxs );
-	virtual CBaseEntity *FindEntityGeneric( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
-	virtual CBaseEntity *FindEntityGenericWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
-	virtual CBaseEntity *FindEntityGenericNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
-	virtual CBaseEntity *FindEntityNearestFacing( const Vector &origin, const Vector &facing, float threshold );
-	virtual CBaseEntity *FindEntityClassNearestFacing( const Vector &origin, const Vector &facing, float threshold, char *classname );
-	virtual CBaseEntity *FindEntityProcedural( const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
+	ITempEntsSystem *GetTempEntsSystem( void ) override;
+	CBaseTempEntity *GetTempEntList( void ) override;
+	CGlobalEntityList *GetEntityList( void ) override;
+	bool IsEntityPtr( void *pTest ) override;
+	CBaseEntity *FindEntityByClassname( CBaseEntity *pStartEntity, const char *szName ) override;
+	CBaseEntity *FindEntityByName( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL, IEntityFindFilter *pFilter = NULL ) override;
+	CBaseEntity *FindEntityInSphere( CBaseEntity *pStartEntity, const Vector &vecCenter, float flRadius ) override;
+	CBaseEntity *FindEntityByTarget( CBaseEntity *pStartEntity, const char *szName ) override;
+	CBaseEntity *FindEntityByModel( CBaseEntity *pStartEntity, const char *szModelName ) override;
+	CBaseEntity *FindEntityByNameNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
+	CBaseEntity *FindEntityByNameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
+	CBaseEntity *FindEntityByClassnameNearest( const char *szName, const Vector &vecSrc, float flRadius ) override;
+	CBaseEntity *FindEntityByClassnameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius ) override;
+	CBaseEntity *FindEntityByClassnameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecMins, const Vector &vecMaxs ) override;
+	CBaseEntity *FindEntityGeneric( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
+	CBaseEntity *FindEntityGenericWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
+	CBaseEntity *FindEntityGenericNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
+	CBaseEntity *FindEntityNearestFacing( const Vector &origin, const Vector &facing, float threshold ) override;
+	CBaseEntity *FindEntityClassNearestFacing( const Vector &origin, const Vector &facing, float threshold, char *classname ) override;
+	CBaseEntity *FindEntityProcedural( const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
 };
 
 
@@ -454,14 +454,14 @@ class CServerChoreoTools : public IServerChoreoTools
 {
 public:
 	// Iterates through ALL entities (separate list for client vs. server)
-	virtual EntitySearchResult	NextChoreoEntity( EntitySearchResult currentEnt )
+	EntitySearchResult	NextChoreoEntity( EntitySearchResult currentEnt ) override
 	{
 		CBaseEntity *ent = reinterpret_cast< CBaseEntity* >( currentEnt );
 		ent = gEntList.FindEntityByClassname( ent, "logic_choreographed_scene" );
 		return reinterpret_cast< EntitySearchResult >( ent );
 	}
 
-	virtual const char			*GetSceneFile( EntitySearchResult sr )
+	const char			*GetSceneFile( EntitySearchResult sr ) override
 	{
 		CBaseEntity *ent = reinterpret_cast< CBaseEntity* >( sr );
 		if ( !sr )
@@ -474,7 +474,7 @@ public:
 	}
 
 	// For interactive editing
-	virtual int	GetEntIndex( EntitySearchResult sr )
+	int	GetEntIndex( EntitySearchResult sr ) override
 	{
 		CBaseEntity *ent = reinterpret_cast< CBaseEntity* >( sr );
 		if ( !ent )
@@ -483,7 +483,7 @@ public:
 		return ent->entindex();
 	}
 
-	virtual void ReloadSceneFromDisk( int entindex )
+	void ReloadSceneFromDisk( int entindex ) override
 	{
 		CBaseEntity *ent = CBaseEntity::Instance( entindex );
 		if ( !ent )

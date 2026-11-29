@@ -33,7 +33,7 @@ public:
 	CVoicePanel( );
 	~CVoicePanel();
 
-	virtual void Paint( void );
+	void Paint( void ) override;
 	virtual void setImage( BitmapImage *pImage );
 
 private:

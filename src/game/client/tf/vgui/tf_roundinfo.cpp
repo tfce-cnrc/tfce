@@ -91,11 +91,11 @@ public:
 
 	void Update( const char *szMapName );
 
-	virtual void Paint();
+	void Paint() override;
 
 	void SetState( int iPrevState, int iCurrentState, int iNextBattles );
 
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 
 	void DrawTeamIcon( int x, int y, bool bBlueTeam, float flBloat = 1.0f );
 	void DrawCapArrows( int x0, int y0, int x1, int y1 );

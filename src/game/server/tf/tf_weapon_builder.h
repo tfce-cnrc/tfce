@@ -27,21 +27,21 @@ public:
 
 	DECLARE_SERVERCLASS();
 
-	virtual void	SetSubType( int iSubType );
+	void	SetSubType( int iSubType ) override;
 	virtual void	SetObjectMode( int iMode ) { m_iObjectMode = iMode; }
-	virtual void	Precache( void );
-	virtual bool	CanDeploy( void );
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
-	virtual void	ItemPostFrame( void );
-	virtual void	PrimaryAttack( void );
-	virtual void	SecondaryAttack( void );
-	virtual void	WeaponIdle( void );
-	virtual bool	Deploy( void );	
-	virtual Activity GetDrawActivity( void );
-	virtual const char *GetViewModel( int iViewModel ) const;
-	virtual const char *GetWorldModel( void ) const;
+	void	Precache( void ) override;
+	bool	CanDeploy( void ) override;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	void	ItemPostFrame( void ) override;
+	void	PrimaryAttack( void ) override;
+	void	SecondaryAttack( void ) override;
+	void	WeaponIdle( void ) override;
+	bool	Deploy( void ) override;	
+	Activity GetDrawActivity( void ) override;
+	const char *GetViewModel( int iViewModel ) const override;
+	const char *GetWorldModel( void ) const override;
 
-	virtual bool	AllowsAutoSwitchTo( void ) const;
+	bool	AllowsAutoSwitchTo( void ) const override;
 
 	virtual int		GetType( void ) { return m_iObjectType; }
 
@@ -71,19 +71,19 @@ public:
 	int		GetWheatleyIdleWait();
 
 	// Selection
-	bool	HasAmmo( void );
-	int		GetSlot( void ) const;
-	int		GetPosition( void ) const;
-	const char *GetPrintName( void ) const;
+	bool	HasAmmo( void ) override;
+	int		GetSlot( void ) const override;
+	int		GetPosition( void ) const override;
+	const char *GetPrintName( void ) const override;
 	bool	CanBuildObjectType( int iObjectType );
 	void	SetObjectTypeAsBuildable( int iObjectType );
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_BUILDER; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_BUILDER; }
 
-	virtual void	WeaponReset( void );
+	void	WeaponReset( void ) override;
 
-	virtual float	InternalGetEffectBarRechargeTime( void ) { return 15.0; }
-	virtual int		GetEffectBarAmmo( void ) { return TF_AMMO_GRENADES2; }
+	float	InternalGetEffectBarRechargeTime( void ) override { return 15.0; }
+	int		GetEffectBarAmmo( void ) override { return TF_AMMO_GRENADES2; }
 
 public:
 	CNetworkVar( int, m_iBuildState );
@@ -143,17 +143,17 @@ public:
 
 	CTFWeaponSapper();
 
-	virtual void		ItemPostFrame( void );
+	void		ItemPostFrame( void ) override;
 
 	// ITFChargeUpWeapon
-	virtual bool CanCharge( void )				{ return GetChargeMaxTime() > 0; }
-	virtual float GetChargeBeginTime( void )	{ return m_flChargeBeginTime; }
-	virtual float GetChargeMaxTime( void )		{ float flChargeTime = 0; CALL_ATTRIB_HOOK_FLOAT( flChargeTime, sapper_deploy_time ); return flChargeTime; };
+	bool CanCharge( void ) override				{ return GetChargeMaxTime() > 0; }
+	float GetChargeBeginTime( void ) override	{ return m_flChargeBeginTime; }
+	float GetChargeMaxTime( void ) override		{ float flChargeTime = 0; CALL_ATTRIB_HOOK_FLOAT( flChargeTime, sapper_deploy_time ); return flChargeTime; };
 
-	virtual const char *GetViewModel( int iViewModel ) const;
-	virtual const char *GetWorldModel( void ) const;
+	const char *GetViewModel( int iViewModel ) const override;
+	const char *GetWorldModel( void ) const override;
 
-	virtual Activity TranslateViewmodelHandActivity( Activity actBase );
+	Activity TranslateViewmodelHandActivity( Activity actBase ) override;
 
 private:
 	//float	m_flChargeBeginTime;

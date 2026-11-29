@@ -25,7 +25,7 @@ class CReplayScreenshotSlideshowPanel : public CSlideshowPanel
 public:
 	CReplayScreenshotSlideshowPanel( Panel *pParent, const char *pName, ReplayHandle_t hReplay );
 
-	virtual void PerformLayout();
+	void PerformLayout() override;
 
 private:
 	ReplayHandle_t		m_hReplay;
@@ -46,13 +46,13 @@ public:
 	CReplayBrowserThumbnail( Panel *pParent, const char *pName, QueryableReplayItemHandle_t hReplayItem, IReplayItemManager *pReplayItemManager );
 	~CReplayBrowserThumbnail();
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
-	virtual void OnMousePressed( MouseCode code );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
+	void OnMousePressed( MouseCode code ) override;
 
-	virtual void OnTick();
+	void OnTick() override;
 
-	virtual void OnCommand( const char *pCommand );
+	void OnCommand( const char *pCommand ) override;
 
 	void UpdateTitleText();
 
@@ -105,8 +105,8 @@ public:
 	int GetNumReplayItems() const { return m_vecThumbnails.Count(); }
 	int GetNumVisibleReplayItems() const;
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	CReplayBrowserThumbnail *FindThumbnail( const IQueryableReplayItem *pReplay );
 
@@ -134,15 +134,15 @@ public:
 
 	void			CleanupUIForReplayItem( ReplayItemHandle_t hReplayItem );
 
-	virtual void	PerformLayout();
-	virtual void	ApplySchemeSettings( IScheme *pScheme );
+	void	PerformLayout() override;
+	void	ApplySchemeSettings( IScheme *pScheme ) override;
 
 	void			RemoveEmptyRows();
 	void			RemoveAll();
 
 	void			OnUpdated();
 
-	void			OnCommand( const char *pCommand );
+	void			OnCommand( const char *pCommand ) override;
 
 	CReplayBrowserThumbnailRow *FindReplayItemThumbnailRow( const IQueryableReplayItem *pReplayItem );
 
@@ -192,14 +192,14 @@ class CReplayThumbnailCollection : public CBaseThumbnailCollection
 public:
 	CReplayThumbnailCollection( CReplayListPanel *pParent, const char *pName, IReplayItemManager *pReplayItemManager );
 
-	virtual bool	IsMovieCollection() const;
+	bool	IsMovieCollection() const override;
 
-	virtual void	PerformLayout();
-	virtual void	ApplySchemeSettings( IScheme *pScheme );
+	void	PerformLayout() override;
+	void	ApplySchemeSettings( IScheme *pScheme ) override;
 
-	virtual void	LayoutUpperPanels( int nStartY, int nBgWidth );
-	virtual void	LayoutBackgroundPanel( int nWide, int nTall );
-	virtual Panel	*GetLowestPanel( int &nVerticalBuffer );
+	void	LayoutUpperPanels( int nStartY, int nBgWidth ) override;
+	void	LayoutBackgroundPanel( int nWide, int nTall ) override;
+	Panel	*GetLowestPanel( int &nVerticalBuffer ) override;
 
 	Panel			*m_pLinePanel;
 	CExLabel		*m_pWarningLabel;
@@ -221,15 +221,15 @@ public:
 								     bool bShowSavedMoviesLabel );
 
 	bool			DoesDateMatch( int nDay, int nMonth, int nYear );
-	virtual bool	IsMovieCollection() const;
+	bool	IsMovieCollection() const override;
 
 private:
 	void			Init( int nDay, int nMonth, int nYear, bool bShowSavedMoviesLabel );
-	virtual void	PerformLayout();
-	virtual void	ApplySchemeSettings( IScheme *pScheme );
+	void	PerformLayout() override;
+	void	ApplySchemeSettings( IScheme *pScheme ) override;
 
-	Panel			*GetLowestPanel( int &nVerticalBuffer );
-	void			LayoutUpperPanels( int nStartY, int nBgWidth );
+	Panel			*GetLowestPanel( int &nVerticalBuffer ) override;
+	void			LayoutUpperPanels( int nStartY, int nBgWidth ) override;
 
 	int				m_nDay, m_nMonth, m_nYear;
 	CExLabel		*m_pDateLabel;

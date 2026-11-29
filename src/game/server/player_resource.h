@@ -20,12 +20,12 @@ public:
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 	virtual void Init( int iIndex );
-	virtual	int	 ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
+	int	 ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
 	virtual void ResourceThink( void );
 	virtual void UpdatePlayerData( void );
-	virtual int  UpdateTransmitState( void );
+	int  UpdateTransmitState( void ) override;
 	virtual int  GetTeam( int iIndex );
 
 protected:

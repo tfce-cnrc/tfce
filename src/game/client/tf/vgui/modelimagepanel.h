@@ -23,12 +23,12 @@ public:
 	CModelImagePanel( vgui::Panel *pParent, const char *pName );
 	virtual ~CModelImagePanel();
 
-	virtual void PerformLayout() OVERRIDE;
-	virtual void Paint() OVERRIDE;
-	virtual void OnSizeChanged( int wide, int tall ) OVERRIDE;
+	void PerformLayout() OVERRIDE;
+	void Paint() OVERRIDE;
+	void OnSizeChanged( int wide, int tall ) OVERRIDE;
 
-	virtual void SetMDL( MDLHandle_t handle, void *pProxyData = NULL ) OVERRIDE;
-	virtual void SetMDL( const char *pMDLName, void *pProxyData = NULL ) OVERRIDE;
+	void SetMDL( MDLHandle_t handle, void *pProxyData = NULL ) OVERRIDE;
+	void SetMDL( const char *pMDLName, void *pProxyData = NULL ) OVERRIDE;
 	void SetMDLBody( unsigned int nBody );
 	void SetMDLSkin( int nSkin );
 

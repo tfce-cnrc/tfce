@@ -283,10 +283,10 @@ IClientMode *g_pClientMode = NULL;
 class CTFModeManager : public IVModeManager
 {
 public:
-	virtual void	Init();
-	virtual void	SwitchMode( bool commander, bool force ) {}
-	virtual void	LevelInit( const char *newmap );
-	virtual void	LevelShutdown( void );
+	void	Init() override;
+	void	SwitchMode( bool commander, bool force ) override {}
+	void	LevelInit( const char *newmap ) override;
+	void	LevelShutdown( void ) override;
 	virtual void	ActivateMouse( bool isactive ) {}
 };
 

@@ -36,15 +36,15 @@ public:
 
 	CObjectSapper();
 
-	virtual void	Spawn();
-	virtual void	Precache();
+	void	Spawn() override;
+	void	Precache() override;
 	void			Precache( const char *pchBaseModel );
-	virtual bool	IsHostileUpgrade( void ) { return true; }
-	virtual void	FinishedBuilding( void );
-	virtual void	SetupAttachedVersion( void );
-	virtual void	DetachObjectFromObject( void );
-	virtual void	UpdateOnRemove( void );
-	virtual void	OnGoActive( void );
+	bool	IsHostileUpgrade( void ) override { return true; }
+	void	FinishedBuilding( void ) override;
+	void	SetupAttachedVersion( void ) override;
+	void	DetachObjectFromObject( void ) override;
+	void	UpdateOnRemove( void ) override;
+	void	OnGoActive( void ) override;
 	bool			IsParentValid( void );
 
 	const char*		GetSapperModelName( SapperModel_t nModel, const char *pchModelName = NULL );
@@ -52,14 +52,14 @@ public:
 
 	virtual void	SapperThink( void );
 
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
-	virtual void	Killed( const CTakeDamageInfo &info );
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
+	void	Killed( const CTakeDamageInfo &info ) override;
 
 	// Enemy Spies (the sapper's own team) can shoot sappers
 	void			TakeSpyWeaponDamage( const CTakeDamageInfo &info, float flDamage );
-	virtual bool	CanBeDamagedByTeammate( const CTakeDamageInfo &info ) OVERRIDE { return m_bTakingSpyWeaponDamage; }
+	bool	CanBeDamagedByTeammate( const CTakeDamageInfo &info ) OVERRIDE { return m_bTakingSpyWeaponDamage; }
 
-	virtual int		GetBaseHealth( void );
+	int		GetBaseHealth( void ) override;
 
 	void			ApplyRoboSapper( CTFPlayer *pTarget, float flDuration, int nRadius = 200 );
 	bool			ApplyRoboSapperEffects( CTFPlayer *pTarget, float flDuration );

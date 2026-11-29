@@ -23,9 +23,9 @@ class CEnvLaser : public CBeam
 {
 	DECLARE_CLASS( CEnvLaser, CBeam );
 public:
-	void	Spawn( void );
-	void	Precache( void );
-	bool	KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	void	TurnOn( void );
 	void	TurnOff( void );

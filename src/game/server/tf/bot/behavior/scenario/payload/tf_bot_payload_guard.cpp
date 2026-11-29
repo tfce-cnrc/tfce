@@ -225,7 +225,7 @@ public:
 		m_cart = cart;
 	}
 
-	virtual bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar )
+	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
 		CTFNavArea *area = (CTFNavArea *)baseArea;
 

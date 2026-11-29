@@ -51,28 +51,28 @@ public:
 
 	// Is the trail in the skybox?
 	bool IsInSkybox() const;
-	void Spawn( void );
-	void Precache( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
 	void SetTransmit( bool bTransmit = true ) { m_bDrawForMoveParent = bTransmit; }
 
 #if defined( CLIENT_DLL ) 
 	// Client only code
-	virtual int DrawModel( int flags );
-	virtual const Vector &GetRenderOrigin( void );
-	virtual const QAngle &GetRenderAngles( void );
+	int DrawModel( int flags ) override;
+	const Vector &GetRenderOrigin( void ) override;
+	const QAngle &GetRenderAngles( void ) override;
 
 	// On data update
-	virtual void OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void OnDataChanged( DataUpdateType_t updateType );
-	virtual void GetRenderBounds( Vector& mins, Vector& maxs );
-	virtual void ClientThink();
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	void GetRenderBounds( Vector& mins, Vector& maxs ) override;
+	void ClientThink() override;
 
-	virtual bool ValidateEntityAttachedToPlayer( bool &bShouldRetry );
+	bool ValidateEntityAttachedToPlayer( bool &bShouldRetry ) override;
 
 #else
 	// Server only code
 
-	virtual int ShouldTransmit( const CCheckTransmitInfo *pInfo );
+	int ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
 	static CSpriteTrail *SpriteTrailCreate( const char *pSpriteName, const Vector &origin, bool animate );
 
 #endif

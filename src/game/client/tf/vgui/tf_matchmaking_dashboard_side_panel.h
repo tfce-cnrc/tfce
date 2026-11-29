@@ -27,8 +27,8 @@ class CMatchMakingDashboardSidePanel : public vgui::EditablePanel
 public:
 	CMatchMakingDashboardSidePanel( Panel *parent, const char *panelName, const char* pszResFile, EStackSide_t eSide );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void OnCommand( const char *command ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void OnCommand( const char *command ) OVERRIDE;
 
 	virtual void SetAsActive( bool bActive );
 	EStackSide_t GetSide() const { return m_eSide; }

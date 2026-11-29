@@ -119,18 +119,18 @@ public:
 
 public:
 
-	virtual void		Spawn( void );
-	virtual void		Precache();
+	void		Spawn( void ) override;
+	void		Precache() override;
 
-	virtual int			Restore( IRestore &restore );
+	int			Restore( IRestore &restore ) override;
 
 	virtual const impactdamagetable_t	&GetPhysicsImpactDamageTable( void );
 
-	int					TakeHealth( float flHealth, int bitsDamageType );
+	int					TakeHealth( float flHealth, int bitsDamageType ) override;
 	void				CauseDeath( const CTakeDamageInfo &info );
 
-	virtual	bool		FVisible ( CBaseEntity *pEntity, int traceMask = MASK_BLOCKLOS, CBaseEntity **ppBlocker = NULL ); // true iff the parameter can be seen by me.
-	virtual bool		FVisible( const Vector &vecTarget, int traceMask = MASK_BLOCKLOS, CBaseEntity **ppBlocker = NULL )	{ return BaseClass::FVisible( vecTarget, traceMask, ppBlocker ); }
+	bool		FVisible ( CBaseEntity *pEntity, int traceMask = MASK_BLOCKLOS, CBaseEntity **ppBlocker = NULL ) override; // true iff the parameter can be seen by me.
+	bool		FVisible( const Vector &vecTarget, int traceMask = MASK_BLOCKLOS, CBaseEntity **ppBlocker = NULL ) override	{ return BaseClass::FVisible( vecTarget, traceMask, ppBlocker ); }
 	static void			ResetVisibilityCache( CBaseCombatCharacter *pBCC = NULL );
 
 	virtual bool		FInViewCone( CBaseEntity *pEntity );
@@ -154,7 +154,7 @@ public:
 	virtual Vector		EyeDirection2D( void ) 	{ return HeadDirection2D( );  }; // No eye motion so just return head dir
 	virtual Vector		EyeDirection3D( void ) 	{ return HeadDirection3D( );  }; // No eye motion so just return head dir
 
-	virtual void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
+	void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
 
 	// -----------------------
 	// Fog
@@ -239,7 +239,7 @@ public:
 	// Damage
 	// -----------------------
 	// Don't override this for characters, override the per-life-state versions below
-	virtual int				OnTakeDamage( const CTakeDamageInfo &info );
+	int				OnTakeDamage( const CTakeDamageInfo &info ) override;
 
 	// Override these to control how your character takes damage in different states
 	virtual int				OnTakeDamage_Alive( const CTakeDamageInfo &info );
@@ -259,7 +259,7 @@ public:
 		// utility function to calc damage force
 	Vector					CalcDamageForceVector( const CTakeDamageInfo &info );
 
-	virtual int				BloodColor();
+	int				BloodColor() override;
 	virtual Activity		GetDeathActivity( void );
 
 	virtual bool			CorpseGib( const CTakeDamageInfo &info );
@@ -272,7 +272,7 @@ public:
 	int	  GetDamageCount( void ) { return m_iDamageCount; }	// # of times NPC has been damaged.  used for tracking 1-shot kills.
 
 	// Character killed (only fired once)
-	virtual void			Event_Killed( const CTakeDamageInfo &info );
+	void			Event_Killed( const CTakeDamageInfo &info ) override;
 
 	// Killed a character
 	void InputKilledNPC( inputdata_t &inputdata );
@@ -298,11 +298,11 @@ public:
 	virtual CBaseEntity		*CheckTraceHullAttack( float flDist, const Vector &mins, const Vector &maxs, int iDamage, int iDmgType, float forceScale = 1.0f, bool bDamageAnyNPC = false );
 	virtual CBaseEntity		*CheckTraceHullAttack( const Vector &vStart, const Vector &vEnd, const Vector &mins, const Vector &maxs, int iDamage, int iDmgType, float flForceScale = 1.0f, bool bDamageAnyNPC = false );
 
-	virtual CBaseCombatCharacter *MyCombatCharacterPointer( void ) { return this; }
+	CBaseCombatCharacter *MyCombatCharacterPointer( void ) override { return this; }
 
 	// VPHYSICS
-	virtual void			VPhysicsShadowCollision( int index, gamevcollisionevent_t *pEvent );
-	virtual void			VPhysicsUpdate( IPhysicsObject *pPhysics );
+	void			VPhysicsShadowCollision( int index, gamevcollisionevent_t *pEvent ) override;
+	void			VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
 	float					CalculatePhysicsStressDamage( vphysics_objectstress_t *pStressOut, IPhysicsObject *pPhysics );
 	void					ApplyStressDamage( IPhysicsObject *pPhysics, bool bRequireLargeObject );
 
@@ -310,12 +310,12 @@ public:
 
 	void SetImpactEnergyScale( float fScale ) { m_impactEnergyScale = fScale; }
 
-	virtual void			UpdateOnRemove( void );
+	void			UpdateOnRemove( void ) override;
 
 	virtual Disposition_t	IRelationType( CBaseEntity *pTarget );
 	virtual int				IRelationPriority( CBaseEntity *pTarget );
 
-	virtual void			SetLightingOriginRelative( CBaseEntity *pLightingOrigin );
+	void			SetLightingOriginRelative( CBaseEntity *pLightingOrigin ) override;
 
 protected:
 	Relationship_t			*FindEntityRelationship( CBaseEntity *pTarget );
@@ -352,7 +352,7 @@ public:
 	virtual bool		RemoveEntityRelationship( CBaseEntity *pEntity );
 	virtual void		AddClassRelationship( Class_T nClass, Disposition_t nDisposition, int nPriority );
 
-	virtual void		ChangeTeam( int iTeamNum ) OVERRIDE;
+	void		ChangeTeam( int iTeamNum ) OVERRIDE;
 
 	// Nav hull type
 	Hull_t	GetHullType() const				{ return m_eHull; }
@@ -536,7 +536,7 @@ public:
 	{
 	}
 	
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 
 public:
 	const IHandleEntity *m_pPassEnt;

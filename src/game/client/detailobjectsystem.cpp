@@ -125,64 +125,64 @@ public:
 	// IClientUnknown overrides.
 public:
 
-	virtual IClientUnknown*		GetIClientUnknown()		{ return this; }
-	virtual ICollideable*		GetCollideable()		{ return 0; }		// Static props DO implement this.
-	virtual IClientNetworkable*	GetClientNetworkable()	{ return 0; }
-	virtual IClientRenderable*	GetClientRenderable()	{ return this; }
-	virtual IClientEntity*		GetIClientEntity()		{ return 0; }
-	virtual C_BaseEntity*		GetBaseEntity()			{ return 0; }
-	virtual IClientThinkable*	GetClientThinkable()	{ return 0; }
+	IClientUnknown*		GetIClientUnknown() override		{ return this; }
+	ICollideable*		GetCollideable() override		{ return 0; }		// Static props DO implement this.
+	IClientNetworkable*	GetClientNetworkable() override	{ return 0; }
+	IClientRenderable*	GetClientRenderable() override	{ return this; }
+	IClientEntity*		GetIClientEntity() override		{ return 0; }
+	C_BaseEntity*		GetBaseEntity() override			{ return 0; }
+	IClientThinkable*	GetClientThinkable() override	{ return 0; }
 
 
 	// IClientRenderable overrides.
 public:
 
-	virtual int					GetBody() { return 0; }
-	virtual const Vector&		GetRenderOrigin( );
-	virtual const QAngle&		GetRenderAngles( );
-	virtual const matrix3x4_t &	RenderableToWorldTransform();
-	virtual bool				ShouldDraw();
-	virtual bool				IsTwoPass( void ) { return false; }
-	virtual void				OnThreadedDrawSetup() {}
-	virtual bool				IsTransparent( void );
-	virtual const model_t*		GetModel( ) const;
-	virtual int					DrawModel( int flags );
-	virtual void				ComputeFxBlend( );
-	virtual int					GetFxBlend( );
-	virtual bool				SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime );
-	virtual void				SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
-	virtual bool				UsesFlexDelayedWeights() { return false; }
-	virtual void				DoAnimationEvents( void );
-	virtual void				GetRenderBounds( Vector& mins, Vector& maxs );
-	virtual IPVSNotify*			GetPVSNotifyInterface();
-	virtual void				GetRenderBoundsWorldspace( Vector& mins, Vector& maxs );
-	virtual bool				ShouldReceiveProjectedTextures( int flags );
-	virtual bool				GetShadowCastDistance( float *pDist, ShadowType_t shadowType ) const			{ return false; }
-	virtual bool				GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const	{ return false; }
-	virtual bool				UsesPowerOfTwoFrameBufferTexture();
-	virtual bool				UsesFullFrameBufferTexture();
-	virtual bool				IgnoresZBuffer( void ) const { return false; }
-	virtual bool				LODTest() { return true; }
+	int					GetBody() override { return 0; }
+	const Vector&		GetRenderOrigin( ) override;
+	const QAngle&		GetRenderAngles( ) override;
+	const matrix3x4_t &	RenderableToWorldTransform() override;
+	bool				ShouldDraw() override;
+	bool				IsTwoPass( void ) override { return false; }
+	void				OnThreadedDrawSetup() override {}
+	bool				IsTransparent( void ) override;
+	const model_t*		GetModel( ) const override;
+	int					DrawModel( int flags ) override;
+	void				ComputeFxBlend( ) override;
+	int					GetFxBlend( ) override;
+	bool				SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime ) override;
+	void				SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) override;
+	bool				UsesFlexDelayedWeights() override { return false; }
+	void				DoAnimationEvents( void ) override;
+	void				GetRenderBounds( Vector& mins, Vector& maxs ) override;
+	IPVSNotify*			GetPVSNotifyInterface() override;
+	void				GetRenderBoundsWorldspace( Vector& mins, Vector& maxs ) override;
+	bool				ShouldReceiveProjectedTextures( int flags ) override;
+	bool				GetShadowCastDistance( float *pDist, ShadowType_t shadowType ) const override			{ return false; }
+	bool				GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const override	{ return false; }
+	bool				UsesPowerOfTwoFrameBufferTexture() override;
+	bool				UsesFullFrameBufferTexture() override;
+	bool				IgnoresZBuffer( void ) const override { return false; }
+	bool				LODTest() override { return true; }
 
-	virtual ClientShadowHandle_t	GetShadowHandle() const;
-	virtual ClientRenderHandle_t&	RenderHandle();
-	virtual void				GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType );
-	virtual bool IsShadowDirty( )			     { return false; }
-	virtual void MarkShadowDirty( bool bDirty )  {}
-	virtual IClientRenderable *GetShadowParent() { return NULL; }
-	virtual IClientRenderable *FirstShadowChild(){ return NULL; }
-	virtual IClientRenderable *NextShadowPeer()  { return NULL; }
-	virtual ShadowType_t		ShadowCastType() { return SHADOWS_NONE; }
-	virtual void CreateModelInstance()			 {}
-	virtual ModelInstanceHandle_t GetModelInstance() { return MODEL_INSTANCE_INVALID; }
-	virtual int					LookupAttachment( const char *pAttachmentName ) { return -1; }
-	virtual bool				GetAttachment( int number, matrix3x4_t &matrix );
-	virtual	bool				GetAttachment( int number, Vector &origin, QAngle &angles );
-	virtual float *				GetRenderClipPlane() { return NULL; }
-	virtual int					GetSkin() { return 0; }
-	virtual void				RecordToolMessage() {}
+	ClientShadowHandle_t	GetShadowHandle() const override;
+	ClientRenderHandle_t&	RenderHandle() override;
+	void				GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType ) override;
+	bool IsShadowDirty( ) override			     { return false; }
+	void MarkShadowDirty( bool bDirty ) override  {}
+	IClientRenderable *GetShadowParent() override { return NULL; }
+	IClientRenderable *FirstShadowChild() override{ return NULL; }
+	IClientRenderable *NextShadowPeer() override  { return NULL; }
+	ShadowType_t		ShadowCastType() override { return SHADOWS_NONE; }
+	void CreateModelInstance() override			 {}
+	ModelInstanceHandle_t GetModelInstance() override { return MODEL_INSTANCE_INVALID; }
+	int					LookupAttachment( const char *pAttachmentName ) override { return -1; }
+	bool				GetAttachment( int number, matrix3x4_t &matrix ) override;
+	bool				GetAttachment( int number, Vector &origin, QAngle &angles ) override;
+	float *				GetRenderClipPlane() override { return NULL; }
+	int					GetSkin() override { return 0; }
+	void				RecordToolMessage() override {}
 
-	void GetColorModulation( float* color );
+	void GetColorModulation( float* color ) override;
 
 	// Computes the render angles for screen alignment
 	void ComputeAngles( void );
@@ -219,8 +219,8 @@ public:
 
 	// IHandleEntity stubs.
 public:
-	virtual void SetRefEHandle( const CBaseHandle &handle )	{ Assert( false ); }
-	virtual const CBaseHandle& GetRefEHandle() const		{ Assert( false ); return *((CBaseHandle*)0); }
+	void SetRefEHandle( const CBaseHandle &handle ) override	{ Assert( false ); }
+	const CBaseHandle& GetRefEHandle() const override		{ Assert( false ); return *((CBaseHandle*)0); }
 
 	//---------------------------------
 	struct LightStyleInfo_t
@@ -352,57 +352,57 @@ class CFastDetailLeafSpriteList : public CClientLeafSubSystemData
 class CDetailObjectSystem : public IDetailObjectSystem, public ISpatialLeafEnumerator
 {
 public:
-	char const *Name() { return "DetailObjectSystem"; }
+	char const *Name() override { return "DetailObjectSystem"; }
 
 	// constructor, destructor
 	CDetailObjectSystem();
 	~CDetailObjectSystem();
 
-	bool IsPerFrame() { return false; }
+	bool IsPerFrame() override { return false; }
 
 	// Init, shutdown
-	bool Init()
+	bool Init() override
 	{
 		m_flDefaultFadeStart = cl_detailfade.GetFloat();
 		m_flDefaultFadeEnd = cl_detaildist.GetFloat();
 		return true;
 	}
-	void PostInit() {}
-	void Shutdown() {}
+	void PostInit() override {}
+	void Shutdown() override {}
 
 	// Level init, shutdown
-	void LevelInitPreEntity();
-	void LevelInitPostEntity();
-	void LevelShutdownPreEntity();
-	void LevelShutdownPostEntity();
+	void LevelInitPreEntity() override;
+	void LevelInitPostEntity() override;
+	void LevelShutdownPreEntity() override;
+	void LevelShutdownPostEntity() override;
 
-	void OnSave() {}
-	void OnRestore() {}
-	void SafeRemoveIfDesired() {}
+	void OnSave() override {}
+	void OnRestore() override {}
+	void SafeRemoveIfDesired() override {}
 
     // Gets a particular detail object
-	IClientRenderable* GetDetailModel( int idx );
+	IClientRenderable* GetDetailModel( int idx ) override;
 
 	// Prepares detail for rendering 
-	void BuildDetailObjectRenderLists( const Vector &vViewOrigin );
+	void BuildDetailObjectRenderLists( const Vector &vViewOrigin ) override;
 
 	// Renders all opaque detail objects in a particular set of leaves
-	void RenderOpaqueDetailObjects( int nLeafCount, LeafIndex_t *pLeafList );
+	void RenderOpaqueDetailObjects( int nLeafCount, LeafIndex_t *pLeafList ) override;
 
 	// Renders all translucent detail objects in a particular set of leaves
-	void RenderTranslucentDetailObjects( const Vector &viewOrigin, const Vector &viewForward, const Vector &viewRight, const Vector &viewUp, int nLeafCount, LeafIndex_t *pLeafList );
+	void RenderTranslucentDetailObjects( const Vector &viewOrigin, const Vector &viewForward, const Vector &viewRight, const Vector &viewUp, int nLeafCount, LeafIndex_t *pLeafList ) override;
 
 	// Renders all translucent detail objects in a particular leaf up to a particular point
-	void RenderTranslucentDetailObjectsInLeaf( const Vector &viewOrigin, const Vector &viewForward, const Vector &viewRight, const Vector &viewUp, int nLeaf, const Vector *pVecClosestPoint );
+	void RenderTranslucentDetailObjectsInLeaf( const Vector &viewOrigin, const Vector &viewForward, const Vector &viewRight, const Vector &viewUp, int nLeaf, const Vector *pVecClosestPoint ) override;
 	void RenderFastTranslucentDetailObjectsInLeaf( const Vector &viewOrigin, const Vector &viewForward, const Vector &viewRight, const Vector &viewUp, int nLeaf, const Vector *pVecClosestPoint );
 
 
 
 	// Call this before rendering translucent detail objects
-	void BeginTranslucentDetailRendering( );
+	void BeginTranslucentDetailRendering( ) override;
 
 	// Method of ISpatialLeafEnumerator
-	bool EnumerateLeaf( int leaf, intp context );
+	bool EnumerateLeaf( int leaf, intp context ) override;
 
 	DetailPropLightstylesLump_t& DetailLighting( int i ) { return m_DetailLighting[i]; }
 	DetailPropSpriteDict_t& DetailSpriteDict( int i ) { return m_DetailSpriteDict[i]; }

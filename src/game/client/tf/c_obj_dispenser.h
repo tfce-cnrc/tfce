@@ -28,14 +28,14 @@ public:
 
 	CUtlVector< CHandle<C_TFPlayer> > m_hHealingTargets;
 
-	virtual void OnDataChanged( DataUpdateType_t updateType );
-	virtual void ClientThink() OVERRIDE;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	void ClientThink() OVERRIDE;
 
-	virtual void SetInvisibilityLevel( float flValue );
+	void SetInvisibilityLevel( float flValue ) override;
 	void UpdateEffects( void );
 	void StopEffects( bool bRemoveAll = false );
 
-	virtual void UpdateDamageEffects( BuildingDamageLevel_t damageLevel );
+	void UpdateDamageEffects( BuildingDamageLevel_t damageLevel ) override;
 
 	virtual int GetMaxMetal( void );
 
@@ -69,8 +69,8 @@ public:
 	CDispenserControlPanel( vgui::Panel *parent, const char *panelName );
 
 protected:
-	virtual void OnTickActive( C_BaseObject *pObj, C_TFPlayer *pLocalPlayer );
-	virtual bool IsVisible() OVERRIDE;
+	void OnTickActive( C_BaseObject *pObj, C_TFPlayer *pLocalPlayer ) override;
+	bool IsVisible() OVERRIDE;
 
 private:
 	vgui::RotatingProgressBar *m_pAmmoProgress;

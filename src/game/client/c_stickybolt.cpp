@@ -47,7 +47,7 @@ public:
 	}
 
 	//Actual work code
-	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity )
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override
 	{
 		C_BaseEntity *pEnt = ClientEntityList().GetBaseEntityFromHandle( pHandleEntity->GetRefEHandle() );
 		if ( pEnt == NULL )

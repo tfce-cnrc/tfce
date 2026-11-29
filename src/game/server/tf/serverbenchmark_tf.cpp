@@ -18,7 +18,7 @@ static ConVar sv_benchmark_freeroam( "sv_benchmark_freeroam", "0", 0, "Allow the
 class CTFServerBenchmark : public CServerBenchmarkHook
 {
 public:
-	virtual void StartBenchmark()
+	void StartBenchmark() override
 	{
 		ConVarRef cvBotFlipout( "bot_flipout" );
 		cvBotFlipout.SetValue( 3 );
@@ -33,7 +33,7 @@ public:
 		m_bSetupLocalPlayer = false;
 	}
 
-	virtual void GetPhysicsModelNames( CUtlVector<char*> &modelNames )
+	void GetPhysicsModelNames( CUtlVector<char*> &modelNames ) override
 	{
 		modelNames.AddToTail( "models/props_farm/wooden_barrel.mdl" );
 		modelNames.AddToTail( "models/props_gameplay/orange_cone001.mdl" );
@@ -87,7 +87,7 @@ public:
 		return pBestSpawn;
 	}
 
-	virtual void UpdateBenchmark()
+	void UpdateBenchmark() override
 	{
 		if ( m_nBotsCreated == 0 )
 		{
@@ -206,7 +206,7 @@ public:
 		}
 	}
 
-	virtual CBasePlayer* CreateBot()
+	CBasePlayer* CreateBot() override
 	{
 		int iTeam = (g_pServerBenchmark->RandomInt( 0, 1 ) == 1) ? TF_TEAM_BLUE : TF_TEAM_RED;
 		if ( m_nBotsCreated == 0 )

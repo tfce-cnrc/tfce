@@ -29,9 +29,9 @@ public:
 
 	void PrecacheSoundList();
 
-	virtual void Save( CUtlBuffer& buf  );
-	virtual void Restore( CUtlBuffer& buf  );
-	virtual void Rebuild( char const *filename );
+	void Save( CUtlBuffer& buf  ) override;
+	void Restore( CUtlBuffer& buf  ) override;
+	void Rebuild( char const *filename ) override;
 
 	static void FindOrAddScriptSound( CUtlVector< unsigned short >& sounds, char const *soundname );
 	static void BuildAnimationEventSoundList( CStudioHdr *hdr, CUtlVector< unsigned short >& sounds );

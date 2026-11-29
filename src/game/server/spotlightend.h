@@ -23,9 +23,9 @@ class CSpotlightEnd : public CBaseEntity
 public:
 	DECLARE_CLASS( CSpotlightEnd, CBaseEntity );
 
-	void				Spawn( void );
+	void				Spawn( void ) override;
 
-	int					ObjectCaps( void )
+	int					ObjectCaps( void ) override
 	{
 		// Don't save and don't go across transitions
 		return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION) | FCAP_DONT_SAVE; 

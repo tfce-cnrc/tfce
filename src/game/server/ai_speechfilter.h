@@ -19,9 +19,9 @@ class CAI_SpeechFilter : public CBaseEntity, public IEntityListener
 public:
 	DECLARE_DATADESC();
 
-	void	Spawn( void );
-	void	Activate( void );
-	void	UpdateOnRemove( void );
+	void	Spawn( void ) override;
+	void	Activate( void ) override;
+	void	UpdateOnRemove( void ) override;
 
 	void	Enable( bool bEnable );
 	void	InputEnable( inputdata_t &inputdata );
@@ -35,8 +35,8 @@ public:
 	float	GetIdleModifier( void ) { return m_flIdleModifier; }
 	bool	NeverSayHello( void ) { return m_bNeverSayHello; }
 
-	void	OnEntityCreated( CBaseEntity *pEntity );
-	void	OnEntityDeleted( CBaseEntity *pEntity );
+	void	OnEntityCreated( CBaseEntity *pEntity ) override;
+	void	OnEntityDeleted( CBaseEntity *pEntity ) override;
 
 protected:
 	string_t	m_iszSubject;

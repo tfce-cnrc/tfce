@@ -254,7 +254,7 @@ class CCombatCharVisCache : public CAutoGameSystemPerFrame
 {
 public:
 	virtual void FrameUpdatePreEntityThink();
-	virtual void LevelShutdownPreEntity();
+	void LevelShutdownPreEntity() override;
 
 	int LookupVisibility( const CBaseCombatCharacter *pChar1, CBaseCombatCharacter *pChar2 );
 	VisCacheResult_t HasVisibility( int iCache ) const;
@@ -475,7 +475,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		if ( CTraceFilterSimple::ShouldHitEntity( pHandleEntity, contentsMask ) )
 		{

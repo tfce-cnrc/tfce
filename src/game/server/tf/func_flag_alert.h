@@ -25,8 +25,8 @@ public:
 
 	CFuncFlagAlertZone();
 
-	void	Spawn( void );
-	void	StartTouch( CBaseEntity *pOther );
+	void	Spawn( void ) override;
+	void	StartTouch( CBaseEntity *pOther ) override;
 
 private:
 	float			m_flNextAlertTime[TF_TEAM_COUNT];

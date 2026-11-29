@@ -61,57 +61,57 @@ public:
 
 // Implement IViewRenderBeams
 public:
-	virtual	void		InitBeams( void );
-	virtual	void		ShutdownBeams( void );
-	virtual	void		ClearBeams( void );
+	void		InitBeams( void ) override;
+	void		ShutdownBeams( void ) override;
+	void		ClearBeams( void ) override;
 
 	// Updates the state of the temp ent beams
-	virtual void		UpdateTempEntBeams();
+	void		UpdateTempEntBeams() override;
 
-	virtual void		DrawBeam( C_Beam* pbeam, ITraceFilter *pEntityBeamTraceFilter = NULL );
-	virtual void		DrawBeam( Beam_t *pbeam );
+	void		DrawBeam( C_Beam* pbeam, ITraceFilter *pEntityBeamTraceFilter = NULL ) override;
+	void		DrawBeam( Beam_t *pbeam ) override;
 
-	virtual	void		KillDeadBeams( C_BaseEntity *pDeadEntity );
+	void		KillDeadBeams( C_BaseEntity *pDeadEntity ) override;
 
-	virtual Beam_t		*CreateBeamEnts( BeamInfo_t &beamInfo );
-	virtual Beam_t		*CreateBeamEntPoint( BeamInfo_t &beamInfo );
-	virtual	Beam_t		*CreateBeamPoints( BeamInfo_t &beamInfo );
-	virtual Beam_t		*CreateBeamRing( BeamInfo_t &beamInfo );
-	virtual Beam_t		*CreateBeamRingPoint( BeamInfo_t &beamInfo );
-	virtual Beam_t		*CreateBeamCirclePoints( BeamInfo_t &beamInfo );
-	virtual Beam_t		*CreateBeamFollow( BeamInfo_t &beamInfo );
+	Beam_t		*CreateBeamEnts( BeamInfo_t &beamInfo ) override;
+	Beam_t		*CreateBeamEntPoint( BeamInfo_t &beamInfo ) override;
+	Beam_t		*CreateBeamPoints( BeamInfo_t &beamInfo ) override;
+	Beam_t		*CreateBeamRing( BeamInfo_t &beamInfo ) override;
+	Beam_t		*CreateBeamRingPoint( BeamInfo_t &beamInfo ) override;
+	Beam_t		*CreateBeamCirclePoints( BeamInfo_t &beamInfo ) override;
+	Beam_t		*CreateBeamFollow( BeamInfo_t &beamInfo ) override;
 
-	virtual	void		CreateBeamEnts( int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale, 
+	void		CreateBeamEnts( int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale, 
 							float life, float width, float endWidth, float fadeLength, float amplitude, 
 							float brightness, float speed, int startFrame, 
-							float framerate, float r, float g, float b, int type = -1 );
-	virtual	void		CreateBeamEntPoint( int	nStartEntity, const Vector *pStart, int nEndEntity, const Vector* pEnd,
+							float framerate, float r, float g, float b, int type = -1 ) override;
+	void		CreateBeamEntPoint( int	nStartEntity, const Vector *pStart, int nEndEntity, const Vector* pEnd,
 							int modelIndex, int haloIndex, float haloScale, 
 							float life, float width, float endWidth, float fadeLength, float amplitude, 
 							float brightness, float speed, int startFrame, 
-							float framerate, float r, float g, float b );
-	virtual	void		CreateBeamPoints( Vector& start, Vector& end, int modelIndex, int haloIndex, float haloScale,   
+							float framerate, float r, float g, float b ) override;
+	void		CreateBeamPoints( Vector& start, Vector& end, int modelIndex, int haloIndex, float haloScale,   
 							float life, float width, float endWidth, float fadeLength, float amplitude, 
 							float brightness, float speed, int startFrame, 
-							float framerate, float r, float g, float b );
-	virtual	void		CreateBeamRing( int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale,   
+							float framerate, float r, float g, float b ) override;
+	void		CreateBeamRing( int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale,   
 							float life, float width, float endWidth, float fadeLength, float amplitude, 
 							float brightness, float speed, int startFrame, 
-							float framerate, float r, float g, float b, int flags );
-	virtual void		CreateBeamRingPoint( const Vector& center, float start_radius, float end_radius, int modelIndex, int haloIndex, float haloScale,   
+							float framerate, float r, float g, float b, int flags ) override;
+	void		CreateBeamRingPoint( const Vector& center, float start_radius, float end_radius, int modelIndex, int haloIndex, float haloScale,   
 							float life, float width, float m_nEndWidth, float m_nFadeLength, float amplitude, 
 							float brightness, float speed, int startFrame, 
-							float framerate, float r, float g, float b, int flags );
-	virtual	void		CreateBeamCirclePoints( int type, Vector& start, Vector& end, 
+							float framerate, float r, float g, float b, int flags ) override;
+	void		CreateBeamCirclePoints( int type, Vector& start, Vector& end, 
 							int modelIndex,  int haloIndex,  float haloScale, float life, float width, 
 							float endWidth, float fadeLength, float amplitude, float brightness, float speed, 
-							int startFrame, float framerate, float r, float g, float b );
-	virtual	void		CreateBeamFollow( int startEnt, int modelIndex, int haloIndex, float haloScale,   
+							int startFrame, float framerate, float r, float g, float b ) override;
+	void		CreateBeamFollow( int startEnt, int modelIndex, int haloIndex, float haloScale,   
 							float life, float width, float endWidth, float fadeLength, float r, float g, float b, 
-							float brightness );
+							float brightness ) override;
 
-	virtual void		FreeBeam( Beam_t *pBeam ) { BeamFree( pBeam ); }
-	virtual void		UpdateBeamInfo( Beam_t *pBeam, BeamInfo_t &beamInfo );
+	void		FreeBeam( Beam_t *pBeam ) override { BeamFree( pBeam ); }
+	void		UpdateBeamInfo( Beam_t *pBeam, BeamInfo_t &beamInfo ) override;
 
 private:
 	void					FreeDeadTrails( BeamTrail_t **trail );

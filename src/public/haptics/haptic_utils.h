@@ -25,7 +25,7 @@ class CHapticsStubbed : public IHaptics
 {
 public:
 public: // Initialization.
-	virtual bool Initialize(IVEngineClient* newengine, 
+	bool Initialize(IVEngineClient* newengine, 
 		IViewRender *newview, 
 		vgui::IInputInternal* newinput, 
 		CGlobalVarsBase* newgpGlobals,
@@ -34,41 +34,41 @@ public: // Initialization.
 		IFileSystem* filesystemInit, 
 		IEngineVGui* newvgui,
 		ActivityList_IndexForName_t actIndexForName,
-		ActivityList_NameForIndex_t actNameForIndex)
+		ActivityList_NameForIndex_t actNameForIndex) override
 		{return false;};
 
 public: // Device methods
-	virtual bool HasDevice(){return false;};
-	virtual void ShutdownHaptics(){};
+	bool HasDevice() override{return false;};
+	void ShutdownHaptics() override{};
 
 public: // Game input handling
-	virtual void CalculateMove(float &forward_move, float &side_move, float delta){};
-	virtual void OnPlayerChanged(){}
-	virtual void SetNavigationClass(const char *defaultNavigationName){};
-	virtual const char *GetNavigationClass(){ return 0; };
-	virtual void GameProcess(){}
-	virtual void MenuProcess(){}
+	void CalculateMove(float &forward_move, float &side_move, float delta) override{};
+	void OnPlayerChanged() override{}
+	void SetNavigationClass(const char *defaultNavigationName) override{};
+	const char *GetNavigationClass() override{ return 0; };
+	void GameProcess() override{}
+	void MenuProcess() override{}
 
 public: // Effect methods
-	virtual void ProcessHapticEvent(int numArgs, ...){}
-	virtual void ProcessHapticWeaponActivity(const char *weapon, int activity){}
-	virtual void HapticsPunch(float strength, const QAngle &angle){}
-	virtual void ApplyDamageEffect(float damage, int damagetype, const Vector &angle){}
-	virtual void UpdateAvatarVelocity(const Vector &vel){}
-	virtual void RemoveAvatarEffect(){}
-	virtual void SetConstantForce(const Vector &force){}
-	virtual Vector GetConstantForce(){return Vector(0,0,0);}
-	virtual void SetDrag(float amount){}
-	virtual void SetShake(float scalar, float currentamount){}
-	virtual void SetHeld(float amount){}
-	virtual void SetMoveSurface(HapticSurfaceType_t surface){}
-	virtual HapticSurfaceType_t GetMoveSurface(){ return HST_NONE; }
-	virtual void SetDangling(float amount){};
+	void ProcessHapticEvent(int numArgs, ...) override{}
+	void ProcessHapticWeaponActivity(const char *weapon, int activity) override{}
+	void HapticsPunch(float strength, const QAngle &angle) override{}
+	void ApplyDamageEffect(float damage, int damagetype, const Vector &angle) override{}
+	void UpdateAvatarVelocity(const Vector &vel) override{}
+	void RemoveAvatarEffect() override{}
+	void SetConstantForce(const Vector &force) override{}
+	Vector GetConstantForce() override{return Vector(0,0,0);}
+	void SetDrag(float amount) override{}
+	void SetShake(float scalar, float currentamount) override{}
+	void SetHeld(float amount) override{}
+	void SetMoveSurface(HapticSurfaceType_t surface) override{}
+	HapticSurfaceType_t GetMoveSurface() override{ return HST_NONE; }
+	void SetDangling(float amount) override{};
 
 public: // Notify methods
-	virtual void LocalPlayerReset(){};
-	virtual void UpdatePlayerFOV(float fov){};
-	virtual void WorldPrecache() {};
+	void LocalPlayerReset() override{};
+	void UpdatePlayerFOV(float fov) override{};
+	void WorldPrecache() override {};
 };
 #else
 // forward decl.

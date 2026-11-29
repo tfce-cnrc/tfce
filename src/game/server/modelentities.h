@@ -25,12 +25,12 @@ class CFuncBrush : public CBaseEntity
 public:
 	DECLARE_CLASS( CFuncBrush, CBaseEntity );
 
-	virtual void Spawn( void );
-	bool CreateVPhysics( void );
+	void Spawn( void ) override;
+	bool CreateVPhysics( void ) override;
 
-	virtual int	ObjectCaps( void ) { return HasSpawnFlags(SF_IGNORE_PLAYERUSE) ? BaseClass::ObjectCaps() : BaseClass::ObjectCaps() | FCAP_IMPULSE_USE; }
+	int	ObjectCaps( void ) override { return HasSpawnFlags(SF_IGNORE_PLAYERUSE) ? BaseClass::ObjectCaps() : BaseClass::ObjectCaps() | FCAP_IMPULSE_USE; }
 
-	virtual int DrawDebugTextOverlays( void );
+	int DrawDebugTextOverlays( void ) override;
 
 	virtual void TurnOff( void );
 	virtual void TurnOn( void );

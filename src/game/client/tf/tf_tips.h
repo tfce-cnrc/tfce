@@ -27,8 +27,8 @@ class CTFTips : public CAutoGameSystem
 public:
 	CTFTips();
 
-	virtual bool Init();
-	virtual char const *Name() { return "CTFTips"; }
+	bool Init() override;
+	char const *Name() override { return "CTFTips"; }
 
 	const wchar_t *GetRandomTip( int &iClassUsed ); // iClassUsed will be filled in with the class that was selected
 	const wchar_t *GetNextClassTip( int iClass );

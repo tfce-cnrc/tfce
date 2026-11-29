@@ -24,7 +24,7 @@ class CCreditDisplayPanel : public vgui::EditablePanel
 public:
 	CCreditDisplayPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 };
 
@@ -35,7 +35,7 @@ class CCreditSpendPanel : public vgui::EditablePanel
 public:
 	CCreditSpendPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 };
 

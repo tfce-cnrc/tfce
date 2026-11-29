@@ -37,7 +37,7 @@ public:
 		m_pTextId = iPerformance >= 0 ? "#Replay_DeleteEditConfirm" : pItemManager->AreItemsMovies() ? "#Replay_DeleteMovieConfirm" : "#Replay_DeleteReplayConfirm";
 	}
 
-	const wchar_t *GetText()
+	const wchar_t *GetText() override
 	{
 		return g_pVGuiLocalize->Find( m_pTextId );
 	}

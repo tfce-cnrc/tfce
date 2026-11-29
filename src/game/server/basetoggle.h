@@ -18,9 +18,9 @@ class CBaseToggle : public CBaseEntity
 public:
 	CBaseToggle();
 
-	virtual bool		KeyValue( const char *szKeyName, const char *szValue );
+	bool		KeyValue( const char *szKeyName, const char *szValue ) override;
 	virtual bool		KeyValue( const char *szKeyName, Vector vec ) { return BaseClass::KeyValue( szKeyName, vec ); };
-	virtual bool		KeyValue( const char *szKeyName, float flValue ) { return BaseClass::KeyValue( szKeyName, flValue ); };
+	bool		KeyValue( const char *szKeyName, float flValue ) override { return BaseClass::KeyValue( szKeyName, flValue ); };
 
 	TOGGLE_STATE		m_toggle_state;
 	float				m_flMoveDistance;// how far a door should slide or rotate
@@ -43,15 +43,15 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual float	GetDelay( void ) { return m_flWait; }
+	float	GetDelay( void ) override { return m_flWait; }
 
 	// common member functions
 	void LinearMove( const Vector &vecDest, float flSpeed );
 	void LinearMoveDone( void );
 	void AngularMove( const QAngle &vecDestAngle, float flSpeed );
 	void AngularMoveDone( void );
-	bool IsLockedByMaster( void );
-	virtual void MoveDone( void );
+	bool IsLockedByMaster( void ) override;
+	void MoveDone( void ) override;
 
 	static float AxisValue( int flags, const QAngle &angles );
 	void AxisDir( void );

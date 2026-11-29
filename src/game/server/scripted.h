@@ -77,12 +77,12 @@ class CAI_ScriptedSequence : public CBaseEntity
 {
 	DECLARE_CLASS( CAI_ScriptedSequence, CBaseEntity );
 public:
-	void Spawn( void );
-	virtual void Blocked( CBaseEntity *pOther );
-	virtual void Touch( CBaseEntity *pOther );
-	virtual int	 ObjectCaps( void ) { return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); }
-	virtual void Activate( void );
-	virtual void UpdateOnRemove( void );
+	void Spawn( void ) override;
+	void Blocked( CBaseEntity *pOther ) override;
+	void Touch( CBaseEntity *pOther ) override;
+	int	 ObjectCaps( void ) override { return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); }
+	void Activate( void ) override;
+	void UpdateOnRemove( void ) override;
 	void StartThink();
 	void ScriptThink( void );
 	void StopThink();
@@ -142,8 +142,8 @@ public:
 	bool IsTeleportingDueToMoveTo( void ) { return m_bIsTeleportingDueToMoveTo; }
 
 	// Debug
-	virtual int DrawDebugTextOverlays( void );
-	virtual void DrawDebugGeometryOverlays( void );
+	int DrawDebugTextOverlays( void ) override;
+	void DrawDebugGeometryOverlays( void ) override;
 
 	void InputScriptPlayerDeath( inputdata_t &inputdata );
 

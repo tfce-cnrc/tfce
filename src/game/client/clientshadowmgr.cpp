@@ -669,58 +669,58 @@ class CClientShadowMgr : public IClientShadowMgr
 public:
 	CClientShadowMgr();
 
-	virtual char const *Name() { return "CCLientShadowMgr"; }
+	char const *Name() override { return "CCLientShadowMgr"; }
 
 	// Inherited from IClientShadowMgr
-	virtual bool Init();
-	virtual void PostInit() {}
-	virtual void Shutdown();
-	virtual void LevelInitPreEntity();
-	virtual void LevelInitPostEntity() {}
-	virtual void LevelShutdownPreEntity() {}
-	virtual void LevelShutdownPostEntity();
+	bool Init() override;
+	void PostInit() override {}
+	void Shutdown() override;
+	void LevelInitPreEntity() override;
+	void LevelInitPostEntity() override {}
+	void LevelShutdownPreEntity() override {}
+	void LevelShutdownPostEntity() override;
 
-	virtual bool IsPerFrame() { return true; }
+	bool IsPerFrame() override { return true; }
 
-	virtual void PreRender();
-	virtual void Update( float frametime ) { }
-	virtual void PostRender() {}
+	void PreRender() override;
+	void Update( float frametime ) override { }
+	void PostRender() override {}
 
-	virtual void OnSave() {}
-	virtual void OnRestore() {}
-	virtual void SafeRemoveIfDesired() {}
+	void OnSave() override {}
+	void OnRestore() override {}
+	void SafeRemoveIfDesired() override {}
 
-	virtual ClientShadowHandle_t CreateShadow( ClientEntityHandle_t entity, int flags );
-	virtual void DestroyShadow( ClientShadowHandle_t handle );
+	ClientShadowHandle_t CreateShadow( ClientEntityHandle_t entity, int flags ) override;
+	void DestroyShadow( ClientShadowHandle_t handle ) override;
 
 	// Create flashlight (projected texture light source)
-	virtual ClientShadowHandle_t CreateFlashlight( const FlashlightState_t &lightState );
-	virtual void UpdateFlashlightState( ClientShadowHandle_t shadowHandle, const FlashlightState_t &lightState );
-	virtual void DestroyFlashlight( ClientShadowHandle_t shadowHandle );
+	ClientShadowHandle_t CreateFlashlight( const FlashlightState_t &lightState ) override;
+	void UpdateFlashlightState( ClientShadowHandle_t shadowHandle, const FlashlightState_t &lightState ) override;
+	void DestroyFlashlight( ClientShadowHandle_t shadowHandle ) override;
 
 	// Update a shadow
-	virtual void UpdateProjectedTexture( ClientShadowHandle_t handle, bool force );
+	void UpdateProjectedTexture( ClientShadowHandle_t handle, bool force ) override;
 
 	void ComputeBoundingSphere( IClientRenderable* pRenderable, Vector& origin, float& radius );
 
-	virtual void AddToDirtyShadowList( ClientShadowHandle_t handle, bool bForce );
-	virtual void AddToDirtyShadowList( IClientRenderable *pRenderable, bool force );
+	void AddToDirtyShadowList( ClientShadowHandle_t handle, bool bForce ) override;
+	void AddToDirtyShadowList( IClientRenderable *pRenderable, bool force ) override;
 
 	// Marks the render-to-texture shadow as needing to be re-rendered
-	virtual void MarkRenderToTextureShadowDirty( ClientShadowHandle_t handle );
+	void MarkRenderToTextureShadowDirty( ClientShadowHandle_t handle ) override;
 
 	// deals with shadows being added to shadow receivers
 	void AddShadowToReceiver( ClientShadowHandle_t handle,
-		IClientRenderable* pRenderable, ShadowReceiver_t type );
+		IClientRenderable* pRenderable, ShadowReceiver_t type ) override;
 
 	// deals with shadows being added to shadow receivers
-	void RemoveAllShadowsFromReceiver( IClientRenderable* pRenderable, ShadowReceiver_t type );
+	void RemoveAllShadowsFromReceiver( IClientRenderable* pRenderable, ShadowReceiver_t type ) override;
 
 	// Re-renders all shadow textures for shadow casters that lie in the leaf list
-	void ComputeShadowTextures( const CViewSetup &view, int leafCount, LeafIndex_t* pLeafList );
+	void ComputeShadowTextures( const CViewSetup &view, int leafCount, LeafIndex_t* pLeafList ) override;
 
 	// Kicks off rendering into shadow depth maps (if any)
-	void ComputeShadowDepthTextures( const CViewSetup &view );
+	void ComputeShadowDepthTextures( const CViewSetup &view ) override;
 
 	// Frees shadow depth textures for use in subsequent view/frame
 	void FreeShadowDepthTextures();
@@ -732,26 +732,26 @@ public:
 	const ShadowInfo_t& GetShadowInfo( ClientShadowHandle_t h );
 
 	// Renders the shadow texture to screen...
-	void RenderShadowTexture( int w, int h );
+	void RenderShadowTexture( int w, int h ) override;
 
 	// Sets the shadow direction
-	virtual void SetShadowDirection( const Vector& dir );
-	const Vector &GetShadowDirection() const;
+	void SetShadowDirection( const Vector& dir ) override;
+	const Vector &GetShadowDirection() const override;
 
 	// Sets the shadow color
-	virtual void SetShadowColor( unsigned char r, unsigned char g, unsigned char b );
+	void SetShadowColor( unsigned char r, unsigned char g, unsigned char b ) override;
 	void GetShadowColor( unsigned char *r, unsigned char *g, unsigned char *b ) const;
 
 	// Sets the shadow distance
-	virtual void SetShadowDistance( float flMaxDistance );
+	void SetShadowDistance( float flMaxDistance ) override;
 	float GetShadowDistance( ) const;
 
 	// Sets the screen area at which blobby shadows are always used
-	virtual void SetShadowBlobbyCutoffArea( float flMinArea );
+	void SetShadowBlobbyCutoffArea( float flMinArea ) override;
 	float GetBlobbyCutoffArea( ) const;
 
 	// Set the darkness falloff bias
-	virtual void SetFalloffBias( ClientShadowHandle_t handle, unsigned char ucBias );
+	void SetFalloffBias( ClientShadowHandle_t handle, unsigned char ucBias ) override;
 
 	void RestoreRenderState();
 
@@ -763,7 +763,7 @@ public:
 	// Are we the child of a shadow with render-to-texture?
 	bool ShouldUseParentShadow( IClientRenderable *pRenderable );
 
-	void SetShadowsDisabled( bool bDisabled ) 
+	void SetShadowsDisabled( bool bDisabled ) override 
 	{ 
 		r_shadows_gamecontrol.SetValue( bDisabled != 1 );
 	}
@@ -879,7 +879,7 @@ private:
 	void DrawRenderToTextureDebugInfo( IClientRenderable* pRenderable, const Vector& mins, const Vector& maxs );
 
 	// Advance frame
-	void AdvanceFrame();
+	void AdvanceFrame() override;
 
 	// Returns renderable-specific shadow info
 	float GetShadowDistance( IClientRenderable *pRenderable ) const;
@@ -902,13 +902,13 @@ private:
 
 	// Lock down the usage of a shadow depth texture...must be unlocked use on subsequent views / frames
 	bool	LockShadowDepthTexture( CTextureReference *shadowDepthTexture );
-	void	UnlockAllShadowDepthTextures();
+	void	UnlockAllShadowDepthTextures() override;
 
 	// Set and clear flashlight target renderable
-	void	SetFlashlightTarget( ClientShadowHandle_t shadowHandle, EHANDLE targetEntity );
+	void	SetFlashlightTarget( ClientShadowHandle_t shadowHandle, EHANDLE targetEntity ) override;
 
 	// Set flashlight light world flag
-	void	SetFlashlightLightWorld( ClientShadowHandle_t shadowHandle, bool bLightWorld );
+	void	SetFlashlightLightWorld( ClientShadowHandle_t shadowHandle, bool bLightWorld ) override;
 
 	bool	IsFlashlightTarget( ClientShadowHandle_t shadowHandle, IClientRenderable *pRenderable );
 
@@ -978,7 +978,7 @@ public:
 	const VisibleShadowInfo_t &GetVisibleShadow( int i ) const;
 
 private:
-	void EnumShadow( unsigned short clientShadowHandle );
+	void EnumShadow( unsigned short clientShadowHandle ) override;
 	float ComputeScreenArea( const Vector &vecCenter, float r ) const;
 	void PrioritySort();
 
@@ -2152,7 +2152,7 @@ void CClientShadowMgr::ComputeExtraClipPlanes( IClientRenderable* pRenderable,
 
 	class CTraceFilterShadowReceiversOnly : public CTraceFilter
 	{
-		virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int fContentsMask )
+		bool ShouldHitEntity( IHandleEntity *pHandleEntity, int fContentsMask ) override
 		{
 			if ( !StandardFilterRules( pHandleEntity, fContentsMask ) )
 				return false;
@@ -2230,7 +2230,7 @@ inline ShadowType_t CClientShadowMgr::GetActualShadowCastType( IClientRenderable
 class CShadowLeafEnum : public ISpatialLeafEnumerator
 {
 public:
-	bool EnumerateLeaf( int leaf, intp context )
+	bool EnumerateLeaf( int leaf, intp context ) override
 	{
 		m_LeafList.AddToTail( leaf );
 		return true;
@@ -4173,10 +4173,10 @@ class CShadowProxy : public IMaterialProxy
 public:
 	CShadowProxy();
 	virtual ~CShadowProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pProxyData );
-	virtual void Release( void ) { delete this; }
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pProxyData ) override;
+	void Release( void ) override { delete this; }
+	IMaterial *GetMaterial() override;
 
 private:
 	IMaterialVar* m_BaseTextureVar;
@@ -4227,10 +4227,10 @@ class CShadowModelProxy : public IMaterialProxy
 public:
 	CShadowModelProxy();
 	virtual ~CShadowModelProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pProxyData );
-	virtual void Release( void ) { delete this; }
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pProxyData ) override;
+	void Release( void ) override { delete this; }
+	IMaterial *GetMaterial() override;
 
 private:
 	IMaterialVar* m_BaseTextureVar;

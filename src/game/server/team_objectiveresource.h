@@ -29,8 +29,8 @@ public:
 	CBaseTeamObjectiveResource();
 	~CBaseTeamObjectiveResource();
 
-	virtual void Spawn( void );
-	virtual int  UpdateTransmitState(void);
+	void Spawn( void ) override;
+	int  UpdateTransmitState(void) override;
 
 	virtual void ObjectiveThink( void );
 

@@ -101,8 +101,8 @@ public:
 	void Init( NPC_CLASS *pOuter, const char *pGameSound );
 
 protected:
-	virtual float GetVolume() { return m_sentenceVolume; }
-	virtual soundlevel_t GetSoundLevel() { return m_sentenceSoundlevel; }
+	float GetVolume() override { return m_sentenceVolume; }
+	soundlevel_t GetSoundLevel() override { return m_sentenceSoundlevel; }
 
 private:
 	static float m_sentenceVolume;

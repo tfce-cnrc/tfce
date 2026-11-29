@@ -20,11 +20,11 @@ public:
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();
 
-	virtual void Spawn( void );
-	virtual	int	 ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
+	void Spawn( void ) override;
+	int	 ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
 
 	virtual void Update( void );
-	virtual int  UpdateTransmitState( void );
+	int  UpdateTransmitState( void ) override;
 
 	virtual void SetBossHealthPercentage( float percentFull );	// if this is nonnegative, a HUD meter will be shown
 	virtual void HideBossHealthMeter( void );

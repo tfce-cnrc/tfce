@@ -25,8 +25,8 @@ public:
 	C_TEImpact( void );
 	virtual	~C_TEImpact( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
-	virtual void	Precache( void );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
+	void	Precache( void ) override;
 
 	virtual void	PlayImpactSound( trace_t &tr );
 	virtual void	PerformCustomEffects( trace_t &tr, Vector &shotDir );

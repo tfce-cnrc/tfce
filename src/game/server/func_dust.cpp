@@ -27,10 +27,10 @@ public:
 // CBaseEntity overrides.
 public:
 
-	virtual void	Spawn();
-	virtual void	Activate();
-	virtual void	Precache();
-	virtual bool	KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn() override;
+	void	Activate() override;
+	void	Precache() override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 
 // Input handles.
@@ -242,7 +242,7 @@ public:
 					CTEDust( const char *name );
 	virtual			~CTEDust( void );
 
-	virtual void	Test( const Vector& current_origin, const QAngle& current_angles ) { };
+	void	Test( const Vector& current_origin, const QAngle& current_angles ) override { };
 	
 	CNetworkVar( float, m_flSize );
 	CNetworkVar( float, m_flSpeed );

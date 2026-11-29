@@ -29,16 +29,16 @@ class CHudArenaClassLayout : public CHudElement, public EditablePanel
 public:
 	CHudArenaClassLayout( const char *pElementName );
 
-	virtual void	Init( void );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
-	virtual void	OnTick( void );
-	virtual void	PerformLayout( void );
+	void	Init( void ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
+	void	OnTick( void ) override;
+	void	PerformLayout( void ) override;
 	bool HandleKeyCodePressed( vgui::KeyCode code );
 
-	virtual int GetRenderGroupPriority() { return 40; }
+	int GetRenderGroupPriority() override { return 40; }
 
-	virtual void	SetVisible( bool state );
+	void	SetVisible( bool state ) override;
 
 private:
 	CTFImagePanel *m_pBackground;

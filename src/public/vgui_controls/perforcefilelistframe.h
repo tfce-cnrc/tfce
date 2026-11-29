@@ -47,8 +47,8 @@ public:
 	virtual ~COperationFileListFrame();
 
 	// Command handler
-	virtual void OnCommand( const char *pCommand );
-	virtual void PerformLayout();
+	void OnCommand( const char *pCommand ) override;
+	void PerformLayout() override;
 
 	// Adds files to the frame
 	void ClearAllOperations();
@@ -70,7 +70,7 @@ public:
 	const char *GetOperation( int i );
 
 	// Retreives the description (only if it was shown)
-	const char *GetDescription();
+	const char *GetDescription() override;
 
 private:
 	virtual bool PerformOperation() { return true; }
@@ -121,7 +121,7 @@ public:
 	void DoModal( KeyValues *pContextKeys = NULL, const char *pMessage = NULL );
 
 private:
-	virtual bool PerformOperation();
+	bool PerformOperation() override;
 
 	// Adds files for open, submit
 	void AddFileForOpen( const char *pFullPath );

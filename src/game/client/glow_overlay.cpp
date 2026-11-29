@@ -32,9 +32,9 @@ public:
 	{
 	}
 	// Level init, shutdown
-	virtual void LevelInitPreEntity() {}
+	void LevelInitPreEntity() override {}
 
-	virtual void LevelShutdownPostEntity()
+	void LevelShutdownPostEntity() override
 	{
 		m_GlowOverlays.PurgeAndDeleteElements();
 	}

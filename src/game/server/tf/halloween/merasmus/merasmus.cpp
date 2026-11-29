@@ -1135,17 +1135,17 @@ void CastSpell( CBaseCombatCharacter* pCaster, const char* pszCastingAttachmentN
 class CMerasmusBehavior : public Action< CMerasmus >
 {
 public:
-	virtual Action< CMerasmus > *InitialContainedAction( CMerasmus *me )	
+	Action< CMerasmus > *InitialContainedAction( CMerasmus *me ) override	
 	{
 		return new CMerasmusReveal;
 	}
 
-	virtual ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction )
+	ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction ) override
 	{
 		return Continue();
 	}
 
-	virtual ActionResult< CMerasmus >	Update( CMerasmus *me, float interval )
+	ActionResult< CMerasmus >	Update( CMerasmus *me, float interval ) override
 	{
 		if ( !me->IsAlive() )
 		{
@@ -1185,7 +1185,7 @@ public:
 	}
 
 
-	virtual EventDesiredResult< CMerasmus > OnInjured( CMerasmus *me, const CTakeDamageInfo &info )
+	EventDesiredResult< CMerasmus > OnInjured( CMerasmus *me, const CTakeDamageInfo &info ) override
 	{
 		if ( me->ShouldDisguise() && me->IsRevealed() && !me->IsStunned() && !me->IsFlying() ) 
 		{
@@ -1195,7 +1195,7 @@ public:
 		return TryContinue();
 	}
 
-	virtual const char *GetName( void ) const	{ return "Merasmus Behavior"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Merasmus Behavior"; }		// return name of this action
 
 private:
 

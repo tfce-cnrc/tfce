@@ -36,10 +36,10 @@ class CAI_BaseNPCFlyerNew : public CAI_BaseNPC
 public:
 //	DEFINE_CUSTOM_AI;
 
-	virtual void	StartTask( const Task_t *pTask );
-	virtual void	RunTask( const Task_t *pTask );
+	void	StartTask( const Task_t *pTask ) override;
+	void	RunTask( const Task_t *pTask ) override;
 
-	virtual float	GetIdealSpeed( ) const;
+	float	GetIdealSpeed( ) const override;
 	virtual float	MinGroundDist(void);
 
 	CAI_BaseNPCFlyerNew();

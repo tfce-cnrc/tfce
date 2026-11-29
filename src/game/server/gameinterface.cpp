@@ -2095,12 +2095,12 @@ bool IsEngineThreaded()
 class CServerGameEnts : public IServerGameEnts
 {
 public:
-	virtual void			SetDebugEdictBase(edict_t *base);
-	virtual void			MarkEntitiesAsTouching( edict_t *e1, edict_t *e2 );
-	virtual void			FreeContainingEntity( edict_t * ); 
-	virtual edict_t*		BaseEntityToEdict( CBaseEntity *pEnt );
-	virtual CBaseEntity*	EdictToBaseEntity( edict_t *pEdict );
-	virtual void			CheckTransmit( CCheckTransmitInfo *pInfo, const unsigned short *pEdictIndices, int nEdicts );
+	void			SetDebugEdictBase(edict_t *base) override;
+	void			MarkEntitiesAsTouching( edict_t *e1, edict_t *e2 ) override;
+	void			FreeContainingEntity( edict_t * ) override; 
+	edict_t*		BaseEntityToEdict( CBaseEntity *pEnt ) override;
+	CBaseEntity*	EdictToBaseEntity( edict_t *pEdict ) override;
+	void			CheckTransmit( CCheckTransmitInfo *pInfo, const unsigned short *pEdictIndices, int nEdicts ) override;
 };
 EXPOSE_SINGLE_INTERFACE(CServerGameEnts, IServerGameEnts, INTERFACEVERSION_SERVERGAMEENTS);
 
@@ -3023,15 +3023,15 @@ public:
 		AddAppSystem( "scenefilecache" DLL_EXT_STRING, SCENE_FILE_CACHE_INTERFACE_VERSION );
 	}
 
-	virtual int	Count()
+	int	Count() override
 	{
 		return m_Systems.Count();
 	}
-	virtual char const *GetDllName( int idx )
+	char const *GetDllName( int idx ) override
 	{
 		return m_Systems[ idx ].m_pModuleName;
 	}
-	virtual char const *GetInterfaceName( int idx )
+	char const *GetInterfaceName( int idx ) override
 	{
 		return m_Systems[ idx ].m_pInterfaceName;
 	}

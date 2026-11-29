@@ -66,26 +66,26 @@ public:
 	CWeaponMedigun( void );
 	~CWeaponMedigun( void );
 
-	virtual void	Precache();
+	void	Precache() override;
 
-	virtual bool	Deploy( void );
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual void	UpdateOnRemove( void );
-	virtual void	ItemHolsterFrame( void );
-	virtual void	ItemPostFrame( void );
-	virtual bool	Lower( void );
-	virtual void	PrimaryAttack( void );
-	virtual void	SecondaryAttack( void );
-	virtual void	WeaponIdle( void );
+	bool	Deploy( void ) override;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	void	UpdateOnRemove( void ) override;
+	void	ItemHolsterFrame( void ) override;
+	void	ItemPostFrame( void ) override;
+	bool	Lower( void ) override;
+	void	PrimaryAttack( void ) override;
+	void	SecondaryAttack( void ) override;
+	void	WeaponIdle( void ) override;
 	void			DrainCharge( void );
-	virtual void	WeaponReset( void );
+	void	WeaponReset( void ) override;
 
 	virtual float	GetTargetRange( void );
 	virtual float	GetStickRange( void );
 	virtual float	GetHealRate( void );
 	virtual bool	AppliesModifier( void ) { return true; }
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_MEDIGUN; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_MEDIGUN; }
 	int				GetMedigunType( void ) const;
 
 
@@ -112,8 +112,8 @@ public:
 	// Stop all sounds being output.
 	void			StopHealSound( bool bStopHealingSound = true, bool bStopNoTargetSound = true, bool bStopDetachSound = true );
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	ClientThink();
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	ClientThink() override;
 	void			UpdateEffects( void );
 	void			ForceHealingTargetUpdate( void ) { m_bUpdateHealingTargets = true; }
 
@@ -133,16 +133,16 @@ public:
 	float			GetChargeLevel( void ) const { return m_flChargeLevel; }
 	float			GetMinChargeAmount( void ) const;
 
-	virtual void	OnControlStunned( void );
+	void	OnControlStunned( void ) override;
 
-	virtual bool	IsHolstered(){ return m_bHolstered; }
+	bool	IsHolstered() override{ return m_bHolstered; }
 
 	float			GetProgress( void );
 	const char*		GetEffectLabelText( void ) { return "#TF_Rescue"; }
 	bool			EffectMeterShouldFlash( void );
 	float			GetOverHealBonus( CTFPlayer *pTFTarget );
 	float			GetOverHealDecayMult( CTFPlayer *pTFTarget );
-	virtual void	HookAttributes( void ) OVERRIDE;
+	void	HookAttributes( void ) OVERRIDE;
 
 private:
 	void					SubtractChargeAndUpdateDeployState( float flSubtractAmount, bool bForceDrain );
@@ -255,28 +255,28 @@ public:
 	CTFMedigunShield();
 	~CTFMedigunShield();
 
-	virtual void Spawn();
-	virtual void Precache();
-	virtual bool IsCombatItem( void ) const { return true; }
+	void Spawn() override;
+	void Precache() override;
+	bool IsCombatItem( void ) const override { return true; }
 
 	void UpdateShieldPosition( void );
 
 #ifdef GAME_DLL
-	virtual void TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
+	void TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
 
 	static CTFMedigunShield *Create( CTFPlayer *pOwner );
 	// virtual bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const;
-	virtual void StartTouch( CBaseEntity *pOther ) OVERRIDE;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const override;
+	void StartTouch( CBaseEntity *pOther ) OVERRIDE;
 	void ShieldTouch( CBaseEntity *pOther );
-	virtual void EndTouch( CBaseEntity *pOther ) OVERRIDE;
+	void EndTouch( CBaseEntity *pOther ) OVERRIDE;
 	void ShieldThink( void );
 	void RemoveShield( void );
 
 
 #else
-	virtual void ClientThink();
+	void ClientThink() override;
 #endif
 
 private:

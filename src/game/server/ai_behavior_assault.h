@@ -92,7 +92,7 @@ public:
 
 	bool IsLocked( void ) { return (m_hLockedBy.Get() != NULL); }
 
-	int DrawDebugTextOverlays();
+	int DrawDebugTextOverlays() override;
 	bool IsExclusive();
 
 	enum
@@ -179,16 +179,16 @@ class CAI_AssaultBehavior : public CAI_SimpleBehavior
 public:
 	CAI_AssaultBehavior();
 	
-	virtual const char *GetName() {	return "Assault"; }
-	virtual int	DrawDebugTextOverlays( int text_offset );
+	const char *GetName() override {	return "Assault"; }
+	int	DrawDebugTextOverlays( int text_offset ) override;
 
-	virtual void OnRestore();
+	void OnRestore() override;
 
-	bool CanRunAScriptedNPCInteraction( bool bForced );
+	bool CanRunAScriptedNPCInteraction( bool bForced ) override;
 
-	virtual bool 	CanSelectSchedule();
-	virtual void	BeginScheduleSelection();
-	virtual void	EndScheduleSelection();
+	bool 	CanSelectSchedule() override;
+	void	BeginScheduleSelection() override;
+	void	EndScheduleSelection() override;
 	
 	bool HasHitRallyPoint() { return m_bHitRallyPoint; }
 	bool HasHitAssaultPoint() { return m_bHitAssaultPoint; }
@@ -203,12 +203,12 @@ public:
 	CAssaultPoint *FindAssaultPoint( string_t iszAssaultPointName );
 	void SetAssaultPoint( CAssaultPoint *pAssaultPoint );
 
-	void GatherConditions( void );
-	void StartTask( const Task_t *pTask );
-	void RunTask( const Task_t *pTask );
-	void BuildScheduleTestBits();
-	int TranslateSchedule( int scheduleType );
-	void OnStartSchedule( int scheduleType );
+	void GatherConditions( void ) override;
+	void StartTask( const Task_t *pTask ) override;
+	void RunTask( const Task_t *pTask ) override;
+	void BuildScheduleTestBits() override;
+	int TranslateSchedule( int scheduleType ) override;
+	void OnStartSchedule( int scheduleType ) override;
 	void ClearSchedule( const char *szReason );
 
 	void InitializeBehavior();
@@ -216,10 +216,10 @@ public:
 	void SetParameters( CBaseEntity *pRallyEnt, AssaultCue_t assaultcue );
 
 	bool IsAllowedToDivert( void );
-	bool IsValidShootPosition( const Vector &vLocation, CAI_Node *pNode, CAI_Hint const *pHint );
-	float GetMaxTacticalLateralMovement( void );
+	bool IsValidShootPosition( const Vector &vLocation, CAI_Node *pNode, CAI_Hint const *pHint ) override;
+	float GetMaxTacticalLateralMovement( void ) override;
 
-	void UpdateOnRemove();
+	void UpdateOnRemove() override;
 
 	bool OnStrictAssault( void	);
 	bool UpdateForceCrouch( void );
@@ -274,8 +274,8 @@ public:
 	void			UnlockRallyPoint( void );
 
 private:
-	void			OnScheduleChange();
-	virtual int		SelectSchedule();
+	void			OnScheduleChange() override;
+	int		SelectSchedule() override;
 
 	AssaultCue_t	m_AssaultCue;			// the cue we're waiting for to begin the assault
 	AssaultCue_t	m_ReceivedAssaultCue;	// the last assault cue we received from someone/thing external.

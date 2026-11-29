@@ -74,10 +74,10 @@ public:
 	CTFFooter( Panel *parent, const char *panelName );
 	virtual ~CTFFooter();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void	ApplySettings( KeyValues *pResourceData );
-	virtual void	Paint( void );
-	virtual void	PaintBackground( void );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void	ApplySettings( KeyValues *pResourceData ) override;
+	void	Paint( void ) override;
+	void	PaintBackground( void ) override;
 
 	void			ShowButtonLabel( const char *name, bool show = true );
 	void			AddNewButtonLabel( const char *name, const char *text, const char *icon );
@@ -126,11 +126,11 @@ public:
 	}
 	virtual ~CMainMenuToolTip() {}
 
-	virtual void SetText(const char *text);
-	const char *GetText() { return NULL; }
+	void SetText(const char *text) override;
+	const char *GetText() override { return NULL; }
 
-	virtual void HideTooltip();
-	virtual void PerformLayout();
+	void HideTooltip() override;
+	void PerformLayout() override;
 
 	void SetEmbeddedPanel( vgui::EditablePanel *pPanel )
 	{
@@ -151,10 +151,10 @@ public:
 	CTFTextToolTip(vgui::Panel *parent, const char *text = NULL) : CMainMenuToolTip( parent, text )
 	{
 	}
-	virtual void PerformLayout();
-	virtual void PositionWindow( vgui::Panel *pTipPanel );
-	virtual void ShowTooltip( vgui::Panel* pCurrentPanel ) OVERRIDE;
-	virtual void SetText(const char *text)
+	void PerformLayout() override;
+	void PositionWindow( vgui::Panel *pTipPanel ) override;
+	void ShowTooltip( vgui::Panel* pCurrentPanel ) OVERRIDE;
+	void SetText(const char *text) override
 	{
 		_isDirty = true;
 		BaseClass::SetText( text );
@@ -177,12 +177,12 @@ public:
 	CExScrollingEditablePanel( Panel *pParent, const char *pszName );
 	virtual ~CExScrollingEditablePanel();
 
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void PerformLayout() OVERRIDE;
-	virtual void OnSizeChanged( int newWide, int newTall ) OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void PerformLayout() OVERRIDE;
+	void OnSizeChanged( int newWide, int newTall ) OVERRIDE;
 
 	MESSAGE_FUNC( OnScrollBarSliderMoved, "ScrollBarSliderMoved" );
-	virtual void OnMouseWheeled( int delta ) OVERRIDE;	// respond to mouse wheel events
+	void OnMouseWheeled( int delta ) OVERRIDE;	// respond to mouse wheel events
 	void ResetScrollAmount() { m_nLastScrollValue = 0; m_pScrollBar->SetValue(0); }
 	int GetScrollAmount() const { return m_nLastScrollValue; }
 protected:
@@ -211,7 +211,7 @@ public:
 
 	virtual ~CScrollableList();
 
-	virtual void PerformLayout() OVERRIDE;
+	void PerformLayout() OVERRIDE;
 
 	void AddPanel( Panel* pPanel, int nGap );
 	void ClearAutoLayoutPanels();
@@ -282,9 +282,9 @@ public:
 
 	CExpandablePanel( Panel* pParent, const char* pszName );
 
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void OnCommand( const char *command ) OVERRIDE;
-	virtual void OnThink() OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void OnCommand( const char *command ) OVERRIDE;
+	void OnThink() OVERRIDE;
 
 	virtual void OnToggleCollapse( bool bIsExpanded ) {}
 
@@ -351,13 +351,13 @@ public:
 
 	CDraggableScrollingPanel( Panel *pParent, const char *pszPanelname );
 
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void OnChildRemoved( Panel* pChild ) OVERRIDE;
-	virtual void OnTick() OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void OnChildRemoved( Panel* pChild ) OVERRIDE;
+	void OnTick() OVERRIDE;
 
-	virtual void OnMousePressed( vgui::MouseCode code ) OVERRIDE;
-	virtual void OnMouseReleased( vgui::MouseCode code ) OVERRIDE;
-	virtual void OnMouseWheeled( int delta ) OVERRIDE;
+	void OnMousePressed( vgui::MouseCode code ) OVERRIDE;
+	void OnMouseReleased( vgui::MouseCode code ) OVERRIDE;
+	void OnMouseWheeled( int delta ) OVERRIDE;
 
 	MESSAGE_FUNC_INT_INT( InternalCursorMoved, "CursorMoved", xpos, ypos );
 	MESSAGE_FUNC_PARAMS( OnSliderMoved, "SliderMoved", pParams );
@@ -371,7 +371,7 @@ public:
 private:
 
 	bool BCheckForPendingChildren();
-	virtual void OnChildSettingsApplied( KeyValues *pInResourceData, Panel *pChild ) OVERRIDE;
+	void OnChildSettingsApplied( KeyValues *pInResourceData, Panel *pChild ) OVERRIDE;
 	void UpdateChildren();
 	void CaptureChildSettings( Panel* pChild );
 
@@ -397,7 +397,7 @@ class CTFLogoPanel : public vgui::Panel
 public:
 	CTFLogoPanel( Panel *pParent, const char *pszPanelname );
 
-	virtual void Paint() OVERRIDE;
+	void Paint() OVERRIDE;
 
 protected:
 	CPanelAnimationVarAliasType( float, m_flRadius, "radius", "5", "float" );

@@ -13,12 +13,12 @@ public:
 
 	virtual ~C_TFBaseBoss() {}
 
-	ShadowType_t ShadowCastType( void );
+	ShadowType_t ShadowCastType( void ) override;
 
 	// ITFMvMBossProgressUser
-	virtual float GetBossStatusProgress() const OVERRIDE { return m_lastHealthPercentage; }
+	float GetBossStatusProgress() const OVERRIDE { return m_lastHealthPercentage; }
 
-	virtual Vector GetObserverCamOrigin( void ) { return WorldSpaceCenter(); }
+	Vector GetObserverCamOrigin( void ) override { return WorldSpaceCenter(); }
 
 private:
 

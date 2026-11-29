@@ -520,13 +520,13 @@ private:
 // IClientRenderable overrides.
 public:		
 
-	virtual const Vector&			GetRenderOrigin( void );
-	virtual const QAngle&			GetRenderAngles( void );
-	virtual const matrix3x4_t &		RenderableToWorldTransform();
-	virtual void					GetRenderBounds( Vector& mins, Vector& maxs );
-	virtual bool					ShouldDraw( void );
-	virtual bool					IsTransparent( void );
-	virtual int						DrawModel( int flags );
+	const Vector&			GetRenderOrigin( void ) override;
+	const QAngle&			GetRenderAngles( void ) override;
+	const matrix3x4_t &		RenderableToWorldTransform() override;
+	void					GetRenderBounds( Vector& mins, Vector& maxs ) override;
+	bool					ShouldDraw( void ) override;
+	bool					IsTransparent( void ) override;
+	int						DrawModel( int flags ) override;
 
 
 private:

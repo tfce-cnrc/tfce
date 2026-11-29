@@ -337,7 +337,7 @@ public:
 	}
 
 	// called after entities think
-	virtual void FrameUpdatePostEntityThink() OVERRIDE
+	void FrameUpdatePostEntityThink() OVERRIDE
 	{
 		FOR_EACH_VEC( ITFFlameManager::AutoList(), i )
 		{

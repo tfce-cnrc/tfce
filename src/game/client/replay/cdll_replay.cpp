@@ -46,29 +46,29 @@ extern IReplayMovieManager *g_pReplayMovieManager;
 class CClientReplayImp : public IClientReplay
 {
 public:
-	virtual uint64 GetServerSessionId()
+	uint64 GetServerSessionId() override
 	{
 		return GetSteamWorksSGameStatsUploader().GetServerSessionID();
 	}
 	
-	virtual IReplayScreenshotSystem *GetReplayScreenshotSystem()
+	IReplayScreenshotSystem *GetReplayScreenshotSystem() override
 	{
 		if ( g_pEngineReplay->IsSupportedModAndPlatform() )
 			return view->GetReplayScreenshotSystem();
 		return NULL;
 	}
 
-	virtual IReplayPerformancePlaybackHandler *GetPerformancePlaybackHandler()
+	IReplayPerformancePlaybackHandler *GetPerformancePlaybackHandler() override
 	{
 		return g_pReplayPerformancePlaybackHandler;
 	}
 
-	virtual bool CacheReplayRagdolls( const char* pFilename, int nStartTick )
+	bool CacheReplayRagdolls( const char* pFilename, int nStartTick ) override
 	{
 		return Replay_CacheRagdolls( pFilename, nStartTick );
 	}
 
-	virtual void OnSaveReplay( ReplayHandle_t hNewReplay, bool bShowInputDlg )
+	void OnSaveReplay( ReplayHandle_t hNewReplay, bool bShowInputDlg ) override
 	{
 		if ( bShowInputDlg )
 		{
@@ -93,7 +93,7 @@ public:
 		}
 	}
 
-	virtual void OnDeleteReplay( ReplayHandle_t hReplay )
+	void OnDeleteReplay( ReplayHandle_t hReplay ) override
 	{
 		CReplayBrowserPanel* pReplayBrowser = ReplayUI_GetBrowserPanel();
 		if ( pReplayBrowser )
@@ -102,7 +102,7 @@ public:
 		}
 	}
 
-	virtual void DisplayReplayMessage( const char *pLocalizeStr, bool bUrgent, bool bDlg, const char *pSound )
+	void DisplayReplayMessage( const char *pLocalizeStr, bool bUrgent, bool bDlg, const char *pSound ) override
 	{
 		// Display a message?
 		if ( !pLocalizeStr || !pLocalizeStr[0] )
@@ -111,7 +111,7 @@ public:
 		g_pClientMode->DisplayReplayMessage( pLocalizeStr, -1.0f, bUrgent, pSound, bDlg );
 	}
 
-	virtual void DisplayReplayMessage( const wchar_t *pText, bool bUrgent, bool bDlg, const char *pSound )
+	void DisplayReplayMessage( const wchar_t *pText, bool bUrgent, bool bDlg, const char *pSound ) override
 	{
 		if ( !pText || !pText[0] )
 			return;
@@ -123,17 +123,17 @@ public:
 		g_pClientMode->DisplayReplayMessage( pAnsi, -1.0f, bUrgent, pSound, bDlg );
 	}
 
-	virtual bool OnConfirmQuit()
+	bool OnConfirmQuit() override
 	{
 		return ReplayUI_ShowConfirmQuitDlg();
 	}
 
-	virtual void OnRenderStart()
+	void OnRenderStart() override
 	{
 		ReplayUI_OpenReplayRenderOverlay();
 	}
 
-	virtual void OnRenderComplete( const RenderMovieParams_t &RenderParams, bool bCancelled, bool bSuccess, bool bShowBrowser )
+	void OnRenderComplete( const RenderMovieParams_t &RenderParams, bool bCancelled, bool bSuccess, bool bShowBrowser ) override
 	{
 		ReplayUI_HideRenderOverlay();
 
@@ -146,23 +146,23 @@ public:
 		GetReplayGameStatsHelper().SW_ReplayStats_WriteRenderDataEnd( RenderParams, bCancelled ? "cancelled" : bSuccess ? "success" : "failed" );
 	}
 
-	virtual void InitPerformanceEditor( ReplayHandle_t hReplay )
+	void InitPerformanceEditor( ReplayHandle_t hReplay ) override
 	{
 		ReplayUI_InitPerformanceEditor( hReplay );
 	}
 
-	virtual void HidePerformanceEditor()
+	void HidePerformanceEditor() override
 	{
 		ReplayUI_ClosePerformanceEditor();
 	}
 
-	virtual bool ShouldRender()
+	bool ShouldRender() override
 	{
 		extern ConVar replay_enablerenderpreview;
 		return !g_pReplayMovieManager->IsRendering() || replay_enablerenderpreview.GetBool();
 	}
 
-	virtual void PlaySound( const char *pSound )
+	void PlaySound( const char *pSound ) override
 	{
 		if ( g_pVGuiSurface )
 		{
@@ -170,12 +170,12 @@ public:
 		}
 	}
 
-	virtual void UploadOgsData( KeyValues *pData, bool bIncludeTimeField )
+	void UploadOgsData( KeyValues *pData, bool bIncludeTimeField ) override
 	{
 		GetReplayGameStatsHelper().UploadError( pData, bIncludeTimeField );
 	}
 
-	virtual bool ShouldCompletePendingReplay( IGameEvent *pEvent )
+	bool ShouldCompletePendingReplay( IGameEvent *pEvent ) override
 	{
 #if defined( TF_CLIENT_DLL )
 		return !( pEvent->GetInt( "death_flags" ) & TF_DEATH_FEIGN_DEATH );
@@ -184,17 +184,17 @@ public:
 #endif
 	}
 
-	virtual void OnPlaybackComplete( ReplayHandle_t hReplay, int iPerformance )
+	void OnPlaybackComplete( ReplayHandle_t hReplay, int iPerformance ) override
 	{
 		ReplayUI_ReloadBrowser( hReplay, iPerformance );
 	}
 
-	virtual IReplayCamera *GetReplayCamera()
+	IReplayCamera *GetReplayCamera() override
 	{
 		return ReplayCamera();
 	}
 
-	virtual bool OnEndOfReplayReached()
+	bool OnEndOfReplayReached() override
 	{
 		CReplayPerformanceEditorPanel *pEditor = ReplayUI_GetPerformanceEditor();
 		if ( !pEditor )

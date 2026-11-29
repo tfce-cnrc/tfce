@@ -27,8 +27,8 @@ public:
 	DECLARE_DATADESC();
 	CSkyCamera();
 	~CSkyCamera();
-	virtual void Spawn( void );
-	virtual void Activate();
+	void Spawn( void ) override;
+	void Activate() override;
 
 public:
 	sky3dparams_t	m_skyboxData;

@@ -20,7 +20,7 @@ public:
 	CTFBotProxy( void );
 	virtual ~CTFBotProxy() { }
 
-	void Think( void );
+	void Think( void ) override;
 
 	// Input
 	void InputSetTeam( inputdata_t &inputdata );

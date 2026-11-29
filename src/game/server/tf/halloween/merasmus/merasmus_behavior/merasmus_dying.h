@@ -11,9 +11,9 @@
 class CMerasmusDying : public Action< CMerasmus >
 {
 public:
-	virtual ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction );
-	virtual ActionResult< CMerasmus >	Update( CMerasmus *me, float interval );
-	virtual const char *GetName( void ) const	{ return "Dying"; }		// return name of this action
+	ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction ) override;
+	ActionResult< CMerasmus >	Update( CMerasmus *me, float interval ) override;
+	const char *GetName( void ) const override	{ return "Dying"; }		// return name of this action
 };
 
 

@@ -29,7 +29,7 @@ public:
 	CTEImpact( const char *name );
 	virtual	~CTEImpact();
 
-	void Precache( void );
+	void Precache( void ) override;
 	void Test( const Vector& current_origin, const Vector& current_normal );
 
 public:

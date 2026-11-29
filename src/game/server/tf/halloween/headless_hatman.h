@@ -37,17 +37,17 @@ public:
 	CHeadlessHatmanLocomotion( INextBot *bot ) : NextBotGroundLocomotion( bot ) { }
 	virtual ~CHeadlessHatmanLocomotion() { }
 
-	virtual float GetRunSpeed( void ) const;			// get maximum running speed
-	virtual float GetStepHeight( void ) const;				// if delta Z is greater than this, we have to jump to get up
-	virtual float GetMaxJumpHeight( void ) const;			// return maximum height of a jump
+	float GetRunSpeed( void ) const override;			// get maximum running speed
+	float GetStepHeight( void ) const override;				// if delta Z is greater than this, we have to jump to get up
+	float GetMaxJumpHeight( void ) const override;			// return maximum height of a jump
 
 	/**
 	 * Should we collide with this entity?
 	 */
-	virtual bool ShouldCollideWith( const CBaseEntity *object ) const;
+	bool ShouldCollideWith( const CBaseEntity *object ) const override;
 
 private:
-	virtual float GetMaxYawRate( void ) const;				// return max rate of yaw rotation
+	float GetMaxYawRate( void ) const override;				// return max rate of yaw rotation
 };
 
 
@@ -58,13 +58,13 @@ public:
 	CHeadlessHatmanIntention( CHeadlessHatman *me );
 	virtual ~CHeadlessHatmanIntention();
 
-	virtual void Reset( void );
-	virtual void Update( void );
+	void Reset( void ) override;
+	void Update( void ) override;
 
-	virtual QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const;	// is the a place we can be?
+	QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const override;	// is the a place we can be?
 
-	virtual INextBotEventResponder *FirstContainedResponder( void ) const  { return m_behavior; }
-	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const { return NULL; }
+	INextBotEventResponder *FirstContainedResponder( void ) const override  { return m_behavior; }
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override { return NULL; }
 
 private:
 	Behavior< CHeadlessHatman > *m_behavior;
@@ -82,23 +82,23 @@ public:
 	virtual ~CHeadlessHatman();
 
 	static void PrecacheHeadlessHatman();
-	virtual void Precache();
-	virtual void Spawn( void );
+	void Precache() override;
+	void Spawn( void ) override;
 
-	virtual int OnTakeDamage_Alive( const CTakeDamageInfo &info );
+	int OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
 
 	// INextBot
-	virtual CHeadlessHatmanIntention *GetIntentionInterface( void ) const		{ return m_intention; }
-	virtual CHeadlessHatmanLocomotion	*GetLocomotionInterface( void ) const	{ return m_locomotor; }
-	virtual CHeadlessHatmanBody *GetBodyInterface( void ) const					{ return m_body; }
+	CHeadlessHatmanIntention *GetIntentionInterface( void ) const override		{ return m_intention; }
+	CHeadlessHatmanLocomotion	*GetLocomotionInterface( void ) const override	{ return m_locomotor; }
+	CHeadlessHatmanBody *GetBodyInterface( void ) const override					{ return m_body; }
 
-	virtual void Update( void );
+	void Update( void ) override;
 
 	const Vector &GetHomePosition( void ) const;
 
 	CBaseAnimating *GetAxe( void ) const;
 
-	virtual HalloweenBossType GetBossType() const { return HALLOWEEN_BOSS_HHH; }
+	HalloweenBossType GetBossType() const override { return HALLOWEEN_BOSS_HHH; }
 
 private:
 	const char *GetWeaponModel() const;
@@ -140,7 +140,7 @@ public:
 	}
 
 	// return the cost (weighted distance between) of moving from "fromArea" to "area", or -1 if the move is not allowed
-	virtual float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const
+	float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
 		if ( fromArea == NULL )
 		{

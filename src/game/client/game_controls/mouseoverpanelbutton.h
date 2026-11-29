@@ -105,7 +105,7 @@ public:
 
 #endif
 
-	virtual void ApplySettings( KeyValues *resourceData ) 
+	void ApplySettings( KeyValues *resourceData ) override 
 	{
 		BaseClass::ApplySettings( resourceData );
 
@@ -116,7 +116,7 @@ public:
 
 	T *GetClassPanel( void ) { return m_pPanel; }
 
-	virtual void OnCursorExited()
+	void OnCursorExited() override
 	{
 		if ( !m_bPreserveArmedButtons )
 		{
@@ -124,7 +124,7 @@ public:
 		}
 	}
 
-	virtual void OnCursorEntered() 
+	void OnCursorEntered() override 
 	{
 		BaseClass::OnCursorEntered();
 
@@ -161,7 +161,7 @@ public:
 		}
 	}
 
-	virtual void OnKeyCodeReleased( vgui::KeyCode code )
+	void OnKeyCodeReleased( vgui::KeyCode code ) override
 	{
 		BaseClass::OnKeyCodeReleased( code );
 

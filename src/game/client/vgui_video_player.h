@@ -30,7 +30,7 @@ class VideoPlayerPanel : public vgui::Panel		// Should this be EditablePanel ?
 		virtual			   ~VideoPlayerPanel();
 
 		virtual void 		Activate( void );
-		virtual void 		Paint( void );
+		void 		Paint( void ) override;
 		virtual void 		OnClose( void );
 		
 		bool				SetVideo( const char *pVideoFile );
@@ -59,8 +59,8 @@ class VideoPlayerPanel : public vgui::Panel		// Should this be EditablePanel ?
 
 	protected:
 
-		virtual void		OnTick( void ) { BaseClass::OnTick(); }
-		virtual void		OnCommand( const char *pcCommand ) { BaseClass::OnCommand( pcCommand ); }
+		void		OnTick( void ) override { BaseClass::OnTick(); }
+		void		OnCommand( const char *pcCommand ) override { BaseClass::OnCommand( pcCommand ); }
 
 	private:
 

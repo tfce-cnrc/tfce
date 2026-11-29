@@ -98,15 +98,15 @@ struct vehiclescript_t
 class CPhysicsHook : public CBaseGameSystemPerFrame
 {
 public:
-	virtual const char *Name() { return "CPhysicsHook"; }
+	const char *Name() override { return "CPhysicsHook"; }
 
-	virtual bool Init();
-	virtual void LevelInitPreEntity();
-	virtual void LevelInitPostEntity();
-	virtual void LevelShutdownPreEntity();
-	virtual void LevelShutdownPostEntity();
-	virtual void FrameUpdatePostEntityThink();
-	virtual void PreClientUpdate();
+	bool Init() override;
+	void LevelInitPreEntity() override;
+	void LevelInitPostEntity() override;
+	void LevelShutdownPreEntity() override;
+	void LevelShutdownPostEntity() override;
+	void FrameUpdatePostEntityThink() override;
+	void PreClientUpdate() override;
 
 	bool FindOrAddVehicleScript( const char *pScriptName, vehicleparams_t *pVehicle, vehiclesounds_t *pSounds );
 	void FlushVehicleScripts()
@@ -1064,8 +1064,8 @@ void CCollisionEvent::FluidEndTouch( IPhysicsObject *pObject, IPhysicsFluidContr
 class CSkipKeys : public IVPhysicsKeyHandler
 {
 public:
-	virtual void ParseKeyValue( void *pData, const char *pKey, const char *pValue ) {}
-	virtual void SetDefaults( void *pData ) {}
+	void ParseKeyValue( void *pData, const char *pKey, const char *pValue ) override {}
+	void SetDefaults( void *pData ) override {}
 };
 
 void PhysSolidOverride( solid_t &solid, string_t overrideScript )

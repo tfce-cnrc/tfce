@@ -35,17 +35,17 @@ public:
 
 	CMaterialModifyControl();
 
-	void Spawn( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	int UpdateTransmitState();
-	int ShouldTransmit( const CCheckTransmitInfo *pInfo );
+	void Spawn( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	int UpdateTransmitState() override;
+	int ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
 
 	void SetMaterialVar( inputdata_t &inputdata );
 	void SetMaterialVarToCurrentTime( inputdata_t &inputdata );
 	void InputStartAnimSequence( inputdata_t &inputdata );
 	void InputStartFloatLerp( inputdata_t &inputdata );
 
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();

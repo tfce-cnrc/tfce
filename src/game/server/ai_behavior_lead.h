@@ -102,20 +102,20 @@ public:
 		ClearGoal();
 	}
 	
-	virtual void OnRestore();
+	void OnRestore() override;
 
-	virtual const char *GetName() {	return "Lead"; }
+	const char *GetName() override {	return "Lead"; }
 
-	virtual int	DrawDebugTextOverlays( int text_offset );
-	virtual bool IsNavigationUrgent();
+	int	DrawDebugTextOverlays( int text_offset ) override;
+	bool IsNavigationUrgent() override;
 
 	void LeadPlayer( const AI_LeadArgs_t &leadArgs, CAI_LeadBehaviorHandler *pSink = NULL );
 	void StopLeading( void );
 
-	virtual bool CanSelectSchedule();
-	void BeginScheduleSelection();
+	bool CanSelectSchedule() override;
+	void BeginScheduleSelection() override;
 
-	virtual bool IsCurTaskContinuousMove();
+	bool IsCurTaskContinuousMove() override;
 
 	bool SetGoal( const AI_LeadArgs_t &args );
 	void ClearGoal()										{ m_goal = vec3_origin; m_waitpoint = vec3_origin; m_pSink = NULL; m_weaponname = NULL_STRING; }
@@ -175,11 +175,11 @@ public:
 	
 private:
 
-	void GatherConditions();
-	virtual int SelectSchedule();
-	virtual int TranslateSchedule( int scheduleType );
-	virtual void StartTask( const Task_t *pTask );
-	virtual void RunTask( const Task_t *pTask );
+	void GatherConditions() override;
+	int SelectSchedule() override;
+	int TranslateSchedule( int scheduleType ) override;
+	void StartTask( const Task_t *pTask ) override;
+	void RunTask( const Task_t *pTask ) override;
 
 	bool GetClosestPointOnRoute( const Vector &targetPos, Vector *pVecClosestPoint );
 	bool PlayerIsAheadOfMe( bool bForce = false );

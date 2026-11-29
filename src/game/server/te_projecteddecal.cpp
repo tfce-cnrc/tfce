@@ -27,7 +27,7 @@ public:
 					CTEProjectedDecal( const char *name );
 	virtual			~CTEProjectedDecal( void );
 
-	virtual void	Test( const Vector& current_origin, const QAngle& current_angles );
+	void	Test( const Vector& current_origin, const QAngle& current_angles ) override;
 	
 	DECLARE_SERVERCLASS();
 

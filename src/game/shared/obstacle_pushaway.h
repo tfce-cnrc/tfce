@@ -41,7 +41,7 @@ public:
 	virtual ~CPushAwayEnumerator() {}
 	
 	// Actual work code
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity )
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override
 	{
 #ifdef CLIENT_DLL
 		CBaseEntity *pEnt = ClientEntityList().GetBaseEntityFromHandle( pHandleEntity->GetRefEHandle() );
@@ -79,7 +79,7 @@ public:
 	{
 	}
 
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity )
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override
 	{
 		CBaseEntity *pEnt = gEntList.GetBaseEntity( pHandleEntity->GetRefEHandle() );
 
@@ -114,7 +114,7 @@ public:
 	{
 	}
 
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity )
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override
 	{
 		CBaseEntity *pEnt = gEntList.GetBaseEntity( pHandleEntity->GetRefEHandle() );
 

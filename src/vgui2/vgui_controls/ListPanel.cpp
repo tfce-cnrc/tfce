@@ -66,8 +66,8 @@ public:
 	ColumnButton(vgui::Panel *parent, const char *name, const char *text);
 
 	// Inherited from Button
-	virtual void ApplySchemeSettings(IScheme *pScheme);
-	virtual void OnMousePressed(MouseCode code);
+	void ApplySchemeSettings(IScheme *pScheme) override;
+	void OnMousePressed(MouseCode code) override;
 
 	void OpenColumnChoiceMenu();
 };
@@ -130,10 +130,10 @@ public:
 	Dragger(int column);
 
 	// Inherited from Panel
-	virtual void OnMousePressed(MouseCode code);
-	virtual void OnMouseDoublePressed(MouseCode code);
-	virtual void OnMouseReleased(MouseCode code);
-	virtual void OnCursorMoved(int x, int y);
+	void OnMousePressed(MouseCode code) override;
+	void OnMouseDoublePressed(MouseCode code) override;
+	void OnMouseReleased(MouseCode code) override;
+	void OnCursorMoved(int x, int y) override;
 	virtual void SetMovable(bool state);
 
 private:

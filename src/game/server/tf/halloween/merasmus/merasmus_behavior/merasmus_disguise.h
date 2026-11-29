@@ -11,10 +11,10 @@
 class CMerasmusDisguise : public Action< CMerasmus >
 {
 public:
-	virtual ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction );
-	virtual ActionResult< CMerasmus >	Update( CMerasmus *me, float interval );
-	virtual void OnEnd( CMerasmus *me, Action< CMerasmus > *nextAction );
-	virtual const char *GetName( void ) const	{ return "Disguise"; }		// return name of this action
+	ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction ) override;
+	ActionResult< CMerasmus >	Update( CMerasmus *me, float interval ) override;
+	void OnEnd( CMerasmus *me, Action< CMerasmus > *nextAction ) override;
+	const char *GetName( void ) const override	{ return "Disguise"; }		// return name of this action
 
 private:
 	void TryToDisguiseSpawn( CMerasmus *me );

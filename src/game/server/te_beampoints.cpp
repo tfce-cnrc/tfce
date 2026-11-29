@@ -31,7 +31,7 @@ public:
 					CTEBeamPoints( const char *name );
 	virtual			~CTEBeamPoints( void );
 
-	virtual void	Test( const Vector& current_origin, const QAngle& current_angles );
+	void	Test( const Vector& current_origin, const QAngle& current_angles ) override;
 	
 public:
 	CNetworkVector( m_vecStartPoint );

@@ -285,17 +285,17 @@ class CUtlShaderBuffer : public IShaderBuffer
 public:
 	CUtlShaderBuffer( CUtlBuffer &buf ) : m_pBuf( &buf ) {}
 
-	virtual size_t GetSize() const
+	size_t GetSize() const override
 	{
 		return m_pBuf->TellMaxPut();
 	}
 
-	virtual const void* GetBits() const
+	const void* GetBits() const override
 	{
 		return m_pBuf->Base();
 	}
 
-	virtual void Release()
+	void Release() override
 	{
 		Assert( 0 );
 	}

@@ -23,11 +23,11 @@ public:
 	CTFBotHintEngineerNest( void );
 	virtual ~CTFBotHintEngineerNest() { }
 
-	virtual void Spawn() OVERRIDE;
+	void Spawn() OVERRIDE;
 
-	virtual HintType GetHintType() const OVERRIDE { return HINT_ENGINEER_NEST; }
+	HintType GetHintType() const OVERRIDE { return HINT_ENGINEER_NEST; }
 
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}

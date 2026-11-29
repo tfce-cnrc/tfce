@@ -39,7 +39,7 @@ public:
 	void InputDeactivate( inputdata_t &inputdata );
 	void InputActivate( inputdata_t &inputdata );
 
-	void Think( void );
+	void Think( void ) override;
 	void Deactivate( CBaseEntity *pActivator );
 
 	float				m_flFieldOfView;

@@ -31,25 +31,25 @@ private:
 public:
 	CTFPVEWinPanel( IViewPort *pViewPort );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void FireGameEvent( IGameEvent * event );
-	virtual void OnTick();
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void FireGameEvent( IGameEvent * event ) override;
+	void OnTick() override;
 
 	virtual int GetRenderGroupPriority() { return 70; }
 
-	virtual void SetParent( vgui::VPANEL parent ) { BaseClass::SetParent( parent ); }
-	virtual const char *GetName( void ){ return PANEL_PVE_WIN; }
-	virtual void SetData( KeyValues *data ){ return; }
-	virtual void Reset();
-	virtual void Update();
-	virtual bool NeedsUpdate( void ) { return false; }
-	virtual bool HasInputElements( void ) { return true; }
-	virtual void ShowPanel( bool bShow ){ };
-	vgui::VPANEL GetVPanel( void ) { return BaseClass::GetVPanel(); }
-	virtual bool IsVisible() { return BaseClass::IsVisible(); }
+	void SetParent( vgui::VPANEL parent ) override { BaseClass::SetParent( parent ); }
+	const char *GetName( void ) override{ return PANEL_PVE_WIN; }
+	void SetData( KeyValues *data ) override{ return; }
+	void Reset() override;
+	void Update() override;
+	bool NeedsUpdate( void ) override { return false; }
+	bool HasInputElements( void ) override { return true; }
+	void ShowPanel( bool bShow ) override{ };
+	vgui::VPANEL GetVPanel( void ) override { return BaseClass::GetVPanel(); }
+	bool IsVisible() override { return BaseClass::IsVisible(); }
 
-	virtual GameActionSet_t GetPreferredActionSet() { return GAME_ACTION_SET_NONE; }
+	GameActionSet_t GetPreferredActionSet() override { return GAME_ACTION_SET_NONE; }
 
 private:
 

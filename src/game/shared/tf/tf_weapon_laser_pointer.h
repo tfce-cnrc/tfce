@@ -35,8 +35,8 @@ public:
 
 	static CLaserDot *Create( const Vector &origin, CBaseEntity *pOwner = NULL, bool bVisibleDot = true );
 #ifdef CLIENT_DLL
-	virtual int DrawModel( int flags );
-	virtual bool ShouldDraw( void ) { return false; }
+	int DrawModel( int flags ) override;
+	bool ShouldDraw( void ) override { return false; }
 #endif
 };
 
@@ -55,19 +55,19 @@ public:
 	CTFLaserPointer();
 	~CTFLaserPointer();
 
-	virtual int	GetWeaponID( void ) const			{ return TF_WEAPON_LASER_POINTER; }
+	int	GetWeaponID( void ) const override			{ return TF_WEAPON_LASER_POINTER; }
 
-	virtual void Precache();
-	virtual bool Deploy( void );
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual void ItemPostFrame( void );
-	virtual void PrimaryAttack( void );
-	virtual void SecondaryAttack( void );
+	void Precache() override;
+	bool Deploy( void ) override;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	void ItemPostFrame( void ) override;
+	void PrimaryAttack( void ) override;
+	void SecondaryAttack( void ) override;
 
-	virtual void WeaponIdle( void );
+	void WeaponIdle( void ) override;
 
-	virtual bool UsesClipsForAmmo1( void ) const { return false; }
-	virtual bool UsesClipsForAmmo2( void ) const { return false; }
+	bool UsesClipsForAmmo1( void ) const override { return false; }
+	bool UsesClipsForAmmo2( void ) const override { return false; }
 
 #ifdef GAME_DLL
 	CLaserDot*	GetLaserDot() { return m_hLaserDot.Get(); }

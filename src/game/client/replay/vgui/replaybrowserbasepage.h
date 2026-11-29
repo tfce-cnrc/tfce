@@ -41,9 +41,9 @@ public:
 	// Movie-only stuff
 	void FreeDetailsPanelMovieLock();
 	
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void OnCommand( const char *pCommand );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void OnCommand( const char *pCommand ) override;
+	void PerformLayout() override;
 
 	MESSAGE_FUNC( OnPageShow, "PageShow" );
 	MESSAGE_FUNC( OnSelectionStarted, "SelectionStarted" );
@@ -55,7 +55,7 @@ public:
 	void AddReplay( ReplayHandle_t hReplay );
 	void DeleteReplay( ReplayHandle_t hReplay );
 
-	void OnTick();
+	void OnTick() override;
 
 	virtual void CleanupUIForReplayItem( ReplayItemHandle_t hReplayItem );
 

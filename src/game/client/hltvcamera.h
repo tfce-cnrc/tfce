@@ -22,7 +22,7 @@ public:
 	void Reset();
 
 	void CalcView(Vector& origin, QAngle& angles, float& fov);
-	void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void SetMode(int iMode);
 	void SetChaseCamParams( float flOffset, float flDistance, float flTheta, float flPhi  );

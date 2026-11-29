@@ -25,7 +25,7 @@ private:
 public:
 	DECLARE_CLASS( CEnvFade, CLogicalEntity );
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
 	inline float Duration( void ) { return m_Duration; }
 	inline float HoldTime( void ) { return m_HoldTime; }
@@ -33,7 +33,7 @@ public:
 	inline void SetDuration( float duration ) { m_Duration = duration; }
 	inline void SetHoldTime( float hold ) { m_HoldTime = hold; }
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	// Inputs
 	void InputFade( inputdata_t &inputdata );

@@ -37,7 +37,7 @@ public:
 
 private:
 	// Derived classes have this called when the previewed asset changes
-	virtual void OnSelectedAssetPicked( const char *pAssetName );
+	void OnSelectedAssetPicked( const char *pAssetName ) override;
 
 	CVMTPreviewPanel *m_pVMTPreview2D;
 	CVMTPreviewPanel *m_pVMTPreview3D;

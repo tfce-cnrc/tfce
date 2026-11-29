@@ -38,11 +38,11 @@ public:
 	SplitterHandle( Splitter *parent, const char *name, SplitterMode_t mode, int nIndex );
 	~SplitterHandle();
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void OnMousePressed( MouseCode code );
-	virtual void OnMouseReleased( MouseCode code );
-	virtual void OnCursorMoved( int x, int y );
-	virtual void OnMouseDoublePressed( MouseCode code );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void OnMousePressed( MouseCode code ) override;
+	void OnMouseReleased( MouseCode code ) override;
+	void OnCursorMoved( int x, int y ) override;
+	void OnMouseDoublePressed( MouseCode code ) override;
 
 private:
 	SplitterMode_t m_nMode;
@@ -175,7 +175,7 @@ public:
 	virtual ~SplitterChildPanel() {}
 
 	// Children may have user config settings
-	bool HasUserConfigSettings()
+	bool HasUserConfigSettings() override
 	{
 		return true;
 	}

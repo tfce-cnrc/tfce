@@ -175,8 +175,8 @@ class CTriggerIgniteArrows : public CBaseTrigger
 public:
 	DECLARE_CLASS( CTriggerIgniteArrows, CBaseTrigger );
 
-	void Spawn( void );
-	void Touch( CBaseEntity *pOther );
+	void Spawn( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
 
 	DECLARE_DATADESC();
 };
@@ -241,14 +241,14 @@ public:
 	DECLARE_CLASS( CTriggerTimerDoor, CTriggerAreaCapture );
 	DECLARE_DATADESC();
 
-	virtual void Spawn( void ) OVERRIDE;
-	virtual void StartTouch( CBaseEntity *pOther ) OVERRIDE;
+	void Spawn( void ) OVERRIDE;
+	void StartTouch( CBaseEntity *pOther ) OVERRIDE;
 
-	virtual void OnStartCapture( int iTeam ) OVERRIDE;
-	virtual void OnEndCapture( int iTeam ) OVERRIDE;
+	void OnStartCapture( int iTeam ) OVERRIDE;
+	void OnEndCapture( int iTeam ) OVERRIDE;
 
 protected:
-	virtual bool CaptureModeScalesWithPlayers() const OVERRIDE { return false; }
+	bool CaptureModeScalesWithPlayers() const OVERRIDE { return false; }
 
 private:
 	CHandle<CBaseDoor>	m_hDoor;	//the door that we are linked to!
@@ -341,9 +341,9 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_CLASS( CTriggerBotTag, CBaseTrigger );
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
-	virtual void Touch( CBaseEntity *pOther );
+	void Touch( CBaseEntity *pOther ) override;
 
 private:
 	string_t m_iszTags;
@@ -422,10 +422,10 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_CLASS( CTriggerAddTFPlayerCondition, CBaseTrigger );
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
-	virtual void StartTouch( CBaseEntity *pOther );
-	virtual void EndTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 
 private:
 	ETFCond m_nCondition;
@@ -537,10 +537,10 @@ public:
 
 	CTriggerIgnite();
 
-	virtual void Spawn( void );
-	virtual void Precache( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
 
-	virtual void StartTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
 
 	void BurnThink();
 
@@ -724,10 +724,10 @@ public:
 
 	CTriggerParticle();
 
-	virtual void Spawn( void );
-	virtual void Precache( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
 
-	virtual void StartTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
 
 private:
 	string_t m_iszParticleName;
@@ -804,9 +804,9 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_CLASS( CTriggerRemoveTFPlayerCondition, CBaseTrigger );
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
-	virtual void StartTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
 
 private:
 	ETFCond m_nCondition;
@@ -876,10 +876,10 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_CLASS( CTriggerAddOrRemoveTFPlayerAttributes, CBaseTrigger );
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
-	virtual void StartTouch( CBaseEntity *pOther );
-	virtual void EndTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 
 private:
 	bool m_bRemove;

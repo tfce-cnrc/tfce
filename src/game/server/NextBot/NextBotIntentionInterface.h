@@ -75,21 +75,21 @@ public:
 	IIntention( INextBot *bot ) : INextBotComponent( bot ) { }
 	virtual ~IIntention() { }
 
-	virtual void Reset( void )  { INextBotComponent::Reset(); }	// reset to initial state
-	virtual void Update( void ) { }								// update internal state
+	void Reset( void ) override  { INextBotComponent::Reset(); }	// reset to initial state
+	void Update( void ) override { }								// update internal state
 
 	// IContextualQuery propagation --------------------------------
-	virtual QueryResultType			ShouldPickUp( const INextBot *me, CBaseEntity *item ) const;		// if the desired item was available right now, should we pick it up?
-	virtual QueryResultType			ShouldHurry( const INextBot *me ) const;							// are we in a hurry?
-	virtual QueryResultType			ShouldRetreat( const INextBot *me ) const;							// is it time to retreat?
-	virtual QueryResultType			ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;	// should we attack "them"?
-	virtual QueryResultType			IsHindrance( const INextBot *me, CBaseEntity *blocker ) const;		// return true if we should wait for 'blocker' that is across our path somewhere up ahead.
-	virtual Vector					SelectTargetPoint( const INextBot *me, const CBaseCombatCharacter *subject ) const;		// given a subject, return the world space position we should aim at
-	virtual QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const;	// is the a place we can be?
-	virtual const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
+	QueryResultType			ShouldPickUp( const INextBot *me, CBaseEntity *item ) const override;		// if the desired item was available right now, should we pick it up?
+	QueryResultType			ShouldHurry( const INextBot *me ) const override;							// are we in a hurry?
+	QueryResultType			ShouldRetreat( const INextBot *me ) const override;							// is it time to retreat?
+	QueryResultType			ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;	// should we attack "them"?
+	QueryResultType			IsHindrance( const INextBot *me, CBaseEntity *blocker ) const override;		// return true if we should wait for 'blocker' that is across our path somewhere up ahead.
+	Vector					SelectTargetPoint( const INextBot *me, const CBaseCombatCharacter *subject ) const override;		// given a subject, return the world space position we should aim at
+	QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const override;	// is the a place we can be?
+	const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
 															   const CBaseCombatCharacter *subject,		// the subject of the danger
 															   const CKnownEntity *threat1, 
-															   const CKnownEntity *threat2 ) const;	// return the more dangerous of the two threats, or NULL if we have no opinion
+															   const CKnownEntity *threat2 ) const override;	// return the more dangerous of the two threats, or NULL if we have no opinion
 	// NOTE: As further queries are added, update the Behavior class to propagate them
 };
 

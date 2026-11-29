@@ -204,7 +204,7 @@ protected:
 	const char *GetGameInfoPath() const;
 
 private:
-	virtual CSysModule *LoadModuleDLL( const char *pDLLName );
+	CSysModule *LoadModuleDLL( const char *pDLLName ) override;
 
 	IFileSystem *m_pFileSystem;
 	char m_pGameInfoPath[ MAX_PATH ];

@@ -131,7 +131,7 @@ public:
 		Q_memset( m_Accessors, 0, sizeof( m_Accessors ) );
 	}
 
-	virtual bool Init()
+	bool Init() override
 	{
 		AddDataAccessor( TOUCHLINK, new CEntityDataInstantiator< touchlink_t > );
 		AddDataAccessor( GROUNDLINK, new CEntityDataInstantiator< groundlink_t > );
@@ -145,7 +145,7 @@ public:
 		return true;
 	}
 
-	virtual void Shutdown()
+	void Shutdown() override
 	{
 		for ( int i = 0; i < MAX_ACCESSORS; i++ )
 		{

@@ -47,13 +47,13 @@ public:
 		SetContentAlignment(Label::a_center);
 	}
 
-	void OnMouseFocusTicked()
+	void OnMouseFocusTicked() override
 	{
 		// pass straight up to parent
 		CallParentFunction(new KeyValues("MouseFocusTicked"));
 	}
  
-	virtual void ApplySchemeSettings(IScheme *pScheme)
+	void ApplySchemeSettings(IScheme *pScheme) override
 	{
 		Button::ApplySchemeSettings(pScheme);
 
@@ -68,7 +68,7 @@ public:
 
 	// Don't request focus.
 	// This will keep cursor focus in main window in text entry windows.
-	virtual void OnMousePressed(MouseCode code)
+	void OnMousePressed(MouseCode code) override
 	{
 		if (!IsEnabled())
 			return;
@@ -87,7 +87,7 @@ public:
 			input()->SetMouseCapture(GetVPanel());
 		}
 	}
-    virtual void OnMouseReleased(MouseCode code)
+    void OnMouseReleased(MouseCode code) override
     {
 		if (!IsEnabled())
 			return;

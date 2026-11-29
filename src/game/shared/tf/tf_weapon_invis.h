@@ -39,29 +39,29 @@ public:
 
 	CTFWeaponInvis() {}
 
-	virtual void	Spawn();
-	virtual void	OnActiveStateChanged( int iOldState );
-	virtual void	PrimaryAttack( void );
-	virtual void	SecondaryAttack();
-	virtual bool	Deploy( void );
+	void	Spawn() override;
+	void	OnActiveStateChanged( int iOldState ) override;
+	void	PrimaryAttack( void ) override;
+	void	SecondaryAttack() override;
+	bool	Deploy( void ) override;
 
-	virtual void	HideThink( void );
-	void			CheckHideTime();
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
+	void	HideThink( void ) override;
+			void	CheckHideTime();
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
-	virtual int		GetWeaponID( void ) const						{ return TF_WEAPON_INVIS; }
+	int		GetWeaponID( void ) const override						{ return TF_WEAPON_INVIS; }
 	virtual bool	ShouldDrawCrosshair( void )						{ return false; }
-	virtual bool	HasPrimaryAmmo()								{ return true; }
-	virtual bool	CanBeSelected()									{ return true; }
+	bool	HasPrimaryAmmo() override								{ return true; }
+	bool	CanBeSelected() override									{ return true; }
 
-	virtual bool	VisibleInWeaponSelection( void )				{ return false; }
+	bool	VisibleInWeaponSelection( void ) override				{ return false; }
 
-	virtual bool	ShouldShowControlPanels( void )					{ return true; }
+	bool	ShouldShowControlPanels( void ) override					{ return true; }
 
-	virtual void	SetWeaponVisible( bool visible );
+	void	SetWeaponVisible( bool visible ) override;
 
-	virtual void	ItemPostFrame( void );
-	virtual void	ItemBusyFrame( void );
+	void	ItemPostFrame( void ) override;
+	void	ItemBusyFrame( void ) override;
 	void			CheckFeignArmedCloak( void );
 
 	int				GetInvisType( void ) { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
@@ -75,12 +75,12 @@ public:
 	virtual void	CleanupInvisibilityWatch( void );
 
 	virtual	bool	AllowsAutoSwitchTo( void )						{ return false; }
-	virtual bool	CanDeploy( void )								{ return false; }
+	bool	CanDeploy( void ) override								{ return false; }
 
-	virtual const char *GetViewModel( int viewmodelindex  ) const;
+	const char *GetViewModel( int viewmodelindex  ) const override;
 
 #ifndef CLIENT_DLL
-	virtual void	GetControlPanelInfo( int nPanelIndex, const char *&pPanelName );
+	void	GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) override;
 #endif
 
 private:

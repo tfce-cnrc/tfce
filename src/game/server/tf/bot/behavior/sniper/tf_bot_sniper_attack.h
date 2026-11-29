@@ -13,20 +13,20 @@ class CTFBotSniperAttack : public Action< CTFBot >
 public:
 	static bool IsPossible( CTFBot *me );			// return true if this Action has what it needs to perform right now
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	void OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
-	virtual ActionResult< CTFBot >	OnSuspend( CTFBot *me, Action< CTFBot > *interruptingAction );
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
+	ActionResult< CTFBot >	OnSuspend( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
-	virtual Vector SelectTargetPoint( const INextBot *me, const CBaseCombatCharacter *subject ) const;		// given a subject, return the world space position we should aim at
+	Vector SelectTargetPoint( const INextBot *me, const CBaseCombatCharacter *subject ) const override;		// given a subject, return the world space position we should aim at
 
-	virtual const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
+	const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
 															   const CBaseCombatCharacter *subject,
 															   const CKnownEntity *threat1, 
-															   const CKnownEntity *threat2 ) const;	// return the more dangerous of the two threats to 'subject', or NULL if we have no opinion
+															   const CKnownEntity *threat2 ) const override;	// return the more dangerous of the two threats to 'subject', or NULL if we have no opinion
 
-	virtual const char *GetName( void ) const	{ return "SniperAttack"; };
+	const char *GetName( void ) const override	{ return "SniperAttack"; };
 
 private:
 	CountdownTimer m_lingerTimer;

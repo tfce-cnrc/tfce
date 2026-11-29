@@ -28,8 +28,8 @@ class CBasePlatTrain : public CBaseToggle
 
 public:
 	~CBasePlatTrain();
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	void Precache( void );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void Precache( void ) override;
 
 	// This is done to fix spawn flag collisions between this class and a derived class
 	virtual bool IsTogglePlat( void ) { return (m_spawnflags & SF_PLAT_TOGGLE) ? true : false; }
@@ -131,12 +131,12 @@ class CFuncPlat : public CBasePlatTrain
 {
 	DECLARE_CLASS( CFuncPlat, CBasePlatTrain );
 public:
-	void Spawn( void );
-	void Precache( void );
-	bool CreateVPhysics();
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	bool CreateVPhysics() override;
 	void Setup( void );
 
-	virtual void Blocked( CBaseEntity *pOther );
+	void Blocked( CBaseEntity *pOther ) override;
 	void PlatUse( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 
 	void	CallGoDown( void ) { GoDown(); }
@@ -186,9 +186,9 @@ class CPlatTrigger : public CBaseEntity
 {
 	DECLARE_CLASS( CPlatTrigger, CBaseEntity );
 public:
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
 	void SpawnInsideTrigger( CFuncPlat *pPlatform );
-	void Touch( CBaseEntity *pOther );
+	void Touch( CBaseEntity *pOther ) override;
 	CFuncPlat *m_pPlatform;
 };
 
@@ -525,13 +525,13 @@ class CFuncPlatRot : public CFuncPlat
 {
 	DECLARE_CLASS( CFuncPlatRot, CFuncPlat );
 public:
-	void Spawn( void );
+	void Spawn( void ) override;
 	void SetupRotation( void );
 
-	virtual void	GoUp( void );
-	virtual void	GoDown( void );
-	virtual void	HitTop( void );
-	virtual void	HitBottom( void );
+	void	GoUp( void ) override;
+	void	GoDown( void ) override;
+	void	HitTop( void ) override;
+	void	HitBottom( void ) override;
 	
 	void			RotMove( QAngle &destAngle, float time );
 	DECLARE_DATADESC();
@@ -634,14 +634,14 @@ class CFuncTrain : public CBasePlatTrain
 {
 	DECLARE_CLASS( CFuncTrain, CBasePlatTrain );
 public:
-	void Spawn( void );
-	void Precache( void );
-	void Activate( void );
-	void OnRestore( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void Activate( void ) override;
+	void OnRestore( void ) override;
 
 	void SetupTarget( void );
-	void Blocked( CBaseEntity *pOther );
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Blocked( CBaseEntity *pOther ) override;
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	void Wait( void );
 	void Next( void );
@@ -2704,7 +2704,7 @@ class CFuncTrainControls : public CBaseEntity
 {
 	DECLARE_CLASS( CFuncTrainControls, CBaseEntity );
 public:
-	void Spawn( void );
+	void Spawn( void ) override;
 	void Find( void );
 
 	DECLARE_DATADESC();
@@ -2775,22 +2775,22 @@ class CFuncTrackChange : public CFuncPlatRot
 {
 	DECLARE_CLASS( CFuncTrackChange, CFuncPlatRot );
 public:
-	void Spawn( void );
-	void Precache( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
 
 //	virtual void	Blocked( void );
-	virtual void	GoUp( void );
-	virtual void	GoDown( void );
+	void	GoUp( void ) override;
+	void	GoDown( void ) override;
 
-	void			Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void			Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	void			Find( void );
 	TRAIN_CODE		EvaluateTrain( CPathTrack *pcurrent );
 	void			UpdateTrain( QAngle &dest );
-	virtual void	HitBottom( void );
-	virtual void	HitTop( void );
-	void			Touch( CBaseEntity *pOther );
+	void	HitBottom( void ) override;
+	void	HitTop( void ) override;
+	void			Touch( CBaseEntity *pOther ) override;
 	virtual void	UpdateAutoTargets( int toggleState );
-	virtual	bool	IsTogglePlat( void ) { return true; }
+	bool	IsTogglePlat( void ) override { return true; }
 
 	void			DisableUse( void ) { m_use = 0; }
 	void			EnableUse( void ) { m_use = 1; }
@@ -3153,8 +3153,8 @@ class CFuncTrackAuto : public CFuncTrackChange
 {
 	DECLARE_CLASS( CFuncTrackAuto, CFuncTrackChange );
 public:
-	void			Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
-	virtual void	UpdateAutoTargets( int toggleState );
+	void			Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
+	void	UpdateAutoTargets( int toggleState ) override;
 	void			TriggerTrackChange( inputdata_t &inputdata );
 
 	DECLARE_DATADESC();

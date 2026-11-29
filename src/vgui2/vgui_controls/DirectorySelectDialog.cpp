@@ -79,7 +79,7 @@ public:
 			vgui::input()->SetAppModalSurface( m_PrevAppFocusPanel );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -88,7 +88,7 @@ public:
 		m_pCancelButton->SetBounds(GetWide() - 94, 64, 72, 24);
 	}
 
-	virtual void OnCommand(const char *command)
+	void OnCommand(const char *command) override
 	{
 		if (!stricmp(command, "OK"))
 		{
@@ -101,7 +101,7 @@ public:
 		}
 	}
 
-	virtual void OnClose()
+	void OnClose() override
 	{
 		BaseClass::OnClose();
 		MarkForDeletion();

@@ -34,7 +34,7 @@ public:
 		m_pShooter = pShooter;
 	}
 
-	virtual bool EnumEntity( IHandleEntity *pHandleEntity ) OVERRIDE;
+	bool EnumEntity( IHandleEntity *pHandleEntity ) OVERRIDE;
 
 	const CUtlVector< CBaseEntity* >& GetTargets() { return m_Targets; }
 
@@ -61,13 +61,13 @@ public:
 
 	CTFFlameManager();
 
-	virtual void UpdateOnRemove( void ) OVERRIDE;
+	void UpdateOnRemove( void ) OVERRIDE;
 
 #ifdef GAME_DLL
 	void PostEntityThink( void );
 
 	static CTFFlameManager* Create( CBaseEntity *pOwner, bool bIsAdditionalManager = false );
-	virtual bool AddPoint( int iCurrentTick ) OVERRIDE;
+	bool AddPoint( int iCurrentTick ) OVERRIDE;
 	void HookAttributes();
 	void UpdateDamage( int iDmgType, float flDamage, float flBurnFrequency, bool bCritFromBehind );
 	bool BCanBurnEntityThisFrame( CBaseEntity *pEnt ) const;
@@ -78,42 +78,42 @@ public:
 	void StopFiring();
 
 #ifdef CLIENT_DLL
-	virtual void OnPreDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void OnPreDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 #endif // CLIENT_DLL
 	
 	CBaseEntity *GetAttacker( void ) { return m_hAttacker.Get(); }
 
 protected:
-	virtual void InitializePoint( tf_point_t *pPoint, int nPointIndex ) OVERRIDE;
-	virtual Vector GetInitialPosition() const OVERRIDE;
-	virtual Vector GetInitialVelocity() const OVERRIDE;
+	void InitializePoint( tf_point_t *pPoint, int nPointIndex ) OVERRIDE;
+	Vector GetInitialPosition() const OVERRIDE;
+	Vector GetInitialVelocity() const OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual bool ShouldCollide( CBaseEntity *pEnt ) const OVERRIDE;
-	virtual void OnCollide( CBaseEntity *pEnt, int iPointIndex ) OVERRIDE;
+	bool ShouldCollide( CBaseEntity *pEnt ) const OVERRIDE;
+	void OnCollide( CBaseEntity *pEnt, int iPointIndex ) OVERRIDE;
 #endif // GAME_DLL
 
-	virtual tf_point_t *AllocatePoint() OVERRIDE { return new flame_point_t; }
+	tf_point_t *AllocatePoint() OVERRIDE { return new flame_point_t; }
 
 #ifdef CLIENT_DLL
-	virtual void OnClientPointAdded( const tf_point_t *pNewestPoint ) OVERRIDE;
+	void OnClientPointAdded( const tf_point_t *pNewestPoint ) OVERRIDE;
 #endif // CLIENT_DLL
 
-	virtual void Update() OVERRIDE;
+	void Update() OVERRIDE;
 
-	virtual bool OnPointHitWall( tf_point_t *pPoint, Vector &vecNewPos, Vector &vecNewVelocity, const trace_t& tr, float flDT ) OVERRIDE;
-	virtual void ModifyAdditionalMovementInfo( tf_point_t *pPoint, float flDT ) OVERRIDE;
+	bool OnPointHitWall( tf_point_t *pPoint, Vector &vecNewPos, Vector &vecNewVelocity, const trace_t& tr, float flDT ) OVERRIDE;
+	void ModifyAdditionalMovementInfo( tf_point_t *pPoint, float flDT ) OVERRIDE;
 
-	virtual float	GetInitialSpeed() const OVERRIDE;
-	virtual float	GetLifeTime() const OVERRIDE;
-	virtual float	GetGravity() const OVERRIDE;
-	virtual float	GetDrag() const OVERRIDE;
-	virtual Vector	GetAdditionalVelocity( const tf_point_t *pPoint ) const OVERRIDE;
+	float	GetInitialSpeed() const OVERRIDE;
+	float	GetLifeTime() const OVERRIDE;
+	float	GetGravity() const OVERRIDE;
+	float	GetDrag() const OVERRIDE;
+	Vector	GetAdditionalVelocity( const tf_point_t *pPoint ) const OVERRIDE;
 
-	virtual float	GetRadius( const tf_point_t *pPoint ) const OVERRIDE;
+	float	GetRadius( const tf_point_t *pPoint ) const OVERRIDE;
 
-	virtual int	GetMaxPoints() const OVERRIDE { return 30; } // this should match with the number of CP defined in particle system
+	int	GetMaxPoints() const OVERRIDE { return 30; } // this should match with the number of CP defined in particle system
 
 private:
 

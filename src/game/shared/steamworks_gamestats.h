@@ -42,13 +42,13 @@ public:
 
 #ifdef	CLIENT_DLL
 	// Called before rendering
-	virtual void PreRender() {}
+	void PreRender() override {}
 
 	// Gets called each frame
-	virtual void Update( float frametime ) {}
+	void Update( float frametime ) override {}
 
 	// Called after rendering
-	virtual void PostRender() {}
+	void PostRender() override {}
 
 	void AddClientPerfData( KeyValues *pKV );
 	void SetServerSessionID( uint64 serverID );
@@ -88,22 +88,22 @@ public:
 
 	// Init, shutdown
 	// return true on success. false to abort DLL init!
-	virtual bool Init();
-	virtual void PostInit() {}
-	virtual void Shutdown() {}
+	bool Init() override;
+	void PostInit() override {}
+	void Shutdown() override {}
 
 	// Level init, shutdown
-	virtual void LevelInitPreEntity() {}
-	virtual void LevelInitPostEntity() {}
+	void LevelInitPreEntity() override {}
+	void LevelInitPostEntity() override {}
 	virtual void LevelShutdown();
 
-	virtual void OnSave() {}
-	virtual void OnRestore() {}
-	virtual void SafeRemoveIfDesired() {}
+	void OnSave() override {}
+	void OnRestore() override {}
+	void SafeRemoveIfDesired() override {}
 
-	virtual bool IsPerFrame() { return true; }
+	bool IsPerFrame() override { return true; }
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 	EResult		AddStatsForUpload( KeyValues *pKV, bool bSendImmediately=true );
 	time_t		GetTimeSinceEpoch();
 	void		FlushStats();

@@ -31,12 +31,12 @@ public:
 	CCurrencyPack();
 	~CCurrencyPack();
 
-	void	Spawn( void );
-	void	Precache( void );
-	void	UpdateOnRemove( void );
-	virtual int UpdateTransmitState() OVERRIDE;
-	virtual int ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
-	bool	MyTouch( CBasePlayer *pPlayer );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	UpdateOnRemove( void ) override;
+	int UpdateTransmitState() OVERRIDE;
+	int ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
+	bool	MyTouch( CBasePlayer *pPlayer ) override;
 	virtual bool AffectedByRadiusCollection() const { return true; }
 
 	void	SetAmount( float flAmount );
@@ -45,10 +45,10 @@ public:
 	void	DistributedBy( CBasePlayer* pMoneyMaker );
 	
 	virtual CurrencyRewards_t	GetPackSize( void ) { return TF_CURRENCY_PACK_LARGE; }
-	virtual const char *GetDefaultPowerupModel( void ) { return "models/items/currencypack_large.mdl"; }
+	const char *GetDefaultPowerupModel( void ) override { return "models/items/currencypack_large.mdl"; }
 
 protected:
-	virtual void ComeToRest( void );
+	void ComeToRest( void ) override;
 
 	void BlinkThink( void );
 
@@ -66,8 +66,8 @@ class CCurrencyPackMedium : public CCurrencyPack
 public:
 	DECLARE_CLASS( CCurrencyPackMedium, CCurrencyPack );
 
-	virtual CurrencyRewards_t	GetPackSize( void ) { return TF_CURRENCY_PACK_MEDIUM; }
-	virtual const char *GetDefaultPowerupModel( void ) { return "models/items/currencypack_medium.mdl"; }
+	CurrencyRewards_t	GetPackSize( void ) override { return TF_CURRENCY_PACK_MEDIUM; }
+	const char *GetDefaultPowerupModel( void ) override { return "models/items/currencypack_medium.mdl"; }
 };
 
 class CCurrencyPackSmall : public CCurrencyPack
@@ -75,8 +75,8 @@ class CCurrencyPackSmall : public CCurrencyPack
 public:
 	DECLARE_CLASS( CCurrencyPackSmall, CCurrencyPack );
 
-	virtual CurrencyRewards_t	GetPackSize( void ) { return TF_CURRENCY_PACK_SMALL; }
-	virtual const char *GetDefaultPowerupModel( void ) { return "models/items/currencypack_small.mdl"; }
+	CurrencyRewards_t	GetPackSize( void ) override { return TF_CURRENCY_PACK_SMALL; }
+	const char *GetDefaultPowerupModel( void ) override { return "models/items/currencypack_small.mdl"; }
 };
 
 class CCurrencyPackCustom : public CCurrencyPack
@@ -84,8 +84,8 @@ class CCurrencyPackCustom : public CCurrencyPack
 public:
 	DECLARE_CLASS( CCurrencyPackCustom, CCurrencyPack );
 
-	virtual CurrencyRewards_t	GetPackSize( void ) { return TF_CURRENCY_PACK_CUSTOM; }
-	virtual const char *GetDefaultPowerupModel( void );
+	CurrencyRewards_t	GetPackSize( void ) override { return TF_CURRENCY_PACK_CUSTOM; }
+	const char *GetDefaultPowerupModel( void ) override;
 };
 
 

@@ -23,9 +23,9 @@ abstract_class CAI_BaseFlyingBot : public CAI_BaseNPC
 public:
 	DECLARE_DATADESC();
 
-	void			StartTask( const Task_t *pTask );
-	void			GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity);
-	virtual QAngle	BodyAngles();
+	void			StartTask( const Task_t *pTask ) override;
+	void			GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity) override;
+	QAngle	BodyAngles() override;
 
 protected:
 	
@@ -116,7 +116,7 @@ protected:
 
 	virtual void MoveToTarget(float flInterval, const Vector &MoveTarget) = 0;
 
-	void TranslateNavGoal( CBaseEntity *pTarget, Vector &chasePosition );
+	void TranslateNavGoal( CBaseEntity *pTarget, Vector &chasePosition ) override;
 
 	// -------------------------------
 	//  Movement vars

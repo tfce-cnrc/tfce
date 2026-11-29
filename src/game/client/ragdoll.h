@@ -59,22 +59,22 @@ public:
 		float boneDt,
 		bool bFixedConstraints=false );
 
-	virtual void RagdollBone( C_BaseEntity *ent, mstudiobone_t *pbones, int boneCount, bool *boneSimulated, CBoneAccessor &pBoneToWorld );
-	virtual const Vector& GetRagdollOrigin( );
-	virtual void GetRagdollBounds( Vector &theMins, Vector &theMaxs );
+	void RagdollBone( C_BaseEntity *ent, mstudiobone_t *pbones, int boneCount, bool *boneSimulated, CBoneAccessor &pBoneToWorld ) override;
+	const Vector& GetRagdollOrigin( ) override;
+	void GetRagdollBounds( Vector &theMins, Vector &theMaxs ) override;
 	void	BuildRagdollBounds( C_BaseEntity *ent );
 	
-	virtual IPhysicsObject *GetElement( int elementNum );
+	IPhysicsObject *GetElement( int elementNum ) override;
 	virtual IPhysicsConstraintGroup *GetConstraintGroup() { return m_ragdoll.pGroup; }
-	virtual void DrawWireframe();
-	virtual void VPhysicsUpdate( IPhysicsObject *pPhysics );
-	virtual int RagdollBoneCount() const { return m_ragdoll.listCount; }
+	void DrawWireframe() override;
+	void VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
+	int RagdollBoneCount() const override { return m_ragdoll.listCount; }
 	//=============================================================================
 	// HPE_BEGIN:
 	// [menglish] Transforms a vector from the given bone's space to world space
 	//=============================================================================
 	 
-	virtual bool TransformVectorToWorld(int iBoneIndex, const Vector *vTemp, Vector *vOut);
+	bool TransformVectorToWorld(int iBoneIndex, const Vector *vTemp, Vector *vOut) override;
 	 
 	//=============================================================================
 	// HPE_END

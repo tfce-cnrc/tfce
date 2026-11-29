@@ -294,7 +294,7 @@ public:
 		return m_pData;
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		// get our button text
 		int colCount = m_pListPanel->GetColumnCountBySection(m_iSectionID);
@@ -475,7 +475,7 @@ public:
 		BaseClass::PerformLayout();
 	}
 
-	virtual void ApplySchemeSettings(IScheme *pScheme)
+	void ApplySchemeSettings(IScheme *pScheme) override
 	{
 		BaseClass::ApplySchemeSettings(pScheme);
 
@@ -508,7 +508,7 @@ public:
 		ClearImages();
 	}
 
-	virtual void PaintBackground()
+	void PaintBackground() override
 	{
 		int wide, tall;
 		GetSize(wide, tall);
@@ -533,7 +533,7 @@ public:
 		surface()->DrawFilledRect(0, m_nHorizFillInset, wide, tall - m_nHorizFillInset);
 	}
 
-	virtual void Paint()
+	void Paint() override
 	{
 		BaseClass::Paint();
 
@@ -607,7 +607,7 @@ public:
 		}
 	}
 
-	virtual void OnMousePressed(MouseCode code)
+	void OnMousePressed(MouseCode code) override
 	{
 		if ( m_pListPanel && m_pListPanel->IsClickable() && IsEnabled() )
 		{
@@ -646,19 +646,19 @@ public:
 		return m_bSelected;
 	}
 
-    virtual void OnSetFocus()
+    void OnSetFocus() override
     {
         InvalidateLayout(); // force the layout to be redone so we can change text color according to focus
         BaseClass::OnSetFocus();
     }
 
-    virtual void OnKillFocus()
+    void OnKillFocus() override
     {
         InvalidateLayout(); // force the layout to be redone so we can change text color according to focus
         BaseClass::OnSetFocus();
     }
 
-	virtual void OnMouseDoublePressed(MouseCode code)
+	void OnMouseDoublePressed(MouseCode code) override
 	{
 		//=============================================================================
 		// HPE_BEGIN:

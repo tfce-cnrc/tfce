@@ -44,9 +44,9 @@ public:
 
 	CTFBat();
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_BAT; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_BAT; }
 	virtual bool		BatDeflects() { return false; }
-	virtual void		Smack( void );
+	void		Smack( void ) override;
 	virtual void		PlayDeflectionSound( bool bPlayer );
 
 private:
@@ -66,7 +66,7 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_BAT_FISH; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_BAT_FISH; }
 };
 
 //=============================================================================
@@ -82,12 +82,12 @@ public:
 
 	CTFBat_Wood();
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_BAT_WOOD; }
-	virtual bool		BatDeflects() { return false; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_BAT_WOOD; }
+	bool		BatDeflects() override { return false; }
 
-	virtual void		SecondaryAttack( void );
+	void		SecondaryAttack( void ) override;
 	virtual void		SecondaryAttackAnim( CTFPlayer *pPlayer );
-	virtual bool		SendWeaponAnim( int iActivity );
+	bool		SendWeaponAnim( int iActivity ) override;
 
 	virtual bool		CanLaunchBalls( void );
 	virtual bool		CanPickUpBalls( void )				{ return true; }
@@ -95,21 +95,21 @@ public:
 	virtual void		LaunchBall( void );
 	void				LaunchBallThink( void );
 
-	virtual float		InternalGetEffectBarRechargeTime( void ) { return 10.f; }
-	virtual int			GetEffectBarAmmo( void ) { return TF_AMMO_GRENADES1; }
+	float		InternalGetEffectBarRechargeTime( void ) override { return 10.f; }
+	int			GetEffectBarAmmo( void ) override { return TF_AMMO_GRENADES1; }
 
 #ifdef GAME_DLL
 	virtual void		GetBallDynamics( Vector& vecLoc, QAngle& vecAngles, Vector& vecVelocity, AngularImpulse& angImpulse, CTFPlayer* pPlayer );
 #endif
 
 #ifdef CLIENT_DLL
-	virtual void		SetWeaponVisible( bool visible );
+	void		SetWeaponVisible( bool visible ) override;
 
 	// Child removal:
-	virtual	void		Drop( const Vector &vecVelocity );
-	virtual void		WeaponReset( void );
-	virtual void		UpdateOnRemove( void );
-	virtual void		OnDataChanged( DataUpdateType_t updateType );
+	void		Drop( const Vector &vecVelocity ) override;
+	void		WeaponReset( void ) override;
+	void		UpdateOnRemove( void ) override;
+	void		OnDataChanged( DataUpdateType_t updateType ) override;
 	virtual void		AddBallChild( void );
 	void				RemoveBallChild( void );
 #endif
@@ -148,30 +148,30 @@ public:
 	CTFStunBall();
 
 	static CTFStunBall* Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner );
-	virtual void		Precache( void );
-	virtual void		Spawn( void );
+	void		Precache( void ) override;
+	void		Spawn( void ) override;
 	void				SetInitialSpeed( float flSpd )		{ m_flInitialSpeed = flSpd; }
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_GRENADE_STUNBALL; }
-	virtual bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return true; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_GRENADE_STUNBALL; }
+	bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return true; }
 	virtual const char *GetBallModelName( void ) const;
 	virtual const char *GetBallViewModelName( void ) const;
 
-	virtual bool		IsAllowedToExplode( void ) OVERRIDE { return false; }
-	virtual void		Explode( trace_t *pTrace, int bitsDamageType );
+	bool		IsAllowedToExplode( void ) OVERRIDE { return false; }
+	void		Explode( trace_t *pTrace, int bitsDamageType ) override;
 	virtual void		ApplyBallImpactEffectOnVictim( CBaseEntity *pOther );
-	virtual void		PipebombTouch( CBaseEntity *pOther );
-	virtual void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
+	void		PipebombTouch( CBaseEntity *pOther ) override;
+	void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
 	
-	virtual float		GetDamage( void );
-	virtual int			GetDamageType( void )				{ return DMG_CLUB; }
+	float		GetDamage( void ) override;
+	int			GetDamageType( void ) override				{ return DMG_CLUB; }
 	virtual Vector		GetDamageForce( void );
 
-	virtual float		GetShakeAmplitude( void )			{ return 0.0; }
-	virtual float		GetShakeRadius( void )				{ return 0.0; }
+	float		GetShakeAmplitude( void ) override			{ return 0.0; }
+	float		GetShakeRadius( void ) override				{ return 0.0; }
 	void				RemoveBallTrail( void );
 	
-	virtual bool		IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? false : true ); }
+	bool		IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? false : true ); }
 	virtual bool		ShouldBallTouch( CBaseEntity *pOther );
 	virtual bool		HasBallTrail( void ) const			{ return true; }
 
@@ -183,8 +183,8 @@ private:
 	float				m_flBallTrailLife;
 	EHANDLE				m_pBallTrail;
 #else
-	virtual const char *GetTrailParticleName( void );
-	virtual void	CreateTrailParticles( void );
+	const char *GetTrailParticleName( void ) override;
+	void	CreateTrailParticles( void ) override;
 
 #endif
 
@@ -202,15 +202,15 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual void		Spawn( void );
+	void		Spawn( void ) override;
 
-	virtual int			GetWeaponID( void ) const				{ return TF_WEAPON_BAT_GIFTWRAP; }
+	int			GetWeaponID( void ) const override				{ return TF_WEAPON_BAT_GIFTWRAP; }
 
 	virtual const char *GetEffectLabelText( void )				{ return "#TF_BALL"; }
-	virtual const char *GetBallViewModelName( void ) const		{ return "models/weapons/c_models/c_xms_festive_ornament.mdl"; }
+	const char *GetBallViewModelName( void ) const override		{ return "models/weapons/c_models/c_xms_festive_ornament.mdl"; }
 
 #ifdef GAME_DLL
-	virtual CBaseEntity* CreateBall( void );
+	CBaseEntity* CreateBall( void ) override;
 #endif
 };
 
@@ -228,21 +228,21 @@ public:
 #ifdef GAME_DLL
 	static CTFBall_Ornament* Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner );
 
-	virtual void		Precache( void );
+	void		Precache( void ) override;
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_GRENADE_ORNAMENT_BALL; }
-	virtual const char *GetBallModelName( void ) const;
-	virtual const char *GetBallViewModelName( void ) const;
-	virtual float		GetDamage( void ) OVERRIDE;
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_GRENADE_ORNAMENT_BALL; }
+	const char *GetBallModelName( void ) const override;
+	const char *GetBallViewModelName( void ) const override;
+	float		GetDamage( void ) OVERRIDE;
 
-	virtual bool		IsAllowedToExplode( void ) OVERRIDE { return true; }
-	virtual void		Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
+	bool		IsAllowedToExplode( void ) OVERRIDE { return true; }
+	void		Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
 
-	virtual void		PipebombTouch( CBaseEntity *pOther ) OVERRIDE;
-	virtual void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) OVERRIDE;
+	void		PipebombTouch( CBaseEntity *pOther ) OVERRIDE;
+	void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) OVERRIDE;
 	void				VPhysicsCollisionThink( void );
 
-	virtual void		ApplyBallImpactEffectOnVictim( CBaseEntity *pOther );
+	void		ApplyBallImpactEffectOnVictim( CBaseEntity *pOther ) override;
 
 protected:
 		Vector		m_vCollisionVelocity;
@@ -262,18 +262,18 @@ public:
 	DECLARE_NETWORKCLASS();
 	DECLARE_PREDICTABLE();
 
-	virtual void		Precache( void );
-	virtual bool		CanLaunchBalls( void )				{ return true; }
-	virtual bool		CanPickUpBalls( void )				{ return false; }
-	virtual void		SecondaryAttackAnim( CTFPlayer *pPlayer );
-	virtual bool		SendWeaponAnim( int iActivity );
-	virtual float		InternalGetEffectBarRechargeTime( void ) { return 15.f; }
+	void		Precache( void ) override;
+	bool		CanLaunchBalls( void ) override				{ return true; }
+	bool		CanPickUpBalls( void ) override				{ return false; }
+	void		SecondaryAttackAnim( CTFPlayer *pPlayer ) override;
+	bool		SendWeaponAnim( int iActivity ) override;
+	float		InternalGetEffectBarRechargeTime( void ) override { return 15.f; }
 	virtual const char	*GetEffectLabelText( void )			{ return "#TF_Fireball"; }
 
 #ifdef GAME_DLL
-	virtual CBaseEntity	*CreateBall( void );
+	CBaseEntity	*CreateBall( void ) override;
 #else
-	virtual void		AddBallChild( void ) {}
+	void		AddBallChild( void ) override {}
 #endif
 };
 
@@ -289,19 +289,19 @@ public:
 	DECLARE_NETWORKCLASS();
 	DECLARE_PREDICTABLE();
 
-	virtual void		Precache( void );
-	virtual bool		CanLaunchBalls( void )				{ return true; }
-	virtual bool		CanPickUpBalls( void )				{ return false; }
-	virtual void		SecondaryAttackAnim( CTFPlayer *pPlayer );
-	virtual bool		SendWeaponAnim( int iActivity );
+	void		Precache( void ) override;
+	bool		CanLaunchBalls( void ) override				{ return true; }
+	bool		CanPickUpBalls( void ) override				{ return false; }
+	void		SecondaryAttackAnim( CTFPlayer *pPlayer ) override;
+	bool		SendWeaponAnim( int iActivity ) override;
 	virtual const char	*GetEffectLabelText( void )			{ return "#TF_Snack"; }
 
 #ifdef GAME_DLL
-	virtual CBaseEntity	*CreateBall( void );
+	CBaseEntity	*CreateBall( void ) override;
 
 	EHANDLE				m_hThrownSnack;
 #else
-	virtual void		AddBallChild( void ) {}
+	void		AddBallChild( void ) override {}
 #endif
 };
 
@@ -317,16 +317,16 @@ public:
 	DECLARE_NETWORKCLASS();
 
 #ifdef GAME_DLL
-	virtual void		Precache( void );
-	virtual void		Spawn( void );
+	void		Precache( void ) override;
+	void		Spawn( void ) override;
 
-	virtual bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return false; }
-	virtual bool		HasBallTrail( void ) const			{ return false; }
-	virtual float		GetDamage( void );
-	virtual int			GetDamageType( void )				{ return DMG_BURN; }
-	virtual void		PipebombTouch( CBaseEntity *pOther );
-	virtual void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
-	virtual void		ApplyBallImpactEffectOnVictim( CBaseEntity *pOther );
+	bool		HasFlightTimeEffects( void ) const OVERRIDE	{ return false; }
+	bool		HasBallTrail( void ) const override			{ return false; }
+	float		GetDamage( void ) override;
+	int			GetDamageType( void ) override				{ return DMG_BURN; }
+	void		PipebombTouch( CBaseEntity *pOther ) override;
+	void		VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
+	void		ApplyBallImpactEffectOnVictim( CBaseEntity *pOther ) override;
 
 private:
 	void				CollisionThink( void );
@@ -334,8 +334,8 @@ private:
 
 	EHANDLE				m_hCollided;
 #else
-	virtual const char	*GetTrailParticleName( void );
-	virtual void		CreateTrailParticles( void );
+	const char	*GetTrailParticleName( void ) override;
+	void		CreateTrailParticles( void ) override;
 #endif
 };
 

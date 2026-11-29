@@ -589,17 +589,17 @@ class CFuncNavObstruction : public CBaseEntity, public INavAvoidanceObstacle
 	DECLARE_CLASS( CFuncNavObstruction, CBaseEntity );
 
 public:
-	void Spawn();
-	virtual void UpdateOnRemove( void );
+	void Spawn() override;
+	void UpdateOnRemove( void ) override;
 
 	void InputEnable( inputdata_t &inputdata );
 	void InputDisable( inputdata_t &inputdata );
 
-	virtual bool IsPotentiallyAbleToObstructNavAreas( void ) const { return true; }		// could we at some future time obstruct nav?
-	virtual float GetNavObstructionHeight( void ) const { return JumpCrouchHeight; }	// height at which to obstruct nav areas
-	virtual bool CanObstructNavAreas( void ) const { return !m_bDisabled; }				// can we obstruct nav right this instant?
-	virtual CBaseEntity *GetObstructingEntity( void ) { return this; }
-	virtual void OnNavMeshLoaded( void )
+	bool IsPotentiallyAbleToObstructNavAreas( void ) const override { return true; }		// could we at some future time obstruct nav?
+	float GetNavObstructionHeight( void ) const override { return JumpCrouchHeight; }	// height at which to obstruct nav areas
+	bool CanObstructNavAreas( void ) const override { return !m_bDisabled; }				// can we obstruct nav right this instant?
+	CBaseEntity *GetObstructingEntity( void ) override { return this; }
+	void OnNavMeshLoaded( void ) override
 	{
 		if ( !m_bDisabled )
 		{
@@ -607,7 +607,7 @@ public:
 		}
 	}
 
-	int DrawDebugTextOverlays( void );
+	int DrawDebugTextOverlays( void ) override;
 
 	bool operator()( CNavArea *area );	// functor that obstructs areas in our extent
 

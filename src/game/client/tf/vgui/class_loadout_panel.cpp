@@ -1514,7 +1514,7 @@ public:
 		Assert( m_pList );
 	}
 
-	virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value )
+	bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) override
 	{
 		Assert( pAttrDef );
 

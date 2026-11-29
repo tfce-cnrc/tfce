@@ -51,32 +51,32 @@ public:
 	~CTFRocketLauncher();
 
 #ifndef CLIENT_DLL
-	virtual void	Precache();
+	void	Precache() override;
 #endif
-	virtual void	ModifyEmitSoundParams( EmitSound_t &params );
+	void	ModifyEmitSoundParams( EmitSound_t &params ) override;
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_ROCKETLAUNCHER; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_ROCKETLAUNCHER; }
 
-	virtual void	Misfire( void );
-	virtual CBaseEntity *FireProjectile( CTFPlayer *pPlayer );
-	virtual void	ItemPostFrame( void );
-	virtual bool	DefaultReload( int iClipSize1, int iClipSize2, int iActivity );
+	void	Misfire( void ) override;
+	CBaseEntity *FireProjectile( CTFPlayer *pPlayer ) override;
+	void	ItemPostFrame( void ) override;
+	bool	DefaultReload( int iClipSize1, int iClipSize2, int iActivity ) override;
 
-	virtual int		GetWeaponProjectileType( void ) const OVERRIDE;
+	int		GetWeaponProjectileType( void ) const OVERRIDE;
 
-	virtual bool	IsBlastImpactWeapon( void ) const { return !IsEnergyWeapon(); }
+	bool	IsBlastImpactWeapon( void ) const override { return !IsEnergyWeapon(); }
 
-	virtual bool	CheckReloadMisfire( void ) OVERRIDE;
+	bool	CheckReloadMisfire( void ) OVERRIDE;
 
-	virtual bool	ShouldBlockPrimaryFire() OVERRIDE;
+	bool	ShouldBlockPrimaryFire() OVERRIDE;
 
-	virtual bool	ReloadSingly( void ) OVERRIDE;
+	bool	ReloadSingly( void ) OVERRIDE;
 
 #ifdef CLIENT_DLL
-	virtual void CreateMuzzleFlashEffects( C_BaseEntity *pAttachEnt, int nIndex );
+	void CreateMuzzleFlashEffects( C_BaseEntity *pAttachEnt, int nIndex ) override;
 #endif
 
-	virtual bool	CanInspect() const OVERRIDE;
+	bool	CanInspect() const OVERRIDE;
 
 private:
 	bool	IsLoadingExhausted( void );
@@ -106,7 +106,7 @@ public:
 	DECLARE_DATADESC();
 #endif
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT; }
 };
 
 // ------------------------------------------------------------------------------------------------------------------------
@@ -124,10 +124,10 @@ public:
 
 	CTFRocketLauncher_AirStrike();
 
-	virtual int		GetWeaponID( void ) const		{ return TF_WEAPON_ROCKETLAUNCHER; }
+	int		GetWeaponID( void ) const override		{ return TF_WEAPON_ROCKETLAUNCHER; }
 
-	virtual void	PrimaryAttack( void ) OVERRIDE;
-	virtual void	ItemPostFrame( void ) OVERRIDE;
+	void	PrimaryAttack( void ) OVERRIDE;
+	void	ItemPostFrame( void ) OVERRIDE;
 
 private:
 	float			m_flSlowNextAttack;			// Next attack time set by the last shot fired while not blast jumping
@@ -149,13 +149,13 @@ public:
 
 	//CTFRocketLauncher_Mortar();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_ROCKETLAUNCHER; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_ROCKETLAUNCHER; }
 
-	virtual CBaseEntity *FireProjectile( CTFPlayer *pPlayer );
+	CBaseEntity *FireProjectile( CTFPlayer *pPlayer ) override;
 
-	virtual void	SecondaryAttack( void );
-	virtual void	ItemPostFrame( void );
-	virtual void	ItemBusyFrame( void );
+	void	SecondaryAttack( void ) override;
+	void	ItemPostFrame( void ) override;
+	void	ItemBusyFrame( void ) override;
 
 private:
 	
@@ -180,16 +180,16 @@ public:
 	DECLARE_DATADESC();
 #endif
 
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_CROSSBOW; }
-	virtual void	SecondaryAttack( void );
-	virtual float	GetProjectileSpeed( void );
-	virtual float	GetProjectileGravity( void );
-	virtual bool	IsViewModelFlipped( void );
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_CROSSBOW; }
+	void	SecondaryAttack( void ) override;
+	float	GetProjectileSpeed( void ) override;
+	float	GetProjectileGravity( void ) override;
+	bool	IsViewModelFlipped( void ) override;
 
-	virtual void	ItemPostFrame( void );
-	virtual void	ModifyProjectile( CBaseEntity* pProj );
-	virtual void	WeaponRegenerate( void );
+	void	ItemPostFrame( void ) override;
+	void	ModifyProjectile( CBaseEntity* pProj ) override;
+	void	WeaponRegenerate( void ) override;
 
 	float				GetProgress( void );
 	const char*			GetEffectLabelText( void )					{ return "#TF_BOLT"; }

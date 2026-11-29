@@ -43,26 +43,26 @@ public:
 	}
 
 							CFourWheelServerVehicle( void );
-	virtual bool			IsVehicleUpright( void );
-	virtual bool			IsVehicleBodyInWater( void );
-	virtual void			GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL );
-	IPhysicsVehicleController *GetVehicleController();
-	const vehicleparams_t	*GetVehicleParams( void );
+	bool			IsVehicleUpright( void ) override;
+	bool			IsVehicleBodyInWater( void ) override;
+	void			GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL ) override;
+	IPhysicsVehicleController *GetVehicleController() override;
+	const vehicleparams_t	*GetVehicleParams( void ) override;
 	const vehicle_controlparams_t *GetVehicleControlParams( void );
 	const vehicle_operatingparams_t	*GetVehicleOperatingParams( void );
 
 	// NPC Driving
-	void					NPC_SetDriver( CNPC_VehicleDriver *pDriver );
-	void					NPC_DriveVehicle( void );
+	void					NPC_SetDriver( CNPC_VehicleDriver *pDriver ) override;
+	void					NPC_DriveVehicle( void ) override;
 
 	CPropVehicleDriveable	*GetFourWheelVehicle( void );
 	bool					GetWheelContactPoint( int nWheelIndex, Vector &vecPos );
 
 public:
-	virtual void	SetVehicle( CBaseEntity *pVehicle );
+	void	SetVehicle( CBaseEntity *pVehicle ) override;
 	void	InitViewSmoothing( const Vector &vecStartOrigin, const QAngle &vecStartAngles );
-	bool	IsPassengerEntering( void );
-	bool	IsPassengerExiting( void );
+	bool	IsPassengerEntering( void ) override;
+	bool	IsPassengerExiting( void ) override;
 
 	DECLARE_SIMPLE_DATADESC();
 
@@ -86,18 +86,18 @@ public:
 	unsigned int GetVehicleType( void )							{ return m_nVehicleType; }
 
 	// CBaseEntity
-	void			Spawn( void );
-	virtual int		Restore( IRestore &restore );
-	void			VPhysicsUpdate( IPhysicsObject *pPhysics );
-	void			DrawDebugGeometryOverlays();
-	int				DrawDebugTextOverlays();
-	void			Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity );
-	virtual void	Think( void );
+	void			Spawn( void ) override;
+	int		Restore( IRestore &restore ) override;
+	void			VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
+	void			DrawDebugGeometryOverlays() override;
+	int				DrawDebugTextOverlays() override;
+	void			Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity ) override;
+	void	Think( void ) override;
 	CFourWheelVehiclePhysics *GetPhysics( void ) { return &m_VehiclePhysics; }
-	CBasePlayer		*HasPhysicsAttacker( float dt );
-	void			OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason );
+	CBasePlayer		*HasPhysicsAttacker( float dt ) override;
+	void			OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) override;
 
-	Vector GetSmoothedVelocity( void );	//Save and update our smoothed velocity for prediction
+	Vector GetSmoothedVelocity( void ) override;	//Save and update our smoothed velocity for prediction
 
 	virtual void DampenEyePosition( Vector &vecVehicleEyePos, QAngle &vecVehicleEyeAngles ) {}
 
@@ -161,22 +161,22 @@ public:
 	CPropVehicleDriveable( void );
 	~CPropVehicleDriveable( void );
 
-	virtual void	Precache( void );
-	virtual void	Spawn( void );
-	virtual int		Restore( IRestore &restore );
-	virtual void	OnRestore();
+	void	Precache( void ) override;
+	void	Spawn( void ) override;
+	int		Restore( IRestore &restore ) override;
+	void	OnRestore() override;
 	virtual void	CreateServerVehicle( void );
-	virtual int		ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_IMPULSE_USE; };
-	virtual void	GetVectors(Vector* pForward, Vector* pRight, Vector* pUp) const;
+	int		ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_IMPULSE_USE; };
+	void	GetVectors(Vector* pForward, Vector* pRight, Vector* pUp) const override;
 	virtual void	VehicleAngleVectors( const QAngle &angles, Vector *pForward, Vector *pRight, Vector *pUp );
-	virtual void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
-	virtual void	Think( void );
-	virtual void	TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
-	virtual void	Event_KilledOther( CBaseEntity *pVictim, const CTakeDamageInfo &info );
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
+	void	Think( void ) override;
+	void	TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
+	void	Event_KilledOther( CBaseEntity *pVictim, const CTakeDamageInfo &info ) override;
 
 	// Vehicle handling
-	virtual void	VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
-	virtual int		VPhysicsGetObjectList( IPhysicsObject **pList, int listMax );
+	void	VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
+	int		VPhysicsGetObjectList( IPhysicsObject **pList, int listMax ) override;
 
 	// Inputs
 	void	InputLock( inputdata_t &inputdata );
@@ -201,27 +201,27 @@ public:
 
 // IDrivableVehicle
 public:
-	virtual CBaseEntity *GetDriver( void );
-	virtual void		ItemPostFrame( CBasePlayer *pPlayer ) { return; }
-	virtual void		SetupMove( CBasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move );
-	virtual void		ProcessMovement( CBasePlayer *pPlayer, CMoveData *pMoveData ) { return; }
-	virtual void		FinishMove( CBasePlayer *player, CUserCmd *ucmd, CMoveData *move ) { return; }
-	virtual bool		CanEnterVehicle( CBaseEntity *pEntity );
-	virtual bool		CanExitVehicle( CBaseEntity *pEntity );
-	virtual void		SetVehicleEntryAnim( bool bOn ) { m_bEnterAnimOn = bOn; }
-	virtual void		SetVehicleExitAnim( bool bOn, Vector vecEyeExitEndpoint ) { m_bExitAnimOn = bOn; if ( bOn ) m_vecEyeExitEndpoint = vecEyeExitEndpoint; }
-	virtual void		EnterVehicle( CBaseCombatCharacter *pPassenger );
+	CBaseEntity *GetDriver( void ) override;
+	void		ItemPostFrame( CBasePlayer *pPlayer ) override { return; }
+	void		SetupMove( CBasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move ) override;
+	void		ProcessMovement( CBasePlayer *pPlayer, CMoveData *pMoveData ) override { return; }
+	void		FinishMove( CBasePlayer *player, CUserCmd *ucmd, CMoveData *move ) override { return; }
+	bool		CanEnterVehicle( CBaseEntity *pEntity ) override;
+	bool		CanExitVehicle( CBaseEntity *pEntity ) override;
+	void		SetVehicleEntryAnim( bool bOn ) override { m_bEnterAnimOn = bOn; }
+	void		SetVehicleExitAnim( bool bOn, Vector vecEyeExitEndpoint ) override { m_bExitAnimOn = bOn; if ( bOn ) m_vecEyeExitEndpoint = vecEyeExitEndpoint; }
+	void		EnterVehicle( CBaseCombatCharacter *pPassenger ) override;
 
-	virtual bool		AllowBlockedExit( CBaseCombatCharacter *pPassenger, int nRole ) { return true; }
-	virtual bool		AllowMidairExit( CBaseCombatCharacter *pPassenger, int nRole ) { return false; }
-	virtual void		PreExitVehicle( CBaseCombatCharacter *pPassenger, int nRole ) {}
-	virtual void		ExitVehicle( int nRole );
-	virtual string_t	GetVehicleScriptName() { return m_vehicleScript; }
+	bool		AllowBlockedExit( CBaseCombatCharacter *pPassenger, int nRole ) override { return true; }
+	bool		AllowMidairExit( CBaseCombatCharacter *pPassenger, int nRole ) override { return false; }
+	void		PreExitVehicle( CBaseCombatCharacter *pPassenger, int nRole ) override {}
+	void		ExitVehicle( int nRole ) override;
+	string_t	GetVehicleScriptName() override { return m_vehicleScript; }
 	
-	virtual bool		PassengerShouldReceiveDamage( CTakeDamageInfo &info ) { return true; }
+	bool		PassengerShouldReceiveDamage( CTakeDamageInfo &info ) override { return true; }
 
 	// If this is a vehicle, returns the vehicle interface
-	virtual IServerVehicle *GetServerVehicle() { return m_pServerVehicle; }
+	IServerVehicle *GetServerVehicle() override { return m_pServerVehicle; }
 
 protected:
 
@@ -267,12 +267,12 @@ public:
 	// NPC Passengers
 public:
 
-	virtual bool	NPC_CanEnterVehicle( CAI_BaseNPC *pPassenger, bool bCompanion );
-	virtual bool	NPC_CanExitVehicle( CAI_BaseNPC *pPassenger, bool bCompanion );
-	virtual bool	NPC_AddPassenger( CAI_BaseNPC *pPassenger, string_t strRoleName, int nSeatID );
-	virtual bool 	NPC_RemovePassenger( CAI_BaseNPC *pPassenger );
-	virtual void	NPC_FinishedEnterVehicle( CAI_BaseNPC *pPassenger, bool bCompanion ) {} 
-	virtual void	NPC_FinishedExitVehicle( CAI_BaseNPC *pPassenger, bool bCompanion ) {}
+	bool	NPC_CanEnterVehicle( CAI_BaseNPC *pPassenger, bool bCompanion ) override;
+	bool	NPC_CanExitVehicle( CAI_BaseNPC *pPassenger, bool bCompanion ) override;
+	bool	NPC_AddPassenger( CAI_BaseNPC *pPassenger, string_t strRoleName, int nSeatID ) override;
+	bool 	NPC_RemovePassenger( CAI_BaseNPC *pPassenger ) override;
+	void	NPC_FinishedEnterVehicle( CAI_BaseNPC *pPassenger, bool bCompanion ) override {} 
+	void	NPC_FinishedExitVehicle( CAI_BaseNPC *pPassenger, bool bCompanion ) override {}
 
 	// NPC Passengers
 	// --------------------------------

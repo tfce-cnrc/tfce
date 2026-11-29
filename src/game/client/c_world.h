@@ -26,17 +26,17 @@ public:
 	~C_World( void );
 	
 	// Override the factory create/delete functions since the world is a singleton.
-	virtual bool Init( int entnum, int iSerialNum );
-	virtual void Release();
+	bool Init( int entnum, int iSerialNum ) override;
+	void Release() override;
 
-	virtual void Precache();
-	virtual void Spawn();
+	void Precache() override;
+	void Spawn() override;
 
 	// Don't worry about adding the world to the collision list; it's already there
-	virtual CollideType_t	GetCollideType( void )	{ return ENTITY_SHOULD_NOT_COLLIDE; }
+	CollideType_t	GetCollideType( void ) override	{ return ENTITY_SHOULD_NOT_COLLIDE; }
 
-	virtual void OnDataChanged( DataUpdateType_t updateType );
-	virtual void PreDataUpdate( DataUpdateType_t updateType );
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	void PreDataUpdate( DataUpdateType_t updateType ) override;
 
 	float GetWaveHeight() const;
 	const char *GetDetailSpriteMaterial() const;

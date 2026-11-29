@@ -38,7 +38,7 @@ class CMvMScoreboardEnemyInfo : public vgui::EditablePanel
 public:
 	CMvMScoreboardEnemyInfo( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	virtual void FireGameEvent( IGameEvent *event );
 
 	void UpdateEntry( char* icon, bool bIsGiant );
@@ -57,9 +57,9 @@ public:
 	CTFHudMannVsMachineScoreboard( Panel *parent, const char *pName );
 	~CTFHudMannVsMachineScoreboard();
 	
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void FireGameEvent( IGameEvent *event );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void FireGameEvent( IGameEvent *event ) override;
+	void OnTick( void ) override;
 
 	static void UpdateCreditPanel( CCreditDisplayPanel *panel, int nAcquired, int nMissed, int nBonus );
 

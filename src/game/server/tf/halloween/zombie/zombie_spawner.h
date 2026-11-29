@@ -13,8 +13,8 @@ class CZombieSpawner : public CPointEntity
 public:
 	CZombieSpawner();
 
-	virtual void Spawn();
-	virtual void Think();
+	void Spawn() override;
+	void Think() override;
 
 	void InputEnable( inputdata_t &inputdata );
 	void InputDisable( inputdata_t &inputdata );

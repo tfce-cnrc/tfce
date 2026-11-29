@@ -204,12 +204,12 @@ const char *CHeadlessHatman::GetWeaponModel() const
 class CHeadlessHatmanBehavior : public Action< CHeadlessHatman >
 {
 public:
-	virtual Action< CHeadlessHatman > *InitialContainedAction( CHeadlessHatman *me )	
+	Action< CHeadlessHatman > *InitialContainedAction( CHeadlessHatman *me ) override	
 	{
 		return new CHeadlessHatmanEmerge;
 	}
 
-	virtual ActionResult< CHeadlessHatman >	Update( CHeadlessHatman *me, float interval )
+	ActionResult< CHeadlessHatman >	Update( CHeadlessHatman *me, float interval ) override
 	{
 		if ( !me->IsAlive() )
 		{
@@ -238,7 +238,7 @@ public:
 		return Continue();
 	}
 
-	virtual const char *GetName( void ) const	{ return "Attack"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Attack"; }		// return name of this action
 };
 
 

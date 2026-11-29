@@ -25,9 +25,9 @@ public:
 protected:
 
 	// Speculatively checks to see if all entities in this list can be pushed
-	virtual bool SpeculativelyCheckRotPush( const RotatingPushMove_t &rotPushMove, CBaseEntity *pRoot );
-	virtual bool SpeculativelyCheckLinearPush( const Vector &vecAbsPush );
-	virtual void FinishRotPushedEntity( CBaseEntity *pPushedEntity, const RotatingPushMove_t &rotPushMove );
+	bool SpeculativelyCheckRotPush( const RotatingPushMove_t &rotPushMove, CBaseEntity *pRoot ) override;
+	bool SpeculativelyCheckLinearPush( const Vector &vecAbsPush ) override;
+	void FinishRotPushedEntity( CBaseEntity *pPushedEntity, const RotatingPushMove_t &rotPushMove ) override;
 	
 private:
 

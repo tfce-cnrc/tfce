@@ -42,14 +42,14 @@ public:
 
 	CBonusPack();
 
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual void	Precache( void ) OVERRIDE;
+	void	Spawn( void ) OVERRIDE;
+	void	Precache( void ) OVERRIDE;
 #ifdef GAME_DLL
-	virtual bool	AffectedByRadiusCollection() const OVERRIDE { return false; }
-	virtual bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
-	virtual bool	ValidTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	bool	AffectedByRadiusCollection() const OVERRIDE { return false; }
+	bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	bool	ValidTouch( CBasePlayer *pPlayer ) OVERRIDE;
 
-	virtual const char *GetDefaultPowerupModel( void ) OVERRIDE
+	const char *GetDefaultPowerupModel( void ) OVERRIDE
 	{ 
 		return "models/bots/bot_worker/bot_worker_powercore.mdl";
 	}

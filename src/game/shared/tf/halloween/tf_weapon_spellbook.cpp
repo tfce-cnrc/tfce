@@ -1469,10 +1469,10 @@ public:
 	DECLARE_CLASS( CTFProjectile_SpellFireball, CTFProjectile_Rocket );
 	DECLARE_NETWORKCLASS();
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_SPELLBOOK_PROJECTILE; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_SPELLBOOK_PROJECTILE; }
 	virtual float		GetDamageRadius() const				{ return 200.0f; }
-	virtual int			GetCustomDamageType() const OVERRIDE	{ return m_bIsMeteor ? TF_DMG_CUSTOM_SPELL_METEOR : TF_DMG_CUSTOM_SPELL_FIREBALL; }
-	virtual bool		IsDeflectable() OVERRIDE { return false; }
+	int			GetCustomDamageType() const OVERRIDE	{ return m_bIsMeteor ? TF_DMG_CUSTOM_SPELL_METEOR : TF_DMG_CUSTOM_SPELL_FIREBALL; }
+	bool		IsDeflectable() OVERRIDE { return false; }
 
 	void				SetMeteor( bool bIsMeteor ) { m_bIsMeteor = bIsMeteor; }
 
@@ -1486,14 +1486,14 @@ public:
 	}
 	
 #ifdef GAME_DLL
-	virtual void Spawn() OVERRIDE
+	void Spawn() OVERRIDE
 	{
 		SetModelScale( GetFireballScale() );
 		BaseClass::Spawn();
 	}
-	virtual int UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_PVSCHECK ); }
+	int UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_PVSCHECK ); }
 
-	virtual void RocketTouch( CBaseEntity *pOther ) OVERRIDE
+	void RocketTouch( CBaseEntity *pOther ) OVERRIDE
 	{
 		Assert( pOther );
 		if ( !pOther || !pOther->IsSolid() || pOther->IsSolidFlagSet( FSOLID_VOLUME_CONTENTS ) || pOther->IsFuncLOD() )
@@ -1679,7 +1679,7 @@ public:
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char *GetTrailParticleName( void )
+	const char *GetTrailParticleName( void ) override
 	{ 
 		return GetTeamNumber() == TF_TEAM_BLUE ? "spell_fireball_small_blue" : "spell_fireball_small_red";
 	}
@@ -1712,14 +1712,14 @@ public:
 	DECLARE_CLASS( CTFProjectile_SpellBats, CTFProjectile_Jar );
 	DECLARE_NETWORKCLASS();
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_SPELLBOOK_PROJECTILE; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_SPELLBOOK_PROJECTILE; }
 	virtual float		GetDamageRadius() const				{ return 250.0f; }
 	virtual float		GetModelScale() const				{ return 0.01f; }
-	virtual int			GetCustomDamageType() const OVERRIDE	{ return TF_DMG_CUSTOM_SPELL_BATS; }
-	virtual bool		IsDeflectable() OVERRIDE { return false; }
+	int			GetCustomDamageType() const OVERRIDE	{ return TF_DMG_CUSTOM_SPELL_BATS; }
+	bool		IsDeflectable() OVERRIDE { return false; }
 
 #ifdef GAME_DLL
-	virtual void Spawn( void )
+	void Spawn( void ) override
 	{
 		SetModelScale( GetModelScale() );
 		BaseClass::Spawn();
@@ -1728,7 +1728,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Lightning Ball / Base
 	//-----------------------------------------------------------------------------
-	virtual void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE
+	void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE
 	{
 		SetModelName( NULL_STRING );//invisible
 		AddSolidFlags( FSOLID_NOT_SOLID );
@@ -1903,7 +1903,7 @@ public:
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char*	GetTrailParticleName( void ) { return GetTeamNumber() == TF_TEAM_RED ? "spell_batball_throw_red" : "spell_batball_throw_blue"; }
+	const char*	GetTrailParticleName( void ) override { return GetTeamNumber() == TF_TEAM_RED ? "spell_batball_throw_red" : "spell_batball_throw_blue"; }
 #endif
 };
 
@@ -1928,17 +1928,17 @@ public:
 #endif // GAME_DLL
 	}
 
-	virtual float		GetDamageRadius()	const			{ return 1.0f; }
-	virtual void		SetCustomPipebombModel()			{ SetModel( "models/props_mvm/mvm_human_skull_collide.mdl" ); }
-	virtual float		GetModelScale() const				{ return 1.0f; }
-	virtual int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_SKELETON; }
+	float		GetDamageRadius()	const override			{ return 1.0f; }
+	void		SetCustomPipebombModel() override			{ SetModel( "models/props_mvm/mvm_human_skull_collide.mdl" ); }
+	float		GetModelScale() const override				{ return 1.0f; }
+	int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_SKELETON; }
 
 #ifdef GAME_DLL
 
-	virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) { }
-	virtual void PipebombTouch( CBaseEntity *pOther ) { }
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override { }
+	void PipebombTouch( CBaseEntity *pOther ) override { }
 
-	virtual void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE
+	void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE
 	{
 		// no owner? spawn skeletons anyways
 		if ( !GetThrower() )
@@ -1970,15 +1970,15 @@ public:
 		BaseClass::Explode( pTrace, bitsDamageType );
 	}
 
-	virtual bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
+	bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
 	{
 		// Pull in a little
 		Vector vSpawnPoint = ( pTrace->endpos + ( pTrace->plane.normal * 2.0f ) );
 		CZombie::SpawnAtPos( vSpawnPoint, 30.0f, GetTeamNumber(), pThrower, (CZombie::SkeletonType_t)m_skeletonType );
 		return true;
 	}
-	virtual void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) { }
-	virtual const char *GetExplodeEffectParticle() const
+	void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) override { }
+	const char *GetExplodeEffectParticle() const override
 	{
 		if ( GetTeamNumber() == TF_TEAM_HALLOWEEN )
 		{
@@ -1987,7 +1987,7 @@ public:
 
 		return GetTeamNumber() == TF_TEAM_RED ? "spell_pumpkin_mirv_goop_red" : "spell_pumpkin_mirv_goop_blue";
 	}
-	virtual const char *GetExplodeEffectSound()	const	{ return "Cleaver.ImpactFlesh"; }
+	const char *GetExplodeEffectSound()	const override	{ return "Cleaver.ImpactFlesh"; }
 
 	void SetSkeletonType ( int iType ) { m_skeletonType = iType; }
 
@@ -1995,7 +1995,7 @@ public:
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char*			GetTrailParticleName( void ) { return "unusual_bubbles_green_fumes"; }
+	const char*			GetTrailParticleName( void ) override { return "unusual_bubbles_green_fumes"; }
 #endif
 };
 
@@ -2045,16 +2045,16 @@ public:
 	DECLARE_CLASS( CTFProjectile_SpellSpawnHorde, CTFProjectile_SpellBats );
 	DECLARE_NETWORKCLASS();
 
-	virtual float		GetDamageRadius()	const			{ return 1.0f; }
-	virtual void		SetCustomPipebombModel()			{ SetModel( "models/props_mvm/mvm_human_skull_collide.mdl" ); }
-	virtual float		GetModelScale() const				{ return 1.0f; }
-	virtual int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_SKELETON; }
+	float		GetDamageRadius()	const override			{ return 1.0f; }
+	void		SetCustomPipebombModel() override			{ SetModel( "models/props_mvm/mvm_human_skull_collide.mdl" ); }
+	float		GetModelScale() const override				{ return 1.0f; }
+	int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_SKELETON; }
 
 #ifdef GAME_DLL
 	//virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) { }
 	//virtual void PipebombTouch( CBaseEntity *pOther ) { }
 
-	virtual bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
+	bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
 	{
 		// Spawn a tonne of extra skelatone grenades (mirv style)
 
@@ -2076,13 +2076,13 @@ public:
 
 		return true;
 	}
-	virtual void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) { }
-	virtual const char *GetExplodeEffectParticle() const	{ return GetTeamNumber() == TF_TEAM_RED ? "spell_pumpkin_mirv_goop_red" : "spell_pumpkin_mirv_goop_blue"; }
-	virtual const char *GetExplodeEffectSound()	const	{ return "Halloween.spell_skeleton_horde_rise"; }
+	void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) override { }
+	const char *GetExplodeEffectParticle() const override	{ return GetTeamNumber() == TF_TEAM_RED ? "spell_pumpkin_mirv_goop_red" : "spell_pumpkin_mirv_goop_blue"; }
+	const char *GetExplodeEffectSound()	const override	{ return "Halloween.spell_skeleton_horde_rise"; }
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char*			GetTrailParticleName( void ) { return "unusual_bubbles_green_fumes"; }
+	const char*			GetTrailParticleName( void ) override { return "unusual_bubbles_green_fumes"; }
 #endif
 };
 
@@ -2108,28 +2108,28 @@ public:
 		m_flImpactTime = gpGlobals->curtime + 1.0f;
 #endif
 	}
-	virtual float		GetDamageRadius()	const			{ return 1.0f; }
-	virtual void		SetCustomPipebombModel()			{ SetModel( "models/weapons/w_models/w_cannonball.mdl" ); }
-	virtual float		GetModelScale() const				{ return 0.75f; }
-	virtual int			GetCustomDamageType() const OVERRIDE	{ return TF_DMG_CUSTOM_SPELL_MIRV; }
+	float		GetDamageRadius()	const override			{ return 1.0f; }
+	void		SetCustomPipebombModel() override			{ SetModel( "models/weapons/w_models/w_cannonball.mdl" ); }
+	float		GetModelScale() const override				{ return 0.75f; }
+	int			GetCustomDamageType() const OVERRIDE	{ return TF_DMG_CUSTOM_SPELL_MIRV; }
 #ifdef GAME_DLL
 	// ignore collisions early in its lifetime
-	virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) 
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override 
 	{
 		if ( gpGlobals->curtime < m_flImpactTime )
 			return;
 		BaseClass::VPhysicsCollision( index, pEvent );
 	}
-	virtual void PipebombTouch( CBaseEntity *pOther )
+	void PipebombTouch( CBaseEntity *pOther ) override
 	{
 		if ( gpGlobals->curtime < m_flImpactTime )
 			return;
 		BaseClass::PipebombTouch( pOther );
 	}
 
-	virtual void ApplyBlastDamage ( CTFPlayer *pThrower, Vector vecOrigin ) { }
+	void ApplyBlastDamage ( CTFPlayer *pThrower, Vector vecOrigin ) override { }
 
-	virtual bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
+	bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
 	{
 		// Spawn a pumkin bomb here
 		// Set the angles to what I want
@@ -2149,15 +2149,15 @@ public:
 
 		return true;
 	}
-	virtual void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) { }
-	virtual const char *GetExplodeEffectParticle() const	{ return GetTeamNumber() == TF_TEAM_RED ? "spell_pumpkin_mirv_goop_red" : "spell_pumpkin_mirv_goop_blue"; }
-	virtual const char *GetExplodeEffectSound()	const	{ return "Halloween.spell_mirv_explode_secondary"; }
+	void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) override { }
+	const char *GetExplodeEffectParticle() const override	{ return GetTeamNumber() == TF_TEAM_RED ? "spell_pumpkin_mirv_goop_red" : "spell_pumpkin_mirv_goop_blue"; }
+	const char *GetExplodeEffectSound()	const override	{ return "Halloween.spell_mirv_explode_secondary"; }
 
 	float m_flImpactTime;
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char*			GetTrailParticleName( void ) { return "unusual_bubbles_green_fumes"; }
+	const char*			GetTrailParticleName( void ) override { return "unusual_bubbles_green_fumes"; }
 #endif
 };
 
@@ -2176,16 +2176,16 @@ public:
 	DECLARE_CLASS( CTFProjectile_SpellMirv, CTFProjectile_SpellBats );
 	DECLARE_NETWORKCLASS();
 
-	virtual float		GetDamageRadius()	const			{ return 1.0f; }
-	virtual void		SetCustomPipebombModel()			{ SetModel( "models/weapons/w_models/w_cannonball.mdl" ); }
-	virtual float		GetModelScale() const				{ return 0.9f; }
-	virtual int			GetCustomDamageType() const OVERRIDE	{ return TF_DMG_CUSTOM_SPELL_MIRV; }
+	float		GetDamageRadius()	const override			{ return 1.0f; }
+	void		SetCustomPipebombModel() override			{ SetModel( "models/weapons/w_models/w_cannonball.mdl" ); }
+	float		GetModelScale() const override				{ return 0.9f; }
+	int			GetCustomDamageType() const OVERRIDE	{ return TF_DMG_CUSTOM_SPELL_MIRV; }
 
 #ifdef GAME_DLL
 	//virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) { }
 	//virtual void PipebombTouch( CBaseEntity *pOther ) { }
 
-	virtual bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
+	bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
 	{
 		// Spawn a tonne of extra grenades (mirv style)
 		CTFSpellBook *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
@@ -2229,13 +2229,13 @@ public:
 
 		return true;
 	}
-	virtual void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) { }
-	virtual const char *GetExplodeEffectParticle() const	{ return GetTeamNumber() == TF_TEAM_RED ? "spell_pumpkin_mirv_goop_red" : "spell_pumpkin_mirv_goop_blue"; }
-	virtual const char *GetExplodeEffectSound()	const	{ return "Halloween.spell_mirv_explode_primary"; }
+	void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) override { }
+	const char *GetExplodeEffectParticle() const override	{ return GetTeamNumber() == TF_TEAM_RED ? "spell_pumpkin_mirv_goop_red" : "spell_pumpkin_mirv_goop_blue"; }
+	const char *GetExplodeEffectSound()	const override	{ return "Halloween.spell_mirv_explode_primary"; }
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char*			GetTrailParticleName( void ) { return "unusual_bubbles_green_fumes"; }
+	const char*			GetTrailParticleName( void ) override { return "unusual_bubbles_green_fumes"; }
 #endif
 };
 
@@ -2253,15 +2253,15 @@ public:
 	DECLARE_CLASS( CTFProjectile_SpellSpawnBoss, CTFProjectile_SpellBats );
 	DECLARE_NETWORKCLASS();
 
-	virtual float		GetDamageRadius()	const			{ return 1.0f; }
-	virtual void		SetCustomPipebombModel()			{ SetModel( "models/props_mvm/mvm_human_skull_collide.mdl" ); }
-	virtual float		GetModelScale() const				{ return 1.5f; }
-	virtual int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_MONOCULUS; }
+	float		GetDamageRadius()	const override			{ return 1.0f; }
+	void		SetCustomPipebombModel() override			{ SetModel( "models/props_mvm/mvm_human_skull_collide.mdl" ); }
+	float		GetModelScale() const override				{ return 1.5f; }
+	int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_MONOCULUS; }
 
 #ifdef GAME_DLL
 
 		//virtual void		Explode( trace_t *pTrace, int bitsDamageType );	
-		virtual bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
+		bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
 		{
 			const Vector &vContactPoint = pTrace->endpos;
 			CHalloweenBaseBoss *pBoss = CHalloweenBaseBoss::SpawnBossAtPos( HALLOWEEN_BOSS_MONOCULUS, vContactPoint, pThrower->GetTeamNumber(), pThrower );
@@ -2340,13 +2340,13 @@ public:
 
 			return true;
 		}
-		virtual void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) { }
-		virtual const char *GetExplodeEffectParticle() const	{ return "eyeboss_death"; }
-		virtual const char *GetExplodeEffectSound()	const	{ return "Halloween.spell_spawn_boss"; }
+		void		ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) override { }
+		const char *GetExplodeEffectParticle() const override	{ return "eyeboss_death"; }
+		const char *GetExplodeEffectSound()	const override	{ return "Halloween.spell_spawn_boss"; }
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char*			GetTrailParticleName( void ) { return "unusual_bubbles_green_fumes"; }
+	const char*			GetTrailParticleName( void ) override { return "unusual_bubbles_green_fumes"; }
 #endif
 };
 
@@ -2367,7 +2367,7 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_CLASS( CTFSpell_MeteorShowerSpawner, CBaseEntity );
 
-	virtual void Spawn() OVERRIDE
+	void Spawn() OVERRIDE
 	{
 		m_flFinishTime = gpGlobals->curtime + 4.f;
 		SetContextThink( &CTFSpell_MeteorShowerSpawner::MeteorShowerThink, gpGlobals->curtime, "MeteorShowerThink" );
@@ -2478,10 +2478,10 @@ public:
 	DECLARE_CLASS( CTFProjectile_SpellMeteorShower, CTFProjectile_SpellBats );
 	DECLARE_NETWORKCLASS();
 
-	virtual float		GetModelScale() const				{ return 0.01f; }
+	float		GetModelScale() const override				{ return 0.01f; }
 
 #ifdef GAME_DLL
-	virtual void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE
+	void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE
 	{
 		m_takedamage = DAMAGE_NO;
 
@@ -2532,12 +2532,12 @@ public:
 		SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime, "RemoveThink" );
 	}
 
-	virtual const char *GetExplodeEffectParticle() const	{ return "bomibomicon_ring"; }
-	virtual const char *GetExplodeEffectSound()	const		{ return "Halloween.spell_meteor_impact"; }
+	const char *GetExplodeEffectParticle() const override	{ return "bomibomicon_ring"; }
+	const char *GetExplodeEffectSound()	const override		{ return "Halloween.spell_meteor_impact"; }
 #endif // GAME_DLL
 
 #ifdef CLIENT_DLL
-	virtual const char *GetTrailParticleName( void )
+	const char *GetTrailParticleName( void ) override
 	{ 
 		return GetTeamNumber() == TF_TEAM_BLUE ? "spell_fireball_small_blue" : "spell_fireball_small_red";
 	}
@@ -2560,7 +2560,7 @@ public:
 	DECLARE_CLASS( CTFProjectile_SpellTransposeTeleport, CTFProjectile_SpellBats );
 	DECLARE_NETWORKCLASS();
 
-	virtual void Spawn( void )
+	void Spawn( void ) override
 	{
 		SetModelScale( 0.01f );
 		BaseClass::Spawn();
@@ -2571,11 +2571,11 @@ public:
 	}
 
 	// FIX
-	virtual int			GetWeaponID( void ) const			{ return TF_PROJECTILE_SPELL; }
-	virtual float		GetDamageRadius()	const			{ return 5.0f; }
-	virtual int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_TELEPORT; }
+	int			GetWeaponID( void ) const override			{ return TF_PROJECTILE_SPELL; }
+	float		GetDamageRadius()	const override			{ return 5.0f; }
+	int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_TELEPORT; }
 
-	virtual unsigned int PhysicsSolidMaskForEntity( void ) const
+	unsigned int PhysicsSolidMaskForEntity( void ) const override
 	{
 		return BaseClass::PhysicsSolidMaskForEntity() | CONTENTS_PLAYERCLIP;
 	}
@@ -2595,7 +2595,7 @@ public:
 		SetContextThink( &CTFProjectile_SpellTransposeTeleport::RecordPosThink, gpGlobals->curtime + 0.05f, "RecordThink" );
 	}
 
-	virtual bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
+	bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
 	{
 		if ( !pThrower->IsAlive() )
 			return false;
@@ -2646,16 +2646,16 @@ public:
 
 		return false;
 	}
-	virtual void ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget )
+	void ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) override
 	{
 		// ...
 	}
-	virtual const char *GetExplodeEffectParticle() const	{ return "eyeboss_tp_player"; }
-	virtual const char *GetExplodeEffectSound()	const	{ return "Building_Teleporter.Ready"; }
+	const char *GetExplodeEffectParticle() const override	{ return "eyeboss_tp_player"; }
+	const char *GetExplodeEffectSound()	const override	{ return "Building_Teleporter.Ready"; }
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char*			GetTrailParticleName( void ) { return GetTeamNumber() == TF_TEAM_RED ? "spell_teleport_red" : "spell_teleport_blue"; }
+	const char*			GetTrailParticleName( void ) override { return GetTeamNumber() == TF_TEAM_RED ? "spell_teleport_red" : "spell_teleport_blue"; }
 #endif
 
 private:
@@ -2703,7 +2703,7 @@ public:
 
 #ifdef GAME_DLL
 
-	virtual void Spawn() OVERRIDE
+	void Spawn() OVERRIDE
 	{
 		BaseClass::Spawn();
 
@@ -2717,12 +2717,12 @@ public:
 		SetDamage( 20.f );
 	}
 
-	virtual const char *GetProjectileModelName( void ) { return ""; } // We dont have a model by default, and that's OK
+	const char *GetProjectileModelName( void ) override { return ""; } // We dont have a model by default, and that's OK
 
-	virtual float		GetDamageRadius()	const			{ return 200.f; }
-	virtual int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_LIGHTNING; }
+	float		GetDamageRadius()	const override			{ return 200.f; }
+	int			GetCustomDamageType() const OVERRIDE { return TF_DMG_CUSTOM_SPELL_LIGHTNING; }
 
-	virtual void RocketTouch( CBaseEntity *pOther ) OVERRIDE
+	void RocketTouch( CBaseEntity *pOther ) OVERRIDE
 	{
 		Assert( pOther );
 		if ( !pOther || !pOther->IsSolid() || pOther->IsSolidFlagSet( FSOLID_VOLUME_CONTENTS ) || pOther->IsFuncLOD() )
@@ -2759,15 +2759,15 @@ public:
 		return;
 	}
 	
-	virtual bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
+	bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
 	{
 		Zap( 16 );
 
 		return true;
 	}
 
-	virtual const char *GetExplodeEffectSound()	const		{ return "Halloween.spell_lightning_impact"; }
-	virtual void ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) OVERRIDE
+	const char *GetExplodeEffectSound()	const override		{ return "Halloween.spell_lightning_impact"; }
+	void ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) OVERRIDE
 	{}
 
 	void ExplodeAndRemove()
@@ -2931,8 +2931,8 @@ public:
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char *GetTrailParticleName( void )		{ return NULL; } // CRUTGUN!
-	virtual void CreateTrails( void )
+	const char *GetTrailParticleName( void ) override		{ return NULL; } // CRUTGUN!
+	void CreateTrails( void ) override
 	{
 		BaseClass::CreateTrails();
 
@@ -2985,7 +2985,7 @@ public:
 		ZAP_ON_TEST,
 	};
 
-	virtual void Spawn()
+	void Spawn() override
 	{
 		m_bEnabled = true;
 
@@ -3033,7 +3033,7 @@ public:
 		}
 	}
 
-	virtual void StartTouch( CBaseEntity *pEntity )
+	void StartTouch( CBaseEntity *pEntity ) override
 	{
 		m_vecZapTargets.AddToTail( pEntity );
 
@@ -3043,7 +3043,7 @@ public:
 		}
 	}
 
-	virtual void EndTouch( CBaseEntity *pEntity )
+	void EndTouch( CBaseEntity *pEntity ) override
 	{
 		int nIndex = m_vecZapTargets.Find( pEntity );
 		if( nIndex != m_vecZapTargets.InvalidIndex() )
@@ -3119,7 +3119,7 @@ public:
 	DECLARE_NETWORKCLASS();
 
 #ifdef GAME_DLL
-	virtual void Spawn() OVERRIDE
+	void Spawn() OVERRIDE
 	{
 		BaseClass::Spawn();
 		SetContextThink( &CTFProjectile_SpellKartOrb::ExplodeAndRemove, gpGlobals->curtime + tf_halloween_kart_rocketspell_lifetime.GetFloat(), "ExplodeAndRemoveThink" );
@@ -3133,7 +3133,7 @@ public:
 		UTIL_SetSize( this, mins, maxs );
 	}
 
-	virtual void RocketTouch( CBaseEntity *pOther ) OVERRIDE
+	void RocketTouch( CBaseEntity *pOther ) OVERRIDE
 	{
 		Assert( pOther );
 		if ( !pOther || !pOther->IsSolid() || pOther->IsSolidFlagSet( FSOLID_VOLUME_CONTENTS ) || pOther->IsFuncLOD() )
@@ -3211,7 +3211,7 @@ public:
 	}
 
 	// We dont deal actual damage, just Car damage
-	virtual void Explode( const trace_t *pTrace )
+	void Explode( const trace_t *pTrace ) override
 	{
 		SetModelName( NULL_STRING );//invisible
 		AddSolidFlags( FSOLID_NOT_SOLID );
@@ -3293,11 +3293,11 @@ public:
 		}
 	}
 
-	virtual const char *GetExplodeEffectParticle() const	{ return "ExplosionCore_MidAir"; }
+	const char *GetExplodeEffectParticle() const override	{ return "ExplosionCore_MidAir"; }
 #endif
 
 #ifdef CLIENT_DLL
-	virtual const char *GetTrailParticleName( void )
+	const char *GetTrailParticleName( void ) override
 	{
 		return "halloween_rockettrail";
 	}
@@ -3319,12 +3319,12 @@ public:
 	DECLARE_NETWORKCLASS();
 
 #ifdef GAME_DLL
-	virtual void ApplyBlastDamage( CTFPlayer *pThrower, Vector vecOrigin )
+	void ApplyBlastDamage( CTFPlayer *pThrower, Vector vecOrigin ) override
 	{
 		
 	}
 
-	virtual void ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget )
+	void ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget ) override
 	{
 		if ( pBaseTarget->GetTeamNumber() == GetTeamNumber() )
 			return;

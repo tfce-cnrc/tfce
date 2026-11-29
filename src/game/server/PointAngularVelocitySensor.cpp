@@ -30,9 +30,9 @@ class CPointAngularVelocitySensor : public CPointEntity
 public:
 
 	CPointAngularVelocitySensor();
-	void Activate(void);
-	void Spawn(void);
-	void Think(void);
+	void Activate(void) override;
+	void Spawn(void) override;
+	void Think(void) override;
 
 private:
 
@@ -387,9 +387,9 @@ class CPointVelocitySensor : public CPointEntity
 
 public:
 
-	void Spawn();
-	void Activate( void );
-	void Think( void );
+	void Spawn() override;
+	void Activate( void ) override;
+	void Think( void ) override;
 
 private:
 

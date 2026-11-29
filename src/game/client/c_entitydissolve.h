@@ -22,21 +22,21 @@ public:
 	C_EntityDissolve( void );
 
 	// Inherited from C_BaseEntity
-	virtual void	GetRenderBounds( Vector& theMins, Vector& theMaxs );
-	virtual int		DrawModel( int flags );
-	virtual bool	ShouldDraw() { return true; }
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	UpdateOnRemove( void );
+	void	GetRenderBounds( Vector& theMins, Vector& theMaxs ) override;
+	int		DrawModel( int flags ) override;
+	bool	ShouldDraw() override { return true; }
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	UpdateOnRemove( void ) override;
 
 	virtual Vector	GetEffectColor( void ) { return m_vEffectColor; }
 	virtual void	SetEffectColor( Vector v ) { m_vEffectColor = v; }
 
 	// Inherited from IMotionEvent
-	virtual simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular );
+	simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override;
 	
 	void			SetupEmitter( void );
 
-	void			ClientThink( void );
+	void			ClientThink( void ) override;
 
 	void			SetServerLinkState( bool state ) { m_bLinkedToServerEnt = state; }
 

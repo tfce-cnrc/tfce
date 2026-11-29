@@ -16,8 +16,8 @@ class CBaseGrenadeTimed : public CBaseGrenade
 public:
 	DECLARE_CLASS( CBaseGrenadeTimed, CBaseGrenade );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 };
 LINK_ENTITY_TO_CLASS( npc_handgrenade, CBaseGrenadeTimed );
 

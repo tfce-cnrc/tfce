@@ -37,25 +37,25 @@ public:
 	{}
 
 	// IGameEventVisitor2
-	virtual bool VisitString( const char* name, const char* value ) OVERRIDE
+	bool VisitString( const char* name, const char* value ) OVERRIDE
 	{
 		mVM->SetValue( mTable, name, value );
 		return true;
 	}
 
-	virtual bool VisitFloat( const char* name, float value ) OVERRIDE
+	bool VisitFloat( const char* name, float value ) OVERRIDE
 	{
 		mVM->SetValue( mTable, name, value );
 		return true;
 	}
 
-	virtual bool VisitInt( const char* name, int value ) OVERRIDE
+	bool VisitInt( const char* name, int value ) OVERRIDE
 	{
 		mVM->SetValue( mTable, name, value );
 		return true;
 	}
 
-	virtual bool VisitBool( const char*name, bool value ) OVERRIDE
+	bool VisitBool( const char*name, bool value ) OVERRIDE
 	{
 		mVM->SetValue( mTable, name, value );
 		return true;

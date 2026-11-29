@@ -41,12 +41,12 @@ public:
 
 	CTFRobotDestruction_RobotSpawn();
 
-	virtual void Spawn() OVERRIDE;
-	virtual void Activate() OVERRIDE;
+	void Spawn() OVERRIDE;
+	void Activate() OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual void Precache() OVERRIDE;
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
+	void Precache() OVERRIDE;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
 
 	CTFRobotDestruction_Robot* GetRobot() const { return m_hRobot.Get(); }
 	void OnRobotKilled();
@@ -79,9 +79,9 @@ public:
 
 	CTFRobotDestruction_RobotGroup();
 
-	virtual int		UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_ALWAYS ); }
-	virtual void	Spawn() OVERRIDE;
-	virtual void	Activate() OVERRIDE;
+	int		UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_ALWAYS ); }
+	void	Spawn() OVERRIDE;
+	void	Activate() OVERRIDE;
 	void	AddToGroup( CTFRobotDestruction_RobotSpawn * pSpawn );
 	void	RemoveFromGroup( CTFRobotDestruction_RobotSpawn * pSpawn );
 	void	UpdateState();
@@ -101,9 +101,9 @@ public:
 	void OnRobotKilled();
 	void OnRobotSpawned();
 #else
-	virtual void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
-	virtual int GetTeamNumber( void ) const OVERRIDE { return m_iTeamNum; }
-	virtual void SetDormant( bool bDormant ) OVERRIDE;
+	void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
+	int GetTeamNumber( void ) const OVERRIDE { return m_iTeamNum; }
+	void SetDormant( bool bDormant ) OVERRIDE;
 #endif
 	const char *GetHUDIcon() const		{ return m_pszHudIcon; }
 	int		GetGroupNumber() const		{ return m_nGroupNumber; }
@@ -176,8 +176,8 @@ public:
 	virtual ~CTFRobotDestructionLogic();
 	static CTFRobotDestructionLogic* GetRobotDestructionLogic();
 
-	virtual void Spawn() OVERRIDE;
-	virtual void Precache() OVERRIDE;
+	void Spawn() OVERRIDE;
+	void Precache() OVERRIDE;
 
 	float	GetRespawnScaleForTeam( int nTeam ) const;
 	int		GetScore( int nTeam ) const;
@@ -190,17 +190,17 @@ public:
 
 #ifdef CLIENT_DLL
 
-	virtual void OnDataChanged( DataUpdateType_t type ) OVERRIDE;
-	virtual void ClientThink() OVERRIDE;
+	void OnDataChanged( DataUpdateType_t type ) OVERRIDE;
+	void ClientThink() OVERRIDE;
 	const char* GetResFile() const { return STRING( m_szResFile ); }
 
 #else
 	DECLARE_DATADESC();
 
-	virtual void Activate() OVERRIDE;
-	virtual void FireGameEvent( IGameEvent * event ) OVERRIDE;
+	void Activate() OVERRIDE;
+	void FireGameEvent( IGameEvent * event ) OVERRIDE;
 
-	virtual int UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_ALWAYS ); }
+	int UpdateTransmitState() OVERRIDE { return SetTransmitState( FL_EDICT_ALWAYS ); }
 
 	CTFRobotDestruction_Robot * IterateRobots( CTFRobotDestruction_Robot * ) const;
 	void	RobotCreated( CTFRobotDestruction_Robot *pRobot );
@@ -298,12 +298,12 @@ class CRobotDestructionVaultTrigger : public CBaseTrigger
 
 public:
 	CRobotDestructionVaultTrigger();
-	virtual void Spawn() OVERRIDE;
-	virtual void Precache() OVERRIDE;
+	void Spawn() OVERRIDE;
+	void Precache() OVERRIDE;
 
-	virtual bool PassesTriggerFilters( CBaseEntity *pOther ) OVERRIDE;
-	virtual void StartTouch(CBaseEntity *pOther) OVERRIDE;
-	virtual void EndTouch(CBaseEntity *pOther) OVERRIDE;
+	bool PassesTriggerFilters( CBaseEntity *pOther ) OVERRIDE;
+	void StartTouch(CBaseEntity *pOther) OVERRIDE;
+	void EndTouch(CBaseEntity *pOther) OVERRIDE;
 
 private:
 	void StealPointsThink();

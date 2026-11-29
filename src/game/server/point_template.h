@@ -33,8 +33,8 @@ class CPointTemplate : public CLogicalEntity
 public:
 	DECLARE_DATADESC();
 
-	virtual void	Spawn( void );
-	virtual void	Precache();
+	void	Spawn( void ) override;
+	void	Precache() override;
 
 	// Template initialization
 	void			StartBuildingTemplates( void );
@@ -95,7 +95,7 @@ public:
 	DECLARE_ENT_SCRIPTDESC();
 
 	virtual ~CPointScriptTemplate();
-	virtual void	Spawn( void );
+	void	Spawn( void ) override;
 
 	void			AddTemplate( const char *pClassname, HSCRIPT spawnTable );
 	void			SetGroupSpawnTables( HSCRIPT templateSpawnTable, HSCRIPT spawnTables );

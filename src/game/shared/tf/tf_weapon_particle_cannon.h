@@ -38,63 +38,63 @@ public:
 #ifdef GAME_DLL
 	DECLARE_DATADESC();
 
-	virtual void	Precache();
+	void	Precache() override;
 #endif
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_PARTICLE_CANNON; }
-	virtual float	GetProjectileSpeed( void );
-	virtual float	GetProjectileGravity( void );
-	virtual bool	IsViewModelFlipped( void );
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_PARTICLE_CANNON; }
+	float	GetProjectileSpeed( void ) override;
+	float	GetProjectileGravity( void ) override;
+	bool	IsViewModelFlipped( void ) override;
 
 	const char*		GetEffectLabelText( void )			{ return "#TF_MANGLER"; }
 	float			GetProgress( void );
 
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual bool	Deploy( void );
-	virtual void	WeaponReset( void );
-	virtual void	ItemPostFrame( void );
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	bool	Deploy( void ) override;
+	void	WeaponReset( void ) override;
+	void	ItemPostFrame( void ) override;
 
-	virtual void	PrimaryAttack( void );
-	virtual void	SecondaryAttack( void );
+	void	PrimaryAttack( void ) override;
+	void	SecondaryAttack( void ) override;
 	virtual void	FireChargedShot();
-	virtual void	ModifyProjectile( CBaseEntity* pProj );
+	void	ModifyProjectile( CBaseEntity* pProj ) override;
 
-	virtual void	PlayWeaponShootSound( void );
+	void	PlayWeaponShootSound( void ) override;
 
-	virtual const char *GetMuzzleFlashParticleEffect( void );
+	const char *GetMuzzleFlashParticleEffect( void ) override;
 
-	virtual bool	IsEnergyWeapon( void ) const { return true; }
+	bool	IsEnergyWeapon( void ) const override { return true; }
 
-	virtual bool	ShouldPlayFireAnim( void ) { return !m_bChargedShot; }
+	bool	ShouldPlayFireAnim( void ) override { return !m_bChargedShot; }
 
 #ifdef CLIENT_DLL
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 	void			StartEffects( void );
 	void			ClientEffectsThink( void );
 	void			CreateChargeEffect( void );
 
-	virtual void	DispatchMuzzleFlash( const char* effectName, C_BaseEntity* pAttachEnt );
-	virtual bool	ShouldPlayClientReloadSound() { return true; }
-	virtual void	CreateMuzzleFlashEffects( C_BaseEntity *pAttachEnt, int nIndex );
+	void	DispatchMuzzleFlash( const char* effectName, C_BaseEntity* pAttachEnt ) override;
+	bool	ShouldPlayClientReloadSound() override { return true; }
+	void	CreateMuzzleFlashEffects( C_BaseEntity *pAttachEnt, int nIndex ) override;
 
 #endif
 
-	virtual char const*	GetShootSound( int iIndex ) const;
+	char const*	GetShootSound( int iIndex ) const override;
 
 	// Charged shot support.
 	virtual float	GetChargeBeginTime( void ) { return m_flChargeBeginTime; }
 	virtual float	GetChargeMaxTime( void ) { return TF_PARTICLE_MAX_CHARGE_TIME; }
 	virtual float	GetChargeForceReleaseTime( void ) { return GetChargeMaxTime(); }
-	virtual float	Energy_GetShotCost( void ) const { return 5.f; }
-	virtual float	Energy_GetRechargeCost( void ) const { return 5.f; }
+	float	Energy_GetShotCost( void ) const override { return 5.f; }
+	float	Energy_GetRechargeCost( void ) const override { return 5.f; }
 
 	bool			CanChargeFire( void ) { if (Energy_FullyCharged() && (m_flChargeBeginTime<=0)) return true; else return false; }
 
-	virtual bool	OwnerCanTaunt( void );
+	bool	OwnerCanTaunt( void ) override;
 
 #ifdef GAME_DLL
-	virtual float	GetAfterburnRateOnHit() const OVERRIDE;
-	virtual float	GetInitialAfterburnDuration() const OVERRIDE { return 0.f; }
+	float	GetAfterburnRateOnHit() const OVERRIDE;
+	float	GetInitialAfterburnDuration() const OVERRIDE { return 0.f; }
 #endif // GAME_DLL
 
 private:

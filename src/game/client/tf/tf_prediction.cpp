@@ -20,8 +20,8 @@ class CTFPrediction : public CPrediction
 DECLARE_CLASS( CTFPrediction, CPrediction );
 
 public:
-	virtual void	SetupMove( C_BasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move );
-	virtual void	FinishMove( C_BasePlayer *player, CUserCmd *ucmd, CMoveData *move );
+	void	SetupMove( C_BasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move ) override;
+	void	FinishMove( C_BasePlayer *player, CUserCmd *ucmd, CMoveData *move ) override;
 };
 
 //-----------------------------------------------------------------------------

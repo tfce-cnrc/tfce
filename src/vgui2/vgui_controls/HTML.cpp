@@ -57,7 +57,7 @@ class HTMLPopup : public vgui::Frame
 	public:
 		PopupHTML( Frame *parent, const char *pchName, bool allowJavaScript , bool bPopupWindow  ) : HTML( parent, pchName, allowJavaScript, bPopupWindow ) { m_pParent = parent; }
 
-		virtual void OnSetHTMLTitle( const char *pchTitle )
+		void OnSetHTMLTitle( const char *pchTitle ) override
 		{
 			BaseClass::OnSetHTMLTitle( pchTitle );
 			m_pParent->SetTitle( pchTitle, true );
@@ -84,7 +84,7 @@ public:
 		horiz_inset = 6
 	};
 
-	void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 		int wide, tall;

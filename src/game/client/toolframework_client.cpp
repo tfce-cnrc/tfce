@@ -19,13 +19,13 @@ class CToolFrameworkClient : public CBaseGameSystemPerFrame
 {
 public:
 	// Methods of IGameSystem
-	virtual bool	Init();
-	virtual void	LevelInitPreEntity();
-	virtual void	LevelInitPostEntity();
-	virtual void	LevelShutdownPreEntity();
-	virtual void	LevelShutdownPostEntity();
-	virtual void	PreRender();
-	virtual void	PostRender();
+	bool	Init() override;
+	void	LevelInitPreEntity() override;
+	void	LevelInitPostEntity() override;
+	void	LevelShutdownPreEntity() override;
+	void	LevelShutdownPostEntity() override;
+	void	PreRender() override;
+	void	PostRender() override;
 
 public:
 	// Other public methods

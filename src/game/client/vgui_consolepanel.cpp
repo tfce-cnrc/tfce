@@ -28,14 +28,14 @@ public:
 		conPanel = NULL;
 	}
 	
-	void Create( vgui::VPANEL parent )
+	void Create( vgui::VPANEL parent ) override
 	{
 		/*
 		conPanel = new CConPanel( parent );
 		*/
 	}
 
-	void Destroy( void )
+	void Destroy( void ) override
 	{
 		/*
 		if ( conPanel )

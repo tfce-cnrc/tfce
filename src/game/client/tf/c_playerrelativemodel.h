@@ -29,7 +29,7 @@ public:
 
 	bool	Initialize( const char *pszModelName, C_BaseEntity *pParent, Vector vecOffset, QAngle angleOffset, float flAnimSpeed, float flLifetime, int iFlags );
 	void	SetLifetime( float flLifetime );
-	void	ClientThink( void );
+	void	ClientThink( void ) override;
 	
 protected:
 	float	m_flExpiresAt;
@@ -56,7 +56,7 @@ public:
 	static C_MerasmusBombEffect *Create( const char *pszModelName, C_TFPlayer *pParent, Vector vecOffset, QAngle angleOffset, float flAnimSpeed, float flLifetime = 0.2, int iFlags = 0 );
 
 	bool	Initialize( const char *pszModelName, C_TFPlayer *pParent, Vector vecOffset,  QAngle angleOffset, float flAnimSpeed, float flLifetime, int iFlags );
-	void	ClientThink( void );
+	void	ClientThink( void ) override;
 private:
 	CNewParticleEffect			   *m_pBombonomiconBeam;
 	CNewParticleEffect			   *m_pBombonomiconEffect;

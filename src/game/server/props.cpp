@@ -2205,8 +2205,8 @@ class COrnamentProp : public CDynamicProp
 public:
 	DECLARE_DATADESC();
 
-	void Spawn();
-	void Activate();
+	void Spawn() override;
+	void Activate() override;
 	void AttachTo( const char *pAttachEntity, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
 	void DetachFromOwner();
 
@@ -3253,7 +3253,7 @@ public:
 		m_modelList.Insert( sEntry );
 	}
 
-	void LevelShutdownPostEntity()
+	void LevelShutdownPostEntity() override
 	{
 		m_modelList.RemoveAll();
 	}
@@ -4434,7 +4434,7 @@ public:
 	{
 	}
 	
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		if ( !StandardFilterRules( pHandleEntity, contentsMask ) )
 			return false;
@@ -4524,35 +4524,35 @@ public:
 
 	~CPropDoorRotating();
 
-	int		DrawDebugTextOverlays(void);
+	int		DrawDebugTextOverlays(void) override;
 
-	void	Spawn( void );
-	void	MoveDone( void );
-	void	BeginOpening(CBaseEntity *pOpenAwayFrom);
-	void	BeginClosing( void );
-	void	OnRestore( void );
+	void	Spawn( void ) override;
+	void	MoveDone( void ) override;
+	void	BeginOpening(CBaseEntity *pOpenAwayFrom) override;
+	void	BeginClosing( void ) override;
+	void	OnRestore( void ) override;
 
-	void	DoorTeleportToSpawnPosition();
+	void	DoorTeleportToSpawnPosition() override;
 
-	void	GetNPCOpenData(CAI_BaseNPC *pNPC, opendata_t &opendata);
+	void	GetNPCOpenData(CAI_BaseNPC *pNPC, opendata_t &opendata) override;
 
 	void	DoorClose( void );
-	bool	DoorCanClose( bool bAutoClose );
+	bool	DoorCanClose( bool bAutoClose ) override;
 	void	DoorOpen( CBaseEntity *pOpenAwayFrom );
 
-	void	OnDoorOpened();
-	void	OnDoorClosed();
+	void	OnDoorOpened() override;
+	void	OnDoorClosed() override;
 
-	void	DoorResume( void );
-	void	DoorStop( void );
+	void	DoorResume( void ) override;
+	void	DoorStop( void ) override;
 
-	float	GetOpenInterval();
+	float	GetOpenInterval() override;
 
-	bool	OverridePropdata() { return true; }
+	bool	OverridePropdata() override { return true; }
 
 	void	InputSetSpeed(inputdata_t &inputdata);
 
-	virtual void ComputeDoorExtent( Extent *extent, unsigned int extentType );	// extent contains the volume encompassing open + closed states
+	void ComputeDoorExtent( Extent *extent, unsigned int extentType ) override;	// extent contains the volume encompassing open + closed states
 
 	DECLARE_DATADESC();
 
@@ -5309,8 +5309,8 @@ class CPhysSphere : public CPhysicsProp
 {
 	DECLARE_CLASS( CPhysSphere, CPhysicsProp );
 public:
-	virtual bool OverridePropdata() { return true; }
-	bool CreateVPhysics()
+	bool OverridePropdata() override { return true; }
+	bool CreateVPhysics() override
 	{
 		SetSolid( SOLID_BBOX );
 		SetCollisionBounds( -Vector(12,12,12), Vector(12,12,12) );
@@ -5346,17 +5346,17 @@ class CPhysBoxMultiplayer : public CPhysBox, public IMultiplayerPhysics
 public:
 	DECLARE_CLASS( CPhysBoxMultiplayer, CPhysBox );
 
-	virtual int GetMultiplayerPhysicsMode()
+	int GetMultiplayerPhysicsMode() override
 	{
 		return m_iPhysicsMode;
 	}
 
-	virtual float GetMass()
+	float GetMass() override
 	{
 		return m_fMass;
 	}
 
-	virtual bool IsAsleep()
+	bool IsAsleep() override
 	{
 		return VPhysicsGetObject()->IsAsleep();
 	}
@@ -5368,7 +5368,7 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
 
-	virtual void Activate()
+	void Activate() override
 	{
 		BaseClass::Activate();
 		SetCollisionGroup( COLLISION_GROUP_PUSHAWAY );
@@ -5405,21 +5405,21 @@ class CPhysicsPropMultiplayer : public CPhysicsProp, public IMultiplayerPhysics
 	}
 
 // IBreakableWithPropData:
-	void SetPhysicsMode(int iMode)
+	void SetPhysicsMode(int iMode) override
 	{
 		m_iPhysicsMode = iMode;
 	}
 
-	int		GetPhysicsMode() { return m_iPhysicsMode; }
+	int		GetPhysicsMode() override { return m_iPhysicsMode; }
 
 // IMultiplayerPhysics:
-	int		GetMultiplayerPhysicsMode() { return m_iPhysicsMode; }
-	float	GetMass() { return m_fMass; }
-	bool	IsAsleep() { return !m_bAwake; }
+	int		GetMultiplayerPhysicsMode() override { return m_iPhysicsMode; }
+	float	GetMass() override { return m_fMass; }
+	bool	IsAsleep() override { return !m_bAwake; }
 
 	bool	IsDebris( void )			{ return ( ( m_spawnflags & SF_PHYSPROP_DEBRIS ) != 0 ); }
 
-	virtual void VPhysicsUpdate( IPhysicsObject *pPhysics )
+	void VPhysicsUpdate( IPhysicsObject *pPhysics ) override
 	{
 		BaseClass::VPhysicsUpdate( pPhysics );
 
@@ -5444,7 +5444,7 @@ class CPhysicsPropMultiplayer : public CPhysicsProp, public IMultiplayerPhysics
 		}
 	}
 
-	virtual void Spawn( void )
+	void Spawn( void ) override
 	{
 		BaseClass::Spawn();
 
@@ -5515,7 +5515,7 @@ class CPhysicsPropMultiplayer : public CPhysicsProp, public IMultiplayerPhysics
 		}
 	}
 
-	virtual void ComputeWorldSpaceSurroundingBox( Vector *mins, Vector *maxs )
+	void ComputeWorldSpaceSurroundingBox( Vector *mins, Vector *maxs ) override
 	{
 		Assert( m_usingCustomCollisionBounds );
 		Assert( mins != NULL && maxs != NULL );
@@ -5560,8 +5560,8 @@ public:
 
 	CPhysicsPropRespawnable();
 
-	virtual void Spawn( void );
-	virtual void Event_Killed( const CTakeDamageInfo &info );
+	void Spawn( void ) override;
+	void Event_Killed( const CTakeDamageInfo &info ) override;
 
 	void	Materialize( void );
 

@@ -31,7 +31,7 @@ public:
 					CTEBeamRing( const char *name );
 	virtual			~CTEBeamRing( void );
 
-	virtual void	Test( const Vector& current_origin, const QAngle& current_angles );
+	void	Test( const Vector& current_origin, const QAngle& current_angles ) override;
 	
 public:
 	CNetworkVar( int, m_nStartEntity );

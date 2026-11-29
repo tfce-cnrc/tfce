@@ -25,8 +25,8 @@ void ToolFramework_RecordMaterialParams( IMaterial *pMaterial );
 class CProxyHealth : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput	m_Factor;

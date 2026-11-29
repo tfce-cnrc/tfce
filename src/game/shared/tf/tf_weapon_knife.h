@@ -41,19 +41,19 @@ public:
 	DECLARE_PREDICTABLE();
 
 	CTFKnife();
-	virtual void		PrimaryAttack( void ) OVERRIDE;
-	virtual int			GetWeaponID( void ) const OVERRIDE			{ return TF_WEAPON_KNIFE; }
+	void		PrimaryAttack( void ) OVERRIDE;
+	int			GetWeaponID( void ) const OVERRIDE			{ return TF_WEAPON_KNIFE; }
 	int					GetKnifeType( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 
-	virtual float		GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage ) OVERRIDE;
+	float		GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage ) OVERRIDE;
 
-	virtual void		SendPlayerAnimEvent( CTFPlayer *pPlayer ) OVERRIDE;
+	void		SendPlayerAnimEvent( CTFPlayer *pPlayer ) OVERRIDE;
 
-	virtual bool		CanDeploy( void ) OVERRIDE;
-	virtual bool		Deploy( void ) OVERRIDE;
+	bool		CanDeploy( void ) OVERRIDE;
+	bool		Deploy( void ) OVERRIDE;
 	void				BackstabVMThink( void );
 
-	bool				SendWeaponAnim( int iActivity );
+	bool				SendWeaponAnim( int iActivity ) override;
 
 	bool				CanPerformBackstabAgainstTarget( CTFPlayer *pTarget );		// "backstab" sometimes means "frontstab"
 	bool				IsBehindAndFacingTarget( CTFPlayer *pTarget );
@@ -64,28 +64,28 @@ public:
 	void				DisguiseOnKill();
 	void				ProcessDisguiseImpulse();
 
-	virtual bool		CanHolster( void ) const OVERRIDE;
+	bool		CanHolster( void ) const OVERRIDE;
 
-	virtual void		ItemPostFrame( void ) OVERRIDE;
-	virtual void		ItemPreFrame( void ) OVERRIDE;
-	virtual void		ItemBusyFrame( void ) OVERRIDE;
-	virtual void		ItemHolsterFrame( void ) OVERRIDE;
+	void		ItemPostFrame( void ) OVERRIDE;
+	void		ItemPreFrame( void ) OVERRIDE;
+	void		ItemBusyFrame( void ) OVERRIDE;
+	void		ItemHolsterFrame( void ) OVERRIDE;
 
-	virtual bool		CalcIsAttackCriticalHelper( void ) OVERRIDE;
-	virtual bool		CalcIsAttackCriticalHelperNoCrits( void ) OVERRIDE;
-	virtual bool		DoSwingTrace( trace_t &trace ) OVERRIDE;
+	bool		CalcIsAttackCriticalHelper( void ) OVERRIDE;
+	bool		CalcIsAttackCriticalHelperNoCrits( void ) OVERRIDE;
+	bool		DoSwingTrace( trace_t &trace ) OVERRIDE;
 
-	virtual void		WeaponRegenerate( void ) OVERRIDE;
-	virtual void		WeaponReset( void ) OVERRIDE; 
+	void		WeaponRegenerate( void ) OVERRIDE;
+	void		WeaponReset( void ) OVERRIDE; 
 
 #ifdef GAME_DLL
-	virtual void		ApplyOnInjuredAttributes( CTFPlayer *pVictim, CTFPlayer *pAttacker, const CTakeDamageInfo &info ) OVERRIDE;	// when owner of this weapon is hit
+	void		ApplyOnInjuredAttributes( CTFPlayer *pVictim, CTFPlayer *pAttacker, const CTakeDamageInfo &info ) OVERRIDE;	// when owner of this weapon is hit
 	bool				DecreaseRegenerationTime( float value, bool bForce );
 #endif
 
 	float				GetProgress( void );
 	const char*			GetEffectLabelText( void ) { return "#TF_KNIFE"; }
-	virtual void		SecondaryAttack( void ) OVERRIDE;
+	void		SecondaryAttack( void ) OVERRIDE;
 
 private:
 	void 				ResetVars( void );

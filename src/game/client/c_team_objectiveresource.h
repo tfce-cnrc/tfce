@@ -32,9 +32,9 @@ public:
 	virtual			~C_BaseTeamObjectiveResource();
 
 public:
-	virtual void	ClientThink();
-	virtual void	OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	ClientThink() override;
+	void	OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 	void	UpdateControlPoint( const char *pszEvent, int index = -1 );
 	float	GetCPCapPercentage( int index );

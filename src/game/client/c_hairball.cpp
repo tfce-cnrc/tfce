@@ -20,8 +20,8 @@ private:
 	class CHairballDelegate : public CSimplePhysics::IHelper
 	{
 	public:
-		virtual void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel );
-		virtual void	ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes );
+		void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel ) override;
+		void	ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes ) override;
 	
 		C_Hairball		*m_pParent;
 	};
@@ -37,13 +37,13 @@ public:
 // IClientThinkable.
 public:
 	
-	virtual void		ClientThink();
+	void		ClientThink() override;
 
 
 // IClientRenderable.
 public:
 
-	virtual int			DrawModel( int flags );
+	int			DrawModel( int flags ) override;
 
 
 

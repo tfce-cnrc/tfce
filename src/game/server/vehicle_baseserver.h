@@ -133,79 +133,79 @@ public:
 
 // IVehicle
 public:
-	virtual CBaseCombatCharacter *GetPassenger( int nRole = VEHICLE_ROLE_DRIVER );
+	CBaseCombatCharacter *GetPassenger( int nRole = VEHICLE_ROLE_DRIVER ) override;
 
-	virtual int				GetPassengerRole( CBaseCombatCharacter *pPassenger );
-	virtual void			GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL );
-	virtual bool			IsPassengerUsingStandardWeapons( int nRole = VEHICLE_ROLE_DRIVER ) { return false; }
-	virtual void			SetupMove( CBasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move );
-	virtual void			ProcessMovement( CBasePlayer *pPlayer, CMoveData *pMoveData );
-	virtual void			FinishMove( CBasePlayer *player, CUserCmd *ucmd, CMoveData *move );
-	virtual void			ItemPostFrame( CBasePlayer *pPlayer );
+	int				GetPassengerRole( CBaseCombatCharacter *pPassenger ) override;
+	void			GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL ) override;
+	bool			IsPassengerUsingStandardWeapons( int nRole = VEHICLE_ROLE_DRIVER ) override { return false; }
+	void			SetupMove( CBasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move ) override;
+	void			ProcessMovement( CBasePlayer *pPlayer, CMoveData *pMoveData ) override;
+	void			FinishMove( CBasePlayer *player, CUserCmd *ucmd, CMoveData *move ) override;
+	void			ItemPostFrame( CBasePlayer *pPlayer ) override;
 
 // IServerVehicle
 public:
-	virtual CBaseEntity		*GetVehicleEnt( void ) { return m_pVehicle; }
-	virtual void			SetPassenger( int nRole, CBaseCombatCharacter *pPassenger );
-	virtual bool			IsPassengerVisible( int nRole = VEHICLE_ROLE_DRIVER ) { return false; }
-	virtual bool			IsPassengerDamagable( int nRole  = VEHICLE_ROLE_DRIVER ) { return true; }
-	virtual bool			PassengerShouldReceiveDamage( CTakeDamageInfo &info );
+	CBaseEntity		*GetVehicleEnt( void ) override { return m_pVehicle; }
+	void			SetPassenger( int nRole, CBaseCombatCharacter *pPassenger ) override;
+	bool			IsPassengerVisible( int nRole = VEHICLE_ROLE_DRIVER ) override { return false; }
+	bool			IsPassengerDamagable( int nRole  = VEHICLE_ROLE_DRIVER ) override { return true; }
+	bool			PassengerShouldReceiveDamage( CTakeDamageInfo &info ) override;
 
-	virtual bool			IsVehicleUpright( void ) { return true; }
-	virtual bool			IsPassengerEntering( void ) { Assert( 0 ); return false; }
-	virtual bool			IsPassengerExiting( void ) { Assert( 0 ); return false; }
+	bool			IsVehicleUpright( void ) override { return true; }
+	bool			IsPassengerEntering( void ) override { Assert( 0 ); return false; }
+	bool			IsPassengerExiting( void ) override { Assert( 0 ); return false; }
 	
-	virtual void			HandlePassengerEntry( CBaseCombatCharacter *pPassenger, bool bAllowEntryOutsideZone = false );
-	virtual bool			HandlePassengerExit( CBaseCombatCharacter *pPassenger );
+	void			HandlePassengerEntry( CBaseCombatCharacter *pPassenger, bool bAllowEntryOutsideZone = false ) override;
+	bool			HandlePassengerExit( CBaseCombatCharacter *pPassenger ) override;
 
-	virtual void			GetPassengerSeatPoint( int nRole, Vector *pPoint, QAngle *pAngles );
-	virtual bool			GetPassengerExitPoint( int nRole, Vector *pPoint, QAngle *pAngles );
-	virtual Class_T			ClassifyPassenger( CBaseCombatCharacter *pPassenger, Class_T defaultClassification ) { return defaultClassification; }
-	virtual float			PassengerDamageModifier( const CTakeDamageInfo &info ) { return 1.0; }
-	virtual const vehicleparams_t	*GetVehicleParams( void ) { return NULL; }
+	void			GetPassengerSeatPoint( int nRole, Vector *pPoint, QAngle *pAngles ) override;
+	bool			GetPassengerExitPoint( int nRole, Vector *pPoint, QAngle *pAngles ) override;
+	Class_T			ClassifyPassenger( CBaseCombatCharacter *pPassenger, Class_T defaultClassification ) override { return defaultClassification; }
+	float			PassengerDamageModifier( const CTakeDamageInfo &info ) override { return 1.0; }
+	const vehicleparams_t	*GetVehicleParams( void ) override { return NULL; }
 	virtual bool			IsVehicleBodyInWater( void ) { return false; }
-	virtual IPhysicsVehicleController *GetVehicleController() { return NULL; }
+	IPhysicsVehicleController *GetVehicleController() override { return NULL; }
 
 	// NPC Driving
-	virtual bool			NPC_CanDrive( void ) { return true; }
-	virtual void			NPC_SetDriver( CNPC_VehicleDriver *pDriver ) { return; }
-	virtual void			NPC_DriveVehicle( void ) { return; }
-	virtual void			NPC_ThrottleCenter( void );
-	virtual void			NPC_ThrottleReverse( void );
-	virtual void			NPC_ThrottleForward( void );
-	virtual void			NPC_Brake( void );
-	virtual void			NPC_TurnLeft( float flDegrees );
-	virtual void			NPC_TurnRight( float flDegrees );
-	virtual void			NPC_TurnCenter( void );
-	virtual void			NPC_PrimaryFire( void );
-	virtual void			NPC_SecondaryFire( void );
-	virtual bool			NPC_HasPrimaryWeapon( void ) { return false; }
-	virtual bool			NPC_HasSecondaryWeapon( void ) { return false; }
-	virtual void			NPC_AimPrimaryWeapon( Vector vecTarget ) { return; }
-	virtual void			NPC_AimSecondaryWeapon( Vector vecTarget ) { return; }
+	bool			NPC_CanDrive( void ) override { return true; }
+	void			NPC_SetDriver( CNPC_VehicleDriver *pDriver ) override { return; }
+	void			NPC_DriveVehicle( void ) override { return; }
+	void			NPC_ThrottleCenter( void ) override;
+	void			NPC_ThrottleReverse( void ) override;
+	void			NPC_ThrottleForward( void ) override;
+	void			NPC_Brake( void ) override;
+	void			NPC_TurnLeft( float flDegrees ) override;
+	void			NPC_TurnRight( float flDegrees ) override;
+	void			NPC_TurnCenter( void ) override;
+	void			NPC_PrimaryFire( void ) override;
+	void			NPC_SecondaryFire( void ) override;
+	bool			NPC_HasPrimaryWeapon( void ) override { return false; }
+	bool			NPC_HasSecondaryWeapon( void ) override { return false; }
+	void			NPC_AimPrimaryWeapon( Vector vecTarget ) override { return; }
+	void			NPC_AimSecondaryWeapon( Vector vecTarget ) override { return; }
 
 	// Weapon handling
-	virtual void			Weapon_PrimaryRanges( float *flMinRange, float *flMaxRange );
-	virtual void			Weapon_SecondaryRanges( float *flMinRange, float *flMaxRange );	
-	virtual float			Weapon_PrimaryCanFireAt( void );		// Return the time at which this vehicle's primary weapon can fire again
-	virtual float			Weapon_SecondaryCanFireAt( void );		// Return the time at which this vehicle's secondary weapon can fire again
+	void			Weapon_PrimaryRanges( float *flMinRange, float *flMaxRange ) override;
+	void			Weapon_SecondaryRanges( float *flMinRange, float *flMaxRange ) override;	
+	float			Weapon_PrimaryCanFireAt( void ) override;		// Return the time at which this vehicle's primary weapon can fire again
+	float			Weapon_SecondaryCanFireAt( void ) override;		// Return the time at which this vehicle's secondary weapon can fire again
 
 	// ----------------------------------------------------------------------------
 	// NPC passenger data
 
 public:
 
-	bool			NPC_AddPassenger( CBaseCombatCharacter *pPassenger, string_t strRoleName, int nSeat );
-	bool			NPC_RemovePassenger( CBaseCombatCharacter *pPassenger );
-	virtual bool	NPC_GetPassengerSeatPosition( CBaseCombatCharacter *pPassenger, Vector *vecResultPos, QAngle *vecResultAngle );
-	virtual bool	NPC_GetPassengerSeatPositionLocal( CBaseCombatCharacter *pPassenger, Vector *vecResultPos, QAngle *vecResultAngles );
-	virtual int		NPC_GetPassengerSeatAttachment( CBaseCombatCharacter *pPassenger );
-	virtual int		NPC_GetAvailableSeat( CBaseCombatCharacter *pPassenger, string_t strRoleName, VehicleSeatQuery_e nQueryType );
-	bool			NPC_HasAvailableSeat( string_t strRoleName );
+	bool			NPC_AddPassenger( CBaseCombatCharacter *pPassenger, string_t strRoleName, int nSeat ) override;
+	bool			NPC_RemovePassenger( CBaseCombatCharacter *pPassenger ) override;
+	bool	NPC_GetPassengerSeatPosition( CBaseCombatCharacter *pPassenger, Vector *vecResultPos, QAngle *vecResultAngle ) override;
+	bool	NPC_GetPassengerSeatPositionLocal( CBaseCombatCharacter *pPassenger, Vector *vecResultPos, QAngle *vecResultAngles ) override;
+	int		NPC_GetPassengerSeatAttachment( CBaseCombatCharacter *pPassenger ) override;
+	int		NPC_GetAvailableSeat( CBaseCombatCharacter *pPassenger, string_t strRoleName, VehicleSeatQuery_e nQueryType ) override;
+	bool			NPC_HasAvailableSeat( string_t strRoleName ) override;
 
 
-	virtual const PassengerSeatAnims_t	*NPC_GetPassengerSeatAnims( CBaseCombatCharacter *pPassenger, PassengerSeatAnimType_t nType );
-	virtual CBaseCombatCharacter		*NPC_GetPassengerInSeat( int nRoleID, int nSeatID );
+	const PassengerSeatAnims_t	*NPC_GetPassengerSeatAnims( CBaseCombatCharacter *pPassenger, PassengerSeatAnimType_t nType ) override;
+	CBaseCombatCharacter		*NPC_GetPassengerInSeat( int nRoleID, int nSeatID ) override;
 
 	Vector	GetSavedViewOffset( void ) { return m_savedViewOffset; }
 
@@ -229,19 +229,19 @@ protected:
 	CUtlVector< CPassengerRole >	m_PassengerRoles;	// Not save/restored
 
 	// ----------------------------------------------------------------------------
-	void	ReloadScript();	// debug/tuning
+	void	ReloadScript() override;	// debug/tuning
 public:
 
 	void					UseLegacyExitChecks( bool bState ) { m_bUseLegacyExitChecks = bState; }
-	void					RestorePassengerInfo( void );
+	void					RestorePassengerInfo( void ) override;
 
 	virtual CBaseEntity		*GetDriver( void );	// Player Driving
 	virtual void			ParseEntryExitAnims( void );
 	void					ParseExitAnim( KeyValues *pkvExitList, bool bEscapeExit );
 	virtual bool			CheckExitPoint( float yaw, int distance, Vector *pEndPoint );
-	virtual int				GetEntryAnimForPoint( const Vector &vecPoint );
-	virtual int				GetExitAnimToUse( Vector &vecEyeExitEndpoint, bool &bAllPointsBlocked );
-	virtual void			HandleEntryExitFinish( bool bExitAnimOn, bool bResetAnim );
+	int				GetEntryAnimForPoint( const Vector &vecPoint ) override;
+	int				GetExitAnimToUse( Vector &vecEyeExitEndpoint, bool &bAllPointsBlocked ) override;
+	void			HandleEntryExitFinish( bool bExitAnimOn, bool bResetAnim ) override;
 
 	virtual void			SetVehicle( CBaseEntity *pVehicle );
 	IDrivableVehicle 		*GetDrivableVehicle( void );

@@ -48,8 +48,8 @@ protected:
 
 	float			GetPathMaxSpeed() const					{ return m_flPathMaxSpeed;		}
 
-	void			OnSave( IEntitySaveUtils *pUtils );
-	void			OnRestore( void );
+	void			OnSave( IEntitySaveUtils *pUtils ) override;
+	void			OnRestore( void ) override;
 
 protected:
 	enum PauseState_t

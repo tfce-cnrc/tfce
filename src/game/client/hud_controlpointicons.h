@@ -61,9 +61,9 @@ class CControlPointCountdown : public vgui::EditablePanel
 public:
 	CControlPointCountdown(Panel *parent, const char *name);
 
-	virtual void ApplySchemeSettings( IScheme *scheme );
-	virtual void PerformLayout();
-	virtual void OnTick( void );
+	void ApplySchemeSettings( IScheme *scheme ) override;
+	void PerformLayout() override;
+	void OnTick( void ) override;
 
 	void SetUnlockTime( float flTime );
 	float GetUnlockTime( void ){ return m_flUnlockTime; }
@@ -89,10 +89,10 @@ class CControlPointProgressBar : public vgui::EditablePanel
 public:
 	CControlPointProgressBar(Panel *parent);
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout( void );
-	virtual void Paint( void );
-	virtual bool IsVisible( void );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout( void ) override;
+	void Paint( void ) override;
+	bool IsVisible( void ) override;
 	virtual void Reset( void );
 
 	void SetupForPoint( CControlPointIcon *pIcon );
@@ -125,7 +125,7 @@ public:
 		ListenForGameEvent( "localplayer_changeteam" );
 	}
 
-	virtual void PaintBackground( void )
+	void PaintBackground( void ) override
 	{
 		float flElapsedTime = (gpGlobals->curtime - m_flStartCapAnimStart);
 
@@ -145,7 +145,7 @@ public:
 		}
 	}
 
-	virtual bool IsVisible( void )
+	bool IsVisible( void ) override
 	{
 		if ( IsInFreezeCam() == true )
 			return false;
@@ -158,7 +158,7 @@ public:
 		m_flStartCapAnimStart = gpGlobals->curtime;
 	}
 
-	void	FireGameEvent( IGameEvent * event )
+	void	FireGameEvent( IGameEvent * event ) override
 	{
 		if ( FStrEq( "localplayer_changeteam", event->GetName() ) )
 		{
@@ -180,8 +180,8 @@ class CControlPointIconCapArrow : public vgui::Panel
 public:
 	CControlPointIconCapArrow( CControlPointIcon *pIcon, Panel *parent, const char *name);
 
-	virtual void Paint( void );
-	virtual bool IsVisible( void );
+	void Paint( void ) override;
+	bool IsVisible( void ) override;
 
 	void	SetImage( const char *pszImage )
 	{
@@ -207,7 +207,7 @@ public:
 		SetShouldScaleImage( true );
 	}
 
-	virtual void PaintBackground( void )
+	void PaintBackground( void ) override
 	{
 		if ( m_flFinishCapAnimStart && gpGlobals->curtime > m_flFinishCapAnimStart )
 		{
@@ -240,7 +240,7 @@ public:
 		}
 	}
 
-	virtual bool IsVisible( void )
+	bool IsVisible( void ) override
 	{
 		if ( IsInFreezeCam() == true )
 			return false;
@@ -267,14 +267,14 @@ public:
 		m_iCPIndex = iIndex;
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void OnSizeChanged(int newWide, int newTall);
-	virtual void PaintBackground( void );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void OnSizeChanged(int newWide, int newTall) override;
+	void PaintBackground( void ) override;
 
 	void	StartPulsing( float flDelay, float flPulseTime, bool bAccelerate );
 	void	StopPulsing( void );
 
-	virtual bool IsVisible( void )
+	bool IsVisible( void ) override
 	{
 		if ( IsInFreezeCam() == true )
 			return false;
@@ -300,8 +300,8 @@ public:
 	CControlPointIcon( Panel *parent, const char *pName, int iIndex );
 	~CControlPointIcon( void );
 	
-	virtual void ApplySchemeSettings( IScheme *scheme );
-	virtual void PerformLayout( void );
+	void ApplySchemeSettings( IScheme *scheme ) override;
+	void PerformLayout( void ) override;
 
 	void		 UpdateImage( void );
 	void		 UpdateCapImage( void );
@@ -312,11 +312,11 @@ public:
 	int			 GetCapProgressDir( void ) { return m_iCapProgressDir; }
 	void		 SetCapProgressDir( int iDir ) { m_iCapProgressDir = iDir; }
 	void		 FakePulse( float flTime );
-	bool		 IsVisible( void );
-	virtual void Paint( void );
+	bool		 IsVisible( void ) override;
+	void Paint( void ) override;
 	bool		 IsPointUnlockCountdownRunning( void );
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void SetUnlockTime( float flTime )
 	{
@@ -329,7 +329,7 @@ public:
 	void SetTimerTime( float flTime ); // used to display CCPTimerLogic countdowns
 
 private:
-	virtual void OnTick();
+	void OnTick() override;
 
 private:
 	int								m_iCPIndex;
@@ -368,20 +368,20 @@ public:
 	CHudControlPointIcons( const char *pName );
 	virtual ~CHudControlPointIcons( void );
 
-	virtual void ApplySchemeSettings( IScheme *scheme );
-	virtual void PerformLayout( void );
-	virtual void Paint();
-	virtual void Init();
-	virtual void Reset();
-	virtual bool IsVisible( void );
-	virtual void LevelShutdown( void );
+	void ApplySchemeSettings( IScheme *scheme ) override;
+	void PerformLayout( void ) override;
+	void Paint() override;
+	void Init() override;
+	void Reset() override;
+	bool IsVisible( void ) override;
+	void LevelShutdown( void ) override;
 
-	virtual bool ShouldDraw( void )
+	bool ShouldDraw( void ) override
 	{
 		return IsVisible();
 	}
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void UpdateProgressBarFor( int iIndex );
 	void InitIcons();

@@ -28,12 +28,12 @@ public:
 	~C_EntityParticleTrail( );
 
 // C_BaseEntity
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 
 // IParticleEffect
-	void Update( float fTimeDelta );
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void Update( float fTimeDelta ) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 private:
 

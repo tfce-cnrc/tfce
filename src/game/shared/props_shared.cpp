@@ -530,7 +530,7 @@ public:
 	{
 		FixupModelName( pModel->modelName, sizeof(pModel->modelName), pValue );
 	}
-	virtual void ParseKeyValue( void *pData, const char *pKey, const char *pValue )
+	void ParseKeyValue( void *pData, const char *pKey, const char *pValue ) override
 	{
 		breakmodel_t *pModel = (breakmodel_t *)pData;
 		if ( !strcmpi( pKey, "model" ) )
@@ -605,7 +605,7 @@ public:
 			UTIL_StringToVector( pModel->velocity.Base(), pValue );
 		}
 	}
-	virtual void SetDefaults( void *pData ) 
+	void SetDefaults( void *pData ) override 
 	{
 		breakmodel_t *pModel = (breakmodel_t *)pData;
 		pModel->modelName[0] = 0;
@@ -748,7 +748,7 @@ public:
 
 	CGameGibManager() : m_iCurrentMaxPieces(-1), m_iMaxPieces(-1), m_iMaxPiecesDX8(-1) {}
 
-	void Activate( void );
+	void Activate( void ) override;
 	void AddGibToLRU( CBaseAnimating *pEntity );
 
 	inline bool AllowedToSpawnGib( void );

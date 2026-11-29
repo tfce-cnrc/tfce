@@ -15,13 +15,13 @@ class CTFLeaderboardPanel : public CBaseASyncPanel
 	DECLARE_CLASS_SIMPLE( CTFLeaderboardPanel, CBaseASyncPanel );
 public:
 	CTFLeaderboardPanel( Panel *pParent, const char *pszPanelName );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void ApplySettings( KeyValues *inResourceData );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) override;
 
 protected:
 	virtual bool GetLeaderboardData( CUtlVector< LeaderboardEntry_t* >& scores ) = 0;
 	virtual bool UpdateLeaderboards();
-	virtual bool CheckForData_Internal() OVERRIDE;
+	bool CheckForData_Internal() OVERRIDE;
 
 	CUtlVector< EditablePanel* > m_vecLeaderboardEntries;
 

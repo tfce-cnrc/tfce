@@ -35,11 +35,11 @@ public:
 	CReplayMessageDlg( const char *pText );
 	~CReplayMessageDlg();
 
-	virtual void	ApplySchemeSettings( IScheme *pScheme );
-	virtual void	PerformLayout();
+	void	ApplySchemeSettings( IScheme *pScheme ) override;
+	void	PerformLayout() override;
 
-	virtual void	OnKeyCodeTyped( KeyCode nCode );
-	virtual void	OnCommand( const char *pCommand );
+	void	OnKeyCodeTyped( KeyCode nCode ) override;
+	void	OnCommand( const char *pCommand ) override;
 
 private:
 	void			Close();
@@ -60,14 +60,14 @@ public:
 	virtual ~CReplayMessagePanel();
 
 	void Show();
-	virtual void OnTick();
+	void OnTick() override;
 
 	static int	InstanceCount();
 	static void	RemoveAll();
 
 private:
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 
 	CExLabel	*m_pMessageLabel;

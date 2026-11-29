@@ -38,27 +38,27 @@ public:
 	// CBaseEntity overrides.
 public:
 #if !defined( CLIENT_DLL )
-	virtual int		UpdateTransmitState( void );	
+	int		UpdateTransmitState( void ) override;	
 #else
 // Default IParticleEffect overrides.
 public:
 
-	virtual bool	ShouldSimulate() const { return m_bSimulate; }
-	virtual void	SetShouldSimulate( bool bSim ) { m_bSimulate = bSim; }
+	bool	ShouldSimulate() const override { return m_bSimulate; }
+	void	SetShouldSimulate( bool bSim ) override { m_bSimulate = bSim; }
 
-	virtual void	SimulateParticles( CParticleSimulateIterator *pIterator );
-	virtual void	RenderParticles( CParticleRenderIterator *pIterator );
-	virtual const Vector & GetSortOrigin();
+	void	SimulateParticles( CParticleSimulateIterator *pIterator ) override;
+	void	RenderParticles( CParticleRenderIterator *pIterator ) override;
+	const Vector & GetSortOrigin() override;
 public:
 	CParticleEffectBinding	m_ParticleEffect;
 #endif
 
-	virtual void	Activate();
-	virtual void	Think();	
+	void	Activate() override;
+	void	Think() override;	
 
 #if defined( CLIENT_DLL )
 	// NOTE: Ths enclosed particle effect binding will do all the drawing
-	virtual bool	ShouldDraw() { return false; }
+	bool	ShouldDraw() override { return false; }
 
 	int				AllocateToolParticleEffectId();
 	int				GetToolParticleEffectId() const;

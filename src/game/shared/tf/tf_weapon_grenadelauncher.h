@@ -39,36 +39,36 @@ public:
 	CTFGrenadeLauncher();
 	~CTFGrenadeLauncher();
 
-	virtual void	Spawn( void );
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_GRENADELAUNCHER; }
-	virtual void	SecondaryAttack();
+	void	Spawn( void ) override;
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_GRENADELAUNCHER; }
+	void	SecondaryAttack() override;
 
-	virtual void FireFullClipAtOnce( void );
+	void FireFullClipAtOnce( void ) override;
 	//virtual CBaseEntity* FirePipeBomb( CTFPlayer *pPlayer, int iPipeBombType );
 
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual bool	Deploy( void );
-	virtual void	PrimaryAttack( void );
-	virtual void	ItemPostFrame( void );
-	virtual void	Misfire( void );
-	virtual void	WeaponIdle( void );
-	virtual bool	SendWeaponAnim( int iActivity );
-	virtual void	WeaponReset( void );
-	virtual float	GetProjectileSpeed( void );
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	bool	Deploy( void ) override;
+	void	PrimaryAttack( void ) override;
+	void	ItemPostFrame( void ) override;
+	void	Misfire( void ) override;
+	void	WeaponIdle( void ) override;
+	bool	SendWeaponAnim( int iActivity ) override;
+	void	WeaponReset( void ) override;
+	float	GetProjectileSpeed( void ) override;
 
 	int			  GetDetonateMode( void ) const;
 
-	virtual bool	Reload( void );
+	bool	Reload( void ) override;
 
-	virtual int		GetMaxClip1( void ) const;
-	virtual int		GetDefaultClip1( void ) const;
+	int		GetMaxClip1( void ) const override;
+	int		GetDefaultClip1( void ) const override;
 
-	virtual bool	IsBlastImpactWeapon( void ) const { return true; }
+	bool	IsBlastImpactWeapon( void ) const override { return true; }
 
 	// ITFChargeUpWeapon
-	virtual bool CanCharge( void );
-	virtual float GetChargeBeginTime( void );
-	virtual float GetChargeMaxTime( void );
+	bool CanCharge( void ) override;
+	float GetChargeBeginTime( void ) override;
+	float GetChargeMaxTime( void ) override;
 
 	void LaunchGrenade( void );
 
@@ -106,17 +106,17 @@ private:
 	CNewParticleEffect			*m_pCannonCharge;
 
 	// Barrel spinning (cribbed from Minigun)
-	virtual CStudioHdr *OnNewModel( void );
-	virtual void		StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask );
+	CStudioHdr *OnNewModel( void ) override;
+	void		StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask ) override;
 
-	virtual	void		OnDataChanged( DataUpdateType_t type );
+	void		OnDataChanged( DataUpdateType_t type ) override;
 
 	void				UpdateBarrelMovement( void );
 
-	virtual void		ViewModelAttachmentBlending( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask );
+	void		ViewModelAttachmentBlending( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask ) override;
 #endif // CLIENT_DLL
 
-	virtual void		ItemPreFrame( void );
+	void		ItemPreFrame( void ) override;
 
 	struct Donks_t
 	{
@@ -136,7 +136,7 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_CANNON; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_CANNON; }
 };
 
 #endif // TF_WEAPON_GRENADELAUNCHER_H

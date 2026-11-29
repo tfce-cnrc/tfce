@@ -26,7 +26,7 @@ public:
 
 					C_PhysBox();
 	virtual			~C_PhysBox();
-	virtual ShadowType_t ShadowCastType();
+	ShadowType_t ShadowCastType() override;
 	
 public:
 	float			m_mass;	// TEST..

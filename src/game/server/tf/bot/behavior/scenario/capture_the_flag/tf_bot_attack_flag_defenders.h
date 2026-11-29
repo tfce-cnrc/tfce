@@ -17,10 +17,10 @@ public:
 	CTFBotAttackFlagDefenders( float minDuration = -1.0f );
 	virtual ~CTFBotAttackFlagDefenders() { }
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "AttackFlagDefenders"; }
+	const char *GetName( void ) const override	{ return "AttackFlagDefenders"; }
 
 private:
 	CountdownTimer m_minDurationTimer;

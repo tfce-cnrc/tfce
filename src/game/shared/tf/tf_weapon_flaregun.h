@@ -48,25 +48,25 @@ public:
 	CTFFlareGun();
 	~CTFFlareGun();
 
-	virtual void	Precache();
+	void	Precache() override;
 	virtual void	DestroySounds( void );
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_FLAREGUN; }
-	virtual void	PrimaryAttack();
-	virtual void	SecondaryAttack();
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_FLAREGUN; }
+	void	PrimaryAttack() override;
+	void	SecondaryAttack() override;
 
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual bool Deploy( void );
-	virtual void ItemPostFrame( void );
-	virtual void WeaponReset( void );
+	bool Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	bool Deploy( void ) override;
+	void ItemPostFrame( void ) override;
+	void WeaponReset( void ) override;
 
 	int				GetFlareGunType( void ) const	{ int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; }
 
 #ifdef GAME_DLL
 	void			AddFlare( CTFProjectile_Flare *pFlare );
-	void			DeathNotice( CBaseEntity *pVictim );
+	void			DeathNotice( CBaseEntity *pVictim ) override;
 
-	virtual float	GetAfterburnRateOnHit() const OVERRIDE;
+	float	GetAfterburnRateOnHit() const OVERRIDE;
 #endif
 
 	virtual void StartCharge( void );
@@ -88,11 +88,11 @@ protected:
 	void StartChargeStartTime() { m_flChargeBeginTime = gpGlobals->curtime; }
 
 #ifdef CLIENT_DLL
-	virtual void DispatchMuzzleFlash( const char* effectName, C_BaseEntity* pAttachEnt );
+	void DispatchMuzzleFlash( const char* effectName, C_BaseEntity* pAttachEnt ) override;
 	void ClientEffectsThink( void );
 	void StartChargeEffects();
 	void StopChargeEffects();
-	virtual bool ShouldPlayClientReloadSound() { return true; }
+	bool ShouldPlayClientReloadSound() override { return true; }
 #endif
 
 private:
@@ -121,34 +121,34 @@ public:
 
 	CTFFlareGun_Revenge();
 
-	virtual void Precache();
+	void Precache() override;
 
-	virtual int GetWeaponID( void ) const			{ return TF_WEAPON_FLAREGUN_REVENGE; }
-	virtual bool IsEnergyWeapon( void ) const { return true; }
+	int GetWeaponID( void ) const override			{ return TF_WEAPON_FLAREGUN_REVENGE; }
+	bool IsEnergyWeapon( void ) const override { return true; }
 
-	virtual int GetCustomDamageType() const;
+	int GetCustomDamageType() const override;
 
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
-	virtual bool Deploy( void );
+	bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool Deploy( void ) override;
 
 #ifdef GAME_DLL
-	virtual void Detach();
+	void Detach() override;
 #endif
 
 	int GetCount( void );
 	float GetProgress( void ) { return 0.0f; }
 	const char* GetEffectLabelText( void )			{ return "#TF_CRITS"; }
 
-	const char* GetMuzzleFlashParticleEffect( void ) { return "drg_manmelter_muzzleflash"; }
+	const char* GetMuzzleFlashParticleEffect( void ) override { return "drg_manmelter_muzzleflash"; }
 
-	virtual void PrimaryAttack();
-	virtual void SecondaryAttack( void );
-	virtual void ChargePostFrame( void );
-	virtual const char* GetChargeEffect( void ) const { return "drg_manmelter_vacuum"; }
+	void PrimaryAttack() override;
+	void SecondaryAttack( void ) override;
+	void ChargePostFrame( void ) override;
+	const char* GetChargeEffect( void ) const override { return "drg_manmelter_vacuum"; }
 	virtual const char* ReadyToFireSound( void ) const { return "Weapon_SniperRailgun.NonScoped"; }
 
 #ifdef CLIENT_DLL
-	virtual void OnDataChanged( DataUpdateType_t type );
+	void OnDataChanged( DataUpdateType_t type ) override;
 	void DoAbsorbEffect( void );
 #endif
 

@@ -33,10 +33,10 @@ public:
 
 	void Initialize( CFishPool *pool, unsigned int id );
 	
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
-	virtual void Event_Killed( const CTakeDamageInfo &info );
-	virtual void Touch( CBaseEntity *other );			///< in contact with "other"
+	void Event_Killed( const CTakeDamageInfo &info ) override;
+	void Touch( CBaseEntity *other ) override;			///< in contact with "other"
 
 	void Update( float deltaT );						///< invoked each server tick
 
@@ -98,11 +98,11 @@ public:
 
 	CFishPool( void );
 
-	virtual void Spawn();
+	void Spawn() override;
 
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void Update( void );					///< invoked each server tick
 

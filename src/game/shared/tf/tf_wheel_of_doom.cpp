@@ -58,12 +58,12 @@ public:
 		SetModelScale( 0.f );
 	}
 
-	virtual void Spawn()
+	void Spawn() override
 	{
 		SetThink( NULL );
 	}
 
-	virtual void Precache()
+	void Precache() override
 	{
 		PrecacheModel( "models/props_lakeside_event/wof_plane2.mdl" );
 	}

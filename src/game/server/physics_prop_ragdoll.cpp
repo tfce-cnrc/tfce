@@ -1216,7 +1216,7 @@ public:
 
 	void InitRagdollAttached( IPhysicsObject *pAttached, const Vector &forceVector, int forceBone, matrix3x4_t *pPrevBones, matrix3x4_t *pBoneToWorld, float dt, int collisionGroup, CBaseAnimating *pFollow, int boneIndexRoot, const Vector &boneLocalOrigin, int parentBoneAttach, const Vector &worldAttachOrigin );
 	void DetachOnNextUpdate();
-	void VPhysicsUpdate( IPhysicsObject *pPhysics );
+	void VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();

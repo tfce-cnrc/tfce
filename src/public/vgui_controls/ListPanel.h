@@ -199,7 +199,7 @@ public:
 	void ResetScrollBar();
 
 	// Attaches drag data to a particular item
-	virtual void OnCreateDragData( KeyValues *msg );
+	void OnCreateDragData( KeyValues *msg ) override;
 
 	void		SetIgnoreDoubleClick( bool state );
 
@@ -227,18 +227,18 @@ protected:
 	virtual Panel *GetCellRenderer(int row, int column);
 
 	// overrides
-	virtual void OnMouseWheeled(int delta);
-	virtual void OnSizeChanged(int wide, int tall); 
-	virtual void PerformLayout();
-	virtual void Paint();
-	virtual void PaintBackground();
-	virtual void ApplySchemeSettings(IScheme *pScheme);
-	virtual void OnMousePressed( MouseCode code );
-	virtual void OnMouseDoublePressed( MouseCode code );
+	void OnMouseWheeled(int delta) override;
+	void OnSizeChanged(int wide, int tall) override; 
+	void PerformLayout() override;
+	void Paint() override;
+	void PaintBackground() override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
+	void OnMousePressed( MouseCode code ) override;
+	void OnMouseDoublePressed( MouseCode code ) override;
 #ifdef _X360
 	virtual void OnKeyCodePressed(KeyCode code);
 #else
-	virtual void OnKeyCodePressed( KeyCode code );
+	void OnKeyCodePressed( KeyCode code ) override;
 #endif
 	MESSAGE_FUNC( OnSliderMoved, "ScrollBarSliderMoved" );
 	MESSAGE_FUNC_INT_INT( OnColumnResized, "ColumnResized", column, delta );
@@ -249,9 +249,9 @@ protected:
 	virtual int GetStartItem();
 
 	// user configuration
-	virtual void ApplyUserConfigSettings(KeyValues *userConfig);
-	virtual void GetUserConfigSettings(KeyValues *userConfig);
-	virtual bool HasUserConfigSettings();
+	void ApplyUserConfigSettings(KeyValues *userConfig) override;
+	void GetUserConfigSettings(KeyValues *userConfig) override;
+	bool HasUserConfigSettings() override;
 
 	/* MESSAGES SENT
 		"ItemSelected" - query which items are selected

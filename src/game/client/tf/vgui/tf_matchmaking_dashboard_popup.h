@@ -30,16 +30,16 @@ public:
 	CTFMatchmakingPopup( const char* pszName );
 	virtual ~CTFMatchmakingPopup();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void OnThink() OVERRIDE;
-	virtual void OnTick() OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void OnThink() OVERRIDE;
+	void OnTick() OVERRIDE;
 
 	virtual void OnEnter();
 	virtual void OnUpdate();
 	virtual void OnExit();
 	virtual void Update();
 
-	virtual void FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
+	void FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
 
 private:
 	virtual bool ShouldBeActve() const = 0;

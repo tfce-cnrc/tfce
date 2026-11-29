@@ -32,8 +32,8 @@ class CWorldItem : public CBaseAnimating
 public:
 	DECLARE_CLASS( CWorldItem, CBaseAnimating );
 
-	bool	KeyValue( const char *szKeyName, const char *szValue ); 
-	void	Spawn( void );
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override; 
+	void	Spawn( void ) override;
 
 	int		m_iType;
 };

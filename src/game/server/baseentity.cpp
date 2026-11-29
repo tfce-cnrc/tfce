@@ -321,7 +321,7 @@ protected:
 	{
 	public:
 		explicit Handler( CBaseEntity *pEntity ) : m_pEntity(pEntity) { }
-		virtual void OnModelLoadComplete( const model_t *pModel );
+		void OnModelLoadComplete( const model_t *pModel ) override;
 		CBaseEntity* m_pEntity;
 	};
 	Handler* m_pHandler;
@@ -1915,7 +1915,7 @@ CBaseEntity *CBaseEntity::GetNextTarget( void )
 
 class CThinkContextsSaveDataOps : public CDefSaveRestoreOps
 {
-	virtual void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave )
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CThinkContextsSaveDataOps does not support arrays");
 
@@ -1945,7 +1945,7 @@ class CThinkContextsSaveDataOps : public CDefSaveRestoreOps
 		pSave->EndBlock();
 	}
 
-	virtual void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore )
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CThinkContextsSaveDataOps does not support arrays");
 
@@ -1982,13 +1982,13 @@ class CThinkContextsSaveDataOps : public CDefSaveRestoreOps
 		pRestore->EndBlock();
 	}
 
-	virtual bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		CUtlVector< thinkfunc_t > *pUtlVector = (CUtlVector< thinkfunc_t > *)fieldInfo.pField;
 		return ( pUtlVector->Count() == 0 );
 	}
 
-	virtual void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		BASEPTR pFunc = *((BASEPTR*)fieldInfo.pField);
 		pFunc = NULL;
@@ -5047,14 +5047,14 @@ public:
 	CModelSoundsCacheSaver( const char *name ) : CAutoGameSystem( name )
 	{
 	}
-	virtual void LevelInitPostEntity()
+	void LevelInitPostEntity() override
 	{
 		if ( g_ModelSoundsCache.IsDirty() )
 		{
 			g_ModelSoundsCache.Save();
 		}
 	}
-	virtual void LevelShutdownPostEntity()
+	void LevelShutdownPostEntity() override
 	{
 		if ( g_ModelSoundsCache.IsDirty() )
 		{
@@ -5780,7 +5780,7 @@ static ConCommand firetarget("firetarget", CC_Ent_FireTarget, 0, FCVAR_CHEAT);
 class CEntFireAutoCompletionFunctor : public ICommandCallback, public ICommandCompletionCallback
 {
 public:
-	virtual void CommandCallback( const CCommand &command )
+	void CommandCallback( const CCommand &command ) override
 	{
 		CBasePlayer *pPlayer = ToBasePlayer( UTIL_GetCommandClient() );
 		if (!pPlayer)
@@ -5833,7 +5833,7 @@ public:
 		}
 	}
 
-	virtual int CommandCompletionCallback( const char *partial, CUtlVector< CUtlString > &commands )
+	int CommandCompletionCallback( const char *partial, CUtlVector< CUtlString > &commands ) override
 	{
 		if ( !g_pGameRules )
 		{

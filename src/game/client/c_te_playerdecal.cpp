@@ -117,9 +117,9 @@ public:
 					C_TEPlayerDecal( void );
 	virtual			~C_TEPlayerDecal( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 
 public:
 	int				m_nPlayer;

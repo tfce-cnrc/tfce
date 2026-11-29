@@ -16,11 +16,11 @@ public:
 	CTFMerasmusTrickOrTreatProp();
 	~CTFMerasmusTrickOrTreatProp() {}
 
-	virtual void	Spawn( void );
-	virtual void	Event_Killed( const CTakeDamageInfo &info );
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
-	virtual void	Touch( CBaseEntity *pOther );
-	virtual bool	IsProjectileCollisionTarget( void ) const OVERRIDE { return true; }
+	void	Spawn( void ) override;
+	void	Event_Killed( const CTakeDamageInfo &info ) override;
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
+	void	Touch( CBaseEntity *pOther ) override;
+	bool	IsProjectileCollisionTarget( void ) const OVERRIDE { return true; }
 
 	static CTFMerasmusTrickOrTreatProp* Create( const Vector& vPosition, const QAngle& qAngles );
 

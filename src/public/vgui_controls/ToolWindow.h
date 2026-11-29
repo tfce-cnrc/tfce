@@ -61,11 +61,11 @@ public:
 
 protected:
 	// vgui overrides
-	virtual void PerformLayout();
-	virtual void ActivateBuildMode();
-	virtual void RequestFocus(int direction = 0);
-	virtual void OnMousePressed(MouseCode code);
-	virtual void OnMouseDoublePressed(MouseCode code);
+	void PerformLayout() override;
+	void ActivateBuildMode() override;
+	void RequestFocus(int direction = 0) override;
+	void OnMousePressed(MouseCode code) override;
+	void OnMouseDoublePressed(MouseCode code) override;
 
 private:
 	PropertySheet		*m_pPropertySheet;

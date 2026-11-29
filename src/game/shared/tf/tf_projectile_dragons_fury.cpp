@@ -60,13 +60,13 @@ public:
 		}
 	}
 
-	virtual void Precache() OVERRIDE
+	void Precache() OVERRIDE
 	{
 		PrecacheModel( "models/empty.mdl" );
 		PrecacheScriptSound( "Weapon_DragonsFury.Nearmiss" );
 	}
 
-	virtual void Spawn() OVERRIDE
+	void Spawn() OVERRIDE
 	{
 		BaseClass::Spawn();
 
@@ -177,9 +177,9 @@ public:
 	virtual const char *GetProjectileModelName( void ) { return "models/empty.mdl"; } // We dont have a model by default, and that's OK
 
 	virtual float		GetDamageRadius()	const			{ return tf_fireball_radius.GetFloat(); }
-	virtual int			GetCustomDamageType() const OVERRIDE { Assert( false ); return TF_DMG_CUSTOM_DRAGONS_FURY_IGNITE; }
+	int			GetCustomDamageType() const OVERRIDE { Assert( false ); return TF_DMG_CUSTOM_DRAGONS_FURY_IGNITE; }
 
-	virtual void RocketTouch( CBaseEntity *pOther ) OVERRIDE
+	void RocketTouch( CBaseEntity *pOther ) OVERRIDE
 	{
 		if ( m_bFizzling )
 			return;
@@ -234,7 +234,7 @@ public:
 		StopAndFizzle();
 	}
 
-	virtual void UpdateOnRemove() OVERRIDE
+	void UpdateOnRemove() OVERRIDE
 	{
 		// Let the launcher know nothing was hit
 		if ( !m_bHitEnemy )
@@ -472,12 +472,12 @@ public:
 #ifdef CLIENT_DLL
 	
 	// Do nothing
-	virtual void CreateTrails( void ) OVERRIDE
+	void CreateTrails( void ) OVERRIDE
 	{}
 
 	const char* GetParticle( bool bCrit ) const { return bCrit ? ( GetTeamNumber()==TF_TEAM_BLUE ? "projectile_fireball_crit_blue" : "projectile_fireball_crit_red" ) : "projectile_fireball"; }
 
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE
 	{
 		BaseClass::OnDataChanged( updateType );
 
@@ -504,7 +504,7 @@ public:
 		}
 	}
 
-	virtual void ClientThink() OVERRIDE
+	void ClientThink() OVERRIDE
 	{
 		BaseClass::ClientThink();
 

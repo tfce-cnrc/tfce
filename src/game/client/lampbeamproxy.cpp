@@ -23,10 +23,10 @@ class CLampBeamProxy : public CEntityMaterialProxy
 public:
 						CLampBeamProxy( void );
 	virtual				~CLampBeamProxy( void );
-	virtual bool		Init( IMaterial *pMaterial, KeyValues* pKeyValues );
-	virtual void		OnBind( C_BaseEntity *pC_BaseEntity );
+	bool		Init( IMaterial *pMaterial, KeyValues* pKeyValues ) override;
+	void		OnBind( C_BaseEntity *pC_BaseEntity ) override;
 
-	virtual IMaterial *	GetMaterial();
+	IMaterial *	GetMaterial() override;
 
 private:
 	IMaterialVar		*m_pFadeValue;

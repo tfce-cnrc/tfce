@@ -36,31 +36,31 @@ public:
 	DECLARE_PREDICTABLE();
 
 	CTFFists() {}
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_FISTS; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_FISTS; }
 
-	virtual void ItemPreFrame();
-	virtual void PrimaryAttack();
-	virtual void SecondaryAttack();
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo );
+	void ItemPreFrame() override;
+	void PrimaryAttack() override;
+	void SecondaryAttack() override;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
-	virtual void SendPlayerAnimEvent( CTFPlayer *pPlayer );
+	void SendPlayerAnimEvent( CTFPlayer *pPlayer ) override;
 
-	virtual void DoViewModelAnimation( void );
+	void DoViewModelAnimation( void ) override;
 
-	virtual bool HideWhileStunned( void ) { return false; }
+	bool HideWhileStunned( void ) override { return false; }
 
 	void Punch( void );
 
 #ifdef GAME_DLL
-	virtual void OnEntityHit( CBaseEntity *pEntity, CTakeDamageInfo *info );
+	void OnEntityHit( CBaseEntity *pEntity, CTakeDamageInfo *info ) override;
 #endif
 
-	virtual bool AllowTaunts( void );
+	bool AllowTaunts( void ) override;
 
 	int			 GetFistType( void ) { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 
-	virtual void SetWeaponVisible( bool visible ) OVERRIDE;
-	virtual bool Deploy( void );
+	void SetWeaponVisible( bool visible ) OVERRIDE;
+	bool Deploy( void ) override;
 
 private:
 

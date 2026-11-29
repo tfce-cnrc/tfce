@@ -46,10 +46,10 @@ public:
 	~CTFGrenadePipebombProjectile();
 
 	// Unique identifier.
-	virtual int			GetWeaponID( void ) const OVERRIDE;
+	int			GetWeaponID( void ) const OVERRIDE;
 
 	int GetType( void ) const { return m_iType; } 
-	virtual int			GetDamageType();
+	int			GetDamageType() override;
 	bool				HasStickyEffects() const { return m_iType == TF_GL_MODE_REMOTE_DETONATE || m_iType == TF_GL_MODE_REMOTE_DETONATE_PRACTICE; }
 
 	void				SetChargeTime( float flChargeTime )				{ m_flChargeTime = flChargeTime; }
@@ -65,23 +65,23 @@ public:
 
 	CNetworkVar( bool, m_bDefensiveBomb );
 
-	virtual void	UpdateOnRemove( void );
+	void	UpdateOnRemove( void ) override;
 
 	virtual void	SetCustomPipebombModel() {}
 
 	virtual float	GetLiveTime( void );
 	bool			RequiresSurfaceToArm( void );
 	bool			IsArmed( void );
-	virtual float	GetDamageRadius() OVERRIDE;
+	float	GetDamageRadius() OVERRIDE;
 
 	void			SetDetonateOnPulse( bool bDet ) { m_bDetonateOnPulse = bDet; }
 
 #ifdef CLIENT_DLL
 
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 	virtual const char *GetTrailParticleName( void );
-	virtual int DrawModel( int flags );
-	virtual void	Simulate( void );
+	int DrawModel( int flags ) override;
+	void	Simulate( void ) override;
 	virtual void	CreateTrailParticles( void );
 
 	void			SetHighlight( bool bHighlight ) { if ( m_bPulsed ) m_bHighlight = bHighlight; }
@@ -106,11 +106,11 @@ public:
 	static const char* GetPipebombClass( int iPipeBombType );
 
 	// Overrides.
-	virtual void	Spawn();
-	virtual void	Precache();
+	void	Spawn() override;
+	void	Precache() override;
 	
-	virtual void	BounceSound( void );
-	virtual void	Detonate();
+	void	BounceSound( void ) override;
+	void	Detonate() override;
 	virtual void	Fizzle();
 	virtual bool	DetonateStickies( void );
 	bool			CanTakeDamage() const { return m_bCanTakeDamage; }
@@ -121,28 +121,28 @@ public:
 
 	virtual void	PipebombTouch( CBaseEntity *pOther );
 	virtual void	StickybombTouch( CBaseEntity *pOther );
-	virtual void	VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
+	void	VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
 
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info ) OVERRIDE;
-	virtual void	IncrementDeflected( void );
-	virtual void	DetonateThink( void );
+	int		OnTakeDamage( const CTakeDamageInfo &info ) OVERRIDE;
+	void	IncrementDeflected( void ) override;
+	void	DetonateThink( void ) override;
 	virtual void	PreArmThink( void );
 	virtual void	ArmThink( void );
 
 	void			CreatePipebombGibs( void );
 
-	virtual bool	IsDeflectable( void ) OVERRIDE { return true; }
-	virtual void	Deflected( CBaseEntity *pDeflectedBy, Vector& vecDir );
+	bool	IsDeflectable( void ) OVERRIDE { return true; }
+	void	Deflected( CBaseEntity *pDeflectedBy, Vector& vecDir ) override;
 
 	// Does what this does on hit depend on how long it has been flying? Reflecting it starts that time over.
 	virtual bool	HasFlightTimeEffects( void ) const { return false; }
 
-	virtual int		GetDamageCustom();
+	int		GetDamageCustom() override;
 	float			GetTouchedTime()	{ return m_flTouchedTime; }
 	bool			IsTouched()			{ return m_bTouched; }
 
-	virtual int		UpdateTransmitState() OVERRIDE;
-	virtual int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
+	int		UpdateTransmitState() OVERRIDE;
+	int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
 public:
 
 	bool		m_bFizzle;

@@ -57,10 +57,10 @@ class CHudSpellMenu : public CHudElement, public vgui::EditablePanel
 	DECLARE_CLASS_SIMPLE( CHudSpellMenu, EditablePanel );
 public:
 	CHudSpellMenu( const char *pElementName );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual bool ShouldDraw( void );
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE;
-	virtual void OnTick( void ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	bool ShouldDraw( void ) override;
+	void FireGameEvent( IGameEvent *event ) OVERRIDE;
+	void OnTick( void ) OVERRIDE;
 
 	void UpdateSpellText( int iSpellIndex, int iCharges );
 
@@ -93,30 +93,30 @@ public:
 	DECLARE_PREDICTABLE();
 
 	CTFSpellBook();
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_SPELLBOOK; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_SPELLBOOK; }
 	virtual const char*	GetEffectLabelText( void )			{ return "#TF_KART"; }
-	virtual void		Precache( void );
+	void		Precache( void ) override;
 	
-	virtual void		PrimaryAttack();
-	virtual void		ItemPostFrame( void );
+	void		PrimaryAttack() override;
+	void		ItemPostFrame( void ) override;
 
-	virtual void		ItemBusyFrame( void );		
-	virtual void		ItemHolsterFrame( void );
+	void		ItemBusyFrame( void ) override;		
+	void		ItemHolsterFrame( void ) override;
 
-	virtual bool		ShowHudElement ()								{ return false; }
-	virtual bool		VisibleInWeaponSelection( void )				{ return false; }
-	virtual bool		CanBeSelected( void )							{ return false; }
+	bool		ShowHudElement () override								{ return false; }
+	bool		VisibleInWeaponSelection( void ) override				{ return false; }
+	bool		CanBeSelected( void ) override							{ return false; }
 
 	bool				HasASpellWithCharges();
 
-	virtual CBaseEntity *FireJar( CTFPlayer *pPlayer ) OVERRIDE;
+	CBaseEntity *FireJar( CTFPlayer *pPlayer ) OVERRIDE;
 
 	bool			CanCastSpell( CTFPlayer *pPlayer );
 	void			PaySpellCost( CTFPlayer *pPlayer );
 	void			ClearSpell();
 
 	// Hack for infinite ammo
-	virtual bool	IsEnergyWeapon( void ) const		{ return true; }
+	bool	IsEnergyWeapon( void ) const override		{ return true; }
 	float			Energy_GetMaxEnergy( void ) const	{ return 500; }
 	float			Energy_GetEnergy( void ) const		{ return 500; }
 	bool			Energy_FullyCharged( void ) const	{ return true; }
@@ -128,7 +128,7 @@ public:
 	void			SaveLastWeapon( CBaseCombatWeapon *pWpn ) { m_pStoredLastWpn = pWpn; }
 
 	// Projectile Creation
-	virtual void	TossJarThink( void );
+	void	TossJarThink( void ) override;
 	virtual void	CreateSpellRocket( const Vector &position, const QAngle &angles, const Vector &velocity, 
 		const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo );
 	virtual void	CreateSpellJar( const Vector &position, const QAngle &angles, const Vector &velocity, 
@@ -152,7 +152,7 @@ public:
 
 #endif
 
-	virtual bool CanThrowUnderWater( void ){ return true; }
+	bool CanThrowUnderWater( void ) override{ return true; }
 
 #ifdef CLIENT_DLL
 	float			m_flTimeNextErrorSound;

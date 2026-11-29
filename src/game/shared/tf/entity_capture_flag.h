@@ -158,13 +158,13 @@ public:
 
 #ifdef CLIENT_DLL
 
-	virtual int		DrawModel( int flags );
+	int		DrawModel( int flags ) override;
 	void			DrawReturnProgressBar( void );
 
-	virtual RenderGroup_t GetRenderGroup( void );
-	virtual bool	ShouldDraw( void ) { return true; }
+	RenderGroup_t GetRenderGroup( void ) override;
+	bool	ShouldDraw( void ) override { return true; }
 
-	virtual void GetRenderBounds( Vector& theMins, Vector& theMaxs );
+	void GetRenderBounds( Vector& theMins, Vector& theMaxs ) override;
 
 private:
 
@@ -173,8 +173,8 @@ private:
 
 #else
 public:
-	virtual void Spawn( void );
-	virtual int UpdateTransmitState( void );
+	void Spawn( void ) override;
+	int UpdateTransmitState( void ) override;
 
 #endif
 
@@ -197,10 +197,10 @@ public:
 
 	unsigned int	GetItemID( void ) const OVERRIDE;
 
-	void			Precache( void );
-	void			Spawn( void );
+	void			Precache( void ) override;
+	void			Spawn( void ) override;
 
-	virtual void	UpdateOnRemove( void );
+	void	UpdateOnRemove( void ) override;
 
 	void			FlagTouch( CBaseEntity *pOther );
 
@@ -222,7 +222,7 @@ public:
 // Game DLL Functions
 #ifdef GAME_DLL
 	CCaptureFlag &operator=( const CCaptureFlag& rhs );
-	virtual void	Activate( void );
+	void	Activate( void ) override;
 
 	static CCaptureFlag*	Create( const Vector& vecOrigin, const char *pszModelName, ETFFlagType type );
 
@@ -238,7 +238,7 @@ public:
 	void			InputShowTimer( inputdata_t &inputdata );
 	void			InputForceGlowDisabled( inputdata_t &inputdata );
 
-	void			Think( void );
+	void			Think( void ) override;
 
 	void			CreateReturnIcon( void );
 	void			DestroyReturnIcon( void );
@@ -264,7 +264,7 @@ public:
 	}
 	bool			IsCaptured( void ){ return m_bCaptured; }
 
-	int				UpdateTransmitState();
+	int				UpdateTransmitState() override;
 
 	void			StartFlagTrail ( void );
 	void			RemoveFlagTrail ( void );
@@ -281,12 +281,12 @@ public:
 	void			AddPointValue( int nPoints );
 
 #else // CLIENT DLL Functions
-	virtual bool	ShouldDraw() OVERRIDE;
-	virtual bool IsVisibleToTargetID() const OVERRIDE;
-	virtual const char	*GetIDString( void ) { return "entity_capture_flag"; };
+	bool	ShouldDraw() OVERRIDE;
+	bool IsVisibleToTargetID() const OVERRIDE;
+	const char	*GetIDString( void ) override { return "entity_capture_flag"; };
 
-	virtual void	OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 	void			CreateSiren( void );
 	void			DestroySiren( void );
@@ -296,7 +296,7 @@ public:
 	CNewParticleEffect	*m_pGlowTrailEffect;
 	CNewParticleEffect	*m_pPaperTrailEffect;
 
-	virtual void	Simulate( void );
+	void	Simulate( void ) override;
 
 	float			GetMaxResetTime() { return m_flMaxResetTime; }
 	float			GetReturnProgress( void );
@@ -304,7 +304,7 @@ public:
 public:
 
 	void			UpdateGlowEffect( void );
-	virtual bool	ShouldHideGlowEffect( void );
+	bool	ShouldHideGlowEffect( void ) override;
 
 #endif
 	
@@ -314,8 +314,8 @@ public:
 	bool			ShouldPauseReturnTimeWhenCarried( void ) const;
 	
 	void			Capture( CTFPlayer *pPlayer, int nCapturePoint );
-	virtual void	PickUp( CTFPlayer *pPlayer, bool bInvisible );
-	virtual void	Drop( CTFPlayer *pPlayer, bool bVisible, bool bThrown = false, bool bMessage = true );
+	void	PickUp( CTFPlayer *pPlayer, bool bInvisible ) override;
+	void	Drop( CTFPlayer *pPlayer, bool bVisible, bool bThrown = false, bool bMessage = true ) override;
 
 	ETFFlagType		GetType( void )	const { return (ETFFlagType)m_nType.Get(); }
 

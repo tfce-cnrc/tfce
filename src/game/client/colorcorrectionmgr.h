@@ -25,7 +25,7 @@ class CColorCorrectionMgr : public CBaseGameSystem
 {
 	// Inherited from IGameSystemPerFrame
 public:
-	virtual char const *Name() { return "Color Correction Mgr"; }
+	char const *Name() override { return "Color Correction Mgr"; }
 
 	// Other public methods
 public:

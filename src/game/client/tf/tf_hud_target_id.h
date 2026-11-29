@@ -35,13 +35,13 @@ class CTargetID : public CHudElement, public vgui::EditablePanel
 public:
 	CTargetID( const char *pElementName );
 	
-	virtual void	LevelShutdown( void );
-	void			Reset( void );
-	void			VidInit( void );
-	virtual bool	ShouldDraw( void );
-	virtual void	PerformLayout( void );
-	virtual void	ApplySettings( KeyValues *inResourceData );
-	virtual void	ApplySchemeSettings( vgui::IScheme *scheme );
+	void	LevelShutdown( void ) override;
+	void			Reset( void ) override;
+	void			VidInit( void ) override;
+	bool	ShouldDraw( void ) override;
+	void	PerformLayout( void ) override;
+	void	ApplySettings( KeyValues *inResourceData ) override;
+	void	ApplySchemeSettings( vgui::IScheme *scheme ) override;
 
 	void			UpdateID( void );
 
@@ -50,9 +50,9 @@ public:
 
 	int				GetTargetIndex( void ) { return m_iTargetEntIndex; }
 
-	virtual int		GetRenderGroupPriority( void );
+	int		GetRenderGroupPriority( void ) override;
 
-	virtual void	FireGameEvent( IGameEvent * event );
+	void	FireGameEvent( IGameEvent * event ) override;
 
 	virtual	bool	DrawHealthIcon();
 	virtual	C_TFPlayer *GetTargetForSteamAvatar( C_TFPlayer *pTFPlayer );
@@ -101,7 +101,7 @@ class CMainTargetID : public CTargetID
 public:
 	CMainTargetID( const char *pElementName ) : CTargetID( pElementName ) {}
 
-	virtual bool ShouldDraw( void );
+	bool ShouldDraw( void ) override;
 };
 
 class CSpectatorTargetID : public CTargetID
@@ -110,12 +110,12 @@ class CSpectatorTargetID : public CTargetID
 public:
 	CSpectatorTargetID( const char *pElementName ) : CTargetID( pElementName ) {}
 
-	virtual bool ShouldDraw( void );
-	virtual int	CalculateTargetIndex( C_TFPlayer *pLocalTFPlayer );
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual void PerformLayout( void );
+	bool ShouldDraw( void ) override;
+	int	CalculateTargetIndex( C_TFPlayer *pLocalTFPlayer ) override;
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	void PerformLayout( void ) override;
 
-	virtual	bool	DrawHealthIcon()	{ return true; }
+	bool	DrawHealthIcon() override	{ return true; }
 private:
 	vgui::Panel		*m_pBGPanel_Spec_Blue;
 	vgui::Panel		*m_pBGPanel_Spec_Red;
@@ -131,11 +131,11 @@ class CSecondaryTargetID : public CTargetID
 public:
 	CSecondaryTargetID( const char *pElementName );
 
-	virtual bool	ShouldDraw( void );
-	virtual int		CalculateTargetIndex( C_TFPlayer *pLocalTFPlayer );
-	virtual wchar_t	*GetPrepend( void ) { return m_wszPrepend; }
+	bool	ShouldDraw( void ) override;
+	int		CalculateTargetIndex( C_TFPlayer *pLocalTFPlayer ) override;
+	wchar_t	*GetPrepend( void ) override { return m_wszPrepend; }
 
-	virtual	bool	DrawHealthIcon() { return true; }
+	bool	DrawHealthIcon() override { return true; }
 private:
 	wchar_t		m_wszPrepend[ MAX_PREPEND_STRING ];
 
@@ -152,12 +152,12 @@ class CFloatingHealthIcon : public vgui::EditablePanel
 public:
 	CFloatingHealthIcon( vgui::Panel *parent, const char *name );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
-	virtual void Paint( void );
-	virtual bool IsVisible( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
+	void Paint( void ) override;
+	bool IsVisible( void ) override;
 
-	virtual void SetVisible( bool state );
+	void SetVisible( bool state ) override;
 
 	void		Reset( void );
 	void		SetEntity( C_BaseEntity *pEntity );

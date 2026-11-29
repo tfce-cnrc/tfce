@@ -56,8 +56,8 @@ class CAI_FollowGoal : public CAI_GoalEntity
 
 public:
 
-	virtual void EnableGoal( CAI_BaseNPC *pAI );
-	virtual void DisableGoal( CAI_BaseNPC *pAI  );
+	void EnableGoal( CAI_BaseNPC *pAI ) override;
+	void DisableGoal( CAI_BaseNPC *pAI  ) override;
 
 	int m_iFormation;
 
@@ -121,7 +121,7 @@ public:
 	CAI_FollowBehavior( const AI_FollowParams_t &params = AIF_SIMPLE );
 	~CAI_FollowBehavior();
 
-	virtual int		DrawDebugTextOverlays( int text_offset );
+	int		DrawDebugTextOverlays( int text_offset ) override;
 	virtual void	DrawDebugGeometryOverlays();
 	
 	// Returns true if the NPC is actively following a target.
@@ -129,10 +129,10 @@ public:
 
 	void			SetParameters( const AI_FollowParams_t &params );
 
-	virtual const char *GetName() {	return "Follow"; }
+	const char *GetName() override {	return "Follow"; }
 	AI_Formations_t GetFormation() const { return m_params.formation; }
 
-	virtual bool 	CanSelectSchedule();
+	bool 	CanSelectSchedule() override;
 
 	const AI_FollowNavInfo_t &GetFollowGoalInfo();
 	CBaseEntity *	GetFollowTarget();
@@ -156,12 +156,12 @@ public:
 	float			GetGoalRange();
 	float			GetGoalZRange();
 
-	virtual Activity	NPC_TranslateActivity( Activity activity );
-	virtual int			TranslateSchedule( int scheduleType );
-	virtual void	StartTask( const Task_t *pTask );
-	virtual int		SelectFailSchedule( int failedSchedule, int failedTask, AI_TaskFailureCode_t taskFailCode );
-	virtual void	TaskComplete( bool fIgnoreSetFailedCondition = false );
-	virtual void 	GatherConditions();
+	Activity	NPC_TranslateActivity( Activity activity ) override;
+	int			TranslateSchedule( int scheduleType ) override;
+	void	StartTask( const Task_t *pTask ) override;
+	int		SelectFailSchedule( int failedSchedule, int failedTask, AI_TaskFailureCode_t taskFailCode ) override;
+	void	TaskComplete( bool fIgnoreSetFailedCondition = false ) override;
+	void 	GatherConditions() override;
 
 protected:
 
@@ -171,30 +171,30 @@ protected:
 
 	friend class CAI_FollowManager;
 
-	virtual void	BeginScheduleSelection();
-	virtual void	EndScheduleSelection();
+	void	BeginScheduleSelection() override;
+	void	EndScheduleSelection() override;
 	
-	virtual void	CleanupOnDeath( CBaseEntity *pCulprit, bool bFireDeathOutput );
+	void	CleanupOnDeath( CBaseEntity *pCulprit, bool bFireDeathOutput ) override;
 
-	virtual void	Precache();
-	virtual int		SelectSchedule();
+	void	Precache() override;
+	int		SelectSchedule() override;
 	virtual int		FollowCallBaseSelectSchedule() { return BaseClass::SelectSchedule(); }
-	virtual void	OnStartSchedule( int scheduleType );
-	virtual void	RunTask( const Task_t *pTask );
-	void			BuildScheduleTestBits();
+	void	OnStartSchedule( int scheduleType ) override;
+	void	RunTask( const Task_t *pTask ) override;
+	void			BuildScheduleTestBits() override;
 
 	bool			IsCurScheduleFollowSchedule();
 
-	virtual bool	IsCurTaskContinuousMove();
-	virtual void	OnMovementFailed();
-	virtual void	OnMovementComplete();
-	virtual bool	FValidateHintType( CAI_Hint *pHint );
+	bool	IsCurTaskContinuousMove() override;
+	void	OnMovementFailed() override;
+	void	OnMovementComplete() override;
+	bool	FValidateHintType( CAI_Hint *pHint ) override;
 	
-	bool			IsValidCover( const Vector &vLocation, CAI_Hint const *pHint );
-	bool			IsValidShootPosition( const Vector &vLocation, CAI_Node *pNode, CAI_Hint const *pHint );
+	bool			IsValidCover( const Vector &vLocation, CAI_Hint const *pHint ) override;
+	bool			IsValidShootPosition( const Vector &vLocation, CAI_Node *pNode, CAI_Hint const *pHint ) override;
 	bool 			FindCoverFromEnemyAtFollowTarget( float coverRadius, Vector *pResult );
 	
-	bool			ShouldAlwaysThink();
+	bool			ShouldAlwaysThink() override;
 
 	bool			ShouldMoveToFollowTarget();
 

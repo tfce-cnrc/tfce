@@ -601,7 +601,7 @@ class CVGuiScreenEnumerator : public IPartitionEnumerator
 {
 	DECLARE_CLASS_GAMEROOT( CVGuiScreenEnumerator, IPartitionEnumerator );
 public:
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity );
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override;
 
 	int	GetScreenCount();
 	C_VGuiScreen *GetVGuiScreen( int index );

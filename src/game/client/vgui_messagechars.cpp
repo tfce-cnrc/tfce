@@ -63,9 +63,9 @@ public:
 	// Determine text side and height
 	virtual void		GetTextExtents( vgui::HFont hCustomFont, int *wide, int *tall, const char *string );
 
-	virtual void		ApplySchemeSettings(vgui::IScheme *pScheme);
-	virtual void		Paint();
-	virtual void		OnTick( void );
+	void		ApplySchemeSettings(vgui::IScheme *pScheme) override;
+	void		Paint() override;
+	void		OnTick( void ) override;
 
 	virtual bool		ShouldDraw( void );
 
@@ -368,12 +368,12 @@ public:
 		messageCharsPanel = NULL;
 	}
 
-	void Create( vgui::VPANEL parent )
+	void Create( vgui::VPANEL parent ) override
 	{
 		messageCharsPanel = new CMessageCharsPanel( parent );
 	}
 
-	void Destroy( void )
+	void Destroy( void ) override
 	{
 		if ( messageCharsPanel )
 		{
@@ -383,7 +383,7 @@ public:
 		}
 	}
 
-	int DrawStringForTime( float flTime, vgui::HFont hCustomFont, int x, int y, int r, int g, int b, int a, const char *fmt, int messageID, ... )
+	int DrawStringForTime( float flTime, vgui::HFont hCustomFont, int x, int y, int r, int g, int b, int a, const char *fmt, int messageID, ... ) override
 	{
 		va_list argptr;
 		char data[ MAX_MESSAGECHARSPANEL_LEN ];
@@ -401,7 +401,7 @@ public:
 		return messageCharsPanel->AddText( flTime, hCustomFont, x, y, r, g, b, a, data, messageID );
 	}
 
-	int DrawStringForTime( float flTime, vgui::HFont hCustomFont, int x, int y, const char *fmt, int messageID, ... )
+	int DrawStringForTime( float flTime, vgui::HFont hCustomFont, int x, int y, const char *fmt, int messageID, ... ) override
 	{
 		int r = 192, g = 192, b = 192;
 
@@ -412,12 +412,12 @@ public:
 		return result;
 	}
 
-	virtual void RemoveStringsByID( int messageID )
+	void RemoveStringsByID( int messageID ) override
 	{
 		messageCharsPanel->RemoveStringsByID( messageID );
 	}
 
-	int DrawString( vgui::HFont hCustomFont, int x, int y, int r, int g, int b, int a, const char *fmt, int messageID, ... )
+	int DrawString( vgui::HFont hCustomFont, int x, int y, int r, int g, int b, int a, const char *fmt, int messageID, ... ) override
 	{
 		va_list argptr;
 		va_start(argptr, messageID);
@@ -426,7 +426,7 @@ public:
 		return result;
 	}
 
-	int DrawString( vgui::HFont hCustomFont, int x, int y, const char *fmt, int messageID, ... )
+	int DrawString( vgui::HFont hCustomFont, int x, int y, const char *fmt, int messageID, ... ) override
 	{
 		va_list argptr;
 		va_start(argptr, messageID);
@@ -435,7 +435,7 @@ public:
 		return result;
 	}
 
-	void GetStringLength( vgui::HFont hCustomFont, int *width, int *height, const char *fmt, ... )
+	void GetStringLength( vgui::HFont hCustomFont, int *width, int *height, const char *fmt, ... ) override
 	{
 		if ( !messageCharsPanel )
 		{
@@ -455,7 +455,7 @@ public:
 		messageCharsPanel->GetTextExtents( hCustomFont, width, height, data );
 	}
 
-	void Clear( void )
+	void Clear( void ) override
 	{
 		if ( !messageCharsPanel )
 			return;

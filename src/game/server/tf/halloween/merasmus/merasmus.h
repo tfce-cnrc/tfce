@@ -69,19 +69,19 @@ public:
 	CMerasmusLocomotion( INextBot *bot ) : NextBotGroundLocomotion( bot ) { }
 	virtual ~CMerasmusLocomotion() { }
 
-	virtual void Update( void );							// (EXTEND) update internal state
+	void Update( void ) override;							// (EXTEND) update internal state
 
-	virtual float GetRunSpeed( void ) const;			// get maximum running speed
-	virtual float GetStepHeight( void ) const;				// if delta Z is greater than this, we have to jump to get up
-	virtual float GetMaxJumpHeight( void ) const;			// return maximum height of a jump
+	float GetRunSpeed( void ) const override;			// get maximum running speed
+	float GetStepHeight( void ) const override;				// if delta Z is greater than this, we have to jump to get up
+	float GetMaxJumpHeight( void ) const override;			// return maximum height of a jump
 
 	/**
 	 * Should we collide with this entity?
 	 */
-	virtual bool ShouldCollideWith( const CBaseEntity *object ) const;
+	bool ShouldCollideWith( const CBaseEntity *object ) const override;
 
 private:
-	virtual float GetMaxYawRate( void ) const;				// return max rate of yaw rotation
+	float GetMaxYawRate( void ) const override;				// return max rate of yaw rotation
 };
 
 
@@ -92,24 +92,24 @@ public:
 	CMerasmusFlyingLocomotion( INextBot *bot );
 	virtual ~CMerasmusFlyingLocomotion();
 
-	virtual void Reset( void );								// (EXTEND) reset to initial state
-	virtual void Update( void );							// (EXTEND) update internal state
+	void Reset( void ) override;								// (EXTEND) reset to initial state
+	void Update( void ) override;							// (EXTEND) update internal state
 
-	virtual void Approach( const Vector &goalPos, float goalWeight = 1.0f );	// (EXTEND) move directly towards the given position
+	void Approach( const Vector &goalPos, float goalWeight = 1.0f ) override;	// (EXTEND) move directly towards the given position
 
-	virtual float GetDesiredSpeed( void ) const;			// returns the current desired speed
+	float GetDesiredSpeed( void ) const override;			// returns the current desired speed
 
 	virtual void SetDesiredAltitude( float height );		// how high above our Approach goal do we float?
 	virtual float GetDesiredAltitude( void ) const;
 
-	virtual const Vector &GetGroundNormal( void ) const;	// surface normal of the ground we are in contact with
+	const Vector &GetGroundNormal( void ) const override;	// surface normal of the ground we are in contact with
 
-	virtual const Vector &GetVelocity( void ) const;		// return current world space velocity
+	const Vector &GetVelocity( void ) const override;		// return current world space velocity
 	void SetVelocity( const Vector &velocity );
 
-	virtual bool ShouldCollideWith( const CBaseEntity *object ) const;
+	bool ShouldCollideWith( const CBaseEntity *object ) const override;
 
-	virtual void FaceTowards( const Vector &target );		// rotate body to face towards "target"
+	void FaceTowards( const Vector &target ) override;		// rotate body to face towards "target"
 
 protected:
 	float m_currentSpeed;
@@ -147,13 +147,13 @@ public:
 	CMerasmusIntention( CMerasmus *me );
 	virtual ~CMerasmusIntention();
 
-	virtual void Reset( void );
-	virtual void Update( void );
+	void Reset( void ) override;
+	void Update( void ) override;
 
-	virtual QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const;	// is the a place we can be?
+	QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const override;	// is the a place we can be?
 
-	virtual INextBotEventResponder *FirstContainedResponder( void ) const  { return m_behavior; }
-	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const { return NULL; }
+	INextBotEventResponder *FirstContainedResponder( void ) const override  { return m_behavior; }
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override { return NULL; }
 
 private:
 	Behavior< CMerasmus > *m_behavior;
@@ -172,21 +172,21 @@ public:
 	virtual ~CMerasmus();
 
 	static void PrecacheMerasmus();
-	virtual void Precache();
-	virtual void Spawn( void );
-	virtual void UpdateOnRemove();
+	void Precache() override;
+	void Spawn( void ) override;
+	void UpdateOnRemove() override;
 
-	virtual int OnTakeDamage_Alive( const CTakeDamageInfo &info );
+	int OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
 
 	// CGameEventListener
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	// INextBot
-	virtual CMerasmusIntention *GetIntentionInterface( void ) const		{ return m_intention; }
-	virtual ILocomotion	*GetLocomotionInterface( void ) const			{ if ( m_isFlying ) return m_flyingLocomotor; return m_locomotor; }
-	virtual CMerasmusBody *GetBodyInterface( void ) const				{ return m_body; }
+	CMerasmusIntention *GetIntentionInterface( void ) const override		{ return m_intention; }
+	ILocomotion	*GetLocomotionInterface( void ) const override			{ if ( m_isFlying ) return m_flyingLocomotor; return m_locomotor; }
+	CMerasmusBody *GetBodyInterface( void ) const override				{ return m_body; }
 
-	virtual void Update( void );
+	void Update( void ) override;
 
 	const Vector &GetHomePosition( void ) const;
 
@@ -240,10 +240,10 @@ public:
 	void GainLevel( void );
 	void ResetLevel( void );
 	static int GetMerasmusLevel() { return m_level; }
-	virtual int GetLevel( void ) const OVERRIDE;
+	int GetLevel( void ) const OVERRIDE;
 	static void DBG_SetLevel( int nLevel );
 
-	virtual HalloweenBossType GetBossType() const { return HALLOWEEN_BOSS_MERASMUS; }
+	HalloweenBossType GetBossType() const override { return HALLOWEEN_BOSS_MERASMUS; }
 
 	void StartRespawnTimer() const;
 
@@ -346,7 +346,7 @@ public:
 	}
 
 	// return the cost (weighted distance between) of moving from "fromArea" to "area", or -1 if the move is not allowed
-	virtual float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const
+	float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
 		if ( fromArea == NULL )
 		{

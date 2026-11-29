@@ -124,8 +124,8 @@ class CVehicleSoundsParser : public IVPhysicsKeyHandler
 public:
 	CVehicleSoundsParser( void );
 
-	virtual void ParseKeyValue( void *pData, const char *pKey, const char *pValue );
-	virtual void SetDefaults( void *pData );
+	void ParseKeyValue( void *pData, const char *pKey, const char *pValue ) override;
+	void SetDefaults( void *pData ) override;
 
 private:
 	// Index of the gear we're currently reading data into

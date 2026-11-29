@@ -25,10 +25,10 @@ public:
 	CGhostLocomotion( INextBot *bot ) : NextBotGroundLocomotion( bot ) { }
 	virtual ~CGhostLocomotion() { }
 
-	virtual float GetRunSpeed( void ) const;			// get maximum running speed
+	float GetRunSpeed( void ) const override;			// get maximum running speed
 
-	virtual float GetMaxAcceleration( void ) const;		// return maximum acceleration of locomotor
-	virtual float GetMaxDeceleration( void ) const;		// return maximum deceleration of locomotor
+	float GetMaxAcceleration( void ) const override;		// return maximum acceleration of locomotor
+	float GetMaxDeceleration( void ) const override;		// return maximum deceleration of locomotor
 };
 
 
@@ -42,19 +42,19 @@ public:
 	virtual ~CGhost();
 
 	static void PrecacheGhost();
-	virtual void Precache();
-	virtual void Spawn( void );
+	void Precache() override;
+	void Spawn( void ) override;
 
 	void SetLifetime( float duration );
 	float GetLifetime( void ) const;
 
 	// INextBot
 	DECLARE_INTENTION_INTERFACE( CGhost );
-	virtual CGhostLocomotion	*GetLocomotionInterface( void ) const	{ return m_locomotor; }
+	CGhostLocomotion	*GetLocomotionInterface( void ) const override	{ return m_locomotor; }
 
-	virtual Vector EyePosition( void );
+	Vector EyePosition( void ) override;
 
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const override;
 
 
 private:

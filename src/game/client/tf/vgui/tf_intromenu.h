@@ -55,13 +55,13 @@ public:
 	CTFIntroMenu( IViewPort *pViewPort );
 	~CTFIntroMenu();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ShowPanel( bool bShow );
-	virtual void OnCommand( const char *command );
-	virtual void OnKeyCodePressed( KeyCode code );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ShowPanel( bool bShow ) override;
+	void OnCommand( const char *command ) override;
+	void OnKeyCodePressed( KeyCode code ) override;
 
-	virtual void OnTick() OVERRIDE;
-	virtual void OnThink() OVERRIDE;
+	void OnTick() OVERRIDE;
+	void OnThink() OVERRIDE;
 
 	//=============================================================================
 	// HPE_BEGIN

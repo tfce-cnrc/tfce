@@ -60,31 +60,31 @@ public:
 	CTFMinigun();
 	~CTFMinigun();
 
-	virtual void	Precache( void );
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_MINIGUN; }
-	virtual void	ItemPostFrame( void );
-	virtual void	PrimaryAttack();
-	virtual void	SecondaryAttack();
+	void	Precache( void ) override;
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_MINIGUN; }
+	void	ItemPostFrame( void ) override;
+	void	PrimaryAttack() override;
+	void	SecondaryAttack() override;
 	void			SharedAttack();
-	virtual void	WeaponIdle();
-	virtual bool	SendWeaponAnim( int iActivity );
-	virtual bool	CanHolster( void ) const;
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
-	virtual bool	HolsterOnDetach() { return true; }
-	virtual bool	Lower( void );
-	virtual void	HandleFireOnEmpty( void );
-	virtual void	WeaponReset( void );
-	virtual bool	ShouldDoMuzzleFlash( void ) { return false; }
-	virtual float	GetWeaponSpread( void );
+	void	WeaponIdle() override;
+	bool	SendWeaponAnim( int iActivity ) override;
+	bool	CanHolster( void ) const override;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
+	bool	HolsterOnDetach() override { return true; }
+	bool	Lower( void ) override;
+	void	HandleFireOnEmpty( void ) override;
+	void	WeaponReset( void ) override;
+	bool	ShouldDoMuzzleFlash( void ) override { return false; }
+	float	GetWeaponSpread( void ) override;
 	float			GetSpinUpSpreadMult( void );
 #ifdef CLIENT_DLL
-	virtual void	GetWeaponCrosshairScale( float &flScale ) OVERRIDE;
+	void	GetWeaponCrosshairScale( float &flScale ) OVERRIDE;
 #endif
 
 	virtual void	FireGameEvent( IGameEvent *event );
 
 #ifdef GAME_DLL
-	virtual int		UpdateTransmitState( void );
+	int		UpdateTransmitState( void ) override;
 
 	void			AttackEnemyProjectiles( void );
 	void			ActivatePushBackAttackMode( void );
@@ -92,7 +92,7 @@ public:
 
 	void			RingOfFireAttack( int nDamage );
 
-	virtual int		GetCustomDamageType() const { return TF_DMG_CUSTOM_MINIGUN; }
+	int		GetCustomDamageType() const override { return TF_DMG_CUSTOM_MINIGUN; }
 	int				GetMinigunType( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 	bool			HasSpinSounds( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, minigun_no_spin_sounds ); return iMode!=1; };
 	bool			CanHolsterWhileSpinning( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, mod_minigun_can_holster_while_spinning ); return iMode!=0; };
@@ -105,13 +105,13 @@ public:
 	const char*		GetEffectLabelText( void ) { return "#TF_Rage"; }
 	bool			EffectMeterShouldFlash( void );
 
-	virtual bool	CanInspect() const OVERRIDE;
+	bool	CanInspect() const OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual CDmgAccumulator	*GetDmgAccumulator( void ) { return &m_Accumulator; }
-	virtual float GetInitialAfterburnDuration() const OVERRIDE;
-	virtual void FireBullet( CTFPlayer *pPlayer ) OVERRIDE;
-	virtual void OnBulletHit( CBaseEntity *pTarget ) OVERRIDE;
+	CDmgAccumulator	*GetDmgAccumulator( void ) override { return &m_Accumulator; }
+	float GetInitialAfterburnDuration() const OVERRIDE;
+	void FireBullet( CTFPlayer *pPlayer ) OVERRIDE;
+	void OnBulletHit( CBaseEntity *pTarget ) OVERRIDE;
 #endif // GAME_DLL
 
 #ifdef CLIENT_DLL
@@ -134,31 +134,31 @@ private:
 
 #ifdef CLIENT_DLL
 	// Barrel spinning
-	virtual CStudioHdr *OnNewModel( void );
-	virtual void		StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask );
+	CStudioHdr *OnNewModel( void ) override;
+	void		StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask ) override;
 	
-	virtual void		UpdateOnRemove( void );
+	void		UpdateOnRemove( void ) override;
 
-	void				CreateMove( float flInputSampleTime, CUserCmd *pCmd, const QAngle &vecOldViewAngles );
+	void				CreateMove( float flInputSampleTime, CUserCmd *pCmd, const QAngle &vecOldViewAngles ) override;
 
-	void				OnDataChanged( DataUpdateType_t type );
+	void				OnDataChanged( DataUpdateType_t type ) override;
 		
-	virtual void	ItemPreFrame( void );
+	void	ItemPreFrame( void ) override;
 	
 	// Firing sound
 	void				WeaponSoundUpdate( void );
 	void				PlayStopFiringSound();
 
 	void				UpdateBarrelMovement( void );
-	virtual void		SetDormant( bool bDormant );
+	void		SetDormant( bool bDormant ) override;
 
-	virtual void		ViewModelAttachmentBlending( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask );
+	void		ViewModelAttachmentBlending( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask ) override;
 #endif
 
-	virtual bool			CanReload( void ){ return false; }
+	bool			CanReload( void ) override{ return false; }
 
 private:
-	virtual void PlayWeaponShootSound( void ) {}	// override base class call to play shoot sound; we handle that ourselves separately
+	void PlayWeaponShootSound( void ) override {}	// override base class call to play shoot sound; we handle that ourselves separately
 
 	void SetWeaponState( MinigunState_t nState );
 

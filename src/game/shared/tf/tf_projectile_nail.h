@@ -24,14 +24,14 @@ public:
 	// Creation.
 	static CTFBaseProjectile *Create( const Vector &vecOrigin, const QAngle &vecAngles, CTFWeaponBaseGun *pLauncher = NULL, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL, bool bCritical = false );	
 
-	virtual unsigned int PhysicsSolidMaskForEntity( void ) const;
-	virtual const char *GetProjectileModelName( void )	{ return "models/weapons/w_models/w_syringe_proj.mdl"; }
-	virtual float GetGravity( void );
+	unsigned int PhysicsSolidMaskForEntity( void ) const override;
+	const char *GetProjectileModelName( void ) override	{ return "models/weapons/w_models/w_syringe_proj.mdl"; }
+	float GetGravity( void ) override;
 
 #ifdef GAME_DLL
 	CTFProjectile_Syringe();
 
-	virtual void PhysicsSimulate( void ) OVERRIDE;
+	void PhysicsSimulate( void ) OVERRIDE;
 
 private:
 	int m_nMovementTicks;

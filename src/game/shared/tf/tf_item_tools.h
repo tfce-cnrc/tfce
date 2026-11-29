@@ -14,7 +14,7 @@ public:
 	}
 
 #ifdef CLIENT_DLL
-	virtual bool ShouldDisplayAsUseableOnItemsInArmory() const { return false; }
+	bool ShouldDisplayAsUseableOnItemsInArmory() const override { return false; }
 
 #endif // CLIENT_DLL
 };

@@ -51,7 +51,7 @@ ConVar suitvolume( "suitvolume", "0.25", FCVAR_ARCHIVE );
 class CGameDLL_ConVarAccessor : public IConCommandBaseAccessor
 {
 public:
-	virtual bool	RegisterConCommandBase( ConCommandBase *pCommand )
+	bool	RegisterConCommandBase( ConCommandBase *pCommand ) override
 	{
 		// Remember "unlinked" default value for replicated cvars
 		bool replicated = pCommand->IsFlagSet( FCVAR_REPLICATED );

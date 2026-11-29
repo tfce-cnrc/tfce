@@ -17,9 +17,9 @@ public:
 	C_TFBotHintEngineerNest( void );
 	virtual ~C_TFBotHintEngineerNest();
 
-	virtual void UpdateOnRemove() OVERRIDE;
-	virtual void OnPreDataChanged( DataUpdateType_t type ) OVERRIDE;
-	virtual void OnDataChanged( DataUpdateType_t type ) OVERRIDE;
+	void UpdateOnRemove() OVERRIDE;
+	void OnPreDataChanged( DataUpdateType_t type ) OVERRIDE;
+	void OnDataChanged( DataUpdateType_t type ) OVERRIDE;
 private:
 	bool m_bHadActiveTeleporter;
 	CNetworkVar( bool, m_bHasActiveTeleporter );

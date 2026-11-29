@@ -30,9 +30,9 @@ class CEnvBeam : public CBeam
 public:
 	DECLARE_CLASS( CEnvBeam, CBeam );
 
-	void	Spawn( void );
-	void	Precache( void );
-	void	Activate( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Activate( void ) override;
 
 	void	StrikeThink( void );
 	void	UpdateThink( void );
@@ -53,7 +53,7 @@ public:
 	void TurnOff( void );
 	void Toggle( void );
 	
-	const char *GetDecalName( void ){ return STRING( m_iszDecal );}
+	const char *GetDecalName( void ) override{ return STRING( m_iszDecal );}
 
 	inline bool ServerSide( void )
 	{
@@ -469,7 +469,7 @@ void CEnvBeam::Strike( void )
 class CTraceFilterPlayersNPCs : public ITraceFilter
 {
 public:
-	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 		if ( pEntity )
@@ -480,7 +480,7 @@ public:
 
 		return false;
 	}
-	virtual TraceType_t	GetTraceType() const
+	TraceType_t	GetTraceType() const override
 	{
 		return TRACE_ENTITIES_ONLY;
 	}
@@ -489,7 +489,7 @@ public:
 class CTraceFilterPlayersNPCsPhysicsProps : public ITraceFilter
 {
 public:
-	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 		if ( pEntity )
@@ -500,7 +500,7 @@ public:
 
 		return false;
 	}
-	virtual TraceType_t	GetTraceType() const
+	TraceType_t	GetTraceType() const override
 	{
 		return TRACE_ENTITIES_ONLY;
 	}

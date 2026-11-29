@@ -63,8 +63,8 @@ public:
 
 public:
 
-	virtual void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel );
-	virtual void	ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes );
+	void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel ) override;
+	void	ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes ) override;
 
 
 private:

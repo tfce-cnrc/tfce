@@ -30,7 +30,7 @@ public:
 					C_TEFizz( void );
 	virtual			~C_TEFizz( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	int				m_nEntity;

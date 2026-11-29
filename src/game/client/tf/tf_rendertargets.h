@@ -25,8 +25,8 @@ class CTFRenderTargets : public CBaseClientRenderTargets
 	// no networked vars
 	DECLARE_CLASS_GAMEROOT( CTFRenderTargets, CBaseClientRenderTargets );
 public:
-	virtual void InitClientRenderTargets( IMaterialSystem* pMaterialSystem, IMaterialSystemHardwareConfig* pHardwareConfig );
-	virtual void ShutdownClientRenderTargets();
+	void InitClientRenderTargets( IMaterialSystem* pMaterialSystem, IMaterialSystemHardwareConfig* pHardwareConfig ) override;
+	void ShutdownClientRenderTargets() override;
 
 private:
 	ITexture *CreateItemModelPanelTexture( const char *pszName, IMaterialSystem* pMaterialSystem, int iSize );

@@ -23,7 +23,7 @@ private:
 	typedef CEventLog BaseClass;
 
 public:
-	bool PrintEvent( IGameEvent *event )	// override virtual function
+	bool PrintEvent( IGameEvent *event ) override	// override virtual function
 	{
 		if ( !PrintTFEvent( event ) ) // allow TF to override logging
 		{
@@ -35,7 +35,7 @@ public:
 		}
 	}
 
-	bool Init()
+	bool Init() override
 	{
 		BaseClass::Init();
 

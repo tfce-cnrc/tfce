@@ -572,12 +572,12 @@ public:
 		m_Db = info;
 	}
 
-	virtual bool Init()
+	bool Init() override
 	{
 		CCacheClientBaseClass::Init( datacache, "Captions", MAX_ASYNCCAPTION_MEMORY_CACHE );
 		return true;
 	}
-	virtual void Shutdown()
+	void Shutdown() override
 	{
 		Clear();
 		CCacheClientBaseClass::Shutdown();
@@ -607,7 +607,7 @@ public:
 		DevMsg( "CAsyncCaptionResourceManager:  %i blocks total %s, %.2f %% of capacity\n", count, Q_pretifymem( bytesUsed, 2 ), percent );
 	}
 
-	virtual void LevelInitPostEntity()
+	void LevelInitPostEntity() override
 	{
 	}
 

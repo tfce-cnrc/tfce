@@ -27,9 +27,9 @@ public:
 	// Creation.
 	static CTFProjectile_EnergyBall *Create( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
 	virtual void	InitEnergyBall( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
-	virtual void	Spawn();
-	virtual void	Precache();
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_PARTICLE_CANNON; }
+	void	Spawn() override;
+	void	Precache() override;
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_PARTICLE_CANNON; }
 
 	// IScorer interface
 	virtual CBasePlayer *GetScorer( void );
@@ -46,18 +46,18 @@ public:
 	void			FadeOut( int iTime );
 	void			RemoveThink();
 
-	virtual float	GetDamage();
-	virtual int		GetDamageCustom();
-	virtual int		GetDamageType();
+	float	GetDamage() override;
+	int		GetDamageCustom() override;
+	int		GetDamageType() override;
 
-	virtual bool	HasRocketLauncherBlast( void ) OVERRIDE	{ return true; }
+	bool	HasRocketLauncherBlast( void ) OVERRIDE	{ return true; }
 
-	virtual bool	IsDeflectable() { return true; }
-	virtual void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir );
+	bool	IsDeflectable() override { return true; }
+	void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir ) override;
 
 	void			SetChargedShot( bool bCharged ) { m_bChargedShot = bCharged; }
 
-	virtual void	Explode( trace_t *pTrace, CBaseEntity *pOther );
+	void	Explode( trace_t *pTrace, CBaseEntity *pOther ) override;
 
 	void			SetColor( int idx, Vector vColor ) { if ( idx==1 ) m_vColor1=vColor; else m_vColor2=vColor; }
 	const char		*GetExplosionParticleName( void );

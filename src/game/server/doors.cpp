@@ -1256,11 +1256,11 @@ class CRotDoor : public CBaseDoor
 public:
 	DECLARE_CLASS( CRotDoor, CBaseDoor );
 
-	void Spawn( void );
-	bool CreateVPhysics();
+	void Spawn( void ) override;
+	bool CreateVPhysics() override;
 	// This is ONLY used by the node graph to test movement through a door
-	virtual void SetToggleState( int state );
-	virtual bool IsRotatingDoor() { return true; }
+	void SetToggleState( int state ) override;
+	bool IsRotatingDoor() override { return true; }
 
 	bool m_bSolidBsp;
 

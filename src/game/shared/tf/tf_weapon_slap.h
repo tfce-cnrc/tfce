@@ -30,26 +30,26 @@ public:
 
 	CTFSlap();
 
-	virtual int GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_SLAP; }
-	virtual void Precache() OVERRIDE;
-	virtual void PrimaryAttack() OVERRIDE;
-	virtual void SecondaryAttack() OVERRIDE;
-	virtual bool Deploy() OVERRIDE;
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
-	virtual void Smack( void ) OVERRIDE;
-	virtual void SendPlayerAnimEvent( CTFPlayer *pPlayer ) OVERRIDE;
-	virtual bool HideWhileStunned( void ) OVERRIDE { return false; }
-	virtual void PlaySwingSound( void ) OVERRIDE;
-	virtual char const *GetShootSound( int iIndex ) const OVERRIDE;
+	int GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_SLAP; }
+	void Precache() OVERRIDE;
+	void PrimaryAttack() OVERRIDE;
+	void SecondaryAttack() OVERRIDE;
+	bool Deploy() OVERRIDE;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
+	void Smack( void ) OVERRIDE;
+	void SendPlayerAnimEvent( CTFPlayer *pPlayer ) OVERRIDE;
+	bool HideWhileStunned( void ) OVERRIDE { return false; }
+	void PlaySwingSound( void ) OVERRIDE;
+	char const *GetShootSound( int iIndex ) const OVERRIDE;
 
 	void Slap( void );
 	int GetNumKills( void ) { return m_nNumKills; }
 
 #ifdef GAME_DLL
-	virtual void OnEntityHit( CBaseEntity *pEntity, CTakeDamageInfo *info ) OVERRIDE;
-	virtual void OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info ) OVERRIDE;
+	void OnEntityHit( CBaseEntity *pEntity, CTakeDamageInfo *info ) OVERRIDE;
+	void OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info ) OVERRIDE;
 #else
-	virtual void UpdateVisibility( void ) OVERRIDE;
+	void UpdateVisibility( void ) OVERRIDE;
 	void SetNumKills( int nNumKills ) { m_nNumKills = nNumKills; }
 //	void UpdateFireEffect( void );
 #endif // GAME_DLL

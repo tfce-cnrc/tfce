@@ -84,8 +84,8 @@ public:
 	public:
 						CCommand_Point() : CBaseCommand( COMMAND_POINT ) {}
 
-		virtual void	Read( CFileRead *pFile );
-		virtual void	Write( IFileSystem* pFileSystem, FileHandle_t fp );
+		void	Read( CFileRead *pFile ) override;
+		void	Write( IFileSystem* pFileSystem, FileHandle_t fp ) override;
 
 		float					m_flPointSize;
 		CSPVert	m_Vert;
@@ -96,8 +96,8 @@ public:
 	public:
 						CCommand_Line() : CBaseCommand( COMMAND_LINE ) {}
 
-		virtual void	Read( CFileRead *pFile );
-		virtual void	Write( IFileSystem* pFileSystem, FileHandle_t fp );
+		void	Read( CFileRead *pFile ) override;
+		void	Write( IFileSystem* pFileSystem, FileHandle_t fp ) override;
 
 		CSPVert	m_Verts[2];
 	};
@@ -107,8 +107,8 @@ public:
 	public:
 						CCommand_Polygon() : CBaseCommand( COMMAND_POLYGON ) {}
 
-		virtual void	Read( CFileRead *pFile );
-		virtual void	Write( IFileSystem* pFileSystem, FileHandle_t fp );
+		void	Read( CFileRead *pFile ) override;
+		void	Write( IFileSystem* pFileSystem, FileHandle_t fp ) override;
 
 		CUtlVector<CSPVert>	m_Verts;
 	};
@@ -118,8 +118,8 @@ public:
 	public:
 						CCommand_Matrix() : CBaseCommand( COMMAND_MATRIX ) {}
 
-		virtual void	Read( CFileRead *pFile );
-		virtual void	Write( IFileSystem* pFileSystem, FileHandle_t fp );
+		void	Read( CFileRead *pFile ) override;
+		void	Write( IFileSystem* pFileSystem, FileHandle_t fp ) override;
 
 		VMatrix			m_mMatrix;
 	};
@@ -129,8 +129,8 @@ public:
 	public:
 						CCommand_RenderState() : CBaseCommand( COMMAND_RENDERSTATE ) {}
 
-		virtual void	Read( CFileRead *pFile );
-		virtual void	Write( IFileSystem* pFileSystem, FileHandle_t fp );
+		void	Read( CFileRead *pFile ) override;
+		void	Write( IFileSystem* pFileSystem, FileHandle_t fp ) override;
 
 		unsigned long	m_State;		// One of the RS_ enums.
 		unsigned long	m_Val;
@@ -141,8 +141,8 @@ public:
 	public:
 						CCommand_Text() : CBaseCommand( COMMAND_TEXT ) {}
 
-		virtual void	Read( CFileRead *pFile );
-		virtual void	Write( IFileSystem* pFileSystem, FileHandle_t fp );
+		void	Read( CFileRead *pFile ) override;
+		void	Write( IFileSystem* pFileSystem, FileHandle_t fp ) override;
 
 		CUtlVector<char>	m_String;				// The string to render.
 		CTextParams m_TextParams;
@@ -163,45 +163,45 @@ public:
 
 public:
 
-	virtual void		Release();
+	void		Release() override;
 
-	virtual void		SetMapping( 
+	void		SetMapping( 
 		Vector const &vInputMin, 
 		Vector const &vInputMax,
 		Vector const &vOutputMin,
-		Vector const &vOutputMax );
-	virtual bool		GetAutoFlush();
-	virtual void		SetAutoFlush( bool bAutoFlush );
-	virtual void		DrawPoint( CSPVert const &v, float flPointSize );
-	virtual void		DrawLine( CSPVert const &v1, CSPVert const &v2 );
-	virtual void		DrawPolygon( CSPVertList const &verts );
-	virtual void		DrawRectYZ( float xPos, Vector2D const &vMin, Vector2D const &vMax, CSPColor const &vColor );
-	virtual void		DrawRectXZ( float yPos, Vector2D const &vMin, Vector2D const &vMax, CSPColor const &vColor );
-	virtual void		DrawRectXY( float zPos, Vector2D const &vMin, Vector2D const &vMax, CSPColor const &vColor );
-	virtual void		DrawWireframeBox( Vector const &vMin, Vector const &vMax, Vector const &vColor );
-	virtual void		DrawText( const char *pStr, const CTextParams &params );
-	virtual void		SetRenderState( RenderState state, unsigned long val );
-	virtual void		Clear();
-	virtual void		Flush();
-	virtual void		DrawImageBW( 
+		Vector const &vOutputMax ) override;
+	bool		GetAutoFlush() override;
+	void		SetAutoFlush( bool bAutoFlush ) override;
+	void		DrawPoint( CSPVert const &v, float flPointSize ) override;
+	void		DrawLine( CSPVert const &v1, CSPVert const &v2 ) override;
+	void		DrawPolygon( CSPVertList const &verts ) override;
+	void		DrawRectYZ( float xPos, Vector2D const &vMin, Vector2D const &vMax, CSPColor const &vColor ) override;
+	void		DrawRectXZ( float yPos, Vector2D const &vMin, Vector2D const &vMax, CSPColor const &vColor ) override;
+	void		DrawRectXY( float zPos, Vector2D const &vMin, Vector2D const &vMax, CSPColor const &vColor ) override;
+	void		DrawWireframeBox( Vector const &vMin, Vector const &vMax, Vector const &vColor ) override;
+	void		DrawText( const char *pStr, const CTextParams &params ) override;
+	void		SetRenderState( RenderState state, unsigned long val ) override;
+	void		Clear() override;
+	void		Flush() override;
+	void		DrawImageBW( 
 		unsigned char const *pData, 
 		int width, 
 		int height, 
 		int pitchInBytes, 
 		bool bOutlinePixels=true, 
 		bool bOutlineImage=false,
-		Vector *vCorners=NULL );
+		Vector *vCorners=NULL ) override;
 	
 	// Draw an RGBA image.
 	// Corners are in this order: bottom-left, top-left, top-right, bottom-right.
-	virtual void		DrawImageRGBA( 
+	void		DrawImageRGBA( 
 		SPRGBA *pData, 
 		int width, 
 		int height, 
 		int pitchInBytes, 
 		bool bOutlinePixels=true,
 		bool bOutlineImage=false,
-		Vector *vCorners=NULL );
+		Vector *vCorners=NULL ) override;
 
 	void DrawPolygonsForPixels(
 			SPRGBA *pData, 

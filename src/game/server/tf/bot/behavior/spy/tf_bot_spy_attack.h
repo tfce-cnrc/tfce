@@ -16,26 +16,26 @@ public:
 	CTFBotSpyAttack( CTFPlayer *victim );
 	virtual ~CTFBotSpyAttack() { }
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
-	virtual EventDesiredResult< CTFBot > OnStuck( CTFBot *me );
-	virtual EventDesiredResult< CTFBot > OnInjured( CTFBot *me, const CTakeDamageInfo &info );
-	virtual EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL );
+	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
+	EventDesiredResult< CTFBot > OnInjured( CTFBot *me, const CTakeDamageInfo &info ) override;
+	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
 
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;							// is it time to retreat?
-	virtual QueryResultType ShouldHurry( const INextBot *me ) const;							// are we in a hurry?
-	virtual QueryResultType ShouldAttack( const INextBot *meBot, const CKnownEntity *them ) const;
-	virtual QueryResultType IsHindrance( const INextBot *me, CBaseEntity *blocker ) const;		// use this to signal the enemy we are focusing on, so we dont avoid them
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;							// is it time to retreat?
+	QueryResultType ShouldHurry( const INextBot *me ) const override;							// are we in a hurry?
+	QueryResultType ShouldAttack( const INextBot *meBot, const CKnownEntity *them ) const override;
+	QueryResultType IsHindrance( const INextBot *me, CBaseEntity *blocker ) const override;		// use this to signal the enemy we are focusing on, so we dont avoid them
 
-	virtual const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
+	const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
 															   const CBaseCombatCharacter *subject,
 															   const CKnownEntity *threat1, 
-															   const CKnownEntity *threat2 ) const;	// return the more dangerous of the two threats to 'subject', or NULL if we have no opinion
+															   const CKnownEntity *threat2 ) const override;	// return the more dangerous of the two threats to 'subject', or NULL if we have no opinion
 
-	virtual const char *GetName( void ) const	{ return "SpyAttack"; };
+	const char *GetName( void ) const override	{ return "SpyAttack"; };
 
 private:
 	CHandle< CTFPlayer > m_victim;

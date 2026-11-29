@@ -17,10 +17,10 @@ class CPathCorner : public CPointEntity
 	DECLARE_CLASS( CPathCorner, CPointEntity );
 public:
 
-	void	Spawn( );
-	float	GetDelay( void ) { return m_flWait; }
-	int		DrawDebugTextOverlays(void);
-	void	DrawDebugGeometryOverlays(void);
+	void	Spawn( ) override;
+	float	GetDelay( void ) override { return m_flWait; }
+	int		DrawDebugTextOverlays(void) override;
+	void	DrawDebugGeometryOverlays(void) override;
 
 	// Input handlers	
 	void InputSetNextPathCorner( inputdata_t &inputdata );

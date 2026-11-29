@@ -27,13 +27,13 @@ public:
 	virtual void Update( void );
 
 	// IClientRenderable
-	virtual const Vector&			GetRenderOrigin( void ) { return m_worldPosition; }
+	const Vector&			GetRenderOrigin( void ) override { return m_worldPosition; }
 	virtual void					SetRenderOrigin( const Vector &origin ) { m_worldPosition = origin; }
-	virtual const QAngle&			GetRenderAngles( void ) { return vec3_angle; }
-	virtual const matrix3x4_t &		RenderableToWorldTransform();
-	virtual bool					ShouldDraw( void ) { return true; }
-	virtual bool					IsTransparent( void ) { return true; }
-	virtual bool					ShouldReceiveProjectedTextures( int flags ) { return false; }
+	const QAngle&			GetRenderAngles( void ) override { return vec3_angle; }
+	const matrix3x4_t &		RenderableToWorldTransform() override;
+	bool					ShouldDraw( void ) override { return true; }
+	bool					IsTransparent( void ) override { return true; }
+	bool					ShouldReceiveProjectedTextures( int flags ) override { return false; }
 
 	void	SetTime( float t ) { m_t = t; }
 	void	LimitTime( float tmax ) { m_tMax = tmax; }

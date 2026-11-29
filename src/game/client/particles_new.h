@@ -39,22 +39,22 @@ public:
 	// Call this before adding a bunch of particles to give it a rough estimate of where
 	// your particles are for sorting amongst other translucent entities.
 	void SetSortOrigin( const Vector &vSortOrigin );
-	bool ShouldDraw( void );
-	virtual bool IsTransparent( void );
-	virtual bool IsTwoPass( void );
-	virtual bool UsesPowerOfTwoFrameBufferTexture( void );
-	virtual bool UsesFullFrameBufferTexture( void );
-	const QAngle& GetRenderAngles( void );
-	const matrix3x4_t& RenderableToWorldTransform();
-	void GetRenderBounds( Vector& mins, Vector& maxs );
+	bool ShouldDraw( void ) override;
+	bool IsTransparent( void ) override;
+	bool IsTwoPass( void ) override;
+	bool UsesPowerOfTwoFrameBufferTexture( void ) override;
+	bool UsesFullFrameBufferTexture( void ) override;
+	const QAngle& GetRenderAngles( void ) override;
+	const matrix3x4_t& RenderableToWorldTransform() override;
+	void GetRenderBounds( Vector& mins, Vector& maxs ) override;
 
 	// check if the new bounds of the particle system needs its client-leaf info needs to be updated
 	void DetectChanges( void );
-	const Vector &GetRenderOrigin( void );
+	const Vector &GetRenderOrigin( void ) override;
 	PMaterialHandle GetPMaterial( const char *name );
 	bool RecalculateBoundingBox();
 	Particle* AddParticle( unsigned int particleSize, PMaterialHandle material, const Vector &origin );
-	const char *GetEffectName();
+	const char *GetEffectName() override;
 	void SetDontRemove( bool bSet );
 	void SetDrawn( bool bDrawn );
 	void SetFirstFrameFlag( bool bFirst );
@@ -75,7 +75,7 @@ public:
 												 const char *pDebugName = NULL );
 	static CSmartPtr<CNewParticleEffect> Create( CBaseEntity *pOwner, CParticleSystemDefinition *pDef,
 												 const char *pDebugName = NULL );
-	virtual int DrawModel( int flags );
+	int DrawModel( int flags ) override;
 
 	void DebugDrawBbox ( bool bCulled );
 
@@ -103,26 +103,26 @@ public:
 // IParticleEffect overrides
 public:
 
-	virtual void	SimulateParticles( CParticleSimulateIterator *pIterator )
+	void	SimulateParticles( CParticleSimulateIterator *pIterator ) override
 	{
 	}
-	virtual void	RenderParticles( CParticleRenderIterator *pIterator )
+	void	RenderParticles( CParticleRenderIterator *pIterator ) override
 	{
 	}		
 
 	virtual void				SetParticleCullRadius( float radius );
-	virtual void				NotifyRemove( void );
-	virtual const Vector &		GetSortOrigin( void );
+	void				NotifyRemove( void ) override;
+	const Vector &		GetSortOrigin( void ) override;
 
 //	virtual void				NotifyDestroyParticle( Particle* pParticle );
-	virtual void				Update( float flTimeDelta );
+	void				Update( float flTimeDelta ) override;
 
 	// All Create() functions should call this so the effect deletes itself
 	// when it is removed from the particle manager.
 	void SetDynamicallyAllocated( bool bDynamic = true );
 
-	virtual bool				ShouldSimulate() const { return m_bSimulate; }
-	virtual void				SetShouldSimulate( bool bSim ) { m_bSimulate = bSim; }
+	bool				ShouldSimulate() const override { return m_bSimulate; }
+	void				SetShouldSimulate( bool bSim ) override { m_bSimulate = bSim; }
 
 	int AllocateToolParticleEffectId();
 	int GetToolParticleEffectId() const;

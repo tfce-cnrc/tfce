@@ -33,8 +33,8 @@ public:
 							CClientThinkList();
 	virtual					~CClientThinkList();
 	
-	virtual char const		*Name() { return "CClientThinkList"; }
-	virtual bool			IsPerFrame() { return true; }
+	char const		*Name() override { return "CClientThinkList"; }
+	bool			IsPerFrame() override { return true; }
 
 	// Set the next time at which you want to think. You can also use
 	// one of the CLIENT_THINK_ defines.
@@ -56,19 +56,19 @@ public:
 // IClientSystem implementation.
 public:
 
-	virtual bool Init();
-	virtual void PostInit() {};
-	virtual void Shutdown();
-	virtual void LevelInitPreEntity();
-	virtual void LevelInitPostEntity() {}
-	virtual void LevelShutdownPreEntity();
-	virtual void LevelShutdownPostEntity();
-	virtual void PreRender();
-	virtual void PostRender() { }
-	virtual void Update( float frametime );
-	virtual void OnSave() {}
-	virtual void OnRestore() {}
-	virtual void SafeRemoveIfDesired() {}
+	bool Init() override;
+	void PostInit() override {};
+	void Shutdown() override;
+	void LevelInitPreEntity() override;
+	void LevelInitPostEntity() override {}
+	void LevelShutdownPreEntity() override;
+	void LevelShutdownPostEntity() override;
+	void PreRender() override;
+	void PostRender() override { }
+	void Update( float frametime ) override;
+	void OnSave() override {}
+	void OnRestore() override {}
+	void SafeRemoveIfDesired() override {}
 
 private:
 	struct ThinkEntry_t

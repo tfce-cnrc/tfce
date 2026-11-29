@@ -43,7 +43,7 @@ public:
 		m_exposedThreatCount = 0;
 	}
 
-	virtual bool Inspect( const CKnownEntity &known )
+	bool Inspect( const CKnownEntity &known ) override
 	{
 		VPROF_BUDGET( "CTestAreaAgainstThreats::Inspect", "NextBot" );
 
@@ -81,7 +81,7 @@ public:
 			TheNavMesh->ClearSelectedSet();
 	}
 
-	virtual bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar )
+	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
 		VPROF_BUDGET( "CSearchForCover::operator()", "NextBot" );
 
@@ -107,7 +107,7 @@ public:
 	}
 
 	// return true if 'adjArea' should be included in the ongoing search
-	virtual bool ShouldSearch( CNavArea *adjArea, CNavArea *currentArea, float travelDistanceSoFar ) 
+	bool ShouldSearch( CNavArea *adjArea, CNavArea *currentArea, float travelDistanceSoFar ) override 
 	{
 		if ( travelDistanceSoFar > tf_bot_retreat_to_cover_range.GetFloat() )
 			return false;
@@ -116,7 +116,7 @@ public:
 		return ( currentArea->ComputeAdjacentConnectionHeightChange( adjArea ) < m_me->GetLocomotionInterface()->GetStepHeight() );
 	}
 
-	virtual void PostSearch( void )
+	void PostSearch( void ) override
 	{
 		if ( tf_bot_debug_retreat_to_cover.GetBool() )
 		{

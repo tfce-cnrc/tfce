@@ -21,8 +21,8 @@ class CPointPlayerMoveConstraint : public CBaseEntity
 public:
 	DECLARE_DATADESC();
 
-	int		UpdateTransmitState( void );
-	void	Activate( void );
+	int		UpdateTransmitState( void ) override;
+	void	Activate( void ) override;
 	void	ConstraintThink( void );
 
 	void	InputTurnOn( inputdata_t &inputdata );

@@ -41,8 +41,8 @@ class CVictoryPanel : public vgui::EditablePanel
 public:
 	CVictoryPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
 	
 	void ResetVictoryPanel();
 
@@ -104,11 +104,11 @@ class CMvMVictoryPanelContainer : public vgui::EditablePanel
 public:
 	CMvMVictoryPanelContainer( Panel *parent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	virtual void FireGameEvent( IGameEvent *event );
-	virtual void OnTick( void );
-	virtual void OnCommand( const char *command );
-	virtual void OnKeyCodePressed( vgui::KeyCode code );
+	void OnTick( void ) override;
+	void OnCommand( const char *command ) override;
+	void OnKeyCodePressed( vgui::KeyCode code ) override;
 
 	void ShowVictoryPanel( bool bIsReopening );
 

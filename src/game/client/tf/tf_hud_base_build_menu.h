@@ -32,7 +32,7 @@ public:
 		m_bBuilderEquipped = false;
 	}
 
-	virtual bool ShouldDraw( void ) OVERRIDE
+	bool ShouldDraw( void ) OVERRIDE
 	{
 		CTFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 		if ( !pPlayer )

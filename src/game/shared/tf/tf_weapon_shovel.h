@@ -36,31 +36,31 @@ public:
 	DECLARE_PREDICTABLE();
 
 	CTFShovel();
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SHOVEL; }
-	virtual void	PrimaryAttack();
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SHOVEL; }
+	void	PrimaryAttack() override;
 
 	int				GetShovelType( void ) { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 	virtual bool	HasDamageBoost( void ) { return (GetShovelType() == SHOVEL_DAMAGE_BOOST); }
 	virtual bool	HasSpeedBoost( void ) { return (GetShovelType() == SHOVEL_SPEED_BOOST); }
-	virtual void	ItemPreFrame( void ) OVERRIDE;
-	virtual float	GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage );
-	virtual float	GetSpeedMod( void );
+	void	ItemPreFrame( void ) OVERRIDE;
+	float	GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage ) override;
+	float	GetSpeedMod( void ) override;
 
 	void			MoveSpeedThink( void );
 
-	virtual bool	Deploy( void );
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
+	bool	Deploy( void ) override;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
 #ifndef CLIENT_DLL
-	virtual float	GetForceScale( void );
-	virtual int		GetDamageCustom();
+	float	GetForceScale( void ) override;
+	int		GetDamageCustom() override;
 
 	// The current swing started, or its owner still is, airborne from a blast jump
 	bool			IsBlastJumpSwing( void );
 #endif
 
 protected:
-	virtual void	Swing( CTFPlayer *pPlayer ) OVERRIDE;
+	void	Swing( CTFPlayer *pPlayer ) OVERRIDE;
 
 private:
 

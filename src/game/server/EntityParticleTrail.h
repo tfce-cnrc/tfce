@@ -28,14 +28,14 @@ public:
 	static CEntityParticleTrail	*Create( CBaseEntity *pTarget, const EntityParticleTrailInfo_t &info, CBaseEntity *pConstraint );
 	static void Destroy( CBaseEntity *pTarget, const EntityParticleTrailInfo_t &info );
 
-	void Spawn();
-	virtual void UpdateOnRemove();
+	void Spawn() override;
+	void UpdateOnRemove() override;
 
 	// Force our constraint entity to be trasmitted
-	virtual void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
+	void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
 
 	// Clean up when the entity goes away.
-	virtual void NotifySystemEvent( CBaseEntity *pNotify, notify_system_event_t eventType, const notify_system_event_params_t &params );
+	void NotifySystemEvent( CBaseEntity *pNotify, notify_system_event_t eventType, const notify_system_event_params_t &params ) override;
 
 private:
 	void	AttachToEntity( CBaseEntity *pTarget );

@@ -24,12 +24,12 @@ public:
 	CSimpleBot();
 	virtual ~CSimpleBot();
 
-	virtual void Precache();
-	virtual void Spawn( void );
+	void Precache() override;
+	void Spawn( void ) override;
 
 	// INextBot
 	DECLARE_INTENTION_INTERFACE( CSimpleBot )
-	virtual NextBotGroundLocomotion	*GetLocomotionInterface( void ) const	{ return m_locomotor; }
+	NextBotGroundLocomotion	*GetLocomotionInterface( void ) const override	{ return m_locomotor; }
 
 private:
 	NextBotGroundLocomotion	*m_locomotor;
@@ -51,7 +51,7 @@ public:
 	}
 
 	// return the cost (weighted distance between) of moving from "fromArea" to "area", or -1 if the move is not allowed
-	virtual float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const
+	float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
 		if ( fromArea == NULL )
 		{

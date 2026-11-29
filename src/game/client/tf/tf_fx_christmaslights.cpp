@@ -48,10 +48,10 @@ public:
 	CHolidayLightManager( char const *name );
 
 	// Methods of IGameSystem
-	virtual void Update( float frametime );
+	void Update( float frametime ) override;
 
-	virtual void LevelInitPostEntity( void );
-	virtual void LevelShutdownPreEntity();
+	void LevelInitPostEntity( void ) override;
+	void LevelShutdownPreEntity() override;
 
 	void AddHolidayLight( const CEffectData &data );
 

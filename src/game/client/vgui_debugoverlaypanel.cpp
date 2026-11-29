@@ -27,9 +27,9 @@ public:
 	CDebugOverlay( vgui::VPANEL parent );
 	virtual ~CDebugOverlay( void );
 
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
-	virtual void Paint();
-	virtual void OnTick( void );
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
+	void Paint() override;
+	void OnTick( void ) override;
 
 	virtual bool ShouldDraw( void );
 
@@ -160,11 +160,11 @@ public:
 	{
 		debugOverlayPanel = NULL;
 	}
-	void Create( vgui::VPANEL parent )
+	void Create( vgui::VPANEL parent ) override
 	{
 		debugOverlayPanel = new CDebugOverlay( parent );
 	}
-	void Destroy( void )
+	void Destroy( void ) override
 	{
 		if ( debugOverlayPanel )
 		{

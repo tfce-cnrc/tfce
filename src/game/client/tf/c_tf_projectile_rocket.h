@@ -26,9 +26,9 @@ public:
 	C_TFProjectile_Rocket();
 	~C_TFProjectile_Rocket();
 
-	virtual void	OnDataChanged(DataUpdateType_t updateType);
+	void	OnDataChanged(DataUpdateType_t updateType) override;
 
-	virtual void	CreateTrails( void );
+	void	CreateTrails( void ) override;
 	virtual const char *GetTrailParticleName( void );
 	bool			IsCritical() const { return m_bCritical; }
 

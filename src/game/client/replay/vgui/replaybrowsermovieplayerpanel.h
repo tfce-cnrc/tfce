@@ -23,7 +23,7 @@ public:
 	CMoviePlayerPanel( Panel *pParent, const char *pName, const char *pMovieFilename );
 	~CMoviePlayerPanel();
 
-	virtual void	Paint();
+	void	Paint() override;
 
 	void			Play();
 	void			SetLooping( bool bLooping )		{ m_bLooping = bLooping; }
@@ -34,9 +34,9 @@ public:
 	void			ToggleFullscreen();
 
 private:
-	virtual void	PerformLayout();
-	virtual void	OnMousePressed( MouseCode code );
-	virtual void	OnTick();
+	void	PerformLayout() override;
+	void	OnMousePressed( MouseCode code ) override;
+	void	OnTick() override;
 
 	IVideoMaterial *m_pVideoMaterial;
 

@@ -31,29 +31,29 @@ public:
 	virtual ~CMoveHelperServer();
 
 	// Methods associated with a particular entity
-	virtual	char const*		GetName( EntityHandle_t handle ) const;
+	char const*		GetName( EntityHandle_t handle ) const override;
 
 	// Touch list...
-	virtual void	ResetTouchList( void );
-	virtual bool	AddToTouched( const trace_t &tr, const Vector& impactvelocity );
- 	virtual void	ProcessImpacts( void );
+	void	ResetTouchList( void ) override;
+	bool	AddToTouched( const trace_t &tr, const Vector& impactvelocity ) override;
+ 	void	ProcessImpacts( void ) override;
 
-	virtual bool	PlayerFallingDamage( void );
-	virtual void	PlayerSetAnimation( PLAYER_ANIM eAnim );
+	bool	PlayerFallingDamage( void ) override;
+	void	PlayerSetAnimation( PLAYER_ANIM eAnim ) override;
 
 	// Numbered line printf
-	virtual void	Con_NPrintf( int idx, char const* fmt, ... );
+	void	Con_NPrintf( int idx, char const* fmt, ... ) override;
 	
 	// These have separate server vs client impementations
-	virtual void	StartSound( const Vector& origin, int channel, char const* sample, float volume, soundlevel_t soundlevel, int fFlags, int pitch );
-	virtual void	StartSound( const Vector& origin, const char *soundname ); 
+	void	StartSound( const Vector& origin, int channel, char const* sample, float volume, soundlevel_t soundlevel, int fFlags, int pitch ) override;
+	void	StartSound( const Vector& origin, const char *soundname ) override; 
 
-	virtual void	PlaybackEventFull( int flags, int clientindex, unsigned short eventindex, float delay, Vector& origin, Vector& angles, float fparam1, float fparam2, int iparam1, int iparam2, int bparam1, int bparam2 );
-	virtual IPhysicsSurfaceProps *GetSurfaceProps( void );
+	void	PlaybackEventFull( int flags, int clientindex, unsigned short eventindex, float delay, Vector& origin, Vector& angles, float fparam1, float fparam2, int iparam1, int iparam2, int bparam1, int bparam2 ) override;
+	IPhysicsSurfaceProps *GetSurfaceProps( void ) override;
 
-	void			SetHost( CBasePlayer *host );
+	void			SetHost( CBasePlayer *host ) override;
 
-	virtual bool IsWorldEntity( const CBaseHandle &handle );
+	bool IsWorldEntity( const CBaseHandle &handle ) override;
 
 private:
 	CBasePlayer*	m_pHostPlayer;

@@ -54,8 +54,8 @@ public:
 	~CMDLPicker();
 
 	// overridden frame functions
-	virtual void PerformLayout();
-	virtual void OnCommand( const char *pCommand );
+	void PerformLayout() override;
+	void OnCommand( const char *pCommand ) override;
 
 	// Get current model
 	void		GetSelectedMDLName( char *pBuffer, int nMaxLen );
@@ -80,7 +80,7 @@ public:
 private:
 	MESSAGE_FUNC_PARAMS( OnAssetSelected, "AssetSelected", params );
 
-	virtual void OnSelectedAssetPicked( const char *pMDLName );
+	void OnSelectedAssetPicked( const char *pMDLName ) override;
 
 	void RefreshActivitiesAndSequencesList();
 	void RefreshRenderSettings();

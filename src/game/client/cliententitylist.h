@@ -49,7 +49,7 @@ template< class T >
 class C_EntityClassList : public C_BaseEntityClassList
 {
 public:
-	virtual void LevelShutdown()  { m_pClassList = NULL; }
+	void LevelShutdown() override  { m_pClassList = NULL; }
 
 	void Insert( T *pEntity )
 	{
@@ -108,26 +108,26 @@ public:
 // Implement IClientEntityList
 public:
 
-	virtual IClientNetworkable*	GetClientNetworkable( int entnum );
-	virtual IClientEntity*		GetClientEntity( int entnum );
+	IClientNetworkable*	GetClientNetworkable( int entnum ) override;
+	IClientEntity*		GetClientEntity( int entnum ) override;
 
-	virtual int					NumberOfEntities( bool bIncludeNonNetworkable = false );
+	int					NumberOfEntities( bool bIncludeNonNetworkable = false ) override;
 
-	virtual IClientUnknown*		GetClientUnknownFromHandle( ClientEntityHandle_t hEnt );
-	virtual IClientNetworkable*	GetClientNetworkableFromHandle( ClientEntityHandle_t hEnt );
-	virtual IClientEntity*		GetClientEntityFromHandle( ClientEntityHandle_t hEnt );
+	IClientUnknown*		GetClientUnknownFromHandle( ClientEntityHandle_t hEnt ) override;
+	IClientNetworkable*	GetClientNetworkableFromHandle( ClientEntityHandle_t hEnt ) override;
+	IClientEntity*		GetClientEntityFromHandle( ClientEntityHandle_t hEnt ) override;
 
-	virtual int					GetHighestEntityIndex( void );
+	int					GetHighestEntityIndex( void ) override;
 
-	virtual void				SetMaxEntities( int maxents );
-	virtual int					GetMaxEntities( );
+	void				SetMaxEntities( int maxents ) override;
+	int					GetMaxEntities( ) override;
 
 
 // CBaseEntityList overrides.
 protected:
 
-	virtual void OnAddEntity( IHandleEntity *pEnt, CBaseHandle handle );
-	virtual void OnRemoveEntity( IHandleEntity *pEnt, CBaseHandle handle );
+	void OnAddEntity( IHandleEntity *pEnt, CBaseHandle handle ) override;
+	void OnRemoveEntity( IHandleEntity *pEnt, CBaseHandle handle ) override;
 
 
 // Internal to client DLL.

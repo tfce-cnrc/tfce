@@ -442,7 +442,7 @@ public:
 	}
 
 	// UNDONE: Schedule / strings stuff should probably happen once each GAME, not each level
-	void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		extern float g_AINextDisabledMessageTime;
 		g_AINextDisabledMessageTime = 0;
@@ -452,17 +452,17 @@ public:
 		CAI_BaseNPC::gm_iNextThinkRebalanceTick = 0;
 	}
 
-	virtual void LevelInitPostEntity()
+	void LevelInitPostEntity() override
 	{
 		g_AI_SensedObjectsManager.Init();
 	}
 
-	void LevelShutdownPreEntity()
+	void LevelShutdownPreEntity() override
 	{
 		CBaseCombatCharacter::ResetVisibilityCache();
 	}
 
-	void LevelShutdownPostEntity( void )
+	void LevelShutdownPostEntity( void ) override
 	{
 		g_AI_SensedObjectsManager.Term();
 		g_pAINetworkManager->DeleteAllAINetworks();

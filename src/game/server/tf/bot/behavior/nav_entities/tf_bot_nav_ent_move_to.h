@@ -15,10 +15,10 @@ class CTFBotNavEntMoveTo : public Action< CTFBot >
 public:
 	CTFBotNavEntMoveTo( const CFuncNavPrerequisite *prereq );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "NavEntMoveTo"; };
+	const char *GetName( void ) const override	{ return "NavEntMoveTo"; };
 
 private:
 	CHandle< CFuncNavPrerequisite > m_prereq;

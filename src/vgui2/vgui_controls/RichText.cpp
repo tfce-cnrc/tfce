@@ -79,7 +79,7 @@ public:
 		return _viewIndex;
 	}
 	
-	void OnMousePressed(MouseCode code)
+	void OnMousePressed(MouseCode code) override
 	{
 		if (code == MOUSE_LEFT)
 		{
@@ -122,7 +122,7 @@ public:
 		return BaseClass::GetAppearance();
 	}*/
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 //		m_pAppearanceScrollbar = FindSchemeAppearance( pScheme, "scrollbar_visible" );

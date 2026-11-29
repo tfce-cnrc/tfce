@@ -21,10 +21,10 @@ class CEntityBird : public CBaseAnimating
 {
 	DECLARE_CLASS( CEntityBird, CBaseAnimating );
 public:
-	virtual void	Spawn( void );
-	virtual void	Precache( void );
-	virtual void	Touch( CBaseEntity *pOther ); 
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Touch( CBaseEntity *pOther ) override; 
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
 
 	// Spawn random birds at locations on certain maps.
 	static void		SpawnRandomBirds( void );

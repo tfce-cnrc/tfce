@@ -1908,11 +1908,11 @@ class CAI_ScriptedSentence : public CPointEntity
 public:
 	DECLARE_CLASS( CAI_ScriptedSentence, CPointEntity );
 
-	void Spawn( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	void Spawn( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 	void FindThink( void );
 	void DelayThink( void );
-	int	 ObjectCaps( void ) { return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); }
+	int	 ObjectCaps( void ) override { return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); }
 
 	// Input handlers
 	void InputBeginSentence( inputdata_t &inputdata );

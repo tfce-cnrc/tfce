@@ -126,8 +126,8 @@ public:
 		CAST_FAIL_SYSTEM_ERROR
 	};
 
-	virtual void	Spawn( void );
-	virtual int		UpdateTransmitState( void );
+	void	Spawn( void ) override;
+	int		UpdateTransmitState( void ) override;
 
 	static bool		IsVoteSystemEnabled( void );
 

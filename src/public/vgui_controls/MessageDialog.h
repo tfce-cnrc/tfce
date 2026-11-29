@@ -111,10 +111,10 @@ public:
 		bool		bCreated;
 	};
 
-	virtual void		OnKeyCodePressed( vgui::KeyCode code );
-	virtual void		ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void		ApplySettings( KeyValues *inResourceData );
-	virtual void		PaintBackground();
+	void		OnKeyCodePressed( vgui::KeyCode code ) override;
+	void		ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void		ApplySettings( KeyValues *inResourceData ) override;
+	void		PaintBackground() override;
 	uint				GetType( void );
 	void				SetControlSettingsKeys( KeyValues *pKeys );
 

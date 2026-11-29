@@ -153,7 +153,7 @@ public:
 	DECLARE_CLASS( CMessage, CPointEntity );
 	DECLARE_DATADESC();
 
-	void	Spawn( void );
+	void	Spawn( void ) override;
 	void	InputRollCredits( inputdata_t &inputdata );
 	void	InputRollOutroCredits( inputdata_t &inputdata );
 	void	InputShowLogo( inputdata_t &inputdata );
@@ -161,7 +161,7 @@ public:
 
 	COutputEvent m_OnCreditsDone;
 
-	virtual void OnRestore();
+	void OnRestore() override;
 private:
 
 	void		RollOutroCredits();

@@ -33,10 +33,10 @@ public:
 	CTFClientScoreBoardDialog( IViewPort *pViewPort );
 	virtual ~CTFClientScoreBoardDialog();
 
-	virtual void Reset() OVERRIDE;
-	virtual void Update() OVERRIDE;
-	virtual void ShowPanel( bool bShow ) OVERRIDE;
-	virtual void OnCommand( const char *command ) OVERRIDE;
+	void Reset() OVERRIDE;
+	void Update() OVERRIDE;
+	void ShowPanel( bool bShow ) OVERRIDE;
+	void OnCommand( const char *command ) OVERRIDE;
 
 	int	HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 
@@ -55,10 +55,10 @@ public:
 	MESSAGE_FUNC_PARAMS( OnVoteKickPlayer, "VoteKickPlayer", pData );
 
 protected:
-	virtual void PerformLayout();
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void PerformLayout() override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
-	virtual void PostApplySchemeSettings( vgui::IScheme *pScheme ) {};
+	void PostApplySchemeSettings( vgui::IScheme *pScheme ) override {};
 
 	vgui::SectionedListPanel *GetPlayerListRed( void ){ return m_pPlayerListRed; }
 	vgui::SectionedListPanel *GetPlayerListBlue( void ){ return m_pPlayerListBlue; }
@@ -66,7 +66,7 @@ protected:
 private:
 	void InitPlayerList( vgui::SectionedListPanel *pPlayerList );
 	void SetPlayerListImages( vgui::SectionedListPanel *pPlayerList );
-	void UpdateTeamInfo();
+	void UpdateTeamInfo() override;
 	void UpdatePlayerList();
 	void UpdateSpectatorList();
 	void UpdatePlayerDetails();
@@ -81,7 +81,7 @@ private:
 
 	void AdjustForVisibleScrollbar( void );
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	static bool TFPlayerSortFunc( vgui::SectionedListPanel *list, int itemID1, int itemID2 );
 

@@ -22,7 +22,7 @@ class CConfirmDeleteDialog : public CConfirmDialog
 public:
 	CConfirmDeleteDialog( vgui::Panel *parent );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 };
 
 #endif // CONFIRM_DELETE_DIALOG_H

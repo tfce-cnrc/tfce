@@ -861,7 +861,7 @@ public:
 	}
 
 #ifdef GAME_DLL
-	virtual void FireGameEvent( IGameEvent * event ) OVERRIDE
+	void FireGameEvent( IGameEvent * event ) OVERRIDE
 	{
 		// don't do anything when players are in hell
 		if ( TFGameRules() && TFGameRules()->ArePlayersInHell() )

@@ -25,13 +25,13 @@ class CLogicNavigation : public CLogicalEntity,
 {
 	DECLARE_CLASS( CLogicNavigation, CLogicalEntity );
 
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	void Activate( void );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void Activate( void ) override;
 
 private:
-	void UpdateOnRemove();
+	void UpdateOnRemove() override;
 
-	void OnEntitySpawned( CBaseEntity *pEntity );
+	void OnEntitySpawned( CBaseEntity *pEntity ) override;
 
 	// Inputs
 	void InputTurnOn( inputdata_t &inputdata ) { TurnOn(); }

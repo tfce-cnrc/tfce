@@ -33,16 +33,16 @@ private:
 public:
 	CTFWinPanel( const char *pElementName );
 
-	virtual void Reset();
-	virtual void Init();
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void FireGameEvent( IGameEvent * event );
-	virtual void OnThink();
-	virtual bool ShouldDraw( void );
-	virtual void SetVisible( bool state );
+	void Reset() override;
+	void Init() override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void FireGameEvent( IGameEvent * event ) override;
+	void OnThink() override;
+	bool ShouldDraw( void ) override;
+	void SetVisible( bool state ) override;
 
-	virtual int GetRenderGroupPriority() { return 70; }
+	int GetRenderGroupPriority() override { return 70; }
 
 private:
 	void UpdateTeamInfo();

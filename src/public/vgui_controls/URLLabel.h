@@ -30,11 +30,11 @@ public:
     void SetURL(const char *pszURL);
 
 protected:
-	virtual void OnMousePressed(MouseCode code);
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void GetSettings( KeyValues *outResourceData );
-	virtual void ApplySchemeSettings(IScheme *pScheme);
-	virtual const char *GetDescription( void );
+	void OnMousePressed(MouseCode code) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void GetSettings( KeyValues *outResourceData ) override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
+	const char *GetDescription( void ) override;
 
 	bool IsValidURL( const char *pszURL );
 	const char *GetURL( void ) { return m_pszURL; }

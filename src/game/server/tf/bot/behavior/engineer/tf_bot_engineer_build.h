@@ -12,19 +12,19 @@ class CTFBotHintTeleporterExit;
 class CTFBotEngineerBuild : public Action< CTFBot >
 {
 public:
-	virtual Action< CTFBot > *InitialContainedAction( CTFBot *me );
+	Action< CTFBot > *InitialContainedAction( CTFBot *me ) override;
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
-	virtual EventDesiredResult< CTFBot > OnTerritoryLost( CTFBot *me, int territoryID );
+	EventDesiredResult< CTFBot > OnTerritoryLost( CTFBot *me, int territoryID ) override;
 
-	virtual QueryResultType	ShouldHurry( const INextBot *me ) const;							// are we in a hurry?
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;	// should we attack "them"?
+	QueryResultType	ShouldHurry( const INextBot *me ) const override;							// are we in a hurry?
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;	// should we attack "them"?
 
-	virtual const char *GetName( void ) const	{ return "EngineerBuild"; };
+	const char *GetName( void ) const override	{ return "EngineerBuild"; };
 };
 
 

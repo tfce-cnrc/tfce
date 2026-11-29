@@ -81,7 +81,7 @@ class CSceneListManager : public CLogicalEntity
 public:
 	DECLARE_DATADESC();
 
-	virtual void Activate( void );
+	void Activate( void ) override;
 
 	void		 ShutdownList( void );
 	void		 SceneStarted( CBaseEntity *pSceneOrManager );
@@ -106,15 +106,15 @@ class CSceneManager : public CBaseEntity
 	DECLARE_DATADESC();
 
 public:
-	virtual void			Spawn()
+	void			Spawn() override
 	{
 		BaseClass::Spawn();
 		SetNextThink( gpGlobals->curtime );
 	}
 
-	virtual int				ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
+	int				ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
 
-	virtual void			Think();
+	void			Think() override;
 
 			void			ClearAllScenes();
 
@@ -228,14 +228,14 @@ void FreeSceneFileMemory( void *buffer )
 class CChoreoStringPool : public IChoreoStringPool
 {
 public:
-	short FindOrAddString( const char *pString )
+	short FindOrAddString( const char *pString ) override
 	{
 		// huh?, no compilation at run time, only fetches
 		Assert( 0 );
 		return -1;
 	}
 
-	bool GetString( short stringId, char *buff, int buffSize )
+	bool GetString( short stringId, char *buff, int buffSize ) override
 	{
 		// fetch from compiled pool
 		const char *pString = scenefilecache->GetSceneString( stringId );
@@ -320,24 +320,24 @@ public:
 							~CSceneEntity( void );
 				
 	// From IChoreoEventCallback
-	virtual void			StartEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual void			EndEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual void			ProcessEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual bool			CheckEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
+	void			StartEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	void			EndEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	void			ProcessEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	bool			CheckEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
 
 
-	virtual int				UpdateTransmitState();
-	virtual int				ShouldTransmit( const CCheckTransmitInfo *pInfo );
+	int				UpdateTransmitState() override;
+	int				ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
 
 	void					SetRecipientFilter( IRecipientFilter *filter );
 
-	virtual void			Activate();
+	void			Activate() override;
 
-	virtual	void			Precache( void );
-	virtual void			Spawn( void );
-	virtual void			UpdateOnRemove( void );
+	void			Precache( void ) override;
+	void			Spawn( void ) override;
+	void			UpdateOnRemove( void ) override;
 
-	virtual void			OnRestore();
+	void			OnRestore() override;
 	virtual void			OnLoaded();
 
 	DECLARE_DATADESC();
@@ -548,7 +548,7 @@ private:
 	inline void				SetRestoring( bool bRestoring );
 
 	// Prevent derived classed from using this!
-	virtual void			Think( void ) {};
+	void			Think( void ) override {};
 
 
 	void					ClearSceneEvents( CChoreoScene *scene, bool canceled );
@@ -3654,7 +3654,7 @@ public:
 		m_hActor = pActor;
 	}
 
-	bool ShouldFindEntity( CBaseEntity *pEntity )
+	bool ShouldFindEntity( CBaseEntity *pEntity ) override
 	{
 		if ( !m_hActor )
 			return true;
@@ -3677,7 +3677,7 @@ public:
 		return true;
 	}
 
-	CBaseEntity *GetFilterResult( void )
+	CBaseEntity *GetFilterResult( void ) override
 	{
 		return m_hEntityFound;
 	}
@@ -3767,7 +3767,7 @@ public:
 		}
 	}
 
-	bool ShouldFindEntity( CBaseEntity *pEntity )
+	bool ShouldFindEntity( CBaseEntity *pEntity ) override
 	{
 		if ( !m_hActor )
 			return true;
@@ -3809,7 +3809,7 @@ public:
 		return false;
 	}
 
-	CBaseEntity *GetFilterResult( void ) 
+	CBaseEntity *GetFilterResult( void ) override 
 	{ 
 		if (m_pNearestToTarget)
 			return m_pNearestToTarget;
@@ -4531,56 +4531,56 @@ public:
 	char					m_szInstanceFilename[ CChoreoScene::MAX_SCENE_FILENAME ];
 	bool					m_bIsBackground;
 
-	virtual void			StartPlayback( void );
-	virtual void			DoThink( float frametime );
-	virtual CBaseFlex		*FindNamedActor( const char *name );
+	void			StartPlayback( void ) override;
+	void			DoThink( float frametime ) override;
+	CBaseFlex		*FindNamedActor( const char *name ) override;
 	virtual CBaseEntity		*FindNamedEntity( const char *name );
-	virtual float			GetPostSpeakDelay()	{ return m_flPostSpeakDelay; }
+	float			GetPostSpeakDelay() override	{ return m_flPostSpeakDelay; }
 	virtual void			SetPostSpeakDelay( float flDelay ) { m_flPostSpeakDelay = flDelay; }
 	virtual float			GetPreDelay()	{ return m_flPreDelay; }
 	virtual void			SetPreDelay( float flDelay ) { m_flPreDelay = flDelay; }
 
-	virtual void			OnLoaded();
+	void			OnLoaded() override;
 
-	virtual void			DispatchStartMoveTo( CChoreoScene *scene, CBaseFlex *actor, CBaseEntity *actor2, CChoreoEvent *event )
+	void			DispatchStartMoveTo( CChoreoScene *scene, CBaseFlex *actor, CBaseEntity *actor2, CChoreoEvent *event ) override
 							{ 
 								if (PassThrough( actor )) BaseClass::DispatchStartMoveTo( scene, actor, actor2, event ); 
 							};
 
-	virtual void			DispatchEndMoveTo( CChoreoScene *scene, CBaseFlex *actor, CChoreoEvent *event ) 
+	void			DispatchEndMoveTo( CChoreoScene *scene, CBaseFlex *actor, CChoreoEvent *event ) override 
 							{ 
 								if (PassThrough( actor )) BaseClass::DispatchEndMoveTo( scene, actor, event ); 
 							};
 
-	virtual void			DispatchStartFace( CChoreoScene *scene, CBaseFlex *actor, CBaseEntity *actor2, CChoreoEvent *event ) 
+	void			DispatchStartFace( CChoreoScene *scene, CBaseFlex *actor, CBaseEntity *actor2, CChoreoEvent *event ) override 
 							{ 
 								if (PassThrough( actor )) BaseClass::DispatchStartFace( scene, actor, actor2, event ); 
 							};
 
-	virtual void			DispatchEndFace( CChoreoScene *scene, CBaseFlex *actor, CChoreoEvent *event ) 
+	void			DispatchEndFace( CChoreoScene *scene, CBaseFlex *actor, CChoreoEvent *event ) override 
 							{ 
 								if (PassThrough( actor )) BaseClass::DispatchEndFace( scene, actor, event ); 
 							};
 
-	virtual void			DispatchStartSequence( CChoreoScene *scene, CBaseFlex *actor, CChoreoEvent *event )  
+	void			DispatchStartSequence( CChoreoScene *scene, CBaseFlex *actor, CChoreoEvent *event ) override  
 							{ 
 								if ( IsMultiplayer() )
 								{
 									BaseClass::DispatchStartSequence( scene, actor, event );
 								}
 							};
-	virtual void			DispatchEndSequence( CChoreoScene *scene, CBaseFlex *actor, CChoreoEvent *event )
+	void			DispatchEndSequence( CChoreoScene *scene, CBaseFlex *actor, CChoreoEvent *event ) override
 							{						
 								if ( IsMultiplayer() )
 								{
 									BaseClass::DispatchEndSequence( scene, actor, event );
 								}
 							};
-	virtual void			DispatchPauseScene( CChoreoScene *scene, const char *parameters ) { /* suppress */ };
+	void			DispatchPauseScene( CChoreoScene *scene, const char *parameters ) override { /* suppress */ };
 
-	void OnRestore();
+	void OnRestore() override;
 
-	virtual float			EstimateLength( void );
+	float			EstimateLength( void ) override;
 
 private:
 	bool					PassThrough( CBaseFlex *actor );

@@ -20,7 +20,7 @@ public:
 
 	DECLARE_CLASS( CInfoOverlayAccessor, CPointEntity );
 
-	int  	UpdateTransmitState();
+	int  	UpdateTransmitState() override;
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();

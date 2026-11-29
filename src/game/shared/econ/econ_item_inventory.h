@@ -181,15 +181,15 @@ public:
 	//-----------------------------------------------------------------------
 	// IAutoServerSystem
 	//-----------------------------------------------------------------------
-	virtual bool Init( void ) OVERRIDE;
-	virtual void PostInit( void ) OVERRIDE;
-	virtual void Shutdown() OVERRIDE;
-	virtual void LevelInitPreEntity( void ) OVERRIDE;
-	virtual void LevelShutdownPostEntity( void ) OVERRIDE;
+	bool Init( void ) OVERRIDE;
+	void PostInit( void ) OVERRIDE;
+	void Shutdown() OVERRIDE;
+	void LevelInitPreEntity( void ) OVERRIDE;
+	void LevelShutdownPostEntity( void ) OVERRIDE;
 
 #ifdef CLIENT_DLL
 	// Gets called each frame
-	virtual void Update( float frametime ) OVERRIDE;
+	void Update( float frametime ) OVERRIDE;
 #endif
 
 	void GameServerSteamAPIActivated();
