@@ -257,6 +257,10 @@ class CBaseEntity : public IServerEntity
 public:
 	DECLARE_CLASS_NOBASE( CBaseEntity );	
 
+	// Entities are created and destroyed through the entity system, never copied
+	CBaseEntity( const CBaseEntity & ) = delete;
+	CBaseEntity &operator=( const CBaseEntity & ) = delete;
+
 	//----------------------------------------
 	// Class vars and functions
 	//----------------------------------------

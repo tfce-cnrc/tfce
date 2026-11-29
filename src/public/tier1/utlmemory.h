@@ -54,6 +54,10 @@ public:
 	CUtlMemory( const T* pMemory, int numElements );
 	~CUtlMemory();
 
+	// The memory is owned, so a copy would free it twice
+	CUtlMemory( const CUtlMemory & ) = delete;
+	CUtlMemory &operator=( const CUtlMemory & ) = delete;
+
 	// Set the size by which the memory grows
 	void Init( int nGrowSize = 0, int nInitSize = 0 );
 

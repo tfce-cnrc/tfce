@@ -145,6 +145,10 @@ class Panel : public IClientPanel, virtual public IForceVirtualInheritancePanel
 	DECLARE_CLASS_SIMPLE_NOBASE( Panel );
 
 public:
+	// A panel owns its VPANEL and children, so a copy would free them twice
+	Panel( const Panel & ) = delete;
+	Panel &operator=( const Panel & ) = delete;
+
 	// For property mapping
 	static void InitPropertyConverters( void );
 	static void AddPropertyConverter( char const *typeName, IPanelAnimationPropertyConverter *converter );

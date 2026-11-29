@@ -181,6 +181,10 @@ class C_BaseEntity : public IClientEntity
 	friend void cc_cl_interp_all_changed( IConVar *pConVar, const char *pOldString, float flOldValue );
 
 public:
+	// Entities are created and destroyed through the entity system, never copied
+	C_BaseEntity( const C_BaseEntity & ) = delete;
+	C_BaseEntity &operator=( const C_BaseEntity & ) = delete;
+
 	DECLARE_DATADESC();
 	DECLARE_CLIENTCLASS();
 	DECLARE_PREDICTABLE();
