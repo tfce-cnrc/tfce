@@ -34,7 +34,7 @@ void RecvProxy_UpdateBossHud( const CRecvProxyData *pData, void *pStruct, void *
 
 	*out = pData->m_Value.m_Int;
 
-	CHudBossHealthMeter *meter = GET_HUDELEMENT( CHudBossHealthMeter );
+	auto *meter = GET_HUDELEMENT( CHudBossHealthMeter );
 	if ( meter )
 	{
 		meter->Update();

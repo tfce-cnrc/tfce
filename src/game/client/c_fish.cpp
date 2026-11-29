@@ -74,16 +74,16 @@ private:
 //-----------------------------------------------------------------------------
 void RecvProxy_FishOriginX( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_Fish *fish = (C_Fish *)pStruct;
-	float *out = (float *)pOut;
+	auto *fish = (C_Fish *)pStruct;
+	auto *out = (float *)pOut;
 
 	*out = pData->m_Value.m_Float + fish->m_poolOrigin.x;
 }
 
 void RecvProxy_FishOriginY( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_Fish *fish = (C_Fish *)pStruct;
-	float *out = (float *)pOut;
+	auto *fish = (C_Fish *)pStruct;
+	auto *out = (float *)pOut;
 
 	*out = pData->m_Value.m_Float + fish->m_poolOrigin.y;
 }

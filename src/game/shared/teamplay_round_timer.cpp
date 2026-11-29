@@ -93,7 +93,7 @@ ConVar tf_overtime_nag( "tf_overtime_nag", "0", FCVAR_NOTIFY, "Announcer overtim
 // all hud events and obliterates our TimerFlash event )
 static void RecvProxy_TimerPaused( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CTeamRoundTimer *pTimer = (CTeamRoundTimer *) pStruct;
+	auto *pTimer = (CTeamRoundTimer *) pStruct;
 
 	bool bTimerPaused = ( pData->m_Value.m_Int > 0 );
 
@@ -721,7 +721,7 @@ void CTeamRoundTimer::SendTimeWarning( int nWarning )
 
 					if ( IsStopWatchTimer() == true && IsWatchingTimeStamps() == false )
 					{
-						CTeamRoundTimer *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iActiveTimer ) );
+						auto *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iActiveTimer ) );
 
 						if ( pTimer && pTimer->IsTimerPaused() == false && pTimer->GetTimeRemaining() > GetTimeRemaining() )
 						{
@@ -730,7 +730,7 @@ void CTeamRoundTimer::SendTimeWarning( int nWarning )
 					}
 					else
 					{
-						CTeamRoundTimer *pStopWatch = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iStopWatchTimer ) );
+						auto *pStopWatch = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iStopWatchTimer ) );
 
 						if ( ObjectiveResource()->GetTimerToShowInHUD() == entindex()  )
 						{
@@ -1140,12 +1140,12 @@ void CTeamRoundTimer::SetTimeRemaining( int iTimerSeconds )
 	// make sure we don't go over our max length
 	iTimerSeconds = m_nTimerMaxLength > 0 ? MIN( iTimerSeconds, m_nTimerMaxLength ) : iTimerSeconds;
 
-	float flTimerSeconds = (float)iTimerSeconds;
+	auto flTimerSeconds = (float)iTimerSeconds;
 	if ( TeamplayRoundBasedRules()->IsInTournamentMode() && TeamplayRoundBasedRules()->IsInStopWatch() && ObjectiveResource() && !IsStopWatchTimer() && !TeamplayRoundBasedRules()->InSetup() )
 	{
 		// make sure we don't go over our stop watch timer
 		int iStopWatchTimer = ObjectiveResource()->GetStopWatchTimer();
-		CTeamRoundTimer *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
+		auto *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
 		if ( pStopWatch && !pStopWatch->IsWatchingTimeStamps() && TeamplayRoundBasedRules()->StopWatchShouldBeTimedWin() )
 		{
 			float flStopWatchRemainingTime = pStopWatch->GetTimeRemaining();
@@ -1246,11 +1246,11 @@ void CTeamRoundTimer::AddTimerSeconds( int iSecondsToAdd, int iTeamResponsible /
 		}
 	}
 
-	float flSecondsToAdd = (float)iSecondsToAdd;
+	auto flSecondsToAdd = (float)iSecondsToAdd;
 	if ( TeamplayRoundBasedRules()->IsInTournamentMode() && TeamplayRoundBasedRules()->IsInStopWatch() && ObjectiveResource() && !IsStopWatchTimer() && !TeamplayRoundBasedRules()->InSetup() )
 	{
 		int iStopWatchTimer = ObjectiveResource()->GetStopWatchTimer();
-		CTeamRoundTimer *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
+		auto *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
 		if ( pStopWatch && !pStopWatch->IsWatchingTimeStamps() && TeamplayRoundBasedRules()->StopWatchShouldBeTimedWin() )
 		{
 			float flStopWatchRemainingTime = pStopWatch->GetTimeRemaining();
@@ -1521,7 +1521,7 @@ void CTeamRoundTimer::SetActiveTimer( CTeamRoundTimer *pNewlyActive )
 		if ( pEntity == pNewlyActive )
 			continue;
 
-		CTeamRoundTimer *pTimer = assert_cast< CTeamRoundTimer* >( pEntity );
+		auto *pTimer = assert_cast< CTeamRoundTimer* >( pEntity );
 		if ( !pTimer->IsDisabled() && pTimer->ShowInHud() )
 		{
 			if ( pChosenTimer )

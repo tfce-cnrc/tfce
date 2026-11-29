@@ -127,7 +127,7 @@ void CTFArenaTeamMenu::ShowPanel( bool bShow )
 		{
 			SetVisible( false );
 
-			CHudNotificationPanel *pNotifyPanel = GET_HUDELEMENT( CHudNotificationPanel );
+			auto *pNotifyPanel = GET_HUDELEMENT( CHudNotificationPanel );
 			if ( pNotifyPanel )
 			{
 				pNotifyPanel->SetupNotifyCustom( "#TF_CantChangeTeamNow", "ico_notify_flag_moving", C_TFPlayer::GetLocalTFPlayer()->GetTeamNumber() );

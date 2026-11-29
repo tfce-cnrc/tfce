@@ -276,7 +276,7 @@ void C_PointCommentaryNode::OnDataChanged( DataUpdateType_t updateType )
 		// Get the duration so we know when it finishes
 		float flDuration = enginesound->GetSoundDuration( STRING( CSoundEnvelopeController::GetController().SoundGetName( m_sndCommentary ) ) ) ;
 
-		CHudCloseCaption *pHudCloseCaption = (CHudCloseCaption *)GET_HUDELEMENT( CHudCloseCaption );
+		auto *pHudCloseCaption = (CHudCloseCaption *)GET_HUDELEMENT( CHudCloseCaption );
 		if ( pHudCloseCaption )
 		{
 			// This is where we play the commentary close caption (and lock the other captions out).
@@ -295,14 +295,14 @@ void C_PointCommentaryNode::OnDataChanged( DataUpdateType_t updateType )
 		}
 
 		// Tell the HUD element
-		CHudCommentary *pHudCommentary = (CHudCommentary *)GET_HUDELEMENT( CHudCommentary );
+		auto *pHudCommentary = (CHudCommentary *)GET_HUDELEMENT( CHudCommentary );
 		pHudCommentary->StartCommentary( this, m_iszSpeakers, m_iNodeNumber, m_iNodeNumberMax, m_flStartTime, m_flStartTime + flDuration );
 	}
 	else if ( m_bWasActive )
 	{
 		StopLoopingSounds();
 
- 		CHudCommentary *pHudCommentary = (CHudCommentary *)GET_HUDELEMENT( CHudCommentary );
+ 		auto *pHudCommentary = (CHudCommentary *)GET_HUDELEMENT( CHudCommentary );
 		if ( pHudCommentary->IsTheActiveNode(this) )
 		{
 			pHudCommentary->StopCommentary();
@@ -401,7 +401,7 @@ void CHudCommentary::Paint()
 			m_bHiding = true;
 			g_pClientMode->GetViewportAnimationController()->StartAnimationSequence( "HideCommentary" );
 
-			CHudCloseCaption *pHudCloseCaption = (CHudCloseCaption *)GET_HUDELEMENT( CHudCloseCaption );
+			auto *pHudCloseCaption = (CHudCloseCaption *)GET_HUDELEMENT( CHudCloseCaption );
 			if ( pHudCloseCaption )
 			{
 				pHudCloseCaption->Reset();

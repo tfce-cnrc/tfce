@@ -269,7 +269,7 @@ void Soundscape_Update( audioparams_t &audio )
 
 void C_SoundscapeSystem::AddSoundScapeFile( const char *filename )
 {
-	KeyValues *script = new KeyValues( filename );
+	auto *script = new KeyValues( filename );
 	if ( script->LoadFromFile( filesystem, filename ) )
 	{
 		// parse out all of the top level sections and save their names
@@ -306,7 +306,7 @@ bool C_SoundscapeSystem::Init()
 		mapSoundscapeFilename = VarArgs( "scripts/soundscapes_%s.txt", mapname );
 	}
 
-	KeyValues *manifest = new KeyValues( SOUNDSCAPE_MANIFEST_FILE );
+	auto *manifest = new KeyValues( SOUNDSCAPE_MANIFEST_FILE );
 	if ( filesystem->LoadKeyValues( *manifest, IFileSystem::TYPE_SOUNDSCAPE, SOUNDSCAPE_MANIFEST_FILE, "GAME" ) )
 	{
 		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != nullptr; sub = sub->GetNextKey() )
@@ -718,7 +718,7 @@ void C_SoundscapeSystem::ProcessDSPVolume( KeyValues *pKey, subsoundscapeparams_
 void C_SoundscapeSystem::ProcessPlayLooping( KeyValues *pAmbient, const subsoundscapeparams_t &params )
 {
 	float volume = 0;
-	soundlevel_t soundlevel = ATTN_TO_SNDLVL(ATTN_NORM);
+	auto soundlevel = ATTN_TO_SNDLVL(ATTN_NORM);
 	const char *pSoundName = nullptr;
 	int pitch = PITCH_NORM;
 	int positionIndex = -1;

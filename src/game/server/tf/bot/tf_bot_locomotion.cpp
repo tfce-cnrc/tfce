@@ -66,7 +66,7 @@ float CTFBotLocomotion::GetDeathDropHeight( void ) const
 // Get maximum running speed
 float CTFBotLocomotion::GetRunSpeed( void ) const
 {
-	CTFBot *me = (CTFBot *)GetBot()->GetEntity();
+	auto *me = (CTFBot *)GetBot()->GetEntity();
 	return me->GetPlayerClass()->GetMaxSpeed();
 }
 
@@ -75,8 +75,8 @@ float CTFBotLocomotion::GetRunSpeed( void ) const
 // Return true if given area can be used for navigation
 bool CTFBotLocomotion::IsAreaTraversable( const CNavArea *baseArea ) const
 {
-	CTFBot *me = (CTFBot *)GetBot()->GetEntity();
-	CTFNavArea *area = (CTFNavArea *)baseArea;
+	auto *me = (CTFBot *)GetBot()->GetEntity();
+	auto *area = (CTFNavArea *)baseArea;
 
 	if ( area->IsBlocked( me->GetTeamNumber() ) )
 	{

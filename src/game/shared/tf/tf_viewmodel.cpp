@@ -148,7 +148,7 @@ void CTFViewModel::CalcViewModelView( CBasePlayer *owner, const Vector& eyePosit
 
 	vecNewAngles += vecLoweredAngles;
 
-	CTFWeaponBase *pWeapon = assert_cast< CTFWeaponBase* >( GetWeapon() );
+	auto *pWeapon = assert_cast< CTFWeaponBase* >( GetWeapon() );
 	if ( pWeapon )
 	{
 		bool bInspecting = pWeapon && pWeapon->GetInspectStage() != CTFWeaponBase::INSPECT_INVALID;
@@ -295,7 +295,7 @@ bool CTFViewModel::OnPostInternalDrawModel( ClientModelRenderInfo_t *pInfo )
 	if ( !BaseClass::OnPostInternalDrawModel( pInfo ) )
 		return false;
 
-	CTFWeaponBase *pWeapon = ( CTFWeaponBase * )GetOwningWeapon();
+	auto *pWeapon = ( CTFWeaponBase * )GetOwningWeapon();
 
 	if ( pWeapon && !pWeapon->WantsToOverrideViewmodelAttachments() )
 	{
@@ -314,14 +314,14 @@ void CTFViewModel::StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quatern
 {
 	BaseClass::StandardBlendingRules( hdr, pos, q, currentTime, boneMask );
 
-	CTFWeaponBase *pWeapon = ( CTFWeaponBase * )GetOwningWeapon();
+	auto *pWeapon = ( CTFWeaponBase * )GetOwningWeapon();
 
 	if ( !pWeapon ) 
 		return;
 
 	if ( pWeapon->GetWeaponID() == TF_WEAPON_MINIGUN )
 	{
-		CTFMinigun *pMinigun = ( CTFMinigun * )pWeapon;
+		auto *pMinigun = ( CTFMinigun * )pWeapon;
 
 		int iBarrelBone = Studio_BoneIndexByName( hdr, "v_minigun_barrel" );
 
@@ -347,7 +347,7 @@ void CTFViewModel::StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quatern
 //-----------------------------------------------------------------------------
 void CTFViewModel::ProcessMuzzleFlashEvent()
 {
-	CTFWeaponBase *pWeapon = ( CTFWeaponBase * )GetOwningWeapon();
+	auto *pWeapon = ( CTFWeaponBase * )GetOwningWeapon();
 
 	if ( !pWeapon || C_BasePlayer::ShouldDrawLocalPlayer() ) 
 		return;
@@ -363,7 +363,7 @@ int CTFViewModel::GetSkin()
 {
 	int nSkin = BaseClass::GetSkin();
 
-	CTFWeaponBase *pWeapon = ( CTFWeaponBase * )GetOwningWeapon();
+	auto *pWeapon = ( CTFWeaponBase * )GetOwningWeapon();
 
 	if ( !pWeapon ) 
 		return nSkin;
@@ -405,7 +405,7 @@ int CTFViewModel::GetSkin()
 //-----------------------------------------------------------------------------
 const char* CTFViewModel::ModifyEventParticles( const char* token )
 {
-	CTFWeaponBase *pWeapon = (CTFWeaponBase*) GetOwningWeapon();
+	auto *pWeapon = (CTFWeaponBase*) GetOwningWeapon();
 	if ( pWeapon )
 	{
 		return pWeapon->ModifyEventParticles( token );
@@ -458,7 +458,7 @@ void CViewModelInvisProxy::OnBind( C_BaseEntity *pEnt )
 			pEntParent = pEnt;
 		}
 
-		CTFViewModel *pVM = dynamic_cast<CTFViewModel *>( pEntParent );
+		auto *pVM = dynamic_cast<CTFViewModel *>( pEntParent );
 
 		if ( pVM )
 		{
@@ -492,7 +492,7 @@ void CViewModelInvisProxy::OnBind( C_BaseEntity *pEnt )
 		}
 
 		// Also exaggerate the effect if we're using motion cloak and our well has run dry.
-		CTFWeaponInvis *pWpn = (CTFWeaponInvis *) pPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
+		auto *pWpn = (CTFWeaponInvis *) pPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
 		if ( pWpn && pWpn->HasMotionCloak() && (pPlayer->m_Shared.GetSpyCloakMeter() <= 0.f ) )
 		{
 			flWeaponInvis = 0.3f;
@@ -539,7 +539,7 @@ void CInvisProxy::OnBind( C_BaseEntity *pC_BaseEntity )
 	{
 		CBaseEntity *pEntParent = pMoveParent ? pMoveParent : pEnt;
 
-		CTFViewModel *pVM = dynamic_cast<CTFViewModel *>( pEntParent );
+		auto *pVM = dynamic_cast<CTFViewModel *>( pEntParent );
 		if ( pVM )
 		{
 			pPlayer = ToTFPlayer( pVM->GetOwner() );
@@ -554,7 +554,7 @@ void CInvisProxy::OnBind( C_BaseEntity *pC_BaseEntity )
 		}
 		else
 		{
-			IHasOwner *pOwnerInterface = dynamic_cast<IHasOwner*>( pEnt );
+			auto *pOwnerInterface = dynamic_cast<IHasOwner*>( pEnt );
 			if ( pOwnerInterface )
 			{
 				pPlayer = ToTFPlayer( pOwnerInterface->GetOwnerViaInterface() );
@@ -564,7 +564,7 @@ void CInvisProxy::OnBind( C_BaseEntity *pC_BaseEntity )
 	
 	if ( !pPlayer )
 	{
-		C_TFRagdoll *pRagdoll = dynamic_cast<C_TFRagdoll*>( pEnt );
+		auto *pRagdoll = dynamic_cast<C_TFRagdoll*>( pEnt );
 		if ( !pRagdoll || !pRagdoll->IsCloaked() )
 		{
 			m_pPercentInvisible->SetFloatValue( 0.0f );
@@ -591,7 +591,7 @@ void CInvisProxy::OnBind( C_BaseEntity *pC_BaseEntity )
 		}
 
 		// Also exaggerate the effect if we're using motion cloak and our well has run dry.
-		CTFWeaponInvis *pWpn = (CTFWeaponInvis *) pPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
+		auto *pWpn = (CTFWeaponInvis *) pPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
 		if ( pWpn && pWpn->HasMotionCloak() && (pPlayer->m_Shared.GetSpyCloakMeter() <= 0.f ) )
 		{
 			flWeaponInvis = 0.3f;

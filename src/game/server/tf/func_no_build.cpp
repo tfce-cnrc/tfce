@@ -156,7 +156,7 @@ void CFuncNoBuild::SetActive( bool bActive )
 		// destroy any objects touching when activated
 		for ( int i = 0; i < IBaseObjectAutoList::AutoList().Count(); ++i )
 		{
-			CBaseObject *pObj = static_cast<CBaseObject*>( IBaseObjectAutoList::AutoList()[ i ] );
+			auto *pObj = static_cast<CBaseObject*>( IBaseObjectAutoList::AutoList()[ i ] );
 			if ( !nDenyTeam || ( nDenyTeam == pObj->GetTeamNumber() ) )
 			{
 				if ( !pObj->IsMapPlaced() && ( PointIsWithin( pObj->GetBuildOrigin() ) || PointIsWithin( pObj->GetBuildCenterOfMass() ) ) )
@@ -216,7 +216,7 @@ bool PointInNoBuild( const Vector &vecBuildOrigin, const CBaseObject* pObj )
 
 	for ( int i = 0; i < IFuncNoBuildAutoList::AutoList().Count(); ++i )
 	{
-		CFuncNoBuild *pNoBuild = static_cast< CFuncNoBuild* >( IFuncNoBuildAutoList::AutoList()[i] );
+		auto *pNoBuild = static_cast< CFuncNoBuild* >( IFuncNoBuildAutoList::AutoList()[i] );
 
 		// Are we within this no build?
 		if ( pNoBuild->GetActive()

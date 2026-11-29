@@ -454,7 +454,7 @@ void CSplashParticle::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
 	float timeDelta = pIterator->GetTimeDelta();
 
-	SimpleParticle *pParticle = (SimpleParticle*)pIterator->GetFirst();
+	auto *pParticle = (SimpleParticle*)pIterator->GetFirst();
 	
 	while ( pParticle )
 	{

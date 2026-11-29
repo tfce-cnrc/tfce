@@ -136,7 +136,7 @@ static const char* GetArrowEntityName( ProjectileType_t projectileType )
 CTFProjectile_Arrow *CTFProjectile_Arrow::Create( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner, CBaseEntity *pScorer )
 {
 	const char* pszArrowEntityName = GetArrowEntityName( projectileType );
-	CTFProjectile_Arrow *pArrow = static_cast<CTFProjectile_Arrow*>( CBaseEntity::Create( pszArrowEntityName, vecOrigin, vecAngles, pOwner ) );
+	auto *pArrow = static_cast<CTFProjectile_Arrow*>( CBaseEntity::Create( pszArrowEntityName, vecOrigin, vecAngles, pOwner ) );
 	if ( pArrow )
 	{
 		pArrow->InitArrow( vecAngles, fSpeed, fGravity, projectileType, pOwner, pScorer );
@@ -421,7 +421,7 @@ bool CTFProjectile_Arrow::StrikeTarget( mstudiobbox_t *pBox, CBaseEntity *pOther
 	if ( pTFPlayerOther && ( pTFPlayerOther != GetOwnerEntity() ) && pTFPlayerOther->m_Shared.IsInvulnerable() && ( !InSameTeam( pTFPlayerOther ) || CanCollideWithTeammates() ) )
 		return false;
 
-	CBaseAnimating *pOtherAnim = dynamic_cast< CBaseAnimating* >(pOther);
+	auto *pOtherAnim = dynamic_cast< CBaseAnimating* >(pOther);
 	if ( !pOtherAnim )
 		return false;
 
@@ -477,7 +477,7 @@ bool CTFProjectile_Arrow::StrikeTarget( mstudiobbox_t *pBox, CBaseEntity *pOther
 
 		if ( !InSameTeam( pOther ) )
 		{
-			IScorer *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
+			auto *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
 			if ( pScorerInterface )
 			{
 				pAttacker = pScorerInterface->GetScorer();
@@ -573,7 +573,7 @@ bool CTFProjectile_Arrow::StrikeTarget( mstudiobbox_t *pBox, CBaseEntity *pOther
 //-----------------------------------------------------------------------------
 void CTFProjectile_Arrow::OnArrowImpact( mstudiobbox_t *pBox, CBaseEntity *pOther, CBaseEntity *pAttacker )
 {
-	CBaseAnimating *pOtherAnim = dynamic_cast< CBaseAnimating* >(pOther);
+	auto *pOtherAnim = dynamic_cast< CBaseAnimating* >(pOther);
 	if ( !pOtherAnim )
 		return;
 
@@ -590,7 +590,7 @@ void CTFProjectile_Arrow::OnArrowImpact( mstudiobbox_t *pBox, CBaseEntity *pOthe
 	// Did we kill the target?
 	if ( !pOther->IsAlive() && pOther->IsPlayer() )
 	{
-		CTFPlayer *pTFPlayerOther = dynamic_cast<CTFPlayer*>(pOther);
+		auto *pTFPlayerOther = dynamic_cast<CTFPlayer*>(pOther);
 		if ( pTFPlayerOther && pTFPlayerOther->m_hRagdoll )
 		{
 			VectorNormalize( vecVelocity );
@@ -668,7 +668,7 @@ void CTFProjectile_Arrow::BuildingHealingArrow( CBaseEntity *pOther )
 	if ( iArrowHealAmount == 0 )
 		return;
 
-	CBaseObject *pBuilding = dynamic_cast< CBaseObject * >( pOther );
+	auto *pBuilding = dynamic_cast< CBaseObject * >( pOther );
 	if ( !pBuilding || pBuilding->HasSapper() || pBuilding->IsPlasmaDisabled() || pBuilding->IsBuilding() || pBuilding->IsPlacing() )
 		return;
 
@@ -729,13 +729,13 @@ void CTFProjectile_Arrow::ArrowTouch( CBaseEntity *pOther )
 		return;
 
 	bool bShield = pOther->IsCombatItem() && !InSameTeam( pOther );
-	CTFPumpkinBomb *pPumpkinBomb = dynamic_cast< CTFPumpkinBomb * >( pOther );
+	auto *pPumpkinBomb = dynamic_cast< CTFPumpkinBomb * >( pOther );
 
 	if ( pOther->IsSolidFlagSet( FSOLID_TRIGGER | FSOLID_VOLUME_CONTENTS ) && !pPumpkinBomb && !bShield )
 		return;
 
 	// test against combat characters, which include players, engineer buildings, and NPCs
-	CBaseCombatCharacter *pOtherCombatCharacter = dynamic_cast< CBaseCombatCharacter * >( pOther );
+	auto *pOtherCombatCharacter = dynamic_cast< CBaseCombatCharacter * >( pOther );
 
 	if ( !pOtherCombatCharacter )
 	{
@@ -747,8 +747,8 @@ void CTFProjectile_Arrow::ArrowTouch( CBaseEntity *pOther )
 		}
 	}
 
-	CTFMerasmusTrickOrTreatProp *pMerasmusProp = dynamic_cast< CTFMerasmusTrickOrTreatProp* >( pOther );
-	CTFRobotDestruction_Robot *pRobot = dynamic_cast< CTFRobotDestruction_Robot* >( pOther );
+	auto *pMerasmusProp = dynamic_cast< CTFMerasmusTrickOrTreatProp* >( pOther );
+	auto *pRobot = dynamic_cast< CTFRobotDestruction_Robot* >( pOther );
 	if ( pOther->IsWorld() || ( !pOtherCombatCharacter && !pPumpkinBomb && !pMerasmusProp && !bShield && !pRobot ) )
 	{
 		// Check to see if we struck the skybox.
@@ -757,7 +757,7 @@ void CTFProjectile_Arrow::ArrowTouch( CBaseEntity *pOther )
 		return;
 	}
 
-	CBaseAnimating *pAnimOther = dynamic_cast<CBaseAnimating*>(pOther);
+	auto *pAnimOther = dynamic_cast<CBaseAnimating*>(pOther);
 	CStudioHdr *pStudioHdr = nullptr;
 	mstudiohitboxset_t *set = nullptr;
 	if ( pAnimOther )
@@ -1096,7 +1096,7 @@ void CTFProjectile_Arrow::RemoveTrail( void )
 		{
 			float fAlpha = 128 * m_flTrailLife;
 
-			CSpriteTrail *pTempTrail = dynamic_cast< CSpriteTrail*>( m_pTrail.Get() );
+			auto *pTempTrail = dynamic_cast< CSpriteTrail*>( m_pTrail.Get() );
 
 			if ( pTempTrail )
 			{
@@ -1270,7 +1270,7 @@ void CTFProjectile_HealingBolt::ImpactTeamPlayer( CTFPlayer *pOther )
 	}
 
 	// Add ubercharge based on amount healed
-	CWeaponMedigun *pMedigun = static_cast<CWeaponMedigun *>( pOwner->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
+	auto *pMedigun = static_cast<CWeaponMedigun *>( pOwner->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
 	if ( pMedigun )
 	{
 		float flTimeSinceDamage = gpGlobals->curtime - pOther->GetLastDamageReceivedTime();

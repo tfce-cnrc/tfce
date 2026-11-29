@@ -179,7 +179,7 @@ double CTFAutobalance::GetTeamAutoBalanceScore( int nTeam ) const
 {
 	int nTotalScore = 0;
 	int nTeamScore = 0;
-	CTFPlayerResource *pTFPlayerResource = dynamic_cast<CTFPlayerResource *>( g_pPlayerResource );
+	auto *pTFPlayerResource = dynamic_cast<CTFPlayerResource *>( g_pPlayerResource );
 	CTeam *pTeam = GetGlobalTeam( nTeam );
 	if ( pTFPlayerResource && pTeam )
 	{
@@ -212,7 +212,7 @@ double CTFAutobalance::GetPlayerAutoBalanceScore( CTFPlayer *pTFPlayer ) const
 
 	int nPlayerScore = 0;
 	int nTotalScore = 0;
-	CTFPlayerResource *pTFPlayerResource = dynamic_cast<CTFPlayerResource *>( g_pPlayerResource );
+	auto *pTFPlayerResource = dynamic_cast<CTFPlayerResource *>( g_pPlayerResource );
 	if ( pTFPlayerResource )
 	{
 		// Tally up total score across everyone and find the particular player's score

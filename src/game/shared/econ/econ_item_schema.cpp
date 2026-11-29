@@ -1104,7 +1104,7 @@ void CEconItemDefinition::BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector
 		KeyValues *pVisualsKV = pKVItem->FindKey( g_TeamVisualSections[team] );
 		if ( pVisualsKV )
 		{
-			perteamvisuals_t *pVisData = new perteamvisuals_t();
+			auto *pVisData = new perteamvisuals_t();
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 			KeyValues *pKVEntry = pVisualsKV->GetFirstSubKey();
 			while ( pKVEntry )
@@ -1775,7 +1775,7 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		KeyValues *pToolUsageKV = pToolDataKV->FindKey( "usage" );
 
 		// Common-to-all-tools usage capability flags.
-		item_capabilities_t usageCapabilities = (item_capabilities_t)ITEM_CAP_TOOL_DEFAULT;
+		auto usageCapabilities = (item_capabilities_t)ITEM_CAP_TOOL_DEFAULT;
 		KeyValues *pToolUsageCapsKV = pToolDataKV->FindKey( "usage_capabilities" );
 		if ( pToolUsageCapsKV )
 		{
@@ -2429,7 +2429,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 
 CItemSelectionCriteria *CEconItemSchema::CreateItemCriteria( const char *pszContext, KeyValues *pItemCriteriaKV, CUtlVector<CUtlString> *pVecErrors /*= NULL*/ )
 {
-	CItemSelectionCriteria *pCriteria = new CItemSelectionCriteria;
+	auto *pCriteria = new CItemSelectionCriteria;
 	if ( pCriteria->BInitFromKV( pItemCriteriaKV ) )
 	{
 		return pCriteria;

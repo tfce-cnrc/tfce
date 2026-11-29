@@ -18,7 +18,7 @@ CHeadlessHatmanBody::CHeadlessHatmanBody( INextBot *bot ) : IBody( bot )
 //-------------------------------------------------------------------------------------------
 bool CHeadlessHatmanBody::StartActivity( Activity act, unsigned int flags )
 {
-	CBaseCombatCharacter *me = (CBaseCombatCharacter *)GetBot()->GetEntity();
+	auto *me = (CBaseCombatCharacter *)GetBot()->GetEntity();
 
 	int animSequence = ::SelectWeightedSequence( me->GetModelPtr(), act, me->GetSequence() );
 
@@ -40,7 +40,7 @@ bool CHeadlessHatmanBody::StartActivity( Activity act, unsigned int flags )
 //-------------------------------------------------------------------------------------------
 void CHeadlessHatmanBody::Update( void )
 {
-	CBaseCombatCharacter *me = (CBaseCombatCharacter *)GetBot()->GetEntity();
+	auto *me = (CBaseCombatCharacter *)GetBot()->GetEntity();
 
 	if ( m_moveXPoseParameter < 0 )
 	{

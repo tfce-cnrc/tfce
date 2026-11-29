@@ -142,7 +142,7 @@ void CModelPanel::ParseModelInfo( KeyValues *inResourceData )
 		}
 		else if ( !Q_stricmp( pData->GetName(), "attached_model" ) )
 		{
-			CModelPanelAttachedModelInfo *pAttachedModelInfo = new CModelPanelAttachedModelInfo;
+			auto *pAttachedModelInfo = new CModelPanelAttachedModelInfo;
 
 			if ( pAttachedModelInfo )
 			{
@@ -165,7 +165,7 @@ void CModelPanel::OnAddAnimation( KeyValues *pData )
 	if ( !pData )
 		return;
 
-	CModelPanelModelAnimation *pAnimation = new CModelPanelModelAnimation;
+	auto *pAnimation = new CModelPanelModelAnimation;
 
 	if ( pAnimation )
 	{
@@ -245,7 +245,7 @@ void CModelPanel::SwapModel( const char *pszName, const char *pszAttached )
 
 	if ( pszAttached )
 	{
-		CModelPanelAttachedModelInfo *pAttachedModelInfo = new CModelPanelAttachedModelInfo;
+		auto *pAttachedModelInfo = new CModelPanelAttachedModelInfo;
 		if ( pAttachedModelInfo )
 		{
 			len = Q_strlen( pszAttached ) + 1;
@@ -286,7 +286,7 @@ void CModelPanel::SetupVCD( void )
 
 	DeleteVCDData();
 
-	C_SceneEntity *pEnt = new class C_SceneEntity;
+	auto *pEnt = new class C_SceneEntity;
 
 	if ( !pEnt )
 		return;
@@ -353,7 +353,7 @@ const char *CModelPanel::GetModelName( void )
 		if ( m_pModelInfo->m_pszModelName_HWM && ( Q_strlen( m_pModelInfo->m_pszModelName_HWM  ) > 0 ) )
 		{
 			// does the file exist
-			model_t *pModel = (model_t *)engine->LoadModel( m_pModelInfo->m_pszModelName_HWM );
+			auto *pModel = (model_t *)engine->LoadModel( m_pModelInfo->m_pszModelName_HWM );
 			if ( pModel )
 			{
 				return m_pModelInfo->m_pszModelName_HWM;
@@ -399,7 +399,7 @@ void CModelPanel::SetupModel( void )
 		return;
 
 	// create the new model
-	CModelPanelModel *pEnt = new CModelPanelModel;
+	auto *pEnt = new CModelPanelModel;
 
 	if ( !pEnt )
 		return;
@@ -434,7 +434,7 @@ void CModelPanel::SetupModel( void )
 		int sequence = ACT_INVALID;
 		if ( pAnim->m_pszActivity && pAnim->m_pszActivity[0] )
 		{
-			Activity activity = (Activity)ActivityList_IndexForName( pAnim->m_pszActivity );
+			auto activity = (Activity)ActivityList_IndexForName( pAnim->m_pszActivity );
 			sequence = pEnt->SelectWeightedSequence( activity );
 		}
 		else if ( pAnim->m_pszSequence && pAnim->m_pszSequence[0] )
@@ -465,7 +465,7 @@ void CModelPanel::SetupModel( void )
 	for ( int i = 0 ; i < m_pModelInfo->m_AttachedModelsInfo.Count() ; i++ )
 	{
 		CModelPanelAttachedModelInfo *pInfo = m_pModelInfo->m_AttachedModelsInfo[i];
-		C_BaseAnimating *pTemp = new C_BaseAnimating;
+		auto *pTemp = new C_BaseAnimating;
 
 		if ( pTemp )
 		{
@@ -777,7 +777,7 @@ void CModelPanel::OnSetAnimation( KeyValues *data )
 					pszActivity = m_pModelInfo->m_Animations[iIndex]->m_pszActivity;
 				}
 
-				Activity activity = (Activity)ActivityList_IndexForName( pszActivity );
+				auto activity = (Activity)ActivityList_IndexForName( pszActivity );
 				int sequence = m_hModel->SelectWeightedSequence( activity );
 				if ( sequence != ACT_INVALID )
 				{
@@ -832,8 +832,8 @@ void CModelPanel::CalculateFrameDistanceInternal( const model_t *pModel )
 
 	int w, h;
 	GetSize( w, h );
-	float flW = (float)w;
-	float flH = (float)h;
+	auto flW = (float)w;
+	auto flH = (float)h;
 
 	float flFOVx = DEG2RAD( m_nFOV * 0.5f );
 	float flFOVy = CalcFovY( ( m_nFOV * 0.5f ), flW/flH );

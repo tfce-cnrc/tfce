@@ -495,7 +495,7 @@ public:
 	void AddSliderToLayout( int nId, Slider *pSlider, const char *pLabelText,
 							float flMinValue, float flMaxValue, float &flOut )
 	{
-		SliderInfo_t *pNewSliderInfo = new SliderInfo_t;
+		auto *pNewSliderInfo = new SliderInfo_t;
 
 		pNewSliderInfo->m_nId = nId;
 		pNewSliderInfo->m_pSlider = pSlider;
@@ -629,7 +629,7 @@ public:
 
 	Label *NewLabel( const char *pText )
 	{
-		Label *pLabel = new Label( this, "Label", pText );
+		auto *pLabel = new Label( this, "Label", pText );
 		pLabel->SetTall( YRES( 9 ) );
 		pLabel->SetPos( -1, 0 );	// Use default x and accumulated y
 
@@ -643,7 +643,7 @@ public:
 
 	CExButton *NewSetDefaultButton( int nSliderInfoId )
 	{
-		CExButton *pButton = new CExButton( this, "DefaultButton", "#Replay_SetDefaultSetting" );
+		auto *pButton = new CExButton( this, "DefaultButton", "#Replay_SetDefaultSetting" );
 		pButton->SetTall( YRES( 11 ) );
 		pButton->SetPos( XRES( 30 ), -1 );	// Set y to -1 so it will stay on the same line
 		pButton->SetContentAlignment( Label::a_center );
@@ -662,7 +662,7 @@ public:
 protected:
 	MESSAGE_FUNC_PARAMS( OnSliderMoved, "SliderMoved", pParams )
 	{
-		Panel *pSlider = (Panel *)pParams->GetPtr( "panel" );
+		auto *pSlider = (Panel *)pParams->GetPtr( "panel" );
 		float flPercent = pParams->GetInt( "position" ) / SLIDER_RANGE_MAX;
 
 		FOR_EACH_LL( m_lstSliderInfos, it )
@@ -1320,7 +1320,7 @@ void CReplayPerformanceEditorPanel::ApplySchemeSettings( IScheme *pScheme )
 	};
 	for ( int i = 0; i < NUM_CTRLBUTTONS; ++i )
 	{
-		CExImageButton *pCurButton = dynamic_cast< CExImageButton * >( FindChildByName( s_pControlButtonNames[ i ] ) );	Assert( pCurButton );
+		auto *pCurButton = dynamic_cast< CExImageButton * >( FindChildByName( s_pControlButtonNames[ i ] ) );	Assert( pCurButton );
 		if ( !pCurButton )
 			continue;
 
@@ -1413,7 +1413,7 @@ void CReplayPerformanceEditorPanel::HandleMouseWheel( int nDelta )
 		flFov = clamp( flFov - nDelta * replay_editor_fov_mousewheel_multiplier.GetFloat(), FREE_CAM_FOV_MIN, FREE_CAM_FOV_MAX );
 
 		// Update FOV slider in free camera settings
-		CCameraOptionsPanel_Free *pFreeCamOptions = static_cast< CCameraOptionsPanel_Free * >( m_pCameraOptionsPanels[ CAM_FREE ] );
+		auto *pFreeCamOptions = static_cast< CCameraOptionsPanel_Free * >( m_pCameraOptionsPanels[ CAM_FREE ] );
 		pFreeCamOptions->m_pFovSlider->SetValue( flFov - FREE_CAM_FOV_MIN, false );
 	}
 }
@@ -1586,7 +1586,7 @@ void CReplayPerformanceEditorPanel::OnTick()
 
 	// Update player cells
 	bool bLayoutPlayerCells = true;	// TODO: only layout when necessary
-	C_ReplayGame_PlayerResource_t *pGamePlayerResource = dynamic_cast< C_ReplayGame_PlayerResource_t * >( g_PR );
+	auto *pGamePlayerResource = dynamic_cast< C_ReplayGame_PlayerResource_t * >( g_PR );
 	for ( int iPlayer = 1; iPlayer <= MAX_PLAYERS; ++iPlayer )
 	{
 		IGameResources *pGR = GameResources();
@@ -1813,7 +1813,7 @@ void CReplayPerformanceEditorPanel::UpdateCameraSelectionPosition( CameraMode_t 
 
 void CReplayPerformanceEditorPanel::UpdateFreeCamSettings( const SetViewParams_t &params )
 {
-	CCameraOptionsPanel_Free *pSettingsPanel = dynamic_cast< CCameraOptionsPanel_Free * >( m_pCameraOptionsPanels[ CAM_FREE ] );
+	auto *pSettingsPanel = dynamic_cast< CCameraOptionsPanel_Free * >( m_pCameraOptionsPanels[ CAM_FREE ] );
 	if ( !pSettingsPanel )
 		return;
 
@@ -1825,7 +1825,7 @@ void CReplayPerformanceEditorPanel::UpdateFreeCamSettings( const SetViewParams_t
 
 void CReplayPerformanceEditorPanel::UpdateTimeScale( float flScale )
 {
-	CTimeScaleOptionsPanel *pSettingsPanel = dynamic_cast< CTimeScaleOptionsPanel * >( m_pCameraOptionsPanels[ COMPONENT_TIMESCALE ] );
+	auto *pSettingsPanel = dynamic_cast< CTimeScaleOptionsPanel * >( m_pCameraOptionsPanels[ COMPONENT_TIMESCALE ] );
 	if ( !pSettingsPanel )
 		return;
 
@@ -2141,7 +2141,7 @@ void CReplayPerformanceEditorPanel::SaveAs( const wchar_t *pTitle )
 	if ( !bShouldSave )
 		return;
 
-	CReplayPerformanceEditorPanel *pThis = (CReplayPerformanceEditorPanel *)pContext;
+	auto *pThis = (CReplayPerformanceEditorPanel *)pContext;
 	pThis->SaveAs( pTitle );
 
 	surface()->PlaySound( "replay\\saved_take.wav" );
@@ -2159,7 +2159,7 @@ void CReplayPerformanceEditorPanel::ShowRewindConfirmMessage()
 	{
 		if ( pContext )
 		{
-			CReplayPerformanceEditorPanel *pEditor = (CReplayPerformanceEditorPanel *)pContext;
+			auto *pEditor = (CReplayPerformanceEditorPanel *)pContext;
 			pEditor->OnCommand( "goto_back" );
 		}
 	}
@@ -2435,7 +2435,7 @@ void CReplayPerformanceEditorPanel::OnConfirmDestroyChanges( bool bConfirmed, vo
 	AssertMsg( pContext, "Should have a context!  Fix me!" );
 	if ( pContext && bConfirmed )
 	{
-		CReplayPerformanceEditorPanel *pEditorPanel = (CReplayPerformanceEditorPanel *)pContext;
+		auto *pEditorPanel = (CReplayPerformanceEditorPanel *)pContext;
 		if ( bConfirmed )
 		{
 			CReplay *pReplay = pEditorPanel->GetReplay();
@@ -2460,7 +2460,7 @@ void CReplayPerformanceEditorPanel::OnConfirmDestroyChanges( bool bConfirmed, vo
 
 /*static*/ void CReplayPerformanceEditorPanel::OnConfirmDiscard( bool bConfirmed, void *pContext )
 {
-	CReplayPerformanceEditorPanel *pEditor = (CReplayPerformanceEditorPanel *)pContext;
+	auto *pEditor = (CReplayPerformanceEditorPanel *)pContext;
 	if ( bConfirmed )
 	{
 		pEditor->Exit();
@@ -2476,7 +2476,7 @@ void CReplayPerformanceEditorPanel::OnConfirmDestroyChanges( bool bConfirmed, vo
 
 /*static*/ void CReplayPerformanceEditorPanel::OnConfirmExit( bool bConfirmed, void *pContext )
 {
-	CReplayPerformanceEditorPanel *pEditor = (CReplayPerformanceEditorPanel *)pContext;
+	auto *pEditor = (CReplayPerformanceEditorPanel *)pContext;
 	if ( bConfirmed )
 	{
 		pEditor->Exit();

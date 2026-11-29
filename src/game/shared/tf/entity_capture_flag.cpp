@@ -78,7 +78,7 @@ enum
 
 static void RecvProxy_IsDisabled( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CCaptureFlag *pFlag = (CCaptureFlag *) pStruct;
+	auto *pFlag = (CCaptureFlag *) pStruct;
 	bool bIsDisabled = ( pData->m_Value.m_Int > 0 );
 
 	if ( pFlag )
@@ -89,7 +89,7 @@ static void RecvProxy_IsDisabled( const CRecvProxyData *pData, void *pStruct, vo
 
 static void RecvProxy_IsVisibleWhenDisabled( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CCaptureFlag *pFlag = (CCaptureFlag *) pStruct;
+	auto *pFlag = (CCaptureFlag *) pStruct;
 	bool bVisible = ( pData->m_Value.m_Int > 0 );
 
 	if ( pFlag )
@@ -100,7 +100,7 @@ static void RecvProxy_IsVisibleWhenDisabled( const CRecvProxyData *pData, void *
 
 static void RecvProxy_FlagStatus( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CCaptureFlag *pFlag = (CCaptureFlag *) pStruct;
+	auto *pFlag = (CCaptureFlag *) pStruct;
 
 	if ( pFlag )
 	{
@@ -680,7 +680,7 @@ void CCaptureFlag::UpdateOnRemove( void )
 #endif
 
 	// This makes the player stop glowing
-	CTFPlayer *pOwnerPlayer = dynamic_cast< CTFPlayer * >( GetOwnerEntity() );
+	auto *pOwnerPlayer = dynamic_cast< CTFPlayer * >( GetOwnerEntity() );
 	if ( pOwnerPlayer )
 	{
 		pOwnerPlayer->SetItem( nullptr );
@@ -808,7 +808,7 @@ void CCaptureFlag::Activate( void )
 //-----------------------------------------------------------------------------
 CCaptureFlag* CCaptureFlag::Create( const Vector& vecOrigin, const char *pszModelName, ETFFlagType type )
 {
-	CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( CBaseEntity::CreateNoSpawn( "item_teamflag", vecOrigin, vec3_angle, nullptr ) );
+	auto *pFlag = static_cast< CCaptureFlag* >( CBaseEntity::CreateNoSpawn( "item_teamflag", vecOrigin, vec3_angle, nullptr ) );
 	pFlag->m_iszModel = MAKE_STRING( pszModelName );
 	pFlag->m_nType = type;
 
@@ -1173,7 +1173,7 @@ void CCaptureFlag::PickUp( CTFPlayer *pPlayer, bool bInvisible )
 
 	if ( TFGameRules()->IsMannVsMachineMode() && pPlayer->IsBot() )
 	{
-		CTFBot *pBot = assert_cast< CTFBot* >( pPlayer );
+		auto *pBot = assert_cast< CTFBot* >( pPlayer );
 
 		if ( pBot->HasAttribute( CTFBot::IGNORE_FLAG ) )
 			return;
@@ -1189,7 +1189,7 @@ void CCaptureFlag::PickUp( CTFPlayer *pPlayer, bool bInvisible )
 
 			// If the player who touched us is on the other team and is already carrying a flag, add our score
 			// onto the flag that they're carrying
-			CCaptureFlag* pOtherFlag = static_cast< CCaptureFlag * >( pPlayer->GetItem() );
+			auto* pOtherFlag = static_cast< CCaptureFlag * >( pPlayer->GetItem() );
 			pOtherFlag->AddPointValue( m_nPointValue );
 			UTIL_Remove( this );
 			return;
@@ -1201,7 +1201,7 @@ void CCaptureFlag::PickUp( CTFPlayer *pPlayer, bool bInvisible )
 		{
 			// If the player who touched us is already carrying a flag, add our score
 			// onto the flag that they're carrying
-			CCaptureFlag* pOtherFlag = static_cast< CCaptureFlag * >( pPlayer->GetItem() );
+			auto* pOtherFlag = static_cast< CCaptureFlag * >( pPlayer->GetItem() );
 			pOtherFlag->AddPointValue( m_nPointValue );
 			UTIL_Remove( this );
 
@@ -1864,7 +1864,7 @@ void CCaptureFlag::Drop( CTFPlayer *pPlayer, bool bVisible,  bool bThrown /*= fa
 	{
 		Vector bombPos = GetAbsOrigin();
 
-		CTFNavArea *bombArea = (CTFNavArea *)TheNavMesh->GetNavArea( bombPos, 99999.9f );
+		auto *bombArea = (CTFNavArea *)TheNavMesh->GetNavArea( bombPos, 99999.9f );
 
 		bool isBombInBadPlace = false;
 
@@ -2731,7 +2731,7 @@ void CCaptureFlag::RemoveFlagTrail( void )
 		{
 			float fAlpha = TF_FLAG_TRAIL_ALPHA * m_flFlagTrailLife;
 
-			CSpriteTrail *pTempTrail = dynamic_cast< CSpriteTrail*>( m_pFlagTrail.Get() );
+			auto *pTempTrail = dynamic_cast< CSpriteTrail*>( m_pFlagTrail.Get() );
 
 			if ( pTempTrail )
 			{
@@ -2929,7 +2929,7 @@ int CCaptureFlagReturnIcon::DrawModel( int flags )
 //-----------------------------------------------------------------------------
 void CCaptureFlagReturnIcon::DrawReturnProgressBar( void )
 {
-	CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag * > ( GetOwnerEntity() );
+	auto *pFlag = dynamic_cast< CCaptureFlag * > ( GetOwnerEntity() );
 
 	if ( !pFlag )
 		return;

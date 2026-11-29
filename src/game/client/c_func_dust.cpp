@@ -43,7 +43,7 @@ END_RECV_TABLE()
 
 void CDustEffect::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const CFuncDustParticle *pParticle = (const CFuncDustParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const CFuncDustParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Velocity.
@@ -91,7 +91,7 @@ void CDustEffect::SimulateParticles( CParticleSimulateIterator *pIterator )
 	GetWindspeedAtTime( gpGlobals->curtime, vecWind );
 
 
-	CFuncDustParticle *pParticle = (CFuncDustParticle*)pIterator->GetFirst();
+	auto *pParticle = (CFuncDustParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Velocity.
@@ -221,7 +221,7 @@ void C_Func_Dust::AttemptSpawnNewParticle()
 		int contents = enginetrace->GetPointContents_Collideable( GetCollideable(), vTest );
 		if( contents & CONTENTS_SOLID )
 		{
-			CFuncDustParticle *pParticle = (CFuncDustParticle*)m_Effect.AddParticle( 10, m_hMaterial, vTest );
+			auto *pParticle = (CFuncDustParticle*)m_Effect.AddParticle( 10, m_hMaterial, vTest );
 			if( pParticle )
 			{
 				pParticle->m_vVelocity = RandomVector( -m_SpeedMax, m_SpeedMax );

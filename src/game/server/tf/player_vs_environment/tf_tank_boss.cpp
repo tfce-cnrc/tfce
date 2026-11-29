@@ -520,7 +520,7 @@ int CTFTankBoss::OnTakeDamage_Alive( const CTakeDamageInfo &rawInfo )
 	if ( BaseClass::OnTakeDamage_Alive( rawInfo ) && rawInfo.GetAttacker() )
 	{
 		// track who damaged us
-		CTFPlayer *pTFPlayer = dynamic_cast< CTFPlayer* >( rawInfo.GetAttacker() );
+		auto *pTFPlayer = dynamic_cast< CTFPlayer* >( rawInfo.GetAttacker() );
 		if ( pTFPlayer )
 		{
 			// is the attacker being healed by any Medic(s)?
@@ -873,7 +873,7 @@ void CTFTankBoss::TankBossThink( void )
 //-----------------------------------------------------------------------------------------------------
 void CTFTankBoss::ModifyDamage( CTakeDamageInfo *info ) const
 {
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( info->GetWeapon() );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( info->GetWeapon() );
 
 	if ( pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_MINIGUN )
 	{
@@ -937,7 +937,7 @@ void CTFTankBoss::Explode( void )
 
 	FirePopFileEvent( &m_onKilledEventInfo );
 
-	CTFTankDestruction *pDestruction = dynamic_cast< CTFTankDestruction* >( CreateEntityByName( "tank_destruction" ) );
+	auto *pDestruction = dynamic_cast< CTFTankDestruction* >( CreateEntityByName( "tank_destruction" ) );
 	if ( pDestruction )
 	{
 		// Only do special capture point death if it was force killed by bomb drop

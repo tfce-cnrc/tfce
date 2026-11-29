@@ -17,7 +17,7 @@
 //-----------------------------------------------------------------------------
 void SendProxy_TeamObjectList( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CTFTeam *pTeam = (CTFTeam*)pStruct;
+	auto *pTeam = (CTFTeam*)pStruct;
 
 	Assert( iElement < pTeam->GetNumObjects() );
 
@@ -31,7 +31,7 @@ void SendProxy_TeamObjectList( const SendProp *pProp, const void *pStruct, const
 
 int SendProxyArrayLength_TeamObjects( const void *pStruct, int objectID )
 {
-	CTFTeam *pTeam = (CTFTeam*)pStruct;
+	auto *pTeam = (CTFTeam*)pStruct;
 	int iObjects = pTeam->GetNumObjects();
 	return iObjects;
 }
@@ -120,7 +120,7 @@ void CTFTeamManager::Shutdown( void )
 //-----------------------------------------------------------------------------
 int CTFTeamManager::Create( const char *pName, color32 color )
 {
-	CTeam *pTeam = static_cast<CTeam*>( CreateEntityByName( "tf_team" ) );
+	auto *pTeam = static_cast<CTeam*>( CreateEntityByName( "tf_team" ) );
 	if ( pTeam )
 	{
 		// Add the team to the global list of teams.
@@ -131,7 +131,7 @@ int CTFTeamManager::Create( const char *pName, color32 color )
 		pTeam->NetworkProp()->SetUpdateInterval( 0.75f );
 
 		// Set the team color.
-		CTFTeam *pTFTeam = static_cast<CTFTeam*>( pTeam );
+		auto *pTFTeam = static_cast<CTFTeam*>( pTeam );
 		pTFTeam->SetColor( color );
 
 		return iTeam;

@@ -54,7 +54,7 @@ void RecvProxy_ObjectType( const CRecvProxyData *pData, void *pStruct, void *pOu
 	RecvProxy_Int32ToInt32( pData, pStruct, pOut );
 
 	// Reset the object sprite
-	C_TFWeaponBuilder *pBuilder = ( C_TFWeaponBuilder * )pStruct;
+	auto *pBuilder = ( C_TFWeaponBuilder * )pStruct;
 	pBuilder->SetupObjectSelectionSprite();
 }
 

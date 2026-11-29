@@ -239,7 +239,7 @@ void C_TFProjectile_GrapplingHook::OnDataChanged( DataUpdateType_t updateType )
 
 		if ( pTFPlayer )
 		{
-			CTFWeaponBase *pWeapon = assert_cast< CTFWeaponBase* >( pTFPlayer->GetActiveWeapon() );
+			auto *pWeapon = assert_cast< CTFWeaponBase* >( pTFPlayer->GetActiveWeapon() );
 			if ( pWeapon )
 			{
 				pStartEnt = pWeapon;

@@ -112,7 +112,7 @@ void CBaseFlex::SetModel( const char *szModelName )
 
 	BaseClass::SetModel( szModelName );
 
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		SetFlexWeight( i, 0.0f );
 	}
@@ -166,7 +166,7 @@ float CBaseFlex::GetFlexWeight( LocalFlexController_t index )
 
 LocalFlexController_t CBaseFlex::FindFlexController( const char *szName )
 {
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		if (stricmp( GetFlexControllerName( i ), szName ) == 0)
 		{
@@ -878,7 +878,7 @@ void CBaseFlex::ProcessSceneEvents( void )
 {
 	VPROF( "CBaseFlex::ProcessSceneEvents" );
 	// slowly decay to netural expression
-	for ( LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for ( auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		SetFlexWeight( i, GetFlexWeight( i ) * 0.95 );
 	}
@@ -994,7 +994,7 @@ public:
 			return nullptr;
 
 		// Create scene entry
-		CFlexSceneFile *pfile = new CFlexSceneFile;
+		auto *pfile = new CFlexSceneFile;
 		// Remember filename
 		Q_strncpy( pfile->filename, filename, sizeof( pfile->filename ) );
 		// Remember data pointer
@@ -1178,7 +1178,7 @@ bool CBaseFlex::ProcessFlexSettingSceneEvent( CSceneEventInfo *info, CChoreoScen
 	if ( scenefile && name )
 	{
 		// Find the scene file
-		const flexsettinghdr_t *pExpHdr = ( const flexsettinghdr_t * )FindSceneFile( scenefile );
+		const auto *pExpHdr = ( const flexsettinghdr_t * )FindSceneFile( scenefile );
 		if ( pExpHdr )
 		{
 			float scenetime = scene->GetTime();
@@ -2289,7 +2289,7 @@ void CFlexCycler::SetFlexTarget( LocalFlexController_t flexnum )
 	const char *pszType = GetFlexControllerType( flexnum );
 
 	// zero out all other flexes of the same type
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		if (i != flexnum)
 		{
@@ -2315,7 +2315,7 @@ void CFlexCycler::SetFlexTarget( LocalFlexController_t flexnum )
 
 LocalFlexController_t CFlexCycler::LookupFlex( const char *szTarget  )
 {
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		const char *pszFlex = GetFlexControllerName( i );
 		if (stricmp( szTarget, pszFlex ) == 0)
@@ -2367,7 +2367,7 @@ void CFlexCycler::Think( void )
 		}
 		else if ( pszExpression && (pszExpression[0] == '1') && (pszExpression[1] == '\0') ) // 1 for maxed controller values
 		{
-			for ( LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++ )
+			for ( auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++ )
 			{
 				// Max everything out...
 				m_flextarget[i] = 1.0f;
@@ -2376,7 +2376,7 @@ void CFlexCycler::Think( void )
 		}
 		else if ( pszExpression && (pszExpression[0] == '^') && (pszExpression[1] == '\0') ) // ^ for sine wave
 		{
-			for ( LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++ )
+			for ( auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++ )
 			{
 				// Throw a differently offset sine wave on all of the flex controllers
 				float fFlexTime = i * (1.0f / (float)GetNumFlexControllers()) + gpGlobals->curtime;
@@ -2408,14 +2408,14 @@ void CFlexCycler::Think( void )
 				{
 					if (*pszExpression == '-')
 					{
-						for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+						for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 						{
 							m_flextarget[i] = 0;
 						}
 					}
 					else if (*pszExpression == '?')
 					{
-						for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+						for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 						{
 							Msg( "\"%s\" ", GetFlexControllerName( i ) );
 						}
@@ -2465,7 +2465,7 @@ void CFlexCycler::Think( void )
 		}
 
 		// slide it up.
-		for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+		for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 		{
 			float weight = GetFlexWeight( i );
 
@@ -2519,7 +2519,7 @@ void CFlexCycler::Think( void )
 	Vector forward, right, up;
 	GetVectors( &forward, &right, &up );
 
-	CBaseEntity *pPlayer = (CBaseEntity *)UTIL_GetLocalPlayer();
+	auto *pPlayer = (CBaseEntity *)UTIL_GetLocalPlayer();
 	if (pPlayer)
 	{
 		if (pPlayer->GetSmoothedVelocity().Length() != 0 && DotProduct( forward, pPlayer->EyePosition() - EyePosition()) > 0.5)

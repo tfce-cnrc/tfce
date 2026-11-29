@@ -196,7 +196,7 @@ void CTFBreakableMelee::SetBroken( bool bBroken )
 #ifdef CLIENT_DLL
 /* static */ void CTFBreakableMelee::RecvProxy_Broken( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_TFBreakableMelee* pWeapon = ( C_TFBreakableMelee*) pStruct;
+	auto* pWeapon = ( C_TFBreakableMelee*) pStruct;
 
 	if ( !!pData->m_Value.m_Int != pWeapon->m_bBroken )
 	{
@@ -425,7 +425,7 @@ float CTFStickBomb::GetProgress( void )
 
 void RecvProxy_Detonated( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_TFStickBomb* pBomb = (C_TFStickBomb*) pStruct;
+	auto* pBomb = (C_TFStickBomb*) pStruct;
 
 	if ( pData->m_Value.m_Int != pBomb->GetDetonated() )
 	{

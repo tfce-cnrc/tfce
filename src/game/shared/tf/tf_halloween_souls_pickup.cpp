@@ -178,7 +178,7 @@ void CHalloweenSoulPack::FlyTowardsTargetEntity( void )
 	bool bIsAGhost = false;
 	if ( pEntity && pEntity->IsPlayer() )
 	{
-		CTFPlayer* pTFPlayerTarget = assert_cast< CTFPlayer* >( pEntity );
+		auto* pTFPlayerTarget = assert_cast< CTFPlayer* >( pEntity );
 		bIsAGhost = pTFPlayerTarget->m_Shared.InCond( TF_COND_HALLOWEEN_GHOST_MODE );
 	}
 

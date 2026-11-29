@@ -463,7 +463,7 @@ inline void C_ParticleSmokeGrenade::UpdateParticleDuringTrade( int iParticle, fl
 		else
 		{			
 			// Ok, move them closer.
-			float percent = (float)cos(pInfo->m_TradeClock * 2 * 1.57079632f / pInfo->m_TradeDuration);
+			auto percent = (float)cos(pInfo->m_TradeClock * 2 * 1.57079632f / pInfo->m_TradeDuration);
 			percent = percent * 0.5 + 0.5;
 			
 			pInfo->m_pParticle->m_FadeAlpha  = pInfo->m_FadeAlpha + (pOther->m_FadeAlpha - pInfo->m_FadeAlpha) * (1 - percent);
@@ -663,7 +663,7 @@ inline void C_ParticleSmokeGrenade::ApplyDynamicLight( const Vector &vParticlePo
 
 void C_ParticleSmokeGrenade::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const SmokeGrenadeParticle *pParticle = (const SmokeGrenadeParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const SmokeGrenadeParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		Vector vWorldSpacePos = m_SmokeBasePos + pParticle->m_Pos;
@@ -747,7 +747,7 @@ void C_ParticleSmokeGrenade::RenderParticles( CParticleRenderIterator *pIterator
 
 void C_ParticleSmokeGrenade::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	SmokeGrenadeParticle *pParticle = (SmokeGrenadeParticle*)pIterator->GetFirst();
+	auto *pParticle = (SmokeGrenadeParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		pParticle->m_CurRotation += pParticle->m_RotationSpeed * pIterator->GetTimeDelta();
@@ -770,7 +770,7 @@ void C_ParticleSmokeGrenade::GetParticlePosition( Particle *pParticle, Vector& w
 
 void C_ParticleSmokeGrenade::RecvProxy_CurrentStage(  const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_ParticleSmokeGrenade *pGrenade = (C_ParticleSmokeGrenade*)pStruct;
+	auto *pGrenade = (C_ParticleSmokeGrenade*)pStruct;
 	Assert( pOut == &pGrenade->m_CurrentStage );
 
 	if ( pGrenade && pGrenade->m_CurrentStage == 0 && pData->m_Value.m_Int == 1 )
@@ -834,7 +834,7 @@ void C_ParticleSmokeGrenade::FillVolume()
 					else
 					*/
 					{
-						SmokeGrenadeParticle *pParticle = 
+						auto *pParticle = 
 							(SmokeGrenadeParticle*)m_ParticleEffect.AddParticle(sizeof(SmokeGrenadeParticle), m_MaterialHandles[rand() % NUM_MATERIAL_HANDLES]);
 
 						if(pParticle)
@@ -919,7 +919,7 @@ void C_ParticleSmokeGrenade::CleanupToolRecordingState( KeyValues *msg )
 
 		int nId = AllocateToolParticleEffectId();
 
-		KeyValues *oldmsg = new KeyValues( "OldParticleSystem_Create" );
+		auto *oldmsg = new KeyValues( "OldParticleSystem_Create" );
 		oldmsg->SetString( "name", "C_ParticleSmokeGrenade" );
 		oldmsg->SetInt( "id", nId );
 		oldmsg->SetFloat( "time", gpGlobals->curtime );

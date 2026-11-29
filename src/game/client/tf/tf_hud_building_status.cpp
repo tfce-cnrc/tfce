@@ -676,7 +676,7 @@ void CBuildingStatusItem_SentryGun::PerformLayout( void )
 {
 	BaseClass::PerformLayout();
 
-	C_ObjectSentrygun *pSentrygun = dynamic_cast<C_ObjectSentrygun *>( GetRepresentativeObject() );
+	auto *pSentrygun = dynamic_cast<C_ObjectSentrygun *>( GetRepresentativeObject() );
 
 	if ( !pSentrygun || ( pSentrygun && pSentrygun->IsDisposableBuilding() ) )
 	{
@@ -824,7 +824,7 @@ void CBuildingStatusItem_SentryGun_Disposable::PerformLayout( void )
 {
 	BaseClass::PerformLayout();
 
-	C_ObjectSentrygun *pSentrygun = dynamic_cast<C_ObjectSentrygun *>( GetRepresentativeObject() );
+	auto *pSentrygun = dynamic_cast<C_ObjectSentrygun *>( GetRepresentativeObject() );
 
 	if ( !pSentrygun || ( pSentrygun && !pSentrygun->IsDisposableBuilding() ) )
 	{
@@ -931,7 +931,7 @@ void CBuildingStatusItem_Dispenser::PerformLayout( void )
 {
 	BaseClass::PerformLayout();
 
-	C_ObjectDispenser *pDispenser = static_cast<C_ObjectDispenser*>(GetRepresentativeObject());
+	auto *pDispenser = static_cast<C_ObjectDispenser*>(GetRepresentativeObject());
 
 	if ( !pDispenser )
 	{
@@ -993,7 +993,7 @@ CBuildingStatusItem( parent, "resource/UI/hud_obj_tele_entrance.res", OBJ_TELEPO
 void CBuildingStatusItem_TeleporterEntrance::OnTick( void )
 {
 	// We only tick while active and with a valid built object
-	C_ObjectTeleporter *pTeleporter = static_cast<C_ObjectTeleporter*>(GetRepresentativeObject());
+	auto *pTeleporter = static_cast<C_ObjectTeleporter*>(GetRepresentativeObject());
 
 	if ( pTeleporter && IsActive() )
 	{
@@ -1017,7 +1017,7 @@ void CBuildingStatusItem_TeleporterEntrance::PerformLayout( void )
 	BaseClass::PerformLayout();
 
 	// We only tick while active and with a valid built object
-	C_ObjectTeleporter *pTeleporter = static_cast<C_ObjectTeleporter*>(GetRepresentativeObject());
+	auto *pTeleporter = static_cast<C_ObjectTeleporter*>(GetRepresentativeObject());
 
 	if ( !IsActive() || !pTeleporter )
 	{
@@ -1064,7 +1064,7 @@ void CBuildingStatusItem_TeleporterExit::PerformLayout( void )
 	BaseClass::PerformLayout();
 
 	// We only tick while active and with a valid built object
-	C_ObjectTeleporter *pTeleporter = static_cast<C_ObjectTeleporter*>(GetRepresentativeObject());
+	auto *pTeleporter = static_cast<C_ObjectTeleporter*>(GetRepresentativeObject());
 
 	if ( !IsActive() || !pTeleporter )
 	{
@@ -1108,7 +1108,7 @@ void CBuildingStatusItem_Sapper::PerformLayout( void )
 	BaseClass::PerformLayout();
 
 	// We only tick while active and with a valid built object
-	C_ObjectSapper *pSapper = static_cast<C_ObjectSapper*>(GetRepresentativeObject());
+	auto *pSapper = static_cast<C_ObjectSapper*>(GetRepresentativeObject());
 
 	// only visible 
 	SetVisible( pSapper != nullptr );

@@ -238,7 +238,7 @@ void CTFRocketLauncher::Misfire( void )
 		if ( !pPlayer )
 			return;
 
-		CTFBaseRocket *pRocket = dynamic_cast< CTFBaseRocket* >( BaseClass::FireProjectile( pPlayer ) );
+		auto *pRocket = dynamic_cast< CTFBaseRocket* >( BaseClass::FireProjectile( pPlayer ) );
 		if ( pRocket )
 		{
 			trace_t tr;
@@ -629,7 +629,7 @@ void CTFCrossbow::ModifyProjectile( CBaseEntity* pProj )
 #ifdef GAME_DLL
 	if ( m_bMilkNextAttack )
 	{
-		CTFProjectile_Arrow* pMainArrow = assert_cast<CTFProjectile_Arrow*>( pProj );
+		auto* pMainArrow = assert_cast<CTFProjectile_Arrow*>( pProj );
 		if ( pMainArrow )
 		{
 			pMainArrow->SetApplyMilkOnHit();

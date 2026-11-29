@@ -574,7 +574,7 @@ void CEconItem::SetInUse( bool bInUse )
 const GameItemDefinition_t *CEconItem::GetItemDefinition() const
 {
 	const CEconItemDefinition  *pRet	  = GetItemSchema()->GetItemDefinition( GetDefinitionIndex() );
-	const GameItemDefinition_t *pTypedRet = dynamic_cast<const GameItemDefinition_t *>( pRet );
+	const auto *pTypedRet = dynamic_cast<const GameItemDefinition_t *>( pRet );
 
 	AssertMsg( pRet == pTypedRet, "Item definition of inappropriate type." );
 

@@ -391,7 +391,7 @@ void *CFlexSceneFileManager::FindSceneFile( IHasLocalToGlobalFlexSettings *insta
 		return nullptr;
 
 	// Create scene entry
-	CFlexSceneFile *pfile = new CFlexSceneFile;
+	auto *pfile = new CFlexSceneFile;
 	// Remember filename
 	Q_strncpy( pfile->filename, szFilename, sizeof( pfile->filename ) );
 	// Remember data pointer
@@ -1023,7 +1023,7 @@ void C_BaseFlex::LinkToGlobalFlexControllers( CStudioHdr *hdr )
 {
 	if ( hdr && hdr->pFlexcontroller( LocalFlexController_t(0) )->localToGlobal == -1 )
 	{
-		for (LocalFlexController_t i = LocalFlexController_t(0); i < hdr->numflexcontrollers(); i++)
+		for (auto i = LocalFlexController_t(0); i < hdr->numflexcontrollers(); i++)
 		{
 			int j = AddGlobalFlexController( hdr->pFlexcontroller( i )->pszName() );
 			hdr->pFlexcontroller( i )->localToGlobal = j;
@@ -1561,7 +1561,7 @@ float C_BaseFlex::GetFlexWeight( LocalFlexController_t index_ )
 
 LocalFlexController_t C_BaseFlex::FindFlexController( const char *szName )
 {
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		if (stricmp( GetFlexControllerName( i ), szName ) == 0)
 		{
@@ -1588,7 +1588,7 @@ void C_BaseFlex::ProcessSceneEvents( bool bFlexEvents )
 
 	if ( bFlexEvents )
 	{
-		for ( LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+		for ( auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 		{
 			SetFlexWeight( i, GetFlexWeight( i ) * 0.95 );
 		}
@@ -1643,7 +1643,7 @@ bool C_BaseFlex::ProcessFlexSettingSceneEvent( CSceneEventInfo *info, CChoreoSce
 	if ( scenefile && name )
 	{
 		// Find the scene file
-		const flexsettinghdr_t *pExpHdr = ( const flexsettinghdr_t * )g_FlexSceneFileManager.FindSceneFile( this, scenefile, true );
+		const auto *pExpHdr = ( const flexsettinghdr_t * )g_FlexSceneFileManager.FindSceneFile( this, scenefile, true );
 		if ( pExpHdr )
 		{
 			float scenetime = scene->GetTime();

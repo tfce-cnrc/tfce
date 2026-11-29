@@ -196,7 +196,7 @@ void CCurrencyPack::ComeToRest( void )
 	// See if we've come to rest in a trigger_hurt
 	for ( int i = 0; i < ITriggerHurtAutoList::AutoList().Count(); i++ )
 	{
-		CTriggerHurt *pTrigger = static_cast<CTriggerHurt*>( ITriggerHurtAutoList::AutoList()[i] );
+		auto *pTrigger = static_cast<CTriggerHurt*>( ITriggerHurtAutoList::AutoList()[i] );
 		if ( !pTrigger->m_bDisabled )
 		{
 			Vector vecMins, vecMaxs;
@@ -216,7 +216,7 @@ void CCurrencyPack::ComeToRest( void )
 	// Or a func_respawnroom (robots can drop money in their own spawn)
 	for ( int i = 0; i < IFuncRespawnRoomAutoList::AutoList().Count(); i++ )
 	{
-		CFuncRespawnRoom *pRespawnRoom = static_cast<CFuncRespawnRoom *>( IFuncRespawnRoomAutoList::AutoList()[ i ] );
+		auto *pRespawnRoom = static_cast<CFuncRespawnRoom *>( IFuncRespawnRoomAutoList::AutoList()[ i ] );
 		Vector vecMins, vecMaxs;
 		pRespawnRoom->GetCollideable()->WorldSpaceSurroundingBounds( &vecMins, &vecMaxs );
 		if ( IsPointInBox( GetCollideable()->GetCollisionOrigin(), vecMins, vecMaxs ) )

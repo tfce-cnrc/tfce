@@ -152,7 +152,7 @@ private:
 //-----------------------------------------------------------------------------
 void DispatchHudText( const char *pszText )
 {
-	CHudMessage *pHudMessage = (CHudMessage *)GET_HUDELEMENT( CHudMessage );
+	auto *pHudMessage = (CHudMessage *)GET_HUDELEMENT( CHudMessage );
 	if ( pHudMessage )
 	{
 		if ( pszText == nullptr )

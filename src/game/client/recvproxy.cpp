@@ -14,7 +14,7 @@
 
 void RecvProxy_IntToColor32( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	color32 *pOutColor = (color32*)pOut;
+	auto *pOutColor = (color32*)pOut;
 	unsigned int inColor = *((unsigned int*)&pData->m_Value.m_Int);
 
 	pOutColor->r = (unsigned char)(inColor >> 24);
@@ -32,7 +32,7 @@ void RecvProxy_IntSubOne( const CRecvProxyData *pData, void *pStruct, void *pOut
 
 void RecvProxy_ShortSubOne( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	short *pInt = (short *)pOut;
+	auto *pInt = (short *)pOut;
 	
 	*pInt = pData->m_Value.m_Int - 1;
 }
@@ -79,7 +79,7 @@ void RecvProxy_IntToModelIndex32_BackCompatible( const CRecvProxyData *pData, vo
 
 void RecvProxy_IntToEHandle( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CBaseHandle *pEHandle = (CBaseHandle*)pOut;
+	auto *pEHandle = (CBaseHandle*)pOut;
 	
 	if ( pData->m_Value.m_Int == INVALID_NETWORKED_EHANDLE_VALUE )
 	{
@@ -131,7 +131,7 @@ RecvProp RecvPropBool(
 //-----------------------------------------------------------------------------
 void RecvProxy_IntToMoveParent( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CHandle<C_BaseEntity> *pHandle = (CHandle<C_BaseEntity>*)pOut;
+	auto *pHandle = (CHandle<C_BaseEntity>*)pOut;
 	RecvProxy_IntToEHandle( pData, pStruct, (CBaseHandle*)pHandle );
 }
 
@@ -144,7 +144,7 @@ void RecvProxy_InterpolationAmountChanged( const CRecvProxyData *pData, void *pS
 		// Have the regular proxy store the data.
 		RecvProxy_Int32ToInt8( pData, pStruct, pOut );
 
-		C_BaseEntity *pEntity = (C_BaseEntity *) pStruct;
+		auto *pEntity = (C_BaseEntity *) pStruct;
 		pEntity->Interp_UpdateInterpolationAmounts( pEntity->GetVarMapping() );
 	}
 }
@@ -206,7 +206,7 @@ RecvProp RecvPropTime(
 #if !defined( NO_ENTITY_PREDICTION )
 static void RecvProxy_IntToPredictableId( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CPredictableId *pId = (CPredictableId*)pOut;
+	auto *pId = (CPredictableId*)pOut;
 	Assert( pId );
 	pId->SetRaw( pData->m_Value.m_Int );
 }

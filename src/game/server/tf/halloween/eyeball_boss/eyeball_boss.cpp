@@ -326,9 +326,9 @@ void CEyeballBoss::JarateNearbyPlayers( float range )
 //---------------------------------------------------------------------------------------------
 float EyeballBossModifyDamage( const CTakeDamageInfo &info )
 {
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
-	CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
-	CTFProjectile_SentryRocket *sentryRocket = dynamic_cast< CTFProjectile_SentryRocket * >( info.GetInflictor() );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
+	auto *sentry = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
+	auto *sentryRocket = dynamic_cast< CTFProjectile_SentryRocket * >( info.GetInflictor() );
 
 	if ( sentry || sentryRocket )
 	{
@@ -550,7 +550,7 @@ CBaseCombatCharacter *CEyeballBoss::FindClosestVisibleVictim( void )
 
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->GetTeamNumber() == GetTeamNumber() )
 		{
 			continue;
@@ -573,7 +573,7 @@ CBaseCombatCharacter *CEyeballBoss::FindClosestVisibleVictim( void )
 	// find closest zombie
 	for ( int i=0; i<IZombieAutoList::AutoList().Count(); ++i )
 	{
-		CZombie* pZombie = static_cast< CZombie* >( IZombieAutoList::AutoList()[i] );
+		auto* pZombie = static_cast< CZombie* >( IZombieAutoList::AutoList()[i] );
 		if ( pZombie->GetTeamNumber() == GetTeamNumber() )
 		{
 			continue;
@@ -1028,7 +1028,7 @@ void CEyeballBossBody::Update( void )
 // Aim the bot's head towards the given goal
 void CEyeballBossBody::AimHeadTowards( const Vector &lookAtPos, LookAtPriorityType priority, float duration, INextBotReply *replyWhenAimed, const char *reason )
 {
-	CEyeballBoss *me = (CEyeballBoss *)GetBot()->GetEntity();
+	auto *me = (CEyeballBoss *)GetBot()->GetEntity();
 
 	m_lookAtSpot = lookAtPos;
 	me->SetLookAtTarget( lookAtPos );
@@ -1039,7 +1039,7 @@ void CEyeballBossBody::AimHeadTowards( const Vector &lookAtPos, LookAtPriorityTy
 // Continually aim the bot's head towards the given subject
 void CEyeballBossBody::AimHeadTowards( CBaseEntity *subject, LookAtPriorityType priority, float duration, INextBotReply *replyWhenAimed, const char *reason )
 {
-	CEyeballBoss *me = (CEyeballBoss *)GetBot()->GetEntity();
+	auto *me = (CEyeballBoss *)GetBot()->GetEntity();
 
 	me->SetLookAtTarget( subject->EyePosition() );
 

@@ -100,7 +100,7 @@ void TE_DynamicLight( IRecipientFilter& filter, float delay,
 	{
 		Color clr( r, g, b, 255 );
 
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_DYNAMIC_LIGHT );
  		msg->SetString( "name", "TE_DynamicLight" );

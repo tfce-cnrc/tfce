@@ -539,7 +539,7 @@ struct AsyncCaptionData_t
 	// -----------------------------------------------------------
 	static AsyncCaptionData_t *CreateResource( const asynccaptionparams_t &params )
 	{
-		AsyncCaptionData_t *data = new AsyncCaptionData_t;
+		auto *data = new AsyncCaptionData_t;
 		data->m_nBlockNum = params.blocktoload;
 		data->m_nFileIndex = params.fileindex;
 		data->m_nBlockSize = params.blocksize;
@@ -614,7 +614,7 @@ public:
 	void CaptionAsyncLoaderCallback( const FileAsyncRequest_t &request, int numReadBytes, FSAsyncStatus_t asyncStatus )
 	{	
 		// get our preserved data
-		AsyncCaptionData_t *pData = ( AsyncCaptionData_t * )request.pContext;
+		auto *pData = ( AsyncCaptionData_t * )request.pContext;
 
 		Assert( pData );
 
@@ -1535,7 +1535,7 @@ void CHudCloseCaption::Process( const wchar_t *stream, float duration, const cha
 
 				if ( wcslen( phrase ) > 0 )
 				{
-					CCloseCaptionItem *item = new CCloseCaptionItem( phrase, lifespan, addedlife, delay, valid, fromplayer );
+					auto *item = new CCloseCaptionItem( phrase, lifespan, addedlife, delay, valid, fromplayer );
 					m_Items.AddToTail( item );
 					if ( StreamHasCommand( phrase, L"sfx" ) )
 					{
@@ -1572,7 +1572,7 @@ void CHudCloseCaption::Process( const wchar_t *stream, float duration, const cha
 	*out = L'\0';
 	if ( wcslen( phrase ) > 0 )
 	{
-		CCloseCaptionItem *item = new CCloseCaptionItem( phrase, lifespan, addedlife, delay, valid, fromplayer );
+		auto *item = new CCloseCaptionItem( phrase, lifespan, addedlife, delay, valid, fromplayer );
 		m_Items.AddToTail( item );
 
 		if ( StreamHasCommand( phrase, L"sfx" ) )
@@ -1681,7 +1681,7 @@ void CHudCloseCaption::AddWorkUnit( CCloseCaptionItem *item,
 	if ( ((uint16 *)params.stream)[0] != 0 && ((uint16 *)params.stream)[0] != 32  )		
 #endif
 	{
-		CCloseCaptionWorkUnit *wu = new CCloseCaptionWorkUnit();
+		auto *wu = new CCloseCaptionWorkUnit();
 
 		wu->SetStream( params.stream );
 		wu->SetColor( params.clr );
@@ -1819,7 +1819,7 @@ void CHudCloseCaption::ComputeStreamWork( int available_width, CCloseCaptionItem
 				params.out -= ( goback + 1 );
 				params.width = most_recent_space_w;
 				
-				wchar_t *extra = new wchar_t[ goback + 1 ];
+				auto *extra = new wchar_t[ goback + 1 ];
 				wcsncpy( extra, most_recent_space + 1, goback );
 				extra[ goback ] = L'\0';
 
@@ -2129,7 +2129,7 @@ public:
 		int c = directories[ fileindex ].m_CaptionDirectory.Count();
 		int idx = RandomInt( 0, c - 1 );
 
-		caption_t *caption = new caption_t;
+		auto *caption = new caption_t;
 		char foo[ 32 ];
 		Q_snprintf( foo, sizeof( foo ), "%d", idx );
 		caption->token = strdup( foo );
@@ -2164,7 +2164,7 @@ public:
 		if ( i >= dc || idx == -1 )
 			return false;
 
-		caption_t *caption = new caption_t;
+		auto *caption = new caption_t;
 		caption->token = strdup( token );
 		caption->dirindex = idx;
 		caption->stream = nullptr;
@@ -2344,7 +2344,7 @@ void CHudCloseCaption::ProcessCaptionDirect( const char *tokenname, float durati
 
 void CHudCloseCaption::PlayRandomCaption()
 {
-	CAsyncCaption *async = new CAsyncCaption;
+	auto *async = new CAsyncCaption;
 	async->SetIsStream( false );
 	async->AddRandomToken( m_AsyncCaptions );
 	async->SetDuration( RandomFloat( 1.0f, 3.0f ) );
@@ -2357,7 +2357,7 @@ bool CHudCloseCaption::AddAsyncWork( const char *tokenstream, bool bIsStream, fl
 {
 	bool bret = true;
 
-	CAsyncCaption *async = new CAsyncCaption();
+	auto *async = new CAsyncCaption();
 	async->SetIsStream( bIsStream );
 	async->SetDirect( direct );
 	if ( !bIsStream )
@@ -2697,7 +2697,7 @@ CON_COMMAND_F_COMPLETION( cc_emit, "Emits a closed caption", 0, EmitCaptionCompl
 		return;
 	}
 
-	CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+	auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 	if ( hudCloseCaption )
 	{
 		hudCloseCaption->ProcessCaption( args[1], 5.0f );	
@@ -2711,7 +2711,7 @@ CON_COMMAND( cc_random, "Emits a random caption" )
 	{
 		count = MAX( 1, atoi( args[ 1 ] ) );
 	}
-	CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+	auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 	if ( hudCloseCaption )
 	{
 		for ( int i = 0; i < count; ++i )
@@ -2724,7 +2724,7 @@ CON_COMMAND( cc_random, "Emits a random caption" )
 
 CON_COMMAND( cc_flush, "Flushes async'd captions." )
 {
-	CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+	auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 	if ( hudCloseCaption )
 	{
 		hudCloseCaption->Flush();
@@ -2733,7 +2733,7 @@ CON_COMMAND( cc_flush, "Flushes async'd captions." )
 
 CON_COMMAND( cc_showblocks, "Toggles showing which blocks are pending/loaded async." )
 {
-	CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+	auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 	if ( hudCloseCaption )
 	{
 		hudCloseCaption->TogglePaintDebug();
@@ -2757,7 +2757,7 @@ void OnCaptionLanguageChanged( IConVar *pConVar, const char *pOldString, float f
 	uilanguage[0] = 0;
 	engine->GetUILanguage( uilanguage, sizeof( uilanguage ) );
 
-	CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+	auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 
 	// If it's not the default, load the language on top of the user's default language
 	if ( Q_strlen( var.GetString() ) > 0 && Q_stricmp( var.GetString(), uilanguage ) )
@@ -2806,7 +2806,7 @@ CON_COMMAND( cc_findsound, "Searches for soundname which emits specified text." 
 		return;
 	}
 
-	CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+	auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 	if ( hudCloseCaption )
 	{
 		hudCloseCaption->FindSound( args.Arg( 1 ) );

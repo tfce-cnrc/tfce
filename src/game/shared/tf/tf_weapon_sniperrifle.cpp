@@ -1255,7 +1255,7 @@ void CTFSniperRifle::ExplosiveHeadShot( CTFPlayer *pAttacker, CTFPlayer *pVictim
 		if ( !pVictim->FVisible( pObjects[i], MASK_OPAQUE ) )
 			continue;
 
-		CTFPlayer *pTFPlayer = static_cast<CTFPlayer *>( pObjects[i] );
+		auto *pTFPlayer = static_cast<CTFPlayer *>( pObjects[i] );
 		if ( !pTFPlayer )
 			continue;
 
@@ -1411,7 +1411,7 @@ void CProxySniperRifleCharge::OnBind( void *pC_BaseEntity )
 
 	if ( pPlayer )
 	{
-		CTFSniperRifle *pWeapon = assert_cast<CTFSniperRifle*>(pPlayer->GetActiveTFWeapon());
+		auto *pWeapon = assert_cast<CTFSniperRifle*>(pPlayer->GetActiveTFWeapon());
 		if ( pWeapon )
 		{
 			float flChargeValue = ( ( 1.0 - pWeapon->GetHUDDamagePerc() ) * 0.8 ) + 0.6;
@@ -1694,7 +1694,7 @@ int CSniperDot::DrawModel( int flags )
 	pRenderContext->Bind( m_hSpriteMaterial, this );
 
 	CTFWeaponBase *pBaseWeapon = pPlayer->GetActiveTFWeapon();
-	CTFSniperRifle *pWeapon = dynamic_cast< CTFSniperRifle* >( pBaseWeapon );
+	auto *pWeapon = dynamic_cast< CTFSniperRifle* >( pBaseWeapon );
 
 	float flLifeTime = gpGlobals->curtime - m_flChargeStartTime;
 	float flChargePerSec = TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC;

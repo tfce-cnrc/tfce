@@ -1188,7 +1188,7 @@ void UTIL_IncrementMapKey( const char *pszCustomKey )
 
 	int iCount = 1;
 
-	KeyValues *kvMapLoadFile = new KeyValues( MAP_KEY_FILE );
+	auto *kvMapLoadFile = new KeyValues( MAP_KEY_FILE );
 	if ( kvMapLoadFile )
 	{
 		kvMapLoadFile->LoadFromFile( g_pFullFileSystem, szFilename, "MOD" );
@@ -1206,7 +1206,7 @@ void UTIL_IncrementMapKey( const char *pszCustomKey )
 		}
 		else 
 		{
-			KeyValues *pNewKey = new KeyValues( mapname );
+			auto *pNewKey = new KeyValues( mapname );
 			if ( pNewKey )
 			{
 				pNewKey->SetString( pszCustomKey, "1" );
@@ -1238,7 +1238,7 @@ int UTIL_GetMapKeyCount( const char *pszCustomKey )
 
 	int iCount = 0;
 
-	KeyValues *kvMapLoadFile = new KeyValues( MAP_KEY_FILE );
+	auto *kvMapLoadFile = new KeyValues( MAP_KEY_FILE );
 	if ( kvMapLoadFile )
 	{
 		// create an empty file if none exists

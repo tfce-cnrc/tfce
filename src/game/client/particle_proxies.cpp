@@ -41,7 +41,7 @@ public:
 		if( !pvParticleMgr )
 			return;
 
-		CParticleMgr *pMgr = (CParticleMgr*)pvParticleMgr;
+		auto *pMgr = (CParticleMgr*)pvParticleMgr;
 		CParticleLightInfo info;
 		pMgr->GetDirectionalLightInfo( info );
 

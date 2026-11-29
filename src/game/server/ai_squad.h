@@ -213,7 +213,7 @@ inline CAI_Squad *CAI_SquadManager::GetFirstSquad( AISquadsIter_t *pIter )
 
 inline CAI_Squad *CAI_SquadManager::GetNextSquad( AISquadsIter_t *pIter )
 {
-	CAI_Squad *pSquad = (CAI_Squad *)*pIter;
+	auto *pSquad = (CAI_Squad *)*pIter;
 	if ( pSquad )
 		pSquad = pSquad->m_pNextSquad;
 	*pIter = (AISquadsIter_t)pSquad;

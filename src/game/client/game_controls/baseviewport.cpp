@@ -127,7 +127,7 @@ bool Helper_LoadFile( IBaseFileSystem *pFileSystem, const char *pFilename, CUtlV
 bool CBaseViewport::LoadHudAnimations( void )
 {
 	const char *HUDANIMATION_MANIFEST_FILE = "scripts/hudanimations_manifest.txt";
-	KeyValues *manifest = new KeyValues( HUDANIMATION_MANIFEST_FILE );
+	auto *manifest = new KeyValues( HUDANIMATION_MANIFEST_FILE );
 	if ( manifest->LoadFromFile( g_pFullFileSystem, HUDANIMATION_MANIFEST_FILE, "GAME" ) == false )
 	{
 		manifest->deleteThis();

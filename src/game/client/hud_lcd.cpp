@@ -207,7 +207,7 @@ void CLCD::Init( void )
 	m_TextAlignments.Insert( "center", DT_CENTER );
 	m_TextAlignments.Insert( "right", DT_RIGHT );
 
-	KeyValues *kv = new KeyValues( "G15" );
+	auto *kv = new KeyValues( "G15" );
 	if ( kv->LoadFromFile( filesystem, G15_RESOURCE_FILE, "MOD" ) )
 	{
 		char const *title = kv->GetString( "game", "Source Engine" );
@@ -363,7 +363,7 @@ void CLCD::Update( void )
 
 	bool pageChanged = prevPage != m_nCurrentPage;
 
-	unsigned int dwCurTime = (unsigned int)( 1000.0 * gpGlobals->realtime );
+	auto dwCurTime = (unsigned int)( 1000.0 * gpGlobals->realtime );
 
 	if ( m_lcd->IsConnected() )
 	{
@@ -402,7 +402,7 @@ void CLCD::ShowItems_R( CLCDPage *page, unsigned int dwCurTime, CUtlVector< CLCD
 				break;
 			case LCDITEM_TEXT:
 				{
-					CLCDItemText *txt = static_cast< CLCDItemText * >( item );
+					auto *txt = static_cast< CLCDItemText * >( item );
 					if ( txt )
 					{
 						// Need to build updated text
@@ -418,7 +418,7 @@ void CLCD::ShowItems_R( CLCDPage *page, unsigned int dwCurTime, CUtlVector< CLCD
 				break;
 			case LCDITEM_ICON:
 				{
-					CLCDItemIcon *icon = static_cast< CLCDItemIcon * >( item );
+					auto *icon = static_cast< CLCDItemIcon * >( item );
 					if ( icon )
 					{
 						// Need to build updated text
@@ -446,7 +446,7 @@ void CLCD::ShowItems_R( CLCDPage *page, unsigned int dwCurTime, CUtlVector< CLCD
 				break;
 			case LCDITEM_AGGREGATE:
 				{
-					CLCDItemAggregate *ag = static_cast< CLCDItemAggregate * >( item );
+					auto *ag = static_cast< CLCDItemAggregate * >( item );
 					if ( ag->m_dwNextUpdateTime > dwCurTime )
 						break;
 
@@ -532,7 +532,7 @@ void CLCD::ShowItems_R( CLCDPage *page, unsigned int dwCurTime, CUtlVector< CLCD
 
 							case LCDITEM_TEXT:
 								{
-									CLCDItemText *text = static_cast< CLCDItemText * >(itemDefn);
+									auto *text = static_cast< CLCDItemText * >(itemDefn);
 									CUtlString s;
 									s = text->m_OriginalText;
 									Replace( s, prefix, s1 );
@@ -547,7 +547,7 @@ void CLCD::ShowItems_R( CLCDPage *page, unsigned int dwCurTime, CUtlVector< CLCD
 
 									// text->m_OriginalText = s;
 
-									CLCDItemText *copy = static_cast< CLCDItemText * >( page->Alloc( itemDefn->m_Type ) );
+									auto *copy = static_cast< CLCDItemText * >( page->Alloc( itemDefn->m_Type ) );
 									*copy = *text;
 									copy->m_bActive = true;
 									copy->m_OriginalText = s;
@@ -560,8 +560,8 @@ void CLCD::ShowItems_R( CLCDPage *page, unsigned int dwCurTime, CUtlVector< CLCD
 								break;
 							case LCDITEM_ICON:
 								{
-									CLCDItemIcon *icon = static_cast< CLCDItemIcon * >(itemDefn);
-									CLCDItemIcon *copy = static_cast< CLCDItemIcon * >( page->Alloc( itemDefn->m_Type ) );
+									auto *icon = static_cast< CLCDItemIcon * >(itemDefn);
+									auto *copy = static_cast< CLCDItemIcon * >( page->Alloc( itemDefn->m_Type ) );
 									*copy = *icon;
 									copy->m_bActive = true;
 									copy->Create( m_lcd );
@@ -624,7 +624,7 @@ void CLCD::DisplayCurrentPage( unsigned int dwCurTime )
 
 CLCDItemIcon *CLCD::ParseItemIcon( CLCDPage *page, bool bCreateHandles, KeyValues *sub )
 {
-	CLCDItemIcon *item = static_cast< CLCDItemIcon * >( page->Alloc( LCDITEM_ICON ) );
+	auto *item = static_cast< CLCDItemIcon * >( page->Alloc( LCDITEM_ICON ) );
 
 	item->m_IconName = sub->GetString( "name", "" );
 
@@ -651,7 +651,7 @@ CLCDItemIcon *CLCD::ParseItemIcon( CLCDPage *page, bool bCreateHandles, KeyValue
 
 CLCDItemText *CLCD::ParseItemText( CLCDPage *page, bool bCreateHandles, KeyValues *sub )
 {
-	CLCDItemText *item = static_cast< CLCDItemText * >( page->Alloc( LCDITEM_TEXT ) );
+	auto *item = static_cast< CLCDItemText * >( page->Alloc( LCDITEM_TEXT ) );
 
 	const char *initialText = sub->GetString( "text", "" );
 	item->m_bHasWildcard = Q_strstr( initialText, "%" ) ? true : false;
@@ -705,7 +705,7 @@ void CLCD::ParseItems_R( CLCDPage *page, bool bCreateHandles, KeyValues *kv, CUt
 			}
 
 			// Now we parse the items out as we generally would
-			CLCDItemAggregate *item = static_cast< CLCDItemAggregate * >( page->Alloc( LCDITEM_AGGREGATE ) );
+			auto *item = static_cast< CLCDItemAggregate * >( page->Alloc( LCDITEM_AGGREGATE ) );
 			item->m_AggType = aggType;
 
 			item->x = sub->GetInt( "x", 0 );
@@ -751,7 +751,7 @@ void CLCD::ParseItems_R( CLCDPage *page, bool bCreateHandles, KeyValues *kv, CUt
 
 void CLCD::ParsePage( KeyValues *kv )
 {
-	CLCDPage *newPage = new CLCDPage();
+	auto *newPage = new CLCDPage();
 	m_Pages.AddToTail( newPage );
 
 	newPage->m_bTitlePage = kv->GetInt( "titlepage", 0 ) ? true : false;
@@ -1355,7 +1355,7 @@ void CLCD::LookupToken( char const *in, CUtlString& value )
 		break;
 	case FIELD_STRING:
 		{
-			string_t *pString = (string_t *)((string_t *)pInputData + iIndex );
+			auto *pString = (string_t *)((string_t *)pInputData + iIndex );
 			Q_snprintf( sz, sizeof( sz ), "%s", pString ? STRING( *pString ) : "" );
 		}
 		break;

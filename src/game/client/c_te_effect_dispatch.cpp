@@ -96,7 +96,7 @@ static void RecordEffect( const char *pEffectName, const CEffectData &data )
 
 	if ( clienttools->IsInRecordingMode() && ( (data.m_fFlags & EFFECTDATA_NO_RECORD) == 0 ) )
 	{
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
 		const char *pSurfacePropName = physprops->GetPropName( data.m_nSurfaceProp );
 

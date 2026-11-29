@@ -177,7 +177,7 @@ bool CTFBotSniperAttack::IsImmediateThreat( const CBaseCombatCharacter *subject,
 
 	if ( player == nullptr )
 	{
-		CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( threat->GetEntity() );
+		auto *sentry = dynamic_cast< CObjectSentrygun * >( threat->GetEntity() );
 		if ( sentry )
 		{
 			// are we in range?

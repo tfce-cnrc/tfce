@@ -36,7 +36,7 @@ CLIENTEFFECT_REGISTER_END()
 //-----------------------------------------------------------------------------
 void FX_AddLine( const FXLineData_t &data )
 {
-	CFXLine *t = new CFXLine( "Line", data );
+	auto *t = new CFXLine( "Line", data );
 	assert( t );
 
 	//Throw it into the list
@@ -51,7 +51,7 @@ FX_AddStaticLine
 
 void FX_AddStaticLine( const Vector& start, const Vector& end, float scale, float life, const char *materialName, unsigned char flags )
 {
-	CFXStaticLine	*t = new CFXStaticLine( "StaticLine", start, end, scale, life, materialName, flags );
+	auto	*t = new CFXStaticLine( "StaticLine", start, end, scale, life, materialName, flags );
 	assert( t );
 
 	//Throw it into the list
@@ -66,7 +66,7 @@ FX_AddDiscreetLine
 
 void FX_AddDiscreetLine( const Vector& start, const Vector& direction, float velocity, float length, float clipLength, float scale, float life, const char *shader )
 {
-	CFXDiscreetLine	*t = new CFXDiscreetLine( "Line", start, direction, velocity, length, clipLength, scale, life, shader );
+	auto	*t = new CFXDiscreetLine( "Line", start, direction, velocity, length, clipLength, scale, life, shader );
 	assert( t );
 
 	//Throw it into the list
@@ -78,7 +78,7 @@ void FX_AddDiscreetLine( const Vector& start, const Vector& direction, float vel
 //-----------------------------------------------------------------------------
 void FX_AddQuad( const FXQuadData_t &data )
 {
-	CFXQuad *quad = new CFXQuad( data );
+	auto *quad = new CFXQuad( data );
 
 	Assert( quad != NULL );
 

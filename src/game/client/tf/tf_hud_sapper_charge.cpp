@@ -94,7 +94,7 @@ bool CHudSapperChargeMeter::ShouldDraw( void )
 	if ( !iCustomHUD )
 		return false;
 
-	ITFChargeUpWeapon *pChargeupWeapon = dynamic_cast<ITFChargeUpWeapon *>( pWpn );
+	auto *pChargeupWeapon = dynamic_cast<ITFChargeUpWeapon *>( pWpn );
 	if ( !pChargeupWeapon || !pChargeupWeapon->CanCharge() )
 		return false;
 
@@ -116,7 +116,7 @@ void CHudSapperChargeMeter::OnTick( void )
 		return;
 
 	CTFWeaponBase *pWpn = pPlayer->GetActiveTFWeapon();
-	ITFChargeUpWeapon *pChargeupWeapon = dynamic_cast< ITFChargeUpWeapon *>( pWpn );
+	auto *pChargeupWeapon = dynamic_cast< ITFChargeUpWeapon *>( pWpn );
 
 	if ( !pWpn || !pChargeupWeapon )
 		return;

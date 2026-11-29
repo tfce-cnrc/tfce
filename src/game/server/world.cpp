@@ -676,7 +676,7 @@ void CWorld::Precache( void )
 	if ( m_iszChapterTitle != NULL_STRING )
 	{
 		DevMsg( 2, "Chapter title: %s\n", STRING(m_iszChapterTitle) );
-		CMessage *pMessage = (CMessage *)CBaseEntity::Create( "env_message", vec3_origin, vec3_angle, nullptr );
+		auto *pMessage = (CMessage *)CBaseEntity::Create( "env_message", vec3_origin, vec3_angle, nullptr );
 		if ( pMessage )
 		{
 			pMessage->SetMessage( m_iszChapterTitle );

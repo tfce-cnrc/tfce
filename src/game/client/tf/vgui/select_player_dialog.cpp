@@ -352,8 +352,8 @@ void CSelectPlayerDialog::SetupSelectServer( bool bFriendsOnly )
 //-----------------------------------------------------------------------------
 void CSelectPlayerDialog::UpdatePlayerList( void )
 {
-	vgui::Label *pLabelEmpty = dynamic_cast<vgui::Label*>( m_pStatePanels[m_iCurrentState]->FindChildByName("EmptyPlayerListLabel") );
-	vgui::Label *pLabelQuery = dynamic_cast<vgui::Label*>( m_pStatePanels[m_iCurrentState]->FindChildByName("QueryLabel") );
+	auto *pLabelEmpty = dynamic_cast<vgui::Label*>( m_pStatePanels[m_iCurrentState]->FindChildByName("EmptyPlayerListLabel") );
+	auto *pLabelQuery = dynamic_cast<vgui::Label*>( m_pStatePanels[m_iCurrentState]->FindChildByName("QueryLabel") );
 
 	// If we have no players in our list, show the no-player label.
 	if ( m_PlayerInfoList.Count() == 0 )

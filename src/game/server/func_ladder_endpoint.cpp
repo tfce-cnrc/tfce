@@ -41,7 +41,7 @@ bool CFuncLadderEndPoint::Validate()
 	// Find the the other end
 	Vector startPos = GetAbsOrigin();
 	
-	CFuncLadderEndPoint *other = dynamic_cast< CFuncLadderEndPoint * >( GetNextTarget() );
+	auto *other = dynamic_cast< CFuncLadderEndPoint * >( GetNextTarget() );
 	if ( !other )
 	{
 		DevMsg( 1, "func_ladderendpoint(%s) without matching target\n", GetEntityName().ToCStr() );
@@ -50,7 +50,7 @@ bool CFuncLadderEndPoint::Validate()
 
 	Vector endPos = other->GetAbsOrigin();
 
-	CFuncLadder *ladder = ( CFuncLadder * )CreateEntityByName( "func_useableladder" );
+	auto *ladder = ( CFuncLadder * )CreateEntityByName( "func_useableladder" );
 	if ( ladder )
 	{
 		ladder->SetEndPoints( startPos, endPos );

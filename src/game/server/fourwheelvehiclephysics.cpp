@@ -615,7 +615,7 @@ void CFourWheelVehiclePhysics::DrawDebugGeometryOverlays()
 			Vector vecStart, vecEnd, vecImpact;
 
 			// Hack for now.
-			float tmpY = IVP2HL( debugCarSystem.vecWheelRaycasts[iWheel][0].z );
+			auto tmpY = IVP2HL( debugCarSystem.vecWheelRaycasts[iWheel][0].z );
 			vecStart.z = -IVP2HL( debugCarSystem.vecWheelRaycasts[iWheel][0].y );
 			vecStart.y = tmpY;
 			vecStart.x = IVP2HL( debugCarSystem.vecWheelRaycasts[iWheel][0].x );

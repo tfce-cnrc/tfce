@@ -2023,7 +2023,7 @@ void CViewRender::RenderView( const CViewSetup &viewRender, int nClearFlags, int
 		SkyboxVisibility_t nSkyboxVisible = SKYBOX_NOT_VISIBLE;
 
 		// if the 3d skybox world is drawn, then don't draw the normal skybox
-		CSkyboxView *pSkyView = new CSkyboxView( this );
+		auto *pSkyView = new CSkyboxView( this );
 		if ( ( bDrew3dSkybox = pSkyView->Setup( viewRender, &nClearFlags, &nSkyboxVisible ) ) != false )
 		{
 			AddViewToScene( pSkyView );
@@ -3287,7 +3287,7 @@ void CRendering3dView::PruneWorldListInfo()
 //-----------------------------------------------------------------------------
 static inline void UpdateBrushModelLightmap( IClientRenderable *pEnt )
 {
-	model_t *pModel = ( model_t * )pEnt->GetModel();
+	auto *pModel = ( model_t * )pEnt->GetModel();
 	render->UpdateBrushModelLightmap( pModel, pEnt );
 }
 
@@ -3856,7 +3856,7 @@ void CRendering3dView::DrawOpaqueRenderables( ERenderDepthMode DepthMode )
 			{
 				if ( pEntity->IsNPC() )
 				{
-					C_BaseAnimating *pba = assert_cast<C_BaseAnimating *>( pEntity );
+					auto *pba = assert_cast<C_BaseAnimating *>( pEntity );
 					arrRenderEntsNpcsFirst[ numNpcs ++ ] = *itEntity;
 					arrBoneSetupNpcsLast[ numOpaqueEnts - numNpcs ] = pba;
 					
@@ -3867,7 +3867,7 @@ void CRendering3dView::DrawOpaqueRenderables( ERenderDepthMode DepthMode )
 				}
 				else if ( pEntity->GetBaseAnimating() )
 				{
-					C_BaseAnimating *pba = assert_cast<C_BaseAnimating *>( pEntity );
+					auto *pba = assert_cast<C_BaseAnimating *>( pEntity );
 					arrBoneSetupNpcsLast[ numNonNpcsAnimating ++ ] = pba;
 					// fall through
 				}
@@ -4026,7 +4026,7 @@ void CRendering3dView::DrawTranslucentWorldAndDetailPropsInLeaves( int iCurLeafI
 static inline void DrawTranslucentRenderable( IClientRenderable *pEnt, bool twoPass, bool bShadowDepth, bool bIgnoreDepth )
 {
 	// Determine blending amount and tell engine
-	float blend = (float)( pEnt->GetFxBlend() / 255.0f );
+	auto blend = (float)( pEnt->GetFxBlend() / 255.0f );
 
 	// Totally gone
 	if ( blend <= 0.0f )
@@ -4187,7 +4187,7 @@ void CRendering3dView::DrawTranslucentRenderables( bool bInSkybox, bool bShadowD
 	VPROF_BUDGET( "CViewRender::DrawTranslucentRenderables", "DrawTranslucentRenderables" );
 	int iPrevLeaf = info.m_LeafCount - 1;
 	int nDetailLeafCount = 0;
-	LeafIndex_t *pDetailLeafList = (LeafIndex_t*)stackalloc( info.m_LeafCount * sizeof(LeafIndex_t) );
+	auto *pDetailLeafList = (LeafIndex_t*)stackalloc( info.m_LeafCount * sizeof(LeafIndex_t) );
 
 // 	bool bDrawUnderWater = (nFlags & DF_RENDER_UNDERWATER) != 0;
 // 	bool bDrawAboveWater = (nFlags & DF_RENDER_ABOVEWATER) != 0;
@@ -4708,7 +4708,7 @@ void CFreezeFrameView::Setup( const CViewSetup &shadowViewIn )
 {
 	BaseClass::Setup( shadowViewIn );
 
-	KeyValues *pVMTKeyValues = new KeyValues( "UnlitGeneric" );
+	auto *pVMTKeyValues = new KeyValues( "UnlitGeneric" );
 	pVMTKeyValues->SetString( "$basetexture", "_rt_FullScreen" );
 	pVMTKeyValues->SetInt( "$nocull", 1 );
 	pVMTKeyValues->SetInt( "$nofog", 1 );

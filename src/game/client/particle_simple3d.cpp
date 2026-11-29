@@ -22,7 +22,7 @@ float anglemod( float a );
 //------------------------------------------------------------------------------
 CSmartPtr<CSimple3DEmitter> CSimple3DEmitter::Create( const char *pDebugName )	
 {
-	CSimple3DEmitter* pSimple3DEmitter = new CSimple3DEmitter( pDebugName );
+	auto* pSimple3DEmitter = new CSimple3DEmitter( pDebugName );
 
 	// Do in world space
 	pSimple3DEmitter->m_ParticleEffect.SetEffectCameraSpace( false );
@@ -32,7 +32,7 @@ CSmartPtr<CSimple3DEmitter> CSimple3DEmitter::Create( const char *pDebugName )
 
 void CSimple3DEmitter::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	Particle3D *pParticle = (Particle3D*)pIterator->GetFirst();
+	auto *pParticle = (Particle3D*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		const float	timeDelta = pIterator->GetTimeDelta();
@@ -91,7 +91,7 @@ void CSimple3DEmitter::SimulateParticles( CParticleSimulateIterator *pIterator )
 
 void CSimple3DEmitter::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const Particle3D *pParticle = (const Particle3D *)pIterator->GetFirst();
+	const auto *pParticle = (const Particle3D *)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		float sortKey = CurrentViewForward().Dot( CurrentViewOrigin() - pParticle->m_Pos );

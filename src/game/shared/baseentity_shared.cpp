@@ -1563,7 +1563,7 @@ void CBaseEntity::FireBullets( const FireBulletsInfo_t &info )
 #if defined( GAME_DLL )
 	if( IsPlayer() )
 	{
-		CBasePlayer *pPlayer = dynamic_cast<CBasePlayer*>(this);
+		auto *pPlayer = dynamic_cast<CBasePlayer*>(this);
 
 		int rumbleEffect = pPlayer->GetActiveWeapon()->GetRumbleEffect();
 
@@ -1879,7 +1879,7 @@ void CBaseEntity::FireBullets( const FireBulletsInfo_t &info )
 
 	if ( IsPlayer() && flCumulativeDamage > 0.0f )
 	{
-		CBasePlayer *pPlayer = static_cast< CBasePlayer * >( this );
+		auto *pPlayer = static_cast< CBasePlayer * >( this );
 		CTakeDamageInfo dmgInfo( this, pAttacker, flCumulativeDamage, nDamageType );
 		gamestats->Event_WeaponHit( pPlayer, info.m_bPrimaryAttack, pPlayer->GetActiveWeapon()->GetClassname(), dmgInfo );
 	}
@@ -1930,7 +1930,7 @@ bool CBaseEntity::HandleShotImpactingWater( const FireBulletsInfo_t &info,
 #ifdef GAME_DLL
 	if ( ShouldDrawUnderwaterBulletBubbles() )
 	{
-		CWaterBullet *pWaterBullet = ( CWaterBullet * )CreateEntityByName( "waterbullet" );
+		auto *pWaterBullet = ( CWaterBullet * )CreateEntityByName( "waterbullet" );
 		if ( pWaterBullet )
 		{
 			pWaterBullet->Spawn( waterTrace.endpos, info.m_vecDirShooting );

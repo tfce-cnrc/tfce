@@ -439,7 +439,7 @@ void CTFHudTimeStatus::SetExtraTimePanels()
 	if ( !TFGameRules() )
 		return;
 
-	CTeamRoundTimer *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( m_iTimerIndex ) );
+	auto *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( m_iTimerIndex ) );
 
 	if ( pTimer && pTimer->IsStopWatchTimer() == true )
 	{
@@ -663,7 +663,7 @@ void CTFHudTimeStatus::OnThink()
 {
 	if ( m_flNextThink < gpGlobals->curtime )
 	{
-		CTeamRoundTimer *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( m_iTimerIndex ) );
+		auto *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( m_iTimerIndex ) );
 
 		if ( TFGameRules() )
 		{
@@ -802,7 +802,7 @@ void CTFHudTimeStatus::OnThink()
 
 	if ( TFGameRules() && TFGameRules()->IsInArenaMode() == true && tf_arena_round_time.GetInt() > 0 )
 	{
-		CHudArenaPlayerCount *pPlayerCount = ( CHudArenaPlayerCount * )GET_HUDELEMENT( CHudArenaPlayerCount );
+		auto *pPlayerCount = ( CHudArenaPlayerCount * )GET_HUDELEMENT( CHudArenaPlayerCount );
 
 		int iSelfX, iSelfY;
 		GetPos( iSelfX, iSelfY );

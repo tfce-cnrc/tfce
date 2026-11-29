@@ -84,7 +84,7 @@ void CreateDeathCallingCard(
 	// Scale down the tombstones a bit
 	if ( pBreakModel )
     {
-        CBaseAnimating *pAnim = dynamic_cast < CBaseAnimating * > ( pBreakModel );
+        auto *pAnim = dynamic_cast < CBaseAnimating * > ( pBreakModel );
         if ( pAnim )
         {
 			pAnim->SetModelScale( 0.9f );

@@ -158,7 +158,7 @@ void CTestItemRoot::ApplySchemeSettings( vgui::IScheme *pScheme )
 	{
 		m_pAddBotButton->AddActionSignalTarget( this );
 	}
-	CExButton *pKickAllBotsButton = dynamic_cast<CExButton*>( m_pBotAdditionPanel->FindChildByName( "KickAllBotsButton" ) );
+	auto *pKickAllBotsButton = dynamic_cast<CExButton*>( m_pBotAdditionPanel->FindChildByName( "KickAllBotsButton" ) );
 	if ( pKickAllBotsButton )
 	{
 		pKickAllBotsButton->AddActionSignalTarget( this );
@@ -208,7 +208,7 @@ void CTestItemRoot::OnSetTestItemKVs( KeyValues *pKV )
 	if ( !pKV )
 		return;
 
-	testitem_itemtypes_t iItemType = (testitem_itemtypes_t)pKV->GetInt("item_type");
+	auto iItemType = (testitem_itemtypes_t)pKV->GetInt("item_type");
 	if ( iItemType <= TI_TYPE_UNKNOWN || iItemType > TI_TYPE_COUNT )
 		return;
 
@@ -232,7 +232,7 @@ void CTestItemRoot::OnSetTestItemKVs( KeyValues *pKV )
 //-----------------------------------------------------------------------------
 void CTestItemRoot::OnButtonChecked( KeyValues *pData )
 {
-	Panel *pPanel = reinterpret_cast<vgui::Panel *>( pData->GetPtr("panel") );
+	auto *pPanel = reinterpret_cast<vgui::Panel *>( pData->GetPtr("panel") );
 
 	if ( pPanel == m_pAutoAddBotsCheckBox )
 	{
@@ -411,7 +411,7 @@ int CTestItemRoot::FindReplaceableItemsForSelectedClass( CUtlVector<item_definit
 	const CEconItemSchema::SortedItemDefinitionMap_t& mapItemDefs = ItemSystem()->GetItemSchema()->GetSortedItemDefinitionMap();
 	FOR_EACH_MAP( mapItemDefs, i )
 	{
-		const CTFItemDefinition *pDef = dynamic_cast<const CTFItemDefinition *>( mapItemDefs[i] );
+		const auto *pDef = dynamic_cast<const CTFItemDefinition *>( mapItemDefs[i] );
 
 		// Never show:
 		//	- Hidden items
@@ -833,7 +833,7 @@ void CTestItemBotControls::PerformLayout( void )
 {
 	BaseClass::PerformLayout();
 
-	CExButton *pButton = dynamic_cast<CExButton*>( FindChildByName( "OkButton" ) );
+	auto *pButton = dynamic_cast<CExButton*>( FindChildByName( "OkButton" ) );
 	if ( pButton )
 	{
 		pButton->SetVisible( !m_bEmbedded );

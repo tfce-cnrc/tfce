@@ -58,7 +58,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 
 	if ( !Q_stricmp( name, "TFBot" ) )
 	{
-		CTFBotSpawner *botSpawner = new CTFBotSpawner( populator );
+		auto *botSpawner = new CTFBotSpawner( populator );
 
 		if ( botSpawner->Parse( data ) == false )
 		{
@@ -71,7 +71,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 	}
 	else if ( !Q_stricmp( name, "Tank" ) )
 	{
-		CTankSpawner *tankSpawner = new CTankSpawner( populator );
+		auto *tankSpawner = new CTankSpawner( populator );
 
 		if ( tankSpawner->Parse( data ) == false )
 		{
@@ -84,7 +84,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 	}
 	else if ( !Q_stricmp( name, "SentryGun" ) )
 	{
-		CSentryGunSpawner *sentrySpawner = new CSentryGunSpawner( populator );
+		auto *sentrySpawner = new CSentryGunSpawner( populator );
 
 		if ( sentrySpawner->Parse( data ) == false )
 		{
@@ -97,7 +97,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 	}
 	else if ( !Q_stricmp( name, "Squad" ) )
 	{
-		CSquadSpawner *squadSpawner = new CSquadSpawner( populator );
+		auto *squadSpawner = new CSquadSpawner( populator );
 
 		if ( squadSpawner->Parse( data ) == false )
 		{
@@ -110,7 +110,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 	}
 	else if ( !Q_stricmp( name, "Mob" ) )
 	{
-		CMobSpawner *mobSpawner = new CMobSpawner( populator );
+		auto *mobSpawner = new CMobSpawner( populator );
 
 		if ( mobSpawner->Parse( data ) == false )
 		{
@@ -123,7 +123,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 	}
 	else if ( !Q_stricmp( name, "RandomChoice" ) )
 	{
-		CRandomChoiceSpawner *randomSpawner = new CRandomChoiceSpawner( populator );
+		auto *randomSpawner = new CRandomChoiceSpawner( populator );
 
 		if ( randomSpawner->Parse( data ) == false )
 		{
@@ -142,7 +142,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 //-----------------------------------------------------------------------
 static EventInfo *ParseEvent( KeyValues *values )
 {
-	EventInfo *eventInfo = new EventInfo;
+	auto *eventInfo = new EventInfo;
 
 	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
@@ -936,7 +936,7 @@ bool CTFBotSpawner::Spawn( const Vector &rawHere, EntityHandleVector_t *result )
 
 	Vector here = rawHere;
 
-	CTFNavArea *area = (CTFNavArea *)TheTFNavMesh()->GetNavArea( here );
+	auto *area = (CTFNavArea *)TheTFNavMesh()->GetNavArea( here );
 	if ( area && area->HasAttributeTF( TF_NAV_NO_SPAWNING ) )
 	{
 		if ( tf_populator_debug.GetBool() ) 
@@ -1224,7 +1224,7 @@ bool CTFBotSpawner::Spawn( const Vector &rawHere, EntityHandleVector_t *result )
 			// charge up our weapons
 
 			// Medigun Ubercharge
-			CWeaponMedigun *medigun = dynamic_cast< CWeaponMedigun * >( newBot->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+			auto *medigun = dynamic_cast< CWeaponMedigun * >( newBot->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 			if ( medigun )
 			{
 				medigun->AddCharge( 1.0f );
@@ -1420,7 +1420,7 @@ bool CTankSpawner::Parse( KeyValues *values )
 //-----------------------------------------------------------------------
 bool CTankSpawner::Spawn( const Vector &here, EntityHandleVector_t *result )
 {
-	CTFTankBoss *tank = (CTFTankBoss *)CreateEntityByName( "tank_boss" );
+	auto *tank = (CTFTankBoss *)CreateEntityByName( "tank_boss" );
 	if ( tank )
 	{
 		tank->SetAbsOrigin( here );
@@ -1504,7 +1504,7 @@ bool CSentryGunSpawner::Parse( KeyValues *values )
 bool CSentryGunSpawner::Spawn( const Vector &here, EntityHandleVector_t *result )
 {
 	// directly create a sentry gun at the precise position and orientation desired
-	CObjectSentrygun *sentry = (CObjectSentrygun *)CreateEntityByName( "obj_sentrygun" );
+	auto *sentry = (CObjectSentrygun *)CreateEntityByName( "obj_sentrygun" );
 	if ( sentry )
 	{
 		sentry->SetAbsOrigin( here );
@@ -1652,7 +1652,7 @@ bool CSquadSpawner::Spawn( const Vector &here, EntityHandleVector_t *result )
 	}
 
 	// create the squad
-	CTFBotSquad *squad = new CTFBotSquad;
+	auto *squad = new CTFBotSquad;
 	if ( squad )
 	{
 		squad->SetFormationSize( m_formationSize );

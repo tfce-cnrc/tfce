@@ -230,7 +230,7 @@ void CTFInventoryManager::OnItemSchemaChanged( void )
 
 	FOR_EACH_VEC( m_pInventories, i )
 	{
-		CTFPlayerInventory *pInventory = assert_cast< CTFPlayerInventory * >( m_pInventories[i].pInventory );
+		auto *pInventory = assert_cast< CTFPlayerInventory * >( m_pInventories[i].pInventory );
 		pInventory->ValidateLoadout();
 	}
 
@@ -258,7 +258,7 @@ void CTFInventoryManager::GenerateBaseItems( void )
 	int iStart = 0;
 	for ( int it = iStart; it != mapItems.InvalidIndex(); it = mapItems.NextInorder( it ) )
 	{
-		CEconItemView *pItem = new CEconItemView;
+		auto *pItem = new CEconItemView;
 		pItem->Init( mapItems[it]->GetDefinitionIndex(), AE_USE_SCRIPT_VALUE, false );
 		m_pBaseLoadoutItems.AddToTail( pItem );
 	}
@@ -923,7 +923,7 @@ void CTFPlayerInventory::RebuildSchemaItems( void )
 	const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
 	FOR_EACH_MAP( mapItems, i )
 	{
-		const CTFItemDefinition *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
+		const auto *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
 		if ( !TF_IsSchemaItemSelectable( pDef ) )
 			continue;
 
@@ -1039,7 +1039,7 @@ void CTFPlayerInventory::LoadLocalLoadout( void )
 	memset( m_ActivePreset, 0, sizeof( m_ActivePreset ) );
 	memset( m_PresetItems, 0xFF, sizeof( m_PresetItems ) );
 
-	KeyValues *pLoadoutKV = new KeyValues( "loadout" );
+	auto *pLoadoutKV = new KeyValues( "loadout" );
 	if ( g_pFullFileSystem && pLoadoutKV->LoadFromFile( g_pFullFileSystem, LOCAL_LOADOUT_FILE, "MOD" ) )
 	{
 		// Customizations
@@ -1048,7 +1048,7 @@ void CTFPlayerInventory::LoadLocalLoadout( void )
 		{
 			FOR_EACH_TRUE_SUBKEY( pCustomizationsKV, pItemKV )
 			{
-				const item_definition_index_t unDefIndex = (item_definition_index_t)V_atoi( pItemKV->GetName() );
+				const auto unDefIndex = (item_definition_index_t)V_atoi( pItemKV->GetName() );
 				const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( unDefIndex );
 				if ( !pDef )
 					continue;
@@ -1124,7 +1124,7 @@ void CTFPlayerInventory::SaveLocalLoadout( void )
 	if ( !g_pFullFileSystem )
 		return;
 
-	KeyValues *pLoadoutKV = new KeyValues( "loadout" );
+	auto *pLoadoutKV = new KeyValues( "loadout" );
 
 	KeyValues *pActivePresetKV = pLoadoutKV->FindKey( "active_preset", true );
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
@@ -1489,7 +1489,7 @@ void CTFInventoryManager::UpdateLoadoutForServer( void )
 
 	// The engine takes ownership of the KeyValues
 	extern ConVar tf_respawn_on_loadoutchanges;
-	KeyValues *pKV = new KeyValues( "loadout" );
+	auto *pKV = new KeyValues( "loadout" );
 	pKV->SetBool( "respawn", tf_respawn_on_loadoutchanges.GetBool() );
 	m_LocalInventory.WriteLoadoutToKV( pKV->FindKey( "items", true ) );
 	engine->ServerCmdKeyValues( pKV );

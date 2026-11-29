@@ -373,7 +373,7 @@ bool CTFWearable::ShouldDraw()
 	else
 	{
 		// See if the visibility is controlled by a weapon.
-		CTFWeaponBase *pWeapon = assert_cast< CTFWeaponBase* >( GetWeaponAssociatedWith() );
+		auto *pWeapon = assert_cast< CTFWeaponBase* >( GetWeaponAssociatedWith() );
 		if ( pWeapon )
 		{
 			// If the weapon isn't active, don't draw
@@ -535,7 +535,7 @@ bool CTFWearable::UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState )
 			// We must use team 0 for disguise weapons.
 			UpdateDisguiseBodygroups( pTFOwner, pDisguiseTarget, pItem, 0, iState );
 
-			CTFMechanicalArm* pMechArm = dynamic_cast<CTFMechanicalArm*>(pDisguiseWeapon);
+			auto* pMechArm = dynamic_cast<CTFMechanicalArm*>(pDisguiseWeapon);
 			if (pMechArm) {
 				// Hack, Short circuit is special case and should be off if it is the disguise weapon.
 				// Directly set the bodygroup since UpdateDisguiseBodygroups doesn't work for this weapon
@@ -611,7 +611,7 @@ int CTFWearable::GetSkin()
 	// See if the item wants to override the skin
 	int nSkin = -1;
 
-	CBaseCombatWeapon *pWeapon = assert_cast< CBaseCombatWeapon* >( GetWeaponAssociatedWith() );
+	auto *pWeapon = assert_cast< CBaseCombatWeapon* >( GetWeaponAssociatedWith() );
 	if ( pWeapon )
 	{
 		CEconItemView *pItem = pWeapon->GetAttributeContainer()->GetItem();

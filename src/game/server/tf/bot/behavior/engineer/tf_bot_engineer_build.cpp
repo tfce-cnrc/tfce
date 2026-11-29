@@ -71,10 +71,10 @@ EventDesiredResult< CTFBot > CTFBotEngineerBuild::OnTerritoryLost( CTFBot *me, i
 // Hack to disable ammo/health gathering elsewhere
 QueryResultType CTFBotEngineerBuild::ShouldHurry( const INextBot *meBot ) const
 {
-	CTFBot *me = (CTFBot *)meBot->GetEntity();
+	auto *me = (CTFBot *)meBot->GetEntity();
 
-	CObjectSentrygun *mySentry = (CObjectSentrygun *)me->GetObjectOfType( OBJ_SENTRYGUN );
-	CObjectDispenser *myDispenser = (CObjectDispenser *)me->GetObjectOfType( OBJ_DISPENSER );
+	auto *mySentry = (CObjectSentrygun *)me->GetObjectOfType( OBJ_SENTRYGUN );
+	auto *myDispenser = (CObjectDispenser *)me->GetObjectOfType( OBJ_DISPENSER );
 
 	if ( mySentry && myDispenser && !mySentry->IsBuilding() && !myDispenser->IsBuilding() && me->GetActiveTFWeapon() && me->GetActiveTFWeapon()->GetWeaponID() == TF_WEAPON_WRENCH )
 	{
@@ -95,8 +95,8 @@ QueryResultType CTFBotEngineerBuild::ShouldHurry( const INextBot *meBot ) const
 //---------------------------------------------------------------------------------------------
 QueryResultType CTFBotEngineerBuild::ShouldAttack( const INextBot *meBot, const CKnownEntity *them ) const
 {
-	CTFBot *me = (CTFBot *)meBot->GetEntity();
-	CObjectSentrygun *mySentry = (CObjectSentrygun *)me->GetObjectOfType( OBJ_SENTRYGUN );
+	auto *me = (CTFBot *)meBot->GetEntity();
+	auto *mySentry = (CObjectSentrygun *)me->GetObjectOfType( OBJ_SENTRYGUN );
 
 	CTFPlayer *themPlayer = ToTFPlayer( them->GetEntity() );
 

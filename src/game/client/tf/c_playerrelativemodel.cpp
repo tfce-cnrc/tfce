@@ -12,7 +12,7 @@
 //-----------------------------------------------------------------------------
 C_PlayerRelativeModel *C_PlayerRelativeModel::Create( const char *pszModelName, C_BaseEntity *pParent, Vector vecOffset, QAngle angleOffset, float flAnimSpeed, float flLifetime, int iFlags )
 {
-	C_PlayerRelativeModel *pFlash = new C_PlayerRelativeModel;
+	auto *pFlash = new C_PlayerRelativeModel;
 	if ( !pFlash )
 		return nullptr;
 
@@ -101,7 +101,7 @@ void C_PlayerRelativeModel::ClientThink( void )
 //-----------------------------------------------------------------------------
 C_MerasmusBombEffect *C_MerasmusBombEffect::Create( const char *pszModelName, C_TFPlayer *pParent, Vector vecOffset, QAngle angleOffset, float flAnimSpeed, float flLifetime, int iFlags )
 {
-	C_MerasmusBombEffect *pFlash = new C_MerasmusBombEffect;
+	auto *pFlash = new C_MerasmusBombEffect;
 	if ( !pFlash )
 		return nullptr;
 

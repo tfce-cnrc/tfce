@@ -195,7 +195,7 @@ void CObjectSapper::FinishedBuilding( void )
 		{
 			GetParentObject()->OnAddSapper();
 
-			CBaseObject *pObject = dynamic_cast<CBaseObject *>( m_hBuiltOnEntity.Get() );
+			auto *pObject = dynamic_cast<CBaseObject *>( m_hBuiltOnEntity.Get() );
 			if ( pObject )
 			{
 				if ( GetBuilder() && pObject->GetBuilder() )
@@ -334,7 +334,7 @@ bool CObjectSapper::IsParentValid( void )
 		}
 		else
 		{
-			CBaseObject *pObject = dynamic_cast<CBaseObject *>( pEntity ); 
+			auto *pObject = dynamic_cast<CBaseObject *>( pEntity ); 
 			if ( pObject )
 			{
 				bValid = true;
@@ -376,7 +376,7 @@ const char* CObjectSapper::GetSapperModelName( SapperModel_t nModel, const char 
 		{
 			if ( GetBuilder() )
 			{
-				CTFWeaponBuilder *pWeapon = dynamic_cast< CTFWeaponBuilder* >( GetBuilder()->Weapon_GetWeaponByType( TF_WPN_TYPE_BUILDING ) );
+				auto *pWeapon = dynamic_cast< CTFWeaponBuilder* >( GetBuilder()->Weapon_GetWeaponByType( TF_WPN_TYPE_BUILDING ) );
 				if ( pWeapon )
 				{
 					pchModelName = pWeapon->GetWorldModel();
@@ -427,7 +427,7 @@ const char* CObjectSapper::GetSapperSoundName( void )
 		const char *pchModelName = nullptr;
 		if ( GetBuilder() )
 		{
-			CTFWeaponBuilder *pWeapon = dynamic_cast< CTFWeaponBuilder* >( GetBuilder()->Weapon_GetWeaponByType( TF_WPN_TYPE_BUILDING ) );
+			auto *pWeapon = dynamic_cast< CTFWeaponBuilder* >( GetBuilder()->Weapon_GetWeaponByType( TF_WPN_TYPE_BUILDING ) );
 			if ( pWeapon )
 			{
 				pchModelName = pWeapon->GetWorldModel();
@@ -609,7 +609,7 @@ int CObjectSapper::OnTakeDamage( const CTakeDamageInfo &info )
 	{
 		// See if the weapon has a "I damage sappers" attribute on it
 		int iDmgSappers = 0;
-		CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>(info.GetWeapon());
+		auto *pWeapon = dynamic_cast<CTFWeaponBase *>(info.GetWeapon());
 		if ( pWeapon )
 		{
 			CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iDmgSappers, set_dmg_apply_to_sapper );
@@ -627,7 +627,7 @@ int CObjectSapper::OnTakeDamage( const CTakeDamageInfo &info )
 			localDamageInfo.AddDamageType( DMG_FROM_OTHER_SAPPER );
 
 			// If there's a matching teleporter with a sapper then have that sapper take damage, too.
-			CObjectTeleporter *pParentTeleporter = dynamic_cast< CObjectTeleporter * >( GetParentObject() );
+			auto *pParentTeleporter = dynamic_cast< CObjectTeleporter * >( GetParentObject() );
 			if ( pParentTeleporter )
 			{
 				// GetMatchingTeleporter is set when a matching teleporter is ACTIVE
@@ -636,7 +636,7 @@ int CObjectSapper::OnTakeDamage( const CTakeDamageInfo &info )
 				if ( pMatchingTeleporter && pMatchingTeleporter->HasSapper() )
 				{
 					// Do damage to any attached buildings
-					IHasBuildPoints *pBPInterface = dynamic_cast< IHasBuildPoints * >( pMatchingTeleporter );
+					auto *pBPInterface = dynamic_cast< IHasBuildPoints * >( pMatchingTeleporter );
 					int iNumObjects = pBPInterface->GetNumObjectsOnMe();
 					for ( int iPoint = 0 ; iPoint < iNumObjects ; iPoint++ )
 					{
@@ -757,7 +757,7 @@ bool CObjectSapper::ApplyRoboSapperEffects( CTFPlayer *pTarget, float flDuration
 	int iStunFlags = TF_STUN_MOVEMENT | TF_STUN_CONTROLS | TF_STUN_NO_EFFECTS;
 
 	// Giants and players can't be fully incapacitated - only slowed
-	CTFBot *pTFBot = static_cast<CTFBot *>( pTarget );
+	auto *pTFBot = static_cast<CTFBot *>( pTarget );
 	if ( ( pTFBot && pTFBot->IsMiniBoss() ) || !pTFBot )
 	{
 		iStunFlags = TF_STUN_MOVEMENT;

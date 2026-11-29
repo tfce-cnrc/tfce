@@ -22,7 +22,7 @@ CMerasmusBody::CMerasmusBody( INextBot *bot ) : IBody( bot )
 //-------------------------------------------------------------------------------------------
 bool CMerasmusBody::StartActivity( Activity act, unsigned int flags )
 {
-	CMerasmus *me = (CMerasmus *)GetBot()->GetEntity();
+	auto *me = (CMerasmus *)GetBot()->GetEntity();
 
 	int animSequence = ::SelectWeightedSequence( me->GetModelPtr(), act, me->GetSequence() );
 
@@ -44,7 +44,7 @@ bool CMerasmusBody::StartActivity( Activity act, unsigned int flags )
 //-------------------------------------------------------------------------------------------
 void CMerasmusBody::Update( void )
 {
-	CMerasmus *me = (CMerasmus *)GetBot()->GetEntity();
+	auto *me = (CMerasmus *)GetBot()->GetEntity();
 
 	if ( m_moveXPoseParameter < 0 )
 	{

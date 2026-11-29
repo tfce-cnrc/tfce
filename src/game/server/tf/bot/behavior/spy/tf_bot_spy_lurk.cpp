@@ -43,7 +43,7 @@ ActionResult< CTFBot >	CTFBotSpyLurk::Update( CTFBot *me, float interval )
 	const CKnownEntity *threat = me->GetVisionInterface()->GetPrimaryKnownThreat();
 	if ( threat && threat->GetEntity() )
 	{
-		CBaseObject *enemyObject = dynamic_cast< CBaseObject * >( threat->GetEntity() );
+		auto *enemyObject = dynamic_cast< CBaseObject * >( threat->GetEntity() );
 		if ( enemyObject && !enemyObject->HasSapper() && me->IsEnemy( enemyObject ) )
 		{
 			return SuspendFor( new CTFBotSpySap( enemyObject ), "Sapping an enemy object" );

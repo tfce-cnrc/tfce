@@ -88,7 +88,7 @@ void CLitSmokeEmitter::StartRender( VMatrix &effectMatrix )
 
 void CLitSmokeEmitter::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const LitSmokeParticle *pParticle = (const LitSmokeParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const LitSmokeParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		float	tLifetime = pParticle->m_flLifetime / pParticle->m_flDieTime;
@@ -122,7 +122,7 @@ void CLitSmokeEmitter::SimulateParticles( CParticleSimulateIterator *pIterator )
 	// Make sure they've called Init().
 	Assert( m_bInitted );
 	
-	LitSmokeParticle *pParticle = (LitSmokeParticle*)pIterator->GetFirst();
+	auto *pParticle = (LitSmokeParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Should this particle die?

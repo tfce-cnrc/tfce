@@ -155,13 +155,13 @@ public:
 	
 	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		UTLMAP *pUtlMap = (UTLMAP *)fieldInfo.pField;
+		auto *pUtlMap = (UTLMAP *)fieldInfo.pField;
 		pUtlMap->RemoveAll();
 	}
 
 	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		UTLMAP *pUtlMap = (UTLMAP *)fieldInfo.pField;
+		auto *pUtlMap = (UTLMAP *)fieldInfo.pField;
 		return ( pUtlMap->Count() == 0 );
 	}
 	

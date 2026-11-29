@@ -730,7 +730,7 @@ void CBreakable::VPhysicsCollision( int index, gamevcollisionevent_t *pEvent )
 
 		// We're to take normal damage from this
 		int damageType;
-		IBreakableWithPropData *pBreakableInterface = assert_cast<IBreakableWithPropData*>(this);
+		auto *pBreakableInterface = assert_cast<IBreakableWithPropData*>(this);
 		float damage = CalculateDefaultPhysicsDamage( index, pEvent, m_impactEnergyScale, true, damageType, pBreakableInterface->GetPhysicsDamageTable() );
 		if ( damage > 0 )
 		{

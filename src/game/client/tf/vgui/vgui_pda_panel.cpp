@@ -82,7 +82,7 @@ C_BaseCombatWeapon *CPDAPanel::GetOwningWeapon()
 	if (!pOwner)
 		return nullptr;
 
-	C_BaseViewModel *pViewModel = dynamic_cast< C_BaseViewModel * >( pOwner );
+	auto *pViewModel = dynamic_cast< C_BaseViewModel * >( pOwner );
 	if ( !pViewModel )
 		return nullptr;
 
@@ -245,7 +245,7 @@ CPDAPanel_Spy_Invis_Pocket::CPDAPanel_Spy_Invis_Pocket( vgui::Panel *parent, con
 {
 	vgui::ivgui()->AddTickSignal( GetVPanel() );
 
-	CircularProgressBar* pCircularProgressBar = new CircularProgressBar( this, "InvisProgress" );
+	auto* pCircularProgressBar = new CircularProgressBar( this, "InvisProgress" );
 	pCircularProgressBar->SetReverseProgress( true );
 	m_pInvisProgress = pCircularProgressBar;
 	m_flPrevProgress = -1;

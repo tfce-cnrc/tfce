@@ -270,7 +270,7 @@ CTFDroppedWeapon *CTFDroppedWeapon::Create( CTFPlayer *pLastOwner, const Vector 
 	// make sure we clean up the same item that was dropped before dropping a new one
 	for ( int i=0; i<CTFDroppedWeapon::AutoList().Count(); ++i )
 	{
-		CTFDroppedWeapon *pDroppedWeapon = static_cast< CTFDroppedWeapon* >( CTFDroppedWeapon::AutoList()[i] );
+		auto *pDroppedWeapon = static_cast< CTFDroppedWeapon* >( CTFDroppedWeapon::AutoList()[i] );
 		if ( pDroppedWeapon->m_Item.GetItemID() == pItem->GetItemID() && pDroppedWeapon->m_Item.GetItemDefIndex() == pItem->GetItemDefIndex() && pDroppedWeapon->m_hPlayer.Get() == pLastOwner )
 		{
 			UTIL_Remove( pDroppedWeapon );
@@ -282,7 +282,7 @@ CTFDroppedWeapon *CTFDroppedWeapon::Create( CTFPlayer *pLastOwner, const Vector 
 	int nNumToRemove = CTFDroppedWeapon::AutoList().Count() - nNumRemoved - MAX_DROPPED_WEAPON_COUNT;
 	for ( int i=0; i<CTFDroppedWeapon::AutoList().Count() && nNumToRemove > 0; ++i )
 	{
-		CTFDroppedWeapon *pDroppedWeapon = static_cast< CTFDroppedWeapon* >( CTFDroppedWeapon::AutoList()[i] );
+		auto *pDroppedWeapon = static_cast< CTFDroppedWeapon* >( CTFDroppedWeapon::AutoList()[i] );
 
 		// skip item that we already marked for deletion
 		if ( pDroppedWeapon->IsMarkedForDeletion() )
@@ -292,7 +292,7 @@ CTFDroppedWeapon *CTFDroppedWeapon::Create( CTFPlayer *pLastOwner, const Vector 
 		nNumToRemove--;
 	}
 
-	CTFDroppedWeapon *pDroppedWeapon = static_cast<CTFDroppedWeapon*>( CBaseAnimating::CreateNoSpawn( "tf_dropped_weapon", vecOrigin, vecAngles ) );
+	auto *pDroppedWeapon = static_cast<CTFDroppedWeapon*>( CBaseAnimating::CreateNoSpawn( "tf_dropped_weapon", vecOrigin, vecAngles ) );
 	if ( pDroppedWeapon )
 	{
 		pDroppedWeapon->SetModelName( AllocPooledString( pszModelName ) );
@@ -332,7 +332,7 @@ void CTFDroppedWeapon::InitDroppedWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWe
 	// A dropped medigun shows its remaining charge draining away.
 	if ( !bIsSuicide )
 	{
-		CWeaponMedigun *pMedigun = dynamic_cast< CWeaponMedigun* >( pWeapon );
+		auto *pMedigun = dynamic_cast< CWeaponMedigun* >( pWeapon );
 		if ( pMedigun )
 		{
 			m_flChargeLevel.Set( pMedigun->GetChargeLevel() );

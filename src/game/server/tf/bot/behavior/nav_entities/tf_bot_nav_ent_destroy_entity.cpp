@@ -99,7 +99,7 @@ ActionResult< CTFBot >	CTFBotNavEntDestroyEntity::Update( CTFBot *me, float inte
 			{
 				// demomen use stickybombs to destroy the barrier
 				CTFWeaponBase *myCurrentWeapon = me->m_Shared.GetActiveTFWeapon();
-				CTFPipebombLauncher *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+				auto *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 
 				if ( myCurrentWeapon && myCurrentWeapon->GetWeaponID() != TF_WEAPON_PIPEBOMBLAUNCHER )
 				{

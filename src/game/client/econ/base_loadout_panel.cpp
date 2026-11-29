@@ -427,7 +427,7 @@ void CBaseLoadoutPanel::LinkModelPanelControllerNavigation( bool bForceRelink )
 //-----------------------------------------------------------------------------
 void CBaseLoadoutPanel::OnItemPanelEntered( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 
 	if ( pItemPanel && IsVisible() )
 	{
@@ -449,7 +449,7 @@ void CBaseLoadoutPanel::OnItemPanelEntered( vgui::Panel *panel )
 //-----------------------------------------------------------------------------
 void CBaseLoadoutPanel::OnItemPanelExited( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 
 	if ( pItemPanel && IsVisible() )
 	{

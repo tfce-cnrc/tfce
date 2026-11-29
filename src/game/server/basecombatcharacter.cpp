@@ -137,7 +137,7 @@ void *SendProxy_SendBaseCombatCharacterLocalDataTable( const SendProp *pProp, co
 	// Only send to local player if this is a player
 	pRecipients->ClearAllRecipients();
 	
-	CBaseCombatCharacter *pBCC = ( CBaseCombatCharacter * )pStruct;
+	auto *pBCC = ( CBaseCombatCharacter * )pStruct;
 	if ( pBCC != nullptr)
 	{
 		if ( pBCC->IsPlayer() )
@@ -1138,7 +1138,7 @@ void CBaseCombatCharacter::FixupBurningServerRagdoll( CBaseEntity *pRagdoll )
 		return;
 
 	// Move the fire effects entity to the ragdoll
-	CEntityFlame *pFireChild = dynamic_cast<CEntityFlame *>( GetEffectEntity() );
+	auto *pFireChild = dynamic_cast<CEntityFlame *>( GetEffectEntity() );
 	if ( pFireChild )
 	{
 		SetEffectEntity( nullptr );
@@ -1896,7 +1896,7 @@ bool CBaseCombatCharacter::Weapon_CanUse( CBaseCombatWeapon *pWeapon )
 //-----------------------------------------------------------------------------
 CBaseCombatWeapon *CBaseCombatCharacter::Weapon_Create( const char *pWeaponName )
 {
-	CBaseCombatWeapon *pWeapon = static_cast<CBaseCombatWeapon *>( Create( pWeaponName, GetLocalOrigin(), GetLocalAngles(), this ) );
+	auto *pWeapon = static_cast<CBaseCombatWeapon *>( Create( pWeaponName, GetLocalOrigin(), GetLocalAngles(), this ) );
 
 	return pWeapon;
 }
@@ -2372,7 +2372,7 @@ CBaseEntity *CBaseCombatCharacter::FindHealthItem( const Vector &vecPosition, co
 
 	for ( int i = 0; i < count; i++ )
 	{
-		CItem *pItem = dynamic_cast<CItem *>(list[ i ]);
+		auto *pItem = dynamic_cast<CItem *>(list[ i ]);
 
 		if( pItem )
 		{
@@ -2708,7 +2708,7 @@ void CBaseCombatCharacter::VPhysicsShadowCollision( int index, gamevcollisioneve
 
 			if ( pPassenger->IsPlayer() )
 			{
-				CBasePlayer *pPlayer = assert_cast<CBasePlayer *>(pPassenger);
+				auto *pPlayer = assert_cast<CBasePlayer *>(pPassenger);
 				if( damage >= GetMaxHealth() )
 				{
 					pPlayer->RumbleEffect( RUMBLE_357, 0, RUMBLE_FLAG_RESTART );

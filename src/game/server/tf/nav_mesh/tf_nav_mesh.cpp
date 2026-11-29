@@ -69,7 +69,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( baseArea );
+		auto *area = static_cast< CTFNavArea * >( baseArea );
 
 		// no drop-downs or jumps
 		if ( area->GetParent() && !area->GetParent()->IsContiguous( area ) )
@@ -103,7 +103,7 @@ public:
 			float totalVisibleThreatArea = 0.0f;
 			FOR_EACH_VEC( collector.m_area, it )
 			{
-				CTFNavArea *visArea = static_cast< CTFNavArea * >( collector.m_area[ it ] );
+				auto *visArea = static_cast< CTFNavArea * >( collector.m_area[ it ] );
 
 				if ( visArea->GetIncursionDistance( m_teamToAmbush ) < enemyIncursionDistanceAtArea )
 				{
@@ -152,7 +152,7 @@ void CMD_SelectAmbushAreas( void )
 	if ( player == nullptr )
 		return;
 
-	CTFNavArea *searchSourceArea = static_cast< CTFNavArea * >( player->GetLastKnownArea() );
+	auto *searchSourceArea = static_cast< CTFNavArea * >( player->GetLastKnownArea() );
 
 	int teamToAmbush = GetEnemyTeam( player->GetTeamNumber() );
 
@@ -566,7 +566,7 @@ public:
 
 	bool operator()( CNavArea *area )
 	{
-		CTFNavArea *doorArea = static_cast< CTFNavArea * >(area);
+		auto *doorArea = static_cast< CTFNavArea * >(area);
 		doorArea->OnDoorCreated( m_door );
 		++m_count;
 		return true;
@@ -584,7 +584,7 @@ void CTFNavMesh::OnDoorCreated( CBaseEntity *door )
 {
 	Extent doorExtent;
 
-	CBaseDoor *funcDoor = dynamic_cast< CBaseDoor * >(door);
+	auto *funcDoor = dynamic_cast< CBaseDoor * >(door);
 	if ( funcDoor )
 	{
 		QAngle savedAngles = funcDoor->GetLocalAngles();
@@ -601,7 +601,7 @@ void CTFNavMesh::OnDoorCreated( CBaseEntity *door )
 	}
 	else
 	{
-		CBasePropDoor *propDoor = dynamic_cast< CBasePropDoor * >(door);
+		auto *propDoor = dynamic_cast< CBasePropDoor * >(door);
 		if ( propDoor )
 		{
 			propDoor->ComputeDoorExtent( &doorExtent, CBasePropDoor::DOOR_EXTENT_CLOSED );
@@ -655,7 +655,7 @@ void TestAndBlockOverlappingAreas( CBaseEntity *entity )
 
 	for( int i=0; i<overlapVector.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)overlapVector[i];
+		auto *area = (CTFNavArea *)overlapVector[i];
 
 		const float tolerance = 1.0f;
 		if ( fabs( area->GetCorner( NORTH_WEST ).z - area->GetCorner( NORTH_EAST ).z ) < tolerance )
@@ -731,7 +731,7 @@ void CTFNavMesh::ComputeBlockedAreas( void )
 	// clear all blocked state
 	FOR_EACH_VEC( TheNavAreas, it )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+		auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 		area->UnblockArea();
 	}
 
@@ -796,7 +796,7 @@ void CTFNavMesh::ComputeBlockedAreas( void )
 
 		for( int i=0; i<doorAreas.m_area.Count(); ++i )
 		{
-			CTFNavArea *area = (CTFNavArea *)doorAreas.m_area[i];
+			auto *area = (CTFNavArea *)doorAreas.m_area[i];
 
 			bool isDoorBlocking;
 			if ( area->HasAttributeTF( TF_NAV_DOOR_ALWAYS_BLOCKS ) )
@@ -911,7 +911,7 @@ void CTFNavMesh::ComputeLegalBombDropAreas( void )
 
 	FOR_EACH_VEC( TheNavAreas, it )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+		auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 
 		if ( area->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE ) )
 		{
@@ -938,7 +938,7 @@ void CTFNavMesh::ComputeLegalBombDropAreas( void )
 	while( !CNavArea::IsOpenListEmpty() )
 	{
 		// get next area to check
-		CTFNavArea *area = static_cast< CTFNavArea * >( CNavArea::PopOpenList() );
+		auto *area = static_cast< CTFNavArea * >( CNavArea::PopOpenList() );
 
 		// explore adjacent floor areas
 		adjAreaVector.RemoveAll();
@@ -956,7 +956,7 @@ void CTFNavMesh::ComputeLegalBombDropAreas( void )
 		FOR_EACH_VEC( adjAreaVector, vit )
 		{
 			const NavConnect *connect = adjAreaVector[ vit ];
-			CTFNavArea *adjArea = static_cast< CTFNavArea * >( connect->area );
+			auto *adjArea = static_cast< CTFNavArea * >( connect->area );
 
 			if ( adjArea->IsMarked() )
 			{
@@ -1014,7 +1014,7 @@ void CTFNavMesh::ComputeBombTargetDistance()
 		return;
 	}
 
-	CTFNavArea *zoneArea = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( zone->WorldSpaceCenter(), false, 500.0f, true );
+	auto *zoneArea = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( zone->WorldSpaceCenter(), false, 500.0f, true );
 	if ( !zoneArea )
 	{
 		Warning( "No nav area for bomb delivery zone." );
@@ -1024,7 +1024,7 @@ void CTFNavMesh::ComputeBombTargetDistance()
 	// invalidate all travel distances
 	FOR_EACH_VEC( TheNavAreas, it )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+		auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 		area->m_distanceToBombTarget = -1.0f;
 	}
 
@@ -1040,7 +1040,7 @@ void CTFNavMesh::ComputeBombTargetDistance()
 	while( !CNavArea::IsOpenListEmpty() )
 	{
 		// get next area to check
-		CTFNavArea *area = static_cast< CTFNavArea * >( CNavArea::PopOpenList() );
+		auto *area = static_cast< CTFNavArea * >( CNavArea::PopOpenList() );
 
 		// explore adjacent floor areas
 		adjAreaVector.RemoveAll();
@@ -1058,7 +1058,7 @@ void CTFNavMesh::ComputeBombTargetDistance()
 		FOR_EACH_VEC( adjAreaVector, vit )
 		{
 			const NavConnect *connect = adjAreaVector[ vit ];
-			CTFNavArea *adjArea = static_cast< CTFNavArea * >( connect->area );
+			auto *adjArea = static_cast< CTFNavArea * >( connect->area );
 
 			if ( area->ComputeAdjacentConnectionHeightChange( adjArea ) > TF_PLAYER_JUMP_HEIGHT )
 			{
@@ -1130,7 +1130,7 @@ void CTFNavMesh::RecomputeInternalData( void )
 		// update point-conditionally blocked areas
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 
 			if ( area->HasAttributeTF( TF_NAV_BLOCKED_UNTIL_POINT_CAPTURE ) )
 			{
@@ -1144,7 +1144,7 @@ void CTFNavMesh::RecomputeInternalData( void )
 		// update point-conditionally blocked areas
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 
 			if ( area->HasAttributeTF( TF_NAV_BLOCKED_UNTIL_POINT_CAPTURE ) )
 			{
@@ -1223,7 +1223,7 @@ void CTFNavMesh::OnObjectChanged()
 	// Get a list of all sentries that aren't being carried or dying.
 	for ( int oit = 0; oit < IBaseObjectAutoList::AutoList().Count(); ++oit )
 	{
-		CBaseObject* obj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[ oit ] );
+		auto* obj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[ oit ] );
 
 		if ( obj->ObjectType() == OBJ_SENTRYGUN )
 		{
@@ -1241,7 +1241,7 @@ void CTFNavMesh::OnObjectChanged()
 		//  not useful.
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea *>( TheNavAreas[ it ] );
+			auto *area = static_cast< CTFNavArea *>( TheNavAreas[ it ] );
 
 			// Check all active sentries against this area.
 			FOR_EACH_VEC( ActiveSentries, oit )
@@ -1287,7 +1287,7 @@ bool CTFNavMesh::IsSentryGunHere( CTFNavArea *area ) const
 		// Walk through all the objects built by players
 		for ( int oit = 0; oit < IBaseObjectAutoList::AutoList().Count(); ++oit )
 		{
-			CBaseObject* obj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[ oit ] );
+			auto* obj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[ oit ] );
 
 			if ( obj->ObjectType() == OBJ_SENTRYGUN )
 			{
@@ -1311,7 +1311,7 @@ void CTFNavMesh::CollectBuiltObjects( CUtlVector< CBaseObject * > *collectionVec
 	// check all active sentries against this area
 	for ( int oit = 0; oit < IBaseObjectAutoList::AutoList().Count(); ++oit )
 	{
-		CBaseObject* obj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[ oit ] );
+		auto* obj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[ oit ] );
 
 		if ( team == TEAM_ANY || obj->GetTeamNumber() == team )
 		{
@@ -1429,7 +1429,7 @@ void CTFNavMesh::ComputeIncursionDistances( void )
 	// invalidate all travel distances
 	FOR_EACH_VEC( TheNavAreas, it )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+		auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 
 		for ( float &distanceFromSpawnRoom : area->m_distanceFromSpawnRoom )
 		{
@@ -1441,7 +1441,7 @@ void CTFNavMesh::ComputeIncursionDistances( void )
 	bool isBlueComputed = false;
 	for ( int i=0; i<IFuncRespawnRoomAutoList::AutoList().Count(); ++i )
 	{
-		CFuncRespawnRoom *spawnRoom = static_cast< CFuncRespawnRoom* >( IFuncRespawnRoomAutoList::AutoList()[i] );
+		auto *spawnRoom = static_cast< CFuncRespawnRoom* >( IFuncRespawnRoomAutoList::AutoList()[i] );
 
 		if ( !spawnRoom->GetActive() )
 			continue;
@@ -1452,7 +1452,7 @@ void CTFNavMesh::ComputeIncursionDistances( void )
 		// find a spawn point inside this room
 		for ( int i=0; i<ITFTeamSpawnAutoList::AutoList().Count(); ++i )
 		{
-			CTFTeamSpawn *spawnSpot = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
+			auto *spawnSpot = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
 
 			if ( !spawnSpot->IsTriggered( nullptr ) )
 				continue;
@@ -1469,7 +1469,7 @@ void CTFNavMesh::ComputeIncursionDistances( void )
 			if ( spawnRoom->PointIsWithin( spawnSpot->GetAbsOrigin() ) )
 			{
 				// found a valid spawn spot in an active spawn room, compute travel distances throughout the nav mesh
-				CTFNavArea *spawnArea = static_cast< CTFNavArea * >( TheTFNavMesh()->GetNearestNavArea( spawnSpot ) );
+				auto *spawnArea = static_cast< CTFNavArea * >( TheTFNavMesh()->GetNearestNavArea( spawnSpot ) );
 				if ( spawnArea )
 				{
 					ComputeIncursionDistances( spawnArea, spawnSpot->GetTeamNumber() );
@@ -1508,7 +1508,7 @@ void CTFNavMesh::ComputeIncursionDistances( void )
 
 		for( int i=0; i<TheNavAreas.Count(); ++i )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
 
 			if ( area->GetIncursionDistance( TF_TEAM_BLUE ) > maxBlueIncursionDistance )
 			{
@@ -1518,7 +1518,7 @@ void CTFNavMesh::ComputeIncursionDistances( void )
 
 		for( int i=0; i<TheNavAreas.Count(); ++i )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
 
 			if ( area->GetIncursionDistance( TF_TEAM_BLUE ) >= 0.0f )
 			{
@@ -1554,7 +1554,7 @@ void CTFNavMesh::ComputeIncursionDistances( CTFNavArea *spawnArea, int team )
 	while( !CNavArea::IsOpenListEmpty() )
 	{
 		// get next area to check
-		CTFNavArea *area = static_cast< CTFNavArea * >( CNavArea::PopOpenList() );
+		auto *area = static_cast< CTFNavArea * >( CNavArea::PopOpenList() );
 		
 		bool bIgnoreBlockedAreas = false;
 
@@ -1591,7 +1591,7 @@ void CTFNavMesh::ComputeIncursionDistances( CTFNavArea *spawnArea, int team )
 		FOR_EACH_VEC( adjAreaVector, vit )
 		{
 			const NavConnect *connect = adjAreaVector[ vit ];
-			CTFNavArea *adjArea = static_cast< CTFNavArea * >( connect->area );
+			auto *adjArea = static_cast< CTFNavArea * >( connect->area );
 
 			if ( area->ComputeAdjacentConnectionHeightChange( adjArea ) > TF_PLAYER_JUMP_HEIGHT )
 			{
@@ -1636,7 +1636,7 @@ void CTFNavMesh::ComputeInvasionAreas( void )
 
 	FOR_EACH_VEC( TheNavAreas, it )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+		auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 		
 		area->ComputeInvasionAreaVectors();
 	}
@@ -1672,7 +1672,7 @@ public:
 			 m_room->PointIsWithin( baseArea->GetCorner( SOUTH_WEST ) + stepHeight ) ||
 			 m_room->PointIsWithin( baseArea->GetCorner( SOUTH_EAST ) + stepHeight ) )
 		{
-			CTFNavArea *area = (CTFNavArea *)baseArea;
+			auto *area = (CTFNavArea *)baseArea;
 
 			area->SetAttributeTF( ( m_team == TF_TEAM_RED ) ? TF_NAV_SPAWN_ROOM_RED : TF_NAV_SPAWN_ROOM_BLUE );
 
@@ -1698,7 +1698,7 @@ void CTFNavMesh::CollectAndMarkSpawnRoomExits( CTFNavArea *area, CUtlVector< CTF
 		{
 			FOR_EACH_VEC( (*connect), cit )
 			{
-				CTFNavArea *adjArea = (CTFNavArea *)connect->Element(cit).area;
+				auto *adjArea = (CTFNavArea *)connect->Element(cit).area;
 
 				if ( !adjArea->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE | TF_NAV_SPAWN_ROOM_RED ) )
 				{
@@ -1728,7 +1728,7 @@ void CTFNavMesh::DecorateMesh( void )
 
 	for ( int iFuncRespawnRoom=0; iFuncRespawnRoom<IFuncRespawnRoomAutoList::AutoList().Count(); ++iFuncRespawnRoom )
 	{
-		CFuncRespawnRoom *respawnRoom = static_cast< CFuncRespawnRoom* >( IFuncRespawnRoomAutoList::AutoList()[iFuncRespawnRoom] );
+		auto *respawnRoom = static_cast< CFuncRespawnRoom* >( IFuncRespawnRoomAutoList::AutoList()[iFuncRespawnRoom] );
 
 		if ( !respawnRoom->GetActive() )
 			continue;
@@ -1742,7 +1742,7 @@ void CTFNavMesh::DecorateMesh( void )
 		// find a spawn point inside this room
 		for ( int iTFTeamSpawn=0; iTFTeamSpawn<ITFTeamSpawnAutoList::AutoList().Count(); ++iTFTeamSpawn )
 		{
-			CTFTeamSpawn *spawnSpot = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[iTFTeamSpawn] );
+			auto *spawnSpot = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[iTFTeamSpawn] );
 
 			if ( !spawnSpot->IsTriggered( nullptr ) )
 				continue;
@@ -1780,7 +1780,7 @@ void CTFNavMesh::DecorateMesh( void )
 	entity = nullptr;
 	while( ( entity = gEntList.FindEntityByClassname( entity, "item_ammopack*" ) ) != nullptr )
 	{
-		CTFNavArea *area = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( entity->GetAbsOrigin() );
+		auto *area = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( entity->GetAbsOrigin() );
 		if ( area )
 		{
 			area->SetAttributeTF( TF_NAV_HAS_AMMO );
@@ -1791,7 +1791,7 @@ void CTFNavMesh::DecorateMesh( void )
 	entity = nullptr;
 	while( ( entity = gEntList.FindEntityByClassname( entity, "item_healthkit*" ) ) != nullptr )
 	{
-		CTFNavArea *area = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( entity->GetAbsOrigin() );
+		auto *area = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( entity->GetAbsOrigin() );
 		if ( area )
 		{
 			area->SetAttributeTF( TF_NAV_HAS_HEALTH );
@@ -1816,7 +1816,7 @@ void CTFNavMesh::RemoveAllMeshDecoration( void )
 {
 	FOR_EACH_VEC( TheNavAreas, it )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+		auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 
 		// wipe all non-persistent attributes
 		area->ClearAttributeTF( (TFNavAttributeType)( ~TF_NAV_PERSISTENT_ATTRIBUTES ) );
@@ -1862,7 +1862,7 @@ class DrawIncursionFlow
 public:
 	bool operator() ( CNavArea *baseArea )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( baseArea );
+		auto *area = static_cast< CTFNavArea * >( baseArea );
 
 		int team = ( tf_show_incursion_flow.GetInt() == 1 ) ? TF_TEAM_RED : TF_TEAM_BLUE;
 
@@ -1876,7 +1876,7 @@ public:
 			const NavConnectVector *adjVector = area->GetAdjacentAreas( (NavDirType)dir );
 			FOR_EACH_VEC( (*adjVector), bit )
 			{
-				CTFNavArea *adjArea = static_cast< CTFNavArea * >( (*adjVector)[ bit ].area );
+				auto *adjArea = static_cast< CTFNavArea * >( (*adjVector)[ bit ].area );
 
 				if ( area->ComputeAdjacentConnectionHeightChange( adjArea ) > TF_PLAYER_JUMP_HEIGHT )
 				{
@@ -1934,7 +1934,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 	{
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 			
 			if ( area->IsInCombat() )
 			{
@@ -1946,7 +1946,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 
 	if ( tf_show_enemy_invasion_areas.GetBool() )
 	{
-		CTFNavArea *myArea = static_cast< CTFNavArea * >( player->GetLastKnownArea() );
+		auto *myArea = static_cast< CTFNavArea * >( player->GetLastKnownArea() );
 
 		if ( myArea )
 		{
@@ -1954,7 +1954,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 
 			FOR_EACH_VEC( invasionAreaVector, it )
 			{
-				CTFNavArea *area = static_cast< CTFNavArea * >( invasionAreaVector[ it ] );
+				auto *area = static_cast< CTFNavArea * >( invasionAreaVector[ it ] );
 
 				area->DrawFilled( 255, 0, 0, 255, NDEBUG_PERSIST_TILL_NEXT_SERVER, true );
 			}
@@ -1965,7 +1965,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 	{
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 
 			if ( area->HasAttributeTF( TF_NAV_BOMB_CAN_DROP_HERE ) )
 			{
@@ -1978,7 +1978,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 	{
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 			const char *describe = "";
 
 			if ( area->HasAttributeTF( TF_NAV_BLOCKED ) )
@@ -2024,7 +2024,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 		CTraceFilterWalkableEntities filter( nullptr, COLLISION_GROUP_NONE, WALK_THRU_EVERYTHING );
 		UTIL_TraceLine( player->EyePosition(), to, MASK_NPCSOLID, &filter, &result );
 
-		CTFNavArea *selectedArea = static_cast< CTFNavArea * >( TheNavMesh->GetNearestNavArea( result.endpos, false, 500.0f ) );
+		auto *selectedArea = static_cast< CTFNavArea * >( TheNavMesh->GetNearestNavArea( result.endpos, false, 500.0f ) );
 
 		if ( selectedArea )
 		{
@@ -2152,7 +2152,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 	{
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 			const char *describe = "";
 
 			if ( !tf_show_mesh_decoration_manual.GetBool() )
@@ -2346,7 +2346,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 	{
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
+			auto *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 
 			if ( area->IsPotentiallyVisibleToTeam( TF_TEAM_BLUE ) )
 			{
@@ -2450,7 +2450,7 @@ void CTFNavMesh::CollectSpawnRoomThresholdAreas( CUtlVector< CTFNavArea * > *spa
 
 	for( int i=0; i<exitAreaVector->Count(); ++i )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
+		auto *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
 
 		// find largest non-spawn-room area connected to this exit
 		CTFNavArea *exitArea = nullptr;
@@ -2462,7 +2462,7 @@ void CTFNavMesh::CollectSpawnRoomThresholdAreas( CUtlVector< CTFNavArea * > *spa
 
 			for( int j=0; j<adjConnect->Count(); ++j )
 			{
-				CTFNavArea *adjArea = (CTFNavArea *)adjConnect->Element(j).area;
+				auto *adjArea = (CTFNavArea *)adjConnect->Element(j).area;
 
 				if ( !adjArea->HasAttributeTF( TF_NAV_SPAWN_ROOM_RED | TF_NAV_SPAWN_ROOM_BLUE | TF_NAV_SPAWN_ROOM_EXIT ) )
 				{
@@ -2491,7 +2491,7 @@ void CTFNavMesh::CollectAreaWithinBombTravelRange( CUtlVector< CTFNavArea * > *s
 {
 	for( int i=0; i<TheNavAreas.Count(); ++i )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
+		auto *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
 
 		float travelDistance = area->GetTravelDistanceToBombTarget();
 

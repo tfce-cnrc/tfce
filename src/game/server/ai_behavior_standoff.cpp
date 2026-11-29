@@ -357,7 +357,7 @@ void CAI_StandoffBehavior::PrescheduleThink()
 		while ((pEntity = gEntList.FindEntityByClassname( pEntity, "ai_battle_line" )) != nullptr)
 		{
 			// Visualize the battle line and its normal.
-			CAI_BattleLine *pLine = dynamic_cast<CAI_BattleLine *>(pEntity);
+			auto *pLine = dynamic_cast<CAI_BattleLine *>(pEntity);
 
 			if( pLine->m_fActive )
 			{

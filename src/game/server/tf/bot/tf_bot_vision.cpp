@@ -33,7 +33,7 @@ void CTFBotVision::Update( void )
 
 	IVision::Update();
 
-	CTFBot *me = (CTFBot *)GetBot()->GetEntity();
+	auto *me = (CTFBot *)GetBot()->GetEntity();
 	if ( !me )
 		return;
 
@@ -113,7 +113,7 @@ void CTFBotVision::UpdatePotentiallyVisibleNPCVector( void )
 		bool bShouldSeeTeleporter = !TFGameRules()->IsMannVsMachineMode() || GetBot()->GetEntity()->GetTeamNumber() != TF_TEAM_PVE_INVADERS;
 		for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 		{
-			CBaseObject* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+			auto* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 			if ( pObj->ObjectType() == OBJ_SENTRYGUN )
 			{
 				m_potentiallyVisibleNPCVector.AddToTail( pObj );
@@ -150,7 +150,7 @@ void CTFBotVision::UpdatePotentiallyVisibleNPCVector( void )
  */
 bool CTFBotVision::IsIgnored( CBaseEntity *subject ) const
 {
-	CTFBot *me = (CTFBot *)GetBot()->GetEntity();
+	auto *me = (CTFBot *)GetBot()->GetEntity();
 
 	if ( me->IsAttentionFocused() )
 	{
@@ -174,7 +174,7 @@ bool CTFBotVision::IsIgnored( CBaseEntity *subject ) const
 
 	if ( subject->IsPlayer() )
 	{
-		CTFPlayer *enemy = static_cast< CTFPlayer * >( subject );
+		auto *enemy = static_cast< CTFPlayer * >( subject );
 
 		// test for designer-defined ignorance
 		switch( enemy->GetPlayerClass()->GetClassIndex() )
@@ -296,7 +296,7 @@ bool CTFBotVision::IsIgnored( CBaseEntity *subject ) const
 	}
 	else if ( subject->IsBaseObject() ) // not a player
 	{
-		CBaseObject *object = assert_cast< CBaseObject * >( subject );
+		auto *object = assert_cast< CBaseObject * >( subject );
 		if ( object )
 		{
 			// ignore sapped enemy objects
@@ -333,11 +333,11 @@ bool CTFBotVision::IsIgnored( CBaseEntity *subject ) const
 // Return true if we 'notice' the subject, even though we have LOS to it
 bool CTFBotVision::IsVisibleEntityNoticed( CBaseEntity *subject ) const
 {
-	CTFBot *me = (CTFBot *)GetBot()->GetEntity();
+	auto *me = (CTFBot *)GetBot()->GetEntity();
 
 	if ( subject->IsPlayer() && me->IsEnemy( subject ) )
 	{
-		CTFPlayer *player = static_cast< CTFPlayer * >( subject );
+		auto *player = static_cast< CTFPlayer * >( subject );
 
 		if ( player->m_Shared.InCond( TF_COND_BURNING ) ||
 			 player->m_Shared.InCond( TF_COND_URINE ) ||
@@ -427,7 +427,7 @@ bool CTFBotVision::IsVisibleEntityNoticed( CBaseEntity *subject ) const
 // Return VISUAL reaction time
 float CTFBotVision::GetMinRecognizeTime( void ) const
 {
-	CTFBot *me = (CTFBot *)GetBot();
+	auto *me = (CTFBot *)GetBot();
 
 	switch ( me->GetDifficulty() )
 	{
@@ -445,7 +445,7 @@ float CTFBotVision::GetMinRecognizeTime( void ) const
 //------------------------------------------------------------------------------------------
 float CTFBotVision::GetMaxVisionRange( void ) const
 {
-	CTFBot *me = (CTFBot *)GetBot();
+	auto *me = (CTFBot *)GetBot();
 
 	if ( me->GetMaxVisionRangeOverride() > 0.0f )
 	{

@@ -66,7 +66,7 @@ const char *s_m_iv_AnimOverlayNames[C_BaseAnimatingOverlay::MAX_OVERLAYS] =
 
 void ResizeAnimationLayerCallback( void *pStruct, int offsetToUtlVector, int len )
 {
-	C_BaseAnimatingOverlay *pEnt = (C_BaseAnimatingOverlay*)pStruct;
+	auto *pEnt = (C_BaseAnimatingOverlay*)pStruct;
 	CUtlVector < C_AnimationLayer > *pVec = &pEnt->m_AnimOverlay;
 	CUtlVector< CInterpolatedVar< C_AnimationLayer > > *pVecIV = &pEnt->m_iv_AnimOverlay;
 	

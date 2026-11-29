@@ -93,7 +93,7 @@ bool CTFBotPrepareStickybombTrap::IsPossible( CTFBot *me )
 		return false;
 	}
 
-	CTFPipebombLauncher *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+	auto *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 	if ( stickyLauncher && !me->IsWeaponRestricted( stickyLauncher ) )
 	{
 		if ( stickyLauncher->GetPipeBombCount() >= MAX_STICKYBOMB_COUNT || me->GetAmmoCount( TF_AMMO_SECONDARY ) <= 0 )
@@ -152,7 +152,7 @@ ActionResult< CTFBot >	CTFBotPrepareStickybombTrap::OnStart( CTFBot *me, Action<
 	// me->PressAltFireButton();
 
 	// reload entire clip before laying sticky trap
-	CTFPipebombLauncher *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+	auto *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 	if ( stickyLauncher )
 	{
 		m_isFullReloadNeeded = ( me->GetAmmoCount( TF_AMMO_SECONDARY ) >= stickyLauncher->GetMaxClip1() && stickyLauncher->Clip1() < stickyLauncher->GetMaxClip1() );
@@ -201,7 +201,7 @@ ActionResult< CTFBot >	CTFBotPrepareStickybombTrap::Update( CTFBot *me, float in
 	}
 
 	CTFWeaponBase *myCurrentWeapon = me->m_Shared.GetActiveTFWeapon();
-	CTFPipebombLauncher *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+	auto *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 
 	if ( !myCurrentWeapon || !stickyLauncher )
 	{

@@ -87,7 +87,7 @@ void CreateCrossbowBoltTF( const Vector &vecOrigin, const Vector &vecDirection, 
 		pszModelName = g_pszArrowModels[MODEL_ARROW_REGULAR];
 		return;
 	}
-	model_t *pModel = (model_t *)engine->LoadModel( pszModelName );
+	auto *pModel = (model_t *)engine->LoadModel( pszModelName );
 
 	QAngle vAngles;
 	VectorAngles( vecDirection, vAngles );	
@@ -122,14 +122,14 @@ void StickRagdollNowTF(
 	if ( tr.surface.flags & SURF_SKY )
 		return;
 
-	C_BaseAnimating *pModel = dynamic_cast< C_BaseAnimating * >( entHandle.Get() );
+	auto *pModel = dynamic_cast< C_BaseAnimating * >( entHandle.Get() );
 	if ( pModel  )
 	{
 		IPhysicsObject	*pPhysicsObject = nullptr;
 		ragdoll_t *pRagdollT = nullptr;
 		if ( pModel->m_pRagdoll )
 		{
-			CRagdoll *pCRagdoll = dynamic_cast < CRagdoll * > ( pModel->m_pRagdoll );
+			auto *pCRagdoll = dynamic_cast < CRagdoll * > ( pModel->m_pRagdoll );
 			if ( pCRagdoll )
 			{
 				pRagdollT = pCRagdoll->GetRagdoll();

@@ -501,7 +501,7 @@ int CBaseEntityOutput::Restore( IRestore &restore, int elementCount )
 	CEventAction *lastEv = nullptr;
 	for ( int i = 0; i < elementCount; i++ )
 	{
-		CEventAction *ev = new CEventAction(nullptr);
+		auto *ev = new CEventAction(nullptr);
 
 		if ( !restore.ReadFields( "EntityOutput", ev, nullptr, ev->m_DataMap.dataDesc, ev->m_DataMap.dataNumFields ) )
 			return 0;
@@ -569,7 +569,7 @@ class CEventsSaveDataOps : public ISaveRestoreOps
 	{
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CEventsSaveDataOps does not support arrays");
 
-		CBaseEntityOutput *ev = (CBaseEntityOutput*)fieldInfo.pField;
+		auto *ev = (CBaseEntityOutput*)fieldInfo.pField;
 		const int fieldSize = fieldInfo.pTypeDesc->fieldSize;
  		for ( int i = 0; i < fieldSize; i++, ev++ )
 		{
@@ -586,7 +586,7 @@ class CEventsSaveDataOps : public ISaveRestoreOps
 	{
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CEventsSaveDataOps does not support arrays");
 
-		CBaseEntityOutput *ev = (CBaseEntityOutput*)fieldInfo.pField;
+		auto *ev = (CBaseEntityOutput*)fieldInfo.pField;
 		const int fieldSize = fieldInfo.pTypeDesc->fieldSize;
 		for ( int i = 0; i < fieldSize; i++, ev++ )
 		{
@@ -603,7 +603,7 @@ class CEventsSaveDataOps : public ISaveRestoreOps
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CEventsSaveDataOps does not support arrays");
 		
 		// check all the elements of the array (usually only 1)
-		CBaseEntityOutput *ev = (CBaseEntityOutput*)fieldInfo.pField;
+		auto *ev = (CBaseEntityOutput*)fieldInfo.pField;
 		const int fieldSize = fieldInfo.pTypeDesc->fieldSize;
 		for ( int i = 0; i < fieldSize; i++, ev++ )
 		{
@@ -624,7 +624,7 @@ class CEventsSaveDataOps : public ISaveRestoreOps
 
 	bool Parse( const SaveRestoreFieldInfo_t &fieldInfo, char const* szValue ) override
 	{
-		CBaseEntityOutput *ev = (CBaseEntityOutput*)fieldInfo.pField;
+		auto *ev = (CBaseEntityOutput*)fieldInfo.pField;
 		ev->ParseEventAction( szValue );
 		return true;
 	}
@@ -895,7 +895,7 @@ void CEventQueue::Dump( void )
 void CEventQueue::AddEvent( const char *target, const char *targetInput, variant_t Value, float fireDelay, CBaseEntity *pActivator, CBaseEntity *pCaller, int outputID )
 {
 	// build the new event
-	EventQueuePrioritizedEvent_t *newEvent = new EventQueuePrioritizedEvent_t;
+	auto *newEvent = new EventQueuePrioritizedEvent_t;
 #ifdef TF_DLL
 	newEvent->m_flFireTime = engine->GetServerTime() + fireDelay;	// priority key in the priority queue
 #else
@@ -918,7 +918,7 @@ void CEventQueue::AddEvent( const char *target, const char *targetInput, variant
 void CEventQueue::AddEvent( CBaseEntity *target, const char *targetInput, variant_t Value, float fireDelay, CBaseEntity *pActivator, CBaseEntity *pCaller, int outputID )
 {
 	// build the new event
-	EventQueuePrioritizedEvent_t *newEvent = new EventQueuePrioritizedEvent_t;
+	auto *newEvent = new EventQueuePrioritizedEvent_t;
 #ifdef TF_DLL
 	newEvent->m_flFireTime = engine->GetServerTime() + fireDelay;	// primary priority key in the priority queue
 #else
@@ -1720,7 +1720,7 @@ class CVariantSaveDataOps : public CDefSaveRestoreOps
 	// saves the entire array of variables
 	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
-		variant_t *var = (variant_t*)fieldInfo.pField;
+		auto *var = (variant_t*)fieldInfo.pField;
 
 		int type = var->FieldType();
 		pSave->WriteInt( &type, 1 );
@@ -1772,7 +1772,7 @@ class CVariantSaveDataOps : public CDefSaveRestoreOps
 	// restores a single instance of the variable
 	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
-		variant_t *var = (variant_t*)fieldInfo.pField;
+		auto *var = (variant_t*)fieldInfo.pField;
 
 		*var = variant_t();
 
@@ -1825,7 +1825,7 @@ class CVariantSaveDataOps : public CDefSaveRestoreOps
 	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		// check all the elements of the array (usually only 1)
-		variant_t *var = (variant_t*)fieldInfo.pField;
+		auto *var = (variant_t*)fieldInfo.pField;
 		for ( int i = 0; i < fieldInfo.pTypeDesc->fieldSize; i++, var++ )
 		{
 			if ( var->FieldType() != FIELD_VOID )

@@ -49,7 +49,7 @@ CTFPlayerAnimState* CreateTFPlayerAnimState( CTFPlayer *pPlayer )
 	movementData.m_flSprintSpeed = -1.0f;
 
 	// Create animation state for this player.
-	CTFPlayerAnimState *pRet = new CTFPlayerAnimState( pPlayer, movementData );
+	auto *pRet = new CTFPlayerAnimState( pPlayer, movementData );
 
 	// Specific TF player initialization.
 	pRet->InitTF( pPlayer );
@@ -389,7 +389,7 @@ void CTFPlayerAnimState::Update( float eyeYaw, float eyePitch )
 	if ( SetupPoseParameters( pStudioHdr ) )
 	{
 		// check if new item affect player pose params
-		CTFWeaponBase *pWeapon = static_cast< CTFWeaponBase* >( m_pPlayer->GetActiveWeapon() );
+		auto *pWeapon = static_cast< CTFWeaponBase* >( m_pPlayer->GetActiveWeapon() );
 		if ( m_hActiveWeapon != pWeapon )
 		{
 			m_hActiveWeapon = pWeapon;

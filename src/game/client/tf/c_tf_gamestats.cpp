@@ -158,7 +158,7 @@ bool C_CTFGameStats::AddDataForSend( KeyValues *pKV, StatSendType_t sendType )
 		return false;
 	}
 
-	KeyValues *pKVData = new KeyValues( "tf_configdata" );
+	auto *pKVData = new KeyValues( "tf_configdata" );
 
 	if ( nullptr == pKVData )
 	{
@@ -477,7 +477,7 @@ void C_CTFGameStats::Event_PlayerFiredWeapon( C_TFPlayer *pPlayer, bool bCritica
 void C_CTFGameStats::SW_GameStats_WriteClientSessionSummary()
 {
 #if !defined(NO_STEAM)
-	KeyValues* pKVData = new KeyValues( "TF2ClientSessionDetails" );
+	auto* pKVData = new KeyValues( "TF2ClientSessionDetails" );
 
 	pKVData->SetUint64( "AccountID", steamapicontext->SteamUser()->GetSteamID().ConvertToUint64() );
 
@@ -640,7 +640,7 @@ extern CBaseGameStats_Driver CBGSDriver;
 void C_CTFGameStats::SW_GameStats_WriteClientMap()
 {
 #if !defined(NO_STEAM)
-	KeyValues* pKVData = new KeyValues( "TF2ClientMaps" );
+	auto* pKVData = new KeyValues( "TF2ClientMaps" );
 
 	pKVData->SetInt( "MapIndex", m_currentSession.m_iMapsPlayed );
 	pKVData->SetInt( "StartTime", m_currentMap.m_iMapStartTime );
@@ -674,7 +674,7 @@ void C_CTFGameStats::SW_GameStats_WriteClientRound( int winningTeam, int fullRou
 	m_currentMap.m_Header.m_iRoundsPlayed++;
 
 #if !defined(NO_STEAM)
-	KeyValues* pKVData = new KeyValues( "TF2ClientRounds" );
+	auto* pKVData = new KeyValues( "TF2ClientRounds" );
 
 	C_TFPlayer *pTFPlayer = C_TFPlayer::GetLocalTFPlayer();
 	if ( !pTFPlayer )
@@ -815,7 +815,7 @@ void C_CTFGameStats::SW_GameStats_WriteClientWeapons()
 #if !defined(NO_STEAM)
 	for ( unsigned int i=0; i<m_mapWeaponInfo.Count(); ++i )
 	{
-		KeyValues* pKVData = new KeyValues( "TF2ClientWeapons" );
+		auto* pKVData = new KeyValues( "TF2ClientWeapons" );
 
 		TF_Gamestats_WeaponInfo_t info = m_mapWeaponInfo[i];
 
@@ -871,7 +871,7 @@ void C_CTFGameStats::Event_AchievementProgress( int achievementID, const char* a
 
 	m_currentSession.m_Summary.iAchievementsEarned++;
 
-	KeyValues* pKVData = new KeyValues( "TF2ClientAchievements" );
+	auto* pKVData = new KeyValues( "TF2ClientAchievements" );
 	pKVData->SetInt( "TimeEarned", event.eventTime );
 	pKVData->SetInt( "AchievementNum", event.achievementNum );
 	pKVData->SetString( "AchievementID", event.achievementID );
@@ -968,7 +968,7 @@ void C_CTFGameStats::Event_Catalog( int eventID, const char* filter, CEconItemVi
 	TF_Gamestats_CatalogEvent event( eventID, item, filter );
 	m_vecCatalogEvents.AddToTail( event );
 
-	KeyValues* pKVData = new KeyValues( "TF2ClientCatalogEvents" );
+	auto* pKVData = new KeyValues( "TF2ClientCatalogEvents" );
 	pKVData->SetUint64( "AccountID", steamapicontext->SteamUser()->GetSteamID().ConvertToUint64() );
 	pKVData->SetInt( "EventCount", m_vecCatalogEvents.Count() );
 	pKVData->SetInt( "EventTime", event.eventTime );
@@ -1010,7 +1010,7 @@ void C_CTFGameStats::Event_Crafting( int eventID, CEconItemView* item, int numAt
 	TF_Gamestats_CraftingEvent event( eventID, item, numAttempts, recipeFound );
 	m_vecCraftingEvents.AddToTail( event );
 
-	KeyValues* pKVData = new KeyValues( "TF2ClientCraftingEvents" );
+	auto* pKVData = new KeyValues( "TF2ClientCraftingEvents" );
 	pKVData->SetUint64( "AccountID", steamapicontext->SteamUser()->GetSteamID().ConvertToUint64() );
 	pKVData->SetInt( "EventCount", m_vecCraftingEvents.Count() );
 	pKVData->SetInt( "EventTime", event.eventTime );
@@ -1061,7 +1061,7 @@ void C_CTFGameStats::Event_ItemTransaction( int eventID, CEconItemView* item, co
 	TF_Gamestats_ItemTransactionEvent event( eventID, item, pszReason );
 	m_vecItemTransactionEvents.AddToTail( event );
 
-	KeyValues* pKVData = new KeyValues( "TF2ClientItemTransactionEvents" );
+	auto* pKVData = new KeyValues( "TF2ClientItemTransactionEvents" );
 	pKVData->SetUint64( "AccountID", steamapicontext->SteamUser()->GetSteamID().ConvertToUint64() );
 	pKVData->SetInt( "EventCount", m_vecItemTransactionEvents.Count() );
 	pKVData->SetInt( "EventTime", event.eventTime );
@@ -1097,7 +1097,7 @@ TF_Gamestats_ItemTransactionEvent::TF_Gamestats_ItemTransactionEvent( int in_eve
 
 void C_CTFGameStats::Event_Trading( TF_Gamestats_TradeEvent& event )
 {
-	KeyValues* pKVData = new KeyValues( "TF2ClientTradeEvents" );
+	auto* pKVData = new KeyValues( "TF2ClientTradeEvents" );
 	pKVData->SetUint64( "AccountID", steamapicontext->SteamUser()->GetSteamID().ConvertToUint64() );
 	pKVData->SetInt( "EventCount", m_vecTradeEvents.Count() );
 	pKVData->SetInt( "EventTime", event.eventTime );
@@ -1247,7 +1247,7 @@ static const bool g_bRecordClientInterfaceEventsToOGS = false;
 
 	static uint32 s_unEventCount = 0;
 
-	KeyValues* pKVData = new KeyValues( "TF2UIEvents" );
+	auto* pKVData = new KeyValues( "TF2UIEvents" );
 	pKVData->SetInt( "EventCounter", s_unEventCount++ );
 	
 	if ( pszEventType )

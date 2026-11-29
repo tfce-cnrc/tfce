@@ -197,7 +197,7 @@ void IN_QuickSwitchDown( const CCommand &args )
 		return;
 	}
 
-	CItemQuickSwitchPanel *pQSPanel = GET_HUDELEMENT( CItemQuickSwitchPanel );
+	auto *pQSPanel = GET_HUDELEMENT( CItemQuickSwitchPanel );
 	if ( pQSPanel )
 	{
 		pQSPanel->OpenQS();
@@ -212,7 +212,7 @@ void IN_QuickSwitchUp( const CCommand &args )
 		return;
 	}
 
-	CItemQuickSwitchPanel *pQSPanel = GET_HUDELEMENT( CItemQuickSwitchPanel );
+	auto *pQSPanel = GET_HUDELEMENT( CItemQuickSwitchPanel );
 	if ( pQSPanel )
 	{
 		pQSPanel->CloseQS();
@@ -435,7 +435,7 @@ void CItemQuickSwitchPanel::CloseQS( void )
 		CEconItemView *pCurItemData = TFInventoryManager()->GetItemInLoadoutForClass( m_iClass, m_iSlot );
 		if ( pCurItemData )
 		{
-			KeyValues *pLoadoutChangedMsg = new KeyValues( "LoadoutChanged" );
+			auto *pLoadoutChangedMsg = new KeyValues( "LoadoutChanged" );
 			pLoadoutChangedMsg->SetInt( "slot", m_iSlot );
 			pLoadoutChangedMsg->SetUint64( "itemid", pCurItemData->GetItemID() );
 			PostMessage( m_pLoadoutPresetPanel, pLoadoutChangedMsg );
@@ -702,7 +702,7 @@ void CItemQuickSwitchPanel::SetButtonToItem( int iButton, CEconItemView *pItem )
 //-----------------------------------------------------------------------------
 void CItemQuickSwitchPanel::OnItemPanelEntered( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 	if ( pItemPanel )
 	{
 		pItemPanel->SetPaintBorderEnabled( true );
@@ -714,7 +714,7 @@ void CItemQuickSwitchPanel::OnItemPanelEntered( vgui::Panel *panel )
 //-----------------------------------------------------------------------------
 void CItemQuickSwitchPanel::OnItemPanelExited( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 	if ( pItemPanel )
 	{
 		pItemPanel->SetPaintBorderEnabled( false );
@@ -726,7 +726,7 @@ void CItemQuickSwitchPanel::OnItemPanelExited( vgui::Panel *panel )
 //-----------------------------------------------------------------------------
 void CItemQuickSwitchPanel::OnIPMouseReleased( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 	if ( !pItemPanel )
 		return;
 

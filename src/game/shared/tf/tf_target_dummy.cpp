@@ -42,7 +42,7 @@ CTFTargetDummy* CTFTargetDummy::Create( const Vector& vPosition, const QAngle& q
 	QAngle qProper = qAngles;
 	qProper.z = 0;
 	qProper.x = 0;
-	CTFTargetDummy *pDummy = assert_cast<CTFTargetDummy*>( CBaseEntity::Create( "tf_target_dummy", vPosition, qProper, pOwner ) );
+	auto *pDummy = assert_cast<CTFTargetDummy*>( CBaseEntity::Create( "tf_target_dummy", vPosition, qProper, pOwner ) );
 
 	if ( pDummy && pOwner )
 	{

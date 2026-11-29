@@ -246,7 +246,7 @@ CHudWeaponSelection::~CHudWeaponSelection( void )
 void CHudWeaponSelection::OnWeaponPickup( C_BaseCombatWeapon *pWeapon )
 {
 	// add to pickup history
-	CHudHistoryResource *pHudHR = GET_HUDELEMENT( CHudHistoryResource );
+	auto *pHudHR = GET_HUDELEMENT( CHudHistoryResource );
 	if ( pHudHR )
 	{
 		pHudHR->AddToHistory( pWeapon );
@@ -1453,7 +1453,7 @@ void CHudWeaponSelection::SelectSlot( int iSlot )
 	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
 	if ( pPlayer && pPlayer->IsObserver() )
 	{
-		CTFSpectatorGUI *pPanel = (CTFSpectatorGUI*)gViewPortInterface->FindPanelByName( PANEL_SPECGUI );
+		auto *pPanel = (CTFSpectatorGUI*)gViewPortInterface->FindPanelByName( PANEL_SPECGUI );
 		if ( pPanel )
 		{
 			pPanel->SelectSpec( iSlot );

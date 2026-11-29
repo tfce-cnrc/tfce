@@ -44,7 +44,7 @@ static void FireEvent( EventInfo *eventInfo, const char *eventName )
 //-----------------------------------------------------------------------
 static EventInfo *ParseEvent( KeyValues *values )
 {
-	EventInfo *eventInfo = new EventInfo;
+	auto *eventInfo = new EventInfo;
 
 	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
@@ -94,7 +94,7 @@ SpawnLocationResult DoTeleporterOverride( CBaseEntity *spawnEnt, Vector& vSpawnP
 
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->GetType() != OBJ_TELEPORTER )
 			continue;
 
@@ -110,7 +110,7 @@ SpawnLocationResult DoTeleporterOverride( CBaseEntity *spawnEnt, Vector& vSpawnP
 		if ( pObj->IsPlasmaDisabled() )
 			continue;
 
-		CObjectTeleporter *teleporter = assert_cast< CObjectTeleporter* >( pObj );
+		auto *teleporter = assert_cast< CObjectTeleporter* >( pObj );
 		const CUtlStringList& teleportWhereNames = teleporter->GetTeleportWhere();
 
 		const char* pszSpawnPointName = STRING( spawnEnt->GetEntityName() );
@@ -133,7 +133,7 @@ SpawnLocationResult DoTeleporterOverride( CBaseEntity *spawnEnt, Vector& vSpawnP
 		return SPAWN_LOCATION_TELEPORTER;
 	}
 
-	CTFNavArea *pNav = (CTFNavArea *)TheNavMesh->GetNearestNavArea( spawnEnt->WorldSpaceCenter() );
+	auto *pNav = (CTFNavArea *)TheNavMesh->GetNearestNavArea( spawnEnt->WorldSpaceCenter() );
 	if ( !pNav )
 		return SPAWN_LOCATION_NOT_FOUND;
 
@@ -226,7 +226,7 @@ bool CSpawnLocation::Parse( KeyValues *data )
 			bool bFound = false;
 			for ( int i=0; i<ITFTeamSpawnAutoList::AutoList().Count(); ++i )
 			{
-				CTFTeamSpawn* pTeamSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
+				auto* pTeamSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
 				if ( FStrEq( STRING( pTeamSpawn->GetEntityName() ), value ) )
 				{
 					m_teamSpawnVector.AddToTail( pTeamSpawn );
@@ -311,7 +311,7 @@ CTFNavArea *CSpawnLocation::SelectSpawnArea( void ) const
 	CTeam *team = GetGlobalTeam( TF_TEAM_BLUE );
 	for( int t=0; t<team->GetNumPlayers(); ++t )
 	{
-		CTFPlayer *teamMember = (CTFPlayer *)team->GetPlayer(t);
+		auto *teamMember = (CTFPlayer *)team->GetPlayer(t);
 
 		if ( !teamMember->IsAlive() )
 			continue;
@@ -329,7 +329,7 @@ CTFNavArea *CSpawnLocation::SelectSpawnArea( void ) const
 
 		for( int i=0; i<nearbyAreaVector.Count(); ++i )
 		{
-			CTFNavArea *area = (CTFNavArea *)nearbyAreaVector[i];
+			auto *area = (CTFNavArea *)nearbyAreaVector[i];
 
 			if ( !area->IsTFMarked() )
 			{		
@@ -529,7 +529,7 @@ bool CMissionPopulator::UpdateMissionDestroySentries( void )
 
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->ObjectType() == OBJ_SENTRYGUN )
 		{
 			// Disposable sentries are not valid targets
@@ -567,7 +567,7 @@ bool CMissionPopulator::UpdateMissionDestroySentries( void )
 		int j;
 		for( j=0; j<livePlayerVector.Count(); ++j )
 		{
-			CTFBot *bot = dynamic_cast<CTFBot *>( livePlayerVector[j] );
+			auto *bot = dynamic_cast<CTFBot *>( livePlayerVector[j] );
 			if ( bot && bot->HasMission( CTFBot::MISSION_DESTROY_SENTRIES ) && bot->GetMissionTarget() == targetSentry )
 			{
 				// there is already a sentry busting squad active for this sentry
@@ -694,7 +694,7 @@ bool CMissionPopulator::UpdateMission( CTFBot::MissionType mission )
 
 	for( int i=0; i<livePlayerVector.Count(); ++i )
 	{
-		CTFBot *pBot = dynamic_cast<CTFBot *>( livePlayerVector[i] );
+		auto *pBot = dynamic_cast<CTFBot *>( livePlayerVector[i] );
 		if ( pBot && pBot ->HasMission( mission ) )
 		{
 			++activeMissionMembers;
@@ -743,7 +743,7 @@ bool CMissionPopulator::UpdateMission( CTFBot::MissionType mission )
 	int nSniperCount = 0;
 	FOR_EACH_VEC( livePlayerVector, iLiveBot )
 	{
-		CTFBot *pBot = dynamic_cast<CTFBot *>( livePlayerVector[iLiveBot] );
+		auto *pBot = dynamic_cast<CTFBot *>( livePlayerVector[iLiveBot] );
 		if ( pBot && pBot->IsPlayerClass( TF_CLASS_SNIPER ) )
 		{
 			nSniperCount++;
@@ -955,7 +955,7 @@ void CRandomPlacementPopulator::PostInitialize( void )
 
 	for( i=0; i<TheNavAreas.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)TheNavAreas[i];
+		auto *area = (CTFNavArea *)TheNavAreas[i];
 
 		if ( area->HasAttributeTF( m_navAreaFilter ) )
 		{
@@ -1644,7 +1644,7 @@ void CWaveSpawnPopulator::Update( void )
 					}
 					else
 					{
-						CTFTankBoss *tank = dynamic_cast< CTFTankBoss * >( m_justSpawnedVector[i].Get() );
+						auto *tank = dynamic_cast< CTFTankBoss * >( m_justSpawnedVector[i].Get() );
 						if ( tank )
 						{
 							tank->SetCurrencyValue( 0 );
@@ -1785,7 +1785,7 @@ bool CWave::Parse( KeyValues *data )
 	{
 		if ( !Q_stricmp( kvWave->GetName(), "WaveSpawn" ) )
 		{
-			CWaveSpawnPopulator *wavePopulator = new CWaveSpawnPopulator( GetManager() );
+			auto *wavePopulator = new CWaveSpawnPopulator( GetManager() );
 
 			if ( wavePopulator->Parse( kvWave ) == false )
 			{
@@ -1807,7 +1807,7 @@ bool CWave::Parse( KeyValues *data )
 
 			if ( wavePopulator->m_spawner )
 			{
-				CTankSpawner* tankSpawner = dynamic_cast<CTankSpawner*>(wavePopulator->m_spawner);
+				auto* tankSpawner = dynamic_cast<CTankSpawner*>(wavePopulator->m_spawner);
 				if (tankSpawner)
 				{
 					m_bHasTanks = true;

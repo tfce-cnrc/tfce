@@ -43,7 +43,7 @@ float CAnimatedOffsetTextureProxy::GetAnimationStartTime( void* pArg )
 //-----------------------------------------------------------------------------
 void CAnimatedOffsetTextureProxy::OnBind( void *pBaseEntity )
 {
-	C_BaseEntity* pEntity = (C_BaseEntity*)pBaseEntity;
+	auto* pEntity = (C_BaseEntity*)pBaseEntity;
 	
 	if ( pEntity )
 	{

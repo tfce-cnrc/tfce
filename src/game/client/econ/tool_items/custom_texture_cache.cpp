@@ -436,7 +436,7 @@ struct SCustomImageCacheEntry : private ITextureRegenerator
 				GenerateLocalTextureName( rchTextureName );
 
 				// Create dummy material KV data
-				KeyValues *pVMTKeyValues = new KeyValues( "UnlitGeneric" );
+				auto *pVMTKeyValues = new KeyValues( "UnlitGeneric" );
 				pVMTKeyValues->SetString( "$basetexture", rchTextureName );
 				pVMTKeyValues->SetInt( "$vertexcolor", 1 );
 				pVMTKeyValues->SetInt( "$vertexalpha", 1 );
@@ -567,7 +567,7 @@ static void CustomTextureCache_SetMRU(SCustomImageCacheEntry *pEntry)
 static SCustomImageCacheEntry *CustomTextureCache_NewEntry()
 {
 
-	SCustomImageCacheEntry *pEntry = new SCustomImageCacheEntry;
+	auto *pEntry = new SCustomImageCacheEntry;
 
 	// Go ahead and put us at the head
 	CustomTextureCache_InsertAtHead(pEntry);
@@ -711,11 +711,11 @@ void CCustomTextureOnItemProxy::OnBind( void *pC_BaseEntity )
 	if ( pC_BaseEntity )
 	{
 		CEconItemView *pScriptItem = nullptr;
-		IClientRenderable *pRend = (IClientRenderable *)pC_BaseEntity;
+		auto *pRend = (IClientRenderable *)pC_BaseEntity;
 		C_BaseEntity *pEntity = pRend->GetIClientUnknown()->GetBaseEntity();
 		if ( pEntity )
 		{
-			CEconEntity *pItem = dynamic_cast< CEconEntity* >( pEntity );
+			auto *pItem = dynamic_cast< CEconEntity* >( pEntity );
 			if ( pItem )
 			{
 				pScriptItem = pItem->GetAttributeContainer()->GetItem();
@@ -723,7 +723,7 @@ void CCustomTextureOnItemProxy::OnBind( void *pC_BaseEntity )
 #if defined( TF_CLIENT_DLL )
 			else
 			{
-				CTFDroppedWeapon *pDroppedWeapon = dynamic_cast<CTFDroppedWeapon *>( pEntity );
+				auto *pDroppedWeapon = dynamic_cast<CTFDroppedWeapon *>( pEntity );
 				if ( pDroppedWeapon )
 				{
 					pScriptItem = pDroppedWeapon->GetItem();

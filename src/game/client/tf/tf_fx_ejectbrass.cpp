@@ -62,7 +62,7 @@ void TF_EjectBrassCallback( const CEffectData &data )
 
 	float flLifeTime = 10.0f;
 
-	model_t *pModel = (model_t *)engine->LoadModel( pszBrassModel );
+	auto *pModel = (model_t *)engine->LoadModel( pszBrassModel );
 	if ( !pModel )
 		return;
 	

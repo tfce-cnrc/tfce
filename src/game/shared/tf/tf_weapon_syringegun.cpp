@@ -125,7 +125,7 @@ void CTFSyringeGun::RemoveProjectileAmmo( CTFPlayer *pPlayer )
 		if ( !pPlayer )
 			return;
 
-		CWeaponMedigun *pMedigun = static_cast< CWeaponMedigun * >( pPlayer->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
+		auto *pMedigun = static_cast< CWeaponMedigun * >( pPlayer->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
 		if ( !pMedigun )
 			return;
 
@@ -146,7 +146,7 @@ bool CTFSyringeGun::HasPrimaryAmmo( void )
 		if ( !pPlayer )
 			return false;
 
-		CWeaponMedigun *pMedigun = static_cast< CWeaponMedigun * >( pPlayer->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
+		auto *pMedigun = static_cast< CWeaponMedigun * >( pPlayer->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
 		if ( !pMedigun )
 			return false;
 

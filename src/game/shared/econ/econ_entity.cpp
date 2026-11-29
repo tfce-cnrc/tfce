@@ -400,7 +400,7 @@ void CEconEntity::UpdateModelToClass( void )
 	else
 	{
 		int nTeam = pPlayer->GetTeamNumber();
-		CTFWearable *pWearable = dynamic_cast< CTFWearable*>( this );
+		auto *pWearable = dynamic_cast< CTFWearable*>( this );
 		if ( pWearable && pWearable->IsDisguiseWearable() )
 		{
 			nTeam = pPlayer->m_Shared.GetDisguiseTeam();
@@ -946,7 +946,7 @@ void CEconEntity::Release( void )
 	bool bExtraWearable = false;
 	bool bExtraWearableVM = false;
 
-	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase*>( this );
+	auto *pWeapon = dynamic_cast<CTFWeaponBase*>( this );
 	if ( pWeapon )
 	{
 		pEffectOwnerVM = pWeapon->GetPlayerOwner() ? pWeapon->GetPlayerOwner()->GetViewModel() : nullptr;
@@ -1142,7 +1142,7 @@ void CEconEntity::UpdateAttachmentModels( void )
 				C_BaseViewModel *vm = pOwner->GetViewModel( 0 );
 				if ( vm )
 				{
-					C_ViewmodelAttachmentModel *pEnt = new class C_ViewmodelAttachmentModel;
+					auto *pEnt = new class C_ViewmodelAttachmentModel;
 					if ( !pEnt )
 						return;
 
@@ -1234,7 +1234,7 @@ void CEconEntity::UpdateParticleSystems( void )
 	{
 #if defined(TF_CLIENT_DLL) || defined(TF_DLL)
 		// Make sure the entity we're attaching to is being drawn
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( this );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase* >( this );
 		C_BasePlayer *pLocalPlayer = C_BasePlayer::GetLocalPlayer();
 		if ( pLocalPlayer && pLocalPlayer == GetOwnerEntity() && pLocalPlayer->GetViewModel() && pLocalPlayer->GetViewModel()->GetWeapon() == pWeapon && !C_BasePlayer::ShouldDrawLocalPlayer() && pLocalPlayer->IsAlive() )
 		{
@@ -1266,7 +1266,7 @@ bool CEconEntity::ShouldDrawParticleSystems( void )
 		bool bDisguised = pPlayer->m_Shared.InCond( TF_COND_DISGUISED );
 		if ( bDisguised )
 		{
-			CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase*>( this );
+			auto *pWeapon = dynamic_cast<CTFWeaponBase*>( this );
 			bool bDisguiseWeapon = pWeapon && pWeapon->m_bDisguiseWeapon;
 			if ( !bDisguiseWeapon )
 			{
@@ -1352,7 +1352,7 @@ void CEconEntity::SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeight
 	{
 		if ( IsEffectActive( EF_BONEMERGE ) && GetMoveParent() )
 		{
-			C_BaseFlex *pParentFlex = dynamic_cast<C_BaseFlex*>( GetMoveParent() );
+			auto *pParentFlex = dynamic_cast<C_BaseFlex*>( GetMoveParent() );
 			if ( pParentFlex )
 			{
 				// BUGBUG: We have a bug with SetCustomModel that causes a disagreement between the studio header here and the one used in l_studio.cpp CModelRender::DrawModelExecute
@@ -1496,7 +1496,7 @@ void CEconEntity::SetParticleSystemsVisible( ParticleSystemState_t nState )
 		bool bDirty = false;
 
 #if defined(TF_CLIENT_DLL) || defined(TF_DLL)
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( this );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase* >( this );
 		if ( pWeapon )
 		{
 			if ( pWeapon->m_hExtraWearable.Get() )
@@ -1585,7 +1585,7 @@ void CEconEntity::UpdateSingleParticleSystem( bool bVisible, const attachedparti
 	bool bExtraWearable = false;
 	bool bExtraWearableVM = false;
 
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( this );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase* >( this );
 	if ( pWeapon )
 	{
 		pEffectOwnerVM = pWeapon->GetPlayerOwner() ? pWeapon->GetPlayerOwner()->GetViewModel() : nullptr;

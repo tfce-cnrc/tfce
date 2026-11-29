@@ -48,7 +48,7 @@ bool CZombieAttack::IsPotentiallyChaseable( CZombie *me, CBaseCombatCharacter *v
 		return false;
 	}
 
-	CTFNavArea *victimArea = (CTFNavArea *)victim->GetLastKnownArea();
+	auto *victimArea = (CTFNavArea *)victim->GetLastKnownArea();
 	if ( !victimArea || victimArea->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE | TF_NAV_SPAWN_ROOM_RED ) )
 	{
 		// unreachable - pick a new victim
@@ -144,7 +144,7 @@ void CZombieAttack::SelectVictim( CZombie *me )
 	// find closest zombie
 	for ( int i=0; i<IZombieAutoList::AutoList().Count(); ++i )
 	{
-		CZombie* pZombie = static_cast< CZombie* >( IZombieAutoList::AutoList()[i] );
+		auto* pZombie = static_cast< CZombie* >( IZombieAutoList::AutoList()[i] );
 		if ( pZombie->GetTeamNumber() == me->GetTeamNumber() )
 		{
 			continue;

@@ -262,7 +262,7 @@ public:
 	}
 	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
-		CBaseEntity *pEntity = (CBaseEntity *)pServerEntity;
+		auto *pEntity = (CBaseEntity *)pServerEntity;
 
 		if ( pEntity->GetCollisionGroup() == COLLISION_GROUP_WEAPON )
 			return false;
@@ -273,7 +273,7 @@ public:
 
 		if ( pEntity->GetHealth() > 0 )
 		{
-			CBreakable *pBreakable = dynamic_cast<CBreakable *>(pEntity);
+			auto *pBreakable = dynamic_cast<CBreakable *>(pEntity);
 			if ( pBreakable  && pBreakable->IsBreakable() && pBreakable->GetMaterialType() == matGlass)
 			{
 				return false;

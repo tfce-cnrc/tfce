@@ -760,7 +760,7 @@ const char* C_ObjectSentrygun::GetStatusName() const
 //-----------------------------------------------------------------------------
 C_SentrygunShield *C_SentrygunShield::Create( const char *pszModelName )
 {
-	C_SentrygunShield *pShield = new C_SentrygunShield();
+	auto *pShield = new C_SentrygunShield();
 	if ( !pShield )
 		return nullptr;
 

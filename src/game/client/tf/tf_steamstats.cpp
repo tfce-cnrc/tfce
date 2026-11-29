@@ -183,7 +183,7 @@ void CTFSteamStats::FireGameEvent( IGameEvent *event )
 		Assert( steamapicontext->SteamUserStats() );
 		if ( !steamapicontext->SteamUserStats() )
 			return; 
-		CTFStatPanel *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
+		auto *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
 		Assert( pStatPanel );
 
 		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )

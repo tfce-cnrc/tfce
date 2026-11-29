@@ -89,7 +89,7 @@ void CPaintKitDefinition::GenerateSupportedItems() const
 	if ( m_vecSupportedItems.IsEmpty() )
 	{
 		CUtlVector< SupportedItem_t > tempVec;
-		const CMsgPaintKit_Definition *pPaintKitDef = static_cast< const CMsgPaintKit_Definition * >( GetMsg() );
+		const auto *pPaintKitDef = static_cast< const CMsgPaintKit_Definition * >( GetMsg() );
 		bool bHasPaintKitTool = false;
 		auto lambdaGenerateSupportedItems = [ pPaintKitDef, &tempVec, &bHasPaintKitTool ]( const google::protobuf::Message* pMsgVar, const google::protobuf::FieldDescriptor* pField, const CMsgFieldID& fieldID )->bool
 		{
@@ -98,7 +98,7 @@ void CPaintKitDefinition::GenerateSupportedItems() const
 				return true;
 			}
 
-			const CMsgPaintKit_Definition_Item *pItemMsg = static_cast< const CMsgPaintKit_Definition_Item* >( pMsgVar );
+			const auto *pItemMsg = static_cast< const CMsgPaintKit_Definition_Item* >( pMsgVar );
 			if ( !pItemMsg->has_item_definition_template() )
 			{
 				return true;
@@ -107,8 +107,8 @@ void CPaintKitDefinition::GenerateSupportedItems() const
 			// check if this definition can be used to render paintkit tool
 			if ( !bHasPaintKitTool )
 			{
-				const CPaintKitItemDefinition *pItemObj = assert_cast< const CPaintKitItemDefinition * >( GetProtoObjectDefinitionFromMsg( &pItemMsg->item_definition_template() ) );
-				const CMsgPaintKit_ItemDefinition *pItemDefMsg = assert_cast< const CMsgPaintKit_ItemDefinition* >( pItemObj->GetMsg() );
+				const auto *pItemObj = assert_cast< const CPaintKitItemDefinition * >( GetProtoObjectDefinitionFromMsg( &pItemMsg->item_definition_template() ) );
+				const auto *pItemDefMsg = assert_cast< const CMsgPaintKit_ItemDefinition* >( pItemObj->GetMsg() );
 				static CSchemaItemDefHandle pPaintkitToolItemDef( "Paintkit" );
 				if ( pItemDefMsg->item_definition_index() == pPaintkitToolItemDef->GetDefinitionIndex() )
 				{
@@ -121,8 +121,8 @@ void CPaintKitDefinition::GenerateSupportedItems() const
 				return true;
 			}
 
-			const CPaintKitItemDefinition *pItemObj = assert_cast< const CPaintKitItemDefinition * >( GetProtoObjectDefinitionFromMsg( &pItemMsg->item_definition_template() ) );
-			const CMsgPaintKit_ItemDefinition *pItemDefMsg = assert_cast< const CMsgPaintKit_ItemDefinition* >( pItemObj->GetMsg() );
+			const auto *pItemObj = assert_cast< const CPaintKitItemDefinition * >( GetProtoObjectDefinitionFromMsg( &pItemMsg->item_definition_template() ) );
+			const auto *pItemDefMsg = assert_cast< const CMsgPaintKit_ItemDefinition* >( pItemObj->GetMsg() );
 
 			item_definition_index_t iDefIndex = pItemDefMsg->item_definition_index();
 			FOR_EACH_VEC( tempVec, i )
@@ -202,7 +202,7 @@ void UpdateMsgVariables( google::protobuf::Message *pVariableContainerMsg, const
 	{
 		for ( int iOldVar = 0; iOldVar < pVariableContainerMsg->GetReflection()->FieldSize( *pVariableContainerMsg, pField ); ++iOldVar )
 		{
-			const CMsgVarField *pOldVar = assert_cast< const CMsgVarField * >( &pVariableContainerMsg->GetReflection()->GetRepeatedMessage( *pVariableContainerMsg, pField, iOldVar ) );
+			const auto *pOldVar = assert_cast< const CMsgVarField * >( &pVariableContainerMsg->GetReflection()->GetRepeatedMessage( *pVariableContainerMsg, pField, iOldVar ) );
 			const char *pszVarName = pOldVar->variable().c_str();
 			int iIndex = overrideDict.Find( pszVarName );
 			if ( iIndex == overrideDict.InvalidIndex() )
@@ -239,7 +239,7 @@ void UpdateMsgVariables( google::protobuf::Message *pVariableContainerMsg, const
 			pszValue = overrideDict[iIndex].String();
 		}
 
-		CMsgVarField *pNewVar = assert_cast< CMsgVarField* >( pVariableContainerMsg->GetReflection()->AddMessage( pVariableContainerMsg, pField ) );
+		auto *pNewVar = assert_cast< CMsgVarField* >( pVariableContainerMsg->GetReflection()->AddMessage( pVariableContainerMsg, pField ) );
 		pNewVar->set_variable( pszName );
 		if ( pszValue && *pszValue )
 		{
@@ -261,7 +261,7 @@ bool BConvertPaintKitItemDefinition( google::protobuf::Message* pMsgSource,
 									 const google::protobuf::Message* pMsgCompiled)
 {
 	auto &header = GetHeaderFromMessage( pMsgCompiled );
-	CMsgPaintKit_ItemDefinition *pItemDefMsg = assert_cast< CMsgPaintKit_ItemDefinition* >( pMsgSource );
+	auto *pItemDefMsg = assert_cast< CMsgPaintKit_ItemDefinition* >( pMsgSource );
 	for ( int i = 0; i < pItemDefMsg->definition_size(); ++i )
 	{
 		UpdatePaintKitItemDefinitionVariables( pItemDefMsg, header, i, true );
@@ -288,12 +288,12 @@ KeyValues *HandleOperationToKVMsg( const google::protobuf::Message* pMsg, const 
 
 	if ( pSubMsg && BMessagesTypesAreTheSame( pSubMsg->GetDescriptor(), CMsgProtoDefID::descriptor() ) )
 	{
-		const CMsgProtoDefID *pDefIDMsg = static_cast< const CMsgProtoDefID* >( pSubMsg );
+		const auto *pDefIDMsg = static_cast< const CMsgProtoDefID* >( pSubMsg );
 		OperationToKV( GetMsgFromDefIDMsg( pDefIDMsg, false ), pOutKV );
 	}
 	else if ( BMessagesTypesAreTheSame( pMsg->GetDescriptor(), CMsgPaintKit_OperationStage::descriptor() ) )
 	{
-		KeyValues *pSubKV = new KeyValues( pszFieldName );
+		auto *pSubKV = new KeyValues( pszFieldName );
 		pOutKV->AddSubKey( pSubKV );
 		return pSubKV;
 	}
@@ -311,7 +311,7 @@ KeyValues *HandleOperationToKVMsg( const google::protobuf::Message* pMsg, const 
 
 		if ( BMessagesTypesAreTheSame( pSubMsg->GetDescriptor(), CMsgVarField::descriptor() ) )
 		{
-			const CMsgVarField *pVarField = static_cast< const CMsgVarField * >( pSubMsg );
+			const auto *pVarField = static_cast< const CMsgVarField * >( pSubMsg );
 			CFmtStr strVarName;
 			const char *pszValueOrVariable = pVarField->has_variable() ? ( strVarName.sprintf( "$[%s]", pVarField->variable().c_str() ), strVarName.Get() ) : pVarField->string().c_str();
 
@@ -321,14 +321,14 @@ KeyValues *HandleOperationToKVMsg( const google::protobuf::Message* pMsg, const 
 				Warning( "Multiple variable [%s] defined in this operation.\n", pszFieldName );
 			}
 
-			KeyValues *pSubKV = new KeyValues( pszFieldName );
+			auto *pSubKV = new KeyValues( pszFieldName );
 			pSubKV->SetStringValue( pszValueOrVariable );
 			pOutKV->AddSubKey( pSubKV );
 			return pSubKV;
 		}
 		else if ( BMessagesTypesAreTheSame( pSubMsg->GetDescriptor(), CMsgPaintKit_Operation_Sticker::descriptor() ) )
 		{
-			KeyValues *pSubKV = new KeyValues( pszFieldName );
+			auto *pSubKV = new KeyValues( pszFieldName );
 			pOutKV->AddSubKey( pSubKV );
 			return pSubKV;
 		}
@@ -392,7 +392,7 @@ void OperationToKV( const google::protobuf::Message *pMsg, KeyValues *pOutKV )
 
 KeyValues *CreatePaintKitDefinitionKV( const char *pszItemName, const CMsgPaintKit_Operation *pOperationMsg, const VariableDict_t &itemVarDict, int iPaintKitIndex )
 {
-	KeyValues *pOutKV = new KeyValues( CFmtStr( "wear_level_%d", iPaintKitIndex ) );
+	auto *pOutKV = new KeyValues( CFmtStr( "wear_level_%d", iPaintKitIndex ) );
 
 	FOR_EACH_DICT_FAST( itemVarDict, i )
 	{
@@ -422,7 +422,7 @@ KeyValues *CPaintKitDefinition::GetItemPaintKitDefinitionKV( item_definition_ind
 		return m_mapCacheKV[ iIndex ];
 	}
 
-	const CMsgPaintKit_Definition *pPaintKitDef = static_cast< const CMsgPaintKit_Definition * >( GetMsg() );
+	const auto *pPaintKitDef = static_cast< const CMsgPaintKit_Definition * >( GetMsg() );
 
 	KeyValues *pPaintKitKV = nullptr;
 	auto lambdaCreatePaintKitKV = [&pPaintKitKV, pPaintKitDef, key, this]( const google::protobuf::Message* pMsgVar, const google::protobuf::FieldDescriptor* pField, const CMsgFieldID& fieldID )->bool
@@ -432,14 +432,14 @@ KeyValues *CPaintKitDefinition::GetItemPaintKitDefinitionKV( item_definition_ind
 			return true;
 		}
 
-		const CMsgPaintKit_Definition_Item *pItemMsg = static_cast< const CMsgPaintKit_Definition_Item* >( pMsgVar );
+		const auto *pItemMsg = static_cast< const CMsgPaintKit_Definition_Item* >( pMsgVar );
 		if ( !pItemMsg->has_item_definition_template() )
 		{
 			return true;
 		}
 
-		const CPaintKitItemDefinition *pItemObj = assert_cast< const CPaintKitItemDefinition * >( GetProtoObjectDefinitionFromMsg( &pItemMsg->item_definition_template() ) );
-		const CMsgPaintKit_ItemDefinition *pItemDefMsg = assert_cast< const CMsgPaintKit_ItemDefinition* >( pItemObj->GetMsg() );
+		const auto *pItemObj = assert_cast< const CPaintKitItemDefinition * >( GetProtoObjectDefinitionFromMsg( &pItemMsg->item_definition_template() ) );
+		const auto *pItemDefMsg = assert_cast< const CMsgPaintKit_ItemDefinition* >( pItemObj->GetMsg() );
 		if ( pItemDefMsg->item_definition_index() == key.first )
 		{
 			VariableDict_t itemVarDict;
@@ -460,7 +460,7 @@ KeyValues *CPaintKitDefinition::GetItemPaintKitDefinitionKV( item_definition_ind
 			const CMsgPaintKit_ItemDefinition_Definition *pPaintKitItemDef_PaintKit = &pItemDefMsg->definition( iPaintKitDefIndex );
 			if ( pPaintKitItemDef_PaintKit->has_operation_template() )
 			{
-				const CMsgPaintKit_Operation *pOperationMsgOverride = assert_cast< const CMsgPaintKit_Operation * >( GetMsgFromDefIDMsg( &pPaintKitItemDef_PaintKit->operation_template(), false ) );
+				const auto *pOperationMsgOverride = assert_cast< const CMsgPaintKit_Operation * >( GetMsgFromDefIDMsg( &pPaintKitItemDef_PaintKit->operation_template(), false ) );
 				if ( pOperationMsgOverride )
 				{
 					pOperationMsg = pOperationMsgOverride;
@@ -480,7 +480,7 @@ KeyValues *CPaintKitDefinition::GetItemPaintKitDefinitionKV( item_definition_ind
 			{
 				if ( BMessagesTypesAreTheSame( pMsgVar->GetDescriptor(), CMsgVarField::descriptor() ) )
 				{
-					const CMsgVarField *pVar = static_cast< const CMsgVarField * >( pMsgVar );
+					const auto *pVar = static_cast< const CMsgVarField * >( pMsgVar );
 					const char *pszVarName = pVar->variable().c_str();
 					const char *pszVarVal = pVar->string().c_str();
 					int iIndex = itemVarDict.Find( pszVarName );
@@ -497,7 +497,7 @@ KeyValues *CPaintKitDefinition::GetItemPaintKitDefinitionKV( item_definition_ind
 			{
 				if ( BMessagesTypesAreTheSame( pMsgVar->GetDescriptor(), CMsgVariableDefinition::descriptor() ) )
 				{
-					const CMsgVariableDefinition *pVar = static_cast< const CMsgVariableDefinition * >( pMsgVar );
+					const auto *pVar = static_cast< const CMsgVariableDefinition * >( pMsgVar );
 					const char *pszVarName = pVar->name().c_str();
 					const char *pszVarVal = pVar->value().c_str();
 					int iIndex = itemVarDict.Find( pszVarName );
@@ -575,7 +575,7 @@ void ParseOperationVariablesFromMsg( ::google::protobuf::Message* pMsg, KeyValue
 template< class MsgType >
 void ParseOperationNodeFromMsg( ::google::protobuf::Message* pMsg, KeyValues* pNodeKV )
 {
-	MsgType *pTypedMsg = static_cast< MsgType* >( pMsg );
+	auto *pTypedMsg = static_cast< MsgType* >( pMsg );
 	CUtlString strNodeName = pNodeKV->GetName();
 	strNodeName.ToLower();
 	CMsgPaintKit_OperationNode *pNode = pTypedMsg->add_operation_node();
@@ -608,7 +608,7 @@ void ParseAllOperationNodeFromMsg< CMsgPaintKit_Operation_StickerStage >( ::goog
 		strNodeName.ToLower();
 		if ( FStrEq( strNodeName.String(), "sticker" ) )
 		{
-			CMsgPaintKit_Operation_StickerStage *pStickerStage = static_cast< CMsgPaintKit_Operation_StickerStage* >( pMsg );
+			auto *pStickerStage = static_cast< CMsgPaintKit_Operation_StickerStage* >( pMsg );
 			ParseOperationVariablesFromMsg( pStickerStage->add_sticker(), pNodeKV );
 		}
 		else

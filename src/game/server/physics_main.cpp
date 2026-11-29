@@ -193,7 +193,7 @@ public:
 	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		Assert( dynamic_cast<CBaseEntity*>(pHandleEntity) );
-		CBaseEntity *pTestEntity = static_cast<CBaseEntity*>(pHandleEntity);
+		auto *pTestEntity = static_cast<CBaseEntity*>(pHandleEntity);
 
 		// UNDONE: This should really filter to just the pushing entities
 		if ( pTestEntity->GetMoveType() == MOVETYPE_VPHYSICS && 
@@ -379,7 +379,7 @@ void CPhysicsPushedEntities::FinishRotPushedEntity( CBaseEntity *pPushedEntity, 
 		pPushedEntity->SetLocalAngularVelocity(angVel);
 
 		// Look up associated client
-		CBasePlayer *player = ( CBasePlayer * )pPushedEntity;
+		auto *player = ( CBasePlayer * )pPushedEntity;
 		player->pl.fixangle = FIXANGLE_RELATIVE;
 		// Because we can run multiple ticks per server frame, accumulate a total offset here instead of straight
 		//  setting it.  The engine will reset anglechange to 0 when the message is actually sent to the client
@@ -1414,7 +1414,7 @@ void CBaseEntity::PerformPush( float movetime )
 			// UNDONE: Any reason to want to call this twice before physics runs?
 			// If so, maybe just append to the list?
 			Assert( !GetDataObject( PHYSICSPUSHLIST ) );
-			physicspushlist_t *pList = (physicspushlist_t *)CreateDataObject( PHYSICSPUSHLIST );
+			auto *pList = (physicspushlist_t *)CreateDataObject( PHYSICSPUSHLIST );
 			if ( pList )
 			{
 				g_pPushedEntities->StoreMovedEntities( *pList );
@@ -1596,7 +1596,7 @@ void CBaseEntity::StepSimulationThink( float dt )
 	// See if we need to allocate, deallocate step simulation object
 	CheckStepSimulationChanged();
 
-	StepSimulationData *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
+	auto *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
 	if ( !step )
 	{
 		PhysicsStepRunTimestep( dt );
@@ -1720,7 +1720,7 @@ void CBaseEntity::PhysicsStep()
 	bool updateFromVPhysics = npc_vphysics.GetBool();
 	if ( HasDataObjectType(VPHYSICSUPDATEAI) )
 	{
-		vphysicsupdateai_t *pUpdate = static_cast<vphysicsupdateai_t *>(GetDataObject( VPHYSICSUPDATEAI ));
+		auto *pUpdate = static_cast<vphysicsupdateai_t *>(GetDataObject( VPHYSICSUPDATEAI ));
 		if ( pUpdate->stopUpdateTime > gpGlobals->curtime )
 		{
 			updateFromVPhysics = true;
@@ -2039,7 +2039,7 @@ void Physics_RunThinkFunctions( bool simulating )
 		UTIL_DisableRemoveImmediate();
 		int listMax = SimThink_ListCount();
 		listMax = MAX(listMax,1);
-		CBaseEntity **list = (CBaseEntity **)stackalloc( sizeof(CBaseEntity *) * listMax );
+		auto **list = (CBaseEntity **)stackalloc( sizeof(CBaseEntity *) * listMax );
 		// iterate through all entities and have them think or simulate
 		
 		// UNDONE: This has problems with UTIL_RemoveImmediate() (now disabled during this loop).  

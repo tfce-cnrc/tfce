@@ -400,7 +400,7 @@ bool CEconItemView::operator==( const CEconItemView &other ) const
 GameItemDefinition_t *CEconItemView::GetStaticData( void ) const
 { 
 	CEconItemDefinition	 *pRet		= GetItemSchema()->GetItemDefinition( m_iItemDefinitionIndex );
-	GameItemDefinition_t *pTypedRet = dynamic_cast<GameItemDefinition_t *>( pRet );
+	auto *pTypedRet = dynamic_cast<GameItemDefinition_t *>( pRet );
 
 	AssertMsg( pRet == pTypedRet, "Item definition of inappropriate type." );
 
@@ -843,7 +843,7 @@ const char *CEconItemView::GetPlayerDisplayModel( int iClass, int iTeam ) const
 		{
 #if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 			// TF styles support per-class models.
-			const CTFStyleInfo *pTFStyle = assert_cast<const CTFStyleInfo *>( pStyle );
+			const auto *pTFStyle = assert_cast<const CTFStyleInfo *>( pStyle );
 			if ( pTFStyle->GetPlayerDisplayModel( iClass, iTeam ) )
 				return pTFStyle->GetPlayerDisplayModel( iClass, iTeam );
 #endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
@@ -859,7 +859,7 @@ const char *CEconItemView::GetPlayerDisplayModel( int iClass, int iTeam ) const
 	{
 		// We don't support overriding meshes in the visuals section, but we might still be overriding 
 		// the model for each class at the schema level.
-		const CTFItemDefinition *pTFDef = dynamic_cast<const CTFItemDefinition *>( pDef );
+		const auto *pTFDef = dynamic_cast<const CTFItemDefinition *>( pDef );
 		if ( pTFDef )	
 		{
 			const char *pszModel = pTFDef->GetPlayerDisplayModel(iClass);

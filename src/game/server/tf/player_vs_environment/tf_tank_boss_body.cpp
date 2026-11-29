@@ -15,7 +15,7 @@ CTFTankBossBody::CTFTankBossBody( INextBot *bot ) : IBody( bot )
 //-------------------------------------------------------------------------------------------
 bool CTFTankBossBody::StartSequence( const char *name )
 {
-	CTFTankBoss *me = (CTFTankBoss *)GetBot()->GetEntity();
+	auto *me = (CTFTankBoss *)GetBot()->GetEntity();
 
 	int animSequence = me->LookupSequence( name );
 
@@ -34,7 +34,7 @@ bool CTFTankBossBody::StartSequence( const char *name )
 
 void CTFTankBossBody::SetSkin( int nSkin )
 {
-	CTFTankBoss *me = (CTFTankBoss *)GetBot()->GetEntity();
+	auto *me = (CTFTankBoss *)GetBot()->GetEntity();
 	me->m_nSkin = nSkin;
 }
 
@@ -42,7 +42,7 @@ void CTFTankBossBody::SetSkin( int nSkin )
 //-------------------------------------------------------------------------------------------
 void CTFTankBossBody::Update( void )
 {
-	CTFTankBoss *me = (CTFTankBoss *)GetBot()->GetEntity();
+	auto *me = (CTFTankBoss *)GetBot()->GetEntity();
 
 	// move the animation ahead in time	
 	me->StudioFrameAdvance();

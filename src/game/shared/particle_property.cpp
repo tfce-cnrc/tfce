@@ -556,7 +556,7 @@ void CParticleProperty::UpdateControlPoint( ParticleEffectList_t *pEffect, int i
 
 #ifdef TF_CLIENT_DLL
 
-	CBaseEntity *pWearable = (CBaseEntity*) pPoint->hEntity.Get();
+	auto *pWearable = (CBaseEntity*) pPoint->hEntity.Get();
 	if ( pWearable && GetAttribInterface( pWearable ) && !pWearable->IsPlayer() )
 	{
 		C_BaseAnimating *pAnimating = pPoint->hEntity->GetBaseAnimating();

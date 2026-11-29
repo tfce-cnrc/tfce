@@ -30,7 +30,7 @@ void OpenVoiceMenu( int index )
 	if ( !pPlayer->IsAlive() || pPlayer->IsObserver() )
 		return;
 
-	CHudMenu *pMenu = (CHudMenu *) gHUD.FindElement( "CHudMenu" );
+	auto *pMenu = (CHudMenu *) gHUD.FindElement( "CHudMenu" );
 	if ( !pMenu )
 		return;
 
@@ -47,9 +47,9 @@ void OpenVoiceMenu( int index )
 
 	if ( index > 0 && index < 9 )
 	{
-		KeyValues *pKV = new KeyValues( "MenuItems" );
+		auto *pKV = new KeyValues( "MenuItems" );
 
-		CMultiplayRules *pRules = dynamic_cast< CMultiplayRules * >( GameRules() );
+		auto *pRules = dynamic_cast< CMultiplayRules * >( GameRules() );
 		if ( pRules )
 		{			
 			if ( !pRules->GetVoiceMenuLabels( index-1, pKV ) )

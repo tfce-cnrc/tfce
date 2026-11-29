@@ -42,7 +42,7 @@ CBaseParticleEntity::~CBaseParticleEntity( void )
 #if defined( CLIENT_DLL )
 	if ( ToolsEnabled() && ( m_nToolParticleEffectId != TOOLPARTICLESYSTEMID_INVALID ) && clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "ParticleSystem_Destroy" );
+		auto *msg = new KeyValues( "ParticleSystem_Destroy" );
 		msg->SetInt( "id", m_nToolParticleEffectId );
 		m_nToolParticleEffectId = TOOLPARTICLESYSTEMID_INVALID; 
 	}

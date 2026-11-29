@@ -56,7 +56,7 @@ void CTargetCDAudioRep::InputChangeCDTrack( inputdata_t &inputdata )
 	else
 	{
 		// In multiplayer, send it back to the activator
-		CBasePlayer *player = dynamic_cast< CBasePlayer * >( inputdata.pActivator );
+		auto *player = dynamic_cast< CBasePlayer * >( inputdata.pActivator );
 		if ( player )
 		{
 			pClient = player->edict();

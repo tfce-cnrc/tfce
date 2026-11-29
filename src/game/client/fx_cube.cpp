@@ -119,7 +119,7 @@ void FX_AddCube( const Vector &mins, const Vector &maxs, const Vector &vColor, f
 {
 	IMaterial *mat = materials->FindMaterial(materialName, TEXTURE_GROUP_CLIENT_EFFECTS);
 
-	FX_Cube *pCube = new FX_Cube(mat);
+	auto *pCube = new FX_Cube(mat);
 	pCube->m_mins = mins;
 	pCube->m_maxs = maxs;
 	pCube->m_vColor = vColor;

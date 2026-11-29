@@ -96,7 +96,7 @@ static inline void RecordDecal( const Vector &pos, const Vector &start,
 		if ( entity != 0 )
 			return;
 
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_DECAL );
  		msg->SetString( "name", "TE_Decal" );

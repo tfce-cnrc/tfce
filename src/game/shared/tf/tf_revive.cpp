@@ -245,7 +245,7 @@ void CTFReviveMarker::ReviveThink( void )
 		// See if we've in a trigger_hurt
 		for ( int i = 0; i < ITriggerHurtAutoList::AutoList().Count(); i++ )
 		{
-			CTriggerHurt *pTrigger = static_cast<CTriggerHurt*>( ITriggerHurtAutoList::AutoList()[i] );
+			auto *pTrigger = static_cast<CTriggerHurt*>( ITriggerHurtAutoList::AutoList()[i] );
 			if ( !pTrigger->m_bDisabled )
 			{
 				Vector vecMins, vecMaxs;

@@ -2251,7 +2251,7 @@ void CTFGameRules::LevelInitPostEntity( void )
 	{
 		for ( int i=0; i<IHalloweenGiftSpawnAutoList::AutoList().Count(); ++i )
 		{
-			CHalloweenGiftSpawnLocation* pGift = static_cast< CHalloweenGiftSpawnLocation* >( IHalloweenGiftSpawnAutoList::AutoList()[i] );
+			auto* pGift = static_cast< CHalloweenGiftSpawnLocation* >( IHalloweenGiftSpawnAutoList::AutoList()[i] );
 			m_halloweenGiftSpawnLocations.AddToTail( pGift->GetAbsOrigin() );
 			UTIL_Remove( pGift );
 		}
@@ -2478,7 +2478,7 @@ void CTFGameRules::RemoveAllBuildings( bool bExplodeBuildings /*= false*/ )
 {
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( !pObj->IsMapPlaced() )
 		{
 			// this is separate from the object_destroyed event, which does
@@ -2515,10 +2515,10 @@ void CTFGameRules::RemoveAllSentriesAmmo()
 {
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->GetType() == OBJ_SENTRYGUN )
 		{
-			CObjectSentrygun *pSentry = assert_cast< CObjectSentrygun* >( pObj );
+			auto *pSentry = assert_cast< CObjectSentrygun* >( pObj );
 			pSentry->RemoveAllAmmo();
 		}
 	}
@@ -2565,7 +2565,7 @@ bool CTFGameRules::CanGoToStalemate( void )
 	{
 		for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 		{
-			CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+			auto *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 			if ( pFlag->IsDropped() || pFlag->IsStolen() )
 				return false;
 		}
@@ -2688,7 +2688,7 @@ void CTFGameRules::Activate()
 
 	m_nMapHolidayType.Set( kHoliday_None );
 
-	CArenaLogic *pArenaLogic = dynamic_cast< CArenaLogic * > (gEntList.FindEntityByClassname( nullptr, "tf_logic_arena" ) );
+	auto *pArenaLogic = dynamic_cast< CArenaLogic * > (gEntList.FindEntityByClassname( nullptr, "tf_logic_arena" ) );
 
 	if ( pArenaLogic != nullptr )
 	{
@@ -2716,8 +2716,8 @@ void CTFGameRules::Activate()
 		tf_gamemode_tc.SetValue( 1 );
 	}
 	
-	CMannVsMachineLogic *pMannVsMachineLogic = dynamic_cast< CMannVsMachineLogic * >( gEntList.FindEntityByClassname( nullptr, "tf_logic_mann_vs_machine" ) );
-	CTeamTrainWatcher *pTrainWatch = dynamic_cast<CTeamTrainWatcher*> ( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
+	auto *pMannVsMachineLogic = dynamic_cast< CMannVsMachineLogic * >( gEntList.FindEntityByClassname( nullptr, "tf_logic_mann_vs_machine" ) );
+	auto *pTrainWatch = dynamic_cast<CTeamTrainWatcher*> ( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
 	bool bFlag = ICaptureFlagAutoList::AutoList().Count() > 0;
 	if ( CTFRobotDestructionLogic::GetRobotDestructionLogic() )
 	{
@@ -2755,7 +2755,7 @@ void CTFGameRules::Activate()
 		m_nGameType.Set( TF_GAMETYPE_ESCORT );
 		tf_gamemode_payload.SetValue( 1 );
 		
-		CMultipleEscort *pMultipleEscort = dynamic_cast<CMultipleEscort*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_multiple_escort" ) );
+		auto *pMultipleEscort = dynamic_cast<CMultipleEscort*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_multiple_escort" ) );
 		SetMultipleTrains( pMultipleEscort != nullptr );
 	}
 	else if ( g_hControlPointMasters.Count() && m_nGameType != TF_GAMETYPE_ARENA ) // We have cap points in arena but we're not CP
@@ -2777,25 +2777,25 @@ void CTFGameRules::Activate()
 
 	m_bIsInItemTestingMode.Set( false );
 
-	CKothLogic *pKoth = dynamic_cast<CKothLogic*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_koth" ) );
+	auto *pKoth = dynamic_cast<CKothLogic*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_koth" ) );
 	if ( pKoth )
 	{
 		m_bPlayingKoth.Set( true );
 	}
 
-	CMedievalLogic *pMedieval = dynamic_cast<CMedievalLogic*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_medieval" ) );
+	auto *pMedieval = dynamic_cast<CMedievalLogic*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_medieval" ) );
 	if ( pMedieval || tf_medieval.GetBool() )
 	{
 		m_bPlayingMedieval.Set( true );
 	}
 
-	CHybridMap_CTF_CP *pHybridMap_CTF_CP = dynamic_cast<CHybridMap_CTF_CP*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_hybrid_ctf_cp" ) );
+	auto *pHybridMap_CTF_CP = dynamic_cast<CHybridMap_CTF_CP*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_hybrid_ctf_cp" ) );
 	if ( pHybridMap_CTF_CP )
 	{
 		m_bPlayingHybrid_CTF_CP.Set( true );
 	}
 
-	CTFHolidayEntity *pHolidayEntity = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_holiday" ) );
+	auto *pHolidayEntity = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_holiday" ) );
 	if ( pHolidayEntity )
 	{
 		m_nMapHolidayType.Set( pHolidayEntity->GetHolidayType() );
@@ -2877,7 +2877,7 @@ void CTFGameRules::Activate()
 		tf_gamemode_misc.SetValue( 1 );
 	}
 
-	CLogicMannPower *pLogicMannPower = dynamic_cast< CLogicMannPower* > ( gEntList.FindEntityByClassname( nullptr, "tf_logic_mannpower" ) );
+	auto *pLogicMannPower = dynamic_cast< CLogicMannPower* > ( gEntList.FindEntityByClassname( nullptr, "tf_logic_mannpower" ) );
 	tf_powerup_mode.SetValue( pLogicMannPower ? 1 : 0 );
 
 	if ( !IsInTraining() && IsHolidayActive( kHoliday_Soldier ) )
@@ -2897,7 +2897,7 @@ bool CTFGameRules::AllowDamage( CBaseEntity *pVictim, const CTakeDamageInfo &inf
 	{
 		if ( pVictim->GetTeamNumber() == GetWinningTeam() )
 		{
-			CBaseTrigger *pTrigger = dynamic_cast< CBaseTrigger *>( info.GetInflictor() );
+			auto *pTrigger = dynamic_cast< CBaseTrigger *>( info.GetInflictor() );
 
 			// we don't want players on the winning team to be
 			// hurt by team-specific trigger_hurt entities during the bonus time
@@ -3121,7 +3121,7 @@ void CTFGameRules::RecalculateControlPointState( void )
 		// Now enable all spawn points for that spawn point
 		for ( int i=0; i<ITFTeamSpawnAutoList::AutoList().Count(); ++i )
 		{
-			CTFTeamSpawn *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
+			auto *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
 			if ( pTFSpawn->GetControlPoint() )
 			{
 				if ( pTFSpawn->GetTeamNumber() == iTeam )
@@ -3157,7 +3157,7 @@ void SpawnRunes( void )
 	CUtlVector< CTFInfoPowerupSpawn* > vecSpawnPoints; 
 	for ( int i = 0; i < IInfoPowerupSpawnAutoList::AutoList().Count(); i++ )
 	{
-		CTFInfoPowerupSpawn *pSpawnPoint = static_cast< CTFInfoPowerupSpawn* >( IInfoPowerupSpawnAutoList::AutoList()[i] );
+		auto *pSpawnPoint = static_cast< CTFInfoPowerupSpawn* >( IInfoPowerupSpawnAutoList::AutoList()[i] );
 		if ( !pSpawnPoint->IsDisabled() && !pSpawnPoint->HasRune() ) 
 		{
 			vecSpawnPoints.AddToTail( pSpawnPoint );
@@ -3239,7 +3239,7 @@ void CTFGameRules::SetupOnRoundStart( void )
 		memset( m_bControlSpawnsPerTeam, 0, sizeof(bool) * MAX_TEAMS * MAX_CONTROL_POINTS );
 		for ( int i=0; i<ITFTeamSpawnAutoList::AutoList().Count(); ++i )
 		{
-			CTFTeamSpawn *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
+			auto *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
 			if ( pTFSpawn->GetControlPoint() )
 			{
 				m_bControlSpawnsPerTeam[ pTFSpawn->GetTeamNumber() ][ pTFSpawn->GetControlPoint()->GetPointIndex() ] = true;
@@ -3324,12 +3324,12 @@ void CTFGameRules::SetupOnRoundStart( void )
 	m_mapTeleportLocations.PurgeAndDeleteElements();
 	for ( int i=0; i<ITFTeleportLocationAutoList::AutoList().Count(); ++i )
 	{
-		CTFTeleportLocation *pLocation = static_cast< CTFTeleportLocation* >( ITFTeleportLocationAutoList::AutoList()[i] );
+		auto *pLocation = static_cast< CTFTeleportLocation* >( ITFTeleportLocationAutoList::AutoList()[i] );
 
 		int iMap = m_mapTeleportLocations.Find( pLocation->GetEntityName() );
 		if ( !m_mapTeleportLocations.IsValidIndex( iMap ) )
 		{
-			CUtlVector< TeleportLocation_t > *pNew = new CUtlVector< TeleportLocation_t >;
+			auto *pNew = new CUtlVector< TeleportLocation_t >;
 			iMap = m_mapTeleportLocations.Insert( pLocation->GetEntityName(), pNew );
 		}
 
@@ -3346,7 +3346,7 @@ void CTFGameRules::SetupOnRoundStart( void )
 	{
 		for ( int i = 0; i < IPhysicsPropAutoList::AutoList().Count(); i++ )
 		{
-			CPhysicsProp *pPhysicsProp = static_cast<CPhysicsProp*>( IPhysicsPropAutoList::AutoList()[i] );
+			auto *pPhysicsProp = static_cast<CPhysicsProp*>( IPhysicsPropAutoList::AutoList()[i] );
 			const char *pszTemp = pPhysicsProp->GetModelName().ToCStr();
 
 			if ( FStrEq( pszTemp, "models/props_trainyard/bomb_cart.mdl" ) )
@@ -3420,7 +3420,7 @@ void CTFGameRules::StopWatchShouldBeTimedWin_Calculate( void )
 	if ( IsInTournamentMode() && IsInStopWatch() && ObjectiveResource() )
 	{
 		int iStopWatchTimer = ObjectiveResource()->GetStopWatchTimer();
-		CTeamRoundTimer *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
+		auto *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
 		if ( pStopWatch && !pStopWatch->IsWatchingTimeStamps() )
 		{
 			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
@@ -3619,7 +3619,7 @@ void CTFGameRules::ManageStopwatchTimer( bool bInSetup )
 		if ( m_hStopWatchTimer == nullptr )
 		{
 			variant_t sVariant;
-			CTeamRoundTimer *pStopWatch = (CTeamRoundTimer*)CBaseEntity::CreateNoSpawn( "team_round_timer", vec3_origin, vec3_angle );
+			auto *pStopWatch = (CTeamRoundTimer*)CBaseEntity::CreateNoSpawn( "team_round_timer", vec3_origin, vec3_angle );
 			m_hStopWatchTimer = pStopWatch;
 
 			pStopWatch->SetName( MAKE_STRING("zz_stopwatch_timer") );
@@ -3798,7 +3798,7 @@ void CTFGameRules::SetupOnStalemateStart( void )
 	}
 	else
 	{
-		CArenaLogic *pArenaLogic = dynamic_cast< CArenaLogic * > (gEntList.FindEntityByClassname( nullptr, "tf_logic_arena" ) );
+		auto *pArenaLogic = dynamic_cast< CArenaLogic * > (gEntList.FindEntityByClassname( nullptr, "tf_logic_arena" ) );
 
 		if ( pArenaLogic )
 		{
@@ -3948,7 +3948,7 @@ void CTFGameRules::RadiusDamage( CTFRadiusDamageInfo &info )
 	{
 		// Set our radius & damage to the base RL
 		info.flRadius = info.flRJRadius;
-		CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>(info.dmgInfo->GetWeapon());
+		auto *pWeapon = dynamic_cast<CTFWeaponBase *>(info.dmgInfo->GetWeapon());
 		if ( pWeapon )
 		{
 			float flBaseDamage = pWeapon->GetTFWpnData().GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_nDamage;
@@ -4096,10 +4096,10 @@ int CTFRadiusDamageInfo::ApplyToEntity( CBaseEntity *pEntity )
 
 	flAdjustedDamage = RemapValClamped( flDistanceToEntity, 0, flRadius, dmgInfo->GetDamage(), dmgInfo->GetDamage() * flFalloff );
 
-	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>(dmgInfo->GetWeapon());
+	auto *pWeapon = dynamic_cast<CTFWeaponBase *>(dmgInfo->GetWeapon());
 
 	bool bDirectHit = pInflictor && ( pEntity == pInflictor->GetEnemy() );
-	CTFBaseRocket *pRocket = dynamic_cast< CTFBaseRocket* >( pInflictor );
+	auto *pRocket = dynamic_cast< CTFBaseRocket* >( pInflictor );
 	bool bLauncherRocket = pRocket && pRocket->HasRocketLauncherBlast();
 
 	// Rocket launchers deal extra damage to the opponent they hit directly
@@ -4180,7 +4180,7 @@ int CTFRadiusDamageInfo::ApplyToEntity( CBaseEntity *pEntity )
 	// Tell the projectile how many enemy players it hit
 	if ( pEntity->IsPlayer() && dmgInfo->GetInflictor() )
 	{
-		CBaseProjectile* pProjectile = dynamic_cast< CBaseProjectile *>( dmgInfo->GetInflictor() );
+		auto* pProjectile = dynamic_cast< CBaseProjectile *>( dmgInfo->GetInflictor() );
 		if ( pProjectile )
 		{
 			pProjectile->RecordEnemyPlayerHit( pEntity, false );
@@ -4231,7 +4231,7 @@ bool CTFGameRules::IgnoresLongRangeDmgEffects( const CTakeDamageInfo &info, CBas
 	CBaseEntity *pAttacker = info.GetAttacker();
 
 	// Rocket Specialist direct hits on an enemy
-	CTFBaseRocket *pBaseRocket = dynamic_cast< CTFBaseRocket* >( info.GetInflictor() );
+	auto *pBaseRocket = dynamic_cast< CTFBaseRocket* >( info.GetInflictor() );
 	if ( pBaseRocket && pBaseRocket->GetEnemy() && pBaseRocket->GetEnemy() == pVictimBaseEntity )
 	{
 		int iRocketSpecialist = 0;
@@ -4258,7 +4258,7 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 	bool bDebug = tf_debug_damage.GetBool();
 	CBaseEntity *pAttacker = info.GetAttacker();
 	CTFPlayer *pTFAttacker = ToTFPlayer( pAttacker );
-	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
+	auto *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
 	bool bCrit = ( bitsDamage & DMG_CRITICAL ) ? true : false;
 
 
@@ -4312,7 +4312,7 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 		float flOptimalDistance = 512.0;
 
 		// Use Sentry position for distance mod. Sentry rockets have the sentry as their launcher.
-		CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( info.GetInflictor() );
+		auto *pSentry = dynamic_cast<CObjectSentrygun*>( info.GetInflictor() );
 		if ( !pSentry )
 		{
 			pSentry = dynamic_cast<CObjectSentrygun*>( info.GetWeapon() );
@@ -4327,7 +4327,7 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 		float flDistance = MAX( 1.0, ( pVictimBaseEntity->WorldSpaceCenter() - vAttackerPos).Length() );
 
 		// Rockets from launchers use their time in flight instead
-		CTFBaseRocket *pRocket = dynamic_cast< CTFBaseRocket* >( info.GetInflictor() );
+		auto *pRocket = dynamic_cast< CTFBaseRocket* >( info.GetInflictor() );
 		if ( pRocket && pRocket->IsFromRocketLauncher() )
 		{
 			flDistance = MAX( 1.0, pRocket->GetFalloffDistance() );
@@ -4502,7 +4502,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 	CTFPlayer *pVictim = ToTFPlayer( pVictimBaseEntity );
 	CBaseEntity *pAttacker = info.GetAttacker();
 	CTFPlayer *pTFAttacker = ToTFPlayer( pAttacker );
-	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
+	auto *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
 
 	int iAttackIgnoresResists = 0;
 	CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iAttackIgnoresResists, mod_pierce_resists_absorbs );
@@ -4672,7 +4672,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iCritWhileAirborne, crit_while_airborne );
 		if ( iCritWhileAirborne && pTFAttacker )
 		{
-			CTFShovel *pShovel = dynamic_cast< CTFShovel* >( pWeapon );
+			auto *pShovel = dynamic_cast< CTFShovel* >( pWeapon );
 			if ( pTFAttacker->InAirDueToExplosion() || ( pShovel && pShovel->IsBlastJumpSwing() && ( info.GetDamageType() & DMG_MELEE ) ) )
 			{
 				bitsDamage |= DMG_CRITICAL;
@@ -4782,7 +4782,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			}
 			else if ( ( info.GetDamageType() & DMG_IGNITE ) && pVictim && pVictim->m_Shared.InCond( TF_COND_BURNING ) && info.GetDamageCustom() == TF_DMG_CUSTOM_BURNING_FLARE )
 			{
-				CTFFlareGun *pFlareGun = dynamic_cast< CTFFlareGun* >( pWeapon );
+				auto *pFlareGun = dynamic_cast< CTFFlareGun* >( pWeapon );
 				if ( pFlareGun && pFlareGun->GetFlareGunType() != FLAREGUN_GRORDBORT && pFlareGun->GetFlareGunType() != FLAREGUN_SCORCHSHOT )
 				{
 					info.SetCritType( CTakeDamageInfo::CRIT_MINI );
@@ -4792,7 +4792,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			else if ( info.GetDamageCustom() == TF_DMG_CUSTOM_FLARE_PELLET )
 			{
 				CBaseEntity *pInflictor = info.GetInflictor();
-				CTFProjectile_Flare *pFlare = dynamic_cast< CTFProjectile_Flare* >( pInflictor );
+				auto *pFlare = dynamic_cast< CTFProjectile_Flare* >( pInflictor );
 				if ( pFlare && pFlare->IsFromTaunt() && pFlare->GetTimeAlive() < 0.05f )
 				{
 					// Taunt crits fired from the scorch shot at short range are super powerful!
@@ -4801,7 +4801,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			}
 			else if( pTFAttacker && pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_CANNON && ( info.GetDamageType() & DMG_BLAST ) )
 			{
-				CTFGrenadeLauncher* pGrenadeLauncher = static_cast<CTFGrenadeLauncher*>( pWeapon );
+				auto* pGrenadeLauncher = static_cast<CTFGrenadeLauncher*>( pWeapon );
 				if( pGrenadeLauncher->IsDoubleDonk( pVictim ) )
 				{
 					info.SetCritType( CTakeDamageInfo::CRIT_MINI );
@@ -4817,7 +4817,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			{
 				if ( IsHeadshot( info.GetDamageCustom() ) || pVictim->LastHitGroup() == HITGROUP_HEAD )
 				{
-					CTFSniperRifle *pSniper = static_cast< CTFSniperRifle* >( pWeapon );
+					auto *pSniper = static_cast< CTFSniperRifle* >( pWeapon );
 					if ( pSniper->IsZoomed() && pSniper->GetJarateTime() )
 					{
 						float flJarateTime = pSniper->GetJarateTime();
@@ -5048,7 +5048,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		// Alien->Merc melee bonus
 		if ( ( info.GetDamageType() & (DMG_CLUB|DMG_SLASH) ) && info.GetDamageCustom() != TF_DMG_CUSTOM_BASEBALL )
 		{
-			CTFWeaponBaseMelee *pMelee = dynamic_cast<CTFWeaponBaseMelee*>( pWeapon );
+			auto *pMelee = dynamic_cast<CTFWeaponBaseMelee*>( pWeapon );
 			if ( pMelee )
 			{
 				int iAttackerAlien = 0;
@@ -5334,7 +5334,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			CTFWeaponBase *pWeapon = pVictim->GetActiveTFWeapon();
 			if ( pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
 			{
-				CTFSniperRifle *pSniperRifle = static_cast<CTFSniperRifle*>( pWeapon );
+				auto *pSniperRifle = static_cast<CTFSniperRifle*>( pWeapon );
 				if ( pSniperRifle->IsZoomed() )
 				{
 					pSniperRifle->ZoomOut();
@@ -5344,7 +5344,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			// Vibrate the spy's knife.
 			if ( pTFAttacker && pTFAttacker->GetActiveWeapon() )
 			{
-				CTFKnife *pKnife = (CTFKnife *)pTFAttacker->GetActiveWeapon();
+				auto *pKnife = (CTFKnife *)pTFAttacker->GetActiveWeapon();
 				if ( pKnife )
 				{
 					pKnife->BackstabBlocked();
@@ -5824,7 +5824,7 @@ float CTFGameRules::ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, 
 
 		if ( info.GetInflictor() && info.GetInflictor()->IsBaseObject() )
 		{
-			CObjectSentrygun* pSentry = dynamic_cast<CObjectSentrygun*>( info.GetInflictor() );
+			auto* pSentry = dynamic_cast<CObjectSentrygun*>( info.GetInflictor() );
 			if ( pSentry )
 			{
 				CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pVictim, flRealDamage, dmg_from_sentry_reduced );
@@ -5855,7 +5855,7 @@ float CTFGameRules::ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, 
 			CTFWeaponBase *pWeapon = pTFAttacker->GetActiveTFWeapon();
 			if ( pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_SNIPERRIFLE && info.GetWeapon() == pWeapon )
 			{
-				CTFSniperRifle *pRifle = static_cast< CTFSniperRifle* >( info.GetWeapon() );
+				auto *pRifle = static_cast< CTFSniperRifle* >( info.GetWeapon() );
 
 				float flStun = 1.0f;
 				CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pRifle, flStun, applies_snare_effect );
@@ -5901,7 +5901,7 @@ float CTFGameRules::ApplyOnDamageAliveModifyRules( const CTakeDamageInfo &info, 
 
 				flRealDamage *= flDamageReduction;
 
-				CTFWeaponInvis *pWatch = (CTFWeaponInvis *) pVictim->Weapon_OwnsThisID( TF_WEAPON_INVIS );
+				auto *pWatch = (CTFWeaponInvis *) pVictim->Weapon_OwnsThisID( TF_WEAPON_INVIS );
 				PotentiallyDamageMitigatedEvent( pVictim, pVictim, pWatch, flBeforeflRealDamage, flRealDamage );
 
 				// Original damage would've killed the player, but the reduced damage wont
@@ -6272,7 +6272,7 @@ bool CTFGameRules::ClientCommand( CBaseEntity *pEdict, const CCommand &args )
 		if ( pEdict )
 		{
 			CBaseEntity* pBaseEntity = GetContainingEntity(pEdict);
-			CBaseObject* pObject = dynamic_cast<CBaseObject*>(pBaseEntity);
+			auto* pObject = dynamic_cast<CBaseObject*>(pBaseEntity);
 
 			if ( pObject )
 			{
@@ -6612,7 +6612,7 @@ void CTFGameRules::Think()
 			float flRedProgress = 0.0f, flBlueProgress = 0.0f;
 			for ( int i = 0 ; i < ITFTeamTrainWatcher::AutoList().Count() ; ++i )
 			{
-				CTeamTrainWatcher *pTrainWatcher = static_cast< CTeamTrainWatcher* >( ITFTeamTrainWatcher::AutoList()[i] );
+				auto *pTrainWatcher = static_cast< CTeamTrainWatcher* >( ITFTeamTrainWatcher::AutoList()[i] );
 				if ( !pTrainWatcher->IsDisabled() )
 				{
 					if ( pTrainWatcher->GetTeamNumber() == TF_TEAM_RED )
@@ -6779,7 +6779,7 @@ void CTFGameRules::PeriodicHalloweenUpdate()
 	FOR_EACH_VEC( playerVector, i )
 	{
 		Vector vLocation = m_halloweenGiftSpawnLocations.Element( RandomInt( 0, m_halloweenGiftSpawnLocations.Count() - 1 ) );
-		CHalloweenGiftPickup *pGift = assert_cast<CHalloweenGiftPickup*>( CBaseEntity::CreateNoSpawn( "tf_halloween_gift_pickup", vLocation, vec3_angle, nullptr ) );
+		auto *pGift = assert_cast<CHalloweenGiftPickup*>( CBaseEntity::CreateNoSpawn( "tf_halloween_gift_pickup", vLocation, vec3_angle, nullptr ) );
 		if ( pGift )
 		{
 			pGift->SetTargetPlayer( playerVector[i] );
@@ -6902,7 +6902,7 @@ void CTFGameRules::SpawnZombieMob( void )
 			// keep subset that isn't visible to any player
 			for( int j=0; j<areaVector.Count(); ++j )
 			{
-				CTFNavArea *area = (CTFNavArea *)areaVector[j];
+				auto *area = (CTFNavArea *)areaVector[j];
 
 				if ( !area->IsValidForWanderingPopulation() )
 				{
@@ -7013,7 +7013,7 @@ void CTFGameRules::SpawnHalloweenBoss( void )
 		}
 
 		// check if the wheel is still spinning
-		CWheelOfDoom* pWheel = assert_cast< CWheelOfDoom* >( gEntList.FindEntityByClassname( nullptr, "wheel_of_doom" ) );
+		auto* pWheel = assert_cast< CWheelOfDoom* >( gEntList.FindEntityByClassname( nullptr, "wheel_of_doom" ) );
 		if ( pWheel && !pWheel->IsDoneBoardcastingEffectSound() )
 		{
 			return;
@@ -7143,7 +7143,7 @@ void CTFGameRules::SpawnHalloweenBoss( void )
 			CUtlVector< CTFNavArea * > spawnAreaVector;
 			for( int i=0; i<TheNavAreas.Count(); ++i )
 			{
-				CTFNavArea *area = (CTFNavArea *)TheNavAreas[i];
+				auto *area = (CTFNavArea *)TheNavAreas[i];
 
 				if ( area->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE | TF_NAV_SPAWN_ROOM_RED | TF_NAV_SPAWN_ROOM_EXIT ) )
 				{
@@ -7204,7 +7204,7 @@ void CTFGameRules::BeginHaunting( int nDesiredCount, float flMinDuration, float 
 
 	if ( !IsHalloweenScenario( HALLOWEEN_SCENARIO_VIADUCT ) && !IsHalloweenScenario( HALLOWEEN_SCENARIO_LAKESIDE ) )
 	{
-		CTFHolidayEntity *pHolidayEntity = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_holiday" ) );
+		auto *pHolidayEntity = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_holiday" ) );
 		if ( !pHolidayEntity || !pHolidayEntity->ShouldAllowHaunting() )
 			return;
 	}
@@ -7244,7 +7244,7 @@ void CTFGameRules::BeginHaunting( int nDesiredCount, float flMinDuration, float 
 
 	for( int i=0; i<TheNavAreas.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)TheNavAreas.Element(i);
+		auto *area = (CTFNavArea *)TheNavAreas.Element(i);
 
 		if ( area->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE | TF_NAV_SPAWN_ROOM_RED ) )
 		{
@@ -7627,7 +7627,7 @@ void CTFGameRules::PlayWinSong( int team )
 	if ( IsInTournamentMode() && IsInStopWatch() && ObjectiveResource() )
 	{
 		int iStopWatchTimer = ObjectiveResource()->GetStopWatchTimer();
-		CTeamRoundTimer *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
+		auto *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
 		if ( ( pStopWatch && pStopWatch->IsWatchingTimeStamps() ) || ( !m_bForceMapReset ) )
 		{
 			BroadcastSound( 255, "MatchMaking.RoundEndStalemateMusic" );
@@ -7699,7 +7699,7 @@ void CTFGameRules::SetWinningTeam( int team, int iWinReason, bool bForceMapReset
 	{
 		for ( int i = 0 ; i < ITFTeamTrainWatcher::AutoList().Count() ; ++i )
 		{
-			CTeamTrainWatcher *pTrainWatcher = static_cast< CTeamTrainWatcher* >( ITFTeamTrainWatcher::AutoList()[i] );
+			auto *pTrainWatcher = static_cast< CTeamTrainWatcher* >( ITFTeamTrainWatcher::AutoList()[i] );
 			if ( !pTrainWatcher->IsDisabled() )
 			{
 				if ( pTrainWatcher->GetTeamNumber() == TF_TEAM_RED )
@@ -7775,7 +7775,7 @@ void CTFGameRules::RecalculateTruce( void )
 
 			for ( int i = 0; i < IMerasmusAutoList::AutoList().Count(); ++i )
 			{
-				CMerasmus *pBoss = static_cast< CMerasmus* >( IMerasmusAutoList::AutoList()[i] );
+				auto *pBoss = static_cast< CMerasmus* >( IMerasmusAutoList::AutoList()[i] );
 				if ( !pBoss->IsMarkedForDeletion() )
 				{
 					bHaveActiveBoss = true;
@@ -7784,7 +7784,7 @@ void CTFGameRules::RecalculateTruce( void )
 
 			for ( int i = 0; i < IEyeballBossAutoList::AutoList().Count(); ++i )
 			{
-				CEyeballBoss *pBoss = static_cast< CEyeballBoss* >( IEyeballBossAutoList::AutoList()[i] );
+				auto *pBoss = static_cast< CEyeballBoss* >( IEyeballBossAutoList::AutoList()[i] );
 				if ( !pBoss->IsMarkedForDeletion() )
 				{
 					if ( ( pBoss->GetTeamNumber() != TF_TEAM_RED ) && ( pBoss->GetTeamNumber() != TF_TEAM_BLUE ) )
@@ -7854,7 +7854,7 @@ bool CTFGameRules::FPlayerCanTakeDamage( CBasePlayer *pPlayer, CBaseEntity *pAtt
 	// if pAttacker is an object, we can only do damage if pPlayer is our builder
 	if ( pAttacker->IsBaseObject() )
 	{
-		CBaseObject *pObj = ( CBaseObject *)pAttacker;
+		auto *pObj = ( CBaseObject *)pAttacker;
 
 		if ( pObj->GetBuilder() == pPlayer || pPlayer->GetTeamNumber() != pObj->GetTeamNumber() )
 		{
@@ -8028,7 +8028,7 @@ bool CTFGameRules::IsSpawnPointValid( CBaseEntity *pSpot, CBasePlayer *pPlayer, 
 	if ( !pSpot->IsTriggered( pPlayer ) )
 		return false;
 
-	CTFTeamSpawn *pCTFSpawn = dynamic_cast<CTFTeamSpawn*>( pSpot );
+	auto *pCTFSpawn = dynamic_cast<CTFTeamSpawn*>( pSpot );
 	if ( pCTFSpawn )
 	{
 		if ( pCTFSpawn->IsDisabled() )
@@ -8218,7 +8218,7 @@ void CTFGameRules::ClientSettingsChanged( CBasePlayer *pPlayer )
 
 	const char *pszOldName = pPlayer->GetPlayerName();
 
-	CTFPlayer *pTFPlayer = (CTFPlayer*)pPlayer;
+	auto *pTFPlayer = (CTFPlayer*)pPlayer;
 
 	// msg everyone if someone changes their name,  and it isn't the first time (changing no name to current name)
 	// Note, not using FStrEq so that this is case sensitive
@@ -8258,7 +8258,7 @@ bool CTFGameRules::CanHaveAmmo( CBaseCombatCharacter *pPlayer, int iAmmoIndex )
 {
 	if ( iAmmoIndex > -1 )
 	{
-		CTFPlayer *pTFPlayer = (CTFPlayer*)pPlayer;
+		auto *pTFPlayer = (CTFPlayer*)pPlayer;
 
 		if ( pTFPlayer )
 		{
@@ -8302,7 +8302,7 @@ void CTFGameRules::DropHalloweenSoulPackToTeam( int nAmount, const Vector& vecPo
 void CTFGameRules::DropHalloweenSoulPack( int nAmount, const Vector& vecSource, CBaseEntity *pTarget, int nSourceTeam )
 {
 	QAngle angles(0,0,0);
-	CHalloweenSoulPack *pSoulsPack = assert_cast<CHalloweenSoulPack*>( CBaseEntity::CreateNoSpawn( "halloween_souls_pack", vecSource, angles, nullptr ) );
+	auto *pSoulsPack = assert_cast<CHalloweenSoulPack*>( CBaseEntity::CreateNoSpawn( "halloween_souls_pack", vecSource, angles, nullptr ) );
 
 	if ( pSoulsPack )
 	{	
@@ -8406,7 +8406,7 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 		if ( pObject->ObjectType() == OBJ_SENTRYGUN )
 		{
 			// notify the sentry
-			CObjectSentrygun *pSentrygun = dynamic_cast<CObjectSentrygun *>( pObject );
+			auto *pSentrygun = dynamic_cast<CObjectSentrygun *>( pObject );
 			if ( pSentrygun )
 			{
 				pSentrygun->OnKilledEnemy( pVictim );
@@ -8437,7 +8437,7 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 			EntityHistory_t* entHist = pTFVictim->m_AchievementData.IsSentryDamagerInHistory( pAssister, 5.0 );
 			if ( entHist )
 			{
-				CBaseObject *pObj = dynamic_cast<CBaseObject*>( entHist->hObject.Get() );
+				auto *pObj = dynamic_cast<CBaseObject*>( entHist->hObject.Get() );
 				if ( pObj )
 				{
 					pObj->IncrementAssists();
@@ -8473,7 +8473,7 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 		// Drop a halloween soul!
 		if ( IsHolidayActive( kHoliday_Halloween ) )
 		{
-			CBaseCombatCharacter* pBaseCombatScorer = dynamic_cast< CBaseCombatCharacter*>( pScorer ? pScorer : pKiller );
+			auto* pBaseCombatScorer = dynamic_cast< CBaseCombatCharacter*>( pScorer ? pScorer : pKiller );
 			// No souls for a pure suicide
 			if ( pTFVictim != pBaseCombatScorer )
 			{
@@ -8496,7 +8496,7 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 	CBaseMultiplayerPlayer *pMultiplayerPlayer = ToBaseMultiplayerPlayer(pVictim);
 	for ( int i=0; i<ITriggerAreaCaptureAutoList::AutoList().Count(); ++i )
 	{
-		CTriggerAreaCapture *pArea = static_cast< CTriggerAreaCapture * >( ITriggerAreaCaptureAutoList::AutoList()[i] );
+		auto *pArea = static_cast< CTriggerAreaCapture * >( ITriggerAreaCaptureAutoList::AutoList()[i] );
 		if ( pArea->IsTouching( pMultiplayerPlayer ) )
 		{
 			if ( pArea->CheckIfDeathCausesBlock( pMultiplayerPlayer, pScorer ) )
@@ -8724,7 +8724,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 		killer_weapon_name = "tf_weapon_flamethrower";
 		*iWeaponID = TF_WEAPON_FLAMETHROWER;
 
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
 		if ( pWeapon )
 		{
 			CEconItemView *pItem = pWeapon->GetAttributeContainer()->GetItem();
@@ -8743,7 +8743,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 
 		if ( pInflictor && pInflictor->IsPlayer() == false )
 		{
-			CTFBaseRocket *pBaseRocket = dynamic_cast<CTFBaseRocket*>( pInflictor );
+			auto *pBaseRocket = dynamic_cast<CTFBaseRocket*>( pInflictor );
 
 			if ( pBaseRocket )
 			{
@@ -8754,7 +8754,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 			}
 		}
 
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
 		if ( pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_FLAREGUN_REVENGE )
 		{
 			CEconItemView *pItem = pWeapon->GetAttributeContainer()->GetItem();
@@ -8772,7 +8772,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 
 		if ( pInflictor && pInflictor->IsPlayer() == false )
 		{
-			CTFBaseRocket *pBaseRocket = dynamic_cast<CTFBaseRocket*>( pInflictor );
+			auto *pBaseRocket = dynamic_cast<CTFBaseRocket*>( pInflictor );
 			if ( pBaseRocket )
 			{
 				if ( pBaseRocket->GetDeflected() )
@@ -8784,7 +8784,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 	}
 	else if ( info.GetDamageCustom() == TF_DMG_CUSTOM_CHARGE_IMPACT )
 	{
-		CTFWearable *pWearable = dynamic_cast< CTFWearable * >( info.GetWeapon() );
+		auto *pWearable = dynamic_cast< CTFWearable * >( info.GetWeapon() );
 		if ( pWearable )
 		{
 			CEconItemView *pItem = pWearable->GetAttributeContainer()->GetItem();
@@ -9053,14 +9053,14 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 	{
 		killer_weapon_name = STRING( pInflictor->m_iClassname );
 
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( pInflictor );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase * >( pInflictor );
 		if ( pWeapon )
 		{
 			*iWeaponID = pWeapon->GetWeaponID();
 		}
 		else
 		{
-			CTFBaseRocket *pBaseRocket = dynamic_cast<CTFBaseRocket*>( pInflictor );
+			auto *pBaseRocket = dynamic_cast<CTFBaseRocket*>( pInflictor );
 			if ( pBaseRocket )
 			{
 				*iWeaponID = pBaseRocket->GetWeaponID();
@@ -9073,7 +9073,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 					}
 					else if ( *iWeaponID == TF_WEAPON_COMPOUND_BOW )
 					{
-						CTFProjectile_Arrow* pArrow = dynamic_cast<CTFProjectile_Arrow*>( pBaseRocket );
+						auto* pArrow = dynamic_cast<CTFProjectile_Arrow*>( pBaseRocket );
 						if ( pArrow && pArrow->IsAlight() )
 						{
 							killer_weapon_name = "deflect_huntsman_flyingburn";
@@ -9095,7 +9095,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 			}
 			else
 			{
-				CTFWeaponBaseGrenadeProj *pBaseGrenade = dynamic_cast<CTFWeaponBaseGrenadeProj*>( pInflictor );
+				auto *pBaseGrenade = dynamic_cast<CTFWeaponBaseGrenadeProj*>( pInflictor );
 				if ( pBaseGrenade )
 				{
 					*iWeaponID = pBaseGrenade->GetWeaponID();
@@ -9150,7 +9150,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 	}
 	else if ( 0 == Q_strcmp( killer_weapon_name, "obj_sentrygun" ) )
 	{
-		CObjectSentrygun *pSentrygun = assert_cast<CObjectSentrygun*>( pInflictor );
+		auto *pSentrygun = assert_cast<CObjectSentrygun*>( pInflictor );
 		if ( pSentrygun )
 		{
 			if ( pSentrygun->IsMiniBuilding() )
@@ -9190,7 +9190,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 			CTFPlayer *pTFScorer = ToTFPlayer( pScorer );
 			if ( pTFScorer )
 			{
-				CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( pTFScorer->Weapon_GetWeaponByType( TF_WPN_TYPE_PRIMARY ) );
+				auto *pWeapon = dynamic_cast< CTFWeaponBase * >( pTFScorer->Weapon_GetWeaponByType( TF_WPN_TYPE_PRIMARY ) );
 				if ( pWeapon && ( pWeapon->GetWeaponID() == TF_WEAPON_GRENADELAUNCHER ) && pWeapon->GetAttributeContainer() )
 				{
 					CEconItemView *pItem = pWeapon->GetAttributeContainer()->GetItem();
@@ -9208,7 +9208,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 	}
 	else if ( 0 == Q_strcmp( killer_weapon_name, "tf_projectile_energy_ring" ) )
 	{
-		CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
+		auto *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
 		if ( pWeapon )
 		{
 			CEconItemView *pItem = pWeapon->GetAttributeContainer()->GetItem();
@@ -9231,7 +9231,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 			CTFPlayer *pTFScorer = ToTFPlayer( pScorer );
 			if ( pTFScorer )
 			{
-				CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>( pTFScorer->GetEntityForLoadoutSlot( LOADOUT_POSITION_BUILDING ) );
+				auto *pWeapon = dynamic_cast<CTFWeaponBase *>( pTFScorer->GetEntityForLoadoutSlot( LOADOUT_POSITION_BUILDING ) );
 
 				if ( pWeapon && ( pWeapon->GetWeaponID() == TF_WEAPON_BUILDER ) && pWeapon->GetAttributeContainer() )
 				{
@@ -9256,7 +9256,7 @@ const char *CTFGameRules::GetKillingWeaponName( const CTakeDamageInfo &info, CTF
 			CTFPlayer *pTFScorer = ToTFPlayer( pScorer );
 			if ( pTFScorer )
 			{
-				CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( pTFScorer->Weapon_GetWeaponByType( TF_WPN_TYPE_SECONDARY ) );
+				auto *pWeapon = dynamic_cast< CTFWeaponBase * >( pTFScorer->Weapon_GetWeaponByType( TF_WPN_TYPE_SECONDARY ) );
 				if ( pWeapon && ( pWeapon->GetWeaponID() == TF_WEAPON_PIPEBOMBLAUNCHER ) && pWeapon->GetAttributeContainer() )
 				{
 					CEconItemView *pItem = pWeapon->GetAttributeContainer()->GetItem();
@@ -9316,7 +9316,7 @@ CBasePlayer *CTFGameRules::GetAssister( CBasePlayer *pVictim, CBasePlayer *pScor
 			return pRecentDamager;
 
 		// if a teammate has recently helped this sentry (ie: wrench hit), they assisted in the kill
-		CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( pInflictor );
+		auto *sentry = dynamic_cast< CObjectSentrygun * >( pInflictor );
 		if ( sentry )
 		{
 			CTFPlayer *pAssister = sentry->GetAssistingTeammate( TF_TIME_ASSIST_KILL );
@@ -9365,7 +9365,7 @@ CBasePlayer *CTFGameRules::GetDeathScorer( CBaseEntity *pKiller, CBaseEntity *pI
 	}
 
 	//Handle Pyro's Deflection credit.
-	CTFWeaponBaseGrenadeProj *pBaseGrenade = dynamic_cast<CTFWeaponBaseGrenadeProj*>( pInflictor );
+	auto *pBaseGrenade = dynamic_cast<CTFWeaponBaseGrenadeProj*>( pInflictor );
 
 	if ( pBaseGrenade )
 	{
@@ -9423,7 +9423,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 
 	// Silent killers cause no death notices.
 	bool bSilentKill = false;
-	CTFPlayer *pAttacker = (CTFPlayer*)ToTFPlayer( info.GetAttacker() );
+	auto *pAttacker = (CTFPlayer*)ToTFPlayer( info.GetAttacker() );
 	if ( pAttacker )
 	{
 		CTFWeaponBase *pWpn = pAttacker->GetActiveTFWeapon();
@@ -9533,7 +9533,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 
 		FOR_EACH_VEC( vecItems, i )
 		{
-			CEconEntity *pEconEntity = dynamic_cast<CEconEntity *>( vecItems[i] );
+			auto *pEconEntity = dynamic_cast<CEconEntity *>( vecItems[i] );
 			if ( !pEconEntity )
 				continue;
 
@@ -9664,7 +9664,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 					// Check if you are a sentry and if so, use the wrench
 					// For Sentries Inflictor can be the sentry (bullets) or the Sentry Rocket
 
-					CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pInflictor );
+					auto *pSentry = dynamic_cast<CObjectSentrygun*>( pInflictor );
 					if ( !pSentry && pInflictor )
 					{
 						pSentry = dynamic_cast<CObjectSentrygun*>( pInflictor->GetOwnerEntity() );
@@ -9691,7 +9691,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 						event->SetInt( "kill_streak_total", iKills );
 
 						int iWepKills = 0;
-						CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase*>( pKillStreakTarget );
+						auto *pWeapon = dynamic_cast<CTFWeaponBase*>( pKillStreakTarget );
 						if ( pWeapon )
 						{
 							iWepKills = pWeapon->GetKillStreak() + 1;
@@ -9699,7 +9699,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 						}
 						else
 						{
-							CTFWearable *pWearable = dynamic_cast<CTFWearable*>( pKillStreakTarget );
+							auto *pWearable = dynamic_cast<CTFWearable*>( pKillStreakTarget );
 							if ( pWearable )
 							{
 								iWepKills = pWearable->GetKillStreak() + 1;
@@ -9722,7 +9722,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 					CTFWeaponBase *pAssisterWpn = pAssister->GetActiveTFWeapon();
 					if ( pAssisterWpn && pAssister->IsPlayerClass( TF_CLASS_MEDIC ) )
 					{
-						CWeaponMedigun *pMedigun = dynamic_cast<CWeaponMedigun*>( pAssisterWpn );
+						auto *pMedigun = dynamic_cast<CWeaponMedigun*>( pAssisterWpn );
 						if ( pMedigun )
 						{
 							iKillStreak = 0;
@@ -9778,7 +9778,7 @@ void CTFGameRules::ClientDisconnected( edict_t *pClient )
 	CTFPlayer *pPlayer = ToTFPlayer( GetContainingEntity( pClient ) );
 	if ( pPlayer )
 	{
-		CTFPlayerResource *pTFResource = dynamic_cast< CTFPlayerResource* >( g_pPlayerResource );		
+		auto *pTFResource = dynamic_cast< CTFPlayerResource* >( g_pPlayerResource );		
 		if ( pTFResource )
 		{
 			if ( pPlayer->entindex() == pTFResource->GetPartyLeaderIndex( pPlayer->GetTeamNumber() ) )
@@ -9935,7 +9935,7 @@ void CTFGameRules::SendArenaWinPanelInfo( void )
 		winEvent->SetInt( "blue_score_prev", iBlueScorePrev );
 		winEvent->SetInt( "red_score_prev", iRedScorePrev );
 		
-		CTFPlayerResource *pResource = dynamic_cast< CTFPlayerResource * >( g_pPlayerResource );
+		auto *pResource = dynamic_cast< CTFPlayerResource * >( g_pPlayerResource );
 		if ( !pResource )
 			return;
 
@@ -10133,7 +10133,7 @@ void CTFGameRules::SendWinPanelInfo( bool bGameOver )
 		winEvent->SetInt( "red_score_prev", iRedScorePrev );
 		winEvent->SetInt( "round_complete", bRoundComplete );
 
-		CTFPlayerResource *pResource = dynamic_cast< CTFPlayerResource * >( g_pPlayerResource );
+		auto *pResource = dynamic_cast< CTFPlayerResource * >( g_pPlayerResource );
 		if ( !pResource )
 			return;
 
@@ -10329,7 +10329,7 @@ void CTFGameRules::SetupSpawnPointsForRound( void )
 	// loop through the spawn points in the map and find which ones are associated with this round or the control points in this round
 	for ( int i=0; i<ITFTeamSpawnAutoList::AutoList().Count(); ++i )
 	{
-		CTFTeamSpawn *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
+		auto *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
 
 		CHandle<CTeamControlPoint> hControlPoint = pTFSpawn->GetControlPoint();
 		CHandle<CTeamControlPointRound> hRoundBlue = pTFSpawn->GetRoundBlueSpawn();
@@ -10419,7 +10419,7 @@ bool CTFGameRules::IsFirstBloodAllowed( void )
 //-----------------------------------------------------------------------------
 void CTFGameRules::ShowRoundInfoPanel( CTFPlayer *pPlayer /* = NULL */ )
 {
-	KeyValues *data = new KeyValues( "data" );
+	auto *data = new KeyValues( "data" );
 
 	if ( m_iCurrentRoundState < 0 )
 	{
@@ -10487,7 +10487,7 @@ bool CTFGameRules::TimerMayExpire( void )
 		// Prevent timers expiring while flags are stolen/dropped
 		for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 		{
-			CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+			auto *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 			if ( !pFlag->IsDisabled() && !pFlag->IsHome() )
 				return false;
 		}
@@ -10554,7 +10554,7 @@ int SortPlayerSpectatorQueue( CTFPlayer* const *p1, CTFPlayer* const *p2 )
 
 int SortPlayersScoreBased( CTFPlayer* const *p1, CTFPlayer* const *p2 )
 {
-	CTFPlayerResource *pResource = dynamic_cast<CTFPlayerResource *>( g_pPlayerResource );
+	auto *pResource = dynamic_cast<CTFPlayerResource *>( g_pPlayerResource );
 
 	if ( pResource )
 	{
@@ -10574,7 +10574,7 @@ int SortPlayersScoreBased( CTFPlayer* const *p1, CTFPlayer* const *p2 )
 // sort function for the list of players that we're going to use to scramble the teams
 int ScramblePlayersSort( CTFPlayer* const *p1, CTFPlayer* const *p2 )
 {
-	CTFPlayerResource *pResource = dynamic_cast< CTFPlayerResource * >( g_pPlayerResource );
+	auto *pResource = dynamic_cast< CTFPlayerResource * >( g_pPlayerResource );
 
 	if ( pResource )
 	{
@@ -11437,7 +11437,7 @@ void CTFGameRules::RoundRespawn( void )
 	// re-enable any sentry guns the losing team has built (and not hidden!)
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->ObjectType() == OBJ_SENTRYGUN && pObj->IsEffectActive( EF_NODRAW ) == false && pObj->GetTeamNumber() != m_iWinningTeam )
 		{
 			pObj->SetDisabled( false );
@@ -12047,7 +12047,7 @@ bool CTFGameRules::CanFlagBeCaptured( CBaseEntity *pOther )
 	{
 		for ( int i = 0; i < ICaptureFlagAutoList::AutoList().Count(); ++i )
 		{
-			CCaptureFlag *pListFlag = static_cast<CCaptureFlag*>( ICaptureFlagAutoList::AutoList()[i] );
+			auto *pListFlag = static_cast<CCaptureFlag*>( ICaptureFlagAutoList::AutoList()[i] );
 			if ( ( pListFlag->GetType() == TF_FLAGTYPE_CTF ) && !pListFlag->IsDisabled() && ( pOther->GetTeamNumber() == pListFlag->GetTeamNumber() ) && !pListFlag->IsHome() )
 				return false;
 		}
@@ -12066,7 +12066,7 @@ bool CTFGameRules::PowerupModeFlagStandoffActive( void )
 		int nEnabledFlags = 0; // Some flags might be in the autolist but be out of play. We don't want them included in the count
 		for ( int i = 0; i < ICaptureFlagAutoList::AutoList().Count(); ++i )
 		{
-			CCaptureFlag *pFlag = static_cast<CCaptureFlag*>( ICaptureFlagAutoList::AutoList()[i] );
+			auto *pFlag = static_cast<CCaptureFlag*>( ICaptureFlagAutoList::AutoList()[i] );
 			if ( !pFlag->IsDisabled() )
 				nEnabledFlags++;
 			if ( pFlag->IsPoisonous() && pFlag->IsStolen() )
@@ -12215,7 +12215,7 @@ void CTFGameRules::InternalHandleTeamWin( int iWinningTeam )
 
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->GetTeamNumber() != iWinningTeam )
 		{
 			// Stop placing any carried objects or else they will float around
@@ -12461,7 +12461,7 @@ void CTFGameRules::HandleScrambleTeams( void )
 	// New method
 	if ( playerVector.Count() > 2 )
 	{
-		CTFPlayerResource *pPR = dynamic_cast< CTFPlayerResource* >( g_pPlayerResource );
+		auto *pPR = dynamic_cast< CTFPlayerResource* >( g_pPlayerResource );
 		if ( pPR )
 		{
 			int nTeamScoreRed = 0;
@@ -12546,7 +12546,7 @@ void CTFGameRules::PowerupTeamImbalance_PlayerChangeTeam( CTFPlayer *pTFPlayer, 
 //-----------------------------------------------------------------------------
 void CTFGameRules::PowerupTeamImbalance_SwapPlayers( int nLosingTeam )
 {
-	CTFPlayerResource *pResource = dynamic_cast< CTFPlayerResource * >( g_pPlayerResource );
+	auto *pResource = dynamic_cast< CTFPlayerResource * >( g_pPlayerResource );
 	if ( !pResource )
 		return;
 
@@ -12876,7 +12876,7 @@ void CTFGameRules::PlayTrainCaptureAlert( CTeamControlPoint *pPoint, bool bFinal
 			float flRedProgress = 0.0f, flBlueProgress = 0.0f;
 			for ( int i = 0 ; i < ITFTeamTrainWatcher::AutoList().Count() ; ++i )
 			{
-				CTeamTrainWatcher *pTrainWatcher = static_cast< CTeamTrainWatcher* >( ITFTeamTrainWatcher::AutoList()[i] );
+				auto *pTrainWatcher = static_cast< CTeamTrainWatcher* >( ITFTeamTrainWatcher::AutoList()[i] );
 				if ( !pTrainWatcher->IsDisabled() )
 				{
 					if ( pTrainWatcher->GetTeamNumber() == TF_TEAM_RED )
@@ -13281,11 +13281,11 @@ void CTFGameRules::SetUpVisionFilterKeyValues( void )
 
 	// **************************************************************************************************
 	// PARTICLES
-	KeyValues *pKVBlock = new KeyValues( "particles" );
+	auto *pKVBlock = new KeyValues( "particles" );
 	m_pkvVisionFilterTranslations->AddSubKey( pKVBlock );
 
 	// No special vision
-	KeyValues *pKVFlag = new KeyValues( "0" );
+	auto *pKVFlag = new KeyValues( "0" );
 	pKVFlag->SetString( "flamethrower_rainbow_new_flame", "new_flame" );						
 	//pKVFlag->SetString( "flamethrower_rainbow_FP", "flamethrower" );
 	pKVBlock->AddSubKey( pKVFlag );
@@ -13793,9 +13793,9 @@ bool CTFGameRules::CanPlayerChooseClass( CBasePlayer *pPlayer, int iClass )
 	if ( pPlayer->GetTeamNumber() != TF_TEAM_BLUE && pPlayer->GetTeamNumber() != TF_TEAM_RED )
 		return true;
 #ifdef GAME_DLL
-	CTFTeam *pTeam = assert_cast<CTFTeam*>(pPlayer->GetTeam());
+	auto *pTeam = assert_cast<CTFTeam*>(pPlayer->GetTeam());
 #else
-	C_TFTeam *pTeam = assert_cast<C_TFTeam*>(pPlayer->GetTeam());
+	auto *pTeam = assert_cast<C_TFTeam*>(pPlayer->GetTeam());
 #endif
 	if ( !pTeam )
 		return true;
@@ -13974,7 +13974,7 @@ CObjectSentrygun *CTFGameRules::FindSentryGunWithMostKills( int team ) const
 
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->ObjectType() == OBJ_SENTRYGUN && pObj->GetTeamNumber() == team && pObj->GetKills() >= dangerousSentryKills )
 		{
 			dangerousSentryKills = pObj->GetKills();
@@ -14797,7 +14797,7 @@ void CTFGameRules::GetTaggedConVarList( KeyValues *pCvarTagList )
 		if ( convars_to_check_for_tag.ignoreConvarFunc && convars_to_check_for_tag.ignoreConvarFunc() )
 			continue;
 
-		KeyValues *pKV = new KeyValues( "tag" );
+		auto *pKV = new KeyValues( "tag" );
 		pKV->SetString( "convar", convars_to_check_for_tag.pszConVar );
 		pKV->SetString( "tag", convars_to_check_for_tag.pszTag );
 
@@ -15244,7 +15244,7 @@ LINK_ENTITY_TO_CLASS( training_prop_dynamic, CTFTrainingDynamicProp );
 
 bool PropDynamic_CollidesWithGrenades( CBaseEntity *pBaseEntity )
 {
-	CTFTrainingDynamicProp *pTrainingDynamicProp = dynamic_cast< CTFTrainingDynamicProp* >( pBaseEntity );
+	auto *pTrainingDynamicProp = dynamic_cast< CTFTrainingDynamicProp* >( pBaseEntity );
 	return ( pTrainingDynamicProp && pTrainingDynamicProp->HasSpawnFlags( SF_TF_DYNAMICPROP_GRENADE_COLLISION) );
 }
 
@@ -15344,7 +15344,7 @@ void CTrainingModeLogic::OnBotDied( CTFPlayer *pPlayer, CBaseEntity *pKiller )
 
 void CTrainingModeLogic::OnPlayerSwitchedWeapons( CTFPlayer *pPlayer )
 {
-	CTFWeaponBase *pWeapon = (CTFWeaponBase*)pPlayer->GetActiveWeapon();
+	auto *pWeapon = (CTFWeaponBase*)pPlayer->GetActiveWeapon();
 	if ( pWeapon == nullptr )
 	{
 		return;
@@ -15502,7 +15502,7 @@ void CTrainingModeLogic::InputEndTraining( inputdata_t &inputdata )
 	int iTeam = pHumanPlayer->GetTeamNumber();
 	
 	bool force_map_reset = true;
-	CTeamplayRoundBasedRules *pGameRules = dynamic_cast<CTeamplayRoundBasedRules *>( GameRules() );
+	auto *pGameRules = dynamic_cast<CTeamplayRoundBasedRules *>( GameRules() );
 	pGameRules->SetWinningTeam( iTeam, pGameRules->GetWinReason(), force_map_reset );
 
 	// Show a training win screen so send that event instead.
@@ -15669,7 +15669,7 @@ void CTFHolidayEntity::Teleport()
 		CTFPlayer *pPlayer = vecTeleportedPlayers[i];
 
 		// Roll a new, low-tier spell
-		CTFSpellBook *pSpellBook = dynamic_cast< CTFSpellBook* >( pPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
+		auto *pSpellBook = dynamic_cast< CTFSpellBook* >( pPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
 		if ( pSpellBook )
 		{
 			pSpellBook->ClearSpell();
@@ -15715,7 +15715,7 @@ void CTFHolidayEntity::Teleport()
 		// Refills weapon clips, too
 		for ( int i = 0; i < MAX_WEAPONS; i++ )
 		{
-			CTFWeaponBase *pWeapon = assert_cast< CTFWeaponBase* >( pPlayer->GetWeapon( i ) );
+			auto *pWeapon = assert_cast< CTFWeaponBase* >( pPlayer->GetWeapon( i ) );
 			if ( !pWeapon )
 				continue;
 
@@ -16426,7 +16426,7 @@ void CTFGameRules::BetweenRounds_Start( void )
 
 	for ( int i = 0; i < IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject *pObj = static_cast<CBaseObject*>( IBaseObjectAutoList::AutoList()[i] );
+		auto *pObj = static_cast<CBaseObject*>( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->IsDisposableBuilding() || pObj->GetTeamNumber() == TF_TEAM_PVE_INVADERS )
 		{
 			pObj->DetonateObject();
@@ -17091,8 +17091,8 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 		return false;
 	}
 
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* > ( pEntity );
-	CTFWeaponBaseGun *pWeaponGun = dynamic_cast< CTFWeaponBaseGun* > ( pEntity );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase* > ( pEntity );
+	auto *pWeaponGun = dynamic_cast< CTFWeaponBaseGun* > ( pEntity );
 	int iWeaponID = ( pWeapon ) ? pWeapon->GetWeaponID() : TF_WEAPON_NONE;
 	CTFWearableDemoShield *pShield = ( pPlayer->IsPlayerClass( TF_CLASS_DEMOMAN ) ) ? dynamic_cast< CTFWearableDemoShield* >( pEntity ) : nullptr;
 	bool bShield = ( pShield ) ? true : false;
@@ -17143,7 +17143,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 			{
 				for ( int i = 0; i < pPlayer->GetNumWearables(); ++i )
 				{
-					CTFWearableDemoShield *pWearableShield = dynamic_cast< CTFWearableDemoShield* >( pPlayer->GetWearable( i ) );
+					auto *pWearableShield = dynamic_cast< CTFWearableDemoShield* >( pPlayer->GetWearable( i ) );
 					if ( pWearableShield )
 					{
 						bShieldEquipped = true;
@@ -17195,7 +17195,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 		break;
 	case 31:	// "critboost on kill"
 		{
-			CTFWeaponBaseMelee *pMelee = dynamic_cast<CTFWeaponBaseMelee *> ( pEntity );
+			auto *pMelee = dynamic_cast<CTFWeaponBaseMelee *> ( pEntity );
 			return ( pMelee && (
 				pPlayer->IsPlayerClass( TF_CLASS_DEMOMAN ) || 
 				pPlayer->IsPlayerClass( TF_CLASS_SPY ) ) );
@@ -17415,7 +17415,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 			return ( iWeaponID != TF_WEAPON_NONE && !bHideDmgUpgrades && 
 			!( pWeapon && pWeapon->HasEffectBarRegeneration() ) );
 
-		CTFWeaponBaseMelee *pMelee = dynamic_cast< CTFWeaponBaseMelee* >( pEntity );
+		auto *pMelee = dynamic_cast< CTFWeaponBaseMelee* >( pEntity );
 		if ( pMelee )
 		{
 			// All melee weapons except buff banners

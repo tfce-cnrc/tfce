@@ -85,7 +85,7 @@ void CTFItemInspectionPanel::ApplySchemeSettings( IScheme *pScheme )
 	// This is some magic so when you hit the enter key we don't automagically
 	// perform OnClick on the random seed button, because you probably were
 	// typing in the seed TextEntry and hit enter.
-	KeyValues *msg = new KeyValues("DefaultButtonSet");
+	auto *msg = new KeyValues("DefaultButtonSet");
 	msg->SetInt("button", 0 );
 	PostMessage( m_pPaintkitPreviewContainer, msg);
 
@@ -315,7 +315,7 @@ void CTFItemInspectionPanel::SetItem( CEconItemView *pItem, bool bReset )
 
 		if ( bPaintkit )
 		{
-			const CPaintKitDefinition* pPaintKitDef = GetProtoScriptObjDefManager()->GetTypedDefinition< CPaintKitDefinition >( unPaintKitIndex  );
+			const auto* pPaintKitDef = GetProtoScriptObjDefManager()->GetTypedDefinition< CPaintKitDefinition >( unPaintKitIndex  );
 			bShowTeamButton |= pPaintKitDef && pPaintKitDef->BHasTeamTextures();
 		}
 
@@ -589,7 +589,7 @@ void CTFItemInspectionPanel::RepopulatePaintKitsForItem( const CEconItemView* pI
 
 		FOR_EACH_MAP_FAST( mapPaintkitsDefs, i )
 		{
-			const CPaintKitDefinition* pPaintkitDef = (const CPaintKitDefinition*)mapPaintkitsDefs[ i ];
+			const auto* pPaintkitDef = (const CPaintKitDefinition*)mapPaintkitsDefs[ i ];
 			vecSortedDefs.AddToTail( pPaintkitDef );
 		}
 	}
@@ -601,7 +601,7 @@ void CTFItemInspectionPanel::RepopulatePaintKitsForItem( const CEconItemView* pI
 
 		FOR_EACH_MAP_FAST( mapPaintkitsDefs, i )
 		{
-			const CPaintKitDefinition* pPaintkitDef = (const CPaintKitDefinition*)mapPaintkitsDefs[ i ];
+			const auto* pPaintkitDef = (const CPaintKitDefinition*)mapPaintkitsDefs[ i ];
 			CUtlVector< item_definition_index_t > vecItems;
 			pPaintkitDef->GetItemsThatCanRenderThisPaintkit( &vecItems );
 			if ( vecItems.Find( pItemDef->GetRemappedItemDefIndex() ) != vecItems.InvalidIndex() )
@@ -617,7 +617,7 @@ void CTFItemInspectionPanel::RepopulatePaintKitsForItem( const CEconItemView* pI
 
 		FOR_EACH_VEC( vecPaintkitDefs, i )
 		{
-			const CPaintKitDefinition* pPaintkitDef = GetProtoScriptObjDefManager()->GetTypedDefinition< CPaintKitDefinition >( vecPaintkitDefs[ i ] );
+			const auto* pPaintkitDef = GetProtoScriptObjDefManager()->GetTypedDefinition< CPaintKitDefinition >( vecPaintkitDefs[ i ] );
 			Assert( pPaintkitDef );
 			if ( !pPaintkitDef )
 				continue;
@@ -804,9 +804,9 @@ void CTFItemInspectionPanel::UpdateItemFromControls()
 //-----------------------------------------------------------------------------
 void CTFItemInspectionPanel::OnTextChanged( KeyValues *data )
 {
-	Panel *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
+	auto *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
 
-	vgui::ComboBox *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
+	auto *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
 	if ( pComboBox )
 	{
 		if ( pComboBox == m_pComboBoxValidItems )
@@ -819,7 +819,7 @@ void CTFItemInspectionPanel::OnTextChanged( KeyValues *data )
 		}
 	}
 
-	vgui::TextEntry* pTextEntry = dynamic_cast< vgui::TextEntry *>( pPanel );
+	auto* pTextEntry = dynamic_cast< vgui::TextEntry *>( pPanel );
 	if ( pTextEntry == m_pSeedTextEntry )
 	{
 		UpdateItemFromControls();

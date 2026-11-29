@@ -208,7 +208,7 @@ CRecordEffectOwner::CRecordEffectOwner( C_BaseEntity *pEntity, bool bIsViewModel
 	m_bToolsEnabled = ToolsEnabled() && clienttools->IsInRecordingMode();
 	if ( m_bToolsEnabled )
 	{
-		KeyValues *msg = new KeyValues( "EffectsOwner" );
+		auto *msg = new KeyValues( "EffectsOwner" );
 		msg->SetInt( "viewModel", bIsViewModel );
 		ToolFramework_PostToolMessage( pEntity ? pEntity->GetToolHandle() : HTOOLHANDLE_INVALID, msg );
 		msg->deleteThis();
@@ -219,7 +219,7 @@ CRecordEffectOwner::~CRecordEffectOwner()
 {
 	if ( m_bToolsEnabled )
 	{
-		KeyValues *msg = new KeyValues( "EffectsOwner" );
+		auto *msg = new KeyValues( "EffectsOwner" );
 		ToolFramework_PostToolMessage( HTOOLHANDLE_INVALID, msg );
 		msg->deleteThis();
 	}
@@ -261,7 +261,7 @@ void ToolFramework_RecordMaterialParams( IMaterial *pMaterial )
 	if ( !pEnt || !pEnt->IsToolRecording() )
 		return;
 
-	KeyValues *msg = new KeyValues( "material_proxy_state" );
+	auto *msg = new KeyValues( "material_proxy_state" );
 	msg->SetString( "mtlName", pMaterial->GetName() );
 	msg->SetString( "groupName", pMaterial->GetTextureGroupName() );
 

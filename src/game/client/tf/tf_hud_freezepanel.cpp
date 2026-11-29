@@ -158,7 +158,7 @@ void CTFFreezePanel::SendTauntAcknowledgement( const char *pszCommand, int iGibs
 		CTFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 		if ( pPlayer )
 		{
-			KeyValues *kv = new KeyValues( "FreezeCamTaunt" );
+			auto *kv = new KeyValues( "FreezeCamTaunt" );
 			kv->SetInt( "achiever", pKiller->GetUserID() );
 			kv->SetString( "command", pszCommand );
 			kv->SetInt( "gibs", iGibs );
@@ -303,7 +303,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 			}
 			else if ( pKiller->IsBaseObject() )
 			{
-				C_BaseObject *pObj = assert_cast<C_BaseObject *>( pKiller );
+				auto *pObj = assert_cast<C_BaseObject *>( pKiller );
 				pTFPlayerKiller = pObj->GetOwner();
 			}
 		}
@@ -449,7 +449,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 						bShowItem = pWeapon->GetAttributeContainer()->GetItem()->GetStaticData() && !pWeapon->GetAttributeContainer()->GetItem()->GetStaticData()->IsBaseItem();
 						if ( bShowItem )
 						{
-							CTFStatPanel *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
+							auto *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
 							if ( pStatPanel && pStatPanel->IsVisible() )
 							{
 								// Stat panel overrides.
@@ -460,7 +460,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 
 					if ( bShowItem )
 					{
-						Label* pItemLabel = m_pItemPanel->FindControl<Label>( "ItemLabel" );
+						auto* pItemLabel = m_pItemPanel->FindControl<Label>( "ItemLabel" );
 						CEconItemView *pItemToShow = pWeapon->GetAttributeContainer()->GetItem();
 
 						if ( pItemToShow && !pItemToShow->IsUndefined() )
@@ -489,7 +489,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 			}
 			else if ( pKiller->IsBaseObject() )
 			{
-				C_BaseObject *pObj = assert_cast<C_BaseObject *>( pKiller );
+				auto *pObj = assert_cast<C_BaseObject *>( pKiller );
 				//Assert( pTFPlayerKiller && "Why does this object not have an owner?" );
 				if ( pTFPlayerKiller )
 				{
@@ -726,7 +726,7 @@ CTFFreezePanelCallout *CTFFreezePanel::TestAndAddCallout( Vector &origin, Vector
 
 					if ( bClear )
 					{
-						CTFFreezePanelCallout *pCallout = new CTFFreezePanelCallout( g_pClientMode->GetViewport(), "FreezePanelCallout" );
+						auto *pCallout = new CTFFreezePanelCallout( g_pClientMode->GetViewport(), "FreezePanelCallout" );
 						m_pCalloutPanels.AddToTail( vgui::SETUP_PANEL(pCallout) );
 						vecCalloutsTL->AddToTail( vecCalloutTL );
 						vecCalloutsBR->AddToTail( vecCalloutBR );
@@ -771,7 +771,7 @@ void CTFFreezePanel::UpdateCallout( void )
 
 	Vector vecStatTL(0,0,0);
 	Vector vecStatBR(0,0,1);
-	CTFStatPanel *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
+	auto *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
 	if ( pStatPanel && pStatPanel->IsVisible() )
 	{
 		pStatPanel->GetPos( iX, iY );
@@ -812,14 +812,14 @@ void CTFFreezePanel::UpdateCallout( void )
 			}
 		}
 
-		C_ObjectSentrygun *pSentry = dynamic_cast<C_ObjectSentrygun*>( ClientEntityList().GetEnt( GetSpectatorTarget() ) );
+		auto *pSentry = dynamic_cast<C_ObjectSentrygun*>( ClientEntityList().GetEnt( GetSpectatorTarget() ) );
 		if ( pSentry )
 		{
 			// A sentry was the killer...check and see if the builder is on screen.
 			CTFPlayer *pBuilder = pSentry->GetBuilder();
 			if ( pBuilder && GetVectorInHudSpace( pBuilder->GetRenderOrigin(), iX, iY ) )				// TODO: GetVectorInHudSpace or GetVectorInScreenSpace?
 			{
-				KeyValues *kv = new KeyValues( "FreezeCamTaunt" );
+				auto *kv = new KeyValues( "FreezeCamTaunt" );
 				kv->SetInt( "achiever", pBuilder->GetUserID() );
 				kv->SetString( "command", "freezecam_tauntsentry" );
 				engine->ServerCmdKeyValues( kv );
@@ -917,7 +917,7 @@ void CTFFreezePanel::OnThink( void )
 
 	if ( m_pItemPanel && m_pItemPanel->IsVisible() )
 	{
-		CTFStatPanel *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
+		auto *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
 		if ( pStatPanel && pStatPanel->IsVisible() )
 		{
 			m_pItemPanel->SetVisible( false );
@@ -1193,10 +1193,10 @@ void CTFFreezePanel::ShowNemesisPanel( bool bShow )
 
 	if ( bShow )
 	{
-		vgui::Label *pLabel = dynamic_cast< vgui::Label *>( m_pNemesisSubPanel->FindChildByName( "NemesisLabel" ) );
-		vgui::Label *pLabel2 = dynamic_cast< vgui::Label *>( m_pNemesisSubPanel->FindChildByName( "NemesisLabel2" ) );
+		auto *pLabel = dynamic_cast< vgui::Label *>( m_pNemesisSubPanel->FindChildByName( "NemesisLabel" ) );
+		auto *pLabel2 = dynamic_cast< vgui::Label *>( m_pNemesisSubPanel->FindChildByName( "NemesisLabel2" ) );
 		vgui::Panel *pBG = m_pNemesisSubPanel->FindChildByName( "NemesisPanelBG" );
-		vgui::ImagePanel *pIcon = dynamic_cast< vgui::ImagePanel *>( m_pNemesisSubPanel->FindChildByName( "NemesisIcon" ) );
+		auto *pIcon = dynamic_cast< vgui::ImagePanel *>( m_pNemesisSubPanel->FindChildByName( "NemesisIcon" ) );
 
 		// check that our Nemesis panel and resize it to the length of the string (the right side is pinned and doesn't move)
 		if ( pLabel && pLabel2 && pBG && pIcon )
@@ -1347,7 +1347,7 @@ void CTFFreezePanelCallout::UpdateForGib( int iGib, int iCount )
 			SetPos( x - nDiff, y );
 
 			// push the arrow to the right to offset moving ourselves to the left
-			vgui::ImagePanel *pArrow = dynamic_cast<ImagePanel *>( FindChildByName( "ArrowIcon" ) );
+			auto *pArrow = dynamic_cast<ImagePanel *>( FindChildByName( "ArrowIcon" ) );
 			if ( pArrow )
 			{
 				pArrow->GetBounds( x, y, w, t );

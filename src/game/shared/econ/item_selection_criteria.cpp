@@ -529,7 +529,7 @@ bool CItemSelectionCriteria::BDeserializeFromMsg( const CSOItemCriteria & msg )
 	for ( uint32 i = 0; i < unCount; i++ )
 	{
 		const CSOItemCriteriaCondition & cond = msg.conditions( i );
-		EItemCriteriaOperator eOp = (EItemCriteriaOperator)cond.op();
+		auto eOp = (EItemCriteriaOperator)cond.op();
 		bool bRequired = cond.required();
 
 		// Read the value specific to the condition and add the condition

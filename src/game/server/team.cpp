@@ -19,7 +19,7 @@ CUtlVector< CTeam * > g_Teams;
 //-----------------------------------------------------------------------------
 void SendProxy_PlayerList( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CTeam *pTeam = (CTeam*)pData;
+	auto *pTeam = (CTeam*)pData;
 
 	// If this assertion fails, then SendProxyArrayLength_PlayerArray must have failed.
 	Assert( iElement < pTeam->m_aPlayers.Size() );
@@ -31,7 +31,7 @@ void SendProxy_PlayerList( const SendProp *pProp, const void *pStruct, const voi
 
 int SendProxyArrayLength_PlayerArray( const void *pStruct, int objectID )
 {
-	CTeam *pTeam = (CTeam*)pStruct;
+	auto *pTeam = (CTeam*)pStruct;
 	return pTeam->m_aPlayers.Count();
 }
 

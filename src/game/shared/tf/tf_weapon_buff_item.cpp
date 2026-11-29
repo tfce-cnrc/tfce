@@ -300,7 +300,7 @@ void CTFBuffItem::CreateBanner()
 		if ( !pPlayer || !pPlayer->IsAlive() )
 			return;
 
-		C_TFBuffBanner* pBanner = new C_TFBuffBanner;
+		auto* pBanner = new C_TFBuffBanner;
 		if ( !pBanner )
 			return;
 

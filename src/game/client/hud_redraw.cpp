@@ -66,7 +66,7 @@ void CHud::Think(void)
 		m_HudList[i]->SetActive( visible );
 
 		// If it's a vgui panel, hide/show as appropriate
-		vgui::Panel *pPanel = dynamic_cast<vgui::Panel*>(m_HudList[i]);
+		auto *pPanel = dynamic_cast<vgui::Panel*>(m_HudList[i]);
 		if ( pPanel && pPanel->IsVisible() != visible )
 		{
 			pPanel->SetVisible( visible );

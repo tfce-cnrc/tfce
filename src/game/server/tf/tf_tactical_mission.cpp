@@ -199,7 +199,7 @@ void CTFTacticalMissionManager::OnRoundRestart( void )
 			CTeamControlPoint *point = pMaster->GetControlPoint( i );
 			if ( point && pMaster->IsInRound( point ) )
 			{
-				CTFNavArea *pointArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( point->WorldSpaceCenter() );
+				auto *pointArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( point->WorldSpaceCenter() );
 				if ( pointArea && pointArea->IsReachableByTeam( TF_TEAM_BLUE ) )
 				{
 					CTacticalMission *defendPointMission = new CTFDefendPointMission( point );

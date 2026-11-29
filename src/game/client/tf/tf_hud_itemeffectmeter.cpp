@@ -225,7 +225,7 @@ void CHudItemEffectMeter::CreateHudElementsForClass( C_TFPlayer* pPlayer, CUtlVe
 	{
 		for ( int iLoadout = FIRST_LOADOUT_SLOT_WITH_CHARGE_METER; iLoadout<=LAST_LOADOUT_SLOT_WITH_CHARGE_METER; ++iLoadout )
 		{
-			CEconEntity *pEconItem = dynamic_cast<CEconEntity *>( pPlayer->GetEntityForLoadoutSlot( iLoadout, true ) );
+			auto *pEconItem = dynamic_cast<CEconEntity *>( pPlayer->GetEntityForLoadoutSlot( iLoadout, true ) );
 			if ( !pEconItem )
 				continue;
 
@@ -402,7 +402,7 @@ void CHudItemEffectMeter::ApplySchemeSettings( IScheme *pScheme )
 			strEffectMeter.sprintf( "ItemEffectMeter%d", i + 1 );
 			pszProgressBarName = strEffectMeter;
 		}
-		ContinuousProgressBar *pProgressBar = dynamic_cast< ContinuousProgressBar* >( FindChildByName( pszProgressBarName ) );
+		auto *pProgressBar = dynamic_cast< ContinuousProgressBar* >( FindChildByName( pszProgressBarName ) );
 		if ( pProgressBar )
 		{
 			m_vecProgressBars.AddToTail( pProgressBar );
@@ -565,7 +565,7 @@ const char*	CHudItemEffectMeter::GetLabelText( void )
 {
 	if ( m_pPlayer && m_pPlayer->IsPlayerClass( TF_CLASS_SPY ) )
 	{
-		CTFWeaponInvis *pWpn = (CTFWeaponInvis *)m_pPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
+		auto *pWpn = (CTFWeaponInvis *)m_pPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
 		if ( pWpn )
 		{
 			if ( pWpn->HasFeignDeath() )
@@ -1452,7 +1452,7 @@ float CHudItemEffectMeter_Weapon< CTFLunchBox >::GetProgress( void )
 template <>
 bool CHudItemEffectMeter_Weapon<CTFThrowable>::IsEnabled( void )
 {
-	CTFThrowable *pWep = dynamic_cast<CTFThrowable*>( GetWeapon() );
+	auto *pWep = dynamic_cast<CTFThrowable*>( GetWeapon() );
 	if ( pWep )
 	{
 		return pWep->ShowHudElement();
@@ -1507,7 +1507,7 @@ bool CHudItemEffectMeter_Weapon<CTFSpellBook>::IsEnabled( void )
 	if ( !m_pPlayer->m_Shared.InCond( TF_COND_HALLOWEEN_KART ) )
 		return false;
 
-	CTFSpellBook *pWep = dynamic_cast<CTFSpellBook*>( GetWeapon() );
+	auto *pWep = dynamic_cast<CTFSpellBook*>( GetWeapon() );
 	if ( pWep )
 	{
 		return true;
@@ -1576,7 +1576,7 @@ CHudItemEffectMeter_ItemAttribute::CHudItemEffectMeter_ItemAttribute( const char
 {
 	m_iLoadoutSlot = iLoadoutSlot;
 	CBaseEntity* pEntity = pPlayer->GetEntityForLoadoutSlot( m_iLoadoutSlot, true );
-	IHasGenericMeter* pMeter = dynamic_cast< IHasGenericMeter* >( pEntity );
+	auto* pMeter = dynamic_cast< IHasGenericMeter* >( pEntity );
 	if ( pMeter )
 	{
 		m_hEntity = pEntity;

@@ -450,7 +450,7 @@ void CTFFooter::ApplySettings( KeyValues *inResourceData )
 //-----------------------------------------------------------------------------
 void CTFFooter::AddNewButtonLabel( const char *name, const char *text, const char *icon )
 {
-	FooterButton_t *button = new FooterButton_t;
+	auto *button = new FooterButton_t;
 
 	button->bVisible = true;
 	Q_strncpy( button->name, name, sizeof( button->name ) );
@@ -657,7 +657,7 @@ void CTFTextToolTip::PerformLayout()
 	int iH = 0;
 	for (int i = 0; i < m_pEmbeddedPanel->GetChildCount(); i++)
 	{
-		vgui::Label *pLabel = dynamic_cast<vgui::Label*>( m_pEmbeddedPanel->GetChild(i) );
+		auto *pLabel = dynamic_cast<vgui::Label*>( m_pEmbeddedPanel->GetChild(i) );
 		if ( !pLabel )
 			continue;
 
@@ -752,7 +752,7 @@ void CTFTextToolTip::PositionWindow( Panel *pTipPanel )
 
 void CTFTextToolTip::ShowTooltip( Panel *pCurrentPanel )
 {
-	EditablePanel* pEditableCurrentPanel = dynamic_cast< EditablePanel* >( pCurrentPanel );
+	auto* pEditableCurrentPanel = dynamic_cast< EditablePanel* >( pCurrentPanel );
 	if ( pEditableCurrentPanel )
 	{
 		KeyValues* pKVVariables = pEditableCurrentPanel->GetDialogVariables();
@@ -840,7 +840,7 @@ void CExScrollingEditablePanel::OnSizeChanged( int newWide, int newTall )
 		if ( pChild == m_pScrollBar )
 			continue;
 
-		EditablePanel* pEditableChild = dynamic_cast< EditablePanel* >( pChild );
+		auto* pEditableChild = dynamic_cast< EditablePanel* >( pChild );
 		if ( pEditableChild && pEditableChild->ShouldSkipAutoResize() )
 			continue;
 
@@ -1354,7 +1354,7 @@ void CDraggableScrollingPanel::OnMouseWheeled( int delta )
 //-----------------------------------------------------------------------------
 void CDraggableScrollingPanel::OnSliderMoved( KeyValues *pParams )
 {
-	Slider *pSlider = reinterpret_cast<Slider*>( const_cast<KeyValues*>(pParams)->GetPtr("panel") );
+	auto *pSlider = reinterpret_cast<Slider*>( const_cast<KeyValues*>(pParams)->GetPtr("panel") );
 	if ( pSlider )
 	{
 		int nMin, nMax;
@@ -1377,7 +1377,7 @@ void CDraggableScrollingPanel::SetZoomAmount( float flZoomAmount, int nXZoomFocu
 	m_flZoom = flNewZoom;
 
 	// Tell everyone we zoomed
-	KeyValues *pParams = new KeyValues( "ZoomChanged" );
+	auto *pParams = new KeyValues( "ZoomChanged" );
 	pParams->SetFloat( "zoom", RemapVal( m_flZoom, m_flMinZoom, m_flMaxZoom, 0.f, 1.f ) );
 	PostActionSignal( pParams );
 
@@ -1774,7 +1774,7 @@ void CreateScrollingIndicator( int nXPos,
 							   int nYTravel, 
 							   bool bPositive )
 {
-	CScrollingIndicatorPanel* pPanel = new CScrollingIndicatorPanel( pwszText,
+	auto* pPanel = new CScrollingIndicatorPanel( pwszText,
 																	 pszSoundName,
 																	 flDelay,
 																	 nXTravel,
@@ -1915,7 +1915,7 @@ class CGenericSwoop : public CControlPointIconSwoop
 
 void CreateSwoop( int nX, int nY, int nWide, int nTall, float flDelay, bool bDown )
 {
-	CGenericSwoop* pSwoop = new CGenericSwoop( flDelay, bDown );
+	auto* pSwoop = new CGenericSwoop( flDelay, bDown );
 	pSwoop->MakeReadyForUse();
 	pSwoop->SetBounds( nX, nY, nWide, nTall );
 }

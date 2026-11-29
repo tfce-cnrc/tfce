@@ -86,7 +86,7 @@ void CHudTrainingMsg::MsgFunc_TrainingMsg( bf_read &msg )
 	char szString[MAX_TRAINING_MSG_LENGTH];
 	msg.ReadString( szString, MAX_TRAINING_MSG_LENGTH );
 
-	CTFHudObjectiveStatus *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
+	auto *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
 	if ( pStatus )
 	{
 		pStatus->SetTrainingText(szString);
@@ -104,7 +104,7 @@ void CHudTrainingMsg::MsgFunc_TrainingObjective( bf_read &msg )
 	char szString[MAX_TRAINING_MSG_LENGTH];
 	msg.ReadString( szString, MAX_TRAINING_MSG_LENGTH );
 
-	CTFHudObjectiveStatus *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
+	auto *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
 	if ( pStatus )
 	{
 		pStatus->SetTrainingObjective(szString);

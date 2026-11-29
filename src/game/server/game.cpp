@@ -83,7 +83,7 @@ public:
 			//  replicated ConVars by setting the value here after the ConVar has been linked.
 			if ( replicated && defvalue && !pCommand->IsCommand() )
 			{
-				ConVar *var = ( ConVar * )pCommand;
+				auto *var = ( ConVar * )pCommand;
 				var->SetValue( defvalue );
 			}
 		}

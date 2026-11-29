@@ -52,7 +52,7 @@ enum
 
 void SpectatorTargetLocationCallback( IConVar *var, const char *oldString, float oldFloat )
 {
-	CSpectatorTargetID *pSpecTargetID = (CSpectatorTargetID *)GET_HUDELEMENT( CSpectatorTargetID );
+	auto *pSpecTargetID = (CSpectatorTargetID *)GET_HUDELEMENT( CSpectatorTargetID );
 	if ( pSpecTargetID )
 	{
 		pSpecTargetID->InvalidateLayout();
@@ -62,7 +62,7 @@ ConVar tf_spectator_target_location( "tf_spectator_target_location", "0", FCVAR_
 
 void DisableFloatingHealthCallback( IConVar *var, const char *oldString, float oldFloat )
 {
-	CMainTargetID *pTargetID = (CMainTargetID *)GET_HUDELEMENT( CMainTargetID );
+	auto *pTargetID = (CMainTargetID *)GET_HUDELEMENT( CMainTargetID );
 	if ( pTargetID )
 	{
 		pTargetID->InvalidateLayout();
@@ -697,7 +697,7 @@ int	CTargetID::CalculateTargetIndex( C_TFPlayer *pLocalTFPlayer )
 	int iIndex = pLocalTFPlayer->GetIDTarget(); 
 
 	// If our target entity is already in our secondary ID, don't show it in primary.
-	CSecondaryTargetID *pSecondaryID = GET_HUDELEMENT( CSecondaryTargetID );
+	auto *pSecondaryID = GET_HUDELEMENT( CSecondaryTargetID );
 	if ( pSecondaryID && pSecondaryID != this && pSecondaryID->GetTargetIndex() == iIndex )
 	{
 		iIndex = 0;
@@ -751,7 +751,7 @@ void CTargetID::UpdateID( void )
 			bool bDisguisedTarget = false;
 			bool bDisguisedEnemy = false;
 
-			C_TFPlayer *pPlayer = static_cast<C_TFPlayer*>( pEnt );
+			auto *pPlayer = static_cast<C_TFPlayer*>( pEnt );
 			if ( !pPlayer )
 				return;
 
@@ -861,7 +861,7 @@ void CTargetID::UpdateID( void )
 			// see if it is an object
 			if ( pEnt->IsBaseObject() )
 			{
-				C_BaseObject *pObj = assert_cast<C_BaseObject *>( pEnt );
+				auto *pObj = assert_cast<C_BaseObject *>( pEnt );
 
 				pObj->GetTargetIDString( sIDString, sizeof(sIDString), false );
 				pObj->GetTargetIDDataString( sDataString, sizeof(sDataString) );
@@ -919,7 +919,7 @@ void CTargetID::UpdateID( void )
 			// Generic
 			else if ( pEnt->IsVisibleToTargetID() )
 			{
-				CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag * >( pEnt );
+				auto *pFlag = dynamic_cast< CCaptureFlag * >( pEnt );
 				if ( pFlag && pFlag->GetPointValue() > 0 )
 				{
 					bShowHealth = false;
@@ -937,7 +937,7 @@ void CTargetID::UpdateID( void )
 						// Display respawn timer on revive markers by hacking bountymode's player level display
 						if ( !pEnt->IsPlayer() )
 						{
-							CTFReviveMarker *pMarker = dynamic_cast< CTFReviveMarker* >( pEnt );
+							auto *pMarker = dynamic_cast< CTFReviveMarker* >( pEnt );
 							if ( pMarker && pMarker->GetOwner() )
 							{
 								float flRespawn = TFGameRules()->GetNextRespawnWave( pMarker->GetTeamNumber(), pMarker->GetOwner() ) - gpGlobals->curtime;
@@ -1380,7 +1380,7 @@ void CFloatingHealthIcon::SetEntity( C_BaseEntity *pEntity )
 //-----------------------------------------------------------------------------
 CFloatingHealthIcon* CFloatingHealthIcon::AddFloatingHealthIcon( C_BaseEntity *pEntity )
 {
-	CFloatingHealthIcon *pHealthIcon = new CFloatingHealthIcon( g_pClientMode->GetViewport(), "HealthIcon" );
+	auto *pHealthIcon = new CFloatingHealthIcon( g_pClientMode->GetViewport(), "HealthIcon" );
 	vgui::SETUP_PANEL( pHealthIcon );
 	pHealthIcon->SetEntity( pEntity );
 

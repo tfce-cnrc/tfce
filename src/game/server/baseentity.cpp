@@ -103,7 +103,7 @@ ConVar sv_script_think_interval("sv_script_think_interval", "0.1");
 // This table encodes edict data.
 void SendProxy_AnimTime( const SendProp *pProp, const void *pStruct, const void *pVarData, DVariant *pOut, int iElement, int objectID )
 {
-	CBaseEntity *pEntity = (CBaseEntity *)pStruct;
+	auto *pEntity = (CBaseEntity *)pStruct;
 
 #if defined( _DEBUG )
 	CBaseAnimating *pAnimating = pEntity->GetBaseAnimating();
@@ -131,7 +131,7 @@ void SendProxy_AnimTime( const SendProp *pProp, const void *pStruct, const void 
 // This table encodes edict data.
 void SendProxy_SimulationTime( const SendProp *pProp, const void *pStruct, const void *pVarData, DVariant *pOut, int iElement, int objectID )
 {
-	CBaseEntity *pEntity = (CBaseEntity *)pStruct;
+	auto *pEntity = (CBaseEntity *)pStruct;
 
 	int ticknumber = TIME_TO_TICKS( pEntity->m_flSimulationTime );
 	// tickbase is current tick rounded down to closest 100 ticks
@@ -147,7 +147,7 @@ void SendProxy_SimulationTime( const SendProp *pProp, const void *pStruct, const
 
 void* SendProxy_ClientSideAnimation( const SendProp *pProp, const void *pStruct, const void *pVarData, CSendProxyRecipients *pRecipients, int objectID )
 {
-	CBaseEntity *pEntity = (CBaseEntity *)pStruct;
+	auto *pEntity = (CBaseEntity *)pStruct;
 	CBaseAnimating *pAnimating = pEntity->GetBaseAnimating();
 
 	if ( pAnimating && !pAnimating->IsUsingClientSideAnimation() )
@@ -175,7 +175,7 @@ END_SEND_TABLE()
 
 static void* SendProxy_SendPredictableId( const SendProp *pProp, const void *pStruct, const void *pVarData, CSendProxyRecipients *pRecipients, int objectID )
 {
-	CBaseEntity *pEntity = (CBaseEntity *)pStruct;
+	auto *pEntity = (CBaseEntity *)pStruct;
 	if ( !pEntity || !pEntity->m_PredictableID->IsActive() )
 		return nullptr;
 
@@ -189,7 +189,7 @@ REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_SendPredictableId );
 
 void SendProxy_Origin( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CBaseEntity *entity = (CBaseEntity*)pStruct;
+	auto *entity = (CBaseEntity*)pStruct;
 	Assert( entity );
 
 	const Vector *v;
@@ -209,7 +209,7 @@ void SendProxy_Origin( const SendProp *pProp, const void *pStruct, const void *p
 //--------------------------------------------------------------------------------------------------------
 void SendProxy_OriginXY( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CBaseEntity *entity = (CBaseEntity*)pStruct;
+	auto *entity = (CBaseEntity*)pStruct;
 	Assert( entity );
 
 	const Vector *v;
@@ -228,7 +228,7 @@ void SendProxy_OriginXY( const SendProp *pProp, const void *pStruct, const void 
 //--------------------------------------------------------------------------------------------------------
 void SendProxy_OriginZ( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CBaseEntity *entity = (CBaseEntity*)pStruct;
+	auto *entity = (CBaseEntity*)pStruct;
 	Assert( entity );
 
 	const Vector *v;
@@ -244,7 +244,7 @@ void SendProxy_OriginZ( const SendProp *pProp, const void *pStruct, const void *
 
 void SendProxy_Angles( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CBaseEntity *entity = (CBaseEntity*)pStruct;
+	auto *entity = (CBaseEntity*)pStruct;
 	Assert( entity );
 
 	const QAngle *a;
@@ -789,7 +789,7 @@ struct TimedOverlay_t
 //-----------------------------------------------------------------------------
 void CBaseEntity::AddTimedOverlay( const char *msg, int endTime )
 {
-	TimedOverlay_t *pNewTO = new TimedOverlay_t;
+	auto *pNewTO = new TimedOverlay_t;
 	int len = strlen(msg);
 	pNewTO->msg = new char[len + 1];
 	Q_strncpy(pNewTO->msg,msg, len+1);
@@ -1156,7 +1156,7 @@ void CBaseEntity::SetParent( string_t newParent, CBaseEntity *pActivator, int iA
 void CBaseEntity::TransformStepData_ParentToWorld( CBaseEntity *pParent )
 {
 	// Fix up our step simulation points to be in the proper local space
-	StepSimulationData *step = (StepSimulationData *) GetDataObject( STEPSIMULATION );
+	auto *step = (StepSimulationData *) GetDataObject( STEPSIMULATION );
 	if ( step != nullptr )
 	{
 		// Convert our positions
@@ -1173,7 +1173,7 @@ void CBaseEntity::TransformStepData_ParentToWorld( CBaseEntity *pParent )
 void CBaseEntity::TransformStepData_ParentToParent( CBaseEntity *pOldParent, CBaseEntity *pNewParent )
 {
 	// Fix up our step simulation points to be in the proper local space
-	StepSimulationData *step = (StepSimulationData *) GetDataObject( STEPSIMULATION );
+	auto *step = (StepSimulationData *) GetDataObject( STEPSIMULATION );
 	if ( step != nullptr )
 	{
 		// Convert our positions
@@ -1193,7 +1193,7 @@ void CBaseEntity::TransformStepData_ParentToParent( CBaseEntity *pOldParent, CBa
 void CBaseEntity::TransformStepData_WorldToParent( CBaseEntity *pParent )
 {
 	// Fix up our step simulation points to be in the proper local space
-	StepSimulationData *step = (StepSimulationData *) GetDataObject( STEPSIMULATION );
+	auto *step = (StepSimulationData *) GetDataObject( STEPSIMULATION );
 	if ( step != nullptr )
 	{
 		// Convert our positions
@@ -1347,7 +1347,7 @@ void CBaseEntity::ValidateEntityConnections()
 			typedescription_t *dataDesc = &dmap->dataDesc[i];
 			if ( ( dataDesc->fieldType == FIELD_CUSTOM ) && ( dataDesc->flags & FTYPEDESC_OUTPUT ) )
 			{
-				CBaseEntityOutput *pOutput = (CBaseEntityOutput *)((intp)this + (int)dataDesc->fieldOffset[0]);
+				auto *pOutput = (CBaseEntityOutput *)((intp)this + (int)dataDesc->fieldOffset[0]);
 				if ( pOutput->NumberOfElements() )
 					return;
 			}
@@ -1380,7 +1380,7 @@ void CBaseEntity::FireNamedOutput( const char *pszOutput, variant_t variant, CBa
 			typedescription_t *dataDesc = &dmap->dataDesc[i];
 			if ( ( dataDesc->fieldType == FIELD_CUSTOM ) && ( dataDesc->flags & FTYPEDESC_OUTPUT ) )
 			{
-				CBaseEntityOutput *pOutput = ( CBaseEntityOutput * )( ( intp )this + ( int )dataDesc->fieldOffset[0] );
+				auto *pOutput = ( CBaseEntityOutput * )( ( intp )this + ( int )dataDesc->fieldOffset[0] );
 				if ( !Q_stricmp( dataDesc->externalName, pszOutput ) )
 				{
 					pOutput->FireOutput( variant, pActivator, pCaller, flDelay );
@@ -1407,7 +1407,7 @@ CBaseEntityOutput *CBaseEntity::FindNamedOutput( const char *pszOutput )
 			typedescription_t *dataDesc = &dmap->dataDesc[i];
 			if ( ( dataDesc->fieldType == FIELD_CUSTOM ) && ( dataDesc->flags & FTYPEDESC_OUTPUT ) )
 			{
-				CBaseEntityOutput *pOutput = ( CBaseEntityOutput * )( ( intp )this + ( int )dataDesc->fieldOffset[0] );
+				auto *pOutput = ( CBaseEntityOutput * )( ( intp )this + ( int )dataDesc->fieldOffset[0] );
 				if ( !Q_stricmp( dataDesc->externalName, pszOutput ) )
 				{
 					return pOutput;
@@ -1920,11 +1920,11 @@ class CThinkContextsSaveDataOps : public CDefSaveRestoreOps
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CThinkContextsSaveDataOps does not support arrays");
 
 		// Write out the vector
-		CUtlVector< thinkfunc_t > *pUtlVector = (CUtlVector< thinkfunc_t > *)fieldInfo.pField;
+		auto *pUtlVector = (CUtlVector< thinkfunc_t > *)fieldInfo.pField;
 		SaveUtlVector( pSave, pUtlVector, FIELD_EMBEDDED );
 
 		// Get our owner
-		CBaseEntity *pOwner = (CBaseEntity*)fieldInfo.pOwner;
+		auto *pOwner = (CBaseEntity*)fieldInfo.pOwner;
 
 		pSave->StartBlock();
 		// Now write out all the functions
@@ -1950,11 +1950,11 @@ class CThinkContextsSaveDataOps : public CDefSaveRestoreOps
 		AssertMsg( fieldInfo.pTypeDesc->fieldSize == 1, "CThinkContextsSaveDataOps does not support arrays");
 
 		// Read in the vector
-		CUtlVector< thinkfunc_t > *pUtlVector = (CUtlVector< thinkfunc_t > *)fieldInfo.pField;
+		auto *pUtlVector = (CUtlVector< thinkfunc_t > *)fieldInfo.pField;
 		RestoreUtlVector( pRestore, pUtlVector, FIELD_EMBEDDED );
 
 		// Get our owner
-		CBaseEntity *pOwner = (CBaseEntity*)fieldInfo.pOwner;
+		auto *pOwner = (CBaseEntity*)fieldInfo.pOwner;
 
 		pRestore->StartBlock();
 		// Now read in all the functions
@@ -1984,7 +1984,7 @@ class CThinkContextsSaveDataOps : public CDefSaveRestoreOps
 
 	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		CUtlVector< thinkfunc_t > *pUtlVector = (CUtlVector< thinkfunc_t > *)fieldInfo.pField;
+		auto *pUtlVector = (CUtlVector< thinkfunc_t > *)fieldInfo.pField;
 		return ( pUtlVector->Count() == 0 );
 	}
 
@@ -2641,7 +2641,7 @@ static CBaseEntity *FindPhysicsBlocker( IPhysicsObject *pPhysics, physicspushlis
 	while ( pSnapshot->IsValid() )
 	{
 		IPhysicsObject *pOther = pSnapshot->GetObject(1);
-		CBaseEntity *pOtherEntity = static_cast<CBaseEntity *>(pOther->GetGameData());
+		auto *pOtherEntity = static_cast<CBaseEntity *>(pOther->GetGameData());
 		bool inList = false;
 		for ( int i = 0; i < list.pushedCount; i++ )
 		{
@@ -3252,7 +3252,7 @@ bool CBaseEntity::FVisible( CBaseEntity *pEntity, int traceMask, CBaseEntity **p
 		// Got line of sight on the vehicle the player is driving!
 		if ( pEntity && pEntity->IsPlayer() )
 		{
-			CBasePlayer *pPlayer = assert_cast<CBasePlayer*>( pEntity );
+			auto *pPlayer = assert_cast<CBasePlayer*>( pEntity );
 			if ( tr.m_pEnt == pPlayer->GetVehicleEntity() )
 				return true;
 		}
@@ -3384,7 +3384,7 @@ bool CBaseEntity::PassesDamageFilter( const CTakeDamageInfo &info )
 {
 	if ( m_hDamageFilter )
 	{
-		CBaseFilter *pFilter = dynamic_cast< CBaseFilter * >( m_hDamageFilter.Get() );
+		auto *pFilter = dynamic_cast< CBaseFilter * >( m_hDamageFilter.Get() );
 		if ( pFilter )
 			return pFilter->PassesDamageFilter(info);
 	}
@@ -4002,7 +4002,7 @@ int CBaseEntity::ShouldTransmit( const CCheckTransmitInfo *pInfo )
 
 	Assert( pRecipientEntity->IsPlayer() );
 	
-	CBasePlayer *pRecipientPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
+	auto *pRecipientPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
 
 
 	// FIXME: Refactor once notion of "team" is moved into HL2 code
@@ -4860,7 +4860,7 @@ static void TeleportEntity( CBaseEntity *pSourceEntity, TeleportListEntry_t &ent
 			pTeleport->SetLocalAngles( *newAngles );
 			if ( pTeleport->IsPlayer() )
 			{
-				CBasePlayer *pPlayer = (CBasePlayer *)pTeleport;
+				auto *pPlayer = (CBasePlayer *)pTeleport;
 				pPlayer->SnapEyeAngles( *newAngles );
 			}
 		}
@@ -4974,7 +4974,7 @@ void CBaseEntity::Teleport( const Vector *newPosition, const QAngle *newAngles, 
 	g_TeleportStack.FastRemove( index );
 
 	// FIXME: add an initializer function to StepSimulationData
-	StepSimulationData *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
+	auto *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
 	if (step)
 	{
 		Q_memset( step, 0, sizeof( *step ) );
@@ -4993,10 +4993,10 @@ CStudioHdr *ModelSoundsCache_LoadModel( const char *filename )
 	int idx = engine->PrecacheModel( filename, true );
 	if ( idx != -1 )
 	{
-		model_t *mdl = (model_t *)modelinfo->GetModel( idx );
+		auto *mdl = (model_t *)modelinfo->GetModel( idx );
 		if ( mdl )
 		{
-			CStudioHdr *studioHdr = new CStudioHdr( modelinfo->GetStudiomodel( mdl ), mdlcache ); 
+			auto *studioHdr = new CStudioHdr( modelinfo->GetStudiomodel( mdl ), mdlcache ); 
 			if ( studioHdr->IsValid() )
 			{
 				return studioHdr;
@@ -5114,7 +5114,7 @@ static CWatchForModelAccess g_WatchForModels;
 void CBaseEntity::PrecacheModelComponents( int nModelIndex )
 {
 
-	model_t *pModel = (model_t *)modelinfo->GetModel( nModelIndex );
+	auto *pModel = (model_t *)modelinfo->GetModel( nModelIndex );
 	if ( !pModel || modelinfo->GetModelType( pModel ) != mod_studio )
 	{
 		return;
@@ -5158,7 +5158,7 @@ void CBaseEntity::PrecacheModelComponents( int nModelIndex )
 	// particles
 	{
 		// Check keyvalues for auto-emitting particles
-		KeyValues *pModelKeyValues = new KeyValues("");
+		auto *pModelKeyValues = new KeyValues("");
 		KeyValues::AutoDelete autodelete_pModelKeyValues( pModelKeyValues );
 		if ( pModelKeyValues->LoadFromBuffer( modelinfo->GetModelName( pModel ), modelinfo->GetModelKeyValueText( pModel ) ) )
 		{
@@ -5276,7 +5276,7 @@ void CBaseEntity::Remove( )
 //-----------------------------------------------------------------------------
 HSCRIPT CBaseEntity::ScriptGetModelKeyValues( void )
 {
-	KeyValues *pModelKeyValues = new KeyValues("");
+	auto *pModelKeyValues = new KeyValues("");
 	HSCRIPT hScript = nullptr;
 	const char *pszModelName = modelinfo->GetModelName( GetModel() );
 	const char *pBuffer = modelinfo->GetModelKeyValueText( GetModel() ) ;
@@ -6811,7 +6811,7 @@ void CBaseEntity::ModifyOrAppendCriteria( AI_CriteriaSet& set )
 	AppendContextToCriteria( set );
 
 	// Append anything from world I/O/keyvalues with "world" as prefix
-	CWorld *world = dynamic_cast< CWorld * >( CBaseEntity::Instance( engine->PEntityOfEntIndex( 0 ) ) );
+	auto *world = dynamic_cast< CWorld * >( CBaseEntity::Instance( engine->PEntityOfEntIndex( 0 ) ) );
 	if ( world )
 	{
 		world->AppendContextToCriteria( set, "world" );
@@ -7716,7 +7716,7 @@ bool CBaseEntity::UseStepSimulationNetworkOrigin( const Vector **out_v )
 		GetMoveType() == MOVETYPE_STEP &&
 		HasDataObjectType( STEPSIMULATION ) )
 	{
-		StepSimulationData *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
+		auto *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
 		ComputeStepSimulationNetwork( step );
 		*out_v = &step->m_vecNetworkOrigin;
 
@@ -7735,7 +7735,7 @@ bool CBaseEntity::UseStepSimulationNetworkAngles( const QAngle **out_a )
 		GetMoveType() == MOVETYPE_STEP &&
 		HasDataObjectType( STEPSIMULATION ) )
 	{
-		StepSimulationData *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
+		auto *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
 		ComputeStepSimulationNetwork( step );
 		*out_a = &step->m_angNetworkAngles;
 		return step->m_bAnglesActive;
@@ -7754,7 +7754,7 @@ bool CBaseEntity::AddStepDiscontinuity( float flTime, const Vector &vecOrigin, c
 		return false;
 	}
 
-	StepSimulationData *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
+	auto *step = ( StepSimulationData * )GetDataObject( STEPSIMULATION );
 
 	if (!step)
 	{
@@ -7792,7 +7792,7 @@ void CBaseEntity::RemoveRecipientsIfNotCloseCaptioning( CRecipientFilter& filter
 	{
 		int playerIndex = filter.GetRecipientIndex( i );
 
-		CBasePlayer *player = static_cast< CBasePlayer * >( CBaseEntity::Instance( playerIndex ) );
+		auto *player = static_cast< CBasePlayer * >( CBaseEntity::Instance( playerIndex ) );
 		if ( !player )
 			continue;
 		const char *cvarvalue = engine->GetClientConVarValue( playerIndex, "closecaption" );
@@ -8315,7 +8315,7 @@ void CC_Ent_Create( const CCommand& args )
 	CBaseEntity::SetAllowPrecache( true );
 
 	// Try to create entity
-	CBaseEntity *entity = dynamic_cast< CBaseEntity * >( CreateEntityByName(args[1]) );
+	auto *entity = dynamic_cast< CBaseEntity * >( CreateEntityByName(args[1]) );
 	if (entity)
 	{
 		entity->Precache();

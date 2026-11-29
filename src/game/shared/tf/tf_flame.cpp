@@ -257,7 +257,7 @@ void CTFFlameManager::InitializePoint( tf_point_t *pPoint, int nPointIndex )
 {
 	BaseClass::InitializePoint( pPoint, nPointIndex );
 
-	flame_point_t *pFlame = static_cast< flame_point_t * >( pPoint );
+	auto *pFlame = static_cast< flame_point_t * >( pPoint );
 	if ( m_hAttacker )
 	{
 		pFlame->m_vecAttackerVelocity = m_hAttacker->GetLocalVelocity();
@@ -270,7 +270,7 @@ Vector CTFFlameManager::GetInitialPosition() const
 {
 	if ( GetOwnerEntity() )
 	{
-		CTFFlameThrower *pFlameThrower = assert_cast< CTFFlameThrower* >( GetOwnerEntity() );
+		auto *pFlameThrower = assert_cast< CTFFlameThrower* >( GetOwnerEntity() );
 		if ( pFlameThrower )
 		{
 			return pFlameThrower->GetFlameOriginPos();
@@ -341,7 +341,7 @@ public:
 	{
 		FOR_EACH_VEC( ITFFlameManager::AutoList(), i )
 		{
-			CTFFlameManager *pFlameManager = static_cast< CTFFlameManager* >( ITFFlameManager::AutoList()[i] );
+			auto *pFlameManager = static_cast< CTFFlameManager* >( ITFFlameManager::AutoList()[i] );
 			pFlameManager->PostEntityThink();
 		}
 	}
@@ -399,7 +399,7 @@ void CTFFlameManager::PostEntityThink( void )
 
 CTFFlameManager* CTFFlameManager::Create( CBaseEntity *pOwner, bool bIsAdditionalManager /*= false*/ )
 {
-	CTFFlameManager *pFlameManager = static_cast<CTFFlameManager*>( CBaseEntity::Create( "tf_flame_manager", vec3_origin, vec3_angle, pOwner ) );
+	auto *pFlameManager = static_cast<CTFFlameManager*>( CBaseEntity::Create( "tf_flame_manager", vec3_origin, vec3_angle, pOwner ) );
 	if ( pFlameManager )
 	{
 		// Initialize the owner.
@@ -524,7 +524,7 @@ void CTFFlameManager::UpdateDamage( int iDmgType, float flDamage, float flBurnFr
 float CTFFlameManager::GetFlameDamageScale( const tf_point_t* pPoint, CTFPlayer *pTFTarget /*= NULL*/ ) const
 {
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
-	const flame_point_t *pFlame = static_cast< const flame_point_t * >( pPoint );
+	const auto *pFlame = static_cast< const flame_point_t * >( pPoint );
 	
 	float flDamageScale = 1.f;
 
@@ -597,7 +597,7 @@ bool CTFFlameManager::IsFlameHittingBack( CBaseEntity *pEnt ) const
 
 	FOR_EACH_VEC( GetPointVec(), iPoint )
 	{
-		const flame_point_t *pFlame = static_cast< const flame_point_t * >( GetPointVec()[iPoint] );
+		const auto *pFlame = static_cast< const flame_point_t * >( GetPointVec()[iPoint] );
 
 		// get direction of touching flame from initial pos to current pos
 		Vector vFlameGeneralDir = ( pFlame->m_vecPosition - pFlame->m_vecInitialPos ).Normalized();
@@ -639,7 +639,7 @@ void CTFFlameManager::SetHitTarget( void )
 bool CFlameEntityEnum::EnumEntity( IHandleEntity *pHandleEntity )
 {
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
-	CBaseEntity *pEnt = static_cast< CBaseEntity* >( pHandleEntity );
+	auto *pEnt = static_cast< CBaseEntity* >( pHandleEntity );
 
 	// Ignore collisions with the shooter
 	if ( pEnt == m_pShooter )
@@ -741,7 +741,7 @@ void CTFFlameManager::OnCollide( CBaseEntity *pEnt, int iPointIndex )
 	if ( !pAttacker )
 		return;
 
-	const flame_point_t *pFlame = static_cast<const flame_point_t *>( GetPointVec()[iPointIndex] );
+	const auto *pFlame = static_cast<const flame_point_t *>( GetPointVec()[iPointIndex] );
 
 	// Do this each touch - even if we're not doing damage - to generate a heat index (rough approximation of density/accuracy - per-target)
 	int iEntIndex = m_mapEntitiesBurnt.Find( pEnt );
@@ -770,7 +770,7 @@ void CTFFlameManager::OnCollide( CBaseEntity *pEnt, int iPointIndex )
 		CTFWeaponBase *pWpn = pPlayer->GetActiveTFWeapon();
 		if ( pWpn && pWpn->GetWeaponID() == TF_WEAPON_COMPOUND_BOW )
 		{
-			CTFCompoundBow *pBow = static_cast<CTFCompoundBow*>( pWpn );
+			auto *pBow = static_cast<CTFCompoundBow*>( pWpn );
 			pBow->SetArrowAlight( true );
 		}
 	}
@@ -907,7 +907,7 @@ void CTFFlameManager::OnClientPointAdded( const tf_point_t *pNewestPoint )
 		return;
 	}
 
-	const flame_point_t* pNewestFlame = static_cast< const flame_point_t * >( pNewestPoint );
+	const auto* pNewestFlame = static_cast< const flame_point_t * >( pNewestPoint );
 	if ( pNewestFlame )
 	{
 		UpdateWeaponParticleControlPoint( pNewestFlame );
@@ -1048,7 +1048,7 @@ void CTFFlameManager::Update()
 #endif
 		FOR_EACH_VEC( GetPointVec(), i )
 		{
-			const flame_point_t *pFlame = static_cast< const flame_point_t * >( GetPointVec()[i] );
+			const auto *pFlame = static_cast< const flame_point_t * >( GetPointVec()[i] );
 
 			float flRadius = GetRadius( pFlame );
 			Vector vMins = flRadius * Vector( -1, -1, -1 );
@@ -1082,13 +1082,13 @@ void CTFFlameManager::Update()
 		}
 	}
 
-	const flame_point_t* pNewestFlame = static_cast< const flame_point_t * >( GetPointVec()[ GetPointVec().Count() - 1 ] );
+	const auto* pNewestFlame = static_cast< const flame_point_t * >( GetPointVec()[ GetPointVec().Count() - 1 ] );
 	UpdateWeaponParticleControlPoint( pNewestFlame );
 
 	FOR_EACH_VEC( GetPointVec(), i )
 	{
 		tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s: FOR_EACH_VEC( GetPointVec() ) ", __FUNCTION__ );
-		const flame_point_t *pFlame = static_cast< const flame_point_t * >( GetPointVec()[i] );
+		const auto *pFlame = static_cast< const flame_point_t * >( GetPointVec()[i] );
 		UpdateFlameParticleControlPoint( pFlame );
 	}
 
@@ -1105,7 +1105,7 @@ bool CTFFlameManager::OnPointHitWall( tf_point_t *pPoint, Vector &vecNewPos, Vec
 		return true;
 	}
 
-	flame_point_t *pFlame = static_cast< flame_point_t* >( pPoint );
+	auto *pFlame = static_cast< flame_point_t* >( pPoint );
 
 	pFlame->m_flLifeTime += ReflectionAdditionalLifeTime();
 
@@ -1138,7 +1138,7 @@ void CTFFlameManager::ModifyAdditionalMovementInfo( tf_point_t *pPoint, float fl
 
 	if ( ShouldIgnorePlayerVelocity() )
 	{
-		flame_point_t *pFlame = static_cast< flame_point_t * >( pPoint );
+		auto *pFlame = static_cast< flame_point_t * >( pPoint );
 
 		float flAttackerSpeed = pFlame->m_vecAttackerVelocity.NormalizeInPlace();
 		flAttackerSpeed = Clamp( flAttackerSpeed - flDT * GetDrag() * flAttackerSpeed, 0.f, flAttackerSpeed );
@@ -1223,7 +1223,7 @@ Vector CTFFlameManager::GetAdditionalVelocity( const tf_point_t *pPoint ) const
 	float flFlameUp = m_flFlameUp;
 
 
-	const flame_point_t *pFlame = static_cast< const flame_point_t * >( pPoint );
+	const auto *pFlame = static_cast< const flame_point_t * >( pPoint );
 
 	// only add attacker vel in the direction of base vel
 	Vector vecBaseDir = pFlame->m_vecVelocity.Normalized();

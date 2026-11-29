@@ -80,7 +80,7 @@ int CBaseViewModel::ShouldTransmit( const CCheckTransmitInfo *pInfo )
 
 	if ( pRecipientEntity->IsPlayer() )
 	{
-		CBasePlayer *pPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
+		auto *pPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
 		if ( pPlayer->IsHLTV() || pPlayer->IsReplay() )
 		{
 			// if this is the HLTV client, transmit all viewmodels in our PVS

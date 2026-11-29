@@ -123,7 +123,7 @@ CLocalizedStringArg<CLocalizedRTime32>::CLocalizedStringArg( const CLocalizedRTi
 	char rgchDateBuf[ 128 ];
 	BGetLocalFormattedDate( tFinalTime, rgchDateBuf, sizeof( rgchDateBuf ) );
 
-	KeyValues *pKeyValues = new KeyValues( "DateTokens" );
+	auto *pKeyValues = new KeyValues( "DateTokens" );
 
 	pKeyValues->SetString( "day", &rgchDateBuf[0] );
 	pKeyValues->SetInt( "hour", cTime.GetHour() );
@@ -1237,7 +1237,7 @@ void CEconItemDescription::Generate_XifierToolTargetItem( const CLocalizationPro
 	Assert( pEconItem );
 
 	// Make sure it's a tool of the appropriate type
-	const CEconTool_Xifier *pTool = pEconItem->GetItemDefinition()->GetTypedEconTool<CEconTool_Xifier>();
+	const auto *pTool = pEconItem->GetItemDefinition()->GetTypedEconTool<CEconTool_Xifier>();
 	if ( pTool == nullptr )
 		return;
 
@@ -1445,7 +1445,7 @@ void CEconItemDescription::Generate_ItemSetDesc( const CLocalizationProvider *pL
 		// the item has been collected.
 		FOR_EACH_VEC( pItemSetDef->m_iItemDefs, i )
 		{
-			const GameItemDefinition_t *pOtherSetItem = dynamic_cast<const GameItemDefinition_t *>( GetItemSchema()->GetItemDefinition( pItemSetDef->m_iItemDefs[i] ) );
+			const auto *pOtherSetItem = dynamic_cast<const GameItemDefinition_t *>( GetItemSchema()->GetItemDefinition( pItemSetDef->m_iItemDefs[i] ) );
 			if ( !pOtherSetItem )
 				continue;
 

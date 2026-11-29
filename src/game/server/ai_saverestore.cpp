@@ -35,7 +35,7 @@ public:
 	void Save( ISave *pSave ) override
 	{
 		pSave->StartBlock( "Squads" );
-		short nSquads = (short)g_AI_SquadManager.NumSquads();
+		auto nSquads = (short)g_AI_SquadManager.NumSquads();
 		pSave->WriteShort( &nSquads );
 		
 		AISquadsIter_t iter;

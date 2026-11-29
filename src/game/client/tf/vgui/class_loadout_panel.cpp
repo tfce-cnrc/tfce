@@ -202,7 +202,7 @@ void CLoadoutItemOptionsPanel::ApplyCustomization( const SLoadoutCustomization &
 		pInventory->EquipSchemaItem( m_iCurrentClassIndex, m_eItemSlot, pDef->GetDefinitionIndex() );
 	}
 
-	CClassLoadoutPanel *pLoadoutPanel = dynamic_cast< CClassLoadoutPanel* >( GetParent() );
+	auto *pLoadoutPanel = dynamic_cast< CClassLoadoutPanel* >( GetParent() );
 	if ( pLoadoutPanel )
 	{
 		pLoadoutPanel->UpdateModelPanels();
@@ -219,7 +219,7 @@ vgui::Menu *CLoadoutItemOptionsPanel::CreateOptionsMenu( void )
 		m_hOptionsMenu->MarkForDeletion();
 	}
 
-	vgui::Menu *pMenu = new vgui::Menu( this, "CustomizationMenu" );
+	auto *pMenu = new vgui::Menu( this, "CustomizationMenu" );
 	pMenu->SetNumberOfVisibleItems( 20 );
 	m_hOptionsMenu = pMenu;
 	return pMenu;
@@ -952,7 +952,7 @@ void CClassLoadoutPanel::OnKeyCodePressed( vgui::KeyCode code )
 //-----------------------------------------------------------------------------
 void CClassLoadoutPanel::OnNavigateTo( const char* panelName )
 {
-	CItemModelPanel *pChild = dynamic_cast<CItemModelPanel *>( FindChildByName( panelName ) );
+	auto *pChild = dynamic_cast<CItemModelPanel *>( FindChildByName( panelName ) );
 	if( !pChild )
 		return;
 
@@ -966,7 +966,7 @@ void CClassLoadoutPanel::OnNavigateTo( const char* panelName )
 //-----------------------------------------------------------------------------
 void CClassLoadoutPanel::OnNavigateFrom( const char* panelName )
 {
-	CItemModelPanel *pChild = dynamic_cast<CItemModelPanel *>( FindChildByName( panelName ) );
+	auto *pChild = dynamic_cast<CItemModelPanel *>( FindChildByName( panelName ) );
 	if( !pChild )
 		return;
 
@@ -1169,7 +1169,7 @@ void CClassLoadoutPanel::UpdateModelPanels( void )
 //-----------------------------------------------------------------------------
 void CClassLoadoutPanel::OnItemPanelMouseReleased( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 
 	if ( pItemPanel && IsVisible() )
 	{
@@ -1203,7 +1203,7 @@ void CClassLoadoutPanel::OnSelectionReturned( KeyValues *data )
 			UpdateModelPanels();
 
 			// Send the preset panel a msg so it can save the change
-			KeyValues *pLoadoutChangedMsg = new KeyValues( "LoadoutChanged" );
+			auto *pLoadoutChangedMsg = new KeyValues( "LoadoutChanged" );
 			pLoadoutChangedMsg->SetInt( "slot", m_iCurrentSlotIndex );
 			pLoadoutChangedMsg->SetUint64( "itemid", ulIndex );
 			PostMessage( m_pLoadoutPresetPanel, pLoadoutChangedMsg );

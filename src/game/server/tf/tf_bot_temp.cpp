@@ -392,7 +392,7 @@ CON_COMMAND_F( bot_kick, "Remove a bot by name, or an entire team (\"red\" or \"
 
 	for( int i = 1; i <= gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
+		auto *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 
 		if ( !player )
 			continue;
@@ -604,7 +604,7 @@ CON_COMMAND_F( bot_hurt, "Hurt a bot by team, or all bots (\"all\").", FCVAR_GAM
 
 	for( int i=1; i<=gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
+		auto *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 
 		if ( !player )
 			continue;
@@ -719,7 +719,7 @@ static void RunPlayerMove( CTFPlayer *fakeclient, const QAngle& viewangles, floa
 		cmd.random_seed = g_pServerBenchmark->RandomInt( 0, 0x7fffffff );
 		if ( sv_usercmd_custom_random_seed.GetBool() )
 		{
-			float fltTimeNow = float( Plat_FloatTime() * 1000.0 );
+			auto fltTimeNow = float( Plat_FloatTime() * 1000.0 );
 			cmd.server_random_seed = *reinterpret_cast<int*>( (char*)&fltTimeNow );
 		}
 		else
@@ -1006,7 +1006,7 @@ void InitBotTrig( void )
 	bBotTrigInitted = true;
 	for( int i=0; i<COS_TABLE_SIZE; ++i )
 	{
-		float angle = (float)(2.0f * M_PI * i / (float)(COS_TABLE_SIZE-1));
+		auto angle = (float)(2.0f * M_PI * i / (float)(COS_TABLE_SIZE-1));
 		cosTable[i] = (float)cos( angle ); 
 	}
 }
@@ -1399,7 +1399,7 @@ void BotGenerateAndWearItem( CTFPlayer *pBot, const char *itemName )
 		CBaseEntity	*pExisting = pBot->Weapon_OwnsThisType(pItem->GetClassname());
 		if ( pExisting )
 		{
-			CBaseCombatWeapon *pWpn = dynamic_cast<CBaseCombatWeapon *>(pExisting);
+			auto *pWpn = dynamic_cast<CBaseCombatWeapon *>(pExisting);
 			pBot->Weapon_Detach( pWpn );
 			UTIL_Remove( pExisting );
 		}
@@ -1425,15 +1425,15 @@ void BotGenerateAndWearItem( CTFPlayer *pBot, CEconItemView *pItem )
 {
 	int iClass = pBot->GetPlayerClass()->GetClassIndex();
 	int iItemSlot = pItem->GetStaticData()->GetLoadoutSlot( iClass );
-	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase*>( pBot->GetEntityForLoadoutSlot( iItemSlot ) );
+	auto *pWeapon = dynamic_cast<CTFWeaponBase*>( pBot->GetEntityForLoadoutSlot( iItemSlot ) );
 
 	// we need to force translating the name here.
 	// GiveNamedItem will not translate if we force creating the item
 	const char *pTranslatedWeaponName = TranslateWeaponEntForClass( pItem->GetStaticData()->GetItemClass(), iClass );
-	CTFWeaponBase *pNewItem = dynamic_cast<CTFWeaponBase*>( pBot->GiveNamedItem( pTranslatedWeaponName, 0, pItem, true ) );
+	auto *pNewItem = dynamic_cast<CTFWeaponBase*>( pBot->GiveNamedItem( pTranslatedWeaponName, 0, pItem, true ) );
 	if ( pNewItem )
 	{
-		CTFWeaponBuilder *pBuilder = dynamic_cast<CTFWeaponBuilder*>( (CBaseEntity*)pNewItem );
+		auto *pBuilder = dynamic_cast<CTFWeaponBuilder*>( (CBaseEntity*)pNewItem );
 		if ( pBuilder )
 		{
 			pBuilder->SetSubType( pBot->GetPlayerClass()->GetData()->m_aBuildable[0] );
@@ -1959,7 +1959,7 @@ bool botdata_t::FindEnemyTarget( void )
 	int nTeamCount = pTeam->GetNumPlayers();
 	for ( int iPlayer = 0; iPlayer < nTeamCount; ++iPlayer )
 	{
-		CTFPlayer *pTargetPlayer = static_cast<CTFPlayer*>( pTeam->GetPlayer( iPlayer ) );
+		auto *pTargetPlayer = static_cast<CTFPlayer*>( pTeam->GetPlayer( iPlayer ) );
 		if ( pTargetPlayer == nullptr )
 			continue;
 

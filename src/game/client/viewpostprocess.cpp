@@ -1428,7 +1428,7 @@ void DumpTGAofRenderTarget( const int width, const int height, const char *pFile
 	CMatRenderContextPtr pRenderContext( materials );
 
 	// Get the data from the render target and save to disk bitmap bits
-	unsigned char *pImage = ( unsigned char * )malloc( width * 4 * height );
+	auto *pImage = ( unsigned char * )malloc( width * 4 * height );
 
 	// Get Bits from the material system
 	pRenderContext->ReadPixels( 0, 0, width, height, pImage, IMAGE_FORMAT_RGBA8888 );

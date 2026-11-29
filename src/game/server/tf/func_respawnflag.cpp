@@ -51,7 +51,7 @@ void CFuncRespawnFlagZone::Touch( CBaseEntity *pOther )
 			CTFPlayer *pPlayer = ToTFPlayer( pOther );
 			if ( pPlayer && pPlayer->HasTheFlag() )
 			{
-				CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
+				auto *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
 				
 				pPlayer->DropFlag();
 
@@ -73,7 +73,7 @@ bool PointInRespawnFlagZone( const Vector &vecPoint )
 	CBaseEntity *pTempEnt = nullptr;
 	while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_respawnflag" ) ) != nullptr )
 	{
-		CFuncRespawnFlagZone *pZone = dynamic_cast<CFuncRespawnFlagZone *>(pTempEnt);
+		auto *pZone = dynamic_cast<CFuncRespawnFlagZone *>(pTempEnt);
 
 		if ( pZone && !pZone->m_bDisabled && pZone->PointIsWithin( vecPoint ) )
 		{

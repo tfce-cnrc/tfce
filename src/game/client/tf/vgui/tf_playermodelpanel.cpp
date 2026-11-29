@@ -1010,7 +1010,7 @@ void CTFPlayerModelPanel::EquipItem( CEconItemView *pItem )
 //-----------------------------------------------------------------------------
 int CTFPlayerModelPanel::AddCarriedItem( CEconItemView *pItem )
 {
-	CEconItemView *pNewItem = new CEconItemView;
+	auto *pNewItem = new CEconItemView;
 	*pNewItem = *pItem;
 	int iIdx = m_ItemsToCarry.AddToTail( pNewItem );
 
@@ -1082,7 +1082,7 @@ void CTFPlayerModelPanel::LoadAndAttachAdditionalModel( const char *pMDLName, CE
 		return;
 	}
 
-	CEconItemView *pClone = new CEconItemView;
+	auto *pClone = new CEconItemView;
 	*pClone = *pItem;
 	m_vecDynamicAssetsLoaded[ m_vecDynamicAssetsLoaded.AddToTail() ] = nModelIndex;
 	m_vecItemsLoaded.AddToTail( pClone );
@@ -1871,7 +1871,7 @@ void CTFPlayerModelPanel::ProcessLoop( CChoreoScene *scene, CChoreoEvent *event 
 {
 	Assert( event->GetType() == CChoreoEvent::LOOP );
 
-	float backtime = (float)atof( event->GetParameters() );
+	auto backtime = (float)atof( event->GetParameters() );
 
 	bool process = true;
 	int counter = event->GetLoopCount();
@@ -1963,7 +1963,7 @@ const char *CTFPlayerModelPanel::GetFlexControllerType( LocalFlexController_t iF
 //-----------------------------------------------------------------------------
 LocalFlexController_t CTFPlayerModelPanel::FindFlexController( const char *szName )
 {
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		if (stricmp( GetFlexControllerName( i ), szName ) == 0)
 		{
@@ -2029,7 +2029,7 @@ void CTFPlayerModelPanel::SetupFlexWeights( void )
 	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
 	if (studioHdr.pFlexcontroller( LocalFlexController_t(0) )->localToGlobal == -1)
 	{
-		for ( LocalFlexController_t i = LocalFlexController_t(0); i < studioHdr.numflexcontrollers(); i++)
+		for ( auto i = LocalFlexController_t(0); i < studioHdr.numflexcontrollers(); i++)
 		{
 			int j = C_BaseFlex::AddGlobalFlexController( studioHdr.pFlexcontroller( i )->pszName() );
 			studioHdr.pFlexcontroller( i )->localToGlobal = j;
@@ -2126,7 +2126,7 @@ void CTFPlayerModelPanel::ProcessExpression( CChoreoScene *scene, CChoreoEvent *
 	if ( scenefile && name )
 	{
 		// Find the scene file
-		const flexsettinghdr_t *pExpHdr = ( const flexsettinghdr_t * )g_FlexSceneFileManager.FindSceneFile( this, scenefile, true );
+		const auto *pExpHdr = ( const flexsettinghdr_t * )g_FlexSceneFileManager.FindSceneFile( this, scenefile, true );
 		if ( pExpHdr )
 		{
 			float scenetime = scene->GetTime();
@@ -2185,7 +2185,7 @@ void CTFPlayerModelPanel::ProcessFlexSettingSceneEvent( CChoreoScene *scene, CCh
 	if ( scenefile && name )
 	{
 		// Find the scene file
-		const flexsettinghdr_t *pExpHdr = ( const flexsettinghdr_t * )g_FlexSceneFileManager.FindSceneFile( this, scenefile, true );
+		const auto *pExpHdr = ( const flexsettinghdr_t * )g_FlexSceneFileManager.FindSceneFile( this, scenefile, true );
 		if ( pExpHdr )
 		{
 			float scenetime = scene->GetTime();

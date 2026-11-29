@@ -197,7 +197,7 @@ void CTrailParticles::Setup( const Vector &origin, const Vector *direction, floa
 
 void CTrailParticles::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const TrailParticle *pParticle = (const TrailParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const TrailParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		//Get our remaining time
@@ -253,7 +253,7 @@ void CTrailParticles::SimulateParticles( CParticleSimulateIterator *pIterator )
 		m_ParticleCollision.ClearActivePlanes();
 	}
 
-	TrailParticle *pParticle = (TrailParticle*)pIterator->GetFirst();
+	auto *pParticle = (TrailParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		const float	timeDelta = pIterator->GetTimeDelta();
@@ -971,7 +971,7 @@ void FX_MicroExplosion( Vector &position, Vector &normal )
 	CSmartPtr<CSimpleEmitter> pSimple = CSimpleEmitter::Create( "FX_MicroExplosion 2" );
 	pSimple->SetSortOrigin( offset );
 	
-	SimpleParticle *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), pSimple->GetPMaterial( "sprites/rico1" ), offset );
+	auto *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), pSimple->GetPMaterial( "sprites/rico1" ), offset );
 		
 	if ( sParticle )
 	{
@@ -1049,7 +1049,7 @@ void FX_Explosion( Vector& origin, Vector& normal, char materialType )
 	int i;
 	for ( i = 0; i < numSparks; i++ )
 	{
-		TrailParticle *pParticle = (TrailParticle *) pSparkEmitter->AddParticle( sizeof(TrailParticle), g_Material_Spark, offset );
+		auto *pParticle = (TrailParticle *) pSparkEmitter->AddParticle( sizeof(TrailParticle), g_Material_Spark, offset );
 
 		if ( pParticle == nullptr )
 			break;
@@ -1095,7 +1095,7 @@ void FX_Explosion( Vector& origin, Vector& normal, char materialType )
 		// Dump out flecks
 		for ( i = 0; i < numFlecks; i++ )
 		{
-			FleckParticle *pParticle = (FleckParticle *) fleckEmitter->AddParticle( sizeof(FleckParticle), hMaterialArray[random->RandomInt(0,1)], offset );
+			auto *pParticle = (FleckParticle *) fleckEmitter->AddParticle( sizeof(FleckParticle), hMaterialArray[random->RandomInt(0,1)], offset );
 
 			if ( pParticle == nullptr )
 				break;
@@ -1122,7 +1122,7 @@ void FX_Explosion( Vector& origin, Vector& normal, char materialType )
 	PMaterialHandle	hSphereMaterial = g_Mat_DustPuff[1];
 	Vector vecBurstOrigin = offset + normal * 8.0;
 	pSimpleEmitter->SetSortOrigin( vecBurstOrigin );
-	SimpleParticle *pSphereParticle = (SimpleParticle *) pSimpleEmitter->AddParticle( sizeof(SimpleParticle), hSphereMaterial, vecBurstOrigin );
+	auto *pSphereParticle = (SimpleParticle *) pSimpleEmitter->AddParticle( sizeof(SimpleParticle), hSphereMaterial, vecBurstOrigin );
 	if ( pSphereParticle )
 	{
 		pSphereParticle->m_flLifetime		= 0.0f;
@@ -1147,7 +1147,7 @@ void FX_Explosion( Vector& origin, Vector& normal, char materialType )
 	AngleVectors( vecAngles, nullptr, &vecRight, &vecUp );
 	for ( i = 0; i < numBalls; i++ )
 	{
-		SimpleParticle *pParticle = (SimpleParticle *) pSimpleEmitter->AddParticle( sizeof(SimpleParticle), hSphereMaterial, vecBurstOrigin );
+		auto *pParticle = (SimpleParticle *) pSimpleEmitter->AddParticle( sizeof(SimpleParticle), hSphereMaterial, vecBurstOrigin );
 		if ( pParticle )
 		{
 			pParticle->m_flLifetime		= 0.0f;
@@ -1174,7 +1174,7 @@ void FX_Explosion( Vector& origin, Vector& normal, char materialType )
 	pSmokeEmitter->SetSortOrigin( offset );
 	for ( i = 0; i < 2; i++ )
 	{
-		SimpleParticle *pParticle = (SimpleParticle *) pSmokeEmitter->AddParticle( sizeof(SimpleParticle), g_Mat_DustPuff[1], offset );
+		auto *pParticle = (SimpleParticle *) pSmokeEmitter->AddParticle( sizeof(SimpleParticle), g_Mat_DustPuff[1], offset );
 		if ( pParticle == nullptr )
 			break;
 
@@ -1220,7 +1220,7 @@ void FX_ConcussiveExplosion( Vector &origin, Vector &normal )
 	//Quick moving sprites
 	 for ( i = 0; i < 16; i++ )
 	{
-		SimpleParticle *pParticle = (SimpleParticle *) pSmokeEmitter->AddParticle( sizeof(SimpleParticle), g_Mat_DustPuff[1], offset );
+		auto *pParticle = (SimpleParticle *) pSmokeEmitter->AddParticle( sizeof(SimpleParticle), g_Mat_DustPuff[1], offset );
 
 		if ( pParticle == nullptr )
 			return;
@@ -1249,7 +1249,7 @@ void FX_ConcussiveExplosion( Vector &origin, Vector &normal )
 	//Slow lingering sprites
 	for ( i = 0; i < 2; i++ )
 	{
-		SimpleParticle *pParticle = (SimpleParticle *) pSmokeEmitter->AddParticle( sizeof(SimpleParticle), g_Mat_DustPuff[1], offset );
+		auto *pParticle = (SimpleParticle *) pSmokeEmitter->AddParticle( sizeof(SimpleParticle), g_Mat_DustPuff[1], offset );
 		if ( pParticle == nullptr )
 			return;
 
@@ -1284,7 +1284,7 @@ void FX_ConcussiveExplosion( Vector &origin, Vector &normal )
 
 	pSimple->SetSortOrigin( offset );
 	
-	SimpleParticle *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof(SimpleParticle), pSimple->GetPMaterial( "effects/blueflare1" ), offset );
+	auto *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof(SimpleParticle), pSimple->GetPMaterial( "effects/blueflare1" ), offset );
 	
 	if ( pParticle )
 	{

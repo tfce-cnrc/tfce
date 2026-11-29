@@ -324,7 +324,7 @@ void CClientScoreBoardDialog::UpdatePlayerInfo()
 		if ( gr && gr->IsConnected( i ) )
 		{
 			// add the player to the list
-			KeyValues *playerData = new KeyValues("data");
+			auto *playerData = new KeyValues("data");
 			GetPlayerScoreInfo( i, playerData );
 			UpdatePlayerAvatar( i, playerData );
 
@@ -509,7 +509,7 @@ void CClientScoreBoardDialog::UpdatePlayerAvatar( int playerIndex, KeyValues *kv
 				int iImageIndex;
 				if ( iMapIndex == m_mapAvatarsToImageList.InvalidIndex() )
 				{
-					CAvatarImage *pImage = new CAvatarImage();
+					auto *pImage = new CAvatarImage();
 					pImage->SetAvatarSteamID( steamIDForPlayer );
 					int nSize = QuickPropScale( 16 );
 					pImage->SetAvatarSize( nSize, nSize );
@@ -524,7 +524,7 @@ void CClientScoreBoardDialog::UpdatePlayerAvatar( int playerIndex, KeyValues *kv
 
 				kv->SetInt( "avatar", iImageIndex );
 
-				CAvatarImage *pAvIm = (CAvatarImage *)m_pImageList->GetImage( iImageIndex );
+				auto *pAvIm = (CAvatarImage *)m_pImageList->GetImage( iImageIndex );
 				pAvIm->UpdateFriendStatus();
 			}
 		}
@@ -566,7 +566,7 @@ int CClientScoreBoardDialog::FindItemIDForPlayerIndex(int playerIndex)
 //-----------------------------------------------------------------------------
 void CClientScoreBoardDialog::MoveLabelToFront(const char *textEntryName)
 {
-	Label *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
+	auto *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
 	if (entry)
 	{
 		entry->MoveToFront();

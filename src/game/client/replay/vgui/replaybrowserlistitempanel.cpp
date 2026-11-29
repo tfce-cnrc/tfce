@@ -439,12 +439,12 @@ CReplayBrowserThumbnailRow::CReplayBrowserThumbnailRow( Panel *pParent, const ch
 
 void CReplayBrowserThumbnailRow::AddReplayThumbnail( const IQueryableReplayItem *pItem )
 {
-	CReplayBrowserThumbnail *pThumbnail = new CReplayBrowserThumbnail( this, "ListThumbnail", pItem->GetItemHandle(), m_pReplayItemManager );
+	auto *pThumbnail = new CReplayBrowserThumbnail( this, "ListThumbnail", pItem->GetItemHandle(), m_pReplayItemManager );
 	m_vecThumbnails.AddToTail( pThumbnail );
 }
 void CReplayBrowserThumbnailRow::AddReplayThumbnail( QueryableReplayItemHandle_t hReplayItem )
 {
-	CReplayBrowserThumbnail *pThumbnail = new CReplayBrowserThumbnail( this, "ListThumbnail", hReplayItem, m_pReplayItemManager );
+	auto *pThumbnail = new CReplayBrowserThumbnail( this, "ListThumbnail", hReplayItem, m_pReplayItemManager );
 	m_vecThumbnails.AddToTail( pThumbnail );
 }
 
@@ -701,7 +701,7 @@ void CBaseThumbnailCollection::UpdateViewingPage( void )
 				break;
 
 			// Create a new row and add there
-			CReplayBrowserThumbnailRow *pNewRow = new CReplayBrowserThumbnailRow( this, "ThumbnailRow", m_pReplayItemManager );
+			auto *pNewRow = new CReplayBrowserThumbnailRow( this, "ThumbnailRow", m_pReplayItemManager );
 			m_vecRows.AddToTail( pNewRow );
 			InvalidateLayout();
 		}

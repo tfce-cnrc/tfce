@@ -116,7 +116,7 @@ void CEntityFlame::InputIgnite( inputdata_t &inputdata )
 //-----------------------------------------------------------------------------
 CEntityFlame *CEntityFlame::Create( CBaseEntity *pTarget, bool useHitboxes )
 {
-	CEntityFlame *pFlame = (CEntityFlame *) CreateEntityByName( "entityflame" );
+	auto *pFlame = (CEntityFlame *) CreateEntityByName( "entityflame" );
 
 	if ( pFlame == nullptr )
 		return nullptr;

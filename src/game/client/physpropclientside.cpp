@@ -210,7 +210,7 @@ void C_PhysPropClientside::SetRespawnZone( C_FuncPhysicsRespawnZone *pZone )
 //-----------------------------------------------------------------------------
 int C_PhysPropClientside::ParsePropData( void )
 {
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( !modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		modelKeyValues->deleteThis();
@@ -630,7 +630,7 @@ const char *C_PhysPropClientside::ParseEntity( const char *pEntData )
 
 	if ( !Q_strcmp( className, "func_proprrespawnzone" ) )
 	{
-		C_FuncPhysicsRespawnZone *pEntity = new C_FuncPhysicsRespawnZone();
+		auto *pEntity = new C_FuncPhysicsRespawnZone();
 
 		if ( pEntity )
 		{	
@@ -713,7 +713,7 @@ CBaseEntity *BreakModelCreateSingle( CBaseEntity *pOwner, breakmodel_t *pModel, 
 		return nullptr;
 
 	// UNDONE: Allow .qc to override spawnflags for child pieces
-	C_PhysPropClientside *pBreakableOwner = dynamic_cast<C_PhysPropClientside *>(pOwner);
+	auto *pBreakableOwner = dynamic_cast<C_PhysPropClientside *>(pOwner);
 
 	// Inherit the base object's damage modifiers
 	if ( pBreakableOwner )

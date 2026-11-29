@@ -212,7 +212,7 @@ void CScriptConvarAccessor::LevelInitPreEntity()
 {
 	m_AllowedConVars.RemoveAll();
 
-	KeyValues *kv = new KeyValues( "vscript_convar_allowlist" );
+	auto *kv = new KeyValues( "vscript_convar_allowlist" );
 	bool bLoaded = kv->LoadFromFile( g_pFullFileSystem, VSCRIPT_CONVAR_ALLOWLIST_NAME, "MOD" );
 	if ( bLoaded )
 	{
@@ -343,7 +343,7 @@ public:
 		if ( !pOutput )
 			return;
 
-		CEventAction *pAction = new CEventAction( nullptr );
+		auto *pAction = new CEventAction( nullptr );
 		pAction->m_iTarget = AllocPooledString( szTarget );
 		pAction->m_iTargetInput = AllocPooledString( szTargetInput );
 		pAction->m_iParameter = AllocPooledString( szParameter );
@@ -633,7 +633,7 @@ public:
 
 		if ( pEntity->IsPlayer() )
 		{
-			CBasePlayer *pPlayer = assert_cast< CBasePlayer * >( pEntity );
+			auto *pPlayer = assert_cast< CBasePlayer * >( pEntity );
 			if ( pPlayer->IsHLTV() )
 				return false;
 		}
@@ -872,7 +872,7 @@ HSCRIPT CScriptKeyValues::ScriptFindKey( const char *pszName )
 	if ( pKeyValues == nullptr )
 		return nullptr;
 
-	CScriptKeyValues *pScriptKey = new CScriptKeyValues( pKeyValues );
+	auto *pScriptKey = new CScriptKeyValues( pKeyValues );
 
 	// UNDONE: who calls ReleaseInstance on this??
 	HSCRIPT hScriptInstance = g_pScriptVM->RegisterInstance( pScriptKey );
@@ -885,7 +885,7 @@ HSCRIPT CScriptKeyValues::ScriptGetFirstSubKey( void )
 	if ( pKeyValues == nullptr )
 		return nullptr;
 
-	CScriptKeyValues *pScriptKey = new CScriptKeyValues( pKeyValues );
+	auto *pScriptKey = new CScriptKeyValues( pKeyValues );
 
 	// UNDONE: who calls ReleaseInstance on this??
 	HSCRIPT hScriptInstance = g_pScriptVM->RegisterInstance( pScriptKey );
@@ -898,7 +898,7 @@ HSCRIPT CScriptKeyValues::ScriptGetNextKey( void )
 	if ( pKeyValues == nullptr )
 		return nullptr;
 
-	CScriptKeyValues *pScriptKey = new CScriptKeyValues( pKeyValues );
+	auto *pScriptKey = new CScriptKeyValues( pKeyValues );
 
 	// UNDONE: who calls ReleaseInstance on this??
 	HSCRIPT hScriptInstance = g_pScriptVM->RegisterInstance( pScriptKey );
@@ -1267,7 +1267,7 @@ static bool Script_SpawnEntityGroupFromTable( HSCRIPT groupSpawnTables )
 	ScriptVariant_t vKey, vValue, vClassname, vSpawnTable;
 	int nEntities = g_pScriptVM->GetNumTableEntries( groupSpawnTables );
 
-	HierarchicalSpawn_t *pSpawnList = (HierarchicalSpawn_t*)stackalloc( nEntities * sizeof(HierarchicalSpawn_t) );
+	auto *pSpawnList = (HierarchicalSpawn_t*)stackalloc( nEntities * sizeof(HierarchicalSpawn_t) );
 
 	int numEnts = 0;
 	for ( int i = 0; i < nEntities; ++i )
@@ -1497,7 +1497,7 @@ static void Script_PickupObject( HSCRIPT hPlayer, HSCRIPT hEnt)
 {
 	CBaseEntity *pEnt  = ToEnt( hEnt );
 	CBaseEntity *pBaseP = ToEnt( hPlayer );
-	CBasePlayer *pPlayer = dynamic_cast< CBasePlayer* >(pBaseP);
+	auto *pPlayer = dynamic_cast< CBasePlayer* >(pBaseP);
 	if (pPlayer)
 		pPlayer->PickupObject( pEnt, false );
 }
@@ -1861,7 +1861,7 @@ static void Script_ClientPrint( HSCRIPT hPlayer, int iDest, const char *pText )
 	CBaseEntity *pBaseEntity = ToEnt( hPlayer );
 	if ( pBaseEntity )
 	{
-		CBasePlayer *pPlayer = dynamic_cast<CBasePlayer*>( pBaseEntity );
+		auto *pPlayer = dynamic_cast<CBasePlayer*>( pBaseEntity );
 		if ( pPlayer )
 		{
 			ClientPrint( pPlayer, iDest, pText );
@@ -1908,7 +1908,7 @@ static void Script_SetFakeClientConVarValue( HSCRIPT fakeclient, const char *cva
 	CBaseEntity *pBaseEntity = ToEnt( fakeclient );
 	if ( pBaseEntity )
 	{
-		CBasePlayer *pPlayer = dynamic_cast<CBasePlayer*>( pBaseEntity );
+		auto *pPlayer = dynamic_cast<CBasePlayer*>( pBaseEntity );
 		if ( !pPlayer )
 			return;
 
@@ -2064,7 +2064,7 @@ static void Script_FadeClientVolume( HSCRIPT hPlayer, float fadePercent, float f
 	CBaseEntity *pBaseEntity = ToEnt( hPlayer );
 	if ( pBaseEntity )
 	{
-		CBasePlayer *pPlayer = dynamic_cast<CBasePlayer*>( pBaseEntity );
+		auto *pPlayer = dynamic_cast<CBasePlayer*>( pBaseEntity );
 		if ( pPlayer )
 		{
 			engine->FadeClientVolume( pPlayer->edict(), fadePercent, fadeOutSeconds, holdTime, fadeInSeconds );
@@ -2122,7 +2122,7 @@ HSCRIPT CreateProp( const char *pszEntityName, const Vector &vOrigin, const char
 	if ( !pszEntityName || !*pszEntityName )
 		return nullptr;
 
-	CBaseAnimating *pBaseEntity = (CBaseAnimating *)CreateEntityByName( pszEntityName );
+	auto *pBaseEntity = (CBaseAnimating *)CreateEntityByName( pszEntityName );
 	pBaseEntity->SetAbsOrigin( vOrigin );
 	if ( pszModelName )
 		pBaseEntity->SetModel( pszModelName );
@@ -3864,7 +3864,7 @@ ISaveRestoreBlockHandler *GetVScriptSaveRestoreBlockHandler()
 
 bool CBaseEntityScriptInstanceHelper::ToString( void *p, char *pBuf, int bufSize )	
 {
-	CBaseEntity *pEntity = (CBaseEntity *)p;
+	auto *pEntity = (CBaseEntity *)p;
 	if ( pEntity->GetEntityName() != NULL_STRING )
 	{
 		V_snprintf( pBuf, bufSize, "([%d] %s: %s)", pEntity->entindex(), STRING(pEntity->m_iClassname), STRING( pEntity->GetEntityName() ) );
@@ -3894,7 +3894,7 @@ CBaseEntityScriptInstanceHelper g_BaseEntityScriptInstanceHelper;
 #ifdef TF_DLL
 bool CNavAreaScriptInstanceHelper::ToString( void *p, char *pBuf, int bufSize )	
 {
-	CTFNavArea *pArea = (CTFNavArea *)p;
+	auto *pArea = (CTFNavArea *)p;
 	V_snprintf( pBuf, bufSize, "([%u] Area)", pArea->GetID() );
 	return true;
 }
@@ -3903,7 +3903,7 @@ CNavAreaScriptInstanceHelper g_NavAreaScriptInstanceHelper;
 
 bool INextBotComponentScriptInstanceHelper::ToString( void *p, char *pBuf, int bufSize )	
 {
-	INextBotComponent *pNextBotComponent = (INextBotComponent *)p;
+	auto *pNextBotComponent = (INextBotComponent *)p;
 	if ( pNextBotComponent && pNextBotComponent->GetBot() )
 		V_snprintf( pBuf, bufSize, "([%d] NextBotComponent)", pNextBotComponent->GetBot()->GetBotId() );
 	else

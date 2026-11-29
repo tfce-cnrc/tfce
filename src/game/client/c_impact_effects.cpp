@@ -124,7 +124,7 @@ void GetColorForSurface( trace_t *trace, Vector *color )
 
 		ICollideable *pCollide = pEnt->GetCollideable();
 		int modelIndex = pCollide->GetCollisionModelIndex();
-		model_t* pModel = const_cast<model_t*>(modelinfo->GetModel( modelIndex ));
+		auto* pModel = const_cast<model_t*>(modelinfo->GetModel( modelIndex ));
 
 		// Ask the model info about what we need to know
 		modelinfo->GetModelMaterialColorAndLighting( pModel, pCollide->GetCollisionOrigin(),
@@ -661,7 +661,7 @@ void FX_BugBlood( Vector &pos, Vector &dir, Vector &vWorldMins, Vector &vWorldMa
 	int i;
 	for ( i = 0; i < NUM_BUG_BLOOD; i++ )
 	{
-		SimpleParticle *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[0], pos );
+		auto *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[0], pos );
 			
 		if ( sParticle == nullptr )
 			return;
@@ -687,7 +687,7 @@ void FX_BugBlood( Vector &pos, Vector &dir, Vector &vWorldMins, Vector &vWorldMa
 
 	for ( i = 0; i < NUM_BUG_BLOOD2; i++ )
 	{
-		SimpleParticle *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[1], pos );
+		auto *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[1], pos );
 			
 		if ( sParticle == nullptr )
 		{
@@ -720,7 +720,7 @@ void FX_BugBlood( Vector &pos, Vector &dir, Vector &vWorldMins, Vector &vWorldMa
 		offset.Random( -2, 2 );
 		offset += pos;
 
-		SimpleParticle *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[1], offset );
+		auto *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[1], offset );
 			
 		if ( sParticle == nullptr )
 		{
@@ -773,7 +773,7 @@ void FX_Blood( Vector &pos, Vector &dir, float r, float g, float b, float a )
 	int i;
 	for ( i = 0; i < 2; i++ )
 	{
-		SimpleParticle *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[0], pos );
+		auto *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[0], pos );
 			
 		if ( sParticle == nullptr )
 		{
@@ -801,7 +801,7 @@ void FX_Blood( Vector &pos, Vector &dir, float r, float g, float b, float a )
 
 	for ( i = 0; i < 2; i++ )
 	{
-		SimpleParticle *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[1], pos );
+		auto *sParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_BloodPuff[1], pos );
 			
 		if ( sParticle == nullptr )
 		{

@@ -1672,7 +1672,7 @@ void CHLClient::LevelShutdown( void )
 //-----------------------------------------------------------------------------
 void CHLClient::SetCrosshairAngle( const QAngle& angle )
 {
-	CHudCrosshair *pCrosshair = GET_HUDELEMENT( CHudCrosshair );
+	auto *pCrosshair = GET_HUDELEMENT( CHudCrosshair );
 	if ( pCrosshair )
 	{
 		pCrosshair->SetCrosshairAngle( angle );
@@ -2324,7 +2324,7 @@ void CHLClient::EmitSentenceCloseCaption( char const *tokenstream )
 	if ( !closecaption.GetBool() )
 		return;
 
-	CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+	auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 	if ( hudCloseCaption )
 	{
 		hudCloseCaption->ProcessSentenceCaptionStream( tokenstream );
@@ -2339,7 +2339,7 @@ void CHLClient::EmitCloseCaption( char const *captionname, float duration )
 	if ( !closecaption.GetBool() )
 		return;
 
-	CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+	auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 	if ( hudCloseCaption )
 	{
 		hudCloseCaption->ProcessCaption( captionname, duration );
@@ -2525,7 +2525,7 @@ bool CHLClient::BHaveChatSuspensionInCurrentMatch()
 void CHLClient::DisplayVoiceUnavailableMessage()
 {
 #if defined( TF_CLIENT_DLL )
-	CBaseHudChat *pHUDChat = ( CBaseHudChat * ) GET_HUDELEMENT( CHudChat );
+	auto *pHUDChat = ( CBaseHudChat * ) GET_HUDELEMENT( CHudChat );
 	if ( pHUDChat )
 	{
 		char szLocalized[100];

@@ -492,7 +492,7 @@ bool CTFGameMovement::ChargeMove()
 		if ( pTFWeapon->GetWeaponID() != TF_WEAPON_MEDIGUN )
 			return false;
 
-		CWeaponMedigun *pMedigun = static_cast< CWeaponMedigun* >( pTFWeapon );
+		auto *pMedigun = static_cast< CWeaponMedigun* >( pTFWeapon );
 		if ( !pMedigun || pMedigun->GetMedigunType() != MEDIGUN_QUICKFIX )
 			return false;
 
@@ -2196,7 +2196,7 @@ BaseClass( passentity, collisionGroup )
 
 bool CTraceFilterObject::ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
 {
-	CBaseEntity *pMe = const_cast< CBaseEntity * >( EntityFromEntityHandle( GetPassEntity() ) );
+	auto *pMe = const_cast< CBaseEntity * >( EntityFromEntityHandle( GetPassEntity() ) );
 	CBaseEntity *pEntity = EntityFromEntityHandle( pHandleEntity );
 
 	if ( pEntity )
@@ -2204,7 +2204,7 @@ bool CTraceFilterObject::ShouldHitEntity( IHandleEntity *pHandleEntity, int cont
 	
 		if ( pEntity->IsBaseObject() )
 		{
-			CBaseObject *pObject = assert_cast<CBaseObject *>( pEntity );
+			auto *pObject = assert_cast<CBaseObject *>( pEntity );
 			if ( pObject && pObject->GetOwner() == pMe )
 			{
 #ifdef GAME_DLL

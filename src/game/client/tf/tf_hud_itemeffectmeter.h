@@ -75,7 +75,7 @@ public:
 	{ 
 		if ( m_pPlayer && m_pPlayer->IsPlayerClass( TF_CLASS_SPY ) )
 		{
-			CTFWeaponInvis *pWpn = (CTFWeaponInvis *) m_pPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
+			auto *pWpn = (CTFWeaponInvis *) m_pPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
 			if ( pWpn && pWpn->HasFeignDeath() )
 				return true;
 		}

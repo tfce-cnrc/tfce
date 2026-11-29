@@ -58,7 +58,7 @@ public:
 #endif
 		};
 		
-		UTLVECTOR *pUtlVector = (UTLVECTOR *)fieldInfo.pField;
+		auto *pUtlVector = (UTLVECTOR *)fieldInfo.pField;
 		int nElems = pUtlVector->Count();
 		
 		pSave->WriteInt( &nElems, 1 );
@@ -111,7 +111,7 @@ public:
 #endif
 		};
 		
-		UTLVECTOR *pUtlVector = (UTLVECTOR *)fieldInfo.pField;
+		auto *pUtlVector = (UTLVECTOR *)fieldInfo.pField;
 
 		int nElems = pRestore->ReadInt();
 		
@@ -136,13 +136,13 @@ public:
 	
 	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		UTLVECTOR *pUtlVector = (UTLVECTOR *)fieldInfo.pField;
+		auto *pUtlVector = (UTLVECTOR *)fieldInfo.pField;
 		pUtlVector->SetCount( 0 );
 	}
 
 	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		UTLVECTOR *pUtlVector = (UTLVECTOR *)fieldInfo.pField;
+		auto *pUtlVector = (UTLVECTOR *)fieldInfo.pField;
 		return ( pUtlVector->Count() == 0 );
 	}
 	

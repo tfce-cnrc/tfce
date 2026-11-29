@@ -81,7 +81,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildTeleportEntrance::Update( CTFBot *me, 
 	CTFWeaponBase *myGun = me->GetActiveTFWeapon();
 	if ( myGun )
 	{
-		CTFWeaponBuilder *builder = dynamic_cast< CTFWeaponBuilder * >( myGun );
+		auto *builder = dynamic_cast< CTFWeaponBuilder * >( myGun );
 		if ( builder )
 		{
 			// don't build on slopes - causes player blockages

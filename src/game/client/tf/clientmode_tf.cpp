@@ -636,7 +636,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 	if ( !eventname || !eventname[0] )
 		return;
 
-	CBaseHudChat *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+	auto *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 	if ( FStrEq( "player_changename", eventname ) )
 	{
 		return; // server sends a colorized text string for this
@@ -867,7 +867,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 				pLocalPlayer->EmitSound( "Halloween.HeadlessBossSpawn" );
 			}
 
-			CEconNotification *pNotification = new CEconNotification();
+			auto *pNotification = new CEconNotification();
 			pNotification->SetText( "#TF_Halloween_Boss_Appeared" );
 			pNotification->SetLifetime( 5.0f );
 			pNotification->SetSoundFilename( "vo/null.mp3" );
@@ -884,7 +884,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 				pLocalPlayer->EmitSound( "Halloween.HeadlessBossDeath" );
 			}
 
-			CEconNotification *pNotification = new CEconNotification();
+			auto *pNotification = new CEconNotification();
 			pNotification->SetText( "#TF_Halloween_Boss_Killed" );
 			pNotification->SetLifetime( 5.0f );
 			pNotification->SetSoundFilename( "vo/null.mp3" );
@@ -902,7 +902,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		KeyValuesAD keyValues( "eyeball_boss" );
 		keyValues->SetColor( "custom_color", colorEyeballBossText );
 
-		CEconNotification *pNotification = new CEconNotification();
+		auto *pNotification = new CEconNotification();
 
 		const int iLevel = event->GetInt( "level" );
 
@@ -969,7 +969,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		KeyValuesAD keyValues( "eyeball_boss" );
 		keyValues->SetColor( "custom_color", colorEyeballBossText );
 
-		CEconNotification *pNotification = new CEconNotification();
+		auto *pNotification = new CEconNotification();
 
 		const int iLevel = event->GetInt( "level" );
 
@@ -1075,7 +1075,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		KeyValuesAD keyValues( "eyeball_boss" );
 		keyValues->SetColor( "custom_color", colorEyeballBossText );
 
-		CEconNotification *pNotification = new CEconNotification();
+		auto *pNotification = new CEconNotification();
 
 		const int iLevel = event->GetInt( "level" );
 
@@ -1117,7 +1117,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		KeyValuesAD keyValues( "merasmus" );
 		keyValues->SetColor( "custom_color", colorMerasmusText );
 
-		CEconNotification *pNotification = new CEconNotification();
+		auto *pNotification = new CEconNotification();
 
 		const int iLevel = event->GetInt( "level" );
 
@@ -1153,7 +1153,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		KeyValuesAD keyValues( "merasmus" );
 		keyValues->SetColor( "custom_color", colorMerasmusText );
 
-		CEconNotification *pNotification = new CEconNotification();
+		auto *pNotification = new CEconNotification();
 
 		const int iLevel = event->GetInt( "level" );
 
@@ -1232,7 +1232,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		KeyValuesAD keyValues( "merasmus" );
 		keyValues->SetColor( "custom_color", colorMerasmusText );
 
-		CEconNotification *pNotification = new CEconNotification();
+		auto *pNotification = new CEconNotification();
 
 		const int iLevel = event->GetInt( "level" );
 
@@ -1758,7 +1758,7 @@ void ClientModeTFNormal::Update()
 			vgui::Panel* pPanel =  vgui::ipanel()->GetPanel( panelTop, "ClientDLL" );
 			if ( pPanel )
 			{
-				CConfirmDialog* pDialog = dynamic_cast<CConfirmDialog*>( pPanel );
+				auto* pDialog = dynamic_cast<CConfirmDialog*>( pPanel );
 				if ( pDialog )
 				{
 					GameActionSet_t actionset = pDialog->GetPreferredActionSet();
@@ -1833,7 +1833,7 @@ void ClientModeTFNormal::Update()
 
 			// Reset our sound mixed in case we were in a freeze cam when we
 			// disconnected, which would cause the snd_soundmixer to be left modified.
-			ConVar *pVar = ( ConVar * ) cvar->FindVar( "snd_soundmixer" );
+			auto *pVar = ( ConVar * ) cvar->FindVar( "snd_soundmixer" );
 			pVar->Revert();
 
 			m_lastServerConnectTime = 0;
@@ -2002,7 +2002,7 @@ bool ClientModeTFNormal::BuildRichPresenceStatusDirect( wchar_t *pwzOutStatus, s
 
 	// We don't support the {#TF_SomeToken} recursion steam does in our localize library, but we only use a few specific
 	// pieces of indirection
-	KeyValues *pKV = new KeyValues( "loc" );
+	auto *pKV = new KeyValues( "loc" );
 	KeyValuesAD kvAutoDestruct( pKV );
 
 	wchar_t *pwzStateToken = g_pVGuiLocalize->Find( CFmtStr( "#TF_RichPresence_State_%s", pszState ) );
@@ -2030,7 +2030,7 @@ bool ClientModeTFNormal::BuildRichPresenceStatusDirect( wchar_t *pwzOutStatus, s
 //----------------------------------------------------------------------------
 void ClientModeTFNormal::PrintTextToChat( const char *pText, KeyValues *pKeyValues )
 {
-	CBaseHudChat *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+	auto *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 	if ( pHUDChat )
 	{
 		wchar_t wszText[1024]=L"";
@@ -2043,7 +2043,7 @@ void ClientModeTFNormal::PrintTextToChat( const char *pText, KeyValues *pKeyValu
 
 void ClientModeTFNormal::PrintTextToChatPlayer( int iPlayerIndex, const char *pText, KeyValues *pKeyValues )
 {
-	CBaseHudChat *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+	auto *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 	if ( pHUDChat )
 	{
 		wchar_t wszText[1024]=L"";

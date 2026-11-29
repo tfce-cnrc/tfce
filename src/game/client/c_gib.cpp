@@ -32,7 +32,7 @@ C_Gib::~C_Gib( void )
 //-----------------------------------------------------------------------------
 C_Gib *C_Gib::CreateClientsideGib( const char *pszModelName, Vector vecOrigin, Vector vecForceDir, AngularImpulse vecAngularImp, float flLifetime )
 {
-	C_Gib *pGib = new C_Gib;
+	auto *pGib = new C_Gib;
 
 	if ( pGib == nullptr )
 		return nullptr;

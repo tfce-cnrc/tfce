@@ -17,7 +17,7 @@
 //-----------------------------------------------------------------------------
 CParticleAttractor *CParticleAttractor::Create( const Vector &center, const char *pDebugName )
 {
-	CParticleAttractor *pSystem = new CParticleAttractor( pDebugName );
+	auto *pSystem = new CParticleAttractor( pDebugName );
 
 	pSystem->SetAttractorOrigin( center );
 

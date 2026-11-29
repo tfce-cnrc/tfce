@@ -103,7 +103,7 @@ ConVar sv_allow_point_servercommand ( "sv_allow_point_servercommand",
 
 void ClientKill( edict_t *pEdict, const Vector &vecForce, bool bExplode = false )
 {
-	CBasePlayer *pPlayer = static_cast<CBasePlayer*>( GetContainingEntity( pEdict ) );
+	auto *pPlayer = static_cast<CBasePlayer*>( GetContainingEntity( pEdict ) );
 	pPlayer->CommitSuicide( vecForce, bExplode );
 }
 
@@ -602,7 +602,7 @@ void CPointClientCommand::InputCommand( inputdata_t& inputdata )
 	else
 	{
 		// In multiplayer, send it back to the activator
-		CBasePlayer *player = dynamic_cast< CBasePlayer * >( inputdata.pActivator );
+		auto *player = dynamic_cast< CBasePlayer * >( inputdata.pActivator );
 		if ( player )
 		{
 			pClient = player->edict();
@@ -1284,7 +1284,7 @@ static float GetHexFloat( const char *pStr )
 {
 	if ( ( pStr[0] == '0' ) && ( pStr[1] == 'x' ) )
 	{
-		uint32 f = (uint32)V_atoi64( pStr );
+		auto f = (uint32)V_atoi64( pStr );
 		return *reinterpret_cast< const float * >( &f );
 	}
 	
@@ -1439,7 +1439,7 @@ static int DescribeGroundList( CBaseEntity *ent )
 	Msg( "%i : %s (ground %i %s)\n", ent->entindex(), ent->GetClassname(), 
 		ent->GetGroundEntity() ? ent->GetGroundEntity()->entindex() : -1,
 		ent->GetGroundEntity() ? ent->GetGroundEntity()->GetClassname() : "NULL" );
-	groundlink_t *root = ( groundlink_t * )ent->GetDataObject( GROUNDLINK );
+	auto *root = ( groundlink_t * )ent->GetDataObject( GROUNDLINK );
 	if ( root )
 	{
 		groundlink_t *link = root->nextLink;

@@ -51,7 +51,7 @@ void CTFMerasmusTrickOrTreatProp::Event_Killed( const CTakeDamageInfo &info )
 
 	if ( TFGameRules()->GetActiveBoss() )
 	{
-		CMerasmus* pMerasmus = assert_cast< CMerasmus* >( TFGameRules()->GetActiveBoss() );
+		auto* pMerasmus = assert_cast< CMerasmus* >( TFGameRules()->GetActiveBoss() );
 		if ( pMerasmus )
 		{
 			if ( pMerasmus->IsNextKilledPropMerasmus() )
@@ -61,7 +61,7 @@ void CTFMerasmusTrickOrTreatProp::Event_Killed( const CTakeDamageInfo &info )
 
 				if ( info.GetAttacker() && info.GetAttacker()->IsPlayer() )
 				{
-					CTFPlayer* pTFPlayer = assert_cast< CTFPlayer* >( info.GetAttacker() );
+					auto* pTFPlayer = assert_cast< CTFPlayer* >( info.GetAttacker() );
 					if ( pTFPlayer )
 					{
 						pMerasmus->SetRevealer( pTFPlayer );
@@ -129,7 +129,7 @@ void CTFMerasmusTrickOrTreatProp::Touch( CBaseEntity *pOther )
 
 CTFMerasmusTrickOrTreatProp* CTFMerasmusTrickOrTreatProp::Create( const Vector& vPosition, const QAngle& qAngles )
 {
-	CTFMerasmusTrickOrTreatProp *pTrickOrTreatProp = static_cast<CTFMerasmusTrickOrTreatProp*>( CBaseEntity::Create( "tf_merasmus_trick_or_treat_prop", vPosition, qAngles, nullptr ) );
+	auto *pTrickOrTreatProp = static_cast<CTFMerasmusTrickOrTreatProp*>( CBaseEntity::Create( "tf_merasmus_trick_or_treat_prop", vPosition, qAngles, nullptr ) );
 
 	// must be on a team different from player(s) in order for some
 	// weapons to hit (ie: pipe bombs)

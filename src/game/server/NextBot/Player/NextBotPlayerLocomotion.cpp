@@ -454,7 +454,7 @@ void PlayerLocomotion::Approach( const Vector &pos, float goalWeight )
 		NDebugOverlay::Line( GetFeet(), pos, 255, 255, 0, true, 0.1f );
 	}
 
-	INextBotPlayerInput *playerButtons = dynamic_cast< INextBotPlayerInput * >( GetBot() );
+	auto *playerButtons = dynamic_cast< INextBotPlayerInput * >( GetBot() );
 
 	if ( !playerButtons )
 	{
@@ -666,7 +666,7 @@ void PlayerLocomotion::Jump( void )
 	m_isJumping = true;
 	m_jumpTimer.Start( 0.5f );
 
-	INextBotPlayerInput *playerButtons = dynamic_cast< INextBotPlayerInput * >( GetBot() );
+	auto *playerButtons = dynamic_cast< INextBotPlayerInput * >( GetBot() );
 	if ( playerButtons )
 	{
 		playerButtons->PressJumpButton();

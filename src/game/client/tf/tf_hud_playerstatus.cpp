@@ -497,7 +497,7 @@ void CTFHudPlayerClass::UpdateModelPanel()
 			nClass = pPlayer->GetPlayerClass()->GetClassIndex();
 			nTeam = pPlayer->GetTeamNumber();
 
-			CTFWeaponBase *pEnt = dynamic_cast< CTFWeaponBase* >( pPlayer->GetEntityForLoadoutSlot( nItemSlot ) );
+			auto *pEnt = dynamic_cast< CTFWeaponBase* >( pPlayer->GetEntityForLoadoutSlot( nItemSlot ) );
 			if ( pEnt )
 			{
 				pWeapon = pEnt->GetAttributeContainer()->GetItem();
@@ -515,7 +515,7 @@ void CTFHudPlayerClass::UpdateModelPanel()
 
 		for ( int wbl = pPlayer->GetNumWearables()-1; wbl >= 0; wbl-- )
 		{
-			C_TFWearable *pItem = dynamic_cast<C_TFWearable*>( pPlayer->GetWearable( wbl ) );
+			auto *pItem = dynamic_cast<C_TFWearable*>( pPlayer->GetWearable( wbl ) );
 			if ( !pItem )
 				continue;
 

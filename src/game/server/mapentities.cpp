@@ -314,8 +314,8 @@ void MapEntity_ParseAllEntities(const char *pMapData, IMapEntityFilter *pFilter,
 {
 	VPROF("MapEntity_ParseAllEntities");
 
-	HierarchicalSpawnMapData_t *pSpawnMapData = new HierarchicalSpawnMapData_t[NUM_ENT_ENTRIES];
-	HierarchicalSpawn_t *pSpawnList = new HierarchicalSpawn_t[NUM_ENT_ENTRIES];
+	auto *pSpawnMapData = new HierarchicalSpawnMapData_t[NUM_ENT_ENTRIES];
+	auto *pSpawnList = new HierarchicalSpawn_t[NUM_ENT_ENTRIES];
 
 	CUtlVector< CPointTemplate* > pPointTemplates;
 	int nEntities = 0;
@@ -382,7 +382,7 @@ void MapEntity_ParseAllEntities(const char *pMapData, IMapEntityFilter *pFilter,
 			continue;
 		}
 
-		CNodeEnt *pNode = dynamic_cast<CNodeEnt*>(pEntity);
+		auto *pNode = dynamic_cast<CNodeEnt*>(pEntity);
 		if ( pNode )
 		{
 			VPROF( "MapEntity_ParseAllEntities_SpawnTransients");
@@ -418,7 +418,7 @@ void MapEntity_ParseAllEntities(const char *pMapData, IMapEntityFilter *pFilter,
 		}
 
 		// Build a list of all point_template's so we can spawn them before everything else
-		CPointTemplate *pTemplate = dynamic_cast< CPointTemplate* >(pEntity);
+		auto *pTemplate = dynamic_cast< CPointTemplate* >(pEntity);
 		if ( pTemplate )
 		{
 			pPointTemplates.AddToTail( pTemplate );

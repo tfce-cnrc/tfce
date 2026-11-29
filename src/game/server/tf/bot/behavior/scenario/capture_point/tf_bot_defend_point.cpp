@@ -329,7 +329,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 
 		if ( !TFGameRules()->IsInKothMode() )
 		{

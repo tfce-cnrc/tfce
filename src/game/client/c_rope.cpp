@@ -34,7 +34,7 @@ void RecvProxy_RecomputeSprings( const CRecvProxyData *pData, void *pStruct, voi
 	// Have the regular proxy store the data.
 	RecvProxy_Int32ToInt32( pData, pStruct, pOut );
 
-	C_RopeKeyframe *pRope = (C_RopeKeyframe*)pStruct;
+	auto *pRope = (C_RopeKeyframe*)pStruct;
 	pRope->RecomputeSprings();
 }
 
@@ -419,7 +419,7 @@ void CRopeManager::DrawRenderCache_NonQueued( bool bShadowDepth, RopeRenderData_
 
 	if ( bShadowDepth && !m_pDepthWriteMaterial && g_pMaterialSystem )
 	{
-		KeyValues *pVMTKeyValues = new KeyValues( "DepthWrite" );
+		auto *pVMTKeyValues = new KeyValues( "DepthWrite" );
 		pVMTKeyValues->SetInt( "$no_fullbright", 1 );
 		pVMTKeyValues->SetInt( "$alphatest", 0 );
 		pVMTKeyValues->SetInt( "$nocull", 1 );
@@ -566,9 +566,9 @@ void CRopeManager::DrawRenderCache( bool bShadowDepth )
 
 		void *pMemory = m_QueuedModeMemory.Alloc( iMemoryNeeded );
 
-		CRopeManager::RopeRenderData_t *pRenderCachesStart = (CRopeManager::RopeRenderData_t *)pMemory;
-		C_RopeKeyframe::BuildRopeQueuedData_t *pBuildRopeQueuedDataStart = (C_RopeKeyframe::BuildRopeQueuedData_t *)(pRenderCachesStart + iRenderCacheCount);
-		Vector *pVectorDataStart = (Vector *)(pBuildRopeQueuedDataStart + iRopeCount);
+		auto *pRenderCachesStart = (CRopeManager::RopeRenderData_t *)pMemory;
+		auto *pBuildRopeQueuedDataStart = (C_RopeKeyframe::BuildRopeQueuedData_t *)(pRenderCachesStart + iRenderCacheCount);
+		auto *pVectorDataStart = (Vector *)(pBuildRopeQueuedDataStart + iRopeCount);
 		
 		//memcpy( pRenderCachesStart, m_aRenderCache.Base(), iRenderCacheCount * sizeof( CRopeManager::RopeRenderData_t ) );
 
@@ -578,7 +578,7 @@ void CRopeManager::DrawRenderCache( bool bShadowDepth )
 		m_RopeQueuedRenderCaches.AddToTail( cache );
 		
 		C_RopeKeyframe::BuildRopeQueuedData_t *pWriteRopeQueuedData = pBuildRopeQueuedDataStart;
-		Vector *pVectorWrite = (Vector *)pVectorDataStart;
+		auto *pVectorWrite = (Vector *)pVectorDataStart;
 
 		//Setup the rest of our data. This writes to two separate areas of memory at the same time. One area for the C_RopeKeyframe::BuildRopeQueuedData_t array, the other for mini-arrays of vector data
 		for( int i = 0; i != iRenderCacheCount; ++i )
@@ -1090,7 +1090,7 @@ C_RopeKeyframe* C_RopeKeyframe::Create(
 	int ropeFlags
 	)
 {
-	C_RopeKeyframe *pRope = new C_RopeKeyframe;
+	auto *pRope = new C_RopeKeyframe;
 
 	pRope->InitializeAsClientEntity( nullptr, RENDER_GROUP_OPAQUE_ENTITY );
 	
@@ -1929,7 +1929,7 @@ bool C_RopeKeyframe::CalculateEndPointAttachment( C_BaseEntity *pEnt, int iAttac
 
 	if ( m_RopeFlags & ROPE_PLAYER_WPN_ATTACH )
 	{
-		C_BasePlayer *pPlayer = dynamic_cast< C_BasePlayer* >( pEnt );
+		auto *pPlayer = dynamic_cast< C_BasePlayer* >( pEnt );
 		if ( pPlayer )
 		{
 			C_BaseAnimating *pModel = pPlayer->GetRenderedWeaponModel();

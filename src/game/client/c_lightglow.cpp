@@ -106,7 +106,7 @@ public:
 
 static void RecvProxy_HDRColorScale( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_LightGlow *pLightGlow = ( C_LightGlow * )pStruct;
+	auto *pLightGlow = ( C_LightGlow * )pStruct;
 
 	pLightGlow->m_Glow.m_flHDRColorScale = pData->m_Value.m_Float;
 }

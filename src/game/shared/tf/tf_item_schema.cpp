@@ -558,7 +558,7 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 		// add "all_class" if applicable
 		if ( CanBeUsedByAllClasses() )
 		{
-			KeyValues *pKVAllClassKey = new KeyValues( "all_class", "all_class", "1" );
+			auto *pKVAllClassKey = new KeyValues( "all_class", "all_class", "1" );
 			pClasses->AddSubKey( pKVAllClassKey );
 		}
 	}
@@ -892,7 +892,7 @@ const CUtlVector< uint32 >& CTFItemDefinition::GetValidPaintkits() const
 		auto& mapDefs = GetProtoScriptObjDefManager()->GetDefinitionMapForType( DEF_TYPE_PAINTKIT_DEFINITION );
 		FOR_EACH_MAP_FAST( mapDefs, i )
 		{
-			const CPaintKitDefinition* pDef = (const CPaintKitDefinition*)mapDefs[ i ];
+			const auto* pDef = (const CPaintKitDefinition*)mapDefs[ i ];
 			if ( pDef->CanApplyToItem( GetDefinitionIndex() ) )
 			{
 				m_vecValidPaintkitDefs.AddToTail( pDef->GetDefIndex() );

@@ -131,7 +131,7 @@ bool PointsCrossForceField( const Vector& vecStart, const Vector &vecEnd, int nT
 
 	for ( int i = 0; i < IFuncForceFieldAutoList::AutoList().Count(); ++i )
 	{
-		CFuncForceField *pEntity = static_cast< CFuncForceField* >( IFuncForceFieldAutoList::AutoList()[i] );
+		auto *pEntity = static_cast< CFuncForceField* >( IFuncForceFieldAutoList::AutoList()[i] );
 
 		if ( pEntity->m_iDisabled )
 			continue;

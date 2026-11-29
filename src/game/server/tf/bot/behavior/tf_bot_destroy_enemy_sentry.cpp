@@ -271,7 +271,7 @@ void CTFBotDestroyEnemySentry::ComputeSafeAttackSpot( CTFBot *me )
 
 	sentry->UpdateLastKnownArea();
 
-	CTFNavArea *sentryArea = (CTFNavArea *)sentry->GetLastKnownArea();
+	auto *sentryArea = (CTFNavArea *)sentry->GetLastKnownArea();
 	if ( sentryArea == nullptr )
 	{
 		return;
@@ -284,7 +284,7 @@ void CTFBotDestroyEnemySentry::ComputeSafeAttackSpot( CTFBot *me )
 	CUtlVector< CTFNavArea * > beyondSentryRangeVector;
 	for( i=0; i<collector.m_area.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)collector.m_area[i];
+		auto *area = (CTFNavArea *)collector.m_area[i];
 
 		Vector wayOut = ( area->GetCenter() - sentryArea->GetCenter() ) + area->GetCenter();
 
@@ -379,7 +379,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 
 		if ( m_isEscaping )
 		{
@@ -405,7 +405,7 @@ public:
 	// return true if 'adjArea' should be included in the ongoing search
 	bool ShouldSearch( CNavArea *baseAdjArea, CNavArea *baseCurrentArea, float travelDistanceSoFar ) override 
 	{
-		CTFNavArea *area = (CTFNavArea *)baseCurrentArea;
+		auto *area = (CTFNavArea *)baseCurrentArea;
 
 		if ( !m_isEscaping )
 		{
@@ -450,7 +450,7 @@ void CTFBotDestroyEnemySentry::ComputeCornerAttackSpot( CTFBot *me )
 	}
 	
 	sentry->UpdateLastKnownArea();
-	CTFNavArea *sentryArea = (CTFNavArea *)sentry->GetLastKnownArea();
+	auto *sentryArea = (CTFNavArea *)sentry->GetLastKnownArea();
 
 	if ( !sentryArea )
 	{
@@ -465,7 +465,7 @@ void CTFBotDestroyEnemySentry::ComputeCornerAttackSpot( CTFBot *me )
 	CTFNavArea::MakeNewTFMarker();
 	for( int i=0; i<sentryDanger.m_area.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)sentryDanger.m_area[i];
+		auto *area = (CTFNavArea *)sentryDanger.m_area[i];
 
 		Vector close;
 		area->GetClosestPointOnArea( sentry->GetAbsOrigin(), &close );

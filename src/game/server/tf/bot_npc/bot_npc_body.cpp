@@ -18,7 +18,7 @@ CBotNPCBody::CBotNPCBody( INextBot *bot ) : IBody( bot )
 //-------------------------------------------------------------------------------------------
 bool CBotNPCBody::StartActivity( Activity act, unsigned int flags )
 {
-	NextBotCombatCharacter *me = (NextBotCombatCharacter *)GetBot()->GetEntity();
+	auto *me = (NextBotCombatCharacter *)GetBot()->GetEntity();
 
 	int animSequence = ::SelectWeightedSequence( me->GetModelPtr(), act, me->GetSequence() );
 
@@ -40,7 +40,7 @@ bool CBotNPCBody::StartActivity( Activity act, unsigned int flags )
 //-------------------------------------------------------------------------------------------
 void CBotNPCBody::Update( void )
 {
-	NextBotCombatCharacter *me = (NextBotCombatCharacter *)GetBot()->GetEntity();
+	auto *me = (NextBotCombatCharacter *)GetBot()->GetEntity();
 
 	if ( m_moveXPoseParameter < 0 )
 	{

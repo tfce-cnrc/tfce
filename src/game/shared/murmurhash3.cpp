@@ -15,7 +15,7 @@
 
 uint32 MurmurHash3_32( const void * key, size_t len, uint32 seed, bool bCaselessStringVariant )
 {
-	const uint8 * data = (const uint8*)key;
+	const auto * data = (const uint8*)key;
 	const ptrdiff_t nblocks = len / 4;
 	uint32 uSourceBitwiseAndMask = 0xDFDFDFDF | ((uint32)bCaselessStringVariant - 1);
 
@@ -24,7 +24,7 @@ uint32 MurmurHash3_32( const void * key, size_t len, uint32 seed, bool bCaseless
 	//----------
 	// body
 
-	const uint32 * blocks = (const uint32 *)(data + nblocks*4);
+	const auto * blocks = (const uint32 *)(data + nblocks*4);
 
 	for(ptrdiff_t i = -nblocks; i; i++)
 	{
@@ -43,7 +43,7 @@ uint32 MurmurHash3_32( const void * key, size_t len, uint32 seed, bool bCaseless
 	//----------
 	// tail
 
-	const uint8 * tail = (const uint8*)(data + nblocks*4);
+	const auto * tail = (const uint8*)(data + nblocks*4);
 
 	uint32 k1 = 0;
 

@@ -227,7 +227,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 
 		// TODO: only use areas that are at/farther along than the payload
 
@@ -269,7 +269,7 @@ public:
 //
 Vector CTFBotPayloadGuard::FindVantagePoint( CTFBot *me, CBaseEntity *cart )
 {
-	CTFNavArea *cartArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( cart );
+	auto *cartArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( cart );
 
 	CCollectPayloadGuardVantagePoints collect( me, cart );
 	SearchSurroundingAreas( cartArea, collect, tf_bot_payload_guard_range.GetFloat() );

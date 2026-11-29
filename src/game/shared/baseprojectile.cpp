@@ -37,7 +37,7 @@ IMPLEMENT_AUTO_LIST( IBaseProjectileAutoList );
 CBaseEntity* GetAttackerEntity( CBaseProjectile* pProjectile )
 {
 	CBaseEntity *pAttacker = pProjectile->GetOriginalLauncher();
-	IScorer *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
+	auto *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
 	if ( pScorerInterface )
 	{
 		pAttacker = pScorerInterface->GetScorer();
@@ -79,7 +79,7 @@ CBaseProjectile::~CBaseProjectile()
 	{
 		item_definition_index_t ownerWeaponDefIndex = INVALID_ITEM_DEF_INDEX;
 
-		CBaseCombatWeapon *pWeapon = dynamic_cast< CBaseCombatWeapon * >( GetOriginalLauncher() );
+		auto *pWeapon = dynamic_cast< CBaseCombatWeapon * >( GetOriginalLauncher() );
 		if ( pWeapon )
 		{
 			ownerWeaponDefIndex = pWeapon->GetAttributeContainer()->GetItem()->GetItemDefIndex();
@@ -115,7 +115,7 @@ void CBaseProjectile::SetLauncher( CBaseEntity *pLauncher )
 
 #ifdef TF_DLL
 		// Weapons roll for crits before launching, so remember whether this projectile carries a random crit
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( pLauncher );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase* >( pLauncher );
 		m_bRandomCritical = pWeapon && pWeapon->IsCurrentAttackARandomCrit();
 #endif // TF_DLL
 	}
@@ -277,7 +277,7 @@ void CBaseProjectile::RecordEnemyPlayerHit( const CBaseEntity* pHitPlayer, bool 
 		if ( event )
 		{
 			item_definition_index_t ownerWeaponDefIndex = INVALID_ITEM_DEF_INDEX;
-			CBaseCombatWeapon *pWeapon = dynamic_cast<CBaseCombatWeapon *>(GetOriginalLauncher());
+			auto *pWeapon = dynamic_cast<CBaseCombatWeapon *>(GetOriginalLauncher());
 			if (pWeapon)
 			{
 				ownerWeaponDefIndex = pWeapon->GetAttributeContainer()->GetItem()->GetItemDefIndex();
