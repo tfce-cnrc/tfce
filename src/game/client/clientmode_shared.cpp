@@ -310,6 +310,37 @@ void ClientModeShared::ReloadScheme( bool flushLowLevel )
 	BuildGroup::ClearResFileCache();
 
 	m_pViewport->ReloadScheme( "resource/ClientScheme.res" );
+
+	// The main menu and the client's menu pages live under the GameUI panel,
+	// out of the viewport's reach
+	ReloadClientPanelsUnder( enginevgui->GetPanel( PANEL_GAMEUIDLL ) );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Re-applies the scheme and layout of the client's panels below
+//          vParent, whichever module owns the panels between
+//-----------------------------------------------------------------------------
+void ClientModeShared::ReloadClientPanelsUnder( vgui::VPANEL vParent )
+{
+	if ( !vParent )
+		return;
+
+	for ( int i = 0; i < vgui::ipanel()->GetChildCount( vParent ); i++ )
+	{
+		vgui::VPANEL vChild = vgui::ipanel()->GetChild( vParent, i );
+
+		// Panels of other modules can't be reached as a vgui::Panel here
+		vgui::Panel *pChild = vgui::ipanel()->GetPanel( vChild, GetControlsModuleName() );
+		if ( pChild )
+		{
+			// Reloads its children too
+			pChild->InvalidateLayout( true, true );
+		}
+		else
+		{
+			ReloadClientPanelsUnder( vChild );
+		}
+	}
 }
 
 

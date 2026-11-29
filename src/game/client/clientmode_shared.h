@@ -151,6 +151,8 @@ private:
 
 	void			ClearReplayMessageList();
 
+	static void		ReloadClientPanelsUnder( vgui::VPANEL vParent );
+
 #if defined( REPLAY_ENABLED )
 	float					m_flReplayStartRecordTime;
 	float					m_flReplayStopRecordTime;
