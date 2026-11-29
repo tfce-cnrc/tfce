@@ -501,7 +501,8 @@ void CTFItemDefinition::InternalInitialize()
 //-----------------------------------------------------------------------------
 bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors )
 {
-	CEconItemDefinition::BInitFromKV( pKVItem, pVecErrors );
+	// The rest relies on what our superclass sets up, so stop if it failed
+	SCHEMA_INIT_SUBSTEP( CEconItemDefinition::BInitFromKV( pKVItem, pVecErrors ) );
 
 	// Our superclass should initialize our raw definition, including any prefab work.
 	KeyValues *pKVInitValues = GetRawDefinition();
