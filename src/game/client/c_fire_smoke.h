@@ -21,7 +21,7 @@ class C_FireSprite : public C_Sprite
 	DECLARE_CLASS( C_FireSprite, C_Sprite );
 
 private:
-	virtual int DrawModel( int flags )
+	int DrawModel( int flags ) override
 	{
 		if ( m_bFadeFromAbove )
 		{
@@ -57,7 +57,7 @@ class C_FireFromAboveSprite : public C_Sprite
 {
 	DECLARE_CLASS( C_FireFromAboveSprite, C_Sprite );
 
-	virtual int DrawModel( int flags )
+	int DrawModel( int flags ) override
 	{
 		// The sprites become more visible the more you look down or up at them
 		Vector vToPos = GetLocalOrigin() - CurrentViewOrigin();
@@ -117,7 +117,7 @@ public:
 	~C_FireSmoke();
 
 	void	Start( void );
-	void	Simulate( void );
+	void	Simulate( void ) override;
 
 	void	StartClientOnly( void );
 	void	RemoveClientOnly( void );
@@ -134,8 +134,8 @@ protected:
 //C_BaseEntity
 public:
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual bool	ShouldDraw();
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	bool	ShouldDraw() override;
 
 	float GetScale( void ) const { return m_flScaleRegister;	}
 	
@@ -217,7 +217,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Purpose: Update the overlay
 	//-----------------------------------------------------------------------------
-	virtual bool Update( void )
+	bool Update( void ) override
 	{
 		if ( m_pOwner == NULL )
 			return false;
@@ -279,10 +279,10 @@ public:
 	C_EntityFlame( void );
 	~C_EntityFlame( void );
 
-	virtual void	Simulate( void );
-	virtual void	UpdateOnRemove( void );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	ClientThink( void );
+	void	Simulate( void ) override;
+	void	UpdateOnRemove( void ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	ClientThink( void ) override;
 
 	CNewParticleEffect *m_hEffect;
 	EHANDLE				m_hEntAttached;		// The entity that we are burning (attached to).

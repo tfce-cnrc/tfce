@@ -30,7 +30,7 @@ public:
 
 	CBaseObjectUpgrade();
 
-	virtual void	Spawn( void );
+	void	Spawn( void ) override;
 	virtual bool	IsAnUpgrade( void )			{ return true; }
 	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
 

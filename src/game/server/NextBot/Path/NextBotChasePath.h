@@ -41,7 +41,7 @@ public:
 
 	virtual float GetLifetime( void ) const;			// Return duration this path is valid. Path will become invalid at its earliest opportunity once this duration elapses. Zero = infinite lifetime
 
-	virtual void Invalidate( void );					// (EXTEND) cause the path to become invalid
+	void Invalidate( void ) override;					// (EXTEND) cause the path to become invalid
 
 private:
 	void RefreshPath( INextBot *bot, CBaseEntity *subject, const IPathCost &cost, Vector *pPredictedSubjectPos );
@@ -284,7 +284,7 @@ public:
 	}
 
 	//-------------------------------------------------------------------------------------------------------
-	virtual void Update( INextBot *me, CBaseEntity *victim, const IPathCost &pathCost, Vector *pPredictedSubjectPos = NULL )	// update path to chase target and move bot along path
+	void Update( INextBot *me, CBaseEntity *victim, const IPathCost &pathCost, Vector *pPredictedSubjectPos = NULL ) override	// update path to chase target and move bot along path
 	{
 		Assert( !pPredictedSubjectPos );
 		bool bComputedPredictedPosition;
@@ -343,7 +343,7 @@ public:
 	}
 
 	//-------------------------------------------------------------------------------------------------------
-	virtual bool IsRepathNeeded( INextBot *bot, CBaseEntity *subject ) const			// return true if situation has changed enough to warrant recomputing the current path
+	bool IsRepathNeeded( INextBot *bot, CBaseEntity *subject ) const override			// return true if situation has changed enough to warrant recomputing the current path
 	{
 		if ( ChasePath::IsRepathNeeded( bot, subject ) )
 		{
@@ -358,7 +358,7 @@ public:
 	 * Determine exactly where the path goes between the given two areas
 	 * on the path. Return this point in 'crossPos'.
 	 */
-	virtual void ComputeAreaCrossing( INextBot *bot, const CNavArea *from, const Vector &fromPos, const CNavArea *to, NavDirType dir, Vector *crossPos ) const
+	void ComputeAreaCrossing( INextBot *bot, const CNavArea *from, const Vector &fromPos, const CNavArea *to, NavDirType dir, Vector *crossPos ) const override
 	{
 		Vector center;
 		float halfWidth;

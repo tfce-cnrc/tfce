@@ -18,8 +18,8 @@ class CEnvSpark : public CPointEntity
 public:
 	CEnvSpark( void );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 	void	SparkThink( void );
 
 	void	StartSpark( void );

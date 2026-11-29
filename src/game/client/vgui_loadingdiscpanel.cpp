@@ -29,7 +29,7 @@ public:
 	CLoadingDiscPanel( vgui::VPANEL parent );
 	~CLoadingDiscPanel();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme )
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -53,7 +53,7 @@ public:
 		SetPos( ( w - wide ) / 2, ( h - tall ) / 2 );
 	}
 
-	virtual void PaintBackground()
+	void PaintBackground() override
 	{
 		SetBgColor( Color(0, 0, 0, 128) );
 		SetPaintBackgroundType( 2 );
@@ -123,13 +123,13 @@ public:
 		m_nPrevTimeRemaining = -1;
 	}
 
-	void Create( vgui::VPANEL parent )
+	void Create( vgui::VPANEL parent ) override
 	{
 		// don't create now, only when it's needed
 		m_hParent = parent;
 	}
 
-	void Destroy( void )
+	void Destroy( void ) override
 	{
 		if ( loadingDiscPanel )
 		{
@@ -148,7 +148,7 @@ public:
 		m_hParent = NULL;
 	}
 
-	void SetLoadingVisible( bool bVisible )
+	void SetLoadingVisible( bool bVisible ) override
 	{
 		// demand-create the dialog
 		if ( bVisible && !loadingDiscPanel )
@@ -163,7 +163,7 @@ public:
 	}
 
 
-	void SetPausedVisible( bool bVisible, float flExpireTime /*= -1.f */)
+	void SetPausedVisible( bool bVisible, float flExpireTime /*= -1.f */) override
 	{
 		if ( bVisible )
 		{

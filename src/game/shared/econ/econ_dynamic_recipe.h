@@ -31,7 +31,7 @@ public:
 	void SetTargetItem( const IEconItemInterface *pTargetItem );
 	void SetIgnoreCompleted( bool bIgnoreCompleted ) { m_bIgnoreCompleted = bIgnoreCompleted; }
 
-	virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef,
+	bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef,
 										  const CAttribute_DynamicRecipeComponent& value ) OVERRIDE;
 
 	const CUtlVector< const CEconItemAttributeDefinition* >& GetMatchingComponentInputs() const { return m_vecMatchingInputs; }

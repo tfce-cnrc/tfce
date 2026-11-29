@@ -43,8 +43,8 @@ public:
 	CReplayPreviewPanelBase( Panel *pParent, QueryableReplayItemHandle_t hItem, IReplayItemManager *pItemManager );
 	~CReplayPreviewPanelBase();
 	
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	ReplayHandle_t GetReplayHandle();
 
@@ -85,8 +85,8 @@ public:
 	CReplayPreviewPanelSlideshow( Panel *pParent, QueryableReplayItemHandle_t hItem, IReplayItemManager *pItemManager );
 
 private:
-	virtual void PerformLayout();
-	virtual void LayoutView( int &nWide, int &nTall, int &nCurY );
+	void PerformLayout() override;
+	void LayoutView( int &nWide, int &nTall, int &nCurY ) override;
 
 	CReplayScreenshotSlideshowPanel		*m_pScreenshotPanel;
 	CExLabel							*m_pNoScreenshotLabel;
@@ -106,8 +106,8 @@ public:
 	~CReplayPreviewPanelMovie();
 
 private:
-	virtual void OnTick();
-	virtual void LayoutView( int &nWide, int &nTall, int &nCurY );
+	void OnTick() override;
+	void LayoutView( int &nWide, int &nTall, int &nCurY ) override;
 
 	virtual IReplayMovie *GetReplayMovie();
 

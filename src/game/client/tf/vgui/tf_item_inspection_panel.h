@@ -30,10 +30,10 @@ public:
 
 	CTFItemInspectionPanel( Panel* pPanel, const char *pszName );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
-	virtual void PerformLayout() OVERRIDE;
-	virtual void OnCommand( const char *command ) OVERRIDE;
-	virtual void OnThink() OVERRIDE;
+	void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
+	void PerformLayout() OVERRIDE;
+	void OnCommand( const char *command ) OVERRIDE;
+	void OnThink() OVERRIDE;
 
 	void SetItemCopy( CEconItemView *pItem, bool bReset = true );
 	void SetOptions( bool bFixedItem, bool bFixedPaintkit, bool bConsumptionMode );

@@ -25,18 +25,18 @@ public:
 	C_TeamTrainWatcher();
 	~C_TeamTrainWatcher();
 
-	virtual void OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual void Spawn( void );
-	virtual void UpdateOnRemove( void );
+	void Spawn( void ) override;
+	void UpdateOnRemove( void ) override;
 
 	float GetTotalProgress( void ) { return m_flTotalProgress; }
 	int GetSpeedLevel( void ) { return m_iTrainSpeedLevel; }
 
 	// IClientThinkable overrides.
 public:
-	virtual	void ClientThink();
+	void ClientThink() override;
 
 #ifdef GLOWS_ENABLE
 private:

@@ -48,8 +48,8 @@ public:
 	CPhysicsSpring();
 	~CPhysicsSpring();
 
-	void	Spawn( void );
-	void	Activate( void );
+	void	Spawn( void ) override;
+	void	Activate( void ) override;
 
 	// Inputs
 	void InputSetSpringConstant( inputdata_t &inputdata );
@@ -57,11 +57,11 @@ public:
 	void InputSetSpringLength( inputdata_t &inputdata );
 
 	// Debug
-	int		DrawDebugTextOverlays(void);
-	void	DrawDebugGeometryOverlays(void);
+	int		DrawDebugTextOverlays(void) override;
+	void	DrawDebugGeometryOverlays(void) override;
 
 	void GetSpringObjectConnections( string_t nameStart, string_t nameEnd, IPhysicsObject **pStart, IPhysicsObject **pEnd );
-	void NotifySystemEvent( CBaseEntity *pNotify, notify_system_event_t eventType, const notify_system_event_params_t &params );
+	void NotifySystemEvent( CBaseEntity *pNotify, notify_system_event_t eventType, const notify_system_event_params_t &params ) override;
 	IPhysicsObject *GetStartObject() { return m_pSpring ? m_pSpring->GetStartObject() : NULL; }
 	IPhysicsObject *GetEndObject() { return m_pSpring ? m_pSpring->GetEndObject() : NULL; }
 
@@ -1236,7 +1236,7 @@ class CSimplePhysicsBrush : public CBaseEntity
 {
 	DECLARE_CLASS( CSimplePhysicsBrush, CBaseEntity );
 public:
-	void Spawn()
+	void Spawn() override
 	{
 		SetModel( STRING( GetModelName() ) );
 		SetMoveType( MOVETYPE_VPHYSICS );
@@ -1252,7 +1252,7 @@ class CSimplePhysicsProp : public CBaseProp
 	DECLARE_CLASS( CSimplePhysicsProp, CBaseProp );
 
 public:
-	void Spawn()
+	void Spawn() override
 	{
 		BaseClass::Spawn();
 		SetMoveType( MOVETYPE_VPHYSICS );
@@ -1260,7 +1260,7 @@ public:
 		m_takedamage = DAMAGE_EVENTS_ONLY;
 	}
 
-	int ObjectCaps()
+	int ObjectCaps() override
 	{ 
 		int caps = BaseClass::ObjectCaps() | FCAP_WCEDIT_POSITION;
 
@@ -1272,7 +1272,7 @@ public:
 		return caps;
 	}
 
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value )
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override
 	{
 		CBasePlayer *pPlayer = ToBasePlayer( pActivator );
 		if ( pPlayer )
@@ -1909,7 +1909,7 @@ class CInfoMassCenter : public CPointEntity
 {
 	DECLARE_CLASS( CInfoMassCenter, CPointEntity );
 public:
-	void Spawn( void )
+	void Spawn( void ) override
 	{
 		if ( m_target != NULL_STRING )
 		{
@@ -1931,7 +1931,7 @@ class CPointPush : public CPointEntity
 public:
 	DECLARE_CLASS( CPointPush, CPointEntity );
 
-	virtual void Activate( void );
+	void Activate( void ) override;
 	void PushThink( void );
 	
 	void	InputEnable( inputdata_t &inputdata );

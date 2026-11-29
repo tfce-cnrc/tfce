@@ -37,26 +37,26 @@ class CTFNavMesh : public CNavMesh
 public:
 	CTFNavMesh( void );
 
-	virtual CTFNavArea *CreateArea( void ) const;						// CNavArea factory
+	CTFNavArea *CreateArea( void ) const override;						// CNavArea factory
 
-	virtual void Update( void );										// invoked on each game frame
+	void Update( void ) override;										// invoked on each game frame
 
-	virtual unsigned int GetSubVersionNumber( void ) const;									// returns sub-version number of data format used by derived classes
-	virtual void SaveCustomData( CUtlBuffer &fileBuffer ) const;							// store custom mesh data for derived classes
-	virtual void LoadCustomData( CUtlBuffer &fileBuffer, unsigned int subVersion );			// load custom mesh data for derived classes
+	unsigned int GetSubVersionNumber( void ) const override;									// returns sub-version number of data format used by derived classes
+	void SaveCustomData( CUtlBuffer &fileBuffer ) const override;							// store custom mesh data for derived classes
+	void LoadCustomData( CUtlBuffer &fileBuffer, unsigned int subVersion ) override;			// load custom mesh data for derived classes
 
-	virtual void OnServerActivate( void );								// (EXTEND) invoked when server loads a new map
-	virtual void OnRoundRestart( void );								// invoked when a game round restarts
+	void OnServerActivate( void ) override;								// (EXTEND) invoked when server loads a new map
+	void OnRoundRestart( void ) override;								// invoked when a game round restarts
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	/**
 	 * Return true if nav mesh can be trusted for all climbing/jumping decisions because game environment is fairly simple.
 	 * Authoritative meshes mean path followers can skip CPU intesive realtime scanning of unpredictable geometry.
 	 */
-	virtual bool IsAuthoritative( void ) const { return true; }			// TF2 has nice clean environments
+	bool IsAuthoritative( void ) const override { return true; }			// TF2 has nice clean environments
 
-	virtual unsigned int GetGenerationTraceMask( void ) const;			// return the mask used by traces when generating the mesh
+	unsigned int GetGenerationTraceMask( void ) const override;			// return the mask used by traces when generating the mesh
 
 	void OnObjectChanged();
 	bool IsSentryGunHere( CTFNavArea *area ) const;						// return true if a Sentry Gun has been built in the given area
@@ -111,9 +111,9 @@ public:
 	virtual void OnDoorCreated( CBaseEntity *door );					// invoked when a door is created
 
 protected:
-	virtual void BeginCustomAnalysis( bool bIncremental );
-	virtual void PostCustomAnalysis( void );							// invoked when custom analysis step is complete
-	virtual void EndCustomAnalysis();
+	void BeginCustomAnalysis( bool bIncremental ) override;
+	void PostCustomAnalysis( void ) override;							// invoked when custom analysis step is complete
+	void EndCustomAnalysis() override;
 
 private:
 	void ComputeIncursionDistances( void );					// recompute travel distance from each team's spawn room for each nav area

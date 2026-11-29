@@ -17,12 +17,12 @@ public:
 
 	bool IsInitialized() const;
 	void CheckForData();
-	virtual void OnTick() OVERRIDE;
-	virtual void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
-	virtual void PerformLayout() OVERRIDE;
-	virtual void LoadControlSettings(const char *dialogResourceName, const char *pathID = NULL, KeyValues *pPreloadedKeyValues = NULL, KeyValues *pConditions = NULL) OVERRIDE;
+	void OnTick() OVERRIDE;
+	void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
+	void PerformLayout() OVERRIDE;
+	void LoadControlSettings(const char *dialogResourceName, const char *pathID = NULL, KeyValues *pPreloadedKeyValues = NULL, KeyValues *pConditions = NULL) OVERRIDE;
 protected:
-	virtual void OnChildSettingsApplied( KeyValues *pInResourceData, Panel *pChild ) OVERRIDE;
+	void OnChildSettingsApplied( KeyValues *pInResourceData, Panel *pChild ) OVERRIDE;
 
 private:
 	void PresentDataIfReady();

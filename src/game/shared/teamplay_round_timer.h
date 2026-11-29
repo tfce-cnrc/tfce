@@ -24,9 +24,9 @@ public:
 	CTeamRoundTimer();
 	virtual ~CTeamRoundTimer();
 
-	virtual void Spawn( void );
-	virtual void Precache( void );
-	virtual void Activate( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void Activate( void ) override;
 
 	// Returns seconds to display.
 	// When paused shows amount of time left once the timer is resumed
@@ -56,7 +56,7 @@ public:
 
 	void		 SetShowInHud( bool bShowInHUD ) { m_bShowInHUD = bShowInHUD; }
 
-	int UpdateTransmitState();
+	int UpdateTransmitState() override;
 
 	void InputEnable( inputdata_t &input );
 	void InputDisable( inputdata_t &input );
@@ -87,9 +87,9 @@ private:
 	void CalculateOutputMessages( void );
 
 #ifdef CLIENT_DLL
-	virtual void ClientThink();
-	void OnPreDataChanged( DataUpdateType_t updateType );
-	void OnDataChanged( DataUpdateType_t updateType );
+	void ClientThink() override;
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 	void SendTimeWarning( int nWarning );
 	const char *GetTimeWarningSound( int nWarning );
 

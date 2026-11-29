@@ -29,8 +29,8 @@ public:
 	CRotationSlider( vgui::Panel *pParent, const char *pName );
 	void SetControlledObject( C_BaseObject *pObject );
 
-	virtual void OnMousePressed( vgui::MouseCode code );
-	virtual void OnMouseReleased( vgui::MouseCode code );
+	void OnMousePressed( vgui::MouseCode code ) override;
+	void OnMouseReleased( vgui::MouseCode code ) override;
 	MESSAGE_FUNC_INT( OnSliderMoved, "SliderMoved", position );
 
 private:

@@ -114,8 +114,8 @@ public:
 	}
 
 private:
-	void Spawn();
-	void Activate();
+	void Spawn() override;
+	void Activate() override;
 
 	void EvaluationThink();
 
@@ -147,12 +147,12 @@ private:
 	bool EvalPlayerInVehicle( const EvalArgs_t &args );
 	bool EvalActorInVehicle( const EvalArgs_t &args );
 
-	void OnEntitySpawned( CBaseEntity *pEntity );
+	void OnEntitySpawned( CBaseEntity *pEntity ) override;
 
 	int AddNewElement( CBaseEntity *pActor );
 
 	bool ActorInList( CBaseEntity *pActor );
-	void UpdateOnRemove( void );
+	void UpdateOnRemove( void ) override;
 
 	// Input handlers
 	void InputEnable( inputdata_t &inputdata );
@@ -189,7 +189,7 @@ private:
 	static bool PlayerHasLineOfSight( CBaseEntity *pViewer, CBaseEntity *pViewed, bool fNot );
 	static bool ActorInPlayersPVS( CBaseEntity *pActor, bool bNot );
 
-	virtual void OnRestore( void );
+	void OnRestore( void ) override;
 
 	//---------------------------------
 	// General conditions info

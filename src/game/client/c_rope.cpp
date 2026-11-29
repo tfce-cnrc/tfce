@@ -227,17 +227,17 @@ public:
 	CRopeManager();
 	~CRopeManager();
 
-	void ResetRenderCache( void );
-	void AddToRenderCache( C_RopeKeyframe *pRope );
-	void DrawRenderCache( bool bShadowDepth );
-	void OnRenderStart( void )
+	void ResetRenderCache( void ) override;
+	void AddToRenderCache( C_RopeKeyframe *pRope ) override;
+	void DrawRenderCache( bool bShadowDepth ) override;
+	void OnRenderStart( void ) override
 	{
 		m_QueuedModeMemory.SwitchStack();
 	}
 
-	void SetHolidayLightMode( bool bHoliday ) { m_bDrawHolidayLights = bHoliday; }
-	bool IsHolidayLightMode( void );
-	int GetHolidayLightStyle( void );
+	void SetHolidayLightMode( bool bHoliday ) override { m_bDrawHolidayLights = bHoliday; }
+	bool IsHolidayLightMode( void ) override;
+	int GetHolidayLightStyle( void ) override;
 	
 private:
 	struct RopeRenderData_t;

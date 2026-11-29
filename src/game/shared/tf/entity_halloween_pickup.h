@@ -62,23 +62,23 @@ public:
 	CHalloweenPickup();
 	~CHalloweenPickup();
 
-	virtual void	Precache( void ) OVERRIDE;
+	void	Precache( void ) OVERRIDE;
 
 #ifdef GAME_DLL
-	virtual int		UpdateTransmitState() OVERRIDE;
-	virtual int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
-	virtual bool	ValidTouch( CBasePlayer *pPlayer ) OVERRIDE;
-	virtual bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
-	virtual CBaseEntity* Respawn( void );
+	int		UpdateTransmitState() OVERRIDE;
+	int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
+	bool	ValidTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	CBaseEntity* Respawn( void ) override;
 
-	virtual const char *GetDefaultPowerupModel( void ) OVERRIDE
+	const char *GetDefaultPowerupModel( void ) OVERRIDE
 	{ 
 		return TF_HALLOWEEN_PICKUP_MODEL;
 	}
 
-	virtual float	GetRespawnDelay( void ) OVERRIDE;
+	float	GetRespawnDelay( void ) OVERRIDE;
 
-	virtual bool	ItemCanBeTouchedByPlayer( CBasePlayer *pPlayer );
+	bool	ItemCanBeTouchedByPlayer( CBasePlayer *pPlayer ) override;
 #endif // GAME_DLL
 
 private:
@@ -103,18 +103,18 @@ public:
 	CBonusDuckPickup();
 	~CBonusDuckPickup();
 
-	virtual void	Precache( void ) OVERRIDE;
+	void	Precache( void ) OVERRIDE;
 #ifdef GAME_DLL
-	virtual const char *GetDefaultPowerupModel( void ) OVERRIDE
+	const char *GetDefaultPowerupModel( void ) OVERRIDE
 	{
 		return TF_DUCK_PICKUP_MODEL;
 	}
 
-	virtual float	GetLifeTime() { if ( m_flLifeTime == 0) { m_flLifeTime = RandomFloat( 17.0f, 20.0f ); } return m_flLifeTime; }
+	float	GetLifeTime() override { if ( m_flLifeTime == 0) { m_flLifeTime = RandomFloat( 17.0f, 20.0f ); } return m_flLifeTime; }
 
-	virtual bool	ValidTouch( CBasePlayer *pPlayer ) OVERRIDE;
-	void			Spawn( void );
-	virtual bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	bool	ValidTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	void			Spawn( void ) override;
+	bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
 
 	void			DropSingleInstance( Vector &vecLaunchVel, CBaseCombatCharacter *pThrower, float flThrowerTouchDelay, float flResetTime = 0.1f );
 	void			NotifyFadeOut( void );
@@ -136,7 +136,7 @@ public:
 	void	SetSpecial( void ){ m_bSpecial = true; }
 	void	SetDuckFlag( int iFlag ) { m_iFlags |= iFlag; }
 #else
-	virtual void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 #endif // GAME_DLL
 
 private:
@@ -191,27 +191,27 @@ public:
 	CHalloweenGiftPickup();
 	//~CHalloweenGiftPickup();
 
-	virtual void	Precache( void ) OVERRIDE;
-	void			Spawn( void );
+	void	Precache( void ) OVERRIDE;
+	void			Spawn( void ) override;
 
 #ifdef GAME_DLL
 	void			SetTargetPlayer( CTFPlayer *pTarget );		// Must be called before spawn
 	void			DespawnGift();
 	void			RemoveGift();
 
-	virtual const char *GetDefaultPowerupModel( void ) OVERRIDE
+	const char *GetDefaultPowerupModel( void ) OVERRIDE
 	{
 		return TF_GIFT_MODEL;
 	}
 
 	//virtual float	GetLifeTime() { if ( m_flLifeTime == 0 ) { m_flLifeTime = RandomFloat( 17.0f, 20.0f ); } return m_flLifeTime; }
-	virtual bool	ValidTouch( CBasePlayer *pPlayer ) OVERRIDE;
-	virtual bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	bool	ValidTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	bool	MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
 #endif
 
 #ifdef CLIENT_DLL
-	virtual bool	ShouldDraw();
-	virtual void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	bool	ShouldDraw() override;
+	void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 
 	CTFPlayer *m_pPreviousTargetPlayer;
 #endif

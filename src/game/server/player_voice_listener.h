@@ -19,8 +19,8 @@ public:
 	CPlayerVoiceListener( void );
 
 	// Auto-game cleanup
-	virtual void LevelInitPreEntity( void );
-	virtual void LevelShutdownPreEntity( void );
+	void LevelInitPreEntity( void ) override;
+	void LevelShutdownPreEntity( void ) override;
 
 	bool IsPlayerSpeaking( int nPlayerIndex );
 	bool IsPlayerSpeaking( CBasePlayer *pPlayer );

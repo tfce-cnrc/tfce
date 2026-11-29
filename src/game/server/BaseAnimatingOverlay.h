@@ -139,11 +139,11 @@ private:
 
 public:
 	
-	virtual void	OnRestore();
+	void	OnRestore() override;
 
-	virtual void	StudioFrameAdvance();
-	virtual	void	DispatchAnimEvents ( CBaseAnimating *eventHandler );
-	virtual void	GetSkeleton( CStudioHdr *pStudioHdr, Vector pos[], Quaternion q[], int boneMask );
+	void	StudioFrameAdvance() override;
+	void	DispatchAnimEvents ( CBaseAnimating *eventHandler ) override;
+	void	GetSkeleton( CStudioHdr *pStudioHdr, Vector pos[], Quaternion q[], int boneMask ) override;
 
 	int		AddGestureSequence( int sequence, bool autokill = true );
 	int		AddGestureSequence( int sequence, float flDuration, bool autokill = true );

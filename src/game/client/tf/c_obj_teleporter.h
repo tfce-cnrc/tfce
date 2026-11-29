@@ -22,18 +22,18 @@ public:
 
 	C_ObjectTeleporter();
 
-	virtual void OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual void GetTargetIDDataString( OUT_Z_BYTECAP(iMaxLenInBytes) wchar_t *sDataString, int iMaxLenInBytes );
+	void GetTargetIDDataString( OUT_Z_BYTECAP(iMaxLenInBytes) wchar_t *sDataString, int iMaxLenInBytes ) override;
 
-	virtual void ClientThink( void );
+	void ClientThink( void ) override;
 
-	virtual void UpdateOnRemove();
+	void UpdateOnRemove() override;
 
-	virtual CStudioHdr *OnNewModel( void );
+	CStudioHdr *OnNewModel( void ) override;
 
-	virtual bool IsPlacementPosValid( void );
+	bool IsPlacementPosValid( void ) override;
 
 	float GetChargeTime( void );
 
@@ -52,17 +52,17 @@ public:
 	void StartBuildingEffects( void );
 	void StopBuildingEffects( void );
 
-	virtual void SetInvisibilityLevel( float flValue );
+	void SetInvisibilityLevel( float flValue ) override;
 	void UpdateTeleporterEffects( void );
 
-	virtual void UpdateDamageEffects( BuildingDamageLevel_t damageLevel );
+	void UpdateDamageEffects( BuildingDamageLevel_t damageLevel ) override;
 
-	virtual int		GetUpgradeLevel( void ) { return m_iUpgradeLevel; }
+	int		GetUpgradeLevel( void ) override { return m_iUpgradeLevel; }
 	int				GetUpgradeMetal( void ) { return m_iUpgradeMetal; }
 	//virtual int		GetUpgradeMetalRequired( void ) { return GetObjectInfo( GetType() )->m_UpgradeCost; }
-	virtual void	UpgradeLevelChanged( void );
+	void	UpgradeLevelChanged( void ) override;
 
-	virtual void	OnGoInactive( void ) OVERRIDE;
+	void	OnGoInactive( void ) OVERRIDE;
 
 private:
 	int m_iState;

@@ -130,26 +130,26 @@ class CBaseGameSystem : public IGameSystem
 {
 public:
 
-	virtual char const *Name() { return "unnamed"; }
+	char const *Name() override { return "unnamed"; }
 
 	// Init, shutdown
 	// return true on success. false to abort DLL init!
-	virtual bool Init() { return true; }
-	virtual void PostInit() {}
-	virtual void Shutdown() {}
+	bool Init() override { return true; }
+	void PostInit() override {}
+	void Shutdown() override {}
 
 	// Level init, shutdown
-	virtual void LevelInitPreEntity() {}
-	virtual void LevelInitPostEntity() {}
-	virtual void LevelShutdownPreClearSteamAPIContext() {}
-	virtual void LevelShutdownPreEntity() {}
-	virtual void LevelShutdownPostEntity() {}
+	void LevelInitPreEntity() override {}
+	void LevelInitPostEntity() override {}
+	void LevelShutdownPreClearSteamAPIContext() override {}
+	void LevelShutdownPreEntity() override {}
+	void LevelShutdownPostEntity() override {}
 
-	virtual void OnSave() {}
-	virtual void OnRestore() {}
-	virtual void SafeRemoveIfDesired() {}
+	void OnSave() override {}
+	void OnRestore() override {}
+	void SafeRemoveIfDesired() override {}
 
-	virtual bool	IsPerFrame() { return false; }
+	bool	IsPerFrame() override { return false; }
 private:
 
 	// Prevent anyone derived from CBaseGameSystem from implementing these, they need
@@ -177,42 +177,42 @@ private:
 class CBaseGameSystemPerFrame : public IGameSystemPerFrame
 {
 public:
-	virtual char const *Name() { return "unnamed"; }
+	char const *Name() override { return "unnamed"; }
 
 	// Init, shutdown
 	// return true on success. false to abort DLL init!
-	virtual bool Init() { return true; }
-	virtual void PostInit() {}
-	virtual void Shutdown() {}
+	bool Init() override { return true; }
+	void PostInit() override {}
+	void Shutdown() override {}
 
 	// Level init, shutdown
-	virtual void LevelInitPreEntity() {}
-	virtual void LevelInitPostEntity() {}
-	virtual void LevelShutdownPreClearSteamAPIContext() {}
-	virtual void LevelShutdownPreEntity() {}
-	virtual void LevelShutdownPostEntity() {}
+	void LevelInitPreEntity() override {}
+	void LevelInitPostEntity() override {}
+	void LevelShutdownPreClearSteamAPIContext() override {}
+	void LevelShutdownPreEntity() override {}
+	void LevelShutdownPostEntity() override {}
 
-	virtual void OnSave() {}
-	virtual void OnRestore() {}
-	virtual void SafeRemoveIfDesired() {}
+	void OnSave() override {}
+	void OnRestore() override {}
+	void SafeRemoveIfDesired() override {}
 
-	virtual bool	IsPerFrame() { return true; }
+	bool	IsPerFrame() override { return true; }
 
 #ifdef CLIENT_DLL
 	// Called before rendering
-	virtual void PreRender () { }
+	void PreRender () override { }
 
 	// Gets called each frame
-	virtual void Update( float frametime ) { }
+	void Update( float frametime ) override { }
 
 	// Called after rendering
-	virtual void PostRender () { }
+	void PostRender () override { }
 #else
 	// Called each frame before entities think
-	virtual void FrameUpdatePreEntityThink() { }
+	void FrameUpdatePreEntityThink() override { }
 	// called after entities think
-	virtual void FrameUpdatePostEntityThink() { }
-	virtual void PreClientUpdate() { }
+	void FrameUpdatePostEntityThink() override { }
+	void PreClientUpdate() override { }
 #endif
 };
 
@@ -224,7 +224,7 @@ public:
 	CAutoGameSystem( char const *name = NULL );	// hooks in at startup, no need to explicitly add
 	CAutoGameSystem		*m_pNext;
 
-	virtual char const *Name() { return m_pszName ? m_pszName : "unnamed"; }
+	char const *Name() override { return m_pszName ? m_pszName : "unnamed"; }
 
 private:
 	char const *m_pszName;
@@ -239,7 +239,7 @@ public:
 	CAutoGameSystemPerFrame( char const *name = NULL );
 	CAutoGameSystemPerFrame *m_pNext;
 
-	virtual char const *Name() { return m_pszName ? m_pszName : "unnamed"; }
+	char const *Name() override { return m_pszName ? m_pszName : "unnamed"; }
 	
 private:
 	char const *m_pszName;

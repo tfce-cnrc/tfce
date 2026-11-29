@@ -27,19 +27,19 @@ public:
 
 	C_BaseAnimatingOverlay();
 
-	virtual CStudioHdr *OnNewModel();
+	CStudioHdr *OnNewModel() override;
 
 	C_AnimationLayer* GetAnimOverlay( int i );
 	void SetNumAnimOverlays( int num );	// This makes sure there is space for this # of layers.
 	int GetNumAnimOverlays() const;
 
-	virtual void	GetRenderBounds( Vector& theMins, Vector& theMaxs );
+	void	GetRenderBounds( Vector& theMins, Vector& theMaxs ) override;
 
 	void			CheckForLayerChanges( CStudioHdr *hdr, float currentTime );
 
 	// model specific
-	virtual void	AccumulateLayers( IBoneSetup &boneSetup, Vector pos[], Quaternion q[], float currentTime );
-	virtual void DoAnimationEvents( CStudioHdr *pStudioHdr );
+	void	AccumulateLayers( IBoneSetup &boneSetup, Vector pos[], Quaternion q[], float currentTime ) override;
+	void DoAnimationEvents( CStudioHdr *pStudioHdr ) override;
 
 	enum
 	{

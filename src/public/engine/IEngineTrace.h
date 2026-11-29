@@ -54,7 +54,7 @@ public:
 class CTraceFilter : public ITraceFilter
 {
 public:
-	virtual TraceType_t	GetTraceType() const
+	TraceType_t	GetTraceType() const override
 	{
 		return TRACE_EVERYTHING;
 	}
@@ -63,7 +63,7 @@ public:
 class CTraceFilterEntitiesOnly : public ITraceFilter
 {
 public:
-	virtual TraceType_t	GetTraceType() const
+	TraceType_t	GetTraceType() const override
 	{
 		return TRACE_ENTITIES_ONLY;
 	}
@@ -76,11 +76,11 @@ public:
 class CTraceFilterWorldOnly : public ITraceFilter
 {
 public:
-	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		return false;
 	}
-	virtual TraceType_t	GetTraceType() const
+	TraceType_t	GetTraceType() const override
 	{
 		return TRACE_WORLD_ONLY;
 	}
@@ -89,11 +89,11 @@ public:
 class CTraceFilterWorldAndPropsOnly : public ITraceFilter
 {
 public:
-	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		return false;
 	}
-	virtual TraceType_t	GetTraceType() const
+	TraceType_t	GetTraceType() const override
 	{
 		return TRACE_EVERYTHING;
 	}
@@ -102,7 +102,7 @@ public:
 class CTraceFilterHitAll : public CTraceFilter
 {
 public:
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{ 
 		return true; 
 	}

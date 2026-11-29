@@ -73,7 +73,7 @@ public:
 	CTacticalMissionManager( void );
 	virtual ~CTacticalMissionManager() { }
 
-	virtual void FireGameEvent( IGameEvent *event );						// incoming event processing
+	void FireGameEvent( IGameEvent *event ) override;						// incoming event processing
 
 	virtual void OnServerActivate( void ) { }								// invoked when server loads a new map, after everything has been created/spawned
 	virtual void OnRoundRestart( void ) { } 								// invoked when a game round restarts

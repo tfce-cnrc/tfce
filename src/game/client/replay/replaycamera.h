@@ -28,7 +28,7 @@ public:
 	//
 	// IReplayCamera:
 	//
-	virtual void ClearOverrideView();
+	void ClearOverrideView() override;
 
 	void EnableInput( bool bEnable );
 
@@ -36,7 +36,7 @@ public:
 	void GetCachedView( Vector &origin, QAngle &angles, float &fov );
 
 	void CalcView(Vector& origin, QAngle& angles, float& fov);
-	void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void SetMode(int iMode);
 	void SetChaseCamParams( float flOffset, float flDistance, float flTheta, float flPhi  );

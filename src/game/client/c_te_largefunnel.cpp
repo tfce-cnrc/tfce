@@ -23,7 +23,7 @@ public:
 					C_TELargeFunnel( void );
 	virtual			~C_TELargeFunnel( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 
 public:

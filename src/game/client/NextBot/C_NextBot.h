@@ -40,10 +40,10 @@ public:
 	virtual ~C_NextBotCombatCharacter();
 
 public:	
-	virtual void Spawn( void );
-	virtual void UpdateClientSideAnimation( void );
-	virtual ShadowType_t ShadowCastType( void );
-	virtual bool IsNextBot() { return true; }
+	void Spawn( void ) override;
+	void UpdateClientSideAnimation( void ) override;
+	ShadowType_t ShadowCastType( void ) override;
+	bool IsNextBot() override { return true; }
 	void ForceShadowCastType( bool bForce, ShadowType_t forcedShadowType = SHADOWS_NONE ) { m_bForceShadowType = bForce; m_forcedShadowType = forcedShadowType; }
 	bool GetForcedShadowCastType( ShadowType_t* pForcedShadowType ) const;
 

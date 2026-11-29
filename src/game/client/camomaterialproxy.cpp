@@ -28,8 +28,8 @@ class CCamoTextureRegen : public ITextureRegenerator
 {
 public:
 	CCamoTextureRegen( CCamoMaterialProxy *pProxy ) : m_pProxy(pProxy) {} 
-	virtual void RegenerateTextureBits( ITexture *pTexture, IVTFTexture *pVTFTexture, Rect_t *pSubRect );
-	virtual void Release() {}
+	void RegenerateTextureBits( ITexture *pTexture, IVTFTexture *pVTFTexture, Rect_t *pSubRect ) override;
+	void Release() override {}
 
 private:
 	CCamoMaterialProxy *m_pProxy;
@@ -40,9 +40,9 @@ class CCamoMaterialProxy : public CEntityMaterialProxy
 public:
 	CCamoMaterialProxy();
 	virtual ~CCamoMaterialProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind(C_BaseEntity *pC_BaseEntity );
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind(C_BaseEntity *pC_BaseEntity ) override;
+	IMaterial *GetMaterial() override;
 
 	// Procedurally generates the camo texture...
 	void GenerateCamoTexture( ITexture* pTexture, IVTFTexture *pVTFTexture );

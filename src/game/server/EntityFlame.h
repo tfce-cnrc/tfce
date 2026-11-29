@@ -39,8 +39,8 @@ public:
 	int		GetNumHitboxFires( void );
 	float	GetHitboxFireScale( void );
 
-	virtual void Precache();
-	virtual void UpdateOnRemove();
+	void Precache() override;
+	void UpdateOnRemove() override;
 
 	void	SetSize( float size ) { m_flSize = size; }
 

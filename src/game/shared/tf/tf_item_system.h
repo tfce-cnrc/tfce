@@ -32,7 +32,7 @@ class CTFItemSystem : public CEconItemSystem
 {
 public:
 	// Select and return the base item definition index for a class's load-out slot 
-	virtual item_definition_index_t GenerateBaseItem( baseitemcriteria_t *pCriteria );
+	item_definition_index_t GenerateBaseItem( baseitemcriteria_t *pCriteria ) override;
 };
 
 CTFItemSystem *TFItemSystem( void );

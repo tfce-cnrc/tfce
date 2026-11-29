@@ -23,7 +23,7 @@ public:
 	~CRagdollExplosionEnumerator();
 
 	//Actual work code
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity );
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override;
 
 public:
 	//Data members

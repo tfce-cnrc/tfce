@@ -90,7 +90,7 @@ public:
 	CSpecButton(Panel *parent, const char *panelName): Button(parent, panelName, "") {}
 
 private:
-	void ApplySchemeSettings(vgui::IScheme *pScheme)
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override
 	{
 		Button::ApplySchemeSettings(pScheme);
 		SetFont(pScheme->GetFont("Marlett", IsProportional()) );

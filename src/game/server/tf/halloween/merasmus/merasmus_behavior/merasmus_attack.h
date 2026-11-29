@@ -11,13 +11,13 @@
 class CMerasmusAttack : public Action< CMerasmus >
 {
 public:
-	virtual ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction );
-	virtual ActionResult< CMerasmus >	Update( CMerasmus *me, float interval );
+	ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction ) override;
+	ActionResult< CMerasmus >	Update( CMerasmus *me, float interval ) override;
 
-	virtual EventDesiredResult< CMerasmus > OnStuck( CMerasmus *me );
-	virtual EventDesiredResult< CMerasmus > OnContact( CMerasmus *me, CBaseEntity *other, CGameTrace *result = NULL );
+	EventDesiredResult< CMerasmus > OnStuck( CMerasmus *me ) override;
+	EventDesiredResult< CMerasmus > OnContact( CMerasmus *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
 
-	virtual const char *GetName( void ) const	{ return "Attack"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Attack"; }		// return name of this action
 
 private:
 	PathFollower m_path;
@@ -49,11 +49,11 @@ private:
 class CMerasmusTaunt : public Action< CMerasmus >
 {
 public:
-	virtual ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction );
-	virtual ActionResult< CMerasmus >	Update( CMerasmus *me, float interval );
-	virtual void						OnEnd( CMerasmus *me, Action< CMerasmus > *nextAction );
+	ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction ) override;
+	ActionResult< CMerasmus >	Update( CMerasmus *me, float interval ) override;
+	void						OnEnd( CMerasmus *me, Action< CMerasmus > *nextAction ) override;
 
-	virtual const char *GetName( void ) const	{ return "Taunt"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Taunt"; }		// return name of this action
 
 private:
 	CountdownTimer m_timer;

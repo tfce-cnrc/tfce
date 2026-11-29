@@ -419,7 +419,7 @@ const char* CTFViewModel::ModifyEventParticles( const char* token )
 class CViewModelInvisProxy : public CBaseInvisMaterialProxy
 {
 public:
-	virtual void OnBind( C_BaseEntity *pC_BaseEntity );
+	void OnBind( C_BaseEntity *pC_BaseEntity ) override;
 };
 
 #define TF_VM_MIN_INVIS		0.22
@@ -512,7 +512,7 @@ EXPOSE_INTERFACE( CViewModelInvisProxy, IMaterialProxy, "vm_invis" IMATERIAL_PRO
 class CInvisProxy : public CBaseInvisMaterialProxy
 {
 public:
-	virtual void OnBind( C_BaseEntity *pC_BaseEntity ) OVERRIDE;
+	void OnBind( C_BaseEntity *pC_BaseEntity ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------

@@ -33,12 +33,12 @@ class CGenericNPC : public CAI_BaseNPC
 public:
 	DECLARE_CLASS( CGenericNPC, CAI_BaseNPC );
 
-	void	Spawn( void );
-	void	Precache( void );
-	float	MaxYawSpeed( void );
-	Class_T Classify ( void );
-	void	HandleAnimEvent( animevent_t *pEvent );
-	int		GetSoundInterests ( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	float	MaxYawSpeed( void ) override;
+	Class_T Classify ( void ) override;
+	void	HandleAnimEvent( animevent_t *pEvent ) override;
+	int		GetSoundInterests ( void ) override;
 
 	void	TempGunEffect( void );
 };
@@ -204,28 +204,28 @@ class CNPC_Furniture : public CAI_BaseActor
 	DECLARE_CLASS( CNPC_Furniture, CAI_BaseActor );
 	DECLARE_DATADESC();
 public:
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 	void	Die( void );
-	void	UpdateEfficiency( bool bInPVS )	{ SetEfficiency( ( GetSleepState() != AISS_AWAKE ) ? AIE_DORMANT : AIE_NORMAL ); SetMoveEfficiency( AIME_NORMAL ); }
-	Class_T	Classify ( void );
-	float	MaxYawSpeed( void ){ return 0; }
-	virtual int	ObjectCaps( void );
-	bool	CreateVPhysics( void );
-	void	NPCThink( void );
-	void	UpdateOnRemove( void );
-	int		SelectSchedule( void );
-	void	OnRestore( void );
-	int		OnTakeDamage( const CTakeDamageInfo &info )
+	void	UpdateEfficiency( bool bInPVS ) override	{ SetEfficiency( ( GetSleepState() != AISS_AWAKE ) ? AIE_DORMANT : AIE_NORMAL ); SetMoveEfficiency( AIME_NORMAL ); }
+	Class_T	Classify ( void ) override;
+	float	MaxYawSpeed( void ) override{ return 0; }
+	int	ObjectCaps( void ) override;
+	bool	CreateVPhysics( void ) override;
+	void	NPCThink( void ) override;
+	void	UpdateOnRemove( void ) override;
+	int		SelectSchedule( void ) override;
+	void	OnRestore( void ) override;
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override
 	{
 		if ( m_iHealth <= info.GetDamage() )
 			m_iHealth = info.GetDamage() + TOO_MUCH_HEALTH_TO_DIE;
 		return BaseClass::OnTakeDamage(info);
 	}
 
-	void DrawDebugGeometryOverlays(void);
+	void DrawDebugGeometryOverlays(void) override;
 
-	void SetPlayerAvoidState( void );
+	void SetPlayerAvoidState( void ) override;
 	void InputDisablePlayerCollision( inputdata_t &inputdata );
 	void InputEnablePlayerCollision( inputdata_t &inputdata );
 	void UpdateBoneFollowerState( void );

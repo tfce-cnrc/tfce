@@ -48,11 +48,11 @@ class CDecal : public CPointEntity
 public:
 	DECLARE_CLASS( CDecal, CPointEntity );
 
-	void	Spawn( void );
-	bool	KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn( void ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	// Need to apply static decals here to get them into the signon buffer for the server appropriately
-	virtual void Activate();
+	void Activate() override;
 
 	void	TriggerDecal( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 
@@ -149,7 +149,7 @@ void CDecal::StaticDecal( void )
 		{
 		}
 
-		virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+		bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 		{
 			static const char *ppszIgnoredClasses[] = 
 			{
@@ -245,11 +245,11 @@ class CProjectedDecal : public CPointEntity
 public:
 	DECLARE_CLASS( CProjectedDecal, CPointEntity );
 
-	void	Spawn( void );
-	bool	KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn( void ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	// Need to apply static decals here to get them into the signon buffer for the server appropriately
-	virtual void Activate();
+	void Activate() override;
 
 	void	TriggerDecal( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 

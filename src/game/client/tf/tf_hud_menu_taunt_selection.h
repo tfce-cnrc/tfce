@@ -28,19 +28,19 @@ class CHudMenuTauntSelection : public CHudElement, public EditablePanel
 public:
 	CHudMenuTauntSelection( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
 
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	FireGameEvent( IGameEvent *event ) override;
 
-	virtual void	SetVisible( bool state );
+	void	SetVisible( bool state ) override;
 
 	int	HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 
-	virtual int GetRenderGroupPriority( void ) { return 90; }
+	int GetRenderGroupPriority( void ) override { return 90; }
 	void SelectTaunt( int iTaunt );
 
-	virtual GameActionSet_t GetPreferredActionSet() { return IsActive() ? GAME_ACTION_SET_IN_GAME_HUD : GAME_ACTION_SET_NONE; }
+	GameActionSet_t GetPreferredActionSet() override { return IsActive() ? GAME_ACTION_SET_IN_GAME_HUD : GAME_ACTION_SET_NONE; }
 
 private:
 	void SetSelectedItem( int iSlot );

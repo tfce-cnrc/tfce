@@ -30,12 +30,12 @@ private:
 public:
 	CTFWaitingForPlayersPanel( const char *pElementName );
 
-	virtual void LevelInit();
-	virtual void Init();
-	virtual void FireGameEvent( IGameEvent * event );
-	virtual void ApplySchemeSettings( IScheme *pScheme );
+	void LevelInit() override;
+	void Init() override;
+	void FireGameEvent( IGameEvent * event ) override;
+	void ApplySchemeSettings( IScheme *pScheme ) override;
 
-	virtual bool ShouldDraw( void );
+	bool ShouldDraw( void ) override;
 
 private:
 	Label	*m_pWaitingForPlayersLabel;

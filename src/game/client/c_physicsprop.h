@@ -23,7 +23,7 @@ public:
 	C_PhysicsProp();
 	~C_PhysicsProp();
 
-	virtual bool OnInternalDrawModel( ClientModelRenderInfo_t *pInfo );
+	bool OnInternalDrawModel( ClientModelRenderInfo_t *pInfo ) override;
 
 protected:
 	// Networked vars.

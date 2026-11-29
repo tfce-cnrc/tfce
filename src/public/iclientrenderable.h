@@ -183,95 +183,95 @@ public:
 		m_hRenderHandle = INVALID_CLIENT_RENDER_HANDLE;
 	}
 
-	virtual const Vector &			GetRenderOrigin( void ) = 0;
-	virtual const QAngle &			GetRenderAngles( void ) = 0;
-	virtual const matrix3x4_t &		RenderableToWorldTransform() = 0;
-	virtual bool					ShouldDraw( void ) = 0;
-	virtual bool					IsTransparent( void ) = 0;
-	virtual bool					IsTwoPass( void ) { return false; }
-	virtual void					OnThreadedDrawSetup() {}
-	virtual bool					UsesPowerOfTwoFrameBufferTexture( void ) { return false; }
-	virtual bool					UsesFullFrameBufferTexture( void ) { return false; }
+	const Vector &			GetRenderOrigin( void ) override = 0;
+	const QAngle &			GetRenderAngles( void ) override = 0;
+	const matrix3x4_t &		RenderableToWorldTransform() override = 0;
+	bool					ShouldDraw( void ) override = 0;
+	bool					IsTransparent( void ) override = 0;
+	bool					IsTwoPass( void ) override { return false; }
+	void					OnThreadedDrawSetup() override {}
+	bool					UsesPowerOfTwoFrameBufferTexture( void ) override { return false; }
+	bool					UsesFullFrameBufferTexture( void ) override { return false; }
 
-	virtual ClientShadowHandle_t	GetShadowHandle() const
+	ClientShadowHandle_t	GetShadowHandle() const override
 	{
 		return CLIENTSHADOW_INVALID_HANDLE;
 	}
 
-	virtual ClientRenderHandle_t&	RenderHandle()
+	ClientRenderHandle_t&	RenderHandle() override
 	{
 		return m_hRenderHandle;
 	}
 
-	virtual int						GetBody() { return 0; }
-	virtual int						GetSkin() { return 0; }
-	virtual bool					UsesFlexDelayedWeights() { return false; }
+	int						GetBody() override { return 0; }
+	int						GetSkin() override { return 0; }
+	bool					UsesFlexDelayedWeights() override { return false; }
 
-	virtual const model_t*			GetModel( ) const		{ return NULL; }
-	virtual int						DrawModel( int flags )	{ return 0; }
-	virtual void					ComputeFxBlend( )		{ return; }
-	virtual int						GetFxBlend( )			{ return 255; }
-	virtual bool					LODTest()				{ return true; }
-	virtual bool					SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime )	{ return true; }
-	virtual void					SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) {}
-	virtual void					DoAnimationEvents( void )						{}
-	virtual IPVSNotify*				GetPVSNotifyInterface() { return NULL; }
-	virtual void					GetRenderBoundsWorldspace( Vector& absMins, Vector& absMaxs ) { DefaultRenderBoundsWorldspace( this, absMins, absMaxs ); }
+	const model_t*			GetModel( ) const override		{ return NULL; }
+	int						DrawModel( int flags ) override	{ return 0; }
+	void					ComputeFxBlend( ) override		{ return; }
+	int						GetFxBlend( ) override			{ return 255; }
+	bool					LODTest() override				{ return true; }
+	bool					SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime ) override	{ return true; }
+	void					SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) override {}
+	void					DoAnimationEvents( void ) override						{}
+	IPVSNotify*				GetPVSNotifyInterface() override { return NULL; }
+	void					GetRenderBoundsWorldspace( Vector& absMins, Vector& absMaxs ) override { DefaultRenderBoundsWorldspace( this, absMins, absMaxs ); }
 
 	// Determine the color modulation amount
-	virtual void	GetColorModulation( float* color )
+	void	GetColorModulation( float* color ) override
 	{
 		Assert(color);
 		color[0] = color[1] = color[2] = 1.0f;
 	}
 
 	// Should this object be able to have shadows cast onto it?
-	virtual bool	ShouldReceiveProjectedTextures( int flags ) 
+	bool	ShouldReceiveProjectedTextures( int flags ) override 
 	{
 		return false;
 	}
 
 	// These methods return true if we want a per-renderable shadow cast direction + distance
-	virtual bool	GetShadowCastDistance( float *pDist, ShadowType_t shadowType ) const			{ return false; }
-	virtual bool	GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const	{ return false; }
+	bool	GetShadowCastDistance( float *pDist, ShadowType_t shadowType ) const override			{ return false; }
+	bool	GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const override	{ return false; }
 
-	virtual void	GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType )
+	void	GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType ) override
 	{
 		GetRenderBounds( mins, maxs );
 	}
 
-	virtual bool IsShadowDirty( )			     { return false; }
-	virtual void MarkShadowDirty( bool bDirty )  {}
-	virtual IClientRenderable *GetShadowParent() { return NULL; }
-	virtual IClientRenderable *FirstShadowChild(){ return NULL; }
-	virtual IClientRenderable *NextShadowPeer()  { return NULL; }
-	virtual ShadowType_t ShadowCastType()		 { return SHADOWS_NONE; }
-	virtual void CreateModelInstance()			 {}
-	virtual ModelInstanceHandle_t GetModelInstance() { return MODEL_INSTANCE_INVALID; }
+	bool IsShadowDirty( ) override			     { return false; }
+	void MarkShadowDirty( bool bDirty ) override  {}
+	IClientRenderable *GetShadowParent() override { return NULL; }
+	IClientRenderable *FirstShadowChild() override{ return NULL; }
+	IClientRenderable *NextShadowPeer() override  { return NULL; }
+	ShadowType_t ShadowCastType() override		 { return SHADOWS_NONE; }
+	void CreateModelInstance() override			 {}
+	ModelInstanceHandle_t GetModelInstance() override { return MODEL_INSTANCE_INVALID; }
 
 	// Attachments
-	virtual int LookupAttachment( const char *pAttachmentName ) { return -1; }
-	virtual	bool GetAttachment( int number, Vector &origin, QAngle &angles ) { return false; }
-	virtual bool GetAttachment( int number, matrix3x4_t &matrix ) {	return false; }
+	int LookupAttachment( const char *pAttachmentName ) override { return -1; }
+	bool GetAttachment( int number, Vector &origin, QAngle &angles ) override { return false; }
+	bool GetAttachment( int number, matrix3x4_t &matrix ) override {	return false; }
 
 	// Rendering clip plane, should be 4 floats, return value of NULL indicates a disabled render clip plane
-	virtual float *GetRenderClipPlane() { return NULL; }
+	float *GetRenderClipPlane() override { return NULL; }
 
-	virtual void RecordToolMessage() {}
-	virtual bool IgnoresZBuffer( void ) const { return false; }
+	void RecordToolMessage() override {}
+	bool IgnoresZBuffer( void ) const override { return false; }
 
 // IClientUnknown implementation.
 public:
-	virtual void SetRefEHandle( const CBaseHandle &handle )	{ Assert( false ); }
-	virtual const CBaseHandle& GetRefEHandle() const		{ Assert( false ); return *((CBaseHandle*)0); }
+	void SetRefEHandle( const CBaseHandle &handle ) override	{ Assert( false ); }
+	const CBaseHandle& GetRefEHandle() const override		{ Assert( false ); return *((CBaseHandle*)0); }
 
-	virtual IClientUnknown*		GetIClientUnknown()		{ return this; }
-	virtual ICollideable*		GetCollideable()		{ return 0; }
-	virtual IClientRenderable*	GetClientRenderable()	{ return this; }
-	virtual IClientNetworkable*	GetClientNetworkable()	{ return 0; }
-	virtual IClientEntity*		GetIClientEntity()		{ return 0; }
-	virtual C_BaseEntity*		GetBaseEntity()			{ return 0; }
-	virtual IClientThinkable*	GetClientThinkable()	{ return 0; }
+	IClientUnknown*		GetIClientUnknown() override		{ return this; }
+	ICollideable*		GetCollideable() override		{ return 0; }
+	IClientRenderable*	GetClientRenderable() override	{ return this; }
+	IClientNetworkable*	GetClientNetworkable() override	{ return 0; }
+	IClientEntity*		GetIClientEntity() override		{ return 0; }
+	C_BaseEntity*		GetBaseEntity() override			{ return 0; }
+	IClientThinkable*	GetClientThinkable() override	{ return 0; }
 
 
 public:

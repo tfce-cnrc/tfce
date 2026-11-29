@@ -27,7 +27,7 @@ public:
 	bool IsActive();
 	
 	// C_BaseEntity.
-	virtual bool	ShouldDraw();
+	bool	ShouldDraw() override;
 
 	float			GetFOV();
 	float			GetResolution();
@@ -39,7 +39,7 @@ public:
 	bool			GetFogRadial();
 	bool			UseScreenAspectRatio() const { return m_bUseScreenAspectRatio; }
 
-	virtual void	GetToolRecordingState( KeyValues *msg );
+	void	GetToolRecordingState( KeyValues *msg ) override;
 
 private:
 	float m_FOV;

@@ -111,7 +111,7 @@ public:
 	// overridden frame functions
 //	virtual void Activate();
 
-	virtual void OnCommand( const char *command );
+	void OnCommand( const char *command ) override;
 
 	// Purpose: 
 //	virtual void OnKeyCodeTyped( vgui::KeyCode code );
@@ -127,7 +127,7 @@ public:
 
 	void DeleteLOD( );
 	void EditLOD();
-	virtual void OnKeyCodeTyped( vgui::KeyCode code);
+	void OnKeyCodeTyped( vgui::KeyCode code) override;
 	void InitializeSMDPaths( const char *pszPath, const char *pszScene );
 	
 protected:

@@ -45,8 +45,8 @@ public:
 	CTranslationManipulator( matrix3x4_t *pTransform );
 
 	// Methods of IManipulator
-	virtual void OnMousePressed( vgui::MouseCode code, int x, int y );
-	virtual void OnCursorMoved( int x, int y );
+	void OnMousePressed( vgui::MouseCode code, int x, int y ) override;
+	void OnCursorMoved( int x, int y ) override;
 
 protected:
 	int m_lastx, m_lasty;
@@ -99,8 +99,8 @@ public:
 	CZoomManipulator( float *pDistance );
 
 	// Methods of IManipulator
-	virtual void OnMousePressed( vgui::MouseCode code, int x, int y );
-	virtual void OnCursorMoved( int x, int y );
+	void OnMousePressed( vgui::MouseCode code, int x, int y ) override;
+	void OnCursorMoved( int x, int y ) override;
 
 protected:
 	int m_lasty;
@@ -135,8 +135,8 @@ public:
 	CRotationManipulator( matrix3x4_t *pTransform );
 
 	// Inherited from IManipulator
-	virtual void OnMousePressed( vgui::MouseCode code, int x, int y );
-	virtual void OnCursorMoved( int x, int y );
+	void OnMousePressed( vgui::MouseCode code, int x, int y ) override;
+	void OnCursorMoved( int x, int y ) override;
 	virtual void UpdateTransform();
 
 			void	UpdateFromMatrix( void );

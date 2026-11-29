@@ -31,7 +31,7 @@ abstract_class IClientEntity : public IClientUnknown, public IClientRenderable, 
 {
 public:
 	// Delete yourself.
-	virtual void			Release( void ) = 0;
+	void			Release( void ) override = 0;
 	
 	// Network origin + angles
 	virtual const Vector&	GetAbsOrigin( void ) const = 0;

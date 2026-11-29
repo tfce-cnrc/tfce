@@ -48,32 +48,32 @@ public:
 	CItemSelectionPanel(Panel *parent);
 	virtual ~CItemSelectionPanel();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void PerformLayout( void );
-	virtual void OnThink( void );
-	virtual void OnCommand( const char *command );
-	virtual void OnClose( void );
-	virtual void SetVisible( bool bState );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void PerformLayout( void ) override;
+	void OnThink( void ) override;
+	void OnCommand( const char *command ) override;
+	void OnClose( void ) override;
+	void SetVisible( bool bState ) override;
 	virtual bool ShouldDeleteOnClose( void ) { return true; }
-	virtual void OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
-	virtual void OnKeyCodeReleased( vgui::KeyCode code ) OVERRIDE;
-	virtual void OnKeyCodeTyped( vgui::KeyCode code) OVERRIDE;
+	void OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
+	void OnKeyCodeReleased( vgui::KeyCode code ) OVERRIDE;
+	void OnKeyCodeTyped( vgui::KeyCode code) OVERRIDE;
 
-	virtual int	 GetNumItemPanels( void ) { return m_bShowingEntireBackpack ? BACKPACK_SLOTS_PER_PAGE : SELECTION_DISPLAY_SLOTS_PER_PAGE; };
+	int	 GetNumItemPanels( void ) override { return m_bShowingEntireBackpack ? BACKPACK_SLOTS_PER_PAGE : SELECTION_DISPLAY_SLOTS_PER_PAGE; };
 	virtual void PositionItemPanel( CItemModelPanel *pPanel, int iIndex );
 	virtual bool AllowSelection( void ) { return true; }
 	virtual bool AllowDragging( CItemModelPanel *panel ) { return false; }
 
-	virtual int	 GetNumSlotsPerPage( void ) OVERRIDE { return m_bShowingEntireBackpack ? BACKPACK_SLOTS_PER_PAGE : SELECTION_DISPLAY_SLOTS_PER_PAGE; }
-	virtual int	 GetNumColumns( void ) OVERRIDE { return m_bShowingEntireBackpack ? BACKPACK_COLUMNS : SELECTION_DISPLAY_COLUMNS; }
-	virtual int	 GetNumRows( void ) OVERRIDE { return m_bShowingEntireBackpack ? BACKPACK_ROWS : SELECTION_DISPLAY_ROWS; }
-	virtual int	 GetNumPages( void ) OVERRIDE;
-	virtual void SetCurrentPage( int nNewPage ) OVERRIDE;
+	int	 GetNumSlotsPerPage( void ) OVERRIDE { return m_bShowingEntireBackpack ? BACKPACK_SLOTS_PER_PAGE : SELECTION_DISPLAY_SLOTS_PER_PAGE; }
+	int	 GetNumColumns( void ) OVERRIDE { return m_bShowingEntireBackpack ? BACKPACK_COLUMNS : SELECTION_DISPLAY_COLUMNS; }
+	int	 GetNumRows( void ) OVERRIDE { return m_bShowingEntireBackpack ? BACKPACK_ROWS : SELECTION_DISPLAY_ROWS; }
+	int	 GetNumPages( void ) OVERRIDE;
+	void SetCurrentPage( int nNewPage ) OVERRIDE;
 
-	void		 UpdateModelPanels( void );
-	virtual void ApplyKVsToItemPanels( void );
-	virtual void CreateItemPanels( void );
+	void		 UpdateModelPanels( void ) override;
+	void ApplyKVsToItemPanels( void ) override;
+	void CreateItemPanels( void ) override;
 
 	void		 ShowDuplicateCounts( bool bShow ) { m_bShowDuplicates = bShow; }
 	void		 UpdateDuplicateCounts( void );
@@ -134,15 +134,15 @@ public:
 public:
 	CEquipSlotItemSelectionPanel(Panel *parent, int iClass, int iSlot);
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void	PerformLayout( void );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void	PerformLayout( void ) override;
 	
-	virtual const char *GetSchemeFile( void ) { return "Resource/UI/ItemSelectionPanel.res"; }
-	virtual bool	ShouldItemPanelBeVisible( CItemModelPanel *pPanel, int iPanelIndex );
-	virtual void	UpdateModelPanelsForSelection( void );
-	virtual const char *GetItemNotSelectableReason( const CEconItemView *pItem ) const;
+	const char *GetSchemeFile( void ) override { return "Resource/UI/ItemSelectionPanel.res"; }
+	bool	ShouldItemPanelBeVisible( CItemModelPanel *pPanel, int iPanelIndex ) override;
+	void	UpdateModelPanelsForSelection( void ) override;
+	const char *GetItemNotSelectableReason( const CEconItemView *pItem ) const override;
 
-	virtual bool	DisableItemSelectionFromGrayedOutPanels( void ) const { return true; }
+	bool	DisableItemSelectionFromGrayedOutPanels( void ) const override { return true; }
 
 	void			OnBackPressed();
 
@@ -164,13 +164,13 @@ class CItemCriteriaSelectionPanel : public CItemSelectionPanel
 public:
 	CItemCriteriaSelectionPanel(Panel *parent, const CItemSelectionCriteria *pCriteria, itemid_t pExceptions[] = NULL, int iNumExceptions = 0 );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	void			UpdateExceptions( itemid_t pExceptions[], int iNumExceptions );
 
-	virtual const char *GetSchemeFile( void ) { return "Resource/UI/ItemSelectionPanel.res"; }
-	virtual bool	ShouldItemPanelBeVisible( CItemModelPanel *pPanel, int iPanelIndex );
-	virtual void	UpdateModelPanelsForSelection( void );
-	virtual const char *GetItemNotSelectableReason( const CEconItemView *pItem ) const;
+	const char *GetSchemeFile( void ) override { return "Resource/UI/ItemSelectionPanel.res"; }
+	bool	ShouldItemPanelBeVisible( CItemModelPanel *pPanel, int iPanelIndex ) override;
+	void	UpdateModelPanelsForSelection( void ) override;
+	const char *GetItemNotSelectableReason( const CEconItemView *pItem ) const override;
 
 protected:
 	const CItemSelectionCriteria	*m_pCriteria;
@@ -186,8 +186,8 @@ class CCraftingItemSelectionPanel : public CItemCriteriaSelectionPanel
 public:
 	CCraftingItemSelectionPanel(Panel *parent );
 
-	virtual const char *GetItemNotSelectableReason( const CEconItemView *pItem ) const;
-	virtual bool	ShouldDeleteOnClose( void ) { return false; }
+	const char *GetItemNotSelectableReason( const CEconItemView *pItem ) const override;
+	bool	ShouldDeleteOnClose( void ) override { return false; }
 
 	void			UpdateOnShow( const CItemSelectionCriteria *pCriteria, bool bForceBackpack, itemid_t pExceptions[] = NULL, int iNumExceptions = 0 );
 };

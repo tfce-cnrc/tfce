@@ -22,11 +22,11 @@ public:
 	
 	static CSmartPtr<CLocalSpaceEmitter> Create( const char *pDebugName, ClientEntityHandle_t hEntity, int nAttachment, int flags = 0 );
 
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 	virtual void SetupTransformMatrix( void );
-	virtual void Update( float flTimeDelta );
+	void Update( float flTimeDelta ) override;
 
 	const matrix3x4_t& GetTransformMatrix() const;	
 

@@ -30,14 +30,14 @@ public:
 
 	virtual ~CSlideshowDisplay();
 
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
-	virtual int  UpdateTransmitState();
-	virtual void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
+	int  UpdateTransmitState() override;
+	void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
 
-	virtual void Spawn( void );
-	virtual void Precache( void );
-	virtual void OnRestore( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void OnRestore( void ) override;
 
 	void	ScreenVisible( bool bVisible );
 

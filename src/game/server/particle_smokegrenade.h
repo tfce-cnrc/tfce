@@ -25,7 +25,7 @@ public:
 
 						ParticleSmokeGrenade();
 
-	virtual int			UpdateTransmitState( void );
+	int			UpdateTransmitState( void ) override;
 
 public:
 

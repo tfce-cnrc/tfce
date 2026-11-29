@@ -25,8 +25,8 @@ public:
 
 	C_Tesla();
 
-	virtual void ReceiveMessage( int classID, bf_read &msg );
-	virtual void ClientThink();
+	void ReceiveMessage( int classID, bf_read &msg ) override;
+	void ClientThink() override;
 
 
 public:

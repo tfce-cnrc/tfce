@@ -24,9 +24,9 @@
 class CPupilProxy : public CEntityMaterialProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( C_BaseEntity *pBaseEntity );
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( C_BaseEntity *pBaseEntity ) override;
+	IMaterial *GetMaterial() override;
 
 private:
 	IMaterialVar *m_pAnimatedTextureVar;

@@ -21,17 +21,17 @@ public:
 	C_EyeballBoss();
 	virtual ~C_EyeballBoss();
 
-	virtual void Spawn( void );
-	virtual void OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void OnDataChanged( DataUpdateType_t updateType );
-	virtual bool IsNextBot() { return true; }
+	void Spawn( void ) override;
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	bool IsNextBot() override { return true; }
 
-	virtual void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options );
-	virtual void ClientThink();
-	virtual void SetDormant( bool bDormant );
+	void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) override;
+	void ClientThink() override;
+	void SetDormant( bool bDormant ) override;
 
-	virtual QAngle const &GetRenderAngles( void );
-	virtual int	InternalDrawModel( int flags );
+	QAngle const &GetRenderAngles( void ) override;
+	int	InternalDrawModel( int flags ) override;
 
 private:
 	C_EyeballBoss( const C_EyeballBoss & );				// not defined, not accessible

@@ -30,15 +30,15 @@ public:
 	C_TFAmmoPack( void );
 	~C_TFAmmoPack( void );
 
-	virtual int		DrawModel( int flags );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	int		DrawModel( int flags ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 	virtual int		GetWorldModelIndex( void );
-	virtual void	ValidateModelIndex( void );
-	virtual bool	Interpolate( float currentTime );
+	void	ValidateModelIndex( void ) override;
+	bool	Interpolate( float currentTime ) override;
 
 	// ITargetIDProvidesHint
 public:
-	virtual void	DisplayHintTo( C_BasePlayer *pPlayer );
+	void	DisplayHintTo( C_BasePlayer *pPlayer ) override;
 
 private:
 

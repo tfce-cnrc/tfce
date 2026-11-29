@@ -14,8 +14,8 @@
 class CSolidSetDefaults : public IVPhysicsKeyHandler
 {
 public:
-	virtual void ParseKeyValue( void *pData, const char *pKey, const char *pValue );
-	virtual void SetDefaults( void *pData );
+	void ParseKeyValue( void *pData, const char *pKey, const char *pValue ) override;
+	void SetDefaults( void *pData ) override;
 
 	unsigned int GetContentsMask() { return m_contentsMask; }
 

@@ -35,12 +35,12 @@ class CTFDemoSupport : public CAutoGameSystemPerFrame, public CGameEventListener
 public:
 	CTFDemoSupport();
 
-	virtual bool Init() OVERRIDE;
-	virtual void Update( float frametime ) OVERRIDE;
-	virtual char const *Name() OVERRIDE { return "CTFDemoSupport"; }
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE;
-	virtual void LevelInitPostEntity() OVERRIDE;
-	virtual void LevelShutdownPostEntity() OVERRIDE;
+	bool Init() OVERRIDE;
+	void Update( float frametime ) OVERRIDE;
+	char const *Name() OVERRIDE { return "CTFDemoSupport"; }
+	void FireGameEvent( IGameEvent *event ) OVERRIDE;
+	void LevelInitPostEntity() OVERRIDE;
+	void LevelShutdownPostEntity() OVERRIDE;
 	bool StartRecording( void );
 	void StopRecording( bool bFromEngine = false );
 	bool IsRecording( void ){ return m_bRecording; }

@@ -18,9 +18,9 @@ public:
 
 // Overrides.
 public:
-	virtual bool	ShouldDraw();
-	virtual int		DrawModel( int flags );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	bool	ShouldDraw() override;
+	int		DrawModel( int flags ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 private:
 	int m_nOccluderIndex;

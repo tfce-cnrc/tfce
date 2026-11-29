@@ -27,22 +27,22 @@ public:
 
 	CTFRocketPack();
 
-	virtual void		WeaponReset( void ) OVERRIDE;
-	virtual void		Precache( void ) OVERRIDE;
-	virtual int			GetWeaponID( void ) const { return TF_WEAPON_ROCKETPACK; }
-	virtual void		ItemPostFrame( void ) OVERRIDE;
-	virtual void		PrimaryAttack( void ) OVERRIDE {}
-	virtual void		SecondaryAttack( void ) OVERRIDE {}
-	virtual bool		Deploy( void ) OVERRIDE;
-	virtual void		StartHolsterAnim( void ) OVERRIDE;
-	virtual bool		CanDeploy( void ) OVERRIDE { return true; }
-	virtual bool		VisibleInWeaponSelection( void ) { return true; }
-	virtual const CEconItemView *GetTauntItem() const OVERRIDE;
-	virtual bool		CanInspect() const OVERRIDE { return false; }
+	void		WeaponReset( void ) OVERRIDE;
+	void		Precache( void ) OVERRIDE;
+	int			GetWeaponID( void ) const override { return TF_WEAPON_ROCKETPACK; }
+	void		ItemPostFrame( void ) OVERRIDE;
+	void		PrimaryAttack( void ) OVERRIDE {}
+	void		SecondaryAttack( void ) OVERRIDE {}
+	bool		Deploy( void ) OVERRIDE;
+	void		StartHolsterAnim( void ) OVERRIDE;
+	bool		CanDeploy( void ) OVERRIDE { return true; }
+	bool		VisibleInWeaponSelection( void ) override { return true; }
+	const CEconItemView *GetTauntItem() const OVERRIDE;
+	bool		CanInspect() const OVERRIDE { return false; }
 
 	// IHasGenericMeter
-	virtual float		GetChargeInterval() const OVERRIDE { return 50.f; }
-	virtual void		OnResourceMeterFilled() OVERRIDE;
+	float		GetChargeInterval() const OVERRIDE { return 50.f; }
+	void		OnResourceMeterFilled() OVERRIDE;
 
 	bool				IsEnabled( void ) const { return m_bEnabled; }
 	bool				CanFire( void ) const;
@@ -52,11 +52,11 @@ public:
 
 
 #ifdef CLIENT_DLL
-	virtual void		OnPreDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void		OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void		UpdateOnRemove( void ) OVERRIDE;
-	virtual void		FireGameEvent( IGameEvent *event ) OVERRIDE;
-	virtual bool		ShouldDraw() OVERRIDE;
+	void		OnPreDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void		OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void		UpdateOnRemove( void ) OVERRIDE;
+	void		FireGameEvent( IGameEvent *event ) OVERRIDE;
+	bool		ShouldDraw() OVERRIDE;
 #endif // CLIENT_DLL
 
 	float				GetRefireTime( void ) { return m_flRefireTime; }

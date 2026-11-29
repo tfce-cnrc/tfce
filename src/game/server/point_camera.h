@@ -25,12 +25,12 @@ public:
 	CPointCamera();
 	~CPointCamera();
 
-	void Spawn( void );
+	void Spawn( void ) override;
 
 	// Tell the client that this camera needs to be rendered
 	void SetActive( bool bActive );
-	int  ShouldTransmit( const CCheckTransmitInfo *pInfo );
-	int  UpdateTransmitState( void );
+	int  ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
+	int  UpdateTransmitState( void ) override;
 	void TransmitToPlayer( int nPlayerIndex, bool bTransmit );
 
 	void ChangeFOVThink( void );

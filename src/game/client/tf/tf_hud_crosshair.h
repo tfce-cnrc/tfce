@@ -24,13 +24,13 @@ public:
 	CHudTFCrosshair( const char *name );
 	virtual ~CHudTFCrosshair( void );
 
-	virtual void Init() OVERRIDE;
-	virtual void LevelShutdown( void ) OVERRIDE;
-	virtual bool ShouldDraw() OVERRIDE;
+	void Init() OVERRIDE;
+	void LevelShutdown( void ) OVERRIDE;
+	bool ShouldDraw() OVERRIDE;
 
 protected:
-	virtual void Paint() OVERRIDE;
-	virtual void FireGameEvent( IGameEvent * event ) OVERRIDE;
+	void Paint() OVERRIDE;
+	void FireGameEvent( IGameEvent * event ) OVERRIDE;
 
 private:
 	int					m_iCrosshairTextureID;

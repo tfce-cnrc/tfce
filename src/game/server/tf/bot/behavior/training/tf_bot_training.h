@@ -16,8 +16,8 @@
 class CTFDespawn : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual const char *GetName( void ) const	{ return "Despawn"; };
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	const char *GetName( void ) const override	{ return "Despawn"; };
 };
 
 
@@ -27,8 +27,8 @@ public:
 class CTFTrainingAttackSentryActionPoint : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual const char *GetName( void ) const	{ return "Despawn"; };
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	const char *GetName( void ) const override	{ return "Despawn"; };
 
 private:
 	CountdownTimer m_repathTimer;
@@ -40,9 +40,9 @@ private:
 class CTFGotoActionPoint : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual const char *GetName( void ) const	{ return "GotoActionPoint"; };
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	const char *GetName( void ) const override	{ return "GotoActionPoint"; };
 
 private:
 	CountdownTimer m_stayTimer;

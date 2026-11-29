@@ -27,17 +27,17 @@ class CAI_FearBehavior : public CAI_SimpleBehavior
 public:
 	CAI_FearBehavior();
 	
-	void Precache( void );
-	virtual const char *GetName() {	return "Fear"; }
+	void Precache( void ) override;
+	const char *GetName() override {	return "Fear"; }
 
-	virtual bool 	CanSelectSchedule();
-	void GatherConditions();
+	bool 	CanSelectSchedule() override;
+	void GatherConditions() override;
 	
-	virtual void BeginScheduleSelection();
-	virtual void EndScheduleSelection();
+	void BeginScheduleSelection() override;
+	void EndScheduleSelection() override;
 
-	void StartTask( const Task_t *pTask );
-	void RunTask( const Task_t *pTask );
+	void StartTask( const Task_t *pTask ) override;
+	void RunTask( const Task_t *pTask ) override;
 
 	//void BuildScheduleTestBits();
 	//int TranslateSchedule( int scheduleType );
@@ -53,8 +53,8 @@ public:
 	void ReleaseAllHints();
 
 	CAI_Hint *FindFearWithdrawalDest();
-	void BuildScheduleTestBits();
-	int TranslateSchedule( int scheduleType );
+	void BuildScheduleTestBits() override;
+	int TranslateSchedule( int scheduleType ) override;
 
 	
 	enum
@@ -80,7 +80,7 @@ public:
 public:
 
 private:
-	virtual int		SelectSchedule();
+	int		SelectSchedule() override;
 
 	float			m_flTimeToSafety;
 	float			m_flTimePlayerLastVisible;

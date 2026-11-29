@@ -39,8 +39,8 @@ public:
 	virtual void Drop( CTFPlayer *pPlayer, bool bVisible, bool bThrown = false, bool bMessage = true );
 
 #ifdef CLIENT_DLL
-	virtual bool ShouldDraw();
-	virtual ShadowType_t ShadowCastType();
+	bool ShouldDraw() override;
+	ShadowType_t ShadowCastType() override;
 	virtual bool ShouldHideGlowEffect( void ) { return false; }
 #endif
 };

@@ -13,22 +13,22 @@ class CTFBotHint;
 class CTFBotSniperLurk : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
-	virtual ActionResult< CTFBot >	OnSuspend( CTFBot *me, Action< CTFBot > *interruptingAction );
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
+	ActionResult< CTFBot >	OnSuspend( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
 	// Snipers choose their targets a bit differently
-	virtual const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
+	const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
 															   const CBaseCombatCharacter *subject,
 															   const CKnownEntity *threat1, 
-															   const CKnownEntity *threat2 ) const;	// return the more dangerous of the two threats to 'subject', or NULL if we have no opinion
+															   const CKnownEntity *threat2 ) const override;	// return the more dangerous of the two threats to 'subject', or NULL if we have no opinion
 
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;	// should we attack "them"?
-	virtual QueryResultType ShouldRetreat( const INextBot *me ) const;							// is it time to retreat?
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;	// should we attack "them"?
+	QueryResultType ShouldRetreat( const INextBot *me ) const override;							// is it time to retreat?
 
-	virtual const char *GetName( void ) const	{ return "SniperLurk"; };
+	const char *GetName( void ) const override	{ return "SniperLurk"; };
 
 private:
 	CountdownTimer m_boredTimer;

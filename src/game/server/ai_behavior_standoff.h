@@ -75,7 +75,7 @@ public:
 
 protected:
 	Activity GetMappedActivity( AI_Posture_t posture, Activity activity );
-	void OnChangeActiveWeapon( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon );
+	void OnChangeActiveWeapon( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon ) override;
 
 	virtual void UpdateTranslateActivityMap();
 
@@ -89,7 +89,7 @@ class CAI_StandoffBehavior : public CAI_MappedActivityBehavior_Temporary
 public:
 	CAI_StandoffBehavior( CAI_BaseNPC *pOuter = NULL );
 
-	virtual const char *GetName() {	return "Standoff"; }
+	const char *GetName() override {	return "Standoff"; }
 
 	void		SetActive( bool fActive );
 	void		SetParameters( const AI_StandoffParams_t &params, CAI_GoalEntity *pGoalEntity = NULL );
@@ -103,29 +103,29 @@ public:
 	bool		IsActive( void ) { return m_fActive; }
 	void 		OnChangeTacticalConstraints();
 
-	bool 		CanSelectSchedule();
+	bool 		CanSelectSchedule() override;
 	bool		IsBehindBattleLines( const Vector &point );
 
 protected:
-	void 		Spawn();
-	void 		BeginScheduleSelection();
-	void		EndScheduleSelection();
-	void		PrescheduleThink();
-	void		GatherConditions();
-	int 		SelectSchedule();
-	int			TranslateSchedule( int scheduleType );
-	void 		StartTask( const Task_t *pTask );
-	void		BuildScheduleTestBits();
-	virtual void OnUpdateShotRegulator();
+	void 		Spawn() override;
+	void 		BeginScheduleSelection() override;
+	void		EndScheduleSelection() override;
+	void		PrescheduleThink() override;
+	void		GatherConditions() override;
+	int 		SelectSchedule() override;
+	int			TranslateSchedule( int scheduleType ) override;
+	void 		StartTask( const Task_t *pTask ) override;
+	void		BuildScheduleTestBits() override;
+	void OnUpdateShotRegulator() override;
 
-	Activity 	NPC_TranslateActivity( Activity eNewActivity );
+	Activity 	NPC_TranslateActivity( Activity eNewActivity ) override;
 	
-	bool		IsValidCover( const Vector &vecCoverLocation, CAI_Hint const *pHint );
-	bool		IsValidShootPosition( const Vector &vecCoverLocation, CAI_Node *pNode, CAI_Hint const *pHint );
+	bool		IsValidCover( const Vector &vecCoverLocation, CAI_Hint const *pHint ) override;
+	bool		IsValidShootPosition( const Vector &vecCoverLocation, CAI_Node *pNode, CAI_Hint const *pHint ) override;
 
 	void		SetPosture( AI_Posture_t posture );
 	
-	void		OnChangeHintGroup( string_t oldGroup, string_t newGroup );
+	void		OnChangeHintGroup( string_t oldGroup, string_t newGroup ) override;
 
 	virtual int SelectScheduleUpdateWeapon();
 	virtual int SelectScheduleCheckCover();
@@ -143,12 +143,12 @@ protected:
 	void UnlockHintNode();
 	Activity GetCoverActivity();
 
-	void OnRestore();
+	void OnRestore() override;
 
-	void UpdateTranslateActivityMap();
+	void UpdateTranslateActivityMap() override;
 
 	// Standoff overrides base AI crouch handling
-	bool		IsCrouching( void ) { return false; }
+	bool		IsCrouching( void ) override { return false; }
 	
 private:
 	

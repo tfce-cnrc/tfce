@@ -42,8 +42,8 @@ public:
 
 	void			ShowDialog();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
 
 private:
 	CUtlString		m_strResFile;
@@ -59,8 +59,8 @@ class CTFServerPasswordDialog : public CTFServerDialogBase
 public:
 	CTFServerPasswordDialog( const gameserveritem_t &server );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
 
 private:
 	gameserveritem_t	m_Server;
@@ -78,7 +78,7 @@ public:
 	// Posts "ServerAdded" to pTarget once a server was added
 	CTFAddServerDialog( vgui::Panel *pTarget );
 
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
 
 private:
 	vgui::TextEntry		*m_pAddress;
@@ -99,19 +99,19 @@ public:
 	CTFServerInfoDialog( const gameserveritem_t &server );
 	~CTFServerInfoDialog();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
-	virtual void	OnTick() OVERRIDE;
-	virtual void	OnClose() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	OnTick() OVERRIDE;
+	void	OnClose() OVERRIDE;
 
 	// ISteamMatchmakingPingResponse
-	virtual void	ServerResponded( gameserveritem_t &server ) OVERRIDE;
-	virtual void	ServerFailedToRespond() OVERRIDE;
+	void	ServerResponded( gameserveritem_t &server ) OVERRIDE;
+	void	ServerFailedToRespond() OVERRIDE;
 
 	// ISteamMatchmakingPlayersResponse
-	virtual void	AddPlayerToList( const char *pchName, int nScore, float flTimePlayed ) OVERRIDE;
-	virtual void	PlayersFailedToRespond() OVERRIDE;
-	virtual void	PlayersRefreshComplete() OVERRIDE;
+	void	AddPlayerToList( const char *pchName, int nScore, float flTimePlayed ) OVERRIDE;
+	void	PlayersFailedToRespond() OVERRIDE;
+	void	PlayersRefreshComplete() OVERRIDE;
 
 private:
 	void			Refresh();

@@ -66,8 +66,8 @@ public:
 	CTFWeaponInfo();
 	~CTFWeaponInfo();
 	
-	virtual void Parse( ::KeyValues *pKeyValuesData, const char *szWeaponName );
-	virtual void Reset();
+	void Parse( ::KeyValues *pKeyValuesData, const char *szWeaponName ) override;
+	void Reset() override;
 
 	WeaponData_t const &GetWeaponData( int iWeapon ) const	{ return m_WeaponData[iWeapon]; }
 

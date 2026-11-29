@@ -29,7 +29,7 @@ public:
 					C_TEGlowSprite( void );
 	virtual			~C_TEGlowSprite( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector			m_vecOrigin;

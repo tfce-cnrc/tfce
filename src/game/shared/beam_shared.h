@@ -57,13 +57,13 @@ public:
 
 	virtual void SetModel( const char *szModelName );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 #if !defined( CLIENT_DLL )
-	int		ObjectCaps( void );
-	void	SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
-	int		UpdateTransmitState( void );
-	int		ShouldTransmit( const CCheckTransmitInfo *pInfo );
+	int		ObjectCaps( void ) override;
+	void	SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
+	int		UpdateTransmitState( void ) override;
+	int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
 #endif
 
 	virtual int DrawDebugTextOverlays(void);
@@ -119,7 +119,7 @@ public:
 	int GetStartAttachment() const;
 	int GetEndAttachment() const;
 
-	virtual const Vector &WorldSpaceCenter( void ) const;
+	const Vector &WorldSpaceCenter( void ) const override;
 
 	int GetTexture( void );
 	float GetWidth( void ) const;
@@ -161,17 +161,17 @@ public:
 #if defined( CLIENT_DLL )
 // IClientEntity overrides.
 public:
-	virtual int			DrawModel( int flags );
-	virtual bool		IsTransparent( void );
-	virtual bool		ShouldDraw();
-	virtual bool		IgnoresZBuffer( void ) const { return true; }
-	virtual void		OnDataChanged( DataUpdateType_t updateType );
+	int			DrawModel( int flags ) override;
+	bool		IsTransparent( void ) override;
+	bool		ShouldDraw() override;
+	bool		IgnoresZBuffer( void ) const override { return true; }
+	void		OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual bool		OnPredictedEntityRemove( bool isbeingremoved, C_BaseEntity *predicted );
+	bool		OnPredictedEntityRemove( bool isbeingremoved, C_BaseEntity *predicted ) override;
 
 	// Add beam to visible entities list?
-	virtual void		AddEntity( void );
-	virtual bool		ShouldReceiveProjectedTextures( int flags )
+	void		AddEntity( void ) override;
+	bool		ShouldReceiveProjectedTextures( int flags ) override
 	{
 		return false;
 	}

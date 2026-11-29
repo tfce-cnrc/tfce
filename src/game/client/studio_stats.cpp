@@ -39,7 +39,7 @@ public:
 		m_bHit = false;
 	}
 
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity )
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override
 	{
 		trace_t tr;
 		enginetrace->ClipRayToEntity( m_rayShot, MASK_SHOT, pHandleEntity, &tr );

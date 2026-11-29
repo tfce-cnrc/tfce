@@ -25,8 +25,8 @@ public:
 
 // IClientEntity overrides.
 public:
-	virtual int			DrawModel( int flags );
-	virtual bool		ShouldDraw() { return true; }
+	int			DrawModel( int flags ) override;
+	bool		ShouldDraw() override { return true; }
 
 private:
 	void DrawCube( Vector& center, unsigned char* pColor );

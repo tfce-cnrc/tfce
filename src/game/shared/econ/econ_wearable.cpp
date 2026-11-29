@@ -465,7 +465,7 @@ RenderGroup_t CEconWearable::GetRenderGroup()
 class CProxyItemTintColor : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity )
+	void OnBind( void *pC_BaseEntity ) override
 	{
 		Assert( m_pResult );
 		Vector vResult = Vector( 0, 0, 0 );

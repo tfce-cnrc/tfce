@@ -31,7 +31,7 @@ public:
 	CTFScriptOptionsTab( vgui::Panel *pParent, const char *pszName, const char *pszResFile );
 	~CTFScriptOptionsTab();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
 
 protected:
 	// The description isn't owned by the tab

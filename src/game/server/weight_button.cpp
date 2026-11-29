@@ -14,8 +14,8 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_CLASS( CWeightButton, CBaseEntity ); 
 
-	void Spawn( void );
-	bool CreateVPhysics( void );
+	void Spawn( void ) override;
+	bool CreateVPhysics( void ) override;
 
 	COutputEvent m_OnPressed;				// After threshold weight has been reached
 	COutputEvent m_OnReleased;				// After weight has been removed to go below weight threshold

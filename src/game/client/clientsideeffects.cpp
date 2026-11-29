@@ -106,13 +106,13 @@ public:
 	virtual			~CEffectsList( void );
 
 	//	Add an effect to the effects list
-	void			AddEffect( CClientSideEffect *effect );
+	void			AddEffect( CClientSideEffect *effect ) override;
 	// Remove the specified effect
-	void			RemoveEffect( CClientSideEffect *effect );
+	void			RemoveEffect( CClientSideEffect *effect ) override;
 	// Draw/update all effects in the current list
-	void			DrawEffects( double frametime );
+	void			DrawEffects( double frametime ) override;
 	// Flush out all effects from the list
-	void			Flush( void );
+	void			Flush( void ) override;
 private:
 	void			RemoveEffect( int effectIndex );
 	// Current number of effects

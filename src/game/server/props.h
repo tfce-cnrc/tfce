@@ -27,17 +27,17 @@ class CBaseProp : public CBaseAnimating
 	DECLARE_CLASS( CBaseProp, CBaseAnimating );
 public:
 
-	void Spawn( void );
-	void Precache( void );
-	void Activate( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void Activate( void ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 	void CalculateBlockLOS( void );
 	int  ParsePropData( void );
 	
-	void DrawDebugGeometryOverlays( void );
+	void DrawDebugGeometryOverlays( void ) override;
 
 	// Don't treat as a live target
-	virtual bool IsAlive( void ) { return false; }
+	bool IsAlive( void ) override { return false; }
 	virtual bool OverridePropdata() { return true; }
 };
 
@@ -54,14 +54,14 @@ public:
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();
 
-	virtual void Spawn();
-	virtual void Precache();
-	virtual float GetAutoAimRadius() { return 24.0f; }
+	void Spawn() override;
+	void Precache() override;
+	float GetAutoAimRadius() override { return 24.0f; }
 
 	void BreakablePropTouch( CBaseEntity *pOther );
 
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
-	void Event_Killed( const CTakeDamageInfo &info );
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
+	void Event_Killed( const CTakeDamageInfo &info ) override;
 	void Break( CBaseEntity *pBreaker, const CTakeDamageInfo &info );
 	void BreakThink( void );
 	void AnimateThink( void );
@@ -75,13 +75,13 @@ public:
 
 	int	 GetNumBreakableChunks( void ) { return m_iNumBreakableChunks; }
 
-	virtual bool OverridePropdata() { return false; }
+	bool OverridePropdata() override { return false; }
 	virtual IPhysicsObject *GetRootPhysicsObjectForBreak();
 
 	bool PropDataOverrodeBlockLOS( void ) { return m_bBlockLOSSetByPropData; }
 	bool PropDataOverrodeAIWalkable( void ) { return m_bIsWalkableSetByPropData; }
 
-	virtual bool   HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer )
+	bool   HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer ) override
 	{
 		if ( HasInteraction( PROPINTER_PHYSGUN_LAUNCH_SPIN_Z ) )
 			return true;
@@ -89,9 +89,9 @@ public:
 		return false; 
 	}
 
-	virtual QAngle PreferredCarryAngles( void ) { return m_preferredCarryAngles; }
+	QAngle PreferredCarryAngles( void ) override { return m_preferredCarryAngles; }
 
-	virtual void Ignite( float flFlameLifetime, bool bNPCOnly, float flSize = 0.0f, bool bCalledByLevelDesigner = false );
+	void Ignite( float flFlameLifetime, bool bNPCOnly, float flSize = 0.0f, bool bCalledByLevelDesigner = false ) override;
 
 	// Specific interactions
 	void	HandleFirstCollisionInteractions( int index, gamevcollisionevent_t *pEvent );
@@ -114,39 +114,39 @@ public:
 
 public:
 // IBreakableWithPropData
-	void			SetDmgModBullet( float flDmgMod ) { m_flDmgModBullet = flDmgMod; }
-	void			SetDmgModClub( float flDmgMod ) { m_flDmgModClub = flDmgMod; }
-	void			SetDmgModExplosive( float flDmgMod ) { m_flDmgModExplosive = flDmgMod; }
-	float			GetDmgModBullet( void ) { return m_flDmgModBullet; }
-	float			GetDmgModClub( void ) { return m_flDmgModClub; }
-	float			GetDmgModExplosive( void ) { return m_flDmgModExplosive; }
-	void			SetExplosiveRadius( float flRadius ) { m_explodeRadius = flRadius; }
-	void			SetExplosiveDamage( float flDamage ) { m_explodeDamage = flDamage; }
-	float			GetExplosiveRadius( void ) { return m_explodeRadius; }
-	float			GetExplosiveDamage( void ) { return m_explodeDamage; }
-	void			SetPhysicsDamageTable( string_t iszTableName ) { m_iszPhysicsDamageTableName = iszTableName; }
-	string_t		GetPhysicsDamageTable( void ) { return m_iszPhysicsDamageTableName; }
-	void			SetBreakableModel( string_t iszModel ) { m_iszBreakableModel = iszModel; }
-	string_t 		GetBreakableModel( void ) { return m_iszBreakableModel; }
-	void			SetBreakableSkin( int iSkin ) { m_iBreakableSkin = iSkin; }
-	int				GetBreakableSkin( void ) { return m_iBreakableSkin; }
-	void			SetBreakableCount( int iCount ) { m_iBreakableCount = iCount; }
-	int				GetBreakableCount( void ) { return m_iBreakableCount; }
-	void			SetMaxBreakableSize( int iSize ) { m_iMaxBreakableSize = iSize; }
-	int				GetMaxBreakableSize( void ) { return m_iMaxBreakableSize; }
-	void			SetPropDataBlocksLOS( bool bBlocksLOS ) { m_bBlockLOSSetByPropData = true; SetBlocksLOS( bBlocksLOS ); }
-	void			SetPropDataIsAIWalkable( bool b ) { m_bIsWalkableSetByPropData = true; SetAIWalkable( b ); }
-	void			SetBasePropData( string_t iszBase ) { m_iszBasePropData = iszBase; }
-	string_t		GetBasePropData( void ) { return m_iszBasePropData; }
-	void			SetInteraction( propdata_interactions_t Interaction ) { m_iInteractions |= (1 << Interaction); }
+	void			SetDmgModBullet( float flDmgMod ) override { m_flDmgModBullet = flDmgMod; }
+	void			SetDmgModClub( float flDmgMod ) override { m_flDmgModClub = flDmgMod; }
+	void			SetDmgModExplosive( float flDmgMod ) override { m_flDmgModExplosive = flDmgMod; }
+	float			GetDmgModBullet( void ) override { return m_flDmgModBullet; }
+	float			GetDmgModClub( void ) override { return m_flDmgModClub; }
+	float			GetDmgModExplosive( void ) override { return m_flDmgModExplosive; }
+	void			SetExplosiveRadius( float flRadius ) override { m_explodeRadius = flRadius; }
+	void			SetExplosiveDamage( float flDamage ) override { m_explodeDamage = flDamage; }
+	float			GetExplosiveRadius( void ) override { return m_explodeRadius; }
+	float			GetExplosiveDamage( void ) override { return m_explodeDamage; }
+	void			SetPhysicsDamageTable( string_t iszTableName ) override { m_iszPhysicsDamageTableName = iszTableName; }
+	string_t		GetPhysicsDamageTable( void ) override { return m_iszPhysicsDamageTableName; }
+	void			SetBreakableModel( string_t iszModel ) override { m_iszBreakableModel = iszModel; }
+	string_t 		GetBreakableModel( void ) override { return m_iszBreakableModel; }
+	void			SetBreakableSkin( int iSkin ) override { m_iBreakableSkin = iSkin; }
+	int				GetBreakableSkin( void ) override { return m_iBreakableSkin; }
+	void			SetBreakableCount( int iCount ) override { m_iBreakableCount = iCount; }
+	int				GetBreakableCount( void ) override { return m_iBreakableCount; }
+	void			SetMaxBreakableSize( int iSize ) override { m_iMaxBreakableSize = iSize; }
+	int				GetMaxBreakableSize( void ) override { return m_iMaxBreakableSize; }
+	void			SetPropDataBlocksLOS( bool bBlocksLOS ) override { m_bBlockLOSSetByPropData = true; SetBlocksLOS( bBlocksLOS ); }
+	void			SetPropDataIsAIWalkable( bool b ) override { m_bIsWalkableSetByPropData = true; SetAIWalkable( b ); }
+	void			SetBasePropData( string_t iszBase ) override { m_iszBasePropData = iszBase; }
+	string_t		GetBasePropData( void ) override { return m_iszBasePropData; }
+	void			SetInteraction( propdata_interactions_t Interaction ) override { m_iInteractions |= (1 << Interaction); }
 	void			RemoveInteraction( propdata_interactions_t Interaction ) { m_iInteractions &= ~(1 << Interaction); }
-	bool			HasInteraction( propdata_interactions_t Interaction ) { return ( m_iInteractions & (1 << Interaction) ) != 0; }
-	void			SetMultiplayerBreakMode( mp_break_t mode ) { m_mpBreakMode = mode; }
-	mp_break_t		GetMultiplayerBreakMode( void ) const { return m_mpBreakMode; }
+	bool			HasInteraction( propdata_interactions_t Interaction ) override { return ( m_iInteractions & (1 << Interaction) ) != 0; }
+	void			SetMultiplayerBreakMode( mp_break_t mode ) override { m_mpBreakMode = mode; }
+	mp_break_t		GetMultiplayerBreakMode( void ) const override { return m_mpBreakMode; }
 
 // derived by multiplayer phys props:
-	virtual void	SetPhysicsMode(int iMode) {}
-	virtual int		GetPhysicsMode() { return PHYSICS_MULTIPLAYER_SOLID; }
+	void	SetPhysicsMode(int iMode) override {}
+	int		GetPhysicsMode() override { return PHYSICS_MULTIPLAYER_SOLID; }
 
 	// Copy fade from another breakable prop
 	void CopyFadeFrom( CBreakableProp *pSource );
@@ -189,11 +189,11 @@ private:
 	CBaseEntity		*FindEnableMotionFixup();
 
 public:
-	virtual bool OnAttemptPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason );
-	virtual void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason );
-	virtual void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t reason );
-	virtual AngularImpulse	PhysGunLaunchAngularImpulse();
-	virtual	CBasePlayer *HasPhysicsAttacker( float dt );
+	bool OnAttemptPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) override;
+	void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) override;
+	void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t reason ) override;
+	AngularImpulse	PhysGunLaunchAngularImpulse() override;
+	CBasePlayer *HasPhysicsAttacker( float dt ) override;
 
 protected:
 	void SetPhysicsAttacker( CBasePlayer *pEntity, float flTime );
@@ -262,25 +262,25 @@ public:
 
 	CDynamicProp();
 
-	void	Spawn( void );
-	bool	CreateVPhysics( void );
+	void	Spawn( void ) override;
+	bool	CreateVPhysics( void ) override;
 	void	CreateBoneFollowers();
-	void	UpdateOnRemove( void );
+	void	UpdateOnRemove( void ) override;
 	void	AnimThink( void );
 	void	PropSetSequence( int nSequence );
-	void	OnRestore( void );
-	bool	OverridePropdata( void );
-	void	HandleAnimEvent( animevent_t *pEvent );
+	void	OnRestore( void ) override;
+	bool	OverridePropdata( void ) override;
+	void	HandleAnimEvent( animevent_t *pEvent ) override;
 
 	// baseentity - watch dynamic hierarchy updates
-	virtual void	SetParent( CBaseEntity* pNewParent, int iAttachment = -1 );
-	bool			TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
+	void	SetParent( CBaseEntity* pNewParent, int iAttachment = -1 ) override;
+	bool			TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
 
 	// breakable prop
-	virtual IPhysicsObject *GetRootPhysicsObjectForBreak();
+	IPhysicsObject *GetRootPhysicsObjectForBreak() override;
 
 	// IPositionWatcher
-	virtual void NotifyPositionChanged( CBaseEntity *pEntity );
+	void NotifyPositionChanged( CBaseEntity *pEntity ) override;
 
 	// Input handlers
 	void InputSetAnimation( inputdata_t &inputdata );
@@ -334,13 +334,13 @@ public:
 	{
 	}
 
-	void Spawn( void );
-	void Precache();
-	bool CreateVPhysics( void );
-	bool OverridePropdata( void );
+	void Spawn( void ) override;
+	void Precache() override;
+	bool CreateVPhysics( void ) override;
+	bool OverridePropdata( void ) override;
 
-	virtual void VPhysicsUpdate( IPhysicsObject *pPhysics );
-	virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
+	void VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
 
 	void InputWake( inputdata_t &inputdata );
 	void InputSleep( inputdata_t &inputdata );
@@ -350,22 +350,22 @@ public:
 
 	void EnableMotion( void );
 	bool CanBePickedUpByPhyscannon( void );
-	void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason );
-	void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t reason );
+	void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) override;
+	void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t reason ) override;
 
 	bool GetPropDataAngles( const char *pKeyName, QAngle &vecAngles );
 	float GetCarryDistanceOffset( void );
 
-	int ObjectCaps();
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	int ObjectCaps() override;
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	void GetMassCenter( Vector *pMassCenter );
 	float GetMass() const;
 
 	void ClearFlagsThink( void );
 
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
-	int DrawDebugTextOverlays(void);
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
+	int DrawDebugTextOverlays(void) override;
 	bool IsGib();
 	DECLARE_DATADESC();
 

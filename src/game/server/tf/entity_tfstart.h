@@ -40,7 +40,7 @@ public:
 
 	CTFTeamSpawn();
 
-	void Activate( void );
+	void Activate( void ) override;
 
 	bool IsDisabled( void ) { return m_bDisabled; }
 	void SetDisabled( bool bDisabled ) { m_bDisabled = bDisabled; }
@@ -52,7 +52,7 @@ public:
 	void InputDisable( inputdata_t &inputdata );
 	void InputRoundSpawn( inputdata_t &inputdata );
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	CHandle<CTeamControlPoint> GetControlPoint( void ) { return m_hControlPoint; }
 	CHandle<CTeamControlPointRound> GetRoundBlueSpawn( void ) { return m_hRoundBlueSpawn; }

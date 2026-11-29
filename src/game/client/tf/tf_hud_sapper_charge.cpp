@@ -34,9 +34,9 @@ class CHudSapperChargeMeter : public CHudElement, public EditablePanel
 public:
 	CHudSapperChargeMeter( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
-	virtual void	OnTick( void );
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
+	void	OnTick( void ) override;
 
 private:
 	vgui::ContinuousProgressBar *m_pChargeMeter;

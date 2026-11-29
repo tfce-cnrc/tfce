@@ -12,15 +12,15 @@
 class CEyeballBossBehavior : public Action< CEyeballBoss >
 {
 public:
-	virtual Action< CEyeballBoss > *InitialContainedAction( CEyeballBoss *me );
+	Action< CEyeballBoss > *InitialContainedAction( CEyeballBoss *me ) override;
 
-	virtual ActionResult< CEyeballBoss > OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss > Update( CEyeballBoss *me, float interval );
+	ActionResult< CEyeballBoss > OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss > Update( CEyeballBoss *me, float interval ) override;
 
-	virtual EventDesiredResult< CEyeballBoss > OnInjured( CEyeballBoss *me, const CTakeDamageInfo &info );
-	virtual EventDesiredResult< CEyeballBoss > OnKilled( CEyeballBoss *me, const CTakeDamageInfo &info );
+	EventDesiredResult< CEyeballBoss > OnInjured( CEyeballBoss *me, const CTakeDamageInfo &info ) override;
+	EventDesiredResult< CEyeballBoss > OnKilled( CEyeballBoss *me, const CTakeDamageInfo &info ) override;
 
-	virtual const char *GetName( void ) const	{ return "Behavior"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Behavior"; }		// return name of this action
 
 private:
 	CountdownTimer m_stunCooldownTimer;
@@ -32,10 +32,10 @@ private:
 class CEyeballBossDead : public Action< CEyeballBoss >
 {
 public:
-	virtual ActionResult< CEyeballBoss > OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss > Update( CEyeballBoss *me, float interval );
+	ActionResult< CEyeballBoss > OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss > Update( CEyeballBoss *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "Dead"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Dead"; }		// return name of this action
 
 private:
 	CountdownTimer m_giveUpTimer;

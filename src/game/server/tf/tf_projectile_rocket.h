@@ -26,25 +26,25 @@ public:
 
 	// Creation.
 	static CTFProjectile_Rocket *Create( CBaseEntity *pLauncher, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
-	virtual void Spawn();
-	virtual void Precache();
-	virtual void RocketTouch( CBaseEntity *pOther ) OVERRIDE;
+	void Spawn() override;
+	void Precache() override;
+	void RocketTouch( CBaseEntity *pOther ) OVERRIDE;
 
 	// IScorer interface
-	virtual CBasePlayer *GetScorer( void );
-	virtual CBasePlayer *GetAssistant( void ) { return NULL; }
+	CBasePlayer *GetScorer( void ) override;
+	CBasePlayer *GetAssistant( void ) override { return NULL; }
 
 	void	SetScorer( CBaseEntity *pScorer );
 
 	void	SetCritical( bool bCritical ) { m_bCritical = bCritical; }
 	bool	IsCritical() { return m_bCritical; }
-	virtual int		GetDamageType();
-	virtual int		GetDamageCustom();
-	virtual bool	IsDeflectable() { return true; }
-	virtual void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir );
+	int		GetDamageType() override;
+	int		GetDamageCustom() override;
+	bool	IsDeflectable() override { return true; }
+	void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir ) override;
 
 	void SetDirectHit( bool bDirectHit ){ m_bDirectHit = bDirectHit; }
-	virtual int		GetWeaponID( void ) const { return ( m_bDirectHit ? TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT : TF_WEAPON_ROCKETLAUNCHER ); }
+	int		GetWeaponID( void ) const override { return ( m_bDirectHit ? TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT : TF_WEAPON_ROCKETLAUNCHER ); }
 
 	void SetEyeBallRocket( bool state ){ m_bEyeBallRocket = state; }
 	void SetSpell( bool bSpell ) { m_bSpell = bSpell; }

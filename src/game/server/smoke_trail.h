@@ -22,7 +22,7 @@ public:
 	DECLARE_SERVERCLASS();
 
 	SmokeTrail();
-	virtual bool KeyValue( const char *szKeyName, const char *szValue ); 
+	bool KeyValue( const char *szKeyName, const char *szValue ) override; 
 	void					SetEmit(bool bVal);
 	void					FollowEntity( CBaseEntity *pEntity, const char *pAttachmentName = NULL);
 	static	SmokeTrail*		CreateSmokeTrail();
@@ -129,7 +129,7 @@ public:
 	DECLARE_SERVERCLASS();
 
 	SporeExplosion( void );
-	void Spawn( void );
+	void Spawn( void ) override;
 
 	static SporeExplosion*		CreateSporeExplosion();
 
@@ -164,7 +164,7 @@ public:
 
 	static CFireTrail	*CreateFireTrail( void );
 	void				FollowEntity( CBaseEntity *pEntity, const char *pAttachmentName );
-	void				Precache( void );
+	void				Precache( void ) override;
 
 	CNetworkVar( int, m_nAttachment );
 	CNetworkVar( float, m_flLifetime );
@@ -182,7 +182,7 @@ public:
 	DECLARE_SERVERCLASS();
 
 	DustTrail();
-	virtual bool KeyValue( const char *szKeyName, const char *szValue ); 
+	bool KeyValue( const char *szKeyName, const char *szValue ) override; 
 	void					SetEmit(bool bVal);
 	static	DustTrail*		CreateDustTrail();
 

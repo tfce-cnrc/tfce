@@ -54,7 +54,7 @@ public:
 		m_RandomStream.SetSeed( 1111 ); 
 	}
 
-	virtual bool StartBenchmark()
+	bool StartBenchmark() override
 	{
 		bool bBenchmark = (CommandLine()->FindParm( "-sv_benchmark" ) != 0);
 
@@ -98,7 +98,7 @@ public:
 		return true;
 	}
 
-	virtual void UpdateBenchmark()
+	void UpdateBenchmark() override
 	{
 		// No benchmark running?	
 		if ( m_BenchmarkState == BENCHMARKSTATE_NOT_RUNNING )
@@ -165,7 +165,7 @@ public:
 		}
 	}
 
-	virtual void EndBenchmark( void )
+	void EndBenchmark( void ) override
 	{
 		// Write out the results if we're running the build scripts.
 		float flRunTime = Benchmark_ValidTime() - m_fl_ValidTime_BenchmarkStartTime;
@@ -188,7 +188,7 @@ public:
 		engine->SetDedicatedServerBenchmarkMode( false );
 	}
 
-	virtual bool IsLocalBenchmarkPlayer( CBasePlayer *pPlayer )
+	bool IsLocalBenchmarkPlayer( CBasePlayer *pPlayer ) override
 	{
 		if ( m_BenchmarkState != BENCHMARKSTATE_NOT_RUNNING )
 		{
@@ -292,12 +292,12 @@ public:
 		}
 	}
 
-	virtual bool IsBenchmarkRunning()
+	bool IsBenchmarkRunning() override
 	{
 		return (m_BenchmarkState == BENCHMARKSTATE_RUNNING);
 	}
 
-	virtual int GetTickOffset()
+	int GetTickOffset() override
 	{
 		if ( m_BenchmarkState == BENCHMARKSTATE_RUNNING )
 		{
@@ -356,12 +356,12 @@ public:
 		return crc;
 	}
 
-	virtual int RandomInt( int nMin, int nMax )
+	int RandomInt( int nMin, int nMax ) override
 	{
 		return m_RandomStream.RandomInt( nMin, nMax );
 	}
 
-	virtual float RandomFloat( float nMin, float nMax )
+	float RandomFloat( float nMin, float nMax ) override
 	{
 		return m_RandomStream.RandomInt( nMin, nMax );
 	}

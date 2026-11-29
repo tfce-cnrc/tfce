@@ -40,8 +40,8 @@ class CDustEffect : public CParticleEffect
 public:
 	CDustEffect( const char *pDebugName ) : CParticleEffect( pDebugName ) {}
 
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 	C_Func_Dust		*m_pDust;
 
@@ -62,9 +62,9 @@ public:
 
 						C_Func_Dust();
 	virtual				~C_Func_Dust();
-	virtual void		OnDataChanged( DataUpdateType_t updateType );
-	virtual void		ClientThink();
-	virtual bool		ShouldDraw();
+	void		OnDataChanged( DataUpdateType_t updateType ) override;
+	void		ClientThink() override;
+	bool		ShouldDraw() override;
 
 
 private:

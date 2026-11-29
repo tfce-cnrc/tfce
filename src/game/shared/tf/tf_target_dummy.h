@@ -24,17 +24,17 @@ public:
 	CTFTargetDummy();
 	~CTFTargetDummy() {}
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 	
-	virtual void	Spawn( void );
-	virtual void	Event_Killed( const CTakeDamageInfo &info );
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
+	void	Spawn( void ) override;
+	void	Event_Killed( const CTakeDamageInfo &info ) override;
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
 
 	void DestroyThink();
 	void Destroy();
 	void SpewGibs();
 
-	virtual bool	ShouldCollide( int collisionGroup, int contentsMask ) const;
+	bool	ShouldCollide( int collisionGroup, int contentsMask ) const override;
 
 private:
 	// Gibs.

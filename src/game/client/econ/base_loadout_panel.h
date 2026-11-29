@@ -26,12 +26,12 @@ public:
 	CBaseLoadoutPanel( vgui::Panel *parent, const char *panelName );
 	virtual ~CBaseLoadoutPanel();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void PerformLayout( void );
-	virtual void OnCommand( const char *command );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void PerformLayout( void ) override;
+	void OnCommand( const char *command ) override;
 	void		 ShowPanel( int iClass, bool bBackpack, bool bReturningFromArmory = false );
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	virtual int	 GetNumSlotsPerPage( void ) { return 1; }
 	virtual int	 GetNumColumns( void ) { return 99; }

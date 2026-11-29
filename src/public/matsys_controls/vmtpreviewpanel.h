@@ -39,7 +39,7 @@ public:
 	const char *GetVMT() const;
 
 	// Paints the texture
-	virtual void Paint( void );
+	void Paint( void ) override;
 
 	// View it in 3D or 2D mode
 	void DrawIn3DMode( bool b3DMode );

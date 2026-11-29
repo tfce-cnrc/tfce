@@ -23,14 +23,14 @@ public:
 	CTFHudSpectatorExtras( const char *pElementName );
 	virtual ~CTFHudSpectatorExtras(){}
 
-	virtual bool	ShouldDraw( void ) OVERRIDE;
-	virtual void	OnTick() OVERRIDE;
-	virtual void	Paint() OVERRIDE;
+	bool	ShouldDraw( void ) OVERRIDE;
+	void	OnTick() OVERRIDE;
+	void	Paint() OVERRIDE;
 
 	void RemoveEntity( int nRemove );
 
 private:
-	void Reset( void );
+	void Reset( void ) override;
 
 	typedef struct
 	{

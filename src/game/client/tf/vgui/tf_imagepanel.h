@@ -25,12 +25,12 @@ public:
 
 	CTFImagePanel( vgui::Panel *parent, const char *name );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
+	void ApplySettings( KeyValues *inResourceData ) override;
 	void UpdateBGImage( void );
 	void SetBGTeam( int iTeam ) { m_iBGTeam = iTeam; }
 
 public: // IGameEventListener Interface
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 
 public:
 	char	m_szTeamBG[TF_TEAM_COUNT][MAX_BG_LENGTH];

@@ -30,7 +30,7 @@ public:
 		SetPaintBorderEnabled( false );
 	}
 
-	virtual void Paint()
+	void Paint() override
 	{
 		int w, h;
 		GetSize( w, h );
@@ -39,7 +39,7 @@ public:
 		surface()->DrawFilledRect( 4, 1, w-1, 2 );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 

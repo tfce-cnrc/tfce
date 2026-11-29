@@ -1685,7 +1685,7 @@ public:
 		COMPILE_TIME_ASSERT( bits_BUILD_GROUND == (int)bits_CAP_MOVE_GROUND && bits_BUILD_FLY == (int)bits_CAP_MOVE_FLY && bits_BUILD_JUMP == (int)bits_CAP_MOVE_JUMP && bits_BUILD_CLIMB == (int)bits_CAP_MOVE_CLIMB );
 	}
 
-	bool IsValid( CAI_Node *pNode )
+	bool IsValid( CAI_Node *pNode ) override
 	{
 		int nStaleLinks = 0;
 		if ( !m_pPathfinder->m_bIgnoreStaleLinks )
@@ -1720,7 +1720,7 @@ public:
 		return ( m_pRoute != NULL );
 	}
 
-	bool ShouldContinue()
+	bool ShouldContinue() override
 	{
 		return ( !m_pRoute && m_nTries < MAX_NODE_TRIES );
 	}

@@ -135,7 +135,7 @@ public:
 		m_pRootParent = pEntity->GetRootMoveParent();
 	}
 
-	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		Assert( dynamic_cast<CBaseEntity*>(pHandleEntity) );
 		CBaseEntity *pTestEntity = static_cast<CBaseEntity*>(pHandleEntity);

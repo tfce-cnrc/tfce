@@ -25,10 +25,10 @@ public:
 	static CPhysicsNPCSolver *Create( CAI_BaseNPC *pNPC, CBaseEntity *pPhysicsObject, bool disableCollisions, float separationTime );
 
 	// CBaseEntity
-	virtual void Spawn();
-	virtual void UpdateOnRemove();
-	virtual void Think();
-	virtual void OnRestore()
+	void Spawn() override;
+	void UpdateOnRemove() override;
+	void Think() override;
+	void OnRestore() override
 	{
 		BaseClass::OnRestore();
 		if ( m_allowIntersection )
@@ -38,7 +38,7 @@ public:
 	}
 
 	// IMotionEvent
-	virtual simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular );
+	simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override;
 
 public:
 	CPhysicsNPCSolver *m_pNext;
@@ -371,9 +371,9 @@ public:
 	static CPhysicsEntitySolver *Create( CBaseEntity *pMovingEntity, CBaseEntity *pPhysicsBlocker, float separationTime );
 
 	// CBaseEntity
-	virtual void Spawn();
-	virtual void UpdateOnRemove();
-	virtual void Think();
+	void Spawn() override;
+	void UpdateOnRemove() override;
+	void Think() override;
 
 	// IMotionEvent
 	//virtual simresult_e	Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular );

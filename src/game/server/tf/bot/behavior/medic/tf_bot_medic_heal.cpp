@@ -207,7 +207,7 @@ public:
 		return current;
 	}
 
-	bool Inspect( const CKnownEntity &known )
+	bool Inspect( const CKnownEntity &known ) override
 	{
 		if ( !known.GetEntity() || !known.GetEntity()->IsPlayer() || !known.GetEntity()->IsAlive() || !m_me->IsFriend( known.GetEntity() ) )
 			return true;
@@ -335,7 +335,7 @@ public:
 		m_isInCombat = isInCombat;
 	}
 
-	bool Inspect( const CKnownEntity &known )
+	bool Inspect( const CKnownEntity &known ) override
 	{
 		if ( known.GetEntity()->IsPlayer() )
 		{
@@ -886,7 +886,7 @@ QueryResultType CTFBotMedicHeal::ShouldRetreat( const INextBot *bot ) const
 class CKnownCollector:  public IVision::IForEachKnownEntity
 {
 public:
-	virtual bool Inspect( const CKnownEntity &known )
+	bool Inspect( const CKnownEntity &known ) override
 	{
 		m_vector.AddToTail( &known );
 		return true;

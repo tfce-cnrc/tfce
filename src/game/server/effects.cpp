@@ -45,8 +45,8 @@ class CBubbling : public CBaseEntity
 public:
 	DECLARE_CLASS( CBubbling, CBaseEntity );
 
-	virtual  void	Spawn( void );
-	virtual void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 
 	void	FizzThink( void );
 
@@ -244,9 +244,9 @@ class CEnvTracer : public CPointEntity
 public:
 	DECLARE_CLASS( CEnvTracer, CPointEntity );
 
-	void Spawn( void );
+	void Spawn( void ) override;
 	void TracerThink( void );
-	void Activate( void );
+	void Activate( void ) override;
 
 	DECLARE_DATADESC();
 
@@ -326,9 +326,9 @@ class CGibShooter : public CBaseEntity
 public:
 	DECLARE_CLASS( CGibShooter, CBaseEntity );
 
-	void Spawn( void );
-	void Precache( void );
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	virtual CGib *CreateGib( void );
 
@@ -639,10 +639,10 @@ public:
 	DECLARE_CLASS( CEnvShooter, CGibShooter );
 
 	CEnvShooter() { m_flGibGravityScale = 1.0f; }
-	void		Precache( void );
-	bool		KeyValue( const char *szKeyName, const char *szValue );
+	void		Precache( void ) override;
+	bool		KeyValue( const char *szKeyName, const char *szValue ) override;
 
-	CGib		*CreateGib( void );
+	CGib		*CreateGib( void ) override;
 
 	DECLARE_DATADESC();
 
@@ -785,11 +785,11 @@ public:
 	DECLARE_CLASS( CRotorWashShooter, CEnvShooter );
 	DECLARE_DATADESC();
 
-	virtual void Spawn();
+	void Spawn() override;
 
 public:
 	// Inherited from IRotorWashShooter
-	virtual CBaseEntity *DoWashPush( float flTimeSincePushStarted, const Vector &vecForce );
+	CBaseEntity *DoWashPush( float flTimeSincePushStarted, const Vector &vecForce ) override;
 
 private:
 	// Amount of time we need to spend under the rotor before we shoot
@@ -896,11 +896,11 @@ class CTestEffect : public CBaseEntity
 public:
 	DECLARE_CLASS( CTestEffect, CBaseEntity );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 	// bool	KeyValue( const char *szKeyName, const char *szValue );
-	void Think( void );
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Think( void ) override;
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	int		m_iLoop;
 	int		m_iBeam;
@@ -987,8 +987,8 @@ class CBlood : public CPointEntity
 public:
 	DECLARE_CLASS( CBlood, CPointEntity );
 
-	void	Spawn( void );
-	bool	KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn( void ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	inline	int		Color( void ) { return m_Color; }
 	inline	float 	BloodAmount( void ) { return m_flAmount; }
@@ -1208,9 +1208,9 @@ class CEnvFunnel : public CBaseEntity
 public:
 	DECLARE_CLASS( CEnvFunnel, CBaseEntity );
 
-	void	Spawn( void );
-	void	Precache( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	int		m_iSprite;	// Don't save, precache
 };
@@ -1259,10 +1259,10 @@ class CEnvBeverage : public CBaseEntity
 public:
 	DECLARE_CLASS( CEnvBeverage, CBaseEntity );
 
-	void	Spawn( void );
-	void	Precache( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
-	bool	KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	// Input handlers.
 	void	InputActivate( inputdata_t &inputdata );
@@ -1356,8 +1356,8 @@ class CItemSoda : public CBaseAnimating
 public:
 	DECLARE_CLASS( CItemSoda, CBaseAnimating );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 	void	CanThink ( void );
 	void	CanTouch ( CBaseEntity *pOther );
 
@@ -1446,7 +1446,7 @@ public:
 	DECLARE_SERVERCLASS();
 
 	CPrecipitation();
-	void	Spawn( void );
+	void	Spawn( void ) override;
 
 	CNetworkVar( PrecipitationType_t, m_nPrecipType );
 };
@@ -1495,10 +1495,10 @@ class CEnvWind : public CBaseEntity
 public:
 	DECLARE_CLASS( CEnvWind, CBaseEntity );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 	void	WindThink( void );
-	int		UpdateTransmitState( void );
+	int		UpdateTransmitState( void ) override;
 
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
@@ -1611,8 +1611,8 @@ class CEmbers : public CBaseEntity
 public:
 	DECLARE_CLASS( CEmbers, CBaseEntity );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 
 	void	EmberUse( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 
@@ -1722,8 +1722,8 @@ class CPhysicsWire : public CBaseEntity
 public:
 	DECLARE_CLASS( CPhysicsWire, CBaseEntity );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 
 	DECLARE_DATADESC();
 
@@ -1829,7 +1829,7 @@ class CEnvMuzzleFlash : public CPointEntity
 	DECLARE_CLASS( CEnvMuzzleFlash, CPointEntity );
 
 public:
-	virtual void Spawn();
+	void Spawn() override;
 
 	// Input handlers
 	void	InputFire( inputdata_t &inputdata );
@@ -1991,9 +1991,9 @@ public:
 		m_bCollide = false;
 	}
 
-	void Precache();
-	void Spawn();
-	void Activate();
+	void Precache() override;
+	void Spawn() override;
+	void Activate() override;
 	void StartShooting();
 	void StopShooting();
 	void ShootThink();
@@ -2291,7 +2291,7 @@ public:
 
 	DECLARE_CLASS( CEnvViewPunch, CPointEntity );
 
-	virtual void Spawn();
+	void Spawn() override;
 
 	// Input handlers
 	void InputViewPunch( inputdata_t &inputdata );

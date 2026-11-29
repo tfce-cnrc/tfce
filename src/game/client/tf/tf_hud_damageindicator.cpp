@@ -34,18 +34,18 @@ class CHudDamageIndicator : public CHudElement, public vgui::Panel
 	DECLARE_CLASS_SIMPLE( CHudDamageIndicator, vgui::Panel );
 public:
 	CHudDamageIndicator( const char *pElementName );
-	void Init( void );
-	void VidInit( void );
-	void Reset( void );
-	virtual bool ShouldDraw( void );
+	void Init( void ) override;
+	void VidInit( void ) override;
+	void Reset( void ) override;
+	bool ShouldDraw( void ) override;
 
 	// Handler for our message
 	void MsgFunc_Damage( bf_read &msg );
 
 private:
-	virtual void OnThink();
-	virtual void Paint();
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
+	void OnThink() override;
+	void Paint() override;
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
 
 	// Painting
 	void GetDamagePosition( const Vector &vecDelta, float flRadius, float *xpos, float *ypos, float *flRotation );

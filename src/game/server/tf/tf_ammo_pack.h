@@ -35,8 +35,8 @@ public:
 		m_bCritCanPumpkin = false;
 	}
 
-	virtual void Spawn();
-	virtual void Precache();		
+	void Spawn() override;
+	void Precache() override;		
 
 	void EXPORT DropSoundThink( void );
 	void EXPORT FlyThink( void );
@@ -44,7 +44,7 @@ public:
 
 	void InitAmmoPack( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, int nSkin, bool bEmpty, bool bIsSuicide, float flAmmoRatio = 0.5f );
 
-	virtual unsigned int PhysicsSolidMaskForEntity( void ) const;
+	unsigned int PhysicsSolidMaskForEntity( void ) const override;
 
 	int GiveAmmo( int iCount, int iAmmoType );
 

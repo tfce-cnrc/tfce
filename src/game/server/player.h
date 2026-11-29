@@ -188,47 +188,47 @@ public:
 	void SetParent( CBasePlayer *parent ) { m_pParent = parent; } 
 
 	// IPlayerInfo interface
-	virtual const char *GetName();
-	virtual int			GetUserID();
-	virtual const char *GetNetworkIDString();
-	virtual int			GetTeamIndex();
-	virtual void		ChangeTeam( int iTeamNum );
-	virtual int			GetFragCount();
-	virtual int			GetDeathCount();
-	virtual bool		IsConnected();
-	virtual int			GetArmorValue();
+	const char *GetName() override;
+	int			GetUserID() override;
+	const char *GetNetworkIDString() override;
+	int			GetTeamIndex() override;
+	void		ChangeTeam( int iTeamNum ) override;
+	int			GetFragCount() override;
+	int			GetDeathCount() override;
+	bool		IsConnected() override;
+	int			GetArmorValue() override;
 
-	virtual bool IsHLTV();
-	virtual bool IsReplay();
-	virtual bool IsPlayer();
-	virtual bool IsFakeClient();
-	virtual bool IsDead();
-	virtual bool IsInAVehicle();
-	virtual bool IsObserver();
-	virtual const Vector GetAbsOrigin();
-	virtual const QAngle GetAbsAngles();
-	virtual const Vector GetPlayerMins();
-	virtual const Vector GetPlayerMaxs();
-	virtual const char *GetWeaponName();
-	virtual const char *GetModelName();
-	virtual const int GetHealth();
-	virtual const int GetMaxHealth();
+	bool IsHLTV() override;
+	bool IsReplay() override;
+	bool IsPlayer() override;
+	bool IsFakeClient() override;
+	bool IsDead() override;
+	bool IsInAVehicle() override;
+	bool IsObserver() override;
+	const Vector GetAbsOrigin() override;
+	const QAngle GetAbsAngles() override;
+	const Vector GetPlayerMins() override;
+	const Vector GetPlayerMaxs() override;
+	const char *GetWeaponName() override;
+	const char *GetModelName() override;
+	const int GetHealth() override;
+	const int GetMaxHealth() override;
 
 	// bot specific functions	
-	virtual void SetAbsOrigin( Vector & vec );
-	virtual void SetAbsAngles( QAngle & ang );
-	virtual void RemoveAllItems( bool removeSuit );
-	virtual void SetActiveWeapon( const char *WeaponName );
-	virtual void SetLocalOrigin( const Vector& origin );
-	virtual const Vector GetLocalOrigin( void );
-	virtual void SetLocalAngles( const QAngle& angles );
-	virtual const QAngle GetLocalAngles( void );
-	virtual bool IsEFlagSet( int nEFlagMask );
+	void SetAbsOrigin( Vector & vec ) override;
+	void SetAbsAngles( QAngle & ang ) override;
+	void RemoveAllItems( bool removeSuit ) override;
+	void SetActiveWeapon( const char *WeaponName ) override;
+	void SetLocalOrigin( const Vector& origin ) override;
+	const Vector GetLocalOrigin( void ) override;
+	void SetLocalAngles( const QAngle& angles ) override;
+	const QAngle GetLocalAngles( void ) override;
+	bool IsEFlagSet( int nEFlagMask ) override;
 
-	virtual void RunPlayerMove( CBotCmd *ucmd );
+	void RunPlayerMove( CBotCmd *ucmd ) override;
 	virtual void SetLastUserCommand( const CBotCmd &cmd );
 
-	virtual CBotCmd GetLastUserCommand();
+	CBotCmd GetLastUserCommand() override;
 
 private:
 	CBasePlayer *m_pParent; 
@@ -256,10 +256,10 @@ public:
 	IPlayerInfo *GetPlayerInfo() { return &m_PlayerInfo; }
 	IBotController *GetBotController() { return &m_PlayerInfo; }
 
-	virtual void			SetModel( const char *szModelName );
+	void			SetModel( const char *szModelName ) override;
 	void					SetBodyPitch( float flPitch );
 
-	virtual void			UpdateOnRemove( void );
+	void			UpdateOnRemove( void ) override;
 
 	static CBasePlayer		*CreatePlayer( const char *className, edict_t *ed );
 
@@ -270,25 +270,25 @@ public:
 
 	CPlayerState			*PlayerData( void ) { return &pl; }
 	
-	int						RequiredEdictIndex( void ) { return ENTINDEX(edict()); } 
+	int						RequiredEdictIndex( void ) override { return ENTINDEX(edict()); } 
 
 	void					LockPlayerInPlace( void );
 	void					UnlockPlayer( void );
 
-	virtual void			DrawDebugGeometryOverlays(void);
+	void			DrawDebugGeometryOverlays(void) override;
 	
 	// Networking is about to update this entity, let it override and specify it's own pvs
 	virtual void			SetupVisibility( CBaseEntity *pViewEntity, unsigned char *pvs, int pvssize );
-	virtual int				UpdateTransmitState();
-	virtual int				ShouldTransmit( const CCheckTransmitInfo *pInfo );
+	int				UpdateTransmitState() override;
+	int				ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
 
 	// Returns true if this player wants pPlayer to be moved back in time when this player runs usercmds.
 	// Saves a lot of overhead on the server if we can cull out entities that don't need to lag compensate
 	// (like team members, entities out of our PVS, etc).
 	virtual bool			WantsLagCompensationOnEntity( const CBasePlayer	*pPlayer, const CUserCmd *pCmd, const CBitVec<MAX_EDICTS> *pEntityTransmitBits ) const;
 
-	virtual void			Spawn( void );
-	virtual void			Activate( void );
+	void			Spawn( void ) override;
+	void			Activate( void ) override;
 	virtual void			SharedSpawn(); // Shared between client and server.
 	virtual void			ForceRespawn( void );
 
@@ -301,9 +301,9 @@ public:
 	virtual void			Jump( void );
 	virtual void			Duck( void );
 
-	const char				*GetTracerType( void );
-	void					MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType );
-	void					DoImpactEffect( trace_t &tr, int nDamageType );
+	const char				*GetTracerType( void ) override;
+	void					MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType ) override;
+	void					DoImpactEffect( trace_t &tr, int nDamageType ) override;
 
 #if !defined( NO_ENTITY_PREDICTION )
 	void					AddToPlayerSimulationList( CBaseEntity *other );
@@ -313,7 +313,7 @@ public:
 #endif
 
 	// Physics simulation (player executes it's usercmd's here)
-	virtual void			PhysicsSimulate( void );
+	void			PhysicsSimulate( void ) override;
 
 	// Forces processing of usercmds (e.g., even if game is paused, etc.)
 	void					ForceSimulation();
@@ -321,14 +321,14 @@ public:
 	// Process new user settings from the engine
 	void					ClientSettingsChanged();
 
-	virtual unsigned int	PhysicsSolidMaskForEntity( void ) const;
+	unsigned int	PhysicsSolidMaskForEntity( void ) const override;
 
 	virtual void			PreThink( void );
 	virtual void			PostThink( void );
-	virtual int				TakeHealth( float flHealth, int bitsDamageType );
-	virtual void			TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
+	int				TakeHealth( float flHealth, int bitsDamageType ) override;
+	void			TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
 	bool					ShouldTakeDamageInCommentaryMode( const CTakeDamageInfo &inputInfo );
-	virtual int				OnTakeDamage( const CTakeDamageInfo &info );
+	int				OnTakeDamage( const CTakeDamageInfo &info ) override;
 	virtual void			DamageEffect(float flDamage, int fDamageType);
 
 	virtual void			OnDamagedByExplosion( const CTakeDamageInfo &info );
@@ -340,32 +340,32 @@ public:
 	int						GetBonusProgress() const { return m_iBonusProgress; }
 	int						GetBonusChallenge() const { return m_iBonusChallenge; }
 
-	virtual Vector			EyePosition( );			// position of eyes
-	const QAngle			&EyeAngles( );
+	Vector			EyePosition( ) override;			// position of eyes
+	const QAngle			&EyeAngles( ) override;
 	void					EyePositionAndVectors( Vector *pPosition, Vector *pForward, Vector *pRight, Vector *pUp );
-	virtual const QAngle	&LocalEyeAngles();		// Direction of eyes
+	const QAngle	&LocalEyeAngles() override;		// Direction of eyes
 	void					EyeVectors( Vector *pForward, Vector *pRight = NULL, Vector *pUp = NULL );
 	void					CacheVehicleView( void );	// Calculate and cache the position of the player in the vehicle
 
 	// Sets the view angles
 	void					SnapEyeAngles( const QAngle &viewAngles );
 
-	virtual QAngle			BodyAngles();
-	virtual Vector			BodyTarget( const Vector &posSrc, bool bNoisy);
+	QAngle			BodyAngles() override;
+	Vector			BodyTarget( const Vector &posSrc, bool bNoisy) override;
 	virtual bool			ShouldFadeOnDeath( void ) { return FALSE; }
 	
-	virtual const impactdamagetable_t &GetPhysicsImpactDamageTable();
-	virtual int				OnTakeDamage_Alive( const CTakeDamageInfo &info );
-	virtual void			Event_Killed( const CTakeDamageInfo &info );
+	const impactdamagetable_t &GetPhysicsImpactDamageTable() override;
+	int				OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
+	void			Event_Killed( const CTakeDamageInfo &info ) override;
 	// Notifier that I've killed some other entity. (called from Victim's Event_Killed).
-	virtual void			Event_KilledOther( CBaseEntity *pVictim, const CTakeDamageInfo &info );
+	void			Event_KilledOther( CBaseEntity *pVictim, const CTakeDamageInfo &info ) override;
 
-	virtual void			Event_Dying( const CTakeDamageInfo &info );
+	void			Event_Dying( const CTakeDamageInfo &info ) override;
 
 	bool					IsHLTV( void ) const { return pl.hltv; }
 	bool					IsReplay( void ) const { return pl.replay; }
-	virtual	bool			IsPlayer( void ) const { return true; }			// Spectators return TRUE for this, use IsObserver to separate cases
-	virtual bool			IsNetClient( void ) const { return true; }		// Bots should return FALSE for this, they can't receive NET messages
+	bool			IsPlayer( void ) const override { return true; }			// Spectators return TRUE for this, use IsObserver to separate cases
+	bool			IsNetClient( void ) const override { return true; }		// Bots should return FALSE for this, they can't receive NET messages
 																			// Spectators should return TRUE for this
 
 	virtual bool			IsFakeClient( void ) const;
@@ -407,10 +407,10 @@ public:
 	virtual float			CalcRoll (const QAngle& angles, const Vector& velocity, float rollangle, float rollspeed);
 	void					CalcViewRoll( QAngle& eyeAngles );
 
-	virtual int				Save( ISave &save );
-	virtual int				Restore( IRestore &restore );
-	virtual bool			ShouldSavePhysics();
-	virtual void			OnRestore( void );
+	int				Save( ISave &save ) override;
+	int				Restore( IRestore &restore ) override;
+	bool			ShouldSavePhysics() override;
+	void			OnRestore( void ) override;
 
 	virtual void			PackDeadPlayerItems( void );
 	virtual void			RemoveAllItems( bool removeSuit );
@@ -419,11 +419,11 @@ public:
 	bool					HasPhysicsFlag( unsigned int flag ) { return (m_afPhysicsFlags & flag) != 0; }
 
 	// Weapon stuff
-	virtual Vector			Weapon_ShootPosition( );
-	virtual bool			Weapon_CanUse( CBaseCombatWeapon *pWeapon );
-	virtual void			Weapon_Equip( CBaseCombatWeapon *pWeapon );
-	virtual	void			Weapon_Drop( CBaseCombatWeapon *pWeapon, const Vector *pvecTarget /* = NULL */, const Vector *pVelocity /* = NULL */ );
-	virtual	bool			Weapon_Switch( CBaseCombatWeapon *pWeapon, int viewmodelindex = 0 );		// Switch to given weapon if has ammo (false if failed)
+	Vector			Weapon_ShootPosition( ) override;
+	bool			Weapon_CanUse( CBaseCombatWeapon *pWeapon ) override;
+	void			Weapon_Equip( CBaseCombatWeapon *pWeapon ) override;
+	void			Weapon_Drop( CBaseCombatWeapon *pWeapon, const Vector *pvecTarget /* = NULL */, const Vector *pVelocity /* = NULL */ ) override;
+	bool			Weapon_Switch( CBaseCombatWeapon *pWeapon, int viewmodelindex = 0 ) override;		// Switch to given weapon if has ammo (false if failed)
 	virtual void			Weapon_SetLast( CBaseCombatWeapon *pWeapon );
 	virtual bool			Weapon_ShouldSetLast( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon ) { return true; }
 	virtual bool			Weapon_ShouldSelectItem( CBaseCombatWeapon *pWeapon );
@@ -441,8 +441,8 @@ public:
 	void					RumbleEffect( unsigned char index, unsigned char rumbleData, unsigned char rumbleFlags );
 	
 	// Player is moved across the transition by other means
-	virtual int				ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
-	virtual void			Precache( void );
+	int				ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	void			Precache( void ) override;
 	bool					IsOnLadder( void );
 	virtual void			ExitLadder() {}
 	virtual surfacedata_t	*GetLadderSurface( const Vector &origin );
@@ -464,7 +464,7 @@ public:
 
 	virtual void			OnEmitFootstepSound( const CSoundParameters& params, const Vector& vecOrigin, float fVolume ) {}
 
-	Class_T					Classify ( void );
+	Class_T					Classify ( void ) override;
 	virtual void			SetAnimation( PLAYER_ANIM playerAnim );
 	void					SetWeaponAnimType( const char *szExtention );
 
@@ -508,7 +508,7 @@ public:
 	virtual CBaseEntity		*EntSelectSpawnPoint( void );
 
 	// Vehicles
-	virtual bool			IsInAVehicle( void ) const;
+	bool			IsInAVehicle( void ) const override;
 			bool			CanEnterVehicle( IServerVehicle *pVehicle, int nRole );
 	virtual bool			GetInVehicle( IServerVehicle *pVehicle, int nRole );
 	virtual void			LeaveVehicle( const Vector &vecExitPoint = vec3_origin, const QAngle &vecExitAngles = vec3_angle );
@@ -518,14 +518,14 @@ public:
 	// override these for 
 	virtual void			OnVehicleStart() {}
 	virtual void			OnVehicleEnd( Vector &playerDestPosition ) {} 
-	IServerVehicle			*GetVehicle();
-	CBaseEntity				*GetVehicleEntity( void );
+	IServerVehicle			*GetVehicle() override;
+	CBaseEntity				*GetVehicleEntity( void ) override;
 	bool					UsingStandardWeaponsInVehicle( void );
 	
 	void					AddPoints( int score, bool bAllowNegativeScore );
 	void					AddPointsToTeam( int score, bool bAllowNegativeScore );
 	virtual bool			BumpWeapon( CBaseCombatWeapon *pWeapon );
-	bool					RemovePlayerItem( CBaseCombatWeapon *pItem );
+	bool					RemovePlayerItem( CBaseCombatWeapon *pItem ) override;
 	CBaseEntity				*HasNamedPlayerItem( const char *pszItemName );
 	bool 					HasWeapons( void );// do I have ANY weapons?
 	virtual void			SelectLastItem(void);
@@ -603,7 +603,7 @@ public:
 	float					GetTimeSinceLastUserCommand( void ) { return ( !IsConnected() || IsFakeClient() || IsBot() ) ? 0.f : gpGlobals->curtime - m_flLastUserCommandTime; }
 
 	// Team Handling
-	virtual void			ChangeTeam( int iTeamNum ) OVERRIDE { ChangeTeam( iTeamNum, false, false ); }
+	void			ChangeTeam( int iTeamNum ) OVERRIDE { ChangeTeam( iTeamNum, false, false ); }
 	virtual void			ChangeTeam( int iTeamNum, bool bAutoTeam, bool bSilent, bool bAutoBalance = false );
 
 	// say/sayteam allowed?
@@ -617,7 +617,7 @@ public:
 	const QAngle& GetPunchAngle();
 	void SetPunchAngle( const QAngle &punchAngle );
 
-	virtual void DoMuzzleFlash();
+	void DoMuzzleFlash() override;
 
 	const char *GetLastKnownPlaceName( void ) const	{ return m_szLastPlaceName; }	// return the last nav place name the player occupied
 
@@ -625,7 +625,7 @@ public:
 
 	virtual void			CreateRagdollEntity( void ) { return; }
 
-	virtual void			HandleAnimEvent( animevent_t *pEvent );
+	void			HandleAnimEvent( animevent_t *pEvent ) override;
 
 #if defined USES_ECON_ITEMS
 	// Wearables
@@ -638,21 +638,21 @@ public:
 	// Player Physics Shadow
 	void					SetupVPhysicsShadow( const Vector &vecAbsOrigin, const Vector &vecAbsVelocity, CPhysCollide *pStandModel, const char *pStandHullName, CPhysCollide *pCrouchModel, const char *pCrouchHullName );
 	IPhysicsPlayerController* GetPhysicsController() { return m_pPhysicsController; }
-	virtual void			VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
-	void					VPhysicsUpdate( IPhysicsObject *pPhysics );
-	virtual void			VPhysicsShadowUpdate( IPhysicsObject *pPhysics );
+	void			VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
+	void					VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
+	void			VPhysicsShadowUpdate( IPhysicsObject *pPhysics ) override;
 	virtual bool			IsFollowingPhysics( void ) { return false; }
 	bool					IsRideablePhysics( IPhysicsObject *pPhysics );
 	IPhysicsObject			*GetGroundVPhysics();
 
-	virtual void			Touch( CBaseEntity *pOther );
+	void			Touch( CBaseEntity *pOther ) override;
 	void					SetTouchedPhysics( bool bTouch );
 	bool					TouchedPhysics( void );
-	Vector					GetSmoothedVelocity( void );
+	Vector					GetSmoothedVelocity( void ) override;
 
-	virtual	void			RefreshCollisionBounds( void );
+	void			RefreshCollisionBounds( void ) override;
 	virtual void			InitVCollision( const Vector &vecAbsOrigin, const Vector &vecAbsVelocity );
-	virtual void			VPhysicsDestroyObject();
+	void			VPhysicsDestroyObject() override;
 	void					SetVCollisionState( const Vector &vecAbsOrigin, const Vector &vecAbsVelocity, int collisionState );
 	void					PostThinkVPhysics( void );
 	virtual void			UpdatePhysicsShadowToCurrentPosition();

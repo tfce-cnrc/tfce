@@ -42,8 +42,8 @@ public:
 	CAI_NetworkManager(void);
 	virtual ~CAI_NetworkManager(void);
 	
-	void			Spawn ();
-	virtual	int		ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
+	void			Spawn () override;
+	int		ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
 	void			RebuildNetworkGraph();			// Used in WC edit mode
 	void			StartRebuild();			// Used in WC edit mode
 	void			LoadNetworkGraph();

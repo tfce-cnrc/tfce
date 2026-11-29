@@ -30,8 +30,8 @@ public:
 
 	bool IsFor( CTFBot *who ) const;				// return true if this hint applies to the given entity
 
-	virtual void Spawn( void );
-	virtual void UpdateOnRemove( void );
+	void Spawn( void ) override;
+	void UpdateOnRemove( void ) override;
 
 	void InputEnable( inputdata_t &inputdata );
 	void InputDisable( inputdata_t &inputdata );

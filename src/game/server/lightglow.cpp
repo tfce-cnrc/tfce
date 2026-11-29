@@ -28,9 +28,9 @@ public:
 
 					CLightGlow();
 					
-	virtual void	Spawn( void );
-	virtual void	Activate( void );
-	virtual int		UpdateTransmitState( void );
+	void	Spawn( void ) override;
+	void	Activate( void ) override;
+	int		UpdateTransmitState( void ) override;
 
 	void InputColor(inputdata_t &data);
 

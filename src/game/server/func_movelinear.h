@@ -22,19 +22,19 @@ class CFuncMoveLinear : public CBaseToggle
 public:
 	DECLARE_CLASS( CFuncMoveLinear, CBaseToggle );
 
-	void		Spawn( void );
-	void		Precache( void );
-	bool		CreateVPhysics( void );
-	bool		ShouldSavePhysics( void );
+	void		Spawn( void ) override;
+	void		Precache( void ) override;
+	bool		CreateVPhysics( void ) override;
+	bool		ShouldSavePhysics( void ) override;
 
 	void		MoveTo(Vector vPosition, float flSpeed);
-	void		Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
-	void		MoveDone( void );
+	void		Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
+	void		MoveDone( void ) override;
 	void		StopMoveSound( void );
-	void		Blocked( CBaseEntity *pOther );
+	void		Blocked( CBaseEntity *pOther ) override;
 	void		SetPosition( float flPosition );
 
-	int			DrawDebugTextOverlays(void);
+	int			DrawDebugTextOverlays(void) override;
 
 	// Input handlers
 	void InputOpen( inputdata_t &inputdata );

@@ -2820,7 +2820,7 @@ void CTeamplayRoundBasedRules::CleanUpMap()
 			m_pRules = assert_cast<CTeamplayRoundBasedRules*>( GameRules() );
 		}
 
-		virtual bool ShouldCreateEntity( const char *pClassname )
+		bool ShouldCreateEntity( const char *pClassname ) override
 		{
 			// Don't recreate the preserved entities.
 			if ( m_pRules->ShouldCreateEntity( pClassname ) )
@@ -2836,7 +2836,7 @@ void CTeamplayRoundBasedRules::CleanUpMap()
 		}
 
 
-		virtual CBaseEntity* CreateNextEntity( const char *pClassname )
+		CBaseEntity* CreateNextEntity( const char *pClassname ) override
 		{
 			if ( m_iIterator == g_MapEntityRefs.InvalidIndex() )
 			{

@@ -62,28 +62,28 @@ public:
 	CTeamplayRules();
 	virtual ~CTeamplayRules() {};
 
-	virtual void Precache( void );
+	void Precache( void ) override;
 
-	virtual bool ClientCommand( CBaseEntity *pEdict, const CCommand &args );
-	virtual void ClientSettingsChanged( CBasePlayer *pPlayer );
-	virtual bool IsTeamplay( void );
-	virtual bool FPlayerCanTakeDamage( CBasePlayer *pPlayer, CBaseEntity *pAttacker, const CTakeDamageInfo &info );
-	virtual int PlayerRelationship( CBaseEntity *pPlayer, CBaseEntity *pTarget );
-	virtual bool PlayerCanHearChat( CBasePlayer *pListener, CBasePlayer *pSpeaker );
-	virtual const char *GetTeamID( CBaseEntity *pEntity );
-	virtual bool ShouldAutoAim( CBasePlayer *pPlayer, edict_t *target );
-	virtual int IPointsForKill( CBasePlayer *pAttacker, CBasePlayer *pKilled );
-	virtual void InitHUD( CBasePlayer *pl );
-	virtual void DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &info );
-	virtual const char *GetGameDescription( void ) { return "Teamplay"; }  // this is the game name that gets seen in the server browser
-	virtual void PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &info );
-	virtual void Think ( void );
-	virtual int GetTeamIndex( const char *pTeamName );
-	virtual const char *GetIndexedTeamName( int teamIndex );
-	virtual bool IsValidTeam( const char *pTeamName );
-	virtual const char *SetDefaultPlayerTeam( CBasePlayer *pPlayer );
-	virtual void ChangePlayerTeam( CBasePlayer *pPlayer, const char *pTeamName, bool bKill, bool bGib );
-	virtual void ClientDisconnected( edict_t *pClient );
+	bool ClientCommand( CBaseEntity *pEdict, const CCommand &args ) override;
+	void ClientSettingsChanged( CBasePlayer *pPlayer ) override;
+	bool IsTeamplay( void ) override;
+	bool FPlayerCanTakeDamage( CBasePlayer *pPlayer, CBaseEntity *pAttacker, const CTakeDamageInfo &info ) override;
+	int PlayerRelationship( CBaseEntity *pPlayer, CBaseEntity *pTarget ) override;
+	bool PlayerCanHearChat( CBasePlayer *pListener, CBasePlayer *pSpeaker ) override;
+	const char *GetTeamID( CBaseEntity *pEntity ) override;
+	bool ShouldAutoAim( CBasePlayer *pPlayer, edict_t *target ) override;
+	int IPointsForKill( CBasePlayer *pAttacker, CBasePlayer *pKilled ) override;
+	void InitHUD( CBasePlayer *pl ) override;
+	void DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &info ) override;
+	const char *GetGameDescription( void ) override { return "Teamplay"; }  // this is the game name that gets seen in the server browser
+	void PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &info ) override;
+	void Think ( void ) override;
+	int GetTeamIndex( const char *pTeamName ) override;
+	const char *GetIndexedTeamName( int teamIndex ) override;
+	bool IsValidTeam( const char *pTeamName ) override;
+	const char *SetDefaultPlayerTeam( CBasePlayer *pPlayer ) override;
+	void ChangePlayerTeam( CBasePlayer *pPlayer, const char *pTeamName, bool bKill, bool bGib ) override;
+	void ClientDisconnected( edict_t *pClient ) override;
 	virtual bool TimerMayExpire( void ) { return true; }
 
 	// A game has been won by the specified team

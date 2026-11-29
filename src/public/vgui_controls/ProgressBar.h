@@ -43,9 +43,9 @@ public:
 	void SetMargin( int pixels );
 	int GetMargin();
 	
-	virtual void ApplySettings(KeyValues *inResourceData);
-	virtual void GetSettings(KeyValues *outResourceData);
-	virtual const char *GetDescription();
+	void ApplySettings(KeyValues *inResourceData) override;
+	void GetSettings(KeyValues *outResourceData) override;
+	const char *GetDescription() override;
 
 	// returns the number of segment blocks drawn
 	int GetDrawnSegmentCount();
@@ -62,10 +62,10 @@ public:
 	void SetProgressDirection( int val ) { m_iProgressDirection = val; }
 
 protected:
-	virtual void Paint();
+	void Paint() override;
 	void PaintSegment( int &x, int &y, int tall, int wide );
-	virtual void PaintBackground();
-	virtual void ApplySchemeSettings(IScheme *pScheme);
+	void PaintBackground() override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
 	MESSAGE_FUNC_PARAMS( OnDialogVariablesChanged, "DialogVariables", dialogVariables );
 	/* CUSTOM MESSAGE HANDLING
 		"SetProgress"
@@ -99,7 +99,7 @@ public:
 	void SetGainColor( Color color ) { m_colorGain = color; }
 	void SetLossColor( Color color ) { m_colorLoss = color; }
 
-	virtual void Paint();
+	void Paint() override;
 
 protected:
 	float _prevProgress;

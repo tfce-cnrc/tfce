@@ -304,18 +304,18 @@ public:
 	}
 
 	// INextBotEventResponder propagation ----------------------------------------------------------------------
-	virtual INextBotEventResponder *FirstContainedResponder( void ) const
+	INextBotEventResponder *FirstContainedResponder( void ) const override
 	{
 		return m_action;
 	}
 
-	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override
 	{
 		return NULL;
 	}
 
 	// IContextualQuery propagation ----------------------------------------------------------------------------
-	virtual QueryResultType ShouldPickUp( const INextBot *me, CBaseEntity *item ) const		// if the desired item was available right now, should we pick it up?
+	QueryResultType ShouldPickUp( const INextBot *me, CBaseEntity *item ) const override		// if the desired item was available right now, should we pick it up?
 	{
 		QueryResultType result = ANSWER_UNDEFINED;
 
@@ -345,7 +345,7 @@ public:
 		return result;
 	}
 
-	virtual QueryResultType ShouldHurry( const INextBot *me ) const					// are we in a hurry?
+	QueryResultType ShouldHurry( const INextBot *me ) const override					// are we in a hurry?
 	{
 		QueryResultType result = ANSWER_UNDEFINED;
 
@@ -375,7 +375,7 @@ public:
 		return result;
 	}
 
-	virtual QueryResultType ShouldRetreat( const INextBot *me ) const					// is it time to retreat?
+	QueryResultType ShouldRetreat( const INextBot *me ) const override					// is it time to retreat?
 	{
 		QueryResultType result = ANSWER_UNDEFINED;
 
@@ -405,7 +405,7 @@ public:
 		return result;
 	}
 
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const	// should we attack "them"?
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override	// should we attack "them"?
 	{
 		QueryResultType result = ANSWER_UNDEFINED;
 
@@ -435,7 +435,7 @@ public:
 		return result;
 	}
 
-	virtual QueryResultType IsHindrance( const INextBot *me, CBaseEntity *blocker ) const	// return true if we should wait for 'blocker' that is across our path somewhere up ahead.
+	QueryResultType IsHindrance( const INextBot *me, CBaseEntity *blocker ) const override	// return true if we should wait for 'blocker' that is across our path somewhere up ahead.
 	{
 		QueryResultType result = ANSWER_UNDEFINED;
 
@@ -466,7 +466,7 @@ public:
 	}
 
 
-	virtual Vector SelectTargetPoint( const INextBot *me, const CBaseCombatCharacter *subject ) const		// given a subject, return the world space position we should aim at
+	Vector SelectTargetPoint( const INextBot *me, const CBaseCombatCharacter *subject ) const override		// given a subject, return the world space position we should aim at
 	{
 		Vector result = vec3_origin;
 
@@ -502,7 +502,7 @@ public:
 	 * This is most useful for bots derived from CBasePlayer that go through
 	 * the player movement system.
 	 */
-	virtual QueryResultType IsPositionAllowed( const INextBot *me, const Vector &pos ) const
+	QueryResultType IsPositionAllowed( const INextBot *me, const Vector &pos ) const override
 	{
 		QueryResultType result = ANSWER_UNDEFINED;
 
@@ -534,7 +534,7 @@ public:
 
 
 
-	virtual const CKnownEntity *SelectMoreDangerousThreat( const INextBot *me, const CBaseCombatCharacter *subject, const CKnownEntity *threat1, const CKnownEntity *threat2 ) const	// return the more dangerous of the two threats, or NULL if we have no opinion
+	const CKnownEntity *SelectMoreDangerousThreat( const INextBot *me, const CBaseCombatCharacter *subject, const CKnownEntity *threat1, const CKnownEntity *threat2 ) const override	// return the more dangerous of the two threats, or NULL if we have no opinion
 	{
 		const CKnownEntity *result = NULL;
 
@@ -712,8 +712,8 @@ public:
 	virtual bool IsAbleToBlockMovementOf( const INextBot *botInMotion ) const	{ return true; }
 
 	// INextBotEventResponder propagation ----------------------------------------------------------------------
-	virtual INextBotEventResponder *FirstContainedResponder( void ) const;
-	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const;
+	INextBotEventResponder *FirstContainedResponder( void ) const override;
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override;
 
 
 private:
@@ -878,47 +878,47 @@ private:
 	 * Translate incoming events into Action events
 	 * DO NOT OVERRIDE THESE METHODS
 	 */
-	virtual void OnLeaveGround( CBaseEntity *ground )					{ PROCESS_EVENT_WITH_1_ARG( OnLeaveGround, ground ); }
-	virtual void OnLandOnGround( CBaseEntity *ground )					{ PROCESS_EVENT_WITH_1_ARG( OnLandOnGround, ground ); }
-	virtual void OnContact( CBaseEntity *other, CGameTrace *result )	{ PROCESS_EVENT_WITH_2_ARGS( OnContact, other, result ); }
-	virtual void OnMoveToSuccess( const Path *path )					{ PROCESS_EVENT_WITH_1_ARG( OnMoveToSuccess, path ); }
-	virtual void OnMoveToFailure( const Path *path, MoveToFailureType reason )	{ PROCESS_EVENT_WITH_2_ARGS( OnMoveToFailure, path, reason ); }
-	virtual void OnStuck( void )										{ PROCESS_EVENT( OnStuck ); }
-	virtual void OnUnStuck( void )										{ PROCESS_EVENT( OnUnStuck ); }
-	virtual void OnPostureChanged( void )								{ PROCESS_EVENT( OnPostureChanged ); }
-	virtual void OnAnimationActivityComplete( int activity )			{ PROCESS_EVENT_WITH_1_ARG( OnAnimationActivityComplete, activity ); }
-	virtual void OnAnimationActivityInterrupted( int activity )			{ PROCESS_EVENT_WITH_1_ARG( OnAnimationActivityInterrupted, activity ); }
-	virtual void OnAnimationEvent( animevent_t *event )					{ PROCESS_EVENT_WITH_1_ARG( OnAnimationEvent, event ); }
-	virtual void OnIgnite( void )										{ PROCESS_EVENT( OnIgnite ); }
-	virtual void OnInjured( const CTakeDamageInfo &info )				{ PROCESS_EVENT_WITH_1_ARG( OnInjured, info ); }
-	virtual void OnKilled( const CTakeDamageInfo &info )				{ PROCESS_EVENT_WITH_1_ARG( OnKilled, info ); }
-	virtual void OnOtherKilled( CBaseCombatCharacter *victim, const CTakeDamageInfo &info )	{ PROCESS_EVENT_WITH_2_ARGS( OnOtherKilled, victim, info ); }
-	virtual void OnSight( CBaseEntity *subject )						{ PROCESS_EVENT_WITH_1_ARG( OnSight, subject ); }
-	virtual void OnLostSight( CBaseEntity *subject )					{ PROCESS_EVENT_WITH_1_ARG( OnLostSight, subject ); }
-	virtual void OnSound( CBaseEntity *source, const Vector &pos, KeyValues *keys )					{ PROCESS_EVENT_WITH_3_ARGS( OnSound, source, pos, keys ); }
-	virtual void OnSpokeConcept( CBaseCombatCharacter *who, AIConcept_t concept, AI_Response *response )	{ PROCESS_EVENT_WITH_3_ARGS( OnSpokeConcept, who, concept, response ); }
-	virtual void OnWeaponFired( CBaseCombatCharacter *whoFired, CBaseCombatWeapon *weapon )			{ PROCESS_EVENT_WITH_2_ARGS( OnWeaponFired, whoFired, weapon ); }
-	virtual void OnNavAreaChanged( CNavArea *newArea, CNavArea *oldArea )	{ PROCESS_EVENT_WITH_2_ARGS( OnNavAreaChanged, newArea, oldArea ); }
-	virtual void OnModelChanged( void )									{ PROCESS_EVENT( OnModelChanged ); }
-	virtual void OnPickUp( CBaseEntity *item, CBaseCombatCharacter *giver )	{ PROCESS_EVENT_WITH_2_ARGS( OnPickUp, item, giver ); }
-	virtual void OnDrop( CBaseEntity *item )							{ PROCESS_EVENT_WITH_1_ARG( OnDrop, item ); }
-	virtual void OnActorEmoted( CBaseCombatCharacter *emoter, int emote )	{ PROCESS_EVENT_WITH_2_ARGS( OnActorEmoted, emoter, emote ); }
+	void OnLeaveGround( CBaseEntity *ground ) override					{ PROCESS_EVENT_WITH_1_ARG( OnLeaveGround, ground ); }
+	void OnLandOnGround( CBaseEntity *ground ) override					{ PROCESS_EVENT_WITH_1_ARG( OnLandOnGround, ground ); }
+	void OnContact( CBaseEntity *other, CGameTrace *result ) override	{ PROCESS_EVENT_WITH_2_ARGS( OnContact, other, result ); }
+	void OnMoveToSuccess( const Path *path ) override					{ PROCESS_EVENT_WITH_1_ARG( OnMoveToSuccess, path ); }
+	void OnMoveToFailure( const Path *path, MoveToFailureType reason ) override	{ PROCESS_EVENT_WITH_2_ARGS( OnMoveToFailure, path, reason ); }
+	void OnStuck( void ) override										{ PROCESS_EVENT( OnStuck ); }
+	void OnUnStuck( void ) override										{ PROCESS_EVENT( OnUnStuck ); }
+	void OnPostureChanged( void ) override								{ PROCESS_EVENT( OnPostureChanged ); }
+	void OnAnimationActivityComplete( int activity ) override			{ PROCESS_EVENT_WITH_1_ARG( OnAnimationActivityComplete, activity ); }
+	void OnAnimationActivityInterrupted( int activity ) override			{ PROCESS_EVENT_WITH_1_ARG( OnAnimationActivityInterrupted, activity ); }
+	void OnAnimationEvent( animevent_t *event ) override					{ PROCESS_EVENT_WITH_1_ARG( OnAnimationEvent, event ); }
+	void OnIgnite( void ) override										{ PROCESS_EVENT( OnIgnite ); }
+	void OnInjured( const CTakeDamageInfo &info ) override				{ PROCESS_EVENT_WITH_1_ARG( OnInjured, info ); }
+	void OnKilled( const CTakeDamageInfo &info ) override				{ PROCESS_EVENT_WITH_1_ARG( OnKilled, info ); }
+	void OnOtherKilled( CBaseCombatCharacter *victim, const CTakeDamageInfo &info ) override	{ PROCESS_EVENT_WITH_2_ARGS( OnOtherKilled, victim, info ); }
+	void OnSight( CBaseEntity *subject ) override						{ PROCESS_EVENT_WITH_1_ARG( OnSight, subject ); }
+	void OnLostSight( CBaseEntity *subject ) override					{ PROCESS_EVENT_WITH_1_ARG( OnLostSight, subject ); }
+	void OnSound( CBaseEntity *source, const Vector &pos, KeyValues *keys ) override					{ PROCESS_EVENT_WITH_3_ARGS( OnSound, source, pos, keys ); }
+	void OnSpokeConcept( CBaseCombatCharacter *who, AIConcept_t concept, AI_Response *response ) override	{ PROCESS_EVENT_WITH_3_ARGS( OnSpokeConcept, who, concept, response ); }
+	void OnWeaponFired( CBaseCombatCharacter *whoFired, CBaseCombatWeapon *weapon ) override			{ PROCESS_EVENT_WITH_2_ARGS( OnWeaponFired, whoFired, weapon ); }
+	void OnNavAreaChanged( CNavArea *newArea, CNavArea *oldArea ) override	{ PROCESS_EVENT_WITH_2_ARGS( OnNavAreaChanged, newArea, oldArea ); }
+	void OnModelChanged( void ) override									{ PROCESS_EVENT( OnModelChanged ); }
+	void OnPickUp( CBaseEntity *item, CBaseCombatCharacter *giver ) override	{ PROCESS_EVENT_WITH_2_ARGS( OnPickUp, item, giver ); }
+	void OnDrop( CBaseEntity *item ) override							{ PROCESS_EVENT_WITH_1_ARG( OnDrop, item ); }
+	void OnActorEmoted( CBaseCombatCharacter *emoter, int emote ) override	{ PROCESS_EVENT_WITH_2_ARGS( OnActorEmoted, emoter, emote ); }
 
-	virtual void OnCommandAttack( CBaseEntity *victim )					{ PROCESS_EVENT_WITH_1_ARG( OnCommandAttack, victim ); }
-	virtual void OnCommandApproach( const Vector &pos, float range )	{ PROCESS_EVENT_WITH_2_ARGS( OnCommandApproach, pos, range ); }
-	virtual void OnCommandApproach( CBaseEntity *goal )					{ PROCESS_EVENT_WITH_1_ARG( OnCommandApproach, goal ); }
-	virtual void OnCommandRetreat( CBaseEntity *threat, float range )	{ PROCESS_EVENT_WITH_2_ARGS( OnCommandRetreat, threat, range ); }
-	virtual void OnCommandPause( float duration )						{ PROCESS_EVENT_WITH_1_ARG( OnCommandPause, duration ); }
-	virtual void OnCommandResume( void )								{ PROCESS_EVENT( OnCommandResume ); }
-	virtual void OnCommandString( const char *command )					{ PROCESS_EVENT_WITH_1_ARG( OnCommandString, command ); }
+	void OnCommandAttack( CBaseEntity *victim ) override					{ PROCESS_EVENT_WITH_1_ARG( OnCommandAttack, victim ); }
+	void OnCommandApproach( const Vector &pos, float range ) override	{ PROCESS_EVENT_WITH_2_ARGS( OnCommandApproach, pos, range ); }
+	void OnCommandApproach( CBaseEntity *goal ) override					{ PROCESS_EVENT_WITH_1_ARG( OnCommandApproach, goal ); }
+	void OnCommandRetreat( CBaseEntity *threat, float range ) override	{ PROCESS_EVENT_WITH_2_ARGS( OnCommandRetreat, threat, range ); }
+	void OnCommandPause( float duration ) override						{ PROCESS_EVENT_WITH_1_ARG( OnCommandPause, duration ); }
+	void OnCommandResume( void ) override								{ PROCESS_EVENT( OnCommandResume ); }
+	void OnCommandString( const char *command ) override					{ PROCESS_EVENT_WITH_1_ARG( OnCommandString, command ); }
 
-	virtual void OnShoved( CBaseEntity *pusher )						{ PROCESS_EVENT_WITH_1_ARG( OnShoved, pusher ); }
-	virtual void OnBlinded( CBaseEntity *blinder )						{ PROCESS_EVENT_WITH_1_ARG( OnBlinded, blinder ); }
-	virtual void OnTerritoryContested( int territoryID )				{ PROCESS_EVENT_WITH_1_ARG( OnTerritoryContested, territoryID ); }
-	virtual void OnTerritoryCaptured( int territoryID )					{ PROCESS_EVENT_WITH_1_ARG( OnTerritoryCaptured, territoryID ); }
-	virtual void OnTerritoryLost( int territoryID )						{ PROCESS_EVENT_WITH_1_ARG( OnTerritoryLost, territoryID ); }
-	virtual void OnWin( void )											{ PROCESS_EVENT( OnWin ); }
-	virtual void OnLose( void )											{ PROCESS_EVENT( OnLose ); }
+	void OnShoved( CBaseEntity *pusher ) override						{ PROCESS_EVENT_WITH_1_ARG( OnShoved, pusher ); }
+	void OnBlinded( CBaseEntity *blinder ) override						{ PROCESS_EVENT_WITH_1_ARG( OnBlinded, blinder ); }
+	void OnTerritoryContested( int territoryID ) override				{ PROCESS_EVENT_WITH_1_ARG( OnTerritoryContested, territoryID ); }
+	void OnTerritoryCaptured( int territoryID ) override					{ PROCESS_EVENT_WITH_1_ARG( OnTerritoryCaptured, territoryID ); }
+	void OnTerritoryLost( int territoryID ) override						{ PROCESS_EVENT_WITH_1_ARG( OnTerritoryLost, territoryID ); }
+	void OnWin( void ) override											{ PROCESS_EVENT( OnWin ); }
+	void OnLose( void ) override											{ PROCESS_EVENT( OnLose ); }
 
 	friend class Behavior< Actor>;							// the containing Behavior class
 	Behavior< Actor > *m_behavior;							// the Behavior this Action is part of

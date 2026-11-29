@@ -25,8 +25,8 @@ public:
 					C_TESparks( void );
 	virtual			~C_TESparks( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
-	virtual void	Precache( void );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
+	void	Precache( void ) override;
 
 	int m_nMagnitude;
 	int m_nTrailLength;

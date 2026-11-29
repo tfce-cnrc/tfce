@@ -23,8 +23,8 @@ public:
 	IVision( INextBot *bot );
 	virtual ~IVision() { }
 
-	virtual void Reset( void );									// reset to initial state
-	virtual void Update( void );								// update internal state
+	void Reset( void ) override;									// reset to initial state
+	void Update( void ) override;								// update internal state
 
 	//-- attention/short term memory interface follows ------------------------------------------
 

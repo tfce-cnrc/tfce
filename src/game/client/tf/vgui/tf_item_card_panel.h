@@ -39,8 +39,8 @@ public:
 	CRepeatingContainer( Panel *pParent, const char *pszName );
 	virtual ~CRepeatingContainer();
 
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void PerformLayout() OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void PerformLayout() OVERRIDE;
 
 	Panel* GetRepeatingChild( int nIndex ) const { return m_vecChildren[ nIndex ]; }
 private:
@@ -66,11 +66,11 @@ public:
 	CTFItemCardPanel( Panel *parent, const char *name );
 	virtual ~CTFItemCardPanel( void );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void PerformLayout( void ) OVERRIDE;
-	virtual void SetVisible( bool bVisible ) OVERRIDE;
-	virtual void SetMouseInputEnabled( bool state ) OVERRIDE;
+	void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void PerformLayout( void ) OVERRIDE;
+	void SetVisible( bool bVisible ) OVERRIDE;
+	void SetMouseInputEnabled( bool state ) OVERRIDE;
 
 	void SetItem( CEconItemView* pItem );
 	CEconItemView* GetItem() { return m_pItem; }
@@ -131,12 +131,12 @@ class CItemCardPanelToolTip : public vgui::BaseTooltip
 public:
 	CItemCardPanelToolTip(vgui::Panel *parent, const char *text = NULL);
 
-	void SetText(const char *text) { return; }
-	const char *GetText() { return NULL; }
+	void SetText(const char *text) override { return; }
+	const char *GetText() override { return NULL; }
 
-	virtual void PerformLayout();
-	virtual void ShowTooltip( vgui::Panel *currentPanel );
-	virtual void HideTooltip();
+	void PerformLayout() override;
+	void ShowTooltip( vgui::Panel *currentPanel ) override;
+	void HideTooltip() override;
 
 	void SetupPanels( vgui::Panel *pParentPanel, CTFItemCardPanel *pMouseOverItemPanel ) { m_pParentPanel = pParentPanel; m_pMouseOverItemPanel = pMouseOverItemPanel; }
 	void SetPositioningStrategy( itempanel_tooltip_strategies_t iStrat ) { m_iPositioningStrategy = iStrat; }

@@ -27,11 +27,11 @@ class CAmmoPack : public CTFPowerup
 public:
 	DECLARE_CLASS( CAmmoPack, CTFPowerup );
 
-	void	Spawn( void );
-	virtual void Precache( void );
-	bool	MyTouch( CBasePlayer *pPlayer );
+	void	Spawn( void ) override;
+	void Precache( void ) override;
+	bool	MyTouch( CBasePlayer *pPlayer ) override;
 
-	powerupsize_t	GetPowerupSize( void ) { return POWERUP_FULL; }
+	powerupsize_t	GetPowerupSize( void ) override { return POWERUP_FULL; }
 	virtual const char *GetAmmoPackName( void ) { return "ammopack_large"; }
 
 	virtual void UpdateModelIndexOverrides( void )
@@ -43,7 +43,7 @@ public:
 		}
 	}
 
-	virtual const char *GetDefaultPowerupModel( void )
+	const char *GetDefaultPowerupModel( void ) override
 	{ 
 		if ( TFGameRules() && TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) )
 		{
@@ -58,16 +58,16 @@ class CAmmoPackSmall : public CAmmoPack
 {
 public:
 	DECLARE_CLASS( CAmmoPackSmall, CAmmoPack );
-	powerupsize_t	GetPowerupSize( void ) { return POWERUP_SMALL; }
-	virtual const char *GetAmmoPackName( void ) { return "ammopack_small"; }
+	powerupsize_t	GetPowerupSize( void ) override { return POWERUP_SMALL; }
+	const char *GetAmmoPackName( void ) override { return "ammopack_small"; }
 
-	virtual void Precache( void )
+	void Precache( void ) override
 	{
 		PrecacheModel( TF_AMMOPACK_SMALL_BDAY ); // always precache this for PyroVision
 		BaseClass::Precache();
 	}
 
-	virtual void UpdateModelIndexOverrides( void )
+	void UpdateModelIndexOverrides( void ) override
 	{
 		if ( modelinfo )
 		{
@@ -76,7 +76,7 @@ public:
 		}
 	}
 
-	virtual const char *GetDefaultPowerupModel( void )
+	const char *GetDefaultPowerupModel( void ) override
 	{ 
 		if ( TFGameRules() && TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) )
 		{
@@ -91,16 +91,16 @@ class CAmmoPackMedium : public CAmmoPack
 {
 public:
 	DECLARE_CLASS( CAmmoPackMedium, CAmmoPack );
-	powerupsize_t	GetPowerupSize( void ) { return POWERUP_MEDIUM; }
-	virtual const char *GetAmmoPackName( void ) { return "ammopack_medium"; }
+	powerupsize_t	GetPowerupSize( void ) override { return POWERUP_MEDIUM; }
+	const char *GetAmmoPackName( void ) override { return "ammopack_medium"; }
 
-	virtual void Precache( void )
+	void Precache( void ) override
 	{
 		PrecacheModel( TF_AMMOPACK_MEDIUM_BDAY ); // always precache this for PyroVision
 		BaseClass::Precache();
 	}
 
-	virtual void UpdateModelIndexOverrides( void )
+	void UpdateModelIndexOverrides( void ) override
 	{
 		if ( modelinfo )
 		{
@@ -109,7 +109,7 @@ public:
 		}
 	}
 	 
-	virtual const char *GetDefaultPowerupModel( void ) 
+	const char *GetDefaultPowerupModel( void ) override 
 	{
 		if ( TFGameRules() && TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) )
 		{

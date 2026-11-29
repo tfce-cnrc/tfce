@@ -63,7 +63,7 @@ public:
 
 	CAI_Link *					FindLink();
 
-	int							ObjectCaps();
+	int							ObjectCaps() override;
 
 	// ----------------
 	//	Inputs
@@ -109,8 +109,8 @@ class CAI_RadialLinkController : public CBaseEntity
 	DECLARE_CLASS( CAI_RadialLinkController, CBaseEntity );
 
 public:
-	void	Spawn();
-	void	Activate();
+	void	Spawn() override;
+	void	Activate() override;
 	void	PollMotionThink();
 	void	ModifyNodeLinks( bool bMakeStale );
 

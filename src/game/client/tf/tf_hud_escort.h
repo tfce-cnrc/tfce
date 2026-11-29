@@ -29,16 +29,16 @@ class CEscortHillPanel : public vgui::Panel, public CGameEventListener
 public:
 	CEscortHillPanel( vgui::Panel *parent, const char *name );
 
-	virtual void Paint( void );
-	virtual void PerformLayout( void );
+	void Paint( void ) override;
+	void PerformLayout( void ) override;
 
 	void SetHillNumber( int nHill ){ m_nHill = nHill; }
 	void SetTeamNumber( int nTeam ){ m_nTeam = nTeam; }
 
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 
 public: // CGameEventListener:
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 private:
 	void UpdateHillAnimations( bool bOnHill );
@@ -64,8 +64,8 @@ class CEscortStatusTeardrop : public vgui::EditablePanel
 public:
 	CEscortStatusTeardrop(Panel *parent);
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual bool IsVisible( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	bool IsVisible( void ) override;
 
 	void SetupForPoint( int iCPIndex );
 	void UpdateBarText( int iCPIndex );
@@ -86,7 +86,7 @@ public:
 
 	CTFHudEscortProgressBar( vgui::Panel *parent, const char *name );
 
-	virtual void Paint();
+	void Paint() override;
 	void SetPercentage( float flPercentage ){ m_flPercent = flPercentage; }
 
 	void SetTeam( int nTeam );
@@ -110,7 +110,7 @@ public:
 		m_bForceOpaque = false;
 	}
 
-	virtual bool IsVisible( void )
+	bool IsVisible( void ) override
 	{
 		if ( IsInFreezeCam() == true )
 			return false;
@@ -190,11 +190,11 @@ public:
 	CTFHudEscort( vgui::Panel *parent, const char *name );
 	~CTFHudEscort();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout();
-	virtual bool IsVisible( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout() override;
+	bool IsVisible( void ) override;
 	virtual void Reset(){ m_iCurrentCP = -1; }
-	void OnTick();
+	void OnTick() override;
 
 	void UpdateCPImages( void );
 	void UpdateStatusTeardropFor( int iIndex );
@@ -214,7 +214,7 @@ public:
 	}
 
 public: // CGameEventListener:
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 private:
 	void UpdateAlarmAnimations( void );
@@ -279,12 +279,12 @@ public:
  	CTFHudMultipleEscort( vgui::Panel *parent, const char *name );
 	~CTFHudMultipleEscort();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void SetVisible( bool state );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void SetVisible( bool state ) override;
 	virtual void Reset();
 
 public: // IGameEventListener Interface
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 
 private:
 	CTFHudEscort	*m_pBluePanel;

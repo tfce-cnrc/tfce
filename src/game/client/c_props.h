@@ -28,10 +28,10 @@ public:
 	C_DynamicProp( void );
 	~C_DynamicProp( void );
 
-	void GetRenderBounds( Vector& theMins, Vector& theMaxs );
-	unsigned int ComputeClientSideAnimationFlags();
+	void GetRenderBounds( Vector& theMins, Vector& theMaxs ) override;
+	unsigned int ComputeClientSideAnimationFlags() override;
 	bool TestBoneFollowers( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
-	bool TestCollision( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
+	bool TestCollision( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr ) override;
 
 private:
 	C_DynamicProp( const C_DynamicProp & );

@@ -13,17 +13,17 @@
 class CTFBotDeliverFlag : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
 
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;
-	virtual QueryResultType ShouldHurry( const INextBot *me ) const;
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;
+	QueryResultType ShouldHurry( const INextBot *me ) const override;
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;
 
-	virtual EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL );
+	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
 
-	virtual const char *GetName( void ) const	{ return "DeliverFlag"; };
+	const char *GetName( void ) const override	{ return "DeliverFlag"; };
 
 private:
 	PathFollower m_path;
@@ -47,10 +47,10 @@ public:
 	CTFBotPushToCapturePoint( Action< CTFBot > *nextAction = NULL );
 	virtual ~CTFBotPushToCapturePoint() { }
 
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual EventDesiredResult< CTFBot > OnNavAreaChanged( CTFBot *me, CNavArea *newArea, CNavArea *oldArea );
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	EventDesiredResult< CTFBot > OnNavAreaChanged( CTFBot *me, CNavArea *newArea, CNavArea *oldArea ) override;
 
-	virtual const char *GetName( void ) const	{ return "PushToCapturePoint"; };
+	const char *GetName( void ) const override	{ return "PushToCapturePoint"; };
 
 private:
 	PathFollower m_path;

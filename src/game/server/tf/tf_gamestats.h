@@ -28,25 +28,25 @@ public:
 	CTFGameStats( void );
 	~CTFGameStats( void );
 
-	virtual void Clear( void );
+	void Clear( void ) override;
 
-	virtual bool UseOldFormat() { return false; }
-	virtual bool AddDataForSend( KeyValues *pKV, StatSendType_t sendType );
+	bool UseOldFormat() override { return false; }
+	bool AddDataForSend( KeyValues *pKV, StatSendType_t sendType ) override;
 
 	void AddMapData( KeyValues *pKV, TF_Gamestats_LevelStats_t *pCurrentMap );
 
-	virtual bool Init();
-	virtual void LevelInitPreEntity();
-	virtual void LevelShutdownPreClearSteamAPIContext();
+	bool Init() override;
+	void LevelInitPreEntity() override;
+	void LevelShutdownPreClearSteamAPIContext() override;
 
 	// Events.
-	virtual void Event_LevelInit( void );
-	virtual void Event_LevelShutdown( float flElapsed );
-	virtual void Event_PlayerKilled( CBasePlayer *pPlayer, const CTakeDamageInfo &info );
+	void Event_LevelInit( void ) override;
+	void Event_LevelShutdown( float flElapsed ) override;
+	void Event_PlayerKilled( CBasePlayer *pPlayer, const CTakeDamageInfo &info ) override;
 	void Event_RoundStart();
 	void Event_RoundEnd( int iWinningTeam, bool bFullRound, float flRoundTime, bool bWasSuddenDeathWin );
 	void Event_GameEnd();
-	void Event_PlayerConnected( CBasePlayer *pPlayer );
+	void Event_PlayerConnected( CBasePlayer *pPlayer ) override;
 	void Event_PlayerDisconnected( CTFPlayer *pPlayer ) {}
 	void Event_PlayerDisconnectedTF( CTFPlayer *pPlayer );
 	void Event_PlayerChangedClass( CTFPlayer *pPlayer, int iOldClass, int iNewClass );
@@ -68,7 +68,7 @@ public:
 	void Event_PlayerDamage( CBasePlayer *pPlayer, const CTakeDamageInfo &info, int iDamageTaken );
 	void Event_PlayerDamageAssist( CBasePlayer *pProvider, int iBonusDamage );
 	void Event_BossDamage( CBasePlayer *pAttacker, int iDamage );
-	void Event_PlayerKilledOther( CBasePlayer *pAttacker, CBaseEntity *pVictim, const CTakeDamageInfo &info );
+	void Event_PlayerKilledOther( CBasePlayer *pAttacker, CBaseEntity *pVictim, const CTakeDamageInfo &info ) override;
 	void Event_PlayerCapturedPoint( CTFPlayer *pPlayer );
 	void Event_PlayerReturnedFlag( CTFPlayer *pPlayer );
 	void Event_PlayerScoresEscortPoints( CTFPlayer *pPlayer, int iPoints );
@@ -79,7 +79,7 @@ public:
 	void Event_PlayerAwardBonusPoints( CTFPlayer *pPlayer, CBaseEntity *pSource, int nCount );
 	void Event_PlayerHealthkitPickup( CTFPlayer *pTFPlayer );
 	void Event_PlayerAmmokitPickup( CTFPlayer *pTFPlayer );
-	void Event_PlayerSuicide( CBasePlayer *pPlayer );
+	void Event_PlayerSuicide( CBasePlayer *pPlayer ) override;
 	void Event_KillDetail( CTFPlayer* pKiller, CTFPlayer* pVictim, CTFPlayer* pAssister, IGameEvent* event /*player_death*/, const CTakeDamageInfo &info );
 	void Event_TeamChange( CTFPlayer* pPlayer, int oldTeam, int newTeam );
 	void Event_PlayerCollectedCurrency( CBasePlayer *pPlayer, int nAmount );
@@ -91,7 +91,7 @@ public:
 
 	void Event_HalloweenBossEvent( uint8 unBossType, uint16 unBossLevel, uint8 unEventType, uint8 unPlayersInvolved, float fElapsedTime );
 
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 
 	bool IsRealGameplay( TF_Gamestats_LevelStats_t *game );
 

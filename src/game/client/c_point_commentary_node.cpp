@@ -46,18 +46,18 @@ class CHudCommentary : public CHudElement, public vgui::Panel
 public:
 	CHudCommentary( const char *name );
 
-	virtual void Init( void );
-	virtual void VidInit( void );
-	virtual void LevelInit( void ) { g_CommentaryNodes.Purge(); }
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void Init( void ) override;
+	void VidInit( void ) override;
+	void LevelInit( void ) override { g_CommentaryNodes.Purge(); }
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	void StartCommentary( C_PointCommentaryNode *pNode, char *pszSpeakers, int iNode, int iNodeMax, float flStartTime, float flEndTime );
 	void StopCommentary( void );
 	bool IsTheActiveNode( C_PointCommentaryNode *pNode ) { return (pNode == m_hActiveNode); }
 
 	// vgui overrides
-	virtual void Paint( void );
-	virtual bool ShouldDraw( void );
+	void Paint( void ) override;
+	bool ShouldDraw( void ) override;
 
 private:
 	CHandle<C_PointCommentaryNode> m_hActiveNode;
@@ -99,10 +99,10 @@ public:
 	DECLARE_CLIENTCLASS();
 	DECLARE_DATADESC();
 
-	virtual void OnPreDataChanged( DataUpdateType_t type );
-	virtual void OnDataChanged( DataUpdateType_t type );
+	void OnPreDataChanged( DataUpdateType_t type ) override;
+	void OnDataChanged( DataUpdateType_t type ) override;
 
-	void OnRestore( void )
+	void OnRestore( void ) override
 	{
 		BaseClass::OnRestore();
 
@@ -118,7 +118,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Purpose: 
 	//-----------------------------------------------------------------------------
-	virtual void SetDormant( bool bDormant )
+	void SetDormant( bool bDormant ) override
 	{
 		if ( !IsDormant() && bDormant )
 		{
@@ -131,7 +131,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Cleanup
 	//-----------------------------------------------------------------------------
-	void UpdateOnRemove( void )
+	void UpdateOnRemove( void ) override
 	{
 		RemoveAndUnlockCommentaryHudGroup();
 
@@ -141,7 +141,7 @@ public:
 
 	void	StopLoopingSounds( void );
 
-	virtual bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
 
 	void AddAndLockCommentaryHudGroup( void )
 	{

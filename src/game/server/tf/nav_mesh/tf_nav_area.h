@@ -66,17 +66,17 @@ public:
 	CTFNavArea( void );
 	~CTFNavArea( void );
 
-	virtual void OnServerActivate( void );						// (EXTEND) invoked when map is initially loaded
-	virtual void OnRoundRestart( void );						// (EXTEND) invoked for each area when the round restarts
+	void OnServerActivate( void ) override;						// (EXTEND) invoked when map is initially loaded
+	void OnRoundRestart( void ) override;						// (EXTEND) invoked for each area when the round restarts
 
-	virtual void CustomAnalysis( bool isIncremental = false );	// for game-specific analysis
-	virtual void Draw( void ) const;							// draw area for debugging & editing
+	void CustomAnalysis( bool isIncremental = false ) override;	// for game-specific analysis
+	void Draw( void ) const override;							// draw area for debugging & editing
 
-	virtual void UpdateBlocked( bool force = false, int teamID = TEAM_ANY )		{ }		// we'll handle managing blocked status directly
-	virtual bool IsBlocked( int teamID, bool ignoreNavBlockers = false ) const;
+	void UpdateBlocked( bool force = false, int teamID = TEAM_ANY ) override		{ }		// we'll handle managing blocked status directly
+	bool IsBlocked( int teamID, bool ignoreNavBlockers = false ) const override;
 
-	virtual void Save( CUtlBuffer &fileBuffer, unsigned int version ) const;								// (EXTEND)
-	virtual NavErrorType Load( CUtlBuffer &fileBuffer, unsigned int version, unsigned int subVersion );		// (EXTEND)
+	void Save( CUtlBuffer &fileBuffer, unsigned int version ) const override;								// (EXTEND)
+	NavErrorType Load( CUtlBuffer &fileBuffer, unsigned int version, unsigned int subVersion ) override;		// (EXTEND)
 
 	float GetIncursionDistance( int team ) const;				// return travel distance from the team's active spawn room to this area, -1 for invalid
 	CTFNavArea *GetNextIncursionArea( int team ) const;			// return adjacent area with largest increase in incursion distance
@@ -100,7 +100,7 @@ public:
 	void ClearAllPotentiallyVisibleActors( void );
 	bool IsPotentiallyVisibleToActor( CBaseCombatCharacter *who ) const;	// return true if the given actor has potential visibility to this area
 
-	virtual bool IsPotentiallyVisibleToTeam( int team ) const;				// return true if any portion of this area is visible to anyone on the given team (very fast)
+	bool IsPotentiallyVisibleToTeam( int team ) const override;				// return true if any portion of this area is visible to anyone on the given team (very fast)
 
 	class IForEachPotentiallyVisibleActor
 	{

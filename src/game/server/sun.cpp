@@ -23,14 +23,14 @@ public:
 
 	CSun();
 
-	virtual void	Activate();
+	void	Activate() override;
 
 	// Input handlers
 	void InputTurnOn( inputdata_t &inputdata );
 	void InputTurnOff( inputdata_t &inputdata );
 	void InputSetColor( inputdata_t &inputdata );
 
-	virtual int UpdateTransmitState();
+	int UpdateTransmitState() override;
 
 public:
 	CNetworkVector( m_vDirection );

@@ -24,65 +24,65 @@ public:
 	PlayerLocomotion( INextBot *bot );
 	virtual ~PlayerLocomotion() { }
 
-	virtual void Reset( void );							// reset to initial state
-	virtual void Update( void );						// update internal state
+	void Reset( void ) override;							// reset to initial state
+	void Update( void ) override;						// update internal state
 
-	virtual void Approach( const Vector &pos, float goalWeight = 1.0f );	// move directly towards the given position
-	virtual void DriveTo( const Vector &pos );			// Move the bot to the precise given position immediately, 
+	void Approach( const Vector &pos, float goalWeight = 1.0f ) override;	// move directly towards the given position
+	void DriveTo( const Vector &pos ) override;			// Move the bot to the precise given position immediately, 
 
 	//
 	// ILocomotion modifiers
 	//
-	virtual bool ClimbUpToLedge( const Vector &landingGoal, const Vector &landingForward, const CBaseEntity *obstacle );	// initiate a jump to an adjacent high ledge, return false if climb can't start
-	virtual void JumpAcrossGap( const Vector &landingGoal, const Vector &landingForward );	// initiate a jump across an empty volume of space to far side
-	virtual void Jump( void );								// initiate a simple undirected jump in the air
-	virtual bool IsClimbingOrJumping( void ) const;					// is jumping in any form
-	virtual bool IsClimbingUpToLedge( void ) const;			// is climbing up to a high ledge
-	virtual bool IsJumpingAcrossGap( void ) const;			// is jumping across a gap to the far side
+	bool ClimbUpToLedge( const Vector &landingGoal, const Vector &landingForward, const CBaseEntity *obstacle ) override;	// initiate a jump to an adjacent high ledge, return false if climb can't start
+	void JumpAcrossGap( const Vector &landingGoal, const Vector &landingForward ) override;	// initiate a jump across an empty volume of space to far side
+	void Jump( void ) override;								// initiate a simple undirected jump in the air
+	bool IsClimbingOrJumping( void ) const override;					// is jumping in any form
+	bool IsClimbingUpToLedge( void ) const override;			// is climbing up to a high ledge
+	bool IsJumpingAcrossGap( void ) const override;			// is jumping across a gap to the far side
 
-	virtual void Run( void );								// set desired movement speed to running
-	virtual void Walk( void );								// set desired movement speed to walking
-	virtual void Stop( void );								// set desired movement speed to stopped
-	virtual bool IsRunning( void ) const;
-	virtual void SetDesiredSpeed( float speed );			// set desired speed for locomotor movement
-	virtual float GetDesiredSpeed( void ) const;			// returns the current desired speed
+	void Run( void ) override;								// set desired movement speed to running
+	void Walk( void ) override;								// set desired movement speed to walking
+	void Stop( void ) override;								// set desired movement speed to stopped
+	bool IsRunning( void ) const override;
+	void SetDesiredSpeed( float speed ) override;			// set desired speed for locomotor movement
+	float GetDesiredSpeed( void ) const override;			// returns the current desired speed
 	virtual void SetMinimumSpeedLimit( float limit );		// speed cannot drop below this 
 	virtual void SetMaximumSpeedLimit( float limit );		// speed cannot rise above this 
 
-	virtual bool IsOnGround( void ) const;					// return true if standing on something
-	virtual CBaseEntity *GetGround( void ) const;			// return the current ground entity or NULL if not on the ground
-	virtual const Vector &GetGroundNormal( void ) const;	// surface normal of the ground we are in contact with
+	bool IsOnGround( void ) const override;					// return true if standing on something
+	CBaseEntity *GetGround( void ) const override;			// return the current ground entity or NULL if not on the ground
+	const Vector &GetGroundNormal( void ) const override;	// surface normal of the ground we are in contact with
 
-	virtual void ClimbLadder( const CNavLadder *ladder, const CNavArea *dismountGoal );		// climb the given ladder to the top and dismount
-	virtual void DescendLadder( const CNavLadder *ladder, const CNavArea *dismountGoal );		// descend the given ladder to the bottom and dismount
-	virtual bool IsUsingLadder( void ) const;
-	virtual bool IsAscendingOrDescendingLadder( void ) const;	// we are actually on the ladder right now, either climbing up or down
-	virtual bool IsAbleToAutoCenterOnLadder( void ) const;
+	void ClimbLadder( const CNavLadder *ladder, const CNavArea *dismountGoal ) override;		// climb the given ladder to the top and dismount
+	void DescendLadder( const CNavLadder *ladder, const CNavArea *dismountGoal ) override;		// descend the given ladder to the bottom and dismount
+	bool IsUsingLadder( void ) const override;
+	bool IsAscendingOrDescendingLadder( void ) const override;	// we are actually on the ladder right now, either climbing up or down
+	bool IsAbleToAutoCenterOnLadder( void ) const override;
 
-	virtual void FaceTowards( const Vector &target );		// rotate body to face towards "target"
+	void FaceTowards( const Vector &target ) override;		// rotate body to face towards "target"
 
-	virtual void SetDesiredLean( const QAngle &lean )	{ }
-	virtual const QAngle &GetDesiredLean( void ) const	{ static QAngle junk; return junk; }
+	void SetDesiredLean( const QAngle &lean ) override	{ }
+	const QAngle &GetDesiredLean( void ) const override	{ static QAngle junk; return junk; }
 
 	//
 	// ILocomotion information
 	//
-	virtual const Vector &GetFeet( void ) const;			// return position of "feet" - point below centroid of bot at feet level
+	const Vector &GetFeet( void ) const override;			// return position of "feet" - point below centroid of bot at feet level
 
-	virtual float GetStepHeight( void ) const;				// if delta Z is greater than this, we have to jump to get up
-	virtual float GetMaxJumpHeight( void ) const;			// return maximum height of a jump
-	virtual float GetDeathDropHeight( void ) const;			// distance at which we will die if we fall
+	float GetStepHeight( void ) const override;				// if delta Z is greater than this, we have to jump to get up
+	float GetMaxJumpHeight( void ) const override;			// return maximum height of a jump
+	float GetDeathDropHeight( void ) const override;			// distance at which we will die if we fall
 
-	virtual float GetRunSpeed( void ) const;				// get maximum running speed
-	virtual float GetWalkSpeed( void ) const;				// get maximum walking speed
+	float GetRunSpeed( void ) const override;				// get maximum running speed
+	float GetWalkSpeed( void ) const override;				// get maximum walking speed
 
-	virtual float GetMaxAcceleration( void ) const;			// return maximum acceleration of locomotor
-	virtual float GetMaxDeceleration( void ) const;			// return maximum deceleration of locomotor
+	float GetMaxAcceleration( void ) const override;			// return maximum acceleration of locomotor
+	float GetMaxDeceleration( void ) const override;			// return maximum deceleration of locomotor
 
-	virtual const Vector &GetVelocity( void ) const;		// return current world space velocity
+	const Vector &GetVelocity( void ) const override;		// return current world space velocity
 
 protected:
-	virtual void AdjustPosture( const Vector &moveGoal );
+	void AdjustPosture( const Vector &moveGoal ) override;
 
 private:
 	CBasePlayer *m_player;									// the player we are locomoting	

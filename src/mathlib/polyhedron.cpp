@@ -106,7 +106,7 @@ public:
 	int iReferenceCount;
 #endif
 
-	virtual void Release( void )
+	void Release( void ) override
 	{
 #ifdef DBGFLAG_ASSERT
 		--iReferenceCount;

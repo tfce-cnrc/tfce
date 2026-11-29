@@ -24,8 +24,8 @@ public:
 
 	DECLARE_CLIENTCLASS();
 
-	void OnDataChanged(DataUpdateType_t updateType);
-	bool ShouldDraw();
+	void OnDataChanged(DataUpdateType_t updateType) override;
+	bool ShouldDraw() override;
 
 private:
 	Vector m_shadowDirection;

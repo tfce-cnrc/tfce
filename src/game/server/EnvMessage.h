@@ -23,12 +23,12 @@ class CMessage : public CPointEntity
 public:
 	DECLARE_CLASS( CMessage, CPointEntity );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 
 	inline void SetMessage( string_t iszMessage ) { m_iszMessage = iszMessage; }
 
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 private:
 

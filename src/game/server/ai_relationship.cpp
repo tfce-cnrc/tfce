@@ -30,8 +30,8 @@ class CAI_Relationship : public CBaseEntity, public IEntityListener
 public:
 	CAI_Relationship() : m_iPreviousDisposition( -1 )  { }
 
-	void Spawn();
-	void Activate();
+	void Spawn() override;
+	void Activate() override;
 
 	void SetActive( bool bActive );
 	void ChangeRelationships( int disposition, int iReverting, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
@@ -40,14 +40,14 @@ public:
 	void RevertRelationship( CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
 	void RevertToDefaultRelationship( CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
 
-	void UpdateOnRemove();
-	void OnRestore();
+	void UpdateOnRemove() override;
+	void OnRestore() override;
 
 	bool IsASubject( CBaseEntity *pEntity );
 	bool IsATarget( CBaseEntity *pEntity );
 
-	void OnEntitySpawned( CBaseEntity *pEntity );
-	void OnEntityDeleted( CBaseEntity *pEntity );
+	void OnEntitySpawned( CBaseEntity *pEntity ) override;
+	void OnEntityDeleted( CBaseEntity *pEntity ) override;
 
 private:
 

@@ -21,17 +21,17 @@ public:
 	CTFParticlePanel( vgui::Panel *pParent, const char *pName );
 	virtual ~CTFParticlePanel();
 
-	virtual void OnTick();
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnCommand( const char *command ) OVERRIDE;
-	virtual void OnSizeChanged( int wide, int tall ) OVERRIDE;
+	void OnTick() override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnCommand( const char *command ) OVERRIDE;
+	void OnSizeChanged( int wide, int tall ) OVERRIDE;
 
 	void FireParticleEffect( const char *pszName, int xPos, int yPos, float flScale, bool bLoop, float flEndTime = FLT_MAX );
 private:
 
 	// paint it!
-	virtual void Paint() OVERRIDE;
+	void Paint() OVERRIDE;
 	void UpdateParticlesFromKV();
 
 	// Class to contain all of the per-instance particle system data

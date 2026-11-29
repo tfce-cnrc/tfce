@@ -26,7 +26,7 @@ class CGameWeaponManager : public CBaseEntity
 	DECLARE_DATADESC();
 
 public:
-	void Spawn();
+	void Spawn() override;
 	CGameWeaponManager()
 	{
 		m_flAmmoMod = 1.0f;
@@ -39,7 +39,7 @@ public:
 		g_Managers.FindAndRemove( this );
 	}
 
-	void Think();
+	void Think() override;
 	void InputSetMaxPieces( inputdata_t &inputdata );
 	void InputSetAmmoModifier( inputdata_t &inputdata );
 

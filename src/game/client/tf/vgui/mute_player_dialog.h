@@ -22,19 +22,19 @@ public:
 	CMutePlayerDialog( vgui::Panel *parent );
 	~CMutePlayerDialog();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void Activate() OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void Activate() OVERRIDE;
 
 private:
 	MESSAGE_FUNC( OnItemSelected, "ItemSelected" );
-	virtual void OnCommand( const char *command ) OVERRIDE;
-	virtual void OnThink() OVERRIDE;
+	void OnCommand( const char *command ) OVERRIDE;
+	void OnThink() OVERRIDE;
 
 	void ToggleMuteStateOfSelectedUser();
 	void RefreshPlayerStatus();
 	void UpdateBadgePanels();
 
-	virtual void OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE
+	void OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE
 	{
 		if ( code == KEY_XBUTTON_B )
 		{

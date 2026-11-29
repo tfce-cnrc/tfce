@@ -26,13 +26,13 @@ public:
 	CHalloweenBaseBoss();
 	virtual ~CHalloweenBaseBoss();
 
-	virtual void Spawn( void );
-	virtual int OnTakeDamage( const CTakeDamageInfo &rawInfo ) OVERRIDE;
-	virtual int OnTakeDamage_Alive( const CTakeDamageInfo &info );
-	virtual void Event_Killed( const CTakeDamageInfo &info ) OVERRIDE;
-	virtual void UpdateOnRemove();
+	void Spawn( void ) override;
+	int OnTakeDamage( const CTakeDamageInfo &rawInfo ) OVERRIDE;
+	int OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
+	void Event_Killed( const CTakeDamageInfo &info ) OVERRIDE;
+	void UpdateOnRemove() override;
 
-	virtual void Update( void );
+	void Update( void ) override;
 
 	void Break( void );		// bust into gibs
 
@@ -54,7 +54,7 @@ public:
 
 	virtual int GetLevel() const { return 0; }
 
-	virtual HalloweenBossType GetBossType() const { return HALLOWEEN_BOSS_INVALID; }
+	HalloweenBossType GetBossType() const override { return HALLOWEEN_BOSS_INVALID; }
 	static CHalloweenBaseBoss* SpawnBossAtPos( HalloweenBossType bossType, const Vector& vSpawnPos, int nTeam = TF_TEAM_HALLOWEEN, CBaseEntity* pOwner = NULL );
 	
 	bool IsSpell() const { return GetTeamNumber() != TF_TEAM_HALLOWEEN; }

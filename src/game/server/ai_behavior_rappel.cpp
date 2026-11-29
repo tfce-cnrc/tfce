@@ -28,7 +28,7 @@ class CRopeAnchor : public CPointEntity
 	DECLARE_CLASS( CRopeAnchor, CPointEntity );
 
 public:
-	void Spawn( void );
+	void Spawn( void ) override;
 	void FallThink( void );
 	void RemoveThink( void );
 	EHANDLE m_hRope;

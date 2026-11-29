@@ -21,8 +21,8 @@ public:
 
 	static CEntityBlocker *Create( const Vector &origin, const Vector &mins, const Vector &maxs, CBaseEntity *pOwner = NULL, bool bBlockPhysics = false );
 
-	void Spawn( void );
-	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
+	void Spawn( void ) override;
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
 };
 
 #endif // ENTITYBLOCKER_H

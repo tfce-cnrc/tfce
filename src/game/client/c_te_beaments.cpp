@@ -25,7 +25,7 @@ public:
 					C_TEBeamEnts( void );
 	virtual			~C_TEBeamEnts( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	int				m_nStartEntity;

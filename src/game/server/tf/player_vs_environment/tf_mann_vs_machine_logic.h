@@ -21,12 +21,12 @@ public:
 	CMannVsMachineLogic();
 	virtual ~CMannVsMachineLogic();
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 	void Update( void );
 
 	void SetupOnRoundStart( void );
 
-	virtual int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}

@@ -212,7 +212,7 @@ public:
 		m_pEditorPanel = pEditorPanel;
 	}
 
-	virtual void OnTick()
+	void OnTick() override
 	{
 		BaseClass::OnTick();
 
@@ -251,7 +251,7 @@ public:
 	{
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 		HighlightTipWords( this );
@@ -291,7 +291,7 @@ public:
 		m_pTextLabel = new CReplayTipLabel( this, "TextLabel", pText );
 	}
 	
-	virtual void OnThink()
+	void OnThink() override
 	{
 		// Delete the panel if life exceeded
 		const float flEndTime = m_flBornTime + m_flShowDuration;
@@ -329,7 +329,7 @@ public:
 		SetAlpha( 255 * SCurve( flAlpha ) );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -414,7 +414,7 @@ public:
 	{
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -532,7 +532,7 @@ public:
 		SetValue( pSliderInfo, flValue );
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -568,7 +568,7 @@ public:
 		}
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -614,7 +614,7 @@ public:
 		SetSize( nWidth, nY + nLastCtrlHeight + 2 * YRES( 3 ) );
 	}
 
-	virtual void OnCommand( const char *pCommand )
+	void OnCommand( const char *pCommand ) override
 	{
 		if ( !V_strnicmp( pCommand, "reset_", 6 ) )
 		{
@@ -740,12 +740,12 @@ public:
 	{
 	}
 
-	virtual const char *GetResFile()
+	const char *GetResFile() override
 	{
 		return "resource/ui/replayperformanceeditor/settings_timescale.res";
 	}
 
-	virtual void AddControls()
+	void AddControls() override
 	{
 		m_pTimeScaleSlider = dynamic_cast< Slider * >( FindChildByName( "TimeScaleSlider" ) );
 
@@ -777,12 +777,12 @@ public:
 	{
 	}
 
-	virtual const char *GetResFile()
+	const char *GetResFile() override
 	{
 		return "resource/ui/replayperformanceeditor/camsettings_free.res";
 	}
 
-	virtual void AddControls()
+	void AddControls() override
 	{
 		m_pAccelSlider = dynamic_cast< Slider * >( FindChildByName( "AccelSlider" ) );
 		m_pSpeedSlider = dynamic_cast< Slider * >( FindChildByName( "SpeedSlider" ) );
@@ -833,7 +833,7 @@ public:
 	{
 	}
 
-	virtual void ApplySettings( KeyValues *pInResourceData )
+	void ApplySettings( KeyValues *pInResourceData ) override
 	{
 		BaseClass::ApplySettings( pInResourceData );
 
@@ -851,7 +851,7 @@ public:
 		}
 	}
 
-	virtual void OnCursorEntered()
+	void OnCursorEntered() override
 	{
 		BaseClass::OnCursorEntered();
 
@@ -863,7 +863,7 @@ public:
 		}
 	}
 
-	virtual void OnCursorExited()
+	void OnCursorExited() override
 	{
 		BaseClass::OnCursorExited();
 
@@ -913,7 +913,7 @@ public:
 		PlayDemo();
 	}
 
-	virtual void OnMousePressed( MouseCode code )
+	void OnMousePressed( MouseCode code ) override
 	{
 		m_flPressTime = gpGlobals->realtime;
 		PlayDemo();
@@ -921,7 +921,7 @@ public:
 		BaseClass::OnMousePressed( code );
 	}
 
-	virtual void OnMouseReleased( MouseCode code )
+	void OnMouseReleased( MouseCode code ) override
 	{
 		m_flPressTime = 0.0f;
 		PauseDemo();
@@ -929,7 +929,7 @@ public:
 		BaseClass::OnMouseReleased( code );
 	}
 
-	void OnTick()
+	void OnTick() override
 	{
 		float flScale;
 		
@@ -993,7 +993,7 @@ public:
 		m_pPlayPause[ 1 ] = NULL;
 	}
 
-	virtual void ApplySchemeSettings( IScheme *pScheme )
+	void ApplySchemeSettings( IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -1009,7 +1009,7 @@ public:
 		m_pCameraCrosshair = dynamic_cast< ImagePanel *>( FindChildByName( "CameraCrosshair" ) );
 	}
 	
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -1061,7 +1061,7 @@ public:
 		m_pCameraFringe->SetVisible( m_bPaused );
 	}
 
-	virtual void OnThink()
+	void OnThink() override
 	{
 		const float flTime = gpGlobals->realtime;
 		bool bPauseAnimating = m_flPlayPauseTime > 0.0f &&

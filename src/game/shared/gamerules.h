@@ -96,7 +96,7 @@ public:
 
 	// UNDONE: Is this correct, Mike?
 	// Don't carry these across a transition, they are recreated.
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 
 	// ALWAYS transmit to all clients.
 	virtual int UpdateTransmitState( void );
@@ -116,14 +116,14 @@ abstract_class CGameRules : public CAutoGameSystemPerFrame
 public:
 	DECLARE_CLASS_GAMEROOT( CGameRules, CAutoGameSystemPerFrame );
 
-	virtual char const *Name() { return "CGameRules"; }
+	char const *Name() override { return "CGameRules"; }
 
 	// Stuff shared between client and server.
 
 	CGameRules(void);
 	virtual ~CGameRules( void );
 
-	virtual void	LevelShutdownPostEntity() OVERRIDE;
+	void	LevelShutdownPostEntity() OVERRIDE;
 
 	// Damage Queries - these need to be implemented by the various subclasses (single-player, multi-player, etc).
 	// The queries represent queries against damage types and properties.
@@ -231,7 +231,7 @@ public:
 	virtual void RefreshSkillData( bool forceUpdate );// fill skill data struct with proper values
 	
 	// Called each frame. This just forwards the call to Think().
-	virtual void FrameUpdatePostEntityThink();
+	void FrameUpdatePostEntityThink() override;
 
 	virtual void Think( void ) = 0;// GR_Think - runs every server frame, should handle any timer tasks, periodic events, etc.
 	virtual bool IsAllowedToSpawn( CBaseEntity *pEntity ) = 0;  // Can this item spawn (eg NPCs don't spawn in deathmatch).

@@ -14,11 +14,11 @@ public:
 	CTFBotMissionDestroySentries( CObjectSentrygun *goalSentry = NULL );
 	virtual ~CTFBotMissionDestroySentries() { }
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
 
-	virtual const char *GetName( void ) const	{ return "MissionDestroySentries"; };
+	const char *GetName( void ) const override	{ return "MissionDestroySentries"; };
 
 private:
 	CHandle< CObjectSentrygun > m_goalSentry;

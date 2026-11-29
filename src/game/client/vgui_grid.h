@@ -71,8 +71,8 @@ public:
 // Panel overrides.
 public:
 	
-	virtual void		Paint();
-	virtual void		PaintBackground();
+	void		Paint() override;
+	void		PaintBackground() override;
 
 protected:
 

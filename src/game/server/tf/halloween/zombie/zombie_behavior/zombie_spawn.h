@@ -11,10 +11,10 @@
 class CZombieSpawn : public Action< CZombie >
 {
 public:
-	virtual ActionResult< CZombie >	OnStart( CZombie *me, Action< CZombie > *priorAction );
-	virtual ActionResult< CZombie >	Update( CZombie *me, float interval );
+	ActionResult< CZombie >	OnStart( CZombie *me, Action< CZombie > *priorAction ) override;
+	ActionResult< CZombie >	Update( CZombie *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "Spawn"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Spawn"; }		// return name of this action
 
 private:
 };

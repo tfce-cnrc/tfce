@@ -25,8 +25,8 @@ class CTFHudRobotDestruction_StateImage : public vgui::EditablePanel
 public:
 	CTFHudRobotDestruction_StateImage( Panel *parent, const char *name, const char *pszResFile );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
 	
 	void SetImageVisible( bool bVisible ) { m_pImage->SetVisible( bVisible ); }
 protected:
@@ -54,7 +54,7 @@ class CTFHudRobotDestruction_ActiveImage : public CTFHudRobotDestruction_StateIm
 public:
 	CTFHudRobotDestruction_ActiveImage( Panel *parent, const char *name, const char *pszResFile  );
 
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
@@ -66,10 +66,10 @@ public:
 
 	CTFHudRobotDestruction_RobotIndicator( vgui::Panel *pParent, const char *pszName, CTFRobotDestruction_RobotGroup *pGroup );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	PerformLayout() OVERRIDE;
-	virtual void	ApplySettings(	KeyValues *inResourceData );
-	virtual void	OnTick() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	PerformLayout() OVERRIDE;
+	void	ApplySettings(	KeyValues *inResourceData ) override;
+	void	OnTick() OVERRIDE;
 
 	void			DoUnderAttackBlink();
 	int				GetGroupNumber() const;
@@ -105,16 +105,16 @@ public:
 	CTFHUDRobotDestruction( vgui::Panel *parent, const char *name );
 	~CTFHUDRobotDestruction();
 
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void PerformLayout() OVERRIDE;
-	virtual bool IsVisible( void ) OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void PerformLayout() OVERRIDE;
+	bool IsVisible( void ) OVERRIDE;
 	virtual void Reset();
-	virtual void OnTick() OVERRIDE;
-	virtual void PaintBackground() OVERRIDE;
-	virtual void Paint() OVERRIDE;
+	void OnTick() OVERRIDE;
+	void PaintBackground() OVERRIDE;
+	void Paint() OVERRIDE;
 
-	virtual void FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
+	void FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
 
 	void ReinitializeEverything();
 	
@@ -157,10 +157,10 @@ private:
 
 		CProgressPanel( vgui::Panel *parent, const char *name );
 		
-		virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-		virtual void PaintBackground() OVERRIDE;
-		virtual void OnTick() OVERRIDE;
-		virtual void FireGameEvent( IGameEvent * pEvent ) OVERRIDE;
+		void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+		void PaintBackground() OVERRIDE;
+		void OnTick() OVERRIDE;
+		void FireGameEvent( IGameEvent * pEvent ) OVERRIDE;
 
 		void SetProgress( float flProgress, bool bInstant = false );
 		void Blink();

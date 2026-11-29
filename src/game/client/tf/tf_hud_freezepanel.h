@@ -34,8 +34,8 @@ public:
 	{
 	}
 
-	virtual const char *GetResFilename( void ) OVERRIDE { return "resource/UI/FreezePanelKillerHealth.res"; }
-	virtual void OnThink()
+	const char *GetResFilename( void ) OVERRIDE { return "resource/UI/FreezePanelKillerHealth.res"; }
+	void OnThink() override
 	{
 		// Do nothing. We're just preventing the base health panel from updating.
 	}
@@ -50,7 +50,7 @@ class CTFFreezePanelCallout : public EditablePanel
 public:
 	CTFFreezePanelCallout( Panel *parent, const char *name );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	void	UpdateForGib( int iGib, int iCount );
 	void	UpdateForRagdoll( void );
@@ -74,10 +74,10 @@ public:
 
 	static CTFFreezePanel *Instance();
 
-	virtual void Reset();
-	virtual void Init();
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void FireGameEvent( IGameEvent * event );
+	void Reset() override;
+	void Init() override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void FireGameEvent( IGameEvent * event ) override;
 
 	const char *GetResFilename( C_TFPlayer *pTFPlayer = NULL ) const;
 
@@ -89,8 +89,8 @@ public:
 	void ShowSaveReplayPanelIn( float flTime );
 	void Show();
 	void Hide();
-	virtual bool ShouldDraw( void );
-	void OnThink( void );
+	bool ShouldDraw( void ) override;
+	void OnThink( void ) override;
 
 	int	HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 

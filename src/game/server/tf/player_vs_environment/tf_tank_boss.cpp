@@ -40,8 +40,8 @@ public:
 
 	CTFTankDestruction( void );
 
-	virtual void Precache( void );
-	virtual void Spawn( void );
+	void Precache( void ) override;
+	void Spawn( void ) override;
 
 	void AnimThink( void );
 

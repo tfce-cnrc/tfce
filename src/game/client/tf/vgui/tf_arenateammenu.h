@@ -28,21 +28,21 @@ public:
 	CTFArenaTeamMenu( IViewPort *pViewPort );
 	~CTFArenaTeamMenu();
 
-	void Update();
-	void ShowPanel( bool bShow );
+	void Update() override;
+	void ShowPanel( bool bShow ) override;
 
 protected:
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
-	virtual void OnKeyCodePressed( vgui::KeyCode code );
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
+	void OnKeyCodePressed( vgui::KeyCode code ) override;
 
 	// command callbacks
-	virtual void OnCommand( const char *command );
+	void OnCommand( const char *command ) override;
 
-	virtual void LoadMapPage( const char *mapName );
+	void LoadMapPage( const char *mapName ) override;
 
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 
-	virtual const char *GetName( void ) { return PANEL_ARENA_TEAM; }
+	const char *GetName( void ) override { return PANEL_ARENA_TEAM; }
 
 private:
 	

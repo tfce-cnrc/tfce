@@ -38,10 +38,10 @@ class CHudArenaCapPointCountdown : public CHudElement, public EditablePanel
 public:
 	CHudArenaCapPointCountdown( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual void	OnTick( void );
-	virtual bool	ShouldDraw( void );
-	virtual bool	IsVisible( void );
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	void	OnTick( void ) override;
+	bool	ShouldDraw( void ) override;
+	bool	IsVisible( void ) override;
 
 
 private:

@@ -118,7 +118,7 @@ void CFlashlightEffect::TurnOff()
 class CTraceFilterSkipPlayerAndViewModel : public CTraceFilter
 {
 public:
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		// Test against the vehicle too?
 		// FLASHLIGHTFIXME: how do you know that you are actually inside of the vehicle?

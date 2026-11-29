@@ -554,8 +554,8 @@ public:
 	~CResponseSystem();
 
 	// IResponseSystem
-	virtual bool FindBestResponse( const AI_CriteriaSet& set, AI_Response& response, IResponseFilter *pFilter = NULL );
-	virtual void GetAllResponses( CUtlVector<AI_Response *> *pResponses );
+	bool FindBestResponse( const AI_CriteriaSet& set, AI_Response& response, IResponseFilter *pFilter = NULL ) override;
+	void GetAllResponses( CUtlVector<AI_Response *> *pResponses ) override;
 
 	virtual void Release() = 0;
 
@@ -563,7 +563,7 @@ public:
 
 	virtual void Precache();
 
-	virtual void PrecacheResponses( bool bEnable )
+	void PrecacheResponses( bool bEnable ) override
 	{
 		m_bPrecache = bEnable;
 	}
@@ -2825,7 +2825,7 @@ public:
 	{
 		delete[] m_pszScriptFile;
 	}
-	virtual const char *GetScriptFile( void ) 
+	const char *GetScriptFile( void ) override 
 	{
 		Assert( m_pszScriptFile );
 		return m_pszScriptFile;
@@ -2844,7 +2844,7 @@ public:
 		ResetResponseGroups();
 	}
 
-	virtual void Release()
+	void Release() override
 	{
 		Clear();
 		delete this;
@@ -2866,20 +2866,20 @@ public:
 	{
 	}
 
-	virtual const char *GetScriptFile( void ) 
+	const char *GetScriptFile( void ) override 
 	{
 		return "scripts/talker/response_rules.txt";
 	}
 
 	// CAutoServerSystem
-	virtual bool Init();
-	virtual void Shutdown();
+	bool Init() override;
+	void Shutdown() override;
 
-	virtual void LevelInitPostEntity()
+	void LevelInitPostEntity() override
 	{
 	}
 
-	virtual void Release()
+	void Release() override
 	{
 		Assert( 0 );
 	}
@@ -2924,7 +2924,7 @@ public:
 	IResponseSystem *BuildCustomResponseSystemGivenCriteria( const char *pszBaseFile, const char *pszCustomName, AI_CriteriaSet &criteriaSet, float flCriteriaScore );
 	void DestroyCustomResponseSystems();
 
-	virtual void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		// This will precache the default system
 		// All user installed systems are init'd by PrecacheCustomResponseSystem which will call sys->Precache() on the ones being used
@@ -3054,17 +3054,17 @@ static short RESPONSESYSTEM_SAVE_RESTORE_VERSION = 1;
 class CDefaultResponseSystemSaveRestoreBlockHandler : public CDefSaveRestoreBlockHandler
 {
 public:
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return "ResponseSystem";
 	}
 
-	void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		pSave->WriteShort( &RESPONSESYSTEM_SAVE_RESTORE_VERSION );
 	}
 	
-	void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		// No reason why any future version shouldn't try to retain backward compatability. The default here is to not do so.
 		short version;
@@ -3072,7 +3072,7 @@ public:
 		m_fDoLoad = ( version == RESPONSESYSTEM_SAVE_RESTORE_VERSION );
 	}
 
-	void Save( ISave *pSave )
+	void Save( ISave *pSave ) override
 	{
 		CDefaultResponseSystem& rs = defaultresponsesytem;
 
@@ -3101,7 +3101,7 @@ public:
 		}
 	}
 
-	void Restore( IRestore *pRestore, bool createPlayers )
+	void Restore( IRestore *pRestore, bool createPlayers ) override
 	{
 		if ( !m_fDoLoad )
 			return;
@@ -3188,7 +3188,7 @@ class CResponseSystemSaveRestoreOps : public CDefSaveRestoreOps
 {
 public:
 
-	virtual void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave )
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		CResponseSystem *pRS = *(CResponseSystem **)fieldInfo.pField;
 		if ( !pRS || pRS == &defaultresponsesytem )
@@ -3219,7 +3219,7 @@ public:
 		}
 	}
 	
-	virtual void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore )
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		CResponseSystem *pRS = *(CResponseSystem **)fieldInfo.pField;
 		if ( !pRS || pRS == &defaultresponsesytem )

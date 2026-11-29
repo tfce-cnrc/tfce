@@ -34,11 +34,11 @@ class CHudBowChargeMeter : public CHudElement, public EditablePanel
 public:
 	CHudBowChargeMeter( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
-	virtual void	OnTick( void );
-	virtual void	Init( void );
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
+	void	OnTick( void ) override;
+	void	Init( void ) override;
+	void	FireGameEvent( IGameEvent *event ) override;
 
 private:
 	vgui::ContinuousProgressBar *m_pChargeMeter;

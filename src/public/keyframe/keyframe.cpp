@@ -153,11 +153,11 @@ bool Motion_CalculateModifiedTime( float time, int timeModifierFuncNum, float *o
 class CPositionInterpolator_Linear : public IPositionInterpolator
 {
 public:
-	virtual void		Release();
-	virtual void		GetDetails( char **outName, int *outMinKeyReq, int *outMaxKeyReq );
-	virtual void		SetKeyPosition( int keyNum, Vector const &vPos );
-	virtual void		InterpolatePosition( float time, Vector &vOut );
-	virtual bool		ProcessKey( char const *pName, char const *pValue ) { return false; }
+	void		Release() override;
+	void		GetDetails( char **outName, int *outMinKeyReq, int *outMaxKeyReq ) override;
+	void		SetKeyPosition( int keyNum, Vector const &vPos ) override;
+	void		InterpolatePosition( float time, Vector &vOut ) override;
+	bool		ProcessKey( char const *pName, char const *pValue ) override { return false; }
 };
 
 CPositionInterpolator_Linear g_LinearInterpolator;
@@ -200,11 +200,11 @@ void CPositionInterpolator_Linear::InterpolatePosition( float time, Vector &vOut
 class CPositionInterpolator_CatmullRom : public IPositionInterpolator
 {
 public:
-	virtual void		Release();
-	virtual void		GetDetails( char **outName, int *outMinKeyReq, int *outMaxKeyReq );
-	virtual void		SetKeyPosition( int keyNum, Vector const &vPos );
-	virtual void		InterpolatePosition( float time, Vector &vOut );
-	virtual bool		ProcessKey( char const *pName, char const *pValue ) { return false; }
+	void		Release() override;
+	void		GetDetails( char **outName, int *outMinKeyReq, int *outMaxKeyReq ) override;
+	void		SetKeyPosition( int keyNum, Vector const &vPos ) override;
+	void		InterpolatePosition( float time, Vector &vOut ) override;
+	bool		ProcessKey( char const *pName, char const *pValue ) override { return false; }
 };
 
 CPositionInterpolator_CatmullRom g_CatmullRomInterpolator;
@@ -252,8 +252,8 @@ void CPositionInterpolator_CatmullRom::InterpolatePosition( float time, Vector &
 class CRopeDelegate : public CSimplePhysics::IHelper
 {
 public:
-	virtual void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel );
-	virtual void	ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes );
+	void	GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel ) override;
+	void	ApplyConstraints( CSimplePhysics::CNode *pNodes, int nNodes ) override;
 
 
 public:
@@ -281,11 +281,11 @@ class CPositionInterpolator_Rope final : public IPositionInterpolator
 public:
 						CPositionInterpolator_Rope();
 
-	virtual void		Release();
-	virtual void		GetDetails( char **outName, int *outMinKeyReq, int *outMaxKeyReq );
-	virtual void		SetKeyPosition( int keyNum, Vector const &vPos );
-	virtual void		InterpolatePosition( float time, Vector &vOut );
-	virtual bool		ProcessKey( char const *pName, char const *pValue );
+	void		Release() override;
+	void		GetDetails( char **outName, int *outMinKeyReq, int *outMaxKeyReq ) override;
+	void		SetKeyPosition( int keyNum, Vector const &vPos ) override;
+	void		InterpolatePosition( float time, Vector &vOut ) override;
+	bool		ProcessKey( char const *pName, char const *pValue ) override;
 
 
 private:

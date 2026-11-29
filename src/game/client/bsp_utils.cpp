@@ -86,13 +86,13 @@ void BSP_BackgroundRepack( const char *pszInputMapFile,
 		}
 
 		// CThread job - returns 0 for success
-		virtual int Run() OVERRIDE
+		int Run() OVERRIDE
 		{
 			return BSP_SyncRepack( m_strInput.Get(), m_strOutput.Get(), m_eRepackFlags ) ? 0 : 1;
 		}
 
 		// GameSystem
-		virtual const char* Name( void ) OVERRIDE { return "BackgroundBSPRepackThread"; }
+		const char* Name( void ) OVERRIDE { return "BackgroundBSPRepackThread"; }
 
 		// Runs on main thread
 		void CheckFinished()
@@ -111,7 +111,7 @@ void BSP_BackgroundRepack( const char *pszInputMapFile,
 		}
 
 		#ifdef CLIENT_DLL
-		virtual void Update( float frametime ) OVERRIDE { CheckFinished(); }
+		void Update( float frametime ) OVERRIDE { CheckFinished(); }
         #else // GAME DLL
 		virtual void FrameUpdatePostEntityThink() OVERRIDE { CheckFinished(); }
 		#endif

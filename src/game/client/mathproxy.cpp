@@ -27,8 +27,8 @@ class C_BaseEntity;
 class CAddProxy : public CFunctionProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 bool CAddProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
@@ -84,8 +84,8 @@ EXPOSE_INTERFACE( CAddProxy, IMaterialProxy, "Add" IMATERIAL_PROXY_INTERFACE_VER
 class CSubtractProxy : public CFunctionProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 bool CSubtractProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
@@ -141,8 +141,8 @@ EXPOSE_INTERFACE( CSubtractProxy, IMaterialProxy, "Subtract" IMATERIAL_PROXY_INT
 class CMultiplyProxy : public CFunctionProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 bool CMultiplyProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
@@ -199,8 +199,8 @@ EXPOSE_INTERFACE( CMultiplyProxy, IMaterialProxy, "Multiply" IMATERIAL_PROXY_INT
 class CDivideProxy : public CFunctionProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 bool CDivideProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
@@ -269,8 +269,8 @@ EXPOSE_INTERFACE( CDivideProxy, IMaterialProxy, "Divide" IMATERIAL_PROXY_INTERFA
 class CClampProxy : public CFunctionProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput m_Min;
@@ -368,8 +368,8 @@ EXPOSE_INTERFACE( CClampProxy, IMaterialProxy, "Clamp" IMATERIAL_PROXY_INTERFACE
 class CSineProxy : public CResultProxy
 {
 public:
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput m_SinePeriod;
@@ -430,7 +430,7 @@ EXPOSE_INTERFACE( CSineProxy, IMaterialProxy, "Sine" IMATERIAL_PROXY_INTERFACE_V
 class CEqualsProxy : public CFunctionProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity );
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 
@@ -478,7 +478,7 @@ EXPOSE_INTERFACE( CEqualsProxy, IMaterialProxy, "Equals" IMATERIAL_PROXY_INTERFA
 class CFracProxy : public CFunctionProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity );
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 
@@ -533,7 +533,7 @@ EXPOSE_INTERFACE( CFracProxy, IMaterialProxy, "Frac" IMATERIAL_PROXY_INTERFACE_V
 class CIntProxy : public CFunctionProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity );
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 void CIntProxy::OnBind( void *pC_BaseEntity )
@@ -585,8 +585,8 @@ EXPOSE_INTERFACE( CIntProxy, IMaterialProxy, "Int" IMATERIAL_PROXY_INTERFACE_VER
 class CLinearRampProxy : public CResultProxy
 {
 public:
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput m_Rate;
@@ -635,8 +635,8 @@ EXPOSE_INTERFACE( CLinearRampProxy, IMaterialProxy, "LinearRamp" IMATERIAL_PROXY
 class CUniformNoiseProxy : public CResultProxy
 {
 public:
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput	m_flMinVal;
@@ -678,8 +678,8 @@ EXPOSE_INTERFACE( CUniformNoiseProxy, IMaterialProxy, "UniformNoise" IMATERIAL_P
 class CGaussianNoiseProxy : public CResultProxy
 {
 public:
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput m_Mean;
@@ -748,8 +748,8 @@ EXPOSE_INTERFACE( CGaussianNoiseProxy, IMaterialProxy, "GaussianNoise" IMATERIAL
 class CExponentialProxy : public CFunctionProxy
 {
 public:
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput	m_Scale;
@@ -817,7 +817,7 @@ EXPOSE_INTERFACE( CExponentialProxy, IMaterialProxy, "Exponential" IMATERIAL_PRO
 class CAbsProxy : public CFunctionProxy
 {
 public:
-	virtual void OnBind( void *pC_BaseEntity );
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 
@@ -843,10 +843,10 @@ class CEmptyProxy : public IMaterialProxy
 public:
 	CEmptyProxy() {}
 	virtual ~CEmptyProxy() {}
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) { return true; }
-	virtual void OnBind( void *pC_BaseEntity ) {}
-	virtual void Release( void ) { delete this; }
-	virtual IMaterial *GetMaterial() { return NULL; }
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override { return true; }
+	void OnBind( void *pC_BaseEntity ) override {}
+	void Release( void ) override { delete this; }
+	IMaterial *GetMaterial() override { return NULL; }
 };
 
 
@@ -859,8 +859,8 @@ EXPOSE_INTERFACE( CEmptyProxy, IMaterialProxy, "Empty" IMATERIAL_PROXY_INTERFACE
 class CLessOrEqualProxy : public CFunctionProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	IMaterialVar *m_pLessVar;
@@ -957,8 +957,8 @@ EXPOSE_INTERFACE( CLessOrEqualProxy, IMaterialProxy, "LessOrEqual" IMATERIAL_PRO
 class CWrapMinMaxProxy : public CFunctionProxy
 {
 public:
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput	m_flMinVal;
@@ -1022,8 +1022,8 @@ EXPOSE_INTERFACE( CWrapMinMaxProxy, IMaterialProxy, "WrapMinMax" IMATERIAL_PROXY
 class CSelectFirstIfNonZeroProxy : public CFunctionProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 bool CSelectFirstIfNonZeroProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )

@@ -21,9 +21,9 @@ public:
 	//Create
 	static CParticleAttractor *Create( const Vector &center, const char *pDebugName = "attractor" );
 
-	void	UpdateVelocity( SimpleParticle *pParticle, float timeDelta );
-	float	UpdateScale( const SimpleParticle *pParticle );
-	float	UpdateAlpha( const SimpleParticle *pParticle );
+	void	UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override;
+	float	UpdateScale( const SimpleParticle *pParticle ) override;
+	float	UpdateAlpha( const SimpleParticle *pParticle ) override;
 	void	SetAttractorOrigin( const Vector &origin );
 
 private:

@@ -41,7 +41,7 @@ public:
 	CViewAngleAnimation();
 	~CViewAngleAnimation();
 
-	virtual void Spawn();
+	void Spawn() override;
 
 	void DeleteKeyFrames();
 
@@ -52,7 +52,7 @@ public:
 	void AddKeyFrame( CViewAngleKeyFrame *pKeyFrame );
 	bool IsFinished( void );
 	void RunAnimation( QAngle angles );
-	void ClientThink();
+	void ClientThink() override;
 
 	void SetAnimCompleteCallback( ViewAnimCompleteCallback pFunc )
 	{

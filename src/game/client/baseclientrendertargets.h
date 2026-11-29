@@ -37,7 +37,7 @@ public:
 	// Interface called by engine during material system startup.
 	virtual void InitClientRenderTargets ( IMaterialSystem* pMaterialSystem, IMaterialSystemHardwareConfig* pHardwareConfig, int iWaterTextureSize = 1024, int iCameraTextureSize = 256 );
 	// Shutdown all custom render targets here.
-	virtual void ShutdownClientRenderTargets ( void );
+	void ShutdownClientRenderTargets ( void ) override;
 
 protected:
 	

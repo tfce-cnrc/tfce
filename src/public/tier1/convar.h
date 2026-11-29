@@ -274,7 +274,7 @@ public:
 
 	virtual ~ConCommand( void );
 
-	virtual	bool IsCommand( void ) const;
+	bool IsCommand( void ) const override;
 
 	virtual int AutoCompleteSuggest( const char *partial, CUtlVector< CUtlString > &commands );
 
@@ -343,12 +343,12 @@ public:
 
 	virtual						~ConVar( void );
 
-	virtual bool				IsFlagSet( int flag ) const;
-	virtual const char*			GetHelpText( void ) const;
-	virtual bool				IsRegistered( void ) const;
-	virtual const char			*GetName( void ) const;
-	virtual void				AddFlags( int flags );
-	virtual	bool				IsCommand( void ) const;
+	bool				IsFlagSet( int flag ) const override;
+	const char*			GetHelpText( void ) const override;
+	bool				IsRegistered( void ) const override;
+	const char			*GetName( void ) const override;
+	void				AddFlags( int flags ) override;
+	bool				IsCommand( void ) const override;
 
 	// Install a change callback (there shouldn't already be one....)
 	void InstallChangeCallback( FnChangeCallback_t callback );
@@ -363,9 +363,9 @@ public:
 	//  from alloc/free across dll/exe boundaries.
 	
 	// These just call into the IConCommandBaseAccessor to check flags and set the var (which ends up calling InternalSetValue).
-	virtual void				SetValue( const char *value );
-	virtual void				SetValue( float value );
-	virtual void				SetValue( int value );
+	void				SetValue( const char *value ) override;
+	void				SetValue( float value ) override;
+	void				SetValue( int value ) override;
 		
 	// Reset to default value
 	void						Revert( void );
@@ -406,7 +406,7 @@ private:
 
 
 	// Used internally by OneTimeInit to initialize.
-	virtual void				Init();
+	void				Init() override;
 	int GetFlags() { return m_pParent->m_nFlags; }
 	
 	virtual void				InternalSetFloatValue2( float fNewValue, bool bForce = false );
@@ -710,13 +710,13 @@ public:
 		m_pOwner = pOwner;
 	}
 
-	virtual void CommandCallback( const CCommand &command )
+	void CommandCallback( const CCommand &command ) override
 	{
 		Assert( m_pOwner && m_Func );
 		(m_pOwner->*m_Func)( command );
 	}
 
-	virtual int  CommandCompletionCallback( const char *pPartial, CUtlVector< CUtlString > &commands )
+	int  CommandCompletionCallback( const char *pPartial, CUtlVector< CUtlString > &commands ) override
 	{
 		Assert( m_pOwner && m_CompletionFunc );
 		return (m_pOwner->*m_CompletionFunc)( pPartial, commands );

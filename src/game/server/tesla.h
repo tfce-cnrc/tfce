@@ -23,9 +23,9 @@ public:
 
 	CTesla();
 
-	virtual void Spawn();
-	virtual void Activate();
-	virtual void Precache();
+	void Spawn() override;
+	void Activate() override;
+	void Precache() override;
 
 	void InputTurnOn( inputdata_t &inputdata );
 	void InputTurnOff( inputdata_t &inputdata );

@@ -53,8 +53,8 @@ public:
 	
 	static CSmartPtr<CSimple3DEmitter>	Create( const char *pDebugName );
 
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 	CParticleCollision	m_ParticleCollision;
 

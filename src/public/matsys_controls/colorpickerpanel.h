@@ -50,8 +50,8 @@ public:
 	void GetInitialColor( Color *pColor );
 
 	// Inherited from Panel
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnMousePressed( vgui::MouseCode code );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnMousePressed( vgui::MouseCode code ) override;
 
 private:
 	MESSAGE_FUNC_PARAMS( OnRadioButtonChecked, "RadioButtonChecked", kv );
@@ -103,7 +103,7 @@ public:
 	~CColorPickerFrame();
 
 	// Inherited from Frame
-	virtual void OnCommand( const char *pCommand );
+	void OnCommand( const char *pCommand ) override;
 
 	// Purpose: Activate the dialog
 	// If a color is picked, the message 'ColorPickerPicked' is sent with the "color" field set to the color
@@ -144,8 +144,8 @@ public:
 	CColorPickerButton( vgui::Panel *pParent, const char *pName, vgui::Panel *pActionSignalTarget = NULL );
 	~CColorPickerButton();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void DoClick();
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void DoClick() override;
 
 	void	SetColor( const Color& clr );
 	void	SetColor( int r, int g, int b, int a );

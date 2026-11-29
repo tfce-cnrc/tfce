@@ -18,13 +18,13 @@ public:
 	CHeadlessHatmanBody( INextBot *bot );
 	virtual ~CHeadlessHatmanBody() { }
 
-	virtual void Update( void );
+	void Update( void ) override;
 
-	virtual bool StartActivity( Activity act, unsigned int flags = 0 );
-	virtual Activity GetActivity( void ) const;							// return currently animating activity
-	virtual bool IsActivity( Activity act ) const;						// return true if currently animating activity matches the given one
+	bool StartActivity( Activity act, unsigned int flags = 0 ) override;
+	Activity GetActivity( void ) const override;							// return currently animating activity
+	bool IsActivity( Activity act ) const override;						// return true if currently animating activity matches the given one
 
-	virtual unsigned int GetSolidMask( void ) const;					// return the bot's collision mask (hack until we get a general hull trace abstraction here or in the locomotion interface)
+	unsigned int GetSolidMask( void ) const override;					// return the bot's collision mask (hack until we get a general hull trace abstraction here or in the locomotion interface)
 
 private:
 	int m_currentActivity;

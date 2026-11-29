@@ -1477,8 +1477,8 @@ class CAI_AssaultGoal : public CAI_GoalEntity
 {
 	typedef CAI_GoalEntity BaseClass;
 
-	virtual void EnableGoal( CAI_BaseNPC *pAI );
-	virtual void DisableGoal( CAI_BaseNPC *pAI );
+	void EnableGoal( CAI_BaseNPC *pAI ) override;
+	void DisableGoal( CAI_BaseNPC *pAI ) override;
 
 	string_t		m_RallyPoint;
 	int				m_AssaultCue;

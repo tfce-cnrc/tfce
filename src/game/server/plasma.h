@@ -27,7 +27,7 @@ public:
 	virtual	~CPlasma( void );
 	void	EnableSmoke( int state );
 
-	void	Precache( void );
+	void	Precache( void ) override;
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();

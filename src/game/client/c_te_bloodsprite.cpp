@@ -32,7 +32,7 @@ public:
 					C_TEBloodSprite( void );
 	virtual			~C_TEBloodSprite( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector			m_vecOrigin;

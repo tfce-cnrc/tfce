@@ -27,9 +27,9 @@ public:
 					CTEFizz( const char *name );
 	virtual			~CTEFizz( void );
 
-	virtual void	Test( const Vector& current_origin, const QAngle& current_angles );
+	void	Test( const Vector& current_origin, const QAngle& current_angles ) override;
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 
 	DECLARE_SERVERCLASS();
 

@@ -25,9 +25,9 @@ public:
 					C_TEEnergySplash( void );
 	virtual			~C_TEEnergySplash( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 
 public:
 	Vector			m_vecPos;

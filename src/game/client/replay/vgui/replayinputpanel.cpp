@@ -44,11 +44,11 @@ public:
 	CReplayInputPanel( Panel *pParent, const char *pName, ReplayHandle_t hReplay );
 	~CReplayInputPanel();
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
-	virtual void OnCommand( const char *command );
-	virtual void OnKeyCodePressed( KeyCode code );
-	virtual void OnKeyCodeTyped( KeyCode code );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
+	void OnCommand( const char *command ) override;
+	void OnKeyCodePressed( KeyCode code ) override;
+	void OnKeyCodeTyped( KeyCode code ) override;
 
 	MESSAGE_FUNC( OnSetFocus, "SetFocus" );
 

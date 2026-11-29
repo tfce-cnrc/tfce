@@ -96,9 +96,9 @@ class CFilterMultiple : public CBaseFilter
 	string_t	m_iFilterName[MAX_FILTERS];
 	EHANDLE		m_hFilter[MAX_FILTERS];
 
-	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity );
-	bool PassesDamageFilterImpl(const CTakeDamageInfo &info);
-	void Activate(void);
+	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override;
+	bool PassesDamageFilterImpl(const CTakeDamageInfo &info) override;
+	void Activate(void) override;
 };
 
 LINK_ENTITY_TO_CLASS(filter_multi, CFilterMultiple);
@@ -245,7 +245,7 @@ class CFilterName : public CBaseFilter
 public:
 	string_t m_iFilterName;
 
-	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity )
+	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		// special check for !player as GetEntityName for player won't return "!player" as a name
 		if (FStrEq(STRING(m_iFilterName), "!player"))
@@ -281,7 +281,7 @@ class CFilterClass : public CBaseFilter
 public:
 	string_t m_iFilterClass;
 
-	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity )
+	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		return pEntity->ClassMatches( STRING(m_iFilterClass) );
 	}
@@ -308,7 +308,7 @@ class FilterTeam : public CBaseFilter
 public:
 	int		m_iFilterTeam;
 
-	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity )
+	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 	 	return ( pEntity->GetTeamNumber() == m_iFilterTeam );
 	}
@@ -335,7 +335,7 @@ class CFilterMassGreater : public CBaseFilter
 public:
 	float m_fFilterMass;
 
-	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity )
+	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		if ( pEntity->VPhysicsGetObject() == NULL )
 			return false;
@@ -364,13 +364,13 @@ class FilterDamageType : public CBaseFilter
 
 protected:
 
-	bool PassesFilterImpl(CBaseEntity *pCaller, CBaseEntity *pEntity )
+	bool PassesFilterImpl(CBaseEntity *pCaller, CBaseEntity *pEntity ) override
 	{
 		ASSERT( false );
 	 	return true;
 	}
 
-	bool PassesDamageFilterImpl(const CTakeDamageInfo &info)
+	bool PassesDamageFilterImpl(const CTakeDamageInfo &info) override
 	{
 	 	return info.GetDamageType() == m_iDamageType;
 	}
@@ -402,8 +402,8 @@ class CFilterEnemy : public CBaseFilter
 
 public:
 
-	virtual bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity );
-	virtual bool PassesDamageFilterImpl( const CTakeDamageInfo &info );
+	bool PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEntity ) override;
+	bool PassesDamageFilterImpl( const CTakeDamageInfo &info ) override;
 
 private:
 

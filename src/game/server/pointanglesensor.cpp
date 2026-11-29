@@ -26,12 +26,12 @@ class CPointAngleSensor : public CPointEntity
 	DECLARE_CLASS(CPointAngleSensor, CPointEntity);
 public:
 
-	bool KeyValue(const char *szKeyName, const char *szValue);
-	void Activate(void);
-	void Spawn(void);
-	void Think(void);
+	bool KeyValue(const char *szKeyName, const char *szValue) override;
+	void Activate(void) override;
+	void Spawn(void) override;
+	void Think(void) override;
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 protected:
 
@@ -401,11 +401,11 @@ class CPointProximitySensor : public CPointEntity
 
 public:
 
-	virtual void Activate( void );
+	void Activate( void ) override;
 
 protected:
 
-	void Think( void );
+	void Think( void ) override;
 	void Enable( void );
 	void Disable( void );
 

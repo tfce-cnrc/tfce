@@ -19,10 +19,10 @@ class C_EntityFlyingBird : public CBaseAnimating
 	DECLARE_CLASS( C_EntityFlyingBird, CBaseAnimating );
 public:
 	void			InitFromServerData( float flyAngle, float flyAngleRate, float flAccelZ, float flSpeed, float flGlideTime );
-	virtual void	Touch( CBaseEntity *pOther ); 
+	void	Touch( CBaseEntity *pOther ) override; 
 
 private:
-	virtual void	ClientThink( void );
+	void	ClientThink( void ) override;
 	void			UpdateFlyDirection( void );
 
 private:

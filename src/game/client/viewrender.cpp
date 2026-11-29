@@ -243,7 +243,7 @@ struct ClientWorldListInfo_t : public CRefCounted1<WorldListInfo_t>
 	LeafIndex_t *m_pActualLeafIndex;
 
 private:
-	virtual bool OnFinalRelease();
+	bool OnFinalRelease() override;
 
 	bool m_bPooledAlloc;
 	static CObjectPool<ClientWorldListInfo_t> gm_Pool;
@@ -379,7 +379,7 @@ public:
 	  }
 
 	bool			Setup( const CViewSetup &view, int *pClearFlags, SkyboxVisibility_t *pSkyboxVisible );
-	void			Draw();
+	void			Draw() override;
 
 protected:
 	virtual SkyboxVisibility_t	ComputeSkyboxVisibility();
@@ -404,7 +404,7 @@ public:
 	CShadowDepthView(CViewRender *pMainView) : CRendering3dView( pMainView ) {}
 
 	void Setup( const CViewSetup &shadowViewIn, ITexture *pRenderTarget, ITexture *pDepthTexture );
-	void Draw();
+	void Draw() override;
 
 private:
 	ITexture *m_pRenderTarget;
@@ -421,7 +421,7 @@ public:
 	CFreezeFrameView(CViewRender *pMainView) : CRendering3dView( pMainView ) {}
 
 	void Setup( const CViewSetup &view );
-	void Draw();
+	void Draw() override;
 
 private:
 	CMaterialReference m_pFreezeFrame;
@@ -460,7 +460,7 @@ public:
 	CSimpleWorldView(CViewRender *pMainView) : CBaseWorldView( pMainView ) {}
 
 	void			Setup( const CViewSetup &view, int nClearFlags, bool bDrawSkybox, const VisibleFogVolumeInfo_t &fogInfo, const WaterRenderInfo_t& info, ViewCustomVisibility_t *pCustomVisibility = NULL );
-	void			Draw();
+	void			Draw() override;
 
 private: 
 	VisibleFogVolumeInfo_t m_fogInfo;
@@ -492,7 +492,7 @@ protected:
 		CSoftwareIntersectionView(CViewRender *pMainView) : CBaseWorldView( pMainView ) {}
 
 		void Setup( bool bAboveWater );
-		void Draw();
+		void Draw() override;
 
 	private: 
 		CBaseWaterView *GetOuter() { return GET_OUTER( CBaseWaterView, m_SoftwareIntersectionView ); }
@@ -525,7 +525,7 @@ public:
 	{}
 
 	void Setup(  const CViewSetup &view, bool bDrawSkybox, const VisibleFogVolumeInfo_t &fogInfo, const WaterRenderInfo_t& waterInfo );
-	void			Draw();
+	void			Draw() override;
 
 	class CReflectionView : public CBaseWorldView
 	{
@@ -534,7 +534,7 @@ public:
 		CReflectionView(CViewRender *pMainView) : CBaseWorldView( pMainView ) {}
 
 		void Setup( bool bReflectEntities );
-		void Draw();
+		void Draw() override;
 
 	private:
 		CAboveWaterView *GetOuter() { return GET_OUTER( CAboveWaterView, m_ReflectionView ); }
@@ -547,7 +547,7 @@ public:
 		CRefractionView(CViewRender *pMainView) : CBaseWorldView( pMainView ) {}
 
 		void Setup();
-		void Draw();
+		void Draw() override;
 
 	private:
 		CAboveWaterView *GetOuter() { return GET_OUTER( CAboveWaterView, m_RefractionView ); }
@@ -560,7 +560,7 @@ public:
 		CIntersectionView(CViewRender *pMainView) : CBaseWorldView( pMainView ) {}
 
 		void Setup();
-		void Draw();
+		void Draw() override;
 
 	private:
 		CAboveWaterView *GetOuter() { return GET_OUTER( CAboveWaterView, m_IntersectionView ); }
@@ -592,7 +592,7 @@ public:
 	{}
 
 	void			Setup( const CViewSetup &view, bool bDrawSkybox, const VisibleFogVolumeInfo_t &fogInfo, const WaterRenderInfo_t& info );
-	void			Draw();
+	void			Draw() override;
 
 	class CRefractionView : public CBaseWorldView
 	{
@@ -601,7 +601,7 @@ public:
 		CRefractionView(CViewRender *pMainView) : CBaseWorldView( pMainView ) {}
 
 		void Setup();
-		void Draw();
+		void Draw() override;
 
 	private:
 		CUnderWaterView *GetOuter() { return GET_OUTER( CUnderWaterView, m_RefractionView ); }
@@ -626,11 +626,11 @@ public:
 	{
 	}
 
-	virtual bool AdjustView( float flWaterHeight );
-	virtual void PushView( float waterHeight );
-	virtual void PopView( );
+	bool AdjustView( float flWaterHeight ) override;
+	void PushView( float waterHeight ) override;
+	void PopView( ) override;
 	void Setup( const CViewSetup &view, int nClearFlags, bool bDrawSkybox, const VisibleFogVolumeInfo_t &fogInfo, const WaterRenderInfo_t &waterInfo, const cplane_t &reflectionPlane );
-	void Draw();
+	void Draw() override;
 
 	cplane_t m_ReflectionPlane;
 };
@@ -643,11 +643,11 @@ public:
 	{
 	}
 
-	virtual bool AdjustView( float flWaterHeight );
-	virtual void PushView( float waterHeight );
-	virtual void PopView( );
+	bool AdjustView( float flWaterHeight ) override;
+	void PushView( float waterHeight ) override;
+	void PopView( ) override;
 	void Setup( const CViewSetup &view, int nClearFlags, bool bDrawSkybox, const VisibleFogVolumeInfo_t &fogInfo, const WaterRenderInfo_t &waterInfo, const cplane_t &reflectionPlane );
-	void Draw();
+	void Draw() override;
 
 	cplane_t m_ReflectionPlane;
 };

@@ -21,10 +21,10 @@ class CSteamShareSystem : public CBaseGameSystemPerFrame, public CGameEventListe
 {
 public:
 	// Methods of IGameSystem
-	virtual bool	Init();
+	bool	Init() override;
 
 	// Methods of IGameEventListener2
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 private:
 };

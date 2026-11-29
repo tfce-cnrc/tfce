@@ -46,12 +46,12 @@ class CTFConfirmTrainingDialog : public CConfirmDialog
 public:
 	CTFConfirmTrainingDialog( const char *pText, const char *pTitle, vgui::Panel *parent ) : BaseClass(parent), m_pText( pText ), m_pTitle( pTitle ) {}
 
-	virtual const wchar_t *GetText()
+	const wchar_t *GetText() override
 	{
 		return g_pVGuiLocalize->Find( m_pText );
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -85,7 +85,7 @@ Panel* GetBackgroundDimmer()
 			:  Button( NULL, "DashboardDimmer", (const char*)NULL )
 		{}
 
-		virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
+		void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
 		{
 			Button::ApplySchemeSettings( pScheme );
 
@@ -126,7 +126,7 @@ public:
 		SetScheme(scheme);
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -141,7 +141,7 @@ public:
 		LoadControlSettings( "resource/UI/MatchMakingTooltip.res", NULL, NULL, pKVCond );
 	}
 
-	virtual void OnThink() OVERRIDE
+	void OnThink() OVERRIDE
 	{
 		BaseClass::OnThink();
 
@@ -168,7 +168,7 @@ CTFTextToolTip* GetDashboardTooltip( EMMTooltips eTipType )
 		CTFDashboardTooltip() : CTFTextToolTip( NULL, NULL )
 		{}
 
-		virtual void PerformLayout() OVERRIDE
+		void PerformLayout() OVERRIDE
 		{
 			// Make these always update their position
 			_isDirty = true;

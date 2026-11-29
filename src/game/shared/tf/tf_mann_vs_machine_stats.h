@@ -282,7 +282,7 @@ public:
 	uint32 GetCurrentWave() const { return m_iCurrentWaveIdx; }
 
 	// CBaseEntity
-	virtual	int ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
+	int ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_DONT_SAVE; }
 
 	void ResetStats( );
 	void ResetPlayerEvents( CTFPlayer *pTFPlayer );
@@ -295,7 +295,7 @@ public:
 	uint32 GetBonusCredits ( int iWaveIdx );
 
 #ifdef GAME_DLL
-	virtual int UpdateTransmitState( void ) { return SetTransmitState( FL_EDICT_ALWAYS ); }
+	int UpdateTransmitState( void ) override { return SetTransmitState( FL_EDICT_ALWAYS ); }
 
 	void SetMapName ( const char *pMapName ) { m_pMapName = pMapName; }
 	void SetPopFile ( const char *pPopFile ) { m_pPopFileName = pPopFile; }
@@ -341,7 +341,7 @@ public:
 	int GetBuyBackSpending( CTFPlayer *pTFPlayer = NULL );
 
 #ifdef CLIENT_DLL
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 
 	// Message from Server about Client Upgrades
 	void ClearLocalPlayerUpgrades ();

@@ -504,7 +504,7 @@ void CEconItemView::IterateAttributes( class IEconItemAttributeIterator *pIterat
 			Assert( m_pIterator );
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value )
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) override
 		{
 			Assert( pAttrDef );
 
@@ -513,7 +513,7 @@ void CEconItemView::IterateAttributes( class IEconItemAttributeIterator *pIterat
 				 : m_pIterator->OnIterateAttributeValue( pAttrDef, value );
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, float value )
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, float value ) override
 		{
 			Assert( pAttrDef );
 
@@ -522,7 +522,7 @@ void CEconItemView::IterateAttributes( class IEconItemAttributeIterator *pIterat
 				 : m_pIterator->OnIterateAttributeValue( pAttrDef, value );
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const uint64& value )
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const uint64& value ) override
 		{
 			Assert( pAttrDef );
 
@@ -531,7 +531,7 @@ void CEconItemView::IterateAttributes( class IEconItemAttributeIterator *pIterat
 				 : m_pIterator->OnIterateAttributeValue( pAttrDef, value );
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_String& value )
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_String& value ) override
 		{
 			Assert( pAttrDef );
 
@@ -540,7 +540,7 @@ void CEconItemView::IterateAttributes( class IEconItemAttributeIterator *pIterat
 				 : m_pIterator->OnIterateAttributeValue( pAttrDef, value );
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_DynamicRecipeComponent& value )
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_DynamicRecipeComponent& value ) override
 		{
 			Assert( pAttrDef );
 
@@ -549,7 +549,7 @@ void CEconItemView::IterateAttributes( class IEconItemAttributeIterator *pIterat
 				 : m_pIterator->OnIterateAttributeValue( pAttrDef, value );
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_ItemSlotCriteria& value )
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_ItemSlotCriteria& value ) override
 		{
 			Assert( pAttrDef );
 
@@ -558,7 +558,7 @@ void CEconItemView::IterateAttributes( class IEconItemAttributeIterator *pIterat
 				 : m_pIterator->OnIterateAttributeValue( pAttrDef, value );
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_WorldItemPlacement& value )
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_WorldItemPlacement& value ) override
 		{
 			Assert( pAttrDef );
 
@@ -1088,7 +1088,7 @@ void CEconItemView::InitNetworkedDynamicAttributesForDemos( void )
 			m_bAdded = false;
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) OVERRIDE
 		{
 			CEconItemAttribute attribute( pAttrDef->GetDefinitionIndex(), value );
 			m_NetworkedDynamicAttributesForDemos->AddAttribute( &attribute );
@@ -1096,7 +1096,7 @@ void CEconItemView::InitNetworkedDynamicAttributesForDemos( void )
 			return true;
 		}
 
-		virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, float value ) OVERRIDE
+		bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, float value ) OVERRIDE
 		{
 			CEconItemAttribute attribute( pAttrDef->GetDefinitionIndex(), value );
 			m_NetworkedDynamicAttributesForDemos->AddAttribute( &attribute );

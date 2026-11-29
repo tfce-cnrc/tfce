@@ -26,10 +26,10 @@ public:
 	DECLARE_CLASS( CTriggerStun, CBaseTrigger );
 
 	
-	void Spawn( void );
+	void Spawn( void ) override;
 	void StunThink( void );
-	void Touch( CBaseEntity *pOther );
-	void EndTouch( CBaseEntity *pOther );
+	void Touch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 	bool StunEntity( CBaseEntity *pOther );
 	int StunAllTouchers( float dt );
 

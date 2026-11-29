@@ -39,19 +39,19 @@ public:
 	CTFMechanicalArm();
 	~CTFMechanicalArm();
 
-	virtual void	Precache();
+	void	Precache() override;
 
-	virtual void	PrimaryAttack();
-	virtual void	SecondaryAttack( void );
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_MECHANICAL_ARM; }
-	virtual int		GetCustomDamageType( ) const		{ return TF_DMG_CUSTOM_PLASMA; }
+	void	PrimaryAttack() override;
+	void	SecondaryAttack( void ) override;
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_MECHANICAL_ARM; }
+	int		GetCustomDamageType( ) const override		{ return TF_DMG_CUSTOM_PLASMA; }
 
-	virtual int		GetAmmoPerShot( void );
+	int		GetAmmoPerShot( void ) override;
 
-	virtual bool	UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState );
+	bool	UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState ) override;
 
 #ifdef CLIENT_DLL
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 #endif // CLIENT_DLL
 
 private:
@@ -84,10 +84,10 @@ public:
 	CTFProjectile_MechanicalArmOrb();
 	~CTFProjectile_MechanicalArmOrb();
 
-	virtual void Precache() OVERRIDE;
-	virtual void Spawn() OVERRIDE;
+	void Precache() OVERRIDE;
+	void Spawn() OVERRIDE;
 #ifdef GAME_DLL
-	virtual void RocketTouch( CBaseEntity *pOther ) OVERRIDE;
+	void RocketTouch( CBaseEntity *pOther ) OVERRIDE;
 	bool ShouldProjectileIgnore( CBaseEntity *pOther );
 	void ExplodeAndRemove( void );
 	void ZapPlayer( const CTakeDamageInfo &info, trace_t *pTrace, CTFPlayer *pTFPlayer );
@@ -95,9 +95,9 @@ public:
 	void CheckForProjectiles( void );
 	void OrbThink( void );
 #else
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual void CreateTrails( void ) OVERRIDE;
-	virtual const char *GetTrailParticleName( void ) OVERRIDE { return NULL; }
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void CreateTrails( void ) OVERRIDE;
+	const char *GetTrailParticleName( void ) OVERRIDE { return NULL; }
 #endif
 
 private:

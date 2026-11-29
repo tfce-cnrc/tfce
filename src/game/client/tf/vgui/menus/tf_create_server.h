@@ -30,8 +30,8 @@ class CTFServerDescription : public CDescription
 public:
 	CTFServerDescription();
 
-	virtual void	WriteScriptHeader( FileHandle_t fp ) OVERRIDE;
-	virtual void	WriteFileHeader( FileHandle_t fp ) OVERRIDE;
+	void	WriteScriptHeader( FileHandle_t fp ) OVERRIDE;
+	void	WriteFileHeader( FileHandle_t fp ) OVERRIDE;
 
 	void			Load();
 	void			Save();
@@ -52,9 +52,9 @@ class CTFCreateServerMapTab : public vgui::PropertyPage
 public:
 	CTFCreateServerMapTab( vgui::Panel *pParent, CTFServerDescription *pDescription, KeyValues *pSavedData );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
 
 	// The map to start: the selected one, or a random listed one. NULL if
 	// no map is listed.
@@ -109,11 +109,11 @@ class CTFCreateServerGameTab : public CTFScriptOptionsTab
 public:
 	CTFCreateServerGameTab( vgui::Panel *pParent, CTFServerDescription *pDescription );
 
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
 
 protected:
-	virtual bool	ShouldShowObject( const CScriptObject *pObj ) const OVERRIDE;
+	bool	ShouldShowObject( const CScriptObject *pObj ) const OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
@@ -131,8 +131,8 @@ public:
 	void			Open( const char *pszTab = NULL );
 
 protected:
-	virtual const char *GetResFile() const OVERRIDE { return "resource/ui/menus/CreateServerPage.res"; }
-	virtual bool	OnOK( bool bApplyOnly ) OVERRIDE;
+	const char *GetResFile() const OVERRIDE { return "resource/ui/menus/CreateServerPage.res"; }
+	bool	OnOK( bool bApplyOnly ) OVERRIDE;
 
 private:
 	void			StartServer();

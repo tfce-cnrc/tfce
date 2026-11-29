@@ -47,20 +47,20 @@ class CVGUILocalizationProvider : public CLocalizationProvider
 public:
 	CVGUILocalizationProvider();
 
-	virtual locchar_t *Find( const char *pchKey ) const;
+	locchar_t *Find( const char *pchKey ) const override;
 	
 	// new interface
-	virtual void ConvertLoccharToANSI	( const locchar_t *loc_In, CUtlConstString *out_ansi ) const;
-	virtual void ConvertLoccharToUnicode( const locchar_t *loc_In, CUtlConstWideString *out_unicode ) const;
-	virtual void ConvertUTF8ToLocchar	( const char *utf8_In, CUtlConstStringBase<locchar_t> *out_loc ) const;
+	void ConvertLoccharToANSI	( const locchar_t *loc_In, CUtlConstString *out_ansi ) const override;
+	void ConvertLoccharToUnicode( const locchar_t *loc_In, CUtlConstWideString *out_unicode ) const override;
+	void ConvertUTF8ToLocchar	( const char *utf8_In, CUtlConstStringBase<locchar_t> *out_loc ) const override;
 
 	// old C-style interface
-	virtual int ConvertLoccharToANSI( const locchar_t *loc, char *ansi, int ansiBufferSize ) const;
-	virtual int ConvertLoccharToUnicode( const locchar_t *loc, wchar_t *unicode, int unicodeBufferSize ) const;
+	int ConvertLoccharToANSI( const locchar_t *loc, char *ansi, int ansiBufferSize ) const override;
+	int ConvertLoccharToUnicode( const locchar_t *loc, wchar_t *unicode, int unicodeBufferSize ) const override;
 
-	virtual void ConvertUTF8ToLocchar( const char *utf8, locchar_t *locchar, int loccharBufferSize ) const;
+	void ConvertUTF8ToLocchar( const char *utf8, locchar_t *locchar, int loccharBufferSize ) const override;
 
-	virtual ELanguage GetELang() const { return k_Lang_None; }
+	ELanguage GetELang() const override { return k_Lang_None; }
 
 };
 

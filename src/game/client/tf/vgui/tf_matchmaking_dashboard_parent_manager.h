@@ -50,7 +50,7 @@ public:
 	void AddPanel( vgui::Panel* pChild );
 	void RemovePanel( vgui::Panel* pChild );
 
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE;
+	void FireGameEvent( IGameEvent *event ) OVERRIDE;
 private:
 
 	void AttachToGameUI();

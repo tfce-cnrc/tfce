@@ -26,13 +26,13 @@ private:
 public:
 	CTFTeamButton( vgui::Panel *parent, const char *panelName );
 
-	void ApplySettings( KeyValues *inResourceData );
-	void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
-	void OnCursorExited();
-	void OnCursorEntered();
+	void OnCursorExited() override;
+	void OnCursorEntered() override;
 
-	void OnTick( void );
+	void OnTick( void ) override;
 
 	void SetDefaultAnimation( const char *pszName );
 
@@ -63,28 +63,28 @@ public:
 	CTFTeamMenu( IViewPort *pViewPort );
 	~CTFTeamMenu();
 
-	void Update();
-	void ShowPanel( bool bShow );
+	void Update() override;
+	void ShowPanel( bool bShow ) override;
 
 	bool IsBlueTeamDisabled(){ return m_bBlueDisabled; }
 	bool IsRedTeamDisabled(){ return m_bRedDisabled; }
 
 	// IGameEventListener interface:
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 protected:
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
-	virtual void OnKeyCodePressed( vgui::KeyCode code );
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
+	void OnKeyCodePressed( vgui::KeyCode code ) override;
 
 	// command callbacks
-	virtual void OnCommand( const char *command );
-	virtual void OnClose();
+	void OnCommand( const char *command ) override;
+	void OnClose() override;
 
-	virtual void LoadMapPage( const char *mapName );
+	void LoadMapPage( const char *mapName ) override;
 
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 
-	virtual void OnThink() OVERRIDE;
+	void OnThink() OVERRIDE;
 
 private:
 

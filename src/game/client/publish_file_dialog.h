@@ -111,14 +111,14 @@ public:
 	CFilePublishDialog( Panel *parent, const char *name, PublishedFileDetails_t *pDetails );
 	virtual ~CFilePublishDialog();
 
-	virtual void PerformLayout();
+	void PerformLayout() override;
 
 	virtual void SetFile( const char *lpszFilename, bool bImported = false );
 
 protected:
-	virtual void OnCommand( const char *command );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnTick( void );
+	void OnCommand( const char *command ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnTick( void ) override;
 
 	// Override these functions to publish files for different app types
 	virtual ErrorCode_t ValidateFile( const char *lpszFilename );

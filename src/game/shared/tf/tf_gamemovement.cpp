@@ -105,22 +105,22 @@ public:
 
 	CTFGameMovement(); 
 
-	virtual void PlayerMove();
-	virtual unsigned int PlayerSolidMask( bool brushOnly = false );
-	virtual void ProcessMovement( CBasePlayer *pBasePlayer, CMoveData *pMove );
-	virtual bool CanAccelerate();
-	virtual bool CheckJumpButton();
-	virtual int CheckStuck( void );
-	virtual bool CheckWater( void );
-	virtual void WaterMove( void );
-	virtual void FullWalkMove();
-	virtual void WalkMove( void );
-	virtual void AirMove( void );
-	virtual void FullTossMove( void );
-	virtual void CategorizePosition( void );
-	virtual void CheckFalling( void );
-	virtual void Duck( void );
-	virtual Vector GetPlayerViewOffset( bool ducked ) const;
+	void PlayerMove() override;
+	unsigned int PlayerSolidMask( bool brushOnly = false ) override;
+	void ProcessMovement( CBasePlayer *pBasePlayer, CMoveData *pMove ) override;
+	bool CanAccelerate() override;
+	bool CheckJumpButton() override;
+	int CheckStuck( void ) override;
+	bool CheckWater( void ) override;
+	void WaterMove( void ) override;
+	void FullWalkMove() override;
+	void WalkMove( void ) override;
+	void AirMove( void ) override;
+	void FullTossMove( void ) override;
+	void CategorizePosition( void ) override;
+	void CheckFalling( void ) override;
+	void Duck( void ) override;
+	Vector GetPlayerViewOffset( bool ducked ) const override;
 	bool			GrapplingHookMove( void );
 	bool			ChargeMove( void );
 	bool			StunMove( void );
@@ -128,19 +128,19 @@ public:
 	bool			TauntMove( void );
 	void			VehicleMove( void );
 	bool			HighMaxSpeedMove( void );
-	virtual float	GetAirSpeedCap( void );
+	float	GetAirSpeedCap( void ) override;
 
-	virtual void	TracePlayerBBox( const Vector& start, const Vector& end, unsigned int fMask, int collisionGroup, trace_t& pm );
-	virtual CBaseHandle	TestPlayerPosition( const Vector& pos, int collisionGroup, trace_t& pm );
-	virtual void	StepMove( Vector &vecDestination, trace_t &trace );
-	virtual bool	GameHasLadders() const;
-	virtual void SetGroundEntity( trace_t *pm );
-	virtual void PlayerRoughLandingEffects( float fvol );
+	void	TracePlayerBBox( const Vector& start, const Vector& end, unsigned int fMask, int collisionGroup, trace_t& pm ) override;
+	CBaseHandle	TestPlayerPosition( const Vector& pos, int collisionGroup, trace_t& pm ) override;
+	void	StepMove( Vector &vecDestination, trace_t &trace ) override;
+	bool	GameHasLadders() const override;
+	void SetGroundEntity( trace_t *pm ) override;
+	void PlayerRoughLandingEffects( float fvol ) override;
 
-	virtual void HandleDuckingSpeedCrop( void );
+	void HandleDuckingSpeedCrop( void ) override;
 protected:
 
-	virtual void CheckWaterJump( void );
+	void CheckWaterJump( void ) override;
 	void		 FullWalkMoveUnderwater();
 
 private:
@@ -2185,7 +2185,7 @@ public:
 	DECLARE_CLASS( CTraceFilterObject, CTraceFilterSimple );
 
 	CTraceFilterObject( const IHandleEntity *passentity, int collisionGroup );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 };
 
 CTraceFilterObject::CTraceFilterObject( const IHandleEntity *passentity, int collisionGroup ) :

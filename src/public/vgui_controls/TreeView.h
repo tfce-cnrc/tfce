@@ -116,7 +116,7 @@ public:
 	*/
     int GetRowHeight();
 	int GetVisibleMaxWidth();
-	virtual void OnMousePressed(MouseCode code);
+	void OnMousePressed(MouseCode code) override;
 
 	// By default, the tree view expands nodes on left-click. This enables/disables that feature
 	void EnableExpandTreeOnLeftClick( bool bEnable );
@@ -132,7 +132,7 @@ public:
 	virtual int		GetPrevChildItemIndex( int itemIndex );
 	virtual int		GetNextChildItemIndex( int itemIndex );
 
-	virtual void PerformLayout();
+	void PerformLayout() override;
 
 	// Makes the scrollbar parented to some other panel...
 	ScrollBar	*SetScrollBarExternal( bool vertical, Panel *newParent );
@@ -152,11 +152,11 @@ protected:
 	virtual void GenerateContextMenu( int itemIndex, int x, int y ) {}
 
 	// overrides
-	virtual void OnMouseWheeled(int delta);
-	virtual void OnSizeChanged(int wide, int tall); 
-	virtual void ApplySchemeSettings(IScheme *pScheme);
+	void OnMouseWheeled(int delta) override;
+	void OnSizeChanged(int wide, int tall) override; 
+	void ApplySchemeSettings(IScheme *pScheme) override;
 	MESSAGE_FUNC_INT( OnSliderMoved, "ScrollBarSliderMoved", position );
-	virtual void SetBgColor( Color color );
+	void SetBgColor( Color color ) override;
 
 private:
     friend class TreeNode;

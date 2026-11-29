@@ -71,26 +71,26 @@ public:
 	void Init( CBaseEntity *pEntity );
 
 	// Methods of ICollideable
-	virtual IHandleEntity	*GetEntityHandle();
- 	virtual const Vector&	OBBMinsPreScaled() const { return m_vecMinsPreScaled.Get(); }
-	virtual const Vector&	OBBMaxsPreScaled() const { return m_vecMaxsPreScaled.Get(); }
-	virtual const Vector&	OBBMins() const { return m_vecMins.Get(); }
-	virtual const Vector&	OBBMaxs() const { return m_vecMaxs.Get(); }
-	virtual void			WorldSpaceTriggerBounds( Vector *pVecWorldMins, Vector *pVecWorldMaxs ) const;
-	virtual bool			TestCollision( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
-	virtual bool			TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
-	virtual int				GetCollisionModelIndex();
-	virtual const model_t*	GetCollisionModel();
-	virtual const Vector&	GetCollisionOrigin() const;
-	virtual const QAngle&	GetCollisionAngles() const;
-	virtual const matrix3x4_t&	CollisionToWorldTransform() const;
-	virtual SolidType_t		GetSolid() const;
-	virtual int				GetSolidFlags() const;
-	virtual IClientUnknown*	GetIClientUnknown();
-	virtual int				GetCollisionGroup() const;
-	virtual void			WorldSpaceSurroundingBounds( Vector *pVecMins, Vector *pVecMaxs );
-	virtual bool			ShouldTouchTrigger( int triggerSolidFlags ) const;
-	virtual const matrix3x4_t *GetRootParentToWorldTransform() const;
+	IHandleEntity	*GetEntityHandle() override;
+ 	const Vector&	OBBMinsPreScaled() const override { return m_vecMinsPreScaled.Get(); }
+	const Vector&	OBBMaxsPreScaled() const override { return m_vecMaxsPreScaled.Get(); }
+	const Vector&	OBBMins() const override { return m_vecMins.Get(); }
+	const Vector&	OBBMaxs() const override { return m_vecMaxs.Get(); }
+	void			WorldSpaceTriggerBounds( Vector *pVecWorldMins, Vector *pVecWorldMaxs ) const override;
+	bool			TestCollision( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr ) override;
+	bool			TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr ) override;
+	int				GetCollisionModelIndex() override;
+	const model_t*	GetCollisionModel() override;
+	const Vector&	GetCollisionOrigin() const override;
+	const QAngle&	GetCollisionAngles() const override;
+	const matrix3x4_t&	CollisionToWorldTransform() const override;
+	SolidType_t		GetSolid() const override;
+	int				GetSolidFlags() const override;
+	IClientUnknown*	GetIClientUnknown() override;
+	int				GetCollisionGroup() const override;
+	void			WorldSpaceSurroundingBounds( Vector *pVecMins, Vector *pVecMaxs ) override;
+	bool			ShouldTouchTrigger( int triggerSolidFlags ) const override;
+	const matrix3x4_t *GetRootParentToWorldTransform() const override;
 
 public:
 	// Spatial partition management

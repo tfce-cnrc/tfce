@@ -11,14 +11,14 @@
 class CZombieAttack : public Action< CZombie >
 {
 public:
-	virtual ActionResult< CZombie >	OnStart( CZombie *me, Action< CZombie > *priorAction );
-	virtual ActionResult< CZombie >	Update( CZombie *me, float interval );
+	ActionResult< CZombie >	OnStart( CZombie *me, Action< CZombie > *priorAction ) override;
+	ActionResult< CZombie >	Update( CZombie *me, float interval ) override;
 
-	virtual EventDesiredResult< CZombie > OnStuck( CZombie *me );
-	virtual EventDesiredResult< CZombie > OnContact( CZombie *me, CBaseEntity *other, CGameTrace *result = NULL );
-	virtual EventDesiredResult< CZombie > OnOtherKilled( CZombie *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info );
+	EventDesiredResult< CZombie > OnStuck( CZombie *me ) override;
+	EventDesiredResult< CZombie > OnContact( CZombie *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CZombie > OnOtherKilled( CZombie *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info ) override;
 
-	virtual const char *GetName( void ) const	{ return "Attack"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Attack"; }		// return name of this action
 
 private:
 	PathFollower m_path;

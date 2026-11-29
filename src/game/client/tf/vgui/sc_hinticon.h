@@ -31,10 +31,10 @@ public:
 	// action origin is re-fetched and the displayed glyph updated as needed.
 	void SetAction( const char* szActionName, const char* szActionSet = nullptr );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
-	virtual void PaintBackground();
+	void PaintBackground() override;
 
 private:
 	CUtlString m_strActionName;

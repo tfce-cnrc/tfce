@@ -22,9 +22,9 @@ class CDynamicLight : public CBaseEntity
 public:
 	DECLARE_CLASS( CDynamicLight, CBaseEntity );
 
-	void Spawn( void );
+	void Spawn( void ) override;
 	void DynamicLightThink( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();

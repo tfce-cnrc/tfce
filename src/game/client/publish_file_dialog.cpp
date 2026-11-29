@@ -50,7 +50,7 @@ public:
 		{}
 
 	// Return 0 for success
-	virtual int Run()
+	int Run() override
 	{
 		if ( V_strcasecmp( V_GetFileExtension( m_strInput.Get() ), "bsp" ) == 0 )
 		{

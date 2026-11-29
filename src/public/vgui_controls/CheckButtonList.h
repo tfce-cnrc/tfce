@@ -52,9 +52,9 @@ public:
 	*/
 
 protected:
-	virtual void PerformLayout();
-	virtual void ApplySchemeSettings(IScheme *pScheme);
-	virtual void OnMouseWheeled(int delta);
+	void PerformLayout() override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
+	void OnMouseWheeled(int delta) override;
 
 private:
 	MESSAGE_FUNC_PARAMS( OnCheckButtonChecked, "CheckButtonChecked", pParams );

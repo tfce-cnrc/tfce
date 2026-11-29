@@ -133,34 +133,34 @@ public:
 					C_BaseFlex();
 	virtual			~C_BaseFlex();
 
-	virtual void Spawn();
+	void Spawn() override;
 
 	virtual void InitPhonemeMappings();
 
 	void		SetupMappings( char const *pchFileRoot );
 
-	virtual CStudioHdr *OnNewModel( void );
+	CStudioHdr *OnNewModel( void ) override;
 
-	virtual void	StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask );
+	void	StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask ) override;
 
-	virtual void OnThreadedDrawSetup();
+	void OnThreadedDrawSetup() override;
 
 	// model specific
-	virtual void BuildTransformations( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed );
+	void BuildTransformations( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed ) override;
 	static void		LinkToGlobalFlexControllers( CStudioHdr *hdr );
-	virtual	void	SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
+	void	SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) override;
 	virtual	bool	SetupGlobalWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
 	static void		RunFlexDelay( int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights, float &flFlexDelayTime );
 	virtual	void	SetupLocalWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
-	virtual bool	UsesFlexDelayedWeights();
+	bool	UsesFlexDelayedWeights() override;
 
 	static	void	RunFlexRules( CStudioHdr *pStudioHdr, float *dest );
 
 	virtual Vector	SetViewTarget( CStudioHdr *pStudioHdr );
 
-	virtual bool	GetSoundSpatialization( SpatializationInfo_t& info );
+	bool	GetSoundSpatialization( SpatializationInfo_t& info ) override;
 
-	virtual void	GetToolRecordingState( KeyValues *msg );
+	void	GetToolRecordingState( KeyValues *msg ) override;
 
 	// Called at the lowest level to actually apply a flex animation
 	void				AddFlexAnimation( CSceneEventInfo *info );
@@ -227,7 +227,7 @@ public:
 	int					FlexControllerLocalToGlobal( const flexsettinghdr_t *pSettinghdr, int key );
 
 	// IHasLocalToGlobalFlexSettings
-	virtual void		EnsureTranslations( const flexsettinghdr_t *pSettinghdr );
+	void		EnsureTranslations( const flexsettinghdr_t *pSettinghdr ) override;
 
 	// For handling scene files
 	void				*FindSceneFile( const char *filename );
@@ -297,8 +297,8 @@ public:
 	{
 	}
 
-	virtual bool Init();
-	virtual void Shutdown();
+	bool Init() override;
+	void Shutdown() override;
 
 	void EnsureTranslations( IHasLocalToGlobalFlexSettings *instance, const flexsettinghdr_t *pSettinghdr );
 	void *FindSceneFile( IHasLocalToGlobalFlexSettings *instance, const char *filename, bool allowBlockingIO );

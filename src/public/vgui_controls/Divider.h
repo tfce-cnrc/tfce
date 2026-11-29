@@ -28,7 +28,7 @@ public:
 	Divider(Panel *parent, const char *name);
 	~Divider();
 
-	virtual void ApplySchemeSettings(IScheme *pScheme);
+	void ApplySchemeSettings(IScheme *pScheme) override;
 };
 
 

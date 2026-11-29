@@ -91,15 +91,15 @@ class CHudBaseDeathNotice : public CHudElement, public vgui::Panel
 public:
 	CHudBaseDeathNotice( const char *pElementName );
 
-	void VidInit( void );
-	virtual void Init( void );
-	virtual bool ShouldDraw( void );
-	virtual void Paint( void );
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme );
+	void VidInit( void ) override;
+	void Init( void ) override;
+	bool ShouldDraw( void ) override;
+	void Paint( void ) override;
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override;
 
 	void RetireExpiredDeathNotices( void );
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 	virtual bool ShouldShowDeathNotice( IGameEvent *event ){ return true; }
 
 protected:

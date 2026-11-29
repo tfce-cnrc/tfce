@@ -163,17 +163,17 @@ public:
 							CBaseCombatWeapon();
 	virtual 				~CBaseCombatWeapon();
 
-	virtual bool			IsBaseCombatWeapon( void ) const { return true; }
-	virtual CBaseCombatWeapon *MyCombatWeaponPointer( void ) { return this; }
+	bool			IsBaseCombatWeapon( void ) const override { return true; }
+	CBaseCombatWeapon *MyCombatWeaponPointer( void ) override { return this; }
 
 	// A derived weapon class should return true here so that weapon sounds, etc, can
 	//  apply the proper filter
 	virtual bool			IsPredicted( void ) const { return false; }
 
-	virtual void			Spawn( void );
-	virtual void			Precache( void );
+	void			Spawn( void ) override;
+	void			Precache( void ) override;
 
-	void					MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType );
+	void					MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType ) override;
 
 	// Subtypes are used to manage multiple weapons of the same type on the player.
 	virtual int				GetSubType( void ) { return m_iSubType; }
@@ -253,10 +253,10 @@ public:
 
 #ifdef CLIENT_DLL
 	virtual void			CreateMove( float flInputSampleTime, CUserCmd *pCmd, const QAngle &vecOldViewAngles ) {}
-	virtual int				CalcOverrideModelIndex() OVERRIDE;
+	int				CalcOverrideModelIndex() OVERRIDE;
 
 	// misyl: If weapon mispred's don't reset all the player's variables.
-	virtual bool PredictionErrorShouldResetLatchedForAllPredictables( void ) OVERRIDE;
+	bool PredictionErrorShouldResetLatchedForAllPredictables( void ) OVERRIDE;
 #endif
 
 	virtual bool			IsWeaponZoomed() { return false; }		// Is this weapon in its 'zoomed in' mode?
@@ -395,7 +395,7 @@ public:
 	virtual Activity		ActivityOverride( Activity baseAct, bool *pRequired );
 	virtual	acttable_t*		ActivityList( int &iActivityCount ) { return NULL; }
 
-	virtual void			Activate( void );
+	void			Activate( void ) override;
 
 	virtual bool ShouldUseLargeViewModelVROverride() { return false; }
 public:
@@ -413,7 +413,7 @@ public:
 	virtual void			Materialize( void );					// make a weapon visible and tangible
 	void					AttemptToMaterialize( void );			// see if the game rules will let the weapon become visible and tangible
 	virtual void			CheckRespawn( void );					// see if this weapon should respawn after being picked up
-	CBaseEntity				*Respawn ( void );						// copy a weapon
+	CBaseEntity				*Respawn ( void ) override;						// copy a weapon
 
 	static int				GetAvailableWeaponsInBox( CBaseCombatWeapon **pList, int listMax, const Vector &mins, const Vector &maxs );
 
@@ -423,7 +423,7 @@ public:
 	virtual void			Kill( void );
 
 	virtual int				CapabilitiesGet( void ) { return 0; }
-	virtual	int				ObjectCaps( void );
+	int				ObjectCaps( void ) override;
 
 	bool					IsRemoveable() { return m_bRemoveable; }
 	void					SetRemoveable( bool bRemoveable ) { m_bRemoveable = bRemoveable; }
@@ -440,12 +440,12 @@ public:
 	virtual void			Operator_ForceNPCFire( CBaseCombatCharacter  *pOperator, bool bSecondary ) { return; }
 	// NOTE: This should never be called when a character is operating the weapon.  Animation events should be
 	// routed through the character, and then back into CharacterAnimEvent() 
-	void					HandleAnimEvent( animevent_t *pEvent );
+	void					HandleAnimEvent( animevent_t *pEvent ) override;
 
-	virtual int				UpdateTransmitState( void );
+	int				UpdateTransmitState( void ) override;
 
 	void					InputHideWeapon( inputdata_t &inputdata );
-	void					Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void					Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	virtual CDmgAccumulator	*GetDmgAccumulator( void ) { return NULL; }
 
@@ -457,9 +457,9 @@ public:
 // Client only methods
 #else
 
-	virtual void			BoneMergeFastCullBloat( Vector &localMins, Vector &localMaxs, const Vector &thisEntityMins, const Vector &thisEntityMaxs  ) const;
+	void			BoneMergeFastCullBloat( Vector &localMins, Vector &localMaxs, const Vector &thisEntityMins, const Vector &thisEntityMaxs  ) const override;
 
-	virtual bool			OnFireEvent( C_BaseViewModel *pViewModel, const Vector& origin, const QAngle& angles, int event, const char *options ) 
+	bool			OnFireEvent( C_BaseViewModel *pViewModel, const Vector& origin, const QAngle& angles, int event, const char *options ) override 
 	{ 
 #if defined USES_ECON_ITEMS
 		return BaseClass::OnFireEvent( pViewModel, origin, angles, event, options );
@@ -469,10 +469,10 @@ public:
 	}
 
 	// Should this object cast shadows?
-	virtual ShadowType_t	ShadowCastType();
-	virtual void			SetDormant( bool bDormant );
-	virtual void			OnDataChanged( DataUpdateType_t updateType );
-	virtual void			OnRestore();
+	ShadowType_t	ShadowCastType() override;
+	void			SetDormant( bool bDormant ) override;
+	void			OnDataChanged( DataUpdateType_t updateType ) override;
+	void			OnRestore() override;
 
 	virtual void			RestartParticleEffect( void ) {}
 
@@ -495,8 +495,8 @@ public:
 	bool					IsCarrierAlive() const;
 
 	// Returns the aiment render origin + angles
-	virtual int				DrawModel( int flags );
-	virtual bool			ShouldDraw( void );
+	int				DrawModel( int flags ) override;
+	bool			ShouldDraw( void ) override;
 	virtual bool			ShouldDrawPickup( void );
 	virtual void			HandleInput( void ) { return; };
 	virtual void			OverrideMouseInput( float *x, float *y ) { return; };
@@ -505,11 +505,11 @@ public:
 
 	virtual void			GetViewmodelBoneControllers(C_BaseViewModel *pViewModel, float controllers[MAXSTUDIOBONECTRLS]) { return; }
 
-	virtual void			NotifyShouldTransmit( ShouldTransmitState_t state );
+	void			NotifyShouldTransmit( ShouldTransmitState_t state ) override;
 
 	virtual int				GetWorldModelIndex( void );
 
-	virtual void			GetToolRecordingState( KeyValues *msg );
+	void			GetToolRecordingState( KeyValues *msg ) override;
 
 	virtual void			GetWeaponCrosshairScale( float &flScale ) { flScale = 1.f; }
 

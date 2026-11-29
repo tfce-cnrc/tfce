@@ -28,9 +28,9 @@ public:
 	C_TFProjectile_Arrow();
 	~C_TFProjectile_Arrow();
 	
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	NotifyBoneAttached( C_BaseAnimating* attachTarget );
-	virtual void	ClientThink( void );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	NotifyBoneAttached( C_BaseAnimating* attachTarget ) override;
+	void	ClientThink( void ) override;
 
 	void			CheckNearMiss( void );
 
@@ -60,7 +60,7 @@ class C_TFProjectile_HealingBolt : public C_TFProjectile_Arrow
 {
 	DECLARE_CLASS( C_TFProjectile_HealingBolt, C_TFProjectile_Arrow );
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 public:
 
@@ -76,9 +76,9 @@ class C_TFProjectile_GrapplingHook : public C_TFProjectile_Arrow
 public:
 	DECLARE_NETWORKCLASS();
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	UpdateOnRemove();
-	virtual void	ClientThink();
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	UpdateOnRemove() override;
+	void	ClientThink() override;
 private:
 	void UpdateRope();
 	void RemoveRope();

@@ -83,9 +83,9 @@ class CTFStreakNotice : public CHudElement, public vgui::EditablePanel
 public:
 	CTFStreakNotice( const char *pName );
 
-	virtual bool ShouldDraw( void ) OVERRIDE;
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void Paint( void ) OVERRIDE;
+	bool ShouldDraw( void ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void Paint( void ) OVERRIDE;
 
 	void StreakEnded( CTFPlayerShared::ETFStreak eStreakType, int iKillerID, int iVictimID, int iStreak );
 	void StreakUpdated( CTFPlayerShared::ETFStreak eStreakType, int iPlayerID, int iStreak, int iStreakIncrement );
@@ -598,23 +598,23 @@ class CTFHudDeathNotice : public CHudBaseDeathNotice
 	DECLARE_CLASS_SIMPLE( CTFHudDeathNotice, CHudBaseDeathNotice );
 public:
 	CTFHudDeathNotice( const char *pElementName ) : CHudBaseDeathNotice( pElementName ) {};
-	virtual void Init( void );
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual bool IsVisible( void );
-	virtual bool ShouldDraw( void );
+	void Init( void ) override;
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	bool IsVisible( void ) override;
+	bool ShouldDraw( void ) override;
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 	void PlayRivalrySounds( int iKillerIndex, int iVictimIndex, int iType  );
-	virtual bool ShouldShowDeathNotice( IGameEvent *event );
+	bool ShouldShowDeathNotice( IGameEvent *event ) override;
 
 protected:	
-	virtual void OnGameEvent( IGameEvent *event, int iDeathNoticeMsg );
-	virtual Color GetTeamColor( int iTeamNumber, bool bLocalPlayerInvolved = false );
-	virtual Color GetInfoTextColor( int iDeathNoticeMsg );
-	virtual Color GetBackgroundColor ( int iDeathNoticeMsg );
-	virtual bool EventIsPlayerDeath( const char *eventName );
+	void OnGameEvent( IGameEvent *event, int iDeathNoticeMsg ) override;
+	Color GetTeamColor( int iTeamNumber, bool bLocalPlayerInvolved = false ) override;
+	Color GetInfoTextColor( int iDeathNoticeMsg ) override;
+	Color GetBackgroundColor ( int iDeathNoticeMsg ) override;
+	bool EventIsPlayerDeath( const char *eventName ) override;
 
-	virtual int UseExistingNotice( IGameEvent *event );
+	int UseExistingNotice( IGameEvent *event ) override;
 
 private:
 	void AddAdditionalMsg( int iKillerID, int iVictimID, const char *pMsgKey );

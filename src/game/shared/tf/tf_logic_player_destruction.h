@@ -25,7 +25,7 @@ public:
 	DECLARE_CLASS( CTFPlayerDestructionLogic, CTFRobotDestructionLogic )
 	DECLARE_NETWORKCLASS();
 
-	virtual EType GetType() const { return TYPE_PLAYER_DESTRUCTION; }
+	EType GetType() const override { return TYPE_PLAYER_DESTRUCTION; }
 
 	CTFPlayerDestructionLogic();
 	static CTFPlayerDestructionLogic* GetPlayerDestructionLogic();
@@ -34,13 +34,13 @@ public:
 	CTFPlayer* GetBlueTeamLeader() const { return m_hBlueTeamLeader.Get(); }
 
 #ifdef GAME_DLL
-	virtual void Precache() OVERRIDE;
+	void Precache() OVERRIDE;
 
 	const char *GetPropModelName() const;
 
 	void CalcTeamLeader( int iTeam );
 
-	virtual void FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
+	void FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
 
 	void InputScoreRedPoints( inputdata_t& inputdata );
 	void InputScoreBluePoints( inputdata_t& inputdata );
@@ -57,20 +57,20 @@ public:
 	void CountdownThink( void );
 	int GetFlagResetDelay( void ){ return m_nFlagResetDelay; }
 	int GetPointsOnPlayerDeath( void ){ return m_nPointsOnPlayerDeath; }
-	virtual int GetHealDistance( void ) OVERRIDE { return m_nHealDistance; }
-	virtual void TeamWin( int nTeam ) OVERRIDE;
+	int GetHealDistance( void ) OVERRIDE { return m_nHealDistance; }
+	void TeamWin( int nTeam ) OVERRIDE;
 
 #endif // GAME_DLL
 
 	CTFPlayer *GetTeamLeader( int iTeam ) const OVERRIDE;
 	string_t GetCountdownImage( void ) OVERRIDE { return m_iszCountdownImage; }
-	virtual bool IsUsingCustomCountdownImage( void ) OVERRIDE{ return m_bUsingCountdownImage; }
+	bool IsUsingCustomCountdownImage( void ) OVERRIDE{ return m_bUsingCountdownImage; }
 
 private:
 #ifdef GAME_DLL
 	void PlaySound( const char *pszSound, CTFPlayer *pPlayer );
-	virtual void OnRedScoreChanged() OVERRIDE;
-	virtual void OnBlueScoreChanged() OVERRIDE;
+	void OnRedScoreChanged() OVERRIDE;
+	void OnBlueScoreChanged() OVERRIDE;
 	
 	void EvaluatePlayerCount();
 
@@ -126,7 +126,7 @@ class CPlayerDestructionDispenser :
 	DECLARE_DATADESC();
 public:
 #ifdef GAME_DLL
-	virtual float GetDispenserRadius( void ) OVERRIDE
+	float GetDispenserRadius( void ) OVERRIDE
 	{
 		if ( CTFPlayerDestructionLogic::GetRobotDestructionLogic() && ( CTFPlayerDestructionLogic::GetRobotDestructionLogic()->GetType() == CTFPlayerDestructionLogic::TYPE_PLAYER_DESTRUCTION ) )
 		{
@@ -136,7 +136,7 @@ public:
 		return 450;
 	}
 
-	virtual void Spawn( void ) OVERRIDE;
+	void Spawn( void ) OVERRIDE;
 	void OnGoActive( void ) OVERRIDE;
 	void GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) OVERRIDE;
 

@@ -304,19 +304,19 @@ public:
 
 // IHandleEntity overrides.
 public:
-	virtual void			SetRefEHandle( const CBaseHandle &handle );
-	virtual const			CBaseHandle& GetRefEHandle() const;
+	void			SetRefEHandle( const CBaseHandle &handle ) override;
+	const			CBaseHandle& GetRefEHandle() const override;
 
 // IServerUnknown overrides
-	virtual ICollideable	*GetCollideable();
-	virtual IServerNetworkable *GetNetworkable();
-	virtual CBaseEntity		*GetBaseEntity();
+	ICollideable	*GetCollideable() override;
+	IServerNetworkable *GetNetworkable() override;
+	CBaseEntity		*GetBaseEntity() override;
 
 // IServerEntity overrides.
 public:
-	virtual void			SetModelIndex( int index );
-	virtual int				GetModelIndex( void ) const;
- 	virtual string_t		GetModelName( void ) const;
+	void			SetModelIndex( int index ) override;
+	int				GetModelIndex( void ) const override;
+ 	string_t		GetModelName( void ) const override;
 	const char				*ScriptGetModelName( void ) const;
 
 	void					ClearModelIndexOverrides( void );
@@ -2780,9 +2780,9 @@ class CPointEntity : public CBaseEntity
 public:
 	DECLARE_CLASS( CPointEntity, CBaseEntity );
 
-	void	Spawn( void );
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn( void ) override;
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 private:
 };
 
@@ -2793,7 +2793,7 @@ class CServerOnlyEntity : public CBaseEntity
 public:
 	CServerOnlyEntity() : CBaseEntity( true ) {}
 	
-	virtual int ObjectCaps( void ) { return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); }
+	int ObjectCaps( void ) override { return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); }
 };
 
 // Has only a position, no size
@@ -2802,7 +2802,7 @@ class CServerOnlyPointEntity : public CServerOnlyEntity
 	DECLARE_CLASS( CServerOnlyPointEntity, CServerOnlyEntity );
 
 public:
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 };
 
 // Has no position or size
@@ -2811,7 +2811,7 @@ class CLogicalEntity : public CServerOnlyEntity
 	DECLARE_CLASS( CLogicalEntity, CServerOnlyEntity );
 
 public:
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 };
 
 

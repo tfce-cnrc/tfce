@@ -116,22 +116,22 @@ class CHudMenuEngyBuild : public CHudBaseBuildMenu
 public:
 	CHudMenuEngyBuild( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( IScheme *scheme );
+	void	ApplySchemeSettings( IScheme *scheme ) override;
 
-	virtual void	SetVisible( bool state );
+	void	SetVisible( bool state ) override;
 
-	virtual void	OnTick( void );
+	void	OnTick( void ) override;
 
 	int	HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 
-	virtual int GetRenderGroupPriority() { return 50; }
+	int GetRenderGroupPriority() override { return 50; }
 
 	static buildmenulayouts_t CalcCustomBuildMenuLayout( void );
 
 	static void ReplaceBuildings( EngyConstructBuilding_t (&targetBuildings)[ NUM_ENGY_BUILDINGS ] );
 	static void GetBuildingIDAndModeFromSlot( int iSlot, int &iBuilding, int &iMode, const EngyConstructBuilding_t (&buildings)[ NUM_ENGY_BUILDINGS ] );
 
-	virtual GameActionSet_t GetPreferredActionSet() { return IsActive() ? GAME_ACTION_SET_IN_GAME_HUD : GAME_ACTION_SET_NONE; }
+	GameActionSet_t GetPreferredActionSet() override { return IsActive() ? GAME_ACTION_SET_IN_GAME_HUD : GAME_ACTION_SET_NONE; }
 
 private:
 

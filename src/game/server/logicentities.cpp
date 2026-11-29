@@ -33,7 +33,7 @@ public:
 	DECLARE_CLASS( CLogicScript, CPointEntity );
 	DECLARE_DATADESC();
 
-	void RunVScripts()
+	void RunVScripts() override
 	{
 		/*
 			EntityGroup <- [];
@@ -258,15 +258,15 @@ class CTimerEntity : public CLogicalEntity
 public:
 	DECLARE_CLASS( CTimerEntity, CLogicalEntity );
 
-	void Spawn( void );
-	void Think( void );
+	void Spawn( void ) override;
+	void Think( void ) override;
 
 	void Toggle( void );
 	void Enable( void );
 	void Disable( void );
 	void FireTimer( void );
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	// outputs
 	COutputEvent m_OnTimer;
@@ -590,9 +590,9 @@ class CLogicLineToEntity : public CLogicalEntity
 public:
 	DECLARE_CLASS( CLogicLineToEntity, CLogicalEntity );
 
-	void Activate(void);
-	void Spawn( void );
-	void Think( void );
+	void Activate(void) override;
+	void Spawn( void ) override;
+	void Think( void ) override;
 
 	// outputs
 	COutputVector m_Line;
@@ -712,7 +712,7 @@ public:
 
 	DECLARE_CLASS( CMathRemap, CLogicalEntity );
 
-	void Spawn(void);
+	void Spawn(void) override;
 
 	// Keys
 	float m_flInMin;
@@ -843,7 +843,7 @@ public:
 
 	DECLARE_CLASS( CMathColorBlend, CLogicalEntity );
 
-	void Spawn(void);
+	void Spawn(void) override;
 
 	// Keys
 	float m_flInMin;
@@ -974,7 +974,7 @@ class CEnvGlobal : public CLogicalEntity
 public:
 	DECLARE_CLASS( CEnvGlobal, CLogicalEntity );
 
-	void Spawn( void );
+	void Spawn( void ) override;
 
 	// Input handlers
 	void InputTurnOn( inputdata_t &inputdata );
@@ -985,7 +985,7 @@ public:
 	void InputAddToCounter( inputdata_t &inputdata );
 	void InputGetCounter( inputdata_t &inputdata );
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	DECLARE_DATADESC();
 
@@ -1219,11 +1219,11 @@ class CMultiSource : public CLogicalEntity
 public:
 	DECLARE_CLASS( CMultiSource, CLogicalEntity );
 
-	void Spawn( );
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	void Use( ::CBaseEntity *pActivator, ::CBaseEntity *pCaller, USE_TYPE useType, float value );
-	int	ObjectCaps( void ) { return(BaseClass::ObjectCaps() | FCAP_MASTER); }
-	bool IsTriggered( ::CBaseEntity *pActivator );
+	void Spawn( ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void Use( ::CBaseEntity *pActivator, ::CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
+	int	ObjectCaps( void ) override { return(BaseClass::ObjectCaps() | FCAP_MASTER); }
+	bool IsTriggered( ::CBaseEntity *pActivator ) override;
 	void Register( void );
 
 	DECLARE_DATADESC();
@@ -1415,10 +1415,10 @@ private:
 
 	bool m_bDisabled;
 
-	bool KeyValue(const char *szKeyName, const char *szValue);
-	void Spawn(void);
+	bool KeyValue(const char *szKeyName, const char *szValue) override;
+	void Spawn(void) override;
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	void UpdateOutValue(CBaseEntity *pActivator, float fNewValue);
 
@@ -1792,7 +1792,7 @@ private:
 	int m_nLastShuffleCase;
 	unsigned char m_uchShuffleCaseMap[MAX_LOGIC_CASES];
 
-	void Spawn(void);
+	void Spawn(void) override;
 
 	int BuildCaseMap(unsigned char *puchMap);
 
@@ -2024,7 +2024,7 @@ class CLogicCompare : public CLogicalEntity
 	DECLARE_CLASS( CLogicCompare, CLogicalEntity );
 
 public:
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 private:
 	// Inputs
@@ -2169,11 +2169,11 @@ class CLogicBranch : public CLogicalEntity
 	
 public:
 
-	void UpdateOnRemove();
+	void UpdateOnRemove() override;
 
 	void AddLogicBranchListener( CBaseEntity *pEntity );
 	inline bool GetLogicBranchState();
-	virtual int DrawDebugTextOverlays( void );
+	int DrawDebugTextOverlays( void ) override;
 
 private:
 
@@ -2578,7 +2578,7 @@ public:
 		}
 	}
 
-	void Activate( void )
+	void Activate( void ) override
 	{
 		if ( m_disabled )
 		{
@@ -2634,9 +2634,9 @@ class CLogicBranchList : public CLogicalEntity
 {
 	DECLARE_CLASS( CLogicBranchList, CLogicalEntity );
 
-	virtual void Spawn();
-	virtual void Activate();
-	virtual int DrawDebugTextOverlays( void );
+	void Spawn() override;
+	void Activate() override;
+	int DrawDebugTextOverlays( void ) override;
 
 private:
 

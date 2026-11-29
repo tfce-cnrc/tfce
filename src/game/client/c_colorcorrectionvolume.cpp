@@ -33,10 +33,10 @@ public:
 	C_ColorCorrectionVolume();
 	virtual ~C_ColorCorrectionVolume();
 
-	void OnDataChanged(DataUpdateType_t updateType);
-	bool ShouldDraw();
+	void OnDataChanged(DataUpdateType_t updateType) override;
+	bool ShouldDraw() override;
 
-	void ClientThink();
+	void ClientThink() override;
 
 private:
 	float	m_Weight;

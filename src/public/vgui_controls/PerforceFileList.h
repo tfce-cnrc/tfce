@@ -77,8 +77,8 @@ public:
 	void ShowDeletedFiles( bool bShowDeletedFiles );
 
 	// Inherited from vgui::EditablePanel
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void OnMouseDoublePressed( MouseCode code );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void OnMouseDoublePressed( MouseCode code ) override;
 
 	/*
 		messages sent:

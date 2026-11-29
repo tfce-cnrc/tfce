@@ -426,8 +426,8 @@ class CPixelVisibilitySystem : public CAutoGameSystem
 public:
 	
 	// GameSystem: Level init, shutdown
-	virtual void LevelInitPreEntity();
-	virtual void LevelShutdownPostEntity();
+	void LevelInitPreEntity() override;
+	void LevelShutdownPostEntity() override;
 
 	// locals
 	CPixelVisibilitySystem();
@@ -729,7 +729,7 @@ public:
 	DECLARE_CLASS( CTraceFilterGlow, CTraceFilterSimple );
 	
 	CTraceFilterGlow( const IHandleEntity *passentity, int collisionGroup ) : CTraceFilterSimple(passentity, collisionGroup) {}
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		IClientUnknown *pUnk = (IClientUnknown*)pHandleEntity;
 		ICollideable *pCollide = pUnk->GetCollideable();

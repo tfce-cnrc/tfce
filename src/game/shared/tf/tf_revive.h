@@ -41,21 +41,21 @@ class CTFReviveMarker : public CBaseAnimating
 public:
 	CTFReviveMarker();
 	
-	virtual void Precache() OVERRIDE;
-	virtual void Spawn( void ) OVERRIDE;
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
-	virtual bool IsCombatItem( void ) const { return true; }
+	void Precache() OVERRIDE;
+	void Spawn( void ) OVERRIDE;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
+	bool IsCombatItem( void ) const override { return true; }
 
 #ifdef GAME_DLL
 	static CTFReviveMarker *Create( CTFPlayer *pOwner );
-	virtual int	UpdateTransmitState( void ) OVERRIDE;
-	virtual int ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
+	int	UpdateTransmitState( void ) OVERRIDE;
+	int ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
 	void ReviveThink( void );
 #else
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
-	virtual int GetHealth( void ) const OVERRIDE { return m_iHealth; }
-	virtual int GetMaxHealth( void ) const OVERRIDE { return m_iMaxHealth; }
-	virtual bool IsVisibleToTargetID( void ) const OVERRIDE { return true; }
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	int GetHealth( void ) const OVERRIDE { return m_iHealth; }
+	int GetMaxHealth( void ) const OVERRIDE { return m_iMaxHealth; }
+	bool IsVisibleToTargetID( void ) const OVERRIDE { return true; }
 #endif // GAME_DLL
 
 	void SetOwner( CTFPlayer *pPlayer );

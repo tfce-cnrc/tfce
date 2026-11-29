@@ -35,12 +35,12 @@ class CMessageEntity : public CPointEntity
 	DECLARE_CLASS( CMessageEntity, CPointEntity );
 
 public:
-	void	Spawn( void );
-	void	Activate( void );
-	void	Think( void );
+	void	Spawn( void ) override;
+	void	Activate( void ) override;
+	void	Think( void ) override;
 	void	DrawOverlays(void);
 
-	virtual void UpdateOnRemove();
+	void UpdateOnRemove() override;
 
 	void	InputEnable( inputdata_t &inputdata );
 	void	InputDisable( inputdata_t &inputdata );

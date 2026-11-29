@@ -44,8 +44,8 @@ class CKeyValueLabelPanel : public EditablePanel
 public:
 	CKeyValueLabelPanel( Panel *pParent, const char *pKey, const char *pValue );
 	CKeyValueLabelPanel( Panel *pParent, const char *pKey, const wchar_t *pValue );
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	int GetHeight() const;
 	int GetValueHeight() const;
@@ -65,8 +65,8 @@ class CBaseDetailsPanel : public EditablePanel
 public:
 	CBaseDetailsPanel( Panel *pParent, const char *pName, ReplayHandle_t hReplay );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	int GetMarginSize() const { return XRES(6); }
 
@@ -91,8 +91,8 @@ class CRecordsPanel : public CBaseDetailsPanel
 public:
 	CRecordsPanel( Panel *pParent, ReplayHandle_t hReplay );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 private:
 	ImagePanel	*m_pClassImage;
@@ -107,8 +107,8 @@ class CStatsPanel : public CBaseDetailsPanel
 public:
 	CStatsPanel( Panel *pParent, ReplayHandle_t hReplay );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 private:
 	CKeyValueLabelPanel	*m_paStatLabels[ REPLAY_MAX_DISPLAY_GAMESTATS ];
@@ -124,8 +124,8 @@ class CDominationsPanel : public CBaseDetailsPanel
 public:
 	CDominationsPanel( Panel *pParent, ReplayHandle_t hReplay );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	ImagePanel			*m_pNumDominationsImage;
 	CUtlVector< ImagePanel * > m_vecDominationImages;
@@ -141,8 +141,8 @@ class CKillsPanel : public CBaseDetailsPanel
 public:
 	CKillsPanel( Panel *pParent, ReplayHandle_t hReplay );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	CKeyValueLabelPanel *m_pKillLabels;
 	CUtlVector< ImagePanel * > m_vecKillImages;
@@ -157,8 +157,8 @@ class CBasicLifeInfoPanel : public CBaseDetailsPanel
 public:
 	CBasicLifeInfoPanel( Panel *pParent, ReplayHandle_t hReplay );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 private:
 	CKeyValueLabelPanel		*m_pKilledByLabels;
@@ -176,8 +176,8 @@ public:
 	CMovieInfoPanel( Panel *pParent, ReplayHandle_t hReplay, QueryableReplayItemHandle_t hMovie,
 		IReplayItemManager *pItemManager );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 private:
 	CKeyValueLabelPanel		*m_pRenderTimeLabels;
@@ -194,13 +194,13 @@ public:
 	CTitleEditPanel( Panel *pParent, QueryableReplayItemHandle_t hReplayItem, IReplayItemManager *pItemManager );
 	~CTitleEditPanel();
 	
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
-	virtual void PaintBackground();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
+	void PaintBackground() override;
 
-	virtual void OnKeyCodeTyped(vgui::KeyCode code);
+	void OnKeyCodeTyped(vgui::KeyCode code) override;
 
-	virtual void OnTick();
+	void OnTick() override;
 
 	bool			m_bMouseOver;
 	TextEntry		*m_pTitleEntry;
@@ -226,8 +226,8 @@ public:
 	virtual void FreeMovieMaterial() {}
 
 protected:
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	inline int GetMarginSize()			{ return 9; }
 	inline int GetViewWidth()			{ return GetWide() - 2 * GetMarginSize(); }
@@ -243,8 +243,8 @@ class CPlaybackPanelSlideshow : public CPlaybackPanel
 public:
 	CPlaybackPanelSlideshow( Panel *pParent, ReplayHandle_t hReplay );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 private:
 	ReplayHandle_t						m_hReplay;
@@ -263,10 +263,10 @@ class CPlaybackPanelMovie : public CPlaybackPanel
 public:
 	CPlaybackPanelMovie( Panel *pParent, ReplayHandle_t hReplay );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
-	virtual void FreeMovieMaterial();
+	void FreeMovieMaterial() override;
 
 private:
 	CExLabel			*m_pLoadingLabel;
@@ -283,12 +283,12 @@ class CCutImagePanel : public CExImageButton
 public:
 	CCutImagePanel( Panel *pParent, const char *pName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
-	virtual void SetSelected( bool bState );
+	void SetSelected( bool bState ) override;
 
 private:
-	virtual IBorder *GetBorder( bool bDepressed, bool bArmed, bool bSelected, bool bKeyFocus );
+	IBorder *GetBorder( bool bDepressed, bool bArmed, bool bSelected, bool bKeyFocus ) override;
 
 	IBorder		*m_pSelectedBorder;
 };
@@ -305,10 +305,10 @@ public:
 	CCutsPanel( Panel *pParent, ReplayHandle_t hReplay, int iPerformance );
 	~CCutsPanel();
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
-	virtual void OnCommand( const char *pCommand );
-	virtual void ApplySettings( KeyValues *pInResourceData );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
+	void OnCommand( const char *pCommand ) override;
+	void ApplySettings( KeyValues *pInResourceData ) override;
 
 	void OnPerformanceDeleted( int iPerformance );
 
@@ -330,7 +330,7 @@ private:
 	int PerformanceToButton( int iPerformance ) const;
 	const CReplayPerformance *GetPerformance( int iPerformance ) const;
 
-	virtual void OnTick();
+	void OnTick() override;
 
 	struct ButtonInfo_t
 	{
@@ -370,15 +370,15 @@ public:
 	CReplayDetailsPanel( Panel *pParent, QueryableReplayItemHandle_t hReplayItem, int iPerformance, IReplayItemManager *pItemManager );
 	~CReplayDetailsPanel();
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
-	virtual void OnMousePressed( MouseCode code );
-	virtual void OnKeyCodeTyped( KeyCode code );
+	void OnMousePressed( MouseCode code ) override;
+	void OnKeyCodeTyped( KeyCode code ) override;
 
-	virtual void OnCommand( const char *pCommand );
+	void OnCommand( const char *pCommand ) override;
 
-	virtual void OnMessage( const KeyValues* pParams, VPANEL hFromPanel );
+	void OnMessage( const KeyValues* pParams, VPANEL hFromPanel ) override;
 
 	EditablePanel *GetInset() { return m_pInsetPanel; }
 

@@ -17,7 +17,7 @@ public:
 	CTFBotHintTeleporterExit( void );
 	virtual ~CTFBotHintTeleporterExit() { }
 
-	virtual HintType GetHintType() const OVERRIDE { return HINT_TELEPORTER_EXIT; }
+	HintType GetHintType() const OVERRIDE { return HINT_TELEPORTER_EXIT; }
 };
 
 #endif // TF_BOT_HINT_TELEPORTER_EXIT_H

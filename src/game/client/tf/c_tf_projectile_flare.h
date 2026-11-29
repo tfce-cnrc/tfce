@@ -28,9 +28,9 @@ public:
 	C_TFProjectile_Flare();
 	~C_TFProjectile_Flare();
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 	
-	void			CreateTrails( void );
+	void			CreateTrails( void ) override;
 
 private:
 

@@ -500,33 +500,33 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
 
-	virtual int			Save( ISave &save ); 
-	virtual int			Restore( IRestore &restore );
-	virtual void		OnRestore();
+	int			Save( ISave &save ) override; 
+	int			Restore( IRestore &restore ) override;
+	void		OnRestore() override;
 	void				SaveConditions( ISave &save, const CAI_ScheduleBits &conditions );
 	void				RestoreConditions( IRestore &restore, CAI_ScheduleBits *pConditions );
 
-	bool				ShouldSavePhysics()	{ return false; }
-	virtual unsigned int	PhysicsSolidMaskForEntity( void ) const;
+	bool				ShouldSavePhysics() override	{ return false; }
+	unsigned int	PhysicsSolidMaskForEntity( void ) const override;
 
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	//---------------------------------
 	
-	virtual void		PostConstructor( const char *szClassname );
-	virtual void		Activate( void );
-	virtual void		Precache( void ); // derived calls at start of Spawn()
-	virtual bool 		CreateVPhysics();
+	void		PostConstructor( const char *szClassname ) override;
+	void		Activate( void ) override;
+	void		Precache( void ) override; // derived calls at start of Spawn()
+	bool 		CreateVPhysics() override;
 	virtual void		NPCInit( void ); // derived calls after Spawn()
 	void				NPCInitThink( void );
 	virtual void		PostNPCInit() {};// called after NPC_InitThink
 	virtual void		StartNPC( void );
-	virtual bool		IsTemplate( void );
+	bool		IsTemplate( void ) override;
 
 	virtual void		CleanupOnDeath( CBaseEntity *pCulprit = NULL, bool bFireDeathOutput = true );
-	virtual void		UpdateOnRemove( void );
+	void		UpdateOnRemove( void ) override;
 
-	virtual int			UpdateTransmitState();
+	int			UpdateTransmitState() override;
 
 	//---------------------------------
 	// Component creation factories
@@ -546,7 +546,7 @@ public:
 
 	//---------------------------------
 
-	virtual bool			IsNPC( void ) const { return true; }
+	bool			IsNPC( void ) const override { return true; }
 
 	//---------------------------------
 
@@ -597,7 +597,7 @@ public:
 
 	void				ClearTransientConditions();
 
-	virtual void		HandleAnimEvent( animevent_t *pEvent );
+	void		HandleAnimEvent( animevent_t *pEvent ) override;
 
 	virtual bool		IsInterruptable();
 	virtual void		OnStartScene( void ) {}	// Called when an NPC begins a cine scene (useful for clean-up)
@@ -610,9 +610,9 @@ public:
 
 	virtual float		LineOfSightDist( const Vector &vecDir = vec3_invalid, float zEye = FLT_MAX );
 
-	virtual void		MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType );
-	virtual const char	*GetTracerType( void );
-	virtual void		DoImpactEffect( trace_t &tr, int nDamageType );
+	void		MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType ) override;
+	const char	*GetTracerType( void ) override;
+	void		DoImpactEffect( trace_t &tr, int nDamageType ) override;
 		
 	enum
 	{
@@ -777,7 +777,7 @@ protected: // pose parameters
 	int					m_poseAim_Pitch;
 	int					m_poseAim_Yaw;
 	int					m_poseMove_Yaw;
-	virtual void		PopulatePoseParameters( void );
+	void		PopulatePoseParameters( void ) override;
 
 public:
 	inline bool			HasPoseMoveYaw()		{ return ( m_poseMove_Yaw >= 0 );  }
@@ -925,7 +925,7 @@ public:
 	//-----------------------------------------------------
 	
 	Activity			TranslateActivity( Activity idealActivity, Activity *pIdealWeaponActivity = NULL );
-	Activity			NPC_TranslateActivity( Activity eNewActivity );
+	Activity			NPC_TranslateActivity( Activity eNewActivity ) override;
 	Activity			GetActivity( void ) { return m_Activity; }
 	virtual void		SetActivity( Activity NewActivity );
 	Activity			GetIdealActivity( void ) { return m_IdealActivity; }
@@ -938,7 +938,7 @@ public:
 	Activity			GetStoppedActivity( void );
 	inline bool			HaveSequenceForActivity( Activity activity );
 	inline bool			IsActivityStarted(void);
-	virtual bool		IsActivityFinished( void );
+	bool		IsActivityFinished( void ) override;
 	virtual bool		IsActivityMovementPhased( Activity activity );
 	virtual void		OnChangeActivity( Activity eNewActivity );
 	void				MaintainActivity(void);
@@ -1012,10 +1012,10 @@ public:
 	//
 	//-----------------------------------------------------
 
-	Vector GetSmoothedVelocity( void );
+	Vector GetSmoothedVelocity( void ) override;
 
-	CBaseEntity*		GetEnemy()							{ return m_hEnemy.Get(); }
-	CBaseEntity*		GetEnemy() const					{ return m_hEnemy.Get(); }
+	CBaseEntity*		GetEnemy() override							{ return m_hEnemy.Get(); }
+	CBaseEntity*		GetEnemy() const override					{ return m_hEnemy.Get(); }
 	float				GetTimeEnemyAcquired()				{ return m_flTimeEnemyAcquired; }
 	void				SetEnemy( CBaseEntity *pEnemy, bool bSetCondNewEnemy = true );
 
@@ -1208,7 +1208,7 @@ public:
 
 	virtual void		PlayerHasIlluminatedNPC( CBasePlayer *pPlayer, float flDot );
 
-	virtual void		ModifyOrAppendCriteria( AI_CriteriaSet& set );
+	void		ModifyOrAppendCriteria( AI_CriteriaSet& set ) override;
 
 protected:
 	float		SoundWaitTime() const { return m_flSoundWaitTime; }
@@ -1267,7 +1267,7 @@ public:
 	
 	CBaseEntity *		GetNavTargetEntity(void);
 
-	bool				IsMoving( void );
+	bool				IsMoving( void ) override;
 	virtual float 		GetTimeToNavGoal();
 	
 	// NPCs can override this to tweak with how costly particular movements are
@@ -1291,7 +1291,7 @@ public:
 	// ------------
 	// Methods used by motor to query properties/preferences/move-related state
 	// ------------
-	virtual bool		CanStandOn( CBaseEntity *pSurface ) const;
+	bool		CanStandOn( CBaseEntity *pSurface ) const override;
 
 	virtual bool		IsJumpLegal( const Vector &startPos, const Vector &apex, const Vector &endPos ) const; // Override for specific creature types
 	bool				IsJumpLegal( const Vector &startPos, const Vector &apex, const Vector &endPos, float maxUp, float maxDown, float maxDist ) const;
@@ -1329,15 +1329,15 @@ public:
 
 	//---------------------------------
 	// Inherited from IAI_MotorMovementServices
-	virtual float		CalcYawSpeed( void );
+	float		CalcYawSpeed( void ) override;
 
-	virtual bool		OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal, 
+	bool		OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal, 
 										float distClear, 
-										AIMoveResult_t *pResult );
+										AIMoveResult_t *pResult ) override;
 
-	virtual bool		OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal, 
+	bool		OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal, 
 												float distClear, 
-												AIMoveResult_t *pResult );
+												AIMoveResult_t *pResult ) override;
 
 	// Translations of the above into some useful game terms
 	virtual bool		OnObstructingDoor( AILocalMoveGoal_t *pMoveGoal, 
@@ -1402,14 +1402,14 @@ public:
 	virtual Vector		GetNodeViewOffset()					{ return GetViewOffset();		}
 
 	virtual Vector		EyeOffset( Activity nActivity );
-	virtual Vector		EyePosition( void );
+	Vector		EyePosition( void ) override;
 
 	//---------------------------------
 	
-	virtual Vector		HeadDirection2D( void );
-	virtual Vector		HeadDirection3D( void );
-	virtual Vector		EyeDirection2D( void );
-	virtual Vector		EyeDirection3D( void );
+	Vector		HeadDirection2D( void ) override;
+	Vector		HeadDirection3D( void ) override;
+	Vector		EyeDirection2D( void ) override;
+	Vector		EyeDirection3D( void ) override;
 
 	virtual CBaseEntity *EyeLookTarget( void );		// Overridden by subclass to force look at an entity
 	virtual void		AddLookTarget( CBaseEntity *pTarget, float flImportance, float flDuration, float flRamp = 0.0 ) { };
@@ -1422,7 +1422,7 @@ public:
 
 	virtual	void		MaintainTurnActivity( void );
 
-	virtual bool		FInAimCone( const Vector &vecSpot );
+	bool		FInAimCone( const Vector &vecSpot ) override;
 	virtual void		AimGun();
 	virtual void		SetAim( const Vector &aimDir );
 	virtual	void		RelaxAim( void );
@@ -1459,7 +1459,7 @@ public:
 	void				InputGagEnable( inputdata_t &inputdata ) { AddSpawnFlags(SF_NPC_GAG); }
 	void				InputGagDisable( inputdata_t &inputdata ) { RemoveSpawnFlags(SF_NPC_GAG); }
 
-	bool				HandleInteraction(int interactionType, void *data, CBaseCombatCharacter* sourceEnt);
+	bool				HandleInteraction(int interactionType, void *data, CBaseCombatCharacter* sourceEnt) override;
 
 	virtual void		InputOutsideTransition( inputdata_t &inputdata );
 	virtual void		InputInsideTransition( inputdata_t &inputdata );
@@ -1493,7 +1493,7 @@ public:
 	bool				ExitScriptedSequence();
 	bool				CineCleanup();
 
-	virtual void		Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity );
+	void		Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity ) override;
 
 	// forces movement and sets a new schedule
 	virtual bool		ScheduledMoveToGoalEntity( int scheduleType, CBaseEntity *pGoalEntity, Activity movementActivity );
@@ -1549,7 +1549,7 @@ public:
 	float				GetLastEnemyTime() const { return m_flLastEnemyTime; }
 
 	// Set up the shot regulator based on the equipped weapon
-	virtual void		OnChangeActiveWeapon( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon );
+	void		OnChangeActiveWeapon( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon ) override;
 
 	// Weapon holstering
 	virtual bool		CanHolsterWeapon( void );
@@ -1665,8 +1665,8 @@ public:
 	void				InitRelationshipTable( void );
 	void				AddRelationship( const char *pszRelationship, CBaseEntity *pActivator );
 
-	virtual void		AddEntityRelationship( CBaseEntity *pEntity, Disposition_t nDisposition, int nPriority );
-	virtual void		AddClassRelationship( Class_T nClass, Disposition_t nDisposition, int nPriority );
+	void		AddEntityRelationship( CBaseEntity *pEntity, Disposition_t nDisposition, int nPriority ) override;
+	void		AddClassRelationship( Class_T nClass, Disposition_t nDisposition, int nPriority ) override;
 
 	void				NPCUse( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 
@@ -1705,7 +1705,7 @@ public:
 	void				GatherAttackConditions( CBaseEntity *pTarget, float flDist );
 	virtual bool		ShouldLookForBetterWeapon();
 	bool				Weapon_IsBetterAvailable ( void ) ;
-	virtual Vector		Weapon_ShootPosition( void );
+	Vector		Weapon_ShootPosition( void ) override;
 	virtual	void		GiveWeapon( string_t iszWeaponName );
 	virtual void		OnGivenWeapon( CBaseCombatWeapon *pNewWeapon ) { }
 	bool				IsMovingToPickupWeapon();
@@ -1739,16 +1739,16 @@ public:
 
 	//---------------------------------
 
-	virtual void		Ignite( float flFlameLifetime, bool bNPCOnly = true, float flSize = 0.0f, bool bCalledByLevelDesigner = false );
-	virtual bool		PassesDamageFilter( const CTakeDamageInfo &info );
+	void		Ignite( float flFlameLifetime, bool bNPCOnly = true, float flSize = 0.0f, bool bCalledByLevelDesigner = false ) override;
+	bool		PassesDamageFilter( const CTakeDamageInfo &info ) override;
 
 	//---------------------------------
 
 	void				MakeDamageBloodDecal( int cCount, float flNoise, trace_t *ptr, Vector vecDir );
 	virtual float		GetHitgroupDamageMultiplier( int iHitGroup, const CTakeDamageInfo &info );
-	void				TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
-	void				DecalTrace( trace_t *pTrace, char const *decalName );
-	void				ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName );
+	void				TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
+	void				DecalTrace( trace_t *pTrace, char const *decalName ) override;
+	void				ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName ) override;
 	virtual	bool		PlayerInSpread( const Vector &sourcePos, const Vector &targetPos, float flSpread, float maxDistOffCenter, bool ignoreHatedPlayers = true );
 	CBaseEntity *		PlayerInRange( const Vector &vecLocation, float flDist );
 	bool				PointInSpread( CBaseCombatCharacter *pCheckEntity, const Vector &sourcePos, const Vector &targetPos, const Vector &testPoint, float flSpread, float maxDistOffCenter );
@@ -1761,14 +1761,14 @@ public:
 
 	virtual Activity	GetFlinchActivity( bool bHeavyDamage, bool bGesture );
 	
-	virtual bool		Event_Gibbed( const CTakeDamageInfo &info );
-	virtual void		Event_Killed( const CTakeDamageInfo &info );
+	bool		Event_Gibbed( const CTakeDamageInfo &info ) override;
+	void		Event_Killed( const CTakeDamageInfo &info ) override;
 
 	virtual Vector		GetShootEnemyDir( const Vector &shootOrigin, bool bNoisy = true );
 	virtual void		CollectShotStats( const Vector &vecShootOrigin, const Vector &vecShootDir );
-	virtual Vector		BodyTarget( const Vector &posSrc, bool bNoisy = true );
-	virtual Vector		GetAutoAimCenter() { return BodyTarget(vec3_origin, false); }
-	virtual void		FireBullets( const FireBulletsInfo_t &info );
+	Vector		BodyTarget( const Vector &posSrc, bool bNoisy = true ) override;
+	Vector		GetAutoAimCenter() override { return BodyTarget(vec3_origin, false); }
+	void		FireBullets( const FireBulletsInfo_t &info ) override;
 
 	// OLD VERSION! Use the struct version
 	void FireBullets( int cShots, const Vector &vecSrc, const Vector &vecDirShooting, 
@@ -1781,12 +1781,12 @@ public:
 	//---------------------------------
 	//  Damage
 	//---------------------------------
-	virtual int			OnTakeDamage_Alive( const CTakeDamageInfo &info );
-	virtual int			OnTakeDamage_Dying( const CTakeDamageInfo &info );
-	virtual int			OnTakeDamage_Dead( const CTakeDamageInfo &info );
+	int			OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
+	int			OnTakeDamage_Dying( const CTakeDamageInfo &info ) override;
+	int			OnTakeDamage_Dead( const CTakeDamageInfo &info ) override;
 
-	virtual void		NotifyFriendsOfDamage( CBaseEntity *pAttackerEntity );
-	virtual void		OnFriendDamaged( CBaseCombatCharacter *pSquadmate, CBaseEntity *pAttacker );
+	void		NotifyFriendsOfDamage( CBaseEntity *pAttackerEntity ) override;
+	void		OnFriendDamaged( CBaseCombatCharacter *pSquadmate, CBaseEntity *pAttacker ) override;
 
 	virtual bool		IsLightDamage( const CTakeDamageInfo &info );
 	virtual bool		IsHeavyDamage( const CTakeDamageInfo &info );
@@ -1910,7 +1910,7 @@ public:
 	float				GetHullHeight() const	{ return NAI_Hull::Height(GetHullType()); }
 
 	void				SetupVPhysicsHull();
-	virtual void		StartTouch( CBaseEntity *pOther );
+	void		StartTouch( CBaseEntity *pOther ) override;
 	void				CheckPhysicsContacts();
 
 private:
@@ -1941,7 +1941,7 @@ public:
 		return baseCaps;
 	}
 
-	virtual int	ObjectCaps()	{ return (BaseClass::ObjectCaps() | FCAP_NOTIFY_ON_TRANSITION); }
+	int	ObjectCaps() override	{ return (BaseClass::ObjectCaps() | FCAP_NOTIFY_ON_TRANSITION); }
 
 	//-----------------------------------------------------
 	//
@@ -2055,8 +2055,8 @@ public:
 	virtual void		ReportAIState( void );
 	virtual void		ReportOverThinkLimit( float time );
 	void 				DumpTaskTimings();
-	void				DrawDebugGeometryOverlays(void);
-	virtual int			DrawDebugTextOverlays(void);
+	void				DrawDebugGeometryOverlays(void) override;
+	int			DrawDebugTextOverlays(void) override;
 	void				ToggleFreeze(void);
 
 	static void			ClearAllSchedules(void);
@@ -3097,11 +3097,11 @@ extern ConVar ai_post_frame_navigation;
 class CPostFrameNavigationHook : public CBaseGameSystemPerFrame
 {
 public:
-	virtual const char *Name( void ) { return "CPostFrameNavigationHook"; }
+	const char *Name( void ) override { return "CPostFrameNavigationHook"; }
 
-	virtual bool Init( void );
-	virtual void FrameUpdatePostEntityThink( void );
-	virtual void FrameUpdatePreEntityThink( void );
+	bool Init( void ) override;
+	void FrameUpdatePostEntityThink( void ) override;
+	void FrameUpdatePreEntityThink( void ) override;
 
 	bool IsGameFrameRunning( void ) { return m_bGameFrameRunning; }
 	void SetGrameFrameRunning( bool bState ) { m_bGameFrameRunning = bState; }

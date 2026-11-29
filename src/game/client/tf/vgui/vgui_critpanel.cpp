@@ -42,13 +42,13 @@ public:
 	CCriticalPanel( const char *pElementName );
 	virtual			~CCriticalPanel( void );
 
-	virtual void Reset();
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual bool ShouldDraw( void );
+	void Reset() override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	bool ShouldDraw( void ) override;
 
 protected:
 
-	virtual void OnThink();
+	void OnThink() override;
 
 private:
 

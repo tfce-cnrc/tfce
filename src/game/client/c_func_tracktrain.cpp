@@ -22,10 +22,10 @@ public:
 	DECLARE_CLIENTCLASS();
 
 public:
-	virtual void OnDataChanged( DataUpdateType_t updateType );
-	virtual bool GetSoundSpatialization( SpatializationInfo_t& info );
+	void OnDataChanged( DataUpdateType_t updateType ) override;
+	bool GetSoundSpatialization( SpatializationInfo_t& info ) override;
 
-	virtual bool IsBaseTrain( void ) const { return true; }
+	bool IsBaseTrain( void ) const override { return true; }
 
 
 private:

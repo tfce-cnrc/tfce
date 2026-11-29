@@ -17,7 +17,7 @@
 class PressFireButtonReply : public INextBotReply
 {
 public:
-	virtual void OnSuccess( INextBot *bot );	// invoked when process completed successfully
+	void OnSuccess( INextBot *bot ) override;	// invoked when process completed successfully
 };
 
 
@@ -29,7 +29,7 @@ public:
 class PressAltFireButtonReply : public INextBotReply
 {
 public:
-	virtual void OnSuccess( INextBot *bot );	// invoked when process completed successfully
+	void OnSuccess( INextBot *bot ) override;	// invoked when process completed successfully
 };
 
 
@@ -41,7 +41,7 @@ public:
 class PressJumpButtonReply : public INextBotReply
 {
 public:
-	virtual void OnSuccess( INextBot *bot );	// invoked when process completed successfully
+	void OnSuccess( INextBot *bot ) override;	// invoked when process completed successfully
 };
 
 
@@ -55,61 +55,61 @@ public:
 	PlayerBody( INextBot *bot );
 	virtual ~PlayerBody();
 
-	virtual void Reset( void );										// reset to initial state
-	virtual void Upkeep( void );									// lightweight update guaranteed to occur every server tick
+	void Reset( void ) override;										// reset to initial state
+	void Upkeep( void ) override;									// lightweight update guaranteed to occur every server tick
 
-	virtual bool SetPosition( const Vector &pos );
+	bool SetPosition( const Vector &pos ) override;
 
-	virtual const Vector &GetEyePosition( void ) const;				// return the eye position of the bot in world coordinates
-	virtual const Vector &GetViewVector( void ) const;				// return the view unit direction vector in world coordinates
+	const Vector &GetEyePosition( void ) const override;				// return the eye position of the bot in world coordinates
+	const Vector &GetViewVector( void ) const override;				// return the view unit direction vector in world coordinates
 
-	virtual void AimHeadTowards( const Vector &lookAtPos, 
+	void AimHeadTowards( const Vector &lookAtPos, 
 								 LookAtPriorityType priority = BORING, 
 								 float duration = 0.0f,
 								 INextBotReply *replyWhenAimed = NULL,
-								 const char *reason = NULL );		// aim the bot's head towards the given goal
+								 const char *reason = NULL ) override;		// aim the bot's head towards the given goal
 
-	virtual void AimHeadTowards( CBaseEntity *subject,
+	void AimHeadTowards( CBaseEntity *subject,
 								 LookAtPriorityType priority = BORING, 
 								 float duration = 0.0f,
 								 INextBotReply *replyWhenAimed = NULL,
-								 const char *reason = NULL );		// continually aim the bot's head towards the given subject
+								 const char *reason = NULL ) override;		// continually aim the bot's head towards the given subject
 
-	virtual bool IsHeadAimingOnTarget( void ) const;				// return true if the bot's head has achieved its most recent lookat target
-	virtual bool IsHeadSteady( void ) const;						// return true if head is not rapidly turning to look somewhere else
-	virtual float GetHeadSteadyDuration( void ) const;				// return the duration that the bot's head has been on-target
-	virtual void ClearPendingAimReply( void );						// clear out currently pending replyWhenAimed callback
+	bool IsHeadAimingOnTarget( void ) const override;				// return true if the bot's head has achieved its most recent lookat target
+	bool IsHeadSteady( void ) const override;						// return true if head is not rapidly turning to look somewhere else
+	float GetHeadSteadyDuration( void ) const override;				// return the duration that the bot's head has been on-target
+	void ClearPendingAimReply( void ) override;						// clear out currently pending replyWhenAimed callback
 
-	virtual float GetMaxHeadAngularVelocity( void ) const;			// return max turn rate of head in degrees/second
+	float GetMaxHeadAngularVelocity( void ) const override;			// return max turn rate of head in degrees/second
 
-	virtual bool StartActivity( Activity act, unsigned int flags );
-	virtual Activity GetActivity( void ) const;						// return currently animating activity
-	virtual bool IsActivity( Activity act ) const;					// return true if currently animating activity matches the given one
-	virtual bool HasActivityType( unsigned int flags ) const;		// return true if currently animating activity has any of the given flags
+	bool StartActivity( Activity act, unsigned int flags ) override;
+	Activity GetActivity( void ) const override;						// return currently animating activity
+	bool IsActivity( Activity act ) const override;					// return true if currently animating activity matches the given one
+	bool HasActivityType( unsigned int flags ) const override;		// return true if currently animating activity has any of the given flags
 
-	virtual void SetDesiredPosture( PostureType posture );			// request a posture change
-	virtual PostureType GetDesiredPosture( void ) const;			// get posture body is trying to assume
-	virtual bool IsDesiredPosture( PostureType posture ) const;		// return true if body is trying to assume this posture
-	virtual bool IsInDesiredPosture( void ) const;					// return true if body's actual posture matches its desired posture
+	void SetDesiredPosture( PostureType posture ) override;			// request a posture change
+	PostureType GetDesiredPosture( void ) const override;			// get posture body is trying to assume
+	bool IsDesiredPosture( PostureType posture ) const override;		// return true if body is trying to assume this posture
+	bool IsInDesiredPosture( void ) const override;					// return true if body's actual posture matches its desired posture
 
-	virtual PostureType GetActualPosture( void ) const;				// return body's current actual posture
-	virtual bool IsActualPosture( PostureType posture ) const;		// return true if body is actually in the given posture
+	PostureType GetActualPosture( void ) const override;				// return body's current actual posture
+	bool IsActualPosture( PostureType posture ) const override;		// return true if body is actually in the given posture
 
-	virtual bool IsPostureMobile( void ) const;						// return true if body's current posture allows it to move around the world
-	virtual bool IsPostureChanging( void ) const;					// return true if body's posture is in the process of changing to new posture
+	bool IsPostureMobile( void ) const override;						// return true if body's current posture allows it to move around the world
+	bool IsPostureChanging( void ) const override;					// return true if body's posture is in the process of changing to new posture
 
-	virtual void SetArousal( ArousalType arousal );					// arousal level change
-	virtual ArousalType GetArousal( void ) const;					// get arousal level
-	virtual bool IsArousal( ArousalType arousal ) const;			// return true if body is at this arousal level
+	void SetArousal( ArousalType arousal ) override;					// arousal level change
+	ArousalType GetArousal( void ) const override;					// get arousal level
+	bool IsArousal( ArousalType arousal ) const override;			// return true if body is at this arousal level
 
-	virtual float GetHullWidth( void ) const;						// width of bot's collision hull in XY plane
-	virtual float GetHullHeight( void ) const;						// height of bot's current collision hull based on posture
-	virtual float GetStandHullHeight( void ) const;					// height of bot's collision hull when standing
-	virtual float GetCrouchHullHeight( void ) const;				// height of bot's collision hull when crouched
-	virtual const Vector &GetHullMins( void ) const;				// return current collision hull minimums based on actual body posture
-	virtual const Vector &GetHullMaxs( void ) const;				// return current collision hull maximums based on actual body posture
+	float GetHullWidth( void ) const override;						// width of bot's collision hull in XY plane
+	float GetHullHeight( void ) const override;						// height of bot's current collision hull based on posture
+	float GetStandHullHeight( void ) const override;					// height of bot's collision hull when standing
+	float GetCrouchHullHeight( void ) const override;				// height of bot's collision hull when crouched
+	const Vector &GetHullMins( void ) const override;				// return current collision hull minimums based on actual body posture
+	const Vector &GetHullMaxs( void ) const override;				// return current collision hull maximums based on actual body posture
 
-	virtual unsigned int GetSolidMask( void ) const;				// return the bot's collision mask (hack until we get a general hull trace abstraction here or in the locomotion interface)
+	unsigned int GetSolidMask( void ) const override;				// return the bot's collision mask (hack until we get a general hull trace abstraction here or in the locomotion interface)
 
 	virtual CBaseEntity *GetEntity( void );					// get the entity
 

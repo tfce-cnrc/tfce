@@ -45,7 +45,7 @@ public:
 	C_TEShatterSurface( void );
 	~C_TEShatterSurface( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 private:
 	// Recording 

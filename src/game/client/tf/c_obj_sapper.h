@@ -24,10 +24,10 @@ public:
 
 	C_ObjectSapper() {}
 
-	virtual void ClientThink( void );
-	virtual void OnDataChanged( DataUpdateType_t type );
+	void ClientThink( void ) override;
+	void OnDataChanged( DataUpdateType_t type ) override;
 
-	virtual bool	IsHostileUpgrade( void ) { return true; }
+	bool	IsHostileUpgrade( void ) override { return true; }
 
 	float			GetReversesBuildingConstructionSpeed( void );
 

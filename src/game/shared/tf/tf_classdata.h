@@ -87,7 +87,7 @@ class CTFPlayerClassDataMgr : public CAutoGameSystem
 public:
 
 	CTFPlayerClassDataMgr();
-	virtual bool Init( void );	
+	bool Init( void ) override;	
 	TFPlayerClassData_t *Get( unsigned int iClass );
 	void AddAdditionalPlayerDeathSounds( void );
 private:

@@ -95,28 +95,28 @@ public:
 		delete m_pExpresser;
 	}
 
-	virtual void			StudioFrameAdvance();
+	void			StudioFrameAdvance() override;
 
-	virtual void			Precache();
+	void			Precache() override;
 
-	virtual void			SetModel( const char *szModelName );
+	void			SetModel( const char *szModelName ) override;
 
-	virtual	bool			StartSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event, CChoreoActor *actor, CBaseEntity *pTarget );
-	virtual bool			ProcessSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event );
-	virtual	bool			ClearSceneEvent( CSceneEventInfo *info, bool fastKill, bool canceled );
-	virtual bool			CheckSceneEventCompletion( CSceneEventInfo *info, float currenttime, CChoreoScene *scene, CChoreoEvent *event );
+	bool			StartSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event, CChoreoActor *actor, CBaseEntity *pTarget ) override;
+	bool			ProcessSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event ) override;
+	bool			ClearSceneEvent( CSceneEventInfo *info, bool fastKill, bool canceled ) override;
+	bool			CheckSceneEventCompletion( CSceneEventInfo *info, float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
 
-	Vector					EyePosition( );
-	virtual Vector			HeadDirection2D( void );
-	virtual Vector			HeadDirection3D( void );
-	virtual Vector			EyeDirection2D( void );
-	virtual Vector			EyeDirection3D( void );
+	Vector					EyePosition( ) override;
+	Vector			HeadDirection2D( void ) override;
+	Vector			HeadDirection3D( void ) override;
+	Vector			EyeDirection2D( void ) override;
+	Vector			EyeDirection3D( void ) override;
 
 	CBaseEntity				*GetLooktarget() { return m_hLookTarget.Get(); }
 	virtual void			OnNewLookTarget() {};
 
 	// CBaseFlex
-	virtual	void			SetViewtarget( const Vector &viewtarget );
+	void			SetViewtarget( const Vector &viewtarget ) override;
 	
 	// CAI_BaseNPC
 	virtual float			PickLookTarget( bool bExcludePlayers = false, float minTime = 1.5, float maxTime = 2.5 );
@@ -129,23 +129,23 @@ public:
 	virtual void 			ClearLookTarget( CBaseEntity *pTarget );
 	virtual void			ExpireCurrentRandomLookTarget() { m_flNextRandomLookTime = gpGlobals->curtime - 0.1f; }
 
-	virtual void			StartTaskRangeAttack1( const Task_t *pTask );
+	void			StartTaskRangeAttack1( const Task_t *pTask ) override;
 
-	virtual void			AddLookTarget( CBaseEntity *pTarget, float flImportance, float flDuration, float flRamp = 0.0 );
-	virtual void			AddLookTarget( const Vector &vecPosition, float flImportance, float flDuration, float flRamp = 0.0 );
+	void			AddLookTarget( CBaseEntity *pTarget, float flImportance, float flDuration, float flRamp = 0.0 ) override;
+	void			AddLookTarget( const Vector &vecPosition, float flImportance, float flDuration, float flRamp = 0.0 ) override;
 
-	virtual void			SetHeadDirection( const Vector &vTargetPos, float flInterval );
+	void			SetHeadDirection( const Vector &vTargetPos, float flInterval ) override;
 
 	void					UpdateBodyControl( void );
 	void					UpdateHeadControl( const Vector &vHeadTarget, float flHeadInfluence );
 	virtual	float			GetHeadDebounce( void ) { return 0.3; } // how much of previous head turn to use
 
-	virtual void			MaintainLookTargets( float flInterval );
-	virtual bool			ValidEyeTarget(const Vector &lookTargetPos);
+	void			MaintainLookTargets( float flInterval ) override;
+	bool			ValidEyeTarget(const Vector &lookTargetPos) override;
 	virtual bool			ValidHeadTarget(const Vector &lookTargetPos);
 	virtual float			HeadTargetValidity(const Vector &lookTargetPos);
 
-	virtual bool			ShouldBruteForceFailedNav()	{ return true; }
+	bool			ShouldBruteForceFailedNav() override	{ return true; }
 
 	void					AccumulateIdealYaw( float flYaw, float flIntensity );
 	bool					SetAccumulatedYawAndUpdate( void );
@@ -155,7 +155,7 @@ public:
 
 	//---------------------------------
 
-	virtual	void 			OnStateChange( NPC_STATE OldState, NPC_STATE NewState );
+	void 			OnStateChange( NPC_STATE OldState, NPC_STATE NewState ) override;
 
 	//---------------------------------
 
@@ -280,7 +280,7 @@ private:
 	float m_flextarget[64];
 
 public:
-	virtual bool UseSemaphore( void );
+	bool UseSemaphore( void ) override;
 
 protected:
 	bool	m_bDontUseSemaphore;
@@ -290,10 +290,10 @@ public:
 	//
 	// Speech support
 	//
-	virtual CAI_Expresser *GetExpresser();
+	CAI_Expresser *GetExpresser() override;
 
 protected:
-	bool CreateComponents();
+	bool CreateComponents() override;
 	virtual CAI_Expresser *CreateExpresser();
 private:
 	//---------------------------------

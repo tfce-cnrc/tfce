@@ -47,7 +47,7 @@ public:
 	virtual bool IsWearable( void ) const					{ return true; }
 
 	// Shared
-	virtual void			Spawn( void );
+	void			Spawn( void ) override;
 	virtual void			GiveTo( CBaseEntity *pOther );
 	virtual void			RemoveFrom( CBaseEntity *pOther );
 	virtual bool			CanEquip( CBaseEntity *pOther ) { return true; }
@@ -68,13 +68,13 @@ public:
 
 	// Client
 #if defined( CLIENT_DLL )
-	virtual ShadowType_t	ShadowCastType() OVERRIDE;
-	virtual bool			ShouldDraw();
+	ShadowType_t	ShadowCastType() OVERRIDE;
+	bool			ShouldDraw() override;
 	virtual bool			ShouldDrawWhenPlayerIsDead() { return true; }
-	virtual void			OnDataChanged( DataUpdateType_t updateType );
-	virtual void			ClientThink( void );
-	virtual bool			ShouldDrawParticleSystems( void );
-	virtual RenderGroup_t	GetRenderGroup();
+	void			OnDataChanged( DataUpdateType_t updateType ) override;
+	void			ClientThink( void ) override;
+	bool			ShouldDrawParticleSystems( void ) override;
+	RenderGroup_t	GetRenderGroup() override;
 #endif
 
 	virtual int				GetSkin( void );
@@ -114,16 +114,16 @@ public:
 	bool			Initialize( bool bWillBeParented );
 	bool			FinishModelInitialization( void );
 
-	virtual CStudioHdr *OnNewModel( void );
+	CStudioHdr *OnNewModel( void ) override;
 
-	virtual bool	ValidateEntityAttachedToPlayer( bool &bShouldRetry );
+	bool	ValidateEntityAttachedToPlayer( bool &bShouldRetry ) override;
 
-	virtual void	SpawnClientEntity();
-	virtual void	Spawn();
-	virtual void	ClientThink( void );
+	void	SpawnClientEntity() override;
+	void	Spawn() override;
+	void	ClientThink( void ) override;
 	void			StartFadeOut( float fDelay );
-	virtual void	ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName );
-	virtual CollideType_t	GetCollideType( void ) { return ENTITY_SHOULD_RESPOND; }
+	void	ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName ) override;
+	CollideType_t	GetCollideType( void ) override { return ENTITY_SHOULD_RESPOND; }
 
 	bool			UpdateThinkState( void );
 

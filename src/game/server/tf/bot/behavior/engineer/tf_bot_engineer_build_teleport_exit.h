@@ -12,13 +12,13 @@ public:
 	CTFBotEngineerBuildTeleportExit( void );
 	CTFBotEngineerBuildTeleportExit( const Vector &buildLocation, float buildAngle );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
-	virtual EventDesiredResult< CTFBot > OnStuck( CTFBot *me );
+	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
 
-	virtual const char *GetName( void ) const	{ return "EngineerBuildTeleportExit"; };
+	const char *GetName( void ) const override	{ return "EngineerBuildTeleportExit"; };
 
 private:
 	PathFollower m_path;

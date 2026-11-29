@@ -79,9 +79,9 @@ public:
 		AddStringToken( "initiator", m_wszPlayerName );
 	}
 
-	virtual EType NotificationType() { return eType_AcceptDecline; }
+	EType NotificationType() override { return eType_AcceptDecline; }
 
-	virtual void Trigger()
+	void Trigger() override
 	{
 		CTFGenericConfirmDialog *pDialog = ShowConfirmDialog( "#GameUI_Vote_Notification_Title",
 															  "#GameUI_Vote_Notification_Text",
@@ -93,11 +93,11 @@ public:
 		SetIsInUse( true );
 	}
 
-	virtual void Accept()
+	void Accept() override
 	{
 		ConfirmShowVoteSetup( true, this );
 	}
-	virtual void Decline()
+	void Decline() override
 	{
 		ConfirmShowVoteSetup( false, this );
 	}

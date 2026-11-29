@@ -72,7 +72,7 @@ public:
 	virtual ~CBasePlayerAnimState();
 
 	void Init( CBaseAnimatingOverlay *pPlayer, const CModAnimConfig &config );
-	virtual void Release();
+	void Release() override;
 
 	// Update() and DoAnimationEvent() together maintain the entire player's animation state.
 	//
@@ -80,11 +80,11 @@ public:
 	// and the upper body overlay based on the player's velocity and look direction.
 	//
 	// It also modulates these based on events triggered by DoAnimationEvent.
-	virtual void Update( float eyeYaw, float eyePitch );
+	void Update( float eyeYaw, float eyePitch ) override;
 
 	// This is called by the client when a new player enters the PVS to clear any events
 	// the dormant version of the entity may have been playing.
-	virtual void ClearAnimationState();
+	void ClearAnimationState() override;
 
 	// This is called every frame to prepare the animation layers to be filled with data
 	// since we reconstruct them every frame (in case they get stomped by the networking
@@ -93,7 +93,7 @@ public:
 
 	// The client uses this to figure out what angles to render the entity with (since as the guy turns,
 	// it will change his body_yaw pose parameter before changing his rendered angle).
-	virtual const QAngle& GetRenderAngles();
+	const QAngle& GetRenderAngles() override;
 
 
 // Overrideables.

@@ -25,15 +25,15 @@ class CHudTeamGoalTournament : public CHudElement, public EditablePanel
 public:
 	CHudTeamGoalTournament( const char *pElementName );
 
-	virtual void	LevelInit( void ) OVERRIDE;
-	virtual void	ApplySchemeSettings( IScheme *scheme ) OVERRIDE;
-	virtual bool	ShouldDraw( void ) OVERRIDE;
-	virtual void	SetVisible( bool bState ) OVERRIDE;
+	void	LevelInit( void ) OVERRIDE;
+	void	ApplySchemeSettings( IScheme *scheme ) OVERRIDE;
+	bool	ShouldDraw( void ) OVERRIDE;
+	void	SetVisible( bool bState ) OVERRIDE;
 	int				HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 
 	void			SetupStopWatchLabel( void );
 	void			PrepareStopWatchString( wchar_t *pszString, CExRichText	*pText );
-	void			FireGameEvent( IGameEvent * event );
+	void			FireGameEvent( IGameEvent * event ) override;
 
 private:
 	float			m_flShowAt;

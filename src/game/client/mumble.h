@@ -20,13 +20,13 @@ class CMumbleSystem : public CBaseGameSystemPerFrame, public CGameEventListener
 {
 public:
 	// Methods of IGameSystem
-	virtual bool	Init();
-	virtual void	LevelInitPostEntity();
-	virtual void	LevelShutdownPreEntity();
-	virtual void	PostRender();
+	bool	Init() override;
+	void	LevelInitPostEntity() override;
+	void	LevelShutdownPreEntity() override;
+	void	PostRender() override;
 
 	// Methods of IGameSystem
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 private:
 	char m_szSteamIDCurrentServer[32];

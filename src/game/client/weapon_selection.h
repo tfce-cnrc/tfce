@@ -32,10 +32,10 @@ abstract_class CBaseHudWeaponSelection : public CHudElement
 
 public:
 	CBaseHudWeaponSelection( const char *pElementName );
-	virtual void Init( void );
-	virtual void VidInit( void );
-	virtual void ProcessInput();
-	virtual void Reset(void);
+	void Init( void ) override;
+	void VidInit( void ) override;
+	void ProcessInput() override;
+	void Reset(void) override;
 	virtual void OnThink(void);
 
 	virtual void OpenSelection( void );

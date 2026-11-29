@@ -31,91 +31,91 @@ class CClientTools : public IClientTools, public IClientEntityListener
 public:
 	CClientTools();
 
-	virtual HTOOLHANDLE		AttachToEntity( EntitySearchResult entityToAttach );
-	virtual void			DetachFromEntity( EntitySearchResult entityToDetach );
-	virtual bool			IsValidHandle( HTOOLHANDLE handle );
+	HTOOLHANDLE		AttachToEntity( EntitySearchResult entityToAttach ) override;
+	void			DetachFromEntity( EntitySearchResult entityToDetach ) override;
+	bool			IsValidHandle( HTOOLHANDLE handle ) override;
 
-	virtual int				GetNumRecordables();
-	virtual HTOOLHANDLE		GetRecordable( int index );
+	int				GetNumRecordables() override;
+	HTOOLHANDLE		GetRecordable( int index ) override;
 
 	// Iterates through ALL entities (separate list for client vs. server)
-	virtual EntitySearchResult	NextEntity( EntitySearchResult currentEnt );
+	EntitySearchResult	NextEntity( EntitySearchResult currentEnt ) override;
 
 	// Use this to turn on/off the presence of an underlying game entity
-	virtual void			SetEnabled( HTOOLHANDLE handle, bool enabled );
+	void			SetEnabled( HTOOLHANDLE handle, bool enabled ) override;
 
-	virtual void			SetRecording( HTOOLHANDLE handle, bool recording );
-	virtual bool			ShouldRecord( HTOOLHANDLE handle );
+	void			SetRecording( HTOOLHANDLE handle, bool recording ) override;
+	bool			ShouldRecord( HTOOLHANDLE handle ) override;
 
-	virtual int				GetModelIndex( HTOOLHANDLE handle );
-	virtual const char*		GetModelName ( HTOOLHANDLE handle );
-	virtual const char*		GetClassname ( HTOOLHANDLE handle );
+	int				GetModelIndex( HTOOLHANDLE handle ) override;
+	const char*		GetModelName ( HTOOLHANDLE handle ) override;
+	const char*		GetClassname ( HTOOLHANDLE handle ) override;
 
-	virtual HTOOLHANDLE		GetToolHandleForEntityByIndex( int entindex );
+	HTOOLHANDLE		GetToolHandleForEntityByIndex( int entindex ) override;
 
-	virtual void			AddClientRenderable( IClientRenderable *pRenderable, int renderGroup );
-	virtual void			RemoveClientRenderable( IClientRenderable *pRenderable );
-	virtual void			SetRenderGroup( IClientRenderable *pRenderable, int renderGroup );
-	virtual void			MarkClientRenderableDirty( IClientRenderable *pRenderable );
+	void			AddClientRenderable( IClientRenderable *pRenderable, int renderGroup ) override;
+	void			RemoveClientRenderable( IClientRenderable *pRenderable ) override;
+	void			SetRenderGroup( IClientRenderable *pRenderable, int renderGroup ) override;
+	void			MarkClientRenderableDirty( IClientRenderable *pRenderable ) override;
 
-	virtual bool			DrawSprite( IClientRenderable *pRenderable,
+	bool			DrawSprite( IClientRenderable *pRenderable,
 										float scale, float frame,
 										int rendermode, int renderfx,
-										const Color &color, float flProxyRadius, int *pVisHandle );
+										const Color &color, float flProxyRadius, int *pVisHandle ) override;
 
-	virtual bool			GetLocalPlayerEyePosition( Vector& org, QAngle& ang, float &fov );
-	virtual EntitySearchResult	GetLocalPlayer();
+	bool			GetLocalPlayerEyePosition( Vector& org, QAngle& ang, float &fov ) override;
+	EntitySearchResult	GetLocalPlayer() override;
 
-	virtual ClientShadowHandle_t	CreateShadow( CBaseHandle h, int nFlags );
-	virtual void			DestroyShadow( ClientShadowHandle_t h );
-	virtual ClientShadowHandle_t CreateFlashlight( const FlashlightState_t &lightState );
-	virtual void			DestroyFlashlight( ClientShadowHandle_t h );
-	virtual void			UpdateFlashlightState( ClientShadowHandle_t h, const FlashlightState_t &flashlightState );
-	virtual void			AddToDirtyShadowList( ClientShadowHandle_t h, bool force = false );
-	virtual void			MarkRenderToTextureShadowDirty( ClientShadowHandle_t h );
-    virtual void			UpdateProjectedTexture( ClientShadowHandle_t h, bool bForce );
+	ClientShadowHandle_t	CreateShadow( CBaseHandle h, int nFlags ) override;
+	void			DestroyShadow( ClientShadowHandle_t h ) override;
+	ClientShadowHandle_t CreateFlashlight( const FlashlightState_t &lightState ) override;
+	void			DestroyFlashlight( ClientShadowHandle_t h ) override;
+	void			UpdateFlashlightState( ClientShadowHandle_t h, const FlashlightState_t &flashlightState ) override;
+	void			AddToDirtyShadowList( ClientShadowHandle_t h, bool force = false ) override;
+	void			MarkRenderToTextureShadowDirty( ClientShadowHandle_t h ) override;
+    void			UpdateProjectedTexture( ClientShadowHandle_t h, bool bForce ) override;
 
 	// Global toggle for recording
-	virtual void			EnableRecordingMode( bool bEnable );
-	virtual bool			IsInRecordingMode() const;
+	void			EnableRecordingMode( bool bEnable ) override;
+	bool			IsInRecordingMode() const override;
 
 	// Trigger a temp entity
-	virtual void			TriggerTempEntity( KeyValues *pKeyValues );
+	void			TriggerTempEntity( KeyValues *pKeyValues ) override;
 
 	// get owning weapon (for viewmodels)
-	virtual int				GetOwningWeaponEntIndex( int entindex );
-	virtual int				GetEntIndex( EntitySearchResult entityToAttach );
+	int				GetOwningWeaponEntIndex( int entindex ) override;
+	int				GetEntIndex( EntitySearchResult entityToAttach ) override;
 
-	virtual int				FindGlobalFlexcontroller( char const *name );
-	virtual char const		*GetGlobalFlexControllerName( int idx );
+	int				FindGlobalFlexcontroller( char const *name ) override;
+	char const		*GetGlobalFlexControllerName( int idx ) override;
 
 	// helper for traversing ownership hierarchy
-	virtual EntitySearchResult	GetOwnerEntity( EntitySearchResult currentEnt );
+	EntitySearchResult	GetOwnerEntity( EntitySearchResult currentEnt ) override;
 
 	// common and useful types to query for hierarchically
-	virtual bool			IsPlayer( EntitySearchResult entityToAttach );
-	virtual bool			IsBaseCombatCharacter( EntitySearchResult entityToAttach );
-	virtual bool			IsNPC( EntitySearchResult entityToAttach );
+	bool			IsPlayer( EntitySearchResult entityToAttach ) override;
+	bool			IsBaseCombatCharacter( EntitySearchResult entityToAttach ) override;
+	bool			IsNPC( EntitySearchResult entityToAttach ) override;
 
-	virtual Vector			GetAbsOrigin( HTOOLHANDLE handle );
-	virtual QAngle			GetAbsAngles( HTOOLHANDLE handle );
-	virtual void			ReloadParticleDefintions( const char *pFileName, const void *pBufData, int nLen );
+	Vector			GetAbsOrigin( HTOOLHANDLE handle ) override;
+	QAngle			GetAbsAngles( HTOOLHANDLE handle ) override;
+	void			ReloadParticleDefintions( const char *pFileName, const void *pBufData, int nLen ) override;
 
 	// Sends a mesage from the tool to the client
-	virtual void			PostToolMessage( KeyValues *pKeyValues );
+	void			PostToolMessage( KeyValues *pKeyValues ) override;
 
 	// Indicates whether the client should render particle systems
-	virtual void			EnableParticleSystems( bool bEnable );
+	void			EnableParticleSystems( bool bEnable ) override;
 
 	// Is the game rendering in 3rd person mode?
-	virtual bool			IsRenderingThirdPerson() const;
+	bool			IsRenderingThirdPerson() const override;
 
 public:
 	C_BaseEntity			*LookupEntity( HTOOLHANDLE handle );
 
 	// IClientEntityListener methods
-	void OnEntityDeleted( C_BaseEntity *pEntity );
-	void OnEntityCreated( C_BaseEntity *pEntity );
+	void OnEntityDeleted( C_BaseEntity *pEntity ) override;
+	void OnEntityCreated( C_BaseEntity *pEntity ) override;
 
 private:
 	struct HToolEntry_t

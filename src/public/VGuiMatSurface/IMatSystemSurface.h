@@ -69,7 +69,7 @@ public:
 	virtual void SetClippingRect( int left, int top, int right, int bottom ) = 0;
 
 	// Prevents vgui from changing the cursor
-	virtual bool IsCursorLocked() const = 0;
+	bool IsCursorLocked() const override = 0;
 
 	// Sets the mouse get + set callbacks
 	virtual void SetMouseCallbacks( GetMouseCallback_t getFunc, SetMouseCallback_t setFunc ) = 0;

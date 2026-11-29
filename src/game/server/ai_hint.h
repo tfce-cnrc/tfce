@@ -306,13 +306,13 @@ public:
 	bool				IsInNodeFOV( CBaseEntity *pOther );
 
 private:
-	void				Spawn( void );
-	virtual void		Activate();
-	virtual void		UpdateOnRemove( void );
-	int					DrawDebugTextOverlays(void);
-	virtual int			ObjectCaps( void ) { return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); }
-	virtual void		OnRestore();
-	bool				IsViewable( void );
+	void				Spawn( void ) override;
+	void		Activate() override;
+	void		UpdateOnRemove( void ) override;
+	int					DrawDebugTextOverlays(void) override;
+	int			ObjectCaps( void ) override { return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION); }
+	void		OnRestore() override;
+	bool				IsViewable( void ) override;
 
 	// Input handlers
 	void				InputEnableHint( inputdata_t &inputdata );

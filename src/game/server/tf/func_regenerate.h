@@ -24,20 +24,20 @@ public:
 
 	CRegenerateZone();
 
-	void	Spawn( void );
-	void	Precache( void );
-	void	Activate( void );
-	void	Touch( CBaseEntity *pOther );
-	virtual void	EndTouch( CBaseEntity *pOther );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Activate( void ) override;
+	void	Touch( CBaseEntity *pOther ) override;
+	void	EndTouch( CBaseEntity *pOther ) override;
 
 	bool	IsDisabled( void );
 	void	SetDisabled( bool bDisabled );
 	void	Regenerate( CTFPlayer *pPlayer );
 
 	// Input handlers
-	void	InputEnable( inputdata_t &inputdata );
-	void	InputDisable( inputdata_t &inputdata );
-	void	InputToggle( inputdata_t &inputdata );
+	void	InputEnable( inputdata_t &inputdata ) override;
+	void	InputDisable( inputdata_t &inputdata ) override;
+	void	InputToggle( inputdata_t &inputdata ) override;
 
 private:
 	bool					m_bDisabled;

@@ -16,9 +16,9 @@ class C_TFTauntProp : public C_BaseCombatCharacter
 public:
 	DECLARE_CLIENTCLASS();
 
-	virtual bool	StartSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event, CChoreoActor *actor, C_BaseEntity *pTarget ) OVERRIDE;
-	virtual	bool	ClearSceneEvent( CSceneEventInfo *info, bool fastKill, bool canceled ) OVERRIDE;
-	virtual void	UpdateOnRemove() OVERRIDE;
+	bool	StartSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event, CChoreoActor *actor, C_BaseEntity *pTarget ) OVERRIDE;
+	bool	ClearSceneEvent( CSceneEventInfo *info, bool fastKill, bool canceled ) OVERRIDE;
+	void	UpdateOnRemove() OVERRIDE;
 };
 
 #endif // C_TF_TAUNT_PROP_H

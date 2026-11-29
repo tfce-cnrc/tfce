@@ -31,7 +31,7 @@ template< class T >
 class CEntityClassList : public CBaseEntityClassList
 {
 public:
-	virtual void LevelShutdownPostEntity()  { m_pClassList = NULL; }
+	void LevelShutdownPostEntity() override  { m_pClassList = NULL; }
 
 	void Insert( T *pEntity )
 	{
@@ -163,8 +163,8 @@ public:
 // CBaseEntityList overrides.
 protected:
 
-	virtual void OnAddEntity( IHandleEntity *pEnt, CBaseHandle handle );
-	virtual void OnRemoveEntity( IHandleEntity *pEnt, CBaseHandle handle );
+	void OnAddEntity( IHandleEntity *pEnt, CBaseHandle handle ) override;
+	void OnRemoveEntity( IHandleEntity *pEnt, CBaseHandle handle ) override;
 
 };
 

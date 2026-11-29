@@ -20,7 +20,7 @@ public:
 	C_WaterBullet( void ) {};
 	~C_WaterBullet( void ) {};
 
-	void OnDataChanged( DataUpdateType_t updateType )
+	void OnDataChanged( DataUpdateType_t updateType ) override
 	{
 		BaseClass::OnDataChanged( updateType );
 
@@ -35,7 +35,7 @@ public:
 
 #define	BUBBLES_PER_INCH	0.2
 
-	void AddEntity( void )
+	void AddEntity( void ) override
 	{
 		Vector	direction = GetAbsOrigin() - m_vecLastOrigin;
 		float	flDist = VectorNormalize( direction );
@@ -107,7 +107,7 @@ public:
 		BaseClass::AddEntity();
 	}
 
-	bool ShouldDraw( void ) { return true; }
+	bool ShouldDraw( void ) override { return true; }
 
 private:
 	C_WaterBullet( const C_WaterBullet & );

@@ -64,7 +64,7 @@ public:
 		m_bSelfCollisions = true;
 		m_nElementCount = clamp( nElementCount, 0, 32 );
 	}
-	virtual void ParseKeyValue( void *pData, const char *pKey, const char *pValue )
+	void ParseKeyValue( void *pData, const char *pKey, const char *pValue ) override
 	{
 		if ( !strcmpi( pKey, "selfcollisions" ) )
 		{
@@ -98,7 +98,7 @@ public:
 			}
 		}
 	}
-	virtual void SetDefaults( void *pData ) {}
+	void SetDefaults( void *pData ) override {}
 
 private:
 	IPhysicsCollisionSet *m_pSet;
@@ -113,7 +113,7 @@ public:
 	{
 		m_ragdoll = ragdoll;
 	}
-	virtual void ParseKeyValue( void *pData, const char *pKey, const char *pValue )
+	void ParseKeyValue( void *pData, const char *pKey, const char *pValue ) override
 	{
 		if ( !strcmpi( pKey, "animfrictionmin" ) )
 		{
@@ -137,7 +137,7 @@ public:
 		}
 	}
 
-	virtual void SetDefaults( void *pData ) {}
+	void SetDefaults( void *pData ) override {}
 
 private:
 	ragdoll_t *m_ragdoll;

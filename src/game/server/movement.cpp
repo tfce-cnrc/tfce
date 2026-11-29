@@ -57,8 +57,8 @@ class CPathKeyFrame : public CLogicalEntity
 public:
 	DECLARE_CLASS( CPathKeyFrame, CLogicalEntity );
 
-	void Spawn( void );
-	void Activate( void );
+	void Spawn( void ) override;
+	void Activate( void ) override;
 	void Link( void );
 
 	Vector m_Origin;
@@ -266,15 +266,15 @@ class CBaseMoveBehavior : public CPathKeyFrame
 public:
 	DECLARE_CLASS( CBaseMoveBehavior, CPathKeyFrame );
 
-	void Spawn( void );
-	void Activate( void );
-	void MoveDone( void );
+	void Spawn( void ) override;
+	void Activate( void ) override;
+	void MoveDone( void ) override;
 	float SetObjectPhysicsVelocity( float moveTime );
 
 	// methods
 	virtual bool StartMoving( int direction );
 	virtual void StopMoving( void );
-	virtual bool IsMoving( void );
+	bool IsMoving( void ) override;
 
 	// derived classes should override this to get notification of arriving at new keyframes
 //	virtual void ArrivedAtKeyFrame( CPathKeyFrame * ) {}

@@ -63,10 +63,10 @@ public:
 	CSelectPlayerDialog( vgui::Panel *parent );
 	~CSelectPlayerDialog( void );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout( void );
-	virtual void OnCommand( const char *command );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout( void ) override;
+	void OnCommand( const char *command ) override;
 
 	void	UpdateState( void );
 	virtual void UpdatePlayerList( void );

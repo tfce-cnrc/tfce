@@ -24,10 +24,10 @@ class CAnimateSpecificTexture : public CBaseAnimatedTextureProxy
 private:
 	CUtlString m_OnlyAnimateOnTexture;
 public:
-	virtual float GetAnimationStartTime( void* pBaseEntity ) { return 0; }
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
-	virtual void Release( void ) { delete this; }
+	float GetAnimationStartTime( void* pBaseEntity ) override { return 0; }
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
+	void Release( void ) override { delete this; }
 };
 
 bool CAnimateSpecificTexture::Init( IMaterial *pMaterial, KeyValues *pKeyValues )

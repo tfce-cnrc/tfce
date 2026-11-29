@@ -105,10 +105,10 @@ public:
 	}
 
 
-	virtual void LoadEconAttributeValue( CEconItem *pTargetItem, const CEconItemAttributeDefinition *pAttrDef, const union attribute_data_union_t& value ) const OVERRIDE;
+	void LoadEconAttributeValue( CEconItem *pTargetItem, const CEconItemAttributeDefinition *pAttrDef, const union attribute_data_union_t& value ) const OVERRIDE;
 
 	// Returns a unique identifier per run based on the type of <TAttribInMemoryType>.
-	virtual unsigned int GetTypeUniqueIdentifier() const OVERRIDE
+	unsigned int GetTypeUniqueIdentifier() const OVERRIDE
 	{
 		return GetAttributeTypeUniqueIdentifier<TAttribInMemoryType>();
 	}
@@ -189,7 +189,7 @@ public:
 		}
 	}
 
-	virtual void UnloadEconAttributeValue( attribute_data_union_t *out_pValue ) const OVERRIDE
+	void UnloadEconAttributeValue( attribute_data_union_t *out_pValue ) const OVERRIDE
 	{
 		COMPILE_TIME_ASSERT( sizeof( TAttribInMemoryType ) >= sizeof( uint32 ) );
 
@@ -217,7 +217,7 @@ public:
 		}
 	}
 
-	virtual bool OnIterateAttributeValue( IEconItemAttributeIterator *pIterator, const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value ) const OVERRIDE
+	bool OnIterateAttributeValue( IEconItemAttributeIterator *pIterator, const CEconItemAttributeDefinition *pAttrDef, const attribute_data_union_t& value ) const OVERRIDE
 	{
 		Assert( pIterator );
 		Assert( pAttrDef );
@@ -226,8 +226,8 @@ public:
 		return pIterator->OnIterateAttributeValue( pAttrDef, GetTypedValueContentsFromEconAttributeValue( value ) );
 	}
 
-	virtual void LoadByteStreamToEconAttributeValue( CEconItem *pTargetItem, const CEconItemAttributeDefinition *pAttrDef, const std::string& sBytes ) const OVERRIDE;
-	virtual void ConvertEconAttributeValueToByteStream( const attribute_data_union_t& value, ::std::string *out_psBytes ) const;
+	void LoadByteStreamToEconAttributeValue( CEconItem *pTargetItem, const CEconItemAttributeDefinition *pAttrDef, const std::string& sBytes ) const OVERRIDE;
+	void ConvertEconAttributeValueToByteStream( const attribute_data_union_t& value, ::std::string *out_psBytes ) const override;
 
 	virtual void ConvertTypedValueToByteStream( const TAttribInMemoryType& typedValue, ::std::string *out_psBytes ) const = 0;
 	virtual void ConvertByteStreamToTypedValue( const ::std::string& sBytes, TAttribInMemoryType *out_pTypedValue ) const = 0;
@@ -285,11 +285,11 @@ public:
 	void SetTradableAfterDateTime( RTime32 rtTime );
 
 	// IEconItemInterface interface.
-	const GameItemDefinition_t *GetItemDefinition() const;
+	const GameItemDefinition_t *GetItemDefinition() const override;
 public:
 
-	virtual void IterateAttributes( class IEconItemAttributeIterator *pIterator ) const OVERRIDE;
-	virtual itemid_t GetID() const { return GetItemID(); }
+	void IterateAttributes( class IEconItemAttributeIterator *pIterator ) const OVERRIDE;
+	itemid_t GetID() const override { return GetItemID(); }
 	
 	// Accessors/Settors
 	itemid_t GetItemID() const { return m_ulID; }
@@ -298,43 +298,43 @@ public:
 	itemid_t GetOriginalID() const;
 	void SetOriginalID( uint64 ulOriginalID );
 
-	uint32 GetAccountID() const { return m_unAccountID; }
+	uint32 GetAccountID() const override { return m_unAccountID; }
 	void SetAccountID( uint32 unAccountID ) { m_unAccountID = unAccountID; }
 
 	uint32 GetDefinitionIndex() const { return m_unDefIndex; }
 	void SetDefinitionIndex( uint32 unDefinitionIndex ) { m_unDefIndex = unDefinitionIndex; }
 
-	uint32 GetItemLevel() const { return m_unLevel; }
+	uint32 GetItemLevel() const override { return m_unLevel; }
 	void SetItemLevel( uint32 unItemLevel ) { m_unLevel = unItemLevel; }
 
 
 	uint32 GetInventoryToken() const { return m_unInventory; }
 	void SetInventoryToken( uint32 unToken ) { m_unInventory = unToken; }
 
-	int GetQuantity() const;
+	int GetQuantity() const override;
 	void SetQuantity( uint16 unQuantity );
 
-	uint8 GetFlags() const { return m_unFlags; }
+	uint8 GetFlags() const override { return m_unFlags; }
 	void SetFlags( uint8 unFlags ) { m_unFlags = unFlags; }
 
 	void SetFlag( uint8 unFlag ) { m_unFlags |= unFlag; }
 	void ClearFlag( uint8 unFlag ) { m_unFlags &= ~unFlag; }
 	bool CheckFlags( uint8 unFlags ) const { return ( m_unFlags & unFlags ) != 0; } 
 
-	eEconItemOrigin GetOrigin() const { return (eEconItemOrigin)m_unOrigin; }
+	eEconItemOrigin GetOrigin() const override { return (eEconItemOrigin)m_unOrigin; }
 	void SetOrigin( eEconItemOrigin unOrigin ) { m_unOrigin = unOrigin; Assert( m_unOrigin == unOrigin ); }
 	bool IsForeign() const { return m_unOrigin == kEconItemOrigin_Foreign; }
 
-	style_index_t GetStyle() const;
+	style_index_t GetStyle() const override;
 	void SetStyle( uint8 unStyle ) { m_unStyle = unStyle; DirtyIconURL(); }
 
 	const char *GetIconURLSmall() const;
 	const char *GetIconURLLarge() const;
 
-	const char *GetCustomName() const;
+	const char *GetCustomName() const override;
 	void SetCustomName( const char *pName );
 
-	const char *GetCustomDesc() const;
+	const char *GetCustomDesc() const override;
 	void SetCustomDesc( const char *pDesc );
 
 	bool IsEquipped() const;
@@ -350,16 +350,16 @@ public:
 	int GetEquippedInstanceCount() const;
 	const EquippedInstance_t &GetEquippedInstance( int iIdx ) const;
 
-	virtual bool GetInUse() const;
+	bool GetInUse() const override;
 	void SetInUse( bool bInUse );
 
-	bool IsTradable() const;
-	bool IsMarketable() const;
-	bool IsCommodity() const;
+	bool IsTradable() const override;
+	bool IsMarketable() const override;
+	bool IsCommodity() const override;
 
 	void AdoptMoreRestrictedTradabilityFromItem( const CEconItem *pOther, uint32 nTradabilityFlagsToAccept = 0xFFFFFFFF );
 	void AdoptMoreRestrictedTradability( uint32 nTradabilityFlags, RTime32 nUntradableTime );
-	bool IsUsableInCrafting() const;
+	bool IsUsableInCrafting() const override;
 
 
 	// --------------------------------------------------------------------------------------------

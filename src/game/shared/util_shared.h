@@ -116,7 +116,7 @@ public:
 	DECLARE_CLASS_NOBASE( CTraceFilterSimple );
 
 	CTraceFilterSimple( const IHandleEntity *passentity, int collisionGroup, ShouldHitFunc_t pExtraShouldHitCheckFn = NULL );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 	virtual void SetPassEntity( const IHandleEntity *pPassEntity ) { m_pPassEnt = pPassEntity; }
 	virtual void SetCollisionGroup( int iCollisionGroup ) { m_collisionGroup = iCollisionGroup; }
 
@@ -136,7 +136,7 @@ public:
 	DECLARE_CLASS( CTraceFilterSkipTwoEntities, CTraceFilterSimple );
 	
 	CTraceFilterSkipTwoEntities( const IHandleEntity *passentity, const IHandleEntity *passentity2, int collisionGroup );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 	virtual void SetPassEntity2( const IHandleEntity *pPassEntity2 ) { m_pPassEnt2 = pPassEntity2; }
 
 private:
@@ -147,7 +147,7 @@ class CTraceFilterSimpleList : public CTraceFilterSimple
 {
 public:
 	CTraceFilterSimpleList( int collisionGroup );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 
 	void	AddEntityToIgnore( IHandleEntity *pEntity );
 protected:
@@ -162,12 +162,12 @@ public:
 	{
 	}
 
-	virtual TraceType_t	GetTraceType() const
+	TraceType_t	GetTraceType() const override
 	{
 		return TRACE_ENTITIES_ONLY;
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 };
 
 class CTraceFilterNoNPCsOrPlayer : public CTraceFilterSimple
@@ -178,7 +178,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 };
 
 //-----------------------------------------------------------------------------
@@ -188,14 +188,14 @@ class CTraceFilterLOS : public CTraceFilterSkipTwoEntities
 {
 public:
 	CTraceFilterLOS( IHandleEntity *pHandleEntity, int collisionGroup, IHandleEntity *pHandleEntity2 = NULL );
-	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 };
 
 class CTraceFilterSkipClassname : public CTraceFilterSimple
 {
 public:
 	CTraceFilterSkipClassname( const IHandleEntity *passentity, const char *pchClassname, int collisionGroup );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 
 private:
 
@@ -209,7 +209,7 @@ public:
 	DECLARE_CLASS( CTraceFilterSkipTwoClassnames, CTraceFilterSkipClassname );
 
 	CTraceFilterSkipTwoClassnames( const IHandleEntity *passentity, const char *pchClassname, const char *pchClassname2, int collisionGroup );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 
 private:
 	const char *m_pchClassname2;
@@ -219,7 +219,7 @@ class CTraceFilterSimpleClassnameList : public CTraceFilterSimple
 {
 public:
 	CTraceFilterSimpleClassnameList( const IHandleEntity *passentity, int collisionGroup );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 
 	void	AddClassnameToIgnore( const char *pchClassname );
 private:
@@ -230,7 +230,7 @@ class CTraceFilterChain : public CTraceFilter
 {
 public:
 	CTraceFilterChain( ITraceFilter *pTraceFilter1, ITraceFilter *pTraceFilter2 );
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 
 private:
 	ITraceFilter	*m_pTraceFilter1;
@@ -629,7 +629,7 @@ private:
 
 class RealTimeCountdownTimer : public CountdownTimer
 {
-	virtual float Now( void ) const OVERRIDE
+	float Now( void ) const OVERRIDE
 	{
 		return Plat_FloatTime();
 	}

@@ -31,27 +31,27 @@ public:
 	CTFTextWindow( IViewPort *pViewPort );
 	virtual ~CTFTextWindow();
 
-	virtual void SetData(KeyValues *data);
-	virtual void Update();
-	virtual void Reset();
-	virtual void SetVisible(bool state);
-	virtual void ShowPanel( bool bShow );
-	virtual void OnKeyCodePressed( vgui::KeyCode code );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ShowFile( const char *filename );
-	virtual void ShowURL( const char *URL, bool bAllowUserToDisable = true );
-	virtual void ShowText( const char *text );
+	void SetData(KeyValues *data) override;
+	void Update() override;
+	void Reset() override;
+	void SetVisible(bool state) override;
+	void ShowPanel( bool bShow ) override;
+	void OnKeyCodePressed( vgui::KeyCode code ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ShowFile( const char *filename ) override;
+	void ShowURL( const char *URL, bool bAllowUserToDisable = true ) override;
+	void ShowText( const char *text ) override;
 	void ShowTitleLabel( bool show );
-	virtual void OnThink();
+	void OnThink() override;
 
-	virtual GameActionSet_t GetPreferredActionSet() { return GAME_ACTION_SET_IN_GAME_HUD; }
+	GameActionSet_t GetPreferredActionSet() override { return GAME_ACTION_SET_IN_GAME_HUD; }
 
 public:
-	virtual void PaintBackground();
+	void PaintBackground() override;
 
 protected:
 	// vgui overrides
-	virtual void OnCommand( const char *command );
+	void OnCommand( const char *command ) override;
 
 private:
 	CExRichText		*m_pTFTextMessage;

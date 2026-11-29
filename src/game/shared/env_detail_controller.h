@@ -22,7 +22,7 @@ public:
 	virtual ~CEnvDetailController();
 
 #ifndef CLIENT_DLL
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 #endif // !CLIENT_DLL
 
 	CNetworkVar( float, m_flFadeStartDist );

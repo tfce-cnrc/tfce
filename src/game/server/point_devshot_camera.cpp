@@ -29,13 +29,13 @@ class CPointDevShotCamera : public CBaseEntity
 public:
 	DECLARE_DATADESC();
 
-	void Spawn( void );
+	void Spawn( void ) override;
 	void DevShotThink_Setup( void );
 	void DevShotThink_TakeShot( void );
 	void DevShotThink_PostShot( void );
 
 	// Always transmit to clients so they know where to move the view to
-	virtual int UpdateTransmitState();
+	int UpdateTransmitState() override;
 
 private:
 	string_t	m_iszCameraName;
@@ -167,14 +167,14 @@ public:
 	{
 	}
 
-	virtual void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		m_bIssuedNextMapCommand = false;
 		g_iDevShotCameraCount = 0;
 		m_bParsedMapFile = false;
 	}
 
-	virtual void SafeRemoveIfDesired( void )
+	void SafeRemoveIfDesired( void ) override
 	{
 		// If we're not making devshots, remove this system immediately
 		if ( !CommandLine()->FindParm("-makedevshots") )
@@ -184,7 +184,7 @@ public:
 		}
 	}
 
-	virtual void FrameUpdatePostEntityThink( void )
+	void FrameUpdatePostEntityThink( void ) override
 	{
 		// Wait until we're all spawned in
 		if ( gpGlobals->curtime < 5 )

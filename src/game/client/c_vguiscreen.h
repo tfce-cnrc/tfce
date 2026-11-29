@@ -47,8 +47,8 @@ public:
 	CVGuiScreenPanel( vgui::Panel *parent, const char *panelName );
 	CVGuiScreenPanel( vgui::Panel *parent, const char *panelName, vgui::HScheme hScheme );
 	virtual bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData );
-	vgui::Panel *CreateControlByName(const char *controlName);
-	virtual void OnCommand( const char *command );
+	vgui::Panel *CreateControlByName(const char *controlName) override;
+	void OnCommand( const char *command ) override;
 
 protected:
 	C_BaseEntity *GetEntity() const { return m_hEntity.Get(); }
@@ -69,14 +69,14 @@ public:
 	C_VGuiScreen();
 	~C_VGuiScreen();
 
-	virtual void PreDataUpdate( DataUpdateType_t updateType );
-	virtual void OnDataChanged( DataUpdateType_t type );
-	virtual int DrawModel( int flags );
-	virtual bool ShouldDraw( void );
-	virtual void ClientThink( );
-	virtual void GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pOrigin, QAngle *pAngles );
+	void PreDataUpdate( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t type ) override;
+	int DrawModel( int flags ) override;
+	bool ShouldDraw( void ) override;
+	void ClientThink( ) override;
+	void GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pOrigin, QAngle *pAngles ) override;
 	virtual bool IsVisibleToPlayer( C_BasePlayer *pViewingPlayer );
-	virtual bool IsTransparent( void );
+	bool IsTransparent( void ) override;
 
 	const char *PanelName() const;
 
@@ -104,7 +104,7 @@ public:
 
 	bool IsAttachedToViewModel() const;
 
-	virtual RenderGroup_t GetRenderGroup();
+	RenderGroup_t GetRenderGroup() override;
 
 	bool AcceptsInput() const;
 	void SetAcceptsInput( bool acceptsinput );

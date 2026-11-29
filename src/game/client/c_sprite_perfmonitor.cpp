@@ -21,7 +21,7 @@ public:
 
 	C_ParticlePerformanceMonitor();
 	~C_ParticlePerformanceMonitor();
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 private:
 	bool m_bDisplayPerf;

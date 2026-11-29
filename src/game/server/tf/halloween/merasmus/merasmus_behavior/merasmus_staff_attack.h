@@ -12,10 +12,10 @@ class CMerasmusStaffAttack : public Action< CMerasmus >
 {
 public:
 	CMerasmusStaffAttack( CTFPlayer* pTarget );
-	virtual ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction );
-	virtual ActionResult< CMerasmus >	Update( CMerasmus *me, float interval );
+	ActionResult< CMerasmus >	OnStart( CMerasmus *me, Action< CMerasmus > *priorAction ) override;
+	ActionResult< CMerasmus >	Update( CMerasmus *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "Staff Attack"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Staff Attack"; }		// return name of this action
 
 private:
 	CountdownTimer m_staffSwingTimer;

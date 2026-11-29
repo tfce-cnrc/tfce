@@ -29,9 +29,9 @@ class CLoadoutItemOptionsPanel : public vgui::EditablePanel
 	DECLARE_CLASS_SIMPLE( CLoadoutItemOptionsPanel, vgui::EditablePanel );
 public:
 	CLoadoutItemOptionsPanel( Panel *parent, const char *pName );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
-	virtual void OnCommand( const char *command );
+	void OnCommand( const char *command ) override;
 
 	void SetItemSlot( loadout_positions_t eItemSlot, int iClassIndex );
 	loadout_positions_t GetItemSlot() const { return m_eItemSlot; }
@@ -75,19 +75,19 @@ public:
 	CClassLoadoutPanel( vgui::Panel *parent );
 	~CClassLoadoutPanel();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void PerformLayout( void );
-	virtual void FireGameEvent( IGameEvent *event );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void PerformLayout( void ) override;
+	void FireGameEvent( IGameEvent *event ) override;
 
-	virtual void AddNewItemPanel( int iPanelIndex ) OVERRIDE;
-	virtual void UpdateModelPanels( void );
-	virtual int	 GetNumItemPanels( void ) { return NUM_ITEM_PANELS_IN_LOADOUT; };
-	virtual void OnShowPanel( bool bVisible, bool bReturningFromArmory );
-	virtual void PostShowPanel( bool bVisible );
-	virtual void OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
-	virtual void OnNavigateTo( const char* panelName ) OVERRIDE;
-	virtual void OnNavigateFrom( const char* panelName ) OVERRIDE;
+	void AddNewItemPanel( int iPanelIndex ) OVERRIDE;
+	void UpdateModelPanels( void ) override;
+	int	 GetNumItemPanels( void ) override { return NUM_ITEM_PANELS_IN_LOADOUT; };
+	void OnShowPanel( bool bVisible, bool bReturningFromArmory ) override;
+	void PostShowPanel( bool bVisible ) override;
+	void OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
+	void OnNavigateTo( const char* panelName ) OVERRIDE;
+	void OnNavigateFrom( const char* panelName ) OVERRIDE;
 
 	void		 SetClass( int iClass );
 	void		 SetTeam( int iTeam );
@@ -99,8 +99,8 @@ public:
 	MESSAGE_FUNC_PARAMS( OnSelectionReturned, "SelectionReturned", data );
 	MESSAGE_FUNC( OnCancelSelection, "CancelSelection" );
 	MESSAGE_FUNC( OnClosing, "Closing" );
-	virtual void OnCommand( const char *command );
-	virtual void OnMessage( const KeyValues* pParams, vgui::VPANEL hFromPanel );
+	void OnCommand( const char *command ) override;
+	void OnMessage( const KeyValues* pParams, vgui::VPANEL hFromPanel ) override;
 
 	void		SetSelectionPanel( CEquipSlotItemSelectionPanel *pPanel ) { m_pSelectionPanel = pPanel; }
 	void		UpdatePassiveAttributes( void );
@@ -118,10 +118,10 @@ public:
 	void			SetLoadoutPage( classloadoutpage_t loadoutPage );
 
 protected:
-	virtual void	SetBorderForItem( CItemModelPanel *pItemPanel, bool bMouseOver );
+	void	SetBorderForItem( CItemModelPanel *pItemPanel, bool bMouseOver ) override;
 	void			AddAttribPassiveText( const class CEconAttributeDescription& AttrDesc, INOUT_Z_CAP(iNumPassiveChars) wchar_t *out_wszPassiveDesc, int iNumPassiveChars );
 	void			RespawnPlayer();
-	virtual void	ApplyKVsToItemPanels( void ) OVERRIDE;
+	void	ApplyKVsToItemPanels( void ) OVERRIDE;
 	void			ClearItemOptionsMenu( void );
 	void			SetOptionsButtonText( int nIndex, const char* pszText );
 	static bool		AnyOptionsAvailableForItem( const CEconItemView *pItem, int iClass );

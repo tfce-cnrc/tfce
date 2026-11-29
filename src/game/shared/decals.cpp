@@ -32,14 +32,14 @@ public:
 	{
 	}
 
-	virtual bool		Init();
-	virtual void		Shutdown();
-	virtual void		LevelInitPreEntity();
+	bool		Init() override;
+	void		Shutdown() override;
+	void		LevelInitPreEntity() override;
 
 	// Public interface
-	virtual int			GetDecalIndexForName( char const *decalname );
-	virtual const char *GetDecalNameForIndex( int nIndex );
-	virtual char const *TranslateDecalForGameMaterial( char const *decalName, unsigned char gamematerial );
+	int			GetDecalIndexForName( char const *decalname ) override;
+	const char *GetDecalNameForIndex( int nIndex ) override;
+	char const *TranslateDecalForGameMaterial( char const *decalName, unsigned char gamematerial ) override;
 
 private:
 	char const		*ImpactDecalForGameMaterial( int gamematerial );

@@ -14,10 +14,10 @@ public:
 	CEyeballBossEmote( int animationSequence, const char *soundName, Action< CEyeballBoss > *nextAction = NULL );
 	virtual ~CEyeballBossEmote() { }
 
-	virtual ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval );
+	ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "Emote"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Emote"; }		// return name of this action
 
 private:
 	int m_animationSequence;

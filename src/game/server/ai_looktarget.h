@@ -20,7 +20,7 @@ public:
 	CAI_LookTarget() { m_flTimeNextAvailable = -1; }
 
 	// Debugging
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	// Accessors & Availability
 	bool IsEligible( CBaseEntity *pLooker );

@@ -22,10 +22,10 @@ class CLampHaloProxy : public CEntityMaterialProxy
 public:
 						CLampHaloProxy( void );
 	virtual				~CLampHaloProxy( void );
-	virtual bool		Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void		OnBind( C_BaseEntity *pC_BaseEntity );
+	bool		Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void		OnBind( C_BaseEntity *pC_BaseEntity ) override;
 
-	virtual IMaterial *	GetMaterial();
+	IMaterial *	GetMaterial() override;
 
 private:
 	IMaterialVar		*m_pFadeValue;

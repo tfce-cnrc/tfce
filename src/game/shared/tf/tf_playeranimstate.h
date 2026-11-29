@@ -35,32 +35,32 @@ public:
 	void InitTF( CTFPlayer *pPlayer );
 	CTFPlayer *GetTFPlayer( void )							{ return m_pTFPlayer; }
 
-	virtual void ClearAnimationState();
-	virtual Activity TranslateActivity( Activity actDesired );
+	void ClearAnimationState() override;
+	Activity TranslateActivity( Activity actDesired ) override;
 	Activity ActivityOverride( Activity baseAct, bool *pRequired );
-	virtual void Update( float eyeYaw, float eyePitch );
+	void Update( float eyeYaw, float eyePitch ) override;
 
-	void	DoAnimationEvent( PlayerAnimEvent_t event, int nData = 0 );
+	void	DoAnimationEvent( PlayerAnimEvent_t event, int nData = 0 ) override;
 	virtual void CheckStunAnimation();
-	virtual Activity CalcMainActivity();
-	virtual void ComputePoseParam_AimYaw( CStudioHdr *pStudioHdr );
+	Activity CalcMainActivity() override;
+	void ComputePoseParam_AimYaw( CStudioHdr *pStudioHdr ) override;
 
 
-	virtual float GetCurrentMaxGroundSpeed();
-	virtual float GetGesturePlaybackRate( void );
+	float GetCurrentMaxGroundSpeed() override;
+	float GetGesturePlaybackRate( void ) override;
 
-	bool	HandleMoving( Activity &idealActivity );
-	bool	HandleJumping( Activity &idealActivity );
-	bool	HandleDucking( Activity &idealActivity );
-	bool	HandleSwimming( Activity &idealActivity );
+	bool	HandleMoving( Activity &idealActivity ) override;
+	bool	HandleJumping( Activity &idealActivity ) override;
+	bool	HandleDucking( Activity &idealActivity ) override;
+	bool	HandleSwimming( Activity &idealActivity ) override;
 
-	virtual bool ShouldUpdateAnimState();
+	bool ShouldUpdateAnimState() override;
 
-	virtual void GetOuterAbsVelocity( Vector& vel );
+	void GetOuterAbsVelocity( Vector& vel ) override;
 
 	bool	IsItemTestingBot( void );
 
-	virtual void RestartGesture( int iGestureSlot, Activity iGestureActivity, bool bAutoKill = true );
+	void RestartGesture( int iGestureSlot, Activity iGestureActivity, bool bAutoKill = true ) override;
 
 	void	SetRenderangles( const QAngle& angles ) { m_angRender = angles; }
 

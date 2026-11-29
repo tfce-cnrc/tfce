@@ -420,17 +420,17 @@ void CZombie::AddHat( const char *pszModel )
 class CZombieBehavior : public Action< CZombie >
 {
 public:
-	virtual Action< CZombie > *InitialContainedAction( CZombie *me )	
+	Action< CZombie > *InitialContainedAction( CZombie *me ) override	
 	{
 		return new CZombieSpawn;
 	}
 
-	virtual ActionResult< CZombie >	OnStart( CZombie *me, Action< CZombie > *priorAction )
+	ActionResult< CZombie >	OnStart( CZombie *me, Action< CZombie > *priorAction ) override
 	{
 		return Continue();
 	}
 
-	virtual ActionResult< CZombie >	Update( CZombie *me, float interval )
+	ActionResult< CZombie >	Update( CZombie *me, float interval ) override
 	{
 		bool bDead = !me->IsAlive();
 		if ( !bDead && me->ShouldSuicide() )
@@ -453,7 +453,7 @@ public:
 		return Continue();
 	}
 
-	virtual EventDesiredResult< CZombie > OnKilled( CZombie *me, const CTakeDamageInfo &info )
+	EventDesiredResult< CZombie > OnKilled( CZombie *me, const CTakeDamageInfo &info ) override
 	{
 		// bonemerged models don't ragdoll
 		//UTIL_Remove( me->m_zombieParts );
@@ -482,7 +482,7 @@ public:
 		return TryDone();
 	}
 
-	virtual const char *GetName( void ) const	{ return "ZombieBehavior"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "ZombieBehavior"; }		// return name of this action
 
 private:
 

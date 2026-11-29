@@ -53,7 +53,7 @@ public:
 	}
 
 	//Roll
-	virtual	float UpdateRoll( SimpleParticle *pParticle, float timeDelta )
+	float UpdateRoll( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		pParticle->m_flRoll += pParticle->m_flRollDelta * timeDelta;
 		
@@ -69,7 +69,7 @@ public:
 	}
 
 	//Velocity
-	virtual void UpdateVelocity( SimpleParticle *pParticle, float timeDelta )
+	void UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		Vector	saveVelocity = pParticle->m_vecVelocity;
 
@@ -97,7 +97,7 @@ public:
 	}
 
 	//Alpha
-	virtual float UpdateAlpha( const SimpleParticle *pParticle )
+	float UpdateAlpha( const SimpleParticle *pParticle ) override
 	{
 		float	tLifetime = pParticle->m_flLifetime / pParticle->m_flDieTime;
 		float	ramp = 1.0f - tLifetime;
@@ -106,7 +106,7 @@ public:
 	}
 
 	//Color
-	virtual Vector UpdateColor( const SimpleParticle *pParticle )
+	Vector UpdateColor( const SimpleParticle *pParticle ) override
 	{
 		Vector	color;
 
@@ -805,7 +805,7 @@ public:
 	}
 
 	//Roll
-	virtual	float UpdateRoll( SimpleParticle *pParticle, float timeDelta )
+	float UpdateRoll( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		pParticle->m_flRoll += pParticle->m_flRollDelta * timeDelta;
 		
@@ -821,7 +821,7 @@ public:
 	}
 
 	//Velocity
-	virtual void UpdateVelocity( SimpleParticle *pParticle, float timeDelta )
+	void UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		Vector	saveVelocity = pParticle->m_vecVelocity;
 
@@ -849,7 +849,7 @@ public:
 	}
 
 	//Alpha
-	virtual float UpdateAlpha( const SimpleParticle *pParticle )
+	float UpdateAlpha( const SimpleParticle *pParticle ) override
 	{
 		float	tLifetime = pParticle->m_flLifetime / pParticle->m_flDieTime;
 		float	ramp = 1.0f - tLifetime;

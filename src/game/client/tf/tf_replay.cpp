@@ -385,7 +385,7 @@ void CTFReplay::DumpGameSpecificData() const
 class CTFReplayFactory : public IReplayFactory
 {
 public:
-	virtual CReplay *Create()
+	CReplay *Create() override
 	{
 		 return new CTFReplay();
 	}

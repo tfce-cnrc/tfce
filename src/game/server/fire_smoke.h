@@ -57,8 +57,8 @@ public:
 	CFireSmoke( void );
 	virtual	~CFireSmoke( void );
 
-	void	Spawn();
-	void	Precache();
+	void	Spawn() override;
+	void	Precache() override;
 	void	EnableSmoke( int state = true );
 	void	EnableGlow( int state = true );
 	void	EnableVisibleFromAbove( int state = true );

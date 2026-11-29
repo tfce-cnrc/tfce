@@ -36,34 +36,34 @@ public:
 // IClientUnknown implementation.
 public:
 
-	virtual void SetRefEHandle( const CBaseHandle &handle )	{ Assert( false ); }
-	virtual const CBaseHandle& GetRefEHandle() const		{ return *((CBaseHandle*)0); }
+	void SetRefEHandle( const CBaseHandle &handle ) override	{ Assert( false ); }
+	const CBaseHandle& GetRefEHandle() const override		{ return *((CBaseHandle*)0); }
 
-	virtual IClientUnknown*		GetIClientUnknown()		{ return this; }
-	virtual ICollideable*		GetCollideable()		{ return 0; }
-	virtual IClientNetworkable*	GetClientNetworkable()	{ return this; }
-	virtual IClientRenderable*	GetClientRenderable()	{ return 0; }
-	virtual IClientEntity*		GetIClientEntity()		{ return 0; }
-	virtual C_BaseEntity*		GetBaseEntity()			{ return 0; }
-	virtual IClientThinkable*	GetClientThinkable()	{ return 0; }
+	IClientUnknown*		GetIClientUnknown() override		{ return this; }
+	ICollideable*		GetCollideable() override		{ return 0; }
+	IClientNetworkable*	GetClientNetworkable() override	{ return this; }
+	IClientRenderable*	GetClientRenderable() override	{ return 0; }
+	IClientEntity*		GetIClientEntity() override		{ return 0; }
+	C_BaseEntity*		GetBaseEntity() override			{ return 0; }
+	IClientThinkable*	GetClientThinkable() override	{ return 0; }
 
 
 // IClientNetworkable overrides.
 public:
 
-	virtual void					Release();	
-	virtual void					NotifyShouldTransmit( ShouldTransmitState_t state );
-	virtual void					PreDataUpdate( DataUpdateType_t updateType );
-	virtual void					PostDataUpdate( DataUpdateType_t updateType );
-	virtual void					OnDataUnchangedInPVS( void ) { }
-	virtual void					OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void					OnDataChanged( DataUpdateType_t updateType );
+	void					Release() override;	
+	void					NotifyShouldTransmit( ShouldTransmitState_t state ) override;
+	void					PreDataUpdate( DataUpdateType_t updateType ) override;
+	void					PostDataUpdate( DataUpdateType_t updateType ) override;
+	void					OnDataUnchangedInPVS( void ) override { }
+	void					OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void					OnDataChanged( DataUpdateType_t updateType ) override;
 	virtual void					SetDormant( bool bDormant );
-	virtual bool					IsDormant( void );
-	virtual int						entindex( void ) const;
-	virtual void					ReceiveMessage( int classID, bf_read &msg );
-	virtual void*					GetDataTableBasePtr();
-	virtual void					SetDestroyedOnRecreateEntities( void );
+	bool					IsDormant( void ) override;
+	int						entindex( void ) const override;
+	void					ReceiveMessage( int classID, bf_read &msg ) override;
+	void*					GetDataTableBasePtr() override;
+	void					SetDestroyedOnRecreateEntities( void ) override;
 
 public:
 

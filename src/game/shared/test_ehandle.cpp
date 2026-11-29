@@ -32,13 +32,13 @@
 			m_bSendHandle = false;
 		}
 		
-		virtual int UpdateTransmitState()
+		int UpdateTransmitState() override
 		{
 			// ALWAYS transmit to all clients.
 			return SetTransmitState( FL_EDICT_ALWAYS );
 		}
 
-		virtual void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways )
+		void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override
 		{
 			if ( pInfo->m_pTransmitEdict->Get( entindex() ) )
 				return;
@@ -105,7 +105,7 @@
 		{
 		}
 
-		virtual void OnDataChanged( DataUpdateType_t type )
+		void OnDataChanged( DataUpdateType_t type ) override
 		{
 			Msg( "m_bSendHandle: %d, m_Handle.Get: 0x%p\n", m_bSendHandle, m_Handle.Get() );
 		}

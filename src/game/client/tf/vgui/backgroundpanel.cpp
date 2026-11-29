@@ -273,7 +273,7 @@ public:
 	{
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme )
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override
 	{
 		Label::ApplySchemeSettings( pScheme );
 		SetFont( pScheme->GetFont( "MenuTitle", IsProportional() ) );

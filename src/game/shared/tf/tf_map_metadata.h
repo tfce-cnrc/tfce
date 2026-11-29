@@ -95,10 +95,10 @@ public:
 	CTFMapMetadataSystem();
 	virtual ~CTFMapMetadataSystem();
 
-	virtual bool Init() OVERRIDE;
-	virtual void Shutdown() OVERRIDE;
-	virtual void LevelInitPreEntity() OVERRIDE;
-	virtual void LevelShutdownPostEntity() OVERRIDE;
+	bool Init() OVERRIDE;
+	void Shutdown() OVERRIDE;
+	void LevelInitPreEntity() OVERRIDE;
+	void LevelShutdownPostEntity() OVERRIDE;
 
 	// Accepts bare, workshop and maps/ prefixed names. NULL if nothing describes the map
 	const CTFMapMetadata *Find( const char *pszMapName ) const;

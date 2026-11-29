@@ -29,11 +29,11 @@ class CHudVguiScreenCursor : public CHudElement, public vgui::Panel
 public:
 	CHudVguiScreenCursor( const char *pElementName );
 
-	virtual bool	ShouldDraw();
+	bool	ShouldDraw() override;
 
 protected:
-	virtual void	ApplySchemeSettings( vgui::IScheme *scheme );
-	virtual void	Paint();
+	void	ApplySchemeSettings( vgui::IScheme *scheme ) override;
+	void	Paint() override;
 
 private:
 	// Cursor sprite and color

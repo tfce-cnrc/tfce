@@ -33,7 +33,7 @@ public:
 		SetSize(20, 13);
 	}
 
-	virtual void Paint()
+	void Paint() override
 	{
 		DrawSetTextFont(GetFont());
 		

@@ -778,7 +778,7 @@ public:
 		: ScrollBar( parent, name, bVertical )
 	{}
 	
-	virtual void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE
+	void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE
 	{
 		// Deliberately skip ScrollBar
 		Panel::ApplySchemeSettings( pScheme );
@@ -1712,14 +1712,14 @@ public:
 		GetMMDashboardParentManager()->RemovePanel( this );
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
 		
 	}
 
-	virtual void PerformLayout() OVERRIDE
+	void PerformLayout() OVERRIDE
 	{
 		BaseClass::PerformLayout();
 
@@ -1798,7 +1798,7 @@ public:
 		, m_mapColors( DefLessFunc( int ) )
 	{}
 
-	virtual void ApplySettings( KeyValues *inResourceData )
+	void ApplySettings( KeyValues *inResourceData ) override
 	{
 		BaseClass::ApplySettings( inResourceData );
 		vgui::IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
@@ -1841,7 +1841,7 @@ public:
 		}
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 

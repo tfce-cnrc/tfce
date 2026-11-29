@@ -65,30 +65,30 @@ public:
 	~CHudMainMenuOverride( void );
 
 	void		 AttachToGameUI( void );
-	virtual const char *GetName( void ){ return PANEL_MAINMENUOVERRIDE; }
-	virtual void SetData( KeyValues *data ){}
-	virtual void Reset(){ Update(); SetVisible( true ); }
-	virtual void Update() { return; }
-	virtual bool NeedsUpdate( void ){ return false; }
-	virtual bool HasInputElements( void ){ return true; }
-	virtual void ShowPanel( bool bShow ) { SetVisible( true ); }	// Refuses to hide
+	const char *GetName( void ) override{ return PANEL_MAINMENUOVERRIDE; }
+	void SetData( KeyValues *data ) override{}
+	void Reset() override{ Update(); SetVisible( true ); }
+	void Update() override { return; }
+	bool NeedsUpdate( void ) override{ return false; }
+	bool HasInputElements( void ) override{ return true; }
+	void ShowPanel( bool bShow ) override { SetVisible( true ); }	// Refuses to hide
 
 	// both vgui::Frame and IViewPortPanel define these, so explicitly define them here as passthroughs to vgui
-	vgui::VPANEL GetVPanel( void ){ return BaseClass::GetVPanel(); }
-	virtual bool IsVisible();
-	virtual void SetParent( vgui::VPANEL parent ){ BaseClass::SetParent( parent ); }
+	vgui::VPANEL GetVPanel( void ) override{ return BaseClass::GetVPanel(); }
+	bool IsVisible() override;
+	void SetParent( vgui::VPANEL parent ) override{ BaseClass::SetParent( parent ); }
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( IScheme *scheme );
-	virtual void PerformLayout( void );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( IScheme *scheme ) override;
+	void PerformLayout( void ) override;
 
-	void OnCommand( const char *command );
+	void OnCommand( const char *command ) override;
 
-	void OnKeyCodePressed( KeyCode code );
+	void OnKeyCodePressed( KeyCode code ) override;
 
 	void		 LoadMenuEntries( void );
 	void		 RemoveAllMenuEntries( void );
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void		 LoadCharacterImageFile( void );
 
@@ -111,9 +111,9 @@ public:
 
 	void		CheckUnclaimedItems();
 
-	void		OnTick();
+	void		OnTick() override;
 
-	virtual GameActionSet_t GetPreferredActionSet() { return GAME_ACTION_SET_NONE; } // Seems like this should be GAME_ACTION_SET_MENU, but it's not because it's apparently visible *all* *the* *time*
+	GameActionSet_t GetPreferredActionSet() override { return GAME_ACTION_SET_NONE; } // Seems like this should be GAME_ACTION_SET_MENU, but it's not because it's apparently visible *all* *the* *time*
 
 #ifdef _DEBUG
 	void		Refresh();
@@ -123,7 +123,7 @@ public:
 
 
 protected:
-	virtual void PaintTraverse( bool Repaint, bool allowForce = true ) OVERRIDE;
+	void PaintTraverse( bool Repaint, bool allowForce = true ) OVERRIDE;
 
 private:
 

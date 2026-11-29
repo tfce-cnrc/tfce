@@ -25,9 +25,9 @@ public:
 
 	CPowerupVolume();
 
-	void	Spawn( void );
-	void	Precache( void );
-	void	Touch( CBaseEntity *pOther );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Touch( CBaseEntity *pOther ) override;
 
  	bool	IsDisabled( void );
  	void	SetDisabled( bool bDisabled );

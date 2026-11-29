@@ -11,15 +11,15 @@
 class CEyeballBossIdle : public Action< CEyeballBoss >
 {
 public:
-	virtual ActionResult< CEyeballBoss > OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss > Update( CEyeballBoss *me, float interval );
+	ActionResult< CEyeballBoss > OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss > Update( CEyeballBoss *me, float interval ) override;
 
-	virtual ActionResult< CEyeballBoss > OnResume( CEyeballBoss *me, Action< CEyeballBoss > *interruptingAction );
+	ActionResult< CEyeballBoss > OnResume( CEyeballBoss *me, Action< CEyeballBoss > *interruptingAction ) override;
 
-	virtual EventDesiredResult< CEyeballBoss > OnInjured( CEyeballBoss *me, const CTakeDamageInfo &info );
-	virtual EventDesiredResult< CEyeballBoss > OnOtherKilled( CEyeballBoss *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info );
+	EventDesiredResult< CEyeballBoss > OnInjured( CEyeballBoss *me, const CTakeDamageInfo &info ) override;
+	EventDesiredResult< CEyeballBoss > OnOtherKilled( CEyeballBoss *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info ) override;
 
-	virtual const char *GetName( void ) const	{ return "Idle"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Idle"; }		// return name of this action
 
 private:
 	CountdownTimer m_lookAroundTimer;

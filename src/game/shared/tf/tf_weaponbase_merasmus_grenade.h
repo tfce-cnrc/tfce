@@ -29,14 +29,14 @@ public:
 	DECLARE_CLASS( CTFWeaponBaseMerasmusGrenade, CBaseGrenade );
 	DECLARE_NETWORKCLASS();
 
-	virtual int GetDamageCustom();
-	virtual int GetCustomParticleIndex();
+	int GetDamageCustom() override;
+	int GetCustomParticleIndex() override;
 
 	// Client specific.
 #ifdef CLIENT_DLL
 
 public:
-	virtual int	DrawModel( int flags );
+	int	DrawModel( int flags ) override;
 
 #endif
 

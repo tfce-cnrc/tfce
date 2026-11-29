@@ -72,7 +72,7 @@ class CExplosionOverlay : public CWarpOverlay
 {
 public:
 	
-	virtual bool Update( void );
+	bool Update( void ) override;
 
 public:
 
@@ -90,13 +90,13 @@ class C_WaterExplosionEffect : public C_BaseExplosionEffect
 public:
 	static	C_WaterExplosionEffect &Instance( void )	{	return m_waterinstance;	}
 
-	virtual void	Create( const Vector &position, float force, float scale, int flags );
+	void	Create( const Vector &position, float force, float scale, int flags ) override;
 
 protected:
-	virtual void	CreateCore( void );
-	virtual void	CreateDebris( void );
-	virtual void	CreateMisc( void );
-	virtual void	PlaySound( void );
+	void	CreateCore( void ) override;
+	void	CreateDebris( void ) override;
+	void	CreateMisc( void ) override;
+	void	PlaySound( void ) override;
 
 private:
 	Vector	m_vecWaterSurface;
@@ -120,11 +120,11 @@ public:
 	static	C_MegaBombExplosionEffect &Instance( void )	{	return m_megainstance;	}
 
 protected:
-	virtual void	CreateCore( void );
+	void	CreateCore( void ) override;
 
-	virtual void	CreateDebris( void ) { };
-	virtual void	CreateMisc( void ) { };
-	virtual void	PlaySound( void ) { };
+	void	CreateDebris( void ) override { };
+	void	CreateMisc( void ) override { };
+	void	PlaySound( void ) override { };
 
 private:
 	static C_MegaBombExplosionEffect	m_megainstance;

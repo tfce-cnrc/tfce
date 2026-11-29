@@ -37,20 +37,20 @@ public:
 
 	CTFProjectile_EnergyRing();
 
-	virtual const char* GetProjectileModelName( void );
-	virtual float GetGravity( void );
+	const char* GetProjectileModelName( void ) override;
+	float GetGravity( void ) override;
 
 	// Creation.
 	static CTFProjectile_EnergyRing *Create( CTFWeaponBaseGun *pLauncher, const Vector& vecOrigin, const QAngle& vecAngles, float fSpeed, float fGravity, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL, Vector vColor1=vec3_origin, Vector vColor2=vec3_origin, bool bCritical=false );	
-	virtual void	Spawn();
-	virtual void	Precache();
-	virtual int		GetWeaponID( void ) const			{ return ShouldPenetrate() ? TF_WEAPON_RAYGUN : TF_WEAPON_DRG_POMSON; }
+	void	Spawn() override;
+	void	Precache() override;
+	int		GetWeaponID( void ) const override			{ return ShouldPenetrate() ? TF_WEAPON_RAYGUN : TF_WEAPON_DRG_POMSON; }
 
 #ifdef GAME_DLL
-	virtual void	ProjectileTouch( CBaseEntity *pOther ) OVERRIDE;
-	virtual void	ResolveFlyCollisionCustom( trace_t &trace, Vector &vecVelocity ) OVERRIDE;
+	void	ProjectileTouch( CBaseEntity *pOther ) OVERRIDE;
+	void	ResolveFlyCollisionCustom( trace_t &trace, Vector &vecVelocity ) OVERRIDE;
 #else
-	virtual void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void	OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 #endif
 
 	virtual bool	CanHeadshot() { return false; }
@@ -60,7 +60,7 @@ public:
 	virtual float	GetDamage();
 	virtual int		GetDamageCustom() { return TF_DMG_CUSTOM_PLASMA; }
 
-	virtual bool	IsDeflectable() { return false; }
+	bool	IsDeflectable() override { return false; }
 
 	void			SetColor( int idx, Vector vColor ) { if ( idx==1 ) m_vColor1=vColor; else m_vColor2=vColor; }
 

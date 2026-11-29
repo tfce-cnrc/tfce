@@ -92,7 +92,7 @@ void CTFPowerupBottle::Reset( void )
 		}
 
 	private:
-		virtual bool OnIterateAttributeValueUntyped( const CEconItemAttributeDefinition *pAttrDef )
+		bool OnIterateAttributeValueUntyped( const CEconItemAttributeDefinition *pAttrDef ) override
 		{
 			if ( ::FindAttribute( m_pAttrList, pAttrDef ) )
 			{
@@ -395,7 +395,7 @@ bool CTFPowerupBottle::Use()
 			}
 
 		private:
-			virtual bool OnIterateAttributeValueUntyped( const CEconItemAttributeDefinition *pAttrDef )
+			bool OnIterateAttributeValueUntyped( const CEconItemAttributeDefinition *pAttrDef ) override
 			{
 				if ( ::FindAttribute( m_pAttrList, pAttrDef ) )
 				{

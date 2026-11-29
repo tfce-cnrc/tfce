@@ -66,13 +66,13 @@ public:
 	virtual void	SetItemOfInterest(int itemID);
 	virtual int		GetItemOfInterest();
 
-	virtual void	OnMousePressed(vgui::MouseCode code);
-	virtual void	OnMouseDoublePressed(vgui::MouseCode code);
+	void	OnMousePressed(vgui::MouseCode code) override;
+	void	OnMouseDoublePressed(vgui::MouseCode code) override;
 	
 	KEYBINDING_FUNC( clearbinding, KEY_DELETE, 0, OnClearBinding, 0, 0 );
 
 private:
-	void ApplySchemeSettings(vgui::IScheme *pScheme );
+	void ApplySchemeSettings(vgui::IScheme *pScheme ) override;
 
 	// Are we showing the prompt?
 	bool			m_bCaptureMode;
@@ -97,7 +97,7 @@ public:
 	{
 	}
 
-	virtual void Paint()
+	void Paint() override
 	{
 		int wide, tall;
 		GetSize(wide, tall);
@@ -110,7 +110,7 @@ public:
 		vgui::surface()->DrawOutlinedRect( 0, 0, wide, tall );
 	}
 
-	virtual void OnKeyCodeTyped(KeyCode code)
+	void OnKeyCodeTyped(KeyCode code) override
 	{
 		// forward up
 		if (GetParent())
@@ -119,13 +119,13 @@ public:
 		}
 	}
 
-	virtual void ApplySchemeSettings(IScheme *pScheme)
+	void ApplySchemeSettings(IScheme *pScheme) override
 	{
 		Panel::ApplySchemeSettings(pScheme);
 		SetBorder(pScheme->GetBorder("DepressedButtonBorder"));
 	}
 
-	void OnMousePressed(vgui::MouseCode code)
+	void OnMousePressed(vgui::MouseCode code) override
 	{
 		// forward up mouse pressed messages to be handled by the key options
 		if (GetParent())

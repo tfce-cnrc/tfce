@@ -27,7 +27,7 @@ class CNullEntity : public CBaseEntity
 public:
 	DECLARE_CLASS( CNullEntity, CBaseEntity );
 
-	void Spawn( void );
+	void Spawn( void ) override;
 };
 
 
@@ -43,7 +43,7 @@ class CBaseDMStart : public CPointEntity
 public:
 	DECLARE_CLASS( CBaseDMStart, CPointEntity );
 
-	bool IsTriggered( CBaseEntity *pEntity );
+	bool IsTriggered( CBaseEntity *pEntity ) override;
 
 	DECLARE_DATADESC();
 

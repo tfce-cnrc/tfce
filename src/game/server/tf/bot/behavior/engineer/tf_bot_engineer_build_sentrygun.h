@@ -15,12 +15,12 @@ public:
 	CTFBotEngineerBuildSentryGun( void );
 	CTFBotEngineerBuildSentryGun( CTFBotHintSentrygun *sentryBuildHint );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
-	virtual const char *GetName( void ) const	{ return "EngineerBuildSentryGun"; };
+	const char *GetName( void ) const override	{ return "EngineerBuildSentryGun"; };
 
 private:
 	CountdownTimer m_searchTimer;

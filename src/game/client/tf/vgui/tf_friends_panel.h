@@ -31,9 +31,9 @@ public:
 	CSteamFriendPanel( Panel *parent, const char *panelName );
 	void SetSteamID( const CSteamID& steamID );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void PerformLayout() OVERRIDE;
-	virtual void OnCommand( const char *command ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void PerformLayout() OVERRIDE;
+	void OnCommand( const char *command ) OVERRIDE;
 
 	const CSteamID& GetFriendSteamID() const { return m_steamID; }
 
@@ -57,9 +57,9 @@ public:
 	CSteamFriendsListPanel( Panel *parent, const char *panelName );
 	virtual ~CSteamFriendsListPanel();
 
-	virtual void PerformLayout() OVERRIDE;
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void OnThink();
+	void PerformLayout() OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void OnThink() override;
 private:
 
 	CCallback<CSteamFriendsListPanel, PersonaStateChange_t, false> m_sPersonaStateChangedCallback;

@@ -407,7 +407,7 @@ public:
 		m_bufText.Put( buf.Base(), buf.TellPut() );
 	}
 
-	virtual bool InitializeSchema( CEconItemSchema *pItemSchema ) OVERRIDE
+	bool InitializeSchema( CEconItemSchema *pItemSchema ) OVERRIDE
 	{
 		if ( !m_bFromServer )
 			return InitializeSchemaInternal( pItemSchema, m_bufText, false, m_unExpectedVersion );

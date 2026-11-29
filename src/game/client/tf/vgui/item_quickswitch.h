@@ -24,12 +24,12 @@ public:
 
 	void		 OpenQS( void );
 	void		 CloseQS( void );
-	bool		 ShouldDraw( void ) { return IsVisible(); }
+	bool		 ShouldDraw( void ) override { return IsVisible(); }
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void PerformLayout( void );
-	virtual void OnTick( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void PerformLayout( void ) override;
+	void OnTick( void ) override;
 
 	void		 UpdateEquippedItem( void );
 	bool		 CalculateClassAndSlot();
@@ -38,7 +38,7 @@ public:
 
 	bool		 IsValid( void );
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	int	HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 

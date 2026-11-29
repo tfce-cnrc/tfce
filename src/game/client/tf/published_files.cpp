@@ -379,14 +379,14 @@ class CTFFilePublishDialog : public CFilePublishDialog
 public:
 	CTFFilePublishDialog( Panel *parent, const char *name, PublishedFileDetails_t *pDetails ) : CFilePublishDialog( parent, name, pDetails ), m_bImported(false) {}
 
-	virtual ErrorCode_t ValidateFile( const char *lpszFilename ) OVERRIDE
+	ErrorCode_t ValidateFile( const char *lpszFilename ) OVERRIDE
 	{
 		if( !g_pFullFileSystem->FileExists( lpszFilename ) )
 			return kFailedFileNotFound;
 
 		return kNoError;
 	}
-	virtual void OnFilePrepared( ErrorCode_t eResult ) OVERRIDE
+	void OnFilePrepared( ErrorCode_t eResult ) OVERRIDE
 	{
 		if ( eResult == kNoError )
 		{
@@ -408,11 +408,11 @@ public:
 
 		BaseClass::OnFilePrepared( eResult );
 	}
-	virtual AppId_t	GetTargetAppID( void ) { return engine->GetAppID(); }
-	virtual unsigned int DesiredPreviewHeight( void ) { return TF2_PREVIEW_IMAGE_HEIGHT; }
-	virtual unsigned int DesiredPreviewWidth( void ) { return TF2_PREVIEW_IMAGE_WIDTH; }
-	virtual bool BForceSquarePreviewImage( void ) { return true; }
-	virtual EWorkshopFileType WorkshipFileTypeForFile( const char *pszFileName ) {
+	AppId_t	GetTargetAppID( void ) override { return engine->GetAppID(); }
+	unsigned int DesiredPreviewHeight( void ) override { return TF2_PREVIEW_IMAGE_HEIGHT; }
+	unsigned int DesiredPreviewWidth( void ) override { return TF2_PREVIEW_IMAGE_WIDTH; }
+	bool BForceSquarePreviewImage( void ) override { return true; }
+	EWorkshopFileType WorkshipFileTypeForFile( const char *pszFileName ) override {
 		const char *pExt = V_GetFileExtension( pszFileName );
 		if ( pExt && V_strcmp( pExt, "bsp" ) == 0 )
 		{
@@ -422,9 +422,9 @@ public:
 		AssertMsg( pExt && V_strcmp( pExt, "zip" ) == 0, "Unrecognized file type, defaulting to microtransaction\n" );
 		return k_EWorkshopFileTypeMicrotransaction;
 	}
-	virtual const char *GetPreviewFileTypes( void )	{ return "*.tga,*.jpg,*.png"; }
-	virtual const char *GetPreviewFileTypeDescriptions( void ) { return "#TF_SteamWorkshop_Images"; }
-	virtual const char *GetFileTypes( eFilterType_t eType = IMPORT_FILTER_NONE ) OVERRIDE
+	const char *GetPreviewFileTypes( void ) override	{ return "*.tga,*.jpg,*.png"; }
+	const char *GetPreviewFileTypeDescriptions( void ) override { return "#TF_SteamWorkshop_Images"; }
+	const char *GetFileTypes( eFilterType_t eType = IMPORT_FILTER_NONE ) OVERRIDE
 	{
 		if ( eType == IMPORT_FILTER_MAP )
 		{
@@ -432,7 +432,7 @@ public:
 		}
 		return "*.zip";
 	}
-	virtual const char *GetFileTypeDescriptions( eFilterType_t eType = IMPORT_FILTER_NONE ) OVERRIDE
+	const char *GetFileTypeDescriptions( eFilterType_t eType = IMPORT_FILTER_NONE ) OVERRIDE
 	{
 		if ( eType == IMPORT_FILTER_MAP )
 		{
@@ -440,9 +440,9 @@ public:
 		}
 		return "#TF_SteamWorkshop_AcceptableFiles"; 
 	}
-	virtual const char *GetResFile() const { return "Resource/UI/PublishFileDialog.res"; }
+	const char *GetResFile() const override { return "Resource/UI/PublishFileDialog.res"; }
 
-	virtual void SetFile( const char *lpszFilename, bool bImported )
+	void SetFile( const char *lpszFilename, bool bImported ) override
 	{
 		BaseClass::SetFile( lpszFilename, bImported );
 		SetTagsVisible( true, WorkshipFileTypeForFile( lpszFilename ) );
@@ -551,7 +551,7 @@ public:
 		}
 	}
 
-	virtual void PopulateTags( SteamParamStringArray_t &strArray )
+	void PopulateTags( SteamParamStringArray_t &strArray ) override
 	{
 		m_vecTags.RemoveAll();
 
@@ -595,7 +595,7 @@ public:
 		strArray.m_nNumStrings = m_vecTags.Count();
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -616,7 +616,7 @@ public:
 		return true;
 	}
 
-	virtual void ErrorMessage( ErrorCode_t errorCode, KeyValues *pkvTokens )
+	void ErrorMessage( ErrorCode_t errorCode, KeyValues *pkvTokens ) override
 	{
 		switch ( errorCode )
 		{
@@ -669,7 +669,7 @@ public:
 		}
 	}
 
-	void ApplySchemeSettings( vgui::IScheme *pScheme )
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
@@ -699,7 +699,7 @@ public:
 
 protected:
 
-	virtual void PopulateEditFields( void )
+	void PopulateEditFields( void ) override
 	{
 		BaseClass::PopulateEditFields();
 		
@@ -752,7 +752,7 @@ protected:
 			pImportButton->SetVisible( false );
 	}
 
-	const char* GetStatusString( StatusCode_t statusCode )
+	const char* GetStatusString( StatusCode_t statusCode ) override
 	{
 		switch ( statusCode )
 		{
@@ -766,17 +766,17 @@ protected:
 		return "";
 	}
 
-	void ShowStatusWindow( StatusCode_t statusCode )
+	void ShowStatusWindow( StatusCode_t statusCode ) override
 	{
 		ShowWaitingDialog( new CGenericWaitingDialog( this ), GetStatusString( statusCode ), true, false, 0.0f );
 	}
 
-	void HideStatusWindow( void )
+	void HideStatusWindow( void ) override
 	{
 		CloseWaitingDialog();
 	}
 
-	virtual void OnCommand( const char *command )
+	void OnCommand( const char *command ) override
 	{	
 		if ( V_stricmp( command, "MainFileCosmetics" ) == 0 )
 		{
@@ -886,18 +886,18 @@ public:
 		UpdateBorder();
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme )
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 		LoadControlSettings( "Resource/UI/SteamWorkshopItem.res" );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 	}
 
-	virtual void OnTick()
+	void OnTick() override
 	{
 		BaseClass::OnTick();
 
@@ -923,17 +923,17 @@ public:
 		}
 	}
 
-	virtual void OnCursorEntered()
+	void OnCursorEntered() override
 	{
 		m_pHighlightPanel->SetVisible( true );
 	}
 
-	virtual void OnCursorExited()
+	void OnCursorExited() override
 	{
 		UpdateBorder();
 	}
 
-	virtual void OnMousePressed(vgui::MouseCode code)
+	void OnMousePressed(vgui::MouseCode code) override
 	{
 		if ( code != MOUSE_LEFT )
 			return;
@@ -1058,7 +1058,7 @@ public:
 	{
 	}
 
-	virtual void OnTick( void )
+	void OnTick( void ) override
 	{
 		BaseClass::OnTick();
 
@@ -1090,7 +1090,7 @@ public:
 		}
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme )
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 		
@@ -1119,7 +1119,7 @@ public:
 		SetChildPanelEnabled( this, "LoadTestMapButton", !engine->IsInGame() || !FStrEq( engine->GetLevelName(), "maps/itemtest.bsp" ), true );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -1151,7 +1151,7 @@ public:
 		m_publishedFiles.PopulateFileList();
 	}
 
-	virtual void OnCommand( const char *pCommand )
+	void OnCommand( const char *pCommand ) override
 	{
 		if ( FStrEq( pCommand, "cancel" ) )
 		{
@@ -1310,7 +1310,7 @@ public:
 		}
 	}
 
-	virtual void OnKeyCodeTyped( vgui::KeyCode code )
+	void OnKeyCodeTyped( vgui::KeyCode code ) override
 	{
 		if( code == KEY_ESCAPE )
 		{
@@ -1322,7 +1322,7 @@ public:
 		}
 	}
 
-	virtual void OnKeyCodePressed( vgui::KeyCode code )
+	void OnKeyCodePressed( vgui::KeyCode code ) override
 	{
 		if( GetBaseButtonCode( code ) == KEY_XBUTTON_B )
 		{
@@ -1591,7 +1591,7 @@ public:
 
 	}
 
-	virtual bool ShouldDraw( void )
+	bool ShouldDraw( void ) override
 	{
 		if ( !CHudElement::ShouldDraw() )
 			return false;
@@ -1605,7 +1605,7 @@ public:
 		return FStrEq( engine->GetLevelName(), "maps/itemtest.bsp" );
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		BaseClass::PerformLayout();
 
@@ -1617,7 +1617,7 @@ public:
 		}
 	}
 
-	virtual void ApplySchemeSettings( vgui::IScheme *scheme )
+	void ApplySchemeSettings( vgui::IScheme *scheme ) override
 	{
 		if ( g_pFullFileSystem->FileExists( "resource/UI/ItemTestHUDPanel.res" ) )
 		{

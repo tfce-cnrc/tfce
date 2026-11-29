@@ -20,8 +20,8 @@ public:
 	DECLARE_DATADESC();
 
 	CFuncSmokeVolume();
-	void Spawn();
-	void Activate( void );
+	void Spawn() override;
+	void Activate( void ) override;
 
 	// Set the times it fades out at.
 	void SetDensity( float density );

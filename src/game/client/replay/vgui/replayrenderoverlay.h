@@ -37,12 +37,12 @@ public:
 	CReplayRenderer		*m_pRenderer;
 
 private:
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void	PerformLayout();
-	virtual void	OnTick();
-	virtual void	OnMousePressed( vgui::MouseCode nCode );
-	virtual void	OnKeyCodeTyped( vgui::KeyCode nCode );
-	virtual void	OnCommand( const char *pCommand );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void	PerformLayout() override;
+	void	OnTick() override;
+	void	OnMousePressed( vgui::MouseCode nCode ) override;
+	void	OnKeyCodeTyped( vgui::KeyCode nCode ) override;
+	void	OnCommand( const char *pCommand ) override;
 
 private:
 	MESSAGE_FUNC_PTR( OnCheckButtonChecked, "CheckButtonChecked", pPanel );

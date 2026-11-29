@@ -25,8 +25,8 @@ public:
 
 	CAchievementZone();
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 	
 	// Return true if the specified entity is touching this zone
 	bool	IsTouching( const CBaseEntity *pEntity ) const OVERRIDE;
@@ -35,9 +35,9 @@ public:
 	void	SetDisabled( bool bDisabled );
 
 	// Input handlers
-	void	InputEnable( inputdata_t &inputdata );
-	void	InputDisable( inputdata_t &inputdata );
-	void	InputToggle( inputdata_t &inputdata );
+	void	InputEnable( inputdata_t &inputdata ) override;
+	void	InputDisable( inputdata_t &inputdata ) override;
+	void	InputToggle( inputdata_t &inputdata ) override;
 
 	int		GetZoneID( void ){ return m_iZoneID; }
 

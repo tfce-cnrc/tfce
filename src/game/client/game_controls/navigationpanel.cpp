@@ -31,7 +31,7 @@ public:
 	CNavButton( Panel *parent, const char *name, const wchar_t *wszText = L"", Panel *pActionSignalTarget = NULL, const char *cmd = NULL )
 	:	CExImageButton( parent, name, wszText, pActionSignalTarget, cmd ) , m_iUserData( -1 ) {}
 
-	virtual void ApplySettings( KeyValues *pInResourceData )
+	void ApplySettings( KeyValues *pInResourceData ) override
 	{
 		BaseClass::ApplySettings( pInResourceData );
 

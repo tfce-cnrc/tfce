@@ -17,8 +17,8 @@ public:
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();
 
-	virtual void Spawn() OVERRIDE;
-	virtual int UpdateTransmitState() OVERRIDE;
+	void Spawn() OVERRIDE;
+	int UpdateTransmitState() OVERRIDE;
 	void InputEnable( inputdata_t &inputdata );
 	void InputDisable( inputdata_t &inputdata );
 	void InputSetGlowColor( inputdata_t &inputdata );

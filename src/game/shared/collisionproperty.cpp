@@ -40,14 +40,14 @@ public:
 	CDirtySpatialPartitionEntityList( char const *name );
 
 	// Members of IGameSystem
-	virtual bool Init();
-	virtual void Shutdown();
-	virtual void LevelShutdownPostEntity();
+	bool Init() override;
+	void Shutdown() override;
+	void LevelShutdownPostEntity() override;
 
 	// Members of IPartitionQueryCallback
-	virtual void OnPreQuery_V1()	{ Assert( 0 ); }
-	virtual void OnPreQuery( SpatialPartitionListMask_t listMask );
-	virtual void OnPostQuery( SpatialPartitionListMask_t listMask );
+	void OnPreQuery_V1() override	{ Assert( 0 ); }
+	void OnPreQuery( SpatialPartitionListMask_t listMask ) override;
+	void OnPostQuery( SpatialPartitionListMask_t listMask ) override;
 
 	void AddEntity( CBaseEntity *pEntity );
 	

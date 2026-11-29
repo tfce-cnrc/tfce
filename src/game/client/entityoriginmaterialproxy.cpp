@@ -23,7 +23,7 @@ public:
 	virtual ~CEntityOriginMaterialProxy()
 	{
 	}
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues )
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override
 	{
 		m_pMaterial = pMaterial;
 		bool found;
@@ -35,13 +35,13 @@ public:
 		}
 		return true;
 	}
-	virtual void OnBind( C_BaseEntity *pC_BaseEntity )
+	void OnBind( C_BaseEntity *pC_BaseEntity ) override
 	{
 		const Vector &origin = pC_BaseEntity->GetAbsOrigin();
 		m_pOriginVar->SetVecValue( origin.x, origin.y, origin.z );
 	}
 
-	virtual IMaterial *GetMaterial()
+	IMaterial *GetMaterial() override
 	{
 		return m_pMaterial;
 	}
@@ -67,7 +67,7 @@ public:
 	virtual ~CEntityOriginAlyxMaterialProxy()
 	{
 	}
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues )
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override
 	{
 		m_pMaterial = pMaterial;
 		bool found;
@@ -79,13 +79,13 @@ public:
 		}
 		return true;
 	}
-	virtual void OnBind( C_BaseEntity *pC_BaseEntity )
+	void OnBind( C_BaseEntity *pC_BaseEntity ) override
 	{
 		const Vector &origin = pC_BaseEntity->GetAbsOrigin();
 		m_pOriginVar->SetVecValue( origin.x - 15.0f, origin.y, origin.z );
 	}
 
-	virtual IMaterial *GetMaterial()
+	IMaterial *GetMaterial() override
 	{
 		return m_pMaterial;
 	}
@@ -111,7 +111,7 @@ public:
 	virtual ~CEp1IntroVortRefractMaterialProxy()
 	{
 	}
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues )
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override
 	{
 		m_pMaterial = pMaterial;
 		bool found;
@@ -123,7 +123,7 @@ public:
 		}
 		return true;
 	}
-	virtual void OnBind( C_BaseEntity *pC_BaseEntity )
+	void OnBind( C_BaseEntity *pC_BaseEntity ) override
 	{
 		if ( m_pOriginVar != NULL)
 		{
@@ -135,7 +135,7 @@ public:
 		}
 	}
 
-	virtual IMaterial *GetMaterial()
+	IMaterial *GetMaterial() override
 	{
 		return m_pMaterial;
 	}

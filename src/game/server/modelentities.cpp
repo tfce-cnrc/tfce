@@ -221,10 +221,10 @@ public:
 	DECLARE_CLASS( CTriggerBrush, CBaseEntity );
 
 	// engine inputs
-	void Spawn( void );
-	void StartTouch( CBaseEntity *pOther );
-	void EndTouch( CBaseEntity *pOther );
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Spawn( void ) override;
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	// input filtering (use/touch/blocked)
 	bool PassesInputFilter( CBaseEntity *pOther, int filter );

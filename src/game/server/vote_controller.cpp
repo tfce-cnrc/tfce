@@ -77,7 +77,7 @@ public:
 		m_flNextNameLockCheckTime = 0.f;
 	}
 
-	virtual void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		m_flNextNameLockCheckTime = 0.f;
 		m_flNextKickCheckTime = 0.f;
@@ -93,7 +93,7 @@ public:
 		}
 	}
 
-	virtual void FrameUpdatePostEntityThink( void )
+	void FrameUpdatePostEntityThink( void ) override
 	{
 		// Executing the vote controller command needs to happen in the PostEntityThink as it can restart levels and
 		//	blast entities, etc. If you're doing this during a regular think, this can cause entities thinking after

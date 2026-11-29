@@ -132,7 +132,7 @@ class CSimpleBotRoam : public Action< CSimpleBot >
 public:
 	//----------------------------------------------------------------------------------
 	// OnStart is called once when the Action first becomes active
-	virtual ActionResult< CSimpleBot >	OnStart( CSimpleBot *me, Action< CSimpleBot > *priorAction )
+	ActionResult< CSimpleBot >	OnStart( CSimpleBot *me, Action< CSimpleBot > *priorAction ) override
 	{
 		// smooth out the bot's path following by moving toward a point farther down the path
 		m_path.SetMinLookAheadDistance( 300.0f );
@@ -143,7 +143,7 @@ public:
 
 	//----------------------------------------------------------------------------------
 	// Update is called repeatedly (usually once per server frame) while the Action is active
-	virtual ActionResult< CSimpleBot >	Update( CSimpleBot *me, float interval )
+	ActionResult< CSimpleBot >	Update( CSimpleBot *me, float interval ) override
 	{
 		if ( m_path.IsValid() && !m_timer.IsElapsed() ) 
 		{
@@ -171,7 +171,7 @@ public:
 
 	//----------------------------------------------------------------------------------
 	// this is an event handler - many more are available (see declaration of Action< Actor > in NextBotBehavior.h)
-	virtual EventDesiredResult< CSimpleBot > OnStuck( CSimpleBot *me )
+	EventDesiredResult< CSimpleBot > OnStuck( CSimpleBot *me ) override
 	{
 		// we are stuck trying to follow the current path - invalidate it so a new one is chosen
 		m_path.Invalidate();
@@ -180,7 +180,7 @@ public:
 	}
 
 
-	virtual const char *GetName( void ) const	{ return "Roam"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Roam"; }		// return name of this action
 
 private:
 	PathFollower m_path;

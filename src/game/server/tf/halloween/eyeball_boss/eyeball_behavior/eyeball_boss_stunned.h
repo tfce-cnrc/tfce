@@ -11,17 +11,17 @@
 class CEyeballBossStunned : public Action< CEyeballBoss >
 {
 public:
-	virtual ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval );
-	virtual void							OnEnd( CEyeballBoss *me, Action< CEyeballBoss > *nextAction );
+	ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval ) override;
+	void							OnEnd( CEyeballBoss *me, Action< CEyeballBoss > *nextAction ) override;
 
-	virtual EventDesiredResult< CEyeballBoss > OnInjured( CEyeballBoss *me, const CTakeDamageInfo &info )
+	EventDesiredResult< CEyeballBoss > OnInjured( CEyeballBoss *me, const CTakeDamageInfo &info ) override
 	{ 
 		// don't get stunned while stunned
 		return TryToSustain( RESULT_CRITICAL );
 	}
 
-	virtual const char *GetName( void ) const	{ return "Stunned"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Stunned"; }		// return name of this action
 
 private:
 	CountdownTimer m_stunTimer;

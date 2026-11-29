@@ -26,19 +26,19 @@ public:
 	~C_SceneEntity( void );
 
 	// From IChoreoEventCallback
-	virtual void			StartEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual void			EndEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual void			ProcessEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
-	virtual bool			CheckEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event );
+	void			StartEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	void			EndEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	void			ProcessEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
+	bool			CheckEvent( float currenttime, CChoreoScene *scene, CChoreoEvent *event ) override;
 
 
-	virtual void PostDataUpdate( DataUpdateType_t updateType );
-	virtual void PreDataUpdate( DataUpdateType_t updateType );
+	void PostDataUpdate( DataUpdateType_t updateType ) override;
+	void PreDataUpdate( DataUpdateType_t updateType ) override;
 
 	virtual void StopClientOnlyScene();
 	virtual void SetupClientOnlyScene( const char *pszFilename, C_BaseFlex *pOwner = NULL , bool bMultiplayer = false );
 
-	virtual void ClientThink();
+	void ClientThink() override;
 
 	void					OnResetClientTime();
 
@@ -183,14 +183,14 @@ bool C_SceneEntity::GetHWMorphSceneFileName( const char *pFilename, OUT_Z_ARRAY 
 class CChoreoStringPool : public IChoreoStringPool
 {
 public:
-	short FindOrAddString( const char *pString )
+	short FindOrAddString( const char *pString ) override
 	{
 		// huh?, no compilation at run time, only fetches
 		Assert( 0 );
 		return -1;
 	}
 
-	bool GetString( short stringId, char *buff, int buffSize );
+	bool GetString( short stringId, char *buff, int buffSize ) override;
 };
 
 #endif // C_SCENEENTITY_H

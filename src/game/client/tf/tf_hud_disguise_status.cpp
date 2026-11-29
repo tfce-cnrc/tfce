@@ -44,14 +44,14 @@ class CDisguiseStatus : public CHudElement, public EditablePanel
 public:
 	CDisguiseStatus( const char *pElementName );
 
-	void			Init( void );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual void	PerformLayout( void );
-	virtual void	Paint( void );
+	void			Init( void ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	void	PerformLayout( void ) override;
+	void	Paint( void ) override;
 
 	void			ShowAndUpdateStatus( void );
 	void			HideStatus( void );
-	virtual bool	ShouldDraw( void );
+	bool	ShouldDraw( void ) override;
 
 	void			CheckName( void );
 	void			CheckWeapon( void );

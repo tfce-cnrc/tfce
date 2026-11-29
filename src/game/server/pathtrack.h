@@ -50,9 +50,9 @@ class CPathTrack : public CPointEntity
 public:
 	CPathTrack();
 
-	void		Spawn( void );
-	void		Activate( void );
-	void		DrawDebugGeometryOverlays();
+	void		Spawn( void ) override;
+	void		Activate( void ) override;
+	void		DrawDebugGeometryOverlays() override;
 	
 	void		ToggleAlternatePath( void );
 	void		EnableAlternatePath( void );

@@ -24,13 +24,13 @@ public:
 	PathFollower( void );
 	virtual ~PathFollower();
 
-	virtual void Invalidate( void );				// (EXTEND) cause the path to become invalid
-	virtual void Draw( const Path::Segment *start = NULL ) const;	// (EXTEND) draw the path for debugging
-	virtual void OnPathChanged( INextBot *bot, Path::ResultType result );	// invoked when the path is (re)computed (path is valid at the time of this call)
+	void Invalidate( void ) override;				// (EXTEND) cause the path to become invalid
+	void Draw( const Path::Segment *start = NULL ) const override;	// (EXTEND) draw the path for debugging
+	void OnPathChanged( INextBot *bot, Path::ResultType result ) override;	// invoked when the path is (re)computed (path is valid at the time of this call)
 
 	virtual void Update( INextBot *bot );			// move bot along path
 
-	virtual const Path::Segment *GetCurrentGoal( void ) const;	// return current goal along the path we are trying to reach
+	const Path::Segment *GetCurrentGoal( void ) const override;	// return current goal along the path we are trying to reach
 
 	virtual void SetMinLookAheadDistance( float value );		// minimum range movement goal must be along path
 	

@@ -687,7 +687,7 @@ public:
 		Assert( pOuter );
 	}
 
-	virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value )
+	bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) override
 	{
 		COMPILE_TIME_ASSERT( sizeof( value ) == sizeof( float ) );
 
@@ -779,7 +779,7 @@ public:
 		Assert( pOuter );
 	}
 
-	virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value )
+	bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) override
 	{
 		COMPILE_TIME_ASSERT( sizeof( value ) == sizeof( float ) );
 
@@ -791,7 +791,7 @@ public:
 		return true;
 	}
 
-	virtual bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_String& value )
+	bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, const CAttribute_String& value ) override
 	{
 		Assert( pAttrDef );
 		

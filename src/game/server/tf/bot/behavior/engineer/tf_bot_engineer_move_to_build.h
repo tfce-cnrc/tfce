@@ -14,17 +14,17 @@ class CTFBotHintSentrygun;
 class CTFBotEngineerMoveToBuild : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual EventDesiredResult< CTFBot > OnStuck( CTFBot *me );
-	virtual EventDesiredResult< CTFBot > OnMoveToSuccess( CTFBot *me, const Path *path );
-	virtual EventDesiredResult< CTFBot > OnMoveToFailure( CTFBot *me, const Path *path, MoveToFailureType reason );
+	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
+	EventDesiredResult< CTFBot > OnMoveToSuccess( CTFBot *me, const Path *path ) override;
+	EventDesiredResult< CTFBot > OnMoveToFailure( CTFBot *me, const Path *path, MoveToFailureType reason ) override;
 
-	virtual EventDesiredResult< CTFBot > OnTerritoryLost( CTFBot *me, int territoryID );
-	virtual EventDesiredResult< CTFBot > OnTerritoryCaptured( CTFBot *me, int territoryID );
+	EventDesiredResult< CTFBot > OnTerritoryLost( CTFBot *me, int territoryID ) override;
+	EventDesiredResult< CTFBot > OnTerritoryCaptured( CTFBot *me, int territoryID ) override;
 
-	virtual const char *GetName( void ) const	{ return "EngineerMoveToBuild"; };
+	const char *GetName( void ) const override	{ return "EngineerMoveToBuild"; };
 
 private:
 	CHandle< CTFBotHintSentrygun > m_sentryBuildHint;

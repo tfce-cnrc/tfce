@@ -27,16 +27,16 @@ public:
 
 	CPointSpotlight();
 
-	void	Precache(void);
-	void	Spawn(void);
-	virtual void Activate();
+	void	Precache(void) override;
+	void	Spawn(void) override;
+	void Activate() override;
 
-	virtual void OnEntityEvent( EntityEvent_t event, void *pEventData );
+	void OnEntityEvent( EntityEvent_t event, void *pEventData ) override;
 
-	virtual void SetParent( CBaseEntity *pNewParent, int iAttachment = -1 );
+	void SetParent( CBaseEntity *pNewParent, int iAttachment = -1 ) override;
 
 private:
-	int 	UpdateTransmitState();
+	int 	UpdateTransmitState() override;
 	void	SpotlightThink(void);
 	void	SpotlightUpdate(void);
 	Vector	SpotlightCurrentPos(void);

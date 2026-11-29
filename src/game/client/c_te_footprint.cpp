@@ -29,9 +29,9 @@ public:
 					C_TEFootprintDecal( void );
 	virtual			~C_TEFootprintDecal( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 
 public:
 	Vector			m_vecOrigin;

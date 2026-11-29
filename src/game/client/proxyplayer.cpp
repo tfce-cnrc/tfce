@@ -26,8 +26,8 @@ void ToolFramework_RecordMaterialParams( IMaterial *pMaterial );
 class CPlayerProximityProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	float	m_Factor;
@@ -78,8 +78,8 @@ EXPOSE_INTERFACE( CPlayerProximityProxy, IMaterialProxy, "PlayerProximity" IMATE
 class CPlayerTeamMatchProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 };
@@ -124,8 +124,8 @@ EXPOSE_INTERFACE( CPlayerTeamMatchProxy, IMaterialProxy, "PlayerTeamMatch" IMATE
 class CPlayerViewProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	float	m_Factor;
@@ -179,8 +179,8 @@ EXPOSE_INTERFACE( CPlayerViewProxy, IMaterialProxy, "PlayerView" IMATERIAL_PROXY
 class CPlayerSpeedProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	float	m_Factor;
@@ -220,8 +220,8 @@ EXPOSE_INTERFACE( CPlayerSpeedProxy, IMaterialProxy, "PlayerSpeed" IMATERIAL_PRO
 class CPlayerPositionProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	float	m_Factor;
@@ -264,7 +264,7 @@ EXPOSE_INTERFACE( CPlayerPositionProxy, IMaterialProxy, "PlayerPosition" IMATERI
 class CEntitySpeedProxy : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity );
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 void CEntitySpeedProxy::OnBind( void *pC_BaseEntity )
@@ -296,8 +296,8 @@ EXPOSE_INTERFACE( CEntitySpeedProxy, IMaterialProxy, "EntitySpeed" IMATERIAL_PRO
 class CEntityRandomProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput	m_Factor;
@@ -346,9 +346,9 @@ class CPlayerLogoProxy : public IMaterialProxy
 public:
 	CPlayerLogoProxy();
 
-	virtual bool Init( IMaterial* pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
-	virtual void Release()
+	bool Init( IMaterial* pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
+	void Release() override
 	{
 		if ( m_pDefaultTexture )
 		{
@@ -369,7 +369,7 @@ public:
 		m_Logos.RemoveAll();
 	}
 
-	virtual IMaterial *GetMaterial();
+	IMaterial *GetMaterial() override;
 
 protected:
 	virtual void	OnLogoBindInternal( int playerindex );

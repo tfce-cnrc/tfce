@@ -32,29 +32,29 @@ public:
 public : // IGameResources interface
 
 	// Team data access 
-	virtual int		GetTeamScore( int index );
-	virtual const char *GetTeamName( int index );
-	virtual const Color&GetTeamColor( int index );
+	int		GetTeamScore( int index ) override;
+	const char *GetTeamName( int index ) override;
+	const Color&GetTeamColor( int index ) override;
 
 	// Player data access
-	virtual bool	IsConnected( int index );
-	virtual bool	IsAlive( int index );
-	virtual bool	IsFakePlayer( int index );
-	virtual bool	IsLocalPlayer( int index  );
+	bool	IsConnected( int index ) override;
+	bool	IsAlive( int index ) override;
+	bool	IsFakePlayer( int index ) override;
+	bool	IsLocalPlayer( int index  ) override;
 	virtual bool	IsHLTV(int index);
 	virtual bool	IsReplay(int index);
 
-	virtual const char *GetPlayerName( int index );
-	virtual int		GetPing( int index );
+	const char *GetPlayerName( int index ) override;
+	int		GetPing( int index ) override;
 //	virtual int		GetPacketloss( int index );
-	virtual int		GetPlayerScore( int index );
-	virtual int		GetDeaths( int index );
-	virtual int		GetTeam( int index );
-	virtual int		GetFrags( int index );
-	virtual int		GetHealth( int index );
+	int		GetPlayerScore( int index ) override;
+	int		GetDeaths( int index ) override;
+	int		GetTeam( int index ) override;
+	int		GetFrags( int index ) override;
+	int		GetHealth( int index ) override;
 
-	virtual void ClientThink();
-	virtual	void	OnDataChanged(DataUpdateType_t updateType);
+	void ClientThink() override;
+	void	OnDataChanged(DataUpdateType_t updateType) override;
 
 	virtual int		GetUserID( int index );
 

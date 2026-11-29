@@ -95,15 +95,15 @@ public:
 	DECLARE_CLASS( CEnvEffectsScript, CBaseAnimating );
 	DECLARE_DATADESC();
 
-	virtual void Precache();
-	virtual void Spawn();
-	virtual int  UpdateTransmitState();
+	void Precache() override;
+	void Spawn() override;
+	int  UpdateTransmitState() override;
 
 	void InputSetSequence( inputdata_t &inputdata );
 	void ParseScriptFile( void );
 	void LoadFromBuffer( const char *scriptfile, const char *buffer );
 
-	virtual void Think( void );
+	void Think( void ) override;
 
 	void ParseNewEffect( void );
 
@@ -112,7 +112,7 @@ public:
 		return STRING( m_iszScriptName );
 	}
 
-	void HandleAnimEvent ( animevent_t *pEvent );
+	void HandleAnimEvent ( animevent_t *pEvent ) override;
 	void TrailEffectEvent( CEffectScriptElement *pEffect );
 	void SpriteEffectEvent( CEffectScriptElement *pEffect );
 

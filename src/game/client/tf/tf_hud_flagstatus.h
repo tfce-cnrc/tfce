@@ -29,11 +29,11 @@ public:
 	DECLARE_CLASS_SIMPLE( CTFArrowPanel, vgui::Panel );
 
 	CTFArrowPanel( vgui::Panel *parent, const char *name );
-	virtual void Paint();
-	virtual bool IsVisible( void );
+	void Paint() override;
+	bool IsVisible( void ) override;
 	void SetEntity( EHANDLE hEntity ){ m_hEntity = hEntity; }
 	float GetAngleRotation( void );
-	void OnTick( void );
+	void OnTick( void ) override;
 
 private:
 
@@ -62,8 +62,8 @@ public:
 
 	CTFFlagStatus( vgui::Panel *parent, const char *name );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual bool IsVisible( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	bool IsVisible( void ) override;
 	void UpdateStatus( void );
 
 	void SetEntity( EHANDLE hEntity )
@@ -101,13 +101,13 @@ public:
 
 	CTFHudFlagObjectives( vgui::Panel *parent, const char *name );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual bool IsVisible( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	bool IsVisible( void ) override;
 	virtual void Reset();
-	void OnTick();
+	void OnTick() override;
 
 public: // IGameEventListener:
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 private:
 	
@@ -150,11 +150,11 @@ public:
 	CTFFlagCalloutPanel( const char *pElementName );
 	~CTFFlagCalloutPanel( void );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout( void );
-	virtual void OnTick( void );
-	virtual void PaintBackground( void );
-	virtual void Paint( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout( void ) override;
+	void OnTick( void ) override;
+	void PaintBackground( void ) override;
+	void Paint( void ) override;
 	
 	void	GetCalloutPosition( const Vector &vecDelta, float flRadius, float *xpos, float *ypos, float *flRotation );
 	void	SetFlag( CCaptureFlag *pFlag, float flDuration, Vector &vecOffset );

@@ -851,21 +851,21 @@ public:
 		pMe->SetNewActivity( ACT_BOT_PRIMARY_MOVEMENT );
 	}
 
-	virtual ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction )
+	ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction ) override
 	{
 		PlayIdleActivity( pMe );
 
 		return Continue();
 	}
 
-	virtual ActionResult< CTFRobotDestruction_Robot > OnResume( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *interruptingAction )	
+	ActionResult< CTFRobotDestruction_Robot > OnResume( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *interruptingAction ) override	
 	{
 		PlayIdleActivity( pMe );
 
 		return Continue();
 	}
 
-	virtual ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval )
+	ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval ) override
 	{
 		CPathTrack* pNextPath = pMe->GetNextPath();
 
@@ -887,19 +887,19 @@ public:
 		return Continue();
 	}
 
-	virtual const char *GetName( void ) const	{ return "Patrol"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Patrol"; }		// return name of this action
 	PathFollower m_path;
 };
 
 class CRobotSpawn : public Action< CTFRobotDestruction_Robot >
 {
-	virtual ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction )
+	ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction ) override
 	{
 		pMe->SetNewActivity( ACT_BOT_SPAWN );
 		return Continue();
 	}
 
-	virtual ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval )
+	ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval ) override
 	{
 		if ( pMe->IsActivityFinished() )
 		{
@@ -909,24 +909,24 @@ class CRobotSpawn : public Action< CTFRobotDestruction_Robot >
 		return Continue();
 	}
 
-	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *pMe, const CTakeDamageInfo &info )
+	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *pMe, const CTakeDamageInfo &info ) override
 	{
 		return TryToSustain( RESULT_CRITICAL, "I'm spawning and being attacked" );
 	}
 
-	virtual void OnEnd( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *nextAction )
+	void OnEnd( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *nextAction ) override
 	{
 		pMe->SetBodygroup( pMe->FindBodygroupByName( "head_shell" ), 1 );
 		pMe->SetBodygroup( pMe->FindBodygroupByName( "body_shell" ), 1 );
 	}
 
-	virtual const char *GetName( void ) const	{ return "Spawn"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Spawn"; }		// return name of this action
 };
 
 class CRobotMaterialize : public Action< CTFRobotDestruction_Robot >
 {
 public:
-	virtual ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction )
+	ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction ) override
 	{
 		// TODO: Play the materialize anim and effects
 		/*int nSequence = pMe->SelectWeightedSequence( ACT_BOT_MATERIALIZE );
@@ -934,7 +934,7 @@ public:
 		return Continue();
 	}
 
-	virtual ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval )
+	ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval ) override
 	{
 		// TODO: Check if materialize activity is finished
 		//if ( pMe->IsActivityFinished() )
@@ -947,7 +947,7 @@ public:
 		return Continue();
 	}
 
-	virtual const char *GetName( void ) const	{ return "Materialize"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Materialize"; }		// return name of this action
 	PathFollower m_path;
 };
 
@@ -955,12 +955,12 @@ public:
 class CRobotPanic : public Action< CTFRobotDestruction_Robot >
 {
 public:
-	virtual ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction );
-	virtual ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval );
-	virtual EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *pMe, const CTakeDamageInfo &info );
-	virtual void OnEnd( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *nextAction );
+	ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction ) override;
+	ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval ) override;
+	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *pMe, const CTakeDamageInfo &info ) override;
+	void OnEnd( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *nextAction ) override;
 
-	virtual const char *GetName( void ) const	{ return "Panic"; }
+	const char *GetName( void ) const override	{ return "Panic"; }
 
 private:
 
@@ -972,13 +972,13 @@ private:
 
 class CRobotEnterPanic : public Action< CTFRobotDestruction_Robot >
 {
-	virtual ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction )
+	ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction ) override
 	{
 		pMe->SetNewActivity( ACT_BOT_PANIC_START );
 		return Continue();
 	}
 
-	virtual ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval )
+	ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval ) override
 	{
 		if ( pMe->IsActivityFinished() )
 		{
@@ -988,23 +988,23 @@ class CRobotEnterPanic : public Action< CTFRobotDestruction_Robot >
 		return Continue();
 	}
 
-	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *pMe, const CTakeDamageInfo &info )
+	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *pMe, const CTakeDamageInfo &info ) override
 	{
 		return TryToSustain( RESULT_CRITICAL, "I'm entering panic and being attacked" );
 	}
 
-	virtual const char *GetName( void ) const	{ return "Enter Panic"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Enter Panic"; }		// return name of this action
 };
 
 class CRobotLeavePanic : public Action< CTFRobotDestruction_Robot >
 {
-	virtual ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction )
+	ActionResult< CTFRobotDestruction_Robot > OnStart( CTFRobotDestruction_Robot *pMe, Action< CTFRobotDestruction_Robot > *priorAction ) override
 	{
 		pMe->SetNewActivity( ACT_BOT_PANIC_END );
 		return Continue();
 	}
 
-	virtual ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval )
+	ActionResult< CTFRobotDestruction_Robot > Update( CTFRobotDestruction_Robot *pMe, float interval ) override
 	{
 		if ( pMe->IsActivityFinished() )
 		{
@@ -1014,12 +1014,12 @@ class CRobotLeavePanic : public Action< CTFRobotDestruction_Robot >
 		return Continue();
 	}
 
-	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *pMe, const CTakeDamageInfo &info )
+	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *pMe, const CTakeDamageInfo &info ) override
 	{
 		return TryToSustain( RESULT_CRITICAL, "I'm leaving panic and being attacked" );
 	}
 
-	virtual const char *GetName( void ) const	{ return "Leave Panic"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Leave Panic"; }		// return name of this action
 };
 
 //---------------------------------------------------------------------------------------------

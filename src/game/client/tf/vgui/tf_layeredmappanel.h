@@ -28,12 +28,12 @@ class CLayeredMapToolTip : public vgui::BaseTooltip
 public:
 	CLayeredMapToolTip(vgui::Panel *parent, const char *text = NULL);
 
-	void SetText(const char *text) { return; }
-	const char *GetText() { return NULL; }
+	void SetText(const char *text) override { return; }
+	const char *GetText() override { return NULL; }
 
-	virtual void PerformLayout();
-	virtual void ShowTooltip( vgui::Panel *currentPanel );
-	virtual void HideTooltip();
+	void PerformLayout() override;
+	void ShowTooltip( vgui::Panel *currentPanel ) override;
+	void HideTooltip() override;
 
 	void SetupPanels( CTFLayeredMapPanel *pParentPanel, vgui::EditablePanel *pControlledPanel );
 
@@ -54,13 +54,13 @@ class CTFLayeredMapItemPanel : public vgui::EditablePanel
 public:
 	CTFLayeredMapItemPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	// Button 
-	virtual void OnCursorEntered();
-	virtual void OnCursorExited();
-	virtual void OnMousePressed(vgui::MouseCode code);
+	void OnCursorEntered() override;
+	void OnCursorExited() override;
+	void OnMousePressed(vgui::MouseCode code) override;
 	
 	//
 	void SetCompletionState( bool bIsCompleted );
@@ -87,8 +87,8 @@ class CTFLayeredMapPanel : public vgui::EditablePanel
 public:
 	CTFLayeredMapPanel( Panel *parent, const char *pName );
 
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	
 
 	//CUtlVector<vgui::ImagePanel*> m_pImages;

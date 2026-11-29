@@ -48,7 +48,7 @@ public:
 	void		ResetChargeTime( void ) { m_flChargeStartTime = gpGlobals->curtime; }
 
 	// Attributes.
-	int			ObjectCaps()							{ return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION) | FCAP_DONT_SAVE; }
+	int			ObjectCaps() override							{ return (BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION) | FCAP_DONT_SAVE; }
 
 	// Targeting.
 	void        Update( CBaseEntity *pTarget, const Vector &vecOrigin, const Vector &vecNormal );
@@ -61,14 +61,14 @@ public:
 	bool GetRenderingPositions( C_TFPlayer *pPlayer, Vector &vecAttachment, Vector &vecEndPos, float &flSize );
 
 	// Rendering.
-	virtual bool			IsTransparent( void )		{ return true; }
-	virtual RenderGroup_t	GetRenderGroup( void )		{ return RENDER_GROUP_TRANSLUCENT_ENTITY; }
-	virtual int				DrawModel( int flags );
-	virtual bool			ShouldDraw( void );
+	bool			IsTransparent( void ) override		{ return true; }
+	RenderGroup_t	GetRenderGroup( void ) override		{ return RENDER_GROUP_TRANSLUCENT_ENTITY; }
+	int				DrawModel( int flags ) override;
+	bool			ShouldDraw( void ) override;
 
-	virtual void			ClientThink( void );
+	void			ClientThink( void ) override;
 
-	virtual void			OnDataChanged( DataUpdateType_t updateType );
+	void			OnDataChanged( DataUpdateType_t updateType ) override;
 
 	CMaterialReference		m_hSpriteMaterial;
 	HPARTICLEFFECT			m_laserBeamEffect;
@@ -98,48 +98,48 @@ public:
 	CTFSniperRifle();
 	virtual ~CTFSniperRifle();
 
-	virtual int	GetWeaponID( void ) const			{ return TF_WEAPON_SNIPERRIFLE; }
+	int	GetWeaponID( void ) const override			{ return TF_WEAPON_SNIPERRIFLE; }
 
-	virtual void Spawn();
-	virtual void Precache() OVERRIDE;
+	void Spawn() override;
+	void Precache() OVERRIDE;
 	void		 ResetTimers( void );
 
-	virtual bool Reload( void );
-	virtual bool CanHolster( void ) const;
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo );
+	bool Reload( void ) override;
+	bool CanHolster( void ) const override;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
 	virtual void HandleZooms( void );
-	virtual void ItemPostFrame( void );
-	virtual bool Lower( void );
-	virtual float GetProjectileDamage( void );
+	void ItemPostFrame( void ) override;
+	bool Lower( void ) override;
+	float GetProjectileDamage( void ) override;
 	virtual int	GetDamageType() const;
 	int		GetRifleType( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 
-	virtual void WeaponReset( void );
+	void WeaponReset( void ) override;
 
-	virtual bool CanFireCriticalShot( bool bIsHeadshot = false, CBaseEntity *pTarget = NULL ) OVERRIDE;
+	bool CanFireCriticalShot( bool bIsHeadshot = false, CBaseEntity *pTarget = NULL ) OVERRIDE;
 
-	virtual void PlayWeaponShootSound( void );
+	void PlayWeaponShootSound( void ) override;
 	virtual bool MustBeZoomedToFire( void );
 
-	virtual ETFDmgCustom GetPenetrateType() const;
+	ETFDmgCustom GetPenetrateType() const override;
 
 #ifdef CLIENT_DLL
 	float GetHUDDamagePerc( void );
 
-	virtual bool ShouldEjectBrass();
+	bool ShouldEjectBrass() override;
 #endif
 
 	bool IsZoomed( void );
 	bool IsFullyCharged( void ) const;			// have we been zoomed in long enough for our shot to do max damage
 
-	virtual void OnControlStunned( void );
+	void OnControlStunned( void ) override;
 
-	virtual int GetCustomDamageType() const;
+	int GetCustomDamageType() const override;
 
 #ifdef GAME_DLL
 	// Hit tracking for achievements
-	virtual void	OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info ) OVERRIDE;
+	void	OnPlayerKill( CTFPlayer *pVictim, const CTakeDamageInfo &info ) OVERRIDE;
 
 	void			ExplosiveHeadShot( CTFPlayer *pAttacker, CTFPlayer *pVictim );
 #endif
@@ -158,8 +158,8 @@ public:
 	const char*		GetEffectLabelText( void ) { return "#TF_SNIPERRAGE"; }
 	bool			EffectMeterShouldFlash( void );
 
-	virtual void	ZoomIn( void );
-	virtual void	ZoomOut( void );
+	void	ZoomIn( void ) override;
+	void	ZoomOut( void ) override;
 
 	void			ApplyScopeSpeedModifications( float &flBaseRef );
 	void			ApplyChargeSpeedModifications( float &flBaseRef );
@@ -221,13 +221,13 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int	GetWeaponID( void ) const			{ return TF_WEAPON_SNIPERRIFLE_DECAP; }
+	int	GetWeaponID( void ) const override			{ return TF_WEAPON_SNIPERRIFLE_DECAP; }
 
 #ifdef GAME_DLL
 	void			OnSniperHit( bool bHeadshot );
 #endif // GAME_DLL
 
-	virtual float	SniperRifleChargeRateMult() OVERRIDE;
+	float	SniperRifleChargeRateMult() OVERRIDE;
 	const char*		GetEffectLabelText( void ) { return "#TF_BERZERK"; }
 	float		GetProgress( void ) { return 0.f; }
 	int			GetCount( void );
@@ -247,23 +247,23 @@ public:
 
 	CTFSniperRifleClassic();
 	~CTFSniperRifleClassic();
-	virtual void Precache() OVERRIDE;
+	void Precache() OVERRIDE;
 
-	virtual int	GetWeaponID( void ) const			{ return TF_WEAPON_SNIPERRIFLE_CLASSIC; }
+	int	GetWeaponID( void ) const override			{ return TF_WEAPON_SNIPERRIFLE_CLASSIC; }
 
-	virtual void ZoomOut( void ) OVERRIDE;
-	virtual void ZoomIn( void ) OVERRIDE;
-	virtual void Zoom( void ) OVERRIDE;
- 	virtual void HandleZooms( void ) OVERRIDE;
- 	virtual void ItemPostFrame( void ) OVERRIDE;
-	virtual bool Lower( void ) OVERRIDE;
-	virtual bool Deploy( void ) OVERRIDE;
-	virtual bool MustBeZoomedToFire( void ) OVERRIDE { return false; }
+	void ZoomOut( void ) OVERRIDE;
+	void ZoomIn( void ) OVERRIDE;
+	void Zoom( void ) OVERRIDE;
+ 	void HandleZooms( void ) OVERRIDE;
+ 	void ItemPostFrame( void ) OVERRIDE;
+	bool Lower( void ) OVERRIDE;
+	bool Deploy( void ) OVERRIDE;
+	bool MustBeZoomedToFire( void ) OVERRIDE { return false; }
 	virtual int	GetDamageType() const OVERRIDE;
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
-	virtual void WeaponReset( void ) OVERRIDE;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
+	void WeaponReset( void ) OVERRIDE;
 #ifdef CLIENT_DLL
-	virtual void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
+	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 #endif
 
 	void		Detach( void ) OVERRIDE;

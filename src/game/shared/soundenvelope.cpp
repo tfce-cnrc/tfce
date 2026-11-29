@@ -170,22 +170,22 @@ public:
 		return (m_Flags & FLAG_ACTIVE) != 0;
 	}
 
-	virtual bool IsReliable( void ) const
+	bool IsReliable( void ) const override
 	{
 		return (m_Flags & FLAG_RELIABLE) != 0;
 	}
 
-	virtual int	GetRecipientCount( void ) const
+	int	GetRecipientCount( void ) const override
 	{
 		return m_Recipients.Count();
 	}
 
-	virtual int	GetRecipientIndex( int slot ) const
+	int	GetRecipientIndex( int slot ) const override
 	{
 		return m_Recipients[ slot ];
 	}
 
-	virtual bool IsInitMessage( void ) const
+	bool IsInitMessage( void ) const override
 	{
 		return (m_Flags & FLAG_INIT_MESSAGE) != 0;
 	}
@@ -710,7 +710,7 @@ public:
 	void SaveSoundPatch( CSoundPatch *pSound, ISave *pSave );
 	void RestoreSoundPatch( CSoundPatch **ppSound, IRestore *pRestore );
 
-	virtual void	OnRestore();
+	void	OnRestore() override;
 
 	//-----------------------------------------------------------------------------
 	// external interface functions (from CSoundEnvelopeController)
@@ -718,51 +718,51 @@ public:
 public:
 
 	// Start this sound playing, or reset if already playing with new volume/pitch
-	void			Play( CSoundPatch *pSound, float volume, float pitch, float flStartTime = 0 );
-	void			CommandAdd( CSoundPatch *pSound, float executeDeltaTime, soundcommands_t command, float commandTime, float commandValue );
+	void			Play( CSoundPatch *pSound, float volume, float pitch, float flStartTime = 0 ) override;
+	void			CommandAdd( CSoundPatch *pSound, float executeDeltaTime, soundcommands_t command, float commandTime, float commandValue ) override;
 	
-	void			SystemReset( void );
-	void			SystemUpdate( void );
-	void			CommandClear( CSoundPatch *pSound );
-	void			Shutdown( CSoundPatch *pSound );
+	void			SystemReset( void ) override;
+	void			SystemUpdate( void ) override;
+	void			CommandClear( CSoundPatch *pSound ) override;
+	void			Shutdown( CSoundPatch *pSound ) override;
 
-	CSoundPatch		*SoundCreate( IRecipientFilter& filter, int nEntIndex, const char *pSoundName );
+	CSoundPatch		*SoundCreate( IRecipientFilter& filter, int nEntIndex, const char *pSoundName ) override;
 	CSoundPatch		*SoundCreate( IRecipientFilter& filter, int nEntIndex, int channel, const char *pSoundName, 
-						float attenuation );
+						float attenuation ) override;
 	CSoundPatch		*SoundCreate( IRecipientFilter& filter, int nEntIndex, int channel, const char *pSoundName, 
-						soundlevel_t soundlevel );
-	CSoundPatch		*SoundCreate( IRecipientFilter& filter, int nEntIndex, const EmitSound_t &es );
-	void			SoundDestroy( CSoundPatch *pSound );
-	void			SoundChangePitch( CSoundPatch *pSound, float pitchTarget, float deltaTime );
-	void			SoundChangeVolume( CSoundPatch *pSound, float volumeTarget, float deltaTime );
-	void			SoundFadeOut( CSoundPatch *pSound, float deltaTime, bool destroyOnFadeout );
-	float			SoundGetPitch( CSoundPatch *pSound );
-	float			SoundGetVolume( CSoundPatch *pSound );
-	string_t		SoundGetName( CSoundPatch *pSound ) { return pSound->GetName(); }
-	void			SoundSetCloseCaptionDuration( CSoundPatch *pSound, float flDuration ) { pSound->SetCloseCaptionDuration(flDuration); }
+						soundlevel_t soundlevel ) override;
+	CSoundPatch		*SoundCreate( IRecipientFilter& filter, int nEntIndex, const EmitSound_t &es ) override;
+	void			SoundDestroy( CSoundPatch *pSound ) override;
+	void			SoundChangePitch( CSoundPatch *pSound, float pitchTarget, float deltaTime ) override;
+	void			SoundChangeVolume( CSoundPatch *pSound, float volumeTarget, float deltaTime ) override;
+	void			SoundFadeOut( CSoundPatch *pSound, float deltaTime, bool destroyOnFadeout ) override;
+	float			SoundGetPitch( CSoundPatch *pSound ) override;
+	float			SoundGetVolume( CSoundPatch *pSound ) override;
+	string_t		SoundGetName( CSoundPatch *pSound ) override { return pSound->GetName(); }
+	void			SoundSetCloseCaptionDuration( CSoundPatch *pSound, float flDuration ) override { pSound->SetCloseCaptionDuration(flDuration); }
 
-	float			SoundPlayEnvelope( CSoundPatch *pSound, soundcommands_t soundCommand, envelopePoint_t *points, int numPoints );
-	float			SoundPlayEnvelope( CSoundPatch *pSound, soundcommands_t soundCommand, envelopeDescription_t *envelope );
+	float			SoundPlayEnvelope( CSoundPatch *pSound, soundcommands_t soundCommand, envelopePoint_t *points, int numPoints ) override;
+	float			SoundPlayEnvelope( CSoundPatch *pSound, soundcommands_t soundCommand, envelopeDescription_t *envelope ) override;
 
-	void			CheckLoopingSoundsForPlayer( CBasePlayer *pPlayer );
+	void			CheckLoopingSoundsForPlayer( CBasePlayer *pPlayer ) override;
 
 	// Inserts the command into the list, sorted by time
 	void			CommandInsert( SoundCommand_t *pCommand );
 
 #ifdef CLIENT_DLL
 	// CAutoClientSystem
-	virtual void Update( float frametime ) 
+	void Update( float frametime ) override 
 	{
 		SystemUpdate();
 	}
 #else
-	virtual void PreClientUpdate()
+	void PreClientUpdate() override
 	{
 		SystemUpdate();
 	}
 #endif
 
-	virtual void LevelShutdownPreEntity() 
+	void LevelShutdownPreEntity() override 
 	{
 		SystemReset();
 	}
@@ -1272,7 +1272,7 @@ CSoundEnvelopeController &CSoundEnvelopeController::GetController( void )
 class CSoundPatchSaveRestoreOps : public CClassPtrSaveRestoreOps
 {
 public:
-	virtual void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave )
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		pSave->StartBlock();
 
@@ -1288,7 +1288,7 @@ public:
 		pSave->EndBlock();
 	}
 	
-	virtual void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore )
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		pRestore->StartBlock();
 

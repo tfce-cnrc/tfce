@@ -26,10 +26,10 @@ public:
 	C_EnvProjectedTexture();
 	~C_EnvProjectedTexture();
 
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 	void	ShutDownLightHandle( void );
 
-	virtual void Simulate();
+	void Simulate() override;
 
 	void	UpdateLight( bool bForceUpdate );
 

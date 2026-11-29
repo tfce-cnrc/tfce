@@ -81,13 +81,13 @@ public:
 	void ResizeImageToContentMaxWidth( int nMaxWidth );
 
 	// set the size of the image
-	virtual void SetSize(int wide,int tall);
+	void SetSize(int wide,int tall) override;
 
 	// get the full size of a text string
-	virtual void GetContentSize(int &wide, int &tall);
+	void GetContentSize(int &wide, int &tall) override;
 
 	// draws the text
-	virtual void Paint();
+	void Paint() override;
 
 	void SetWrap( bool bWrap );
 	void RecalculateNewLinePositions();

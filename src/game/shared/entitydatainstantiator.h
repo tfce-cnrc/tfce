@@ -42,7 +42,7 @@ public:
 	{
 	}
 
-	virtual void *GetDataObject( const CBaseEntity *instance )
+	void *GetDataObject( const CBaseEntity *instance ) override
 	{
 		UtlHashHandle_t handle; 
 		HashEntry entry;
@@ -57,7 +57,7 @@ public:
 		return NULL;
 	}
 
-	virtual void *CreateDataObject( const CBaseEntity *instance )
+	void *CreateDataObject( const CBaseEntity *instance ) override
 	{
 		UtlHashHandle_t handle; 
 		HashEntry entry;
@@ -78,7 +78,7 @@ public:
 		return (void *)m_HashTable[ handle ].data;
 	}
 
-	virtual void DestroyDataObject( const CBaseEntity *instance )
+	void DestroyDataObject( const CBaseEntity *instance ) override
 	{
 		UtlHashHandle_t handle; 
 		HashEntry entry;

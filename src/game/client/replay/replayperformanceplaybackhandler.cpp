@@ -24,36 +24,36 @@ private:
 	//
 	// IReplayPerformancePlaybackController
 	//
-	virtual void OnEvent_Camera_Change_FirstPerson( float flTime, int nEntityIndex )
+	void OnEvent_Camera_Change_FirstPerson( float flTime, int nEntityIndex ) override
 	{
 		ReplayCamera()->SetMode( OBS_MODE_IN_EYE );
 		Editor_UpdateCameraModeIcon( CAM_FIRST );
 	}
 
-	virtual void OnEvent_Camera_Change_ThirdPerson( float flTime, int nEntityIndex )
+	void OnEvent_Camera_Change_ThirdPerson( float flTime, int nEntityIndex ) override
 	{
 		ReplayCamera()->SetMode( OBS_MODE_CHASE );
 		Editor_UpdateCameraModeIcon( CAM_THIRD );
 	}
 
-	virtual void OnEvent_Camera_Change_Free( float flTime )
+	void OnEvent_Camera_Change_Free( float flTime ) override
 	{
 		ReplayCamera()->SetMode( OBS_MODE_ROAMING );
 		Editor_UpdateCameraModeIcon( CAM_FREE );
 	}
 
-	virtual void OnEvent_Camera_ChangePlayer( float flTime, int nEntIndex )
+	void OnEvent_Camera_ChangePlayer( float flTime, int nEntIndex ) override
 	{
 		ReplayCamera()->SetPrimaryTarget( nEntIndex );
 	}
 
-	virtual void OnEvent_Camera_SetView( const SetViewParams_t &params )
+	void OnEvent_Camera_SetView( const SetViewParams_t &params ) override
 	{
 		ReplayCamera()->OverrideView( params.m_pOrigin, params.m_pAngles, params.m_flFov );
 		Editor_UpdateFreeCamSettings( params );
 	}
 
-	virtual void OnEvent_TimeScale( float flTime, float flScale )
+	void OnEvent_TimeScale( float flTime, float flScale ) override
 	{
 		// Update the slider position
 		Editor_UpdateTimeScale( flScale );

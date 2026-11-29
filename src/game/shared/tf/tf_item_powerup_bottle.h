@@ -31,16 +31,16 @@ public:
 
 	PowerupBottleType_t GetPowerupType( void ) const;
 
-	virtual void Precache( void );
+	void Precache( void ) override;
 
 	// reset the bottle to its initial state
 	void Reset( void );
 
 	// Unequips the item as usual, but also removes any effect it may have been granting
-	virtual void UnEquip( CBasePlayer* pOwner );
+	void UnEquip( CBasePlayer* pOwner ) override;
 
 	// Overridden so that this item can apply the effect only when it is active
-	virtual void ReapplyProvision();
+	void ReapplyProvision() override;
 
 	// @return true if the effect was applied and a charge was consumed, false otherwise
 	bool Use();
@@ -64,7 +64,7 @@ public:
 	const char* GetEffectIconName( void );
 	float GetProgress( void ) { return 0.0f; }
 
-	virtual int		GetSkin();
+	int		GetSkin() override;
 	bool IsBasePowerUpBottle( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return (iMode == 1); };
 
 protected:
@@ -78,8 +78,8 @@ protected:
 private:
 
 #ifdef TF_CLIENT_DLL
-	virtual void FireGameEvent( IGameEvent *event );
-	virtual int GetWorldModelIndex( void );
+	void FireGameEvent( IGameEvent *event ) override;
+	int GetWorldModelIndex( void ) override;
 #endif 
 
 	float m_flLastSpawnTime;

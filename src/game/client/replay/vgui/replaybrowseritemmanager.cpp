@@ -26,27 +26,27 @@ extern IReplayMovieManager *g_pReplayMovieManager;
 class CReplayItemManager : public IReplayItemManager
 {
 public:
-	virtual int GetItemCount()
+	int GetItemCount() override
 	{
 		return g_pReplayManager->GetReplayCount();
 	}
 
-	virtual void GetItems( CUtlLinkedList< IQueryableReplayItem *, int > &items )
+	void GetItems( CUtlLinkedList< IQueryableReplayItem *, int > &items ) override
 	{
 		g_pReplayManager->GetReplaysAsQueryableItems( items );
 	}
 
-	virtual IQueryableReplayItem *GetItem( ReplayItemHandle_t hItem )
+	IQueryableReplayItem *GetItem( ReplayItemHandle_t hItem ) override
 	{
 		return static_cast< CReplay * >( g_pReplayManager->GetReplay( (ReplayHandle_t)hItem ) );
 	}
 
-	virtual bool AreItemsMovies()
+	bool AreItemsMovies() override
 	{
 		return false;
 	}
 
-	virtual void DeleteItem( Panel *pPage, ReplayItemHandle_t hItem, bool bNotifyUI )
+	void DeleteItem( Panel *pPage, ReplayItemHandle_t hItem, bool bNotifyUI ) override
 	{
 		g_pReplayManager->DeleteReplay( (ReplayHandle_t)hItem, bNotifyUI );
 	}
@@ -57,27 +57,27 @@ public:
 class CMovieItemManager : public IReplayItemManager
 {
 public:
-	virtual int GetItemCount()
+	int GetItemCount() override
 	{
 		return g_pReplayMovieManager->GetMovieCount();
 	}
 
-	virtual void GetItems( CUtlLinkedList< IQueryableReplayItem *, int > &items )
+	void GetItems( CUtlLinkedList< IQueryableReplayItem *, int > &items ) override
 	{
 		g_pReplayMovieManager->GetMoviesAsQueryableItems( items );
 	}
 
-	virtual IQueryableReplayItem *GetItem( ReplayItemHandle_t hItem )
+	IQueryableReplayItem *GetItem( ReplayItemHandle_t hItem ) override
 	{
 		return g_pReplayMovieManager->GetMovie( (ReplayHandle_t)hItem );
 	}
 
-	virtual bool AreItemsMovies()
+	bool AreItemsMovies() override
 	{
 		return true;
 	}
 
-	virtual void DeleteItem( Panel *pPage, ReplayItemHandle_t hItem, bool bNotifyUI )
+	void DeleteItem( Panel *pPage, ReplayItemHandle_t hItem, bool bNotifyUI ) override
 	{
 		CReplayBrowserBasePage *pBasePage = static_cast< CReplayBrowserBasePage * >( pPage );
 

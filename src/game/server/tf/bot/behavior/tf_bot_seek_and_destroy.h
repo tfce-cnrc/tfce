@@ -17,23 +17,23 @@ class CTFBotSeekAndDestroy : public Action< CTFBot >
 public:
 	CTFBotSeekAndDestroy( float duration = -1.0f );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
-	virtual EventDesiredResult< CTFBot > OnStuck( CTFBot *me );
-	virtual EventDesiredResult< CTFBot > OnMoveToSuccess( CTFBot *me, const Path *path );
-	virtual EventDesiredResult< CTFBot > OnMoveToFailure( CTFBot *me, const Path *path, MoveToFailureType reason );
+	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
+	EventDesiredResult< CTFBot > OnMoveToSuccess( CTFBot *me, const Path *path ) override;
+	EventDesiredResult< CTFBot > OnMoveToFailure( CTFBot *me, const Path *path, MoveToFailureType reason ) override;
 
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;					// is it time to retreat?
-	virtual QueryResultType ShouldHurry( const INextBot *me ) const;					// are we in a hurry?
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;					// is it time to retreat?
+	QueryResultType ShouldHurry( const INextBot *me ) const override;					// are we in a hurry?
 
-	virtual EventDesiredResult< CTFBot > OnTerritoryCaptured( CTFBot *me, int territoryID );
-	virtual EventDesiredResult< CTFBot > OnTerritoryLost( CTFBot *me, int territoryID );
-	virtual EventDesiredResult< CTFBot > OnTerritoryContested( CTFBot *me, int territoryID );
+	EventDesiredResult< CTFBot > OnTerritoryCaptured( CTFBot *me, int territoryID ) override;
+	EventDesiredResult< CTFBot > OnTerritoryLost( CTFBot *me, int territoryID ) override;
+	EventDesiredResult< CTFBot > OnTerritoryContested( CTFBot *me, int territoryID ) override;
 
-	virtual const char *GetName( void ) const	{ return "SeekAndDestroy"; };
+	const char *GetName( void ) const override	{ return "SeekAndDestroy"; };
 
 private:
 	CTFNavArea *m_goalArea;

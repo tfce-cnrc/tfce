@@ -190,7 +190,7 @@ public:
 	
 	}
 
-	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		Assert( dynamic_cast<CBaseEntity*>(pHandleEntity) );
 		CBaseEntity *pTestEntity = static_cast<CBaseEntity*>(pHandleEntity);
@@ -505,7 +505,7 @@ void CPhysicsPushedEntities::RestoreEntities( )
 class CTraceFilterAgainstEntityList : public ITraceFilter
 {
 public:
-	virtual bool ShouldHitEntity( IHandleEntity *pEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pEntity, int contentsMask ) override
 	{
 		for ( int i = m_entityList.Count()-1; i >= 0; --i )
 		{
@@ -516,7 +516,7 @@ public:
 		return false;
 	}
 
-	virtual TraceType_t	GetTraceType() const
+	TraceType_t	GetTraceType() const override
 	{
 		return TRACE_ENTITIES_ONLY;
 	}
@@ -555,7 +555,7 @@ public:
 
 	}
 
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity )
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override
 	{
 		CBaseEntity *pCheck = GetPushableEntity( pHandleEntity );
 		if ( !pCheck )

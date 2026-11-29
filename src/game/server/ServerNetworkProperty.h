@@ -31,15 +31,15 @@ public:
 
 public:
 // IServerNetworkable implementation.
-	virtual IHandleEntity  *GetEntityHandle( );
-	virtual edict_t			*GetEdict() const;
-	virtual CBaseNetworkable* GetBaseNetworkable();
-	virtual CBaseEntity*	GetBaseEntity();
-	virtual ServerClass*	GetServerClass();
-	virtual const char*		GetClassName() const;
-	virtual void			Release();
-	virtual int				AreaNum() const;
-	virtual PVSInfo_t*		GetPVSInfo();
+	IHandleEntity  *GetEntityHandle( ) override;
+	edict_t			*GetEdict() const override;
+	CBaseNetworkable* GetBaseNetworkable() override;
+	CBaseEntity*	GetBaseEntity() override;
+	ServerClass*	GetServerClass() override;
+	const char*		GetClassName() const override;
+	void			Release() override;
+	int				AreaNum() const override;
+	PVSInfo_t*		GetPVSInfo() override;
 
 public:
 	// Other public methods
@@ -96,7 +96,7 @@ public:
 	bool IsInPVS( const edict_t *pRecipient, const void *pvs, int pvssize );
 
 	// Called by the timed event manager when it's time to detect a state change.
-	virtual void FireEvent();
+	void FireEvent() override;
 
 	// Recomputes PVS information
 	void RecomputePVSInformation();

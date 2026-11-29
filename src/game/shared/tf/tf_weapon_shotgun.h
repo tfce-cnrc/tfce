@@ -48,13 +48,13 @@ public:
 
 	CTFShotgun();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SHOTGUN_PRIMARY; }
-	virtual void	PrimaryAttack();
-	virtual void	PlayWeaponShootSound( void );
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SHOTGUN_PRIMARY; }
+	void	PrimaryAttack() override;
+	void	PlayWeaponShootSound( void ) override;
 
 #ifdef GAME_DLL
-	virtual void	OnBulletHit( CBaseEntity *pTarget ) OVERRIDE;
-	virtual CDmgAccumulator	*GetDmgAccumulator( void ) { return &m_Accumulator; }
+	void	OnBulletHit( CBaseEntity *pTarget ) OVERRIDE;
+	CDmgAccumulator	*GetDmgAccumulator( void ) override { return &m_Accumulator; }
 #endif // GAME_DLL
 	
 protected:
@@ -90,23 +90,23 @@ public:
 
 	CTFShotgun_Revenge();
 
-	virtual int			GetWeaponID( void ) const		{ return TF_WEAPON_SENTRY_REVENGE; }
+	int			GetWeaponID( void ) const override		{ return TF_WEAPON_SENTRY_REVENGE; }
 
-	void				Precache();
-	virtual void		PrimaryAttack();
+	void				Precache() override;
+	void		PrimaryAttack() override;
 	virtual void		SentryKilled( int iKills );
-	virtual bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
-	virtual bool		Deploy( void );
-	virtual int         GetCustomDamageType() const;
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool		Deploy( void ) override;
+	int         GetCustomDamageType() const override;
 	int					GetCount( void );
 	float				GetProgress( void ) { return 0.f; }
 	const char*			GetEffectLabelText( void ) { return "#TF_REVENGE"; }
 
 #ifdef CLIENT_DLL
-	virtual void		SetWeaponVisible( bool visible );
-	virtual int			GetWorldModelIndex( void );
+	void		SetWeaponVisible( bool visible ) override;
+	int			GetWorldModelIndex( void ) override;
 #else
-	virtual void		Detach();
+	void		Detach() override;
 #endif
 };
 
@@ -118,16 +118,16 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SCATTERGUN; }
-	virtual bool	Reload( void );
-	virtual void	FireBullet( CTFPlayer *pPlayer );
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SCATTERGUN; }
+	bool	Reload( void ) override;
+	void	FireBullet( CTFPlayer *pPlayer ) override;
 	virtual void	ApplyPostHitEffects( const CTakeDamageInfo &inputInfo, CTFPlayer *pPlayer );
-	virtual void	FinishReload( void );
+	void	FinishReload( void ) override;
 	virtual bool	HasKnockback( void );
 	bool			HasSelfKnockback( void );
 
 #ifdef GAME_DLL
-	virtual void	Equip( CBaseCombatCharacter *pOwner );
+	void	Equip( CBaseCombatCharacter *pOwner ) override;
 #endif // GAME_DLL
 };
 
@@ -138,7 +138,7 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SHOTGUN_SOLDIER; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SHOTGUN_SOLDIER; }
 };
 
 // Secondary version. Different weapon slot, different ammo
@@ -149,7 +149,7 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SHOTGUN_HWG; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SHOTGUN_HWG; }
 };
 
 class CTFShotgun_Pyro : public CTFShotgun
@@ -159,7 +159,7 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SHOTGUN_PYRO; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SHOTGUN_PYRO; }
 };
 
 class CTFSodaPopper : public CTFScatterGun
@@ -169,10 +169,10 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SODA_POPPER; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SODA_POPPER; }
 
-	virtual void	ItemBusyFrame( void );
-	virtual void	SecondaryAttack( void );
+	void	ItemBusyFrame( void ) override;
+	void	SecondaryAttack( void ) override;
 
 	const char*		GetEffectLabelText( void )			{ return "#TF_HYPE"; }
 	float			GetProgress( void );
@@ -185,7 +185,7 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_PEP_BRAWLER_BLASTER; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_PEP_BRAWLER_BLASTER; }
 
 	const char*		GetEffectLabelText( void )			{ return "#TF_Boost"; }
 	float			GetProgress( void );
@@ -198,10 +198,10 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_SHOTGUN_BUILDING_RESCUE; }
-	virtual float	GetProjectileSpeed( void );
-	virtual float   GetProjectileGravity( void );
-	virtual bool	IsViewModelFlipped( void );
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SHOTGUN_BUILDING_RESCUE; }
+	float	GetProjectileSpeed( void ) override;
+	float   GetProjectileGravity( void ) override;
+	bool	IsViewModelFlipped( void ) override;
 };
 
 #endif // TF_WEAPON_SHOTGUN_H

@@ -27,11 +27,11 @@ public:
 	CTFInput()
 		: m_angThirdPersonOffset( 0.f, 0.f, 0.f )
 	{}
-	virtual		float		CAM_CapYaw( float fVal ) const OVERRIDE;
-	virtual		float		CAM_CapPitch( float fVal ) const OVERRIDE;
-	virtual		void		AdjustYaw( float speed, QAngle& viewangles );
-	virtual		float		JoyStickAdjustYaw( float flSpeed ) OVERRIDE;
-	virtual void ApplyMouse( QAngle& viewangles, CUserCmd *cmd, float mouse_x, float mouse_y ) OVERRIDE;
+	float		CAM_CapYaw( float fVal ) const OVERRIDE;
+	float		CAM_CapPitch( float fVal ) const OVERRIDE;
+	void		AdjustYaw( float speed, QAngle& viewangles ) override;
+	float		JoyStickAdjustYaw( float flSpeed ) OVERRIDE;
+	void ApplyMouse( QAngle& viewangles, CUserCmd *cmd, float mouse_x, float mouse_y ) OVERRIDE;
 private:
 
 	QAngle m_angThirdPersonOffset;

@@ -19,8 +19,8 @@ class CBaseGrenadeConcussion : public CBaseGrenade
 public:
 	DECLARE_CLASS( CBaseGrenadeConcussion, CBaseGrenade );
 
-	void Spawn( void );
-	void Precache( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
 	void FallThink(void);
 	void ExplodeConcussion( CBaseEntity *pOther );
 

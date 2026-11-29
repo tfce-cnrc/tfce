@@ -32,38 +32,38 @@ public:
 
 	CTFGrapplingHook();
 
-	virtual void	Precache() OVERRIDE;
-	virtual CBaseEntity *FireProjectile( CTFPlayer *pPlayer ) OVERRIDE;
-	virtual void	ItemPostFrame( void ) OVERRIDE;
-	virtual bool	CanAttack( void ) OVERRIDE;
-	virtual void	PrimaryAttack( void ) OVERRIDE;
-	virtual bool	Deploy( void ) OVERRIDE;
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
-	virtual void	GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffset, Vector *vecSrc, QAngle *angForward, bool bHitTeammates = true, float flEndDist = 2000.f ) OVERRIDE;
+	void	Precache() OVERRIDE;
+	CBaseEntity *FireProjectile( CTFPlayer *pPlayer ) OVERRIDE;
+	void	ItemPostFrame( void ) OVERRIDE;
+	bool	CanAttack( void ) OVERRIDE;
+	void	PrimaryAttack( void ) OVERRIDE;
+	bool	Deploy( void ) OVERRIDE;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
+	void	GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffset, Vector *vecSrc, QAngle *angForward, bool bHitTeammates = true, float flEndDist = 2000.f ) OVERRIDE;
 
-	virtual int		GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_GRAPPLINGHOOK; }
-	virtual float	GetProjectileSpeed( void ) OVERRIDE;
-	virtual float	GetProjectileGravity( void ) OVERRIDE { return 0.f; }
-	virtual int		GetWeaponProjectileType( void ) const OVERRIDE { return TF_PROJECTILE_GRAPPLINGHOOK; }
-	virtual bool	ShouldRemoveDisguiseOnPrimaryAttack() const OVERRIDE { return false; }
-	virtual bool	ShouldRemoveInvisibilityOnPrimaryAttack() const OVERRIDE { return false; }
-	virtual int		GetCanAttackFlags() const OVERRIDE { return TF_CAN_ATTACK_FLAG_GRAPPLINGHOOK; }
+	int		GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_GRAPPLINGHOOK; }
+	float	GetProjectileSpeed( void ) OVERRIDE;
+	float	GetProjectileGravity( void ) OVERRIDE { return 0.f; }
+	int		GetWeaponProjectileType( void ) const OVERRIDE { return TF_PROJECTILE_GRAPPLINGHOOK; }
+	bool	ShouldRemoveDisguiseOnPrimaryAttack() const OVERRIDE { return false; }
+	bool	ShouldRemoveInvisibilityOnPrimaryAttack() const OVERRIDE { return false; }
+	int		GetCanAttackFlags() const OVERRIDE { return TF_CAN_ATTACK_FLAG_GRAPPLINGHOOK; }
 
-	virtual bool	SendWeaponAnim( int iActivity );
+	bool	SendWeaponAnim( int iActivity ) override;
 
-	virtual void	PlayWeaponShootSound( void ) OVERRIDE;
+	void	PlayWeaponShootSound( void ) OVERRIDE;
 
 #ifdef CLIENT_DLL
-	virtual void	UpdateOnRemove() OVERRIDE;
-	virtual void	OnDataChanged( DataUpdateType_t type ) OVERRIDE;
+	void	UpdateOnRemove() OVERRIDE;
+	void	OnDataChanged( DataUpdateType_t type ) OVERRIDE;
 #endif // CLIENT_DLL
 
 
 	// acttable override
-	virtual acttable_t *ActivityList( int &iActivityCount ) OVERRIDE;
+	acttable_t *ActivityList( int &iActivityCount ) OVERRIDE;
 
 	// poseparam override
-	virtual poseparamtable_t *GetPlayerPoseParamList( int &iPoseParamCount ) OVERRIDE;
+	poseparamtable_t *GetPlayerPoseParamList( int &iPoseParamCount ) OVERRIDE;
 
 #ifdef GAME_DLL
 	void			ActivateRune();

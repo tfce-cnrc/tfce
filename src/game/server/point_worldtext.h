@@ -11,10 +11,10 @@ public:
 	CPointWorldText();
 	virtual ~CPointWorldText();
 
-	virtual void Spawn( void ) OVERRIDE;
+	void Spawn( void ) OVERRIDE;
 
-	virtual bool KeyValue( const char *szKeyName, const char *szValue ) OVERRIDE;
-	virtual int  UpdateTransmitState() OVERRIDE;
+	bool KeyValue( const char *szKeyName, const char *szValue ) OVERRIDE;
+	int  UpdateTransmitState() OVERRIDE;
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();

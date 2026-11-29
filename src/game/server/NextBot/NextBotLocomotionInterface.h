@@ -42,8 +42,8 @@ public:
 	ILocomotion( INextBot *bot );
 	virtual ~ILocomotion();
 	
-	virtual void Reset( void );								// (EXTEND) reset to initial state
-	virtual void Update( void );							// (EXTEND) update internal state
+	void Reset( void ) override;								// (EXTEND) reset to initial state
+	void Update( void ) override;							// (EXTEND) update internal state
 	
 	//
 	// The primary locomotive method
@@ -89,9 +89,9 @@ public:
 	virtual float GetSpeedLimit( void ) const { return 1000.0f; }	// get maximum speed bot can reach, regardless of desired speed
 
 	virtual bool IsOnGround( void ) const;					// return true if standing on something
-	virtual void OnLeaveGround( CBaseEntity *ground ) { }	// invoked when bot leaves ground for any reason
+	void OnLeaveGround( CBaseEntity *ground ) override { }	// invoked when bot leaves ground for any reason
 	void ScriptOnLeaveGround( HSCRIPT hGround ) { this->OnLeaveGround( ToEnt( hGround ) ); }
-	virtual void OnLandOnGround( CBaseEntity *ground ) { }	// invoked when bot lands on the ground after being in the air
+	void OnLandOnGround( CBaseEntity *ground ) override { }	// invoked when bot lands on the ground after being in the air
 	void ScriptOnLandOnGround( HSCRIPT hGround ) { this->OnLandOnGround( ToEnt( hGround ) ); }
 	virtual CBaseEntity *GetGround( void ) const;			// return the current ground entity or NULL if not on the ground
 	HSCRIPT ScriptGetGround( void ) const { return ToHScript( this->GetGround() ); }

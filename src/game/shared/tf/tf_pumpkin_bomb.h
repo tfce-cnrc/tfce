@@ -17,7 +17,7 @@ class CTFPumpkinBombShim : public CBaseAnimating
 {
 	virtual void PumpkinTouch( CBaseEntity *pOther ) = 0;
 public:
-	void	Touch( CBaseEntity *pOther ) { return PumpkinTouch( pOther ) ; }
+	void	Touch( CBaseEntity *pOther ) override { return PumpkinTouch( pOther ) ; }
 };
 
 DECLARE_AUTO_LIST( ITFPumpkinBomb );
@@ -31,22 +31,22 @@ public:
 	CTFPumpkinBomb();
 	~CTFPumpkinBomb() {}
 
-	virtual void	Precache( void );
-	virtual void	Spawn( void );
+	void	Precache( void ) override;
+	void	Spawn( void ) override;
 	void			Break( void );
-	virtual void	PumpkinTouch( CBaseEntity *pOther ) OVERRIDE;
+	void	PumpkinTouch( CBaseEntity *pOther ) OVERRIDE;
 
 	void			SetInitParams( float scale, float damage, float radius, int iTeam, float flLifeTime );
 
 	void			RemovePumpkin();
 
 #ifdef GAME_DLL
-	virtual void	Event_Killed( const CTakeDamageInfo &info );
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
+	void	Event_Killed( const CTakeDamageInfo &info ) override;
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
 
 	void			SetSpell( bool bSpell ) { m_bIsSpell = bSpell; }
 
-	virtual bool	IsProjectileCollisionTarget( void ) const OVERRIDE { return true; }
+	bool	IsProjectileCollisionTarget( void ) const OVERRIDE { return true; }
 #endif
 
 private:

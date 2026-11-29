@@ -28,7 +28,7 @@ public:
 	  {
 	  }
 
-	  virtual float GetFloat() const
+	  float GetFloat() const override
 	  {
 		  // Used temporarily for CS kill cam.
 		  if ( g_bForceCLPredictOff )
@@ -67,7 +67,7 @@ public:
 	  {
 	  }
 
-	  virtual float GetFloat() const
+	  float GetFloat() const override
 	  {
 		  static const ConVar *pMin = g_pCVar->FindVar( "sv_client_min_interp_ratio" );
 		  static const ConVar *pMax = g_pCVar->FindVar( "sv_client_max_interp_ratio" );
@@ -101,7 +101,7 @@ public:
 	  {
 	  }
 
-	  virtual float GetFloat() const
+	  float GetFloat() const override
 	  {
 		  static const ConVar *pUpdateRate = g_pCVar->FindVar( "cl_updaterate" );
 		  static const ConVar *pMin = g_pCVar->FindVar( "sv_client_min_interp_ratio" );

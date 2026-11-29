@@ -29,11 +29,11 @@ public:
 	C_SlideshowDisplay();
 	virtual ~C_SlideshowDisplay();
 
-	void Spawn( void );
+	void Spawn( void ) override;
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
-	void ClientThink( void );
+	void ClientThink( void ) override;
 
 	bool IsEnabled( void ) { return m_bEnabled; }
 

@@ -22,13 +22,13 @@ class CTFOptionsSubKeyboard : public CTFOptionsTab
 public:
 	CTFOptionsSubKeyboard( vgui::Panel *pParent );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
-	virtual void	OnPageCancel() OVERRIDE;
-	virtual void	OnPageHide() OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
-	virtual void	OnTick() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
+	void	OnPageCancel() OVERRIDE;
+	void	OnPageHide() OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	OnTick() OVERRIDE;
 
 private:
 	MESSAGE_FUNC_INT( OnRowDoubleLeftClick, "RowDoubleLeftClick", itemID );

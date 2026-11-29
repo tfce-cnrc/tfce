@@ -42,7 +42,7 @@ public:
 
 	CTFWearableDemoShield();
 
-	virtual void Precache();
+	void Precache() override;
 
 	void DoSpecialAction( CTFPlayer *pPlayer );
 	void EndSpecialAction( CTFPlayer *pPlayer );
@@ -52,8 +52,8 @@ public:
 	void DoCharge( CTFPlayer *pPlayer );
 	void ShieldBash( CTFPlayer *pPlayer, float flCurrentChargeMeter );
 
-	virtual void Equip( CBasePlayer* pOwner );
-	virtual void UnEquip( CBasePlayer* pOwner );
+	void Equip( CBasePlayer* pOwner ) override;
+	void UnEquip( CBasePlayer* pOwner ) override;
 
 	float CalculateChargeDamage( float flCurrentChargeMeter );
 	Vector GetShieldDamageForce( float flCurrentChargeMeter );
@@ -74,7 +74,7 @@ public:
 	CTFWearableRazorback() {}
 
 	// IHasGenericMeter
-	virtual void OnResourceMeterFilled() OVERRIDE;
+	void OnResourceMeterFilled() OVERRIDE;
 };
 
 

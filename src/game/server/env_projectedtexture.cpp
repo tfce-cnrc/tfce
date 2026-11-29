@@ -23,11 +23,11 @@ public:
 	DECLARE_SERVERCLASS();
 
 	CEnvProjectedTexture();
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
 	// Always transmit to clients
-	virtual int UpdateTransmitState();
-	virtual void Activate( void );
+	int UpdateTransmitState() override;
+	void Activate( void ) override;
 
 	void InputTurnOn( inputdata_t &inputdata );
 	void InputTurnOff( inputdata_t &inputdata );

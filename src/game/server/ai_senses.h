@@ -148,8 +148,8 @@ public:
 	virtual void 	AddEntity( CBaseEntity *pEntity );
 
 private:
-	virtual void 	OnEntitySpawned( CBaseEntity *pEntity );
-	virtual void 	OnEntityDeleted( CBaseEntity *pEntity );
+	void 	OnEntitySpawned( CBaseEntity *pEntity ) override;
+	void 	OnEntityDeleted( CBaseEntity *pEntity ) override;
 
 	CUtlVector<EHANDLE> m_SensedObjects;
 };

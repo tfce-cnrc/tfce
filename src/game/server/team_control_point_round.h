@@ -23,8 +23,8 @@ class CTeamControlPointRound : public CBaseEntity
 	DECLARE_CLASS( CTeamControlPointRound, CBaseEntity );
 
 public:
-	virtual void Spawn( void );	
-	virtual void Activate( void );	
+	void Spawn( void ) override;	
+	void Activate( void ) override;	
 
 	bool IsDisabled( void ){ return m_bDisabled; }
 

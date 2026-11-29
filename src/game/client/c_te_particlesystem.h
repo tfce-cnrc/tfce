@@ -88,8 +88,8 @@ public:
 
 // IParticleEffect overrides.	
 public:
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 private:
 					CTEParticleRenderer( const char *pDebugName );

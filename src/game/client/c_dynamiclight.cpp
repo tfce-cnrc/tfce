@@ -27,10 +27,10 @@ public:
 	C_DynamicLight();
 
 public:
-	void	OnDataChanged(DataUpdateType_t updateType);
-	bool	ShouldDraw();
-	void	ClientThink( void );
-	void	Release( void );
+	void	OnDataChanged(DataUpdateType_t updateType) override;
+	bool	ShouldDraw() override;
+	void	ClientThink( void ) override;
+	void	Release( void ) override;
 
 	unsigned char	m_Flags;
 	unsigned char	m_LightStyle;

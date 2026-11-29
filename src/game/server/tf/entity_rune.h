@@ -45,14 +45,14 @@ public:
 	CTFRune();
 	~CTFRune();
 
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual void	Precache( void ) OVERRIDE;
-	virtual bool	MyTouch( CBasePlayer *pPlayer );
+	void	Spawn( void ) OVERRIDE;
+	void	Precache( void ) OVERRIDE;
+	bool	MyTouch( CBasePlayer *pPlayer ) override;
 	static CTFRune*	CreateRune( const Vector &vecOrigin, RuneTypes_t nType, int nTeam, bool bShouldReposition, bool bApplyForce, Vector vecSpawnDirection = vec3_origin );
 	static bool		RepositionRune( RuneTypes_t nType, int nTeamNumber );
 	float			GetRuneRepositionTime( void );
 
-	virtual const char *GetDefaultPowerupModel( void )
+	const char *GetDefaultPowerupModel( void ) override
 	{
 		if ( m_nRuneType == RUNE_STRENGTH )
 		{
@@ -105,12 +105,12 @@ public:
 		return TF_RUNE_STRENGTH;
 	}
 	
-	virtual int		UpdateTransmitState( void ) OVERRIDE;
-	virtual	int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
+	int		UpdateTransmitState( void ) OVERRIDE;
+	int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
 
 protected:
 	bool m_bApplyForce;
-	virtual void ComeToRest( void );
+	void ComeToRest( void ) override;
 	Vector m_vecSpawnDirection;
 
 private:
@@ -137,11 +137,11 @@ public:
 
 	CTFRuneTemp();
 
-	virtual void		Spawn( void ) OVERRIDE;
-	virtual void		Precache( void ) OVERRIDE;
-	virtual bool		MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
-	virtual const char 	*GetDefaultPowerupModel( void ) OVERRIDE { return TF_RUNE_TEMP_CRIT; }
-	virtual float		GetRespawnDelay( void ) OVERRIDE;
+	void		Spawn( void ) OVERRIDE;
+	void		Precache( void ) OVERRIDE;
+	bool		MyTouch( CBasePlayer *pPlayer ) OVERRIDE;
+	const char 	*GetDefaultPowerupModel( void ) OVERRIDE { return TF_RUNE_TEMP_CRIT; }
+	float		GetRespawnDelay( void ) OVERRIDE;
 		
 protected:
 	void	TempRuneRespawnThink( void );
@@ -176,7 +176,7 @@ public:
 
 	CTFRuneTempUber();
 
-	virtual const char 	*GetDefaultPowerupModel( void ) OVERRIDE { return TF_RUNE_TEMP_UBER; }
+	const char 	*GetDefaultPowerupModel( void ) OVERRIDE { return TF_RUNE_TEMP_UBER; }
 
 };
 
@@ -193,7 +193,7 @@ public:
 	CTFInfoPowerupSpawn();
 	DECLARE_DATADESC();
 	
-	virtual void Spawn() OVERRIDE;
+	void Spawn() OVERRIDE;
 
 	bool IsDisabled() const { return m_bDisabled; }
 	bool HasRune() const { return m_hRune != NULL; }

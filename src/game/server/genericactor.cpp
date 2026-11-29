@@ -37,12 +37,12 @@ class CGenericActor : public CAI_BaseActor
 public:
 	DECLARE_CLASS( CGenericActor, CAI_BaseActor );
 
-	void	Spawn( void );
-	void	Precache( void );
-	float	MaxYawSpeed( void );
-	Class_T Classify ( void );
-	void	HandleAnimEvent( animevent_t *pEvent );
-	int		GetSoundInterests ( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	float	MaxYawSpeed( void ) override;
+	Class_T Classify ( void ) override;
+	void	HandleAnimEvent( animevent_t *pEvent ) override;
+	int		GetSoundInterests ( void ) override;
 
 	
 	void	TempGunEffect( void );
@@ -196,7 +196,7 @@ public:
 	//void Precache( void );
 	//void Think( void );
 
-	virtual void ProcessSceneEvents( void );
+	void ProcessSceneEvents( void ) override;
 
 	// Don't treat as a live target
 	//virtual bool IsAlive( void ) { return FALSE; }

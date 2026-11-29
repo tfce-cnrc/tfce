@@ -655,7 +655,7 @@ static unsigned long	g_iPreviousBoneCounter = (unsigned)-1;
 
 class C_BaseAnimatingGameSystem : public CAutoGameSystem
 {
-	void LevelShutdownPostEntity()
+	void LevelShutdownPostEntity() override
 	{
 		g_iPreviousBoneCounter = (unsigned)-1;
 		if ( g_PreviousBoneSetups.Count() != 0 )
@@ -2332,7 +2332,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		if ( CTraceFilterSimple::ShouldHitEntity(pServerEntity, contentsMask) )
 		{
@@ -6149,9 +6149,9 @@ public:
 	{
 	}
 
-	bool	ShouldDraw( void );
-	int		DrawModel( int flags );
-	bool	TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
+	bool	ShouldDraw( void ) override;
+	int		DrawModel( int flags ) override;
+	bool	TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
 
 private:
 	int m_modelIndex;

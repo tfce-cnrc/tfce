@@ -131,7 +131,7 @@ public:
 private:
 	friend class CAI_NetworkManager;
 
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity );
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override;
 
 	int				GetCachedNearestNode(const Vector &checkPos, CAI_BaseNPC *pNPC, int *pCachePos );
 	void			SetCachedNearestNode(const Vector &checkPos, int nodeID, Hull_t nHull);

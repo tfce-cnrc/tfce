@@ -238,8 +238,8 @@ class CEnvLight : public CLight
 public:
 	DECLARE_CLASS( CEnvLight, CLight );
 
-	bool	KeyValue( const char *szKeyName, const char *szValue ); 
-	void	Spawn( void );
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override; 
+	void	Spawn( void ) override;
 };
 
 LINK_ENTITY_TO_CLASS( light_environment, CEnvLight );

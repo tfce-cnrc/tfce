@@ -30,15 +30,15 @@ public:
 	CBuySubMenu(vgui::Panel *parent,const char *name = "BuySubMenu");
 	~CBuySubMenu();
 
-	virtual void SetVisible( bool state );
+	void SetVisible( bool state ) override;
 	virtual void DeleteSubPanels();
 		
 protected:
 
 	// command callbacks
-	virtual void OnCommand( const char *command );
-	virtual vgui::WizardSubPanel *GetNextSubPanel(); // this is the last menu in the list
-	virtual vgui::Panel *CreateControlByName(const char *controlName);
+	void OnCommand( const char *command ) override;
+	vgui::WizardSubPanel *GetNextSubPanel() override; // this is the last menu in the list
+	vgui::Panel *CreateControlByName(const char *controlName) override;
 	virtual CBuySubMenu* CreateNewSubMenu();
 	virtual MouseOverPanelButton* CreateNewMouseOverPanelButton(vgui::EditablePanel *panel);
 	

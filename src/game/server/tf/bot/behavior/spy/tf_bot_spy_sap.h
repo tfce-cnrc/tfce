@@ -14,20 +14,20 @@ public:
 	CTFBotSpySap( CBaseObject *sapTarget );
 	virtual ~CTFBotSpySap() { }
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
 
-	virtual ActionResult< CTFBot >	OnSuspend( CTFBot *me, Action< CTFBot > *interruptingAction );
-	virtual ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction );
+	ActionResult< CTFBot >	OnSuspend( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
+	ActionResult< CTFBot >	OnResume( CTFBot *me, Action< CTFBot > *interruptingAction ) override;
 
-	virtual EventDesiredResult< CTFBot > OnStuck( CTFBot *me );
+	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
 
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;	// should we attack "them"?
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;							// is it time to retreat?
-	virtual QueryResultType IsHindrance( const INextBot *me, CBaseEntity *blocker ) const;		// use this to signal the enemy we are focusing on, so we dont avoid them
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;	// should we attack "them"?
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;							// is it time to retreat?
+	QueryResultType IsHindrance( const INextBot *me, CBaseEntity *blocker ) const override;		// use this to signal the enemy we are focusing on, so we dont avoid them
 
-	virtual const char *GetName( void ) const	{ return "SpySap"; };
+	const char *GetName( void ) const override	{ return "SpySap"; };
 
 private:
 	CHandle< CBaseObject > m_sapTarget;

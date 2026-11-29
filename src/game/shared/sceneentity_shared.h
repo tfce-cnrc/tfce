@@ -102,10 +102,10 @@ public:
 class CSceneTokenProcessor : public ISceneTokenProcessor
 {
 public:
-	const char	*CurrentToken( void );
-	bool		GetToken( bool crossline );
-	bool		TokenAvailable( void );
-	void		Error( PRINTF_FORMAT_STRING const char *fmt, ... );
+	const char	*CurrentToken( void ) override;
+	bool		GetToken( bool crossline ) override;
+	bool		TokenAvailable( void ) override;
+	void		Error( PRINTF_FORMAT_STRING const char *fmt, ... ) override;
 	void		SetBuffer( char *buffer );
 private:
 	const char	*m_pBuffer;

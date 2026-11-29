@@ -41,9 +41,9 @@ public:
 	void SetBarInset( int pixels );
 	int GetBarInset( void );
 	
-	virtual void ApplySettings(KeyValues *inResourceData);
-	virtual void GetSettings(KeyValues *outResourceData);
-	virtual const char *GetDescription();
+	void ApplySettings(KeyValues *inResourceData) override;
+	void GetSettings(KeyValues *outResourceData) override;
+	const char *GetDescription() override;
 
 	// returns the number of segment blocks drawn
 	int GetDrawnSegmentCount();
@@ -66,10 +66,10 @@ public:
 	void SetHomeColor( const Color &color ) { m_HomeColor = color; }
 
 protected:
-	virtual void Paint();
+	void Paint() override;
 	void PaintSegment( int &x, int &y, int tall, int wide, Color color, bool bHome );
-	virtual void PaintBackground();
-	virtual void ApplySchemeSettings(IScheme *pScheme);
+	void PaintBackground() override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
 	MESSAGE_FUNC_PARAMS( OnDialogVariablesChanged, "DialogVariables", dialogVariables );
 	/* CUSTOM MESSAGE HANDLING
 		"SetAnalogValue"
@@ -101,7 +101,7 @@ class ContinuousAnalogBar : public AnalogBar
 public:
 	ContinuousAnalogBar(Panel *parent, const char *panelName);
 
-	virtual void Paint();
+	void Paint() override;
 };
 
 } // namespace vgui

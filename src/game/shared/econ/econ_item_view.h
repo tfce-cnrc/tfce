@@ -191,7 +191,7 @@ public:
 	bool 				operator==( const CEconItemView &other ) const;
 	bool				operator!=( const CEconItemView &other ) const	{ return !operator==( other ); }
 
-	virtual const GameItemDefinition_t *GetItemDefinition() const
+	const GameItemDefinition_t *GetItemDefinition() const override
 	{
 		return GetStaticData();
 	}
@@ -199,19 +199,19 @@ public:
 public:
 
 	// IEconItemInterface implementation.
-	virtual itemid_t		GetID() const { return GetItemID(); }
-	virtual style_index_t	GetStyle() const;
-	virtual uint8			GetFlags() const;
-	virtual eEconItemOrigin GetOrigin() const;
-	virtual int				GetQuantity() const;
+	itemid_t		GetID() const override { return GetItemID(); }
+	style_index_t	GetStyle() const override;
+	uint8			GetFlags() const override;
+	eEconItemOrigin GetOrigin() const override;
+	int				GetQuantity() const override;
 	uint64					GetOriginalID() const { return GetSOCData() ? GetSOCData()->GetOriginalID() : 0; }
 
-	virtual const char	   *GetCustomName() const;
-	virtual const char	   *GetCustomDesc() const;
+	const char	   *GetCustomName() const override;
+	const char	   *GetCustomDesc() const override;
 
-	virtual bool			GetInUse() const { return GetSOCData() ? GetSOCData()->GetInUse() : false; }
+	bool			GetInUse() const override { return GetSOCData() ? GetSOCData()->GetInUse() : false; }
 
-	virtual void			IterateAttributes( class IEconItemAttributeIterator *pIterator ) const OVERRIDE;
+	void			IterateAttributes( class IEconItemAttributeIterator *pIterator ) const OVERRIDE;
 
 	bool					IsValid( void ) const { return m_bInitialized; }
 	void					Invalidate( void ) { m_bInitialized = false; m_iItemDefinitionIndex = INVALID_ITEM_DEF_INDEX; m_iItemID = INVALID_ITEM_ID; }
@@ -244,11 +244,11 @@ public:
 
 	// Set & Get the index of this item's definition inside the script file
 	void					SetItemDefIndex( item_definition_index_t iIndex ) { m_iItemDefinitionIndex = iIndex; MarkDescriptionDirty(); }
-	virtual					item_definition_index_t	GetItemDefIndex( void ) const { return m_iItemDefinitionIndex; }
+	item_definition_index_t	GetItemDefIndex( void ) const override { return m_iItemDefinitionIndex; }
 
 	// Set & Get the quality & level of this item.
 	void					SetItemLevel( uint32 unLevel ) { m_iEntityLevel = unLevel; MarkDescriptionDirty(); }
-	uint32					GetItemLevel( void ) const { return m_iEntityLevel; }
+	uint32					GetItemLevel( void ) const override { return m_iEntityLevel; }
 
 	int						GetItemQuantity() const;
 #ifdef CLIENT_DLL
@@ -270,7 +270,7 @@ public:
 	itemid_t			GetItemID( void ) const { return m_iItemID; }
 #endif
 
-	uint32					GetAccountID( void ) const { return m_iAccountID; }
+	uint32					GetAccountID( void ) const override { return m_iAccountID; }
 	void					SetOverrideAccountID( uint32 nAccountID ) { m_iAccountID = nAccountID; }
 
 	// Access the inventory position of this item
@@ -423,12 +423,12 @@ private:
 	mutable bool m_bIsToolTip = false;
 
 	// IClientRenderable
-	virtual const Vector&	GetRenderOrigin( void ) { return vec3_origin; }
-	virtual const QAngle&	GetRenderAngles( void ) { return vec3_angle; }
-	virtual bool			ShouldDraw( void ) { return false; }
-	virtual bool			IsTransparent( void ) { return false;}
-	virtual const matrix3x4_t &RenderableToWorldTransform() { static matrix3x4_t mat; SetIdentityMatrix( mat ); return mat; }
-	virtual void			GetRenderBounds( Vector& mins, Vector& maxs );
+	const Vector&	GetRenderOrigin( void ) override { return vec3_origin; }
+	const QAngle&	GetRenderAngles( void ) override { return vec3_angle; }
+	bool			ShouldDraw( void ) override { return false; }
+	bool			IsTransparent( void ) override { return false;}
+	const matrix3x4_t &RenderableToWorldTransform() override { static matrix3x4_t mat; SetIdentityMatrix( mat ); return mat; }
+	void			GetRenderBounds( Vector& mins, Vector& maxs ) override;
 #endif
 
 private:

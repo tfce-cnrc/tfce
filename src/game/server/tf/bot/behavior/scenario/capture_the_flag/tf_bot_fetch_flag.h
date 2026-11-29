@@ -17,13 +17,13 @@ public:
 	CTFBotFetchFlag( bool isTemporary = false );
 	virtual ~CTFBotFetchFlag() { }
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual QueryResultType ShouldHurry( const INextBot *me ) const;
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;
+	QueryResultType ShouldHurry( const INextBot *me ) const override;
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;
 
-	virtual const char *GetName( void ) const	{ return "FetchFlag"; };
+	const char *GetName( void ) const override	{ return "FetchFlag"; };
 
 private:
 	bool m_isTemporary;

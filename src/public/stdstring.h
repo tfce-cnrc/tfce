@@ -40,7 +40,7 @@ public:
 	};
 
 	// save data type interface
-	virtual void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave )
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		std::string *pString = (std::string *)fieldInfo.pField;
 		Assert( pString->length() < MAX_SAVE_LEN - 1 );
@@ -50,7 +50,7 @@ public:
 			pSave->WriteString( "<<invalid>>" );
 	}
 	
-	virtual void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore )
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		std::string *pString = (std::string *)fieldInfo.pField;
 		char szString[MAX_SAVE_LEN];
@@ -59,13 +59,13 @@ public:
 		pString->assign( szString );
 	}
 	
-	virtual void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		std::string *pString = (std::string *)fieldInfo.pField;
 		pString->erase();
 	}
 
-	virtual bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo )
+	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
 		std::string *pString = (std::string *)fieldInfo.pField;
 		return pString->empty();

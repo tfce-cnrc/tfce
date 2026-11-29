@@ -15,10 +15,10 @@
 class CTFBotEscortFlagCarrier : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "EscortFlagCarrier"; };
+	const char *GetName( void ) const override	{ return "EscortFlagCarrier"; };
 
 private:
 	PathFollower m_path;

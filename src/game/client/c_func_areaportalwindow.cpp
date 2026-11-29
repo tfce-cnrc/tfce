@@ -26,10 +26,10 @@ public:
 // Overrides.
 public:
 
-	virtual void	ComputeFxBlend();
-	virtual bool	IsTransparent();
-	virtual int		DrawModel( int flags );
-	virtual bool	ShouldReceiveProjectedTextures( int flags );
+	void	ComputeFxBlend() override;
+	bool	IsTransparent() override;
+	int		DrawModel( int flags ) override;
+	bool	ShouldReceiveProjectedTextures( int flags ) override;
 
 private:
 

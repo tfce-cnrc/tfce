@@ -48,7 +48,7 @@ public:
 	~CSequencePicker();
 
 	// overridden frame functions
-	virtual void PerformLayout();
+	void PerformLayout() override;
 
 	// Sets the MDL to preview sequences for
 	void SetMDL( const char *pMDLName );
@@ -94,7 +94,7 @@ public:
 	CSequencePickerFrame( vgui::Panel *pParent, int nFlags );
 
 	// Inherited from Frame
-	virtual void OnCommand( const char *pCommand );
+	void OnCommand( const char *pCommand ) override;
 
 	// Purpose: Activate the dialog
 	void DoModal( const char *pMDLName );

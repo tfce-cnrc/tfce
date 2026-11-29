@@ -24,14 +24,14 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
 
-	virtual void	Spawn( void ) OVERRIDE;
+	void	Spawn( void ) OVERRIDE;
 
-	virtual int		UpdateTransmitState( void ) OVERRIDE;
-	virtual int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
-	virtual bool	ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
+	int		UpdateTransmitState( void ) OVERRIDE;
+	int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) OVERRIDE;
+	bool	ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
 
-	virtual void	TurnOff( void ) OVERRIDE;
-	virtual void	TurnOn( void ) OVERRIDE;
+	void	TurnOff( void ) OVERRIDE;
+	void	TurnOn( void ) OVERRIDE;
 
 private:
 	void			SetActive( bool bActive );

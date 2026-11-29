@@ -32,12 +32,12 @@ public:
 	CTFViewModel( void );
 	virtual ~CTFViewModel( void );
 
-	virtual void CalcViewModelLag( Vector& origin, QAngle& angles, QAngle& original_angles );
-	virtual void CalcViewModelView( CBasePlayer *owner, const Vector& eyePosition, const QAngle& eyeAngles );
-	virtual void AddViewModelBob( CBasePlayer *owner, Vector& eyePosition, QAngle& eyeAngles );
+	void CalcViewModelLag( Vector& origin, QAngle& angles, QAngle& original_angles ) override;
+	void CalcViewModelView( CBasePlayer *owner, const Vector& eyePosition, const QAngle& eyeAngles ) override;
+	void AddViewModelBob( CBasePlayer *owner, Vector& eyePosition, QAngle& eyeAngles ) override;
 
 #if defined( CLIENT_DLL )
-	virtual bool ShouldPredict( void )
+	bool ShouldPredict( void ) override
 	{
 		if ( GetOwner() && GetOwner() == C_BasePlayer::GetLocalPlayer() )
 			return true;
@@ -45,17 +45,17 @@ public:
 		return BaseClass::ShouldPredict();
 	}
 
-	virtual void StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask );
-	virtual void ProcessMuzzleFlashEvent( void );
+	void StandardBlendingRules( CStudioHdr *hdr, Vector pos[], Quaternion q[], float currentTime, int boneMask ) override;
+	void ProcessMuzzleFlashEvent( void ) override;
 
-	virtual int GetSkin();
+	int GetSkin() override;
 	BobState_t	&GetBobState() { return m_BobState; }
 
-	virtual int DrawModel( int flags );
-	virtual bool OnInternalDrawModel( ClientModelRenderInfo_t *pInfo ) OVERRIDE;
-	virtual bool OnPostInternalDrawModel( ClientModelRenderInfo_t *pInfo );
+	int DrawModel( int flags ) override;
+	bool OnInternalDrawModel( ClientModelRenderInfo_t *pInfo ) OVERRIDE;
+	bool OnPostInternalDrawModel( ClientModelRenderInfo_t *pInfo ) override;
 
-	virtual const char* ModifyEventParticles( const char* token );
+	const char* ModifyEventParticles( const char* token ) override;
 #endif
 
 	bool m_bBodygroupsDirty;

@@ -30,8 +30,8 @@ public:
 	void			BlastOff();
 
 private:
-	virtual void	Spawn();
-	virtual void	Precache();
+	void	Spawn() override;
+	void	Precache() override;
 
 	void			HideStaff();
 	void			PlaySequence( const char *pSeqName );

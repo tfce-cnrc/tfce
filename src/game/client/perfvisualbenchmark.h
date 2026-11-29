@@ -29,10 +29,10 @@ public:
 
 public: // CBaseGameSystem overrides
 
-	virtual char const *Name() { return "CPerfVisualBenchmark"; }
+	char const *Name() override { return "CPerfVisualBenchmark"; }
 
-	virtual bool Init();
-	virtual void PreRender( );
+	bool Init() override;
+	void PreRender( ) override;
 
 	void Start();
 	void Stop();

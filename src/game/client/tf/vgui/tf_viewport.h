@@ -33,17 +33,17 @@ public:
 	TFViewport();
 	~TFViewport();
 
-	IViewPortPanel* CreatePanelByName(const char *szPanelName);
-	void CreateDefaultPanels( void );
+	IViewPortPanel* CreatePanelByName(const char *szPanelName) override;
+	void CreateDefaultPanels( void ) override;
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void Start( IGameUIFuncs *pGameUIFuncs, IGameEventManager2 * pGameEventManager );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void Start( IGameUIFuncs *pGameUIFuncs, IGameEventManager2 * pGameEventManager ) override;
 		
-	int GetDeathMessageStartHeight( void );
+	int GetDeathMessageStartHeight( void ) override;
 
-	virtual void OnScreenSizeChanged( int iOldWide, int iOldTall );
+	void OnScreenSizeChanged( int iOldWide, int iOldTall ) override;
 
-	virtual void OnTick() OVERRIDE;
+	void OnTick() OVERRIDE;
 
 private:
 	void CenterWindow( vgui::Frame *win );

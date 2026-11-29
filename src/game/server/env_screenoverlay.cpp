@@ -23,9 +23,9 @@ public:
 	CEnvScreenOverlay();
 
 	// Always transmit to clients
-	virtual int UpdateTransmitState();
-	virtual void Spawn( void );
-	virtual void Precache( void );
+	int UpdateTransmitState() override;
+	void Spawn( void ) override;
+	void Precache( void ) override;
 
 	void	InputStartOverlay( inputdata_t &inputdata );
 	void	InputStopOverlay( inputdata_t &inputdata );
@@ -198,9 +198,9 @@ public:
 
 	// We always want to be sent to the client
 	CEnvScreenEffect( void ) { 	AddEFlags( EFL_FORCE_CHECK_TRANSMIT ); }
-	virtual int UpdateTransmitState( void )	{ return SetTransmitState( FL_EDICT_ALWAYS ); }
-	virtual void Spawn( void );
-	virtual void Precache( void );
+	int UpdateTransmitState( void ) override	{ return SetTransmitState( FL_EDICT_ALWAYS ); }
+	void Spawn( void ) override;
+	void Precache( void ) override;
 
 private:
 

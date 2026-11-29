@@ -15,11 +15,11 @@ class CTFBotNavEntDestroyEntity : public Action< CTFBot >
 public:
 	CTFBotNavEntDestroyEntity( const CFuncNavPrerequisite *prereq );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
 
-	virtual const char *GetName( void ) const	{ return "NavEntDestroyEntity"; };
+	const char *GetName( void ) const override	{ return "NavEntDestroyEntity"; };
 
 private:
 	CHandle< CFuncNavPrerequisite > m_prereq;

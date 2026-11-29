@@ -20,8 +20,8 @@ public:
 
 	CLogicRelay();
 
-	void Activate();
-	void Think();
+	void Activate() override;
+	void Think() override;
 
 	// Input handlers
 	void InputEnable( inputdata_t &inputdata );

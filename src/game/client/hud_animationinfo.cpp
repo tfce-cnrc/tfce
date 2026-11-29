@@ -34,12 +34,12 @@ public:
 
 	CHudAnimationInfo( const char *pElementName );
 
-	virtual bool ShouldDraw();
+	bool ShouldDraw() override;
 
 	// vgui::Panel overrides.
-	virtual void Paint( void );
+	void Paint( void ) override;
 
-	virtual void ApplySchemeSettings( IScheme *scheme );
+	void ApplySchemeSettings( IScheme *scheme ) override;
 
 	void SetWatch( Panel *element )
 	{

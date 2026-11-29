@@ -26,9 +26,9 @@ public:
 
 	CTFTeamStatusPlayerPanel( vgui::Panel *parent, const char *name );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void UpdateBorder( void ) OVERRIDE;
-	virtual bool Update( void ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void UpdateBorder( void ) OVERRIDE;
+	bool Update( void ) OVERRIDE;
 	int GetPreviousTeam( void ) { return m_iTeam; }
 
 private:
@@ -67,10 +67,10 @@ public:
 	CTFTeamStatus( Panel *parent, const char *panelName );
 	~CTFTeamStatus();
 
-	virtual void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void PerformLayout( void ) OVERRIDE;
-	virtual void OnTick() OVERRIDE;
+	void ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void PerformLayout( void ) OVERRIDE;
+	void OnTick() OVERRIDE;
 	
 	void Reset();
 	bool ShouldDraw( void );

@@ -29,7 +29,7 @@ public:
 	DECLARE_PREDICTABLE();
 
 	CTFClub();
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_CLUB; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_CLUB; }
 
 private:
 

@@ -39,8 +39,8 @@ public:
 	virtual				~CCenterStringLabel( void );
 
 	// vgui::Panel
-	virtual void		ApplySchemeSettings(vgui::IScheme *pScheme);
-	virtual void		OnTick( void );
+	void		ApplySchemeSettings(vgui::IScheme *pScheme) override;
+	void		OnTick( void ) override;
 	virtual bool		ShouldDraw( void );
 
 	// CVGuiCenterPrint

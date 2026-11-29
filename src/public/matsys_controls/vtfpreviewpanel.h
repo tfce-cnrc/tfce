@@ -41,7 +41,7 @@ public:
 	const char *GetVTF() const;
 
 	// Paints the texture
-	virtual void Paint( void );
+	void Paint( void ) override;
 
 private:
 	void PaintNormalMapTexture( void );

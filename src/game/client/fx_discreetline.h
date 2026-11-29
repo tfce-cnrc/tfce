@@ -30,9 +30,9 @@ public:
 		float length, float clipLength, float scale, float life, const char *shader );
 	~CFXDiscreetLine ( void );
 
-	virtual void	Draw( double frametime );
-	virtual bool	IsActive( void );
-	virtual void	Destroy( void );
+	void	Draw( double frametime ) override;
+	bool	IsActive( void ) override;
+	void	Destroy( void ) override;
 	virtual	void	Update( double frametime );
 
 protected:

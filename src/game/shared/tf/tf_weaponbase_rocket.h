@@ -54,8 +54,8 @@ public:
 			CTFBaseRocket();
 			~CTFBaseRocket();
 
-	void	Precache( void );
-	void	Spawn( void );
+	void	Precache( void ) override;
+	void	Spawn( void ) override;
 
 	virtual int		GetWeaponID( void ) const { return TF_WEAPON_ROCKETLAUNCHER; }
 	virtual int		GetCustomDamageType() const { return TF_DMG_CUSTOM_NONE; }
@@ -77,9 +77,9 @@ protected:
 
 public:
 
-	virtual int		DrawModel( int flags );
-	virtual void	PostDataUpdate( DataUpdateType_t type );
-	virtual void	OnDataChanged(DataUpdateType_t updateType);
+	int		DrawModel( int flags ) override;
+	void	PostDataUpdate( DataUpdateType_t type ) override;
+	void	OnDataChanged(DataUpdateType_t updateType) override;
 	virtual void	CreateTrails( void ) { }
 	CBaseEntity		*GetLauncher( void ) { return m_hLauncher; }
 
@@ -107,29 +107,29 @@ public:
 	int				GetStunLevel( void );
 
 	virtual bool	ShouldNotDetonate( void );
-	virtual void	Destroy( bool bBlinkOut = true, bool bBreakRocket = false ) OVERRIDE;
+	void	Destroy( bool bBlinkOut = true, bool bBreakRocket = false ) OVERRIDE;
 
-	virtual float	GetDamage() { return m_flDamage; }
+	float	GetDamage() override { return m_flDamage; }
 	virtual int		GetDamageType() { return g_aWeaponDamageTypes[ GetWeaponID() ]; }
 	virtual int		GetDamageCustom() { return TF_DMG_CUSTOM_NONE; }
-	virtual void	SetDamage(float flDamage) { m_flDamage = flDamage; }
+	void	SetDamage(float flDamage) override { m_flDamage = flDamage; }
 	virtual float	GetRadius();
 
 	virtual void	SetDamageForceScale( float flScale ) {  m_flDamageForceScale = flScale; }
 	virtual float	GetDamageForceScale() { return m_flDamageForceScale; }
 
-	unsigned int	PhysicsSolidMaskForEntity( void ) const;
+	unsigned int	PhysicsSolidMaskForEntity( void ) const override;
 
 	void			SetupInitialTransmittedGrenadeVelocity( const Vector &velocity )	{ m_vInitialVelocity = velocity; }
 
-	virtual CBaseEntity		*GetEnemy( void )			{ return m_hEnemy; }
+	CBaseEntity		*GetEnemy( void ) override			{ return m_hEnemy; }
 
 	void			SetHomingTarget( CBaseEntity *pHomingTarget );
 
-	virtual void	SetLauncher( CBaseEntity *pLauncher ) OVERRIDE { m_hLauncher = pLauncher; BaseClass::SetLauncher( pLauncher ); }
+	void	SetLauncher( CBaseEntity *pLauncher ) OVERRIDE { m_hLauncher = pLauncher; BaseClass::SetLauncher( pLauncher ); }
 	CBaseEntity		*GetLauncher( void ) { return m_hLauncher; }
 
-	virtual bool	IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? ( gpGlobals->curtime > m_flDestroyableTime ) : true ); }
+	bool	IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? ( gpGlobals->curtime > m_flDestroyableTime ) : true ); }
 
 	CBaseEntity		*GetOwnerPlayer( void ) const;
 

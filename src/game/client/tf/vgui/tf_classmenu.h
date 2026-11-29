@@ -45,7 +45,7 @@ public:
 	~CTFClassTipsItemPanel();
 
 	void			SetClassTip( const wchar_t *pwszText, const char *pszIcon );
-	virtual void	ApplySchemeSettings( IScheme *pScheme );
+	void	ApplySchemeSettings( IScheme *pScheme ) override;
 
 private:
 	vgui::ImagePanel		*m_pTipIcon;
@@ -63,37 +63,37 @@ private:
 public:
 	CTFClassMenu( IViewPort *pViewPort );
 
-	virtual void Update( void );
-	virtual Panel *CreateControlByName( const char *controlName );
-	virtual void OnTick( void );
-	virtual void PaintBackground( void );
-	virtual void SetVisible( bool state );
-	virtual void PerformLayout();
+	void Update( void ) override;
+	Panel *CreateControlByName( const char *controlName ) override;
+	void OnTick( void ) override;
+	void PaintBackground( void ) override;
+	void SetVisible( bool state ) override;
+	void PerformLayout() override;
 
 	MESSAGE_FUNC_PTR_CHARPTR( OnShowPage, "ShowPage", panel, page );
 	CON_COMMAND_MEMBER_F( CTFClassMenu, "join_class", Join_Class, "Send a joinclass command", 0 );
 
-	virtual void OnCommand( const char *command );
-	virtual void OnClose();
-	virtual void ShowPanel( bool bShow );
+	void OnCommand( const char *command ) override;
+	void OnClose() override;
+	void ShowPanel( bool bShow ) override;
 	virtual void UpdateClassCounts( void ){}
 	void		 SelectClass( int iClass );
 
 	virtual int GetTeamNumber( void ) = 0;
 
 	// IGameEventListener interface:
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	MESSAGE_FUNC( OnEconUIClosed, "EconUIClosed" );			// If the econ UI was opened (for editing loadout), we'll get notified when the user's done.
 
-	virtual GameActionSet_t GetPreferredActionSet() { return GAME_ACTION_SET_IN_GAME_HUD; }
+	GameActionSet_t GetPreferredActionSet() override { return GAME_ACTION_SET_IN_GAME_HUD; }
 
 protected:
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void OnKeyCodePressed( KeyCode code );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void OnKeyCodePressed( KeyCode code ) override;
 	CExImageButton *GetCurrentClassButton();
-	virtual void OnKeyCodeReleased( vgui::KeyCode code );
-	virtual void OnThink();
+	void OnKeyCodeReleased( vgui::KeyCode code ) override;
+	void OnThink() override;
 	virtual void UpdateNumClassLabels( int iTeam );
 
 	void		 UpdateButtonSelectionStates( int iClass );
@@ -145,9 +145,9 @@ private:
 public:
 	CTFClassMenu_Blue( IViewPort *pViewPort ) : BaseClass( pViewPort ) {}
 
-	virtual const char *GetName( void ) { return PANEL_CLASS_BLUE; }
-	virtual int GetTeamNumber( void ) { return TF_TEAM_BLUE; }
-	virtual void UpdateClassCounts( void ){ UpdateNumClassLabels( TF_TEAM_BLUE ); }
+	const char *GetName( void ) override { return PANEL_CLASS_BLUE; }
+	int GetTeamNumber( void ) override { return TF_TEAM_BLUE; }
+	void UpdateClassCounts( void ) override{ UpdateNumClassLabels( TF_TEAM_BLUE ); }
 };
 
 //-----------------------------------------------------------------------------
@@ -162,9 +162,9 @@ private:
 public:
 	CTFClassMenu_Red( IViewPort *pViewPort ) : BaseClass( pViewPort ) {}
 
-	virtual const char *GetName( void ) { return PANEL_CLASS_RED; } 
-	virtual int GetTeamNumber( void ) { return TF_TEAM_RED; }
-	virtual void UpdateClassCounts( void ){ UpdateNumClassLabels( TF_TEAM_RED ); }
+	const char *GetName( void ) override { return PANEL_CLASS_RED; } 
+	int GetTeamNumber( void ) override { return TF_TEAM_RED; }
+	void UpdateClassCounts( void ) override{ UpdateNumClassLabels( TF_TEAM_RED ); }
 };
 
 #endif // TF_CLASSMENU_H

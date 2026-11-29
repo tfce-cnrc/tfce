@@ -38,7 +38,7 @@ public:
 	}
 
 	//Roll
-	virtual	float UpdateRoll( SimpleParticle *pParticle, float timeDelta )
+	float UpdateRoll( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		pParticle->m_flRoll += pParticle->m_flRollDelta * timeDelta;
 		
@@ -54,7 +54,7 @@ public:
 	}
 
 	//Alpha
-	virtual float UpdateAlpha( const SimpleParticle *pParticle )
+	float UpdateAlpha( const SimpleParticle *pParticle ) override
 	{
 		return ( ((float)pParticle->m_uchStartAlpha/255.0f) * sin( M_PI * (pParticle->m_flLifetime / pParticle->m_flDieTime) ) );
 	}
@@ -80,13 +80,13 @@ public:
 	}
 
 	//Alpha
-	virtual float UpdateAlpha( const SimpleParticle *pParticle )
+	float UpdateAlpha( const SimpleParticle *pParticle ) override
 	{
 		return ( ((float)pParticle->m_uchStartAlpha/255.0f) * sin( M_PI * (pParticle->m_flLifetime / pParticle->m_flDieTime) ) );
 	}
 
 	//Color
-	virtual Vector UpdateColor( const SimpleParticle *pParticle )
+	Vector UpdateColor( const SimpleParticle *pParticle ) override
 	{
 		Vector	color;
 
@@ -101,7 +101,7 @@ public:
 	}
 
 	//Roll
-	virtual	float UpdateRoll( SimpleParticle *pParticle, float timeDelta )
+	float UpdateRoll( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		pParticle->m_flRoll += pParticle->m_flRollDelta * timeDelta;
 		
@@ -1145,8 +1145,8 @@ public:
 
 // C_BaseEntity
 public:
-	virtual	void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles ) override;
 
 // IPrototypeAppEffect
 public:
@@ -1154,10 +1154,10 @@ public:
 
 // IParticleEffect
 public:
-	virtual void	Update( float fTimeDelta );
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
-	virtual void	StartRender( VMatrix &effectMatrix );
+	void	Update( float fTimeDelta ) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
+	void	StartRender( VMatrix &effectMatrix ) override;
 
 public:
 	Vector	m_vecEndColor;
@@ -1597,18 +1597,18 @@ public:
 	}
 
 	//Alpha
-	virtual float UpdateAlpha( const SimpleParticle *pParticle )
+	float UpdateAlpha( const SimpleParticle *pParticle ) override
 	{
 		return ( ((float)pParticle->m_uchStartAlpha/255.0f) * sin( M_PI * (pParticle->m_flLifetime / pParticle->m_flDieTime) ) );
 	}
 
-	virtual	void	UpdateVelocity( SimpleParticle *pParticle, float timeDelta )
+	void	UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		pParticle->m_vecVelocity = pParticle->m_vecVelocity * ExponentialDecay( 0.3, timeDelta );
 	}
 
 	//Roll
-	virtual	float UpdateRoll( SimpleParticle *pParticle, float timeDelta )
+	float UpdateRoll( SimpleParticle *pParticle, float timeDelta ) override
 	{
 		pParticle->m_flRoll += pParticle->m_flRollDelta * timeDelta;
 		

@@ -17,8 +17,8 @@ public:
 	virtual ~CTFBotSquad() { }		
 
 	// EventResponder ------
-	virtual INextBotEventResponder *FirstContainedResponder( void ) const;
-	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const;
+	INextBotEventResponder *FirstContainedResponder( void ) const override;
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override;
 	//----------------------
 
 	bool IsMember( CTFBot *bot ) const;		// is the given bot in this squad?

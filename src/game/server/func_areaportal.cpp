@@ -29,18 +29,18 @@ public:
 
 					CAreaPortal();
 
-	virtual void	Spawn( void );
-	virtual void	Precache( void );
-	virtual void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
-	virtual bool	KeyValue( const char *szKeyName, const char *szValue );
-	virtual int		UpdateTransmitState();
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
+	int		UpdateTransmitState() override;
 
 	// Input handlers
 	void InputOpen( inputdata_t &inputdata );
 	void InputClose( inputdata_t &inputdata );
 	void InputToggle( inputdata_t &inputdata );
 
-	virtual bool	UpdateVisibility( const Vector &vOrigin, float fovDistanceAdjustFactor, bool &bIsOpenOnClient );
+	bool	UpdateVisibility( const Vector &vOrigin, float fovDistanceAdjustFactor, bool &bIsOpenOnClient ) override;
 
 	DECLARE_DATADESC();
 

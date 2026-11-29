@@ -30,7 +30,7 @@ public:
 	// @return true if the image retrieval was successful, false otherwise
 	virtual bool GetRGBAImage( uint8 *pubDest, int nDestBufferSize ) = 0;
 
-	virtual void RegenerateTextureBits( ITexture *pTexture, IVTFTexture *pVTFTexture, Rect_t *pRect )
+	void RegenerateTextureBits( ITexture *pTexture, IVTFTexture *pVTFTexture, Rect_t *pRect ) override
 	{
 		const int width = 64;
 		const int height = 64;
@@ -73,7 +73,7 @@ public:
 		free( rgbaAvatarImage );
 	}
 
-	virtual void Release()
+	void Release() override
 	{
 	}
 };

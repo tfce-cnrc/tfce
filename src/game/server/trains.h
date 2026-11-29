@@ -64,19 +64,19 @@ class CFuncTrackTrain : public CBaseEntity
 public:
 	CFuncTrackTrain();
 
-	void Spawn( void );
-	bool CreateVPhysics( void );
-	void Precache( void );
-	void UpdateOnRemove();
-	void MoveDone();
+	void Spawn( void ) override;
+	bool CreateVPhysics( void ) override;
+	void Precache( void ) override;
+	void UpdateOnRemove() override;
+	void MoveDone() override;
 
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
 
-	void Blocked( CBaseEntity *pOther );
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	void Blocked( CBaseEntity *pOther ) override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
-	virtual int DrawDebugTextOverlays();
-	void DrawDebugGeometryOverlays();
+	int DrawDebugTextOverlays() override;
+	void DrawDebugGeometryOverlays() override;
 
 	void Next( void );
 	void Find( void );
@@ -85,7 +85,7 @@ public:
 
 	void SetTrack( CPathTrack *track ) { m_ppath = track->Nearest(GetLocalOrigin()); }
 	void SetControls( CBaseEntity *pControls );
-	bool OnControls( CBaseEntity *pControls );
+	bool OnControls( CBaseEntity *pControls ) override;
 
 	void SoundStop( void );
 	void SoundUpdate( void );
@@ -96,7 +96,7 @@ public:
 	bool IsDirForward();
 	void SetDirForward( bool bForward );
 	void SetSpeed( float flSpeed, bool bAccel = false );
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	void SetSpeedDirAccel( float flNewSpeed );
 	
 	// Input handlers
@@ -116,7 +116,7 @@ public:
 	static CFuncTrackTrain *Instance( edict_t *pent );
 
 #ifdef TF_DLL
-	int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}
@@ -124,15 +124,15 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() | FCAP_DIRECTIONAL_USE | FCAP_USE_ONGROUND; }
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() | FCAP_DIRECTIONAL_USE | FCAP_USE_ONGROUND; }
 
-	virtual void	OnRestore( void );
+	void	OnRestore( void ) override;
 
 	float GetMaxSpeed() const { return m_maxSpeed; }
 	float GetCurrentSpeed() const { return m_flSpeed; }
 	float GetDesiredSpeed() const { return m_flDesiredSpeed;}
 
-	virtual bool IsBaseTrain( void ) const { return true; }
+	bool IsBaseTrain( void ) const override { return true; }
 	Vector ScriptGetFuturePosition( float flSeconds, float flMinSpeed );
 
 	void SetSpeedForwardModifier( float flModifier );

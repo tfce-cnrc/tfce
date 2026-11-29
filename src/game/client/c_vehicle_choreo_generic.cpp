@@ -42,40 +42,40 @@ public:
 
 	C_PropVehicleChoreoGeneric();
 	
-	void PreDataUpdate( DataUpdateType_t updateType );
-	void PostDataUpdate( DataUpdateType_t updateType );
+	void PreDataUpdate( DataUpdateType_t updateType ) override;
+	void PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 
 	// IClientVehicle overrides.
-	virtual void GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL );
-	virtual void GetVehicleFOV( float &flFOV )
+	void GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL ) override;
+	void GetVehicleFOV( float &flFOV ) override
 	{
 		flFOV = m_flFOV;
 	}
-	virtual void DrawHudElements();
-	virtual bool IsPassengerUsingStandardWeapons( int nRole = VEHICLE_ROLE_DRIVER ) { return false; }
-	virtual void UpdateViewAngles( C_BasePlayer *pLocalPlayer, CUserCmd *pCmd );
-	virtual C_BaseCombatCharacter *GetPassenger( int nRole );
-	virtual int	GetPassengerRole( C_BaseCombatCharacter *pPassenger );
-	virtual void GetVehicleClipPlanes( float &flZNear, float &flZFar ) const;
+	void DrawHudElements() override;
+	bool IsPassengerUsingStandardWeapons( int nRole = VEHICLE_ROLE_DRIVER ) override { return false; }
+	void UpdateViewAngles( C_BasePlayer *pLocalPlayer, CUserCmd *pCmd ) override;
+	C_BaseCombatCharacter *GetPassenger( int nRole ) override;
+	int	GetPassengerRole( C_BaseCombatCharacter *pPassenger ) override;
+	void GetVehicleClipPlanes( float &flZNear, float &flZFar ) const override;
 	virtual int GetPrimaryAmmoType() const { return -1; }
 	virtual int GetPrimaryAmmoCount() const { return -1; }
 	virtual int GetPrimaryAmmoClip() const  { return -1; }
 	virtual bool PrimaryAmmoUsesClips() const { return false; }
-	virtual int GetJoystickResponseCurve() const { return 0; }
+	int GetJoystickResponseCurve() const override { return 0; }
 
 public:
 
 	// C_BaseEntity overrides.
-	virtual IClientVehicle*	GetClientVehicle() { return this; }
-	virtual C_BaseEntity	*GetVehicleEnt() { return this; }
-	virtual void SetupMove( C_BasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move ) {}
-	virtual void ProcessMovement( C_BasePlayer *pPlayer, CMoveData *pMoveData ) {}
-	virtual void FinishMove( C_BasePlayer *player, CUserCmd *ucmd, CMoveData *move ) {}
-	virtual bool IsPredicted() const { return false; }
-	virtual void ItemPostFrame( C_BasePlayer *pPlayer ) {}
-	virtual bool IsSelfAnimating() { return false; };
+	IClientVehicle*	GetClientVehicle() override { return this; }
+	C_BaseEntity	*GetVehicleEnt() override { return this; }
+	void SetupMove( C_BasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move ) override {}
+	void ProcessMovement( C_BasePlayer *pPlayer, CMoveData *pMoveData ) override {}
+	void FinishMove( C_BasePlayer *player, CUserCmd *ucmd, CMoveData *move ) override {}
+	bool IsPredicted() const override { return false; }
+	void ItemPostFrame( C_BasePlayer *pPlayer ) override {}
+	bool IsSelfAnimating() override { return false; };
 
 private:
 

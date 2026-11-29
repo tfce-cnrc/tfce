@@ -176,25 +176,25 @@ public:
 	C_CTFGameStats( void );
 	~C_CTFGameStats( void );
 
-	virtual void Clear( void );
+	void Clear( void ) override;
 
-	virtual bool UseOldFormat() { return false; }
-	virtual bool AddDataForSend( KeyValues *pKV, StatSendType_t sendType );
+	bool UseOldFormat() override { return false; }
+	bool AddDataForSend( KeyValues *pKV, StatSendType_t sendType ) override;
 
-	virtual bool Init();
-	virtual void Shutdown();
+	bool Init() override;
+	void Shutdown() override;
 
 	void ResetRoundStats();
 
 	void ClientDisconnect( int iReason );
 
 	// Events.
-	virtual void Event_LevelInit( void );
-	virtual void Event_LevelShutdown( float flElapsed );
+	void Event_LevelInit( void ) override;
+	void Event_LevelShutdown( float flElapsed ) override;
 	virtual void Event_RoundActive();
 	virtual void Event_RoundEnd( int winningTeam, float roundTime, int fullRound );
 	virtual void Event_PlayerChangeClass( int userid, int classid );
-	virtual void Event_AchievementProgress( int achievementID, const char* achievementName );
+	void Event_AchievementProgress( int achievementID, const char* achievementName ) override;
 	virtual void Event_PlayerHurt( IGameEvent* event /*player_hurt*/ );
 	virtual void Event_PlayerFiredWeapon( C_TFPlayer *pPlayer, bool bCritical );
 	virtual void Event_Catalog( int eventID, const char* filter=NULL, CEconItemView* item=NULL );
@@ -206,7 +206,7 @@ public:
 	virtual void Event_Trading( int eventID, int iTradeRequests=0, const char* reason=NULL, int iTradeAttempts=0 );
 	virtual void Event_Trading( TF_Gamestats_TradeEvent& event );
 
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 
 	void SW_GameStats_WriteClientSessionSummary();
 	void SW_GameStats_WriteClientWeapons();

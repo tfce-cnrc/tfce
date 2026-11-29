@@ -35,9 +35,9 @@ class CHudTeamGoal : public CHudElement, public EditablePanel
 public:
 	CHudTeamGoal( const char *pElementName );
 
-	virtual void	LevelInit( void );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
+	void	LevelInit( void ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
 
 	void			SetupGoalPanel( const char *pszGoal );
 

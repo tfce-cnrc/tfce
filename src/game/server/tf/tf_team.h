@@ -29,8 +29,8 @@ public:
 //	int				GetNumOfClass( TFClass iClass );
 
 	// CTeam
-	virtual void	AddPlayer( CBasePlayer *pPlayer );
-	virtual void	RemovePlayer( CBasePlayer *pPlayer );
+	void	AddPlayer( CBasePlayer *pPlayer ) override;
+	void	RemovePlayer( CBasePlayer *pPlayer ) override;
 
 	// TF Teams.
 //	CTFTeam			*GetEnemyTeam();

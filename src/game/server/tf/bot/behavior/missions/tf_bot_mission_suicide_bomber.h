@@ -13,16 +13,16 @@ class CTFBotMissionSuicideBomber : public Action< CTFBot >
 public:
 	CTFBotMissionSuicideBomber( void );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
-	virtual void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
+	void					OnEnd( CTFBot *me, Action< CTFBot > *nextAction ) override;
 
-	virtual EventDesiredResult< CTFBot > OnStuck( CTFBot *me );
-	virtual EventDesiredResult< CTFBot > OnKilled( CTFBot *me, const CTakeDamageInfo &info );
+	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
+	EventDesiredResult< CTFBot > OnKilled( CTFBot *me, const CTakeDamageInfo &info ) override;
 
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;	// should we attack "them"?
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;	// should we attack "them"?
 
-	virtual const char *GetName( void ) const	{ return "MissionSuicideBomber"; };
+	const char *GetName( void ) const override	{ return "MissionSuicideBomber"; };
 
 private:
 	CHandle< CBaseEntity > m_victim;	// the victim we are trying to destroy

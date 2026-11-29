@@ -32,18 +32,18 @@ public:
 	CGenericClassBasedReplay();
 	~CGenericClassBasedReplay();
 
-	virtual void OnBeginRecording();
-	virtual void OnEndRecording();
-	virtual void OnComplete();
-	virtual bool ShouldAllowDelete() const;
-	virtual void OnDelete();
+	void OnBeginRecording() override;
+	void OnEndRecording() override;
+	void OnComplete() override;
+	bool ShouldAllowDelete() const override;
+	void OnDelete() override;
 
-	virtual void FireGameEvent( IGameEvent *pEvent );
+	void FireGameEvent( IGameEvent *pEvent ) override;
 
-	virtual bool Read( KeyValues *pIn );
-	virtual void Write( KeyValues *pOut );
+	bool Read( KeyValues *pIn ) override;
+	void Write( KeyValues *pOut ) override;
 
-	virtual void DumpGameSpecificData() const;
+	void DumpGameSpecificData() const override;
 
 	void SetPlayerClass( int nPlayerClass );
 	void SetPlayerTeam( int nPlayerTeam );
@@ -120,7 +120,7 @@ protected:
 	virtual const char *GetStatString( int iStat ) const = 0;
 	virtual const char *GetPlayerClass( int iClass ) const = 0;
 
-	virtual void Update();
+	void Update() override;
 
 	// Domination
 	void AddDomination( int nVictimID );

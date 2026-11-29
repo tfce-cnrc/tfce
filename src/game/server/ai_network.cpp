@@ -57,7 +57,7 @@ public:
 	{
 	}
 
-	virtual bool NodeIsValid( CAI_Node &node )
+	bool NodeIsValid( CAI_Node &node ) override
 	{
 		if ( node.GetType() == NODE_DELETED )
 			return false;
@@ -79,7 +79,7 @@ public:
 		return true;
 	}
 
-	virtual float	NodeDistanceSqr( CAI_Node &node )
+	float	NodeDistanceSqr( CAI_Node &node ) override
 	{
 		// UNDONE: This call to Position() really seems excessive here.  What is the real
 		// error % relative to 800 units (MAX_NODE_LINK_DIST) ?

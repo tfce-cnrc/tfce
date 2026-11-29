@@ -11,9 +11,9 @@
 class CEyeballBossEmerge : public Action< CEyeballBoss >
 {
 public:
-	virtual ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval );
-	virtual const char *GetName( void ) const	{ return "Emerge"; }		// return name of this action
+	ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss >	Update( CEyeballBoss *me, float interval ) override;
+	const char *GetName( void ) const override	{ return "Emerge"; }		// return name of this action
 
 private:
 	CountdownTimer m_riseTimer;

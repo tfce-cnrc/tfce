@@ -48,7 +48,7 @@ public:
 	CTFPistol() {}
 	~CTFPistol() {}
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_PISTOL; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_PISTOL; }
 
 private:
 	CTFPistol( const CTFPistol & ) {}
@@ -62,7 +62,7 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_PISTOL_SCOUT; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_PISTOL_SCOUT; }
 };
 
 class CTFPistol_ScoutPrimary : public CTFPistol_Scout
@@ -72,12 +72,12 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 	
-	virtual int		GetViewModelWeaponRole() { return TF_WPN_TYPE_SECONDARY; }
-	virtual int		GetWeaponID( void ) const	{ return TF_WEAPON_HANDGUN_SCOUT_PRIMARY; }
-	virtual void	PlayWeaponShootSound( void );
+	int		GetViewModelWeaponRole() override { return TF_WPN_TYPE_SECONDARY; }
+	int		GetWeaponID( void ) const override	{ return TF_WEAPON_HANDGUN_SCOUT_PRIMARY; }
+	void	PlayWeaponShootSound( void ) override;
 
 #ifdef CLIENT_DLL
-	virtual bool	ShouldPlayClientReloadSound() { return true; }
+	bool	ShouldPlayClientReloadSound() override { return true; }
 #endif
 };
 
@@ -88,8 +88,8 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual int		GetViewModelWeaponRole() { return TF_WPN_TYPE_SECONDARY; }
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_HANDGUN_SCOUT_SECONDARY; }
+	int		GetViewModelWeaponRole() override { return TF_WPN_TYPE_SECONDARY; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_HANDGUN_SCOUT_SECONDARY; }
 
 	virtual int		GetDamageType( void ) const;
 };

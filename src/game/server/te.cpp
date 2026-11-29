@@ -137,8 +137,8 @@ private:
 	}
 public:
 
-	virtual void ArmorRicochet( IRecipientFilter& filter, float delay,
-		const Vector* pos, const Vector* dir )
+	void ArmorRicochet( IRecipientFilter& filter, float delay,
+		const Vector* pos, const Vector* dir ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -146,11 +146,11 @@ public:
 		}
 	}
 
-	virtual void BeamEntPoint( IRecipientFilter& filter, float delay,
+	void BeamEntPoint( IRecipientFilter& filter, float delay,
 		int	nStartEntity, const Vector *pStart, int nEndEntity, const Vector* pEnd, 
 		int modelindex, int haloindex, int startframe, int framerate,
 		float life, float width, float endWidth, int fadeLength, float amplitude, 
-		int r, int g, int b, int a, int speed )
+		int r, int g, int b, int a, int speed ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -159,10 +159,10 @@ public:
 		}
 	}
 
-	virtual void BeamEnts( IRecipientFilter& filter, float delay,
+	void BeamEnts( IRecipientFilter& filter, float delay,
 		int	start, int end, int modelindex, int haloindex, int startframe, int framerate,
 		float life, float width, float endWidth, int fadeLength, float amplitude, 
-		int r, int g, int b, int a, int speed )
+		int r, int g, int b, int a, int speed ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -172,9 +172,9 @@ public:
 				r, g, b, a, speed );
 		}
 	}
-	virtual void BeamFollow( IRecipientFilter& filter, float delay,
+	void BeamFollow( IRecipientFilter& filter, float delay,
 		int iEntIndex, int modelIndex, int haloIndex, float life, float width, float endWidth, 
-		float fadeLength, float r, float g, float b, float a )
+		float fadeLength, float r, float g, float b, float a ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -183,10 +183,10 @@ public:
 				r, g, b, a );
 		}
 	}
-	virtual void BeamPoints( IRecipientFilter& filter, float delay,
+	void BeamPoints( IRecipientFilter& filter, float delay,
 		const Vector* start, const Vector* end, int modelindex, int haloindex, int startframe, int framerate,
 		float life, float width, float endWidth, int fadeLength, float amplitude, 
-		int r, int g, int b, int a, int speed )
+		int r, int g, int b, int a, int speed ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -196,9 +196,9 @@ public:
 				r, g, b, a, speed );
 		}
 	}
-	virtual void BeamLaser( IRecipientFilter& filter, float delay,
+	void BeamLaser( IRecipientFilter& filter, float delay,
 		int	start, int end, int modelindex, int haloindex, int startframe, int framerate,
-		float life, float width, float endWidth, int fadeLength, float amplitude, int r, int g, int b, int a, int speed )
+		float life, float width, float endWidth, int fadeLength, float amplitude, int r, int g, int b, int a, int speed ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -207,9 +207,9 @@ public:
 				life, width, endWidth, fadeLength, amplitude, r, g, b, a, speed );
 		}
 	}
-	virtual void BeamRing( IRecipientFilter& filter, float delay,
+	void BeamRing( IRecipientFilter& filter, float delay,
 		int	start, int end, int modelindex, int haloindex, int startframe, int framerate,
-		float life, float width, int spread, float amplitude, int r, int g, int b, int a, int speed, int flags )
+		float life, float width, int spread, float amplitude, int r, int g, int b, int a, int speed, int flags ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{	
@@ -218,9 +218,9 @@ public:
 				life, width, spread, amplitude, r, g, b, a, speed, flags );
 		}
 	}
-	virtual void BeamRingPoint( IRecipientFilter& filter, float delay,
+	void BeamRingPoint( IRecipientFilter& filter, float delay,
 		const Vector& center, float start_radius, float end_radius, int modelindex, int haloindex, int startframe, int framerate,
-		float life, float width, int spread, float amplitude, int r, int g, int b, int a, int speed, int flags )
+		float life, float width, int spread, float amplitude, int r, int g, int b, int a, int speed, int flags ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -229,41 +229,41 @@ public:
 				life, width, spread, amplitude, r, g, b, a, speed, flags );
 		}
 	}
-	virtual void BeamSpline( IRecipientFilter& filter, float delay,
-		int points, Vector* rgPoints )
+	void BeamSpline( IRecipientFilter& filter, float delay,
+		int points, Vector* rgPoints ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_BeamSpline( filter, delay, points, rgPoints );
 		}
 	}
-	virtual void BloodStream( IRecipientFilter& filter, float delay,
-		const Vector* org, const Vector* dir, int r, int g, int b, int a, int amount )
+	void BloodStream( IRecipientFilter& filter, float delay,
+		const Vector* org, const Vector* dir, int r, int g, int b, int a, int amount ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_BloodStream( filter, delay, org, dir, r, g, b, a, amount );
 		}
 	}
-	virtual void BloodSprite( IRecipientFilter& filter, float delay,
-		const Vector* org, const Vector *dir, int r, int g, int b, int a, int size )
+	void BloodSprite( IRecipientFilter& filter, float delay,
+		const Vector* org, const Vector *dir, int r, int g, int b, int a, int size ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_BloodSprite( filter, delay, org, dir, r, g, b, a, size );
 		}
 	}
-	virtual void BreakModel( IRecipientFilter& filter, float delay,
+	void BreakModel( IRecipientFilter& filter, float delay,
 		const Vector& pos, const QAngle &angle, const Vector& size, const Vector& vel, 
-		int modelindex, int randomization, int count, float time, int flags )
+		int modelindex, int randomization, int count, float time, int flags ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_BreakModel( filter, delay, pos, angle, size, vel, modelindex, randomization, count, time, flags );
 		}
 	}
-	virtual void BSPDecal( IRecipientFilter& filter, float delay,
-		const Vector* pos, int entity, int index )
+	void BSPDecal( IRecipientFilter& filter, float delay,
+		const Vector* pos, int entity, int index ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -271,8 +271,8 @@ public:
 		}
 	}
 
-	virtual void ProjectDecal( IRecipientFilter& filter, float delay,
-		const Vector* pos, const QAngle *angles, float distance, int index )
+	void ProjectDecal( IRecipientFilter& filter, float delay,
+		const Vector* pos, const QAngle *angles, float distance, int index ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -280,50 +280,50 @@ public:
 		}
 	}
 
-	virtual void Bubbles( IRecipientFilter& filter, float delay,
-		const Vector* mins, const Vector* maxs, float height, int modelindex, int count, float speed )
+	void Bubbles( IRecipientFilter& filter, float delay,
+		const Vector* mins, const Vector* maxs, float height, int modelindex, int count, float speed ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_Bubbles( filter, delay, mins, maxs, height, modelindex, count, speed );
 		}
 	}
-	virtual void BubbleTrail( IRecipientFilter& filter, float delay,
-		const Vector* mins, const Vector* maxs, float flWaterZ, int modelindex, int count, float speed )
+	void BubbleTrail( IRecipientFilter& filter, float delay,
+		const Vector* mins, const Vector* maxs, float flWaterZ, int modelindex, int count, float speed ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_BubbleTrail( filter, delay, mins, maxs, flWaterZ, modelindex, count, speed );
 		}
 	}
-	virtual void Decal( IRecipientFilter& filter, float delay,
-		const Vector* pos, const Vector* start, int entity, int hitbox, int index )
+	void Decal( IRecipientFilter& filter, float delay,
+		const Vector* pos, const Vector* start, int entity, int hitbox, int index ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_Decal( filter, delay, pos, start, entity, hitbox, index );
 		}
 	}
-	virtual void DynamicLight( IRecipientFilter& filter, float delay,
-		const Vector* org, int r, int g, int b, int exponent, float radius, float time, float decay )
+	void DynamicLight( IRecipientFilter& filter, float delay,
+		const Vector* org, int r, int g, int b, int exponent, float radius, float time, float decay ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_DynamicLight( filter, delay, org, r, g, b, exponent, radius, time, decay );
 		}
 	}
-	virtual void Explosion( IRecipientFilter& filter, float delay,
-		const Vector* pos, int modelindex, float scale, int framerate, int flags, int radius, int magnitude, const Vector* normal = NULL, unsigned char materialType = 'C' )
+	void Explosion( IRecipientFilter& filter, float delay,
+		const Vector* pos, int modelindex, float scale, int framerate, int flags, int radius, int magnitude, const Vector* normal = NULL, unsigned char materialType = 'C' ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_Explosion( filter, delay, pos, modelindex, scale, framerate, flags, radius, magnitude, normal, materialType );
 		}
 	}
-	virtual void ShatterSurface( IRecipientFilter& filter, float delay,
+	void ShatterSurface( IRecipientFilter& filter, float delay,
 		const Vector* pos, const QAngle* angle, const Vector* vForce, const Vector* vForcePos, 
 		float width, float height, float shardsize, ShatterSurface_t surfacetype,
-		int front_r, int front_g, int front_b, int back_r, int back_g, int back_b)
+		int front_r, int front_g, int front_b, int back_r, int back_g, int back_b) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -331,16 +331,16 @@ public:
 				 front_r, front_g, front_b, back_r, back_g, back_b );
 		}
 	}
-	virtual void GlowSprite( IRecipientFilter& filter, float delay,
-		const Vector* pos, int modelindex, float life, float size, int brightness )
+	void GlowSprite( IRecipientFilter& filter, float delay,
+		const Vector* pos, int modelindex, float life, float size, int brightness ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_GlowSprite( filter, delay, pos, modelindex, life, size, brightness );
 		}
 	}
-	virtual void FootprintDecal( IRecipientFilter& filter, float delay, const Vector *origin, const Vector* right, 
-		int entity, int index, unsigned char materialType )
+	void FootprintDecal( IRecipientFilter& filter, float delay, const Vector *origin, const Vector* right, 
+		int entity, int index, unsigned char materialType ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -348,8 +348,8 @@ public:
 				entity, index, materialType );
 		}
 	}
-	virtual void Fizz( IRecipientFilter& filter, float delay,
-		const CBaseEntity *ed, int modelindex, int density, int current )
+	void Fizz( IRecipientFilter& filter, float delay,
+		const CBaseEntity *ed, int modelindex, int density, int current ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -357,32 +357,32 @@ public:
 				ed, modelindex, density, current );
 		}
 	}
-	virtual void KillPlayerAttachments( IRecipientFilter& filter, float delay,
-		int player )
+	void KillPlayerAttachments( IRecipientFilter& filter, float delay,
+		int player ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_KillPlayerAttachments( filter, delay, player );
 		}
 	}
-	virtual void LargeFunnel( IRecipientFilter& filter, float delay,
-		const Vector* pos, int modelindex, int reversed )
+	void LargeFunnel( IRecipientFilter& filter, float delay,
+		const Vector* pos, int modelindex, int reversed ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_LargeFunnel( filter, delay, pos, modelindex, reversed );
 		}
 	}
-	virtual void MetalSparks( IRecipientFilter& filter, float delay,
-		const Vector* pos, const Vector* dir )
+	void MetalSparks( IRecipientFilter& filter, float delay,
+		const Vector* pos, const Vector* dir ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
 			TE_MetalSparks( filter, delay, pos, dir );
 		}
 	}
-	virtual void EnergySplash( IRecipientFilter& filter, float delay,
-		const Vector* pos, const Vector* dir, bool bExplosive )
+	void EnergySplash( IRecipientFilter& filter, float delay,
+		const Vector* pos, const Vector* dir, bool bExplosive ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -390,8 +390,8 @@ public:
 				pos, dir, bExplosive );
 		}
 	}
-	virtual void PlayerDecal( IRecipientFilter& filter, float delay,
-		const Vector* pos, int player, int entity )
+	void PlayerDecal( IRecipientFilter& filter, float delay,
+		const Vector* pos, int player, int entity ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -399,8 +399,8 @@ public:
 				pos, player, entity );
 		}
 	}
-	virtual void ShowLine( IRecipientFilter& filter, float delay,
-		const Vector* start, const Vector* end )
+	void ShowLine( IRecipientFilter& filter, float delay,
+		const Vector* start, const Vector* end ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -408,8 +408,8 @@ public:
 				start, end );
 		}
 	}
-	virtual void Smoke( IRecipientFilter& filter, float delay,
-		const Vector* pos, int modelindex, float scale, int framerate )
+	void Smoke( IRecipientFilter& filter, float delay,
+		const Vector* pos, int modelindex, float scale, int framerate ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -417,8 +417,8 @@ public:
 				pos, modelindex, scale, framerate );
 		}
 	}
-	virtual void Sparks( IRecipientFilter& filter, float delay,
-		const Vector* pos, int nMagnitude, int nTrailLength, const Vector *pDir )
+	void Sparks( IRecipientFilter& filter, float delay,
+		const Vector* pos, int nMagnitude, int nTrailLength, const Vector *pDir ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{	
@@ -426,8 +426,8 @@ public:
 				pos, nMagnitude, nTrailLength, pDir );
 		}
 	}
-	virtual void Sprite( IRecipientFilter& filter, float delay,
-		const Vector* pos, int modelindex, float size, int brightness )
+	void Sprite( IRecipientFilter& filter, float delay,
+		const Vector* pos, int modelindex, float size, int brightness ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -435,8 +435,8 @@ public:
 				pos, modelindex, size, brightness );
 		}
 	}
-	virtual void SpriteSpray( IRecipientFilter& filter, float delay,
-		const Vector* pos, const Vector* dir, int modelindex, int speed, float noise, int count )
+	void SpriteSpray( IRecipientFilter& filter, float delay,
+		const Vector* pos, const Vector* dir, int modelindex, int speed, float noise, int count ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -444,8 +444,8 @@ public:
 				pos, dir, modelindex, speed, noise, count );
 		}
 	}
-	virtual void WorldDecal( IRecipientFilter& filter, float delay,
-		const Vector* pos, int index )
+	void WorldDecal( IRecipientFilter& filter, float delay,
+		const Vector* pos, int index ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -453,8 +453,8 @@ public:
 				pos, index );
 		}
 	}
-	virtual void MuzzleFlash( IRecipientFilter& filter, float delay,
-		const Vector &start, const QAngle &angles, float scale, int type )
+	void MuzzleFlash( IRecipientFilter& filter, float delay,
+		const Vector &start, const QAngle &angles, float scale, int type ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -462,8 +462,8 @@ public:
 				start, angles, scale, type );
 		}
 	}
-	virtual void Dust( IRecipientFilter& filter, float delay,
-				 const Vector &pos, const Vector &dir, float size, float speed )
+	void Dust( IRecipientFilter& filter, float delay,
+				 const Vector &pos, const Vector &dir, float size, float speed ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -471,13 +471,13 @@ public:
 				pos, dir, size, speed );
 		}
 	}
-	virtual void GaussExplosion( IRecipientFilter& filter, float delay,
-				const Vector &pos, const Vector &dir, int type )
+	void GaussExplosion( IRecipientFilter& filter, float delay,
+				const Vector &pos, const Vector &dir, int type ) override
 	{
 	}
 
-	virtual void DispatchEffect( IRecipientFilter& filter, float delay,
-				const Vector &pos, const char *pName, const CEffectData &data )
+	void DispatchEffect( IRecipientFilter& filter, float delay,
+				const Vector &pos, const char *pName, const CEffectData &data ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -485,8 +485,8 @@ public:
 		}
 	}
 
-	virtual void PhysicsProp( IRecipientFilter& filter, float delay, int modelindex, int skin,
-		const Vector& pos, const QAngle &angles, const Vector& vel, int flags, int effects )
+	void PhysicsProp( IRecipientFilter& filter, float delay, int modelindex, int skin,
+		const Vector& pos, const QAngle &angles, const Vector& vel, int flags, int effects ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{
@@ -495,13 +495,13 @@ public:
 	}
 
 	// For playback from external tools
-	virtual void TriggerTempEntity( KeyValues *pKeyValues )
+	void TriggerTempEntity( KeyValues *pKeyValues ) override
 	{
 		Assert(0);
 	}
 
-	virtual void ClientProjectile( IRecipientFilter& filter, float delay,
-		const Vector* vecOrigin, const Vector* vecVelocity, int modelindex, int lifetime, CBaseEntity *pOwner )
+	void ClientProjectile( IRecipientFilter& filter, float delay,
+		const Vector* vecOrigin, const Vector* vecVelocity, int modelindex, int lifetime, CBaseEntity *pOwner ) override
 	{
 		if ( !SuppressTE( filter ) )
 		{

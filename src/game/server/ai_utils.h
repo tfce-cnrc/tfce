@@ -284,7 +284,7 @@ class CTraceFilterNav : public CTraceFilterSimple
 {
 public:
 	CTraceFilterNav( CAI_BaseNPC *pProber, bool bIgnoreTransientEntities, const IServerEntity *passedict, int collisionGroup, bool m_bAllowPlayerAvoid = true );
-	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask );
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override;
 
 private:
 	CAI_BaseNPC *m_pProber;

@@ -86,22 +86,22 @@ public:
 	virtual 		~CHudCloseCaption();
 
 	// Expire lingering items
-	virtual void	OnTick( void );
+	void	OnTick( void ) override;
 
-	virtual void	LevelInit( void );
+	void	LevelInit( void ) override;
 
-	virtual void	LevelShutdown( void )
+	void	LevelShutdown( void ) override
 	{
 		Reset();
 	}
 
 	// Painting methods
-	virtual void	Paint();
+	void	Paint() override;
 
 	void MsgFunc_CloseCaption(bf_read &msg);
 
 	// Clear all CC data
-	void			Reset( void );
+	void			Reset( void ) override;
 	void			Process( const wchar_t *stream, float duration, char const *tokenstream, bool fromplayer, bool direct = false );
 	
 	bool			ProcessCaption( char const *tokenname, float duration, bool fromplayer = false, bool direct = false );

@@ -17,8 +17,8 @@ public:
 
 	virtual ~CAnimatedOffsetTextureProxy() {}
 
-	virtual float GetAnimationStartTime( void* pBaseEntity );
-	virtual void OnBind( void *pBaseEntity );
+	float GetAnimationStartTime( void* pBaseEntity ) override;
+	void OnBind( void *pBaseEntity ) override;
 
 protected:
 

@@ -21,7 +21,7 @@ class CLogicMeasureMovement : public CLogicalEntity
 	DECLARE_CLASS( CLogicMeasureMovement, CLogicalEntity );
 
 public:
-	virtual void Activate();
+	void Activate() override;
 
 private:
 	void SetMeasureTarget( const char *pName );

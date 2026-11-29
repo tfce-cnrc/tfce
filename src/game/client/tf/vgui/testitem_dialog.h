@@ -50,10 +50,10 @@ public:
 	CTestItemDialog( vgui::Panel *parent, testitem_itemtypes_t iItemType, int iClassUsage, KeyValues *pExistingKVs );
 	~CTestItemDialog( void );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout( void );
-	virtual void OnCommand( const char *command );
-	virtual void FireGameEvent( IGameEvent *event );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout( void ) override;
+	void OnCommand( const char *command ) override;
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void	Close( void );
 	void	CloseAndUpdateItem( void );

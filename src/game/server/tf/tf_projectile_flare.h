@@ -38,15 +38,15 @@ public:
 
 	// Creation.
 	static CTFProjectile_Flare *Create( CBaseEntity *pLauncher, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
-	virtual void	Spawn();
-	virtual void	Precache();
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_FLAREGUN; }
+	void	Spawn() override;
+	void	Precache() override;
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_FLAREGUN; }
 
-	virtual void	Explode( trace_t *pTrace, CBaseEntity *pOther );
+	void	Explode( trace_t *pTrace, CBaseEntity *pOther ) override;
 	void			Explode_Air( trace_t *pTrace, int bitsDamageType, bool bSelfOnly = false );
 	void			Detonate( bool bSelfOnly = false );
 	void			DestroyStickybombs( const Vector &vecOrigin, float flRadius, CBaseEntity *pAttacker );
-	virtual float	GetRadius( void );
+	float	GetRadius( void ) override;
 	void			SendDeathNotice( void );
 
 	float			GetTimeAlive( void ) const { return gpGlobals->curtime - m_flCreationTime; }
@@ -55,20 +55,20 @@ public:
 	void			ImpactThink( void );
 
 	// Implement this if you use MOVETYPE_CUSTOM
-	virtual void	PerformCustomPhysics( Vector *pNewPosition, Vector *pNewVelocity, QAngle *pNewAngles, QAngle *pNewAngVelocity );
+	void	PerformCustomPhysics( Vector *pNewPosition, Vector *pNewVelocity, QAngle *pNewAngles, QAngle *pNewAngVelocity ) override;
 
 	// IScorer interface
-	virtual CBasePlayer *GetScorer( void );
-	virtual CBasePlayer *GetAssistant( void ) { return NULL; }
+	CBasePlayer *GetScorer( void ) override;
+	CBasePlayer *GetAssistant( void ) override { return NULL; }
 
 	void	SetScorer( CBaseEntity *pScorer );
 
 	void	SetCritical( bool bCritical ) { m_bCritical = bCritical; }
-	virtual int		GetDamageType();
+	int		GetDamageType() override;
 
-	virtual bool	IsDeflectable() { return true; }
-	virtual void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir );
-	virtual bool	IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? false : true ); }
+	bool	IsDeflectable() override { return true; }
+	void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir ) override;
+	bool	IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? false : true ); }
 
 	float GetProjectileSpeed( void ) const;
 	float GetHeatSeekPower( void ) const;

@@ -37,7 +37,7 @@ class C_SentrygunShield : public C_BaseAnimating
 public:
 	static C_SentrygunShield *Create( const char *pszModelName );
 
-	virtual void ClientThink();
+	void ClientThink() override;
 
 	void StartFadeOut( float flDuration );
 
@@ -58,61 +58,61 @@ public:
 
 	C_ObjectSentrygun();
 
-	virtual void UpdateOnRemove( void );
+	void UpdateOnRemove( void ) override;
 
 	void GetAmmoCount( int &iShells, int &iMaxShells, int &iRockets, int & iMaxRockets );
 
-	virtual BuildingHudAlert_t GetBuildingAlertLevel( void );
+	BuildingHudAlert_t GetBuildingAlertLevel( void ) override;
 
-	virtual const char *GetHudStatusIcon( void );
+	const char *GetHudStatusIcon( void ) override;
 
 	int GetKills( void ) { return m_iKills; }
 	int GetAssists( void ) { return m_iAssists; }
 
-	virtual void GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType );
+	void GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType ) override;
 
-	virtual CStudioHdr *OnNewModel( void );
-	virtual void UpdateDamageEffects( BuildingDamageLevel_t damageLevel );
+	CStudioHdr *OnNewModel( void ) override;
+	void UpdateDamageEffects( BuildingDamageLevel_t damageLevel ) override;
 
-	virtual void OnPlacementStateChanged( bool bValidPlacement );
+	void OnPlacementStateChanged( bool bValidPlacement ) override;
 
 	void DebugDamageParticles();
 
-	virtual const char* GetStatusName() const;
+	const char* GetStatusName() const override;
 
-	virtual void	OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual bool	IsUpgrading( void ) const { return ( m_iState == SENTRY_STATE_UPGRADING ); }
+	bool	IsUpgrading( void ) const override { return ( m_iState == SENTRY_STATE_UPGRADING ); }
 
 	void			CreateLaserBeam( void );
 	void			DestroyLaserBeam( void );
 
-	virtual void	SetDormant( bool bDormant );
+	void	SetDormant( bool bDormant ) override;
 	void			CreateShield( void );
 	void			DestroyShield( void );
 
 	void			CreateSiren( void );
 	void			DestroySiren( void );
 
-	virtual void	OnGoActive( void );
-	virtual void	OnGoInactive( void );
-	virtual void	OnStartDisabled( void );
-	virtual void	OnEndDisabled( void );
+	void	OnGoActive( void ) override;
+	void	OnGoInactive( void ) override;
+	void	OnStartDisabled( void ) override;
+	void	OnEndDisabled( void ) override;
 
-	virtual void	ClientThink( void );
+	void	ClientThink( void ) override;
 
 	void			CheckNearMiss( Vector vecStart, Vector vecEnd );
 
 	// ITargetIDProvidesHint
 public:
-	virtual void	DisplayHintTo( C_BasePlayer *pPlayer );
+	void	DisplayHintTo( C_BasePlayer *pPlayer ) override;
 
-	virtual void	BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed );
+	void	BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed ) override;
 
 private:
 
-	virtual void UpgradeLevelChanged();
+	void UpgradeLevelChanged() override;
 
 private:
 	int m_iState;

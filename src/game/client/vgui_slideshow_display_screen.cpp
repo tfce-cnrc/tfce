@@ -28,10 +28,10 @@ class CSlideshowDisplayScreen : public CVGuiScreenPanel
 public:
 	CSlideshowDisplayScreen( vgui::Panel *parent, const char *panelName );
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
 
-	virtual bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData );
-	virtual void OnTick();
+	bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData ) override;
+	void OnTick() override;
 
 private:
 	void Update( C_SlideshowDisplay *pSlideshowDisplay );

@@ -187,7 +187,7 @@ public:
 	void Setup( const CViewSetup &setup );
 
 	// What are we currently rendering? Returns a combination of DF_ flags.
-	virtual int		GetDrawFlags();
+	int		GetDrawFlags() override;
 
 	virtual void	Draw() {};
 
@@ -274,8 +274,8 @@ class CSimpleRenderExecutor : public CRenderExecutor
 public:
 	CSimpleRenderExecutor( CViewRender *pMainView ) : CRenderExecutor( pMainView ) {}
 
-	void AddView( CRendering3dView *pView );
-	void Execute() {}
+	void AddView( CRendering3dView *pView ) override;
+	void Execute() override {}
 };
 
 //-----------------------------------------------------------------------------
@@ -287,19 +287,19 @@ class CViewRender : public IViewRender,
 {
 	DECLARE_CLASS_NOBASE( CViewRender );
 public:
-	virtual void	Init( void );
-	virtual void	Shutdown( void );
+	void	Init( void ) override;
+	void	Shutdown( void ) override;
 
-	const CViewSetup *GetPlayerViewSetup( ) const;
+	const CViewSetup *GetPlayerViewSetup( ) const override;
 
-	virtual void	StartPitchDrift( void );
-	virtual void	StopPitchDrift( void );
+	void	StartPitchDrift( void ) override;
+	void	StopPitchDrift( void ) override;
 
-	virtual float	GetZNear();
-	virtual float	GetZFar();
+	float	GetZNear() override;
+	float	GetZFar() override;
 
-	virtual void	OnRenderStart();
-	void			DriftPitch (void);
+	void	OnRenderStart() override;
+	void			DriftPitch (void) override;
 
 	static CViewRender *	GetMainView() { return assert_cast<CViewRender *>( view ); }
 
@@ -312,14 +312,14 @@ protected:
 	void			SetUpOverView();
 
 	// generates a low-res screenshot for save games
-	virtual void	WriteSaveGameScreenshotOfSize( const char *pFilename, int width, int height, bool bCreatePowerOf2Padded = false, bool bWriteVTF = false );
-	void			WriteSaveGameScreenshot( const char *filename );
+	void	WriteSaveGameScreenshotOfSize( const char *pFilename, int width, int height, bool bCreatePowerOf2Padded = false, bool bWriteVTF = false ) override;
+	void			WriteSaveGameScreenshot( const char *filename ) override;
 
-	virtual IReplayScreenshotSystem *GetReplayScreenshotSystem() { return this; }
+	IReplayScreenshotSystem *GetReplayScreenshotSystem() override { return this; }
 
 	// IReplayScreenshot implementation
-	virtual void	WriteReplayScreenshot( WriteReplayScreenshotParams_t &params );
-	virtual void	UpdateReplayScreenshotCache();
+	void	WriteReplayScreenshot( WriteReplayScreenshotParams_t &params ) override;
+	void	UpdateReplayScreenshotCache() override;
 
     StereoEye_t		GetFirstEye() const;
     StereoEye_t		GetLastEye() const;
@@ -347,8 +347,8 @@ public:
 
 
 	// Render functions
-	virtual	void	Render( vrect_t *rect );
-	virtual void	RenderView( const CViewSetup &view, int nClearFlags, int whatToDraw );
+	void	Render( vrect_t *rect ) override;
+	void	RenderView( const CViewSetup &view, int nClearFlags, int whatToDraw ) override;
 	virtual void	RenderPlayerSprites();
 	virtual void	Render2DEffectsPreHUD( const CViewSetup &view );
 	virtual void	Render2DEffectsPostHUD( const CViewSetup &view );
@@ -357,17 +357,17 @@ public:
 	void			DisableFog( void );
 
 	// Called once per level change
-	void			LevelInit( void );
-	void			LevelShutdown( void );
+	void			LevelInit( void ) override;
+	void			LevelShutdown( void ) override;
 
 	// Add entity to transparent entity queue
 
 	bool			ShouldDrawEntities( void );
-	bool			ShouldDrawBrushModels( void );
+	bool			ShouldDrawBrushModels( void ) override;
 
-	const CViewSetup *GetViewSetup( ) const;
+	const CViewSetup *GetViewSetup( ) const override;
 	
-	void			DisableVis( void );
+	void			DisableVis( void ) override;
 
 	// Sets up the view model position relative to the local player
 	void			MoveViewModels( );
@@ -375,37 +375,37 @@ public:
 	// Gets the abs origin + angles of the view models
 	void			GetViewModelPosition( int nIndex, Vector *pPos, QAngle *pAngle );
 
-	void			SetCheapWaterStartDistance( float flCheapWaterStartDistance );
-	void			SetCheapWaterEndDistance( float flCheapWaterEndDistance );
+	void			SetCheapWaterStartDistance( float flCheapWaterStartDistance ) override;
+	void			SetCheapWaterEndDistance( float flCheapWaterEndDistance ) override;
 
-	void			GetWaterLODParams( float &flCheapWaterStartDistance, float &flCheapWaterEndDistance );
+	void			GetWaterLODParams( float &flCheapWaterStartDistance, float &flCheapWaterEndDistance ) override;
 
-	virtual void	QueueOverlayRenderView( const CViewSetup &view, int nClearFlags, int whatToDraw );
+	void	QueueOverlayRenderView( const CViewSetup &view, int nClearFlags, int whatToDraw ) override;
 
-	virtual void	GetScreenFadeDistances( float *min, float *max );
+	void	GetScreenFadeDistances( float *min, float *max ) override;
 
-	virtual C_BaseEntity *GetCurrentlyDrawingEntity();
-	virtual void		  SetCurrentlyDrawingEntity( C_BaseEntity *pEnt );
+	C_BaseEntity *GetCurrentlyDrawingEntity() override;
+	void		  SetCurrentlyDrawingEntity( C_BaseEntity *pEnt ) override;
 
-	virtual bool		UpdateShadowDepthTexture( ITexture *pRenderTarget, ITexture *pDepthTexture, const CViewSetup &shadowView );
+	bool		UpdateShadowDepthTexture( ITexture *pRenderTarget, ITexture *pDepthTexture, const CViewSetup &shadowView ) override;
 
 	int GetBaseDrawFlags() { return m_BaseDrawFlags; }
 	virtual bool ShouldForceNoVis()  { return m_bForceNoVis; }
 	int				BuildRenderablesListsNumber() const { return m_BuildRenderableListsNumber; }
 	int				IncRenderablesListsNumber()  { return ++m_BuildRenderableListsNumber; }
 
-	int				BuildWorldListsNumber() const;
+	int				BuildWorldListsNumber() const override;
 	int				IncWorldListsNumber() { return ++m_BuildWorldListsNumber; }
 
-	virtual VPlane*	GetFrustum() { return ( m_pActiveRenderer ) ? m_pActiveRenderer->GetFrustum() : m_Frustum; }
+	VPlane*	GetFrustum() override { return ( m_pActiveRenderer ) ? m_pActiveRenderer->GetFrustum() : m_Frustum; }
 
 	// What are we currently rendering? Returns a combination of DF_ flags.
-	virtual int		GetDrawFlags() { return ( m_pActiveRenderer ) ? m_pActiveRenderer->GetDrawFlags() : 0; }
+	int		GetDrawFlags() override { return ( m_pActiveRenderer ) ? m_pActiveRenderer->GetDrawFlags() : 0; }
 
 	CBase3dView *	GetActiveRenderer() { return m_pActiveRenderer; }
 	CBase3dView *	SetActiveRenderer( CBase3dView *pActiveRenderer ) { CBase3dView *pPrevious = m_pActiveRenderer; m_pActiveRenderer =  pActiveRenderer; return pPrevious; }
 
-	void			FreezeFrame( float flFreezeTime );
+	void			FreezeFrame( float flFreezeTime ) override;
 
 	void SetWaterOverlayMaterial( IMaterial *pMaterial )
 	{
@@ -431,8 +431,8 @@ private:
 	void			PerformScreenSpaceEffects( int x, int y, int w, int h );
 
 	// Overlays
-	void			SetScreenOverlayMaterial( IMaterial *pMaterial );
-	IMaterial		*GetScreenOverlayMaterial( );
+	void			SetScreenOverlayMaterial( IMaterial *pMaterial ) override;
+	IMaterial		*GetScreenOverlayMaterial( ) override;
 	void			PerformScreenOverlay( int x, int y, int w, int h );
 
 	void DrawUnderwaterOverlay( void );

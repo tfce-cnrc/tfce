@@ -43,7 +43,7 @@ public:
 	}
 
 	// invoked when process completed successfully
-	virtual void OnSuccess( INextBot *bot )
+	void OnSuccess( INextBot *bot ) override
 	{
 		if ( m_builder != NULL && m_builder->IsValidPlacement() )
 		{

@@ -65,21 +65,21 @@ public:
 	CTFFlameThrower();
 	~CTFFlameThrower();
 
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual void	UpdateOnRemove( void ) OVERRIDE;
+	void	Spawn( void ) OVERRIDE;
+	void	UpdateOnRemove( void ) OVERRIDE;
 
-	virtual int		GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_FLAMETHROWER; }
+	int		GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_FLAMETHROWER; }
 
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
-	virtual void	ItemPostFrame( void ) OVERRIDE;
-	virtual void	PrimaryAttack() OVERRIDE;
-	virtual void	SecondaryAttack() OVERRIDE;
-	virtual bool	Lower( void ) OVERRIDE;
-	virtual void	WeaponReset( void ) OVERRIDE;
-	virtual void	WeaponIdle( void ) OVERRIDE;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) OVERRIDE;
+	void	ItemPostFrame( void ) OVERRIDE;
+	void	PrimaryAttack() OVERRIDE;
+	void	SecondaryAttack() OVERRIDE;
+	bool	Lower( void ) OVERRIDE;
+	void	WeaponReset( void ) OVERRIDE;
+	void	WeaponIdle( void ) OVERRIDE;
 
 	virtual void	DestroySounds( void );
-	virtual void	Precache( void ) OVERRIDE;
+	void	Precache( void ) OVERRIDE;
 
 	bool			CanAirBlast() const;
 	bool			CanAirBlastPushPlayer() const;
@@ -89,7 +89,7 @@ public:
 	void			FireAirBlast( int iAmmoPerShot );
 
 	float			GetSpinUpTime( void ) const;
-	virtual bool	IsFiring( void ) const OVERRIDE { return m_iWeaponState == FT_STATE_FIRING; }
+	bool	IsFiring( void ) const OVERRIDE { return m_iWeaponState == FT_STATE_FIRING; }
 	void			SetWeaponState( int nWeaponState );
 
 	void			UseRage( void );
@@ -110,19 +110,19 @@ public:
 	const char*		GetEffectLabelText( void ) { return "#TF_PYRORAGE"; }
 	bool			EffectMeterShouldFlash( void );
 
-	virtual bool	Deploy( void ) OVERRIDE;
+	bool	Deploy( void ) OVERRIDE;
 
 #if defined( CLIENT_DLL )
 
-	virtual void	OnDataChanged(DataUpdateType_t updateType) OVERRIDE;
-	virtual void	SetDormant( bool bDormant ) OVERRIDE;
-	virtual int		GetWorldModelIndex( void ) OVERRIDE;
+	void	OnDataChanged(DataUpdateType_t updateType) OVERRIDE;
+	void	SetDormant( bool bDormant ) OVERRIDE;
+	int		GetWorldModelIndex( void ) OVERRIDE;
 
 	//	Start/stop flame sound and particle effects
 	void			StartFlame();
 	void			StopFlame( bool bAbrupt = false );
 
-	virtual void		RestartParticleEffect() OVERRIDE;
+	void		RestartParticleEffect() OVERRIDE;
 	virtual const char* FlameEffectName( bool bIsFirstPersonView );	
 	virtual const char* FlameCritEffectName( bool bIsFirstPersonView );
 	virtual const char* FullCritChargedEffectName( void );
@@ -144,17 +144,17 @@ public:
 	void			SetHitTarget( void );
 	void			HitTargetThink( void );
 
-	virtual float	GetDeflectionRadius() const OVERRIDE;
-	virtual bool	DeflectPlayer( CTFPlayer *pTarget, CTFPlayer *pOwner, Vector &vecForward ) OVERRIDE;
-	virtual bool	DeflectEntity( CBaseEntity *pTarget, CTFPlayer *pOwner, Vector &vecForward ) OVERRIDE;
-	virtual void	PlayDeflectionSound( bool bPlayer ) OVERRIDE;
+	float	GetDeflectionRadius() const OVERRIDE;
+	bool	DeflectPlayer( CTFPlayer *pTarget, CTFPlayer *pOwner, Vector &vecForward ) OVERRIDE;
+	bool	DeflectEntity( CBaseEntity *pTarget, CTFPlayer *pOwner, Vector &vecForward ) OVERRIDE;
+	void	PlayDeflectionSound( bool bPlayer ) OVERRIDE;
 
-	virtual float	GetInitialAfterburnDuration() const OVERRIDE;
-	virtual float	GetAfterburnRateOnHit() const OVERRIDE;
+	float	GetInitialAfterburnDuration() const OVERRIDE;
+	float	GetAfterburnRateOnHit() const OVERRIDE;
 
 #endif
 
-	virtual void	FireGameEvent( IGameEvent *event ) OVERRIDE;
+	void	FireGameEvent( IGameEvent *event ) OVERRIDE;
 
 	void CalculateHalloweenSpell( void );
 	int GetFlameThrowerMode( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; }
@@ -261,7 +261,7 @@ class CTFFlameEntity : public CBaseEntity, public ITFFlameEntityAutoList
 public:
 
 	CTFFlameEntity();
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
 public:
 	static CTFFlameEntity *Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner, float flSpeed, int iDmgType, float m_flDmgAmount, bool bAlwaysCritFromBehind, bool bRandomize=true );
@@ -308,7 +308,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 

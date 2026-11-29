@@ -472,11 +472,11 @@ public:
 
 	CTriggerSoundscape();
 
-	virtual void StartTouch( CBaseEntity *pOther );
-	virtual void EndTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 
-	virtual void Spawn();
-	virtual void Activate();
+	void Spawn() override;
+	void Activate() override;
 
 	void PlayerUpdateThink();
 

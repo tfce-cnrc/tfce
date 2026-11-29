@@ -27,27 +27,27 @@ public:
 	CTFMapInfoMenu( IViewPort *pViewPort );
 	virtual ~CTFMapInfoMenu();
 
-	virtual const char *GetName( void ){ return PANEL_MAPINFO; }
-	virtual void SetData( KeyValues *data ){}
-	virtual void Reset(){ Update(); }
-	virtual void Update();
-	virtual bool NeedsUpdate( void ){ return false; }
-	virtual bool HasInputElements( void ){ return true; }
-	virtual void ShowPanel( bool bShow );
+	const char *GetName( void ) override{ return PANEL_MAPINFO; }
+	void SetData( KeyValues *data ) override{}
+	void Reset() override{ Update(); }
+	void Update() override;
+	bool NeedsUpdate( void ) override{ return false; }
+	bool HasInputElements( void ) override{ return true; }
+	void ShowPanel( bool bShow ) override;
 
 	// both vgui::Frame and IViewPortPanel define these, so explicitly define them here as passthroughs to vgui
-	vgui::VPANEL GetVPanel( void ){ return BaseClass::GetVPanel(); }
-	virtual bool IsVisible(){ return BaseClass::IsVisible(); }
-	virtual void SetParent( vgui::VPANEL parent ){ BaseClass::SetParent( parent ); }
+	vgui::VPANEL GetVPanel( void ) override{ return BaseClass::GetVPanel(); }
+	bool IsVisible() override{ return BaseClass::IsVisible(); }
+	void SetParent( vgui::VPANEL parent ) override{ BaseClass::SetParent( parent ); }
 
-	virtual GameActionSet_t GetPreferredActionSet() { return GAME_ACTION_SET_IN_GAME_HUD; }
+	GameActionSet_t GetPreferredActionSet() override { return GAME_ACTION_SET_IN_GAME_HUD; }
 
 protected:
-	virtual void OnKeyCodePressed(vgui::KeyCode code);
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void OnCommand( const char *command );
-	virtual void OnKeyCodeReleased( vgui::KeyCode code );
-	virtual void OnThink();
+	void OnKeyCodePressed(vgui::KeyCode code) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void OnCommand( const char *command ) override;
+	void OnKeyCodeReleased( vgui::KeyCode code ) override;
+	void OnThink() override;
 	
 private:
 	// helper functions

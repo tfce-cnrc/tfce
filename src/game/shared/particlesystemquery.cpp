@@ -33,16 +33,16 @@ class CParticleSystemQuery : public CBaseAppSystem< IParticleSystemQuery >
 {
 public:
 	// Inherited from IParticleSystemQuery
-	virtual void GetLightingAtPoint( const Vector& vecOrigin, Color &cTint );
-	virtual void TraceLine( const Vector& vecAbsStart,
+	void GetLightingAtPoint( const Vector& vecOrigin, Color &cTint ) override;
+	void TraceLine( const Vector& vecAbsStart,
 							const Vector& vecAbsEnd, unsigned int mask, 
 							const IHandleEntity *ignore,
-							int collisionGroup, CBaseTrace *ptr );
+							int collisionGroup, CBaseTrace *ptr ) override;
 
-	virtual bool MovePointInsideControllingObject( CParticleCollection *pParticles,
+	bool MovePointInsideControllingObject( CParticleCollection *pParticles,
 												   void *pObject,
-												   Vector *pPnt );
-	virtual void GetRandomPointsOnControllingObjectHitBox( 
+												   Vector *pPnt ) override;
+	void GetRandomPointsOnControllingObjectHitBox( 
 		CParticleCollection *pParticles,
 		int nControlPointNumber, 
 		int nNumPtsOut,
@@ -52,26 +52,26 @@ public:
 		Vector vecDirectionalBias,
 		Vector *pHitBoxRelativeCoordOut,
 		int *pHitBoxIndexOut
-		);
+		) override;
 
-	virtual int GetCollisionGroupFromName( const char *pszCollisionGroupName );
+	int GetCollisionGroupFromName( const char *pszCollisionGroupName ) override;
 
 
-	virtual int GetControllingObjectHitBoxInfo(
+	int GetControllingObjectHitBoxInfo(
 		CParticleCollection *pParticles,
 		int nControlPointNumber,
 		int nBufSize,										// # of output slots available
-		ModelHitBoxInfo_t *pHitBoxOutputBuffer );
+		ModelHitBoxInfo_t *pHitBoxOutputBuffer ) override;
 
-	virtual	bool IsPointInControllingObjectHitBox( 
+	bool IsPointInControllingObjectHitBox( 
 		CParticleCollection *pParticles,
-		int nControlPointNumber, Vector vecPos, bool bBBoxOnly );
+		int nControlPointNumber, Vector vecPos, bool bBBoxOnly ) override;
 
-	virtual Vector GetLocalPlayerPos( void );
-	virtual void GetLocalPlayerEyeVectors( Vector *pForward, Vector *pRight = NULL, Vector *pUp = NULL );
+	Vector GetLocalPlayerPos( void ) override;
+	void GetLocalPlayerEyeVectors( Vector *pForward, Vector *pRight = NULL, Vector *pUp = NULL ) override;
 
-	virtual float GetPixelVisibility( int *pQueryHandle, const Vector &vecOrigin, float flScale );
-	virtual void SetUpLightingEnvironment( const Vector& pos );
+	float GetPixelVisibility( int *pQueryHandle, const Vector &vecOrigin, float flScale ) override;
+	void SetUpLightingEnvironment( const Vector& pos ) override;
 };
 
 

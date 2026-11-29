@@ -32,7 +32,7 @@ class CNoHoliday : public IIsHolidayActive
 public:
 	CNoHoliday() : IIsHolidayActive( "none" ) { }
 
-	virtual bool IsActive( const CRTime& timeCurrent )
+	bool IsActive( const CRTime& timeCurrent ) override
 	{
 		return false;
 	}
@@ -52,7 +52,7 @@ public:
 		//
 	}
 
-	virtual bool IsActive( const CRTime& timeCurrent )
+	bool IsActive( const CRTime& timeCurrent ) override
 	{
 		return m_iMonth == timeCurrent.GetMonth()
 			&& m_iDay == timeCurrent.GetDayOfMonth();
@@ -117,7 +117,7 @@ public:
 		m_iCachedCalculatedYear = iYear;
 	}
 
-	virtual bool IsActive( const CRTime& timeCurrent )
+	bool IsActive( const CRTime& timeCurrent ) override
 	{
 		const int iCurrentYear = timeCurrent.GetYear();
 		if ( m_iCachedCalculatedYear != iCurrentYear )
@@ -162,7 +162,7 @@ public:
 		m_timeInitial = mktime( &holiday_tm );
 	}
 
-	virtual bool IsActive( const CRTime& timeCurrent )
+	bool IsActive( const CRTime& timeCurrent ) override
 	{
 		// Days-to-seconds conversion.
 		const int iSecondsPerDay = 24 * 60 * 60;
@@ -210,7 +210,7 @@ public:
 		Assert( pA != pB );
 	}
 
-	virtual bool IsActive( const CRTime& timeCurrent )
+	bool IsActive( const CRTime& timeCurrent ) override
 	{
 		return m_pA->IsActive( timeCurrent )
 			|| m_pB->IsActive( timeCurrent );
@@ -234,7 +234,7 @@ public:
 		m_rtEndTime = CRTime::RTime32FromString( pszEndTime );
 	}
 
-	virtual bool IsActive( const CRTime& timeCurrent )
+	bool IsActive( const CRTime& timeCurrent ) override
 	{
 		return ( ( timeCurrent >= m_rtStartTime ) && ( timeCurrent <= m_rtEndTime ) );
 	}
@@ -264,7 +264,7 @@ public:
 	{
 	}
 
-	virtual bool IsActive( const CRTime& timeCurrent )
+	bool IsActive( const CRTime& timeCurrent ) override
 	{
 		const int iYear = timeCurrent.GetYear();
 

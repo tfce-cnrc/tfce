@@ -33,8 +33,8 @@ public:
 	~CFogController();
 
 	// Parse data from a map file
-	virtual void Activate();
-	virtual int UpdateTransmitState();
+	void Activate() override;
+	int UpdateTransmitState() override;
 
 	// Input handlers
 	void InputSetStartDist(inputdata_t &data);
@@ -55,10 +55,10 @@ public:
 
 	void InputStartFogTransition(inputdata_t &data);
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	void SetLerpValues( void );
-	void Spawn( void );
+	void Spawn( void ) override;
 
 	bool IsMaster( void )					{ return HasSpawnFlags( SF_FOG_MASTER ); }
 
@@ -88,8 +88,8 @@ public:
 		m_pMasterController = NULL;
 	}
 
-	virtual void LevelInitPreEntity();
-	virtual void LevelInitPostEntity();
+	void LevelInitPreEntity() override;
+	void LevelInitPostEntity() override;
 	CFogController *GetMasterFogController( void )			{ return m_pMasterController; }
 
 private:

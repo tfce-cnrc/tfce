@@ -50,7 +50,7 @@ public:
 	DECLARE_DATADESC();
 #endif
 
-	virtual void		Precache( void );
+	void		Precache( void ) override;
 
 	virtual void		Explode( trace_t *pTrace, int bitsDamageType );
 	void				Smoke( void );
@@ -67,7 +67,7 @@ public:
 	virtual Vector		GetBlastForce() { return vec3_origin; }
 
 	virtual void		BounceSound( void );
-	virtual int			BloodColor( void ) { return DONT_BLEED; }
+	int			BloodColor( void ) override { return DONT_BLEED; }
 	virtual void		Event_Killed( const CTakeDamageInfo &info );
 
 	virtual float		GetShakeAmplitude( void ) { return 25.0; }
@@ -105,12 +105,12 @@ public:
 
 #if !defined( CLIENT_DLL )
 	// Allow +USE pickup
-	int ObjectCaps() 
+	int ObjectCaps() override 
 	{ 
 		return (BaseClass::ObjectCaps() | FCAP_IMPULSE_USE | FCAP_USE_IN_RADIUS);
 	}
 
-	void				Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void				Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 #endif
 
 public:

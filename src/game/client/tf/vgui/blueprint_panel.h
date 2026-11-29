@@ -25,18 +25,18 @@ class CBlueprintPanel : public vgui::EditablePanel
 public:
 	CBlueprintPanel( vgui::Panel *parent, const char *name );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	void	SetObjectInfo( const CObjectInfo* pNewInfo );
 	const CObjectInfo* GetObjectInfo( void ) { return m_pObjectInfo; }
 
 	// Button functionality
 	void	SetActAsButton( bool bClickable, bool bMouseOver );
-	virtual void OnCursorEntered();
-	virtual void OnCursorExited();
-	virtual void OnMousePressed(vgui::MouseCode code);
-	virtual void OnMouseDoublePressed(vgui::MouseCode code);
-	virtual void OnMouseReleased(vgui::MouseCode code);
+	void OnCursorEntered() override;
+	void OnCursorExited() override;
+	void OnMousePressed(vgui::MouseCode code) override;
+	void OnMouseDoublePressed(vgui::MouseCode code) override;
+	void OnMouseReleased(vgui::MouseCode code) override;
 	MESSAGE_FUNC_INT_INT( OnCursorMoved, "OnCursorMoved", x, y );
 
 	void	SetInStack( bool bVal ) { m_bInStack = bVal; }

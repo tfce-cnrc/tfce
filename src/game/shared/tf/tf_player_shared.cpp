@@ -9677,7 +9677,7 @@ public:
 		}
 	};
 
-	virtual bool EnumEntity( IHandleEntity *pHandleEntity )
+	bool EnumEntity( IHandleEntity *pHandleEntity ) override
 	{
 		trace_t tr;
 
@@ -9868,7 +9868,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity* pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity* pServerEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pServerEntity );
 		const CBaseEntity *pPassEntity = EntityFromEntityHandle( GetPassEntity() );

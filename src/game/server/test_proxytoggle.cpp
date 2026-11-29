@@ -37,7 +37,7 @@ public:
 				g_pTestObj = NULL;
 			}
 
-	int UpdateTransmitState()
+	int UpdateTransmitState() override
 	{
 		return SetTransmitState( FL_EDICT_ALWAYS );
 	}

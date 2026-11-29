@@ -28,7 +28,7 @@ public:
 					C_TEMuzzleFlash( void );
 	virtual			~C_TEMuzzleFlash( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector		m_vecOrigin;

@@ -11,12 +11,12 @@
 class CTFBotSpyLeaveSpawnRoom : public Action< CTFBot >
 {
 public:
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;	// should we attack "them"?
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;	// should we attack "them"?
 
-	virtual const char *GetName( void ) const	{ return "SpyLeaveSpawnRoom"; };
+	const char *GetName( void ) const override	{ return "SpyLeaveSpawnRoom"; };
 
 private:
 	CountdownTimer m_waitTimer;

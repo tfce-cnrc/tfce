@@ -28,14 +28,14 @@ public:
 	~CTestItemBotControls( void );
 
 	void			SetupComboBoxes( void );
-	virtual void	FireGameEvent( IGameEvent *event );
+	void	FireGameEvent( IGameEvent *event ) override;
 	void			ImportTestSetup( KeyValues *pKV );
 	void			Close( void );
 	void			SetEmbedded( bool bEmbedded ) { m_bEmbedded = bEmbedded; InvalidateLayout(); }
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void	PerformLayout( void );
-	virtual void	OnCommand( const char *command );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void	PerformLayout( void ) override;
+	void	OnCommand( const char *command ) override;
 	void			UpdateBots( void );
 	void			CommitSettingsToKV( void );
 
@@ -59,10 +59,10 @@ public:
 	CTestItemRoot( vgui::Panel *parent );
 	~CTestItemRoot( void );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout( void );
-	virtual void OnCommand( const char *command );
-	virtual void FireGameEvent( IGameEvent *event );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout( void ) override;
+	void OnCommand( const char *command ) override;
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void	Close( void );
 	void	CloseAndTestItem( void );

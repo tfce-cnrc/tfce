@@ -27,9 +27,9 @@ class CTFPlayerMove : public CPlayerMove
 DECLARE_CLASS( CTFPlayerMove, CPlayerMove );
 
 public:
-	virtual void	StartCommand( CBasePlayer *player, CUserCmd *cmd );
-	virtual void	SetupMove( CBasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move );
-	virtual void	FinishMove( CBasePlayer *player, CUserCmd *ucmd, CMoveData *move );
+	void	StartCommand( CBasePlayer *player, CUserCmd *cmd ) override;
+	void	SetupMove( CBasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move ) override;
+	void	FinishMove( CBasePlayer *player, CUserCmd *ucmd, CMoveData *move ) override;
 };
 
 // PlayerMove Interface

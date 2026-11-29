@@ -28,7 +28,7 @@ public:
 	CPlayerAndObjectEnumerator( float radius );
 
 	//Actual work code
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity );
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override;
 
 	int	GetObjectCount();
 	C_BaseEntity *GetObject( int index );

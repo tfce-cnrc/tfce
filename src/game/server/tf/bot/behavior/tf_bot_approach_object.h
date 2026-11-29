@@ -13,10 +13,10 @@ class CTFBotApproachObject : public Action< CTFBot >
 public:
 	CTFBotApproachObject( CBaseEntity *loot, float range = 10.0f );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "ApproachObject"; };
+	const char *GetName( void ) const override	{ return "ApproachObject"; };
 
 private:
 	CHandle< CBaseEntity > m_loot;		// what we are collecting

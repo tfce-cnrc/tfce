@@ -21,8 +21,8 @@ public:
 
 					CFuncOccluder();
 
-	virtual void	Spawn( void );
-	virtual int		UpdateTransmitState( void );
+	void	Spawn( void ) override;
+	int		UpdateTransmitState( void ) override;
 
 	// Input handlers
 	void InputActivate( inputdata_t &inputdata );

@@ -66,12 +66,12 @@ public:
 	void Exit_ShowDialogs();
 
 private:
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *pInResourceData );
-	virtual void PerformLayout();
-	virtual void OnCommand( const char *command );
-	virtual void OnMouseWheeled( int nDelta );
-	virtual void OnTick();
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *pInResourceData ) override;
+	void PerformLayout() override;
+	void OnCommand( const char *command ) override;
+	void OnMouseWheeled( int nDelta ) override;
+	void OnTick() override;
 
 	friend class CReplayButton;
 	friend class CSavingDialog;
@@ -84,8 +84,8 @@ private:
 	//
 	// IReplayPerformanceEditor:
 	//
-	virtual CReplay *GetReplay();
-	virtual void OnRewindComplete();
+	CReplay *GetReplay() override;
+	void OnRewindComplete() override;
 
 	// Called when the user attempts to change to a different camera, etc.
 	// Returns true if request is immediately granted - false means the event

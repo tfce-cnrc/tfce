@@ -20,21 +20,21 @@ public:
 	CTFVideoPanel( vgui::Panel *parent, const char *panelName );
 	~CTFVideoPanel();
 
-	virtual void OnClose();
-	virtual void OnKeyCodePressed( vgui::KeyCode code ){}
-	virtual void ApplySettings( KeyValues *inResourceData );
+	void OnClose() override;
+	void OnKeyCodePressed( vgui::KeyCode code ) override{}
+	void ApplySettings( KeyValues *inResourceData ) override;
 	
-	virtual void GetPanelPos( int &xpos, int &ypos );
+	void GetPanelPos( int &xpos, int &ypos ) override;
 	virtual void Shutdown();
 
 	float GetStartDelay(){ return m_flStartAnimDelay; }
 	float GetEndDelay(){ return m_flEndAnimDelay; }
 
-	virtual bool BeginPlayback( const char *pFilename ) OVERRIDE;
+	bool BeginPlayback( const char *pFilename ) OVERRIDE;
 
 protected:
 	virtual void ReleaseVideo();
-	virtual void OnVideoOver();
+	void OnVideoOver() override;
 
 private:
 	float m_flStartAnimDelay;

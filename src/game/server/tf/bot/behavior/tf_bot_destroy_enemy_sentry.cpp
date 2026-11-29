@@ -214,7 +214,7 @@ public:
 		}
 	}
 
-	virtual bool operator() ( CNavArea *area, CNavArea *priorArea, float travelDistanceSoFar )
+	bool operator() ( CNavArea *area, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
 		if ( !m_sentryArea )
 		{
@@ -377,7 +377,7 @@ public:
 		}
 	}
 
-	virtual bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar )
+	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
 		CTFNavArea *area = (CTFNavArea *)baseArea;
 
@@ -403,7 +403,7 @@ public:
 	}
 
 	// return true if 'adjArea' should be included in the ongoing search
-	virtual bool ShouldSearch( CNavArea *baseAdjArea, CNavArea *baseCurrentArea, float travelDistanceSoFar ) 
+	bool ShouldSearch( CNavArea *baseAdjArea, CNavArea *baseCurrentArea, float travelDistanceSoFar ) override 
 	{
 		CTFNavArea *area = (CTFNavArea *)baseCurrentArea;
 
@@ -420,7 +420,7 @@ public:
 	}
 
 	// Invoked after the search has completed
-	virtual void PostSearch( void )
+	void PostSearch( void ) override
 	{
 		if ( tf_bot_debug_destroy_enemy_sentry.GetBool() )
 		{

@@ -30,10 +30,10 @@ public:
 								GenericConfirmDialogCallback callback, 
 								vgui::Panel *pParent );
 
-	virtual const char *GetResFile();
+	const char *GetResFile() override;
 
 	void SetReason( eDisconnectReason reason );
-	virtual void OnCommand( const char *command );
+	void OnCommand( const char *command ) override;
 	void AddConfirmCommand( const char *command );
 	void AddCancelCommand( const char *command );
 
@@ -57,7 +57,7 @@ public:
 		GenericConfirmDialogCallback callback, 
 		vgui::Panel *pParent );
 
-	virtual const char *GetResFile();
+	const char *GetResFile() override;
 
 	void CloseRejoinWindow();
 };

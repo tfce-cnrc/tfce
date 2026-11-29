@@ -22,7 +22,7 @@
 
 class C_SunGlowOverlay : public CGlowOverlay
 {
-	virtual void CalcSpriteColorAndSize( float flDot, CGlowSprite *pSprite, float *flHorzSize, float *flVertSize, Vector *vColor )
+	void CalcSpriteColorAndSize( float flDot, CGlowSprite *pSprite, float *flHorzSize, float *flVertSize, Vector *vColor ) override
 	{
 		if ( m_bModulateByDot )
 		{
@@ -66,7 +66,7 @@ public:
 					C_Sun();
 					~C_Sun();
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 public:
 	C_SunGlowOverlay	m_Overlay;

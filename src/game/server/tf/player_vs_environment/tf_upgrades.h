@@ -29,15 +29,15 @@ public:
 	DECLARE_CLASS( CUpgrades, CBaseTrigger );
 	DECLARE_DATADESC();
 
-	virtual void	Spawn( void );
+	void	Spawn( void ) override;
 
-	virtual void	FireGameEvent( IGameEvent *gameEvent );
+	void	FireGameEvent( IGameEvent *gameEvent ) override;
 
 	void			UpgradeTouch( CBaseEntity *pOther );
-	virtual void	EndTouch( CBaseEntity *pEntity );
+	void	EndTouch( CBaseEntity *pEntity ) override;
 
-	void			InputEnable( inputdata_t &inputdata );
-	void			InputDisable( inputdata_t &inputdata );
+	void			InputEnable( inputdata_t &inputdata ) override;
+	void			InputDisable( inputdata_t &inputdata ) override;
 	void			InputReset( inputdata_t &inputdata );
 
 	void			GrantOrRemoveAllUpgrades( CTFPlayer *pTFPlayer, bool bRemove = false, bool bRefund = true );

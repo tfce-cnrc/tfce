@@ -41,24 +41,24 @@ public:
 	
 	CTFDecapitationMeleeWeaponBase();
 
-	virtual void		Precache( void );
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_SWORD; }
-	virtual int			GetCustomDamageType() const			{ return TF_DMG_CUSTOM_DECAPITATION; }
-	virtual float		GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage );
-	virtual Activity	TranslateViewmodelHandActivityInternal( Activity actBase );
+	void		Precache( void ) override;
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_SWORD; }
+	int			GetCustomDamageType() const override			{ return TF_DMG_CUSTOM_DECAPITATION; }
+	float		GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage ) override;
+	Activity	TranslateViewmodelHandActivityInternal( Activity actBase ) override;
 
 	virtual bool		CanDecapitate( void );
 	virtual void		SetupGameEventListeners( void );
 	virtual void		OnDecapitation( CTFPlayer *pDeadPlayer ) {}
 
 #ifdef GAME_DLL
-	virtual bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
-	virtual void		FireGameEvent( IGameEvent *event );
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	void		FireGameEvent( IGameEvent *event ) override;
 #endif
 
 #ifdef CLIENT_DLL
-	virtual void		UpdateAttachmentModels( void );
-	virtual int			DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags );
+	void		UpdateAttachmentModels( void ) override;
+	int			DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags ) override;
 #endif // CLIENT_DLL
 
 protected:
@@ -85,20 +85,20 @@ public:
 	CTFSword() {}
 	virtual ~CTFSword() {}
 
-	virtual void		WeaponReset( void );
+	void		WeaponReset( void ) override;
 	virtual float		GetSwordSpeedBonus( void );
 	virtual int			GetSwordHealthMod();
-	virtual int			GetSwingRange( void );
-	virtual void		OnDecapitation( CTFPlayer *pDeadPlayer );
+	int			GetSwingRange( void ) override;
+	void		OnDecapitation( CTFPlayer *pDeadPlayer ) override;
 	
-	virtual bool		Deploy( void );
+	bool		Deploy( void ) override;
 
 	float				GetProgress( void ) { return 0.f; }
 	int					GetCount( void );
 	const char*			GetEffectLabelText( void ) { return "#TF_BERZERK"; }
 
 #ifdef CLIENT_DLL
-	virtual void		WeaponIdle( void );
+	void		WeaponIdle( void ) override;
 #endif
 
 private:
@@ -126,14 +126,14 @@ public:
 	CTFKatana();
 	virtual ~CTFKatana() {}
 
-	virtual bool	Deploy( void );
-	virtual float	GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage );
-	virtual void	OnDecapitation( CTFPlayer *pDeadPlayer );
+	bool	Deploy( void ) override;
+	float	GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage ) override;
+	void	OnDecapitation( CTFPlayer *pDeadPlayer ) override;
 
-	virtual int		GetActivityWeaponRole() const OVERRIDE;
+	int		GetActivityWeaponRole() const OVERRIDE;
 
 protected:
-	virtual int		GetSkinOverride() const;
+	int		GetSkinOverride() const override;
 	
 private:
 	CNetworkVar( bool, m_bIsBloody );

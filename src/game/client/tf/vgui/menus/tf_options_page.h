@@ -20,7 +20,7 @@ public:
 	void			Open( const char *pszTab );
 
 protected:
-	virtual const char *GetResFile() const OVERRIDE { return "resource/ui/menus/OptionsPage.res"; }
+	const char *GetResFile() const OVERRIDE { return "resource/ui/menus/OptionsPage.res"; }
 
 private:
 	struct STab

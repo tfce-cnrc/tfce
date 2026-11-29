@@ -38,14 +38,14 @@ public:
 	//
 	// IReplayMovieRenderer interface
 	//
-	virtual bool	SetupRenderer( RenderMovieParams_t &params, IReplayMovie *pMovie );
-	virtual void	ShutdownRenderer();
-	virtual void	RenderVideo();
-	virtual void	RenderAudio( unsigned char *pBuffer, int nSize, int nNumSamples );
+	bool	SetupRenderer( RenderMovieParams_t &params, IReplayMovie *pMovie ) override;
+	void	ShutdownRenderer() override;
+	void	RenderVideo() override;
+	void	RenderAudio( unsigned char *pBuffer, int nSize, int nNumSamples ) override;
 
-	virtual void	SetAudioSyncFrame( bool isSync = false );
-	virtual bool	IsAudioSyncFrame();
-	virtual float	GetRecordingFrameDuration();
+	void	SetAudioSyncFrame( bool isSync = false ) override;
+	bool	IsAudioSyncFrame() override;
+	float	GetRecordingFrameDuration() override;
 
 
 private:

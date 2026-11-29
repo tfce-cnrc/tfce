@@ -27,7 +27,7 @@ public:
 
 	CTFProgressBar( vgui::Panel *parent, const char *name );
 
-	virtual void Paint();
+	void Paint() override;
 	void SetPercentage( float flPercentage ){ m_flPercent = flPercentage; }
 
 private:
@@ -69,20 +69,20 @@ public:
 
 	CTFHudTimeStatus( Panel *parent, const char *name );
 
-	virtual void Paint( void );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void Paint( void ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	virtual void Reset();
 
 	int GetTimerIndex( void ){ return m_iTimerIndex; }
 	void SetTimerIndex( int index ){ m_iTimerIndex = ( index >= 0 ) ? index : 0; SetExtraTimePanels(); }
 	
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void SetTeam( int nTeam ){ m_nTeam = nTeam; }
 
 protected:
 
-	virtual void OnThink();
+	void OnThink() override;
 
 private:
 
@@ -151,13 +151,13 @@ public:
 	CTFHudKothTimeStatus( const char *pElementName );
 	~CTFHudKothTimeStatus();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void Reset();
-	virtual void Think();
-	virtual bool ShouldDraw();
-	virtual void SetVisible( bool bVisible ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void Reset() override;
+	void Think() override;
+	bool ShouldDraw() override;
+	void SetVisible( bool bVisible ) OVERRIDE;
 
-	virtual int GetRenderGroupPriority( void ) { return 80; }	// higher than build menus
+	int GetRenderGroupPriority( void ) override { return 80; }	// higher than build menus
 
 private:
 	void UpdateActiveTeam( void );

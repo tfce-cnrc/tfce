@@ -34,11 +34,11 @@ public:
 
 	CHudNotificationPanel( const char *pElementName );
 
-	virtual void	Init( void );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
-	virtual void	OnTick( void );
-	virtual void	PerformLayout( void );
+	void	Init( void ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
+	void	OnTick( void ) override;
+	void	PerformLayout( void ) override;
 
 	const char *GetNotificationByType( int iType, float& flDuration );
 
@@ -49,7 +49,7 @@ public:
 	void	SetupNotifyCustom( const wchar_t *pszText, const char *pszIcon, int iBackgroundTeam );
 	void	SetupNotifyCustom( const wchar_t *pszText, HudNotification_t type, float overrideDuration = 0.0f );
 
-	virtual void LevelInit( void ) { m_flFadeTime = 0; };
+	void LevelInit( void ) override { m_flFadeTime = 0; };
 
 	bool		LoadManifest( void );
 

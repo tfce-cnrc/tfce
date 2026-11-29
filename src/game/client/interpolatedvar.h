@@ -445,16 +445,16 @@ public:
 	// IInterpolatedVar overrides.
 public:
 	
-	virtual void Setup( void *pValue, int type );
-	virtual void SetInterpolationAmount( float seconds );
-	virtual void NoteLastNetworkedValue();
-	virtual bool NoteChanged( float changetime, bool bUpdateLastNetworkedValue );
-	virtual void Reset();
-	virtual int Interpolate( float currentTime );
-	virtual int GetType() const;
-	virtual void RestoreToLastNetworked();
-	virtual void Copy( IInterpolatedVar *pInSrc );
-	virtual const char *GetDebugName() { return m_pDebugName; }
+	void Setup( void *pValue, int type ) override;
+	void SetInterpolationAmount( float seconds ) override;
+	void NoteLastNetworkedValue() override;
+	bool NoteChanged( float changetime, bool bUpdateLastNetworkedValue ) override;
+	void Reset() override;
+	int Interpolate( float currentTime ) override;
+	int GetType() const override;
+	void RestoreToLastNetworked() override;
+	void Copy( IInterpolatedVar *pInSrc ) override;
+	const char *GetDebugName() override { return m_pDebugName; }
 
 
 public:
@@ -496,8 +496,8 @@ public:
 	float GetOldestEntry();
 
 	// set a debug name (if not provided by constructor)
-	void	SetDebugName(const char *pName ) { m_pDebugName = pName; }
-	virtual void SetDebug( bool bDebug ) { m_bDebug = bDebug; }
+	void	SetDebugName(const char *pName ) override { m_pDebugName = pName; }
+	void SetDebug( bool bDebug ) override { m_bDebug = bDebug; }
 	bool GetInterpolationInfo( float currentTime, int *pNewer, int *pOlder, int *pOldest );
 
 protected:

@@ -21,8 +21,8 @@ public:
 	C_PhysMagnet();
 	virtual	~C_PhysMagnet();
 
-	void	PostDataUpdate( DataUpdateType_t updateType );
-	bool	GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const;
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
+	bool	GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const override;
 	
 public:
 	// Data received from the server

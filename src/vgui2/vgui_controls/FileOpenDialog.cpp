@@ -214,7 +214,7 @@ public:
 	}
 
 	// override it so it doesn't request focus
-	virtual void SetVisible(bool state)
+	void SetVisible(bool state) override
 	{
 		Panel::SetVisible(state);
 	}
@@ -239,12 +239,12 @@ public:
 	int GetItemCount();
 	int GetItemIDFromRow(int row);
 	int GetRowFromItemID(int itemID);
-	virtual void PerformLayout();
-	void OnSetText(const wchar_t *newtext);
-	virtual void OnKillFocus();
+	void PerformLayout() override;
+	void OnSetText(const wchar_t *newtext) override;
+	void OnKillFocus() override;
 	void HideMenu(void);
 	void ShowMenu(void);
-	virtual void OnKeyCodeTyped(KeyCode code);
+	void OnKeyCodeTyped(KeyCode code) override;
 	MESSAGE_FUNC_INT( OnMenuItemHighlight, "MenuItemHighlight", itemID );
 
 private:

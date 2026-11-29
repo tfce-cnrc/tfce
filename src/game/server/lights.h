@@ -18,10 +18,10 @@ class CLight : public CPointEntity
 public:
 	DECLARE_CLASS( CLight, CPointEntity );
 
-	bool	KeyValue( const char *szKeyName, const char *szValue );
-	void	Spawn( void );
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
+	void	Spawn( void ) override;
 	void	FadeThink( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	
 	void	TurnOn( void );
 	void	TurnOff( void );

@@ -32,8 +32,8 @@ public:
 class VStdAllocator : public VAllocator
 {
 public:
-	virtual void*	Alloc(unsigned long size);
-	virtual void	Free(void *ptr);
+	void*	Alloc(unsigned long size) override;
+	void	Free(void *ptr) override;
 };
 extern VStdAllocator g_StdAllocator;
 

@@ -138,49 +138,49 @@ public:
 	static CTFPlayer	*CreatePlayer( const char *className, edict_t *ed );
 	static CTFPlayer	*Instance( int iEnt );
 
-	virtual int			ShouldTransmit( const CCheckTransmitInfo *pInfo );
+	int			ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
 
-	virtual void		SetupVisibility( CBaseEntity *pViewEntity, unsigned char *pvs, int pvssize );
-	virtual void		Spawn();
-	virtual void		ForceRespawn();
+	void		SetupVisibility( CBaseEntity *pViewEntity, unsigned char *pvs, int pvssize ) override;
+	void		Spawn() override;
+	void		ForceRespawn() override;
 	void				ForceRegenerateAndRespawn( void );
-	virtual CBaseEntity	*EntSelectSpawnPoint( void );
-	virtual void		InitialSpawn();
+	CBaseEntity	*EntSelectSpawnPoint( void ) override;
+	void		InitialSpawn() override;
 	static void			PrecacheMvM();
 	static void			PrecacheKart();
 private:
 	static void			PrecachePlayerModels();
 	static void			PrecacheTFPlayer();
 public:
-	virtual void		Precache();
-	virtual bool		IsReadyToPlay( void );
-	virtual bool		IsReadyToSpawn( void );
-	virtual bool		ShouldGainInstantSpawn( void );
-	virtual void		ResetScores( void );
-	virtual void		UpdateOnRemove( void );
+	void		Precache() override;
+	bool		IsReadyToPlay( void ) override;
+	bool		IsReadyToSpawn( void ) override;
+	bool		ShouldGainInstantSpawn( void ) override;
+	void		ResetScores( void ) override;
+	void		UpdateOnRemove( void ) override;
 	void				CheckInstantLoadoutRespawn( void );
 
-	virtual void		ResetPerRoundStats( void );
+	void		ResetPerRoundStats( void ) override;
 
 	void				HandleCommand_JoinTeam( const char *pTeamName );
 	void				HandleCommand_JoinClass( const char *pClassName, bool bAllowSpawn = true );
 	void				HandleCommand_JoinTeam_NoMenus( const char *pTeamName );
 
-	void				CreateViewModel( int iViewModel = 0 );
+	void				CreateViewModel( int iViewModel = 0 ) override;
 	CBaseViewModel		*GetOffHandViewModel();
 	void				SendOffHandViewModelActivity( Activity activity );
 
-	virtual void		CheatImpulseCommands( int iImpulse );
-	virtual void		PlayerRunCommand( CUserCmd *ucmd, IMoveHelper *moveHelper );
+	void		CheatImpulseCommands( int iImpulse ) override;
+	void		PlayerRunCommand( CUserCmd *ucmd, IMoveHelper *moveHelper ) override;
 
-	virtual void		CommitSuicide( bool bExplode = false, bool bForce = false );
+	void		CommitSuicide( bool bExplode = false, bool bForce = false ) override;
 
 	// Combats
-	virtual void		TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
-	virtual int			TakeHealth( float flHealth, int bitsDamageType );
-	virtual	void		Event_KilledOther( CBaseEntity *pVictim, const CTakeDamageInfo &info );
-	virtual void		Event_Killed( const CTakeDamageInfo &info );
-	virtual void		PlayerDeathThink( void );
+	void		TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
+	int			TakeHealth( float flHealth, int bitsDamageType ) override;
+	void		Event_KilledOther( CBaseEntity *pVictim, const CTakeDamageInfo &info ) override;
+	void		Event_Killed( const CTakeDamageInfo &info ) override;
+	void		PlayerDeathThink( void ) override;
 	virtual void		DetermineAssistForKill( const CTakeDamageInfo &info );
 	virtual void		SetNumberofDominations( int iDominations )
 	{
@@ -201,21 +201,21 @@ public:
 	void				OnKilledOther_Effects( CBaseEntity *pVictim, const CTakeDamageInfo &info );
 	void				CheckSpellHalloweenDeathGhosts( const CTakeDamageInfo &info, CTFPlayer *pTFVictim );
 
-	virtual int			OnTakeDamage( const CTakeDamageInfo &inputInfo );
+	int			OnTakeDamage( const CTakeDamageInfo &inputInfo ) override;
 	void				AddConnectedPlayers( CUtlVector<CTFPlayer*> &vecPlayers, CTFPlayer *pPlayerToConsider );
-	virtual int			OnTakeDamage_Alive( const CTakeDamageInfo &info );
-	virtual void		DamageEffect(float flDamage, int fDamageType);
+	int			OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
+	void		DamageEffect(float flDamage, int fDamageType) override;
 
 	void				OnDealtDamage( CBaseCombatCharacter *pVictim, const CTakeDamageInfo &info );		// invoked when we deal damage to another victim
 	int					GetDamagePerSecond( void ) const;
 	void				ResetDamagePerSecond( void );
 
-	virtual	bool		ShouldCollide( int collisionGroup, int contentsMask ) const;
+	bool		ShouldCollide( int collisionGroup, int contentsMask ) const override;
 	void				ApplyPushFromDamage( const CTakeDamageInfo &info, Vector vecDir );
 	void				PlayDamageResistSound( float flStartDamage, float flModifiedDamage );
 	bool				CheckBlockBackstab( CTFPlayer *pTFAttacker );
 
-	virtual bool		Weapon_CanSwitchTo( CBaseCombatWeapon *pWeapon );
+	bool		Weapon_CanSwitchTo( CBaseCombatWeapon *pWeapon ) override;
 
 	void				SetHealthBuffTime( float flTime )		{ m_flHealthBuffTime = flTime; }
 
@@ -223,8 +223,8 @@ public:
 	int					GetPassiveWeapons( CUtlVector<CTFWeaponBase*>& vecOut );
 	bool				IsActiveTFWeapon( const CSchemaItemDefHandle &weaponHandle ) const;
 	bool				IsActiveTFWeapon( CEconItemDefinition *weaponHandle ) const;
-	virtual void		RemoveAllWeapons();
-	virtual void		Weapon_Equip( CBaseCombatWeapon *pWeapon ) OVERRIDE;			// Adds weapon to player
+	void		RemoveAllWeapons() override;
+	void		Weapon_Equip( CBaseCombatWeapon *pWeapon ) OVERRIDE;			// Adds weapon to player
 
 	void				SaveMe( void );
 
@@ -251,9 +251,9 @@ public:
 	float				GetNextChangeTeamTime( void ){ return m_flNextChangeTeamTime; }
 	void				SetNextChangeTeamTime( float flTime ){ m_flNextChangeTeamTime = flTime; }
 
-	virtual	void		RemoveAllItems( bool removeSuit );
+	void		RemoveAllItems( bool removeSuit ) override;
 
-	virtual bool		BumpWeapon( CBaseCombatWeapon *pWeapon );
+	bool		BumpWeapon( CBaseCombatWeapon *pWeapon ) override;
 	bool				DropCurrentWeapon( void );
 	void				DropFlag( bool bSilent = false );
 	void				DropRune( bool bApplyForce = true, int nTeam = TEAM_ANY );
@@ -268,47 +268,47 @@ public:
 
 	// Team.
 	void				ForceChangeTeam( int iTeamNum, bool bFullTeamSwitch = false );
-	virtual void		ChangeTeam( int iTeamNum, bool bAutoTeam, bool bSilent, bool bAutoBalance = false ) OVERRIDE;
-	virtual void		ChangeTeam( int iTeamNum ) OVERRIDE { BaseClass::ChangeTeam( iTeamNum ); }
+	void		ChangeTeam( int iTeamNum, bool bAutoTeam, bool bSilent, bool bAutoBalance = false ) OVERRIDE;
+	void		ChangeTeam( int iTeamNum ) OVERRIDE { BaseClass::ChangeTeam( iTeamNum ); }
 
 	// mp_fadetoblack
 	void				HandleFadeToBlack( void );
 
 	// Flashlight controls for SFM - JasonM
-	virtual int FlashlightIsOn( void );
-	virtual void FlashlightTurnOn( void );
-	virtual void FlashlightTurnOff( void );
+	int FlashlightIsOn( void ) override;
+	void FlashlightTurnOn( void ) override;
+	void FlashlightTurnOff( void ) override;
 
 	// Think.
-	virtual void		PreThink();
-	virtual void		PostThink();
+	void		PreThink() override;
+	void		PostThink() override;
 
-	virtual void		ItemPostFrame();
-	virtual void		Weapon_FrameUpdate( void );
-	virtual void		Weapon_HandleAnimEvent( animevent_t *pEvent );
-	virtual bool		Weapon_ShouldSetLast( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon );
+	void		ItemPostFrame() override;
+	void		Weapon_FrameUpdate( void ) override;
+	void		Weapon_HandleAnimEvent( animevent_t *pEvent ) override;
+	bool		Weapon_ShouldSetLast( CBaseCombatWeapon *pOldWeapon, CBaseCombatWeapon *pNewWeapon ) override;
 
 	void				Weapon_PoseParamOverride( CTFWeaponBase *pOldWeapon, CTFWeaponBase *pNewWeapon );
 
-	virtual void		GetStepSoundVelocities( float *velwalk, float *velrun );
-	virtual void		SetStepSoundTime( stepsoundtimes_t iStepSoundTime, bool bWalking );
-	virtual const char *GetOverrideStepSound( const char *pszBaseStepSoundName );
+	void		GetStepSoundVelocities( float *velwalk, float *velrun ) override;
+	void		SetStepSoundTime( stepsoundtimes_t iStepSoundTime, bool bWalking ) override;
+	const char *GetOverrideStepSound( const char *pszBaseStepSoundName ) override;
 
-	virtual void		OnEmitFootstepSound( const CSoundParameters& params, const Vector& vecOrigin, float fVolume );
+	void		OnEmitFootstepSound( const CSoundParameters& params, const Vector& vecOrigin, float fVolume ) override;
 
-	virtual void		ModifyEmitSoundParams( EmitSound_t &params );
+	void		ModifyEmitSoundParams( EmitSound_t &params ) override;
 
 	// Utility.
 	void				UpdateModel( void );
 	void				UpdateSkin( int iTeam );
 
 	int					GiveAmmo( int iCount, int iAmmoIndex, bool bSuppressSound, EAmmoSource eAmmoSource );
-	virtual int			GiveAmmo( int iCount, int iAmmoIndex, bool bSuppressSound = false );
-	virtual void		RemoveAmmo( int iCount, int iAmmoIndex );
-	virtual void		RemoveAmmo( int iCount, const char *szName );
-	virtual int			GetAmmoCount( int iAmmoIndex ) const;
+	int			GiveAmmo( int iCount, int iAmmoIndex, bool bSuppressSound = false ) override;
+	void		RemoveAmmo( int iCount, int iAmmoIndex ) override;
+	void		RemoveAmmo( int iCount, const char *szName ) override;
+	int			GetAmmoCount( int iAmmoIndex ) const override;
 	int					GetMaxAmmo( int iAmmoIndex, int iClassIndex = -1 );
-	virtual int			GetMaxHealth()  const OVERRIDE;
+	int			GetMaxHealth()  const OVERRIDE;
 	int					GetMaxHealthForBuffing();
 	int					GetRuneHealthBonus() const;
 
@@ -326,26 +326,26 @@ public:
 	// This passes the event to the client's and server's CPlayerAnimState.
 	void				DoAnimationEvent( PlayerAnimEvent_t event, int mData = 0 );
 
-	virtual void		HandleAnimEvent( animevent_t *pEvent ) OVERRIDE;
+	void		HandleAnimEvent( animevent_t *pEvent ) OVERRIDE;
 
-	virtual bool		ClientCommand( const CCommand &args );
+	bool		ClientCommand( const CCommand &args ) override;
 	void				ClientHearVox( const char *pSentence );
 	void				DisplayLocalItemStatus( CTFGoal *pGoal );
 
 	int					BuildObservableEntityList( void );
-	virtual int			GetNextObserverSearchStartPoint( bool bReverse ); // Where we should start looping the player list in a FindNextObserverTarget call
-	virtual CBaseEntity *FindNextObserverTarget(bool bReverse);
-	virtual bool		IsValidObserverTarget(CBaseEntity * target); // true, if player is allowed to see this target
-	virtual bool		SetObserverTarget(CBaseEntity * target);
-	virtual bool		ModeWantsSpectatorGUI( int iMode ) { return (iMode != OBS_MODE_FREEZECAM && iMode != OBS_MODE_DEATHCAM); }
+	int			GetNextObserverSearchStartPoint( bool bReverse ) override; // Where we should start looping the player list in a FindNextObserverTarget call
+	CBaseEntity *FindNextObserverTarget(bool bReverse) override;
+	bool		IsValidObserverTarget(CBaseEntity * target) override; // true, if player is allowed to see this target
+	bool		SetObserverTarget(CBaseEntity * target) override;
+	bool		ModeWantsSpectatorGUI( int iMode ) override { return (iMode != OBS_MODE_FREEZECAM && iMode != OBS_MODE_DEATHCAM); }
 	void				FindInitialObserverTarget( void );
 	CBaseEntity		    *FindNearestObservableTarget( Vector vecOrigin, float flMaxDist );
-	virtual void		ValidateCurrentObserverTarget( void );
+	void		ValidateCurrentObserverTarget( void ) override;
 
 	void CheckUncoveringSpies( CTFPlayer *pTouchedPlayer );
-	void Touch( CBaseEntity *pOther );
+	void Touch( CBaseEntity *pOther ) override;
 
-	virtual	void RefreshCollisionBounds( void );
+	void RefreshCollisionBounds( void ) override;
 
 	float GetMovementForwardPull( void ) const;
 	bool CanPlayerMove() const;
@@ -364,7 +364,7 @@ public:
 
 	CTFTeamSpawn *GetSpawnPoint( void ){ return m_pSpawnPoint; }
 		
-	void SetAnimation( PLAYER_ANIM playerAnim );
+	void SetAnimation( PLAYER_ANIM playerAnim ) override;
 
 	bool IsPlayerClass( int iClass ) const;
 
@@ -372,8 +372,8 @@ public:
 
 	float PlayCritReceivedSound( void );
 	void PainSound( const CTakeDamageInfo &info );
-	void DeathSound( const CTakeDamageInfo &info );
-	virtual const char* GetSceneSoundToken( void );
+	void DeathSound( const CTakeDamageInfo &info ) override;
+	const char* GetSceneSoundToken( void ) override;
 	void StunSound( CTFPlayer* pAttacker, int iStunFlags, int iOldStunFlags=0 );
 
 	void SetSeeCrit( bool bAllSeeCrit, bool bMiniCrit, bool bShowDisguisedCrit ) { m_bAllSeeCrit = bAllSeeCrit; m_bMiniCrit = bMiniCrit; m_bShowDisguisedCrit = bShowDisguisedCrit;  }
@@ -381,7 +381,7 @@ public:
 	EAttackBonusEffects_t GetAttackBonusEffect( void ) { return m_eBonusAttackEffect; }
 
 	// TF doesn't want the explosion ringing sound
-	virtual void OnDamagedByExplosion( const CTakeDamageInfo &info ) { return; }
+	void OnDamagedByExplosion( const CTakeDamageInfo &info ) override { return; }
 
 	void OnBurnOther( CTFPlayer *pTFPlayerVictim, CTFWeaponBase *pWeapon );
 
@@ -432,11 +432,11 @@ public:
 	virtual bool IsAllowedToPickUpFlag( void ) const;
 
 	// Death & Ragdolls.
-	virtual void CreateRagdollEntity( void );
+	void CreateRagdollEntity( void ) override;
 	void CreateRagdollEntity( bool bGib, bool bBurning, bool bElectrocuted, bool bOnGround, bool bCloakedCorpse, bool bGoldRagdoll, bool bIceRagdoll, bool bBecomeAsh, int iDamageCustom = 0, bool bCritOnHardHit = false );
 	void DestroyRagdoll( void );
 	CNetworkHandle( CBaseEntity, m_hRagdoll );	// networked entity handle 
-	virtual bool ShouldGib( const CTakeDamageInfo &info ) OVERRIDE;
+	bool ShouldGib( const CTakeDamageInfo &info ) OVERRIDE;
 	bool HasBombinomiconEffectOnDeath( void );
 	void StopRagdollDeathAnim( void );
 	void SetGibbedOnLastDeath( bool bGibbed ) { m_bGibbedOnLastDeath = bGibbed; }
@@ -499,27 +499,27 @@ public:
 	bool ShouldAutoReload( void ){ return m_bAutoReload; }
 	void SetAutoReload( bool bAutoReload ) { m_bAutoReload = bAutoReload; }
 
-	virtual void	ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet );
+	void	ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet ) override;
 
-	virtual bool CanHearAndReadChatFrom( CBasePlayer *pPlayer );
-	virtual bool CanBeAutobalanced();
+	bool CanHearAndReadChatFrom( CBasePlayer *pPlayer ) override;
+	bool CanBeAutobalanced() override;
 
 	Vector 	GetClassEyeHeight( void );
 
 	void	UpdateExpression( void );
 	void	ClearExpression( void );
 
-	virtual IResponseSystem *GetResponseSystem();
-	virtual bool			SpeakConceptIfAllowed( int iConcept, const char *modifiers = NULL, char *pszOutResponseChosen = NULL, size_t bufsize = 0, IRecipientFilter *filter = NULL );
+	IResponseSystem *GetResponseSystem() override;
+	bool			SpeakConceptIfAllowed( int iConcept, const char *modifiers = NULL, char *pszOutResponseChosen = NULL, size_t bufsize = 0, IRecipientFilter *filter = NULL ) override;
 
-	virtual bool CanSpeakVoiceCommand( void );
-	virtual bool ShouldShowVoiceSubtitleToEnemy( void );
-	virtual void NoteSpokeVoiceCommand( const char *pszScenePlayed );
+	bool CanSpeakVoiceCommand( void ) override;
+	bool ShouldShowVoiceSubtitleToEnemy( void ) override;
+	void NoteSpokeVoiceCommand( const char *pszScenePlayed ) override;
 	void	SpeakWeaponFire( int iCustomConcept = MP_CONCEPT_NONE );
 	void	ClearWeaponFireScene( void );
 	void	FiringTalk() { SpeakWeaponFire(); }
 
-	virtual int DrawDebugTextOverlays( void );
+	int DrawDebugTextOverlays( void ) override;
 
 	float m_flNextVoiceCommandTime;
 	int m_iVoiceSpamCounter;
@@ -528,9 +528,9 @@ public:
 
 	float m_flNextSpeakWeaponFire;
 
-	virtual int	CalculateTeamBalanceScore( void );
+	int	CalculateTeamBalanceScore( void ) override;
 
-	void CheckObserverSettings(); // checks, if target still valid (didn't die etc)
+	void CheckObserverSettings() override; // checks, if target still valid (didn't die etc)
 
 	CTriggerAreaCapture *GetControlPointStandingOn( void );
 	CCaptureZone *GetCaptureZoneStandingOn( void );
@@ -541,10 +541,10 @@ public:
 
 	bool CanAirDash( void ) const;
 
-	virtual bool CanBreatheUnderwater() const OVERRIDE;
+	bool CanBreatheUnderwater() const OVERRIDE;
 	bool CanGetWet() const;
 
-	virtual bool IsDeflectable() { return true; }
+	bool IsDeflectable() override { return true; }
 	//=============================================================================
 	// HPE_BEGIN:
 	// [msmith]	Added a player type so we can distinguish between bots and humans.
@@ -555,13 +555,13 @@ public:
 	// HPE_END
 	//=============================================================================
 
-	virtual void OnNavAreaChanged( CNavArea *enteredArea, CNavArea *leftArea );	// invoked (by UpdateLastKnownArea) when we enter a new nav area (or it is reset to NULL)
+	void OnNavAreaChanged( CNavArea *enteredArea, CNavArea *leftArea ) override;	// invoked (by UpdateLastKnownArea) when we enter a new nav area (or it is reset to NULL)
 
 	bool IsThreatAimingTowardMe( CBaseEntity *threat, float cosTolerance = 0.8f ) const;	// return true if the given threat is aiming in our direction
 	bool IsThreatFiringAtMe( CBaseEntity *threat ) const;		// return true if the given threat is aiming in our direction and firing its weapon
 	bool IsInCombat( void ) const;								// return true if we are engaged in active combat
 
-	void PlayerUse( void );
+	void PlayerUse( void ) override;
 
 	void IgnitePlayer();
 	void SetCustomModel( const char *pszModel );
@@ -621,11 +621,11 @@ public:
 	static bool m_bTFPlayerNeedsPrecache;
 
 	// IHasAttributes
-	CAttributeManager		*GetAttributeManager( void ) { return &m_AttributeManager; }
-	CAttributeContainer		*GetAttributeContainer( void ) { return NULL; }
-	CBaseEntity				*GetAttributeOwner( void ) { return NULL; }
-	CAttributeList			*GetAttributeList( void ) { return &m_AttributeList; }
-	virtual void			ReapplyProvision( void ) { return; }
+	CAttributeManager		*GetAttributeManager( void ) override { return &m_AttributeManager; }
+	CAttributeContainer		*GetAttributeContainer( void ) override { return NULL; }
+	CBaseEntity				*GetAttributeOwner( void ) override { return NULL; }
+	CAttributeList			*GetAttributeList( void ) override { return &m_AttributeList; }
+	void			ReapplyProvision( void ) override { return; }
 
 	CVoteController 		*GetTeamVoteController() OVERRIDE;
 
@@ -636,7 +636,7 @@ protected:
 	// INVENTORY MANAGEMENT
 public:
 	// IInventoryUpdateListener
-	virtual void InventoryUpdated( CPlayerInventory *pInventory );
+	void InventoryUpdated( CPlayerInventory *pInventory ) override;
 
 
 	// Inventory access
@@ -677,11 +677,11 @@ public:
 	float				GetSpawnTime() { return m_flSpawnTime; }
 
 	
-	virtual void 		SelectItem( const char *pstr, int iSubType = 0 ) OVERRIDE;
-	virtual bool		Weapon_Switch( CBaseCombatWeapon *pWeapon, int viewmodelindex = 0 ) OVERRIDE;
-	virtual void		Weapon_Drop( CBaseCombatWeapon *pWeapon, const Vector *pvecTarget , const Vector *pVelocity ) OVERRIDE;
+	void 		SelectItem( const char *pstr, int iSubType = 0 ) OVERRIDE;
+	bool		Weapon_Switch( CBaseCombatWeapon *pWeapon, int viewmodelindex = 0 ) OVERRIDE;
+	void		Weapon_Drop( CBaseCombatWeapon *pWeapon, const Vector *pvecTarget , const Vector *pVelocity ) OVERRIDE;
 
-	virtual void		OnMyWeaponFired( CBaseCombatWeapon *weapon );	// call this when this player fires a weapon to allow other systems to react
+	void		OnMyWeaponFired( CBaseCombatWeapon *weapon ) override;	// call this when this player fires a weapon to allow other systems to react
 
 	bool				ItemsMatch( TFPlayerClassData_t *pData, CEconItemView *pCurWeaponItem, CEconItemView *pNewWeaponItem, CTFWeaponBase *pWpnEntity = NULL );
 	void				ManageRegularWeapons( TFPlayerClassData_t *pData );
@@ -914,9 +914,9 @@ private:
 	float				m_flNextReflectZap;
 
 public:
-	virtual int			GetSpecialDSP( void );
+	int			GetSpecialDSP( void ) override;
 
-	virtual float		PlayScene( const char *pszScene, float flDelay = 0.0f, AI_Response *response = NULL, IRecipientFilter *filter = NULL );
+	float		PlayScene( const char *pszScene, float flDelay = 0.0f, AI_Response *response = NULL, IRecipientFilter *filter = NULL ) override;
 	void				SetDeathFlags( int iDeathFlags ) { m_iDeathFlags = iDeathFlags; }
 	int					GetDeathFlags() { return m_iDeathFlags; }
 	void				SetMaxSentryKills( int iMaxSentryKills ) { m_iMaxSentryKills = iMaxSentryKills; }
@@ -929,17 +929,17 @@ public:
 	
 	void				PickWelcomeObserverPoint();
 
-	virtual	bool		ProcessSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event );
+	bool		ProcessSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event ) override;
 
 	void				StopRandomExpressions( void ) { m_flNextRandomExpressionTime = -1; }
 	void				StartRandomExpressions( void ) { m_flNextRandomExpressionTime = gpGlobals->curtime; }
 
-	virtual bool			WantsLagCompensationOnEntity( const CBasePlayer	*pPlayer, const CUserCmd *pCmd, const CBitVec<MAX_EDICTS> *pEntityTransmitBits ) const;
+	bool			WantsLagCompensationOnEntity( const CBasePlayer	*pPlayer, const CUserCmd *pCmd, const CBitVec<MAX_EDICTS> *pEntityTransmitBits ) const override;
 
 	CTFWeaponBase		*Weapon_OwnsThisID( int iWeaponID ) const;
 	CTFWeaponBase		*Weapon_GetWeaponByType( int iType );
 
-	virtual void		PlayStepSound( Vector &vecOrigin, surfacedata_t *psurface, float fvol, bool force );
+	void		PlayStepSound( Vector &vecOrigin, surfacedata_t *psurface, float fvol, bool force ) override;
 
 	medigun_charge_types	GetChargeEffectBeingProvided( void );
 
@@ -1080,7 +1080,7 @@ public:
 	int					GetPrevRoundTeamNum( void ){ return m_nPrevRoundTeamNum; }
 
 	// Talk control
-	virtual bool		CanPlayerTalk() OVERRIDE;
+	bool		CanPlayerTalk() OVERRIDE;
 
 protected:
 
@@ -1103,7 +1103,7 @@ protected:
 	void				RegenAmmoInternal( int iAmmo, float flRegen );
 	void				ResetPlayerClass( void );
 
-	virtual void		Internal_HandleMapEvent( inputdata_t &inputdata ) OVERRIDE;
+	void		Internal_HandleMapEvent( inputdata_t &inputdata ) OVERRIDE;
 
 private:
 	float				m_flAccumulatedHealthRegen;	// Regeneration can be in small amounts, so we accumulate it and apply when it's > 1
@@ -1139,8 +1139,8 @@ private:
 	void				StateEnterDYING( void );
 	void				StateThinkDYING( void );
 
-	virtual bool		SetObserverMode(int mode);
-	virtual void		AttemptToExitFreezeCam( void );
+	bool		SetObserverMode(int mode) override;
+	void		AttemptToExitFreezeCam( void ) override;
 
 	bool				PlayGesture( const char *pGestureName );
 
@@ -1539,9 +1539,9 @@ private:
 	bool m_bAlreadyUsedExtendFreezeThisDeath = false;
 	
 public:
-	virtual bool ShouldForceTransmitsForTeam( int iTeam ) OVERRIDE;
+	bool ShouldForceTransmitsForTeam( int iTeam ) OVERRIDE;
 
-	virtual bool IsTruceValidForEnt( void ) const OVERRIDE;
+	bool IsTruceValidForEnt( void ) const OVERRIDE;
 
 	void StartPowerupModeDominant( bool bIsAlreadyDominant );
 	void EndPowerupModeDominant( void );
@@ -1552,7 +1552,7 @@ public:
 	int m_nMannpowerDeaths = 0;
 	bool m_bMannpowerHereForFullInterval = false;
 
-	virtual bool BCanCallVote() OVERRIDE;
+	bool BCanCallVote() OVERRIDE;
 	bool m_bFirstSpawnAndCanCallVote = false;
 };
 
@@ -1721,9 +1721,9 @@ public:
 
 	CObserverPoint();
 
-	virtual void Activate( void );
+	void Activate( void ) override;
 	bool CanUseObserverPoint( CTFPlayer *pPlayer );
-	virtual int UpdateTransmitState();
+	int UpdateTransmitState() override;
 	void InputEnable( inputdata_t &inputdata );
 	void InputDisable( inputdata_t &inputdata );
 

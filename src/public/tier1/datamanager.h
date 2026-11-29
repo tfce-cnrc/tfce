@@ -224,9 +224,9 @@ public:
 	}
 
 	MUTEX_TYPE &AccessMutex()	{ return m_mutex; }
-	virtual void Lock() { m_mutex.Lock(); }
-	virtual bool TryLock() { return m_mutex.TryLock(); }
-	virtual void Unlock() { m_mutex.Unlock(); }
+	void Lock() override { m_mutex.Lock(); }
+	bool TryLock() override { return m_mutex.TryLock(); }
+	void Unlock() override { m_mutex.Unlock(); }
 
 private:
 	STORAGE_TYPE *StoragePointer( void *pMem )
@@ -234,12 +234,12 @@ private:
 		return static_cast<STORAGE_TYPE *>(pMem);
 	}
 
-	virtual void DestroyResourceStorage( void *pStore )
+	void DestroyResourceStorage( void *pStore ) override
 	{
 		StoragePointer(pStore)->DestroyResource();
 	}
 	
-	virtual unsigned int GetRealSize( void *pStore )
+	unsigned int GetRealSize( void *pStore ) override
 	{
 		return (unsigned int) StoragePointer(pStore)->Size();
 	}

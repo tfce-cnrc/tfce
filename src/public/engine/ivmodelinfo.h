@@ -211,7 +211,7 @@ public:
 	virtual void OnDynamicModelsStringTableChange( int nStringIndex, const char *pString, const void *pData ) = 0;
 
 	// For tools only!
-	virtual const model_t *FindOrLoadModel( const char *name ) = 0;
+	const model_t *FindOrLoadModel( const char *name ) override = 0;
 };
 
 

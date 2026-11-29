@@ -237,26 +237,26 @@ public:
 	//
 	// Queries
 	//
-	virtual float CalcYawSpeed( void ) { return -1.0; } 
+	float CalcYawSpeed( void ) override { return -1.0; } 
 
 
 	//---------------------------------
 	//
 	// Local navigation notifications, each allows services provider to overridde default result
 	//
-	virtual bool OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) { return false; }
-	virtual bool OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) { return false;	}
-	virtual bool OnFailedSteer( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) { return false;	}
-	virtual bool OnFailedLocalNavigation( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) { return false;	}
-	virtual bool OnInsufficientStopDist( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) { return false;	}
-	virtual bool OnMoveBlocked( AIMoveResult_t *pResult ) { return false;	}
+	bool OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override { return false; }
+	bool OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override { return false;	}
+	bool OnFailedSteer( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override { return false;	}
+	bool OnFailedLocalNavigation( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override { return false;	}
+	bool OnInsufficientStopDist( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override { return false;	}
+	bool OnMoveBlocked( AIMoveResult_t *pResult ) override { return false;	}
 	
 	//---------------------------------
 	//
 	// Motor notifications, each allows services provider to overridde default result
 	//
-	virtual bool OnMoveStalled( const AILocalMoveGoal_t &move ) { return false;	}
-	virtual bool OnMoveExecuteFailed( const AILocalMoveGoal_t &move, const AIMoveTrace_t &trace, AIMotorMoveResult_t fMotorResult, AIMoveResult_t *pResult ) { return false;	}
+	bool OnMoveStalled( const AILocalMoveGoal_t &move ) override { return false;	}
+	bool OnMoveExecuteFailed( const AILocalMoveGoal_t &move, const AIMoveTrace_t &trace, AIMotorMoveResult_t fMotorResult, AIMoveResult_t *pResult ) override { return false;	}
 	
 };
 
@@ -278,36 +278,36 @@ public:
 	//
 	// Queries
 	//
-	virtual float CalcYawSpeed( void );
+	float CalcYawSpeed( void ) override;
 
 	//---------------------------------
 	//
 	// Local navigation notifications, each allows services provider to overridde default result
 	//
-	virtual bool OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal, 
+	bool OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal, 
 								float distClear, 
-								AIMoveResult_t *pResult );
+								AIMoveResult_t *pResult ) override;
 
-	virtual bool OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal, 
+	bool OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal, 
 											float distClear, 
-											AIMoveResult_t *pResult );
-	virtual bool OnFailedSteer( AILocalMoveGoal_t *pMoveGoal, 
+											AIMoveResult_t *pResult ) override;
+	bool OnFailedSteer( AILocalMoveGoal_t *pMoveGoal, 
 									float distClear, 
-									AIMoveResult_t *pResult );
-	virtual bool OnFailedLocalNavigation( AILocalMoveGoal_t *pMoveGoal, 
+									AIMoveResult_t *pResult ) override;
+	bool OnFailedLocalNavigation( AILocalMoveGoal_t *pMoveGoal, 
 									float distClear, 
-									AIMoveResult_t *pResult );
-	virtual bool OnInsufficientStopDist( AILocalMoveGoal_t *pMoveGoal, 
+									AIMoveResult_t *pResult ) override;
+	bool OnInsufficientStopDist( AILocalMoveGoal_t *pMoveGoal, 
 											 float distClear, 
-											 AIMoveResult_t *pResult );
-	virtual bool OnMoveBlocked( AIMoveResult_t *pResult );
+											 AIMoveResult_t *pResult ) override;
+	bool OnMoveBlocked( AIMoveResult_t *pResult ) override;
 	
 	//---------------------------------
 	//
 	// Motor notifications, each allows services provider to overridde default result
 	//
-	virtual bool OnMoveStalled( const AILocalMoveGoal_t &move );
-	virtual bool OnMoveExecuteFailed( const AILocalMoveGoal_t &move, const AIMoveTrace_t &trace, AIMotorMoveResult_t fMotorResult, AIMoveResult_t *pResult );
+	bool OnMoveStalled( const AILocalMoveGoal_t &move ) override;
+	bool OnMoveExecuteFailed( const AILocalMoveGoal_t &move, const AIMoveTrace_t &trace, AIMotorMoveResult_t fMotorResult, AIMoveResult_t *pResult ) override;
 	
 	IAI_MovementSink *m_pProxied;
 };

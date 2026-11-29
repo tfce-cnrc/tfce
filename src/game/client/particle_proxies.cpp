@@ -29,14 +29,14 @@ public:
 	{
 	}
 	
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues )
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override
 	{
 		m_pLightPosition = pMaterial->FindVar( "$light_position", NULL, false );
 		m_pLightColor = pMaterial->FindVar( "$light_color", NULL, false );
 		return true;
 	}
 
-	virtual void OnBind( void *pvParticleMgr )
+	void OnBind( void *pvParticleMgr ) override
 	{
 		if( !pvParticleMgr )
 			return;
@@ -57,9 +57,9 @@ public:
 		}
 	}
 
-	virtual void	Release( void ) { delete this; }
+	void	Release( void ) override { delete this; }
 
-	virtual IMaterial *GetMaterial()
+	IMaterial *GetMaterial() override
 	{
 		IMaterialVar *pVar = m_pLightPosition ? m_pLightPosition : m_pLightColor;
 		if ( !pVar )

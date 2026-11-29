@@ -23,7 +23,7 @@ public:
 				C_ParticleTrail( void );
 	virtual		~C_ParticleTrail( void );
 
-	void		GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles );
+	void		GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles ) override;
 	
 	void		SetEmit( bool bEmit );
 	bool		ShouldEmit( void ) { return m_bEmit; }
@@ -33,9 +33,9 @@ public:
 
 // C_BaseEntity.
 public:
-	virtual	void	OnDataChanged(DataUpdateType_t updateType);
+	void	OnDataChanged(DataUpdateType_t updateType) override;
 
-	virtual void	Start( CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs );
+	void	Start( CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs ) override;
 
 	int				m_nAttachment;
 	float			m_flLifetime;			// How long this effect will last

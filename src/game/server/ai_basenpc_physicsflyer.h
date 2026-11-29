@@ -23,11 +23,11 @@ abstract_class CAI_BasePhysicsFlyingBot : public CAI_BaseNPC, public IMotionEven
 public:
 	DECLARE_DATADESC();
 
-	void			StartTask( const Task_t *pTask );
-	void			GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity);
-	virtual QAngle	BodyAngles();
+	void			StartTask( const Task_t *pTask ) override;
+	void			GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity) override;
+	QAngle	BodyAngles() override;
 
-	virtual bool	ShouldSavePhysics() { return true; }
+	bool	ShouldSavePhysics() override { return true; }
 
 protected:
 	
@@ -115,14 +115,14 @@ protected:
 	void SetNoiseMod( float x, float y, float z )	{ m_vNoiseMod.Init( x, y, z ); }
 	void SetNoiseMod( const Vector &noise )			{ m_vNoiseMod = noise; }
 
-	void TranslateNavGoal( CBaseEntity *pTarget, Vector &chasePosition );
+	void TranslateNavGoal( CBaseEntity *pTarget, Vector &chasePosition ) override;
 
 	virtual void MoveToTarget(float flInterval, const Vector &MoveTarget) = 0;
 
 	virtual float GetHeadTurnRate( void ) { return 15.0f; }	// Degrees per second
 
-	bool			CreateVPhysics( void );
-	IMotionEvent::simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular );
+	bool			CreateVPhysics( void ) override;
+	IMotionEvent::simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override;
 
 	virtual void ClampMotorForces( Vector &linear, AngularImpulse &angular )
 	{ 

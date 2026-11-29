@@ -34,7 +34,7 @@ public:
 		m_ammoArea = NULL;
 	}
 
-	bool IsSelected( const CBaseEntity *constCandidate ) const
+	bool IsSelected( const CBaseEntity *constCandidate ) const override
 	{
 		CBaseEntity *candidate = const_cast< CBaseEntity * >( constCandidate );
 

@@ -75,7 +75,7 @@ public:
 	bool			m_fActive;
 	bool			m_fStrict;
 
-	void Spawn()
+	void Spawn() override
 	{
 		if ( m_fActive )
 		{
@@ -109,7 +109,7 @@ public:
 		}
 	}
 	
-	void UpdateOnRemove()
+	void UpdateOnRemove() override
 	{
 		if ( m_fActive )
 		{
@@ -1202,7 +1202,7 @@ public:
 
 	//---------------------------------
 
-	void EnableGoal( CAI_BaseNPC *pAI )	
+	void EnableGoal( CAI_BaseNPC *pAI ) override	
 	{
 		CAI_StandoffBehavior *pBehavior;
 		if ( !pAI->GetBehavior( &pBehavior ) )
@@ -1212,7 +1212,7 @@ public:
 		SetBehaviorParams( pBehavior);
 	}
 
-	void DisableGoal( CAI_BaseNPC *pAI  ) 
+	void DisableGoal( CAI_BaseNPC *pAI  ) override 
 	{
 		// @TODO (toml 04-07-03): remove the no damage spawn flag once stable. The implementation isn't very good.
 		CAI_StandoffBehavior *pBehavior;
@@ -1222,13 +1222,13 @@ public:
 		SetBehaviorParams( pBehavior);
 	}
 
-	void InputActivate( inputdata_t &inputdata )
+	void InputActivate( inputdata_t &inputdata ) override
 	{
 		ValidateAggression();
 		BaseClass::InputActivate( inputdata );
 	}
 	
-	void InputDeactivate( inputdata_t &inputdata ) 	
+	void InputDeactivate( inputdata_t &inputdata ) override 	
 	{
 		ValidateAggression();
 		BaseClass::InputDeactivate( inputdata );

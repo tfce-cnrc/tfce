@@ -18,18 +18,18 @@ public:
 
 	virtual ~C_PointWorldText();
 
-	virtual void Spawn() OVERRIDE;
-	virtual bool ShouldDraw() OVERRIDE;
-	virtual void ClientThink() OVERRIDE;
-	virtual int DrawModel( int flags ) OVERRIDE;
-	virtual void GetRenderBounds( Vector& mins, Vector& maxs ) OVERRIDE;
-	virtual bool ValidateEntityAttachedToPlayer( bool &bShouldRetry );
-	virtual void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
+	void Spawn() OVERRIDE;
+	bool ShouldDraw() OVERRIDE;
+	void ClientThink() OVERRIDE;
+	int DrawModel( int flags ) OVERRIDE;
+	void GetRenderBounds( Vector& mins, Vector& maxs ) OVERRIDE;
+	bool ValidateEntityAttachedToPlayer( bool &bShouldRetry ) override;
+	void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
 
 	void SetText( const char* pszText );
 	void SetFont( int nFont );
 
-	bool IsTransparent( void );
+	bool IsTransparent( void ) override;
 	 
 private:
 	void UpdateRenderBounds();

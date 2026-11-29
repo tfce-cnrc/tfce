@@ -65,10 +65,10 @@ public:
 	// Select the given item and jump to the appropriate page
 	void		JumpToItem( int iItemDef, armory_filters_t nFilter );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void OnCommand( const char *command );
-	virtual void PerformLayout( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void OnCommand( const char *command ) override;
+	void PerformLayout( void ) override;
 
 	bool		 ShouldShowExplanations( void ) { return true; }
 	void		 UpdateItemList( void );

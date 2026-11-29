@@ -40,11 +40,11 @@ class CEnvMicrophone : public CPointEntity
 public:
 	~CEnvMicrophone();
 
-	void Spawn(void);
-	void Activate(void);
-	void OnRestore( void );
+	void Spawn(void) override;
+	void Activate(void) override;
+	void OnRestore( void ) override;
 	void ActivateSpeaker( void );
-	void Think(void);
+	void Think(void) override;
 	bool CanHearSound(CSound *pSound, float &flVolume);
 	bool CanHearSound( int entindex, soundlevel_t soundlevel, float &flVolume, const Vector *pOrigin );
 

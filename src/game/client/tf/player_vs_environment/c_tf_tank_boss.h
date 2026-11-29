@@ -13,10 +13,10 @@ public:
 
 	C_TFTankBoss();
 
-	virtual void GetGlowEffectColor( float *r, float *g, float *b );
+	void GetGlowEffectColor( float *r, float *g, float *b ) override;
 
 	// ITFMvMBossProgressUser
-	virtual const char* GetBossProgressImageName() const OVERRIDE { return "tank"; }
+	const char* GetBossProgressImageName() const OVERRIDE { return "tank"; }
 };
 
 #endif // C_TF_TANK_BOSS_H

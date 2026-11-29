@@ -70,21 +70,21 @@ class CBoneFollower : public CBaseEntity
 	DECLARE_SERVERCLASS();
 public:
 	// CBaseEntity
-	void VPhysicsUpdate( IPhysicsObject *pPhysics );
-	int  UpdateTransmitState(void);
+	void VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
+	int  UpdateTransmitState(void) override;
 
 	// NOTE: These are forwarded to the parent object!
-	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
-	void VPhysicsFriction( IPhysicsObject *pObject, float energy, int surfaceProps, int surfacePropsHit );
-	void VPhysicsShadowCollision( int index, gamevcollisionevent_t *pEvent );
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
+	void VPhysicsFriction( IPhysicsObject *pObject, float energy, int surfaceProps, int surfacePropsHit ) override;
+	void VPhysicsShadowCollision( int index, gamevcollisionevent_t *pEvent ) override;
 
-	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
-	int	 ObjectCaps( void );
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
+	int	 ObjectCaps( void ) override;
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	
-	void Touch( CBaseEntity *pOther );
+	void Touch( CBaseEntity *pOther ) override;
 
-	void TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
+	void TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
 
 	// locals
 	bool Init( CBaseEntity *pOwner, const char *pModelName, solid_t &solid, const Vector &position, const QAngle &orientation );

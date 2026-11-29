@@ -617,7 +617,7 @@ public:
 	CFlaggedEntitiesEnum( C_BaseEntity **pList, int listMax, int flagMask );
 	// This gets called	by the enumeration methods with each element
 	// that passes the test.
-	virtual IterationRetval_t EnumElement( IHandleEntity *pHandleEntity );
+	IterationRetval_t EnumElement( IHandleEntity *pHandleEntity ) override;
 	
 	int GetCount() { return m_count; }
 	bool AddToList( C_BaseEntity *pEntity );

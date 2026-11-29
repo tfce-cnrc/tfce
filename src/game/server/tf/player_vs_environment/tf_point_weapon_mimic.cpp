@@ -13,7 +13,7 @@ public:
 
 	CTFPointWeaponMimic();
 	~CTFPointWeaponMimic();
-	virtual void Spawn();
+	void Spawn() override;
 
 	void InputFireOnce( inputdata_t& inputdata );
 	void InputFireMultiple( inputdata_t& inputdata );

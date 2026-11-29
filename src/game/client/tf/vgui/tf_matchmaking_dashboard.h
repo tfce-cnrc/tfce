@@ -110,10 +110,10 @@ public:
 	CTFMatchmakingDashboard();
 	virtual ~CTFMatchmakingDashboard();
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void OnCommand( const char *command ) OVERRIDE;
-	virtual void OnTick() OVERRIDE;
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void OnCommand( const char *command ) OVERRIDE;
+	void OnTick() OVERRIDE;
+	void FireGameEvent( IGameEvent *event ) OVERRIDE;
 
 	vgui::Menu* ClearAndGetDashboardContextMenu();
 	void Reload();

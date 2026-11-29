@@ -11,10 +11,10 @@ class CTFBotMvMEngineerBuildTeleportExit : public Action< CTFBot >
 public:
 	CTFBotMvMEngineerBuildTeleportExit( CTFBotHintTeleporterExit *hint );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "MvMEngineerBuildTeleportExit"; };
+	const char *GetName( void ) const override	{ return "MvMEngineerBuildTeleportExit"; };
 
 private:
 	CHandle< CTFBotHintTeleporterExit > m_teleporterBuildHint;

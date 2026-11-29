@@ -136,17 +136,17 @@ public:
 	CRandomChoiceSpawner( IPopulator *populator );
 	virtual ~CRandomChoiceSpawner();
 
-	virtual bool Parse( KeyValues *data );
-	virtual bool Spawn( const Vector &here, CUtlVector< CHandle< CBaseEntity > > *result = NULL );
+	bool Parse( KeyValues *data ) override;
+	bool Spawn( const Vector &here, CUtlVector< CHandle< CBaseEntity > > *result = NULL ) override;
 
-	virtual bool IsVarious( void ) { return true; }
-	virtual int GetClass( int nSpawnNum = -1 );
-	virtual string_t GetClassIcon( int nSpawnNum = -1 );
-	virtual int GetHealth( int nSpawnNum = -1  );
-	virtual bool IsMiniBoss( int nSpawnNum = -1 ) OVERRIDE;
-	virtual bool HasAttribute( CTFBot::AttributeType type, int nSpawnNum = -1 );
+	bool IsVarious( void ) override { return true; }
+	int GetClass( int nSpawnNum = -1 ) override;
+	string_t GetClassIcon( int nSpawnNum = -1 ) override;
+	int GetHealth( int nSpawnNum = -1  ) override;
+	bool IsMiniBoss( int nSpawnNum = -1 ) OVERRIDE;
+	bool HasAttribute( CTFBot::AttributeType type, int nSpawnNum = -1 ) override;
 
-	virtual bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
+	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
 
 	CUtlVector< IPopulationSpawner * > m_spawnerVector;
 	CUtlVector< int > m_nRandomPickDecision;
@@ -162,17 +162,17 @@ public:
 	CTFBotSpawner( IPopulator *populator );
 	virtual ~CTFBotSpawner() { }
 
-	virtual bool Parse( KeyValues *data );
+	bool Parse( KeyValues *data ) override;
 	bool ParseEventChangeAttributes( KeyValues *data );
-	virtual bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL );
+	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 
-	virtual int GetClass( int nSpawnNum = -1 );
-	virtual string_t GetClassIcon( int nSpawnNum = -1 );
-	virtual int GetHealth( int nSpawnNum = -1  );
-	virtual bool IsMiniBoss( int nSpawnNum = -1 ) OVERRIDE;
-	virtual bool HasAttribute( CTFBot::AttributeType type, int nSpawnNum = -1 );
+	int GetClass( int nSpawnNum = -1 ) override;
+	string_t GetClassIcon( int nSpawnNum = -1 ) override;
+	int GetHealth( int nSpawnNum = -1  ) override;
+	bool IsMiniBoss( int nSpawnNum = -1 ) OVERRIDE;
+	bool HasAttribute( CTFBot::AttributeType type, int nSpawnNum = -1 ) override;
 
-	virtual bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
+	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
 
 	int m_class;
 	string_t m_iszClassIcon;
@@ -195,21 +195,21 @@ class CTankSpawner : public IPopulationSpawner
 public:
 	CTankSpawner( IPopulator *populator );
 
-	virtual string_t GetClassIcon( int nSpawnNum = -1 ) { return MAKE_STRING( "tank" ); }
-	virtual int GetHealth( int nSpawnNum = -1  ){ return m_health; }
+	string_t GetClassIcon( int nSpawnNum = -1 ) override { return MAKE_STRING( "tank" ); }
+	int GetHealth( int nSpawnNum = -1  ) override{ return m_health; }
 
-	virtual bool Parse( KeyValues *data );
-	virtual bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL );
+	bool Parse( KeyValues *data ) override;
+	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 
-	virtual bool IsWhereRequired( void ) const		// does this spawner need a valid Where parameter?
+	bool IsWhereRequired( void ) const override		// does this spawner need a valid Where parameter?
 	{
 		// the Tank spawns at a given path node
 		return false;
 	}
 
-	virtual bool IsMiniBoss( int nSpawnNum = -1 ) OVERRIDE { return true; }
+	bool IsMiniBoss( int nSpawnNum = -1 ) OVERRIDE { return true; }
 
-	virtual bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE { return false; }
+	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE { return false; }
 
 	int m_health;
 	float m_speed;
@@ -226,10 +226,10 @@ class CSentryGunSpawner : public IPopulationSpawner
 public:
 	CSentryGunSpawner( IPopulator *populator );
 
-	virtual bool Parse( KeyValues *data );
-	virtual bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL );
+	bool Parse( KeyValues *data ) override;
+	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 
-	virtual bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE { return false; }
+	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE { return false; }
 
 	int m_level;
 };
@@ -242,17 +242,17 @@ public:
 	CSquadSpawner( IPopulator *populator );
 	virtual ~CSquadSpawner();
 
-	virtual bool Parse( KeyValues *data );
-	virtual bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL );
+	bool Parse( KeyValues *data ) override;
+	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 
-	virtual bool IsVarious( void ) { return true; }
-	virtual int GetClass( int nSpawnNum = -1 );
-	virtual string_t GetClassIcon( int nSpawnNum = -1 );
-	virtual int GetHealth( int nSpawnNum = -1  );
-	virtual bool IsMiniBoss( int nSpawnNum = -1 ) OVERRIDE;
-	virtual bool HasAttribute( CTFBot::AttributeType type, int nSpawnNum = -1 );
+	bool IsVarious( void ) override { return true; }
+	int GetClass( int nSpawnNum = -1 ) override;
+	string_t GetClassIcon( int nSpawnNum = -1 ) override;
+	int GetHealth( int nSpawnNum = -1  ) override;
+	bool IsMiniBoss( int nSpawnNum = -1 ) OVERRIDE;
+	bool HasAttribute( CTFBot::AttributeType type, int nSpawnNum = -1 ) override;
 
-	virtual bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
+	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
 
 	CUtlVector< IPopulationSpawner * > m_memberSpawnerVector;	// all of these are invoked to instantiate the squad
 
@@ -268,9 +268,9 @@ public:
 	CMobSpawner( IPopulator *populator );
 	virtual ~CMobSpawner();
 
-	virtual bool Parse( KeyValues *data );
-	virtual bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL );
-	virtual bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
+	bool Parse( KeyValues *data ) override;
+	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
+	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
 
 	int m_count;
 	IPopulationSpawner *m_spawner;

@@ -31,13 +31,13 @@ public:
 	void Show();	// To be used by HUD only
 
 	// CHudElement overrides
-	virtual bool ShouldDraw();
-	virtual void OnThink();
+	bool ShouldDraw() override;
+	void OnThink() override;
 	virtual int  HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
 
 	// EditablePanel overrides
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void SetVisible( bool bState );
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void SetVisible( bool bState ) override;
 
 private:
 	void SetupText();

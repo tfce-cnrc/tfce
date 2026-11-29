@@ -20,7 +20,7 @@ public:
 
 	static CSmartPtr<CMuzzleFlashEmitter_1stPerson> Create( const char *pDebugName, int entIndex, int nAttachment, int fFlags = 0 );
 
-	virtual void Update( float t ) { BaseClass::Update(t); }
+	void Update( float t ) override { BaseClass::Update(t); }
 
 protected:
 	CMuzzleFlashEmitter_1stPerson( const char *pDebugName );
@@ -38,13 +38,13 @@ class C_MuzzleFlashModel : public C_BaseAnimating
 public:
 	static C_MuzzleFlashModel *CreateMuzzleFlashModel( const char *pszModelName, C_BaseEntity *pParent, int iAttachment, float flLifetime = 0.2 );
 	bool	InitializeMuzzleFlash( const char *pszModelName, C_BaseEntity *pParent, int iAttachment, float flLifetime );
-	void	ClientThink( void );
+	void	ClientThink( void ) override;
 
 	void	SetLifetime( float flLifetime );
 
 	// Recording
-	virtual void GetToolRecordingState( KeyValues *msg );
-	virtual bool SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime );
+	void GetToolRecordingState( KeyValues *msg ) override;
+	bool SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime ) override;
 
 	void	SetIs3rdPersonFlash( bool bEnable );
 

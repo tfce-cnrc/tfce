@@ -36,7 +36,7 @@ ConVar ai_sequence_debug( "ai_sequence_debug", "0" );
 class CIKSaveRestoreOps : public CClassPtrSaveRestoreOps
 {
 	// save data type interface
-	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave )
+	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		Assert( fieldInfo.pTypeDesc->fieldSize == 1 );
 		CIKContext **pIK = (CIKContext **)fieldInfo.pField;
@@ -44,7 +44,7 @@ class CIKSaveRestoreOps : public CClassPtrSaveRestoreOps
 		pSave->WriteBool( &bHasIK );
 	}
 
-	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore )
+	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		Assert( fieldInfo.pTypeDesc->fieldSize == 1 );
 		CIKContext **pIK = (CIKContext **)fieldInfo.pField;
@@ -65,9 +65,9 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_SERVERCLASS();
 
-	virtual void Activate();
-	virtual void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
-	virtual int  UpdateTransmitState( void );
+	void Activate() override;
+	void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
+	int  UpdateTransmitState( void ) override;
 
 private:
 	CNetworkHandle( CBaseEntity, m_hLightingLandmark );
@@ -1540,7 +1540,7 @@ public:
 	{
 	}
 
-	virtual bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pServerEntity, int contentsMask ) override
 	{
 		if ( CTraceFilterSimple::ShouldHitEntity(pServerEntity, contentsMask) )
 		{

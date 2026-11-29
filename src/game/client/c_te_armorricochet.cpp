@@ -27,9 +27,9 @@ public:
 					C_TEMetalSparks( void );
 	virtual			~C_TEMetalSparks( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 
 public:
 	Vector			m_vecPos;
@@ -116,7 +116,7 @@ class C_TEArmorRicochet : public C_TEMetalSparks
 	DECLARE_CLASS( C_TEArmorRicochet, C_TEMetalSparks );
 public:
 	DECLARE_CLIENTCLASS();
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 };
 
 

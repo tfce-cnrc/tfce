@@ -9,11 +9,11 @@
 class CMerasmusStunned : public Action< CMerasmus >
 {
 public:
-	virtual ActionResult< CMerasmus > OnStart( CMerasmus *me, Action< CMerasmus > *priorAction );
-	virtual ActionResult< CMerasmus > Update( CMerasmus *me, float interval );
-	virtual void OnEnd( CMerasmus *me, Action< CMerasmus > *nextAction );
+	ActionResult< CMerasmus > OnStart( CMerasmus *me, Action< CMerasmus > *priorAction ) override;
+	ActionResult< CMerasmus > Update( CMerasmus *me, float interval ) override;
+	void OnEnd( CMerasmus *me, Action< CMerasmus > *nextAction ) override;
 
-	virtual const char *GetName( void ) const	{ return "Stunned!"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Stunned!"; }		// return name of this action
 private:
 	enum StunStage_t
 	{

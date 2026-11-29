@@ -29,7 +29,7 @@ public:
 					C_TEDynamicLight( void );
 	virtual			~C_TEDynamicLight( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector			m_vecOrigin;

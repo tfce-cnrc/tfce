@@ -59,7 +59,7 @@ class CImpactOverlay : public CWarpOverlay
 {
 public:
 	
-	virtual bool Update( void )
+	bool Update( void ) override
 	{
 		m_flLifetime += gpGlobals->frametime;
 		
@@ -689,7 +689,7 @@ public:
 		m_flLastParticleSpawnTime = gpGlobals->curtime + m_flSpawnRate;
 	}
 
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator )
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override
 	{
 		Particle *pParticle = pIterator->GetFirst();
 		while ( pParticle )

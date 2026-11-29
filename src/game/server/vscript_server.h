@@ -25,8 +25,8 @@ ISaveRestoreBlockHandler *GetVScriptSaveRestoreBlockHandler();
 
 class CBaseEntityScriptInstanceHelper : public IScriptInstanceHelper
 {
-	bool ToString( void *p, char *pBuf, int bufSize );
-	void *BindOnRead( HSCRIPT hInstance, void *pOld, const char *pszId );
+	bool ToString( void *p, char *pBuf, int bufSize ) override;
+	void *BindOnRead( HSCRIPT hInstance, void *pOld, const char *pszId ) override;
 };
 
 extern CBaseEntityScriptInstanceHelper g_BaseEntityScriptInstanceHelper;
@@ -34,14 +34,14 @@ extern CBaseEntityScriptInstanceHelper g_BaseEntityScriptInstanceHelper;
 #ifdef TF_DLL
 class CNavAreaScriptInstanceHelper : public IScriptInstanceHelper
 {
-	bool ToString( void *p, char *pBuf, int bufSize );
+	bool ToString( void *p, char *pBuf, int bufSize ) override;
 };
 
 extern CNavAreaScriptInstanceHelper g_NavAreaScriptInstanceHelper;
 
 class INextBotComponentScriptInstanceHelper : public IScriptInstanceHelper
 {
-	bool ToString( void *p, char *pBuf, int bufSize );
+	bool ToString( void *p, char *pBuf, int bufSize ) override;
 };
 
 extern INextBotComponentScriptInstanceHelper g_NextBotComponentScriptInstanceHelper;
@@ -75,7 +75,7 @@ public:
 class CVScriptGameEventListener : public CGameEventListener
 {
 public:
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 	bool FireScriptHook( const char *pszHookName, HSCRIPT params );
 	
 	void RunGameEventCallbacks( const char* szName, HSCRIPT params );

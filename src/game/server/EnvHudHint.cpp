@@ -24,8 +24,8 @@ class CEnvHudHint : public CPointEntity
 public:
 	DECLARE_CLASS( CEnvHudHint, CPointEntity );
 
-	void	Spawn( void );
-	void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 
 private:
 	inline	bool	AllPlayers( void ) { return (m_spawnflags & SF_HUDHINT_ALLPLAYERS) != 0; }

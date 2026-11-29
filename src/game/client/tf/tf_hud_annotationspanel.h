@@ -31,9 +31,9 @@ public:
 	CTFAnnotationsPanelCallout( Panel *parent, const char *name, int id, Vector &location, const char *text );
 	~CTFAnnotationsPanelCallout();
 
-	virtual void ApplySettings( KeyValues *pInResourceData );
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout( void );
+	void ApplySettings( KeyValues *pInResourceData ) override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout( void ) override;
 
 	bool	UpdateCallout();
 	inline int GetAnnotationID(){ return m_ID; }
@@ -76,17 +76,17 @@ public:
 	CTFAnnotationsPanel( const char *pElementName );
 	virtual ~CTFAnnotationsPanel();
 
-	virtual void Reset();
-	virtual void Init();
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void FireGameEvent( IGameEvent * event );
+	void Reset() override;
+	void Init() override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void FireGameEvent( IGameEvent * event ) override;
 
 	void UpdateAnnotations( void );
 	void AddAnnotation( IGameEvent * event );
 	void HideAnnotation( int id );
 	void RemoveAll();
-	virtual bool ShouldDraw( void );
-	void OnThink( void );
+	bool ShouldDraw( void ) override;
+	void OnThink( void ) override;
 
 
 protected:

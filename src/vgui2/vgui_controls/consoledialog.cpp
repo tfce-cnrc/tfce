@@ -55,7 +55,7 @@ public:
 		m_pFocus = panel;
 	}
 
-	VPANEL GetCurrentKeyFocus()
+	VPANEL GetCurrentKeyFocus() override
 	{
 		if ( !m_pFocus )
 			return GetVPanel();
@@ -80,7 +80,7 @@ public:
 		SetDragEnabled( true );
 	}
 
-	virtual void OnKeyCodeTyped(KeyCode code)
+	void OnKeyCodeTyped(KeyCode code) override
 	{
 		if (code == KEY_TAB)
 		{
@@ -96,7 +96,7 @@ public:
 		}
 	}
 
-	virtual void OnKillFocus()
+	void OnKillFocus() override
 	{
 		if ( input()->GetFocus() != m_pCompletionList ) // if its not the completion window trying to steal our focus
 		{

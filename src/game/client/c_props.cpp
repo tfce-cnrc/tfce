@@ -128,9 +128,9 @@ public:
 	C_BasePropDoor( void );
 	virtual ~C_BasePropDoor( void );
 
-	virtual void OnDataChanged( DataUpdateType_t type );
+	void OnDataChanged( DataUpdateType_t type ) override;
 
-	virtual bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
 
 private:
 	C_BasePropDoor( const C_BasePropDoor & );
@@ -190,17 +190,17 @@ class CPhysBoxMultiplayer : public CPhysBox, public IMultiplayerPhysics
 public:
 	DECLARE_CLASS( CPhysBoxMultiplayer, CPhysBox );
 
-	virtual int GetMultiplayerPhysicsMode()
+	int GetMultiplayerPhysicsMode() override
 	{
 		return m_iPhysicsMode;
 	}
 
-	virtual float GetMass()
+	float GetMass() override
 	{
 		return m_fMass;
 	}
 
-	virtual bool IsAsleep()
+	bool IsAsleep() override
 	{
 		Assert ( 0 );
 		return true;
@@ -222,24 +222,24 @@ class CPhysicsPropMultiplayer : public CPhysicsProp, public IMultiplayerPhysics
 {
 	DECLARE_CLASS( CPhysicsPropMultiplayer, CPhysicsProp );
 
-	virtual int GetMultiplayerPhysicsMode()
+	int GetMultiplayerPhysicsMode() override
 	{
 		Assert( m_iPhysicsMode != PHYSICS_MULTIPLAYER_CLIENTSIDE );
 		Assert( m_iPhysicsMode != PHYSICS_MULTIPLAYER_AUTODETECT );
 		return m_iPhysicsMode;
 	}
 
-	virtual float GetMass()
+	float GetMass() override
 	{
 		return m_fMass;
 	}
 
-	virtual bool IsAsleep()
+	bool IsAsleep() override
 	{
 		return !m_bAwake;
 	}
 
-	virtual void ComputeWorldSpaceSurroundingBox( Vector *mins, Vector *maxs )
+	void ComputeWorldSpaceSurroundingBox( Vector *mins, Vector *maxs ) override
 	{
 		Assert( mins != NULL && maxs != NULL );
 		if ( !mins || !maxs )

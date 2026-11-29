@@ -32,8 +32,8 @@ public:
 	DECLARE_DATADESC();
 	DECLARE_ENT_SCRIPTDESC();
 
-	virtual void Spawn( void );
-	virtual void Activate( void );
+	void Spawn( void ) override;
+	void Activate( void ) override;
 
 	void		 SpawnEntity( Vector vecAlternateOrigin = vec3_invalid, QAngle vecAlternateAngles = vec3_angle );
 	void		 CheckSpawnThink( void );

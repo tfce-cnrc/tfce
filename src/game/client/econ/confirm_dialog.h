@@ -40,12 +40,12 @@ public:
 	virtual GameActionSet_t GetPreferredActionSet() const { return GAME_ACTION_SET_MENUCONTROLS; }
 
 protected:
-	virtual void		OnSizeChanged(int nNewWide, int nNewTall );
-	virtual void		ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void		PerformLayout() OVERRIDE;
-	virtual void		OnCommand( const char *command );
-	virtual void		OnKeyCodeTyped( vgui::KeyCode code );
-	virtual void		OnKeyCodePressed( vgui::KeyCode code );
+	void		OnSizeChanged(int nNewWide, int nNewTall ) override;
+	void		ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void		PerformLayout() OVERRIDE;
+	void		OnCommand( const char *command ) override;
+	void		OnKeyCodeTyped( vgui::KeyCode code ) override;
+	void		OnKeyCodePressed( vgui::KeyCode code ) override;
 	virtual const char *GetResFile();
 
 	void				FinishUp();		// Hide the panel, mark for deletion, remove from modal stack.
@@ -75,11 +75,11 @@ public:
 		const char *pCancelBtnText, GenericConfirmDialogCallback callback, vgui::Panel *pParent );
 	virtual ~CTFGenericConfirmDialog();
 
-	virtual const wchar_t *GetText();
+	const wchar_t *GetText() override;
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout();
-	virtual void OnCommand( const char *command );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout() override;
+	void OnCommand( const char *command ) override;
 
 	void SetStringTokens( KeyValues *pKeyValues );
 	void AddStringToken( const char* pToken, const wchar_t* pValue );
@@ -111,7 +111,7 @@ public:
 	CTFMessageBoxDialog( const char *pTitle, const wchar_t *pText, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent )
 		:  CTFGenericConfirmDialog( pTitle, pText, pConfirmBtnText, NULL, callback, parent ) {}
 
-	virtual const char* GetResFile();
+	const char* GetResFile() override;
 };
 
 // A generic message dialog, which is just a generic confirm dialog w/o the cancel button that plays a sound with optional delay
@@ -121,7 +121,7 @@ class CTFMessageBoxDialogWithSound : public CTFMessageBoxDialog
 public:
 	CTFMessageBoxDialogWithSound( const char *pTitle, const char *pText, const char *pszSound, float flDelay, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent );
 	CTFMessageBoxDialogWithSound( const char *pTitle, const wchar_t *pText, const char *pszSound, float flDelay, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent );
-	virtual void OnTick() OVERRIDE;
+	void OnTick() OVERRIDE;
 
 private:
 	char	m_szSound[MAX_PATH];
@@ -138,12 +138,12 @@ public:
 	CTFGenericConfirmOptOutDialog( const char *pTitle, const char *pText, const char *pConfirmBtnText, const char *pCancelBtnText, const char *pOptOutText, const char *pOptOutConVarName, GenericConfirmDialogCallback callback, vgui::Panel *parent ) ;
 	virtual ~CTFGenericConfirmOptOutDialog() { }
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	MESSAGE_FUNC_PARAMS( OnButtonChecked, "CheckButtonChecked", pData );
 
 protected:
-	virtual const char *GetResFile();
+	const char *GetResFile() override;
 
 	const char *m_optOutText;
 
@@ -160,12 +160,12 @@ public:
 	CTFReviveDialog( const char *pTitle, const char *pText, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent );
 	virtual ~CTFReviveDialog() { }
 
-	virtual void PerformLayout() OVERRIDE;
-	virtual void OnTick() OVERRIDE;
-	virtual const char *GetResFile() OVERRIDE { return "Resource/UI/ReviveDialog.res"; }
+	void PerformLayout() OVERRIDE;
+	void OnTick() OVERRIDE;
+	const char *GetResFile() OVERRIDE { return "Resource/UI/ReviveDialog.res"; }
 	void SetOwner( CBaseEntity *pEntity );
 
-	virtual GameActionSet_t GetPreferredActionSet() const OVERRIDE { return GAME_ACTION_SET_IN_GAME_HUD; }
+	GameActionSet_t GetPreferredActionSet() const OVERRIDE { return GAME_ACTION_SET_IN_GAME_HUD; }
 
 	CTFSpectatorGUIHealth *m_pTargetHealth;
 	CHandle< C_BaseEntity >	m_hEntity;
@@ -173,7 +173,7 @@ public:
 
 protected:
 	// Revive dialog occurs in game, so we expect to be in this action set
-	virtual const char* GetActionSet() const { return "InGameHUDControls"; }
+	const char* GetActionSet() const override { return "InGameHUDControls"; }
 };
 
 CTFReviveDialog *ShowRevivePrompt( CBaseEntity *pOwner,

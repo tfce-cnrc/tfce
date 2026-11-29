@@ -19,9 +19,9 @@ class CWaterBullet : public CBaseAnimating
 	DECLARE_CLASS( CWaterBullet, CBaseAnimating );
 
 public:
-	void Precache();
+	void Precache() override;
 	void Spawn( const Vector &vecOrigin, const Vector &vecDir );
-	void Touch( CBaseEntity *pOther );
+	void Touch( CBaseEntity *pOther ) override;
 	void BulletThink();
 
 	DECLARE_DATADESC();

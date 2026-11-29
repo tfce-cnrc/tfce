@@ -19,10 +19,10 @@ public:
 	};
 	CTFBotUseTeleporter( CObjectTeleporter *teleporter, UseHowType how = USE_IF_READY );
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "UseTeleporter"; };
+	const char *GetName( void ) const override	{ return "UseTeleporter"; };
 
 private:
 	CHandle< CObjectTeleporter > m_teleporter;		// the teleporter we're trying to use

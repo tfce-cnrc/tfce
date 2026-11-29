@@ -47,27 +47,27 @@ DECLARE_CLASS( CPhysBox, CBreakable );
 public:
 	DECLARE_SERVERCLASS();
 
-	void	Spawn ( void );
-	bool	CreateVPhysics();
+	void	Spawn ( void ) override;
+	bool	CreateVPhysics() override;
 	void	Move( const Vector &force );
-	virtual int ObjectCaps();
-	virtual void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	int ObjectCaps() override;
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	
-	virtual int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
-	virtual void VPhysicsUpdate( IPhysicsObject *pPhysics );
-	virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
-	int		OnTakeDamage( const CTakeDamageInfo &info );
+	void VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
 	void		 EnableMotion( void );
 
 	bool CanBePickedUpByPhyscannon();
 
 	// IPlayerPickupVPhysics
-	virtual void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason );
-	virtual void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t Reason );
+	void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) override;
+	void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t Reason ) override;
 
-	bool		 HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer );
-	virtual QAngle PreferredCarryAngles( void ) { return m_angPreferredCarryAngles; }
+	bool		 HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer ) override;
+	QAngle PreferredCarryAngles( void ) override { return m_angPreferredCarryAngles; }
 
 	// inputs
 	void InputWake( inputdata_t &inputdata );
@@ -111,12 +111,12 @@ class CPhysExplosion : public CPointEntity
 public:
 	DECLARE_CLASS( CPhysExplosion, CPointEntity );
 
-	void	Spawn ( void );
+	void	Spawn ( void ) override;
 	void	Explode( CBaseEntity *pActivator, CBaseEntity *pCaller );
 
 	CBaseEntity *FindEntity( CBaseEntity *pEntity, CBaseEntity *pActivator, CBaseEntity *pCaller );
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	// Input handlers
 	void InputExplode( inputdata_t &inputdata );
@@ -144,9 +144,9 @@ class CPhysImpact : public CPointEntity
 public:
 	DECLARE_CLASS( CPhysImpact, CPointEntity );
 
-	void		Spawn( void );
+	void		Spawn( void ) override;
 	//void		Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
-	void		Activate( void );
+	void		Activate( void ) override;
 
 	void		InputImpact( inputdata_t &inputdata );
 
@@ -183,10 +183,10 @@ public:
 	CPhysMagnet();
 	~CPhysMagnet();
 
-	void	Spawn( void );
-	void	Precache( void );
-	void	Touch( CBaseEntity *pOther );
-	void	VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
+	void	Touch( CBaseEntity *pOther ) override;
+	void	VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
 	void	DoMagnetSuck( CBaseEntity *pOther );
 	void	SetConstraintGroup( IPhysicsConstraintGroup *pGroup );
 
@@ -210,7 +210,7 @@ public:
 
 // IPhysicsConstraintEvent
 public:
-	void	ConstraintBroken( IPhysicsConstraint *pConstraint );
+	void	ConstraintBroken( IPhysicsConstraint *pConstraint ) override;
 	
 protected:
 	// Outputs

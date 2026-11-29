@@ -27,15 +27,15 @@ class CHudEurekaEffectTeleportMenu : public CHudElement, public EditablePanel
 public:
 	CHudEurekaEffectTeleportMenu( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
-	virtual bool	ShouldDraw( void ) OVERRIDE;
-	virtual void	SetVisible( bool bState ) OVERRIDE;
-	virtual void	OnTick( void ) OVERRIDE;
+	void	ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
+	bool	ShouldDraw( void ) OVERRIDE;
+	void	SetVisible( bool bState ) OVERRIDE;
+	void	OnTick( void ) OVERRIDE;
 	int				HudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding );
-	virtual int		GetRenderGroupPriority() OVERRIDE { return 51; }
+	int		GetRenderGroupPriority() OVERRIDE { return 51; }
 	void			WantsToTeleport( void );
 
-	virtual GameActionSet_t GetPreferredActionSet() { return IsActive() ? GAME_ACTION_SET_IN_GAME_HUD : GAME_ACTION_SET_NONE; }
+	GameActionSet_t GetPreferredActionSet() override { return IsActive() ? GAME_ACTION_SET_IN_GAME_HUD : GAME_ACTION_SET_NONE; }
 
 private:
 	void SetSelectedItem( eEurekaTeleportTargets eSelectedTeleportTarget );

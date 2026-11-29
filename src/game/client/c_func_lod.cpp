@@ -23,7 +23,7 @@ public:
 // C_BaseEntity overrides.
 public:
 
-	unsigned char	GetClientSideFade();
+	unsigned char	GetClientSideFade() override;
 
 public:
 // Replicated vars from the server.

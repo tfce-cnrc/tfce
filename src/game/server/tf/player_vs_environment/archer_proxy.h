@@ -9,8 +9,8 @@ class CTFArcherProxy : public CBaseAnimating
 public:
 	DECLARE_CLASS( CTFArcherProxy, CBaseAnimating );
 
-	virtual void Precache( void );
-	virtual void Spawn( void );
+	void Precache( void ) override;
+	void Spawn( void ) override;
 
 	void Update( void );
 

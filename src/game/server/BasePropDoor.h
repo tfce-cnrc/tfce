@@ -42,12 +42,12 @@ public:
 
 	CBasePropDoor( void );
 
-	void Spawn();
-	void Precache();
-	void Activate();
-	int	ObjectCaps();
+	void Spawn() override;
+	void Precache() override;
+	void Activate() override;
+	int	ObjectCaps() override;
 
-	void HandleAnimEvent( animevent_t *pEvent );
+	void HandleAnimEvent( animevent_t *pEvent ) override;
 
 	// Base class services.
 	// Do not make the functions in this block virtual!!
@@ -64,7 +64,7 @@ public:
 	inline bool IsOpener(CBaseEntity *pEnt);
 
 	bool NPCOpenDoor(CAI_BaseNPC *pNPC);
-	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
 	// }
 
 	// Implement these in your leaf class.
@@ -149,17 +149,17 @@ private:
 	void Lock();
 	void Unlock();
 
-	void Use(CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value);
+	void Use(CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value) override;
 	void OnUse( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 
 	inline bool WillAutoReturn() { return m_flAutoReturnDelay != -1; }
 
-	void StartBlocked(CBaseEntity *pOther);
+	void StartBlocked(CBaseEntity *pOther) override;
 	void OnStartBlocked( CBaseEntity *pOther );
 	void MasterStartBlocked( CBaseEntity *pOther );
 
-	void Blocked(CBaseEntity *pOther);
-	void EndBlocked(void);
+	void Blocked(CBaseEntity *pOther) override;
+	void EndBlocked(void) override;
 	void OnEndBlocked( void );
 
 	void UpdateAreaPortals(bool bOpen);

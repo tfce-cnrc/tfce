@@ -25,7 +25,7 @@ public:
 					C_TEBeamPoints( void );
 	virtual			~C_TEBeamPoints( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector			m_vecStartPoint;

@@ -11,31 +11,31 @@
 class CTFBotMainAction : public Action< CTFBot >
 {
 public:
-	virtual Action< CTFBot > *InitialContainedAction( CTFBot *me );
+	Action< CTFBot > *InitialContainedAction( CTFBot *me ) override;
 
-	virtual ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction );
-	virtual ActionResult< CTFBot >	Update( CTFBot *me, float interval );
+	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
+	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	virtual EventDesiredResult< CTFBot > OnKilled( CTFBot *me, const CTakeDamageInfo &info );
-	virtual EventDesiredResult< CTFBot > OnInjured( CTFBot *me, const CTakeDamageInfo &info );
-	virtual EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL );
-	virtual EventDesiredResult< CTFBot > OnStuck( CTFBot *me );
+	EventDesiredResult< CTFBot > OnKilled( CTFBot *me, const CTakeDamageInfo &info ) override;
+	EventDesiredResult< CTFBot > OnInjured( CTFBot *me, const CTakeDamageInfo &info ) override;
+	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
 
-	virtual EventDesiredResult< CTFBot > OnOtherKilled( CTFBot *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info );
+	EventDesiredResult< CTFBot > OnOtherKilled( CTFBot *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info ) override;
 
-	virtual QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const;
-	virtual QueryResultType	ShouldRetreat( const INextBot *me ) const;							// is it time to retreat?
-	virtual QueryResultType	ShouldHurry( const INextBot *me ) const;							// are we in a hurry?
+	QueryResultType ShouldAttack( const INextBot *me, const CKnownEntity *them ) const override;
+	QueryResultType	ShouldRetreat( const INextBot *me ) const override;							// is it time to retreat?
+	QueryResultType	ShouldHurry( const INextBot *me ) const override;							// are we in a hurry?
 
-	virtual Vector SelectTargetPoint( const INextBot *me, const CBaseCombatCharacter *subject ) const;		// given a subject, return the world space position we should aim at
-	virtual QueryResultType IsPositionAllowed( const INextBot *me, const Vector &pos ) const;
+	Vector SelectTargetPoint( const INextBot *me, const CBaseCombatCharacter *subject ) const override;		// given a subject, return the world space position we should aim at
+	QueryResultType IsPositionAllowed( const INextBot *me, const Vector &pos ) const override;
 
-	virtual const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
+	const CKnownEntity *	SelectMoreDangerousThreat( const INextBot *me, 
 															   const CBaseCombatCharacter *subject,
 															   const CKnownEntity *threat1, 
-															   const CKnownEntity *threat2 ) const;	// return the more dangerous of the two threats to 'subject', or NULL if we have no opinion
+															   const CKnownEntity *threat2 ) const override;	// return the more dangerous of the two threats to 'subject', or NULL if we have no opinion
 
-	virtual const char *GetName( void ) const	{ return "MainAction"; };
+	const char *GetName( void ) const override	{ return "MainAction"; };
 
 private:
 	CountdownTimer m_reloadTimer;

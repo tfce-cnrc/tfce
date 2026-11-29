@@ -11,7 +11,7 @@
 class CServerReplayImp : public IServerReplay
 {
 public:
-	virtual void UploadOgsData( KeyValues *pData, bool bIncludeTimeField )
+	void UploadOgsData( KeyValues *pData, bool bIncludeTimeField ) override
 	{
 		GetReplayGameStatsHelper().UploadError( pData, bIncludeTimeField );
 	}

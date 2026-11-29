@@ -35,14 +35,14 @@ public:
 	}
 
 	// IGameSystem
-	virtual void LevelShutdownPreEntity() 
+	void LevelShutdownPreEntity() override 
 	{
 		// don't allow state updates during shutdowns
 		Assert( !m_disableStateUpdates );
 		m_disableStateUpdates = true;
 	}
 	
-	virtual void LevelShutdownPostEntity() 
+	void LevelShutdownPostEntity() override 
 	{
 		Assert( m_disableStateUpdates );
 		m_disableStateUpdates = false;

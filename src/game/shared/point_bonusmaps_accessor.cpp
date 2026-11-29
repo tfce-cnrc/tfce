@@ -30,7 +30,7 @@ public:
 	DECLARE_CLASS( CPointBonusMapsAccessor, CPointEntity );
 	DECLARE_DATADESC();
 
-	virtual void	Activate( void );
+	void	Activate( void ) override;
 
 	void InputUnlock( inputdata_t& inputdata );
 	void InputComplete( inputdata_t& inputdata );

@@ -33,11 +33,11 @@ class CTFHLTVDirector : public CHLTVDirector
 public:
 	DECLARE_CLASS( CTFHLTVDirector, CHLTVDirector );
 
-	const char** GetModEvents();
-	void SetHLTVServer( IHLTVServer *hltv );
-	void CreateShotFromEvent( CHLTVGameEvent *event );
+	const char** GetModEvents() override;
+	void SetHLTVServer( IHLTVServer *hltv ) override;
+	void CreateShotFromEvent( CHLTVGameEvent *event ) override;
 
-	virtual char	*GetFixedCameraEntityName( void ) { return "info_observer_point"; }
+	char	*GetFixedCameraEntityName( void ) override { return "info_observer_point"; }
 };
 
 void CTFHLTVDirector::SetHLTVServer( IHLTVServer *hltv )

@@ -26,11 +26,11 @@ public:
 
 	CVGuiScreen();
 
-	virtual void Precache();
-	virtual bool KeyValue( const char *szKeyName, const char *szValue );
-	virtual void Spawn();
-	virtual void Activate();
-	virtual void OnRestore();
+	void Precache() override;
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void Spawn() override;
+	void Activate() override;
+	void OnRestore() override;
 
 	const char *GetPanelName() const;
 
@@ -54,8 +54,8 @@ public:
 
 	void SetTransparency( bool bTransparent );
 
-	virtual int UpdateTransmitState( void );
-	virtual int ShouldTransmit( const CCheckTransmitInfo *pInfo );
+	int UpdateTransmitState( void ) override;
+	int ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
 
 	void SetPlayerOwner( CBasePlayer *pPlayer, bool bOwnerOnlyInput = false );
 

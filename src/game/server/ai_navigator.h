@@ -435,7 +435,7 @@ public:
 	// Miscellany
 	// --------------------------------
 
-	float				CalcYawSpeed();
+	float				CalcYawSpeed() override;
 	float				GetStepDownMultiplier();
 	CBaseEntity *		GetNextPathcorner( CBaseEntity *pPathCorner );
 	virtual void		OnScheduleChange();
@@ -500,14 +500,14 @@ protected:
 	virtual void 		MoveCalcBaseGoal(  AILocalMoveGoal_t *pMoveGoal);
 	
 private:
-	virtual bool		OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult );
-	virtual bool		OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult );
-	virtual bool		OnFailedSteer( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult );
-	virtual bool 		OnFailedLocalNavigation( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult );
-	virtual bool		OnInsufficientStopDist( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult );
-	virtual bool		OnMoveStalled( const AILocalMoveGoal_t &move );
-	virtual bool		OnMoveExecuteFailed( const AILocalMoveGoal_t &move, const AIMoveTrace_t &trace, AIMotorMoveResult_t fMotorResult, AIMoveResult_t *pResult );
-	virtual bool		OnMoveBlocked( AIMoveResult_t *pResult );
+	bool		OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override;
+	bool		OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override;
+	bool		OnFailedSteer( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override;
+	bool 		OnFailedLocalNavigation( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override;
+	bool		OnInsufficientStopDist( AILocalMoveGoal_t *pMoveGoal, float distClear, AIMoveResult_t *pResult ) override;
+	bool		OnMoveStalled( const AILocalMoveGoal_t &move ) override;
+	bool		OnMoveExecuteFailed( const AILocalMoveGoal_t &move, const AIMoveTrace_t &trace, AIMotorMoveResult_t fMotorResult, AIMoveResult_t *pResult ) override;
+	bool		OnMoveBlocked( AIMoveResult_t *pResult ) override;
 	
 	void ResetCalculations();
 	

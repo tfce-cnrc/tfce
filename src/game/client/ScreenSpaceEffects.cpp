@@ -38,23 +38,23 @@ class CScreenSpaceEffectManager : public IScreenSpaceEffectManager
 {
 public:
 
-	virtual void InitScreenSpaceEffects( );
-	virtual void ShutdownScreenSpaceEffects( );
+	void InitScreenSpaceEffects( ) override;
+	void ShutdownScreenSpaceEffects( ) override;
 
-	virtual IScreenSpaceEffect *GetScreenSpaceEffect( const char *pEffectName );
+	IScreenSpaceEffect *GetScreenSpaceEffect( const char *pEffectName ) override;
 
-	virtual void SetScreenSpaceEffectParams( const char *pEffectName, KeyValues *params );
-	virtual void SetScreenSpaceEffectParams( IScreenSpaceEffect *pEffect, KeyValues *params );
+	void SetScreenSpaceEffectParams( const char *pEffectName, KeyValues *params ) override;
+	void SetScreenSpaceEffectParams( IScreenSpaceEffect *pEffect, KeyValues *params ) override;
     
-	virtual void EnableScreenSpaceEffect( const char *pEffectName );
-	virtual void EnableScreenSpaceEffect( IScreenSpaceEffect *pEffect );
+	void EnableScreenSpaceEffect( const char *pEffectName ) override;
+	void EnableScreenSpaceEffect( IScreenSpaceEffect *pEffect ) override;
 
-	virtual void DisableScreenSpaceEffect( const char *pEffectName );
-	virtual void DisableScreenSpaceEffect( IScreenSpaceEffect *pEffect );
+	void DisableScreenSpaceEffect( const char *pEffectName ) override;
+	void DisableScreenSpaceEffect( IScreenSpaceEffect *pEffect ) override;
 
-	virtual void DisableAllScreenSpaceEffects( );
+	void DisableAllScreenSpaceEffects( ) override;
 
-	virtual void RenderEffects( int x, int y, int w, int h );
+	void RenderEffects( int x, int y, int w, int h ) override;
 };
 
 CScreenSpaceEffectManager g_ScreenSpaceEffectManager;
@@ -215,15 +215,15 @@ public:
 	CExampleEffect( );
    ~CExampleEffect( );
 
-	void Init( );
-	void Shutdown( );
+	void Init( ) override;
+	void Shutdown( ) override;
 
-	void SetParameters( KeyValues *params );
+	void SetParameters( KeyValues *params ) override;
 
-	void Render( int x, int y, int w, int h );
+	void Render( int x, int y, int w, int h ) override;
 
-	void Enable( bool bEnable );
-	bool IsEnabled( );
+	void Enable( bool bEnable ) override;
+	bool IsEnabled( ) override;
 
 private:
 

@@ -21,7 +21,7 @@ class CPointTeleport : public CBaseEntity
 {
 	DECLARE_CLASS( CPointTeleport, CBaseEntity );
 public:
-	void	Activate( void );
+	void	Activate( void ) override;
 
 	void InputTeleport( inputdata_t &inputdata );
 

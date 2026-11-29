@@ -1395,7 +1395,7 @@ float CTFSniperRifle::GetHUDDamagePerc( void )
 class CProxySniperRifleCharge : public CResultProxy
 {
 public:
-	void OnBind( void *pC_BaseEntity );
+	void OnBind( void *pC_BaseEntity ) override;
 };
 
 void CProxySniperRifleCharge::OnBind( void *pC_BaseEntity )

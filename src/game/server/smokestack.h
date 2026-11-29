@@ -37,10 +37,10 @@ public:
 					CSmokeStack();
 					~CSmokeStack();
 
-	virtual void	Spawn( void );
-	virtual void	Activate();
-	virtual bool	KeyValue( const char *szKeyName, const char *szValue );
-	virtual void	Precache();
+	void	Spawn( void ) override;
+	void	Activate() override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
+	void	Precache() override;
 
 
 protected:

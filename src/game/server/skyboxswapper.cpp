@@ -19,8 +19,8 @@ class CSkyboxSwapper : public CServerOnlyPointEntity
 public:
 	DECLARE_DATADESC();
 
-	virtual void Spawn( void );
-	virtual void Precache( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
 
 	void InputTrigger( inputdata_t &inputdata );
 

@@ -33,8 +33,8 @@ class CMannVsMachineUpgradeManager : public CAutoGameSystem
 public:
 	CMannVsMachineUpgradeManager();
 
-	virtual void LevelInitPostEntity();
-	virtual void LevelShutdownPostEntity();
+	void LevelInitPostEntity() override;
+	void LevelShutdownPostEntity() override;
 
 	void ParseUpgradeBlockForUIGroup( KeyValues *pKV, int iDefaultUIGroup );
 

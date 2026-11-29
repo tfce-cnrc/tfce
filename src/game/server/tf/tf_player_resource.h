@@ -22,11 +22,11 @@ public:
 
 	CTFPlayerResource();
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
-	virtual void UpdatePlayerData( void );
-	virtual void Spawn( void );
-	virtual void Init( int iIndex ) OVERRIDE;
+	void UpdatePlayerData( void ) override;
+	void Spawn( void ) override;
+	void Init( int iIndex ) OVERRIDE;
 
 	int	GetTotalScore( int iIndex );
 
@@ -38,8 +38,8 @@ public:
 	void SetPlayerClassWhenKilled( int iIndex, int iClass );
 
 protected:
-	virtual void UpdateConnectedPlayer( int iIndex, CBasePlayer *pPlayer ) OVERRIDE;
-	virtual void UpdateDisconnectedPlayer( int iIndex ) OVERRIDE;
+	void UpdateConnectedPlayer( int iIndex, CBasePlayer *pPlayer ) OVERRIDE;
+	void UpdateDisconnectedPlayer( int iIndex ) OVERRIDE;
 
 	CNetworkArray( int,	m_iTotalScore, MAX_PLAYERS_ARRAY_SAFE );
 	CNetworkArray( int, m_iPlayerClass, MAX_PLAYERS_ARRAY_SAFE );

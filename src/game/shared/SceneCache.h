@@ -30,9 +30,9 @@ public:
 	int	GetSoundCount() const;
 	char const *GetSoundName( int index );
 
-	virtual void Save( CUtlBuffer& buf  );
-	virtual void Restore( CUtlBuffer& buf  );
-	virtual void Rebuild( char const *filename );
+	void Save( CUtlBuffer& buf  ) override;
+	void Restore( CUtlBuffer& buf  ) override;
+	void Rebuild( char const *filename ) override;
 
 	static unsigned int ComputeSoundScriptFileTimestampChecksum();
 	static void PrecacheSceneEvent( CChoreoEvent *event, CUtlVector< unsigned short >& soundlist );

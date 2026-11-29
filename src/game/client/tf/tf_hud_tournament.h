@@ -26,20 +26,20 @@ public:
 	CHudTournament( const char *pElementName );
 	~CHudTournament();
 
-	virtual void	Init( void );
-	virtual void	OnTick( void );
-	virtual void	LevelInit( void );
-	virtual void	ApplySettings( KeyValues *inResourceData );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual void	SetVisible( bool state );
-	virtual void	PerformLayout( void );
+	void	Init( void ) override;
+	void	OnTick( void ) override;
+	void	LevelInit( void ) override;
+	void	ApplySettings( KeyValues *inResourceData ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	void	SetVisible( bool state ) override;
+	void	PerformLayout( void ) override;
 
-	virtual void	FireGameEvent( IGameEvent * event );
+	void	FireGameEvent( IGameEvent * event ) override;
 
 	void			PreparePanel( void );
 	void			PlaySounds( int nTime );
 
-	virtual bool	ShouldDraw( void ) { return m_bShouldBeVisible; }
+	bool	ShouldDraw( void ) override { return m_bShouldBeVisible; }
 
 private:
 	void		RecalculatePlayerPanels( void );
@@ -101,19 +101,19 @@ class CHudTournamentSetup : public CHudElement, public EditablePanel
 public:
 	CHudTournamentSetup( const char *pElementName );
 
-	virtual void	Init( void );
-	virtual void	OnTick( void );
-	virtual void	LevelInit( void );
-	virtual void	ApplySchemeSettings( IScheme *scheme );
-	virtual bool	ShouldDraw( void );
+	void	Init( void ) override;
+	void	OnTick( void ) override;
+	void	LevelInit( void ) override;
+	void	ApplySchemeSettings( IScheme *scheme ) override;
+	bool	ShouldDraw( void ) override;
 
-	virtual void	FireGameEvent( IGameEvent * event );
+	void	FireGameEvent( IGameEvent * event ) override;
 	void			EnableInput( void );
 	void			DisableInput( void );
 	bool			ToggleState( ButtonCode_t code );
-	virtual void	OnCommand( const char *command );
+	void	OnCommand( const char *command ) override;
 
-	virtual void OnKeyCodeTyped(vgui::KeyCode code)
+	void OnKeyCodeTyped(vgui::KeyCode code) override
 	{
 		if ( code == KEY_ESCAPE  || code == KEY_F4  || code == KEY_ENTER )
 		{
@@ -143,11 +143,11 @@ class CHudStopWatch : public CHudElement, public EditablePanel
 public:
 	CHudStopWatch( const char *pElementName );
 
-	virtual void	LevelInit( void );
-	virtual void	ApplySchemeSettings( IScheme *pScheme );
-	virtual void	OnTick( void );
-	virtual bool	ShouldDraw( void );
-	virtual void	FireGameEvent( IGameEvent * event );
+	void	LevelInit( void ) override;
+	void	ApplySchemeSettings( IScheme *pScheme ) override;
+	void	OnTick( void ) override;
+	bool	ShouldDraw( void ) override;
+	void	FireGameEvent( IGameEvent * event ) override;
 
 private:
 

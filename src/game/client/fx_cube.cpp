@@ -79,7 +79,7 @@ public:
 		pMesh->Draw();
 	}
 
-	virtual void		Draw( double frametime )
+	void		Draw( double frametime ) override
 	{
 		CMatRenderContextPtr pRenderContext( materials );
 		// Draw it.
@@ -101,7 +101,7 @@ public:
 		m_Life -= frametime;
 	}
 
-	bool IsActive( void )
+	bool IsActive( void ) override
 	{
 		return m_Life > 0.0;
 	}

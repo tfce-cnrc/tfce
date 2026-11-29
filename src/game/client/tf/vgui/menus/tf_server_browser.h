@@ -63,8 +63,8 @@ class CTFServerListPanel : public vgui::ListPanel
 public:
 	CTFServerListPanel( vgui::Panel *pParent, const char *pszName ) : BaseClass( pParent, pszName ) {}
 
-	virtual void	OnMouseDoublePressed( vgui::MouseCode code ) OVERRIDE;
-	virtual void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
+	void	OnMouseDoublePressed( vgui::MouseCode code ) OVERRIDE;
+	void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
@@ -87,9 +87,9 @@ public:
 	CTFServerListTab( vgui::Panel *pParent, const char *pszName, EListType eType );
 	~CTFServerListTab();
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnPageShow() OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnPageShow() OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
 
 	void			StartRefresh();
 	void			StopRefresh();
@@ -98,9 +98,9 @@ public:
 	void			ApplyFilters();
 
 	// ISteamMatchmakingServerListResponse
-	virtual void	ServerResponded( HServerListRequest hRequest, int iServer ) OVERRIDE;
-	virtual void	ServerFailedToRespond( HServerListRequest hRequest, int iServer ) OVERRIDE;
-	virtual void	RefreshComplete( HServerListRequest hRequest, EMatchMakingServerResponse response ) OVERRIDE;
+	void	ServerResponded( HServerListRequest hRequest, int iServer ) OVERRIDE;
+	void	ServerFailedToRespond( HServerListRequest hRequest, int iServer ) OVERRIDE;
+	void	RefreshComplete( HServerListRequest hRequest, EMatchMakingServerResponse response ) OVERRIDE;
 
 private:
 	MESSAGE_FUNC( OnServerChosen, "ServerChosen" );
@@ -155,9 +155,9 @@ class CTFBlacklistTab : public vgui::PropertyPage
 public:
 	CTFBlacklistTab( vgui::Panel *pParent );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void	OnPageShow() OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	OnPageShow() OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
 
 	void			RebuildList();
 
@@ -184,8 +184,8 @@ public:
 	void			OnBlacklistChanged();
 
 protected:
-	virtual const char *GetResFile() const OVERRIDE { return "resource/ui/menus/ServerBrowserPage.res"; }
-	virtual void	OnPageClosed() OVERRIDE;
+	const char *GetResFile() const OVERRIDE { return "resource/ui/menus/ServerBrowserPage.res"; }
+	void	OnPageClosed() OVERRIDE;
 
 private:
 	CUtlVector< CTFServerListTab * >	m_vecListTabs;

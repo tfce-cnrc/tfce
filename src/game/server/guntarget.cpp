@@ -26,16 +26,16 @@ class CGunTarget : public CBaseToggle
 
 public:
 
-	virtual void Spawn( void );
-	virtual void Activate( void );
-	bool CreateVPhysics( void );
+	void Spawn( void ) override;
+	void Activate( void ) override;
+	bool CreateVPhysics( void ) override;
 
-	virtual int BloodColor( void ) { return DONT_BLEED; }
+	int BloodColor( void ) override { return DONT_BLEED; }
 
-	virtual Class_T Classify( void ) { return CLASS_NONE; }
+	Class_T Classify( void ) override { return CLASS_NONE; }
 
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
-	virtual Vector BodyTarget( const Vector &posSrc, bool bNoisy = true ) { return GetAbsOrigin(); }
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
+	Vector BodyTarget( const Vector &posSrc, bool bNoisy = true ) override { return GetAbsOrigin(); }
 
 	// Input handlers
 	void InputStart( inputdata_t &inputdata );

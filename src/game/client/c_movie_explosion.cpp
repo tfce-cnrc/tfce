@@ -45,17 +45,17 @@ public:
 
 // C_BaseEntity.
 public:
-	virtual void	OnDataChanged(DataUpdateType_t updateType);
+	void	OnDataChanged(DataUpdateType_t updateType) override;
 
 // IPrototypeAppEffect.
 public:
-	virtual void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs);
+	void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs) override;
 
 // IParticleEffect.
 public:
-	virtual void	Update(float fTimeDelta);
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void	Update(float fTimeDelta) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 
 public:

@@ -72,7 +72,7 @@ public:
 	virtual bool					Frame( float frametime, int framenumber );
 
 	// C_BaseAnimating , etc. override
-	virtual int						DrawModel( int flags );
+	int						DrawModel( int flags ) override;
 
 	// Sets the velocity
 	void SetVelocity( const Vector &vecVelocity );

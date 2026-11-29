@@ -30,14 +30,14 @@ public:
 		char const *cvarname = NULL, bool ignoreMissingCvar = false );
 	~CvarToggleCheckButton();
 
-	virtual void	SetSelected( bool state );
+	void	SetSelected( bool state ) override;
 
-	virtual void	Paint();
+	void	Paint() override;
 
 	void			Reset();
 	void			ApplyChanges();
 	bool			HasBeenModified();
-	virtual void	ApplySettings( KeyValues *inResourceData );
+	void	ApplySettings( KeyValues *inResourceData ) override;
 
 private:
 	// Called when the OK / Apply button is pressed.  Changed data should be written into cvar.

@@ -191,9 +191,9 @@ public:
 		SetDialogVariable( "metal", 0 );
 	}
 
-	virtual void	ApplySchemeSettings( IScheme *scheme ) OVERRIDE;
-	virtual void	ApplySettings( KeyValues *inResourceData ) OVERRIDE;
-	virtual void	Paint( void ) OVERRIDE;
+	void	ApplySchemeSettings( IScheme *scheme ) OVERRIDE;
+	void	ApplySettings( KeyValues *inResourceData ) OVERRIDE;
+	void	Paint( void ) OVERRIDE;
 
 	virtual account_delta_t *OnAccountValueChanged( int iOldValue, int iNewValue, account_delta_t::eAccountDeltaType_t type );
 
@@ -249,12 +249,12 @@ public:
 		ListenForGameEvent( "player_account_changed" );
 	}
 
-	virtual void LevelInit( void ) OVERRIDE
+	void LevelInit( void ) OVERRIDE
 	{
 		CHudElement::LevelInit();
 	}
 
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE
+	void FireGameEvent( IGameEvent *event ) OVERRIDE
 	{
 		const char * type = event->GetName();
 
@@ -273,7 +273,7 @@ public:
 		}
 	}
 
-	virtual bool ShouldDraw( void ) OVERRIDE
+	bool ShouldDraw( void ) OVERRIDE
 	{
 		C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 		if ( !pPlayer || !pPlayer->IsAlive() || !pPlayer->IsPlayerClass( TF_CLASS_ENGINEER ) )
@@ -309,9 +309,9 @@ public:
 		ListenForGameEvent( "building_healed" );
 	}
 
-	virtual const char *GetResFileName( void ) { return "resource/UI/HudHealthAccount.res"; }
+	const char *GetResFileName( void ) override { return "resource/UI/HudHealthAccount.res"; }
 
-	void FireGameEvent( IGameEvent *event )
+	void FireGameEvent( IGameEvent *event ) override
 	{
 		const char * type = event->GetName();
 
@@ -385,7 +385,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Purpose: 
 	//-----------------------------------------------------------------------------
-	bool ShouldDraw( void )
+	bool ShouldDraw( void ) override
 	{
 		C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 		if ( !pPlayer || !pPlayer->IsAlive() )
@@ -416,9 +416,9 @@ public:
 		, m_nTeam( TF_TEAM_COUNT )
 	{}
 
-	virtual const char *GetResFileName( void ) { return "resource/UI/HudScoreAccount.res"; }
+	const char *GetResFileName( void ) override { return "resource/UI/HudScoreAccount.res"; }
 
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE
+	void FireGameEvent( IGameEvent *event ) OVERRIDE
 	{
 		const char * pszEventName = event->GetName();
 
@@ -455,7 +455,7 @@ public:
 		}
 	}
 
-	void ApplySettings( KeyValues *inResourceData )
+	void ApplySettings( KeyValues *inResourceData ) override
 	{
 		BaseClass::ApplySettings( inResourceData );
 
@@ -502,9 +502,9 @@ public:
 		vgui::ivgui()->AddTickSignal( GetVPanel(), 100 );
 	}
 
-	virtual void OnTick( void );
-	virtual const char *GetResFileName( void ) { return "resource/UI/HudDamageAccount.res"; }
-	virtual void Paint( void );
+	void OnTick( void ) override;
+	const char *GetResFileName( void ) override { return "resource/UI/HudDamageAccount.res"; }
+	void Paint( void ) override;
 
 
 	//-----------------------------------------------------------------------------
@@ -674,7 +674,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Purpose: 
 	//-----------------------------------------------------------------------------
-	void FireGameEvent( IGameEvent *event )
+	void FireGameEvent( IGameEvent *event ) override
 	{
 		if ( FStrEq( event->GetName(), "player_hurt" ) )
 		{
@@ -829,7 +829,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Purpose: 
 	//-----------------------------------------------------------------------------
-	bool ShouldDraw( void )
+	bool ShouldDraw( void ) override
 	{
 		C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 		if ( !pPlayer || !pPlayer->IsAlive() )
@@ -849,7 +849,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Purpose: called whenever a new level is starting
 	//-----------------------------------------------------------------------------
-	virtual void LevelInit( void ) OVERRIDE
+	void LevelInit( void ) OVERRIDE
 	{
 		ResetDamageVars();
 

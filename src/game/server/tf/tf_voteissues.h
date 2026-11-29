@@ -37,12 +37,12 @@ class CRestartGameIssue : public CBaseTFIssue
 public:
 	CRestartGameIssue( CVoteController *pVoteController ) : CBaseTFIssue( "RestartGame", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_RestartGame")
 	
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
@@ -53,18 +53,18 @@ class CKickIssue : public CBaseTFIssue
 public:
 	CKickIssue( CVoteController *pVoteController ) : CBaseTFIssue( "Kick", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_Kick")
 
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
-	virtual bool		IsTeamRestrictedVote( void ) OVERRIDE				{ return true; }
-	virtual void		OnVoteFailed( int iEntityHoldingVote ) OVERRIDE;
-	virtual void		OnVoteStarted( void ) OVERRIDE;
-	virtual const char *GetDetailsString( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
+	bool		IsTeamRestrictedVote( void ) OVERRIDE				{ return true; }
+	void		OnVoteFailed( int iEntityHoldingVote ) OVERRIDE;
+	void		OnVoteStarted( void ) OVERRIDE;
+	const char *GetDetailsString( void ) OVERRIDE;
 	// Process results specially due to match-system overrides in votekicks
-	virtual EVoteAction ProcessResults( const CUtlVector <const char*> &vecOptions, const int arVoteCountByOption[],
+	EVoteAction ProcessResults( const CUtlVector <const char*> &vecOptions, const int arVoteCountByOption[],
 	                                    const CUtlMap<CSteamID, int> &mapVotesBySteamID, int nHighestCountOption,
 	                                    int nTotalVotes, int nPotentialVoters ) OVERRIDE;
 
@@ -73,7 +73,7 @@ public:
 	static TFVoteKickReason ParseKickReason( const char *pszReason );
 	static const char*      KickReasonString( TFVoteKickReason );
 
-	virtual void OnPlayerDisconnected( CBasePlayer *pPlayer ) OVERRIDE;
+	void OnPlayerDisconnected( CBasePlayer *pPlayer ) OVERRIDE;
 
 private:
 	void				Init( void );
@@ -94,15 +94,15 @@ class CChangeLevelIssue : public CBaseTFIssue
 public:
 	CChangeLevelIssue( CVoteController *pVoteController ) : CBaseTFIssue( "ChangeLevel", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_ChangeLevel")
 	
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		CanTeamCallVote( int iTeam ) const OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
-	virtual const char *GetDetailsString( void ) OVERRIDE;
-	virtual bool		IsYesNoVote( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		CanTeamCallVote( int iTeam ) const OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
+	const char *GetDetailsString( void ) OVERRIDE;
+	bool		IsYesNoVote( void ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
@@ -113,18 +113,18 @@ class CNextLevelIssue : public CBaseTFIssue
 public:
 	CNextLevelIssue( CVoteController *pVoteController ) : CBaseTFIssue( "NextLevel", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_NextLevel")
 	
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		CanTeamCallVote( int iTeam ) const OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
-	virtual const char *GetDetailsString( void ) OVERRIDE;
-	virtual bool		IsYesNoVote( void ) OVERRIDE;
-	virtual int			GetNumberVoteOptions( void ) OVERRIDE;
-	virtual bool		GetVoteOptions( CUtlVector <const char*> &vecNames ) OVERRIDE;
-	virtual float		GetQuorumRatio( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		CanTeamCallVote( int iTeam ) const OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
+	const char *GetDetailsString( void ) OVERRIDE;
+	bool		IsYesNoVote( void ) OVERRIDE;
+	int			GetNumberVoteOptions( void ) OVERRIDE;
+	bool		GetVoteOptions( CUtlVector <const char*> &vecNames ) OVERRIDE;
+	float		GetQuorumRatio( void ) OVERRIDE;
 
 private:
 	CUtlVector <const char *> m_IssueOptions;
@@ -138,13 +138,13 @@ class CExtendLevelIssue : public CBaseTFIssue
 public:
 	CExtendLevelIssue( CVoteController *pVoteController ) : CBaseTFIssue( "ExtendLevel", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_ExtendLevel")
 
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
-	virtual float		GetQuorumRatio( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
+	float		GetQuorumRatio( void ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
@@ -155,12 +155,12 @@ class CScrambleTeams : public CBaseTFIssue
 public:
 	CScrambleTeams( CVoteController *pVoteController ) : CBaseTFIssue( "ScrambleTeams", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_ScrambleTeams")
 
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
@@ -171,16 +171,16 @@ class CMannVsMachineChangeChallengeIssue : public CBaseTFIssue
 public:
 	CMannVsMachineChangeChallengeIssue( CVoteController *pVoteController ) : CBaseTFIssue( "ChangeMission", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_ChangeMission")
 	
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		CanTeamCallVote( int iTeam ) const OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
-	virtual const char *GetDetailsString( void ) OVERRIDE;
-	virtual bool		IsYesNoVote( void ) OVERRIDE;
-	virtual int			GetNumberVoteOptions( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		CanTeamCallVote( int iTeam ) const OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *pForWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
+	const char *GetDetailsString( void ) OVERRIDE;
+	bool		IsYesNoVote( void ) OVERRIDE;
+	int			GetNumberVoteOptions( void ) OVERRIDE;
 
 private:
 	CUtlVector <const char *> m_IssueOptions;
@@ -194,14 +194,14 @@ class CTeamAutoBalanceIssue : public CBaseTFIssue
 public:
 	CTeamAutoBalanceIssue( CVoteController *pVoteController ) : CBaseTFIssue( "TeamAutoBalance", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_TeamAutoBalance")
 	
-	virtual const char	*GetTypeStringLocalized( void ) OVERRIDE;
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
-	virtual float		GetQuorumRatio( void ) OVERRIDE;
+	const char	*GetTypeStringLocalized( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
+	float		GetQuorumRatio( void ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
@@ -212,14 +212,14 @@ class CClassLimitsIssue : public CBaseTFIssue
 public:
 	CClassLimitsIssue( CVoteController *pVoteController ) : CBaseTFIssue( "ClassLimits", pVoteController ) { } // This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_ClassLimits")
 
-	virtual const char	*GetTypeStringLocalized( void ) OVERRIDE;
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
-	virtual const char *GetDetailsString( void ) OVERRIDE;
+	const char	*GetTypeStringLocalized( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
+	const char *GetDetailsString( void ) OVERRIDE;
 private:
 	CUtlString m_sRetString;
 };
@@ -232,13 +232,13 @@ class CPauseGameIssue : public CBaseTFIssue
 public:
 	CPauseGameIssue( CVoteController *pVoteController ) : CBaseTFIssue( "PauseGame", pVoteController ) {}	// This string will have "Vote_" glued onto the front for localization (i.e. "#Vote_PauseGame")
 
-	virtual void		ExecuteCommand( void ) OVERRIDE;
-	virtual bool		IsEnabled( void ) OVERRIDE;
-	virtual bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
-	virtual const char *GetDisplayString( void ) OVERRIDE;
-	virtual void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
-	virtual const char *GetVotePassedString( void ) OVERRIDE;
-	virtual const char *GetDetailsString( void ) OVERRIDE;
+	void		ExecuteCommand( void ) OVERRIDE;
+	bool		IsEnabled( void ) OVERRIDE;
+	bool		RequestCallVote( int iEntIndex, const char *pszDetails, vote_create_failed_t &nFailCode, int &nTime ) OVERRIDE;
+	const char *GetDisplayString( void ) OVERRIDE;
+	void		ListIssueDetails( CBasePlayer *forWhom ) OVERRIDE;
+	const char *GetVotePassedString( void ) OVERRIDE;
+	const char *GetDetailsString( void ) OVERRIDE;
 private:
 	CUtlString m_sRetString;
 };

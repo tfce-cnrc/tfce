@@ -37,34 +37,34 @@ public:
 
 	CObjectTeleporter();
 
-	virtual void	Spawn();
-	virtual void	UpdateOnRemove();
-	virtual void	FirstSpawn( void );
-	virtual void	Precache();
-	virtual bool	StartBuilding( CBaseEntity *pBuilder );
-	virtual void	SetStartBuildingModel( void );
-	virtual void	OnGoActive( void );
-	virtual int		DrawDebugTextOverlays(void) ;
-	virtual bool	IsPlacementPosValid( void );
-	virtual void	SetModel( const char *pModel );
-	virtual void	InitializeMapPlacedObject( void );
+	void	Spawn() override;
+	void	UpdateOnRemove() override;
+	void	FirstSpawn( void ) override;
+	void	Precache() override;
+	bool	StartBuilding( CBaseEntity *pBuilder ) override;
+	void	SetStartBuildingModel( void ) override;
+	void	OnGoActive( void ) override;
+	int		DrawDebugTextOverlays(void) override ;
+	bool	IsPlacementPosValid( void ) override;
+	void	SetModel( const char *pModel ) override;
+	void	InitializeMapPlacedObject( void ) override;
 
-	virtual void	FinishedBuilding( void );
+	void	FinishedBuilding( void ) override;
 
 	void SetState( int state );
-	virtual void	DeterminePlaybackRate( void );
+	void	DeterminePlaybackRate( void ) override;
 
 	void RecieveTeleportingPlayer( CTFPlayer* pTeleportingPlayer );
 	void TeleporterThink( void );
 	void TeleporterTouch( CBaseEntity *pOther );
-	virtual void StartTouch( CBaseEntity *pOther );
-	virtual void EndTouch( CBaseEntity *pOther );
+	void StartTouch( CBaseEntity *pOther ) override;
+	void EndTouch( CBaseEntity *pOther ) override;
 
 	virtual void TeleporterSend( CTFPlayer *pPlayer );
 	virtual void TeleporterReceive( CTFPlayer *pPlayer, float flDelay );
 
-	virtual void StartUpgrading( void );
-	virtual void FinishUpgrading( void );
+	void StartUpgrading( void ) override;
+	void FinishUpgrading( void ) override;
 
 	CObjectTeleporter *GetMatchingTeleporter( void );
 	CObjectTeleporter *FindMatch( void );	// Find the teleport partner to this object
@@ -81,19 +81,19 @@ public:
 	}
 
 	// Wrench hits
-	virtual int		Command_Repair( CTFPlayer *pActivator, float flAmount, float flRepairMod, float flRepairToMetalRatio = 3.f, bool bSendEvent = true ) OVERRIDE;
+	int		Command_Repair( CTFPlayer *pActivator, float flAmount, float flRepairMod, float flRepairToMetalRatio = 3.f, bool bSendEvent = true ) OVERRIDE;
 	void			AddHealth( int nHealthToAdd )
 	{
 		SetHealth( MIN( GetMaxHealth(), GetHealth() + nHealthToAdd ) );
 	}
-	virtual bool	InputWrenchHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vector hitLoc );
+	bool	InputWrenchHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vector hitLoc ) override;
 
 	// Upgrading
-	virtual bool	IsUpgrading( void ) const { return ( m_iState == TELEPORTER_STATE_UPGRADING ); }
-	virtual bool	CheckUpgradeOnHit( CTFPlayer *pPlayer );
+	bool	IsUpgrading( void ) const override { return ( m_iState == TELEPORTER_STATE_UPGRADING ); }
+	bool	CheckUpgradeOnHit( CTFPlayer *pPlayer ) override;
 	void			CopyUpgradeStateToMatch( CObjectTeleporter *pMatch, bool bFrom );
 
-	virtual void	Explode( void );
+	void	Explode( void ) override;
 
 	bool			PlayerCanBeTeleported( CTFPlayer *pPlayer );
 
@@ -102,13 +102,13 @@ public:
 	bool			IsEntrance( void ) { return m_iTeleportType == TTYPE_ENTRANCE; }
 	bool			IsExit( void ) { return m_iTeleportType == TTYPE_EXIT; }
 
-	virtual void	MakeCarriedObject( CTFPlayer *pCarrier );
+	void	MakeCarriedObject( CTFPlayer *pCarrier ) override;
 
-	virtual void	SetObjectMode( int iVal );
+	void	SetObjectMode( int iVal ) override;
 
-	virtual int		GetBaseHealth( void );
+	int		GetBaseHealth( void ) override;
 
-	virtual int		GetUpgradeMetalRequired();
+	int		GetUpgradeMetalRequired() override;
 
 	void SetTeleportWhere( const CUtlStringList& teleportWhereName )
 	{
@@ -121,13 +121,13 @@ public:
 
 	const CUtlStringList& GetTeleportWhere() { return m_teleportWhereName; }
 
-	virtual void	InputEnable( inputdata_t &inputdata ) OVERRIDE;
-	virtual void	InputDisable( inputdata_t &inputdata ) OVERRIDE;
+	void	InputEnable( inputdata_t &inputdata ) OVERRIDE;
+	void	InputDisable( inputdata_t &inputdata ) OVERRIDE;
 
 
 	CTFPlayer *GetTeleportingPlayer( void ){ return m_hTeleportingPlayer.Get(); }
 
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE;
+	void FireGameEvent( IGameEvent *event ) OVERRIDE;
 
 protected:
 	CNetworkVar( int, m_iState );

@@ -41,32 +41,32 @@ public:
 
 	CTFWeaponPDA();
 
-	virtual void	Spawn();
+	void	Spawn() override;
 
 #if !defined( CLIENT_DLL )
-		virtual void	Precache();
-		virtual void	GetControlPanelInfo( int nPanelIndex, const char *&pPanelName );
+		void	Precache() override;
+		void	GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) override;
 #else
-		virtual float	CalcViewmodelBob( void );
+		float	CalcViewmodelBob( void ) override;
 		virtual CHudBaseBuildMenu *GetBuildMenu() const { return NULL; }
 #endif
 
-	virtual bool	ShouldShowControlPanels( void );
+	bool	ShouldShowControlPanels( void ) override;
 
-	virtual void	PrimaryAttack();
-	virtual void	SecondaryAttack();
-	virtual int		GetWeaponID( void ) const						{ return TF_WEAPON_PDA; }
+	void	PrimaryAttack() override;
+	void	SecondaryAttack() override;
+	int		GetWeaponID( void ) const override						{ return TF_WEAPON_PDA; }
 	virtual bool	ShouldDrawCrosshair( void )						{ return false; }
-	virtual bool	HasPrimaryAmmo()								{ return true; }
-	virtual bool	CanBeSelected()									{ return true; }
+	bool	HasPrimaryAmmo() override								{ return true; }
+	bool	CanBeSelected() override									{ return true; }
 #ifdef CLIENT_DLL
-	virtual void	OnDataChanged( DataUpdateType_t type ) OVERRIDE;
-	virtual void	UpdateOnRemove() OVERRIDE;
+	void	OnDataChanged( DataUpdateType_t type ) OVERRIDE;
+	void	UpdateOnRemove() OVERRIDE;
 #endif
 
 	virtual const char *GetPanelName() { return "pda_panel"; }
 
-	virtual bool	CanInspect() const OVERRIDE { return false; }
+	bool	CanInspect() const OVERRIDE { return false; }
 
 
 private:
@@ -84,10 +84,10 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual const char *GetPanelName() { return ""; }
-	virtual int		GetWeaponID( void ) const { return TF_WEAPON_PDA_ENGINEER_BUILD; }
+	const char *GetPanelName() override { return ""; }
+	int		GetWeaponID( void ) const override { return TF_WEAPON_PDA_ENGINEER_BUILD; }
 #ifdef CLIENT_DLL
-	virtual CHudBaseBuildMenu *GetBuildMenu() const OVERRIDE;
+	CHudBaseBuildMenu *GetBuildMenu() const OVERRIDE;
 #endif
 };
 
@@ -103,13 +103,13 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual const char *GetPanelName() { return ""; }
-	virtual int		GetWeaponID( void ) const { return TF_WEAPON_PDA_ENGINEER_DESTROY; }
+	const char *GetPanelName() override { return ""; }
+	int		GetWeaponID( void ) const override { return TF_WEAPON_PDA_ENGINEER_DESTROY; }
 #ifdef CLIENT_DLL
-	virtual CHudBaseBuildMenu *GetBuildMenu() const OVERRIDE;
+	CHudBaseBuildMenu *GetBuildMenu() const OVERRIDE;
 #endif
 
-	virtual bool	VisibleInWeaponSelection( void );
+	bool	VisibleInWeaponSelection( void ) override;
 };
 
 class CTFWeaponPDA_Spy : public CTFWeaponPDA
@@ -119,19 +119,19 @@ public:
 	DECLARE_NETWORKCLASS(); 
 	DECLARE_PREDICTABLE();
 
-	virtual const char *GetPanelName() { return ""; }
-	virtual int		GetWeaponID( void ) const { return TF_WEAPON_PDA_SPY; }
+	const char *GetPanelName() override { return ""; }
+	int		GetWeaponID( void ) const override { return TF_WEAPON_PDA_SPY; }
 #ifdef CLIENT_DLL
-	virtual CHudBaseBuildMenu *GetBuildMenu() const OVERRIDE;
-	virtual bool Deploy( void );
+	CHudBaseBuildMenu *GetBuildMenu() const OVERRIDE;
+	bool Deploy( void ) override;
 #endif
 
-	virtual bool			CanBeSelected( void ) OVERRIDE;
-	virtual bool			VisibleInWeaponSelection( void ) OVERRIDE;
+	bool			CanBeSelected( void ) OVERRIDE;
+	bool			VisibleInWeaponSelection( void ) OVERRIDE;
 
-	virtual void			ItemPreFrame( void );					// called each frame by the player PreThink
-	virtual void			ItemBusyFrame( void );					// called each frame by the player PostThink
-	virtual void			ItemHolsterFrame( void );			// called each frame by the player PreThink, if the weapon is holstered
+	void			ItemPreFrame( void ) override;					// called each frame by the player PreThink
+	void			ItemBusyFrame( void ) override;					// called each frame by the player PostThink
+	void			ItemHolsterFrame( void ) override;			// called each frame by the player PreThink, if the weapon is holstered
 
 	void	CheckDisguiseTimer( void );
 	void	ProcessDisguiseImpulse( void );
@@ -147,8 +147,8 @@ public:
 	DECLARE_NETWORKCLASS();
 	DECLARE_DATADESC();
 
-	virtual void		Equip( CBasePlayer *pOwner );
-	virtual void		UnEquip( CBasePlayer *pOwner );
+	void		Equip( CBasePlayer *pOwner ) override;
+	void		UnEquip( CBasePlayer *pOwner ) override;
 };
 
 class CTFWeaponPDAExpansion_Teleporter : public CTFWearable
@@ -159,8 +159,8 @@ public:
 	DECLARE_NETWORKCLASS();
 	DECLARE_DATADESC();
 
-	virtual void		Equip( CBasePlayer *pOwner );
-	virtual void		UnEquip( CBasePlayer *pOwner );
+	void		Equip( CBasePlayer *pOwner ) override;
+	void		UnEquip( CBasePlayer *pOwner ) override;
 };
 
 

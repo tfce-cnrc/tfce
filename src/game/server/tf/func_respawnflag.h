@@ -24,8 +24,8 @@ public:
 
 	CFuncRespawnFlagZone();
 
-	void	Spawn( void );
-	void	Touch( CBaseEntity *pOther );
+	void	Spawn( void ) override;
+	void	Touch( CBaseEntity *pOther ) override;
 };
 
 // Return true if the specified entity is in a NoGrenades zone

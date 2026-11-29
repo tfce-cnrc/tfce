@@ -103,7 +103,7 @@ public:
 	}
 
 	// Creation, destruction methods
-	virtual vgui::Panel *Create( const char *pMetaClassName, KeyValues* pKeyValues, void *pVoidInitData, vgui::Panel *pParent )
+	vgui::Panel *Create( const char *pMetaClassName, KeyValues* pKeyValues, void *pVoidInitData, vgui::Panel *pParent ) override
 	{
 		// NOTE: make sure this matches the panel allocation pattern;
 		// it will break if panels are deleted differently

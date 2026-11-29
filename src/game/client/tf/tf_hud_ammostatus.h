@@ -25,14 +25,14 @@ public:
 
 	CTFHudWeaponAmmo( const char *pElementName );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void Reset();
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void Reset() override;
 
-	virtual bool ShouldDraw( void );
+	bool ShouldDraw( void ) override;
 
 protected:
 
-	virtual void OnThink();
+	void OnThink() override;
 
 private:
 	

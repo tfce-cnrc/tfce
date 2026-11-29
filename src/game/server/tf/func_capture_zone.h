@@ -16,7 +16,7 @@ class CCaptureZoneShim : public CBaseTrigger
 {
 	virtual void ShimTouch( CBaseEntity *pOther ) = 0;
 public:
-	void	Touch( CBaseEntity *pOther ) { return ShimTouch( pOther ) ; }
+	void	Touch( CBaseEntity *pOther ) override { return ShimTouch( pOther ) ; }
 };
 
 //=============================================================================
@@ -33,9 +33,9 @@ public:
 
 	CCaptureZone();
 
-	void	Spawn();
-	virtual void	Activate();
-	virtual void	ShimTouch( CBaseEntity *pOther ) OVERRIDE;
+	void	Spawn() override;
+	void	Activate() override;
+	void	ShimTouch( CBaseEntity *pOther ) OVERRIDE;
 
 	void	Capture( CBaseEntity *pOther );
 
@@ -43,10 +43,10 @@ public:
 	void	SetDisabled( bool bDisabled );
 
 	// Input handlers
-	void	InputEnable( inputdata_t &inputdata );
-	void	InputDisable( inputdata_t &inputdata );
+	void	InputEnable( inputdata_t &inputdata ) override;
+	void	InputDisable( inputdata_t &inputdata ) override;
 
-	int		UpdateTransmitState( void );
+	int		UpdateTransmitState( void ) override;
 
 	void	PlayerDestructionThink( void );
 
@@ -84,17 +84,17 @@ public:
 
 	CFlagDetectionZone();
 
-	void	Spawn();
-	void	StartTouch( CBaseEntity *pOther );
-	void	EndTouch( CBaseEntity *pOther );
+	void	Spawn() override;
+	void	StartTouch( CBaseEntity *pOther ) override;
+	void	EndTouch( CBaseEntity *pOther ) override;
 
 	bool	IsDisabled( void ) { return m_bDisabled; }
 	void	SetDisabled( bool bDisabled );
 	bool	IsAlarmZone( void ){ return m_bShouldAlarm; }
 
 	// Input handlers
-	void	InputEnable( inputdata_t &inputdata );
-	void	InputDisable( inputdata_t &inputdata );
+	void	InputEnable( inputdata_t &inputdata ) override;
+	void	InputDisable( inputdata_t &inputdata ) override;
 	void	InputTest( inputdata_t &inputdata );
 
 	void	FlagDropped( CBasePlayer *pPlayer );

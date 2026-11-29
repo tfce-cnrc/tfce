@@ -41,27 +41,27 @@ public:
 	C_BaseObject();
 	~C_BaseObject( void );
 
-	virtual void	Spawn( void );
+	void	Spawn( void ) override;
 
-	virtual bool	IsBaseObject( void ) const { return true; }
+	bool	IsBaseObject( void ) const override { return true; }
 	virtual bool	IsAnUpgrade(void ) const { return false; }
 
 	virtual void	SetType( int iObjectType );
 
-	virtual void	AddEntity();
+	void	AddEntity() override;
 	virtual void	Select( void );
 
 	void			SetActivity( Activity act );
 	Activity		GetActivity( ) const;
 	void			SetObjectSequence( int sequence );
-	virtual void	ResetClientsideFrame( void );
+	void	ResetClientsideFrame( void ) override;
 
-	virtual void	PreDataUpdate( DataUpdateType_t updateType );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	PreDataUpdate( DataUpdateType_t updateType ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual int		GetHealth() const { return m_iHealth; }
-	void			SetHealth( int health ) { m_iHealth = health; }
-	virtual int		GetMaxHealth() const { return m_iMaxHealth; }
+	int		GetHealth() const override { return m_iHealth; }
+	void			SetHealth( int health ) override { m_iHealth = health; }
+	int		GetMaxHealth() const override { return m_iMaxHealth; }
 	int				GetObjectFlags( void ) { return m_fObjectFlags; }
 	void			SetObjectFlags( int flags ) { m_fObjectFlags = flags; }
 
@@ -69,8 +69,8 @@ public:
 	virtual	void	SetupAttachedVersion( void ) { return; }
 
 	virtual const char	*GetTargetDescription( void ) const;
-	virtual const char	*GetIDString( void );
-	virtual bool	IsValidIDTarget( void );
+	const char	*GetIDString( void ) override;
+	bool	IsValidIDTarget( void ) override;
 
 	virtual void	GetTargetIDString( OUT_Z_BYTECAP(iMaxLenInBytes) wchar_t *sIDString, int iMaxLenInBytes, bool bSpectator );
 	virtual void	GetTargetIDDataString( OUT_Z_BYTECAP(iMaxLenInBytes) wchar_t *sDataString, int iMaxLenInBytes );
@@ -79,15 +79,15 @@ public:
 	virtual void	OnGoActive( void );
 	virtual void	OnGoInactive( void );
 
-	virtual void	UpdateOnRemove( void );
+	void	UpdateOnRemove( void ) override;
 
 	C_TFPlayer		*GetBuilder( void ) { return m_hBuilder; }
 
-	virtual void	SetDormant( bool bDormant );
+	void	SetDormant( bool bDormant ) override;
 
 	void			SendClientCommand( const char *pCmd );
 
-	virtual void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options );
+	void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) override;
 
 	// Builder preview...
 	void			ActivateYawPreview( bool enable );
@@ -100,9 +100,9 @@ public:
 	bool IsOwnedByLocalPlayer() const;
 	C_TFPlayer *GetOwner();
 
-	virtual void	Simulate();
+	void	Simulate() override;
 
-	virtual int		DrawModel( int flags );
+	int		DrawModel( int flags ) override;
 
 	float			GetPercentageConstructed( void ) { return m_flPercentageConstructed; }
 
@@ -127,7 +127,7 @@ public:
 	virtual void	OnStartDisabled( void );
 	virtual void	OnEndDisabled( void );
 
-	virtual bool	ShouldCollide( int collisionGroup, int contentsMask ) const;
+	bool	ShouldCollide( int collisionGroup, int contentsMask ) const override;
 	virtual bool	ShouldPlayersAvoid( void );
 
 	bool			MustBeBuiltOnAttachmentPoint( void ) const;
@@ -152,7 +152,7 @@ public:
 	int				GetObjectMode( void ) const { return m_iObjectMode; }
 
 	// Shadows
-	virtual ShadowType_t ShadowCastType( void ) OVERRIDE;
+	ShadowType_t ShadowCastType( void ) OVERRIDE;
 
 	// Stealth
 	virtual float	GetInvisibilityLevel( void );
@@ -193,28 +193,28 @@ public:
 
 // IHasBuildPoints
 public:
-	virtual int			GetNumBuildPoints( void ) const;
-	virtual bool		GetBuildPoint( int iPoint, Vector &vecOrigin, QAngle &vecAngles );
-	virtual int			GetBuildPointAttachmentIndex( int iPoint ) const;
-	virtual bool		CanBuildObjectOnBuildPoint( int iPoint, int iObjectType );
-	virtual void		SetObjectOnBuildPoint( int iPoint, CBaseObject *pObject );
-	virtual float		GetMaxSnapDistance( int iBuildPoint );
-	virtual bool		ShouldCheckForMovement( void ) { return true; }
-	virtual int			GetNumObjectsOnMe( void );
-	virtual CBaseObject *GetObjectOfTypeOnMe( int iObjectType );
-	virtual void		RemoveAllObjects( void );
-	virtual int			FindObjectOnBuildPoint( CBaseObject *pObject );
+	int			GetNumBuildPoints( void ) const override;
+	bool		GetBuildPoint( int iPoint, Vector &vecOrigin, QAngle &vecAngles ) override;
+	int			GetBuildPointAttachmentIndex( int iPoint ) const override;
+	bool		CanBuildObjectOnBuildPoint( int iPoint, int iObjectType ) override;
+	void		SetObjectOnBuildPoint( int iPoint, CBaseObject *pObject ) override;
+	float		GetMaxSnapDistance( int iBuildPoint ) override;
+	bool		ShouldCheckForMovement( void ) override { return true; }
+	int			GetNumObjectsOnMe( void ) override;
+	CBaseObject *GetObjectOfTypeOnMe( int iObjectType ) override;
+	void		RemoveAllObjects( void ) override;
+	int			FindObjectOnBuildPoint( CBaseObject *pObject ) override;
 
-	virtual bool TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
+	bool TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr ) override;
 
 	bool				IsMiniBuilding() { return m_bMiniBuilding; }
 	bool				IsDisposableBuilding( void ) const { return m_bDisposableBuilding; }
 
 // ITargetIDProvidesHint
 public:
-	virtual void		DisplayHintTo( C_BasePlayer *pPlayer );
+	void		DisplayHintTo( C_BasePlayer *pPlayer ) override;
 
-	virtual void		GetGlowEffectColor( float *r, float *g, float *b );
+	void		GetGlowEffectColor( float *r, float *g, float *b ) override;
 
 	bool				IsMapPlaced( void ){ return m_bWasMapPlaced; }
 

@@ -21,7 +21,7 @@ public:
 	C_FuncReflectiveGlass();
 	virtual ~C_FuncReflectiveGlass();
 
-	virtual bool	ShouldDraw();
+	bool	ShouldDraw() override;
 
 	C_FuncReflectiveGlass	*m_pNext;
 };

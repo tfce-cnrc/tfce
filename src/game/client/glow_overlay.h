@@ -111,7 +111,7 @@ class CWarpOverlay : public CGlowOverlay
 {
 protected:
 	
-	virtual void Draw( bool bCacheFullSceneState );
+	void Draw( bool bCacheFullSceneState ) override;
 };
 
 #endif // GLOW_OVERLAY_H

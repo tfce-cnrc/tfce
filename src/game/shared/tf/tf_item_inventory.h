@@ -49,7 +49,7 @@ public:
 	CTFPlayerInventory();
 	virtual ~CTFPlayerInventory();
 
-	virtual CEconItemView	*GetItemInLoadout( int iClass, int iSlot );
+	CEconItemView	*GetItemInLoadout( int iClass, int iSlot ) override;
 
 	// Loadout entries
 	const SLoadoutEntry	&GetLoadoutEntry( int iClass, int iSlot ) const;
@@ -96,11 +96,11 @@ public:
 	void				WriteLoadoutToKV( KeyValues *pKV );
 
 	void				UpdateWeaponSkinRequest( void );
-	virtual ITexture	*GetWeaponSkinBaseLowRes( itemid_t nItemId, int iTeam ) const;
+	ITexture	*GetWeaponSkinBaseLowRes( itemid_t nItemId, int iTeam ) const override;
 #endif
 
 	// Debugging
-	virtual void		DumpInventoryToConsole( bool bRoot );
+	void		DumpInventoryToConsole( bool bRoot ) override;
 
 	static CEconItemView *GetFirstItemOfItemDef( item_definition_index_t nDefIndex, CPlayerInventory* pInventory = NULL );
 
@@ -147,37 +147,37 @@ public:
 	CTFInventoryManager();
 	~CTFInventoryManager();
 
-	virtual void		PostInit( void );
+	void		PostInit( void ) override;
 
 	// Rebuilds everything derived from the item schema
 	void				OnItemSchemaChanged( void );
 
 #ifdef CLIENT_DLL
-	virtual CPlayerInventory *GeneratePlayerInventoryObject() const { return new CTFPlayerInventory; }
+	CPlayerInventory *GeneratePlayerInventoryObject() const override { return new CTFPlayerInventory; }
 
 	//-----------------------------------------------------------------------
 	// CLIENT PICKUP UI HANDLING
 	//-----------------------------------------------------------------------
 
 	// Get the number of items picked up
-	virtual int			GetNumItemPickedUpItems( void );				
+	int			GetNumItemPickedUpItems( void ) override;				
 
 	// Show the player a pickup screen with any items they've collected recently, if any
-	virtual bool		ShowItemsPickedUp( bool bForce = false, bool bReturnToGame = true, bool bNoPanel = false );
+	bool		ShowItemsPickedUp( bool bForce = false, bool bReturnToGame = true, bool bNoPanel = false ) override;
 
 	// Show the player a pickup screen with the items they've crafted
-	virtual void		ShowItemsCrafted( CUtlVector<itemid_t> *vecCraftedIndices );
+	void		ShowItemsCrafted( CUtlVector<itemid_t> *vecCraftedIndices ) override;
 
 	// Force the player to discard an item to make room for a new item, if they have one
-	virtual bool		CheckForRoomAndForceDiscard( void );
+	bool		CheckForRoomAndForceDiscard( void ) override;
 
 	// Tells the GC that the player has acknowledged an item and attempts to move it in to the first available BP slot
-	virtual void		AcknowledgeItem( CEconItemView *pItem, bool bMoveToBackpack = true );
+	void		AcknowledgeItem( CEconItemView *pItem, bool bMoveToBackpack = true ) override;
 
 	// Gets called each frame
-	virtual void		Update( float frametime ) OVERRIDE;
+	void		Update( float frametime ) OVERRIDE;
 
-	virtual bool		LoadPreset(equipped_class_t unClass, equipped_preset_t unPreset);
+	bool		LoadPreset(equipped_class_t unClass, equipped_preset_t unPreset) override;
 
 	// Sends the local loadout to the server we're connected to, if any
 	void				SendLoadoutToServer( void );
@@ -205,7 +205,7 @@ public:
 	void				GetActiveSets( CUtlVector<const CEconItemSetDefinition *> *pItemSets, CSteamID steamIDForPlayer, int iClass );
 
 	// We're generating a base item. We need to add the game-specific keys to the criteria so that it'll find the right base item.
-	virtual void		AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CItemSelectionCriteria *pSelectionCriteria );
+	void		AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CItemSelectionCriteria *pSelectionCriteria ) override;
 	
 	bool				SlotContainsBaseItems( int iSlot );
 
@@ -221,16 +221,16 @@ private:
 	// On the client, we have a single inventory for the local player. Stored here, instead of in the
 	// local player entity, because players need to access it while not being connected to a server.
 public:
-	CPlayerInventory	*GetLocalInventory( void ) { return &m_LocalInventory; }
+	CPlayerInventory	*GetLocalInventory( void ) override { return &m_LocalInventory; }
 	CTFPlayerInventory	*GetLocalTFInventory( void );
 
 	// Try and equip the specified item in the specified class's loadout slot
-	bool				EquipItemInLoadout( int iClass, int iSlot, itemid_t iItemID );
+	bool				EquipItemInLoadout( int iClass, int iSlot, itemid_t iItemID ) override;
 
 	// Fills out pList with all items that could fit into the specified loadout slot for a given class
 	int					GetAllUsableItemsForSlot( int iClass, int iSlot, CUtlVector<CEconItemView*> *pList );
 
-	virtual int			GetBackpackPositionFromBackend( uint32 iBackendPosition ) { return ExtractBackpackPositionFromBackend(iBackendPosition); }
+	int			GetBackpackPositionFromBackend( uint32 iBackendPosition ) override { return ExtractBackpackPositionFromBackend(iBackendPosition); }
 
 private:
 	CTFPlayerInventory	m_LocalInventory;
@@ -251,38 +251,38 @@ public:
 	CEconNotification_HasNewItems();
 	~CEconNotification_HasNewItems();
 
-	virtual void SetLifetime( float flSeconds )
+	void SetLifetime( float flSeconds ) override
 	{
 		m_flExpireTime = engine->Time() + flSeconds;
 	}
 
-	virtual float GetExpireTime() const
+	float GetExpireTime() const override
 	{
 		if ( m_flExpireTime != 0 )
 			return -1.0f;
 		return 0;
 	}
 
-	virtual float GetInGameLifeTime() const
+	float GetInGameLifeTime() const override
 	{
 		return m_flExpireTime;
 	}
 
-	virtual void MarkForDeletion()
+	void MarkForDeletion() override
 	{
 		m_bHasTriggered = true;
 		CEconNotification::MarkForDeletion();
 	}
 
-	virtual EType NotificationType() { return eType_Trigger; }
-	virtual void Trigger()
+	EType NotificationType() override { return eType_Trigger; }
+	void Trigger() override
 	{
 		m_bHasTriggered = true;
 		TFInventoryManager()->ShowItemsPickedUp( true );
 		MarkForDeletion();
 	}
 
-	virtual bool BShowInGameElements() const
+	bool BShowInGameElements() const override
 	{
 		return m_bShowInGame;
 	}
@@ -301,8 +301,8 @@ class CEconNotification_HasNewItemsOnKill : public CEconNotification_HasNewItems
 public:
 	CEconNotification_HasNewItemsOnKill( int iVictimID );
 
-	virtual EType NotificationType() { return eType_Basic; }
-	virtual void Trigger() {}
+	EType NotificationType() override { return eType_Basic; }
+	void Trigger() override {}
 
 	static bool HasUnacknowledgedItems();
 	static bool IsNotificationType( CEconNotification *pNotification ) { return dynamic_cast<CEconNotification_HasNewItemsOnKill *>( pNotification ) != NULL; }

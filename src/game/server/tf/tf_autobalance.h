@@ -38,13 +38,13 @@ public:
 	CTFAutobalance();
 	~CTFAutobalance();
 
-	virtual char const *Name() { return "CTFAutobalance"; }
+	char const *Name() override { return "CTFAutobalance"; }
 
-	virtual void Shutdown();
-	virtual void LevelShutdownPostEntity();
+	void Shutdown() override;
+	void LevelShutdownPostEntity() override;
 
 	// called after entities think
-	virtual void FrameUpdatePostEntityThink();
+	void FrameUpdatePostEntityThink() override;
 
 private:
 	void Reset();

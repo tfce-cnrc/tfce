@@ -22,7 +22,7 @@ public:
 	virtual 		~CFunc_LOD();
 
 #ifdef TF_DLL
-	virtual bool	IsFuncLOD( void ) const OVERRIDE { return true; }
+	bool	IsFuncLOD( void ) const OVERRIDE { return true; }
 #endif // TF_DLL
 
 
@@ -36,10 +36,10 @@ public:
 // CBaseEntity overrides.
 public:
 
-	virtual void	Spawn();
-	bool			CreateVPhysics();
-	virtual void	Activate();
-	virtual bool	KeyValue( const char *szKeyName, const char *szValue );
+	void	Spawn() override;
+	bool			CreateVPhysics() override;
+	void	Activate() override;
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
 };
 
 

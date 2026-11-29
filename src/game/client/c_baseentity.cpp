@@ -106,8 +106,8 @@ static CUtlLinkedList<C_BaseEntity*, unsigned short> g_TeleportList;
 class CPredictableList : public IPredictableList
 {
 public:
-	virtual C_BaseEntity *GetPredictable( int slot );
-	virtual int GetPredictableCount( void );
+	C_BaseEntity *GetPredictable( int slot ) override;
+	int GetPredictableCount( void ) override;
 
 protected:
 	void	AddToPredictableList( ClientEntityHandle_t add );
@@ -246,11 +246,11 @@ public:
 class CRecordingList : public IRecordingList
 {
 public:
-	virtual void	AddToList( ClientEntityHandle_t add );
-	virtual void	RemoveFromList( ClientEntityHandle_t remove );
+	void	AddToList( ClientEntityHandle_t add ) override;
+	void	RemoveFromList( ClientEntityHandle_t remove ) override;
 
-	virtual int		Count();
-	IClientRenderable *Get( int index );
+	int		Count() override;
+	IClientRenderable *Get( int index ) override;
 private:
 	CUtlVector< ClientEntityHandle_t > m_Recording;
 };

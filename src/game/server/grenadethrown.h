@@ -29,7 +29,7 @@ class CThrownGrenade : public CBaseGrenade
 public:
 	DECLARE_CLASS( CThrownGrenade, CBaseGrenade );
 
-	void	Spawn( void );
+	void	Spawn( void ) override;
 	void	Thrown( Vector vecOrigin, Vector vecVelocity, float flExplodeTime );
 };
 

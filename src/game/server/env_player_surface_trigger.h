@@ -23,8 +23,8 @@ public:
 	DECLARE_DATADESC();
 
 	~CEnvPlayerSurfaceTrigger( void );
-	void	Spawn( void );
-	void	OnRestore( void );
+	void	Spawn( void ) override;
+	void	OnRestore( void ) override;
 
 	// Main interface to all surface triggers
 	static void	SetPlayerSurface( CBasePlayer *pPlayer, char gameMaterial );

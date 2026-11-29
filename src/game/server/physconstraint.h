@@ -41,9 +41,9 @@ public:
 
 	DECLARE_DATADESC();
 
-	void Spawn( void );
-	void Precache( void );
-	void Activate( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void Activate( void ) override;
 
 	void ClearStaticFlag( IPhysicsObject *pObj );
 
@@ -59,14 +59,14 @@ public:
 
 	void InputTurnOff( inputdata_t &inputdata );
 
-	int DrawDebugTextOverlays();
+	int DrawDebugTextOverlays() override;
 
-	void DrawDebugGeometryOverlays();
+	void DrawDebugGeometryOverlays() override;
 
 	void GetBreakParams( constraint_breakableparams_t &params, const hl_constraint_info_t &info );
 
 	// the notify system calls this on the constrained entities - used to detect & follow teleports
-	void NotifySystemEvent( CBaseEntity *pNotify, notify_system_event_t eventType, const notify_system_event_params_t &params );
+	void NotifySystemEvent( CBaseEntity *pNotify, notify_system_event_t eventType, const notify_system_event_params_t &params ) override;
 
 	// gets called at setup time on first init and restore
 	virtual void OnConstraintSetup( hl_constraint_info_t &info ); 
@@ -105,7 +105,7 @@ class CPhysFixed : public CPhysConstraint
 {
 	DECLARE_CLASS( CPhysFixed, CPhysConstraint );
 public:
-	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info );
+	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info ) override;
 
 	// just for debugging - move to the position of the reference entity
 	void MoveToRefPosition()
@@ -124,7 +124,7 @@ public:
 			}
 		}
 	}
-	int DrawDebugTextOverlays()
+	int DrawDebugTextOverlays() override
 	{
 		if ( m_debugOverlays & OVERLAY_TEXT_BIT )
 		{
@@ -132,7 +132,7 @@ public:
 		}
 		return BaseClass::DrawDebugTextOverlays();
 	}
-	void DrawDebugGeometryOverlays()
+	void DrawDebugGeometryOverlays() override
 	{
 		if ( m_debugOverlays & (OVERLAY_BBOX_BIT|OVERLAY_PIVOT_BIT|OVERLAY_ABSBOX_BIT) )
 		{

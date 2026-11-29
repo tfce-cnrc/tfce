@@ -22,7 +22,7 @@ public:
 	{
 	}
 
-	virtual const char *GetResFilename( void ) 
+	const char *GetResFilename( void ) override 
 	{ 
 		return "resource/UI/SpectatorTournamentGUIHealth.res"; 
 	}
@@ -38,7 +38,7 @@ public:
 	CTFPlayerPanel( vgui::Panel *parent, const char *name );
 
 	virtual void	Reset( void );
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
+	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	virtual bool	Update( void );
 	void	SetPlayerIndex( int iIndex );

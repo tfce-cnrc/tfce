@@ -27,10 +27,10 @@ class CHudArenaPlayerCount : public CHudElement, public EditablePanel
 public:
 	CHudArenaPlayerCount( const char *pElementName );
 
-	virtual void ApplySchemeSettings( IScheme *scheme );
-	virtual bool ShouldDraw( void );
+	void ApplySchemeSettings( IScheme *scheme ) override;
+	bool ShouldDraw( void ) override;
 //	virtual void FireGameEvent( IGameEvent * event );
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 
 private:
 	void UpdateCounts( void );

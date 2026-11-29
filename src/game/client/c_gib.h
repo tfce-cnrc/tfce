@@ -24,8 +24,8 @@ public:
 	static C_Gib	*CreateClientsideGib( const char *pszModelName, Vector vecOrigin, Vector vecForceDir, AngularImpulse vecAngularImp, float flLifetime = DEFAULT_GIB_LIFETIME );
 	
 	bool	InitializeGib( const char *pszModelName, Vector vecOrigin, Vector vecForceDir, AngularImpulse vecAngularImp, float flLifetime = DEFAULT_GIB_LIFETIME );
-	void	ClientThink( void );
-	void	StartTouch( C_BaseEntity *pOther );
+	void	ClientThink( void ) override;
+	void	StartTouch( C_BaseEntity *pOther ) override;
 
 	virtual	void HitSurface( C_BaseEntity *pOther );
 

@@ -18,7 +18,7 @@ public:
 
 	C_TFGlow();
 	virtual ~C_TFGlow();
-	virtual void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
+	void PostDataUpdate( DataUpdateType_t updateType ) OVERRIDE;
 
 private:
 	void CreateGlow();

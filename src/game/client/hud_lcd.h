@@ -20,8 +20,8 @@
 class CLCD : public IHudLCD
 {
 public:
-	virtual void	SetGlobalStat( char const *name, char const *value ) {}
-	virtual void	AddChatLine( char const *txt ) {}
+	void	SetGlobalStat( char const *name, char const *value ) override {}
+	void	AddChatLine( char const *txt ) override {}
 
 	void			Init( void ) {}
 	void			Shutdown() {}

@@ -2268,9 +2268,9 @@ public:
 	void PostSave();
 
 	// Methods of IEntitySaveUtils
-	virtual void AddLevelTransitionSaveDependency( CBaseEntity *pEntity1, CBaseEntity *pEntity2 );
-	virtual int GetEntityDependencyCount( CBaseEntity *pEntity );
-	virtual int GetEntityDependencies( CBaseEntity *pEntity, int nCount, CBaseEntity **ppEntList );
+	void AddLevelTransitionSaveDependency( CBaseEntity *pEntity1, CBaseEntity *pEntity2 ) override;
+	int GetEntityDependencyCount( CBaseEntity *pEntity ) override;
+	int GetEntityDependencies( CBaseEntity *pEntity, int nCount, CBaseEntity **ppEntList ) override;
 
 private:
  	IPhysicsObjectPairHash *m_pLevelAdjacencyDependencyHash;
@@ -2330,16 +2330,16 @@ void CEntitySaveUtils::AddLevelTransitionSaveDependency( CBaseEntity *pEntity1, 
 class CEntitySaveRestoreBlockHandler : public ISaveRestoreBlockHandler
 {
 public:
-	const char *GetBlockName();
-	void PreSave( CSaveRestoreData *pSaveData );
-	void Save( ISave *pSave );
-	void WriteSaveHeaders( ISave *pSave );
-	virtual void PostSave();
-	virtual void PreRestore();
-	void ReadRestoreHeaders( IRestore *pRestore );
+	const char *GetBlockName() override;
+	void PreSave( CSaveRestoreData *pSaveData ) override;
+	void Save( ISave *pSave ) override;
+	void WriteSaveHeaders( ISave *pSave ) override;
+	void PostSave() override;
+	void PreRestore() override;
+	void ReadRestoreHeaders( IRestore *pRestore ) override;
 
-	void Restore( IRestore *pRestore, bool createPlayers );
-	virtual void PostRestore();
+	void Restore( IRestore *pRestore, bool createPlayers ) override;
+	void PostRestore() override;
 
 	inline IEntitySaveUtils * GetEntitySaveUtils() { return &m_EntitySaveUtils; }
 
@@ -3079,14 +3079,14 @@ public:
 		Q_strncpy( m_Name, pszName, sizeof(m_Name) );
 	}
 
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return m_Name;
 	}
 
 	//---------------------------------
 
-	void PreSave( CSaveRestoreData *pData )
+	void PreSave( CSaveRestoreData *pData ) override
 	{
 		m_BlockHeaders.SetCount( m_Handlers.Count() );
 		for ( int i = 0; i < m_Handlers.Count(); i++ )
@@ -3096,7 +3096,7 @@ public:
 		}
 	}
 	
-	void Save( ISave *pSave )
+	void Save( ISave *pSave ) override
 	{
 		int base = pSave->GetWritePos();
 		for ( int i = 0; i < m_Handlers.Count(); i++ )
@@ -3107,7 +3107,7 @@ public:
 		m_SizeBodies = pSave->GetWritePos() - base;
 	}
 	
-	void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		int base = pSave->GetWritePos();
 
@@ -3148,7 +3148,7 @@ public:
 		pSave->SetWritePos(savedPos);
 	}
 	
-	void PostSave()
+	void PostSave() override
 	{
 		for ( int i = 0; i < m_Handlers.Count(); i++ )
 		{
@@ -3159,7 +3159,7 @@ public:
 	
 	//---------------------------------
 
-	void PreRestore()
+	void PreRestore() override
 	{
 		for ( int i = 0; i < m_Handlers.Count(); i++ )
 		{
@@ -3167,7 +3167,7 @@ public:
 		}
 	}
 
-	void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		int base = pRestore->GetReadPos();
 		
@@ -3188,7 +3188,7 @@ public:
 		pRestore->SetReadPos( base + m_SizeHeaders );
 	}
 
-	void CallBlockHandlerRestore( ISaveRestoreBlockHandler *pHandler, int baseFilePos, IRestore *pRestore, bool fCreatePlayers )
+	void CallBlockHandlerRestore( ISaveRestoreBlockHandler *pHandler, int baseFilePos, IRestore *pRestore, bool fCreatePlayers ) override
 	{
 		int location = GetBlockBodyLoc( pHandler->GetBlockName() );
 		if ( location != -1 )
@@ -3198,7 +3198,7 @@ public:
 		}
 	}
 
-	void Restore( IRestore *pRestore, bool fCreatePlayers )
+	void Restore( IRestore *pRestore, bool fCreatePlayers ) override
 	{
 		int base = pRestore->GetReadPos();
 		
@@ -3209,7 +3209,7 @@ public:
 		pRestore->SetReadPos( base + m_SizeBodies );
 	}
 
-	void PostRestore()
+	void PostRestore() override
 	{
 		for ( int i = 0; i < m_Handlers.Count(); i++ )
 		{
@@ -3220,7 +3220,7 @@ public:
 
 	//---------------------------------
 
-	void AddBlockHandler( ISaveRestoreBlockHandler *pHandler )
+	void AddBlockHandler( ISaveRestoreBlockHandler *pHandler ) override
 	{
 		// Grody, but... while this class is still isolated in saverestore.cpp, this seems like a fine time to assert:
 		AssertMsg( pHandler == &g_EntitySaveRestoreBlockHandler || (m_Handlers.Count() >= 1 && m_Handlers[0] == &g_EntitySaveRestoreBlockHandler), "Expected entity save load to always be first" );
@@ -3229,7 +3229,7 @@ public:
 		m_Handlers.AddToTail( pHandler );
 	}
 
-	void RemoveBlockHandler( ISaveRestoreBlockHandler *pHandler )
+	void RemoveBlockHandler( ISaveRestoreBlockHandler *pHandler ) override
 	{
 		m_Handlers.FindAndRemove( pHandler );
 	}

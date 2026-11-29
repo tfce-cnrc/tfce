@@ -56,7 +56,7 @@ public:
 class CPolyhedron_AllocByNew : public CPolyhedron
 {
 public:
-	virtual void Release( void );
+	void Release( void ) override;
 	static CPolyhedron_AllocByNew *Allocate( unsigned short iVertices, unsigned short iLines, unsigned short iIndices, unsigned short iPolygons ); //creates the polyhedron along with enough memory to hold all it's data in a single allocation
 
 private:

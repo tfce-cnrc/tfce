@@ -50,21 +50,21 @@ private:
 public:
 	CTFTrainingComplete( const char *pElementName );
 
-	virtual void Reset();
-	virtual void Init();
-	virtual void PerformLayout();
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void ApplySettings( KeyValues *inResourceData );
-	virtual void FireGameEvent( IGameEvent * event );
-	virtual void OnThink();
-	virtual bool ShouldDraw( void );
-	virtual void SetVisible( bool value );
+	void Reset() override;
+	void Init() override;
+	void PerformLayout() override;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void ApplySettings( KeyValues *inResourceData ) override;
+	void FireGameEvent( IGameEvent * event ) override;
+	void OnThink() override;
+	bool ShouldDraw( void ) override;
+	void SetVisible( bool value ) override;
 
-	virtual int GetRenderGroupPriority() { return 70; }
+	int GetRenderGroupPriority() override { return 70; }
 protected:
 	
 	// vgui overrides
-	virtual void OnCommand( const char *command );
+	void OnCommand( const char *command ) override;
 
 private:
 	void SetUpResults( IGameEvent * event );

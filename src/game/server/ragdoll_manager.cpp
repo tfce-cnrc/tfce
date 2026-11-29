@@ -23,13 +23,13 @@ public:
 
 	CRagdollManager();
 
-	virtual void	Activate();
-	virtual int		UpdateTransmitState();
+	void	Activate() override;
+	int		UpdateTransmitState() override;
 
 	void InputSetMaxRagdollCount(inputdata_t &data);
 	void InputSetMaxRagdollCountDX8(inputdata_t &data);
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 public:
 

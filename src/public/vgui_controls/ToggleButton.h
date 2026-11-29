@@ -28,24 +28,24 @@ class ToggleButton : public Button
 public:
 	ToggleButton(Panel *parent, const char *panelName, const char *text);
 
-	virtual void DoClick();
+	void DoClick() override;
 
 	/* messages sent (get via AddActionSignalTarget()):
 		"ButtonToggled"
 			int "state"
 	*/
 
-	virtual bool IsToggleButton() { return true; }
+	bool IsToggleButton() override { return true; }
 
 protected:
 	// overrides
-	virtual void OnMouseDoublePressed(MouseCode code);
+	void OnMouseDoublePressed(MouseCode code) override;
 
-	virtual Color GetButtonFgColor();
-	virtual void ApplySchemeSettings(IScheme *pScheme);
+	Color GetButtonFgColor() override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
 
-    virtual bool CanBeDefaultButton(void);
-    virtual void OnKeyCodePressed(KeyCode code);
+    bool CanBeDefaultButton(void) override;
+    void OnKeyCodePressed(KeyCode code) override;
 
 private:
 	Color _selectedColor;

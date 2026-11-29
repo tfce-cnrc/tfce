@@ -23,10 +23,10 @@ class CWaterLODMaterialProxy : public IMaterialProxy
 public:
 	CWaterLODMaterialProxy();
 	virtual ~CWaterLODMaterialProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
-	virtual void Release( void ) { delete this; }
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
+	void Release( void ) override { delete this; }
+	IMaterial *GetMaterial() override;
 
 private:
 	IMaterialVar *m_pCheapWaterStartDistanceVar;

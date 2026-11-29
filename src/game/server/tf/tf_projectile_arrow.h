@@ -27,10 +27,10 @@ public:
 	// Creation.
 	static CTFProjectile_Arrow *Create( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
 	virtual void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
-	virtual void	Spawn();
-	virtual void	Precache();
-	virtual int		GetWeaponID( void ) const			{ return m_iWeaponId; }
-	virtual int		GetProjectileType ( void ) const OVERRIDE;
+	void	Spawn() override;
+	void	Precache() override;
+	int		GetWeaponID( void ) const override			{ return m_iWeaponId; }
+	int		GetProjectileType ( void ) const OVERRIDE;
 
 	virtual bool	StrikeTarget( mstudiobbox_t *pBox, CBaseEntity *pOther );
 	virtual void	OnArrowImpact( mstudiobbox_t *pBox, CBaseEntity *pOther, CBaseEntity *pAttacker );
@@ -44,19 +44,19 @@ public:
 	int				GetArrowSkin() const;
 
 	// IScorer interface
-	virtual CBasePlayer *GetScorer( void );
-	virtual CBasePlayer *GetAssistant( void ) { return NULL; }
+	CBasePlayer *GetScorer( void ) override;
+	CBasePlayer *GetAssistant( void ) override { return NULL; }
 
 	void			SetScorer( CBaseEntity *pScorer );
 	void			SetCritical( bool bCritical ) { m_bCritical = bCritical; }
 
-	virtual float	GetDamage();
+	float	GetDamage() override;
 	virtual bool	CanHeadshot();
 
 	virtual void	ArrowTouch( CBaseEntity *pOther );
 	virtual void	CheckSkyboxImpact( CBaseEntity *pOther );
 	bool			CheckRagdollPinned( const Vector &start, const Vector &vel, int boneIndexAttached, int physicsBoneIndex, CBaseEntity *pOther, int iHitGroup, int iVictim );
-	virtual void	AdjustDamageDirection( const CTakeDamageInfo &info, Vector &dir, CBaseEntity *pEnt );
+	void	AdjustDamageDirection( const CTakeDamageInfo &info, Vector &dir, CBaseEntity *pEnt ) override;
 	void			ImpactSound( const char *pszSoundName, bool bLoudForAttacker = false );
 	virtual void	BreakArrow();
 	virtual void	ImpactTeamPlayer( CTFPlayer *pOther ) {}
@@ -68,17 +68,17 @@ public:
 	void			CreateTrail( void );
 	void			RemoveTrail( void );
 
-	virtual void	IncrementDeflected( void );
+	void	IncrementDeflected( void ) override;
 	
-	virtual void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir );
+	void	Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir ) override;
 	
-	virtual bool	ShouldNotDetonate( void ) { return true; }
+	bool	ShouldNotDetonate( void ) override { return true; }
 	bool			IsAlight() { return m_bArrowAlight; }
 	void			SetArrowAlight( bool bAlight ) { m_bArrowAlight = bAlight; }
-	virtual bool	IsDeflectable() OVERRIDE { return ( GetMoveType() != MOVETYPE_NONE ); }
+	bool	IsDeflectable() OVERRIDE { return ( GetMoveType() != MOVETYPE_NONE ); }
 	void			SetPenetrate( bool bPenetrate = false ) { m_bPenetrate = bPenetrate; SetSolidFlags( FSOLID_NOT_SOLID | FSOLID_TRIGGER ); }
 	bool			CanPenetrate() const { return m_bPenetrate; }
-	virtual bool	IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? false : true ); }
+	bool	IsDestroyable( bool bOrbAttack = false ) OVERRIDE { return ( !bOrbAttack ? false : true ); }
 	virtual bool	IsBreakable( void ) const { return true; }
 	
 	void SetApplyMilkOnHit() { m_bApplyMilkOnHit = true; }
@@ -120,12 +120,12 @@ public:
 	DECLARE_NETWORKCLASS();
 	DECLARE_DATADESC();
 
-	virtual void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL ) OVERRIDE;
+	void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL ) OVERRIDE;
 
-	virtual bool CanHeadshot() { return false; }
-	virtual void ImpactTeamPlayer( CTFPlayer *pOther );
+	bool CanHeadshot() override { return false; }
+	void ImpactTeamPlayer( CTFPlayer *pOther ) override;
 	
-	virtual float GetCollideWithTeammatesDelay() const { return 0.f; }
+	float GetCollideWithTeammatesDelay() const override { return 0.f; }
 };
 
 class CTFProjectile_GrapplingHook : public CTFProjectile_Arrow
@@ -138,22 +138,22 @@ public:
 
 	CTFProjectile_GrapplingHook();
 
-	virtual void	Spawn() OVERRIDE;
-	virtual void	Precache() OVERRIDE;
-	virtual void	UpdateOnRemove() OVERRIDE;
-	virtual void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL ) OVERRIDE;
-	virtual void	OnArrowImpact( mstudiobbox_t *pBox, CBaseEntity *pOther, CBaseEntity *pAttacker ) OVERRIDE;
-	virtual bool	OnArrowImpactObject( CBaseEntity *pOther ) OVERRIDE;
-	virtual void	CheckSkyboxImpact( CBaseEntity *pOther ) OVERRIDE;
+	void	Spawn() OVERRIDE;
+	void	Precache() OVERRIDE;
+	void	UpdateOnRemove() OVERRIDE;
+	void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL ) OVERRIDE;
+	void	OnArrowImpact( mstudiobbox_t *pBox, CBaseEntity *pOther, CBaseEntity *pAttacker ) OVERRIDE;
+	bool	OnArrowImpactObject( CBaseEntity *pOther ) OVERRIDE;
+	void	CheckSkyboxImpact( CBaseEntity *pOther ) OVERRIDE;
 	
-	virtual void	BreakArrow() { /*DO NOTHING*/ }
+	void	BreakArrow() override { /*DO NOTHING*/ }
 
-	virtual bool	IsDeflectable() OVERRIDE { return false; }
-	virtual bool	IsBreakable( void ) const OVERRIDE { return false; }
+	bool	IsDeflectable() OVERRIDE { return false; }
+	bool	IsBreakable( void ) const OVERRIDE { return false; }
 
-	virtual float GetDamage() OVERRIDE { return 1.f; }
-	virtual bool CanHeadshot() OVERRIDE { return false; }
-	virtual bool CanCollideWithTeammates() const OVERRIDE { return false; }
+	float GetDamage() OVERRIDE { return 1.f; }
+	bool CanHeadshot() OVERRIDE { return false; }
+	bool CanCollideWithTeammates() const OVERRIDE { return false; }
 
 	void HookTarget( CBaseEntity *pOther );
 	void HookLatchedThink();

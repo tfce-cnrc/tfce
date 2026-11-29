@@ -39,12 +39,12 @@ public:
 
 	CTFPowerup();
 
-	void			Spawn( void );
-	CBaseEntity*	Respawn( void );
-	virtual void	Precache();
-	void			Materialize( void );
+	void			Spawn( void ) override;
+	CBaseEntity*	Respawn( void ) override;
+	void	Precache() override;
+	void			Materialize( void ) override;
 	virtual bool	ValidTouch( CBasePlayer *pPlayer );
-	virtual bool	MyTouch( CBasePlayer *pPlayer );
+	bool	MyTouch( CBasePlayer *pPlayer ) override;
 
 	void			DropSingleInstance( Vector &vecLaunchVel, CBaseCombatCharacter *pThrower, float flThrowerTouchDelay, float flResetTime = 0.1f );
 
@@ -63,7 +63,7 @@ public:
 	virtual const char *GetPowerupModel( void );
 	virtual const char *GetDefaultPowerupModel( void ) = 0;
 
-	virtual bool	ItemCanBeTouchedByPlayer( CBasePlayer *pPlayer );
+	bool	ItemCanBeTouchedByPlayer( CBasePlayer *pPlayer ) override;
 
 	virtual float	GetLifeTime() { return TF_POWERUP_LIFETIME; }
 protected:

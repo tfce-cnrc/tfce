@@ -39,11 +39,11 @@ public:
 	{
 	}
 
-	virtual int	ObjectCaps()	{ return ((BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION) | FCAP_NOTIFY_ON_TRANSITION); }
+	int	ObjectCaps() override	{ return ((BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION) | FCAP_NOTIFY_ON_TRANSITION); }
 	
-	virtual void	Spawn();
-	virtual void	OnRestore();
-	virtual int		DrawDebugTextOverlays();
+	void	Spawn() override;
+	void	OnRestore() override;
+	int		DrawDebugTextOverlays() override;
 	
 	virtual void 	InputActivate( inputdata_t &inputdata );
 	virtual void 	InputUpdateActors( inputdata_t &inputdata );
@@ -66,10 +66,10 @@ public:
 	const char *	GetConceptModifiers();
 
 protected:
-	virtual void	UpdateOnRemove();
+	void	UpdateOnRemove() override;
 
-	virtual void 	OnEntityCreated( CBaseEntity *pEntity );
-	virtual void 	OnEntityDeleted( CBaseEntity *pEntity );
+	void 	OnEntityCreated( CBaseEntity *pEntity ) override;
+	void 	OnEntityDeleted( CBaseEntity *pEntity ) override;
 
 	virtual void	EnableGoal( CAI_BaseNPC *pAI )	{}
 	virtual void	DisableGoal( CAI_BaseNPC *pAI  ) {}

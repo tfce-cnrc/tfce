@@ -37,7 +37,7 @@ class CEnvQuadraticBeam : public CPointEntity
 	DECLARE_CLASS( CEnvQuadraticBeam, CPointEntity );
 
 public:
-	void Spawn();
+	void Spawn() override;
 	void SetSpline( const Vector &control, const Vector &target )
 	{
 		m_targetPosition = target;

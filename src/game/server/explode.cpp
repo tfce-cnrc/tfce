@@ -25,10 +25,10 @@ class CShower : public CPointEntity
 public:
 	DECLARE_CLASS( CShower, CPointEntity );
 
-	void Spawn( void );
-	void Think( void );
-	void Touch( CBaseEntity *pOther );
-	int ObjectCaps( void ) { return FCAP_DONT_SAVE; }
+	void Spawn( void ) override;
+	void Think( void ) override;
+	void Touch( CBaseEntity *pOther ) override;
+	int ObjectCaps( void ) override { return FCAP_DONT_SAVE; }
 };
 
 LINK_ENTITY_TO_CLASS( spark_shower, CShower );
@@ -101,13 +101,13 @@ public:
 		m_sFireballSprite = -1;
 	};
 
-	void Precache( void );
-	void Spawn( );
+	void Precache( void ) override;
+	void Spawn( ) override;
 	void Smoke ( void );
 	void SetCustomDamageType( int iType ) { m_iCustomDamageType = iType; }
-	bool KeyValue( const char *szKeyName, const char *szValue );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
 
-	int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	// Input handlers
 	void InputExplode( inputdata_t &inputdata );

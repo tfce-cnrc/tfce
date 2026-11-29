@@ -42,86 +42,86 @@ public:
 	
 	//---------------------------------
 	// Logging
-	void			StartLogging( const char *pszLogName );
-	void			EndLogging( void );
+	void			StartLogging( const char *pszLogName ) override;
+	void			EndLogging( void ) override;
 
 	//---------------------------------
-	bool			IsAsync();
+	bool			IsAsync() override;
 
 	//---------------------------------
 
-	int				GetWritePos() const;
-	void			SetWritePos(int pos);
+	int				GetWritePos() const override;
+	void			SetWritePos(int pos) override;
 
 	//---------------------------------
 	// Datamap based writing
 	//
 	
-	int				WriteAll( const void *pLeafObject, datamap_t *pLeafMap )	{ return DoWriteAll( pLeafObject, pLeafMap, pLeafMap ); }
+	int				WriteAll( const void *pLeafObject, datamap_t *pLeafMap ) override	{ return DoWriteAll( pLeafObject, pLeafMap, pLeafMap ); }
 	
-	int				WriteFields( const char *pname, const void *pBaseData, datamap_t *pMap, typedescription_t *pFields, int fieldCount );
+	int				WriteFields( const char *pname, const void *pBaseData, datamap_t *pMap, typedescription_t *pFields, int fieldCount ) override;
 
 	//---------------------------------
 	// Block support
 	//
 	
-	virtual void	StartBlock( const char *pszBlockName );
-	virtual void	StartBlock();
-	virtual void	EndBlock();
+	void	StartBlock( const char *pszBlockName ) override;
+	void	StartBlock() override;
+	void	EndBlock() override;
 	
 	//---------------------------------
 	// Primitive types
 	//
 	
-	void			WriteShort( const short *value, int count = 1 );
-	void			WriteInt( const int *value, int count = 1 );		                           // Save an int
-	void			WriteBool( const bool *value, int count = 1 );		                           // Save a bool
-	void			WriteFloat( const float *value, int count = 1 );	                           // Save a float
-	void			WriteData( const char *pdata, int size );		                               // Save a binary data block
-	void			WriteString( const char *pstring );			                                   // Save a null-terminated string
-	void			WriteString( const string_t *stringId, int count = 1 );	                       // Save a null-terminated string (engine string)
-	void			WriteVector( const Vector &value );				                               // Save a vector
-	void			WriteVector( const Vector *value, int count = 1 );	                           // Save a vector array
-	void			WriteQuaternion( const Quaternion &value );				                        // Save a Quaternion
-	void			WriteQuaternion( const Quaternion *value, int count = 1 );	                    // Save a Quaternion array
+	void			WriteShort( const short *value, int count = 1 ) override;
+	void			WriteInt( const int *value, int count = 1 ) override;		                           // Save an int
+	void			WriteBool( const bool *value, int count = 1 ) override;		                           // Save a bool
+	void			WriteFloat( const float *value, int count = 1 ) override;	                           // Save a float
+	void			WriteData( const char *pdata, int size ) override;		                               // Save a binary data block
+	void			WriteString( const char *pstring ) override;			                                   // Save a null-terminated string
+	void			WriteString( const string_t *stringId, int count = 1 ) override;	                       // Save a null-terminated string (engine string)
+	void			WriteVector( const Vector &value ) override;				                               // Save a vector
+	void			WriteVector( const Vector *value, int count = 1 ) override;	                           // Save a vector array
+	void			WriteQuaternion( const Quaternion &value ) override;				                        // Save a Quaternion
+	void			WriteQuaternion( const Quaternion *value, int count = 1 ) override;	                    // Save a Quaternion array
 	void			WriteVMatrix( const VMatrix *value, int count = 1 );							// Save a vmatrix array
 
 	// Note: All of the following will write out both a header and the data. On restore,
 	// this needs to be cracked
-	void			WriteShort( const char *pname, const short *value, int count = 1 );
-	void			WriteInt( const char *pname, const int *value, int count = 1 );		           // Save an int
-	void			WriteBool( const char *pname, const bool *value, int count = 1 );		       // Save a bool
-	void			WriteFloat( const char *pname, const float *value, int count = 1 );	           // Save a float
-	void			WriteData( const char *pname, int size, const char *pdata );		           // Save a binary data block
-	void			WriteString( const char *pname, const char *pstring );			               // Save a null-terminated string
-	void			WriteString( const char *pname, const string_t *stringId, int count = 1 );	   // Save a null-terminated string (engine string)
-	void			WriteVector( const char *pname, const Vector &value );				           // Save a vector
-	void			WriteVector( const char *pname, const Vector *value, int count = 1 );	       // Save a vector array
-	void			WriteQuaternion( const char *pname, const Quaternion &value );				   // Save a Quaternion
-	void			WriteQuaternion( const char *pname, const Quaternion *value, int count = 1 );  // Save a Quaternion array
+	void			WriteShort( const char *pname, const short *value, int count = 1 ) override;
+	void			WriteInt( const char *pname, const int *value, int count = 1 ) override;		           // Save an int
+	void			WriteBool( const char *pname, const bool *value, int count = 1 ) override;		       // Save a bool
+	void			WriteFloat( const char *pname, const float *value, int count = 1 ) override;	           // Save a float
+	void			WriteData( const char *pname, int size, const char *pdata ) override;		           // Save a binary data block
+	void			WriteString( const char *pname, const char *pstring ) override;			               // Save a null-terminated string
+	void			WriteString( const char *pname, const string_t *stringId, int count = 1 ) override;	   // Save a null-terminated string (engine string)
+	void			WriteVector( const char *pname, const Vector &value ) override;				           // Save a vector
+	void			WriteVector( const char *pname, const Vector *value, int count = 1 ) override;	       // Save a vector array
+	void			WriteQuaternion( const char *pname, const Quaternion &value ) override;				   // Save a Quaternion
+	void			WriteQuaternion( const char *pname, const Quaternion *value, int count = 1 ) override;  // Save a Quaternion array
 	void			WriteVMatrix( const char *pname, const VMatrix *value, int count = 1 );
 	//---------------------------------
 	// Game types
 	//
 	
-	void			WriteTime( const char *pname, const float *value, int count = 1 );	           // Save a float (timevalue)
-	void			WriteTick( const char *pname, const int *value, int count = 1 );	           // Save a int (timevalue)
-	void			WritePositionVector( const char *pname, const Vector &value );		           // Offset for landmark if necessary
-	void			WritePositionVector( const char *pname, const Vector *value, int count = 1 );  // array of pos vectors
-	void			WriteFunction( datamap_t *pMap, const char *pname, inputfunc_t **value, int count = 1 ); // Save a function pointer
+	void			WriteTime( const char *pname, const float *value, int count = 1 ) override;	           // Save a float (timevalue)
+	void			WriteTick( const char *pname, const int *value, int count = 1 ) override;	           // Save a int (timevalue)
+	void			WritePositionVector( const char *pname, const Vector &value ) override;		           // Offset for landmark if necessary
+	void			WritePositionVector( const char *pname, const Vector *value, int count = 1 ) override;  // array of pos vectors
+	void			WriteFunction( datamap_t *pMap, const char *pname, inputfunc_t **value, int count = 1 ) override; // Save a function pointer
 
-	void			WriteEntityPtr( const char *pname, CBaseEntity **ppEntity, int count = 1 );
-	void			WriteEdictPtr( const char *pname, edict_t **ppEdict, int count = 1 );
-	void			WriteEHandle( const char *pname, const EHANDLE *pEHandle, int count = 1 );
+	void			WriteEntityPtr( const char *pname, CBaseEntity **ppEntity, int count = 1 ) override;
+	void			WriteEdictPtr( const char *pname, edict_t **ppEdict, int count = 1 ) override;
+	void			WriteEHandle( const char *pname, const EHANDLE *pEHandle, int count = 1 ) override;
 
-	virtual void	WriteTime( const float *value, int count = 1 );	// Save a float (timevalue)
-	virtual void	WriteTick( const int *value, int count = 1 );	// Save a int (timevalue)
-	virtual void	WritePositionVector( const Vector &value );		// Offset for landmark if necessary
-	virtual void	WritePositionVector( const Vector *value, int count = 1 );	// array of pos vectors
+	void	WriteTime( const float *value, int count = 1 ) override;	// Save a float (timevalue)
+	void	WriteTick( const int *value, int count = 1 ) override;	// Save a int (timevalue)
+	void	WritePositionVector( const Vector &value ) override;		// Offset for landmark if necessary
+	void	WritePositionVector( const Vector *value, int count = 1 ) override;	// array of pos vectors
 
-	virtual void	WriteEntityPtr( CBaseEntity **ppEntity, int count = 1 );
-	virtual void	WriteEdictPtr( edict_t **ppEdict, int count = 1 );
-	virtual void	WriteEHandle( const EHANDLE *pEHandle, int count = 1 );
+	void	WriteEntityPtr( CBaseEntity **ppEntity, int count = 1 ) override;
+	void	WriteEdictPtr( edict_t **ppEdict, int count = 1 ) override;
+	void	WriteEHandle( const EHANDLE *pEHandle, int count = 1 ) override;
 	void			WriteVMatrixWorldspace( const char *pname, const VMatrix *value, int count = 1 );	       // Save a vmatrix array
 	void			WriteVMatrixWorldspace( const VMatrix *value, int count = 1 );	       // Save a vmatrix array
 	void			WriteMatrix3x4Worldspace( const matrix3x4_t *value, int count );
@@ -135,7 +135,7 @@ public:
 	int				EntityIndex( const CBaseEntity *pEntity );
 	int				EntityFlagsSet( int entityIndex, int flags );
 
-	CGameSaveRestoreInfo *GetGameSaveRestoreInfo()	{ return m_pGameInfo; }
+	CGameSaveRestoreInfo *GetGameSaveRestoreInfo() override	{ return m_pGameInfo; }
 
 private:
 
@@ -192,78 +192,78 @@ class CRestore : public IRestore
 public:
 	CRestore( CSaveRestoreData *pdata );
 	
-	int				GetReadPos() const;
-	void			SetReadPos( int pos );
+	int				GetReadPos() const override;
+	void			SetReadPos( int pos ) override;
 
 	//---------------------------------
 	// Datamap based reading
 	//
 	
-	int				ReadAll( void *pLeafObject, datamap_t *pLeafMap )	{ return DoReadAll( pLeafObject, pLeafMap, pLeafMap ); }
+	int				ReadAll( void *pLeafObject, datamap_t *pLeafMap ) override	{ return DoReadAll( pLeafObject, pLeafMap, pLeafMap ); }
 	
-	int				ReadFields( const char *pname, void *pBaseData, datamap_t *pMap, typedescription_t *pFields, int fieldCount );
-	void 			EmptyFields( void *pBaseData, typedescription_t *pFields, int fieldCount );
+	int				ReadFields( const char *pname, void *pBaseData, datamap_t *pMap, typedescription_t *pFields, int fieldCount ) override;
+	void 			EmptyFields( void *pBaseData, typedescription_t *pFields, int fieldCount ) override;
 
 	//---------------------------------
 	// Block support
 	//
 	
-	virtual void	StartBlock( SaveRestoreRecordHeader_t *pHeader );
-	virtual void	StartBlock( char szBlockName[SIZE_BLOCK_NAME_BUF] );
-	virtual void	StartBlock();
-	virtual void	EndBlock();
+	void	StartBlock( SaveRestoreRecordHeader_t *pHeader ) override;
+	void	StartBlock( char szBlockName[SIZE_BLOCK_NAME_BUF] ) override;
+	void	StartBlock() override;
+	void	EndBlock() override;
 	
 	//---------------------------------
 	// Field header cracking
 	//
 	
-	void			ReadHeader( SaveRestoreRecordHeader_t *pheader );
-	int				SkipHeader()	{ SaveRestoreRecordHeader_t header; ReadHeader( &header ); return header.size; }
-	const char *	StringFromHeaderSymbol( int symbol );
+	void			ReadHeader( SaveRestoreRecordHeader_t *pheader ) override;
+	int				SkipHeader() override	{ SaveRestoreRecordHeader_t header; ReadHeader( &header ); return header.size; }
+	const char *	StringFromHeaderSymbol( int symbol ) override;
 
 	//---------------------------------
 	// Primitive types
 	//
 	
-	short			ReadShort( void );
-	int				ReadShort( short *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadInt( int *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadInt( void );
-	int 			ReadBool( bool *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadFloat( float *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadData( char *pData, int size, int nBytesAvailable );
-	void			ReadString( char *pDest, int nSizeDest, int nBytesAvailable );			// A null-terminated string
-	int				ReadString( string_t *pString, int count = 1, int nBytesAvailable = 0);
-	int				ReadVector( Vector *pValue );
-	int				ReadVector( Vector *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadQuaternion( Quaternion *pValue );
-	int				ReadQuaternion( Quaternion *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadVMatrix( VMatrix *pValue, int count = 1, int nBytesAvailable = 0);
+	short			ReadShort( void ) override;
+	int				ReadShort( short *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadInt( int *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadInt( void ) override;
+	int 			ReadBool( bool *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadFloat( float *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadData( char *pData, int size, int nBytesAvailable ) override;
+	void			ReadString( char *pDest, int nSizeDest, int nBytesAvailable ) override;			// A null-terminated string
+	int				ReadString( string_t *pString, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadVector( Vector *pValue ) override;
+	int				ReadVector( Vector *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadQuaternion( Quaternion *pValue ) override;
+	int				ReadQuaternion( Quaternion *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadVMatrix( VMatrix *pValue, int count = 1, int nBytesAvailable = 0) override;
 	
 	//---------------------------------
 	// Game types
 	//
 	
-	int				ReadTime( float *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadTick( int *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadPositionVector( Vector *pValue );
-	int				ReadPositionVector( Vector *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadFunction( datamap_t *pMap, inputfunc_t **pValue, int count = 1, int nBytesAvailable = 0);
+	int				ReadTime( float *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadTick( int *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadPositionVector( Vector *pValue ) override;
+	int				ReadPositionVector( Vector *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadFunction( datamap_t *pMap, inputfunc_t **pValue, int count = 1, int nBytesAvailable = 0) override;
 	
-	int 			ReadEntityPtr( CBaseEntity **ppEntity, int count = 1, int nBytesAvailable = 0 );
-	int				ReadEdictPtr( edict_t **ppEdict, int count = 1, int nBytesAvailable = 0 );
-	int				ReadEHandle( EHANDLE *pEHandle, int count = 1, int nBytesAvailable = 0 );
-	int				ReadVMatrixWorldspace( VMatrix *pValue, int count = 1, int nBytesAvailable = 0);
-	int				ReadMatrix3x4Worldspace( matrix3x4_t *pValue, int nElems = 1, int nBytesAvailable = 0 );
+	int 			ReadEntityPtr( CBaseEntity **ppEntity, int count = 1, int nBytesAvailable = 0 ) override;
+	int				ReadEdictPtr( edict_t **ppEdict, int count = 1, int nBytesAvailable = 0 ) override;
+	int				ReadEHandle( EHANDLE *pEHandle, int count = 1, int nBytesAvailable = 0 ) override;
+	int				ReadVMatrixWorldspace( VMatrix *pValue, int count = 1, int nBytesAvailable = 0) override;
+	int				ReadMatrix3x4Worldspace( matrix3x4_t *pValue, int nElems = 1, int nBytesAvailable = 0 ) override;
 	int				ReadInterval( interval_t *interval, int count = 1, int nBytesAvailable = 0 );
 	
 	//---------------------------------
 	
 	void			SetGlobalMode( int global ) { m_global = global; }
 	void			PrecacheMode( bool mode ) { m_precache = mode; }
-	bool			GetPrecacheMode( void ) { return m_precache; }
+	bool			GetPrecacheMode( void ) override { return m_precache; }
 
-	CGameSaveRestoreInfo *GetGameSaveRestoreInfo()	{ return m_pGameInfo; }
+	CGameSaveRestoreInfo *GetGameSaveRestoreInfo() override	{ return m_pGameInfo; }
 
 private:
 	//---------------------------------

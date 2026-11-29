@@ -30,54 +30,54 @@ public:
 	C_TFWeaponBuilder();
 	~C_TFWeaponBuilder();
 
-	virtual void Redraw();
+	void Redraw() override;
 
-	virtual void SecondaryAttack();
+	void SecondaryAttack() override;
 
 	virtual bool	IsPlacingObject( void );
 
 	virtual const char *GetCurrentSelectionObjectName( void );
 
-	virtual const char *GetViewModel( int iViewModel ) const;
-	virtual const char *GetWorldModel( void ) const;
+	const char *GetViewModel( int iViewModel ) const override;
+	const char *GetWorldModel( void ) const override;
 
-	virtual bool Deploy( void );
-	virtual void	PostDataUpdate( DataUpdateType_t type );
+	bool Deploy( void ) override;
+	void	PostDataUpdate( DataUpdateType_t type ) override;
 
 	C_BaseObject	*GetPlacementModel( void ) { return m_hObjectBeingBuilt.Get(); }
 
-	virtual void UpdateAttachmentModels( void );
+	void UpdateAttachmentModels( void ) override;
 
-	virtual int GetSlot( void ) const;
-	virtual int GetPosition( void ) const;
+	int GetSlot( void ) const override;
+	int GetPosition( void ) const override;
 
 	void SetupObjectSelectionSprite( void );
 
-	virtual CHudTexture const *GetSpriteActive( void ) const;
-	virtual CHudTexture const *GetSpriteInactive( void ) const;
+	CHudTexture const *GetSpriteActive( void ) const override;
+	CHudTexture const *GetSpriteInactive( void ) const override;
 
-	virtual const char *GetPrintName( void ) const;
+	const char *GetPrintName( void ) const override;
 
-	virtual int	GetSubType( void );
+	int	GetSubType( void ) override;
 
-	virtual bool CanBeSelected( void );
-	virtual bool VisibleInWeaponSelection( void );
+	bool CanBeSelected( void ) override;
+	bool VisibleInWeaponSelection( void ) override;
 
-	virtual bool HasAmmo( void );
+	bool HasAmmo( void ) override;
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_BUILDER; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_BUILDER; }
 
 	int GetType( void ) { return m_iObjectType; }
 	bool CanBuildObjectType( int iObjectType );
 
-	virtual Activity GetDrawActivity( void );
+	Activity GetDrawActivity( void ) override;
 
-	virtual CStudioHdr *OnNewModel( void );
+	CStudioHdr *OnNewModel( void ) override;
 
-	virtual float		InternalGetEffectBarRechargeTime( void ) { return 15.0; }
-	virtual int			GetEffectBarAmmo( void ) { return TF_AMMO_GRENADES2; }
-	float				GetProgress( void ) { return GetEffectBarProgress(); }
-	const char*			GetEffectLabelText( void ) { return "#TF_Sapper"; }
+	float		InternalGetEffectBarRechargeTime( void ) override { return 15.0; }
+	int			GetEffectBarAmmo( void ) override { return TF_AMMO_GRENADES2; }
+	float				GetProgress( void ) override { return GetEffectBarProgress(); }
+	const char*			GetEffectLabelText( void ) override { return "#TF_Sapper"; }
 	virtual bool		EffectMeterShouldFlash( void );
 
 public:
@@ -116,12 +116,12 @@ public:
 	//DECLARE_PREDICTABLE();
 
 	// ITFChargeUpWeapon
-	virtual bool CanCharge( void )				{ return GetChargeMaxTime() > 0; }
-	virtual float GetChargeBeginTime( void )	{ return m_flChargeBeginTime; }
-	virtual float GetChargeMaxTime( void )		{ float flChargeTime = 0; CALL_ATTRIB_HOOK_FLOAT( flChargeTime, sapper_deploy_time ); return flChargeTime; };
+	bool CanCharge( void ) override				{ return GetChargeMaxTime() > 0; }
+	float GetChargeBeginTime( void ) override	{ return m_flChargeBeginTime; }
+	float GetChargeMaxTime( void ) override		{ float flChargeTime = 0; CALL_ATTRIB_HOOK_FLOAT( flChargeTime, sapper_deploy_time ); return flChargeTime; };
 
-	virtual const char *GetViewModel( int iViewModel ) const;
-	virtual const char *GetWorldModel( void ) const;
+	const char *GetViewModel( int iViewModel ) const override;
+	const char *GetWorldModel( void ) const override;
 
 	bool IsWheatleyTalking( void ) { return gpGlobals->curtime <= m_flWheatleyTalkingUntil; }
 

@@ -50,9 +50,9 @@ public:
 
 	CTFWeaponBaseGun();
 
-	virtual void PrimaryAttack();
-	virtual void SecondaryAttack( void );
-	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo );
+	void PrimaryAttack() override;
+	void SecondaryAttack( void ) override;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
 	float GetCorrectedNextAttackTime( float flAttackTime, float flFireDelay ) const;
 
@@ -79,7 +79,7 @@ public:
 	virtual CBaseEntity *FireFlameRocket( CTFPlayer *pPlayer );
 	virtual CBaseEntity *FireEnergyBall( CTFPlayer *pPlayer, bool bRing=false );
 
-	virtual bool HasLastShotCritical( void );
+	bool HasLastShotCritical( void ) override;
 
 	virtual float GetWeaponSpread( void );
 	virtual void  GetCustomProjectileModel( CAttribute_String *attrCustomProjModel );
@@ -99,9 +99,9 @@ public:
 	void ZoomOutIn( void );
 
 	virtual void PlayWeaponShootSound( void );
-	virtual bool HasPrimaryAmmo( void );
-	virtual bool CanDeploy( void );
-	virtual bool CanBeSelected( void );
+	bool HasPrimaryAmmo( void ) override;
+	bool CanDeploy( void ) override;
+	bool CanBeSelected( void ) override;
 
 	virtual bool ShouldRemoveDisguiseOnPrimaryAttack() const;
 

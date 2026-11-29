@@ -27,38 +27,38 @@ public:
 	CRagdollProp( void );
 	~CRagdollProp( void );
 
-	virtual void UpdateOnRemove( void );
+	void UpdateOnRemove( void ) override;
 
-	void DrawDebugGeometryOverlays();
+	void DrawDebugGeometryOverlays() override;
 
-	void Spawn( void );
-	void Precache( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
 
 	// Disable auto fading under dx7 or when level fades are specified
 	void DisableAutoFade();
 
-	int ObjectCaps();
+	int ObjectCaps() override;
 
 	DECLARE_SERVERCLASS();
 	// Don't treat as a live target
-	virtual bool IsAlive( void ) { return false; }
+	bool IsAlive( void ) override { return false; }
 	
-	virtual void TraceAttack( const CTakeDamageInfo &info, const Vector &dir, trace_t *ptr, CDmgAccumulator *pAccumulator );
-	virtual bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
-	virtual void Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity );
-	virtual void SetupBones( matrix3x4_t *pBoneToWorld, int boneMask );
-	virtual void VPhysicsUpdate( IPhysicsObject *pPhysics );
-	virtual int VPhysicsGetObjectList( IPhysicsObject **pList, int listMax );
+	void TraceAttack( const CTakeDamageInfo &info, const Vector &dir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
+	void Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity ) override;
+	void SetupBones( matrix3x4_t *pBoneToWorld, int boneMask ) override;
+	void VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
+	int VPhysicsGetObjectList( IPhysicsObject **pList, int listMax ) override;
 
-	virtual int DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void) override;
 
 	// Response system stuff
-	virtual IResponseSystem *GetResponseSystem();
-	virtual void ModifyOrAppendCriteria( AI_CriteriaSet& set );
+	IResponseSystem *GetResponseSystem() override;
+	void ModifyOrAppendCriteria( AI_CriteriaSet& set ) override;
 	void SetSourceClassName( const char *pClassname );
 
 	// Physics attacker
-	virtual CBasePlayer *HasPhysicsAttacker( float dt );
+	CBasePlayer *HasPhysicsAttacker( float dt ) override;
 
 	// locals
 	void InitRagdollAnimation( void );
@@ -69,19 +69,19 @@ public:
 	void ClearFlagsThink( void );
 	inline ragdoll_t *GetRagdoll( void ) { return &m_ragdoll; }
 
-	virtual bool	IsRagdoll() { return true; }
+	bool	IsRagdoll() override { return true; }
 
 	// Damage passing
 	virtual void	SetDamageEntity( CBaseEntity *pEntity );
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
-	virtual void OnSave( IEntitySaveUtils *pUtils );
-	virtual void OnRestore();
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
+	void OnSave( IEntitySaveUtils *pUtils ) override;
+	void OnRestore() override;
 
 	// Purpose: CDefaultPlayerPickupVPhysics
-	virtual void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
- 	virtual void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason );
-	virtual void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t Reason );
-	virtual AngularImpulse	PhysGunLaunchAngularImpulse();
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
+ 	void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) override;
+	void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t Reason ) override;
+	AngularImpulse	PhysGunLaunchAngularImpulse() override;
 	bool HasPhysgunInteraction( const char *pszKeyName, const char *pszValue );
 	void HandleFirstCollisionInteractions( int index, gamevcollisionevent_t *pEvent );
 

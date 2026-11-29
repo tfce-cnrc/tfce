@@ -26,10 +26,10 @@ public:
 	CExplanationManager();
 	virtual ~CExplanationManager();
 
-	virtual void SetParent( Panel *newParent ) OVERRIDE;
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	virtual void OnChildAdded( VPANEL child ) OVERRIDE;
-	virtual void OnTick() OVERRIDE;
+	void SetParent( Panel *newParent ) OVERRIDE;
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void OnChildAdded( VPANEL child ) OVERRIDE;
+	void OnTick() OVERRIDE;
 
 	CExplanationPopup* ShowExplanation( const char* pszExplanationName );
 

@@ -18,8 +18,8 @@ class CEntitySoldierStatue : public CBaseAnimating, public ISoldierStatueAutoLis
 	DECLARE_CLASS( CEntitySoldierStatue, CBaseAnimating );
 
 public:
-	virtual void	Spawn( void ) OVERRIDE;
-	virtual void	Precache( void ) OVERRIDE;
+	void	Spawn( void ) OVERRIDE;
+	void	Precache( void ) OVERRIDE;
 
 private:
 	void			StatueThink();

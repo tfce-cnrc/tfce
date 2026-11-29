@@ -1163,8 +1163,8 @@ void C_BaseObject::StopAnimGeneratedSounds( void )
 class CObjectPowerProxy : public CResultProxy
 {
 public:
-	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	void OnBind( void *pC_BaseEntity );
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
 
 private:
 	CFloatInput	m_Factor;
@@ -1230,7 +1230,7 @@ CBasicControlPanel::CBasicControlPanel( vgui::Panel *parent, const char *panelNa
 class CBuildingInvisProxy : public CBaseInvisMaterialProxy
 {
 public:
-	virtual void OnBind( C_BaseEntity *pBaseEntity ) OVERRIDE;
+	void OnBind( C_BaseEntity *pBaseEntity ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------

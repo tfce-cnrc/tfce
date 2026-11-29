@@ -28,10 +28,10 @@ public:
 
 	CEnvParticleScript();
 
-	virtual void Precache();
-	virtual void Spawn();
-	virtual void Activate();
-	virtual int  UpdateTransmitState();
+	void Precache() override;
+	void Spawn() override;
+	void Activate() override;
+	int  UpdateTransmitState() override;
 
 	void InputSetSequence( inputdata_t &inputdata );
 

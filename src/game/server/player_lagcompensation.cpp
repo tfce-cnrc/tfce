@@ -188,24 +188,24 @@ public:
 	}
 
 	// IServerSystem stuff
-	virtual void Shutdown()
+	void Shutdown() override
 	{
 		ClearHistory();
 	}
 
-	virtual void LevelShutdownPostEntity()
+	void LevelShutdownPostEntity() override
 	{
 		ClearHistory();
 	}
 
 	// called after entities think
-	virtual void FrameUpdatePostEntityThink();
+	void FrameUpdatePostEntityThink() override;
 
 	// ILagCompensationManager stuff
 
 	// Called during player movement to set up/restore after lag compensation
-	void			StartLagCompensation( CBasePlayer *player, CUserCmd *cmd );
-	void			FinishLagCompensation( CBasePlayer *player );
+	void			StartLagCompensation( CBasePlayer *player, CUserCmd *cmd ) override;
+	void			FinishLagCompensation( CBasePlayer *player ) override;
 
 	bool			IsCurrentlyDoingLagCompensation() const OVERRIDE { return m_isCurrentlyDoingCompensation; }
 

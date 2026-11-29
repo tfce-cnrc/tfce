@@ -17,12 +17,12 @@ public:
 
 	DECLARE_CLASS( CBaseButton, CBaseToggle );
 
-	void Spawn( void );
-	virtual void Precache( void );
-	bool CreateVPhysics();
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	bool CreateVPhysics() override;
 	void RotSpawn( void );
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	int DrawDebugTextOverlays();
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	int DrawDebugTextOverlays() override;
 
 protected:
 
@@ -48,7 +48,7 @@ protected:
 	void InputPressIn( inputdata_t &inputdata );
 	void InputPressOut( inputdata_t &inputdata );
 
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
 	
 	enum BUTTON_CODE { BUTTON_NOTHING, BUTTON_ACTIVATE, BUTTON_RETURN, BUTTON_PRESS };
 
@@ -57,7 +57,7 @@ protected:
 	
 	DECLARE_DATADESC();
 
-	virtual int	ObjectCaps(void);
+	int	ObjectCaps(void) override;
 
 	Vector m_vecMoveDir;
 
@@ -96,8 +96,8 @@ class CRotButton : public CBaseButton
 public:
 	DECLARE_CLASS( CRotButton, CBaseButton );
 
-	void Spawn( void );
-	bool CreateVPhysics( void );
+	void Spawn( void ) override;
+	bool CreateVPhysics( void ) override;
 
 };
 
@@ -107,10 +107,10 @@ class CMomentaryRotButton : public CRotButton
 	DECLARE_CLASS( CMomentaryRotButton, CRotButton );
 
 public:
-	void	Spawn ( void );
-	bool	CreateVPhysics( void );
-	virtual int	ObjectCaps( void );
-	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void	Spawn ( void ) override;
+	bool	CreateVPhysics( void ) override;
+	int	ObjectCaps( void ) override;
+	void	Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 	void	UseMoveDone( void );
 	void	ReturnMoveDone( void );
 	void	OutputMovementComplete(void);
@@ -120,7 +120,7 @@ public:
 	void	PlaySound( void );
 	void	UpdateTarget( float value, CBaseEntity *pActivator );
 
-	int		DrawDebugTextOverlays(void);
+	int		DrawDebugTextOverlays(void) override;
 
 	static CMomentaryRotButton *Instance( edict_t *pent ) { return (CMomentaryRotButton *)GetContainingEntity(pent); }
 
@@ -128,8 +128,8 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual void Lock();
-	virtual void Unlock();
+	void Lock() override;
+	void Unlock() override;
 
 	// Input handlers
 	void InputSetPosition( inputdata_t &inputdata );

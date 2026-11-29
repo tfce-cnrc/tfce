@@ -152,17 +152,17 @@ public:
 
 	CAmbientGeneric();
 
-	bool KeyValue( const char *szKeyName, const char *szValue );
-	void Spawn( void );
-	void Precache( void );
-	void Activate( void );
+	bool KeyValue( const char *szKeyName, const char *szValue ) override;
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void Activate( void ) override;
 	void RampThink( void );
 	void InitModulationParms(void);
 	void ComputeMaxAudibleDistance( );
 
 	// Rules about which entities need to transmit along with me
-	virtual void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
-	virtual void UpdateOnRemove( void );
+	void SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
+	void UpdateOnRemove( void ) override;
 
 	void ToggleSound();
 	void SendSound( SoundFlags_t flags );

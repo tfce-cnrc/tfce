@@ -27,11 +27,11 @@ public:
 
 	CTriggerCatapult( void );
 
-	virtual void	Spawn( void );
-	virtual void	StartTouch( CBaseEntity *pOther );
-	virtual void	EndTouch( CBaseEntity *pOther );
-	virtual int		DrawDebugTextOverlays(void);
-	virtual void	DrawDebugGeometryOverlays( void );
+	void	Spawn( void ) override;
+	void	StartTouch( CBaseEntity *pOther ) override;
+	void	EndTouch( CBaseEntity *pOther ) override;
+	int		DrawDebugTextOverlays(void) override;
+	void	DrawDebugGeometryOverlays( void ) override;
 
 	void			LaunchThink( void );
 

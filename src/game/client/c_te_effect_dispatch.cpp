@@ -45,7 +45,7 @@ public:
 					C_TEEffectDispatch( void );
 	virtual			~C_TEEffectDispatch( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	CEffectData m_EffectData;

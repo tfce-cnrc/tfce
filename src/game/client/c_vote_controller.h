@@ -23,13 +23,13 @@ public:
 	C_VoteController();
 	virtual ~C_VoteController();
 
-	virtual void	Spawn( void );
-	virtual void	ClientThink( void );
+	void	Spawn( void ) override;
+	void	ClientThink( void ) override;
 
 	static void		RecvProxy_VoteType( const CRecvProxyData *pData, void *pStruct, void *pOut );
 	static void		RecvProxy_VoteOption( const CRecvProxyData *pData, void *pStruct, void *pOut );
 
-	void			FireGameEvent( IGameEvent *event );
+	void			FireGameEvent( IGameEvent *event ) override;
 protected:
 	void			ResetData();
 

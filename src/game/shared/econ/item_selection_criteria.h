@@ -144,10 +144,10 @@ private:
 		}
 
 		// ICondition interface.
-		virtual bool BItemDefinitionPassesCriteria( const CEconItemDefinition *pItemDef ) const OVERRIDE;
+		bool BItemDefinitionPassesCriteria( const CEconItemDefinition *pItemDef ) const OVERRIDE;
 
 		// Serializes the condition to the message
-		virtual bool BSerializeToMsg( CSOItemCriteriaCondition & msg ) const;
+		bool BSerializeToMsg( CSOItemCriteriaCondition & msg ) const override;
 
 		// Validation
 #ifdef DBGFLAG_VALIDATE
@@ -155,9 +155,9 @@ private:
 #endif
 
 		EItemCriteriaOperator	GetEOp( void ) const OVERRIDE { return m_EOp; }
-		virtual	const char		*GetField( void ) const OVERRIDE  { return m_sField.Get(); }
-		virtual	const char		*GetValue( void ) const OVERRIDE  { Assert(0); return NULL; }
-		virtual bool			BRequired( void ) const OVERRIDE { return m_bRequired; }
+		const char		*GetField( void ) const OVERRIDE  { return m_sField.Get(); }
+		const char		*GetValue( void ) const OVERRIDE  { Assert(0); return NULL; }
+		bool			BRequired( void ) const OVERRIDE { return m_bRequired; }
 
 	private:
 		// Returns if the given KeyValues block passes this condition 
@@ -192,7 +192,7 @@ private:
 
 		virtual ~CStringCondition( ) { }
 
-		virtual	const char		*GetValue( void ) const OVERRIDE { return m_sValue.Get(); }
+		const char		*GetValue( void ) const OVERRIDE { return m_sValue.Get(); }
 
 		// Validation
 #ifdef DBGFLAG_VALIDATE
@@ -200,8 +200,8 @@ private:
 #endif
 
 	protected:
-		virtual bool BInternalEvaluate( KeyValues *pKVItem ) const;
-		virtual bool BSerializeToMsg( CSOItemCriteriaCondition & msg ) const;
+		bool BInternalEvaluate( KeyValues *pKVItem ) const override;
+		bool BSerializeToMsg( CSOItemCriteriaCondition & msg ) const override;
 
 		// The value to check against
 		CUtlString		m_sValue;
@@ -223,8 +223,8 @@ private:
 		virtual ~CFloatCondition( ) { }
 
 	protected:
-		virtual bool BInternalEvaluate( KeyValues *pKVItem ) const;
-		virtual bool BSerializeToMsg( CSOItemCriteriaCondition & msg ) const;
+		bool BInternalEvaluate( KeyValues *pKVItem ) const override;
+		bool BSerializeToMsg( CSOItemCriteriaCondition & msg ) const override;
 
 		// The value to check against
 		float				m_flValue;
@@ -251,9 +251,9 @@ private:
 #endif
 
 	protected:
-		virtual bool BInternalEvaluate( KeyValues *pKVItem ) const;
+		bool BInternalEvaluate( KeyValues *pKVItem ) const override;
 
-		virtual bool BSerializeToMsg( CSOItemCriteriaCondition & msg ) const;
+		bool BSerializeToMsg( CSOItemCriteriaCondition & msg ) const override;
 
 		// The subkey to look for
 		CUtlString			m_sValue;

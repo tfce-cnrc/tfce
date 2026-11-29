@@ -131,8 +131,8 @@ public:
 	virtual float GetRangeSquaredTo( const Vector &pos ) const;
 
 	// event propagation
-	virtual INextBotEventResponder *FirstContainedResponder( void ) const;
-	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const;
+	INextBotEventResponder *FirstContainedResponder( void ) const override;
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override;
 
 	virtual bool IsDebugging( unsigned int type ) const;		// return true if this bot is debugging any of the given types
 	virtual const char *GetDebugIdentifier( void ) const;		// return the name of this bot for debugging purposes

@@ -42,12 +42,12 @@ class CFuncTankTrain : public CFuncTrackTrain
 public:
 	DECLARE_CLASS( CFuncTankTrain, CFuncTrackTrain );
 
-	void Spawn( void );
+	void Spawn( void ) override;
 
 	// Filter out damage messages that don't contain blast damage (impervious to other forms of attack)
-	int	OnTakeDamage( const CTakeDamageInfo &info );
-	void Event_Killed( const CTakeDamageInfo &info );
-	void Blocked( CBaseEntity *pOther )
+	int	OnTakeDamage( const CTakeDamageInfo &info ) override;
+	void Event_Killed( const CTakeDamageInfo &info ) override;
+	void Blocked( CBaseEntity *pOther ) override
 	{
 		// FIxme, set speed to zero?
 	}
@@ -108,8 +108,8 @@ class CTankTargetChange : public CPointEntity
 public:
 	DECLARE_CLASS( CTankTargetChange, CPointEntity );
 
-	void Precache( void );
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
+	void Precache( void ) override;
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
 	DECLARE_DATADESC();
 
@@ -158,10 +158,10 @@ public:
 
 	virtual ~CTankTrainAI( void );
 
-	void Precache( void );
-	void Spawn( void );
-	void Activate( void );
-	void Think( void );
+	void Precache( void ) override;
+	void Spawn( void ) override;
+	void Activate( void ) override;
+	void Think( void ) override;
 
 	int		SoundEnginePitch( void );
 	void	SoundEngineStart( void );

@@ -36,7 +36,7 @@ public:
 public:
 
 	//For attachments
-	void			GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles );
+	void			GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles ) override;
 
 	// Enable/disable emission.
 	void			SetEmit(bool bEmit);
@@ -47,19 +47,19 @@ public:
 
 // C_BaseEntity.
 public:
-	virtual	void	OnDataChanged(DataUpdateType_t updateType);
+	void	OnDataChanged(DataUpdateType_t updateType) override;
 
-	virtual void	CleanupToolRecordingState( KeyValues *msg );
+	void	CleanupToolRecordingState( KeyValues *msg ) override;
 
 // IPrototypeAppEffect.
 public:
-	virtual void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs);
+	void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs) override;
 
 // IParticleEffect.
 public:
-	virtual void	Update(float fTimeDelta);
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void	Update(float fTimeDelta) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 
 public:
@@ -116,7 +116,7 @@ public:
 public:
 
 	//For attachments
-	void			GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles );
+	void			GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles ) override;
 
 	// Enable/disable emission.
 	void			SetEmit(bool bEmit);
@@ -127,17 +127,17 @@ public:
 
 // C_BaseEntity.
 public:
-	virtual	void	OnDataChanged(DataUpdateType_t updateType);
+	void	OnDataChanged(DataUpdateType_t updateType) override;
 
 // IPrototypeAppEffect.
 public:
-	virtual void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs);
+	void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs) override;
 
 // IParticleEffect.
 public:
-	virtual void	Update(float fTimeDelta);
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void	Update(float fTimeDelta) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 
 public:
@@ -192,9 +192,9 @@ public:
 							SporeEffect( const char *pDebugName );
 	static SporeEffect*		Create( const char *pDebugName );
 
-	virtual void			UpdateVelocity( SimpleParticle *pParticle, float timeDelta );
-	virtual Vector			UpdateColor( const SimpleParticle *pParticle );
-	virtual float			UpdateAlpha( const SimpleParticle *pParticle );
+	void			UpdateVelocity( SimpleParticle *pParticle, float timeDelta ) override;
+	Vector			UpdateColor( const SimpleParticle *pParticle ) override;
+	float			UpdateAlpha( const SimpleParticle *pParticle ) override;
 
 private:
 	SporeEffect( const SporeEffect & );
@@ -217,17 +217,17 @@ public:
 
 // C_BaseEntity
 public:
-	virtual	void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 // IPrototypeAppEffect
 public:
-	virtual void	Start( CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs );
+	void	Start( CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs ) override;
 
 // IParticleEffect
 public:
-	virtual void	Update( float fTimeDelta );
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void	Update( float fTimeDelta ) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 
 public:
@@ -268,8 +268,8 @@ public:
 	C_FireTrail( void );
 	virtual ~C_FireTrail( void );
 
-	virtual void	Start( CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs );
-	virtual void	Update( float fTimeDelta );
+	void	Start( CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs ) override;
+	void	Update( float fTimeDelta ) override;
 
 private:
 
@@ -335,19 +335,19 @@ public:
 
 // C_BaseEntity.
 public:
-	virtual	void	OnDataChanged(DataUpdateType_t updateType);
+	void	OnDataChanged(DataUpdateType_t updateType) override;
 
-	virtual void	CleanupToolRecordingState( KeyValues *msg );
+	void	CleanupToolRecordingState( KeyValues *msg ) override;
 
 // IPrototypeAppEffect.
 public:
-	virtual void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs);
+	void	Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs) override;
 
 // IParticleEffect.
 public:
-	virtual void	Update(float fTimeDelta);
-	virtual void RenderParticles( CParticleRenderIterator *pIterator );
-	virtual void SimulateParticles( CParticleSimulateIterator *pIterator );
+	void	Update(float fTimeDelta) override;
+	void RenderParticles( CParticleRenderIterator *pIterator ) override;
+	void SimulateParticles( CParticleSimulateIterator *pIterator ) override;
 
 
 public:

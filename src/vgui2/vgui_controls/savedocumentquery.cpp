@@ -32,11 +32,11 @@ public:
 	~CSaveDocumentQuery();
 
 	// Inherited from vgui::Frame
-	virtual void		OnCommand( char const *cmd );
-	virtual void		ApplySchemeSettings( vgui::IScheme *pScheme );
+	void		OnCommand( char const *cmd ) override;
+	void		ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 
 	// Put the message box into a modal state
-	void				DoModal();
+	void				DoModal() override;
 
 private:
 	// Posts commands to the action signal target

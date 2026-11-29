@@ -341,7 +341,7 @@ public:
 class CDefaultDataCacheClient : public IDataCacheClient
 {
 public:
-	virtual bool HandleCacheNotification( const DataCacheNotification_t &notification  )
+	bool HandleCacheNotification( const DataCacheNotification_t &notification  ) override
 	{
 		switch ( notification.type )
 		{
@@ -355,7 +355,7 @@ public:
 		return false;
 	}
 
-	virtual bool GetItemName( DataCacheClientID_t clientId, const void *pItem, char *pDest, unsigned nMaxLen  )
+	bool GetItemName( DataCacheClientID_t clientId, const void *pItem, char *pDest, unsigned nMaxLen  ) override
 	{
 		return false;
 	}
@@ -508,7 +508,7 @@ public:
 		m_pCache->UnlockMutex();
 	}
 
-	bool HandleCacheNotification( const DataCacheNotification_t &notification )
+	bool HandleCacheNotification( const DataCacheNotification_t &notification ) override
 	{
 		switch ( notification.type )
 		{

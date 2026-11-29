@@ -78,7 +78,7 @@ struct subsoundscapeparams_t
 class C_SoundscapeSystem : public CBaseGameSystemPerFrame
 {
 public:
-	virtual char const *Name() { return "C_SoundScapeSystem"; }
+	char const *Name() override { return "C_SoundScapeSystem"; }
 
 	C_SoundscapeSystem()
 	{
@@ -96,7 +96,7 @@ public:
 	}
 
 	// IClientSystem hooks, not needed
-	virtual void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		Shutdown();
 		Init();
@@ -104,7 +104,7 @@ public:
 		TouchSoundFiles();
 	}
 
-	virtual void LevelInitPostEntity() 
+	void LevelInitPostEntity() override 
 	{
 		if ( !m_pSoundMixerVar )
 		{
@@ -117,31 +117,31 @@ public:
 	}
 
 	// The level is shutdown in two parts
-	virtual void LevelShutdownPreEntity() {}
+	void LevelShutdownPreEntity() override {}
 	// Entities are deleted / released here...
-	virtual void LevelShutdownPostEntity()
+	void LevelShutdownPostEntity() override
 	{
 		OnStopAllSounds();
 	}
 
-	virtual void OnSave() {}
-	virtual void OnRestore()
+	void OnSave() override {}
+	void OnRestore() override
 	{
 		m_nRestoreFrame = gpGlobals->framecount;
 	}
-	virtual void SafeRemoveIfDesired() {}
+	void SafeRemoveIfDesired() override {}
 
 	// Called before rendering
-	virtual void PreRender() { }
+	void PreRender() override { }
 
 	// Called after rendering
-	virtual void PostRender() { }
+	void PostRender() override { }
 
 	// IClientSystem hooks used
-	virtual bool Init();
-	virtual void Shutdown();
+	bool Init() override;
+	void Shutdown() override;
 	// Gets called each frame
-	virtual void Update( float frametime );
+	void Update( float frametime ) override;
 
 	void PrintDebugInfo()
 	{

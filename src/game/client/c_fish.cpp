@@ -32,10 +32,10 @@ public:
 	DECLARE_CLASS( C_Fish, C_BaseAnimating );
 	DECLARE_CLIENTCLASS();
 
-	virtual void Spawn( void );
-	virtual void ClientThink();
+	void Spawn( void ) override;
+	void ClientThink() override;
 
-	virtual void OnDataChanged( DataUpdateType_t type );
+	void OnDataChanged( DataUpdateType_t type ) override;
 
 private:
 	friend void RecvProxy_FishOriginX( const CRecvProxyData *pData, void *pStruct, void *pOut );

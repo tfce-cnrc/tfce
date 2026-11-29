@@ -19,8 +19,8 @@ class CLogicEventListener : public CLogicalEntity, public CGameEventListener
 	DECLARE_DATADESC();
 
 public:
-	virtual void Spawn( void );
-	virtual void FireGameEvent( IGameEvent *event );
+	void Spawn( void ) override;
+	void FireGameEvent( IGameEvent *event ) override;
 	
 	void	InputEnable( inputdata_t &inputdata );
 	void	InputDisable( inputdata_t &inputdata );
@@ -45,8 +45,8 @@ class CLogicEventListenerItemEquip : public CLogicEventListener
 	DECLARE_DATADESC();
 
 public:
-	virtual void Spawn( void );
-	virtual void FireGameEvent( IGameEvent *event );
+	void Spawn( void ) override;
+	void FireGameEvent( IGameEvent *event ) override;
 
 	void	InputEnable( inputdata_t &inputdata );
 	void	InputDisable( inputdata_t &inputdata );

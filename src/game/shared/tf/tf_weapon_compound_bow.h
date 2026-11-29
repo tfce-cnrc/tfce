@@ -39,55 +39,55 @@ public:
 	CTFCompoundBow();
 	~CTFCompoundBow() {}
 
-	virtual void	Precache( void );
+	void	Precache( void ) override;
 
-	virtual void	WeaponReset( void );
+	void	WeaponReset( void ) override;
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_COMPOUND_BOW; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_COMPOUND_BOW; }
 
-	virtual void	PrimaryAttack();
-	virtual void	LaunchGrenade( void );
+	void	PrimaryAttack() override;
+	void	LaunchGrenade( void ) override;
 
-	virtual bool	CalcIsAttackCriticalHelper();
+	bool	CalcIsAttackCriticalHelper() override;
 
-	virtual float	GetChargeMaxTime( void );
-	virtual float	GetCurrentCharge( void );
-	virtual float	GetProjectileDamage( void );
-	virtual float	GetProjectileSpeed( void );
-	virtual float	GetProjectileGravity( void );
+	float	GetChargeMaxTime( void ) override;
+	float	GetCurrentCharge( void ) override;
+	float	GetProjectileDamage( void ) override;
+	float	GetProjectileSpeed( void ) override;
+	float	GetProjectileGravity( void ) override;
 
-	virtual void	AddPipeBomb( CTFGrenadePipebombProjectile *pBomb );
-	virtual bool	DetonateRemotePipebombs( bool bFizzle );
-	virtual void	SecondaryAttack( void );
+	void	AddPipeBomb( CTFGrenadePipebombProjectile *pBomb ) override;
+	bool	DetonateRemotePipebombs( bool bFizzle ) override;
+	void	SecondaryAttack( void ) override;
 	virtual void	LowerBow( void );
 
-	virtual bool	Reload( void );
+	bool	Reload( void ) override;
 
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
-	virtual bool	SendWeaponAnim( int iActivity );
-	virtual void	ItemPostFrame( void );
+	bool	SendWeaponAnim( int iActivity ) override;
+	void	ItemPostFrame( void ) override;
 
-	virtual float	GetChargeForceReleaseTime( void ) { return 5.0f; }
-	virtual void	ForceLaunchGrenade( void );
-	virtual bool	ShouldDoMuzzleFlash( void ) { return false; }
+	float	GetChargeForceReleaseTime( void ) override { return 5.0f; }
+	void	ForceLaunchGrenade( void ) override;
+	bool	ShouldDoMuzzleFlash( void ) override { return false; }
 
-	virtual void	GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffset, Vector *vecSrc, QAngle *angForward, bool bHitTeammates = true, float flEndDist = 2000.f );
+	void	GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffset, Vector *vecSrc, QAngle *angForward, bool bHitTeammates = true, float flEndDist = 2000.f ) override;
 	void			ApplyRefireSpeedModifications( float &flBaseRef );
 
 	// The bow doesn't actually reload, it instead uses the AE_WPN_INCREMENTAMMO anim event in the fire to reload the clip.
-	virtual bool	CanReload( void ){ return false; }
+	bool	CanReload( void ) override{ return false; }
 
 #ifdef CLIENT_DLL
-	virtual void	OnDataChanged( DataUpdateType_t type );
-	virtual void	UpdateOnRemove( void );
+	void	OnDataChanged( DataUpdateType_t type ) override;
+	void	UpdateOnRemove( void ) override;
 #else
-	virtual float	GetInitialAfterburnDuration() const OVERRIDE;
+	float	GetInitialAfterburnDuration() const OVERRIDE;
 #endif
 
 	void			SetArrowAlight( bool bAlight );
 
-	bool			OwnerCanJump( void );
+	bool			OwnerCanJump( void ) override;
 
 private:
 #ifdef CLIENT_DLL

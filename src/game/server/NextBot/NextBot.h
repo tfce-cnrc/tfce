@@ -31,22 +31,22 @@ public:
 	NextBotCombatCharacter( void );
 	virtual ~NextBotCombatCharacter() { }
 
-	virtual void Spawn( void );
+	void Spawn( void ) override;
 
-	virtual Vector EyePosition( void );
+	Vector EyePosition( void ) override;
 
-	virtual INextBot *MyNextBotPointer( void ) { return this; }
-    virtual bool IsNextBot(void) const { return true; }
+	INextBot *MyNextBotPointer( void ) override { return this; }
+    bool IsNextBot(void) const override { return true; }
 
 	// Event hooks into NextBot system ---------------------------------------
-	virtual int OnTakeDamage_Alive( const CTakeDamageInfo &info );
-	virtual int OnTakeDamage_Dying( const CTakeDamageInfo &info );
-	virtual void Event_Killed( const CTakeDamageInfo &info );
-	virtual void HandleAnimEvent( animevent_t *event );
-	virtual void OnNavAreaChanged( CNavArea *enteredArea, CNavArea *leftArea );	// invoked (by UpdateLastKnownArea) when we enter a new nav area (or it is reset to NULL)
-	virtual void Touch( CBaseEntity *other );
-	virtual void SetModel( const char *szModelName );
-	virtual void Ignite( float flFlameLifetime, bool bNPCOnly = true, float flSize = 0.0f, bool bCalledByLevelDesigner = false );
+	int OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
+	int OnTakeDamage_Dying( const CTakeDamageInfo &info ) override;
+	void Event_Killed( const CTakeDamageInfo &info ) override;
+	void HandleAnimEvent( animevent_t *event ) override;
+	void OnNavAreaChanged( CNavArea *enteredArea, CNavArea *leftArea ) override;	// invoked (by UpdateLastKnownArea) when we enter a new nav area (or it is reset to NULL)
+	void Touch( CBaseEntity *other ) override;
+	void SetModel( const char *szModelName ) override;
+	void Ignite( float flFlameLifetime, bool bNPCOnly = true, float flSize = 0.0f, bool bCalledByLevelDesigner = false ) override;
 	virtual void Ignite( float flFlameLifetime, CBaseEntity *pAttacker );
 	//------------------------------------------------------------------------
 
@@ -54,9 +54,9 @@ public:
 	void UseEntity( CBaseEntity *entity, USE_TYPE useType = USE_TOGGLE );
 
 	// Implement this if you use MOVETYPE_CUSTOM
-	virtual void PerformCustomPhysics( Vector *pNewPosition, Vector *pNewVelocity, QAngle *pNewAngles, QAngle *pNewAngVelocity );
+	void PerformCustomPhysics( Vector *pNewPosition, Vector *pNewVelocity, QAngle *pNewAngles, QAngle *pNewAngVelocity ) override;
 
-	virtual bool BecomeRagdoll( const CTakeDamageInfo &info, const Vector &forceVector );
+	bool BecomeRagdoll( const CTakeDamageInfo &info, const Vector &forceVector ) override;
 	
 	// hook to INextBot update
 	void DoThink( void );
@@ -64,13 +64,13 @@ public:
 	// expose to public
 	int	GetLastHitGroup( void ) const;								// where on our body were we injured last
 
-	virtual bool IsAreaTraversable( const CNavArea *area ) const;							// return true if we can use the given area 
+	bool IsAreaTraversable( const CNavArea *area ) const override;							// return true if we can use the given area 
 
 	virtual CBaseCombatCharacter *GetLastAttacker( void ) const;	// return the character who last attacked me
 
 	// begin INextBot public interface ----------------------------------------------------------------
-	virtual NextBotCombatCharacter *GetEntity( void ) const			{ return const_cast< NextBotCombatCharacter * >( this ); }
-	virtual NextBotCombatCharacter *GetNextBotCombatCharacter( void ) const	{ return const_cast< NextBotCombatCharacter * >( this ); }
+	NextBotCombatCharacter *GetEntity( void ) const override			{ return const_cast< NextBotCombatCharacter * >( this ); }
+	NextBotCombatCharacter *GetNextBotCombatCharacter( void ) const override	{ return const_cast< NextBotCombatCharacter * >( this ); }
 
 private:
 	EHANDLE m_lastAttacker;

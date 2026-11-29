@@ -25,7 +25,7 @@ public:
 	CBorderVisualizerPanel( Panel *pParent, const char *pName, IBorder *pBorder );
 
 private:
-	virtual void Paint();
+	void Paint() override;
 
 	IBorder *m_pBorder;
 };
@@ -57,7 +57,7 @@ public:
 	CColorVisualizerPanel( Panel *pParent, const char *pName, const Color &color );
 
 private:
-	virtual void Paint();
+	void Paint() override;
 
 	Color m_Color;
 };

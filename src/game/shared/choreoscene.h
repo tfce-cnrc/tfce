@@ -63,9 +63,9 @@ public:
 	CChoreoScene&	operator=(const CChoreoScene& src );
 
 	// ICurveDataAccessor methods
-	virtual float	GetDuration() { return FindStopTime(); };
-	virtual bool	CurveHasEndTime();
-	virtual int		GetDefaultCurveType();
+	float	GetDuration() override { return FindStopTime(); };
+	bool	CurveHasEndTime() override;
+	int		GetDefaultCurveType() override;
 
 	// Binary serialization
 	bool			SaveBinary( char const *pszBinaryFileName, char const *pPathID, unsigned int nTextVersionCRC, IChoreoStringPool *pStringPool );

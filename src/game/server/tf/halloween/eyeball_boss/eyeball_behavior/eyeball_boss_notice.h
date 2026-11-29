@@ -11,10 +11,10 @@
 class CEyeballBossNotice : public Action< CEyeballBoss >
 {
 public:
-	virtual ActionResult< CEyeballBoss > OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction );
-	virtual ActionResult< CEyeballBoss > Update( CEyeballBoss *me, float interval );
+	ActionResult< CEyeballBoss > OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;
+	ActionResult< CEyeballBoss > Update( CEyeballBoss *me, float interval ) override;
 
-	virtual const char *GetName( void ) const	{ return "Notice"; }		// return name of this action
+	const char *GetName( void ) const override	{ return "Notice"; }		// return name of this action
 
 private:
 	CountdownTimer m_timer;

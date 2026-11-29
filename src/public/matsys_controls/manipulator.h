@@ -46,18 +46,18 @@ public:
 		m_nViewport[ 0 ] = m_nViewport[ 1 ]  = 0;
 	}
 
-	virtual void OnTick( void ) {};
+	void OnTick( void ) override {};
 
-	virtual void OnBeginManipulation( void ) {}
-	virtual void OnAcceptManipulation( void ) {};
-	virtual void OnCancelManipulation( void ) {};
+	void OnBeginManipulation( void ) override {}
+	void OnAcceptManipulation( void ) override {};
+	void OnCancelManipulation( void ) override {};
 
-	virtual void OnCursorMoved( int x, int y ) {};
-	virtual void OnMousePressed( vgui::MouseCode code, int x, int y ) {};
-	virtual void OnMouseReleased( vgui::MouseCode code, int x, int y ) {};
-	virtual void OnMouseWheeled( int delta ) {};
+	void OnCursorMoved( int x, int y ) override {};
+	void OnMousePressed( vgui::MouseCode code, int x, int y ) override {};
+	void OnMouseReleased( vgui::MouseCode code, int x, int y ) override {};
+	void OnMouseWheeled( int delta ) override {};
 
-	virtual void SetViewportSize( int w, int h )
+	void SetViewportSize( int w, int h ) override
 	{
 		m_nViewport[ 0 ] = w;
         m_nViewport[ 1 ] = h;
@@ -92,16 +92,16 @@ class CPotteryWheelManip : public CTransformManipulator
 public:
 	CPotteryWheelManip( matrix3x4_t *pTransform );
 
-	virtual void OnBeginManipulation( void );
-	virtual void OnAcceptManipulation( void );
-	virtual void OnCancelManipulation( void );
+	void OnBeginManipulation( void ) override;
+	void OnAcceptManipulation( void ) override;
+	void OnCancelManipulation( void ) override;
 
-	virtual void OnTick( void );
+	void OnTick( void ) override;
 
-	virtual void OnCursorMoved( int x, int y );
-	virtual void OnMousePressed( vgui::MouseCode code, int x, int y );
-	virtual void OnMouseReleased( vgui::MouseCode code, int x, int y );
-	virtual void OnMouseWheeled( int delta );
+	void OnCursorMoved( int x, int y ) override;
+	void OnMousePressed( vgui::MouseCode code, int x, int y ) override;
+	void OnMouseReleased( vgui::MouseCode code, int x, int y ) override;
+	void OnMouseWheeled( int delta ) override;
 
 	// Sets the zoom level
 	void SetZoom( float flZoom );

@@ -19,7 +19,7 @@ class CThrustController : public IMotionEvent
 	DECLARE_SIMPLE_DATADESC();
 
 public:
-	IMotionEvent::simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular )
+	IMotionEvent::simresult_e Simulate( IPhysicsMotionController *pController, IPhysicsObject *pObject, float deltaTime, Vector &linear, AngularImpulse &angular ) override
 	{
 		angular = m_torqueVector;
 		linear = m_thrustVector;
@@ -46,16 +46,16 @@ class CPhysicsCannister : public CBaseCombatCharacter, public CDefaultPlayerPick
 public:
 	~CPhysicsCannister( void );
 
-	void Spawn( void );
-	void Precache( void );
-	virtual void OnRestore();
-	bool CreateVPhysics();
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void OnRestore() override;
+	bool CreateVPhysics() override;
 
 	DECLARE_DATADESC();
-	virtual void VPhysicsUpdate( IPhysicsObject *pPhysics );
+	void VPhysicsUpdate( IPhysicsObject *pPhysics ) override;
 
-	virtual QAngle PreferredCarryAngles( void ) { return QAngle( -90, 0, 0 ); }
-	virtual bool HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer ) { return true; }
+	QAngle PreferredCarryAngles( void ) override { return QAngle( -90, 0, 0 ); }
+	bool HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer ) override { return true; }
 
 	//
 	// Input handlers.
@@ -65,15 +65,15 @@ public:
 	void InputExplode(inputdata_t &data);
 	void InputWake( inputdata_t &data );
 
-	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace );
+	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
 
-	virtual int OnTakeDamage( const CTakeDamageInfo &info );
+	int OnTakeDamage( const CTakeDamageInfo &info ) override;
 
-	int ObjectCaps() 
+	int ObjectCaps() override 
 	{ 
 		return (BaseClass::ObjectCaps() | FCAP_IMPULSE_USE);
 	}
-	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value )
+	void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override
 	{
 		CBasePlayer *pPlayer = ToBasePlayer( pActivator );
 		if ( pPlayer )
@@ -87,30 +87,30 @@ public:
 	void Deactivate( void );
 	void Explode( CBaseEntity *pAttacker );
 	void ExplodeTouch( CBaseEntity *pOther );
-	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent );
+	void VPhysicsCollision( int index, gamevcollisionevent_t *pEvent ) override;
 
 	// Don't treat as a live target
-	virtual bool IsAlive( void ) { return false; }
+	bool IsAlive( void ) override { return false; }
 
-	virtual void TraceAttack( const CTakeDamageInfo &info, const Vector &dir, trace_t *ptr, CDmgAccumulator *pAccumulator );
+	void TraceAttack( const CTakeDamageInfo &info, const Vector &dir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
 
 	void	ShutdownJet( void );
 	void	BeginShutdownThink( void );
 
 public:
-	virtual bool OnAttemptPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) { return true; }
-	virtual void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason );
-	virtual void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t reason );
-	virtual	CBasePlayer *HasPhysicsAttacker( float dt );
-	virtual bool ShouldPuntUseLaunchForces( PhysGunForce_t reason ) 
+	bool OnAttemptPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) override { return true; }
+	void OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason ) override;
+	void OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t reason ) override;
+	CBasePlayer *HasPhysicsAttacker( float dt ) override;
+	bool ShouldPuntUseLaunchForces( PhysGunForce_t reason ) override 
 	{ 
 		if ( reason == PHYSGUN_FORCE_LAUNCHED ) 
 			return (m_thrustTime!=0);
 			
 		return false; 
 	}
-	virtual AngularImpulse PhysGunLaunchAngularImpulse( void ) { return vec3_origin; }
-	virtual Vector PhysGunLaunchVelocity( const Vector &forward, float flMass ) { return vec3_origin; }
+	AngularImpulse PhysGunLaunchAngularImpulse( void ) override { return vec3_origin; }
+	Vector PhysGunLaunchVelocity( const Vector &forward, float flMass ) override { return vec3_origin; }
 
 protected:
 	void SetPhysicsAttacker( CBasePlayer *pEntity, float flTime );

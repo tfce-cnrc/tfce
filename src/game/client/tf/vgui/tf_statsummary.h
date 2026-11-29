@@ -38,11 +38,11 @@ public:
 
 	void Init( void );
 
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
-	virtual void OnCommand( const char *command );
-	virtual void OnKeyCodePressed( KeyCode code );
-	virtual void PerformLayout();
-	virtual void OnThink();
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
+	void OnCommand( const char *command ) override;
+	void OnKeyCodePressed( KeyCode code ) override;
+	void PerformLayout() override;
+	void OnThink() override;
 	void SetStats( CUtlVector<ClassStats_t> &vecClassStats );
 	void ShowModal();
 
@@ -50,7 +50,7 @@ public:
 
 	void OnMapLoad( const char *pMapName );
 
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 private:
 	MESSAGE_FUNC( OnActivate, "activate" );
 	MESSAGE_FUNC( OnDeactivate, "deactivate" );

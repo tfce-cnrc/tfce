@@ -25,12 +25,12 @@ public:
 
 public: // IGameEventListener Interface
 	
-	virtual void FireGameEvent( IGameEvent * event );
+	void FireGameEvent( IGameEvent * event ) override;
 	
 public: // CBaseGameSystem overrides
 
-	virtual bool Init();
-	virtual void Shutdown();
+	bool Init() override;
+	void Shutdown() override;
 
 protected:
 

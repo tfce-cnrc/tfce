@@ -1310,7 +1310,7 @@ public:
 	{
 	}
 
-	virtual bool EnumEntity( IHandleEntity *pHandleEntity )
+	bool EnumEntity( IHandleEntity *pHandleEntity ) override
 	{
 		trace_t tr;
 
@@ -3702,7 +3702,7 @@ class CTraceFilterPlayerAvoidance : public CTraceFilterEntitiesOnly
 public:
 	CTraceFilterPlayerAvoidance( const CBaseEntity *pEntity ) { m_pIgnore = pEntity; }
 
-	virtual bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		CBaseEntity *pEntity = EntityFromEntityHandle( pHandleEntity );
 

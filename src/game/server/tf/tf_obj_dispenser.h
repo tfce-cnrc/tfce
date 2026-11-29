@@ -37,14 +37,14 @@ class CDispenserTouchTrigger : public CBaseTrigger
 public:
 	CDispenserTouchTrigger() {}
 
-	void Spawn( void )
+	void Spawn( void ) override
 	{
 		BaseClass::Spawn();
 		AddSpawnFlags( SF_TRIGGER_ALLOW_CLIENTS );
 		InitTrigger();
 	}
 
-	virtual void StartTouch( CBaseEntity *pEntity )
+	void StartTouch( CBaseEntity *pEntity ) override
 	{
 		if ( PassesTriggerFilters( pEntity ) )
 		{
@@ -57,7 +57,7 @@ public:
 		}
 	}
 
-	virtual void EndTouch( CBaseEntity *pEntity )
+	void EndTouch( CBaseEntity *pEntity ) override
 	{
 		if ( PassesTriggerFilters( pEntity ) )
 		{
@@ -96,26 +96,26 @@ public:
 
 	static CObjectDispenser* Create(const Vector &vOrigin, const QAngle &vAngles);
 
-	virtual void	Spawn() OVERRIDE;
-	virtual void	FirstSpawn( void ) OVERRIDE;
-	virtual void	GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) OVERRIDE;
-	virtual void	Precache() OVERRIDE;
+	void	Spawn() OVERRIDE;
+	void	FirstSpawn( void ) OVERRIDE;
+	void	GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) OVERRIDE;
+	void	Precache() OVERRIDE;
 
-	virtual void	DetonateObject( void ) OVERRIDE;
-	virtual void	DestroyObject( void ) OVERRIDE;		// Silent cleanup
+	void	DetonateObject( void ) OVERRIDE;
+	void	DestroyObject( void ) OVERRIDE;		// Silent cleanup
 
-	virtual void	OnGoActive( void );	
-	virtual void	StartPlacement( CTFPlayer *pPlayer ) OVERRIDE;
-	virtual bool	StartBuilding( CBaseEntity *pBuilder ) OVERRIDE;
-	virtual void	SetStartBuildingModel( void ) OVERRIDE;
-	virtual int		DrawDebugTextOverlays(void) OVERRIDE;
-	virtual void	SetModel( const char *pModel ) OVERRIDE;
-	virtual void	InitializeMapPlacedObject( void ) OVERRIDE;
-	virtual bool	ShouldBeMiniBuilding( CTFPlayer* pPlayer ) OVERRIDE;
+	void	OnGoActive( void ) override;	
+	void	StartPlacement( CTFPlayer *pPlayer ) OVERRIDE;
+	bool	StartBuilding( CBaseEntity *pBuilder ) OVERRIDE;
+	void	SetStartBuildingModel( void ) OVERRIDE;
+	int		DrawDebugTextOverlays(void) OVERRIDE;
+	void	SetModel( const char *pModel ) OVERRIDE;
+	void	InitializeMapPlacedObject( void ) OVERRIDE;
+	bool	ShouldBeMiniBuilding( CTFPlayer* pPlayer ) OVERRIDE;
 
-	virtual bool	IsUpgrading( void ) const OVERRIDE { return ( m_iState == DISPENSER_STATE_UPGRADING ); }
-	virtual void	StartUpgrading( void ) OVERRIDE;
-	virtual void	FinishUpgrading( void ) OVERRIDE;
+	bool	IsUpgrading( void ) const OVERRIDE { return ( m_iState == DISPENSER_STATE_UPGRADING ); }
+	void	StartUpgrading( void ) OVERRIDE;
+	void	FinishUpgrading( void ) OVERRIDE;
 
 	virtual int		DispenseMetal( CTFPlayer *pPlayer );
 	virtual int		GetAvailableMetal( void ) const;
@@ -123,15 +123,15 @@ public:
 	virtual void RefillThink( void );
 	virtual void DispenseThink( void );
 
-	virtual void StartTouch( CBaseEntity *pOther ) OVERRIDE;
-	virtual void Touch( CBaseEntity *pOther ) OVERRIDE;
-	virtual void EndTouch( CBaseEntity *pOther ) OVERRIDE;
+	void StartTouch( CBaseEntity *pOther ) OVERRIDE;
+	void Touch( CBaseEntity *pOther ) OVERRIDE;
+	void EndTouch( CBaseEntity *pOther ) OVERRIDE;
 
 	virtual const char* GetBuildingModel( int iLevel );
 	virtual const char* GetFinishedModel( int iLevel );
 	virtual const char* GetPlacementModel();
 
-	virtual int	ObjectCaps( void ) OVERRIDE { return (BaseClass::ObjectCaps() | FCAP_IMPULSE_USE); }
+	int	ObjectCaps( void ) OVERRIDE { return (BaseClass::ObjectCaps() | FCAP_IMPULSE_USE); }
 
 	virtual bool DispenseAmmo( CTFPlayer *pPlayer );
 
@@ -154,14 +154,14 @@ public:
 
 	CUtlVector< EHANDLE >	m_hHealingTargets;
 
-	virtual void	MakeMiniBuilding( CTFPlayer* pPlayer ) OVERRIDE;
-	virtual void	MakeCarriedObject( CTFPlayer *pCarrier );
+	void	MakeMiniBuilding( CTFPlayer* pPlayer ) OVERRIDE;
+	void	MakeCarriedObject( CTFPlayer *pCarrier ) override;
 
-	virtual int		GetBaseHealth( void ) { return DISPENSER_MAX_HEALTH; }
+	int		GetBaseHealth( void ) override { return DISPENSER_MAX_HEALTH; }
 
-	virtual int		GetMaxUpgradeLevel( void ) OVERRIDE;
+	int		GetMaxUpgradeLevel( void ) OVERRIDE;
 
-	virtual int		GetMiniBuildingStartingHealth( void ) OVERRIDE { return DISPENSER_MINI_MAX_HEALTH; }
+	int		GetMiniBuildingStartingHealth( void ) OVERRIDE { return DISPENSER_MINI_MAX_HEALTH; }
 
 	CBaseEntity		*GetTouchTrigger() const { return m_hTouchTrigger; }
 	void			DisableAmmoPickupSound() { m_bPlayAmmoPickupSound = false; }
@@ -174,7 +174,7 @@ private:
 protected:
 
 	// The regular and mini dispenser can be repaired
-	virtual bool CanBeRepaired() const OVERRIDE { return true; }
+	bool CanBeRepaired() const OVERRIDE { return true; }
 
 	CNetworkVar( int, m_iState );
 	CNetworkVar( int, m_iAmmoMetal );
@@ -220,21 +220,21 @@ public:
 
 	CObjectCartDispenser();
 
-	virtual void Spawn( void );
-	virtual void OnGoActive( void );
-	virtual void GetControlPanelInfo( int nPanelIndex, const char *&pPanelName );
+	void Spawn( void ) override;
+	void OnGoActive( void ) override;
+	void GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) override;
 
-	virtual int	DispenseMetal( CTFPlayer *pPlayer );
-	virtual void DropSpellPickup();
-	virtual void DispenseSouls() OVERRIDE;
+	int	DispenseMetal( CTFPlayer *pPlayer ) override;
+	void DropSpellPickup() override;
+	void DispenseSouls() OVERRIDE;
 
-	virtual bool	CanBeUpgraded( CTFPlayer *pPlayer ){ return false; }
-	virtual void	SetModel( const char *pModel );
+	bool	CanBeUpgraded( CTFPlayer *pPlayer ) override{ return false; }
+	void	SetModel( const char *pModel ) override;
 
 	void InputFireHalloweenBonus( inputdata_t &inputdata );
 	void InputSetDispenserLevel( inputdata_t &inputdata );
-	void InputEnable( inputdata_t &inputdata );
-	void InputDisable( inputdata_t &inputdata );
+	void InputEnable( inputdata_t &inputdata ) override;
+	void InputDisable( inputdata_t &inputdata ) override;
 };
 
 #endif // TF_OBJ_DISPENSER_H

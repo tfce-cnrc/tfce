@@ -125,7 +125,7 @@ void Hack_FixEscapeChars( char *str )
 class CSoundEmitterSystem : public CBaseGameSystem
 {
 public:
-	virtual char const *Name() { return "CSoundEmitterSystem"; }
+	char const *Name() override { return "CSoundEmitterSystem"; }
 
 #if !defined( CLIENT_DLL )
 	bool			m_bLogPrecache;
@@ -205,7 +205,7 @@ public:
 #endif
 
 	// IServerSystem stuff
-	virtual bool Init()
+	bool Init() override
 	{
 		Assert( soundemitterbase );
 #if !defined( CLIENT_DLL )
@@ -216,7 +216,7 @@ public:
 		return soundemitterbase->ModInit();
 	}
 
-	virtual void Shutdown()
+	void Shutdown() override
 	{
 		Assert( soundemitterbase );
 #if !defined( CLIENT_DLL )
@@ -246,7 +246,7 @@ public:
 	}
 
 	// Precache all wave files referenced in wave or rndwave keys
-	virtual void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		char mapname[ 256 ];
 #if !defined( CLIENT_DLL )
@@ -317,11 +317,11 @@ public:
 #endif
 	}
 
-	virtual void LevelInitPostEntity()
+	void LevelInitPostEntity() override
 	{
 	}
 
-	virtual void LevelShutdownPostEntity()
+	void LevelShutdownPostEntity() override
 	{
 		soundemitterbase->ClearSoundOverrides();
 

@@ -346,8 +346,8 @@ public:
 	~CChoreoEvent( void );
 
 	// ICurveDataAccessor methods
-	virtual bool	CurveHasEndTime();
-	virtual int		GetDefaultCurveType();
+	bool	CurveHasEndTime() override;
+	int		GetDefaultCurveType() override;
 
 	// Binary serialization
 	void			SaveToBuffer( CUtlBuffer& buf, CChoreoScene *pScene, IChoreoStringPool *pStringPool );
@@ -373,7 +373,7 @@ public:
 	void			SetEndTime( float endtime );
 	float			GetEndTime( void );
 
-	float			GetDuration( void );
+	float			GetDuration( void ) override;
 
 	void			SetResumeCondition( bool resumecondition );
 	bool			IsResumeCondition( void );

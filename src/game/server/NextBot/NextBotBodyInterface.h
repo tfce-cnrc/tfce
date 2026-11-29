@@ -23,8 +23,8 @@ public:
 	IBody( INextBot *bot ) : INextBotComponent( bot ) { }
 	virtual ~IBody() { }
 
-	virtual void Reset( void ) { INextBotComponent::Reset(); }			// reset to initial state
-	virtual void Update( void ) { }										// update internal state
+	void Reset( void ) override { INextBotComponent::Reset(); }			// reset to initial state
+	void Update( void ) override { }										// update internal state
 
 	/**
 	 * Move the bot to a new position.

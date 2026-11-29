@@ -37,15 +37,15 @@ public:
 	CReplayListPanel( Panel *pParent, const char *pName );
 	~CReplayListPanel();
 
-	virtual void ApplySchemeSettings( IScheme *pScheme );
-	virtual void PerformLayout();
+	void ApplySchemeSettings( IScheme *pScheme ) override;
+	void PerformLayout() override;
 
 	void AddReplayItem( ReplayItemHandle_t hItem );
 	void CleanupUIForReplayItem( ReplayItemHandle_t hReplayItem );
 	void AddReplaysToList();
 	void RemoveCollection( CBaseThumbnailCollection *pCollection );
 
-	virtual void OnTick();
+	void OnTick() override;
 
 	void OnItemPanelEntered( Panel *pPanel );
 	void OnItemPanelExited( Panel *pPanel );
@@ -57,7 +57,7 @@ public:
 	void ApplyFilter( const wchar_t *pFilterText );
 
 protected:
-	virtual void OnMouseWheeled(int delta);
+	void OnMouseWheeled(int delta) override;
 
 private:
 	const IQueryableReplayItem *FindItem( ReplayItemHandle_t hItem, int *pItemManagerIndex );

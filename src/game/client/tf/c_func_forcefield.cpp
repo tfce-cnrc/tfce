@@ -20,8 +20,8 @@ class C_FuncForceField : public C_BaseEntity
 public:
 	DECLARE_CLIENTCLASS();
 
-	virtual int DrawModel( int flags ) OVERRIDE;
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
+	int DrawModel( int flags ) OVERRIDE;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
 };
 
 IMPLEMENT_CLIENTCLASS_DT( C_FuncForceField, DT_FuncForceField, CFuncForceField )

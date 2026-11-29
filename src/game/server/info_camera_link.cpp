@@ -26,7 +26,7 @@ public:
 	CInfoCameraLink();
 	~CInfoCameraLink();
 
-	virtual void Activate();
+	void Activate() override;
 
 private:
 	void InputSetCamera(inputdata_t &inputdata);

@@ -49,7 +49,7 @@ public:
 	CAnchorList( char const *name ) : CAutoGameSystem( name )
 	{
 	}
-	void LevelShutdownPostEntity() 
+	void LevelShutdownPostEntity() override 
 	{
 		m_list.Purge();
 	}
@@ -92,7 +92,7 @@ public:
 	{
 		m_massScale = 1.0f;
 	}
-	void Spawn( void )
+	void Spawn( void ) override
 	{
 		if ( GetParent() )
 		{
@@ -116,7 +116,7 @@ class CPhysConstraintSystem : public CLogicalEntity
 	DECLARE_CLASS( CPhysConstraintSystem, CLogicalEntity );
 public:
 
-	void Spawn();
+	void Spawn() override;
 	IPhysicsConstraintGroup *GetVPhysicsGroup() { return m_pMachine; }
 
 	DECLARE_DATADESC();
@@ -692,8 +692,8 @@ class CPhysHinge : public CPhysConstraint, public IVPhysicsWatcher
 	DECLARE_CLASS( CPhysHinge, CPhysConstraint );
 
 public:
-	void Spawn( void );
-	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info )
+	void Spawn( void ) override;
+	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info ) override
 	{
 		if ( m_hinge.worldAxisDirection == vec3_origin )
 		{
@@ -721,7 +721,7 @@ public:
 		return physenv->CreateHingeConstraint( info.pObjects[0], info.pObjects[1], pGroup, m_hinge );
 	}
 
-	void DrawDebugGeometryOverlays()
+	void DrawDebugGeometryOverlays() override
 	{
 		if ( m_debugOverlays & (OVERLAY_BBOX_BIT|OVERLAY_PIVOT_BIT|OVERLAY_ABSBOX_BIT) )
 		{
@@ -766,7 +766,7 @@ public:
 		m_hinge.hingeAxis.SetAxisFriction( 0, 0, m_hingeFriction * 1000 );
 	}
 
-	virtual void Deactivate()
+	void Deactivate() override
 	{
 		if ( HasSpawnFlags( SF_CONSTRAINT_ASSUME_WORLD_GEOMETRY ) )
 		{
@@ -780,7 +780,7 @@ public:
 		BaseClass::Deactivate();
 	}
 	
-	void NotifyVPhysicsStateChanged( IPhysicsObject *pPhysics, CBaseEntity *pEntity, bool bAwake )
+	void NotifyVPhysicsStateChanged( IPhysicsObject *pPhysics, CBaseEntity *pEntity, bool bAwake ) override
 	{
 	}
 
@@ -897,7 +897,7 @@ class CPhysBallSocket : public CPhysConstraint
 public:
 	DECLARE_CLASS( CPhysBallSocket, CPhysConstraint );
 
-	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info )
+	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info ) override
 	{
 		constraint_ballsocketparams_t ballsocket;
 	
@@ -922,7 +922,7 @@ public:
 	DECLARE_CLASS( CPhysSlideConstraint, CPhysConstraint );
 
 	DECLARE_DATADESC();
-	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info );
+	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info ) override;
 	void InputSetVelocity( inputdata_t &inputdata )
 	{
 		if ( !m_pConstraint || !m_pConstraint->GetReferenceObject() || !m_pConstraint->GetAttachedObject() )
@@ -951,7 +951,7 @@ public:
 		m_pConstraint->SetLinearMotor( speed, speed * loadscale * massLoad * (1.0/TICK_INTERVAL) );
 	}
 
-	void DrawDebugGeometryOverlays()
+	void DrawDebugGeometryOverlays() override
 	{
 		if ( m_debugOverlays & (OVERLAY_BBOX_BIT|OVERLAY_PIVOT_BIT|OVERLAY_ABSBOX_BIT) )
 		{
@@ -962,7 +962,7 @@ public:
 		BaseClass::DrawDebugGeometryOverlays();
 	}
 
-	void NotifyVPhysicsStateChanged( IPhysicsObject *pPhysics, CBaseEntity *pEntity, bool bAwake )
+	void NotifyVPhysicsStateChanged( IPhysicsObject *pPhysics, CBaseEntity *pEntity, bool bAwake ) override
 	{
 	}
 
@@ -1065,7 +1065,7 @@ class CPhysPulley : public CPhysConstraint
 public:
 	DECLARE_DATADESC();
 
-	void DrawDebugGeometryOverlays()
+	void DrawDebugGeometryOverlays() override
 	{
 		if ( m_debugOverlays & (OVERLAY_BBOX_BIT|OVERLAY_PIVOT_BIT|OVERLAY_ABSBOX_BIT) )
 		{
@@ -1094,7 +1094,7 @@ public:
 		BaseClass::DrawDebugGeometryOverlays();
 	}
 
-	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info );
+	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info ) override;
 
 private:
 	Vector		m_position2;
@@ -1166,7 +1166,7 @@ class CPhysLength : public CPhysConstraint
 public:
 	DECLARE_DATADESC();
 
-	void DrawDebugGeometryOverlays()
+	void DrawDebugGeometryOverlays() override
 	{
 		if ( m_debugOverlays & (OVERLAY_BBOX_BIT|OVERLAY_PIVOT_BIT|OVERLAY_ABSBOX_BIT) )
 		{
@@ -1203,7 +1203,7 @@ public:
 		BaseClass::DrawDebugGeometryOverlays();
 	}
 
-	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info );
+	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info ) override;
 
 private:
 	Vector		m_offset[2];
@@ -1264,7 +1264,7 @@ class CRagdollConstraint : public CPhysConstraint
 public:
 	DECLARE_DATADESC();
 
-	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info );
+	IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info ) override;
 
 private:
 	float		m_xmin;	// constraint limits in degrees
@@ -1331,7 +1331,7 @@ IPhysicsConstraint *CRagdollConstraint::CreateConstraint( IPhysicsConstraintGrou
 
 class CPhysConstraintEvents : public IPhysicsConstraintEvent
 {
-	void ConstraintBroken( IPhysicsConstraint *pConstraint )
+	void ConstraintBroken( IPhysicsConstraint *pConstraint ) override
 	{
 		CBaseEntity *pEntity = (CBaseEntity *)pConstraint->GetGameData();
 		if ( pEntity )

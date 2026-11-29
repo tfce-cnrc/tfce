@@ -68,12 +68,12 @@ public:
 		m_pData = data->MakeCopy();
 	}
 
-	virtual void OnMousePressed( MouseCode code)
+	void OnMousePressed( MouseCode code) override
 	{
 		m_pListViewPanel->OnItemMousePressed(this, code);
 	}
 
-	virtual void OnMouseDoublePressed( MouseCode code)
+	void OnMouseDoublePressed( MouseCode code) override
 	{
 		// double press should only select the item
 		m_pListViewPanel->OnItemMouseDoublePressed(this, code);
@@ -100,7 +100,7 @@ public:
 		Repaint();
 	}
 
-	virtual void PerformLayout()
+	void PerformLayout() override
 	{
 		TextImage *textImage = GetTextImage();
 		if (m_bSelected)
@@ -124,7 +124,7 @@ public:
 		Repaint();
 	}
 
-	virtual void PaintBackground()	
+	void PaintBackground() override	
 	{
 		int wide, tall;
 		GetSize(wide, tall);
@@ -149,7 +149,7 @@ public:
 		surface()->DrawFilledRect(0, 0, wide, tall);
 	}
 
-	virtual void ApplySchemeSettings(IScheme *pScheme)
+	void ApplySchemeSettings(IScheme *pScheme) override
 	{
 		BaseClass::ApplySchemeSettings(pScheme);
 

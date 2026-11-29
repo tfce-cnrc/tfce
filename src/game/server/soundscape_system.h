@@ -31,11 +31,11 @@ public:
 	}
 
 	// game system
-	virtual bool Init( void );
-	virtual void Shutdown( void );
-	virtual void FrameUpdatePostEntityThink( void );
-	virtual void LevelInitPreEntity( void );
-	virtual void LevelInitPostEntity();
+	bool Init( void ) override;
+	void Shutdown( void ) override;
+	void FrameUpdatePostEntityThink( void ) override;
+	void LevelInitPreEntity( void ) override;
+	void LevelInitPostEntity() override;
 
 	virtual void AddSoundscapeFile( const char *filename );
 	int	GetSoundscapeIndex( const char *pName );

@@ -18,12 +18,12 @@ public:
 	CTFOptionsSubAdvanced( vgui::Panel *pParent );
 	~CTFOptionsSubAdvanced();
 
-	virtual void	OnResetData() OVERRIDE;
-	virtual void	OnApplyChanges() OVERRIDE;
-	virtual void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	OnResetData() OVERRIDE;
+	void	OnApplyChanges() OVERRIDE;
+	void	OnCommand( const char *pszCommand ) OVERRIDE;
 
 protected:
-	virtual void	OnCreatingControls() OVERRIDE;
+	void	OnCreatingControls() OVERRIDE;
 
 private:
 	CInfoDescription	*m_pDescription;

@@ -33,9 +33,9 @@ class CHealthKit : public CTFPowerup, public IHealthKitAutoList
 public:
 	DECLARE_CLASS( CHealthKit, CTFPowerup );
 
-	void	Spawn( void );
-	virtual void Precache( void );
-	virtual bool MyTouch( CBasePlayer *pPlayer );
+	void	Spawn( void ) override;
+	void Precache( void ) override;
+	bool MyTouch( CBasePlayer *pPlayer ) override;
 
 	virtual void UpdateModelIndexOverrides( void )
 	{
@@ -47,7 +47,7 @@ public:
 		}
 	}
 
-	virtual const char *GetDefaultPowerupModel( void )
+	const char *GetDefaultPowerupModel( void ) override
 	{ 
 		if ( TFGameRules() && TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) )
 		{
@@ -57,27 +57,27 @@ public:
 		return "models/items/medkit_large.mdl";
 	}
 
-	powerupsize_t	GetPowerupSize( void ) { return POWERUP_FULL; }
+	powerupsize_t	GetPowerupSize( void ) override { return POWERUP_FULL; }
 	virtual const char *GetHealthKitName( void ) { return "medkit_large"; }
 
-	virtual float	GetRespawnDelay( void );
+	float	GetRespawnDelay( void ) override;
 };
 
 class CHealthKitSmall : public CHealthKit
 {
 public:
 	DECLARE_CLASS( CHealthKitSmall, CHealthKit );
-	powerupsize_t	GetPowerupSize( void ) { return POWERUP_SMALL; }
-	virtual const char *GetHealthKitName( void ) { return "medkit_small"; }
+	powerupsize_t	GetPowerupSize( void ) override { return POWERUP_SMALL; }
+	const char *GetHealthKitName( void ) override { return "medkit_small"; }
 
-	virtual void Precache( void )
+	void Precache( void ) override
 	{
 		PrecacheModel( TF_MEDKIT_SMALL_BDAY ); // always precache this for PyroVision
 		PrecacheModel( TF_MEDKIT_SMALL_HALLOWEEN ); // always precache this for Halloween Vision
 		BaseClass::Precache();
 	}
 
-	virtual void UpdateModelIndexOverrides( void )
+	void UpdateModelIndexOverrides( void ) override
 	{
 		if ( modelinfo )
 		{
@@ -87,7 +87,7 @@ public:
 		}
 	}
 
-	virtual const char *GetDefaultPowerupModel( void )
+	const char *GetDefaultPowerupModel( void ) override
 	{
 		if ( TFGameRules() && TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) )
 		{
@@ -104,24 +104,24 @@ class CHealthKitSnack : public CHealthKitSmall
 public:
 	DECLARE_CLASS( CHealthKitSnack, CHealthKitSmall );
 
-	virtual bool MyTouch( CBasePlayer *pPlayer );
+	bool MyTouch( CBasePlayer *pPlayer ) override;
 };
 
 class CHealthKitMedium : public CHealthKit
 {
 public:
 	DECLARE_CLASS( CHealthKitMedium, CHealthKit );
-	powerupsize_t	GetPowerupSize( void ) { return POWERUP_MEDIUM; }
-	virtual const char *GetHealthKitName( void ) { return "medkit_medium"; }
+	powerupsize_t	GetPowerupSize( void ) override { return POWERUP_MEDIUM; }
+	const char *GetHealthKitName( void ) override { return "medkit_medium"; }
 
-	virtual void Precache( void )
+	void Precache( void ) override
 	{
 		PrecacheModel( TF_MEDKIT_MEDIUM_BDAY ); // always precache this for PyroVision
 		PrecacheModel( TF_MEDKIT_MEDIUM_HALLOWEEN ); // always precache this for Halloween Vision
 		BaseClass::Precache();
 	}
 
-	virtual void UpdateModelIndexOverrides( void )
+	void UpdateModelIndexOverrides( void ) override
 	{
 		if ( modelinfo )
 		{
@@ -131,7 +131,7 @@ public:
 		}
 	}
 
-	virtual const char *GetDefaultPowerupModel( void )
+	const char *GetDefaultPowerupModel( void ) override
 	{
 		if ( TFGameRules() && TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) )
 		{
@@ -156,19 +156,19 @@ class CHealthAmmoKit : public CHealthKit
 {
 public:
 	DECLARE_CLASS( CHealthAmmoKit, CHealthKit );
-	powerupsize_t	GetPowerupSize( void ) { return POWERUP_SMALL; }
-	virtual const char *GetHealthKitName( void ) { return "healthammokit"; }
+	powerupsize_t	GetPowerupSize( void ) override { return POWERUP_SMALL; }
+	const char *GetHealthKitName( void ) override { return "healthammokit"; }
 
-	virtual bool MyTouch( CBasePlayer *pPlayer );
+	bool MyTouch( CBasePlayer *pPlayer ) override;
 
-	virtual void Precache( void )
+	void Precache( void ) override
 	{
 		PrecacheModel( TF_MEDKIT_MEDIUM_BDAY ); // always precache this for PyroVision
 		PrecacheModel( TF_MEDKIT_MEDIUM_HALLOWEEN ); // always precache this for Halloween Vision
 		BaseClass::Precache();
 	}
 
-	virtual void UpdateModelIndexOverrides( void )
+	void UpdateModelIndexOverrides( void ) override
 	{
 		if ( modelinfo )
 		{
@@ -178,7 +178,7 @@ public:
 		}
 	}
 
-	virtual const char *GetDefaultPowerupModel( void )
+	const char *GetDefaultPowerupModel( void ) override
 	{
 		if ( TFGameRules() && TFGameRules()->IsHolidayActive( kHoliday_TFBirthday ) )
 		{

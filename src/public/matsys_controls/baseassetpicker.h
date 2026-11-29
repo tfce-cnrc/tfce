@@ -43,14 +43,14 @@ public:
 	~CBaseAssetPicker();
 
 	// overridden frame functions
-	virtual void OnTick();
-	virtual bool HasUserConfigSettings();
-	virtual void ApplyUserConfigSettings( KeyValues *pUserConfig );
-	virtual void GetUserConfigSettings( KeyValues *pUserConfig );
-	virtual void OnCommand( const char *pCommand );
+	void OnTick() override;
+	bool HasUserConfigSettings() override;
+	void ApplyUserConfigSettings( KeyValues *pUserConfig ) override;
+	void GetUserConfigSettings( KeyValues *pUserConfig ) override;
+	void OnCommand( const char *pCommand ) override;
 
 	// Purpose: 
-	virtual void OnKeyCodePressed( vgui::KeyCode code );
+	void OnKeyCodePressed( vgui::KeyCode code ) override;
 
 	// Returns the selected asset name
 	int GetSelectedAssetCount();
@@ -160,7 +160,7 @@ public:
 	~CBaseAssetPickerFrame();
 
 	// Inherited from Frame
-	virtual void OnCommand( const char *pCommand );
+	void OnCommand( const char *pCommand ) override;
 
 	// Purpose: Activate the dialog
 	// The message "AssetSelected" will be sent if an asset is picked

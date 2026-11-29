@@ -25,9 +25,9 @@ class CHudMiniGame : public CHudElement, public vgui::EditablePanel
 public:
 	CHudMiniGame( const char *pElementName );
 
-	virtual void	ApplySchemeSettings( vgui::IScheme *scheme ) OVERRIDE;
-	virtual bool	ShouldDraw( void ) OVERRIDE;
-	virtual void	OnTick() OVERRIDE;
+	void	ApplySchemeSettings( vgui::IScheme *scheme ) OVERRIDE;
+	bool	ShouldDraw( void ) OVERRIDE;
+	void	OnTick() OVERRIDE;
 
 private:
 

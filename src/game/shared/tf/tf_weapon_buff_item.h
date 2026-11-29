@@ -53,37 +53,37 @@ public:
 	CTFBuffItem();
 	~CTFBuffItem();
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_BUFF_ITEM; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_BUFF_ITEM; }
 
-	virtual void	Precache();
+	void	Precache() override;
 
-	virtual void	PrimaryAttack();
+	void	PrimaryAttack() override;
 
-	virtual void	Equip( CBaseCombatCharacter *pOwner ) OVERRIDE;
-	virtual void	Detach( void ) OVERRIDE;
+	void	Equip( CBaseCombatCharacter *pOwner ) OVERRIDE;
+	void	Detach( void ) OVERRIDE;
 
 	void			FireGameEvent( IGameEvent* event );
 	virtual void	CreateBanner();
 
-	virtual Activity TranslateViewmodelHandActivityInternal( Activity actBase ) OVERRIDE;
+	Activity TranslateViewmodelHandActivityInternal( Activity actBase ) OVERRIDE;
 
 	void			BlowHorn( void );
 	void			RaiseFlag( void );
 
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo ) override;
 
-	virtual bool	CanReload( void );
+	bool	CanReload( void ) override;
 
 	virtual int		GetBuffType() { int iBuffType = 0; CALL_ATTRIB_HOOK_INT( iBuffType, set_buff_type ); return iBuffType; }
 
 #ifdef CLIENT_DLL
 	void			SetBanner( C_TFBuffBanner* pNewBanner ) { m_hBannerEntity.Set( pNewBanner ); }
-	virtual void	NotifyShouldTransmit( ShouldTransmitState_t state );
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
-	virtual void	ClientThink( void );
+	void	NotifyShouldTransmit( ShouldTransmitState_t state ) override;
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
+	void	ClientThink( void ) override;
 #endif
 
-	virtual void	WeaponReset( void );
+	void	WeaponReset( void ) override;
 
 	float			GetProgress( void );
 	bool			IsFull( void ); // same as GetProgress() without the division by 100.0f

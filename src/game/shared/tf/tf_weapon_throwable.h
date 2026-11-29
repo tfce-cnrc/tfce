@@ -40,24 +40,24 @@ public:
 
 	CTFThrowable();
 
-	virtual void		Precache();
-	virtual void		PrimaryAttack( void );
-	virtual void		ItemPostFrame( void );
-	virtual CBaseEntity *FireJar( CTFPlayer *pPlayer ) OVERRIDE;
+	void		Precache() override;
+	void		PrimaryAttack( void ) override;
+	void		ItemPostFrame( void ) override;
+	CBaseEntity *FireJar( CTFPlayer *pPlayer ) OVERRIDE;
 
-	virtual int			GetWeaponID( void ) const				{ return TF_WEAPON_THROWABLE; }
+	int			GetWeaponID( void ) const override				{ return TF_WEAPON_THROWABLE; }
 	virtual const char*	GetEffectLabelText( void )				{ return "#TF_Throwable"; }
 	virtual bool		ShowHudElement( void )					{ return true; }
 	virtual const char*	 ModifyEventParticles( const char* token ) { return NULL; }
 
-	virtual float		InternalGetEffectBarRechargeTime( void );
+	float		InternalGetEffectBarRechargeTime( void ) override;
 	virtual float		GetDetonationTime( void );
 	
 	
 	// ITFChargeUpWeapon
-	virtual bool CanCharge( void );
-	virtual float GetChargeBeginTime( void );
-	virtual float GetChargeMaxTime( void );			// Same as Det time
+	bool CanCharge( void ) override;
+	float GetChargeBeginTime( void ) override;
+	float GetChargeMaxTime( void ) override;			// Same as Det time
 
 #ifdef GAME_DLL
 	//virtual bool		ShouldSpeakWhenFiring( void )				{ return false; }
@@ -65,7 +65,7 @@ public:
 	//virtual const AngularImpulse GetAngularImpulse( void ){ return AngularImpulse( 300, 0, 0 ); }
 	//virtual Vector				 GetVelocityVector( const Vector &vecForward, const Vector &vecRight, const Vector &vecUp );
 
-	virtual void		TossJarThink( void );
+	void		TossJarThink( void ) override;
 	virtual CTFProjectile_Throwable *FireProjectileInternal( void );
 
 #endif
@@ -113,13 +113,13 @@ public:
 	DECLARE_CLASS( CTFProjectile_Throwable, CTFProjectile_Jar );
 	DECLARE_NETWORKCLASS();
 
-	virtual int			GetWeaponID( void ) const			{ return TF_WEAPON_GRENADE_THROWABLE; }
+	int			GetWeaponID( void ) const override			{ return TF_WEAPON_GRENADE_THROWABLE; }
 	virtual float		GetModelScale() const				{ return 1.0f; }
-	virtual int			GetCustomDamageType() const OVERRIDE{ return TF_DMG_CUSTOM_THROWABLE; }
-	virtual bool		IsDeflectable() OVERRIDE			{ return true; }
+	int			GetCustomDamageType() const OVERRIDE{ return TF_DMG_CUSTOM_THROWABLE; }
+	bool		IsDeflectable() OVERRIDE			{ return true; }
 	virtual bool		ExplodesOnHit()						{ return true; }
-	virtual void		SetCustomPipebombModel()			{ return; }
-	virtual float		GetShakeAmplitude()					{ return 0.0; }
+	void		SetCustomPipebombModel() override			{ return; }
+	float		GetShakeAmplitude() override					{ return 0.0; }
 	virtual float		GetProjectileSpeed()				{ return 1000.0f; }
 	virtual float		GetProjectileMaxSpeed()				{ return 2500.0f; }
 	virtual const char *GetThrowSoundEffect() const			{ return NULL; }
@@ -127,26 +127,26 @@ public:
 #ifdef GAME_DLL
 	CTFProjectile_Throwable();
 
-	virtual void Spawn( void )
+	void Spawn( void ) override
 	{
 		SetModelScale( GetModelScale() );
 		BaseClass::Spawn();
 	}
 	virtual void InitThrowable( float flChargePercent ) { m_flChargePercent = flChargePercent; }
 
-	virtual int	GetProjectileType( void ) const OVERRIDE { return TF_PROJECTILE_THROWABLE; }
+	int	GetProjectileType( void ) const OVERRIDE { return TF_PROJECTILE_THROWABLE; }
 
-	virtual void OnHit( CBaseEntity *pOther );
+	void OnHit( CBaseEntity *pOther ) override;
 	//virtual void Detonate();		// Timer based Explode
 	virtual void Misfire()			{ }
 	virtual void Explode();			// Explode Helper
-	virtual void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
+	void Explode( trace_t *pTrace, int bitsDamageType ) OVERRIDE;
 
 	virtual void ApplyBlastDamage( CTFPlayer *pThrower, Vector vecOrigin )												{ }
 	virtual bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace )									{ return false; }
 	virtual void ExplodeEffectOnTarget( CTFPlayer *pThrower, CTFPlayer *pTarget, CBaseCombatCharacter *pBaseTarget )	{ }
 
-	virtual float		GetDamage()							{ return 0.0f; }
+	float		GetDamage() override							{ return 0.0f; }
 	virtual float		GetDamageRadius() const				{ return 250.0f; }
 
 	virtual const char *GetExplodeEffectParticle() const	{ return GetTeamNumber() == TF_TEAM_RED ? "" : ""; }
@@ -158,7 +158,7 @@ public:
 #endif	// GAME_DLL
 
 #ifdef CLIENT_DLL
-	virtual const char*	GetTrailParticleName( void )		{ return GetTeamNumber() == TF_TEAM_RED ? "trail_basic_red" : "trail_basic_blue"; }
+	const char*	GetTrailParticleName( void ) override		{ return GetTeamNumber() == TF_TEAM_RED ? "trail_basic_red" : "trail_basic_blue"; }
 #endif
 
 protected:
@@ -179,17 +179,17 @@ public:
 	DECLARE_CLASS( CTFProjectile_ThrowableRepel, CTFProjectile_Throwable );
 	DECLARE_NETWORKCLASS();
 
-	virtual void		SetCustomPipebombModel()			{ SetModel( "models/weapons/c_models/c_balloon_default.mdl" ); }
+	void		SetCustomPipebombModel() override			{ SetModel( "models/weapons/c_models/c_balloon_default.mdl" ); }
 	virtual bool		ExplodesOnHit()						{ return true; }
 
 #ifdef GAME_DLL
-	virtual void OnHit( CBaseEntity *pOther );
+	void OnHit( CBaseEntity *pOther ) override;
 
-	virtual float		GetDamage()							{ return RemapVal( m_flChargePercent, 0, 1, 20.0f, 50.0f ); }
-	virtual float		GetDamageRadius() const				{ return 0.0f; }
+	float		GetDamage() override							{ return RemapVal( m_flChargePercent, 0, 1, 20.0f, 50.0f ); }
+	float		GetDamageRadius() const override				{ return 0.0f; }
 
-	virtual const char *GetExplodeEffectParticle() const	{ return "Explosion_bubbles"; }
-	virtual const char *GetExplodeEffectSound()	const		{ return ""; }
+	const char *GetExplodeEffectParticle() const override	{ return "Explosion_bubbles"; }
+	const char *GetExplodeEffectSound()	const override		{ return ""; }
 
 #endif	// GAME_DLL
 
@@ -202,17 +202,17 @@ public:
 	DECLARE_CLASS( CTFProjectile_ThrowableBrick, CTFProjectile_Throwable );
 	DECLARE_NETWORKCLASS();
 
-	virtual void		SetCustomPipebombModel()			{ SetModel( "models/weapons/c_models/c_bread/c_bread_plainloaf.mdl" ); }
+	void		SetCustomPipebombModel() override			{ SetModel( "models/weapons/c_models/c_bread/c_bread_plainloaf.mdl" ); }
 	virtual bool		ExplodesOnHit()						{ return false; }
 
 #ifdef GAME_DLL
-	virtual void OnHit( CBaseEntity *pOther );
+	void OnHit( CBaseEntity *pOther ) override;
 
-	virtual float		GetDamage()							{ return RemapVal( m_flChargePercent, 0, 1, 40.0f, 70.0f ); }
-	virtual float		GetDamageRadius() const				{ return 0.0f; }
+	float		GetDamage() override							{ return RemapVal( m_flChargePercent, 0, 1, 40.0f, 70.0f ); }
+	float		GetDamageRadius() const override				{ return 0.0f; }
 
-	virtual const char *GetExplodeEffectParticle() const	{ return ""; }
-	virtual const char *GetExplodeEffectSound()	const		{ return ""; }
+	const char *GetExplodeEffectParticle() const override	{ return ""; }
+	const char *GetExplodeEffectSound()	const override		{ return ""; }
 
 #endif	// GAME_DLL
 
@@ -225,22 +225,22 @@ public:
 	DECLARE_CLASS( CTFProjectile_ThrowableBreadMonster, CTFProjectile_Throwable );
 	DECLARE_NETWORKCLASS();
 
-	virtual void		SetCustomPipebombModel()			{ SetModel( "models/weapons/c_models/c_breadmonster/c_breadmonster.mdl" ); }
+	void		SetCustomPipebombModel() override			{ SetModel( "models/weapons/c_models/c_breadmonster/c_breadmonster.mdl" ); }
 	virtual bool		ExplodesOnHit()						{ return true; }
 
 #ifdef GAME_DLL
-	virtual int			GetProjectileType( void ) const OVERRIDE { return TF_PROJECTILE_BREAD_MONSTER; }
+	int			GetProjectileType( void ) const OVERRIDE { return TF_PROJECTILE_BREAD_MONSTER; }
 
-	virtual void OnHit( CBaseEntity *pOther );
-	virtual void Detonate();		// Timer based 'Explode' Just Remove
-	virtual void Explode( trace_t *pTrace, int bitsDamageType );
+	void OnHit( CBaseEntity *pOther ) override;
+	void Detonate() override;		// Timer based 'Explode' Just Remove
+	void Explode( trace_t *pTrace, int bitsDamageType ) override;
 
-	virtual float		GetDamage()							{ return RemapVal( m_flChargePercent, 0, 1, 40.0f, 85.0f ); }
-	virtual float		GetDamageRadius() const				{ return 0.0f; }
+	float		GetDamage() override							{ return RemapVal( m_flChargePercent, 0, 1, 40.0f, 85.0f ); }
+	float		GetDamageRadius() const override				{ return 0.0f; }
 
-	virtual const char *GetExplodeEffectParticle() const	{ return "breadjar_impact"; }
-	virtual const char *GetThrowSoundEffect() const			{ return "Weapon_bm_throwable.throw"; }
-	virtual const char *GetExplodeEffectSound()	const		{ return "Weapon_bm_throwable.smash"; }
+	const char *GetExplodeEffectParticle() const override	{ return "breadjar_impact"; }
+	const char *GetThrowSoundEffect() const override			{ return "Weapon_bm_throwable.throw"; }
+	const char *GetExplodeEffectSound()	const override		{ return "Weapon_bm_throwable.smash"; }
 #endif	// GAME_DLL
 
 };

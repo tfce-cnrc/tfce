@@ -40,25 +40,25 @@ public:
 					CTeleportVortex();
 	virtual			~CTeleportVortex();
 
-	virtual void	Spawn( void );
-	virtual void	Precache( void );
+	void	Spawn( void ) override;
+	void	Precache( void ) override;
 
 #ifdef CLIENT_DLL
 	void			PlayBookAnimation( const char *pAnimName );
 
-	virtual void	OnDataChanged(DataUpdateType_t updateType);
-	virtual void	ClientThink();
-	virtual void	BuildTransformations( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed );
+	void	OnDataChanged(DataUpdateType_t updateType) override;
+	void	ClientThink() override;
+	void	BuildTransformations( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList &boneComputed ) override;
 
 	void			DestroyParticleEffect();
 #else
 	void			SetupVortex( bool bIsDeathVortex, bool bSplitTeam = false );
 	void			VortexThink();
 
-	virtual bool	KeyValue( const char *szKeyName, const char *szValue );
-	virtual int		UpdateTransmitState( void );
-	virtual void	StartTouch( CBaseEntity *pOther );
-	virtual void	Touch( CBaseEntity *pOther ); 
+	bool	KeyValue( const char *szKeyName, const char *szValue ) override;
+	int		UpdateTransmitState( void ) override;
+	void	StartTouch( CBaseEntity *pOther ) override;
+	void	Touch( CBaseEntity *pOther ) override; 
 
 	void			SetAdvantageTeam( inputdata_t &inputdata );
 #endif

@@ -29,9 +29,9 @@ public:
 
 	DECLARE_DATADESC();
 
-	virtual void Spawn( void );
-	virtual void Precache( void );
-	virtual void Activate( void );
+	void Spawn( void ) override;
+	void Precache( void ) override;
+	void Activate( void ) override;
 
 	// Inputs
 	void	InputSetActive( inputdata_t &inputdata );

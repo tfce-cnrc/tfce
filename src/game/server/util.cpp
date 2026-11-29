@@ -68,14 +68,14 @@ class CEntityFactoryDictionary : public IEntityFactoryDictionary
 public:
 	CEntityFactoryDictionary();
 
-	virtual void InstallFactory( IEntityFactory *pFactory, const char *pClassName );
-	virtual IServerNetworkable *Create( const char *pClassName );
-	virtual void Destroy( const char *pClassName, IServerNetworkable *pNetworkable );
-	virtual const char *GetCannonicalName( const char *pClassName );
+	void InstallFactory( IEntityFactory *pFactory, const char *pClassName ) override;
+	IServerNetworkable *Create( const char *pClassName ) override;
+	void Destroy( const char *pClassName, IServerNetworkable *pNetworkable ) override;
+	const char *GetCannonicalName( const char *pClassName ) override;
 	void ReportEntitySizes();
 
 private:
-	IEntityFactory *FindFactory( const char *pClassName );
+	IEntityFactory *FindFactory( const char *pClassName ) override;
 public:
 	CUtlDict< IEntityFactory *, unsigned short > m_Factories;
 };
@@ -313,7 +313,7 @@ class CTracePassFilter : public CTraceFilter
 public:
 	CTracePassFilter( IHandleEntity *pPassEnt ) : m_pPassEnt( pPassEnt ) {}
 
-	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		if ( !StandardFilterRules( pHandleEntity, contentsMask ) )
 			return false;
@@ -1518,7 +1518,7 @@ float UTIL_WaterLevel( const Vector &position, float minz, float maxz )
 class CWaterTraceFilter : public CTraceFilter
 {
 public:
-	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
+	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		CBaseEntity *pCollide = EntityFromEntityHandle( pHandleEntity );
 
@@ -1672,8 +1672,8 @@ public:
 	CPrecacheOtherList( char const *name ) : CAutoGameSystem( name )
 	{
 	}
-	virtual void LevelInitPreEntity();
-	virtual void LevelShutdownPostEntity();
+	void LevelInitPreEntity() override;
+	void LevelShutdownPostEntity() override;
 
 	bool AddOrMarkPrecached( const char *pClassname );
 
@@ -2010,7 +2010,7 @@ public:
 	{
 	}
 
-	void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		m_checkCluster = -1;
 		m_lastcheck = 1;

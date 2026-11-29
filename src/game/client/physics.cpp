@@ -44,21 +44,21 @@ public:
 	CCollisionEvent( void );
 
 	void	ObjectSound( int index, vcollisionevent_t *pEvent );
-	void	PreCollision( vcollisionevent_t *pEvent ) {}
-	void	PostCollision( vcollisionevent_t *pEvent );
-	void	Friction( IPhysicsObject *pObject, float energy, int surfaceProps, int surfacePropsHit, IPhysicsCollisionData *pData );
+	void	PreCollision( vcollisionevent_t *pEvent ) override {}
+	void	PostCollision( vcollisionevent_t *pEvent ) override;
+	void	Friction( IPhysicsObject *pObject, float energy, int surfaceProps, int surfacePropsHit, IPhysicsCollisionData *pData ) override;
 
 	void	BufferTouchEvents( bool enable ) { m_bBufferTouchEvents = enable; }
 
-	void	StartTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData );
-	void	EndTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData );
+	void	StartTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData ) override;
+	void	EndTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData ) override;
 
-	void	FluidStartTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid );
-	void	FluidEndTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid );
-	void	PostSimulationFrame() {}
+	void	FluidStartTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid ) override;
+	void	FluidEndTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid ) override;
+	void	PostSimulationFrame() override {}
 
-	virtual void ObjectEnterTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject ) {}
-	virtual void ObjectLeaveTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject ) {}
+	void ObjectEnterTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject ) override {}
+	void ObjectLeaveTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject ) override {}
 
 	float	DeltaTimeSinceLastFluid( CBaseEntity *pEntity );
 	void	FrameUpdate( void );
@@ -67,18 +67,18 @@ public:
 	void	UpdateTouchEvents( void );
 
 	// IPhysicsCollisionSolver
-	int		ShouldCollide( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1 );
+	int		ShouldCollide( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1 ) override;
 #if _DEBUG
 	int		ShouldCollide_2( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1 );
 #endif
 	// debugging collision problem in TF2
-	int		ShouldSolvePenetration( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1, float dt );
-	bool	ShouldFreezeObject( IPhysicsObject *pObject ) { return true; }
-	int		AdditionalCollisionChecksThisTick( int currentChecksDone ) { return 0; }
-	bool ShouldFreezeContacts( IPhysicsObject **pObjectList, int objectCount )  { return true; }
+	int		ShouldSolvePenetration( IPhysicsObject *pObj0, IPhysicsObject *pObj1, void *pGameData0, void *pGameData1, float dt ) override;
+	bool	ShouldFreezeObject( IPhysicsObject *pObject ) override { return true; }
+	int		AdditionalCollisionChecksThisTick( int currentChecksDone ) override { return 0; }
+	bool ShouldFreezeContacts( IPhysicsObject **pObjectList, int objectCount ) override  { return true; }
 
 	// IPhysicsObjectEvent
-	virtual void ObjectWake( IPhysicsObject *pObject )
+	void ObjectWake( IPhysicsObject *pObject ) override
 	{
 		C_BaseEntity *pEntity = static_cast<C_BaseEntity *>(pObject->GetGameData());
 		if (pEntity && pEntity->HasDataObjectType(VPHYSICSWATCHER))
@@ -87,7 +87,7 @@ public:
 		}
 	}
 
-	virtual void ObjectSleep( IPhysicsObject *pObject )
+	void ObjectSleep( IPhysicsObject *pObject ) override
 	{
 		C_BaseEntity *pEntity = static_cast<C_BaseEntity *>(pObject->GetGameData());
 		if ( pEntity && pEntity->HasDataObjectType( VPHYSICSWATCHER ) )
@@ -325,21 +325,21 @@ public:
 	}
 
 	// HACKHACK: PhysicsDLLInit() is called explicitly because it requires a parameter
-	virtual bool Init();
-	virtual void Shutdown();
+	bool Init() override;
+	void Shutdown() override;
 
 	// Level init, shutdown
-	virtual void LevelInitPreEntity();
-	virtual void LevelInitPostEntity();
+	void LevelInitPreEntity() override;
+	void LevelInitPostEntity() override;
 
 	// The level is shutdown in two parts
-	virtual void LevelShutdownPreEntity();
+	void LevelShutdownPreEntity() override;
 	
-	virtual void LevelShutdownPostEntity();
+	void LevelShutdownPostEntity() override;
 
 	void AddImpactSound( void *pGameData, IPhysicsObject *pObject, int surfaceProps, int surfacePropsHit, float volume, float speed );
 
-	virtual void Update( float frametime );
+	void Update( float frametime ) override;
 
 	void PhysicsSimulate();
 

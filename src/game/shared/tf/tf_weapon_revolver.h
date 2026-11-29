@@ -36,33 +36,33 @@ public:
 	CTFRevolver();
 	~CTFRevolver() {}
 
-	virtual int		GetWeaponID( void ) const			{ return TF_WEAPON_REVOLVER; }
+	int		GetWeaponID( void ) const override			{ return TF_WEAPON_REVOLVER; }
 	virtual int		GetDamageType( void ) const;
 
-	virtual bool	CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget = NULL ) OVERRIDE;
+	bool	CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget = NULL ) OVERRIDE;
 
-	virtual void	PrimaryAttack( void );
-	virtual float	GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const OVERRIDE;
+	void	PrimaryAttack( void ) override;
+	float	GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const OVERRIDE;
 
-	virtual bool	DefaultReload( int iClipSize1, int iClipSize2, int iActivity );
-	virtual bool	ShouldReloadSilently() OVERRIDE;
+	bool	DefaultReload( int iClipSize1, int iClipSize2, int iActivity ) override;
+	bool	ShouldReloadSilently() OVERRIDE;
 
 	bool			CanHeadshot( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return (iMode == 1); };
 
 	bool			SapperKillsCollectCrits( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, sapper_kills_collect_crits ); return (iMode == 1); };
 
-	virtual bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
-	virtual bool		Deploy( void );
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool		Deploy( void ) override;
 	
 	int					GetCount( void );
 	const char*			GetEffectLabelText( void );
 	float				GetProgress( void ) { return 0.f; }
 
 #ifdef CLIENT_DLL
-	virtual void	GetWeaponCrosshairScale( float &flScale );
+	void	GetWeaponCrosshairScale( float &flScale ) override;
 #else
-	virtual void	Detach();
-	virtual float	GetProjectileDamage( void );
+	void	Detach() override;
+	float	GetProjectileDamage( void ) override;
 #endif
 
 private:

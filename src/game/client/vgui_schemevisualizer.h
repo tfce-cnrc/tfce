@@ -21,10 +21,10 @@ public:
 	virtual ~CSchemeVisualizer();
 
 private:
-	virtual void	PerformLayout();
+	void	PerformLayout() override;
 
 private:
-	virtual void OnTick();
+	void OnTick() override;
 
 	enum ListDataType_t
 	{

@@ -82,29 +82,29 @@ class CBaseObject : public CBaseCombatCharacter, public IHasBuildPoints, public 
 public:
 	CBaseObject();
 
-	virtual void	UpdateOnRemove( void );
+	void	UpdateOnRemove( void ) override;
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();
 
-	virtual bool	IsBaseObject( void ) const { return true; }
+	bool	IsBaseObject( void ) const override { return true; }
 
 	virtual void	BaseObjectThink( void );
 	//virtual void	LostPowerThink( void );
 	virtual CTFPlayer *GetOwner( void );
 
 	// Creation
-	virtual void	Precache();
-	virtual void	Spawn( void );
+	void	Precache() override;
+	void	Spawn( void ) override;
 	virtual void	FirstSpawn( void );
 
-	virtual bool	ShouldCollide( int collisionGroup, int contentsMask ) const;
+	bool	ShouldCollide( int collisionGroup, int contentsMask ) const override;
 
 	virtual void	SetBuilder( CTFPlayer *pBuilder );
 	virtual void	SetType( int iObjectType );
 	int				ObjectType( ) const;
 
-	virtual int		BloodColor( void ) { return BLOOD_COLOR_MECH; }
+	int		BloodColor( void ) override { return BLOOD_COLOR_MECH; }
 
 	// Building
 	virtual float	GetTotalTime( void );
@@ -124,7 +124,7 @@ public:
 	void			ReattachChildren( void );
 	
 	// I've finished building the specified object on the specified build point
-	virtual int		FindObjectOnBuildPoint( CBaseObject *pObject );
+	int		FindObjectOnBuildPoint( CBaseObject *pObject ) override;
 	
 	virtual bool	StartBuilding( CBaseEntity *pPlayer );
 	virtual void	SetStartBuildingModel( void ) {}
@@ -149,8 +149,8 @@ public:
 	// Damage
 	void			SetHealth( float flHealth );
 	float			GetHealth() { return m_flHealth; }
-	virtual void	TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
-	virtual int		OnTakeDamage( const CTakeDamageInfo &info );
+	void	TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
+	int		OnTakeDamage( const CTakeDamageInfo &info ) override;
 	bool			PassDamageOntoChildren( const CTakeDamageInfo &info, float *flDamageLeftOver );
 	virtual bool	Construct( float flHealth );
 
@@ -168,7 +168,7 @@ public:
 	void DestroyScreens( void );
 
 	// Data
-	virtual Class_T	Classify( void );
+	Class_T	Classify( void ) override;
 	virtual int		GetType( void ) const;
 	virtual CTFPlayer *GetBuilder( void ) const;
 	CTFTeam			*GetTFTeam( void ) { return (CTFTeam*)GetTeam(); };
@@ -200,7 +200,7 @@ public:
 	virtual void	MakeMiniBuilding( CTFPlayer* pPlayer );
 	virtual void	MakeDisposableBuilding( CTFPlayer *pPlayer );
 
-	virtual void	ChangeTeam( int iTeamNum ) OVERRIDE;			// Assign this entity to a team.
+	void	ChangeTeam( int iTeamNum ) OVERRIDE;			// Assign this entity to a team.
 
 	// Handling object inactive
 	virtual bool	ShouldBeActive( void );
@@ -240,7 +240,7 @@ public:
 	// Derive to customize an object's attached version
 	virtual	void	SetupAttachedVersion( void ) { return; }
 
-	virtual int		DrawDebugTextOverlays( void );
+	int		DrawDebugTextOverlays( void ) override;
 
 	void			RotateBuildAngles( void );
 
@@ -254,12 +254,12 @@ public:
 
 	void			CreateObjectGibs( void );
 	CTFAmmoPack*	CreateAmmoPack( const char *pchModel, int nMetal );
-	virtual void	SetModel( const char *pModel );
+	void	SetModel( const char *pModel ) override;
 
 	const char		*GetResponseRulesModifier( void );
 
 	// Map Placed
-	virtual void	Activate( void );
+	void	Activate( void ) override;
 	virtual void	InitializeMapPlacedObject( void );
 
 	bool			CannotDie() const { return m_bCannotDie; }
@@ -296,11 +296,11 @@ public:
 	bool			IsUsingReverseBuild( void ){ return ( GetReversesBuildingConstructionSpeed() != 0.0f ); }
 	void			ResetPlacement( void );
 
-	virtual bool TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr );
+	bool TestHitboxes( const Ray_t &ray, unsigned int fContentsMask, trace_t& tr ) override;
 
 	// IScorer interface
-	virtual CBasePlayer *GetScorer( void ) { return ( CBasePlayer *)GetBuilder(); }
-	virtual CBasePlayer *GetAssistant( void ) { return NULL; }
+	CBasePlayer *GetScorer( void ) override { return ( CBasePlayer *)GetBuilder(); }
+	CBasePlayer *GetAssistant( void ) override { return NULL; }
 
 	// Achievement tracking
 	// Achievement data storage
@@ -325,27 +325,27 @@ public:
 	float				GetConstructionStartTime( void ) { return m_flConstructionStartTime; }
 
 // IHasBuildPoints
-	virtual int			GetNumBuildPoints( void ) const;
-	virtual bool		GetBuildPoint( int iPoint, Vector &vecOrigin, QAngle &vecAngles );
-	virtual int			GetBuildPointAttachmentIndex( int iPoint ) const;
-	virtual bool		CanBuildObjectOnBuildPoint( int iPoint, int iObjectType );
-	virtual void		SetObjectOnBuildPoint( int iPoint, CBaseObject *pObject );
-	virtual float		GetMaxSnapDistance( int iBuildPoint );
-	virtual bool		ShouldCheckForMovement( void ) { return true; }
-	virtual int			GetNumObjectsOnMe();
+	int			GetNumBuildPoints( void ) const override;
+	bool		GetBuildPoint( int iPoint, Vector &vecOrigin, QAngle &vecAngles ) override;
+	int			GetBuildPointAttachmentIndex( int iPoint ) const override;
+	bool		CanBuildObjectOnBuildPoint( int iPoint, int iObjectType ) override;
+	void		SetObjectOnBuildPoint( int iPoint, CBaseObject *pObject ) override;
+	float		GetMaxSnapDistance( int iBuildPoint ) override;
+	bool		ShouldCheckForMovement( void ) override { return true; }
+	int			GetNumObjectsOnMe() override;
 	virtual CBaseEntity	*GetFirstFriendlyObjectOnMe( void );
-	virtual CBaseObject *GetObjectOfTypeOnMe( int iObjectType );
-	virtual void		RemoveAllObjects( void );
+	CBaseObject *GetObjectOfTypeOnMe( int iObjectType ) override;
+	void		RemoveAllObjects( void ) override;
 
 // IServerNetworkable.
-	virtual int		UpdateTransmitState( void );
-	virtual int		ShouldTransmit( const CCheckTransmitInfo *pInfo );
-	virtual void	SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways );
+	int		UpdateTransmitState( void ) override;
+	int		ShouldTransmit( const CCheckTransmitInfo *pInfo ) override;
+	void	SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways ) override;
 	
 	bool			IsMiniBuilding( void ) const { return m_bMiniBuilding; }
 	bool			IsDisposableBuilding( void ) const { return m_bDisposableBuilding; }
 
-	virtual bool ShouldBlockNav() const OVERRIDE { return false; }
+	bool ShouldBlockNav() const OVERRIDE { return false; }
 
 	bool			IsMapPlaced( void ){ return m_bWasMapPlaced; }
 

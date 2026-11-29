@@ -144,7 +144,7 @@ namespace
 			_frame->Repaint();
 		}
 		
-		void OnCursorMoved(int x, int y)
+		void OnCursorMoved(int x, int y) override
 		{
 			if (!_dragging)
 				return;
@@ -162,7 +162,7 @@ namespace
 			_frame->Repaint();
 		}
 		
-		void OnMousePressed(MouseCode code)
+		void OnMousePressed(MouseCode code) override
 		{
 			if (code == MOUSE_LEFT)
 			{ 
@@ -189,12 +189,12 @@ namespace
 			}
 		}
 
-		void OnMouseDoublePressed(MouseCode code)
+		void OnMouseDoublePressed(MouseCode code) override
 		{
 			GetParent()->OnMouseDoublePressed(code);
 		}
 
-		void Paint()
+		void Paint() override
 		{
 			// draw the grab handle in the bottom right of the frame
 			surface()->DrawSetTextFont(_marlettFont);
@@ -205,7 +205,7 @@ namespace
 			surface()->DrawUnicodeChar('p'); 
 		}
 
-		void PaintBackground()
+		void PaintBackground() override
 		{
 			// draw the grab handle in the bottom right of the frame
 			surface()->DrawSetTextFont(_marlettFont);
@@ -216,19 +216,19 @@ namespace
 			surface()->DrawUnicodeChar('o'); 
 		}
 		
-		void OnMouseReleased(MouseCode code)
+		void OnMouseReleased(MouseCode code) override
 		{
 			_dragging = false;
 			input()->SetMouseCapture(NULL);
 		}
 
-		void OnMouseCaptureLost()
+		void OnMouseCaptureLost() override
 		{
 			Panel::OnMouseCaptureLost();
 			_dragging = false;
 		}
 
-		void ApplySchemeSettings(IScheme *pScheme)
+		void ApplySchemeSettings(IScheme *pScheme) override
 		{
 			Panel::ApplySchemeSettings(pScheme);
 			bool isSmall = ((Frame *)GetParent())->IsSmallCaption();
@@ -266,7 +266,7 @@ namespace
 		{
 		}
 		
-		void moved(int dx, int dy)
+		void moved(int dx, int dy) override
 		{
 			if (!_frame->IsMoveable())
 				return;
@@ -524,7 +524,7 @@ namespace vgui
 			SetBlockDragChaining( true );
 		}
 		
-		virtual void ApplySchemeSettings(IScheme *pScheme)
+		void ApplySchemeSettings(IScheme *pScheme) override
 		{
 			Button::ApplySchemeSettings(pScheme);
 			
@@ -541,7 +541,7 @@ namespace vgui
 			SetDisabledLook(_disabledLook);
 		}
 		
-		virtual IBorder *GetBorder(bool depressed, bool armed, bool selected, bool keyfocus)
+		IBorder *GetBorder(bool depressed, bool armed, bool selected, bool keyfocus) override
 		{
 			if (_disabledLook)
 			{
@@ -574,7 +574,7 @@ namespace vgui
 			}
 		}
 
-        virtual void PerformLayout()
+        void PerformLayout() override
         {
             Button::PerformLayout();
             Repaint();
@@ -582,7 +582,7 @@ namespace vgui
 		
 		// Don't request focus.
 		// This will keep items in the listpanel selected.
-		virtual void OnMousePressed(MouseCode code)
+		void OnMousePressed(MouseCode code) override
 		{
 			if (!IsEnabled())
 				return;
@@ -658,7 +658,7 @@ public:
 		}
 	}
 
-	virtual void ApplySchemeSettings(IScheme *pScheme)
+	void ApplySchemeSettings(IScheme *pScheme) override
 	{
 		BaseClass::ApplySchemeSettings(pScheme);
 
@@ -678,12 +678,12 @@ public:
 		SetEnabled(IsEnabled());
 	}
 	
-	virtual IBorder *GetBorder(bool depressed, bool armed, bool selected, bool keyfocus)
+	IBorder *GetBorder(bool depressed, bool armed, bool selected, bool keyfocus) override
 	{
 		return NULL;
 	}
 
-	virtual void SetEnabled(bool state)
+	void SetEnabled(bool state) override
 	{
 		Button::SetEnabled(state);
 		
@@ -716,7 +716,7 @@ public:
 		_respond = state;
 	}
 
-	virtual void OnMousePressed(MouseCode code)
+	void OnMousePressed(MouseCode code) override
 	{
 		// button may look enabled but not be responsive
 		if (!_respond)
@@ -725,7 +725,7 @@ public:
 		BaseClass::OnMousePressed(code);
 	}
 
-	virtual void OnMouseDoublePressed(MouseCode code)
+	void OnMouseDoublePressed(MouseCode code) override
 	{
 		// button may look enabled but not be responsive
 		if (!_respond)

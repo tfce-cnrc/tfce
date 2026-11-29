@@ -50,13 +50,13 @@ abstract_class CBaseNPCMaker : public CBaseEntity
 public:
 	DECLARE_CLASS( CBaseNPCMaker, CBaseEntity );
 
-	void Spawn( void );
-	virtual int	ObjectCaps( void ) { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
+	void Spawn( void ) override;
+	int	ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 	void MakerThink( void );
 	bool HumanHullFits( const Vector &vecLocation );
 	bool CanMakeNPC( bool bIgnoreSolidEntities = false );
 
-	virtual void DeathNotice( CBaseEntity *pChild );// NPC maker children use this to tell the NPC maker that they have died.
+	void DeathNotice( CBaseEntity *pChild ) override;// NPC maker children use this to tell the NPC maker that they have died.
 	virtual void MakeNPC( void ) = 0;
 
 	virtual	void ChildPreSpawn( CAI_BaseNPC *pChild ) {};
@@ -108,9 +108,9 @@ public:
 
 	CNPCMaker( void );
 
-	void Precache( void );
+	void Precache( void ) override;
 
-	virtual void MakeNPC( void );
+	void MakeNPC( void ) override;
 
 	DECLARE_DATADESC();
 	
@@ -132,10 +132,10 @@ public:
 		m_iMinSpawnDistance = 0;
 	}
 
-	virtual void Precache();
+	void Precache() override;
 
 	virtual CNPCSpawnDestination *FindSpawnDestination();
-	virtual void MakeNPC( void );
+	void MakeNPC( void ) override;
 	void MakeNPCInRadius( void );
 	void MakeNPCInLine( void );
 	virtual void MakeMultipleNPCS( int nNPCs );

@@ -28,11 +28,11 @@ public:
 	CTFMedicCallerPanel( vgui::Panel *parent, const char *name );
 	~CTFMedicCallerPanel( void );
 
-	virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
-	virtual void PerformLayout( void );
-	virtual void OnTick( void );
-	virtual void PaintBackground( void );
-	virtual void Paint( void );
+	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
+	void PerformLayout( void ) override;
+	void OnTick( void ) override;
+	void PaintBackground( void ) override;
+	void Paint( void ) override;
 
 	virtual const char *GetControlSettingFile() const { return "resource/UI/MedicCallerPanel.res"; }
 	
@@ -41,7 +41,7 @@ public:
 	void	SetMedicCallerType( MedicCallerType nType );
 	static void AddMedicCaller( C_BaseEntity *pEntity, float flDuration, Vector &vecOffset, MedicCallerType nType = CALLER_TYPE_NORMAL );
 	
-	virtual void FireGameEvent( IGameEvent *event );
+	void FireGameEvent( IGameEvent *event ) override;
 
 protected:
 	C_BaseEntity	*GetEntity() const { return m_hEntity; }

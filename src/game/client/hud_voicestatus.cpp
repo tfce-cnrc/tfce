@@ -28,10 +28,10 @@ public:
 
 	CHudVoiceSelfStatus( const char *name );
 
-	virtual bool ShouldDraw();	
-	virtual void Paint();
-	virtual void VidInit();
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
+	bool ShouldDraw() override;	
+	void Paint() override;
+	void VidInit() override;
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
 
 private:
 	CHudTexture *m_pVoiceIcon;
@@ -93,12 +93,12 @@ public:
 	CHudVoiceStatus( const char *name );
 	~CHudVoiceStatus( void );
 
-	virtual bool ShouldDraw();	
-	virtual void Paint();
-	virtual void VidInit();
-	virtual void Init();
-	virtual void OnThink();
-	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
+	bool ShouldDraw() override;	
+	void Paint() override;
+	void VidInit() override;
+	void Init() override;
+	void OnThink() override;
+	void ApplySchemeSettings(vgui::IScheme *pScheme) override;
 
 protected:
 	void ClearActiveList();

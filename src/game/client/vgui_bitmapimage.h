@@ -38,12 +38,12 @@ public:
 
 	void DoPaint( vgui::VPANEL panel, float yaw = 0, float flAlphaModulate = 1.0f );
 	void DoPaint( int x, int y, int w, int h, float yaw = 0, float flAlphaModulate = 1.0f );
-	void Paint( );
+	void Paint( ) override;
 	void SetColor( const Color& clr );
-	Color GetColor( );
+	Color GetColor( ) override;
 	void GetColor( int& r,int& g,int& b,int& a );
-	void GetSize( int& wide, int& tall );
-	void SetPos( int x, int y );
+	void GetSize( int& wide, int& tall ) override;
+	void SetPos( int x, int y ) override;
 	void SetRenderSize( int x, int y );
 
 	void SetImageFile( const char *newImage );

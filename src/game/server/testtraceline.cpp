@@ -19,8 +19,8 @@ class CTestTraceline : public CPointEntity
 public:
 	DECLARE_CLASS( CTestTraceline, CPointEntity );
 
-	void	Spawn( void );
-	int  	UpdateTransmitState();
+	void	Spawn( void ) override;
+	int  	UpdateTransmitState() override;
 
 	DECLARE_SERVERCLASS();
 	DECLARE_DATADESC();

@@ -51,31 +51,31 @@ public:
 
 	CTFLunchBox();
 
-	virtual void	UpdateOnRemove( void ) OVERRIDE;
-	virtual void	Precache() OVERRIDE;
-	virtual int		GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_LUNCHBOX; }
-	virtual void	PrimaryAttack() OVERRIDE;
-	virtual void	SecondaryAttack() OVERRIDE;
-	virtual void	WeaponReset( void ) OVERRIDE;
-	virtual bool	UsesPrimaryAmmo() OVERRIDE;
+	void	UpdateOnRemove( void ) OVERRIDE;
+	void	Precache() OVERRIDE;
+	int		GetWeaponID( void ) const OVERRIDE { return TF_WEAPON_LUNCHBOX; }
+	void	PrimaryAttack() OVERRIDE;
+	void	SecondaryAttack() OVERRIDE;
+	void	WeaponReset( void ) OVERRIDE;
+	bool	UsesPrimaryAmmo() OVERRIDE;
 
 	virtual bool	DropAllowed( void );
 	int				GetLunchboxType( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return iMode; };
 
 	void			DrainAmmo( bool bForceCooldown = false );
 
-	virtual void	Detach( void ) OVERRIDE;
-	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) OVERRIDE;
+	void	Detach( void ) OVERRIDE;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) OVERRIDE;
 
 #ifdef GAME_DLL
 	void			ApplyBiteEffects( CTFPlayer *pPlayer );
-	virtual void	OnResourceMeterFilled() OVERRIDE;
+	void	OnResourceMeterFilled() OVERRIDE;
 #endif
 
 	virtual void		SwitchBodyGroups( void );
-	virtual bool		UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState ) OVERRIDE;
-	virtual bool		IsBroken( void ) const OVERRIDE { return m_bBroken; }
-	virtual void		SetBroken( bool bBroken ) OVERRIDE;
+	bool		UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState ) OVERRIDE;
+	bool		IsBroken( void ) const OVERRIDE { return m_bBroken; }
+	void		SetBroken( bool bBroken ) OVERRIDE;
 
 #ifdef CLIENT_DLL
 	static void RecvProxy_Broken( const CRecvProxyData *pData, void *pStruct, void *pOut );
@@ -104,17 +104,17 @@ public:
 
 	CTFLunchBox_Drink();
 
-	bool				AllowTaunts( void ) { return false; }
+	bool				AllowTaunts( void ) override { return false; }
 
-	virtual bool		DropAllowed( void ) { return false; }
+	bool		DropAllowed( void ) override { return false; }
 
 	const char*			GetEffectLabelText( void )	{ return "#TF_ENERGYDRINK"; }
 	float				GetProgress( void ) { return GetEffectBarProgress(); }
-	virtual float		InternalGetEffectBarRechargeTime( void ) { return TF_SANDWICH_REGENTIME; }
+	float		InternalGetEffectBarRechargeTime( void ) override { return TF_SANDWICH_REGENTIME; }
 
 #ifdef CLIENT_DLL
-	virtual const char* ModifyEventParticles( const char* token );
-	virtual bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
+	const char* ModifyEventParticles( const char* token ) override;
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
 #endif
 };
 

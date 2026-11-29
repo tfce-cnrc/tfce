@@ -88,10 +88,10 @@ class CAccumBuffProxy : public IMaterialProxy
 public:
 	CAccumBuffProxy();
 	virtual ~CAccumBuffProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( void *pC_BaseEntity );
-	virtual void Release( void ) { delete this; }
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( void *pC_BaseEntity ) override;
+	void Release( void ) override { delete this; }
+	IMaterial *GetMaterial() override;
 
 private:
 	IMaterialVar *m_pTexture0;

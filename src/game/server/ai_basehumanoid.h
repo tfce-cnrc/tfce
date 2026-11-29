@@ -22,18 +22,18 @@ class CAI_BaseHumanoid : public CAI_BaseHumanoidBase
 	DECLARE_CLASS( CAI_BaseHumanoid, CAI_BaseHumanoidBase );
 
 public:
-	bool HandleInteraction(int interactionType, void *data, CBaseCombatCharacter* sourceEnt);
+	bool HandleInteraction(int interactionType, void *data, CBaseCombatCharacter* sourceEnt) override;
 
 	// Tasks
-	virtual void StartTask( const Task_t *pTask );
-	virtual void RunTask( const Task_t *pTask );
-	virtual void BuildScheduleTestBits( );
+	void StartTask( const Task_t *pTask ) override;
+	void RunTask( const Task_t *pTask ) override;
+	void BuildScheduleTestBits( ) override;
 
 	// Navigation
-	bool OnMoveBlocked( AIMoveResult_t *pResult );
+	bool OnMoveBlocked( AIMoveResult_t *pResult ) override;
 
 	// Damage
-	void TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator );
+	void TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) override;
 
 	// Various start tasks
 	virtual	void StartTaskRangeAttack1( const Task_t *pTask );
@@ -42,7 +42,7 @@ public:
 	virtual void RunTaskRangeAttack1( const Task_t *pTask );
 
 	// Purpose: check ammo
-	virtual void CheckAmmo( void );
+	void CheckAmmo( void ) override;
 };
 
 //-----------------------------------------------------------------------------

@@ -138,9 +138,9 @@ public:
 						CNetGraphPanel( VPANEL parent );
 	virtual				~CNetGraphPanel( void );
 
-	virtual void		ApplySchemeSettings(IScheme *pScheme);
-	virtual void		Paint();
-	virtual void		OnTick( void );
+	void		ApplySchemeSettings(IScheme *pScheme) override;
+	void		Paint() override;
+	void		OnTick( void ) override;
 
 	virtual bool		ShouldDraw( void );
 
@@ -1532,11 +1532,11 @@ public:
 	{
 		netGraphPanel = NULL;
 	}
-	void Create( VPANEL parent )
+	void Create( VPANEL parent ) override
 	{
 		netGraphPanel = new CNetGraphPanel( parent );
 	}
-	void Destroy( void )
+	void Destroy( void ) override
 	{
 		if ( netGraphPanel )
 		{

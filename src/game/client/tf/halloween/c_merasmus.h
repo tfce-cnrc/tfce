@@ -23,15 +23,15 @@ public:
 	virtual ~C_Merasmus();
 
 public:	
-	virtual void Spawn( void );
-	virtual bool IsNextBot() { return true; }
+	void Spawn( void ) override;
+	bool IsNextBot() override { return true; }
 
-	virtual Vector GetObserverCamOrigin( void );	// Return the origin for player observers tracking this target
+	Vector GetObserverCamOrigin( void ) override;	// Return the origin for player observers tracking this target
 
-	virtual void OnPreDataChanged( DataUpdateType_t updateType );
-	virtual void OnDataChanged( DataUpdateType_t updateType );
+	void OnPreDataChanged( DataUpdateType_t updateType ) override;
+	void OnDataChanged( DataUpdateType_t updateType ) override;
 
-	virtual int GetSkin();
+	int GetSkin() override;
 
 private:
 	C_Merasmus( const C_Merasmus & );				// not defined, not accessible

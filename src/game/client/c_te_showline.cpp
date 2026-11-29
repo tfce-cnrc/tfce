@@ -28,7 +28,7 @@ public:
 					C_TEShowLine( void );
 	virtual			~C_TEShowLine( void );
 
-	virtual void	PostDataUpdate( DataUpdateType_t updateType );
+	void	PostDataUpdate( DataUpdateType_t updateType ) override;
 
 public:
 	Vector			m_vecEnd;

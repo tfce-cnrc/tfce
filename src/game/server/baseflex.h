@@ -52,7 +52,7 @@ public:
 						CBaseFlex( void );
 						~CBaseFlex( void );
 
-	virtual void		SetModel( const char *szModelName );
+	void		SetModel( const char *szModelName ) override;
 
 	void Blink( );
 
@@ -251,7 +251,7 @@ private:
 public:
 	void DoBodyLean( void );
 
-	virtual void Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity );
+	void Teleport( const Vector *newPosition, const QAngle *newAngles, const Vector *newVelocity ) override;
 };
 
 

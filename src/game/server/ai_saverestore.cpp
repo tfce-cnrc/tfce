@@ -25,14 +25,14 @@ static short AI_SAVE_RESTORE_VERSION = 2;
 class CAI_SaveRestoreBlockHandler : public CDefSaveRestoreBlockHandler
 {
 public:
-	const char *GetBlockName()
+	const char *GetBlockName() override
 	{
 		return "AI";
 	}
 
 	//---------------------------------
 
-	void Save( ISave *pSave )
+	void Save( ISave *pSave ) override
 	{
 		pSave->StartBlock( "Squads" );
 		short nSquads = (short)g_AI_SquadManager.NumSquads();
@@ -81,14 +81,14 @@ public:
 
 	//---------------------------------
 
-	void WriteSaveHeaders( ISave *pSave )
+	void WriteSaveHeaders( ISave *pSave ) override
 	{
 		pSave->WriteShort( &AI_SAVE_RESTORE_VERSION );
 	}
 	
 	//---------------------------------
 
-	void ReadRestoreHeaders( IRestore *pRestore )
+	void ReadRestoreHeaders( IRestore *pRestore ) override
 	{
 		// No reason why any future version shouldn't try to retain backward compatability. The default here is to not do so.
 		short version;
@@ -98,7 +98,7 @@ public:
 
 	//---------------------------------
 
-	void Restore( IRestore *pRestore, bool createPlayers )
+	void Restore( IRestore *pRestore, bool createPlayers ) override
 	{
 		// Initialize the squads (as there's no spawn)
 		CAI_BaseNPC **ppAIs = g_AI_Manager.AccessAIs();
@@ -161,7 +161,7 @@ public:
 		}
 	}
 
-	void PostRestore( void )
+	void PostRestore( void ) override
 	{
 	}
 

@@ -34,7 +34,7 @@ public:
 					CTEBaseBeam( const char *name );
 	virtual			~CTEBaseBeam( void );
 
-	virtual void	Test( const Vector& current_origin, const QAngle& current_angles ) = 0;
+	void	Test( const Vector& current_origin, const QAngle& current_angles ) override = 0;
 	
 public:
 	CNetworkVar( int, m_nModelIndex );

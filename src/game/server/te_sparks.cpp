@@ -23,7 +23,7 @@ public:
 					CTESparks( const char *name );
 	virtual			~CTESparks( void );
 
-	virtual void	Test( const Vector& current_origin, const QAngle& current_angles );
+	void	Test( const Vector& current_origin, const QAngle& current_angles ) override;
 	
 	CNetworkVar( int, m_nMagnitude );
 	CNetworkVar( int, m_nTrailLength );

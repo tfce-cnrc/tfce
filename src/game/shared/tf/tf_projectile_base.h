@@ -60,8 +60,8 @@ public:
 	CTFBaseProjectile();
 	~CTFBaseProjectile();
 
-	void	Precache( void );
-	void	Spawn( void );
+	void	Precache( void ) override;
+	void	Spawn( void ) override;
 
 	virtual int   GetWeaponID( void ) const { return m_iWeaponID; }
 	void		  SetWeaponID( int iID ) { m_iWeaponID = iID; }
@@ -91,8 +91,8 @@ protected:
 
 public:
 
-	virtual int		DrawModel( int flags );
-	virtual void	PostDataUpdate( DataUpdateType_t type );
+	int		DrawModel( int flags ) override;
+	void	PostDataUpdate( DataUpdateType_t type ) override;
 
 private:
 
@@ -104,8 +104,8 @@ public:
 	DECLARE_DATADESC();
 
 	// IScorer interface
-	virtual CBasePlayer *GetScorer( void );
-	virtual CBasePlayer *GetAssistant( void ) { return NULL; }
+	CBasePlayer *GetScorer( void ) override;
+	CBasePlayer *GetAssistant( void ) override { return NULL; }
 
 	void	SetScorer( CBaseEntity *pScorer );
 
@@ -113,17 +113,17 @@ public:
 
 	virtual int		GetProjectileType ( void )					{ return TF_PROJECTILE_NONE; }	// Default unset
 
-	virtual float	GetDamage() { return m_flDamage; }
-	virtual void	SetDamage(float flDamage) { m_flDamage = flDamage; }
+	float	GetDamage() override { return m_flDamage; }
+	void	SetDamage(float flDamage) override { m_flDamage = flDamage; }
 
 	virtual Vector	GetDamageForce( void );
 	virtual int		GetDamageType( void );
 
-	virtual unsigned int PhysicsSolidMaskForEntity( void ) const OVERRIDE;
+	unsigned int PhysicsSolidMaskForEntity( void ) const OVERRIDE;
 
 	void			SetupInitialTransmittedGrenadeVelocity( const Vector &velocity )	{ m_vInitialVelocity = velocity; }
 
-	virtual void	SetLauncher( CBaseEntity *pLauncher ) OVERRIDE { m_hLauncher = pLauncher; BaseClass::SetLauncher( pLauncher ); }
+	void	SetLauncher( CBaseEntity *pLauncher ) OVERRIDE { m_hLauncher = pLauncher; BaseClass::SetLauncher( pLauncher ); }
 
 protected:
 

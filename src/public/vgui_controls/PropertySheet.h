@@ -63,9 +63,9 @@ public:
 	virtual void ApplyChanges();
 
 	// focus handling - passed on to current active page
-	virtual void RequestFocus(int direction = 0);
-	virtual bool RequestFocusPrev(VPANEL panel = NULL);
-	virtual bool RequestFocusNext(VPANEL panel = NULL);
+	void RequestFocus(int direction = 0) override;
+	bool RequestFocusPrev(VPANEL panel = NULL) override;
+	bool RequestFocusNext(VPANEL panel = NULL) override;
 
 	// returns the ith panel 
 	virtual Panel *GetPage(int i);
@@ -109,10 +109,10 @@ public:
 		"ApplyChanges" - sent when data should be written to doc
 	*/
 
-	virtual void OnPanelDropped( CUtlVector< KeyValues * >& msglist );
-	virtual bool IsDroppable( CUtlVector< KeyValues * >& msglist );
+	void OnPanelDropped( CUtlVector< KeyValues * >& msglist ) override;
+	bool IsDroppable( CUtlVector< KeyValues * >& msglist ) override;
 	// Mouse is now over a droppable panel
-	virtual void OnDroppablePanelPaint( CUtlVector< KeyValues * >& msglist, CUtlVector< Panel * >& dragPanels );
+	void OnDroppablePanelPaint( CUtlVector< KeyValues * >& msglist, CUtlVector< Panel * >& dragPanels ) override;
 	
 	void		ShowContextButtons( bool state );
 	bool		ShouldShowContextButtons() const;
@@ -124,19 +124,19 @@ public:
 	void		SetKBNavigationEnabled( bool state );
 	bool		IsKBNavigationEnabled() const;
 
-	virtual bool HasUserConfigSettings() { return true; }
+	bool HasUserConfigSettings() override { return true; }
 
 	void SetTabFont( vgui::HFont hFont );
 
 protected:
-	virtual void PaintBorder();
-	virtual void PerformLayout();
-	virtual Panel *HasHotkey(wchar_t key);
+	void PaintBorder() override;
+	void PerformLayout() override;
+	Panel *HasHotkey(wchar_t key) override;
 	virtual void ChangeActiveTab(int index);
-	virtual void OnKeyCodePressed(KeyCode code);
-	virtual void OnCommand(const char *command);
-	virtual void ApplySchemeSettings(IScheme *pScheme);
-	virtual void ApplySettings(KeyValues *inResourceData);
+	void OnKeyCodePressed(KeyCode code) override;
+	void OnCommand(const char *command) override;
+	void ApplySchemeSettings(IScheme *pScheme) override;
+	void ApplySettings(KeyValues *inResourceData) override;
 
 	// internal message handlers
 	MESSAGE_FUNC_PTR( OnTabPressed, "TabPressed", panel );

@@ -98,14 +98,14 @@ class CTFCondition_CritBoost : public CTFCondition
 public:
 	CTFCondition_CritBoost( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = NULL );
 
-	virtual void OnAdded();
-	virtual void OnRemoved();
-	virtual void OnThink();
-	virtual void OnServerThink();
+	void OnAdded() override;
+	void OnRemoved() override;
+	void OnThink() override;
+	void OnServerThink() override;
 
 	// Condition Traits
-	virtual bool IsHealable() { return false; }
-	virtual bool UsesMinDuration() { return true; }
+	bool IsHealable() override { return false; }
+	bool UsesMinDuration() override { return true; }
 };
 
 #endif

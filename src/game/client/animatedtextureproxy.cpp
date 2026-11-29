@@ -15,7 +15,7 @@ class CAnimatedTextureProxy : public CBaseAnimatedTextureProxy
 public:
 	CAnimatedTextureProxy() {}
 	virtual ~CAnimatedTextureProxy() {}
-	virtual float GetAnimationStartTime( void* pBaseEntity );
+	float GetAnimationStartTime( void* pBaseEntity ) override;
 };
 
 EXPOSE_INTERFACE( CAnimatedTextureProxy, IMaterialProxy, "AnimatedTexture" IMATERIAL_PROXY_INTERFACE_VERSION );

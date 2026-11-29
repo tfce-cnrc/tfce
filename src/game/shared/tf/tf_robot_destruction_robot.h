@@ -160,15 +160,15 @@ public:
 	CRobotLocomotion( INextBot *bot ) : NextBotGroundLocomotion( bot ) { }
 	virtual ~CRobotLocomotion() { }
 
-	virtual float GetGroundSpeed() const OVERRIDE;
-	virtual float GetRunSpeed( void ) const OVERRIDE;			// get maximum running speed
-	virtual float GetStepHeight( void ) const OVERRIDE;				// if delta Z is greater than this, we have to jump to get up
-	virtual float GetMaxJumpHeight( void ) const OVERRIDE;			// return maximum height of a jump
+	float GetGroundSpeed() const OVERRIDE;
+	float GetRunSpeed( void ) const OVERRIDE;			// get maximum running speed
+	float GetStepHeight( void ) const OVERRIDE;				// if delta Z is greater than this, we have to jump to get up
+	float GetMaxJumpHeight( void ) const OVERRIDE;			// return maximum height of a jump
 
-	virtual bool ShouldCollideWith( const CBaseEntity *object ) const OVERRIDE;
+	bool ShouldCollideWith( const CBaseEntity *object ) const OVERRIDE;
 
 private:
-	virtual float GetMaxYawRate( void ) const OVERRIDE;				// return max rate of yaw rotation
+	float GetMaxYawRate( void ) const OVERRIDE;				// return max rate of yaw rotation
 };
 
 
@@ -179,13 +179,13 @@ public:
 	CRobotIntention( class CTFRobotDestruction_Robot *me );
 	virtual ~CRobotIntention();
 
-	virtual void Reset( void ) OVERRIDE;
-	virtual void Update( void ) OVERRIDE;
+	void Reset( void ) OVERRIDE;
+	void Update( void ) OVERRIDE;
 
-	virtual QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const OVERRIDE;	// is the a place we can be?
+	QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const OVERRIDE;	// is the a place we can be?
 
-	virtual INextBotEventResponder *FirstContainedResponder( void ) const OVERRIDE  { return m_behavior; }
-	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const OVERRIDE { return NULL; }
+	INextBotEventResponder *FirstContainedResponder( void ) const OVERRIDE  { return m_behavior; }
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const OVERRIDE { return NULL; }
 
 private:
 	Behavior< CTFRobotDestruction_Robot > *m_behavior;
@@ -195,12 +195,12 @@ private:
 class CRobotBehavior : public Action< CTFRobotDestruction_Robot >
 {
 public:
-	virtual Action< CTFRobotDestruction_Robot > *InitialContainedAction( CTFRobotDestruction_Robot *me ) OVERRIDE;
-	virtual ActionResult< CTFRobotDestruction_Robot >	OnStart( CTFRobotDestruction_Robot *me, Action< CTFRobotDestruction_Robot > *priorAction ) OVERRIDE;
-	virtual ActionResult< CTFRobotDestruction_Robot >	Update( CTFRobotDestruction_Robot *me, float interval ) OVERRIDE;
-	virtual EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *me, const CTakeDamageInfo &info );
-	EventDesiredResult< CTFRobotDestruction_Robot > OnContact( CTFRobotDestruction_Robot *me, CBaseEntity *pOther, CGameTrace *result = NULL );
-	virtual const char *GetName( void ) const	{ return "RobotBehavior"; }		// return name of this action
+	Action< CTFRobotDestruction_Robot > *InitialContainedAction( CTFRobotDestruction_Robot *me ) OVERRIDE;
+	ActionResult< CTFRobotDestruction_Robot >	OnStart( CTFRobotDestruction_Robot *me, Action< CTFRobotDestruction_Robot > *priorAction ) OVERRIDE;
+	ActionResult< CTFRobotDestruction_Robot >	Update( CTFRobotDestruction_Robot *me, float interval ) OVERRIDE;
+	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *me, const CTakeDamageInfo &info ) override;
+	EventDesiredResult< CTFRobotDestruction_Robot > OnContact( CTFRobotDestruction_Robot *me, CBaseEntity *pOther, CGameTrace *result = NULL ) override;
+	const char *GetName( void ) const override	{ return "RobotBehavior"; }		// return name of this action
 
 private:
 	CountdownTimer m_SpeakTimer;
@@ -226,19 +226,19 @@ public:
 #ifdef GAME_DLL
 	CRobotDispenser();
 
-	virtual void Spawn( void ) OVERRIDE;
-	virtual void OnGoActive( void ) OVERRIDE;
-	virtual void GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) OVERRIDE;
-	virtual void SetModel( const char *pModel ) OVERRIDE;
-	virtual float GetDispenserRadius( void ) OVERRIDE { return 128; }
-	virtual float GetHealRate() const OVERRIDE { return 5.f; }
+	void Spawn( void ) OVERRIDE;
+	void OnGoActive( void ) OVERRIDE;
+	void GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) OVERRIDE;
+	void SetModel( const char *pModel ) OVERRIDE;
+	float GetDispenserRadius( void ) OVERRIDE { return 128; }
+	float GetHealRate() const OVERRIDE { return 5.f; }
 
-	virtual int DispenseMetal( CTFPlayer * ) OVERRIDE { return 0; }
-	virtual bool DispenseAmmo( CTFPlayer * ) OVERRIDE { return false; }
+	int DispenseMetal( CTFPlayer * ) OVERRIDE { return 0; }
+	bool DispenseAmmo( CTFPlayer * ) OVERRIDE { return false; }
 
 private:
 
-	virtual void PlayActiveSound() OVERRIDE { /*DO NOTHING*/ }
+	void PlayActiveSound() OVERRIDE { /*DO NOTHING*/ }
 #endif
 };
 
@@ -283,30 +283,30 @@ public:
 	CTFRobotDestruction_Robot( void );
 	virtual ~CTFRobotDestruction_Robot( void );
 	static void StaticPrecache( void );
-	virtual void Precache( void ) OVERRIDE;
+	void Precache( void ) OVERRIDE;
 
-	virtual void Spawn( void ) OVERRIDE;
-	virtual bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
+	void Spawn( void ) OVERRIDE;
+	bool ShouldCollide( int collisionGroup, int contentsMask ) const OVERRIDE;
 #ifdef CLIENT_DLL
-	virtual float GetHealthBarHeightOffset( void ) const OVERRIDE;
-	virtual void OnDataChanged( DataUpdateType_t type ) OVERRIDE;
-	virtual int	GetHealth( void ) const OVERRIDE { return m_iHealth; }
-	virtual int	GetMaxHealth( void ) const OVERRIDE { return m_iMaxHealth; }
-	virtual bool IsHealthBarVisible( void ) const OVERRIDE { return true; }
-	virtual void UpdateClientSideAnimation( void ) OVERRIDE;
-	virtual void FireGameEvent( IGameEvent *event ) OVERRIDE;
-	virtual CStudioHdr* OnNewModel() OVERRIDE;
-	virtual void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) OVERRIDE;
+	float GetHealthBarHeightOffset( void ) const OVERRIDE;
+	void OnDataChanged( DataUpdateType_t type ) OVERRIDE;
+	int	GetHealth( void ) const OVERRIDE { return m_iHealth; }
+	int	GetMaxHealth( void ) const OVERRIDE { return m_iMaxHealth; }
+	bool IsHealthBarVisible( void ) const OVERRIDE { return true; }
+	void UpdateClientSideAnimation( void ) OVERRIDE;
+	void FireGameEvent( IGameEvent *event ) OVERRIDE;
+	CStudioHdr* OnNewModel() OVERRIDE;
+	void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options ) OVERRIDE;
 	void UpdateDamagedEffects( void );
 #else
-	virtual void HandleAnimEvent( animevent_t *pEvent ) OVERRIDE;
-	virtual bool IsRemovedOnReset( void ) const { return false; }
-	virtual void UpdateOnRemove( void ) OVERRIDE;
-	virtual void Event_Killed( const CTakeDamageInfo &info ) OVERRIDE;
-	virtual int OnTakeDamage( const CTakeDamageInfo &info ) OVERRIDE;
-	virtual void TraceAttack( const CTakeDamageInfo &inputInfo, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) OVERRIDE;
+	void HandleAnimEvent( animevent_t *pEvent ) OVERRIDE;
+	bool IsRemovedOnReset( void ) const override { return false; }
+	void UpdateOnRemove( void ) OVERRIDE;
+	void Event_Killed( const CTakeDamageInfo &info ) OVERRIDE;
+	int OnTakeDamage( const CTakeDamageInfo &info ) OVERRIDE;
+	void TraceAttack( const CTakeDamageInfo &inputInfo, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator ) OVERRIDE;
 	virtual void UpdateAnimsThink( void );
-	virtual bool IsProjectileCollisionTarget( void ) const OVERRIDE { return true; }
+	bool IsProjectileCollisionTarget( void ) const OVERRIDE { return true; }
 	
 	void RepairSelfThink( void );
 	bool GetShieldedState( void ) const { return m_bShielded; }
@@ -320,9 +320,9 @@ public:
 	void DisableUber( void );
 
 	// INextBot
-	virtual CRobotIntention	*GetIntentionInterface( void ) const		{ return m_intention; }
-	virtual CRobotLocomotion	*GetLocomotionInterface( void ) const	{ return m_locomotor; }
-	virtual CHeadlessHatmanBody	*GetBodyInterface( void ) const			{ return m_body; }
+	CRobotIntention	*GetIntentionInterface( void ) const override		{ return m_intention; }
+	CRobotLocomotion	*GetLocomotionInterface( void ) const override	{ return m_locomotor; }
+	CHeadlessHatmanBody	*GetBodyInterface( void ) const override			{ return m_body; }
 	void SetNewActivity( Activity activity );
 	void SetIsPanicked( bool bPanicked ) { m_bIsPanicked = bPanicked; }
 	bool GetIsPanicked( void ) const { return m_bIsPanicked; }
@@ -376,7 +376,7 @@ public:
 	}
 
 	// return the cost (weighted distance between) of moving from "fromArea" to "area", or -1 if the move is not allowed
-	virtual float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const
+	float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
 		if ( fromArea == NULL )
 		{

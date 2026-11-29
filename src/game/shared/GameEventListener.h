@@ -59,7 +59,7 @@ public:
 	}
 
 	// Intentionally abstract
-	virtual void FireGameEvent( IGameEvent *event ) = 0;
+	void FireGameEvent( IGameEvent *event ) override = 0;
 
 private:
 

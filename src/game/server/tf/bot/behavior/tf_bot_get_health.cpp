@@ -26,7 +26,7 @@ public:
 		m_me = me;
 	}
 
-	bool IsSelected( const CBaseEntity *constCandidate ) const
+	bool IsSelected( const CBaseEntity *constCandidate ) const override
 	{
 		if ( !constCandidate )
 			return false;

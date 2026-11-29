@@ -32,11 +32,11 @@ class CReplayRenderDialog : public CReplayBasePanel
 public:
 	CReplayRenderDialog( Panel *pParent, ReplayHandle_t hReplay, bool bSetQuit, int iPerformance );
 
-	virtual void	ApplySchemeSettings( IScheme *pScheme );
-	virtual void	PerformLayout();
-	virtual void	OnCommand( const char *pCommand );
-	virtual void	OnKeyCodeTyped( vgui::KeyCode code );
-	virtual void	OnThink();
+	void	ApplySchemeSettings( IScheme *pScheme ) override;
+	void	PerformLayout() override;
+	void	OnCommand( const char *pCommand ) override;
+	void	OnKeyCodeTyped( vgui::KeyCode code ) override;
+	void	OnThink() override;
 
 	MESSAGE_FUNC_PARAMS( OnTextChanged, "TextChanged", data );
 	MESSAGE_FUNC_PTR( OnCheckButtonChecked, "CheckButtonChecked", panel );

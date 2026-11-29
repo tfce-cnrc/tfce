@@ -51,7 +51,7 @@ class CLightmapDebugView : public CRendering3dView
 public:
 	CLightmapDebugView(CViewRender *pMainView) : CRendering3dView( pMainView ) {}
 
-	void Draw()
+	void Draw() override
 	{
 		extern bool s_bCanAccessCurrentView;
 		s_bCanAccessCurrentView = true;

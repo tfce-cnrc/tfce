@@ -34,8 +34,8 @@ class CPDAPanel : public CVGuiScreenPanel
 public:
 	CPDAPanel( vgui::Panel *parent, const char *panelName );
 	~CPDAPanel();
-	virtual bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData );
-	virtual void OnTick();
+	bool Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitData ) override;
+	void OnTick() override;
 
 protected:
 	C_BaseCombatWeapon *GetOwningWeapon();
@@ -176,7 +176,7 @@ class CPDAPanel_Spy_Invis : public CPDAPanel
 public:
 	CPDAPanel_Spy_Invis( vgui::Panel *parent, const char *panelName );
 
-	virtual void OnTick();
+	void OnTick() override;
 
 private:
 
@@ -228,7 +228,7 @@ class CPDAPanel_Spy_Invis_Pocket : public CPDAPanel
 public:
 	CPDAPanel_Spy_Invis_Pocket( vgui::Panel *parent, const char *panelName );
 
-	virtual void OnTick();
+	void OnTick() override;
 
 protected:
 	ProgressBar *m_pInvisProgress;

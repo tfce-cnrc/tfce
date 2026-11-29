@@ -32,7 +32,7 @@ public:
 	static void IncrementSuppressionCount( CBaseEntity *pTarget );
 	static void DecrementSuppressionCount( CBaseEntity *pTarget );
 
-	void Spawn();
+	void Spawn() override;
 
 private:
 	void	AttachToEntity( CBaseEntity *pTarget );

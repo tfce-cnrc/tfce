@@ -70,8 +70,8 @@ public:
 	}
 
 	// IEntityListener
-	virtual void OnEntityCreated( CBaseEntity *pEntity ) {}
-	virtual void OnEntityDeleted( CBaseEntity *pEntity )
+	void OnEntityCreated( CBaseEntity *pEntity ) override {}
+	void OnEntityDeleted( CBaseEntity *pEntity ) override
 	{
 		if ( !(pEntity->GetFlags() & FL_AIMTARGET) )
 			return;
@@ -155,11 +155,11 @@ public:
 		Clear();
 	}
 
-	void OnEntityCreated( CBaseEntity *pEntity )
+	void OnEntityCreated( CBaseEntity *pEntity ) override
 	{
 		Assert( m_entinfoIndex[pEntity->GetRefEHandle().GetEntryIndex()] == 0xFFFF );
 	}
-	void OnEntityDeleted( CBaseEntity *pEntity )
+	void OnEntityDeleted( CBaseEntity *pEntity ) override
 	{
 		RemoveEntinfoIndex( pEntity->GetRefEHandle().GetEntryIndex() );
 	}
@@ -1202,15 +1202,15 @@ class CNotifyList : public INotify, public IEntityListener
 {
 public:
 	// INotify
-	void AddEntity( CBaseEntity *pNotify, CBaseEntity *pWatched );
-	void RemoveEntity( CBaseEntity *pNotify, CBaseEntity *pWatched );
-	void ReportNamedEvent( CBaseEntity *pEntity, const char *pEventName );
-	void ClearEntity( CBaseEntity *pNotify );
-	void ReportSystemEvent( CBaseEntity *pEntity, notify_system_event_t eventType, const notify_system_event_params_t &params );
+	void AddEntity( CBaseEntity *pNotify, CBaseEntity *pWatched ) override;
+	void RemoveEntity( CBaseEntity *pNotify, CBaseEntity *pWatched ) override;
+	void ReportNamedEvent( CBaseEntity *pEntity, const char *pEventName ) override;
+	void ClearEntity( CBaseEntity *pNotify ) override;
+	void ReportSystemEvent( CBaseEntity *pEntity, notify_system_event_t eventType, const notify_system_event_params_t &params ) override;
 
 	// IEntityListener
-	virtual void OnEntityCreated( CBaseEntity *pEntity );
-	virtual void OnEntityDeleted( CBaseEntity *pEntity );
+	void OnEntityCreated( CBaseEntity *pEntity ) override;
+	void OnEntityDeleted( CBaseEntity *pEntity ) override;
 
 	// Called from CEntityListSystem
 	void LevelInitPreEntity();
@@ -1332,8 +1332,8 @@ public:
 	}
 	
 	// IEntityListener
-	virtual void OnEntityCreated( CBaseEntity *pEntity ) {}
-	virtual void OnEntityDeleted( CBaseEntity *pEntity )
+	void OnEntityCreated( CBaseEntity *pEntity ) override {}
+	void OnEntityDeleted( CBaseEntity *pEntity ) override
 	{
 		if ( !pEntity->GetCheckUntouch() )
 			return;
@@ -1392,13 +1392,13 @@ void CEntityTouchManager::FrameUpdatePostEntityThink()
 class CRespawnEntitiesFilter : public IMapEntityFilter
 {
 public:
-	virtual bool ShouldCreateEntity( const char *pClassname )
+	bool ShouldCreateEntity( const char *pClassname ) override
 	{
 		// Create everything but the world
 		return Q_stricmp( pClassname, "worldspawn" ) != 0;
 	}
 
-	virtual CBaseEntity* CreateNextEntity( const char *pClassname )
+	CBaseEntity* CreateNextEntity( const char *pClassname ) override
 	{
 		return CreateEntityByName( pClassname );
 	}
@@ -1414,18 +1414,18 @@ public:
 	{
 		m_bRespawnAllEntities = false;
 	}
-	void LevelInitPreEntity()
+	void LevelInitPreEntity() override
 	{
 		g_NotifyList.LevelInitPreEntity();
 		g_TouchManager.LevelInitPreEntity();
 		g_AimManager.LevelInitPreEntity();
 		g_SimThinkManager.LevelInitPreEntity();
 	}
-	void LevelShutdownPreEntity()
+	void LevelShutdownPreEntity() override
 	{
 		g_NotifyList.LevelShutdownPreEntity();
 	}
-	void LevelShutdownPostEntity()
+	void LevelShutdownPostEntity() override
 	{
 		g_TouchManager.LevelShutdownPostEntity();
 		g_AimManager.LevelShutdownPostEntity();
@@ -1438,7 +1438,7 @@ public:
 		}
 	}
 
-	void FrameUpdatePostEntityThink()
+	void FrameUpdatePostEntityThink() override
 	{
 		g_TouchManager.FrameUpdatePostEntityThink();
 

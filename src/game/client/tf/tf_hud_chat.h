@@ -21,7 +21,7 @@ public:
 
 	CHudChatLine( vgui::Panel *parent, const char *panelName );
 
-	virtual void	ApplySchemeSettings(vgui::IScheme *pScheme);
+	void	ApplySchemeSettings(vgui::IScheme *pScheme) override;
 private:
 	CHudChatLine( const CHudChatLine & ); // not defined, not accessible
 };
@@ -36,7 +36,7 @@ class CHudChatInputLine : public CBaseHudChatInputLine
 public:
 	CHudChatInputLine( CBaseHudChat *parent, char const *panelName ) : CBaseHudChatInputLine( parent, panelName ) {}
 
-	virtual void	ApplySchemeSettings(vgui::IScheme *pScheme);
+	void	ApplySchemeSettings(vgui::IScheme *pScheme) override;
 };
 
 class CHudChat : public CBaseHudChat
@@ -46,24 +46,24 @@ class CHudChat : public CBaseHudChat
 public:
 	CHudChat( const char *pElementName );
 
-	virtual void	CreateChatInputLine( void );
+	void	CreateChatInputLine( void ) override;
 
-	virtual void	Init( void );
-	virtual void	Reset( void );
-	int				GetChatInputOffset( void );
-	void			CreateChatLines( void );
+	void	Init( void ) override;
+	void	Reset( void ) override;
+	int				GetChatInputOffset( void ) override;
+	void			CreateChatLines( void ) override;
 
-	virtual bool	ShouldDraw( void );
+	bool	ShouldDraw( void ) override;
 
-	virtual Color	GetTextColorForClient( TextColor colorNum, int clientIndex );
-	virtual Color	GetClientColor( int clientIndex );
+	Color	GetTextColorForClient( TextColor colorNum, int clientIndex ) override;
+	Color	GetClientColor( int clientIndex ) override;
 
-	virtual int		GetFilterForString( const char *pString );
+	int		GetFilterForString( const char *pString ) override;
 
-	virtual const char *GetDisplayedSubtitlePlayerName( int clientIndex );
-	virtual bool IsVisible();
+	const char *GetDisplayedSubtitlePlayerName( int clientIndex ) override;
+	bool IsVisible() override;
 
-	virtual int				GetFilterFlags( void );
+	int				GetFilterFlags( void ) override;
 };
 
 #endif	//CS_HUD_CHAT_H

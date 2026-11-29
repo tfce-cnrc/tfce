@@ -20,7 +20,7 @@ public:
 // C_BaseEntity overrides.
 public:
 
-	virtual void	OnDataChanged( DataUpdateType_t updateType );
+	void	OnDataChanged( DataUpdateType_t updateType ) override;
 
 public:
 

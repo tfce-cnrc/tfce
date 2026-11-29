@@ -83,7 +83,7 @@ public:
 	  {
 	  }
 
-	  bool IsValid( CAI_Node *pNode )
+	  bool IsValid( CAI_Node *pNode ) override
 	  {
 		  if ( !pNode->GetHint() )
 		  {
@@ -98,7 +98,7 @@ public:
 		  return true;
 	  }
 
-	  bool ShouldContinue()
+	  bool ShouldContinue() override
 	  {
 		  return true;
 	  }

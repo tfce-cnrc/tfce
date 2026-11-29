@@ -103,18 +103,18 @@ public:
 
 public:
 	void		InitMaterial(WinEdge_t nEdgeType, int nEdgeStyle, char const* pMaterialName);
-	virtual void		OnDataChanged( DataUpdateType_t updateType );
-	virtual void		OnPreDataChanged( DataUpdateType_t updateType );
+	void		OnDataChanged( DataUpdateType_t updateType ) override;
+	void		OnPreDataChanged( DataUpdateType_t updateType ) override;
 
-	bool		IsTransparent( void );
+	bool		IsTransparent( void ) override;
 	bool		HavePanel(int nWidth, int nHeight);
-	bool		RenderBrushModelSurface( IClientEntity* pBaseEntity, IBrushSurface* pBrushSurface ); 
-	int			DrawModel( int flags );
+	bool		RenderBrushModelSurface( IClientEntity* pBaseEntity, IBrushSurface* pBrushSurface ) override; 
+	int			DrawModel( int flags ) override;
 	void		DrawSolidBlocks( IBrushSurface* pBrushSurface );
 
-	virtual void	OnRestore();
+	void	OnRestore() override;
 
-	virtual bool	ShouldReceiveProjectedTextures( int flags );
+	bool	ShouldReceiveProjectedTextures( int flags ) override;
 
 private:
 	// One bit per pane
@@ -1291,9 +1291,9 @@ class CBreakableSurfaceProxy : public CEntityMaterialProxy
 public:
 	CBreakableSurfaceProxy();
 	virtual ~CBreakableSurfaceProxy();
-	virtual bool Init( IMaterial *pMaterial, KeyValues *pKeyValues );
-	virtual void OnBind( C_BaseEntity *pC_BaseEntity );
-	virtual IMaterial *GetMaterial();
+	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
+	void OnBind( C_BaseEntity *pC_BaseEntity ) override;
+	IMaterial *GetMaterial() override;
 
 private:
 	// get at the material whose texture we're going to steal
