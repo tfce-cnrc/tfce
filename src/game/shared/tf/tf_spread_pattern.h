@@ -11,12 +11,10 @@
 
 #include "mathlib/vector2d.h"
 
-enum ESpreadDomain
+enum class ESpreadDomain : uint8
 {
-	SPREAD_DOMAIN_SQUARE = 0,	// [-1,1] x [-1,1]
-	SPREAD_DOMAIN_DISK,			// x^2 + y^2 <= 1
-
-	SPREAD_DOMAIN_COUNT
+	Square,		// [-1,1] x [-1,1]
+	Disk,		// x^2 + y^2 <= 1
 };
 
 // Largest pattern that can be generated at once.
