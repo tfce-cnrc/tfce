@@ -146,7 +146,7 @@ CTFProjectile_JarGas* CTFProjectile_JarGas::Create( const Vector &position, cons
 	const Vector &velocity, const AngularImpulse &angVelocity,
 	CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo )
 {
-	CTFProjectile_JarGas *pGrenade = static_cast< CTFProjectile_JarGas* >( CBaseEntity::CreateNoSpawn( "tf_projectile_jar_gas", position, angles, pOwner ) );
+	auto *pGrenade = static_cast< CTFProjectile_JarGas* >( CBaseEntity::CreateNoSpawn( "tf_projectile_jar_gas", position, angles, pOwner ) );
 	if ( pGrenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly.
@@ -342,7 +342,7 @@ void CTFGasManager::UpdateOnRemove( void )
 //-----------------------------------------------------------------------------
 CTFGasManager* CTFGasManager::Create( CBaseEntity *pOwner, const Vector& vPos )
 {
-	CTFGasManager *pGasManager = static_cast< CTFGasManager* >( CBaseEntity::Create( "tf_gas_manager", vPos, vec3_angle, pOwner ) );
+	auto *pGasManager = static_cast< CTFGasManager* >( CBaseEntity::Create( "tf_gas_manager", vPos, vec3_angle, pOwner ) );
 	if ( pGasManager )
 	{
 		// Initialize the owner.
@@ -394,7 +394,7 @@ bool CTFGasManager::ShouldCollide( CBaseEntity *pEnt ) const
 void CTFGasManager::OnCollide( CBaseEntity *pEnt, int iPointIndex )
 {
 
-	CTFPlayer *pTFPlayer = assert_cast< CTFPlayer* >( pEnt );
+	auto *pTFPlayer = assert_cast< CTFPlayer* >( pEnt );
 	// add the condition if we can
 	if ( !pTFPlayer->m_Shared.IsInvulnerable() && !pTFPlayer->m_Shared.InCond( TF_COND_PHASE ) && pTFPlayer->CanGetWet() )
 	{
@@ -414,7 +414,7 @@ bool CTFGasManager::IsTouchedByTeamFire( void ) const
 
 	FOR_EACH_VEC( ITFFlameManager::AutoList(), i )
 	{
-		CTFFlameManager *pFlameManager = static_cast< CTFFlameManager* >( ITFFlameManager::AutoList()[i] );
+		auto *pFlameManager = static_cast< CTFFlameManager* >( ITFFlameManager::AutoList()[i] );
 		if ( pFlameManager->GetTeamNumber() != GetTeamNumber() )
 			continue;
 
@@ -427,11 +427,11 @@ bool CTFGasManager::IsTouchedByTeamFire( void ) const
 
 	FOR_EACH_VEC( IBaseProjectileAutoList::AutoList(), i )
 	{
-		CBaseProjectile *pProjectile = static_cast< CBaseProjectile* >( IBaseProjectileAutoList::AutoList()[i] );
+		auto *pProjectile = static_cast< CBaseProjectile* >( IBaseProjectileAutoList::AutoList()[i] );
 		if ( pProjectile->GetTeamNumber() != GetTeamNumber() )
 			continue;
 
-		CTFProjectile_Arrow *pArrow = dynamic_cast< CTFProjectile_Arrow* >( pProjectile );
+		auto *pArrow = dynamic_cast< CTFProjectile_Arrow* >( pProjectile );
 		bool bFire = FClassnameIs( pProjectile, "tf_projectile_flare" ) || FClassnameIs( pProjectile, "tf_projectile_balloffire" ) || ( pArrow && pArrow->IsAlight() );
 		if ( bFire && IsTouchingSphere( pProjectile->GetAbsOrigin(), 0.f ) )
 			return true;
@@ -475,7 +475,7 @@ void CTFGasManager::Ignite( void )
 
 		FOR_EACH_VEC( IBaseObjectAutoList::AutoList(), i )
 		{
-			CBaseObject *pObject = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+			auto *pObject = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 			if ( pObject->GetTeamNumber() != GetTeamNumber() )
 			{
 				vecTargets.AddToTail( pObject );

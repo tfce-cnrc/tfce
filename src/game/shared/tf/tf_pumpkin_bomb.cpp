@@ -153,7 +153,7 @@ void CTFPumpkinBomb::PumpkinTouch( CBaseEntity *pOther )
 		// Only let my team destroy
 		CBaseEntity *pAttacker = nullptr;
 
-		CBaseGrenade *pGrenade = dynamic_cast<CBaseGrenade*>(pOther);
+		auto *pGrenade = dynamic_cast<CBaseGrenade*>(pOther);
 		if ( pGrenade )
 		{
 			pAttacker = pGrenade->GetThrower();
@@ -168,7 +168,7 @@ void CTFPumpkinBomb::PumpkinTouch( CBaseEntity *pOther )
 		}
 		else
 		{
-			CTFBaseRocket *pRocket = dynamic_cast<CTFBaseRocket*>(pOther);
+			auto *pRocket = dynamic_cast<CTFBaseRocket*>(pOther);
 			if ( pRocket )
 			{
 				Vector velDir = pRocket->GetAbsVelocity();
@@ -182,7 +182,7 @@ void CTFPumpkinBomb::PumpkinTouch( CBaseEntity *pOther )
 
 		if ( !pAttacker )
 		{
-			CTFBaseProjectile *pProj = dynamic_cast<CTFBaseProjectile*>(pOther);
+			auto *pProj = dynamic_cast<CTFBaseProjectile*>(pOther);
 			if ( pProj )
 			{
 				pAttacker = pProj->GetScorer();

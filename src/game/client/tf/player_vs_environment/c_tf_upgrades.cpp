@@ -159,7 +159,7 @@ void CUpgradeBuyPanel::SetNumLevelImages( int nValues )
 		// Add needed images
 		for ( int i = m_SkillTreeImages.Count(); i < nValues; ++i )
 		{
-			vgui::ImagePanel *pImage = new vgui::ImagePanel( this, "SkillTreeImage" );
+			auto *pImage = new vgui::ImagePanel( this, "SkillTreeImage" );
 			m_SkillTreeImages.AddToTail( pImage );
 			pImage->ApplySettings( m_pSkillTreeButtonKVs );
 			pImage->SetPos( m_iUpgradeButtonXPos + pImage->GetWide() * i, m_iUpgradeButtonYPos );
@@ -378,7 +378,7 @@ void CHudUpgradePanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 
 	UpdateModelPanels();
 
-	CExButton *pButton = dynamic_cast< CExButton* >( m_pSelectWeaponPanel->FindChildByName("CancelButton") );
+	auto *pButton = dynamic_cast< CExButton* >( m_pSelectWeaponPanel->FindChildByName("CancelButton") );
 	if ( pButton )
 	{
 		pButton->AddActionSignalTarget( this );
@@ -523,7 +523,7 @@ void CHudUpgradePanel::SetActive( bool bActive )
 		m_bNavButtonPressed = true;
 		m_bUsingController = false;
 
-		KeyValues *kv = new KeyValues( "MvM_UpgradesBegin" );
+		auto *kv = new KeyValues( "MvM_UpgradesBegin" );
 		engine->ServerCmdKeyValues( kv );
 		
 		// Get our currency
@@ -585,7 +585,7 @@ void CHudUpgradePanel::SetActive( bool bActive )
 
 		// let the server know that we've close the menu with the number of upgrades
 		// so the response rules can do their thing
-		KeyValues *kv = new KeyValues( "MvM_UpgradesDone" );
+		auto *kv = new KeyValues( "MvM_UpgradesDone" );
 		kv->SetInt( "num_upgrades", m_nUpgradeActivity );
 		engine->ServerCmdKeyValues( kv );
 	}
@@ -804,7 +804,7 @@ void CHudUpgradePanel::PerformLayout( void )
 		}
 	}
 
-	CTFClassImage *pClassImage = static_cast< CTFClassImage* >( m_pSelectWeaponPanel->FindChildByName( "ClassImage" ) );
+	auto *pClassImage = static_cast< CTFClassImage* >( m_pSelectWeaponPanel->FindChildByName( "ClassImage" ) );
 	if ( pClassImage )
 	{
 		pClassImage->SetMouseInputEnabled( false );
@@ -846,7 +846,7 @@ void CHudUpgradePanel::PerformLayout( void )
 //-----------------------------------------------------------------------------
 void CHudUpgradePanel::OnItemPanelEntered( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 	if ( pItemPanel && IsVisible() )
 	{
 		SetBorderForItem( pItemPanel, true );
@@ -868,7 +868,7 @@ void CHudUpgradePanel::OnItemPanelEntered( vgui::Panel *panel )
 //-----------------------------------------------------------------------------
 void CHudUpgradePanel::OnItemPanelExited( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 	if ( pItemPanel && IsVisible() )
 	{
 		SetBorderForItem( pItemPanel, false );
@@ -932,7 +932,7 @@ void CHudUpgradePanel::CreateItemModelPanel( int iLoadoutSlot )
 		{
 			// Nothing in action slot or non-bottle in action slot
 			// Show a disabled powerup bottle instead
-			CEconItemView *pItemData = new CEconItemView();
+			auto *pItemData = new CEconItemView();
 			pItemData->Init( pItemDef_PowerupCanteen->GetDefinitionIndex(), AE_USE_SCRIPT_VALUE, true );
 			pItemData->SetClientItemFlags( kEconItemFlagClient_Preview | kEconItemFlagClient_StoreItem );
 
@@ -963,7 +963,7 @@ void CHudUpgradePanel::CreateItemModelPanel( int iLoadoutSlot )
 //-----------------------------------------------------------------------------
 void CHudUpgradePanel::OnItemPanelMousePressed( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 
 	if ( !m_hPlayer )
 		return;
@@ -1123,7 +1123,7 @@ void CHudUpgradePanel::UpdateUpgradeButtons( void )
 					TFGameRules()->GetCostForUpgrade( &( g_MannVsMachineUpgrades.m_Upgrades[ i ] ), pItemSlotBuyPanel->nSlot, m_hPlayer->GetPlayerClass()->GetClassIndex(), m_hPlayer ) :
 					g_MannVsMachineUpgrades.m_Upgrades[ i ].nCost;
 
-				CUpgradeBuyPanel *pUpgradeBuyPanel = new CUpgradeBuyPanel( m_pSelectWeaponPanel, "UpgradeBuyPanel" );
+				auto *pUpgradeBuyPanel = new CUpgradeBuyPanel( m_pSelectWeaponPanel, "UpgradeBuyPanel" );
 				pUpgradeBuyPanel->SetPlayer( m_hPlayer );
 				pUpgradeBuyPanel->m_nPrice = nCost;
 				pUpgradeBuyPanel->m_nUpgradeIndex = i;
@@ -1537,12 +1537,12 @@ void CHudUpgradePanel::UpdateButtonStates( int nCurrentMoney, int nUpgrade /*= 0
 							m_nCurrency += nAmmountToSell * pActionBuyPanel->m_nPrice;
 							pActionBuyPanel->m_nPurchases -= nCurrentCount;
 
-							KeyValues *kv = new KeyValues( "MVM_Upgrade" );
+							auto *kv = new KeyValues( "MVM_Upgrade" );
 
 							// Refunded for these ones
 							if ( nAmmountToSell )
 							{
-								KeyValues *kvSub = new KeyValues( "upgrade" );
+								auto *kvSub = new KeyValues( "upgrade" );
 								kvSub->SetInt( "itemslot", pActionBuyPanel->m_nWeaponSlot );
 								kvSub->SetInt( "upgrade", pActionBuyPanel->m_nUpgradeIndex );
 								kvSub->SetInt( "count", -nAmmountToSell );
@@ -1552,7 +1552,7 @@ void CHudUpgradePanel::UpdateButtonStates( int nCurrentMoney, int nUpgrade /*= 0
 							// Not refunded for ones we previously bought
 							if ( nCurrentCount != nAmmountToSell )
 							{
-								KeyValues *kvSub = new KeyValues( "upgrade" );
+								auto *kvSub = new KeyValues( "upgrade" );
 								kvSub->SetInt( "itemslot", pActionBuyPanel->m_nWeaponSlot );
 								kvSub->SetInt( "upgrade", pActionBuyPanel->m_nUpgradeIndex );
 								kvSub->SetInt( "count", -( nCurrentCount - nAmmountToSell ) );
@@ -1611,8 +1611,8 @@ void CHudUpgradePanel::UpdateButtonStates( int nCurrentMoney, int nUpgrade /*= 0
 				// Purchased or sold something
 				pUpgradeBuyPanel->m_nPurchases += nNumPurchased;
 
-				KeyValues *kv = new KeyValues( "MVM_Upgrade" );
-				KeyValues *kvSub = new KeyValues( "upgrade" );
+				auto *kv = new KeyValues( "MVM_Upgrade" );
+				auto *kvSub = new KeyValues( "upgrade" );
 				kvSub->SetInt( "itemslot", pUpgradeBuyPanel->m_nWeaponSlot );
 				kvSub->SetInt( "upgrade", pUpgradeBuyPanel->m_nUpgradeIndex );
 
@@ -1657,9 +1657,9 @@ void CHudUpgradePanel::UpdateButtonStates( int nCurrentMoney, int nUpgrade /*= 0
 					int nCurrentCount = pActionBuyPanel->m_nPurchases + pActionBuyPanel->m_nCurrentStep;
 					if ( nCurrentCount == 0 && pActionBuyPanel->m_nCurrentStep > 0 )
 					{
-						KeyValues *kv = new KeyValues( "MVM_Upgrade" );
+						auto *kv = new KeyValues( "MVM_Upgrade" );
 
-						KeyValues *kvSub = new KeyValues( "upgrade" );
+						auto *kvSub = new KeyValues( "upgrade" );
 						kvSub->SetInt( "itemslot", pActionBuyPanel->m_nWeaponSlot );
 						kvSub->SetInt( "upgrade", pActionBuyPanel->m_nUpgradeIndex );
 						kvSub->SetInt( "count", pActionBuyPanel->m_nCurrentStep );
@@ -1747,7 +1747,7 @@ void CHudUpgradePanel::CancelUpgrades( void )
 {
 	bool bSellAllowed = ( TFObjectiveResource() ? TFObjectiveResource()->GetMannVsMachineWaveCount() <= 1 : true );
 
-	KeyValues *kv = new KeyValues( "MVM_Upgrade" );
+	auto *kv = new KeyValues( "MVM_Upgrade" );
 
 	for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 	{
@@ -1759,7 +1759,7 @@ void CHudUpgradePanel::CancelUpgrades( void )
 
 			if ( pUpgradeBuyPanel->m_nPurchases != 0 )
 			{
-				KeyValues *kvSub = new KeyValues( "upgrade" );
+				auto *kvSub = new KeyValues( "upgrade" );
 				kvSub->SetInt( "itemslot", pUpgradeBuyPanel->m_nWeaponSlot );
 				kvSub->SetInt( "upgrade", pUpgradeBuyPanel->m_nUpgradeIndex );
 				kvSub->SetInt( "count", -pUpgradeBuyPanel->m_nPurchases );		// revert previous buy and sell
@@ -2026,7 +2026,7 @@ void CHudUpgradePanel::OnCommand( const char *command )
 		{
 			CancelUpgrades();
 			OnCommand( "close" );
-			KeyValues *kv = new KeyValues( "MVM_Respec" );
+			auto *kv = new KeyValues( "MVM_Respec" );
 			engine->ServerCmdKeyValues( kv );
 		}
 	}

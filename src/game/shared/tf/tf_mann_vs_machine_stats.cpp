@@ -124,7 +124,7 @@ USER_MESSAGE( MVMLocalPlayerWaveSpendingValue )
 	}
 
 	uint8 idxWave = msg.ReadByte();
-	eMannVsMachineEvent eType = (eMannVsMachineEvent)msg.ReadByte();
+	auto eType = (eMannVsMachineEvent)msg.ReadByte();
 	int16 nCost = msg.ReadWord();
 
 	CPlayerWaveSpendingStats *pPlayerStats = g_pMVMStats->GetSpending( idxWave, playerID );

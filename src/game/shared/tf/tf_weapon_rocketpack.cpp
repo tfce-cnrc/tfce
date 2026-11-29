@@ -684,7 +684,7 @@ void CTFRocketPack::PassengerDelayLaunchThink()
 			continue;
 
 		// Share blast jump with them
-		CWeaponMedigun *pMedigun = assert_cast< CWeaponMedigun* >( pWeapon );
+		auto *pMedigun = assert_cast< CWeaponMedigun* >( pWeapon );
 		if ( pMedigun && pMedigun->GetMedigunType() == MEDIGUN_QUICKFIX )
 		{
 			RocketLaunchPlayer( pMedic, m_vecLaunchDir, true );

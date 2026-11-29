@@ -179,7 +179,7 @@ void CTFPowerupBottle::ReapplyProvision( void )
 
 #ifdef GAME_DLL
 		bool bBottleShared = false;
-		CTFPlayer *pTFPlayer = dynamic_cast< CTFPlayer* >( pOwner );
+		auto *pTFPlayer = dynamic_cast< CTFPlayer* >( pOwner );
 		if ( pTFPlayer )
 		{
 			float flDuration = 0;
@@ -240,7 +240,7 @@ void CTFPowerupBottle::ReapplyProvision( void )
 					{
 						for ( int i = pTFPlayer->GetObjectCount()-1; i >= 0; i-- )
 						{
-							CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun *>( pTFPlayer->GetObject(i) );
+							auto *pSentry = dynamic_cast<CObjectSentrygun *>( pTFPlayer->GetObject(i) );
 							if ( pSentry && !pSentry->IsCarried() )
 							{
 								pSentry->SetShieldLevel( SHIELD_MAX, flDuration );
@@ -279,7 +279,7 @@ void CTFPowerupBottle::ReapplyProvision( void )
 					// Refill weapon clips
 					for ( int i = 0; i < MAX_WEAPONS; i++ )
 					{
-						CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>( pTFPlayer->GetWeapon( i ) );
+						auto *pWeapon = dynamic_cast<CTFWeaponBase *>( pTFPlayer->GetWeapon( i ) );
 						if ( !pWeapon )
 							continue;
 
@@ -287,7 +287,7 @@ void CTFPowerupBottle::ReapplyProvision( void )
 
 						if ( iShareBottle && pHealTarget )
 						{
-							CTFWeaponBase *pPatientWeapon = dynamic_cast<CTFWeaponBase *>( pHealTarget->GetWeapon( i ) );
+							auto *pPatientWeapon = dynamic_cast<CTFWeaponBase *>( pHealTarget->GetWeapon( i ) );
 							if ( !pPatientWeapon )
 								continue;
 

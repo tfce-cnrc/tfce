@@ -2617,7 +2617,7 @@ void UTIL_LoadActivityRemapFile( const char *filename, const char *section, CUtl
 
 		while ( pTestKey )
 		{
-			Activity ActBase = (Activity)ActivityList_IndexForName( pTestKey->GetName() );
+			auto ActBase = (Activity)ActivityList_IndexForName( pTestKey->GetName() );
 
 			if ( ActBase != ACT_INVALID )
 			{
@@ -2633,7 +2633,7 @@ void UTIL_LoadActivityRemapFile( const char *filename, const char *section, CUtl
 
 					if ( !stricmp( pKeyName, "remapactivity" ) )
 					{
-						Activity Act = (Activity)ActivityList_IndexForName( pKeyValue );
+						auto Act = (Activity)ActivityList_IndexForName( pKeyValue );
 
 						if ( Act == ACT_INVALID )
 						{

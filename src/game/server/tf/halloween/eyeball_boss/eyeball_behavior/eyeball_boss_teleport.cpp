@@ -39,7 +39,7 @@ ActionResult< CEyeballBoss > CEyeballBossTeleport::Update( CEyeballBoss *me, flo
 		{
 		case TELEPORTING_OUT:
 			{
-				CTeleportVortex *vortex = (CTeleportVortex *)CBaseEntity::Create( "teleport_vortex", me->GetAbsOrigin(), vec3_angle );
+				auto *vortex = (CTeleportVortex *)CBaseEntity::Create( "teleport_vortex", me->GetAbsOrigin(), vec3_angle );
 				if ( vortex )
 				{
 					vortex->SetupVortex( false );

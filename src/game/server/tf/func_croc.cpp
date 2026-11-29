@@ -77,7 +77,7 @@ void CEntityCroc::CrocAttack( void )
 	if ( m_hTarget && GetOwnerEntity() )
 	{
 		// make sure they're still touching the trigger
-		CFuncCroc *pFuncCroc = dynamic_cast< CFuncCroc* >( GetOwnerEntity() );
+		auto *pFuncCroc = dynamic_cast< CFuncCroc* >( GetOwnerEntity() );
 		if ( pFuncCroc && pFuncCroc->IsTouching( m_hTarget ) )
 		{
 			m_hTarget->TakeDamage( CTakeDamageInfo( GetOwnerEntity(), GetOwnerEntity(), 1000, DMG_CRUSH, TF_DMG_CUSTOM_CROC ) );
@@ -165,7 +165,7 @@ void CFuncCroc::StartTouch( CBaseEntity *pOther )
 
 	if ( PassesTriggerFilters( pOther ) )
 	{
-		CEntityCroc *pCroc = ( CEntityCroc* ) CBaseEntity::Create( "entity_croc", pOther->GetAbsOrigin(), vec3_angle, this );
+		auto *pCroc = ( CEntityCroc* ) CBaseEntity::Create( "entity_croc", pOther->GetAbsOrigin(), vec3_angle, this );
 		if ( pCroc )
 		{
 			pCroc->InitCroc( pOther, GetCrocModel() );

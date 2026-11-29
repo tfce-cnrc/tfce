@@ -168,7 +168,7 @@ void TFUnsafeCmdLineProcessor( const char *pchUnsafeCmdLine, int cubSize, CSteam
 		bool bRequestValid = false;
 		if ( sscanf( pchUnsafeCmdLine + nPrefixLen, "%llu %u", &arg1, &arg2 ) == 2 )
 		{
-			CSteamID steamID = CSteamID( arg1 );
+			auto steamID = CSteamID( arg1 );
 			if ( steamID.IsValid() && steamID.GetEAccountType() == k_EAccountTypeIndividual )
 			{
 				bRequestValid = true;

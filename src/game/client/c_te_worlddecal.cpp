@@ -79,7 +79,7 @@ static inline void RecordWorldDecal( const Vector *pos, int index )
 
 	if ( clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_WORLD_DECAL );
  		msg->SetString( "name", "TE_WorldDecal" );

@@ -777,7 +777,7 @@ CBaseEntity *CTFWeaponBaseGun::FireFlare( CTFPlayer *pPlayer )
 		pProjectile->SetLauncher( this );
 		pProjectile->SetCritical( IsCurrentAttackACrit() );
 		pProjectile->SetDamage( GetProjectileDamage() );
-		CTFFlareGun *pFlareGun = dynamic_cast<CTFFlareGun *>( this );
+		auto *pFlareGun = dynamic_cast<CTFFlareGun *>( this );
 		if ( pFlareGun && pFlareGun->GetFlareGunType() == FLAREGUN_DETONATE )
 		{
 			pFlareGun->AddFlare( pProjectile );
@@ -927,7 +927,7 @@ float CTFWeaponBaseGun::GetProjectileDamage( void )
 {
 	CTFPlayer *pPlayer = ToTFPlayer( GetPlayerOwner() );
 
-	float flDamage = (float)m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+	auto flDamage = (float)m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
 	CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg );
 
 	// Some weapons mod dmg when not disguised

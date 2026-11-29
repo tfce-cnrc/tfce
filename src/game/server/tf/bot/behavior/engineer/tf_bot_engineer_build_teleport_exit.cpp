@@ -107,7 +107,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildTeleportExit::Update( CTFBot *me, floa
 		me->GetBodyInterface()->AimHeadTowards( m_buildLocation, IBody::CRITICAL, 1.0f, nullptr, "Looking toward my precise build location" );
 
 		// directly create a teleporter exit at the precise position and orientation desired
-		CObjectTeleporter *myTeleporterExit = (CObjectTeleporter *)CreateEntityByName( "obj_teleporter" );
+		auto *myTeleporterExit = (CObjectTeleporter *)CreateEntityByName( "obj_teleporter" );
 		if ( myTeleporterExit )
 		{
 			myTeleporterExit->SetObjectMode( MODE_TELEPORTER_EXIT );
@@ -136,7 +136,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildTeleportExit::Update( CTFBot *me, floa
 	CTFWeaponBase *myGun = me->GetActiveTFWeapon();
 	if ( myGun )
 	{
-		CTFWeaponBuilder *builder = dynamic_cast< CTFWeaponBuilder * >( myGun );
+		auto *builder = dynamic_cast< CTFWeaponBuilder * >( myGun );
 		if ( builder )
 		{
 			if ( builder->IsValidPlacement() )

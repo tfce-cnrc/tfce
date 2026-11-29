@@ -156,7 +156,7 @@ void NWCEdit::CreateAINode( CBasePlayer *pPlayer )
 	// -------------------------------------------------------------------------------
 	if (bPositionValid)
 	{
-		CBaseEntity *testHull = (CBaseEntity*)CAI_TestHull::GetTestHull();
+		auto *testHull = (CBaseEntity*)CAI_TestHull::GetTestHull();
 
 		// Set the size of the test hull
 		UTIL_SetSize(testHull, NAI_Hull::Mins(hullType), NAI_Hull::Maxs(hullType));
@@ -437,7 +437,7 @@ void NWCEdit::DestroyAILink( CBasePlayer *pPlayer )
 		else if (status == Editor_OK)
 		{
 			// Create dynamic link and mark the link
-			CAI_DynamicLink* pNewLink	= (CAI_DynamicLink*)CreateEntityByName("info_node_link" );
+			auto* pNewLink	= (CAI_DynamicLink*)CreateEntityByName("info_node_link" );
 			pNewLink->m_nSrcID			= pAILink->m_iSrcID;
 			pNewLink->m_nDestID			= pAILink->m_iDestID;
 			pNewLink->m_nLinkState		= LINK_OFF;
@@ -785,7 +785,7 @@ CON_COMMAND( hammer_update_safe_entities, "Updates entities in the map that can 
 	while ( (pEnt = gEntList.FindEntityByClassname( pEnt, "hammer_updateignorelist" )) != nullptr )
 	{
 		// for each name in each of those strings, add it to the symbol table.
-		CWC_UpdateIgnoreList *piglist = static_cast<CWC_UpdateIgnoreList *>(pEnt);
+		auto *piglist = static_cast<CWC_UpdateIgnoreList *>(pEnt);
 		for (int ii = 0 ; ii < CWC_UpdateIgnoreList::MAX_IGNORELIST_NAMES ; ++ii )
 		{
 			if (!!piglist->GetName(ii))  // if not null

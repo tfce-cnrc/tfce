@@ -563,7 +563,7 @@ bool CAI_BaseActor::RandomFaceFlex( CSceneEventInfo *info, CChoreoScene *scene, 
 {
 	if (info->m_flNext < gpGlobals->curtime)
 	{
-		const flexsettinghdr_t *pSettinghdr = ( const flexsettinghdr_t * )FindSceneFile( event->GetParameters2() );
+		const auto *pSettinghdr = ( const flexsettinghdr_t * )FindSceneFile( event->GetParameters2() );
 		if (pSettinghdr == nullptr)
 		{
 			pSettinghdr = ( const flexsettinghdr_t * )FindSceneFile( "random" );
@@ -604,7 +604,7 @@ bool CAI_BaseActor::RandomFaceFlex( CSceneEventInfo *info, CChoreoScene *scene, 
 	float intensity = info->UpdateWeight( this ) * event->GetIntensity( scene->GetTime() );
 
 	// slide it up.
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		float weight = GetFlexWeight( i );
 

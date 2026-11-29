@@ -71,7 +71,7 @@ static inline void RecordMetalSparks( const Vector &start, const Vector &directi
 
 	if ( clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_METAL_SPARKS );
  		msg->SetString( "name", "TE_MetalSparks" );
@@ -130,7 +130,7 @@ static inline void RecordArmorRicochet( const Vector &start, const Vector &direc
 
 	if ( clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_ARMOR_RICOCHET );
  		msg->SetString( "name", "TE_ArmorRicochet" );

@@ -141,7 +141,7 @@ void C_BaseObject::UpdateOnRemove( void )
 
 	DestroyBoneAttachments();
 
-	CTFHudSpectatorExtras *pSpectatorExtras = GET_HUDELEMENT( CTFHudSpectatorExtras );
+	auto *pSpectatorExtras = GET_HUDELEMENT( CTFHudSpectatorExtras );
 	if ( pSpectatorExtras )
  	{
 		pSpectatorExtras->RemoveEntity( entindex() );
@@ -486,7 +486,7 @@ float C_BaseObject::GetReversesBuildingConstructionSpeed( void )
 {
 	if ( HasSapper() )
 	{
-		C_ObjectSapper *pSapper = dynamic_cast< C_ObjectSapper* >( FirstMoveChild() );
+		auto *pSapper = dynamic_cast< C_ObjectSapper* >( FirstMoveChild() );
 		if ( pSapper )
 		{
 			return pSapper->GetReversesBuildingConstructionSpeed();
@@ -508,7 +508,7 @@ void C_BaseObject::HighlightBuildPoints( int flags )
 	if ( !GetNumBuildPoints() || !InLocalTeam() )
 		return;
 
-	C_TFWeaponBuilder *pBuilderWpn = dynamic_cast< C_TFWeaponBuilder * >( pLocal->GetActiveWeaponForSelection() );
+	auto *pBuilderWpn = dynamic_cast< C_TFWeaponBuilder * >( pLocal->GetActiveWeaponForSelection() );
 	if ( !pBuilderWpn )
 		return;
 	if ( !pBuilderWpn->IsPlacingObject() )
@@ -1087,7 +1087,7 @@ BuildingHudAlert_t C_BaseObject::GetBuildingAlertLevel( void )
 		alertLevel = BUILDING_HUD_ALERT_LOW_HEALTH;
 	}
 
-	BuildingHudAlert_t iFakeAlert = (BuildingHudAlert_t)cl_obj_fake_alert.GetInt();
+	auto iFakeAlert = (BuildingHudAlert_t)cl_obj_fake_alert.GetInt();
 
 	if ( iFakeAlert > BUILDING_HUD_ALERT_NONE &&
 		iFakeAlert < MAX_BUILDING_HUD_ALERT_LEVEL )
@@ -1184,9 +1184,9 @@ bool CObjectPowerProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 void CObjectPowerProxy::OnBind( void *pRenderable )
 {
 	// Find the view angle between the player and this entity....
-	IClientRenderable *pRend = (IClientRenderable *)pRenderable;
+	auto *pRend = (IClientRenderable *)pRenderable;
 	C_BaseEntity *pEntity = pRend->GetIClientUnknown()->GetBaseEntity();
-	C_BaseObject *pObject = dynamic_cast<C_BaseObject*>(pEntity);
+	auto *pObject = dynamic_cast<C_BaseObject*>(pEntity);
 	if (!pObject)
 		return;
 
@@ -1245,7 +1245,7 @@ void CBuildingInvisProxy::OnBind( C_BaseEntity *pBaseEntity )
 	if ( !pBaseEntity->IsBaseObject() )
 		return;
 
-	C_BaseObject *pObject = static_cast< C_BaseObject* >( pBaseEntity );
+	auto *pObject = static_cast< C_BaseObject* >( pBaseEntity );
 	if ( !pObject )
 		return;
 

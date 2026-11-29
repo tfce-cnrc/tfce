@@ -130,7 +130,7 @@ const char *GetGameDescription()
 void ClientGamePrecache( void )
 {
 	const char *pFilename = "scripts/client_precache.txt";
-	KeyValues *pValues = new KeyValues( "ClientPrecache" );
+	auto *pValues = new KeyValues( "ClientPrecache" );
 
 	if ( !pValues->LoadFromFile( filesystem, pFilename, "GAME" ) )
 	{

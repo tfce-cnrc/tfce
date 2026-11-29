@@ -48,7 +48,7 @@ END_DATADESC()
  */
 void SendProxy_FishOriginX( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CFish *fish = (CFish *)pStruct;
+	auto *fish = (CFish *)pStruct;
 	Assert( fish );
 
 	const Vector &v = fish->GetAbsOrigin();
@@ -59,7 +59,7 @@ void SendProxy_FishOriginX( const SendProp *pProp, const void *pStruct, const vo
 
 void SendProxy_FishOriginY( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CFish *fish = (CFish *)pStruct;
+	auto *fish = (CFish *)pStruct;
 	Assert( fish );
 
 	const Vector &v = fish->GetAbsOrigin();
@@ -580,7 +580,7 @@ void CFishPool::Spawn()
 	{
 		QAngle heading( 0.0f, RandomFloat( 0, 360.0f ), 0.0f );
 
-		CFish *fish = (CFish *)Create( "fish", GetAbsOrigin(), heading, this );
+		auto *fish = (CFish *)Create( "fish", GetAbsOrigin(), heading, this );
 		fish->Initialize( this, i );
 
 		if (fish)

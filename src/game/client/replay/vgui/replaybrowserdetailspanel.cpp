@@ -309,13 +309,13 @@ CDominationsPanel::CDominationsPanel( Panel *pParent, ReplayHandle_t hReplay )
 	{
 		for ( int i = 0; i < nNumDominations; ++i )
 		{
-			CAvatarImage *pAvatar = new CAvatarImage();
+			auto *pAvatar = new CAvatarImage();
 			CSteamID id( pReplay->GetDomination( i )->m_nVictimFriendId, 1, localUniverse, k_EAccountTypeIndividual );
 			pAvatar->SetAvatarSteamID( id );
 			pAvatar->SetAvatarSize( 32, 32 );
 			pAvatar->UpdateFriendStatus();
 
-			ImagePanel *pImagePanel = new ImagePanel( GetInset(), "DominationImage" );
+			auto *pImagePanel = new ImagePanel( GetInset(), "DominationImage" );
 			pImagePanel->SetImage( pAvatar );
 			pImagePanel->SetShouldScaleImage( false );
 
@@ -388,7 +388,7 @@ CKillsPanel::CKillsPanel( Panel *pParent, ReplayHandle_t hReplay )
 			IImage *pImage = scheme()->GetImage( szImgPath, true );
 
 			// Create new image panel
-			ImagePanel *pImgPanel = new ImagePanel( GetInset(), "img" );
+			auto *pImgPanel = new ImagePanel( GetInset(), "img" );
 			pImgPanel->SetImage( pImage );
 
 			// Cache for later
@@ -651,7 +651,7 @@ void CTitleEditPanel::OnKeyCodeTyped( KeyCode code )
 				void *pUserData = pReplayItem->GetUserData();
 				if ( pUserData )
 				{
-					CReplayBrowserThumbnail *pThumbnail = (CReplayBrowserThumbnail*)pUserData;
+					auto *pThumbnail = (CReplayBrowserThumbnail*)pUserData;
 					pThumbnail->UpdateTitleText();
 				}
 			}
@@ -824,7 +824,7 @@ CCutsPanel::CCutsPanel( Panel *pParent, ReplayHandle_t hReplay, int iSelectedPer
 		const int iButton = i;
 		CFmtStr fmtName( "CutButton%i", iButton );
 
-		CExImageButton *pNewButton = new CExImageButton( this, fmtName.Access(), "" );
+		auto *pNewButton = new CExImageButton( this, fmtName.Access(), "" );
 		CFmtStr fmtCommand( "select_%i", iButton );
 		pNewButton->SetCommand( fmtCommand.Access() );
 		pNewButton->InvalidateLayout( true, true );
@@ -838,7 +838,7 @@ CCutsPanel::CCutsPanel( Panel *pParent, ReplayHandle_t hReplay, int iSelectedPer
 		m_aButtons[ i ].m_pButton = pNewButton;
 		m_aButtons[ i ].m_iPerformance = iPerformance;
 
-		CExButton *pAddToRenderQueueButton = new CExButton( pNewButton, "AddToRenderQueue", "+", this );
+		auto *pAddToRenderQueueButton = new CExButton( pNewButton, "AddToRenderQueue", "+", this );
 		m_aButtons[ i ].m_pAddToRenderQueueButton = pAddToRenderQueueButton;
 	}
 
@@ -1419,7 +1419,7 @@ void CReplayDetailsPanel::PerformLayout()
 
 /*static*/ void CReplayDetailsPanel::OnPlayerWarningDlgConfirm( bool bConfirmed, void *pContext )
 {
-	CReplayDetailsPanel *pPanel = (CReplayDetailsPanel*)pContext;
+	auto *pPanel = (CReplayDetailsPanel*)pContext;
 	pPanel->ShowExportDialog();
 }
 
@@ -1428,7 +1428,7 @@ void CReplayDetailsPanel::ShowExportDialog()
 	IQueryableReplayItem *pReplayItem = m_pItemManager->GetItem( m_hReplayItem );
 	if ( pReplayItem && pReplayItem->IsItemAMovie() )
 	{
-		IReplayMovie *pMovie = static_cast< IReplayMovie * >( pReplayItem );
+		auto *pMovie = static_cast< IReplayMovie * >( pReplayItem );
 		CFmtStr srcMovieFullFilename( "%s%s", g_pReplayMovieManager->GetRenderDir(), pMovie->GetMovieFilename() );
 		if ( !g_pFullFileSystem->FileExists( srcMovieFullFilename.Access() ) )
 		{
@@ -1463,7 +1463,7 @@ void CReplayDetailsPanel::OnFileSelected( const char *fullpath )
 	IQueryableReplayItem *pReplayItem = m_pItemManager->GetItem( m_hReplayItem );
 	if ( pReplayItem && pReplayItem->IsItemAMovie() )
 	{
-		IReplayMovie *pMovie = static_cast< IReplayMovie * >( pReplayItem );
+		auto *pMovie = static_cast< IReplayMovie * >( pReplayItem );
 		CFmtStr srcMovieFullFilename( "%s%s", g_pReplayMovieManager->GetRenderDir(), pMovie->GetMovieFilename() );
 		if ( !engine->CopyLocalFile( srcMovieFullFilename.Access(), fullpath ) )
 		{
@@ -1515,7 +1515,7 @@ void CReplayDetailsPanel::OnCommand( const char *pCommand )
 		if ( !pReplayItem || !pReplayItem->IsItemAMovie() )
 			return;
 
-		IReplayMovie *pMovie = static_cast< IReplayMovie * >( pReplayItem );
+		auto *pMovie = static_cast< IReplayMovie * >( pReplayItem );
 		if ( !pMovie )
 			return;
 
@@ -1552,7 +1552,7 @@ void CReplayDetailsPanel::ShowRenderInfo()
 	if ( !pReplayItem || !pReplayItem->IsItemAMovie() )
 		return;
 
-	IReplayMovie *pMovie = static_cast< IReplayMovie * >( pReplayItem );
+	auto *pMovie = static_cast< IReplayMovie * >( pReplayItem );
 	const ReplayRenderSettings_t &Settings = pMovie->GetRenderSettings();
 	const wchar_t *pCodecName = g_pVideo ? g_pVideo->GetCodecName( Settings.m_Codec ) : L"?";
 	wchar_t *pAAEnabled = g_pVGuiLocalize->Find( Settings.m_bAAEnabled ? "#Replay_Enabled" : "#Replay_Disabled" );

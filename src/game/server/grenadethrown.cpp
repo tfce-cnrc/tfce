@@ -30,7 +30,7 @@ void UTIL_PrecacheOtherGrenade( const char *szClassname )
 		return;
 	}
 	
-	CThrownGrenade *pGrenade = dynamic_cast<CThrownGrenade *>( pEntity );
+	auto *pGrenade = dynamic_cast<CThrownGrenade *>( pEntity );
 
 	if (pGrenade)
 	{

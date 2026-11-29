@@ -732,7 +732,7 @@ int CAI_BaseNPC::OnTakeDamage_Alive( const CTakeDamageInfo &info )
 		else
 		{
 			// See if the person that injured me is an NPC.
-			CAI_BaseNPC *pAttacker = dynamic_cast<CAI_BaseNPC *>( info.GetAttacker() );
+			auto *pAttacker = dynamic_cast<CAI_BaseNPC *>( info.GetAttacker() );
 			CBasePlayer *pPlayer = AI_GetSinglePlayer();
 
 			if( pAttacker && pAttacker->IsAlive() && pPlayer )
@@ -2144,7 +2144,7 @@ CBaseGrenade* CAI_BaseNPC::IncomingGrenade(void)
 	AIEnemiesIter_t iter;
 	for( AI_EnemyInfo_t *pEMemory = GetEnemies()->GetFirst(&iter); pEMemory != nullptr; pEMemory = GetEnemies()->GetNext(&iter) )
 	{
-		CBaseGrenade* pBG = dynamic_cast<CBaseGrenade*>((CBaseEntity*)pEMemory->hEnemy);
+		auto* pBG = dynamic_cast<CBaseGrenade*>((CBaseEntity*)pEMemory->hEnemy);
 
 		// Make sure this memory is for a grenade and grenade is not dead
 		if (!pBG || pBG->m_lifeState == LIFE_DEAD)
@@ -8128,7 +8128,7 @@ void CAI_BaseNPC::HandleAnimEvent( animevent_t *pEvent )
 				break;
 			}
 
-			CBaseCombatWeapon *pWeapon = dynamic_cast<CBaseCombatWeapon *>( pPickup );
+			auto *pWeapon = dynamic_cast<CBaseCombatWeapon *>( pPickup );
 			if ( pWeapon )
 			{
 				// Picking up a weapon.
@@ -8195,7 +8195,7 @@ void CAI_BaseNPC::HandleAnimEvent( animevent_t *pEvent )
 		CBaseCombatWeapon *pWeapon = GetActiveWeapon();
 		if ((pWeapon) && (pEvent->options))
 		{
-			Activity act = (Activity)pWeapon->LookupActivity(pEvent->options);
+			auto act = (Activity)pWeapon->LookupActivity(pEvent->options);
 			if (act != ACT_INVALID)
 			{
 				// FIXME: where should the duration come from? normally it would come from the current sequence
@@ -8346,7 +8346,7 @@ void CAI_BaseNPC::HandleAnimEvent( animevent_t *pEvent )
 			}
 			else if ( pEvent->event == AE_NPC_ADDGESTURE )
 			{
-				Activity act = ( Activity )LookupActivity( pEvent->options );
+				auto act = ( Activity )LookupActivity( pEvent->options );
 				if (act != ACT_INVALID)
 				{
 					act = TranslateActivity( act );
@@ -8359,7 +8359,7 @@ void CAI_BaseNPC::HandleAnimEvent( animevent_t *pEvent )
 			}
 			else if ( pEvent->event == AE_NPC_RESTARTGESTURE )
 			{
-				Activity act = ( Activity )LookupActivity( pEvent->options );
+				auto act = ( Activity )LookupActivity( pEvent->options );
 				if (act != ACT_INVALID)
 				{
 					act = TranslateActivity( act );
@@ -8395,7 +8395,7 @@ void CAI_BaseNPC::HandleAnimEvent( animevent_t *pEvent )
 				CBaseCombatWeapon *pWeapon = GetActiveWeapon();
 				if ((pWeapon) && (pEvent->options))
 				{
-					Activity act = (Activity)pWeapon->LookupActivity(pEvent->options);
+					auto act = (Activity)pWeapon->LookupActivity(pEvent->options);
 					if (act == ACT_INVALID)
 					{
 						// Try and translate it
@@ -11065,7 +11065,7 @@ bool CAI_BaseNPC::CreateComponents()
 
 CAI_Senses *CAI_BaseNPC::CreateSenses()
 {
-	CAI_Senses *pSenses = new CAI_Senses;
+	auto *pSenses = new CAI_Senses;
 	pSenses->SetOuter( this );
 	return pSenses;
 }
@@ -11682,7 +11682,7 @@ bool CAI_BaseNPC::OnCalcBaseMove( AILocalMoveGoal_t *pMoveGoal,
 {
 	if ( pMoveGoal->directTrace.pObstruction )
 	{
-		CBasePropDoor *pPropDoor = dynamic_cast<CBasePropDoor *>( pMoveGoal->directTrace.pObstruction );
+		auto *pPropDoor = dynamic_cast<CBasePropDoor *>( pMoveGoal->directTrace.pObstruction );
 		if ( pPropDoor && OnUpcomingPropDoor( pMoveGoal, pPropDoor, distClear, pResult ) )
 		{
 			return true;
@@ -11699,7 +11699,7 @@ bool CAI_BaseNPC::OnObstructionPreSteer( AILocalMoveGoal_t *pMoveGoal,
 {
 	if ( pMoveGoal->directTrace.pObstruction )
 	{
-		CBaseDoor *pDoor = dynamic_cast<CBaseDoor *>( pMoveGoal->directTrace.pObstruction );
+		auto *pDoor = dynamic_cast<CBaseDoor *>( pMoveGoal->directTrace.pObstruction );
 		if ( pDoor && OnObstructingDoor( pMoveGoal, pDoor, distClear, pResult ) )
 		{
 			return true;
@@ -12476,7 +12476,7 @@ void CAI_BaseNPC::ParseScriptedNPCInteractions( void )
 		return;
 
 	// Parse the model's key values and find any dynamic interactions
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	CUtlBuffer buf( 1024, 0, CUtlBuffer::TEXT_BUFFER );
 
 	if (! modelinfo->GetModelKeyValue( GetModel(), buf ))
@@ -12776,7 +12776,7 @@ void CAI_BaseNPC::StartScriptedNPCInteraction( CAI_BaseNPC *pOtherNPC, ScriptedN
 	pInteraction->flNextAttemptTime = gpGlobals->curtime + pInteraction->flDelay + RandomFloat(-2,2);
 
 	// Spawn a scripted sequence for this NPC to play the interaction anim
-   	CAI_ScriptedSequence *pMySequence = (CAI_ScriptedSequence*)CreateEntityByName( "scripted_sequence" );
+   	auto *pMySequence = (CAI_ScriptedSequence*)CreateEntityByName( "scripted_sequence" );
 	pMySequence->KeyValue( "m_iszEntry", pszEntrySequence );
 	pMySequence->KeyValue( "m_iszPlay", pszSequence );
 	pMySequence->KeyValue( "m_iszPostIdle", pszExitSequence );

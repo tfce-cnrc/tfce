@@ -43,7 +43,7 @@ void InspectDown()
 
 	s_flLastInspectDownTime = gpGlobals->curtime;
 
-	KeyValues *kv = new KeyValues( "+inspect_server" );
+	auto *kv = new KeyValues( "+inspect_server" );
 	engine->ServerCmdKeyValues( kv );
 
 	pLocalPlayer->SetInspectTime( gpGlobals->curtime );
@@ -68,7 +68,7 @@ void InspectUp()
 		}
 	}
 
-	KeyValues *kv = new KeyValues( "-inspect_server" );
+	auto *kv = new KeyValues( "-inspect_server" );
 	engine->ServerCmdKeyValues( kv );
 
 	pLocalPlayer->SetInspectTime( 0.f );
@@ -151,7 +151,7 @@ void CHudInspectPanel::UserCmd_InspectTarget( void )
 	bool bVisible = false;
 	if ( pLocalTFPlayer->IsObserver() )
 	{
-		CTFSpectatorGUI *pPanel = (CTFSpectatorGUI*)gViewPortInterface->FindPanelByName( PANEL_SPECGUI );
+		auto *pPanel = (CTFSpectatorGUI*)gViewPortInterface->FindPanelByName( PANEL_SPECGUI );
 		if ( pPanel )
 		{
 			pPanel->ForceItemPanelCycle();
@@ -160,7 +160,7 @@ void CHudInspectPanel::UserCmd_InspectTarget( void )
 	// In MvM, display player upgrades
 	else if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 	{
-		CHudUpgradePanel *pUpgradePanel = GET_HUDELEMENT( CHudUpgradePanel );
+		auto *pUpgradePanel = GET_HUDELEMENT( CHudUpgradePanel );
 		if ( pUpgradePanel )
 		{
 			// Close if open

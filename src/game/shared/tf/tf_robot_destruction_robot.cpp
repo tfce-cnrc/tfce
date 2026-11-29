@@ -462,7 +462,7 @@ void CTFRobotDestruction_Robot::Event_Killed( const CTakeDamageInfo &info )
 		const char *killer_weapon_name = TFGameRules()->GetKillingWeaponName( info, nullptr, &iWeaponID );
 		const char *killer_weapon_log_name = killer_weapon_name;
 
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( pScorer->Weapon_OwnsThisID( iWeaponID ) );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase * >( pScorer->Weapon_OwnsThisID( iWeaponID ) );
 		if ( pWeapon )
 		{
 			CEconItemView *pItem = pWeapon->GetAttributeContainer()->GetItem();
@@ -723,7 +723,7 @@ void CTFRobotDestruction_Robot::SpewBars( int nNumToSpew )
 {
 	for( int i=0; i < nNumToSpew; ++i )
 	{
-		CBonusPack *pBonusPack = assert_cast< CBonusPack* >( CreateEntityByName( "item_bonuspack" ) );
+		auto *pBonusPack = assert_cast< CBonusPack* >( CreateEntityByName( "item_bonuspack" ) );
 		if ( pBonusPack )
 		{
 			pBonusPack->ChangeTeam( GetEnemyTeam( GetTeamNumber() ) );
@@ -1191,13 +1191,13 @@ QueryResultType CRobotIntention::IsPositionAllowed( const INextBot *pMeBot, cons
 //---------------------------------------------------------------------------------------------
 float CRobotLocomotion::GetRunSpeed( void ) const
 {
-	CTFRobotDestruction_Robot *pRobotMe = static_cast< CTFRobotDestruction_Robot *>( GetBot()->GetEntity() );
+	auto *pRobotMe = static_cast< CTFRobotDestruction_Robot *>( GetBot()->GetEntity() );
 	return pRobotMe->GetIsPanicked() ? 150.f : 80.f;
 }
 
 float CRobotLocomotion::GetGroundSpeed() const
 {
-	CTFRobotDestruction_Robot *pRobotMe = static_cast< CTFRobotDestruction_Robot *>( GetBot()->GetEntity() );
+	auto *pRobotMe = static_cast< CTFRobotDestruction_Robot *>( GetBot()->GetEntity() );
 	return pRobotMe->GetIsPanicked() ? 150.f : 80.f;
 }
 

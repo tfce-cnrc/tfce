@@ -132,7 +132,7 @@ void C_EntityParticleTrail::AddParticle( float flInitialDeltaTime, const Vector 
 	}
 
 	// Make a new particle
-	SimpleParticle *pParticle = (SimpleParticle *)m_ParticleEffect.AddParticle( sizeof(SimpleParticle), m_hMaterial );
+	auto *pParticle = (SimpleParticle *)m_ParticleEffect.AddParticle( sizeof(SimpleParticle), m_hMaterial );
 	if ( pParticle == nullptr )
 		return;
 
@@ -207,7 +207,7 @@ trailNoHitboxes:
 
 inline void C_EntityParticleTrail::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const SimpleParticle *pParticle = (const SimpleParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const SimpleParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		float t = pParticle->m_flLifetime / pParticle->m_flDieTime;
@@ -231,7 +231,7 @@ inline void C_EntityParticleTrail::RenderParticles( CParticleRenderIterator *pIt
 
 inline void C_EntityParticleTrail::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	SimpleParticle *pParticle = (SimpleParticle*)pIterator->GetFirst();
+	auto *pParticle = (SimpleParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Update position

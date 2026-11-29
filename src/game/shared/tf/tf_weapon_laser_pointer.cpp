@@ -198,7 +198,7 @@ void CTFLaserPointer::PrimaryAttack( void )
 	if ( !CanAttack() )
 		return;
 #ifdef GAME_DLL
-	CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
+	auto *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
 	if ( !pSentry )
 		return;
 
@@ -225,7 +225,7 @@ void CTFLaserPointer::SecondaryAttack( void )
 	if ( !CanAttack() )
 		return;
 #ifdef GAME_DLL
-	CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
+	auto *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
 	if ( !pSentry )
 		return;
 
@@ -268,7 +268,7 @@ void CTFLaserPointer::DestroyLaserDot( void )
 	CTFPlayer *pPlayer = ToTFPlayer( GetOwner() );
 	if ( pPlayer )
 	{
-		CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
+		auto *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
 		if ( pSentry )
 		{
 			pSentry->ClearTarget();
@@ -315,7 +315,7 @@ void CTFLaserPointer::UpdateLaserDot( void )
 			else if ( pEntity->IsPlayer() )
 			{
 				// We lased a player target. We want to auto-aim on this guy for a short period of time.
-				CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
+				auto *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
 				if ( pSentry )
 				{
 					pSentry->SetAutoAimTarget( ToTFPlayer( pEntity ) );

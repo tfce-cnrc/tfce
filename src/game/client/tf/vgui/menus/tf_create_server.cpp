@@ -214,7 +214,7 @@ void CTFCreateServerMapTab::LoadMaps()
 	m_vecMaps.RemoveAll();
 
 	// gameinfo.txt hides maps that aren't meant to be played
-	KeyValues *pGameInfo = new KeyValues( "GameInfo" );
+	auto *pGameInfo = new KeyValues( "GameInfo" );
 	pGameInfo->LoadFromFile( g_pFullFileSystem, "gameinfo.txt", "MOD" );
 	KeyValues *pHiddenMaps = pGameInfo->FindKey( "hidden_maps" );
 
@@ -343,7 +343,7 @@ void CTFCreateServerMapTab::RebuildList()
 			pwszMode = wszMode;
 		}
 
-		KeyValues *pKV = new KeyValues( "map" );
+		auto *pKV = new KeyValues( "map" );
 		pKV->SetString( "name", map.m_strDisplayName );
 		pKV->SetWString( "mode", pwszMode );
 		pKV->SetString( "file", map.m_strFile );
@@ -542,7 +542,7 @@ void CTFCreateServerMapTab::OnMapChosen()
 	// Our parent is the page's tab sheet
 	for ( Panel *pParent = GetParent(); pParent; pParent = pParent->GetParent() )
 	{
-		if ( CTFMenuPage *pPage = dynamic_cast< CTFMenuPage * >( pParent ) )
+		if ( auto *pPage = dynamic_cast< CTFMenuPage * >( pParent ) )
 		{
 			pPage->OnCommand( "OK" );
 			return;

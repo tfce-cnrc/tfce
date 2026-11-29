@@ -300,7 +300,7 @@ void CSteamShareSystem::FireGameEvent( IGameEvent *event )
 			C_BaseEntity *pEntity = ClientEntityList().GetBaseEntity( event->GetInt( "index" ) );
 			if ( pEntity && pEntity->IsBaseObject() )
 			{
-				C_BaseObject *pObj = assert_cast<C_BaseObject *>( pEntity );
+				auto *pObj = assert_cast<C_BaseObject *>( pEntity );
 				pszTitle = GetLocalizedTitleString( "#TF_Timeline_ObjectBuilt", pObj->GetStatusName() );
 			}
 			SteamTimeline()->AddTimelineEvent( pszIcon, pszTitle, "", TIMELINE_NO_PRIORITY, 0.f, 0.f, k_ETimelineEventClipPriority_Standard );
@@ -324,7 +324,7 @@ void CSteamShareSystem::FireGameEvent( IGameEvent *event )
 				C_BaseEntity *pObject = ClientEntityList().GetBaseEntity( event->GetInt( "index" ) );
 				if ( pObject && pObject->IsBaseObject() )
 				{
-					C_BaseObject *pObj = assert_cast<C_BaseObject *>( pObject );
+					auto *pObj = assert_cast<C_BaseObject *>( pObject );
 					const char *pszTempTitle = "#TF_Timeline_ObjectDestroyed";
 					if ( nOwnerID == nLocalPlayer )
 					{
@@ -351,7 +351,7 @@ void CSteamShareSystem::FireGameEvent( IGameEvent *event )
 				C_BaseEntity *pKiller = ClientEntityList().GetBaseEntity( event->GetInt( "index" ) );
 				if ( pKiller && pKiller->IsBaseObject() )
 				{
-					C_BaseObject *pObj = assert_cast<C_BaseObject *>( pKiller );
+					auto *pObj = assert_cast<C_BaseObject *>( pKiller );
 					pszTitle = GetLocalizedTitleString( "#TF_Timeline_ObjectDectonated", pObj->GetStatusName() );
 				}
 				SteamTimeline()->AddTimelineEvent( pszIcon, pszTitle, "", TIMELINE_NO_PRIORITY, 0.f, 0.f, k_ETimelineEventClipPriority_Standard );

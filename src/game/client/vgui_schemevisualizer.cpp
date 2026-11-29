@@ -168,7 +168,7 @@ void CSchemeVisualizer::AddBordersToList()
 	{
 		IBorder *pCurBorder = m_pViewScheme->GetBorderAtIndex( i );
 		CFmtStr fmtName( "BorderPanel_%s", pCurBorder->GetName() );
-		CBorderVisualizerPanel *pNewBorderPanel = new CBorderVisualizerPanel( m_pList, fmtName.Access(), pCurBorder );
+		auto *pNewBorderPanel = new CBorderVisualizerPanel( m_pList, fmtName.Access(), pCurBorder );
 		pNewBorderPanel->SetSize( m_pList->GetWide(), YRES( 45 ) );
 		m_pList->AddItem( new Label( nullptr, "Label", pCurBorder->GetName() ), pNewBorderPanel );
 	}
@@ -194,7 +194,7 @@ void CSchemeVisualizer::AddFontsToList()
 		const char *pCurFontName = m_pViewScheme->GetFontName( hCurFont );
 		CFmtStr fmtName( "FontPanel_%s", pCurFontName );
 
-		Label *pNewFontLabel = new Label( m_pList, fmtName.Access(), fmtText.Access() );
+		auto *pNewFontLabel = new Label( m_pList, fmtName.Access(), fmtText.Access() );
 		pNewFontLabel->SetFont( hCurFont );
 		pNewFontLabel->SizeToContents();
 		pNewFontLabel->SetWide( m_pList->GetWide() );
@@ -204,7 +204,7 @@ void CSchemeVisualizer::AddFontsToList()
 
 void CSchemeVisualizer::AddColorsToList()
 {
-	KeyValues *pColorData = (KeyValues *)m_pViewScheme->GetColorData();
+	auto *pColorData = (KeyValues *)m_pViewScheme->GetColorData();
 	FOR_EACH_SUBKEY( pColorData, pCurColor )
 	{
 		const char *pCurColorName = pCurColor->GetName();
@@ -218,7 +218,7 @@ void CSchemeVisualizer::AddColorsToList()
 			continue;
 		}
 
-		CColorVisualizerPanel *pNewColorPanel = new CColorVisualizerPanel( m_pList, fmtName.Access(), Color(r,g,b,a) );
+		auto *pNewColorPanel = new CColorVisualizerPanel( m_pList, fmtName.Access(), Color(r,g,b,a) );
 		pNewColorPanel->SetSize( m_pList->GetWide(), YRES( 25 ) );
 		m_pList->AddItem( new Label( nullptr, "Label", pCurColorName ), pNewColorPanel );
 	}

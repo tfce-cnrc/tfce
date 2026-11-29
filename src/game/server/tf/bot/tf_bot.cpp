@@ -488,7 +488,7 @@ CON_COMMAND_F( tf_bot_kick, "Remove a TFBot by name, or all bots (\"all\").", FC
 	int iNumKicked = 0;
 	for( int i=1; i<=gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
+		auto *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 
 		if ( !player )
 			continue;
@@ -511,7 +511,7 @@ CON_COMMAND_F( tf_bot_kick, "Remove a TFBot by name, or all bots (\"all\").", FC
 				{
 					engine->ServerCommand( UTIL_VarArgs( "kickid %d\n", player->GetUserID() ) );
 				}
-				CTFBot* pBot = dynamic_cast< CTFBot* >( player );
+				auto* pBot = dynamic_cast< CTFBot* >( player );
 				if ( pBot && pBot->HasAttribute( CTFBot::QUOTA_MANANGED ) )
 				{
 					++iNumKicked;
@@ -566,7 +566,7 @@ CON_COMMAND_F( tf_bot_kill, "Kill a TFBot by name, or all bots (\"all\").", FCVA
 
 	for( int i=1; i<=gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
+		auto *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 
 		if ( !player )
 			continue;
@@ -785,7 +785,7 @@ public:
 
 	bool operator() ( CBasePlayer *basePlayer )
 	{
-		CTFPlayer *player = (CTFPlayer *)basePlayer;
+		auto *player = (CTFPlayer *)basePlayer;
 
 		if ( player->GetTeamNumber() != m_myTeam )
 			return true;
@@ -1156,7 +1156,7 @@ bool CTFBot::CanChangeClass() const
 	// if a medic has 25% uber charge or more, don't allow to change class
 	else if ( IsPlayerClass( TF_CLASS_MEDIC ) )
 	{
-		CWeaponMedigun *medigun = dynamic_cast< CWeaponMedigun * >( m_Shared.GetActiveTFWeapon() );
+		auto *medigun = dynamic_cast< CWeaponMedigun * >( m_Shared.GetActiveTFWeapon() );
 		if ( medigun && medigun->GetChargeLevel() > 0.25f )
 		{
 			return false;
@@ -1373,7 +1373,7 @@ void CTFBot::SetMission( MissionType mission, bool resetBehaviorSystem )
 //-----------------------------------------------------------------------------------------------------
 bool CTFBot::ShouldReEvaluateCurrentClass( void ) const
 {
-	ETFClass iCurrentClass = ( ETFClass )GetPlayerClass()->GetClassIndex();
+	auto iCurrentClass = ( ETFClass )GetPlayerClass()->GetClassIndex();
 	Assert( iCurrentClass != TF_CLASS_UNDEFINED );
 	TFPlayerClassData_t *classData = GetPlayerClassData( iCurrentClass );
 	Assert( classData );
@@ -1748,7 +1748,7 @@ void CTFBot::Event_Killed( const CTakeDamageInfo &info )
 			// unown engineer nest if owned any
 			for ( int i=0; i<ITFBotHintEntityAutoList::AutoList().Count(); ++i )
 			{
-				CBaseTFBotHintEntity* pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[i] );
+				auto* pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[i] );
 				if ( pHint->GetOwnerEntity() == this )
 				{
 					pHint->SetOwnerEntity( nullptr );
@@ -1775,7 +1775,7 @@ void CTFBot::Event_Killed( const CTakeDamageInfo &info )
 				bool bEngineerTeleporterInTheWorld = false;
 				for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 				{
-					CBaseObject* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+					auto* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 					if ( pObj->GetType() == OBJ_TELEPORTER && pObj->GetTeamNumber() == TF_TEAM_PVE_INVADERS )
 					{
 						bEngineerTeleporterInTheWorld = true;
@@ -1798,7 +1798,7 @@ void CTFBot::Event_Killed( const CTakeDamageInfo &info )
 		{
 			for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 			{
-				CCaptureFlag *flag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+				auto *flag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 				flag->RemoveFollower( this );
 			}
 		}
@@ -1814,7 +1814,7 @@ void CTFBot::Event_Killed( const CTakeDamageInfo &info )
 		LeaveSquad();
 	}
 
-	CTFNavArea *lastArea = (CTFNavArea *)GetLastKnownArea();
+	auto *lastArea = (CTFNavArea *)GetLastKnownArea();
 	if ( lastArea )
 	{
 		// remove us from old visible set
@@ -1824,7 +1824,7 @@ void CTFBot::Event_Killed( const CTakeDamageInfo &info )
 		int i;
 		for( i=0; i<wasVisible.m_area.Count(); ++i )
 		{
-			CTFNavArea *area = (CTFNavArea *)wasVisible.m_area[i];
+			auto *area = (CTFNavArea *)wasVisible.m_area[i];
 			area->RemovePotentiallyVisibleActor( this );
 		}
 	}
@@ -1832,7 +1832,7 @@ void CTFBot::Event_Killed( const CTakeDamageInfo &info )
 
 	if ( info.GetInflictor() && info.GetInflictor()->GetTeamNumber() != GetTeamNumber() )
 	{
-		CObjectSentrygun *sentrygun = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
+		auto *sentrygun = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
 
 		if ( sentrygun )
 		{
@@ -2029,7 +2029,7 @@ CCaptureFlag *CTFBot::GetFlagToFetch( void ) const
 	// Collect flags
 	for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 	{
-		CCaptureFlag *flag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+		auto *flag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 
 		if ( flag->IsDisabled() )
 			continue;
@@ -2159,7 +2159,7 @@ CCaptureZone *CTFBot::GetFlagCaptureZone( void ) const
 {
 	for( int i=0; i<ICaptureZoneAutoList::AutoList().Count(); ++i )
 	{
-		CCaptureZone *zone = static_cast< CCaptureZone* >( ICaptureZoneAutoList::AutoList()[i] );
+		auto *zone = static_cast< CCaptureZone* >( ICaptureZoneAutoList::AutoList()[i] );
 		if ( zone->GetTeamNumber() == GetTeamNumber() )
 		{
 			return zone;
@@ -2366,7 +2366,7 @@ void CTFBot::SetupSniperSpotAccumulation( void )
 
 	for( int i=0; i<TheNavAreas.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)TheNavAreas[i];
+		auto *area = (CTFNavArea *)TheNavAreas[i];
 
 		if ( !area->IsReachableByTeam( myTeam ) || !area->IsReachableByTeam( enemyTeam ) )
 		{
@@ -2778,7 +2778,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea )
 	{
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 
 		Vector close;
 		area->GetClosestPointOnArea( m_pos, &close );
@@ -2985,17 +2985,17 @@ public:
 
 	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
 	{
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 
 		CTeam *enemyTeam = GetGlobalTeam( m_enemyTeamIndex );
 		for( int i=0; i<enemyTeam->GetNumPlayers(); ++i )
 		{
-			CTFPlayer *enemy = (CTFPlayer *)enemyTeam->GetPlayer(i);
+			auto *enemy = (CTFPlayer *)enemyTeam->GetPlayer(i);
 
 			if ( !enemy->IsAlive() || !enemy->GetLastKnownArea() )
 				continue;
 
-			CTFNavArea *enemyArea = (CTFNavArea *)enemy->GetLastKnownArea();
+			auto *enemyArea = (CTFNavArea *)enemy->GetLastKnownArea();
 			if ( enemyArea->IsCompletelyVisible( area ) )
 			{
 				// nearby area from which we can see the enemy team
@@ -3076,7 +3076,7 @@ float CTFBot::GetThreatDanger( CBaseCombatCharacter *who ) const
 	else
 	{
 		// sentry gun
-		CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( who );
+		auto *sentry = dynamic_cast< CObjectSentrygun * >( who );
 		if ( sentry )
 		{
 			if ( !sentry->IsAlive() || sentry->IsPlacing() || sentry->HasSapper() || sentry->IsPlasmaDisabled() || sentry->IsUpgrading() || sentry->IsBuilding() )
@@ -3229,13 +3229,13 @@ void CTFBot::EquipBestWeaponForThreat( const CKnownEntity *threat )
 	if ( EquipRequiredWeapon() )
 		return;
 	 
-	CTFWeaponBase *primary = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_PRIMARY ) );
+	auto *primary = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_PRIMARY ) );
 	if ( !IsCombatWeapon( primary ) )
 	{
 		primary = nullptr;
 	}
 
-	CTFWeaponBase *secondary = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+	auto *secondary = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 	if ( !IsCombatWeapon( secondary ) )
 	{
 		secondary = nullptr;
@@ -3254,7 +3254,7 @@ void CTFBot::EquipBestWeaponForThreat( const CKnownEntity *threat )
 		secondary = nullptr;
 	}
 
-	CTFWeaponBase *melee = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_MELEE ) );
+	auto *melee = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_MELEE ) );
 	if ( !IsCombatWeapon( melee ) )
 	{
 		melee = nullptr;
@@ -3857,7 +3857,7 @@ void CTFBot::RealizeSpy( CTFPlayer *pPlayer )
 			if( vecBetween.IsLengthLessThan( 512.f ) )
 			{
 				// If they dont know about this spy
-				CTFBot* pOtherBot = static_cast<CTFBot*>( pOther );
+				auto* pOtherBot = static_cast<CTFBot*>( pOther );
 				if( !pOtherBot->IsKnownSpy( pPlayer ) )
 				{
 					// I was suspicious that they were a spy, make my friend suspicious as well.
@@ -4015,7 +4015,7 @@ bool CTFBot::ScriptIsWeaponRestricted( HSCRIPT script ) const
 	if ( !pEntity )
 		return true;
 
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( pEntity );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( pEntity );
 	if ( !pWeapon )
 		return true;
 
@@ -4250,7 +4250,7 @@ bool CTFBot::IsAttentionFocusedOn( CBaseEntity *who ) const
 		return true;
 	}
 
-	CTFBotActionPoint *actionPoint = dynamic_cast< CTFBotActionPoint * >( m_attentionFocusEntity.Get() );
+	auto *actionPoint = dynamic_cast< CTFBotActionPoint * >( m_attentionFocusEntity.Get() );
 	if ( actionPoint )
 	{
 		// we attend to everything within the action point's radius
@@ -4328,7 +4328,7 @@ void CTFBot::GiveRandomItem( loadout_positions_t loadoutPosition )
 	const CEconItemSchema::ItemDefinitionMap_t& mapItemDefs = ItemSystem()->GetItemSchema()->GetItemDefinitionMap();
 	FOR_EACH_MAP_FAST( mapItemDefs, i )
 	{
-		const CTFItemDefinition *pItemDef = dynamic_cast< const CTFItemDefinition * >( mapItemDefs[i] );
+		const auto *pItemDef = dynamic_cast< const CTFItemDefinition * >( mapItemDefs[i] );
 
 		if ( pItemDef && pItemDef->GetLoadoutSlot( GetPlayerClass()->GetClassIndex() ) == loadoutPosition )
 		{
@@ -4448,7 +4448,7 @@ CBaseObject *CTFBot::GetNearestKnownSappableTarget( void )
 
 	for( int i=0; i<knownVector.Count(); ++i )
 	{
-		CBaseObject *enemyObject = dynamic_cast< CBaseObject * >( knownVector[i].GetEntity() );
+		auto *enemyObject = dynamic_cast< CBaseObject * >( knownVector[i].GetEntity() );
 		if ( enemyObject && !enemyObject->HasSapper() && IsEnemy( enemyObject ) )
 		{
 			float rangeSq = GetRangeSquaredTo( enemyObject );
@@ -4527,14 +4527,14 @@ Action< CTFBot > *CTFBot::OpportunisticallyUseWeaponAbilities( void )
 
 	for ( int w=0; w<MAX_WEAPONS; ++w )
 	{
-		CTFWeaponBase *weapon = ( CTFWeaponBase * )GetWeapon( w );
+		auto *weapon = ( CTFWeaponBase * )GetWeapon( w );
 		if ( !weapon )
 			continue;
 
 		// if I have some kind of buff banner - use it!
 		if ( weapon->GetWeaponID() == TF_WEAPON_BUFF_ITEM )
 		{
-			CTFBuffItem *buff = (CTFBuffItem *)weapon;
+			auto *buff = (CTFBuffItem *)weapon;
 			if ( buff->IsFull() )
 			{
 				return new CTFBotUseItem( buff );
@@ -4543,7 +4543,7 @@ Action< CTFBot > *CTFBot::OpportunisticallyUseWeaponAbilities( void )
 		else if ( weapon->GetWeaponID() == TF_WEAPON_LUNCHBOX )
 		{
 			// if we have an eatable (drink, sandvich, etc) - eat it!
-			CTFLunchBox *lunchbox = (CTFLunchBox *)weapon;
+			auto *lunchbox = (CTFLunchBox *)weapon;
 			if ( lunchbox->HasAmmo() )
 			{
 				// scout lunchboxes are also gated by their energy drink meter
@@ -4891,7 +4891,7 @@ void CTFBot::AddItem( const char* pszItemName )
 			CBaseEntity	*pEntity = GetEntityForLoadoutSlot( iSlot );
 			if ( pEntity )
 			{
-				CBaseCombatWeapon *pWpn = dynamic_cast< CBaseCombatWeapon * >( pEntity );
+				auto *pWpn = dynamic_cast< CBaseCombatWeapon * >( pEntity );
 				Weapon_Detach( pWpn );
 				UTIL_Remove( pEntity );
 			}
@@ -4902,7 +4902,7 @@ void CTFBot::AddItem( const char* pszItemName )
 
 		DispatchSpawn( pItem );
 
-		CEconEntity *pNewItem = assert_cast<CEconEntity*>( pItem );
+		auto *pNewItem = assert_cast<CEconEntity*>( pItem );
 		if ( pNewItem )
 		{
 			pNewItem->GiveTo( this );

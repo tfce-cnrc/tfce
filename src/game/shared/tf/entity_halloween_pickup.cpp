@@ -605,7 +605,7 @@ void CHalloweenGiftPickup::OnDataChanged( DataUpdateType_t updateType )
 			if ( m_hTargetPlayer.Get() != nullptr && m_pPreviousTargetPlayer == nullptr && m_hTargetPlayer.Get() == pLocalPlayer  )
 			{
 				// Notification
-				CEconNotification *pNotification = new CEconNotification();
+				auto *pNotification = new CEconNotification();
 				pNotification->SetText( "#TF_HalloweenItem_SoulAppeared" );
 				pNotification->SetLifetime( 5.0f );
 				pNotification->SetSoundFilename( "ui/halloween_loot_spawn.wav" );
@@ -616,7 +616,7 @@ void CHalloweenGiftPickup::OnDataChanged( DataUpdateType_t updateType )
 			if ( m_hTargetPlayer.Get() == nullptr && m_pPreviousTargetPlayer != nullptr && m_pPreviousTargetPlayer == pLocalPlayer )
 			{
 				// Notification
-				CEconNotification *pNotification = new CEconNotification();
+				auto *pNotification = new CEconNotification();
 				pNotification->SetText( "#TF_HalloweenItem_SoulDisappeared" );
 				pNotification->SetLifetime( 5.0f );
 				pNotification->SetSoundFilename( "ui/halloween_loot_found.wav" );

@@ -172,7 +172,7 @@ void CCaptureZone::PlayerDestructionThink( void )
 
 					if ( pTFPlayer->HasTheFlag() && pTFPlayer->CanScorePointForPD() )
 					{
-						CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag* >( pTFPlayer->GetItem() );
+						auto *pFlag = dynamic_cast< CCaptureFlag* >( pTFPlayer->GetItem() );
 
 						int nPoints = pFlag->GetPointValue();
 						if ( nPoints > 0 )
@@ -238,7 +238,7 @@ void CCaptureZone::ShimTouch( CBaseEntity *pOther )
 		// Check to see if the player has the capture flag.
 		if ( pPlayer->HasItem() && ( pPlayer->GetItem()->GetItemID() == TF_ITEM_CAPTURE_FLAG ) )
 		{
-			CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
+			auto *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
 			if ( pFlag )
 			{
 				// we have a special think that will handle the player destruction flags
@@ -290,7 +290,7 @@ void CCaptureZone::Capture( CBaseEntity *pOther )
 		// Check to see if the player has the capture flag and flag is allowed to be captured.
 		if ( pPlayer->HasItem() && ( pPlayer->GetItem()->GetItemID() == TF_ITEM_CAPTURE_FLAG ) && TFGameRules()->CanFlagBeCaptured( pOther ) )
 		{
-			CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag* >( pPlayer->GetItem() );
+			auto *pFlag = dynamic_cast< CCaptureFlag* >( pPlayer->GetItem() );
 			if ( !pFlag )
 				return;
 
@@ -647,7 +647,7 @@ bool CFlagDetectionZone::EntityIsFlagCarrier( CBaseEntity *pEntity )
 		// Check to see if the player has the capture flag.
 		if ( pPlayer->HasItem() && ( pPlayer->GetItem()->GetItemID() == TF_ITEM_CAPTURE_FLAG ) )
 		{
-			CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
+			auto *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
 			if ( pFlag && !pFlag->IsCaptured() )
 			{
 				return true;
@@ -670,7 +670,7 @@ void HandleFlagDroppedInDetectionZone( CBasePlayer *pPlayer )
 {
 	for ( int i=0; i<IFlagDetectionZoneAutoList::AutoList().Count(); ++i )
 	{
-		CFlagDetectionZone *pZone = static_cast<CFlagDetectionZone *>( IFlagDetectionZoneAutoList::AutoList()[i] );
+		auto *pZone = static_cast<CFlagDetectionZone *>( IFlagDetectionZoneAutoList::AutoList()[i] );
 		if ( !pZone->IsDisabled() )
 		{
 			pZone->FlagDropped( pPlayer );
@@ -685,7 +685,7 @@ void HandleFlagPickedUpInDetectionZone( CBasePlayer *pPlayer )
 {
 	for ( int i=0; i<IFlagDetectionZoneAutoList::AutoList().Count(); ++i )
 	{
-		CFlagDetectionZone *pZone = static_cast<CFlagDetectionZone *>( IFlagDetectionZoneAutoList::AutoList()[i] );
+		auto *pZone = static_cast<CFlagDetectionZone *>( IFlagDetectionZoneAutoList::AutoList()[i] );
 		if ( !pZone->IsDisabled() )
 		{
 			pZone->FlagPickedUp( pPlayer );
@@ -700,7 +700,7 @@ void HandleFlagCapturedInDetectionZone( CBasePlayer *pPlayer )
 {
 	for ( int i=0; i<IFlagDetectionZoneAutoList::AutoList().Count(); ++i )
 	{
-		CFlagDetectionZone *pZone = static_cast<CFlagDetectionZone *>( IFlagDetectionZoneAutoList::AutoList()[i] );
+		auto *pZone = static_cast<CFlagDetectionZone *>( IFlagDetectionZoneAutoList::AutoList()[i] );
 		if ( !pZone->IsDisabled() )
 		{
 			pZone->FlagCaptured( pPlayer );

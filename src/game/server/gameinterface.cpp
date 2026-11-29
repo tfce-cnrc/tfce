@@ -408,7 +408,7 @@ void DrawAllDebugOverlays( void )
 
 					if ( pAINode->GetHint() )
 					{
-						CBaseEntity *pEnt = (CBaseEntity *)pAINode->GetHint();
+						auto *pEnt = (CBaseEntity *)pAINode->GetHint();
 						if ( pEnt->GetEntityName() != NULL_STRING )
 						{
 							NDebugOverlay::Text( vecPos + Vector(0,0,6), STRING(pEnt->GetEntityName()), false, 0 );
@@ -445,7 +445,7 @@ void DrawAllDebugOverlays( void )
 
 		for ( ;pInfo; pInfo = pInfo->m_pNext )
 		{
-			CBaseEntity *ent = (CBaseEntity *)pInfo->m_pEntity;
+			auto *ent = (CBaseEntity *)pInfo->m_pEntity;
 			// HACKHACK: to flag off these calls
 			if ( ent->m_debugOverlays || ent->m_pTimedOverlay )
 			{
@@ -462,7 +462,7 @@ void DrawAllDebugOverlays( void )
 
 		for ( ;pInfo; pInfo = pInfo->m_pNext )
 		{
-			CBaseEntity *ent = (CBaseEntity *)pInfo->m_pEntity;
+			auto *ent = (CBaseEntity *)pInfo->m_pEntity;
 			if (!ent->VPhysicsGetObject())
 				continue;
 
@@ -2182,7 +2182,7 @@ void CServerGameEnts::CheckTransmit( CCheckTransmitInfo *pInfo, const unsigned s
 		return;
 	
 	MDLCACHE_CRITICAL_SECTION();
-	CBasePlayer *pRecipientPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
+	auto *pRecipientPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
 	const int skyBoxArea = pRecipientPlayer->m_Local.m_skybox3d.area;
 
 	const bool bIsHLTV = pRecipientPlayer->IsHLTV();
@@ -2222,7 +2222,7 @@ void CServerGameEnts::CheckTransmit( CCheckTransmitInfo *pInfo, const unsigned s
 					pInfo->m_pTransmitAlways->Set( iEdict );
 				}
 
-				CServerNetworkProperty *pEnt = static_cast<CServerNetworkProperty*>( pEdict->GetNetworkable() );
+				auto *pEnt = static_cast<CServerNetworkProperty*>( pEdict->GetNetworkable() );
 				if ( !pEnt )
 					break;
 
@@ -2237,7 +2237,7 @@ void CServerGameEnts::CheckTransmit( CCheckTransmitInfo *pInfo, const unsigned s
 		}
 
 		// FIXME: Would like to remove all dependencies
-		CBaseEntity *pEnt = ( CBaseEntity * )pEdict->GetUnknown();
+		auto *pEnt = ( CBaseEntity * )pEdict->GetUnknown();
 		Assert( dynamic_cast< CBaseEntity* >( pEdict->GetUnknown() ) == pEnt );
 
 		if ( nFlags == FL_EDICT_FULLCHECK )
@@ -2258,7 +2258,7 @@ void CServerGameEnts::CheckTransmit( CCheckTransmitInfo *pInfo, const unsigned s
 		if ( !( nFlags & FL_EDICT_PVSCHECK ) )
 			continue;
 
-		CServerNetworkProperty *netProp = static_cast<CServerNetworkProperty*>( pEdict->GetNetworkable() );
+		auto *netProp = static_cast<CServerNetworkProperty*>( pEdict->GetNetworkable() );
 
 		if ( bIsHLTV || bIsReplay )
 		{
@@ -2403,7 +2403,7 @@ void CServerGameClients::ClientActive( edict_t *pEdict, bool bLoadGame )
 	}
 
 	// Tell the sound controller to check looping sounds
-	CBasePlayer *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
+	auto *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
 	CSoundEnvelopeController::GetController().CheckLoopingSoundsForPlayer( pPlayer );
 	SceneManager_ClientActive( pPlayer );
 }
@@ -2428,7 +2428,7 @@ void CServerGameClients::ClientDisconnect( edict_t *pEdict )
 {
 	extern bool	g_fGameOver;
 
-	CBasePlayer *player = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
+	auto *player = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
 	if ( player )
 	{
 		if ( !g_fGameOver )
@@ -2495,7 +2495,7 @@ void CServerGameClients::ClientSettingsChanged( edict_t *pEdict )
 	if ( !pEdict->GetUnknown() )
 		return;
 
-	CBasePlayer *player = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
+	auto *player = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
 
 	if ( !player )
 		return;
@@ -2540,7 +2540,7 @@ void CServerGameClients::ClientSetupVisibility( edict_t *pViewEntity, edict_t *p
 
 	float fovDistanceAdjustFactor = 1;
 
-	CBasePlayer *pPlayer = ( CBasePlayer * )GetContainingEntity( pClient );
+	auto *pPlayer = ( CBasePlayer * )GetContainingEntity( pClient );
 	if ( pPlayer )
 	{
 		org = pPlayer->EyePosition();
@@ -2695,7 +2695,7 @@ void CServerGameClients::SetCommandClient( int index )
 
 int	CServerGameClients::GetReplayDelay( edict_t *pEdict, int &entity )
 {
-	CBasePlayer *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
+	auto *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
 
 	if ( !pPlayer )
 		return 0;
@@ -2711,7 +2711,7 @@ int	CServerGameClients::GetReplayDelay( edict_t *pEdict, int &entity )
 //-----------------------------------------------------------------------------
 void CServerGameClients::ClientEarPosition( edict_t *pEdict, Vector *pEarOrigin )
 {
-	CBasePlayer *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
+	auto *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
 	if (pPlayer)
 	{
 		*pEarOrigin = pPlayer->EarPosition();
@@ -2735,7 +2735,7 @@ CPlayerState *CServerGameClients::GetPlayerState( edict_t *player )
 	if ( !player || !player->GetUnknown() )
 		return nullptr;
 
-	CBasePlayer *pBasePlayer = ( CBasePlayer * )CBaseEntity::Instance( player );
+	auto *pBasePlayer = ( CBasePlayer * )CBaseEntity::Instance( player );
 	if ( !pBasePlayer )
 		return nullptr;
 
@@ -2787,7 +2787,7 @@ void CServerGameClients::GetBugReportInfo( char *buf, int buflen )
 //-----------------------------------------------------------------------------
 void CServerGameClients::ClientVoice( edict_t *pEdict )
 {
-	CBasePlayer *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
+	auto *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
 	if (pPlayer)
 	{
 		pPlayer->OnVoiceTransmit();

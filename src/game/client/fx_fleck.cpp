@@ -137,7 +137,7 @@ CSmartPtr<CFleckParticles> CFleckParticles::Create( const char *pDebugName, cons
 	if ( pMerge )
 		return pMerge;
 
-	CFleckParticles *pRet = new CFleckParticles( pDebugName );
+	auto *pRet = new CFleckParticles( pDebugName );
 	if ( pRet )
 	{
 		pRet->GetBinding().SetBBox( vCenter - extents, vCenter + extents );
@@ -177,7 +177,7 @@ void CFleckParticles::Setup( const Vector &origin, const Vector *direction, floa
 
 void CFleckParticles::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const FleckParticle *pParticle = (const FleckParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const FleckParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		Vector	tPos;
@@ -204,7 +204,7 @@ void CFleckParticles::RenderParticles( CParticleRenderIterator *pIterator )
 
 void CFleckParticles::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	FleckParticle *pParticle = (FleckParticle*)pIterator->GetFirst();
+	auto *pParticle = (FleckParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		const float	timeDelta = pIterator->GetTimeDelta();

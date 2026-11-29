@@ -152,7 +152,7 @@ void CNavMesh::BuildLadders( void )
  */
 void CNavMesh::CreateLadder( const Vector& absMin, const Vector& absMax, float maxHeightAboveTopArea )
 {
-	CNavLadder *ladder = new CNavLadder;
+	auto *ladder = new CNavLadder;
 
 	// compute top & bottom of ladder
 	ladder->m_top.x = (absMin.x + absMax.x) / 2.0f;
@@ -264,7 +264,7 @@ void CNavMesh::CreateLadder( const Vector& absMin, const Vector& absMax, float m
  */
 void CNavMesh::CreateLadder( const Vector &top, const Vector &bottom, float width, const Vector2D &ladderDir, float maxHeightAboveTopArea )
 {
-	CNavLadder *ladder = new CNavLadder;
+	auto *ladder = new CNavLadder;
 
 	ladder->m_top = top;
 	ladder->m_bottom = bottom;
@@ -495,7 +495,7 @@ public:
 
 		for ( int i=0; i<NUM_DIRECTIONS; ++i )
 		{
-			NavDirType incomingDir = (NavDirType)i;
+			auto incomingDir = (NavDirType)i;
 			NavDirType outgoingDir = OppositeDirection( incomingDir );
 
 			const NavConnectVector *incoming = jumpArea->GetIncomingConnections( incomingDir );
@@ -521,7 +521,7 @@ private:
 	{
 		FOR_EACH_VEC( (*source), sourceIt )
 		{
-			CNavArea *sourceArea = const_cast< CNavArea * >( (*source)[ sourceIt ].area );
+			auto *sourceArea = const_cast< CNavArea * >( (*source)[ sourceIt ].area );
 			if ( !sourceArea->IsConnected( jumpArea, outgoingDir ) )
 			{
 				continue;
@@ -547,7 +547,7 @@ private:
 	{
 		FOR_EACH_VEC( (*dest), destIt )
 		{
-			CNavArea *destArea = const_cast< CNavArea * >( (*dest)[ destIt ].area );
+			auto *destArea = const_cast< CNavArea * >( (*dest)[ destIt ].area );
 			if ( destArea->HasAttributes( NAV_MESH_JUMP ) )
 			{
 				// Don't connect areas across 2 jump areas.  This means we'll have some missing links due to sampling errors.
@@ -732,7 +732,7 @@ void CNavMesh::RaiseAreasWithInternalObstacles()
 		// Look at all 4 directions and determine if there are obstacles in that direction.  Find the direction with the highest obstacle, if any.
 		for ( int i = 0; i < NUM_DIRECTIONS; i++ )
 		{
-			NavDirType dir = (NavDirType) i;
+			auto dir = (NavDirType) i;
 
 			// For this direction, look at the left and right edges of the nav area relative to this direction and determined if they are both blocked
 			// by obstacles.  We only consider this area obstructed if both edges are blocked (e.g. fence runs all the way through it).
@@ -900,7 +900,7 @@ void CNavMesh::CreateObstacleTopAreas()
 		// Look in all directions
 		for ( int i = NORTH; i < NUM_DIRECTIONS; i++ )
 		{
-			NavDirType dir = (NavDirType) i;
+			auto dir = (NavDirType) i;
 
 			// Look at all adjacent areas in this direction
 			int iConnections = area->GetAdjacentCount( dir );
@@ -948,11 +948,11 @@ bool CNavMesh::CreateObstacleTopAreaIfNecessary( CNavArea *area, CNavArea *areaO
 	if ( halfPortalWidth > 0 )
 	{
 		// get the corners to left and right of direction toward other area
-		NavCornerType cornerStart = (NavCornerType) dir;
-		NavCornerType cornerEnd = (NavCornerType) ( ( dir + 1 ) % NUM_CORNERS );
+		auto cornerStart = (NavCornerType) dir;
+		auto cornerEnd = (NavCornerType) ( ( dir + 1 ) % NUM_CORNERS );
 		CNavNode *node = area->m_node[cornerStart];
 		CNavNode *nodeEnd = area->m_node[cornerEnd];
-		NavDirType dirEdge = (NavDirType) ( ( dir + 1 ) % NUM_DIRECTIONS );
+		auto dirEdge = (NavDirType) ( ( dir + 1 ) % NUM_DIRECTIONS );
 		obstacleHeightMin = FLT_MAX;
 		float zStart = 0, zEnd = 0;
 		// along the edge of this area that faces the other area, look at every node that's in the portal between the two
@@ -2407,8 +2407,8 @@ void CNavMesh::FixCornerOnCornerAreas( void )
 		for ( int iCorner = NORTH_WEST; iCorner < NUM_CORNERS; iCorner++ )
 		{
 			// get cardinal direction to right and left of this corner
-			NavDirType dirToRight = (NavDirType) iCorner;			
-			NavDirType dirToLeft = (NavDirType) ( ( iCorner+3 ) % NUM_DIRECTIONS );
+			auto dirToRight = (NavDirType) iCorner;			
+			auto dirToLeft = (NavDirType) ( ( iCorner+3 ) % NUM_DIRECTIONS );
 					
 			// if we have any connections on cardinal compass directions on edge on either side of corner we're OK, skip this nav area
 			if ( area->GetAdjacentCount( dirToLeft ) > 0 || area->GetAdjacentCount( dirToRight ) > 0 ||
@@ -3025,7 +3025,7 @@ bool CNavMesh::TestArea( CNavNode *node, int width, int height )
 			// nodes must lie on/near the plane
 			if (width > 1 || height > 1)
 			{
-				float dist = (float)fabs( DotProduct( *horizNode->GetPosition(), normal ) + d );
+				auto dist = (float)fabs( DotProduct( *horizNode->GetPosition(), normal ) + d );
 				if (dist > offPlaneTolerance)
 					return false;
 			}
@@ -3042,7 +3042,7 @@ bool CNavMesh::TestArea( CNavNode *node, int width, int height )
 		// nodes must lie on/near the plane
 		if (width > 1 || height > 1)
 		{
-			float dist = (float)fabs( DotProduct( *vertNode->GetPosition(), normal ) + d );
+			auto dist = (float)fabs( DotProduct( *vertNode->GetPosition(), normal ) + d );
 			if (dist > offPlaneTolerance)
 				return false;
 		}
@@ -3063,7 +3063,7 @@ bool CNavMesh::TestArea( CNavNode *node, int width, int height )
 				return false;
 
 			// nodes must lie on/near the plane
-			float dist = (float)fabs( DotProduct( *horizNode->GetPosition(), normal ) + d );
+			auto dist = (float)fabs( DotProduct( *horizNode->GetPosition(), normal ) + d );
 			if (dist > offPlaneTolerance)
 				return false;
 		}
@@ -3530,7 +3530,7 @@ static void AnalysisProgress( const char *msg, int ticks, int current, bool show
 		lastMsgTime = now;
 	}
 
-	KeyValues *data = new KeyValues("data");
+	auto *data = new KeyValues("data");
 	data->SetString( "msg",	msg );
 	data->SetInt( "total", ticks );
 	data->SetInt( "current", current );
@@ -3544,7 +3544,7 @@ static void AnalysisProgress( const char *msg, int ticks, int current, bool show
 //--------------------------------------------------------------------------------------------------------------
 static void HideAnalysisProgress( void )
 {
-	KeyValues *data = new KeyValues("data");
+	auto *data = new KeyValues("data");
 	ShowViewPortPanelToAll( PANEL_NAV_PROGRESS, false, data );
 	data->deleteThis();
 }
@@ -4054,7 +4054,7 @@ CNavNode *CNavMesh::AddNode( const Vector &destPos, const Vector &normal, NavDir
 	// determine if there's a cliff nearby and set an attribute on this node
 	for ( int i = 0; i < NUM_DIRECTIONS; i++ )
 	{
-		NavDirType dir = (NavDirType) i;
+		auto dir = (NavDirType) i;
 		if ( CheckCliff( node->GetPosition(), dir ) )
 		{
 			node->SetAttributes( node->GetAttributes() | NAV_MESH_CLIFF );
@@ -4843,7 +4843,7 @@ void CNavMesh::PostProcessCliffAreas()
 		for ( int i = 0; i < NUM_DIRECTIONS; i++ )
 		{
 			bool bHasCliff = false;
-			NavDirType dir = (NavDirType) i;
+			auto dir = (NavDirType) i;
 			NavCornerType corner[2];
 
 			// look at either corner along this edge

@@ -241,7 +241,7 @@ void CTFMechanicalArm::PrimaryAttack( void )
 		UTIL_TraceHull( vecEye, vecSrc, -Vector( 8.f, 8.f, 8.f ), Vector( 8.f, 8.f, 8.f ), MASK_SOLID_BRUSHONLY, &traceFilter, &trace );
 		if ( !trace.DidHit() )
 		{
-			CTFProjectile_MechanicalArmOrb *pOrb = static_cast< CTFProjectile_MechanicalArmOrb* >( CBaseEntity::CreateNoSpawn( "tf_projectile_mechanicalarmorb", vecSrc, angForward, pOwner ) );
+			auto *pOrb = static_cast< CTFProjectile_MechanicalArmOrb* >( CBaseEntity::CreateNoSpawn( "tf_projectile_mechanicalarmorb", vecSrc, angForward, pOwner ) );
 			if ( pOrb )
 			{
 				pOrb->SetOwnerEntity( pOwner );
@@ -761,7 +761,7 @@ void CTFProjectile_MechanicalArmOrb::CheckForProjectiles( void )
 		if ( !FVisible( pObjects[i], MASK_SOLID ) )
 			continue;
 
-		CBaseProjectile *pProjectile = dynamic_cast< CBaseProjectile* >( pObjects[i] );
+		auto *pProjectile = dynamic_cast< CBaseProjectile* >( pObjects[i] );
 		if ( pProjectile && pProjectile->IsDestroyable( true ) )
 		{
 			CPVSFilter filter( WorldSpaceCenter() );
@@ -772,7 +772,7 @@ void CTFProjectile_MechanicalArmOrb::CheckForProjectiles( void )
 			EmitSound( "Weapon_Upgrade.ExplosiveHeadshot" );
 
 			// If we touch another orb, then we need to annihilate.  Destroy the other orb, and also destroy ourselves
-			CTFProjectile_MechanicalArmOrb* pOtherOrb = dynamic_cast< CTFProjectile_MechanicalArmOrb* >( pProjectile );
+			auto* pOtherOrb = dynamic_cast< CTFProjectile_MechanicalArmOrb* >( pProjectile );
 			if ( pOtherOrb )
 			{
 				pOtherOrb->ExplodeAndRemove();

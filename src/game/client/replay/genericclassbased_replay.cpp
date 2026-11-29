@@ -188,7 +188,7 @@ void CGenericClassBasedReplay::AddKillStats( CUtlVector< GenericStatInfo_t * > &
 	{
 		FOR_EACH_TRUE_SUBKEY( pSubKey, pCurKillStat )
 		{
-			GenericStatInfo_t *pNewKillStat = new GenericStatInfo_t;
+			auto *pNewKillStat = new GenericStatInfo_t;
 			pNewKillStat->m_nVictimFriendId = pCurKillStat->GetInt( "victim_friend_id" );
 			pNewKillStat->m_nAssisterFriendId = pCurKillStat->GetInt( "assister_friend_id" );
 			vecKillStats.AddToTail( pNewKillStat );
@@ -217,14 +217,14 @@ void CGenericClassBasedReplay::Write( KeyValues *pOut )
 	pOut->SetString( "killer_name", m_szKillerName );
 
 	// Write kills
-	KeyValues *pKills = new KeyValues( "kills" );
+	auto *pKills = new KeyValues( "kills" );
 	pOut->AddSubKey( pKills );
 
 	for ( int i = 0; i < GetKillCount(); ++i )
 	{
 		KillData_t *pCurKill = m_vecKills[ i ];
 
-		KeyValues *pKillOut = new KeyValues( "kill" );
+		auto *pKillOut = new KeyValues( "kill" );
 		pKills->AddSubKey( pKillOut );
 
 		// Write kill data
@@ -238,7 +238,7 @@ void CGenericClassBasedReplay::Write( KeyValues *pOut )
 	WriteKillStatVector( m_vecAssisterRevenges   , "assister_revenges"   , "assister_revenge"   , pOut, 2 );
 
 	// Write non-zero stats by index
-	KeyValues *pStats = new KeyValues( "stats" );
+	auto *pStats = new KeyValues( "stats" );
 	pOut->AddSubKey( pStats );
 
 	for ( int i = 0; i < REPLAY_GAMESTATS_MAX; ++i )
@@ -259,14 +259,14 @@ void CGenericClassBasedReplay::WriteKillStatVector( CUtlVector< CGenericClassBas
 	Assert( nNumMembersToWrite >= 1 );
 
 	// Write dominations
-	KeyValues *pSubKey = new KeyValues( pSubKeyName );
+	auto *pSubKey = new KeyValues( pSubKeyName );
 	pRootKey->AddSubKey( pSubKey );
 
 	for ( int i = 0; i < vec.Count(); ++i )
 	{
 		GenericStatInfo_t *pSrcData = vec[ i ];
 
-		KeyValues *pCurSubKey = new KeyValues( pElementKeyName );
+		auto *pCurSubKey = new KeyValues( pElementKeyName );
 		pSubKey->AddSubKey( pCurSubKey );
 
 		// Always write
@@ -281,7 +281,7 @@ void CGenericClassBasedReplay::WriteKillStatVector( CUtlVector< CGenericClassBas
 
 void CGenericClassBasedReplay::AddKill( const char *pPlayerName, int nPlayerClass )
 {
-	KillData_t *pNewKillData = new KillData_t;
+	auto *pNewKillData = new KillData_t;
 
 	V_strcpy_safe( pNewKillData->m_szPlayerName , pPlayerName );
 	pNewKillData->m_nPlayerClass = nPlayerClass;
@@ -335,7 +335,7 @@ void CGenericClassBasedReplay::AddKillStatFromUserIds( CUtlVector< GenericStatIn
 
 void CGenericClassBasedReplay::AddKillStatFromFriendIds( CUtlVector< GenericStatInfo_t * > &vec, uint32 nVictimFriendId, uint32 nAssisterFriendId/*=0*/ )
 {
-	GenericStatInfo_t *pNewKillStat = new GenericStatInfo_t;
+	auto *pNewKillStat = new GenericStatInfo_t;
 	pNewKillStat->m_nVictimFriendId = nVictimFriendId;
 	pNewKillStat->m_nAssisterFriendId = nAssisterFriendId;
 	vec.AddToTail( pNewKillStat );

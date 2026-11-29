@@ -102,7 +102,7 @@ bool NextBotDestroyer::operator() ( INextBot *bot  )
 		// players need to be kicked, not deleted
 		if ( bot->GetEntity()->IsPlayer() )
 		{
-			CBasePlayer *player = dynamic_cast< CBasePlayer * >( bot->GetEntity() );
+			auto *player = dynamic_cast< CBasePlayer * >( bot->GetEntity() );
 			engine->ServerCommand( UTIL_VarArgs( "kickid %d\n", player->GetUserID() ) );
 		}
 		else

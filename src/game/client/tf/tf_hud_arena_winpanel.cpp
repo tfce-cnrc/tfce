@@ -163,7 +163,7 @@ void CTFArenaWinPanel::FireGameEvent( IGameEvent * event )
 		SetDialogVariable( "WinReasonLabel", "" );
 		SetDialogVariable( "DetailsLabel", "" );
 
-		vgui::ImagePanel *pImagePanelBG = dynamic_cast<vgui::ImagePanel *>( FindChildByName("WinPanelBG") );
+		auto *pImagePanelBG = dynamic_cast<vgui::ImagePanel *>( FindChildByName("WinPanelBG") );
 		Assert( pImagePanelBG );
 		if ( !pImagePanelBG )
 			return;
@@ -584,7 +584,7 @@ void CTFArenaWinPanel::OnTick()
 		{
 			const wchar_t *pTopPlayersLabel = nullptr;
 
-			vgui::ImagePanel *pImagePanelBG = dynamic_cast<vgui::ImagePanel *>( FindChildByName("WinPanelBG") );
+			auto *pImagePanelBG = dynamic_cast<vgui::ImagePanel *>( FindChildByName("WinPanelBG") );
 
 			if ( pImagePanelBG == nullptr )
 				return;
@@ -639,7 +639,7 @@ void CTFArenaWinPanel::OnTick()
 			return;
 		}
 
-		CHudMenuTauntSelection *pMenuTauntSelection = ( CHudMenuTauntSelection * )GET_HUDELEMENT( CHudMenuTauntSelection );
+		auto *pMenuTauntSelection = ( CHudMenuTauntSelection * )GET_HUDELEMENT( CHudMenuTauntSelection );
 		if ( pMenuTauntSelection && pMenuTauntSelection->IsVisible() )
 		{
 			SetVisible( false );

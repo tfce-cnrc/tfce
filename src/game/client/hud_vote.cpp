@@ -103,11 +103,11 @@ public:
 	}
 	static void ConfirmShowVoteSetup( bool bConfirmed, void *pContext )
 	{
-		CTFVoteNotification *pNotification = (CTFVoteNotification*)pContext;
+		auto *pNotification = (CTFVoteNotification*)pContext;
 		if ( bConfirmed )
 		{
 			// Show vote
-			CHudVote *pHudVote = GET_HUDELEMENT( CHudVote );
+			auto *pHudVote = GET_HUDELEMENT( CHudVote );
 			if ( pHudVote )
 			{
 				pHudVote->ShowVoteUI( pNotification->m_nVoteIdx, true );
@@ -367,7 +367,7 @@ void CVoteSetupDialog::InitializeIssueList( void )
 			V_strcat_safe( szIssueLocalized, szDisabled );
 		}
 
-		KeyValues *pKeyValues = new KeyValues( "Issue" );
+		auto *pKeyValues = new KeyValues( "Issue" );
 		pKeyValues->SetString( "Issue", szIssueLocalized );
 		pKeyValues->SetString( "IssueRaw", m_VoteIssues[index].szName );
 		pKeyValues->SetBool( "Active", m_VoteIssues[index].bIsActive );
@@ -394,7 +394,7 @@ void CVoteSetupDialog::InitializeIssueList( void )
 		char szIssueLocalized[k_MAX_VOTE_NAME_LENGTH] = { 0 };
 		g_pVGuiLocalize->ConvertUnicodeToANSI( g_pVGuiLocalize->Find( "#GameUI_Vote_System_Disabled" ), szIssueLocalized, sizeof( szIssueLocalized ) );
 
-		KeyValues *pKeyValues = new KeyValues( "Issue" );
+		auto *pKeyValues = new KeyValues( "Issue" );
 		pKeyValues->SetString( "Issue", szIssueLocalized );
 		pKeyValues->SetString( "IssueRaw", "Disabled" );
 		pKeyValues->SetBool( "Active", false );
@@ -648,7 +648,7 @@ void CVoteSetupDialog::OnItemSelected( vgui::Panel *panel )
 			if ( !pIssueKeyValues )
 				return;
 
-			CHudVote *pHudVote = GET_HUDELEMENT( CHudVote );
+			auto *pHudVote = GET_HUDELEMENT( CHudVote );
 			if ( !pHudVote )
 				return;
 
@@ -673,7 +673,7 @@ void CVoteSetupDialog::OnItemSelected( vgui::Panel *panel )
 					if ( V_strncmp( m_VoteIssuesMapCycle[index], m_szCurrentMap, ( V_strlen( m_VoteIssuesMapCycle[index] ) - 1 ) ) == 0 )
 						continue;
 
-					KeyValues *pKeyValues = new KeyValues( "Name" );
+					auto *pKeyValues = new KeyValues( "Name" );
 					pKeyValues->SetString( "Name", m_VoteIssuesMapCycle[index] );
 					pKeyValues->SetInt( "index", index );
 					int iId = m_pVoteParameterList->AddItem( 0, pKeyValues );
@@ -688,7 +688,7 @@ void CVoteSetupDialog::OnItemSelected( vgui::Panel *panel )
 
 				if ( m_pVoteParameterList->GetItemCount() == 0 )
 				{
-					KeyValues *pKeyValues = new KeyValues( "Name" );
+					auto *pKeyValues = new KeyValues( "Name" );
 					pKeyValues->SetString( "Name", "#TF_vote_no_maps" );
 					pKeyValues->SetInt( "index", 1 );
 					m_pVoteParameterList->AddItem( 0, pKeyValues );
@@ -737,7 +737,7 @@ void CVoteSetupDialog::OnItemSelected( vgui::Panel *panel )
 					char szPlayerIndex[32];
 					Q_snprintf( szPlayerIndex, sizeof( szPlayerIndex ), "%d", iPlayerIndex );
 
-					KeyValues *pKeyValues = new KeyValues( szPlayerIndex );
+					auto *pKeyValues = new KeyValues( szPlayerIndex );
 					pKeyValues->SetString( "Name", g_PR->GetPlayerName( iPlayerIndex ) );
 					pKeyValues->SetInt( "index", iPlayerIndex );
 					int iId = m_pVoteParameterList->AddItem( 0, pKeyValues );
@@ -786,7 +786,7 @@ void CVoteSetupDialog::OnItemSelected( vgui::Panel *panel )
 							continue;
 					}
 
-					KeyValues *pKeyValues = new KeyValues( "Name" );
+					auto *pKeyValues = new KeyValues( "Name" );
 					pKeyValues->SetString( "Name", m_VoteIssuesPopFiles[index] );
 					pKeyValues->SetInt( "index", index );
 					int iId = m_pVoteParameterList->AddItem( 0, pKeyValues );
@@ -801,7 +801,7 @@ void CVoteSetupDialog::OnItemSelected( vgui::Panel *panel )
 
 				if ( m_pVoteParameterList->GetItemCount() == 0 )
 				{
-					KeyValues *pKeyValues = new KeyValues( "Name" );
+					auto *pKeyValues = new KeyValues( "Name" );
 					pKeyValues->SetString( "Name", "#TF_vote_no_challenges" );
 					pKeyValues->SetInt( "index", 1 );
 					m_pVoteParameterList->AddItem( 0, pKeyValues );
@@ -909,7 +909,7 @@ void CVoteSetupDialog::RefreshIssueParameters()
 					}
 					else if ( steamID.IsValid() )
 					{
-						CAvatarImage *pAvatar = new CAvatarImage();
+						auto *pAvatar = new CAvatarImage();
 						pAvatar->SetAvatarSteamID( steamID );
 						pAvatar->SetAvatarSize( 32, 32 );
 						int iImageIndex = m_pImageList->AddImage( pAvatar );
@@ -1171,7 +1171,7 @@ void CHudVote::MsgFunc_CallVoteFailed( bf_read &msg )
 	if ( IsPlayingDemo() )
 		return;
 
-	vote_create_failed_t nReason = (vote_create_failed_t)msg.ReadByte();
+	auto nReason = (vote_create_failed_t)msg.ReadByte();
 	int nTime = msg.ReadShort();
 
 	// if we're already drawing a vote, do nothing
@@ -1348,7 +1348,7 @@ void CHudVote::MsgFunc_VoteFailed( bf_read &msg )
 
 	pVotePanel->m_nVoteTeamIndex = nVoteTeamIndex;
 
-	vote_create_failed_t nReason = (vote_create_failed_t)msg.ReadByte();
+	auto nReason = (vote_create_failed_t)msg.ReadByte();
 
 	// Visibility of this error is handled by OnThink()
 	pVotePanel->m_bVotingActive = false;
@@ -1933,7 +1933,7 @@ bool CHudVotePanel::IsFirst()
 
 	bool bFirst = true;
 
-	CHudVote *pHudVote = GET_HUDELEMENT( CHudVote );
+	auto *pHudVote = GET_HUDELEMENT( CHudVote );
 	if ( pHudVote )
 	{
 		CHudVotePanel *pOtherVotePanel = pHudVote->GetVotePanel( m_nVotePanelIdx == 1 ? 0 : 1 );
@@ -2159,7 +2159,7 @@ void CHudVotePanel::OnThink()
 	// Josh: Set alpha to indicate which is our
 	// active input panel.
 	// Also helps greatly with visibility after voting!
-	CHudVote *pHudVote = GET_HUDELEMENT( CHudVote );
+	auto *pHudVote = GET_HUDELEMENT( CHudVote );
 	if ( pHudVote )
 	{
 		CHudVotePanel *pInputPanel = pHudVote->GetInputVotePanel();

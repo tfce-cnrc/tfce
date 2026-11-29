@@ -55,7 +55,7 @@ extern int EconWear_ToIntCategory( float flWear );
 
 void cc_tf_safemode_toggle( IConVar *pConVar, const char *pOldString, float flOldValue )
 {
-	CHudMainMenuOverride *pMMOverride = (CHudMainMenuOverride*)( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
+	auto *pMMOverride = (CHudMainMenuOverride*)( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
 	if ( pMMOverride )
 	{
 		pMMOverride->InvalidateLayout();
@@ -453,7 +453,7 @@ void CHudMainMenuOverride::LoadCharacterImageFile( void )
 		return;
 	}
 
-	KeyValues *pCharacterFile = new KeyValues( "CharacterBackgrounds" );
+	auto *pCharacterFile = new KeyValues( "CharacterBackgrounds" );
 
 	if ( pCharacterFile->LoadFromFile( g_pFullFileSystem, "scripts/CharacterBackgrounds.txt" ) )
 	{
@@ -467,7 +467,7 @@ void CHudMainMenuOverride::LoadCharacterImageFile( void )
 		{
 			bool bIsOperationCharacter = bActiveOperation && pCharacter->GetBool( "operation", false );
 
-			EHoliday eHoliday = (EHoliday)UTIL_GetHolidayForString( pCharacter->GetString( "holiday_restriction" ) );
+			auto eHoliday = (EHoliday)UTIL_GetHolidayForString( pCharacter->GetString( "holiday_restriction" ) );
 
 			int iWeight = pCharacter->GetInt( "weight", 1 );
 
@@ -554,7 +554,7 @@ void CHudMainMenuOverride::LoadMenuEntries( void )
 		}
 
 		// Create the new editable panel (first, see if we have one already)
-		vgui::EditablePanel *pPanel = dynamic_cast<vgui::EditablePanel *>( FindChildByName( name, true ) );
+		auto *pPanel = dynamic_cast<vgui::EditablePanel *>( FindChildByName( name, true ) );
 		if ( !pPanel )
 		{
 			Assert( false );	// We don't want to do this anymore.  We need an actual hierarchy so things can slide
@@ -585,7 +585,7 @@ void CHudMainMenuOverride::LoadMenuEntries( void )
 			m_pMMButtonEntries[iIdx].pszTooltip = dat->GetString( "tooltip", nullptr );
 
 			// Tell the button that we'd like messages from it
-			CExImageButton *pButton = dynamic_cast<CExImageButton*>( pPanel->FindChildByName("SubButton") );
+			auto *pButton = dynamic_cast<CExImageButton*>( pPanel->FindChildByName("SubButton") );
 			if ( pButton )
 			{
 				if ( m_pMMButtonEntries[iIdx].pszTooltip )
@@ -682,7 +682,7 @@ void CHudMainMenuOverride::PerformLayout( void )
 	// Make the glows behind the update buttons pulse
 	if ( m_pEventPromoContainer && cl_mainmenu_updateglow.GetInt() )
 	{
-		EditablePanel* pUpdateBackground = m_pEventPromoContainer->FindControl< EditablePanel >( "Background", true );
+		auto* pUpdateBackground = m_pEventPromoContainer->FindControl< EditablePanel >( "Background", true );
 		if ( pUpdateBackground )
 		{
 			g_pClientMode->GetViewportAnimationController()->StartAnimationSequence( pUpdateBackground, "MMenu_UpdateButton_StartGlow" );
@@ -1165,7 +1165,7 @@ void CHudMainMenuOverride::StopUpdateGlow()
 
 	if ( m_pEventPromoContainer )
 	{
-		EditablePanel* pUpdateBackground = m_pEventPromoContainer->FindControl< EditablePanel >( "Background", true );
+		auto* pUpdateBackground = m_pEventPromoContainer->FindControl< EditablePanel >( "Background", true );
 		if ( pUpdateBackground )
 		{
 			g_pClientMode->GetViewportAnimationController()->StopAnimationSequence( pUpdateBackground, "MMenu_UpdateButton_StartGlow" );
@@ -1495,7 +1495,7 @@ void CMainMenuToolTip::PerformLayout()
 	int iH = 0;
 	for (int i = 0; i < m_pEmbeddedPanel->GetChildCount(); i++)
 	{
-		vgui::Label *pLabel = dynamic_cast<vgui::Label*>( m_pEmbeddedPanel->GetChild(i) );
+		auto *pLabel = dynamic_cast<vgui::Label*>( m_pEmbeddedPanel->GetChild(i) );
 		if ( !pLabel )
 			continue;
 

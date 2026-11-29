@@ -76,16 +76,16 @@ bool StandardFilterRules( IHandleEntity *pHandleEntity, int fContentsMask );
 //-----------------------------------------------------------------------------
 inline const CBaseEntity *EntityFromEntityHandle( const IHandleEntity *pConstHandleEntity )
 {
-	IHandleEntity *pHandleEntity = const_cast<IHandleEntity*>(pConstHandleEntity);
+	auto *pHandleEntity = const_cast<IHandleEntity*>(pConstHandleEntity);
 
 #ifdef CLIENT_DLL
-	IClientUnknown *pUnk = (IClientUnknown*)pHandleEntity;
+	auto *pUnk = (IClientUnknown*)pHandleEntity;
 	return pUnk->GetBaseEntity();
 #else
 	if ( staticpropmgr->IsStaticProp( pHandleEntity ) )
 		return nullptr;
 
-	IServerUnknown *pUnk = (IServerUnknown*)pHandleEntity;
+	auto *pUnk = (IServerUnknown*)pHandleEntity;
 	return pUnk->GetBaseEntity();
 #endif
 }
@@ -93,13 +93,13 @@ inline const CBaseEntity *EntityFromEntityHandle( const IHandleEntity *pConstHan
 inline CBaseEntity *EntityFromEntityHandle( IHandleEntity *pHandleEntity )
 {
 #ifdef CLIENT_DLL
-	IClientUnknown *pUnk = (IClientUnknown*)pHandleEntity;
+	auto *pUnk = (IClientUnknown*)pHandleEntity;
 	return pUnk->GetBaseEntity();
 #else
 	if ( staticpropmgr->IsStaticProp( pHandleEntity ) )
 		return nullptr;
 
-	IServerUnknown *pUnk = (IServerUnknown*)pHandleEntity;
+	auto *pUnk = (IServerUnknown*)pHandleEntity;
 	return pUnk->GetBaseEntity();
 #endif
 }

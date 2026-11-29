@@ -247,7 +247,7 @@ void CTFLunchBox::SecondaryAttack( void )
 		pszHealthKit = "item_healthkit_medium";
 	}
 
-	CHealthKit *pMedKit = assert_cast<CHealthKit*>( CBaseEntity::Create( pszHealthKit, vecSrc, angForward, pPlayer ) );
+	auto *pMedKit = assert_cast<CHealthKit*>( CBaseEntity::Create( pszHealthKit, vecSrc, angForward, pPlayer ) );
 
 	if ( pMedKit )
 	{
@@ -505,7 +505,7 @@ void CTFLunchBox::SetBroken( bool bBroken )
 //-----------------------------------------------------------------------------
 /* static */ void CTFLunchBox::RecvProxy_Broken( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CTFLunchBox* pLunchBox = ( CTFLunchBox* ) pStruct;
+	auto* pLunchBox = ( CTFLunchBox* ) pStruct;
 
 	if ( !!pData->m_Value.m_Int != pLunchBox->m_bBroken )
 	{

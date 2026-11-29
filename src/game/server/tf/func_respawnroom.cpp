@@ -135,7 +135,7 @@ void CFuncRespawnRoom::RespawnRoomTouch(CBaseEntity *pOther)
 
 			if ( pPlayer->m_Shared.IsCarryingObject() && TFGameRules()->IsMannVsMachineMode() )
 			{
-				CObjectSentrygun *pSentry = dynamic_cast< CObjectSentrygun* >( pPlayer->m_Shared.GetCarriedObject() );
+				auto *pSentry = dynamic_cast< CObjectSentrygun* >( pPlayer->m_Shared.GetCarriedObject() );
 				if ( pSentry )
 				{
 					pSentry->UpdatePlacement();
@@ -220,7 +220,7 @@ void CFuncRespawnRoom::InputRoundActivate( inputdata_t &input )
 		// If we don't have a team, find a respawn point inside us that we can derive a team from.
 		for ( int i=0; i<ITFTeamSpawnAutoList::AutoList().Count(); ++i )
 		{
-			CTFTeamSpawn *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
+			auto *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
 			if ( PointIsWithin( pTFSpawn->GetAbsOrigin() ) )
 			{
 				if ( !pTFSpawn->IsDisabled() && pTFSpawn->GetTeamNumber() > LAST_SHARED_TEAM )
@@ -315,7 +315,7 @@ bool PointInRespawnRoom( const CBaseEntity *pTarget, const Vector &vecOrigin, bo
 	// Find out whether we're in a respawn room or not
 	for ( int i=0; i<IFuncRespawnRoomAutoList::AutoList().Count(); ++i )
 	{
-		CFuncRespawnRoom *pRespawnRoom = static_cast< CFuncRespawnRoom* >( IFuncRespawnRoomAutoList::AutoList()[i] );
+		auto *pRespawnRoom = static_cast< CFuncRespawnRoom* >( IFuncRespawnRoomAutoList::AutoList()[i] );
 
 		// Are we within this respawn room?
 		if ( pRespawnRoom->GetActive() )
@@ -351,7 +351,7 @@ bool PointsCrossRespawnRoomVisualizer( const Vector& vecStart, const Vector &vec
 
 	for ( int i=0; i<IFuncRespawnRoomVisualizerAutoList::AutoList().Count(); ++i )
 	{
-		CFuncRespawnRoomVisualizer *pEntity = static_cast< CFuncRespawnRoomVisualizer* >( IFuncRespawnRoomVisualizerAutoList::AutoList()[i] );
+		auto *pEntity = static_cast< CFuncRespawnRoomVisualizer* >( IFuncRespawnRoomVisualizerAutoList::AutoList()[i] );
 
 		if( pEntity->GetTeamNumber() == nTeamToIgnore && nTeamToIgnore != TEAM_UNASSIGNED )
 			continue;

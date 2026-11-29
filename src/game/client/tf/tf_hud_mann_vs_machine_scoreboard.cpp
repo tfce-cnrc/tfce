@@ -50,14 +50,14 @@ void CMvMScoreboardEnemyInfo::UpdateEntry( char* icon, bool bIsGiant )
 		SetDialogVariable( "description", VarArgs( "NYI: #TF_PVE_ROBOT_%s", icon ) );
 	}
 
-	CTFImagePanel *pImage = dynamic_cast< CTFImagePanel* >( FindChildByName( "EnemyIcon" ) );
+	auto *pImage = dynamic_cast< CTFImagePanel* >( FindChildByName( "EnemyIcon" ) );
 	if ( pImage )
 	{
 		pImage->SetImage( VarArgs( "../hud/leaderboard_class_%s", icon ) );
 		pImage->SetVisible( true );
 	}
 
-	Panel *pBGPanel = dynamic_cast< Panel* >( FindChildByName( "Background" ) );
+	auto *pBGPanel = dynamic_cast< Panel* >( FindChildByName( "Background" ) );
 	if ( pBGPanel )
 	{
 		if ( bIsGiant )	
@@ -293,7 +293,7 @@ void CTFHudMannVsMachineScoreboard::UpdatePlayerList ()
 		}
 
 		const char *szName = g_TF_PR->GetPlayerName( playerIndex );
-		KeyValues *pKeyValues = new KeyValues( "data" );
+		auto *pKeyValues = new KeyValues( "data" );
 
 		pKeyValues->SetInt( "playerIndex", playerIndex );
 		pKeyValues->SetString( "name", szName );
@@ -424,7 +424,7 @@ void CTFHudMannVsMachineScoreboard::UpdatePlayerAvatar( int playerIndex, KeyValu
 				int iImageIndex;
 				if ( iMapIndex == m_mapAvatarsToImageList.InvalidIndex() )
 				{
-					CAvatarImage *pImage = new CAvatarImage();
+					auto *pImage = new CAvatarImage();
 					pImage->SetAvatarSteamID( steamIDForPlayer );
 					pImage->SetAvatarSize( 32, 32 );	// Deliberately non scaling
 					pImage->SetDrawFriend( false );
@@ -439,7 +439,7 @@ void CTFHudMannVsMachineScoreboard::UpdatePlayerAvatar( int playerIndex, KeyValu
 
 				kv->SetInt( "avatar", iImageIndex );
 
-				CAvatarImage *pAvIm = (CAvatarImage *)m_pImageList->GetImage( iImageIndex );
+				auto *pAvIm = (CAvatarImage *)m_pImageList->GetImage( iImageIndex );
 				pAvIm->UpdateFriendStatus();
 			}
 		}

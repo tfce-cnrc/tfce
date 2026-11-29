@@ -174,7 +174,7 @@ C_SmokeTrail::~C_SmokeTrail()
 {
 	if ( ToolsEnabled() && clienttools->IsInRecordingMode() && m_pSmokeEmitter.IsValid() && m_pSmokeEmitter->GetToolParticleEffectId() != TOOLPARTICLESYSTEMID_INVALID )
 	{
-		KeyValues *msg = new KeyValues( "OldParticleSystem_ActivateEmitter" );
+		auto *msg = new KeyValues( "OldParticleSystem_ActivateEmitter" );
 		msg->SetInt( "id", m_pSmokeEmitter->GetToolParticleEffectId() );
 		msg->SetInt( "emitter", 0 );
 		msg->SetInt( "active", false );
@@ -396,7 +396,7 @@ void C_SmokeTrail::CleanupToolRecordingState( KeyValues *msg )
 	{
 		int nId = m_pSmokeEmitter->AllocateToolParticleEffectId();
 
-		KeyValues *oldmsg = new KeyValues( "OldParticleSystem_Create" );
+		auto *oldmsg = new KeyValues( "OldParticleSystem_Create" );
 		oldmsg->SetString( "name", "C_SmokeTrail" );
 		oldmsg->SetInt( "id", nId );
 		oldmsg->SetFloat( "time", gpGlobals->curtime );
@@ -492,7 +492,7 @@ void C_SmokeTrail::CleanupToolRecordingState( KeyValues *msg )
 	}
 	else 
 	{
-		KeyValues *oldmsg = new KeyValues( "OldParticleSystem_ActivateEmitter" );
+		auto *oldmsg = new KeyValues( "OldParticleSystem_ActivateEmitter" );
 		oldmsg->SetInt( "id", m_pSmokeEmitter->GetToolParticleEffectId() );
 		oldmsg->SetInt( "emitter", 0 );
 		oldmsg->SetInt( "active", bEmitterActive );
@@ -1080,7 +1080,7 @@ void C_SporeExplosion::Update( float fTimeDelta )
 
 void C_SporeExplosion::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	StandardParticle_t *pParticle = (StandardParticle_t*)pIterator->GetFirst();
+	auto *pParticle = (StandardParticle_t*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		pParticle->m_Lifetime += pIterator->GetTimeDelta();
@@ -1107,7 +1107,7 @@ void RPGShotDownCallback( const CEffectData &data )
 	CLocalPlayerFilter filter;
 	C_BaseEntity::EmitSound( filter, SOUND_FROM_WORLD, "Missile.ShotDown", &data.m_vOrigin );
 
-	if ( CExplosionOverlay *pOverlay = new CExplosionOverlay )
+	if ( auto *pOverlay = new CExplosionOverlay )
 	{
 		pOverlay->m_flLifetime	= 0;
 		pOverlay->m_vPos		= data.m_vOrigin;
@@ -1280,7 +1280,7 @@ void C_SporeTrail::AddParticles( void )
 	Vector	offset = RandomVector( -4.0f, 4.0f );
 
 	//Make a new particle
-	SimpleParticle *sParticle = (SimpleParticle *) m_ParticleEffect.AddParticle( sizeof(SimpleParticle), m_hMaterial );//m_pSmokeEffect->AddParticle( sizeof(SimpleParticle), m_hMaterial, GetAbsOrigin()+offset );
+	auto *sParticle = (SimpleParticle *) m_ParticleEffect.AddParticle( sizeof(SimpleParticle), m_hMaterial );//m_pSmokeEffect->AddParticle( sizeof(SimpleParticle), m_hMaterial, GetAbsOrigin()+offset );
 
 	if ( sParticle == nullptr )
 		return;
@@ -1339,7 +1339,7 @@ void C_SporeTrail::RenderParticles( CParticleRenderIterator *pIterator )
 	if ( m_bEmit == false )
 		return;
 
-	const SimpleParticle *pParticle = (const SimpleParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const SimpleParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		//Render
@@ -1367,7 +1367,7 @@ void C_SporeTrail::SimulateParticles( CParticleSimulateIterator *pIterator )
 	if ( m_bEmit == false )
 		return;
 
-	SimpleParticle *pParticle = (SimpleParticle*)pIterator->GetFirst();
+	auto *pParticle = (SimpleParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		//UpdateVelocity( pParticle, timeDelta );
@@ -1675,7 +1675,7 @@ C_DustTrail::~C_DustTrail()
 {
 	if ( ToolsEnabled() && clienttools->IsInRecordingMode() && m_pDustEmitter.IsValid() && m_pDustEmitter->GetToolParticleEffectId() != TOOLPARTICLESYSTEMID_INVALID )
 	{
-		KeyValues *msg = new KeyValues( "OldParticleSystem_ActivateEmitter" );
+		auto *msg = new KeyValues( "OldParticleSystem_ActivateEmitter" );
 		msg->SetInt( "id", m_pDustEmitter->GetToolParticleEffectId() );
 		msg->SetInt( "emitter", 0 );
 		msg->SetInt( "active", false );
@@ -1915,7 +1915,7 @@ void C_DustTrail::CleanupToolRecordingState( KeyValues *msg )
 	{
 		int nId = m_pDustEmitter->AllocateToolParticleEffectId();
 
-		KeyValues *oldmsg = new KeyValues( "OldParticleSystem_Create" );
+		auto *oldmsg = new KeyValues( "OldParticleSystem_Create" );
 		oldmsg->SetString( "name", "C_DustTrail" );
 		oldmsg->SetInt( "id", nId );
 		oldmsg->SetFloat( "time", gpGlobals->curtime );
@@ -1999,7 +1999,7 @@ void C_DustTrail::CleanupToolRecordingState( KeyValues *msg )
 	}
 	else 
 	{
-		KeyValues *oldmsg = new KeyValues( "OldParticleSystem_ActivateEmitter" );
+		auto *oldmsg = new KeyValues( "OldParticleSystem_ActivateEmitter" );
 		oldmsg->SetInt( "id", m_pDustEmitter->GetToolParticleEffectId() );
 		oldmsg->SetInt( "emitter", 0 );
 		oldmsg->SetInt( "active", bEmitterActive );

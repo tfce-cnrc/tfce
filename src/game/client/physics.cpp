@@ -80,7 +80,7 @@ public:
 	// IPhysicsObjectEvent
 	void ObjectWake( IPhysicsObject *pObject ) override
 	{
-		C_BaseEntity *pEntity = static_cast<C_BaseEntity *>(pObject->GetGameData());
+		auto *pEntity = static_cast<C_BaseEntity *>(pObject->GetGameData());
 		if (pEntity && pEntity->HasDataObjectType(VPHYSICSWATCHER))
 		{
 			ReportVPhysicsStateChanged( pObject, pEntity, true );
@@ -89,7 +89,7 @@ public:
 
 	void ObjectSleep( IPhysicsObject *pObject ) override
 	{
-		C_BaseEntity *pEntity = static_cast<C_BaseEntity *>(pObject->GetGameData());
+		auto *pEntity = static_cast<C_BaseEntity *>(pObject->GetGameData());
 		if ( pEntity && pEntity->HasDataObjectType( VPHYSICSWATCHER ) )
 		{
 			ReportVPhysicsStateChanged( pObject, pEntity, false );
@@ -203,8 +203,8 @@ int CCollisionEvent::ShouldCollide_2( IPhysicsObject *pObj0, IPhysicsObject *pOb
 {
 	CallbackContext callback(this);
 
-	C_BaseEntity *pEntity0 = static_cast<C_BaseEntity *>(pGameData0);
-	C_BaseEntity *pEntity1 = static_cast<C_BaseEntity *>(pGameData1);
+	auto *pEntity0 = static_cast<C_BaseEntity *>(pGameData0);
+	auto *pEntity1 = static_cast<C_BaseEntity *>(pGameData1);
 
 	if ( !pEntity0 || !pEntity1 )
 		return 1;
@@ -297,7 +297,7 @@ int CCollisionEvent::ShouldSolvePenetration( IPhysicsObject *pObj0, IPhysicsObje
 		if ( pObj0->GetGameFlags() & FVPHYSICS_PART_OF_RAGDOLL )
 		{
 			// this is a ragdoll, self penetrating
-			C_BaseEntity *pEnt = reinterpret_cast<C_BaseEntity *>(pGameData0);
+			auto *pEnt = reinterpret_cast<C_BaseEntity *>(pGameData0);
 			C_BaseAnimating *pAnim = pEnt->GetBaseAnimating();
 
 			if ( pAnim && pAnim->m_pRagdoll )
@@ -442,7 +442,7 @@ void CPhysicsSystem::PhysicsSimulate()
 
 			for ( int i = 0; i < activeCount; i++ )
 			{
-				C_BaseEntity *pEntity = reinterpret_cast<C_BaseEntity *>(pActiveList[i]->GetGameData());
+				auto *pEntity = reinterpret_cast<C_BaseEntity *>(pActiveList[i]->GetGameData());
 				if ( pEntity )
 				{
 					if ( pEntity->CollisionProp()->DoesVPhysicsInvalidateSurroundingBox() )
@@ -572,8 +572,8 @@ void CCollisionEvent::AddTouchEvent( C_BaseEntity *pEntity0, C_BaseEntity *pEnti
 void CCollisionEvent::StartTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData )
 {
 	CallbackContext callback(this);
-	C_BaseEntity *pEntity1 = static_cast<C_BaseEntity *>(pObject1->GetGameData());
-	C_BaseEntity *pEntity2 = static_cast<C_BaseEntity *>(pObject2->GetGameData());
+	auto *pEntity1 = static_cast<C_BaseEntity *>(pObject1->GetGameData());
+	auto *pEntity2 = static_cast<C_BaseEntity *>(pObject2->GetGameData());
 
 	if ( !pEntity1 || !pEntity2 )
 		return;
@@ -617,8 +617,8 @@ void CCollisionEvent::DispatchStartTouch( C_BaseEntity *pEntity0, C_BaseEntity *
 void CCollisionEvent::EndTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData )
 {
 	CallbackContext callback(this);
-	C_BaseEntity *pEntity1 = static_cast<C_BaseEntity *>(pObject1->GetGameData());
-	C_BaseEntity *pEntity2 = static_cast<C_BaseEntity *>(pObject2->GetGameData());
+	auto *pEntity1 = static_cast<C_BaseEntity *>(pObject1->GetGameData());
+	auto *pEntity2 = static_cast<C_BaseEntity *>(pObject2->GetGameData());
 
 	if ( !pEntity1 || !pEntity2 )
 		return;
@@ -656,7 +656,7 @@ void CCollisionEvent::Friction( IPhysicsObject *pObject, float energy, int surfa
 	pData->GetContactPoint( vecPos );
 	pObject->GetVelocityAtPoint( vecPos, &vecVel );
 
-	CBaseEntity *pEntity = reinterpret_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pEntity = reinterpret_cast<CBaseEntity *>(pObject->GetGameData());
 		
 	if ( pEntity  )
 	{
@@ -931,7 +931,7 @@ void CCollisionEvent::FluidStartTouch( IPhysicsObject *pObject, IPhysicsFluidCon
 	if ( ( pObject == nullptr ) || ( pFluid == nullptr ) )
 		return;
 
-	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
 	
 	if ( pEntity )
 	{

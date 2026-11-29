@@ -182,7 +182,7 @@ ActionResult< CEyeballBoss > CEyeballBossDead::Update( CEyeballBoss *me, float i
 		me->JarateNearbyPlayers( gooRange );
 
 		// create vortex to loot
-		CTeleportVortex *vortex = (CTeleportVortex *)CBaseEntity::Create( "teleport_vortex", me->GetAbsOrigin(), vec3_angle );
+		auto *vortex = (CTeleportVortex *)CBaseEntity::Create( "teleport_vortex", me->GetAbsOrigin(), vec3_angle );
 		if ( vortex )
 		{
 			vortex->SetupVortex( true );

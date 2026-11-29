@@ -182,7 +182,7 @@ void CTFBonesaw::UpdateChargePoseParam( void )
 		CTFPlayer *pTFPlayer = ToTFPlayer( GetOwner() );
 		if ( pTFPlayer && pTFPlayer->IsPlayerClass( TF_CLASS_MEDIC ) )
 		{
-			CWeaponMedigun *pMedigun = (CWeaponMedigun *)pTFPlayer->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
+			auto *pMedigun = (CWeaponMedigun *)pTFPlayer->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
 			if ( pMedigun )
 			{
 				m_flChargeLevel = pMedigun->GetChargeLevel();

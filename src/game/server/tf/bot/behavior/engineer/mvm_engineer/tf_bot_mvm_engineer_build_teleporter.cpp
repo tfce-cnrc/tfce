@@ -71,7 +71,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerBuildTeleportExit::Update( CTFBot *me, f
 		me->DetonateObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_EXIT, true );
 
 		// directly create at the precise position and orientation desired
-		CObjectTeleporter* myTeleporter = (CObjectTeleporter *)CreateEntityByName( "obj_teleporter" );
+		auto* myTeleporter = (CObjectTeleporter *)CreateEntityByName( "obj_teleporter" );
 		if ( myTeleporter )
 		{
 			myTeleporter->SetAbsOrigin( m_teleporterBuildHint->GetAbsOrigin() );

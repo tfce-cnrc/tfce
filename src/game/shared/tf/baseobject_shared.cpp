@@ -34,7 +34,7 @@ void CBaseObject::CreateBuildPoints( void )
 	// Clear out any existing build points
 	m_BuildPoints.RemoveAll();
 
-	KeyValues * modelKeyValues = new KeyValues("");
+	auto * modelKeyValues = new KeyValues("");
 	if ( !modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		return;
@@ -265,7 +265,7 @@ CBaseObject *CBaseObject::GetObjectOfTypeOnMe( int iObjectType )
 {
 	for ( int iObject = 0; iObject < GetNumObjectsOnMe(); ++iObject )
 	{
-		CBaseObject *pObject = dynamic_cast<CBaseObject*>( m_BuildPoints[iObject].m_hObject.Get() );
+		auto *pObject = dynamic_cast<CBaseObject*>( m_BuildPoints[iObject].m_hObject.Get() );
 		if ( pObject )
 		{
 			if ( pObject->GetType() == iObjectType )
@@ -726,7 +726,7 @@ bool CBaseObject::IsPlacementPosValid( void )
 
 		if ( pList[i]->IsBaseObject() )
 		{
-			CBaseObject *pObject = static_cast< CBaseObject* >( pList[i] );
+			auto *pObject = static_cast< CBaseObject* >( pList[i] );
 			if ( pObject->IsPlacing() )
 				continue;
 

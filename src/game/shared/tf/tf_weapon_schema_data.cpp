@@ -105,7 +105,7 @@ static int ChooseWeaponClass( const CEconItemDefinition *pItemDef, const char *p
 	if ( !pszEntityClassname )
 		return iOwnerClass;
 
-	const CTFItemDefinition *pTFItemDef = static_cast< const CTFItemDefinition * >( pItemDef );
+	const auto *pTFItemDef = static_cast< const CTFItemDefinition * >( pItemDef );
 	const char *pszItemClass = pItemDef->GetItemClass();
 	int iFirstClass = TF_CLASS_UNDEFINED;
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; ++iClass )
@@ -161,7 +161,7 @@ static WEAPON_FILE_INFO_HANDLE GetEmptyWeaponInfo()
 	if ( hWeaponInfo != GetInvalidWeaponInfoHandle() )
 		return hWeaponInfo;
 
-	KeyValues *pEmpty = new KeyValues( "weapon_data" );
+	auto *pEmpty = new KeyValues( "weapon_data" );
 	hWeaponInfo = RegisterWeaponInfoFromKeyValues( TF_EMPTY_WEAPON_INFO_NAME, "", pEmpty, false );
 	pEmpty->deleteThis();
 
@@ -202,7 +202,7 @@ static bool ParseWeaponInfo( item_definition_index_t unItemDefIndex, int iClass,
 	}
 
 	// The keys for every class, then the class's own block over them
-	KeyValues *pWeaponData = new KeyValues( "weapon_data" );
+	auto *pWeaponData = new KeyValues( "weapon_data" );
 	FOR_EACH_SUBKEY( pItemData, pSubKey )
 	{
 		if ( GetClassOfBlock( pSubKey ) == TF_CLASS_UNDEFINED )

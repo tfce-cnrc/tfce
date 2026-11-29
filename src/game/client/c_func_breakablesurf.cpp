@@ -1321,7 +1321,7 @@ bool CBreakableSurfaceProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 
 void CBreakableSurfaceProxy::OnBind( C_BaseEntity *pC_BaseEntity )
 {
-	C_BreakableSurface *pEnt = dynamic_cast< C_BreakableSurface * >(pC_BaseEntity);
+	auto *pEnt = dynamic_cast< C_BreakableSurface * >(pC_BaseEntity);
 	if( !pEnt )
 	{
 		return;

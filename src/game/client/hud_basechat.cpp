@@ -496,7 +496,7 @@ void CHudChatFilterPanel::ApplySchemeSettings(vgui::IScheme *pScheme)
 
 void CHudChatFilterPanel::OnFilterButtonChecked( vgui::Panel *panel )
 {
-	CHudChatFilterCheckButton *pButton = dynamic_cast < CHudChatFilterCheckButton * > ( panel );
+	auto *pButton = dynamic_cast < CHudChatFilterCheckButton * > ( panel );
 
 	if ( pButton && GetChatParent() && IsVisible() )
 	{
@@ -517,7 +517,7 @@ void CHudChatFilterPanel::SetVisible(bool state)
 	{
 		for (int i = 0; i < GetChildCount(); i++)
 		{
-			CHudChatFilterCheckButton *pButton = dynamic_cast < CHudChatFilterCheckButton * > ( GetChild(i) );
+			auto *pButton = dynamic_cast < CHudChatFilterCheckButton * > ( GetChild(i) );
 
 			if ( pButton )
 			{
@@ -540,7 +540,7 @@ void CHudChatFilterButton::DoClick( void )
 {
 	BaseClass::DoClick();
 
-	CBaseHudChat *pChat = dynamic_cast < CBaseHudChat * > (GetParent() );
+	auto *pChat = dynamic_cast < CBaseHudChat * > (GetParent() );
 
 	if ( pChat )
 	{
@@ -930,7 +930,7 @@ void CBaseHudChat::MsgFunc_VoiceSubtitle( bf_read &msg )
 
 	CGameRules *pGameRules = GameRules();
 
-	CMultiplayRules *pMultiRules = dynamic_cast< CMultiplayRules * >( pGameRules );
+	auto *pMultiRules = dynamic_cast< CMultiplayRules * >( pGameRules );
 
 	Assert( pMultiRules );
 
@@ -1350,7 +1350,7 @@ void CBaseHudChatLine::InsertAndColorizeText( wchar_t *buf, int clientIndex )
 
 	m_text = CloneWString( buf );
 
-	CBaseHudChat *pChat = dynamic_cast<CBaseHudChat*>(GetParent() );
+	auto *pChat = dynamic_cast<CBaseHudChat*>(GetParent() );
 
 	if ( pChat == nullptr )
 		return;
@@ -1488,7 +1488,7 @@ void CBaseHudChatLine::Colorize( int alpha )
 	// clear out text
 	SetText( "" );
 
-	CBaseHudChat *pChat = dynamic_cast<CBaseHudChat*>(GetParent() );
+	auto *pChat = dynamic_cast<CBaseHudChat*>(GetParent() );
 
 	if ( pChat && pChat->GetChatHistory() )
 	{	
@@ -1696,7 +1696,7 @@ void CBaseHudChat::ChatPrintf( int iPlayerIndex, int iFilter, const char *fmt, .
 	if ( !*pmsg )
 		return;
 
-	CBaseHudChatLine *line = (CBaseHudChatLine *)FindUnusedChatLine();
+	auto *line = (CBaseHudChatLine *)FindUnusedChatLine();
 	if ( !line )
 	{
 		line = (CBaseHudChatLine *)FindUnusedChatLine();
@@ -1749,7 +1749,7 @@ void CBaseHudChat::ChatPrintf( int iPlayerIndex, int iFilter, const char *fmt, .
 	}	
 
 	int bufSize = (strlen( pmsg ) + 1 ) * sizeof(wchar_t);
-	wchar_t *wbuf = static_cast<wchar_t *>( _alloca( bufSize ) );
+	auto *wbuf = static_cast<wchar_t *>( _alloca( bufSize ) );
 	if ( wbuf )
 	{
 		Color clrNameColor = GetClientColor( iPlayerIndex );

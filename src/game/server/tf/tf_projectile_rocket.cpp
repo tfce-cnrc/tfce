@@ -29,7 +29,7 @@ END_NETWORK_TABLE()
 //-----------------------------------------------------------------------------
 CTFProjectile_Rocket *CTFProjectile_Rocket::Create( CBaseEntity *pLauncher, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner, CBaseEntity *pScorer )
 {
-	CTFProjectile_Rocket *pRocket = static_cast<CTFProjectile_Rocket*>( CTFBaseRocket::Create( pLauncher, "tf_projectile_rocket", vecOrigin, vecAngles, pOwner ) );
+	auto *pRocket = static_cast<CTFProjectile_Rocket*>( CTFBaseRocket::Create( pLauncher, "tf_projectile_rocket", vecOrigin, vecAngles, pOwner ) );
 
 	if ( pRocket )
 	{
@@ -37,7 +37,7 @@ CTFProjectile_Rocket *CTFProjectile_Rocket::Create( CBaseEntity *pLauncher, cons
 		pRocket->SetEyeBallRocket( false );
 		pRocket->SetSpell( false );
 
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( pLauncher );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase * >( pLauncher );
 		bool bDirectHit = pWeapon ? ( pWeapon->GetWeaponID() == TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT ) : false;
 		pRocket->SetDirectHit( bDirectHit );
 	}
@@ -143,7 +143,7 @@ void CTFProjectile_Rocket::Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir 
 	CTFPlayer *pOldOwner = ToTFPlayer( GetOwnerEntity() );
 	if ( pOldOwner == nullptr )
 	{
-		CBaseObject *pBaseObject = dynamic_cast< CBaseObject* >( GetOwnerEntity() );
+		auto *pBaseObject = dynamic_cast< CBaseObject* >( GetOwnerEntity() );
 		if ( pBaseObject && pBaseObject->GetOwner() )
 		{
 			pOldOwner = ToTFPlayer( pBaseObject->GetOwner() );

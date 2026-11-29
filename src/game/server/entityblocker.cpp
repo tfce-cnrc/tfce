@@ -22,7 +22,7 @@ LINK_ENTITY_TO_CLASS( entity_blocker, CEntityBlocker );
 //-----------------------------------------------------------------------------
 CEntityBlocker *CEntityBlocker::Create( const Vector &origin, const Vector &mins, const Vector &maxs, CBaseEntity *pOwner, bool bBlockPhysics )
 {
-	CEntityBlocker *pBlocker = (CEntityBlocker *) CBaseEntity::Create( "entity_blocker", origin, vec3_angle, pOwner );
+	auto *pBlocker = (CEntityBlocker *) CBaseEntity::Create( "entity_blocker", origin, vec3_angle, pOwner );
 	
 	if ( pBlocker != nullptr )
 	{

@@ -415,7 +415,7 @@ bool CBaseTrigger::PassesTriggerFilters(CBaseEntity *pOther)
 
 		if ( bOtherIsPlayer )
 		{
-			CBasePlayer *pPlayer = (CBasePlayer*)pOther;
+			auto *pPlayer = (CBasePlayer*)pOther;
 			if ( !pPlayer->IsAlive() )
 				return false;
 
@@ -713,7 +713,7 @@ void CTriggerHurt::RadiationThink( void )
 	// if not, continue	
 	Vector vecSurroundMins, vecSurroundMaxs;
 	CollisionProp()->WorldSpaceSurroundingBounds( &vecSurroundMins, &vecSurroundMaxs );
-	CBasePlayer *pPlayer = static_cast<CBasePlayer *>(UTIL_FindClientInPVS( vecSurroundMins, vecSurroundMaxs ));
+	auto *pPlayer = static_cast<CBasePlayer *>(UTIL_FindClientInPVS( vecSurroundMins, vecSurroundMaxs ));
 
 	if (pPlayer)
 	{
@@ -837,7 +837,7 @@ int CTriggerHurt::HurtAllTouchers( float dt )
 
 	m_hurtEntities.RemoveAll();
 
-	touchlink_t *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
+	auto *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
 	if ( root )
 	{
 		for ( touchlink_t *link = root->nextLink; link != root; link = link->nextLink )
@@ -903,7 +903,7 @@ bool IsTakingTriggerHurtDamageAtPoint( const Vector &vecPoint )
 	for ( int i = 0; i < ITriggerHurtAutoList::AutoList().Count(); i++ )
 	{
 		// Some maps use trigger_hurt with negative values as healing triggers; don't consider those
-		CTriggerHurt *pTrigger = static_cast<CTriggerHurt*>( ITriggerHurtAutoList::AutoList()[i] );
+		auto *pTrigger = static_cast<CTriggerHurt*>( ITriggerHurtAutoList::AutoList()[i] );
 		if ( !pTrigger->m_bDisabled && pTrigger->PointIsWithin( vecPoint ) && pTrigger->m_flDamage > 0.f )
 		{
 			return true;
@@ -1176,7 +1176,7 @@ void CTriggerLook::Touch(CBaseEntity *pOther)
 			if ( vLookDir == vec3_origin )
 			{
 				// See if they're in a vehicle
-				CBasePlayer *pPlayer = (CBasePlayer *)pOther;
+				auto *pPlayer = (CBasePlayer *)pOther;
 				if ( pPlayer->IsInAVehicle() )
 				{
 					vLookDir = pPlayer->GetVehicle()->GetVehicleEnt()->GetSmoothedVelocity();
@@ -1874,7 +1874,7 @@ int CChangeLevel::BuildChangeLevelList( levellist_t *pLevelList, int maxList )
 	CBaseEntity *pentChangelevel = gEntList.FindEntityByClassname( nullptr, "trigger_changelevel" );
 	while ( pentChangelevel )
 	{
-		CChangeLevel *pTrigger = dynamic_cast<CChangeLevel *>(pentChangelevel);
+		auto *pTrigger = dynamic_cast<CChangeLevel *>(pentChangelevel);
 		if ( pTrigger )
 		{
 			// Find the corresponding landmark
@@ -2070,7 +2070,7 @@ int CChangeLevel::AddDependentEntities( int nCount, CBaseEntity **ppEntList, int
 		if ( !nDepCount )
 			continue;
 
-		CBaseEntity **ppDependentEntities = (CBaseEntity**)stackalloc( nDepCount * sizeof(CBaseEntity*) );
+		auto **ppDependentEntities = (CBaseEntity**)stackalloc( nDepCount * sizeof(CBaseEntity*) );
 		pSaveUtils->GetEntityDependencies( pEntity, nDepCount, ppDependentEntities );
 		for ( int j = 0; j < nDepCount; ++j )
 		{
@@ -3017,7 +3017,7 @@ void CTriggerCamera::Enable( void )
 		CBaseEntity *pPrevViewControl = pPlayer->GetViewEntity();
 		if (pPrevViewControl && pPrevViewControl != pPlayer)
 		{
-			CTriggerCamera *pOtherCamera = dynamic_cast<CTriggerCamera *>(pPrevViewControl);
+			auto *pOtherCamera = dynamic_cast<CTriggerCamera *>(pPrevViewControl);
 			if ( pOtherCamera )
 			{
 				if ( pOtherCamera == this )
@@ -3599,7 +3599,7 @@ void CTriggerProximity::MeasureThink( void )
 	float fMinDistance = m_fRadius + 100;
 	CBaseEntity *pNearestEntity = nullptr;
 
-	touchlink_t *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
+	auto *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
 	if ( root )
 	{
 		touchlink_t *pLink = root->nextLink;

@@ -37,7 +37,7 @@ IterationRetval_t CRagdollExplosionEnumerator::EnumElement( IHandleEntity *pHand
 	if ( pEnt == nullptr )
 		return ITERATION_CONTINUE;
 
-	C_BaseAnimating *pModel = static_cast< C_BaseAnimating * >( pEnt );
+	auto *pModel = static_cast< C_BaseAnimating * >( pEnt );
 
 	// If the ragdoll was created on this tick, then the forces were already applied on the server
 	if ( pModel == nullptr || WasRagdollCreatedOnCurrentTick( pEnt ) )
@@ -53,7 +53,7 @@ CRagdollExplosionEnumerator::~CRagdollExplosionEnumerator()
 	for (int i = 0; i < m_Entities.Count(); i++ )
 	{
 		C_BaseEntity *pEnt = m_Entities[i];
-		C_BaseAnimating *pModel = static_cast< C_BaseAnimating * >( pEnt );
+		auto *pModel = static_cast< C_BaseAnimating * >( pEnt );
 
 		Vector	position = pEnt->CollisionProp()->GetCollisionOrigin();
 
@@ -218,7 +218,7 @@ void C_TEExplosion::RecordExplosion( )
 		const model_t* pModel = (m_nModelIndex != 0) ? modelinfo->GetModel( m_nModelIndex ) : nullptr;
 		const char *pModelName = pModel ? modelinfo->GetModelName( pModel ) : "";
 
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_EXPLOSION );
  		msg->SetString( "name", "TE_Explosion" );
@@ -262,7 +262,7 @@ void C_TEExplosion::PostDataUpdate( DataUpdateType_t updateType )
 
 	if ( !( m_nFlags & TE_EXPLFLAG_NOFIREBALL ) )
 	{
-		if ( CExplosionOverlay *pOverlay = new CExplosionOverlay )
+		if ( auto *pOverlay = new CExplosionOverlay )
 		{
 			pOverlay->m_flLifetime	= 0;
 			pOverlay->m_vPos		= m_vecOrigin;

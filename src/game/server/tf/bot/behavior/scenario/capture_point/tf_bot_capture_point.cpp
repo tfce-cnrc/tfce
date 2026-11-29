@@ -207,7 +207,7 @@ EventDesiredResult< CTFBot > CTFBotCapturePoint::OnTerritoryLost( CTFBot *me, in
 //---------------------------------------------------------------------------------------------
 QueryResultType	CTFBotCapturePoint::ShouldRetreat( const INextBot *bot ) const
 {
-	CTFBot *me = (CTFBot *)bot->GetEntity();
+	auto *me = (CTFBot *)bot->GetEntity();
 
 	// if we're running out of time, we have to go for it
 	if ( me->GetTimeLeftToCapture() < tf_bot_offense_must_push_time.GetFloat() )
@@ -220,7 +220,7 @@ QueryResultType	CTFBotCapturePoint::ShouldRetreat( const INextBot *bot ) const
 //---------------------------------------------------------------------------------------------
 QueryResultType CTFBotCapturePoint::ShouldHurry( const INextBot *bot ) const
 {
-	CTFBot *me = (CTFBot *)bot->GetEntity();
+	auto *me = (CTFBot *)bot->GetEntity();
 
 	// if we're running out of time, we have to go for it
 	if ( me->GetTimeLeftToCapture() < tf_bot_offense_must_push_time.GetFloat() )

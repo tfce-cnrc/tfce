@@ -138,7 +138,7 @@ public:
 	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		Assert( dynamic_cast<CBaseEntity*>(pHandleEntity) );
-		CBaseEntity *pTestEntity = static_cast<CBaseEntity*>(pHandleEntity);
+		auto *pTestEntity = static_cast<CBaseEntity*>(pHandleEntity);
 
 		if ( UTIL_EntityHasMatchingRootParent( m_pRootParent, pTestEntity ) )
 			return false;

@@ -138,7 +138,7 @@ void CSmokeStack::Activate()
 		if ( !pTestEnt )
 			break;
 
-		CParticleLight *pLight = (CParticleLight*)pTestEnt;
+		auto *pLight = (CParticleLight*)pTestEnt;
 		if( !FStrEq( STRING(GetEntityName()), STRING(pLight->m_PSName) ) )
 			continue;
 

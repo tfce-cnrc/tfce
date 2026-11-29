@@ -81,7 +81,7 @@ int Templates_Add(CBaseEntity *pEntity, const char *pszMapData, int nLen)
 		return -1;
 	}
 
-	TemplateEntityData_t *pEntData = (TemplateEntityData_t *)malloc(sizeof(TemplateEntityData_t));
+	auto *pEntData = (TemplateEntityData_t *)malloc(sizeof(TemplateEntityData_t));
 	pEntData->pszName = strdup( pszName );
 
 	// We may modify the values of the keys in this mapdata chunk later on to fix Entity I/O
@@ -481,7 +481,7 @@ public:
 			int iTemplates = pRestore->ReadShort();
 			while ( iTemplates-- )
 			{
-				TemplateEntityData_t *pNewTemplate = (TemplateEntityData_t *)malloc(sizeof(TemplateEntityData_t));
+				auto *pNewTemplate = (TemplateEntityData_t *)malloc(sizeof(TemplateEntityData_t));
 				pRestore->ReadAll( pNewTemplate );
 
 				int sizeData = 0;//pRestore->SkipHeader();

@@ -1779,7 +1779,7 @@ void CDetailObjectSystem::UnserializeModels( CUtlBuffer& buf )
 			{
 				if ( nNumFastObjectsInCurLeaf )
 				{
-					CFastDetailLeafSpriteList *pNew = new CFastDetailLeafSpriteList;
+					auto *pNew = new CFastDetailLeafSpriteList;
 					pNew->m_nNumSprites = nNumFastObjectsInCurLeaf;
 					pNew->m_nNumSIMDSprites = ( 3 + nNumFastObjectsInCurLeaf ) >> 2;
 					pNew->m_pSprites = pCurFastSpriteOut;
@@ -1864,7 +1864,7 @@ void CDetailObjectSystem::UnserializeModels( CUtlBuffer& buf )
 	{
 		if ( nNumFastObjectsInCurLeaf )
 		{
-			CFastDetailLeafSpriteList *pNew = new CFastDetailLeafSpriteList;
+			auto *pNew = new CFastDetailLeafSpriteList;
 			pNew->m_nNumSprites = nNumFastObjectsInCurLeaf;
 			pNew->m_nNumSIMDSprites = ( 3 + nNumFastObjectsInCurLeaf ) >> 2;
 			pNew->m_pSprites = pCurFastSpriteOut;
@@ -1983,7 +1983,7 @@ int CDetailObjectSystem::CountFastSpritesInLeafList( int nLeafCount, LeafIndex_t
 	int nMax = 0;
 	for ( int i = 0; i < nLeafCount; ++i )
 	{
-		CFastDetailLeafSpriteList *pData = reinterpret_cast< CFastDetailLeafSpriteList *> (
+		auto *pData = reinterpret_cast< CFastDetailLeafSpriteList *> (
 			ClientLeafSystem()->GetSubSystemDataInLeaf( pLeafList[i], CLSUBSYSTEM_DETAILOBJECTS ) );
 		if ( pData )
 		{
@@ -2298,7 +2298,7 @@ void CDetailObjectSystem::RenderFastSprites( const Vector &viewOrigin, const Vec
 	{
 		int nLeaf = pLeafList[i];
 
-		CFastDetailLeafSpriteList *pData = reinterpret_cast<CFastDetailLeafSpriteList *> (
+		auto *pData = reinterpret_cast<CFastDetailLeafSpriteList *> (
 			ClientLeafSystem()->GetSubSystemDataInLeaf( nLeaf, CLSUBSYSTEM_DETAILOBJECTS ) );
 
 		if ( pData )
@@ -2309,7 +2309,7 @@ void CDetailObjectSystem::RenderFastSprites( const Vector &viewOrigin, const Vec
 
 			// part 3 - stuff the sorted sprites into the vb
 			SortInfo_t const *pDraw = m_pFastSortInfo;
-			FastSpriteQuadBuildoutBufferNonSIMDView_t const *pQuadBuffer =
+			auto const *pQuadBuffer =
 				( FastSpriteQuadBuildoutBufferNonSIMDView_t const *) m_pBuildoutBuffer;
 
 			static_assert( sizeof( FastSpriteQuadBuildoutBufferNonSIMDView_t ) ==
@@ -2338,7 +2338,7 @@ void CDetailObjectSystem::RenderFastSprites( const Vector &viewOrigin, const Vec
 #if PLATFORM_64BITS
 					// Josh: Let's NOT do 'voodoo', that doesn't work because ptrs are not sizeof(int).
 					int nIndex = nSubIdx;
-					uint8 const* pColorsCasted = reinterpret_cast<uint8 const*> ( &pquad->m_Alpha[nIndex] );
+					auto const* pColorsCasted = reinterpret_cast<uint8 const*> ( &pquad->m_Alpha[nIndex] );
 #else
 					const int nIndex = 0;
 					// voodoo - since everything is in 4s, offset structure pointer by a couple of floats to handle sub-index
@@ -2488,7 +2488,7 @@ void CDetailObjectSystem::RenderTranslucentDetailObjects( const Vector &viewOrig
 
 void CDetailObjectSystem::RenderFastTranslucentDetailObjectsInLeaf( const Vector &viewOrigin, const Vector &viewForward, const Vector &viewRight, const Vector &viewUp, int nLeaf, const Vector *pVecClosestPoint )
 {
-	CFastDetailLeafSpriteList *pData = reinterpret_cast< CFastDetailLeafSpriteList *> (
+	auto *pData = reinterpret_cast< CFastDetailLeafSpriteList *> (
 		ClientLeafSystem()->GetSubSystemDataInLeaf( nLeaf, CLSUBSYSTEM_DETAILOBJECTS ) );
 	if ( ! pData )
 		return;
@@ -2551,7 +2551,7 @@ void CDetailObjectSystem::RenderFastTranslucentDetailObjectsInLeaf( const Vector
 
 	SortInfo_t const *pDraw = m_pFastSortInfo + pData->m_nStartSpriteIndex;
 
-	FastSpriteQuadBuildoutBufferNonSIMDView_t const *pQuadBuffer =
+	auto const *pQuadBuffer =
 		( FastSpriteQuadBuildoutBufferNonSIMDView_t const *) m_pBuildoutBuffer;
 	
 	while( nCount && ( pDraw->m_flDistance >= flMinDistance ) )
@@ -2577,7 +2577,7 @@ void CDetailObjectSystem::RenderFastTranslucentDetailObjectsInLeaf( const Vector
 #if PLATFORM_64BITS
 			// Josh: Let's NOT do 'voodoo', that doesn't work because ptrs are not sizeof(int).
 			int nIndex = nSubIdx;
-			uint8 const* pColorsCasted = reinterpret_cast<uint8 const*> ( &pquad->m_Alpha[ nIndex ] );
+			auto const* pColorsCasted = reinterpret_cast<uint8 const*> ( &pquad->m_Alpha[ nIndex ] );
 #else
 			const int nIndex = 0;
 			// voodoo - since everything is in 4s, offset structure pointer by a couple of floats to handle sub-index
@@ -2741,7 +2741,7 @@ bool CDetailObjectSystem::EnumerateLeaf( int leaf, intp context )
 	Vector v;
 	int firstDetailObject, detailObjectCount;
 
-	EnumContext_t* pCtx = (EnumContext_t*)context;
+	auto* pCtx = (EnumContext_t*)context;
 	ClientLeafSystem()->DrawDetailObjectsInLeaf( leaf, pCtx->m_BuildWorldListNumber, 
 		firstDetailObject, detailObjectCount );
 

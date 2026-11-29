@@ -328,7 +328,7 @@ void CClientEntityList::OnAddEntity( IHandleEntity *pEnt, CBaseHandle handle )
 		pCache->m_pNetworkable = ((IClientUnknown*)pEnt)->GetClientNetworkable();
 	}
 
-	IClientUnknown *pUnknown = (IClientUnknown*)pEnt;
+	auto *pUnknown = (IClientUnknown*)pEnt;
 
 	// If this thing wants PVS notifications, hook it up.
 	AddPVSNotifier( pUnknown );
@@ -377,7 +377,7 @@ void CClientEntityList::OnRemoveEntity( IHandleEntity *pEnt, CBaseHandle handle 
 	}
 
 
-	IClientUnknown *pUnknown = (IClientUnknown*)pEnt;
+	auto *pUnknown = (IClientUnknown*)pEnt;
 
 	// If this is a PVS notifier, remove it.
 	RemovePVSNotifier( pUnknown );
@@ -414,7 +414,7 @@ C_BaseEntity* CClientEntityList::FirstBaseEntity() const
 	{
 		if ( pList->m_pEntity )
 		{
-			IClientUnknown *pUnk = static_cast<IClientUnknown*>( pList->m_pEntity );
+			auto *pUnk = static_cast<IClientUnknown*>( pList->m_pEntity );
 			C_BaseEntity *pRet = pUnk->GetBaseEntity();
 			if ( pRet )
 				return pRet;
@@ -442,7 +442,7 @@ C_BaseEntity* CClientEntityList::NextBaseEntity( C_BaseEntity *pEnt ) const
 	{
 		if ( pList->m_pEntity )
 		{
-			IClientUnknown *pUnk = static_cast<IClientUnknown*>( pList->m_pEntity );
+			auto *pUnk = static_cast<IClientUnknown*>( pList->m_pEntity );
 			C_BaseEntity *pRet = pUnk->GetBaseEntity();
 			if ( pRet )
 				return pRet;

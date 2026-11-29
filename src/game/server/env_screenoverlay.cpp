@@ -144,7 +144,7 @@ void CEnvScreenOverlay::InputStartOverlay( inputdata_t &inputdata )
 	{
 		if ( pEnt != this )
 		{
-			CEnvScreenOverlay *pOverlay = assert_cast<CEnvScreenOverlay*>(pEnt);
+			auto *pOverlay = assert_cast<CEnvScreenOverlay*>(pEnt);
 			pOverlay->SetActive( false );
 		}
 	}

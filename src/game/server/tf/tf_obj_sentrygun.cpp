@@ -91,7 +91,7 @@ enum target_ranges
 void* SendProxy_SendLocalObjectDataTable( const SendProp *pProp, const void *pStruct, const void *pVarData, CSendProxyRecipients *pRecipients, int objectID )
 {
 	// Get the weapon entity
-	CBaseObject *pObject = (CBaseObject*)pVarData;
+	auto *pObject = (CBaseObject*)pVarData;
 	if ( pObject )
 	{
 		// Only send this chunk of data to the player carrying this weapon
@@ -815,7 +815,7 @@ bool CObjectSentrygun::FindTarget()
 	// Otherwise look for a sentry decoy's first
 	if ( pTargetCurrent == nullptr )
 	{
-		CTFTargetDummy *pDummy = dynamic_cast<CTFTargetDummy*>( pTargetOld );
+		auto *pDummy = dynamic_cast<CTFTargetDummy*>( pTargetOld );
 		if ( pDummy )
 		{
 			pTargetCurrent = pDummy;
@@ -855,7 +855,7 @@ bool CObjectSentrygun::FindTarget()
 	{
 		// CTFLaserPointer* pPointer = static_cast<CTFLaserPointer*>( pBuilder->Weapon_OwnsThisID( TF_WEAPON_LASER_POINTER ) );
 		// FIX ME:  Temp fix until we find out why the pointer thinks its deployed after spawn
-		CTFLaserPointer* pPointer = dynamic_cast<CTFLaserPointer*>( pBuilder->GetActiveWeapon() );
+		auto* pPointer = dynamic_cast<CTFLaserPointer*>( pBuilder->GetActiveWeapon() );
 		if ( pPointer && pPointer->HasLaserDot() && !IsDisposableBuilding() )
 		{
 			m_bPlayerControlled = true;
@@ -924,7 +924,7 @@ bool CObjectSentrygun::FindTarget()
 		int nTeamCount = pTeam->GetNumPlayers();
 		for ( int iPlayer = 0; iPlayer < nTeamCount; ++iPlayer )
 		{
-			CTFPlayer *pTargetPlayer = static_cast<CTFPlayer*>( pTeam->GetPlayer( iPlayer ) );
+			auto *pTargetPlayer = static_cast<CTFPlayer*>( pTeam->GetPlayer( iPlayer ) );
 			if ( pTargetPlayer == nullptr )
 				continue;
 
@@ -1061,7 +1061,7 @@ bool CObjectSentrygun::ValidTargetPlayer( CTFPlayer *pPlayer, const Vector &vecS
 	if ( ( pPlayer->m_Shared.InCond( TF_COND_DISGUISING ) || pPlayer->m_Shared.InCond( TF_COND_DISGUISED ) )
 		&& pPlayer->m_Shared.GetDisguiseTeam() == GetTeamNumber() )
 	{
-		CTFKnife *pKnife = dynamic_cast<CTFKnife *>( pPlayer->GetActiveTFWeapon() );
+		auto *pKnife = dynamic_cast<CTFKnife *>( pPlayer->GetActiveTFWeapon() );
 		if ( pKnife && pKnife->GetKnifeType() == KNIFE_DISGUISE_ONKILL )
 			return false;
 	}
@@ -1117,7 +1117,7 @@ bool CObjectSentrygun::ValidTargetBot( CBaseCombatCharacter *pBot, const Vector 
 
 	if ( TFGameRules() && TFGameRules()->IsPlayingRobotDestructionMode() )
 	{
-		CTFRobotDestruction_Robot *pRobot = dynamic_cast< CTFRobotDestruction_Robot* >( pBot );
+		auto *pRobot = dynamic_cast< CTFRobotDestruction_Robot* >( pBot );
 		if ( pRobot && pRobot->GetShieldedState() )
 			return false;
 	}
@@ -1962,7 +1962,7 @@ void CObjectSentrygun::Killed( const CTakeDamageInfo &info )
 	CTFPlayer *pOwner = ToTFPlayer( GetOwner() );
 	if ( pOwner )
 	{
-		CTFShotgun_Revenge* pShotgun = dynamic_cast<CTFShotgun_Revenge*>( pOwner->Weapon_OwnsThisID( TF_WEAPON_SENTRY_REVENGE ) );
+		auto* pShotgun = dynamic_cast<CTFShotgun_Revenge*>( pOwner->Weapon_OwnsThisID( TF_WEAPON_SENTRY_REVENGE ) );
 		if ( pShotgun )
 		{
 			pShotgun->SentryKilled( GetKills() * 2 + GetAssists() );
@@ -2175,7 +2175,7 @@ void CObjectSentrygun::SetAutoAimTarget( CTFPlayer* pPlayer )
 	CBaseEntity *pTargetOld = m_hEnemy.Get();
 	if ( pTargetOld )
 	{
-		CTFTargetDummy *pDummy = dynamic_cast<CTFTargetDummy*>( pTargetOld );
+		auto *pDummy = dynamic_cast<CTFTargetDummy*>( pTargetOld );
 		if ( pDummy )
 		{
 			m_hAutoAimTarget = nullptr;
@@ -2205,7 +2205,7 @@ void CObjectSentrygun::UpdateNavMeshCombatStatus( void )
 
 		for( int i=0; i<nearbyAreaVector.Count(); ++i )
 		{
-			CTFNavArea *area = static_cast< CTFNavArea * >( nearbyAreaVector[i] );
+			auto *area = static_cast< CTFNavArea * >( nearbyAreaVector[i] );
 
 			// hacky - we want sentry gunfire to immediately heat the area since it is so dangerous
 			area->OnCombat();
@@ -2273,7 +2273,7 @@ END_NETWORK_TABLE()
 //-----------------------------------------------------------------------------
 CTFProjectile_SentryRocket *CTFProjectile_SentryRocket::Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner, CBaseEntity *pScorer )
 {
-	CTFProjectile_SentryRocket *pRocket = static_cast<CTFProjectile_SentryRocket*>( CTFBaseRocket::Create( pOwner, "tf_projectile_sentryrocket", vecOrigin, vecAngles, pOwner ) );
+	auto *pRocket = static_cast<CTFProjectile_SentryRocket*>( CTFBaseRocket::Create( pOwner, "tf_projectile_sentryrocket", vecOrigin, vecAngles, pOwner ) );
 
 	if ( pRocket )
 	{

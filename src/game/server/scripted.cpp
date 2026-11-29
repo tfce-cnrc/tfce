@@ -130,7 +130,7 @@ void CAI_ScriptedSequence::ScriptEntityCancel( CBaseEntity *pentCine, bool bPret
 	// make sure they are a scripted_sequence
 	if ( FClassnameIs( pentCine, CLASSNAME ) )
 	{
-		CAI_ScriptedSequence *pCineTarget = (CAI_ScriptedSequence *)pentCine;
+		auto *pCineTarget = (CAI_ScriptedSequence *)pentCine;
 
 		// make sure they have a NPC in mind for the script
 		CBaseEntity *pEntity = pCineTarget->GetTarget();
@@ -624,7 +624,7 @@ void CAI_ScriptedSequence::StartScript( void )
 				//
 				// Kicking another script out of the queue.
 				//
-				CAI_ScriptedSequence *pCine = ( CAI_ScriptedSequence * )pTarget->m_hCine->m_hNextCine.Get();
+				auto *pCine = ( CAI_ScriptedSequence * )pTarget->m_hCine->m_hNextCine.Get();
 
 				if (pTarget->m_hCine->m_hNextCine != pTarget->m_hCine)
 				{
@@ -973,7 +973,7 @@ void CAI_ScriptedSequence::SynchNewSequence( CAI_BaseNPC::SCRIPTSTATE newState, 
  		CBaseEntity *pentCine = gEntList.FindEntityByName( nullptr, GetEntityName(), nullptr );
 		while ( pentCine )
 		{
-			CAI_ScriptedSequence *pScene = dynamic_cast<CAI_ScriptedSequence *>(pentCine);
+			auto *pScene = dynamic_cast<CAI_ScriptedSequence *>(pentCine);
 			if ( pScene && pScene != this )
 			{
 				pScene->SynchNewSequence( newState, iszSequence, false );
@@ -1051,7 +1051,7 @@ void CAI_ScriptedSequence::PostIdleDone( CAI_BaseNPC *pNPC )
 		//
 		if ( m_hNextCine != nullptr )
 		{
-			CAI_ScriptedSequence *pNextCine = ( CAI_ScriptedSequence * )m_hNextCine.Get();
+			auto *pNextCine = ( CAI_ScriptedSequence * )m_hNextCine.Get();
 
 			//
 			// Don't link ourselves in if we are going to be deleted.
@@ -1212,7 +1212,7 @@ void CAI_ScriptedSequence::StopActionLoop( bool bStopSynchronizedScenes )
 	CBaseEntity *pentCine = gEntList.FindEntityByName( nullptr, GetEntityName(), nullptr );
 	while ( pentCine )
 	{
-		CAI_ScriptedSequence *pScene = dynamic_cast<CAI_ScriptedSequence *>(pentCine);
+		auto *pScene = dynamic_cast<CAI_ScriptedSequence *>(pentCine);
 		if ( pScene && pScene != this )
 		{
 			pScene->StopActionLoop( false );
@@ -1271,7 +1271,7 @@ void CAI_ScriptedSequence::ModifyScriptedAutoMovement( Vector *vecNewPos )
 			Msg("%s current org: %f %f", m_hInteractionRelativeEntity->GetDebugName(), vecRelativeOrigin.x, vecRelativeOrigin.y );
 		}
 
-		CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating*>(m_hInteractionRelativeEntity.Get());
+		auto *pAnimating = dynamic_cast<CBaseAnimating*>(m_hInteractionRelativeEntity.Get());
 		if ( pAnimating )
 		{
 			Vector vecDeltaPos;
@@ -1387,7 +1387,7 @@ void CAI_ScriptedSequence::DelayStart( bool bDelay )
 	{
 		if ( FClassnameIs( pentCine, "scripted_sequence" ) )
 		{
-			CAI_ScriptedSequence *pTarget = (CAI_ScriptedSequence *)pentCine;
+			auto *pTarget = (CAI_ScriptedSequence *)pentCine;
 			if (bDelay)
 			{
 				// if delaying, add up the number of other scripts in the group

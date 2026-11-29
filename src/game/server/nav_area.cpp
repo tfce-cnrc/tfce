@@ -751,7 +751,7 @@ void CNavArea::Disconnect( CNavArea *area )
 
 	for( int i = 0; i<NUM_DIRECTIONS; i++ )
 	{
-		NavDirType dir = (NavDirType) i;
+		auto dir = (NavDirType) i;
 		NavDirType dirOpposite = OppositeDirection( dir );
 		int index = m_connect[ dir ].Find( connect );
 		if ( index != m_connect[ dir ].InvalidIndex() )
@@ -2289,7 +2289,7 @@ NavDirType CNavArea::ComputeLargestPortal( const CNavArea *to, Vector *center, f
 
 	for ( int i=0; i<NUM_DIRECTIONS; ++i )
 	{
-		NavDirType testDir = (NavDirType)i;
+		auto testDir = (NavDirType)i;
 		Vector testCenter;
 		float testHalfWidth;
 
@@ -3179,7 +3179,7 @@ void CNavArea::DrawConnectedAreas( void ) const
 	// draw connected areas
 	for( i=0; i<NUM_DIRECTIONS; ++i )
 	{
-		NavDirType dir = (NavDirType)i;
+		auto dir = (NavDirType)i;
 
 		int count = GetAdjacentCount( dir );
 
@@ -3882,7 +3882,7 @@ SpotEncounter *CNavArea::GetSpotEncounter( const CNavArea *from, const CNavArea 
  */
 void CNavArea::AddSpotEncounters( const CNavArea *from, NavDirType fromDir, const CNavArea *to, NavDirType toDir )
 {
-	SpotEncounter *e = new SpotEncounter;
+	auto *e = new SpotEncounter;
 
 	e->from.area = const_cast<CNavArea *>( from );
 	e->fromDir = fromDir;
@@ -4975,7 +4975,7 @@ bool CNavArea::HasFuncNavAvoid( void ) const
 {
 	for( int i=0; i<m_funcNavCostVector.Count(); ++i )
 	{
-		CFuncNavAvoid *avoid = dynamic_cast< CFuncNavAvoid * >( m_funcNavCostVector[i].Get() );
+		auto *avoid = dynamic_cast< CFuncNavAvoid * >( m_funcNavCostVector[i].Get() );
 		if ( avoid )
 		{
 			return true;
@@ -4991,7 +4991,7 @@ bool CNavArea::HasFuncNavPrefer( void ) const
 {
 	for( int i=0; i<m_funcNavCostVector.Count(); ++i )
 	{
-		CFuncNavPrefer *prefer = dynamic_cast< CFuncNavPrefer * >( m_funcNavCostVector[i].Get() );
+		auto *prefer = dynamic_cast< CFuncNavPrefer * >( m_funcNavCostVector[i].Get() );
 		if ( prefer )
 		{
 			return true;
@@ -5402,7 +5402,7 @@ CTSListWithFreeList< CNavArea::AreaBindInfo > g_ComputedVis;
 
 void CNavArea::ComputeVisToArea( CNavArea *&pOtherArea )
 {
-	CNavArea *area = assert_cast< CNavArea * >( pOtherArea );
+	auto *area = assert_cast< CNavArea * >( pOtherArea );
 	VisibilityType visThisToOther = ( area == g_pCurVisArea ) ? COMPLETELY_VISIBLE : NOT_VISIBLE;
 	VisibilityType visOtherToThis = NOT_VISIBLE;
 
@@ -5681,7 +5681,7 @@ bool CNavArea::IsPotentiallyVisibleToTeam( int teamIndex ) const
 	{
 		if ( team->GetPlayer(i)->IsAlive() )
 		{
-			CNavArea *from = (CNavArea *)team->GetPlayer(i)->GetLastKnownArea();
+			auto *from = (CNavArea *)team->GetPlayer(i)->GetLastKnownArea();
 			
 			if ( from && from->IsPotentiallyVisible( this ) )
 			{
@@ -5708,7 +5708,7 @@ bool CNavArea::IsCompletelyVisibleToTeam( int teamIndex ) const
 	{
 		if ( team->GetPlayer(i)->IsAlive() )
 		{
-			CNavArea *from = (CNavArea *)team->GetPlayer(i)->GetLastKnownArea();
+			auto *from = (CNavArea *)team->GetPlayer(i)->GetLastKnownArea();
 
 			if ( from && from->IsCompletelyVisible( this ) )
 			{

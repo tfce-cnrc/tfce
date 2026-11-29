@@ -996,7 +996,7 @@ bool CResponseSystem::CompareUsingMatcher( const char *setValue, Matcher& m, boo
 	if ( !m.valid )
 		return false;
 
-	float v = (float)atof( setValue );
+	auto v = (float)atof( setValue );
 	if ( setValue[0] == '[' )
 	{
 		bool found = false;
@@ -1812,7 +1812,7 @@ void CResponseSystem::GetAllResponses( CUtlVector<AI_Response *> *pResponses )
 			Response &response = group.group[j];
 			if ( response.type != RESPONSE_RESPONSE )
 			{
-				AI_Response *pResponse = new AI_Response;
+				auto *pResponse = new AI_Response;
 				pResponse->Init( response.GetType(), response.value, AI_CriteriaSet(), group.rp, nullptr, nullptr, false );
 				pResponses->AddToTail(pResponse);
 			}
@@ -1990,7 +1990,7 @@ void CResponseSystem::LoadFromBuffer( const char *scriptfile, const char *buffer
 void CResponseSystem::LoadRuleSet( const char *basescript )
 {
 	int length = 0;
-	unsigned char *buffer = (unsigned char *)UTIL_LoadFileForMe( basescript, &length );
+	auto *buffer = (unsigned char *)UTIL_LoadFileForMe( basescript, &length );
 	if ( length <= 0 || !buffer )
 	{
 		DevMsg( 1, "CResponseSystem:  failed to load %s\n", basescript );
@@ -2462,7 +2462,7 @@ void CResponseSystem::ParseEnumeration( void )
 
 		Q_strncpy( key, token, sizeof( key ) );
 		ParseToken();
-		float value = (float)atof( token );
+		auto value = (float)atof( token );
 
 		char sz[ 128 ];
 		Q_snprintf( sz, sizeof( sz ), "[%s::%s]", enumerationName, key );
@@ -2899,7 +2899,7 @@ public:
 
 	IResponseSystem *PrecacheCustomResponseSystem( const char *scriptfile )
 	{
-		CInstancedResponseSystem *sys = ( CInstancedResponseSystem * )FindResponseSystem( scriptfile );
+		auto *sys = ( CInstancedResponseSystem * )FindResponseSystem( scriptfile );
 		if ( !sys )
 		{
 			sys = new CInstancedResponseSystem( scriptfile );
@@ -2980,7 +2980,7 @@ private:
 IResponseSystem *CDefaultResponseSystem::BuildCustomResponseSystemGivenCriteria( const char *pszBaseFile, const char *pszCustomName, AI_CriteriaSet &criteriaSet, float flCriteriaScore )
 {
 	// Create a instanced response system. 
-	CInstancedResponseSystem *pCustomSystem = new CInstancedResponseSystem( pszCustomName );
+	auto *pCustomSystem = new CInstancedResponseSystem( pszCustomName );
 	if ( !pCustomSystem )
 	{
 		Error( "BuildCustomResponseSystemGivenCriterea: Failed to create custom response system %s!", pszCustomName );
@@ -3041,7 +3041,7 @@ CON_COMMAND( rr_reloadresponsesystems, "Reload all response system scripts." )
 	// This is kind of hacky, but I need to get it in for now!
 	if( g_pGameRules->IsMultiplayer() )
 	{
-		CMultiplayRules *pMultiplayRules = static_cast<CMultiplayRules*>( g_pGameRules );
+		auto *pMultiplayRules = static_cast<CMultiplayRules*>( g_pGameRules );
 		pMultiplayRules->InitCustomResponseRulesDicts();
 	}
 #endif

@@ -154,7 +154,7 @@ bool CHintMessageQueue::AddMessage( const char* message, float duration, CUtlVec
 	}
 
 	// 'message' is not copied, so the pointer must remain valid forever
-	CHintMessage *msg = new CHintMessage( message, args, duration );
+	auto *msg = new CHintMessage( message, args, duration );
 	m_messages.AddToTail( msg );
 	return true;
 }
@@ -227,7 +227,7 @@ void CHintMessageTimers::AddTimer( int iHintID, float timer_duration, float mess
 		return;
 
 	// 'message' is not copied, so the pointer must remain valid forever
-	hintmessagetime_t *newTimer = new hintmessagetime_t( timer_duration );
+	auto *newTimer = new hintmessagetime_t( timer_duration );
 	newTimer->iHintID = iHintID;
 	newTimer->flMessageDuration = message_duration;
 	if ( args )

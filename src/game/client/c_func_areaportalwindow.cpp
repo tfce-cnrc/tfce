@@ -110,7 +110,7 @@ int C_FuncAreaPortalWindow::DrawModel( int flags )
 	if (m_iBackgroundModelIndex >= 0)
 	{
 		render->SetBlend( 1 );
-		model_t *pBackground = ( model_t * )modelinfo->GetModel( m_iBackgroundModelIndex );
+		auto *pBackground = ( model_t * )modelinfo->GetModel( m_iBackgroundModelIndex );
 		if( pBackground && modelinfo->GetModelType( pBackground ) == mod_brush )
 		{
 			render->DrawBrushModelEx( 

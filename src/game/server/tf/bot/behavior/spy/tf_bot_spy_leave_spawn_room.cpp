@@ -45,7 +45,7 @@ bool TeleportNearVictim( CTFBot *me, CTFPlayer *victim, int attempt )
 	// keep subset that isn't visible to the victim's team
 	for( int j=0; j<areaVector.Count(); ++j )
 	{
-		CTFNavArea *area = (CTFNavArea *)areaVector[j];
+		auto *area = (CTFNavArea *)areaVector[j];
 
 		if ( !area->IsValidForWanderingPopulation() )
 		{

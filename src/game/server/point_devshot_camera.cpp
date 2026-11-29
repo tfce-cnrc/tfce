@@ -200,7 +200,7 @@ public:
 			// See if we've got a camera file to import cameras from
 			char szFullName[512];
 			Q_snprintf(szFullName,sizeof(szFullName), "maps/%s.txt", STRING( gpGlobals->mapname ));
-			KeyValues *pkvMapCameras = new KeyValues( "MapCameras" );
+			auto *pkvMapCameras = new KeyValues( "MapCameras" );
 			if ( pkvMapCameras->LoadFromFile( filesystem, szFullName, "MOD" ) )
 			{
 				Warning( "Devshots: Loading point_devshot_camera positions from %s. \n", szFullName );
@@ -213,7 +213,7 @@ public:
 					const char *pCameraName = pkvCamera->GetName();
 
 					// Make a camera, and move it to the position specified
-					CPointDevShotCamera	*pCamera = (CPointDevShotCamera*)CreateEntityByName( "point_devshot_camera" );
+					auto	*pCamera = (CPointDevShotCamera*)CreateEntityByName( "point_devshot_camera" );
 					Assert( pCamera );
 					pCamera->KeyValue( "cameraname", pCameraName );
 					pCamera->KeyValue( "origin", pkvCamera->GetString( "origin", "0 0 0" ) );

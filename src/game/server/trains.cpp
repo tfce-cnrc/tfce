@@ -1456,7 +1456,7 @@ void CFuncTrackTrain::SetSpeedForwardModifier( float flModifier )
 void CFuncTrackTrain::InputTeleportToPathTrack( inputdata_t &inputdata )
 {
 	const char *pszName = inputdata.value.String();
-	CPathTrack *pTrack = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( nullptr, pszName ) );
+	auto *pTrack = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( nullptr, pszName ) );
 
 	if ( pTrack )
 	{
@@ -1553,7 +1553,7 @@ static CBaseEntity *FindPhysicsBlockerForHierarchy( CBaseEntity *pParentEntity )
 			while ( pSnapshot->IsValid() )
 			{
 				IPhysicsObject *pOther = pSnapshot->GetObject(1);
-				CBaseEntity *pOtherEntity = static_cast<CBaseEntity *>(pOther->GetGameData());
+				auto *pOtherEntity = static_cast<CBaseEntity *>(pOther->GetGameData());
 				if ( pOtherEntity && pOtherEntity->GetMoveType() == MOVETYPE_VPHYSICS )
 				{
 					Vector normal;
@@ -2735,7 +2735,7 @@ void CFuncTrainControls::Find( void )
 		return;
 	}
 
-	CFuncTrackTrain *ptrain = (CFuncTrackTrain*) pTarget;
+	auto *ptrain = (CFuncTrackTrain*) pTarget;
 	ptrain->SetControls( this );
 	
 	SetThink( nullptr );

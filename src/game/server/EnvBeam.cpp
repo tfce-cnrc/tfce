@@ -539,7 +539,7 @@ bool CEnvBeam::PassesTouchFilters(CBaseEntity *pOther)
 
 	if( fPassedSoFar )
 	{
-		CBaseFilter* pFilter = (CBaseFilter*)(m_hFilter.Get());
+		auto* pFilter = (CBaseFilter*)(m_hFilter.Get());
 		return (!pFilter) ? true : pFilter->PassesFilter( this, pOther );
 	}
 

@@ -62,7 +62,7 @@ extern void HandleRageGain( CTFPlayer *pPlayer, unsigned int iRequiredBuffFlags,
 //--------------------------------------------------------------------------------------
 float CTFBaseBossLocomotion::GetRunSpeed( void ) const
 {
-	CTFBaseBoss *boss = (CTFBaseBoss *)GetBot()->GetEntity();
+	auto *boss = (CTFBaseBoss *)GetBot()->GetEntity();
 	return boss->GetMaxSpeed();
 }
 
@@ -70,7 +70,7 @@ float CTFBaseBossLocomotion::GetRunSpeed( void ) const
 //--------------------------------------------------------------------------------------
 void CTFBaseBossLocomotion::FaceTowards( const Vector &target )
 {
-	CTFBaseBoss *pTank = static_cast< CTFBaseBoss* >( GetBot()->GetEntity() );
+	auto *pTank = static_cast< CTFBaseBoss* >( GetBot()->GetEntity() );
 
 	const float deltaT = GetUpdateInterval();
 
@@ -402,7 +402,7 @@ void CTFBaseBoss::Event_Killed( const CTakeDamageInfo &info )
 
 		angRand.y = RandomFloat( -180.0f, 180.0f );
 
-		CCurrencyPackCustom *pCurrencyPack = assert_cast< CCurrencyPackCustom* >( CBaseEntity::CreateNoSpawn( "item_currencypack_custom", WorldSpaceCenter(), angRand, this ) );
+		auto *pCurrencyPack = assert_cast< CCurrencyPackCustom* >( CBaseEntity::CreateNoSpawn( "item_currencypack_custom", WorldSpaceCenter(), angRand, this ) );
 		
 		if ( pCurrencyPack )
 		{
@@ -460,7 +460,7 @@ int CTFBaseBoss::OnTakeDamage( const CTakeDamageInfo &rawInfo )
 
 		if ( pAttacker && info.GetWeapon() )
 		{
-			CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
+			auto *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
 			if ( pWeapon )
 			{
 				pWeapon->ApplyOnHitAttributes( this, pAttacker, info );

@@ -107,11 +107,11 @@ public:
 	{
 		// NOTE: make sure this matches the panel allocation pattern;
 		// it will break if panels are deleted differently
-		CPanel* pPanel = new CPanel( pParent, pMetaClassName ); 
+		auto* pPanel = new CPanel( pParent, pMetaClassName ); 
 		if (pPanel)
 		{
 			// Set parent before Init; it may be needed there...
-			CInitData* pInitData = (CInitData*)(pVoidInitData); 
+			auto* pInitData = (CInitData*)(pVoidInitData); 
 			if (!pPanel->Init( pKeyValues, pInitData ))
 			{
 				delete pPanel;

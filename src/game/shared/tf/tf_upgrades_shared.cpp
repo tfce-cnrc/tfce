@@ -164,7 +164,7 @@ void CMannVsMachineUpgradeManager::LoadUpgradesFileFromPath( const char *pszPath
 		return;
 	}
 
-	KeyValues *pKV = new KeyValues( "Upgrades" );
+	auto *pKV = new KeyValues( "Upgrades" );
 	if ( !pKV->LoadFromFile( filesystem, pszPath, "GAME" ) )
 	{
 		Warning( "Can't open %s\n", pszPath );

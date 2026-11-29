@@ -398,8 +398,8 @@ int CCollisionEvent::ShouldCollide_2( IPhysicsObject *pObj0, IPhysicsObject *pOb
 {
 	CallbackContext check(this);
 
-	CBaseEntity *pEntity0 = static_cast<CBaseEntity *>(pGameData0);
-	CBaseEntity *pEntity1 = static_cast<CBaseEntity *>(pGameData1);
+	auto *pEntity0 = static_cast<CBaseEntity *>(pGameData0);
+	auto *pEntity1 = static_cast<CBaseEntity *>(pGameData1);
 
 	if ( !pEntity0 || !pEntity1 )
 		return 1;
@@ -596,7 +596,7 @@ bool CCollisionEvent::ShouldFreezeObject( IPhysicsObject *pObject )
 	// to inform the logic in VPhysicsUpdatePusher() about the limit being applied so 
 	// that it doesn't falsely block the object when it's simply been temporarily frozen
 	// for performance reasons
-	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
 	if ( pEntity )
 	{
 		if (pEntity->GetMoveType() == MOVETYPE_PUSH )
@@ -622,7 +622,7 @@ bool CCollisionEvent::ShouldFreezeObject( IPhysicsObject *pObject )
 		// find the contact with the moveable object applying the most contact force
 		if ( FindMaxContact( pObject, pObject->GetMass() * 10, &pOtherObject, &contactPos, &force ) )
 		{
-			CBaseEntity *pOther = static_cast<CBaseEntity *>(pOtherObject->GetGameData());
+			auto *pOther = static_cast<CBaseEntity *>(pOtherObject->GetGameData());
 			// this object can take damage, crush it
 			if ( pEntity->m_takedamage > DAMAGE_EVENTS_ONLY )
 			{
@@ -670,7 +670,7 @@ bool CCollisionEvent::ShouldFreezeContacts( IPhysicsObject **pObjectList, int ob
 // called when an object wakes up (starts simulating)
 void CCollisionEvent::ObjectWake( IPhysicsObject *pObject )
 {
-	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
 	if ( pEntity && pEntity->HasDataObjectType( VPHYSICSWATCHER ) )
 	{
 		ReportVPhysicsStateChanged( pObject, pEntity, true );
@@ -679,7 +679,7 @@ void CCollisionEvent::ObjectWake( IPhysicsObject *pObject )
 // called when an object goes to sleep (no longer simulating)
 void CCollisionEvent::ObjectSleep( IPhysicsObject *pObject )
 {
-	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
 	if ( pEntity && pEntity->HasDataObjectType( VPHYSICSWATCHER ) )
 	{
 		ReportVPhysicsStateChanged( pObject, pEntity, false );
@@ -903,8 +903,8 @@ int CCollisionEvent::ShouldSolvePenetration( IPhysicsObject *pObj0, IPhysicsObje
 	CallbackContext check(this);
 	
 	// Pointers to the entity for each physics object
-	CBaseEntity *pEntity0 = static_cast<CBaseEntity *>(pGameData0);
-	CBaseEntity *pEntity1 = static_cast<CBaseEntity *>(pGameData1);
+	auto *pEntity0 = static_cast<CBaseEntity *>(pGameData0);
+	auto *pEntity1 = static_cast<CBaseEntity *>(pGameData1);
 
 	// this can get called as entities are being constructed on the other side of a game load or level transition
 	// Some entities may not be fully constructed, so don't call into their code until the level is running
@@ -997,7 +997,7 @@ void CCollisionEvent::FluidStartTouch( IPhysicsObject *pObject, IPhysicsFluidCon
 	if ( ( pObject == nullptr ) || ( pFluid == nullptr ) )
 		return;
 
-	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
 	if ( !pEntity )
 		return;
 
@@ -1047,7 +1047,7 @@ void CCollisionEvent::FluidEndTouch( IPhysicsObject *pObject, IPhysicsFluidContr
 	if ( ( pObject == nullptr ) || ( pFluid == nullptr ) )
 		return;
 
-	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
 	if ( !pEntity )
 		return;
 
@@ -1187,7 +1187,7 @@ void IterateActivePhysicsEntities( EntityCallbackFunction func )
 		physenv->GetActiveObjects( pActiveList );
 		for ( int i = 0; i < activeCount; i++ )
 		{
-			CBaseEntity *pEntity = reinterpret_cast<CBaseEntity *>(pActiveList[i]->GetGameData());
+			auto *pEntity = reinterpret_cast<CBaseEntity *>(pActiveList[i]->GetGameData());
 			if ( pEntity )
 			{
 				func( pEntity );
@@ -1513,7 +1513,7 @@ CON_COMMAND( physics_budget, "Times the cost of each active object" )
 		physenv->GetActiveObjects( pActiveList );
 		for ( i = 0; i < activeCount; i++ )
 		{
-			CBaseEntity *pEntity = reinterpret_cast<CBaseEntity *>(pActiveList[i]->GetGameData());
+			auto *pEntity = reinterpret_cast<CBaseEntity *>(pActiveList[i]->GetGameData());
 			if ( pEntity )
 			{
 				int index = -1;
@@ -1630,7 +1630,7 @@ void PhysFrame( float deltaTime )
 
 		for ( int i = 0; i < activeCount; i++ )
 		{
-			CBaseEntity *pEntity = reinterpret_cast<CBaseEntity *>(pActiveList[i]->GetGameData());
+			auto *pEntity = reinterpret_cast<CBaseEntity *>(pActiveList[i]->GetGameData());
 			if ( pEntity )
 			{
 				if ( pEntity->CollisionProp()->DoesVPhysicsInvalidateSurroundingBox() )
@@ -1741,7 +1741,7 @@ void CCollisionEvent::PreCollision( vcollisionevent_t *pEvent )
 		{
 			if ( pObject->GetGameFlags() & FVPHYSICS_PLAYER_HELD )
 			{
-				CBaseEntity *pOtherEntity = reinterpret_cast<CBaseEntity *>(pEvent->pObjects[!i]->GetGameData());
+				auto *pOtherEntity = reinterpret_cast<CBaseEntity *>(pEvent->pObjects[!i]->GetGameData());
 				if ( pOtherEntity && !pOtherEntity->IsPlayer() )
 				{
 					Vector velocity;
@@ -1775,7 +1775,7 @@ void CCollisionEvent::PostCollision( vcollisionevent_t *pEvent )
 		IPhysicsObject *pObject = pEvent->pObjects[i];
 		if ( pObject )
 		{
-			CBaseEntity *pEntity = reinterpret_cast<CBaseEntity *>(pObject->GetGameData());
+			auto *pEntity = reinterpret_cast<CBaseEntity *>(pObject->GetGameData());
 			if ( !pEntity )
 				return;
 
@@ -1851,7 +1851,7 @@ void CCollisionEvent::Friction( IPhysicsObject *pObject, float energy, int surfa
 	pData->GetContactPoint( vecPos );
 	pObject->GetVelocityAtPoint( vecPos, &vecVel );
 
-	CBaseEntity *pEntity = reinterpret_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pEntity = reinterpret_cast<CBaseEntity *>(pObject->GetGameData());
 		
 	if ( pEntity  )
 	{
@@ -2279,7 +2279,7 @@ int CCollisionEvent::AddDamageInflictor( IPhysicsObject *pInflictorPhysics, floa
 
 	if ( addList )
 	{
-		CBaseEntity *pEntity = static_cast<CBaseEntity *>(pInflictorPhysics->GetGameData());
+		auto *pEntity = static_cast<CBaseEntity *>(pInflictorPhysics->GetGameData());
 		if ( pEntity )
 		{
 			IPhysicsObject *pList[VPHYSICS_MAX_OBJECT_LIST_COUNT];
@@ -2321,8 +2321,8 @@ void CCollisionEvent::LevelShutdown( void )
 void CCollisionEvent::StartTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData )
 {
 	CallbackContext check(this);
-	CBaseEntity *pEntity1 = static_cast<CBaseEntity *>(pObject1->GetGameData());
-	CBaseEntity *pEntity2 = static_cast<CBaseEntity *>(pObject2->GetGameData());
+	auto *pEntity1 = static_cast<CBaseEntity *>(pObject1->GetGameData());
+	auto *pEntity2 = static_cast<CBaseEntity *>(pObject2->GetGameData());
 
 	if ( !pEntity1 || !pEntity2 )
 		return;
@@ -2347,7 +2347,7 @@ static int CountPhysicsObjectEntityContacts( IPhysicsObject *pObject, CBaseEntit
 	while ( pSnapshot->IsValid() )
 	{
 		IPhysicsObject *pOther = pSnapshot->GetObject(1);
-		CBaseEntity *pOtherEntity = static_cast<CBaseEntity *>(pOther->GetGameData());
+		auto *pOtherEntity = static_cast<CBaseEntity *>(pOther->GetGameData());
 		if ( pOtherEntity == pEntity )
 			count++;
 		pSnapshot->NextFrictionData();
@@ -2359,8 +2359,8 @@ static int CountPhysicsObjectEntityContacts( IPhysicsObject *pObject, CBaseEntit
 void CCollisionEvent::EndTouch( IPhysicsObject *pObject1, IPhysicsObject *pObject2, IPhysicsCollisionData *pTouchData )
 {
 	CallbackContext check(this);
-	CBaseEntity *pEntity1 = static_cast<CBaseEntity *>(pObject1->GetGameData());
-	CBaseEntity *pEntity2 = static_cast<CBaseEntity *>(pObject2->GetGameData());
+	auto *pEntity1 = static_cast<CBaseEntity *>(pObject1->GetGameData());
+	auto *pEntity2 = static_cast<CBaseEntity *>(pObject2->GetGameData());
 
 	if ( !pEntity1 || !pEntity2 )
 		return;
@@ -2399,8 +2399,8 @@ void CCollisionEvent::EndTouch( IPhysicsObject *pObject1, IPhysicsObject *pObjec
 // UNDONE: This is functional, but minimally.
 void CCollisionEvent::ObjectEnterTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject )
 {
-	CBaseEntity *pTriggerEntity = static_cast<CBaseEntity *>(pTrigger->GetGameData());
-	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pTriggerEntity = static_cast<CBaseEntity *>(pTrigger->GetGameData());
+	auto *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
 	if ( pTriggerEntity && pEntity )
 	{
 		// UNDONE: Don't buffer these until we can solve generating touches at object creation time
@@ -2421,8 +2421,8 @@ void CCollisionEvent::ObjectEnterTrigger( IPhysicsObject *pTrigger, IPhysicsObje
 
 void CCollisionEvent::ObjectLeaveTrigger( IPhysicsObject *pTrigger, IPhysicsObject *pObject )
 {
-	CBaseEntity *pTriggerEntity = static_cast<CBaseEntity *>(pTrigger->GetGameData());
-	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
+	auto *pTriggerEntity = static_cast<CBaseEntity *>(pTrigger->GetGameData());
+	auto *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
 	if ( pTriggerEntity && pEntity )
 	{
 		// UNDONE: Don't buffer these until we can solve generating touches at object creation time
@@ -2736,7 +2736,7 @@ void DebugDrawContactPoints(IPhysicsObject *pPhysics)
 		NDebugOverlay::Box( pt, -Vector(1,1,1), Vector(1,1,1), 0, 255, 0, 32, 0 );
 		NDebugOverlay::Line( pt, pt - normal * 20, 0, 255, 0, false, 0 );
 		IPhysicsObject *pOther = pSnapshot->GetObject(1);
-		CBaseEntity *pEntity0 = static_cast<CBaseEntity *>(pOther->GetGameData());
+		auto *pEntity0 = static_cast<CBaseEntity *>(pOther->GetGameData());
 		CFmtStr str("%s (%s): %s [%0.2f]", pEntity0->GetClassname(), STRING(pEntity0->GetModelName()), pEntity0->GetDebugName(), pSnapshot->GetFrictionCoefficient() );
 		NDebugOverlay::Text( pt, str.Access(), false, 0 );
 		pSnapshot->NextFrictionData();

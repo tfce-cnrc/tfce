@@ -212,7 +212,7 @@ public:
 		if ( !known.GetEntity() || !known.GetEntity()->IsPlayer() || !known.GetEntity()->IsAlive() || !m_me->IsFriend( known.GetEntity() ) )
 			return true;
 
-		CTFPlayer *player = dynamic_cast< CTFPlayer * >( known.GetEntity() );
+		auto *player = dynamic_cast< CTFPlayer * >( known.GetEntity() );
 		if ( player == nullptr )
 			return true;
 
@@ -248,7 +248,7 @@ public:
 //---------------------------------------------------------------------------------------------
 CTFPlayer *CTFBotMedicHeal::SelectPatient( CTFBot *me, CTFPlayer *current )
 {
-	CWeaponMedigun *medigun = dynamic_cast< CWeaponMedigun * >( me->m_Shared.GetActiveTFWeapon() );
+	auto *medigun = dynamic_cast< CWeaponMedigun * >( me->m_Shared.GetActiveTFWeapon() );
 
 	if ( medigun )
 	{
@@ -544,7 +544,7 @@ ActionResult< CTFBot >	CTFBotMedicHeal::Update( CTFBot *me, float interval )
 		{
 			if ( objVector[i]->GetType() == OBJ_TELEPORTER )
 			{
-				CObjectTeleporter *teleporter = (CObjectTeleporter *)objVector[i];
+				auto *teleporter = (CObjectTeleporter *)objVector[i];
 
 				if ( teleporter->IsEntrance() && teleporter->IsReady() )
 				{
@@ -572,7 +572,7 @@ ActionResult< CTFBot >	CTFBotMedicHeal::Update( CTFBot *me, float interval )
 	bool isUsingProjectileShield = false;
 	const CKnownEntity *knownThreat = me->GetVisionInterface()->GetPrimaryKnownThreat();
 
-	CWeaponMedigun *medigun = dynamic_cast< CWeaponMedigun * >( me->m_Shared.GetActiveTFWeapon() );
+	auto *medigun = dynamic_cast< CWeaponMedigun * >( me->m_Shared.GetActiveTFWeapon() );
 	if ( medigun )
 	{
 		if( medigun->GetMedigunType() == MEDIGUN_RESIST )
@@ -835,7 +835,7 @@ EventDesiredResult< CTFBot > CTFBotMedicHeal::OnActorEmoted( CTFBot *me, CBaseCo
 		// if our patient said this, and we have charge, deploy it!
 		if ( m_patient && emotingPlayer && m_patient->entindex() == emotingPlayer->entindex() )
 		{
-			CWeaponMedigun *medigun = dynamic_cast< CWeaponMedigun * >( me->m_Shared.GetActiveTFWeapon() );
+			auto *medigun = dynamic_cast< CWeaponMedigun * >( me->m_Shared.GetActiveTFWeapon() );
 			if ( IsReadyToDeployUber( medigun ) && CanDeployUber( me, medigun ) )
 			{
 				// start the uber
@@ -861,7 +861,7 @@ QueryResultType CTFBotMedicHeal::ShouldHurry( const INextBot *me ) const
 //---------------------------------------------------------------------------------------------
 QueryResultType CTFBotMedicHeal::ShouldAttack( const INextBot *bot, const CKnownEntity *them ) const
 {
-	CTFBot *me = (CTFBot *)bot->GetEntity();
+	auto *me = (CTFBot *)bot->GetEntity();
 
 	// only attack if we're not wielding the medigun
 	return me->IsCombatWeapon( MY_CURRENT_GUN ) ? ANSWER_YES : ANSWER_NO;
@@ -871,7 +871,7 @@ QueryResultType CTFBotMedicHeal::ShouldAttack( const INextBot *bot, const CKnown
 //---------------------------------------------------------------------------------------------
 QueryResultType CTFBotMedicHeal::ShouldRetreat( const INextBot *bot ) const
 {
-	CTFBot *me = (CTFBot *)bot->GetEntity();
+	auto *me = (CTFBot *)bot->GetEntity();
 
 	// retreat if stunned
 	if ( me->m_Shared.IsControlStunned() || me->m_Shared.IsLoserStateStunned() )
@@ -968,7 +968,7 @@ void CTFBotMedicHeal::ComputeFollowPosition( CTFBot *me )
 	float radius;
 	float radiusInc = 100.0f;
 	float maxRadius = tf_bot_medic_max_heal_range.GetFloat();
-	CWeaponMedigun *medigun = dynamic_cast< CWeaponMedigun * >( me->m_Shared.GetActiveTFWeapon() );
+	auto *medigun = dynamic_cast< CWeaponMedigun * >( me->m_Shared.GetActiveTFWeapon() );
 
 	if ( IsPatientRunning() || IsReadyToDeployUber( medigun ) )
 	{

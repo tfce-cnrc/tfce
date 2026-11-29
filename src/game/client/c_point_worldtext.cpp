@@ -582,13 +582,13 @@ rgb hsv2rgb(hsv HSV)
 
 void RecvProxy_Text( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_PointWorldText* pWorldText = static_cast<C_PointWorldText*>( pStruct );
+	auto* pWorldText = static_cast<C_PointWorldText*>( pStruct );
 	pWorldText->SetText( pData->m_Value.m_pString );
 }
 
 void RecvProxy_Font( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_PointWorldText* pWorldText = static_cast<C_PointWorldText*>( pStruct );
+	auto* pWorldText = static_cast<C_PointWorldText*>( pStruct );
 	pWorldText->SetFont( pData->m_Value.m_Int );
 }
 
@@ -660,7 +660,7 @@ void C_PointWorldText::ComputeCornerVertices( const QAngle &angles, const Vector
 	Vector ViewRight( 0.0f, 0.0f, -1.0f );
 	AngleVectors( angles, &ViewForward, &ViewRight, &ViewUp );
 
-	float flStrLength = (float)m_nTextLength;
+	auto flStrLength = (float)m_nTextLength;
 	flStrLength = Max( flStrLength, 1.0f );
 
 	pVerts[ 0 ] = origin - ( ViewRight + ViewUp );
@@ -750,7 +750,7 @@ void C_PointWorldText::CalcTextTotalSize(float &outWidth, float &outHeight)
 	for ( int i = 0; i < nNumChars; i++ )
 	{
 		char nChar = *(szText++);
-		unsigned int nCharIdx = Clamp<unsigned int>( ( unsigned int )( nChar ) - 32, 0u, ( unsigned int )( ARRAYSIZE( characters_TF2_Build ) - 1u ) );
+		auto nCharIdx = Clamp<unsigned int>( ( unsigned int )( nChar ) - 32, 0u, ( unsigned int )( ARRAYSIZE( characters_TF2_Build ) - 1u ) );
 		Character *character = &font->characters[ nCharIdx ];
 		float scale = screenSize / (float)font->size;
 		if ( nChar == '\n' )

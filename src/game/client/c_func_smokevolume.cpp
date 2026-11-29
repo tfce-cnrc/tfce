@@ -468,7 +468,7 @@ void C_FuncSmokeVolume::Update( float fTimeDelta )
 				else
 				{			
 					// Ok, move them closer.
-					float percent = (float)cos(pInfo->m_TradeClock * 2 * 1.57079632f / pInfo->m_TradeDuration);
+					auto percent = (float)cos(pInfo->m_TradeClock * 2 * 1.57079632f / pInfo->m_TradeDuration);
 					percent = percent * 0.5 + 0.5;
 					
 					pInfo->m_pParticle->m_FadeAlpha  = pInfo->m_FadeAlpha + (pOther->m_FadeAlpha - pInfo->m_FadeAlpha) * (1 - percent);
@@ -491,7 +491,7 @@ void C_FuncSmokeVolume::RenderParticles( CParticleRenderIterator *pIterator )
 	if ( m_CurrentDensity == 0 )
 		return;
 
-	const SmokeGrenadeParticle *pParticle = (const SmokeGrenadeParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const SmokeGrenadeParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		Vector renderPos = pParticle->m_Pos;
@@ -548,7 +548,7 @@ void C_FuncSmokeVolume::SimulateParticles( CParticleSimulateIterator *pIterator 
 	if ( m_CurrentDensity == 0 )
 		return;
 
-	SmokeGrenadeParticle *pParticle = (SmokeGrenadeParticle*)pIterator->GetFirst();
+	auto *pParticle = (SmokeGrenadeParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		pParticle->m_CurRotation += pParticle->m_RotationFactor * ( M_PI / 180.0f ) * m_RotationSpeed * pIterator->GetTimeDelta();
@@ -582,7 +582,7 @@ void C_FuncSmokeVolume::FillVolume()
 					}
 					else
 					{
-						SmokeGrenadeParticle *pParticle = 
+						auto *pParticle = 
 							(SmokeGrenadeParticle*)m_ParticleEffect.AddParticle(sizeof(SmokeGrenadeParticle), m_MaterialHandle);
 
 						if(pParticle)

@@ -109,7 +109,7 @@ IServerEntity *CServerTools::GetIServerEntity( IClientEntity *pClientEntity )
 	if ( !h.IsValid() || ( ( h.GetSerialNumber() & mask ) != ( ehandle.GetSerialNumber() & mask ) ) )
 		return nullptr;
 
-	IServerUnknown *pUnk = static_cast< IServerUnknown* >( pEnt );
+	auto *pUnk = static_cast< IServerUnknown* >( pEnt );
 	return pUnk->GetBaseEntity();
 }
 
@@ -273,7 +273,7 @@ void CServerTools::MoveEngineViewTo( const Vector &vPos, const QAngle &vAngles )
 
 bool CServerTools::DestroyEntityByHammerId( int iHammerID )
 {
-	CBaseEntity *pEntity = (CBaseEntity*)FindEntityByHammerID( iHammerID );
+	auto *pEntity = (CBaseEntity*)FindEntityByHammerID( iHammerID );
 	if ( !pEntity )
 		return false;
 
@@ -456,14 +456,14 @@ public:
 	// Iterates through ALL entities (separate list for client vs. server)
 	EntitySearchResult	NextChoreoEntity( EntitySearchResult currentEnt ) override
 	{
-		CBaseEntity *ent = reinterpret_cast< CBaseEntity* >( currentEnt );
+		auto *ent = reinterpret_cast< CBaseEntity* >( currentEnt );
 		ent = gEntList.FindEntityByClassname( ent, "logic_choreographed_scene" );
 		return reinterpret_cast< EntitySearchResult >( ent );
 	}
 
 	const char			*GetSceneFile( EntitySearchResult sr ) override
 	{
-		CBaseEntity *ent = reinterpret_cast< CBaseEntity* >( sr );
+		auto *ent = reinterpret_cast< CBaseEntity* >( sr );
 		if ( !sr )
 			return "";
 
@@ -476,7 +476,7 @@ public:
 	// For interactive editing
 	int	GetEntIndex( EntitySearchResult sr ) override
 	{
-		CBaseEntity *ent = reinterpret_cast< CBaseEntity* >( sr );
+		auto *ent = reinterpret_cast< CBaseEntity* >( sr );
 		if ( !ent )
 			return -1;
 

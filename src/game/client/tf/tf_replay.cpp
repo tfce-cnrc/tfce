@@ -159,7 +159,7 @@ void CTFReplay::FireGameEvent( IGameEvent *pEvent )
 		bool bSentry = V_strnicmp( pWeaponName, "obj_sentrygun", 13 ) == 0;
 		int nInflictorEntIndex = pEvent->GetInt( "inflictor_entindex" );
 		C_BaseEntity *pInflictor = ClientEntityList().GetEnt( nInflictorEntIndex );
-		C_ObjectSentrygun *pSentry = dynamic_cast< C_ObjectSentrygun * >( pInflictor );
+		auto *pSentry = dynamic_cast< C_ObjectSentrygun * >( pInflictor );
 		bool bFeignDeath = pEvent->GetInt( "death_flags" ) & TF_DEATH_FEIGN_DEATH;
 
 		// Is the killer the local player?

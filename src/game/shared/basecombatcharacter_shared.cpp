@@ -72,7 +72,7 @@ bool CBaseCombatCharacter::Weapon_CanSwitchTo( CBaseCombatWeapon *pWeapon )
 {
 	if (IsPlayer())
 	{
-		CBasePlayer *pPlayer = (CBasePlayer *)this;
+		auto *pPlayer = (CBasePlayer *)this;
 #if !defined( CLIENT_DLL )
 		IServerVehicle *pVehicle = pPlayer->GetVehicle();
 #else
@@ -95,7 +95,7 @@ bool CBaseCombatCharacter::Weapon_CanSwitchTo( CBaseCombatWeapon *pWeapon )
 
 		if ( IsPlayer() )
 		{
-			CBasePlayer *pPlayer = (CBasePlayer *)this;
+			auto *pPlayer = (CBasePlayer *)this;
 			// check if active weapon force the last weapon to switch
 			if ( m_hActiveWeapon->ForceWeaponSwitch() )
 			{

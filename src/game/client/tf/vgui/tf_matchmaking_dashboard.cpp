@@ -65,7 +65,7 @@ public:
 			m_pCancelButton->SetText( "#TF_Training_Prompt_CancelButton" );
 		}
 
-		CExLabel *pTitle = dynamic_cast< CExLabel* >( FindChildByName( "TitleLabel" ) );
+		auto *pTitle = dynamic_cast< CExLabel* >( FindChildByName( "TitleLabel" ) );
 		if ( pTitle )
 		{
 			pTitle->SetText( m_pTitle );
@@ -361,7 +361,7 @@ void CTFMatchmakingDashboard::OnCommand( const char *command )
 		return;
 		PopStack( 100, k_eSideRight ); // All y'all
 		PushSlidePanel( GetDashboardPanel().GetTypedPanel< CMatchMakingDashboardSidePanel >( k_ePlayList ) );
-		CHudMainMenuOverride *pMMOverride = (CHudMainMenuOverride*)( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
+		auto *pMMOverride = (CHudMainMenuOverride*)( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
 		pMMOverride->CheckTrainingStatus();
 	}
 	else if ( FStrEq( command, "quit" ) )
@@ -372,7 +372,7 @@ void CTFMatchmakingDashboard::OnCommand( const char *command )
 		}
 		else
 		{
-			CHudMainMenuOverride *pMMOverride = (CHudMainMenuOverride*)( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
+			auto *pMMOverride = (CHudMainMenuOverride*)( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
 			ShowConfirmDialog( "#MMenu_PromptQuit_Title", "#MMenu_PromptQuit_Body", "#TF_Coach_Yes", "#TF_Coach_No", ConfirmQuit, pMMOverride );
 		}
 	}
@@ -507,7 +507,7 @@ void CTFMatchmakingDashboard::OnCloseSideStack( KeyValues* pParams )
 		case k_eSideLeft:
 		case k_eSideRight:
 		{
-			EStackSide_t eSide( (EStackSide_t)nSide );
+			auto eSide( (EStackSide_t)nSide );
 			PopStack( 100, eSide );
 			break;
 		}
@@ -521,7 +521,7 @@ void CTFMatchmakingDashboard::OnNavigateSideStack( Panel* panel )
 {
 	int nPopAmount = 0;
 
-	CMatchMakingDashboardSidePanel* pSlidePanel = assert_cast< CMatchMakingDashboardSidePanel* >( panel );
+	auto* pSlidePanel = assert_cast< CMatchMakingDashboardSidePanel* >( panel );
 	if ( pSlidePanel )
 	{
 		auto& vecStack = GetStackForSide( pSlidePanel->GetSide() );
@@ -543,7 +543,7 @@ void CTFMatchmakingDashboard::OnNavigateSideStack( Panel* panel )
 
 void CTFMatchmakingDashboard::OnNotificationCreated( Panel *pPanel )
 {
-	CTFDashboardNotification* pNotification = dynamic_cast< CTFDashboardNotification* >( pPanel );
+	auto* pNotification = dynamic_cast< CTFDashboardNotification* >( pPanel );
 	if ( !pNotification )
 		return;
 

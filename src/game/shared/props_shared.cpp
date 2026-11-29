@@ -262,7 +262,7 @@ void CPropData::ParsePropDataFile( void )
 //-----------------------------------------------------------------------------
 int CPropData::ParsePropFromKV( CBaseEntity *pProp, KeyValues *pSection, KeyValues *pInteractionSection )
 {
-	IBreakableWithPropData *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pProp);
+	auto *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pProp);
 	if ( !pBreakableInterface )
 		return PARSE_FAILED_BAD_DATA;
 
@@ -426,7 +426,7 @@ int CPropData::ParsePropFromBase( CBaseEntity *pProp, const char *pszPropData )
 	if ( !m_bPropDataLoaded )
 		return PARSE_FAILED_NO_DATA;
 
-	IBreakableWithPropData *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pProp);
+	auto *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pProp);
 	
 	if ( !pBreakableInterface )
 	{
@@ -532,7 +532,7 @@ public:
 	}
 	void ParseKeyValue( void *pData, const char *pKey, const char *pValue ) override
 	{
-		breakmodel_t *pModel = (breakmodel_t *)pData;
+		auto *pModel = (breakmodel_t *)pData;
 		if ( !strcmpi( pKey, "model" ) )
 		{
 			ParseModelName( pModel, pValue );
@@ -607,7 +607,7 @@ public:
 	}
 	void SetDefaults( void *pData ) override 
 	{
-		breakmodel_t *pModel = (breakmodel_t *)pData;
+		auto *pModel = (breakmodel_t *)pData;
 		pModel->modelName[0] = 0;
 		pModel->offset = vec3_origin;
 		pModel->health = 1;
@@ -1124,7 +1124,7 @@ void PropBreakableCreateAll( int modelindex, IPhysicsObject *pPhysics, const bre
 	// Then see if the propdata specifies any breakable pieces
 	else if ( pEntity )
 	{
-		IBreakableWithPropData *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pEntity);
+		auto *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pEntity);
 		if ( pBreakableInterface && pBreakableInterface->GetBreakableModel() != NULL_STRING && pBreakableInterface->GetBreakableCount() )
 		{
 			breakmodel_t breakModel;
@@ -1550,7 +1550,7 @@ CBaseEntity *CreateGibsFromList( CUtlVector<breakmodel_t> &list, int modelindex,
 	// Then see if the propdata specifies any breakable pieces
 	else if ( pEntity )
 	{
-		IBreakableWithPropData *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pEntity);
+		auto *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pEntity);
 		if ( pBreakableInterface && pBreakableInterface->GetBreakableModel() != NULL_STRING && pBreakableInterface->GetBreakableCount() )
 		{
 			breakmodel_t breakModel;

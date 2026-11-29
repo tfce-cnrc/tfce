@@ -428,7 +428,7 @@ int Beam_t::DrawModel( int ignored )
 		// If the beam is attached
 		for (int i=0;i<MAX_BEAM_ENTS;i++)
 		{
-			C_BaseViewModel *vm = dynamic_cast<C_BaseViewModel *>(entity[i].Get());
+			auto *vm = dynamic_cast<C_BaseViewModel *>(entity[i].Get());
 			if ( vm )
 			{
 				return 0;

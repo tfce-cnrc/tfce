@@ -1025,7 +1025,7 @@ CEffectMaterial* CParticleEffectBinding::GetEffectMaterial( CParticleSubTexture 
 			return pCur;
 	}
 
-	CEffectMaterial *pEffectMat = new CEffectMaterial;
+	auto *pEffectMat = new CEffectMaterial;
 	pEffectMat->m_pGroup = pSubTexture->m_pGroup;
 	pEffectMat->m_pHashedNext = m_EffectMaterialHash[index];
 	m_EffectMaterialHash[index] = pEffectMat;
@@ -1142,7 +1142,7 @@ Particle *CParticleMgr::AllocParticle( int size )
 	if ( m_nCurrentParticlesAllocated >= MAX_TOTAL_PARTICLES )
 		return nullptr;
 		
-	Particle *pRet = (Particle *)malloc( size );
+	auto *pRet = (Particle *)malloc( size );
 	if ( pRet )
 		++m_nCurrentParticlesAllocated;
 
@@ -1568,7 +1568,7 @@ int CParticleMgr::ComputeParticleDefScreenArea( int nInfoCount, RetireInfo_t *pI
 	CParticleCollection *pCollection = pDef->FirstCollection();
 	for ( ; pCollection; pCollection = pCollection->GetNextCollectionUsingSameDef() )
 	{
-		CNewParticleEffect *pEffect = static_cast< CNewParticleEffect* >( pCollection );
+		auto *pEffect = static_cast< CNewParticleEffect* >( pCollection );
 		if ( !pEffect->ShouldPerformCullCheck() )
 			continue;
 
@@ -1611,8 +1611,8 @@ int CParticleMgr::ComputeParticleDefScreenArea( int nInfoCount, RetireInfo_t *pI
 
 int CParticleMgr::RetireSort( const void *p1, const void *p2 ) 
 {
-	RetireInfo_t *pRetire1 = (RetireInfo_t*)p1;
-	RetireInfo_t *pRetire2 = (RetireInfo_t*)p2;
+	auto *pRetire1 = (RetireInfo_t*)p1;
+	auto *pRetire2 = (RetireInfo_t*)p2;
 	float flArea = pRetire1->m_flScreenArea - pRetire2->m_flScreenArea;
 	if ( flArea == 0.0f )
 		return 0;
@@ -1641,7 +1641,7 @@ bool CParticleMgr::RetireParticleCollections( CParticleSystemDefinition* pDef,
 		if ( !pInfo[i].m_bFirstFrame )
 			continue;
 
-		CNewParticleEffect* pRetireEffect = static_cast< CNewParticleEffect* >( pInfo[i].m_pCollection );
+		auto* pRetireEffect = static_cast< CNewParticleEffect* >( pInfo[i].m_pCollection );
 		CNewParticleEffect* pNewEffect = pRetireEffect->ReplaceWith( pReplacementDef );
 		if ( pNewEffect )
 		{
@@ -1669,7 +1669,7 @@ bool CParticleMgr::EarlyRetireParticleSystems( int nCount, ParticleSimListEntry_
 		return false;
 
 	int nDefCount = 0;
-	CParticleSystemDefinition **ppDefs = (CParticleSystemDefinition**)stackalloc( nCount * sizeof(CParticleSystemDefinition*) );
+	auto **ppDefs = (CParticleSystemDefinition**)stackalloc( nCount * sizeof(CParticleSystemDefinition*) );
 	for ( int i = 0; i < nCount; ++i )
 	{
 		CParticleSystemDefinition *pDef = ppEffects[i].m_pNewParticleEffect->m_pDef;
@@ -1706,7 +1706,7 @@ bool CParticleMgr::EarlyRetireParticleSystems( int nCount, ParticleSimListEntry_
 	bool bRetiredCollections = true;
 	float flScreenArea;
 	int nSize = nCount * sizeof(RetireInfo_t);
-	RetireInfo_t *pInfo = (RetireInfo_t*)stackalloc( nSize );
+	auto *pInfo = (RetireInfo_t*)stackalloc( nSize );
 	for ( int i = 0; i < nDefCount; ++i )
 	{
 		CParticleSystemDefinition* pDef = ppDefs[i];
@@ -1981,7 +1981,7 @@ CParticleSubTextureGroup* CParticleMgr::FindOrAddSubTextureGroup( IMaterial *pPa
 			return m_SubTextureGroups[i];
 	}
 
-	CParticleSubTextureGroup *pGroup = new CParticleSubTextureGroup;
+	auto *pGroup = new CParticleSubTextureGroup;
 	m_SubTextureGroups.AddToTail( pGroup );
 	pGroup->m_pPageMaterial = pPageMaterial;
 	pPageMaterial->AddRef();
@@ -2011,7 +2011,7 @@ PMaterialHandle CParticleMgr::GetPMaterial( const char *pMaterialName )
 			pRenderContext->Bind( pIMaterial, this );
 
 			hMat = m_SubTextures.Insert( pMaterialName );
-			CParticleSubTexture *pSubTexture = new CParticleSubTexture;
+			auto *pSubTexture = new CParticleSubTexture;
 			m_SubTextures[hMat] = pSubTexture;
 			pSubTexture->m_pMaterial = pIMaterial;
 

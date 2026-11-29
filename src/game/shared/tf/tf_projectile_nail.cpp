@@ -167,7 +167,7 @@ void GetSyringeTrailParticleName( CTFPlayer *pPlayer, CAttribute_String *attrPar
 void ClientsideProjectileSyringeCallback( const CEffectData &data )
 {
 	// Get the syringe and add it to the client entity list, so we can attach a particle system to it.
-	C_TFPlayer *pPlayer = dynamic_cast<C_TFPlayer*>( ClientEntityList().GetBaseEntityFromHandle( data.m_hEntity ) );
+	auto *pPlayer = dynamic_cast<C_TFPlayer*>( ClientEntityList().GetBaseEntityFromHandle( data.m_hEntity ) );
 	if ( pPlayer )
 	{
 		C_LocalTempEntity *pSyringe = ClientsideProjectileCallback( data, SYRINGE_GRAVITY, nullptr, false );

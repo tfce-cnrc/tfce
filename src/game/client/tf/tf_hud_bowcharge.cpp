@@ -95,12 +95,12 @@ void CHudBowChargeMeter::FireGameEvent( IGameEvent *event )
 	if ( FStrEq( pszEventName, "arrow_impact" ) )
 	{
 		int attachedEntity = event->GetInt( "attachedEntity" );
-		C_BaseFlex *pFlex = dynamic_cast<C_BaseFlex*>( ClientEntityList().GetEnt( attachedEntity ) );
+		auto *pFlex = dynamic_cast<C_BaseFlex*>( ClientEntityList().GetEnt( attachedEntity ) );
 		if ( !pFlex )
 			return;
 
 		// Create a client side arrow and have it attach itself.
-		C_TFProjectile_Arrow *pArrow = new C_TFProjectile_Arrow;
+		auto *pArrow = new C_TFProjectile_Arrow;
 		if ( !pArrow )
 			return;
 
@@ -227,7 +227,7 @@ void CHudBowChargeMeter::OnTick( void )
 		return;
 
 	CTFWeaponBase *pWpn = pPlayer->GetActiveTFWeapon();
-	ITFChargeUpWeapon *pChargeupWeapon = dynamic_cast< ITFChargeUpWeapon *>( pWpn );
+	auto *pChargeupWeapon = dynamic_cast< ITFChargeUpWeapon *>( pWpn );
 
 	if ( !pWpn || !pChargeupWeapon )
 		return;

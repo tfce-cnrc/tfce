@@ -55,7 +55,7 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_slap );
 #ifdef CLIENT_DLL
 void RecvProxy_UpdateSlapKills( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CTFSlap *pSlap = ( CTFSlap* )pStruct;
+	auto *pSlap = ( CTFSlap* )pStruct;
 	pSlap->SetNumKills( pData->m_Value.m_Int );
 //	pSlap->UpdateFireEffect();
 }

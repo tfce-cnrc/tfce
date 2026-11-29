@@ -2730,7 +2730,7 @@ void CLogicBranchList::Activate( void )
 		{
 			if ( FClassnameIs( pEntity, "logic_branch" ) )
 			{
-				CLogicBranch *pBranch = (CLogicBranch *)pEntity;
+				auto *pBranch = (CLogicBranch *)pEntity;
 				pBranch->AddLogicBranchListener( this );
 				m_LogicBranchList.AddToTail( pBranch );
 			}
@@ -2793,7 +2793,7 @@ void CLogicBranchList::DoTest( CBaseEntity *pActivator )
 	
 	for ( int i = 0; i < m_LogicBranchList.Count(); i++ )
 	{
-		CLogicBranch *pBranch = (CLogicBranch *)m_LogicBranchList.Element( i ).Get();
+		auto *pBranch = (CLogicBranch *)m_LogicBranchList.Element( i ).Get();
 		if ( pBranch && pBranch->GetLogicBranchState() )
 		{
 			bOneTrue = true;
@@ -2844,7 +2844,7 @@ int CLogicBranchList::DrawDebugTextOverlays( void )
 
 		for ( int i = 0; i < m_LogicBranchList.Count(); i++ )
 		{
-			CLogicBranch *pBranch = (CLogicBranch *)m_LogicBranchList.Element( i ).Get();
+			auto *pBranch = (CLogicBranch *)m_LogicBranchList.Element( i ).Get();
 			if ( pBranch )
 			{
 				Q_snprintf( tempstr, sizeof(tempstr), "Branch (%s): %s", STRING(pBranch->GetEntityName()), (pBranch->GetLogicBranchState()) ? "TRUE" : "FALSE" );

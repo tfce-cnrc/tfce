@@ -61,7 +61,7 @@ void CLayeredMapToolTip::ShowTooltip( vgui::Panel *currentPanel )
 	
 	if ( currentPanel != m_hCurrentPanel.Get() ) 
 	{
-		CTFLayeredMapItemPanel *pMapItemPanel = dynamic_cast<CTFLayeredMapItemPanel*>( currentPanel );
+		auto *pMapItemPanel = dynamic_cast<CTFLayeredMapItemPanel*>( currentPanel );
 		m_hCurrentPanel.Set( pMapItemPanel );
 		m_pControlledPanel->SetVisible( false );
 		if ( pMapItemPanel )
@@ -315,7 +315,7 @@ void CTFLayeredMapPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 		int iItemCount = m_pLayeredMapKv->GetInt( "item_count", 0 );
 		for ( int i = 0; i < iItemCount; ++i )
 		{
-			CTFLayeredMapItemPanel *pItem = dynamic_cast<CTFLayeredMapItemPanel*>( FindChildByName( VarArgs( "MapItem%d", i ) ) );
+			auto *pItem = dynamic_cast<CTFLayeredMapItemPanel*>( FindChildByName( VarArgs( "MapItem%d", i ) ) );
 			if ( pItem )
 			{
 				pItem->SetTooltip( m_pToolTip, "" );

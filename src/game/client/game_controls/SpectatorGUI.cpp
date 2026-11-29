@@ -139,7 +139,7 @@ CSpectatorMenu::CSpectatorMenu( IViewPort *pViewPort ) : Frame( nullptr, PANEL_S
 	m_pConfigSettings->SetOpenDirection( Menu::UP );
 
 	// create view config menu
-	CommandMenu * menu = new CommandMenu(m_pConfigSettings, "spectatormenu", gViewPortInterface);
+	auto * menu = new CommandMenu(m_pConfigSettings, "spectatormenu", gViewPortInterface);
 	menu->LoadFromFile( "Resource/spectatormenu.res" );
 	m_pConfigSettings->SetMenu( menu );	// attach menu to combo box
 
@@ -187,9 +187,9 @@ void CSpectatorMenu::PerformLayout()
 //-----------------------------------------------------------------------------
 void CSpectatorMenu::OnTextChanged(KeyValues *data)
 {
-	Panel *panel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
+	auto *panel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
 
-	vgui::ComboBox *box = dynamic_cast<vgui::ComboBox *>( panel );
+	auto *box = dynamic_cast<vgui::ComboBox *>( panel );
 
 	if( box == m_pConfigSettings) // don't change the text in the config setting combo
 	{
@@ -363,7 +363,7 @@ void CSpectatorMenu::Update( void )
 
 		Q_snprintf( szPlayerIndex, sizeof( szPlayerIndex ), "%d", iPlayerIndex );
 
-		KeyValues *kv = new KeyValues( "UserData", "player", gr->GetPlayerName( iPlayerIndex ), "index", szPlayerIndex );
+		auto *kv = new KeyValues( "UserData", "player", gr->GetPlayerName( iPlayerIndex ), "index", szPlayerIndex );
 		m_pPlayerList->AddItem( playerText, kv );
 		kv->deleteThis();
 	}
@@ -541,7 +541,7 @@ void CSpectatorGUI::SetLogoImage(const char *image)
 //-----------------------------------------------------------------------------
 void CSpectatorGUI::SetLabelText(const char *textEntryName, const char *text)
 {
-	Label *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
+	auto *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
 	if (entry)
 	{
 		entry->SetText(text);
@@ -553,7 +553,7 @@ void CSpectatorGUI::SetLabelText(const char *textEntryName, const char *text)
 //-----------------------------------------------------------------------------
 void CSpectatorGUI::SetLabelText(const char *textEntryName, wchar_t *text)
 {
-	Label *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
+	auto *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
 	if (entry)
 	{
 		entry->SetText(text);
@@ -565,7 +565,7 @@ void CSpectatorGUI::SetLabelText(const char *textEntryName, wchar_t *text)
 //-----------------------------------------------------------------------------
 void CSpectatorGUI::MoveLabelToFront(const char *textEntryName)
 {
-	Label *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
+	auto *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
 	if (entry)
 	{
 		entry->MoveToFront();

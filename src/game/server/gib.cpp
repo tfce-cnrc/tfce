@@ -141,7 +141,7 @@ void CGib::SpawnHeadGib( CBaseEntity *pVictim )
 		if ( random->RandomInt ( 0, 100 ) <= 5 && pentPlayer )
 		{
 			// 5% chance head will be thrown at player's face.
-			CBasePlayer *player = (CBasePlayer *)CBaseEntity::Instance( pentPlayer );
+			auto *player = (CBasePlayer *)CBaseEntity::Instance( pentPlayer );
 			if ( player )
 			{
 				vecNewVelocity = ( player->EyePosition() ) - pGib->GetAbsOrigin();
@@ -355,7 +355,7 @@ void CGib::WaitTillLand ( void )
 
 		if ( GetSprite() )
 		{
-			CSprite *pSprite = dynamic_cast<CSprite*>( GetSprite() );
+			auto *pSprite = dynamic_cast<CSprite*>( GetSprite() );
 
 			if ( pSprite )
 			{
@@ -369,7 +369,7 @@ void CGib::WaitTillLand ( void )
 
 		if ( GetFlame() )
 		{
-			CEntityFlame *pFlame = dynamic_cast< CEntityFlame*>( GetFlame() );
+			auto *pFlame = dynamic_cast< CEntityFlame*>( GetFlame() );
 
 			if ( pFlame )
 			{
@@ -415,7 +415,7 @@ void CGib::DieThink ( void )
 {
 	if ( GetSprite() )
 	{
-		CSprite *pSprite = dynamic_cast<CSprite*>( GetSprite() );
+		auto *pSprite = dynamic_cast<CSprite*>( GetSprite() );
 
 		if ( pSprite )
 		{
@@ -425,7 +425,7 @@ void CGib::DieThink ( void )
 
 	if ( GetFlame() )
 	{
-		CEntityFlame *pFlame = dynamic_cast< CEntityFlame*>( GetFlame() );
+		auto *pFlame = dynamic_cast< CEntityFlame*>( GetFlame() );
 
 		if ( pFlame )
 		{

@@ -355,13 +355,13 @@ void TFOptions_ResetCvarControls( Panel *pRoot )
 {
 	ForEachCvarControl( pRoot, []( Panel *pPanel )
 	{
-		if ( CTFCvarCheckButton *pBox = dynamic_cast< CTFCvarCheckButton * >( pPanel ) )
+		if ( auto *pBox = dynamic_cast< CTFCvarCheckButton * >( pPanel ) )
 			pBox->Reset();
-		else if ( CTFCvarComboBox *pCombo = dynamic_cast< CTFCvarComboBox * >( pPanel ) )
+		else if ( auto *pCombo = dynamic_cast< CTFCvarComboBox * >( pPanel ) )
 			pCombo->Reset();
-		else if ( CTFCvarTextEntry *pEntry = dynamic_cast< CTFCvarTextEntry * >( pPanel ) )
+		else if ( auto *pEntry = dynamic_cast< CTFCvarTextEntry * >( pPanel ) )
 			pEntry->Reset();
-		else if ( CCvarSlider *pSlider = dynamic_cast< CCvarSlider * >( pPanel ) )
+		else if ( auto *pSlider = dynamic_cast< CCvarSlider * >( pPanel ) )
 			pSlider->Reset();
 	} );
 }
@@ -370,13 +370,13 @@ void TFOptions_ApplyCvarControls( Panel *pRoot )
 {
 	ForEachCvarControl( pRoot, []( Panel *pPanel )
 	{
-		if ( CTFCvarCheckButton *pBox = dynamic_cast< CTFCvarCheckButton * >( pPanel ) )
+		if ( auto *pBox = dynamic_cast< CTFCvarCheckButton * >( pPanel ) )
 			pBox->ApplyChanges();
-		else if ( CTFCvarComboBox *pCombo = dynamic_cast< CTFCvarComboBox * >( pPanel ) )
+		else if ( auto *pCombo = dynamic_cast< CTFCvarComboBox * >( pPanel ) )
 			pCombo->ApplyChanges();
-		else if ( CTFCvarTextEntry *pEntry = dynamic_cast< CTFCvarTextEntry * >( pPanel ) )
+		else if ( auto *pEntry = dynamic_cast< CTFCvarTextEntry * >( pPanel ) )
 			pEntry->ApplyChanges();
-		else if ( CCvarSlider *pSlider = dynamic_cast< CCvarSlider * >( pPanel ) )
+		else if ( auto *pSlider = dynamic_cast< CCvarSlider * >( pPanel ) )
 			pSlider->ApplyChanges();
 	} );
 }
@@ -426,11 +426,11 @@ void CTFOptionsTab::OnResetData()
 	m_vecSavedSliderCvars.Purge();
 	ForEachCvarControl( this, [this]( Panel *pPanel )
 	{
-		CCvarSlider *pSlider = dynamic_cast< CCvarSlider * >( pPanel );
+		auto *pSlider = dynamic_cast< CCvarSlider * >( pPanel );
 		if ( !pSlider )
 			return;
 
-		KeyValues *pSettings = new KeyValues( "settings" );
+		auto *pSettings = new KeyValues( "settings" );
 		pSlider->GetSettings( pSettings );
 		const char *pszCvar = pSettings->GetString( "cvar_name" );
 
@@ -462,7 +462,7 @@ void CTFOptionsTab::UpdateSliderValueLabels()
 {
 	for ( int i = 0; i < GetChildCount(); i++ )
 	{
-		CCvarSlider *pSlider = dynamic_cast< CCvarSlider * >( GetChild( i ) );
+		auto *pSlider = dynamic_cast< CCvarSlider * >( GetChild( i ) );
 		if ( !pSlider )
 			continue;
 

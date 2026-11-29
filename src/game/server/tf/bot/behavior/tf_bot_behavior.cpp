@@ -274,7 +274,7 @@ EventDesiredResult<CTFBot> CTFBotMainAction::OnKilled( CTFBot *me, const CTakeDa
 //---------------------------------------------------------------------------------------------
 EventDesiredResult< CTFBot > CTFBotMainAction::OnInjured( CTFBot *me, const CTakeDamageInfo &info )
 {
-	CBaseObject *obj = dynamic_cast< CBaseObject * >( info.GetInflictor() );
+	auto *obj = dynamic_cast< CBaseObject * >( info.GetInflictor() );
 
 	// if an object hurt me, it must be a sentry
 	CBaseEntity *subject = obj ? obj : info.GetAttacker();
@@ -284,7 +284,7 @@ EventDesiredResult< CTFBot > CTFBotMainAction::OnInjured( CTFBot *me, const CTak
 
 	if ( info.GetInflictor() && info.GetInflictor()->GetTeamNumber() != me->GetTeamNumber() )
 	{
-		CObjectSentrygun *sentrygun = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
+		auto *sentrygun = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
 
 		if ( sentrygun )
 		{
@@ -402,7 +402,7 @@ EventDesiredResult< CTFBot > CTFBotMainAction::OnContact( CTFBot *me, CBaseEntit
 		{
 			if ( other->IsBaseObject() )
 			{
-				CBaseObject *pObject = assert_cast< CBaseObject* >( other );
+				auto *pObject = assert_cast< CBaseObject* >( other );
 				if ( pObject->GetType() != OBJ_SENTRYGUN || pObject->IsMiniBuilding() )
 				{
 					int damage = MAX( other->GetMaxHealth(), other->GetHealth() );
@@ -433,7 +433,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( baseArea );
+		auto *area = static_cast< CTFNavArea * >( baseArea );
 
 		area->SetAttributeTF( TF_NAV_BLOCKED_UNTIL_POINT_CAPTURE );
 
@@ -580,7 +580,7 @@ EventDesiredResult< CTFBot > CTFBotMainAction::OnOtherKilled( CTFBot *me, CBaseC
 	// if we saw a friend killed by a sentry, kill the sentry
 	if ( victim && victim->IsPlayer() && me->IsFriend( victim ) && info.GetInflictor() && me->IsEnemy( info.GetInflictor() ) && me->IsLineOfSightClear( victim->WorldSpaceCenter() ) )
 	{
-		CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
+		auto *sentry = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
 
 		if ( sentry && !me->GetEnemySentry() )
 		{
@@ -598,14 +598,14 @@ EventDesiredResult< CTFBot > CTFBotMainAction::OnOtherKilled( CTFBot *me, CBaseC
  */
 Vector CTFBotMainAction::SelectTargetPoint( const INextBot *meBot, const CBaseCombatCharacter *subject ) const
 {
-	CTFBot *me = (CTFBot *)meBot->GetEntity();
+	auto *me = (CTFBot *)meBot->GetEntity();
 
 	if ( subject )
 	{
 		// if our subject is a sentry gun, aim at it's "eye position", which is updated based on the sentry's level
 		if ( subject->IsBaseObject() )
 		{
-			CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( const_cast< CBaseCombatCharacter * >( subject ) );
+			auto *sentry = dynamic_cast< CObjectSentrygun * >( const_cast< CBaseCombatCharacter * >( subject ) );
 			if ( sentry )
 			{
 				// Aim a bit lower than eye height to ensure we hit the body of the sentry
@@ -897,7 +897,7 @@ bool CTFBotMainAction::IsImmediateThreat( const CBaseCombatCharacter *subject, c
 	{
 		// non-player threat - sentry guns
 
-		CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( threat->GetEntity() );
+		auto *sentry = dynamic_cast< CObjectSentrygun * >( threat->GetEntity() );
 		if ( sentry && !sentry->HasSapper() && !sentry->IsPlasmaDisabled() && !sentry->IsPlacing() )
 		{
 			// are we in range? (or will be very soon)
@@ -1344,7 +1344,7 @@ void CTFBotMainAction::FireWeaponAtEnemy( CTFBot *me )
 
 	if ( myWeapon->IsWeapon( TF_WEAPON_FLAMETHROWER ) )
 	{
-		CTFFlameThrower *pFlamethrower = assert_cast< CTFFlameThrower* >( myWeapon );
+		auto *pFlamethrower = assert_cast< CTFFlameThrower* >( myWeapon );
 		// watch for enemy projectiles heading our way
 		if ( pFlamethrower->CanAirBlast() && me->ShouldFireCompressionBlast() )
 		{
@@ -1367,7 +1367,7 @@ void CTFBotMainAction::FireWeaponAtEnemy( CTFBot *me )
 	{
 		if ( myWeapon->IsWeapon( TF_WEAPON_COMPOUND_BOW ) )
 		{
-			CTFCompoundBow *myBow = (CTFCompoundBow *)myWeapon;
+			auto *myBow = (CTFCompoundBow *)myWeapon;
 
 			if ( myBow->GetCurrentCharge() < 0.95f || !me->IsLineOfFireClear( threat->GetEntity() ) )
 			{
@@ -1496,7 +1496,7 @@ public:
  */
 QueryResultType	CTFBotMainAction::ShouldRetreat( const INextBot *bot ) const
 {
-	CTFBot *me = (CTFBot *)bot->GetEntity();
+	auto *me = (CTFBot *)bot->GetEntity();
 
 	// don't retreat if we're in "melee only" mode
 	if ( TheTFBots().IsMeleeOnly() )
@@ -1589,10 +1589,10 @@ void CTFBotMainAction::Dodge( CTFBot *me )
 	{
 		bool isShotClear = true;
 
-		CTFWeaponBase *myGun = (CTFWeaponBase *)me->Weapon_GetSlot( TF_WPN_TYPE_PRIMARY );
+		auto *myGun = (CTFWeaponBase *)me->Weapon_GetSlot( TF_WPN_TYPE_PRIMARY );
 		if ( myGun && myGun->IsWeapon( TF_WEAPON_COMPOUND_BOW ) )
 		{
-			CTFCompoundBow *myBow = (CTFCompoundBow *)myGun;
+			auto *myBow = (CTFCompoundBow *)myGun;
 			if ( myBow->GetCurrentCharge() > 0.0f )
 			{
 				// we're drawing back our bow - hold still

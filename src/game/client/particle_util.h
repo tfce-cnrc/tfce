@@ -224,8 +224,8 @@ inline void RenderParticle_Color255SizeNormalAngle(
 	ubColor[2] = (unsigned char)RoundFloatToInt( color.z );
 	ubColor[3] = (unsigned char)RoundFloatToInt( alpha );
 
-	float ca = (float)cos(angle);
-	float sa = (float)sin(angle);
+	auto ca = (float)cos(angle);
+	auto sa = (float)sin(angle);
 
 	// Add the 4 corner vertices.
 	pBuilder->Position3f( pos.x + (-ca + sa) * size, pos.y + (-sa - ca) * size, pos.z );

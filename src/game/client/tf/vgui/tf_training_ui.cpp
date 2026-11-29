@@ -115,7 +115,7 @@ static void Training_GetProgress( int pClass[TF_CLASS_COUNT] )	// Returns a perc
 
 KeyValues *Training_LoadProgressFile()
 {
-	KeyValues *pTrainingProgressData = new KeyValues( "TrainingProgress" );
+	auto *pTrainingProgressData = new KeyValues( "TrainingProgress" );
 	if ( !pTrainingProgressData )
 	{
 		Warning( "Failed to save training progress!\n" );
@@ -130,7 +130,7 @@ KeyValues *Training_LoadProgressFile()
 		// File didn't exist - create from defaults
 		for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; ++i )
 		{
-			KeyValues *pClassSubKey = new KeyValues( g_aPlayerClassNames_NonLocalized[ i ] );
+			auto *pClassSubKey = new KeyValues( g_aPlayerClassNames_NonLocalized[ i ] );
 			if ( !pClassSubKey )
 				continue;
 
@@ -377,8 +377,8 @@ Panel *FindAncestorByName( Panel *pChild, const char *pName )
 
 CExButton *SetupButtonActionSignalTarget( Panel *pParent, const char *pButtonName, const char *pCommand = nullptr )
 {
-	CExButton *pButton = dynamic_cast< CExButton * >( pParent->FindChildByName( pButtonName ) );
-	EditablePanel *pTrainingDialog = static_cast< EditablePanel * >( FindAncestorByName( pParent, TRAINING_DIALOG_NAME ) );		Assert( pTrainingDialog );
+	auto *pButton = dynamic_cast< CExButton * >( pParent->FindChildByName( pButtonName ) );
+	auto *pTrainingDialog = static_cast< EditablePanel * >( FindAncestorByName( pParent, TRAINING_DIALOG_NAME ) );		Assert( pTrainingDialog );
 
 	if ( pButton && pTrainingDialog )
 	{
@@ -435,7 +435,7 @@ public:
 	{
 		BaseClass::ApplySchemeSettings( pScheme );
 
-		EditablePanel *pTrainingDialog = static_cast< EditablePanel * >( FindAncestorByName( this, TRAINING_DIALOG_NAME ) );		Assert( pTrainingDialog );
+		auto *pTrainingDialog = static_cast< EditablePanel * >( FindAncestorByName( this, TRAINING_DIALOG_NAME ) );		Assert( pTrainingDialog );
 		if ( pTrainingDialog )
 		{
 			const wchar_t *pTitleString = g_pVGuiLocalize->Find( m_strTitleToken.Get() );
@@ -508,7 +508,7 @@ public:
 
 	void Go()
 	{
-		EditablePanel *pTrainingDialog = static_cast< EditablePanel * >( FindAncestorByName( this, TRAINING_DIALOG_NAME ) );		Assert( pTrainingDialog );
+		auto *pTrainingDialog = static_cast< EditablePanel * >( FindAncestorByName( this, TRAINING_DIALOG_NAME ) );		Assert( pTrainingDialog );
 		if ( pTrainingDialog )
 		{
 			const char *pGoCommand = GetGoCommand();
@@ -589,7 +589,7 @@ public:
 		const int nNumPages = GetNumPages();
 
 		// Set visibility on buttons and current page based on the number of pages.
-		CExLabel *pCurPageLabel = dynamic_cast< CExLabel * >( FindChildByName( "CurPageLabel" ) );
+		auto *pCurPageLabel = dynamic_cast< CExLabel * >( FindChildByName( "CurPageLabel" ) );
 		if ( pCurPageLabel )
 		{
 			pCurPageLabel->SetVisible( nNumPages > 1 );
@@ -598,7 +598,7 @@ public:
 		const char *pNavButtonNames[2] = { "PrevButton", "NextButton" };
 		for ( int i = 0; i < 2; ++i )
 		{
-			CExButton *pCurButton = dynamic_cast< CExButton * >( FindChildByName( pNavButtonNames[ i ] ) );
+			auto *pCurButton = dynamic_cast< CExButton * >( FindChildByName( pNavButtonNames[ i ] ) );
 			if ( !pCurButton )
 				continue;
 			pCurButton->SetVisible( nNumPages > 1 );
@@ -704,16 +704,16 @@ public:
 
 		LoadControlSettings( "resource/ui/training/modeselection/modepanel.res" );
 
-		EditablePanel *pContainer = static_cast< EditablePanel * >( FindChildByName( "ModeInfoContainer" ) );
+		auto *pContainer = static_cast< EditablePanel * >( FindChildByName( "ModeInfoContainer" ) );
 		if ( pContainer )
 		{
 			pContainer->SetDialogVariable( "modename", g_pVGuiLocalize->Find( m_strModeNameToken.Get() ) );
 			pContainer->SetDialogVariable( "description", g_pVGuiLocalize->Find( m_strDescriptionToken.Get() ) );
 
-			EditablePanel *pImageFrame = static_cast< EditablePanel * >( pContainer->FindChildByName( "ImageFrame" ) );
+			auto *pImageFrame = static_cast< EditablePanel * >( pContainer->FindChildByName( "ImageFrame" ) );
 			if ( pImageFrame )
 			{
-				ImagePanel *pImage = dynamic_cast< ImagePanel * >( pContainer->FindChildByName( "Image" ) );
+				auto *pImage = dynamic_cast< ImagePanel * >( pContainer->FindChildByName( "Image" ) );
 				if ( pImage )
 				{
 					pImage->SetImage( m_strImageToken );
@@ -839,7 +839,7 @@ public:
 
 			m_pSelectButton->SetBounds( aButtonBounds[0], aButtonBounds[1], aButtonBounds[2], aButtonBounds[3] );
 
-			CExLabel *pProgressLabel = dynamic_cast< CExLabel * >( FindChildByName( "ProgressLabel" ) );
+			auto *pProgressLabel = dynamic_cast< CExLabel * >( FindChildByName( "ProgressLabel" ) );
 			if ( pProgressLabel )
 			{
 				int aPos[2];
@@ -1059,7 +1059,7 @@ public:
 
 		LoadControlSettings( "resource/ui/training/basictraining/classdetails.res" );
 
-		EditablePanel *pOverlayPanel = dynamic_cast< EditablePanel * >( FindChildByName( "OverlayPanel" ) );
+		auto *pOverlayPanel = dynamic_cast< EditablePanel * >( FindChildByName( "OverlayPanel" ) );
 		if ( pOverlayPanel && m_iClass >= TF_FIRST_NORMAL_CLASS && m_iClass < TF_LAST_NORMAL_CLASS )
 		{
 			pOverlayPanel->SetDialogVariable( "classname", g_pVGuiLocalize->Find( g_aPlayerClassNames[ m_iClass ] ) );
@@ -1070,7 +1070,7 @@ public:
 			for ( int i = 0; i < 3; ++i )
 			{
 				CFmtStr fmtWeaponImageName( "WeaponImage%i", i );
-				ImagePanel *pCurImage = dynamic_cast< ImagePanel * >( pOverlayPanel->FindChildByName( fmtWeaponImageName.Access() ) );
+				auto *pCurImage = dynamic_cast< ImagePanel * >( pOverlayPanel->FindChildByName( fmtWeaponImageName.Access() ) );
 
 				if ( pCurImage )
 				{
@@ -1081,14 +1081,14 @@ public:
 			}
 		}
 
-		ImagePanel *pClassImage = dynamic_cast< ImagePanel * >( FindChildByName( "ClassImage" ) );
+		auto *pClassImage = dynamic_cast< ImagePanel * >( FindChildByName( "ClassImage" ) );
 		if ( pClassImage )
 		{
 			CFmtStr fmtImageName( "training/class_%s_on", m_szClassName );
 			pClassImage->SetImage( fmtImageName.Access() );
 		}
 
-		ImagePanel *pClassIconImage = dynamic_cast< ImagePanel * >( FindChildByName( "ClassIconImage" ) );
+		auto *pClassIconImage = dynamic_cast< ImagePanel * >( FindChildByName( "ClassIconImage" ) );
 		if ( pClassIconImage )
 		{
 			CFmtStr fmtImageName( "training/class_icon_%s", m_szClassName );
@@ -1378,7 +1378,7 @@ public:
 		SetupButtonActionSignalTarget( this, "SelectCurrentMapButton" );
 
 		// update recommended number of players
-		CExLabel *pSuggestedPlayerCountLabel = dynamic_cast< CExLabel * >( FindChildByName( "SuggestedPlayerCountLabel" ) );
+		auto *pSuggestedPlayerCountLabel = dynamic_cast< CExLabel * >( FindChildByName( "SuggestedPlayerCountLabel" ) );
 		if ( pSuggestedPlayerCountLabel )
 		{
 			wchar_t wszLocalized[256];
@@ -1399,7 +1399,7 @@ public:
 			}
 		}
 
-		TextEntry *pNumPlayersTextEntry = dynamic_cast< TextEntry * >( FindChildByName( "NumPlayersTextEntry" ) );
+		auto *pNumPlayersTextEntry = dynamic_cast< TextEntry * >( FindChildByName( "NumPlayersTextEntry" ) );
 		if ( pNumPlayersTextEntry )
 		{
 			pNumPlayersTextEntry->SetBorder( pScheme->GetBorder( "ComboBoxBorder" ) );
@@ -1526,7 +1526,7 @@ public:
 private:
 	KeyValues *GetTitleFormatData() const override
 	{
-		KeyValues *pResult = new KeyValues( "data" );
+		auto *pResult = new KeyValues( "data" );
 		if ( pResult )
 		{
 			const char *pGameModeToken = ( m_iGameMode >= 0 && m_iGameMode < NUM_GAME_MODES ) ? gs_pGameModeTokens[ m_iGameMode ] : "";
@@ -1665,7 +1665,7 @@ private:
 		{
 			FOR_EACH_TRUE_SUBKEY( pMapData, pCurMap )
 			{
-				MapInfo_t *pMapInfo = new MapInfo_t;
+				auto *pMapInfo = new MapInfo_t;
 
 				pMapInfo->m_strName = pCurMap->GetName();
 				pMapInfo->m_strDisplayName = pCurMap->GetString( "name" );
@@ -1918,7 +1918,7 @@ public:
 
 	static void ConfirmDialogCallback( bool bConfirmed, void *pContext )
 	{
-		CTrainingDialog *pDialog = ( CTrainingDialog * )pContext;
+		auto *pDialog = ( CTrainingDialog * )pContext;
 		if ( pDialog )
 		{
 			pDialog->m_bContinue = bConfirmed;

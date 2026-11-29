@@ -193,7 +193,7 @@ void CDecalEmitterSystem::LevelInitPreEntity()
 //-----------------------------------------------------------------------------
 void CDecalEmitterSystem::LoadDecalsFromScript( char const *filename )
 {
-	KeyValues *kv = new KeyValues( filename );
+	auto *kv = new KeyValues( filename );
 	Assert( kv );
 	if ( kv )
 	{

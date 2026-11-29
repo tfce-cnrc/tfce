@@ -91,7 +91,7 @@ bool CAI_MoveProbe::ShouldBrushBeIgnored( CBaseEntity *pEntity )
 {
 	if ( pEntity->m_iClassname == g_iszFuncBrushClassname )
 	{
-		CFuncBrush *pFuncBrush = assert_cast<CFuncBrush *>(pEntity);
+		auto *pFuncBrush = assert_cast<CFuncBrush *>(pEntity);
 
 		// this is true if my class or entity name matches the exclusion name on the func brush
 		bool nameMatches = ( pFuncBrush->m_iszExcludedClass == GetOuter()->m_iClassname );

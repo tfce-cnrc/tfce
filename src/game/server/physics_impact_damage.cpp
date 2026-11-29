@@ -519,7 +519,7 @@ float CalculateObjectStress( IPhysicsObject *pObject, CBaseEntity *pInputOwnerEn
 		if ( force > 0.0f )
 		{
 			IPhysicsObject *pOther = pSnapshot->GetObject(1);
-			CBaseEntity *pOtherEntity = static_cast<CBaseEntity *>(pOther->GetGameData());
+			auto *pOtherEntity = static_cast<CBaseEntity *>(pOther->GetGameData());
 			if ( !pOtherEntity )
 			{
 				// object was just deleted, but we still have a contact point this frame...

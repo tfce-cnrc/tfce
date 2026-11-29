@@ -32,7 +32,7 @@ void Pickup_ForcePlayerToDropThisObject( CBaseEntity *pTarget )
 
 void Pickup_OnPhysGunDrop( CBaseEntity *pDroppedObject, CBasePlayer *pPlayer, PhysGunDrop_t Reason )
 {
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pDroppedObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pDroppedObject);
 	if ( pPickup )
 	{
 		pPickup->OnPhysGunDrop( pPlayer, Reason );
@@ -42,7 +42,7 @@ void Pickup_OnPhysGunDrop( CBaseEntity *pDroppedObject, CBasePlayer *pPlayer, Ph
 
 void Pickup_OnPhysGunPickup( CBaseEntity *pPickedUpObject, CBasePlayer *pPlayer, PhysGunPickup_t reason )
 {
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pPickedUpObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pPickedUpObject);
 	if ( pPickup )
 	{
 		pPickup->OnPhysGunPickup( pPlayer, reason );
@@ -62,7 +62,7 @@ void Pickup_OnPhysGunPickup( CBaseEntity *pPickedUpObject, CBasePlayer *pPlayer,
 
 bool Pickup_OnAttemptPhysGunPickup( CBaseEntity *pPickedUpObject, CBasePlayer *pPlayer, PhysGunPickup_t reason )
 {
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pPickedUpObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pPickedUpObject);
 	if ( pPickup )
 	{
 		return pPickup->OnAttemptPhysGunPickup( pPlayer, reason );
@@ -72,7 +72,7 @@ bool Pickup_OnAttemptPhysGunPickup( CBaseEntity *pPickedUpObject, CBasePlayer *p
 
 CBaseEntity	*Pickup_OnFailedPhysGunPickup( CBaseEntity *pPickedUpObject, Vector vPhysgunPos )
 {
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pPickedUpObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pPickedUpObject);
 	if ( pPickup )
 	{
 		return pPickup->OnFailedPhysGunPickup( vPhysgunPos );
@@ -83,7 +83,7 @@ CBaseEntity	*Pickup_OnFailedPhysGunPickup( CBaseEntity *pPickedUpObject, Vector 
 
 bool Pickup_GetPreferredCarryAngles( CBaseEntity *pObject, CBasePlayer *pPlayer, matrix3x4_t &localToWorld, QAngle &outputAnglesWorldSpace )
 {
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
 	if ( pPickup )
 	{
 		if ( pPickup->HasPreferredCarryAnglesForPlayer( pPlayer ) )
@@ -97,7 +97,7 @@ bool Pickup_GetPreferredCarryAngles( CBaseEntity *pObject, CBasePlayer *pPlayer,
 
 bool Pickup_ForcePhysGunOpen( CBaseEntity *pObject, CBasePlayer *pPlayer )
 {
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
 	if ( pPickup )
 	{
 		return pPickup->ForcePhysgunOpen( pPlayer );
@@ -107,7 +107,7 @@ bool Pickup_ForcePhysGunOpen( CBaseEntity *pObject, CBasePlayer *pPlayer )
 
 AngularImpulse Pickup_PhysGunLaunchAngularImpulse( CBaseEntity *pObject, PhysGunForce_t reason )
 {
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
 	if ( pPickup != nullptr && pPickup->ShouldPuntUseLaunchForces( reason ) )
 	{
 		return pPickup->PhysGunLaunchAngularImpulse();
@@ -139,7 +139,7 @@ Vector Pickup_PhysGunLaunchVelocity( CBaseEntity *pObject, const Vector &vecForw
 	}
 
 	// Call the pickup entity's callback
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
 	if ( pPickup != nullptr && pPickup->ShouldPuntUseLaunchForces( reason ) )
 		return pPickup->PhysGunLaunchVelocity( vecForward, pPhysicsObject->GetMass() );
 
@@ -149,7 +149,7 @@ Vector Pickup_PhysGunLaunchVelocity( CBaseEntity *pObject, const Vector &vecForw
 
 bool Pickup_ShouldPuntUseLaunchForces( CBaseEntity *pObject, PhysGunForce_t reason )
 {
-	IPlayerPickupVPhysics *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
+	auto *pPickup = dynamic_cast<IPlayerPickupVPhysics *>(pObject);
 	if ( pPickup )
 	{
 		return pPickup->ShouldPuntUseLaunchForces( reason );

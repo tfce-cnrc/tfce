@@ -977,7 +977,7 @@ void CKeepUpright::Activate()
 //-----------------------------------------------------------------------------
 CBaseEntity *CreateKeepUpright( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner, float flAngularLimit, bool bActive )
 {
-	CKeepUpright *pKeepUpright = (CKeepUpright*)CBaseEntity::Create( "phys_keepupright", vecOrigin, vecAngles, pOwner );
+	auto *pKeepUpright = (CKeepUpright*)CBaseEntity::Create( "phys_keepupright", vecOrigin, vecAngles, pOwner );
 	if ( pKeepUpright )
 	{
 		pKeepUpright->m_attachedObject = pOwner;

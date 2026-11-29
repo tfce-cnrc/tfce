@@ -181,7 +181,7 @@ ActionResult< CTFBot >	CTFBotSniperLurk::Update( CTFBot *me, float interval )
 	if ( isSightingRifle )
 	{
 		// switch to our sniper rifle
-		CTFWeaponBase *myGun = (CTFWeaponBase *)me->Weapon_GetSlot( TF_WPN_TYPE_PRIMARY );
+		auto *myGun = (CTFWeaponBase *)me->Weapon_GetSlot( TF_WPN_TYPE_PRIMARY );
 		if ( myGun )
 		{
 			me->Weapon_Switch( myGun );
@@ -478,7 +478,7 @@ bool CTFBotSniperLurk::FindNewHome( CTFBot *me )
 //---------------------------------------------------------------------------------------------
 QueryResultType CTFBotSniperLurk::ShouldAttack( const INextBot *bot, const CKnownEntity *them ) const
 {
-	CTFBot *me = (CTFBot *)bot->GetEntity();
+	auto *me = (CTFBot *)bot->GetEntity();
 
 	CTFNavArea *area = me->GetLastKnownArea();
 

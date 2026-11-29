@@ -17,13 +17,13 @@
 
 void SendProxy_Color32ToInt( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	color32 *pIn = (color32*)pData;
+	auto *pIn = (color32*)pData;
 	*((unsigned int*)&pOut->m_Int) = ((unsigned int)pIn->r << 24) | ((unsigned int)pIn->g << 16) | ((unsigned int)pIn->b << 8) | ((unsigned int)pIn->a);
 }
 
 void SendProxy_EHandleToInt( const SendProp *pProp, const void *pStruct, const void *pVarData, DVariant *pOut, int iElement, int objectID)
 {
-	CBaseHandle *pHandle = (CBaseHandle*)pVarData;
+	auto *pHandle = (CBaseHandle*)pVarData;
 
 	if ( pHandle && pHandle->Get() )
 	{
@@ -45,7 +45,7 @@ void SendProxy_IntAddOne( const SendProp *pProp, const void *pStruct, const void
 
 void SendProxy_ShortAddOne( const SendProp *pProp, const void *pStruct, const void *pVarData, DVariant *pOut, int iElement, int objectID)
 {
-	short *pInt = (short *)pVarData;
+	auto *pInt = (short *)pVarData;
 
 	pOut->m_Int = (*pInt) + 1;
 }
@@ -85,7 +85,7 @@ SendProp SendPropIntWithMinusOneFlag( const char *pVarName, int offset, int size
 //-----------------------------------------------------------------------------
 void* SendProxy_OnlyToTeam( const SendProp *pProp, const void *pStruct, const void *pVarData, CSendProxyRecipients *pRecipients, int objectID )
 {
-	CBaseEntity *pEntity = (CBaseEntity*)pStruct;
+	auto *pEntity = (CBaseEntity*)pStruct;
 	if ( pEntity )
 	{
 		CTeam *pTeam = pEntity->GetTeam();
@@ -139,7 +139,7 @@ SendProp SendPropTime(
 //-----------------------------------------------------------------------------
 static void SendProxy_PredictableIdToInt( const SendProp *pProp, const void *pStruct, const void *pVarData, DVariant *pOut, int iElement, int objectID )
 {
-	CPredictableId* pId = ( CPredictableId * )pVarData;
+	auto* pId = ( CPredictableId * )pVarData;
 	if ( pId )
 	{
 		pOut->m_Int = pId->GetRaw();

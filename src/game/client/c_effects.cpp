@@ -1128,7 +1128,7 @@ public:
 	{
 		if ( r_RainHack.GetInt() )
 		{
-			CClient_Precipitation *pPrecipHackEnt = new CClient_Precipitation;
+			auto *pPrecipHackEnt = new CClient_Precipitation;
 			pPrecipHackEnt->InitializeAsClientEntity( nullptr, RENDER_GROUP_TRANSLUCENT_ENTITY );
 			g_pPrecipHackEnt = pPrecipHackEnt;
 		}
@@ -1419,7 +1419,7 @@ void C_Embers::SpawnEmber( void )
 	offset[2] = random->RandomFloat( mins[2], maxs[2] );
 
 	//Spawn the particle
-	SimpleParticle	*sParticle = (SimpleParticle *) m_pEmitter->AddParticle( sizeof( SimpleParticle ), m_hMaterial, offset );
+	auto	*sParticle = (SimpleParticle *) m_pEmitter->AddParticle( sizeof( SimpleParticle ), m_hMaterial, offset );
 
 	if (sParticle == nullptr)
 		return;
@@ -1540,7 +1540,7 @@ public:
 	{
 		float timeDelta = pIterator->GetTimeDelta();
 	
-		SimpleParticle *pParticle = (SimpleParticle*)pIterator->GetFirst();
+		auto *pParticle = (SimpleParticle*)pIterator->GetFirst();
 		while ( pParticle )
 		{
 			//Update velocity
@@ -2153,7 +2153,7 @@ void CSnowFallManager::CreateSnowParticlesRay( float flRadius, const Vector &vec
 
 void CSnowFallManager::CreateSnowFallParticle( const Vector &vecParticleSpawn, int iSnow )
 {	
-	SimpleParticle *pParticle = ( SimpleParticle* )m_pSnowFallEmitter->AddParticle( sizeof( SimpleParticle ), m_aSnow[iSnow].m_hMaterial, vecParticleSpawn );
+	auto *pParticle = ( SimpleParticle* )m_pSnowFallEmitter->AddParticle( sizeof( SimpleParticle ), m_aSnow[iSnow].m_hMaterial, vecParticleSpawn );
 	if ( pParticle == nullptr )
 		return; 
 

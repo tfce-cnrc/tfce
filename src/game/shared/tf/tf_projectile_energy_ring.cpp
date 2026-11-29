@@ -158,7 +158,7 @@ CTFProjectile_EnergyRing *CTFProjectile_EnergyRing::Create( CTFWeaponBaseGun *pL
 #ifdef CLIENT_DLL
 	// This is silly code to support demos when the client created its own effects
 	// for the Pomson and Righteous Bison
-	CTFRaygun* pRaygun = assert_cast< CTFRaygun* >( pLauncher );
+	auto* pRaygun = assert_cast< CTFRaygun* >( pLauncher );
 
 	if ( pRaygun && !pRaygun->UseNewProjectileCode() )
 	{
@@ -445,7 +445,7 @@ void CTFProjectile_EnergyRing::ResolveFlyCollisionCustom( trace_t &trace, Vector
 
 void CTFProjectile_EnergyRing::PlayImpactEffects( const Vector& vecPos, bool bHitFlesh )
 {
-	CTFWeaponBaseGun* pTFGun = dynamic_cast< CTFWeaponBaseGun* >( GetLauncher() );
+	auto* pTFGun = dynamic_cast< CTFWeaponBaseGun* >( GetLauncher() );
 	if ( pTFGun )
 	{
 		DispatchParticleEffect( g_pszEnergyProjectileImpactParticle, vecPos, GetAbsAngles(), pTFGun->GetParticleColor( 1 ), pTFGun->GetParticleColor( 2 ), true, nullptr, 0 );
@@ -471,7 +471,7 @@ void CTFProjectile_EnergyRing::OnDataChanged( DataUpdateType_t updateType )
 	if ( updateType == DATA_UPDATE_CREATED )
 	{
 		CNewParticleEffect* pEffect = ParticleProp()->Create( GetTrailParticleName(), PATTACH_ABSORIGIN_FOLLOW );
-		CTFWeaponBaseGun* pTFGun = dynamic_cast< CTFWeaponBaseGun* >( GetLauncher() );
+		auto* pTFGun = dynamic_cast< CTFWeaponBaseGun* >( GetLauncher() );
 		if ( pEffect && pTFGun )
 		{
 			pEffect->SetControlPoint( CUSTOM_COLOR_CP1, pTFGun->GetParticleColor( 0 ) );
@@ -525,7 +525,7 @@ void CreateClientSideEnergyRing( const char* pszStandardParticle, const char* ps
 		return;
 	}
 
-	C_TFPlayer *pPlayer = dynamic_cast< C_TFPlayer * >( entity->GetOwnerEntity() );
+	auto *pPlayer = dynamic_cast< C_TFPlayer * >( entity->GetOwnerEntity() );
 	if ( pPlayer )
 	{
 		C_LocalTempEntity *pRing = ClientsideProjectileCallback( data, 0.f );

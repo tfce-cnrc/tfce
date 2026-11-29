@@ -20,7 +20,7 @@ Vector IIntention::SelectTargetPoint( const INextBot *me, const CBaseCombatChara
 {
 	for ( INextBotEventResponder *sub = FirstContainedResponder(); sub; sub = NextContainedResponder( sub ) )
 	{
-		const IContextualQuery *query = dynamic_cast< const IContextualQuery * >( sub );
+		const auto *query = dynamic_cast< const IContextualQuery * >( sub );
 		if ( query )
 		{
 			// return the response of the first responder that gives a definitive answer
@@ -62,7 +62,7 @@ const CKnownEntity *IIntention::SelectMoreDangerousThreat( const INextBot *me, c
 
 	for ( INextBotEventResponder *sub = FirstContainedResponder(); sub; sub = NextContainedResponder( sub ) )
 	{
-		const IContextualQuery *query = dynamic_cast< const IContextualQuery * >( sub );
+		const auto *query = dynamic_cast< const IContextualQuery * >( sub );
 		if ( query )
 		{
 			// return the response of the first responder that gives a definitive answer

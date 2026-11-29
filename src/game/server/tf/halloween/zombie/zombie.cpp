@@ -215,7 +215,7 @@ void CZombie::Spawn( void )
 	int nForceKill = IZombieAutoList::AutoList().Count() - tf_max_active_zombie.GetInt();
 	for ( int i=0; i<IZombieAutoList::AutoList().Count() && nForceKill > 0; ++i )
 	{
-		CZombie *pZombie = static_cast< CZombie* >( IZombieAutoList::AutoList()[i] );
+		auto *pZombie = static_cast< CZombie* >( IZombieAutoList::AutoList()[i] );
 		if ( pZombie->GetSkeletonType() != SKELETON_KING )
 		{
 			pZombie->ForceSuicide();
@@ -315,7 +315,7 @@ void CZombie::FireDeathOutput( CBaseEntity *pCulprit )
 //---------------------------------------------------------------------------------------------
 /*static*/ CZombie* CZombie::SpawnAtPos( const Vector& vSpawnPos, float flLifeTime /*= 0.f*/, int nTeam /*= TF_TEAM_HALLOWEEN*/, CBaseEntity *pOwner /*= NULL*/, SkeletonType_t nSkeletonType /*= SKELETON_NORMAL*/ )
 {
-	CZombie *pZombie = (CZombie *)CreateEntityByName( "tf_zombie" );
+	auto *pZombie = (CZombie *)CreateEntityByName( "tf_zombie" );
 	if ( pZombie )
 	{
 		pZombie->ChangeTeam( nTeam );
@@ -463,7 +463,7 @@ public:
 			if ( me->GetSkeletonType() == CZombie::SKELETON_NORMAL )
 			{
 				// normal skeleton spawns 3 mini skeletons
-				CBaseCombatCharacter* pOwner = dynamic_cast< CBaseCombatCharacter* >( me->GetOwnerEntity() );
+				auto* pOwner = dynamic_cast< CBaseCombatCharacter* >( me->GetOwnerEntity() );
 				pOwner = pOwner ? pOwner : me;
 				for ( int i=0; i<3; ++i )
 				{

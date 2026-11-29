@@ -44,7 +44,7 @@ public:
 		CUtlVector<CTFTeamSpawn*> spawns;
 		for ( int i=0; i<ITFTeamSpawnAutoList::AutoList().Count(); ++i )
 		{
-			CTFTeamSpawn *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
+			auto *pTFSpawn = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
 			if ( !pTFSpawn->IsDisabled() && pTFSpawn->GetTeamNumber() == TF_TEAM_BLUE )
 				spawns.AddToTail( pTFSpawn );
 		}
@@ -99,7 +99,7 @@ public:
 		// Put the player at a blue spawn point.
 		if ( !engine->IsDedicatedServer() )
 		{
-			CTFPlayer *pLocalPlayer = dynamic_cast< CTFPlayer* >( UTIL_GetListenServerHost() );
+			auto *pLocalPlayer = dynamic_cast< CTFPlayer* >( UTIL_GetListenServerHost() );
 			if ( pLocalPlayer )
 			{
 				if ( !m_bSetupLocalPlayer )
@@ -175,7 +175,7 @@ public:
 				// Find an engineer..
 				for ( int i = 1; i <= gpGlobals->maxClients; i++ )
 				{
-					CTFPlayer *pPlayer = dynamic_cast< CTFPlayer* >( UTIL_PlayerByIndex( i ) );
+					auto *pPlayer = dynamic_cast< CTFPlayer* >( UTIL_PlayerByIndex( i ) );
 					if ( pPlayer && pPlayer->GetTeamNumber() == iTeam && pPlayer->GetPlayerClass()->GetClassIndex() == TF_CLASS_ENGINEER )
 					{
 						pPlayer->StartBuildingObjectOfType( OBJ_SENTRYGUN );

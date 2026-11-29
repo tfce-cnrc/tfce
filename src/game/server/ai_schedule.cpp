@@ -95,7 +95,7 @@ bool CAI_SchedulesManager::LoadAllSchedules(void)
 CAI_Schedule *CAI_SchedulesManager::CreateSchedule(char *name, int schedule_id)
 {
 	// Allocate schedule
-	CAI_Schedule *pSched = new CAI_Schedule(name,schedule_id,CAI_SchedulesManager::allSchedules);
+	auto *pSched = new CAI_Schedule(name,schedule_id,CAI_SchedulesManager::allSchedules);
 	CAI_SchedulesManager::allSchedules = pSched;
 
 	// Return schedule

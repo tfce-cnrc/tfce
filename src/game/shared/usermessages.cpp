@@ -107,7 +107,7 @@ void CUserMessages::Register( const char *name, int size )
 		Error( "CUserMessages::Register '%s' already registered\n", name );
 	}
 
-	CUserMessage * entry = new CUserMessage;
+	auto * entry = new CUserMessage;
 	entry->size = size;
 	entry->name = name;
 

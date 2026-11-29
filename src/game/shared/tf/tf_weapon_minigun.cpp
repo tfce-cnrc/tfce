@@ -605,7 +605,7 @@ void CTFMinigun::AttackEnemyProjectiles( void )
 			if ( !pObjects[i]->IsDeflectable() )
 				continue;
 
-			CBaseProjectile *pProjectile = dynamic_cast< CBaseProjectile* >( pObjects[i] );
+			auto *pProjectile = dynamic_cast< CBaseProjectile* >( pObjects[i] );
 			if ( pProjectile && pProjectile->IsDestroyable() )
 			{
 				pProjectile->IncrementDestroyableHitCount();

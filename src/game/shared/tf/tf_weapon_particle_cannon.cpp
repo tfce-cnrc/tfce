@@ -295,7 +295,7 @@ void CTFParticleCannon::FireChargedShot()
 void CTFParticleCannon::ModifyProjectile( CBaseEntity* pProj )
 {
 #ifdef GAME_DLL
-	CTFProjectile_EnergyBall* pEnergyBall = dynamic_cast<CTFProjectile_EnergyBall*>( pProj );
+	auto* pEnergyBall = dynamic_cast<CTFProjectile_EnergyBall*>( pProj );
 	if ( pEnergyBall == nullptr )
 		return;
 

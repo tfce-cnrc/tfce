@@ -307,7 +307,7 @@ void CHudTeamGoalTournament::SetupStopWatchLabel( void )
 
 	int iActiveTimer = ObjectiveResource()->GetStopWatchTimer();
 
-	CTeamRoundTimer *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iActiveTimer ) );
+	auto *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iActiveTimer ) );
 
 	if ( !pTimer )
 		return;
@@ -548,7 +548,7 @@ bool CHudTeamGoalTournament::ShouldDraw( void )
 	if ( ObjectiveResource() )
 	{
 		int iActiveTimer = ObjectiveResource()->GetStopWatchTimer();
-		CTeamRoundTimer *pTimer = dynamic_cast<CTeamRoundTimer*>( ClientEntityList().GetEnt( iActiveTimer ) );
+		auto *pTimer = dynamic_cast<CTeamRoundTimer*>( ClientEntityList().GetEnt( iActiveTimer ) );
 		if ( pTimer && pTimer->IsWatchingTimeStamps() )
 		{
 			m_flShowAt = -1.f;

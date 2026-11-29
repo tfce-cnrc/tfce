@@ -1193,7 +1193,7 @@ void CHudControlPointIcons::UpdateProgressBarFor( int iIndex )
 		return;
 
 	// This can happen at level load
-	CTFHudObjectiveStatus *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
+	auto *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
 	if ( pStatus && pStatus->GetControlPointProgressBar() )
 	{
 		CControlPointProgressBar *pProgressBar = pStatus->GetControlPointProgressBar();
@@ -1222,7 +1222,7 @@ void CHudControlPointIcons::InitIcons( void )
 {
 	ShutdownIcons();
 
-	CTFHudObjectiveStatus *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
+	auto *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
 	if ( pStatus )
 	{
 		CControlPointProgressBar *pProgressBar = pStatus->GetControlPointProgressBar();
@@ -1240,7 +1240,7 @@ void CHudControlPointIcons::InitIcons( void )
 	{
 		if ( ObjectiveResource()->IsInMiniRound(i) && ObjectiveResource()->IsCPVisible(i) )
 		{
-			CControlPointIcon *pIcon = new CControlPointIcon( this, VarArgs( "ControlPointIcon%d", i ), i );
+			auto *pIcon = new CControlPointIcon( this, VarArgs( "ControlPointIcon%d", i ), i );
 			m_Icons.AddToTail( vgui::SETUP_PANEL(pIcon) );
 		}
 	}
@@ -1260,7 +1260,7 @@ void CHudControlPointIcons::ShutdownIcons( void )
 	m_Icons.RemoveAll();
 
 	// if we remove all the icons, we need to make sure the progress bar isn't holding onto one
-	CTFHudObjectiveStatus *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
+	auto *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
 	if ( pStatus )
 	{
 		CControlPointProgressBar *pProgressBar = pStatus->GetControlPointProgressBar();
@@ -1801,7 +1801,7 @@ void CControlPointCountdown::ApplySchemeSettings( IScheme *pScheme )
 //-----------------------------------------------------------------------------
 void CControlPointCountdown::PerformLayout()
 {
-	CExLabel *pLabel = dynamic_cast<CExLabel *>( FindChildByName( "CapCountdownLabel" ) );
+	auto *pLabel = dynamic_cast<CExLabel *>( FindChildByName( "CapCountdownLabel" ) );
 	if ( pLabel )
 	{
 		pLabel->SetBounds( 0, 0, GetWide(), GetTall() );

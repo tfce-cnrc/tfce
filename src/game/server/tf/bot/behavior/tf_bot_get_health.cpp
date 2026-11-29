@@ -31,9 +31,9 @@ public:
 		if ( !constCandidate )
 			return false;
 
-		CBaseEntity *candidate = const_cast< CBaseEntity * >( constCandidate );
+		auto *candidate = const_cast< CBaseEntity * >( constCandidate );
 
-		CTFNavArea *area = (CTFNavArea *)TheNavMesh->GetNearestNavArea( candidate->WorldSpaceCenter() );
+		auto *area = (CTFNavArea *)TheNavMesh->GetNearestNavArea( candidate->WorldSpaceCenter() );
 		if ( !area )
 			return false;
 
@@ -77,7 +77,7 @@ public:
 			// friendly engineer's dispenser
 			if ( candidate->ClassMatches( "obj_dispenser*" ) )
 			{
-				CBaseObject	*dispenser = (CBaseObject *)candidate;
+				auto	*dispenser = (CBaseObject *)candidate;
 				if ( !dispenser->IsBuilding() && !dispenser->IsPlacing() && !dispenser->IsDisabled() )
 				{
 					return true;

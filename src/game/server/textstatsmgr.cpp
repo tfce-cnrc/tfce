@@ -129,7 +129,7 @@ CTextStat* CTextStat::GetTextStatsList()
 
 void CTextStat::RemoveFn( void *pUserData )
 {
-	CTextStat *pReg = (CTextStat*)pUserData;
+	auto *pReg = (CTextStat*)pUserData;
 	pReg->Term();
 }
 
@@ -148,7 +148,7 @@ CTextStatInt::CTextStatInt( const char *pName, int initialValue, CTextStatsMgr *
 
 void CTextStatInt::PrintFn( IFileSystem *pFileSys, FileHandle_t hFile, void *pUserData )
 {
-	CTextStatInt *pStat = (CTextStatInt*)pUserData;
+	auto *pStat = (CTextStatInt*)pUserData;
 	pFileSys->FPrintf( hFile, "%s %d\n", pStat->m_pName, pStat->m_Value );
 }
 

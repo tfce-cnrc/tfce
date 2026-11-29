@@ -396,7 +396,7 @@ void CTFWeaponBuilder::PrimaryAttack( void )
 					// if we just placed a sapper on a teleporter...try to sap the match, too?
 					if ( pBuiltOnObject )
 					{
-						CObjectTeleporter *pTeleporter = dynamic_cast<CObjectTeleporter*>( pBuiltOnObject );
+						auto *pTeleporter = dynamic_cast<CObjectTeleporter*>( pBuiltOnObject );
 						if ( pTeleporter && pTeleporter->GetMatchingTeleporter() && !pTeleporter->GetMatchingTeleporter()->HasSapper() )
 						{
 							// Start placing another

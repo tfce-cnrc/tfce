@@ -203,7 +203,7 @@ private:
 
 inline HSCRIPT ToHScript( CNavArea *pArea )
 {
-	CTFNavArea* pTerrorArea = ( CTFNavArea* )pArea;
+	auto* pTerrorArea = ( CTFNavArea* )pArea;
 	return ( pTerrorArea ) ? pTerrorArea->GetScriptInstance() : nullptr;
 }
 

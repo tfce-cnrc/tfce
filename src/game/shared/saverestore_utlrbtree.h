@@ -57,7 +57,7 @@ public:
 #endif
 		};
 		
-		UTLRBTREE *pUtlRBTree = (UTLRBTREE *)fieldInfo.pField;
+		auto *pUtlRBTree = (UTLRBTREE *)fieldInfo.pField;
 
 		pSave->StartBlock();
 		
@@ -107,7 +107,7 @@ public:
 #endif
 		};
 		
-		UTLRBTREE *pUtlRBTree = (UTLRBTREE *)fieldInfo.pField;
+		auto *pUtlRBTree = (UTLRBTREE *)fieldInfo.pField;
 
 		pRestore->StartBlock();
 
@@ -125,13 +125,13 @@ public:
 	
 	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		UTLRBTREE *pUtlRBTree = (UTLRBTREE *)fieldInfo.pField;
+		auto *pUtlRBTree = (UTLRBTREE *)fieldInfo.pField;
 		pUtlRBTree->RemoveAll();
 	}
 
 	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		UTLRBTREE *pUtlRBTree = (UTLRBTREE *)fieldInfo.pField;
+		auto *pUtlRBTree = (UTLRBTREE *)fieldInfo.pField;
 		return ( pUtlRBTree->Count() == 0 );
 	}
 	

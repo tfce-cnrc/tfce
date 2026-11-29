@@ -742,7 +742,7 @@ CTFMinigameLogic::~CTFMinigameLogic()
 void CTFMinigameLogic::TeleportToMinigame( int nMiniGameIndex )
 {
 	Assert( m_hActiveMinigame == NULL );
-	CTFMiniGame *pMinigame = static_cast< CTFMiniGame* >( IMinigameAutoList::AutoList()[ nMiniGameIndex ] );
+	auto *pMinigame = static_cast< CTFMiniGame* >( IMinigameAutoList::AutoList()[ nMiniGameIndex ] );
 
 	if ( pMinigame )
 	{
@@ -790,7 +790,7 @@ void CTFMinigameLogic::InputTeleportToRandomMinigame( inputdata_t &inputdata )
 	CUtlVector< int > m_vecRandomableMiniGames;
 	FOR_EACH_VEC( IMinigameAutoList::AutoList(), i )
 	{
-		CTFMiniGame *pMinigame = static_cast< CTFMiniGame* >( IMinigameAutoList::AutoList()[ i ] );
+		auto *pMinigame = static_cast< CTFMiniGame* >( IMinigameAutoList::AutoList()[ i ] );
 		if ( pMinigame->AllowedInRandom() && nLastChosenIndex != i )
 		{
 			m_vecRandomableMiniGames.AddToTail( i );

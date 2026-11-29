@@ -598,7 +598,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 	{
 		if ( pClient )
 		{
-			CBasePlayer *pPlayer = (CBasePlayer *)CBaseEntity::Instance( pClient );
+			auto *pPlayer = (CBasePlayer *)CBaseEntity::Instance( pClient );
 
 			if ( pPlayer )
 			{
@@ -717,7 +717,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 				return (CBasePlayer*)pKiller;
 
 			// Killing entity might be specifying a scorer player
-			IScorer *pScorerInterface = dynamic_cast<IScorer*>( pKiller );
+			auto *pScorerInterface = dynamic_cast<IScorer*>( pKiller );
 			if ( pScorerInterface )
 			{
 				CBasePlayer *pPlayer = pScorerInterface->GetScorer();
@@ -1448,7 +1448,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 		if ( g_pStringTableServerMapCycleMvM )
 		{
 			ConVarRef tf_mvm_missioncyclefile( "tf_mvm_missioncyclefile" );
-			KeyValues *pKV = new KeyValues( tf_mvm_missioncyclefile.GetString() );
+			auto *pKV = new KeyValues( tf_mvm_missioncyclefile.GetString() );
 			if ( pKV->LoadFromFile( g_pFullFileSystem, tf_mvm_missioncyclefile.GetString(), "MOD" ) )
 			{
 				CUtlVector<CUtlString> mapList;
@@ -1536,7 +1536,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 	//-----------------------------------------------------------------------------
 	void CMultiplayRules::LoadVoiceCommandScript( void )
 	{
-		KeyValues *pKV = new KeyValues( "VoiceCommands" );
+		auto *pKV = new KeyValues( "VoiceCommands" );
 
 		if ( pKV->LoadFromFile( filesystem, "scripts/voicecommands.txt", "GAME" ) )
 		{
@@ -1622,7 +1622,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 			if ( args.ArgC() < 3 )
 				return true;
 
-			CBaseMultiplayerPlayer *pMultiPlayerPlayer = dynamic_cast< CBaseMultiplayerPlayer * >( pPlayer );
+			auto *pMultiPlayerPlayer = dynamic_cast< CBaseMultiplayerPlayer * >( pPlayer );
 
 			if ( pMultiPlayerPlayer && pMultiPlayerPlayer->ShouldRunRateLimitedCommand( pcmd ) )
 			{
@@ -1815,14 +1815,14 @@ ConVarRef suitcharger( "sk_suitcharger" );
 		BaseClass::GetTaggedConVarList( pCvarTagList );
 
 		// sv_gravity
-		KeyValues *pGravity = new KeyValues( "sv_gravity" );
+		auto *pGravity = new KeyValues( "sv_gravity" );
 		pGravity->SetString( "convar", "sv_gravity" );
 		pGravity->SetString( "tag", "gravity" );
 
 		pCvarTagList->AddSubKey( pGravity );
 
 		// sv_alltalk
-		KeyValues *pAllTalk = new KeyValues( "sv_alltalk" );
+		auto *pAllTalk = new KeyValues( "sv_alltalk" );
 		pAllTalk->SetString( "convar", "sv_alltalk" );
 		pAllTalk->SetString( "tag", "alltalk" );
 
@@ -1861,7 +1861,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 		{
 			VoiceCommandMenuItem_t *pItem = &m_VoiceCommandMenus.Element( iMenu ).Element( i );
 
-			KeyValues *pLabelKV = new KeyValues( pItem->m_szMenuLabel );
+			auto *pLabelKV = new KeyValues( pItem->m_szMenuLabel );
 
 			pKV->AddSubKey( pLabelKV );
 		}

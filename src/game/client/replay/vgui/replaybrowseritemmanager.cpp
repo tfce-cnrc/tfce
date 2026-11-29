@@ -79,7 +79,7 @@ public:
 
 	void DeleteItem( Panel *pPage, ReplayItemHandle_t hItem, bool bNotifyUI ) override
 	{
-		CReplayBrowserBasePage *pBasePage = static_cast< CReplayBrowserBasePage * >( pPage );
+		auto *pBasePage = static_cast< CReplayBrowserBasePage * >( pPage );
 
 		// Free the lock so the file is deletable
 		pBasePage->FreeDetailsPanelMovieLock();

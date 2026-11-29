@@ -201,7 +201,7 @@ void CPointCamera::InputSetOnAndTurnOthersOff( inputdata_t &inputdata )
 	CBaseEntity *pEntity = nullptr;
 	while ((pEntity = gEntList.FindEntityByClassname( pEntity, "point_camera" )) != nullptr)
 	{
-		CPointCamera *pCamera = (CPointCamera*)pEntity;
+		auto *pCamera = (CPointCamera*)pEntity;
 		pCamera->InputSetOff( inputdata );
 	}
 

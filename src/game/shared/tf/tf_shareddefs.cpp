@@ -416,7 +416,7 @@ ETFCond GetTFConditionFromName( const char *pszCondName )
 {
 	for( uint i=0; i<TF_COND_LAST; i++ )
 	{ 
-		ETFCond eCond = (ETFCond)i;
+		auto eCond = (ETFCond)i;
 		if ( !V_stricmp( GetTFConditionName( eCond ), pszCondName ) ) 
 			return eCond;
 	} 
@@ -495,7 +495,7 @@ static_assert( ARRAYSIZE( g_aAmmoNames ) == TF_AMMO_COUNT );
 
 const char *GetAmmoName( int iAmmoType )
 {
-	ETFAmmoType eAmmoType = (ETFAmmoType)iAmmoType;
+	auto eAmmoType = (ETFAmmoType)iAmmoType;
 	return g_aAmmoNames[ eAmmoType ];
 }
 
@@ -900,7 +900,7 @@ ETFDmgCustom GetCustomDamageFromName( const char *pszCustomDmgName )
 {
 	for( uint i=0; i<TF_DMG_CUSTOM_END; i++ )
 	{ 
-		ETFDmgCustom eDmgCustom = (ETFDmgCustom)i;
+		auto eDmgCustom = (ETFDmgCustom)i;
 		if ( !V_stricmp( GetCustomDamageName( eDmgCustom ), pszCustomDmgName ) ) 
 			return eDmgCustom;
 	} 
@@ -1367,7 +1367,7 @@ static void SpewFileInfo( IBaseFileSystem *pFileSystem, const char *resourceName
 
 	Msg( "resourceName:%s pathID:%s bFileExists:%d size:%u writeable:%d\n", resourceName, pathID, bFileExists, nSize, bFileWritable );
 
-	unsigned int filesize = ( unsigned int )-1;
+	auto filesize = ( unsigned int )-1;
 	FileHandle_t f = filesystem->Open( resourceName, "rb", pathID );
 	if ( f )
 	{
@@ -1377,7 +1377,7 @@ static void SpewFileInfo( IBaseFileSystem *pFileSystem, const char *resourceName
 
 	Msg( " FileHandle_t:%p size:%u\n", f, filesize );
 
-	IFileSystem *pFS = 	(IFileSystem *)filesystem;
+	auto *pFS = 	(IFileSystem *)filesystem;
 
 	char cwd[ MAX_PATH ];
 	cwd[ 0 ] = 0;
@@ -1406,7 +1406,7 @@ void LoadObjectInfos( IBaseFileSystem *pFileSystem )
 	// Make sure this stuff hasn't already been loaded.
 	Assert( !AreObjectInfosLoaded() );
 
-	KeyValues *pValues = new KeyValues( "Object descriptions" );
+	auto *pValues = new KeyValues( "Object descriptions" );
 	if ( !pValues->LoadFromFile( pFileSystem, pFilename, "GAME" ) )
 	{
 		// Getting "Can't open scripts/objects.txt for object info." errors. Spew file information

@@ -110,7 +110,7 @@ bool CTFGameStats::AddDataForSend( KeyValues *pKV, StatSendType_t sendType )
 		TF_Gamestats_LevelStats_t *pCurrentMap = &dictMapStats[iMap];
 		Assert( pCurrentMap );
 
-		KeyValues *pKVData = new KeyValues( "tf_mapdata" );
+		auto *pKVData = new KeyValues( "tf_mapdata" );
 		pKVData->SetInt( "RoundsPlayed", pCurrentMap->m_Header.m_iRoundsPlayed );
 		pKVData->SetInt( "TotalTime", pCurrentMap->m_Header.m_iTotalTime );
 		pKVData->SetInt( "BlueWins", pCurrentMap->m_Header.m_iBlueWins );
@@ -792,7 +792,7 @@ void CTFGameStats::Event_PlayerInvulnerable( CTFPlayer *pPlayer )
 void CTFGameStats::Event_PlayerCreatedBuilding( CTFPlayer *pPlayer, CBaseObject *pBuilding )
 {
 	// sappers are buildings from the code's point of view but not from the player's, don't count them
-	CObjectSapper *pSapper = dynamic_cast<CObjectSapper *>( pBuilding );
+	auto *pSapper = dynamic_cast<CObjectSapper *>( pBuilding );
 	if ( pSapper )
 		return;
 
@@ -811,7 +811,7 @@ void CTFGameStats::Event_PlayerCreatedBuilding( CTFPlayer *pPlayer, CBaseObject 
 void CTFGameStats::Event_PlayerDestroyedBuilding( CTFPlayer *pPlayer, CBaseObject *pBuilding )
 {
 	// sappers are buildings from the code's point of view but not from the player's, don't count them
-	CObjectSapper *pSapper = dynamic_cast<CObjectSapper *>( pBuilding );
+	auto *pSapper = dynamic_cast<CObjectSapper *>( pBuilding );
 	if ( pSapper )
 		return;
 
@@ -830,7 +830,7 @@ void CTFGameStats::Event_PlayerDestroyedBuilding( CTFPlayer *pPlayer, CBaseObjec
 void CTFGameStats::Event_AssistDestroyBuilding( CTFPlayer *pPlayer, CBaseObject *pBuilding )
 {
 	// sappers are buildings from the code's point of view but not from the player's, don't count them
-	CObjectSapper *pSapper = dynamic_cast<CObjectSapper *>( pBuilding );
+	auto *pSapper = dynamic_cast<CObjectSapper *>( pBuilding );
 	if ( pSapper )
 		return;
 
@@ -1234,7 +1234,7 @@ void CTFGameStats::Event_BossDamage( CBasePlayer *pAttacker, int iDamage )
 //-----------------------------------------------------------------------------
 void CTFGameStats::Event_PlayerSuicide( CBasePlayer *pPlayer )
 {
-	CTFPlayer *pTFPlayer = dynamic_cast<CTFPlayer*>( pPlayer );
+	auto *pTFPlayer = dynamic_cast<CTFPlayer*>( pPlayer );
 	if ( pTFPlayer )
 	{
 		IncrementStat( pTFPlayer, TFSTAT_SUICIDES, 1 );
@@ -1250,7 +1250,7 @@ void CTFGameStats::Event_PlayerKilledOther( CBasePlayer *pAttacker, CBaseEntity 
 	if ( !pVictim->IsPlayer() )
 		return;
 
-	CTFPlayer *pPlayerAttacker = static_cast< CTFPlayer * >( pAttacker );
+	auto *pPlayerAttacker = static_cast< CTFPlayer * >( pAttacker );
 
 	IncrementStat( pPlayerAttacker, TFSTAT_KILLS, 1 );
 
@@ -1284,7 +1284,7 @@ void CTFGameStats::Event_PlayerKilledOther( CBasePlayer *pAttacker, CBaseEntity 
 	if ( (iClass == TF_CLASS_SCOUT) && pPlayerVictim && (pPlayerVictim->GetPlayerClass()->GetClassIndex() == TF_CLASS_MEDIC) )
 	{
 		// Determine if the medic was using their (now holstered) heal gun.
-		CWeaponMedigun *pMedigun = (CWeaponMedigun *) pPlayerVictim->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
+		auto *pMedigun = (CWeaponMedigun *) pPlayerVictim->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
 		if ( pMedigun && pMedigun->m_bWasHealingBeforeDeath )
 		{
 			IncrementStat( pPlayerAttacker, TFSTAT_BONUS_POINTS, 10 );
@@ -1748,7 +1748,7 @@ bool CTFGameStats::GetVoteData( const char *szIssueName, int nNumOptions, CUtlVe
 
 		// What's the next map in the mapcycle? Place that first in the output
 		m_szNextMap[0] = '\0';
-		CMultiplayRules *pRules = dynamic_cast< CMultiplayRules * >( GameRules() );
+		auto *pRules = dynamic_cast< CMultiplayRules * >( GameRules() );
 		if ( pRules )
 		{
 			pRules->GetNextLevelName( m_szNextMap, sizeof( m_szNextMap ) );
@@ -1926,7 +1926,7 @@ CON_COMMAND_F( tf_dumpplayerstats, "Dumps current player stats", FCVAR_DEVELOPME
 void CTFGameStats::SW_GameStats_WriteMap()
 {
 #if !defined(NO_STEAM)
-	KeyValues* pKVData = new KeyValues( "TF2ServerMaps" );
+	auto* pKVData = new KeyValues( "TF2ServerMaps" );
 	pKVData->SetInt( "MapIndex", CBGSDriver.m_iNumLevels );
 	pKVData->SetInt( "StartTime", m_currentMap.m_iMapStartTime );
 	pKVData->SetInt( "EndTime", GetSteamWorksSGameStatsUploader().GetTimeSinceEpoch() );
@@ -2004,7 +2004,7 @@ void CTFGameStats::SW_GameStats_WriteRound( int iWinningTeam, bool bFullRound, i
 	GetSteamWorksSGameStatsUploader().FlushStats();
 
 	// Round info.
-	KeyValues* pKVData = new KeyValues( "TF2ServerRounds" );
+	auto* pKVData = new KeyValues( "TF2ServerRounds" );
 	pKVData->SetInt( "MapIndex", 0 );
 	pKVData->SetInt( "RoundIndex", m_iRoundsPlayed );
 
@@ -2278,7 +2278,7 @@ void CTFGameStats::SW_GameStats_WritePlayer( CTFPlayer *pPlayer, bool bDisconnec
 	PlayerStats_t &stats = CTF_GameStats.m_aPlayerStats[pPlayer->entindex()];
 
 	// Player info.
-	KeyValues* pKVData = new KeyValues( "TF2ServerPlayers" );
+	auto* pKVData = new KeyValues( "TF2ServerPlayers" );
 	pKVData->SetInt( "MapIndex", 0 );
 
 	int iRoundIndex = m_iRoundsPlayed;
@@ -2445,7 +2445,7 @@ void CTFGameStats::SW_GameStats_WriteKill( CTFPlayer* pKiller, CTFPlayer* pVicti
 		return;
 
 	// Kills info.
-	KeyValues* pKVData = new KeyValues( "TF2ServerKills" );
+	auto* pKVData = new KeyValues( "TF2ServerKills" );
 	pKVData->SetInt( "MapIndex", 0 );
 	pKVData->SetInt( "RoundIndex", m_iRoundsPlayed+1 );
 
@@ -2520,7 +2520,7 @@ void CTFGameStats::SW_GameStats_WriteKill( CTFPlayer* pKiller, CTFPlayer* pVicti
 
 	pKVData->SetString( "WeaponID", GetWeaponIDName( event->GetInt( "weaponid" ) ) );
 
-	ETFDmgCustom iCustomKill = (ETFDmgCustom)event->GetInt( "customkill" );
+	auto iCustomKill = (ETFDmgCustom)event->GetInt( "customkill" );
 	if ( iCustomKill > 0 )
 	{
 		pKVData->SetString( "CustomDamageInfo", GetCustomDamageName( iCustomKill ) );
@@ -2733,7 +2733,7 @@ void CTFGameStats::Event_TeamChange( CTFPlayer* pPlayer, int oldTeam, int newTea
 //		return;
 
 #if !defined(NO_STEAM)
-	KeyValues* pKVData = new KeyValues( "TF2ServerTeamChanges" );
+	auto* pKVData = new KeyValues( "TF2ServerTeamChanges" );
 	pKVData->SetInt( "MapIndex", 0 );
 	pKVData->SetInt( "RoundIndex", m_iRoundsPlayed+1 );
 //	pKVData->SetInt( "TimeSubmitted", GetSteamWorksSGameStatsUploader().GetTimeSinceEpoch() );
@@ -2791,7 +2791,7 @@ void CTFGameStats::Event_PlayerLoadoutChanged( CTFPlayer *pPlayer, bool bForceRe
 	// if this is the first time through, class is invalid and we dont want to report anything
 
 	// Table updated, using v2
-	KeyValues* pKVData = new KeyValues( "TF2ServerPlayerLoadoutv2" );
+	auto* pKVData = new KeyValues( "TF2ServerPlayerLoadoutv2" );
 	
 	int iSlotCount = LOADOUT_POSITION_MISC2 + 1;
 	for ( int iSlot = 0; iSlot < iSlotCount; ++iSlot )
@@ -2911,7 +2911,7 @@ void CTFGameStats::SW_ClassChange( CTFPlayer* pPlayer, int oldClass, int newClas
 //		return;
 
 #if !defined(NO_STEAM)
-	KeyValues* pKVData = new KeyValues( "TF2ServerClassChanges" );
+	auto* pKVData = new KeyValues( "TF2ServerClassChanges" );
 //	pKVData->SetInt( "MapIndex", CBGSDriver.m_iNumLevels+1 );
 	pKVData->SetInt( "RoundIndex", m_iRoundsPlayed+1 );
 //	pKVData->SetInt( "TimeSubmitted", GetSteamWorksSGameStatsUploader().GetTimeSinceEpoch() );
@@ -2937,7 +2937,7 @@ void CTFGameStats::SW_GameEvent( CTFPlayer* pPlayer, const char* pszEventID, int
 		return;
 
 #if !defined(NO_STEAM)
-	KeyValues* pKVData = new KeyValues( "TF2ServerGameEvents" );
+	auto* pKVData = new KeyValues( "TF2ServerGameEvents" );
 	pKVData->SetInt( "RoundIndex", m_iRoundsPlayed+1 );
 //	pKVData->SetInt( "TimeSubmitted", GetSteamWorksSGameStatsUploader().GetTimeSinceEpoch() );
 	pKVData->SetInt( "ChangeCount", ++m_iEvents );
@@ -3037,7 +3037,7 @@ void CTFGameStats::SW_WriteHostsRow()
 	bool cheatsWereOn		= TFGameRules() && TFGameRules()->HaveCheatsBeenEnabledDuringLevel();
 	bool isPassword			= GetSteamWorksSGameStatsUploader().IsPassworded();
 
-	KeyValues* pKVData = new KeyValues( "TF2ServerHosts" );
+	auto* pKVData = new KeyValues( "TF2ServerHosts" );
 
 	// Server Browse Info
 	pKVData->SetInt( "ServerIP", GetSteamWorksSGameStatsUploader().GetServerIP() );
@@ -3157,7 +3157,7 @@ void CTFGameStats::Event_PowerUpModeDeath( CTFPlayer *pKiller, CTFPlayer *pVicti
 		return;
 
 
-	KeyValues* pKVData = new KeyValues( "TF2PowerUpModeKillsv2" );
+	auto* pKVData = new KeyValues( "TF2PowerUpModeKillsv2" );
 
 	pKVData->SetInt( "AccountID", (int)killerID.GetAccountID() );
 	pKVData->SetInt( "ID", (int)m_iEvents++ );
@@ -3229,7 +3229,7 @@ void CTFGameStats::Event_PowerUpRuneDuration( CTFPlayer *pPlayer, int iDuration,
 		return;
 
 
-	KeyValues* pKVData = new KeyValues( "TF2PowerUpModeRuneDuration" );
+	auto* pKVData = new KeyValues( "TF2PowerUpModeRuneDuration" );
 
 	pKVData->SetInt( "AccountID", (int)playerID.GetAccountID() );
 	pKVData->SetInt( "ID", (int)m_iEvents++ );

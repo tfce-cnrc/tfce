@@ -50,7 +50,7 @@ bool CTFTips::Init()
 		m_CaptainCanteenMisc.RemoveAll();
 		m_CaptainCanteenHat.RemoveAll();
 
-		KeyValues *kv = new KeyValues( "cpncntn" );
+		auto *kv = new KeyValues( "cpncntn" );
 		KeyValues::AutoDelete autodelete_key( kv );
 
 		if ( kv->LoadFromFile( g_pFullFileSystem, "scripts/cpncntn.txt", "MOD" ) )

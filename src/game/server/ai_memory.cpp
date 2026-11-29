@@ -58,7 +58,7 @@ public:
 
 	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
-		CAI_Enemies::CMemMap *pMemMap = (CAI_Enemies::CMemMap *)fieldInfo.pField;
+		auto *pMemMap = (CAI_Enemies::CMemMap *)fieldInfo.pField;
 		
 		int nMemories = pMemMap->Count();
 		pSave->WriteInt( &nMemories );
@@ -71,14 +71,14 @@ public:
 	
 	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
-		CAI_Enemies::CMemMap *pMemMap = (CAI_Enemies::CMemMap *)fieldInfo.pField;
+		auto *pMemMap = (CAI_Enemies::CMemMap *)fieldInfo.pField;
 		Assert( pMemMap->Count() == 0 );
 		
 		int nMemories = pRestore->ReadInt();
 		
 		while ( nMemories-- )
 		{
-			AI_EnemyInfo_t *pAddMemory = new AI_EnemyInfo_t;
+			auto *pAddMemory = new AI_EnemyInfo_t;
 			
 			pRestore->ReadAll( pAddMemory );
 			
@@ -93,7 +93,7 @@ public:
 	
 	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		CAI_Enemies::CMemMap *pMemMap = (CAI_Enemies::CMemMap *)fieldInfo.pField;
+		auto *pMemMap = (CAI_Enemies::CMemMap *)fieldInfo.pField;
 		
 		for ( CAI_Enemies::CMemMap::IndexType_t i = pMemMap->FirstInorder(); i != pMemMap->InvalidIndex(); i = pMemMap->NextInorder( i ) )
 		{
@@ -105,7 +105,7 @@ public:
 
 	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		CAI_Enemies::CMemMap *pMemMap = (CAI_Enemies::CMemMap *)fieldInfo.pField;
+		auto *pMemMap = (CAI_Enemies::CMemMap *)fieldInfo.pField;
 		return ( pMemMap->Count() == 0 );
 	}
 	
@@ -191,7 +191,7 @@ AI_EnemyInfo_t *CAI_Enemies::GetFirst( AIEnemiesIter_t *pIter )
 
 AI_EnemyInfo_t *CAI_Enemies::GetNext( AIEnemiesIter_t *pIter )
 {
-	CMemMap::IndexType_t i = size_cast< CMemMap::IndexType_t >( (uintp)(*pIter) );
+	auto i = size_cast< CMemMap::IndexType_t >( (uintp)(*pIter) );
 
 	if ( i == m_Map.InvalidIndex() )
 		return nullptr;
@@ -361,7 +361,7 @@ bool CAI_Enemies::UpdateMemory(CAI_Network* pAINet, CBaseEntity *pEnemy, const V
 	}
 
 	// If not on my list of enemies add it
-	AI_EnemyInfo_t *pAddMemory = new AI_EnemyInfo_t;
+	auto *pAddMemory = new AI_EnemyInfo_t;
 	pAddMemory->vLastKnownLocation = vPosition;
 
 	if ( firstHand )

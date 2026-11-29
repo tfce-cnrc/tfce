@@ -210,7 +210,7 @@ void CHandle<T>::Set( const T* pVal )
 	// pointer types.
 	//Assert( reinterpret_cast< const IHandleEntity* >( pVal ) == static_cast< IHandleEntity* >( pVal ) );
 
-	const IHandleEntity* pValInterface = reinterpret_cast<const IHandleEntity*>( pVal );
+	const auto* pValInterface = reinterpret_cast<const IHandleEntity*>( pVal );
 	CBaseHandle::Set( pValInterface );
 }
 

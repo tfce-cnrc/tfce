@@ -237,7 +237,7 @@ void C_EnvScreenEffect::ReceiveMessage( int classID, bf_read &msg )
 		case 0: // FIXME: Declare
 			{		
 				// Create a keyvalue block to set these params
-				KeyValues *pKeys = new KeyValues( "keys" );
+				auto *pKeys = new KeyValues( "keys" );
 				if ( pKeys == nullptr )
 					return;
 
@@ -290,7 +290,7 @@ void C_EnvScreenEffect::ReceiveMessage( int classID, bf_read &msg )
 					return;
 				}
 				// Create a keyvalue block to set these params
-				KeyValues *pKeys = new KeyValues( "keys" );
+				auto *pKeys = new KeyValues( "keys" );
 				if ( pKeys == nullptr )
 					return;
 
@@ -311,7 +311,7 @@ void C_EnvScreenEffect::ReceiveMessage( int classID, bf_read &msg )
 					return;
 				}
 				// Create a keyvalue block to set these params
-				KeyValues *pKeys = new KeyValues( "keys" );
+				auto *pKeys = new KeyValues( "keys" );
 				if ( pKeys == nullptr )
 					return;
 

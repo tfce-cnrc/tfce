@@ -138,7 +138,7 @@ int CTriggerStun::StunAllTouchers( float dt )
 	m_stunEntities.RemoveAll();
 
 	int stunCount = 0;
-	touchlink_t *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
+	auto *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
 	if ( root )
 	{
 		for ( touchlink_t *link = root->nextLink; link != root; link = link->nextLink )
@@ -226,7 +226,7 @@ void CTriggerIgniteArrows::Touch( CBaseEntity *pOther )
 	CTFWeaponBase *pWpn = pPlayer->GetActiveTFWeapon();
 	if ( pWpn && pWpn->GetWeaponID() == TF_WEAPON_COMPOUND_BOW )
 	{
-		CTFCompoundBow *pBow = static_cast<CTFCompoundBow*>( pWpn );
+		auto *pBow = static_cast<CTFCompoundBow*>( pWpn );
 		pBow->SetArrowAlight( true );
 	}
 }
@@ -855,7 +855,7 @@ void CTriggerRemoveTFPlayerCondition::StartTouch( CBaseEntity *pOther )
 		pPlayer->m_Shared.RemoveCond( m_nCondition );
 
 		// Hack for Bank until we re-address this for parachuting MvM bots
-		CTFBot *pTFBot = dynamic_cast< CTFBot* >( pPlayer );
+		auto *pTFBot = dynamic_cast< CTFBot* >( pPlayer );
 		if ( pTFBot )
 		{
 			pTFBot->ClearLastKnownArea();

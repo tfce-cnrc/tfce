@@ -241,7 +241,7 @@ CBaseEntity *CAI_Senses::GetFirstSeenEntity( AISightIter_t *pIter, seentype_t iS
 { 
 	static_assert( sizeof( AISightIter_t ) == sizeof( AISightIterVal_t ) );
 	
-	AISightIterVal_t *pIterVal = (AISightIterVal_t *)pIter;
+	auto *pIterVal = (AISightIterVal_t *)pIter;
 	
 	// If we're searching for a specific type, start in that array
 	pIterVal->SeenArray = (char)iSeenType;
@@ -267,7 +267,7 @@ CBaseEntity *CAI_Senses::GetNextSeenEntity( AISightIter_t *pIter ) const
 { 
 	if ( ((intp)*pIter) != -1 )
 	{
-		AISightIterVal_t *pIterVal = (AISightIterVal_t *)pIter;
+		auto *pIterVal = (AISightIterVal_t *)pIter;
 		
 		for ( int i = pIterVal->array;  i < ARRAYSIZE( m_SeenArrays ); i++ )
 		{

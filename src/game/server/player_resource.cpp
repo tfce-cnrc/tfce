@@ -107,7 +107,7 @@ void CPlayerResource::UpdatePlayerData( void )
 {
 	for ( int i = 1; i <= MAX_PLAYERS; i++ )
 	{
-		CBasePlayer *pPlayer = (CBasePlayer*)UTIL_PlayerByIndex( i );
+		auto *pPlayer = (CBasePlayer*)UTIL_PlayerByIndex( i );
 		
 		if ( pPlayer && pPlayer->IsConnected() )
 		{

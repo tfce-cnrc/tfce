@@ -52,7 +52,7 @@ public:
 		const CEconItemSchema::SortedItemDefinitionMap_t &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
 		FOR_EACH_MAP( mapItems, i )
 		{
-			const CTFItemDefinition *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
+			const auto *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
 
 			// Stock items are paired with their "Upgradeable <name>" counterpart, which is the
 			// version of the weapon that supports war paint, Australium and festivizing.
@@ -83,7 +83,7 @@ public:
 		// class's, like the shotgun and the pistol. Pair them with the one for their item class.
 		FOR_EACH_MAP( mapItems, i )
 		{
-			const CTFItemDefinition *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
+			const auto *pDef = static_cast< const CTFItemDefinition * >( mapItems[i] );
 			if ( !pDef->IsBaseItem() || m_mapUpgradeableVariants.Find( pDef->GetDefinitionIndex() ) != m_mapUpgradeableVariants.InvalidIndex() )
 				continue;
 
@@ -190,14 +190,14 @@ private:
 		{
 			FOR_EACH_TRUE_SUBKEY( pStyleVariants, pBaseKV )
 			{
-				const item_definition_index_t unBaseDef = (item_definition_index_t)V_atoi( pBaseKV->GetName() );
+				const auto unBaseDef = (item_definition_index_t)V_atoi( pBaseKV->GetName() );
 				if ( !GetItemSchema()->GetTFItemDefinition( unBaseDef ) )
 					continue;
 
 				CCopyableUtlVector< item_definition_index_t > vecVariants;
 				FOR_EACH_VALUE( pBaseKV, pVariantKV )
 				{
-					const item_definition_index_t unVariantDef = (item_definition_index_t)V_atoi( pVariantKV->GetName() );
+					const auto unVariantDef = (item_definition_index_t)V_atoi( pVariantKV->GetName() );
 					if ( unVariantDef == unBaseDef || !GetItemSchema()->GetTFItemDefinition( unVariantDef ) || vecVariants.HasElement( unVariantDef ) )
 						continue;
 

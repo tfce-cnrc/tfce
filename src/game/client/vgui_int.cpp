@@ -57,7 +57,7 @@ public:
 	void GetData( Panel *panel, KeyValues *kv, PanelAnimationMapEntry *entry ) override
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
-		CHudTextureHandle *pHandle = ( CHudTextureHandle * )data;
+		auto *pHandle = ( CHudTextureHandle * )data;
 
 		// lookup texture name for id
 		if ( pHandle->Get() )
@@ -74,7 +74,7 @@ public:
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 		
-		CHudTextureHandle *pHandle = ( CHudTextureHandle * )data;
+		auto *pHandle = ( CHudTextureHandle * )data;
 
 		const char *texturename = kv->GetString( entry->name() );
 		if ( texturename && texturename[ 0 ] )
@@ -92,7 +92,7 @@ public:
 	{
 		void *data = ( void * )( (*entry->m_pfnLookup)( panel ) );
 
-		CHudTextureHandle *pHandle = ( CHudTextureHandle * )data;
+		auto *pHandle = ( CHudTextureHandle * )data;
 
 		const char *texturename = entry->defaultvalue();
 		if ( texturename && texturename[ 0 ] )

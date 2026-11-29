@@ -41,7 +41,7 @@ ConVar tf_cart_soul_drop_rate( "tf_cart_soul_drop_rate", "10", FCVAR_DEVELOPMENT
 //-----------------------------------------------------------------------------
 void SendProxy_HealingList( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CObjectDispenser *pDispenser = (CObjectDispenser*)pStruct;
+	auto *pDispenser = (CObjectDispenser*)pStruct;
 
 	// If this assertion fails, then SendProxyArrayLength_HealingArray must have failed.
 	Assert( iElement < pDispenser->m_hHealingTargets.Size() );
@@ -54,7 +54,7 @@ void SendProxy_HealingList( const SendProp *pProp, const void *pStruct, const vo
 
 int SendProxyArrayLength_HealingArray( const void *pStruct, int objectID )
 {
-	CObjectDispenser *pDispenser = (CObjectDispenser*)pStruct;
+	auto *pDispenser = (CObjectDispenser*)pStruct;
 	return pDispenser->m_hHealingTargets.Count();
 }
 

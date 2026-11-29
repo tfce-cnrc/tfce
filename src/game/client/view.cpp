@@ -117,7 +117,7 @@ static ConVar cl_demoviewoverride( "cl_demoviewoverride", "0", 0, "Override view
 
 void SoftwareCursorChangedCB( IConVar *pVar, const char *pOldValue, float fOldValue )
 {
-	ConVar *pConVar = (ConVar *)pVar;
+	auto *pConVar = (ConVar *)pVar;
 	vgui::surface()->SetSoftwareCursor( pConVar->GetBool() || UseVR() );
 }
 static ConVar cl_software_cursor ( "cl_software_cursor", "0", FCVAR_ARCHIVE, "Switches the game to use a larger software cursor instead of the normal OS cursor", SoftwareCursorChangedCB );
@@ -816,7 +816,7 @@ void CViewRender::WriteSaveGameScreenshotOfSize( const char *pFilename, int widt
 
 	// get the data from the backbuffer and save to disk
 	// bitmap bits
-	unsigned char *pImage = ( unsigned char * )malloc( width * height * 3 );
+	auto *pImage = ( unsigned char * )malloc( width * height * 3 );
 
 	// Get Bits from the material system
 	pRenderContext->ReadPixels( 0, 0, width, height, pImage, IMAGE_FORMAT_RGB888 );

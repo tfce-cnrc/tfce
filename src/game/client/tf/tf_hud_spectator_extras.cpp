@@ -62,7 +62,7 @@ void CTFHudSpectatorExtras::Reset( void )
 		if ( IsPlayerIndex( nEntIndex ) && !g_PR->IsConnected( nEntIndex ) )
 			continue;
 
-		CBaseCombatCharacter *pEnt = dynamic_cast< CBaseCombatCharacter* >( cl_entitylist->GetEnt( nEntIndex ) );
+		auto *pEnt = dynamic_cast< CBaseCombatCharacter* >( cl_entitylist->GetEnt( nEntIndex ) );
 		if ( !pEnt )
 			continue;
 
@@ -193,7 +193,7 @@ void CTFHudSpectatorExtras::OnTick()
 			m_vecEntitiesToDraw[nVecIndex].m_bDrawName = true;
 			if ( !bLocalPlayerIsAlive )
 			{
-				CSpectatorTargetID *pSpecTargetID = (CSpectatorTargetID *)GET_HUDELEMENT( CSpectatorTargetID );
+				auto *pSpecTargetID = (CSpectatorTargetID *)GET_HUDELEMENT( CSpectatorTargetID );
 				if ( ( pLocalPlayer->GetObserverTarget() == pPlayer ) || ( pSpecTargetID && pSpecTargetID->GetTargetIndex() == i ) )
 				{
 					m_vecEntitiesToDraw[nVecIndex].m_bDrawName = false;
@@ -261,7 +261,7 @@ void CTFHudSpectatorExtras::OnTick()
 		for ( int nCount = 0; nCount < IBaseObjectAutoList::AutoList().Count(); nCount++ )
 		{
 			bool bDraw = false;
-			C_BaseObject *pObject = static_cast<C_BaseObject*>( IBaseObjectAutoList::AutoList()[nCount] );
+			auto *pObject = static_cast<C_BaseObject*>( IBaseObjectAutoList::AutoList()[nCount] );
 			if ( !pObject->IsDormant() && !pObject->IsMapPlaced() && !pObject->IsEffectActive( EF_NODRAW ) && !pObject->IsPlacing() )
 			{
 				if ( bShowEveryone || ( ( nLocalPlayerTeam >= FIRST_GAME_TEAM ) && ( nLocalPlayerTeam == pObject->GetTeamNumber() ) ) )

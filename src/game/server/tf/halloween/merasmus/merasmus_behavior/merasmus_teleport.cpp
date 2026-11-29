@@ -95,7 +95,7 @@ Vector CMerasmusTeleport::GetTeleportPosition( CMerasmus *me ) const
 		CUtlVector< CTFNavArea * > spawnAreaVector;
 		for( int i=0; i<TheNavAreas.Count(); ++i )
 		{
-			CTFNavArea *area = (CTFNavArea *)TheNavAreas[i];
+			auto *area = (CTFNavArea *)TheNavAreas[i];
 
 			if ( !area->HasFuncNavPrefer() )
 			{

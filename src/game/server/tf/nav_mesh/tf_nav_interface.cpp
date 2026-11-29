@@ -36,7 +36,7 @@ LINK_ENTITY_TO_CLASS( tf_point_nav_interface, CPointNavInterface );
 
 void CPointNavInterface::RecomputeBlockers( inputdata_t &inputdata )
 {
-	CTFNavMesh* pTFNavMesh = dynamic_cast<CTFNavMesh*>( TheNavMesh );
+	auto* pTFNavMesh = dynamic_cast<CTFNavMesh*>( TheNavMesh );
 	Assert( pTFNavMesh );
 	if( pTFNavMesh )
 	{

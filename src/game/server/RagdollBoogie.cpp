@@ -52,11 +52,11 @@ LINK_ENTITY_TO_CLASS( env_ragdoll_boogie, CRagdollBoogie );
 CRagdollBoogie *CRagdollBoogie::Create( CBaseEntity *pTarget, float flMagnitude, 
 	float flStartTime, float flLengthTime, int nSpawnFlags )
 {
-	CRagdollProp *pRagdoll = dynamic_cast< CRagdollProp* >( pTarget );
+	auto *pRagdoll = dynamic_cast< CRagdollProp* >( pTarget );
 	if ( !pRagdoll )
 		return nullptr;
 
-	CRagdollBoogie *pBoogie = (CRagdollBoogie *)CreateEntityByName( "env_ragdoll_boogie" );
+	auto *pBoogie = (CRagdollBoogie *)CreateEntityByName( "env_ragdoll_boogie" );
 	if ( pBoogie == nullptr )
 		return nullptr;
 
@@ -131,7 +131,7 @@ void CRagdollBoogie::IncrementSuppressionCount( CBaseEntity *pTarget )
 	// Look for other boogies on the ragdoll + kill them
 	for ( CBaseEntity *pChild = pTarget->FirstMoveChild(); pChild; pChild = pChild->NextMovePeer() )
 	{
-		CRagdollBoogie *pBoogie = dynamic_cast<CRagdollBoogie*>(pChild);
+		auto *pBoogie = dynamic_cast<CRagdollBoogie*>(pChild);
 		if ( !pBoogie )
 			continue;
 
@@ -146,7 +146,7 @@ void CRagdollBoogie::DecrementSuppressionCount( CBaseEntity *pTarget )
 	for ( CBaseEntity *pChild = pTarget->FirstMoveChild(); pChild; pChild = pNext )
 	{
 		pNext = pChild->NextMovePeer();
-		CRagdollBoogie *pBoogie = dynamic_cast<CRagdollBoogie*>(pChild);
+		auto *pBoogie = dynamic_cast<CRagdollBoogie*>(pChild);
 		if ( !pBoogie )
 			continue;
 
@@ -176,7 +176,7 @@ void CRagdollBoogie::AttachToEntity( CBaseEntity *pTarget )
 	for ( CBaseEntity *pChild = pTarget->FirstMoveChild(); pChild; pChild = pNext )
 	{
 		pNext = pChild->NextMovePeer();
-		CRagdollBoogie *pBoogie = dynamic_cast<CRagdollBoogie*>(pChild);
+		auto *pBoogie = dynamic_cast<CRagdollBoogie*>(pChild);
 		if ( !pBoogie )
 			continue;
 
@@ -213,7 +213,7 @@ void CRagdollBoogie::SetMagnitude( float flMagnitude )
 //-----------------------------------------------------------------------------
 void CRagdollBoogie::BoogieThink( void )
 {
-	CRagdollProp *pRagdoll = dynamic_cast< CRagdollProp* >( GetMoveParent() );
+	auto *pRagdoll = dynamic_cast< CRagdollProp* >( GetMoveParent() );
 	if ( !pRagdoll )
 	{
 		UTIL_Remove( this );

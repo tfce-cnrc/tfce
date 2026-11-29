@@ -715,7 +715,7 @@ public:
 			MessageEnd();
 #else
 			// Direct dispatch
-			CHudCloseCaption *cchud = GET_HUDELEMENT( CHudCloseCaption );
+			auto *cchud = GET_HUDELEMENT( CHudCloseCaption );
 			if ( cchud )
 			{
 				cchud->ProcessCaption( lowercase, duration, fromplayer );
@@ -872,7 +872,7 @@ public:
 
 	void StopSound( int entindex, const char *soundname )
 	{
-		HSOUNDSCRIPTHANDLE handle = (HSOUNDSCRIPTHANDLE)soundemitterbase->GetSoundIndex( soundname );
+		auto handle = (HSOUNDSCRIPTHANDLE)soundemitterbase->GetSoundIndex( soundname );
 		if ( handle == SOUNDEMITTER_INVALID_HANDLE )
 		{
 			return;

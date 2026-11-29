@@ -186,7 +186,7 @@ void CVoiceGameMgr::UpdateMasks()
 		if(!pEnt || !pEnt->IsPlayer())
 			continue;
 
-		CBasePlayer *pPlayer = (CBasePlayer*)pEnt;
+		auto *pPlayer = (CBasePlayer*)pEnt;
 
 		CSingleUserRecipientFilter user( pPlayer );
 

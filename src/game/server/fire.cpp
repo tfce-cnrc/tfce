@@ -246,7 +246,7 @@ IterationRetval_t CFireSphere::EnumElement( IHandleEntity *pHandleEntity )
 		if ( !FClassnameIs( pEntity, "env_fire" ) )
 			return ITERATION_CONTINUE;
 
-		CFire *pFire = static_cast<CFire *>(pEntity);
+		auto *pFire = static_cast<CFire *>(pEntity);
 		if ( pFire )
 		{
 			if ( !m_onlyActiveFires || pFire->IsBurning() )
@@ -407,7 +407,7 @@ bool FireSystem_StartFire( const Vector &position, float fireHeight, float attac
 	}
 
 	//Create a new fire entity
-	CFire *fire = (CFire *) CreateEntityByName( "env_fire" );
+	auto *fire = (CFire *) CreateEntityByName( "env_fire" );
 	
 	if ( fire == nullptr )
 		return false;
@@ -457,7 +457,7 @@ bool FireSystem_StartFire( CBaseAnimating *pEntity, float fireHeight, float atta
 	}
 
 	// Create a new fire entity
-	CFire *fire = (CFire *) CreateEntityByName( "env_fire" );
+	auto *fire = (CFire *) CreateEntityByName( "env_fire" );
 	if ( fire == nullptr )
 	{
 		return false;
@@ -511,7 +511,7 @@ void FireSystem_AddHeatInRadius( const Vector &origin, float radius, float heat 
 
 bool FireSystem_GetFireDamageDimensions( CBaseEntity *pEntity, Vector *pFireMins, Vector *pFireMaxs )
 {
-	CFire *pFire = dynamic_cast<CFire *>(pEntity);
+	auto *pFire = dynamic_cast<CFire *>(pEntity);
 
 	if ( pFire && pFire->GetFireDimensions( pFireMins, pFireMaxs ) )
 	{
@@ -780,7 +780,7 @@ void CFire::SpawnEffect( fireType_e type, float scale )
 	default:
 	case FIRE_NATURAL:
 		{
-			CFireSmoke	*fireSmoke = (CFireSmoke *) CreateEntityByName( "_firesmoke" );
+			auto	*fireSmoke = (CFireSmoke *) CreateEntityByName( "_firesmoke" );
 			fireSmoke->EnableSmoke( ( m_spawnflags & SF_FIRE_SMOKELESS )==false );
 			fireSmoke->EnableGlow( ( m_spawnflags & SF_FIRE_NO_GLOW )==false );
 			fireSmoke->EnableVisibleFromAbove( ( m_spawnflags & SF_FIRE_VISIBLE_FROM_ABOVE )!=false );
@@ -793,7 +793,7 @@ void CFire::SpawnEffect( fireType_e type, float scale )
 
 	case FIRE_PLASMA:
 		{
-			CPlasma	*plasma = (CPlasma *) CreateEntityByName( "_plasma" );
+			auto	*plasma = (CPlasma *) CreateEntityByName( "_plasma" );
 			plasma->EnableSmoke( true );
 		
 			pEffect			= plasma;

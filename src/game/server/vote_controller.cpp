@@ -1241,7 +1241,7 @@ void CBaseIssue::OnVoteFailed( int iEntityHoldingVote )
 		}
 
 		// Need to create a new one
-		FailedVote *pNewFailedVote = new FailedVote;
+		auto *pNewFailedVote = new FailedVote;
 		int iIndex = m_FailedVotes.AddToTail( pNewFailedVote );
 		V_strcpy_safe( m_FailedVotes[iIndex]->szFailedVoteParameter, GetDetailsString() );
 		m_FailedVotes[iIndex]->flLockoutTime = gpGlobals->curtime + sv_vote_failure_timer.GetFloat();

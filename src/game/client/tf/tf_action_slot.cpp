@@ -42,7 +42,7 @@ static void StartUseActionSlotItem( const CCommand &args )
 
 	if ( TFGameRules() && TFGameRules()->IsUsingGrapplingHook() )
 	{
-		CTFGrapplingHook *pGrapplingHook = dynamic_cast< CTFGrapplingHook * >( pLocalPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
+		auto *pGrapplingHook = dynamic_cast< CTFGrapplingHook * >( pLocalPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
 		if ( pGrapplingHook )
 		{
 			if ( pLocalPlayer->GetActiveTFWeapon() != pGrapplingHook )
@@ -102,7 +102,7 @@ static void StartContextAction( const CCommand &args )
 		C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
 		if ( pLocalPlayer )
 		{
-			CTFPowerupBottle *pPowerupBottle = dynamic_cast< CTFPowerupBottle * >( pLocalPlayer->GetEquippedWearableForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
+			auto *pPowerupBottle = dynamic_cast< CTFPowerupBottle * >( pLocalPlayer->GetEquippedWearableForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
 			if ( pPowerupBottle && pPowerupBottle->GetNumCharges() > 0 )
 			{
 				// In MvM with a charged bottle, use it instead

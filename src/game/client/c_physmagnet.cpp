@@ -37,14 +37,14 @@ public:
 //-----------------------------------------------------------------------------
 void RecvProxy_MagnetAttachedObjectList(  const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_PhysMagnet *pMagnet = (C_PhysMagnet*)pOut;
+	auto *pMagnet = (C_PhysMagnet*)pOut;
 	pMagnet->m_aAttachedObjectsFromServer[pData->m_iElement] = pData->m_Value.m_Int;
 }
 
 
 void RecvProxyArrayLength_MagnetAttachedArray( void *pStruct, int objectID, int currentArrayLength )
 {
-	C_PhysMagnet *pMagnet = (C_PhysMagnet*)pStruct;
+	auto *pMagnet = (C_PhysMagnet*)pStruct;
 	
 	if ( pMagnet->m_aAttachedObjectsFromServer.Size() != currentArrayLength )
 		pMagnet->m_aAttachedObjectsFromServer.SetSize( currentArrayLength );

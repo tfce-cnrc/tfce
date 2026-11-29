@@ -178,7 +178,7 @@ void CViewAngleAnimation::LoadViewAnimFile( const char *pKeyFrameFileName )
 	DeleteKeyFrames();
 
 	// load keyvalues from this file and stuff them in as keyframes
-	KeyValues *pData = new KeyValues( pKeyFrameFileName );
+	auto *pData = new KeyValues( pKeyFrameFileName );
 
 	if ( false == pData->LoadFromFile( filesystem, pKeyFrameFileName, "GAME" ) )
 	{
@@ -216,11 +216,11 @@ void CViewAngleAnimation::LoadViewAnimFile( const char *pKeyFrameFileName )
 void CViewAngleAnimation::SaveAsAnimFile( const char *pKeyFrameFileName )
 {
 	// save all of our keyframes into the file
-	KeyValues *pData = new KeyValues( pKeyFrameFileName );
+	auto *pData = new KeyValues( pKeyFrameFileName );
 
 	pData->SetInt( "flags", m_iFlags );
 
-	KeyValues *pKey = new KeyValues( "keyframe" );
+	auto *pKey = new KeyValues( "keyframe" );
 	int i;
 	int c = m_KeyFrames.Count();
 	char buf[64];

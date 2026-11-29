@@ -136,7 +136,7 @@ void CTFTextWindow::SetData(KeyValues *data)
 //-----------------------------------------------------------------------------
 void CTFTextWindow::Update()
 {
-	CExLabel *pTitle = dynamic_cast<CExLabel *>( FindChildByName( "TFMessageTitle" ) );
+	auto *pTitle = dynamic_cast<CExLabel *>( FindChildByName( "TFMessageTitle" ) );
 	if ( pTitle )
 	{
 		pTitle->SetText( m_szTitle );
@@ -266,7 +266,7 @@ void CTFTextWindow::ShowFile( const char *filename )
 //-----------------------------------------------------------------------------
 void CTFTextWindow::ShowTitleLabel( bool show )
 {
-	CExLabel *pTitle = dynamic_cast<CExLabel *>( FindChildByName( "TFMessageTitle" ) );
+	auto *pTitle = dynamic_cast<CExLabel *>( FindChildByName( "TFMessageTitle" ) );
 	if ( pTitle )
 	{
 		pTitle->SetVisible( show );

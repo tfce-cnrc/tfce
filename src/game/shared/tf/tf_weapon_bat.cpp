@@ -397,7 +397,7 @@ void CTFBat_Wood::AddBallChild( void )
 	if ( m_hStunBallVM )
 		return;
 
-	CTFViewModel* pBall = new class CTFViewModel();
+	auto* pBall = new class CTFViewModel();
 	if ( pBall != nullptr )
 	{
 		pBall->InitializeAsClientEntity( GetBallViewModelName(), RENDER_GROUP_OPAQUE_ENTITY );
@@ -499,7 +499,7 @@ bool CTFBat_Wood::CanCreateBall( CTFPlayer* pPlayer )
 		if ( trace.m_pEnt )
 		{
 			// Don't let the player bat through doors.
-			CBaseDoor *pDoor = dynamic_cast<CBaseDoor*>( trace.m_pEnt );
+			auto *pDoor = dynamic_cast<CBaseDoor*>( trace.m_pEnt );
 			if ( pDoor )
 				return false;
 		}
@@ -677,7 +677,7 @@ CTFStunBall::CTFStunBall()
 //-----------------------------------------------------------------------------
 CTFStunBall* CTFStunBall::Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner )
 {
-	CTFStunBall* pBall = static_cast<CTFStunBall*>( CBaseAnimating::CreateNoSpawn( "tf_projectile_stun_ball", vecOrigin, vecAngles, pOwner ) );
+	auto* pBall = static_cast<CTFStunBall*>( CBaseAnimating::CreateNoSpawn( "tf_projectile_stun_ball", vecOrigin, vecAngles, pOwner ) );
 	if ( pBall )
 	{
 		DispatchSpawn( pBall );
@@ -836,7 +836,7 @@ void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 
 	// Give 'em a love tap.
 	const trace_t *pTrace = &CBaseEntity::GetTouchTrace();
-	trace_t *pNewTrace = const_cast<trace_t*>( pTrace );
+	auto *pNewTrace = const_cast<trace_t*>( pTrace );
 
 	CBaseEntity *pInflictor = GetLauncher();
 	CTakeDamageInfo info;
@@ -981,7 +981,7 @@ void CTFStunBall::RemoveBallTrail( void )
 		{
 			float fAlpha = STUNBALL_TRAIL_ALPHA * m_flBallTrailLife;
 
-			CSpriteTrail *pTempTrail = dynamic_cast< CSpriteTrail*>( m_pBallTrail.Get() );
+			auto *pTempTrail = dynamic_cast< CSpriteTrail*>( m_pBallTrail.Get() );
 
 			if ( pTempTrail )
 			{
@@ -1177,7 +1177,7 @@ void CTFBall_Ornament::Precache( void )
 //-----------------------------------------------------------------------------
 CTFBall_Ornament *CTFBall_Ornament::Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner )
 {
-	CTFBall_Ornament* pBall = static_cast< CTFBall_Ornament * >( CBaseAnimating::CreateNoSpawn( "tf_projectile_ball_ornament", vecOrigin, vecAngles, pOwner ) );
+	auto* pBall = static_cast< CTFBall_Ornament * >( CBaseAnimating::CreateNoSpawn( "tf_projectile_ball_ornament", vecOrigin, vecAngles, pOwner ) );
 	if ( pBall )
 	{
 		DispatchSpawn( pBall );
@@ -1245,7 +1245,7 @@ void CTFBall_Ornament::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 
 	// Give 'em a love tap.
 	const trace_t *pTrace = &CBaseEntity::GetTouchTrace();
-	trace_t *pNewTrace = const_cast<trace_t*>( pTrace );
+	auto *pNewTrace = const_cast<trace_t*>( pTrace );
 
 	CBaseEntity *pInflictor = GetLauncher();
 	CTakeDamageInfo info;
@@ -1455,7 +1455,7 @@ CBaseEntity *CTFBat_Fireball::CreateBall( void )
 	if ( trace.fraction < 1.f || trace.startsolid || ( trace.m_pEnt && dynamic_cast< CBaseDoor* >( trace.m_pEnt ) ) )
 		return nullptr;
 
-	CTFProjectile_BatFireball *pFireball = static_cast< CTFProjectile_BatFireball* >( CBaseAnimating::CreateNoSpawn( "tf_projectile_bat_fireball", vecLocation, vecAngles, pPlayer ) );
+	auto *pFireball = static_cast< CTFProjectile_BatFireball* >( CBaseAnimating::CreateNoSpawn( "tf_projectile_bat_fireball", vecLocation, vecAngles, pPlayer ) );
 	if ( !pFireball )
 		return nullptr;
 
@@ -1645,7 +1645,7 @@ void CTFProjectile_BatFireball::ApplyBallImpactEffectOnVictim( CBaseEntity *pOth
 	if ( !pOther || !pAttacker )
 		return;
 
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( GetLauncher() );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase* >( GetLauncher() );
 
 	CTakeDamageInfo info( GetLauncher(), pAttacker, GetLauncher(), GetDamageForce(), GetAbsOrigin(), GetDamage(), GetDamageType() );
 	if ( IsCritical() )

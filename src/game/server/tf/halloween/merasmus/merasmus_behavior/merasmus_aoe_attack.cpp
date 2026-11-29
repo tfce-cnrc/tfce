@@ -189,7 +189,7 @@ ActionResult< CMerasmus >	CMerasmusAOEAttack::Update( CMerasmus *me, float inter
 			// Start the AOE particles
 			me->StartAOEAttack();
 			
-			CMerasmusFlyingLocomotion *fly = (CMerasmusFlyingLocomotion *)me->GetLocomotionInterface();
+			auto *fly = (CMerasmusFlyingLocomotion *)me->GetLocomotionInterface();
 
 			// float up and down a bit
 			fly->SetDesiredAltitude( 175.0f + 25.0f * FastCos( gpGlobals->curtime ) );

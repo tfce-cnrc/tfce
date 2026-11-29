@@ -46,7 +46,7 @@ Vector GetTracerOrigin( const CEffectData &data )
 			return vecStart;
 #endif
 
-		C_BaseCombatWeapon *pWpn = dynamic_cast<C_BaseCombatWeapon *>( pEnt );
+		auto *pWpn = dynamic_cast<C_BaseCombatWeapon *>( pEnt );
 		if ( pWpn && pWpn->ShouldDrawUsingViewModel() )
 		{
 			C_BasePlayer *player = ToBasePlayer( pWpn->GetOwner() );
@@ -85,7 +85,7 @@ void TracerCallback( const CEffectData &data )
 
 	if ( !r_drawtracers_firstperson.GetBool() )
 	{
-		C_BasePlayer *pPlayer = dynamic_cast<C_BasePlayer*>( data.GetEntity() );
+		auto *pPlayer = dynamic_cast<C_BasePlayer*>( data.GetEntity() );
 
 		if ( pPlayer && !pPlayer->ShouldDrawThisPlayer() )
 			return;
@@ -139,7 +139,7 @@ void ParticleTracerCallback( const CEffectData &data )
 
 	if ( !r_drawtracers_firstperson.GetBool() )
 	{
-		C_BasePlayer *pPlayer = dynamic_cast<C_BasePlayer*>( data.GetEntity() );
+		auto *pPlayer = dynamic_cast<C_BasePlayer*>( data.GetEntity() );
 
 		if ( pPlayer && !pPlayer->ShouldDrawThisPlayer() )
 			return;

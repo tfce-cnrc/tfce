@@ -93,7 +93,7 @@ void RecvProxy_Beam_ScrollSpeed( const CRecvProxyData *pData, void *pStruct, voi
 #if !defined( NO_ENTITY_PREDICTION )
 static void* SendProxy_SendPredictableId( const SendProp *pProp, const void *pStruct, const void *pVarData, CSendProxyRecipients *pRecipients, int objectID )
 {
-	CBaseEntity *pEntity = (CBaseEntity *)pStruct;
+	auto *pEntity = (CBaseEntity *)pStruct;
 	if ( !pEntity || !pEntity->m_PredictableID->IsActive() )
 		return nullptr;
 
@@ -104,7 +104,7 @@ static void* SendProxy_SendPredictableId( const SendProp *pProp, const void *pSt
 	if ( !owner || !owner->IsPlayer() )
 		return nullptr;
 
-	CBasePlayer *pOwner = static_cast< CBasePlayer * >( owner );
+	auto *pOwner = static_cast< CBasePlayer * >( owner );
 	if ( !pOwner )
 		return nullptr;
 
@@ -535,7 +535,7 @@ CBeam *CBeam::BeamCreate( const char *pSpriteName, float width )
 CBeam *CBeam::BeamCreatePredictable( const char *module, int line, bool persist, const char *pSpriteName, float width, CBasePlayer *pOwner )
 {
 #if !defined( NO_ENTITY_PREDICTION )
-	CBeam *pBeam = ( CBeam * )CBaseEntity::CreatePredictedEntityByName( "beam", module, line, persist );
+	auto *pBeam = ( CBeam * )CBaseEntity::CreatePredictedEntityByName( "beam", module, line, persist );
 	if ( pBeam )
 	{
 		pBeam->BeamInit( pSpriteName, width );
@@ -897,7 +897,7 @@ bool CBeam::OnPredictedEntityRemove( bool isbeingremoved, C_BaseEntity *predicte
 {
 	BaseClass::OnPredictedEntityRemove( isbeingremoved, predicted );
 
-	CBeam *beam = dynamic_cast< CBeam * >( predicted );
+	auto *beam = dynamic_cast< CBeam * >( predicted );
 	if ( !beam )
 	{
 		// Hrm, we didn't link up to correct type!!!
@@ -938,7 +938,7 @@ int CBeam::DrawModel( int flags )
 		// If the beam is attached
 		for (int i=0;i<MAX_BEAM_ENTS;i++)
 		{
-			C_BaseViewModel *vm = dynamic_cast<C_BaseViewModel *>(m_hAttachEntity[i].Get());
+			auto *vm = dynamic_cast<C_BaseViewModel *>(m_hAttachEntity[i].Get());
 			if ( vm )
 			{
 				return 0;
@@ -963,7 +963,7 @@ void CBeam::OnDataChanged( DataUpdateType_t updateType )
 		C_BaseEntity *pEnt = m_hAttachEntity[i].Get();
 		if ( pEnt )
 		{
-			C_BaseCombatWeapon *pWpn = dynamic_cast<C_BaseCombatWeapon *>(pEnt);
+			auto *pWpn = dynamic_cast<C_BaseCombatWeapon *>(pEnt);
 			if ( pWpn && pWpn->ShouldDrawUsingViewModel() )
 			{
 				C_BasePlayer *player = ToBasePlayer( pWpn->GetOwner() );

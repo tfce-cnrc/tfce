@@ -537,7 +537,7 @@ public:
 
 		CBroadcastRecipientFilter filter;
 
-		TERecordingType_t type = (TERecordingType_t)pKeyValues->GetInt( "te" );
+		auto type = (TERecordingType_t)pKeyValues->GetInt( "te" );
 		switch( type )
 		{
 		case TE_DYNAMIC_LIGHT:

@@ -81,7 +81,7 @@ int CHalloweenBaseBoss::OnTakeDamage( const CTakeDamageInfo &info )
 
 		if ( pAttacker && info.GetWeapon() )
 		{
-			CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
+			auto *pWeapon = dynamic_cast<CTFWeaponBase *>( info.GetWeapon() );
 			if ( pWeapon )
 			{
 				pWeapon->ApplyOnHitAttributes( this, pAttacker, info );
@@ -117,7 +117,7 @@ int CHalloweenBaseBoss::OnTakeDamage_Alive( const CTakeDamageInfo &rawInfo )
 	CTFPlayer *playerAttacker = ToTFPlayer( info.GetAttacker() );
 	if ( playerAttacker )
 	{
-		CTFWeaponBase *attackerWeapon = assert_cast< CTFWeaponBase * >( info.GetWeapon() );
+		auto *attackerWeapon = assert_cast< CTFWeaponBase * >( info.GetWeapon() );
 		bool isMeleeAttack = attackerWeapon && attackerWeapon->IsMeleeWeapon();
 
 		RememberAttacker( playerAttacker, isMeleeAttack, info.GetDamage() );

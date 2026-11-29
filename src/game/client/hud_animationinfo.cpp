@@ -173,7 +173,7 @@ void CHudAnimationInfo::PaintMappingInfo( int& x, int& y, Panel *element, PanelA
 
 		Color col( 0, 0, 0, 0 );
 		Color  *pColor = nullptr;
-		KeyValues *kv = new KeyValues( e->name() );
+		auto *kv = new KeyValues( e->name() );
 		if ( element->RequestInfo( kv ) )
 		{
 			KeyValues *dat = kv->FindKey(e->name());
@@ -287,7 +287,7 @@ static int HudElementCompletion( const char *partial, char commands[ COMMAND_COM
 
 CON_COMMAND_F_COMPLETION( cl_animationinfo, "Hud element to examine.", 0, HudElementCompletion )
 {
-	CHudAnimationInfo *info = GET_HUDELEMENT( CHudAnimationInfo );
+	auto *info = GET_HUDELEMENT( CHudAnimationInfo );
 	Assert( info );
 	if ( !info )
 		return;

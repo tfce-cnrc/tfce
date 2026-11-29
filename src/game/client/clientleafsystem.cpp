@@ -562,7 +562,7 @@ void CClientLeafSystem::PreRender()
 		else
 		{
 			// InsertIntoTree can result in new renderables being added, so copy:
-			ClientRenderHandle_t *pDirtyRenderables = (ClientRenderHandle_t *)alloca( sizeof(ClientRenderHandle_t) * nDirty );
+			auto *pDirtyRenderables = (ClientRenderHandle_t *)alloca( sizeof(ClientRenderHandle_t) * nDirty );
 			memcpy( pDirtyRenderables, m_DirtyRenderables.Base(), sizeof(ClientRenderHandle_t) * nDirty );
 			ParallelProcess( "CClientLeafSystem::PreRender", pDirtyRenderables, nDirty, this, &CClientLeafSystem::InsertIntoTree, &CClientLeafSystem::FrameLock, &CClientLeafSystem::FrameUnlock );
 		}
@@ -1202,14 +1202,14 @@ void CClientLeafSystem::AddRenderableToLeaves( ClientRenderHandle_t handle, int 
 //-----------------------------------------------------------------------------
 bool CClientLeafSystem::EnumerateLeaf( int leaf, intp context )
 {
-	EnumResultList_t *pList = (EnumResultList_t *)context;
+	auto *pList = (EnumResultList_t *)context;
 	if ( ThreadInMainThread() )
 	{
 		AddRenderableToLeaf( leaf, pList->handle );
 	}
 	else
 	{
-		EnumResult_t *p = new EnumResult_t;
+		auto *p = new EnumResult_t;
 		p->leaf = leaf;
 		p->pNext = pList->pHead;
 		pList->pHead = p;
@@ -1565,7 +1565,7 @@ static RenderGroup_t DetectBucketedRenderGroup( RenderGroup_t group, float fDime
 	}
 
 	// Determine the new bucketed group
-	RenderGroup_t bucketedGroup = RenderGroup_t( group - ( ( RENDER_GROUP_CFG_NUM_OPAQUE_ENT_BUCKETS - 1 ) - bucketedGroupIndex ) * 2 );
+	auto bucketedGroup = RenderGroup_t( group - ( ( RENDER_GROUP_CFG_NUM_OPAQUE_ENT_BUCKETS - 1 ) - bucketedGroupIndex ) * 2 );
 	Assert( bucketedGroup >= RENDER_GROUP_OPAQUE_STATIC_HUGE && bucketedGroup <= RENDER_GROUP_OPAQUE_ENTITY );
 	
 	return bucketedGroup;
@@ -1658,7 +1658,7 @@ void CClientLeafSystem::CollateRenderablesInLeaf( int leaf, int worldListLeafInd
 
 		if( renderable.m_RenderGroup != RENDER_GROUP_TRANSLUCENT_ENTITY )
 		{
-			RenderGroup_t group = (RenderGroup_t)renderable.m_RenderGroup;
+			auto group = (RenderGroup_t)renderable.m_RenderGroup;
 
 			// Determine object group offset
 			if ( RENDER_GROUP_CFG_NUM_OPAQUE_ENT_BUCKETS > 1 &&

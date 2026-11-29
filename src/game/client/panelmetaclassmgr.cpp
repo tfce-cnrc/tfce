@@ -347,7 +347,7 @@ void CPanelMetaClassMgrImp::LoadMetaClassDefinitionFile( const char *pFileName )
 	}
 
 	// Create a new keyvalues entry
-	KeyValues* pKeyValues = new KeyValues(pFileName);
+	auto* pKeyValues = new KeyValues(pFileName);
 	int idx = m_MetaClassKeyValues.Insert( pFileName, pKeyValues );
 
 	// Read in all metaclass definitions...

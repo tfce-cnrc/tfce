@@ -372,7 +372,7 @@ void CTFBaseProjectile::ProjectileTouch( CBaseEntity *pOther )
 
 	// Handle hitting skybox (disappear).
 	const trace_t *pTrace = &CBaseEntity::GetTouchTrace();
-	trace_t *pNewTrace = const_cast<trace_t*>( pTrace );
+	auto *pNewTrace = const_cast<trace_t*>( pTrace );
 
 	if( pTrace->surface.flags & SURF_SKY )
 	{

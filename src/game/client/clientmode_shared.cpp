@@ -142,7 +142,7 @@ static CVoxManager s_VoxManager;
 
 CON_COMMAND( hud_reloadscheme, "Reloads hud layout and animation scripts." )
 {
-	ClientModeShared *mode = ( ClientModeShared * )GetClientModeNormal();
+	auto *mode = ( ClientModeShared * )GetClientModeNormal();
 	if ( !mode )
 		return;
 
@@ -207,7 +207,7 @@ static void __MsgFunc_VGUIMenu( bf_read &msg )
 
 	if ( count > 0 )
 	{
-		KeyValues *keys = new KeyValues("data");
+		auto *keys = new KeyValues("data");
 		//Msg( "MsgFunc_VGUIMenu:\n" );
 
 		for ( int i=0; i<count; i++)
@@ -258,7 +258,7 @@ static void __MsgFunc_VGUIMenu( bf_read &msg )
 	}
 
 	// is the server trying to show an MOTD panel? Check that it's allowed right now.
-	ClientModeShared *mode = ( ClientModeShared * )GetClientModeNormal();
+	auto *mode = ( ClientModeShared * )GetClientModeNormal();
 	if ( Q_stricmp( panelname, PANEL_INFO ) == 0 && mode )
 	{
 		if ( !mode->IsInfoPanelAllowed() )
@@ -686,7 +686,7 @@ int	ClientModeShared::KeyInput( int down, ButtonCode_t keynum, const char *pszCu
 	
 	// If we're voting...
 #ifdef VOTING_ENABLED
-	CHudVote *pHudVote = GET_HUDELEMENT( CHudVote );
+	auto *pHudVote = GET_HUDELEMENT( CHudVote );
 	if ( pHudVote && pHudVote->IsVisible() )
 	{
 		if ( !pHudVote->KeyInput( down, keynum, pszCurrentBinding ) )
@@ -829,7 +829,7 @@ void ClientModeShared::StartMessageMode( int iMessageModeType )
 	{
 		if ( !cl_enable_text_chat.GetBool() )
 		{
-			CBaseHudChat *pHUDChat = ( CBaseHudChat * ) GET_HUDELEMENT( CHudChat );
+			auto *pHUDChat = ( CBaseHudChat * ) GET_HUDELEMENT( CHudChat );
 			if ( pHUDChat )
 			{
 				const char *pszReason = "#TF_Chat_Disabled";
@@ -992,7 +992,7 @@ bool PlayerNameNotSetYet( const char *pszName )
 
 void ClientModeShared::FireGameEvent( IGameEvent *event )
 {
-	CBaseHudChat *hudChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+	auto *hudChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 
 	const char *eventname = event->GetName();
 
@@ -1342,7 +1342,7 @@ void ClientModeShared::DisplayReplayMessage( const char *pLocalizeName, float fl
 	}
 	else
 	{
-		CReplayMessagePanel *pMsgPanel = new CReplayMessagePanel( pLocalizeName, flDuration, bUrgent );
+		auto *pMsgPanel = new CReplayMessagePanel( pLocalizeName, flDuration, bUrgent );
 		pMsgPanel->Show();
 	}
 
@@ -1360,7 +1360,7 @@ void ClientModeShared::DisplayReplayReminder()
 	if ( m_pReplayReminderPanel && g_pReplay->IsRecording() && !::input->IsSteamControllerActive() )
 	{
 		// Only display the panel if we haven't already requested a replay for the given life
-		CReplay *pCurLifeReplay = static_cast< CReplay * >( g_pClientReplayContext->GetReplayManager()->GetReplayForCurrentLife() );
+		auto *pCurLifeReplay = static_cast< CReplay * >( g_pClientReplayContext->GetReplayManager()->GetReplayForCurrentLife() );
 		if ( pCurLifeReplay && !pCurLifeReplay->m_bRequestedByUser && !pCurLifeReplay->m_bSaved )
 		{
 			m_pReplayReminderPanel->Show();

@@ -384,7 +384,7 @@ void CEnvEffectsScript::ParseScriptFile( void )
 	memset( name, 0, 256 );
 
 
-	unsigned char *buffer = (unsigned char *)UTIL_LoadFileForMe( pScriptName, &length );
+	auto *buffer = (unsigned char *)UTIL_LoadFileForMe( pScriptName, &length );
 	if ( length <= 0 || !buffer )
 	{
 		DevMsg( 1, "CEnvEffectsScript:  failed to load %s\n", pScriptName );

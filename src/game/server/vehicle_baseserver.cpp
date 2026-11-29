@@ -344,7 +344,7 @@ bool CBaseServerVehicle::NPC_GetPassengerSeatPosition( CBaseCombatCharacter *pPa
 		return false;
 
 	// Figure out which entrypoint hitbox the player is in
-	CBaseAnimating *pAnimating = dynamic_cast< CBaseAnimating * >( m_pVehicle );
+	auto *pAnimating = dynamic_cast< CBaseAnimating * >( m_pVehicle );
 	if ( pAnimating == nullptr )
 		return false;
 
@@ -484,7 +484,7 @@ void CBaseServerVehicle::GetPassengerSeatPoint( int nRole, Vector *pPoint, QAngl
 {
 	Assert( nRole == VEHICLE_ROLE_DRIVER ); 
 
-	CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
+	auto *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
 	if ( pAnimating )
 	{
 		char pAttachmentName[32];
@@ -564,7 +564,7 @@ bool CBaseServerVehicle::GetPassengerExitPoint( int nRole, Vector *pExitPoint, Q
 	Assert( nRole == VEHICLE_ROLE_DRIVER ); 
 
 	// First, see if we've got an attachment point
-	CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
+	auto *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
 	if ( pAnimating )
 	{
 		Vector vehicleExitOrigin;
@@ -672,7 +672,7 @@ int __cdecl SeatPrioritySort( const SortSeatPriorityType *s1, const SortSeatPrio
 //-----------------------------------------------------------------------------
 void CBaseServerVehicle::ParseNPCPassengerSeat( KeyValues *pSetKeyValues, CPassengerSeat *pSeat )
 {
-	CBaseAnimating *pAnimating = (CBaseAnimating *) m_pVehicle;
+	auto *pAnimating = (CBaseAnimating *) m_pVehicle;
 
 	// Get our attachment name
 	const char *lpszAttachmentName = pSetKeyValues->GetString( "target_attachment" );
@@ -761,7 +761,7 @@ void CBaseServerVehicle::ParseNPCRoles( KeyValues *pkvPassengerList )
 		return;
 
 	// Get our animating class
-	CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
+	auto *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
 	Assert( pAnimating != NULL );
 	if ( pAnimating == nullptr )
 		return;
@@ -954,7 +954,7 @@ void CBaseServerVehicle::CacheEntryExitPoints( void )
 void CBaseServerVehicle::ParseEntryExitAnims( void )
 {
 	// Try and find the right animation to play in the model's keyvalues
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( m_pVehicle->GetModel() ), modelinfo->GetModelKeyValueText( m_pVehicle->GetModel() ) ) )
 	{
 		// Do we have an entry section?
@@ -1014,7 +1014,7 @@ void CBaseServerVehicle::HandlePassengerEntry( CBaseCombatCharacter *pPassenger,
 		int iEntryAnim = GetEntryAnimForPoint( pPlayer->EyePosition() );
 
 		// Get this interface for animation queries
-		CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
+		auto *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
 		if ( !pAnimating )
 			return;
 
@@ -1100,7 +1100,7 @@ bool CBaseServerVehicle::HandlePassengerExit( CBaseCombatCharacter *pPassenger )
 
 		if ( iSequence > ACTIVITY_NOT_AVAILABLE )
 		{
-			CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
+			auto *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
 			if ( pAnimating )
 			{
 				pAnimating->SetCycle( 0 );
@@ -1163,7 +1163,7 @@ int CBaseServerVehicle::GetEntryAnimForPoint( const Vector &vecEyePoint )
 		return 0;
 
 	// Figure out which entrypoint hitbox the player is in
-	CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
+	auto *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
 	if ( !pAnimating )
 		return 0;
 
@@ -1232,7 +1232,7 @@ int CBaseServerVehicle::GetExitAnimToUse( Vector &vecEyeExitEndpoint, bool &bAll
 		return ACTIVITY_NOT_AVAILABLE;
 
 	// Figure out which entrypoint hitbox the player is in
-	CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
+	auto *pAnimating = dynamic_cast<CBaseAnimating *>(m_pVehicle);
 	if ( !pAnimating )
 		return ACTIVITY_NOT_AVAILABLE;
 
@@ -2466,7 +2466,7 @@ int CBaseServerVehicle::FindSeatIndexByName( int nRoleIndex, string_t strSeatNam
 		return -1;
 
 	// Used for attachment polling
-	CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(GetVehicleEnt());
+	auto *pAnimating = dynamic_cast<CBaseAnimating *>(GetVehicleEnt());
 	if ( pAnimating == nullptr )
 		return -1;
 
@@ -2595,7 +2595,7 @@ CVehicleSoundsParser::CVehicleSoundsParser( void )
 //-----------------------------------------------------------------------------
 void CVehicleSoundsParser::ParseKeyValue( void *pData, const char *pKey, const char *pValue )
 {
-	vehiclesounds_t *pSounds = (vehiclesounds_t *)pData;
+	auto *pSounds = (vehiclesounds_t *)pData;
 	// New gear?
 	if ( !strcmpi( pKey, "gear" ) )
 	{
@@ -2717,7 +2717,7 @@ void CVehicleSoundsParser::ParseKeyValue( void *pData, const char *pKey, const c
 //-----------------------------------------------------------------------------
 void CVehicleSoundsParser::SetDefaults( void *pData ) 
 {
-	vehiclesounds_t *pSounds = (vehiclesounds_t *)pData;
+	auto *pSounds = (vehiclesounds_t *)pData;
 	pSounds->Init();
 }
 

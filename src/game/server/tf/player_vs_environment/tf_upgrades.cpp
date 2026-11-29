@@ -332,7 +332,7 @@ bool CUpgrades::PlayerPurchasingUpgrade( CTFPlayer *pTFPlayer, int iItemSlot, in
 	{
 		for ( int i = 0; i < MAX_WEAPONS; i++ )
 		{
-			CTFWeaponBase *pWeapon = (CTFWeaponBase *)pTFPlayer->GetWeapon( i );
+			auto *pWeapon = (CTFWeaponBase *)pTFPlayer->GetWeapon( i );
 			if ( !pWeapon )
 				continue;
 
@@ -367,7 +367,7 @@ static attrib_definition_index_t ApplyUpgrade_Bottle( int iUpgrade, CTFPlayer *p
 		return INVALID_ATTRIB_DEF_INDEX;
 
 	CTFWearable *pWearable = pTFPlayer->GetEquippedWearableForLoadoutSlot( LOADOUT_POSITION_ACTION );
-	CTFPowerupBottle *pPowerupBottle = dynamic_cast< CTFPowerupBottle * >( pWearable );
+	auto *pPowerupBottle = dynamic_cast< CTFPowerupBottle * >( pWearable );
 	if ( !pPowerupBottle )
 		return INVALID_ATTRIB_DEF_INDEX;
 
@@ -630,7 +630,7 @@ void CUpgrades::NotifyItemOnUpgrade( CTFPlayer *pTFPlayer, attrib_definition_ind
 	case 286:	// "engy building health bonus"
 		{
 			// Tell the wrench we've upgraded our object health (which handles the rest)
-			CTFWrench *pWrench = dynamic_cast<CTFWrench *>( pTFPlayer->Weapon_OwnsThisID( TF_WEAPON_WRENCH ) );
+			auto *pWrench = dynamic_cast<CTFWrench *>( pTFPlayer->Weapon_OwnsThisID( TF_WEAPON_WRENCH ) );
 			if ( pWrench )
 			{
 				pWrench->ApplyBuildingHealthUpgrade();
@@ -640,7 +640,7 @@ void CUpgrades::NotifyItemOnUpgrade( CTFPlayer *pTFPlayer, attrib_definition_ind
 	case 320:	// "robot sapper"
 		{
 			// Sets the UI active
-			CTFWeaponBuilder *pBuilder = dynamic_cast<CTFWeaponBuilder *>( pTFPlayer->Weapon_OwnsThisID( TF_WEAPON_BUILDER ) );
+			auto *pBuilder = dynamic_cast<CTFWeaponBuilder *>( pTFPlayer->Weapon_OwnsThisID( TF_WEAPON_BUILDER ) );
 			if ( pBuilder )
 			{
 				pBuilder->m_bRoboSapper.Set( true );

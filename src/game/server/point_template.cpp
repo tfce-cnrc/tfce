@@ -330,7 +330,7 @@ bool CPointTemplate::CreateInstance( const Vector &vecOrigin, const QAngle &vecA
 	// Tell the template system we're about to start a new template
 	Templates_StartUniqueInstance();
 
-	HierarchicalSpawn_t *pSpawnList = (HierarchicalSpawn_t*)stackalloc( iTemplates * sizeof(HierarchicalSpawn_t) );
+	auto *pSpawnList = (HierarchicalSpawn_t*)stackalloc( iTemplates * sizeof(HierarchicalSpawn_t) );
 
 	int i;
 	for ( i = 0; i < iTemplates; i++ )
@@ -609,7 +609,7 @@ bool CPointScriptTemplate::CreateInstance( const Vector &vecOrigin, const QAngle
 		return false;
 	}
 
-	HierarchicalSpawn_t *pSpawnList = (HierarchicalSpawn_t*)stackalloc( iTemplates * sizeof(HierarchicalSpawn_t) );
+	auto *pSpawnList = (HierarchicalSpawn_t*)stackalloc( iTemplates * sizeof(HierarchicalSpawn_t) );
 
 	for ( int i = 0; i < iTemplates; i++ )
 	{

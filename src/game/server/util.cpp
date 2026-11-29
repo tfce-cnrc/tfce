@@ -94,7 +94,7 @@ void DumpEntityFactories_f()
 	if ( !UTIL_IsCommandIssuedByServerAdmin() )
 		return;
 
-	CEntityFactoryDictionary *dict = ( CEntityFactoryDictionary * )EntityFactoryDictionary();
+	auto *dict = ( CEntityFactoryDictionary * )EntityFactoryDictionary();
 	if ( dict )
 	{
 		for ( int i = dict->m_Factories.First(); i != dict->m_Factories.InvalidIndex(); i = dict->m_Factories.Next( i ) )
@@ -445,7 +445,7 @@ bool g_bReceivedChainedUpdateOnRemove = false;
 //-----------------------------------------------------------------------------
 void UTIL_Remove( IServerNetworkable *oldObj )
 {
-	CServerNetworkProperty* pProp = static_cast<CServerNetworkProperty*>( oldObj );
+	auto* pProp = static_cast<CServerNetworkProperty*>( oldObj );
 	if ( !pProp || pProp->IsMarkedForDeletion() )
 		return;
 
@@ -2141,9 +2141,9 @@ void UTIL_SetClientVisibilityPVS( edict_t *pClient, const unsigned char *pvs, in
 
 		g_CheckClient.m_bClientPVSIsExpanded = false;
 
-		unsigned *pFrom = (unsigned *)pvs;
-		unsigned *pMask = (unsigned *)g_CheckClient.m_checkPVS;
-		unsigned *pTo = (unsigned *)g_CheckClient.m_checkVisibilityPVS;
+		auto *pFrom = (unsigned *)pvs;
+		auto *pMask = (unsigned *)g_CheckClient.m_checkPVS;
+		auto *pTo = (unsigned *)g_CheckClient.m_checkVisibilityPVS;
 
 		int limit = pvssize / 4;
 		int i;
@@ -2359,7 +2359,7 @@ void UTIL_PredictedPosition( CBaseEntity *pTarget, float flTimeDelta, Vector *ve
 		else
 		{
 			// See if we're an animating entity
-			CBaseAnimating *pAnimating = dynamic_cast<CBaseAnimating *>(pTarget);
+			auto *pAnimating = dynamic_cast<CBaseAnimating *>(pTarget);
 			if ( pAnimating != nullptr )
 			{
 				vecPredictedVel = pAnimating->GetGroundSpeedVelocity();
@@ -2421,8 +2421,8 @@ void UTIL_PointAtNamedEntity( CBaseEntity *pDest, string_t strTarget )
 //-----------------------------------------------------------------------------
 bool UTIL_TransferPoseParameters( CBaseEntity *pSourceEntity, CBaseEntity *pDestEntity )
 {
-	CBaseAnimating *pSourceBaseAnimating = dynamic_cast<CBaseAnimating*>( pSourceEntity );
-	CBaseAnimating *pDestBaseAnimating = dynamic_cast<CBaseAnimating*>( pDestEntity );
+	auto *pSourceBaseAnimating = dynamic_cast<CBaseAnimating*>( pSourceEntity );
+	auto *pDestBaseAnimating = dynamic_cast<CBaseAnimating*>( pDestEntity );
 
 	if ( !pSourceBaseAnimating || !pDestBaseAnimating )
 		return false;
@@ -2636,7 +2636,7 @@ void LoadAndSpawnEntities_ParseEntKVBlockHelper( CBaseEntity *pNode, KeyValues *
 //-----------------------------------------------------------------------------
 bool UTIL_LoadAndSpawnEntitiesFromScript( CUtlVector <CBaseEntity*> &entities, const char *pScriptFile, const char *pBlock, bool bActivate )
 {
-	KeyValues *pkvFile = new KeyValues( pBlock );
+	auto *pkvFile = new KeyValues( pBlock );
 
 	if ( pkvFile->LoadFromFile( filesystem, pScriptFile, "MOD" ) )
 	{	
@@ -2826,7 +2826,7 @@ void CC_KDTreeTest( const CCommand &args )
 //	CBaseEntity *pSpot = gEntList.FindEntityByClassname( NULL, "info_player_start" );
 //	Vector vecStart = pSpot->GetAbsOrigin();
 
-	CBasePlayer *pPlayer = static_cast<CBasePlayer*>( UTIL_GetLocalPlayer() );
+	auto *pPlayer = static_cast<CBasePlayer*>( UTIL_GetLocalPlayer() );
 	Vector vecStart = pPlayer->GetAbsOrigin();
 
 	static Vector *vecTargets = nullptr;
@@ -2998,7 +2998,7 @@ void CC_VoxelTreePlayerView( void )
 {
 	Msg( "VoxelTreePlayerView\n" );
 
-	CBasePlayer *pPlayer = static_cast<CBasePlayer*>( UTIL_GetLocalPlayer() );
+	auto *pPlayer = static_cast<CBasePlayer*>( UTIL_GetLocalPlayer() );
 	Vector vecStart = pPlayer->GetAbsOrigin();
 	::partition->RenderObjectsInPlayerLeafs( vecStart - VEC_HULL_MIN_SCALED( pPlayer ), vecStart + VEC_HULL_MAX_SCALED( pPlayer ), 3.0f  );
 }

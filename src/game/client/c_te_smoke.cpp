@@ -66,7 +66,7 @@ static inline void RecordSmoke( const Vector &start, float flScale, int nFrameRa
 
 	if ( clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_SMOKE );
  		msg->SetString( "name", "TE_Smoke" );

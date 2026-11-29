@@ -25,7 +25,7 @@ MovieExplosion* MovieExplosion::CreateMovieExplosion(const Vector &pos)
 	CBaseEntity *pEnt = CreateEntityByName(MOVIEEXPLOSION_ENTITYNAME);
 	if(pEnt)
 	{
-		MovieExplosion *pEffect = dynamic_cast<MovieExplosion*>(pEnt);
+		auto *pEffect = dynamic_cast<MovieExplosion*>(pEnt);
 		if(pEffect && pEffect->edict())
 		{
 			pEffect->SetLocalOrigin( pos );

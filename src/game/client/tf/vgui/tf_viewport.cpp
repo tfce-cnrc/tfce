@@ -154,7 +154,7 @@ CON_COMMAND( changeclass, "Choose a new class" )
 		{
 			if ( pPlayer->GetTeamNumber() > LAST_SHARED_TEAM && ( tf_arena_force_class.GetBool() == true || TFGameRules()->InStalemate() == true ) )
 			{
-				CBaseHudChat *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+				auto *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 
 				if ( pHUDChat )
 				{
@@ -172,7 +172,7 @@ CON_COMMAND( changeclass, "Choose a new class" )
 		{
 			if ( !TFGameRules()->InSetup() )
 			{
-				CBaseHudChat *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+				auto *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 
 				if ( pHUDChat )
 				{
@@ -375,7 +375,7 @@ void TFViewport::CreateDefaultPanels( void )
 	AddNewPanel( CreatePanelByName( PANEL_ARENA_TEAM ), "PANEL_ARENA_TEAM" );
 	AddNewPanel( CreatePanelByName( PANEL_PVE_WIN ), "PANEL_PVE_WIN" );
 
-	CHudMainMenuOverride *pMMOverride = (CHudMainMenuOverride*)CreatePanelByName( PANEL_MAINMENUOVERRIDE );
+	auto *pMMOverride = (CHudMainMenuOverride*)CreatePanelByName( PANEL_MAINMENUOVERRIDE );
 	if ( pMMOverride )
 	{
 		AddNewPanel( pMMOverride, "PANEL_MAINMENUOVERRIDE" );

@@ -87,7 +87,7 @@ void CConfirmDialog::PerformLayout()
 {
 	BaseClass::PerformLayout();
 
-	vgui::Label* pBody = FindControl< vgui::Label >( "ExplanationLabel" );
+	auto* pBody = FindControl< vgui::Label >( "ExplanationLabel" );
 	if ( pBody )
 	{
 		pBody->SizeToContents();
@@ -337,7 +337,7 @@ void CTFGenericConfirmDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 	SetXToRed( m_pConfirmButton );
 	SetXToRed( m_pCancelButton );
 
-	CExLabel *pTitle = dynamic_cast< CExLabel* >( FindChildByName( "TitleLabel" ) );
+	auto *pTitle = dynamic_cast< CExLabel* >( FindChildByName( "TitleLabel" ) );
 	if ( pTitle )
 	{
 		pTitle->SetText( m_pTitle );

@@ -44,7 +44,7 @@ END_DATADESC()
 
 bool CanOverrideEnvZoomOwner( CBaseEntity *pZoomOwner )
 {
-	CEnvZoom *pZoom = dynamic_cast<CEnvZoom*>(pZoomOwner );
+	auto *pZoom = dynamic_cast<CEnvZoom*>(pZoomOwner );
 
 	if ( pZoom == nullptr || ( pZoom && pZoom->HasSpawnFlags( ENV_ZOOM_OVERRIDE ) == false ) )
 		 return false;
@@ -56,7 +56,7 @@ float GetZoomOwnerDesiredFOV( CBaseEntity *pZoomOwner )
 {
 	if ( CanOverrideEnvZoomOwner( pZoomOwner ) )
 	{
-		CEnvZoom *pZoom = dynamic_cast<CEnvZoom*>( pZoomOwner );
+		auto *pZoom = dynamic_cast<CEnvZoom*>( pZoomOwner );
 
 		return pZoom->GetFOV();
 	}

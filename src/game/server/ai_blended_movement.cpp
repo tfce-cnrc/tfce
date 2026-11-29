@@ -456,7 +456,7 @@ int CAI_BlendedMotor::GetInteriorSequence( int fromSequence )
 		{
 			const char *szActivity = pkvInterior->GetString();
 		
-			Activity activity = ( Activity )GetOuter()->LookupActivity( szActivity );
+			auto activity = ( Activity )GetOuter()->LookupActivity( szActivity );
 			if ( activity != ACT_INVALID )
 			{
 				m_nInteriorSequence = GetOuter()->SelectWeightedSequence( GetOuter()->TranslateActivity( activity ), fromSequence );

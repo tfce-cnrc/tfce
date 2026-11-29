@@ -570,7 +570,7 @@ void CAmbientGeneric::SetTransmit( CCheckTransmitInfo *pInfo, bool bAlways )
 		return;
 
 	Assert( pInfo->m_pClientEnt );
-	CBaseEntity *pClient = (CBaseEntity*)(pInfo->m_pClientEnt->GetUnknown());
+	auto *pClient = (CBaseEntity*)(pInfo->m_pClientEnt->GetUnknown());
 	if ( !pClient )
 		return;
 

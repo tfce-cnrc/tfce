@@ -104,7 +104,7 @@ void C_Hairball::CHairballDelegate::ApplyConstraints( CSimplePhysics::CNode *pNo
 				float flDistSqr = vTo.LengthSqr();
 				if( flDistSqr > flSpringDistSqr )
 				{
-					float flDist = (float)sqrt( flDistSqr );
+					auto flDist = (float)sqrt( flDistSqr );
 					vTo *= 1 - (m_pParent->m_flSpringDist / flDist);
 
 					vNode1 -= vTo * 0.5f;
@@ -331,7 +331,7 @@ void CreateHairballCallback()
 {
 	for ( int i=0; i < 20; i++ )
 	{
-		C_Hairball *pHairball = new C_Hairball;
+		auto *pHairball = new C_Hairball;
 		pHairball->Init();
 		
 		// Put it a short distance in front of the player.

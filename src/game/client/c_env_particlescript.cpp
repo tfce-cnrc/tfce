@@ -131,7 +131,7 @@ void C_EnvParticleScript::CreateParticle( const char *pAttachmentName, const cha
 
 	// Get the sprite materials
 	PMaterialHandle hMat = m_ParticleEffect.FindOrAddMaterial( pSpriteName );
-	ParticleScriptParticle_t *pParticle = 
+	auto *pParticle = 
 		(ParticleScriptParticle_t*)m_ParticleEffect.AddParticle(sizeof(ParticleScriptParticle_t), hMat);
 
 	if ( pParticle == nullptr )
@@ -182,13 +182,13 @@ void C_EnvParticleScript::DestroyAllParticles( const char *pAttachmentName )
 		return;
 
 	int nCount = m_ParticleEffect.GetNumActiveParticles();
-	Particle** ppParticles = (Particle**)stackalloc( nCount * sizeof(Particle*) );
+	auto** ppParticles = (Particle**)stackalloc( nCount * sizeof(Particle*) );
 	int nActualCount = m_ParticleEffect.GetActiveParticleList( nCount, ppParticles );
 	Assert( nActualCount == nCount );
 
 	for ( int i = 0; i < nActualCount; ++i )
 	{
-		ParticleScriptParticle_t *pParticle = (ParticleScriptParticle_t*)ppParticles[i];
+		auto *pParticle = (ParticleScriptParticle_t*)ppParticles[i];
 		if ( pParticle->m_nAttachment == nAttachment )
 		{
 			// Mark for deletion
@@ -200,13 +200,13 @@ void C_EnvParticleScript::DestroyAllParticles( const char *pAttachmentName )
 void C_EnvParticleScript::DestroyAllParticles( )
 {
 	int nCount = m_ParticleEffect.GetNumActiveParticles();
-	Particle** ppParticles = (Particle**)stackalloc( nCount * sizeof(Particle*) );
+	auto** ppParticles = (Particle**)stackalloc( nCount * sizeof(Particle*) );
 	int nActualCount = m_ParticleEffect.GetActiveParticleList( nCount, ppParticles );
 	Assert( nActualCount == nCount );
 
 	for ( int i = 0; i < nActualCount; ++i )
 	{
-		ParticleScriptParticle_t *pParticle = (ParticleScriptParticle_t*)ppParticles[i];
+		auto *pParticle = (ParticleScriptParticle_t*)ppParticles[i];
 
 		// Mark for deletion
 		pParticle->m_nAttachment = -1;
@@ -256,7 +256,7 @@ void C_EnvParticleScript::FireEvent( const Vector& origin, const QAngle& angles,
 //-----------------------------------------------------------------------------
 void C_EnvParticleScript::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const ParticleScriptParticle_t* pParticle = (const ParticleScriptParticle_t*)pIterator->GetFirst();
+	const auto* pParticle = (const ParticleScriptParticle_t*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		Vector vecRenderPos;
@@ -272,7 +272,7 @@ void C_EnvParticleScript::RenderParticles( CParticleRenderIterator *pIterator )
 
 void C_EnvParticleScript::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	ParticleScriptParticle_t* pParticle = (ParticleScriptParticle_t*)pIterator->GetFirst();
+	auto* pParticle = (ParticleScriptParticle_t*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Here's how we retire particles

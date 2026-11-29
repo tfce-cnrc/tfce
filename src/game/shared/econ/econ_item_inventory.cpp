@@ -93,7 +93,7 @@ bool CInventoryListLess::Less( const CEconItemView &src1, const CEconItemView &s
 	// Necessary if your inventory packs a bunch of info into the position instead of using it just as a position.
 	if ( pCtx )
 	{
-		CPlayerInventory *pInv = (CPlayerInventory*)pCtx;
+		auto *pInv = (CPlayerInventory*)pCtx;
 		iPos1 = pInv->ExtractInventorySortPosition( iPos1 );
 		iPos2 = pInv->ExtractInventorySortPosition( iPos2 );
 	}
@@ -656,7 +656,7 @@ void CInventoryManager::CleanAckFile( void )
 		KeyValues *pKVItem = m_pkvItemClientAckFile->GetFirstSubKey();
 		while ( pKVItem != nullptr )
 		{
-			itemid_t ulID = (itemid_t)Q_atoi64( pKVItem->GetName() );
+			auto ulID = (itemid_t)Q_atoi64( pKVItem->GetName() );
 			if ( pInventory->GetInventoryItemByItemID(ulID) == nullptr )
 			{
 				KeyValues *pTmp = pKVItem->GetNextKey();

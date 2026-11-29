@@ -60,7 +60,7 @@ void CExplanationManager::OnChildAdded( VPANEL child )
 {
 	BaseClass::OnChildAdded( child );
 
-	CExplanationPopup *pPopup = dynamic_cast< CExplanationPopup* >( ipanel()->GetPanel(child, GetControlsModuleName()) );
+	auto *pPopup = dynamic_cast< CExplanationPopup* >( ipanel()->GetPanel(child, GetControlsModuleName()) );
 	if ( pPopup )
 	{
 		m_vecPopups.AddToTail( pPopup );

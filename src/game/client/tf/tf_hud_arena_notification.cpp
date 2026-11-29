@@ -125,7 +125,7 @@ void CHudArenaNotification::FireGameEvent( IGameEvent * event )
 		if ( !pTeam )
 			return;
 
-		CBaseHudChat *hudChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+		auto *hudChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 
 		wchar_t wStreak[6];
 		_snwprintf( wStreak, ARRAYSIZE( wStreak ), L"%i", iStreak );

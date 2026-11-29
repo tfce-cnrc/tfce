@@ -705,7 +705,7 @@ void CBaseDoor::ChainUse( void )
 		if ( ent == this )
 			continue;
 
-		CBaseDoor *door = dynamic_cast< CBaseDoor * >( ent );
+		auto *door = dynamic_cast< CBaseDoor * >( ent );
 		if ( door )
 		{
 			door->SetChaining( true );
@@ -730,7 +730,7 @@ void CBaseDoor::ChainTouch( CBaseEntity *pOther )
 		if ( ent == this )
 			continue;
 
-		CBaseDoor *door = dynamic_cast< CBaseDoor * >( ent );
+		auto *door = dynamic_cast< CBaseDoor * >( ent );
 		if ( door )
 		{
 			door->SetChaining( true );
@@ -1077,7 +1077,7 @@ int CBaseDoor::GetDoorMovementGroup( CBaseDoor *pDoorList[], int listMax )
 				if ( !pTarget )
 					break;
 
-				CBaseDoor *pDoor = dynamic_cast<CBaseDoor *>(pTarget);
+				auto *pDoor = dynamic_cast<CBaseDoor *>(pTarget);
 
 				if ( pDoor && count < listMax )
 				{

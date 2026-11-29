@@ -494,7 +494,7 @@ void CCharInfoLoadoutSubPanel::OnCommand( const char *command )
 		const CEconItemSchema::ItemDefinitionMap_t& mapItemDefs = ItemSystem()->GetItemSchema()->GetItemDefinitionMap();
 		FOR_EACH_MAP_FAST( mapItemDefs, i )
 		{
-			CTFItemDefinition *pData = assert_cast< CTFItemDefinition* >( mapItemDefs[i] );
+			auto *pData = assert_cast< CTFItemDefinition* >( mapItemDefs[i] );
 
 			if ( pData->GetDefaultLoadoutSlot() == LOADOUT_POSITION_PRIMARY ||
 				 pData->GetDefaultLoadoutSlot() == LOADOUT_POSITION_SECONDARY ||
@@ -912,7 +912,7 @@ void CCharInfoLoadoutSubPanel::OnTick( void )
 		{
 			tf_explanations_charinfopanel.SetValue( 1 );
 
-			CExplanationPopup *pPopup = dynamic_cast<CExplanationPopup*>( FindChildByName("StartExplanation") );
+			auto *pPopup = dynamic_cast<CExplanationPopup*>( FindChildByName("StartExplanation") );
 			if ( pPopup )
 			{
 				pPopup->Popup();

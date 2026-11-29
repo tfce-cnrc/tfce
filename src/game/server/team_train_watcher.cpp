@@ -424,7 +424,7 @@ void CTeamTrainWatcher::FireGameEvent( IGameEvent *event )
 		// Josh: This comes straight through, server->server
 		// from a GetRefEHandle().ToInt() so this is safe.
 		CBaseHandle hNode = CBaseHandle::UnsafeFromIndex( event->GetInt( "index" ) );
-		CPathTrack *pNode = dynamic_cast< CPathTrack* >( CBaseEntity::Instance( hNode ) );
+		auto *pNode = dynamic_cast< CPathTrack* >( CBaseEntity::Instance( hNode ) );
 
 		if ( pNode )
 		{
@@ -650,7 +650,7 @@ void CTeamTrainWatcher::InternalSetNumTrainCappers( int iNumCappers, CBaseEntity
 
 	// inputdata.pCaller is hopefully an area capture
 	// lets see if its blocked, and not start receding if it is
-	CTriggerAreaCapture *pAreaCap = dynamic_cast<CTriggerAreaCapture *>( pTrigger );
+	auto *pAreaCap = dynamic_cast<CTriggerAreaCapture *>( pTrigger );
 	if ( pAreaCap )
 	{
 		m_bCapBlocked = pAreaCap->IsBlocked();
@@ -768,7 +768,7 @@ void CTeamTrainWatcher::FindGlowEntity( void )
 		CBaseEntity *pGlowEnt = nullptr;
 
 		// first try to find a phys_constraint relationship with the train
-		CPhysFixed *pPhysConstraint = dynamic_cast<CPhysFixed*>( gEntList.FindEntityByClassname( nullptr, "phys_constraint" ) );
+		auto *pPhysConstraint = dynamic_cast<CPhysFixed*>( gEntList.FindEntityByClassname( nullptr, "phys_constraint" ) );
 		while ( pPhysConstraint )
 		{
 			string_t iszName1 = pPhysConstraint->GetNameAttach1();
@@ -791,7 +791,7 @@ void CTeamTrainWatcher::FindGlowEntity( void )
 		if ( !pGlowEnt )
 		{
 			// if we're here, we haven't found the glow entity yet...try all of the prop_dynamic entities
-			CDynamicProp *pPropDynamic = dynamic_cast<CDynamicProp*>( gEntList.FindEntityByClassname( nullptr, "prop_dynamic" ) );
+			auto *pPropDynamic = dynamic_cast<CDynamicProp*>( gEntList.FindEntityByClassname( nullptr, "prop_dynamic" ) );
 			while ( pPropDynamic )
 			{
 				if ( pPropDynamic->GetParent() == m_hTrain )
@@ -852,7 +852,7 @@ void CTeamTrainWatcher::WatcherActivate( void )
 		{
 			for ( int i=0; i<ITriggerAreaCaptureAutoList::AutoList().Count(); ++i )
 			{
-				CTriggerAreaCapture *pArea = static_cast< CTriggerAreaCapture * >( ITriggerAreaCaptureAutoList::AutoList()[i] );
+				auto *pArea = static_cast< CTriggerAreaCapture * >( ITriggerAreaCaptureAutoList::AutoList()[i] );
 				if ( pArea->GetParent() == m_hTrain.Get() )
 				{
 					// this is the capture area we care about, so let it know that we want updates on the capture numbers
@@ -863,7 +863,7 @@ void CTeamTrainWatcher::WatcherActivate( void )
 		}
 
 		// init the sprites (if any)
-		CEnvSpark *pSpark = dynamic_cast<CEnvSpark*>( gEntList.FindEntityByName( nullptr, m_iszSparkName ) );
+		auto *pSpark = dynamic_cast<CEnvSpark*>( gEntList.FindEntityByName( nullptr, m_iszSparkName ) );
 		while ( pSpark )
 		{
 			m_Sparks.AddToTail( pSpark );
@@ -877,8 +877,8 @@ void CTeamTrainWatcher::WatcherActivate( void )
 	int i;
 	for ( i = 0 ; i < MAX_CONTROL_POINTS ; i++ )
 	{
-		CPathTrack *pPathTrack = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( nullptr, m_iszLinkedPathTracks[i] ) );
-		CTeamControlPoint *pCP = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( nullptr, m_iszLinkedCPs[i] ) );
+		auto *pPathTrack = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( nullptr, m_iszLinkedPathTracks[i] ) );
+		auto *pCP = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( nullptr, m_iszLinkedCPs[i] ) );
 		if ( pPathTrack && pCP )
 		{
 			m_CPLinks[m_iNumCPLinks].hPathTrack = pPathTrack;

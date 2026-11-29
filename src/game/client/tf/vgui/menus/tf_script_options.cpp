@@ -156,7 +156,7 @@ void CTFScriptOptionsTab::CreateControls()
 		if ( pObj->type == O_OBSOLETE || !ShouldShowObject( pObj ) )
 			continue;
 
-		mpcontrol_t *pCtrl = new mpcontrol_t( m_pListPanel, "mpcontrol_t" );
+		auto *pCtrl = new mpcontrol_t( m_pListPanel, "mpcontrol_t" );
 		pCtrl->type = pObj->type;
 
 		// Force it to invalidate scheme now, so we can change color afterwards and have it persist
@@ -166,7 +166,7 @@ void CTFScriptOptionsTab::CreateControls()
 		{
 		case O_BOOL:
 			{
-				CheckButton *pBox = new CheckButton( pCtrl, "DescCheckButton", pObj->prompt );
+				auto *pBox = new CheckButton( pCtrl, "DescCheckButton", pObj->prompt );
 				pBox->SetSelected( pObj->fcurValue != 0.0f );
 				pBox->InvalidateLayout( true, true );
 				TFOptions_StyleCheckButton( pBox, pScheme );
@@ -182,7 +182,7 @@ void CTFScriptOptionsTab::CreateControls()
 		case O_STRING:
 		case O_NUMBER:
 			{
-				TextEntry *pEdit = new TextEntry( pCtrl, "DescTextEntry" );
+				auto *pEdit = new TextEntry( pCtrl, "DescTextEntry" );
 				pEdit->InsertString( pObj->curValue );
 				pEdit->SetFont( hTextFont );
 				pEdit->InvalidateLayout( true, true );
@@ -192,7 +192,7 @@ void CTFScriptOptionsTab::CreateControls()
 			}
 		case O_LIST:
 			{
-				ComboBox *pCombo = new ComboBox( pCtrl, "DescComboBox", 5, false );
+				auto *pCombo = new ComboBox( pCtrl, "DescComboBox", 5, false );
 
 				// track which row matches the current value
 				int iRow = -1;

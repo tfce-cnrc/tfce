@@ -52,7 +52,7 @@ CON_COMMAND( showinfo, "Shows a info panel: <type> <title> <message> [<command n
 
 	 if ( panel )
 	 {
-		 KeyValues *kv = new KeyValues("data");
+		 auto *kv = new KeyValues("data");
 		 kv->SetInt( "type", Q_atoi(args[ 1 ]) );
 		 kv->SetString( "title", args[ 2 ] );
 		 kv->SetString( "message", args[ 3 ] );
@@ -167,7 +167,7 @@ void CTextWindow::ShowURL( const char *URL, bool bAllowUserToDisable )
 		Msg( "CTextWindow::ShowURL( %s )\n", URL );
 	#endif
 
-	ClientModeShared *mode = ( ClientModeShared * )GetClientModeNormal();
+	auto *mode = ( ClientModeShared * )GetClientModeNormal();
 	if ( ( bAllowUserToDisable && cl_disablehtmlmotd.GetBool() ) || !mode->IsHTMLInfoPanelAllowed() )
 	{
 		Warning( "Blocking HTML info panel '%s'; Using plaintext instead.\n", URL );

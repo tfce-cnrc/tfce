@@ -506,7 +506,7 @@ void CGibShooter::InitPointGib( CGib *pGib, const Vector &vecShootDir, float flS
 		{
 			pGib->SetSprite( CSprite::SpriteCreate( STRING( GetModelName() ), pGib->GetAbsOrigin(), false ) );
 
-			CSprite *pSprite = (CSprite*)pGib->GetSprite();
+			auto *pSprite = (CSprite*)pGib->GetSprite();
 
 			if ( pSprite )
 			{
@@ -824,7 +824,7 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 IRotorWashShooter *GetRotorWashShooter( CBaseEntity *pEntity )
 {
-	CRotorWashShooter *pShooter = dynamic_cast<CRotorWashShooter*>(pEntity);
+	auto *pShooter = dynamic_cast<CRotorWashShooter*>(pEntity);
 	return pShooter;
 }
 
@@ -1311,7 +1311,7 @@ void CEnvBeverage::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE 
 		return;
 	}
 
-	CBaseAnimating *pCan = (CBaseAnimating *)CBaseEntity::Create( "item_sodacan", GetLocalOrigin(), GetLocalAngles(), this );
+	auto *pCan = (CBaseAnimating *)CBaseEntity::Create( "item_sodacan", GetLocalOrigin(), GetLocalAngles(), this );
 
 	if ( m_nBeverageType == 6 )
 	{
@@ -1421,7 +1421,7 @@ void CItemSoda::CanTouch ( CBaseEntity *pOther )
 	if ( GetOwnerEntity() )
 	{
 		// tell the machine the can was taken
-		CEnvBeverage *bev = (CEnvBeverage *)GetOwnerEntity();
+		auto *bev = (CEnvBeverage *)GetOwnerEntity();
 		bev->m_CanInDispenser = false;
 	}
 
@@ -2250,7 +2250,7 @@ void CEnvQuadraticBeam::Spawn()
 
 CEnvQuadraticBeam *CreateQuadraticBeam( const char *pSpriteName, const Vector &start, const Vector &control, const Vector &end, float width, CBaseEntity *pOwner )
 {
-	CEnvQuadraticBeam *pBeam = (CEnvQuadraticBeam *)CBaseEntity::Create( "env_quadraticbeam", start, vec3_angle, pOwner );
+	auto *pBeam = (CEnvQuadraticBeam *)CBaseEntity::Create( "env_quadraticbeam", start, vec3_angle, pOwner );
 	UTIL_SetModel( pBeam, pSpriteName );
 	pBeam->SetSpline( control, end );
 	pBeam->SetScrollRate( 0.0 );

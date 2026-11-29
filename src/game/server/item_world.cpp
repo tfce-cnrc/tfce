@@ -340,10 +340,10 @@ bool UTIL_ItemCanBeTouchedByPlayer( CBaseEntity *pItem, CBasePlayer *pPlayer )
 
 #ifdef TF_DLL
 	//Plague powerup carrier collects health kits in a radius so we want to skip the occlusion trace
-	CTFPlayer *pTFPlayer = dynamic_cast<CTFPlayer*>( pPlayer );
+	auto *pTFPlayer = dynamic_cast<CTFPlayer*>( pPlayer );
 	if ( pTFPlayer && ( pTFPlayer->m_Shared.GetCarryingRuneType() == RUNE_PLAGUE ) )
 	{
-		CHealthKit *pHealthKit = dynamic_cast<CHealthKit*>( pItem );
+		auto *pHealthKit = dynamic_cast<CHealthKit*>( pItem );
 		if ( pHealthKit )
 			return true;
 	}
@@ -364,7 +364,7 @@ bool UTIL_ItemCanBeTouchedByPlayer( CBaseEntity *pItem, CBasePlayer *pPlayer )
 	if ( tr.fraction < 1.0f )
 	{
 #ifdef TF_DLL
-		CObjectTeleporter *pTeleporter = dynamic_cast<CObjectTeleporter *>( tr.m_pEnt );
+		auto *pTeleporter = dynamic_cast<CObjectTeleporter *>( tr.m_pEnt );
 		if ( !pTeleporter )
 			return false;
 #else
@@ -403,7 +403,7 @@ void CItem::ItemTouch( CBaseEntity *pOther )
 	if ( !pOther->IsPlayer() )
 		return;
 
-	CBasePlayer *pPlayer = (CBasePlayer *)pOther;
+	auto *pPlayer = (CBasePlayer *)pOther;
 
 	// Must be a valid pickup scenario (no blocking). Though this is a more expensive
 	// check than some that follow, this has to be first Obecause it's the only one
@@ -429,7 +429,7 @@ void CItem::ItemTouch( CBaseEntity *pOther )
 		m_OnPlayerTouch.FireOutput(pOther, this);
 
 #if TF_DLL
-		CHealthKit *pHealthKit = dynamic_cast<CHealthKit*>( this );
+		auto *pHealthKit = dynamic_cast<CHealthKit*>( this );
 		if ( pHealthKit )
 		{
 			CTFPlayer *pTFPlayer = ToTFPlayer( pPlayer );

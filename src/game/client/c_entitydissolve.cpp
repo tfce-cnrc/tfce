@@ -565,7 +565,7 @@ void C_EntityDissolve::ClientThink( void )
 		{
 			Release();
 
-			C_ClientRagdoll *pRagdoll = dynamic_cast <C_ClientRagdoll *> ( pEnt );
+			auto *pRagdoll = dynamic_cast <C_ClientRagdoll *> ( pEnt );
 
 			if ( pRagdoll )
 			{

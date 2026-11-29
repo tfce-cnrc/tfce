@@ -226,7 +226,7 @@ void CVoiceStatus::DrawHeadLabels()
 		if ( !pClient || pClient->IsDormant() )
 			continue;
 
-		C_BasePlayer *pPlayer = dynamic_cast<C_BasePlayer*>(pClient);
+		auto *pPlayer = dynamic_cast<C_BasePlayer*>(pClient);
 		if ( !pPlayer )
 			continue;
 

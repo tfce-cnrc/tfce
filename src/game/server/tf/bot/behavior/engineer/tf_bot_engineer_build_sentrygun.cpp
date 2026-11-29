@@ -58,7 +58,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildSentryGun::Update( CTFBot *me, float i
 		return Done( "Ouch! I'm under attack" );
 	}
 
-	CObjectSentrygun *mySentry = (CObjectSentrygun *)me->GetObjectOfType( OBJ_SENTRYGUN );
+	auto *mySentry = (CObjectSentrygun *)me->GetObjectOfType( OBJ_SENTRYGUN );
 	if ( mySentry )
 	{
 		return Done( "Sentry built" );
@@ -107,7 +107,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildSentryGun::Update( CTFBot *me, float i
 	if ( m_sentryBuildHint != nullptr )
 	{
 		// directly create a sentry gun at the precise position and orientation desired
-		CObjectSentrygun *mySentry = (CObjectSentrygun *)CreateEntityByName( "obj_sentrygun" );
+		auto *mySentry = (CObjectSentrygun *)CreateEntityByName( "obj_sentrygun" );
 		if ( mySentry )
 		{
 			m_sentryBuildHint->IncrementUseCount();
@@ -124,7 +124,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildSentryGun::Update( CTFBot *me, float i
 	{
 		// no precise build location - go through the normal build process
 
-		CTFWeaponBuilder *builder = dynamic_cast< CTFWeaponBuilder * >( me->GetActiveTFWeapon() );
+		auto *builder = dynamic_cast< CTFWeaponBuilder * >( me->GetActiveTFWeapon() );
 		if ( !builder || builder->GetType() != OBJ_SENTRYGUN || builder->m_hObjectBeingBuilt == nullptr )
 		{
 			// at home position, build a sentry (switch to the sentry builder "gun")
@@ -135,7 +135,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildSentryGun::Update( CTFBot *me, float i
 		// orient sentry towards where enemies enter this region
 		if ( m_needToAimSentry )
 		{
-			CTFNavArea *myArea = (CTFNavArea *)me->GetLastKnownArea();
+			auto *myArea = (CTFNavArea *)me->GetLastKnownArea();
 			if ( myArea )
 			{
 				CUtlVector< CTFNavArea * > invasionVector;

@@ -70,7 +70,7 @@ void CComboBoxBackpackOverlayDialogBase::ApplySchemeSettings( vgui::IScheme *pSc
 		m_pComboBox->AddActionSignalTarget( this );
 	}
 
-	CExLabel *pTitleLabel = dynamic_cast<CExLabel *>( FindChildByName( "TitleLabel" ) );
+	auto *pTitleLabel = dynamic_cast<CExLabel *>( FindChildByName( "TitleLabel" ) );
 	if ( pTitleLabel )
 	{
 		pTitleLabel->SetText( GetTitleLabelLocalizationToken() );
@@ -131,8 +131,8 @@ void CComboBoxBackpackOverlayDialogBase::OnTextChanged( KeyValues *data )
 	if ( !m_pComboBox )
 		return;
 
-	Panel *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
-	vgui::ComboBox *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
+	auto *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
+	auto *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
 
 	if ( pComboBox == m_pComboBox )
 	{
@@ -153,7 +153,7 @@ void CStyleSelectDialog::PopulateComboBoxOptions()
 	{
 		const style_index_t unCurrentStyle = pItem->GetItemStyle();
 
-		KeyValues *pKeyValues = new KeyValues( "data" );
+		auto *pKeyValues = new KeyValues( "data" );
 		for ( style_index_t i=0; i<pItem->GetStaticData()->GetNumStyles(); i++ )
 		{
 			const CEconStyleInfo *pStyle = pItem->GetStaticData()->GetStyleInfo( i );

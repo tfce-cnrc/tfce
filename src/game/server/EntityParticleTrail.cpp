@@ -188,7 +188,7 @@ void CEntityParticleTrail::Destroy( CBaseEntity *pTarget, const EntityParticleTr
 	for ( CBaseEntity *pChild = pTarget->FirstMoveChild(); pChild; pChild = pNext )
 	{
 		pNext = pChild->NextMovePeer();
-		CEntityParticleTrail *pTrail = dynamic_cast<CEntityParticleTrail*>(pChild);
+		auto *pTrail = dynamic_cast<CEntityParticleTrail*>(pChild);
 		if ( !pTrail || (pTrail->m_iMaterialName != iMaterialName) )
 			continue;
 

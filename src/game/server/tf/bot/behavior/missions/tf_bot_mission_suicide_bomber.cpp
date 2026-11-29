@@ -59,7 +59,7 @@ ActionResult< CTFBot >	CTFBotMissionSuicideBomber::Update( CTFBot *me, float int
 			// Send out an event
 			if ( m_bWasSuccessful && m_victim && m_victim->IsBaseObject() )
 			{
-				CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( m_victim.Get() );
+				auto *sentry = dynamic_cast< CObjectSentrygun * >( m_victim.Get() );
 				if ( sentry && sentry->GetOwner() )
 				{
 					CTFPlayer *pOwner = ToTFPlayer( sentry->GetOwner() );
@@ -104,7 +104,7 @@ ActionResult< CTFBot >	CTFBotMissionSuicideBomber::Update( CTFBot *me, float int
 		// if the engineer is carrying his sentry, he becomes the victim
 		if ( m_victim->IsBaseObject() )
 		{
-			CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( m_victim.Get() );
+			auto *sentry = dynamic_cast< CObjectSentrygun * >( m_victim.Get() );
 			if ( sentry && sentry->IsCarried() && sentry->GetOwner() )
 			{
 				// path to the engineer carrying the sentry

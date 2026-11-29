@@ -471,7 +471,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByClassname( CBaseEntity *pStartEntity
 
 	for ( ;pInfo; pInfo = pInfo->m_pNext )
 	{
-		CBaseEntity *pEntity = (CBaseEntity *)pInfo->m_pEntity;
+		auto *pEntity = (CBaseEntity *)pInfo->m_pEntity;
 		if ( !pEntity )
 		{
 			DevWarning( "NULL entity in global entity list!\n" );
@@ -586,7 +586,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByName( CBaseEntity *pStartEntity, con
 
 	for ( ;pInfo; pInfo = pInfo->m_pNext )
 	{
-		CBaseEntity *ent = (CBaseEntity *)pInfo->m_pEntity;
+		auto *ent = (CBaseEntity *)pInfo->m_pEntity;
 		if ( !ent )
 		{
 			DevWarning( "NULL entity in global entity list!\n" );
@@ -619,7 +619,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByModel( CBaseEntity *pStartEntity, co
 
 	for ( ;pInfo; pInfo = pInfo->m_pNext )
 	{
-		CBaseEntity *ent = (CBaseEntity *)pInfo->m_pEntity;
+		auto *ent = (CBaseEntity *)pInfo->m_pEntity;
 		if ( !ent )
 		{
 			DevWarning( "NULL entity in global entity list!\n" );
@@ -654,7 +654,7 @@ CBaseEntity	*CGlobalEntityList::FindEntityByTarget( CBaseEntity *pStartEntity, c
 
 	for ( ;pInfo; pInfo = pInfo->m_pNext )
 	{
-		CBaseEntity *ent = (CBaseEntity *)pInfo->m_pEntity;
+		auto *ent = (CBaseEntity *)pInfo->m_pEntity;
 		if ( !ent )
 		{
 			DevWarning( "NULL entity in global entity list!\n" );
@@ -689,7 +689,7 @@ CBaseEntity *CGlobalEntityList::FindEntityInSphere( CBaseEntity *pStartEntity, c
 
 	for ( ;pInfo; pInfo = pInfo->m_pNext )
 	{
-		CBaseEntity *ent = (CBaseEntity *)pInfo->m_pEntity;
+		auto *ent = (CBaseEntity *)pInfo->m_pEntity;
 		if ( !ent )
 		{
 			DevWarning( "NULL entity in global entity list!\n" );
@@ -1019,7 +1019,7 @@ CBaseEntity *CGlobalEntityList::FindEntityClassNearestFacing( const Vector &orig
 
 	for ( ;pInfo; pInfo = pInfo->m_pNext )
 	{
-		CBaseEntity *ent = (CBaseEntity *)pInfo->m_pEntity;
+		auto *ent = (CBaseEntity *)pInfo->m_pEntity;
 		if ( !ent )
 		{
 			DevWarning( "NULL entity in global entity list!\n" );
@@ -1068,7 +1068,7 @@ CBaseEntity *CGlobalEntityList::FindEntityNearestFacing( const Vector &origin, c
 
 	for ( ;pInfo; pInfo = pInfo->m_pNext )
 	{
-		CBaseEntity *ent = (CBaseEntity *)pInfo->m_pEntity;
+		auto *ent = (CBaseEntity *)pInfo->m_pEntity;
 		if ( !ent )
 		{
 			DevWarning( "NULL entity in global entity list!\n" );
@@ -1371,7 +1371,7 @@ void CEntityTouchManager::FrameUpdatePostEntityThink()
 	if ( count )
 	{
 		// copy off the list
-		CBaseEntity **ents = (CBaseEntity **)stackalloc( sizeof(CBaseEntity *) * count );
+		auto **ents = (CBaseEntity **)stackalloc( sizeof(CBaseEntity *) * count );
 		memcpy( ents, m_updateList.Base(), sizeof(CBaseEntity *) * count );
 		// clear it
 		m_updateList.RemoveAll();
@@ -1486,7 +1486,7 @@ public:
 				ClientPutInServer( pEdict, "unnamed" );
 				ClientActive( pEdict, false );
 
-				CBasePlayer *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
+				auto *pPlayer = ( CBasePlayer * )CBaseEntity::Instance( pEdict );
 				SceneManager_ClientActive( pPlayer );
 			}
 		}
@@ -1612,7 +1612,7 @@ CON_COMMAND(report_touchlinks, "Lists all touchlinks")
 	{
 		if ( !pClassname || FClassnameIs(pEntity, pClassname) )
 		{
-			touchlink_t *root = ( touchlink_t * )pEntity->GetDataObject( TOUCHLINK );
+			auto *root = ( touchlink_t * )pEntity->GetDataObject( TOUCHLINK );
 			if ( root )
 			{
 				touchlink_t *link = root->nextLink;

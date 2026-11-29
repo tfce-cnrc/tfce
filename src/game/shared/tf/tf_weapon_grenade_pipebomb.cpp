@@ -157,7 +157,7 @@ int	CTFGrenadePipebombProjectile::GetDamageType( void )
 void CTFGrenadePipebombProjectile::UpdateOnRemove( void )
 {
 	// Tell our launcher that we were removed
-	CTFPipebombLauncher *pLauncher = dynamic_cast<CTFPipebombLauncher*>( m_hLauncher.Get() );
+	auto *pLauncher = dynamic_cast<CTFPipebombLauncher*>( m_hLauncher.Get() );
 
 	if ( pLauncher )
 	{
@@ -228,7 +228,7 @@ void CTFGrenadePipebombProjectile::OnDataChanged(DataUpdateType_t updateType)
 		m_flCreationTime = gpGlobals->curtime;
 		m_bPulsed = false;
 
-		CTFPipebombLauncher *pLauncher = dynamic_cast<CTFPipebombLauncher*>( m_hLauncher.Get() );
+		auto *pLauncher = dynamic_cast<CTFPipebombLauncher*>( m_hLauncher.Get() );
 
 		if ( pLauncher )
 		{
@@ -440,7 +440,7 @@ CTFGrenadePipebombProjectile* CTFGrenadePipebombProjectile::Create( const Vector
 	}
 	
 	const char* pszBombClass = GetPipebombClass( iPipeBombDetonateType );
-	CTFGrenadePipebombProjectile *pGrenade = static_cast<CTFGrenadePipebombProjectile*>( CBaseEntity::CreateNoSpawn( pszBombClass, position, angles, pOwner ) );
+	auto *pGrenade = static_cast<CTFGrenadePipebombProjectile*>( CBaseEntity::CreateNoSpawn( pszBombClass, position, angles, pOwner ) );
 	if ( pGrenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly
@@ -631,7 +631,7 @@ bool CTFGrenadePipebombProjectile::DetonateStickies()
 		if ( pObjects[i]->GetTeamNumber() == GetLauncher()->GetTeamNumber() )
 			continue;
 
-		CTFGrenadePipebombProjectile *pGrenade = dynamic_cast < CTFGrenadePipebombProjectile*> ( pObjects[i] );
+		auto *pGrenade = dynamic_cast < CTFGrenadePipebombProjectile*> ( pObjects[i] );
 		if ( !pGrenade )
 			continue;
 
@@ -742,7 +742,7 @@ void CTFGrenadePipebombProjectile::PipebombTouch( CBaseEntity *pOther )
 		// Check to see if this is a respawn room.
 		if ( !pOther->IsPlayer() )
 		{
-			CFuncRespawnRoom *pRespawnRoom = dynamic_cast<CFuncRespawnRoom*>( pOther );
+			auto *pRespawnRoom = dynamic_cast<CFuncRespawnRoom*>( pOther );
 			if ( pRespawnRoom )
 			{
 				if ( !pRespawnRoom->PointIsWithin( vOrigin ) )
@@ -788,7 +788,7 @@ void CTFGrenadePipebombProjectile::PipebombTouch( CBaseEntity *pOther )
 
 					// Add this guy to our donk list.  If this grenade explodes and hits anyone on our launcher's
 					// donk list, they get minicrit
-					CTFGrenadeLauncher* pLauncher =  dynamic_cast<CTFGrenadeLauncher*>( GetLauncher() );
+					auto* pLauncher =  dynamic_cast<CTFGrenadeLauncher*>( GetLauncher() );
 					if( pLauncher )
 					{
 						pLauncher->AddDonkVictim( pOther );
@@ -1136,7 +1136,7 @@ void CTFGrenadePipebombProjectile::ArmThink( void )
 				if ( !pMedic )
 					continue;
 
-				CWeaponMedigun *pMedigun = dynamic_cast <CWeaponMedigun*>( pMedic->GetActiveTFWeapon() );
+				auto *pMedigun = dynamic_cast <CWeaponMedigun*>( pMedic->GetActiveTFWeapon() );
 				if ( pMedigun && pMedigun->IsReleasingCharge() && pMedigun->GetChargeType() == MEDIGUN_CHARGE_CRITICALBOOST )
 				{
 					m_CritMedics.AddToTail( pMedic );
@@ -1222,7 +1222,7 @@ void CTFGrenadePipebombProjectile::Deflected( CBaseEntity *pDeflectedBy, Vector&
 		CTakeDamageInfo info;
 
 		float flForceMultiplier = 1.0f;
-		ITFChargeUpWeapon *pWeapon = dynamic_cast<ITFChargeUpWeapon*>( pTFDeflector->GetActiveWeapon() );
+		auto *pWeapon = dynamic_cast<ITFChargeUpWeapon*>( pTFDeflector->GetActiveWeapon() );
 		if ( pWeapon )
 		{
 			flForceMultiplier = RemapValClamped( ( gpGlobals->curtime - pWeapon->GetChargeBeginTime() ),

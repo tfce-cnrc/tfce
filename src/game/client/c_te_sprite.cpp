@@ -83,7 +83,7 @@ static inline void RecordSprite( const Vector& start, int nModelIndex,
 		const model_t* pModel = (nModelIndex != 0) ? modelinfo->GetModel( nModelIndex ) : nullptr;
 		const char *pModelName = pModel ? modelinfo->GetModelName( pModel ) : "";
 
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_SPRITE_SINGLE );
  		msg->SetString( "name", "TE_Sprite" );

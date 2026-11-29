@@ -33,7 +33,7 @@ void TFBloodSprayCallback( Vector vecOrigin, Vector vecNormal, ClientEntityHandl
 
 	// determine if the bleeding player is underwater
 	bool bUnderwater = false;
-	C_TFPlayer *pPlayer = dynamic_cast<C_TFPlayer*>( ClientEntityList().GetBaseEntityFromHandle( hEntity ) );
+	auto *pPlayer = dynamic_cast<C_TFPlayer*>( ClientEntityList().GetBaseEntityFromHandle( hEntity ) );
 	if ( pPlayer && ( WL_Eyes == pPlayer->GetWaterLevel() )	)
 	{
 		bUnderwater = true;

@@ -2094,7 +2094,7 @@ void CommandNavCenterInWorld( void )
 	}
 
 	// Get the world's extent
-	CWorld *world = dynamic_cast< CWorld * >( CBaseEntity::Instance( INDEXENT( 0 ) ) );
+	auto *world = dynamic_cast< CWorld * >( CBaseEntity::Instance( INDEXENT( 0 ) ) );
 	if ( !world )
 		return;
 

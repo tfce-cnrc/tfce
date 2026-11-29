@@ -23,9 +23,9 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 void RecvProxy_HealingList(  const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_ObjectDispenser *pDispenser = (C_ObjectDispenser*)pStruct;
+	auto *pDispenser = (C_ObjectDispenser*)pStruct;
 
-	CBaseHandle *pHandle = (CBaseHandle*)(&(pDispenser->m_hHealingTargets[pData->m_iElement])); 
+	auto *pHandle = (CBaseHandle*)(&(pDispenser->m_hHealingTargets[pData->m_iElement])); 
 	RecvProxy_IntToEHandle( pData, pStruct, pHandle );
 
 	// update the heal beams
@@ -34,7 +34,7 @@ void RecvProxy_HealingList(  const CRecvProxyData *pData, void *pStruct, void *p
 
 void RecvProxyArrayLength_HealingArray( void *pStruct, int objectID, int currentArrayLength )
 {
-	C_ObjectDispenser *pDispenser = (C_ObjectDispenser*)pStruct;
+	auto *pDispenser = (C_ObjectDispenser*)pStruct;
 
 	if ( pDispenser->m_hHealingTargets.Size() != currentArrayLength )
 		pDispenser->m_hHealingTargets.SetSize( currentArrayLength );
@@ -150,7 +150,7 @@ void C_ObjectDispenser::UpdateEffects( void )
 		if ( pTarget )
 		{
 			// don't want to show this effect for stealthed spies
-			C_TFPlayer *pPlayer = dynamic_cast< C_TFPlayer * >( pTarget );
+			auto *pPlayer = dynamic_cast< C_TFPlayer * >( pTarget );
 			if ( pPlayer && ( pPlayer->m_Shared.IsStealthed() || pPlayer->m_Shared.InCond( TF_COND_STEALTHED_BLINK ) ) )
 				continue;
 

@@ -158,7 +158,7 @@ EventDesiredResult< CTFBot > CTFBotSeekAndDestroy::OnMoveToFailure( CTFBot *me, 
 //---------------------------------------------------------------------------------------------
 QueryResultType	CTFBotSeekAndDestroy::ShouldRetreat( const INextBot *meBot ) const
 {
-	CTFBot *me = (CTFBot *)meBot->GetEntity();
+	auto *me = (CTFBot *)meBot->GetEntity();
 
 	if ( me->IsPlayerClass( TF_CLASS_PYRO ) )
 	{

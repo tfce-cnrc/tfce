@@ -352,7 +352,7 @@ static void PromptAcceptReviveCallback( bool bCancel, void *pContext )
 {
 	if ( bCancel )
 	{
-		KeyValues *kv = new KeyValues( "MVM_Revive_Response" );
+		auto *kv = new KeyValues( "MVM_Revive_Response" );
 		kv->SetBool( "accepted", false );
 		engine->ServerCmdKeyValues( kv );
 	}
@@ -448,11 +448,11 @@ public:
 		if ( !m_hPlayer )
 			return;
 
-		C_TFPlayer *pPlayer = dynamic_cast< C_TFPlayer* >( m_hPlayer.Get() );
+		auto *pPlayer = dynamic_cast< C_TFPlayer* >( m_hPlayer.Get() );
 		if ( pPlayer && !pPlayer->IsDormant() )
 		{
 			// Ignore anim events that are also played on the client.
-			PlayerAnimEvent_t animEvent = (PlayerAnimEvent_t) m_iEvent.Get();
+			auto animEvent = (PlayerAnimEvent_t) m_iEvent.Get();
 			switch ( animEvent )
 			{
 			case PLAYERANIMEVENT_STUN_BEGIN:
@@ -970,7 +970,7 @@ void C_TFRagdoll::CreateTFRagdoll()
 		{
 			if ( pEntity->GetFollowedEntity() == this )
 			{
-				CEconEntity *pItem = dynamic_cast< CEconEntity * >( pEntity );
+				auto *pItem = dynamic_cast< CEconEntity * >( pEntity );
 				if ( pItem )
 				{
 					pItem->SetMaterialOverride( m_iTeam, materialOverrideFilename );
@@ -1415,7 +1415,7 @@ void C_TFRagdoll::ClientThink( void )
 			{
 				if ( pEntity->GetFollowedEntity() == this )
 				{
-					CEconEntity *pItem = dynamic_cast< CEconEntity * >( pEntity );
+					auto *pItem = dynamic_cast< CEconEntity * >( pEntity );
 					if ( pItem )
 					{
 						DissolveEntity( pItem );
@@ -1451,7 +1451,7 @@ void C_TFRagdoll::ClientThink( void )
 					{
 						if ( pEntity->GetFollowedEntity() == this )
 						{
-							CEconEntity *pItem = dynamic_cast< CEconEntity * >( pEntity );
+							auto *pItem = dynamic_cast< CEconEntity * >( pEntity );
 							if ( pItem )
 							{
 								pItem->AddEffects( EF_NODRAW );
@@ -1716,7 +1716,7 @@ void CSpyInvisProxy::OnBind( C_BaseEntity *pBaseEntity )
 	{
 		C_TFPlayer *pOwningPlayer = ToTFPlayer( pBaseEntity->GetOwnerEntity() );
 
-		C_TFRagdoll *pRagdoll = dynamic_cast< C_TFRagdoll* >( pBaseEntity );
+		auto *pRagdoll = dynamic_cast< C_TFRagdoll* >( pBaseEntity );
 		if ( !pRagdoll )
 		{
 			// check move parent and owner for cosmetics attached to the ragdoll
@@ -1803,7 +1803,7 @@ public:
 		}
 		else
 		{
-			IHasOwner *pOwnerInterface = dynamic_cast< IHasOwner* >( pEntity );
+			auto *pOwnerInterface = dynamic_cast< IHasOwner* >( pEntity );
 			if ( pOwnerInterface )
 			{
 				pPlayer = ToTFPlayer( pOwnerInterface->GetOwnerViaInterface() );
@@ -1855,7 +1855,7 @@ public:
 	
 		if ( pEntity->IsPlayer() )
 		{
-			C_TFPlayer *pPlayer = assert_cast< C_TFPlayer* >( pEntity );
+			auto *pPlayer = assert_cast< C_TFPlayer* >( pEntity );
 			// is the player burning?
 			if (  pPlayer->m_Shared.InCond( TF_COND_BURNING ) )
 			{
@@ -1865,7 +1865,7 @@ public:
 		else
 		{
 			// is the ragdoll burning?
-			C_TFRagdoll *pRagDoll = dynamic_cast< C_TFRagdoll* >( pEntity );
+			auto *pRagDoll = dynamic_cast< C_TFRagdoll* >( pEntity );
 			if ( pRagDoll )
 			{
 				flBurnStartTime = pRagDoll->GetBurnStartTime();
@@ -2010,7 +2010,7 @@ public:
 		Vector vResult = Vector( 1, 1, 1 );
 		int iVisibleTeam = 0;
 
-		IHasOwner *pOwnerInterface = dynamic_cast< IHasOwner* >( pEntity );
+		auto *pOwnerInterface = dynamic_cast< IHasOwner* >( pEntity );
 		if ( pOwnerInterface )
 		{
 			pPlayer = ToTFPlayer( pOwnerInterface->GetOwnerViaInterface() );
@@ -2287,11 +2287,11 @@ public:
 	{
 		Assert( m_pResult );
 
-		IClientRenderable *pRend = (IClientRenderable *)pC_BaseEntity;
+		auto *pRend = (IClientRenderable *)pC_BaseEntity;
 		C_BaseEntity *pEntity = pRend->GetIClientUnknown()->GetBaseEntity();
 		if ( pEntity )
 		{
-			C_LocalTempEntity* pTempEnt = dynamic_cast<C_LocalTempEntity*>(pEntity);
+			auto* pTempEnt = dynamic_cast<C_LocalTempEntity*>(pEntity);
 			if ( pTempEnt )
 			{
 				C_BaseEntity *pBaseEnt = cl_entitylist->GetEnt( pTempEnt->clientIndex );
@@ -2346,7 +2346,7 @@ public:
 		static float s_flNextEyeChange = 0;
 		static float s_flEyeDir = 0.005f;
 
-		C_TFWeaponSapper *pWeapon = dynamic_cast< C_TFWeaponSapper* >( pPlayer->Weapon_GetWeaponByType( TF_WPN_TYPE_BUILDING ) );
+		auto *pWeapon = dynamic_cast< C_TFWeaponSapper* >( pPlayer->Weapon_GetWeaponByType( TF_WPN_TYPE_BUILDING ) );
 		if ( pWeapon )
 		{
 			if ( pWeapon->IsWheatleyTalking() )
@@ -2420,7 +2420,7 @@ CEconItemView *GetEconItemViewFromProxyEntity( void *pEntity )
 {
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
 
-	IClientRenderable *pRend = (IClientRenderable *)pEntity;
+	auto *pRend = (IClientRenderable *)pEntity;
 	CBaseEntity *pBaseEntity = pRend ? pRend->GetIClientUnknown()->GetBaseEntity() : nullptr;
 	
 	// If an entity, find out what types it is and get the econ item view
@@ -2432,19 +2432,19 @@ CEconItemView *GetEconItemViewFromProxyEntity( void *pEntity )
 			return pAttribInterface->GetAttributeContainer()->GetItem();
 
 		// ViewModel Attachment (aka view model Weapon)
-		C_ViewmodelAttachmentModel *pViewModelAttachment = dynamic_cast<C_ViewmodelAttachmentModel*>( pBaseEntity );
+		auto *pViewModelAttachment = dynamic_cast<C_ViewmodelAttachmentModel*>( pBaseEntity );
 		if ( pViewModelAttachment && pViewModelAttachment->GetOuter() )
 		{
 			return pViewModelAttachment->GetOuter()->GetAttributeContainer()->GetItem();
 		}
 
-		CTFViewModel *pViewModel = dynamic_cast<CTFViewModel*>( pBaseEntity );
+		auto *pViewModel = dynamic_cast<CTFViewModel*>( pBaseEntity );
 		if ( pViewModel && pViewModel->GetWeapon() )
 		{
 			return pViewModel->GetWeapon()->GetAttributeContainer()->GetItem();
 		}
 
-		CTFDroppedWeapon *pDroppedWeapon = dynamic_cast<CTFDroppedWeapon*>( pBaseEntity );
+		auto *pDroppedWeapon = dynamic_cast<CTFDroppedWeapon*>( pBaseEntity );
 		if ( pDroppedWeapon && pDroppedWeapon->GetItem() && pDroppedWeapon->GetItem()->GetItemDefIndex() != INVALID_ITEM_DEF_INDEX )
 		{
 			return pDroppedWeapon->GetItem();
@@ -2453,7 +2453,7 @@ CEconItemView *GetEconItemViewFromProxyEntity( void *pEntity )
 	// No direct entity, might be a EconItem (PlayerModelPanels)
 	else
 	{
-		CEconItemView *pItem = dynamic_cast< CEconItemView* >( pRend );
+		auto *pItem = dynamic_cast< CEconItemView* >( pRend );
 		if ( pItem )
 		{
 			return pItem;
@@ -2468,7 +2468,7 @@ C_TFPlayer *GetOwnerFromProxyEntity( void *pEntity )
 {
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
 
-	IClientRenderable *pRend = ( IClientRenderable * ) pEntity;
+	auto *pRend = ( IClientRenderable * ) pEntity;
 	CBaseEntity *pBaseEntity = pRend ? pRend->GetIClientUnknown()->GetBaseEntity() : nullptr;
 
 	// If an entity, find out what types it is and get the econ item view
@@ -2568,7 +2568,7 @@ public:
 		if ( !pAttr_killstreak )
 			return;
 
-		IClientRenderable *pRend = (IClientRenderable *)pEntity;
+		auto *pRend = (IClientRenderable *)pEntity;
 		// Find the weapon and player and see if it has the attribute
 		if ( !pRend )
 			return;
@@ -2617,19 +2617,19 @@ public:
 		}
 		else	
 		{
-			CTFWeaponBase* pWeapon = dynamic_cast<CTFWeaponBase*>( pBaseEntity );
+			auto* pWeapon = dynamic_cast<CTFWeaponBase*>( pBaseEntity );
 			if ( !pWeapon )
 			{
 				for ( int i = 0; i < 1; ++i )
 				{
-					CEconWearable* pWearable = dynamic_cast<CEconWearable*>( pBaseEntity );
+					auto* pWearable = dynamic_cast<CEconWearable*>( pBaseEntity );
 					if ( pWearable )
 					{
 						pItem = pWearable->GetAttributeContainer()->GetItem();
 						pTFPlayer = ToTFPlayer( pWearable->GetOwnerEntity() );
 						break;
 					}
-					C_ViewmodelAttachmentModel *pModel = dynamic_cast<C_ViewmodelAttachmentModel*>( pBaseEntity );
+					auto *pModel = dynamic_cast<C_ViewmodelAttachmentModel*>( pBaseEntity );
 					if ( pModel )
 					{
 						if ( pModel->GetOuter() )
@@ -2645,7 +2645,7 @@ public:
 					}
 
 					// not a weapon, is a viewmodel
-					IHasOwner *pHasOwner = dynamic_cast<IHasOwner*>( pBaseEntity );
+					auto *pHasOwner = dynamic_cast<IHasOwner*>( pBaseEntity );
 					if ( pHasOwner )
 					{
 						// View model owner is player, so get the players active weapon
@@ -2871,7 +2871,7 @@ public:
 			// Check if the baseEntity is ready
 			if ( pBaseEntity )
 			{
-				CBaseAnimating *pAnimating = dynamic_cast< CBaseAnimating * > ( pBaseEntity );
+				auto *pAnimating = dynamic_cast< CBaseAnimating * > ( pBaseEntity );
 				if ( !pAnimating || !pAnimating->GetModelPtr() || pAnimating->GetModelPtr()->GetNumSeq() < pAnimating->GetSequence() )
 				{
 					return false;
@@ -3192,7 +3192,7 @@ public:
 		}
 		int nWear = EconWear_ToIntCategory( flWear );
 
-		uint32 unPaintKitDefIndex = uint32(-1);
+		auto unPaintKitDefIndex = uint32(-1);
 		if ( !GetPaintKitDefIndex( pItem, &unPaintKitDefIndex ) )
 		{
 			return;
@@ -3291,14 +3291,14 @@ EXPOSE_INTERFACE( CWeaponSkinProxy, IMaterialProxy, "WeaponSkin" IMATERIAL_PROXY
 //-----------------------------------------------------------------------------
 void RecvProxy_PlayerObjectList( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_TFPlayer *pPlayer = (C_TFPlayer*)pStruct;
-	CBaseHandle *pHandle = (CBaseHandle*)(&(pPlayer->m_aObjects[pData->m_iElement])); 
+	auto *pPlayer = (C_TFPlayer*)pStruct;
+	auto *pHandle = (CBaseHandle*)(&(pPlayer->m_aObjects[pData->m_iElement])); 
 	RecvProxy_IntToEHandle( pData, pStruct, pHandle );
 }
 
 void RecvProxyArrayLength_PlayerObjects( void *pStruct, int objectID, int currentArrayLength )
 {
-	C_TFPlayer *pPlayer = (C_TFPlayer*)pStruct;
+	auto *pPlayer = (C_TFPlayer*)pStruct;
 
 	if ( pPlayer->m_aObjects.Count() != currentArrayLength )
 	{
@@ -3677,7 +3677,7 @@ void C_TFPlayer::InventoryUpdated( CPlayerInventory *pInventory )
 { 
 	if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() )
 	{
-		CHudUpgradePanel *pUpgradePanel = GET_HUDELEMENT( CHudUpgradePanel );
+		auto *pUpgradePanel = GET_HUDELEMENT( CHudUpgradePanel );
 		if ( pUpgradePanel && pUpgradePanel->IsVisible() )
 		{
 			pUpgradePanel->PlayerInventoryChanged( this );
@@ -3783,7 +3783,7 @@ int C_TFPlayer::GetMaxHealthForBuffing( void ) const
 void C_TFPlayer::GetToolRecordingState( KeyValues *msg )
 {
 	BaseClass::GetToolRecordingState( msg );
-	BaseEntityRecordingState_t *pBaseEntityState = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
+	auto *pBaseEntityState = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
 
 	bool bDormant = IsDormant();
 	bool bDead = !IsAlive();
@@ -4329,7 +4329,7 @@ void C_TFPlayer::OnDataChanged( DataUpdateType_t updateType )
 		}
 	}
 
-	C_TFWeaponBase *pOldActiveWeapon = assert_cast< CTFWeaponBase* >( m_hOldActiveWeapon.Get() ); 
+	auto *pOldActiveWeapon = assert_cast< CTFWeaponBase* >( m_hOldActiveWeapon.Get() ); 
 	C_TFWeaponBase *pActiveWeapon = GetActiveTFWeapon(); 
 
 	if ( pOldActiveWeapon != pActiveWeapon )
@@ -4704,7 +4704,7 @@ void C_TFPlayer::UpdateRuneIcon( bool bForceStop /*= false */ )
 		// remove all particle for both team just in case
 		for ( int i=0; i<RUNE_TYPES_MAX; ++i )
 		{
-			RuneTypes_t type = RuneTypes_t(i);
+			auto type = RuneTypes_t(i);
 			RemoveOverheadEffect( GetPowerupIconName( type, TF_TEAM_RED ), true );
 			RemoveOverheadEffect( GetPowerupIconName( type, TF_TEAM_BLUE ), true );
 		}
@@ -5689,11 +5689,11 @@ void C_TFPlayer::AvoidPlayers( CUserCmd *pCmd )
 	if ( IsAlive() == false )
 		return;
 
-	C_TFTeam *pTeam = (C_TFTeam*)GetTeam();
+	auto *pTeam = (C_TFTeam*)GetTeam();
 	if ( !pTeam )
 		return;
 	
-	CHudUpgradePanel *pHudVote = GET_HUDELEMENT( CHudUpgradePanel );
+	auto *pHudVote = GET_HUDELEMENT( CHudUpgradePanel );
 	if ( pHudVote && pHudVote->IsActive() )
 	{
 		return;
@@ -5721,7 +5721,7 @@ void C_TFPlayer::AvoidPlayers( CUserCmd *pCmd )
 	Vector vecAvoidCenter, vecAvoidMin, vecAvoidMax;
 	for ( int i = 0; i < pTeam->GetNumPlayers(); ++i )
 	{
-		C_TFPlayer *pAvoidPlayer = static_cast< C_TFPlayer * >( pTeam->GetPlayer( i ) );
+		auto *pAvoidPlayer = static_cast< C_TFPlayer * >( pTeam->GetPlayer( i ) );
 		if ( pAvoidPlayer == nullptr )
 			continue;
 		// Is the avoid player me?
@@ -6265,7 +6265,7 @@ void C_TFPlayer::SetBodygroupsDirty( void )
 {
 	m_bBodygroupsDirty = true;
 
-	CTFViewModel *pVM = dynamic_cast<CTFViewModel *>( GetViewModel() );
+	auto *pVM = dynamic_cast<CTFViewModel *>( GetViewModel() );
 	if ( pVM )
 	{
 		pVM->m_bBodygroupsDirty = true;
@@ -6486,7 +6486,7 @@ void C_TFPlayer::UpdateIDTarget()
 void C_TFPlayer::DisplaysHintsForTarget( C_BaseEntity *pTarget )
 {
 	// If the entity provides hints, ask them if they have one for this player
-	ITargetIDProvidesHint *pHintInterface = dynamic_cast<ITargetIDProvidesHint*>(pTarget);
+	auto *pHintInterface = dynamic_cast<ITargetIDProvidesHint*>(pTarget);
 	if ( pHintInterface )
 	{
 		pHintInterface->DisplayHintTo( this );
@@ -6511,7 +6511,7 @@ Vector C_TFPlayer::GetDeathViewPosition()
 {
 	Vector origin = EyePosition();
 
-	C_TFRagdoll *pRagdoll = static_cast<C_TFRagdoll*>( m_hRagdoll.Get() );
+	auto *pRagdoll = static_cast<C_TFRagdoll*>( m_hRagdoll.Get() );
 	if ( pRagdoll )
 	{
 		if ( pRagdoll->IsDeathAnim() )
@@ -6698,7 +6698,7 @@ IRagdoll* C_TFPlayer::GetRepresentativeRagdoll() const
 {
 	if ( m_hRagdoll.Get() )
 	{
-		C_TFRagdoll *pRagdoll = static_cast<C_TFRagdoll*>( m_hRagdoll.Get() );
+		auto *pRagdoll = static_cast<C_TFRagdoll*>( m_hRagdoll.Get() );
 		if ( !pRagdoll )
 			return nullptr;
 
@@ -6873,7 +6873,7 @@ void C_TFPlayer::CreatePlayerGibs( const Vector &vecOrigin, const Vector &vecVel
 		// Gib up the player's clothing.
 		for ( int i=0; i<GetNumWearables(); ++i )
 		{
-			C_TFWearable *pItem = dynamic_cast<C_TFWearable*> (GetWearable(i));
+			auto *pItem = dynamic_cast<C_TFWearable*> (GetWearable(i));
 
 			if ( !pItem )
 				continue;
@@ -6945,7 +6945,7 @@ void C_TFPlayer::DropWearable( C_TFWearable *pItem, const breakablepropparams_t 
 	objectVelocity *= flScale;
 
 	// Now create the TF2 wearable gib
-	C_EconWearableGib *pEntity = new C_EconWearableGib();
+	auto *pEntity = new C_EconWearableGib();
 	if ( !pEntity )
 		return;
 
@@ -8257,7 +8257,7 @@ bool C_TFPlayer::MedicIsReleasingCharge( void )
 		if ( pWpn == nullptr )
 			return false;
 
-		CWeaponMedigun *pMedigun = dynamic_cast <CWeaponMedigun*>( pWpn );
+		auto *pMedigun = dynamic_cast <CWeaponMedigun*>( pWpn );
 
 		if ( pMedigun )
 			return pMedigun->IsReleasingCharge();
@@ -8330,7 +8330,7 @@ Vector C_TFPlayer::GetChaseCamViewOffset( CBaseEntity *target )
 {
 	if ( target->IsBaseObject() )
 	{
-		CBaseObject* pObj = dynamic_cast<CBaseObject*>( target );
+		auto* pObj = dynamic_cast<CBaseObject*>( target );
 		if ( pObj && pObj->IsMiniBuilding() )
 			return Vector(0,0,40);
 		else
@@ -9049,7 +9049,7 @@ static void cc_tf_debugsentrydmg()
 	{
 		C_BaseEntity *pEnt = cl_entitylist->GetEnt( iTarget );
 
-		C_ObjectSentrygun *pSentry = dynamic_cast< C_ObjectSentrygun * >( pEnt );
+		auto *pSentry = dynamic_cast< C_ObjectSentrygun * >( pEnt );
 
 		if ( pSentry )
 		{
@@ -9308,7 +9308,7 @@ void C_TFPlayer::UpdateWearables()
 {
 	BaseClass::UpdateWearables();
 
-	CTFWeaponBase* pWeapon = dynamic_cast< CTFWeaponBase* >( GetActiveWeapon() );
+	auto* pWeapon = dynamic_cast< CTFWeaponBase* >( GetActiveWeapon() );
 	if ( pWeapon )
 	{
 		pWeapon->UpdateVisibility();
@@ -9499,7 +9499,7 @@ void C_TFPlayer::CreateBoneAttachmentsFromWearables( C_TFRagdoll *pRagdoll, bool
 
 	for ( int wbl = GetNumWearables()-1; wbl >= 0; wbl-- )
 	{
-		C_TFWearable *pItem = dynamic_cast<C_TFWearable*> (GetWearable(wbl));
+		auto *pItem = dynamic_cast<C_TFWearable*> (GetWearable(wbl));
 		if ( !pItem )
 			continue;
 
@@ -9536,7 +9536,7 @@ void C_TFPlayer::CreateBoneAttachmentsFromWearables( C_TFRagdoll *pRagdoll, bool
 				continue;
 		}
 
-		C_EconWearableGib *pAttachment = new C_EconWearableGib;
+		auto *pAttachment = new C_EconWearableGib;
 		if ( !pAttachment )
 			return;
 
@@ -9985,7 +9985,7 @@ void C_TFPlayer::FireGameEvent( IGameEvent *event )
 
 		// By default we get kBonusEffect_None. We want to use whatever value we get here if it's not kBonusEffect_None.
 		// If it's not, then check for crit or minicrit
-		EAttackBonusEffects_t eBonusEffect = (EAttackBonusEffects_t)event->GetInt( "bonuseffect", (int)kBonusEffect_None );
+		auto eBonusEffect = (EAttackBonusEffects_t)event->GetInt( "bonuseffect", (int)kBonusEffect_None );
 		if( eBonusEffect == kBonusEffect_None )
 		{
 			// Keep reading for these fields to keep replays happy
@@ -10226,7 +10226,7 @@ void C_TFPlayer::FireGameEvent( IGameEvent *event )
 			}
 			else
 			{
-				CBaseHudChat *pHudChat = (CBaseHudChat*)GET_HUDELEMENT( CHudChat );
+				auto *pHudChat = (CBaseHudChat*)GET_HUDELEMENT( CHudChat );
 				if ( pHudChat )
 				{
 					char szLocalized[1024];
@@ -10515,7 +10515,7 @@ void C_TFPlayer::HandleInspectHint()
 	if ( m_bNotifiedWeaponInspectThisLife )
 		return;
 
-	CHudNotificationPanel *pNotifyPanel = GET_HUDELEMENT( CHudNotificationPanel );
+	auto *pNotifyPanel = GET_HUDELEMENT( CHudNotificationPanel );
 	if ( pNotifyPanel )
 	{
 		wchar_t szNotification[1024]=L"";
@@ -10644,7 +10644,7 @@ void C_TFPlayer::ClientAdjustStartSoundParams( EmitSound_t &params )
 	{
 		// Pull channel from parameters
 		CSoundParameters tempParams;
-		HSOUNDSCRIPTHANDLE tempHandle = SOUNDEMITTER_INVALID_HANDLE;
+		auto tempHandle = SOUNDEMITTER_INVALID_HANDLE;
 		if ( soundemitterbase->GetParametersForSoundEx( params.m_pSoundName, tempHandle, tempParams, GENDER_NONE, false ) )
 		{
 			nChannel = tempParams.channel;
@@ -10764,7 +10764,7 @@ static void cc_helpme_pressed( const CCommand &args )
 
 	pLocalPlayer->SetHelpmeButtonPressedTime( gpGlobals->curtime );
 
-	KeyValues *kv = new KeyValues( "+helpme_server" );
+	auto *kv = new KeyValues( "+helpme_server" );
 	engine->ServerCmdKeyValues( kv );
 }
 static ConCommand helpme_pressed( "+helpme", cc_helpme_pressed );
@@ -10777,7 +10777,7 @@ static void cc_helpme_released( const CCommand &args )
 
 	pLocalPlayer->SetHelpmeButtonPressedTime( 0.f );
 
-	KeyValues *kv = new KeyValues( "-helpme_server" );
+	auto *kv = new KeyValues( "-helpme_server" );
 	engine->ServerCmdKeyValues( kv );
 }
 static ConCommand helpme_released( "-helpme", cc_helpme_released );

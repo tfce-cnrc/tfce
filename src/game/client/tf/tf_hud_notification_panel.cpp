@@ -519,7 +519,7 @@ const char *CHudNotificationPanel::GetNotificationByType( int iType, float& flDu
 bool CHudNotificationPanel::LoadManifest( void )
 {
 	const char *pszManifestFile = "resource/UI/notifications/notification_manifest.txt";
-	KeyValues *manifest = new KeyValues( pszManifestFile );
+	auto *manifest = new KeyValues( pszManifestFile );
 	if ( manifest->LoadFromFile( g_pFullFileSystem, pszManifestFile, "GAME" ) == false )
 	{
 		manifest->deleteThis();

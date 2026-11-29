@@ -545,7 +545,7 @@ public:
 				// Don't show damage on stealthed and/or disguised enemy spies
 				if ( pVictimPlayer->IsPlayerClass( TF_CLASS_SPY ) && pVictimPlayer->GetTeamNumber() != pLocalPlayer->GetTeamNumber() )
 				{
-					CTFWeaponInvis *pWpn = (CTFWeaponInvis *)pVictimPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
+					auto *pWpn = (CTFWeaponInvis *)pVictimPlayer->Weapon_OwnsThisID( TF_WEAPON_INVIS );
 					if ( pWpn && pWpn->HasFeignDeath() )
 					{
 						if ( pVictimPlayer->m_Shared.IsFeignDeathReady() )
@@ -687,7 +687,7 @@ public:
 			const int iVictim = engine->GetPlayerForUserID( event->GetInt( "userid" ) );
 			C_TFPlayer *pVictim = ToTFPlayer( UTIL_PlayerByIndex( iVictim ) );
 
-			EAttackBonusEffects_t eBonusEffect = (EAttackBonusEffects_t)event->GetInt( "bonuseffect", (int)kBonusEffect_None );
+			auto eBonusEffect = (EAttackBonusEffects_t)event->GetInt( "bonuseffect", (int)kBonusEffect_None );
 			bool bLargeText = g_BonusEffects[ eBonusEffect ].m_bLargeCombatText;
 			if ( eBonusEffect == kBonusEffect_None )
 			{
@@ -710,7 +710,7 @@ public:
 			const int iAttacker = engine->GetPlayerForUserID( event->GetInt( "attacker_player" ) );
 			C_TFPlayer *pAttacker = ToTFPlayer( UTIL_PlayerByIndex( iAttacker ) );
 
-			C_BaseCombatCharacter *pVictim = (C_BaseCombatCharacter *)ClientEntityList().GetClientEntity( event->GetInt( "entindex" ) );
+			auto *pVictim = (C_BaseCombatCharacter *)ClientEntityList().GetClientEntity( event->GetInt( "entindex" ) );
 			
 			DisplayDamageFeedback( pAttacker, pVictim, iDamage, iHealth, event->GetBool( "crit", 0 ) );
 		}

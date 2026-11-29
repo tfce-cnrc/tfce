@@ -515,7 +515,7 @@ bool CTFScatterGun::HasSelfKnockback( void )
 //-----------------------------------------------------------------------------
 void CTFScatterGun::Equip( CBaseCombatCharacter *pOwner )
 {
-	CTFPlayer *pPlayer = dynamic_cast<CTFPlayer*>( pOwner );
+	auto *pPlayer = dynamic_cast<CTFPlayer*>( pOwner );
 	if ( pPlayer )
 	{
 		pPlayer->m_Shared.SetScoutHypeMeter( 0.0f );

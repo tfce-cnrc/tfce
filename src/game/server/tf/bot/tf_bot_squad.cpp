@@ -81,7 +81,7 @@ INextBotEventResponder *CTFBotSquad::FirstContainedResponder( void ) const
 //----------------------------------------------------------------------
 INextBotEventResponder *CTFBotSquad::NextContainedResponder( INextBotEventResponder *current ) const
 {
-	CTFBot *currentBot = (CTFBot *)current;
+	auto *currentBot = (CTFBot *)current;
 
 	int i = m_roster.Find( currentBot );
 

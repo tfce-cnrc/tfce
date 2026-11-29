@@ -130,7 +130,7 @@ CTFAnnotationsPanelCallout *CTFAnnotationsPanel::TestAndAddCallout( int id, Vect
 		}
 	}
 
-	CTFAnnotationsPanelCallout *pCallout = new CTFAnnotationsPanelCallout( g_pClientMode->GetViewport(), "AnnotationsPanelCallout", id, origin, text );
+	auto *pCallout = new CTFAnnotationsPanelCallout( g_pClientMode->GetViewport(), "AnnotationsPanelCallout", id, origin, text );
 
 	if (-1 == insertSlot)
 	{
@@ -488,7 +488,7 @@ void CTFAnnotationsPanelCallout::PerformLayout( void )
 		wchar_t *wzFollowEntityName = nullptr;
 		if ( m_FollowEntity.Get() )
 		{
-			C_BaseObject *pBuilding = dynamic_cast< C_BaseObject* >( m_FollowEntity.Get() );
+			auto *pBuilding = dynamic_cast< C_BaseObject* >( m_FollowEntity.Get() );
 			if ( pBuilding && pBuilding->GetType() < OBJ_LAST )
 			{
 				// Must match resource/tf_objects.txt!!!

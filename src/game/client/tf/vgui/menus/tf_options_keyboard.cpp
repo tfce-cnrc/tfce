@@ -152,7 +152,7 @@ void CTFOptionsSubKeyboard::BuildList()
 
 	FOR_EACH_VEC( m_vecActions, i )
 	{
-		KeyValues *pData = new KeyValues( "item" );
+		auto *pData = new KeyValues( "item" );
 		pData->SetString( "Action", m_vecActions[i].m_strDescription.Get() );
 		pData->SetString( "Key", "" );
 		m_vecActions[i].m_nItemID = m_pKeyList->AddItem( m_vecActions[i].m_nSection, pData );
@@ -438,7 +438,7 @@ void CTFOptionsSubKeyboard::UpdateRow( int nAction )
 		V_strupr( szKey );
 	}
 
-	KeyValues *pData = new KeyValues( "item" );
+	auto *pData = new KeyValues( "item" );
 	pData->SetString( "Action", action.m_strDescription.Get() );
 	pData->SetString( "Key", szKey );
 	m_pKeyList->ModifyItem( action.m_nItemID, action.m_nSection, pData );

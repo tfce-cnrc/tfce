@@ -41,7 +41,7 @@ static int s_WastedSpeculativeUpdates = 0;
 
 void QueryCacheKey_t::ComputeHashIndex( void )
 {
-	unsigned int ret = ( unsigned int ) m_Type;
+	auto ret = ( unsigned int ) m_Type;
 	for( int i = 0 ; i < m_nNumValidPoints; i++ )
 	{
 		ret += ( unsigned int ) m_pEntities[i].ToInt();

@@ -202,7 +202,7 @@ void CParticleSystemQuery::GetRandomPointsOnControllingObjectHitBox(
 
 #ifndef GAME_DLL
 
-	EHANDLE *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
+	auto *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
 	CBaseEntity *pMoveParent = nullptr;
 	if ( phMoveParent )
 	{
@@ -400,7 +400,7 @@ int CParticleSystemQuery::GetControllingObjectHitBoxInfo(
 #ifndef GAME_DLL
 	s_BoneMutex.Lock();
 
-	EHANDLE *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
+	auto *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
 	CBaseEntity *pMoveParent = nullptr;
 	if ( phMoveParent )
 	{
@@ -470,7 +470,7 @@ bool CParticleSystemQuery::IsPointInControllingObjectHitBox(
 	bool bSuccess = false;
 #ifndef GAME_DLL
 
-	EHANDLE *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
+	auto *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
 	CBaseEntity *pMoveParent = nullptr;
 	if ( phMoveParent )
 	{

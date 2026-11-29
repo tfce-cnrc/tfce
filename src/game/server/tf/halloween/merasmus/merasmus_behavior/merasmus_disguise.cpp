@@ -146,7 +146,7 @@ void CMerasmusDisguise::TryToDisguiseSpawn( CMerasmus *me )
 	CUtlVector< CTFNavArea * > candidateAreaVector;
 	for( int i=0; i<TheNavAreas.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)TheNavAreas[i];
+		auto *area = (CTFNavArea *)TheNavAreas[i];
 
 		if ( !area->HasFuncNavPrefer() )
 		{

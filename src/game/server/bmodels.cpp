@@ -541,7 +541,7 @@ void SendProxy_FuncRotatingAngles( const SendProp *pProp, const void *pStruct, c
 */
 void SendProxy_FuncRotatingAngle( const SendProp *pProp, const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID)
 {
-	CFuncRotating *entity = (CFuncRotating*)pStruct;
+	auto *entity = (CFuncRotating*)pStruct;
 	Assert( entity );
 
 	vec_t const *qa = (vec_t *)pData;
@@ -1435,7 +1435,7 @@ void CFuncVPhysicsClip::Activate( void )
 
 bool CFuncVPhysicsClip::EntityPassesFilter( CBaseEntity *pOther )
 {
-	CBaseFilter* pFilter = (CBaseFilter*)(m_hFilter.Get());
+	auto* pFilter = (CBaseFilter*)(m_hFilter.Get());
 
 	if ( pFilter )
 		return pFilter->PassesFilter( this, pOther );

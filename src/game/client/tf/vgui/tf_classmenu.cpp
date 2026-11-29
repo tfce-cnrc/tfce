@@ -401,7 +401,7 @@ public:
 				// Create a TipsItemPanel for each tip
 				if ( pwszText || pwszTextMvM )
 				{
-					CTFClassTipsItemPanel *pClassTipsItemPanel = new CTFClassTipsItemPanel( this, "ClassTipsItemPanel", iTip );
+					auto *pClassTipsItemPanel = new CTFClassTipsItemPanel( this, "ClassTipsItemPanel", iTip );
 					if ( pwszText )
 					{
 						pClassTipsItemPanel->SetClassTip( pwszText, szIcon );
@@ -638,7 +638,7 @@ void CTFClassMenu::ShowPanel( bool bShow )
 		{
 			SetVisible( false );
 
-			CHudNotificationPanel *pNotifyPanel = GET_HUDELEMENT( CHudNotificationPanel );
+			auto *pNotifyPanel = GET_HUDELEMENT( CHudNotificationPanel );
 			if ( pNotifyPanel )
 			{
 				if ( C_TFPlayer::GetLocalTFPlayer() )
@@ -938,7 +938,7 @@ void CTFClassMenu::OnKeyCodePressed( KeyCode code )
 		// Scroll class info text up
 		if ( g_lastPanel )
 		{
-			CExRichText *pRichText = dynamic_cast< CExRichText * >( g_lastPanel->FindChildByName( "classInfo" ) );
+			auto *pRichText = dynamic_cast< CExRichText * >( g_lastPanel->FindChildByName( "classInfo" ) );
 
 			if ( pRichText )
 			{
@@ -951,7 +951,7 @@ void CTFClassMenu::OnKeyCodePressed( KeyCode code )
 		// Scroll class info text up
 		if ( g_lastPanel )
 		{
-			CExRichText *pRichText = dynamic_cast< CExRichText * >( g_lastPanel->FindChildByName( "classInfo" ) );
+			auto *pRichText = dynamic_cast< CExRichText * >( g_lastPanel->FindChildByName( "classInfo" ) );
 
 			if ( pRichText )
 			{
@@ -1639,7 +1639,7 @@ void CTFClassMenu::CheckMvMUpgrades()
 	// Only show the hint if there are more upgrade icon than the last time we openned the menu
 	if ( nShowUpgradingHint != -1 && g_nNumUpgradeIconsForLastHint < nNumUpgradeIconsForHint )
 	{
-		CExplanationPopup *pPopup = dynamic_cast< CExplanationPopup* >( FindChildByName("StartExplanation") );
+		auto *pPopup = dynamic_cast< CExplanationPopup* >( FindChildByName("StartExplanation") );
 		if ( pPopup )
 		{
 			pPopup->SetCalloutInParentsX( nShowUpgradingHint );

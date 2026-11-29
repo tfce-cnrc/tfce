@@ -417,7 +417,7 @@ void CBasePlayer::CacheVehicleView( void )
 #ifdef CLIENT_DLL
 		if( UseVR() )
 		{
-			C_BaseAnimating *pVehicleAnimating = dynamic_cast<C_BaseAnimating *>( pVehicle );
+			auto *pVehicleAnimating = dynamic_cast<C_BaseAnimating *>( pVehicle );
 			if( pVehicleAnimating )
 			{
 				int eyeAttachmentIndex = pVehicleAnimating->LookupAttachment( "vehicle_driver_eyes" );
@@ -1741,8 +1741,8 @@ void CBasePlayer::DoMuzzleFlash()
 
 float CBasePlayer::GetFOVDistanceAdjustFactor()
 {
-	float defaultFOV	= (float)GetDefaultFOV();
-	float localFOV		= (float)GetFOV();
+	auto defaultFOV	= (float)GetDefaultFOV();
+	auto localFOV		= (float)GetFOV();
 
 	if ( localFOV == defaultFOV || defaultFOV < 0.001f )
 	{
@@ -1835,7 +1835,7 @@ int CBasePlayer::GetDefaultFOV( void ) const
 #if defined( CLIENT_DLL )
 	if ( GetObserverMode() == OBS_MODE_IN_EYE )
 	{
-		C_BasePlayer *pTargetPlayer = dynamic_cast<C_BasePlayer*>( GetObserverTarget() );
+		auto *pTargetPlayer = dynamic_cast<C_BasePlayer*>( GetObserverTarget() );
 
 		if ( pTargetPlayer && !pTargetPlayer->IsObserver() )
 		{

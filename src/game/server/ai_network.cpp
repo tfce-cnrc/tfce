@@ -307,7 +307,7 @@ int	CAI_Network::NearestNodeToPoint( CAI_BaseNPC *pNPC, const Vector &vecOrigin,
 		m_nPerfStatNN++;
 #endif
 
-	AI_NearNode_t *pBuffer = (AI_NearNode_t *)stackalloc( sizeof(AI_NearNode_t) * MAX_NEAR_NODES );
+	auto *pBuffer = (AI_NearNode_t *)stackalloc( sizeof(AI_NearNode_t) * MAX_NEAR_NODES );
 	CNodeList list( pBuffer, MAX_NEAR_NODES );
 
 	// OPTIMIZE: If not flying, this box should be smaller in Z (2 * height?)
@@ -584,7 +584,7 @@ CAI_Link *CAI_Network::CreateLink( int srcID, int destID, CAI_DynamicLink *pDyna
 		return nullptr;
 	}
 
-	CAI_Link *pLink = new CAI_Link;
+	auto *pLink = new CAI_Link;
 
 	pLink->m_iSrcID = srcID;
 	pLink->m_iDestID = destID;

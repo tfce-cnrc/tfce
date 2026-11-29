@@ -44,7 +44,7 @@ CAI_Squad *CAI_SquadManager::FindSquad( string_t squadName )
 
 CAI_Squad *CAI_SquadManager::CreateSquad(string_t squadName)
 {
-	CAI_Squad *pResult = new CAI_Squad(squadName);
+	auto *pResult = new CAI_Squad(squadName);
 
 	// ---------------------------------
 	// Only named squads get added to the squad list

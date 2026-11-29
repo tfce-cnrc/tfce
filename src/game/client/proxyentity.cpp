@@ -31,7 +31,7 @@ void CEntityMaterialProxy::OnBind( void *pRenderable )
 		return;
 	}
 
-	IClientRenderable *pRend = ( IClientRenderable* )pRenderable;
+	auto *pRend = ( IClientRenderable* )pRenderable;
 	C_BaseEntity *pEnt = pRend->GetIClientUnknown()->GetBaseEntity();
 	if ( pEnt )
 	{

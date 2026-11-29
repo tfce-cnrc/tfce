@@ -27,7 +27,7 @@ ConVar hud_escort_test_speed( "hud_escort_test_speed", "-1" );
 
 void AddSubKeyNamed( KeyValues *pKeys, const char *pszName )
 {
-	KeyValues *pNewKey = new KeyValues( pszName );
+	auto *pNewKey = new KeyValues( pszName );
 	if ( pNewKey )
 	{
 		pKeys->AddSubKey( pNewKey );
@@ -1081,7 +1081,7 @@ void CTFHudEscort::UpdateCPImages( void )
 
 		if ( bValid )
 		{
-			CSimpleControlPoint *pIcon = new CSimpleControlPoint( this, "SimpleControlPointTemplate", i );
+			auto *pIcon = new CSimpleControlPoint( this, "SimpleControlPointTemplate", i );
 			pIcon->SetName( VarArgs("cp_%d", i ) );
 
 			m_Icons.AddToTail( vgui::SETUP_PANEL(pIcon) );

@@ -283,7 +283,7 @@ bool CAI_BaseNPC::CanStandOn( CBaseEntity *pSurface ) const
 		return false;
 	}
 
-	CAI_Navigator *pNavigator = const_cast<CAI_Navigator *>(GetNavigator());
+	auto *pNavigator = const_cast<CAI_Navigator *>(GetNavigator());
 
 	if ( pNavigator->IsGoalActive() && 
 		 pSurface == pNavigator->GetGoalTarget() )
@@ -365,7 +365,7 @@ Vector CAI_BaseNPC::CalcThrowVelocity(const Vector &startPos, const Vector &endP
 	// -------------------------------------------------------------
 	// calculate the vertical and horizontal launch velocities
 	// -------------------------------------------------------------
-	float velVert = (float)sqrt(2.0f*fGravity*throwHeight);
+	auto velVert = (float)sqrt(2.0f*fGravity*throwHeight);
 
 	float divisor = velVert;
 	divisor += (float)sqrt((2.0f*(-fGravity)*(stepHeight-throwHeight)));

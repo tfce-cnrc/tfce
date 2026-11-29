@@ -35,7 +35,7 @@ CLIENTEFFECT_REGISTER_END()
 //-----------------------------------------------------------------------------
 void RecvProxy_Scale( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_FireSmoke	*pFireSmoke	= (C_FireSmoke	*) pStruct;
+	auto	*pFireSmoke	= (C_FireSmoke	*) pStruct;
 	float scale				= pData->m_Value.m_Float;
 
 	//If changed, update our internal information
@@ -58,7 +58,7 @@ void RecvProxy_Scale( const CRecvProxyData *pData, void *pStruct, void *pOut )
 //-----------------------------------------------------------------------------
 void RecvProxy_ScaleTime( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_FireSmoke	*pFireSmoke	= (C_FireSmoke	*) pStruct;
+	auto	*pFireSmoke	= (C_FireSmoke	*) pStruct;
 	float time				= pData->m_Value.m_Float;
 
 	//If changed, update our internal information

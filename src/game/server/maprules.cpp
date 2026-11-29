@@ -722,7 +722,7 @@ void CGamePlayerTeam::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TY
 		const char *pszTargetTeam = TargetTeamName( STRING(m_target), pActivator );
 		if ( pszTargetTeam )
 		{
-			CBasePlayer *pPlayer = (CBasePlayer *)pActivator;
+			auto *pPlayer = (CBasePlayer *)pActivator;
 			g_pGameRules->ChangePlayerTeam( pPlayer, pszTargetTeam, ShouldKillPlayer(), ShouldGibPlayer() );
 		}
 	}

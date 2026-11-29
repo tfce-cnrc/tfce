@@ -226,7 +226,7 @@ void SharedVehicleViewSmoothing(CBasePlayer *pPlayer,
 	*pAbsAngles = pPlayer->EyeAngles();
 	if ( r_VehicleViewDampen.GetInt() && pData->bDampenEyePosition )
 	{
-		CPropVehicleDriveable *pDriveable = assert_cast<CPropVehicleDriveable*>(pData->pVehicle);
+		auto *pDriveable = assert_cast<CPropVehicleDriveable*>(pData->pVehicle);
 		pDriveable->DampenEyePosition( vehicleEyeOrigin, vehicleEyeAngles );
 	}
 

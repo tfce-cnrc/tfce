@@ -455,7 +455,7 @@ void CTFOptionsSubMultiplayer::OnFileSelected( const char *pszFullPath )
 	char szName[ MAX_PATH ];
 	if ( !TFSpray_ImportTGA( pszFullPath, szName, sizeof( szName ) ) )
 	{
-		MessageBox *pBox = new MessageBox( "#TF_Options_ImportSpray", "#TF_Options_SprayImportFailed", this );
+		auto *pBox = new MessageBox( "#TF_Options_ImportSpray", "#TF_Options_SprayImportFailed", this );
 		pBox->DoModal();
 		return;
 	}

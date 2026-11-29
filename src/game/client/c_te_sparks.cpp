@@ -62,7 +62,7 @@ static inline void RecordSparks( const Vector &start, int nMagnitude, int nTrail
 
 	if ( clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_SPARKS );
  		msg->SetString( "name", "TE_Sparks" );

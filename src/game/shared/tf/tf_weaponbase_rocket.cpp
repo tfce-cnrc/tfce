@@ -258,7 +258,7 @@ int CTFBaseRocket::DrawModel( int flags )
 CTFBaseRocket *CTFBaseRocket::Create( CBaseEntity *pLauncher, const char *pszClassname, const Vector &vecOrigin, 
 									  const QAngle &vecAngles, CBaseEntity *pOwner )
 {
-	CTFBaseRocket *pRocket = static_cast<CTFBaseRocket*>( CBaseEntity::Create( pszClassname, vecOrigin, vecAngles, pOwner ) );
+	auto *pRocket = static_cast<CTFBaseRocket*>( CBaseEntity::Create( pszClassname, vecOrigin, vecAngles, pOwner ) );
 	if ( !pRocket )
 		return nullptr;
 
@@ -283,7 +283,7 @@ CTFBaseRocket *CTFBaseRocket::Create( CBaseEntity *pLauncher, const char *pszCla
 	{
 		// if the owner is a Sentry, Check its owner
 		int iRocketSpecialist = 0;
-		CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pOwner );
+		auto *pSentry = dynamic_cast<CObjectSentrygun*>( pOwner );
 		if ( pSentry )
 		{
 			CALL_ATTRIB_HOOK_INT_ON_OTHER( pSentry->GetOwner(), iRocketSpecialist, rocket_specialist );
@@ -460,7 +460,7 @@ void CTFBaseRocket::Explode( trace_t *pTrace, CBaseEntity *pOther )
 	}
 
 	int iNoSelfBlastDamage = 0;
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
 	if ( pWeapon )
 	{
 		ownerWeaponDefIndex = pWeapon->GetAttributeContainer()->GetItem()->GetItemDefIndex();
@@ -486,7 +486,7 @@ void CTFBaseRocket::Explode( trace_t *pTrace, CBaseEntity *pOther )
 
 	// Damage.
 	CBaseEntity *pAttacker = GetOwnerEntity();
-	IScorer *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
+	auto *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
 	if ( pScorerInterface )
 	{
 		pAttacker = pScorerInterface->GetScorer();
@@ -638,7 +638,7 @@ float CTFBaseRocket::GetFalloffDistance( void ) const
 //-----------------------------------------------------------------------------
 bool CTFBaseRocket::IsFromRocketLauncher( void )
 {
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
 	if ( !pWeapon )
 		return false;
 
@@ -652,7 +652,7 @@ CBaseEntity *CTFBaseRocket::GetOwnerPlayer( void ) const
 {
 	// if the owner is a Sentry, Check its owner
 	CBaseEntity *pOwner = GetOwnerEntity();
-	CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pOwner );
+	auto *pSentry = dynamic_cast<CObjectSentrygun*>( pOwner );
 
 	if ( pSentry )
 	{

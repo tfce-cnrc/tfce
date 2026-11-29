@@ -824,7 +824,7 @@ public:
 
 		for ( int i = 0; i < MAX_WEAPONS; i++ )
 		{
-			CTFWeaponBase *pWeapon = (CTFWeaponBase *)GetWeapon( i );
+			auto *pWeapon = (CTFWeaponBase *)GetWeapon( i );
 			if ( pWeapon )
 			{
 				pWeapon->OnOwnerClassChange();

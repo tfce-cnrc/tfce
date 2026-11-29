@@ -605,7 +605,7 @@ bool CWeaponMedigun::AllowedToHealTarget( CBaseEntity *pTarget )
 		if ( pTarget->IsBaseObject() )
 			return false;
 
-		CTFReviveMarker *pReviveMarker = dynamic_cast< CTFReviveMarker* >( pTarget );
+		auto *pReviveMarker = dynamic_cast< CTFReviveMarker* >( pTarget );
 		if ( pReviveMarker )
 		{
 			m_hReviveMarker = pReviveMarker;	// Store last marker we touched
@@ -628,7 +628,7 @@ public:
 	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
 		// If it hit an edict that isn't the target and is on our team, then the ray is blocked.
-		CBaseEntity *pEnt = static_cast<CBaseEntity*>(pHandleEntity);
+		auto *pEnt = static_cast<CBaseEntity*>(pHandleEntity);
 
 		// Ignore collisions with the shooter
 		if ( pEnt == m_pShooter )
@@ -975,7 +975,7 @@ void CWeaponMedigun::HealTargetThink( void )
 	if ( !pTarget->IsPlayer() )
 	{
 
-		CTFReviveMarker *pReviveMarker = dynamic_cast< CTFReviveMarker* >( pTarget );
+		auto *pReviveMarker = dynamic_cast< CTFReviveMarker* >( pTarget );
 		if ( pReviveMarker )
 		{
 			CTFPlayer *pDeadPlayer = pReviveMarker->GetOwner();
@@ -1928,7 +1928,7 @@ void CWeaponMedigun::SecondaryAttack( void )
 			CTFPlayer *pTeamPlayer = ToTFPlayer( pTeam->GetPlayer(i) );
 			if ( pTeamPlayer && pTeamPlayer->IsPlayerClass( TF_CLASS_MEDIC ) && pTeamPlayer != pOwner )
 			{
-				CWeaponMedigun *pWeapon = dynamic_cast <CWeaponMedigun*>( pTeamPlayer->GetActiveWeapon() );
+				auto *pWeapon = dynamic_cast <CWeaponMedigun*>( pTeamPlayer->GetActiveWeapon() );
 				if ( pWeapon && pWeapon->IsReleasingCharge() )
 				{
 					aChargingMedics.AddToTail( pTeamPlayer );
@@ -1964,7 +1964,7 @@ void CWeaponMedigun::SecondaryAttack( void )
 		if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 		{
 			CBaseEntity *pTarget = m_hHealingTarget;
-			CTFReviveMarker *pReviveMarker = dynamic_cast<CTFReviveMarker*>( pTarget );
+			auto *pReviveMarker = dynamic_cast<CTFReviveMarker*>( pTarget );
 			if ( pReviveMarker )
 			{
 				CTFPlayer *pDeadPlayer = pReviveMarker->GetOwner();

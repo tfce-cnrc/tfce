@@ -40,7 +40,7 @@ void TF_ThrowCigaretteCallback( const CEffectData &data )
 
 	const char *pszCigaretteModel = "models/weapons/shells/shell_cigarrette.mdl";	// sic
 
-	model_t *pModel = (model_t *)engine->LoadModel( pszCigaretteModel );
+	auto *pModel = (model_t *)engine->LoadModel( pszCigaretteModel );
 	if ( !pModel )
 		return;
 

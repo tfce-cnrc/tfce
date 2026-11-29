@@ -108,7 +108,7 @@ char* RemoveColorMarkup( char *str );
 inline wchar_t *CloneWString( const wchar_t *str )
 {
 	const int nLen = V_wcslen(str)+1;
-	wchar_t *cloneStr = new wchar_t [ nLen ];
+	auto *cloneStr = new wchar_t [ nLen ];
 	const int nSize = nLen * sizeof( wchar_t );
 	V_wcsncpy( cloneStr, str, nSize );
 	return cloneStr;

@@ -135,7 +135,7 @@ SmokeTrail* SmokeTrail::CreateSmokeTrail()
 	CBaseEntity *pEnt = CreateEntityByName(SMOKETRAIL_ENTITYNAME);
 	if(pEnt)
 	{
-		SmokeTrail *pSmoke = dynamic_cast<SmokeTrail*>(pEnt);
+		auto *pSmoke = dynamic_cast<SmokeTrail*>(pEnt);
 		if(pSmoke)
 		{
 			pSmoke->Activate();
@@ -258,7 +258,7 @@ RocketTrail* RocketTrail::CreateRocketTrail()
 	
 	if( pEnt != nullptr )
 	{
-		RocketTrail *pTrail = dynamic_cast<RocketTrail*>(pEnt);
+		auto *pTrail = dynamic_cast<RocketTrail*>(pEnt);
 		
 		if( pTrail != nullptr )
 		{
@@ -344,7 +344,7 @@ SporeTrail* SporeTrail::CreateSporeTrail()
 	
 	if(pEnt)
 	{
-		SporeTrail *pSpore = dynamic_cast<SporeTrail*>(pEnt);
+		auto *pSpore = dynamic_cast<SporeTrail*>(pEnt);
 		
 		if ( pSpore )
 		{
@@ -423,7 +423,7 @@ SporeExplosion *SporeExplosion::CreateSporeExplosion()
 	
 	if ( pEnt )
 	{
-		SporeExplosion *pSpore = dynamic_cast<SporeExplosion*>(pEnt);
+		auto *pSpore = dynamic_cast<SporeExplosion*>(pEnt);
 		
 		if ( pSpore )
 		{
@@ -507,7 +507,7 @@ CFireTrail *CFireTrail::CreateFireTrail( void )
 	
 	if ( pEnt )
 	{
-		CFireTrail *pTrail = dynamic_cast<CFireTrail*>(pEnt);
+		auto *pTrail = dynamic_cast<CFireTrail*>(pEnt);
 		
 		if ( pTrail )
 		{
@@ -629,7 +629,7 @@ DustTrail* DustTrail::CreateDustTrail()
 	CBaseEntity *pEnt = CreateEntityByName(DUSTTRAIL_ENTITYNAME);
 	if(pEnt)
 	{
-		DustTrail *pDust = dynamic_cast<DustTrail*>(pEnt);
+		auto *pDust = dynamic_cast<DustTrail*>(pEnt);
 		if(pDust)
 		{
 			pDust->Activate();

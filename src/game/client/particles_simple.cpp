@@ -62,7 +62,7 @@ CParticleEffect::~CParticleEffect( void )
 
 	if ( ( m_nToolParticleEffectId != TOOLPARTICLESYSTEMID_INVALID ) && clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "OldParticleSystem_Destroy" );
+		auto *msg = new KeyValues( "OldParticleSystem_Destroy" );
 		msg->SetInt( "id", m_nToolParticleEffectId );
 		msg->SetFloat( "time", gpGlobals->curtime );
 		ToolFramework_PostToolMessage( HTOOLHANDLE_INVALID, msg );
@@ -203,7 +203,7 @@ Particle *CParticleEffect::AddParticle( unsigned int particleSize, PMaterialHand
 	// If you get here, then you must call SetSortOrigin before adding particles.
 	Assert( m_vSortOrigin.IsValid() );
 
-	Particle *pParticle = (Particle *) m_ParticleEffect.AddParticle( particleSize, material );
+	auto *pParticle = (Particle *) m_ParticleEffect.AddParticle( particleSize, material );
 
 	if( pParticle == nullptr )
 		return nullptr;
@@ -232,7 +232,7 @@ CSimpleEmitter::~CSimpleEmitter()
 
 CSmartPtr<CSimpleEmitter> CSimpleEmitter::Create( const char *pDebugName )
 {
-	CSimpleEmitter *pRet = new CSimpleEmitter( pDebugName );
+	auto *pRet = new CSimpleEmitter( pDebugName );
 	pRet->SetDynamicallyAllocated( true );
 	return pRet;
 }
@@ -255,7 +255,7 @@ SimpleParticle*	CSimpleEmitter::AddSimpleParticle(
 	float flDieTime,
 	unsigned char uchSize )
 {
-	SimpleParticle *pRet = (SimpleParticle*)AddParticle( sizeof( SimpleParticle ), hMaterial, vOrigin );
+	auto *pRet = (SimpleParticle*)AddParticle( sizeof( SimpleParticle ), hMaterial, vOrigin );
 	if ( pRet )
 	{
 		pRet->m_Pos = vOrigin;
@@ -364,7 +364,7 @@ void CSimpleEmitter::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
 	float timeDelta = pIterator->GetTimeDelta();
 
-	SimpleParticle *pParticle = (SimpleParticle*)pIterator->GetFirst();
+	auto *pParticle = (SimpleParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		//Update velocity
@@ -384,7 +384,7 @@ void CSimpleEmitter::SimulateParticles( CParticleSimulateIterator *pIterator )
 
 void CSimpleEmitter::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const SimpleParticle *pParticle = (const SimpleParticle *)pIterator->GetFirst();
+	const auto *pParticle = (const SimpleParticle *)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		//Render
@@ -427,7 +427,7 @@ CEmberEffect::CEmberEffect( const char *pDebugName ) : CSimpleEmitter( pDebugNam
 
 CSmartPtr<CEmberEffect> CEmberEffect::Create( const char *pDebugName )
 {
-	CEmberEffect *pRet = new CEmberEffect( pDebugName );
+	auto *pRet = new CEmberEffect( pDebugName );
 	pRet->SetDynamicallyAllocated( true );
 	return pRet;
 }
@@ -479,7 +479,7 @@ CFireSmokeEffect::CFireSmokeEffect( const char *pDebugName ) : CSimpleEmitter( p
 
 CSmartPtr<CFireSmokeEffect> CFireSmokeEffect::Create( const char *pDebugName )
 {
-	CFireSmokeEffect *pRet = new CFireSmokeEffect( pDebugName );
+	auto *pRet = new CFireSmokeEffect( pDebugName );
 	pRet->SetDynamicallyAllocated( true );
 	return pRet;
 }
@@ -513,7 +513,7 @@ CFireParticle::CFireParticle( const char *pDebugName ) : CSimpleEmitter( pDebugN
 
 CSmartPtr<CFireParticle> CFireParticle::Create( const char *pDebugName )
 {
-	CFireParticle *pRet = new CFireParticle( pDebugName );
+	auto *pRet = new CFireParticle( pDebugName );
 	pRet->SetDynamicallyAllocated( true );
 	return pRet;
 }

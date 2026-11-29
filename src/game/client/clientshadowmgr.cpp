@@ -1820,7 +1820,7 @@ ClientShadowHandle_t CClientShadowMgr::CreateProjectedTexture( ClientEntityHandl
 ClientShadowHandle_t CClientShadowMgr::CreateFlashlight( const FlashlightState_t &lightState )
 {
 	// We don't really need a model entity handle for a projective light source, so use an invalid one.
-	static ClientEntityHandle_t invalidHandle = INVALID_CLIENTENTITY_HANDLE;
+	static auto invalidHandle = INVALID_CLIENTENTITY_HANDLE;
 
 	int shadowFlags = SHADOW_FLAGS_FLASHLIGHT | SHADOW_FLAGS_LIGHT_WORLD;
 	if( lightState.m_bEnableShadows && r_flashlightdepthtexture.GetBool() )
@@ -3523,7 +3523,7 @@ void CClientShadowMgr::RemoveAllShadowsFromReceiver(
 	{
 	case SHADOW_RECEIVER_BRUSH_MODEL:
 		{
-			model_t* pModel = const_cast<model_t*>(pRenderable->GetModel());
+			auto* pModel = const_cast<model_t*>(pRenderable->GetModel());
 			shadowmgr->RemoveAllShadowsFromBrushModel( pModel );
 		}
 		break;
@@ -4285,7 +4285,7 @@ bool CShadowModelProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 
 void CShadowModelProxy::OnBind( void *pProxyData )
 {
-	unsigned short clientShadowHandle = ( unsigned short )((intp)pProxyData&0xffff);
+	auto clientShadowHandle = ( unsigned short )((intp)pProxyData&0xffff);
 	ITexture* pTex = s_ClientShadowMgr.GetShadowTexture( clientShadowHandle );
 	m_BaseTextureVar->SetTextureValue( pTex );
 

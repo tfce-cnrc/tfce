@@ -199,7 +199,7 @@ void ParticleEffectCallback( const CEffectData &data )
 				}
 
 				Vector vOffset = vec3_origin;
-				ParticleAttachment_t iAttachType = (ParticleAttachment_t)data.m_nDamageType;
+				auto iAttachType = (ParticleAttachment_t)data.m_nDamageType;
 				if ( iAttachType == PATTACH_ABSORIGIN_FOLLOW || iAttachType == PATTACH_POINT_FOLLOW || iAttachType == PATTACH_ROOTBONE_FOLLOW )
 				{
 					vOffset = data.m_vStart;

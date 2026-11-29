@@ -717,7 +717,7 @@ void CCollisionProperty::RefreshScaledCollisionBounds( void )
 {
 	SetCollisionBounds( m_vecMinsPreScaled, m_vecMaxsPreScaled );
 
-	SurroundingBoundsType_t nSurroundType = static_cast< SurroundingBoundsType_t >( m_nSurroundType.Get() );
+	auto nSurroundType = static_cast< SurroundingBoundsType_t >( m_nSurroundType.Get() );
 	if ( nSurroundType == USE_SPECIFIED_BOUNDS )
 	{
 		SetSurroundingBoundsType( nSurroundType, 

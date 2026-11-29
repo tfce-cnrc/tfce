@@ -1842,20 +1842,20 @@ void CValueChangeTracker::GetValue( char *buf, size_t bufsize )
 		break;
 	case FIELD_VECTOR:
 		{
-			const Vector *pVec = (const Vector *)pInputData;
+			const auto *pVec = (const Vector *)pInputData;
 			Q_snprintf( buf, bufsize, "%f %f %f", pVec->x, pVec->y, pVec->z );
 		}
 		break;
 	case FIELD_QUATERNION:
 		{
-			const Quaternion *p = ( const Quaternion * )pInputData;
+			const auto *p = ( const Quaternion * )pInputData;
 			Q_snprintf( buf, bufsize, "%f %f %f %f", p->x, p->y, p->z, p->w );
 		}
 		break;
 
 	case FIELD_COLOR32:
 		{
-			const Color *color = ( const Color * )pInputData;
+			const auto *color = ( const Color * )pInputData;
 			Q_snprintf( buf, bufsize, "%d %d %d %d", color->r(), color->g(), color->b(), color->a() );
 		}
 		break;

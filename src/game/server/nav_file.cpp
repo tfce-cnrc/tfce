@@ -120,7 +120,7 @@ Place PlaceDirectory::IndexToPlace( IndexType entry ) const
 void PlaceDirectory::Save( CUtlBuffer &fileBuffer )
 {
 	// store number of entries in directory
-	IndexType count = (IndexType)m_directory.Count();
+	auto count = (IndexType)m_directory.Count();
 	fileBuffer.PutUnsignedShort( count );
 
 	// store entries		
@@ -129,7 +129,7 @@ void PlaceDirectory::Save( CUtlBuffer &fileBuffer )
 		const char *placeName = TheNavMesh->PlaceToName( m_directory[i] );
 
 		// store string length followed by string itself
-		unsigned short len = (unsigned short)(strlen( placeName ) + 1);
+		auto len = (unsigned short)(strlen( placeName ) + 1);
 		fileBuffer.PutUnsignedShort( len );
 		fileBuffer.Put( placeName, len );
 	}
@@ -278,7 +278,7 @@ void CNavArea::Save( CUtlBuffer &fileBuffer, unsigned int version ) const
 			else
 				fileBuffer.PutUnsignedInt( 0 );
 
-			unsigned char dir = (unsigned char)e->fromDir;
+			auto dir = (unsigned char)e->fromDir;
 			fileBuffer.PutUnsignedChar( dir );
 
 			if (e->to.area)
@@ -311,7 +311,7 @@ void CNavArea::Save( CUtlBuffer &fileBuffer, unsigned int version ) const
 				unsigned int id = (order->spot) ? order->spot->GetID() : 0;
 				fileBuffer.PutUnsignedInt( id );
 
-				unsigned char t = (unsigned char)(255 * order->t);
+				auto t = (unsigned char)(255 * order->t);
 				fileBuffer.PutUnsignedChar( t );
 
 				// overflow check
@@ -542,7 +542,7 @@ NavErrorType CNavArea::Load( CUtlBuffer &fileBuffer, unsigned int version, unsig
 
 	for( unsigned int e=0; e<count; ++e )
 	{
-		SpotEncounter *encounter = new SpotEncounter;
+		auto *encounter = new SpotEncounter;
 
 		encounter->from.id = fileBuffer.GetUnsignedInt();
 
@@ -1400,7 +1400,7 @@ NavErrorType CNavMesh::Load( void )
 		// load the ladders
 		for( i=0; i<count; ++i )
 		{
-			CNavLadder *ladder = new CNavLadder;
+			auto *ladder = new CNavLadder;
 			ladder->Load( fileBuffer, version );
 			m_ladders.AddToTail( ladder );
 		}

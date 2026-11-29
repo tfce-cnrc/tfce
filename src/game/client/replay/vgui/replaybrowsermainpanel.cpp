@@ -77,7 +77,7 @@ CReplayBrowserPanel::CReplayBrowserPanel( Panel *parent )
 	ListenForGameEvent( "gameui_hidden" );
 
 	// Create this now, so that it can be the default button (if created in .res file, it fights with PropertyDialog's OkButton & generates asserts)
-	CExButton *pCloseButton = new CExButton( this, "BackButton", "" );
+	auto *pCloseButton = new CExButton( this, "BackButton", "" );
 	GetFocusNavGroup().SetDefaultButton(pCloseButton);
 
 	m_flTimeOpened = 0.0f;
@@ -296,7 +296,7 @@ void CReplayBrowserPanel::OnConfirmDelete( KeyValues *data )
 	ReplayItemHandle_t hReplayItem = m_DeleteInfo.m_hReplayItem;
 
 	// Post actions signal to the handler
-	KeyValues *pMsg = new KeyValues( "ReplayItemDeleted" );
+	auto *pMsg = new KeyValues( "ReplayItemDeleted" );
 	pMsg->SetInt( "replayitem", (int)hReplayItem );
 	pMsg->SetInt( "perf", m_DeleteInfo.m_iPerformance );
 	PostMessage( m_DeleteInfo.m_hHandler, pMsg );

@@ -221,7 +221,7 @@ void CTFDemoSupport::Notify( char *pszMessage )
 			break;
 		case 1: // chat window
 			{
-				CBaseHudChat *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+				auto *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 				if ( pHUDChat )
 				{
 					pHUDChat->Printf( CHAT_FILTER_NONE, "%s", pszMessage );
@@ -359,7 +359,7 @@ void CTFDemoSupport::FireGameEvent( IGameEvent * event )
 				{
 					if ( pTFPlayer->IsPlayerClass( TF_CLASS_MEDIC ) && pLocalPlayer->GetActiveWeapon() )
 					{
-						CWeaponMedigun *pMedigun = dynamic_cast<CWeaponMedigun*>( pLocalPlayer->GetActiveWeapon() );
+						auto *pMedigun = dynamic_cast<CWeaponMedigun*>( pLocalPlayer->GetActiveWeapon() );
 						if ( pMedigun )
 						{
 							// local player was a medic healing the attacker so give them credit
@@ -597,7 +597,7 @@ static void PutJSONString( CUtlBuffer &buffer, const char *pszString )
 	buffer.PutChar( '"' );
 	for ( const char *pch = pszString; *pch; pch++ )
 	{
-		unsigned char ch = (unsigned char)*pch;
+		auto ch = (unsigned char)*pch;
 		switch ( ch )
 		{
 		case '"':	buffer.PutString( "\\\"" ); break;

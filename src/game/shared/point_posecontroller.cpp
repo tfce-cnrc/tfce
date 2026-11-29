@@ -108,10 +108,10 @@ void CPoseController::BuildPropList( void )
 
 	while ( pEnt && iPropNum < MAX_POSE_CONTROLLED_PROPS )
 	{
-		CBaseAnimating *pProp = dynamic_cast<CBaseAnimating*>( pEnt );
+		auto *pProp = dynamic_cast<CBaseAnimating*>( pEnt );
 		if ( pProp )
 		{
-			CDynamicProp *pDynamicProp = dynamic_cast<CDynamicProp*>( pProp );
+			auto *pDynamicProp = dynamic_cast<CDynamicProp*>( pProp );
 			if ( pDynamicProp )
 				pDynamicProp->PropSetSequence( 0 );
 
@@ -147,7 +147,7 @@ void CPoseController::BuildPoseIndexList( void )
 {
 	for ( int iPropNum = 0; iPropNum < MAX_POSE_CONTROLLED_PROPS; ++iPropNum )
 	{
-		CBaseAnimating *pProp = dynamic_cast<CBaseAnimating*>( m_hProps[ iPropNum ].Get() );
+		auto *pProp = dynamic_cast<CBaseAnimating*>( m_hProps[ iPropNum ].Get() );
 
 		if ( pProp )
 		{
@@ -530,7 +530,7 @@ void CPoseController::SetCurrentPose( float fCurrentPoseValue )
 	for ( int iPropNum = 0; iPropNum < MAX_POSE_CONTROLLED_PROPS; ++iPropNum )
 	{
 		// Control each model's pose parameter
-		CBaseAnimating *pProp = dynamic_cast<CBaseAnimating*>( m_hProps[ iPropNum ].Get() );
+		auto *pProp = dynamic_cast<CBaseAnimating*>( m_hProps[ iPropNum ].Get() );
 
 		if ( pProp )
 		{

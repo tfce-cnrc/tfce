@@ -134,7 +134,7 @@ bool CAccumBuffProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 
 void CAccumBuffProxy::OnBind( void *pC_BaseEntity )
 {
-	AccumParams_t *pAccumParams = (AccumParams_t *) pC_BaseEntity;
+	auto *pAccumParams = (AccumParams_t *) pC_BaseEntity;
 
 	if( !m_pTexture0 || !m_pTexture1 || !m_pAccumBuffWeights )
 	{
@@ -385,7 +385,7 @@ void CReplayRenderer::InitBuffers( const RenderMovieParams_t &params )
 
     g_pMaterialSystem->EndRenderTargetAllocation();								// Begin allocating RTs which IFM can scribble into
 
-	KeyValues *pVMTKeyValues = new KeyValues( "accumbuff4sample" );
+	auto *pVMTKeyValues = new KeyValues( "accumbuff4sample" );
 	pVMTKeyValues->SetString( "$TEXTURE0", m_AccumBuffSample->GetName() ); // Dummy
 	pVMTKeyValues->SetString( "$TEXTURE1", m_AccumBuffSample->GetName() ); // Dummy
 	pVMTKeyValues->SetString( "$TEXTURE2", m_AccumBuffSample->GetName() ); // Dummy

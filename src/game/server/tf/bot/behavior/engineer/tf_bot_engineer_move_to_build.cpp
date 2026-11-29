@@ -67,7 +67,7 @@ void CTFBotEngineerMoveToBuild::CollectBuildAreas( CTFBot *me )
 	if ( zone )
 	{
 		// NOTE: Not strictly the right thing - should defend location of our team's flag
-		CTFNavArea *zoneArea = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( zone->WorldSpaceCenter(), false, 500.0f, true );
+		auto *zoneArea = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( zone->WorldSpaceCenter(), false, 500.0f, true );
 		if ( zoneArea )
 		{
 			pointAreaVector.AddToTail( zoneArea );
@@ -92,7 +92,7 @@ void CTFBotEngineerMoveToBuild::CollectBuildAreas( CTFBot *me )
 		{
 			Vector checkpointPos = trainWatcher->GetNextCheckpointPosition();
 
-			CTFNavArea *checkpointArea = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( checkpointPos, false, 500.0f, true );
+			auto *checkpointArea = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( checkpointPos, false, 500.0f, true );
 			if ( checkpointArea )
 			{
 				pointAreaVector.AddToTail( checkpointArea );
@@ -344,7 +344,7 @@ ActionResult< CTFBot >	CTFBotEngineerMoveToBuild::Update( CTFBot *me, float inte
 	if ( ( TFGameRules()->IsAttackDefenseMode() && me->GetTeamNumber() == TF_TEAM_BLUE ) ||
 		 ( TFGameRules()->GetGameType() == TF_GAMETYPE_CP && !TFGameRules()->IsAttackDefenseMode() && !TFGameRules()->IsInKothMode() ) )
 	{
-		CObjectTeleporter *myTeleportExit = (CObjectTeleporter *)me->GetObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_EXIT );
+		auto *myTeleportExit = (CObjectTeleporter *)me->GetObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_EXIT );
 		int myTeam = me->GetTeamNumber();
 
 		if ( myTeleportExit )
@@ -356,7 +356,7 @@ ActionResult< CTFBot >	CTFBotEngineerMoveToBuild::Update( CTFBot *me, float inte
 				CTFNavArea *pointArea = TheTFNavMesh()->GetControlPointCenterArea( point->GetPointIndex() );
 
 				myTeleportExit->UpdateLastKnownArea();
-				CTFNavArea *exitArea = (CTFNavArea *)myTeleportExit->GetLastKnownArea();
+				auto *exitArea = (CTFNavArea *)myTeleportExit->GetLastKnownArea();
 
 				if ( pointArea && exitArea )
 				{
@@ -373,7 +373,7 @@ ActionResult< CTFBot >	CTFBotEngineerMoveToBuild::Update( CTFBot *me, float inte
 		}
 		else
 		{
-			CObjectTeleporter *myTeleportEntrance = (CObjectTeleporter *)me->GetObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_ENTRANCE );
+			auto *myTeleportEntrance = (CObjectTeleporter *)me->GetObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_ENTRANCE );
 			CTFNavArea *myArea = me->GetLastKnownArea();
 
 			bool shouldBuildExit = true;
@@ -382,7 +382,7 @@ ActionResult< CTFBot >	CTFBotEngineerMoveToBuild::Update( CTFBot *me, float inte
 			if ( myTeleportEntrance && myArea )
 			{
 				myTeleportEntrance->UpdateLastKnownArea();
-				CTFNavArea *enterArea = (CTFNavArea *)myTeleportEntrance->GetLastKnownArea();
+				auto *enterArea = (CTFNavArea *)myTeleportEntrance->GetLastKnownArea();
 
 				if ( enterArea )
 				{

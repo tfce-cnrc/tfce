@@ -169,7 +169,7 @@ void CTFArcherProxy::ShootGrenadeAt( CBaseEntity *target )
 	Vector velocity = ( to * launchSpeed ) + ( Vector( 0, 0, 1.0f ) * 200.0f );
 	AngularImpulse angVelocity = AngularImpulse( 600, random->RandomInt( -1200, 1200 ), 0 );
 
-	CTFGrenadePipebombProjectile *grenade = static_cast< CTFGrenadePipebombProjectile * >( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), angles, nullptr ) );
+	auto *grenade = static_cast< CTFGrenadePipebombProjectile * >( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), angles, nullptr ) );
 	if ( grenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly

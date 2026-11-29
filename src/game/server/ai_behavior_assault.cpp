@@ -91,7 +91,7 @@ bool CRallyPoint::IsExclusive()
 		// are set to Never Time Out then set this rally point to 
 		// be exclusive to stop other NPC's walking down the chain
 		// and ending up clumped up at the infinite rally point.
-		CAssaultPoint *pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( nullptr, m_AssaultPointName );
+		auto *pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( nullptr, m_AssaultPointName );
 
 		if( !pAssaultEnt )
 		{
@@ -248,7 +248,7 @@ CAssaultPoint *CAI_AssaultBehavior::FindAssaultPoint( string_t iszAssaultPointNa
 	CUtlVector<CAssaultPoint*>pAssaultPoints;
 	CUtlVector<CAssaultPoint*>pClearAssaultPoints;
 
-	CAssaultPoint *pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( nullptr, iszAssaultPointName );
+	auto *pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( nullptr, iszAssaultPointName );
 
 	while( pAssaultEnt != nullptr )
 	{
@@ -712,7 +712,7 @@ CRallyPoint *CAI_AssaultBehavior::FindBestRallyPointInRadius( const Vector &vecC
 
 	for ( int i = 0; i < iNumEntities; i++ )
 	{
-		CRallyPoint *pRallyEnt = dynamic_cast<CRallyPoint *>(pEntities[i]);
+		auto *pRallyEnt = dynamic_cast<CRallyPoint *>(pEntities[i]);
 
 		if( pRallyEnt )
 		{
@@ -862,7 +862,7 @@ void CAI_AssaultBehavior::SetParameters( CBaseEntity *pRallyEnt, AssaultCue_t as
 	UnlockRallyPoint();
 
 	// Firstly, find a rally point. 
-	CRallyPoint *pRallyPoint = dynamic_cast<CRallyPoint *>(pRallyEnt);
+	auto *pRallyPoint = dynamic_cast<CRallyPoint *>(pRallyEnt);
 
 	if( pRallyPoint )
 	{
@@ -905,7 +905,7 @@ void CAI_AssaultBehavior::SetParameters( string_t rallypointname, AssaultCue_t a
 	UnlockRallyPoint();
 
 	// Firstly, find a rally point. 
-	CRallyPoint *pRallyEnt = dynamic_cast<CRallyPoint *>(gEntList.FindEntityByName( nullptr, rallypointname ) );
+	auto *pRallyEnt = dynamic_cast<CRallyPoint *>(gEntList.FindEntityByName( nullptr, rallypointname ) );
 
 	CRallyPoint *pBest = nullptr;
 	int iBestPriority = -1;

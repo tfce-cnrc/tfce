@@ -32,7 +32,7 @@
 //-----------------------------------------------------------------------------
 void RecvProxy_ForcedClientTime( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_SceneEntity *pScene = reinterpret_cast< C_SceneEntity * >( pStruct );
+	auto *pScene = reinterpret_cast< C_SceneEntity * >( pStruct );
 	*(float *)pOut = pData->m_Value.m_Float;
 	pScene->OnResetClientTime();
 }
@@ -572,7 +572,7 @@ void C_SceneEntity::DispatchProcessLoop( CChoreoScene *scene, CChoreoEvent *even
 {
 	Assert( event->GetType() == CChoreoEvent::LOOP );
 
-	float backtime = (float)atof( event->GetParameters() );
+	auto backtime = (float)atof( event->GetParameters() );
 
 	bool process = true;
 	int counter = event->GetLoopCount();
@@ -647,7 +647,7 @@ void C_SceneEntity::DispatchStartSpeak( CChoreoScene *scene, C_BaseFlex *actor, 
 				float durationLong = endtime - event->GetStartTime();
 				float duration = MAX( durationShort, durationLong );
 
-				CHudCloseCaption *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
+				auto *hudCloseCaption = GET_HUDELEMENT( CHudCloseCaption );
 				if ( hudCloseCaption )
 				{
 					hudCloseCaption->ProcessCaption( lowercase, duration );

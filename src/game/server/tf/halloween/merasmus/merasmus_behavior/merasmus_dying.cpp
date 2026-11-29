@@ -40,7 +40,7 @@ ActionResult< CMerasmus >	CMerasmusDying::Update( CMerasmus *me, float interval 
 		me->TriggerLogicRelay( "boss_dead_relay" );
 
 		// create vortex to loot
-		CTeleportVortex *vortex = (CTeleportVortex *)CBaseEntity::Create( "teleport_vortex", me->WorldSpaceCenter(), vec3_angle );
+		auto *vortex = (CTeleportVortex *)CBaseEntity::Create( "teleport_vortex", me->WorldSpaceCenter(), vec3_angle );
 		if ( vortex )
 		{
 			vortex->SetupVortex( true, true );

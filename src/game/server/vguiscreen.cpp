@@ -400,7 +400,7 @@ void PrecacheVGuiScreen( const char *pScreenType )
 CVGuiScreen *CreateVGuiScreen( const char *pScreenClassname, const char *pScreenType, CBaseEntity *pAttachedTo, CBaseEntity *pOwner, int nAttachmentIndex )
 {
 	Assert( pAttachedTo );
-	CVGuiScreen *pScreen = (CVGuiScreen *)CBaseEntity::Create( pScreenClassname, vec3_origin, vec3_angle, pAttachedTo );
+	auto *pScreen = (CVGuiScreen *)CBaseEntity::Create( pScreenClassname, vec3_origin, vec3_angle, pAttachedTo );
 
 	pScreen->SetPanelName( pScreenType );
 	pScreen->FollowEntity( pAttachedTo );

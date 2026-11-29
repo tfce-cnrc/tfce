@@ -33,7 +33,7 @@ extern ConVar cl_npc_speedmod_intime;
 
 bool NPC_IsImportantNPC( C_BaseAnimating *pAnimating )
 {
-	C_AI_BaseNPC *pBaseNPC = dynamic_cast < C_AI_BaseNPC* > ( pAnimating );
+	auto *pBaseNPC = dynamic_cast < C_AI_BaseNPC* > ( pAnimating );
 
 	if ( pBaseNPC == nullptr )
 		return false;

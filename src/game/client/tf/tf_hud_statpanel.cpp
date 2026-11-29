@@ -675,7 +675,7 @@ void CTFStatPanel::ShowStatPanel( int iClass, int iTeam, int iCurStatValue, TFSt
 	}
 
 	ClassStats_t &classStats = GetClassStats( iClass );
-	vgui::Label *pLabel = dynamic_cast<Label *>( FindChildByName( "summaryLabel" ) );
+	auto *pLabel = dynamic_cast<Label *>( FindChildByName( "summaryLabel" ) );
 	if ( !pLabel )
 		return;
 
@@ -867,7 +867,7 @@ void CTFStatPanel::ResetStats( void )
 	// Otherwise, our stat panel stats, stat file, and local steam context stats will be out of sync because UploadStats will fail.
 	if ( !steamapicontext->SteamUserStats() )
 	{
-		MessageBox *msg = new MessageBox( "#TF_SteamRequired", "#TF_SteamRequiredResetStats" );
+		auto *msg = new MessageBox( "#TF_SteamRequired", "#TF_SteamRequiredResetStats" );
 		if ( msg != nullptr )
 		{
 			msg->AddActionSignalTarget(this);

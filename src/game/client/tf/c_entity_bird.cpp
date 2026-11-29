@@ -51,7 +51,7 @@ USER_MESSAGE( SpawnFlyingBird )
 	float flSpeed = msg.ReadFloat();
 	float flGlideTime = msg.ReadFloat();
 
-	C_EntityFlyingBird *pBird = new C_EntityFlyingBird();
+	auto *pBird = new C_EntityFlyingBird();
 	if ( !pBird )
 		return;
 

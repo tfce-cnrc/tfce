@@ -258,7 +258,7 @@ void CTFGrenadeLauncher::WeaponIdle( void )
 void CTFGrenadeLauncher::FireProjectileInternal( CTFPlayer* pTFPlayer )
 {
 #ifdef GAME_DLL
-	CTFGrenadePipebombProjectile *pProjectile = static_cast<CTFGrenadePipebombProjectile*>( FireProjectile( pTFPlayer ) );
+	auto *pProjectile = static_cast<CTFGrenadePipebombProjectile*>( FireProjectile( pTFPlayer ) );
 	if ( pProjectile )
 	{
 		if ( GetDetonateMode() == TF_DETONATE_MODE_AIR )

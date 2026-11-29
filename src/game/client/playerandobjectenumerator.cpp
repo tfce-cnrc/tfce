@@ -54,7 +54,7 @@ IterationRetval_t CPlayerAndObjectEnumerator::EnumElement( IHandleEntity *pHandl
 
 	if ( pEnt->IsNPC() )
 	{
-		C_AI_BaseNPC *pNPC = (C_AI_BaseNPC *)pEnt;
+		auto *pNPC = (C_AI_BaseNPC *)pEnt;
 
 		if ( !pNPC->ShouldAvoidObstacle() )
 			 return ITERATION_CONTINUE;

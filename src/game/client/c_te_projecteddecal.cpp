@@ -92,7 +92,7 @@ static inline void RecordProjectDecal( const Vector &pos, const QAngle &angles,
 
 	if ( clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_PROJECT_DECAL );
  		msg->SetString( "name", "TE_ProjectDecal" );

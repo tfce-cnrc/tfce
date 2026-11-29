@@ -617,7 +617,7 @@ IterationRetval_t CVGuiScreenEnumerator::EnumElement( IHandleEntity *pHandleEnti
 		return ITERATION_CONTINUE;
 
 	// FIXME.. pretty expensive...
-	C_VGuiScreen *pScreen = dynamic_cast<C_VGuiScreen*>(pEnt); 
+	auto *pScreen = dynamic_cast<C_VGuiScreen*>(pEnt); 
 	if ( pScreen )
 	{
 		int i = m_VguiScreens.AddToTail( );
@@ -732,7 +732,7 @@ void ActivateVguiScreen( C_BaseEntity *pVguiScreenEnt )
 	if (pVguiScreenEnt)
 	{
 		Assert( dynamic_cast<C_VGuiScreen*>(pVguiScreenEnt) );
-		C_VGuiScreen *pVguiScreen = static_cast<C_VGuiScreen*>(pVguiScreenEnt);
+		auto *pVguiScreen = static_cast<C_VGuiScreen*>(pVguiScreenEnt);
 		pVguiScreen->GainFocus( );
 	}
 }
@@ -742,7 +742,7 @@ void SetVGuiScreenButtonState( C_BaseEntity *pVguiScreenEnt, int nButtonState )
 	if (pVguiScreenEnt)
 	{
 		Assert( dynamic_cast<C_VGuiScreen*>(pVguiScreenEnt) );
-		C_VGuiScreen *pVguiScreen = static_cast<C_VGuiScreen*>(pVguiScreenEnt);
+		auto *pVguiScreen = static_cast<C_VGuiScreen*>(pVguiScreenEnt);
 		pVguiScreen->SetButtonState( nButtonState );
 	}
 }
@@ -752,7 +752,7 @@ void DeactivateVguiScreen( C_BaseEntity *pVguiScreenEnt )
 	if (pVguiScreenEnt)
 	{
 		Assert( dynamic_cast<C_VGuiScreen*>(pVguiScreenEnt) );
-		C_VGuiScreen *pVguiScreen = static_cast<C_VGuiScreen*>(pVguiScreenEnt);
+		auto *pVguiScreen = static_cast<C_VGuiScreen*>(pVguiScreenEnt);
 		pVguiScreen->LoseFocus( );
 	}
 }
@@ -790,7 +790,7 @@ bool CVGuiScreenPanel::Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitD
 	{
 		m_hEntity.Set( pInitData->m_pEntity );
 
-		C_VGuiScreen *screen = dynamic_cast< C_VGuiScreen * >( pInitData->m_pEntity );
+		auto *screen = dynamic_cast< C_VGuiScreen * >( pInitData->m_pEntity );
 		if ( screen )
 		{
 			bool acceptsInput = pKeyValues->GetInt( "acceptsinput", 1 ) ? true : false;

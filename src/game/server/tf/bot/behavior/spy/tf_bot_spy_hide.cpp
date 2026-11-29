@@ -204,7 +204,7 @@ bool CTFBotSpyHide::FindHidingSpot( CTFBot *me )
 
 	for( int i=0; i<nearbyVector.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)nearbyVector[i];
+		auto *area = (CTFNavArea *)nearbyVector[i];
 
 		if ( area->GetHidingSpots()->Count() <= 0 )
 		{

@@ -566,7 +566,7 @@ bool C_LocalTempEntity::Frame( float frametime, int framenumber )
 
 				if ( pClient )
 				{
-					C_BasePlayer *pPlayer = dynamic_cast<C_BasePlayer*>(pClient);
+					auto *pPlayer = dynamic_cast<C_BasePlayer*>(pClient);
 					if( pPlayer )
 					{
 						data.m_nDamageType = pPlayer->GetTeamNumber();

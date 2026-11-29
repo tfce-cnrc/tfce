@@ -30,7 +30,7 @@ bool CBaseTFBotHintEntity::OwnerObjectHasNoOwner() const
 	CBaseEntity* pOwner = GetOwnerEntity();
 	if ( pOwner && pOwner->IsBaseObject() )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( pOwner );
+		auto *pObj = static_cast< CBaseObject* >( pOwner );
 		if ( pObj->GetBuilder() == nullptr )
 		{
 			return true;
@@ -53,7 +53,7 @@ bool CBaseTFBotHintEntity::OwnerObjectFinishBuilding() const
 	CBaseEntity* pOwner = GetOwnerEntity();
 	if ( pOwner && pOwner->IsBaseObject() )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( pOwner );
+		auto *pObj = static_cast< CBaseObject* >( pOwner );
 		return !pObj->IsBuilding();
 	}
 	return false;

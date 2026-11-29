@@ -411,7 +411,7 @@ int	CTeamControlPoint::GetPreviousPointForTeam( int iGameTeam, int iPrevPoint )
 
 	if ( pEntity )
 	{
-		CTeamControlPoint *pPoint = dynamic_cast<CTeamControlPoint*>( pEntity );
+		auto *pPoint = dynamic_cast<CTeamControlPoint*>( pEntity );
 
 		if ( pPoint )
 		{
@@ -459,7 +459,7 @@ void CTeamControlPoint::CaptureStart( int iCapTeam, int iNumCappingPlayers, int 
 	CBaseEntity *pEnt =	gEntList.FindEntityByClassname( nullptr, GetControlPointMasterName() );
 	while( pEnt )
 	{
-		CTeamControlPointMaster *pMaster = dynamic_cast<CTeamControlPointMaster *>( pEnt );
+		auto *pMaster = dynamic_cast<CTeamControlPointMaster *>( pEnt );
 		if ( pMaster && pMaster->IsActive() )
 		{
 			flLastOwnershipChangeTime = pMaster->GetLastOwnershipChangeTime();
@@ -686,7 +686,7 @@ void CTeamControlPoint::InternalSetOwner( int iCapTeam, bool bMakeSound, int iNu
 
 	while( pEnt )
 	{
-		CTeamControlPointMaster *pMaster = dynamic_cast<CTeamControlPointMaster *>( pEnt );
+		auto *pMaster = dynamic_cast<CTeamControlPointMaster *>( pEnt );
 
 		if ( pMaster->IsActive() )
 		{

@@ -354,7 +354,7 @@ void CFuncLadder::FindNearbyDismountPoints( const Vector& origin, float radius, 
 	CBaseEntity *pEntity = nullptr;
 	while ( (pEntity = gEntList.FindEntityByClassnameWithin( pEntity, "info_ladder_dismount", origin, radius)) != nullptr )
 	{
-		CInfoLadderDismount *landingspot = static_cast< CInfoLadderDismount * >( pEntity );
+		auto *landingspot = static_cast< CInfoLadderDismount * >( pEntity );
 #endif
 		Assert( landingspot );
 
@@ -557,7 +557,7 @@ int CInfoLadderDismount::UpdateTransmitState()
 
 const char *FuncLadder_GetSurfaceprops(CBaseEntity *pLadderEntity)
 {
-	CFuncLadder *pLadder = dynamic_cast<CFuncLadder *>(pLadderEntity);
+	auto *pLadder = dynamic_cast<CFuncLadder *>(pLadderEntity);
 	if ( pLadder )
 	{
 		if ( pLadder->GetSurfacePropName() )

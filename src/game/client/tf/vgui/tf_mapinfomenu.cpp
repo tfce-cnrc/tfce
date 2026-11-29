@@ -382,7 +382,7 @@ void CTFMapInfoMenu::LoadMapPage()
 			int dataSize = fileSize + sizeof( wchar_t );
 			if ( dataSize % 2 )
 				++dataSize;
-			wchar_t *memBlock = (wchar_t *)malloc(dataSize);
+			auto *memBlock = (wchar_t *)malloc(dataSize);
 			memset( memBlock, 0x0, dataSize);
 			int bytesRead = g_pFullFileSystem->Read(memBlock, fileSize, f);
 			if ( bytesRead < fileSize )
@@ -399,7 +399,7 @@ void CTFMapInfoMenu::LoadMapPage()
 			{
 				// convert the win32 ucs2 data to wchar_t
 				dataSize*=2;// need to *2 to account for ucs2 to wchar_t (4byte) growth
-				wchar_t *memBlockConverted = (wchar_t *)malloc(dataSize);	
+				auto *memBlockConverted = (wchar_t *)malloc(dataSize);	
 				V_UCS2ToUnicode( (ucs2 *)memBlock, memBlockConverted, dataSize );
 				free(memBlock);
 				memBlock = memBlockConverted;

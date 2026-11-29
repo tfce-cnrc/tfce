@@ -34,7 +34,7 @@ CommandMenu::CommandMenu( Panel *parent, const char *panelName, IViewPort * view
 
 bool CommandMenu::LoadFromFile( const char * fileName)	// load menu from KeyValues
 {
-	KeyValues * kv = new KeyValues(fileName);
+	auto * kv = new KeyValues(fileName);
 
 	if  ( !kv->LoadFromFile( g_pFullFileSystem, fileName, "GAME" ) )
 		return false;
@@ -55,7 +55,7 @@ void CommandMenu::OnMessage(const KeyValues *params, VPANEL fromPanel)
 	char text[255];
 	bool bHandled = false;
 
-	KeyValues *param1 = const_cast<KeyValues *>(params);
+	auto *param1 = const_cast<KeyValues *>(params);
 
 	// toggle attached cvar, if any
 	Q_strncpy( text, param1->GetString("toggle"), sizeof( text ) );

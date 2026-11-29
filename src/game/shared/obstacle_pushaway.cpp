@@ -37,7 +37,7 @@ bool IsPushAwayEntity( CBaseEntity *pEnt )
 #ifndef CLIENT_DLL
 		if ( FClassnameIs( pEnt, "func_door_rotating" ) )
 		{
-			CBaseDoor *door = dynamic_cast<CBaseDoor *>(pEnt);
+			auto *door = dynamic_cast<CBaseDoor *>(pEnt);
 			if ( !door )
 			{
 				return false;
@@ -50,7 +50,7 @@ bool IsPushAwayEntity( CBaseEntity *pEnt )
 		}
 		else if ( FClassnameIs( pEnt, "prop_door_rotating" ) )
 		{
-			CBasePropDoor *door = dynamic_cast<CBasePropDoor *>(pEnt);
+			auto *door = dynamic_cast<CBasePropDoor *>(pEnt);
 			if ( !door )
 			{
 				return false;
@@ -112,7 +112,7 @@ bool IsBreakableEntity( CBaseEntity *pEnt )
 	if ( pEnt->m_iHealth > 200 )
 		return false;
 
-	IMultiplayerPhysics *pPhysicsInterface = dynamic_cast< IMultiplayerPhysics * >( pEnt );
+	auto *pPhysicsInterface = dynamic_cast< IMultiplayerPhysics * >( pEnt );
 	if ( pPhysicsInterface )
 	{
 		if ( pPhysicsInterface->GetMultiplayerPhysicsMode() != PHYSICS_MULTIPLAYER_SOLID )
@@ -125,7 +125,7 @@ bool IsBreakableEntity( CBaseEntity *pEnt )
 			if (FClassnameIs( pEnt, "func_breakable_surf" ))
 			{
 				// don't try to break it if it has already been broken
-				CBreakableSurface *surf = static_cast< CBreakableSurface * >( pEnt );
+				auto *surf = static_cast< CBreakableSurface * >( pEnt );
 
 				if ( surf->m_bIsBroken )
 					return false;
@@ -138,7 +138,7 @@ bool IsBreakableEntity( CBaseEntity *pEnt )
 		}
 	}
 
-	IBreakableWithPropData *pBreakableInterface = dynamic_cast< IBreakableWithPropData * >( pEnt );
+	auto *pBreakableInterface = dynamic_cast< IBreakableWithPropData * >( pEnt );
 	if ( pBreakableInterface )
 	{
 		// Bullets don't damage it - ignore
@@ -148,7 +148,7 @@ bool IsBreakableEntity( CBaseEntity *pEnt )
 		}
 	}
 
-	CBreakableProp *pProp = dynamic_cast< CBreakableProp * >( pEnt );
+	auto *pProp = dynamic_cast< CBreakableProp * >( pEnt );
 	if ( pProp )
 	{
 		// It takes a large amount of damage to even scratch it - ignore
@@ -210,7 +210,7 @@ void AvoidPushawayProps( CBaseCombatCharacter *pPlayer, CUserCmd *pCmd )
 	for ( int i=0; i < nEnts; i++ )
 	{
 		// Don't respond to this entity on the client unless it has PHYSICS_MULTIPLAYER_FULL set.
-		IMultiplayerPhysics *pInterface = dynamic_cast<IMultiplayerPhysics*>( props[i] );
+		auto *pInterface = dynamic_cast<IMultiplayerPhysics*>( props[i] );
 		if ( pInterface && pInterface->GetMultiplayerPhysicsMode() != PHYSICS_MULTIPLAYER_SOLID )
 			continue;
 
@@ -304,7 +304,7 @@ void PerformObstaclePushaway( CBaseCombatCharacter *pPushingEntity )
 	{
 		// If this entity uas PHYSICS_MULTIPLAYER_FULL set (ie: it's not just debris), and we're moving too slow, don't push it away.
 		// Instead, let the client bounce off it. This allows players to get close to and duck behind things without knocking them over.
-		IMultiplayerPhysics *pInterface = dynamic_cast<IMultiplayerPhysics*>( props[i] );
+		auto *pInterface = dynamic_cast<IMultiplayerPhysics*>( props[i] );
 
 		if ( pInterface && pInterface->GetMultiplayerPhysicsMode() == PHYSICS_MULTIPLAYER_SOLID )
 		{

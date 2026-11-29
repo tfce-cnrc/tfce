@@ -41,7 +41,7 @@ static bool UTIL_KickBotFromTeam( int kickTeam )
 	for ( i = 1; i <= gpGlobals->maxClients; ++i )
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
-		CTFBot* pBot = dynamic_cast<CTFBot*>(pPlayer);
+		auto* pBot = dynamic_cast<CTFBot*>(pPlayer);
 
 		if (pBot == nullptr)
 			continue;
@@ -65,7 +65,7 @@ static bool UTIL_KickBotFromTeam( int kickTeam )
 	for ( i = 1; i <= gpGlobals->maxClients; ++i )
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
-		CTFBot* pBot = dynamic_cast<CTFBot*>(pPlayer);
+		auto* pBot = dynamic_cast<CTFBot*>(pPlayer);
 
 		if (pBot == nullptr)
 			continue;
@@ -170,7 +170,7 @@ bool CTFBotManager::RemoveBotFromTeamAndKick( int nTeam )
 		if ( !pPlayer->IsConnected() )
 			continue;
 
-		CTFBot* pBot = dynamic_cast<CTFBot*>( pPlayer );
+		auto* pBot = dynamic_cast<CTFBot*>( pPlayer );
 		if ( pBot && pBot->HasAttribute( CTFBot::QUOTA_MANANGED ) )
 		{
 			if ( pBot->GetTeamNumber() == nTeam )
@@ -274,7 +274,7 @@ void CTFBotManager::MaintainBotQuota()
 		if ( !pPlayer->IsConnected() )
 			continue;
 
-		CTFBot* pBot = dynamic_cast<CTFBot*>( pPlayer );
+		auto* pBot = dynamic_cast<CTFBot*>( pPlayer );
 		if ( pBot && pBot->HasAttribute( CTFBot::QUOTA_MANANGED ) )
 		{
 			nTFBots++;
@@ -491,7 +491,7 @@ CTFBot* CTFBotManager::GetAvailableBotFromPool()
 	for ( int i = 1; i <= gpGlobals->maxClients; ++i )
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
-		CTFBot* pBot = dynamic_cast<CTFBot*>(pPlayer);
+		auto* pBot = dynamic_cast<CTFBot*>(pPlayer);
 
 		if (pBot == nullptr)
 			continue;
@@ -610,7 +610,7 @@ CON_COMMAND_F( tf_bot_debug_stuck_log, "Given a server logfile, visually display
 				{
 					CStuckBot *stuckBot = TheTFBots().FindOrCreateStuckBot( botID, playerClassname );
 
-					CStuckBotEvent *stuckEvent = new CStuckBotEvent;
+					auto *stuckEvent = new CStuckBotEvent;
 
 
 					// L 08/08/2012 - 15:15:05: "Scout<53><BOT><Blue>" stuck (position "-180.61 2471.29 216.04") (duration "2.52") L 08/08/2012 - 15:15:05:    path_goal ( "-180.61 2471.29 216.04" )
@@ -691,7 +691,7 @@ CStuckBot *CTFBotManager::FindOrCreateStuckBot( int id, const char *playerClass 
 	}
 
 	// new instance of a stuck bot
-	CStuckBot *newStuckBot = new CStuckBot( id, playerClass );
+	auto *newStuckBot = new CStuckBot( id, playerClass );
 	m_stuckBotVector.AddToHead( newStuckBot );
 
 	return newStuckBot;

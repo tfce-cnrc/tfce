@@ -75,7 +75,7 @@ bool CHeadlessHatmanAttack::IsPotentiallyChaseable( CHeadlessHatman *me, CTFPlay
 		return false;
 	}
 
-	CTFNavArea *victimArea = (CTFNavArea *)victim->GetLastKnownArea();
+	auto *victimArea = (CTFNavArea *)victim->GetLastKnownArea();
 	if ( !victimArea || victimArea->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE | TF_NAV_SPAWN_ROOM_RED ) )
 	{
 		// unreachable - pick a new victim
@@ -489,7 +489,7 @@ EventDesiredResult< CHeadlessHatman > CHeadlessHatmanAttack::OnContact( CHeadles
 {
 	if ( other )
 	{
-		CBaseCombatCharacter *combatChar = dynamic_cast< CBaseCombatCharacter * >( other );
+		auto *combatChar = dynamic_cast< CBaseCombatCharacter * >( other );
 		if ( combatChar && combatChar->IsAlive() )
 		{
 			// force attack the thing we bumped into

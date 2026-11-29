@@ -306,7 +306,7 @@ void CWatcherList::NotifyPositionChanged( CBaseEntity *pEntity )
 	int count = GetCallbackObjects( pCallbacks, ARRAYSIZE(pCallbacks) );
 	for ( int i = 0; i < count; i++ )
 	{
-		IPositionWatcher *pWatcher = assert_cast<IPositionWatcher *>(pCallbacks[i]);
+		auto *pWatcher = assert_cast<IPositionWatcher *>(pCallbacks[i]);
 		if ( pWatcher )
 		{
 			pWatcher->NotifyPositionChanged(pEntity);
@@ -320,7 +320,7 @@ void CWatcherList::NotifyVPhysicsStateChanged( IPhysicsObject *pPhysics, CBaseEn
 	int count = GetCallbackObjects( pCallbacks, ARRAYSIZE(pCallbacks) );
 	for ( int i = 0; i < count; i++ )
 	{
-		IVPhysicsWatcher *pWatcher = assert_cast<IVPhysicsWatcher *>(pCallbacks[i]);
+		auto *pWatcher = assert_cast<IVPhysicsWatcher *>(pCallbacks[i]);
 		if ( pWatcher )
 		{
 			pWatcher->NotifyVPhysicsStateChanged(pPhysics, pEntity, bAwake);
@@ -372,7 +372,7 @@ void CWatcherList::AddToList( CBaseEntity *pWatcher )
 
 static void AddWatcherToEntity( CBaseEntity *pWatcher, CBaseEntity *pEntity, int watcherType )
 {
-	CWatcherList *pList = (CWatcherList *)pEntity->GetDataObject(watcherType);
+	auto *pList = (CWatcherList *)pEntity->GetDataObject(watcherType);
 	if ( !pList )
 	{
 		pList = ( CWatcherList * )pEntity->CreateDataObject( watcherType );
@@ -384,7 +384,7 @@ static void AddWatcherToEntity( CBaseEntity *pWatcher, CBaseEntity *pEntity, int
 
 static void RemoveWatcherFromEntity( CBaseEntity *pWatcher, CBaseEntity *pEntity, int watcherType )
 {
-	CWatcherList *pList = (CWatcherList *)pEntity->GetDataObject(watcherType);
+	auto *pList = (CWatcherList *)pEntity->GetDataObject(watcherType);
 	if ( pList )
 	{
 		pList->RemoveWatcher( pWatcher );
@@ -403,7 +403,7 @@ void RemovePositionWatcher( CBaseEntity *pWatcher, CBaseEntity *pMovingEntity )
 
 void ReportPositionChanged( CBaseEntity *pMovedEntity )
 {
-	CWatcherList *pList = (CWatcherList *)pMovedEntity->GetDataObject(POSITIONWATCHER);
+	auto *pList = (CWatcherList *)pMovedEntity->GetDataObject(POSITIONWATCHER);
 	if ( pList )
 	{
 		pList->NotifyPositionChanged( pMovedEntity );
@@ -422,7 +422,7 @@ void RemoveVPhysicsStateWatcher( CBaseEntity *pWatcher, CBaseEntity *pPhysicsEnt
 
 void ReportVPhysicsStateChanged( IPhysicsObject *pPhysics, CBaseEntity *pEntity, bool bAwake )
 {
-	CWatcherList *pList = (CWatcherList *)pEntity->GetDataObject(VPHYSICSWATCHER);
+	auto *pList = (CWatcherList *)pEntity->GetDataObject(VPHYSICSWATCHER);
 	if ( pList )
 	{
 		pList->NotifyVPhysicsStateChanged( pPhysics, pEntity, bAwake );
@@ -457,7 +457,7 @@ void SpewLinks()
 	{
 		if ( pClass /*&& !pClass->IsDormant()*/ )
 		{
-			touchlink_t *root = ( touchlink_t * )pClass->GetDataObject( TOUCHLINK );
+			auto *root = ( touchlink_t * )pClass->GetDataObject( TOUCHLINK );
 			if ( root )
 			{
 
@@ -497,7 +497,7 @@ static inline float GetActualGravity( CBaseEntity *pEnt )
 //-----------------------------------------------------------------------------
 inline touchlink_t *AllocTouchLink( void )
 {
-	touchlink_t *link = (touchlink_t*)g_EdictTouchLinks.Alloc( sizeof(touchlink_t) );
+	auto *link = (touchlink_t*)g_EdictTouchLinks.Alloc( sizeof(touchlink_t) );
 	if ( link )
 	{
 		++linksallocated;
@@ -540,7 +540,7 @@ inline void FreeTouchLink( touchlink_t *link )
 //-----------------------------------------------------------------------------
 inline groundlink_t *AllocGroundLink( void )
 {
-	groundlink_t *link = (groundlink_t*)g_EntityGroundLinks.Alloc( sizeof(groundlink_t) );
+	auto *link = (groundlink_t*)g_EntityGroundLinks.Alloc( sizeof(groundlink_t) );
 	if ( link )
 	{
 		++groundlinksallocated;
@@ -597,7 +597,7 @@ void CBaseEntity::PhysicsCheckForEntityUntouch( void )
 
 	touchlink_t *link;
 
-	touchlink_t *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
+	auto *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
 	if ( root )
 	{
 		bool saveCleanup = g_bCleanupDatObject;
@@ -658,7 +658,7 @@ void CBaseEntity::PhysicsNotifyOtherOfUntouch( CBaseEntity *ent, CBaseEntity *ot
 
 	// loop through ed's touch list, looking for the notifier
 	// remove and call untouch if found
-	touchlink_t *root = ( touchlink_t * )other->GetDataObject( TOUCHLINK );
+	auto *root = ( touchlink_t * )other->GetDataObject( TOUCHLINK );
 	if ( root )
 	{
 		touchlink_t *link = root->nextLink;
@@ -712,7 +712,7 @@ void CBaseEntity::PhysicsRemoveTouchedList( CBaseEntity *ent )
 {
 	touchlink_t *link, *nextLink;
 
-	touchlink_t *root = ( touchlink_t * )ent->GetDataObject( TOUCHLINK );
+	auto *root = ( touchlink_t * )ent->GetDataObject( TOUCHLINK );
 	if ( root )
 	{
 		link = root->nextLink;
@@ -752,7 +752,7 @@ groundlink_t *CBaseEntity::AddEntityToGroundList( CBaseEntity *other )
 		return nullptr;
 
 	// check if the edict is already in the list
-	groundlink_t *root = ( groundlink_t * )GetDataObject( GROUNDLINK );
+	auto *root = ( groundlink_t * )GetDataObject( GROUNDLINK );
 	if ( root )
 	{
 		for ( link = root->nextLink; link != root; link = link->nextLink )
@@ -816,7 +816,7 @@ void CBaseEntity::PhysicsNotifyOtherOfGroundRemoval( CBaseEntity *ent, CBaseEnti
 
 	// loop through ed's touch list, looking for the notifier
 	// remove and call untouch if found
-	groundlink_t *root = ( groundlink_t * )other->GetDataObject( GROUNDLINK );
+	auto *root = ( groundlink_t * )other->GetDataObject( GROUNDLINK );
 	if ( root )
 	{
 		groundlink_t *link = root->nextLink;
@@ -869,7 +869,7 @@ void CBaseEntity::PhysicsRemoveGroundList( CBaseEntity *ent )
 {
 	groundlink_t *link, *nextLink;
 
-	groundlink_t *root = ( groundlink_t * )ent->GetDataObject( GROUNDLINK );
+	auto *root = ( groundlink_t * )ent->GetDataObject( GROUNDLINK );
 	if ( root )
 	{
 		link = root->nextLink;
@@ -964,7 +964,7 @@ touchlink_t *CBaseEntity::PhysicsMarkEntityAsTouched( CBaseEntity *other )
 	}
 
 	// check if the edict is already in the list
-	touchlink_t *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
+	auto *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
 	if ( root )
 	{
 		for ( link = root->nextLink; link != root; link = link->nextLink )
@@ -2184,7 +2184,7 @@ void CBaseEntity::WakeRestingObjects()
 bool CBaseEntity::HasNPCsOnIt( void )
 {
 	groundlink_t *link;
-	groundlink_t *root = ( groundlink_t * )GetDataObject( GROUNDLINK );
+	auto *root = ( groundlink_t * )GetDataObject( GROUNDLINK );
 	if ( root )
 	{
 		for ( link = root->nextLink; link != root; link = link->nextLink )

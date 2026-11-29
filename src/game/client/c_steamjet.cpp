@@ -304,7 +304,7 @@ void C_SteamJet::Update(float fTimeDelta)
 				while ( nToEmit-- )
 				{
 					// Make a new particle.
-					if( SteamJetParticle *pParticle = (SteamJetParticle*) m_ParticleEffect.AddParticle( sizeof(SteamJetParticle), m_MaterialHandle ) )
+					if( auto *pParticle = (SteamJetParticle*) m_ParticleEffect.AddParticle( sizeof(SteamJetParticle), m_MaterialHandle ) )
 					{
 						pParticle->m_Pos = GetAbsOrigin();
 						
@@ -388,7 +388,7 @@ inline void RenderParticle_ColorSizePerturbNormal(
 
 void C_SteamJet::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const SteamJetParticle *pParticle = (const SteamJetParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const SteamJetParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Render.
@@ -441,7 +441,7 @@ void C_SteamJet::SimulateParticles( CParticleSimulateIterator *pIterator )
 	if ( m_ParticleEffect.WasDrawnPrevFrame() == false && m_bEmit )
 		return;
 
-	SteamJetParticle *pParticle = (SteamJetParticle*)pIterator->GetFirst();
+	auto *pParticle = (SteamJetParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Should this particle die?

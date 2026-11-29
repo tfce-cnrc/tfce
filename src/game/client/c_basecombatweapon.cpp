@@ -257,7 +257,7 @@ void C_BaseCombatWeapon::DrawCrosshair()
 	}		 
 */
 
-	CHudCrosshair *pCrosshair = GET_HUDELEMENT( CHudCrosshair );
+	auto *pCrosshair = GET_HUDELEMENT( CHudCrosshair );
 	if ( !pCrosshair )
 		return;
 
@@ -537,7 +537,7 @@ void C_BaseCombatWeapon::GetToolRecordingState( KeyValues *msg )
 
 	if ( m_iState == WEAPON_NOT_CARRIED )
 	{
-		BaseEntityRecordingState_t *pBaseEntity = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
+		auto *pBaseEntity = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
 		pBaseEntity->m_nOwner = -1;
 	}
 	else
@@ -545,7 +545,7 @@ void C_BaseCombatWeapon::GetToolRecordingState( KeyValues *msg )
 		msg->SetInt( "worldmodel", 1 );
 		if ( m_iState == WEAPON_IS_ACTIVE )
 		{
-			BaseEntityRecordingState_t *pBaseEntity = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
+			auto *pBaseEntity = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
 			pBaseEntity->m_bVisible = true;
 		}
 	}

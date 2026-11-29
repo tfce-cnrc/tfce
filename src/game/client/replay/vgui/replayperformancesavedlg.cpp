@@ -172,7 +172,7 @@ void CReplayPerformanceSaveDlg::OnSetFocus()
 
 /*static*/ void CReplayPerformanceSaveDlg::OnConfirmOverwrite( bool bConfirm, void *pContext )
 {
-	CReplayPerformanceSaveDlg *pThis = (CReplayPerformanceSaveDlg *)pContext;
+	auto *pThis = (CReplayPerformanceSaveDlg *)pContext;
 	pThis->m_pfnCallback( bConfirm, pThis->m_wszTitle, pThis->m_pContext );
 	pThis->CloseWindow();
 }

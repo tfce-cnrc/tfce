@@ -72,7 +72,7 @@ void CTeamControlPointRound::FindControlPoints( void )
 		
 		while( pEnt )
 		{
-			CTeamControlPoint *pPoint = assert_cast<CTeamControlPoint *>(pEnt);
+			auto *pPoint = assert_cast<CTeamControlPoint *>(pEnt);
 
 			if ( pPoint )
 			{
@@ -375,7 +375,7 @@ bool CTeamControlPointRound::MakePlayable( void )
 						// need to find the trigger area associated with this point
 						for ( int iObj=0; iObj<ITriggerAreaCaptureAutoList::AutoList().Count(); ++iObj )
 						{
-							CTriggerAreaCapture *pArea = static_cast< CTriggerAreaCapture * >( ITriggerAreaCaptureAutoList::AutoList()[iObj] );	
+							auto *pArea = static_cast< CTriggerAreaCapture * >( ITriggerAreaCaptureAutoList::AutoList()[iObj] );	
 							if ( pArea->TeamCanCap( iTeam ) )
 							{
 								CHandle<CTeamControlPoint> hPoint = pArea->GetControlPoint();

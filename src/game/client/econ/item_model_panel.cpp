@@ -579,7 +579,7 @@ IMaterial* GetMaterialForImage( CEmbeddedItemModelPanel::InventoryImageType_t eI
 //-----------------------------------------------------------------------------
 void CEmbeddedItemModelPanel::LoadInventoryImage()
 {
-	InventoryImageType_t type = (InventoryImageType_t)m_iInventoryImageType;
+	auto type = (InventoryImageType_t)m_iInventoryImageType;
 	if ( m_iInventoryImageType == IMAGETYPE_DETAILED && !m_pItem->GetStaticData()->HasDetailedIcon() )
 	{
 		type = IMAGETYPE_LARGE;
@@ -665,7 +665,7 @@ void CEmbeddedItemModelPanel::Paint( void )
 			if ( !m_pCachedWeaponMaterial && g_pMaterialSystem )
 			{
 				const char *pszTextureName = m_pCachedWeaponIcon->GetTexture()->GetName();
-				KeyValues *pVMTKeyValues = new KeyValues( "UnlitGeneric" );
+				auto *pVMTKeyValues = new KeyValues( "UnlitGeneric" );
 				pVMTKeyValues->SetString( "$basetexture", pszTextureName );
 				pVMTKeyValues->SetInt( "$translucent", 1 );
 				pVMTKeyValues->SetInt( "$vertexcolor", 1 );
@@ -2487,7 +2487,7 @@ bool CItemModelPanel::UpdateQuantityLabel()
 inline wchar_t *CloneWString( const wchar_t *str )
 {
 	const int nLen = V_wcslen(str)+1;
-	wchar_t *cloneStr = new wchar_t [ nLen ];
+	auto *cloneStr = new wchar_t [ nLen ];
 	const int nSize = nLen * sizeof( wchar_t );
 	V_wcsncpy( cloneStr, str, nSize );
 	return cloneStr;
@@ -3477,7 +3477,7 @@ void CItemModelPanelToolTip::ShowTooltip( Panel *currentPanel )
 { 
 	if ( m_pMouseOverItemPanel && currentPanel != m_hCurrentPanel.Get() ) 
 	{
-		CItemModelPanel *pItemPanel = assert_cast<CItemModelPanel *>(currentPanel);
+		auto *pItemPanel = assert_cast<CItemModelPanel *>(currentPanel);
 		m_hCurrentPanel.Set( pItemPanel );
 		pItemPanel->PostActionSignal( new KeyValues("ItemPanelEntered") );
 		vgui::surface()->PlaySound( "ui/item_info_mouseover.wav" );

@@ -318,7 +318,7 @@ int CSprite::ShouldTransmit( const CCheckTransmitInfo *pInfo )
 	
 	if ( GetMoveParent() )
 	{
-		CBaseViewModel *pViewModel = dynamic_cast<CBaseViewModel *>( GetMoveParent() );
+		auto *pViewModel = dynamic_cast<CBaseViewModel *>( GetMoveParent() );
 
 		if ( pViewModel )
 		{
@@ -379,7 +379,7 @@ CSprite *CSprite::SpriteCreate( const char *pSpriteName, const Vector &origin, b
 //-----------------------------------------------------------------------------
 CSprite *CSprite::SpriteCreatePredictable( const char *module, int line, const char *pSpriteName, const Vector &origin, bool animate )
 {
-	CSprite *pSprite = ( CSprite * )CBaseEntity::CreatePredictedEntityByName( "env_sprite", module, line );
+	auto *pSprite = ( CSprite * )CBaseEntity::CreatePredictedEntityByName( "env_sprite", module, line );
 	if ( pSprite )
 	{
 		pSprite->SpriteInit( pSpriteName, origin );
@@ -636,7 +636,7 @@ void CSprite::GetRenderBounds( Vector &vecMins, Vector &vecMaxs )
 	// If our scale is normalized we need to convert that to actual world units
 	if ( m_bWorldSpaceScale == false )
 	{
-		CEngineSprite *psprite = (CEngineSprite *) modelinfo->GetModelExtraData( GetModel() );
+		auto *psprite = (CEngineSprite *) modelinfo->GetModelExtraData( GetModel() );
 		if ( psprite )
 		{
 			float flSize = MAX( psprite->GetWidth(), psprite->GetHeight() );
@@ -726,7 +726,7 @@ int CSprite::DrawModel( int flags )
 	//   who have viewmodels as their moveparent
 	if ( g_bRenderingScreenshot || !r_drawviewmodel.GetBool() )
 	{
-		C_BaseViewModel *vm = dynamic_cast< C_BaseViewModel * >( GetMoveParent() );
+		auto *vm = dynamic_cast< C_BaseViewModel * >( GetMoveParent() );
 		if ( vm )
 		{
 			return 0;
@@ -743,7 +743,7 @@ int CSprite::DrawModel( int flags )
 	float renderscale = GetRenderScale();
 	if ( m_bWorldSpaceScale )
 	{
-		CEngineSprite *psprite = ( CEngineSprite * )modelinfo->GetModelExtraData( GetModel() );
+		auto *psprite = ( CEngineSprite * )modelinfo->GetModelExtraData( GetModel() );
 		float flMinSize = MIN( psprite->GetWidth(), psprite->GetHeight() );
 		renderscale /= flMinSize;
 	}

@@ -967,10 +967,10 @@ void CObjectTeleporter::RecieveTeleportingPlayer( CTFPlayer* pTeleportingPlayer 
 				{
 					// HACK to solve the problem of building teleporter exits in CDynamicProp entities at
 					// the end of maps like Badwater that have the VPhysics explosions when the point is capped
-					CDynamicProp *pProp = dynamic_cast<CDynamicProp *>( pEnts[i] );
+					auto *pProp = dynamic_cast<CDynamicProp *>( pEnts[i] );
 					if ( !pProp )
 					{
- 						CBaseProjectile *pProjectile = dynamic_cast<CBaseProjectile *>( pEnts[i] );
+ 						auto *pProjectile = dynamic_cast<CBaseProjectile *>( pEnts[i] );
  						if ( !pProjectile )
  						{
 							bClear = false;
@@ -1296,7 +1296,7 @@ CObjectTeleporter* CObjectTeleporter::FindMatch( void )
 
 		if ( pObj && (pObj != this) && (iObjType == pObj->GetType()) )
 		{
-			CObjectTeleporter *pTele = dynamic_cast<CObjectTeleporter*>(pObj);
+			auto *pTele = dynamic_cast<CObjectTeleporter*>(pObj);
 			if ( pTele && (( IsEntrance() && pTele->IsExit() ) ||
 				           ( IsExit() && pTele->IsEntrance() )) )
 			{

@@ -336,7 +336,7 @@ bool ILocomotion::IsEntityTraversable( CBaseEntity *obstacle, TraverseWhenType w
 	// assume bot will open a door in its path
 	if ( FClassnameIs( obstacle, "prop_door*" ) || FClassnameIs( obstacle, "func_door*" ) )
 	{
-		CBasePropDoor *door = dynamic_cast< CBasePropDoor * >( obstacle );
+		auto *door = dynamic_cast< CBasePropDoor * >( obstacle );
 
 		if ( door && door->IsDoorOpen() )
 		{
@@ -350,7 +350,7 @@ bool ILocomotion::IsEntityTraversable( CBaseEntity *obstacle, TraverseWhenType w
 	// if we hit a clip brush, ignore it if it is not BRUSHSOLID_ALWAYS
 	if ( FClassnameIs( obstacle, "func_brush" ) )
 	{
-		CFuncBrush *brush = (CFuncBrush *)obstacle;
+		auto *brush = (CFuncBrush *)obstacle;
 		
 		switch ( brush->m_iSolidity )
 		{

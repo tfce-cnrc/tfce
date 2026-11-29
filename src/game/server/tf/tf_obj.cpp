@@ -828,7 +828,7 @@ void CBaseObject::DestroyObject( void )
 	{
 		DropCarriedObject( GetBuilder() );
 
-		CTFWeaponBuilder *pBuilder = dynamic_cast<CTFWeaponBuilder*>( GetBuilder()->Weapon_OwnsThisID( TF_WEAPON_BUILDER ) );
+		auto *pBuilder = dynamic_cast<CTFWeaponBuilder*>( GetBuilder()->Weapon_OwnsThisID( TF_WEAPON_BUILDER ) );
 		if ( pBuilder )
 		{
 			pBuilder->SwitchOwnersWeaponToLast();
@@ -925,7 +925,7 @@ bool CBaseObject::FindNearestBuildPoint( CBaseEntity *pEntity, CBasePlayer *pBui
 {
 	bool bFoundPoint = false;
 
-	IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>(pEntity);
+	auto *pBPInterface = dynamic_cast<IHasBuildPoints*>(pEntity);
 	Assert( pBPInterface );
 
 	// Any empty buildpoints?
@@ -1217,7 +1217,7 @@ bool CBaseObject::FindSnapToBuildPos( CBaseObject *pObjectOverride )
 				continue;
 			}
 
-			CTFTeam *pTeam = ( CTFTeam * )GetGlobalTeam( iTeam );
+			auto *pTeam = ( CTFTeam * )GetGlobalTeam( iTeam );
 			if ( !pTeam )
 				continue;
 			
@@ -1318,7 +1318,7 @@ const char *CBaseObject::GetResponseRulesModifier( void )
 bool CBaseObject::StartBuilding( CBaseEntity *pBuilder )
 {
 	// Need to add the object to the team now...
-	CTFTeam *pTFTeam = ( CTFTeam * )GetGlobalTeam( GetTeamNumber() );
+	auto *pTFTeam = ( CTFTeam * )GetGlobalTeam( GetTeamNumber() );
 
 	// Deduct the cost from the player
 	if ( pBuilder && pBuilder->IsPlayer() )
@@ -1364,7 +1364,7 @@ bool CBaseObject::StartBuilding( CBaseEntity *pBuilder )
 	UTIL_TraceHull( GetAbsOrigin() + Vector( 0.0f, 0.0f, 2.0f ), GetAbsOrigin() - Vector( 0.0f, 0.0f, 2.0f ), vec3_origin, vec3_origin, MASK_PLAYERSOLID_BRUSHONLY, this, COLLISION_GROUP_PLAYER_MOVEMENT, &trace );
 	if ( trace.m_pEnt && trace.m_pEnt->IsBSPModel() )
 	{
-		CFuncTrackTrain *pTrain = dynamic_cast<CFuncTrackTrain*>( trace.m_pEnt );
+		auto *pTrain = dynamic_cast<CFuncTrackTrain*>( trace.m_pEnt );
 		if ( pTrain )
 		{
 			SetParent( pTrain );
@@ -1427,7 +1427,7 @@ bool CBaseObject::StartBuilding( CBaseEntity *pBuilder )
 	// Tell the object we've been built on that we exist
 	if ( IsBuiltOnAttachment() && !m_hBuiltOnEntity->IsPlayer() )
 	{
-		IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>((CBaseEntity*)m_hBuiltOnEntity.Get());
+		auto *pBPInterface = dynamic_cast<IHasBuildPoints*>((CBaseEntity*)m_hBuiltOnEntity.Get());
 		Assert( pBPInterface );
 		pBPInterface->SetObjectOnBuildPoint( m_iBuiltOnPoint, this );
 	}
@@ -1496,7 +1496,7 @@ bool CBaseObject::ShouldBeMiniBuilding( CTFPlayer* pPlayer )
 	if ( !pPlayer )
 		return false;
 
-	CTFWrench* pWrench = dynamic_cast<CTFWrench*>( pPlayer->Weapon_OwnsThisID( TF_WEAPON_WRENCH ) );
+	auto* pWrench = dynamic_cast<CTFWrench*>( pPlayer->Weapon_OwnsThisID( TF_WEAPON_WRENCH ) );
 	if ( !pWrench )
 		return false;
 
@@ -1807,7 +1807,7 @@ CBaseEntity *CBaseObject::GetFirstFriendlyObjectOnMe( void )
 {
 	CBaseObject *pFirstObject = nullptr;
 
-	IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>(this);
+	auto *pBPInterface = dynamic_cast<IHasBuildPoints*>(this);
 	int iNumObjects = pBPInterface->GetNumObjectsOnMe();
 	for ( int iPoint=0;iPoint<iNumObjects;iPoint++ )
 	{
@@ -1850,7 +1850,7 @@ bool CBaseObject::PassDamageOntoChildren( const CTakeDamageInfo &info, float *fl
 		// Do damage to the next object
 		float flDamageTaken = pEntity->OnTakeDamage( childInfo );
 		// If we didn't kill it, abort
-		CBaseObject *pObject = dynamic_cast<CBaseObject*>(pEntity);
+		auto *pObject = dynamic_cast<CBaseObject*>(pEntity);
 		if ( !pObject || !pObject->IsDying() )
 		{
 			const char* szInflictor = "unknown";
@@ -1905,7 +1905,7 @@ int CBaseObject::OnTakeDamage( const CTakeDamageInfo &info )
 		ToTFPlayer( info.GetAttacker() )->m_AchievementData.AddTargetToHistory( this );
 	}
 
-	IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>(this);
+	auto *pBPInterface = dynamic_cast<IHasBuildPoints*>(this);
 
 	float flDamage = info.GetDamage();
 
@@ -1953,7 +1953,7 @@ int CBaseObject::OnTakeDamage( const CTakeDamageInfo &info )
 	}
 
 	
-	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase *>(info.GetWeapon());
+	auto *pWeapon = dynamic_cast<CTFWeaponBase *>(info.GetWeapon());
 	if ( pWeapon )
 	{
 
@@ -2413,7 +2413,7 @@ void CBaseObject::Killed( const CTakeDamageInfo &info )
 
 		CTFPlayer *pTFPlayer = GetOwner();
 
-		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( pScorer->Weapon_OwnsThisID( iWeaponID ) );
+		auto *pWeapon = dynamic_cast< CTFWeaponBase * >( pScorer->Weapon_OwnsThisID( iWeaponID ) );
 		if ( pWeapon )
 		{
 			CEconItemView *pItem = pWeapon->GetAttributeContainer()->GetItem();
@@ -2538,8 +2538,8 @@ bool CBaseObject::ShouldAutoRemove( void )
 //-----------------------------------------------------------------------------
 void CBaseObject::ChangeTeam( int iTeamNum )
 {
-	CTFTeam *pTeam = ( CTFTeam * )GetGlobalTeam( iTeamNum );
-	CTFTeam *pExisting = ( CTFTeam * )GetTeam();
+	auto *pTeam = ( CTFTeam * )GetGlobalTeam( iTeamNum );
+	auto *pExisting = ( CTFTeam * )GetTeam();
 
 	TRACE_OBJECT( UTIL_VarArgs( "%0.2f CBaseObject::ChangeTeam old %s new %s\n", gpGlobals->curtime, 
 		pExisting ? pExisting->GetName() : "NULL",
@@ -2683,7 +2683,7 @@ void CBaseObject::InputSetSolidToPlayer( inputdata_t &inputdata )
 {
 	int ival = inputdata.value.Int();
 	ival = clamp( ival, (int)SOLID_TO_PLAYER_USE_DEFAULT, (int)SOLID_TO_PLAYER_NO );
-	OBJSOLIDTYPE stp = (OBJSOLIDTYPE)ival;
+	auto stp = (OBJSOLIDTYPE)ival;
 	SetSolidToPlayers( stp );
 }
 
@@ -2740,7 +2740,7 @@ bool CBaseObject::InputWrenchHit( CTFPlayer *pPlayer, CTFWrench *pWrench, Vector
 		// do damage to any attached buildings
 		CTakeDamageInfo info( pPlayer, pPlayer, pWrench, WRENCH_DMG_VS_SAPPER, DMG_CLUB, TF_DMG_WRENCH_FIX );
 
-		IHasBuildPoints *pBPInterface = dynamic_cast< IHasBuildPoints * >( this );
+		auto *pBPInterface = dynamic_cast< IHasBuildPoints * >( this );
 		int iNumObjects = pBPInterface->GetNumObjectsOnMe();
 		for ( int iPoint=0;iPoint<iNumObjects;iPoint++ )
 		{
@@ -3173,7 +3173,7 @@ void CBaseObject::AttachObjectToObject( CBaseEntity *pEntity, int iPoint, Vector
 		}
 		else
 		{
-			CBaseAnimating *pAnimate = dynamic_cast<CBaseAnimating*>( pEntity );
+			auto *pAnimate = dynamic_cast<CBaseAnimating*>( pEntity );
 			if ( pAnimate )
 			{
 				iAttachment = pAnimate->LookupBone( "weapon_bone" );
@@ -3184,7 +3184,7 @@ void CBaseObject::AttachObjectToObject( CBaseEntity *pEntity, int iPoint, Vector
 			}
 			
 			// Parent ourselves to the object
-			IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>( pEntity );
+			auto *pBPInterface = dynamic_cast<IHasBuildPoints*>( pEntity );
 			Assert( pBPInterface );
 			if ( pBPInterface )
 			{
@@ -3228,7 +3228,7 @@ void CBaseObject::DetachObjectFromObject( void )
 		return;
 
 	// Clear the build point
-	IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>(GetParentObject() );
+	auto *pBPInterface = dynamic_cast<IHasBuildPoints*>(GetParentObject() );
 	Assert( pBPInterface );
 	pBPInterface->SetObjectOnBuildPoint( m_iBuiltOnPoint, nullptr );
 
@@ -3255,7 +3255,7 @@ void CBaseObject::SpawnEntityOnBuildPoint( const char *pEntityName, int iAttachm
 	pEntity->Spawn();
 	
 	// If it's an object, finish setting it up
-	CBaseObject *pObject = dynamic_cast<CBaseObject*>(pEntity);
+	auto *pObject = dynamic_cast<CBaseObject*>(pEntity);
 	if ( !pObject )
 		return;
 
@@ -3273,7 +3273,7 @@ void CBaseObject::SpawnEntityOnBuildPoint( const char *pEntityName, int iAttachm
 	pObject->AttachObjectToObject( this, iPoint, vecOrigin );
 	//pObject->m_fObjectFlags |= OF_CANNOT_BE_DISMANTLED;
 
-	IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>(this);
+	auto *pBPInterface = dynamic_cast<IHasBuildPoints*>(this);
 	Assert( pBPInterface );
 	pBPInterface->SetObjectOnBuildPoint( iPoint, pObject );
 }
@@ -3283,7 +3283,7 @@ void CBaseObject::SpawnEntityOnBuildPoint( const char *pEntityName, int iAttachm
 //-----------------------------------------------------------------------------
 void CBaseObject::SpawnObjectPoints( void )
 {
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( !modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		modelKeyValues->deleteThis();
@@ -3481,7 +3481,7 @@ void CBaseObject::ReattachChildren( void )
 	int iNumBuildPoints = GetNumBuildPoints();
 	FOR_EACH_VEC( vecChildren, i )
 	{
-		CBaseObject *pObject = dynamic_cast<CBaseObject *>( vecChildren[i] );
+		auto *pObject = dynamic_cast<CBaseObject *>( vecChildren[i] );
 
 		if ( !pObject )
 		{

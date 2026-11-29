@@ -107,7 +107,7 @@ void CReplayRenderDialog::UpdateControlsValues()
 
 void CReplayRenderDialog::AddControlToAutoLayout( Panel *pPanel, bool bAdvanced )
 {
-	LayoutInfo_t *pNewLayoutInfo = new LayoutInfo_t;
+	auto *pNewLayoutInfo = new LayoutInfo_t;
 	pNewLayoutInfo->pPanel = pPanel;
 
 	// Use the positions from the .res file as relative positions for auto-layout
@@ -600,8 +600,8 @@ void CReplayRenderDialog::OnThink()
 
 void CReplayRenderDialog::OnTextChanged( KeyValues *data )
 {
-	Panel *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
-	vgui::ComboBox *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
+	auto *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
+	auto *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
 
 	if ( pComboBox == m_pQualityPresetCombo )
 	{

@@ -255,7 +255,7 @@ void C_PropVehicleDriveable::DrawHudElements( )
 
 			if( UseVR() )
 			{
-				C_BasePlayer *pPlayer = (C_BasePlayer *)GetPassenger( VEHICLE_ROLE_DRIVER );
+				auto *pPlayer = (C_BasePlayer *)GetPassenger( VEHICLE_ROLE_DRIVER );
 				Vector vecStart, vecDirection;
 				pPlayer->EyePositionAndVectors( &vecStart, &vecDirection, nullptr, nullptr );
 				Vector vecEnd = vecStart + vecDirection * MAX_TRACE_LENGTH;

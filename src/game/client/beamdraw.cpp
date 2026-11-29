@@ -664,8 +664,8 @@ void DrawSplineSegs( int noise_divisions, float *prgNoise,
 	float			div, length, fraction, factor, vLast, vStep, brightness;
 	float			scaledColor[3];
 
-	model_t *beamsprite = ( model_t *)beammodel;
-	model_t *halosprite = ( model_t *)halomodel;
+	auto *beamsprite = ( model_t *)beammodel;
+	auto *halosprite = ( model_t *)halomodel;
 
 	CEngineSprite *pBeamSprite = Draw_SetSpriteTexture( beamsprite, frame, rendermode );
 	if ( !pBeamSprite )
@@ -701,7 +701,7 @@ void DrawSplineSegs( int noise_divisions, float *prgNoise,
 	CBeamSegDraw segDraw;
 	segDraw.Start( pRenderContext, (segments-1)*(numAttachments-1), pBeamMaterial );
 
-	CEngineSprite *pHaloSprite = (CEngineSprite *)modelinfo->GetModelExtraData( halosprite );
+	auto *pHaloSprite = (CEngineSprite *)modelinfo->GetModelExtraData( halosprite );
 	IMaterial *pHaloMaterial = nullptr;
 	if ( pHaloSprite )
 	{

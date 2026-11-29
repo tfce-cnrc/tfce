@@ -273,7 +273,7 @@ void C_ParticleFire::Update(float fTimeDelta)
 		float tempDelta = fTimeDelta;
 		while(pEmitter->m_SpawnEvent.NextEvent(tempDelta))
 		{
-			FireParticle *pParticle = (FireParticle*)m_ParticleEffect.AddParticle(sizeof(FireParticle), m_MaterialHandle);
+			auto *pParticle = (FireParticle*)m_ParticleEffect.AddParticle(sizeof(FireParticle), m_MaterialHandle);
 			if(pParticle)
 			{
 				static float particleSpeed = 15;
@@ -289,7 +289,7 @@ void C_ParticleFire::Update(float fTimeDelta)
 
 void C_ParticleFire::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const FireParticle *pParticle = (const FireParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const FireParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		float smooth01 = 1 - (cos(pParticle->m_Lifetime * 3.14159 / FIRE_PARTICLE_LIFETIME) * 0.5 + 0.5);
@@ -317,7 +317,7 @@ void C_ParticleFire::RenderParticles( CParticleRenderIterator *pIterator )
 
 void C_ParticleFire::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	FireParticle *pParticle = (FireParticle*)pIterator->GetFirst();
+	auto *pParticle = (FireParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Should this particle die?

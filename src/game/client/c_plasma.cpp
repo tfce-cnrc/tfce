@@ -110,7 +110,7 @@ private:
 //-----------------------------------------------------------------------------
 void RecvProxy_PlasmaScale( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_Plasma	*pPlasmaSmoke	= (C_Plasma	*) pStruct;
+	auto	*pPlasmaSmoke	= (C_Plasma	*) pStruct;
 	float scale				= pData->m_Value.m_Float;
 
 	//If changed, update our internal information
@@ -133,7 +133,7 @@ void RecvProxy_PlasmaScale( const CRecvProxyData *pData, void *pStruct, void *pO
 //-----------------------------------------------------------------------------
 void RecvProxy_PlasmaScaleTime( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_Plasma	*pPlasmaSmoke	= (C_Plasma	*) pStruct;
+	auto	*pPlasmaSmoke	= (C_Plasma	*) pStruct;
 	float time				= pData->m_Value.m_Float;
 
 	//If changed, update our internal information
@@ -321,7 +321,7 @@ void C_Plasma::Start( void )
 		
 		int	nModelIndex = ( i % 2 ) ? m_nPlasmaModelIndex : m_nPlasmaModelIndex2;
 
-		model_t *pModel	= (model_t *) modelinfo->GetModel( nModelIndex );
+		auto *pModel	= (model_t *) modelinfo->GetModel( nModelIndex );
 		maxFrames	= modelinfo->GetModelFrameCount( pModel );
 
 		// Setup all the information for the client entity

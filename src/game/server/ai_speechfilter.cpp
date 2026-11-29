@@ -97,7 +97,7 @@ void CAI_SpeechFilter::PopulateSubjectList( bool purge )
 		pSearch = gEntList.FindEntityByName( pSearch, m_iszSubject );
 		if ( pSearch )
 		{
-			CAI_PlayerAlly *pAlly = dynamic_cast<CAI_PlayerAlly *>(pSearch);
+			auto *pAlly = dynamic_cast<CAI_PlayerAlly *>(pSearch);
 			if ( pAlly )
 			{
 				if( purge )
@@ -130,7 +130,7 @@ void CAI_SpeechFilter::PopulateSubjectList( bool purge )
 			pSearch = gEntList.FindEntityByClassname( pSearch, STRING(m_iszSubject) );
 			if( pSearch )
 			{
-				CAI_PlayerAlly *pAlly = dynamic_cast<CAI_PlayerAlly *>(pSearch);
+				auto *pAlly = dynamic_cast<CAI_PlayerAlly *>(pSearch);
 				if ( pAlly )
 				{
 					if( purge )
@@ -171,7 +171,7 @@ void CAI_SpeechFilter::OnEntityCreated( CBaseEntity *pEntity )
 {
 	if ( !m_bDisabled && ( pEntity->NameMatches( m_iszSubject ) || pEntity->ClassMatches( m_iszSubject ) ) )
 	{
-		CAI_PlayerAlly *pAlly = dynamic_cast<CAI_PlayerAlly *>(pEntity);
+		auto *pAlly = dynamic_cast<CAI_PlayerAlly *>(pEntity);
 		if ( pAlly )
 		{
 			pAlly->SetSpeechFilter( this );

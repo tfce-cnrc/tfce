@@ -159,7 +159,7 @@ ConVar tf_airblast_cray_pitch_control( "tf_airblast_cray_pitch_control", "0", FC
 void* SendProxy_SendLocalFlameThrowerDataTable( const SendProp *pProp, const void *pStruct, const void *pVarData, CSendProxyRecipients *pRecipients, int objectID )
 {
 	// Get the weapon entity
-	CBaseCombatWeapon *pWeapon = (CBaseCombatWeapon*)pVarData;
+	auto *pWeapon = (CBaseCombatWeapon*)pVarData;
 	if ( pWeapon )
 	{
 		// Only send this chunk of data to the player carrying this weapon
@@ -1892,7 +1892,7 @@ bool CTFFlameThrower::DeflectEntity( CBaseEntity *pTarget, CTFPlayer *pOwner, Ve
 	CALL_ATTRIB_HOOK_INT( iAirblastDestroyProjectile, airblast_destroy_projectile );
 	if ( iAirblastDestroyProjectile )
 	{
-		CBaseProjectile *pProjectile = dynamic_cast< CBaseProjectile* >( pTarget );
+		auto *pProjectile = dynamic_cast< CBaseProjectile* >( pTarget );
 		if ( !pProjectile || !pProjectile->IsDestroyable() )
 			return false;
 
@@ -2799,7 +2799,7 @@ void CTFFlameEntity::Spawn( void )
 //-----------------------------------------------------------------------------
 CTFFlameEntity *CTFFlameEntity::Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner, float flSpeed, int iDmgType, float flDmgAmount, bool bAlwaysCritFromBehind, bool bRandomize )
 {
-	CTFFlameEntity *pFlame = static_cast<CTFFlameEntity*>( CBaseEntity::Create( "tf_flame", vecOrigin, vecAngles, pOwner ) );
+	auto *pFlame = static_cast<CTFFlameEntity*>( CBaseEntity::Create( "tf_flame", vecOrigin, vecAngles, pOwner ) );
 	if ( !pFlame )
 		return nullptr;
 
@@ -2863,7 +2863,7 @@ void CTFFlameEntity::FlameThink( void )
 	if ( GetAbsOrigin() != m_vecPrevPos )
 	{
 		tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s Collision", __FUNCTION__ );
-		CTFPlayer *pAttacker = dynamic_cast<CTFPlayer *>( (CBaseEntity *) m_hAttacker );
+		auto *pAttacker = dynamic_cast<CTFPlayer *>( (CBaseEntity *) m_hAttacker );
 		if ( !pAttacker )
 			return;
 
@@ -3080,7 +3080,7 @@ void CTFFlameEntity::OnCollideWithTeammate( CTFPlayer *pPlayer )
 	CTFWeaponBase *pWpn = pPlayer->GetActiveTFWeapon();
 	if ( pWpn && pWpn->GetWeaponID() == TF_WEAPON_COMPOUND_BOW )
 	{
-		CTFCompoundBow *pBow = static_cast<CTFCompoundBow*>( pWpn );
+		auto *pBow = static_cast<CTFCompoundBow*>( pWpn );
 		pBow->SetArrowAlight( true );
 	}
 }

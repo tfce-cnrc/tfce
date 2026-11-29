@@ -204,7 +204,7 @@ CRopeKeyframe* CRopeKeyframe::Create(
 	int numSegments
 	)
 {
-	CRopeKeyframe *pRet = (CRopeKeyframe*)CreateEntityByName( "keyframe_rope" );
+	auto *pRet = (CRopeKeyframe*)CreateEntityByName( "keyframe_rope" );
 	if( !pRet )
 		return nullptr;
 
@@ -233,7 +233,7 @@ CRopeKeyframe* CRopeKeyframe::CreateWithSecondPointDetached(
 	bool bInitialHang
 	)
 {
-	CRopeKeyframe *pRet = (CRopeKeyframe*)CreateEntityByName( "keyframe_rope" );
+	auto *pRet = (CRopeKeyframe*)CreateEntityByName( "keyframe_rope" );
 	if( !pRet )
 		return nullptr;
 
@@ -527,7 +527,7 @@ void CRopeKeyframe::PropagateForce(CBaseEntity *pActivator, CBaseEntity *pCaller
 
 	// UNDONE: Doesn't deal with intermediate loops
 	// Propagate to next segment
-	CRopeKeyframe *pNextLink = dynamic_cast<CRopeKeyframe*>((CBaseEntity *)m_hEndPoint);
+	auto *pNextLink = dynamic_cast<CRopeKeyframe*>((CBaseEntity *)m_hEndPoint);
 	if (pNextLink && pNextLink != pFirstLink)
 	{
 		pNextLink->PropagateForce(pActivator, pCaller, pFirstLink, x, y, z);

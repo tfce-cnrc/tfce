@@ -101,7 +101,7 @@ void LoadHudTexturesFromKeyValues( CUtlDict< CHudTexture *, int >& list, KeyValu
 			{
 				if ( pTemp->GetString( "font", nullptr ) )
 				{
-					CHudTexture *tex = new CHudTexture();
+					auto *tex = new CHudTexture();
 
 					// Key Name is the sprite name
 					Q_strncpy( tex->szShortName, pTemp->GetName(), sizeof( tex->szShortName ) );
@@ -125,7 +125,7 @@ void LoadHudTexturesFromKeyValues( CUtlDict< CHudTexture *, int >& list, KeyValu
 						const char *cszFilename = pTemp->GetString( hudTextureFileRefs[i].m_fileKeySymbol, nullptr );
 						if ( cszFilename )
 						{
-							CHudTexture *tex = new CHudTexture();
+							auto *tex = new CHudTexture();
 
 							tex->bRenderUsingFont = false;
 							tex->rc.left	= iTexLeft;
@@ -415,7 +415,7 @@ void CHud::Init( void )
 
 	m_bHudTexturesLoaded = false;
 
-	KeyValues *kv = new KeyValues( "layout" );
+	auto *kv = new KeyValues( "layout" );
 	if ( kv )
 	{
 		if ( kv->LoadFromFile( filesystem, "scripts/HudLayout.res" ) )
@@ -426,7 +426,7 @@ void CHud::Init( void )
 			{
 				CHudElement *element = m_HudList[i];
 
-				vgui::Panel *pPanel = dynamic_cast<vgui::Panel*>(element);
+				auto *pPanel = dynamic_cast<vgui::Panel*>(element);
 				if ( !pPanel )
 				{
 					Assert( false );
@@ -634,8 +634,8 @@ void CHudTexture::DrawSelfCropped( int x, int y, int cropx, int cropy, int cropw
 		if ( textureId == -1 )
 			return;
 
-		float fw = (float)Width();
-		float fh = (float)Height();
+		auto fw = (float)Width();
+		auto fh = (float)Height();
 
 		float twidth	= texCoords[ 2 ] - texCoords[ 0 ];
 		float theight	= texCoords[ 3 ] - texCoords[ 1 ];
@@ -749,7 +749,7 @@ CHudTexture *CHud::AddUnsearchableHudIconToList( CHudTexture& texture )
 		return icon;
 	}
 
-	CHudTexture *newTexture = ( CHudTexture * )g_HudTextureMemoryPool.Alloc();
+	auto *newTexture = ( CHudTexture * )g_HudTextureMemoryPool.Alloc();
 	*newTexture = texture;
 
 	SetupNewHudTexture( newTexture );
@@ -769,7 +769,7 @@ CHudTexture *CHud::AddSearchableHudIconToList( CHudTexture& texture )
 		return icon;
 	}
 
-	CHudTexture *newTexture = ( CHudTexture * )g_HudTextureMemoryPool.Alloc();
+	auto *newTexture = ( CHudTexture * )g_HudTextureMemoryPool.Alloc();
 	*newTexture = texture;
 
 	SetupNewHudTexture( newTexture );
@@ -1146,7 +1146,7 @@ int CHud::AddHudRenderGroup( const char *pszGroupName )
 
 	int iGroupNameIndex = m_RenderGroupNames.AddToTail( pszGroupName );
 
-	CHudRenderGroup *group = new CHudRenderGroup();
+	auto *group = new CHudRenderGroup();
 	return m_RenderGroups.Insert( iGroupNameIndex, group );
 }
 

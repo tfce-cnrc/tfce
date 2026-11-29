@@ -855,7 +855,7 @@ void CSoundControllerImp::CommandInsert( SoundCommand_t *pCommand )
 //-----------------------------------------------------------------------------
 void CSoundControllerImp::CommandAdd( CSoundPatch *pSound, float executeDeltaTime, soundcommands_t command, float commandTime, float commandValue )
 {
-	SoundCommand_t *pCommand = new SoundCommand_t( pSound, g_pEffects->Time() + executeDeltaTime, command, commandTime, commandValue );
+	auto *pCommand = new SoundCommand_t( pSound, g_pEffects->Time() + executeDeltaTime, command, commandTime, commandValue );
 	CommandInsert( pCommand );
 }
 
@@ -990,7 +990,7 @@ void CSoundControllerImp::SaveSoundPatch( CSoundPatch *pSoundPatch, ISave *pSave
 //-----------------------------------------------------------------------------
 void CSoundControllerImp::RestoreSoundPatch( CSoundPatch **ppSoundPatch, IRestore *pRestore )
 {
-	CSoundPatch *pPatch = new CSoundPatch;
+	auto *pPatch = new CSoundPatch;
 
 	// read the sound patch data from the memory block
 	pRestore->StartBlock();
@@ -1012,7 +1012,7 @@ void CSoundControllerImp::RestoreSoundPatch( CSoundPatch **ppSoundPatch, IRestor
 		pRestore->ReadInt( &nCount );
 		while ( --nCount >= 0 )
 		{
-			SoundCommand_t *pCommand = new SoundCommand_t;
+			auto *pCommand = new SoundCommand_t;
 
 			pRestore->StartBlock();
 			if ( pRestore->ReadAll( pCommand ) )
@@ -1053,7 +1053,7 @@ CSoundPatch *CSoundControllerImp::SoundCreate( IRecipientFilter& filter, int nEn
 	}
 #endif
 
-	CSoundPatch *pSound = new CSoundPatch;
+	auto *pSound = new CSoundPatch;
 
 	// FIXME: This is done so we don't have to futz with the public interface
 	IHandleEntity* pEnt = (nEntIndex != -1) ? g_pEntityList->LookupEntityByNetworkIndex( nEntIndex ) : nullptr;
@@ -1072,7 +1072,7 @@ CSoundPatch *CSoundControllerImp::SoundCreate( IRecipientFilter& filter, int nEn
 	}
 #endif
 
-	CSoundPatch *pSound = new CSoundPatch;
+	auto *pSound = new CSoundPatch;
 	IHandleEntity* pEnt = (nEntIndex != -1) ? g_pEntityList->LookupEntityByNetworkIndex( nEntIndex ) : nullptr;
 	pSound->Init( &filter, static_cast<CBaseEntity*>(pEnt), channel, pSoundName, ATTN_TO_SNDLVL( attenuation ) );
 
@@ -1089,7 +1089,7 @@ CSoundPatch *CSoundControllerImp::SoundCreate( IRecipientFilter& filter, int nEn
 	}
 #endif
 
-	CSoundPatch *pSound = new CSoundPatch;
+	auto *pSound = new CSoundPatch;
 	IHandleEntity* pEnt = (nEntIndex != -1) ? g_pEntityList->LookupEntityByNetworkIndex( nEntIndex ) : nullptr;
 	pSound->Init( &filter, static_cast<CBaseEntity*>(pEnt), channel, pSoundName, soundlevel );
 
@@ -1098,7 +1098,7 @@ CSoundPatch *CSoundControllerImp::SoundCreate( IRecipientFilter& filter, int nEn
 
 CSoundPatch *CSoundControllerImp::SoundCreate( IRecipientFilter& filter, int nEntIndex, const EmitSound_t &es )
 {
-	CSoundPatch *pSound = new CSoundPatch;
+	auto *pSound = new CSoundPatch;
 
 	// FIXME: This is done so we don't have to futz with the public interface
 	IHandleEntity* pEnt = (nEntIndex != -1) ? g_pEntityList->LookupEntityByNetworkIndex( nEntIndex ) : nullptr;
@@ -1277,7 +1277,7 @@ public:
 		pSave->StartBlock();
 
 		int nSoundPatchCount = fieldInfo.pTypeDesc->fieldSize;
-		CSoundPatch **ppSoundPatch = (CSoundPatch**)fieldInfo.pField;
+		auto **ppSoundPatch = (CSoundPatch**)fieldInfo.pField;
 		while ( --nSoundPatchCount >= 0 )
 		{
 			// Write out commands associated with this sound patch
@@ -1293,7 +1293,7 @@ public:
 		pRestore->StartBlock();
 
 		int nSoundPatchCount = fieldInfo.pTypeDesc->fieldSize;
-		CSoundPatch **ppSoundPatch = (CSoundPatch**)fieldInfo.pField;
+		auto **ppSoundPatch = (CSoundPatch**)fieldInfo.pField;
 		while ( --nSoundPatchCount >= 0 )
 		{
 			// Write out commands associated with this sound patch

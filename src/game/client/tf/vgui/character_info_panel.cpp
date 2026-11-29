@@ -86,10 +86,10 @@ CCharacterInfoPanel::CCharacterInfoPanel( Panel *parent ) : PropertyDialog(paren
 	AddPage( m_pLoadoutPanel, "#Loadout");
 
 	// Stat summary
-	CTFStatsSummaryPanel *pStatSummaryPanel = new CTFStatsSummaryPanel(this);
+	auto *pStatSummaryPanel = new CTFStatsSummaryPanel(this);
 	pStatSummaryPanel->SetupForEmbedded();
 	AddPage( pStatSummaryPanel, "#Stats");
-	CTFStatPanel *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
+	auto *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
 	if ( pStatPanel )
 	{
 		// Ask for our embedded stat summary be updated immediately

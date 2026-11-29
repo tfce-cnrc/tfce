@@ -202,7 +202,7 @@ CON_COMMAND_F( tf_mvm_jump_to_wave, "Jumps directly to the given Mann Vs Machine
 	}
 
 	// find the population manager
-	CPopulationManager *manager = (CPopulationManager *)gEntList.FindEntityByClassname( nullptr, "info_populator" );
+	auto *manager = (CPopulationManager *)gEntList.FindEntityByClassname( nullptr, "info_populator" );
 	if ( !manager )
 	{
 		Msg( "No Population Manager found in the map\n" );
@@ -1389,7 +1389,7 @@ void CPopulationManager::RestoreCheckpoint( void )
 
 		// Bottles must be purged separately, charges will be restored with other items
 		CTFWearable *pWearable = player->GetEquippedWearableForLoadoutSlot( LOADOUT_POSITION_ACTION );
-		CTFPowerupBottle *pPowerupBottle = dynamic_cast< CTFPowerupBottle* >( pWearable );
+		auto *pPowerupBottle = dynamic_cast< CTFPowerupBottle* >( pWearable );
 		if ( pPowerupBottle )
 		{
 			pPowerupBottle->Reset();
@@ -1604,7 +1604,7 @@ void CPopulationManager::GetSentryBusterDamageAndKillThreshold( int &nDamage, in
 	int nSentries = 0;
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto* pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->ObjectType() == OBJ_SENTRYGUN )
 		{
 			// Disposable sentries are not valid targets
@@ -1659,7 +1659,7 @@ void CPopulationManager::EndlessParseBotUpgrades ()
 	// Don't do anything if we don't have raid mode.
 	m_BotUpgradesList.RemoveAll();
 
-	KeyValues *pKV = new KeyValues( "Upgrades" );
+	auto *pKV = new KeyValues( "Upgrades" );
 
 	if ( !pKV->LoadFromFile( filesystem, "scripts/items/mvm_botupgrades.txt", "MOD" ) )
 	{
@@ -1895,7 +1895,7 @@ bool CPopulationManager::IsValidPopfile( CUtlString fullPath )
 		return false;
 	}
 
-	KeyValues *values = new KeyValues( "Population" );
+	auto *values = new KeyValues( "Population" );
 
 	if ( !values->LoadFromFile( filesystem, pszFullPath, "GAME" ) )
 		return false;
@@ -1933,7 +1933,7 @@ bool CPopulationManager::Parse( void )
 	//if ( m_bIsInitialized )
 //		return true;
 
-	KeyValues *values = new KeyValues( "Population" );
+	auto *values = new KeyValues( "Population" );
 	if ( !values->LoadFromFile( filesystem, m_popfileFull, "GAME" ) )
 	{
 		Warning( "Can't open %s.\n", m_popfileFull );
@@ -2013,7 +2013,7 @@ bool CPopulationManager::Parse( void )
 		}
 		else if ( !Q_stricmp( name, "RandomPlacement" ) )
 		{
-			CRandomPlacementPopulator *randomPopulator = new CRandomPlacementPopulator( this );
+			auto *randomPopulator = new CRandomPlacementPopulator( this );
 
 			if ( randomPopulator->Parse( data ) == false )
 			{
@@ -2025,7 +2025,7 @@ bool CPopulationManager::Parse( void )
 		}
 		else if ( !Q_stricmp( name, "PeriodicSpawn" ) )
 		{
-			CPeriodicSpawnPopulator *periodicPopulator = new CPeriodicSpawnPopulator( this );
+			auto *periodicPopulator = new CPeriodicSpawnPopulator( this );
 
 			if ( periodicPopulator->Parse( data ) == false )
 			{
@@ -2037,7 +2037,7 @@ bool CPopulationManager::Parse( void )
 		}
 		else if ( !Q_stricmp( name, "Wave" ) )
 		{
-			CWave *wave = new CWave( this );
+			auto *wave = new CWave( this );
 
 			if ( !wave->Parse( data ) )
 			{
@@ -2051,7 +2051,7 @@ bool CPopulationManager::Parse( void )
 		}
 		else if ( !Q_stricmp( name, "Mission" ) )
 		{
-			CMissionPopulator *missionPopulator = new CMissionPopulator( this );
+			auto *missionPopulator = new CMissionPopulator( this );
 
 			if ( missionPopulator->Parse( data ) == false )
 			{
@@ -2082,7 +2082,7 @@ bool CPopulationManager::Parse( void )
 
 	for ( int nPopulator = 0; nPopulator < m_populatorVector.Count(); ++nPopulator )
 	{
-		CMissionPopulator *pMission = dynamic_cast< CMissionPopulator* >( m_populatorVector[ nPopulator ] );
+		auto *pMission = dynamic_cast< CMissionPopulator* >( m_populatorVector[ nPopulator ] );
 
 		if ( pMission )
 		{
@@ -2176,7 +2176,7 @@ CPopulationManager::PlayerUpgradeHistory *CPopulationManager::FindOrAddPlayerUpg
 		}
 	}
 
-	PlayerUpgradeHistory *history = new PlayerUpgradeHistory;
+	auto *history = new PlayerUpgradeHistory;
 
 	history->m_steamId = steamId; 
 	history->m_currencySpent = 0;
@@ -2511,7 +2511,7 @@ void CPopulationManager::AllocateBots()
 
 	for ( int i = nNumEnemyBots; i < tf_mvm_max_invaders.GetInt(); ++i )
 	{
-		CTFBot* newBot = NextBotCreatePlayerBot< CTFBot >( "TFBot", false );
+		auto* newBot = NextBotCreatePlayerBot< CTFBot >( "TFBot", false );
 		if ( newBot )
 		{
 			newBot->ChangeTeam( TEAM_SPECTATOR, false, true );

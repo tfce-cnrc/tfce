@@ -377,7 +377,7 @@ int C_SpriteRenderer::DrawSprite(
 	}
 
 	// Get extra data
-	CEngineSprite *psprite = (CEngineSprite *)modelinfo->GetModelExtraData( model );
+	auto *psprite = (CEngineSprite *)modelinfo->GetModelExtraData( model );
 	if ( !psprite )
 	{
 		return 0;
@@ -466,7 +466,7 @@ void CSprite::GetToolRecordingState( KeyValues *msg )
 		C_BaseEntity *ent = m_hAttachedToEntity->GetBaseEntity();
 		if ( ent )
 		{
-			BaseEntityRecordingState_t *pState = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
+			auto *pState = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
 
 			// override position if we're driven by an attachment
 			QAngle temp;
@@ -482,7 +482,7 @@ void CSprite::GetToolRecordingState( KeyValues *msg )
 	float renderscale = GetRenderScale();
 	if ( m_bWorldSpaceScale )
 	{
-		CEngineSprite *psprite = ( CEngineSprite * )modelinfo->GetModelExtraData( GetModel() );
+		auto *psprite = ( CEngineSprite * )modelinfo->GetModelExtraData( GetModel() );
 		float flMinSize = MIN( psprite->GetWidth(), psprite->GetHeight() );
 		renderscale /= flMinSize;
 	}

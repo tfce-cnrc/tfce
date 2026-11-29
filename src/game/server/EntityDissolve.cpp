@@ -208,14 +208,14 @@ CEntityDissolve *CEntityDissolve::Create( CBaseEntity *pTarget, const char *pMat
 	if ( pTarget->IsPlayer() )
 	{
 		// Simply immediately kill the player.
-		CBasePlayer *pPlayer = assert_cast< CBasePlayer* >( pTarget );
+		auto *pPlayer = assert_cast< CBasePlayer* >( pTarget );
 		pPlayer->SetArmorValue( 0 );
 		CTakeDamageInfo info( pPlayer, pPlayer, pPlayer->GetHealth(), DMG_GENERIC | DMG_REMOVENORAGDOLL | DMG_PREVENT_PHYSICS_FORCE );
 		pPlayer->TakeDamage( info );
 		return nullptr;
 	}
 
-	CEntityDissolve *pDissolve = (CEntityDissolve *) CreateEntityByName( "env_entity_dissolver" );
+	auto *pDissolve = (CEntityDissolve *) CreateEntityByName( "env_entity_dissolver" );
 
 	if ( pDissolve == nullptr )
 		return nullptr;
@@ -276,7 +276,7 @@ CEntityDissolve *CEntityDissolve::Create( CBaseEntity *pTarget, CBaseEntity *pSo
 	// Look for other boogies on the ragdoll + kill them
 	for ( CBaseEntity *pChild = pSource->FirstMoveChild(); pChild; pChild = pChild->NextMovePeer() )
 	{
-		CEntityDissolve *pDissolve = dynamic_cast<CEntityDissolve*>(pChild);
+		auto *pDissolve = dynamic_cast<CEntityDissolve*>(pChild);
 		if ( !pDissolve )
 			continue;
 
@@ -371,7 +371,7 @@ void CEntityDissolve::DissolveThink( void )
 //-----------------------------------------------------------------------------
 void CEntityDissolve::ElectrocuteThink( void )
 {
-	CRagdollProp *pRagdoll = dynamic_cast< CRagdollProp* >( GetMoveParent() );
+	auto *pRagdoll = dynamic_cast< CRagdollProp* >( GetMoveParent() );
 	if ( !pRagdoll )
 		return;
 

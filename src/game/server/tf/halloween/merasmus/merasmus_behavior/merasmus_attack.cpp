@@ -60,7 +60,7 @@ bool CMerasmusAttack::IsPotentiallyChaseable( CMerasmus *me, CTFPlayer *victim )
 		return false;
 	}
 
-	CTFNavArea *victimArea = (CTFNavArea *)victim->GetLastKnownArea();
+	auto *victimArea = (CTFNavArea *)victim->GetLastKnownArea();
 	if ( !victimArea || victimArea->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE | TF_NAV_SPAWN_ROOM_RED ) )
 	{
 		// unreachable - pick a new victim

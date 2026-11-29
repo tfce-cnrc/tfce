@@ -328,7 +328,7 @@ bool VideoPanel_Create( unsigned int nXPos, unsigned int nYPos,
 						const char *pExitCommand /*= NULL*/)
 {
 	// Create the base video panel
-	VideoPanel *pVideoPanel = new VideoPanel( nXPos, nYPos, nHeight, nWidth, false  );
+	auto *pVideoPanel = new VideoPanel( nXPos, nYPos, nHeight, nWidth, false  );
 	if ( pVideoPanel == nullptr )
 		return false;
 

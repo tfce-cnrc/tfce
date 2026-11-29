@@ -423,7 +423,7 @@ int	CHudMenuSpyDisguise::HudElementKeyInput( int down, ButtonCode_t keynum, cons
 void IN_Impulse( const CCommand &args );
 void SelectDisguise( int iClass, int iTeam )
 {
-	CHudMenuSpyDisguise *pMenuSpyDisguise = ( CHudMenuSpyDisguise * )GET_HUDELEMENT( CHudMenuSpyDisguise );
+	auto *pMenuSpyDisguise = ( CHudMenuSpyDisguise * )GET_HUDELEMENT( CHudMenuSpyDisguise );
 
 	if ( pMenuSpyDisguise )
 	{

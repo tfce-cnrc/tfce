@@ -62,7 +62,7 @@ void CTFBotTacticalMonitor::MonitorArmedStickyBombs( CTFBot *me )
 		m_stickyBombCheckTimer.Start( RandomFloat( 0.3f, 1.0f ) );
 
 		// are there any enemies on/near my sticky bombs?
-		CTFPipebombLauncher *gun = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+		auto *gun = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 		if ( gun )
 		{
 			const CUtlVector< CHandle< CTFGrenadePipebombProjectile > > &pipeBombVector = gun->GetPipeBombVector();
@@ -264,7 +264,7 @@ ActionResult< CTFBot >	CTFBotTacticalMonitor::Update( CTFBot *me, float interval
 		{
 			if ( me->IsDifficulty( CTFBot::HARD ) || me->IsDifficulty( CTFBot::EXPERT ) )
 			{
-				CTFWeaponBase *myPrimary = (CTFWeaponBase *)me->Weapon_GetSlot( TF_WPN_TYPE_PRIMARY );
+				auto *myPrimary = (CTFWeaponBase *)me->Weapon_GetSlot( TF_WPN_TYPE_PRIMARY );
 				if ( myPrimary && me->GetAmmoCount( TF_AMMO_PRIMARY ) > 0 && me->IsBarrageAndReloadWeapon( myPrimary ) )
 				{
 					if ( myPrimary->Clip1() <= 1 )
@@ -330,8 +330,8 @@ ActionResult< CTFBot >	CTFBotTacticalMonitor::Update( CTFBot *me, float interval
 		CObjectTeleporter *nearbyTeleporter = FindNearbyTeleporter( me );
 		if ( nearbyTeleporter )
 		{
-			CTFNavArea *teleporterArea = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( nearbyTeleporter );
-			CTFNavArea *myArea = (CTFNavArea *)me->GetLastKnownArea();
+			auto *teleporterArea = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( nearbyTeleporter );
+			auto *myArea = (CTFNavArea *)me->GetLastKnownArea();
 
 			// only use teleporter if it is ahead of us
 			if ( teleporterArea && myArea && myArea->GetIncursionDistance( me->GetTeamNumber() ) < 350.0f + teleporterArea->GetIncursionDistance( me->GetTeamNumber() ) )
@@ -513,7 +513,7 @@ CObjectTeleporter *CTFBotTacticalMonitor::FindNearbyTeleporter( CTFBot *me )
 
 	m_findTeleporterTimer.Start( RandomFloat( 1.0f, 2.0f ) );
 
-	CTFNavArea *myArea = (CTFNavArea *)me->GetLastKnownArea();
+	auto *myArea = (CTFNavArea *)me->GetLastKnownArea();
 	if ( myArea == nullptr )
 	{
 		return nullptr;
@@ -530,7 +530,7 @@ CObjectTeleporter *CTFBotTacticalMonitor::FindNearbyTeleporter( CTFBot *me )
 	{
 		if ( objVector[j]->GetType() == OBJ_TELEPORTER )
 		{
-			CObjectTeleporter *teleporter = (CObjectTeleporter *)objVector[j];
+			auto *teleporter = (CObjectTeleporter *)objVector[j];
 
 			teleporter->UpdateLastKnownArea();
 

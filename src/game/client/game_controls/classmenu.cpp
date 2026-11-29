@@ -135,7 +135,7 @@ void CClassMenu::Reset()
 	for ( int i = 0 ; i < GetChildCount() ; ++i )
 	{
 		// Hide the subpanel for the MouseOverPanelButtons
-		MouseOverPanelButton *pPanel = dynamic_cast<MouseOverPanelButton *>( GetChild( i ) );
+		auto *pPanel = dynamic_cast<MouseOverPanelButton *>( GetChild( i ) );
 
 		if ( pPanel )
 		{
@@ -232,7 +232,7 @@ void CClassMenu::SetData(KeyValues *data)
 //-----------------------------------------------------------------------------
 void CClassMenu::SetLabelText(const char *textEntryName, const char *text)
 {
-	Label *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
+	auto *entry = dynamic_cast<Label *>(FindChildByName(textEntryName));
 	if (entry)
 	{
 		entry->SetText(text);
@@ -244,7 +244,7 @@ void CClassMenu::SetLabelText(const char *textEntryName, const char *text)
 //-----------------------------------------------------------------------------
 void CClassMenu::SetVisibleButton(const char *textEntryName, bool state)
 {
-	Button *entry = dynamic_cast<Button *>(FindChildByName(textEntryName));
+	auto *entry = dynamic_cast<Button *>(FindChildByName(textEntryName));
 	if (entry)
 	{
 		entry->SetVisible(state);

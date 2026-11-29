@@ -239,7 +239,7 @@ public:
 		// Let the launcher know nothing was hit
 		if ( !m_bHitEnemy )
 		{
-			CTFWeaponFlameBall* pFlameLauncher = dynamic_cast< CTFWeaponFlameBall* >( GetLauncher() );
+			auto* pFlameLauncher = dynamic_cast< CTFWeaponFlameBall* >( GetLauncher() );
 			if ( pFlameLauncher )
 			{
 				pFlameLauncher->OnFireballMissed();
@@ -267,7 +267,7 @@ public:
 		CTFWeaponBase *pWpn = pTFPlayer->GetActiveTFWeapon();
 		if ( pWpn && ( pWpn->GetWeaponID() == TF_WEAPON_COMPOUND_BOW ) )
 		{
-			CTFCompoundBow *pBow = static_cast< CTFCompoundBow* >( pWpn );
+			auto *pBow = static_cast< CTFCompoundBow* >( pWpn );
 			pBow->SetArrowAlight( true );
 		}
 	}
@@ -380,7 +380,7 @@ public:
 		{
 			m_bHitBurningPlayer = true;
 
-			CTFWeaponFlameBall* pFlameLauncher = dynamic_cast< CTFWeaponFlameBall* >( GetLauncher() );
+			auto* pFlameLauncher = dynamic_cast< CTFWeaponFlameBall* >( GetLauncher() );
 			if ( pFlameLauncher )
 			{
 				pFlameLauncher->OnFireballHitBurningPlayer();

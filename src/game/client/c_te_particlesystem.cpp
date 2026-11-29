@@ -100,7 +100,7 @@ CTEParticleRenderer::~CTEParticleRenderer()
 
 CSmartPtr<CTEParticleRenderer> CTEParticleRenderer::Create( const char *pDebugName, const Vector &vOrigin )
 {
-	CTEParticleRenderer *pRet = new CTEParticleRenderer( pDebugName );
+	auto *pRet = new CTEParticleRenderer( pDebugName );
 	if( pRet )
 	{
 		pRet->SetDynamicallyAllocated( true );
@@ -118,7 +118,7 @@ StandardParticle_t* CTEParticleRenderer::AddParticle()
 		m_MaterialHandle = m_ParticleEffect.FindOrAddMaterial("particle/particledefault");
 	}
 
-	StandardParticle_t *pParticle = 
+	auto *pParticle = 
 		(StandardParticle_t*)BaseClass::AddParticle( sizeof(StandardParticle_t), m_MaterialHandle, m_vSortOrigin );
 
 	if(pParticle)
@@ -130,7 +130,7 @@ StandardParticle_t* CTEParticleRenderer::AddParticle()
 
 void CTEParticleRenderer::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const StandardParticle_t *pParticle = (const StandardParticle_t*)pIterator->GetFirst();
+	const auto *pParticle = (const StandardParticle_t*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Render.
@@ -152,7 +152,7 @@ void CTEParticleRenderer::RenderParticles( CParticleRenderIterator *pIterator )
 
 void CTEParticleRenderer::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	StandardParticle_t *pParticle = (StandardParticle_t*)pIterator->GetFirst();
+	auto *pParticle = (StandardParticle_t*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Remove the particle?

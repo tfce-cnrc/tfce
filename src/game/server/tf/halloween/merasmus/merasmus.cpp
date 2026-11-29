@@ -390,9 +390,9 @@ void CMerasmus::UpdateOnRemove()
 //---------------------------------------------------------------------------------------------
 float MerasmusModifyDamage( const CTakeDamageInfo &info )
 {
-	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
-	CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
-	CTFProjectile_SentryRocket *sentryRocket = dynamic_cast< CTFProjectile_SentryRocket * >( info.GetInflictor() );
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
+	auto *sentry = dynamic_cast< CObjectSentrygun * >( info.GetInflictor() );
+	auto *sentryRocket = dynamic_cast< CTFProjectile_SentryRocket * >( info.GetInflictor() );
 
 	if ( sentry || sentryRocket )
 	{
@@ -714,7 +714,7 @@ bool CMerasmus::ShouldDisguise() const
 CTFWeaponBaseGrenadeProj* CMerasmus::CreateMerasmusGrenade( const Vector& vPosition, const Vector& vVelocity, CBaseCombatCharacter* pOwner, float fScale )
 {
 	QAngle qAngles = RandomAngle( 0, 360 );
-	CTFWeaponBaseMerasmusGrenade *pGrenade = static_cast<CTFWeaponBaseMerasmusGrenade*>( CBaseEntity::Create( "tf_weaponbase_merasmus_grenade", vPosition, qAngles, pOwner ) );
+	auto *pGrenade = static_cast<CTFWeaponBaseMerasmusGrenade*>( CBaseEntity::Create( "tf_weaponbase_merasmus_grenade", vPosition, qAngles, pOwner ) );
 	if ( pGrenade )
 	{
 		pGrenade->SetModel( MERASMUS_BOMB_MODEL );
@@ -959,7 +959,7 @@ void CMerasmus::OnLeaveWhileInPropForm()
 
 void CMerasmus::TriggerLogicRelay( const char* pszLogicRelayName, bool bSpawn /*= false*/ )
 {
-	CLogicRelay* pLogicRelay = assert_cast< CLogicRelay* >( gEntList.FindEntityByName( nullptr, pszLogicRelayName ) );
+	auto* pLogicRelay = assert_cast< CLogicRelay* >( gEntList.FindEntityByName( nullptr, pszLogicRelayName ) );
 	if ( pLogicRelay )
 	{
 		inputdata_t data;
@@ -1062,7 +1062,7 @@ void CollectTargets( CBaseCombatCharacter *pCaster, float flSpellRange, int nTar
 	// find sentry in range
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
+		auto *pObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[i] );
 		if ( pObj->ObjectType() == OBJ_SENTRYGUN )
 		{
 			Vector toSentry = pCaster->EyePosition() - pObj->WorldSpaceCenter();
@@ -1094,7 +1094,7 @@ void CastSpell( CBaseCombatCharacter* pCaster, const char* pszCastingAttachmentN
 	}
 	else if ( pTarget->IsBaseObject() )
 	{
-		CBaseObject *pObj = static_cast< CBaseObject* >( pTarget );
+		auto *pObj = static_cast< CBaseObject* >( pTarget );
 		pObj->DetonateObject();
 	}
 
@@ -1238,7 +1238,7 @@ QueryResultType CMerasmusIntention::IsPositionAllowed( const INextBot *meBot, co
 //---------------------------------------------------------------------------------------------
 void CMerasmusLocomotion::Update( void )
 {
-	CMerasmus *me = (CMerasmus *)GetBot()->GetEntity();
+	auto *me = (CMerasmus *)GetBot()->GetEntity();
 
 	if ( me->IsFlying() )
 	{
@@ -1338,7 +1338,7 @@ void CMerasmusFlyingLocomotion::MaintainAltitude( void )
 // (EXTEND) update internal state
 void CMerasmusFlyingLocomotion::Update( void )
 {
-	CMerasmus *me = (CMerasmus *)GetBot()->GetEntity();
+	auto *me = (CMerasmus *)GetBot()->GetEntity();
 	const float deltaT = GetUpdateInterval();
 
 	if ( !me->IsFlying() )
@@ -1419,7 +1419,7 @@ bool CMerasmusFlyingLocomotion::ShouldCollideWith( const CBaseEntity *object ) c
 //---------------------------------------------------------------------------------------------
 void CMerasmusFlyingLocomotion::FaceTowards( const Vector &target )
 {
-	CMerasmus *me = (CMerasmus *)GetBot()->GetEntity();
+	auto *me = (CMerasmus *)GetBot()->GetEntity();
 	const float deltaT = GetUpdateInterval();
 
 	QAngle angles = me->GetLocalAngles();

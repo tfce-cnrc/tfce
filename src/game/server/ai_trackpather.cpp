@@ -1598,7 +1598,7 @@ void CAI_TrackPather::ComputeNormalizedDestVelocity( Vector *pVecVelocity ) cons
 void CAI_TrackPather::SetTrack( CBaseEntity *pGoalEnt )
 {
 	// Ignore this input if we're *already* on that path.
-	CPathTrack *pTrack = dynamic_cast<CPathTrack *>(pGoalEnt);
+	auto *pTrack = dynamic_cast<CPathTrack *>(pGoalEnt);
 	if ( !pTrack )
 	{
 		DevWarning( "%s: Specified entity '%s' must be a path_track!\n", pGoalEnt->GetClassname(), pGoalEnt->GetEntityName().ToCStr() );
@@ -1647,7 +1647,7 @@ void CAI_TrackPather::FlyToPathTrack( string_t strTrackName )
 	}
 
 	// Ignore this input if we're *already* on that path.
-	CPathTrack *pTrack = dynamic_cast<CPathTrack *>(pGoalEnt);
+	auto *pTrack = dynamic_cast<CPathTrack *>(pGoalEnt);
 	if ( !pTrack )
 	{
 		DevWarning( "%s: Specified entity '%s' must be a path_track!\n", GetClassname(), STRING( strTrackName ) );

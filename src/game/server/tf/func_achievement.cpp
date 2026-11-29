@@ -115,7 +115,7 @@ CAchievementZone *InAchievementZone( CBaseEntity *pEntity )
 		CBaseEntity *pTempEnt = nullptr;
 		while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_achievement" ) ) != nullptr )
 		{
-			CAchievementZone *pZone = dynamic_cast<CAchievementZone *>( pTempEnt );
+			auto *pZone = dynamic_cast<CAchievementZone *>( pTempEnt );
 
 			if ( !pZone->IsDisabled() && pZone->PointIsWithin( pEntity->GetAbsOrigin() ) )
 			{

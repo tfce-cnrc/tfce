@@ -18,7 +18,7 @@ ActionResult< CTFBot > CTFDespawn::Update( CTFBot *me, float interval )
 	// players need to be kicked, not deleted
 	if ( me->GetEntity()->IsPlayer() )
 	{
-		CBasePlayer *player = dynamic_cast< CBasePlayer * >( me->GetEntity() );
+		auto *player = dynamic_cast< CBasePlayer * >( me->GetEntity() );
 		engine->ServerCommand( UTIL_VarArgs( "kickid %d\n", player->GetUserID() ) );
 	}
 	else

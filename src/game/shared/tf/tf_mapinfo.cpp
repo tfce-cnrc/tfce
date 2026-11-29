@@ -35,7 +35,7 @@ static void RetrieveLeaderboardEntries( LeaderboardScoresDownloaded_t &scores, C
 	entries.EnsureCapacity( scores.m_cEntryCount );
 	for ( int i = 0; i < scores.m_cEntryCount; ++i )
 	{
-		LeaderboardEntry_t *leaderboardEntry = new LeaderboardEntry_t;
+		auto *leaderboardEntry = new LeaderboardEntry_t;
 		if ( steamapicontext->SteamUserStats()->GetDownloadedLeaderboardEntry( scores.m_hSteamLeaderboardEntries, i, leaderboardEntry, nullptr, 0 ) )
 		{
 			entries.AddToTail( leaderboardEntry );
@@ -264,7 +264,7 @@ public:
 		TFMapMetadata()->GetAll( vecMaps );
 		FOR_EACH_VEC( vecMaps, i )
 		{
-			CLeaderboardInfo *pInfo = new CLeaderboardInfo( vecMaps[i]->GetMapName() );
+			auto *pInfo = new CLeaderboardInfo( vecMaps[i]->GetMapName() );
 			pInfo->m_kLeaderboardType = kMapLeaderboard;
 			m_vecMapInfos.AddToTail( pInfo );
 

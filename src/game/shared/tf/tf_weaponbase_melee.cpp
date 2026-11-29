@@ -507,7 +507,7 @@ bool CTFWeaponBaseMelee::DoSwingTraceInternal( trace_t &trace, bool bCleave, CUt
 				 trace.m_pEnt->IsBaseObject() &&
 				 trace.m_pEnt->GetTeamNumber() == pPlayer->GetTeamNumber() )
 			{
-				CBaseObject *pObject = static_cast< CBaseObject* >( trace.m_pEnt );
+				auto *pObject = static_cast< CBaseObject* >( trace.m_pEnt );
 				if ( pObject->HasSapper() )
 				{
 					bSapperHit = true;

@@ -30,14 +30,14 @@ void CTFLeaderboardPanel::ApplySettings( KeyValues *inResourceData )
 	m_OddTextColor = GetSchemeColor( inResourceData->GetString( "OddTextColor" ), pScheme);
 	m_LocalPlayerTextColor = GetSchemeColor( inResourceData->GetString( "LocalPlayerTextColor" ), pScheme);
 
-	EditablePanel *pScoresContainer = dynamic_cast< EditablePanel* >( FindChildByName( "ScoresContainer", true ) );
+	auto *pScoresContainer = dynamic_cast< EditablePanel* >( FindChildByName( "ScoresContainer", true ) );
 
 	if ( pScoresContainer )
 	{
 		m_vecLeaderboardEntries.Purge();
 		for ( int i = 0; i < 7; ++ i )
 		{
-			vgui::EditablePanel *pEntryUI = new vgui::EditablePanel( pScoresContainer, "LeaderboardEntry" );
+			auto *pEntryUI = new vgui::EditablePanel( pScoresContainer, "LeaderboardEntry" );
 			pEntryUI->ApplySchemeSettings( pScheme );
 			pEntryUI->LoadControlSettings( "Resource/UI/LeaderboardSpreadEntry.res" );
 			m_vecLeaderboardEntries.AddToTail( pEntryUI );
@@ -67,7 +67,7 @@ bool CTFLeaderboardPanel::UpdateLeaderboards()
 	FOR_EACH_VEC( m_vecLeaderboardEntries, i )
 	{
 		Color colorToUse = i % 2 == 1 ? m_OddTextColor : m_EvenTextColor;
-		EditablePanel *pContainer = dynamic_cast< EditablePanel* >( m_vecLeaderboardEntries[i] );
+		auto *pContainer = dynamic_cast< EditablePanel* >( m_vecLeaderboardEntries[i] );
 		if ( pContainer )
 		{
 			bool bIsEntryVisible = i < scores.Count();
@@ -83,13 +83,13 @@ bool CTFLeaderboardPanel::UpdateLeaderboards()
 				pContainer->SetDialogVariable( "username", InventoryManager()->PersonaName_Get( steamID.GetAccountID() ) );
 				pContainer->SetDialogVariable( "score", leaderboardEntry->m_nScore );
 				
-				CExLabel *pText = dynamic_cast< CExLabel* >( pContainer->FindChildByName( "UserName" ) );
+				auto *pText = dynamic_cast< CExLabel* >( pContainer->FindChildByName( "UserName" ) );
 				if ( pText )
 				{			
 					pText->SetColorStr( bIsLocalPlayer ? m_LocalPlayerTextColor : colorToUse );
 				}
 
-				CAvatarImagePanel *pAvatar = dynamic_cast< CAvatarImagePanel* >( pContainer->FindChildByName( "AvatarImage" ) );
+				auto *pAvatar = dynamic_cast< CAvatarImagePanel* >( pContainer->FindChildByName( "AvatarImage" ) );
 				if ( pAvatar )
 				{
 					pAvatar->SetShouldDrawFriendIcon( false );

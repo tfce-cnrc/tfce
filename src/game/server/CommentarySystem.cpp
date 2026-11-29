@@ -601,7 +601,7 @@ public:
 		// Find the commentary file
 		char szFullName[512];
 		Q_snprintf(szFullName,sizeof(szFullName), "maps/%s_commentary.txt", STRING( gpGlobals->mapname ));
-		KeyValues *pkvFile = new KeyValues( "Commentary" );
+		auto *pkvFile = new KeyValues( "Commentary" );
 		if ( pkvFile->LoadFromFile( filesystem, szFullName, "MOD" ) )
 		{
 			Msg( "Commentary: Loading commentary data from %s. \n", szFullName );
@@ -638,7 +638,7 @@ public:
 					hHandle = pNode;
 					m_hSpawnedEntities.AddToTail( hHandle );
 
-					CPointCommentaryNode *pCommNode = dynamic_cast<CPointCommentaryNode*>(pNode);
+					auto *pCommNode = dynamic_cast<CPointCommentaryNode*>(pNode);
 					if ( pCommNode )
 					{
 						m_iCommentaryNodeCount++;
@@ -699,7 +699,7 @@ public:
 		// Reset any convars that have been changed by the commentary
 		for ( int i = 0; i < m_ModifiedConvars.Count(); i++ )
 		{
-			ConVar *pConVar = (ConVar *)cvar->FindVar( m_ModifiedConvars[i].pszConvar );
+			auto *pConVar = (ConVar *)cvar->FindVar( m_ModifiedConvars[i].pszConvar );
 			if ( pConVar )
 			{
 				pConVar->SetValue( m_ModifiedConvars[i].pszOrgValue );
@@ -741,7 +741,7 @@ public:
 		// Set any convars that have already been changed by the commentary before the save
 		for ( int i = 0; i < m_ModifiedConvars.Count(); i++ )
 		{
-			ConVar *pConVar = (ConVar *)cvar->FindVar( m_ModifiedConvars[i].pszConvar );
+			auto *pConVar = (ConVar *)cvar->FindVar( m_ModifiedConvars[i].pszConvar );
 			if ( pConVar )
 			{
 				//Msg("    Restoring Convar %s: value %s (org %s)\n", m_ModifiedConvars[i].pszConvar, m_ModifiedConvars[i].pszCurrentValue, m_ModifiedConvars[i].pszOrgValue );
@@ -766,7 +766,7 @@ public:
 		CBaseEntity *pEnt = m_hLastCommentaryNode;
 		while ( ( pEnt = gEntList.FindEntityByClassname( pEnt, "point_commentary_node" ) ) != m_hLastCommentaryNode )
 		{
-			CPointCommentaryNode *pNode = dynamic_cast<CPointCommentaryNode *>( pEnt );
+			auto *pNode = dynamic_cast<CPointCommentaryNode *>( pEnt );
 			if ( pNode && pNode->CanTeleportTo() )
 			{
 				m_iTeleportStage = TELEPORT_FADEOUT;

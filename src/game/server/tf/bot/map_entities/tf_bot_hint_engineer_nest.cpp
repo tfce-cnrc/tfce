@@ -38,7 +38,7 @@ void CTFBotHintEngineerNest::HintThink()
 	// find sentry and teleporter hint
 	for ( int i=0; i<ITFBotHintEntityAutoList::AutoList().Count(); ++i )
 	{
-		CBaseTFBotHintEntity *pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[i] );
+		auto *pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[i] );
 		if ( pHint->IsHintType( CBaseTFBotHintEntity::HINT_SENTRYGUN ) && pHint->GetEntityName() == GetEntityName() )
 		{
 			m_sentries.AddToTail( pHint );
@@ -68,7 +68,7 @@ void CTFBotHintEngineerNest::HintTeleporterThink()
 		CBaseEntity* pOwner = m_teleporters[i]->GetOwnerEntity();
 		if ( pOwner && pOwner->IsBaseObject() )
 		{
-			CObjectTeleporter *pTeleporter = assert_cast< CObjectTeleporter* >( pOwner );
+			auto *pTeleporter = assert_cast< CObjectTeleporter* >( pOwner );
 			if ( pTeleporter )
 			{
 				bFoundActiveTeleporter |= !pTeleporter->IsBuilding();
@@ -118,7 +118,7 @@ void CTFBotHintEngineerNest::DetonateObjectsFromHints( const HintVector_t& hints
 	{
 		if ( hints[i]->OwnerObjectHasNoOwner() )
 		{
-			CBaseObject* pObj = assert_cast< CBaseObject* >( hints[i]->GetOwnerEntity() );
+			auto* pObj = assert_cast< CBaseObject* >( hints[i]->GetOwnerEntity() );
 			if ( pObj )
 			{
 				pObj->DetonateObject();

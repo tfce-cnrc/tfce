@@ -233,7 +233,7 @@ bool CTFBotSpySap::AreAllDangerousSentriesSapped( CTFBot *me ) const
 
 	for( int i=0; i<knownVector.Count(); ++i )
 	{
-		CBaseObject *enemyObject = dynamic_cast< CBaseObject * >( knownVector[i].GetEntity() );
+		auto *enemyObject = dynamic_cast< CBaseObject * >( knownVector[i].GetEntity() );
 		if ( enemyObject && enemyObject->ObjectType() == OBJ_SENTRYGUN && !enemyObject->HasSapper() && me->IsEnemy( enemyObject ) )
 		{
 			// this is an active enemy sentry, are we in range and line of fire?

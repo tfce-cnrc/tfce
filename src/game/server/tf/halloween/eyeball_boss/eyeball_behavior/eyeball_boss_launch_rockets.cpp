@@ -68,7 +68,7 @@ ActionResult< CEyeballBoss > CEyeballBossLaunchRockets::Update( CEyeballBoss *me
 		// target upper part of sentry guns
 		if ( me->GetVictim()->IsBaseObject() )
 		{
-			CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( const_cast< CBaseCombatCharacter * >( me->GetVictim() ) );
+			auto *sentry = dynamic_cast< CObjectSentrygun * >( const_cast< CBaseCombatCharacter * >( me->GetVictim() ) );
 			if ( sentry )
 			{
 				m_lastTargetPosition = sentry->EyePosition();

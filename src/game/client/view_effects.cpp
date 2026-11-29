@@ -396,7 +396,7 @@ void CViewEffects::Shake( ScreenShake_t &data )
 {
 	if ( ( data.command == SHAKE_START || data.command == SHAKE_START_RUMBLEONLY ) && ( m_ShakeList.Count() < MAX_SHAKES ) )
 	{
-		screenshake_t *pNewShake = new screenshake_t;
+		auto *pNewShake = new screenshake_t;
 			
 		pNewShake->amplitude = data.amplitude;
 		pNewShake->frequency = data.frequency;
@@ -442,7 +442,7 @@ void CViewEffects::Shake( ScreenShake_t &data )
 void CViewEffects::Fade( ScreenFade_t &data )
 {
 	// Create a new fade and append it to the list
-	screenfade_t *pNewFade = new screenfade_t;
+	auto *pNewFade = new screenfade_t;
 	pNewFade->End	= data.duration * (1.0f/(float)(1<<SCREENFADE_FRACBITS));
 	pNewFade->Reset	= data.holdTime * (1.0f/(float)(1<<SCREENFADE_FRACBITS));
 	pNewFade->r		= data.r;
@@ -682,7 +682,7 @@ void CViewEffects::Restore( IRestore *pRestore, bool fCreatePlayers )
 		int iCount = pRestore->ReadInt();
 		for ( int i = 0; i < iCount; i++ )
 		{
-			screenfade_t *pNewFade = new screenfade_t;
+			auto *pNewFade = new screenfade_t;
 
 			pRestore->StartBlock();
 			pRestore->ReadAll( pNewFade );
@@ -695,7 +695,7 @@ void CViewEffects::Restore( IRestore *pRestore, bool fCreatePlayers )
 		iCount = pRestore->ReadInt();
 		for ( int i = 0; i < iCount; i++ )
 		{
-			screenshake_t *pNewShake = new screenshake_t;
+			auto *pNewShake = new screenshake_t;
 
 			pRestore->StartBlock();
 			pRestore->ReadAll( pNewShake );

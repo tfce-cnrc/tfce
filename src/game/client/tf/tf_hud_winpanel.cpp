@@ -169,14 +169,14 @@ void CTFWinPanel::FireGameEvent( IGameEvent * event )
 		SetDialogVariable( "WinReasonLabel", "" );
 		SetDialogVariable( "DetailsLabel", "" );
 
-		EditablePanel *pBGPanel = dynamic_cast<EditablePanel *>( FindChildByName("WinPanelBGBorder") );
+		auto *pBGPanel = dynamic_cast<EditablePanel *>( FindChildByName("WinPanelBGBorder") );
 		Assert( pBGPanel );
 		if ( !pBGPanel )
 			return;
 
-		EditablePanel *pBlueBGPanel = FindControl< EditablePanel >( "BlueScoreBG", true );
+		auto *pBlueBGPanel = FindControl< EditablePanel >( "BlueScoreBG", true );
 		Assert( pBlueBGPanel );
-		EditablePanel *pRedBGPanel = FindControl< EditablePanel >( "RedScoreBG", true );
+		auto *pRedBGPanel = FindControl< EditablePanel >( "RedScoreBG", true );
 		Assert( pRedBGPanel );
 		if( !pBlueBGPanel || !pRedBGPanel )
 			return;

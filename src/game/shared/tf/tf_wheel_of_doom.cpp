@@ -362,7 +362,7 @@ void CWheelOfDoom::SpinThink( void )
 	if (gpGlobals->curtime > m_flNextAnnounceTime && !m_bAnnounced)
 	{
 		m_bAnnounced = true;
-		CMerasmus* pMerasmus = assert_cast< CMerasmus* >( TFGameRules()->GetActiveBoss() );
+		auto* pMerasmus = assert_cast< CMerasmus* >( TFGameRules()->GetActiveBoss() );
 		if (pMerasmus)
 		{
 			pMerasmus->PlayHighPrioritySound("Halloween.MerasmusWheelSpin");
@@ -561,7 +561,7 @@ int CWheelOfDoom::EffectManager::AddEffect( WOD_BaseEffect* pEffect, float flDef
 
 	if( TFGameRules() )
 	{
-		CMerasmus* pMerasmus = assert_cast< CMerasmus* >( TFGameRules()->GetActiveBoss() );
+		auto* pMerasmus = assert_cast< CMerasmus* >( TFGameRules()->GetActiveBoss() );
 		if (pMerasmus)
 		{
 			pMerasmus->PlayHighPrioritySound(pEffect->m_pszEffectAnnouncementSound);
@@ -979,7 +979,7 @@ void CWheelOfDoom::WOD_Dance::InitEffect( float /*flDefaultExpireTime*/ )
 		CBaseEntity *pOther = gEntList.FindEntityByName( nullptr, pszTargetName );
 		if( pOther )
 		{
-			Dancer_t* dancer = new Dancer_t();
+			auto* dancer = new Dancer_t();
 
 			dancer->m_vecPos	= pOther->GetAbsOrigin();
 			dancer->m_vecAngles = pOther->GetAbsAngles();

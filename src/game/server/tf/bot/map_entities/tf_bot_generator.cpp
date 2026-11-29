@@ -148,7 +148,7 @@ void CTFBotGenerator::InputSetDifficulty( inputdata_t &inputdata )
 //------------------------------------------------------------------------------
 void CTFBotGenerator::InputCommandGotoActionPoint( inputdata_t &inputdata )
 {
-	CTFBotActionPoint *pActionPoint = dynamic_cast<CTFBotActionPoint *>( gEntList.FindEntityByName( nullptr, inputdata.value.String() ) );
+	auto *pActionPoint = dynamic_cast<CTFBotActionPoint *>( gEntList.FindEntityByName( nullptr, inputdata.value.String() ) );
 	if ( pActionPoint == nullptr )
 	{
 		return;

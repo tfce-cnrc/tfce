@@ -205,7 +205,7 @@ void CTFDecapitationMeleeWeaponBase::UpdateAttachmentModels( void )
 	if ( !pTFPlayer->m_Shared.IsShieldEquipped() )
 		return;
 
-	CTFWearableDemoShield* pMyShield = dynamic_cast<CTFWearableDemoShield*>( m_hShield.Get() );
+	auto* pMyShield = dynamic_cast<CTFWearableDemoShield*>( m_hShield.Get() );
 
 	if ( pMyShield )
 	{
@@ -241,7 +241,7 @@ int	CTFDecapitationMeleeWeaponBase::DrawOverriddenViewmodel( C_BaseViewModel *pV
 {
 	int iRes = BaseClass::DrawOverriddenViewmodel( pViewmodel, flags );
 
-	CTFWearableDemoShield* pMyShield = dynamic_cast<CTFWearableDemoShield*>( m_hShield.Get() );
+	auto* pMyShield = dynamic_cast<CTFWearableDemoShield*>( m_hShield.Get() );
 
 	if ( pMyShield )
 	{

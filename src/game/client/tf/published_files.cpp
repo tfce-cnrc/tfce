@@ -461,7 +461,7 @@ public:
 		uint32 i;
 		vgui::CheckButton *pButton;
 
-		vgui::Label *pLabel = FindControl<vgui::Label>( "TagsTitle", true );
+		auto *pLabel = FindControl<vgui::Label>( "TagsTitle", true );
 		if ( pLabel )
 		{
 			pLabel->SetVisible( visible );
@@ -556,7 +556,7 @@ public:
 		m_vecTags.RemoveAll();
 
 		// class tags
-		vgui::EditablePanel* pClassUsagePanel = dynamic_cast<vgui::EditablePanel*>( FindChildByName( "ClassUsagePanel" ) );
+		auto* pClassUsagePanel = dynamic_cast<vgui::EditablePanel*>( FindChildByName( "ClassUsagePanel" ) );
 		if ( pClassUsagePanel )
 		{
 			for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; i++ )
@@ -677,13 +677,13 @@ public:
 		{
 			bool bIsMap = ( m_FileDetails.publishedFileDetails.m_eFileType == k_EWorkshopFileTypeCommunity );
 
-			CExImageButton *pImageButton = FindControl<CExImageButton>( "ButtonSourceCosmetics", true );
+			auto *pImageButton = FindControl<CExImageButton>( "ButtonSourceCosmetics", true );
 			if ( pImageButton )
 			{
 				pImageButton->SetVisible( !bIsMap );
 			}
 
-			vgui::Button *pButton = FindControl<Button>( "ButtonSourceOther", true );
+			auto *pButton = FindControl<Button>( "ButtonSourceOther", true );
 			if ( pButton )
 			{
 				pButton->SetVisible( !bIsMap );
@@ -704,7 +704,7 @@ protected:
 		BaseClass::PopulateEditFields();
 		
 		// class tags
-		vgui::EditablePanel* pClassUsagePanel = dynamic_cast<vgui::EditablePanel*>( FindChildByName( "ClassUsagePanel" ) );
+		auto* pClassUsagePanel = dynamic_cast<vgui::EditablePanel*>( FindChildByName( "ClassUsagePanel" ) );
 		if ( pClassUsagePanel )
 		{
 			for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; i++ )
@@ -747,7 +747,7 @@ protected:
 			SetTagsVisible( true, m_FileDetails.publishedFileDetails.m_eFileType );
 		}
 
-		vgui::Button *pImportButton = FindControl<vgui::Button>( "ButtonSourceCosmetics" );
+		auto *pImportButton = FindControl<vgui::Button>( "ButtonSourceCosmetics" );
 		if ( pImportButton )
 			pImportButton->SetVisible( false );
 	}
@@ -1336,7 +1336,7 @@ public:
 
 	MESSAGE_FUNC_PTR( OnItemPanelMousePressed, "ItemPanelMousePressed", panel )
 	{
-		CSteamWorkshopItemPanel *pItemPanel = static_cast< CSteamWorkshopItemPanel * >( panel );
+		auto *pItemPanel = static_cast< CSteamWorkshopItemPanel * >( panel );
 		for ( auto &pItem : m_items )
 		{
 			pItem->SetSelected( pItem == pItemPanel );
@@ -1447,7 +1447,7 @@ protected:
 
 	void ShowPublishFileDialog()
 	{
-		CTFFilePublishDialog *pPublishDialog = new CTFFilePublishDialog( this, "PublishFileDialog", nullptr );
+		auto *pPublishDialog = new CTFFilePublishDialog( this, "PublishFileDialog", nullptr );
 		pPublishDialog->AddActionSignalTarget( this );
 		pPublishDialog->SetDeleteSelfOnClose( true );
 		pPublishDialog->SetSizeable( false );
@@ -1481,7 +1481,7 @@ protected:
 			fileDetails.publishedFileDetails = *pDetails;
 			fileDetails.lpszFilename = pDetails->m_pchFileName;
 
-			CTFFilePublishDialog *pPublishDialog = new CTFFilePublishDialog( this, "PublishFileDialog", &fileDetails );
+			auto *pPublishDialog = new CTFFilePublishDialog( this, "PublishFileDialog", &fileDetails );
 			pPublishDialog->AddActionSignalTarget( this );
 			pPublishDialog->SetDeleteSelfOnClose( true );
 			pPublishDialog->SetSizeable( false );
@@ -1499,7 +1499,7 @@ protected:
 	{
 		if ( bConfirmed )
 		{
-			CSteamWorkshopDialog *pDialog = static_cast< CSteamWorkshopDialog* >( pContext );
+			auto *pDialog = static_cast< CSteamWorkshopDialog* >( pContext );
 			uint64 nPublishedFileID = 0;
 			for ( auto &pItem : pDialog->m_items )
 			{
@@ -1679,7 +1679,7 @@ DECLARE_HUDELEMENT( CItemTestHUDPanel );
 // @return true if the item test HUD handled the input, false otherwise
 bool ItemTestHandlesKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding )
 {
-	CItemTestHUDPanel *pItemTestHUDPanel = ( CItemTestHUDPanel * )GET_HUDELEMENT( CItemTestHUDPanel );
+	auto *pItemTestHUDPanel = ( CItemTestHUDPanel * )GET_HUDELEMENT( CItemTestHUDPanel );
 	if ( pItemTestHUDPanel )
 	{
 		return pItemTestHUDPanel->HudElementKeyInput( down, keynum, pszCurrentBinding ) == 0;

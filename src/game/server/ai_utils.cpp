@@ -539,8 +539,8 @@ CTraceFilterNav::CTraceFilterNav( CAI_BaseNPC *pProber, bool bIgnoreTransientEnt
 //-----------------------------------------------------------------------------
 bool CTraceFilterNav::ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask )
 {
-	IServerEntity *pServerEntity = (IServerEntity*)pHandleEntity;
-	CBaseEntity *pEntity = (CBaseEntity *)pServerEntity;
+	auto *pServerEntity = (IServerEntity*)pHandleEntity;
+	auto *pEntity = (CBaseEntity *)pServerEntity;
 
 	if ( m_pProber == pEntity )
 		return false;

@@ -537,7 +537,7 @@ void CRagdollProp::VPhysicsCollision( int index, gamevcollisionevent_t *pEvent )
 //-----------------------------------------------------------------------------
 bool CRagdollProp::HasPhysgunInteraction( const char *pszKeyName, const char *pszValue )
 {
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		KeyValues *pkvPropData = modelKeyValues->FindKey("physgun_interactions");
@@ -1265,7 +1265,7 @@ static void SyncAnimatingWithPhysics( CBaseAnimating *pAnimating )
 	
 CBaseAnimating *CreateServerRagdollSubmodel( CBaseAnimating *pOwner, const char *pModelName, const Vector &position, const QAngle &angles, int collisionGroup )
 {
-	CRagdollProp *pRagdoll = (CRagdollProp *)CBaseEntity::CreateNoSpawn( "prop_ragdoll", position, angles, pOwner );
+	auto *pRagdoll = (CRagdollProp *)CBaseEntity::CreateNoSpawn( "prop_ragdoll", position, angles, pOwner );
 	pRagdoll->SetModelName( AllocPooledString( pModelName ) );
 	pRagdoll->SetModel( STRING(pRagdoll->GetModelName()) );
 	matrix3x4_t pBoneToWorld[MAXSTUDIOBONES], pBoneToWorldNext[MAXSTUDIOBONES];
@@ -1291,7 +1291,7 @@ CBaseEntity *CreateServerRagdoll( CBaseAnimating *pAnimating, int forceBone, con
 		// if the entity was killed by physics or a vehicle, move to the vphysics shadow position before creating the ragdoll.
 		SyncAnimatingWithPhysics( pAnimating );
 	}
-	CRagdollProp *pRagdoll = (CRagdollProp *)CBaseEntity::CreateNoSpawn( "prop_ragdoll", pAnimating->GetAbsOrigin(), vec3_angle, nullptr );
+	auto *pRagdoll = (CRagdollProp *)CBaseEntity::CreateNoSpawn( "prop_ragdoll", pAnimating->GetAbsOrigin(), vec3_angle, nullptr );
 	pRagdoll->CopyAnimationDataFrom( pAnimating );
 	pRagdoll->SetOwnerEntity( pAnimating );
 
@@ -1567,7 +1567,7 @@ CRagdollProp *CreateServerRagdollAttached( CBaseAnimating *pAnimating, const Vec
 	if ( modelinfo->GetVCollide( pAnimating->GetModelIndex() ) == nullptr )
 		return nullptr;
 
-	CRagdollPropAttached *pRagdoll = (CRagdollPropAttached *)CBaseEntity::CreateNoSpawn( "prop_ragdoll_attached", pAnimating->GetAbsOrigin(), vec3_angle, nullptr );
+	auto *pRagdoll = (CRagdollPropAttached *)CBaseEntity::CreateNoSpawn( "prop_ragdoll_attached", pAnimating->GetAbsOrigin(), vec3_angle, nullptr );
 	pRagdoll->CopyAnimationDataFrom( pAnimating );
 
 	pRagdoll->InitRagdollAnimation();
@@ -1580,7 +1580,7 @@ CRagdollProp *CreateServerRagdollAttached( CBaseAnimating *pAnimating, const Vec
 
 void DetachAttachedRagdoll( CBaseEntity *pRagdollIn )
 {
-	CRagdollPropAttached *pRagdoll = dynamic_cast<CRagdollPropAttached *>(pRagdollIn);
+	auto *pRagdoll = dynamic_cast<CRagdollPropAttached *>(pRagdollIn);
 
 	if ( pRagdoll )
 	{
@@ -1607,7 +1607,7 @@ bool Ragdoll_IsPropRagdoll( CBaseEntity *pEntity )
 
 ragdoll_t *Ragdoll_GetRagdoll( CBaseEntity *pEntity )
 {
-	CRagdollProp *pProp = dynamic_cast<CRagdollProp *>(pEntity);
+	auto *pProp = dynamic_cast<CRagdollProp *>(pEntity);
 	if ( pProp )
 		return pProp->GetRagdoll();
 	return nullptr;
@@ -1698,7 +1698,7 @@ void CRagdollProp::InputFadeAndRemove( inputdata_t &inputdata )
 
 void Ragdoll_GetAngleOverrideString( char *pOut, int size, CBaseEntity *pEntity )
 {
-	CRagdollProp *pRagdoll = dynamic_cast<CRagdollProp *>(pEntity);
+	auto *pRagdoll = dynamic_cast<CRagdollProp *>(pEntity);
 	if ( pRagdoll )
 	{
 		pRagdoll->GetAngleOverrideFromCurrentState( pOut, size );

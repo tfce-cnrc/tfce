@@ -193,7 +193,7 @@ bool CTeamControlPointMaster::FindControlPoints( void )
 	
 	while( pEnt )
 	{
-		CTeamControlPoint *pPoint = assert_cast<CTeamControlPoint *>(pEnt);
+		auto *pPoint = assert_cast<CTeamControlPoint *>(pEnt);
 
 		if( pPoint->IsActive() && !pPoint->IsMarkedForDeletion() )
 		{
@@ -314,7 +314,7 @@ bool CTeamControlPointMaster::FindControlPointRounds( void )
 
 	while( pEnt )
 	{
-		CTeamControlPointRound *pRound = assert_cast<CTeamControlPointRound *>( pEnt );
+		auto *pRound = assert_cast<CTeamControlPointRound *>( pEnt );
 
 		if( pRound && ( m_ControlPointRounds.Find( pRound ) == m_ControlPointRounds.InvalidIndex() ) )
 		{
@@ -386,7 +386,7 @@ int CTeamControlPointMaster::NumPlayableControlPointRounds( void )
 bool CTeamControlPointMaster::SelectSpecificRound( void )
 {
 	CTeamControlPointRound *pRound = nullptr;
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 
 	if ( pRules )
 	{
@@ -439,7 +439,7 @@ bool CTeamControlPointMaster::SelectSpecificRound( void )
 void CTeamControlPointMaster::RegisterRoundBeingPlayed( void )
 {
 	// let the game rules know what round we're playing
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	if ( pRules )
 	{
 		string_t iszEntityName = m_ControlPointRounds[m_iCurrentRoundIndex]->GetEntityName();
@@ -503,7 +503,7 @@ bool CTeamControlPointMaster::GetControlPointRoundToPlay( void )
 	int nPriority = m_ControlPointRounds[i]->GetPriorityValue();
 	CUtlVector<int> nRounds;
 
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	string_t iszLastRoundPlayed = pRules ? pRules->GetLastPlayedRound() : NULL_STRING;
 	int iLastRoundPlayed = -1;
 
@@ -1310,7 +1310,7 @@ void cc_PlayRound( const CCommand& args )
 
 	if ( args.ArgC() > 1 )
 	{
-		CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+		auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 
 		if ( pRules && pMaster )
@@ -1318,7 +1318,7 @@ void cc_PlayRound( const CCommand& args )
 			if ( pMaster->PlayingMiniRounds() )
 			{
 				// did we get the name of a round?
-				CTeamControlPointRound *pRound = dynamic_cast<CTeamControlPointRound*>( gEntList.FindEntityByName( nullptr, args[1] ) );
+				auto *pRound = dynamic_cast<CTeamControlPointRound*>( gEntList.FindEntityByName( nullptr, args[1] ) );
 
 				if ( pRound )
 				{

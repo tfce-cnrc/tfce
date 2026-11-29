@@ -20,7 +20,7 @@
 //-----------------------------------------------------------------------------
 C_PlayerAttachedModel *C_PlayerAttachedModel::Create( const char *pszModelName, C_BaseEntity *pParent, int iAttachment, Vector vecOffset, float flLifetime, int iFlags )
 {
-	C_PlayerAttachedModel *pFlash = new C_PlayerAttachedModel;
+	auto *pFlash = new C_PlayerAttachedModel;
 	if ( !pFlash )
 		return nullptr;
 

@@ -31,7 +31,7 @@ ConVar sv_vote_holder_may_vote_no( "sv_vote_holder_may_vote_no", "0", FCVAR_REPL
 //-----------------------------------------------------------------------------
 void C_VoteController::RecvProxy_VoteType( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_VoteController *pMe = (C_VoteController *)pStruct;
+	auto *pMe = (C_VoteController *)pStruct;
 	if( pMe->m_iActiveIssueIndex == pData->m_Value.m_Int )
 		return;
 
@@ -51,7 +51,7 @@ void C_VoteController::RecvProxy_VoteOption( const CRecvProxyData *pData, void *
 	int index = pData->m_pRecvProp->GetOffset() / sizeof(int);
 	
 	size_t offset = offsetof( C_VoteController, m_nVoteOptionCount );
-	C_VoteController *pMe = (C_VoteController *)((byte *)pStruct - offset );
+	auto *pMe = (C_VoteController *)((byte *)pStruct - offset );
 	if( pMe->m_nVoteOptionCount[index] == pData->m_Value.m_Int )
 		return;
 	
@@ -152,7 +152,7 @@ void C_VoteController::ClientThink()
 //-----------------------------------------------------------------------------
 void C_VoteController::FireGameEvent( IGameEvent *event )
 {
-	CHudVote *pHudVote = GET_HUDELEMENT( CHudVote );
+	auto *pHudVote = GET_HUDELEMENT( CHudVote );
 	if ( pHudVote && pHudVote->IsVisible() )
 	{
 		const char *eventName = event->GetName();

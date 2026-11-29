@@ -98,7 +98,7 @@ inline QueryResultType IIntention::ShouldPickUp( const INextBot *me, CBaseEntity
 {
 	for ( INextBotEventResponder *sub = FirstContainedResponder(); sub; sub = NextContainedResponder( sub ) )
 	{
-		const IContextualQuery *query = dynamic_cast< const IContextualQuery * >( sub );
+		const auto *query = dynamic_cast< const IContextualQuery * >( sub );
 		if ( query )
 		{
 			// return the response of the first responder that gives a definitive answer
@@ -117,7 +117,7 @@ inline QueryResultType IIntention::ShouldHurry( const INextBot *me ) const
 {
 	for ( INextBotEventResponder *sub = FirstContainedResponder(); sub; sub = NextContainedResponder( sub ) )
 	{
-		const IContextualQuery *query = dynamic_cast< const IContextualQuery * >( sub );
+		const auto *query = dynamic_cast< const IContextualQuery * >( sub );
 		if ( query )
 		{
 			// return the response of the first responder that gives a definitive answer
@@ -136,7 +136,7 @@ inline QueryResultType IIntention::ShouldRetreat( const INextBot *me ) const
 {
 	for ( INextBotEventResponder *sub = FirstContainedResponder(); sub; sub = NextContainedResponder( sub ) )
 	{
-		const IContextualQuery *query = dynamic_cast< const IContextualQuery * >( sub );
+		const auto *query = dynamic_cast< const IContextualQuery * >( sub );
 		if ( query )
 		{
 			// return the response of the first responder that gives a definitive answer
@@ -155,7 +155,7 @@ inline QueryResultType IIntention::ShouldAttack( const INextBot *me, const CKnow
 {
 	for ( INextBotEventResponder *sub = FirstContainedResponder(); sub; sub = NextContainedResponder( sub ) )
 	{
-		const IContextualQuery *query = dynamic_cast< const IContextualQuery * >( sub );
+		const auto *query = dynamic_cast< const IContextualQuery * >( sub );
 		if ( query )
 		{
 			// return the response of the first responder that gives a definitive answer
@@ -174,7 +174,7 @@ inline QueryResultType IIntention::IsHindrance( const INextBot *me, CBaseEntity 
 {
 	for ( INextBotEventResponder *sub = FirstContainedResponder(); sub; sub = NextContainedResponder( sub ) )
 	{
-		const IContextualQuery *query = dynamic_cast< const IContextualQuery * >( sub );
+		const auto *query = dynamic_cast< const IContextualQuery * >( sub );
 		if ( query )
 		{
 			// return the response of the first responder that gives a definitive answer
@@ -193,7 +193,7 @@ inline QueryResultType IIntention::IsPositionAllowed( const INextBot *me, const 
 {
 	for ( INextBotEventResponder *sub = FirstContainedResponder(); sub; sub = NextContainedResponder( sub ) )
 	{
-		const IContextualQuery *query = dynamic_cast< const IContextualQuery * >( sub );
+		const auto *query = dynamic_cast< const IContextualQuery * >( sub );
 		if ( query )
 		{
 			// return the response of the first responder that gives a definitive answer

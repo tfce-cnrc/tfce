@@ -116,7 +116,7 @@ END_DATADESC()
 // physics_debug_entity toggles the constraint system for an object using this
 bool GetSpringAttachments( CBaseEntity *pEntity, CBaseEntity *pAttachOut[2], IPhysicsObject *pAttachVPhysics[2] )
 {
-	CPhysicsSpring *pSpringEntity = dynamic_cast<CPhysicsSpring *>(pEntity);
+	auto *pSpringEntity = dynamic_cast<CPhysicsSpring *>(pEntity);
 	if ( pSpringEntity )
 	{
 		IPhysicsObject *pRef = pSpringEntity->GetStartObject();
@@ -275,13 +275,13 @@ void CPhysicsSpring::GetSpringObjectConnections( string_t nameStart, string_t na
 	}
 	else
 	{
-		CBaseEntity *pEntity0 = (CBaseEntity *) (pStartObject->GetGameData());
+		auto *pEntity0 = (CBaseEntity *) (pStartObject->GetGameData());
 		if ( pEntity0 )
 		{
 			g_pNotify->AddEntity( this, pEntity0 );
 		}
 
-		CBaseEntity *pEntity1 = (CBaseEntity *) pEndObject->GetGameData();
+		auto *pEntity1 = (CBaseEntity *) pEndObject->GetGameData();
 		if ( pEntity1 )
 		{
 			g_pNotify->AddEntity( this, pEntity1 );
@@ -780,7 +780,7 @@ void CPhysBox::VPhysicsCollision( int index, gamevcollisionevent_t *pEvent )
 	// If we have a force to enable motion, and we're still disabled, check to see if this should enable us
 	if ( m_flForceToEnableMotion )
 	{
-		CBaseEntity *pOther = static_cast<CBaseEntity *>(pPhysObj->GetGameData());
+		auto *pOther = static_cast<CBaseEntity *>(pPhysObj->GetGameData());
 
 		// Don't allow the player to bump an object active if we've requested not to
 		if ( ( pOther && pOther->IsPlayer() && HasSpawnFlags( SF_PHYSBOX_PREVENT_PLAYER_TOUCH_ENABLE ) ) == false )
@@ -1507,7 +1507,7 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 void SendProxy_MagnetAttachedObjectList( const void *pStruct, const void *pData, DVariant *pOut, int iElement, int objectID )
 {
-	CPhysMagnet *pMagnet = (CPhysMagnet*)pData;
+	auto *pMagnet = (CPhysMagnet*)pData;
 
 	// If this assertion fails, then SendProxyArrayLength_MagnetAttachedArray must have failed.
 	Assert( iElement < pMagnet->GetNumAttachedObjects() );
@@ -1518,7 +1518,7 @@ void SendProxy_MagnetAttachedObjectList( const void *pStruct, const void *pData,
 
 int SendProxyArrayLength_MagnetAttachedArray( const void *pStruct, int objectID )
 {
-	CPhysMagnet *pMagnet = (CPhysMagnet*)pStruct;
+	auto *pMagnet = (CPhysMagnet*)pStruct;
 	return pMagnet->GetNumAttachedObjects();
 }
 

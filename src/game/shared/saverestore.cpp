@@ -266,7 +266,7 @@ void CSave::Log( const char *pName, fieldtype_t fieldType, void *value, int coun
 		{
 		case FIELD_SHORT:
 			{
-				short *pValue = ( short* )( value );
+				auto *pValue = ( short* )( value );
 				short nValue = pValue[iCount];
 				Q_snprintf( szTempBuf, sizeof( szTempBuf ), "%d", nValue );
 				Q_strncat( szBuf, szTempBuf, sizeof( szTempBuf ), COPY_ALL_CHARACTERS );
@@ -274,7 +274,7 @@ void CSave::Log( const char *pName, fieldtype_t fieldType, void *value, int coun
 			}
 		case FIELD_FLOAT:
 			{
-				float *pValue = ( float* )( value );
+				auto *pValue = ( float* )( value );
 				float flValue = pValue[iCount];
 				Q_snprintf( szTempBuf, sizeof( szTempBuf ), "%f", flValue );
 				Q_strncat( szBuf, szTempBuf, sizeof( szTempBuf ), COPY_ALL_CHARACTERS );
@@ -298,14 +298,14 @@ void CSave::Log( const char *pName, fieldtype_t fieldType, void *value, int coun
 			}
 		case FIELD_STRING:
 			{
-				string_t *pValue = ( string_t* )( value );
+				auto *pValue = ( string_t* )( value );
 				Q_snprintf( szTempBuf, sizeof( szTempBuf ), "%s", ( char* )STRING( *pValue ) );
 				Q_strncat( szBuf, szTempBuf, sizeof( szTempBuf ), COPY_ALL_CHARACTERS );
 				break;					
 			}
 		case FIELD_VECTOR:
 			{
-				Vector *pValue = ( Vector* )( value );
+				auto *pValue = ( Vector* )( value );
 				Vector vecValue = pValue[iCount];
 				Q_snprintf( szTempBuf, sizeof( szTempBuf ), "(%f %f %f)", vecValue.x, vecValue.y, vecValue.z );
 				Q_strncat( szBuf, szTempBuf, sizeof( szTempBuf ), COPY_ALL_CHARACTERS );
@@ -313,7 +313,7 @@ void CSave::Log( const char *pName, fieldtype_t fieldType, void *value, int coun
 			}
 		case FIELD_QUATERNION:
 			{
-				Quaternion *pValue = ( Quaternion* )( value );
+				auto *pValue = ( Quaternion* )( value );
 				Quaternion q = pValue[iCount];
 				Q_snprintf( szTempBuf, sizeof( szTempBuf ), "(%f %f %f %f)", q[0], q[1], q[2], q[3] );
 				Q_strncat( szBuf, szTempBuf, sizeof( szTempBuf ), COPY_ALL_CHARACTERS );
@@ -2022,7 +2022,7 @@ void CRestore::ReadGameField( const SaveRestoreRecordHeader_t &header, void *pDe
 		case FIELD_MODELINDEX:
 		{
 			int *pModelIndex = (int*)pDest;
-			string_t *pModelName = (string_t *)stackalloc( pField->fieldSize * sizeof(string_t) );
+			auto *pModelName = (string_t *)stackalloc( pField->fieldSize * sizeof(string_t) );
 			int nRead = ReadString( pModelName, pField->fieldSize, header.size );
 
 			for ( int i = 0; i < nRead; i++ )
@@ -2048,7 +2048,7 @@ void CRestore::ReadGameField( const SaveRestoreRecordHeader_t &header, void *pDe
 		case FIELD_MATERIALINDEX:
 		{
 			int *pMaterialIndex = (int*)pDest;
-			string_t *pMaterialName = (string_t *)stackalloc( pField->fieldSize * sizeof(string_t) );
+			auto *pMaterialName = (string_t *)stackalloc( pField->fieldSize * sizeof(string_t) );
 			int nRead = ReadString( pMaterialName, pField->fieldSize, header.size );
 
 			for ( int i = 0; i < nRead; i++ )
@@ -2074,7 +2074,7 @@ void CRestore::ReadGameField( const SaveRestoreRecordHeader_t &header, void *pDe
 		case FIELD_MODELNAME:
 		case FIELD_SOUNDNAME:
 		{
-			string_t *pStringDest = (string_t *)pDest;
+			auto *pStringDest = (string_t *)pDest;
 			int nRead = ReadString( pStringDest, pField->fieldSize, header.size );
 			if ( m_precache )
 			{
@@ -2520,7 +2520,7 @@ void CEntitySaveRestoreBlockHandler::ReadRestoreHeaders( IRestore *pRestore )
 	int nEntities;
 	pRestore->ReadInt( &nEntities );
 
-	entitytable_t *pEntityTable = ( entitytable_t *)engine->SaveAllocMemory( (sizeof(entitytable_t) * nEntities), sizeof(char) );
+	auto *pEntityTable = ( entitytable_t *)engine->SaveAllocMemory( (sizeof(entitytable_t) * nEntities), sizeof(char) );
 	if ( !pEntityTable )
 	{
 		return;
@@ -2763,7 +2763,7 @@ bool CEntitySaveRestoreBlockHandler::SaveInitEntities( CSaveRestoreData *pSaveDa
 #else
 	number_of_entities = ClientEntityList().NumberOfEntities( true );
 #endif
-	entitytable_t *pEntityTable = ( entitytable_t *)engine->SaveAllocMemory( (sizeof(entitytable_t) * number_of_entities), sizeof(char) );
+	auto *pEntityTable = ( entitytable_t *)engine->SaveAllocMemory( (sizeof(entitytable_t) * number_of_entities), sizeof(char) );
 	if ( !pEntityTable )
 		return false;
 

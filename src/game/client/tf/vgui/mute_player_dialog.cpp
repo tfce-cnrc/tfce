@@ -116,7 +116,7 @@ void CMutePlayerDialog::Activate()
 
 				int nTeam = g_PR->GetTeam( playerIndex );
 
-				KeyValues *pKeyValues = new KeyValues( "data" );
+				auto *pKeyValues = new KeyValues( "data" );
 				pKeyValues->SetInt( "index", playerIndex );
 				pKeyValues->SetString( "name", g_TF_PR->GetPlayerName( playerIndex ) );
 				pKeyValues->SetInt( "score", g_TF_PR->GetTotalScore( playerIndex ) );
@@ -133,7 +133,7 @@ void CMutePlayerDialog::Activate()
 						int iImageIndex;
 						if ( iMapIndex == m_mapAvatarsToImageList.InvalidIndex() )
 						{
-							CAvatarImage *pImage = new CAvatarImage();
+							auto *pImage = new CAvatarImage();
 							pImage->SetAvatarSteamID( steamIDForPlayer );
 							pImage->SetAvatarSize( 32, 32 );	// Deliberately non scaling
 							iImageIndex = m_pImageList->AddImage( pImage );
@@ -147,7 +147,7 @@ void CMutePlayerDialog::Activate()
 
 						pKeyValues->SetInt( "avatar", iImageIndex );
 
-						CAvatarImage *pAvIm = ( CAvatarImage * ) m_pImageList->GetImage( iImageIndex );
+						auto *pAvIm = ( CAvatarImage * ) m_pImageList->GetImage( iImageIndex );
 						pAvIm->UpdateFriendStatus();
 					}
 				}

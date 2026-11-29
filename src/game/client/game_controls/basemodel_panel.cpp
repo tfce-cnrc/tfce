@@ -293,7 +293,7 @@ void CBaseModelPanel::SetMDL( MDLHandle_t handle, void *pProxyData )
 		CStudioHdr studioHdr( pHdr, g_pMDLCache );
 		if (studioHdr.numflexcontrollers() > 0 && studioHdr.pFlexcontroller( LocalFlexController_t(0) )->localToGlobal == -1)
 		{
-			for (LocalFlexController_t i = LocalFlexController_t(0); i < studioHdr.numflexcontrollers(); i++)
+			for (auto i = LocalFlexController_t(0); i < studioHdr.numflexcontrollers(); i++)
 			{
 				int j = C_BaseFlex::AddGlobalFlexController( studioHdr.pFlexcontroller( i )->pszName() );
 				studioHdr.pFlexcontroller( i )->localToGlobal = j;
@@ -684,8 +684,8 @@ void CBaseModelPanel::LookAtBounds( const Vector &vecBoundsMin, const Vector &ve
 
 	int w, h;
 	GetSize( w, h );
-	float flW = (float)w;
-	float flH = (float)h;
+	auto flW = (float)w;
+	auto flH = (float)h;
 
 	float flFOVx = DEG2RAD( m_BMPResData.m_flFOV * 0.5f );
 	float flFOVy = CalcFovY( ( m_BMPResData.m_flFOV * 0.5f ), flW/flH );
@@ -834,7 +834,7 @@ CBaseModelPanel::particle_data_t *CBaseModelPanel::CreateParticleData( const cha
 	if ( !pParticle )
 		return nullptr;
 
-	particle_data_t *pData = new particle_data_t;
+	auto *pData = new particle_data_t;
 	pData->m_bIsUpdateToDate = false;
 	pData->m_pParticleSystem = pParticle;
 

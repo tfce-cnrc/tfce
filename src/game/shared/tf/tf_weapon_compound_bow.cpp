@@ -121,7 +121,7 @@ void CTFCompoundBow::LaunchGrenade( void )
 	m_bWantsToShoot = false;
 
 #ifdef GAME_DLL
-	CTFProjectile_Arrow *pMainArrow = assert_cast<CTFProjectile_Arrow*>( FireProjectile( pPlayer ) );
+	auto *pMainArrow = assert_cast<CTFProjectile_Arrow*>( FireProjectile( pPlayer ) );
 	if ( pMainArrow )
 	{
 		pMainArrow->SetArrowAlight( m_bArrowAlight );

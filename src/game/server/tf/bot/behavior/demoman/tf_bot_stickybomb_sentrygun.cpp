@@ -110,7 +110,7 @@ bool CTFBotStickybombSentrygun::IsAimOnTarget( CTFBot *me, float pitch, float ya
 ActionResult< CTFBot >	CTFBotStickybombSentrygun::Update( CTFBot *me, float interval )
 {
 	CTFWeaponBase *myCurrentWeapon = me->m_Shared.GetActiveTFWeapon();
-	CTFPipebombLauncher *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+	auto *stickyLauncher = dynamic_cast< CTFPipebombLauncher * >( me->Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 
 	if ( !myCurrentWeapon || !stickyLauncher )
 	{

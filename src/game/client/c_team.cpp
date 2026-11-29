@@ -15,14 +15,14 @@
 //-----------------------------------------------------------------------------
 void RecvProxy_PlayerList(  const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_Team *pTeam = (C_Team*)pOut;
+	auto *pTeam = (C_Team*)pOut;
 	pTeam->m_aPlayers[pData->m_iElement] = pData->m_Value.m_Int;
 }
 
 
 void RecvProxyArrayLength_PlayerArray( void *pStruct, int objectID, int currentArrayLength )
 {
-	C_Team *pTeam = (C_Team*)pStruct;
+	auto *pTeam = (C_Team*)pStruct;
 	
 	if ( pTeam->m_aPlayers.Size() != currentArrayLength )
 		pTeam->m_aPlayers.SetSize( currentArrayLength );

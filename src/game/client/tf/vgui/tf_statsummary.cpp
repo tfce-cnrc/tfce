@@ -276,7 +276,7 @@ void CTFStatsSummaryPanel::OnCommand( const char *command )
 	}
 	else if ( 0 == Q_stricmp( command, "resetstatsbutton" ) )
 	{
-		QueryBox *qb = new QueryBox( "#GameUI_Confirm", "#TF_ConfirmResetStats" );
+		auto *qb = new QueryBox( "#GameUI_Confirm", "#TF_ConfirmResetStats" );
 		if (qb != nullptr)
 		{
 			qb->SetOKCommand(new KeyValues("DoResetStats") );
@@ -380,7 +380,7 @@ void CTFStatsSummaryPanel::ApplySchemeSettings(vgui::IScheme *pScheme)
 	{
 		for ( int i = 0; i < 10; ++ i )
 		{
-			vgui::EditablePanel *pEntryUI = new vgui::EditablePanel( m_pMapInfoPanel, "LeaderboardEntry" );
+			auto *pEntryUI = new vgui::EditablePanel( m_pMapInfoPanel, "LeaderboardEntry" );
 			pEntryUI->ApplySchemeSettings( pScheme );
 			pEntryUI->LoadControlSettings( "Resource/UI/LeaderboardEntry.res" );
 			m_vecLeaderboardEntries.AddToTail( pEntryUI );
@@ -405,7 +405,7 @@ void CTFStatsSummaryPanel::ApplySchemeSettings(vgui::IScheme *pScheme)
 	HFont hFont = scheme()->GetIScheme( GetScheme() )->GetFont( "ScoreboardSmall", true );
 	m_pClassComboBox->SetFont( hFont );
 	m_pClassComboBox->RemoveAll();
-	KeyValues *pKeyValues = new KeyValues( "data" );
+	auto *pKeyValues = new KeyValues( "data" );
 	pKeyValues->SetInt( "class", TF_CLASS_UNDEFINED );
 	m_pClassComboBox->AddItem( "#StatSummary_Label_AsAnyClass", pKeyValues );
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass <= TF_LAST_NORMAL_CLASS; iClass++ )
@@ -459,7 +459,7 @@ void CTFStatsSummaryPanel::ClearMapLabel()
 	SetDialogVariable( "maplabel", "" );
 	SetDialogVariable( "maptype", "" );
 
-	vgui::Label *pLabel = dynamic_cast<Label *>( FindChildByName( "OnYourWayLabel" ) );
+	auto *pLabel = dynamic_cast<Label *>( FindChildByName( "OnYourWayLabel" ) );
 	if ( pLabel && pLabel->IsVisible() )
 	{
 		pLabel->SetVisible( false );
@@ -552,7 +552,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 		SetDialogVariable( "maplabel", wzMapName );
 		SetDialogVariable( "maptype", g_pVGuiLocalize->Find( GetMapType( pMapName ) ) );
 
-		vgui::Label *pLabel = dynamic_cast<Label *>( FindChildByName( "OnYourWayLabel" ) );
+		auto *pLabel = dynamic_cast<Label *>( FindChildByName( "OnYourWayLabel" ) );
 		if ( pLabel && !pLabel->IsVisible() )
 		{
 			pLabel->SetVisible( true );
@@ -615,7 +615,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 
 			FOR_EACH_VEC( m_vecLeaderboardEntries, i )
 			{
-				EditablePanel *pContainer = dynamic_cast< EditablePanel* >( m_vecLeaderboardEntries[i] );
+				auto *pContainer = dynamic_cast< EditablePanel* >( m_vecLeaderboardEntries[i] );
 				if ( pContainer )
 				{
 					pContainer->SetVisible( false );
@@ -751,7 +751,7 @@ void CTFStatsSummaryPanel::UpdateLeaderboard()
 	int y = m_yStartLeaderboard;
 	FOR_EACH_VEC( m_vecLeaderboardEntries, i )
 	{
-		EditablePanel *pContainer = dynamic_cast< EditablePanel* >( m_vecLeaderboardEntries[i] );
+		auto *pContainer = dynamic_cast< EditablePanel* >( m_vecLeaderboardEntries[i] );
 		if ( pContainer )
 		{
 			bool bIsEntryVisible = bVisible && i < scores.Count() && i < kMaxVisible;
@@ -763,7 +763,7 @@ void CTFStatsSummaryPanel::UpdateLeaderboard()
 				const LeaderboardEntry_t *leaderboardEntry = scores[i];
 				const CSteamID &steamID = leaderboardEntry->m_steamIDUser;
 				pContainer->SetDialogVariable( "username", CFmtStr( "%d. %s - %d", leaderboardEntry->m_nGlobalRank, InventoryManager()->PersonaName_Get( steamID.GetAccountID() ), leaderboardEntry->m_nScore ) );
-				CAvatarImagePanel *pAvatar = dynamic_cast< CAvatarImagePanel* >( pContainer->FindChildByName( "AvatarImage" ) );
+				auto *pAvatar = dynamic_cast< CAvatarImagePanel* >( pContainer->FindChildByName( "AvatarImage" ) );
 				if ( pAvatar )
 				{
 					pAvatar->SetShouldDrawFriendIcon( false );
@@ -906,7 +906,7 @@ void CTFStatsSummaryPanel::UpdateBarCharts()
 //-----------------------------------------------------------------------------
 void CTFStatsSummaryPanel::UpdateClassDetails( bool bIsMVM )
 {
-	vgui::Label *pTitle = assert_cast< vgui::Label* >( FindChildByName( "RecordsLabel1", true ) );
+	auto *pTitle = assert_cast< vgui::Label* >( FindChildByName( "RecordsLabel1", true ) );
 	if ( pTitle )
 	{
 		pTitle->SetText( bIsMVM ? "#StatSummary_Label_BestMVMMoments" : "#StatSummary_Label_BestMoments" );
@@ -1042,7 +1042,7 @@ void CTFStatsSummaryPanel::UpdateControls()
 		char szTemp[128];
 
 		// update our non-interactive headers to match the current combo box selections
-		Label *pLabel = dynamic_cast<Label *>( m_pNonInteractiveHeaders->FindChildByName( "BarChartLabelA" ) );
+		auto *pLabel = dynamic_cast<Label *>( m_pNonInteractiveHeaders->FindChildByName( "BarChartLabelA" ) );
 		if ( pLabel && m_pBarChartComboBoxA )
 		{
 			m_pBarChartComboBoxA->GetItemText( m_pBarChartComboBoxA->GetActiveItem(), szTemp, sizeof( szTemp ) );
@@ -1104,7 +1104,7 @@ void CTFStatsSummaryPanel::InitBarChartComboBox( ComboBox *pComboBox )
 	// add all the options to the combo box
 	for ( int i=0; i < ARRAYSIZE( initData ); i++ )
 	{
-		KeyValues *pKeyValues = new KeyValues( "data" );
+		auto *pKeyValues = new KeyValues( "data" );
 		pKeyValues->SetInt( "stattype", initData[i].statType );
 		pKeyValues->SetInt( "statdisplay", initData[i].statDisplay );
 		pComboBox->AddItem(  g_pVGuiLocalize->Find( initData[i].szName ), pKeyValues );
@@ -1282,8 +1282,8 @@ int __cdecl CTFStatsSummaryPanel::CompareClassStats( const ClassStats_t *pStats0
 //-----------------------------------------------------------------------------
 void CTFStatsSummaryPanel::OnTextChanged( KeyValues *data )
 {
-	Panel *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
-	vgui::ComboBox *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
+	auto *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
+	auto *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
 	
 	if ( m_pBarChartComboBoxA == pComboBox || m_pBarChartComboBoxB == pComboBox )
 	{

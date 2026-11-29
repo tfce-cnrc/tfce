@@ -172,7 +172,7 @@ void CResultProxy::SetFloatResult( float result )
 
 C_BaseEntity *CResultProxy::BindArgToEntity( void *pArg )
 {
-	IClientRenderable *pRend = (IClientRenderable *)pArg;
+	auto *pRend = (IClientRenderable *)pArg;
 	return pRend ? pRend->GetIClientUnknown()->GetBaseEntity() : nullptr;
 }
 

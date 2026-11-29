@@ -22,14 +22,14 @@
 //-----------------------------------------------------------------------------
 void RecvProxy_TeamObjectList( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_TFTeam *pPlayer = (C_TFTeam*)pStruct;
-	CBaseHandle *pHandle = (CBaseHandle*)(&(pPlayer->m_aObjects[pData->m_iElement])); 
+	auto *pPlayer = (C_TFTeam*)pStruct;
+	auto *pHandle = (CBaseHandle*)(&(pPlayer->m_aObjects[pData->m_iElement])); 
 	RecvProxy_IntToEHandle( pData, pStruct, pHandle );
 }
 
 void RecvProxyArrayLength_TeamObjects( void *pStruct, int objectID, int currentArrayLength )
 {
-	C_TFTeam *pPlayer = (C_TFTeam*)pStruct;
+	auto *pPlayer = (C_TFTeam*)pStruct;
 
 	if ( pPlayer->m_aObjects.Count() != currentArrayLength )
 	{

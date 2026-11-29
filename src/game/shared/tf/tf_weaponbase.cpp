@@ -533,7 +533,7 @@ void CTFWeaponBase::Precache()
 const CTFWeaponInfo &CTFWeaponBase::GetTFWpnData() const
 {
 	const FileWeaponInfo_t *pWeaponInfo = &GetWpnData();
-	const CTFWeaponInfo *pTFInfo = dynamic_cast< const CTFWeaponInfo* >( pWeaponInfo );
+	const auto *pTFInfo = dynamic_cast< const CTFWeaponInfo* >( pWeaponInfo );
 	Assert( pTFInfo );
 	return *pTFInfo;
 }
@@ -1014,7 +1014,7 @@ void CTFWeaponBase::UpdateExtraWearables()
 	CEconItemView *pEconItemView = GetAttributeContainer()->GetItem();
 	if ( pEconItemView->GetExtraWearableViewModel() )
 	{
-		CTFWearable* pExtraWearableItem = dynamic_cast<CTFWearable*>( CreateEntityByName( "tf_wearable_vm" ) );
+		auto* pExtraWearableItem = dynamic_cast<CTFWearable*>( CreateEntityByName( "tf_wearable_vm" ) );
 		if ( pExtraWearableItem )
 		{
 			if ( modelinfo->GetModelIndex( pEconItemView->GetExtraWearableViewModel() ) == -1 ) {
@@ -1038,7 +1038,7 @@ void CTFWeaponBase::UpdateExtraWearables()
 
 	if ( pEconItemView->GetExtraWearableModel() )
 	{
-		CTFWearable* pExtraWearableItem = dynamic_cast<CTFWearable*>( CreateEntityByName( "tf_wearable" ) );
+		auto* pExtraWearableItem = dynamic_cast<CTFWearable*>( CreateEntityByName( "tf_wearable" ) );
 		if ( pExtraWearableItem )
 		{
 			if ( modelinfo->GetModelIndex( pEconItemView->GetExtraWearableModel() ) == -1 ) {
@@ -1076,7 +1076,7 @@ void CTFWeaponBase::ExtraWearableEquipped( CTFWearable *pExtraWearableItem )
 
 	m_hExtraWearable.Set( pExtraWearableItem );
 
-	CBasePlayer *pPlayerOwner = dynamic_cast<CBasePlayer *>( GetOwner() );
+	auto *pPlayerOwner = dynamic_cast<CBasePlayer *>( GetOwner() );
 	if ( pPlayerOwner )
 	{
 		pExtraWearableItem->Equip( pPlayerOwner );
@@ -1090,7 +1090,7 @@ void CTFWeaponBase::ExtraWearableViewModelEquipped( CTFWearable *pExtraWearableI
 
 	m_hExtraWearableViewModel.Set( pExtraWearableItem );
 
-	CBasePlayer *pPlayerOwner = dynamic_cast<CBasePlayer *>( GetOwner() );
+	auto *pPlayerOwner = dynamic_cast<CBasePlayer *>( GetOwner() );
 	if ( pPlayerOwner )
 	{
 		pExtraWearableItem->Equip( pPlayerOwner );
@@ -1290,7 +1290,7 @@ bool CTFWeaponBase::Deploy( void )
 
 		// don't apply mult_switch_from_wep_deploy_time attribute if the last weapon hasn't been deployed for more than 0.67 second to match to weapon script switch time
 		// unless the player latched to a hook target, then allow switching right away
-		CTFWeaponBase *pLastWeapon = dynamic_cast< CTFWeaponBase* >( pPlayer->GetLastWeapon() );
+		auto *pLastWeapon = dynamic_cast< CTFWeaponBase* >( pPlayer->GetLastWeapon() );
 		bool bPowerupModeKnife = TFGameRules() && TFGameRules()->IsPowerupMode() && ( GetWeaponID() == TF_WEAPON_KNIFE );
 		if ( pPlayer->GetGrapplingHookTarget() != nullptr || ( pLastWeapon && gpGlobals->curtime - pLastWeapon->m_flLastDeployTime > flWeaponSwitchTime ) )
 		{
@@ -4949,7 +4949,7 @@ BobState_t *CTFWeaponBase::GetBobState()
 	CBaseViewModel *baseViewModel = pOwner->GetViewModel( m_nViewModelIndex );
 	if ( baseViewModel == nullptr )
 		return nullptr;
-	CTFViewModel *viewModel = dynamic_cast<CTFViewModel *>(baseViewModel);
+	auto *viewModel = dynamic_cast<CTFViewModel *>(baseViewModel);
 	Assert( viewModel );
 
 	// get the bob state out of the view model
@@ -5286,7 +5286,7 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 				}
 
 				// Give them a little bit of Uber
-				CWeaponMedigun *pMedigun = static_cast<CWeaponMedigun *>( pProvider->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
+				auto *pMedigun = static_cast<CWeaponMedigun *>( pProvider->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN ) );
 				if ( pMedigun )
 				{
 					int iHealedAmount = Max( Min( (int)pAttacker->GetMaxHealth() - (int)pAttacker->GetHealth(), nAmount ), 0 );
@@ -5352,7 +5352,7 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 		CALL_ATTRIB_HOOK_FLOAT( flUberChargeBonus, add_onhit_ubercharge );
 		if ( flUberChargeBonus )
 		{
-			CWeaponMedigun *pMedigun = (CWeaponMedigun *)pAttacker->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
+			auto *pMedigun = (CWeaponMedigun *)pAttacker->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
 			if ( pMedigun )
 			{
 				if ( TFGameRules() && TFGameRules()->IsPowerupMode() )
@@ -5468,7 +5468,7 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 				if ( !FVisible( pObjects[i], MASK_OPAQUE ) )
 					continue;
 
-				CTFPlayer *pTFPlayer = static_cast<CTFPlayer *>( pObjects[i] );
+				auto *pTFPlayer = static_cast<CTFPlayer *>( pObjects[i] );
 				if ( !pTFPlayer )
 					continue;
 
@@ -5645,7 +5645,7 @@ void CTFWeaponBase::ApplyPostHitEffects( const CTakeDamageInfo &info, CTFPlayer 
 			CALL_ATTRIB_HOOK_INT( iSubtractVictimMedigunChargeOnHit, subtract_victim_medigun_charge_onhit );
 			if ( iSubtractVictimMedigunChargeOnHit > 0 )
 			{
-				CWeaponMedigun *pMedigun = (CWeaponMedigun *)pVictim->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
+				auto *pMedigun = (CWeaponMedigun *)pVictim->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
 				if ( pMedigun && !pMedigun->IsReleasingCharge() )
 				{
 					// STAGING_ENGY
@@ -6271,7 +6271,7 @@ void CTFWeaponBase::UpdateWeaponBodyGroups( CTFPlayer* pPlayer, bool bHandleDepl
 
 	for ( int i = 0; i < pPlayer->WeaponCount(); i++) 
 	{
-		CTFWeaponBase *pWpn = ( CTFWeaponBase *) pPlayer->GetWeapon(i);
+		auto *pWpn = ( CTFWeaponBase *) pPlayer->GetWeapon(i);
 		if ( !pWpn )
 			continue;
 

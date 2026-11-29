@@ -548,7 +548,7 @@ void CLagCompensationManager::BacktrackPlayer( CBasePlayer *pPlayer, float flTar
 			if ( sv_unlag_debug.GetBool() )
 				DevMsg( "WARNING: BackupPlayer trying to back player into a bad position - client %s\n", pPlayer->GetPlayerName() );
 
-			CBasePlayer *pHitPlayer = dynamic_cast<CBasePlayer *>( tr.m_pEnt );
+			auto *pHitPlayer = dynamic_cast<CBasePlayer *>( tr.m_pEnt );
 
 			// don't lag compensate the current player
 			if ( pHitPlayer && ( pHitPlayer != m_pCurrentPlayer ) )	

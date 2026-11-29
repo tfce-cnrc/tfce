@@ -318,7 +318,7 @@ void CBaseProp::CalculateBlockLOS( void )
 //-----------------------------------------------------------------------------
 int CBaseProp::ParsePropData( void )
 {
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( !modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		modelKeyValues->deleteThis();
@@ -518,7 +518,7 @@ void CBreakableProp::HandleFirstCollisionInteractions( int index, gamevcollision
 		{
 			CBaseEntity *pent = children.Element( i );
 
-			IParentPropInteraction *pPropInter = dynamic_cast<IParentPropInteraction *>( pent );
+			auto *pPropInter = dynamic_cast<IParentPropInteraction *>( pent );
 			if ( pPropInter )
 			{
 				pPropInter->OnParentCollisionInteraction( COLLISIONINTER_PARENT_FIRST_IMPACT, index, pEvent );
@@ -696,7 +696,7 @@ void CC_Prop_Debug( void )
 	// Toggle the prop debug bit on all props
 	for ( CBaseEntity *pEntity = gEntList.FirstEnt(); pEntity != nullptr; pEntity = gEntList.NextEnt(pEntity) )
 	{
-		CBaseProp *pProp = dynamic_cast<CBaseProp*>(pEntity);
+		auto *pProp = dynamic_cast<CBaseProp*>(pEntity);
 		if ( pProp )
 		{
 			if ( pProp->m_debugOverlays & OVERLAY_PROP_DEBUG )
@@ -837,7 +837,7 @@ void CBreakableProp::Spawn()
 	// If we have no custom breakable chunks, see if we're breaking into generic ones
 	if ( !m_iNumBreakableChunks )
 	{
-		IBreakableWithPropData *pBreakableInterface = assert_cast<IBreakableWithPropData*>(this);
+		auto *pBreakableInterface = assert_cast<IBreakableWithPropData*>(this);
 		if ( pBreakableInterface->GetBreakableModel() != NULL_STRING && pBreakableInterface->GetBreakableCount() )
 		{
 			m_iNumBreakableChunks = pBreakableInterface->GetBreakableCount();
@@ -1509,7 +1509,7 @@ void CBreakableProp::Break( CBaseEntity *pBreaker, const CTakeDamageInfo &info )
 		}
 		else if ( pBreaker && dynamic_cast< CPropVehicleDriveable * >( pBreaker ) )
 		{
-			CPropVehicleDriveable *veh = static_cast< CPropVehicleDriveable * >( pBreaker );
+			auto *veh = static_cast< CPropVehicleDriveable * >( pBreaker );
 			CBaseEntity *driver = veh->GetDriver();
 			if ( driver && driver->IsPlayer() )
 			{
@@ -1915,7 +1915,7 @@ void CDynamicProp::CreateBoneFollowers()
 	if ( m_BoneFollowerManager.GetNumBoneFollowers() )
 		return;
 
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		// Do we have a bone follower section?
@@ -2325,7 +2325,7 @@ bool PropIsGib( CBaseEntity *pEntity )
 {
 	if ( FClassnameIs(pEntity, "prop_physics") )
 	{
-		CPhysicsProp *pProp = static_cast<CPhysicsProp *>(pEntity);
+		auto *pProp = static_cast<CPhysicsProp *>(pEntity);
 		return pProp->IsGib();
 	}
 	return false;
@@ -2669,7 +2669,7 @@ void CPhysicsProp::OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t Reaso
 		{
 			CBaseEntity *pent = children.Element( i );
 
-			IParentPropInteraction *pPropInter = dynamic_cast<IParentPropInteraction *>( pent );
+			auto *pPropInter = dynamic_cast<IParentPropInteraction *>( pent );
 			if ( pPropInter )
 			{
 				pPropInter->OnParentPhysGunDrop( pPhysGunUser, Reason );
@@ -2683,7 +2683,7 @@ void CPhysicsProp::OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t Reaso
 //-----------------------------------------------------------------------------
 bool CPhysicsProp::GetPropDataAngles( const char *pKeyName, QAngle &vecAngles )
 {
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		KeyValues *pkvPropData = modelKeyValues->FindKey( "physgun_interactions" );
@@ -2708,7 +2708,7 @@ bool CPhysicsProp::GetPropDataAngles( const char *pKeyName, QAngle &vecAngles )
 //-----------------------------------------------------------------------------
 float CPhysicsProp::GetCarryDistanceOffset( void )
 {
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		KeyValues *pkvPropData = modelKeyValues->FindKey( "physgun_interactions" );
@@ -2860,7 +2860,7 @@ void CPhysicsProp::VPhysicsCollision( int index, gamevcollisionevent_t *pEvent )
 
 	if ( m_flForceToEnableMotion )
 	{
-		CBaseEntity *pOther = static_cast<CBaseEntity *>(pPhysObj->GetGameData());
+		auto *pOther = static_cast<CBaseEntity *>(pPhysObj->GetGameData());
 
 		// Don't allow the player to bump an object active if we've requested not to
 		if ( ( pOther && pOther->IsPlayer() && HasSpawnFlags( SF_PHYSPROP_PREVENT_PLAYER_TOUCH_ENABLE ) ) == false )
@@ -2891,7 +2891,7 @@ void CPhysicsProp::VPhysicsCollision( int index, gamevcollisionevent_t *pEvent )
 	{
 		int damageType = 0;
 
-		IBreakableWithPropData *pBreakableInterface = assert_cast<IBreakableWithPropData*>(this);
+		auto *pBreakableInterface = assert_cast<IBreakableWithPropData*>(this);
 		float damage = CalculateDefaultPhysicsDamage( index, pEvent, m_impactEnergyScale, true, damageType, pBreakableInterface->GetPhysicsDamageTable() );
 		if ( damage > 0 )
 		{
@@ -3065,7 +3065,7 @@ int CPhysicsProp::DrawDebugTextOverlays(void)
 
 			if ( m_iNumBreakableChunks != 0 )
 			{
-				IBreakableWithPropData *pBreakableInterface = assert_cast<IBreakableWithPropData*>(this);
+				auto *pBreakableInterface = assert_cast<IBreakableWithPropData*>(this);
 				Q_snprintf(tempstr, sizeof(tempstr),"Breakable Chunks: %d (Max Size %d)", m_iNumBreakableChunks, pBreakableInterface->GetMaxBreakableSize() );
 				EntityText( text_offset, tempstr, 0);
 				text_offset++;
@@ -3087,7 +3087,7 @@ int CPhysicsProp::DrawDebugTextOverlays(void)
 
 static CBreakableProp *BreakModelCreate_Prop( CBaseEntity *pOwner, breakmodel_t *pModel, const Vector &position, const QAngle &angles, const breakablepropparams_t &params )
 {
-	CBreakableProp *pEntity = (CBreakableProp *)CBaseEntity::CreateNoSpawn( "prop_physics", position, angles, pOwner );
+	auto *pEntity = (CBreakableProp *)CBaseEntity::CreateNoSpawn( "prop_physics", position, angles, pOwner );
 	if ( pEntity )
 	{
 		// UNDONE: Allow .qc to override spawnflags for child pieces
@@ -3100,7 +3100,7 @@ static CBreakableProp *BreakModelCreate_Prop( CBaseEntity *pOwner, breakmodel_t 
 		}
 		pEntity->m_impactEnergyScale = params.impactEnergyScale;	// assume the same material
 		// Inherit the base object's damage modifiers
-		CBreakableProp *pBreakableOwner = dynamic_cast<CBreakableProp *>(pOwner);
+		auto *pBreakableOwner = dynamic_cast<CBreakableProp *>(pOwner);
 		if ( pBreakableOwner )
 		{
 			pEntity->SetDmgModBullet( pBreakableOwner->GetDmgModBullet() );
@@ -3129,7 +3129,7 @@ static CBreakableProp *BreakModelCreate_Prop( CBaseEntity *pOwner, breakmodel_t 
 		CBaseAnimating *pAnimating = dynamic_cast<CBreakableProp *>(pOwner);
 		if ( pAnimating && pAnimating->IsOnFire() )
 		{
-			CEntityFlame *pOwnerFlame = dynamic_cast<CEntityFlame*>( pAnimating->GetEffectEntity() );
+			auto *pOwnerFlame = dynamic_cast<CEntityFlame*>( pAnimating->GetEffectEntity() );
 
 			if ( pOwnerFlame )
 			{
@@ -3185,7 +3185,7 @@ CBaseEntity *BreakModelCreateSingle( CBaseEntity *pOwner, breakmodel_t *pModel, 
 		{
 			pEntity->SUB_StartFadeOut( pModel->fadeTime, false );
 
-			CBreakableProp *pProp = dynamic_cast<CBreakableProp *>(pEntity);
+			auto *pProp = dynamic_cast<CBreakableProp *>(pEntity);
 			if ( pProp && !pProp->GetNumBreakableChunks() && pProp->m_takedamage == DAMAGE_YES )
 			{
 				pProp->m_takedamage = DAMAGE_EVENTS_ONLY;
@@ -3329,7 +3329,7 @@ bool PropBreakableCapEdictsOnCreateAll(int modelindex, IPhysicsObject *pPhysics,
 		// Then see if the propdata specifies any breakable pieces
 		else if ( pEntity )
 		{
-			IBreakableWithPropData *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pEntity);
+			auto *pBreakableInterface = dynamic_cast<IBreakableWithPropData*>(pEntity);
 			if ( pBreakableInterface && pBreakableInterface->GetBreakableModel() != NULL_STRING && pBreakableInterface->GetBreakableCount() )
 			{
 				numToCreate += pBreakableInterface->GetBreakableCount();
@@ -3544,7 +3544,7 @@ void CBasePropDoor::Activate( void )
 		{
 			if ( pTarget != this )
 			{
-				CBasePropDoor *pDoor = dynamic_cast<CBasePropDoor *>(pTarget);
+				auto *pDoor = dynamic_cast<CBasePropDoor *>(pTarget);
 
 				if ( pDoor != nullptr && pDoor->HasSlaves() == false )
 				{
@@ -3592,7 +3592,7 @@ void CBasePropDoor::CalcDoorSounds()
 	bool bFoundSkin = false;
 	// Otherwise, use the sounds specified by the model keyvalues. These are looked up
 	// based on skin and hardware.
-	KeyValues *modelKeyValues = new KeyValues("");
+	auto *modelKeyValues = new KeyValues("");
 	if ( modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		KeyValues *pkvDoorSounds = modelKeyValues->FindKey("door_options");
@@ -4003,7 +4003,7 @@ void CBasePropDoor::DoorOpenMoveDone(void)
 		}
 	}
 
-	CAI_BaseNPC *pNPC = dynamic_cast<CAI_BaseNPC *>(m_hActivator.Get());
+	auto *pNPC = dynamic_cast<CAI_BaseNPC *>(m_hActivator.Get());
 	if (pNPC)
 	{
 		// Notify the NPC that opened us.
@@ -4207,7 +4207,7 @@ void CBasePropDoor::OnStartBlocked( CBaseEntity *pOther )
 			DoorClose();
 		}
 
-		CAI_BaseNPC *pNPC = dynamic_cast<CAI_BaseNPC *>(m_hActivator.Get());
+		auto *pNPC = dynamic_cast<CAI_BaseNPC *>(m_hActivator.Get());
 		
 		if ( pNPC != nullptr )
 		{
@@ -5716,7 +5716,7 @@ void CC_Prop_Dynamic_Create( const CCommand &args )
 	MatrixToAngles( entToWorld, angles );
 
 	// Try to create entity
-	CDynamicProp *pProp = dynamic_cast< CDynamicProp * >( CreateEntityByName( "dynamic_prop" ) );
+	auto *pProp = dynamic_cast< CDynamicProp * >( CreateEntityByName( "dynamic_prop" ) );
 	if ( pProp )
 	{
 		char buf[512];
@@ -5801,7 +5801,7 @@ CPhysicsProp* CreatePhysicsProp( const char *pModelName, const Vector &vTraceSta
 	CBaseEntity::SetAllowPrecache( true );
 				  
 	// Try to create entity
-	CPhysicsProp *pProp = dynamic_cast< CPhysicsProp * >( CreateEntityByName( pClassName ) );
+	auto *pProp = dynamic_cast< CPhysicsProp * >( CreateEntityByName( pClassName ) );
 	if ( pProp )
 	{
 		char buf[512];
@@ -5863,7 +5863,7 @@ bool UTIL_CreateScaledPhysObject( CBaseAnimating *pInstance, float flScale )
 
 		// Create a container to hold all the convexes we'll create
 		const int nNumConvex = pQuery->ConvexCount();
-		CPhysConvex **pConvexes = (CPhysConvex **) stackalloc( sizeof(CPhysConvex *) * nNumConvex );
+		auto **pConvexes = (CPhysConvex **) stackalloc( sizeof(CPhysConvex *) * nNumConvex );
 
 		// For each convex, collect the verts and create a convex from it we'll retain for later
 		for ( int i = 0; i < nNumConvex; i++ )
@@ -5871,8 +5871,8 @@ bool UTIL_CreateScaledPhysObject( CBaseAnimating *pInstance, float flScale )
 			int nNumTris = pQuery->TriangleCount( i );
 			int nNumVerts = nNumTris * 3;
 			// FIXME: Really?  stackalloc?
-			Vector *pVerts = (Vector *) stackalloc( sizeof(Vector) * nNumVerts );
-			Vector **ppVerts = (Vector **) stackalloc( sizeof(Vector *) * nNumVerts );
+			auto *pVerts = (Vector *) stackalloc( sizeof(Vector) * nNumVerts );
+			auto **ppVerts = (Vector **) stackalloc( sizeof(Vector *) * nNumVerts );
 			for ( int j = 0; j < nNumTris; j++ )
 			{
 				// Get all the verts for this triangle and scale them up
@@ -5909,7 +5909,7 @@ bool UTIL_CreateScaledPhysObject( CBaseAnimating *pInstance, float flScale )
 		return false;
 
 	// Physprops get keyvalues that effect the mass, this block is to respect those fields when we scale
-	CPhysicsProp *pPhysInstance = dynamic_cast<CPhysicsProp*>( pInstance );
+	auto *pPhysInstance = dynamic_cast<CPhysicsProp*>( pInstance );
 	if ( pPhysInstance )
 	{
 		if ( pPhysInstance->GetMassScale() > 0 )

@@ -80,7 +80,7 @@ static inline void RecordBloodStream( const Vector &start, const Vector &directi
 	{
 		Color clr( r, g, b, a );
 
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_BLOOD_STREAM );
  		msg->SetString( "name", "TE_BloodStream" );

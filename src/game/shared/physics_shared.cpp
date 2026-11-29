@@ -63,7 +63,7 @@ void CSolidSetDefaults::ParseKeyValue( void *pData, const char *pKey, const char
 
 void CSolidSetDefaults::SetDefaults( void *pData )
 {
-	solid_t *pSolid = (solid_t *)pData;
+	auto *pSolid = (solid_t *)pData;
 	pSolid->params = g_PhysDefaultObjectParams;
 	m_contentsMask = CONTENTS_SOLID;
 }
@@ -533,7 +533,7 @@ void AddSurfacepropFile( const char *pFileName, IPhysicsSurfaceProps *pProps, IF
 
 void PhysParseSurfaceData( IPhysicsSurfaceProps *pProps, IFileSystem *pFileSystem )
 {
-	KeyValues *manifest = new KeyValues( SURFACEPROP_MANIFEST_FILE );
+	auto *manifest = new KeyValues( SURFACEPROP_MANIFEST_FILE );
 	if ( manifest->LoadFromFile( pFileSystem, SURFACEPROP_MANIFEST_FILE, "GAME" ) )
 	{
 		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != nullptr; sub = sub->GetNextKey() )
@@ -718,7 +718,7 @@ IPhysicsGameTrace *physgametrace = &g_PhysGameTrace;
 //-----------------------------------------------------------------------------
 void CPhysicsGameTrace::VehicleTraceRay( const Ray_t &ray, void *pVehicle, trace_t *pTrace )
 {
-	CBaseEntity *pBaseEntity = static_cast<CBaseEntity*>( pVehicle );
+	auto *pBaseEntity = static_cast<CBaseEntity*>( pVehicle );
 	UTIL_TraceRay( ray, MASK_SOLID, pBaseEntity, COLLISION_GROUP_NONE, pTrace );
 }
 
@@ -727,7 +727,7 @@ void CPhysicsGameTrace::VehicleTraceRay( const Ray_t &ray, void *pVehicle, trace
 //-----------------------------------------------------------------------------
 void CPhysicsGameTrace::VehicleTraceRayWithWater( const Ray_t &ray, void *pVehicle, trace_t *pTrace )
 {
-	CBaseEntity *pBaseEntity = static_cast<CBaseEntity*>( pVehicle );
+	auto *pBaseEntity = static_cast<CBaseEntity*>( pVehicle );
 	UTIL_TraceRay( ray, MASK_SOLID|MASK_WATER, pBaseEntity, COLLISION_GROUP_NONE, pTrace );
 }
 

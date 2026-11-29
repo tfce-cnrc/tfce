@@ -176,7 +176,7 @@ extern CGlobalEntityList gEntList;
 //-----------------------------------------------------------------------------
 inline edict_t* CGlobalEntityList::GetEdict( CBaseHandle hEnt ) const
 {
-	IServerUnknown *pUnk = static_cast<IServerUnknown*>(LookupEntity( hEnt ));
+	auto *pUnk = static_cast<IServerUnknown*>(LookupEntity( hEnt ));
 	if ( pUnk )
 		return pUnk->GetNetworkable()->GetEdict();
 	else
@@ -185,7 +185,7 @@ inline edict_t* CGlobalEntityList::GetEdict( CBaseHandle hEnt ) const
 
 inline CBaseNetworkable* CGlobalEntityList::GetBaseNetworkable( CBaseHandle hEnt ) const
 {
-	IServerUnknown *pUnk = static_cast<IServerUnknown*>(LookupEntity( hEnt ));
+	auto *pUnk = static_cast<IServerUnknown*>(LookupEntity( hEnt ));
 	if ( pUnk )
 		return pUnk->GetNetworkable()->GetBaseNetworkable();
 	else
@@ -194,7 +194,7 @@ inline CBaseNetworkable* CGlobalEntityList::GetBaseNetworkable( CBaseHandle hEnt
 
 inline IServerNetworkable* CGlobalEntityList::GetServerNetworkable( CBaseHandle hEnt ) const
 {
-	IServerUnknown *pUnk = static_cast<IServerUnknown*>(LookupEntity( hEnt ));
+	auto *pUnk = static_cast<IServerUnknown*>(LookupEntity( hEnt ));
 	if ( pUnk )
 		return pUnk->GetNetworkable();
 	else
@@ -203,7 +203,7 @@ inline IServerNetworkable* CGlobalEntityList::GetServerNetworkable( CBaseHandle 
 
 inline CBaseEntity* CGlobalEntityList::GetBaseEntity( CBaseHandle hEnt ) const
 {
-	IServerUnknown *pUnk = static_cast<IServerUnknown*>(LookupEntity( hEnt ));
+	auto *pUnk = static_cast<IServerUnknown*>(LookupEntity( hEnt ));
 	if ( pUnk )
 		return pUnk->GetBaseEntity();
 	else

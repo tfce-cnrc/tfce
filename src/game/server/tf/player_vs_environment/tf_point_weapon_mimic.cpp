@@ -193,7 +193,7 @@ void CTFPointWeaponMimic::FireGrenade()
 	AngleVectors( vFireAngles, &vForward, nullptr, &vUp );
 	Vector vVelocity( vForward * GetSpeed() );
 
-	CTFGrenadePipebombProjectile *pGrenade = static_cast<CTFGrenadePipebombProjectile*>( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), vFireAngles, this ) );
+	auto *pGrenade = static_cast<CTFGrenadePipebombProjectile*>( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), vFireAngles, this ) );
 	if ( pGrenade )
 	{
 		DispatchSpawn( pGrenade );
@@ -244,7 +244,7 @@ void CTFPointWeaponMimic::FireStickyGrenade()
 	AngleVectors( vFireAngles, &vForward, nullptr, &vUp );
 	Vector vVelocity( vForward * GetSpeed() );
 
-	CTFGrenadePipebombProjectile *pGrenade = static_cast<CTFGrenadePipebombProjectile*>( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), vFireAngles, this ) );
+	auto *pGrenade = static_cast<CTFGrenadePipebombProjectile*>( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), vFireAngles, this ) );
 	if ( pGrenade )
 	{
 		pGrenade->m_bDefensiveBomb = true;

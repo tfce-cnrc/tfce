@@ -84,7 +84,7 @@ bool CHudDemomanChargeMeter::ShouldDraw( void )
 		return false;
 
 	CTFWeaponBase *pWpn = pPlayer->GetActiveTFWeapon();
-	ITFChargeUpWeapon *pChargeupWeapon = dynamic_cast< ITFChargeUpWeapon *>( pWpn );
+	auto *pChargeupWeapon = dynamic_cast< ITFChargeUpWeapon *>( pWpn );
 	if ( !pWpn || !pChargeupWeapon || !pChargeupWeapon->CanCharge() )
 		return false;
 
@@ -111,7 +111,7 @@ void CHudDemomanChargeMeter::OnTick( void )
 	CTFWeaponBase *pWpn = pPlayer->GetActiveTFWeapon();
 	
 
-	ITFChargeUpWeapon *pChargeupWeapon = dynamic_cast< ITFChargeUpWeapon *>( pWpn );
+	auto *pChargeupWeapon = dynamic_cast< ITFChargeUpWeapon *>( pWpn );
 	if ( !pWpn || !pChargeupWeapon || !pChargeupWeapon->CanCharge() )
 		return;
 

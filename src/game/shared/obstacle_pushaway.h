@@ -128,7 +128,7 @@ public:
 
 		if ( FClassnameIs( pEnt, "func_door*" ) )
 		{
-			CBaseDoor *door = dynamic_cast<CBaseDoor *>(pEnt);
+			auto *door = dynamic_cast<CBaseDoor *>(pEnt);
 			if ( !door )
 			{
 				return ITERATION_CONTINUE;
@@ -141,7 +141,7 @@ public:
 		}
 		else if ( FClassnameIs( pEnt, "prop_door*" ) )
 		{
-			CBasePropDoor *door = dynamic_cast<CBasePropDoor *>(pEnt);
+			auto *door = dynamic_cast<CBasePropDoor *>(pEnt);
 			if ( !door )
 			{
 				return ITERATION_CONTINUE;
