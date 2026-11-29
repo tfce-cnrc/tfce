@@ -289,7 +289,7 @@ void CTFServerListTab::ApplySchemeSettings( IScheme *pScheme )
 	m_pList->SetSortFunc( COLUMN_PASSWORD, &SortByPassword );
 	m_pList->SetSortFunc( COLUMN_PLAYERS, &SortByPlayers );
 	m_pList->SetSortFunc( COLUMN_PING, &SortByPing );
-	m_pList->SetSortColumn( m_eType == LIST_INTERNET ? COLUMN_PLAYERS : COLUMN_NAME );
+	m_pList->SetSortColumn( m_eType == EListType::Internet ? COLUMN_PLAYERS : COLUMN_NAME );
 	m_pList->SetFont( hFont );
 
 	m_pMapFilter->SetFont( hFont );
@@ -300,10 +300,10 @@ void CTFServerListTab::ApplySchemeSettings( IScheme *pScheme )
 	const char *pszEmpty = "#ServerBrowser_NoInternetGames";
 	switch ( m_eType )
 	{
-	case LIST_FAVORITES:	pszEmpty = "#ServerBrowser_NoFavoriteServers"; break;
-	case LIST_HISTORY:		pszEmpty = "#TF_ServerBrowser_NoHistoryServers"; break;
-	case LIST_FRIENDS:		pszEmpty = "#ServerBrowser_NoFriendsServers"; break;
-	case LIST_LAN:			pszEmpty = "#ServerBrowser_NoLanServers"; break;
+	case EListType::Favorites:	pszEmpty = "#ServerBrowser_NoFavoriteServers"; break;
+	case EListType::History:		pszEmpty = "#TF_ServerBrowser_NoHistoryServers"; break;
+	case EListType::Friends:		pszEmpty = "#ServerBrowser_NoFriendsServers"; break;
+	case EListType::LAN:			pszEmpty = "#ServerBrowser_NoLanServers"; break;
 	default:				break;
 	}
 	m_pList->SetEmptyListText( pszEmpty );
@@ -312,12 +312,12 @@ void CTFServerListTab::ApplySchemeSettings( IScheme *pScheme )
 	// others add the selected server to the favorites
 	if ( auto *pFavorite = dynamic_cast< Button * >( FindChildByName( "FavoriteButton" ) ) )
 	{
-		pFavorite->SetText( m_eType == LIST_FAVORITES ? "#ServerBrowser_RemoveServerFromFavorites" : "#ServerBrowser_AddServerToFavorites" );
-		pFavorite->SetCommand( m_eType == LIST_FAVORITES ? "RemoveFavorite" : "AddFavorite" );
+		pFavorite->SetText( m_eType == EListType::Favorites ? "#ServerBrowser_RemoveServerFromFavorites" : "#ServerBrowser_AddServerToFavorites" );
+		pFavorite->SetCommand( m_eType == EListType::Favorites ? "RemoveFavorite" : "AddFavorite" );
 	}
 	if ( Panel *pAddServer = FindChildByName( "AddServerButton" ) )
 	{
-		pAddServer->SetVisible( m_eType == LIST_FAVORITES );
+		pAddServer->SetVisible( m_eType == EListType::Favorites );
 	}
 
 	// Steam's LAN query takes no filters at all, and these lists are small
@@ -364,7 +364,7 @@ void CTFServerListTab::StartRefresh()
 	vecFilters.AddToTail( MatchMakingKeyValuePair_t( "gamedir", GetModDirectory() ) );
 
 	// Narrow the internet list on Steam's side; the rest filter locally
-	if ( m_eType == LIST_INTERNET )
+	if ( m_eType == EListType::Internet )
 	{
 		char szMap[ 64 ];
 		m_pMapFilter->GetText( szMap, sizeof( szMap ) );
@@ -388,11 +388,11 @@ void CTFServerListTab::StartRefresh()
 
 	switch ( m_eType )
 	{
-	case LIST_INTERNET:		m_hRequest = pServers->RequestInternetServerList( nAppID, &pFilters, nFilters, this ); break;
-	case LIST_FAVORITES:	m_hRequest = pServers->RequestFavoritesServerList( nAppID, &pFilters, nFilters, this ); break;
-	case LIST_HISTORY:		m_hRequest = pServers->RequestHistoryServerList( nAppID, &pFilters, nFilters, this ); break;
-	case LIST_FRIENDS:		m_hRequest = pServers->RequestFriendsServerList( nAppID, &pFilters, nFilters, this ); break;
-	case LIST_LAN:			m_hRequest = pServers->RequestLANServerList( nAppID, this ); break;
+	case EListType::Internet:		m_hRequest = pServers->RequestInternetServerList( nAppID, &pFilters, nFilters, this ); break;
+	case EListType::Favorites:	m_hRequest = pServers->RequestFavoritesServerList( nAppID, &pFilters, nFilters, this ); break;
+	case EListType::History:		m_hRequest = pServers->RequestHistoryServerList( nAppID, &pFilters, nFilters, this ); break;
+	case EListType::Friends:		m_hRequest = pServers->RequestFriendsServerList( nAppID, &pFilters, nFilters, this ); break;
+	case EListType::LAN:			m_hRequest = pServers->RequestLANServerList( nAppID, this ); break;
 	}
 
 	m_bRefreshing = m_hRequest != nullptr;
@@ -471,11 +471,11 @@ void CTFServerListTab::RefreshComplete( HServerListRequest hRequest, EMatchMakin
 	m_bRefreshing = false;
 	m_pList->SortList();
 
-	if ( response == eNoServersListedOnMasterServer && m_eType == LIST_INTERNET )
+	if ( response == eNoServersListedOnMasterServer && m_eType == EListType::Internet )
 	{
 		m_pList->SetEmptyListText( "#ServerBrowser_MasterServerHasNoServersListed" );
 	}
-	else if ( response == eServerFailedToRespond && m_eType == LIST_INTERNET )
+	else if ( response == eServerFailedToRespond && m_eType == EListType::Internet )
 	{
 		m_pList->SetEmptyListText( "#ServerBrowser_MasterServerNotResponsive" );
 	}
@@ -690,7 +690,7 @@ void CTFServerListTab::OnOpenContextMenu( int nItemID )
 	m_hContextMenu = pMenu;
 	pMenu->AddMenuItem( "Connect", "#ServerBrowser_ConnectToServer", "Connect", this );
 	pMenu->AddMenuItem( "Info", "#ServerBrowser_ViewServerInfo", "Info", this );
-	if ( m_eType == LIST_FAVORITES )
+	if ( m_eType == EListType::Favorites )
 	{
 		pMenu->AddMenuItem( "Favorite", "#ServerBrowser_RemoveServerFromFavorites", "RemoveFavorite", this );
 	}
@@ -938,11 +938,11 @@ CTFServerBrowserPage::CTFServerBrowserPage() : BaseClass( "ServerBrowserPage" )
 	};
 	static const STabInfo s_Tabs[] =
 	{
-		{ "InternetTab",	"#ServerBrowser_InternetTab",	CTFServerListTab::LIST_INTERNET },
-		{ "FavoritesTab",	"#ServerBrowser_FavoritesTab",	CTFServerListTab::LIST_FAVORITES },
-		{ "HistoryTab",		"#ServerBrowser_HistoryTab",	CTFServerListTab::LIST_HISTORY },
-		{ "FriendsTab",		"#ServerBrowser_FriendsTab",	CTFServerListTab::LIST_FRIENDS },
-		{ "LanTab",			"#ServerBrowser_LanTab",		CTFServerListTab::LIST_LAN },
+		{ "InternetTab",	"#ServerBrowser_InternetTab",	CTFServerListTab::EListType::Internet },
+		{ "FavoritesTab",	"#ServerBrowser_FavoritesTab",	CTFServerListTab::EListType::Favorites },
+		{ "HistoryTab",		"#ServerBrowser_HistoryTab",	CTFServerListTab::EListType::History },
+		{ "FriendsTab",		"#ServerBrowser_FriendsTab",	CTFServerListTab::EListType::Friends },
+		{ "LanTab",			"#ServerBrowser_LanTab",		CTFServerListTab::EListType::LAN },
 	};
 
 	for ( const auto &Tab : s_Tabs )

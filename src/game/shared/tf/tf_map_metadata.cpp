@@ -37,7 +37,7 @@ static bool ParseVector( const char *pszValue, float &x, float &y, float &z )
 CTFMapMetadata::CTFMapMetadata( const char *pszMapName, EMapMetadataSource eSource, KeyValues *pKV )
 	: m_strMapName( pszMapName )
 	, m_eSource( eSource )
-	, m_eOfficialStatus( k_EMapOfficialStatus_None )
+	, m_eOfficialStatus( EMapOfficialStatus::None )
 	, m_bHasDefIndex( false )
 	, m_nDefIndex( 0 )
 	, m_bHasStatsIdentifier( false )
@@ -54,17 +54,17 @@ CTFMapMetadata::CTFMapMetadata( const char *pszMapName, EMapMetadataSource eSour
 	const char *pszOfficial = pKV->GetString( "official", nullptr );
 	if ( pszOfficial )
 	{
-		if ( eSource != k_EMapMetadataSource_Loose )
+		if ( eSource != EMapMetadataSource::Loose )
 		{
 			Warning( "Map metadata for %s: \"official\" is ignored in files packed into the map\n", pszMapName );
 		}
 		else if ( !V_stricmp( pszOfficial, "valve" ) )
 		{
-			m_eOfficialStatus = k_EMapOfficialStatus_Valve;
+			m_eOfficialStatus = EMapOfficialStatus::Valve;
 		}
 		else if ( !V_stricmp( pszOfficial, "community" ) )
 		{
-			m_eOfficialStatus = k_EMapOfficialStatus_Community;
+			m_eOfficialStatus = EMapOfficialStatus::Community;
 		}
 		else
 		{
@@ -127,11 +127,11 @@ void CTFMapMetadata::Dump() const
 {
 	static const char *s_pszOfficial[] = { "no", "valve", "community" };
 
-	Msg( "%s (%s)\n", GetMapName(), m_eSource == k_EMapMetadataSource_Loose ? "loose" : "packed" );
+	Msg( "%s (%s)\n", GetMapName(), m_eSource == EMapMetadataSource::Loose ? "loose" : "packed" );
 	Msg( "  display_name:     %s\n", m_strDisplayName.Get() );
 	Msg( "  localized_name:   %s\n", m_strLocalizedName.Get() );
 	Msg( "  game_type:        %s\n", m_strGameType.Get() );
-	Msg( "  official:         %s\n", s_pszOfficial[m_eOfficialStatus] );
+	Msg( "  official:         %s\n", s_pszOfficial[static_cast< int >( m_eOfficialStatus )] );
 	Msg( "  authors:          %s\n", m_strAuthors.Get() );
 	if ( m_bHasStatsIdentifier )
 	{
@@ -233,7 +233,7 @@ void CTFMapMetadataSystem::LoadLooseFiles()
 			continue;
 		}
 
-		m_dictLoose.Insert( szMapName, new CTFMapMetadata( szMapName, k_EMapMetadataSource_Loose, pKV ) );
+		m_dictLoose.Insert( szMapName, new CTFMapMetadata( szMapName, EMapMetadataSource::Loose, pKV ) );
 	}
 	filesystem->FindClose( hFind );
 
@@ -263,7 +263,7 @@ void CTFMapMetadataSystem::LoadCurrentMapFile( const char *pszMapName )
 	if ( !pKV->LoadFromFile( filesystem, szPath, "BSP" ) && !pKV->LoadFromFile( filesystem, MAP_METADATA_PACKED_FILE, "BSP" ) )
 		return;
 
-	m_pCurrentMapPacked = new CTFMapMetadata( szMapName, k_EMapMetadataSource_BSP, pKV );
+	m_pCurrentMapPacked = new CTFMapMetadata( szMapName, EMapMetadataSource::BSP, pKV );
 	DevMsg( "Loaded map metadata packed into %s\n", szMapName );
 }
 
@@ -349,7 +349,7 @@ static void MapMetadataDump( const CCommand &args )
 	TFMapMetadata()->GetAll( vecAll );
 	FOR_EACH_VEC( vecAll, i )
 	{
-		Msg( "%s%s\n", vecAll[i]->GetMapName(), vecAll[i]->GetSource() == k_EMapMetadataSource_BSP ? " (packed)" : "" );
+		Msg( "%s%s\n", vecAll[i]->GetMapName(), vecAll[i]->GetSource() == EMapMetadataSource::BSP ? " (packed)" : "" );
 	}
 	Msg( "%d maps\n", vecAll.Count() );
 }
