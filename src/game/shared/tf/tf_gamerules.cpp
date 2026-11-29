@@ -17379,6 +17379,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 		{
 			return ( pWeaponGun->GetWeaponProjectileType() == TF_PROJECTILE_ROCKET || pWeaponGun->GetWeaponProjectileType() == TF_PROJECTILE_ENERGY_BALL );
 		}
+		return false;
 	case 499:	// generate rage on heal (shield)
 	case 554:	// revive
 	case 555:	// medigun specialist
@@ -17399,6 +17400,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 				return ( iWeaponID != TF_WEAPON_FLAME_BALL );
 			}
 		}
+		return false;
 	case 875:	// explode_on_ignite
 		{
 			return ( iWeaponID == TF_WEAPON_JAR_GAS );
