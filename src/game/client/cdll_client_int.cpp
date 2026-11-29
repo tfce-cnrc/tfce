@@ -1528,7 +1528,7 @@ void CHLClient::LevelInitPreEntity( char const* pMapName )
 	GameItemSchema_t *pItemSchema = ItemSystem()->GetItemSchema();
 	if ( pItemSchema )
 	{
-		pItemSchema->BInitFromDelayedBuffer();
+		(void)pItemSchema->BInitFromDelayedBuffer();
 	}
 #endif // USES_ECON_ITEMS
 

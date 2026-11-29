@@ -21,7 +21,7 @@ class CSpawnLocation
 public:
 	CSpawnLocation();
 
-	bool Parse( KeyValues *data );
+	[[nodiscard]] bool Parse( KeyValues *data );
 
 	bool IsValid( void ) const;
 
@@ -73,7 +73,7 @@ public:
 		m_spawner = NULL;
 	}
 
-	virtual bool Parse( KeyValues *data ) = 0;
+	[[nodiscard]] virtual bool Parse( KeyValues *data ) = 0;
 
 	virtual void PostInitialize( void ) { }		// create initial population at start of scenario
 	virtual void Update( void ) { }				// continuously invoked to modify population over time
@@ -108,7 +108,7 @@ public:
 	CMissionPopulator( CPopulationManager *manager );
 	virtual ~CMissionPopulator() { }
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 
 	void Update( void ) override;			// continuously invoked to modify population over time
 	void UnpauseSpawning( void ) override;
@@ -153,7 +153,7 @@ public:
 	CRandomPlacementPopulator( CPopulationManager *manager );
 	virtual ~CRandomPlacementPopulator() { }
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 
 	void PostInitialize( void ) override;		// create initial population at start of scenario
 
@@ -171,7 +171,7 @@ public:
 	CPeriodicSpawnPopulator( CPopulationManager *manager );
 	virtual ~CPeriodicSpawnPopulator() { }
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 
 	void PostInitialize( void ) override;		// create initial population at start of scenario
 	void Update( void ) override;			// continuously invoked to modify population over time
@@ -194,7 +194,7 @@ public:
 	CWaveSpawnPopulator( CPopulationManager *manager );
 	virtual ~CWaveSpawnPopulator();
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 
 	void Update( void ) override;			// continuously invoked to modify population over time
 
@@ -310,7 +310,7 @@ public:
 	CWave( CPopulationManager *manager );
 	virtual ~CWave();
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 	void Update( void ) override;
 
 	void OnPlayerKilled( CTFPlayer *corpse ) override;

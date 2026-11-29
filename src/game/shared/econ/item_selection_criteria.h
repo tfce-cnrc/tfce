@@ -113,11 +113,11 @@ public:
 	  const char	*GetFieldForFirstConditionOfType( EItemCriteriaOperator eType ) const;
 
 	  // Alternate ways of initializing
-	  bool			BInitFromKV( KeyValues *pKVCriteria );
+	  [[nodiscard]] bool			BInitFromKV( KeyValues *pKVCriteria );
 
 	  // Serializes the criteria to and from messages
 	  bool			BSerializeToMsg( CSOItemCriteria & msg ) const;
-	  bool			BDeserializeFromMsg( const CSOItemCriteria & msg );
+	  [[nodiscard]] bool			BDeserializeFromMsg( const CSOItemCriteria & msg );
 
 	  // Evaluates an item definition against this criteria. Returns true if 
 	  // the definition passes the filter

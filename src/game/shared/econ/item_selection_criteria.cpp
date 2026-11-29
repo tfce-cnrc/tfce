@@ -71,7 +71,7 @@ CItemSelectionCriteria &CItemSelectionCriteria::operator=( const CItemSelectionC
 	// Leverage the serialization code we already have for the copy
 	CSOItemCriteria msgTemp;
 	rhs.BSerializeToMsg( msgTemp );
-	BDeserializeFromMsg( msgTemp );
+	(void)BDeserializeFromMsg( msgTemp );
 
 	return *this;
 }

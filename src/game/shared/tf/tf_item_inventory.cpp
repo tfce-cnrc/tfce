@@ -649,7 +649,8 @@ bool CTFPlayerInventory::SetLoadoutEntry( int iClass, int iSlot, const SLoadoutE
 		return false;
 
 	SLoadoutEntry entry = newEntry;
-	TF_ValidateLoadoutEntry( iClass, iSlot, entry );
+	// An entry that isn't allowed is reset to stock, which is what gets stored
+	(void)TF_ValidateLoadoutEntry( iClass, iSlot, entry );
 
 	if ( entry == m_LoadoutEntries[iClass][iSlot] )
 		return false;
@@ -716,7 +717,7 @@ void CTFPlayerInventory::ValidateLoadout( void )
 		{
 			// Rebuild every view, since definitions may have changed even if the indices didn't
 			SLoadoutEntry entry = m_LoadoutEntries[iClass][iSlot];
-			TF_ValidateLoadoutEntry( iClass, iSlot, entry );
+			(void)TF_ValidateLoadoutEntry( iClass, iSlot, entry );
 			m_LoadoutEntries[iClass][iSlot] = entry;
 			RebuildLoadoutView( iClass, iSlot );
 			m_bLoadoutChanged[iClass] = true;

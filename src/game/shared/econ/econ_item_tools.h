@@ -159,7 +159,7 @@ public:
 #endif // CLIENT_DLL
 
 
-	virtual bool BInitFromKV( KeyValues *pKVDefinition, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] virtual bool BInitFromKV( KeyValues *pKVDefinition, CUtlVector<CUtlString> *pVecErrors );
 
 	class CBaseRecipeComponent
 	{
@@ -183,9 +183,9 @@ public:
 		CBaseRecipeComponent( bool bIsOutput, const CBaseRecipeComponent* pParent );
 		virtual ~CBaseRecipeComponent();
 
-		static bool ParseComponentsBlock( KeyValues *pKV, CUtlVector<CBaseRecipeComponent*>& vecComponents, CUtlVector<CUtlString> *pVecErrors, const CBaseRecipeComponent* pParent );
-		static bool ParseComponents( KeyValues *pKV, CUtlVector<CBaseRecipeComponent*>& vecComponents, bool bIsOutput, CUtlVector<CUtlString> *pVecErrors, const CBaseRecipeComponent* pParent );
-		virtual bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors );
+		[[nodiscard]] static bool ParseComponentsBlock( KeyValues *pKV, CUtlVector<CBaseRecipeComponent*>& vecComponents, CUtlVector<CUtlString> *pVecErrors, const CBaseRecipeComponent* pParent );
+		[[nodiscard]] static bool ParseComponents( KeyValues *pKV, CUtlVector<CBaseRecipeComponent*>& vecComponents, bool bIsOutput, CUtlVector<CUtlString> *pVecErrors, const CBaseRecipeComponent* pParent );
+		[[nodiscard]] virtual bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors );
 		void SetIsOutput( bool bIsOutput ) { m_bIsOutput = bIsOutput; }
 		void SetParent( CBaseRecipeComponent* pParent ) { m_pParent = pParent; }
 		void SetChanceOfApplying( float flChance );
@@ -232,7 +232,7 @@ public:
 		bool BFinishInitialization_Internal( CUtlVector<CUtlString>* pVecErrors, ComponentAttribVector_t* attribVec ) OVERRIDE;
 	protected:
 
-		bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
+		[[nodiscard]] bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
 
 		friend class CDynamicRecipeComponentLootList;
 	};
@@ -249,7 +249,7 @@ public:
 		virtual ~CDynamicRecipeComponentLootList();
 		bool BFinishInitialization_Internal( CUtlVector<CUtlString>* pVecErrors, ComponentAttribVector_t* attribVec ) OVERRIDE;
 	protected:
-		bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
+		[[nodiscard]] bool ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
 	
 	private:
 	};

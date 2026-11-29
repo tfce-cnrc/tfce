@@ -35,7 +35,7 @@ void MvMMissionCycleFileChangedCallback( IConVar *var, const char *pOldString, f
 {
 	if ( g_pPopulationManager )
 	{
-		g_pPopulationManager->LoadMissionCycleFile();
+		(void)g_pPopulationManager->LoadMissionCycleFile();
 	}
 }
 
@@ -927,7 +927,7 @@ bool CPopulationManager::IsValidMvMMap( const char *pszMapName )
 {
 	if ( !m_pKvpMvMMapCycle )
 	{
-		LoadMissionCycleFile();
+		(void)LoadMissionCycleFile();
 	}
 
 	if ( pszMapName && m_pKvpMvMMapCycle )
