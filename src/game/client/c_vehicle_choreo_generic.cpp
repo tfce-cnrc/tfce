@@ -48,7 +48,7 @@ public:
 public:
 
 	// IClientVehicle overrides.
-	void GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL ) override;
+	void GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = nullptr ) override;
 	void GetVehicleFOV( float &flFOV ) override
 	{
 		flFOV = m_flFOV;
@@ -185,7 +185,7 @@ C_BaseCombatCharacter *C_PropVehicleChoreoGeneric::GetPassenger( int nRole )
 	if ( nRole == VEHICLE_ROLE_DRIVER )
 		return m_hPlayer.Get();
 
-	return NULL;
+	return nullptr;
 }
 
 

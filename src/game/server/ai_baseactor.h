@@ -79,7 +79,7 @@ public:
 		m_latchedEyeDirection( vec3_origin ),
 		m_latchedHeadDirection( vec3_origin ),
 		m_flBlinktime( 0 ),
-		m_hLookTarget( NULL ),
+		m_hLookTarget( nullptr ),
 		m_iszExpressionScene( NULL_STRING ),
 		m_iszIdleExpression( NULL_STRING ),
 		m_iszAlertExpression( NULL_STRING ),

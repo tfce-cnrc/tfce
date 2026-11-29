@@ -191,7 +191,7 @@ bool CUserMessages::DispatchUserMessage( int msg_type, bf_read &msg_data )
 // Singleton
 
 // Expose to rest of .dll
-CUserMessages *usermessages = NULL;
+CUserMessages *usermessages = nullptr;
 void CreateUserMessages()
 {
 	if ( !usermessages )
@@ -213,6 +213,6 @@ static struct UserMessageHelper
 	~UserMessageHelper()
 	{
 		delete usermessages;
-		usermessages = NULL;
+		usermessages = nullptr;
 	}
 } s_usermessage_helper;

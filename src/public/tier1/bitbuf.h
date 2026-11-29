@@ -622,11 +622,11 @@ public:
 	// pOutNumChars is set to the number of characters left in pStr when the routine is 
 	// complete (this will never exceed bufLen-1).
 	//
-	bool			ReadString( char *pStr, int bufLen, bool bLine=false, int *pOutNumChars=NULL );
+	bool			ReadString( char *pStr, int bufLen, bool bLine=false, int *pOutNumChars=nullptr );
 
 	// Reads a string and allocates memory for it. If the string in the buffer
 	// is > 2048 bytes, then pOverflow is set to true (if it's not NULL).
-	char*			ReadAndAllocateString( bool *pOverflow = 0 );
+	char*			ReadAndAllocateString( bool *pOverflow = nullptr );
 
 	// Returns nonzero if any bits differ
 	int				CompareBits( bf_read * RESTRICT other, int bits ) RESTRICT;

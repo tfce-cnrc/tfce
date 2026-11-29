@@ -60,7 +60,7 @@ END_NETWORK_TABLE()
 //-----------------------------------------------------------------------------
 CParticleProperty::CParticleProperty()
 {
-	Init( NULL );
+	Init( nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -70,7 +70,7 @@ CParticleProperty::~CParticleProperty()
 {
 	// We're being removed. Call StopEmission() on any particle system
 	// that has an unlimited number of particles to emit.
-	StopEmission( NULL, false, true );
+	StopEmission( nullptr, false, true );
 }
 
 //-----------------------------------------------------------------------------
@@ -103,7 +103,7 @@ CNewParticleEffect *CParticleProperty::Create( const char *pszParticleName, Part
 {
 	int iAttachment = GetParticleAttachment( GetOuter(), pszAttachmentName, pszParticleName );
 	if ( iAttachment == INVALID_PARTICLE_ATTACHMENT )
-		return NULL;
+		return nullptr;
 
 	// Create the system
 	return Create( pszParticleName, iAttachType, iAttachment );
@@ -138,7 +138,7 @@ CNewParticleEffect *CParticleProperty::Create( const char *pszParticleName, Part
 	{
 		AssertMsg( 0, "Attempting to create unknown particle system" );
 		Warning( "Attempting to create unknown particle system '%s' \n", pszParticleName );
-		return NULL;
+		return nullptr;
 	}
 
 	int iIndex = m_ParticleEffects.AddToTail();
@@ -149,7 +149,7 @@ CNewParticleEffect *CParticleProperty::Create( const char *pszParticleName, Part
 	{
 		// Caused by trying to spawn an unregistered particle effect. Remove it.
 		ParticleMgr()->RemoveEffect( newEffect->pParticleEffect.GetObject() );
-		return NULL;
+		return nullptr;
 	}
 
 	AddControlPoint( iIndex, 0, GetOuter(), iAttachType, iAttachmentPoint, vecOriginOffset );
@@ -192,7 +192,7 @@ void CParticleProperty::AddControlPoint( int iEffectIndex, int iPoint, C_BaseEnt
 	Assert( pEffect->pControlPoints.Count() < MAX_PARTICLE_CONTROL_POINTS );
 
 	// If the control point is already used, override it
-	ParticleControlPoint_t *pNewPoint = NULL;
+	ParticleControlPoint_t *pNewPoint = nullptr;
 	int iIndex = iPoint;
 	FOR_EACH_VEC( pEffect->pControlPoints, i )
 	{
@@ -273,7 +273,7 @@ void CParticleProperty::StopEmission( CNewParticleEffect *pEffect, bool bWakeOnS
 			if ( bRemoveSystem )
 			{
 				m_ParticleEffects.Remove( i );
-				pTmp->SetOwner( NULL );
+				pTmp->SetOwner( nullptr );
 			}
 			pTmp->StopEmission( false, bRemoveSystem, !bRemoveSystem && bWakeOnStop );
 		}
@@ -295,7 +295,7 @@ void CParticleProperty::StopEmissionAndDestroyImmediately( CNewParticleEffect *p
 			m_ParticleEffects.Remove( iIndex );
 
 			// Clear the owner so it doesn't try to call back to us on deletion
-			pEffect->SetOwner( NULL );
+			pEffect->SetOwner( nullptr );
 			pEffect->StopEmission( false, true );
 		}
 	}
@@ -309,7 +309,7 @@ void CParticleProperty::StopEmissionAndDestroyImmediately( CNewParticleEffect *p
 			m_ParticleEffects.Remove( i );
 
 			// Clear the owner so it doesn't try to call back to us on deletion
-			pTmp->SetOwner( NULL );
+			pTmp->SetOwner( nullptr );
 			pTmp->StopEmission( false, true );
 		}
 	}
@@ -537,7 +537,7 @@ void CParticleProperty::UpdateControlPoint( ParticleEffectList_t *pEffect, int i
 			pEffect->pParticleEffect->SetSortOrigin( pPoint->vecOriginOffset );
 		}
 
-		pEffect->pParticleEffect->SetControlPointEntity( pPoint->iControlPoint, NULL );
+		pEffect->pParticleEffect->SetControlPointEntity( pPoint->iControlPoint, nullptr );
 		return;
 	}
 

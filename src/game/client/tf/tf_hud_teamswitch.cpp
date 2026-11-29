@@ -55,7 +55,7 @@ DECLARE_HUDELEMENT( CHudTeamSwitch );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudTeamSwitch::CHudTeamSwitch( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudTeamSwitch" )
+CHudTeamSwitch::CHudTeamSwitch( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudTeamSwitch" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

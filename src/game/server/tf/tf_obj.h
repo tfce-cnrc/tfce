@@ -115,11 +115,11 @@ public:
 	bool			VerifyCorner( const Vector &vBottomCenter, float xOffset, float yOffset );
 	virtual float	GetNearbyObjectCheckRadius( void ) { return 30.0; }
 	bool			UpdatePlacement( void );
-	bool			UpdateAttachmentPlacement( CBaseObject *pObjectOverride = NULL );
+	bool			UpdateAttachmentPlacement( CBaseObject *pObjectOverride = nullptr );
 	bool			IsValidPlacement( void ) const;
 	
 	virtual bool	IsPlacementPosValid( void );
-	bool			FindSnapToBuildPos( CBaseObject *pObjectOverride = NULL );
+	bool			FindSnapToBuildPos( CBaseObject *pObjectOverride = nullptr );
 
 	void			ReattachChildren( void );
 	
@@ -300,7 +300,7 @@ public:
 
 	// IScorer interface
 	CBasePlayer *GetScorer( void ) override { return ( CBasePlayer *)GetBuilder(); }
-	CBasePlayer *GetAssistant( void ) override { return NULL; }
+	CBasePlayer *GetAssistant( void ) override { return nullptr; }
 
 	// Achievement tracking
 	// Achievement data storage
@@ -312,7 +312,7 @@ public:
 	virtual int			AddBuildPoint( int iAttachmentNum );
 	virtual void		AddValidObjectToBuildPoint( int iPoint, int iObjectType );
 	virtual CBaseObject *GetBuildPointObject( int iPoint );
-	bool				IsBuiltOnAttachment( void ) { return (m_hBuiltOnEntity.Get() != NULL); }
+	bool				IsBuiltOnAttachment( void ) { return (m_hBuiltOnEntity.Get() != nullptr); }
 	CBaseEntity			*GetBuiltOnObject( void ){ return m_hBuiltOnEntity.Get(); }
 	void				AttachObjectToObject( CBaseEntity *pEntity, int iPoint, Vector &vecOrigin );
 	virtual void		DetachObjectFromObject( void );

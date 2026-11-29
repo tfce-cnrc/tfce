@@ -70,7 +70,7 @@ void CRegenerateZone::Activate( void )
 
 	if ( m_iszAssociatedModel != NULL_STRING )
 	{
-		CBaseEntity *pEnt = gEntList.FindEntityByName( NULL, STRING(m_iszAssociatedModel) );
+		CBaseEntity *pEnt = gEntList.FindEntityByName( nullptr, STRING(m_iszAssociatedModel) );
 		if ( !pEnt )
 		{
 			Warning("%s(%s) unable to find associated model named '%s'.\n", GetClassname(), GetDebugName(), STRING(m_iszAssociatedModel) );

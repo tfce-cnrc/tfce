@@ -36,7 +36,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerBuildTeleportExit::OnStart( CTFBot *me, 
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotMvMEngineerBuildTeleportExit::Update( CTFBot *me, float interval )
 {
-	if ( m_teleporterBuildHint == NULL )
+	if ( m_teleporterBuildHint == nullptr )
 		return Done( "No hint entity" );
 
 	// various interruptions could mean we're away from our build location - move to it

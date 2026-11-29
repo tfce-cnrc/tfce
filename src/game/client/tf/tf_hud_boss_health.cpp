@@ -31,12 +31,12 @@ ConVar cl_boss_show_stun( "cl_boss_show_stun", "0", FCVAR_DEVELOPMENTONLY );
 
 
 //-----------------------------------------------------------------------------
-CHudBossHealthMeter::CHudBossHealthMeter( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudBossHealth" )
+CHudBossHealthMeter::CHudBossHealthMeter( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudBossHealth" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
-	m_pStunMeter = NULL;
+	m_pStunMeter = nullptr;
 
 	m_pHealthBarPanel = new vgui::EditablePanel( this, "HealthBarPanel" );
 

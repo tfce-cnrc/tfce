@@ -87,8 +87,8 @@ CTFMiniGame::CTFMiniGame()
 #ifdef GAME_DLL
 	m_bMinigameAllowedInRamdomPool = true;
 	m_bIsActive = false;
-	m_pszTeamSpawnPoint[ TF_TEAM_RED ] = NULL;
-	m_pszTeamSpawnPoint[ TF_TEAM_BLUE ] = NULL;
+	m_pszTeamSpawnPoint[ TF_TEAM_RED ] = nullptr;
+	m_pszTeamSpawnPoint[ TF_TEAM_BLUE ] = nullptr;
 	m_eMinigameType = MINIGAME_GENERIC;
 	m_iszYourTeamScoreSound = NULL_STRING;
 	m_iszEnemyTeamScoreSound = NULL_STRING;
@@ -259,7 +259,7 @@ void CTFMiniGame::ScorePointsForTeam( int nTeamNum, int nPoints )
 			EmitSound_t params;
 			float soundlen = 0;
 			params.m_flSoundTime = 0;
-			params.m_pSoundName = NULL;
+			params.m_pSoundName = nullptr;
 			params.m_pflSoundDuration = &soundlen;
 			params.m_pSoundName = pPlayer->GetTeamNumber() == nTeamNum ? m_iszYourTeamScoreSound.ToCStr() : m_iszEnemyTeamScoreSound.ToCStr();
 			params.m_nPitch = RemapValClamped( nTeamPoints, m_nMaxScoreForMiniGame * 0.75, m_nMaxScoreForMiniGame, 100, 120 );
@@ -305,7 +305,7 @@ void CTFMiniGame::InputChangeHudResFile( inputdata_t &inputdata )
 const char *CTFMiniGame::GetTeamSpawnPointName( int nTeamNum ) const
 {
 	if ( !IsValidTFTeam( nTeamNum ) )
-		return NULL;
+		return nullptr;
 
 	return m_pszTeamSpawnPoint[ nTeamNum ];
 }
@@ -411,7 +411,7 @@ END_NETWORK_TABLE()
 #ifdef GAME_DLL
 CTFHalloweenMinigame::CTFHalloweenMinigame()
 {
-	m_hBossSpawnPoint = NULL;
+	m_hBossSpawnPoint = nullptr;
 	ListenForGameEvent( "pumpkin_lord_killed" );
 }
 
@@ -592,7 +592,7 @@ void CTFHalloweenMinigame::InputEnableSpawnBoss( inputdata_t &inputdata )
 		const char *pszSpawnPoint = inputdata.value.String();
 		if ( pszSpawnPoint )
 		{
-			m_hBossSpawnPoint = gEntList.FindEntityByName( NULL, pszSpawnPoint );
+			m_hBossSpawnPoint = gEntList.FindEntityByName( nullptr, pszSpawnPoint );
 		}
 	}
 
@@ -604,7 +604,7 @@ void CTFHalloweenMinigame::InputEnableSpawnBoss( inputdata_t &inputdata )
 
 void CTFHalloweenMinigame::InputDisableSpawnBoss( inputdata_t &inputdata )
 {
-	m_hBossSpawnPoint = NULL;
+	m_hBossSpawnPoint = nullptr;
 }
 
 #endif
@@ -717,11 +717,11 @@ BEGIN_NETWORK_TABLE_NOBASE( CTFMinigameLogic, DT_TFMinigameLogic )
 #endif
 END_NETWORK_TABLE()
 
-CTFMinigameLogic* CTFMinigameLogic::m_sMinigameLogic = NULL;
+CTFMinigameLogic* CTFMinigameLogic::m_sMinigameLogic = nullptr;
 
 CTFMinigameLogic::CTFMinigameLogic()
 {
-	m_hActiveMinigame = NULL;
+	m_hActiveMinigame = nullptr;
 	m_sMinigameLogic = this;
 #ifdef GAME_DLL
 	m_iAdvantagedTeam = NO_TEAM_ADVANTAGE;
@@ -732,7 +732,7 @@ CTFMinigameLogic::~CTFMinigameLogic()
 {
 	if ( m_sMinigameLogic == this )
 	{
-		m_sMinigameLogic = NULL;
+		m_sMinigameLogic = nullptr;
 	}
 }
 
@@ -759,7 +759,7 @@ void CTFMinigameLogic::ReturnFromMinigame()
 		m_hActiveMinigame->ReturnAllPlayers();
 	}
 
-	m_hActiveMinigame = NULL;
+	m_hActiveMinigame = nullptr;
 }
 
 
@@ -971,7 +971,7 @@ void CTFHalloweenFortuneTeller::Spawn()
 {
 	Precache();
 
-	SetThink( NULL );
+	SetThink( nullptr );
 
 	SetModel( "models/bots/merasmus/merasmas_misfortune_teller.mdl" );
 
@@ -994,7 +994,7 @@ void CTFHalloweenFortuneTeller::UpdateOnRemove()
 	if ( m_pActiveFortune )
 	{
 		m_pActiveFortune->OnDeactivateEffect();
-		m_pActiveFortune = NULL;
+		m_pActiveFortune = nullptr;
 	}
 #endif // GAME_DLL
 
@@ -1012,7 +1012,7 @@ void CTFHalloweenFortuneTeller::InputEnableFortuneTelling( inputdata_t & )
 	if ( m_pActiveFortune )
 	{
 		m_pActiveFortune->OnDeactivateEffect();
-		m_pActiveFortune = NULL;
+		m_pActiveFortune = nullptr;
 	}
 
 	if ( !m_bWasUsingTimer )
@@ -1027,7 +1027,7 @@ void CTFHalloweenFortuneTeller::InputDisableFortuneTelling( inputdata_t & )
 	if ( m_pActiveFortune )
 	{
 		m_pActiveFortune->OnDeactivateEffect();
-		m_pActiveFortune = NULL;
+		m_pActiveFortune = nullptr;
 	}
 
 	// keep track of when we pause
@@ -1092,10 +1092,10 @@ void CTFHalloweenFortuneTeller::PauseTimer()
 	m_flPauseTime = gpGlobals->curtime;
 
 	// Cancel any fortunes in flight
-	SetContextThink( NULL, 0, "StartFortuneWarning" );
-	SetContextThink( NULL, 0, "StartFortuneTell" );
-	SetContextThink( NULL, 0, "TellFortune" );
-	SetContextThink( NULL, 0, "EndFortuneTell" );
+	SetContextThink( nullptr, 0, "StartFortuneWarning" );
+	SetContextThink( nullptr, 0, "StartFortuneTell" );
+	SetContextThink( nullptr, 0, "TellFortune" );
+	SetContextThink( nullptr, 0, "EndFortuneTell" );
 }
 
 
@@ -1142,14 +1142,14 @@ void CTFHalloweenFortuneTeller::EndFortuneTell()
 	TFGameRules()->StartDoomsdayTicketsTimer();
 
 	// Cancel any fortunes in flight
-	SetContextThink( NULL, 0, "TellFortune" );
+	SetContextThink( nullptr, 0, "TellFortune" );
 
 	m_OnFortuneEnd.FireOutput( this, this );
 
 	if ( m_pActiveFortune )
 	{
 		m_pActiveFortune->OnDeactivateEffect();
-		m_pActiveFortune = NULL;
+		m_pActiveFortune = nullptr;
 	}
 
 	if ( m_bUseTimer )
@@ -1169,7 +1169,7 @@ void CTFHalloweenFortuneTeller::TellFortune()
 	if ( m_pActiveFortune )
 	{
 		m_pActiveFortune->OnDeactivateEffect();
-		m_pActiveFortune = NULL;
+		m_pActiveFortune = nullptr;
 	}
 
 	m_pActiveFortune = g_GlobalFortuneTellerEffects[ RandomInt( 0, ARRAYSIZE( g_GlobalFortuneTellerEffects ) - 1 ) ];
@@ -1194,7 +1194,7 @@ void CTFHalloweenFortuneTeller::TellFortune()
 	// Effects
 	for( CTFPlayer * pPlayer : vecPlayers )
 	{
-		if ( pPlayer->m_Shared.IsCarryingObject() && pPlayer->m_Shared.GetCarriedObject() != NULL)
+		if ( pPlayer->m_Shared.IsCarryingObject() && pPlayer->m_Shared.GetCarriedObject() != nullptr)
 		{
 			pPlayer->m_Shared.GetCarriedObject()->DetonateObject();
 		}

@@ -91,7 +91,7 @@ void CMessage::Precache( void )
 //-----------------------------------------------------------------------------
 void CMessage::InputShowMessage( inputdata_t &inputdata )
 {
-	CBaseEntity *pPlayer = NULL;
+	CBaseEntity *pPlayer = nullptr;
 
 	if ( m_spawnflags & SF_MESSAGE_ALL )
 	{
@@ -105,7 +105,7 @@ void CMessage::InputShowMessage( inputdata_t &inputdata )
 		}
 		else
 		{
-			pPlayer = (gpGlobals->maxClients > 1) ? NULL : UTIL_GetLocalPlayer();
+			pPlayer = (gpGlobals->maxClients > 1) ? nullptr : UTIL_GetLocalPlayer();
 		}
 
 		if ( pPlayer && pPlayer->IsPlayer() )
@@ -140,8 +140,8 @@ void CMessage::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useT
 {
 	inputdata_t inputdata;
 
-	inputdata.pActivator	= NULL;
-	inputdata.pCaller		= NULL;
+	inputdata.pActivator	= nullptr;
+	inputdata.pCaller		= nullptr;
 
 	InputShowMessage( inputdata );
 }
@@ -191,7 +191,7 @@ void CCredits::Spawn( void )
 
 static void CreditsDone_f( void )
 {
-	CCredits *pCredits = (CCredits*)gEntList.FindEntityByClassname( NULL, "env_credits" );
+	CCredits *pCredits = (CCredits*)gEntList.FindEntityByClassname( nullptr, "env_credits" );
 
 	if ( pCredits )
 	{

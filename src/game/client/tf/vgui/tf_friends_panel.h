@@ -47,7 +47,7 @@ private:
 	CAvatarImagePanel* m_pAvatar;
 	vgui::Label* m_pStatusLabel;
 	CExButton* m_pInteractButton;
-	vgui::Menu* m_pContextMenu = NULL;
+	vgui::Menu* m_pContextMenu = nullptr;
 };
 
 class CSteamFriendsListPanel : public CExScrollingEditablePanel
@@ -84,7 +84,7 @@ private:
 	CPanelAnimationVarAliasType( int, m_nRowGap, "row_gap", "5", "proportional_int" );
 
 	CUtlMap< CSteamID, CSteamFriendPanel* > m_mapFriendsPanels;
-	KeyValues* m_pKVFriendPanel = NULL;
+	KeyValues* m_pKVFriendPanel = nullptr;
 	struct PotentialFriend_t
 	{
 		CSteamID m_steamID;

@@ -153,7 +153,7 @@ void PrecacheFileWeaponInfoDatabase( IFileSystem *pFilesystem, const unsigned ch
 	KeyValues *manifest = new KeyValues( "weaponscripts" );
 	if ( manifest->LoadFromFile( pFilesystem, "scripts/weapon_manifest.txt", "GAME" ) )
 	{
-		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != NULL ; sub = sub->GetNextKey() )
+		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != nullptr ; sub = sub->GetNextKey() )
 		{
 			if ( !Q_stricmp( sub->GetName(), "file" ) )
 			{
@@ -185,7 +185,7 @@ KeyValues* ReadEncryptedKVFile( IFileSystem *pFilesystem, const char *szFilename
 
 	const char *pSearchPath = "MOD";
 
-	if ( pICEKey == NULL )
+	if ( pICEKey == nullptr )
 	{
 		pSearchPath = "GAME";
 	}
@@ -206,7 +206,7 @@ KeyValues* ReadEncryptedKVFile( IFileSystem *pFilesystem, const char *szFilename
 			if (!f)
 			{
 				pKV->deleteThis();
-				return NULL;
+				return nullptr;
 			}
 			// load file into a null-terminated buffer
 			int fileSize = pFilesystem->Size(f);
@@ -227,13 +227,13 @@ KeyValues* ReadEncryptedKVFile( IFileSystem *pFilesystem, const char *szFilename
 			if ( !retOK )
 			{
 				pKV->deleteThis();
-				return NULL;
+				return nullptr;
 			}
 		}
 		else
 		{
 			pKV->deleteThis();
-			return NULL;
+			return nullptr;
 		}
 	}
 
@@ -337,18 +337,18 @@ FileWeaponInfo_t::FileWeaponInfo_t()
 	iAmmo2Type = 0;
 	m_bMeleeWeapon = false;
 	iSpriteCount = 0;
-	iconActive = 0;
-	iconInactive = 0;
-	iconAmmo = 0;
-	iconAmmo2 = 0;
-	iconCrosshair = 0;
-	iconAutoaim = 0;
-	iconZoomedCrosshair = 0;
-	iconZoomedAutoaim = 0;
+	iconActive = nullptr;
+	iconInactive = nullptr;
+	iconAmmo = nullptr;
+	iconAmmo2 = nullptr;
+	iconCrosshair = nullptr;
+	iconAutoaim = nullptr;
+	iconZoomedCrosshair = nullptr;
+	iconZoomedAutoaim = nullptr;
 	bShowUsageHint = false;
 	m_bAllowFlipping = true;
 	m_bBuiltRightHanded = true;
-	m_pSourceData = NULL;
+	m_pSourceData = nullptr;
 }
 
 void FileWeaponInfo_t::Reset()

@@ -107,7 +107,7 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 	m_WeaponData[TF_WEAPON_SECONDARY_MODE].m_flSmackDelay		= pKeyValuesData->GetFloat( "Secondary_SmackDelay", 0.2f );
 
 	m_bDoInstantEjectBrass = ( pKeyValuesData->GetInt( "DoInstantEjectBrass", 1 ) != 0 );
-	const char *pszBrassModel = pKeyValuesData->GetString( "BrassModel", NULL );
+	const char *pszBrassModel = pKeyValuesData->GetString( "BrassModel", nullptr );
 	if ( pszBrassModel )
 	{
 		Q_strncpy( m_szBrassModel, pszBrassModel, sizeof( m_szBrassModel ) );
@@ -187,7 +187,7 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 	m_bHasTeamSkins_Worldmodel	= ( pKeyValuesData->GetInt( "HasTeamSkins_Worldmodel", 0 ) != 0 );
 
 	// Model muzzleflash
-	const char *pszMuzzleFlashModel = pKeyValuesData->GetString( "MuzzleFlashModel", NULL );
+	const char *pszMuzzleFlashModel = pKeyValuesData->GetString( "MuzzleFlashModel", nullptr );
 
 	if ( pszMuzzleFlashModel )
 	{
@@ -196,7 +196,7 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 
 	m_flMuzzleFlashModelDuration = pKeyValuesData->GetFloat( "MuzzleFlashModelDuration", 0.2 );
 
-	const char *pszMuzzleFlashParticleEffect = pKeyValuesData->GetString( "MuzzleFlashParticleEffect", NULL );
+	const char *pszMuzzleFlashParticleEffect = pKeyValuesData->GetString( "MuzzleFlashParticleEffect", nullptr );
 
 	if ( pszMuzzleFlashParticleEffect )
 	{
@@ -204,7 +204,7 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 	}
 
 	// Tracer particle effect
-	const char *pszTracerEffect = pKeyValuesData->GetString( "TracerEffect", NULL );
+	const char *pszTracerEffect = pKeyValuesData->GetString( "TracerEffect", nullptr );
 
 	if ( pszTracerEffect )
 	{
@@ -213,25 +213,25 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 
 
 	// Explosion effects (used for grenades)
-	const char *pszSound = pKeyValuesData->GetString( "ExplosionSound", NULL );
+	const char *pszSound = pKeyValuesData->GetString( "ExplosionSound", nullptr );
 	if ( pszSound )
 	{
 		Q_strncpy( m_szExplosionSound, pszSound, sizeof( m_szExplosionSound ) );
 	}
 
-	const char *pszEffect = pKeyValuesData->GetString( "ExplosionEffect", NULL );
+	const char *pszEffect = pKeyValuesData->GetString( "ExplosionEffect", nullptr );
 	if ( pszEffect )
 	{
 		Q_strncpy( m_szExplosionEffect, pszEffect, sizeof( m_szExplosionEffect ) );
 	}
 
-	pszEffect = pKeyValuesData->GetString( "ExplosionPlayerEffect", NULL );
+	pszEffect = pKeyValuesData->GetString( "ExplosionPlayerEffect", nullptr );
 	if ( pszEffect )
 	{
 		Q_strncpy( m_szExplosionPlayerEffect, pszEffect, sizeof( m_szExplosionPlayerEffect ) );
 	}
 
-	pszEffect = pKeyValuesData->GetString( "ExplosionWaterEffect", NULL );
+	pszEffect = pKeyValuesData->GetString( "ExplosionWaterEffect", nullptr );
 	if ( pszEffect )
 	{
 		Q_strncpy( m_szExplosionWaterEffect, pszEffect, sizeof( m_szExplosionWaterEffect ) );

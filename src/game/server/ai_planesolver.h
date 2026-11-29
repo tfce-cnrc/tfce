@@ -54,7 +54,7 @@ public:
 	// Flush any cached results (e.g., hull changed, results not valid)
 	void Reset();
 	
-	void AddObstacle( const Vector &pos, float radius, CBaseEntity *pEntity = NULL, AI_MoveSuggType_t type = AIMST_AVOID_OBJECT );
+	void AddObstacle( const Vector &pos, float radius, CBaseEntity *pEntity = nullptr, AI_MoveSuggType_t type = AIMST_AVOID_OBJECT );
 	bool HaveObstacles()	{ return ( m_Obstacles.Count() != 0 ); }
 
 private:

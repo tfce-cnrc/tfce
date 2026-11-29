@@ -79,7 +79,7 @@ LINK_ENTITY_TO_CLASS( team_control_point, CTeamControlPoint );
 CTeamControlPoint::CTeamControlPoint()
 {
 	m_TeamData.SetSize( GetNumberOfTeams() );
-	m_pCaptureInProgressSound = NULL;
+	m_pCaptureInProgressSound = nullptr;
 
 	m_bLocked = false;
 	m_flUnlockTime = -1;
@@ -148,7 +148,7 @@ void CTeamControlPoint::Spawn( void )
 
 	m_flLastContestedAt = -1;
 
-	m_pCaptureInProgressSound = NULL;
+	m_pCaptureInProgressSound = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -308,7 +308,7 @@ void CTeamControlPoint::HandleScoring( int iTeam )
 		GetGlobalTeam( iTeam )->AddScore( 1 );
 		TeamplayRoundBasedRules()->HandleTeamScoreModify( iTeam, 1 );
 
-		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 		if ( pMaster && !pMaster->WouldNewCPOwnerWinGame( this, iTeam ) )
 		{
 #ifdef TF_DLL
@@ -407,7 +407,7 @@ int	CTeamControlPoint::GetPreviousPointForTeam( int iGameTeam, int iPrevPoint )
 	Assert( iPrevPoint >= 0 && iPrevPoint < MAX_PREVIOUS_POINTS );
 
 	int iRetVal = -1;
-	CBaseEntity *pEntity = gEntList.FindEntityByName( NULL, STRING(m_TeamData[iGameTeam].iszPreviousPoint[iPrevPoint]) );
+	CBaseEntity *pEntity = gEntList.FindEntityByName( nullptr, STRING(m_TeamData[iGameTeam].iszPreviousPoint[iPrevPoint]) );
 
 	if ( pEntity )
 	{
@@ -427,7 +427,7 @@ int	CTeamControlPoint::GetPreviousPointForTeam( int iGameTeam, int iPrevPoint )
 //-----------------------------------------------------------------------------
 void CTeamControlPoint::ForceOwner( int iTeam )
 {
-	InternalSetOwner( iTeam, false, 0, 0 );
+	InternalSetOwner( iTeam, false, 0, nullptr );
 	ObjectiveResource()->SetOwningTeam( GetPointIndex(), m_iTeam );
 	TeamplayRoundBasedRules()->RecalculateControlPointState();
 }
@@ -456,7 +456,7 @@ void CTeamControlPoint::CaptureStart( int iCapTeam, int iNumCappingPlayers, int 
 	int iNumCappers = iNumCappingPlayers;
 
 	float flLastOwnershipChangeTime = -1.f;
-	CBaseEntity *pEnt =	gEntList.FindEntityByClassname( NULL, GetControlPointMasterName() );
+	CBaseEntity *pEnt =	gEntList.FindEntityByClassname( nullptr, GetControlPointMasterName() );
 	while( pEnt )
 	{
 		CTeamControlPointMaster *pMaster = dynamic_cast<CTeamControlPointMaster *>( pEnt );
@@ -524,7 +524,7 @@ void CTeamControlPoint::CaptureInterrupted( bool bBlocked )
 		return;
 	}
 
-	const char *pSoundName = NULL;
+	const char *pSoundName = nullptr;
 
 	if ( bBlocked == true )
 	{
@@ -536,7 +536,7 @@ void CTeamControlPoint::CaptureInterrupted( bool bBlocked )
 		EmitSound( STRING( m_iszCaptureStartSound ) );
 	}
 
-	if ( m_pCaptureInProgressSound == NULL && pSoundName != NULL )
+	if ( m_pCaptureInProgressSound == nullptr && pSoundName != nullptr )
 	{
 		CPASFilter filter( GetAbsOrigin() );
 
@@ -559,7 +559,7 @@ void CTeamControlPoint::StopLoopingSounds( void )
 	if ( m_pCaptureInProgressSound )
 	{
 		controller.SoundDestroy( m_pCaptureInProgressSound );
-		m_pCaptureInProgressSound = NULL;
+		m_pCaptureInProgressSound = nullptr;
 	}
 }
 
@@ -682,7 +682,7 @@ void CTeamControlPoint::InternalSetOwner( int iCapTeam, bool bMakeSound, int iNu
 	}
 
 	// Have control point master check the win conditions now!
-	CBaseEntity *pEnt =	gEntList.FindEntityByClassname( NULL, GetControlPointMasterName() );
+	CBaseEntity *pEnt =	gEntList.FindEntityByClassname( nullptr, GetControlPointMasterName() );
 
 	while( pEnt )
 	{
@@ -1041,7 +1041,7 @@ void CTeamControlPoint::InternalSetLocked( bool bLocked )
 	{
 		m_flUnlockTime = -1;
 		m_OnUnlocked.FireOutput( this, this );
-		SetContextThink( NULL, 0, CONTROL_POINT_UNLOCK_THINK );
+		SetContextThink( nullptr, 0, CONTROL_POINT_UNLOCK_THINK );
 	}
 }
 

@@ -45,7 +45,7 @@ public: // Game input handling
 	void CalculateMove(float &forward_move, float &side_move, float delta) override{};
 	void OnPlayerChanged() override{}
 	void SetNavigationClass(const char *defaultNavigationName) override{};
-	const char *GetNavigationClass() override{ return 0; };
+	const char *GetNavigationClass() override{ return nullptr; };
 	void GameProcess() override{}
 	void MenuProcess() override{}
 

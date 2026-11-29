@@ -63,7 +63,7 @@ void CNewParticleEffect::Construct()
 	m_LastMin = Vector( 1.0e6, 1.0e6, 1.0e6 );
 	m_MinBounds = Vector( 1.0e6, 1.0e6, 1.0e6 );
 	m_MaxBounds = Vector( -1.0e6, -1.0e6, -1.0e6 );
-	m_pDebugName = NULL;
+	m_pDebugName = nullptr;
 
 	m_bViewModelEffect = m_pDef ? m_pDef->IsViewModelEffect() : false;
 
@@ -220,7 +220,7 @@ void CNewParticleEffect::SetControlPointEntity( int nWhichPoint, CBaseEntity *pE
 		m_hControlPointOwners[ nWhichPoint ] = pEntity;
 	}
 	else
-		CParticleCollection::SetControlPointObject( nWhichPoint, NULL );
+		CParticleCollection::SetControlPointObject( nWhichPoint, nullptr );
 }
 
 
@@ -314,7 +314,7 @@ CNewParticleEffect* CNewParticleEffect::ReplaceWith( const char *pParticleSystem
 {
 	StopEmission( false, true, true );
 	if ( !pParticleSystemName || !pParticleSystemName[0] )
-		return NULL;
+		return nullptr;
 
 	CSmartPtr< CNewParticleEffect > pNewEffect = CNewParticleEffect::Create( GetOwner(), pParticleSystemName, pParticleSystemName );
 	if ( !pNewEffect->IsValid() )

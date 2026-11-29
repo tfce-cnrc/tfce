@@ -64,7 +64,7 @@ struct item_model_cache_t
 		iItemDefinitionIndex = INVALID_ITEM_DEF_INDEX;
 		iWidth = 0;
 		iHeight = 0;
-		m_hModelPanelLock = NULL;
+		m_hModelPanelLock = nullptr;
 	}
 
 	itemid_t	iItemID;
@@ -213,7 +213,7 @@ public:
 	virtual void	SetItem( const CEconItemView *pItem );
 	void	SetEconItem( CEconItem* pItem );
 	bool	HasItem( void );
-	CEconItemView *GetItem( void ) { return ( m_ItemData.IsValid() ? &m_ItemData : NULL ); }
+	CEconItemView *GetItem( void ) { return ( m_ItemData.IsValid() ? &m_ItemData : nullptr ); }
 	bool	ModelIsHidden( void ) const { return m_bHideModel; }
 	void	SetModelIsHidden( bool bHideModel );
 	void OnTick() OVERRIDE;
@@ -225,7 +225,7 @@ public:
 
 	// Functionality to allow custom blobs of text to be displayed
 	void	SetNoItemText( const char *pszText );
-	void	SetNoItemText( const wchar_t *pwszTitleOverride, const wchar_t *pwszAttribs = NULL, int iNegAttribsBegin = 0 );
+	void	SetNoItemText( const wchar_t *pwszTitleOverride, const wchar_t *pwszAttribs = nullptr, int iNegAttribsBegin = 0 );
 
 	// Button functionality
 	void	SetActAsButton( bool bClickable, bool bMouseOver );
@@ -249,7 +249,7 @@ public:
 	void	SetForceShowEquipped( bool bForce ) { m_bForceShowEquipped = bForce; UpdateEquippedLabel(); }
 	void	SetGreyedOut( const char *pszGreyedOutReason );			// pass in NULL for "not greyed out"
 	void	SetShowGreyedOutTooltip( bool bShow ) { m_bShowGreyedOutTooltip = bShow; }
-	bool	IsGreyedOut( void ) const { return m_pszGreyedOutReason != NULL; }
+	bool	IsGreyedOut( void ) const { return m_pszGreyedOutReason != nullptr; }
 	const char *GetGreyedOutReason( void ) const { return m_pszGreyedOutReason; }
 	bool	ShouldShowTooltip( void ) { return (!IsGreyedOut() || m_bShowGreyedOutTooltip); }
 	void	SetShowQuantity( bool bShow ) { m_bShowQuantity = bShow; }
@@ -410,10 +410,10 @@ class CItemModelPanelToolTip : public vgui::BaseTooltip
 {
 	DECLARE_CLASS_SIMPLE( CItemModelPanelToolTip, vgui::BaseTooltip );
 public:
-	CItemModelPanelToolTip(vgui::Panel *parent, const char *text = NULL);
+	CItemModelPanelToolTip(vgui::Panel *parent, const char *text = nullptr);
 
 	void SetText(const char *text) override { return; }
-	const char *GetText() override { return NULL; }
+	const char *GetText() override { return nullptr; }
 
 	void PerformLayout() override;
 	void ShowTooltip( vgui::Panel *currentPanel ) override;
@@ -461,7 +461,7 @@ public:
 	struct CEquippableResult
 	{
 		CEquippableResult()
-			: m_pEconItemView( NULL )
+			: m_pEconItemView( nullptr )
 			, m_eDisplayType( kSlotDisplay_Invalid )
 		{
 			//

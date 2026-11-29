@@ -76,15 +76,15 @@ C_BaseCombatWeapon *CPDAPanel::GetOwningWeapon()
 {
 	C_BaseEntity *pScreenEnt = GetEntity();
 	if (!pScreenEnt)
-		return NULL;
+		return nullptr;
 
 	C_BaseEntity *pOwner = pScreenEnt->GetOwnerEntity();
 	if (!pOwner)
-		return NULL;
+		return nullptr;
 
 	C_BaseViewModel *pViewModel = dynamic_cast< C_BaseViewModel * >( pOwner );
 	if ( !pViewModel )
-		return NULL;
+		return nullptr;
 
 	return pViewModel->GetOwningWeapon();
 }

@@ -89,7 +89,7 @@ public:
 	// These are panels that are parented to the root EconUI.
 
 	// Gamestats access
-	void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = NULL ) override;
+	void		Gamestats_ItemTransaction( int eventID, CEconItemView *item, const char *pszReason = nullptr ) override;
 	void		SetExperimentValue( uint64 experimentValue ) override;
 
 	// Open separate economy panels (they're not parented to the root EconUI)

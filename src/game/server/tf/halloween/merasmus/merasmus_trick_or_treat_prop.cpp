@@ -129,7 +129,7 @@ void CTFMerasmusTrickOrTreatProp::Touch( CBaseEntity *pOther )
 
 CTFMerasmusTrickOrTreatProp* CTFMerasmusTrickOrTreatProp::Create( const Vector& vPosition, const QAngle& qAngles )
 {
-	CTFMerasmusTrickOrTreatProp *pTrickOrTreatProp = static_cast<CTFMerasmusTrickOrTreatProp*>( CBaseEntity::Create( "tf_merasmus_trick_or_treat_prop", vPosition, qAngles, NULL ) );
+	CTFMerasmusTrickOrTreatProp *pTrickOrTreatProp = static_cast<CTFMerasmusTrickOrTreatProp*>( CBaseEntity::Create( "tf_merasmus_trick_or_treat_prop", vPosition, qAngles, nullptr ) );
 
 	// must be on a team different from player(s) in order for some
 	// weapons to hit (ie: pipe bombs)
@@ -157,7 +157,7 @@ void CTFMerasmusTrickOrTreatProp::SpawnTrickOrTreatItem()
 			pAmmoPack->SetModelScale( 1.4f );
 
 			Vector vecRight, vecUp;
-			AngleVectors( EyeAngles(), NULL, &vecRight, &vecUp );
+			AngleVectors( EyeAngles(), nullptr, &vecRight, &vecUp );
 
 			// Calculate the initial impulse on the weapon.
 			Vector vecImpulse = RandomVector( 40.f, 80.f );

@@ -58,19 +58,19 @@ void OnRenderCancelDialogButtonPressed( bool bConfirm, void *pContext )
 
 CReplayRenderOverlay::CReplayRenderOverlay( Panel *pParent ) 
 :	BaseClass( pParent, "ReplayRenderOverlay" ),
-	m_pBottom( NULL ),
-	m_pCancelButton( NULL ),
-	m_pTitleLabel( NULL ),
-	m_pProgressLabel( NULL ),
-	m_pFilenameLabel( NULL ),
-	m_pRenderProgress( NULL ),
-	m_pRenderer( NULL ),
-	m_pPreviewCheckButton( NULL ),
+	m_pBottom( nullptr ),
+	m_pCancelButton( nullptr ),
+	m_pTitleLabel( nullptr ),
+	m_pProgressLabel( nullptr ),
+	m_pFilenameLabel( nullptr ),
+	m_pRenderProgress( nullptr ),
+	m_pRenderer( nullptr ),
+	m_pPreviewCheckButton( nullptr ),
 	m_unNumFrames( 0 ),
 	m_flStartTime( 0.0f ),
 	m_flPreviousTimeLeft( 0.0f )
 {
-	if ( pParent == NULL )
+	if ( pParent == nullptr )
 	{
 		vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx( enginevgui->GetPanel( PANEL_CLIENTDLL ), "resource/ClientScheme.res", "ClientScheme");
 		SetScheme(scheme);
@@ -330,7 +330,7 @@ void CReplayRenderOverlay::OnCommand( const char *pCommand )
 {
 	if ( !V_stricmp( pCommand, "confirmcancel" ) )
 	{
-		ShowConfirmDialog( "#Replay_CancelRenderTitle", "#Replay_ConfirmCancelRender", "#Replay_YesCancel", "#Replay_No", OnRenderCancelDialogButtonPressed, this, NULL, "replay\\replaydialog_warn.wav" );
+		ShowConfirmDialog( "#Replay_CancelRenderTitle", "#Replay_ConfirmCancelRender", "#Replay_YesCancel", "#Replay_No", OnRenderCancelDialogButtonPressed, this, nullptr, "replay\\replaydialog_warn.wav" );
 		return;
 	}
 
@@ -344,7 +344,7 @@ void CReplayRenderOverlay::OnCheckButtonChecked( Panel *pPanel )
 
 //-----------------------------------------------------------------------------
 
-static CReplayRenderOverlay *s_pRenderOverlay = NULL;
+static CReplayRenderOverlay *s_pRenderOverlay = nullptr;
 
 void ReplayUI_OpenReplayRenderOverlay()
 {
@@ -358,7 +358,7 @@ void ReplayUI_OpenReplayRenderOverlay()
 	}
 
 	// Create the panel - get the render resolution from the settings
-	s_pRenderOverlay = SETUP_PANEL( new CReplayRenderOverlay( NULL ) );	// Parenting to NULL allows us to turn off world rendering in engine/view.cpp (V_RenderView())
+	s_pRenderOverlay = SETUP_PANEL( new CReplayRenderOverlay( nullptr ) );	// Parenting to NULL allows us to turn off world rendering in engine/view.cpp (V_RenderView())
 
 	// Set the panel as the movie renderer, so it can receive begin/end render calls from the engine
 	g_pClientReplayContext->SetMovieRenderer( s_pRenderOverlay->m_pRenderer );
@@ -369,10 +369,10 @@ void ReplayUI_HideRenderOverlay()
 	if ( s_pRenderOverlay )
 	{
 		s_pRenderOverlay->MarkForDeletion();
-		s_pRenderOverlay = NULL;
+		s_pRenderOverlay = nullptr;
 	}
 
-	g_pClientReplayContext->SetMovieRenderer( NULL );
+	g_pClientReplayContext->SetMovieRenderer( nullptr );
 }
 
 //-----------------------------------------------------------------------------

@@ -51,7 +51,7 @@ extern CBaseEntity*	FindPickerEntity( CBasePlayer* pPlayer );
 
 extern bool IsInCommentaryMode( void );
 
-ConVar  *sv_cheats = NULL;
+ConVar  *sv_cheats = nullptr;
 
 #ifdef TF_DLL
 // The default value here should match the default of the convar
@@ -113,7 +113,7 @@ char * CheckChatText( CBasePlayer *pPlayer, char *text )
 
 	// invalid if NULL or empty
 	if ( !text || !text[0] )
-		return NULL;
+		return nullptr;
 
 	int length = Q_strlen( text );
 
@@ -152,7 +152,7 @@ char * CheckChatText( CBasePlayer *pPlayer, char *text )
 	// If the whole string was garbage characters
 	// Let's just not print anything.
 	if ( !*p )
-		return NULL;
+		return nullptr;
 
 	// cut off after 127 chars
 	if ( length > 127 )
@@ -212,7 +212,7 @@ void Host_Say( edict_t *pEdict, const CCommand &args, bool teamonly )
 
 	p = szTemp;
 
-	CBasePlayer *pPlayer = NULL;
+	CBasePlayer *pPlayer = nullptr;
 	if ( pEdict )
 	{
 		pPlayer = ((CBasePlayer *)CBaseEntity::Instance( pEdict ));
@@ -249,9 +249,9 @@ void Host_Say( edict_t *pEdict, const CCommand &args, bool teamonly )
 		bSenderDead = false;
 	}
 
-	const char *pszFormat = NULL;
-	const char *pszPrefix = NULL;
-	const char *pszLocation = NULL;
+	const char *pszFormat = nullptr;
+	const char *pszPrefix = nullptr;
+	const char *pszLocation = nullptr;
 	if ( g_pGameRules )
 	{
 		pszFormat = g_pGameRules->GetChatFormat( teamonly, pPlayer );
@@ -289,7 +289,7 @@ void Host_Say( edict_t *pEdict, const CCommand &args, bool teamonly )
 	// This may return the world in single player if the client types something between levels or during spawn
 	// so check it, or it will infinite loop
 
-	client = NULL;
+	client = nullptr;
 	for ( int i = 1; i <= gpGlobals->maxClients; i++ )
 	{
 		client = ToBaseMultiplayerPlayer( UTIL_PlayerByIndex( i ) );
@@ -469,7 +469,7 @@ CON_COMMAND_F( cast_hull, "Tests hull collision detection", FCVAR_CHEAT )
 CBaseEntity *GetNextCommandEntity( CBasePlayer *pPlayer, const char *name, CBaseEntity *ent )
 {
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
 	// If no name was given set bits based on the picked
 	if (FStrEq(name,"")) 
@@ -477,7 +477,7 @@ CBaseEntity *GetNextCommandEntity( CBasePlayer *pPlayer, const char *name, CBase
 		// If we've already found an entity, return NULL. 
 		// Makes it easier to write code using this func.
 		if ( ent )
-			return NULL;
+			return nullptr;
 
 		return FindPickerEntity( pPlayer );
 	}
@@ -488,13 +488,13 @@ CBaseEntity *GetNextCommandEntity( CBasePlayer *pPlayer, const char *name, CBase
 		// If we've already found an entity, return NULL. 
 		// Makes it easier to write code using this func.
 		if ( ent )
-			return NULL;
+			return nullptr;
 
 		return CBaseEntity::Instance( index );
 	}
 		
 	// Loop through all entities matching, starting from the specified previous
-	while ( (ent = gEntList.NextEnt(ent)) != NULL )
+	while ( (ent = gEntList.NextEnt(ent)) != nullptr )
 	{
 		if (  (ent->GetEntityName() != NULL_STRING	&& ent->NameMatches(name))	|| 
 			  (ent->m_iClassname != NULL_STRING && ent->ClassMatches(name)) )
@@ -503,7 +503,7 @@ CBaseEntity *GetNextCommandEntity( CBasePlayer *pPlayer, const char *name, CBase
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -515,8 +515,8 @@ void SetDebugBits( CBasePlayer* pPlayer, const char *name, int bit )
 	if ( !pPlayer )
 		return;
 
-	CBaseEntity *pEntity = NULL;
-	while ( (pEntity = GetNextCommandEntity( pPlayer, name, pEntity )) != NULL )
+	CBaseEntity *pEntity = nullptr;
+	while ( (pEntity = GetNextCommandEntity( pPlayer, name, pEntity )) != nullptr )
 	{
 		if (pEntity->m_debugOverlays & bit)
 		{
@@ -543,10 +543,10 @@ void SetDebugBits( CBasePlayer* pPlayer, const char *name, int bit )
 //-----------------------------------------------------------------------------
 void KillTargets( const char *pKillTargetName )
 {
-	CBaseEntity *pentKillTarget = NULL;
+	CBaseEntity *pentKillTarget = nullptr;
 
 	DevMsg( 2, "KillTarget: %s\n", pKillTargetName );
-	pentKillTarget = gEntList.FindEntityByName( NULL, pKillTargetName );
+	pentKillTarget = gEntList.FindEntityByName( nullptr, pKillTargetName );
 	while ( pentKillTarget )
 	{
 		UTIL_Remove( pentKillTarget );
@@ -594,7 +594,7 @@ void CPointClientCommand::InputCommand( inputdata_t& inputdata )
 	if ( !inputdata.value.String()[0] )
 		return;
 
-	edict_t *pClient = NULL;
+	edict_t *pClient = nullptr;
 	if ( gpGlobals->maxClients == 1 )
 	{
 		pClient = engine->PEntityOfEntIndex( 1 );
@@ -855,7 +855,7 @@ CON_COMMAND( say, "Display player message" )
 	// text via a script.  This can be exploited to flood everyone off.
 	else if ( UTIL_GetCommandClientIndex() == 0 )
 	{
-		Host_Say( NULL, args, 0 );
+		Host_Say( nullptr, args, 0 );
 	}
 }
 
@@ -1120,7 +1120,7 @@ static int FindPassableSpace( CBasePlayer *pPlayer, const Vector& direction, flo
 void EnableNoClip( CBasePlayer *pPlayer )
 {
 	// Disengage from hierarchy
-	pPlayer->SetParent( NULL );
+	pPlayer->SetParent( nullptr );
 	pPlayer->SetMoveType( MOVETYPE_NOCLIP );
 	ClientPrint( pPlayer, HUD_PRINTCONSOLE, "noclip ON\n");
 	pPlayer->AddEFlags( EFL_NOCLIP_ACTIVE );
@@ -1316,7 +1316,7 @@ CON_COMMAND_F( setpos_exact, "Move player to an exact specified origin (must hav
 	newpos.y = GetHexFloat( args[2] );
 	newpos.z = args.ArgC() == 4 ? GetHexFloat( args[3] ) : oldorigin.z;
 
-	pPlayer->Teleport( &newpos, NULL, NULL );
+	pPlayer->Teleport( &newpos, nullptr, nullptr );
 
 	if ( !TestEntityPosition( pPlayer ) )
 	{
@@ -1350,7 +1350,7 @@ CON_COMMAND_F( setang_exact, "Snap player eyes and orientation to specified pitc
 	newang.y = GetHexFloat( args[2] );
 	newang.z = args.ArgC() == 4 ? GetHexFloat( args[3] ) : oldang.z;
 
-	pPlayer->Teleport( NULL, &newang, NULL );
+	pPlayer->Teleport( nullptr, &newang, nullptr );
 	pPlayer->SnapEyeAngles( newang );
 
 #ifdef TF_DLL
@@ -1465,7 +1465,7 @@ static int DescribeGroundList( CBaseEntity *ent )
 		}
 	}
 
-	if ( ent->GetGroundEntity() != NULL )
+	if ( ent->GetGroundEntity() != nullptr )
 	{
 		Assert( IsInGroundList( ent, ent->GetGroundEntity() ) );
 	}
@@ -1490,9 +1490,9 @@ void CC_GroundList_f(const CCommand &args)
 	}
 	else
 	{
-		CBaseEntity *ent = NULL;
+		CBaseEntity *ent = nullptr;
 		int linkCount = 0;
-		while ( (ent = gEntList.NextEnt(ent)) != NULL )
+		while ( (ent = gEntList.NextEnt(ent)) != nullptr )
 		{
 			linkCount += DescribeGroundList( ent );
 		}
@@ -1561,7 +1561,7 @@ void ClientCommand( CBasePlayer *pPlayer, const CCommand &args )
 			{
 				// Destroy it
 				//
-				CBaseEntity *ent = gEntList.FindEntityByClassname( NULL, "te_tester" );
+				CBaseEntity *ent = gEntList.FindEntityByClassname( nullptr, "te_tester" );
 				while ( ent )
 				{
 					CBaseEntity *next = gEntList.FindEntityByClassname( ent, "te_tester" );

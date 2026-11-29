@@ -64,8 +64,8 @@ private:
 CReplayInputPanel::CReplayInputPanel( Panel *pParent, const char *pName, ReplayHandle_t hReplay )
 :	BaseClass( pParent, pName ),
 	m_hReplay( hReplay ),
-	m_pDlg( NULL ),
-	m_pTitleEntry( NULL )
+	m_pDlg( nullptr ),
+	m_pTitleEntry( nullptr )
 {
 	SetScheme( "ClientScheme" );
 	SetProportional( true );
@@ -223,7 +223,7 @@ void ShowReplayInputPanel( ReplayHandle_t hReplay )
 {
 	vgui::DHANDLE< CReplayInputPanel > hReplayInputPanel;
 
-	hReplayInputPanel = vgui::SETUP_PANEL( new CReplayInputPanel( NULL, "ReplayInputPanel", hReplay ) );
+	hReplayInputPanel = vgui::SETUP_PANEL( new CReplayInputPanel( nullptr, "ReplayInputPanel", hReplay ) );
 	hReplayInputPanel->SetVisible( true );
 	hReplayInputPanel->MakePopup();
 	hReplayInputPanel->MoveToFront();

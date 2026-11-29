@@ -37,7 +37,7 @@ extern const char *FormatSeconds( int seconds );
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTFArenaWinPanel::CTFArenaWinPanel( IViewPort *pViewPort ) : EditablePanel( NULL, "ArenaWinPanel" )
+CTFArenaWinPanel::CTFArenaWinPanel( IViewPort *pViewPort ) : EditablePanel( nullptr, "ArenaWinPanel" )
 {
 	SetAlpha( 0 );
 	SetScheme( "ClientScheme" );
@@ -331,7 +331,7 @@ void CTFArenaWinPanel::FireGameEvent( IGameEvent * event )
 		{
 			iPanelIndex = (iPanelIndex % 3) + 1;
 
-			EditablePanel *pParentPanel = NULL;
+			EditablePanel *pParentPanel = nullptr;
 
 			if ( i <= 3 )
 			{
@@ -582,11 +582,11 @@ void CTFArenaWinPanel::OnTick()
 
 		if ( m_iWinningPlayerTeam != TEAM_UNASSIGNED )
 		{
-			const wchar_t *pTopPlayersLabel = NULL;
+			const wchar_t *pTopPlayersLabel = nullptr;
 
 			vgui::ImagePanel *pImagePanelBG = dynamic_cast<vgui::ImagePanel *>( FindChildByName("WinPanelBG") );
 
-			if ( pImagePanelBG == NULL )
+			if ( pImagePanelBG == nullptr )
 				return;
 		
 			switch ( m_iWinningPlayerTeam )

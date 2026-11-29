@@ -279,7 +279,7 @@ typedef struct botdata_t
 	bool CommandHasATarget( void );
 	bool ShouldFinishCommandOnArrival( void );
 
-	CBaseEntity *GetCommandTarget( void ) { return m_Commands.Count() ? m_Commands[0].pTarget : NULL; }
+	CBaseEntity *GetCommandTarget( void ) { return m_Commands.Count() ? m_Commands[0].pTarget : nullptr; }
 	Vector GetCommandPosition( void ) { return m_Commands.Count() ? m_Commands[0].vecTarget : vec3_origin; }
 
 	struct CommandInfo
@@ -338,7 +338,7 @@ CBasePlayer *BotPutInServer( bool bTargetDummy, bool bFrozen, int iTeam, int iCl
 	if (!pEdict)
 	{
 		Msg( "Failed to create Bot.\n");
-		return NULL;
+		return nullptr;
 	}
 
 	// Allocate a CBasePlayer for the bot, and call spawn
@@ -368,7 +368,7 @@ CBasePlayer *BotPutInServer( bool bTargetDummy, bool bFrozen, int iTeam, int iCl
 	pBot->m_bChoseWeapon = false;
 	pBot->m_flJoinTeamTime = gpGlobals->curtime + 0.3;
 	pBot->m_vecFaceToTarget.Zero();
-	pBot->m_lastKnownArea = NULL;
+	pBot->m_lastKnownArea = nullptr;
 	pBot->m_flRecomputePathAt = 0;
 	pBot->ResetPath();
 	pBot->m_bIgnoreHumans = false;
@@ -542,7 +542,7 @@ CON_COMMAND_F( bot, "Add a bot.", FCVAR_NONE )
 					pBot->HandleCommand_JoinClass( pszClassname );
 
 					pBot->ForceRespawn();
-					pBot->Teleport( &tr.endpos, NULL, NULL );
+					pBot->Teleport( &tr.endpos, nullptr, nullptr );
 				}
 			}
 		}
@@ -645,7 +645,7 @@ void Bot_RunAll( void )
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
 
-		if ( isTempBot( pPlayer ) && pPlayer->MyNextBotPointer() == NULL )
+		if ( isTempBot( pPlayer ) && pPlayer->MyNextBotPointer() == nullptr )
 		{
 			Bot_Think( pPlayer );
 		}
@@ -791,7 +791,7 @@ void Bot_Think( CTFPlayer *pBot )
 	// Create some random values
 	if ( pBot->GetTeamNumber() == TEAM_UNASSIGNED && gpGlobals->curtime > botdata->m_flJoinTeamTime )
 	{
-		const char *pszTeam = NULL;
+		const char *pszTeam = nullptr;
 		switch ( botdata->m_WantedTeam )
 		{
 		case TF_TEAM_RED:
@@ -988,7 +988,7 @@ void botdata_t::Bot_AliveMovementThink( QAngle *vecAngles, Vector *vecMove )
 
 		// Convert the velocity into forward/sidemove
 		Vector vecForward, vecRight;
-		AngleVectors( *vecAngles, &vecForward, &vecRight, NULL );
+		AngleVectors( *vecAngles, &vecForward, &vecRight, nullptr );
 		(*vecMove)[0] = DotProduct( vecForward, vecDesiredVelocity );
 		(*vecMove)[1] = DotProduct( vecRight, vecDesiredVelocity );
 	}
@@ -1147,7 +1147,7 @@ void botdata_t::Bot_AliveWeaponThink( QAngle *vecAngles, Vector *vecMove )
 	{
 		// If bots are being forced to fire a weapon, see if I have it
 		// Manually look through weapons to ignore subtype			
-		CBaseCombatWeapon *pWeapon = NULL;
+		CBaseCombatWeapon *pWeapon = nullptr;
 
 		if ( g_pServerBenchmark->IsBenchmarkRunning() )
 		{
@@ -1375,7 +1375,7 @@ CON_COMMAND_F( bot_teleport, "Teleport the specified bot to the specified positi
 	QAngle vecAng( atof(args[5]), atof(args[6]), atof(args[7]) );
 	FOR_EACH_VEC( botVector, i )
 	{
-		botVector[i]->Teleport( &vecPos, &vecAng, NULL );
+		botVector[i]->Teleport( &vecPos, &vecAng, nullptr );
 	}
 	
 }
@@ -1950,7 +1950,7 @@ bool botdata_t::FindEnemyTarget( void )
 	Vector vecTargetCenter;
 	float flMinDist2 = bot_com_viewrange.GetFloat();
 	flMinDist2 *= flMinDist2;
-	CBaseEntity *pTargetCurrent = NULL;
+	CBaseEntity *pTargetCurrent = nullptr;
 	CBaseEntity *pTargetOld = m_hEnemy;
 	float flOldTargetDist2 = FLT_MAX;
 
@@ -1960,7 +1960,7 @@ bool botdata_t::FindEnemyTarget( void )
 	for ( int iPlayer = 0; iPlayer < nTeamCount; ++iPlayer )
 	{
 		CTFPlayer *pTargetPlayer = static_cast<CTFPlayer*>( pTeam->GetPlayer( iPlayer ) );
-		if ( pTargetPlayer == NULL )
+		if ( pTargetPlayer == nullptr )
 			continue;
 
 		// Make sure the player is alive.
@@ -1994,7 +1994,7 @@ bool botdata_t::FindEnemyTarget( void )
 	}
 
 	// If we already have a target, don't check objects.
-	if ( pTargetCurrent == NULL )
+	if ( pTargetCurrent == nullptr )
 	{
 		int nTeamObjectCount = pTeam->GetNumObjects();
 		for ( int iObject = 0; iObject < nTeamObjectCount; ++iObject )
@@ -2314,7 +2314,7 @@ void CTFBotController::InputBotAddCommandMoveToEntity( inputdata_t &inputdata )
 	const char *pszEntName = inputdata.value.String();
 	if ( pszEntName && pszEntName[0] )
 	{
-		CBaseEntity *pEnt = gEntList.FindEntityByName( NULL, pszEntName );
+		CBaseEntity *pEnt = gEntList.FindEntityByName( nullptr, pszEntName );
 		if ( pEnt )
 		{
 			BotData(m_hBot)->AddMoveToCommand( pEnt, vec3_origin );
@@ -2330,7 +2330,7 @@ void CTFBotController::InputBotAddCommandAttackEntity( inputdata_t &inputdata )
 	const char *pszEntName = inputdata.value.String();
 	if ( pszEntName && pszEntName[0] )
 	{
-		CBaseEntity *pEnt = gEntList.FindEntityByName( NULL, pszEntName );
+		CBaseEntity *pEnt = gEntList.FindEntityByName( nullptr, pszEntName );
 		if ( pEnt )
 		{
 			BotData(m_hBot)->AddAttackCommand( pEnt );

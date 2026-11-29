@@ -150,7 +150,7 @@ CEconNotification *CEconNotificationQueue::GetNotification( int iID )
 			return pNotification;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 CEconNotification *CEconNotificationQueue::GetNotificationByIndex( int idx )
@@ -158,7 +158,7 @@ CEconNotification *CEconNotificationQueue::GetNotificationByIndex( int idx )
 	if ( idx < 0 || idx >= m_vecNotifications.Count() )
 	{
 		Assert( !"Invalid index passed to GetNotificationByIndex" );
-		return NULL;
+		return nullptr;
 	}
 	return m_vecNotifications[idx];
 }
@@ -187,12 +187,12 @@ static void ColorizeText( CEconNotification *pNotification, CExLabel *pControl, 
 {
 	static wchar_t wszStrippedText[2048];
 
-	if ( pControl == NULL )
+	if ( pControl == nullptr )
 		return;
 
 	pControl->GetTextImage()->ClearColorChangeStream();
 
-	if ( wszText == NULL )
+	if ( wszText == nullptr )
 	{
 		pControl->SetText( L"" );
 		return;
@@ -289,8 +289,8 @@ protected:
 CGenericNotificationToast::CGenericNotificationToast( vgui::Panel *parent, int iNotificationID, bool bMainMenu )
 	: BaseClass( parent, "GenericNotificationToast" )
 	, m_iNotificationID( iNotificationID )
-	, m_pAvatar( NULL )
-	, m_pAvatarBG( NULL )
+	, m_pAvatar( nullptr )
+	, m_pAvatarBG( nullptr )
 	, m_bMainMenu( bMainMenu )
 {
 }
@@ -305,7 +305,7 @@ void CGenericNotificationToast::ApplySchemeSettings( vgui::IScheme *pScheme )
 
 	CEconNotification *pNotification = NotificationQueue_Get( m_iNotificationID );
 	bool bHighPriority = pNotification && pNotification->BHighPriority();
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 	if ( bHighPriority )
 	{
@@ -319,11 +319,11 @@ void CGenericNotificationToast::ApplySchemeSettings( vgui::IScheme *pScheme )
 
 	if ( m_bMainMenu )
 	{
-		LoadControlSettings( "Resource/UI/Econ/GenericNotificationToastMainMenu.res", NULL, NULL, pConditions );
+		LoadControlSettings( "Resource/UI/Econ/GenericNotificationToastMainMenu.res", nullptr, nullptr, pConditions );
 	}
 	else
 	{
-		LoadControlSettings( "Resource/UI/Econ/GenericNotificationToast.res", NULL, NULL, pConditions );
+		LoadControlSettings( "Resource/UI/Econ/GenericNotificationToast.res", nullptr, nullptr, pConditions );
 	}
 
 	if ( pConditions )
@@ -370,7 +370,7 @@ void CGenericNotificationToast::PerformLayout()
 	}
 	if ( m_pAvatarBG )
 	{
-		m_pAvatarBG->SetVisible( m_pAvatar != NULL && m_pAvatar->IsVisible() );
+		m_pAvatarBG->SetVisible( m_pAvatar != nullptr && m_pAvatar->IsVisible() );
 	}
 
 	const char *pTextLabelName = steamID != CSteamID() ? "AvatarTextLabel" : "TextLabel";
@@ -433,9 +433,9 @@ public:
 		, m_pChild( pNotificationToast )
 		, m_iNotificationID( iNotificationID )
 		, m_bAddControls( bAddControls )
-		, m_pTriggerButton( NULL )
-		, m_pAcceptButton( NULL )
-		, m_pDeclineButton( NULL )
+		, m_pTriggerButton( nullptr )
+		, m_pAcceptButton( nullptr )
+		, m_pDeclineButton( nullptr )
 		, m_iOverrideHeight( 0 )
 	{
 		m_pChild->SetParent( this );
@@ -482,7 +482,7 @@ public:
 				Assert( !"Unhandled enum type" );
 		}
 
-		KeyValues *pConditions = NULL;
+		KeyValues *pConditions = nullptr;
 
 		if ( bOneButton || bHighPriority )
 		{
@@ -501,11 +501,11 @@ public:
 
 		if ( m_bAddControls )
 		{
-			LoadControlSettings( "Resource/UI/Econ/NotificationToastControl.res", NULL, NULL, pConditions );
+			LoadControlSettings( "Resource/UI/Econ/NotificationToastControl.res", nullptr, nullptr, pConditions );
 		}
 		else
 		{
-			LoadControlSettings( "Resource/UI/Econ/NotificationToastContainer.res", NULL, NULL, pConditions );
+			LoadControlSettings( "Resource/UI/Econ/NotificationToastContainer.res", nullptr, nullptr, pConditions );
 		}
 
 		if ( pConditions )
@@ -515,7 +515,7 @@ public:
 
 		BaseClass::ApplySchemeSettings( scheme );
 
-		m_pTriggerButton = NULL;
+		m_pTriggerButton = nullptr;
 
 		GetSize( m_iOriginalWidth, m_iOriginalHeight );
 
@@ -524,10 +524,10 @@ public:
 		if ( pDeleteButton && bCanDelete )
 		{
 			pDeleteButton->AddActionSignalTarget( this );
-			pDeleteButton->SetVisible ( pNotification != NULL );
+			pDeleteButton->SetVisible ( pNotification != nullptr );
 		}
 
-		if ( pNotification == NULL )
+		if ( pNotification == nullptr )
 			return;
 
 		if ( bCanAcceptDecline )
@@ -597,7 +597,7 @@ public:
 		{
 			if ( pNotification )
 			{
-				const wchar_t *pszText = NULL;
+				const wchar_t *pszText = nullptr;
 				const char *pszTextKey = pNotification->GetUnlocalizedHelpText();
 				if ( pszTextKey )
 				{
@@ -642,7 +642,7 @@ public:
 	{
 		CEconNotification *pNotification = g_notificationQueue.GetNotification( m_iNotificationID );
 		
-		if ( pNotification != NULL )
+		if ( pNotification != nullptr )
 		{
 			if ( !Q_strncmp( command, "delete", ARRAYSIZE( "delete" ) ) )
 			{
@@ -713,7 +713,7 @@ class CNotificationQueuePanel : public CHudElement, public vgui::EditablePanel
 public:
 	CNotificationQueuePanel( const char *pElementName ) 
 		: CHudElement( pElementName )
-		, BaseClass( NULL, "NotificationQueuePanel" )
+		, BaseClass( nullptr, "NotificationQueuePanel" )
 		, m_mapNotificationPanels( DefLessFunc(int) )
 		, m_flInvalidateTime( 0.0f )
 		, m_bInvalidated( false )
@@ -868,7 +868,7 @@ public:
 				m_bInvalidated = true;
 				// create the panel and add it to the UI
 				// have it slide from the bottom
-				CNotificationToastControl *pControl = NULL;
+				CNotificationToastControl *pControl = nullptr;
 				int iPosX = 0, iPosY = 0;
 				vgui::EditablePanel *pPanel = pNotification->CreateUIElement( false );
 				if ( pPanel )
@@ -892,7 +892,7 @@ public:
 			int iID = m_mapNotificationPanels.Key( idx );
 
 			CEconNotification *pNotification = g_notificationQueue.GetNotification( iID );
-			if ( pNotification == NULL || pNotification->GetInGameLifeTime() < flCurrTime )
+			if ( pNotification == nullptr || pNotification->GetInGameLifeTime() < flCurrTime )
 			{
 				// fade here, cause we don't really want to re-layout
 				NotificationUIInfo_t &info = m_mapNotificationPanels[idx];
@@ -952,9 +952,9 @@ DECLARE_HUDELEMENT( CNotificationQueuePanel );
 
 CEconNotification::CEconNotification()
 	: m_pText("")
-	, m_pSoundFilename( NULL )
+	, m_pSoundFilename( nullptr )
 	, m_flExpireTime( engine->Time() + 10.0f )
-	, m_pKeyValues( NULL )
+	, m_pKeyValues( nullptr )
 	, m_bInUse( false )
 	, m_steamID()
 {
@@ -975,7 +975,7 @@ void CEconNotification::SetText( const char *pText )
 
 void CEconNotification::AddStringToken( const char* pToken, const wchar_t* pValue )
 {
-	if ( m_pKeyValues == NULL )
+	if ( m_pKeyValues == nullptr )
 	{
 		m_pKeyValues = new KeyValues( "CEconNotification" );
 	}
@@ -984,7 +984,7 @@ void CEconNotification::AddStringToken( const char* pToken, const wchar_t* pValu
 
 void CEconNotification::SetKeyValues( KeyValues *pKeyValues )
 {
-	if ( m_pKeyValues != NULL )
+	if ( m_pKeyValues != nullptr )
 	{
 		m_pKeyValues->deleteThis();
 	}
@@ -1080,7 +1080,7 @@ void CEconNotification::Expired()
 }
 vgui::EditablePanel *CEconNotification::CreateUIElement( bool bMainMenu ) const
 {
-	CGenericNotificationToast *pToast = new CGenericNotificationToast( NULL, m_iID, bMainMenu );
+	CGenericNotificationToast *pToast = new CGenericNotificationToast( nullptr, m_iID, bMainMenu );
 	return pToast;
 }
 
@@ -1198,7 +1198,7 @@ public:
 			if ( m_mapNotificationPanels.IsValidIndex( mapIdx ) == false )
 			{
 				bInvalidated = true;
-				CNotificationToastControl *pControl = NULL;
+				CNotificationToastControl *pControl = nullptr;
 				vgui::EditablePanel *pPanel = pNotification->CreateUIElement( true );
 				if ( pPanel )
 				{
@@ -1216,7 +1216,7 @@ public:
 			int idx = i;
 			i = m_mapNotificationPanels.NextInorder( i );
 			int iID = m_mapNotificationPanels.Key( idx );
-			if ( g_notificationQueue.GetNotification( iID ) == NULL )
+			if ( g_notificationQueue.GetNotification( iID ) == nullptr )
 			{
 				NotificationUIInfo_t &info = m_mapNotificationPanels[idx];
 				vgui::EditablePanel *pPanel = info.m_pPanel;

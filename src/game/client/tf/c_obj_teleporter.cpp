@@ -39,14 +39,14 @@ END_RECV_TABLE()
 //-----------------------------------------------------------------------------
 C_ObjectTeleporter::C_ObjectTeleporter()
 {
-	m_hChargedEffect = NULL;
-	m_hDirectionEffect = NULL;
-	m_hChargedLeftArmEffect = NULL;
-	m_hChargedRightArmEffect = NULL;
+	m_hChargedEffect = nullptr;
+	m_hDirectionEffect = nullptr;
+	m_hChargedLeftArmEffect = nullptr;
+	m_hChargedRightArmEffect = nullptr;
 
 	m_iDirectionArrowPoseParam = 0;
 
-	m_pSpinSound = NULL;
+	m_pSpinSound = nullptr;
 
 	m_bMatchBuilding = false;
 }
@@ -133,7 +133,7 @@ void C_ObjectTeleporter::StartActiveEffects()
 	if ( m_pSpinSound )
 	{
 		controller.SoundDestroy( m_pSpinSound );
-		m_pSpinSound = NULL;
+		m_pSpinSound = nullptr;
 	}
 	char szSound[128];
 	Q_snprintf( szSound, sizeof(szSound), "Building_Teleporter.SpinLevel%d", GetUpgradeLevel());
@@ -148,13 +148,13 @@ void C_ObjectTeleporter::StopBuildingEffects()
 	if ( m_hBuildingLeftArmEffect )
 	{
 		ParticleProp()->StopEmission( m_hBuildingLeftArmEffect );
-		m_hBuildingLeftArmEffect = NULL;
+		m_hBuildingLeftArmEffect = nullptr;
 	}
 
 	if ( m_hBuildingRightArmEffect )
 	{
 		ParticleProp()->StopEmission( m_hBuildingRightArmEffect );
-		m_hBuildingRightArmEffect = NULL;
+		m_hBuildingRightArmEffect = nullptr;
 	}
 }
 
@@ -163,7 +163,7 @@ void C_ObjectTeleporter::StopChargedEffects()
 	if ( m_hChargedEffect )
 	{
 		ParticleProp()->StopEmission( m_hChargedEffect );
-		m_hChargedEffect = NULL;
+		m_hChargedEffect = nullptr;
 	}
 }
 
@@ -172,26 +172,26 @@ void C_ObjectTeleporter::StopActiveEffects()
 	if ( m_hDirectionEffect )
 	{
 		ParticleProp()->StopEmission( m_hDirectionEffect );
-		m_hDirectionEffect = NULL;
+		m_hDirectionEffect = nullptr;
 	}
 
 	if ( m_hChargedLeftArmEffect )
 	{
 		ParticleProp()->StopEmission( m_hChargedLeftArmEffect );
-		m_hChargedLeftArmEffect = NULL;
+		m_hChargedLeftArmEffect = nullptr;
 	}
 
 	if ( m_hChargedRightArmEffect )
 	{
 		ParticleProp()->StopEmission( m_hChargedRightArmEffect );
-		m_hChargedRightArmEffect = NULL;
+		m_hChargedRightArmEffect = nullptr;
 	}
 
 	if ( m_pSpinSound && IsCarried() )
 	{
 		CSoundEnvelopeController& controller = CSoundEnvelopeController::GetController();
 		controller.SoundDestroy( m_pSpinSound );
-		m_pSpinSound = NULL;
+		m_pSpinSound = nullptr;
 	}
 }
 
@@ -370,7 +370,7 @@ void C_ObjectTeleporter::UpdateDamageEffects( BuildingDamageLevel_t damageLevel 
 	if ( m_hDamageEffects )
 	{
 		m_hDamageEffects->StopEmission( false, false );
-		m_hDamageEffects = NULL;
+		m_hDamageEffects = nullptr;
 	}
 
 	const char *pszEffect = "";

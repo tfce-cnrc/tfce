@@ -62,7 +62,7 @@ public:
 #if defined( CLIENT_DLL )
 	int			InternalDrawModel( int flags ) override;
 	bool		ShouldDraw() override;
-	bool		ShouldDrawWhenPlayerIsDead() override { return ( GetWeaponAssociatedWith() == NULL ); }
+	bool		ShouldDrawWhenPlayerIsDead() override { return ( GetWeaponAssociatedWith() == nullptr ); }
 	bool		ShouldDrawParticleSystems( void ) override;
 	virtual int			GetWorldModelIndex( void );
 	void		ValidateModelIndex( void ) override;

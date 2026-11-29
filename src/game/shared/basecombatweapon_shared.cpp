@@ -83,7 +83,7 @@ CBaseCombatWeapon::CBaseCombatWeapon()
 #endif
 
 #if !defined( CLIENT_DLL )
-	m_pConstraint = NULL;
+	m_pConstraint = nullptr;
 	m_bSoundsEnabled = true;
 	OnBaseCombatWeaponCreated( this );
 #endif
@@ -110,10 +110,10 @@ CBaseCombatWeapon::~CBaseCombatWeapon( void )
 {
 #if !defined( CLIENT_DLL )
 	//Remove our constraint, if we have one
-	if ( m_pConstraint != NULL )
+	if ( m_pConstraint != nullptr )
 	{
 		physenv->DestroyConstraint( m_pConstraint );
-		m_pConstraint = NULL;
+		m_pConstraint = nullptr;
 	}
 	OnBaseCombatWeaponDestroyed( this );
 #endif
@@ -590,7 +590,7 @@ void CBaseCombatWeapon::SetOwner( CBaseCombatCharacter *owner )
 #endif
 
 		// make sure we clear out our HideThink if we have one pending
-		SetContextThink( NULL, 0, HIDEWEAPON_THINK_CONTEXT );
+		SetContextThink( nullptr, 0, HIDEWEAPON_THINK_CONTEXT );
 	}
 
 	m_hOwner = owner;
@@ -701,12 +701,12 @@ void CBaseCombatWeapon::Drop( const Vector &vecVelocity )
 	m_iState = WEAPON_NOT_CARRIED;
 	RemoveEffects( EF_NODRAW );
 	FallInit();
-	SetGroundEntity( NULL );
+	SetGroundEntity( nullptr );
 	SetThink( &CBaseCombatWeapon::SetPickupTouch );
-	SetTouch(NULL);
+	SetTouch(nullptr);
 
 	IPhysicsObject *pObj = VPhysicsGetObject();
-	if ( pObj != NULL )
+	if ( pObj != nullptr )
 	{
 		AngularImpulse	angImp( 200, 200, 200 );
 		pObj->AddVelocity( &vecVelocity, &angImp );
@@ -719,8 +719,8 @@ void CBaseCombatWeapon::Drop( const Vector &vecVelocity )
 	CBaseEntity *pOwner = GetOwnerEntity();
 
 	SetNextThink( gpGlobals->curtime + 1.0f );
-	SetOwnerEntity( NULL );
-	SetOwner( NULL );
+	SetOwnerEntity( nullptr );
+	SetOwner( nullptr );
 
 	// If we're not allowing to spawn due to the gamerules,
 	// remove myself when I'm dropped by an NPC.
@@ -789,7 +789,7 @@ void CBaseCombatWeapon::MakeTracer( const Vector &vecTracerSrc, const trace_t &t
 {
 	CBaseEntity *pOwner = GetOwner();
 
-	if ( pOwner == NULL )
+	if ( pOwner == nullptr )
 	{
 		BaseClass::MakeTracer( vecTracerSrc, tr, iTracerType );
 		return;
@@ -919,7 +919,7 @@ bool CBaseCombatWeapon::ShouldDisplayReloadHUDHint()
 
 	CBaseCombatCharacter *pOwner = GetOwner();
 
-	if( pOwner != NULL && pOwner->IsPlayer() && UsesClipsForAmmo1() && m_iClip1 < (GetMaxClip1() / 2) )
+	if( pOwner != nullptr && pOwner->IsPlayer() && UsesClipsForAmmo1() && m_iClip1 < (GetMaxClip1() / 2) )
 	{
 		// I'm owned by a player, I use clips, I have less then half a clip loaded. Now, does the player have more ammo?
 		if ( pOwner )
@@ -992,19 +992,19 @@ void CBaseCombatWeapon::Equip( CBaseCombatCharacter *pOwner )
 	RemoveEffects( EF_ITEM_BLINK );
 
 #if !defined( CLIENT_DLL )
-	if ( m_pConstraint != NULL )
+	if ( m_pConstraint != nullptr )
 	{
 		RemoveSpawnFlags( SF_WEAPON_START_CONSTRAINED );
 		physenv->DestroyConstraint( m_pConstraint );
-		m_pConstraint = NULL;
+		m_pConstraint = nullptr;
 	}
 #endif
 
 
 	m_flNextPrimaryAttack		= gpGlobals->curtime;
 	m_flNextSecondaryAttack		= gpGlobals->curtime;
-	SetTouch( NULL );
-	SetThink( NULL );
+	SetTouch( nullptr );
+	SetThink( nullptr );
 #if !defined( CLIENT_DLL )
 	VPhysicsDestroyObject();
 #endif
@@ -1112,12 +1112,12 @@ void CBaseCombatWeapon::SendViewModelAnim( int nSequence )
 
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 	
-	if ( pOwner == NULL )
+	if ( pOwner == nullptr )
 		return;
 	
 	CBaseViewModel *vm = pOwner->GetViewModel( m_nViewModelIndex, false );
 	
-	if ( vm == NULL )
+	if ( vm == nullptr )
 		return;
 
 	SetViewModel();
@@ -1128,14 +1128,14 @@ void CBaseCombatWeapon::SendViewModelAnim( int nSequence )
 float CBaseCombatWeapon::GetViewModelSequenceDuration()
 {
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
-	if ( pOwner == NULL )
+	if ( pOwner == nullptr )
 	{
 		Assert( false );
 		return 0;
 	}
 	
 	CBaseViewModel *vm = pOwner->GetViewModel( m_nViewModelIndex );
-	if ( vm == NULL )
+	if ( vm == nullptr )
 	{
 		Assert( false );
 		return 0;
@@ -1153,14 +1153,14 @@ bool CBaseCombatWeapon::IsViewModelSequenceFinished( void ) const
 		return true;
 
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
-	if ( pOwner == NULL )
+	if ( pOwner == nullptr )
 	{
 		Assert( false );
 		return false;
 	}
 	
 	CBaseViewModel *vm = pOwner->GetViewModel( m_nViewModelIndex );
-	if ( vm == NULL )
+	if ( vm == nullptr )
 	{
 		Assert( false );
 		return false;
@@ -1175,11 +1175,11 @@ bool CBaseCombatWeapon::IsViewModelSequenceFinished( void ) const
 void CBaseCombatWeapon::SetViewModel()
 {
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
-	if ( pOwner == NULL )
+	if ( pOwner == nullptr )
 		return;
 
 	CBaseViewModel *vm = pOwner->GetViewModel( m_nViewModelIndex, false );
-	if ( vm == NULL )
+	if ( vm == nullptr )
 		return;
 
     if ( m_nCustomViewmodelModelIndex > 0 )
@@ -1314,7 +1314,7 @@ bool CBaseCombatWeapon::UsesSecondaryAmmo( void )
 //-----------------------------------------------------------------------------
 void CBaseCombatWeapon::SetWeaponVisible( bool visible )
 {
-	CBaseViewModel *vm = NULL;
+	CBaseViewModel *vm = nullptr;
 
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 	if ( pOwner )
@@ -1345,7 +1345,7 @@ void CBaseCombatWeapon::SetWeaponVisible( bool visible )
 //-----------------------------------------------------------------------------
 bool CBaseCombatWeapon::IsWeaponVisible( void )
 {
-	CBaseViewModel *vm = NULL;
+	CBaseViewModel *vm = nullptr;
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 	if ( pOwner )
 	{
@@ -1448,7 +1448,7 @@ selects and deploys each weapon as you pass it. (sjb)
 
 */
 
-	SetContextThink( NULL, 0, HIDEWEAPON_THINK_CONTEXT );
+	SetContextThink( nullptr, 0, HIDEWEAPON_THINK_CONTEXT );
 
 	return true;
 }
@@ -1481,7 +1481,7 @@ bool CBaseCombatWeapon::Holster( CBaseCombatWeapon *pSwitchingTo )
 	m_bFiringWholeClip = false;
 
 	// kill any think functions
-	SetThink(NULL);
+	SetThink(nullptr);
 
 	// Send holster animation
 	SendWeaponAnim( ACT_VM_HOLSTER );
@@ -1843,7 +1843,7 @@ void CBaseCombatWeapon::WeaponSound( WeaponSound_t sound_type, float soundtime /
 
 	CSoundParameters params;
 	
-	if ( !GetParametersForSound( shootsound, params, NULL ) )
+	if ( !GetParametersForSound( shootsound, params, nullptr ) )
 		return;
 
 	if ( params.play_to_owner_only )
@@ -1856,7 +1856,7 @@ void CBaseCombatWeapon::WeaponSound( WeaponSound_t sound_type, float soundtime /
 			{
 				filter.UsePredictionRules();
 			}
-			EmitSound( filter, GetOwner()->entindex(), shootsound, NULL, soundtime );
+			EmitSound( filter, GetOwner()->entindex(), shootsound, nullptr, soundtime );
 		}
 	}
 	else
@@ -1869,7 +1869,7 @@ void CBaseCombatWeapon::WeaponSound( WeaponSound_t sound_type, float soundtime /
 			{
 				filter.UsePredictionRules();
 			}
-			EmitSound( filter, GetOwner()->entindex(), shootsound, NULL, soundtime ); 
+			EmitSound( filter, GetOwner()->entindex(), shootsound, nullptr, soundtime ); 
 
 #if !defined( CLIENT_DLL )
 			if( sound_type == EMPTY )
@@ -1886,7 +1886,7 @@ void CBaseCombatWeapon::WeaponSound( WeaponSound_t sound_type, float soundtime /
 			{
 				filter.UsePredictionRules();
 			}
-			EmitSound( filter, entindex(), shootsound, NULL, soundtime ); 
+			EmitSound( filter, entindex(), shootsound, nullptr, soundtime ); 
 		}
 	}
 }
@@ -1905,7 +1905,7 @@ void CBaseCombatWeapon::StopWeaponSound( WeaponSound_t sound_type )
 		return;
 	
 	CSoundParameters params;
-	if ( !GetParametersForSound( shootsound, params, NULL ) )
+	if ( !GetParametersForSound( shootsound, params, nullptr ) )
 		return;
 
 	// Am I only to play to my owner?
@@ -2333,7 +2333,7 @@ bool CBaseCombatWeapon::SetIdealActivity( Activity ideal )
 	m_nIdealSequence = idealSequence;
 
 	//Find the next sequence in the potential chain of sequences leading to our ideal one
-	int nextSequence = FindTransitionSequence( GetSequence(), m_nIdealSequence, NULL );
+	int nextSequence = FindTransitionSequence( GetSequence(), m_nIdealSequence, nullptr );
 
 	// Don't use transitions when we're deploying
 	if ( ideal != ACT_VM_DRAW && IsWeaponVisible() && nextSequence != m_nIdealSequence )
@@ -2361,7 +2361,7 @@ bool CBaseCombatWeapon::SetIdealActivity( Activity ideal )
 //-----------------------------------------------------------------------------
 void CBaseCombatWeapon::GetControlPanelInfo( int nPanelIndex, const char *&pPanelName )
 {
-	pPanelName = NULL;
+	pPanelName = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2659,7 +2659,7 @@ void* SendProxy_SendActiveLocalWeaponDataTable( const SendProp *pProp, const voi
 		}
 	}
 	
-	return NULL;
+	return nullptr;
 }
 REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_SendActiveLocalWeaponDataTable );
 
@@ -2681,7 +2681,7 @@ void* SendProxy_SendLocalWeaponDataTable( const SendProp *pProp, const void *pSt
 		}
 	}
 	
-	return NULL;
+	return nullptr;
 }
 REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_SendLocalWeaponDataTable );
 
@@ -2703,7 +2703,7 @@ void* SendProxy_SendNonLocalWeaponDataTable( const SendProp *pProp, const void *
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_SendNonLocalWeaponDataTable );
 

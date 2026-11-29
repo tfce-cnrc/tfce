@@ -35,13 +35,13 @@ CReplayScreenshotTaker::CReplayScreenshotTaker( IViewRender *pViewRender, CViewS
 :	m_pViewRender( pViewRender ),
 	m_View( viewSetup )
 {
-	m_pUnpaddedPixels = NULL;
-	m_pPaddedPixels = NULL;
-	m_pVTFPixels = NULL;
+	m_pUnpaddedPixels = nullptr;
+	m_pPaddedPixels = nullptr;
+	m_pVTFPixels = nullptr;
 
-	m_pVTFTexture = NULL;
+	m_pVTFTexture = nullptr;
 
-	m_pBuffer = NULL;
+	m_pBuffer = nullptr;
 
 	if ( !m_pScreenshotTarget )
 		return;

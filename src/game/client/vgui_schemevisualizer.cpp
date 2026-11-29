@@ -86,7 +86,7 @@ void CColorVisualizerPanel::Paint()
 CSchemeVisualizer::CSchemeVisualizer( vgui::Panel *pParent, IScheme *pViewScheme, const char *pSchemeName )
 :	vgui::Frame( pParent, "SchemeVisualizer" ),
 	m_pViewScheme( pViewScheme ),
-	m_pList( NULL ),
+	m_pList( nullptr ),
 	m_nListDataType( LISTDATATYPE_INVALID )
 {
 	CFmtStr fmtTitle( "Scheme Visualizer - scheme: \"%s\"", pSchemeName );
@@ -98,9 +98,9 @@ CSchemeVisualizer::CSchemeVisualizer( vgui::Panel *pParent, IScheme *pViewScheme
 	SetMaximizeButtonVisible( false );
 
 	m_pListDataTypeCombo = new ComboBox( this, "DataTypeCombo", 3, false );
-	m_aComboDataTypeToItemIDMap[ LISTDATATYPE_BORDERS ] = m_pListDataTypeCombo->AddItem( "Borders", NULL );
-	m_aComboDataTypeToItemIDMap[ LISTDATATYPE_FONTS ] = m_pListDataTypeCombo->AddItem( "Fonts", NULL );
-	m_aComboDataTypeToItemIDMap[ LISTDATATYPE_COLORS ] = m_pListDataTypeCombo->AddItem( "Colors", NULL );
+	m_aComboDataTypeToItemIDMap[ LISTDATATYPE_BORDERS ] = m_pListDataTypeCombo->AddItem( "Borders", nullptr );
+	m_aComboDataTypeToItemIDMap[ LISTDATATYPE_FONTS ] = m_pListDataTypeCombo->AddItem( "Fonts", nullptr );
+	m_aComboDataTypeToItemIDMap[ LISTDATATYPE_COLORS ] = m_pListDataTypeCombo->AddItem( "Colors", nullptr );
 	m_pListDataTypeCombo->SilentActivateItemByRow( 0 );
 	m_pListDataTypeCombo->AddActionSignalTarget( this );
 
@@ -170,7 +170,7 @@ void CSchemeVisualizer::AddBordersToList()
 		CFmtStr fmtName( "BorderPanel_%s", pCurBorder->GetName() );
 		CBorderVisualizerPanel *pNewBorderPanel = new CBorderVisualizerPanel( m_pList, fmtName.Access(), pCurBorder );
 		pNewBorderPanel->SetSize( m_pList->GetWide(), YRES( 45 ) );
-		m_pList->AddItem( new Label( NULL, "Label", pCurBorder->GetName() ), pNewBorderPanel );
+		m_pList->AddItem( new Label( nullptr, "Label", pCurBorder->GetName() ), pNewBorderPanel );
 	}
 }
 
@@ -198,7 +198,7 @@ void CSchemeVisualizer::AddFontsToList()
 		pNewFontLabel->SetFont( hCurFont );
 		pNewFontLabel->SizeToContents();
 		pNewFontLabel->SetWide( m_pList->GetWide() );
-		m_pList->AddItem( new Label( NULL, "Label", pCurFontName ), pNewFontLabel );
+		m_pList->AddItem( new Label( nullptr, "Label", pCurFontName ), pNewFontLabel );
 	}
 }
 
@@ -220,13 +220,13 @@ void CSchemeVisualizer::AddColorsToList()
 
 		CColorVisualizerPanel *pNewColorPanel = new CColorVisualizerPanel( m_pList, fmtName.Access(), Color(r,g,b,a) );
 		pNewColorPanel->SetSize( m_pList->GetWide(), YRES( 25 ) );
-		m_pList->AddItem( new Label( NULL, "Label", pCurColorName ), pNewColorPanel );
+		m_pList->AddItem( new Label( nullptr, "Label", pCurColorName ), pNewColorPanel );
 	}
 }
 
 //----------------------------------------------------------------------------------------
 
-static CSchemeVisualizer *g_pSchemeVisualizer = NULL;
+static CSchemeVisualizer *g_pSchemeVisualizer = nullptr;
 
 //----------------------------------------------------------------------------------------
 
@@ -235,7 +235,7 @@ CON_COMMAND( showschemevisualizer, "Show borders, fonts and colors for a particu
 	if ( g_pSchemeVisualizer )
 	{
 		g_pSchemeVisualizer->MarkForDeletion();
-		g_pSchemeVisualizer = NULL;
+		g_pSchemeVisualizer = nullptr;
 	}
 
 	// Load a scheme - defaults to "ClientScheme"
@@ -248,7 +248,7 @@ CON_COMMAND( showschemevisualizer, "Show borders, fonts and colors for a particu
 
 	Msg( "Using scheme %s...\n", pSchemeName );
 
-	g_pSchemeVisualizer = vgui::SETUP_PANEL( new CSchemeVisualizer( NULL, pScheme, pSchemeName ) );
+	g_pSchemeVisualizer = vgui::SETUP_PANEL( new CSchemeVisualizer( nullptr, pScheme, pSchemeName ) );
 	g_pSchemeVisualizer->InvalidateLayout( false, true );
 
 	engine->ClientCmd_Unrestricted( "gameui_activate" );

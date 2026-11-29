@@ -69,7 +69,7 @@ public:
 	CUGCFileRequest( void );
 	~CUGCFileRequest( void );
 
-	UGCFileRequestStatus_t StartDownload( UGCHandle_t hFileHandle, const char *lpszTargetDirectory = NULL, const char *lpszTargetFilename = NULL );
+	UGCFileRequestStatus_t StartDownload( UGCHandle_t hFileHandle, const char *lpszTargetDirectory = nullptr, const char *lpszTargetFilename = nullptr );
 	UGCFileRequestStatus_t StartUpload( CUtlBuffer &buffer, const char *lpszFilename );
 	UGCFileRequestStatus_t Update( void );
 	UGCFileRequestStatus_t GetStatus( void ) const { return m_UGCStatus; }

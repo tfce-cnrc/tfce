@@ -17,7 +17,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTFMenuPage::CTFMenuPage( const char *pszName ) : BaseClass( NULL, pszName )
+CTFMenuPage::CTFMenuPage( const char *pszName ) : BaseClass( nullptr, pszName )
 {
 	// Parented to the GameUI panel, so the page sits above the main menu and the
 	// pause menu alike
@@ -40,7 +40,7 @@ CTFMenuPage::CTFMenuPage( const char *pszName ) : BaseClass( NULL, pszName )
 	SetScheme( scheme );
 	SetProportional( true );
 
-	m_pMenuApplyButton = NULL;
+	m_pMenuApplyButton = nullptr;
 	m_bLayoutLoaded = false;
 
 	ListenForGameEvent( "gameui_hidden" );

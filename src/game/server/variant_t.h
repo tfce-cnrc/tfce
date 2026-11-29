@@ -114,7 +114,7 @@ inline const CHandle<CBaseEntity> &variant_t::Entity(void) const
 		return eVal;
 
 	static CHandle<CBaseEntity> hNull;
-	hNull.Set(NULL);
+	hNull.Set(nullptr);
 	return(hNull);
 }
 

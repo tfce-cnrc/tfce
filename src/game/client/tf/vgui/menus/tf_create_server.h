@@ -128,7 +128,7 @@ public:
 	~CTFCreateServerPage();
 
 	// Opens at the named tab ("server" or "game"), or the last one shown
-	void			Open( const char *pszTab = NULL );
+	void			Open( const char *pszTab = nullptr );
 
 protected:
 	const char *GetResFile() const OVERRIDE { return "resource/ui/menus/CreateServerPage.res"; }
@@ -144,6 +144,6 @@ private:
 };
 
 // Opens the Host Game page, creating it on first use
-void TFCreateServer_Open( const char *pszTab = NULL );
+void TFCreateServer_Open( const char *pszTab = nullptr );
 
 #endif // TF_CREATE_SERVER_H

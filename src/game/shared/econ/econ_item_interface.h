@@ -496,7 +496,7 @@ protected:
 bool GetPaintKitWear( const IEconItemInterface *pItem, float &flWear );
 
 template <typename TAttributeContainerType>
-bool GetPaintKitDefIndex( const TAttributeContainerType *pAttrContainer, uint32 *punPaintKitDefIndex = NULL )
+bool GetPaintKitDefIndex( const TAttributeContainerType *pAttrContainer, uint32 *punPaintKitDefIndex = nullptr )
 {
 	static CSchemaAttributeDefHandle pAttrDef_PaintKitProtoDefIndex( "paintkit_proto_def_index" );
 	uint32 unPaintKitDefIndex;
@@ -549,18 +549,18 @@ public:
 			if ( !pszMaterialOverride )
 			{
 				if ( !this->GetItemDefinition() )
-					return NULL;
+					return nullptr;
 
 				pszMaterialOverride = this->GetItemDefinition()->GetMaterialOverride( iTeam );
-				if ( pszMaterialOverride == NULL )
-					return NULL;
+				if ( pszMaterialOverride == nullptr )
+					return nullptr;
 			}
 
 			m_materialOverrides[ iTeam ].Init( pszMaterialOverride, TEXTURE_GROUP_CLIENT_EFFECTS );
 			return m_materialOverrides[ iTeam ];
 		}
 #endif // CLIENT_DLL
-		return NULL;
+		return nullptr;
 	}
 
 protected:

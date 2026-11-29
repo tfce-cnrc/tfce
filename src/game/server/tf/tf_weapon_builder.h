@@ -31,7 +31,7 @@ public:
 	virtual void	SetObjectMode( int iMode ) { m_iObjectMode = iMode; }
 	void	Precache( void ) override;
 	bool	CanDeploy( void ) override;
-	bool	Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) override;
 	void	ItemPostFrame( void ) override;
 	void	PrimaryAttack( void ) override;
 	void	SecondaryAttack( void ) override;

@@ -41,8 +41,8 @@ DECLARE_BUILD_FACTORY( CReplayListPanel );
 
 CReplayListPanel::CReplayListPanel( Panel *pParent, const char *pName )
 :	BaseClass( pParent, pName ),
-	m_pPrevHoverPanel( NULL ),
-	m_pPreviewPanel( NULL )
+	m_pPrevHoverPanel( nullptr ),
+	m_pPreviewPanel( nullptr )
 {
 	ivgui()->AddTickSignal( GetVPanel(), 10 );
 
@@ -114,7 +114,7 @@ void CReplayListPanel::ClearPreviewPanel()
 	if ( m_pPreviewPanel )
 	{
 		m_pPreviewPanel->MarkForDeletion();
-		m_pPreviewPanel = NULL;
+		m_pPreviewPanel = nullptr;
 	}
 }
 
@@ -125,7 +125,7 @@ void CReplayListPanel::ApplyFilter( const wchar_t *pFilterText )
 
 	m_pReplaysCollection->RemoveAll();
 	m_pMoviesCollection->RemoveAll();
-	m_pPrevHoverPanel = NULL;
+	m_pPrevHoverPanel = nullptr;
 	ClearPreviewPanel();
 
 	RemoveAll();
@@ -314,7 +314,7 @@ void CReplayListPanel::AddReplaysToList()
 	// Add all collection panels to the list panel
 	FOR_EACH_VEC( m_vecCollections, i )
 	{
-		AddItem( NULL, m_vecCollections[ i ] );
+		AddItem( nullptr, m_vecCollections[ i ] );
 	}
 }
 
@@ -374,7 +374,7 @@ CReplayBrowserThumbnail *CReplayListPanel::FindThumbnailAtCursor( int x, int y )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 #if defined( WIN32 )
@@ -419,12 +419,12 @@ bool CReplayListPanel::PassesFilter( IQueryableReplayItem *pItem )
 	
 	bool bPasses = true;
 	wchar_t seps[] = L" ";
-	wchar_t *last = NULL;
+	wchar_t *last = nullptr;
 	wchar_t *token = Q_wcstok( wszFilter, seps, &last );
 	while ( token && bPasses )
 	{
-		bPasses &= wcsstr( wszSearchableText, token ) != NULL;
-		token = Q_wcstok( NULL, seps, &last );
+		bPasses &= wcsstr( wszSearchableText, token ) != nullptr;
+		token = Q_wcstok( nullptr, seps, &last );
 	}
 
 	return bPasses;
@@ -449,7 +449,7 @@ void CReplayListPanel::CleanupUIForReplayItem( ReplayItemHandle_t hReplayItem )
 	IReplayItemManager *pItemManager;
 	const IQueryableReplayItem *pReplayItem = FindReplayItem( hReplayItem, &pItemManager );		AssertValidReadPtr( pReplayItem );
 
-	CBaseThumbnailCollection *pCollection = NULL;
+	CBaseThumbnailCollection *pCollection = nullptr;
 
 	FOR_EACH_VEC( m_vecCollections, i )
 	{
@@ -469,7 +469,7 @@ void CReplayListPanel::CleanupUIForReplayItem( ReplayItemHandle_t hReplayItem )
 	}
 
 	// Clear the previous hover pointer to avoid a potential crash where we've got a stale ptr
-	m_pPrevHoverPanel = NULL;
+	m_pPrevHoverPanel = nullptr;
 
 	// Clear out the preview panel if it exists and is for the given replay necessary
 	if ( m_pPreviewPanel && m_pPreviewPanel->GetReplayHandle() == pReplayItem->GetItemReplayHandle() )

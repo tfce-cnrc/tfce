@@ -21,7 +21,7 @@ class CVideoCaption
 public:
 	CVideoCaption()
 	{
-		m_pszString = NULL;
+		m_pszString = nullptr;
 		m_flStartTime = 0;
 		m_flDisplayTime = 0;
 		m_flCaptionStart = -1;
@@ -32,7 +32,7 @@ public:
 		if ( m_pszString && m_pszString[0] )
 		{
 			delete [] m_pszString;
-			m_pszString = NULL;
+			m_pszString = nullptr;
 		}
 	}
 

@@ -54,8 +54,8 @@ public:
 	void Paint() override;
 
 	// Sets the current mdl
-	virtual void SetMDL( MDLHandle_t handle, void *pProxyData = NULL );
-	virtual void SetMDL( const char *pMDLName, void *pProxyData = NULL );
+	virtual void SetMDL( MDLHandle_t handle, void *pProxyData = nullptr );
+	virtual void SetMDL( const char *pMDLName, void *pProxyData = nullptr );
 
 	// Sets the camera to look at the model
 	void LookAtMDL( );
@@ -89,8 +89,8 @@ public:
 	virtual void SetModelAnglesAndPosition( const QAngle &angRot, const Vector &vecPos );
 
 	// Attached models.
-	void	SetMergeMDL( MDLHandle_t handle, void *pProxyData = NULL, int nSkin = -1 );
-	MDLHandle_t SetMergeMDL( const char *pMDLName, void *pProxyData = NULL, int nSkin = -1 );
+	void	SetMergeMDL( MDLHandle_t handle, void *pProxyData = nullptr, int nSkin = -1 );
+	MDLHandle_t SetMergeMDL( const char *pMDLName, void *pProxyData = nullptr, int nSkin = -1 );
 	int		GetMergeMDLIndex( void *pProxyData );
 	int		GetMergeMDLIndex( MDLHandle_t handle );
 	CMDL	*GetMergeMDL(MDLHandle_t handle );
@@ -137,7 +137,7 @@ private:
 	virtual void PostPaint3D( IMatRenderContext *pRenderContext ) { };
 	virtual void RenderingRootModel( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix ) { };
 	virtual void RenderingMergedModel( IMatRenderContext *pRenderContext, CStudioHdr *pStudioHdr, MDLHandle_t mdlHandle, matrix3x4_t *pWorldMatrix ) { };
-	virtual IMaterial* GetOverrideMaterial( MDLHandle_t mdlHandle ) { return NULL; }
+	virtual IMaterial* GetOverrideMaterial( MDLHandle_t mdlHandle ) { return nullptr; }
 
 	void OnMouseDoublePressed( vgui::MouseCode code ) override;
 

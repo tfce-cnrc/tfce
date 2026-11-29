@@ -214,7 +214,7 @@ class CTFRadiusDamageInfo
 {
 	DECLARE_CLASS_NOBASE( CTFRadiusDamageInfo );
 public:
-	CTFRadiusDamageInfo( CTakeDamageInfo *pInfo, const Vector &vecSrcIn, float flRadiusIn, CBaseEntity *pIgnore = NULL, float flRJRadiusIn = 0, float flForceScaleIn = 1.0f )
+	CTFRadiusDamageInfo( CTakeDamageInfo *pInfo, const Vector &vecSrcIn, float flRadiusIn, CBaseEntity *pIgnore = nullptr, float flRJRadiusIn = 0, float flForceScaleIn = 1.0f )
 	{
 		dmgInfo = pInfo;
 		vecSrc = vecSrcIn;
@@ -223,7 +223,7 @@ public:
 		flRJRadius = flRJRadiusIn;
 		flFalloff = 0;
 		m_flForceScale = flForceScaleIn;
-		m_pEntityTarget = NULL;
+		m_pEntityTarget = nullptr;
 
 		CalculateFalloff();
 	}
@@ -309,8 +309,8 @@ public:
 
 	int				GetFarthestOwnedControlPoint( int iTeam, bool bWithSpawnpoints );
 	bool	TeamMayCapturePoint( int iTeam, int iPointIndex ) override;
-	bool	PlayerMayCapturePoint( CBasePlayer *pPlayer, int iPointIndex, char *pszReason = NULL, int iMaxReasonLength = 0 ) override;
-	bool	PlayerMayBlockPoint( CBasePlayer *pPlayer, int iPointIndex, char *pszReason = NULL, int iMaxReasonLength = 0 ) override;
+	bool	PlayerMayCapturePoint( CBasePlayer *pPlayer, int iPointIndex, char *pszReason = nullptr, int iMaxReasonLength = 0 ) override;
+	bool	PlayerMayBlockPoint( CBasePlayer *pPlayer, int iPointIndex, char *pszReason = nullptr, int iMaxReasonLength = 0 ) override;
 
 	static int		CalcPlayerScore( RoundStats_t *pRoundStats, CTFPlayer *pPlayer );
 	static int		CalcPlayerSupportScore( RoundStats_t *pRoundStats, int iPlayerIdx );
@@ -378,7 +378,7 @@ public:
 	bool			CanChangeTeam( int iCurrentTeam ) const;
 
 	void	SetRoundOverlayDetails( void ) override;	
-	virtual void	ShowRoundInfoPanel( CTFPlayer *pPlayer = NULL ); // NULL pPlayer means show the panel to everyone
+	virtual void	ShowRoundInfoPanel( CTFPlayer *pPlayer = nullptr ); // NULL pPlayer means show the panel to everyone
 
 	bool	TimerMayExpire( void ) override;
 
@@ -485,7 +485,7 @@ public:
 
 	void			CreateSoldierStatue();
 
-	void	BroadcastSound( int iTeam, const char *sound, int iAdditionalSoundFlags = 0, CBasePlayer *pPlayer = NULL ) override;
+	void	BroadcastSound( int iTeam, const char *sound, int iAdditionalSoundFlags = 0, CBasePlayer *pPlayer = nullptr ) override;
 
 	void			RegisterScriptFunctions() override;
 
@@ -608,7 +608,7 @@ public:
 	bool IsDefaultGameMode( void );		// The absence of arena, mvm, tournament mode, etc
 
 	// Upgrades
-	int	GetCostForUpgrade( CMannVsMachineUpgrades *pUpgrade, int iItemSlot, int nClass, CTFPlayer *pPurchaser = NULL );
+	int	GetCostForUpgrade( CMannVsMachineUpgrades *pUpgrade, int iItemSlot, int nClass, CTFPlayer *pPurchaser = nullptr );
 	bool CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, attrib_definition_index_t iAttribIndex, CMannVsMachineUpgrades *pUpgrade );
 	int GetUpgradeTier( int iUpgrade );
 	bool IsUpgradeTierEnabled( CTFPlayer *pTFPlayer, int iItemSlot, int iUpgrade );
@@ -832,7 +832,7 @@ public:
 
 	bool ApplyOnDamageModifyRules( CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, bool bAllowDamage );
 	static bool IgnoresLongRangeDmgEffects( const CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity );
-	float ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, int bitsDamage, float flDamage, bool bIgnoreLongRangeDmgEffects, float *pflDmgVariance = NULL, bool *pbForceCritFalloff = NULL );
+	float ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info, CBaseEntity *pVictimBaseEntity, int bitsDamage, float flDamage, bool bIgnoreLongRangeDmgEffects, float *pflDmgVariance = nullptr, bool *pbForceCritFalloff = nullptr );
 
 	struct DamageModifyExtras_t
 	{
@@ -886,7 +886,7 @@ public:
 	// Currency awarding
 	int		CalculateCurrencyAmount_CustomPack( int nAmount );											// If we should drop a custom currency pack, and how much money to put in - 0 means don't drop
 	int		CalculateCurrencyAmount_ByType( CurrencyRewards_t nType );									// How much to give players for specific items and events, i.e. cash collection bonus, small packs
-	int		DistributeCurrencyAmount( int nAmount, CTFPlayer *pTFPlayer = NULL, bool bShared = true, bool bCountAsDropped = false, bool bIsBonus = false );	// Distributes nAmount to a specific player or team
+	int		DistributeCurrencyAmount( int nAmount, CTFPlayer *pTFPlayer = nullptr, bool bShared = true, bool bCountAsDropped = false, bool bIsBonus = false );	// Distributes nAmount to a specific player or team
 
 	bool StopWatchShouldBeTimedWin( void ) OVERRIDE;
 
@@ -895,12 +895,12 @@ public:
 	CTFHolidayEntity *GetHolidayLogic() const { return m_hHolidayLogic; }
 
 	void	HandleCTFCaptureBonus( int nTeam );
-	bool	TournamentModeCanEndWithTimelimit( void ) override{ return ( GetStopWatchTimer() == NULL ); }
+	bool	TournamentModeCanEndWithTimelimit( void ) override{ return ( GetStopWatchTimer() == nullptr ); }
 
 	CTeamRoundTimer *GetKothTeamTimer( int iTeam )
 	{
 		if ( IsInKothMode() == false )
-			return NULL;
+			return nullptr;
 
 		if ( iTeam == TF_TEAM_RED )
 		{
@@ -911,7 +911,7 @@ public:
 			return m_hBlueKothTimer.Get();
 		}
 
-		return NULL;
+		return nullptr;
 	}
 
 	void SetKothTeamTimer( int iTeam, CTeamRoundTimer *pTimer )
@@ -939,7 +939,7 @@ public:
 
 	void ProcessVerboseLogOutput( void ) override;
 
-	void PushAllPlayersAway( const Vector& vFromThisPoint, float flRange, float flForce, int nTeam, CUtlVector< CTFPlayer* > *pPushedPlayers = NULL );
+	void PushAllPlayersAway( const Vector& vFromThisPoint, float flRange, float flForce, int nTeam, CUtlVector< CTFPlayer* > *pPushedPlayers = nullptr );
 
 	bool ShouldDropSpellPickup();
 	void DropSpellPickup( const Vector& vPosition, int nTier = 0 ) const;
@@ -1146,7 +1146,7 @@ public:
 	CBaseCombatCharacter *GetActiveBoss( int iBoss = 0 )
 	{
 		if ( iBoss < 0 || iBoss >= m_activeBosses.Count() )
-			return NULL;
+			return nullptr;
 
 		return m_activeBosses[iBoss];
 	}
@@ -1382,7 +1382,7 @@ inline CTFGameRules* TFGameRules()
 
 inline float CTFGameRules::ItemTesting_GetBotAnimSpeed( void ) 
 { 
-	static const ConVar *pHostTimescale = NULL;
+	static const ConVar *pHostTimescale = nullptr;
 
 	if ( !pHostTimescale )
 	{
@@ -1601,8 +1601,8 @@ public:
 		m_nTimerInitialLength = 180; // seconds
 		m_nTimeToUnlockPoint = 30; // seconds
 
-		m_hRedTimer = NULL;
-		m_hBlueTimer = NULL;
+		m_hRedTimer = nullptr;
+		m_hBlueTimer = nullptr;
 	}
 	int UpdateTransmitState() override
 	{
@@ -1638,7 +1638,7 @@ public:
 	{ 
 		m_nTimerLength = 60; // seconds
 		m_iszControlPointName = NULL_STRING;
-		m_hControlPoint = NULL;
+		m_hControlPoint = nullptr;
 		m_bFire15SecRemain = m_bFire10SecRemain = m_bFire5SecRemain = true;
 	
 		SetContextThink( &CCPTimerLogic::Think, gpGlobals->curtime + 0.15, CP_TIMER_THINK );

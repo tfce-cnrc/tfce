@@ -60,7 +60,7 @@ LINK_ENTITY_TO_CLASS( team_manager, CTeam );
 CTeam *GetGlobalTeam( int iIndex )
 {
 	if ( iIndex < 0 || iIndex >= GetNumberOfTeams() )
-		return NULL;
+		return nullptr;
 
 	return g_Teams[ iIndex ];
 }
@@ -195,7 +195,7 @@ void CTeam::RemoveSpawnpoint( CTeamSpawnPoint *pSpawnpoint )
 CBaseEntity *CTeam::SpawnPlayer( CBasePlayer *pPlayer )
 {
 	if ( m_aSpawnPoints.Size() == 0 )
-		return NULL;
+		return nullptr;
 
 	// Randomize the start spot
 	int iSpawn = m_iLastSpawn + random->RandomInt( 1,3 );
@@ -226,7 +226,7 @@ CBaseEntity *CTeam::SpawnPlayer( CBasePlayer *pPlayer )
 		iSpawn++;
 	} while ( iSpawn != iStartingSpawn ); // loop if we're not back to the start
 
-	return NULL;
+	return nullptr;
 }
 
 //------------------------------------------------------------------------------------------------------------------

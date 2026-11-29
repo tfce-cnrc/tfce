@@ -60,7 +60,7 @@ public:
 
 	void Spawn() override
 	{
-		SetThink( NULL );
+		SetThink( nullptr );
 	}
 
 	void Precache() override
@@ -92,7 +92,7 @@ private:
 		if( m_flScale >= 1.f )
 		{
 			m_flScale = 1.f;
-			SetThink( NULL );
+			SetThink( nullptr );
 		}
 
 		SetModelScale( m_flScale );
@@ -109,7 +109,7 @@ private:
 		{
 			m_flScale = 0.f;
 			AddEffects( EF_NODRAW );
-			SetThink( NULL );
+			SetThink( nullptr );
 		}
 
 		SetModelScale( m_flScale );
@@ -137,8 +137,8 @@ END_DATADESC()
 #endif
 CWheelOfDoom::CWheelOfDoom( void ) :
 	m_EffectManager( this ),
-	m_pChosenEffect( NULL ),
-	m_pSpiral( NULL ),
+	m_pChosenEffect( nullptr ),
+	m_pSpiral( nullptr ),
 	m_flFinishBroadcastingEffectTime( 0.f )
 {
 	AddEffects( EF_NODRAW );
@@ -214,7 +214,7 @@ void CWheelOfDoom::Spawn( void )
 	SetThink( &CWheelOfDoom::IdleThink );
 	SetNextThink( gpGlobals->curtime + 0.1f );
 
-	if ( TFGameRules() != NULL )
+	if ( TFGameRules() != nullptr )
 	{
 		TFGameRules()->ClearHalloweenEffectStatus();
 	}
@@ -338,7 +338,7 @@ void CWheelOfDoom::SpinThink( void )
 
 			m_flStopSpinTime = 0.f;
 			m_flNextTickTime = 0.f;
-			m_pChosenEffect = NULL;
+			m_pChosenEffect = nullptr;
 		}
 	}
 	// Is it time for another tick of the wheel?
@@ -395,7 +395,7 @@ void CWheelOfDoom::StartSpin( void )
 {
 	RemoveEffects( EF_NODRAW );
 	m_vecOtherWODs.Purge();
-	CBaseEntity *pOther = gEntList.FindEntityByClassname( NULL, "wheel_of_doom" );
+	CBaseEntity *pOther = gEntList.FindEntityByClassname( nullptr, "wheel_of_doom" );
 
 	// Play the sound of the wheel starting to spin
 	if( TFGameRules() )
@@ -477,7 +477,7 @@ CWheelOfDoom::WOD_BaseEffect* CWheelOfDoom::GetRandomEffectWithFlags()
 	// No matching effects.  Return null
 	if( vecMatchingEffects.Count() == 0 )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// No Whammies?  Just return a random one
@@ -527,8 +527,8 @@ void CWheelOfDoom::DBG_ApplyEffectByName( const char* pszEffectName )
 CWheelOfDoom::WOD_BaseEffect::WOD_BaseEffect()
 {
 	m_flExpireTime = 0;
-	m_pszEffectAnnouncementSound = NULL;
-	m_pszName = NULL;
+	m_pszEffectAnnouncementSound = nullptr;
+	m_pszName = nullptr;
 	m_iListFlags = 0;
 }
 
@@ -865,7 +865,7 @@ void CWheelOfDoom::WOD_Pee::ActivateEffect( EffectData_t& data )
 	m_vecClouds.Purge();
 
 	// Collect all of the "spawn_cloud" entities
-	CBaseEntity *pOther = gEntList.FindEntityByName( NULL, "spawn_cloud" );
+	CBaseEntity *pOther = gEntList.FindEntityByName( nullptr, "spawn_cloud" );
 	while( pOther )
 	{
 		m_vecClouds.AddToTail( pOther );	
@@ -896,7 +896,7 @@ void CWheelOfDoom::WOD_Pee::UpdateEffect( EffectData_t& data )
 						RandomFloat( vBoxMin.z, vBoxMax.z ) );
 	
 	// Drop some pee
-	CTFProjectile_Jar *pGrenade = static_cast<CTFProjectile_Jar*>( CBaseEntity::CreateNoSpawn( "tf_projectile_jar", vRandomPos, QAngle(0,0,0), NULL ) );
+	CTFProjectile_Jar *pGrenade = static_cast<CTFProjectile_Jar*>( CBaseEntity::CreateNoSpawn( "tf_projectile_jar", vRandomPos, QAngle(0,0,0), nullptr ) );
 	DispatchSpawn( pGrenade );
 
 	// Random angular impulse
@@ -976,7 +976,7 @@ void CWheelOfDoom::WOD_Dance::InitEffect( float /*flDefaultExpireTime*/ )
 		// Cook up the name of the entity we want
 		const char* pszTargetName = CFmtStr( "dance_teleport_%s%d", pzsTeam, nInfoNumber );
 		// If we got it, then do the magic
-		CBaseEntity *pOther = gEntList.FindEntityByName( NULL, pszTargetName );
+		CBaseEntity *pOther = gEntList.FindEntityByName( nullptr, pszTargetName );
 		if( pOther )
 		{
 			Dancer_t* dancer = new Dancer_t();
@@ -1028,7 +1028,7 @@ void CWheelOfDoom::WOD_Dance::UpdateEffect( EffectData_t& /*data*/ )
 		CTFPlayer* pPlayer = dancer->m_hPlayer.Get();
 
 		// This players is no more (disconnected).  Forget about them.
-		if( pPlayer == NULL )
+		if( pPlayer == nullptr )
 		{
 			delete dancer;
 			m_vecDancers.Remove(i);

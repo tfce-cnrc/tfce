@@ -34,7 +34,7 @@ public:
 
 	virtual void Destroy( void )
 	{
-		m_who = NULL;
+		m_who = nullptr;
 		m_isVisible = false;
 	}
 
@@ -43,7 +43,7 @@ public:
 		if ( m_who.Get() )
 		{
 			m_lastKnownPostion = m_who->GetAbsOrigin();
-			m_lastKnownArea = m_who->MyCombatCharacterPointer() ? m_who->MyCombatCharacterPointer()->GetLastKnownArea() : NULL;
+			m_lastKnownArea = m_who->MyCombatCharacterPointer() ? m_who->MyCombatCharacterPointer()->GetLastKnownArea() : nullptr;
 			m_whenLastKnown = gpGlobals->curtime;
 		}
 	}
@@ -140,12 +140,12 @@ public:
 	// has our knowledge of this entity become obsolete?
 	virtual bool IsObsolete( void ) const
 	{
-		return GetEntity() == NULL || !m_who->IsAlive() || GetTimeSinceLastKnown() > 10.0f;
+		return GetEntity() == nullptr || !m_who->IsAlive() || GetTimeSinceLastKnown() > 10.0f;
 	}
 
 	virtual bool operator==( const CKnownEntity &other ) const
 	{
-		if ( GetEntity() == NULL || other.GetEntity() == NULL )
+		if ( GetEntity() == nullptr || other.GetEntity() == nullptr )
 			return false;
 
 		return ( GetEntity() == other.GetEntity() );
@@ -153,7 +153,7 @@ public:
 
 	virtual bool Is( CBaseEntity *who ) const
 	{
-		if ( GetEntity() == NULL || who == NULL )
+		if ( GetEntity() == nullptr || who == nullptr )
 			return false;
 
 		return ( GetEntity() == who );

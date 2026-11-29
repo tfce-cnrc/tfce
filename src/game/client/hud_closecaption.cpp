@@ -118,7 +118,7 @@ CCloseCaptionWorkUnit::CCloseCaptionWorkUnit() :
 	m_nHeight(0),
 	m_bBold(false),
 	m_bItalic(false),
-	m_pszStream(0),
+	m_pszStream(nullptr),
 	m_Color( Color( 255, 255, 255, 255 ) ),
 	m_hFont( 0 ),
 	m_flFadeStartTime(0)
@@ -128,7 +128,7 @@ CCloseCaptionWorkUnit::CCloseCaptionWorkUnit() :
 CCloseCaptionWorkUnit::~CCloseCaptionWorkUnit()
 {
 	delete[] m_pszStream;
-	m_pszStream = NULL;
+	m_pszStream = nullptr;
 }
 
 void CCloseCaptionWorkUnit::SetWidth( int w )
@@ -196,7 +196,7 @@ bool CCloseCaptionWorkUnit::GetItalic() const
 void CCloseCaptionWorkUnit::SetStream( const wchar_t *stream )
 {
 	delete[] m_pszStream;
-	m_pszStream = NULL;
+	m_pszStream = nullptr;
 
 	int len = wcslen( stream );
 	Assert( len < 4096 );
@@ -467,12 +467,12 @@ struct AsyncCaptionData_t
 
 	AsyncCaptionData_t() :
 		m_nBlockNum( -1 ),
-		m_pBlockData( 0 ),
+		m_pBlockData( nullptr ),
 		m_nFileIndex( -1 ),
 		m_nBlockSize( 0 ),
 		m_bLoadPending( false ),
 		m_bLoadCompleted( false ),
-		m_hAsyncControl( NULL )
+		m_hAsyncControl( nullptr )
 	{
 	}
 
@@ -492,7 +492,7 @@ struct AsyncCaptionData_t
 	void ReleaseData()
 	{
 		filesystem->AsyncRelease( m_hAsyncControl );
-		m_hAsyncControl = 0;
+		m_hAsyncControl = nullptr;
 		WipeData();
 		m_bLoadCompleted = false;
 		Assert( !m_bLoadPending );
@@ -501,7 +501,7 @@ struct AsyncCaptionData_t
 	void WipeData()
 	{
 		delete[] m_pBlockData;
-		m_pBlockData = NULL;
+		m_pBlockData = nullptr;
 	}
 
 	AsyncCaptionData_t		*GetData()
@@ -812,7 +812,7 @@ DECLARE_HUD_MESSAGE( CHudCloseCaption, CloseCaption );
 
 CHudCloseCaption::CHudCloseCaption( const char *pElementName )
 	: CHudElement( pElementName ), 
-	vgui::Panel( NULL, "HudCloseCaption" ),
+	vgui::Panel( nullptr, "HudCloseCaption" ),
 	m_CloseCaptionRepeats( 0, 0, CaptionTokenLessFunc ),
 	m_CurrentLanguage( UTL_INVAL_SYMBOL ),
 	m_bPaintDebugInfo( false )
@@ -1374,7 +1374,7 @@ bool CHudCloseCaption::GetFloatCommandValue( const wchar_t *stream, const wchar_
 		{
 			if ( !wcscmp( cmd, findcmd ) )
 			{
-				value = (float)wcstod( args, NULL );
+				value = (float)wcstod( args, nullptr );
 				return true;
 			}
 			continue;
@@ -1553,7 +1553,7 @@ void CHudCloseCaption::Process( const wchar_t *stream, float duration, const cha
 				out = phrase;
 
 				// Delay must be positive
-				delay = MAX( 0.0f, (float)wcstod( args, NULL ) );
+				delay = MAX( 0.0f, (float)wcstod( args, nullptr ) );
 
 				continue;
 			}
@@ -1718,7 +1718,7 @@ void CHudCloseCaption::ComputeStreamWork( int available_width, CCloseCaptionItem
 	int streamlen = wcslen( curpos );
 	CUtlVector< Color > colorStack;
 
-	const wchar_t *most_recent_space = NULL;
+	const wchar_t *most_recent_space = nullptr;
 	int	most_recent_space_w = -1;
 
 	for ( ; curpos && *curpos != L'\0'; ++curpos )
@@ -1835,7 +1835,7 @@ void CHudCloseCaption::ComputeStreamWork( int available_width, CCloseCaptionItem
 
 				delete[] extra;
 
-				most_recent_space = NULL;
+				most_recent_space = nullptr;
 				most_recent_space_w = -1;
 			}
 			else
@@ -1953,7 +1953,7 @@ bool CHudCloseCaption::GetNoRepeatValue( const wchar_t *caption, float &retval )
 		{
 			if ( !wcscmp( cmd, L"norepeat" ) )
 			{
-				retval = (float)wcstod( args, NULL );
+				retval = (float)wcstod( args, nullptr );
 				return true;
 			}
 			continue;
@@ -2037,7 +2037,7 @@ public:
 		for ( int i = 0; i < c; ++i )
 		{
 			caption_t *caption = m_Tokens[ i ];
-			if ( caption->stream != NULL )
+			if ( caption->stream != nullptr )
 				continue;
 
 			// Lookup the data
@@ -2063,7 +2063,7 @@ public:
 		for ( int i = 0; i < c; ++i )
 		{
 			caption_t *caption = m_Tokens[ i ];
-			if ( caption->stream != NULL )
+			if ( caption->stream != nullptr )
 				continue;
 
 			CaptionLookup_t& entry = directories[ caption->fileindex].m_CaptionDirectory[ caption->dirindex ];
@@ -2082,7 +2082,7 @@ public:
 		for ( int i = 0; i < c; ++i )
 		{
 			caption_t *caption = m_Tokens[ i ];
-			if ( caption->stream == NULL )
+			if ( caption->stream == nullptr )
 			{
 				return false;
 			}
@@ -2134,7 +2134,7 @@ public:
 		Q_snprintf( foo, sizeof( foo ), "%d", idx );
 		caption->token = strdup( foo );
 		caption->dirindex = idx;
-		caption->stream = NULL;
+		caption->stream = nullptr;
 		caption->fileindex = fileindex;
 
 		m_Tokens.AddToTail( caption );
@@ -2167,7 +2167,7 @@ public:
 		caption_t *caption = new caption_t;
 		caption->token = strdup( token );
 		caption->dirindex = idx;
-		caption->stream = NULL;
+		caption->stream = nullptr;
 		caption->fileindex = i;
 
 		m_Tokens.AddToTail( caption );
@@ -2236,10 +2236,10 @@ private:
 	struct caption_t
 	{
 		caption_t() :
-			token( 0 ),
+			token( nullptr ),
 			dirindex( -1 ),
 			fileindex( -1 ),
-			stream( 0 )
+			stream( nullptr )
 		{
 		}
 
@@ -2252,7 +2252,7 @@ private:
 		void		SetStream( const wchar_t *in )
 		{
 			delete[] stream;
-			stream = 0;
+			stream = nullptr;
 			if ( !in )
 				return;
 
@@ -2584,7 +2584,7 @@ void CHudCloseCaption::InitCaptionDictionary( const char *dbfile )
 	char searchPaths[4096];
 	filesystem->GetSearchPath( "GAME", true, searchPaths, sizeof( searchPaths ) );
 
-	for ( char *path = strtok( searchPaths, ";" ); path; path = strtok( NULL, ";" ) )
+	for ( char *path = strtok( searchPaths, ";" ); path; path = strtok( nullptr, ";" ) )
 	{
 		char fullpath[MAX_PATH];
 		Q_snprintf( fullpath, sizeof( fullpath ), "%s%s", path, dbfile );
@@ -2661,7 +2661,7 @@ static int EmitCaptionCompletion( const char *partial, char commands[ COMMAND_CO
 		return current;
 
 	const char *cmdname = "cc_emit";
-	char *substring = NULL;
+	char *substring = nullptr;
 	int substringLen = 0;
 	if ( Q_strstr( partial, cmdname ) && strlen(partial) > strlen(cmdname) + 1 )
 	{

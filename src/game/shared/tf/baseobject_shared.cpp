@@ -120,7 +120,7 @@ int CBaseObject::AddBuildPoint( int iAttachmentNum )
 {
 	// Make a new buildpoint
 	BuildPoint_t sNewPoint;
-	sNewPoint.m_hObject = NULL;
+	sNewPoint.m_hObject = nullptr;
 	sNewPoint.m_iAttachmentNum = iAttachmentNum;
 	sNewPoint.m_bPutInAttachmentSpace = false;
 	Q_memset( sNewPoint.m_bValidObjects, 0, sizeof( sNewPoint.m_bValidObjects ) );
@@ -168,7 +168,7 @@ bool CBaseObject::CanBuildObjectOnBuildPoint( int iPoint, int iObjectType )
 		return false;
 
 	// Buildpoint empty?
-	return ( m_BuildPoints[iPoint].m_hObject == NULL );
+	return ( m_BuildPoints[iPoint].m_hObject == nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -273,7 +273,7 @@ CBaseObject *CBaseObject::GetObjectOfTypeOnMe( int iObjectType )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -301,7 +301,7 @@ CBaseObject	*CBaseObject::GetParentObject( void )
 	if ( GetMoveParent() )
 		return dynamic_cast<CBaseObject*>(GetMoveParent());
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -312,7 +312,7 @@ CBaseEntity	*CBaseObject::GetParentEntity( void )
 	if ( GetMoveParent() )
 		return GetMoveParent();
 
-	return NULL;
+	return nullptr;
 }
 
 static ConVar sv_ignore_hitboxes( "sv_ignore_hitboxes", "0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "Disable hitboxes" );
@@ -695,7 +695,7 @@ bool CBaseObject::IsPlacementPosValid( void )
 	// Verify that the entire object can fit here
 	// Important! here we want to collide with players and other buildings, but not dropped weapons
 	trace_t tr;
-	UTIL_TraceEntity( this, m_vecBuildOrigin, m_vecBuildOrigin, MASK_SOLID, NULL, COLLISION_GROUP_PLAYER, &tr );
+	UTIL_TraceEntity( this, m_vecBuildOrigin, m_vecBuildOrigin, MASK_SOLID, nullptr, COLLISION_GROUP_PLAYER, &tr );
 
 	if ( tr.fraction < 1.0f )
 		return false;

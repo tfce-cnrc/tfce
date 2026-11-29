@@ -93,8 +93,8 @@ public:
 
 
 //---------------------------------------------------------------------------------------------
-static CTFBot *s_possibleBot = NULL;
-static CHandle< CBaseEntity > s_possibleHealth = NULL;
+static CTFBot *s_possibleBot = nullptr;
+static CHandle< CBaseEntity > s_possibleHealth = nullptr;
 static int s_possibleFrame = 0;
 
 
@@ -154,7 +154,7 @@ bool CTFBotGetHealth::IsPossible( CTFBot *me )
 		}
 	}
 
-	if ( health == NULL )
+	if ( health == nullptr )
 	{
 		if ( me->IsDebugging( NEXTBOT_BEHAVIOR ) )
 		{
@@ -191,7 +191,7 @@ ActionResult< CTFBot >	CTFBotGetHealth::OnStart( CTFBot *me, Action< CTFBot > *p
 	// if IsPossible() has already been called, use its cached data
 	if ( s_possibleFrame != gpGlobals->framecount || s_possibleBot != me )
 	{
-		if ( !IsPossible( me ) || s_possibleHealth == NULL )
+		if ( !IsPossible( me ) || s_possibleHealth == nullptr )
 		{
 			return Done( "Can't get health" );
 		}
@@ -222,7 +222,7 @@ ActionResult< CTFBot >	CTFBotGetHealth::OnStart( CTFBot *me, Action< CTFBot > *p
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotGetHealth::Update( CTFBot *me, float interval )
 {
-	if ( m_healthKit == NULL || ( m_healthKit->IsEffectActive( EF_NODRAW ) && !FClassnameIs( m_healthKit, "func_regenerate" ) ) )
+	if ( m_healthKit == nullptr || ( m_healthKit->IsEffectActive( EF_NODRAW ) && !FClassnameIs( m_healthKit, "func_regenerate" ) ) )
 	{
 		return Done( "Health kit I was going for has been taken" );
 	}

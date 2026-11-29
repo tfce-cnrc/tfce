@@ -57,7 +57,7 @@ void C_TFHaptics::HapticsThink(C_TFPlayer *player)
 	Assert(player!=C_TFPlayer::GetLocalPlayer());
 
 	{// being healed check
-		C_TFPlayer *pHealer = NULL;
+		C_TFPlayer *pHealer = nullptr;
 		float uberCharge = 0.0f;
 		player->GetHealer(&pHealer,&uberCharge);
 		if(pHealer)
@@ -70,7 +70,7 @@ void C_TFHaptics::HapticsThink(C_TFPlayer *player)
 			if(wasBeingHealedMedic && !healingDispenserCount)
 				isBeingHealed = false;
 		}
-		wasBeingHealedMedic = pHealer!=NULL;
+		wasBeingHealedMedic = pHealer!=nullptr;
 		if(isBeingHealed&&!wasBeingHealed&&haptics)
 			haptics->ProcessHapticEvent(2,"Game","being_healed_start");
 		else if(!isBeingHealed&&wasBeingHealed&&haptics)
@@ -90,7 +90,7 @@ void C_TFHaptics::HapticsThink(C_TFPlayer *player)
 			if(wasHealing&&haptics)
 				haptics->ProcessHapticEvent(2,"Game","healing_stop");
 		}
-		wasHealing = pHealTarget!=NULL;
+		wasHealing = pHealTarget!=nullptr;
 	}
 	//uber
 	if(player->m_Shared.InCond( TF_COND_INVULNERABLE ) && !player->m_Shared.InCond( TF_COND_INVULNERABLE_WEARINGOFF ) )

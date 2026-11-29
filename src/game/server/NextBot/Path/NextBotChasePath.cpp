@@ -76,7 +76,7 @@ Vector ChasePath::PredictSubjectPosition( INextBot *bot, CBaseEntity *subject ) 
 	}
 
 	// don't lead over cliffs
-	CNavArea *leadArea = NULL;
+	CNavArea *leadArea = nullptr;
 
 #ifdef NEED_GPGLOBALS_SERVERCOUNT_TO_DO_THIS
 	CBaseCombatCharacter *pBCC = subject->MyCombatCharacterPointer();

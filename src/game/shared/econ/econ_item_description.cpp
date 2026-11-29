@@ -44,7 +44,7 @@ const size_t k_VerboseStringBufferSize = 128;
 static char *BuildVerboseStrings( char buf[k_VerboseStringBufferSize], bool bIsVerbose, const char *format, ... )
 {
 	if ( !bIsVerbose )
-		return NULL;
+		return nullptr;
 
 	va_list argptr;
 	va_start( argptr, format );
@@ -95,7 +95,7 @@ const econ_item_description_line_t *IEconItemDescription::GetFirstLineWithMetaTy
 			return &pLine;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 #ifdef BUILD_ITEM_NAME_AND_DESC
@@ -155,7 +155,7 @@ void CEconItemDescription::YieldingFillOutAccountPersonaName( const CLocalizatio
 	AccountPersona.unAccountID = unAccountID;
  
 	{
-		const char *utf8_PersonaName = NULL;
+		const char *utf8_PersonaName = nullptr;
  
 		utf8_PersonaName = InventoryManager()->PersonaName_Get( unAccountID );
 
@@ -409,7 +409,7 @@ static void GenerateLocalizedFullItemName
 			nKillStreakValue = 2;	// specialized
 		}
 
-		const locchar_t *pKillStreakLocalizedString = NULL;
+		const locchar_t *pKillStreakLocalizedString = nullptr;
 		
 		// All tier-1 killstreaks have idle effect 1
 		if ( nKillStreakValue == 1 )
@@ -556,7 +556,7 @@ static void GenerateLocalizedFullItemName
 		}
 		else
 		{
-			CRecipeComponentMatchingIterator componentIterator( pEconItem, NULL );
+			CRecipeComponentMatchingIterator componentIterator( pEconItem, nullptr );
 			pEconItem->IterateAttributes( &componentIterator );
 
 			// It only makes sense to mention the output if there's only 1 output
@@ -592,7 +592,7 @@ static void GenerateLocalizedFullItemName
 			tmZone( TELEMETRY_LEVEL1, TMZF_NONE, "%s - Paintkit", __FUNCTION__ );
 			// find paintkit name
 			const CPaintKitDefinition* pPaintKitDef = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, unPaintKitDefIndex ) ) );
-			locchar_t *pPaintKitStr = pPaintKitDef ? pLocalizationProvider->FindSafe( pPaintKitDef->GetDescriptionToken() ) : NULL;
+			locchar_t *pPaintKitStr = pPaintKitDef ? pLocalizationProvider->FindSafe( pPaintKitDef->GetDescriptionToken() ) : nullptr;
 
 			Econ_ConcatPaintKitName( szItemName, pPaintKitStr, pLocalizationProvider, pEconItemDefinition );
 			if ( !bShortPaintKitName )
@@ -688,7 +688,7 @@ void CEconItemDescription::Generate_ItemLevelDesc_Default( const CLocalizationPr
 	// Items have no level, so this line is just the item type ("Shotgun", "Hat", ...)
 	if ( locTypename && *locTypename )
 	{
-		AddDescLine( locTypename, ATTRIB_COL_LEVEL, kDescLineFlag_Type, NULL, pEconItem->GetItemDefIndex() );
+		AddDescLine( locTypename, ATTRIB_COL_LEVEL, kDescLineFlag_Type, nullptr, pEconItem->GetItemDefIndex() );
 	}
 }
 // --------------------------------------------------------------------------
@@ -928,7 +928,7 @@ void CEconItemDescription::Generate_Bundle( const CLocalizationProvider *pLocali
 		if ( eDisplayStyle == kBundleDisplay_SingleEntry )
 		{
 			// pBundleItemDef will point at the pack bundle if pBundleItemDef is a pack item. In DotA, pack bundles *only* include pack items, whereas in TF, there are bundles which include some items where are individually for sale and others that are not. For example, the Scout Starter Bundle, etc.
-			LocalizedAddDescLine( pLocalizationProvider, pBundleItemDef->GetItemBaseName(), pBundleItemDef->IsPackItem() ? ATTRIB_COL_NEUTRAL : ATTRIB_COL_BUNDLE_ITEM, kDescLineFlag_Misc, NULL, pBundleItemDef->IsPackItem() ? INVALID_ITEM_DEF_INDEX : pBundleItemDef->GetDefinitionIndex(), !pBundleItemDef->IsPackItem() );
+			LocalizedAddDescLine( pLocalizationProvider, pBundleItemDef->GetItemBaseName(), pBundleItemDef->IsPackItem() ? ATTRIB_COL_NEUTRAL : ATTRIB_COL_BUNDLE_ITEM, kDescLineFlag_Misc, nullptr, pBundleItemDef->IsPackItem() ? INVALID_ITEM_DEF_INDEX : pBundleItemDef->GetDefinitionIndex(), !pBundleItemDef->IsPackItem() );
 		}
 		else
 		{
@@ -942,7 +942,7 @@ void CEconItemDescription::Generate_Bundle( const CLocalizationProvider *pLocali
 													pLocalizationProvider->Find( pOtherBundleItemBaseName ) ),
 						 ATTRIB_COL_BUNDLE_ITEM,
 						 kDescLineFlag_Misc,
-						 NULL,
+						 nullptr,
 						 pBundleItemDef->GetDefinitionIndex() );
 
 			// We consumed a second element as well.
@@ -1010,7 +1010,7 @@ void CEconItemDescription::Generate_MapStampBundleTooltip( const CLocalizationPr
 		if ( !pBundleItemDef )
 			continue;
 
-		const char *pszMapNameLocalizationToken = pBundleItemDef->GetDefinitionString( "map_name", NULL );
+		const char *pszMapNameLocalizationToken = pBundleItemDef->GetDefinitionString( "map_name", nullptr );
 		if ( pszMapNameLocalizationToken )
 		{
 			loc_sncat( tempDescription, pLocalizationProvider->FindSafe( pszMapNameLocalizationToken ), MAX_ITEM_DESCRIPTION_LENGTH );
@@ -1079,7 +1079,7 @@ void CEconItemDescription::Generate_SaxxyAwardDesc( const CLocalizationProvider 
 void CEconItemDescription::Generate_DynamicRecipe( const CLocalizationProvider *pLocalizationProvider, const IEconItemInterface *pEconItem )
 {
 	// Gather our attributes we care about
-	CRecipeComponentMatchingIterator componentIterator( pEconItem, NULL );
+	CRecipeComponentMatchingIterator componentIterator( pEconItem, nullptr );
 	pEconItem->IterateAttributes( &componentIterator );
 
 	// Nothing to say, bail!
@@ -1207,7 +1207,7 @@ const CEconItemDefinition *GetPaintItemDefinitionForPaintedItem( const IEconItem
 
 	attrib_value_t unPaintRGBAttrBits;
 	if ( !pAttribDef_Paint || !pEconItem->FindAttribute( pAttribDef_Paint, &unPaintRGBAttrBits ) )
-		return NULL;
+		return nullptr;
 
 	const CEconItemSchema::ToolsItemDefinitionMap_t &toolDefs = GetItemSchema()->GetToolsItemDefinitionMap();
 
@@ -1225,7 +1225,7 @@ const CEconItemDefinition *GetPaintItemDefinitionForPaintedItem( const IEconItem
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1238,7 +1238,7 @@ void CEconItemDescription::Generate_XifierToolTargetItem( const CLocalizationPro
 
 	// Make sure it's a tool of the appropriate type
 	const CEconTool_Xifier *pTool = pEconItem->GetItemDefinition()->GetTypedEconTool<CEconTool_Xifier>();
-	if ( pTool == NULL )
+	if ( pTool == nullptr )
 		return;
 
 	// Make sure there is a specific target item
@@ -1365,7 +1365,7 @@ void CEconItemDescription::Generate_EventDetail( const CLocalizationProvider *pL
 		return;
 
 	// Check to see if we should append any extra description information
-	const char *pszEventLocalizationKey = pItemDef->GetDefinitionString( "event_desc_footer", NULL );
+	const char *pszEventLocalizationKey = pItemDef->GetDefinitionString( "event_desc_footer", nullptr );
 	if ( pszEventLocalizationKey )
 	{
 		AddEmptyDescLine();
@@ -1453,7 +1453,7 @@ void CEconItemDescription::Generate_ItemSetDesc( const CLocalizationProvider *pL
 
 			// Only used on non-GC in case we have an item misrepresenting itself intentionally for set
 			// grouping purposes. NULL elsewhere.
-			const GameItemDefinition_t *pFoundSetItemDef = NULL;
+			const GameItemDefinition_t *pFoundSetItemDef = nullptr;
 
 			const bool bItemPresent =
 									IsItemEquipped( pEconItem->GetAccountID(), pOtherSetItem, &pFoundSetItemDef );	// non-GC display will find out whether the player in question has this item actively equipped
@@ -1473,7 +1473,7 @@ void CEconItemDescription::Generate_ItemSetDesc( const CLocalizationProvider *pL
 
 		FOR_EACH_VEC( vecPotentialDescLines, i )
 		{
-			AddDescLine( vecPotentialDescLines[i].sText.Get(), vecPotentialDescLines[i].eColor, vecPotentialDescLines[i].unMetaType, NULL, vecPotentialDescLines[i].unDefIndex );
+			AddDescLine( vecPotentialDescLines[i].sText.Get(), vecPotentialDescLines[i].eColor, vecPotentialDescLines[i].unMetaType, nullptr, vecPotentialDescLines[i].unDefIndex );
 		}
 	}
 
@@ -1706,7 +1706,7 @@ void CEconAttributeDescription::InternalConstruct
 	// Early out abort if we don't have a localization string for this attribute.
 	locchar_t *loc_String = pAttribDef->GetDescriptionString() && pLocalizationProvider
 						  ? pLocalizationProvider->Find( pAttribDef->GetDescriptionString() )
-						  : NULL;
+						  : nullptr;
 
 	if ( !loc_String )
 		return;
@@ -1716,7 +1716,7 @@ void CEconAttributeDescription::InternalConstruct
 
 	locchar_t *loc_ShortString = pLocalizationProvider 
 							   ? pLocalizationProvider->Find( szAttrShortDescToken ) 
-							   : NULL;
+							   : nullptr;
 
 	// How do we format an attribute value of this type?
 	switch ( pAttribDef->GetDescriptionFormat() )
@@ -1987,8 +1987,8 @@ public:
 	uint32			GetItemLevel() const override { return 0; }
 	bool			GetInUse() const override { return false; }
 
-	const char	   *GetCustomName() const override { return NULL; }
-	const char	   *GetCustomDesc() const override { return NULL; }
+	const char	   *GetCustomName() const override { return nullptr; }
+	const char	   *GetCustomDesc() const override { return nullptr; }
 
 	// IEconItemInterface attribute iteration interface. This is not meant to be used for
 	// attribute lookup! This is meant for anything that requires iterating over the full
@@ -2038,8 +2038,8 @@ public:
 	uint32			GetItemLevel() const override { return 0; }
 	bool			GetInUse() const override { return false; }
 
-	const char	   *GetCustomName() const override { return NULL; }
-	const char	   *GetCustomDesc() const override { return NULL; }
+	const char	   *GetCustomName() const override { return nullptr; }
+	const char	   *GetCustomDesc() const override { return nullptr; }
 
 	IMaterial	   *GetMaterialOverride( int iTeam ) OVERRIDE { return m_pItem->GetMaterialOverride( iTeam ); }
 

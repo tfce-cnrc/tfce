@@ -18,7 +18,7 @@ using namespace vgui;
 
 vgui::Panel *Create_CvarToggleCheckButton()
 {
-	return new CvarToggleCheckButton< UIConVarRef >( NULL, NULL );
+	return new CvarToggleCheckButton< UIConVarRef >( nullptr, nullptr );
 }
 
 DECLARE_BUILD_FACTORY_CUSTOM_ALIAS( CvarToggleCheckButton<UIConVarRef>, CvarToggleCheckButton, Create_CvarToggleCheckButton );

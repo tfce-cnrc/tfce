@@ -425,7 +425,7 @@ CPhysicsProp* CreatePhysicsProp( const char *pModelName, const Vector &vTraceSta
 
 bool UTIL_CreateScaledPhysObject( CBaseAnimating *pInstance, float flScale );
 
-float GetBreakableDamage( const CTakeDamageInfo &inputInfo, IBreakableWithPropData *pProp = NULL );
+float GetBreakableDamage( const CTakeDamageInfo &inputInfo, IBreakableWithPropData *pProp = nullptr );
 int PropBreakablePrecacheAll( string_t modelName );
 
 extern ConVar func_breakdmg_bullet;

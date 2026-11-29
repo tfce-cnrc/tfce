@@ -1088,7 +1088,7 @@ struct convertconvexparams_t
 		buildOuterConvexHull = false;
 		buildDragAxisAreas = false;
 		buildOptimizedTraceTables = false;
-		pForcedOuterHull = NULL;
+		pForcedOuterHull = nullptr;
 	}
 };
 

@@ -17,7 +17,7 @@
 //-----------------------------------------------------------------------------
 CTFAutoRP *AutoRP( void )
 {
-	static CTFAutoRP *pSystem = NULL;
+	static CTFAutoRP *pSystem = nullptr;
 	if ( !pSystem )
 	{
 		pSystem = new CTFAutoRP();
@@ -153,10 +153,10 @@ void CTFAutoRP::ApplyRPTo( char *pBuf, int iBufSize )
 const char *CTFAutoRP::GetRandomPre( void )
 {
 	if ( RandomInt(1,4) != 1 )
-		return NULL;
+		return nullptr;
 
 	if ( !m_a_pszPrependedWords.Count() )
-		return NULL;
+		return nullptr;
 
 	static int iPrevPre = 0;
 	iPrevPre += RandomInt(1,4);
@@ -174,10 +174,10 @@ const char *CTFAutoRP::GetRandomPre( void )
 const char *CTFAutoRP::GetRandomPost( void )
 {
 	if ( RandomInt(1,5) != 1 )
-		return NULL;
+		return nullptr;
 
 	if ( !m_a_pszAppendedWords.Count() )
-		return NULL;
+		return nullptr;
 
 	static int iPrevPost = 0;
 	iPrevPost += RandomInt(1,3);
@@ -564,7 +564,7 @@ void CTFAutoRP::ModifySpeech( const char *pszInText, char *pszOutText, int iOutL
 			repCheck.bUsedPrevWord = false;
 			if ( szStoredWord[0] != '\0' )
 			{
-				PerformReplacement( NULL, &repCheck, szStoredWord, sizeof(szStoredWord), pszOutText, iOutLen );
+				PerformReplacement( nullptr, &repCheck, szStoredWord, sizeof(szStoredWord), pszOutText, iOutLen );
 			}
 			break;
 		}

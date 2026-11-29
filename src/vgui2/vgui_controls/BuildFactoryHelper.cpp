@@ -13,7 +13,7 @@
 using namespace vgui;
 
 // Start with empty list
-CBuildFactoryHelper *CBuildFactoryHelper::m_sHelpers = NULL;
+CBuildFactoryHelper *CBuildFactoryHelper::m_sHelpers = nullptr;
 
 //-----------------------------------------------------------------------------
 // Purpose: Constructs a panel  factory
@@ -54,7 +54,7 @@ char const *CBuildFactoryHelper::GetClassName() const
 vgui::Panel *CBuildFactoryHelper::CreatePanel()
 {
 	if ( !m_CreateFunc )
-		return NULL;
+		return nullptr;
 
 	return ( *m_CreateFunc )();
 }
@@ -84,7 +84,7 @@ vgui::Panel *CBuildFactoryHelper::InstancePanel( char const *className )
 
 		p = p->GetNext();
 	}
-	return NULL;
+	return nullptr;
 }
 
 // static method

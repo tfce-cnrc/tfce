@@ -46,7 +46,7 @@ mstudioanim_t *mstudioanimdesc_t::pAnimBlock( int block, int index ) const
 {
 	if (block == -1)
 	{
-		return (mstudioanim_t *)NULL;
+		return (mstudioanim_t *)nullptr;
 	}
 	if (block == 0)
 	{
@@ -59,7 +59,7 @@ mstudioanim_t *mstudioanimdesc_t::pAnimBlock( int block, int index ) const
 		return (mstudioanim_t *)(pAnimBlock + index);
 	}
 
-	return (mstudioanim_t *)NULL;
+	return (mstudioanim_t *)nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -75,7 +75,7 @@ mstudioanim_t *mstudioanimdesc_t::pAnim( int *piFrame ) const
 
 mstudioanim_t *mstudioanimdesc_t::pAnim( int *piFrame, float &flStall ) const
 {
-	mstudioanim_t *panim = NULL;
+	mstudioanim_t *panim = nullptr;
 
 	int block = animblock;
 	int index = animindex;
@@ -102,7 +102,7 @@ mstudioanim_t *mstudioanimdesc_t::pAnim( int *piFrame, float &flStall ) const
 	if (block == -1)
 	{
 		// model needs to be recompiled
-		return NULL;
+		return nullptr;
 	}
 
 	panim = pAnimBlock( block, index );
@@ -121,7 +121,7 @@ mstudioanim_t *mstudioanimdesc_t::pAnim( int *piFrame, float &flStall ) const
 		}
 	}
 
-	if (panim == NULL)
+	if (panim == nullptr)
 	{
 		if (section > 0 && mod_load_showstall.GetInt() > 0)
 		{
@@ -144,12 +144,12 @@ mstudioanim_t *mstudioanimdesc_t::pAnim( int *piFrame, float &flStall ) const
 
 	// try to guess a valid stall time interval (tuned for the X360)
 	flStall = 0.0f;
-	if (panim == NULL && section <= 0)
+	if (panim == nullptr && section <= 0)
 	{
 		zeroframestalltime = Plat_FloatTime();
 		flStall = 1.0f;
 	}
-	else if (panim != NULL && zeroframestalltime != 0.0f)
+	else if (panim != nullptr && zeroframestalltime != 0.0f)
 	{
 		float dt = Plat_FloatTime() - zeroframestalltime;
 		if (dt >= 0.0)
@@ -168,7 +168,7 @@ mstudioanim_t *mstudioanimdesc_t::pAnim( int *piFrame, float &flStall ) const
 		}
 	}
 
-	if (panim == NULL && mod_load_showstall.GetInt() > 1)
+	if (panim == nullptr && mod_load_showstall.GetInt() > 1)
 	{
 		Msg("[%8.3f] stall on %s:%s:%d:%d\n", Plat_FloatTime(), pStudiohdr()->pszName(), pszName(), section, block );
 	}
@@ -199,7 +199,7 @@ mstudioikrule_t *mstudioanimdesc_t::pIKRule( int i ) const
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -222,7 +222,7 @@ mstudiolocalhierarchy_t *mstudioanimdesc_t::pHierarchy( int i ) const
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -236,7 +236,7 @@ bool studiohdr_t::SequencesAvailable() const
 		return true;
 	}
 
-	return ( GetVirtualModel() != NULL );
+	return ( GetVirtualModel() != nullptr );
 }
 
 
@@ -384,7 +384,7 @@ int studiohdr_t::GetSharedPoseParameter( int iSequence, int iLocalPose ) const
 	Assert( pVModel );
 
 	int group = pVModel->m_seq[iSequence].group;
-	virtualgroup_t* pGroup = pVModel->m_group.IsValidIndex( group ) ? &pVModel->m_group[group] : NULL;
+	virtualgroup_t* pGroup = pVModel->m_group.IsValidIndex( group ) ? &pVModel->m_group[group] : nullptr;
 
 	// Josh: This used to return iLocalPose when it was out of bounds
 	// but that is not correct, this should return -1 because
@@ -726,7 +726,7 @@ CStudioHdr::CStudioHdr( void )
 	// set pointer to bogus value
 	m_nFrameUnlockCounter = 0;
 	m_pFrameUnlockCounter = &m_nFrameUnlockCounter;
-	Init( NULL );
+	Init( nullptr );
 }
 
 CStudioHdr::CStudioHdr( const studiohdr_t *pStudioHdr, IMDLCache *mdlcache ) 
@@ -744,10 +744,10 @@ void CStudioHdr::Init( const studiohdr_t *pStudioHdr, IMDLCache *mdlcache )
 {
 	m_pStudioHdr = pStudioHdr;
 
-	m_pVModel = NULL;
+	m_pVModel = nullptr;
 	m_pStudioHdrCache.RemoveAll();
 
-	if (m_pStudioHdr == NULL)
+	if (m_pStudioHdr == nullptr)
 	{
 		return;
 	}
@@ -798,10 +798,10 @@ bool CStudioHdr::SequencesAvailable() const
 		return true;
 	}
 
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		// repoll m_pVModel
-		return (ResetVModel( m_pStudioHdr->GetVirtualModel() ) != NULL);
+		return (ResetVModel( m_pStudioHdr->GetVirtualModel() ) != nullptr);
 	}
 	else
 		return true;
@@ -810,7 +810,7 @@ bool CStudioHdr::SequencesAvailable() const
 
 const virtualmodel_t * CStudioHdr::ResetVModel( const virtualmodel_t *pVModel ) const
 {
-	if (pVModel != NULL)
+	if (pVModel != nullptr)
 	{
 		m_pVModel = (virtualmodel_t *)pVModel;
 		Assert( !pVModel->m_Lock.GetOwnerId() );
@@ -819,15 +819,15 @@ const virtualmodel_t * CStudioHdr::ResetVModel( const virtualmodel_t *pVModel ) 
 		int i;
 		for (i = 0; i < m_pStudioHdrCache.Count(); i++)
 		{
-			m_pStudioHdrCache[ i ] = NULL;
+			m_pStudioHdrCache[ i ] = nullptr;
 		}
 		
 		return const_cast<virtualmodel_t *>(pVModel);
 	}
 	else
 	{
-		m_pVModel = NULL;
-		return NULL;
+		m_pVModel = nullptr;
+		return nullptr;
 	}
 }
 
@@ -859,7 +859,7 @@ const studiohdr_t *CStudioHdr::GroupStudioHdr( int i )
 
 	const studiohdr_t *pStudioHdr = m_pStudioHdrCache[ i ];
 
-	if (pStudioHdr == NULL)
+	if (pStudioHdr == nullptr)
 	{
 		Assert( !m_pVModel->m_Lock.GetOwnerId() );
 		virtualgroup_t *pGroup = &m_pVModel->m_group[ i ];
@@ -874,7 +874,7 @@ const studiohdr_t *CStudioHdr::GroupStudioHdr( int i )
 
 const studiohdr_t *CStudioHdr::pSeqStudioHdr( int sequence )
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr;
 	}
@@ -887,7 +887,7 @@ const studiohdr_t *CStudioHdr::pSeqStudioHdr( int sequence )
 
 const studiohdr_t *CStudioHdr::pAnimStudioHdr( int animation )
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr;
 	}
@@ -901,7 +901,7 @@ const studiohdr_t *CStudioHdr::pAnimStudioHdr( int animation )
 
 mstudioanimdesc_t &CStudioHdr::pAnimdesc( int i )
 { 
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return *m_pStudioHdr->pLocalAnimdesc( i );
 	}
@@ -917,7 +917,7 @@ mstudioanimdesc_t &CStudioHdr::pAnimdesc( int i )
 
 int CStudioHdr::GetNumSeq( void ) const
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr->numlocalseq;
 	}
@@ -948,7 +948,7 @@ mstudioseqdesc_t &CStudioHdr::pSeqdesc( int i )
 		i = 0;
 	}
 	
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return *m_pStudioHdr->pLocalSeqdesc( i );
 	}
@@ -964,7 +964,7 @@ mstudioseqdesc_t &CStudioHdr::pSeqdesc( int i )
 
 int CStudioHdr::iRelativeAnim( int baseseq, int relanim ) const
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return relanim;
 	}
@@ -980,7 +980,7 @@ int CStudioHdr::iRelativeAnim( int baseseq, int relanim ) const
 
 int CStudioHdr::iRelativeSeq( int baseseq, int relseq ) const
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return relseq;
 	}
@@ -999,7 +999,7 @@ int CStudioHdr::iRelativeSeq( int baseseq, int relseq ) const
 
 int	CStudioHdr::GetNumPoseParameters( void ) const
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		if ( m_pStudioHdr )
 			return m_pStudioHdr->numlocalposeparameters;
@@ -1020,7 +1020,7 @@ int	CStudioHdr::GetNumPoseParameters( void ) const
 
 const mstudioposeparamdesc_t &CStudioHdr::pPoseParameter( int i )
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return *m_pStudioHdr->pLocalPoseParameter( i );
 	}
@@ -1040,7 +1040,7 @@ const mstudioposeparamdesc_t &CStudioHdr::pPoseParameter( int i )
 
 int CStudioHdr::GetSharedPoseParameter( int iSequence, int iLocalPose ) const
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return iLocalPose;
 	}
@@ -1051,7 +1051,7 @@ int CStudioHdr::GetSharedPoseParameter( int iSequence, int iLocalPose ) const
 	Assert( m_pVModel );
 
 	int group = m_pVModel->m_seq[iSequence].group;
-	virtualgroup_t *pGroup = m_pVModel->m_group.IsValidIndex( group ) ? &m_pVModel->m_group[ group ] : NULL;
+	virtualgroup_t *pGroup = m_pVModel->m_group.IsValidIndex( group ) ? &m_pVModel->m_group[ group ] : nullptr;
 
 	// Josh: This used to return iLocalPose when it was out of bounds
 	// but that is not correct, this should return -1 because
@@ -1077,7 +1077,7 @@ int CStudioHdr::EntryNode( int iSequence )
 {
 	mstudioseqdesc_t &seqdesc = pSeqdesc( iSequence );
 
-	if (m_pVModel == NULL || seqdesc.localentrynode == 0)
+	if (m_pVModel == nullptr || seqdesc.localentrynode == 0)
 	{
 		return seqdesc.localentrynode;
 	}
@@ -1099,7 +1099,7 @@ int CStudioHdr::ExitNode( int iSequence )
 {
 	mstudioseqdesc_t &seqdesc = pSeqdesc( iSequence );
 
-	if (m_pVModel == NULL || seqdesc.localexitnode == 0)
+	if (m_pVModel == nullptr || seqdesc.localexitnode == 0)
 	{
 		return seqdesc.localexitnode;
 	}
@@ -1118,7 +1118,7 @@ int CStudioHdr::ExitNode( int iSequence )
 
 int	CStudioHdr::GetNumAttachments( void ) const
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr->numlocalattachments;
 	}
@@ -1136,7 +1136,7 @@ int	CStudioHdr::GetNumAttachments( void ) const
 
 const mstudioattachment_t &CStudioHdr::pAttachment( int i )
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return *m_pStudioHdr->pLocalAttachment( i );
 	}
@@ -1154,7 +1154,7 @@ const mstudioattachment_t &CStudioHdr::pAttachment( int i )
 
 int	CStudioHdr::GetAttachmentBone( int i )
 {
-	if (m_pVModel == 0)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr->pLocalAttachment( i )->localbone;
 	}
@@ -1191,7 +1191,7 @@ void CStudioHdr::SetAttachmentBone( int iAttachment, int iBone )
 
 char *CStudioHdr::pszNodeName( int iNode )
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr->pszLocalNodeName( iNode );
 	}
@@ -1211,7 +1211,7 @@ char *CStudioHdr::pszNodeName( int iNode )
 
 int CStudioHdr::GetTransition( int iFrom, int iTo ) const
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return *m_pStudioHdr->pLocalTransition( (iFrom-1)*m_pStudioHdr->numlocalnodes + (iTo - 1) );
 	}
@@ -1232,7 +1232,7 @@ int CStudioHdr::GetTransition( int iFrom, int iTo ) const
 
 int	CStudioHdr::GetActivityListVersion( void )
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr->activitylistversion;
 	}
@@ -1254,7 +1254,7 @@ void CStudioHdr::SetActivityListVersion( int version )
 {
 	m_pStudioHdr->activitylistversion = version;
 
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return;
 	}
@@ -1275,7 +1275,7 @@ void CStudioHdr::SetActivityListVersion( int version )
 
 int	CStudioHdr::GetEventListVersion( void )
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr->eventsindexed;
 	}
@@ -1297,7 +1297,7 @@ void CStudioHdr::SetEventListVersion( int version )
 {
 	m_pStudioHdr->eventsindexed = version;
 
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return;
 	}
@@ -1318,7 +1318,7 @@ void CStudioHdr::SetEventListVersion( int version )
 
 int CStudioHdr::GetNumIKAutoplayLocks( void ) const
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return m_pStudioHdr->numlocalikautoplaylocks;
 	}
@@ -1328,7 +1328,7 @@ int CStudioHdr::GetNumIKAutoplayLocks( void ) const
 
 const mstudioiklock_t &CStudioHdr::pIKAutoplayLock( int i )
 {
-	if (m_pVModel == NULL)
+	if (m_pVModel == nullptr)
 	{
 		return *m_pStudioHdr->pLocalIKAutoplayLock( i );
 	}
@@ -1690,7 +1690,7 @@ void CStudioHdr::CActivityToSequenceMapping::Initialize( CStudioHdr * __restrict
 	// populating the array with its data.
 
 	AssertMsg1( m_pSequenceTuples == NULL, "Tried to double-initialize sequence mapping for %s", pstudiohdr->pszName() );
-	if ( m_pSequenceTuples != NULL )
+	if ( m_pSequenceTuples != nullptr )
 		return; // don't double initialize.
 
 	SetValidationPair(pstudiohdr);
@@ -1812,7 +1812,7 @@ void CStudioHdr::CActivityToSequenceMapping::Initialize( CStudioHdr * __restrict
 			}
 			else
 			{
-				(tupleList + element.startingIdx + tupleOffset)->pActivityModifiers = NULL;
+				(tupleList + element.startingIdx + tupleOffset)->pActivityModifiers = nullptr;
 				(tupleList + element.startingIdx + tupleOffset)->iNumActivityModifiers = 0;
 			}
 
@@ -1851,7 +1851,7 @@ void CStudioHdr::CActivityToSequenceMapping::Reinitialize( CStudioHdr *pstudiohd
 	if (m_pSequenceTuples)
 	{
 		delete m_pSequenceTuples;
-		m_pSequenceTuples = NULL;
+		m_pSequenceTuples = nullptr;
 	}
 	m_ActToSeqHash.RemoveAll();
 
@@ -1881,7 +1881,7 @@ const CStudioHdr::CActivityToSequenceMapping::SequenceTuple *CStudioHdr::CActivi
 	{
 		// invalid handle; return NULL.
 		// this is actually a legit use case, so no need to assert.
-		return NULL;
+		return nullptr;
 	}
 }
 
@@ -1890,7 +1890,7 @@ int CStudioHdr::CActivityToSequenceMapping::NumSequencesForActivity( int forActi
 	// If this trips, you've called this function on something that doesn't 
 	// have activities.
 	//Assert(m_pSequenceTuples != NULL);
-	if ( m_pSequenceTuples == NULL )
+	if ( m_pSequenceTuples == nullptr )
 		return 0;
 
 	HashValueType entry(forActivity, 0, 0, 0);

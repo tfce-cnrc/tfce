@@ -30,7 +30,7 @@ enum EWeaponSpreadType
 	WEAPON_SPREAD_COUNT
 };
 
-EWeaponSpreadType GetWeaponSpreadType( CTFWeaponBase *pWeapon = NULL );
+EWeaponSpreadType GetWeaponSpreadType( CTFWeaponBase *pWeapon = nullptr );
 
 // This runs on both the client and the server.
 // On the server, it only does the damage calculations.

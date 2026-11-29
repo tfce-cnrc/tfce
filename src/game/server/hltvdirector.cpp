@@ -95,8 +95,8 @@ CHLTVDirector::CHLTVDirector()
 	m_iPVSEntity = 0;
 	m_fDelay = 30.0;
 	m_iLastPlayer = 1;
-	m_pHLTVServer = NULL;
-	m_pHLTVClient = NULL;
+	m_pHLTVServer = nullptr;
+	m_pHLTVClient = nullptr;
 	m_iCameraMan = 0;
 	m_nNumFixedCameras = 0;
 	m_EventHistory.SetLessFunc( GameEventLessFunc );
@@ -152,7 +152,7 @@ void CHLTVDirector::SetHLTVServer( IHLTVServer *hltv )
 		}
 		else
 		{
-			m_pHLTVServer  = NULL;
+			m_pHLTVServer  = nullptr;
 			Error( "Couldn't find HLTV client player." );
 		}
 
@@ -168,13 +168,13 @@ void CHLTVDirector::SetHLTVServer( IHLTVServer *hltv )
 	else
 	{
 		// deactivate HLTV director
-		m_pHLTVServer = NULL;
+		m_pHLTVServer = nullptr;
 	}
 }
 
 bool CHLTVDirector::IsActive( void )
 {
-	return (m_pHLTVServer != NULL );
+	return (m_pHLTVServer != nullptr );
 }
 
 float CHLTVDirector::GetDelay( void )
@@ -250,7 +250,7 @@ const char** CHLTVDirector::GetModEvents()
 		"player_chat",
 		"round_start",
 		"round_end",
-		NULL
+		nullptr
 	};
 
 	return s_modevents;
@@ -262,11 +262,11 @@ void CHLTVDirector::BuildCameraList( void )
 	m_nNumFixedCameras = 0;
 	memset( m_pFixedCameras, 0, sizeof ( m_pFixedCameras ) );
 
-	CBaseEntity *pCamera = gEntList.FindEntityByClassname( NULL, GetFixedCameraEntityName() );
+	CBaseEntity *pCamera = gEntList.FindEntityByClassname( nullptr, GetFixedCameraEntityName() );
 
 	while ( pCamera && m_nNumFixedCameras < MAX_NUM_CAMERAS)
 	{
-		CBaseEntity *pTarget = gEntList.FindEntityByName( NULL, STRING(pCamera->m_target) );
+		CBaseEntity *pTarget = gEntList.FindEntityByName( nullptr, STRING(pCamera->m_target) );
 
 		if ( pTarget )
 		{
@@ -549,7 +549,7 @@ void CHLTVDirector::CreateShotFromEvent( CHLTVGameEvent *event )
 		if ( !victim )
 			return;
 
-		if ( attacker == victim || attacker == NULL )
+		if ( attacker == victim || attacker == nullptr )
 		{
 			// player killed self or by WORLD
 			StartChaseCameraShot( victim->entindex(), 0, 96, 20, 0, false );
@@ -612,7 +612,7 @@ void CHLTVDirector::RemoveEventsFromHistory(int tick)
 		if ( (dc.m_Tick < tick) || (tick == -1) )
 		{
 			gameeventmanager->FreeEvent( dc.m_Event );
-			dc.m_Event = NULL;
+			dc.m_Event = nullptr;
 			m_EventHistory.RemoveAt( index );
 			index = m_EventHistory.FirstInorder();	// start again
 		}
@@ -663,7 +663,7 @@ bool CHLTVDirector::SetCameraMan( int iPlayerIndex )
 	if ( m_iCameraManIndex != 0 && iPlayerIndex != 0 )
 		return false;
 
-	CBasePlayer *pPlayer = NULL;
+	CBasePlayer *pPlayer = nullptr;
 
 	if ( iPlayerIndex > 0 )
 	{
@@ -967,7 +967,7 @@ CHLTVGameEvent *CHLTVDirector::FindBestGameEvent()
 	}
 
 	if ( !( bestEventPrio[0] || bestEventPrio[1] || bestEventPrio[2] ) )
-		return NULL; // no event found at all, give generic algorithm a chance
+		return nullptr; // no event found at all, give generic algorithm a chance
 
 	// camera cut rules :
 
@@ -992,7 +992,7 @@ CHLTVGameEvent *CHLTVDirector::FindBestGameEvent()
 		if ( bestEvent[0] )
 			return &m_EventHistory[ bestEvent[0] ];
 		else
-			return NULL;
+			return nullptr;
 	}
 }
 

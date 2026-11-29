@@ -170,7 +170,7 @@ void ClientsideProjectileSyringeCallback( const CEffectData &data )
 	C_TFPlayer *pPlayer = dynamic_cast<C_TFPlayer*>( ClientEntityList().GetBaseEntityFromHandle( data.m_hEntity ) );
 	if ( pPlayer )
 	{
-		C_LocalTempEntity *pSyringe = ClientsideProjectileCallback( data, SYRINGE_GRAVITY, NULL, false );
+		C_LocalTempEntity *pSyringe = ClientsideProjectileCallback( data, SYRINGE_GRAVITY, nullptr, false );
 		if ( pSyringe )
 		{
 			CAttribute_String attrParticleName;

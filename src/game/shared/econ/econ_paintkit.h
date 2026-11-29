@@ -60,11 +60,11 @@ public:
 	bool CanApplyToItem( item_definition_index_t iDefIndex ) const;
 	// Returns all of the items this paintkit can be applied to from a paintkit tool context 
 	// (ie. You CAN apply to a shotgun, but you CANT apply to the paintkit tool)
-	int GetSupportedItems( CUtlVector< item_definition_index_t > *pVecItemIcons = NULL ) const;
+	int GetSupportedItems( CUtlVector< item_definition_index_t > *pVecItemIcons = nullptr ) const;
 
 	// Fills out a vector that contains all of the items that can render this paintkit, **NOT** the items that this paintkit
 	// can be applied to.  Returns the count.
-	int GetItemsThatCanRenderThisPaintkit( CUtlVector< item_definition_index_t > *pVecItemIcons = NULL ) const;
+	int GetItemsThatCanRenderThisPaintkit( CUtlVector< item_definition_index_t > *pVecItemIcons = nullptr ) const;
 
 	const char* GetMaterialOverride( item_definition_index_t iDefIndex ) const;
 

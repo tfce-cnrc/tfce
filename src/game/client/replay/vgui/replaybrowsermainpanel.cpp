@@ -50,7 +50,7 @@ public:
 //-----------------------------------------------------------------------------
 CReplayBrowserPanel::CReplayBrowserPanel( Panel *parent )
 :	PropertyDialog(parent, "ReplayBrowser"),
-	m_pConfirmDeleteDialog( NULL )
+	m_pConfirmDeleteDialog( nullptr )
 {
 	// Clear out delete info
 	V_memset( &m_DeleteInfo, 0, sizeof( m_DeleteInfo ) );
@@ -285,7 +285,7 @@ void CReplayBrowserPanel::ConfirmReplayItemDelete( Panel *pHandler, ReplayItemHa
 void CReplayBrowserPanel::OnConfirmDelete( KeyValues *data )
 {
 	// Clear confirm ptr
-	m_pConfirmDeleteDialog = NULL;
+	m_pConfirmDeleteDialog = nullptr;
 
 	// User confirmed delete?
 	int nConfirmed = data->GetInt( "confirmed", 0 );
@@ -369,7 +369,7 @@ CReplayBrowserPanel *ReplayUI_OpenReplayBrowserPanel( ReplayHandle_t hReplayDeta
 {
 	if ( !g_ReplayBrowserPanel.Get() )
 	{
-		g_ReplayBrowserPanel = vgui::SETUP_PANEL( new CReplayBrowserPanel( NULL ) );
+		g_ReplayBrowserPanel = vgui::SETUP_PANEL( new CReplayBrowserPanel( nullptr ) );
 		g_ReplayBrowserPanel->InvalidateLayout( false, true );
 	}
 
@@ -406,7 +406,7 @@ void ReplayUI_CloseReplayBrowser()
 	if ( g_ReplayBrowserPanel )
 	{
 		g_ReplayBrowserPanel->MarkForDeletion();
-		g_ReplayBrowserPanel = NULL;
+		g_ReplayBrowserPanel = nullptr;
 	}
 }
 
@@ -417,7 +417,7 @@ void ReplayUI_ReloadBrowser( ReplayHandle_t hReplay/*=REPLAY_HANDLE_INVALID*/,
 							 int iPerformance/*=-1*/ )
 {
 	delete g_ReplayBrowserPanel.Get();
-	g_ReplayBrowserPanel = NULL;
+	g_ReplayBrowserPanel = nullptr;
 	ReplayUI_OpenReplayBrowserPanel( hReplay, iPerformance );
 }
 

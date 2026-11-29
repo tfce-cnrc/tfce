@@ -276,7 +276,7 @@ void SimThink_EntityChanged( CBaseEntity *pEntity )
 	g_SimThinkManager.EntityChanged( pEntity );
 }
 
-static CBaseEntityClassList *s_pClassLists = NULL;
+static CBaseEntityClassList *s_pClassLists = nullptr;
 CBaseEntityClassList::CBaseEntityClassList()
 {
 	m_pNextClassList = s_pClassLists;
@@ -398,7 +398,7 @@ CBaseEntity *CGlobalEntityList::NextEnt( CBaseEntity *pCurrentEnt )
 	{
 		const CEntInfo *pInfo = FirstEntInfo();
 		if ( !pInfo )
-			return NULL;
+			return nullptr;
 
 		return (CBaseEntity *)pInfo->m_pEntity;
 	}
@@ -414,7 +414,7 @@ CBaseEntity *CGlobalEntityList::NextEnt( CBaseEntity *pCurrentEnt )
 		pList = pList->m_pNext;
 	}
 	
-	return NULL; 
+	return nullptr; 
 
 }
 
@@ -487,7 +487,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByClassname( CBaseEntity *pStartEntity
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -555,7 +555,7 @@ CBaseEntity *CGlobalEntityList::FindEntityProcedural( const char *szName, CBaseE
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -569,17 +569,17 @@ CBaseEntity *CGlobalEntityList::FindEntityProcedural( const char *szName, CBaseE
 CBaseEntity *CGlobalEntityList::FindEntityByName( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity, CBaseEntity *pActivator, CBaseEntity *pCaller, IEntityFindFilter *pFilter )
 {
 	if ( !szName || szName[0] == 0 )
-		return NULL;
+		return nullptr;
 
 	if ( szName[0] == '!' )
 	{
 		//
 		// Avoid an infinite loop, only find one match per procedural search!
 		//
-		if (pStartEntity == NULL)
+		if (pStartEntity == nullptr)
 			return FindEntityProcedural( szName, pSearchingEntity, pActivator, pCaller );
 
-		return NULL;
+		return nullptr;
 	}
 	
 	const CEntInfo *pInfo = pStartEntity ? GetEntInfoPtr( pStartEntity->GetRefEHandle() )->m_pNext : FirstEntInfo();
@@ -605,7 +605,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByName( CBaseEntity *pStartEntity, con
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -638,7 +638,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByModel( CBaseEntity *pStartEntity, co
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -673,7 +673,7 @@ CBaseEntity	*CGlobalEntityList::FindEntityByTarget( CBaseEntity *pStartEntity, c
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -711,7 +711,7 @@ CBaseEntity *CGlobalEntityList::FindEntityInSphere( CBaseEntity *pStartEntity, c
 	}
 
 	// nothing found
-	return NULL; 
+	return nullptr; 
 }
 
 
@@ -727,7 +727,7 @@ CBaseEntity *CGlobalEntityList::FindEntityInSphere( CBaseEntity *pStartEntity, c
 //-----------------------------------------------------------------------------
 CBaseEntity *CGlobalEntityList::FindEntityByNameNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity, CBaseEntity *pActivator, CBaseEntity *pCaller, IEntityFindFilter *pFilter )
 {
-	CBaseEntity *pEntity = NULL;
+	CBaseEntity *pEntity = nullptr;
 
 	//
 	// Check for matching class names within the search radius.
@@ -738,8 +738,8 @@ CBaseEntity *CGlobalEntityList::FindEntityByNameNearest( const char *szName, con
 		flMaxDist2 = MAX_TRACE_LENGTH * MAX_TRACE_LENGTH;
 	}
 
-	CBaseEntity *pSearch = NULL;
-	while ((pSearch = gEntList.FindEntityByName( pSearch, szName, pSearchingEntity, pActivator, pCaller )) != NULL)
+	CBaseEntity *pSearch = nullptr;
+	while ((pSearch = gEntList.FindEntityByName( pSearch, szName, pSearchingEntity, pActivator, pCaller )) != nullptr)
 	{
 		if ( !pSearch->edict() )
 			continue;
@@ -784,7 +784,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByNameWithin( CBaseEntity *pStartEntit
 		return gEntList.FindEntityByName( pEntity, szName, pSearchingEntity, pActivator, pCaller );
 	}
 
-	while ((pEntity = gEntList.FindEntityByName( pEntity, szName, pSearchingEntity, pActivator, pCaller )) != NULL)
+	while ((pEntity = gEntList.FindEntityByName( pEntity, szName, pSearchingEntity, pActivator, pCaller )) != nullptr)
 	{
 		if ( !pEntity->edict() )
 			continue;
@@ -800,7 +800,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByNameWithin( CBaseEntity *pStartEntit
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -814,7 +814,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByNameWithin( CBaseEntity *pStartEntit
 //-----------------------------------------------------------------------------
 CBaseEntity *CGlobalEntityList::FindEntityByClassnameNearest( const char *szName, const Vector &vecSrc, float flRadius, IEntityFindFilter *pFilter )
 {
-	CBaseEntity *pEntity = NULL;
+	CBaseEntity *pEntity = nullptr;
 
 	//
 	// Check for matching class names within the search radius.
@@ -825,8 +825,8 @@ CBaseEntity *CGlobalEntityList::FindEntityByClassnameNearest( const char *szName
 		flMaxDist2 = MAX_TRACE_LENGTH * MAX_TRACE_LENGTH;
 	}
 
-	CBaseEntity *pSearch = NULL;
-	while ((pSearch = gEntList.FindEntityByClassname( pSearch, szName )) != NULL)
+	CBaseEntity *pSearch = nullptr;
+	while ((pSearch = gEntList.FindEntityByClassname( pSearch, szName )) != nullptr)
 	{
 		if ( !pSearch->edict() )
 			continue;
@@ -868,7 +868,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByClassnameWithin( CBaseEntity *pStart
 		return gEntList.FindEntityByClassname( pEntity, szName );
 	}
 
-	while ((pEntity = gEntList.FindEntityByClassname( pEntity, szName )) != NULL)
+	while ((pEntity = gEntList.FindEntityByClassname( pEntity, szName )) != nullptr)
 	{
 		if ( !pEntity->edict() )
 			continue;
@@ -884,7 +884,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByClassnameWithin( CBaseEntity *pStart
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -903,7 +903,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByClassnameWithin( CBaseEntity *pStart
 	//
 	CBaseEntity *pEntity = pStartEntity;
 
-	while ((pEntity = gEntList.FindEntityByClassname( pEntity, szName )) != NULL)
+	while ((pEntity = gEntList.FindEntityByClassname( pEntity, szName )) != nullptr)
 	{
 		if ( !pEntity->edict() && !pEntity->IsEFlagSet( EFL_SERVER_ONLY ) )
 			continue;
@@ -920,7 +920,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByClassnameWithin( CBaseEntity *pStart
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -938,7 +938,7 @@ CBaseEntity *CGlobalEntityList::FindEntityByClassnameWithin( CBaseEntity *pStart
 //-----------------------------------------------------------------------------
 CBaseEntity *CGlobalEntityList::FindEntityGeneric( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity, CBaseEntity *pActivator, CBaseEntity *pCaller )
 {
-	CBaseEntity *pEntity = NULL;
+	CBaseEntity *pEntity = nullptr;
 
 	pEntity = gEntList.FindEntityByName( pStartEntity, szName, pSearchingEntity, pActivator, pCaller );
 	if (!pEntity)
@@ -964,7 +964,7 @@ CBaseEntity *CGlobalEntityList::FindEntityGeneric( CBaseEntity *pStartEntity, co
 //-----------------------------------------------------------------------------
 CBaseEntity *CGlobalEntityList::FindEntityGenericWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity, CBaseEntity *pActivator, CBaseEntity *pCaller )
 {
-	CBaseEntity *pEntity = NULL;
+	CBaseEntity *pEntity = nullptr;
 
 	pEntity = gEntList.FindEntityByNameWithin( pStartEntity, szName, vecSrc, flRadius, pSearchingEntity, pActivator, pCaller );
 	if (!pEntity)
@@ -989,7 +989,7 @@ CBaseEntity *CGlobalEntityList::FindEntityGenericWithin( CBaseEntity *pStartEnti
 //-----------------------------------------------------------------------------
 CBaseEntity *CGlobalEntityList::FindEntityGenericNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity, CBaseEntity *pActivator, CBaseEntity *pCaller )
 {
-	CBaseEntity *pEntity = NULL;
+	CBaseEntity *pEntity = nullptr;
 
 	pEntity = gEntList.FindEntityByNameNearest( szName, vecSrc, flRadius, pSearchingEntity, pActivator, pCaller );
 	if (!pEntity)
@@ -1013,7 +1013,7 @@ CBaseEntity *CGlobalEntityList::FindEntityGenericNearest( const char *szName, co
 CBaseEntity *CGlobalEntityList::FindEntityClassNearestFacing( const Vector &origin, const Vector &facing, float threshold, char *classname)
 {
 	float bestDot = threshold;
-	CBaseEntity *best_ent = NULL;
+	CBaseEntity *best_ent = nullptr;
 
 	const CEntInfo *pInfo = FirstEntInfo();
 
@@ -1062,7 +1062,7 @@ CBaseEntity *CGlobalEntityList::FindEntityClassNearestFacing( const Vector &orig
 CBaseEntity *CGlobalEntityList::FindEntityNearestFacing( const Vector &origin, const Vector &facing, float threshold)
 {
 	float bestDot = threshold;
-	CBaseEntity *best_ent = NULL;
+	CBaseEntity *best_ent = nullptr;
 
 	const CEntInfo *pInfo = FirstEntInfo();
 
@@ -1603,7 +1603,7 @@ CON_COMMAND(report_touchlinks, "Lists all touchlinks")
 
 	CSortedEntityList list;
 	CBaseEntity *pEntity = gEntList.FirstEnt();
-	const char *pClassname = NULL;
+	const char *pClassname = nullptr;
 	if ( args.ArgC() > 1 )
 	{
 		pClassname = args.Arg(1);

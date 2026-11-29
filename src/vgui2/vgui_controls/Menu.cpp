@@ -304,13 +304,13 @@ int Menu::AddMenuItem( const char *itemText, Panel *target , const KeyValues *us
 //-----------------------------------------------------------------------------
 int Menu::AddCheckableMenuItem( const char *itemName, const char *itemText, const char *command, Panel *target, const KeyValues *userData )
 {
-	MenuItem *item = new MenuItem(this, itemName, itemText, NULL, true);
+	MenuItem *item = new MenuItem(this, itemName, itemText, nullptr, true);
 	return AddMenuItemCharCommand(item, command, target, userData);
 }
 
 int Menu::AddCheckableMenuItem( const char *itemName, const wchar_t *wszItemText, const char *command, Panel *target, const KeyValues *userData )
 {
-	MenuItem *item = new MenuItem(this, itemName, wszItemText, NULL, true);
+	MenuItem *item = new MenuItem(this, itemName, wszItemText, nullptr, true);
 	return AddMenuItemCharCommand(item, command, target, userData);
 }
 
@@ -339,13 +339,13 @@ int Menu::AddCheckableMenuItem( const char *itemText, const char *command, Panel
 //-----------------------------------------------------------------------------
 int Menu::AddCheckableMenuItem( const char *itemName, const char *itemText, KeyValues *message, Panel *target, const KeyValues *userData  )
 {
-	MenuItem *item = new MenuItem(this, itemName, itemText, NULL, true);
+	MenuItem *item = new MenuItem(this, itemName, itemText, nullptr, true);
 	return AddMenuItemKeyValuesCommand(item, message, target, userData);
 }
 
 int Menu::AddCheckableMenuItem( const char *itemName, const wchar_t *wszItemText, KeyValues *message, Panel *target, const KeyValues *userData  )
 {
-	MenuItem *item = new MenuItem(this, itemName, wszItemText, NULL, true);
+	MenuItem *item = new MenuItem(this, itemName, wszItemText, nullptr, true);
 	return AddMenuItemKeyValuesCommand(item, message, target, userData);
 }
 
@@ -740,7 +740,7 @@ int Menu::ComputeFullMenuHeightWithInsets()
 void Menu::PerformLayout()
 {
 	MenuItem *parent = GetParentMenuItem();
-	bool cascading =  parent != NULL ? true : false;
+	bool cascading =  parent != nullptr ? true : false;
 
 	// make sure we factor in insets
 	int ileft, iright, itop, ibottom;
@@ -1213,7 +1213,7 @@ void Menu::EnableUseMenuManager( bool bUseMenuManager )
 MenuItem *Menu::GetMenuItem(int itemID)
 {
 	if ( !m_MenuItems.IsValidIndex(itemID) )
-		return NULL;
+		return nullptr;
 	
 	return m_MenuItems[itemID];
 }
@@ -1871,7 +1871,7 @@ void Menu::SetVisible(bool state)
 	if ( state == false )
 	{
 		PostActionSignal(new KeyValues("MenuClose"));
-		CloseOtherMenus(NULL);
+		CloseOtherMenus(nullptr);
 
 		SetCurrentlySelectedItem(-1);
 
@@ -2049,7 +2049,7 @@ KeyValues *Menu::GetItemUserData(int itemID)
 			return menuItem->GetUserData();
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 
@@ -2247,7 +2247,7 @@ void Menu::RemoveScrollBar()
 //-----------------------------------------------------------------------------
 void Menu::OnSliderMoved()
 {
-	CloseOtherMenus(NULL); // close any cascading menus
+	CloseOtherMenus(nullptr); // close any cascading menus
 
 	// Invalidate so we redraw the menu!
 	InvalidateLayout();
@@ -2750,7 +2750,7 @@ void Menu::Validate( CValidator &validator, char *pchName )
 MenuBuilder::MenuBuilder( Menu *pMenu, Panel *pActionTarget )
 	: m_pMenu( pMenu )
 	, m_pActionTarget( pActionTarget )
-	, m_pszLastCategory( NULL )
+	, m_pszLastCategory( nullptr )
 {}
 
 MenuItem* MenuBuilder::AddMenuItem( const char *pszButtonText, const char *pszCommand, const char *pszCategoryName )
@@ -2786,7 +2786,7 @@ MenuItem* MenuBuilder::AddCascadingMenuItem( const char *pszButtonText, Menu *pS
 MenuItem* MenuBuilder::AddCascadingMenuItem( const wchar_t *pwszButtonText, Menu *pSubMenu, const char *pszCategoryName )
 {
 	AddSepratorIfNeeded( pszCategoryName );
-	return m_pMenu->GetMenuItem( m_pMenu->AddCascadingMenuItem( CStrAutoEncode( pwszButtonText ).ToString(), pwszButtonText, (KeyValues*)NULL, m_pActionTarget, pSubMenu ) );
+	return m_pMenu->GetMenuItem( m_pMenu->AddCascadingMenuItem( CStrAutoEncode( pwszButtonText ).ToString(), pwszButtonText, (KeyValues*)nullptr, m_pActionTarget, pSubMenu ) );
 }
 
 

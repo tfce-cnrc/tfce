@@ -82,7 +82,7 @@ void CTFDroppedWeapon::Spawn()
 	// Create the object in the physics system
 	int nSolidFlags = GetSolidFlags() | FSOLID_NOT_STANDABLE;
 
-	if ( VPhysicsInitNormal( SOLID_VPHYSICS, nSolidFlags, false ) == NULL )
+	if ( VPhysicsInitNormal( SOLID_VPHYSICS, nSolidFlags, false ) == nullptr )
 	{
 		SetSolid( SOLID_BBOX );
 		AddSolidFlags( nSolidFlags );
@@ -200,13 +200,13 @@ bool CTFDroppedWeapon::OnInternalDrawModel( ClientModelRenderInfo_t *pInfo )
 		return false;
 
 	// This flag says we should turn off the material overrides for attachments. 
-	IMaterial* pMaterialOverride = NULL;
+	IMaterial* pMaterialOverride = nullptr;
 	OverrideType_t nMaterialOverrideType = OVERRIDE_NORMAL;
 
 	if ((pInfo->flags & STUDIO_NO_OVERRIDE_FOR_ATTACH) != 0)
 	{
 		modelrender->GetMaterialOverride(&pMaterialOverride, &nMaterialOverrideType);
-		modelrender->ForcedMaterialOverride(NULL, nMaterialOverrideType);
+		modelrender->ForcedMaterialOverride(nullptr, nMaterialOverrideType);
 	}
 
 	// Draw Attached Models
@@ -231,12 +231,12 @@ bool CTFDroppedWeapon::OnInternalDrawModel( ClientModelRenderInfo_t *pInfo )
 
 			DrawModelState_t state;
 			matrix3x4_t *pBoneToWorld;
-			bool bMarkAsDrawn = modelrender->DrawModelSetup( infoAttached, &state, NULL, &pBoneToWorld );
-			DoInternalDrawModel( &infoAttached, ( bMarkAsDrawn && ( infoAttached.flags & STUDIO_RENDER ) ) ? &state : NULL, pBoneToWorld );
+			bool bMarkAsDrawn = modelrender->DrawModelSetup( infoAttached, &state, nullptr, &pBoneToWorld );
+			DoInternalDrawModel( &infoAttached, ( bMarkAsDrawn && ( infoAttached.flags & STUDIO_RENDER ) ) ? &state : nullptr, pBoneToWorld );
 		}
 	}
 
-	if (pMaterialOverride != NULL)
+	if (pMaterialOverride != nullptr)
 		modelrender->ForcedMaterialOverride(pMaterialOverride, nMaterialOverrideType);
 
 	return true;
@@ -249,7 +249,7 @@ IMaterial *CTFDroppedWeapon::GetEconWeaponMaterialOverride( int iTeam )
 {
 	CEconItemView *pItemView = GetItem();
 	if ( !pItemView )
-		return NULL;
+		return nullptr;
 
 	return pItemView->GetMaterialOverride( iTeam );
 }
@@ -263,7 +263,7 @@ CTFDroppedWeapon *CTFDroppedWeapon::Create( CTFPlayer *pLastOwner, const Vector 
 {
 	// don't drop weapon in MVM
 	if ( TFGameRules()->IsMannVsMachineMode() )
-		return NULL;
+		return nullptr;
 
 	int nNumRemoved = 0;
 
@@ -310,7 +310,7 @@ void CTFDroppedWeapon::InitDroppedWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWe
 
 	// Calculate the initial impulse on the weapon.
 	Vector vecRight, vecUp;
-	AngleVectors( EyeAngles(), NULL, &vecRight, &vecUp );
+	AngleVectors( EyeAngles(), nullptr, &vecRight, &vecUp );
 	Vector vecImpulse( 0.0f, 0.0f, 0.0f );
 	vecImpulse += vecUp * random->RandomFloat( -0.25, 0.25 );
 	vecImpulse += vecRight * random->RandomFloat( -0.25, 0.25 );
@@ -352,7 +352,7 @@ void CTFDroppedWeapon::ChargeLevelDegradeThink()
 	if ( m_flChargeLevel < 0.f )
 	{
 		m_flChargeLevel.Set( 0.f );
-		SetContextThink( NULL, 0, "ChargeLevelDegradeThink" );
+		SetContextThink( nullptr, 0, "ChargeLevelDegradeThink" );
 		return;
 	}
 

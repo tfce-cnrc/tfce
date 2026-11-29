@@ -23,7 +23,7 @@ extern ConVar tf_bot_path_lookahead_range;
 //---------------------------------------------------------------------------------------------
 CTFBotEngineerBuildSentryGun::CTFBotEngineerBuildSentryGun( void )
 {
-	m_sentryBuildHint = NULL;
+	m_sentryBuildHint = nullptr;
 }
 
 
@@ -44,7 +44,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildSentryGun::OnStart( CTFBot *me, Action
 	m_wanderWay = 1;
 	m_needToAimSentry = true;
 
-	m_sentryBuildLocation = ( m_sentryBuildHint == NULL ) ? me->GetAbsOrigin() : m_sentryBuildHint->GetAbsOrigin();
+	m_sentryBuildLocation = ( m_sentryBuildHint == nullptr ) ? me->GetAbsOrigin() : m_sentryBuildHint->GetAbsOrigin();
 
 	return Continue();
 }
@@ -104,7 +104,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildSentryGun::Update( CTFBot *me, float i
 	}
 
 	// attempt to build a Sentry here
-	if ( m_sentryBuildHint != NULL )
+	if ( m_sentryBuildHint != nullptr )
 	{
 		// directly create a sentry gun at the precise position and orientation desired
 		CObjectSentrygun *mySentry = (CObjectSentrygun *)CreateEntityByName( "obj_sentrygun" );
@@ -125,7 +125,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildSentryGun::Update( CTFBot *me, float i
 		// no precise build location - go through the normal build process
 
 		CTFWeaponBuilder *builder = dynamic_cast< CTFWeaponBuilder * >( me->GetActiveTFWeapon() );
-		if ( !builder || builder->GetType() != OBJ_SENTRYGUN || builder->m_hObjectBeingBuilt == NULL )
+		if ( !builder || builder->GetType() != OBJ_SENTRYGUN || builder->m_hObjectBeingBuilt == nullptr )
 		{
 			// at home position, build a sentry (switch to the sentry builder "gun")
 			me->StartBuildingObjectOfType( OBJ_SENTRYGUN );
@@ -145,7 +145,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildSentryGun::Update( CTFBot *me, float i
 				{
 					// orient sentry towards where enemies enter this region
 					int which = RandomInt( 0, invasionVector.Count()-1 );
-					me->GetBodyInterface()->AimHeadTowards( invasionVector[ which ]->GetCenter(), IBody::CRITICAL, 1.0f, NULL, "Sentry build orientation" );
+					me->GetBodyInterface()->AimHeadTowards( invasionVector[ which ]->GetCenter(), IBody::CRITICAL, 1.0f, nullptr, "Sentry build orientation" );
 					m_needToAimSentry = false;
 				}
 			}

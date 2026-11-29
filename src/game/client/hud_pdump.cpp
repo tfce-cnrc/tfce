@@ -14,7 +14,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-static CPDumpPanel *g_pPDumpPanel = NULL;
+static CPDumpPanel *g_pPDumpPanel = nullptr;
 
 
 // OKAY, so typeinfo.h somewhere re-enables a bunch of warnings about float to int conversion, etc., that
@@ -36,7 +36,7 @@ CPDumpPanel *GetPDumpPanel()
 DECLARE_HUDELEMENT( CPDumpPanel );
 
 CPDumpPanel::CPDumpPanel( const char *pElementName ) :
-	CHudElement( pElementName ), BaseClass( NULL, "HudPredictionDump" )
+	CHudElement( pElementName ), BaseClass( nullptr, "HudPredictionDump" )
 {
 	g_pPDumpPanel = this;
 
@@ -48,7 +48,7 @@ CPDumpPanel::CPDumpPanel( const char *pElementName ) :
 
 CPDumpPanel::~CPDumpPanel()
 {
-	g_pPDumpPanel = NULL;
+	g_pPDumpPanel = nullptr;
 }
 
 void CPDumpPanel::ApplySettings( KeyValues *inResourceData )
@@ -81,7 +81,7 @@ bool CPDumpPanel::ShouldDraw()
 void CPDumpPanel::DumpComparision( const char *classname, const char *fieldname, const char *fieldtype,
 	bool networked, bool noterrorchecked, bool differs, bool withintolerance, const char *value )
 {
-	if ( fieldname == NULL )
+	if ( fieldname == nullptr )
 		return;
 
 	int idx = m_DumpEntityInfo.AddToTail();
@@ -202,8 +202,8 @@ void CPDumpPanel::DumpEntity( C_BaseEntity *ent, int commands_acknowledged )
 #else
 	Assert( ent );
 
-	void *original_state_data = NULL;	
-	const void *predicted_state_data	= NULL;
+	void *original_state_data = nullptr;	
+	const void *predicted_state_data	= nullptr;
 	
 	bool data_type_original		= PC_DATA_PACKED;
 	bool data_type_predicted	= PC_DATA_PACKED;

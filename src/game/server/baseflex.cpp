@@ -50,7 +50,7 @@ void* SendProxy_FlexWeights( const SendProp *pProp, const void *pStruct, const v
 	if ( !g_bClientFlex )
 		return (void*)pVarData;
 	else
-		return NULL;	
+		return nullptr;	
 }	
 
 REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_FlexWeights );
@@ -84,7 +84,7 @@ END_SCRIPTDESC();
 //--------------------------------------------------------------------------------------------------
 float CBaseFlex::ScriptPlayScene( const char* pszScene, float flDelay )
 {
-	return InstancedScriptedScene( this, pszScene, NULL, flDelay );
+	return InstancedScriptedScene( this, pszScene, nullptr, flDelay );
 }
 
 LINK_ENTITY_TO_CLASS( funCBaseFlex, CBaseFlex ); // meaningless independant class!!
@@ -275,8 +275,8 @@ void CBaseFlex::ClearSceneEvents( CChoreoScene *scene, bool canceled )
 		}
 
 		// Free this slot
-		info->m_pEvent		= NULL;
-		info->m_pScene		= NULL;
+		info->m_pEvent		= nullptr;
+		info->m_pScene		= nullptr;
 		info->m_bStarted	= false;
 
 		m_SceneEvents.Remove( i );
@@ -777,8 +777,8 @@ void CBaseFlex::RemoveSceneEvent( CChoreoScene *scene, CChoreoEvent *event, bool
 		if (ClearSceneEvent( info, fastKill, false ))
 		{
 			// Free this slot
-			info->m_pEvent		= NULL;
-			info->m_pScene		= NULL;
+			info->m_pEvent		= nullptr;
+			info->m_pScene		= nullptr;
 			info->m_bStarted	= false;
 
 			m_SceneEvents.Remove( i );
@@ -937,9 +937,9 @@ public:
 	bool Init() override
 	{
 		// Trakcer 16692:  Preload these at startup to avoid hitch first time we try to load them during actual gameplay
-		FindSceneFile( NULL, "phonemes", true );
-		FindSceneFile( NULL, "phonemes_weak", true );
-		FindSceneFile( NULL, "phonemes_strong", true );
+		FindSceneFile( nullptr, "phonemes", true );
+		FindSceneFile( nullptr, "phonemes_weak", true );
+		FindSceneFile( nullptr, "phonemes_strong", true );
 		return true;
 	}
 
@@ -983,15 +983,15 @@ public:
 
 		if ( !allowBlockingIO )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		// Load file into memory
-		void *buffer = NULL;
+		void *buffer = nullptr;
 		int len = filesystem->ReadFileEx( UTIL_VarArgs( "expressions/%s.vfe", filename ), "GAME", &buffer, false, true );
 
 		if ( !len )
-			return NULL;
+			return nullptr;
 
 		// Create scene entry
 		CFlexSceneFile *pfile = new CFlexSceneFile;
@@ -1196,7 +1196,7 @@ bool CBaseFlex::ProcessFlexSettingSceneEvent( CSceneEventInfo *info, CChoreoScen
 bool CBaseFlex::ProcessFacingSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event )
 {
 	// make sure target exists
-	if (info->m_hTarget == NULL)
+	if (info->m_hTarget == nullptr)
 		return false;
 
 	VPROF( "CBaseFlex::ProcessFacingSceneEvent" );
@@ -1303,7 +1303,7 @@ static Activity DetermineExpressionMoveActivity( CChoreoEvent *event, CAI_BaseNP
 bool CBaseFlex::ProcessMoveToSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event )
 {
 	// make sure target exists
-	if (info->m_hTarget == NULL)
+	if (info->m_hTarget == nullptr)
 		return false;
 
 	// FIXME: move to CBaseActor or BaseNPC
@@ -1457,7 +1457,7 @@ bool CBaseFlex::ProcessLookAtSceneEvent( CSceneEventInfo *info, CChoreoScene *sc
 {
 	VPROF( "CBaseFlex::ProcessLookAtSceneEvent" );
 	CAI_BaseNPC *myNpc = MyNPCPointer( );
-	if (myNpc && info->m_hTarget != NULL)
+	if (myNpc && info->m_hTarget != nullptr)
 	{
 		float intensity = event->GetIntensity( scene->GetTime() );
 
@@ -1541,7 +1541,7 @@ bool CBaseFlex::IsRunningSceneMoveToEvent()
 flexsetting_t const *CBaseFlex::FindNamedSetting( flexsettinghdr_t const *pSettinghdr, const char *expr )
 {
 	int i;
-	const flexsetting_t *pSetting = NULL;
+	const flexsetting_t *pSetting = nullptr;
 
 	for ( i = 0; i < pSettinghdr->numflexsettings; i++ )
 	{
@@ -1557,7 +1557,7 @@ flexsetting_t const *CBaseFlex::FindNamedSetting( flexsettinghdr_t const *pSetti
 
 	if ( i>=pSettinghdr->numflexsettings )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	return pSetting;
@@ -1698,7 +1698,7 @@ void CBaseFlex::AddFlexSetting( const char *expr, float scale,
 	const flexsettinghdr_t *pSettinghdr, bool newexpression )
 {
 	int i;
-	const flexsetting_t *pSetting = NULL;
+	const flexsetting_t *pSetting = nullptr;
 
 	// Find the named setting in the base
 	for ( i = 0; i < pSettinghdr->numflexsettings; i++ )
@@ -1718,7 +1718,7 @@ void CBaseFlex::AddFlexSetting( const char *expr, float scale,
 		return;
 	}
 
-	flexweight_t *pWeights = NULL;
+	flexweight_t *pWeights = nullptr;
 	int truecount = pSetting->psetting( (byte *)pSettinghdr, 0, &pWeights );
 	if ( !pWeights )
 		return;
@@ -1939,7 +1939,7 @@ void CBaseFlex::SetPermitResponse( float endtime )
 //-----------------------------------------------------------------------------
 float CBaseFlex::PlayScene( const char *pszScene, float flDelay, AI_Response *response, IRecipientFilter *filter /* = NULL */ )
 {
-	return InstancedScriptedScene( this, pszScene, NULL, flDelay, false, response, false, filter );
+	return InstancedScriptedScene( this, pszScene, nullptr, flDelay, false, response, false, filter );
 }
 
 //-----------------------------------------------------------------------------
@@ -2251,7 +2251,7 @@ const char *predef_flexcontroller_names[] = {
 	"jaw_drop",
 	"right_mouth_drop",
 	"left_mouth_drop", 
-	NULL };
+	nullptr };
 int predef_flexcontroller_names_count = ARRAYSIZE( predef_flexcontroller_names );
 
 float predef_flexcontroller_values[7][30] = {
@@ -2455,7 +2455,7 @@ void CFlexCycler::Think( void )
 			}
 			else if (stricmp( GetFlexControllerType( m_flexnum ), "phoneme" ) != 0)
 			{
-				if (strstr( GetFlexControllerName( m_flexnum ), "upper_raiser" ) == NULL)
+				if (strstr( GetFlexControllerName( m_flexnum ), "upper_raiser" ) == nullptr)
 				{
 					Msg( "%s:%s\n", GetFlexControllerType( m_flexnum ), GetFlexControllerName( m_flexnum ) );
 					SetFlexTarget( m_flexnum );

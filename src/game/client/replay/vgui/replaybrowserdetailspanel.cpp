@@ -249,7 +249,7 @@ CStatsPanel::CStatsPanel( Panel *pParent, ReplayHandle_t hReplay )
 		const int nCurStat = stats.Get( g_pReplayDisplayGameStats[i].m_nStat );
 		if ( !nCurStat )
 		{
-			m_paStatLabels[ i ] = NULL;
+			m_paStatLabels[ i ] = nullptr;
 			continue;
 		}
 
@@ -489,10 +489,10 @@ CTitleEditPanel::CTitleEditPanel( Panel *pParent, QueryableReplayItemHandle_t hR
 	m_hReplayItem( hReplayItem ),
 	m_pItemManager( pItemManager ),
 	m_bMouseOver( false ),
-	m_pTitleEntry( NULL ),
-	m_pHeaderLine( NULL ),
-	m_pClickToEditLabel( NULL ),
-	m_pCaratLabel( NULL )
+	m_pTitleEntry( nullptr ),
+	m_pHeaderLine( nullptr ),
+	m_pClickToEditLabel( nullptr ),
+	m_pCaratLabel( nullptr )
 {
 	ivgui()->AddTickSignal( GetVPanel(), 10 );
 }
@@ -780,7 +780,7 @@ void CPlaybackPanelMovie::FreeMovieMaterial()
 
 CCutImagePanel::CCutImagePanel( Panel *pParent, const char *pName )
 :	BaseClass( pParent, pName, "" ),
-	m_pSelectedBorder( NULL )
+	m_pSelectedBorder( nullptr )
 {
 }
 
@@ -813,10 +813,10 @@ CCutsPanel::CCutsPanel( Panel *pParent, ReplayHandle_t hReplay, int iSelectedPer
 :	BaseClass( pParent, "CutsPanel", hReplay ),
 	m_iPage( 0 ),
 	m_nVisibleButtons( 0 ),
-	m_pVerticalLine( NULL ),
-	m_pNoCutsLabel( NULL ),
-	m_pOriginalLabel( NULL ),
-	m_pCutsLabel( NULL )
+	m_pVerticalLine( nullptr ),
+	m_pNoCutsLabel( nullptr ),
+	m_pOriginalLabel( nullptr ),
+	m_pCutsLabel( nullptr )
 {
 	m_hDetailsPanel = dynamic_cast< CReplayDetailsPanel * >( pParent->GetParent() );
 
@@ -1109,9 +1109,9 @@ const CReplayPerformance *CCutsPanel::GetPerformance( int iPerformance ) const
 {
 	const CReplay *pReplay = GetGenericClassBasedReplay( m_hReplay );
 	if ( !pReplay )
-		return NULL;
+		return nullptr;
 
-	return iPerformance >= 0 ? pReplay->GetPerformance( iPerformance ) : NULL;
+	return iPerformance >= 0 ? pReplay->GetPerformance( iPerformance ) : nullptr;
 }
 
 void CCutsPanel::SelectButtonFromPerformance( int iPerformance )
@@ -1202,9 +1202,9 @@ CReplayDetailsPanel::CReplayDetailsPanel( Panel *pParent, QueryableReplayItemHan
 :	EditablePanel( pParent, "DetailsPanel" ),
 	m_hReplayItem( hReplayItem ),
 	m_pItemManager( pItemManager ),
-	m_pCutsPanel( NULL ),
+	m_pCutsPanel( nullptr ),
 	m_iSelectedPerformance( iPerformance ),
-	m_hExportMovieDialog( NULL )
+	m_hExportMovieDialog( nullptr )
 {
 	m_hReplay = pItemManager->GetItem( hReplayItem )->GetItemReplayHandle();
 
@@ -1438,9 +1438,9 @@ void CReplayDetailsPanel::ShowExportDialog()
 		}
 	}
 
-	if ( m_hExportMovieDialog == NULL )
+	if ( m_hExportMovieDialog == nullptr )
 	{
-		m_hExportMovieDialog = new FileOpenDialog(NULL, "#Replay_FindExportMovieLocation", FOD_SAVE );
+		m_hExportMovieDialog = new FileOpenDialog(nullptr, "#Replay_FindExportMovieLocation", FOD_SAVE );
 #ifdef USE_WEBM_FOR_REPLAY
 		m_hExportMovieDialog->AddFilter("*.webm", "#Replay_WebMMovieFiles", true );
 #else

@@ -56,21 +56,21 @@ int StringFieldToInt( const char *szValue, const CUtlVector<const char *>& vecVa
 // Purpose: 
 // --------------------------------------------------------------------------
 CEconItem::CEconItem()
-	: m_pCustomData( NULL )
+	: m_pCustomData( nullptr )
 	, m_ulID( INVALID_ITEM_ID )
 	, m_unStyle( 0 )
-	, m_pszSmallIcon( NULL )
-	, m_pszLargeIcon( NULL )
+	, m_pszSmallIcon( nullptr )
+	, m_pszLargeIcon( nullptr )
 {
 	Init();
 }
 
 CEconItem::CEconItem( const CEconItem& rhs )
-	: m_pCustomData( NULL )
+	: m_pCustomData( nullptr )
 	, m_ulID( INVALID_ITEM_ID )
 	, m_unStyle( 0 )
-	, m_pszSmallIcon( NULL )
-	, m_pszLargeIcon( NULL )
+	, m_pszSmallIcon( nullptr )
+	, m_pszLargeIcon( nullptr )
 {
 	Init();
 	(*this) = rhs;
@@ -180,10 +180,10 @@ CEconItem &CEconItem::operator=( const CEconItem& rhs )
 	m_dirtyBits.m_bHasAttribSingleton = false;
 
 	// Free any custom memory we've allocated. This will also remove any custom attributes.
-	if ( rhs.m_pCustomData == NULL )
+	if ( rhs.m_pCustomData == nullptr )
 	{
 		delete m_pCustomData;
-		m_pCustomData = NULL;
+		m_pCustomData = nullptr;
 	}
 	else
 	{
@@ -208,7 +208,7 @@ void CEconItem::SetItemID( itemid_t ulID )
 	uint64 ulOldID = m_ulID;
 	m_ulID = ulID;
 	// only overwrite if we don't have an original id currently and we are a new item cloned off an old item
-	if ( ulOldID != INVALID_ITEM_ID && ulOldID != ulID && ( m_pCustomData == NULL || m_pCustomData->m_ulOriginalID == INVALID_ITEM_ID ) && ulID != INVALID_ITEM_ID && ulOldID != INVALID_ITEM_ID )
+	if ( ulOldID != INVALID_ITEM_ID && ulOldID != ulID && ( m_pCustomData == nullptr || m_pCustomData->m_ulOriginalID == INVALID_ITEM_ID ) && ulID != INVALID_ITEM_ID && ulOldID != INVALID_ITEM_ID )
 	{
 		SetOriginalID( ulOldID );
 	}
@@ -221,7 +221,7 @@ void CEconItem::SetItemID( itemid_t ulID )
 // --------------------------------------------------------------------------
 itemid_t CEconItem::GetOriginalID() const
 {
-	if ( m_pCustomData != NULL && m_pCustomData->m_ulOriginalID != INVALID_ITEM_ID )
+	if ( m_pCustomData != nullptr && m_pCustomData->m_ulOriginalID != INVALID_ITEM_ID )
 		return m_pCustomData->m_ulOriginalID; 
 	return m_ulID;
 }
@@ -243,7 +243,7 @@ void CEconItem::SetOriginalID( itemid_t ulOriginalID )
 // --------------------------------------------------------------------------
 int CEconItem::GetQuantity() const
 {
-	if ( m_pCustomData != NULL )
+	if ( m_pCustomData != nullptr )
 		return m_pCustomData->m_unQuantity;
 	return 1;
 }
@@ -273,14 +273,14 @@ static const char *GetCustomNameOrAttributeDesc( const CEconItem *pItem, const C
 	{
 		// If we didn't specify the attribute in the schema we can't possibly have an
 		// answer. This isn't really an error in that case.
-		return NULL;
+		return nullptr;
 	}
 
 	const char *pszStrContents;
 	if ( FindAttribute_UnsafeBitwiseCast<CAttribute_String>( pItem, pAttrDef, &pszStrContents ) )
 		return pszStrContents;
 
-	return NULL;
+	return nullptr;
 }
 
 // --------------------------------------------------------------------------
@@ -354,7 +354,7 @@ bool CEconItem::IsEquipped() const
 // --------------------------------------------------------------------------
 bool CEconItem::IsEquippedForClass( equipped_class_t unClass ) const
 {
-	return NULL != FindEquippedInstanceForClass( unClass );
+	return nullptr != FindEquippedInstanceForClass( unClass );
 }
 
 // --------------------------------------------------------------------------
@@ -381,7 +381,7 @@ const CEconItem::EquippedInstance_t *CEconItem::FindEquippedInstanceForClass( eq
 			return &curEquipInstance;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -745,7 +745,7 @@ const char* CEconItem::FindIconURL( bool bLarge ) const
 // --------------------------------------------------------------------------
 const char *CEconItem::GetIconURLSmall() const
 {
-	if ( m_pszSmallIcon == NULL )
+	if ( m_pszSmallIcon == nullptr )
 	{
 		m_pszSmallIcon = FindIconURL( false );
 	}
@@ -758,7 +758,7 @@ const char *CEconItem::GetIconURLSmall() const
 // --------------------------------------------------------------------------
 const char *CEconItem::GetIconURLLarge() const
 {
-	if ( m_pszLargeIcon == NULL )
+	if ( m_pszLargeIcon == nullptr )
 	{
 		m_pszLargeIcon = FindIconURL( true );
 	}
@@ -822,7 +822,7 @@ CEconItem::attribute_t *CEconItem::FindDynamicAttributeInternal( const CEconItem
 			return &m_CustomAttribSingleton;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 // --------------------------------------------------------------------------
@@ -830,7 +830,7 @@ CEconItem::attribute_t *CEconItem::FindDynamicAttributeInternal( const CEconItem
 // --------------------------------------------------------------------------
 CEconItem::attribute_t &CEconItem::AddDynamicAttributeInternal()
 {
-	if ( 0 == GetDynamicAttributeCountInternal() && NULL == m_pCustomData )
+	if ( 0 == GetDynamicAttributeCountInternal() && nullptr == m_pCustomData )
 	{
 		m_dirtyBits.m_bHasAttribSingleton = true;
 		return m_CustomAttribSingleton;
@@ -953,7 +953,7 @@ void CEconItem::Compact()
 
 CEconItem* CEconItem::GetInteriorItem()
 {
-	return m_pCustomData ? m_pCustomData->m_pInteriorItem : NULL;
+	return m_pCustomData ? m_pCustomData->m_pInteriorItem : nullptr;
 }
 
 // --------------------------------------------------------------------------
@@ -1016,7 +1016,7 @@ CUtlString CEconItem::GetDebugString() const
 // --------------------------------------------------------------------------
 void CEconItem::EnsureCustomDataExists()
 {
-	if ( m_pCustomData == NULL )
+	if ( m_pCustomData == nullptr )
 	{
 		m_pCustomData = new CEconItemCustomData();
 		

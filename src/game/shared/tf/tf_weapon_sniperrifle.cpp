@@ -151,7 +151,7 @@ CTFSniperRifle::CTFSniperRifle()
 {
 // Server specific.
 #ifdef GAME_DLL
-	m_hSniperDot = NULL;
+	m_hSniperDot = nullptr;
 #else
 	m_bPlayedBell = false;
 #endif
@@ -1058,7 +1058,7 @@ void CTFSniperRifle::DestroySniperDot( void )
 	if ( m_hSniperDot )
 	{
 		UTIL_Remove( m_hSniperDot );
-		m_hSniperDot = NULL;
+		m_hSniperDot = nullptr;
 	}
 
 #endif
@@ -1088,13 +1088,13 @@ void CTFSniperRifle::UpdateSniperDot( void )
 	// Update the sniper dot.
 	if ( m_hSniperDot )
 	{
-		CBaseEntity *pEntity = NULL;
+		CBaseEntity *pEntity = nullptr;
 		if ( trace.DidHitNonWorldEntity() )
 		{
 			pEntity = trace.m_pEnt;
 			if ( !pEntity || !pEntity->m_takedamage )
 			{
-				pEntity = NULL;
+				pEntity = nullptr;
 			}
 		}
 
@@ -1277,7 +1277,7 @@ void CTFSniperRifle::ExplosiveHeadShot( CTFPlayer *pAttacker, CTFPlayer *pVictim
 		Vector vStart = pVictim->EyePosition();
 		Vector vEnd = pTFPlayer->EyePosition();
 		te_tf_particle_effects_control_point_t controlPoint = { PATTACH_ABSORIGIN, vEnd };
-		TE_TFParticleEffectComplex( filter, 0.0f, "dxhr_arm_muzzleflash", vStart, QAngle( 0, 0, 0 ), NULL, &controlPoint, pTFPlayer, PATTACH_CUSTOMORIGIN );
+		TE_TFParticleEffectComplex( filter, 0.0f, "dxhr_arm_muzzleflash", vStart, QAngle( 0, 0, 0 ), nullptr, &controlPoint, pTFPlayer, PATTACH_CUSTOMORIGIN );
 
 		pTFPlayer->EmitSound( "Weapon_Upgrade.ExplosiveHeadshot" );
 	}
@@ -1479,11 +1479,11 @@ END_DATADESC()
 CSniperDot::CSniperDot( void )
 {
 	m_vecSurfaceNormal.Init();
-	m_hTargetEnt = NULL;
+	m_hTargetEnt = nullptr;
 
 #ifdef CLIENT_DLL
-	m_hSpriteMaterial = NULL;
-	m_laserBeamEffect = NULL;
+	m_hSpriteMaterial = nullptr;
+	m_laserBeamEffect = nullptr;
 #endif
 
 
@@ -1500,7 +1500,7 @@ CSniperDot::~CSniperDot( void )
 	{
 		ParticleProp()->StopEmissionAndDestroyImmediately( m_laserBeamEffect );
 
-		m_laserBeamEffect = NULL;
+		m_laserBeamEffect = nullptr;
 	}
 #endif
 }
@@ -1515,7 +1515,7 @@ CSniperDot *CSniperDot::Create( const Vector &origin, CBaseEntity *pOwner, bool 
 // Client specific.
 #ifdef CLIENT_DLL
 
-	return NULL;
+	return nullptr;
 
 // Server specific.
 #else
@@ -1523,7 +1523,7 @@ CSniperDot *CSniperDot::Create( const Vector &origin, CBaseEntity *pOwner, bool 
 	// Create the sniper dot entity.
 	CSniperDot *pDot = static_cast<CSniperDot*>( CBaseEntity::Create( "env_sniperdot", origin, QAngle( 0.0f, 0.0f, 0.0f ) ) );
 	if ( !pDot )
-		return NULL;
+		return nullptr;
 
 	//Create the graphic
 	pDot->SetMoveType( MOVETYPE_NONE );
@@ -1853,7 +1853,7 @@ CTFSniperRifleClassic::CTFSniperRifleClassic()
 {
 	m_bCharging = false;
 #ifdef CLIENT_DLL
-	m_pChargedEffect = NULL;
+	m_pChargedEffect = nullptr;
 #endif
 }
 
@@ -1866,7 +1866,7 @@ CTFSniperRifleClassic::~CTFSniperRifleClassic()
 	if ( m_pChargedEffect )
 	{
 		ParticleProp()->StopEmissionAndDestroyImmediately( m_pChargedEffect );
-		m_pChargedEffect = NULL;
+		m_pChargedEffect = nullptr;
 	}
 #endif
 }
@@ -2150,7 +2150,7 @@ void CTFSniperRifleClassic::ManageChargeBeam( void )
 		if ( m_pChargedEffect )
 		{
 			ParticleProp()->StopEmissionAndDestroyImmediately( m_pChargedEffect );
-			m_pChargedEffect = NULL;
+			m_pChargedEffect = nullptr;
 		}
 	}
 }

@@ -88,7 +88,7 @@ DECLARE_HUD_MESSAGE( CHudDamageIndicator, Damage );
 // Purpose: 
 //-----------------------------------------------------------------------------
 CHudDamageIndicator::CHudDamageIndicator( const char *pElementName ) :
-	CHudElement( pElementName ), BaseClass(NULL, "HudDamageIndicator")
+	CHudElement( pElementName ), BaseClass(nullptr, "HudDamageIndicator")
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -154,7 +154,7 @@ void CHudDamageIndicator::GetDamagePosition( const Vector &vecDelta, float flRad
 	QAngle playerAngles = MainViewAngles();
 
 	Vector forward, right, up(0,0,1);
-	AngleVectors (playerAngles, &forward, NULL, NULL );
+	AngleVectors (playerAngles, &forward, nullptr, nullptr );
 	forward.z = 0;
 	VectorNormalize(forward);
 	CrossProduct( up, forward, right );
@@ -182,7 +182,7 @@ void CHudDamageIndicator::GetDamagePosition( const Vector &vecDelta, float flRad
 void CHudDamageIndicator::DrawDamageIndicator(int x0, int y0, int x1, int y1, float alpha, float flRotation )
 {
 	CMatRenderContextPtr pRenderContext( materials );
-	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, m_WhiteAdditiveMaterial );
+	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, m_WhiteAdditiveMaterial );
 
 	// Get the corners, since they're being rotated
 	int wide = x1 - x0;

@@ -303,12 +303,12 @@ public:
 	// particular id (such as the origin surface). This function finds the closest intersection.
 	void Trace4Rays(const FourRays &rays, fltx4 TMin, fltx4 TMax,int DirectionSignMask,
 					RayTracingResult *rslt_out,
-					int32 skip_id=-1, ITransparentTriangleCallback *pCallback = NULL);
+					int32 skip_id=-1, ITransparentTriangleCallback *pCallback = nullptr);
 
 	// higher level intersection routine that handles computing the mask and handling rays which do not match in direciton sign
 	void Trace4Rays(const FourRays &rays, fltx4 TMin, fltx4 TMax,
 					RayTracingResult *rslt_out,
-					int32 skip_id=-1, ITransparentTriangleCallback *pCallback = NULL);
+					int32 skip_id=-1, ITransparentTriangleCallback *pCallback = nullptr);
 
 	// compute virtual light sources to model inter-reflection
 	void ComputeVirtualLightSources(void);

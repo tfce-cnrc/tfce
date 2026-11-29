@@ -43,7 +43,7 @@
 // ------------------------------------------------------------------------------------ //
 // InterfaceReg.
 // ------------------------------------------------------------------------------------ //
-InterfaceReg *InterfaceReg::s_pInterfaceRegs = NULL;
+InterfaceReg *InterfaceReg::s_pInterfaceRegs = nullptr;
 
 InterfaceReg::InterfaceReg( InstantiateInterfaceFn fn, const char *pName ) :
 	m_pName(pName)
@@ -85,7 +85,7 @@ void* CreateInterfaceInternal( const char *pName, int *pReturnCode )
 	{
 		*pReturnCode = IFACE_FAILED;
 	}
-	return NULL;	
+	return nullptr;	
 }
 
 void* CreateInterface( const char *pName, int *pReturnCode )
@@ -101,18 +101,18 @@ void *GetModuleHandle(const char *name)
 {
 	void *handle;
 
-	if( name == NULL )
+	if( name == nullptr )
 	{
 		// hmm, how can this be handled under linux....
 		// is it even needed?
-		return NULL;
+		return nullptr;
 	}
 
-    if( (handle=dlopen(name, RTLD_NOW))==NULL)
+    if( (handle=dlopen(name, RTLD_NOW))==nullptr)
     {
             printf("DLOPEN Error:%s\n",dlerror());
             // couldn't open this file
-            return NULL;
+            return nullptr;
     }
 
 	// read "man dlopen" for details
@@ -240,7 +240,7 @@ HMODULE Sys_LoadLibrary( const char *pLibraryName, Sys_Flags flags )
 	if ( !ret && !( flags & SYS_NOLOAD ) )
 	{
 		const char *pError = dlerror();
-		if ( pError && ( strstr( pError, "No such file" ) == 0 ) && ( strstr( pError, "image not found" ) == 0 ) )
+		if ( pError && ( strstr( pError, "No such file" ) == nullptr ) && ( strstr( pError, "image not found" ) == nullptr ) )
 		{
 			Msg( " failed to dlopen %s error=%s\n", str, pError );
 		}
@@ -274,7 +274,7 @@ CSysModule *Sys_LoadModule( const char *pModuleName, Sys_Flags flags /* = SYS_NO
 		}
 
 		char szAbsoluteModuleName[1024];
-		if ( strstr( pModuleName, PLATFORM_BIN_DIR ) != NULL )
+		if ( strstr( pModuleName, PLATFORM_BIN_DIR ) != nullptr )
 		{
 			// don't make bin/bin path
 			Q_snprintf( szAbsoluteModuleName, sizeof( szAbsoluteModuleName ), "%s" CORRECT_PATH_SEPARATOR_S "%s", szCwd, pModuleName );
@@ -401,7 +401,7 @@ void Sys_UnloadModule( CSysModule *pModule )
 CreateInterfaceFn Sys_GetFactory( CSysModule *pModule )
 {
 	if ( !pModule )
-		return NULL;
+		return nullptr;
 
 	HMODULE	hDLL = reinterpret_cast<HMODULE>(pModule);
 #ifdef _WIN32
@@ -464,7 +464,7 @@ bool Sys_LoadInterface(
 		return false;
 	}
 
-	*pOutInterface = fn( pInterfaceVersionName, NULL );
+	*pOutInterface = fn( pInterfaceVersionName, nullptr );
 	if ( !( *pOutInterface ) )
 	{
 		Sys_UnloadModule( pMod );
@@ -486,7 +486,7 @@ bool Sys_LoadInterface(
 //-----------------------------------------------------------------------------
 CDllDemandLoader::CDllDemandLoader( char const *pchModuleName ) : 
 	m_pchModuleName( pchModuleName ), 
-	m_hModule( 0 ),
+	m_hModule( nullptr ),
 	m_bLoadAttempted( false )
 {
 }
@@ -506,7 +506,7 @@ CreateInterfaceFn CDllDemandLoader::GetFactory()
 
 	if ( !m_hModule )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	return Sys_GetFactory( m_hModule );
@@ -517,7 +517,7 @@ void CDllDemandLoader::Unload()
 	if ( m_hModule )
 	{
 		Sys_UnloadModule( m_hModule );
-		m_hModule = 0;
+		m_hModule = nullptr;
 	}
 }
 

@@ -191,7 +191,7 @@ public:
 	{
 		MEM_ALLOC_CREDIT();
 		void *pReturn = m_QueuedRopeMemory[m_nCurrentStack].Alloc( bytes, false );
-		if( pReturn == NULL )
+		if( pReturn == nullptr )
 		{
 			int iMaxSize = m_QueuedRopeMemory[m_nCurrentStack].GetMaxSize();
 			Warning( "Overflowed rope queued rendering memory stack. Needed %llu, have %d/%d\n", (uint64)bytes, iMaxSize - m_QueuedRopeMemory[m_nCurrentStack].GetUsed(), iMaxSize );
@@ -281,7 +281,7 @@ private:
 	{
 		RopeRenderData_t *pCaches;
 		int iCacheCount;
-		RopeQueuedRenderCache_t( void ) : pCaches(NULL), iCacheCount(0) { };
+		RopeQueuedRenderCache_t( void ) : pCaches(nullptr), iCacheCount(0) { };
 	};
 
 	CUtlLinkedList<RopeQueuedRenderCache_t> m_RopeQueuedRenderCaches;
@@ -313,7 +313,7 @@ CRopeManager::CRopeManager()
 	m_aRenderCache.Purge();
 	m_aSegmentCache.Purge();
 	m_nSegmentCacheCount = 0;
-	m_pDepthWriteMaterial = NULL;
+	m_pDepthWriteMaterial = nullptr;
 	m_bDrawHolidayLights = false;
 	m_bHolidayInitialized = false;
 	m_nHolidayLightsStyle = 0;
@@ -481,7 +481,7 @@ void CRopeManager::DrawRenderCache_NonQueued( bool bShadowDepth, RopeRenderData_
 			}
 		}
 
-		if ( materials->GetRenderContext()->GetCallQueue() != NULL && pBuildRopeQueuedData == NULL )
+		if ( materials->GetRenderContext()->GetCallQueue() != nullptr && pBuildRopeQueuedData == nullptr )
 		{
 			// We build ropes outside of queued mode for holidy lights
 			// But we don't want to render them
@@ -534,7 +534,7 @@ void CRopeManager::DrawRenderCache( bool bShadowDepth )
 	Vector vOrigin = CurrentViewOrigin();
 
 	ICallQueue *pCallQueue;
-	if( r_queued_ropes.GetBool() && (pCallQueue = materials->GetRenderContext()->GetCallQueue()) != NULL )
+	if( r_queued_ropes.GetBool() && (pCallQueue = materials->GetRenderContext()->GetCallQueue()) != nullptr )
 	{
 		//material queue available and desired
 		CRopeManager::RopeRenderData_t *pRenderCache = m_aRenderCache.Base();
@@ -592,7 +592,7 @@ void CRopeManager::DrawRenderCache( bool bShadowDepth )
 			for( int j = 0; j != iCacheCount; ++j )
 			{
 				C_RopeKeyframe *pRope = pReadCache->m_aCache[j];
-				if( pRope == NULL )
+				if( pRope == nullptr )
 					continue;
 
 				pWriteCache->m_aCache[pWriteCache->m_nCacheCount] = pRope;
@@ -625,12 +625,12 @@ void CRopeManager::DrawRenderCache( bool bShadowDepth )
 		if ( IsHolidayLightMode() )
 		{
 			// With holiday lights we need to also build the ropes non-queued without rendering them
-			DrawRenderCache_NonQueued( bShadowDepth, m_aRenderCache.Base(), iRenderCacheCount, vForward, vOrigin, NULL );
+			DrawRenderCache_NonQueued( bShadowDepth, m_aRenderCache.Base(), iRenderCacheCount, vForward, vOrigin, nullptr );
 		}
 	}
 	else
 	{
-		DrawRenderCache_NonQueued( bShadowDepth, m_aRenderCache.Base(), iRenderCacheCount, vForward, vOrigin, NULL );
+		DrawRenderCache_NonQueued( bShadowDepth, m_aRenderCache.Base(), iRenderCacheCount, vForward, vOrigin, nullptr );
 	}
 }
 
@@ -691,7 +691,7 @@ void CRopeManager::RenderNonSolidRopes( IMatRenderContext *pRenderContext, IMate
 {
 	// Render the solid portion of the ropes.
 	CMeshBuilder meshBuilder;
-	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, pMaterial );
+	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, pMaterial );
 	meshBuilder.Begin( pMesh, MATERIAL_TRIANGLES, nVertCount, nIndexCount );
 
 	CBeamSegDraw beamSegment;
@@ -720,7 +720,7 @@ void CRopeManager::RenderSolidRopes( IMatRenderContext *pRenderContext, IMateria
 {
 	// Render the solid portion of the ropes.
 	CMeshBuilder meshBuilder;
-	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, pMaterial );
+	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, pMaterial );
 	meshBuilder.Begin( pMesh, MATERIAL_TRIANGLES, nVertCount, nIndexCount );
 
 	CBeamSegDraw beamSegment;
@@ -801,7 +801,7 @@ RopeSegData_t *CRopeManager::GetNextSegmentFromCache( void )
 	if ( m_nSegmentCacheCount >= m_aSegmentCache.Count() )
 	{
 		Warning( "CRopeManager::GetNextSegmentFromCache too many segments for cache!\n" );
-		return NULL;
+		return nullptr;
 	}
 
 	++m_nSegmentCacheCount;
@@ -825,7 +825,7 @@ void CRopeManager::RemoveRopeFromQueuedRenderCaches( C_RopeKeyframe *pRope )
 			{
 				if( pCache->m_aCache[j] == pRope )
 				{
-					pCache->m_aCache[j] = NULL;
+					pCache->m_aCache[j] = nullptr;
 				}
 			}
 		}
@@ -1042,11 +1042,11 @@ C_RopeKeyframe::C_RopeKeyframe()
 	m_bEndPointAttachmentPositionsDirty = true;
 	m_bEndPointAttachmentAnglesDirty = true;
 	m_PhysicsDelegate.m_pKeyframe = this;
-	m_pMaterial = NULL;
+	m_pMaterial = nullptr;
 	m_bPhysicsInitted = false;
 	m_RopeFlags = 0;
 	m_TextureHeight = 1;
-	m_hStartPoint = m_hEndPoint = NULL;
+	m_hStartPoint = m_hEndPoint = nullptr;
 	m_iStartAttachment = m_iEndAttachment = 0;
 	m_vColorMod.Init( 1, 1, 1 );
 	m_nLinksTouchingSomething = 0;
@@ -1074,7 +1074,7 @@ C_RopeKeyframe::~C_RopeKeyframe()
 	if ( m_pBackMaterial )
 	{
 		m_pBackMaterial->DecrementReferenceCount();
-		m_pBackMaterial = NULL;
+		m_pBackMaterial = nullptr;
 	}
 }
 
@@ -1092,7 +1092,7 @@ C_RopeKeyframe* C_RopeKeyframe::Create(
 {
 	C_RopeKeyframe *pRope = new C_RopeKeyframe;
 
-	pRope->InitializeAsClientEntity( NULL, RENDER_GROUP_OPAQUE_ENTITY );
+	pRope->InitializeAsClientEntity( nullptr, RENDER_GROUP_OPAQUE_ENTITY );
 	
 	if ( pStartEnt )
 	{
@@ -1324,7 +1324,7 @@ void C_RopeKeyframe::FinishInit( const char *pMaterialName )
 	
 	m_pBackMaterial = materials->FindMaterial( backName, TEXTURE_GROUP_OTHER, false );
 	if ( IsErrorMaterial( m_pBackMaterial ) )
-		m_pBackMaterial = NULL;
+		m_pBackMaterial = nullptr;
 
 	if ( m_pBackMaterial )
 	{
@@ -1971,8 +1971,8 @@ bool C_RopeKeyframe::GetEndPointPos( int iPt, Vector &vPos )
 	// By caching the results here, we avoid doing this a bunch of times per frame.
 	if ( m_bEndPointAttachmentPositionsDirty )
 	{
-		CalculateEndPointAttachment( m_hStartPoint, m_iStartAttachment, m_vCachedEndPointAttachmentPos[0], NULL );
-		CalculateEndPointAttachment( m_hEndPoint, m_iEndAttachment, m_vCachedEndPointAttachmentPos[1], NULL );
+		CalculateEndPointAttachment( m_hStartPoint, m_iStartAttachment, m_vCachedEndPointAttachmentPos[0], nullptr );
+		CalculateEndPointAttachment( m_hEndPoint, m_iEndAttachment, m_vCachedEndPointAttachmentPos[1], nullptr );
 		m_bEndPointAttachmentPositionsDirty = false;
 	}
 
@@ -2050,7 +2050,7 @@ void C_RopeKeyframe::CalcLightValues()
 	for( int i=0; i < m_RopePhysics.NumNodes(); i++ )
 	{
 		const Vector &vPos = m_RopePhysics.GetNode(i)->m_vPredicted;
-		engine->ComputeLighting( vPos, NULL, true, m_LightValues[i], boxColors );
+		engine->ComputeLighting( vPos, nullptr, true, m_LightValues[i], boxColors );
 
 		if ( !rope_averagelight.GetInt() )
 		{

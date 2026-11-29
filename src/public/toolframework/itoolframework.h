@@ -33,7 +33,7 @@ struct BaseEntityRecordingState_t
 {
 	BaseEntityRecordingState_t() :	
 		m_flTime( 0.0f ),
-		m_pModelName( 0 ),
+		m_pModelName( nullptr ),
 		m_nOwner( -1 ),
 		m_nEffects( 0 ),
 		m_bVisible( false ),

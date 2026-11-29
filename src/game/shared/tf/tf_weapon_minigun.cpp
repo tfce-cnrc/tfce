@@ -79,14 +79,14 @@ END_DATADESC()
 CTFMinigun::CTFMinigun()
 {
 #ifdef CLIENT_DLL
-	m_pSoundCur = NULL;
+	m_pSoundCur = nullptr;
 
-	m_hEjectBrassWeapon = NULL;
-	m_pEjectBrassEffect = NULL;
+	m_hEjectBrassWeapon = nullptr;
+	m_pEjectBrassEffect = nullptr;
 	m_iEjectBrassAttachment = -1;
 
-	m_hMuzzleEffectWeapon = NULL;
-	m_pMuzzleEffect = NULL;
+	m_hMuzzleEffectWeapon = nullptr;
+	m_pMuzzleEffect = nullptr;
 	m_iMuzzleAttachment = -1;
 
 	ListenForGameEvent( "teamplay_round_active" );
@@ -147,7 +147,7 @@ void CTFMinigun::WeaponReset( void )
 	if ( m_pSoundCur )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pSoundCur );
-		m_pSoundCur = NULL;
+		m_pSoundCur = nullptr;
 	}
 
 	m_iMinigunSoundCur = -1;
@@ -502,8 +502,8 @@ void CTFMinigun::RingOfFireAttack( int nDamage )
 	const float flFireRadius = 135.0f;
 	const float flFireRadiusSqr = flFireRadius * flFireRadius;
 
-	CBaseEntity *pEntity = NULL;
-	for ( CEntitySphereQuery sphere( vOrigin, flFireRadius ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
+	CBaseEntity *pEntity = nullptr;
+	for ( CEntitySphereQuery sphere( vOrigin, flFireRadius ); (pEntity = sphere.GetCurrentEntity()) != nullptr; sphere.NextEntity() )
 	{
 		// Skip players on the same team or who are invuln
 		CTFPlayer *pVictim = ToTFPlayer( pEntity );
@@ -625,7 +625,7 @@ void CTFMinigun::AttackEnemyProjectiles( void )
 
 					EmitSound( "Halloween.HeadlessBossAxeHitWorld" );
 
-					CTF_GameStats.Event_PlayerAwardBonusPoints( pPlayer, NULL, 2 );
+					CTF_GameStats.Event_PlayerAwardBonusPoints( pPlayer, nullptr, 2 );
 
 					// Weaker version has a longer cooldown
 					if ( iAttackProjectiles < 2 )
@@ -1185,7 +1185,7 @@ void CTFMinigun::UpdateOnRemove( void )
 	if ( m_pSoundCur )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pSoundCur );
-		m_pSoundCur = NULL;
+		m_pSoundCur = nullptr;
 	}
 
 	// Force the particle system off.
@@ -1262,7 +1262,7 @@ void CTFMinigun::StartBrassEffect()
 	}
 
 	// Start the brass ejection, if a system hasn't already been started.
-	if ( m_iEjectBrassAttachment > 0 && m_pEjectBrassEffect == NULL )
+	if ( m_iEjectBrassAttachment > 0 && m_pEjectBrassEffect == nullptr )
 	{
 		m_pEjectBrassEffect = m_hEjectBrassWeapon->ParticleProp()->Create( "eject_minigunbrass", PATTACH_POINT_FOLLOW, m_iEjectBrassAttachment );
 	}
@@ -1294,7 +1294,7 @@ void CTFMinigun::StartMuzzleEffect()
 	}
 
 	// Start the muzzle flash, if a system hasn't already been started.
-	if ( m_iMuzzleAttachment > 0 && m_pMuzzleEffect == NULL )
+	if ( m_iMuzzleAttachment > 0 && m_pMuzzleEffect == nullptr )
 	{
 		m_pMuzzleEffect = m_hMuzzleEffectWeapon->ParticleProp()->Create( "muzzle_minigun_constant", PATTACH_POINT_FOLLOW, m_iMuzzleAttachment );
 	}
@@ -1312,8 +1312,8 @@ void CTFMinigun::StopBrassEffect()
 	if ( m_pEjectBrassEffect )
 	{
 		m_hEjectBrassWeapon->ParticleProp()->StopEmission( m_pEjectBrassEffect );
-		m_hEjectBrassWeapon = NULL;
-		m_pEjectBrassEffect = NULL;
+		m_hEjectBrassWeapon = nullptr;
+		m_pEjectBrassEffect = nullptr;
 	}
 }
 
@@ -1329,8 +1329,8 @@ void CTFMinigun::StopMuzzleEffect()
 	if ( m_pMuzzleEffect )
 	{
 		m_hMuzzleEffectWeapon->ParticleProp()->StopEmission( m_pMuzzleEffect );
-		m_hMuzzleEffectWeapon = NULL;
-		m_pMuzzleEffect		  = NULL;
+		m_hMuzzleEffectWeapon = nullptr;
+		m_pMuzzleEffect		  = nullptr;
 	}
 }
 
@@ -1339,7 +1339,7 @@ void CTFMinigun::StopMuzzleEffect()
 //-----------------------------------------------------------------------------
 void CTFMinigun::HandleBrassEffect()
 {
-	if ( m_iWeaponState == AC_STATE_FIRING && m_pEjectBrassEffect == NULL )
+	if ( m_iWeaponState == AC_STATE_FIRING && m_pEjectBrassEffect == nullptr )
 	{
 		StartBrassEffect();
 	}
@@ -1354,7 +1354,7 @@ void CTFMinigun::HandleBrassEffect()
 //-----------------------------------------------------------------------------
 void CTFMinigun::HandleMuzzleEffect()
 {
-	if ( m_iWeaponState == AC_STATE_FIRING && m_pMuzzleEffect == NULL )
+	if ( m_iWeaponState == AC_STATE_FIRING && m_pMuzzleEffect == nullptr )
 	{
 		StartMuzzleEffect();
 	}
@@ -1507,7 +1507,7 @@ void CTFMinigun::WeaponSoundUpdate()
 	{
 		// Stop the previous sound immediately
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pSoundCur );
-		m_pSoundCur = NULL;
+		m_pSoundCur = nullptr;
 	}
 	m_iMinigunSoundCur = iSound;
 	// if there's no sound to play for current state, we're done
@@ -1536,7 +1536,7 @@ void CTFMinigun::PlayStopFiringSound()
 	if ( m_pSoundCur )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pSoundCur );
-		m_pSoundCur = NULL;
+		m_pSoundCur = nullptr;
 	}
 
 	m_iMinigunSoundCur = SPECIAL2;

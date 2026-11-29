@@ -184,7 +184,7 @@ void CItemEffectMeterManager::FireGameEvent( IGameEvent *event )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudItemEffectMeter::CHudItemEffectMeter( const char *pszElementName, C_TFPlayer* pPlayer ) : CHudElement( pszElementName ), BaseClass( NULL, "HudItemEffectMeter" )
+CHudItemEffectMeter::CHudItemEffectMeter( const char *pszElementName, C_TFPlayer* pPlayer ) : CHudElement( pszElementName ), BaseClass( nullptr, "HudItemEffectMeter" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -198,7 +198,7 @@ CHudItemEffectMeter::CHudItemEffectMeter( const char *pszElementName, C_TFPlayer
 	m_flOldProgress = 1.f;
 	m_nState		= -1;
 
-	m_pItemEffectIcon = NULL;
+	m_pItemEffectIcon = nullptr;
 
 	RegisterForRenderGroup( "inspect_panel" );
 }
@@ -270,8 +270,8 @@ void CHudItemEffectMeter::CreateHudElementsForClass( C_TFPlayer* pPlayer, CUtlVe
 	switch ( iClass )
 	{
 	case TF_CLASS_SCOUT:
-		DECLARE_ITEM_EFFECT_METER( CTFBat_Wood, TF_WEAPON_BAT_WOOD, true, NULL );
-		DECLARE_ITEM_EFFECT_METER( CTFBat_Giftwrap, TF_WEAPON_BAT_GIFTWRAP, true, NULL );
+		DECLARE_ITEM_EFFECT_METER( CTFBat_Wood, TF_WEAPON_BAT_WOOD, true, nullptr );
+		DECLARE_ITEM_EFFECT_METER( CTFBat_Giftwrap, TF_WEAPON_BAT_GIFTWRAP, true, nullptr );
 		DECLARE_ITEM_EFFECT_METER( CTFLunchBox_Drink, TF_WEAPON_LUNCHBOX, true, "resource/UI/HudItemEffectMeter_Scout.res" );
 		DECLARE_ITEM_EFFECT_METER( CTFJarMilk, TF_WEAPON_JAR_MILK, true, "resource/UI/HudItemEffectMeter_Scout.res" );
 		DECLARE_ITEM_EFFECT_METER( CTFCleaver, TF_WEAPON_CLEAVER, true, "resource/UI/HudItemEffectMeter_Cleaver.res" );
@@ -286,20 +286,20 @@ void CHudItemEffectMeter::CreateHudElementsForClass( C_TFPlayer* pPlayer, CUtlVe
 
 	case TF_CLASS_SNIPER:
 	{
-		DECLARE_ITEM_EFFECT_METER( CTFJar, TF_WEAPON_JAR, true, NULL );
+		DECLARE_ITEM_EFFECT_METER( CTFJar, TF_WEAPON_JAR, true, nullptr );
 		DECLARE_ITEM_EFFECT_METER( CTFSniperRifleDecap, TF_WEAPON_SNIPERRIFLE_DECAP, false, "resource/UI/HudItemEffectMeter_Sniper.res" );
 		DECLARE_ITEM_EFFECT_METER( CTFSniperRifle, TF_WEAPON_SNIPERRIFLE, true, "resource/UI/HudItemEffectMeter_SniperFocus.res" );
-		DECLARE_ITEM_EFFECT_METER( CTFChargedSMG, TF_WEAPON_CHARGED_SMG, false, NULL );
+		DECLARE_ITEM_EFFECT_METER( CTFChargedSMG, TF_WEAPON_CHARGED_SMG, false, nullptr );
 		lambdaAddItemEffectMeter( "tf_wearable_razorback", true );
 		break;
 	}
 	case TF_CLASS_DEMOMAN:
 		DECLARE_ITEM_EFFECT_METER( CTFSword, TF_WEAPON_SWORD, false, "resource/UI/HudItemEffectMeter_Demoman.res" );
-		DECLARE_ITEM_EFFECT_METER( CTFStickBomb, TF_WEAPON_STICKBOMB, true, NULL );
+		DECLARE_ITEM_EFFECT_METER( CTFStickBomb, TF_WEAPON_STICKBOMB, true, nullptr );
 		break;
 
 	case TF_CLASS_SOLDIER:
-		DECLARE_ITEM_EFFECT_METER( CTFBuffItem, TF_WEAPON_BUFF_ITEM, true, NULL );
+		DECLARE_ITEM_EFFECT_METER( CTFBuffItem, TF_WEAPON_BUFF_ITEM, true, nullptr );
 		DECLARE_ITEM_EFFECT_METER( CTFParticleCannon, TF_WEAPON_PARTICLE_CANNON, false, "resource/UI/HUDItemEffectMeter_ParticleCannon.res" );
 		DECLARE_ITEM_EFFECT_METER( CTFRaygun, TF_WEAPON_RAYGUN, false, "resource/UI/HUDItemEffectMeter_Raygun.res" );
 		break;
@@ -771,7 +771,7 @@ CTFSword* CHudItemEffectMeter_Weapon<CTFSword>::GetWeapon( void )
 		m_hWeapon = dynamic_cast<CTFSword*>( m_pPlayer->Weapon_OwnsThisID( m_iWeaponID ) );
 
 		if ( m_hWeapon && !m_hWeapon->CanDecapitate() )
-			m_hWeapon = NULL;
+			m_hWeapon = nullptr;
 
 		if ( !m_hWeapon )
 		{
@@ -1572,7 +1572,7 @@ bool CHudItemEffectMeter_Weapon<CTFSpellBook>::ShouldDraw( void )
 //-----------------------------------------------------------------------------
 CHudItemEffectMeter_ItemAttribute::CHudItemEffectMeter_ItemAttribute( const char *pszElementName, C_TFPlayer *pPlayer, loadout_positions_t iLoadoutSlot, const char *pszLabelText /*= NULL*/, bool bBeeps /*= true*/ )
 	: CHudItemEffectMeter( pszElementName, pPlayer )
-	, m_pMeterEntity( NULL )
+	, m_pMeterEntity( nullptr )
 {
 	m_iLoadoutSlot = iLoadoutSlot;
 	CBaseEntity* pEntity = pPlayer->GetEntityForLoadoutSlot( m_iLoadoutSlot, true );
@@ -1601,7 +1601,7 @@ CHudItemEffectMeter_ItemAttribute::CHudItemEffectMeter_ItemAttribute( const char
 
 const IHasGenericMeter *CHudItemEffectMeter_ItemAttribute::GetItem()
 {
-	return m_hEntity.Get() ? m_pMeterEntity : NULL;
+	return m_hEntity.Get() ? m_pMeterEntity : nullptr;
 }
 
 //-----------------------------------------------------------------------------

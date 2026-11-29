@@ -62,7 +62,7 @@ CTFBuffItem::CTFBuffItem()
 #ifdef CLIENT_DLL
 	ListenForGameEvent( "deploy_buff_banner" );
 	m_iBuffType = -1;
-	m_hBannerEntity = NULL;
+	m_hBannerEntity = nullptr;
 #endif
 	m_bPlayingHorn = false;
 
@@ -78,7 +78,7 @@ CTFBuffItem::~CTFBuffItem()
 	if ( m_hBannerEntity )
 	{
 		m_hBannerEntity->Release();
-		m_hBannerEntity = NULL;
+		m_hBannerEntity = nullptr;
 	}
 #endif
 }
@@ -294,7 +294,7 @@ void CTFBuffItem::CreateBanner()
 {
 #ifdef CLIENT_DLL
 
-	if ( m_hBannerEntity == NULL )
+	if ( m_hBannerEntity == nullptr )
 	{
 		CTFPlayer* pPlayer = ToTFPlayer( GetPlayerOwner() );
 		if ( !pPlayer || !pPlayer->IsAlive() )
@@ -332,7 +332,7 @@ void CTFBuffItem::NotifyShouldTransmit( ShouldTransmitState_t state )
 		if ( m_hBannerEntity )
 		{
 			m_hBannerEntity->Release();
-			m_hBannerEntity = NULL;
+			m_hBannerEntity = nullptr;
 		}
 	}
 

@@ -14,7 +14,7 @@
 class CIconRenderReceiver : public IAsyncTextureOperationReceiver
 {
 public:
-	CIconRenderReceiver() : m_pTex( NULL ) { }
+	CIconRenderReceiver() : m_pTex( nullptr ) { }
 
 protected:
 	virtual ~CIconRenderReceiver() { SafeRelease( &m_pTex ); }

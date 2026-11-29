@@ -378,7 +378,7 @@ void CTFFlareGun::StopCharge( void )
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pChargeLoop );
 	}
 
-	m_pChargeLoop = NULL;
+	m_pChargeLoop = nullptr;
 
 	StopChargeEffects();
 #endif
@@ -529,7 +529,7 @@ void CTFFlareGun_Revenge::ChargePostFrame( void )
 			// Extinguish friends
 			Vector vecEye = pOwner->EyePosition();
 			Vector vecForward, vecRight, vecUp;
-			AngleVectors( pOwner->EyeAngles(), &vecForward, NULL, NULL );
+			AngleVectors( pOwner->EyeAngles(), &vecForward, nullptr, nullptr );
 
 			const Vector vHull = Vector( 16.0f, 16.0f, 16.0f );
 

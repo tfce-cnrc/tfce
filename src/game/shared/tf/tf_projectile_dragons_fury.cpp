@@ -319,7 +319,7 @@ public:
 		Vector vEnd = vStart + ( pTarget->WorldSpaceCenter() - vStart ).Normalized() * GetDamageRadius();
 		const char *pszHitEffect = "torch_player_burn";
 		te_tf_particle_effects_control_point_t controlPoint = { PATTACH_ABSORIGIN, vEnd };
-		TE_TFParticleEffectComplex( filter, 0.0f, pszHitEffect, vEnd, QAngle( 0, 0, 0 ), NULL, &controlPoint, pTarget, PATTACH_CUSTOMORIGIN );
+		TE_TFParticleEffectComplex( filter, 0.0f, pszHitEffect, vEnd, QAngle( 0, 0, 0 ), nullptr, &controlPoint, pTarget, PATTACH_CUSTOMORIGIN );
 
 		bool bBonusDamage = false;
 
@@ -412,7 +412,7 @@ public:
 				{
 					EmitSound_t params;
 					params.m_flSoundTime = 0;
-					params.m_pflSoundDuration = 0;
+					params.m_pflSoundDuration = nullptr;
 					params.m_pSoundName = "Weapon_DragonsFury.BonusDamage";
 					pTarget->EmitSound( filterImpact, pTarget->entindex(), params );
 				}
@@ -422,7 +422,7 @@ public:
 				{
 					EmitSound_t params;
 					params.m_flSoundTime = 0;
-					params.m_pflSoundDuration = 0;
+					params.m_pflSoundDuration = nullptr;
 					params.m_pSoundName = "Weapon_DragonsFury.BonusDamagePain";
 
 					CSingleUserRecipientFilter filterVictim( pTFPlayer );
@@ -438,7 +438,7 @@ public:
 			// sound effects
 			EmitSound_t params;
 			params.m_flSoundTime = 0;
-			params.m_pflSoundDuration = 0;
+			params.m_pflSoundDuration = nullptr;
 			params.m_pSoundName = "Weapon_DragonsFury.BonusDamageHit";
 
 			CSingleUserRecipientFilter filterShooter( pTFOwner );
@@ -507,7 +507,7 @@ public:
 			m_bTempProjCreated = true;
 
 			int nModelIndex = modelinfo->GetModelIndex( "models/empty.mdl" );
-			C_LocalTempEntity* pClientFireball = tempents->ClientProjectile( m_vecSpawnOrigin, m_vecInitialVelocity, vec3_origin, nModelIndex, 2.f, GetOwnerEntity(), NULL, GetParticle( IsCritical() ) );
+			C_LocalTempEntity* pClientFireball = tempents->ClientProjectile( m_vecSpawnOrigin, m_vecInitialVelocity, vec3_origin, nModelIndex, 2.f, GetOwnerEntity(), nullptr, GetParticle( IsCritical() ) );
 			Assert( pClientFireball );
 			if ( pClientFireball )
 			{
@@ -556,7 +556,7 @@ protected:
 
 private:
 #ifdef CLIENT_DLL
-	dlight_t*			m_pDynamicLight = NULL;
+	dlight_t*			m_pDynamicLight = nullptr;
 	bool				m_bNearMiss = false;
 	float				m_flLastNearMissCheck = 0.f;
 	float				m_flTempProjCreationTime = 0.f;

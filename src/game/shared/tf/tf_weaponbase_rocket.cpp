@@ -260,7 +260,7 @@ CTFBaseRocket *CTFBaseRocket::Create( CBaseEntity *pLauncher, const char *pszCla
 {
 	CTFBaseRocket *pRocket = static_cast<CTFBaseRocket*>( CBaseEntity::Create( pszClassname, vecOrigin, vecAngles, pOwner ) );
 	if ( !pRocket )
-		return NULL;
+		return nullptr;
 
 	pRocket->SetLauncher( pLauncher );
 
@@ -398,7 +398,7 @@ void CTFBaseRocket::Destroy( bool bBlinkOut, bool bBreakRocket )
 	// Kill it
 	SetThink( &BaseClass::SUB_Remove );
 	SetNextThink( gpGlobals->curtime );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	AddEffects( EF_NODRAW );
 
 	if ( bBlinkOut )
@@ -522,7 +522,7 @@ void CTFBaseRocket::Explode( trace_t *pTrace, CBaseEntity *pOther )
 		}
 
 		CTakeDamageInfo info( this, pAttacker, GetOriginalLauncher(), vec3_origin, vecOrigin, GetDamage(), GetDamageType(), GetDamageCustom() );
-		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, NULL, TF_ROCKET_RADIUS_FOR_RJS, GetDamageForceScale() );
+		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, nullptr, TF_ROCKET_RADIUS_FOR_RJS, GetDamageForceScale() );
 		TFGameRules()->RadiusDamage( radiusinfo );
 
 		if ( hFireworksTarget && !hFireworksTarget->IsAlive() )
@@ -689,7 +689,7 @@ USER_MESSAGE( BreakModelRocketDud )
 	breakablepropparams_t breakParams( vecOrigin, vecAngles, vecBreakVelocity, angularImpulse );
 	breakParams.impactEnergyScale = 1.0f;
 
-	CreateGibsFromList( aGibs, nModelIndex, NULL, breakParams, NULL, -1 , false, true );
+	CreateGibsFromList( aGibs, nModelIndex, nullptr, breakParams, nullptr, -1 , false, true );
 }
 
 #endif

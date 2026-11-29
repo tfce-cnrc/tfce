@@ -120,14 +120,14 @@ class CMainMenuToolTip : public vgui::BaseTooltip
 {
 	DECLARE_CLASS_SIMPLE( CMainMenuToolTip, vgui::BaseTooltip );
 public:
-	CMainMenuToolTip(vgui::Panel *parent, const char *text = NULL) : vgui::BaseTooltip( parent, text )
+	CMainMenuToolTip(vgui::Panel *parent, const char *text = nullptr) : vgui::BaseTooltip( parent, text )
 	{
-		m_pEmbeddedPanel = NULL;
+		m_pEmbeddedPanel = nullptr;
 	}
 	virtual ~CMainMenuToolTip() {}
 
 	void SetText(const char *text) override;
-	const char *GetText() override { return NULL; }
+	const char *GetText() override { return nullptr; }
 
 	void HideTooltip() override;
 	void PerformLayout() override;
@@ -148,7 +148,7 @@ class CTFTextToolTip : public CMainMenuToolTip
 {
 	DECLARE_CLASS_SIMPLE( CTFTextToolTip, CMainMenuToolTip );
 public:
-	CTFTextToolTip(vgui::Panel *parent, const char *text = NULL) : CMainMenuToolTip( parent, text )
+	CTFTextToolTip(vgui::Panel *parent, const char *text = nullptr) : CMainMenuToolTip( parent, text )
 	{
 	}
 	void PerformLayout() override;
@@ -237,8 +237,8 @@ class CExCheckButton : public vgui::CheckButton
 	DECLARE_CLASS_SIMPLE( CExCheckButton, vgui::CheckButton );
 public:
 	CExCheckButton( Panel* pParent, const char* pszName )
-		: BaseClass( pParent, pszName, NULL )
-		, m_pKVData( NULL )
+		: BaseClass( pParent, pszName, nullptr )
+		, m_pKVData( nullptr )
 	{}
 
 	virtual ~CExCheckButton()
@@ -252,7 +252,7 @@ public:
 		if ( m_pKVData )
 		{
 			m_pKVData->deleteThis();
-			m_pKVData = NULL;
+			m_pKVData = nullptr;
 		}
 
 		m_pKVData = pKVData;

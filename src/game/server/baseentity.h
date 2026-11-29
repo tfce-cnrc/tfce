@@ -223,7 +223,7 @@ CBaseNetworkable *CreateNetworkableByName( const char *className );
 CBaseEntity *ToEnt( HSCRIPT hScript );
 
 // creates an entity and calls all the necessary spawn functions
-extern void SpawnEntityByName( const char *className, CEntityMapData *mapData = NULL );
+extern void SpawnEntityByName( const char *className, CEntityMapData *mapData = nullptr );
 
 // calls the spawn functions for an entity
 extern int DispatchSpawn( CBaseEntity *pEntity, bool bRunVScripts = true );
@@ -714,12 +714,12 @@ public:
 
 	// Think functions with contexts
 	int		RegisterThinkContext( const char *szContext );
-	BASEPTR	ThinkSet( BASEPTR func, float flNextThinkTime = 0, const char *szContext = NULL );
-	void	SetNextThink( float nextThinkTime, const char *szContext = NULL );
-	float	GetNextThink( const char *szContext = NULL );
-	float	GetLastThink( const char *szContext = NULL );
-	int		GetNextThinkTick( const char *szContext = NULL );
-	int		GetLastThinkTick( const char *szContext = NULL );
+	BASEPTR	ThinkSet( BASEPTR func, float flNextThinkTime = 0, const char *szContext = nullptr );
+	void	SetNextThink( float nextThinkTime, const char *szContext = nullptr );
+	float	GetNextThink( const char *szContext = nullptr );
+	float	GetLastThink( const char *szContext = nullptr );
+	int		GetNextThinkTick( const char *szContext = nullptr );
+	int		GetLastThinkTick( const char *szContext = nullptr );
 
 	float				GetAnimTime() const;
 	void				SetAnimTime( float at );
@@ -833,7 +833,7 @@ private:
 public:
 
 	// Returns a CBaseAnimating if the entity is derived from CBaseAnimating.
-	virtual CBaseAnimating*	GetBaseAnimating() { return 0; }
+	virtual CBaseAnimating*	GetBaseAnimating() { return nullptr; }
 
 	virtual IResponseSystem *GetResponseSystem();
 	virtual void	DispatchResponse( const char *conceptName );
@@ -849,12 +849,12 @@ public:
 	virtual ITraceFilter*	GetBeamTraceFilter( void );
 
 	// Call this to do a TraceAttack on an entity, performs filtering. Don't call TraceAttack() directly except when chaining up to base class
-	void			DispatchTraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator = NULL );
+	void			DispatchTraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator = nullptr );
 	virtual bool	PassesDamageFilter( const CTakeDamageInfo &info );
 
 
 protected:
-	virtual void	TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator = NULL );
+	virtual void	TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator = nullptr );
 
 public:
 
@@ -895,14 +895,14 @@ public:
 	virtual bool			IsNextBot(void) const { return false; }
 #endif
 	CAI_BaseNPC				*MyNPCPointer( void ); 
-	virtual CBaseCombatCharacter *MyCombatCharacterPointer( void ) { return NULL; }
-	virtual INextBot		*MyNextBotPointer( void ) { return NULL; }
+	virtual CBaseCombatCharacter *MyCombatCharacterPointer( void ) { return nullptr; }
+	virtual INextBot		*MyNextBotPointer( void ) { return nullptr; }
 	virtual float			GetDelay( void ) { return 0; }
 	virtual bool			IsMoving( void );
 	bool					IsWorld() { return entindex() == 0; }
 	virtual char const		*DamageDecal( int bitsDamageType, int gameMaterial );
 	virtual void			DecalTrace( trace_t *pTrace, char const *decalName );
-	virtual void			ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName = NULL );
+	virtual void			ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName = nullptr );
 
 	void			AddPoints( int score, bool bAllowNegativeScore );
 	void			AddPointsToTeam( int score, bool bAllowNegativeScore );
@@ -916,7 +916,7 @@ public:
 	virtual bool	IsBaseObject( void ) const { return false; }
 	virtual bool	IsBaseTrain( void ) const { return false; }
 	bool			IsBSPModel() const;
-	bool			IsCombatCharacter() { return MyCombatCharacterPointer() == NULL ? false : true; }
+	bool			IsCombatCharacter() { return MyCombatCharacterPointer() == nullptr ? false : true; }
 	bool			IsInWorld( void ) const;
 	virtual bool	IsCombatItem( void ) const { return false; }
 #ifdef TF_DLL
@@ -927,10 +927,10 @@ public:
 
 	virtual bool	IsBaseCombatWeapon( void ) const { return false; }
 	virtual bool	IsWearable( void ) const { return false; }
-	virtual CBaseCombatWeapon *MyCombatWeaponPointer( void ) { return NULL; }
+	virtual CBaseCombatWeapon *MyCombatWeaponPointer( void ) { return nullptr; }
 
 	// If this is a vehicle, returns the vehicle interface
-	virtual IServerVehicle*			GetServerVehicle() { return NULL; }
+	virtual IServerVehicle*			GetServerVehicle() { return nullptr; }
 
 	// UNDONE: Make this data instead of procedural?
 	virtual bool	IsViewable( void );					// is this something that would be looked at (model, sprite, etc.)?
@@ -954,8 +954,8 @@ public:
 	// UNDONE: Do these three functions actually need to be virtual???
 	virtual bool	CanStandOn( CBaseEntity *pSurface ) const { return (pSurface && !pSurface->IsStandable()) ? false : true; }
 	virtual bool	CanStandOn( edict_t	*ent ) const { return CanStandOn( GetContainingEntity( ent ) ); }
-	virtual CBaseEntity		*GetEnemy( void ) { return NULL; }
-	virtual CBaseEntity		*GetEnemy( void ) const { return NULL; }
+	virtual CBaseEntity		*GetEnemy( void ) { return nullptr; }
+	virtual CBaseEntity		*GetEnemy( void ) const { return nullptr; }
 
 
 	void	ViewPunch( const QAngle &angleOffset );
@@ -987,7 +987,7 @@ public:
 	void					PhysicsImpact( CBaseEntity *other, trace_t &trace );
  	void					PhysicsMarkEntitiesAsTouching( CBaseEntity *other, trace_t &trace );
 	void					PhysicsMarkEntitiesAsTouchingEventDriven( CBaseEntity *other, trace_t &trace );
-	void					PhysicsTouchTriggers( const Vector *pPrevAbsOrigin = NULL );
+	void					PhysicsTouchTriggers( const Vector *pPrevAbsOrigin = nullptr );
 
 	// Physics helper
 	static void				PhysicsRemoveTouchedList( CBaseEntity *ent );
@@ -1043,10 +1043,10 @@ public:
 	void FireBullets( int cShots, const Vector &vecSrc, const Vector &vecDirShooting, 
 		const Vector &vecSpread, float flDistance, int iAmmoType, int iTracerFreq = 4, 
 		int firingEntID = -1, int attachmentID = -1, int iDamage = 0, 
-		CBaseEntity *pAttacker = NULL, bool bFirstShotAccurate = false, bool bPrimaryAttack = true );
+		CBaseEntity *pAttacker = nullptr, bool bFirstShotAccurate = false, bool bPrimaryAttack = true );
 	virtual void ModifyFireBulletsDamage( CTakeDamageInfo* dmgInfo ) {}
 
-	virtual CBaseEntity *Respawn( void ) { return NULL; }
+	virtual CBaseEntity *Respawn( void ) { return nullptr; }
 
 	// Method used to deal with attacks passing through triggers
 	void TraceAttackToTriggers( const CTakeDamageInfo &info, const Vector& start, const Vector& end, const Vector& dir );
@@ -1167,21 +1167,21 @@ public:
 	void ScriptSetSize( const Vector &mins, const Vector &maxs ) { UTIL_SetSize( this, mins, maxs ); }
 	void ScriptUtilRemove( void ) { UTIL_Remove( this ); }
 	void ScriptSetOwner( HSCRIPT hEntity ) { this->SetOwnerEntity( ToEnt( hEntity ) ); }
-	void ScriptSetOrigin( const Vector &v ) { this->Teleport( &v, NULL, NULL ); }
-	void ScriptSetForward( const Vector &v ) { QAngle angles; VectorAngles( v, angles ); this->Teleport( NULL, &angles, NULL ); }
-	const Vector &ScriptGetForward( void ) { static Vector vecForward; this->GetVectors( &vecForward, NULL, NULL ); return vecForward; }
-	const Vector &ScriptGetRight( void ) { static Vector vecRight; this->GetVectors( NULL, &vecRight, NULL ); return vecRight; }
+	void ScriptSetOrigin( const Vector &v ) { this->Teleport( &v, nullptr, nullptr ); }
+	void ScriptSetForward( const Vector &v ) { QAngle angles; VectorAngles( v, angles ); this->Teleport( nullptr, &angles, nullptr ); }
+	const Vector &ScriptGetForward( void ) { static Vector vecForward; this->GetVectors( &vecForward, nullptr, nullptr ); return vecForward; }
+	const Vector &ScriptGetRight( void ) { static Vector vecRight; this->GetVectors( nullptr, &vecRight, nullptr ); return vecRight; }
 	const Vector &ScriptGetLeft( void )
 	{
 		DevMsg("Using legacy GetLeftVector, which actually returns the RIGHT vector for compatibility. Do not use me! Move to GetRightVector please!\n");
 		return this->ScriptGetRight();
 	}
-	const Vector &ScriptGetUp( void ) { static Vector vecUp; this->GetVectors( NULL, NULL, &vecUp ); return vecUp; }
+	const Vector &ScriptGetUp( void ) { static Vector vecUp; this->GetVectors( nullptr, nullptr, &vecUp ); return vecUp; }
 
 	void ScriptSetAngles( float fPitch, float fYaw, float fRoll )
 	{
 		DevMsg("Using legacy SetAngles.\nDo not use me! Move to SetAbsAngles or SetLocalAngles please!\n");
-		QAngle angles(fPitch,fYaw,fRoll); this->Teleport(NULL, &angles, NULL);
+		QAngle angles(fPitch,fYaw,fRoll); this->Teleport(nullptr, &angles, nullptr);
 	}
     const Vector &ScriptGetAngles( void )
 	{
@@ -1252,8 +1252,8 @@ public:
 	// virtual functions used by a few classes
 	
 	// creates an entity of a specified class, by name
-	static CBaseEntity *Create( const char *szName, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = NULL );
-	static CBaseEntity *CreateNoSpawn( const char *szName, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = NULL );
+	static CBaseEntity *Create( const char *szName, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = nullptr );
+	static CBaseEntity *CreateNoSpawn( const char *szName, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = nullptr );
 
 	// Collision group accessors
 	int				GetCollisionGroup() const;
@@ -1312,15 +1312,15 @@ public:
 	virtual Vector	GetSmoothedVelocity( void );
 
 	// FIXME: Figure out what to do about this
-	virtual void	GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity = NULL);
+	virtual void	GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity = nullptr);
 
 	float			GetGravity( void ) const;
 	void			SetGravity( float gravity );
 	float			GetFriction( void ) const;
 	void			SetFriction( float flFriction );
 
-	virtual	bool FVisible ( CBaseEntity *pEntity, int traceMask = MASK_BLOCKLOS, CBaseEntity **ppBlocker = NULL );
-	virtual bool FVisible( const Vector &vecTarget, int traceMask = MASK_BLOCKLOS, CBaseEntity **ppBlocker = NULL );
+	virtual	bool FVisible ( CBaseEntity *pEntity, int traceMask = MASK_BLOCKLOS, CBaseEntity **ppBlocker = nullptr );
+	virtual bool FVisible( const Vector &vecTarget, int traceMask = MASK_BLOCKLOS, CBaseEntity **ppBlocker = nullptr );
 
 	virtual bool CanBeSeenBy( CAI_BaseNPC *pNPC ) { return true; } // allows entities to be 'invisible' to NPC senses.
 
@@ -1427,8 +1427,8 @@ public:
 	void					SetLocalTransform( const matrix3x4_t &localTransform );
 
 	// See CSoundEmitterSystem
-	void					EmitSound( const char *soundname, float soundtime = 0.0f, float *duration = NULL );  // Override for doing the general case of CPASAttenuationFilter filter( this ), and EmitSound( filter, entindex(), etc. );
-	void					EmitSound( const char *soundname, HSOUNDSCRIPTHANDLE& handle, float soundtime = 0.0f, float *duration = NULL );  // Override for doing the general case of CPASAttenuationFilter filter( this ), and EmitSound( filter, entindex(), etc. );
+	void					EmitSound( const char *soundname, float soundtime = 0.0f, float *duration = nullptr );  // Override for doing the general case of CPASAttenuationFilter filter( this ), and EmitSound( filter, entindex(), etc. );
+	void					EmitSound( const char *soundname, HSOUNDSCRIPTHANDLE& handle, float soundtime = 0.0f, float *duration = nullptr );  // Override for doing the general case of CPASAttenuationFilter filter( this ), and EmitSound( filter, entindex(), etc. );
 	void					ScriptEmitSound( const char *soundname );
 	void					ScriptStopSound( const char *soundname );
 	float					ScriptSoundDuration( const char *soundname, const char *actormodel );
@@ -1443,8 +1443,8 @@ public:
 	static bool	GetParametersForSound( const char *soundname, CSoundParameters &params, char const *actormodel );
 	static bool	GetParametersForSound( const char *soundname, HSOUNDSCRIPTHANDLE& handle, CSoundParameters &params, char const *actormodel );
 
-	static void EmitSound( IRecipientFilter& filter, int iEntIndex, const char *soundname, const Vector *pOrigin = NULL, float soundtime = 0.0f, float *duration = NULL );
-	static void EmitSound( IRecipientFilter& filter, int iEntIndex, const char *soundname, HSOUNDSCRIPTHANDLE& handle, const Vector *pOrigin = NULL, float soundtime = 0.0f, float *duration = NULL );
+	static void EmitSound( IRecipientFilter& filter, int iEntIndex, const char *soundname, const Vector *pOrigin = nullptr, float soundtime = 0.0f, float *duration = nullptr );
+	static void EmitSound( IRecipientFilter& filter, int iEntIndex, const char *soundname, HSOUNDSCRIPTHANDLE& handle, const Vector *pOrigin = nullptr, float soundtime = 0.0f, float *duration = nullptr );
 	static void StopSound( int iEntIndex, const char *soundname );
 	static soundlevel_t LookupSoundLevel( const char *soundname );
 	static soundlevel_t LookupSoundLevel( const char *soundname, HSOUNDSCRIPTHANDLE& handle );
@@ -1454,7 +1454,7 @@ public:
 
 	static void StopSound( int iEntIndex, int iChannel, const char *pSample );
 
-	static void EmitAmbientSound( int entindex, const Vector& origin, const char *soundname, int flags = 0, float soundtime = 0.0f, float *duration = NULL );
+	static void EmitAmbientSound( int entindex, const Vector& origin, const char *soundname, int flags = 0, float soundtime = 0.0f, float *duration = nullptr );
 
 	// These files need to be listed in scripts/game_sounds_manifest.txt
 	static HSOUNDSCRIPTHANDLE PrecacheScriptSound( const char *soundname );
@@ -1468,7 +1468,7 @@ public:
 	static void EmitCloseCaption( IRecipientFilter& filter, int entindex, char const *token, CUtlVector< Vector >& soundorigins, float duration, bool warnifmissing = false );
 	static void	EmitSentenceByIndex( IRecipientFilter& filter, int iEntIndex, int iChannel, int iSentenceIndex, 
 		float flVolume, soundlevel_t iSoundlevel, int iFlags = 0, int iPitch = PITCH_NORM,
-		const Vector *pOrigin = NULL, const Vector *pDirection = NULL, bool bUpdatePositions = true, float soundtime = 0.0f );
+		const Vector *pOrigin = nullptr, const Vector *pDirection = nullptr, bool bUpdatePositions = true, float soundtime = 0.0f );
 
 	static bool IsPrecacheAllowed();
 	static void SetAllowPrecache( bool allow );
@@ -1497,11 +1497,11 @@ public:
 
 	// This creates a normal vphysics simulated object - physics determines where it goes (gravity, friction, etc)
 	// and the entity receives updates from vphysics.  SetAbsOrigin(), etc do not affect the object!
-	IPhysicsObject *VPhysicsInitNormal( SolidType_t solidType, int nSolidFlags, bool createAsleep, solid_t *pSolid = NULL );
+	IPhysicsObject *VPhysicsInitNormal( SolidType_t solidType, int nSolidFlags, bool createAsleep, solid_t *pSolid = nullptr );
 
 	// This creates a vphysics object with a shadow controller that follows the AI
 	// Move the object to where it should be and call UpdatePhysicsShadowToCurrentPosition()
-	IPhysicsObject *VPhysicsInitShadow( bool allowPhysicsMovement, bool allowPhysicsRotation, solid_t *pSolid = NULL );
+	IPhysicsObject *VPhysicsInitShadow( bool allowPhysicsMovement, bool allowPhysicsRotation, solid_t *pSolid = nullptr );
 
 	// Force a non-solid (ie. solid_trigger) physics object to collide with other entities.
 	virtual bool	ForceVPhysicsCollide( CBaseEntity *pEntity ) { return false; }
@@ -1546,7 +1546,7 @@ public:
 	void					PhysicsCheckForEntityUntouch( void );
  	bool					PhysicsRunThink( thinkmethods_t thinkMethod = THINK_FIRE_ALL_FUNCTIONS );
 	bool					PhysicsRunSpecificThink( int nContextIndex, BASEPTR thinkFunc );
-	bool					PhysicsTestEntityPosition( CBaseEntity **ppEntity = NULL );
+	bool					PhysicsTestEntityPosition( CBaseEntity **ppEntity = nullptr );
 	void					PhysicsPushEntity( const Vector& push, trace_t *pTrace );
 	bool					PhysicsCheckWater( void );
 	void					PhysicsCheckWaterTransition( void );
@@ -1556,7 +1556,7 @@ public:
 	bool					IsEdictFree() const { return edict()->IsFree(); }
 
 	// Callbacks for the physgun/cannon picking up an entity
-	virtual	CBasePlayer		*HasPhysicsAttacker( float dt ) { return NULL; }
+	virtual	CBasePlayer		*HasPhysicsAttacker( float dt ) { return nullptr; }
 
 	// UNDONE: Make this data?
 	virtual unsigned int	PhysicsSolidMaskForEntity( void ) const;
@@ -1955,7 +1955,7 @@ inline CBaseEntity *GetContainingEntity( edict_t *pent )
 		return pent->GetUnknown()->GetBaseEntity();
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2215,7 +2215,7 @@ inline bool CBaseEntity::GetCheckUntouch() const
 inline CBaseCombatCharacter *ToBaseCombatCharacter( CBaseEntity *pEntity )
 {
 	if ( !pEntity )
-		return NULL;
+		return nullptr;
 
 	return pEntity->MyCombatCharacterPointer();
 }
@@ -2318,7 +2318,7 @@ inline void CBaseEntity::WorldToEntitySpace( const Vector &in, Vector *pOut ) co
 inline Vector CBaseEntity::GetSmoothedVelocity( void )
 {
 	Vector vel;
-	GetVelocity( &vel, NULL );
+	GetVelocity( &vel, nullptr );
 	return vel;
 }
 

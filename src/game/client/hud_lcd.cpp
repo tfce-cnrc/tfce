@@ -135,14 +135,14 @@ void CLCDItemText::Create( IG15 *lcd )
 /// Constructor
 ///-----------------------------------------------------------------------------
 CLCD::CLCD( void )
-	:	m_lcd( NULL ),
+	:	m_lcd( nullptr ),
 	m_nCurrentPage( 0 ),
 	m_nSubPage( 0 ),
 	m_bHadPlayer( false ),
 	m_dwNextUpdateTime( 0u ),
 	m_nMaxChatHistory( G15_DEFAULT_MAX_CHAT_HISTORY ),
-	m_pG15Module( 0 ),
-	m_G15Factory( 0 )
+	m_pG15Module( nullptr ),
+	m_G15Factory( nullptr )
 {
 	m_Size[ 0 ] = m_Size[ 1 ] = 0;
 }
@@ -187,7 +187,7 @@ void CLCD::Init( void )
 		return;
 	}
 
-	m_lcd = reinterpret_cast< IG15 * >( m_G15Factory( G15_INTERFACE_VERSION, NULL ) );
+	m_lcd = reinterpret_cast< IG15 * >( m_G15Factory( G15_INTERFACE_VERSION, nullptr ) );
 	if ( !m_lcd )
 	{
 		Shutdown();
@@ -261,19 +261,19 @@ void CLCD::Shutdown( void )
 	if ( m_lcd )
 	{
 		m_lcd->Shutdown();
-		m_lcd = NULL;
+		m_lcd = nullptr;
 	}
 
 	m_TextSizes.Purge();
 	m_TextAlignments.Purge();
 	m_GlobalStats.Purge();
 
-	m_G15Factory = 0;
+	m_G15Factory = nullptr;
 	
 	if ( m_pG15Module )
 	{
 		Sys_UnloadModule( m_pG15Module );
-		m_pG15Module = 0;
+		m_pG15Module = nullptr;
 	}
 }
 
@@ -438,7 +438,7 @@ void CLCD::ShowItems_R( CLCDPage *page, unsigned int dwCurTime, CUtlVector< CLCD
 						if ( icon->m_Handle )
 						{
 							m_lcd->RemoveAndDestroyObject( icon->m_Handle );
-							icon->m_Handle = 0;
+							icon->m_Handle = nullptr;
 						}
 						icon->Create( m_lcd );
 					}
@@ -522,7 +522,7 @@ void CLCD::ShowItems_R( CLCDPage *page, unsigned int dwCurTime, CUtlVector< CLCD
 						// Now replace "playerindex" with the index as needed
 						for( int r = 0; r < ag->m_Definition.Count(); ++r )
 						{
-							CLCDItem *newItem = NULL;
+							CLCDItem *newItem = nullptr;
 
 							CLCDItem *itemDefn = ag->m_Definition[ r ];
 							switch ( itemDefn->m_Type )
@@ -635,7 +635,7 @@ CLCDItemIcon *CLCD::ParseItemIcon( CLCDPage *page, bool bCreateHandles, KeyValue
 	item->y = sub->GetInt( "y", 0 );
 
 	int idx = m_Icons.Find( item->m_IconName.String() );
-	item->m_icon = 0;
+	item->m_icon = nullptr;
 	if ( idx != m_Icons.InvalidIndex() )
 	{
 		item->m_icon = (void *)m_Icons[ idx ].m_handle;
@@ -820,9 +820,9 @@ CDescribeData::CDescribeData( void const *src )
 	m_pSrc				= src;
 	m_nSrcOffsetIndex	= TD_OFFSET_NORMAL;
 
-	m_pCurrentField		= NULL;
-	m_pCurrentMap		= NULL;
-	m_pCurrentClassName = NULL;
+	m_pCurrentField		= nullptr;
+	m_pCurrentMap		= nullptr;
+	m_pCurrentClassName = nullptr;
 }
 
 typedescription_t *FindFieldByName( datamap_t *pMap, char const *fn )
@@ -842,7 +842,7 @@ typedescription_t *FindFieldByName( datamap_t *pMap, char const *fn )
 		pMap = pMap->baseMap;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 typedescription_t *FindField( datamap_t *pMap, char const *relativePath )
@@ -856,7 +856,7 @@ typedescription_t *FindField( datamap_t *pMap, char const *relativePath )
 	// Complex case
 
 	Assert( 0 );
-	return NULL;
+	return nullptr;
 }
 
 bool CDescribeData::BuildFieldPath( CUtlString& path )
@@ -1062,7 +1062,7 @@ void CDescribeData::DescribeFields_R( int chain_count, datamap_t *pRootMap, type
 			continue;
 		
 		// Mark any subchains first
-		if ( m_pCurrentField->override_field != NULL )
+		if ( m_pCurrentField->override_field != nullptr )
 		{
 			m_pCurrentField->override_field->override_count = chain_count;
 		}
@@ -1142,7 +1142,7 @@ void CDescribeData::DescribeFields_R( int chain_count, datamap_t *pRootMap, type
 		}
 	}
 
-	m_pCurrentClassName = NULL;
+	m_pCurrentClassName = nullptr;
 }
 
 static int g_nChainCount = 1;
@@ -1269,7 +1269,7 @@ void CLCD::LookupToken( char const *in, CUtlString& value )
 		return;
 	}
 
-	C_BaseEntity *ref = NULL;
+	C_BaseEntity *ref = nullptr;
 
 	char outbuf[ 1024 ];
 	char *o = outbuf;

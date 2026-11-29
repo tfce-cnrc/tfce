@@ -192,7 +192,7 @@ CTFReviveMarker *CTFReviveMarker::Create( CTFPlayer *pOwner )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -259,7 +259,7 @@ void CTFReviveMarker::ReviveThink( void )
 		}
 
 		// Different particle based on difficulty of this revive
-		const char *pszParticle = NULL;
+		const char *pszParticle = nullptr;
 		if ( m_nRevives < REVIVE_EASY_LIMIT )
 		{
 			pszParticle = "speech_revivecall";

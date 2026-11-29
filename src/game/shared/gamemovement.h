@@ -165,7 +165,7 @@ protected:
 	// The basic solid body movement clip that slides along multiple planes
 	// - flSlideMultiplier controls how much of a player's velocity should be redirected along walls vs nulled out.
 	//   Classic source behavior is always null-out, but some movement modes allow a redirection multiplier.
-	virtual int		TryPlayerMove( Vector *pFirstDest=NULL, trace_t *pFirstTrace=NULL, float flSlideMultiplier = 0.f );
+	virtual int		TryPlayerMove( Vector *pFirstDest=nullptr, trace_t *pFirstTrace=nullptr, float flSlideMultiplier = 0.f );
 
 	virtual bool	LadderMove( void );
 	virtual bool	OnLadder( trace_t &trace );

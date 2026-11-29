@@ -302,7 +302,7 @@ void			CClientVirtualReality::Disconnect()
 void *			CClientVirtualReality::QueryInterface( const char *pInterfaceName )
 {
 	CreateInterfaceFn factory = Sys_GetFactoryThis();	// This silly construction is necessary
-	return factory( pInterfaceName, NULL );				// to prevent the LTCG compiler from crashing.
+	return factory( pInterfaceName, nullptr );				// to prevent the LTCG compiler from crashing.
 }
 
 
@@ -336,7 +336,7 @@ void CClientVirtualReality::DrawMainMenu()
 	// have to draw the UI in stereo via the render texture or it won't fuse properly
 
 	// Draw it into the render target first
-	ITexture *pTexture = materials->FindTexture( "_rt_gui", NULL, false );
+	ITexture *pTexture = materials->FindTexture( "_rt_gui", nullptr, false );
 	Assert( pTexture );
 	if( !pTexture) 
 		return;
@@ -352,7 +352,7 @@ void CClientVirtualReality::DrawMainMenu()
 	pRenderContext->ClearBuffers( false, true, true );
 
 	// constrain where VGUI can render to the view
-	pRenderContext->PushRenderTargetAndViewport( pTexture, NULL, 0, 0, viewActualWidth, viewActualHeight );
+	pRenderContext->PushRenderTargetAndViewport( pTexture, nullptr, 0, 0, viewActualWidth, viewActualHeight );
 	pRenderContext->OverrideAlphaWriteEnable( true, true );
 
 	// clear the render target 
@@ -418,9 +418,9 @@ void CClientVirtualReality::DrawMainMenu()
 
 		ITexture *pColor = g_pSourceVR->GetRenderTarget( (ISourceVirtualReality::VREye)(nView-1), ISourceVirtualReality::RT_Color );
 		ITexture *pDepth = g_pSourceVR->GetRenderTarget( (ISourceVirtualReality::VREye)(nView-1), ISourceVirtualReality::RT_Depth );
-		render->Push3DView( viewEye[nView], VIEW_CLEAR_DEPTH|VIEW_CLEAR_COLOR, pColor, NULL, pDepth );
+		render->Push3DView( viewEye[nView], VIEW_CLEAR_DEPTH|VIEW_CLEAR_COLOR, pColor, nullptr, pDepth );
 		RenderHUDQuad( false,  false );
-		render->PopView( NULL );
+		render->PopView( nullptr );
 
 		PostProcessFrame( (StereoEye_t)nView );
 
@@ -1090,7 +1090,7 @@ void CClientVirtualReality::RenderHUDQuad( bool bBlackout, bool bTranslucent )
 	CMatRenderContextPtr pRenderContext( materials );
 
 	{
-		IMaterial *mymat = NULL;
+		IMaterial *mymat = nullptr;
 		if ( bTranslucent )
 		{
 			mymat = materials->FindMaterial( "vgui/inworldui", TEXTURE_GROUP_VGUI );
@@ -1101,7 +1101,7 @@ void CClientVirtualReality::RenderHUDQuad( bool bBlackout, bool bTranslucent )
 		}
 		Assert( !mymat->IsErrorMaterial() );
 
-		IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, mymat );
+		IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, mymat );
 
 		CMeshBuilder meshBuilder;
 		meshBuilder.Begin( pMesh, MATERIAL_TRIANGLE_STRIP, 2 );
@@ -1136,7 +1136,7 @@ void CClientVirtualReality::RenderHUDQuad( bool bBlackout, bool bTranslucent )
 		vbLR = 2 * vHead - vUL;
 
 		IMaterial *mymat = materials->FindMaterial( "vgui/black", TEXTURE_GROUP_VGUI );
-		IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, mymat );
+		IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, mymat );
 
 		// Tube around the outside.
 		CMeshBuilder meshBuilder;
@@ -1434,7 +1434,7 @@ void CClientVirtualReality::Activate()
 	g_pMatSystemSurface->ForceScreenSizeOverride(true, 640, 480 );
 	int nViewportWidth, nViewportHeight;
 
-	g_pSourceVR->GetViewportBounds( ISourceVirtualReality::VREye_Left, NULL, NULL, &nViewportWidth, &nViewportHeight );
+	g_pSourceVR->GetViewportBounds( ISourceVirtualReality::VREye_Left, nullptr, nullptr, &nViewportWidth, &nViewportHeight );
 	g_pMatSystemSurface->SetFullscreenViewportAndRenderTarget( 0, 0, nViewportWidth, nViewportHeight, g_pSourceVR->GetRenderTarget( ISourceVirtualReality::VREye_Left, ISourceVirtualReality::RT_Color ) );
 
 	vgui::ivgui()->SetVRMode( true );
@@ -1465,7 +1465,7 @@ void CClientVirtualReality::Deactivate()
 
 	g_pMatSystemSurface->ForceScreenSizeOverride(false, 0, 0 );
 	g_pMaterialSystem->GetRenderContext()->Viewport( 0, 0, m_nNonVRWidth, m_nNonVRHeight );
-	g_pMatSystemSurface->SetFullscreenViewportAndRenderTarget( 0, 0, m_nNonVRWidth, m_nNonVRHeight, NULL );
+	g_pMatSystemSurface->SetFullscreenViewportAndRenderTarget( 0, 0, m_nNonVRWidth, m_nNonVRHeight, nullptr );
 
     static ConVarRef cl_software_cursor( "cl_software_cursor" );
     vgui::surface()->SetSoftwareCursor( cl_software_cursor.GetBool() );

@@ -106,7 +106,7 @@ public:
 	SelectNthAreaFunctor( int count )
 	{
 		m_count = count;
-		m_area = NULL;
+		m_area = nullptr;
 	}
 
 	bool operator() ( CNavArea *area )

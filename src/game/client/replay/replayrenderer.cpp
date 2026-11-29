@@ -103,9 +103,9 @@ private:
 
 CAccumBuffProxy::CAccumBuffProxy()
 {
-	m_pTexture0			= NULL;
-	m_pTexture1			= NULL;
-	m_pAccumBuffWeights	= NULL;
+	m_pTexture0			= nullptr;
+	m_pTexture1			= nullptr;
+	m_pAccumBuffWeights	= nullptr;
 }
 
 CAccumBuffProxy::~CAccumBuffProxy()
@@ -157,7 +157,7 @@ void CAccumBuffProxy::OnBind( void *pC_BaseEntity )
 
 IMaterial *CAccumBuffProxy::GetMaterial()
 {
-	return m_pAccumBuffWeights ? m_pAccumBuffWeights->GetOwningMaterial() : NULL;
+	return m_pAccumBuffWeights ? m_pAccumBuffWeights->GetOwningMaterial() : nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -176,12 +176,12 @@ CReplayRenderer::CReplayRenderer( CReplayRenderOverlay *pOverlay )
 	m_nFrame( 0 ),
 	m_nNumJitterSamples( 0 ),
 	m_iTgaFrame( 0 ),
-	m_pLayoffBuf( NULL ),
-	m_pMovie( NULL ),
-	m_pMovieMaker( NULL ),
-	m_pJitterTable( NULL ),
-	m_pViewmodelFov( NULL ),
-	m_pDefaultFov( NULL ),
+	m_pLayoffBuf( nullptr ),
+	m_pMovie( nullptr ),
+	m_pMovieMaker( nullptr ),
+	m_pJitterTable( nullptr ),
+	m_pViewmodelFov( nullptr ),
+	m_pDefaultFov( nullptr ),
 	m_bCacheFullSceneState( false ),
 	m_bShutterClosed( false ),
 	m_bForceCheapDoF( false )
@@ -196,15 +196,15 @@ const CReplayPerformance *CReplayRenderer::GetPerformance() const
 {
 	CReplay *pReplay = g_pReplayManager->GetPlayingReplay();
 	if ( !pReplay )
-		return NULL;
+		return nullptr;
 
-	return m_RenderParams.m_iPerformance >= 0 ? pReplay->GetPerformance( m_RenderParams.m_iPerformance ) : NULL;
+	return m_RenderParams.m_iPerformance >= 0 ? pReplay->GetPerformance( m_RenderParams.m_iPerformance ) : nullptr;
 }
 
 const char *CReplayRenderer::GetMovieFilename() const
 {
 	if ( !m_pMovie ) 
-		return NULL;
+		return nullptr;
 
 	return m_pMovie->GetMovieFilename();
 }
@@ -315,7 +315,7 @@ bool CReplayRenderer::SetupRenderer( RenderMovieParams_t &params, IReplayMovie *
 		if ( !bSuccess )
 		{
 			g_pVideo->DestroyVideoRecorder( m_pMovieMaker );
-			m_pMovieMaker = NULL;
+			m_pMovieMaker = nullptr;
 			return false;
 		}
 	}
@@ -419,7 +419,7 @@ void CReplayRenderer::ShutdownRenderer()
 	}
 
 	delete [] m_pLayoffBuf;
-	m_pLayoffBuf = NULL;
+	m_pLayoffBuf = nullptr;
 
 #ifdef REPLAY_RECORDING_ENABLE
 	if ( m_pMovieMaker )
@@ -431,7 +431,7 @@ void CReplayRenderer::ShutdownRenderer()
 			g_pVideo->DestroyVideoRecorder( m_pMovieMaker );
 		}
 
-		m_pMovieMaker = NULL;
+		m_pMovieMaker = nullptr;
 		m_pRenderOverlay->Hide();
 	}
 	else
@@ -868,7 +868,7 @@ void CReplayRenderer::LayoffFrame( int nFrame )
 				m_iTgaFrame++
 			);
 
-	        if ( !g_pFullFileSystem->WriteFile( fmtFilename.Access(), NULL, bufOut ) )
+	        if ( !g_pFullFileSystem->WriteFile( fmtFilename.Access(), nullptr, bufOut ) )
 	        {
 	            Warning( "Couldn't write bitmap data snapshot to file %s.\n", fmtFilename.Access() );
 	        }

@@ -44,7 +44,7 @@ public:
 	CSniperDot( void );
 	~CSniperDot( void );
 
-	static CSniperDot *Create( const Vector &origin, CBaseEntity *pOwner = NULL, bool bVisibleDot = true );
+	static CSniperDot *Create( const Vector &origin, CBaseEntity *pOwner = nullptr, bool bVisibleDot = true );
 	void		ResetChargeTime( void ) { m_flChargeStartTime = gpGlobals->curtime; }
 
 	// Attributes.
@@ -117,7 +117,7 @@ public:
 
 	void WeaponReset( void ) override;
 
-	bool CanFireCriticalShot( bool bIsHeadshot = false, CBaseEntity *pTarget = NULL ) OVERRIDE;
+	bool CanFireCriticalShot( bool bIsHeadshot = false, CBaseEntity *pTarget = nullptr ) OVERRIDE;
 
 	void PlayWeaponShootSound( void ) override;
 	virtual bool MustBeZoomedToFire( void );

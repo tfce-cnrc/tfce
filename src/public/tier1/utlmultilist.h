@@ -178,7 +178,7 @@ protected:
 
 template <class T, class I>
 CUtlMultiList<T,I>::CUtlMultiList( int growSize, int initSize ) :
-	m_Memory(growSize, initSize), m_pElementList(0)
+	m_Memory(growSize, initSize), m_pElementList(nullptr)
 {
 	ConstructList();
 }

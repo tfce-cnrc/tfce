@@ -103,14 +103,14 @@ public:
 	}
 
 	void				AddDamagerToHistory( EHANDLE hDamager );
-	EntityHistory_t		*GetDamagerHistory( int i ) { if (i >= aDamagers.Count()) return NULL; return &aDamagers[i]; }
+	EntityHistory_t		*GetDamagerHistory( int i ) { if (i >= aDamagers.Count()) return nullptr; return &aDamagers[i]; }
 	int					CountDamagersWithinTime( float flTime );
 	bool				IsDamagerInHistory( CBaseEntity *pTarget, float flTimeWindow );
 	void				DumpDamagers( void );
 
 	// Capture the last 64 damage events - duplicates allowed
 	void				AddDamageEventToHistory( EHANDLE hAttacker, float flDmgAmount = 0.f );
-	EntityDamageHistory_t *GetDamageEventHistory( int i ) { if ( i >= aDamageEvents.Count() ) return NULL; return &aDamageEvents[i]; }
+	EntityDamageHistory_t *GetDamageEventHistory( int i ) { if ( i >= aDamageEvents.Count() ) return nullptr; return &aDamageEvents[i]; }
 	int					GetDamageEventHistoryCount( void ) { return aDamageEvents.Count(); }
 	bool				IsEntityInDamageEventHistory( CBaseEntity *pEntity, float flTimeWindow );
 	int					GetAmountForDamagerInEventHistory( CBaseEntity *pEntity, float flTimeWindow );
@@ -118,7 +118,7 @@ public:
 
 	void				AddTargetToHistory( EHANDLE hTarget );
 	bool				IsTargetInHistory( CBaseEntity *pTarget, float flTimeWindow );
-	EntityHistory_t		*GetTargetHistory( int i ) { if (i >= aTargets.Count()) return NULL; return &aTargets[i]; }
+	EntityHistory_t		*GetTargetHistory( int i ) { if (i >= aTargets.Count()) return nullptr; return &aTargets[i]; }
 	int					CountTargetsWithinTime( float flTime );
 
 	void                AddSentryDamager( EHANDLE hDamager, EHANDLE hObject );

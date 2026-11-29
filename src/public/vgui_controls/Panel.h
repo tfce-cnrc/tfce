@@ -424,7 +424,7 @@ public:
 
 	static KeyCode		StringToKeyCode( char const *str );
 #if defined( VGUI_USEKEYBINDINGMAPS )
-	static KeyBindingContextHandle_t   CreateKeyBindingsContext( char const *filename, char const *pathID = 0 );
+	static KeyBindingContextHandle_t   CreateKeyBindingsContext( char const *filename, char const *pathID = nullptr );
 	virtual void		SetKeyBindingsContext( KeyBindingContextHandle_t handle );
 	virtual KeyBindingContextHandle_t	GetKeyBindingsContext() const;
 	virtual bool		IsValidKeyBindingsContext() const;
@@ -436,7 +436,7 @@ public:
 
 	static void			ReloadKeyBindings( KeyBindingContextHandle_t handle );
 	static void			SaveKeyBindings( KeyBindingContextHandle_t handle );
-	static void			SaveKeyBindingsToFile( KeyBindingContextHandle_t handle, char const *filename, char const *pathID = 0 );
+	static void			SaveKeyBindingsToFile( KeyBindingContextHandle_t handle, char const *filename, char const *pathID = nullptr );
 	static void			LoadKeyBindings( KeyBindingContextHandle_t handle );
 	static void			LoadKeyBindingsForOnePanel( KeyBindingContextHandle_t handle, Panel *panelOfInterest );
 
@@ -708,13 +708,13 @@ public:
 	Will recursively look for the next visible panel in the navigation chain, parameters are for internal use.
 	It will stop looking if first == nextpanel (to prevent infinite looping).
 	*/
-	Panel* GetNavUp( Panel *first = NULL ); 
-	Panel* GetNavDown( Panel *first = NULL );
-	Panel* GetNavLeft( Panel *first = NULL );
-	Panel* GetNavRight( Panel *first = NULL );
-	Panel* GetNavToRelay( Panel *first = NULL );
-	Panel* GetNavActivate( Panel *first = NULL );
-	Panel* GetNavBack( Panel *first = NULL );
+	Panel* GetNavUp( Panel *first = nullptr ); 
+	Panel* GetNavDown( Panel *first = nullptr );
+	Panel* GetNavLeft( Panel *first = nullptr );
+	Panel* GetNavRight( Panel *first = nullptr );
+	Panel* GetNavToRelay( Panel *first = nullptr );
+	Panel* GetNavActivate( Panel *first = nullptr );
+	Panel* GetNavBack( Panel *first = nullptr );
 
 	const char* GetNavUpName( void ) const { return m_sNavUpName.String(); }
 	const char* GetNavDownName( void ) const { return m_sNavDownName.String(); }
@@ -1032,7 +1032,7 @@ public:
 
 
 void VguiPanelGetSortedChildPanelList( Panel *pParentPanel, void *pSortedPanels );
-void VguiPanelGetSortedChildButtonList( Panel *pParentPanel, void *pSortedPanels, char *pchFilter = NULL, int nFilterType = 0 );
+void VguiPanelGetSortedChildButtonList( Panel *pParentPanel, void *pSortedPanels, char *pchFilter = nullptr, int nFilterType = 0 );
 int VguiPanelNavigateSortedChildButtonList( void *pSortedPanels, int nDir );
 int ComputeWide(Panel* pPanel, unsigned int& nBuildFlags, KeyValues *inResourceData, int nParentWide, int nParentTall, bool bComputingForTall);
 int ComputeTall(Panel* pPanel, unsigned int& nBuildFlags, KeyValues *inResourceData, int nParentWide, int nParentTall, bool bComputingForWide);

@@ -253,9 +253,9 @@ private:
 
 
 
-FileCompletionEdit::FileCompletionEdit(Panel *parent) : TextEntry(parent, NULL)
+FileCompletionEdit::FileCompletionEdit(Panel *parent) : TextEntry(parent, nullptr)
 {
-	m_pDropDown = new FileCompletionMenu(this, NULL);
+	m_pDropDown = new FileCompletionMenu(this, nullptr);
 	m_pDropDown->AddActionSignalTarget(this);
 }
 
@@ -575,7 +575,7 @@ void FileOpenDialog::Init( const char *title, KeyValues *pContextKeyValues )
 	Label *fileName = new Label( this, "FileNameLabel", 
 		( m_DialogType != FOD_SELECT_DIRECTORY ) ? "#FileOpenDialog_File_name" : "#FileOpenDialog_Directory_Name" );
 
-	m_pFolderIcon = new ImagePanel(NULL, "FolderIcon");
+	m_pFolderIcon = new ImagePanel(nullptr, "FolderIcon");
 
 	// set up the control's initial positions
 	SetSize( QuickPropScale( 600 ), QuickPropScale( 260 ) );
@@ -671,7 +671,7 @@ FileOpenDialog::~FileOpenDialog()
 	if ( m_pContextKeyValues )
 	{
 		m_pContextKeyValues->deleteThis();
-		m_pContextKeyValues = NULL;
+		m_pContextKeyValues = nullptr;
 	}
 }
 
@@ -759,7 +759,7 @@ void FileOpenDialog::PopulateDriveList()
 		pBuf += 4;
 	}
 #else
-	m_pFullPathEdit->AddItem("/", NULL);
+	m_pFullPathEdit->AddItem("/", nullptr);
 	
 	char *pData = fullpath;
 	int indent = 0;
@@ -773,7 +773,7 @@ void FileOpenDialog::PopulateDriveList()
 				memcpy(subDirPath+indent, fullpath, pData-fullpath);
 				subDirPath[indent+pData-fullpath] = 0;
 				
-				m_pFullPathEdit->AddItem(subDirPath, NULL);
+				m_pFullPathEdit->AddItem(subDirPath, nullptr);
 			}
 			indent += 2;
 		}
@@ -900,7 +900,7 @@ void FileOpenDialog::SetStartDirectoryContext( const char *pStartDirContext, con
 		if ( m_nStartDirContext == s_StartDirContexts.InvalidIndex() )
 		{
 			m_nStartDirContext = s_StartDirContexts.Insert( pStartDirContext, pDefaultDir );
-			bUseCurrentDirectory = ( pDefaultDir == NULL );
+			bUseCurrentDirectory = ( pDefaultDir == nullptr );
 		}
 		else
 		{
@@ -1008,10 +1008,10 @@ void FileOpenDialog::NewFolder( char const *folderName )
 	do
 	{
 		Q_MakeAbsolutePath( pFullPath, sizeof(pFullPath), pNewFolderName, pCurrentDirectory );
-		if ( !g_pFullFileSystem->FileExists( pFullPath, NULL ) &&
-			 !g_pFullFileSystem->IsDirectory( pFullPath, NULL ) )
+		if ( !g_pFullFileSystem->FileExists( pFullPath, nullptr ) &&
+			 !g_pFullFileSystem->IsDirectory( pFullPath, nullptr ) )
 		{
-			g_pFullFileSystem->CreateDirHierarchy( pFullPath, NULL );
+			g_pFullFileSystem->CreateDirHierarchy( pFullPath, nullptr );
 			m_pFileNameEdit->SetText( pNewFolderName );
 			return;
 		}
@@ -1181,17 +1181,17 @@ void FileOpenDialog::PopulateFileList()
 
 	if ( m_DialogType != FOD_SELECT_DIRECTORY )
 	{
-		while ((filterPtr != NULL) && (*filterPtr != 0))
+		while ((filterPtr != nullptr) && (*filterPtr != 0))
 		{
 			// parse the next filter in the list.
 			char curFilter[MAX_FILTER_LENGTH];
 			curFilter[0] = 0;
 			int i = 0;
-			while ((filterPtr != NULL) && ((*filterPtr == ',') || (*filterPtr == ';') || (*filterPtr <= ' ')))
+			while ((filterPtr != nullptr) && ((*filterPtr == ',') || (*filterPtr == ';') || (*filterPtr <= ' ')))
 			{
 				++filterPtr;
 			}
-			while ((filterPtr != NULL) && (*filterPtr != ',') && (*filterPtr != ';') && (*filterPtr > ' '))
+			while ((filterPtr != nullptr) && (*filterPtr != ',') && (*filterPtr != ';') && (*filterPtr > ' '))
 			{
 				curFilter[i++] = *(filterPtr++);
 			}
@@ -1267,7 +1267,7 @@ void FileOpenDialog::PopulateFileList()
 			Q_snprintf( pFullPath, MAX_PATH, "%s%s", currentDir, pszFileName );
 
 			kv->SetString("text", pszFileName );
-			kv->SetPtr( "iconImage", (void *)NULL );
+			kv->SetPtr( "iconImage", (void *)nullptr );
 			kv->SetInt("image", 2);
 			kv->SetInt("imageSelected", 3);
 			kv->SetInt("directory", 1);
@@ -1308,17 +1308,17 @@ bool FileOpenDialog::ExtensionMatchesFilter( const char *pExt )
 	Q_strncpy( filterList, combokv->GetString("filter", "*"), MAX_FILTER_LENGTH );
 
 	char *filterPtr = filterList;
-	while ((filterPtr != NULL) && (*filterPtr != 0))
+	while ((filterPtr != nullptr) && (*filterPtr != 0))
 	{
 		// parse the next filter in the list.
 		char curFilter[MAX_FILTER_LENGTH];
 		curFilter[0] = 0;
 		int i = 0;
-		while ((filterPtr != NULL) && ((*filterPtr == ',') || (*filterPtr == ';') || (*filterPtr <= ' ')))
+		while ((filterPtr != nullptr) && ((*filterPtr == ',') || (*filterPtr == ';') || (*filterPtr <= ' ')))
 		{
 			++filterPtr;
 		}
-		while ((filterPtr != NULL) && (*filterPtr != ',') && (*filterPtr != ';') && (*filterPtr > ' '))
+		while ((filterPtr != nullptr) && (*filterPtr != ',') && (*filterPtr != ';') && (*filterPtr > ' '))
 		{
 			curFilter[i++] = *(filterPtr++);
 		}
@@ -1356,17 +1356,17 @@ void FileOpenDialog::ChooseExtension( char *pExt, int nBufLen )
 	Q_strncpy( filterList, combokv->GetString("filter", "*"), MAX_FILTER_LENGTH );
 
 	char *filterPtr = filterList;
-	while ((filterPtr != NULL) && (*filterPtr != 0))
+	while ((filterPtr != nullptr) && (*filterPtr != 0))
 	{
 		// parse the next filter in the list.
 		char curFilter[MAX_FILTER_LENGTH];
 		curFilter[0] = 0;
 		int i = 0;
-		while ((filterPtr != NULL) && ((*filterPtr == ',') || (*filterPtr == ';') || (*filterPtr <= ' ')))
+		while ((filterPtr != nullptr) && ((*filterPtr == ',') || (*filterPtr == ';') || (*filterPtr <= ' ')))
 		{
 			++filterPtr;
 		}
-		while ((filterPtr != NULL) && (*filterPtr != ',') && (*filterPtr != ';') && (*filterPtr > ' '))
+		while ((filterPtr != nullptr) && (*filterPtr != ',') && (*filterPtr != ';') && (*filterPtr > ' '))
 		{
 			curFilter[i++] = *(filterPtr++);
 		}
@@ -1412,7 +1412,7 @@ void FileOpenDialog::PostFileSelectedMessage( const char *pFileName )
 	// open the file!
 	KeyValues *pKeyValues = new KeyValues( "FileSelected", "fullpath", pFileName );
 	KeyValues *pFilterKeys = m_pFileTypeCombo->GetActiveItemUserData();
-	const char *pFilterInfo = pFilterKeys ? pFilterKeys->GetString( "filterinfo", NULL ) : NULL;
+	const char *pFilterInfo = pFilterKeys ? pFilterKeys->GetString( "filterinfo", nullptr ) : nullptr;
 	if ( pFilterInfo )
 	{
 		pKeyValues->SetString( "filterinfo", pFilterInfo );
@@ -1420,7 +1420,7 @@ void FileOpenDialog::PostFileSelectedMessage( const char *pFileName )
 	if ( m_pContextKeyValues )
 	{
 		pKeyValues->AddSubKey( m_pContextKeyValues );
-		m_pContextKeyValues = NULL;
+		m_pContextKeyValues = nullptr;
 	}
 	PostActionSignal( pKeyValues );
 	CloseModal();
@@ -1549,7 +1549,7 @@ void FileOpenDialog::OnOpen()
 
 	
 	// If the name specified is a directory, then change directory
-	if ( g_pFullFileSystem->IsDirectory( pFullPath, NULL ) && 
+	if ( g_pFullFileSystem->IsDirectory( pFullPath, nullptr ) && 
 		( !IsOSX() || ( IsOSX() && !Q_stristr( pFullPath, ".app" ) ) ) )
 	{
 		// it's a directory; change to the specified directory
@@ -1638,7 +1638,7 @@ void FileOpenDialog::PopulateFileNameCompletion()
 		const wchar_t *wszString = kv->GetWString("text");
 		if ( !_wcsnicmp(wbuf, wszString, bufLen) )
 		{
-			m_pFileNameEdit->AddItem(wszString, NULL);
+			m_pFileNameEdit->AddItem(wszString, nullptr);
 		}
 	}
 
@@ -1680,7 +1680,7 @@ void FileOpenDialog::OnItemSelected()
 //-----------------------------------------------------------------------------
 void FileOpenDialog::OnTextChanged(KeyValues *kv)
 {
-	Panel *pPanel = (Panel *) kv->GetPtr("panel", NULL);
+	Panel *pPanel = (Panel *) kv->GetPtr("panel", nullptr);
 
 	// first check which control had its text changed!
 	if (pPanel == m_pFullPathEdit)

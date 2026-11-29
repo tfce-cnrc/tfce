@@ -33,7 +33,7 @@ bool ShouldHaveLocalPlayerPickupTimelineEvents();
 
 extern vgui::ILocalize *g_pVGuiLocalize;
 
-static const char *GetLocalizedTitleString( const char *pszToken, const char *pszArg1 = NULL )
+static const char *GetLocalizedTitleString( const char *pszToken, const char *pszArg1 = nullptr )
 {
 	wchar_t wszLocalizedArg1[256];
 

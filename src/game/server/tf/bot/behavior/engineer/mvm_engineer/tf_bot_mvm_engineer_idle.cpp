@@ -31,7 +31,7 @@ struct BombInfo_t
 };
 
 
-bool GetBombInfo( BombInfo_t* pBombInfo = NULL )
+bool GetBombInfo( BombInfo_t* pBombInfo = nullptr )
 {
 	// find the incursion distance of the current "front" (the location of the bomb)
 
@@ -57,7 +57,7 @@ bool GetBombInfo( BombInfo_t* pBombInfo = NULL )
 
 
 	// find the travel distance from the bomb to the delivery target and use it as the front
-	CCaptureFlag *flag = NULL;
+	CCaptureFlag *flag = nullptr;
 	Vector vBombSpot(0, 0, 0);
 	for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 	{
@@ -108,9 +108,9 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::OnStart( CTFBot *me, Action< CTFBo
 
 	me->StopLookingAroundForEnemies();
 
-	m_sentryHint = NULL;
-	m_teleporterHint = NULL;
-	m_nestHint = NULL;
+	m_sentryHint = nullptr;
+	m_teleporterHint = nullptr;
+	m_nestHint = nullptr;
 	m_nTeleportedCount = 0;
 	m_bTeleportedToHint = false;
 	m_bTriedToDetonateStaleNest = false;
@@ -121,7 +121,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::OnStart( CTFBot *me, Action< CTFBo
 
 void CTFBotMvMEngineerIdle::TakeOverStaleNest( CBaseTFBotHintEntity* pHint, CTFBot *me )
 {
-	if ( pHint != NULL && pHint->OwnerObjectHasNoOwner() )
+	if ( pHint != nullptr && pHint->OwnerObjectHasNoOwner() )
 	{
 		CBaseObject* pObj = static_cast< CBaseObject* >( pHint->GetOwnerEntity() );
 		pObj->SetOwnerEntity( me );
@@ -196,7 +196,7 @@ void CTFBotMvMEngineerIdle::TryToDetonateStaleNest()
 	for ( int i=0; i<ITFBotHintEntityAutoList::AutoList().Count(); ++i )
 	{
 		CBaseTFBotHintEntity *pHint = static_cast<CBaseTFBotHintEntity*>( ITFBotHintEntityAutoList::AutoList()[i] );
-		if ( pHint->IsHintType( CBaseTFBotHintEntity::HINT_ENGINEER_NEST ) && pHint->IsEnabled() && pHint->GetOwnerEntity() == NULL )
+		if ( pHint->IsHintType( CBaseTFBotHintEntity::HINT_ENGINEER_NEST ) && pHint->IsEnabled() && pHint->GetOwnerEntity() == nullptr )
 		{
 			activeEngineerNest.AddToTail( static_cast< CTFBotHintEngineerNest* >( pHint ) );
 		}
@@ -246,7 +246,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::Update( CTFBot *me, float interval
 		me->Weapon_Switch( wrench );
 	}
 
-	if ( m_nestHint == NULL || ShouldAdvanceNestSpot( me ) )
+	if ( m_nestHint == nullptr || ShouldAdvanceNestSpot( me ) )
 	{
 		if ( m_findHintTimer.HasStarted() && !m_findHintTimer.IsElapsed() )
 		{
@@ -259,7 +259,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::Update( CTFBot *me, float interval
 		// figure out where to teleport into the map
 		bool bShouldTeleportToHint = me->HasAttribute( CTFBot::TELEPORT_TO_HINT );
 		bool bShouldCheckForBlockingObject = !m_bTeleportedToHint && bShouldTeleportToHint;
-		CHandle< CTFBotHintEngineerNest > newNest = NULL;
+		CHandle< CTFBotHintEngineerNest > newNest = nullptr;
 		if ( !CTFBotMvMEngineerHintFinder::FindHint( bShouldCheckForBlockingObject, !bShouldTeleportToHint, &newNest ) )
 		{
 			// try again next time
@@ -269,7 +269,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::Update( CTFBot *me, float interval
 		// unown the old nest
 		if ( m_nestHint )
 		{
-			m_nestHint->SetOwnerEntity( NULL );
+			m_nestHint->SetOwnerEntity( nullptr );
 		}
 
 		m_nestHint = newNest;
@@ -293,7 +293,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::Update( CTFBot *me, float interval
 	}
 
 	const float rebuildInterval = 3.0f;
-	CObjectSentrygun *mySentry = NULL;
+	CObjectSentrygun *mySentry = nullptr;
 	if ( m_sentryHint )
 	{
 		if ( m_sentryHint->GetOwnerEntity() && m_sentryHint->GetOwnerEntity()->IsBaseObject() )
@@ -337,7 +337,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::Update( CTFBot *me, float interval
 	}
 
 	
-	CObjectTeleporter *myTeleporter = NULL;
+	CObjectTeleporter *myTeleporter = nullptr;
 	if ( m_teleporterHint && m_sentryInjuredTimer.IsElapsed() )
 	{
 		if ( m_teleporterHint->GetOwnerEntity() && m_teleporterHint->GetOwnerEntity()->IsBaseObject() )
@@ -381,7 +381,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::Update( CTFBot *me, float interval
 		if ( rangeToTeleporter < nearTeleporterRange )
 		{
 			// we are in position - hit sentry with wrench
-			me->GetBodyInterface()->AimHeadTowards( myTeleporter->WorldSpaceCenter(), IBody::CRITICAL, 1.0f, NULL, "Work on my Teleporter" );
+			me->GetBodyInterface()->AimHeadTowards( myTeleporter->WorldSpaceCenter(), IBody::CRITICAL, 1.0f, nullptr, "Work on my Teleporter" );
 			me->PressFireButton();
 		}
 	}
@@ -415,7 +415,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerIdle::Update( CTFBot *me, float interval
 		if ( rangeToSentry < nearSentryRange )
 		{
 			// we are in position - hit sentry with wrench
-			me->GetBodyInterface()->AimHeadTowards( mySentry->WorldSpaceCenter(), IBody::CRITICAL, 1.0f, NULL, "Work on my Sentry" );
+			me->GetBodyInterface()->AimHeadTowards( mySentry->WorldSpaceCenter(), IBody::CRITICAL, 1.0f, nullptr, "Work on my Sentry" );
 			me->PressFireButton();
 		}
 	}
@@ -463,7 +463,7 @@ CTFBotHintEngineerNest* SelectOutOfRangeNest( const CUtlVector< CTFBotHintEngine
 		return nestVector[which];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -475,7 +475,7 @@ bool CTFBotMvMEngineerHintFinder::FindHint( bool bShouldCheckForBlockingObjects,
 	for ( int i=0; i<ITFBotHintEntityAutoList::AutoList().Count(); ++i )
 	{
 		CBaseTFBotHintEntity *pHint = static_cast<CBaseTFBotHintEntity*>( ITFBotHintEntityAutoList::AutoList()[i] );
-		if ( pHint->IsHintType( CBaseTFBotHintEntity::HINT_ENGINEER_NEST ) && pHint->IsEnabled() && pHint->GetOwnerEntity() == NULL )
+		if ( pHint->IsHintType( CBaseTFBotHintEntity::HINT_ENGINEER_NEST ) && pHint->IsEnabled() && pHint->GetOwnerEntity() == nullptr )
 		{
 			activeEngineerNest.AddToTail( static_cast< CTFBotHintEngineerNest* >( pHint ) );
 		}
@@ -485,7 +485,7 @@ bool CTFBotMvMEngineerHintFinder::FindHint( bool bShouldCheckForBlockingObjects,
 	{
 		if ( pFoundNest )
 		{
-			*pFoundNest = NULL;
+			*pFoundNest = nullptr;
 		}
 
 		return false;
@@ -552,7 +552,7 @@ bool CTFBotMvMEngineerHintFinder::FindHint( bool bShouldCheckForBlockingObjects,
 		}
 	}
 
-	CTFBotHintEngineerNest *hint = NULL;
+	CTFBotHintEngineerNest *hint = nullptr;
 	if ( freeAtFrontHintVector.Count() == 0 && staleAtFrontHintVector.Count() == 0 )
 	{
 		if ( bAllowOutOfRangeNest )
@@ -592,7 +592,7 @@ bool CTFBotMvMEngineerHintFinder::FindHint( bool bShouldCheckForBlockingObjects,
 		}
 	}
 
-	return hint != NULL;
+	return hint != nullptr;
 }
 
 

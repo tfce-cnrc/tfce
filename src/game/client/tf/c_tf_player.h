@@ -256,7 +256,7 @@ public:
 	void			SetWasHealedByLocalPlayer( bool bState )	{ m_bWasHealedByLocalPlayer = bState; }
 	void			GetHealer( C_TFPlayer **pHealer, float *flChargeLevel ) { *pHealer = m_hHealer; *flChargeLevel = m_flHealerChargeLevel; }
 	bool			GetWasHealedByLocalPlayer() { return m_bWasHealedByLocalPlayer; }
-	float			MedicGetChargeLevel( CTFWeaponBase **pRetMedigun = NULL );
+	float			MedicGetChargeLevel( CTFWeaponBase **pRetMedigun = nullptr );
 	bool			MedicIsReleasingCharge( void );
 	CBaseEntity		*MedicGetHealTarget( void );
 
@@ -333,8 +333,8 @@ public:
 
 	// IHasAttributes
 	CAttributeManager		*GetAttributeManager( void ) override { return &m_AttributeManager; }
-	CAttributeContainer		*GetAttributeContainer( void ) override { return NULL; }
-	CBaseEntity				*GetAttributeOwner( void ) override { return NULL; }
+	CAttributeContainer		*GetAttributeContainer( void ) override { return nullptr; }
+	CBaseEntity				*GetAttributeOwner( void ) override { return nullptr; }
 	CAttributeList			*GetAttributeList( void ) override { return &m_AttributeList; }
 	void			ReapplyProvision( void ) override { return; }
 
@@ -358,7 +358,7 @@ public:
 	bool			HasItem( void ) const;				// Currently can have only one item at a time.
 	void			SetItem( C_TFItem *pItem );
 	C_TFItem		*GetItem( void ) const;
-	bool			HasTheFlag( ETFFlagType exceptionTypes[] = NULL, int nNumExceptions = 0 ) const;
+	bool			HasTheFlag( ETFFlagType exceptionTypes[] = nullptr, int nNumExceptions = 0 ) const;
 	virtual bool	IsAllowedToPickUpFlag( void ) const;
 	float			GetRandomCritChance( bool bMelee ) { return m_Shared.GetRandomCritChance( bMelee ); }
 
@@ -449,7 +449,7 @@ public:
 	float			GetVehicleReverseTime() const { return m_flVehicleReverseTime; }
 	void			SetVehicleReverseTime( float flTime ) { m_flVehicleReverseTime = flTime; }
 
-	CEconItemView	*GetTauntEconItemView() { return m_TauntEconItemView.IsValid() ? &m_TauntEconItemView : NULL; }
+	CEconItemView	*GetTauntEconItemView() { return m_TauntEconItemView.IsValid() ? &m_TauntEconItemView : nullptr; }
 
 	float			GetHeadScale() const { return m_flHeadScale; }
 	float			GetTorsoScale() const { return m_flTorsoScale; }
@@ -951,7 +951,7 @@ private:
 inline C_TFPlayer* ToTFPlayer( C_BaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsPlayer() )
-		return NULL;
+		return nullptr;
 
 	Assert( dynamic_cast<C_TFPlayer*>( pEntity ) != 0 );
 	return static_cast< C_TFPlayer* >( pEntity );

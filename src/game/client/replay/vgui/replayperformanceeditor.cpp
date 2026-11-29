@@ -274,7 +274,7 @@ public:
 		{
 			s_pTip->SetVisible( false );
 			s_pTip->MarkForDeletion();
-			s_pTip = NULL;
+			s_pTip = nullptr;
 		}
 
 		s_pTip = SETUP_PANEL( new CPerformanceTip( pText ) );
@@ -299,7 +299,7 @@ public:
 		{
 			SetVisible( false );
 			MarkForDeletion();
-			s_pTip = NULL;
+			s_pTip = nullptr;
 			return;
 		}
 
@@ -360,7 +360,7 @@ public:
 		if ( s_pTip )
 		{
 			s_pTip->MarkForDeletion();
-			s_pTip = NULL;
+			s_pTip = nullptr;
 		}
 	}
 
@@ -376,7 +376,7 @@ public:
 DHANDLE< CPerformanceTip > CPerformanceTip::s_pTip;
 
 // Display the performance tip if we haven't already displayed it nMaxTimesToDisplay times or more
-inline void DisplayPerformanceTip( const char *pText, ConVar* pCountCv = NULL, int nMaxTimesToDisplay = -1 )
+inline void DisplayPerformanceTip( const char *pText, ConVar* pCountCv = nullptr, int nMaxTimesToDisplay = -1 )
 {
 	// Already displayed too many times?  Get out.
 	if ( pCountCv && nMaxTimesToDisplay >= 0 )
@@ -577,7 +577,7 @@ public:
 		int nVBuf = YRES( 0 );
 		int nLastY = -1;
 		int nY = nMargins[1];
-		Panel *pPrevPanel = NULL;
+		Panel *pPrevPanel = nullptr;
 		int nLastCtrlHeight = 0;
 
 		FOR_EACH_LL( m_lstControls, i )
@@ -675,7 +675,7 @@ protected:
 		}
 	}
 
-	virtual const char *GetResFile() { return NULL; }
+	virtual const char *GetResFile() { return nullptr; }
 
 	virtual void AddControls()
 	{
@@ -701,7 +701,7 @@ protected:
 
 		AssertMsg( 0, "Should always find a slider here." );
 
-		return NULL;
+		return nullptr;
 	}
 
 	void SetValue( const SliderInfo_t *pSliderInfo, float flValue )
@@ -735,7 +735,7 @@ class CTimeScaleOptionsPanel : public CCameraOptionsPanel
 public:
 	CTimeScaleOptionsPanel( Panel *pParent, float *pTimeScaleProxy )
 	:	BaseClass( pParent, "TimeScaleSettings", "#Replay_TimeScale" ),
-		m_pTimeScaleSlider( NULL ),
+		m_pTimeScaleSlider( nullptr ),
 		m_pTimeScaleProxy( pTimeScaleProxy )
 	{
 	}
@@ -768,12 +768,12 @@ class CCameraOptionsPanel_Free : public CCameraOptionsPanel
 public:
 	CCameraOptionsPanel_Free( Panel *pParent )
 	:	BaseClass( pParent, "FreeCameraSettings", "#Replay_FreeCam" ),
-		m_pAccelSlider( NULL ),
-		m_pSpeedSlider( NULL ),
-		m_pFovSlider( NULL ),
-		m_pRotFilterSlider( NULL ),
-		m_pShakeSpeedSlider( NULL ),
-		m_pShakeAmountSlider( NULL )
+		m_pAccelSlider( nullptr ),
+		m_pSpeedSlider( nullptr ),
+		m_pFovSlider( nullptr ),
+		m_pRotFilterSlider( nullptr ),
+		m_pShakeSpeedSlider( nullptr ),
+		m_pShakeAmountSlider( nullptr )
 	{
 	}
 
@@ -829,7 +829,7 @@ class CReplayButton : public CExImageButton
 public:
 	CReplayButton( Panel *pParent, const char *pName, const char *pText )
 	:	BaseClass( pParent, pName, pText ),
-		m_pTipText( NULL )
+		m_pTipText( nullptr )
 	{
 	}
 
@@ -987,10 +987,10 @@ public:
 		m_bPaused( false ),
 		m_bPerforming( false )
 	{
-		m_pRecLights[ 0 ] = NULL;
-		m_pRecLights[ 1 ] = NULL;
-		m_pPlayPause[ 0 ] = NULL;
-		m_pPlayPause[ 1 ] = NULL;
+		m_pRecLights[ 0 ] = nullptr;
+		m_pRecLights[ 1 ] = nullptr;
+		m_pPlayPause[ 0 ] = nullptr;
+		m_pPlayPause[ 1 ] = nullptr;
 	}
 
 	void ApplySchemeSettings( IScheme *pScheme ) override
@@ -1155,20 +1155,20 @@ CReplayPerformanceEditorPanel::CReplayPerformanceEditorPanel( Panel *parent, Rep
 	m_bMouseDown( false ),
 	m_nMouseClickedOverCameraSettingsPanel( CAM_INVALID ),
 	m_bShownAtLeastOnce( false ),
-	m_pImageList( NULL ),
-	m_pCurTimeLabel( NULL ),
-	m_pTotalTimeLabel( NULL ),
-	m_pPlayerNameLabel( NULL ),
-	m_pMouseTargetPanel( NULL ),
-	m_pSlowMoButton( NULL ),
-	m_pRecLightPanel( NULL ),
-	m_pPlayerCellData( NULL ),
-	m_pBottom( NULL ),
-	m_pMenuButton( NULL ),
-	m_pMenu( NULL ),
-	m_pPlayerCellsPanel( NULL ),
-	m_pButtonTip( NULL ),
-	m_pSavingDlg( NULL )
+	m_pImageList( nullptr ),
+	m_pCurTimeLabel( nullptr ),
+	m_pTotalTimeLabel( nullptr ),
+	m_pPlayerNameLabel( nullptr ),
+	m_pMouseTargetPanel( nullptr ),
+	m_pSlowMoButton( nullptr ),
+	m_pRecLightPanel( nullptr ),
+	m_pPlayerCellData( nullptr ),
+	m_pBottom( nullptr ),
+	m_pMenuButton( nullptr ),
+	m_pMenu( nullptr ),
+	m_pPlayerCellsPanel( nullptr ),
+	m_pButtonTip( nullptr ),
+	m_pSavingDlg( nullptr )
 {
 	V_memset( m_pCameraButtons, 0, sizeof( m_pCameraButtons ) );
 	V_memset( m_pCtrlButtons, 0, sizeof( m_pCtrlButtons ) );
@@ -1228,10 +1228,10 @@ CReplayPerformanceEditorPanel::CReplayPerformanceEditorPanel( Panel *parent, Rep
 CReplayPerformanceEditorPanel::~CReplayPerformanceEditorPanel()
 {
 	m_pRecLightPanel->MarkForDeletion();
-	m_pRecLightPanel = NULL;
+	m_pRecLightPanel = nullptr;
 
 	m_pButtonTip->MarkForDeletion();
-	m_pButtonTip = NULL;
+	m_pButtonTip = nullptr;
 
 	g_bIsReplayRewinding = false;
 
@@ -1247,7 +1247,7 @@ void CReplayPerformanceEditorPanel::ClearPlayerCellData()
 	if ( m_pPlayerCellData )
 	{
 		m_pPlayerCellData->deleteThis();
-		m_pPlayerCellData = NULL;
+		m_pPlayerCellData = nullptr;
 	}
 }
 
@@ -1582,7 +1582,7 @@ void CReplayPerformanceEditorPanel::OnTick()
 	}
 
 	int iMouseOverPlayerIndex = -1;
-	CPlayerCell *pMouseOverCell = NULL;
+	CPlayerCell *pMouseOverCell = nullptr;
 
 	// Update player cells
 	bool bLayoutPlayerCells = true;	// TODO: only layout when necessary
@@ -2149,7 +2149,7 @@ void CReplayPerformanceEditorPanel::SaveAs( const wchar_t *pTitle )
 
 void CReplayPerformanceEditorPanel::ShowRewindConfirmMessage()
 {
-	ShowMessageBox( "#Replay_RewindWarningTitle", "#Replay_RewindWarningMsg", "#GameUI_OK", OnConfirmRewind, NULL, (void *)this );
+	ShowMessageBox( "#Replay_RewindWarningTitle", "#Replay_RewindWarningMsg", "#GameUI_OK", OnConfirmRewind, nullptr, (void *)this );
 	surface()->PlaySound( "replay\\replaydialog_warn.wav" );
 }
 
@@ -2204,7 +2204,7 @@ void CReplayPerformanceEditorPanel::OnSaveComplete()
 {
 	DisplaySavedTip( g_pReplayPerformanceController->GetLastSaveStatus() );	
 
-	m_pSavingDlg = NULL;
+	m_pSavingDlg = nullptr;
 }
 
 void CReplayPerformanceEditorPanel::HandleUiToggle()
@@ -2225,11 +2225,11 @@ void CReplayPerformanceEditorPanel::Exit_ShowDialogs()
 {
 	if ( g_pReplayPerformanceController->IsDirty() )
 	{
-		ShowConfirmDialog( "#Replay_DiscardTitle", "#Replay_DiscardChanges", "#Replay_Discard", "#Replay_Cancel", OnConfirmDiscard, NULL, this, REPLAY_SOUND_DIALOG_POPUP );
+		ShowConfirmDialog( "#Replay_DiscardTitle", "#Replay_DiscardChanges", "#Replay_Discard", "#Replay_Cancel", OnConfirmDiscard, nullptr, this, REPLAY_SOUND_DIALOG_POPUP );
 	}
 	else
 	{
-		ShowConfirmDialog( "#Replay_ExitEditorTitle", "#Replay_BackToReplays", "#GameUI_Confirm", "#Replay_Cancel", OnConfirmExit, NULL, this, REPLAY_SOUND_DIALOG_POPUP );
+		ShowConfirmDialog( "#Replay_ExitEditorTitle", "#Replay_BackToReplays", "#GameUI_Confirm", "#Replay_Cancel", OnConfirmExit, nullptr, this, REPLAY_SOUND_DIALOG_POPUP );
 	}
 }
 
@@ -2575,7 +2575,7 @@ CReplayPerformanceEditorPanel *ReplayUI_InitPerformanceEditor( ReplayHandle_t hR
 {
 	if ( !g_ReplayPerformanceEditorPanel.Get() )
 	{
-		g_ReplayPerformanceEditorPanel = SETUP_PANEL( new CReplayPerformanceEditorPanel( NULL, hReplay ) );
+		g_ReplayPerformanceEditorPanel = SETUP_PANEL( new CReplayPerformanceEditorPanel( nullptr, hReplay ) );
 		g_ReplayPerformanceEditorPanel->InvalidateLayout( false, true );
 	}
 
@@ -2590,7 +2590,7 @@ void ReplayUI_ClosePerformanceEditor()
 	if ( g_ReplayPerformanceEditorPanel )
 	{
 		g_ReplayPerformanceEditorPanel->MarkForDeletion();
-		g_ReplayPerformanceEditorPanel = NULL;
+		g_ReplayPerformanceEditorPanel = nullptr;
 	}
 }
 

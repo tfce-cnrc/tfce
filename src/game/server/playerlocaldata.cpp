@@ -191,7 +191,7 @@ CPlayerLocalData::CPlayerLocalData()
 	m_audio.soundscapeIndex = 0;
 	m_audio.localBits = 0;
 	m_audio.entIndex = 0;
-	m_pOldSkyCamera = NULL;
+	m_pOldSkyCamera = nullptr;
 	m_bDrawViewmodel = true;
 
 	m_szScriptOverlayMaterial.GetForModify()[0] = '\0';
@@ -203,7 +203,7 @@ void CPlayerLocalData::UpdateAreaBits( CBasePlayer *pl, unsigned char chAreaPort
 	Vector origin = pl->EyePosition();
 
 	unsigned char tempBits[32];
-	static_assert( sizeof( tempBits ) >= sizeof( ((CPlayerLocalData*)0)->m_chAreaBits ) );
+	static_assert( sizeof( tempBits ) >= sizeof( ((CPlayerLocalData*)nullptr)->m_chAreaBits ) );
 
 	int i;
 	int area = engine->GetArea( origin );

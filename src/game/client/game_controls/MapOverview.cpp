@@ -32,7 +32,7 @@ ConVar overview_tracks( "overview_tracks", "1", FCVAR_ARCHIVE | FCVAR_CLIENTCMD_
 ConVar overview_locked( "overview_locked", "1", FCVAR_ARCHIVE | FCVAR_CLIENTCMD_CAN_EXECUTE, "Locks map angle, doesn't follow view angle.\n" );
 ConVar overview_alpha( "overview_alpha",  "1.0", FCVAR_ARCHIVE | FCVAR_CLIENTCMD_CAN_EXECUTE, "Overview map translucency.\n" );
 
-IMapOverviewPanel *g_pMapOverview = NULL; // we assume only one overview is created
+IMapOverviewPanel *g_pMapOverview = nullptr; // we assume only one overview is created
 
 static int AdjustValue( int curValue, int targetValue, int amount )
 {
@@ -130,7 +130,7 @@ CON_COMMAND( overview_mode, "Sets overview map mode off,small,large: <0|1|2>" )
 
 using namespace vgui;
 
-CMapOverview::CMapOverview( const char *pElementName ) : BaseClass( NULL, pElementName ), CHudElement( pElementName )
+CMapOverview::CMapOverview( const char *pElementName ) : BaseClass( nullptr, pElementName ), CHudElement( pElementName )
 {
 	SetParent( g_pClientMode->GetViewport()->GetVPanel() );
 
@@ -145,7 +145,7 @@ CMapOverview::CMapOverview( const char *pElementName ) : BaseClass( NULL, pEleme
 	m_hIconFont = pScheme->GetFont( "DefaultSmall" );
 	
 	m_nMapTextureID = -1;
-	m_MapKeyValues = NULL;
+	m_MapKeyValues = nullptr;
 
 	m_MapOrigin = Vector( 0, 0, 0 );
 	m_fMapScale = 1.0f;
@@ -229,7 +229,7 @@ CMapOverview::~CMapOverview()
 	if ( m_MapKeyValues )
 		m_MapKeyValues->deleteThis();
 
-	g_pMapOverview = NULL;
+	g_pMapOverview = nullptr;
 
 	//TODO release Textures ? clear lists
 }
@@ -511,7 +511,7 @@ CMapOverview::MapPlayer_t* CMapOverview::GetPlayerByUserID( int userID )
 			return player;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 bool CMapOverview::IsInPanel(Vector2D &pos)
@@ -594,7 +594,7 @@ void CMapOverview::DrawObjects( )
 	{
 		MapObject_t *obj = &m_Objects[i];
 
-		const char *text = NULL;
+		const char *text = nullptr;
 
 		if ( Q_strlen(obj->name) > 0 )
 			text = obj->name;
@@ -742,7 +742,7 @@ void CMapOverview::DrawMapPlayers()
 			continue;
 		
 		float status = -1;
-		const char *name = NULL;
+		const char *name = nullptr;
 
 		if ( m_bShowNames && CanPlayerNameBeSeen( player ) )
 			name = player->name;
@@ -1194,7 +1194,7 @@ CMapOverview::MapObject_t* CMapOverview::FindObjectByID(int objectID)
 			return &m_Objects[i];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 int	CMapOverview::AddObject( const char *icon, int entity, float timeToLive )

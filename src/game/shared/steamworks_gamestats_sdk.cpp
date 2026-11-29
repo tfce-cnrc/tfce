@@ -269,7 +269,7 @@ bool CSteamWorksGameStatsUploader::AccessToSteamAPI( void )
 ISteamGameStats* CSteamWorksGameStatsUploader::GetInterface( void )
 {
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------

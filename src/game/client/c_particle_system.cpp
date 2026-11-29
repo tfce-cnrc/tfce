@@ -185,7 +185,7 @@ void ParticleEffectCallback( const CEffectData &data )
 
 	const char *pszName = GetParticleSystemNameFromIndex( data.m_nHitBox );
 
-	CSmartPtr<CNewParticleEffect> pEffect = NULL;
+	CSmartPtr<CNewParticleEffect> pEffect = nullptr;
 	if ( data.m_fFlags & PARTICLE_DISPATCH_FROM_ENTITY )
 	{
 		if ( data.m_hEntity.Get() )
@@ -230,7 +230,7 @@ void ParticleEffectCallback( const CEffectData &data )
 			pszName = GameRules()->TranslateEffectForVisionFilter( "particles", pszName );
 		}
 
-		pEffect = CNewParticleEffect::Create( NULL, pszName );
+		pEffect = CNewParticleEffect::Create( nullptr, pszName );
 		if ( pEffect->IsValid() )
 		{
 			pEffect->SetSortOrigin( data.m_vOrigin );

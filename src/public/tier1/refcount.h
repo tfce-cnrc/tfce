@@ -45,7 +45,7 @@ inline void SafeRelease( T** ppInoutPtr )
 	if ( *ppInoutPtr )
 		( *ppInoutPtr )->Release();
 
-	( *ppInoutPtr ) = NULL;
+	( *ppInoutPtr ) = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -74,7 +74,7 @@ inline int SafeRelease( REFCOUNTED_ITEM_PTR &pRef )
 	if ( *ppRef )
 	{
 		int result = (*ppRef)->Release();
-		*ppRef = NULL;
+		*ppRef = nullptr;
 		return result;
 	}
 	return 0;
@@ -123,7 +123,7 @@ template <class T>
 class CBaseAutoPtr
 {
 public:
-	CBaseAutoPtr()                                         	: m_pObject(0) {}
+	CBaseAutoPtr()                                         	: m_pObject(nullptr) {}
 	CBaseAutoPtr(T *pFrom)                        			: m_pObject(pFrom) {}
 
 	operator const void *() const          					{ return m_pObject; }
@@ -180,7 +180,7 @@ public:
 	operator bool() const									{ return !BaseClass::operator!(); }
 	operator bool()											{ return !BaseClass::operator!(); }
 
-	void SafeRelease()										{ if ( BaseClass::m_pObject ) BaseClass::m_pObject->Release(); BaseClass::m_pObject = 0; }
+	void SafeRelease()										{ if ( BaseClass::m_pObject ) BaseClass::m_pObject->Release(); BaseClass::m_pObject = nullptr; }
 	void AssignAddRef( T *pFrom )							{ SafeRelease(); if (pFrom) pFrom->AddRef(); BaseClass::m_pObject = pFrom; }
 	void AddRefAssignTo( T *&pTo )							{ ::SafeRelease( pTo ); if ( BaseClass::m_pObject ) BaseClass::m_pObject->AddRef(); pTo = BaseClass::m_pObject; }
 };

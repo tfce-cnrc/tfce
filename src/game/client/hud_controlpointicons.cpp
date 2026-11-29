@@ -121,20 +121,20 @@ CControlPointIcon::CControlPointIcon( Panel *parent, const char *pName, int iInd
 	SetHiddenBits( HIDEHUD_MISCSTATUS );
 
 	m_iCPIndex = iIndex;
-	m_pBaseImage = NULL;
-	m_pOverlayImage = NULL;
-	m_pCapImage = NULL;
-	m_pCapHighlightImage = NULL;
-	m_pCapPulseImage = NULL;
-	m_pCapPlayerImage = NULL;
-	m_pCapNumPlayers = NULL;
+	m_pBaseImage = nullptr;
+	m_pOverlayImage = nullptr;
+	m_pCapImage = nullptr;
+	m_pCapHighlightImage = nullptr;
+	m_pCapPulseImage = nullptr;
+	m_pCapPlayerImage = nullptr;
+	m_pCapNumPlayers = nullptr;
 	m_bSwipeUp = false;
 	m_flStartCapAnimStart = 0;
 	m_iCapProgressDir = CP_DIR_N;
 	m_iPrevCappers = 0;
-	m_pCountdown = NULL;
-	m_pCPTimerLabel = NULL;
-	m_pCPTimerBG = NULL;
+	m_pCountdown = nullptr;
+	m_pCPTimerLabel = nullptr;
+	m_pCPTimerBG = nullptr;
 	m_flCPTimerTime = -1.0;
 	m_bRedText = false;
 
@@ -259,25 +259,25 @@ CControlPointIcon::~CControlPointIcon( void )
 	if ( m_pCapHighlightImage )
 	{
 		m_pCapHighlightImage->MarkForDeletion();
-		m_pCapHighlightImage = NULL;
+		m_pCapHighlightImage = nullptr;
 	}
 
 	if ( m_pCapPulseImage )
 	{
 		m_pCapPulseImage->MarkForDeletion();
-		m_pCapPulseImage = NULL;
+		m_pCapPulseImage = nullptr;
 	}
 
 	if ( m_pCPTimerLabel )
 	{
 		m_pCPTimerLabel->MarkForDeletion();
-		m_pCPTimerLabel = NULL;
+		m_pCPTimerLabel = nullptr;
 	}
 
 	if ( m_pCPTimerBG )
 	{
 		m_pCPTimerBG->MarkForDeletion();
-		m_pCPTimerBG = NULL;
+		m_pCPTimerBG = nullptr;
 	}
 }
 
@@ -643,7 +643,7 @@ void CControlPointIcon::SetTimerTime( float flTime )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudControlPointIcons::CHudControlPointIcons( const char *pName ) : vgui::Panel( NULL, "HudControlPointIcons" ), CHudElement( pName )
+CHudControlPointIcons::CHudControlPointIcons( const char *pName ) : vgui::Panel( nullptr, "HudControlPointIcons" ), CHudElement( pName )
 {
 	SetParent( g_pClientMode->GetViewport() );
 	SetHiddenBits( HIDEHUD_MISCSTATUS );
@@ -1199,7 +1199,7 @@ void CHudControlPointIcons::UpdateProgressBarFor( int iIndex )
 		CControlPointProgressBar *pProgressBar = pStatus->GetControlPointProgressBar();
 		if ( !IsVisible() || iIndex < 0 || iIndex >= ObjectiveResource()->GetNumControlPoints() )
 		{
-			pProgressBar->SetupForPoint( NULL );
+			pProgressBar->SetupForPoint( nullptr );
 		}
 		else
 		{
@@ -1230,7 +1230,7 @@ void CHudControlPointIcons::InitIcons( void )
 		if ( pProgressBar )
 		{
 			m_iCurrentCP = -1;
-			pProgressBar->SetupForPoint( NULL );
+			pProgressBar->SetupForPoint( nullptr );
 		}
 	}
 
@@ -1267,7 +1267,7 @@ void CHudControlPointIcons::ShutdownIcons( void )
 		if ( pProgressBar )
 		{
 			m_iCurrentCP = -1;
-			pProgressBar->SetupForPoint( NULL );
+			pProgressBar->SetupForPoint( nullptr );
 		}
 	}
 }
@@ -1370,12 +1370,12 @@ void CHudControlPointIcons::Paint()
 //========================================================================================================================
 CControlPointProgressBar::CControlPointProgressBar(Panel *parent) : vgui::EditablePanel( parent, "ControlPointProgressBar" )
 {
-	m_pAttachedToIcon = NULL;
-	m_pBar = NULL;
-	m_pBarText = NULL;
-	m_pTeardrop = NULL;
-	m_pTeardropSide = NULL;
-	m_pBlocked = NULL;
+	m_pAttachedToIcon = nullptr;
+	m_pBar = nullptr;
+	m_pBarText = nullptr;
+	m_pTeardrop = nullptr;
+	m_pTeardropSide = nullptr;
+	m_pBlocked = nullptr;
 	m_iOrgHeight = 0;
 	m_iMidGroupIndex = -1;
 }
@@ -1459,7 +1459,7 @@ void CControlPointProgressBar::PerformLayout( void )
 //-----------------------------------------------------------------------------
 void CControlPointProgressBar::Reset( void )
 {
-	m_pAttachedToIcon = NULL;
+	m_pAttachedToIcon = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1470,7 +1470,7 @@ bool CControlPointProgressBar::IsVisible( void )
 	if ( IsInFreezeCam() == true )
 		return false;
 
-	if ( m_iMidGroupIndex != -1 && gHUD.IsRenderGroupLockedFor( NULL, m_iMidGroupIndex ) )
+	if ( m_iMidGroupIndex != -1 && gHUD.IsRenderGroupLockedFor( nullptr, m_iMidGroupIndex ) )
 		return false;
 
 	return BaseClass::IsVisible();
@@ -1654,7 +1654,7 @@ void CControlPointProgressBar::UpdateBarText( void )
 CControlPointIconCapArrow::CControlPointIconCapArrow( CControlPointIcon *pIcon, Panel *parent, const char *name) 
 	: vgui::Panel( parent, name )
 {
-	m_pArrowMaterial = NULL;
+	m_pArrowMaterial = nullptr;
 	m_pAttachedToIcon = pIcon;
 	Assert( m_pAttachedToIcon );
 }

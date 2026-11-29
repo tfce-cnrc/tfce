@@ -25,15 +25,15 @@ public:
 	~CTFProjectile_EnergyBall();
 
 	// Creation.
-	static CTFProjectile_EnergyBall *Create( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
-	virtual void	InitEnergyBall( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
+	static CTFProjectile_EnergyBall *Create( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr );	
+	virtual void	InitEnergyBall( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr );	
 	void	Spawn() override;
 	void	Precache() override;
 	int		GetWeaponID( void ) const override			{ return TF_WEAPON_PARTICLE_CANNON; }
 
 	// IScorer interface
 	virtual CBasePlayer *GetScorer( void );
-	virtual CBasePlayer *GetAssistant( void ) { return NULL; }
+	virtual CBasePlayer *GetAssistant( void ) { return nullptr; }
 
 	void			SetScorer( CBaseEntity *pScorer );
 	void			SetCritical( bool bCritical ) { m_bCritical = bCritical; }

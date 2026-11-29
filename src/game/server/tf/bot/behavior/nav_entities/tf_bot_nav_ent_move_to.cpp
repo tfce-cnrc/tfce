@@ -15,14 +15,14 @@ extern ConVar tf_bot_path_lookahead_range;
 CTFBotNavEntMoveTo::CTFBotNavEntMoveTo( const CFuncNavPrerequisite *prereq )
 {
 	m_prereq = prereq;
-	m_pGoalArea = NULL;
+	m_pGoalArea = nullptr;
 }
 
 
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotNavEntMoveTo::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
-	if ( m_prereq == NULL )
+	if ( m_prereq == nullptr )
 	{
 		return Done( "Prerequisite has been removed before we started" );
 	}
@@ -31,7 +31,7 @@ ActionResult< CTFBot >	CTFBotNavEntMoveTo::OnStart( CTFBot *me, Action< CTFBot >
 	m_waitTimer.Invalidate();
 
 	CBaseEntity *target = m_prereq->GetTaskEntity();
-	if ( target == NULL )
+	if ( target == nullptr )
 	{
 		return Done( "Prerequisite target entity is NULL" );
 	}
@@ -57,7 +57,7 @@ ActionResult< CTFBot >	CTFBotNavEntMoveTo::OnStart( CTFBot *me, Action< CTFBot >
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotNavEntMoveTo::Update( CTFBot *me, float interval )
 {
-	if ( m_prereq == NULL )
+	if ( m_prereq == nullptr )
 	{
 		return Done( "Prerequisite has been removed" );
 	}

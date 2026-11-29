@@ -29,7 +29,7 @@ CTFBotMissionDestroySentries::CTFBotMissionDestroySentries( CObjectSentrygun *go
 CObjectSentrygun *CTFBotMissionDestroySentries::SelectSentryTarget( CTFBot *me )
 {
 	
-	return NULL;
+	return nullptr;
 }
 
 
@@ -51,12 +51,12 @@ ActionResult< CTFBot >	CTFBotMissionDestroySentries::OnStart( CTFBot *me, Action
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot > CTFBotMissionDestroySentries::Update( CTFBot *me, float interval )
 {
-	if ( m_goalSentry == NULL )
+	if ( m_goalSentry == nullptr )
 	{
 		// first destroy the sentry we were assigned to, or any sentry we discovered or that is attacking us
 		m_goalSentry = me->GetEnemySentry();
 
-		if ( m_goalSentry == NULL )
+		if ( m_goalSentry == nullptr )
 		{
 			// next destroy the most dangerous sentry
  			int iTeam = ( me->GetTeamNumber() == TF_TEAM_RED ) ? TF_TEAM_BLUE : TF_TEAM_RED;
@@ -76,7 +76,7 @@ ActionResult< CTFBot > CTFBotMissionDestroySentries::Update( CTFBot *me, float i
 		return SuspendFor( new CTFBotMissionSuicideBomber, "On a suicide mission to blow up a sentry" );
 	}
 
-	if ( m_goalSentry == NULL )
+	if ( m_goalSentry == nullptr )
 	{
 		// no sentries left to destroy - our mission is complete
 		me->SetMission( CTFBot::NO_MISSION, MISSION_DOESNT_RESET_BEHAVIOR_SYSTEM );

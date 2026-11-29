@@ -19,7 +19,7 @@ ConVar tf_bot_wait_in_cover_max_time( "tf_bot_wait_in_cover_max_time", "2", FCVA
 CTFBotRetreatToCover::CTFBotRetreatToCover( float hideDuration )
 {
 	m_hideDuration = hideDuration;
-	m_actionToChangeToOnceCoverReached = NULL;
+	m_actionToChangeToOnceCoverReached = nullptr;
 }
 
 
@@ -141,7 +141,7 @@ CTFNavArea *CTFBotRetreatToCover::FindCoverArea( CTFBot *me )
 
 	if ( search.m_coverAreaVector.Count() == 0 )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// first in vector should be closest via travel distance
@@ -159,7 +159,7 @@ ActionResult< CTFBot >	CTFBotRetreatToCover::OnStart( CTFBot *me, Action< CTFBot
 
 	m_coverArea = FindCoverArea( me );
 
-	if ( m_coverArea == NULL )
+	if ( m_coverArea == nullptr )
 		return Done( "No cover available!" );
 
 	if ( m_hideDuration < 0.0f )
@@ -219,7 +219,7 @@ ActionResult< CTFBot >	CTFBotRetreatToCover::Update( CTFBot *me, float interval 
 			// threats are still visible - find new cover
 			m_coverArea = FindCoverArea( me );
 
-			if ( m_coverArea == NULL )
+			if ( m_coverArea == nullptr )
 			{
 				return Done( "My cover is exposed, and there is no other cover available!" );
 			}

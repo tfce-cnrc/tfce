@@ -114,7 +114,7 @@ bool ShouldHealthBarBeVisible( CBaseEntity *pTarget, CTFPlayer *pLocalPlayer )
 // Purpose: 
 //-----------------------------------------------------------------------------
 CTargetID::CTargetID( const char *pElementName ) :
-	CHudElement( pElementName ), BaseClass( NULL, pElementName )
+	CHudElement( pElementName ), BaseClass( nullptr, pElementName )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -127,21 +127,21 @@ CTargetID::CTargetID( const char *pElementName ) :
 
 	SetHiddenBits( HIDEHUD_MISCSTATUS | HIDEHUD_TARGET_ID );
 
-	m_pTargetNameLabel = NULL;
-	m_pTargetDataLabel = NULL;
-	m_pBGPanel = NULL;
-	m_pMoveableIcon = NULL;
-	m_pMoveableSymbolIcon = NULL;
-	m_pMoveableIconBG = NULL;
-	m_pMoveableKeyLabel = NULL;
+	m_pTargetNameLabel = nullptr;
+	m_pTargetDataLabel = nullptr;
+	m_pBGPanel = nullptr;
+	m_pMoveableIcon = nullptr;
+	m_pMoveableSymbolIcon = nullptr;
+	m_pMoveableIconBG = nullptr;
+	m_pMoveableKeyLabel = nullptr;
 	m_pTargetHealth = new CTFSpectatorGUIHealth( this, "SpectatorGUIHealth" );
-	m_pTargetAmmoIcon = NULL;
-	m_pTargetKillStreakIcon = NULL;
+	m_pTargetAmmoIcon = nullptr;
+	m_pTargetKillStreakIcon = nullptr;
 	m_bLayoutOnUpdate = false;
 
-	m_pFloatingHealthIcon = NULL;
+	m_pFloatingHealthIcon = nullptr;
 	m_iLastScannedEntIndex = 0;
-	m_pAvatarImage = NULL;
+	m_pAvatarImage = nullptr;
 
 	RegisterForRenderGroup( "mid" );
 	RegisterForRenderGroup( "commentary" );
@@ -160,7 +160,7 @@ void CTargetID::LevelShutdown( void )
 	if ( m_pFloatingHealthIcon )
 	{
 		m_pFloatingHealthIcon->MarkForDeletion();
-		m_pFloatingHealthIcon = NULL;
+		m_pFloatingHealthIcon = nullptr;
 	}
 }
 
@@ -219,28 +219,28 @@ bool CTargetID::DrawHealthIcon()
 C_TFPlayer *CTargetID::GetTargetForSteamAvatar( C_TFPlayer *pTFPlayer )
 {
 	if ( !tf_hud_target_id_show_avatars.GetBool() )
-		return NULL;
+		return nullptr;
 
 	if ( !pTFPlayer || ( g_TF_PR && g_TF_PR->IsFakePlayer( pTFPlayer->entindex() ) ) )
-		return NULL;
+		return nullptr;
 
 	C_TFPlayer *pTFLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
 	if ( !pTFLocalPlayer )
-		return NULL;
+		return nullptr;
 
 	// Health icon inside the panel (too busy - figure this out later)
 	if ( DrawHealthIcon() )
-		return NULL;
+		return nullptr;
 
 	// Save room when healing or being healed
 	if ( pTFLocalPlayer->IsPlayerClass( TF_CLASS_MEDIC ) && pTFLocalPlayer->MedicGetHealTarget() == pTFPlayer )
-		return NULL;
+		return nullptr;
 	
-	C_TFPlayer *pTFHealer = NULL;
+	C_TFPlayer *pTFHealer = nullptr;
 	float flHealerChargeLevel = -1.f;
 	pTFLocalPlayer->GetHealer( &pTFHealer, &flHealerChargeLevel );
 	if ( pTFHealer && pTFHealer->entindex() == m_iTargetEntIndex )
-		return NULL;
+		return nullptr;
 
 	if ( pTFPlayer->IsPlayerClass( TF_CLASS_SPY ) && pTFPlayer->m_Shared.InCond( TF_COND_DISGUISED ) )
 	{
@@ -249,10 +249,10 @@ C_TFPlayer *CTargetID::GetTargetForSteamAvatar( C_TFPlayer *pTFPlayer )
 		{
 			// Bots don't (currently) have avatars.
 			if ( pDisguiseTarget->IsBot() )
-				return NULL;
+				return nullptr;
 
 			if ( tf_hud_target_id_show_avatars.GetInt() == 2 && !pTFLocalPlayer->IsPlayerOnSteamFriendsList( pDisguiseTarget ) )
-				return NULL;
+				return nullptr;
 
 			return pDisguiseTarget;
 		}
@@ -264,7 +264,7 @@ C_TFPlayer *CTargetID::GetTargetForSteamAvatar( C_TFPlayer *pTFPlayer )
 	if ( tf_hud_target_id_show_avatars.GetInt() == 1 )
 		return pTFPlayer;
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -468,7 +468,7 @@ bool CTargetID::IsValidIDTarget( int nEntIndex, float flOldTargetRetainFOV, floa
 					{
 						// New target - clear previous
 						m_pFloatingHealthIcon->MarkForDeletion();
-						m_pFloatingHealthIcon = NULL;
+						m_pFloatingHealthIcon = nullptr;
 					}
 				}
 
@@ -554,7 +554,7 @@ bool CTargetID::ShouldDraw( void )
 			if ( m_pFloatingHealthIcon )
 			{
 				m_pFloatingHealthIcon->MarkForDeletion();
-				m_pFloatingHealthIcon = NULL;
+				m_pFloatingHealthIcon = nullptr;
 			}
 			m_iLastScannedEntIndex = m_iTargetEntIndex;
 		}
@@ -735,8 +735,8 @@ void CTargetID::UpdateID( void )
 		float flMaxHealth = 1;
 		int iMaxBuffedHealth = 0;
 		int iTargetTeam = pEnt->GetTeamNumber();
-		const char *pszActionCommand = NULL;
-		const char *pszActionIcon = NULL;
+		const char *pszActionCommand = nullptr;
+		const char *pszActionIcon = nullptr;
 
 		m_pTargetHealth->SetBuilding( false );
 		m_pTargetHealth->SetLevel( -1 );
@@ -746,7 +746,7 @@ void CTargetID::UpdateID( void )
 		// Is it a player?
 		if ( IsPlayerIndex( m_iTargetEntIndex ) )
 		{
-			const char *printFormatString = NULL;
+			const char *printFormatString = nullptr;
 			wchar_t wszPlayerName[ MAX_PLAYER_NAME_LENGTH ];
 			bool bDisguisedTarget = false;
 			bool bDisguisedEnemy = false;
@@ -755,7 +755,7 @@ void CTargetID::UpdateID( void )
 			if ( !pPlayer )
 				return;
 
-			C_TFPlayer *pDisguiseTarget = NULL;
+			C_TFPlayer *pDisguiseTarget = nullptr;
 			g_pVGuiLocalize->ConvertANSIToUnicode( pPlayer->GetPlayerName(), wszPlayerName, sizeof(wszPlayerName) );
 
 			// determine if the target is a disguised spy (either friendly or enemy)
@@ -961,7 +961,7 @@ void CTargetID::UpdateID( void )
 		m_pTargetHealth->SetVisible( DrawHealthIcon() );
 		if ( m_pMoveableSubPanel )
 		{
-			bool bShowActionKey = pszActionCommand != NULL;
+			bool bShowActionKey = pszActionCommand != nullptr;
 			if ( m_pMoveableSubPanel->IsVisible() != bShowActionKey )
 			{
 				m_pMoveableSubPanel->SetVisible( bShowActionKey );
@@ -994,7 +994,7 @@ void CTargetID::UpdateID( void )
 				{
 					m_pMoveableIcon->SetIcon( pszActionIcon );
 				}
-				m_pMoveableIcon->SetVisible( pszActionIcon != NULL );
+				m_pMoveableIcon->SetVisible( pszActionIcon != nullptr );
 			}
 		}
 

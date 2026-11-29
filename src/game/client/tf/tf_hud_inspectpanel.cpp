@@ -36,7 +36,7 @@ static float s_flLastInspectDownTime = 0.f;
 void InspectDown()
 {
 	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
-	if ( pLocalPlayer == NULL )
+	if ( pLocalPlayer == nullptr )
 	{
 		return;
 	}
@@ -53,7 +53,7 @@ static ConCommand s_inspect_down_cmd( "+inspect", InspectDown, "", FCVAR_SERVER_
 void InspectUp()
 {
 	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
-	if ( pLocalPlayer == NULL )
+	if ( pLocalPlayer == nullptr )
 	{
 		return;
 	}
@@ -78,7 +78,7 @@ static ConCommand s_inspect_up_cmd( "-inspect", InspectUp, "", FCVAR_SERVER_CAN_
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudInspectPanel::CHudInspectPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudInspectPanel" )
+CHudInspectPanel::CHudInspectPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudInspectPanel" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -128,12 +128,12 @@ bool CHudInspectPanel::ShouldDraw( void )
 	C_TFPlayer *pLocalTFPlayer = C_TFPlayer::GetLocalTFPlayer();
 	if ( !CHudElement::ShouldDraw() || !pLocalTFPlayer || !pLocalTFPlayer->IsAlive() )
 	{
-		m_hTarget = NULL;
+		m_hTarget = nullptr;
 		SetPanelVisible( false );
 		return false;
 	}
 
-	return ( m_hTarget != NULL );
+	return ( m_hTarget != nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -221,9 +221,9 @@ void CHudInspectPanel::UserCmd_InspectTarget( void )
 C_TFPlayer *CHudInspectPanel::GetInspectTarget( C_TFPlayer *pLocalTFPlayer )
 {
 	if ( !pLocalTFPlayer )
-		return NULL;
+		return nullptr;
 
-	C_TFPlayer *pTargetPlayer = NULL;
+	C_TFPlayer *pTargetPlayer = nullptr;
 
 	trace_t tr;
 	Vector vecStart, vecEnd;

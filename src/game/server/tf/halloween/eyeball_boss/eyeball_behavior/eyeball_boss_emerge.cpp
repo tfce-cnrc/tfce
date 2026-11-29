@@ -154,7 +154,7 @@ ActionResult< CEyeballBoss > CEyeballBossEmerge::Update( CEyeballBoss *me, float
 
 		for( int i = 0; i < count; ++i )
 		{
-			if ( pObjects[i] == NULL )
+			if ( pObjects[i] == nullptr )
 				continue;
 
 			if ( pObjects[i]->IsPlayer() )
@@ -163,7 +163,7 @@ ActionResult< CEyeballBoss > CEyeballBossEmerge::Update( CEyeballBoss *me, float
 			// Remove the enemy pipe 
 			pObjects[i]->SetThink( &CBaseEntity::SUB_Remove );
 			pObjects[i]->SetNextThink( gpGlobals->curtime );
-			pObjects[i]->SetTouch( NULL );
+			pObjects[i]->SetTouch( nullptr );
 			pObjects[i]->AddEffects( EF_NODRAW );
 		}
 	}

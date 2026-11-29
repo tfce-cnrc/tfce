@@ -117,7 +117,7 @@ public:
 		Update();
 		auto idx = m_mapUpgradeableVariants.Find( pDef->GetDefinitionIndex() );
 		if ( idx == m_mapUpgradeableVariants.InvalidIndex() )
-			return NULL;
+			return nullptr;
 
 		return GetItemSchema()->GetTFItemDefinition( m_mapUpgradeableVariants[idx] );
 	}
@@ -144,7 +144,7 @@ public:
 	{
 		Update();
 		auto idx = m_mapStyleVariants.Find( pDef->GetDefinitionIndex() );
-		return idx == m_mapStyleVariants.InvalidIndex() ? NULL : &m_mapStyleVariants[idx];
+		return idx == m_mapStyleVariants.InvalidIndex() ? nullptr : &m_mapStyleVariants[idx];
 	}
 
 	// Definitions that offer a reskin as a style, in definition index order. NULL if there are none.
@@ -152,7 +152,7 @@ public:
 	{
 		Update();
 		auto idx = m_mapStyleVariantBases.Find( pVariantDef->GetDefinitionIndex() );
-		return idx == m_mapStyleVariantBases.InvalidIndex() ? NULL : &m_mapStyleVariantBases[idx];
+		return idx == m_mapStyleVariantBases.InvalidIndex() ? nullptr : &m_mapStyleVariantBases[idx];
 	}
 
 	bool IsStyleVariant( const CTFItemDefinition *pDef )
@@ -181,7 +181,7 @@ private:
 	void ParseModLoadoutBlock()
 	{
 		KeyValues *pRawSchema = GetItemSchema()->GetRawDefinition();
-		KeyValues *pModLoadout = pRawSchema ? pRawSchema->FindKey( "mod_loadout" ) : NULL;
+		KeyValues *pModLoadout = pRawSchema ? pRawSchema->FindKey( "mod_loadout" ) : nullptr;
 		if ( !pModLoadout )
 			return;
 
@@ -405,7 +405,7 @@ const CTFItemDefinition *TF_GetCustomizationTarget( const CTFItemDefinition *pDe
 const CTFItemDefinition *TF_GetCustomizedItemDef( const CTFItemDefinition *pDef, const SLoadoutCustomization &custom )
 {
 	if ( !pDef )
-		return NULL;
+		return nullptr;
 
 	// A picked reskin is given as is
 	const CTFItemDefinition *pTarget = TF_GetCustomizationTarget( pDef, custom );
@@ -438,7 +438,7 @@ static style_index_t GetAustraliumStyle( const CTFItemDefinition *pDef )
 	for ( style_index_t i = 0; i < pDef->GetNumStyles(); i++ )
 	{
 		const CEconStyleInfo *pStyle = pDef->GetStyleInfo( i );
-		const char *pszImage = pStyle ? pStyle->GetInventoryImage() : NULL;
+		const char *pszImage = pStyle ? pStyle->GetInventoryImage() : nullptr;
 		if ( pszImage && V_stristr( pszImage, "_gold" ) )
 			return i;
 	}
@@ -660,7 +660,7 @@ static const CTFItemDefinition *FindItemReskinnedBy( const CTFItemDefinition *pV
 {
 	const CUtlVector< item_definition_index_t > *pBases = s_SchemaLoadoutCache.GetStyleVariantBases( pVariantDef );
 	if ( !pBases )
-		return NULL;
+		return nullptr;
 
 	CUtlVector< const CTFItemDefinition * > vecVariants;
 	FOR_EACH_VEC( *pBases, i )
@@ -677,7 +677,7 @@ static const CTFItemDefinition *FindItemReskinnedBy( const CTFItemDefinition *pV
 			return pDef;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -707,7 +707,7 @@ bool TF_ValidateLoadoutEntry( int iClass, int iSlot, SLoadoutEntry &entry )
 		}
 	}
 
-	bool bValid = pDef != NULL
+	bool bValid = pDef != nullptr
 		&& iClass >= TF_FIRST_NORMAL_CLASS && iClass < TF_LAST_NORMAL_CLASS
 		&& iSlot >= 0 && iSlot < CLASS_LOADOUT_POSITION_COUNT
 		&& TF_IsSchemaItemSelectable( pDef )

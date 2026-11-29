@@ -99,7 +99,7 @@ extern ConVar tf_invuln_time;
 void RecvProxy_HealingTarget( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
 	CWeaponMedigun *pMedigun = ((CWeaponMedigun*)(pStruct));
-	if ( pMedigun != NULL )
+	if ( pMedigun != nullptr )
 	{
 		pMedigun->ForceHealingTargetUpdate();
 	}
@@ -307,7 +307,7 @@ void CWeaponMedigun::WeaponReset( void )
 
 #if defined( GAME_DLL )
 	StopHealingOwner();
-	m_hLastHealingTarget = NULL;
+	m_hLastHealingTarget = nullptr;
 	RecalcEffectOnTarget( ToTFPlayer( GetOwnerEntity() ), true );
 	m_nHealTargetClass = 0;
 	m_nChargesReleased = 0;
@@ -323,13 +323,13 @@ void CWeaponMedigun::WeaponReset( void )
 	StopChargeEffect( true );
 	StopHealSound();
 
-	m_pChargeEffectOwner = NULL;
-	m_pChargeEffect = NULL;
-	m_pChargedSound = NULL;
-	m_pDisruptSound = NULL;
+	m_pChargeEffectOwner = nullptr;
+	m_pChargeEffect = nullptr;
+	m_pChargedSound = nullptr;
+	m_pDisruptSound = nullptr;
 	m_flDenySecondary = 0.f;
-	m_pHealSound = NULL;
-	m_pDetachSound = NULL;
+	m_pHealSound = nullptr;
+	m_pDetachSound = nullptr;
 #endif
 
 	HookAttributes();
@@ -742,7 +742,7 @@ void CWeaponMedigun::FindNewTargetForSlot()
 		}
 		else if ( HealingTarget( pTarget ) || !AllowedToHealTarget( pTarget ) )
 		{
-			pTarget = NULL;
+			pTarget = nullptr;
 		}
 
 		if ( pTarget )
@@ -852,7 +852,7 @@ void CWeaponMedigun::CycleResistType()
 		CBaseEntity* pProvider = pTFHealingTarget->m_Shared.GetConditionProvider( cond );
 
 		// Remove from our healing target if we're the provider
-		if( pProvider == pOwner || pProvider == NULL )
+		if( pProvider == pOwner || pProvider == nullptr )
 		{
 			pTFHealingTarget->m_Shared.RemoveCond( cond );
 		}
@@ -862,7 +862,7 @@ void CWeaponMedigun::CycleResistType()
 	{
 		// Remove from ourselves if we're the provider
 		CBaseEntity* pProvider = pOwner->m_Shared.GetConditionProvider( cond );
-		if( pProvider == pOwner || pProvider == NULL )
+		if( pProvider == pOwner || pProvider == nullptr )
 		{
 			pOwner->m_Shared.RemoveCond( cond );
 		}
@@ -940,7 +940,7 @@ void CWeaponMedigun::HealTargetThink( void )
 	CBaseEntity *pTarget = m_hHealingTarget;
 	if ( !pTarget || !pTarget->IsAlive() )
 	{
-		SetContextThink( NULL, 0, s_pszMedigunHealTargetThink );
+		SetContextThink( nullptr, 0, s_pszMedigunHealTargetThink );
 		return;
 	}
 
@@ -1196,7 +1196,7 @@ void CWeaponMedigun::RemoveMedigunShield( void )
 	if ( m_hMedigunShield )
 	{
 		m_hMedigunShield->RemoveShield();
-		m_hMedigunShield.Set( NULL );
+		m_hMedigunShield.Set( nullptr );
 	}
 #endif // GAME_DLL
 }
@@ -1378,10 +1378,10 @@ bool CWeaponMedigun::FindAndHealTargets( void )
 
 							if (  nChargeLevel == 1 )
 							{
-								if ( m_pChargedSound != NULL )
+								if ( m_pChargedSound != nullptr )
 								{
 									CSoundEnvelopeController::GetController().SoundDestroy( m_pChargedSound );
-									m_pChargedSound = NULL;
+									m_pChargedSound = nullptr;
 								}
 
 								CLocalPlayerFilter filter;
@@ -1442,7 +1442,7 @@ void CWeaponMedigun::DrainCharge( void )
 		// Drain faster the more targets we're applying to. Extra targets count for 50% drain to still reward juggling somewhat.
 		for ( int i = m_DetachedTargets.Count()-1; i >= 0; i-- )
 		{
-			if ( m_DetachedTargets[i].hTarget == NULL || m_DetachedTargets[i].hTarget.Get() == m_hHealingTarget.Get() || 
+			if ( m_DetachedTargets[i].hTarget == nullptr || m_DetachedTargets[i].hTarget.Get() == m_hHealingTarget.Get() || 
 				!m_DetachedTargets[i].hTarget->IsAlive() || m_DetachedTargets[i].flTime < (gpGlobals->curtime - tf_invuln_time.GetFloat()) )
 			{
 				m_DetachedTargets.Remove(i);
@@ -1696,14 +1696,14 @@ void CWeaponMedigun::RemoveHealingTarget( bool bStopHealingSelf )
 					CBaseEntity* pProvider = pTFPlayer->m_Shared.GetConditionProvider( cond );
 
 					// Remove from our healing target if we're the provider
-					if( pProvider == pOwner || pProvider == NULL )
+					if( pProvider == pOwner || pProvider == nullptr )
 					{
 						pTFPlayer->m_Shared.RemoveCond( cond );
 					}
 
 					// Remove from ourselves if we're the provider
 					pProvider = pOwner->m_Shared.GetConditionProvider( cond );
-					if( pProvider == pOwner || pProvider == NULL )
+					if( pProvider == pOwner || pProvider == nullptr )
 					{
 						pOwner->m_Shared.RemoveCond( cond );
 					}
@@ -1713,11 +1713,11 @@ void CWeaponMedigun::RemoveHealingTarget( bool bStopHealingSelf )
 	}
 
 	// Stop thinking - we no longer have a heal target.
-	SetContextThink( NULL, 0, s_pszMedigunHealTargetThink );
+	SetContextThink( nullptr, 0, s_pszMedigunHealTargetThink );
 #endif
 
 	m_hLastHealingTarget.Set( m_hHealingTarget );
-	m_hHealingTarget.Set( NULL );
+	m_hHealingTarget.Set( nullptr );
 
 #ifdef GAME_DLL
 	// See if we have The QuickFix, which adjusts our move speed based on heal target
@@ -1806,7 +1806,7 @@ void CWeaponMedigun::SecondaryAttack( void )
 	if ( !CanAttack() )
 		return;
 
-	CTFPlayer *pTFPlayerPatient = NULL;
+	CTFPlayer *pTFPlayerPatient = nullptr;
 	if ( m_hHealingTarget && m_hHealingTarget->IsPlayer() )
 	{
 		pTFPlayerPatient = ToTFPlayer( m_hHealingTarget );
@@ -2010,7 +2010,7 @@ void CWeaponMedigun::StopHealSound( bool bStopHealingSound, bool bStopNoTargetSo
 	if ( bStopHealingSound && m_pHealSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pHealSound );
-		m_pHealSound = NULL;
+		m_pHealSound = nullptr;
 
 		if ( !bStopDetachSound )
 		{
@@ -2037,7 +2037,7 @@ void CWeaponMedigun::StopHealSound( bool bStopHealingSound, bool bStopNoTargetSo
 	if ( bStopDetachSound && m_pDetachSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pDetachSound );
-		m_pDetachSound = NULL;
+		m_pDetachSound = nullptr;
 	}
 
 	if ( bStopNoTargetSound )
@@ -2048,7 +2048,7 @@ void CWeaponMedigun::StopHealSound( bool bStopHealingSound, bool bStopNoTargetSo
 	if ( m_pDisruptSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pDisruptSound );
-		m_pDisruptSound = NULL;
+		m_pDisruptSound = nullptr;
 	}
 }
 
@@ -2057,7 +2057,7 @@ void CWeaponMedigun::StopChargeEffect( bool bImmediately )
 	// Either these should both be NULL or neither NULL
 	Assert( ( m_pChargeEffect != NULL && m_pChargeEffectOwner != NULL ) || ( m_pChargeEffect == NULL && m_pChargeEffectOwner == NULL ) );
 
-	if ( m_pChargeEffect != NULL && m_pChargeEffectOwner != NULL )
+	if ( m_pChargeEffect != nullptr && m_pChargeEffectOwner != nullptr )
 	{
 		if( bImmediately )
 		{
@@ -2067,14 +2067,14 @@ void CWeaponMedigun::StopChargeEffect( bool bImmediately )
 		{
 			m_pChargeEffectOwner->ParticleProp()->StopEmission( m_pChargeEffect );
 		}
-		m_pChargeEffect = NULL;
-		m_pChargeEffectOwner = NULL;
+		m_pChargeEffect = nullptr;
+		m_pChargeEffectOwner = nullptr;
 	}
 
-	if ( m_pChargedSound != NULL )
+	if ( m_pChargedSound != nullptr )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pChargedSound );
-		m_pChargedSound = NULL;
+		m_pChargedSound = nullptr;
 	}
 }
 
@@ -2086,7 +2086,7 @@ void CWeaponMedigun::ManageChargeEffect( void )
 	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
 	C_BaseEntity *pEffectOwner = this;
 
-	if ( pLocalPlayer == NULL )
+	if ( pLocalPlayer == nullptr )
 		return;
 
 	if ( pLocalPlayer == GetTFPlayerOwner() )
@@ -2116,9 +2116,9 @@ void CWeaponMedigun::ManageChargeEffect( void )
 			StopChargeEffect( m_bHolstered );
 		}
 
-		if ( m_pChargeEffect == NULL )
+		if ( m_pChargeEffect == nullptr )
 		{
-			const char *pszEffectName = NULL;
+			const char *pszEffectName = nullptr;
 
 			switch( GetTFPlayerOwner()->GetTeamNumber() )
 			{
@@ -2137,7 +2137,7 @@ void CWeaponMedigun::ManageChargeEffect( void )
 			m_pChargeEffectOwner = pEffectOwner;
 		}
 
-		if ( m_pChargedSound == NULL )
+		if ( m_pChargedSound == nullptr )
 		{
 			CLocalPlayerFilter filter;
 
@@ -2191,7 +2191,7 @@ void CWeaponMedigun::OnDataChanged( DataUpdateType_t updateType )
 		else if ( m_pDisruptSound )
 		{
 			CSoundEnvelopeController::GetController().SoundDestroy( m_pDisruptSound );
-			m_pDisruptSound = NULL;
+			m_pDisruptSound = nullptr;
 		}
 	}
 	else
@@ -2264,7 +2264,7 @@ void CWeaponMedigun::ClientThink()
 
 	// If the local player is the guy getting healed, let him know 
 	// who's healing him, and their charge level.
-	if( m_hHealingTarget != NULL )
+	if( m_hHealingTarget != nullptr )
 	{
 		if ( pLocalPlayer == m_hHealingTarget )
 		{
@@ -2363,10 +2363,10 @@ void CWeaponMedigun::UpdateEffects( void )
 			m_hHealingTargetEffect.pCustomEffect->StopEmission();
 		}
 	}
-	m_hHealingTargetEffect.pOwner			= NULL;
-	m_hHealingTargetEffect.pTarget			= NULL;
-	m_hHealingTargetEffect.pEffect			= NULL;
-	m_hHealingTargetEffect.pCustomEffect	= NULL;
+	m_hHealingTargetEffect.pOwner			= nullptr;
+	m_hHealingTargetEffect.pTarget			= nullptr;
+	m_hHealingTargetEffect.pEffect			= nullptr;
+	m_hHealingTargetEffect.pCustomEffect	= nullptr;
 
 	// Don't add targets if the medic is dead
 	if ( !pEffectOwner || pFiringPlayer->IsPlayerDead() || !pFiringPlayer->IsPlayerClass( TF_CLASS_MEDIC ) || pFiringPlayer->m_Shared.IsFullyInvisible() )
@@ -2428,7 +2428,7 @@ void CWeaponMedigun::UpdateEffects( void )
 		// Attach differently if targeting a revive marker
 		float flVecHeightOffset = bReviveMarker ? 0.f : 50.f;
 		ParticleAttachment_t attachType = bReviveMarker ? PATTACH_POINT_FOLLOW : PATTACH_ABSORIGIN_FOLLOW;
-		const char *pszAttachName = bReviveMarker ? "healbeam" : NULL;
+		const char *pszAttachName = bReviveMarker ? "healbeam" : nullptr;
 
 		CNewParticleEffect *pEffect = pEffectOwner->ParticleProp()->Create( pszEffectName, PATTACH_POINT_FOLLOW, "muzzle" );
 		pEffectOwner->ParticleProp()->AddControlPoint( pEffect, 1, m_hHealingTarget, attachType, pszAttachName, Vector(0.f,0.f,flVecHeightOffset) );
@@ -2480,7 +2480,7 @@ void CWeaponMedigun::UpdateMedicAutoCallers( void )
 				if ( ( pPlayer->GetTeamNumber() == GetLocalPlayerTeam() ) ||
 					 ( pPlayer->GetPlayerClass() && ( pPlayer->GetPlayerClass()->GetClassIndex() == TF_CLASS_SPY ) && pPlayer->m_Shared.InCond( TF_COND_DISGUISED ) && ( pPlayer->m_Shared.GetDisguiseTeam() == GetLocalPlayerTeam() ) ) )
 				{
-					if ( m_hHealingTarget != NULL )
+					if ( m_hHealingTarget != nullptr )
 					{
 						// Don't do this for players the medic is healing
 						if ( pPlayer == m_hHealingTarget )
@@ -2680,7 +2680,7 @@ CTFMedigunShield::CTFMedigunShield()
 {
 	m_nBlinkCount = 0;
 #ifdef GAME_DLL
-	m_pTouchLoop = NULL;
+	m_pTouchLoop = nullptr;
 
 
 #endif // GAME_DLL
@@ -2695,7 +2695,7 @@ CTFMedigunShield::~CTFMedigunShield()
 	if ( m_pTouchLoop )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pTouchLoop );
-		m_pTouchLoop = NULL;
+		m_pTouchLoop = nullptr;
 	}
 #endif // GAME_DLL
 }
@@ -2801,7 +2801,7 @@ CTFMedigunShield *CTFMedigunShield::Create( CTFPlayer *pOwner )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //------------------------------------------------------------------------------
@@ -2951,7 +2951,7 @@ void CTFMedigunShield::EndTouch( CBaseEntity *pOther )
 	if ( m_pTouchLoop )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pTouchLoop );
-		m_pTouchLoop = NULL;
+		m_pTouchLoop = nullptr;
 	}
 }
 
@@ -3021,7 +3021,7 @@ void CTFMedigunShield::ShieldThink( void )
 //-----------------------------------------------------------------------------
 void CTFMedigunShield::RemoveShield( void )
 {
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	AddEffects( EF_NODRAW );
 
 	UTIL_Remove( this );

@@ -406,7 +406,7 @@ static_assert( ARRAYSIZE( g_aConditionNames ) == TF_COND_LAST );
 const char *GetTFConditionName( ETFCond eCond )
 {
 	if ( ( eCond >= ARRAYSIZE( g_aConditionNames ) ) || ( eCond < 0 ) )
-		return NULL;
+		return nullptr;
 
 	return g_aConditionNames[eCond];
 }
@@ -890,7 +890,7 @@ static_assert( ARRAYSIZE( g_szSpecialDamageNames ) == TF_DMG_CUSTOM_END );
 const char *GetCustomDamageName( ETFDmgCustom eDmgCustom )
 {
 	if ( ( eDmgCustom >= ARRAYSIZE( g_szSpecialDamageNames ) ) || ( eDmgCustom < 0 ) )
-		return NULL;
+		return nullptr;
 
 	return g_szSpecialDamageNames[eDmgCustom];
 }
@@ -1193,7 +1193,7 @@ const char *WeaponIdToAlias( int iWeapon )
 	static_assert( TF_WEAPON_COUNT == ARRAYSIZE( g_aWeaponNames ) );
 
 	if ( ( iWeapon >= ARRAYSIZE( g_aWeaponNames ) ) || ( iWeapon < 0 ) )
-		return NULL;
+		return nullptr;
 
 	return g_aWeaponNames[iWeapon];
 }
@@ -1212,7 +1212,7 @@ int GetWeaponFromDamage( const CTakeDamageInfo &info )
 	// Find the killer & the scorer
 	CBaseEntity *pInflictor = info.GetInflictor();
 	CBaseEntity *pKiller = info.GetAttacker();
-	CBasePlayer *pScorer = TFGameRules()->GetDeathScorer( pKiller, pInflictor, NULL );
+	CBasePlayer *pScorer = TFGameRules()->GetDeathScorer( pKiller, pInflictor, nullptr );
 
 	// find the weapon the killer used
 
@@ -1284,7 +1284,7 @@ int GetWeaponFromDamage( const CTakeDamageInfo &info )
 CObjectInfo::CObjectInfo( const char *pObjectName )
 {
 	m_pObjectName = pObjectName;
-	m_pClassName = NULL;
+	m_pClassName = nullptr;
 	m_flBuildTime = -9999;
 	m_nMaxObjects = -9999;
 	m_Cost = -9999;
@@ -1292,21 +1292,21 @@ CObjectInfo::CObjectInfo( const char *pObjectName )
 	m_flUpgradeDuration = -999;
 	m_UpgradeCost = -9999;
 	m_MaxUpgradeLevel = -9999;
-	m_pBuilderWeaponName = NULL;
-	m_pBuilderPlacementString = NULL;
+	m_pBuilderWeaponName = nullptr;
+	m_pBuilderPlacementString = nullptr;
 	m_SelectionSlot = -9999;
 	m_SelectionPosition = -9999;
 	m_bSolidToPlayerMovement = false;
-	m_pIconActive = NULL;
-	m_pIconInactive = NULL;
-	m_pIconMenu = NULL;
-	m_pViewModel = NULL;
-	m_pPlayerModel = NULL;
+	m_pIconActive = nullptr;
+	m_pIconInactive = nullptr;
+	m_pIconMenu = nullptr;
+	m_pViewModel = nullptr;
+	m_pPlayerModel = nullptr;
 	m_iDisplayPriority = 0;
 	m_bVisibleInWeaponSelection = true;
-	m_pExplodeSound = NULL;
-	m_pUpgradeSound = NULL;
-	m_pExplosionParticleEffect = NULL;
+	m_pExplodeSound = nullptr;
+	m_pUpgradeSound = nullptr;
+	m_pExplosionParticleEffect = nullptr;
 	m_bAutoSwitchTo = false;
 	m_iBuildCount = 0;
 	m_iNumAltModes = 0;
@@ -1355,7 +1355,7 @@ int GetBuildableId( const char *pszBuildableName )
 
 bool AreObjectInfosLoaded()
 {
-	return g_ObjectInfos[0].m_pClassName != NULL;
+	return g_ObjectInfos[0].m_pClassName != nullptr;
 }
 
 static void SpewFileInfo( IBaseFileSystem *pFileSystem, const char *resourceName, const char *pathID, KeyValues *pValues )
@@ -1410,7 +1410,7 @@ void LoadObjectInfos( IBaseFileSystem *pFileSystem )
 	{
 		// Getting "Can't open scripts/objects.txt for object info." errors. Spew file information
 		//  before the Error() call which should show up in the minidumps.
-		SpewFileInfo( pFileSystem, pFilename, "GAME", NULL );
+		SpewFileInfo( pFileSystem, pFilename, "GAME", nullptr );
 
 		Error( "Can't open %s for object info.", pFilename );
 		pValues->deleteThis();
@@ -1977,5 +1977,5 @@ const char *GetPowerupIconName( RuneTypes_t type, int iTeam )
 		return s_pszRuneIcons[ iTeamIndex ][ type ];
 	}
 
-	return NULL;
+	return nullptr;
 }

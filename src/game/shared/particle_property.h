@@ -49,7 +49,7 @@ struct ParticleEffectList_t
 {
 	ParticleEffectList_t()
 	{
-		pParticleEffect = NULL;
+		pParticleEffect = nullptr;
 	}
 
 	CUtlVector<ParticleControlPoint_t>	pControlPoints;
@@ -78,15 +78,15 @@ public:
 	// Effect Creation
 	CNewParticleEffect *Create( const char *pszParticleName, ParticleAttachment_t iAttachType, const char *pszAttachmentName );
 	CNewParticleEffect *Create( const char *pszParticleName, ParticleAttachment_t iAttachType, int iAttachmentPoint = INVALID_PARTICLE_ATTACHMENT, Vector vecOriginOffset = vec3_origin );
-	void				AddControlPoint( CNewParticleEffect *pEffect, int iPoint, C_BaseEntity *pEntity, ParticleAttachment_t iAttachType, const char *pszAttachmentName = NULL, Vector vecOriginOffset = vec3_origin );
+	void				AddControlPoint( CNewParticleEffect *pEffect, int iPoint, C_BaseEntity *pEntity, ParticleAttachment_t iAttachType, const char *pszAttachmentName = nullptr, Vector vecOriginOffset = vec3_origin );
 	void				AddControlPoint( int iEffectIndex, int iPoint, C_BaseEntity *pEntity, ParticleAttachment_t iAttachType, int iAttachmentPoint = INVALID_PARTICLE_ATTACHMENT, Vector vecOriginOffset = vec3_origin );
 
 	inline void			SetControlPointParent( CNewParticleEffect *pEffect, int whichControlPoint, int parentIdx );
 	void				SetControlPointParent( int iEffectIndex, int whichControlPoint, int parentIdx );
 
 	// Commands
-	void				StopEmission( CNewParticleEffect *pEffect = NULL, bool bWakeOnStop = false, bool bDestroyAsleepSystems = false );
-	void				StopEmissionAndDestroyImmediately( CNewParticleEffect *pEffect = NULL );
+	void				StopEmission( CNewParticleEffect *pEffect = nullptr, bool bWakeOnStop = false, bool bDestroyAsleepSystems = false );
+	void				StopEmissionAndDestroyImmediately( CNewParticleEffect *pEffect = nullptr );
 
 	// kill all particle systems involving a given entity for their control points
 	void				StopParticlesInvolving( CBaseEntity *pEntity );

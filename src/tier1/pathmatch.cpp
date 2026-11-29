@@ -333,14 +333,14 @@ static int utf8casecmp(const char *str1, const char *str2)
 class CDirPtr
 {
 public:
-    CDirPtr() { m_pDir = NULL; }
+    CDirPtr() { m_pDir = nullptr; }
     CDirPtr( DIR *pDir ) : m_pDir(pDir) {}
     ~CDirPtr() { Close(); }
 
     void operator=(DIR *pDir) { Close(); m_pDir = pDir; }
 
     operator DIR *() { return m_pDir; }
-    operator bool() { return m_pDir != NULL; }
+    operator bool() { return m_pDir != nullptr; }
 private:
 
     void Close() { if ( m_pDir ) closedir( m_pDir ); }
@@ -434,7 +434,7 @@ static bool Descend( char *pPath, size_t nStartIdx, bool bAllowBasenameMismatch,
 	}
 
     errno = 0;
-    struct dirent *pEntry = spDir ? readdir( spDir ) : NULL;
+    struct dirent *pEntry = spDir ? readdir( spDir ) : nullptr;
     char *pszComponent = pPath + nStartIdx;
     size_t cbComponent = nNextSlash - nStartIdx;
     while ( pEntry )
@@ -501,9 +501,9 @@ PathMod_t pathmatch( const char *pszIn, char **ppszOut, bool bAllowBasenameMisma
 
 	static const char *s_pszDbgPathMatch = getenv("DBG_PATHMATCH");
 
-	s_bShowDiag = ( s_pszDbgPathMatch != NULL );
+	s_bShowDiag = ( s_pszDbgPathMatch != nullptr );
 
-	*ppszOut = NULL;
+	*ppszOut = nullptr;
 
 	if ( __real_access( pszIn, F_OK ) == 0 )
 		return kPathUnchanged;
@@ -653,10 +653,10 @@ class CWrap
 {
 public:
 	CWrap( const char *pSuppliedPath, bool bAllowMismatchedBasename )
-		: m_pSuppliedPath( pSuppliedPath ), m_pBestMatch( NULL )
+		: m_pSuppliedPath( pSuppliedPath ), m_pBestMatch( nullptr )
 	{
 	    m_eResult = pathmatch( m_pSuppliedPath, &m_pBestMatch, bAllowMismatchedBasename, m_BestMatchBuf, sizeof( m_BestMatchBuf ) );
-		if ( m_pBestMatch == NULL )
+		if ( m_pBestMatch == nullptr )
 		{
 			m_pBestMatch = const_cast<char*>( m_pSuppliedPath );
 		}
@@ -740,7 +740,7 @@ extern "C" {
 	WRAP(freopen, FILE *, const char *path, const char *mode, FILE *stream)
 	{
 		// if mode does not have w, a, or +, it's open for read.
-		bool bAllowBasenameMismatch = strpbrk( mode, "wa+" ) != NULL;
+		bool bAllowBasenameMismatch = strpbrk( mode, "wa+" ) != nullptr;
 		CWrap mpath( path, bAllowBasenameMismatch );
 
 		return CALL(freopen)( mpath, mode, stream );
@@ -749,7 +749,7 @@ extern "C" {
 	WRAP(fopen, FILE *, const char *path, const char *mode)
 	{
 		// if mode does not have w, a, or +, it's open for read.
-		bool bAllowBasenameMismatch = strpbrk( mode, "wa+" ) != NULL;
+		bool bAllowBasenameMismatch = strpbrk( mode, "wa+" ) != nullptr;
 		CWrap mpath( path, bAllowBasenameMismatch );
 
 		return CALL(fopen)( mpath, mode );
@@ -759,7 +759,7 @@ extern "C" {
 	WRAP(fopen64, FILE *, const char *path, const char *mode)
 	{
 		// if mode does not have w, a, or +, it's open for read.
-		bool bAllowBasenameMismatch = strpbrk( mode, "wa+" ) != NULL;
+		bool bAllowBasenameMismatch = strpbrk( mode, "wa+" ) != nullptr;
 		CWrap mpath( path, bAllowBasenameMismatch );
 
 		return CALL(fopen64)( mpath, mode );

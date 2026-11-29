@@ -272,7 +272,7 @@ void CSlideshowPanel::ApplySettings( KeyValues *pInResourceData )
 	while ( 1 )
 	{
 		CFmtStr fmtImageKeyName( "image_%i", i );
-		const char *pImagePath = pInResourceData->GetString( fmtImageKeyName.Access(), NULL );
+		const char *pImagePath = pInResourceData->GetString( fmtImageKeyName.Access(), nullptr );
 		if ( !pImagePath )
 			break;
 

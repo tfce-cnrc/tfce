@@ -35,12 +35,12 @@ DECLARE_HUDELEMENT( CHudCrosshair );
 #endif
 
 CHudCrosshair::CHudCrosshair( const char *pElementName ) :
-		CHudElement( pElementName ), BaseClass( NULL, "HudCrosshair" )
+		CHudElement( pElementName ), BaseClass( nullptr, "HudCrosshair" )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
-	m_pCrosshair = 0;
+	m_pCrosshair = nullptr;
 
 	m_clrCrosshair = Color( 0, 0, 0, 0 );
 
@@ -123,7 +123,7 @@ void CHudCrosshair::GetDrawPosition ( float *pX, float *pY, bool *pbBehindCamera
 	bool bBehindCamera = false;
 
 	C_BasePlayer* pPlayer = C_BasePlayer::GetLocalPlayer();
-	if ( ( pPlayer != NULL ) && ( pPlayer->GetObserverMode()==OBS_MODE_NONE ) )
+	if ( ( pPlayer != nullptr ) && ( pPlayer->GetObserverMode()==OBS_MODE_NONE ) )
 	{
 		bool bUseOffset = false;
 		

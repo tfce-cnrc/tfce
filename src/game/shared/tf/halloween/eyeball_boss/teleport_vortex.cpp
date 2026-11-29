@@ -88,7 +88,7 @@ void CTeleportVortex::DestroyParticleEffect()
 	if ( m_pVortexEffect )
 	{
 		ParticleProp()->StopEmission( m_pVortexEffect );
-		m_pVortexEffect = NULL;
+		m_pVortexEffect = nullptr;
 	}
 }
 #else
@@ -128,7 +128,7 @@ void CTeleportVortex::Spawn( void )
 #ifdef CLIENT_DLL
 	m_flScale = 1.0f;
 	m_iOldState = VORTEXSTATE_INACTIVE;
-	m_pVortexEffect = NULL;
+	m_pVortexEffect = nullptr;
 
 	ClientThinkList()->SetNextClientThink( GetClientHandle(), CLIENT_THINK_ALWAYS );
 
@@ -308,8 +308,8 @@ void SendPlayerToTheUnderworld( CTFPlayer *teleportingPlayer, const char *where 
 
 	CUtlVector< CBaseEntity * > spawnVector;
 
-	CBaseEntity *spawnPoint = NULL;
-	while( ( spawnPoint = gEntList.FindEntityByClassname( spawnPoint, "info_target" ) ) != NULL )
+	CBaseEntity *spawnPoint = nullptr;
+	while( ( spawnPoint = gEntList.FindEntityByClassname( spawnPoint, "info_target" ) ) != nullptr )
 	{
 		if ( FStrEq( STRING( spawnPoint->GetEntityName() ), where ) )
 		{
@@ -351,7 +351,7 @@ void SendPlayerToTheUnderworld( CTFPlayer *teleportingPlayer, const char *where 
 		}
 	}
 
-	CBaseEntity *teleportDestination = NULL;
+	CBaseEntity *teleportDestination = nullptr;
 
 	if ( openSpawnVector.Count() == 0 )
 	{

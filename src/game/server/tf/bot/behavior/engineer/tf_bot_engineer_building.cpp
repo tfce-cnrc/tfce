@@ -37,7 +37,7 @@ const int MaxPlacementAttempts = 5;
 //---------------------------------------------------------------------------------------------
 CTFBotEngineerBuilding::CTFBotEngineerBuilding( void )
 {
-	m_sentryBuildHint = NULL;
+	m_sentryBuildHint = nullptr;
 }
 
 
@@ -111,7 +111,7 @@ void CTFBotEngineerBuilding::UpgradeAndMaintainBuildings( CTFBot *me )
 		{
 			// we are in position - work on our buildings
 			me->StopLookingAroundForEnemies();
-			me->GetBodyInterface()->AimHeadTowards( mySentry->WorldSpaceCenter(), IBody::CRITICAL, 1.0f, NULL, "Work on my Sentry" );
+			me->GetBodyInterface()->AimHeadTowards( mySentry->WorldSpaceCenter(), IBody::CRITICAL, 1.0f, nullptr, "Work on my Sentry" );
 			me->PressFireButton();
 		}
 
@@ -171,7 +171,7 @@ void CTFBotEngineerBuilding::UpgradeAndMaintainBuildings( CTFBot *me )
 			workTarget = myDispenser;
 
 		me->StopLookingAroundForEnemies();
-		me->GetBodyInterface()->AimHeadTowards( workTarget->WorldSpaceCenter(), IBody::CRITICAL, 1.0f, NULL, "Work on my buildings" );
+		me->GetBodyInterface()->AimHeadTowards( workTarget->WorldSpaceCenter(), IBody::CRITICAL, 1.0f, nullptr, "Work on my buildings" );
 		me->PressFireButton();
 	}
 }
@@ -238,7 +238,7 @@ bool CTFBotEngineerBuilding::CheckIfSentryIsOutOfPosition( CTFBot *me ) const
 		if ( trainWatcher )
 		{
 			float sentryDistanceAlongPath;
-			trainWatcher->ProjectPointOntoPath( mySentry->GetAbsOrigin(), NULL, &sentryDistanceAlongPath );
+			trainWatcher->ProjectPointOntoPath( mySentry->GetAbsOrigin(), nullptr, &sentryDistanceAlongPath );
 
 			const float behindTrainTolerance = SENTRY_MAX_RANGE;
 			return ( trainWatcher->GetTrainDistanceAlongTrack() > sentryDistanceAlongPath + behindTrainTolerance );
@@ -316,14 +316,14 @@ ActionResult< CTFBot >	CTFBotEngineerBuilding::Update( CTFBot *me, float interva
 	// I have a Sentry
 	m_hasBuiltSentry = true;
 
-	if ( m_sentryBuildHint != NULL && !m_sentryBuildHint->IsEnabled() )
+	if ( m_sentryBuildHint != nullptr && !m_sentryBuildHint->IsEnabled() )
 	{
 		// our hint has been disabled and no longer has influence on our behavior
-		m_sentryBuildHint = NULL;
+		m_sentryBuildHint = nullptr;
 	}
 
 	// periodically check that our Sentry is still near the contested point
-	if ( m_sentryBuildHint == NULL || !m_sentryBuildHint->IsSticky() )
+	if ( m_sentryBuildHint == nullptr || !m_sentryBuildHint->IsSticky() )
 	{
 		if ( !m_isSentryOutOfPosition && m_territoryRangeTimer.IsElapsed() )
 		{
@@ -340,12 +340,12 @@ ActionResult< CTFBot >	CTFBotEngineerBuilding::Update( CTFBot *me, float interva
 				mySentry->DetonateObject();
 
 				// if we built here because of a hint, disable that hint so we don't use it and rebuild here again
-				if ( m_sentryBuildHint != NULL )
+				if ( m_sentryBuildHint != nullptr )
 				{
 					inputdata_t dummy;
 					m_sentryBuildHint->InputDisable( dummy );
 
-					m_sentryBuildHint = NULL;
+					m_sentryBuildHint = nullptr;
 				}
 
 				if ( myDispenser )
@@ -373,7 +373,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuilding::Update( CTFBot *me, float interva
 		if ( ( mySentry->GetAbsOrigin() - myDispenser->GetAbsOrigin() ).IsLengthGreaterThan( maxSeparation ) )
 		{
 			myDispenser->DestroyObject();
-			myDispenser = NULL;
+			myDispenser = nullptr;
 		}
 	}
 
@@ -433,12 +433,12 @@ ActionResult< CTFBot >	CTFBotEngineerBuilding::Update( CTFBot *me, float interva
 		m_teleportExitRetryTimer.Start( exitRebuildInterval );
 
 		// we need to build a teleporter exit yet
-		if ( m_sentryBuildHint != NULL )
+		if ( m_sentryBuildHint != nullptr )
 		{
 			// if there are teleporter exit hints, find the closest one to our sentry and use it
 			CUtlVector< CBaseEntity * > hintVector;
-			CTFBotHintTeleporterExit *hint = NULL;
-			while( ( hint = (CTFBotHintTeleporterExit *)gEntList.FindEntityByClassname( hint, "bot_hint_teleporter_exit" ) ) != NULL )
+			CTFBotHintTeleporterExit *hint = nullptr;
+			while( ( hint = (CTFBotHintTeleporterExit *)gEntList.FindEntityByClassname( hint, "bot_hint_teleporter_exit" ) ) != nullptr )
 			{
 				if ( hint->IsEnabled() && hint->InSameTeam( me ) )
 				{

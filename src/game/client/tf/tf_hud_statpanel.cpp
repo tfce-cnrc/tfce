@@ -160,7 +160,7 @@ const char *g_szLocalizedMVMRecordText[] =
 };
 
 
-static CTFStatPanel *statPanel = NULL;
+static CTFStatPanel *statPanel = nullptr;
 
 //-----------------------------------------------------------------------------
 // Purpose: Returns the static stats panel
@@ -174,7 +174,7 @@ CTFStatPanel *GetStatPanel()
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CTFStatPanel::CTFStatPanel( const char *pElementName )
-: EditablePanel( NULL, "StatPanel" ), CHudElement( pElementName )
+: EditablePanel( nullptr, "StatPanel" ), CHudElement( pElementName )
 {
 	// Assert that all defined stats are in our prioritized list or explicitly unused
 	Assert( ARRAYSIZE( g_statPriority ) + ARRAYSIZE( g_statUnused ) == TFSTAT_TOTAL );
@@ -204,7 +204,7 @@ CTFStatPanel::CTFStatPanel( const char *pElementName )
 CTFStatPanel::~CTFStatPanel()
 {
 	if ( statPanel == this )
-		statPanel = NULL;
+		statPanel = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -867,7 +867,7 @@ void CTFStatPanel::ResetStats( void )
 	if ( !steamapicontext->SteamUserStats() )
 	{
 		MessageBox *msg = new MessageBox( "#TF_SteamRequired", "#TF_SteamRequiredResetStats" );
-		if ( msg != NULL )
+		if ( msg != nullptr )
 		{
 			msg->AddActionSignalTarget(this);
 			msg->MoveToFront();

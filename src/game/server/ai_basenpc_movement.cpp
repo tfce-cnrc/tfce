@@ -34,7 +34,7 @@
 //-----------------------------------------------------------------------------
 void CAI_BaseNPC::ForceSelectedGo(CBaseEntity *pPlayer, const Vector &targetPos, const Vector &traceDir, bool bRun) 
 {
-	CAI_BaseNPC *npc = gEntList.NextEntByClass( (CAI_BaseNPC *)NULL );
+	CAI_BaseNPC *npc = gEntList.NextEntByClass( (CAI_BaseNPC *)nullptr );
 
 	while (npc)
 	{
@@ -57,7 +57,7 @@ void CAI_BaseNPC::ForceSelectedGo(CBaseEntity *pPlayer, const Vector &targetPos,
 
 			npc->m_vecLastPosition = chasePosition;
 
-			if (npc->m_hCine != NULL)
+			if (npc->m_hCine != nullptr)
 			{
 				npc->ExitScriptedSequence();
 			}
@@ -79,7 +79,7 @@ void CAI_BaseNPC::ForceSelectedGo(CBaseEntity *pPlayer, const Vector &targetPos,
 //-----------------------------------------------------------------------------
 void CAI_BaseNPC::ForceSelectedGoRandom(void) 
 {
-	CAI_BaseNPC *npc = gEntList.NextEntByClass( (CAI_BaseNPC *)NULL );
+	CAI_BaseNPC *npc = gEntList.NextEntByClass( (CAI_BaseNPC *)nullptr );
 
 	while (npc)
 	{
@@ -252,7 +252,7 @@ float CAI_BaseNPC::OpenDoorAndWait( CBaseEntity *pDoor )
 		flTravelTime = pDoor->GetMoveDoneTime();
 		if ( pDoor->GetEntityName() != NULL_STRING )
 		{
-			CBaseEntity *pTarget = NULL;
+			CBaseEntity *pTarget = nullptr;
 			for (;;)
 			{
 				pTarget = gEntList.FindEntityByName( pTarget, pDoor->GetEntityName() );

@@ -48,7 +48,7 @@ void TF_ThrowCigaretteCallback( const CEffectData &data )
 	Assert( pModel );	
 
 	C_LocalTempEntity *pTemp = tempents->SpawnTempModel( pModel, data.m_vOrigin, vecShellAngles, vecVelocity, flLifeTime, FTENT_NEVERDIE );
-	if ( pTemp == NULL )
+	if ( pTemp == nullptr )
 		return;
 
 	pTemp->m_nSkin = ( iTeam == TF_TEAM_RED ) ? 0 : 1;

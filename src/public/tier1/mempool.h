@@ -50,7 +50,7 @@ public:
 		GROW_SLOW=UTLMEMORYPOOL_GROW_SLOW
 	};
 
-				CUtlMemoryPool( int blockSize, int numElements, int growMode = UTLMEMORYPOOL_GROW_FAST, const char *pszAllocOwner = NULL, int nAlignment = 0 );
+				CUtlMemoryPool( int blockSize, int numElements, int growMode = UTLMEMORYPOOL_GROW_FAST, const char *pszAllocOwner = nullptr, int nAlignment = 0 );
 				~CUtlMemoryPool();
 
 	void*		Alloc();	// Allocate the element size you specified in the constructor.
@@ -111,7 +111,7 @@ protected:
 class CMemoryPoolMT : public CUtlMemoryPool
 {
 public:
-	CMemoryPoolMT(int blockSize, int numElements, int growMode = UTLMEMORYPOOL_GROW_FAST, const char *pszAllocOwner = NULL) : CUtlMemoryPool( blockSize, numElements, growMode, pszAllocOwner) {}
+	CMemoryPoolMT(int blockSize, int numElements, int growMode = UTLMEMORYPOOL_GROW_FAST, const char *pszAllocOwner = nullptr) : CUtlMemoryPool( blockSize, numElements, growMode, pszAllocOwner) {}
 
 
 	void*		Alloc()	{ AUTO_LOCK( m_mutex ); return CUtlMemoryPool::Alloc(); }
@@ -251,7 +251,7 @@ public:
 		T *p;
 		if ( !m_AvailableObjects.PopItem( &p )  )
 		{
-			p = ( bCreateNewIfEmpty ) ? new T : NULL;
+			p = ( bCreateNewIfEmpty ) ? new T : nullptr;
 		}
 		return p;
 	}
@@ -320,7 +320,7 @@ inline void CClassMemoryPool<T>::Clear()
 	SetDefLessFunc( freeBlocks );
 
 	void *pCurFree = m_pHeadOfFreeList;
-	while ( pCurFree != NULL )
+	while ( pCurFree != nullptr )
 	{
 		freeBlocks.Insert( pCurFree );
 		pCurFree = *((void**)pCurFree);

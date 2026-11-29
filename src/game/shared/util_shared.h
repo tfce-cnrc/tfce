@@ -83,7 +83,7 @@ inline const CBaseEntity *EntityFromEntityHandle( const IHandleEntity *pConstHan
 	return pUnk->GetBaseEntity();
 #else
 	if ( staticpropmgr->IsStaticProp( pHandleEntity ) )
-		return NULL;
+		return nullptr;
 
 	IServerUnknown *pUnk = (IServerUnknown*)pHandleEntity;
 	return pUnk->GetBaseEntity();
@@ -97,7 +97,7 @@ inline CBaseEntity *EntityFromEntityHandle( IHandleEntity *pHandleEntity )
 	return pUnk->GetBaseEntity();
 #else
 	if ( staticpropmgr->IsStaticProp( pHandleEntity ) )
-		return NULL;
+		return nullptr;
 
 	IServerUnknown *pUnk = (IServerUnknown*)pHandleEntity;
 	return pUnk->GetBaseEntity();
@@ -115,7 +115,7 @@ public:
 	// It does have a base, but we'll never network anything below here..
 	DECLARE_CLASS_NOBASE( CTraceFilterSimple );
 
-	CTraceFilterSimple( const IHandleEntity *passentity, int collisionGroup, ShouldHitFunc_t pExtraShouldHitCheckFn = NULL );
+	CTraceFilterSimple( const IHandleEntity *passentity, int collisionGroup, ShouldHitFunc_t pExtraShouldHitCheckFn = nullptr );
 	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 	virtual void SetPassEntity( const IHandleEntity *pPassEntity ) { m_pPassEnt = pPassEntity; }
 	virtual void SetCollisionGroup( int iCollisionGroup ) { m_collisionGroup = iCollisionGroup; }
@@ -187,7 +187,7 @@ public:
 class CTraceFilterLOS : public CTraceFilterSkipTwoEntities
 {
 public:
-	CTraceFilterLOS( IHandleEntity *pHandleEntity, int collisionGroup, IHandleEntity *pHandleEntity2 = NULL );
+	CTraceFilterLOS( IHandleEntity *pHandleEntity, int collisionGroup, IHandleEntity *pHandleEntity2 = nullptr );
 	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override;
 };
 
@@ -302,7 +302,7 @@ inline void UTIL_TraceHull( const Vector &vecAbsStart, const Vector &vecAbsEnd, 
 }
 
 inline void UTIL_TraceRay( const Ray_t &ray, unsigned int mask, 
-						  const IHandleEntity *ignore, int collisionGroup, trace_t *ptr, ShouldHitFunc_t pExtraShouldHitCheckFn = NULL )
+						  const IHandleEntity *ignore, int collisionGroup, trace_t *ptr, ShouldHitFunc_t pExtraShouldHitCheckFn = nullptr )
 {
 	CTraceFilterSimple traceFilter( ignore, collisionGroup, pExtraShouldHitCheckFn );
 
@@ -339,7 +339,7 @@ void UTIL_ClipTraceToPlayers( const Vector& vecAbsStart, const Vector& vecAbsEnd
 void		UTIL_ParticleTracer( const char *pszTracerEffectName, const Vector &vecStart, const Vector &vecEnd, int iEntIndex = 0, int iAttachment = 0, bool bWhiz = false );
 
 // Old style, non-particle system, tracers
-void		UTIL_Tracer( const Vector &vecStart, const Vector &vecEnd, int iEntIndex = 0, int iAttachment = TRACER_DONT_USE_ATTACHMENT, float flVelocity = 0, bool bWhiz = false, const char *pCustomTracerName = NULL, int iParticleID = 0 );
+void		UTIL_Tracer( const Vector &vecStart, const Vector &vecEnd, int iEntIndex = 0, int iAttachment = TRACER_DONT_USE_ATTACHMENT, float flVelocity = 0, bool bWhiz = false, const char *pCustomTracerName = nullptr, int iParticleID = 0 );
 
 bool		UTIL_IsLowViolence( void );
 bool		UTIL_ShouldShowBlood( int bloodColor );
@@ -392,7 +392,7 @@ void		UTIL_DecodeICE( unsigned char * buffer, int size, const unsigned char *key
  * Given a position and a ray, return the shortest distance between the two.
  * If 'pos' is beyond either end of the ray, the returned distance is negated.
  */
-inline float DistanceToRay( const Vector &pos, const Vector &rayStart, const Vector &rayEnd, float *along = NULL, Vector *pointOnRay = NULL )
+inline float DistanceToRay( const Vector &pos, const Vector &rayStart, const Vector &rayEnd, float *along = nullptr, Vector *pointOnRay = nullptr )
 {
 	Vector to = pos - rayStart;
 	Vector dir = rayEnd - rayStart;
@@ -635,7 +635,7 @@ class RealTimeCountdownTimer : public CountdownTimer
 	}
 };
 
-char* ReadAndAllocStringValue( KeyValues *pSub, const char *pName, const char *pFilename = NULL );
+char* ReadAndAllocStringValue( KeyValues *pSub, const char *pName, const char *pFilename = nullptr );
 
 int UTIL_StringFieldToInt( const char *szValue, const char **pValueStrings, int iNumStrings );
 

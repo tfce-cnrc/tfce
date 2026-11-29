@@ -60,7 +60,7 @@ SendProp *CNetPropManager::SearchSendTable( SendTable *pSendTable, const char *p
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -90,7 +90,7 @@ inline typedescription_t *CNetPropManager::SearchDataMap( datamap_t *pMap, const
 		pMap = pMap->baseMap;
 	}
 	
-	return NULL; 
+	return nullptr; 
 }
 
 const char *s_pszBannedNetProps[]
@@ -104,7 +104,7 @@ inline CNetPropManager::PropInfo_t CNetPropManager::GetEntityPropInfo( CBaseEnti
 {
 	for ( int i = 0; i < ARRAYSIZE( s_pszBannedNetProps ); i++ )
 	{
-		if ( V_stristr( pszProperty, s_pszBannedNetProps[ i ] ) != NULL)
+		if ( V_stristr( pszProperty, s_pszBannedNetProps[ i ] ) != nullptr)
 		{
 			// Replace any banned properties with a dummy string.
 			pszProperty = "Y6WP5EH4I45F2LMKSDY2";
@@ -138,8 +138,8 @@ inline CNetPropManager::PropInfo_t CNetPropManager::GetEntityPropInfo( CBaseEnti
 	bool bSendTableOnly = false;
 	bool bDataMapOnly = false;
 	
-	typedescription_t *pTypeDesc = NULL;
-	SendProp *pSendProp = NULL;
+	typedescription_t *pTypeDesc = nullptr;
+	SendProp *pSendProp = nullptr;
 
 	V_SplitString( pszProperty, ".", szPropertyList );
 
@@ -167,7 +167,7 @@ inline CNetPropManager::PropInfo_t CNetPropManager::GetEntityPropInfo( CBaseEnti
 			{
 				if ( !pSendTable )
 				{
-					pSendProp = NULL;
+					pSendProp = nullptr;
 					break;
 				}
 
@@ -204,7 +204,7 @@ inline CNetPropManager::PropInfo_t CNetPropManager::GetEntityPropInfo( CBaseEnti
 			{
 				if ( !pDataMap )
 				{
-					pTypeDesc = NULL;
+					pTypeDesc = nullptr;
 					break;
 				}
 
@@ -280,7 +280,7 @@ inline CNetPropManager::PropInfo_t CNetPropManager::GetEntityPropInfo( CBaseEnti
 		int nBits = pSendProp->m_nBits;
 		if ( ePropType == Type_String )
 		{
-			if ( pSendProp->GetProxyFn() != NULL )
+			if ( pSendProp->GetProxyFn() != nullptr )
 			{
 				if ( pSendProp->GetProxyFn() == &SendProxy_StringT_To_String )
 					ePropType = Type_String_t;
@@ -398,7 +398,7 @@ inline CNetPropManager::PropInfo_t CNetPropManager::GetEntityPropInfo( CBaseEnti
 			}
 		case FIELD_CUSTOM:
 			{
-				if ( pTypeDesc->pSaveRestoreOps != NULL )
+				if ( pTypeDesc->pSaveRestoreOps != nullptr )
 				{
 					if ( pTypeDesc->pSaveRestoreOps == GetStdStringDataOps() )
 					{
@@ -664,24 +664,24 @@ HSCRIPT CNetPropManager::GetPropEntityArray( HSCRIPT hEnt, const char *pszProper
 {
 	CBaseEntity *pBaseEntity = ToEnt( hEnt );
 	if ( !pBaseEntity )
-		return NULL;
+		return nullptr;
 
 	PropInfo_t propInfo = GetEntityPropInfo( pBaseEntity, pszProperty, element );
 
 	if ( (!propInfo.m_IsPropValid) || (propInfo.m_eType != Type_EHandle && propInfo.m_eType != Type_ClassPtr) )
-		return NULL;
+		return nullptr;
 
 	void *pBaseEntityOrGameRules = pBaseEntity;
 	if ( dynamic_cast<CGameRulesProxy*>(pBaseEntity) && propInfo.m_bIsSendProp )
 	{
 		pBaseEntityOrGameRules = GameRules();
 		if ( !pBaseEntityOrGameRules )
-			return NULL;
+			return nullptr;
 	}
 
 	uint8 *pEntityPropData = (uint8 *)pBaseEntityOrGameRules + propInfo.m_nOffset;
 
-	CBaseEntity *pPropEntity = NULL;
+	CBaseEntity *pPropEntity = nullptr;
 	if ( propInfo.m_eType == Type_EHandle )
 	{
 		CBaseHandle &baseHandle = *(CBaseHandle *)pEntityPropData;
@@ -728,7 +728,7 @@ void CNetPropManager::SetPropEntityArray( HSCRIPT hEnt, const char *pszProperty,
 	{
 		CBaseHandle &baseHandle = *(CBaseHandle *)pEntityPropData;
 		if ( !pOtherEntity )
-			baseHandle.Set( NULL );
+			baseHandle.Set( nullptr );
 		else
 			baseHandle.Set( (IHandleEntity *)pOtherEntity );
 	}
@@ -945,12 +945,12 @@ const char *CNetPropManager::GetPropType( HSCRIPT hEnt, const char *pszProperty 
 {
 	CBaseEntity *pBaseEntity = ToEnt( hEnt );
 	if ( !pBaseEntity )
-		return NULL;
+		return nullptr;
 
 	PropInfo_t propInfo = GetEntityPropInfo( pBaseEntity, pszProperty, 0 );
 
 	if ( !propInfo.m_IsPropValid )
-		return NULL;
+		return nullptr;
 
 	switch (propInfo.m_eType)
 	{
@@ -981,7 +981,7 @@ const char *CNetPropManager::GetPropType( HSCRIPT hEnt, const char *pszProperty 
 	#endif
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1109,7 +1109,7 @@ void CNetPropManager::StoreSendPropValue( SendProp *pSendProp, CBaseEntity *pBas
 				if ( pPropEntity )
 					g_pScriptVM->SetValue( hTable, pszPropName, ToHScript( pPropEntity ) );
 				else
-					g_pScriptVM->SetValue( hTable, pszPropName, NULL );
+					g_pScriptVM->SetValue( hTable, pszPropName, nullptr );
 			}
 			else if (nBits >= 17)
 			{
@@ -1147,7 +1147,7 @@ void CNetPropManager::StoreSendPropValue( SendProp *pSendProp, CBaseEntity *pBas
 		}
 	case DPT_String:
 		{
-			if ( pSendProp->GetProxyFn() != NULL )
+			if ( pSendProp->GetProxyFn() != nullptr )
 			{
 				if ( pSendProp->GetProxyFn() == &SendProxy_StringT_To_String )
 				{
@@ -1243,7 +1243,7 @@ void CNetPropManager::StoreDataPropValue( typedescription_t *pTypeDesc, CBaseEnt
 			if ( pPropEntity )
 				g_pScriptVM->SetValue( hTable, pszPropName, ToHScript( pPropEntity ) );
 			else
-				g_pScriptVM->SetValue( hTable, pszPropName, NULL );
+				g_pScriptVM->SetValue( hTable, pszPropName, nullptr );
 			break;
 		}
 	case FIELD_CLASSPTR:
@@ -1252,12 +1252,12 @@ void CNetPropManager::StoreDataPropValue( typedescription_t *pTypeDesc, CBaseEnt
 			if ( pPropEntity )
 				g_pScriptVM->SetValue( hTable, pszPropName, ToHScript( pPropEntity ) );
 			else
-				g_pScriptVM->SetValue( hTable, pszPropName, NULL );
+				g_pScriptVM->SetValue( hTable, pszPropName, nullptr );
 			break;
 		}
 	case FIELD_CUSTOM:
 		{
-			if ( pTypeDesc->pSaveRestoreOps != NULL )
+			if ( pTypeDesc->pSaveRestoreOps != nullptr )
 			{
 				if ( pTypeDesc->pSaveRestoreOps == GetStdStringDataOps() )
 				{

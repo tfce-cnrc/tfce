@@ -216,7 +216,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CHudWeaponSelection::CHudWeaponSelection( const char *pElementName ) : CBaseHudWeaponSelection( pElementName ), EditablePanel( NULL, "HudWeaponSelection" )
+CHudWeaponSelection::CHudWeaponSelection( const char *pElementName ) : CBaseHudWeaponSelection( pElementName ), EditablePanel( nullptr, "HudWeaponSelection" )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -379,7 +379,7 @@ void CHudWeaponSelection::LevelShutdown( void )
 	{
 		if ( m_pModelPanels[i] )
 		{
-			m_pModelPanels[i]->SetItem( NULL );
+			m_pModelPanels[i]->SetItem( nullptr );
 		}
 	}
 }
@@ -509,7 +509,7 @@ void CHudWeaponSelection::PerformLayout( void )
 		return;
 
 	// find and display our current selection
-	C_BaseCombatWeapon *pSelectedWeapon = NULL;
+	C_BaseCombatWeapon *pSelectedWeapon = nullptr;
 	int fastswitch = hud_fastswitch.GetInt();
 	if ( ::input->IsSteamControllerActive() )
 	{
@@ -646,7 +646,7 @@ void CHudWeaponSelection::PostChildPaint()
 	}	
 
 	// find and display our current selection
-	C_BaseCombatWeapon *pSelectedWeapon = NULL;
+	C_BaseCombatWeapon *pSelectedWeapon = nullptr;
 	switch ( fastswitch )
 	{
 	case HUDTYPE_FASTSWITCH:
@@ -671,7 +671,7 @@ void CHudWeaponSelection::PostChildPaint()
 
 	if ( m_pActiveWeaponBG )
 	{
-		m_pActiveWeaponBG->SetVisible( fastswitch != HUDTYPE_PLUS && pSelectedWeapon != NULL );
+		m_pActiveWeaponBG->SetVisible( fastswitch != HUDTYPE_PLUS && pSelectedWeapon != nullptr );
 	}
 
 	int nNumSlots = GetNumVisibleSlots();
@@ -946,9 +946,9 @@ C_BaseCombatWeapon *CHudWeaponSelection::FindNextWeaponInWeaponSelection(int iCu
 {
 	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
-	C_BaseCombatWeapon *pNextWeapon = NULL;
+	C_BaseCombatWeapon *pNextWeapon = nullptr;
 
 	// search all the weapons looking for the closest next
 	int iLowestNextSlot = MAX_WEAPON_SLOTS;
@@ -987,9 +987,9 @@ C_BaseCombatWeapon *CHudWeaponSelection::FindPrevWeaponInWeaponSelection(int iCu
 {
 	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
-	C_BaseCombatWeapon *pPrevWeapon = NULL;
+	C_BaseCombatWeapon *pPrevWeapon = nullptr;
 
 	// search all the weapons looking for the closest next
 	int iLowestPrevSlot = -1;
@@ -1038,7 +1038,7 @@ void CHudWeaponSelection::CycleToNextWeapon( void )
 	if ( !pPlayer->IsAllowedToSwitchWeapons() )
 		return;
 
-	C_BaseCombatWeapon *pNextWeapon = NULL;
+	C_BaseCombatWeapon *pNextWeapon = nullptr;
 	if ( IsInSelectionMode() )
 	{
 		// find the next selection spot
@@ -1102,7 +1102,7 @@ void CHudWeaponSelection::CycleToPrevWeapon( void )
 	if ( !pPlayer->IsAllowedToSwitchWeapons() )
 		return;
 
-	C_BaseCombatWeapon *pNextWeapon = NULL;
+	C_BaseCombatWeapon *pNextWeapon = nullptr;
 	if ( IsInSelectionMode() )
 	{
 		// find the next selection spot
@@ -1156,20 +1156,20 @@ C_BaseCombatWeapon *CHudWeaponSelection::GetWeaponInSlot( int iSlot, int iSlotPo
 {
 	C_BasePlayer *player = C_BasePlayer::GetLocalPlayer();
 	if ( !player )
-		return NULL;
+		return nullptr;
 
 	for ( int i = 0; i < MAX_WEAPONS; i++ )
 	{
 		C_BaseCombatWeapon *pWeapon = player->GetWeapon(i);
 		
-		if ( pWeapon == NULL )
+		if ( pWeapon == nullptr )
 			continue;
 
 		if ( pWeapon->GetSlot() == iSlot && pWeapon->GetPosition() == iSlotPos )
 			return pWeapon;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 C_BaseCombatWeapon *CHudWeaponSelection::GetSelectedWeapon( void )
@@ -1236,7 +1236,7 @@ void CHudWeaponSelection::FastWeaponSwitch( int iWeaponSlot )
 		iPosition = pActiveWeapon->GetPosition();
 	}
 
-	C_BaseCombatWeapon *pNextWeapon = NULL;
+	C_BaseCombatWeapon *pNextWeapon = nullptr;
 
 	// search for the weapon after the current one
 	pNextWeapon = FindNextWeaponInWeaponSelection(iWeaponSlot, iPosition);
@@ -1412,7 +1412,7 @@ void CHudWeaponSelection::SelectWeaponSlot( int iSlot )
 				pActiveWeapon = GetNextActivePos( iSlot, 0 );
 			}
 			
-			if ( pActiveWeapon != NULL )
+			if ( pActiveWeapon != nullptr )
 			{
 				if ( !IsInSelectionMode() )
 				{

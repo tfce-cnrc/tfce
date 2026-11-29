@@ -71,8 +71,8 @@ CSequencePicker::CSequencePicker( vgui::Panel *pParent, int nFlags ) : BaseClass
  	m_pViewsSheet->AddActionSignalTarget( this );
 
 	// sequences
-	m_pSequencesPage = NULL;
-	m_pSequencesList = NULL;
+	m_pSequencesPage = nullptr;
+	m_pSequencesList = nullptr;
 	if ( nFlags & PICK_SEQUENCES )
 	{
 		m_pSequencesPage = new PropertyPage( m_pViewsSheet, "SequencesPage" );
@@ -89,8 +89,8 @@ CSequencePicker::CSequencePicker( vgui::Panel *pParent, int nFlags ) : BaseClass
 	}
 
 	// Activities
-	m_pActivitiesPage = NULL;
-	m_pActivitiesList = NULL;
+	m_pActivitiesPage = nullptr;
+	m_pActivitiesList = nullptr;
 	if ( nFlags & PICK_ACTIVITIES )
 	{
 		m_pActivitiesPage = new PropertyPage( m_pViewsSheet, "ActivitiesPage" );
@@ -272,9 +272,9 @@ const char *CSequencePicker::GetSelectedSequenceName( )
 		if ( nIndex >= 0 )
 		{
 			KeyValues *pkv = m_pSequencesList->GetItem( nIndex );
-			return pkv->GetString( "sequence", NULL );
+			return pkv->GetString( "sequence", nullptr );
 		}
-		return NULL;
+		return nullptr;
 	}
 
 	if ( m_pActivitiesPage && ( m_pViewsSheet->GetActivePage() == m_pActivitiesPage ) )
@@ -283,12 +283,12 @@ const char *CSequencePicker::GetSelectedSequenceName( )
 		if ( nIndex >= 0 )
 		{
 			KeyValues *pkv = m_pActivitiesList->GetItem( nIndex );
-			return pkv->GetString( "activity", NULL );
+			return pkv->GetString( "activity", nullptr );
 		}
-		return NULL;
+		return nullptr;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -363,7 +363,7 @@ void CSequencePicker::OnPageChanged( )
 //-----------------------------------------------------------------------------
 void CSequencePicker::OnItemSelected( KeyValues *kv )
 {
-	Panel *pPanel = (Panel *)kv->GetPtr("panel", NULL);
+	Panel *pPanel = (Panel *)kv->GetPtr("panel", nullptr);
 	if ( m_pSequencesList && (pPanel == m_pSequencesList ) )
 	{
 		const char *pSequenceName = GetSelectedSequenceName();
@@ -439,8 +439,8 @@ void CSequencePickerFrame::DoModal( const char *pMDLName )
 //-----------------------------------------------------------------------------
 void CSequencePickerFrame::OnSequencePreviewChanged( KeyValues *pKeyValues )
 {
-	const char *pSequence = pKeyValues->GetString( "sequence", NULL );
-	const char *pActivity = pKeyValues->GetString( "activity", NULL );
+	const char *pSequence = pKeyValues->GetString( "sequence", nullptr );
+	const char *pActivity = pKeyValues->GetString( "activity", nullptr );
 	m_pOpenButton->SetEnabled( pSequence || pActivity );
 }
 

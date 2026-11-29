@@ -127,15 +127,15 @@ CHudMenuEngyBuild::CHudMenuEngyBuild( const char *pElementName )
 
 	vgui::ivgui()->AddTickSignal( GetVPanel() );
 
-	m_pActiveSelection = NULL;
+	m_pActiveSelection = nullptr;
 
 	m_iSelectedItem = -1;
 
-	m_pBuildLabelBright = NULL;
-	m_pBuildLabelDim = NULL;
+	m_pBuildLabelBright = nullptr;
+	m_pBuildLabelDim = nullptr;
 
-	m_pDestroyLabelBright = NULL;
-	m_pDestroyLabelDim = NULL;
+	m_pDestroyLabelBright = nullptr;
+	m_pDestroyLabelDim = nullptr;
 
 	m_bInConsoleMode = false;
 	m_eCurrentBuildMenuLayout = BUILDMENU_DEFAULT;
@@ -194,7 +194,7 @@ void CHudMenuEngyBuild::ApplySchemeSettings( IScheme *pScheme )
 	}
 	else
 	{
-		const char *pszCustomDir = NULL;
+		const char *pszCustomDir = nullptr;
 		switch( m_eCurrentBuildMenuLayout )
 		{
 		case BUILDMENU_PIPBOY:
@@ -212,7 +212,7 @@ void CHudMenuEngyBuild::ApplySchemeSettings( IScheme *pScheme )
 		// Load the already built images, not destroyable
 		for ( int i=0; i<NUM_ENGY_BUILDINGS; ++i )
 		{
-			CExLabel *pNumberLabel = NULL;
+			CExLabel *pNumberLabel = nullptr;
 			m_pAvailableObjects[i]->LoadControlSettings( VarArgs( "%s/%s", pszCustomDir, m_Buildings[i].m_pszConstructAvailableObjectRes ) );
 			m_pAlreadyBuiltObjects[i]->LoadControlSettings( VarArgs( "%s/%s", pszCustomDir, m_Buildings[i].m_pszConstructAlreadyBuiltObjectRes ) );
 			m_pCantAffordObjects[i]->LoadControlSettings( VarArgs( "%s/%s", pszCustomDir, m_Buildings[i].m_pszConstructCantAffordObjectRes ) );
@@ -244,13 +244,13 @@ void CHudMenuEngyBuild::ApplySchemeSettings( IScheme *pScheme )
 			}
 		}
 
-		m_pActiveSelection = NULL;
+		m_pActiveSelection = nullptr;
 
-		m_pBuildLabelBright = NULL;
-		m_pBuildLabelDim = NULL;
+		m_pBuildLabelBright = nullptr;
+		m_pBuildLabelDim = nullptr;
 
-		m_pDestroyLabelBright = NULL;
-		m_pDestroyLabelDim = NULL;
+		m_pDestroyLabelBright = nullptr;
+		m_pDestroyLabelDim = nullptr;
 	}
 
 	C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();
@@ -469,7 +469,7 @@ void CHudMenuEngyBuild::SendBuildMessage( int iSlot )
 	}
 
 	// If we don't already have a sentry (NULL), or we're allowed to build multiple, and we can afford it
-	if ( ( pObj == NULL || iBuildDisposableSents == CB_CAN_BUILD ) && pLocalPlayer->GetAmmoCount( TF_AMMO_METAL ) >= iCost )
+	if ( ( pObj == nullptr || iBuildDisposableSents == CB_CAN_BUILD ) && pLocalPlayer->GetAmmoCount( TF_AMMO_METAL ) >= iCost )
 	{
 		char szCmd[128];
 		Q_snprintf( szCmd, sizeof(szCmd), "build %d %d", iBuilding, iMode );
@@ -500,7 +500,7 @@ bool CHudMenuEngyBuild::SendDestroyMessage( int iSlot )
 
 	C_BaseObject *pObj = pLocalPlayer->GetObjectOfType( iBuilding, iMode );
 
-	if ( pObj != NULL )
+	if ( pObj != nullptr )
 	{
 		char szCmd[128];
 		Q_snprintf( szCmd, sizeof(szCmd), "destroy %d %d", iBuilding, iMode );
@@ -538,7 +538,7 @@ void CHudMenuEngyBuild::OnTick( void )
 		GetBuildingIDAndModeFromSlot( i + 1, iRemappedObjectID, iMode, m_Buildings );
 
 		// update this slot
-		C_BaseObject *pObj = NULL;
+		C_BaseObject *pObj = nullptr;
 
 		if ( pLocalPlayer )
 		{
@@ -559,7 +559,7 @@ void CHudMenuEngyBuild::OnTick( void )
 		bool bAvailable = CanBuild( i + 1 );
 
 		// If the building is already built, and we don't have an ability to build more than one (sentry)
-		if ( pObj != NULL && !pObj->IsPlacing() && !( pLocalPlayer->CanBuild( iRemappedObjectID, iMode ) == CB_CAN_BUILD ) )
+		if ( pObj != nullptr && !pObj->IsPlacing() && !( pLocalPlayer->CanBuild( iRemappedObjectID, iMode ) == CB_CAN_BUILD ) )
 		{
 			m_pAlreadyBuiltObjects[i]->SetVisible( true );
 		}
@@ -635,7 +635,7 @@ void CHudMenuEngyBuild::SetVisible( bool state )
 			GetBuildingIDAndModeFromSlot( iSlot, iBuilding, iMode, m_Buildings );
 			C_BaseObject *pObj = pLocalPlayer->GetObjectOfType( iBuilding, iMode );
 
-			if ( pObj == NULL )
+			if ( pObj == nullptr )
 			{
 				iDefaultSlot = iSlot;
 				break;

@@ -47,12 +47,12 @@ ActionResult< CTFBot >	CTFBotSpySap::Update( CTFBot *me, float interval )
 		m_sapTarget = newSapTarget;
 	}
 
-	if ( m_sapTarget == NULL )
+	if ( m_sapTarget == nullptr )
 	{
 		return Done( "Sap target gone" );
 	}
 
-	CTFPlayer *victim = NULL;
+	CTFPlayer *victim = nullptr;
 
 	CUtlVector< CKnownEntity > knownVector;
 	me->GetVisionInterface()->CollectKnownEntities( &knownVector );
@@ -100,7 +100,7 @@ ActionResult< CTFBot >	CTFBotSpySap::Update( CTFBot *me, float interval )
 		}
 
 		// sap our target
-		me->GetBodyInterface()->AimHeadTowards( m_sapTarget, IBody::MANDATORY, 0.1f, NULL, "Aiming my sapper" );
+		me->GetBodyInterface()->AimHeadTowards( m_sapTarget, IBody::MANDATORY, 0.1f, nullptr, "Aiming my sapper" );
 
 		me->PressFireButton();
 	}

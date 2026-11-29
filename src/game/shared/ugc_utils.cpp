@@ -29,15 +29,15 @@ ISteamUGC *GetSteamUGC()
 	// While we can use steamgameserver in listenservers, we want to always use client-side UGC there currently.
 	if ( engine->IsDedicatedServer() )
 	{
-		return steamgameserverapicontext ? steamgameserverapicontext->SteamUGC() : NULL;
+		return steamgameserverapicontext ? steamgameserverapicontext->SteamUGC() : nullptr;
 	}
 #endif
-	return steamapicontext ? steamapicontext->SteamUGC() : NULL;
+	return steamapicontext ? steamapicontext->SteamUGC() : nullptr;
 }
 
 ISteamRemoteStorage *GetSteamRemoteStorage()
 {
-	return steamapicontext ? steamapicontext->SteamRemoteStorage() : NULL;
+	return steamapicontext ? steamapicontext->SteamRemoteStorage() : nullptr;
 }
 
 //=============================================================================
@@ -53,7 +53,7 @@ ISteamRemoteStorage *GetSteamRemoteStorage()
 CUGCFileRequest::CUGCFileRequest( void ) :
 m_hCloudID(k_UGCHandleInvalid),
 	m_UGCStatus(UGCFILEREQUEST_READY),
-	m_AsyncControl(NULL)
+	m_AsyncControl(nullptr)
 {
 	// Start with these disabled
 	m_szFileName[0] = '\0';
@@ -73,11 +73,11 @@ m_hCloudID(k_UGCHandleInvalid),
 CUGCFileRequest::~CUGCFileRequest( void )
 {
 	// Finish the file i/o
-	if ( m_AsyncControl != NULL )
+	if ( m_AsyncControl != nullptr )
 	{
 		g_pFullFileSystem->AsyncFinish( m_AsyncControl );
 		g_pFullFileSystem->AsyncRelease( m_AsyncControl );
-		m_AsyncControl = NULL;
+		m_AsyncControl = nullptr;
 	}
 
 	// Clear our internal buffer
@@ -108,13 +108,13 @@ UGCFileRequestStatus_t CUGCFileRequest::StartDownload( UGCHandle_t hFileHandle, 
 		m_hCloudID = hFileHandle;
 
 		// Take a target directory for the file
-		if ( lpszTargetDirectory != NULL )
+		if ( lpszTargetDirectory != nullptr )
 		{
 			V_strncpy( m_szTargetDirectory, lpszTargetDirectory, MAX_PATH );
 		}
 
 		// Take a target filename for the file
-		if ( lpszTargetFilename != NULL )
+		if ( lpszTargetFilename != nullptr )
 		{
 			V_strncpy( m_szTargetFilename,	lpszTargetFilename, MAX_PATH );
 		}
@@ -310,7 +310,7 @@ UGCFileRequestStatus_t CUGCFileRequest::Update( void )
 				// Finish the read
 				g_pFullFileSystem->AsyncFinish( m_AsyncControl );
 				g_pFullFileSystem->AsyncRelease( m_AsyncControl );
-				m_AsyncControl = NULL;
+				m_AsyncControl = nullptr;
 
 #ifdef LOG_FILEREQUEST_PROGRESS
 				Msg( "Async write completed for %s/%s (%08X%08X)\n", m_szTargetDirectory, m_szTargetFilename, (uint32)(m_hCloudID>>32), (uint32)m_hCloudID );

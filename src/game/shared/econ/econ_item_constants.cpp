@@ -126,7 +126,7 @@ const char *g_pszItemPickupMethodStrings[] =
 	"#NewItemMethod_HolidayGift",		// UNACK_ITEM_FOUND_HOLIDAY_GIFT
 	"#NewItemMethod_CommunityMarketPurchase",	// UNACK_ITEM_COMMUNITY_MARKET_PURCHASE
 	"#NewItemMethod_RecipeOutput",	// UNACK_ITEM_RECIPE_OUTPUT
-	NULL,							// UNACK_ITEM_HIDDEN_QUEST_ITEM
+	nullptr,							// UNACK_ITEM_HIDDEN_QUEST_ITEM
 	"#NewItemMethod_QuestOutput",	// UNACK_ITEM_QUEST_OUTPUT
 	"#NewItemMethod_QuestLoaner",	// UNACK_ITEM_QUEST_LOANER
 	"#NewItemMethod_TradeUp",		// UNACK_ITEM_TRADE_UP
@@ -184,11 +184,11 @@ const char *g_pszItemFoundMethodStrings[] =
 	"#Item_Found",				// UNACK_ITEM_DROPPED = 1,
 	"#Item_Crafted",			// UNACK_ITEM_CRAFTED,
 	"#Item_Traded",				// UNACK_ITEM_TRADED,
-	NULL,						// UNACK_ITEM_PURCHASED,
+	nullptr,						// UNACK_ITEM_PURCHASED,
 	"#Item_FoundInCrate",		// UNACK_ITEM_FOUND_IN_CRATE,
 	"#Item_Gifted",				// UNACK_ITEM_GIFTED,
-	NULL,						// UNACK_ITEM_SUPPORT,
-	NULL,						// UNACK_ITEM_PROMOTION
+	nullptr,						// UNACK_ITEM_SUPPORT,
+	nullptr,						// UNACK_ITEM_PROMOTION
 	"#Item_Earned",				// UNACK_ITEM_EARNED
 	"#Item_Refunded",			// UNACK_ITEM_REFUNDED
 	"#Item_GiftWrapped",		// UNACK_ITEM_GIFT_WRAPPED
@@ -200,11 +200,11 @@ const char *g_pszItemFoundMethodStrings[] =
 	"#Item_MvMBadgeCompletionReward",// UNACK_ITEM_MVM_MISSION_COMPLETION_REWARD
 	"#Item_MvMSquadSurplusReward",// UNACK_ITEM_MVM_SQUAD_SURPLUS_REWARD
 	"#Item_HolidayGift",		// UNACK_ITEM_FOUND_HOLIDAY_GIFT
-	NULL,						// UNACK_ITEM_COMMUNITY_MARKET_PURCHASE
+	nullptr,						// UNACK_ITEM_COMMUNITY_MARKET_PURCHASE
 	"#Item_RecipeOutput",		// UNACK_ITEM_RECIPE_OUTPUT
-	NULL,						// UNACK_ITEM_HIDDEN_QUEST_ITEM
+	nullptr,						// UNACK_ITEM_HIDDEN_QUEST_ITEM
 	"#Item_QuestOutput",		// UNACK_ITEM_QUEST_OUTPUT
-	NULL,						// UNACK_ITEM_QUEST_LOANER
+	nullptr,						// UNACK_ITEM_QUEST_LOANER
 	"#Item_TradeUp",			// UNACK_ITEM_TRADE_UP
 	"#Item_QuestMerasmissionOutput", // UNACK_ITEM_QUEST_MERASMISSION_OUTPUT
 	"#Item_ViralCompetitiveBetaPassSpread", //UNACK_ITEM_VIRAL_COMPETITIVE_BETA_PASS_SPREAD
@@ -239,7 +239,7 @@ const CEconItemAttributeDefinition *GetCardUpgradeForIndex( const IEconItemInter
 	public:
 		CGetNthUserGeneratedAttributeIterator( int iTargetIndex )
 			: m_iCount( iTargetIndex )
-			, m_pAttrDef( NULL )
+			, m_pAttrDef( nullptr )
 		{
 		}
 

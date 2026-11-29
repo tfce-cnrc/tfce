@@ -566,7 +566,7 @@ public:
 	// Set the output function used for all vprof reports. Call this with NULL
 	// to set it to the default output function.
 	void SetOutputStream( StreamOut_t outputStream );
-	void OutputReport( int type = VPRT_FULL, const tchar *pszStartNode = NULL, int budgetGroupID = -1 );
+	void OutputReport( int type = VPRT_FULL, const tchar *pszStartNode = nullptr, int budgetGroupID = -1 );
 
 	const tchar *GetBudgetGroupName( int budgetGroupID );
 	int GetBudgetGroupFlags( int budgetGroupID ) const;	// Returns a combination of BUDGETFLAG_ defines.
@@ -782,8 +782,8 @@ inline CVProfNode::CVProfNode( const tchar * pszName, int detailLevel, CVProfNod
 	m_nPrevFrameCalls( 0 ),
 	m_nRecursions( 0 ),
 	m_pParent( pParent ),
-	m_pChild( NULL ),
-	m_pSibling( NULL ),
+	m_pChild( nullptr ),
+	m_pSibling( nullptr ),
 	m_iClientData( -1 )
 #ifdef _X360
 	, m_iBitFlags( 0 )
@@ -834,7 +834,7 @@ inline CVProfNode *CVProfNode::GetPrevSibling()
 	CVProfNode* p = GetParent();
 
 	if(!p) 
-		return NULL;
+		return nullptr;
 
 	CVProfNode* s;
 	for( s = p->GetChild(); 

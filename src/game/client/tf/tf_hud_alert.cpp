@@ -54,7 +54,7 @@ DECLARE_HUDELEMENT( CHudAlert );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudAlert::CHudAlert( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudAlert" )
+CHudAlert::CHudAlert( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudAlert" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -151,7 +151,7 @@ void CHudAlert::SetupAlertPanel( int iAlertType )
 		return;
 
 	// Alert case handling
-	const char *pszResult = NULL;
+	const char *pszResult = nullptr;
 
 	switch ( iAlertType )
 	{

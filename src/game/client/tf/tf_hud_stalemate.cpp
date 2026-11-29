@@ -55,7 +55,7 @@ DECLARE_HUDELEMENT( CHudStalemate );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudStalemate::CHudStalemate( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudStalemate" )
+CHudStalemate::CHudStalemate( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudStalemate" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

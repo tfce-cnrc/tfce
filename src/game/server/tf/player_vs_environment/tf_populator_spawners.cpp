@@ -24,7 +24,7 @@ extern ConVar tf_mvm_miniboss_scale;
 ConVar tf_debug_placement_failure( "tf_debug_placement_failure", "0", FCVAR_CHEAT );
 
 LINK_ENTITY_TO_CLASS( populator_internal_spawn_point, CPopulatorInternalSpawnPoint );
-CHandle< CPopulatorInternalSpawnPoint > g_internalSpawnPoint = NULL;
+CHandle< CPopulatorInternalSpawnPoint > g_internalSpawnPoint = nullptr;
 
 //--------------------------------------------------------------------------------------------------------------
 /**
@@ -35,7 +35,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 	// make sure a player will fit here
 	trace_t result;
 	float bloat = 5.0f;
-	UTIL_TraceHull( where, where, VEC_HULL_MIN - Vector( bloat, bloat, 0 ), VEC_HULL_MAX + Vector( bloat, bloat, bloat ), MASK_SOLID | CONTENTS_PLAYERCLIP, NULL, COLLISION_GROUP_PLAYER_MOVEMENT, &result );
+	UTIL_TraceHull( where, where, VEC_HULL_MIN - Vector( bloat, bloat, 0 ), VEC_HULL_MAX + Vector( bloat, bloat, bloat ), MASK_SOLID | CONTENTS_PLAYERCLIP, nullptr, COLLISION_GROUP_PLAYER_MOVEMENT, &result );
 
 	if ( tf_debug_placement_failure.GetBool() && result.fraction < 1.0f )
 	{
@@ -53,7 +53,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 
 	if ( Q_strlen( name ) <= 0 )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	if ( !Q_stricmp( name, "TFBot" ) )
@@ -64,7 +64,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 		{
 			Warning( "Warning reading TFBot spawner definition\n" );
 			delete botSpawner;
-			return NULL;
+			return nullptr;
 		}
 
 		return botSpawner;
@@ -77,7 +77,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 		{
 			Warning( "Warning reading Tank spawner definition\n" );
 			delete tankSpawner;
-			return NULL;
+			return nullptr;
 		}
 
 		return tankSpawner;
@@ -90,7 +90,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 		{
 			Warning( "Warning reading SentryGun spawner definition\n" );
 			delete sentrySpawner;
-			return NULL;
+			return nullptr;
 		}
 
 		return sentrySpawner;
@@ -103,7 +103,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 		{
 			Warning( "Warning reading Squad spawner definition\n" );
 			delete squadSpawner;
-			return NULL;
+			return nullptr;
 		}
 
 		return squadSpawner;
@@ -116,7 +116,7 @@ bool IsSpaceToSpawnHere( const Vector &where )
 		{
 			Warning( "Warning reading Mob spawner definition\n" );
 			delete mobSpawner;
-			return NULL;
+			return nullptr;
 		}
 
 		return mobSpawner;
@@ -129,13 +129,13 @@ bool IsSpaceToSpawnHere( const Vector &where )
 		{
 			Warning( "Warning reading RandomChoice spawner definition\n" );
 			delete randomSpawner;
-			return NULL;
+			return nullptr;
 		}
 
 		return randomSpawner;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------
@@ -144,7 +144,7 @@ static EventInfo *ParseEvent( KeyValues *values )
 {
 	EventInfo *eventInfo = new EventInfo;
 
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -173,7 +173,7 @@ static EventInfo *ParseEvent( KeyValues *values )
 		{
 			Warning( "Unknown field '%s' in WaveSpawn event definition.\n", data->GetString() );
 			delete eventInfo;
-			return NULL;
+			return nullptr;
 		}
 	}
 
@@ -207,7 +207,7 @@ CRandomChoiceSpawner::~CRandomChoiceSpawner()
 //-----------------------------------------------------------------------
 bool CRandomChoiceSpawner::Parse( KeyValues *values )
 {
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -218,7 +218,7 @@ bool CRandomChoiceSpawner::Parse( KeyValues *values )
 
 		IPopulationSpawner *spawner = ParseSpawner( m_populator, data );
 
-		if ( spawner == NULL )
+		if ( spawner == nullptr )
 		{
 			Warning( "Unknown attribute '%s' in RandomChoice definition.\n", name );
 		}
@@ -503,7 +503,7 @@ static void ParseCharacterAttributes( CTFBot::EventChangeAttributes_t& event, Ke
 
 static void ParseItemAttributes( CTFBot::EventChangeAttributes_t& event, KeyValues *data )
 {
-	const char *pszItemName = NULL;
+	const char *pszItemName = nullptr;
 	CUtlVector<static_attrib_t> vecStaticAttribs;
 
 	FOR_EACH_SUBKEY( data, pKVSubkey )
@@ -816,7 +816,7 @@ bool CTFBotSpawner::Parse( KeyValues *values )
 		}
 	}
 
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 		const char *value = data->GetString();
@@ -897,7 +897,7 @@ bool CTFBotSpawner::Parse( KeyValues *values )
 //-----------------------------------------------------------------------
 bool CTFBotSpawner::ParseEventChangeAttributes( KeyValues *data )
 {
-	for ( KeyValues *pKVEvent = data->GetFirstSubKey(); pKVEvent != NULL; pKVEvent = pKVEvent->GetNextKey() )
+	for ( KeyValues *pKVEvent = data->GetFirstSubKey(); pKVEvent != nullptr; pKVEvent = pKVEvent->GetNextKey() )
 	{
 		const char* pszEventName = pKVEvent->GetName();
 
@@ -906,7 +906,7 @@ bool CTFBotSpawner::ParseEventChangeAttributes( KeyValues *data )
 		CTFBot::EventChangeAttributes_t& event = m_eventChangeAttributes[index];
 		event.m_eventName = pszEventName;
 
-		for ( KeyValues *pAttr=pKVEvent->GetFirstSubKey(); pAttr != NULL; pAttr = pAttr->GetNextKey() )
+		for ( KeyValues *pAttr=pKVEvent->GetFirstSubKey(); pAttr != nullptr; pAttr = pAttr->GetNextKey() )
 		{
 			if ( !ParseDynamicAttributes( event, pAttr ) )
 			{
@@ -932,7 +932,7 @@ bool CTFBotSpawner::Spawn( const Vector &rawHere, EntityHandleVector_t *result )
 	CETWScope timer( "CTFBotSpawner::Spawn" );
 	VPROF_BUDGET( "CTFBotSpawner::Spawn", "NextBot" );
 
-	CTFBot *newBot = NULL;
+	CTFBot *newBot = nullptr;
 
 	Vector here = rawHere;
 
@@ -1001,7 +1001,7 @@ bool CTFBotSpawner::Spawn( const Vector &rawHere, EntityHandleVector_t *result )
 		break;
 	}
 
-	if ( newBot == NULL )
+	if ( newBot == nullptr )
 	{
 		//AssertMsg( 0, "Bots should be preallocated. This block of code should never get called.\n" );
 		if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
@@ -1091,7 +1091,7 @@ bool CTFBotSpawner::Spawn( const Vector &rawHere, EntityHandleVector_t *result )
 		// clear any old TeleportWhere settings 
 		newBot->ClearTeleportWhere();
 
-		if ( g_internalSpawnPoint == NULL )
+		if ( g_internalSpawnPoint == nullptr )
 		{
 			g_internalSpawnPoint = (CPopulatorInternalSpawnPoint *)CreateEntityByName( "populator_internal_spawn_point" );
 			g_internalSpawnPoint->Spawn();
@@ -1355,9 +1355,9 @@ CTankSpawner::CTankSpawner( IPopulator *populator ) : IPopulationSpawner( popula
 	m_speed = 75;
 	m_name = "Tank";
 	m_skin = 0;
-	m_startingPathTrackNodeName = NULL;
-	m_onKilledOutput = NULL;
-	m_onBombDroppedOutput = NULL;
+	m_startingPathTrackNodeName = nullptr;
+	m_onKilledOutput = nullptr;
+	m_onBombDroppedOutput = nullptr;
 	m_iszClassIcon = NULL_STRING;
 }
 
@@ -1365,7 +1365,7 @@ CTankSpawner::CTankSpawner( IPopulator *populator ) : IPopulationSpawner( popula
 //-----------------------------------------------------------------------
 bool CTankSpawner::Parse( KeyValues *values )
 {
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -1476,7 +1476,7 @@ CSentryGunSpawner::CSentryGunSpawner( IPopulator *populator ) : IPopulationSpawn
 //-----------------------------------------------------------------------
 bool CSentryGunSpawner::Parse( KeyValues *values )
 {
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -1557,7 +1557,7 @@ CSquadSpawner::~CSquadSpawner()
 //-----------------------------------------------------------------------
 bool CSquadSpawner::Parse( KeyValues *values )
 {
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -1581,7 +1581,7 @@ bool CSquadSpawner::Parse( KeyValues *values )
 		// allows for interesting trees of RandomChoice, etc.
 		IPopulationSpawner *spawner = ParseSpawner( GetPopulator(), data );
 
-		if ( spawner == NULL )
+		if ( spawner == nullptr )
 		{
 			Warning( "Unknown attribute '%s' in Squad definition.\n", name );
 		}
@@ -1804,11 +1804,11 @@ bool CSquadSpawner::HasEventChangeAttributes( const char* pszEventName ) const
 CMobSpawner::CMobSpawner( IPopulator *populator ) : IPopulationSpawner( populator )
 {
 	m_count = 0;
-	m_spawner = NULL;
+	m_spawner = nullptr;
 
 	m_mobSpawnTimer.Invalidate();
 	m_mobLifetimeTimer.Invalidate();
-	m_mobArea = NULL;
+	m_mobArea = nullptr;
 	m_mobCountRemaining = 0;
 }
 
@@ -1820,14 +1820,14 @@ CMobSpawner::~CMobSpawner()
 	{
 		delete m_spawner;
 	}
-	m_spawner = NULL;
+	m_spawner = nullptr;
 }
 
 
 //-----------------------------------------------------------------------
 bool CMobSpawner::Parse( KeyValues *values )
 {
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -1851,7 +1851,7 @@ bool CMobSpawner::Parse( KeyValues *values )
 				Warning( "CMobSpawner: Duplicate spawner encountered - discarding!\n" );
 				delete spawner;
 			}
-			else if ( spawner == NULL )
+			else if ( spawner == nullptr )
 			{
 				Warning( "Unknown attribute '%s' in Mob definition.\n", name );
 			}
@@ -1869,7 +1869,7 @@ bool CMobSpawner::Parse( KeyValues *values )
 //-----------------------------------------------------------------------
 bool CMobSpawner::Spawn( const Vector &here, EntityHandleVector_t *result )
 {
-	if ( m_spawner == NULL )
+	if ( m_spawner == nullptr )
 		return false;
 
 	// spawn the mob
@@ -1888,7 +1888,7 @@ bool CMobSpawner::Spawn( const Vector &here, EntityHandleVector_t *result )
 //-----------------------------------------------------------------------
 bool CMobSpawner::HasEventChangeAttributes( const char* pszEventName ) const
 {
-	if ( m_spawner == NULL )
+	if ( m_spawner == nullptr )
 		return false;
 
 	return m_spawner->HasEventChangeAttributes( pszEventName );

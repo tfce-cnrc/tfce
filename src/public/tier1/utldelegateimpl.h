@@ -301,7 +301,7 @@ struct SimplifyMemFunc
 		// Unsupported member function type -- force a compile failure.
 	    // (it's illegal to have a array with negative size).
 		typedef char ERROR_Unsupported_member_function_pointer_on_this_compiler[N-100];
-		return 0; 
+		return nullptr; 
 	}
 };
 
@@ -607,8 +607,8 @@ public:
 		m_pthis=0; m_pFunction=0; m_pStaticFunction=0;
 	}
 #else
-	CUtlAbstractDelegate() : m_pthis(0), m_pFunction(0) {};
-	void Clear() {	m_pthis=0; m_pFunction=0;	}
+	CUtlAbstractDelegate() : m_pthis(nullptr), m_pFunction(nullptr) {};
+	void Clear() {	m_pthis=nullptr; m_pFunction=nullptr;	}
 #endif
 public:
 #if !defined(FASTDELEGATE_USESTATICFUNCTIONHACK)
@@ -652,11 +652,11 @@ public:
 	// m_pFunction can be zero even if the delegate is not empty!
 	inline bool operator ! () const		// Is it bound to anything?
 	{ 
-		return m_pthis==0 && m_pFunction==0; 
+		return m_pthis==nullptr && m_pFunction==nullptr; 
 	}
 	inline bool IsEmpty() const		// Is it bound to anything?
 	{ 
-		return m_pthis==0 && m_pFunction==0; 
+		return m_pthis==nullptr && m_pFunction==nullptr; 
 	}
 public:
 	CUtlAbstractDelegate & operator = (const CUtlAbstractDelegate &right)  

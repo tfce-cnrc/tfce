@@ -386,7 +386,7 @@ void SharedVehicleViewSmoothing(CBasePlayer *pPlayer,
 			// Blend to the exit position
 			*pAbsOrigin = Lerp( flSplineFrac, vecAbsOrigin, vecEyeExitEndpoint );
 			
-			if ( pFOV != NULL )
+			if ( pFOV != nullptr )
 			{
 				if ( pData->flFOV > flDefaultFOV )
 				{
@@ -399,7 +399,7 @@ void SharedVehicleViewSmoothing(CBasePlayer *pPlayer,
 			// Blend from our starting position to the desired origin
 			*pAbsOrigin = Lerp( flSplineFrac, pData->vecOriginSaved, vecAbsOrigin );
 			
-			if ( pFOV != NULL )
+			if ( pFOV != nullptr )
 			{
 				if ( pData->flFOV > flDefaultFOV )
 				{
@@ -408,7 +408,7 @@ void SharedVehicleViewSmoothing(CBasePlayer *pPlayer,
 			}
 		}
 	}
-	else if ( pFOV != NULL )
+	else if ( pFOV != nullptr )
 	{
 		if ( pData->flFOV > flDefaultFOV )
 		{

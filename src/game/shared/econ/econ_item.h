@@ -484,7 +484,7 @@ protected:
 
 	// Call this when the appearance of this item changes (ex. paintkit, style, festive). This will
 	// cause the icon to be lazily re-evaluated (ie. so that changing the style will change the icon)
-	void DirtyIconURL() { m_pszLargeIcon = NULL; m_pszSmallIcon = NULL; } 
+	void DirtyIconURL() { m_pszLargeIcon = nullptr; m_pszSmallIcon = nullptr; } 
 	void EnsureCustomDataExists();
 
 	void OnTransferredOwnership();
@@ -545,7 +545,7 @@ class CEconItemCustomData
 {
 public:
 	CEconItemCustomData()
-		: m_pInteriorItem( NULL )
+		: m_pInteriorItem( nullptr )
 		, m_ulOriginalID( INVALID_ITEM_ID )
 		, m_unQuantity( 1 )
 		, m_vecAttributes( /* grow size: */ 1, /* init size: */ 0 )

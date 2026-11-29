@@ -78,9 +78,9 @@ CEyeballBoss::CEyeballBoss()
 	m_vision = new CDisableVision( this );
 
 	m_eyeOffset = vec3_origin;
-	m_target = NULL;
+	m_target = nullptr;
 	m_rageTimer.Invalidate();
-	m_victim = NULL;
+	m_victim = nullptr;
 	m_lookAtSpot = vec3_origin;
 	m_attitude = EYEBALL_CALM;
 	m_damageLimit = -1;
@@ -205,8 +205,8 @@ void CEyeballBoss::Spawn( void )
 
 	m_lookAtSpot = vec3_origin;
 
-	CBaseEntity *spawnPoint = NULL;
-	while( ( spawnPoint = gEntList.FindEntityByClassname( spawnPoint, "info_target" ) ) != NULL )
+	CBaseEntity *spawnPoint = nullptr;
+	while( ( spawnPoint = gEntList.FindEntityByClassname( spawnPoint, "info_target" ) ) != nullptr )
 	{
 		if ( FStrEq( STRING( spawnPoint->GetEntityName() ), "spawn_boss_alt" ) )
 		{
@@ -462,14 +462,14 @@ void CEyeballBoss::UpdateLastKnownArea( void )
 //---------------------------------------------------------------------------------------------
 CBaseCombatCharacter *CEyeballBoss::GetVictim( void ) const
 {
-	if ( m_victim == NULL )
-		return NULL;
+	if ( m_victim == nullptr )
+		return nullptr;
 
 	if ( !m_victim->IsAlive() )
-		return NULL;
+		return nullptr;
 
 	if ( IsInPurgatory( m_victim ) )
-		return NULL;
+		return nullptr;
 
 	return m_victim;
 }
@@ -478,7 +478,7 @@ CBaseCombatCharacter *CEyeballBoss::GetVictim( void ) const
 //---------------------------------------------------------------------------------------------
 CBaseCombatCharacter *CEyeballBoss::FindClosestVisibleVictim( void )
 {
-	CBaseCombatCharacter *victim = NULL;
+	CBaseCombatCharacter *victim = nullptr;
 	float victimRangeSq = FLT_MAX;
 
 	CUtlVector< CTFPlayer * > playerVector;
@@ -634,7 +634,7 @@ void CEyeballBoss::LogPlayerInteraction( const char *verb, CTFPlayer *player )
 		return;
 
 	CTFWeaponBase *weapon = player->GetActiveTFWeapon();
-	const char *weaponLogName = NULL;
+	const char *weaponLogName = nullptr;
 
 	if ( weapon )
 	{
@@ -998,7 +998,7 @@ void CEyeballBossBody::Update( void )
 
 	// track client-side rotation
 	Vector myForward;
-	me->GetVectors( &myForward, NULL, NULL );
+	me->GetVectors( &myForward, nullptr, nullptr );
 
 	const float myApproachRate = 3.0f; // 1.0f;
 

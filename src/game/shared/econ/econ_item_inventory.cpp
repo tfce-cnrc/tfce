@@ -70,7 +70,7 @@ CBasePlayer *GetPlayerBySteamID( const CSteamID &steamID )
 	for ( int i = 1; i <= gpGlobals->maxClients; i++ )
 	{
 		CBasePlayer *pPlayer = UTIL_PlayerByIndex( i );
-		if ( pPlayer == NULL )
+		if ( pPlayer == nullptr )
 			continue;
 
 		if ( pPlayer->GetSteamID( &steamIDPlayer ) == false )
@@ -79,7 +79,7 @@ CBasePlayer *GetPlayerBySteamID( const CSteamID &steamID )
 		if ( steamIDPlayer == steamID )
 			return pPlayer;
 	}
-	return NULL;
+	return nullptr;
 }
 
 // Inventory Less function.
@@ -115,7 +115,7 @@ CInventoryManager::CInventoryManager( void )
 #endif
 {
 #ifdef CLIENT_DLL
-	m_pkvItemClientAckFile = NULL;
+	m_pkvItemClientAckFile = nullptr;
 	m_bClientAckDirty = false;
 	m_flNextLoadPresetChange = 0.0f;
 	m_bLoggedOnToSteam = false;
@@ -184,7 +184,7 @@ CPlayerInventory *CInventoryManager::GetInventoryForAccount( uint32 iAccountID )
 		if ( m_pInventories[i].pInventory->GetOwner().GetAccountID() == iAccountID )
 			return m_pInventories[i].pInventory;
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -531,7 +531,7 @@ CEconItemView *CInventoryManager::GetItemByBackpackPosition( int iBackpackPositi
 {
 	CPlayerInventory *pInventory = GetLocalInventory();
 	if ( !pInventory )
-		return NULL;
+		return nullptr;
 
 	// Backpack positions start from 1
 	Assert( iBackpackPosition > 0 && iBackpackPosition <= pInventory->GetMaxItemCount() );
@@ -542,7 +542,7 @@ CEconItemView *CInventoryManager::GetItemByBackpackPosition( int iBackpackPositi
 			return pItem;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -550,7 +550,7 @@ CEconItemView *CInventoryManager::GetItemByBackpackPosition( int iBackpackPositi
 //-----------------------------------------------------------------------------
 bool CInventoryManager::HasBeenAckedByClient( CEconItemView *pItem )
 {
-	return ( GetAckKeyForItem( pItem ) != NULL );
+	return ( GetAckKeyForItem( pItem ) != nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -610,7 +610,7 @@ void CInventoryManager::VerifyAckFileLoaded( void )
 	m_pkvItemClientAckFile = new KeyValues( ITEM_CLIENTACK_FILE );
 
 	ISteamRemoteStorage *pRemoteStorage = SteamClient()?(ISteamRemoteStorage *)SteamClient()->GetISteamGenericInterface(
-		SteamAPI_GetHSteamUser(), SteamAPI_GetHSteamPipe(), STEAMREMOTESTORAGE_INTERFACE_VERSION ):NULL;
+		SteamAPI_GetHSteamUser(), SteamAPI_GetHSteamPipe(), STEAMREMOTESTORAGE_INTERFACE_VERSION ):nullptr;
 
 	if ( pRemoteStorage )
 	{
@@ -654,10 +654,10 @@ void CInventoryManager::CleanAckFile( void )
 	if ( m_pkvItemClientAckFile )
 	{
 		KeyValues *pKVItem = m_pkvItemClientAckFile->GetFirstSubKey();
-		while ( pKVItem != NULL )
+		while ( pKVItem != nullptr )
 		{
 			itemid_t ulID = (itemid_t)Q_atoi64( pKVItem->GetName() );
-			if ( pInventory->GetInventoryItemByItemID(ulID) == NULL )
+			if ( pInventory->GetInventoryItemByItemID(ulID) == nullptr )
 			{
 				KeyValues *pTmp = pKVItem->GetNextKey();
 				m_pkvItemClientAckFile->RemoveSubKey( pKVItem );
@@ -685,7 +685,7 @@ void CInventoryManager::SaveAckFile( void )
 	m_bClientAckDirty = false;
 
 	ISteamRemoteStorage *pRemoteStorage = SteamClient()?(ISteamRemoteStorage *)SteamClient()->GetISteamGenericInterface(
-		SteamAPI_GetHSteamUser(), SteamAPI_GetHSteamPipe(), STEAMREMOTESTORAGE_INTERFACE_VERSION ):NULL;
+		SteamAPI_GetHSteamUser(), SteamAPI_GetHSteamPipe(), STEAMREMOTESTORAGE_INTERFACE_VERSION ):nullptr;
 
 	if ( pRemoteStorage )
 	{
@@ -705,7 +705,7 @@ void CInventoryManager::SaveAckFile( void )
 void CInventoryManager::PersonaName_Precache( uint32 unAccountID )
 {
 	const char *pszName = PersonaName_Get( unAccountID );
-	if ( pszName == NULL )
+	if ( pszName == nullptr )
 	{
 		// insert empty string so we don't ask again
 		m_mapPersonaNamesCache.Insert( unAccountID, "" );
@@ -718,7 +718,7 @@ const char *CInventoryManager::PersonaName_Get( uint32 unAccountID )
 
 	// First ask Steam if this is one of friends -- if so we can get an up-to-date persona name.
 	{
-		const char *pszName = NULL;
+		const char *pszName = nullptr;
 
 		if ( steamapicontext && steamapicontext->SteamUser() && steamapicontext->SteamFriends() )
 		{
@@ -961,7 +961,7 @@ void CPlayerInventory::NotifyListeners()
 {
 	FOR_EACH_VEC( m_vecListeners, i )
 	{
-		m_vecListeners[i]->InventoryUpdated( NULL );
+		m_vecListeners[i]->InventoryUpdated( nullptr );
 	}
 
 	SendInventoryUpdateEvent();
@@ -1125,7 +1125,7 @@ CEconItemView *CPlayerInventory::GetInventoryItemByItemID( itemid_t iIndex, int 
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1148,7 +1148,7 @@ CEconItemView *CPlayerInventory::GetInventoryItemByOriginalID( itemid_t iOrigina
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1170,7 +1170,7 @@ CEconItemView *CPlayerInventory::GetItemByPosition( int iPosition, int *pIndex )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 // Finds the first item in our backpack with match itemdef
@@ -1187,7 +1187,7 @@ CEconItemView *CPlayerInventory::FindFirstItembyItemDef( item_definition_index_t
 		}
 	}
 
-	return NULL;
+	return nullptr;
 
 }
 

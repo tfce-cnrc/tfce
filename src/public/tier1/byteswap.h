@@ -177,7 +177,7 @@ public:
 			return;
 
 		// Optimization for the case when we are swapping in place.
-		if( inputBuffer == NULL )
+		if( inputBuffer == nullptr )
 		{
 			inputBuffer = outputBuffer;
 		}

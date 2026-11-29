@@ -189,7 +189,7 @@ void CTFKnife::PrimaryAttack( void )
 	// Set the weapon usage mode - primary, secondary.
 	m_iWeaponMode = TF_WEAPON_PRIMARY_MODE;
 
-	m_hBackstabVictim = NULL;
+	m_hBackstabVictim = nullptr;
 	int iBackstabVictimHealth = 0;
 	int nBackStabVictimRuneType = 0;
 
@@ -424,7 +424,7 @@ bool CTFKnife::CanPerformBackstabAgainstTarget( CTFPlayer *pTarget )
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( GetPlayerOwner() );
 		float flTargetVel = pTarget->GetAbsVelocity().Length();
- 		bool bTargetOffGround = ( pTarget->GetGroundEntity() == NULL );
+ 		bool bTargetOffGround = ( pTarget->GetGroundEntity() == nullptr );
 		if ( pPlayer )
 		{
 			if ( pPlayer->m_Shared.InCond( TF_COND_GRAPPLED_BY_PLAYER ) || pPlayer->m_Shared.InCond( TF_COND_GRAPPLED_TO_PLAYER ) )
@@ -490,13 +490,13 @@ bool CTFKnife::IsBehindAndFacingTarget( CTFPlayer *pOwner, CTFPlayer *pTarget, f
 
 	// Get owner forward view vector
 	Vector vecOwnerForward;
-	AngleVectors( pOwner->EyeAngles(), &vecOwnerForward, NULL, NULL );
+	AngleVectors( pOwner->EyeAngles(), &vecOwnerForward, nullptr, nullptr );
 	vecOwnerForward.z = 0.0f;
 	vecOwnerForward.NormalizeInPlace();
 
 	// Get target forward view vector
 	Vector vecTargetForward;
-	AngleVectors( pTarget->EyeAngles(), &vecTargetForward, NULL, NULL );
+	AngleVectors( pTarget->EyeAngles(), &vecTargetForward, nullptr, nullptr );
 	vecTargetForward.z = 0.0f;
 	vecTargetForward.NormalizeInPlace();
 

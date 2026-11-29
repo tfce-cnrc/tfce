@@ -38,7 +38,7 @@ DECLARE_BUILD_FACTORY( CTFPlayerModelPanel );
 
 char g_szSceneTmpName[256];
 
-static bool IsTauntItem( GameItemDefinition_t *pItemDef, const int iTeam, const int iClass, const char **ppSequence = NULL, const char **ppRequiredItem = NULL, const char **ppScene = NULL )
+static bool IsTauntItem( GameItemDefinition_t *pItemDef, const int iTeam, const int iClass, const char **ppSequence = nullptr, const char **ppRequiredItem = nullptr, const char **ppScene = nullptr )
 {
 	if ( !IsTauntSlot( pItemDef->GetLoadoutSlot( iClass ) ) )
 	{
@@ -107,17 +107,17 @@ CTFPlayerModelPanel::CTFPlayerModelPanel( vgui::Panel *pParent, const char *pNam
 	m_iCurrentSlotIndex = -1;
 
 	m_nBody = 0;
-	m_pHeldItem = NULL;
+	m_pHeldItem = nullptr;
 	m_iTeam = TF_TEAM_RED;
 	m_bZoomedToHead = false;
-	m_pszVCD = NULL;
-	m_pszWeaponEntityRequired = NULL;
+	m_pszVCD = nullptr;
+	m_pszWeaponEntityRequired = nullptr;
 	m_bLoopVCD = true;
 	m_bVCDFileNameOnly = true;
 
 	InitPhonemeMappings();
 
-	m_pScene = NULL;
+	m_pScene = nullptr;
 	ClearScene();
 	memset( m_flexWeight, 0, sizeof( m_flexWeight ) );
 
@@ -125,7 +125,7 @@ CTFPlayerModelPanel::CTFPlayerModelPanel( vgui::Panel *pParent, const char *pNam
 
 	for ( int i = 0; i < ARRAYSIZE( m_aParticleSystems ); i++ )
 	{
-		m_aParticleSystems[i] = NULL;
+		m_aParticleSystems[i] = nullptr;
 	}
 
 	m_bUpdateEyeGlow = false;
@@ -167,7 +167,7 @@ void CTFPlayerModelPanel::ApplySettings( KeyValues *inResourceData )
 	KeyValues *pCustomData = inResourceData->FindKey( "customclassdata" );
 	if ( pCustomData )
 	{
-		for ( KeyValues *pData = pCustomData->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+		for ( KeyValues *pData = pCustomData->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 		{
 			CustomClassData_t data;
 			data.m_flFOV = pData->GetFloat( "fov" );
@@ -348,7 +348,7 @@ bool CTFPlayerModelPanel::HoldItem( int iItemNumber )
 //-----------------------------------------------------------------------------
 bool CTFPlayerModelPanel::UpdateHeldItem( int iDesiredSlot, bool bPreserveModelOverride /*= false*/ )
 {
-	m_pHeldItem = NULL;
+	m_pHeldItem = nullptr;
 
 	CEconItemView *pItem = GetItemInSlot( iDesiredSlot );
 	if ( pItem )
@@ -385,7 +385,7 @@ void CTFPlayerModelPanel::ClearScene( void )
 		delete m_pScene;
 	}
 
-	m_pScene = NULL;
+	m_pScene = nullptr;
 	m_flSceneTime = 0;
 	m_flSceneEndTime = 0;
 	m_flLastTickTime = 0;
@@ -401,16 +401,16 @@ CChoreoScene *LoadSceneForModel( const char *filename, IChoreoEventCallback *pCa
 	V_SetExtension( loadfile, ".vcd", sizeof( loadfile ) );
 	V_FixSlashes( loadfile );
 
-	char *pBuffer = NULL;
+	char *pBuffer = nullptr;
 	size_t bufsize = scenefilecache->GetSceneBufferSize( loadfile );
 	if ( bufsize <= 0 )
-		return NULL;
+		return nullptr;
 
 	pBuffer = new char[ bufsize ];
 	if ( !scenefilecache->GetSceneData( filename, (byte *)pBuffer, bufsize ) )
 	{
 		delete[] pBuffer;
-		return NULL;
+		return nullptr;
 	}
 
 	CChoreoScene *pScene;
@@ -422,7 +422,7 @@ CChoreoScene *LoadSceneForModel( const char *filename, IChoreoEventCallback *pCa
 		{
 			Warning( "Unable to restore binary scene '%s'\n", loadfile );
 			delete pScene;
-			pScene = NULL;
+			pScene = nullptr;
 		}
 		else
 		{
@@ -438,7 +438,7 @@ CChoreoScene *LoadSceneForModel( const char *filename, IChoreoEventCallback *pCa
 
 	delete[] pBuffer;
 
-	if ( flSceneEndTime != NULL )
+	if ( flSceneEndTime != nullptr )
 	{
 		// find the scene length
 		// The scene is as long as the end point for the last event unless one of the events is a loop
@@ -521,7 +521,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 	m_pHeldItem = pItem;
 	if ( m_pHeldItem )
 	{
-		SetToPlayerClass( m_iCurrentClassIndex, false, bPreserveModelOverride ? m_strPlayerModelOverride.Get() : NULL, bPreserveModelOverride );
+		SetToPlayerClass( m_iCurrentClassIndex, false, bPreserveModelOverride ? m_strPlayerModelOverride.Get() : nullptr, bPreserveModelOverride );
 	}
 
 	// Clear out visible items, and re-equip out wearables
@@ -532,7 +532,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 	EquipItem( pItem );
 	m_iCurrentSlotIndex = pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex );
 
-	SetSequenceLayers( NULL, 0 );
+	SetSequenceLayers( nullptr, 0 );
 
 	// See if our VCD is overridden
 	if ( m_pszVCD )
@@ -573,9 +573,9 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 		}
 	}
 
-	const char *pScene = NULL;
-	const char *pSequence = NULL;
-	const char *pRequiredItem = NULL;
+	const char *pScene = nullptr;
+	const char *pSequence = nullptr;
+	const char *pRequiredItem = nullptr;
 
 	if ( IsTauntItem( pItem->GetStaticData(), GetTeam(), m_iCurrentClassIndex, &pSequence, &pRequiredItem, &pScene ) )
 	{	
@@ -594,7 +594,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 
 			// force taunt to equip certain slot
 			static CSchemaAttributeDefHandle pAttrDef_TauntForceWeaponSlot( "taunt force weapon slot" );
-			const char* pszTauntForceWeaponSlotName = NULL;
+			const char* pszTauntForceWeaponSlotName = nullptr;
 			if ( FindAttribute_UnsafeBitwiseCast<CAttribute_String>( pItem, pAttrDef_TauntForceWeaponSlot, &pszTauntForceWeaponSlotName ) )
 			{
 				int iForceWeaponSlot = StringFieldToInt( pszTauntForceWeaponSlotName, GetItemSchema()->GetWeaponTypeSubstrings() );
@@ -744,7 +744,7 @@ void CTFPlayerModelPanel::UpdateHiddenBodyGroups( CEconItemView* pItem )
 
 	// Handle style-based bodygroups
 	const CEconItemDefinition *pItemDef = pItem->GetItemDefinition();
-	const CEconStyleInfo *pStyle = pItemDef ? pItemDef->GetStyleInfo( pItem->GetStyle() ) : NULL;
+	const CEconStyleInfo *pStyle = pItemDef ? pItemDef->GetStyleInfo( pItem->GetStyle() ) : nullptr;
 	if ( pStyle )
 	{
 		FOR_EACH_VEC( pStyle->GetAdditionalHideBodygroups(), i )
@@ -787,7 +787,7 @@ CEconItemView *CTFPlayerModelPanel::GetItemInSlot( int iSlot )
 			return pItem;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -831,7 +831,7 @@ void CTFPlayerModelPanel::EquipAllWearables( CEconItemView *pHeldItem )
 		if ( pszAttached && pszAttached[ 0 ] )
 		{
 			const char *pszViewModelAttached = pItem->GetExtraWearableViewModel();
-			if ( pHeldItem == pItem || pszViewModelAttached == NULL || pszViewModelAttached[ 0 ] == '\0' || pszViewModelAttached[ 0 ] == '?' )
+			if ( pHeldItem == pItem || pszViewModelAttached == nullptr || pszViewModelAttached[ 0 ] == '\0' || pszViewModelAttached[ 0 ] == '?' )
 			{
 				LoadAndAttachAdditionalModel( pszAttached, pItem );
 			}
@@ -850,13 +850,13 @@ static const char *s_pszDefaultAnimForWpnSlot[] =
 	"ACT_MP_STAND_PRIMARY",			// TF_WPN_TYPE_PRIMARY
 	"ACT_MP_STAND_SECONDARY",		// TF_WPN_TYPE_SECONDARY
 	"ACT_MP_STAND_MELEE",			// TF_WPN_TYPE_MELEE
-	NULL,							// TF_WPN_TYPE_GRENADE
+	nullptr,							// TF_WPN_TYPE_GRENADE
 	"ACT_MP_STAND_BUILDING",		// TF_WPN_TYPE_BUILDING
 	"ACT_MP_STAND_PDA",				// TF_WPN_TYPE_PDA
 	"ACT_MP_STAND_ITEM1",			// TF_WPN_TYPE_ITEM1
 	"ACT_MP_STAND_ITEM2",			// TF_WPN_TYPE_ITEM2
-	NULL,							// TF_WPN_TYPE_HEAD
-	NULL,							// TF_WPN_TYPE_MISC
+	nullptr,							// TF_WPN_TYPE_HEAD
+	nullptr,							// TF_WPN_TYPE_MISC
 	"ACT_MP_STAND_MELEE_ALLCLASS",	// TF_WPN_TYPE_MELEE_ALLCLASS
 	"ACT_MP_STAND_SECONDARY2",		// TF_WPN_TYPE_SECONDARY2
 	"ACT_MP_STAND_PRIMARY",			// TF_WPN_TYPE_PRIMARY2
@@ -1032,7 +1032,7 @@ void CTFPlayerModelPanel::ClearCarriedItems( void )
 {
 	RemoveAdditionalModels();
 	m_ItemsToCarry.PurgeAndDeleteElements();
-	m_pHeldItem = NULL;
+	m_pHeldItem = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1118,7 +1118,7 @@ static void SetMDLSkinForTeam( CMDL *pMDL, const CEconItemView *pItem, int iTeam
 //-----------------------------------------------------------------------------
 void CTFPlayerModelPanel::OnModelLoadComplete( const model_t *pModel )
 {
-	CEconItemView *pItem = NULL;
+	CEconItemView *pItem = nullptr;
 	FOR_EACH_VEC_BACK( m_vecDynamicAssetsLoaded, i )
 	{
 		if ( modelinfo->GetModel( m_vecDynamicAssetsLoaded[ i ] ) == pModel )
@@ -1213,7 +1213,7 @@ CEconItemView *CTFPlayerModelPanel::GetPreviewItem( CEconItemView *pMatchItem )
 {
 	Assert( pMatchItem );
 	if ( !pMatchItem )
-		return NULL;
+		return nullptr;
 
 	FOR_EACH_VEC( m_ItemsToCarry, i )
 	{
@@ -1281,7 +1281,7 @@ void CTFPlayerModelPanel::PostPaint3D( IMatRenderContext *pRenderContext )
 {
 	if ( g_PlayerPreviewEffect.GetEffect() == C_TFPlayerPreviewEffect::PREVIEW_EFFECT_UBER )
 	{
-		modelrender->ForcedMaterialOverride( NULL );
+		modelrender->ForcedMaterialOverride( nullptr );
 	}
 
 	m_bUpdateEyeGlow = false;
@@ -1317,7 +1317,7 @@ void CTFPlayerModelPanel::RenderingRootModel( IMatRenderContext *pRenderContext,
 CEconItemView *CTFPlayerModelPanel::GetLoadoutItemFromMDLHandle( loadout_positions_t iPosition, MDLHandle_t mdlHandle )
 {
 	// Check if we have a particle hat, if not ignore
-	CEconItemView *pEconItem = NULL;
+	CEconItemView *pEconItem = nullptr;
 
 	const char *pszModelName = vgui::MDLCache()->GetModelName( mdlHandle );
 
@@ -1369,7 +1369,7 @@ void CTFPlayerModelPanel::RenderingMergedModel( IMatRenderContext *pRenderContex
 
 	modelpanel_particle_system_t iSystem = SYSTEM_HEAD;
 	loadout_positions_t iPosition = LOADOUT_POSITION_INVALID;
-	CEconItemView *pEconItem = NULL;
+	CEconItemView *pEconItem = nullptr;
 	int count = ARRAYSIZE( s_mergeModelSlot );
 	for ( int i=0; i<count; ++i )
 	{
@@ -1423,7 +1423,7 @@ IMaterial* CTFPlayerModelPanel::GetOverrideMaterial( MDLHandle_t mdlHandle )
 			return pEconItem->GetMaterialOverride( m_iTeam );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 bool CTFPlayerModelPanel::RenderAttachedModels( CStudioHdr* pStudioHdr, matrix3x4_t* pWorldMatrix )
@@ -1461,7 +1461,7 @@ bool CTFPlayerModelPanel::UpdateCosmeticParticles(
 	if ( m_aParticleSystems[ iSystem ] && m_aParticleSystems[ iSystem ]->m_bIsUpdateToDate )
 		return false;
 
-	attachedparticlesystem_t *pParticleSystem = NULL;
+	attachedparticlesystem_t *pParticleSystem = nullptr;
 
 	static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
 	uint32 iValue = 0;
@@ -2094,7 +2094,7 @@ void CTFPlayerModelPanel::SetupFlexWeights( void )
 			char filename[MAX_PATH];
 			V_strcpy_safe( filename, m_pScene->GetFilename() );
 
-			SetSequenceLayers( NULL, 0 );
+			SetSequenceLayers( nullptr, 0 );
 			ClearScene();
 
 			if ( bLoopScene )
@@ -2103,7 +2103,7 @@ void CTFPlayerModelPanel::SetupFlexWeights( void )
 			}
 			else
 			{
-				m_pszVCD = NULL;
+				m_pszVCD = nullptr;
 			}
 		}
 	}
@@ -2135,7 +2135,7 @@ void CTFPlayerModelPanel::ProcessExpression( CChoreoScene *scene, CChoreoEvent *
 			float flIntensity = event->GetIntensity( scenetime );
 
 			int i;
-			const flexsetting_t *pSetting = NULL;
+			const flexsetting_t *pSetting = nullptr;
 
 			// Find the named setting in the base
 			for ( i = 0; i < pExpHdr->numflexsettings; i++ )
@@ -2151,7 +2151,7 @@ void CTFPlayerModelPanel::ProcessExpression( CChoreoScene *scene, CChoreoEvent *
 			if ( i>=pExpHdr->numflexsettings )
 				return;
 
-			flexweight_t *pWeights = NULL;
+			flexweight_t *pWeights = nullptr;
 			int truecount = pSetting->psetting( (byte *)pExpHdr, 0, &pWeights );
 			if ( !pWeights )
 				return;
@@ -2208,7 +2208,7 @@ void CTFPlayerModelPanel::ProcessFlexSettingSceneEvent( CChoreoScene *scene, CCh
 void CTFPlayerModelPanel::AddFlexSetting( const char *expr, float scale, const flexsettinghdr_t *pSettinghdr )
 {
 	int i;
-	const flexsetting_t *pSetting = NULL;
+	const flexsetting_t *pSetting = nullptr;
 
 	// Find the named setting in the base
 	for ( i = 0; i < pSettinghdr->numflexsettings; i++ )
@@ -2228,7 +2228,7 @@ void CTFPlayerModelPanel::AddFlexSetting( const char *expr, float scale, const f
 		return;
 	}
 
-	flexweight_t *pWeights = NULL;
+	flexweight_t *pWeights = nullptr;
 	int truecount = pSetting->psetting( (byte *)pSettinghdr, 0, &pWeights );
 	if ( !pWeights )
 		return;
@@ -2509,7 +2509,7 @@ void CTFPlayerModelPanel::AddViseme( Emphasized_Phoneme *classes, float emphasis
 			continue;
 		}
 
-		flexweight_t *pWeights = NULL;
+		flexweight_t *pWeights = nullptr;
 
 		int truecount = pSetting->psetting( (byte *)actual_flexsetting_header, 0, &pWeights );
 		if ( pWeights )
@@ -2557,7 +2557,7 @@ bool CTFPlayerModelPanel::SetupEmphasisBlend( Emphasized_Phoneme *classes, int p
 			info->basechecked = true;
 			info->base = (flexsettinghdr_t *)g_FlexSceneFileManager.FindSceneFile( this, info->classname, false );
 		}
-		info->exp = NULL;
+		info->exp = nullptr;
 		if ( info->base )
 		{
 			Assert( info->base->id == ('V' << 16) + ('F' << 8) + ('E') );

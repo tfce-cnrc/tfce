@@ -36,7 +36,7 @@ ActionResult< CTFBot >	CTFBotMeleeAttack::Update( CTFBot *me, float interval )
 	// bash the bad guys
 	const CKnownEntity *threat = me->GetVisionInterface()->GetPrimaryKnownThreat();
 
-	if ( threat == NULL )
+	if ( threat == nullptr )
 	{
 		return Done( "No threat" );
 	}

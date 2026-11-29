@@ -12,7 +12,7 @@ C_CurrencyPack::C_CurrencyPack()
 {
 	m_bDistributed = false;
 
-	m_pGlowEffect = NULL;
+	m_pGlowEffect = nullptr;
 	m_bShouldGlowForLocalPlayer = false;
 }
 
@@ -73,6 +73,6 @@ void C_CurrencyPack::DestroyGlowEffect( void )
 	if ( m_pGlowEffect )
 	{
 		delete m_pGlowEffect;
-		m_pGlowEffect = NULL;
+		m_pGlowEffect = nullptr;
 	}
 }

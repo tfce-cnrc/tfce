@@ -80,12 +80,12 @@ public:
 	// Creation/Init.
 	CFogSystem( char const *name ) : CAutoGameSystem( name ) 
 	{
-		m_pMasterController = NULL;
+		m_pMasterController = nullptr;
 	}
 
 	~CFogSystem()
 	{
-		m_pMasterController = NULL;
+		m_pMasterController = nullptr;
 	}
 
 	void LevelInitPreEntity() override;

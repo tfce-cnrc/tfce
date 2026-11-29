@@ -34,7 +34,7 @@ class PressFireButtonIfValidBuildPositionReply : public INextBotReply
 public:
 	PressFireButtonIfValidBuildPositionReply( void )
 	{
-		m_builder = NULL;
+		m_builder = nullptr;
 	}
 		
 	void SetBuilder( CTFWeaponBuilder *builder )
@@ -45,7 +45,7 @@ public:
 	// invoked when process completed successfully
 	void OnSuccess( INextBot *bot ) override
 	{
-		if ( m_builder != NULL && m_builder->IsValidPlacement() )
+		if ( m_builder != nullptr && m_builder->IsValidPlacement() )
 		{
 			INextBotPlayerInput *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
 			if ( playerInput )
@@ -158,7 +158,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildDispenser::Update( CTFBot *me, float i
 
 	// we're at our build spot behind our sentry now - build a Dispenser
 	CTFWeaponBuilder *builder = dynamic_cast< CTFWeaponBuilder * >( me->GetActiveTFWeapon() );
-	if ( !builder || builder->GetType() != OBJ_DISPENSER || builder->m_hObjectBeingBuilt == NULL )
+	if ( !builder || builder->GetType() != OBJ_DISPENSER || builder->m_hObjectBeingBuilt == nullptr )
 	{
 		// at home position, build the object
 		me->StartBuildingObjectOfType( OBJ_DISPENSER );

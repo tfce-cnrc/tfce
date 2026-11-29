@@ -22,7 +22,7 @@ public:
 
 	void	Spawn( void ) override;
 	void	UpdateOnRemove( void ) override;
-	bool			IsUsed( void ) { return (m_hMyEntity.Get() != NULL); }
+	bool			IsUsed( void ) { return (m_hMyEntity.Get() != nullptr); }
 	void			SetEntity( CBaseEntity* pEnt ) { m_hMyEntity = pEnt; }
 	void			RespawnNotifyThink( void );
 

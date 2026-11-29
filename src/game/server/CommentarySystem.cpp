@@ -78,7 +78,7 @@ public:
 	void UpdateViewThink( void );
 	void UpdateViewPostThink( void );
 	bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t& trace ) override;
-	bool HasViewTarget( void ) { return (m_hViewTarget != NULL || m_hViewPosition.Get() != NULL); }
+	bool HasViewTarget( void ) { return (m_hViewTarget != nullptr || m_hViewPosition.Get() != nullptr); }
 	bool PreventsMovement( void );
 	bool CannotBeStopped( void ) { return (m_bUnstoppable || m_bPreventChangesWhileMoving); }
 	int  UpdateTransmitState( void ) override;
@@ -258,7 +258,7 @@ public:
 
 	void LevelInitPreEntity() override
 	{
-		m_hCurrentNode = NULL;
+		m_hCurrentNode = nullptr;
 		m_bCommentaryConvarsChanging = false;
 		m_iClearPressedButtons = 0;
 
@@ -361,7 +361,7 @@ public:
 	{
 		CBasePlayer *pPlayer = GetCommentaryPlayer();
 		if ( !pPlayer )
-			return NULL;
+			return nullptr;
 
 		// See if the player's looking at a commentary node
 		trace_t tr;
@@ -373,7 +373,7 @@ public:
 		g_bTracingVsCommentaryNodes = false;
 
 		if ( !tr.m_pEnt )
-			return NULL;
+			return nullptr;
 
 		return dynamic_cast<CPointCommentaryNode*>(tr.m_pEnt);
 	}
@@ -585,11 +585,11 @@ public:
 
 		m_flNextTeleportTime = 0;
 		m_iTeleportStage = TELEPORT_NONE;
-		m_hLastCommentaryNode = NULL;
+		m_hLastCommentaryNode = nullptr;
 
 		// If we find the commentary semaphore, the commentary entities already exist.
 		// This occurs when you transition back to a map that has saved commentary nodes in it.
-		if ( gEntList.FindEntityByName( NULL, COMMENTARY_SPAWNED_SEMAPHORE ) )
+		if ( gEntList.FindEntityByName( nullptr, COMMENTARY_SPAWNED_SEMAPHORE ) )
 			return;
 
 		// Spawn the commentary semaphore entity
@@ -687,7 +687,7 @@ public:
 		m_iCommentaryNodeCount = 0;
 
 		// Remove the commentary semaphore
-		CBaseEntity *pSemaphore = gEntList.FindEntityByName( NULL, COMMENTARY_SPAWNED_SEMAPHORE );
+		CBaseEntity *pSemaphore = gEntList.FindEntityByName( nullptr, COMMENTARY_SPAWNED_SEMAPHORE );
 		if ( pSemaphore )
 		{
 			UTIL_Remove( pSemaphore );
@@ -707,9 +707,9 @@ public:
 		}
 		m_ModifiedConvars.Purge();
 
-		m_hCurrentNode = NULL;
-		m_hActiveCommentaryNode = NULL;
-		m_hLastCommentaryNode = NULL;
+		m_hCurrentNode = nullptr;
+		m_hActiveCommentaryNode = nullptr;
+		m_hLastCommentaryNode = nullptr;
 		m_flNextTeleportTime = 0;
 		m_iTeleportStage = TELEPORT_NONE;
 	}
@@ -866,11 +866,11 @@ void CC_CommentaryNotChanging( void )
 {
 	g_CommentarySystem.SetCommentaryConvarsChanging( false );
 }
-static ConCommand commentary_cvarsnotchanging("commentary_cvarsnotchanging", CC_CommentaryNotChanging, 0 );
+static ConCommand commentary_cvarsnotchanging("commentary_cvarsnotchanging", CC_CommentaryNotChanging, nullptr );
 
 bool IsListeningToCommentary( void )
 {
-	return ( g_CommentarySystem.GetActiveNode() != NULL );
+	return ( g_CommentarySystem.GetActiveNode() != nullptr );
 }
 
 //===========================================================================================================
@@ -917,7 +917,7 @@ void CPointCommentaryNode::Activate( void )
 
 	if ( m_iszViewTarget != NULL_STRING )
 	{
-		m_hViewTarget = gEntList.FindEntityByName( NULL, m_iszViewTarget );
+		m_hViewTarget = gEntList.FindEntityByName( nullptr, m_iszViewTarget );
 		if ( !m_hViewTarget )
 		{
 			Warning("%s: %s could not find viewtarget %s.\n", GetClassname(), GetDebugName(), STRING(m_iszViewTarget) );
@@ -926,7 +926,7 @@ void CPointCommentaryNode::Activate( void )
 
 	if ( m_iszViewPosition != NULL_STRING )
 	{
-		m_hViewPosition = gEntList.FindEntityByName( NULL, m_iszViewPosition );
+		m_hViewPosition = gEntList.FindEntityByName( nullptr, m_iszViewPosition );
 		if ( !m_hViewPosition.Get() )
 		{
 			Warning("%s: %s could not find viewposition %s.\n", GetClassname(), GetDebugName(), STRING(m_iszViewPosition) );
@@ -1090,7 +1090,7 @@ void CPointCommentaryNode::TeleportTo( CBasePlayer *pPlayer )
 	trace_t trace;
 	UTIL_TraceHull( vecTarget, vecTarget + Vector( 0, 0, -500 ), pPlayer->WorldAlignMins(), pPlayer->WorldAlignMaxs(), MASK_SOLID, pPlayer, COLLISION_GROUP_NONE, &trace );
 
-	pPlayer->Teleport( &trace.endpos, NULL, &vec3_origin );
+	pPlayer->Teleport( &trace.endpos, nullptr, &vec3_origin );
 
 	Vector vecToNode = GetAbsOrigin() - pPlayer->EyePosition();
 	VectorNormalize( vecToNode );
@@ -1152,7 +1152,7 @@ void CC_CommentaryFinishNode( void )
 		g_CommentarySystem.GetActiveNode()->StopPlaying();
 	}
 }
-static ConCommand commentary_finishnode("commentary_finishnode", CC_CommentaryFinishNode, 0 );
+static ConCommand commentary_finishnode("commentary_finishnode", CC_CommentaryFinishNode, nullptr );
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1363,13 +1363,13 @@ void CPointCommentaryNode::CleanupPostCommentary( void )
 
 	if ( m_hViewTargetAngles && pPlayer->GetViewEntity() == m_hViewTargetAngles )
 	{
-		pPlayer->SetViewEntity( NULL );
+		pPlayer->SetViewEntity( nullptr );
 	}
 	UTIL_Remove( m_hViewTargetAngles );
 
 	if ( m_hViewPositionMover && pPlayer->GetViewEntity() == m_hViewPositionMover )
 	{
-		pPlayer->SetViewEntity( NULL );
+		pPlayer->SetViewEntity( nullptr );
 	}
 	UTIL_Remove( m_hViewPositionMover );
 
@@ -1377,14 +1377,14 @@ void CPointCommentaryNode::CleanupPostCommentary( void )
 	m_flPlaybackRate = 1.0;
 	m_bUnstoppable = false;
 	m_flFinishedTime = 0;
-	SetContextThink( NULL, 0, s_pCommentaryUpdateViewThink );
+	SetContextThink( nullptr, 0, s_pCommentaryUpdateViewThink );
 
 	// Clear out any events waiting on our start commentary
 	g_EventQueue.CancelEvents( this );
 
 	m_pOnCommentaryStopped.FireOutput( this, this );
 
-	g_CommentarySystem.SetActiveNode( NULL );
+	g_CommentarySystem.SetActiveNode( nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -1627,11 +1627,11 @@ void CCommentaryAuto::Think(void)
 {
 	if ( g_CommentarySystem.CommentaryWasEnabledMidGame() )
 	{
-		m_OnCommentaryMidGame.FireOutput(NULL, this);
+		m_OnCommentaryMidGame.FireOutput(nullptr, this);
 	}
 	else
 	{
-		m_OnCommentaryNewGame.FireOutput(NULL, this);
+		m_OnCommentaryNewGame.FireOutput(nullptr, this);
 	}
 }
 
@@ -1640,5 +1640,5 @@ void CCommentaryAuto::Think(void)
 //-----------------------------------------------------------------------------
 void CCommentaryAuto::InputMultiplayerSpawned( inputdata_t &inputdata )
 {
-	m_OnCommentaryMultiplayerSpawn.FireOutput( NULL, this );
+	m_OnCommentaryMultiplayerSpawn.FireOutput( nullptr, this );
 }

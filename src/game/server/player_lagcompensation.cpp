@@ -338,7 +338,7 @@ void CLagCompensationManager::FrameUpdatePostEntityThink()
 	}
 
 	//Clear the current player.
-	m_pCurrentPlayer = NULL;
+	m_pCurrentPlayer = nullptr;
 }
 
 // Called during player movement to set up/restore after lag compensation
@@ -456,8 +456,8 @@ void CLagCompensationManager::BacktrackPlayer( CBasePlayer *pPlayer, float flTar
 
 	intp curr = track->Head();
 
-	LagRecord *prevRecord = NULL;
-	LagRecord *record = NULL;
+	LagRecord *prevRecord = nullptr;
+	LagRecord *record = nullptr;
 
 	Vector prevOrg = pPlayer->GetLocalOrigin();
 	
@@ -769,7 +769,7 @@ void CLagCompensationManager::FinishLagCompensation( CBasePlayer *player )
 {
 	VPROF_BUDGET_FLAGS( "FinishLagCompensation", VPROF_BUDGETGROUP_OTHER_NETWORKING, BUDGETFLAG_CLIENT|BUDGETFLAG_SERVER );
 
-	m_pCurrentPlayer = NULL;
+	m_pCurrentPlayer = nullptr;
 
 	if ( !m_bNeedToRestore )
 	{

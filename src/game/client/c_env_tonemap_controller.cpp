@@ -13,7 +13,7 @@ extern float g_flCustomAutoExposureMax;
 extern float g_flCustomBloomScale;
 extern float g_flCustomBloomScaleMinimum;
 
-EHANDLE g_hTonemapControllerInUse = NULL;
+EHANDLE g_hTonemapControllerInUse = nullptr;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

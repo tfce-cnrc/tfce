@@ -28,7 +28,7 @@ CMatchMakingDashboardSidePanel::CMatchMakingDashboardSidePanel( Panel *parent,
 	, m_strResFile( pszResFile )
 	, m_eSide( eSide )
 {
-	m_pReturnButton = new CExButton( this, "returnbutton", (const char*)NULL, this );
+	m_pReturnButton = new CExButton( this, "returnbutton", (const char*)nullptr, this );
 	m_pReturnButton->PassMouseTicksTo( this, true );
 	m_pShade = new Panel( this, "shade" );
 	m_pInnerGradient = new ImagePanel( this, "InnerGradient" );
@@ -48,7 +48,7 @@ void CMatchMakingDashboardSidePanel::ApplySchemeSettings( vgui::IScheme *pScheme
 		pConditions->AddSubKey( new KeyValues( "if_left" ) ) ;
 	}
 
-	LoadControlSettings( m_strResFile, NULL, NULL, pConditions );
+	LoadControlSettings( m_strResFile, nullptr, nullptr, pConditions );
 }
 
 void CMatchMakingDashboardSidePanel::OnCommand( const char *command )
@@ -89,7 +89,7 @@ void CMatchMakingDashboardSidePanel::SetupButtonAndTooltip( Button* pButton, Edi
 	bool bEnabled = !pwszTipText || pwszTipText[0] == 0;
 	pButton->SetEnabled( bEnabled );
 	pTooltipPanel->SetDialogVariable( "tiptext", pwszTipText ); // This is how we do wchar tooltips :/
-	pTooltipPanel->SetTooltip( !bEnabled ? GetDashboardTooltip( k_eMediumFont ) : NULL, NULL );
+	pTooltipPanel->SetTooltip( !bEnabled ? GetDashboardTooltip( k_eMediumFont ) : nullptr, nullptr );
 	pTooltipPanel->InstallMouseHandler( pButton, true, true ); // So the button appears to have focus
 	pTooltipPanel->SetVisible( !bEnabled );
 }

@@ -172,14 +172,14 @@ void CBaseGrenade::Explode( trace_t *pTrace, int bitsDamageType )
 	
 	CTakeDamageInfo info( this, m_hThrower, GetBlastForce(), GetAbsOrigin(), m_flDamage, bitsDamageType, 0, &vecReported );
 
-	RadiusDamage( info, GetAbsOrigin(), m_DmgRadius, CLASS_NONE, NULL );
+	RadiusDamage( info, GetAbsOrigin(), m_DmgRadius, CLASS_NONE, nullptr );
 
 	UTIL_DecalTrace( pTrace, "Scorch" );
 
 	EmitSound( "BaseGrenade.Explode" );
 
 	SetThink( &CBaseGrenade::SUB_Remove );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	SetSolid( SOLID_NONE );
 	
 	AddEffects( EF_NODRAW );
@@ -264,7 +264,7 @@ void CBaseGrenade::Detonate( void )
 	trace_t		tr;
 	Vector		vecSpot;// trace starts here!
 
-	SetThink( NULL );
+	SetThink( nullptr );
 
 	vecSpot = GetAbsOrigin() + Vector ( 0 , 0 , 8 );
 	UTIL_TraceLine ( vecSpot, vecSpot + Vector ( 0, 0, -32 ), MASK_SHOT_HULL, this, COLLISION_GROUP_NONE, & tr);
@@ -347,7 +347,7 @@ void CBaseGrenade::BounceTouch( CBaseEntity *pOther )
 			tr = CBaseEntity::GetTouchTrace( );
 			ClearMultiDamage( );
 			Vector forward;
-			AngleVectors( GetLocalAngles(), &forward, NULL, NULL );
+			AngleVectors( GetLocalAngles(), &forward, nullptr, nullptr );
 			CTakeDamageInfo info( this, m_hThrower, 1, DMG_CLUB );
 			CalculateMeleeDamageForce( &info, GetAbsVelocity(), GetAbsOrigin() );
 			pOther->DispatchTraceAttack( info, forward, &tr ); 
@@ -476,7 +476,7 @@ void CBaseGrenade::Precache( void )
 CBaseCombatCharacter *CBaseGrenade::GetThrower( void )
 {
 	CBaseCombatCharacter *pResult = ToBaseCombatCharacter( m_hThrower );
-	if ( !pResult && GetOwnerEntity() != NULL )
+	if ( !pResult && GetOwnerEntity() != nullptr )
 	{
 		pResult = ToBaseCombatCharacter( GetOwnerEntity() );
 	}
@@ -490,7 +490,7 @@ void CBaseGrenade::SetThrower( CBaseCombatCharacter *pThrower )
 	m_hThrower = pThrower;
 
 	// if this is the first thrower, set it as the original thrower
-	if ( NULL == m_hOriginalThrower )
+	if ( nullptr == m_hOriginalThrower )
 	{
 		m_hOriginalThrower = pThrower;
 	}
@@ -512,8 +512,8 @@ CBaseGrenade::~CBaseGrenade(void)
 //-----------------------------------------------------------------------------
 CBaseGrenade::CBaseGrenade(void)
 {
-	m_hThrower			= NULL;
-	m_hOriginalThrower	= NULL;
+	m_hThrower			= nullptr;
+	m_hOriginalThrower	= nullptr;
 	m_bIsLive			= false;
 	m_DmgRadius			= 100;
 	m_flDetonateTime	= 0;

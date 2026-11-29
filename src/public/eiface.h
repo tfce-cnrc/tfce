@@ -621,7 +621,7 @@ public:
 	};
 	virtual ePrepareLevelResourcesResult AsyncPrepareLevelResources( /* in/out */ char *pszMapName, size_t nMapNameSize,
 	                                                                 /* in/out */ char *pszMapFile, size_t nMapFileSize,
-	                                                                 float *flProgress = NULL ) = 0;
+	                                                                 float *flProgress = nullptr ) = 0;
 
 	// Ask the game DLL to evaluate what it would do with this map name were it passed to PrepareLevelResources.
 	// NOTE That this is this is syncronous and non-blocking, so it is possible that async PrepareLevelResources call

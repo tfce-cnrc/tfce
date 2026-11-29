@@ -50,7 +50,7 @@ CHalloweenSoulPack::CHalloweenSoulPack()
 	, m_nAmount( 1 )
 #endif
 {
-	m_hTarget = NULL;
+	m_hTarget = nullptr;
 	m_flDuration = 2.f;
 }
 
@@ -128,7 +128,7 @@ int CHalloweenSoulPack::UpdateTransmitState()
 void CHalloweenSoulPack::ItemTouch( CBaseEntity *pOther ) 
 {
 	// Only allow our target to pick us up, if we have one
-	if ( pOther != m_hTarget && m_hTarget != NULL )
+	if ( pOther != m_hTarget && m_hTarget != nullptr )
 		return;
 
 	// Only allow to be picked up when done travelling
@@ -184,9 +184,9 @@ void CHalloweenSoulPack::FlyTowardsTargetEntity( void )
 
 	// If flT > 2.f something has gone terribly wrong, just give up.
 	// Also give up if our entity is gone, dead or now a ghost
-	if( flT > 2.f || pEntity == NULL || !pEntity->IsAlive() || bIsAGhost )
+	if( flT > 2.f || pEntity == nullptr || !pEntity->IsAlive() || bIsAGhost )
 	{
-		m_hTarget = NULL;
+		m_hTarget = nullptr;
 		SetMoveType( MOVETYPE_FLYGRAVITY, MOVECOLLIDE_FLY_BOUNCE );
 		SetContextThink( &CBaseEntity::SUB_Remove, gpGlobals->curtime + TF_SOULS_TIMEOUT, "RemoveThink" );
 		return;

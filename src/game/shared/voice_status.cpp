@@ -48,7 +48,7 @@ ConVar voice_clientdebug( "voice_clientdebug", "0" );
 // ---------------------------------------------------------------------- //
 // The voice manager for the client.
 // ---------------------------------------------------------------------- //
-static CVoiceStatus *g_VoiceStatus = NULL;
+static CVoiceStatus *g_VoiceStatus = nullptr;
 
 CVoiceStatus* GetClientVoiceMgr()
 {
@@ -71,14 +71,14 @@ void ClientVoiceMgr_Init()
 void ClientVoiceMgr_Shutdown()
 {
 	delete g_VoiceStatus;
-	g_VoiceStatus = NULL;
+	g_VoiceStatus = nullptr;
 }
 
 // ---------------------------------------------------------------------- //
 // CVoiceStatus.
 // ---------------------------------------------------------------------- //
 
-static CVoiceStatus *g_pInternalVoiceStatus = NULL;
+static CVoiceStatus *g_pInternalVoiceStatus = nullptr;
 
 void __MsgFunc_VoiceMask(bf_read &msg)
 {
@@ -111,7 +111,7 @@ CVoiceStatus::CVoiceStatus()
 
 	m_bServerModEnable = -1;
 
-	m_pHeadLabelMaterial = NULL;
+	m_pHeadLabelMaterial = nullptr;
 
 	m_bHeadLabelsDisabled = false;
 }
@@ -124,7 +124,7 @@ CVoiceStatus::~CVoiceStatus()
 		m_pHeadLabelMaterial->DecrementReferenceCount();
 	}
 
-	g_pInternalVoiceStatus = NULL;			
+	g_pInternalVoiceStatus = nullptr;			
 
 	const char *pGameDir = engine->GetGameDirectory();
 	if( pGameDir )
@@ -582,7 +582,7 @@ void CVoiceStatus::SetHeadLabelMaterial( const char *pszMaterial )
 	if ( m_pHeadLabelMaterial )
 	{
 		m_pHeadLabelMaterial->DecrementReferenceCount();
-		m_pHeadLabelMaterial = NULL;
+		m_pHeadLabelMaterial = nullptr;
 	}
 
 	m_pHeadLabelMaterial = materials->FindMaterial( pszMaterial, TEXTURE_GROUP_VGUI );

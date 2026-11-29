@@ -21,7 +21,7 @@ CMerasmusThrowingGrenade::CMerasmusThrowingGrenade( CTFPlayer* pTarget )
 
 ActionResult< CMerasmus > CMerasmusThrowingGrenade::OnStart( CMerasmus *me, Action< CMerasmus > *priorAction )
 {
-	if ( m_hTarget == NULL )
+	if ( m_hTarget == nullptr )
 	{
 		return Done( "No Target" );
 	}
@@ -52,7 +52,7 @@ ActionResult< CMerasmus > CMerasmusThrowingGrenade::OnStart( CMerasmus *me, Acti
 
 		if ( newTargetVector.Count() == 0 )
 		{
-			m_hTarget = NULL;
+			m_hTarget = nullptr;
 		}
 		else
 		{
@@ -61,7 +61,7 @@ ActionResult< CMerasmus > CMerasmusThrowingGrenade::OnStart( CMerasmus *me, Acti
 		}
 	}
 
-	if ( m_hTarget == NULL )
+	if ( m_hTarget == nullptr )
 	{
 		return Done( "No Target" );
 	}

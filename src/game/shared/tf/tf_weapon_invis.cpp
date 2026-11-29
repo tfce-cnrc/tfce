@@ -121,7 +121,7 @@ const char *CTFWeaponInvis::GetViewModel( int viewmodelindex  ) const
 //-----------------------------------------------------------------------------
 void CTFWeaponInvis::SetWeaponVisible( bool visible )
 {
-	CBaseViewModel *vm = NULL;
+	CBaseViewModel *vm = nullptr;
 
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 	if ( pOwner )

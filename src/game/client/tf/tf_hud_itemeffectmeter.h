@@ -97,7 +97,7 @@ public:
 
 	virtual bool		IsKillstreakMeter( void ) { return false; }
 
-	virtual void		SetLabelText( const char *pszText = NULL );
+	virtual void		SetLabelText( const char *pszText = nullptr );
 
 	virtual bool		ShouldAutoAdjustPosition() const { return true; }
 
@@ -123,7 +123,7 @@ template <class T>
 class CHudItemEffectMeter_Weapon : public CHudItemEffectMeter
 {
 public:
-	CHudItemEffectMeter_Weapon( const char *pszElementName, C_TFPlayer *pPlayer, int iWeaponID, bool bBeeps=true, const char* pszResFile=NULL );
+	CHudItemEffectMeter_Weapon( const char *pszElementName, C_TFPlayer *pPlayer, int iWeaponID, bool bBeeps=true, const char* pszResFile=nullptr );
 
 	T*					GetWeapon( void );
 
@@ -181,7 +181,7 @@ public:
 class CHudItemEffectMeter_ItemAttribute : public CHudItemEffectMeter
 {
 public:
-	CHudItemEffectMeter_ItemAttribute( const char *pszElementName, C_TFPlayer *pPlayer, loadout_positions_t iLoadoutSlot, const char *pszLabelText = NULL, bool bBeeps = true );
+	CHudItemEffectMeter_ItemAttribute( const char *pszElementName, C_TFPlayer *pPlayer, loadout_positions_t iLoadoutSlot, const char *pszLabelText = nullptr, bool bBeeps = true );
 
 	const IHasGenericMeter	*GetItem();
 

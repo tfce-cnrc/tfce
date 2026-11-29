@@ -90,7 +90,7 @@ template< class CValueAllocator = CVariantDefaultAllocator >
 class CVariantBase
 {
 public:
-	CVariantBase() :					m_flags( 0 ), m_type( FIELD_VOID )		{ m_pVector = 0; }
+	CVariantBase() :					m_flags( 0 ), m_type( FIELD_VOID )		{ m_pVector = nullptr; }
 	CVariantBase( int val ) :			m_flags( 0 ), m_type( FIELD_INTEGER )	{ m_int = val; }
 	CVariantBase( uint32 val ) :		m_flags( 0 ), m_type( FIELD_UINT )		{ m_uint = val; }
 //	CVariantBase( int64 val ) :			m_flags( 0 ), m_type( FIELD_INTEGER64 )	{ m_int64 = val; }

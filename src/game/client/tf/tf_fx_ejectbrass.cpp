@@ -21,7 +21,7 @@ extern CTFWeaponInfo *GetTFWeaponInfo( int nDefID );
 //-----------------------------------------------------------------------------
 void TF_EjectBrassCallback( const CEffectData &data )
 {
-	const char *pszBrassModel = NULL;
+	const char *pszBrassModel = nullptr;
 
 	// If we got given a definition index, see if it has a brass model override
 	if ( data.m_nDamageType )
@@ -79,7 +79,7 @@ void TF_EjectBrassCallback( const CEffectData &data )
 	Assert( pModel );	
 
 	C_LocalTempEntity *pTemp = tempents->SpawnTempModel( pModel, data.m_vOrigin, vecShellAngles, vecVelocity, flLifeTime, FTENT_NEVERDIE );
-	if ( pTemp == NULL )
+	if ( pTemp == nullptr )
 		return;
 
 	pTemp->m_vecTempEntAngVelocity[0] = random->RandomFloat(-512,511);

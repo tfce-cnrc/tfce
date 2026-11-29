@@ -595,7 +595,7 @@ CGameMovement::CGameMovement( void )
 	m_flWaterEntryTime	= 0;
 	m_nOnLadder			= 0;
 
-	mv					= NULL;
+	mv					= nullptr;
 
 	memset( m_flStuckCheckTime, 0, sizeof(m_flStuckCheckTime) );
 }
@@ -882,7 +882,7 @@ void CGameMovement::CategorizeGroundSurface( trace_t &pm )
 {
 	player->m_surfaceProps = pm.surface.surfaceProps;
 	player->m_pSurfaceData = MoveHelper()->GetSurfaceProps()->GetSurfaceData( player->m_surfaceProps );
-	MoveHelper()->GetSurfaceProps()->GetPhysicsProperties( player->m_surfaceProps, NULL, NULL, &player->m_surfaceFriction, NULL );
+	MoveHelper()->GetSurfaceProps()->GetPhysicsProperties( player->m_surfaceProps, nullptr, nullptr, &player->m_surfaceFriction, nullptr );
 	
 	// HACKHACK: Scale this to fudge the relationship between vphysics friction values and player friction values.
 	// A value of 0.8f feels pretty normal for vphysics, whereas 1.0f is normal for players.
@@ -1591,7 +1591,7 @@ void CGameMovement::Friction( void )
 	drop = 0;
 
 	// apply ground friction
-	if (player->GetGroundEntity() != NULL)  // On an entity that is the ground
+	if (player->GetGroundEntity() != nullptr)  // On an entity that is the ground
 	{
 		friction = sv_friction.GetFloat() * player->m_surfaceFriction;
 
@@ -1938,7 +1938,7 @@ void CGameMovement::WalkMove( void )
 	}
 
 	// Don't walk up stairs if not on ground.
-	if ( oldground == NULL && player->GetWaterLevel()  == 0 )
+	if ( oldground == nullptr && player->GetWaterLevel()  == 0 )
 	{
 		// Now pull the base velocity back out.   Base velocity is set if you are on a moving object, like a conveyor (or maybe another monster?)
 		VectorSubtract( mv->m_vecVelocity, player->GetBaseVelocity(), mv->m_vecVelocity );
@@ -2014,7 +2014,7 @@ void CGameMovement::FullWalkMove( )
 		CategorizePosition();
 
 		// If we are on ground, no downward velocity.
-		if ( player->GetGroundEntity() != NULL )
+		if ( player->GetGroundEntity() != nullptr )
 		{
 			mv->m_vecVelocity[2] = 0;			
 		}
@@ -2034,7 +2034,7 @@ void CGameMovement::FullWalkMove( )
 
 		// Fricion is handled before we add in any base velocity. That way, if we are on a conveyor, 
 		//  we don't slow when standing still, relative to the conveyor.
-		if (player->GetGroundEntity() != NULL)
+		if (player->GetGroundEntity() != nullptr)
 		{
 			mv->m_vecVelocity[2] = 0.0;
 			Friction();
@@ -2043,7 +2043,7 @@ void CGameMovement::FullWalkMove( )
 		// Make sure velocity is valid.
 		CheckVelocity();
 
-		if (player->GetGroundEntity() != NULL)
+		if (player->GetGroundEntity() != nullptr)
 		{
 			WalkMove();
 		}
@@ -2065,7 +2065,7 @@ void CGameMovement::FullWalkMove( )
 		}
 
 		// If we are on ground, no downward velocity.
-		if ( player->GetGroundEntity() != NULL )
+		if ( player->GetGroundEntity() != nullptr )
 		{
 			mv->m_vecVelocity[2] = 0;
 		}
@@ -2093,7 +2093,7 @@ void CGameMovement::FullObserverMove( void )
 	{
 		CBaseEntity * target = player->GetObserverTarget();
 
-		if ( target != NULL )
+		if ( target != nullptr )
 		{
 			mv->SetAbsOrigin( target->GetAbsOrigin() );
 			mv->m_vecViewAngles = target->GetAbsAngles();
@@ -2315,7 +2315,7 @@ bool CGameMovement::CheckJumpButton( void )
 	if ( player->GetWaterLevel() >= 2 )
 	{	
 		// swimming, not jumping
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 
 		if(player->GetWaterType() == CONTENTS_WATER)    // We move up a certain amount
 			mv->m_vecVelocity[2] = 100;
@@ -2334,7 +2334,7 @@ bool CGameMovement::CheckJumpButton( void )
 	}
 
 	// No more effect
- 	if (player->GetGroundEntity() == NULL)
+ 	if (player->GetGroundEntity() == nullptr)
 	{
 		mv->m_nOldButtons |= IN_JUMP;
 		return false;		// in air, so no effect
@@ -2357,7 +2357,7 @@ bool CGameMovement::CheckJumpButton( void )
 
 
 	// In the air now.
-    SetGroundEntity( NULL );
+    SetGroundEntity( nullptr );
 	
 	player->PlayStepSound( (Vector &)mv->GetAbsOrigin(), player->m_pSurfaceData, 1.0, true );
 	
@@ -2607,7 +2607,7 @@ int CGameMovement::TryPlayerMove( Vector *pFirstDest, trace_t *pFirstTrace, floa
 		//  and pressing forward and nobody was really using this bounce/reflection feature anyway...
 		if ( numplanes == 1 &&
 			player->GetMoveType() == MOVETYPE_WALK &&
-			player->GetGroundEntity() == NULL )	
+			player->GetGroundEntity() == nullptr )	
 		{
 			for ( i = 0; i < numplanes; i++ )
 			{
@@ -2784,7 +2784,7 @@ bool CGameMovement::LadderMove( void )
 	VectorCopy( mv->GetAbsOrigin(), floor );
 	floor[2] += GetPlayerMins()[2] - 1;
 
-	if( enginetrace->GetPointContents( floor ) == CONTENTS_SOLID || player->GetGroundEntity() != NULL )
+	if( enginetrace->GetPointContents( floor ) == CONTENTS_SOLID || player->GetGroundEntity() != nullptr )
 	{
 		onFloor = true;
 	}
@@ -3467,7 +3467,7 @@ bool CGameMovement::CheckWater( void )
 
 void CGameMovement::SetGroundEntity( trace_t *pm )
 {
-	CBaseEntity *newGround = pm ? pm->m_pEnt : NULL;
+	CBaseEntity *newGround = pm ? pm->m_pEnt : nullptr;
 
 	CBaseEntity *oldGround = player->GetGroundEntity();
 	Vector vecBaseVelocity = player->GetBaseVelocity();
@@ -3710,7 +3710,7 @@ void CGameMovement::CategorizePosition( void )
 	if ( bMovingUpRapidly || 
 		( bMovingUp && player->GetMoveType() == MOVETYPE_LADDER ) )   
 	{
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 	}
 	else
 	{
@@ -3725,7 +3725,7 @@ void CGameMovement::CategorizePosition( void )
 
 			if ( !pm.m_pEnt || pm.plane.normal[2] < 0.7 )
 			{
-				SetGroundEntity( NULL );
+				SetGroundEntity( nullptr );
 				// probably want to add a check for a +z velocity too!
 				if ( ( mv->m_vecVelocity.z > 0.0f ) && 
 					( player->GetMoveType() != MOVETYPE_NOCLIP ) )
@@ -3776,7 +3776,7 @@ void CGameMovement::CategorizePosition( void )
 void CGameMovement::CheckFalling( void )
 {
 	// this function really deals with landing, not falling, so early out otherwise
-	if ( player->GetGroundEntity() == NULL || player->m_Local.m_flFallVelocity <= 0 )
+	if ( player->GetGroundEntity() == nullptr || player->m_Local.m_flFallVelocity <= 0 )
 		return;
 
 	if ( !IsDead() && player->m_Local.m_flFallVelocity >= PLAYER_FALL_PUNCH_THRESHOLD )
@@ -3936,7 +3936,7 @@ bool CGameMovement::CanUnduck()
 
 	VectorCopy( mv->GetAbsOrigin(), newOrigin );
 
-	if ( player->GetGroundEntity() != NULL )
+	if ( player->GetGroundEntity() != nullptr )
 	{
 		for ( i = 0; i < 3; i++ )
 		{
@@ -3975,7 +3975,7 @@ void CGameMovement::FinishUnDuck( void )
 
 	VectorCopy( mv->GetAbsOrigin(), newOrigin );
 
-	if ( player->GetGroundEntity() != NULL )
+	if ( player->GetGroundEntity() != nullptr )
 	{
 		for ( i = 0; i < 3; i++ )
 		{
@@ -4081,7 +4081,7 @@ void CGameMovement::FinishDuck( void )
 	player->SetViewOffset( GetPlayerViewOffset( true ) );
 
 	// HACKHACK - Fudge for collision bug - no time to fix this properly
-	if ( player->GetGroundEntity() != NULL )
+	if ( player->GetGroundEntity() != nullptr )
 	{
 		for ( int i = 0; i < 3; i++ )
 		{
@@ -4162,7 +4162,7 @@ void CGameMovement::SetDuckedEyeOffset( float duckFraction )
 //-----------------------------------------------------------------------------
 void CGameMovement::HandleDuckingSpeedCrop( void )
 {
-	if ( !( m_iSpeedCropped & SPEED_CROPPED_DUCK ) && ( player->GetFlags() & FL_DUCKING ) && ( player->GetGroundEntity() != NULL ) )
+	if ( !( m_iSpeedCropped & SPEED_CROPPED_DUCK ) && ( player->GetFlags() & FL_DUCKING ) && ( player->GetGroundEntity() != nullptr ) )
 	{
 		float frac = 0.33333333f;
 		mv->m_flForwardMove	*= frac;
@@ -4209,7 +4209,7 @@ void CGameMovement::Duck( void )
 	int buttonsReleased	=  buttonsChanged & mv->m_nOldButtons;		// The changed ones which were previously down are "released"
 
 	// Check to see if we are in the air.
-	bool bInAir = ( player->GetGroundEntity() == NULL );
+	bool bInAir = ( player->GetGroundEntity() == nullptr );
 	bool bInDuck = ( player->GetFlags() & FL_DUCKING ) ? true : false;
 	bool bDuckJump = ( player->m_Local.m_flJumpTime > 0.0f );
 	bool bDuckJumpTime = ( player->m_Local.m_flDuckJumpTime > 0.0f );
@@ -4459,7 +4459,7 @@ void CGameMovement::PlayerMove( void )
 	{
 		if ( mv->m_vecVelocity.z > 250.0f )
 		{
-			SetGroundEntity( NULL );
+			SetGroundEntity( nullptr );
 		}
 	}
 
@@ -4467,7 +4467,7 @@ void CGameMovement::PlayerMove( void )
 	m_nOldWaterLevel = player->GetWaterLevel();
 
 	// If we are not on ground, store off how fast we are moving down
-	if ( player->GetGroundEntity() == NULL )
+	if ( player->GetGroundEntity() == nullptr )
 	{
 		player->m_Local.m_flFallVelocity = -mv->m_vecVelocity[ 2 ];
 	}
@@ -4662,11 +4662,11 @@ void CGameMovement::FullTossMove( void )
 
 	if ( mv->m_vecVelocity[2] > 0 )
 	{
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 	}
 
 	// If on ground and not moving, return.
-	if ( player->GetGroundEntity() != NULL )
+	if ( player->GetGroundEntity() != nullptr )
 	{
 		if (VectorCompare(player->GetBaseVelocity(), vec3_origin) &&
 		    VectorCompare(mv->m_vecVelocity, vec3_origin))

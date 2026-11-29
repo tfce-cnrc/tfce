@@ -104,7 +104,7 @@ C_FireSmoke::~C_FireSmoke()
 	if ( m_hEffect )
 	{
 		m_hEffect->StopEmission(false, false , true);
-		m_hEffect = NULL;
+		m_hEffect = nullptr;
 	}
 
 }
@@ -275,9 +275,9 @@ END_RECV_TABLE()
 // Purpose: 
 //-----------------------------------------------------------------------------
 C_EntityFlame::C_EntityFlame( void ) :
-m_hEffect( NULL )
+m_hEffect( nullptr )
 {
-	m_hOldAttached = NULL;
+	m_hOldAttached = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -296,20 +296,20 @@ void C_EntityFlame::StopEffect( void )
 	if ( m_hEffect )
 	{
 		ParticleProp()->StopEmission( m_hEffect, true );
-		m_hEffect->SetControlPointEntity( 0, NULL );
-		m_hEffect->SetControlPointEntity( 1, NULL );
-		m_hEffect = NULL;
+		m_hEffect->SetControlPointEntity( 0, nullptr );
+		m_hEffect->SetControlPointEntity( 1, nullptr );
+		m_hEffect = nullptr;
 	}
 
 	if ( m_hEntAttached )
 	{
 		m_hEntAttached->RemoveFlag( FL_ONFIRE );
-		m_hEntAttached->SetEffectEntity( NULL );
+		m_hEntAttached->SetEffectEntity( nullptr );
 		m_hEntAttached->StopSound( "General.BurningFlesh" );
 		m_hEntAttached->StopSound( "General.BurningObject" );
 		
 		
-		m_hEntAttached = NULL;
+		m_hEntAttached = nullptr;
 	}
 }
 
@@ -327,9 +327,9 @@ void C_EntityFlame::CreateEffect( void )
 	if ( m_hEffect )
 	{
 		ParticleProp()->StopEmission( m_hEffect, true );
-		m_hEffect->SetControlPointEntity( 0, NULL );
-		m_hEffect->SetControlPointEntity( 1, NULL );
-		m_hEffect = NULL;
+		m_hEffect->SetControlPointEntity( 0, nullptr );
+		m_hEffect->SetControlPointEntity( 1, nullptr );
+		m_hEffect = nullptr;
 	}
 
 #ifdef TF_CLIENT_DLL

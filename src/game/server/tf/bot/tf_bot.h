@@ -405,7 +405,7 @@ public:
 
 	void SetFlagTarget( CCaptureFlag* pFlag );
 	CCaptureFlag* GetFlagTarget() const { return m_hFollowingFlagTarget; }
-	bool HasFlagTaget() const { return m_hFollowingFlagTarget != NULL; }
+	bool HasFlagTaget() const { return m_hFollowingFlagTarget != nullptr; }
 
 	struct EventChangeAttributes_t
 	{
@@ -719,7 +719,7 @@ inline bool CTFBot::IsDifficulty( DifficultyType skill ) const
 
 inline bool CTFBot::HasProxy( void ) const
 {
-	return m_proxy == NULL ? false : true;
+	return m_proxy == nullptr ? false : true;
 }
 
 inline void CTFBot::SetProxy( CTFBotProxy *proxy )
@@ -734,7 +734,7 @@ inline CTFBotProxy *CTFBot::GetProxy( void ) const
 
 inline bool CTFBot::HasSpawner( void ) const
 {
-	return m_spawner == NULL ? false : true;
+	return m_spawner == nullptr ? false : true;
 }
 
 inline void CTFBot::SetSpawner( CTFBotGenerator *spawner )
@@ -759,7 +759,7 @@ inline CTFBotActionPoint *CTFBot::GetActionPoint( void ) const
 
 inline bool CTFBot::IsInASquad( void ) const
 {
-	return m_squad == NULL ? false : true;
+	return m_squad == nullptr ? false : true;
 }
 
 inline CTFBotSquad *CTFBot::GetSquad( void ) const
@@ -878,7 +878,7 @@ inline bool CTFBot::IsEnvironmentNoisy( void ) const
 inline CTFBot *ToTFBot( CBaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsPlayer() || !ToTFPlayer( pEntity )->IsBotOfType( TF_BOT_TYPE ) )
-		return NULL;
+		return nullptr;
 
 	Assert( "***IMPORTANT!!! DONT IGNORE ME!!!***" && dynamic_cast< CTFBot * >( pEntity ) != 0 );
 
@@ -890,7 +890,7 @@ inline CTFBot *ToTFBot( CBaseEntity *pEntity )
 inline const CTFBot *ToTFBot( const CBaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsPlayer() || !ToTFPlayer( const_cast< CBaseEntity * >( pEntity ) )->IsBotOfType( TF_BOT_TYPE ) )
-		return NULL;
+		return nullptr;
 
 	Assert( "***IMPORTANT!!! DONT IGNORE ME!!!***" && dynamic_cast< const CTFBot * >( pEntity ) != 0 );
 
@@ -920,7 +920,7 @@ public:
 
 		CTFNavArea *area = (CTFNavArea *)baseArea;
 
-		if ( fromArea == NULL )
+		if ( fromArea == nullptr )
 		{
 			// first area in path, no cost
 			return 0.0f;
@@ -1078,7 +1078,7 @@ public:
 	{
 		m_where = where;
 		m_closeRangeSq = FLT_MAX;
-		m_closePlayer = NULL;
+		m_closePlayer = nullptr;
 		m_team = team;
 	}
 
@@ -1086,7 +1086,7 @@ public:
 	{
 		m_where = entity->WorldSpaceCenter();
 		m_closeRangeSq = FLT_MAX;
-		m_closePlayer = NULL;
+		m_closePlayer = nullptr;
 		m_team = team;
 	}
 

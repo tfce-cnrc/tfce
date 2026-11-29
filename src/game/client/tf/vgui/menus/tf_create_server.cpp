@@ -67,7 +67,7 @@ CTFServerDescription::CTFServerDescription()
 
 void CTFServerDescription::WriteScriptHeader( FileHandle_t fp )
 {
-	time_t now = time( NULL );
+	time_t now = time( nullptr );
 	char szDate[64];
 	strftime( szDate, sizeof( szDate ), "%Y-%m-%d %H:%M:%S", localtime( &now ) );
 
@@ -392,10 +392,10 @@ void CTFCreateServerMapTab::SelectMap( const char *pszMap )
 const char *CTFCreateServerMapTab::GetSelectedMap() const
 {
 	if ( m_pMapList->GetSelectedItemsCount() <= 0 )
-		return NULL;
+		return nullptr;
 
 	KeyValues *pKV = m_pMapList->GetItem( m_pMapList->GetSelectedItem( 0 ) );
-	return pKV ? pKV->GetString( "file" ) : NULL;
+	return pKV ? pKV->GetString( "file" ) : nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -403,7 +403,7 @@ const char *CTFCreateServerMapTab::GetSelectedMap() const
 //-----------------------------------------------------------------------------
 void CTFCreateServerMapTab::UpdateMapDetails()
 {
-	KeyValues *pKV = NULL;
+	KeyValues *pKV = nullptr;
 	if ( m_pMapList->GetSelectedItemsCount() > 0 )
 	{
 		pKV = m_pMapList->GetItem( m_pMapList->GetSelectedItem( 0 ) );
@@ -510,7 +510,7 @@ const char *CTFCreateServerMapTab::ChooseMap() const
 {
 	int nCount = m_pMapList->GetItemCount();
 	if ( nCount <= 0 )
-		return NULL;
+		return nullptr;
 
 	if ( m_pRandomMap->IsSelected() )
 	{
@@ -608,7 +608,7 @@ CTFCreateServerPage::~CTFCreateServerPage()
 
 void CTFCreateServerPage::Open( const char *pszTab )
 {
-	Panel *pTab = NULL;
+	Panel *pTab = nullptr;
 	if ( pszTab && !V_stricmp( pszTab, "server" ) )
 	{
 		pTab = m_pMapTab;
@@ -697,5 +697,5 @@ void TFCreateServer_Open( const char *pszTab )
 
 CON_COMMAND( tf_createserver, "Opens the Host Game page. Optionally names a tab: server, game" )
 {
-	TFCreateServer_Open( args.ArgC() > 1 ? args[1] : NULL );
+	TFCreateServer_Open( args.ArgC() > 1 ? args[1] : nullptr );
 }

@@ -25,8 +25,8 @@ public:
 	~CTFProjectile_Arrow();
 
 	// Creation.
-	static CTFProjectile_Arrow *Create( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
-	virtual void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
+	static CTFProjectile_Arrow *Create( const Vector &vecOrigin, const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr );	
+	virtual void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr );	
 	void	Spawn() override;
 	void	Precache() override;
 	int		GetWeaponID( void ) const override			{ return m_iWeaponId; }
@@ -45,7 +45,7 @@ public:
 
 	// IScorer interface
 	CBasePlayer *GetScorer( void ) override;
-	CBasePlayer *GetAssistant( void ) override { return NULL; }
+	CBasePlayer *GetAssistant( void ) override { return nullptr; }
 
 	void			SetScorer( CBaseEntity *pScorer );
 	void			SetCritical( bool bCritical ) { m_bCritical = bCritical; }
@@ -120,7 +120,7 @@ public:
 	DECLARE_NETWORKCLASS();
 	DECLARE_DATADESC();
 
-	void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL ) OVERRIDE;
+	void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr ) OVERRIDE;
 
 	bool CanHeadshot() override { return false; }
 	void ImpactTeamPlayer( CTFPlayer *pOther ) override;
@@ -141,7 +141,7 @@ public:
 	void	Spawn() OVERRIDE;
 	void	Precache() OVERRIDE;
 	void	UpdateOnRemove() OVERRIDE;
-	void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL ) OVERRIDE;
+	void	InitArrow( const QAngle &vecAngles, const float fSpeed, const float fGravity, ProjectileType_t projectileType, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr ) OVERRIDE;
 	void	OnArrowImpact( mstudiobbox_t *pBox, CBaseEntity *pOther, CBaseEntity *pAttacker ) OVERRIDE;
 	bool	OnArrowImpactObject( CBaseEntity *pOther ) OVERRIDE;
 	void	CheckSkyboxImpact( CBaseEntity *pOther ) OVERRIDE;

@@ -246,7 +246,7 @@ static char *GetBaseDir( const char *pszBuffer )
 	static char	basedir[ MAX_PATH ];
 	char szBuffer[ MAX_PATH ];
 	size_t j;
-	char *pBuffer = NULL;
+	char *pBuffer = nullptr;
 
 	strcpy( szBuffer, pszBuffer );
 
@@ -585,8 +585,8 @@ static const char *GetExecutableModName( char *pszExePath )
 
 	strncpy( s_szFinalFilename, pszLastSeparator + 1, sizeof( s_szFinalFilename ) );
 	s_szFinalFilename[ MAX_PATH ] = 0;
-	char *pszLastUnderscore = NULL;
-	char* pszLastDot = NULL;
+	char *pszLastUnderscore = nullptr;
+	char* pszLastDot = nullptr;
 	for ( char *ch = s_szFinalFilename; *ch != 0; ch++ )
 	{
 		if ( *ch == '_' )
@@ -658,7 +658,7 @@ int main( int argc, char *argv[] )
 		new_argv.push_back(szGamePath);
 	}
 
-	new_argv.push_back(NULL);
+	new_argv.push_back(nullptr);
 
 	execvp( szExecutable, new_argv.data() );
 

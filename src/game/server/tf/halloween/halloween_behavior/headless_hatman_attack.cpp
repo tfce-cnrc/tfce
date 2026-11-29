@@ -31,12 +31,12 @@ ActionResult< CHeadlessHatman >	CHeadlessHatmanAttack::OnStart( CHeadlessHatman 
 	m_axeSwingTimer.Invalidate();
 	m_attackTimer.Invalidate();
 
-	m_closestVisible = NULL;
-	TFGameRules()->SetIT( NULL );
-	m_lastIT = NULL;
+	m_closestVisible = nullptr;
+	TFGameRules()->SetIT( nullptr );
+	m_lastIT = nullptr;
 	m_chaseVictimTimer.Invalidate();
 
-	m_attackTarget = NULL;
+	m_attackTarget = nullptr;
 	m_attackTargetFocusTimer.Invalidate();
 
 	m_scareTimer.Start( 20.0f );
@@ -82,7 +82,7 @@ bool CHeadlessHatmanAttack::IsPotentiallyChaseable( CHeadlessHatman *me, CTFPlay
 		return false;
 	}
 
-	if ( victim->GetGroundEntity() != NULL )
+	if ( victim->GetGroundEntity() != nullptr )
 	{
 		Vector victimAreaPos;
 		victimArea->GetClosestPointOnArea( victim->GetAbsOrigin(), &victimAreaPos );
@@ -128,7 +128,7 @@ void CHeadlessHatmanAttack::ValidateChaseVictim( CHeadlessHatman *me )
 	if ( !IsPotentiallyChaseable( me, victim ) )
 	{
 		// we can no longer reach this victim
-		TFGameRules()->SetIT( NULL );
+		TFGameRules()->SetIT( nullptr );
 	}
 }
 
@@ -140,10 +140,10 @@ void CHeadlessHatmanAttack::SelectVictim( CHeadlessHatman *me )
 
 	m_closestVisible = ToTFPlayer( TFGameRules()->GetIT() );
 
-	if ( TFGameRules()->GetIT() == NULL )
+	if ( TFGameRules()->GetIT() == nullptr )
 	{
 		// pick a new victim to chase
-		CTFPlayer *newVictim = NULL;
+		CTFPlayer *newVictim = nullptr;
 		CUtlVector< CTFPlayer * > playerVector;
 
 		// collect everyone
@@ -198,7 +198,7 @@ void CHeadlessHatmanAttack::SelectVictim( CHeadlessHatman *me )
 	}
 
 	// attack the "IT" player unless we're focusing on something else
-	if ( m_attackTarget == NULL || m_attackTargetFocusTimer.IsElapsed() || !m_attackTarget->IsAlive() )
+	if ( m_attackTarget == nullptr || m_attackTargetFocusTimer.IsElapsed() || !m_attackTarget->IsAlive() )
 	{
 		m_attackTarget = ToTFPlayer( TFGameRules()->GetIT() );
 	}
@@ -212,12 +212,12 @@ void CHeadlessHatmanAttack::AttackTarget( CHeadlessHatman *me, CBaseCombatCharac
 		return;
 
 	Vector forward;
-	me->GetVectors( &forward, NULL, NULL );
+	me->GetVectors( &forward, nullptr, nullptr );
 
 	Vector toVictim = pTarget->WorldSpaceCenter() - me->WorldSpaceCenter();
 	toVictim.NormalizeInPlace();
 
-	CTFPlayer *pPlayer = pTarget->IsPlayer() ? ToTFPlayer( pTarget ) : NULL;
+	CTFPlayer *pPlayer = pTarget->IsPlayer() ? ToTFPlayer( pTarget ) : nullptr;
 	// push kart player or ghost
 	if ( pPlayer && ( pPlayer->m_Shared.InCond( TF_COND_HALLOWEEN_KART ) || pPlayer->m_Shared.InCond( TF_COND_HALLOWEEN_GHOST_MODE ) ) )
 	{
@@ -230,7 +230,7 @@ void CHeadlessHatmanAttack::AttackTarget( CHeadlessHatman *me, CBaseCombatCharac
 
 		if ( pPlayer->m_Shared.InCond( TF_COND_HALLOWEEN_KART ) )
 		{
-			pPlayer->AddHalloweenKartPushEvent( NULL, NULL, NULL, vecDir, 100.0f, TF_DMG_CUSTOM_DECAPITATION_BOSS );
+			pPlayer->AddHalloweenKartPushEvent( nullptr, nullptr, nullptr, vecDir, 100.0f, TF_DMG_CUSTOM_DECAPITATION_BOSS );
 		}
 		else
 		{
@@ -286,9 +286,9 @@ void CHeadlessHatmanAttack::UpdateAxeSwing( CHeadlessHatman *me )
 				me->EmitSound( "Halloween.HammerImpact" );
 				
 				// after HHH punt off a kart target, pick a new target right away
-				TFGameRules()->SetIT( NULL );
+				TFGameRules()->SetIT( nullptr );
 			}
-			else if ( m_attackTarget != NULL )
+			else if ( m_attackTarget != nullptr )
 			{
 				AttackTarget( me, m_attackTarget, tf_halloween_bot_attack_range.GetFloat() );
 			}
@@ -327,7 +327,7 @@ ActionResult< CHeadlessHatman >	CHeadlessHatmanAttack::Update( CHeadlessHatman *
 		me->EmitSound( "Halloween.HeadlessBossLaugh" );
 		m_laughTimer.Start( RandomFloat( 3.0f, 5.0f ) );
 
-		if ( TFGameRules()->GetIT() == NULL )
+		if ( TFGameRules()->GetIT() == nullptr )
 		{
 			// if we have no victim, show our frustration
 			int r = RandomInt( 0, 100 );
@@ -342,7 +342,7 @@ ActionResult< CHeadlessHatman >	CHeadlessHatmanAttack::Update( CHeadlessHatman *
 		}
 	}
 
-	if ( TFGameRules()->GetIT() == NULL )
+	if ( TFGameRules()->GetIT() == nullptr )
 	{
 		// go home
 		const float atHomeRange = 50.0f;
@@ -358,7 +358,7 @@ ActionResult< CHeadlessHatman >	CHeadlessHatmanAttack::Update( CHeadlessHatman *
 		}
 		else // at home
 		{
-			if ( m_closestVisible != NULL )
+			if ( m_closestVisible != nullptr )
 			{
 				// look at visible victim out of range
 				me->GetLocomotionInterface()->FaceTowards( m_closestVisible->WorldSpaceCenter() );
@@ -390,7 +390,7 @@ ActionResult< CHeadlessHatman >	CHeadlessHatmanAttack::Update( CHeadlessHatman *
 	}
 
 	// swing our axe at our attack target if they are in range
-	if ( m_attackTarget != NULL && m_attackTarget->IsAlive() )
+	if ( m_attackTarget != nullptr && m_attackTarget->IsAlive() )
 	{
 		if ( me->IsRangeLessThan( m_attackTarget, tf_halloween_bot_attack_range.GetFloat() ) )
 		{
@@ -513,8 +513,8 @@ void CHeadlessHatmanAttack::RecomputeHomePosition( void )
 
 	m_homePosRecalcTimer.Reset();
 
-	CTeamControlPoint *contestedPoint = NULL;
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPoint *contestedPoint = nullptr;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster )
 	{
 		for( int i=0; i<pMaster->GetNumPoints(); ++i )

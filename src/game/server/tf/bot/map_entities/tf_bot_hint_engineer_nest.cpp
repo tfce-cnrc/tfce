@@ -132,7 +132,7 @@ CBaseTFBotHintEntity* CTFBotHintEngineerNest::GetHint( const HintVector_t& hints
 {
 	if ( hints.Count() == 0 )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	for ( int i=0; i<hints.Count(); ++i )

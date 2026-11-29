@@ -159,7 +159,7 @@ void CTFWrench::Smack( void )
 	// See if we hit anything.
 	trace_t trace;	
 
-	CTraceFilterIgnorePlayers traceFilter( NULL, COLLISION_GROUP_NONE );
+	CTraceFilterIgnorePlayers traceFilter( nullptr, COLLISION_GROUP_NONE );
 	UTIL_TraceLine( vecSwingStart, vecSwingEnd, MASK_SOLID, &traceFilter, &trace );
 	if ( trace.fraction >= 1.0 )
 	{
@@ -472,7 +472,7 @@ void CTFRobotArm::RemoveRobotArm( void )
 	if ( m_hRobotArm )
 	{
 		m_hRobotArm->RemoveFrom( GetOwnerEntity() );
-		m_hRobotArm = NULL;
+		m_hRobotArm = nullptr;
 	}
 }
 

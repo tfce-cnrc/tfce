@@ -178,7 +178,7 @@ void C_ReplayCamera::CalcChaseCamView( Vector& eyeOrigin, QAngle& eyeAngles, flo
 	}
 
 	// get secondary target if set
-	C_BaseEntity *target2 = NULL;
+	C_BaseEntity *target2 = nullptr;
 
 	if ( m_iTarget2 > 0 && (m_iTarget2 != m_iTarget1) && !bManual )
 	{
@@ -186,7 +186,7 @@ void C_ReplayCamera::CalcChaseCamView( Vector& eyeOrigin, QAngle& eyeAngles, flo
 
 		// if target is out PVS and not dead, it's not valid
 		if ( target2 && target2->IsDormant() && target2->IsAlive() )
-			target2 = NULL;
+			target2 = nullptr;
 
 		if ( target2 )
 		{
@@ -309,7 +309,7 @@ int C_ReplayCamera::GetMode()
 C_BaseEntity* C_ReplayCamera::GetPrimaryTarget()
 {
 	if ( m_iTarget1 <= 0 )
-		return NULL;
+		return nullptr;
 
 	C_BaseEntity* target = ClientEntityList().GetEnt( m_iTarget1 );
 

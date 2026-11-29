@@ -28,7 +28,7 @@ private:
 
 CAlphaMaterialProxy::CAlphaMaterialProxy()
 {
-	m_AlphaVar = NULL;
+	m_AlphaVar = nullptr;
 }
 
 CAlphaMaterialProxy::~CAlphaMaterialProxy()
@@ -54,7 +54,7 @@ void CAlphaMaterialProxy::OnBind( C_BaseEntity *pEnt )
 IMaterial *CAlphaMaterialProxy::GetMaterial()
 {
 	if ( !m_AlphaVar )
-		return NULL;
+		return nullptr;
 
 	return m_AlphaVar->GetOwningMaterial();
 }

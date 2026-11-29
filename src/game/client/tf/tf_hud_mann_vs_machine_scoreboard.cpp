@@ -80,7 +80,7 @@ CTFHudMannVsMachineScoreboard::CTFHudMannVsMachineScoreboard( Panel *parent, con
 {
 	m_pPlayerList = new SectionedListPanel( this, "MvMPlayerList" );
 
-	m_pImageList = NULL;
+	m_pImageList = nullptr;
 	m_mapAvatarsToImageList.SetLessFunc( DefLessFunc( CSteamID ) );
 	m_mapAvatarsToImageList.RemoveAll();
 
@@ -105,10 +105,10 @@ CTFHudMannVsMachineScoreboard::CTFHudMannVsMachineScoreboard( Panel *parent, con
 //-----------------------------------------------------------------------------
 CTFHudMannVsMachineScoreboard::~CTFHudMannVsMachineScoreboard()
 {
-	if ( NULL != m_pImageList )
+	if ( nullptr != m_pImageList )
 	{
 		delete m_pImageList;
-		m_pImageList = NULL;
+		m_pImageList = nullptr;
 	}
 }
 //-----------------------------------------------------------------------------
@@ -220,7 +220,7 @@ void CTFHudMannVsMachineScoreboard::InitPlayerList ( IScheme *pScheme )
 	m_pPlayerList->SetSectionAlwaysVisible( 0, true );
 	m_pPlayerList->SetSectionFgColor( 0, Color( 255, 255, 255, 255 ) );
 	m_pPlayerList->SetBgColor( Color( 0, 0, 0, 0 ) );
-	m_pPlayerList->SetBorder( NULL );
+	m_pPlayerList->SetBorder( nullptr );
 
 	m_hScoreFont = pScheme->GetFont( "ScoreboardVerySmall", true );	
 	m_pPlayerList->AddColumnToSection( 0, "medal", "", SectionedListPanel::COLUMN_IMAGE | SectionedListPanel::COLUMN_CENTER, m_iMedalWidth );
@@ -456,7 +456,7 @@ void CTFHudMannVsMachineScoreboard::UpdateCreditStats()
 	}
 
 	CMannVsMachineStats *pMVMStats = MannVsMachineStats_GetInstance();
-	if ( pMVMStats == NULL )
+	if ( pMVMStats == nullptr )
 	{
 		return;
 	}

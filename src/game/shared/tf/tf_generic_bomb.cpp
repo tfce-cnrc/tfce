@@ -123,7 +123,7 @@ void CTFGenericBomb::GenericTouch( CBaseEntity *pOther )
 	if ( pOther->GetFlags() & FL_GRENADE )
 	{
 		// Only let my team destroy
-		CBaseEntity *pAttacker = NULL;
+		CBaseEntity *pAttacker = nullptr;
 
 		CBaseGrenade *pGrenade = dynamic_cast<CBaseGrenade*>(pOther);
 		if ( pGrenade )
@@ -220,7 +220,7 @@ void CTFGenericBomb::Event_Killed( const CTakeDamageInfo &info )
 		ChangeTeam( pAttacker->GetTeamNumber() );
 	}
 
-	CTakeDamageInfo damage_info( this, pAttacker, NULL, m_flDamage, DMG_BLAST | DMG_HALF_FALLOFF | DMG_NOCLOSEDISTANCEMOD );
+	CTakeDamageInfo damage_info( this, pAttacker, nullptr, m_flDamage, DMG_BLAST | DMG_HALF_FALLOFF | DMG_NOCLOSEDISTANCEMOD );
 	damage_info.SetDamageCustom( TF_DMG_CUSTOM_NONE );
 	if ( !V_stricmp( gpGlobals->mapname.ToCStr(), "koth_slaughter_event" ) || !V_stricmp( gpGlobals->mapname.ToCStr(), "koth_slime" ) )
 	{

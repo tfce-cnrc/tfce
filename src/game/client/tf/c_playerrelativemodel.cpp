@@ -14,10 +14,10 @@ C_PlayerRelativeModel *C_PlayerRelativeModel::Create( const char *pszModelName, 
 {
 	C_PlayerRelativeModel *pFlash = new C_PlayerRelativeModel;
 	if ( !pFlash )
-		return NULL;
+		return nullptr;
 
 	if ( !pFlash->Initialize( pszModelName, pParent, vecOffset, angleOffset, flAnimSpeed, flLifetime, iFlags ) )
-		return NULL;
+		return nullptr;
 
 	return pFlash;
 }
@@ -103,10 +103,10 @@ C_MerasmusBombEffect *C_MerasmusBombEffect::Create( const char *pszModelName, C_
 {
 	C_MerasmusBombEffect *pFlash = new C_MerasmusBombEffect;
 	if ( !pFlash )
-		return NULL;
+		return nullptr;
 
 	if ( !pFlash->Initialize( pszModelName, pParent, vecOffset, angleOffset, flAnimSpeed, flLifetime, iFlags ) )
-		return NULL;
+		return nullptr;
 
 	return pFlash;
 }
@@ -123,13 +123,13 @@ bool C_MerasmusBombEffect::Initialize( const char *pszModelName, C_TFPlayer *pPa
 	if ( m_pBombonomiconBeam )
 	{
 		m_pBombonomiconBeam->StopEmission();
-		m_pBombonomiconBeam = NULL;
+		m_pBombonomiconBeam = nullptr;
 	}
 
 	if ( m_pBombonomiconEffect )
 	{
 		m_pBombonomiconEffect->StopEmission();
-		m_pBombonomiconEffect = NULL;
+		m_pBombonomiconEffect = nullptr;
 	}
 
 	m_pBombonomiconBeam = ParticleProp()->Create( pszEffectName, PATTACH_ABSORIGIN_FOLLOW, INVALID_PARTICLE_ATTACHMENT, Vector(0,0,-10) );
@@ -150,13 +150,13 @@ void C_MerasmusBombEffect::ClientThink( void )
 		if ( m_pBombonomiconBeam )
 		{
 			m_pBombonomiconBeam->StopEmission();
-			m_pBombonomiconBeam = NULL;
+			m_pBombonomiconBeam = nullptr;
 		}
 
 		if ( m_pBombonomiconEffect )
 		{
 			m_pBombonomiconEffect->StopEmission();
-			m_pBombonomiconEffect = NULL;
+			m_pBombonomiconEffect = nullptr;
 		}
 	}
 

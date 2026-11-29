@@ -191,8 +191,8 @@ void CTFPowerupBottle::ReapplyProvision( void )
 			// This block of code checks if a medic has the ability to
 			// share bottle charges with their heal target
 			int iShareBottle = 0;
-			CWeaponMedigun *pMedigun = NULL;
-			CTFPlayer *pHealTarget = NULL;
+			CWeaponMedigun *pMedigun = nullptr;
+			CTFPlayer *pHealTarget = nullptr;
 			if ( pTFPlayer->IsPlayerClass( TF_CLASS_MEDIC ) )
 			{
 				pMedigun = dynamic_cast<CWeaponMedigun *>( pTFPlayer->GetActiveWeapon() );
@@ -469,7 +469,7 @@ void CTFPowerupBottle::RemoveEffect()
 {
 	m_bActive = false;
 	ReapplyProvision();
-	SetContextThink( NULL, 0, "PowerupBottleThink" );
+	SetContextThink( nullptr, 0, "PowerupBottleThink" );
 }
 
 //-----------------------------------------------------------------------------

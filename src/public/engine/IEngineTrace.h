@@ -129,7 +129,7 @@ abstract_class IEngineTrace
 {
 public:
 	// Returns the contents mask + entity at a particular world-space position
-	virtual int		GetPointContents( const Vector &vecAbsPosition, IHandleEntity** ppEntity = NULL ) = 0;
+	virtual int		GetPointContents( const Vector &vecAbsPosition, IHandleEntity** ppEntity = nullptr ) = 0;
 	
 	// Get the point contents, but only test the specific entity. This works
 	// on static props and brush models.

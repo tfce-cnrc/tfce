@@ -33,7 +33,7 @@ ActionResult< CTFBot > CTFDespawn::Update( CTFBot *me, float interval )
 ActionResult< CTFBot > CTFTrainingAttackSentryActionPoint::Update( CTFBot *me, float interval )
 {
 	CTFBotActionPoint* pActionPoint = me->GetActionPoint();
-	if ( pActionPoint == NULL )
+	if ( pActionPoint == nullptr )
 	{
 		return Done();
 	}
@@ -43,7 +43,7 @@ ActionResult< CTFBot > CTFTrainingAttackSentryActionPoint::Update( CTFBot *me, f
 		CObjectSentrygun *pSentrygun = me->GetEnemySentry();
 		if ( pSentrygun )
 		{
-			me->GetBodyInterface()->AimHeadTowards( pSentrygun, IBody::MANDATORY, 1.0f, NULL, "Aiming at enemy sentry" );
+			me->GetBodyInterface()->AimHeadTowards( pSentrygun, IBody::MANDATORY, 1.0f, nullptr, "Aiming at enemy sentry" );
 
 			// because sentries are stationary, check if XY is on target to allow SelectTargetPoint() to adjust Z for grenades
 			Vector toSentry = pSentrygun->WorldSpaceCenter() - me->EyePosition();
@@ -86,7 +86,7 @@ ActionResult< CTFBot > CTFGotoActionPoint::OnStart( CTFBot *me, Action< CTFBot >
 ActionResult< CTFBot > CTFGotoActionPoint::Update( CTFBot *me, float interval )
 {
 	CTFBotActionPoint* pActionPoint = me->GetActionPoint();
-	if ( pActionPoint == NULL )
+	if ( pActionPoint == nullptr )
 	{
 		return Done();
 	}

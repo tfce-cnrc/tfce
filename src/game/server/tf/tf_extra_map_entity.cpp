@@ -96,7 +96,7 @@ const char *CExtraMapEntity::ValidateKeyName( const char *pszKey )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 void CExtraMapEntity::PrepareModelName( const char *szModelName )

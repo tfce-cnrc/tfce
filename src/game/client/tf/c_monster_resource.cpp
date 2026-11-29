@@ -23,7 +23,7 @@ IMPLEMENT_CLIENTCLASS_DT_NOBASE( C_MonsterResource, DT_MonsterResource, CMonster
 
 END_RECV_TABLE()
 
-C_MonsterResource *g_pMonsterResource = NULL;
+C_MonsterResource *g_pMonsterResource = nullptr;
 
 
 //-----------------------------------------------------------------------------
@@ -64,7 +64,7 @@ C_MonsterResource::C_MonsterResource()
 C_MonsterResource::~C_MonsterResource()
 {
 	Assert( g_pMonsterResource == this );
-	g_pMonsterResource = NULL;
+	g_pMonsterResource = nullptr;
 }
 
 

@@ -142,7 +142,7 @@ public:
 	int GetRenderableLeaves( ClientRenderHandle_t handle, int leaves[128] ) override;
 
 	// Get leaves this renderable is in
-	bool GetRenderableLeaf ( ClientRenderHandle_t handle, int* pOutLeaf, const int* pInIterator = 0, int* pOutIterator = 0 ) override;
+	bool GetRenderableLeaf ( ClientRenderHandle_t handle, int* pOutLeaf, const int* pInIterator = nullptr, int* pOutIterator = nullptr ) override;
 
 	// Singleton instance...
 	static CClientLeafSystem s_ClientLeafSystem;
@@ -511,7 +511,7 @@ void CClientLeafSystem::LevelShutdownPostEntity()
 			if ( m_Leaf[i].m_pSubSystemData[j] )
 			{
 				delete m_Leaf[i].m_pSubSystemData[j];
-				m_Leaf[i].m_pSubSystemData[j] = NULL;
+				m_Leaf[i].m_pSubSystemData[j] = nullptr;
 			}
 		}
 	}
@@ -883,7 +883,7 @@ CClientLeafSubSystemData *CClientLeafSystem::GetSubSystemDataInLeaf( int leaf, i
 	if ( !m_Leaf.IsValidIndex( leaf ) )
 	{
 		Assert( false );
-		return NULL;
+		return nullptr;
 	}
 	return m_Leaf[leaf].m_pSubSystemData[nSubSystemIdx];
 }
@@ -1226,7 +1226,7 @@ void CClientLeafSystem::InsertIntoTree( ClientRenderHandle_t &handle )
 		m_ShadowEnum++;
 	}
 
-	EnumResultList_t list = { NULL, handle };
+	EnumResultList_t list = { nullptr, handle };
 
 	// NOTE: The render bounds here are relative to the renderable's coordinate system
 	IClientRenderable* pRenderable = m_Renderables[handle].m_pRenderable;
@@ -1576,8 +1576,8 @@ void CClientLeafSystem::CollateRenderablesInLeaf( int leaf, int worldListLeafInd
 	bool portalTestEnts = r_PortalTestEnts.GetBool() && !r_portalsopenall.GetBool();
 	
 	// Place a fake entity for static/opaque ents in this leaf
-	AddRenderableToRenderList( *info.m_pRenderList, NULL, worldListLeafIndex, RENDER_GROUP_OPAQUE_STATIC, NULL );
-	AddRenderableToRenderList( *info.m_pRenderList, NULL, worldListLeafIndex, RENDER_GROUP_OPAQUE_ENTITY, NULL );
+	AddRenderableToRenderList( *info.m_pRenderList, nullptr, worldListLeafIndex, RENDER_GROUP_OPAQUE_STATIC, NULL );
+	AddRenderableToRenderList( *info.m_pRenderList, nullptr, worldListLeafIndex, RENDER_GROUP_OPAQUE_ENTITY, NULL );
 
 	// Collate everything.
 	unsigned int idx = m_RenderablesInLeaf.FirstElement(leaf);

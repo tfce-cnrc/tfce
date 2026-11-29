@@ -241,8 +241,8 @@ struct PanelMessageMap
 {
 	PanelMessageMap()
 	{
-		baseMap = NULL;
-		pfnClassName = NULL;
+		baseMap = nullptr;
+		pfnClassName = nullptr;
 		processed = false;
 	}
 

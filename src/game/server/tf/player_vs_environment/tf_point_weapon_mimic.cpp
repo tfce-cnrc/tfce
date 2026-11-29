@@ -87,7 +87,7 @@ END_DATADESC()
 
 
 CTFPointWeaponMimic::CTFPointWeaponMimic()
-: m_pzsModelOverride( NULL )
+: m_pzsModelOverride( nullptr )
 {
 }
 
@@ -168,7 +168,7 @@ void CTFPointWeaponMimic::Fire()
 
 void CTFPointWeaponMimic::FireRocket()
 {
-	CTFProjectile_Rocket *pProjectile = CTFProjectile_Rocket::Create( this, GetAbsOrigin(), GetFiringAngles(), this, NULL);
+	CTFProjectile_Rocket *pProjectile = CTFProjectile_Rocket::Create( this, GetAbsOrigin(), GetFiringAngles(), this, nullptr);
 
 	if ( pProjectile )
 	{
@@ -190,7 +190,7 @@ void CTFPointWeaponMimic::FireGrenade()
 {
 	QAngle vFireAngles = GetFiringAngles();
 	Vector vForward, vUp;
-	AngleVectors( vFireAngles, &vForward, NULL, &vUp );
+	AngleVectors( vFireAngles, &vForward, nullptr, &vUp );
 	Vector vVelocity( vForward * GetSpeed() );
 
 	CTFGrenadePipebombProjectile *pGrenade = static_cast<CTFGrenadePipebombProjectile*>( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), vFireAngles, this ) );
@@ -201,7 +201,7 @@ void CTFPointWeaponMimic::FireGrenade()
 		{
 			pGrenade->SetModel( m_pzsModelOverride );
 		}
-		pGrenade->InitGrenade( vVelocity, AngularImpulse( 600, random->RandomInt( -1200, 1200 ), 0 ), NULL, m_flDamage, m_flSplashRadius );
+		pGrenade->InitGrenade( vVelocity, AngularImpulse( 600, random->RandomInt( -1200, 1200 ), 0 ), nullptr, m_flDamage, m_flSplashRadius );
 		pGrenade->ChangeTeam( TF_TEAM_BLUE );
 		pGrenade->m_nSkin = 1;
 		pGrenade->SetDetonateTimerLength( 2.f );
@@ -219,7 +219,7 @@ void CTFPointWeaponMimic::FireGrenade()
 
 void CTFPointWeaponMimic::FireArrow()
 {
-	CTFProjectile_Arrow *pProjectile = CTFProjectile_Arrow::Create( GetAbsOrigin(), GetFiringAngles(), 2000, 0.7f, TF_PROJECTILE_ARROW, this, NULL );
+	CTFProjectile_Arrow *pProjectile = CTFProjectile_Arrow::Create( GetAbsOrigin(), GetFiringAngles(), 2000, 0.7f, TF_PROJECTILE_ARROW, this, nullptr );
 
 	if ( pProjectile )
 	{
@@ -241,7 +241,7 @@ void CTFPointWeaponMimic::FireStickyGrenade()
 {
 	QAngle vFireAngles = GetFiringAngles();
 	Vector vForward, vUp;
-	AngleVectors( vFireAngles, &vForward, NULL, &vUp );
+	AngleVectors( vFireAngles, &vForward, nullptr, &vUp );
 	Vector vVelocity( vForward * GetSpeed() );
 
 	CTFGrenadePipebombProjectile *pGrenade = static_cast<CTFGrenadePipebombProjectile*>( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), vFireAngles, this ) );
@@ -263,7 +263,7 @@ void CTFPointWeaponMimic::FireStickyGrenade()
 			pGrenade->SetModel( "models/weapons/w_models/w_stickybomb_d.mdl" );
 		}
 
-		pGrenade->InitGrenade( vVelocity, AngularImpulse( 600, random->RandomInt( -1200, 1200 ), 0 ), NULL, m_flDamage, m_flSplashRadius );
+		pGrenade->InitGrenade( vVelocity, AngularImpulse( 600, random->RandomInt( -1200, 1200 ), 0 ), nullptr, m_flDamage, m_flSplashRadius );
 		vVelocity = pGrenade->GetAbsVelocity().Normalized() * GetSpeed();
 		pGrenade->SetAbsVelocity( vVelocity );	
 		pGrenade->SetupInitialTransmittedGrenadeVelocity( vVelocity );

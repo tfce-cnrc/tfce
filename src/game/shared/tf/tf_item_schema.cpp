@@ -78,19 +78,19 @@ static void InitPerClassStringArray( KeyValues *pPerClassData, const char *(&out
 {
 	if ( pPerClassData )
 	{
-		const char* pszBaseName = pPerClassData->GetString( "basename", NULL );
+		const char* pszBaseName = pPerClassData->GetString( "basename", nullptr );
 
 		for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; i++ )
 		{
 			if ( outputArray[i] && *outputArray[i] )
 			{
 				delete outputArray[i];
-				outputArray[i] = NULL;
+				outputArray[i] = nullptr;
 			}
 
-			char* pszOut = NULL;
+			char* pszOut = nullptr;
 	
-			CUtlString strClassString( pPerClassData->GetString( GetItemSchema()->GetClassUsabilityStrings()[i], NULL ) );
+			CUtlString strClassString( pPerClassData->GetString( GetItemSchema()->GetClassUsabilityStrings()[i], nullptr ) );
 
 			// If there's a class specific string defined, use that
 			if ( !strClassString.IsEmpty() )
@@ -127,7 +127,7 @@ static void InitPerClassStringArray( KeyValues *pPerClassData, const char *(&out
 
 			outputArray[i] = pszOut;
 
-			if ( outputArray[0] == NULL )
+			if ( outputArray[0] == nullptr )
 			{
 				outputArray[0] = outputArray[i];
 			}
@@ -215,7 +215,7 @@ const char *CRandomChanceString::GetRandomString() const
 		nStartWindow = nEndWindow;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -282,12 +282,12 @@ CTFTauntInfo::CTFTauntInfo()
 {
 	for ( int i=0; i<LOADOUT_COUNT; ++i )
 	{
-		m_pszProp[i] = NULL;
-		m_pszPropIntroScene[i] = NULL;
-		m_pszPropOutroScene[i] = NULL;
+		m_pszProp[i] = nullptr;
+		m_pszPropIntroScene[i] = nullptr;
+		m_pszPropOutroScene[i] = nullptr;
 	}
 
-	m_pszParticleAttachment = NULL;
+	m_pszParticleAttachment = nullptr;
 
 	m_flTauntSeparationForwardDistance = 0;
 	m_flTauntSeparationRightDistance = 0;
@@ -483,11 +483,11 @@ void CTFItemDefinition::InternalInitialize()
 	for ( int i = 0; i < ARRAYSIZE( m_iLoadoutSlots ); i++ )
 	{
 		m_iLoadoutSlots[i] = LOADOUT_POSITION_INVALID;
-		m_pszPlayerDisplayModel[i] = NULL;
-		m_pszPlayerDisplayModelAlt[i] = NULL;
+		m_pszPlayerDisplayModel[i] = nullptr;
+		m_pszPlayerDisplayModelAlt[i] = nullptr;
 	}
 
-	m_pTauntData = NULL;
+	m_pTauntData = nullptr;
 
 
 #ifdef CLIENT_DLL
@@ -675,8 +675,8 @@ bool CTFItemDefinition::BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVIt
 	// Initialize player display model.
 	for ( int i = 0; i < LOADOUT_COUNT; i++ )
 	{
-		m_pszPlayerDisplayModel[i] = NULL;
-		m_pszPlayerDisplayModelAlt[i] = NULL;
+		m_pszPlayerDisplayModel[i] = nullptr;
+		m_pszPlayerDisplayModelAlt[i] = nullptr;
 	}
 
 	InitPerClassStringArray( pKVItem->FindKey( "model_player_per_class" ), m_pszPlayerDisplayModel );
@@ -724,7 +724,7 @@ void CTFStyleInfo::BInitFromKV( KeyValues *pKVStyle, CUtlVector<CUtlString> *pVe
 	m_iViewmodelSkins[ TF_TEAM_RED ] = pKVStyle->GetInt( "v_skin_red", -1 );
 	m_iViewmodelSkins[ TF_TEAM_BLUE ] = pKVStyle->GetInt( "v_skin_blu", -1 );
 
-	const char *pszPlayerModel = pKVStyle->GetString( "model_player", NULL );
+	const char *pszPlayerModel = pKVStyle->GetString( "model_player", nullptr );
 	if ( pszPlayerModel )
 	{
 		for ( int i = 0; i < LOADOUT_COUNT; i++ )
@@ -979,7 +979,7 @@ bool BIsPlayerClassValid( int iClass )
 const char *GetPlayerClassName( int iClass )
 {
 	if ( !BIsPlayerClassValid( iClass ) )
-		return NULL;
+		return nullptr;
 
 	return gs_PlayerClassData[ iClass ].m_pchName;
 }
@@ -987,7 +987,7 @@ const char *GetPlayerClassName( int iClass )
 const char *GetPlayerClassLocalizationKey( int iClass )
 {
 	if ( !BIsPlayerClassValid( iClass ) )
-		return NULL;
+		return nullptr;
 
 	return gs_PlayerClassData[ iClass ].m_pchLocalizationKey;
 }
@@ -1175,7 +1175,7 @@ bool CTFItemSchema::BInitMvmMissions( KeyValues *pKVMvmMaps, CUtlVector<CUtlStri
 	m_vecMvMMaps.RemoveAll();
 	m_vecMvMMissions.RemoveAll();
 
-	if ( NULL == pKVMvmMaps )
+	if ( nullptr == pKVMvmMaps )
 		return true;
 
 	// initialize the rewards sections
@@ -1251,7 +1251,7 @@ const char *CTFItemSchema::GetMvmMissionName( int iChallengeIndex ) const
 //-----------------------------------------------------------------------------
 int CTFItemSchema::FindMvmMissionByName( const char *pszMissionName ) const
 {
-	if ( pszMissionName == NULL || *pszMissionName == '\0' )
+	if ( pszMissionName == nullptr || *pszMissionName == '\0' )
 		return k_iMvmMissionIndex_Any;
 
 	FOR_EACH_VEC( m_vecMvMMissions, i )
@@ -1333,7 +1333,7 @@ IEconTool *CTFItemSchema::CreateEconToolImpl( const char *pszToolType, const cha
 		if ( !V_stricmp( pszToolType, "tf_spellbook_page" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 				
 			return new CEconTool_TFSpellbookPage( pszToolType, unCapabilities );
 		}
@@ -1341,9 +1341,9 @@ IEconTool *CTFItemSchema::CreateEconToolImpl( const char *pszToolType, const cha
 		if ( !V_stricmp( pszToolType, "tf_event_enable" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( unCapabilities != ITEM_CAP_NONE )		return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( unCapabilities != ITEM_CAP_NONE )		return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_TFEventEnableHalloween( pszToolType, pszUseString );
 		}

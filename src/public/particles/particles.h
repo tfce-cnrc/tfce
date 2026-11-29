@@ -197,8 +197,8 @@ public:
 		m_flLastUpdateTime = -1;
 		m_nNumHitBoxes = 0;
 		m_nNumPrevHitBoxes = 0;
-		m_pHitBoxes = NULL;
-		m_pPrevBoxes = NULL;
+		m_pHitBoxes = nullptr;
+		m_pPrevBoxes = nullptr;
 	}
 
 	~CModelHitBoxesInfo( void )
@@ -271,8 +271,8 @@ public:
 		int nNumTrysToGetAPointInsideTheModel,
 		Vector *pPntsOut,
 		Vector vecDirectionBias,
-		Vector *pHitBoxRelativeCoordOut = NULL,
-		int *pHitBoxIndexOut = NULL ) = 0;
+		Vector *pHitBoxRelativeCoordOut = nullptr,
+		int *pHitBoxIndexOut = nullptr ) = 0;
 
 
 	virtual int GetControllingObjectHitBoxInfo(
@@ -290,7 +290,7 @@ public:
 		return vec3_origin;
 	}
 
-	virtual void GetLocalPlayerEyeVectors( Vector *pForward, Vector *pRight = NULL, Vector *pUp = NULL )
+	virtual void GetLocalPlayerEyeVectors( Vector *pForward, Vector *pRight = nullptr, Vector *pUp = nullptr )
 	{
 		*pForward = vec3_origin;
 		*pRight = vec3_origin;
@@ -336,7 +336,7 @@ public:
 
 	// Read a particle config file, add it to the list of particle configs
 	bool ReadParticleConfigFile( const char *pFileName, bool bPrecache, bool bDecommitTempMemory = true );
-	bool ReadParticleConfigFile( CUtlBuffer &buf, bool bPrecache, bool bDecommitTempMemory = true, const char *pFileName = NULL );
+	bool ReadParticleConfigFile( CUtlBuffer &buf, bool bPrecache, bool bDecommitTempMemory = true, const char *pFileName = nullptr );
 	void DecommitTempMemory();
 
 	// For recording, write a specific particle system to a CUtlBuffer in DMX format
@@ -1111,7 +1111,7 @@ public:
 	void SkipToTime( float t );
 
 	// the camera objetc may be compared for equality against control point objects
-	void Render( IMatRenderContext *pRenderContext, bool bTranslucentOnly = false, void *pCameraObject = NULL );
+	void Render( IMatRenderContext *pRenderContext, bool bTranslucentOnly = false, void *pCameraObject = nullptr );
 
 	bool IsValid( void ) const;
 	const char *GetName() const;
@@ -1191,7 +1191,7 @@ public:
 	void GetBounds( Vector *pMin, Vector *pMax );
 
 	// Visualize operators (for editing/debugging)
-	void VisualizeOperator( const DmObjectId_t *pOpId = NULL );
+	void VisualizeOperator( const DmObjectId_t *pOpId = nullptr );
 
 	// Does the particle system use the power of two frame buffer texture (refraction?)
 	bool UsesPowerOfTwoFrameBufferTexture( bool bThisFrame ) const;
@@ -1214,7 +1214,7 @@ public:
 	void *GetRendererContext( int i );
 
 
-	bool CheckIfOperatorShouldRun( CParticleOperatorInstance const * op, float *pflCurStrength = NULL );
+	bool CheckIfOperatorShouldRun( CParticleOperatorInstance const * op, float *pflCurStrength = nullptr );
 
 	Vector TransformAxis( const Vector &SrcAxis, bool bLocalSpace, int nControlPointNumber = 0);
 
@@ -1524,7 +1524,7 @@ public:
 
 inline bool CParticleCollection::HasAttachedKillList( void ) const
 {
-	return m_pParticleKillList != NULL;
+	return m_pParticleKillList != nullptr;
 }
 
 inline bool CParticleCollection::ReadsControlPoint( int nPoint ) const
@@ -2298,7 +2298,7 @@ inline CParticleSystemDefinition::CParticleSystemDefinition( void )
 	m_bAlwaysPrecache = false;
 	m_bShouldBatch = false;
 	m_bShouldSort = true;
-	m_pFirstCollection = NULL;
+	m_pFirstCollection = nullptr;
 	m_flCullRadius = 0.0f;
 	m_flCullFillCost = 1.0f;
 	m_nRetireCheckFrame = 0;
@@ -2434,7 +2434,7 @@ FORCEINLINE Vector CParticleCollection::GetControlPointVelocityAtCurrentTime( in
 
 FORCEINLINE bool CParticleCollection::IsValid( void ) const 
 { 
-	return ( m_pDef != NULL && m_pDef->GetMaterial() );  
+	return ( m_pDef != nullptr && m_pDef->GetMaterial() );  
 }
 
 

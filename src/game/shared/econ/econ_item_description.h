@@ -123,9 +123,9 @@ public:
 	// The final argument is an optional target array to use for the description lines instead of
 	// our internal storage. We can use this to queue up and then batch-submit/-discard lines. Passing
 	// in NULL means "use the internal array".
-	virtual void AddDescLine( const locchar_t *pString, attrib_colors_t eColor, uint32 unMetaType, CUtlVector<econ_item_description_line_t> *out_pOptionalDescLineDest = NULL, item_definition_index_t unDefIndex = INVALID_ITEM_DEF_INDEX, bool bIsItemForSale = true );
-	virtual void AddEmptyDescLine( CUtlVector<econ_item_description_line_t> *out_pOptionalDescLineDest = NULL );
-	virtual void LocalizedAddDescLine( const CLocalizationProvider *pLocalizationProvider, const char *pLocalizationToken, attrib_colors_t eColor, uint32 unMetaType, CUtlVector<econ_item_description_line_t> *out_pOptionalDescLineDest = NULL, item_definition_index_t unDefIndex = INVALID_ITEM_DEF_INDEX, bool bIsItemForSale = true );
+	virtual void AddDescLine( const locchar_t *pString, attrib_colors_t eColor, uint32 unMetaType, CUtlVector<econ_item_description_line_t> *out_pOptionalDescLineDest = nullptr, item_definition_index_t unDefIndex = INVALID_ITEM_DEF_INDEX, bool bIsItemForSale = true );
+	virtual void AddEmptyDescLine( CUtlVector<econ_item_description_line_t> *out_pOptionalDescLineDest = nullptr );
+	virtual void LocalizedAddDescLine( const CLocalizationProvider *pLocalizationProvider, const char *pLocalizationToken, attrib_colors_t eColor, uint32 unMetaType, CUtlVector<econ_item_description_line_t> *out_pOptionalDescLineDest = nullptr, item_definition_index_t unDefIndex = INVALID_ITEM_DEF_INDEX, bool bIsItemForSale = true );
 
 	// A helper class to iterate all attributes that we expect to appear on an item description. This
 	// is useable from outside CEconItemDescription. Attributes can be accessed in iteration order or
@@ -276,7 +276,7 @@ public:
 		const CEconItemAttributeDefinition *pAttribDef,
 		T value,
 		TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG( MD5Context_t *pHashContext = NULL ) TF_ANTI_IDLEBOT_VERIFICATION_ONLY_COMMA
-		IAccountPersonaLocalizer *pOptionalAccountPersonaLocalizer = NULL
+		IAccountPersonaLocalizer *pOptionalAccountPersonaLocalizer = nullptr
 	)
 	{
 		static_assert( sizeof( T ) == sizeof( attrib_value_t ) );

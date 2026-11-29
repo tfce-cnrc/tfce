@@ -87,7 +87,7 @@ class CGamestatsData
 public:
 	CGamestatsData()
 	{
-		m_pKVData = NULL;
+		m_pKVData = nullptr;
 		m_bHaveData = false;
 		AllocData();
 	}
@@ -104,10 +104,10 @@ public:
 	}
 	void FreeData()
 	{
-		if ( m_pKVData != NULL )
+		if ( m_pKVData != nullptr )
 		{
 			m_pKVData->deleteThis();
-			m_pKVData = NULL;
+			m_pKVData = nullptr;
 		}
 	}
 
@@ -133,7 +133,7 @@ CBaseGameStats_Driver::CBaseGameStats_Driver( void ) :
 	m_bStationary( false ),
 	m_flLastMovementTime( 0.0f ),
 	m_bGamePaused( false ),
-	m_pGamestatsData( NULL ),
+	m_pGamestatsData( nullptr ),
 	m_bBufferFull( false ),
 	m_nWriteIndex( 0 ),
 	m_flLastRealTime( -1 ),
@@ -770,13 +770,13 @@ void CBaseGameStats_Driver::Shutdown()
 		g_LogFileHandle = FILESYSTEM_INVALID_HANDLE;
 	}
 
-	if ( m_pGamestatsData != NULL )
+	if ( m_pGamestatsData != nullptr )
 	{
 #ifdef CLIENT_DLL 
-		engine->SetGamestatsData( NULL );
+		engine->SetGamestatsData( nullptr );
 #endif
 		delete m_pGamestatsData;
-		m_pGamestatsData = NULL;
+		m_pGamestatsData = nullptr;
 	}
 }
 
@@ -961,7 +961,7 @@ void CBaseGameStats_Driver::OnSave()
 
 void CBaseGameStats_Driver::CollectData( StatSendType_t sendType )
 {
-	CGamestatsData *pGamestatsData = NULL;
+	CGamestatsData *pGamestatsData = nullptr;
 #ifdef GAME_DLL
 	// for server, check with the engine to see if there already a gamestats data container registered.  (There will be if there is a client
 	// running in the same process.)
@@ -969,10 +969,10 @@ void CBaseGameStats_Driver::CollectData( StatSendType_t sendType )
 	if ( pGamestatsData )
 	{
 		// use the registered gamestats container, so free the one we allocated
-		if ( m_pGamestatsData != NULL )
+		if ( m_pGamestatsData != nullptr )
 		{
 			delete m_pGamestatsData;
-			m_pGamestatsData = NULL;
+			m_pGamestatsData = nullptr;
 		}
 	}
 	else
@@ -1163,7 +1163,7 @@ bool CBaseGameStats_Driver::AddBaseDataForSend( KeyValues *pKV, StatSendType_t s
 			// We need to filter out client side dev work from playtest work for the stat reporting.
 			// The simplest way is to check for sv_cheats, since we also do NOT want client stat reports
 			// where the player has cheated.
-			if ( NULL != sv_cheats )
+			if ( nullptr != sv_cheats )
 			{
 				int iCheats = sv_cheats->GetInt();
 				pKV->SetInt( "Cheats", iCheats );
@@ -1191,14 +1191,14 @@ void CBaseGameStats_Driver::ResetData()
 {
 #ifdef GAME_DLL
 	// on the server, if there is a gamestats data container registered (by a client in the same process), they're in charge of resetting it, nothing for us to do
-	if ( engine->GetGamestatsData() != NULL )
+	if ( engine->GetGamestatsData() != nullptr )
 		return;
 #endif
 
-	if ( m_pGamestatsData != NULL )
+	if ( m_pGamestatsData != nullptr )
 	{
 		delete m_pGamestatsData;
-		m_pGamestatsData = NULL;
+		m_pGamestatsData = nullptr;
 	}
 
 	m_bDidVoiceChat = false;
@@ -1444,7 +1444,7 @@ void CBaseGameStats::SetHL2UnlockedChapterStatistic( void )
 			{
 				// read over the token
 				search = strtok( (char *)search, " \n" );
-				search = strtok( NULL, " \n" );
+				search = strtok( nullptr, " \n" );
 
 				if ( search[0]== '\"' )
 					++search;

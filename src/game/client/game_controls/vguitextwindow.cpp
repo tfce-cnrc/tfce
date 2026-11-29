@@ -78,7 +78,7 @@ CON_COMMAND( showinfo, "Shows a info panel: <type> <title> <message> [<command n
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTextWindow::CTextWindow(IViewPort *pViewPort) : Frame(NULL, PANEL_INFO	)
+CTextWindow::CTextWindow(IViewPort *pViewPort) : Frame(nullptr, PANEL_INFO	)
 {
 	// initialize dialog
 	m_pViewPort = pViewPort;
@@ -191,16 +191,16 @@ void CTextWindow::ShowURL( const char *URL, bool bAllowUserToDisable )
 	} 
 
 	m_pHTMLMessage->SetVisible( true );
-	m_pHTMLMessage->OpenURL( URL, NULL );
+	m_pHTMLMessage->OpenURL( URL, nullptr );
 	m_bShownURL = true;
 }
 
 void CTextWindow::ShowIndex( const char *entry )
 {
-	const char *data = NULL;
+	const char *data = nullptr;
 	int length = 0;
 
-	if ( NULL == g_pStringTableInfoPanel )
+	if ( nullptr == g_pStringTableInfoPanel )
 		return;
 
 	int index = g_pStringTableInfoPanel->FindStringIndex( m_szMessage );
@@ -325,7 +325,7 @@ void CTextWindow::OnCommand( const char *command )
 		// of options.  Passing a command string is dangerous and allowed a server network
 		// message to run arbitrary commands on the client.
 		//=============================================================================
-		const char *pszCommand = NULL;
+		const char *pszCommand = nullptr;
 		switch ( m_nExitCommand )
 		{
 			case TEXTWINDOW_CMD_NONE:
@@ -360,7 +360,7 @@ void CTextWindow::OnCommand( const char *command )
 				break;
 		}
 
-		if ( pszCommand != NULL )
+		if ( pszCommand != nullptr )
 		{
 			engine->ClientCmd_Unrestricted( pszCommand );
 		}
@@ -423,7 +423,7 @@ void CTextWindow::ShowPanel( bool bShow )
 
 		if ( m_bUnloadOnDismissal && m_bShownURL && m_pHTMLMessage )
 		{
-			m_pHTMLMessage->OpenURL( "about:blank", NULL );
+			m_pHTMLMessage->OpenURL( "about:blank", nullptr );
 			m_bShownURL = false;
 		}
 	}

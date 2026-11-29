@@ -28,7 +28,7 @@
 
 ConVar tf_testitem_recent( "tf_testitem_recent", "", FCVAR_ARCHIVE );
 
-KeyValues	*g_pRootItemTestingKV = NULL;
+KeyValues	*g_pRootItemTestingKV = nullptr;
 
 // Bot animations
 const char *g_pszBotAnimStrings[TI_BOTANIM_COUNT] =
@@ -61,11 +61,11 @@ CTestItemRoot::CTestItemRoot( vgui::Panel *parent ) : vgui::EditablePanel( paren
 
 	ListenForGameEvent( "gameui_hidden" );
 
-	m_hEditItemDialog = NULL;
+	m_hEditItemDialog = nullptr;
 	m_iClassUsage = 0;
-	m_pClassUsagePanel = NULL;
-	m_pTestingPanel = NULL;
-	m_hImportExportDialog = NULL;
+	m_pClassUsagePanel = nullptr;
+	m_pTestingPanel = nullptr;
+	m_hImportExportDialog = nullptr;
 	m_bExporting = false;
 	memset( m_pItemTestButtons, 0, sizeof(m_pItemTestButtons) );
 	memset( m_pItemRemoveButtons, 0, sizeof(m_pItemRemoveButtons) );
@@ -81,7 +81,7 @@ CTestItemRoot::CTestItemRoot( vgui::Panel *parent ) : vgui::EditablePanel( paren
 	m_pBotsOnBlueTeamCheckBox = new vgui::CheckButton( m_pBotAdditionPanel, "BotsOnBlueTeamCheckBox", "" );
 	m_pBotsOnBlueTeamCheckBox->AddActionSignalTarget( this );
 	m_pBotsOnBlueTeamCheckBox->SetSelected( true );
-	m_pAddBotButton = NULL;
+	m_pAddBotButton = nullptr;
 
 	m_pBotControlPanel = new CTestItemBotControls( this );
 	m_pBotControlPanel->SetEmbedded( true );
@@ -322,7 +322,7 @@ void CTestItemRoot::OnFileSelected(const char *fullpath)
 
 	// Nuke the file open dialog
 	m_hImportExportDialog->MarkForDeletion();
-	m_hImportExportDialog = NULL;
+	m_hImportExportDialog = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -491,7 +491,7 @@ void CTestItemRoot::UpdateTestItems( void )
 		// Weapon is handled specially, because it's tied to the class usage
 		if ( i == TI_TYPE_WEAPON )
 		{
-			int iValidWeapons = FindReplaceableItemsForSelectedClass( NULL, true );
+			int iValidWeapons = FindReplaceableItemsForSelectedClass( nullptr, true );
 			m_pItemTestButtons[0]->SetEnabled( iValidWeapons );
 			if ( !iValidWeapons )
 			{
@@ -621,7 +621,7 @@ void CTestItemRoot::OnCommand( const char *command )
 			{
 				g_pRootItemTestingKV->RemoveSubKey( m_pItemTestKVs[iItemType] );
 				m_pItemTestKVs[iItemType]->deleteThis();
-				m_pItemTestKVs[iItemType] = NULL;
+				m_pItemTestKVs[iItemType] = nullptr;
 			}
 			UpdateTestItems();
 		}
@@ -631,9 +631,9 @@ void CTestItemRoot::OnCommand( const char *command )
 	{
 		m_bExporting = ( command[0] == 'e' );
 
-		if (m_hImportExportDialog == NULL)
+		if (m_hImportExportDialog == nullptr)
 		{
-			m_hImportExportDialog = new vgui::FileOpenDialog( NULL, "#ToolCustomizeTextureTitle", m_bExporting ? vgui::FOD_SAVE : vgui::FOD_OPEN, NULL );
+			m_hImportExportDialog = new vgui::FileOpenDialog( nullptr, "#ToolCustomizeTextureTitle", m_bExporting ? vgui::FOD_SAVE : vgui::FOD_OPEN, nullptr );
 			m_hImportExportDialog->AddFilter( "*.itf", "#IT_TestingFiles", true );
 			m_hImportExportDialog->AddActionSignalTarget( this );
 
@@ -688,7 +688,7 @@ void OpenTestItemRoot( void )
 {
 	if (!g_hTestItemRoot.Get())
 	{
-		g_hTestItemRoot = vgui::SETUP_PANEL( new CTestItemRoot( NULL ) );
+		g_hTestItemRoot = vgui::SETUP_PANEL( new CTestItemRoot( nullptr ) );
 	}
 
 	g_hTestItemRoot->SetVisible( true );
@@ -908,7 +908,7 @@ void OpenTestItemBotControls( void )
 {
 	if (!g_hTestItemBotControls.Get())
 	{
-		g_hTestItemBotControls = vgui::SETUP_PANEL( new CTestItemBotControls( NULL ) );
+		g_hTestItemBotControls = vgui::SETUP_PANEL( new CTestItemBotControls( nullptr ) );
 	}
 
 	g_hTestItemBotControls->SetVisible( true );

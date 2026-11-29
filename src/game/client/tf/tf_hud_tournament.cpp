@@ -65,7 +65,7 @@ static const wchar_t* GetSCGlyph( const char* action )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudTournament::CHudTournament( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudTournament" )
+CHudTournament::CHudTournament( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudTournament" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -83,10 +83,10 @@ CHudTournament::CHudTournament( const char *pElementName ) : CHudElement( pEleme
 	m_bReadyTextBlinking = false;
 	m_bCountDownVisible = false;
 
-	m_pPlayerPanelKVs = NULL;
+	m_pPlayerPanelKVs = nullptr;
 	m_bReapplyPlayerPanelKVs = false;
 
-	m_pScoreboard = NULL;
+	m_pScoreboard = nullptr;
 
 	m_pCountdownBG = new vgui::ScalableImagePanel( this, "CountdownBG" );
 	m_pCountdownLabel = new CExLabel( this, "CountdownLabel", L"" );
@@ -104,7 +104,7 @@ CHudTournament::~CHudTournament()
 	if ( m_pPlayerPanelKVs )
 	{
 		m_pPlayerPanelKVs->deleteThis();
-		m_pPlayerPanelKVs = NULL;
+		m_pPlayerPanelKVs = nullptr;
 	}
 }
 
@@ -624,7 +624,7 @@ void CHudTournament::ApplySchemeSettings( IScheme *pScheme )
 
 	m_bReapplyPlayerPanelKVs = true;
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 	{
 		pConditions = new KeyValues( "conditions" );
@@ -637,7 +637,7 @@ void CHudTournament::ApplySchemeSettings( IScheme *pScheme )
 	}
 
 	// load control settings...
-	LoadControlSettings( "resource/UI/HudTournament.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/HudTournament.res", nullptr, nullptr, pConditions );
 
 	if ( pConditions )
 	{
@@ -891,7 +891,7 @@ bool TournamentHudElementKeyInput( int down, ButtonCode_t keynum, const char *ps
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudTournamentSetup::CHudTournamentSetup( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudTournamentSetup" )
+CHudTournamentSetup::CHudTournamentSetup( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudTournamentSetup" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -905,7 +905,7 @@ CHudTournamentSetup::CHudTournamentSetup( const char *pElementName ) : CHudEleme
 	m_pReadyButton = new CExButton(this, "TournamentReadyButton", "" );
 	m_pNotReadyButton = new CExButton(this, "TournamentNotReadyButton", "" );
 
-	m_pTeamNameLabel = NULL;
+	m_pTeamNameLabel = nullptr;
 	m_flNextThink = gpGlobals->curtime;
 }
 
@@ -1175,7 +1175,7 @@ DECLARE_HUDELEMENT( CHudStopWatch );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudStopWatch::CHudStopWatch( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudStopWatch" )
+CHudStopWatch::CHudStopWatch( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudStopWatch" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -1231,10 +1231,10 @@ void CHudStopWatch::LevelInit( void )
 //-----------------------------------------------------------------------------
 void CHudStopWatch::ApplySchemeSettings( IScheme *pScheme )
 {
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 	// load control settings...
-	LoadControlSettings( "resource/UI/HudStopWatch.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/HudStopWatch.res", nullptr, nullptr, pConditions );
 
 	BaseClass::ApplySchemeSettings( pScheme );
 
@@ -1279,8 +1279,8 @@ void CHudStopWatch::OnTick( void )
 		int iActiveTimer = ObjectiveResource()->GetStopWatchTimer();
 		m_pTimePanel->SetTimerIndex( iActiveTimer );
 
-		C_TFTeam *pAttacker = NULL;
-		C_TFTeam *pDefender = NULL;
+		C_TFTeam *pAttacker = nullptr;
+		C_TFTeam *pDefender = nullptr;
 
 		for ( int i = LAST_SHARED_TEAM+1; i < GetNumberOfTeams(); i++ )
 		{
@@ -1343,7 +1343,7 @@ void CHudStopWatch::OnTick( void )
 
 			wchar_t wzScoreVal[128];
 			static wchar_t wzScore[128];
-			wchar_t *pszPoints = NULL;
+			wchar_t *pszPoints = nullptr;
 			_snwprintf( wzScoreVal, ARRAYSIZE( wzScoreVal ), L"%i", iPoints );
 
 			if ( 1 == iPoints ) 

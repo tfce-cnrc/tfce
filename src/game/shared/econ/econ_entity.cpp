@@ -106,13 +106,13 @@ void DrawEconEntityAttachedModels( CBaseAnimating *pEnt, CEconEntity *pAttachedM
 		return;
 
 	// This flag says we should turn off the material overrides for attachments. 
-	IMaterial* pMaterialOverride = NULL;
+	IMaterial* pMaterialOverride = nullptr;
 	OverrideType_t nMaterialOverrideType = OVERRIDE_NORMAL;
 
 	if ( ( pInfo->flags & STUDIO_NO_OVERRIDE_FOR_ATTACH ) != 0 )
 	{
 		modelrender->GetMaterialOverride( &pMaterialOverride, &nMaterialOverrideType );
-		modelrender->ForcedMaterialOverride( NULL, nMaterialOverrideType );
+		modelrender->ForcedMaterialOverride( nullptr, nMaterialOverrideType );
 	}
 
 	// Draw our attached models as well
@@ -136,12 +136,12 @@ void DrawEconEntityAttachedModels( CBaseAnimating *pEnt, CEconEntity *pAttachedM
 
 			DrawModelState_t state;
 			matrix3x4_t *pBoneToWorld;
-			bool bMarkAsDrawn = modelrender->DrawModelSetup( infoAttached, &state, NULL, &pBoneToWorld );
-			pEnt->DoInternalDrawModel( &infoAttached, ( bMarkAsDrawn && ( infoAttached.flags & STUDIO_RENDER ) ) ? &state : NULL, pBoneToWorld );
+			bool bMarkAsDrawn = modelrender->DrawModelSetup( infoAttached, &state, nullptr, &pBoneToWorld );
+			pEnt->DoInternalDrawModel( &infoAttached, ( bMarkAsDrawn && ( infoAttached.flags & STUDIO_RENDER ) ) ? &state : nullptr, pBoneToWorld );
 		}
 	}
 
-	if ( pMaterialOverride != NULL )
+	if ( pMaterialOverride != nullptr )
 		modelrender->ForcedMaterialOverride( pMaterialOverride, nMaterialOverrideType );
 }
 #endif // CLIENT_DLL
@@ -165,7 +165,7 @@ CEconEntity::CEconEntity()
 
 #ifdef CLIENT_DLL
 	m_flFlexDelayTime = 0.0f;
-	m_flFlexDelayedWeight = NULL;
+	m_flFlexDelayedWeight = nullptr;
 	m_cFlexDelayedWeight = 0;
 	m_iNumOwnerValidationRetries = 0;
 #endif
@@ -214,7 +214,7 @@ CStudioHdr * CEconEntity::OnNewModel()
 
 	// allocate room for delayed flex weights
 	delete [] m_flFlexDelayedWeight;
-	m_flFlexDelayedWeight = NULL;
+	m_flFlexDelayedWeight = nullptr;
 	m_cFlexDelayedWeight = 0;
 	if ( hdr && hdr->numflexcontrollers() )
 	{
@@ -270,7 +270,7 @@ void CEconEntity::DebugDescribe( void )
 //-----------------------------------------------------------------------------
 void CEconEntity::UpdateOnRemove( void )
 {
-	SetOwnerEntity( NULL );
+	SetOwnerEntity( nullptr );
 	ReapplyProvision();
 
 	BaseClass::UpdateOnRemove();
@@ -390,7 +390,7 @@ void CEconEntity::UpdateModelToClass( void )
 	if ( !pItem->IsValid() )
 		return;
 
-	const char *pszModel = NULL;
+	const char *pszModel = nullptr;
 
 	// If we attach to hands, we need to use the hand models
 	if ( pItem->GetStaticData()->ShouldAttachToHands() )
@@ -551,7 +551,7 @@ bool CEconEntity::ValidateEntityAttachedToPlayer( bool &bShouldRetry )
 	// The owner entity must also be a move parent of this entity.
 	bool bPlayerIsParented = false;
 	C_BaseEntity *pEntity = this;
-	while ( (pEntity = pEntity->GetMoveParent()) != NULL )
+	while ( (pEntity = pEntity->GetMoveParent()) != nullptr )
 	{
 		if ( pOwner == pEntity || pVM == pEntity )
 		{
@@ -649,7 +649,7 @@ bool CEconEntity::ValidateEntityAttachedToPlayer( bool &bShouldRetry )
 	// check if this is a custom taunt prop
 	if ( pOwner->m_Shared.InCond( TF_COND_TAUNTING ) )
 	{
-		const char* pszCustomTauntProp = NULL;
+		const char* pszCustomTauntProp = nullptr;
 		int iClassTaunt = pOwner->GetPlayerClass()->GetClassIndex();
 		CEconItemView *pMiscItemView = pInv->GetItemInLoadout( iClassTaunt, pOwner->GetActiveTauntSlot() );
 		if ( pMiscItemView && pMiscItemView->IsValid() )
@@ -902,7 +902,7 @@ void C_ViewmodelAttachmentModel::FormatViewModelAttachment( int nAttachment, mat
 }
 int C_ViewmodelAttachmentModel::GetSkin( void )
 {
-	if ( m_hOuter != NULL )
+	if ( m_hOuter != nullptr )
 	{
 		CBaseCombatWeapon *pWeapon = m_hOuter->MyCombatWeaponPointer();
 
@@ -941,7 +941,7 @@ void CEconEntity::Release( void )
 
 	// Remove all effects associated with this econ entity, not just turn them off
 	C_BaseEntity *pEffectOwnerWM = this;
-	C_BaseEntity *pEffectOwnerVM = NULL;
+	C_BaseEntity *pEffectOwnerVM = nullptr;
 
 	bool bExtraWearable = false;
 	bool bExtraWearableVM = false;
@@ -949,7 +949,7 @@ void CEconEntity::Release( void )
 	CTFWeaponBase *pWeapon = dynamic_cast<CTFWeaponBase*>( this );
 	if ( pWeapon )
 	{
-		pEffectOwnerVM = pWeapon->GetPlayerOwner() ? pWeapon->GetPlayerOwner()->GetViewModel() : NULL;
+		pEffectOwnerVM = pWeapon->GetPlayerOwner() ? pWeapon->GetPlayerOwner()->GetViewModel() : nullptr;
 		if ( pWeapon->m_hExtraWearable.Get() )
 		{
 			pEffectOwnerWM = pWeapon->m_hExtraWearable.Get();
@@ -964,11 +964,11 @@ void CEconEntity::Release( void )
 		// always kill all effects for VM
 		if ( pEffectOwnerVM )
 		{
-			pEffectOwnerVM->ParticleProp()->StopEmission( NULL, false, true );
+			pEffectOwnerVM->ParticleProp()->StopEmission( nullptr, false, true );
 		}
 	}
 
-	pEffectOwnerWM->ParticleProp()->StopEmission( NULL, false, true );
+	pEffectOwnerWM->ParticleProp()->StopEmission( nullptr, false, true );
 
 #endif
 	if ( m_hViewmodelAttachment )
@@ -1070,7 +1070,7 @@ void CEconEntity::OnDataChanged( DataUpdateType_t updateType )
 void CEconEntity::UpdateAttachmentModels( void )
 {
 	CEconItemView *pItem = GetAttributeContainer()->GetItem();
-	GameItemDefinition_t *pItemDef = pItem && pItem->IsValid() ? pItem->GetStaticData() : NULL;
+	GameItemDefinition_t *pItemDef = pItem && pItem->IsValid() ? pItem->GetStaticData() : nullptr;
 
 	// Update the state of additional model attachments
 	m_vecAttachedModels.Purge();
@@ -1340,7 +1340,7 @@ bool CEconEntity::InternalFireEvent( const Vector& origin, const QAngle& angles,
 //-----------------------------------------------------------------------------
 bool CEconEntity::UsesFlexDelayedWeights()
 {
-	return m_flFlexDelayedWeight != NULL;
+	return m_flFlexDelayedWeight != nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1580,7 +1580,7 @@ void CEconEntity::UpdateSingleParticleSystem( bool bVisible, const attachedparti
 		return;
 
 	C_BaseEntity *pEffectOwnerWM = this;
-	C_BaseEntity *pEffectOwnerVM = NULL;
+	C_BaseEntity *pEffectOwnerVM = nullptr;
 	
 	bool bExtraWearable = false;
 	bool bExtraWearableVM = false;
@@ -1588,7 +1588,7 @@ void CEconEntity::UpdateSingleParticleSystem( bool bVisible, const attachedparti
 	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* >( this );
 	if ( pWeapon )
 	{
-		pEffectOwnerVM = pWeapon->GetPlayerOwner() ? pWeapon->GetPlayerOwner()->GetViewModel() : NULL;
+		pEffectOwnerVM = pWeapon->GetPlayerOwner() ? pWeapon->GetPlayerOwner()->GetViewModel() : nullptr;
 		if ( pWeapon->m_hExtraWearable.Get() )
 		{
 			pEffectOwnerWM = pWeapon->m_hExtraWearable.Get();
@@ -1658,7 +1658,7 @@ void CEconEntity::UpdateSingleParticleSystem( bool bVisible, const attachedparti
 		V_strcat_safe( pszTempNameVM, "_vm" );
 		
 		// VM doesn't exist so fall back to regular
-		if ( g_pParticleSystemMgr->FindParticleSystem( pszTempNameVM ) == NULL )
+		if ( g_pParticleSystemMgr->FindParticleSystem( pszTempNameVM ) == nullptr )
 		{
 			V_strcpy_safe( pszTempNameVM, pszSystemName );
 			bHasUniqueVMEffect = false;
@@ -1671,7 +1671,7 @@ void CEconEntity::UpdateSingleParticleSystem( bool bVisible, const attachedparti
 	}
 
 	// Check that the effect is valid
-	if ( g_pParticleSystemMgr->FindParticleSystem( pszSystemName ) == NULL  )
+	if ( g_pParticleSystemMgr->FindParticleSystem( pszSystemName ) == nullptr  )
 		return;
 
 	if ( iAttachment != INVALID_PARTICLE_ATTACHMENT )
@@ -1714,7 +1714,7 @@ void CEconEntity::UpdateSingleParticleSystem( bool bVisible, const attachedparti
 
 	if ( bVisible && pEffectOwner )
 	{
-		HPARTICLEFFECT pEffect = NULL;
+		HPARTICLEFFECT pEffect = nullptr;
 		// We can't have fastcull on if we want particles attached to us
 		//if ( !bIsVM )
 		{
@@ -1777,7 +1777,7 @@ IMaterial* CEconEntity::GetEconWeaponMaterialOverride( int iTeam )
 	if ( iTeam >= 0 && iTeam < TEAM_VISUAL_SECTIONS && m_MaterialOverrides[ iTeam ].IsValid() )
 		return m_MaterialOverrides[ iTeam ];
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1833,7 +1833,7 @@ bool CEconEntity::IsTransparent( void )
 //-----------------------------------------------------------------------------
 bool CEconEntity::ViewModel_IsTransparent( void )
 {
-	if ( m_hViewmodelAttachment != NULL && m_hViewmodelAttachment->IsTransparent() )
+	if ( m_hViewmodelAttachment != nullptr && m_hViewmodelAttachment->IsTransparent() )
 	{
 		return true;
 	}
@@ -1845,7 +1845,7 @@ bool CEconEntity::ViewModel_IsTransparent( void )
 //-----------------------------------------------------------------------------
 bool CEconEntity::ViewModel_IsUsingFBTexture( void )
 {
-	if ( m_hViewmodelAttachment != NULL && m_hViewmodelAttachment->UsesPowerOfTwoFrameBufferTexture() )
+	if ( m_hViewmodelAttachment != nullptr && m_hViewmodelAttachment->UsesPowerOfTwoFrameBufferTexture() )
 	{
 		return true;
 	}
@@ -1858,7 +1858,7 @@ bool CEconEntity::ViewModel_IsUsingFBTexture( void )
 bool CEconEntity::IsOverridingViewmodel( void )
 {
 	bool bUseOverride = (GetTeamNumber() >= 0 && GetTeamNumber() < TEAM_VISUAL_SECTIONS) && m_MaterialOverrides[GetTeamNumber()].IsValid();
-	bUseOverride = bUseOverride || (m_hViewmodelAttachment != NULL) || ( m_AttributeManager.GetItem()->GetStaticData()->GetNumAttachedModels( GetTeamNumber() ) > 0 );
+	bUseOverride = bUseOverride || (m_hViewmodelAttachment != nullptr) || ( m_AttributeManager.GetItem()->GetStaticData()->GetNumAttachedModels( GetTeamNumber() ) > 0 );
 	return bUseOverride;
 }
 
@@ -1884,10 +1884,10 @@ int	CEconEntity::DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags
 	{
 		// If there is some other material override, it's probably the client asking for us to render invuln or the 
 		// spy cloaking. Those are way more important than ours, so do them instead.
-		IMaterial* pOverrideMaterial = NULL;
+		IMaterial* pOverrideMaterial = nullptr;
 		OverrideType_t nDontcare = OVERRIDE_NORMAL;
 		modelrender->GetMaterialOverride( &pOverrideMaterial, &nDontcare );
-		bool bIgnoreOverride = pOverrideMaterial != NULL;
+		bool bIgnoreOverride = pOverrideMaterial != nullptr;
 
 		bUseOverride = !bIgnoreOverride && (GetTeamNumber() >= 0 && GetTeamNumber() < TEAM_VISUAL_SECTIONS) && m_MaterialOverrides[GetTeamNumber()].IsValid();
 		if ( bUseOverride )
@@ -1906,7 +1906,7 @@ int	CEconEntity::DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags
 		// if we are attached to the hands, then we DO NOT want have an override material when we draw our view model
 		if ( bAttachesToHands && bUseOverride )
 		{
-			modelrender->ForcedMaterialOverride( NULL );
+			modelrender->ForcedMaterialOverride( nullptr );
 			bUseOverride = false;
 		}
 	}
@@ -1918,7 +1918,7 @@ int	CEconEntity::DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags
 
 	if ( bUseOverride )
 	{
-		modelrender->ForcedMaterialOverride( NULL );
+		modelrender->ForcedMaterialOverride( nullptr );
 	}
 
 	return ret;
@@ -2050,7 +2050,7 @@ bool CEconEntity::UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState )
 		}
 
 		// should we override this model bodygroup
-		if ( pStyle->GetBodygroupName() != NULL )
+		if ( pStyle->GetBodygroupName() != nullptr )
 		{
 			int iBodyGroup = pOwner->FindBodygroupByName( pStyle->GetBodygroupName() );
 			if ( iBodyGroup != -1 )

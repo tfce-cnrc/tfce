@@ -121,7 +121,7 @@ CON_COMMAND_F( nb_delete_all, "Delete all non-player NextBot entities.", FCVAR_C
 	if ( !UTIL_IsCommandIssuedByServerAdmin() )
 		return;
 
-	CTeam *team = NULL;
+	CTeam *team = nullptr;
 
 	if ( args.ArgC() == 2 )
 	{
@@ -137,7 +137,7 @@ CON_COMMAND_F( nb_delete_all, "Delete all non-player NextBot entities.", FCVAR_C
 			}
 		}
 
-		if ( team == NULL )
+		if ( team == nullptr )
 		{
 			Msg( "Invalid team '%s'\n", teamName );
 			return;
@@ -207,7 +207,7 @@ CON_COMMAND_F( nb_move_to_cursor, "Tell all NextBots to move to the cursor posit
 bool IgnoreActorsTraceFilterFunction( IHandleEntity *pServerEntity, int contentsMask )
 {
 	CBaseEntity *entity = EntityFromEntityHandle( pServerEntity );
-	return ( entity->MyCombatCharacterPointer() == NULL );	// includes all bots, npcs, players, and TF2 buildings
+	return ( entity->MyCombatCharacterPointer() == nullptr );	// includes all bots, npcs, players, and TF2 buildings
 }
 
 
@@ -217,7 +217,7 @@ bool VisionTraceFilterFunction( IHandleEntity *pServerEntity, int contentsMask )
 {
 	// Honor BlockLOS also to allow seeing through partially-broken doors
 	CBaseEntity *entity = EntityFromEntityHandle( pServerEntity );
-	return ( entity->MyCombatCharacterPointer() == NULL && entity->BlocksLOS() );
+	return ( entity->MyCombatCharacterPointer() == nullptr && entity->BlocksLOS() );
 }
 
 
@@ -227,7 +227,7 @@ bool VisionTraceFilterFunction( IHandleEntity *pServerEntity, int contentsMask )
 NextBotCombatCharacter::NextBotCombatCharacter( void )
 
 {
-	m_lastAttacker = NULL;
+	m_lastAttacker = nullptr;
 	m_didModelChange = false;
 }
 
@@ -257,7 +257,7 @@ void NextBotCombatCharacter::Spawn( void )
 	SetThink( &NextBotCombatCharacter::DoThink );
 	SetNextThink( gpGlobals->curtime );
 
-	m_lastAttacker = NULL;
+	m_lastAttacker = nullptr;
 }
 
 
@@ -318,7 +318,7 @@ void NextBotCombatCharacter::Touch( CBaseEntity *other )
 		result = GetTouchTrace();
 
 		// OnContact refers to *physical* contact, not triggers or other non-physical entities
-		if ( result.DidHit() || other->MyCombatCharacterPointer() != NULL )
+		if ( result.DidHit() || other->MyCombatCharacterPointer() != nullptr )
 		{
 			OnContact( other, &result );
 		}
@@ -421,7 +421,7 @@ void NextBotCombatCharacter::Event_Killed( const CTakeDamageInfo &info )
 	// Advance life state to dying
 	m_lifeState = LIFE_DYING;
 
-	if ( GetOwnerEntity() != NULL )
+	if ( GetOwnerEntity() != nullptr )
 	{
 		GetOwnerEntity()->DeathNotice( this );
 	}

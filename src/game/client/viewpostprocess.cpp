@@ -138,7 +138,7 @@ static void DrawClippedScreenSpaceRectangle(
 	// destx+width-1, desty+height-1
 	int src_texture_width, int src_texture_height,		// needed for fixup
 	ClipBox const *clipbox,
-	void *pClientRenderable = NULL )
+	void *pClientRenderable = nullptr )
 {
 	if (clipbox)
 	{
@@ -181,15 +181,15 @@ static void DrawClippedScreenSpaceRectangle(
 
 
 void ApplyPostProcessingPasses(PostProcessingPass *pass_list, // table of effects to apply
-							   ClipBox const *clipbox=0,	// clipping box for these effects
-							   ClipBox *dest_coords_out=0)	// receives dest coords of last blit
+							   ClipBox const *clipbox=nullptr,	// clipping box for these effects
+							   ClipBox *dest_coords_out=nullptr)	// receives dest coords of last blit
 {
 	CMatRenderContextPtr pRenderContext( materials );
 	ITexture *pSaveRenderTarget = pRenderContext->GetRenderTarget();
 	int pcount=0;
 	if ( debug_postproc.GetInt() == 1 ) 
 	{
-		pRenderContext->SetRenderTarget(NULL);
+		pRenderContext->SetRenderTarget(nullptr);
 		int dest_width,dest_height;
 		pRenderContext->GetRenderTargetDimensions( dest_width, dest_height );
 		pRenderContext->Viewport( 0, 0, dest_width, dest_height );
@@ -210,12 +210,12 @@ void ApplyPostProcessingPasses(PostProcessingPass *pass_list, // table of effect
 			do_it=! ((pass_list->cvar_to_test)->GetBool());
 			break;
 		}
-		if ((pass_list->dest_rendering_target==0) && (debug_postproc.GetInt() == 1))
+		if ((pass_list->dest_rendering_target==nullptr) && (debug_postproc.GetInt() == 1))
 			do_it=0;
 		if (do_it)
 		{
-			ClipBox const *cb=0;
-			if (pass_list->dest_rendering_target==0)
+			ClipBox const *cb=nullptr;
+			if (pass_list->dest_rendering_target==nullptr)
 			{
 				cb=clipbox;
 			}
@@ -238,7 +238,7 @@ void ApplyPostProcessingPasses(PostProcessingPass *pass_list, // table of effect
 			}
 			else
 			{
-				pRenderContext->SetRenderTarget( NULL );
+				pRenderContext->SetRenderTarget( nullptr );
 			}
 			int dest_width,dest_height;
 			pRenderContext->GetRenderTargetDimensions( dest_width, dest_height );
@@ -259,7 +259,7 @@ void ApplyPostProcessingPasses(PostProcessingPass *pass_list, // table of effect
 					0,0,ssrc_width,ssrc_height,src_width,src_height,cb);
 				if ((pass_list->dest_rendering_target) && (debug_postproc.GetInt() == 1))
 				{
-					pRenderContext->SetRenderTarget(NULL);
+					pRenderContext->SetRenderTarget(nullptr);
 					int row=pcount/2;
 					int col=pcount %2;
 					int vdest_width,vdest_height;
@@ -273,7 +273,7 @@ void ApplyPostProcessingPasses(PostProcessingPass *pass_list, // table of effect
 			else
 			{
 				// just draw the whole source
-				if ((pass_list->dest_rendering_target==0) && split_postproc.GetInt())
+				if ((pass_list->dest_rendering_target==nullptr) && split_postproc.GetInt())
 				{
 					DrawClippedScreenSpaceRectangle(src_mat,0,0,dest_width/2,dest_height,
 						0,0,.5,1,1,1,cb);
@@ -285,7 +285,7 @@ void ApplyPostProcessingPasses(PostProcessingPass *pass_list, // table of effect
 				}
 				if ((pass_list->dest_rendering_target) && (debug_postproc.GetInt() == 1))
 				{
-					pRenderContext->SetRenderTarget(NULL);
+					pRenderContext->SetRenderTarget(nullptr);
 					int row=pcount/4;
 					int col=pcount %4;
 					//int dest_width,dest_height;
@@ -315,19 +315,19 @@ PostProcessingPass HDRFinal_Float[] =
 	PPP_PROCESS_SRCTEXTURE( "dev/downsample", "_rt_FullFrameFB", "_rt_SmallFB0" ),
 	PPP_PROCESS_SRCTEXTURE( "dev/blurfilterx", "_rt_SmallFB0", "_rt_SmallFB1" ),
  	PPP_PROCESS_SRCTEXTURE( "dev/blurfiltery", "_rt_SmallFB1", "_rt_SmallFB0" ),
- 	PPP_PROCESS_SRCTEXTURE("dev/floattoscreen_combine","_rt_FullFrameFB",NULL),
+ 	PPP_PROCESS_SRCTEXTURE("dev/floattoscreen_combine","_rt_FullFrameFB",nullptr),
 	PPP_END
 };
 
 PostProcessingPass HDRFinal_Float_NoBloom[] =
 {
-	PPP_PROCESS_SRCTEXTURE("dev/copyfullframefb", "_rt_FullFrameFB",NULL),
+	PPP_PROCESS_SRCTEXTURE("dev/copyfullframefb", "_rt_FullFrameFB",nullptr),
 	PPP_END
 };
 
 PostProcessingPass HDRSimulate_NonHDR[] =
 {
-	PPP_PROCESS("dev/copyfullframefb_vanilla",NULL),
+	PPP_PROCESS("dev/copyfullframefb_vanilla",nullptr),
 	PPP_END
 };
 
@@ -427,9 +427,9 @@ void CHistogram_entry_t::IssueQuery( int frm_num )
 
 	// First, set stencil bits where the colors match
 	IMaterial *test_mat=materials->FindMaterial( "dev/lumcompare", TEXTURE_GROUP_OTHER, true );
-	IMaterialVar *pMinVar = test_mat->FindVar( "$C0_X", NULL );
+	IMaterialVar *pMinVar = test_mat->FindVar( "$C0_X", nullptr );
 	pMinVar->SetFloatValue( flTestRangeMin );
-	IMaterialVar *pMaxVar = test_mat->FindVar( "$C0_Y", NULL );
+	IMaterialVar *pMaxVar = test_mat->FindVar( "$C0_Y", nullptr );
 	pMaxVar->SetFloatValue( flTestRangeMax );
 	int scrx_min = FLerp( xl, ( xl + dest_width - 1 ), 0, 1, m_minx );
 	int scrx_max = FLerp( xl, ( xl + dest_width - 1 ), 0, 1, m_maxx );
@@ -458,7 +458,7 @@ void CHistogram_entry_t::IssueQuery( int frm_num )
 	{
 		tscale = pRenderContext->GetToneMappingScaleLinear().x;
 	}
-	IMaterialVar *use_t_scale = test_mat->FindVar( "$C0_Z", NULL );
+	IMaterialVar *use_t_scale = test_mat->FindVar( "$C0_Z", nullptr );
 	use_t_scale->SetFloatValue( tscale );
 
 	m_npixels = ( 1 + scrx_max - scrx_min ) * ( 1 + scry_max - scry_min );
@@ -823,7 +823,7 @@ void CLuminanceHistogramSystem::UpdateLuminanceRanges( void )
 	// Force fallback to original tone mapping algorithm for these mods //
 	//==================================================================//
 	static bool s_bFirstTime = true;
-	if ( engine == NULL )
+	if ( engine == nullptr )
 	{
 		// Force this code to get hit again so we can change algorithm based on the client
 		s_nCurrentBucketAlgorithm = -1;
@@ -1201,14 +1201,14 @@ int   CEnginePostMaterialProxy::s_PostBloomEnable					= 1;
 
 CEnginePostMaterialProxy::CEnginePostMaterialProxy()
 {
-	m_pMaterialParam_AAValues					= NULL;
-	m_pMaterialParam_AAValues2					= NULL;
-	m_pMaterialParam_BloomUVTransform			= NULL;
-	m_pMaterialParam_BloomEnable				= NULL;
-	m_pMaterialParam_ColCorrectEnable			= NULL;
-	m_pMaterialParam_ColCorrectNumLookups		= NULL;
-	m_pMaterialParam_ColCorrectDefaultWeight	= NULL;
-	m_pMaterialParam_ColCorrectLookupWeights	= NULL;
+	m_pMaterialParam_AAValues					= nullptr;
+	m_pMaterialParam_AAValues2					= nullptr;
+	m_pMaterialParam_BloomUVTransform			= nullptr;
+	m_pMaterialParam_BloomEnable				= nullptr;
+	m_pMaterialParam_ColCorrectEnable			= nullptr;
+	m_pMaterialParam_ColCorrectNumLookups		= nullptr;
+	m_pMaterialParam_ColCorrectDefaultWeight	= nullptr;
+	m_pMaterialParam_ColCorrectLookupWeights	= nullptr;
 }
 
 CEnginePostMaterialProxy::~CEnginePostMaterialProxy()
@@ -1249,8 +1249,8 @@ void CEnginePostMaterialProxy::OnBind( C_BaseEntity *pEnt )
 
 IMaterial *CEnginePostMaterialProxy::GetMaterial()
 {
-	if ( m_pMaterialParam_AAValues == NULL)
-		return NULL;
+	if ( m_pMaterialParam_AAValues == nullptr)
+		return nullptr;
 
 	return m_pMaterialParam_AAValues->GetOwningMaterial();
 }
@@ -1317,7 +1317,7 @@ EXPOSE_INTERFACE( CEnginePostMaterialProxy, IMaterialProxy, "engine_post" IMATER
 static void DrawBloomDebugBoxes( IMatRenderContext *pRenderContext )
 {
 	// draw inset rects which should have a centered bloom 
-	pRenderContext->SetRenderTarget(NULL);
+	pRenderContext->SetRenderTarget(nullptr);
 	int dest_width, dest_height;
 	pRenderContext->GetRenderTargetDimensions( dest_width, dest_height );
 
@@ -1507,7 +1507,7 @@ static void Generate8BitBloomTexture( IMatRenderContext *pRenderContext, float f
 
 	// Gaussian blur y rt1 to rt0
 	SetRenderTargetAndViewPort( dest_rt0 );
-	IMaterialVar *pBloomAmountVar = yblur_mat->FindVar( "$bloomamount", NULL );
+	IMaterialVar *pBloomAmountVar = yblur_mat->FindVar( "$bloomamount", nullptr );
 	pBloomAmountVar->SetFloatValue( flBloomScale );
 	pRenderContext->DrawScreenSpaceRectangle(	yblur_mat, 0, 0, nSrcWidth / 4, nSrcHeight / 4,
 												0, 0, nSrcWidth / 4 - 1, nSrcHeight / 4 - 1,
@@ -2375,7 +2375,7 @@ void DoEnginePostProcessing( int x, int y, int w, int h, bool bFlashlightIsOn, b
 			
 			IMaterial *pBloomMaterial;
 			pBloomMaterial = materials->FindMaterial( "dev/floattoscreen_combine", "" );
-			IMaterialVar *pBloomAmountVar = pBloomMaterial->FindVar( "$bloomamount", NULL );
+			IMaterialVar *pBloomAmountVar = pBloomMaterial->FindVar( "$bloomamount", nullptr );
 			pBloomAmountVar->SetFloatValue( flBloomScale );
 			
 			PostProcessingPass* selectedHDR;
@@ -2413,7 +2413,7 @@ void DoEnginePostProcessing( int x, int y, int w, int h, bool bFlashlightIsOn, b
 				ApplyPostProcessingPasses(selectedHDR);
 			}
 
-			pRenderContext->SetRenderTarget(NULL);
+			pRenderContext->SetRenderTarget(nullptr);
 			if ( mat_show_histogram.GetInt() && (engine->GetDXSupportLevel()>=90))
 				g_HDR_HistogramSystem.DisplayHistogram();
 			if ( mat_dynamic_tonemapping.GetInt() )
@@ -2423,7 +2423,7 @@ void DoEnginePostProcessing( int x, int y, int w, int h, bool bFlashlightIsOn, b
 									 MIN( flAutoExposureMax, 0.023 / avg_lum ));
 				SetToneMapScale( pRenderContext, scalevalue, flAutoExposureMin, flAutoExposureMax );
 			}
-			pRenderContext->SetRenderTarget( NULL );
+			pRenderContext->SetRenderTarget( nullptr );
 			break;
 		}
 	}
@@ -2446,7 +2446,7 @@ private:
 
 CMotionBlurMaterialProxy::CMotionBlurMaterialProxy()
 {
-	m_pMaterialParam = NULL;
+	m_pMaterialParam = nullptr;
 }
 
 CMotionBlurMaterialProxy::~CMotionBlurMaterialProxy()
@@ -2467,7 +2467,7 @@ bool CMotionBlurMaterialProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues
 
 void CMotionBlurMaterialProxy::OnBind( C_BaseEntity *pEnt )
 {
-	if ( m_pMaterialParam != NULL )
+	if ( m_pMaterialParam != nullptr )
 	{
 		m_pMaterialParam->SetVecValue( g_vMotionBlurValues, 4 );
 	}
@@ -2475,8 +2475,8 @@ void CMotionBlurMaterialProxy::OnBind( C_BaseEntity *pEnt )
 
 IMaterial *CMotionBlurMaterialProxy::GetMaterial()
 {
-	if ( m_pMaterialParam == NULL)
-		return NULL;
+	if ( m_pMaterialParam == nullptr)
+		return nullptr;
 
 	return m_pMaterialParam->GetOwningMaterial();
 }
@@ -2776,7 +2776,7 @@ void DoImageSpaceMotionBlur( const CViewSetup &viewBlur, int x, int y, int w, in
 		//SetRenderTargetAndViewPort( dest_rt0 );
 		//pRenderContext->PopRenderTargetAndViewport();
 
-		if ( pMatMotionBlur != NULL )
+		if ( pMatMotionBlur != nullptr )
 		{
 			pRenderContext->DrawScreenSpaceRectangle(
 				pMatMotionBlur,

@@ -67,10 +67,10 @@ class HTMLPopup : public vgui::Frame
 		Frame *m_pParent;
 	};
 public:
-	HTMLPopup( Panel *parent, const char *pchURL, const char *pchTitle ) : Frame( NULL, "HtmlPopup", true )
+	HTMLPopup( Panel *parent, const char *pchURL, const char *pchTitle ) : Frame( nullptr, "HtmlPopup", true )
 	{
 		m_pHTML = new PopupHTML( this, "htmlpopupchild", true, true );
-		m_pHTML->OpenURL( pchURL, NULL, false );
+		m_pHTML->OpenURL( pchURL, nullptr, false );
 		SetTitle( pchTitle, true );
 	}
 
@@ -154,7 +154,7 @@ m_HideTooltip( this, &HTML::BrowserHideToolTip )
 	if ( m_SteamAPIContext.SteamHTMLSurface() )
 	{
 		m_SteamAPIContext.SteamHTMLSurface()->Init();
-		SteamAPICall_t hSteamAPICall = m_SteamAPIContext.SteamHTMLSurface()->CreateBrowser( surface()->GetWebkitHTMLUserAgentString(), NULL );
+		SteamAPICall_t hSteamAPICall = m_SteamAPIContext.SteamHTMLSurface()->CreateBrowser( surface()->GetWebkitHTMLUserAgentString(), nullptr );
 		m_SteamCallResultBrowserReady.Set( hSteamAPICall, this, &HTML::OnBrowserReady );
 	}
 	else
@@ -389,12 +389,12 @@ void HTML::PostURL(const char *URL, const char *pchPostData, bool force)
 			Q_snprintf(htmlLocation, sizeof(htmlLocation), "file://%s", fileLocation);
 	
 			if (m_SteamAPIContext.SteamHTMLSurface())
-				m_SteamAPIContext.SteamHTMLSurface()->LoadURL( m_unBrowserHandle, htmlLocation, NULL );
+				m_SteamAPIContext.SteamHTMLSurface()->LoadURL( m_unBrowserHandle, htmlLocation, nullptr );
 		}
 		else
 		{
 			if (m_SteamAPIContext.SteamHTMLSurface())
-				m_SteamAPIContext.SteamHTMLSurface()->LoadURL( m_unBrowserHandle, URL, NULL );
+				m_SteamAPIContext.SteamHTMLSurface()->LoadURL( m_unBrowserHandle, URL, nullptr );
 		}
 	}
 	else
@@ -408,7 +408,7 @@ void HTML::PostURL(const char *URL, const char *pchPostData, bool force)
 		else
 		{			
 			if (m_SteamAPIContext.SteamHTMLSurface())
-				m_SteamAPIContext.SteamHTMLSurface()->LoadURL( m_unBrowserHandle, URL, NULL );
+				m_SteamAPIContext.SteamHTMLSurface()->LoadURL( m_unBrowserHandle, URL, nullptr );
 		}
 	}
 }
@@ -522,7 +522,7 @@ ISteamHTMLSurface::EHTMLMouseButton ConvertMouseCodeToCEFCode( MouseCode code )
 //-----------------------------------------------------------------------------
 void HTML::OnMousePressed(MouseCode code)
 {
-	m_sDragURL = NULL;
+	m_sDragURL = nullptr;
 
 	// mouse4 = back button
 	if ( code == MOUSE_4 )
@@ -588,13 +588,13 @@ void HTML::OnMouseReleased(MouseCode code)
 			// post the text as a drag drop to the target panel
 			KeyValuesAD kv( "DragDrop" );
 			if ( ipanel()->RequestInfo( input()->GetMouseOver(), kv )
-				&& kv->GetPtr( "AcceptPanel" ) != NULL )
+				&& kv->GetPtr( "AcceptPanel" ) != nullptr )
 			{
 				VPANEL vpanel = (VPANEL)kv->GetPtr( "AcceptPanel" );
 				ivgui()->PostMessage( vpanel, new KeyValues( "DragDrop", "text", m_sDragURL.Get() ), GetVPanel() );
 			}
 		}
-		m_sDragURL = NULL;
+		m_sDragURL = nullptr;
 	}
 
 	if (m_SteamAPIContext.SteamHTMLSurface())
@@ -623,7 +623,7 @@ void HTML::OnCursorMoved(int x,int y)
 			// we're not over any vgui window, switch to the OS implementation of drag/drop
 			// BR FIXME
 //			surface()->StartDragDropText( m_sDragURL );
-			m_sDragURL = NULL;
+			m_sDragURL = nullptr;
 		}
 	}
 
@@ -1101,7 +1101,7 @@ void HTML::OnCommand( const char *pchCommand )
 //-----------------------------------------------------------------------------
 void HTML::OnFileSelected( const char *pchSelectedFile )
 {
-	const char *ppchSelectedFiles[] = { pchSelectedFile, NULL };
+	const char *ppchSelectedFiles[] = { pchSelectedFile, nullptr };
 	if (m_SteamAPIContext.SteamHTMLSurface())
 		m_SteamAPIContext.SteamHTMLSurface()->FileLoadDialogResponse( m_unBrowserHandle , ppchSelectedFiles );
 
@@ -1114,7 +1114,7 @@ void HTML::OnFileSelected( const char *pchSelectedFile )
 void HTML::OnFileSelectionCancelled()
 {
 	if (m_SteamAPIContext.SteamHTMLSurface())
-		m_SteamAPIContext.SteamHTMLSurface()->FileLoadDialogResponse( m_unBrowserHandle, NULL );
+		m_SteamAPIContext.SteamHTMLSurface()->FileLoadDialogResponse( m_unBrowserHandle, nullptr );
 
 	m_hFileOpenDialog->Close();
 }
@@ -1579,7 +1579,7 @@ void HTML::BrowserFileLoadDialog( HTML_FileOpenDialog_t *pCmd )
 	if ( m_hFileOpenDialog.Get() )
 	{
 		delete m_hFileOpenDialog.Get();
-		m_hFileOpenDialog = NULL;
+		m_hFileOpenDialog = nullptr;
 	}
 	m_hFileOpenDialog = new FileOpenDialog( this, pCmd->pchTitle, true );
 	m_hFileOpenDialog->SetStartDirectory( pCmd->pchInitialFile );
