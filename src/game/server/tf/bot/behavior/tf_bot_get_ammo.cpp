@@ -36,7 +36,7 @@ public:
 
 	bool IsSelected( const CBaseEntity *constCandidate ) const override
 	{
-		CBaseEntity *candidate = const_cast< CBaseEntity * >( constCandidate );
+		auto *candidate = const_cast< CBaseEntity * >( constCandidate );
 
 		m_ammoArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( candidate->WorldSpaceCenter() );
 		if ( !m_ammoArea )
@@ -88,7 +88,7 @@ public:
 				// unless we have no sentry yet, then we need to leech off of buddy's dispenser to get started
 				if ( !m_me->IsPlayerClass( TF_CLASS_ENGINEER ) || ( (CBaseObject *)candidate )->GetUpgradeLevel() >= 3 || !m_me->GetObjectOfType( OBJ_SENTRYGUN ) )
 				{
-					CBaseObject	*dispenser = (CBaseObject *)candidate;
+					auto	*dispenser = (CBaseObject *)candidate;
 					if ( !dispenser->IsBuilding() && !dispenser->IsDisabled() )
 					{
 						return true;

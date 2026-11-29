@@ -65,7 +65,7 @@ static inline void RecordMuzzleFlash( const Vector &start, const QAngle &angles,
 
 	if ( clienttools->IsInRecordingMode() )
 	{
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_MUZZLE_FLASH );
  		msg->SetString( "name", "TE_MuzzleFlash" );

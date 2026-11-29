@@ -558,7 +558,7 @@ CTFTeamStatusPlayerPanel *CTFTeamStatus::GetOrAddPanel( int iPanelIndex )
 		return m_PlayerPanels[iPanelIndex];
 	}
 	Assert( iPanelIndex == m_PlayerPanels.Count() );
-	CTFTeamStatusPlayerPanel *pPanel = new CTFTeamStatusPlayerPanel( this, VarArgs( "playerpanel%d", iPanelIndex ) );
+	auto *pPanel = new CTFTeamStatusPlayerPanel( this, VarArgs( "playerpanel%d", iPanelIndex ) );
 	if ( m_pPlayerPanelKVs )
 	{
 		pPanel->ApplySettings( m_pPlayerPanelKVs );

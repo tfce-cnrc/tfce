@@ -141,7 +141,7 @@ void CReplayBrowserBasePage::OnCommand( const char *pCommand )
 		// Get rid of preview panel
 		m_pReplayList->ClearPreviewPanel();
 
-		QueryableReplayItemHandle_t hReplayItem = (QueryableReplayItemHandle_t)atoi( pCommand + 7 );
+		auto hReplayItem = (QueryableReplayItemHandle_t)atoi( pCommand + 7 );
 		IReplayItemManager *pItemManager;
 		IQueryableReplayItem *pReplayItem = FindReplayItem( hReplayItem, &pItemManager );		Assert( pReplayItem );
 		if ( pReplayItem )

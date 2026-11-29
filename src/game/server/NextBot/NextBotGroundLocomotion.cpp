@@ -531,7 +531,7 @@ bool NextBotGroundLocomotion::DetectCollision( trace_t *pTrace, int &recursionLi
 		GetBot()->OnContact( pTrace->m_pEnt, pTrace );
 	}
 
-	INextBot *them = dynamic_cast< INextBot * >( pTrace->m_pEnt );
+	auto *them = dynamic_cast< INextBot * >( pTrace->m_pEnt );
 	if ( them && them->ShouldTouch( m_nextBot ) )
 	{
 		/// @todo construct mirror of trace

@@ -300,13 +300,13 @@ void CTestItemDialog::Close( void )
 void CTestItemDialog::CloseAndUpdateItem( void )
 {
 	// We're going to assemble a KV block that describes this test item
-	KeyValues *kv = new KeyValues( "SetTestItemKVs" );
+	auto *kv = new KeyValues( "SetTestItemKVs" );
 	kv->SetInt( "item_type", m_iItemType );
 	kv->SetString( "model_player", m_szRelativePath );
 	kv->SetBool( "test_existing_item", false );
 	kv->SetInt( "attach_to_hands", (m_iItemType == TI_TYPE_WEAPON) );
 	
-	KeyValues *pKVModels = new KeyValues( "model_player_per_class" );
+	auto *pKVModels = new KeyValues( "model_player_per_class" );
 	kv->AddSubKey( pKVModels );
 	const char *pFilename = V_UnqualifiedFileName( m_szRelativePath );
 	if ( pFilename)
@@ -324,7 +324,7 @@ void CTestItemDialog::CloseAndUpdateItem( void )
 		}
 	}			
 
-	KeyValues *pkvVisuals = new KeyValues( g_TeamVisualSections[0] ),
+	auto *pkvVisuals = new KeyValues( g_TeamVisualSections[0] ),
 			  *pkvPlayerBodyGroups = new KeyValues( "player_bodygroups" );
 
 	kv->AddSubKey( pkvVisuals );
@@ -332,7 +332,7 @@ void CTestItemDialog::CloseAndUpdateItem( void )
 
 	for ( int i = 0; i < TI_HIDEBG_COUNT; i++ )
 	{
-		KeyValues *pKVBG = new KeyValues( g_pszTestItemHideBodygroup[i] );
+		auto *pKVBG = new KeyValues( g_pszTestItemHideBodygroup[i] );
 		pKVBG->SetInt( nullptr, m_pBodygroupCheckButtons[i]->IsSelected() ? 0 : 1 );
 		pkvPlayerBodyGroups->AddSubKey( pKVBG );
 	}
@@ -530,7 +530,7 @@ void CTestItemDialog::SetupItemComboBox( vgui::ComboBox *pComboBox )
 	int iReplacements = ((CTestItemRoot*)GetParent())->FindReplaceableItemsForSelectedClass( &vecDefs, m_iItemType == TI_TYPE_WEAPON );
 	if ( iReplacements )
 	{
-		KeyValues *pKeyValues = new KeyValues( "data" );
+		auto *pKeyValues = new KeyValues( "data" );
 		pKeyValues->SetInt( "item", INVALID_ITEM_DEF_INDEX );
 		pComboBox->AddItem( "#IT_ItemReplaced_Select", pKeyValues );
 
@@ -584,7 +584,7 @@ void CTestItemDialog::SetupPaintColorComboBox( void )
 {
 	m_pPaintColorComboBox->RemoveAll();
 
-	KeyValues *pKeyValues = new KeyValues( "data" );
+	auto *pKeyValues = new KeyValues( "data" );
 	pKeyValues->SetInt( "paintcan_index", 0 );
 	m_pPaintColorComboBox->AddItem( "#IT_PaintNone", pKeyValues );
 
@@ -594,7 +594,7 @@ void CTestItemDialog::SetupPaintColorComboBox( void )
 	{
 		const CEconItemDefinition *pDef = mapItemDefs[i];
 
-		const CEconTool_PaintCan *pEconToolPaintCan = pDef->GetTypedEconTool<CEconTool_PaintCan>();
+		const auto *pEconToolPaintCan = pDef->GetTypedEconTool<CEconTool_PaintCan>();
 		if ( !pEconToolPaintCan )
 			continue;
 
@@ -613,7 +613,7 @@ void CTestItemDialog::SetupUnusualEffectComboBox( void )
 {
 	m_pUnusualEffectComboBox->RemoveAll();
 
-	KeyValues *pKeyValues = new KeyValues( "data" );
+	auto *pKeyValues = new KeyValues( "data" );
 	pKeyValues->SetInt( "unusual_index", 0 );
 	m_pUnusualEffectComboBox->AddItem( "#IT_UnusualNone", pKeyValues );
 
@@ -703,7 +703,7 @@ void CTestItemDialog::SetEntryStep( testitem_entrysteps_t iStep )
 //-----------------------------------------------------------------------------
 void CTestItemDialog::OnTextChanged( KeyValues *data )
 {
-	Panel *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
+	auto *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
 	if ( pPanel == m_pExistingItemComboBox )
 	{
 		if ( m_iItemType != TI_TYPE_WEAPON )

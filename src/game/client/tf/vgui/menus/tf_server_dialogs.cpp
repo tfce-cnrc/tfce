@@ -68,7 +68,7 @@ void TFServerBrowser_Connect( const gameserveritem_t &server )
 {
 	if ( server.m_bPassword )
 	{
-		CTFServerPasswordDialog *pDialog = new CTFServerPasswordDialog( server );
+		auto *pDialog = new CTFServerPasswordDialog( server );
 		pDialog->ShowDialog();
 		pDialog->DoModal();
 		return;
@@ -386,7 +386,7 @@ void CTFServerInfoDialog::PlayersRefreshComplete()
 	FOR_EACH_VEC( m_vecPendingPlayers, i )
 	{
 		int nMinutes = (int)( m_vecPendingPlayers[i].m_flTimePlayed / 60.0f );
-		KeyValues *pData = new KeyValues( "player" );
+		auto *pData = new KeyValues( "player" );
 		pData->SetString( "name", m_vecPendingPlayers[i].m_strName.Get() );
 		pData->SetInt( "score", m_vecPendingPlayers[i].m_nScore );
 		pData->SetString( "time", CFmtStr( "%d:%02d", nMinutes / 60, nMinutes % 60 ) );

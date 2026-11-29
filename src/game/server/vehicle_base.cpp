@@ -86,7 +86,7 @@ CPropVehicle::~CPropVehicle ()
 //-----------------------------------------------------------------------------
 void CPropVehicle::Spawn( )
 {
-	CFourWheelServerVehicle *pServerVehicle = dynamic_cast<CFourWheelServerVehicle*>(GetServerVehicle());
+	auto *pServerVehicle = dynamic_cast<CFourWheelServerVehicle*>(GetServerVehicle());
 	m_VehiclePhysics.SetOuter( this, pServerVehicle );
 
 	// NOTE: The model has to be set before we can spawn vehicle physics
@@ -120,7 +120,7 @@ CON_COMMAND(vehicle_flushscript, "Flush and reload all vehicle scripts")
 //-----------------------------------------------------------------------------
 int CPropVehicle::Restore( IRestore &restore )
 {
-	CFourWheelServerVehicle *pServerVehicle = dynamic_cast<CFourWheelServerVehicle*>(GetServerVehicle());
+	auto *pServerVehicle = dynamic_cast<CFourWheelServerVehicle*>(GetServerVehicle());
 	m_VehiclePhysics.SetOuter( this, pServerVehicle );
 	return BaseClass::Restore( restore );
 }
@@ -887,7 +887,7 @@ void CPropVehicleDriveable::VPhysicsCollision( int index, gamevcollisionevent_t 
 		return;
 
 	// Ignore func_breakables
-	CBreakable *pBreakable = dynamic_cast<CBreakable *>(pHitEntity);
+	auto *pBreakable = dynamic_cast<CBreakable *>(pHitEntity);
 	if ( pBreakable )
 	{
 		// ROBIN: Do we want to only do this on func_breakables that are about to die?

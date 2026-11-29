@@ -72,7 +72,7 @@ void CBuySubMenu::SetVisible( bool state )
 
 	for( int i = 0; i< GetChildCount(); i++ ) // get all the buy buttons to performlayout
 	{
-		MouseOverPanelButton *buyButton = dynamic_cast<MouseOverPanelButton *>(GetChild(i));
+		auto *buyButton = dynamic_cast<MouseOverPanelButton *>(GetChild(i));
 		if ( buyButton )
 		{
 			if( buyButton == m_pFirstButton && state == true )

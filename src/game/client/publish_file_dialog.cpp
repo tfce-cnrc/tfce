@@ -199,7 +199,7 @@ void CFilePublishDialog::ErrorMessage( ErrorCode_t errorCode, KeyValues *pkvToke
 //-----------------------------------------------------------------------------
 void CFilePublishDialog::ErrorMessage( const char *lpszText )
 {
-	vgui::MessageBox *pBox = new vgui::MessageBox( "", lpszText, this );
+	auto *pBox = new vgui::MessageBox( "", lpszText, this );
 	pBox->SetPaintBorderEnabled( false );
 	pBox->SetPaintBackgroundEnabled( true );
 	pBox->SetBgColor( Color(0,0,0,255) ); 
@@ -572,7 +572,7 @@ void CFilePublishDialog::Steam_OnPublishFile( SubmitItemUpdateResult_t *pResult,
 		}
 
 		// Tell our parent what happened
-		KeyValues *pkvActionSignal = new KeyValues( "ChangedFile" );
+		auto *pkvActionSignal = new KeyValues( "ChangedFile" );
 		pkvActionSignal->SetUint64( "nPublishedFileID", m_nFileID );
 		PostActionSignal( pkvActionSignal );
 
@@ -851,7 +851,7 @@ void CFilePublishDialog::OnCommand( const char *command )
 		m_fileOpenMode = FILEOPEN_MAIN_FILE;
 
 		// Create a new dialog
-		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
+		auto *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
 		pDlg->AddFilter( GetFileTypes( IMPORT_FILTER_MAP ), GetFileTypeDescriptions( IMPORT_FILTER_MAP ), true );
 		if ( !FStrEq( publish_file_last_dir.GetString(), "" ) )
 		{
@@ -880,7 +880,7 @@ void CFilePublishDialog::OnCommand( const char *command )
 		m_fileOpenMode = FILEOPEN_MAIN_FILE;
 
 		// Create a new dialog
-		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
+		auto *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
 		pDlg->AddFilter( GetFileTypes( IMPORT_FILTER_OTHER ), GetFileTypeDescriptions( IMPORT_FILTER_OTHER ), true );
 		if ( !FStrEq( publish_file_last_dir.GetString(), "" ) )
 		{
@@ -909,7 +909,7 @@ void CFilePublishDialog::OnCommand( const char *command )
 		m_fileOpenMode = FILEOPEN_PREVIEW;
 		
 		// Create a new dialog
-		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
+		auto *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
 		pDlg->AddFilter( GetPreviewFileTypes(), GetPreviewFileTypeDescriptions(), true );
 		if ( !FStrEq( publish_file_last_dir.GetString(), "" ) )
 		{

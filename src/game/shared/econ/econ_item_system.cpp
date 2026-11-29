@@ -141,7 +141,7 @@ void CEconItemSystem::ReloadWhitelist( void )
 	bool bDefault = true;
 	bool bFoundWhitelist = false;
 
-	KeyValues *pWhitelistKV = new KeyValues( "item_whitelist" );
+	auto *pWhitelistKV = new KeyValues( "item_whitelist" );
 
 #ifdef GAME_DLL
 	if ( mp_tournament.GetBool() && mp_tournament_whitelist.GetString() )

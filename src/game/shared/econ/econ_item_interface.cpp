@@ -324,7 +324,7 @@ bool IEconItemInterface::IsMarketable() const
 			return true;
 
 		// Allow the Giving items (not a wrapped_gift but a gift, ie Secret Saxton, Pile O Gifts, Pallet of Keys)
-		const CEconTool_Gift *pEconToolGift = pItemDef->GetTypedEconTool<CEconTool_Gift>();
+		const auto *pEconToolGift = pItemDef->GetTypedEconTool<CEconTool_Gift>();
 		if ( pEconToolGift )
 			return true;
 	}

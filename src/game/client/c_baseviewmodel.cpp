@@ -292,7 +292,7 @@ int C_BaseViewModel::DrawModel( int flags )
 	if ( flags & STUDIO_RENDER )
 	{
 		// Determine blending amount and tell engine
-		float blend = (float)( GetFxBlend() / 255.0f );
+		auto blend = (float)( GetFxBlend() / 255.0f );
 
 		// Totally gone
 		if ( blend <= 0.0f )

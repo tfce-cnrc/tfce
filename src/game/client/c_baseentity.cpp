@@ -315,7 +315,7 @@ int CRecordingList::Count()
 //-----------------------------------------------------------------------------
 void RecvProxy_AnimTime( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_BaseEntity *pEntity = ( C_BaseEntity * )pStruct;
+	auto *pEntity = ( C_BaseEntity * )pStruct;
 	Assert( pOut == &pEntity->m_flAnimTime );
 
 	int t;
@@ -343,7 +343,7 @@ void RecvProxy_AnimTime( const CRecvProxyData *pData, void *pStruct, void *pOut 
 
 void RecvProxy_SimulationTime( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_BaseEntity *pEntity = ( C_BaseEntity * )pStruct;
+	auto *pEntity = ( C_BaseEntity * )pStruct;
 	Assert( pOut == &pEntity->m_flSimulationTime );
 
 	int t;
@@ -371,7 +371,7 @@ void RecvProxy_SimulationTime( const CRecvProxyData *pData, void *pStruct, void 
 
 void RecvProxy_LocalVelocity( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CBaseEntity *pEnt = (CBaseEntity *)pStruct;
+	auto *pEnt = (CBaseEntity *)pStruct;
 
 	Vector vecVelocity;
 	
@@ -387,7 +387,7 @@ void RecvProxy_ToolRecording( const CRecvProxyData *pData, void *pStruct, void *
 	if ( !ToolsEnabled() )
 		return;
 
-	CBaseEntity *pEnt = (CBaseEntity *)pStruct;
+	auto *pEnt = (CBaseEntity *)pStruct;
 	pEnt->SetToolRecording( pData->m_Value.m_Int != 0 );
 }
 
@@ -4913,7 +4913,7 @@ C_BaseEntity *C_BaseEntity::CreatePredictedEntityByName( const char *classname, 
 	ent->m_PredictableID.SetRaw( testId.GetRaw() );
 
 	// Get a context (mostly for debugging purposes)
-	PredictionContext *context			= new PredictionContext;
+	auto *context			= new PredictionContext;
 	context->m_bActive					= true;
 	context->m_nCreationCommandNumber	= command_number;
 	context->m_nCreationLineNumber		= line;
@@ -6193,7 +6193,7 @@ void C_BaseEntity::RecordToolMessage()
 	if ( HasRecordedThisFrame() )
 		return;
 
-	KeyValues *msg = new KeyValues( "entity_state" );
+	auto *msg = new KeyValues( "entity_state" );
 
 	// Post a message back to all IToolSystems
 	GetToolRecordingState( msg );

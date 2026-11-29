@@ -175,7 +175,7 @@ void CHudScopeCharge::Paint( void )
 		return;
 
 	// Make sure the current weapon is a sniper rifle
-	CTFSniperRifle *pWeapon = assert_cast<CTFSniperRifle*>(pPlayer->GetActiveTFWeapon());
+	auto *pWeapon = assert_cast<CTFSniperRifle*>(pPlayer->GetActiveTFWeapon());
 	if ( !pWeapon )
 		return;
 

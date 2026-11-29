@@ -139,7 +139,7 @@ void CFilterMultiple::Activate( void )
 		if ( m_iFilterName[i] != NULL_STRING )
 		{
 			CBaseEntity *pEntity = gEntList.FindEntityByName( nullptr, m_iFilterName[i] );
-			CBaseFilter *pFilter = dynamic_cast<CBaseFilter *>(pEntity);
+			auto *pFilter = dynamic_cast<CBaseFilter *>(pEntity);
 			if ( pFilter == nullptr )
 			{
 				Warning("filter_multi: Tried to add entity (%s) which is not a filter entity!\n", STRING( m_iFilterName[i] ) );
@@ -167,7 +167,7 @@ bool CFilterMultiple::PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEnti
 		{
 			if (hFilter != nullptr)
 			{
-				CBaseFilter* pFilter = (CBaseFilter *)(hFilter.Get());
+				auto* pFilter = (CBaseFilter *)(hFilter.Get());
 				if (!pFilter->PassesFilter( pCaller, pEntity ) )
 				{
 					return false;
@@ -182,7 +182,7 @@ bool CFilterMultiple::PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEnti
 		{
 			if (hFilter != nullptr)
 			{
-				CBaseFilter* pFilter = (CBaseFilter *)(hFilter.Get());
+				auto* pFilter = (CBaseFilter *)(hFilter.Get());
 				if (pFilter->PassesFilter( pCaller, pEntity ) )
 				{
 					return true;
@@ -207,7 +207,7 @@ bool CFilterMultiple::PassesDamageFilterImpl(const CTakeDamageInfo &info)
 		{
 			if (hFilter != nullptr)
 			{
-				CBaseFilter* pFilter = (CBaseFilter *)(hFilter.Get());
+				auto* pFilter = (CBaseFilter *)(hFilter.Get());
 				if (!pFilter->PassesDamageFilter(info))
 				{
 					return false;
@@ -222,7 +222,7 @@ bool CFilterMultiple::PassesDamageFilterImpl(const CTakeDamageInfo &info)
 		{
 			if (hFilter != nullptr)
 			{
-				CBaseFilter* pFilter = (CBaseFilter *)(hFilter.Get());
+				auto* pFilter = (CBaseFilter *)(hFilter.Get());
 				if (pFilter->PassesDamageFilter(info))
 				{
 					return true;

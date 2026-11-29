@@ -1434,7 +1434,7 @@ bool ForEachPlayer( Functor &func )
 {
 	for( int i=1; i<=gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
+		auto *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 
 		if (player == nullptr)
 			continue;
@@ -1485,7 +1485,7 @@ inline bool ForEachPlayer( IPlayerFunctor &func )
 	
 	for( int i=1; i<=gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
+		auto *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 
 		if (player == nullptr)
 			continue;

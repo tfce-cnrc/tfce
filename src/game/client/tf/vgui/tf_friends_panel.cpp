@@ -350,7 +350,7 @@ void CSteamFriendsListPanel::UpdateFriendsList()
 			if ( potentialFriend.bShow == false )
 				continue;
 
-			CSteamFriendPanel* pNewFriendPanel = new CSteamFriendPanel( this, CFmtStr( "%s", pSteamFriends->GetFriendPersonaName( steamIDFriend ) ) );
+			auto* pNewFriendPanel = new CSteamFriendPanel( this, CFmtStr( "%s", pSteamFriends->GetFriendPersonaName( steamIDFriend ) ) );
 			if ( m_pKVFriendPanel )
 			{
 				pNewFriendPanel->ApplySettings( m_pKVFriendPanel );

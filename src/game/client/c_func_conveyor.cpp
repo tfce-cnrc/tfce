@@ -88,7 +88,7 @@ bool CConveyorMaterialProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 
 C_BaseEntity *CConveyorMaterialProxy::BindArgToEntity( void *pArg )
 {
-	IClientRenderable *pRend = (IClientRenderable *)pArg;
+	auto *pRend = (IClientRenderable *)pArg;
 	return pRend->GetIClientUnknown()->GetBaseEntity();
 }
 
@@ -102,7 +102,7 @@ void CConveyorMaterialProxy::OnBind( void *pC_BaseEntity )
 	if ( !pEntity )
 		return;
 
-	C_FuncConveyor *pConveyor = dynamic_cast<C_FuncConveyor*>(pEntity);
+	auto *pConveyor = dynamic_cast<C_FuncConveyor*>(pEntity);
 
 	if ( !pConveyor )
 		return;

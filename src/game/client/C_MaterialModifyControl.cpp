@@ -278,7 +278,7 @@ bool CMaterialModifyProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 void CMaterialModifyProxy::OnBind( void *pEntity )
 {
 	// Get the modified material vars from the entity input
-	IClientRenderable *pRend = (IClientRenderable *)pEntity;
+	auto *pRend = (IClientRenderable *)pEntity;
 	if ( pRend )
 	{
 		C_BaseEntity *pBaseEntity = pRend->GetIClientUnknown()->GetBaseEntity();
@@ -294,7 +294,7 @@ void CMaterialModifyProxy::OnBind( void *pEntity )
 			for ( C_BaseEntity *pChild = pBaseEntity->FirstMoveChild(); pChild; pChild = pChild->NextMovePeer() )
 			{
 				numChildren++;
-				C_MaterialModifyControl *pControl = dynamic_cast<C_MaterialModifyControl*>( pChild );
+				auto *pControl = dynamic_cast<C_MaterialModifyControl*>( pChild );
 				if ( !pControl )
 					continue;
 
@@ -509,7 +509,7 @@ void CMaterialModifyProxy::OnBindAnimatedTexture( C_MaterialModifyControl *pCont
 //-----------------------------------------------------------------------------
 float CMaterialModifyProxy::GetAnimationStartTime( void* pArg )
 {
-	IClientRenderable *pRend = (IClientRenderable *)pArg;
+	auto *pRend = (IClientRenderable *)pArg;
 	if (!pRend)
 		return 0.0f;
 
@@ -526,7 +526,7 @@ float CMaterialModifyProxy::GetAnimationStartTime( void* pArg )
 //-----------------------------------------------------------------------------
 void CMaterialModifyProxy::AnimationWrapped( void* pArg )
 {
-	IClientRenderable *pRend = (IClientRenderable *)pArg;
+	auto *pRend = (IClientRenderable *)pArg;
 	if (!pRend)
 		return;
 
@@ -633,7 +633,7 @@ void CMaterialModifyAnimatedProxy::OnBind( void *pEntity )
 	pTexture = m_AnimatedTextureVar->GetTextureValue();
 
 	// Get the modified material vars from the entity input
-	IClientRenderable *pRend = (IClientRenderable *)pEntity;
+	auto *pRend = (IClientRenderable *)pEntity;
 	if ( pRend )
 	{
 		C_BaseEntity *pBaseEntity = pRend->GetIClientUnknown()->GetBaseEntity();
@@ -641,7 +641,7 @@ void CMaterialModifyAnimatedProxy::OnBind( void *pEntity )
 		{
 			for ( C_BaseEntity *pChild = pBaseEntity->FirstMoveChild(); pChild; pChild = pChild->NextMovePeer() )
 			{
-				C_MaterialModifyControl *pControl = dynamic_cast<C_MaterialModifyControl*>( pChild );
+				auto *pControl = dynamic_cast<C_MaterialModifyControl*>( pChild );
 				if ( !pControl )
 					continue;
 
@@ -765,7 +765,7 @@ void CMaterialModifyAnimatedProxy::OnBind( void *pEntity )
 //-----------------------------------------------------------------------------
 float CMaterialModifyAnimatedProxy::GetAnimationStartTime( void* pArg )
 {
-	IClientRenderable *pRend = (IClientRenderable *)pArg;
+	auto *pRend = (IClientRenderable *)pArg;
 	if (!pRend)
 		return 0.0f;
 
@@ -782,7 +782,7 @@ float CMaterialModifyAnimatedProxy::GetAnimationStartTime( void* pArg )
 //-----------------------------------------------------------------------------
 void CMaterialModifyAnimatedProxy::AnimationWrapped( void* pArg )
 {
-	IClientRenderable *pRend = (IClientRenderable *)pArg;
+	auto *pRend = (IClientRenderable *)pArg;
 	if (!pRend)
 		return;
 

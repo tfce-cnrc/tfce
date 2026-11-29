@@ -131,7 +131,7 @@ void CHudBaseDeathNotice::Paint()
 	// Retire any death notices that have expired
 	RetireExpiredDeathNotices();
 
-	CBaseViewport *pViewport = dynamic_cast<CBaseViewport *>( GetClientModeNormal()->GetViewport() );
+	auto *pViewport = dynamic_cast<CBaseViewport *>( GetClientModeNormal()->GetViewport() );
 	int yStart = pViewport->GetDeathMessageStartHeight();
 
 	surface()->DrawSetTextFont( m_hTextFont );

@@ -285,7 +285,7 @@ int CTFPlayerResource::GetTotalScore( int iIndex )
 {
 	Assert( iIndex >= 0 && iIndex <= MAX_PLAYERS );
 
-	CTFPlayer *pPlayer = (CTFPlayer*)UTIL_PlayerByIndex( iIndex );
+	auto *pPlayer = (CTFPlayer*)UTIL_PlayerByIndex( iIndex );
 
 	if ( pPlayer && pPlayer->IsConnected() )
 	{	

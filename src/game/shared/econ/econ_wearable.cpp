@@ -474,11 +474,11 @@ public:
 		{
 			CEconItemView *pScriptItem = nullptr;
 
-			IClientRenderable *pRend = (IClientRenderable *)pC_BaseEntity;
+			auto *pRend = (IClientRenderable *)pC_BaseEntity;
 			C_BaseEntity *pEntity = pRend->GetIClientUnknown()->GetBaseEntity();
 			if ( pEntity )
 			{
-				CEconEntity *pItem = dynamic_cast< CEconEntity* >( pEntity );
+				auto *pItem = dynamic_cast< CEconEntity* >( pEntity );
 				if ( pItem )
 				{
 					pScriptItem = pItem->GetAttributeContainer()->GetItem();
@@ -504,10 +504,10 @@ public:
 			if ( !pScriptItem )
 			{
 				// Might be a throwable
-				CTFWeaponBaseGrenadeProj *pProjectile = dynamic_cast< CTFWeaponBaseGrenadeProj* >( pEntity );
+				auto *pProjectile = dynamic_cast< CTFWeaponBaseGrenadeProj* >( pEntity );
 				if ( pProjectile )
 				{
-					CEconEntity *pItem = dynamic_cast< CEconEntity* >( pProjectile->GetLauncher() );
+					auto *pItem = dynamic_cast< CEconEntity* >( pProjectile->GetLauncher() );
 					if ( pItem )
 					{
 						pScriptItem = pItem->GetAttributeContainer()->GetItem();

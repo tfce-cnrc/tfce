@@ -63,7 +63,7 @@ void CReplayGameStatsHelper::SW_ReplayStats_WriteRenderData( bool bStarting, con
 	if ( !pReplay )
 		return;
 
-	KeyValues* pKVData = new KeyValues( "TF2ReplayRenders" );
+	auto* pKVData = new KeyValues( "TF2ReplayRenders" );
 
 	// Base settings/DB key.
 	pKVData->SetInt( "RenderCounter", s_iReplayRenderCounter++ );

@@ -31,7 +31,7 @@ inline const matrix3x4_t& CLocalSpaceEmitter::GetTransformMatrix() const
 CSmartPtr<CLocalSpaceEmitter> CLocalSpaceEmitter::Create( const char *pDebugName, 
 	ClientEntityHandle_t hEntity, int nAttachment, int fFlags )
 {
-	CLocalSpaceEmitter *pRet = new CLocalSpaceEmitter( pDebugName );
+	auto *pRet = new CLocalSpaceEmitter( pDebugName );
 	pRet->SetDynamicallyAllocated( true );
 	pRet->m_hEntity = hEntity;
 	pRet->m_nAttachment = nAttachment;
@@ -57,7 +57,7 @@ void CLocalSpaceEmitter::SimulateParticles( CParticleSimulateIterator *pIterator
 {
 	float timeDelta = pIterator->GetTimeDelta();
 
-	SimpleParticle *pParticle = (SimpleParticle*)pIterator->GetFirst();
+	auto *pParticle = (SimpleParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Update velocity
@@ -84,7 +84,7 @@ void CLocalSpaceEmitter::RenderParticles( CParticleRenderIterator *pIterator )
 	const matrix3x4_t &mLocalToWorld = GetTransformMatrix();
 	const VMatrix &mModelView = ParticleMgr()->GetModelView();
 
-	const SimpleParticle *pParticle = (const SimpleParticle *)pIterator->GetFirst();
+	const auto *pParticle = (const SimpleParticle *)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Transform it

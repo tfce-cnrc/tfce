@@ -122,7 +122,7 @@ void CBaseHudWeaponSelection::VidInit(void)
 	gWR.LoadAllWeaponSprites();
 
 	// set spacing of pickup history
-	CHudHistoryResource *pHudHR = GET_HUDELEMENT( CHudHistoryResource );
+	auto *pHudHR = GET_HUDELEMENT( CHudHistoryResource );
 	if( pHudHR )
 	{
 		pHudHR->SetHistoryGap( 21 );
@@ -282,7 +282,7 @@ int	CBaseHudWeaponSelection::KeyInput( int down, ButtonCode_t keynum, const char
 void CBaseHudWeaponSelection::OnWeaponPickup( C_BaseCombatWeapon *pWeapon )
 {
 	// add to pickup history
-	CHudHistoryResource *pHudHR = GET_HUDELEMENT( CHudHistoryResource );
+	auto *pHudHR = GET_HUDELEMENT( CHudHistoryResource );
 	
 	if ( pHudHR )
 	{
@@ -405,7 +405,7 @@ void CBaseHudWeaponSelection::UserCmd_Slot10(void)
 //-----------------------------------------------------------------------------
 bool CBaseHudWeaponSelection::IsHudMenuTakingInput()
 {
-	CHudMenu *pHudMenu = GET_HUDELEMENT( CHudMenu );
+	auto *pHudMenu = GET_HUDELEMENT( CHudMenu );
 	return ( pHudMenu && pHudMenu->IsMenuOpen() );
 }
 
@@ -414,7 +414,7 @@ bool CBaseHudWeaponSelection::IsHudMenuTakingInput()
 //-----------------------------------------------------------------------------
 bool CBaseHudWeaponSelection::HandleHudMenuInput( int iSlot )
 {
-	CHudMenu *pHudMenu = GET_HUDELEMENT( CHudMenu );
+	auto *pHudMenu = GET_HUDELEMENT( CHudMenu );
 	if ( !pHudMenu || !pHudMenu->IsMenuOpen() )
 		return false;
 

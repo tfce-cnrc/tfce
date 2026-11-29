@@ -82,10 +82,10 @@ void CTFTeamButton::SendAnimation( const char *pszAnimation )
 	Panel *pParent = GetParent();
 	if ( pParent )
 	{
-		CModelPanel *pModel = dynamic_cast< CModelPanel* >( pParent->FindChildByName( m_szModelPanel ) );
+		auto *pModel = dynamic_cast< CModelPanel* >( pParent->FindChildByName( m_szModelPanel ) );
 		if ( pModel )
 		{
-			KeyValues *kvParms = new KeyValues( "SetAnimation" );
+			auto *kvParms = new KeyValues( "SetAnimation" );
 			if ( kvParms )
 			{
 				kvParms->SetString( "animation", pszAnimation );
@@ -103,7 +103,7 @@ void CTFTeamButton::SetDefaultAnimation( const char *pszName )
 	Panel *pParent = GetParent();
 	if ( pParent )
 	{
-		CModelPanel *pModel = dynamic_cast< CModelPanel* >( pParent->FindChildByName( m_szModelPanel ) );
+		auto *pModel = dynamic_cast< CModelPanel* >( pParent->FindChildByName( m_szModelPanel ) );
 		if ( pModel )
 		{
 			pModel->SetDefaultAnimation( pszName );
@@ -123,7 +123,7 @@ bool CTFTeamButton::IsTeamFull()
 
 	if ( ( m_iTeam > TEAM_UNASSIGNED ) && GetParent() )
 	{
-		CTFTeamMenu *pTeamMenu = dynamic_cast< CTFTeamMenu* >( GetParent() );
+		auto *pTeamMenu = dynamic_cast< CTFTeamMenu* >( GetParent() );
 		if ( pTeamMenu )
 		{
 			bRetVal = ( m_iTeam == TF_TEAM_BLUE ) ? pTeamMenu->IsBlueTeamDisabled() : pTeamMenu->IsRedTeamDisabled();
@@ -360,7 +360,7 @@ void CTFTeamMenu::ShowPanel( bool bShow )
 		{
 			SetVisible( false );
 
-			CHudNotificationPanel *pNotifyPanel = GET_HUDELEMENT( CHudNotificationPanel );
+			auto *pNotifyPanel = GET_HUDELEMENT( CHudNotificationPanel );
 			if ( pNotifyPanel )
 			{
 				pNotifyPanel->SetupNotifyCustom( "#TF_CantChangeTeamNow", "ico_notify_flag_moving", C_TFPlayer::GetLocalTFPlayer()->GetTeamNumber() );
@@ -424,7 +424,7 @@ void CTFTeamMenu::ShowPanel( bool bShow )
 		if ( ::input->EnableJoystickMode() )
 		{
 			// Close the door behind us
-			CTFTeamButton *pButton = dynamic_cast< CTFTeamButton *> ( GetFocusNavGroup().GetCurrentFocus() );
+			auto *pButton = dynamic_cast< CTFTeamButton *> ( GetFocusNavGroup().GetCurrentFocus() );
 			if ( pButton )
 			{
 				pButton->OnCursorExited();

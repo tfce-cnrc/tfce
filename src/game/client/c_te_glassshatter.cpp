@@ -126,7 +126,7 @@ void C_TEShatterSurface::RecordShatterSurface( )
 		Color front( m_uchFrontColor[0], m_uchFrontColor[1], m_uchFrontColor[2], 255 );
 		Color back( m_uchBackColor[0], m_uchBackColor[1], m_uchBackColor[2], 255 );
 
-		KeyValues *msg = new KeyValues( "TempEntity" );
+		auto *msg = new KeyValues( "TempEntity" );
 
  		msg->SetInt( "te", TE_SHATTER_SURFACE );
  		msg->SetString( "name", "TE_ShatterSurface" );
@@ -313,7 +313,7 @@ void TE_ShatterSurface( IRecipientFilter& filter, float delay, KeyValues *pKeyVa
 	float flWidth = pKeyValues->GetFloat( "width" );
 	float flHeight = pKeyValues->GetFloat( "height" );
 	float flSize = pKeyValues->GetFloat( "size" );
-	ShatterSurface_t nSurfaceType = (ShatterSurface_t)pKeyValues->GetInt( "surfacetype" );
+	auto nSurfaceType = (ShatterSurface_t)pKeyValues->GetInt( "surfacetype" );
 	TE_ShatterSurface( filter, 0.0f, &vecOrigin, &angles, &vecForce, &vecForcePos,
 		flWidth, flHeight, flSize, nSurfaceType, front.r(), front.g(), front.b(),
 		back.r(), back.g(), back.b() );

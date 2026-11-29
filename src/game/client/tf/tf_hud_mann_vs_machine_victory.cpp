@@ -82,13 +82,13 @@ void CVictoryPanel::ApplySchemeSettings( IScheme *pScheme )
 
 	m_pDoneButton->AddActionSignalTarget( GetParent() );
 
-	CExButton *pButton = dynamic_cast<CExButton*>( FindChildByName("DoneButton") );
+	auto *pButton = dynamic_cast<CExButton*>( FindChildByName("DoneButton") );
 	if ( pButton )
 	{
 		pButton->AddActionSignalTarget( this );
 	}
 
-	vgui::EditablePanel* pStatsContainer = dynamic_cast<vgui::EditablePanel*>( FindChildByName("StatsContainer") );
+	auto* pStatsContainer = dynamic_cast<vgui::EditablePanel*>( FindChildByName("StatsContainer") );
 	if ( pStatsContainer )
 	{
 		m_pHeaderContainer = dynamic_cast<vgui::EditablePanel*>( pStatsContainer->FindChildByName("HeaderContainer") );

@@ -30,13 +30,13 @@ int GetBotEscortCount( int team )
 	int i;
 	for( i=0; i<livePlayerVector.Count(); ++i )
 	{
-		CTFBot *bot = dynamic_cast< CTFBot * >( livePlayerVector[i] );
+		auto *bot = dynamic_cast< CTFBot * >( livePlayerVector[i] );
 		if ( bot )
 		{
-			Behavior< CTFBot > *behavior = (Behavior< CTFBot > *)bot->GetIntentionInterface()->FirstContainedResponder();
+			auto *behavior = (Behavior< CTFBot > *)bot->GetIntentionInterface()->FirstContainedResponder();
 			if ( behavior )
 			{
-				Action< CTFBot > *action = (Action< CTFBot > *)behavior->FirstContainedResponder();
+				auto *action = (Action< CTFBot > *)behavior->FirstContainedResponder();
 
 				while( action && action->GetActiveChildAction() )
 				{

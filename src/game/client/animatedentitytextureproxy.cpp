@@ -25,7 +25,7 @@ EXPOSE_INTERFACE( CAnimatedEntityTextureProxy, IMaterialProxy, "AnimatedEntityTe
 
 float CAnimatedEntityTextureProxy::GetAnimationStartTime( void* pArg )
 {
-	IClientRenderable *pRend = (IClientRenderable *)pArg;
+	auto *pRend = (IClientRenderable *)pArg;
 	if (!pRend)
 		return 0.0f;
 
@@ -39,7 +39,7 @@ float CAnimatedEntityTextureProxy::GetAnimationStartTime( void* pArg )
 
 void CAnimatedEntityTextureProxy::AnimationWrapped( void* pArg )
 {
-	IClientRenderable *pRend = (IClientRenderable *)pArg;
+	auto *pRend = (IClientRenderable *)pArg;
 	if (!pRend)
 		return;
 

@@ -596,7 +596,7 @@ int CSpriteTrail::ShouldTransmit( const CCheckTransmitInfo *pInfo )
 
 	Assert( pRecipientEntity->IsPlayer() );
 
-	CBasePlayer *pRecipientPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
+	auto *pRecipientPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
 
 	if ( !m_bDrawForMoveParent )
 	{

@@ -59,7 +59,7 @@ DECLARE_HUDELEMENT( CHudArenaClassLayout );
 
 bool ArenaClassLayoutKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding )
 {
-	CHudArenaClassLayout *pArenaClassLayoutPanel = ( CHudArenaClassLayout * )GET_HUDELEMENT( CHudArenaClassLayout );
+	auto *pArenaClassLayoutPanel = ( CHudArenaClassLayout * )GET_HUDELEMENT( CHudArenaClassLayout );
 
 	if ( pArenaClassLayoutPanel && pArenaClassLayoutPanel->ShouldDraw() )
 	{

@@ -303,12 +303,12 @@ public:
 							if ( header.type == PIID_IPHYSICSMOTIONCONTROLLER )
 							{
 								void *pObj = ppPhysObj[i];
-								IPhysicsMotionController *pController = (IPhysicsMotionController *)pObj;
+								auto *pController = (IPhysicsMotionController *)pObj;
 								if ( pController )
 								{
 									// If the entity is the motion callback handler, then automatically set it
 									// NOTE: This is usually the case
-									IMotionEvent *pEvent = dynamic_cast<IMotionEvent *>(pOwner);
+									auto *pEvent = dynamic_cast<IMotionEvent *>(pOwner);
 									if ( pEvent )
 									{
 										pController->SetEventHandler( pEvent );
@@ -384,7 +384,7 @@ public:
 					RestorePhysicsObject( pRestore, header, pItem->ppPhysObj, pPhysCollide );
 					if ( (*pItem->ppPhysObj) )
 					{
-						IPhysicsObject *pObject = (IPhysicsObject *)(*pItem->ppPhysObj);
+						auto *pObject = (IPhysicsObject *)(*pItem->ppPhysObj);
 						if ( !fCustomCollide )
 						{
 							AssociateModel( pObject, modelIndex );
@@ -457,7 +457,7 @@ public:
 		if ( !fOnlyNotingExistence && type == PIID_IPHYSICSOBJECT )
 		{
 			// Don't doing the box thing for things like wheels on cars
-			IPhysicsObject *pPhysObj = (IPhysicsObject *)(*ppPhysObj);
+			auto *pPhysObj = (IPhysicsObject *)(*ppPhysObj);
 
 			if ( pPhysObj )
 			{

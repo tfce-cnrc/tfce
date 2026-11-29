@@ -412,7 +412,7 @@ CEnvSoundscapeTriggerable::CEnvSoundscapeTriggerable()
 
 void CEnvSoundscapeTriggerable::DelegateStartTouch( CBaseEntity *pEnt )
 {
-	CBasePlayer *pPlayer = dynamic_cast< CBasePlayer* >( pEnt );
+	auto *pPlayer = dynamic_cast< CBasePlayer* >( pEnt );
 	if ( !pPlayer )
 		return;
 
@@ -428,7 +428,7 @@ void CEnvSoundscapeTriggerable::DelegateStartTouch( CBaseEntity *pEnt )
 
 void CEnvSoundscapeTriggerable::DelegateEndTouch( CBaseEntity *pEnt )
 {
-	CBasePlayer *pPlayer = dynamic_cast< CBasePlayer* >( pEnt );
+	auto *pPlayer = dynamic_cast< CBasePlayer* >( pEnt );
 	if ( !pPlayer )
 		return;
 
@@ -436,7 +436,7 @@ void CEnvSoundscapeTriggerable::DelegateEndTouch( CBaseEntity *pEnt )
 	pPlayer->m_hTriggerSoundscapeList.FindAndRemove( this );
 	while ( pPlayer->m_hTriggerSoundscapeList.Count() > 0 )
 	{
-		CEnvSoundscapeTriggerable *pSS = dynamic_cast< CEnvSoundscapeTriggerable* >( pPlayer->m_hTriggerSoundscapeList[0].Get() );
+		auto *pSS = dynamic_cast< CEnvSoundscapeTriggerable* >( pPlayer->m_hTriggerSoundscapeList[0].Get() );
 		if ( pSS )
 		{
 			// Make this one current.

@@ -212,7 +212,7 @@ void CTriggerCatapult::LaunchByTarget( CBaseEntity *pVictim, CBaseEntity *pTarge
 				// UNDONE: don't mess with physics properties 
 
 #if defined( GAME_DLL )
-				CPhysicsProp *pProp = dynamic_cast<CPhysicsProp *>(pVictim);
+				auto *pProp = dynamic_cast<CPhysicsProp *>(pVictim);
 				if ( pProp != nullptr )
 				{
 					//HACK!
@@ -299,7 +299,7 @@ void CTriggerCatapult::LaunchByDirection( CBaseEntity *pVictim  )
 				pPhysObject->SetDragCoefficient( &flNull, &flNull );
 				pPhysObject->SetDamping( &flNull, &flNull );
 
-				CPhysicsProp *pProp = dynamic_cast<CPhysicsProp *>(pVictim);
+				auto *pProp = dynamic_cast<CPhysicsProp *>(pVictim);
 				if ( pProp != nullptr )
 				{
 					//HACK!
@@ -329,7 +329,7 @@ void CTriggerCatapult::OnLaunchedVictim( CBaseEntity *pVictim )
 
 	if ( pVictim->IsPlayer() )
 	{
-		CTFPlayer *pPlayer = static_cast< CTFPlayer* >( pVictim );
+		auto *pPlayer = static_cast< CTFPlayer* >( pVictim );
 		int nRefireIndex = pPlayer->entindex();
 #if defined( GAME_DLL )
 		m_flRefireDelay[ nRefireIndex ] = gpGlobals->curtime + 0.5f; // HACK!

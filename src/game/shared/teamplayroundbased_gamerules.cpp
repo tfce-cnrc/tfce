@@ -62,7 +62,7 @@ extern ConVar spec_freeze_traveltime;
 #ifdef CLIENT_DLL
 void RecvProxy_TeamplayRoundState( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CTeamplayRoundBasedRules *pGamerules = ( CTeamplayRoundBasedRules *)pStruct;
+	auto *pGamerules = ( CTeamplayRoundBasedRules *)pStruct;
 	int iRoundState = pData->m_Value.m_Int;
 	pGamerules->SetRoundState( iRoundState );
 }
@@ -129,7 +129,7 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TeamplayRoundBasedRulesProxy, DT_TeamplayRoundBa
 #ifdef CLIENT_DLL
 void RecvProxy_TeamplayRoundBasedRules( const RecvProp *pProp, void **pOut, void *pData, int objectID )
 {
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	Assert( pRules );
 	*pOut = pRules;
 }
@@ -142,7 +142,7 @@ void CTeamplayRoundBasedRulesProxy::OnPreDataChanged( DataUpdateType_t updateTyp
 {
 	BaseClass::OnPreDataChanged( updateType );
 	// Reroute data changed calls to the non-entity gamerules 
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	Assert( pRules );
 	pRules->OnPreDataChanged(updateType);
 }
@@ -150,7 +150,7 @@ void CTeamplayRoundBasedRulesProxy::OnDataChanged( DataUpdateType_t updateType )
 {
 	BaseClass::OnDataChanged( updateType );
 	// Reroute data changed calls to the non-entity gamerules 
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	Assert( pRules );
 	pRules->OnDataChanged(updateType);
 }
@@ -158,7 +158,7 @@ void CTeamplayRoundBasedRulesProxy::OnDataChanged( DataUpdateType_t updateType )
 #else
 void* SendProxy_TeamplayRoundBasedRules( const SendProp *pProp, const void *pStructBase, const void *pData, CSendProxyRecipients *pRecipients, int objectID )
 {
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	Assert( pRules );
 	pRecipients->SetAllRecipients();
 	return pRules;
@@ -275,7 +275,7 @@ void cc_SwitchTeams( const CCommand& args )
 {
 	if ( UTIL_IsCommandIssuedByServerAdmin() )
 	{
-		CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+		auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 
 		if ( pRules )
 		{
@@ -296,7 +296,7 @@ void cc_ScrambleTeams( const CCommand& args )
 {
 	if ( UTIL_IsCommandIssuedByServerAdmin() )
 	{
-		CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+		auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 
 		if ( pRules )
 		{
@@ -362,7 +362,7 @@ CON_COMMAND_F( mp_forcewin, "Forces team to win", FCVAR_CHEAT )
 	if ( !UTIL_IsCommandIssuedByServerAdmin() )
 		return;
 
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	if ( pRules )
 	{
 		int iTeam = TEAM_UNASSIGNED;		
@@ -739,7 +739,7 @@ void CTeamplayRoundBasedRules::Think( void )
 bool CTeamplayRoundBasedRules::TimerMayExpire( void )
 {
 	// team_train_watchers can also prevent timer expiring ( overtime )
-	CTeamTrainWatcher *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
+	auto *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
 	while ( pWatcher )
 	{
 		if ( !pWatcher->TimerMayExpire() )
@@ -874,7 +874,7 @@ void CTeamplayRoundBasedRules::SetOvertime( bool bOvertime )
 	{
 		// tell train watchers that we've transitioned to overtime
 
-		CTeamTrainWatcher *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
+		auto *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
 		while ( pWatcher )
 		{
 			variant_t emptyVariant;
@@ -941,7 +941,7 @@ void CTeamplayRoundBasedRules::CheckWaitingForPlayers( void )
 		// restore the timer in the HUD and set the handle to NULL
 		if ( m_hPreviousActiveTimer.Get() )
 		{
-			CTeamRoundTimer *pTimer = dynamic_cast<CTeamRoundTimer*>( m_hPreviousActiveTimer.Get() );
+			auto *pTimer = dynamic_cast<CTeamRoundTimer*>( m_hPreviousActiveTimer.Get() );
 			if ( pTimer && !pTimer->StartPaused() )
 			{
 				pTimer->ResumeTimer();
@@ -2017,7 +2017,7 @@ void CTeamplayRoundBasedRules::HideActiveTimer( void )
 
 	while ((pEntity = gEntList.FindEntityByClassname( pEntity, "team_round_timer" )) != nullptr)
 	{
-		CTeamRoundTimer *pTimer = assert_cast<CTeamRoundTimer*>(pEntity);
+		auto *pTimer = assert_cast<CTeamRoundTimer*>(pEntity);
 		if ( pTimer && pTimer->ShowInHud() )
 		{
 			Assert( !m_hPreviousActiveTimer );
@@ -2425,7 +2425,7 @@ void CTeamplayRoundBasedRules::SetStalemate( int iReason, bool bForceMapReset /*
 #ifdef GAME_DLL
 void CC_CH_ForceRespawn( void )
 {
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	if ( pRules )
 	{
 		pRules->RespawnPlayers( true );
@@ -2447,7 +2447,7 @@ void CC_CH_TournamentRestart( void )
 		return;
 #endif // TF_DLL
 
-	CTeamplayRoundBasedRules *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
+	auto *pRules = dynamic_cast<CTeamplayRoundBasedRules*>( GameRules() );
 	if ( pRules )
 	{
 		pRules->RestartTournament();
@@ -2632,7 +2632,7 @@ bool CTeamplayRoundBasedRules::MapHasActiveTimer( void )
 	CBaseEntity *pEntity = nullptr;
 	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "team_round_timer" ) ) != nullptr )
 	{
-		CTeamRoundTimer *pTimer = assert_cast<CTeamRoundTimer*>( pEntity );
+		auto *pTimer = assert_cast<CTeamRoundTimer*>( pEntity );
 		if ( pTimer && pTimer->ShowInHud() && ( Q_stricmp( STRING( pTimer->GetEntityName() ), "zz_teamplay_timelimit_timer" ) != 0 ) )
 		{
 			return true;

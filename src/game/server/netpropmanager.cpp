@@ -319,7 +319,7 @@ inline CNetPropManager::PropInfo_t CNetPropManager::GetEntityPropInfo( CBaseEnti
 		propInfo.m_nProps	= 0;
 		
 		int nElements = pSendProp->GetNumElements();
-		NetPropType ePropType = (NetPropType)pSendProp->GetType();
+		auto ePropType = (NetPropType)pSendProp->GetType();
 		if ( ePropType == Type_DataTable )
 		{
 			SendTable pArrayTable = *pSendProp->GetDataTable();
@@ -904,7 +904,7 @@ void CNetPropManager::SetPropVectorArray( HSCRIPT hEnt, const char *pszProperty,
 			return;
 	}
 
-	Vector *pVec = (Vector *)((uint8 *)pBaseEntityOrGameRules + propInfo.m_nOffset);
+	auto *pVec = (Vector *)((uint8 *)pBaseEntityOrGameRules + propInfo.m_nOffset);
 	pVec->x = value.x;
 	pVec->y = value.y;
 	pVec->z = value.z;
@@ -947,7 +947,7 @@ const char *CNetPropManager::GetPropStringArray( HSCRIPT hEnt, const char *pszPr
 
 	if ( propInfo.m_eType == Type_Std_String )
 	{
-		std::string *propString = (std::string *)pEntityPropData;
+		auto *propString = (std::string *)pEntityPropData;
 		return (propString->empty()) ? "" : propString->c_str();
 	}
 	else if ( propInfo.m_eType == Type_String_t )
@@ -993,7 +993,7 @@ void CNetPropManager::SetPropStringArray( HSCRIPT hEnt, const char *pszProperty,
 
 	if ( propInfo.m_eType == Type_Std_String )
 	{
-		std::string *propString = (std::string *)pEntityPropData;
+		auto *propString = (std::string *)pEntityPropData;
 		propString->assign(value);
 	}
 	else if ( propInfo.m_eType == Type_String_t )
@@ -1372,7 +1372,7 @@ void CNetPropManager::StoreDataPropValue( typedescription_t *pTypeDesc, CBaseEnt
 			{
 				if ( pTypeDesc->pSaveRestoreOps == GetStdStringDataOps() )
 				{
-					std::string *propString = (std::string *)pEntityPropData;
+					auto *propString = (std::string *)pEntityPropData;
 					g_pScriptVM->SetValue( hTable, pszPropName, (propString->empty()) ? "" : propString->c_str() );
 				}
 				else if ( pTypeDesc->pSaveRestoreOps == ActivityDataOps() )

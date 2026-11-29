@@ -47,7 +47,7 @@ CTeamplayRoundWin::CTeamplayRoundWin()
 //-----------------------------------------------------------------------------
 void CTeamplayRoundWin::RoundWin( void )
 {
-    CTeamplayRoundBasedRules *pGameRules = dynamic_cast<CTeamplayRoundBasedRules *>( GameRules() );
+    auto *pGameRules = dynamic_cast<CTeamplayRoundBasedRules *>( GameRules() );
 
 	if ( pGameRules )
 	{

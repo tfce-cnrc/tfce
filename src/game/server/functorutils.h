@@ -395,7 +395,7 @@ inline bool ForEachActor( IActorFunctor &func )
 
 #ifdef NEXT_BOT
 		// skip bots - ForEachCombatCharacter will catch them
-		INextBot *bot = dynamic_cast< INextBot * >( player );
+		auto *bot = dynamic_cast< INextBot * >( player );
 		if ( bot )
 		{
 			continue;

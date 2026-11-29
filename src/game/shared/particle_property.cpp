@@ -577,7 +577,7 @@ void CParticleProperty::UpdateControlPoint( ParticleEffectList_t *pEffect, int i
 
 	// Only effects that opted in (the item's unusual effect) follow the head origin / vertical offset.
 	// Other effects on the same item (e.g. cigarette smoke) stay on their own attachment.
-	CBaseEntity *pWearable = (CBaseEntity*) pPoint->hEntity.Get();
+	auto *pWearable = (CBaseEntity*) pPoint->hEntity.Get();
 	if ( pEffect->bUseItemHeadOrigin && pWearable && GetAttribInterface( pWearable ) && !pWearable->IsPlayer() )
 	{
 		C_BaseAnimating *pAnimating = pPoint->hEntity->GetBaseAnimating();

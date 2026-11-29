@@ -191,7 +191,7 @@ void CCredits::Spawn( void )
 
 static void CreditsDone_f( void )
 {
-	CCredits *pCredits = (CCredits*)gEntList.FindEntityByClassname( nullptr, "env_credits" );
+	auto *pCredits = (CCredits*)gEntList.FindEntityByClassname( nullptr, "env_credits" );
 
 	if ( pCredits )
 	{

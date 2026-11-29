@@ -918,7 +918,7 @@ public:
 	{
 		VPROF_BUDGET( "CTFBotPathCost::operator()", "NextBot" );
 
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 
 		if ( fromArea == nullptr )
 		{
@@ -1025,7 +1025,7 @@ public:
 				// Since spies can get right up to enemy buildings, avoid them.
 				for ( int oit = 0; oit < IBaseObjectAutoList::AutoList().Count(); ++oit )
 				{
-					CBaseObject *enemyObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[ oit ] );
+					auto *enemyObj = static_cast< CBaseObject* >( IBaseObjectAutoList::AutoList()[ oit ] );
 
 					if ( ( enemyObj->ObjectType() == OBJ_SENTRYGUN ) &&
 						( enemyObj->GetTeamNumber() == enemyTeam ) )

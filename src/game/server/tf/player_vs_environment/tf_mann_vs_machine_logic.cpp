@@ -87,12 +87,12 @@ void CMannVsMachineLogic::Update( void )
 		m_flNextAlarmCheck = gpGlobals->curtime + 0.1;
 		for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 		{
-			CCaptureFlag *pFlag = static_cast<CCaptureFlag *>( ICaptureFlagAutoList::AutoList()[i] );
+			auto *pFlag = static_cast<CCaptureFlag *>( ICaptureFlagAutoList::AutoList()[i] );
 			if ( pFlag->IsStolen() )
 			{
 				for ( int j=0; j<IFlagDetectionZoneAutoList::AutoList().Count(); ++j )
 				{
-					CFlagDetectionZone *pZone = static_cast<CFlagDetectionZone *>( IFlagDetectionZoneAutoList::AutoList()[j] );
+					auto *pZone = static_cast<CFlagDetectionZone *>( IFlagDetectionZoneAutoList::AutoList()[j] );
   					if ( !pZone->IsDisabled() && pZone->IsAlarmZone() && pZone->PointIsWithin( pFlag->GetAbsOrigin() ) )
 					{
 						// Is the alarm currently off?

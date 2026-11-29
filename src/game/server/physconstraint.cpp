@@ -145,8 +145,8 @@ LINK_ENTITY_TO_CLASS( phys_constraintsystem, CPhysConstraintSystem );
 void PhysTeleportConstrainedEntity( CBaseEntity *pTeleportSource, IPhysicsObject *pObject0, IPhysicsObject *pObject1, const Vector &prevPosition, const QAngle &prevAngles, bool physicsRotate )
 {
 	// teleport the other object
-	CBaseEntity *pEntity0 = static_cast<CBaseEntity *> (pObject0->GetGameData());
-	CBaseEntity *pEntity1 = static_cast<CBaseEntity *> (pObject1->GetGameData());
+	auto *pEntity0 = static_cast<CBaseEntity *> (pObject0->GetGameData());
+	auto *pEntity1 = static_cast<CBaseEntity *> (pObject1->GetGameData());
 	if ( !pEntity0 || !pEntity1 )
 		return;
 
@@ -439,7 +439,7 @@ void CPhysConstraint::Spawn( void )
 // physics_debug_entity toggles the constraint system for an object using this
 bool GetConstraintAttachments( CBaseEntity *pEntity, CBaseEntity *pAttachOut[2], IPhysicsObject *pAttachVPhysics[2] )
 {
-	CPhysConstraint *pConstraintEntity = dynamic_cast<CPhysConstraint *>(pEntity);
+	auto *pConstraintEntity = dynamic_cast<CPhysConstraint *>(pEntity);
 	if ( pConstraintEntity )
 	{
 		IPhysicsConstraint *pConstraint = pConstraintEntity->GetPhysConstraint();
@@ -459,7 +459,7 @@ bool GetConstraintAttachments( CBaseEntity *pEntity, CBaseEntity *pAttachOut[2],
 
 void DebugConstraint(CBaseEntity *pEntity)
 {
-	CPhysConstraint *pConstraintEntity = dynamic_cast<CPhysConstraint *>(pEntity);
+	auto *pConstraintEntity = dynamic_cast<CPhysConstraint *>(pEntity);
 	if ( pConstraintEntity )
 	{
 		IPhysicsConstraint *pConstraint = pConstraintEntity->GetPhysConstraint();
@@ -532,13 +532,13 @@ void CPhysConstraint::OnConstraintSetup( hl_constraint_info_t &info )
 
 void CPhysConstraint::SetupTeleportationHandling( hl_constraint_info_t &info )
 {
-	CBaseEntity *pEntity0 = (CBaseEntity *)info.pObjects[0]->GetGameData();
+	auto *pEntity0 = (CBaseEntity *)info.pObjects[0]->GetGameData();
 	if ( pEntity0 )
 	{
 		g_pNotify->AddEntity( this, pEntity0 );
 	}
 
-	CBaseEntity *pEntity1 = (CBaseEntity *)info.pObjects[1]->GetGameData();
+	auto *pEntity1 = (CBaseEntity *)info.pObjects[1]->GetGameData();
 	if ( pEntity1 )
 	{
 		g_pNotify->AddEntity( this, pEntity1 );
@@ -549,7 +549,7 @@ static IPhysicsConstraintGroup *GetRagdollConstraintGroup( IPhysicsObject *pObj 
 {
 	if ( pObj )
 	{
-		CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObj->GetGameData());
+		auto *pEntity = static_cast<CBaseEntity *>(pObj->GetGameData());
 		ragdoll_t *pRagdoll = Ragdoll_GetRagdoll(pEntity);
 		if ( pRagdoll )
 			return pRagdoll->pGroup;
@@ -610,7 +610,7 @@ IPhysicsConstraintGroup *GetConstraintGroup( string_t systemName )
 
 	if ( pMachine )
 	{
-		CPhysConstraintSystem *pGroup = dynamic_cast<CPhysConstraintSystem *>(pMachine);
+		auto *pGroup = dynamic_cast<CPhysConstraintSystem *>(pMachine);
 		if ( pGroup )
 		{
 			return pGroup->GetVPhysicsGroup();
@@ -1333,10 +1333,10 @@ class CPhysConstraintEvents : public IPhysicsConstraintEvent
 {
 	void ConstraintBroken( IPhysicsConstraint *pConstraint ) override
 	{
-		CBaseEntity *pEntity = (CBaseEntity *)pConstraint->GetGameData();
+		auto *pEntity = (CBaseEntity *)pConstraint->GetGameData();
 		if ( pEntity )
 		{
-			IPhysicsConstraintEvent *pConstraintEvent = dynamic_cast<IPhysicsConstraintEvent*>( pEntity );
+			auto *pConstraintEvent = dynamic_cast<IPhysicsConstraintEvent*>( pEntity );
 			//Msg("Constraint broken %s\n", pEntity->GetDebugName() );
 			if ( pConstraintEvent )
 			{

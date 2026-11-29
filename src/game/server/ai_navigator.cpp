@@ -2738,7 +2738,7 @@ void CAI_Navigator::SimplifyPathInsertSimplification( AI_Waypoint_t *pSegmentSta
 		Assert( pNextWaypoint );
 		Assert( pSegmentStart->NavType() == pNextWaypoint->NavType() );
 
-		AI_Waypoint_t *pNewWaypoint = new AI_Waypoint_t( point, 0, pSegmentStart->NavType(), 0, NO_NODE );
+		auto *pNewWaypoint = new AI_Waypoint_t( point, 0, pSegmentStart->NavType(), 0, NO_NODE );
 
 		while ( GetPath()->GetCurWaypoint() != pNextWaypoint )
 		{
@@ -3604,7 +3604,7 @@ bool CAI_Navigator::DoFindPathToPathcorner( CBaseEntity *pPathCorner )
 
 			GetPath()->ClearWaypoints();
 
-			AI_Waypoint_t *pRoute = new AI_Waypoint_t( pPathCorner->GetLocalOrigin(), 0, GetNavType(), bits_WP_TO_PATHCORNER, NO_NODE );
+			auto *pRoute = new AI_Waypoint_t( pPathCorner->GetLocalOrigin(), 0, GetNavType(), bits_WP_TO_PATHCORNER, NO_NODE );
 			pRoute->hPathCorner = pPathCorner;
 			AI_Waypoint_t *pLast = pRoute;
 			pPathCorner = GetNextPathcorner(pPathCorner);
@@ -3656,7 +3656,7 @@ bool CAI_Navigator::DoFindPathToPathcorner( CBaseEntity *pPathCorner )
 					lastWaypoint->ModifyFlags( bits_WP_TO_GOAL, false );
 					// BRJ 10/4/02
 					// FIXME: I'm not certain about the navtype here
-					AI_Waypoint_t *curWaypoint = new AI_Waypoint_t( pPathCorner->GetLocalOrigin(), 0, GetNavType(), (bits_WP_TO_PATHCORNER | bits_WP_TO_GOAL), NO_NODE );
+					auto *curWaypoint = new AI_Waypoint_t( pPathCorner->GetLocalOrigin(), 0, GetNavType(), (bits_WP_TO_PATHCORNER | bits_WP_TO_GOAL), NO_NODE );
 					Vector waypointPos = curWaypoint->GetPos();
 					TranslateNavGoal( pPathCorner, waypointPos );
 					curWaypoint->SetPos( waypointPos );

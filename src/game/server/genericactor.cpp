@@ -254,7 +254,7 @@ void CFlextalkActor::SetFlexTarget( LocalFlexController_t flexnum, float value )
 
 	const char *pszType = GetFlexControllerType( flexnum );
 
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		if (i != flexnum)
 		{
@@ -288,7 +288,7 @@ void CFlextalkActor::SetFlexTarget( LocalFlexController_t flexnum, float value )
 
 LocalFlexController_t CFlextalkActor::LookupFlex( const char *szTarget  )
 {
-	for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+	for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
 		const char *pszFlex = GetFlexControllerName( i );
 		if (stricmp( szTarget, pszFlex ) == 0)
@@ -353,14 +353,14 @@ void CFlextalkActor::ProcessSceneEvents( void )
 				{
 					if (*pszExpression == '-')
 					{
-						for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+						for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 						{
 							m_flextarget[i] = 0;
 						}
 					}
 					else if (*pszExpression == '?')
 					{
-						for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+						for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 						{
 							Msg( "\"%s\" ", GetFlexControllerName( i ) );
 						}
@@ -405,7 +405,7 @@ void CFlextalkActor::ProcessSceneEvents( void )
 		}
 
 		// slide it up.
-		for (LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
+		for (auto i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 		{
 			float weight = GetFlexWeight( i );
 

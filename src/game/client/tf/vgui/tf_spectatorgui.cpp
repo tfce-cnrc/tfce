@@ -69,7 +69,7 @@ ConVar cl_spec_carrieditems( "cl_spec_carrieditems", "1", FCVAR_ARCHIVE, "Show n
 
 void HUDTournamentSpecChangedCallBack( IConVar *var, const char *pOldString, float flOldValue )
 {
-	CTFSpectatorGUI *pPanel = (CTFSpectatorGUI*)gViewPortInterface->FindPanelByName( PANEL_SPECGUI );
+	auto *pPanel = (CTFSpectatorGUI*)gViewPortInterface->FindPanelByName( PANEL_SPECGUI );
 	if ( pPanel )
 	{
 		pPanel->InvalidateLayout( true, true );
@@ -501,7 +501,7 @@ void CTFSpectatorGUI::UpdateKeyLabels( void )
 					{
 						m_pSwitchCamModeKeyLabel->SetVisible( false );
 
-						Label *pLabel = dynamic_cast<Label *>( FindChildByName( "SwitchCamModeLabel" ) );
+						auto *pLabel = dynamic_cast<Label *>( FindChildByName( "SwitchCamModeLabel" ) );
 						if ( pLabel )
 						{
 							pLabel->SetVisible( false );
@@ -514,7 +514,7 @@ void CTFSpectatorGUI::UpdateKeyLabels( void )
 					{
 						m_pSwitchCamModeKeyLabel->SetVisible( true );
 
-						Label *pLabel = dynamic_cast<Label *>( FindChildByName( "SwitchCamModeLabel" ) );
+						auto *pLabel = dynamic_cast<Label *>( FindChildByName( "SwitchCamModeLabel" ) );
 						if ( pLabel )
 						{
 							pLabel->SetVisible( true );
@@ -538,7 +538,7 @@ void CTFSpectatorGUI::UpdateKeyLabels( void )
 					{
 						m_pCycleTargetFwdKeyLabel->SetVisible( false );
 
-						Label *pLabel = dynamic_cast<Label *>( FindChildByName( "CycleTargetFwdLabel" ) );
+						auto *pLabel = dynamic_cast<Label *>( FindChildByName( "CycleTargetFwdLabel" ) );
 						if ( pLabel )
 						{
 							pLabel->SetVisible( false );
@@ -551,7 +551,7 @@ void CTFSpectatorGUI::UpdateKeyLabels( void )
 					{
 						m_pCycleTargetFwdKeyLabel->SetVisible( true );
 
-						Label *pLabel = dynamic_cast<Label *>( FindChildByName( "CycleTargetFwdLabel" ) );
+						auto *pLabel = dynamic_cast<Label *>( FindChildByName( "CycleTargetFwdLabel" ) );
 						if ( pLabel )
 						{
 							pLabel->SetVisible( true );
@@ -582,7 +582,7 @@ void CTFSpectatorGUI::UpdateKeyLabels( void )
 					{
 						m_pCycleTargetRevKeyLabel->SetVisible( false );
 
-						Label *pLabel = dynamic_cast<Label *>( FindChildByName( "CycleTargetRevLabel" ) );
+						auto *pLabel = dynamic_cast<Label *>( FindChildByName( "CycleTargetRevLabel" ) );
 						if ( pLabel )
 						{
 							pLabel->SetVisible( false );
@@ -595,7 +595,7 @@ void CTFSpectatorGUI::UpdateKeyLabels( void )
 					{
 						m_pCycleTargetRevKeyLabel->SetVisible( true );
 
-						Label *pLabel = dynamic_cast<Label *>( FindChildByName( "CycleTargetRevLabel" ) );
+						auto *pLabel = dynamic_cast<Label *>( FindChildByName( "CycleTargetRevLabel" ) );
 						if ( pLabel )
 						{
 							pLabel->SetVisible( true );
@@ -646,9 +646,9 @@ void CTFSpectatorGUI::ShowPanel(bool bShow)
 {
 	if ( bShow != IsVisible() )
 	{
-		CTFHudObjectiveStatus *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
-		CHudBuildingStatusContainer_Engineer *pEngBuilds = GET_NAMED_HUDELEMENT( CHudBuildingStatusContainer_Engineer, BuildingStatus_Engineer );
-		CHudBuildingStatusContainer_Spy *pSpyBuilds = GET_NAMED_HUDELEMENT( CHudBuildingStatusContainer_Spy, BuildingStatus_Spy );
+		auto *pStatus = GET_HUDELEMENT( CTFHudObjectiveStatus );
+		auto *pEngBuilds = GET_NAMED_HUDELEMENT( CHudBuildingStatusContainer_Engineer, BuildingStatus_Engineer );
+		auto *pSpyBuilds = GET_NAMED_HUDELEMENT( CHudBuildingStatusContainer_Spy, BuildingStatus_Spy );
 		if ( bShow )
 		{
 			int xPos = 0, yPos = 0;
@@ -764,7 +764,7 @@ void CTFSpectatorGUI::UpdateItemPanel( bool bForce )
 	bool bVisible = false;
 
 	// Stat panel prevents the item panel from showing.
-	CTFStatPanel *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
+	auto *pStatPanel = GET_HUDELEMENT( CTFStatPanel );
 	if ( ( pStatPanel && pStatPanel->IsVisible() ) || ( TFGameRules() && TFGameRules()->State_Get() == GR_STATE_TEAM_WIN ) || (!cl_spec_carrieditems.GetBool() && !bForce) )
 	{
 		bVisible = false;
@@ -815,7 +815,7 @@ void CTFSpectatorGUI::UpdateItemPanel( bool bForce )
 							m_iFirstItemShown = m_iPrevItemShown;
 						}
 
-						Label* pItemLabel = m_pItemPanel->FindControl<Label>( "ItemLabel" );
+						auto* pItemLabel = m_pItemPanel->FindControl<Label>( "ItemLabel" );
 
 						CBasePlayer *pOriginalOwner = GetPlayerByAccountID( pItemToShow->GetAccountID() );
 
@@ -961,7 +961,7 @@ void CTFSpectatorGUI::RecalculatePlayerPanels( void )
 
 			if ( m_PlayerPanels.Count() <= iPanel )
 			{
-				CTFPlayerPanel *pPanel = new CTFPlayerPanel( this, VarArgs("playerpanel%d", i) );
+				auto *pPanel = new CTFPlayerPanel( this, VarArgs("playerpanel%d", i) );
 				if ( m_pPlayerPanelKVs )
 				{
 					pPanel->ApplySettings( m_pPlayerPanelKVs );

@@ -200,7 +200,7 @@ void CClientTools::TriggerTempEntity( KeyValues *pKeyValues )
 int CClientTools::GetOwningWeaponEntIndex( int entindex )
 {
 	C_BaseEntity *pEnt = C_BaseEntity::Instance( entindex );
-	C_BaseViewModel *pViewModel = dynamic_cast< C_BaseViewModel* >( pEnt );
+	auto *pViewModel = dynamic_cast< C_BaseViewModel* >( pEnt );
 	if ( pViewModel )
 	{
 		C_BaseCombatWeapon *pWeapon = pViewModel->GetOwningWeapon();
@@ -215,7 +215,7 @@ int CClientTools::GetOwningWeaponEntIndex( int entindex )
 
 int CClientTools::GetEntIndex( EntitySearchResult entityToAttach )
 {
-	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity * >( entityToAttach );
+	auto *ent = reinterpret_cast< C_BaseEntity * >( entityToAttach );
 	return ent ? ent->entindex() : 0;
 }
 
@@ -282,7 +282,7 @@ bool CClientTools::DrawSprite( IClientRenderable *pRenderable, float scale, floa
 	QAngle angles = pRenderable->GetRenderAngles();
 
 	// Get extra data
-	CEngineSprite *psprite = (CEngineSprite *)modelinfo->GetModelExtraData( pRenderable->GetModel() );
+	auto *psprite = (CEngineSprite *)modelinfo->GetModelExtraData( pRenderable->GetModel() );
 	if ( !psprite )
 		return false;
 
@@ -336,7 +336,7 @@ bool CClientTools::DrawSprite( IClientRenderable *pRenderable, float scale, floa
 
 HTOOLHANDLE CClientTools::AttachToEntity( EntitySearchResult entityToAttach )
 {
-	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity * >( entityToAttach );
+	auto *ent = reinterpret_cast< C_BaseEntity * >( entityToAttach );
 	Assert( ent );
 	if ( !ent )
 		return (HTOOLHANDLE)0;
@@ -355,7 +355,7 @@ HTOOLHANDLE CClientTools::AttachToEntity( EntitySearchResult entityToAttach )
 
 void CClientTools::DetachFromEntity( EntitySearchResult entityToDetach )
 {
-	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity * >( entityToDetach );
+	auto *ent = reinterpret_cast< C_BaseEntity * >( entityToDetach );
 	Assert( ent );
 	if ( !ent )
 		return;
@@ -417,7 +417,7 @@ HTOOLHANDLE CClientTools::GetRecordable( int index )
 //-----------------------------------------------------------------------------
 EntitySearchResult CClientTools::NextEntity( EntitySearchResult currentEnt )
 {
-	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
+	auto *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
 	if ( ent == nullptr )
 	{
 		ent = cl_entitylist->FirstBaseEntity();
@@ -553,7 +553,7 @@ void CClientTools::OnEntityDeleted( CBaseEntity *pEntity )
 	if ( m_bInRecordingMode )
 	{
 		// Send deletion message to tool interface
-		KeyValues *kv = new KeyValues( "deleted" );
+		auto *kv = new KeyValues( "deleted" );
 		ToolFramework_PostToolMessage( handle, kv );
 		kv->deleteThis();
 	}
@@ -569,7 +569,7 @@ void CClientTools::OnEntityCreated( CBaseEntity *pEntity )
 	HTOOLHANDLE h = AttachToEntity( pEntity );
 
 	// Send deletion message to tool interface
-	KeyValues *kv = new KeyValues( "created" );
+	auto *kv = new KeyValues( "created" );
 	ToolFramework_PostToolMessage( h, kv );
 	kv->deleteThis();
 }
@@ -659,7 +659,7 @@ char const *CClientTools::GetGlobalFlexControllerName( int idx )
 //-----------------------------------------------------------------------------
 EntitySearchResult CClientTools::GetOwnerEntity( EntitySearchResult currentEnt )
 {
-	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
+	auto *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
 	return ent ? ent->GetOwnerEntity() : nullptr;
 }
 //-----------------------------------------------------------------------------
@@ -667,19 +667,19 @@ EntitySearchResult CClientTools::GetOwnerEntity( EntitySearchResult currentEnt )
 //-----------------------------------------------------------------------------
 bool CClientTools::IsPlayer( EntitySearchResult currentEnt )
 {
-	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
+	auto *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
 	return ent ? ent->IsPlayer() : false;
 }
 
 bool CClientTools::IsBaseCombatCharacter( EntitySearchResult currentEnt )
 {
-	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
+	auto *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
 	return ent ? ent->IsBaseCombatCharacter() : false;
 }
 
 bool CClientTools::IsNPC( EntitySearchResult currentEnt )
 {
-	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
+	auto *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
 	return ent ? ent->IsNPC() : false;
 }
 

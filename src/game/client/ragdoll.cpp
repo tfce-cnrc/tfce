@@ -209,7 +209,7 @@ void CRagdoll::VPhysicsUpdate( IPhysicsObject *pPhysics )
 
 		if ( m_ragdoll.pGroup->IsInErrorState() )
 		{
-			C_BaseEntity *pEntity = static_cast<C_BaseEntity *>(m_ragdoll.list[0].pObject->GetGameData());
+			auto *pEntity = static_cast<C_BaseEntity *>(m_ragdoll.list[0].pObject->GetGameData());
 			RagdollSolveSeparation( m_ragdoll, pEntity );
 		}
 	}
@@ -356,7 +356,7 @@ CRagdoll *CreateRagdoll(
 	float dt,
 	bool bFixedConstraints )
 {
-	CRagdoll *pRagdoll = new CRagdoll;
+	auto *pRagdoll = new CRagdoll;
 	pRagdoll->Init( ent, pstudiohdr, forceVector, forceBone, pDeltaBones0, pDeltaBones1, pCurrentBonePosition, dt, bFixedConstraints );
 
 	if ( !pRagdoll->IsValid() )
@@ -727,7 +727,7 @@ public:
 		// interpolate offset over some time
 		Vector offset = m_vecOffset * (1-frac);
 
-		C_BaseAnimating *parent = assert_cast< C_BaseAnimating* >( GetMoveParent() );
+		auto *parent = assert_cast< C_BaseAnimating* >( GetMoveParent() );
 		Vector worldOrigin;
 		worldOrigin.Init();
 

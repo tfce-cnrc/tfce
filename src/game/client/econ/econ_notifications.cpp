@@ -312,7 +312,7 @@ void CGenericNotificationToast::ApplySchemeSettings( vgui::IScheme *pScheme )
 		pConditions = new KeyValues( "conditions" );
 		if ( bHighPriority )
 		{
-			KeyValues *pSubKey = new KeyValues( "if_high_priority" );
+			auto *pSubKey = new KeyValues( "if_high_priority" );
 			pConditions->AddSubKey( pSubKey );
 		}
 	}
@@ -374,7 +374,7 @@ void CGenericNotificationToast::PerformLayout()
 	}
 
 	const char *pTextLabelName = steamID != CSteamID() ? "AvatarTextLabel" : "TextLabel";
-	CExLabel* pText = dynamic_cast< CExLabel *>( FindChildByName( pTextLabelName ) );
+	auto* pText = dynamic_cast< CExLabel *>( FindChildByName( pTextLabelName ) );
 	if ( pText )
 	{
 		pText->SetVisible( true );
@@ -489,12 +489,12 @@ public:
 			pConditions = new KeyValues( "conditions" );
 			if ( bOneButton )
 			{
-				KeyValues *pSubKey = new KeyValues( "if_one_button" );
+				auto *pSubKey = new KeyValues( "if_one_button" );
 				pConditions->AddSubKey( pSubKey );
 			}
 			if ( bHighPriority )
 			{
-				KeyValues *pSubKey = new KeyValues( "if_high_priority" );
+				auto *pSubKey = new KeyValues( "if_high_priority" );
 				pConditions->AddSubKey( pSubKey );
 			}
 		}
@@ -519,7 +519,7 @@ public:
 
 		GetSize( m_iOriginalWidth, m_iOriginalHeight );
 
-		CExButton *pDeleteButton = dynamic_cast< CExButton *>( FindChildByName( "DeleteButton" ) );
+		auto *pDeleteButton = dynamic_cast< CExButton *>( FindChildByName( "DeleteButton" ) );
 
 		if ( pDeleteButton && bCanDelete )
 		{
@@ -592,7 +592,7 @@ public:
 
 		// position help label
 		CEconNotification *pNotification = g_notificationQueue.GetNotification( m_iNotificationID );
-		CExLabel *pHelpLabel = dynamic_cast< CExLabel* >( FindChildByName( "HelpTextLabel" ) );
+		auto *pHelpLabel = dynamic_cast< CExLabel* >( FindChildByName( "HelpTextLabel" ) );
 		if ( pHelpLabel )
 		{
 			if ( pNotification )
@@ -745,7 +745,7 @@ public:
 			return false;
 		}
 
-		CHudVote *pHudVote = GET_HUDELEMENT( CHudVote );
+		auto *pHudVote = GET_HUDELEMENT( CHudVote );
 		if ( pHudVote && pHudVote->IsVoteUIActive() )
 		{
 			return false;
@@ -1080,7 +1080,7 @@ void CEconNotification::Expired()
 }
 vgui::EditablePanel *CEconNotification::CreateUIElement( bool bMainMenu ) const
 {
-	CGenericNotificationToast *pToast = new CGenericNotificationToast( nullptr, m_iID, bMainMenu );
+	auto *pToast = new CGenericNotificationToast( nullptr, m_iID, bMainMenu );
 	return pToast;
 }
 
@@ -1365,7 +1365,7 @@ int NotificationQueue_GetNumNotifications()
 
 vgui::EditablePanel* NotificationQueue_CreateMainMenuUIElement( vgui::EditablePanel *pParent, const char *pElementName )
 {
-	CMainMenuNotificationsControl *pControl = new CMainMenuNotificationsControl( pParent, pElementName );
+	auto *pControl = new CMainMenuNotificationsControl( pParent, pElementName );
 	pControl->AddActionSignalTarget( pParent );
 	return pControl;
 }

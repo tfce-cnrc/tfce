@@ -206,7 +206,7 @@ static ConCommand ForceLookAt( "nb_force_look_at", CC_ForceLookAt, "Force select
 //--------------------------------------------------------------------------------------------------------
 void CC_WarpSelectedHere( const CCommand &args )
 {
-	CBasePlayer *me = dynamic_cast< CBasePlayer * >( UTIL_GetCommandClient() ); 
+	auto *me = dynamic_cast< CBasePlayer * >( UTIL_GetCommandClient() ); 
 	INextBot *pick = TheNextBots().GetSelected();
 
 	if ( me == nullptr || pick == nullptr )

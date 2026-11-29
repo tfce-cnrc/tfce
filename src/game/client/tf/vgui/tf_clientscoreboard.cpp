@@ -64,7 +64,7 @@ ConVar tf_show_all_scoreboard_elements( "tf_show_all_scoreboard_elements", "0", 
 
 void cc_scoreboard_convar_changed( IConVar *pConVar, const char *pOldString, float flOldValue )
 {
-	CTFClientScoreBoardDialog *pScoreboard = dynamic_cast< CTFClientScoreBoardDialog *>( gViewPortInterface->FindPanelByName( PANEL_SCOREBOARD ) );
+	auto *pScoreboard = dynamic_cast< CTFClientScoreBoardDialog *>( gViewPortInterface->FindPanelByName( PANEL_SCOREBOARD ) );
 	if ( pScoreboard )
 	{
 		pScoreboard->Reset();
@@ -252,7 +252,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerModel()
 	int nItemSlot = ( pPlayer->IsAlive() && pPlayer->GetActiveTFWeapon() ) ? pPlayer->GetActiveTFWeapon()->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( nClass ) : LOADOUT_POSITION_PRIMARY;
 	CEconItemView *pWeapon = nullptr;
 
-	CTFWeaponBase *pEnt = dynamic_cast<CTFWeaponBase*>( pPlayer->GetEntityForLoadoutSlot( nItemSlot ) );
+	auto *pEnt = dynamic_cast<CTFWeaponBase*>( pPlayer->GetEntityForLoadoutSlot( nItemSlot ) );
 	if ( pEnt )
 	{
 		pWeapon = pEnt->GetAttributeContainer()->GetItem();
@@ -269,7 +269,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerModel()
 
 	for ( int wbl = pPlayer->GetNumWearables() - 1; wbl >= 0; wbl-- )
 	{
-		C_TFWearable *pItem = dynamic_cast<C_TFWearable*>( pPlayer->GetWearable( wbl ) );
+		auto *pItem = dynamic_cast<C_TFWearable*>( pPlayer->GetWearable( wbl ) );
 		if ( !pItem )
 			continue;
 
@@ -718,7 +718,7 @@ void CTFClientScoreBoardDialog::OnScoreBoardMouseRightRelease( void )
 
 			for ( auto &reason : g_pszVoteKickReasons )
 			{
-				KeyValues *pReport = new KeyValues( "VoteKickPlayer" );
+				auto *pReport = new KeyValues( "VoteKickPlayer" );
 				pReport->SetInt( "playerIndex", playerIndex );
 				pReport->SetString( "reason", reason.pszReason );
 				pVoteKickSubMenu->AddMenuItem( reason.pszText, pReport, this );
@@ -1118,7 +1118,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 
 			if ( pwszFormat )
 			{
-				KeyValues *pKV = new KeyValues( "data" );
+				auto *pKV = new KeyValues( "data" );
 				pKV->SetInt( "playerIndex", playerIndex );
 				pKV->SetInt( "connected", 1 );
 
@@ -1176,7 +1176,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 				iDominationIndex = ( bDominating ? ( m_iImageDomDead[iActiveDominations] ) : 0 );
 			}
 
-			KeyValues *pKeyValues = new KeyValues( "data" );
+			auto *pKeyValues = new KeyValues( "data" );
 			pKeyValues->SetInt( "playerIndex", playerIndex );
 			pKeyValues->SetString( "name", g_TF_PR->GetPlayerName( playerIndex ) );
 			pKeyValues->SetInt( "dominating", iDominationIndex );
@@ -1404,7 +1404,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 					const wchar_t *pwszFormat = g_pVGuiLocalize->Find( "#TF_MM_LookingForPlayer" );
 					if ( pwszFormat )
 					{
-						KeyValues *pKV = new KeyValues( "data" );
+						auto *pKV = new KeyValues( "data" );
 						pKV->SetInt( "playerIndex", playerIndex );
 						pKV->SetInt( "connected", 0 );
 
@@ -1442,7 +1442,7 @@ void CTFClientScoreBoardDialog::UpdateSpectatorList()
 	{
 		if ( ShouldShowAsSpectator( playerIndex ) )
 		{
-			C_TFPlayer *pPlayer = (C_TFPlayer*)UTIL_PlayerByIndex( playerIndex );
+			auto *pPlayer = (C_TFPlayer*)UTIL_PlayerByIndex( playerIndex );
             if ( nSpectators > 0 )
             {
                 Q_strncat( szSpectatorList, ", ", ARRAYSIZE( szSpectatorList ) );
@@ -2088,7 +2088,7 @@ bool ShouldScoreBoardHandleKeyInput( int down, ButtonCode_t keynum, const char *
 	// We're only looking for specific mouse input
 	if ( keynum == MOUSE_LEFT || keynum == MOUSE_RIGHT )
 	{
-		CTFClientScoreBoardDialog *pScoreBoard = dynamic_cast< CTFClientScoreBoardDialog* >( gViewPortInterface->FindPanelByName( PANEL_SCOREBOARD ) );
+		auto *pScoreBoard = dynamic_cast< CTFClientScoreBoardDialog* >( gViewPortInterface->FindPanelByName( PANEL_SCOREBOARD ) );
 		if ( pScoreBoard )
 		{
 			return !pScoreBoard->HudElementKeyInput( down, keynum, pszCurrentBinding );

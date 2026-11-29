@@ -342,7 +342,7 @@ void CNavNode::CheckCrouch( void )
 			continue;
 #endif // DEBUG_NAV_NODES
 
-		NavCornerType corner = (NavCornerType)i;
+		auto corner = (NavCornerType)i;
 		Vector2D cornerVec;
 		CornerToVector2D( corner, &cornerVec );
 

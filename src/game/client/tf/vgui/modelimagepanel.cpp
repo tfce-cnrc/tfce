@@ -71,7 +71,7 @@ void CModelImagePanel::Paint()
 			if ( !m_pCachedMaterial && g_pMaterialSystem )
 			{
 				const char *pszTextureName = m_pCachedIcon->GetTexture()->GetName();
-				KeyValues *pVMTKeyValues = new KeyValues( "UnlitGeneric" );
+				auto *pVMTKeyValues = new KeyValues( "UnlitGeneric" );
 				pVMTKeyValues->SetString( "$basetexture", pszTextureName );
 				pVMTKeyValues->SetInt( "$translucent", 1 );
 				pVMTKeyValues->SetInt( "$vertexcolor", 1 );

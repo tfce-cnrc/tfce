@@ -67,7 +67,7 @@ void TF_3rdPersonMuzzleFlashCallback( const CEffectData &data )
 		{
 			offset = (forward * (i*2.0f*scale));
 
-			SimpleParticle *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), pSimple->GetPMaterial( VarArgs( "effects/muzzleflash%d", random->RandomInt(1,4) ) ), offset );
+			auto *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), pSimple->GetPMaterial( VarArgs( "effects/muzzleflash%d", random->RandomInt(1,4) ) ), offset );
 				
 			if ( pParticle == nullptr )
 				return;
@@ -99,7 +99,7 @@ void TF_3rdPersonMuzzleFlashCallback( const CEffectData &data )
 		{
 			offset = (forward * (i*2.0f*scale));
 
-			SimpleParticle *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), pSimple->GetPMaterial( VarArgs( "effects/muzzleflash%d", random->RandomInt(1,4) ) ), offset );
+			auto *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), pSimple->GetPMaterial( VarArgs( "effects/muzzleflash%d", random->RandomInt(1,4) ) ), offset );
 				
 			if ( pParticle == nullptr )
 				return;
@@ -128,7 +128,7 @@ void TF_3rdPersonMuzzleFlashCallback( const CEffectData &data )
 	offset = vec3_origin;
 	for( i=0;i<3;i++ )
 	{
-		SimpleParticle *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_DustPuff[0], offset );
+		auto *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), g_Mat_DustPuff[0], offset );
 			
 		if ( pParticle )
 		{
@@ -197,7 +197,7 @@ DECLARE_CLIENT_EFFECT( "TF_3rdPersonMuzzleFlash_SentryGun", TF_3rdPersonMuzzleFl
 //-----------------------------------------------------------------------------
 C_MuzzleFlashModel *C_MuzzleFlashModel::CreateMuzzleFlashModel( const char *pszModelName, C_BaseEntity *pParent, int iAttachment, float flLifetime )
 {
-	C_MuzzleFlashModel *pFlash = new C_MuzzleFlashModel;
+	auto *pFlash = new C_MuzzleFlashModel;
 	if ( !pFlash )
 		return nullptr;
 
@@ -283,7 +283,7 @@ bool C_MuzzleFlashModel::SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones
 	// always store the 1st person model. I didn't have time to do that for Leipzig.
 	int nModelIndex = 0;
 	int nWorldModelIndex = 0;
-	CBaseCombatWeapon *pParent = dynamic_cast<CBaseCombatWeapon*>( GetMoveParent() );
+	auto *pParent = dynamic_cast<CBaseCombatWeapon*>( GetMoveParent() );
 	if ( m_bIs3rdPersonFlash && pParent )
 	{
 		nModelIndex = pParent->GetModelIndex();
@@ -317,11 +317,11 @@ void C_MuzzleFlashModel::GetToolRecordingState( KeyValues *msg )
 	C_BaseEntity *pParent = GetMoveParent();
 	if ( pParent )
 	{
-		BaseEntityRecordingState_t *pBaseEntity = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
+		auto *pBaseEntity = (BaseEntityRecordingState_t*)msg->GetPtr( "baseentity" );
 		pBaseEntity->m_nOwner = pParent->entindex();
 
 		// FIXME: This recording path is a giant hack in a cascading series of hacks
-		C_BaseCombatWeapon *pParentWeapon = dynamic_cast<C_BaseCombatWeapon*>( pParent );
+		auto *pParentWeapon = dynamic_cast<C_BaseCombatWeapon*>( pParent );
 		if ( pParentWeapon )
 		{
 			if ( pParentWeapon->WeaponState() == WEAPON_NOT_CARRIED )

@@ -131,7 +131,7 @@ void CArmoryPanel::SetupComboBox( const char *pszCustomAddition )
 	vgui::HFont hFont = pScheme->GetFont( "HudFontSmallestBold", true );
 	m_pFilterComboBox->SetFont( hFont );
 
-	KeyValues *pKeyValues = new KeyValues( "data" );
+	auto *pKeyValues = new KeyValues( "data" );
 	for ( int i = 0; i < ARMFILT_NUM_IN_DROPDOWN; i++ )
 	{
 		pKeyValues->SetInt( "setfilter", i );
@@ -513,7 +513,7 @@ void CArmoryPanel::SetFilterTo( int iItemDef, armory_filters_t nFilter )
 		const CEconItemSchema::SortedItemDefinitionMap_t& mapItemDefs = ItemSystem()->GetItemSchema()->GetSortedItemDefinitionMap();
 		FOR_EACH_MAP( mapItemDefs, i )
 		{
-			const CTFItemDefinition *pDef = dynamic_cast<const CTFItemDefinition *>( mapItemDefs[i] );
+			const auto *pDef = dynamic_cast<const CTFItemDefinition *>( mapItemDefs[i] );
 
 			// Never show:
 			//	- Hidden items
@@ -682,7 +682,7 @@ void CArmoryPanel::UpdateItemList( void )
 
 	int iStartPos = (m_iFilterPage * iMaxThumbnails);
 
-	CEconItemView *pItemData = new CEconItemView();
+	auto *pItemData = new CEconItemView();
 	FOR_EACH_VEC( m_pThumbnailModelPanels, i )
 	{
 		int iItemPos = iStartPos + i;
@@ -820,7 +820,7 @@ bool CArmoryPanel::CalculateDataText( void )
 //-----------------------------------------------------------------------------
 void CArmoryPanel::OnItemPanelEntered( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 
 	if ( pItemPanel && IsVisible() )
 	{
@@ -834,7 +834,7 @@ void CArmoryPanel::OnItemPanelEntered( vgui::Panel *panel )
 //-----------------------------------------------------------------------------
 void CArmoryPanel::OnItemPanelExited( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 
 	if ( pItemPanel && IsVisible() )
 	{
@@ -847,7 +847,7 @@ void CArmoryPanel::OnItemPanelExited( vgui::Panel *panel )
 //-----------------------------------------------------------------------------
 void CArmoryPanel::OnItemPanelMouseReleased( vgui::Panel *panel )
 {
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 
 	if ( pItemPanel && IsVisible() && pItemPanel->HasItem() && !pItemPanel->IsSelected() )
 	{
@@ -923,8 +923,8 @@ void CArmoryPanel::OnTextChanged( KeyValues *data )
 	if ( !m_pFilterComboBox )
 		return;
 
-	Panel *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
-	vgui::ComboBox *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
+	auto *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
+	auto *pComboBox = dynamic_cast<vgui::ComboBox *>( pPanel );
 
 	if ( pComboBox == m_pFilterComboBox )
 	{
@@ -933,7 +933,7 @@ void CArmoryPanel::OnTextChanged( KeyValues *data )
 		if ( !pUserData )
 			return;
 
-		armory_filters_t nFilter = (armory_filters_t)pUserData->GetInt( "setfilter", -1 );
+		auto nFilter = (armory_filters_t)pUserData->GetInt( "setfilter", -1 );
 		if ( nFilter != armory_filters_t(-1) )
 		{
 			SetFilterTo( 0, nFilter );

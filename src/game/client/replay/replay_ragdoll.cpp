@@ -76,7 +76,7 @@ inline int GetServerTickCount()
 /*static*/ RagdollSimulationFrame_t* RagdollSimulationFrame_t::Alloc( int nNumBones )
 {
 	// TODO: use a mempool
-	RagdollSimulationFrame_t* pNew = new RagdollSimulationFrame_t();
+	auto* pNew = new RagdollSimulationFrame_t();
 	pNew->pPositions = new Vector[ nNumBones ];
 	pNew->pAngles = new QAngle[ nNumBones ];
 	gs_nBytesAllocated += sizeof( pNew ) + nNumBones * ( sizeof( Vector ) + sizeof( QAngle ) );
@@ -251,7 +251,7 @@ void CReplayRagdollRecorder::AddEntry( C_BaseAnimating* pEntity, int nStartTick,
 	DevMsg( "Replay: Processing Ragdoll at time %d\n", nStartTick );
 
 	Assert( pEntity );
-	RagdollSimulationData_t* pNewEntry = new RagdollSimulationData_t( pEntity, nStartTick, nNumBones );
+	auto* pNewEntry = new RagdollSimulationData_t( pEntity, nStartTick, nNumBones );
 	gs_nBytesAllocated += sizeof( RagdollSimulationData_t );
 	m_lstRagdolls.AddToTail( pNewEntry );
 
@@ -527,7 +527,7 @@ bool CReplayRagdollCache::Init( char const* pFilename )
 		CDmxElement* pCurRagdollInput = ragdolls[ i ];
 
 		// Create a new ragdoll entry and add to list
-		RagdollSimulationData_t* pNewSimData = new RagdollSimulationData_t();
+		auto* pNewSimData = new RagdollSimulationData_t();
 		m_lstRagdolls.AddToTail( pNewSimData );
 
 		// Read

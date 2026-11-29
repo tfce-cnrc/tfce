@@ -203,7 +203,7 @@ void CTFThrowable::ItemPostFrame( void )
 		// Misfire
 		else if ( m_flChargeBeginTime + GetDetonationTime() < gpGlobals->curtime )
 		{
-			CTFProjectile_Throwable * pThrowable = dynamic_cast<CTFProjectile_Throwable*>( FireProjectile( pPlayer ) );
+			auto * pThrowable = dynamic_cast<CTFProjectile_Throwable*>( FireProjectile( pPlayer ) );
 			if ( pThrowable )
 			{
 #ifdef GAME_DLL
@@ -335,7 +335,7 @@ CTFProjectile_Throwable *CTFThrowable::FireProjectileInternal( void )
 	CalcIsAttackCritical();
 
 	// Create the Grenade and Intialize it appropriately
-	CTFProjectile_Throwable *pGrenade = static_cast<CTFProjectile_Throwable*>( CBaseEntity::CreateNoSpawn( attrProjectileEntityName.value().c_str(), trace.endpos, pPlayer->EyeAngles(), pPlayer ) );
+	auto *pGrenade = static_cast<CTFProjectile_Throwable*>( CBaseEntity::CreateNoSpawn( attrProjectileEntityName.value().c_str(), trace.endpos, pPlayer->EyeAngles(), pPlayer ) );
 	if ( pGrenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly.
@@ -470,7 +470,7 @@ void CTFProjectile_ThrowableRepel::OnHit( CBaseEntity *pOther )
 	if ( m_bHit )
 		return;
 
-	CTFPlayer *pPlayer = dynamic_cast< CTFPlayer*>( pOther );
+	auto *pPlayer = dynamic_cast< CTFPlayer*>( pOther );
 
 	if ( pPlayer && !pPlayer->InSameTeam( GetThrower() ) )
 	{
@@ -518,7 +518,7 @@ void CTFProjectile_ThrowableBrick::OnHit( CBaseEntity *pOther )
 	if ( m_bHit )
 		return;
 
-	CTFPlayer *pPlayer = dynamic_cast< CTFPlayer*>( pOther );
+	auto *pPlayer = dynamic_cast< CTFPlayer*>( pOther );
 
 	if ( pPlayer && !pPlayer->InSameTeam( GetThrower() ) )
 	{
@@ -555,8 +555,8 @@ void CTFProjectile_ThrowableBreadMonster::OnHit( CBaseEntity *pOther )
 	if ( m_bHit )
 		return;
 
-	CTFPlayer *pVictim = dynamic_cast< CTFPlayer*>( pOther );
-	CTFPlayer *pOwner = dynamic_cast< CTFPlayer*>( GetThrower() );
+	auto *pVictim = dynamic_cast< CTFPlayer*>( pOther );
+	auto *pOwner = dynamic_cast< CTFPlayer*>( GetThrower() );
 
 	if ( pVictim && pOwner && !pVictim->InSameTeam( pOwner ) )
 	{

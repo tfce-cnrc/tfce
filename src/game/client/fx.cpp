@@ -385,7 +385,7 @@ void FX_MuzzleEffectAttached(
 	// NOTE: Particle system destruction message will be sent by the particle effect itself.
 	int nId = pSimple->AllocateToolParticleEffectId();
 
-	KeyValues *msg = new KeyValues( "OldParticleSystem_Create" );
+	auto *msg = new KeyValues( "OldParticleSystem_Create" );
 	msg->SetString( "name", "FX_MuzzleEffectAttached" );
 	msg->SetInt( "id", nId );
 	msg->SetFloat( "time", gpGlobals->curtime );
@@ -760,7 +760,7 @@ DECLARE_CLIENT_EFFECT( "Smoke", SmokeCallback );
 void FX_GunshipImpact( const Vector &pos, const Vector &normal, float r, float g, float b )
 {
 	VPROF_BUDGET( "FX_GunshipImpact", VPROF_BUDGETGROUP_PARTICLE_RENDERING );
-	if ( CImpactOverlay *pOverlay = new CImpactOverlay )
+	if ( auto *pOverlay = new CImpactOverlay )
 	{
 		pOverlay->m_flLifetime	= 0;
 		VectorMA( pos, 1.0f, normal, pOverlay->m_vPos ); // Doesn't show up on terrain if you don't do this(sjb)

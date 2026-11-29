@@ -308,7 +308,7 @@ void C_SmokeStack::Update(float fTimeDelta)
 			iRandomFrame = 0;
 	
 			// Make a new particle.
-			if(SmokeStackParticle *pParticle = (SmokeStackParticle*)m_ParticleEffect.AddParticle(sizeof(SmokeStackParticle), m_MaterialHandle[iRandomFrame]))
+			if(auto *pParticle = (SmokeStackParticle*)m_ParticleEffect.AddParticle(sizeof(SmokeStackParticle), m_MaterialHandle[iRandomFrame]))
 			{
 				float angle = FRand( 0, 2.0f*M_PI_F );
 				
@@ -361,7 +361,7 @@ void C_SmokeStack::QueueLightParametersInRenderer()
 
 void C_SmokeStack::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const SmokeStackParticle *pParticle = (const SmokeStackParticle*)pIterator->GetFirst();
+	const auto *pParticle = (const SmokeStackParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Transform.						   
@@ -413,7 +413,7 @@ void C_SmokeStack::SimulateParticles( CParticleSimulateIterator *pIterator )
 	if( bQuickTest == false && m_bEmit && (!m_ParticleEffect.WasDrawnPrevFrame() && !m_ParticleEffect.GetAlwaysSimulate()) )
 		return;
 
-	SmokeStackParticle *pParticle = (SmokeStackParticle*)pIterator->GetFirst();
+	auto *pParticle = (SmokeStackParticle*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Should this particle die?

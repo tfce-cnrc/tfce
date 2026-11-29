@@ -92,7 +92,7 @@ static void ComputeItemSchemaDigest( const void *pData, uint32 unSize, uint8 *pu
 {
 	uint32 rgunState[8] = { 0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19 };
 
-	const uint8 *pubData = (const uint8 *)pData;
+	const auto *pubData = (const uint8 *)pData;
 	uint32 unRemaining = unSize;
 	while ( unRemaining >= 64 )
 	{
@@ -231,7 +231,7 @@ void TF_CreateItemSchemaStringTable( void )
 //-----------------------------------------------------------------------------
 static void SendItemSchemaWindow( CTFPlayer *pPlayer, uint32 unOffset )
 {
-	const uint8 *pData = (const uint8 *)s_bufCompressedSchema.Base();
+	const auto *pData = (const uint8 *)s_bufCompressedSchema.Base();
 	const uint32 unSize = s_bufCompressedSchema.TellPut();
 	const uint32 unEnd = MIN( unOffset + TF_ITEM_SCHEMA_WINDOW_SIZE, unSize );
 
@@ -269,7 +269,7 @@ void TF_HandleItemSchemaAck( CTFPlayer *pPlayer, KeyValues *pKeyValues )
 		return;
 
 	// The client asked for a schema we're no longer running, it'll see the new header
-	const uint32 unVersion = (uint32)pKeyValues->GetInt( "version" );
+	const auto unVersion = (uint32)pKeyValues->GetInt( "version" );
 	if ( unVersion != s_unCompressedSchemaVersion )
 	{
 		DevMsg( 2, "Ignoring item schema ack for %08X from %s\n", unVersion, pPlayer->GetPlayerName() );
@@ -278,7 +278,7 @@ void TF_HandleItemSchemaAck( CTFPlayer *pPlayer, KeyValues *pKeyValues )
 
 	SItemSchemaTransfer &transfer = s_Transfers[ iPlayer ];
 	const double flNow = Plat_FloatTime();
-	const uint32 unOffset = (uint32)pKeyValues->GetInt( "offset" );
+	const auto unOffset = (uint32)pKeyValues->GetInt( "offset" );
 	if ( unOffset == 0 )
 	{
 		// Starting over, which nobody needs to do often
@@ -502,11 +502,11 @@ static bool DecompressItemSchema( CUtlBuffer &bufCompressed, const SItemSchemaNe
 	if ( !ItemSchemaDigestsMatch( rgubDigest, header.m_rgubDigest ) )
 		return false;
 
-	unsigned char *pCompressed = (unsigned char *)bufCompressed.Base();
+	auto *pCompressed = (unsigned char *)bufCompressed.Base();
 	if ( !CLZMA::IsCompressed( pCompressed ) )
 		return false;
 
-	const lzma_header_t *pHeader = (const lzma_header_t *)pCompressed;
+	const auto *pHeader = (const lzma_header_t *)pCompressed;
 	if ( LittleDWord( pHeader->lzmaSize ) > unCompressed - sizeof( lzma_header_t ) )
 		return false;
 
@@ -663,7 +663,7 @@ static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 //-----------------------------------------------------------------------------
 static void SendItemSchemaAck( uint32 unOffset )
 {
-	KeyValues *pKV = new KeyValues( TF_ITEM_SCHEMA_ACK_COMMAND );
+	auto *pKV = new KeyValues( TF_ITEM_SCHEMA_ACK_COMMAND );
 	pKV->SetInt( "version", (int)s_DownloadHeader.m_unVersion );
 	pKV->SetInt( "offset", (int)unOffset );
 	engine->ServerCmdKeyValues( pKV );
@@ -707,8 +707,8 @@ static void FinishItemSchemaDownload( void )
 //-----------------------------------------------------------------------------
 static void __MsgFunc_ItemSchemaData( bf_read &msg )
 {
-	const uint32 unVersion = (uint32)msg.ReadLong();
-	const uint32 unOffset = (uint32)msg.ReadLong();
+	const auto unVersion = (uint32)msg.ReadLong();
+	const auto unOffset = (uint32)msg.ReadLong();
 	const int nLength = msg.ReadShort();
 	if ( !s_bDownloadStarted || unVersion != s_DownloadHeader.m_unVersion )
 	{

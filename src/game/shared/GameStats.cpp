@@ -1001,7 +1001,7 @@ void CBaseGameStats_Driver::CollectData( StatSendType_t sendType )
 #endif // CLIENT_DLL
 			if ( !szMap[0] )
 				return;
-			KeyValues *pKVMap = new KeyValues( "map" );
+			auto *pKVMap = new KeyValues( "map" );
 			pKV->AddSubKey( pKVMap );
 			pKVMap->SetString( "mapname", szMap );
 			pKV = pKVMap;
@@ -1094,7 +1094,7 @@ bool CBaseGameStats_Driver::AddBaseDataForSend( KeyValues *pKV, StatSendType_t s
 		if ( m_iNumLevels > 0 )
 		{
 			// add playtime data
-			KeyValues *pKVData = new KeyValues( "playtime" );
+			auto *pKVData = new KeyValues( "playtime" );
 			pKVData->SetInt( "TotalLevelTime", m_flTotalTimeInLevels );
 			pKVData->SetInt( "NumLevels", m_iNumLevels );
 			pKV->AddSubKey( pKVData );
@@ -1113,7 +1113,7 @@ bool CBaseGameStats_Driver::AddBaseDataForSend( KeyValues *pKV, StatSendType_t s
 		if ( m_bBufferFull )
 		{
 			// add perf data
-			KeyValues *pKVPerf = new KeyValues( "perfdata" );
+			auto *pKVPerf = new KeyValues( "perfdata" );
 			float flAverageFrameRate = AverageStat( &StatsBufferRecord_t::m_flFrameRate );
 			float flMinFrameRate = MinStat( &StatsBufferRecord_t::m_flFrameRate );
 			float flMaxFrameRate = MaxStat( &StatsBufferRecord_t::m_flFrameRate );

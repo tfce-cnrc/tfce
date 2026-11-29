@@ -56,7 +56,7 @@ ConVar cl_mvm_wave_status_visible_during_wave( "cl_mvm_wave_status_visible_durin
 //-----------------------------------------------------------------------------
 USER_MESSAGE( MVMWaveFailed )
 {
-	CTFHudMannVsMachineStatus *pMannVsMachineStatus = GET_HUDELEMENT( CTFHudMannVsMachineStatus );
+	auto *pMannVsMachineStatus = GET_HUDELEMENT( CTFHudMannVsMachineStatus );
 	if ( pMannVsMachineStatus )
 	{
 		pMannVsMachineStatus->WaveFailed();
@@ -68,7 +68,7 @@ USER_MESSAGE( MVMWaveFailed )
 //-----------------------------------------------------------------------------
 USER_MESSAGE( MVMAnnouncement )
 {
-	CTFHudMannVsMachineStatus *pMannVsMachineStatus = GET_HUDELEMENT( CTFHudMannVsMachineStatus );
+	auto *pMannVsMachineStatus = GET_HUDELEMENT( CTFHudMannVsMachineStatus );
 	if ( pMannVsMachineStatus )
 	{
 		uint8 nType = msg.ReadByte();
@@ -90,7 +90,7 @@ USER_MESSAGE( MVMAnnouncement )
 //-----------------------------------------------------------------------------
 USER_MESSAGE( MVMVictory )
 {
-	CTFHudMannVsMachineStatus *pMannVsMachineStatus = GET_HUDELEMENT( CTFHudMannVsMachineStatus );
+	auto *pMannVsMachineStatus = GET_HUDELEMENT( CTFHudMannVsMachineStatus );
 	if ( !pMannVsMachineStatus )
 		return;
 	
@@ -104,7 +104,7 @@ USER_MESSAGE( MVMVictory )
 //-----------------------------------------------------------------------------
 USER_MESSAGE( MVMServerKickTimeUpdate )
 {
-	CTFHudMannVsMachineStatus *pMannVsMachineStatus = GET_HUDELEMENT( CTFHudMannVsMachineStatus );
+	auto *pMannVsMachineStatus = GET_HUDELEMENT( CTFHudMannVsMachineStatus );
 	if ( !pMannVsMachineStatus )
 		return;
 
@@ -304,10 +304,10 @@ void CMvMBossStatusPanel::OnTick( void )
 	CUtlVector< C_TFMvMBossProgressUser* > activeBosses;
 	for ( int i = 0; i < ITFMvMBossProgressUserAutoList::AutoList().Count(); ++i )
 	{
-		C_TFMvMBossProgressUser *pBossProgressUser = static_cast< C_TFMvMBossProgressUser* >( ITFMvMBossProgressUserAutoList::AutoList()[i] );
+		auto *pBossProgressUser = static_cast< C_TFMvMBossProgressUser* >( ITFMvMBossProgressUserAutoList::AutoList()[i] );
 		if ( pBossProgressUser->GetBossProgressImageName() != nullptr )
 		{
-			C_BaseEntity *pEnt = dynamic_cast< C_BaseEntity* >( pBossProgressUser );
+			auto *pEnt = dynamic_cast< C_BaseEntity* >( pBossProgressUser );
 			if ( pEnt && !pEnt->IsDormant() )
 			{
 				activeBosses.AddToTail( pBossProgressUser );
@@ -1671,7 +1671,7 @@ void CTFHudMannVsMachineStatus::ApplySchemeSettings( IScheme *pScheme )
 
 	m_pWaveCompletePanel->SetVisible( false );
 
-	CMvMBombCarrierProgress *parent = dynamic_cast<CMvMBombCarrierProgress*>( m_pUpgradeLevelContainer->FindChildByName( "UpgradeProgressTrack" ) );
+	auto *parent = dynamic_cast<CMvMBombCarrierProgress*>( m_pUpgradeLevelContainer->FindChildByName( "UpgradeProgressTrack" ) );
 	if ( parent )
 	{
 		parent->ApplySchemeSettings( pScheme );
@@ -1830,7 +1830,7 @@ void CTFHudMannVsMachineStatus::OnTick( void )
 
 	if ( TFGameRules()->InSetup() && ObjectiveResource() && !TFGameRules()->IsInTournamentMode() )
 	{
-		CTeamRoundTimer *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( ObjectiveResource()->GetTimerToShowInHUD() ) );
+		auto *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( ObjectiveResource()->GetTimerToShowInHUD() ) );
 		if ( pTimer )
 		{
 			nTime = pTimer->GetTimeRemaining();

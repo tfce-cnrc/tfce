@@ -150,7 +150,7 @@ void CTFTrainingComplete::SetUpResults( IGameEvent *event )
 	}
 
 	// Set the text to show to the user
-	CExRichText *pRichText = dynamic_cast<CExRichText *>(FindChildByName( "ResultsText", true ) );
+	auto *pRichText = dynamic_cast<CExRichText *>(FindChildByName( "ResultsText", true ) );
 	if ( pRichText )
 	{
 		wchar_t wsText_LastMap[MAX_TRAINING_MSG_LENGTH];

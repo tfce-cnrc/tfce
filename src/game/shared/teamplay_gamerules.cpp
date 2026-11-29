@@ -215,7 +215,7 @@ void CTeamplayRules::ClientDisconnected( edict_t *pClient )
 {
 	// Msg( "CLIENT DISCONNECTED, REMOVING FROM TEAM.\n" );
 
-	CBasePlayer *pPlayer = (CBasePlayer *)CBaseEntity::Instance( pClient );
+	auto *pPlayer = (CBasePlayer *)CBaseEntity::Instance( pClient );
 	if ( pPlayer )
 	{
 		pPlayer->SetConnected( PlayerDisconnecting );
@@ -309,7 +309,7 @@ void CTeamplayRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &i
 	CBaseEntity *pKiller = info.GetAttacker();
 	if ( pVictim && pKiller && pKiller->IsPlayer() )
 	{
-		CBasePlayer *pk = (CBasePlayer*)pKiller;
+		auto *pk = (CBasePlayer*)pKiller;
 
 		if ( pk )
 		{

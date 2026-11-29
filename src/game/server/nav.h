@@ -424,7 +424,7 @@ inline bool IsEntityWalkable( CBaseEntity *entity, unsigned int flags )
 	// if we hit a clip brush, ignore it if it is not BRUSHSOLID_ALWAYS
 	if (FClassnameIs( entity, "func_brush" ))
 	{
-		CFuncBrush *brush = (CFuncBrush *)entity;
+		auto *brush = (CFuncBrush *)entity;
 		switch ( brush->m_iSolidity )
 		{
 		case CFuncBrush::BRUSHSOLID_ALWAYS:

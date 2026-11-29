@@ -73,7 +73,7 @@ LINK_ENTITY_TO_CLASS( game_weapon_manager, CGameWeaponManager );
 
 void CreateWeaponManager( const char *pWeaponName, int iMaxPieces )
 {
-	CGameWeaponManager *pManager = (CGameWeaponManager *)CreateEntityByName( "game_weapon_manager");
+	auto *pManager = (CGameWeaponManager *)CreateEntityByName( "game_weapon_manager");
 
 	if( pManager )
 	{

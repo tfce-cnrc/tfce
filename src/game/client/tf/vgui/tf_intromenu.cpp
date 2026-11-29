@@ -278,7 +278,7 @@ bool CTFIntroMenu::LoadCaptions( void )
 					{
 						for ( KeyValues *pData = kvCaptions->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 						{
-							CVideoCaption *pCaption = new CVideoCaption;
+							auto *pCaption = new CVideoCaption;
 							if ( pCaption )
 							{
 								pCaption->m_pszString = ReadAndAllocStringValue( pData, "string" );

@@ -453,7 +453,7 @@ void CHudTournament::PreparePanel( void )
 void CHudTournament::FireGameEvent( IGameEvent * event )
 {
 	const char *pEventName = event->GetName();
-	CBaseHudChat *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
+	auto *pHUDChat = (CBaseHudChat *)GET_HUDELEMENT( CHudChat );
 
 	if ( Q_strcmp( "tournament_stateupdate", pEventName ) == 0 )
 	{
@@ -739,7 +739,7 @@ CTFPlayerPanel *CHudTournament::GetOrAddPanel( int iPanelIndex )
 		return m_PlayerPanels[ iPanelIndex ];
 	}
 	Assert( iPanelIndex == m_PlayerPanels.Count() );
-	CTFPlayerPanel *pPanel = new CTFPlayerPanel( this, VarArgs("playerpanel%d", iPanelIndex) );
+	auto *pPanel = new CTFPlayerPanel( this, VarArgs("playerpanel%d", iPanelIndex) );
 	if ( m_pPlayerPanelKVs )
 	{
 		pPanel->ApplySettings( m_pPlayerPanelKVs );
@@ -888,7 +888,7 @@ DECLARE_HUDELEMENT( CHudTournamentSetup );
 
 bool TournamentHudElementKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding )
 {
-	CHudTournamentSetup *pTournamentPanel = ( CHudTournamentSetup * )GET_HUDELEMENT( CHudTournamentSetup );
+	auto *pTournamentPanel = ( CHudTournamentSetup * )GET_HUDELEMENT( CHudTournamentSetup );
 
 	if ( pTournamentPanel && down == 1 )
 	{
@@ -1353,7 +1353,7 @@ void CHudStopWatch::OnTick( void )
 
 			m_pStopWatchImage->SetImage( "../hud/ico_time_10" );
 
-			CTeamRoundTimer *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iActiveTimer ) );
+			auto *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( iActiveTimer ) );
 
 			int iPoints = 0;
 		
@@ -1468,7 +1468,7 @@ CON_COMMAND( player_ready_toggle, "Toggle player ready state" )
 	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 	if ( pPlayer )
 	{
-		CHudTournamentSetup *pTournamentPanel = dynamic_cast< CHudTournamentSetup* >( GET_HUDELEMENT( CHudTournamentSetup ) );
+		auto *pTournamentPanel = dynamic_cast< CHudTournamentSetup* >( GET_HUDELEMENT( CHudTournamentSetup ) );
 		if ( pTournamentPanel )
 		{
 			pTournamentPanel->ToggleState( KEY_F4 );

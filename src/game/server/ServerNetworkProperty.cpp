@@ -198,7 +198,7 @@ bool CServerNetworkProperty::IsInPVS( const edict_t *pRecipient, const void *pvs
 
 	Assert( pvs && ( edict() != pRecipient ) );
 
-	unsigned char *pPVS = ( unsigned char * )pvs;
+	auto *pPVS = ( unsigned char * )pvs;
 	
 	if ( m_PVSInfo.m_nClusterCount < 0 )   // too many clusters, use headnode
 	{
@@ -265,7 +265,7 @@ bool CServerNetworkProperty::IsInPVS( const CCheckTransmitInfo *pInfo )
 
 	Assert( edict() != pInfo->m_pClientEnt );
 
-	unsigned char *pPVS = ( unsigned char * )pInfo->m_PVS;
+	auto *pPVS = ( unsigned char * )pInfo->m_PVS;
 	
 	if ( m_PVSInfo.m_nClusterCount < 0 )   // too many clusters, use headnode
 	{

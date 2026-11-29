@@ -66,7 +66,7 @@ ActionResult< CTFBot >	CTFBotSpyInfiltrate::Update( CTFBot *me, float interval )
 	const CKnownEntity *threat = me->GetVisionInterface()->GetPrimaryKnownThreat();
 	if ( threat && threat->GetEntity() && threat->GetEntity()->IsBaseObject() )
 	{
-		CBaseObject *enemyObject = (CBaseObject *)threat->GetEntity();
+		auto *enemyObject = (CBaseObject *)threat->GetEntity();
 		if ( !enemyObject->HasSapper() && me->IsEnemy( enemyObject ) )
 		{
 			return SuspendFor( new CTFBotSpySap( enemyObject ), "Sapping an enemy object" );
@@ -92,7 +92,7 @@ ActionResult< CTFBot >	CTFBotSpyInfiltrate::Update( CTFBot *me, float interval )
 			CTFPlayer *victim = ToTFPlayer( threat->GetEntity() );
 			if ( victim )
 			{
-				CTFNavArea *victimArea = (CTFNavArea *)victim->GetLastKnownArea();
+				auto *victimArea = (CTFNavArea *)victim->GetLastKnownArea();
 				if ( victimArea )
 				{
 					int victimTeam = victim->GetTeamNumber();
@@ -230,7 +230,7 @@ bool CTFBotSpyInfiltrate::FindHidingSpot( CTFBot *me )
 
 	for( i=0; i<nearbyAreaVector.Count(); ++i )
 	{
-		CTFNavArea *area = (CTFNavArea *)nearbyAreaVector[i];
+		auto *area = (CTFNavArea *)nearbyAreaVector[i];
 
 		if ( !me->GetLocomotionInterface()->IsAreaTraversable( area ) )
 			continue;
@@ -260,7 +260,7 @@ bool CTFBotSpyInfiltrate::FindHidingSpot( CTFBot *me )
 
 		for( i=0; i<nearbyAreaVector.Count(); ++i )
 		{
-			CTFNavArea *area = (CTFNavArea *)nearbyAreaVector[i];
+			auto *area = (CTFNavArea *)nearbyAreaVector[i];
 
 			if ( !me->GetLocomotionInterface()->IsAreaTraversable( area ) )
 				continue;

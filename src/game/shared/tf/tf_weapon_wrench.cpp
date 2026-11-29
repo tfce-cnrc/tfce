@@ -216,7 +216,7 @@ void CTFWrench::ItemPostFrame()
 		if ( iAltFireTeleportToSpawn )
 		{
 			// Tell the teleport menu to show
-			CHudEurekaEffectTeleportMenu *pTeleportMenu = ( CHudEurekaEffectTeleportMenu * )GET_HUDELEMENT( CHudEurekaEffectTeleportMenu );
+			auto *pTeleportMenu = ( CHudEurekaEffectTeleportMenu * )GET_HUDELEMENT( CHudEurekaEffectTeleportMenu );
 			if ( pTeleportMenu )
 			{
 				pTeleportMenu->WantsToTeleport();
@@ -246,7 +246,7 @@ void CTFWrench::Equip( CBaseCombatCharacter *pOwner )
 		if ( iMiniSentry )
 		{
 			// Just detonate Sentries
-			CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
+			auto *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
 			if ( pSentry )
 			{
 				pSentry->DetonateObject();
@@ -305,7 +305,7 @@ void CTFWrench::Detach( void )
 			if ( iMiniSentry )
 			{
 				// Just detonate Sentries
-				CObjectSentrygun *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
+				auto *pSentry = dynamic_cast<CObjectSentrygun*>( pPlayer->GetObjectOfType( OBJ_SENTRYGUN ) );
 				if ( pSentry )
 				{
 					pSentry->DetonateObject();
@@ -431,7 +431,7 @@ void CTFRobotArm::Equip( CBaseCombatCharacter* pOwner )
 	if ( !IsPDQ() )
 		return;
 
-	CTFWearable* pArmItem = dynamic_cast<CTFWearable*>( CreateEntityByName( "tf_wearable_robot_arm" ) );
+	auto* pArmItem = dynamic_cast<CTFWearable*>( CreateEntityByName( "tf_wearable_robot_arm" ) );
 	if ( pArmItem )
 	{
 		pArmItem->AddSpawnFlags( SF_NORESPAWN );

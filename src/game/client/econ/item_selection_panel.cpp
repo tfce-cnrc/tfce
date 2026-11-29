@@ -430,7 +430,7 @@ void CItemSelectionPanel::OnItemPanelMouseReleased( vgui::Panel *panel )
 		return;
 	m_bGotMousePressed = false;
 
-	CItemModelPanel *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
+	auto *pItemPanel = dynamic_cast < CItemModelPanel * > ( panel );
 
 	NotifySelectionReturned( pItemPanel );
 }
@@ -526,7 +526,7 @@ void CItemSelectionPanel::UpdateDuplicateCounts( void )
 
 		if ( m_pDuplicateCountLabels.Count() <= i )
 		{
-			CExLabel *pLabel = new CExLabel( this, "", "x1" );
+			auto *pLabel = new CExLabel( this, "", "x1" );
 			m_pDuplicateCountLabels.AddToTail( pLabel );
 
 			if ( m_pDuplicateLabelKVs )
@@ -632,7 +632,7 @@ void CItemSelectionPanel::PositionItemPanel( CItemModelPanel *pPanel, int iIndex
 //-----------------------------------------------------------------------------
 void CItemSelectionPanel::PostMessageSelectionReturned( itemid_t ulItemID )
 {
-	KeyValues *pKey = new KeyValues( "SelectionReturned" );
+	auto *pKey = new KeyValues( "SelectionReturned" );
 	pKey->SetUint64( "itemindex", ulItemID );
 	PostMessage( m_pCaller, pKey );
 }
@@ -1093,9 +1093,9 @@ void CEquipSlotItemSelectionPanel::OnBackPressed()
 //-----------------------------------------------------------------------------
 void CItemSelectionPanel::OnTextChanged( KeyValues *data )
 {
-	Panel *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
+	auto *pPanel = reinterpret_cast<vgui::Panel *>( data->GetPtr("panel") );
 
-	vgui::TextEntry *pTextEntry = dynamic_cast<vgui::TextEntry *>( pPanel );
+	auto *pTextEntry = dynamic_cast<vgui::TextEntry *>( pPanel );
 	if ( pTextEntry )
 	{
 		if ( pTextEntry == m_pNameFilterTextEntry )
@@ -1147,7 +1147,7 @@ void CItemCriteriaSelectionPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	vgui::Label *pLabel = dynamic_cast<vgui::Label*>( FindChildByName("ItemSlotLabel") );
+	auto *pLabel = dynamic_cast<vgui::Label*>( FindChildByName("ItemSlotLabel") );
 	if ( pLabel )
 	{
 		pLabel->SetVisible( false );

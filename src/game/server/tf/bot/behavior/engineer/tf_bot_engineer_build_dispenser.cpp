@@ -47,7 +47,7 @@ public:
 	{
 		if ( m_builder != nullptr && m_builder->IsValidPlacement() )
 		{
-			INextBotPlayerInput *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
+			auto *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
 			if ( playerInput )
 			{
 				playerInput->PressFireButton();
@@ -67,7 +67,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildDispenser::Update( CTFBot *me, float i
 		return Done( "Ouch! I'm under attack" );
 	}
 
-	CObjectSentrygun *mySentry = (CObjectSentrygun *)me->GetObjectOfType( OBJ_SENTRYGUN );
+	auto *mySentry = (CObjectSentrygun *)me->GetObjectOfType( OBJ_SENTRYGUN );
 	if ( !mySentry )
 	{
 		return Done( "No Sentry" );
@@ -78,7 +78,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildDispenser::Update( CTFBot *me, float i
 		return Done( "Need to repair my Sentry" );
 	}
 
-	CObjectDispenser *myDispenser = (CObjectDispenser *)me->GetObjectOfType( OBJ_DISPENSER );
+	auto *myDispenser = (CObjectDispenser *)me->GetObjectOfType( OBJ_DISPENSER );
 	if ( myDispenser )
 	{
 		return Done( "Dispenser built" );
@@ -157,7 +157,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildDispenser::Update( CTFBot *me, float i
 	}
 
 	// we're at our build spot behind our sentry now - build a Dispenser
-	CTFWeaponBuilder *builder = dynamic_cast< CTFWeaponBuilder * >( me->GetActiveTFWeapon() );
+	auto *builder = dynamic_cast< CTFWeaponBuilder * >( me->GetActiveTFWeapon() );
 	if ( !builder || builder->GetType() != OBJ_DISPENSER || builder->m_hObjectBeingBuilt == nullptr )
 	{
 		// at home position, build the object

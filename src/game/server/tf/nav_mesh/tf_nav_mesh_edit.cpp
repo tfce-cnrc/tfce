@@ -18,7 +18,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea )
 	{
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 		
 		area->ClearAttributeTF( m_attribute );
 		
@@ -196,7 +196,7 @@ public:
 	
 	bool operator() ( CNavArea *baseArea )
 	{
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 		
 		// only toggle if dealing with a single selected area
 		if ( TheNavMesh->IsSelectedSetEmpty() && area->HasAttributeTF( m_attribute ) )
@@ -269,7 +269,7 @@ void TF_EditSelectWithAttribute( const CCommand &args )
 	{
 		FOR_EACH_VEC( TheNavAreas, it )
 		{
-			CTFNavArea *area = (CTFNavArea *)TheNavAreas[ it ];
+			auto *area = (CTFNavArea *)TheNavAreas[ it ];
 
 			if ( area->HasAttributeTF( spawnAttribute ) )
 			{

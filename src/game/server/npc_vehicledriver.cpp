@@ -944,7 +944,7 @@ void CNPC_VehicleDriver::CheckForTeleport( void )
 	if ( !GetGoalEnt() )
 		return;
 
-	CPathTrack *pTrack = dynamic_cast<CPathTrack *>( GetGoalEnt() );
+	auto *pTrack = dynamic_cast<CPathTrack *>( GetGoalEnt() );
 	if ( !pTrack )
 		return;
 

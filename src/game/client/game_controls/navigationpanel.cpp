@@ -68,7 +68,7 @@ CNavigationPanel::~CNavigationPanel()
 void CNavigationPanel::AddButton( int iUserData, const char *pTextToken )
 {
 	const int i = m_vecButtons.Count();
-	CNavButton *pNewButton = new CNavButton( this, CFmtStr( "button_%i", i ).Access(), pTextToken );
+	auto *pNewButton = new CNavButton( this, CFmtStr( "button_%i", i ).Access(), pTextToken );
 	pNewButton->m_iUserData = iUserData;
 	pNewButton->InvalidateLayout( true, false );
 	pNewButton->SetCommand( CFmtStr( "select_%i", i ).Access() );
@@ -134,7 +134,7 @@ void CNavigationPanel::ApplySettings( KeyValues *pInResourceData )
 	int i = 0;
 	FOR_EACH_SUBKEY( pKVButtons, pKVCurButton )
 	{
-		CNavButton *pNewButton = new CNavButton( this, pKVCurButton->GetString( "FieldName", pKVCurButton->GetName() ), L"" );
+		auto *pNewButton = new CNavButton( this, pKVCurButton->GetString( "FieldName", pKVCurButton->GetName() ), L"" );
 		pNewButton->ApplySettings( pKVCurButton );
 		pNewButton->InvalidateLayout( true, false );
 		pNewButton->SetCommand( CFmtStr( "select_%i", i ).Access() );

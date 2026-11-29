@@ -108,7 +108,7 @@ private:
 //--------------------------------------------------------------------------------------------------------
 void CNavMesh::CommandNavSaveSelected( const CCommand &args )
 {
-	KeyValues *data = new KeyValues( "Selected Nav Areas" );
+	auto *data = new KeyValues( "Selected Nav Areas" );
 	data->SetInt( "version", 1 );
 
 	BuildSelectedSet setBuilder( data );
@@ -233,7 +233,7 @@ void CNavMesh::CommandNavMergeMesh( const CCommand &args )
 	V_FileBase( args[1], fname, sizeof( fname ) );
 	V_snprintf( path, sizeof( path ), "maps/%s.txt", fname );
 
-	KeyValues *data = new KeyValues( "Nav Selected Set" );
+	auto *data = new KeyValues( "Nav Selected Set" );
 	if ( !data->LoadFromFile( filesystem, path ) )
 	{
 		Msg( "Unable to load %s.\n", path );

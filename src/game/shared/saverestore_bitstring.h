@@ -27,7 +27,7 @@ public:
 	// save data type interface
 	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
-		BITSTRING *pBitString = (BITSTRING *)fieldInfo.pField;
+		auto *pBitString = (BITSTRING *)fieldInfo.pField;
 		int numBits = pBitString->GetNumBits();
 		pSave->WriteInt( &numBits );
 		pSave->WriteInt( pBitString->Base(), pBitString->GetNumDWords() );
@@ -35,7 +35,7 @@ public:
 	
 	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
-		BITSTRING *pBitString = (BITSTRING *)fieldInfo.pField;
+		auto *pBitString = (BITSTRING *)fieldInfo.pField;
 		int numBits = pRestore->ReadInt();
 		if ( !pBitString->IsFixedSize() )
 			pBitString->Resize( numBits );
@@ -58,13 +58,13 @@ public:
 	
 	void MakeEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		BITSTRING *pBitString = (BITSTRING *)fieldInfo.pField;
+		auto *pBitString = (BITSTRING *)fieldInfo.pField;
 		pBitString->ClearAll();
 	}
 
 	bool IsEmpty( const SaveRestoreFieldInfo_t &fieldInfo ) override
 	{
-		BITSTRING *pBitString = (BITSTRING *)fieldInfo.pField;
+		auto *pBitString = (BITSTRING *)fieldInfo.pField;
 		return pBitString->IsAllClear();
 	}
 };

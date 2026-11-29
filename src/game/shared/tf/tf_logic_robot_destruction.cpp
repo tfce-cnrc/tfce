@@ -119,7 +119,7 @@ void CTFRobotDestruction_RobotSpawn::Activate()
 
 	// Make sure the group exists
 	CBaseEntity *pEnt = gEntList.FindEntityByName( nullptr, m_spawnData.m_pszGroupName );
-	CTFRobotDestruction_RobotGroup *pGroup  = dynamic_cast<CTFRobotDestruction_RobotGroup*>( pEnt );
+	auto *pGroup  = dynamic_cast<CTFRobotDestruction_RobotGroup*>( pEnt );
 	if ( pEnt != pGroup )
 	{
 		const char *pszMsg = CFmtStr( "%s specified '%s' as its group, but %s is a %s"
@@ -145,7 +145,7 @@ void CTFRobotDestruction_RobotSpawn::Activate()
 
 	// Make sure the path exists
 	pEnt = gEntList.FindEntityByName( nullptr, m_spawnData.m_pszPathName );
-	CPathTrack *pPath = dynamic_cast< CPathTrack * >( pEnt );
+	auto *pPath = dynamic_cast< CPathTrack * >( pEnt );
 	if ( pPath != pEnt )
 	{
 		const char *pszMsg = CFmtStr( "%s specified '%s' as its first path, but %s is a %s"
@@ -745,7 +745,7 @@ int CTFRobotDestructionLogic::ApproachTeamTargetScore( int nTeam, int nApproachS
 		{
 			for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 			{
-				CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+				auto *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 				if ( pFlag->GetTeamNumber() == nTeam )
 				{
 					pFlag->SetDisabled( false );
@@ -1306,7 +1306,7 @@ void CTFRobotDestructionLogic::BlueTeamWin()
 //-----------------------------------------------------------------------------
 void CTFRobotDestructionLogic::TeamWin( int nTeam )
 {
-	RDScoreMethod_t eMethod = (RDScoreMethod_t)m_eWinningMethod.Get( nTeam );
+	auto eMethod = (RDScoreMethod_t)m_eWinningMethod.Get( nTeam );
 		
 	if ( TFGameRules() )
 	{	
@@ -1528,10 +1528,10 @@ void CRobotDestructionVaultTrigger::EndTouch(CBaseEntity *pOther)
 	}
 
 	// Force the stealing player to drop the flag if they didnt steal enough points
-	CTFPlayer *pPlayer = dynamic_cast< CTFPlayer * >( pOther );
+	auto *pPlayer = dynamic_cast< CTFPlayer * >( pOther );
 	if ( pPlayer )
 	{
-		CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag * >( pPlayer->GetItem() );
+		auto *pFlag = dynamic_cast< CCaptureFlag * >( pPlayer->GetItem() );
 		if ( pFlag )
 		{
 			if ( pFlag->GetPointValue() < tf_rd_min_points_to_steal.GetInt() )
@@ -1561,10 +1561,10 @@ void CRobotDestructionVaultTrigger::StealPointsThink()
 
  	FOR_EACH_VEC( m_hTouchingEntities, i )
 	{
-		CTFPlayer *pPlayer = static_cast< CTFPlayer * >( m_hTouchingEntities[i].Get() );
+		auto *pPlayer = static_cast< CTFPlayer * >( m_hTouchingEntities[i].Get() );
 		if ( pPlayer )
 		{
-			CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag * >( pPlayer->GetItem() );
+			auto *pFlag = dynamic_cast< CCaptureFlag * >( pPlayer->GetItem() );
 			if ( pFlag )
 			{
 				nNumStolen = StealPoints( pPlayer );
@@ -1591,7 +1591,7 @@ void CRobotDestructionVaultTrigger::StealPointsThink()
 
 int CRobotDestructionVaultTrigger::StealPoints( CTFPlayer *pPlayer )
 {
-	CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
+	auto *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
 	if ( pFlag && CTFRobotDestructionLogic::GetRobotDestructionLogic() )
 	{
 		int nEnemyTeamNumber = GetEnemyTeam( pPlayer->GetTeamNumber() );

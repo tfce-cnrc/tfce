@@ -54,7 +54,7 @@ void CSceneCache::Restore( CUtlBuffer& buf  )
 
 	msecs = buf.GetUnsignedInt();
 
-	unsigned short c = (unsigned short)buf.GetShort();
+	auto c = (unsigned short)buf.GetShort();
 
 	for ( int i = 0; i < c; ++i )
 	{

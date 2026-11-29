@@ -76,7 +76,7 @@ void CReplayListPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 
 	MoveScrollBarToTop();
 
-	vgui::ScrollBar *pScrollBar = dynamic_cast< vgui::ScrollBar * >( FindChildByName( "PanelListPanelVScroll" ) );
+	auto *pScrollBar = dynamic_cast< vgui::ScrollBar * >( FindChildByName( "PanelListPanelVScroll" ) );
 	pScrollBar->SetScrollbarButtonsVisible( false );
 	Color clrButtonColor = GetSchemeColor( "Yellow", Color( 255, 255, 255, 255 ), pScheme );
 	Color clrBgColor = GetSchemeColor( "TanDark", Color( 255, 255, 255, 255 ), pScheme );
@@ -181,7 +181,7 @@ void CReplayListPanel::OnTick()
 
 void CReplayListPanel::OnItemPanelEntered( vgui::Panel *pPanel )
 {
-	CReplayBrowserThumbnail *pThumbnail = dynamic_cast< CReplayBrowserThumbnail * >( pPanel );
+	auto *pThumbnail = dynamic_cast< CReplayBrowserThumbnail * >( pPanel );
 
 	if ( IsVisible() && pThumbnail && pThumbnail->IsVisible() )
 	{
@@ -260,7 +260,7 @@ void CReplayListPanel::OnItemPanelEntered( vgui::Panel *pPanel )
 
 void CReplayListPanel::OnItemPanelExited( vgui::Panel *pPanel )
 {
-	CReplayBrowserThumbnail *pThumbnail = dynamic_cast < CReplayBrowserThumbnail * > ( pPanel );
+	auto *pThumbnail = dynamic_cast < CReplayBrowserThumbnail * > ( pPanel );
 
 	if ( pThumbnail && IsVisible() && m_pPreviewPanel )
 	{

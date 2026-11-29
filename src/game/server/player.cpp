@@ -493,7 +493,7 @@ void CBasePlayer::CreateViewModel( int index /*=0*/ )
 	if ( GetViewModel( index ) )
 		return;
 
-	CBaseViewModel *vm = ( CBaseViewModel * )CreateEntityByName( "viewmodel" );
+	auto *vm = ( CBaseViewModel * )CreateEntityByName( "viewmodel" );
 	if ( vm )
 	{
 		vm->SetAbsOrigin( GetAbsOrigin() );
@@ -712,7 +712,7 @@ int CBasePlayer::ShouldTransmit( const CCheckTransmitInfo *pInfo )
 		
 		Assert( pRecipientEntity->IsPlayer() );
 		
-		CBasePlayer *pRecipientPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
+		auto *pRecipientPlayer = static_cast<CBasePlayer*>( pRecipientEntity );
 		if ( pRecipientPlayer->IsHLTV() ||
 			 pRecipientPlayer->IsReplay() )
 		{
@@ -3418,7 +3418,7 @@ void CBasePlayer::ProcessUsercmds( CUserCmd *cmds, int numcmds, int totalcmds,
 
 		if ( sv_usercmd_custom_random_seed.GetBool() )
 		{
-			float fltTimeNow = float( Plat_FloatTime() * 1000.0 );
+			auto fltTimeNow = float( Plat_FloatTime() * 1000.0 );
 			pCmd->server_random_seed = *reinterpret_cast<int*>( (char*)&fltTimeNow );
 		}
 		else
@@ -5710,7 +5710,7 @@ CBaseEntity	*CBasePlayer::GiveNamedItem( const char *pszName, int iSubType )
 	pent->SetLocalOrigin( GetLocalOrigin() );
 	pent->AddSpawnFlags( SF_NORESPAWN );
 
-	CBaseCombatWeapon *pWeapon = dynamic_cast<CBaseCombatWeapon*>( (CBaseEntity*)pent );
+	auto *pWeapon = dynamic_cast<CBaseCombatWeapon*>( (CBaseEntity*)pent );
 	if ( pWeapon )
 	{
 		pWeapon->SetSubType( iSubType );
@@ -5996,7 +5996,7 @@ static void CreateJeep( CBasePlayer *pPlayer )
 	// Cheat to create a jeep in front of the player
 	Vector vecForward;
 	AngleVectors( pPlayer->EyeAngles(), &vecForward );
-	CBaseEntity *pJeep = (CBaseEntity *)CreateEntityByName( "prop_vehicle_jeep" );
+	auto *pJeep = (CBaseEntity *)CreateEntityByName( "prop_vehicle_jeep" );
 	if ( pJeep )
 	{
 		Vector vecOrigin = pPlayer->GetAbsOrigin() + vecForward * 256 + Vector(0,0,64);
@@ -6033,7 +6033,7 @@ static void CreateAirboat( CBasePlayer *pPlayer )
 	// Cheat to create a jeep in front of the player
 	Vector vecForward;
 	AngleVectors( pPlayer->EyeAngles(), &vecForward );
-	CBaseEntity *pJeep = ( CBaseEntity* )CreateEntityByName( "prop_vehicle_airboat" );
+	auto *pJeep = ( CBaseEntity* )CreateEntityByName( "prop_vehicle_airboat" );
 	if ( pJeep )
 	{
 		Vector vecOrigin = pPlayer->GetAbsOrigin() + vecForward * 256 + Vector( 0,0,64 );
@@ -7022,7 +7022,7 @@ QAngle CBasePlayer::AutoaimDeflection( Vector &vecSrc, autoaim_params_t &params 
 	int count = AimTarget_ListCount();
 	if ( count )
 	{
-		CBaseEntity **pList = (CBaseEntity **)stackalloc( sizeof(CBaseEntity *) * count );
+		auto **pList = (CBaseEntity **)stackalloc( sizeof(CBaseEntity *) * count );
 		AimTarget_ListCopy( pList, count );
 
 		for ( int i = 0; i < count; i++ )
@@ -7564,7 +7564,7 @@ END_DATADESC()
 
 CBaseEntity *CreatePlayerLoadSave( Vector vOrigin, float flDuration, float flHoldTime, float flLoadTime )
 {
-	CRevertSaved *pRevertSaved = (CRevertSaved *) CreateEntityByName( "player_loadsaved" );
+	auto *pRevertSaved = (CRevertSaved *) CreateEntityByName( "player_loadsaved" );
 
 	if ( pRevertSaved == nullptr )
 		return nullptr;
@@ -8334,8 +8334,8 @@ int CBasePlayer::GetFOVForNetworking( void )
 
 float CBasePlayer::GetFOVDistanceAdjustFactorForNetworking()
 {
-	float defaultFOV	= (float)GetDefaultFOV();
-	float localFOV		= (float)GetFOVForNetworking();
+	auto defaultFOV	= (float)GetDefaultFOV();
+	auto localFOV		= (float)GetFOVForNetworking();
 
 	if ( localFOV == defaultFOV || defaultFOV < 0.001f )
 		return 1.0f;
@@ -8605,7 +8605,7 @@ void CBasePlayer::InputSetHUDVisibility( inputdata_t &inputdata )
 void CBasePlayer::InputSetFogController( inputdata_t &inputdata )
 {
 	// Find the fog controller with the given name.
-	CFogController *pFogController = dynamic_cast<CFogController*>( gEntList.FindEntityByName( nullptr, inputdata.value.String() ) );
+	auto *pFogController = dynamic_cast<CFogController*>( gEntList.FindEntityByName( nullptr, inputdata.value.String() ) );
 	if ( pFogController )
 	{
 		m_Local.m_PlayerFog.m_hCtrl.Set( pFogController );

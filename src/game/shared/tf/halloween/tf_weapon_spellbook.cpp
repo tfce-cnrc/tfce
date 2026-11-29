@@ -382,7 +382,7 @@ bool CHudSpellMenu::ShouldDraw( void )
 		C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 		if ( pPlayer && pPlayer->IsAlive() && !pPlayer->m_Shared.InCond( TF_COND_HALLOWEEN_GHOST_MODE ) )
 		{
-			CTFSpellBook *pSpellBook = dynamic_cast<CTFSpellBook*>( pPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
+			auto *pSpellBook = dynamic_cast<CTFSpellBook*>( pPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
 			if ( pSpellBook )
 			{
 				UpdateSpellText( pSpellBook->m_iSelectedSpellIndex, pSpellBook->m_iSpellCharges );
@@ -645,7 +645,7 @@ void CTFSpellBook::ItemBusyFrame( void )
 		return;
 	}
 
-	C_BaseAnimating* pBase = (C_BaseAnimating*)m_hHandEffectWeapon.Get();
+	auto* pBase = (C_BaseAnimating*)m_hHandEffectWeapon.Get();
 	int iAttachment = pBase->C_BaseAnimating::LookupAttachment( "effect_hand_R" );
 
 	// Start the muzzle flash, if a system hasn't already been started.
@@ -934,7 +934,7 @@ void CTFSpellBook::CreateSpellRocket( const Vector &position, const QAngle &angl
 	}
 
 	ASSERT( pSpellData->m_eSpellType == SPELL_ROCKET );
-	CTFProjectile_Rocket *pRocket = static_cast<CTFProjectile_Rocket*>( CBaseEntity::CreateNoSpawn( pSpellData->m_pSpellEntityName, position, angles, pOwner ) );
+	auto *pRocket = static_cast<CTFProjectile_Rocket*>( CBaseEntity::CreateNoSpawn( pSpellData->m_pSpellEntityName, position, angles, pOwner ) );
 	if ( pRocket )
 	{
 		pRocket->SetOwnerEntity( pOwner );
@@ -967,7 +967,7 @@ void CTFSpellBook::CreateSpellJar( const Vector &position, const QAngle &angles,
 	}
 
 	ASSERT( pSpellData->m_eSpellType == SPELL_JAR );
-	CTFProjectile_Jar *pGrenade = static_cast<CTFProjectile_Jar*>( CBaseEntity::CreateNoSpawn( pSpellData->m_pSpellEntityName, position, angles, pOwner ) );
+	auto *pGrenade = static_cast<CTFProjectile_Jar*>( CBaseEntity::CreateNoSpawn( pSpellData->m_pSpellEntityName, position, angles, pOwner ) );
 	if ( pGrenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly.
@@ -1644,7 +1644,7 @@ public:
 		}
 
 		const trace_t *pTrace = &CBaseEntity::GetTouchTrace();
-		trace_t *pNewTrace = const_cast<trace_t*>( pTrace );
+		auto *pNewTrace = const_cast<trace_t*>( pTrace );
 
 		CBaseEntity *pInflictor = GetLauncher();
 		CTakeDamageInfo info;
@@ -1867,7 +1867,7 @@ public:
 			const char* pszEffectName = GetTeamNumber() == TF_TEAM_RED ? "spell_batball_red" : "spell_batball_blue";
 			DispatchParticleEffect( pszEffectName, PATTACH_ABSORIGIN_FOLLOW, pTarget );
 
-			CTFSpellBook *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
+			auto *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
 			if ( pSpellBook )
 			{
 				pTarget->m_Shared.MakeBleed( pThrower, pSpellBook, 3.0f );
@@ -1879,7 +1879,7 @@ public:
 		}
 
 		const trace_t *pTrace = &CBaseEntity::GetTouchTrace();
-		trace_t *pNewTrace = const_cast<trace_t*>( pTrace );
+		auto *pNewTrace = const_cast<trace_t*>( pTrace );
 
 		CBaseEntity *pInflictor = GetLauncher();
 		CTakeDamageInfo info;
@@ -2058,7 +2058,7 @@ public:
 	{
 		// Spawn a tonne of extra skelatone grenades (mirv style)
 
-		CTFSpellBook *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
+		auto *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
 		if ( !pSpellBook )
 			return false;
 
@@ -2134,7 +2134,7 @@ public:
 		// Spawn a pumkin bomb here
 		// Set the angles to what I want
 		QAngle angle(0, RandomFloat( 0, 360 ) ,0);
-		CTFPumpkinBomb *pGrenade = static_cast<CTFPumpkinBomb*>( CBaseEntity::CreateNoSpawn( "tf_pumpkin_bomb", GetAbsOrigin(), angle, nullptr ) );
+		auto *pGrenade = static_cast<CTFPumpkinBomb*>( CBaseEntity::CreateNoSpawn( "tf_pumpkin_bomb", GetAbsOrigin(), angle, nullptr ) );
 		if ( pGrenade )
 		{
 			pGrenade->SetInitParams( 0.60, 80.0f, 200.0f, GetTeamNumber(), 40.0f + RandomFloat(0 , 1.0f) );
@@ -2188,7 +2188,7 @@ public:
 	bool InitialExplodeEffects( CTFPlayer *pThrower, const trace_t *pTrace ) OVERRIDE
 	{
 		// Spawn a tonne of extra grenades (mirv style)
-		CTFSpellBook *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
+		auto *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
 		if ( !pSpellBook )
 			return false;
 
@@ -2209,7 +2209,7 @@ public:
 				case 5: offset = Vector( -135, 0, 400 ); break;
 			}
 
-			CTFProjectile_SpellPumpkin *pGrenade = static_cast<CTFProjectile_SpellPumpkin*>( CBaseEntity::CreateNoSpawn( "tf_projectile_spellpumpkin", GetAbsOrigin(), pThrower->EyeAngles(), pThrower ) );
+			auto *pGrenade = static_cast<CTFProjectile_SpellPumpkin*>( CBaseEntity::CreateNoSpawn( "tf_projectile_spellpumpkin", GetAbsOrigin(), pThrower->EyeAngles(), pThrower ) );
 			if ( pGrenade )
 			{
 				// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly.
@@ -2324,7 +2324,7 @@ public:
 			// refund the player the spell
 			if ( !pBoss )
 			{
-				CTFSpellBook *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
+				auto *pSpellBook = dynamic_cast< CTFSpellBook* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_ACTION ) );
 				if ( pSpellBook )
 				{
 					pSpellBook->SetSelectedSpell( GetSpellIndexFromContext( MP_CONCEPT_PLAYER_SPELL_MONOCULOUS ) );
@@ -2435,7 +2435,7 @@ public:
 
 	void SpawnMeteor( CTFPlayer *pOwner, const Vector &origin, const QAngle &angles, const Vector &velocity )
 	{
-		CTFProjectile_SpellFireball *pRocket = static_cast< CTFProjectile_SpellFireball* >( CBaseEntity::CreateNoSpawn( "tf_projectile_spellfireball", origin, angles, pOwner ) );
+		auto *pRocket = static_cast< CTFProjectile_SpellFireball* >( CBaseEntity::CreateNoSpawn( "tf_projectile_spellfireball", origin, angles, pOwner ) );
 		if ( pRocket )
 		{
 			pRocket->SetOwnerEntity( pOwner );
@@ -2506,7 +2506,7 @@ public:
 			EmitSound( GetExplodeEffectSound() );
 		}
 
-		CTFSpell_MeteorShowerSpawner *pSpawner = static_cast< CTFSpell_MeteorShowerSpawner* >( CBaseEntity::CreateNoSpawn( "tf_spell_meteorshowerspawner", vecOrigin, vec3_angle, GetThrower() ) );
+		auto *pSpawner = static_cast< CTFSpell_MeteorShowerSpawner* >( CBaseEntity::CreateNoSpawn( "tf_spell_meteorshowerspawner", vecOrigin, vec3_angle, GetThrower() ) );
 		if ( pSpawner )
 		{
 			pSpawner->SetImpaceNormal( pTrace->plane.normal );

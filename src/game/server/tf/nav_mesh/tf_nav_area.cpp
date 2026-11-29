@@ -531,7 +531,7 @@ CTFNavArea *CTFNavArea::GetNextIncursionArea( int team ) const
 		const NavConnectVector *adjVector = GetAdjacentAreas( (NavDirType)dir );
 		FOR_EACH_VEC( (*adjVector), bit )
 		{
-			CTFNavArea *adjArea = static_cast< CTFNavArea * >( (*adjVector)[ bit ].area );
+			auto *adjArea = static_cast< CTFNavArea * >( (*adjVector)[ bit ].area );
 
 			if ( adjArea->GetIncursionDistance( team ) > nextIncursionDistance )
 			{
@@ -558,7 +558,7 @@ void CTFNavArea::CollectPriorIncursionAreas( int team, CUtlVector< CTFNavArea * 
 		const NavConnectVector *adjVector = GetAdjacentAreas( (NavDirType)dir );
 		FOR_EACH_VEC( (*adjVector), bit )
 		{
-			CTFNavArea *adjArea = static_cast< CTFNavArea * >( (*adjVector)[ bit ].area );
+			auto *adjArea = static_cast< CTFNavArea * >( (*adjVector)[ bit ].area );
 
 			if ( adjArea->GetIncursionDistance( team ) < myIncursionDistance )
 			{
@@ -582,7 +582,7 @@ void CTFNavArea::CollectNextIncursionAreas( int team, CUtlVector< CTFNavArea * >
 		const NavConnectVector *adjVector = GetAdjacentAreas( (NavDirType)dir );
 		FOR_EACH_VEC( (*adjVector), bit )
 		{
-			CTFNavArea *adjArea = static_cast< CTFNavArea * >( (*adjVector)[ bit ].area );
+			auto *adjArea = static_cast< CTFNavArea * >( (*adjVector)[ bit ].area );
 
 			if ( adjArea->GetIncursionDistance( team ) > myIncursionDistance )
 			{
@@ -626,7 +626,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( baseArea );
+		auto *area = static_cast< CTFNavArea * >( baseArea );
 		area->SetInvasionSearchMarker( m_marker );
 		return true;
 	}
@@ -683,7 +683,7 @@ public:
 
 	bool operator() ( CNavArea *baseArea )
 	{
-		CTFNavArea *area = static_cast< CTFNavArea * >( baseArea );
+		auto *area = static_cast< CTFNavArea * >( baseArea );
 
 		// explore adjacent floor areas
 		int dir;
@@ -692,7 +692,7 @@ public:
 			int count = area->GetAdjacentCount( (NavDirType)dir );
 			for( int i=0; i<count; ++i )
 			{
-				CTFNavArea *adjArea = static_cast< CTFNavArea * >( area->GetAdjacentArea( (NavDirType)dir, i ) );
+				auto *adjArea = static_cast< CTFNavArea * >( area->GetAdjacentArea( (NavDirType)dir, i ) );
 
 				FilterArea( area, adjArea );
 			}

@@ -155,7 +155,7 @@ void C_MovieExplosion::Update(float fTimeDelta)
 		float tempDelta = fTimeDelta;
 		while(pEmitter->m_ParticleSpawn.NextEvent(tempDelta))
 		{
-			StandardParticle_t *pParticle = 
+			auto *pParticle = 
 				(StandardParticle_t*)m_ParticleEffect.AddParticle( sizeof(StandardParticle_t), m_iFireballMaterial);
 
 			if(pParticle)
@@ -170,7 +170,7 @@ void C_MovieExplosion::Update(float fTimeDelta)
 
 void C_MovieExplosion::RenderParticles( CParticleRenderIterator *pIterator )
 {
-	const StandardParticle_t *pParticle = (const StandardParticle_t*)pIterator->GetFirst();
+	const auto *pParticle = (const StandardParticle_t*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Draw.
@@ -196,7 +196,7 @@ void C_MovieExplosion::RenderParticles( CParticleRenderIterator *pIterator )
 
 void C_MovieExplosion::SimulateParticles( CParticleSimulateIterator *pIterator )
 {
-	StandardParticle_t *pParticle = (StandardParticle_t*)pIterator->GetFirst();
+	auto *pParticle = (StandardParticle_t*)pIterator->GetFirst();
 	while ( pParticle )
 	{
 		// Update its lifetime.

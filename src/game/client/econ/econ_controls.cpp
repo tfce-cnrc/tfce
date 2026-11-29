@@ -71,7 +71,7 @@ bool SetChildPanelEnabled( vgui::Panel *pParent, const char *pChildName, bool bE
 //-----------------------------------------------------------------------------
 bool SetChildButtonSelected( vgui::Panel *pParent, const char *pChildName, bool bSelected, bool bSearchForChildRecursively )
 {
-	vgui::Button *pPanel = dynamic_cast< vgui::Button* >( pParent->FindChildByName( pChildName, bSearchForChildRecursively ) );
+	auto *pPanel = dynamic_cast< vgui::Button* >( pParent->FindChildByName( pChildName, bSearchForChildRecursively ) );
 	if ( pPanel )
 	{
 		if ( pPanel->IsSelected() != bSelected )
@@ -88,7 +88,7 @@ bool SetChildButtonSelected( vgui::Panel *pParent, const char *pChildName, bool 
 //-----------------------------------------------------------------------------
 bool IsChildButtonSelected( vgui::Panel *pParent, const char *pChildName, bool bSearchForChildRecursively )
 {
-	vgui::Button *pPanel = dynamic_cast< vgui::Button* >( pParent->FindChildByName( pChildName, bSearchForChildRecursively ) );
+	auto *pPanel = dynamic_cast< vgui::Button* >( pParent->FindChildByName( pChildName, bSearchForChildRecursively ) );
 	if ( pPanel )
 	{
 		return pPanel->IsSelected();
@@ -248,7 +248,7 @@ void CExButton::OnMouseFocusTicked()
 
 	if ( m_hMouseTickTarget )
 	{
-		KeyValues *pMessage = new KeyValues("MouseFocusTicked");
+		auto *pMessage = new KeyValues("MouseFocusTicked");
 		vgui::ipanel()->SendMessage( m_hMouseTickTarget, pMessage, GetVPanel());
 		pMessage->deleteThis();
 	}
@@ -263,7 +263,7 @@ void CExButton::OnCursorEntered()
 
 	if ( m_hMouseTickTarget && m_bbCursorEnterExitEvent )
 	{
-		KeyValues *pMessage = new KeyValues("CursorEntered");
+		auto *pMessage = new KeyValues("CursorEntered");
 		vgui::ipanel()->SendMessage( m_hMouseTickTarget, pMessage, GetVPanel());
 		pMessage->deleteThis();
 	}
@@ -278,7 +278,7 @@ void CExButton::OnCursorExited()
 
 	if ( m_hMouseTickTarget && m_bbCursorEnterExitEvent )
 	{
-		KeyValues *pMessage = new KeyValues("CursorExited");
+		auto *pMessage = new KeyValues("CursorExited");
 		vgui::ipanel()->SendMessage( m_hMouseTickTarget, pMessage, GetVPanel());
 		pMessage->deleteThis();
 	}
@@ -734,7 +734,7 @@ void CExRichText::SetCustomImage( vgui::Panel *pImage, const char *pszImage, cha
 		}
 	}
 
-	vgui::ImagePanel *pImagePanel = dynamic_cast<vgui::ImagePanel *>(pImage);
+	auto *pImagePanel = dynamic_cast<vgui::ImagePanel *>(pImage);
 	if ( pImagePanel )
 	{
 		pImagePanel->SetImage( pszImage );
@@ -1134,7 +1134,7 @@ void CEconItemDetailsRichText::DataText_AppendUsageData( const CEconItemDefiniti
 		return;
 
 #if defined(TF_DLL) || defined(TF_CLIENT_DLL)
-	const CTFItemDefinition *pDef = dynamic_cast< const CTFItemDefinition *>( pBaseDef );
+	const auto *pDef = dynamic_cast< const CTFItemDefinition *>( pBaseDef );
 	if ( !pDef )
 		return;
 
@@ -1252,7 +1252,7 @@ void CEconItemDetailsRichText::DataText_AppendToolUsage( const CEconItemDefiniti
 	bool bFirstTool = true;
 	for ( int i = 0; i < m_ToolList.Count(); i++ )
 	{
-		const GameItemDefinition_t *pToolDef = dynamic_cast<const GameItemDefinition_t *>( GetItemSchema()->GetItemDefinition( m_ToolList[i] ) );
+		const auto *pToolDef = dynamic_cast<const GameItemDefinition_t *>( GetItemSchema()->GetItemDefinition( m_ToolList[i] ) );
 
 		if ( !CEconSharedToolSupport::ToolCanApplyToDefinition( pToolDef, dynamic_cast<const GameItemDefinition_t *>( pDef ) ) )
 			continue;
@@ -1681,7 +1681,7 @@ void CExplanationPopup::Hide( int iExplanationDelta )
 		return;
 	}
 
-	CExplanationPopup *pPopup = dynamic_cast<CExplanationPopup*>( GetParent()->FindChildByName( pszMoveTo ) );
+	auto *pPopup = dynamic_cast<CExplanationPopup*>( GetParent()->FindChildByName( pszMoveTo ) );
 	if ( pPopup )
 	{
 		pPopup->Popup( iPos, m_iTotalInChain );
@@ -1758,7 +1758,7 @@ void CExplanationPopup::Popup( int iPosition, int iTotalPanels )
 		SetControlVisible( "PositionLabel", m_iTotalInChain > 1 );
 
 		// Set the end height to be just below the body label
-		CExLabel* pBodyLabel = FindControl< CExLabel >( "TextLabel" );
+		auto* pBodyLabel = FindControl< CExLabel >( "TextLabel" );
 		int nContentWide, nContentTall;
 		pBodyLabel->GetContentSize( nContentWide, nContentTall );
 		m_iEndH = nContentTall + pBodyLabel->GetYPos() + YRES( 30 );
@@ -2379,7 +2379,7 @@ void CGenericWaitingDialog::OnTick( void )
 
 void CGenericWaitingDialog::ShowStatusUpdate( bool bAnimateEllipses, bool bAllowClose, float flMaxWaitTime )
 {
-	CExButton *pButton = dynamic_cast<CExButton*>( FindChildByName("CloseButton") );
+	auto *pButton = dynamic_cast<CExButton*>( FindChildByName("CloseButton") );
 	if ( pButton )
 	{
 		pButton->SetVisible( bAllowClose );

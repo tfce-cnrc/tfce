@@ -298,7 +298,7 @@ void CTFPipebombLauncher::LaunchGrenade( void )
 	pPlayer->SetAnimation( PLAYER_ATTACK1 );
 	pPlayer->DoAnimationEvent( PLAYERANIMEVENT_ATTACK_PRIMARY );
 
-	CTFGrenadePipebombProjectile *pProjectile = static_cast<CTFGrenadePipebombProjectile*>( FireProjectile( pPlayer ) );
+	auto *pProjectile = static_cast<CTFGrenadePipebombProjectile*>( FireProjectile( pPlayer ) );
 	if ( pProjectile )
 	{
 		// Save the charge time to scale the detonation timer.
@@ -398,7 +398,7 @@ CBaseEntity *CTFPipebombLauncher::FireProjectile( CTFPlayer *pPlayer )
 			m_Pipebombs.Remove(0);
 		}
 
-		CTFGrenadePipebombProjectile *pPipebomb = (CTFGrenadePipebombProjectile*)pProjectile;
+		auto *pPipebomb = (CTFGrenadePipebombProjectile*)pProjectile;
 
 		PipebombHandle hHandle;
 		hHandle = pPipebomb;

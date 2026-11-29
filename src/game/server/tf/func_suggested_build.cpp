@@ -271,7 +271,7 @@ bool NotifyObjectBuiltInSuggestedArea( CBaseObject &baseObject )
 	CBaseEntity *pEntity = nullptr;
 	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "func_suggested_build" ) ) != nullptr )
 	{
-		CFuncSuggestedBuild *pSuggestedBuild = (CFuncSuggestedBuild *)pEntity;
+		auto *pSuggestedBuild = (CFuncSuggestedBuild *)pEntity;
 		if ( pSuggestedBuild->GetActive() == false )
 		{
 			continue;
@@ -316,7 +316,7 @@ bool NotifyObjectUpgradedInSuggestedArea( CBaseObject &baseObject )
 	CBaseEntity *pEntity = nullptr;
 	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "func_suggested_build" ) ) != nullptr )
 	{
-		CFuncSuggestedBuild *pSuggestedBuild = (CFuncSuggestedBuild *)pEntity;
+		auto *pSuggestedBuild = (CFuncSuggestedBuild *)pEntity;
 		if ( pSuggestedBuild->GetActive() == false )
 		{
 			continue;

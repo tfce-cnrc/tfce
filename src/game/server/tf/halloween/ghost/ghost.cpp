@@ -54,7 +54,7 @@ static ConCommand ghost_spawn( "ghost_spawn", CC_GhostSpawn, "Spawns a Ghost whe
 //-----------------------------------------------------------------------------------------------------
 CGhost *SpawnGhost( const Vector &spot, const QAngle &angles, float lifetime )
 {
-	CGhost *ghost = (CGhost *)CreateEntityByName( "ghost" );
+	auto *ghost = (CGhost *)CreateEntityByName( "ghost" );
 	if ( ghost )
 	{
 		DispatchSpawn( ghost );

@@ -85,7 +85,7 @@ public:
 	{
 		VPROF_BUDGET( "CSearchForCover::operator()", "NextBot" );
 
-		CTFNavArea *area = (CTFNavArea *)baseArea;
+		auto *area = (CTFNavArea *)baseArea;
 
 		CTestAreaAgainstThreats test( m_me, area );
 		m_me->GetVisionInterface()->ForEachKnownEntity( test );
@@ -198,7 +198,7 @@ ActionResult< CTFBot >	CTFBotRetreatToCover::Update( CTFBot *me, float interval 
 
 	// reload while moving to cover
 	bool isDoingAFullReload = false;
-	CTFWeaponBase *myPrimary = (CTFWeaponBase *)me->Weapon_GetSlot( TF_WPN_TYPE_PRIMARY );
+	auto *myPrimary = (CTFWeaponBase *)me->Weapon_GetSlot( TF_WPN_TYPE_PRIMARY );
 	if ( myPrimary && me->GetAmmoCount( TF_AMMO_PRIMARY ) > 0 && me->IsBarrageAndReloadWeapon( myPrimary ) )
 	{
 		if ( myPrimary->Clip1() < myPrimary->GetMaxClip1() )

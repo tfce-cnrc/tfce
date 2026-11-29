@@ -108,7 +108,7 @@ void CTFHudObjectiveStatus::ApplySchemeSettings( IScheme *pScheme )
 	// Loading another file into its build group would delete those controls, so only apply the settings.
 	if ( m_pTimePanel )
 	{
-		KeyValues *pTimerSettings = new KeyValues( "HudRoundTimer" );
+		auto *pTimerSettings = new KeyValues( "HudRoundTimer" );
 		if ( pTimerSettings->LoadFromFile( g_pFullFileSystem, "resource/UI/HudRoundTimer.res", "GAME" ) )
 		{
 			KeyValues *pPanelSettings = pTimerSettings->FindKey( m_pTimePanel->GetName() );
@@ -364,7 +364,7 @@ void CTFHudObjectiveStatus::UpdateTimePanel( void )
 	if ( bDisplayTimer )
 	{
 		// Is the time panel still pointing at an active timer?
-		CTeamRoundTimer *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( m_pTimePanel->GetTimerIndex() ) );
+		auto *pTimer = dynamic_cast< CTeamRoundTimer* >( ClientEntityList().GetEnt( m_pTimePanel->GetTimerIndex() ) );
 
 		if ( !pTimer || pTimer->IsDormant() || pTimer->IsDisabled() || !pTimer->ShowInHud() )
 		{

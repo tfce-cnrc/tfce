@@ -91,7 +91,7 @@ bool NPCPhysics_SolverExists( CAI_BaseNPC *pNPC, CBaseEntity *pPhysicsObject )
 
 CPhysicsNPCSolver *CPhysicsNPCSolver::Create( CAI_BaseNPC *pNPC, CBaseEntity *pPhysicsObject, bool disableCollisions, float separationTime )
 {
-	CPhysicsNPCSolver *pSolver = (CPhysicsNPCSolver *)CBaseEntity::CreateNoSpawn( "physics_npc_solver", vec3_origin, vec3_angle, nullptr );
+	auto *pSolver = (CPhysicsNPCSolver *)CBaseEntity::CreateNoSpawn( "physics_npc_solver", vec3_origin, vec3_angle, nullptr );
 	pSolver->Init( pNPC, pPhysicsObject, disableCollisions, separationTime );
 	pSolver->Spawn();
 	//NDebugOverlay::EntityBounds(pNPC, 255, 255, 0, 64, 0.5f );
@@ -408,7 +408,7 @@ END_DATADESC()
 
 CPhysicsEntitySolver *CPhysicsEntitySolver::Create( CBaseEntity *pMovingEntity, CBaseEntity *pPhysicsBlocker, float separationTime )
 {
-	CPhysicsEntitySolver *pSolver = (CPhysicsEntitySolver *)CBaseEntity::CreateNoSpawn( "physics_entity_solver", vec3_origin, vec3_angle, nullptr );
+	auto *pSolver = (CPhysicsEntitySolver *)CBaseEntity::CreateNoSpawn( "physics_entity_solver", vec3_origin, vec3_angle, nullptr );
 	pSolver->Init( pMovingEntity, pPhysicsBlocker, separationTime );
 	pSolver->Spawn();
 	//NDebugOverlay::EntityBounds(pNPC, 255, 255, 0, 64, 0.5f );

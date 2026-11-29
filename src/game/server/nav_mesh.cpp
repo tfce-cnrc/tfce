@@ -653,7 +653,7 @@ void CNavMesh::OnRoundRestart( void )
 	// attach prerequisites
 	for ( int i=0; i<IFuncNavPrerequisiteAutoList::AutoList().Count(); ++i )
 	{
-		CFuncNavPrerequisite *prereq = static_cast< CFuncNavPrerequisite* >( IFuncNavPrerequisiteAutoList::AutoList()[i] );
+		auto *prereq = static_cast< CFuncNavPrerequisite* >( IFuncNavPrerequisiteAutoList::AutoList()[i] );
 
 		Extent prereqExtent;
 		prereqExtent.Init( prereq );
@@ -3155,7 +3155,7 @@ void CNavMesh::ScriptRegisterAvoidanceObstacle( HSCRIPT hEntity )
 	if ( !pEntity )
 		return;
 
-	INavAvoidanceObstacle *pObstacle = dynamic_cast<INavAvoidanceObstacle*>( pEntity );
+	auto *pObstacle = dynamic_cast<INavAvoidanceObstacle*>( pEntity );
 	if ( !pObstacle )
 		return;
 
@@ -3169,7 +3169,7 @@ void CNavMesh::ScriptUnregisterAvoidanceObstacle( HSCRIPT hEntity )
 	if ( !pEntity )
 		return;
 
-	INavAvoidanceObstacle *pObstacle = dynamic_cast<INavAvoidanceObstacle*>( pEntity );
+	auto *pObstacle = dynamic_cast<INavAvoidanceObstacle*>( pEntity );
 	if ( !pObstacle )
 		return;
 
@@ -3429,7 +3429,7 @@ void CNavMesh::EndVisibilityComputations( void )
 	// small, point back to the anchor and just store the delta.
 	FOR_EACH_VEC( TheNavAreas, it )
 	{
-		CNavArea *area = (CNavArea *)TheNavAreas[ it ];
+		auto *area = (CNavArea *)TheNavAreas[ it ];
 
 		int visLength = area->m_potentiallyVisibleAreas.Count();
 		avgVisLength += visLength;
@@ -3457,7 +3457,7 @@ void CNavMesh::EndVisibilityComputations( void )
 			int count = area->GetAdjacentCount( (NavDirType)dir );
 			for( int i=0; i<count; ++i )
 			{
-				CNavArea *adjArea = (CNavArea *)area->GetAdjacentArea( (NavDirType)dir, i );
+				auto *adjArea = (CNavArea *)area->GetAdjacentArea( (NavDirType)dir, i );
 
 				// do not inherit from an area that is inheriting - use its ultimate source
 				if ( adjArea->m_inheritVisibilityFrom.area != nullptr )

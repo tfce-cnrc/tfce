@@ -39,7 +39,7 @@ class CIKSaveRestoreOps : public CClassPtrSaveRestoreOps
 	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{
 		Assert( fieldInfo.pTypeDesc->fieldSize == 1 );
-		CIKContext **pIK = (CIKContext **)fieldInfo.pField;
+		auto **pIK = (CIKContext **)fieldInfo.pField;
 		bool bHasIK = (*pIK) != nullptr;
 		pSave->WriteBool( &bHasIK );
 	}
@@ -47,7 +47,7 @@ class CIKSaveRestoreOps : public CClassPtrSaveRestoreOps
 	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
 		Assert( fieldInfo.pTypeDesc->fieldSize == 1 );
-		CIKContext **pIK = (CIKContext **)fieldInfo.pField;
+		auto **pIK = (CIKContext **)fieldInfo.pField;
 
 		bool bHasIK;
 		pRestore->ReadBool( &bHasIK );
@@ -803,7 +803,7 @@ KeyValues *CBaseAnimating::GetSequenceKeyValues( int iSequence )
 
 	if (szText)
 	{
-		KeyValues *seqKeyValues = new KeyValues("");
+		auto *seqKeyValues = new KeyValues("");
 		if ( seqKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), szText ) )
 		{
 			return seqKeyValues;
@@ -939,7 +939,7 @@ bool CBaseAnimating::BecomeRagdollOnClient( const Vector &force )
 		SetThink( &CBaseEntity::SUB_Remove );
 
 		// Remove our flame entity if it's attached to us
-		CEntityFlame *pFireChild = dynamic_cast<CEntityFlame *>( GetEffectEntity() );
+		auto *pFireChild = dynamic_cast<CEntityFlame *>( GetEffectEntity() );
 		if ( pFireChild )
 		{
 			pFireChild->SetThink( &CBaseEntity::SUB_Remove );
@@ -1898,7 +1898,7 @@ void CBaseAnimating::SetupBones( matrix3x4_t *pBoneToWorld, int boneMask )
 		}
 	}
 	
-	CBaseAnimating *pParent = dynamic_cast< CBaseAnimating* >( GetMoveParent() );
+	auto *pParent = dynamic_cast< CBaseAnimating* >( GetMoveParent() );
 	if ( pParent )
 	{
 		// We're doing bone merging, so do special stuff here.
@@ -2862,7 +2862,7 @@ float CBaseAnimating::SetBoneController ( int iController, float flValue )
 {
 	AssertMsg( GetModelPtr(), "GetModelPtr NULL. %s", STRING(GetEntityName()) ? STRING(GetEntityName()) : "" );
 
-	CStudioHdr *pmodel = (CStudioHdr*)GetModelPtr();
+	auto *pmodel = (CStudioHdr*)GetModelPtr();
 
 	Assert(iController >= 0 && iController < NUM_BONECTRLS);
 
@@ -2879,7 +2879,7 @@ float CBaseAnimating::GetBoneController ( int iController )
 {
 	AssertMsg( GetModelPtr(), "GetModelPtr NULL. %s", STRING(GetEntityName()) ? STRING(GetEntityName()) : "" );
 
-	CStudioHdr *pmodel = (CStudioHdr*)GetModelPtr();
+	auto *pmodel = (CStudioHdr*)GetModelPtr();
 
 	return Studio_GetController( pmodel, iController, m_flEncodedController[iController] );
 }
@@ -3423,7 +3423,7 @@ void CBaseAnimating::SetModelScale( float scale, float change_duration /*= 0.0f*
 {
 	if ( change_duration > 0.0f )
 	{
-		ModelScale *mvs = ( ModelScale * )CreateDataObject( MODELSCALE );
+		auto *mvs = ( ModelScale * )CreateDataObject( MODELSCALE );
 		mvs->m_flModelScaleStart = m_flModelScale;
 		mvs->m_flModelScaleGoal = scale;
 		mvs->m_flModelScaleStartTime = gpGlobals->curtime;
@@ -3444,7 +3444,7 @@ void CBaseAnimating::SetModelScale( float scale, float change_duration /*= 0.0f*
 
 void CBaseAnimating::UpdateModelScale()
 {
-	ModelScale *mvs = ( ModelScale * )GetDataObject( MODELSCALE );
+	auto *mvs = ( ModelScale * )GetDataObject( MODELSCALE );
 	if ( !mvs )
 	{
 		return;
@@ -3524,7 +3524,7 @@ void CBaseAnimating::IgniteLifetime( float flFlameLifetime )
 	if( !IsOnFire() )
 		Ignite( 30, false, 0.0f, true );
 
-	CEntityFlame *pFlame = dynamic_cast<CEntityFlame*>( GetEffectEntity() );
+	auto *pFlame = dynamic_cast<CEntityFlame*>( GetEffectEntity() );
 
 	if ( !pFlame )
 		return;
@@ -3537,7 +3537,7 @@ void CBaseAnimating::IgniteNumHitboxFires( int iNumHitBoxFires )
 	if( !IsOnFire() )
 		Ignite( 30, false, 0.0f, true );
 
-	CEntityFlame *pFlame = dynamic_cast<CEntityFlame*>( GetEffectEntity() );
+	auto *pFlame = dynamic_cast<CEntityFlame*>( GetEffectEntity() );
 
 	if ( !pFlame )
 		return;
@@ -3550,7 +3550,7 @@ void CBaseAnimating::IgniteHitboxFireScale( float flHitboxFireScale )
 	if( !IsOnFire() )
 		Ignite( 30, false, 0.0f, true );
 
-	CEntityFlame *pFlame = dynamic_cast<CEntityFlame*>( GetEffectEntity() );
+	auto *pFlame = dynamic_cast<CEntityFlame*>( GetEffectEntity() );
 
 	if ( !pFlame )
 		return;

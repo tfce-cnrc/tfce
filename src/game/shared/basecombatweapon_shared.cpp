@@ -2647,7 +2647,7 @@ END_DATADESC()
 void* SendProxy_SendActiveLocalWeaponDataTable( const SendProp *pProp, const void *pStruct, const void *pVarData, CSendProxyRecipients *pRecipients, int objectID )
 {
 	// Get the weapon entity
-	CBaseCombatWeapon *pWeapon = (CBaseCombatWeapon*)pVarData;
+	auto *pWeapon = (CBaseCombatWeapon*)pVarData;
 	if ( pWeapon )
 	{
 		// Only send this chunk of data to the player carrying this weapon
@@ -2669,7 +2669,7 @@ REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_SendActiveLocalWeaponDataTab
 void* SendProxy_SendLocalWeaponDataTable( const SendProp *pProp, const void *pStruct, const void *pVarData, CSendProxyRecipients *pRecipients, int objectID )
 {
 	// Get the weapon entity
-	CBaseCombatWeapon *pWeapon = (CBaseCombatWeapon*)pVarData;
+	auto *pWeapon = (CBaseCombatWeapon*)pVarData;
 	if ( pWeapon )
 	{
 		// Only send this chunk of data to the player carrying this weapon
@@ -2692,7 +2692,7 @@ void* SendProxy_SendNonLocalWeaponDataTable( const SendProp *pProp, const void *
 {
 	pRecipients->SetAllRecipients();
 
-	CBaseCombatWeapon *pWeapon = (CBaseCombatWeapon*)pVarData;
+	auto *pWeapon = (CBaseCombatWeapon*)pVarData;
 	if ( pWeapon )
 	{
 		CBasePlayer *pPlayer = ToBasePlayer( pWeapon->GetOwner() );
@@ -2710,7 +2710,7 @@ REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_SendNonLocalWeaponDataTable 
 #else
 void CBaseCombatWeapon::RecvProxy_WeaponState( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CBaseCombatWeapon *pWeapon = (CBaseCombatWeapon*)pStruct;
+	auto *pWeapon = (CBaseCombatWeapon*)pStruct;
 	pWeapon->m_iState = pData->m_Value.m_Int;
 	pWeapon->UpdateVisibility();
 }
@@ -2724,7 +2724,7 @@ static void RecvProxy_WeaponOwner ( const CRecvProxyData *pData, void *pStruct, 
 {
 	// Chain through to the default recieve proxy ...
 	RecvProxy_IntToEHandle(pData, pStruct, pOut);
-	CBaseCombatWeapon *pNewWeapon = (CBaseCombatWeapon*)pStruct;
+	auto *pNewWeapon = (CBaseCombatWeapon*)pStruct;
 	if (pNewWeapon)
 	{
 		pNewWeapon->UpdateVisibility();

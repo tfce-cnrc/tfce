@@ -169,7 +169,7 @@ CVoiceBanMgr::BannedPlayer* CVoiceBanMgr::InternalFindPlayerSquelch(char const p
 
 CVoiceBanMgr::BannedPlayer* CVoiceBanMgr::AddBannedPlayer(char const playerID[SIGNED_GUID_LEN])
 {
-	BannedPlayer *pNew = new BannedPlayer;
+	auto *pNew = new BannedPlayer;
 	if(!pNew)
 		return nullptr;
 

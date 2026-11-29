@@ -110,7 +110,7 @@ bool InNoGrenadeZone( CBaseEntity *pEntity )
 		CBaseEntity *pTempEnt = nullptr;
 		while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_nogrenades" ) ) != nullptr )
 		{
-			CNoGrenadesZone *pZone = dynamic_cast<CNoGrenadesZone *>( pTempEnt );
+			auto *pZone = dynamic_cast<CNoGrenadesZone *>( pTempEnt );
 
 			if ( !pZone->IsDisabled() && pZone->PointIsWithin( pEntity->GetAbsOrigin() ) )
 			{

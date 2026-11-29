@@ -196,7 +196,7 @@ void CHudMedicChargeMeter::OnTick( void )
 	if ( !pWpn || ( pWpn->GetWeaponID() != TF_WEAPON_MEDIGUN ) )
 		return;
 
-	CWeaponMedigun *pMedigun = assert_cast< CWeaponMedigun *>( pWpn );
+	auto *pMedigun = assert_cast< CWeaponMedigun *>( pWpn );
 
 	// We need to update the resist that we show here.  Only do so if the medigun is actually
 	// the gun that's eruipped
@@ -293,7 +293,7 @@ void CHudMedicChargeMeter::UpdateKnownChargeType( bool bForce )
 	if( !pWpn )
 		return;
 
-	CWeaponMedigun *pMedigun = static_cast< CWeaponMedigun *>( pWpn );
+	auto *pMedigun = static_cast< CWeaponMedigun *>( pWpn );
 
 	if( pMedigun->GetMedigunType() != m_eLastKnownMedigunType || bForce )
 	{
@@ -315,7 +315,7 @@ void CHudMedicChargeMeter::UpdateControlVisibility()
 	if ( !pWpn || ( pWpn->GetWeaponID() != TF_WEAPON_MEDIGUN ) )
 		return;
 
-	CWeaponMedigun *pMedigun = static_cast< CWeaponMedigun *>( pWpn );
+	auto *pMedigun = static_cast< CWeaponMedigun *>( pWpn );
 
 	if ( !pMedigun )
 		return;

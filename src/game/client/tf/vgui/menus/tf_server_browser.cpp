@@ -88,7 +88,7 @@ void CTFServerBlacklist::Load()
 {
 	m_vecEntries.Purge();
 
-	KeyValues *pFile = new KeyValues( "serverblacklist" );
+	auto *pFile = new KeyValues( "serverblacklist" );
 	if ( pFile->LoadFromFile( g_pFullFileSystem, BLACKLIST_FILE, "MOD" ) )
 	{
 		FOR_EACH_TRUE_SUBKEY( pFile, pServer )
@@ -107,7 +107,7 @@ void CTFServerBlacklist::Load()
 
 void CTFServerBlacklist::Save()
 {
-	KeyValues *pFile = new KeyValues( "serverblacklist" );
+	auto *pFile = new KeyValues( "serverblacklist" );
 	FOR_EACH_VEC( m_vecEntries, i )
 	{
 		const SEntry &entry = m_vecEntries[i];
@@ -267,7 +267,7 @@ void CTFServerListTab::ApplySchemeSettings( IScheme *pScheme )
 
 	HFont hFont = pScheme->GetFont( "HudFontSmallestBold", true );
 
-	ImageList *pImages = new ImageList( false );
+	auto *pImages = new ImageList( false );
 	pImages->AddImage( scheme()->GetImage( "servers/icon_password", false ) );
 	m_pList->SetImageList( pImages, true );
 
@@ -310,7 +310,7 @@ void CTFServerListTab::ApplySchemeSettings( IScheme *pScheme )
 
 	// The favorites tab removes favorites and adds them by address; the
 	// others add the selected server to the favorites
-	if ( Button *pFavorite = dynamic_cast< Button * >( FindChildByName( "FavoriteButton" ) ) )
+	if ( auto *pFavorite = dynamic_cast< Button * >( FindChildByName( "FavoriteButton" ) ) )
 	{
 		pFavorite->SetText( m_eType == LIST_FAVORITES ? "#ServerBrowser_RemoveServerFromFavorites" : "#ServerBrowser_AddServerToFavorites" );
 		pFavorite->SetCommand( m_eType == LIST_FAVORITES ? "RemoveFavorite" : "AddFavorite" );
@@ -582,7 +582,7 @@ void CTFServerListTab::UpdateButtons()
 {
 	bool bSelected = GetSelectedServer() >= 0;
 
-	if ( Button *pRefresh = dynamic_cast< Button * >( FindChildByName( "RefreshButton" ) ) )
+	if ( auto *pRefresh = dynamic_cast< Button * >( FindChildByName( "RefreshButton" ) ) )
 	{
 		pRefresh->SetText( m_bRefreshing ? "#ServerBrowser_StopRefreshingList" : "#ServerBrowser_Refresh" );
 	}
@@ -643,7 +643,7 @@ void CTFServerListTab::OnCommand( const char *pszCommand )
 	}
 	else if ( !V_stricmp( pszCommand, "AddServer" ) )
 	{
-		CTFAddServerDialog *pDialog = new CTFAddServerDialog( this );
+		auto *pDialog = new CTFAddServerDialog( this );
 		pDialog->ShowDialog();
 		return;
 	}
@@ -737,7 +737,7 @@ void CTFServerListTab::ShowInfoForSelected()
 	if ( nServer < 0 )
 		return;
 
-	CTFServerInfoDialog *pDialog = new CTFServerInfoDialog( m_vecServers[nServer].m_Details );
+	auto *pDialog = new CTFServerInfoDialog( m_vecServers[nServer].m_Details );
 	pDialog->ShowDialog();
 }
 
@@ -860,7 +860,7 @@ void CTFBlacklistTab::RebuildList()
 			strftime( szDate, sizeof( szDate ), "%Y-%m-%d", pTime );
 		}
 
-		KeyValues *pData = new KeyValues( "server" );
+		auto *pData = new KeyValues( "server" );
 		pData->SetString( "name", entry.m_strName.Get() );
 		pData->SetString( "address", TFServerBrowser_AddressString( entry.m_unIP, entry.m_usPort ) );
 		pData->SetString( "date", szDate );
@@ -947,7 +947,7 @@ CTFServerBrowserPage::CTFServerBrowserPage() : BaseClass( "ServerBrowserPage" )
 
 	for ( const auto &Tab : s_Tabs )
 	{
-		CTFServerListTab *pTab = new CTFServerListTab( this, Tab.m_pszName, Tab.m_eType );
+		auto *pTab = new CTFServerListTab( this, Tab.m_pszName, Tab.m_eType );
 		m_vecListTabs.AddToTail( pTab );
 		AddPage( pTab, Tab.m_pszTitle );
 	}

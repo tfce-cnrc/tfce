@@ -568,7 +568,7 @@ END_PREDICTION_DATA()
 
 void RecvProxy_SequenceNum( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	CBaseViewModel *model = (CBaseViewModel *)pStruct;
+	auto *model = (CBaseViewModel *)pStruct;
 	if (pData->m_Value.m_Int != model->GetSequence())
 	{
 		MDLCACHE_CRITICAL_SECTION();

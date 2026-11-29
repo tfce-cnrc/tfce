@@ -53,7 +53,7 @@ public:
 		if ( pEnt == nullptr )
 			return ITERATION_CONTINUE;
 
-		C_BaseAnimating *pModel = static_cast< C_BaseAnimating * >( pEnt );
+		auto *pModel = static_cast< C_BaseAnimating * >( pEnt );
 
 		if ( pModel == nullptr )
 			return ITERATION_CONTINUE;
@@ -68,7 +68,7 @@ public:
 		{
 			if ( pModel->m_pRagdoll )
 			{
-				CRagdoll *pCRagdoll = dynamic_cast < CRagdoll * > ( pModel->m_pRagdoll );
+				auto *pCRagdoll = dynamic_cast < CRagdoll * > ( pModel->m_pRagdoll );
 
 				if ( pCRagdoll )
 				{
@@ -128,7 +128,7 @@ private:
 
 void CreateCrossbowBolt( const Vector &vecOrigin, const Vector &vecDirection )
 {
-	model_t *pModel = (model_t *)engine->LoadModel( "models/crossbow_bolt.mdl" );
+	auto *pModel = (model_t *)engine->LoadModel( "models/crossbow_bolt.mdl" );
 
 	QAngle vAngles;
 

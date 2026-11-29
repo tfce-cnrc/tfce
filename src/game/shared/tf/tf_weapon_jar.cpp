@@ -297,7 +297,7 @@ CTFProjectile_Jar* CTFProjectile_Jar::Create( const Vector &position, const QAng
 												const Vector &velocity, const AngularImpulse &angVelocity, 
 												CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo )
 {
-	CTFProjectile_Jar *pGrenade = static_cast<CTFProjectile_Jar*>( CBaseEntity::CreateNoSpawn( "tf_projectile_jar", position, angles, pOwner ) );
+	auto *pGrenade = static_cast<CTFProjectile_Jar*>( CBaseEntity::CreateNoSpawn( "tf_projectile_jar", position, angles, pOwner ) );
 	if ( pGrenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly.
@@ -800,7 +800,7 @@ CTFProjectile_JarMilk* CTFProjectile_JarMilk::Create( const Vector &position, co
 											 const Vector &velocity, const AngularImpulse &angVelocity, 
 											 CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo )
 {
-	CTFProjectile_JarMilk *pGrenade = static_cast<CTFProjectile_JarMilk*>( CBaseEntity::CreateNoSpawn( "tf_projectile_jar_milk", position, angles, pOwner ) );
+	auto *pGrenade = static_cast<CTFProjectile_JarMilk*>( CBaseEntity::CreateNoSpawn( "tf_projectile_jar_milk", position, angles, pOwner ) );
 	if ( pGrenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly.
@@ -1032,7 +1032,7 @@ void CTFProjectile_Cleaver::OnHit( CBaseEntity *pOther )
 
 	// Give 'em a love tap.
 	const trace_t *pTrace = &CBaseEntity::GetTouchTrace();
-	trace_t *pNewTrace = const_cast<trace_t*>( pTrace );
+	auto *pNewTrace = const_cast<trace_t*>( pTrace );
 
 	CTakeDamageInfo info;
 	info.SetAttacker( pOwner );
@@ -1113,7 +1113,7 @@ CTFProjectile_Cleaver* CTFProjectile_Cleaver::Create( const Vector &position, co
 	const Vector &velocity, const AngularImpulse &angVelocity, 
 	CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo, int nSkin )
 {
-	CTFProjectile_Cleaver *pGrenade = static_cast<CTFProjectile_Cleaver*>( CBaseEntity::CreateNoSpawn( "tf_projectile_cleaver", position, angles, pOwner ) );
+	auto *pGrenade = static_cast<CTFProjectile_Cleaver*>( CBaseEntity::CreateNoSpawn( "tf_projectile_cleaver", position, angles, pOwner ) );
 	if ( pGrenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly.

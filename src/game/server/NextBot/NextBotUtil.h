@@ -88,7 +88,7 @@ public:
 	NextBotTraceFilter( const IHandleEntity *passentity, int collisionGroup )
 		: CTraceFilterSimple( passentity, collisionGroup )
 	{
-		CBaseEntity *entity = const_cast<CBaseEntity *>(EntityFromEntityHandle( passentity ));
+		auto *entity = const_cast<CBaseEntity *>(EntityFromEntityHandle( passentity ));
 		m_passBot = entity->MyNextBotPointer();
 	}
 

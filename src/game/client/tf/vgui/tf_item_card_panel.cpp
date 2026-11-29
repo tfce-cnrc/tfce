@@ -356,7 +356,7 @@ void CTFItemCardPanel::UpdateDescription()
 	{
 		for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; i++ )
 		{
-			CExImageButton *pExImage = dynamic_cast< CExImageButton* >( m_pClassIconContainer->GetRepeatingChild( GetRemappedMenuIndexForClass(i) - 1 ) );
+			auto *pExImage = dynamic_cast< CExImageButton* >( m_pClassIconContainer->GetRepeatingChild( GetRemappedMenuIndexForClass(i) - 1 ) );
 			if ( pExImage )
 			{
 				pExImage->SetSelected( pItemDef->CanBeUsedByClass( i ) );
@@ -632,7 +632,7 @@ void CItemCardPanelToolTip::ShowTooltip( Panel *currentPanel )
 { 
 	if ( m_pMouseOverItemPanel && currentPanel != m_hCurrentPanel.Get() ) 
 	{
-		CItemModelPanel *pItemPanel = assert_cast<CItemModelPanel *>(currentPanel);
+		auto *pItemPanel = assert_cast<CItemModelPanel *>(currentPanel);
 		m_hCurrentPanel.Set( pItemPanel );
 		pItemPanel->PostActionSignal( new KeyValues("ItemPanelEntered") );
 		vgui::surface()->PlaySound( "ui/item_info_mouseover.wav" );

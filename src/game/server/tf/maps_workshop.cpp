@@ -501,7 +501,7 @@ void CTFMapsWorkshop::Refresh()
 
 			if ( m_mapMaps.Find( fileID ) == m_mapMaps.InvalidIndex() )
 			{
-				CTFWorkshopMap *newMap = new CTFWorkshopMap( fileID );
+				auto *newMap = new CTFWorkshopMap( fileID );
 				m_mapMaps.Insert( fileID, newMap );
 
 				TFWorkshopDebug( "Created workshop map %llu\n", fileID );
@@ -879,7 +879,7 @@ CTFWorkshopMap *CTFMapsWorkshop::FindOrCreateMapByName( const char *pMapName )
 		}
 
 		// Not found, but valid-looking workshop name, create
-		CTFWorkshopMap *pMap = new CTFWorkshopMap( nWorkshopID );
+		auto *pMap = new CTFWorkshopMap( nWorkshopID );
 		m_mapMaps.Insert( nWorkshopID, pMap );
 		return pMap;
 	}

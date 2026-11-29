@@ -112,7 +112,7 @@ KeyValues* ReadEncryptedKVPlayerClassFile( IFileSystem *pFilesystem, const char 
 	char szFullName[512];
 
 	// Open the weapon data file, and abort if we can't
-	KeyValues *pKV = new KeyValues( "PlayerClassDatafile" );
+	auto *pKV = new KeyValues( "PlayerClassDatafile" );
 
 	Q_snprintf(szFullName,sizeof(szFullName), "%s.txt", szFilenameWithoutExtension);
 

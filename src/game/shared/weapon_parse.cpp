@@ -150,7 +150,7 @@ void PrecacheFileWeaponInfoDatabase( IFileSystem *pFilesystem, const unsigned ch
 	if ( m_WeaponInfoDatabase.Count() )
 		return;
 
-	KeyValues *manifest = new KeyValues( "weaponscripts" );
+	auto *manifest = new KeyValues( "weaponscripts" );
 	if ( manifest->LoadFromFile( pFilesystem, "scripts/weapon_manifest.txt", "GAME" ) )
 	{
 		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != nullptr ; sub = sub->GetNextKey() )
@@ -191,7 +191,7 @@ KeyValues* ReadEncryptedKVFile( IFileSystem *pFilesystem, const char *szFilename
 	}
 
 	// Open the weapon data file, and abort if we can't
-	KeyValues *pKV = new KeyValues( "WeaponDatafile" );
+	auto *pKV = new KeyValues( "WeaponDatafile" );
 
 	Q_snprintf(szFullName,sizeof(szFullName), "%s.txt", szFilenameWithoutExtension);
 

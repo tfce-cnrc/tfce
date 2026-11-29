@@ -98,7 +98,7 @@ void CTFArrowPanel::OnTick( void )
 
 		if ( pEnt && TFGameRules()->GetMannVsMachineAlarmStatus() == true ) 
 		{
-			CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag *>( pEnt );
+			auto *pFlag = dynamic_cast<CCaptureFlag *>( pEnt );
 			if ( pFlag && pFlag->IsStolen() )
 			{
 				if ( m_flNextColorSwitch < gpGlobals->curtime )
@@ -131,7 +131,7 @@ void CTFArrowPanel::OnTick( void )
 				if ( pTargetEnt && pTargetEnt->IsPlayer() )
 				{
 					// does our target have the flag and are they carrying the flag we're currently drawing?
-					C_TFPlayer *pTarget = static_cast< C_TFPlayer* >( pTargetEnt );
+					auto *pTarget = static_cast< C_TFPlayer* >( pTargetEnt );
 					if ( pTarget->HasTheFlag() && ( pTarget->GetItem() == pEnt ) )
 					{
 						m_pMaterial = m_RedMaterialNoArrow;
@@ -150,7 +150,7 @@ void CTFArrowPanel::OnTick( void )
 				if ( pTargetEnt && pTargetEnt->IsPlayer() )
 				{
 					// does our target have the flag and are they carrying the flag we're currently drawing?
-					C_TFPlayer *pTarget = static_cast< C_TFPlayer* >( pTargetEnt );
+					auto *pTarget = static_cast< C_TFPlayer* >( pTargetEnt );
 					if ( pTarget->HasTheFlag() && ( pTarget->GetItem() == pEnt ) )
 					{
 						m_pMaterial = m_BlueMaterialNoArrow;
@@ -328,7 +328,7 @@ void CTFFlagStatus::UpdateStatus( void )
 {
 	if ( m_hEntity.Get() )
 	{
-		CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag *>( m_hEntity.Get() );
+		auto *pFlag = dynamic_cast<CCaptureFlag *>( m_hEntity.Get() );
 
 		if ( pFlag )
 		{
@@ -541,7 +541,7 @@ void CTFHudFlagObjectives::OnTick()
 	// check that our blue panel still points at a valid flag
 	if ( m_pBlueFlag && m_pBlueFlag->GetEntity() )
 	{
-		CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag* >( m_pBlueFlag->GetEntity() );
+		auto *pFlag = dynamic_cast< CCaptureFlag* >( m_pBlueFlag->GetEntity() );
 		if ( !pFlag || pFlag->IsDisabled() )
 		{
 			m_pBlueFlag->SetEntity( nullptr );
@@ -551,7 +551,7 @@ void CTFHudFlagObjectives::OnTick()
 	// check that our red panel still points at a valid flag
 	if ( m_pRedFlag && m_pRedFlag->GetEntity() )
 	{
-		CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag* >( m_pRedFlag->GetEntity() );
+		auto *pFlag = dynamic_cast< CCaptureFlag* >( m_pRedFlag->GetEntity() );
 		if ( !pFlag || pFlag->IsDisabled() )
 		{
 			m_pRedFlag->SetEntity( nullptr );
@@ -561,7 +561,7 @@ void CTFHudFlagObjectives::OnTick()
 	// iterate through the flags to set their position in our HUD
 	for ( int i = 0; i<ICaptureFlagAutoList::AutoList().Count(); i++ )
 	{
-		CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+		auto *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 
 		if ( !pFlag->IsDisabled() || pFlag->IsVisibleWhenDisabled() )
 		{
@@ -690,7 +690,7 @@ void CTFHudFlagObjectives::OnTick()
 			C_BaseEntity *pEnt = pPlayer->GetObserverTarget();
 			if ( pEnt && pEnt->IsPlayer() )
 			{
-				C_TFPlayer *pTarget = static_cast< C_TFPlayer* >( pEnt );
+				auto *pTarget = static_cast< C_TFPlayer* >( pEnt );
 				if ( pTarget->HasTheFlag() )
 				{
 					bSpecCarriedImage = true;
@@ -714,7 +714,7 @@ void CTFHudFlagObjectives::OnTick()
 
 		if ( pPlayer->HasTheFlag() && TFGameRules()->IsPowerupMode() )
 		{
-			CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag *>( pPlayer->GetItem() );
+			auto *pFlag = dynamic_cast<CCaptureFlag *>( pPlayer->GetItem() );
 			if ( pFlag )
 			{
 				pPoisonFlag = pFlag;
@@ -847,7 +847,7 @@ void CTFHudFlagObjectives::UpdateStatus( C_BasePlayer *pNewOwner /*= NULL*/, C_B
 			// go through all the capture zones and find ours
 			for ( int i = 0; i<ICaptureZoneAutoList::AutoList().Count(); i++ )
 			{
-				C_CaptureZone *pCaptureZone = static_cast< C_CaptureZone* >( ICaptureZoneAutoList::AutoList()[i] );
+				auto *pCaptureZone = static_cast< C_CaptureZone* >( ICaptureZoneAutoList::AutoList()[i] );
 				if ( !pCaptureZone->IsDormant() )
 				{
 					if ( pCaptureZone->GetTeamNumber() == pLocalPlayer->GetTeamNumber() && !pCaptureZone->IsDisabled() )
@@ -1109,7 +1109,7 @@ void CTFFlagCalloutPanel::OnTick( void )
 
 		for ( int i = 0; i < ICaptureFlagAutoList::AutoList().Count(); ++i )
 		{
-			CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+			auto *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 			if ( pFlag && pFlag->GetPointValue() > nHighestValue )
 			{
 				if ( pFlag->IsDisabled() )
@@ -1363,7 +1363,7 @@ CTFFlagCalloutPanel *CTFFlagCalloutPanel::AddFlagCalloutIfNotFound( CCaptureFlag
 		}
 	}
 
-	CTFFlagCalloutPanel *pCallout = new CTFFlagCalloutPanel( "FlagCalloutHUD" );
+	auto *pCallout = new CTFFlagCalloutPanel( "FlagCalloutHUD" );
 	if ( pCallout )
 	{
 		pCallout->SetFlag( pFlag, flDuration, vecLocation );

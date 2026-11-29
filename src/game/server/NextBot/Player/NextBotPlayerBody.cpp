@@ -28,7 +28,7 @@ ConVar nb_head_aim_resettle_time( "nb_head_aim_resettle_time", "0.3", FCVAR_CHEA
  */
 void PressFireButtonReply::OnSuccess( INextBot *bot )
 {
-	INextBotPlayerInput *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
+	auto *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
 	if ( playerInput )
 	{
 		playerInput->PressFireButton();
@@ -43,7 +43,7 @@ void PressFireButtonReply::OnSuccess( INextBot *bot )
  */
 void PressAltFireButtonReply::OnSuccess( INextBot *bot )
 {
-	INextBotPlayerInput *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
+	auto *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
 	if ( playerInput )
 	{
 		playerInput->PressMeleeButton();
@@ -58,7 +58,7 @@ void PressAltFireButtonReply::OnSuccess( INextBot *bot )
  */
 void PressJumpButtonReply::OnSuccess( INextBot *bot )
 {
-	INextBotPlayerInput *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
+	auto *playerInput = dynamic_cast< INextBotPlayerInput * >( bot->GetEntity() );
 	if ( playerInput )
 	{
 		playerInput->PressJumpButton();
@@ -125,7 +125,7 @@ void PlayerBody::Upkeep( void )
 		return;
 	}
 
-	CBasePlayer *player = ( CBasePlayer * )GetBot()->GetEntity();
+	auto *player = ( CBasePlayer * )GetBot()->GetEntity();
 
 	// get current view angles
 	QAngle currentAngles = player->EyeAngles() + player->GetPunchAngle();

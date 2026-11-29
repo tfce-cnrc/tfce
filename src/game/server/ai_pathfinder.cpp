@@ -287,9 +287,9 @@ AI_Waypoint_t *CAI_Pathfinder::FindBestPath(int startID, int endID)
 	CVarBitVec	closeBS(nNodes);
 
 	// ------------- INITIALIZE ------------------------
-	float* nodeG = (float *)stackalloc( nNodes * sizeof(float) );
-	float* nodeH = (float *)stackalloc( nNodes * sizeof(float) );
-	float* nodeF = (float *)stackalloc( nNodes * sizeof(float) );
+	auto* nodeG = (float *)stackalloc( nNodes * sizeof(float) );
+	auto* nodeH = (float *)stackalloc( nNodes * sizeof(float) );
+	auto* nodeF = (float *)stackalloc( nNodes * sizeof(float) );
 	int*   nodeP = (int *)stackalloc( nNodes * sizeof(int) );		// Node parent 
 
 	for (int node=0;node<nNodes;node++)
@@ -1050,10 +1050,10 @@ AI_Waypoint_t *CAI_Pathfinder::BuildTriangulationRoute(
 	//-----------------------------------------------------------------------------
 	// it worked, create a route
 	//-----------------------------------------------------------------------------
-	AI_Waypoint_t *pWayPoint2 = new AI_Waypoint_t( vEnd, flYaw, navType, endFlags, nodeID );
+	auto *pWayPoint2 = new AI_Waypoint_t( vEnd, flYaw, navType, endFlags, nodeID );
 
 	// FIXME: Compute a reasonable yaw here
-	AI_Waypoint_t *waypoint1 = new AI_Waypoint_t( vApex, 0, navType, bits_WP_TO_DETOUR, NO_NODE );
+	auto *waypoint1 = new AI_Waypoint_t( vApex, 0, navType, bits_WP_TO_DETOUR, NO_NODE );
 	waypoint1->SetNext(pWayPoint2);
 
 	return waypoint1;
@@ -1139,7 +1139,7 @@ AI_Waypoint_t *CAI_Pathfinder::BuildRouteThroughPoints( Vector *vecPoints, int n
 		else
 		{
 			// Link a new waypoint into the path
-			AI_Waypoint_t *pNewNode = new AI_Waypoint_t( vecPoints[nCurIndex], 0.0f, navType, bits_WP_TO_DETOUR|bits_WP_DONT_SIMPLIFY, NO_NODE );
+			auto *pNewNode = new AI_Waypoint_t( vecPoints[nCurIndex], 0.0f, navType, bits_WP_TO_DETOUR|bits_WP_DONT_SIMPLIFY, NO_NODE );
 			pHeadRoute->SetNext( pNewNode );
 			pHeadRoute = pNewNode;
 		}
@@ -1147,7 +1147,7 @@ AI_Waypoint_t *CAI_Pathfinder::BuildRouteThroughPoints( Vector *vecPoints, int n
 		// See if we're done
 		if ( nNextIndex == nEndIndex )
 		{
-			AI_Waypoint_t *pNewNode = new AI_Waypoint_t( vecPoints[nEndIndex], 0.0f, navType, bits_WP_TO_DETOUR, NO_NODE );
+			auto *pNewNode = new AI_Waypoint_t( vecPoints[nEndIndex], 0.0f, navType, bits_WP_TO_DETOUR, NO_NODE );
 			pHeadRoute->SetNext( pNewNode );
 			pHeadRoute = pNewNode;
 			break;

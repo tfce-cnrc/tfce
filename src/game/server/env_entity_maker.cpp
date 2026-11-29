@@ -145,7 +145,7 @@ void CEnvEntityMaker::Activate( void )
 CPointTemplate *CEnvEntityMaker::FindTemplate()
 {
 	// Find our point_template
-	CPointTemplate *pTemplate = dynamic_cast<CPointTemplate *>(gEntList.FindEntityByName( nullptr, STRING(m_iszTemplate) ));
+	auto *pTemplate = dynamic_cast<CPointTemplate *>(gEntList.FindEntityByName( nullptr, STRING(m_iszTemplate) ));
 	if ( !pTemplate )
 	{
 		Warning( "env_entity_maker %s failed to find template %s.\n", GetEntityName().ToCStr(), STRING(m_iszTemplate) );

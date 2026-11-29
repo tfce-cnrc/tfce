@@ -972,7 +972,7 @@ void CRagdollLRURetirement::MoveToTopOfLRU( CBaseAnimating *pRagdoll, bool bImpo
 
 C_EntityDissolve *DissolveEffect( C_BaseEntity *pTarget, float flTime )
 {
-	C_EntityDissolve *pDissolve = new C_EntityDissolve;
+	auto *pDissolve = new C_EntityDissolve;
 
 	if ( pDissolve->InitializeAsClientEntity( "sprites/blueglow1.vmt", RENDER_GROUP_TRANSLUCENT_ENTITY ) == false )
 	{
@@ -1009,7 +1009,7 @@ C_EntityDissolve *DissolveEffect( C_BaseEntity *pTarget, float flTime )
 
 C_EntityFlame *FireEffect( C_BaseAnimating *pTarget, C_BaseEntity *pServerFire, float *flScaleEnd, float *flTimeStart, float *flTimeEnd )
 {
-	C_EntityFlame *pFire = new C_EntityFlame;
+	auto *pFire = new C_EntityFlame;
 
 	if ( pFire->InitializeAsClientEntity( nullptr, RENDER_GROUP_TRANSLUCENT_ENTITY ) == false )
 	{
@@ -1044,8 +1044,8 @@ void C_BaseAnimating::IgniteRagdoll( C_BaseAnimating *pSource )
 	
 	if ( pChild )
 	{
-		C_EntityFlame *pFireChild = dynamic_cast<C_EntityFlame *>( pChild );
-		C_ClientRagdoll *pRagdoll = dynamic_cast< C_ClientRagdoll * > ( this );
+		auto *pFireChild = dynamic_cast<C_EntityFlame *>( pChild );
+		auto *pRagdoll = dynamic_cast< C_ClientRagdoll * > ( this );
 
 		if ( pFireChild )
 		{
@@ -1062,11 +1062,11 @@ void C_BaseAnimating::TransferDissolveFrom( C_BaseAnimating *pSource )
 	
 	if ( pChild )
 	{
-		C_EntityDissolve *pDissolveChild = dynamic_cast<C_EntityDissolve *>( pChild );
+		auto *pDissolveChild = dynamic_cast<C_EntityDissolve *>( pChild );
 
 		if ( pDissolveChild )
 		{
-			C_ClientRagdoll *pRagdoll = dynamic_cast< C_ClientRagdoll * > ( this );
+			auto *pRagdoll = dynamic_cast< C_ClientRagdoll * > ( this );
 
 			if ( pRagdoll )
 			{
@@ -1117,7 +1117,7 @@ void CBaseAnimating::TransferDissolveFrom( CBaseAnimating *pAnim )
 		AddFlag( FL_DISSOLVING );
 		m_flDissolveStartTime = pAnim->m_flDissolveStartTime;
 
-		CEntityDissolve *pDissolveFrom = dynamic_cast < CEntityDissolve * > (pAnim->GetEffectEntity());
+		auto *pDissolveFrom = dynamic_cast < CEntityDissolve * > (pAnim->GetEffectEntity());
 
 		if ( pDissolveFrom )
 		{

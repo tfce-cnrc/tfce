@@ -42,7 +42,7 @@ IterationRetval_t CRagdollEnumerator::EnumElement( IHandleEntity *pHandleEntity 
 	if ( pEnt == nullptr )
 		return ITERATION_CONTINUE;
 
-	C_BaseAnimating *pModel = static_cast< C_BaseAnimating * >( pEnt );
+	auto *pModel = static_cast< C_BaseAnimating * >( pEnt );
 
 	// If the ragdoll was created on this tick, then the forces were already applied on the server
 	if ( pModel == nullptr || WasRagdollCreatedOnCurrentTick( pEnt ) )

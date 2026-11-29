@@ -151,7 +151,7 @@ void CTFPlayerDestructionLogic::CalcTeamLeader( int iTeam )
 	int iCurrentLeadingPoint = 0;
 	if ( pTeamLeader && pTeamLeader->HasItem() )
 	{
-		CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag*>( pTeamLeader->GetItem() );
+		auto *pFlag = dynamic_cast<CCaptureFlag*>( pTeamLeader->GetItem() );
 		if ( pFlag )
 		{
 			iCurrentLeadingPoint = pFlag->GetPointValue();
@@ -186,7 +186,7 @@ void CTFPlayerDestructionLogic::CalcTeamLeader( int iTeam )
 		// community request from Watergate author to never have a SPY be the team leader
 		if ( pPlayer->HasItem() && !pPlayer->IsPlayerClass( TF_CLASS_SPY ) )
 		{
-			CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag* >( pPlayer->GetItem() );
+			auto *pFlag = dynamic_cast< CCaptureFlag* >( pPlayer->GetItem() );
 			if ( pFlag && pFlag->GetPointValue() > iCurrentLeadingPoint )
 			{
 				iCurrentLeadingPoint = pFlag->GetPointValue();
@@ -355,7 +355,7 @@ void CTFPlayerDestructionLogic::InputSetPointsOnPlayerDeath( inputdata_t& inputd
 
 CObjectDispenser *CTFPlayerDestructionLogic::CreateDispenser( int iTeam )
 {
-	CPlayerDestructionDispenser *pDispenser = static_cast< CPlayerDestructionDispenser* >( CBaseEntity::CreateNoSpawn( "pd_dispenser", vec3_origin, vec3_angle, nullptr ) );
+	auto *pDispenser = static_cast< CPlayerDestructionDispenser* >( CBaseEntity::CreateNoSpawn( "pd_dispenser", vec3_origin, vec3_angle, nullptr ) );
 	pDispenser->ChangeTeam( iTeam );
 	pDispenser->SetObjectFlags( pDispenser->GetObjectFlags() | OF_DOESNT_HAVE_A_MODEL | OF_PLAYER_DESTRUCTION );
 	pDispenser->m_iUpgradeLevel = 1;

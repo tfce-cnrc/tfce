@@ -47,7 +47,7 @@ void CTFHudRobotDestruction_StateImage::ApplySchemeSettings( IScheme *pScheme )
 
 	LoadControlSettings( m_pszResFile );
 
-	ImagePanel* pGlow = dynamic_cast<ImagePanel*>( FindChildByName( "GlowImage", true ) );
+	auto* pGlow = dynamic_cast<ImagePanel*>( FindChildByName( "GlowImage", true ) );
 	if ( pGlow )
 	{
 		pGlow->SetAlpha( 0 );
@@ -62,7 +62,7 @@ void CTFHudRobotDestruction_StateImage::ApplySettings( KeyValues *inResourceData
 	BaseClass::ApplySettings( inResourceData );
 
 	int nTeam = TF_TEAM_RED;
-	const CTFHudRobotDestruction_RobotIndicator *pRobotImageParent = dynamic_cast< const CTFHudRobotDestruction_RobotIndicator* >( GetParent()->GetParent() );
+	const auto *pRobotImageParent = dynamic_cast< const CTFHudRobotDestruction_RobotIndicator* >( GetParent()->GetParent() );
 	if ( pRobotImageParent )
 	{
 		nTeam = pRobotImageParent->GetTeamNumber();
@@ -110,7 +110,7 @@ void CTFHudRobotDestruction_ActiveImage::ApplySettings( KeyValues *inResourceDat
 {
 	BaseClass::ApplySettings( inResourceData );
 
-	const CTFHudRobotDestruction_RobotIndicator *pRobotImageParent = dynamic_cast< const CTFHudRobotDestruction_RobotIndicator* >( GetParent()->GetParent() );
+	const auto *pRobotImageParent = dynamic_cast< const CTFHudRobotDestruction_RobotIndicator* >( GetParent()->GetParent() );
 	if ( pRobotImageParent && pRobotImageParent->GetGroup() )
 	{
 		m_pRobotImage->SetImage( pRobotImageParent->GetGroup()->GetHUDIcon() );
@@ -195,7 +195,7 @@ void CTFHudRobotDestruction_RobotIndicator::DoUnderAttackBlink()
 	if ( gpGlobals->curtime < ( m_hGroup->GetLastAttackedTime() + ATTACK_BLINK_TIME ) && ( GetLocalPlayerTeam() == m_hGroup->GetTeamNumber() ) )
 	{
 		// Pulse red
-		ImagePanel* pGlow = dynamic_cast<ImagePanel*>( FindChildByName( "GlowImage", true ) );
+		auto* pGlow = dynamic_cast<ImagePanel*>( FindChildByName( "GlowImage", true ) );
 		if ( pGlow )
 		{
 			float flAlpha = fabs(sin( gpGlobals->curtime * 10.f )) * 255;
@@ -205,7 +205,7 @@ void CTFHudRobotDestruction_RobotIndicator::DoUnderAttackBlink()
 	else
 	{
 		// Stop pulsing, stop ticking
-		ImagePanel* pGlow = dynamic_cast<ImagePanel*>( FindChildByName( "GlowImage", true ) );
+		auto* pGlow = dynamic_cast<ImagePanel*>( FindChildByName( "GlowImage", true ) );
 		if ( pGlow )
 		{
 			pGlow->SetAlpha( 0 );
@@ -249,7 +249,7 @@ void CTFHudRobotDestruction_RobotIndicator::UpdateState()
 	if ( !m_hGroup.Get() )
 		return;
 
-	eRobotUIState eState = (eRobotUIState)m_hGroup->GetState();
+	auto eState = (eRobotUIState)m_hGroup->GetState();
 
 	// Get the time
 	float flStartTime = m_hGroup->GetRespawnStartTime();
@@ -421,7 +421,7 @@ void CTFHUDRobotDestruction::ApplySchemeSettings( IScheme *pScheme )
 	// Go through all the groups in the map, and create a UI element for each one
 	for ( int i=0; i<IRobotDestructionGroupAutoList::AutoList().Count(); ++i )
 	{
-		CTFRobotDestruction_RobotGroup *pGroup = static_cast< CTFRobotDestruction_RobotGroup* >( IRobotDestructionGroupAutoList::AutoList()[i] );
+		auto *pGroup = static_cast< CTFRobotDestruction_RobotGroup* >( IRobotDestructionGroupAutoList::AutoList()[i] );
 
 		if ( pGroup->IsDormant() )
 			continue;
@@ -499,7 +499,7 @@ void CTFHUDRobotDestruction::PerformRobotLayout( RobotVector_t& vecRobots, int n
 			pRobot->UpdateState();
 			pRobot->SetZPos( vecRobots.Count() - i );
 
-			CTFHudRobotDestruction_RobotIndicator *pPrevRobot = dynamic_cast< CTFHudRobotDestruction_RobotIndicator * >( pPrevPanel );
+			auto *pPrevRobot = dynamic_cast< CTFHudRobotDestruction_RobotIndicator * >( pPrevPanel );
 			if ( pPrevRobot )
 			{
 				pRobot->SetPrevRobotIndicator( pPrevRobot );
@@ -585,7 +585,7 @@ void CTFHUDRobotDestruction::OnTick()
 		{
 			for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 			{
-				CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+				auto *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 
 				if ( pFlag->IsStolen() && pFlag->GetPrevOwner() )
 				{
@@ -631,7 +631,7 @@ void CTFHUDRobotDestruction::OnTick()
 						m_pCountdownContainer->SetVisible( true );
 					}
 
-					ImagePanel* pCountdownImage = dynamic_cast<ImagePanel*>( m_pCountdownContainer->FindChildByName( "CountdownImage", true ) );
+					auto* pCountdownImage = dynamic_cast<ImagePanel*>( m_pCountdownContainer->FindChildByName( "CountdownImage", true ) );
 					if ( pCountdownImage )
 					{
 						bool bVisible = true;
@@ -655,8 +655,8 @@ void CTFHUDRobotDestruction::OnTick()
 						}
 					}
 
-					CExLabel* pCountdownTime = dynamic_cast<CExLabel*>( m_pCountdownContainer->FindChildByName( "CountdownTime", true ) );
-					CExLabel* pCountdownTimeShadow = dynamic_cast<CExLabel*>( m_pCountdownContainer->FindChildByName( "CountdownTimeShadow", true ) );
+					auto* pCountdownTime = dynamic_cast<CExLabel*>( m_pCountdownContainer->FindChildByName( "CountdownTime", true ) );
+					auto* pCountdownTimeShadow = dynamic_cast<CExLabel*>( m_pCountdownContainer->FindChildByName( "CountdownTimeShadow", true ) );
 					if ( pCountdownTime )
 					{
 						if ( !pCountdownTime->IsVisible() )
@@ -691,7 +691,7 @@ void CTFHUDRobotDestruction::OnTick()
 			{
 				for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 				{
-					CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+					auto *pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 					if ( pFlag->GetTeamNumber() == TF_TEAM_BLUE )
 					{
 						m_hBlueFlag = pFlag;
@@ -812,7 +812,7 @@ void CTFHUDRobotDestruction::PaintPDPlayerScore( const CTFPlayer* pPlayer )
 		int iCurrentLeadingPoint = 0;
 		if ( pPlayer->HasItem() )
 		{
-			CCaptureFlag *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
+			auto *pFlag = dynamic_cast<CCaptureFlag*>( pPlayer->GetItem() );
 			if ( pFlag )
 			{
 				iCurrentLeadingPoint = pFlag->GetPointValue();
@@ -839,7 +839,7 @@ void CTFHUDRobotDestruction::Paint()
 	CTFRobotDestructionLogic* pRoboLogic = CTFRobotDestructionLogic::GetRobotDestructionLogic();
 	if ( pRoboLogic && pRoboLogic->GetType() == CTFRobotDestructionLogic::TYPE_PLAYER_DESTRUCTION )
 	{
-		CTFPlayerDestructionLogic* pPDLogic = static_cast< CTFPlayerDestructionLogic* >( pRoboLogic );
+		auto* pPDLogic = static_cast< CTFPlayerDestructionLogic* >( pRoboLogic );
 		PaintPDPlayerScore( pPDLogic->GetRedTeamLeader() );
 		PaintPDPlayerScore( pPDLogic->GetBlueTeamLeader() );
 	}
@@ -879,7 +879,7 @@ void CTFHUDRobotDestruction::UpdateStolenPoints( int nTeam, EditablePanel* pCont
 	// Go through all the capture zones and find ours and theirs
 	for ( int i = 0; i<ICaptureZoneAutoList::AutoList().Count(); i++ )
 	{
-		C_CaptureZone *pCaptureZone = static_cast< C_CaptureZone* >( ICaptureZoneAutoList::AutoList()[i] );
+		auto *pCaptureZone = static_cast< C_CaptureZone* >( ICaptureZoneAutoList::AutoList()[i] );
 		if ( !pCaptureZone->IsDormant() && !pCaptureZone->IsDisabled() )
 		{
 			if ( pCaptureZone->GetTeamNumber() == nTeam )
@@ -1016,7 +1016,7 @@ void CTFHUDRobotDestruction::UpdateRobotElements()
 //-----------------------------------------------------------------------------
 void CTFHUDRobotDestruction::UpdateStolenFlagStatus( int nTeam, C_BaseEntity *pFlag )
 {
-	CCaptureFlag *pPlayerFlag = dynamic_cast< CCaptureFlag* >( pFlag );
+	auto *pPlayerFlag = dynamic_cast< CCaptureFlag* >( pFlag );
 	if ( pPlayerFlag )
 	{
 		EditablePanel *pStolenContainer = nTeam == TF_TEAM_RED ? m_pRedStolenContainer : m_pBlueStolenContainer;
@@ -1068,7 +1068,7 @@ void CTFHUDRobotDestruction::FireGameEvent( IGameEvent * pEvent )
 		// Extract data
 		int nTeam = pEvent->GetInt( "team" );
 		int nPoints = pEvent->GetInt( "points" );
-		RDScoreMethod_t eMethod = RDScoreMethod_t( pEvent->GetInt( "method" ) );
+		auto eMethod = RDScoreMethod_t( pEvent->GetInt( "method" ) );
 
 		// Figure out which panel and which anim
 		Panel *pPanel = nTeam == TF_TEAM_RED ? m_pRedScoreValueContainer : m_pBlueScoreValueContainer;

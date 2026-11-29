@@ -63,7 +63,7 @@ CTFProjectile_Flare::~CTFProjectile_Flare()
 //-----------------------------------------------------------------------------
 CTFProjectile_Flare *CTFProjectile_Flare::Create( CBaseEntity *pLauncher, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner, CBaseEntity *pScorer )
 {
-	CTFProjectile_Flare *pFlare = static_cast<CTFProjectile_Flare*>( CBaseEntity::CreateNoSpawn( "tf_projectile_flare", vecOrigin, vecAngles, pOwner ) );
+	auto *pFlare = static_cast<CTFProjectile_Flare*>( CBaseEntity::CreateNoSpawn( "tf_projectile_flare", vecOrigin, vecAngles, pOwner ) );
 	if ( !pFlare )
 		return nullptr;
 
@@ -112,7 +112,7 @@ void CTFProjectile_Flare::Spawn()
 	BaseClass::Spawn();
 
 	// Scorch Shot flares are as wide as grenades
-	CTFFlareGun *pFlareGun = dynamic_cast< CTFFlareGun* >( GetLauncher() );
+	auto *pFlareGun = dynamic_cast< CTFFlareGun* >( GetLauncher() );
 	if ( pFlareGun && pFlareGun->GetFlareGunType() == FLAREGUN_SCORCHSHOT )
 	{
 		UTIL_SetSize( this, TF_GRENADE_PROJECTILE_MINS, TF_GRENADE_PROJECTILE_MAXS );
@@ -225,7 +225,7 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 	Vector vecOrigin = GetAbsOrigin();
 
 	CBaseEntity *pAttacker = GetOwnerEntity();
-	IScorer *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
+	auto *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
 	if ( pScorerInterface )
 	{
 		pAttacker = pScorerInterface->GetScorer();
@@ -233,7 +233,7 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 
 	CTFPlayer *pTFVictim = ToTFPlayer( pOther );
 
-	CTFFlareGun *pFlareGun = dynamic_cast< CTFFlareGun* >( GetLauncher() );
+	auto *pFlareGun = dynamic_cast< CTFFlareGun* >( GetLauncher() );
 	if ( pFlareGun )
 	{
 		if ( pFlareGun->GetFlareGunType() == FLAREGUN_SCORCHSHOT )
@@ -410,7 +410,7 @@ void CTFProjectile_Flare::Explode_Air( trace_t *pTrace, int bitsDamageType, bool
 	WeaponSound_t nSound = SPECIAL1;
 	if ( pAttacker )
 	{
-		CTFFlareGun *pFlareGun = dynamic_cast<CTFFlareGun*>( ToTFPlayer( pAttacker )->GetActiveWeapon() );
+		auto *pFlareGun = dynamic_cast<CTFFlareGun*>( ToTFPlayer( pAttacker )->GetActiveWeapon() );
 		if ( pFlareGun )
 		{
 			CEconItemView *pItem = pFlareGun->GetAttributeContainer()->GetItem();
@@ -418,7 +418,7 @@ void CTFProjectile_Flare::Explode_Air( trace_t *pTrace, int bitsDamageType, bool
 		}
 
 		// Damage.
-		IScorer *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
+		auto *pScorerInterface = dynamic_cast<IScorer*>( pAttacker );
 		if ( pScorerInterface )
 		{
 			pAttacker = pScorerInterface->GetScorer();
@@ -465,7 +465,7 @@ void CTFProjectile_Flare::DestroyStickybombs( const Vector &vecOrigin, float flR
 	int nCount = UTIL_EntitiesInSphere( pEntities, ARRAYSIZE( pEntities ), vecOrigin, flRadius, FL_GRENADE );
 	for ( int i = 0; i < nCount; i++ )
 	{
-		CTFGrenadePipebombProjectile *pStickybomb = dynamic_cast< CTFGrenadePipebombProjectile* >( pEntities[i] );
+		auto *pStickybomb = dynamic_cast< CTFGrenadePipebombProjectile* >( pEntities[i] );
 		if ( !pStickybomb || !pStickybomb->HasStickyEffects() || pStickybomb->InSameTeam( pAttacker ) )
 			continue;
 
@@ -516,7 +516,7 @@ void CTFProjectile_Flare::SendDeathNotice( void )
 	if ( !pAttacker )
 		return;
 
-	CTFFlareGun *pFlareGun = dynamic_cast<CTFFlareGun*>( ToTFPlayer( pAttacker )->GetActiveWeapon() );
+	auto *pFlareGun = dynamic_cast<CTFFlareGun*>( ToTFPlayer( pAttacker )->GetActiveWeapon() );
 	if ( pFlareGun && pFlareGun->GetFlareGunType() == FLAREGUN_DETONATE )
 	{
 		pFlareGun->DeathNotice( this );
@@ -535,7 +535,7 @@ void CTFProjectile_Flare::ImpactThink( void )
 		{
 			Vector vecOrigin = GetAbsOrigin();
 			CPVSFilter filter( vecOrigin );
-			CTFWeaponBase *pLauncher = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
+			auto *pLauncher = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
 			const int nDefID = pLauncher ? pLauncher->GetAttributeContainer()->GetItem()->GetItemDefIndex() : -1;
 			TE_TFExplosion( filter, 0.0f, vecOrigin, m_vecImpactNormal, GetWeaponID(), m_hEnemy.Get()->entindex(), nDefID );
 		}

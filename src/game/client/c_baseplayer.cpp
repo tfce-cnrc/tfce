@@ -822,7 +822,7 @@ void C_BasePlayer::PostDataUpdate( DataUpdateType_t updateType )
 
 			// Reset our sound mixed in case we were in a freeze cam when we
 			// changed level, which would cause the snd_soundmixer to be left modified.
-			ConVar *pVar = (ConVar *)cvar->FindVar( "snd_soundmixer" );
+			auto *pVar = (ConVar *)cvar->FindVar( "snd_soundmixer" );
 			pVar->Revert();
 		}
 	}
@@ -897,7 +897,7 @@ void C_BasePlayer::PostDataUpdate( DataUpdateType_t updateType )
 			}
 
 			// Force the sound mixer to the freezecam mixer
-			ConVar *pVar = (ConVar *)cvar->FindVar( "snd_soundmixer" );
+			auto *pVar = (ConVar *)cvar->FindVar( "snd_soundmixer" );
 			pVar->SetValue( "FreezeCam_Only" );
 
 			// When we start, give unused textures an opportunity to unload
@@ -914,7 +914,7 @@ void C_BasePlayer::PostDataUpdate( DataUpdateType_t updateType )
 
 			view->FreezeFrame(0);
 
-			ConVar *pVar = (ConVar *)cvar->FindVar( "snd_soundmixer" );
+			auto *pVar = (ConVar *)cvar->FindVar( "snd_soundmixer" );
 			pVar->Revert();
 
 			m_nForceVisionFilterFlags = 0;
@@ -1026,7 +1026,7 @@ void C_BasePlayer::OnDataChanged( DataUpdateType_t updateType )
 				if ( !pWeaponData || !( pWeaponData->iFlags & ITEM_FLAG_NOAMMOPICKUPS ) )
 				{
 					// We got more ammo for this ammo index. Add it to the ammo history
-					CHudHistoryResource *pHudHR = GET_HUDELEMENT( CHudHistoryResource );
+					auto *pHudHR = GET_HUDELEMENT( CHudHistoryResource );
 					if( pHudHR )
 					{
 						pHudHR->AddToHistory( HISTSLOT_AMMO, i, abs(GetAmmoCount(i) - m_iOldAmmo[i]) );
@@ -1075,7 +1075,7 @@ bool C_BasePlayer::IsInViewModelVGuiInputMode() const
 		return false;
 
 	Assert( dynamic_cast<C_VGuiScreen*>(pScreenEnt) );
-	C_VGuiScreen *pVguiScreen = static_cast<C_VGuiScreen*>(pScreenEnt);
+	auto *pVguiScreen = static_cast<C_VGuiScreen*>(pScreenEnt);
 
 	return ( pVguiScreen->IsAttachedToViewModel() && pVguiScreen->AcceptsInput() );
 }
@@ -2388,7 +2388,7 @@ float C_BasePlayer::GetFOV( void )
 
 	if ( GetObserverMode() == OBS_MODE_IN_EYE )
 	{
-		C_BasePlayer *pTargetPlayer = dynamic_cast<C_BasePlayer*>( GetObserverTarget() );
+		auto *pTargetPlayer = dynamic_cast<C_BasePlayer*>( GetObserverTarget() );
 
 		// get fov from observer target. Not if target is observer itself
 		if ( pTargetPlayer && !pTargetPlayer->IsObserver() )
@@ -2448,7 +2448,7 @@ float C_BasePlayer::GetFOV( void )
 
 void RecvProxy_LocalVelocityX( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_BasePlayer *pPlayer = (C_BasePlayer *) pStruct;
+	auto *pPlayer = (C_BasePlayer *) pStruct;
 
 	Assert( pPlayer );
 
@@ -2465,7 +2465,7 @@ void RecvProxy_LocalVelocityX( const CRecvProxyData *pData, void *pStruct, void 
 
 void RecvProxy_LocalVelocityY( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_BasePlayer *pPlayer = (C_BasePlayer *) pStruct;
+	auto *pPlayer = (C_BasePlayer *) pStruct;
 
 	Assert( pPlayer );
 
@@ -2482,7 +2482,7 @@ void RecvProxy_LocalVelocityY( const CRecvProxyData *pData, void *pStruct, void 
 
 void RecvProxy_LocalVelocityZ( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_BasePlayer *pPlayer = (C_BasePlayer *) pStruct;
+	auto *pPlayer = (C_BasePlayer *) pStruct;
 	
 	Assert( pPlayer );
 
@@ -2499,7 +2499,7 @@ void RecvProxy_LocalVelocityZ( const CRecvProxyData *pData, void *pStruct, void 
 
 void RecvProxy_ObserverTarget( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_BasePlayer *pPlayer = (C_BasePlayer *) pStruct;
+	auto *pPlayer = (C_BasePlayer *) pStruct;
 
 	Assert( pPlayer );
 
@@ -2512,7 +2512,7 @@ void RecvProxy_ObserverTarget( const CRecvProxyData *pData, void *pStruct, void 
 
 void RecvProxy_ObserverMode( const CRecvProxyData *pData, void *pStruct, void *pOut )
 {
-	C_BasePlayer *pPlayer = (C_BasePlayer *) pStruct;
+	auto *pPlayer = (C_BasePlayer *) pStruct;
 
 	Assert( pPlayer );
 

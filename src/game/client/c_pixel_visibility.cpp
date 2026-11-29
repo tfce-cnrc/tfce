@@ -731,7 +731,7 @@ public:
 	CTraceFilterGlow( const IHandleEntity *passentity, int collisionGroup ) : CTraceFilterSimple(passentity, collisionGroup) {}
 	bool ShouldHitEntity( IHandleEntity *pHandleEntity, int contentsMask ) override
 	{
-		IClientUnknown *pUnk = (IClientUnknown*)pHandleEntity;
+		auto *pUnk = (IClientUnknown*)pHandleEntity;
 		ICollideable *pCollide = pUnk->GetCollideable();
 		if ( pCollide->GetSolid() != SOLID_VPHYSICS && pCollide->GetSolid() != SOLID_BSP )
 			return false;

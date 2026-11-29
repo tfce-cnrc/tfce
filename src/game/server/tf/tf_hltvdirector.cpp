@@ -13,7 +13,7 @@
 
 CBaseEntity* GetCapturePointByIndex( int iCaptureIndex )
 {
-	CTeamControlPoint *pTeamControlPoint = (CTeamControlPoint *)gEntList.FindEntityByClassname( nullptr, "team_control_point" );
+	auto *pTeamControlPoint = (CTeamControlPoint *)gEntList.FindEntityByClassname( nullptr, "team_control_point" );
 
 	while ( pTeamControlPoint )
 	{

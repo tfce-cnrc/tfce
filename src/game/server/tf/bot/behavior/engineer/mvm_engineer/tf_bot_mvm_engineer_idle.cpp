@@ -41,7 +41,7 @@ bool GetBombInfo( BombInfo_t* pBombInfo = nullptr )
 
 	for( int n=0; n<TheNavAreas.Count(); ++n )
 	{
-		CTFNavArea *area = (CTFNavArea *)TheNavAreas[n];
+		auto *area = (CTFNavArea *)TheNavAreas[n];
 
 		if ( area->HasAttributeTF( TF_NAV_SPAWN_ROOM_BLUE | TF_NAV_SPAWN_ROOM_RED ) )
 		{
@@ -61,7 +61,7 @@ bool GetBombInfo( BombInfo_t* pBombInfo = nullptr )
 	Vector vBombSpot(0, 0, 0);
 	for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 	{
-		CCaptureFlag *pTempFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
+		auto *pTempFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
 		Vector vTempBombSpot;
 		CTFPlayer *carrier = ToTFPlayer( pTempFlag->GetOwnerEntity() );
 		if ( carrier )
@@ -73,7 +73,7 @@ bool GetBombInfo( BombInfo_t* pBombInfo = nullptr )
 			vTempBombSpot = pTempFlag->WorldSpaceCenter();
 		}
 
-		CTFNavArea *flagArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( vTempBombSpot, false, 1000.0f );
+		auto *flagArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( vTempBombSpot, false, 1000.0f );
 		if ( flagArea )
 		{
 			float flagDistanceToTarget = flagArea->GetTravelDistanceToBombTarget();
@@ -123,7 +123,7 @@ void CTFBotMvMEngineerIdle::TakeOverStaleNest( CBaseTFBotHintEntity* pHint, CTFB
 {
 	if ( pHint != nullptr && pHint->OwnerObjectHasNoOwner() )
 	{
-		CBaseObject* pObj = static_cast< CBaseObject* >( pHint->GetOwnerEntity() );
+		auto* pObj = static_cast< CBaseObject* >( pHint->GetOwnerEntity() );
 		pObj->SetOwnerEntity( me );
 		pObj->SetBuilder( me );
 		me->AddObject( pObj );
@@ -165,7 +165,7 @@ bool CTFBotMvMEngineerIdle::ShouldAdvanceNestSpot( CTFBot *me )
 	{
 		if ( m_nestHint )
 		{
-			CTFNavArea *hintArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( m_nestHint->GetAbsOrigin(), false, 1000.0f );
+			auto *hintArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( m_nestHint->GetAbsOrigin(), false, 1000.0f );
 			if ( hintArea )
 			{
 				float hintDistanceToTarget = hintArea->GetTravelDistanceToBombTarget();
@@ -195,7 +195,7 @@ void CTFBotMvMEngineerIdle::TryToDetonateStaleNest()
 	CUtlVector< CTFBotHintEngineerNest* > activeEngineerNest;
 	for ( int i=0; i<ITFBotHintEntityAutoList::AutoList().Count(); ++i )
 	{
-		CBaseTFBotHintEntity *pHint = static_cast<CBaseTFBotHintEntity*>( ITFBotHintEntityAutoList::AutoList()[i] );
+		auto *pHint = static_cast<CBaseTFBotHintEntity*>( ITFBotHintEntityAutoList::AutoList()[i] );
 		if ( pHint->IsHintType( CBaseTFBotHintEntity::HINT_ENGINEER_NEST ) && pHint->IsEnabled() && pHint->GetOwnerEntity() == nullptr )
 		{
 			activeEngineerNest.AddToTail( static_cast< CTFBotHintEngineerNest* >( pHint ) );
@@ -460,7 +460,7 @@ bool CTFBotMvMEngineerHintFinder::FindHint( bool bShouldCheckForBlockingObjects,
 	CUtlVector< CTFBotHintEngineerNest* > activeEngineerNest;
 	for ( int i=0; i<ITFBotHintEntityAutoList::AutoList().Count(); ++i )
 	{
-		CBaseTFBotHintEntity *pHint = static_cast<CBaseTFBotHintEntity*>( ITFBotHintEntityAutoList::AutoList()[i] );
+		auto *pHint = static_cast<CBaseTFBotHintEntity*>( ITFBotHintEntityAutoList::AutoList()[i] );
 		if ( pHint->IsHintType( CBaseTFBotHintEntity::HINT_ENGINEER_NEST ) && pHint->IsEnabled() && pHint->GetOwnerEntity() == nullptr )
 		{
 			activeEngineerNest.AddToTail( static_cast< CTFBotHintEngineerNest* >( pHint ) );
@@ -489,7 +489,7 @@ bool CTFBotMvMEngineerHintFinder::FindHint( bool bShouldCheckForBlockingObjects,
 	{
 		CTFBotHintEngineerNest* pCurrentNest = activeEngineerNest[i];
 		const Vector& vNestPosition = pCurrentNest->GetAbsOrigin();
-		CTFNavArea *hintArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( vNestPosition, false, 1000.0f );
+		auto *hintArea = (CTFNavArea *)TheNavMesh->GetNearestNavArea( vNestPosition, false, 1000.0f );
 		if ( !hintArea )
 		{
 			Warning( "Sentry hint has NULL nav area!\n" );
@@ -602,7 +602,7 @@ CON_COMMAND_F( tf_bot_mvm_show_engineer_hint_region, "Show the nav areas MvM eng
 
 	if ( result.DidHit() )
 	{
-		CTFNavArea *area = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( result.endpos );
+		auto *area = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( result.endpos );
 
 		if ( area )
 		{
@@ -617,7 +617,7 @@ CON_COMMAND_F( tf_bot_mvm_show_engineer_hint_region, "Show the nav areas MvM eng
 			CUtlVector< CTFNavArea * > hintAreaVector;
 			for ( int i=0; i<ITFBotHintEntityAutoList::AutoList().Count(); ++i )
 			{
-				CBaseTFBotHintEntity *pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[i] );
+				auto *pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[i] );
 				hintAreaVector.AddToTail( (CTFNavArea*)TheNavMesh->GetNearestNavArea( pHint ) );
 			}
 
@@ -636,7 +636,7 @@ CON_COMMAND_F( tf_bot_mvm_show_engineer_hint_region, "Show the nav areas MvM eng
 				{
 					if ( fillArea == hintAreaVector[j] )
 					{
-						CBaseTFBotHintEntity *pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[j] );
+						auto *pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[j] );
 						Color color;
 						if ( pHint->IsHintType( CBaseTFBotHintEntity::HINT_SENTRYGUN ) )
 						{

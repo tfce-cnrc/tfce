@@ -135,7 +135,7 @@ void CTFRune::Precache( void )
 	// precache all powerup icons
 	for ( int i=0; i<RUNE_TYPES_MAX; ++i )
 	{
-		RuneTypes_t type = RuneTypes_t(i);
+		auto type = RuneTypes_t(i);
 		PrecacheParticleSystem( GetPowerupIconName( type, TF_TEAM_RED ) );
 		PrecacheParticleSystem( GetPowerupIconName( type, TF_TEAM_BLUE ) );
 	}
@@ -260,7 +260,7 @@ bool CTFRune::MyTouch( CBasePlayer *pPlayer )
 			pTFPlayer->EmitSound( "Powerup.PickUpKnockout" );
 
 			// Switch to melee to make sure Engies don't have build menus open
-			CTFWeaponBase *pMeleeWeapon = dynamic_cast<CTFWeaponBase*>( pTFPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_MELEE ) );
+			auto *pMeleeWeapon = dynamic_cast<CTFWeaponBase*>( pTFPlayer->GetEntityForLoadoutSlot( LOADOUT_POSITION_MELEE ) );
 			Assert( pMeleeWeapon );
 			if ( pMeleeWeapon )
 			{
@@ -340,7 +340,7 @@ void CTFRune::ComeToRest( void )
 
 	for ( int i = 0; i < ITriggerHurtAutoList::AutoList().Count(); i++ )
 	{
-		CTriggerHurt *pTrigger = static_cast< CTriggerHurt* >( ITriggerHurtAutoList::AutoList()[i] );
+		auto *pTrigger = static_cast< CTriggerHurt* >( ITriggerHurtAutoList::AutoList()[i] );
 		if ( pTrigger->m_bDisabled )
 			continue;
 
@@ -358,7 +358,7 @@ void CTFRune::ComeToRest( void )
 	
 	for ( int j = 0; j < IFuncRespawnRoomAutoList::AutoList().Count(); j++ )
 	{
-		CFuncRespawnRoom *pRespawnRoom = static_cast<CFuncRespawnRoom*>( IFuncRespawnRoomAutoList::AutoList()[j] );
+		auto *pRespawnRoom = static_cast<CFuncRespawnRoom*>( IFuncRespawnRoomAutoList::AutoList()[j] );
 		Vector vecMins, vecMaxs;
 
 		pRespawnRoom->GetCollideable()->WorldSpaceSurroundingBounds( &vecMins, &vecMaxs );
@@ -417,7 +417,7 @@ bool CTFRune::RepositionRune( RuneTypes_t nType, int nTeamNumber )
 	{
 		for ( int n = 0; n < IInfoPowerupSpawnAutoList::AutoList().Count(); n++ )
 		{
-			CTFInfoPowerupSpawn *pSpawnPoint = static_cast<CTFInfoPowerupSpawn*>( IInfoPowerupSpawnAutoList::AutoList()[n] );
+			auto *pSpawnPoint = static_cast<CTFInfoPowerupSpawn*>( IInfoPowerupSpawnAutoList::AutoList()[n] );
 			// We want to try to spawn on a point that matches the team color
 			if ( !pSpawnPoint->IsDisabled() && !pSpawnPoint->HasRune() && pSpawnPoint->GetTeamNumber() == nTeamNumber )
 			{
@@ -429,7 +429,7 @@ bool CTFRune::RepositionRune( RuneTypes_t nType, int nTeamNumber )
 	{
 		for ( int n = 0; n < IInfoPowerupSpawnAutoList::AutoList().Count(); n++ )
 		{
-			CTFInfoPowerupSpawn *pSpawnPoint = static_cast<CTFInfoPowerupSpawn*>( IInfoPowerupSpawnAutoList::AutoList()[n] );
+			auto *pSpawnPoint = static_cast<CTFInfoPowerupSpawn*>( IInfoPowerupSpawnAutoList::AutoList()[n] );
 			// Don't include disabled info_powerup_spawn positions or ones that already have runes on them
 			if ( !pSpawnPoint->IsDisabled() && !pSpawnPoint->HasRune() )
 			{

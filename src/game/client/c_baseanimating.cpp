@@ -158,7 +158,7 @@ void RecvProxy_Sequence( const CRecvProxyData *pData, void *pStruct, void *pOut 
 	// Have the regular proxy store the data.
 	RecvProxy_Int32ToInt32( pData, pStruct, pOut );
 
-	C_BaseAnimating *pAnimating = (C_BaseAnimating *)pStruct;
+	auto *pAnimating = (C_BaseAnimating *)pStruct;
 
 	if ( !pAnimating )
 		return;
@@ -336,7 +336,7 @@ void C_ClientRagdoll::OnRestore( void )
 	}
 	else if ( GetFlags() & FL_ONFIRE )
 	{
-		C_EntityFlame *pFireChild = dynamic_cast<C_EntityFlame *>( GetEffectEntity() );
+		auto *pFireChild = dynamic_cast<C_EntityFlame *>( GetEffectEntity() );
 		C_EntityFlame *pNewFireChild = FireEffect( this, pFireChild, m_flScaleEnd, m_flScaleTimeStart, m_flScaleTimeEnd );
 
 		//Set the new fire child as the new effect entity.
@@ -942,7 +942,7 @@ void C_BaseAnimating::LockStudioHdr()
 		return;
 	}
 
-	CStudioHdr *pNewWrapper = new CStudioHdr;
+	auto *pNewWrapper = new CStudioHdr;
 	pNewWrapper->Init( pStudioHdr, mdlcache );
 	Assert( pNewWrapper->IsValid() );
 	
@@ -1252,7 +1252,7 @@ void C_BaseAnimating::DelayedInitModelEffects( void )
 	m_bDelayInitModelEffects = false;
 
 	// Parse the keyvalues and see if they want to make ropes on this model.
-	KeyValues * modelKeyValues = new KeyValues("");
+	auto * modelKeyValues = new KeyValues("");
 	if ( modelKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), modelinfo->GetModelKeyValueText( GetModel() ) ) )
 	{
 		// Do we have a cables section?
@@ -1311,7 +1311,7 @@ void C_BaseAnimating::DelayedInitModelEffects( void )
 							// if the owner is a Sentry, Check its owner
 							if ( GetOwnerEntity() && GetOwnerEntity()->IsBaseObject() )
 							{
-								CBaseObject *pSentry = assert_cast< CBaseObject* >( GetOwnerEntity() );
+								auto *pSentry = assert_cast< CBaseObject* >( GetOwnerEntity() );
 								CALL_ATTRIB_HOOK_INT_ON_OTHER( pSentry->GetOwner(), iHalloweenSpell, halloween_pumpkin_explosions );
 							}
 							else
@@ -1538,7 +1538,7 @@ void C_BaseAnimating::BuildTransformations( CStudioHdr *hdr, Vector *pos, Quater
 				}
 
 				// get jiggle properties from QC data
-				mstudiojigglebone_t *jiggleInfo = (mstudiojigglebone_t *)pbones[i].pProcedure( );
+				auto *jiggleInfo = (mstudiojigglebone_t *)pbones[i].pProcedure( );
 
 				if (!m_pJiggleBones)
 				{
@@ -3252,7 +3252,7 @@ bool C_BaseAnimating::OnInternalDrawModel( ClientModelRenderInfo_t *pInfo )
 {
 	if ( m_hLightingOriginRelative.Get() )
 	{
-		C_InfoLightingRelative *pInfoLighting = assert_cast<C_InfoLightingRelative*>( m_hLightingOriginRelative.Get() );
+		auto *pInfoLighting = assert_cast<C_InfoLightingRelative*>( m_hLightingOriginRelative.Get() );
 		pInfoLighting->GetLightingOffset( pInfo->lightingOffset );
 		pInfo->pLightingOffset = &pInfo->lightingOffset;
 	}
@@ -4750,7 +4750,7 @@ C_BaseAnimating *C_BaseAnimating::CreateRagdollCopy()
 	//Adrian: We now create a separate entity that becomes this entity's ragdoll.
 	//That way the server side version of this entity can go away. 
 	//Plus we can hook save/restore code to these ragdolls so they don't fall on restore anymore.
-	C_ClientRagdoll *pRagdoll = new C_ClientRagdoll( false );
+	auto *pRagdoll = new C_ClientRagdoll( false );
 	if ( pRagdoll == nullptr )
 		return nullptr;
 
@@ -4893,7 +4893,7 @@ bool C_BaseAnimating::InitAsClientRagdoll( const matrix3x4_t *pDeltaBones0, cons
 
 #if defined( REPLAY_ENABLED )
 	// If Replay is enabled on server, add an entry to the ragdoll recorder for this entity
-	ConVar* pReplayEnable = (ConVar*)cvar->FindVar( "replay_enable" );
+	auto* pReplayEnable = (ConVar*)cvar->FindVar( "replay_enable" );
 	if ( m_pRagdoll && pReplayEnable && pReplayEnable->GetInt() && !engine->IsPlayingDemo() && !engine->IsPlayingTimeDemo() )
 	{
 		CReplayRagdollRecorder& RagdollRecorder = CReplayRagdollRecorder::Instance();
@@ -5864,7 +5864,7 @@ void C_BaseAnimating::ClearRagdoll()
 
 #if defined( REPLAY_ENABLED )
 		// Delete entry from ragdoll recorder if Replay is enabled on server
-		ConVar* pReplayEnable = (ConVar*)cvar->FindVar( "replay_enable" );
+		auto* pReplayEnable = (ConVar*)cvar->FindVar( "replay_enable" );
 		if ( pReplayEnable && pReplayEnable->GetInt() && !engine->IsPlayingDemo() && !engine->IsPlayingTimeDemo() )
 		{
 			CReplayRagdollRecorder& RagdollRecorder = CReplayRagdollRecorder::Instance();
@@ -5984,7 +5984,7 @@ KeyValues *C_BaseAnimating::GetSequenceKeyValues( int iSequence )
 
 	if (szText)
 	{
-		KeyValues *seqKeyValues = new KeyValues("");
+		auto *seqKeyValues = new KeyValues("");
 		if ( seqKeyValues->LoadFromBuffer( modelinfo->GetModelName( GetModel() ), szText ) )
 		{
 			return seqKeyValues;
@@ -6082,7 +6082,7 @@ void C_BaseAnimating::SetModelScale( float scale, float change_duration /*= 0.0f
 {
 	if ( change_duration > 0.0f )
 	{
-		ModelScale *mvs = ( ModelScale * )CreateDataObject( MODELSCALE );
+		auto *mvs = ( ModelScale * )CreateDataObject( MODELSCALE );
 		mvs->m_flModelScaleStart = m_flModelScale;
 		mvs->m_flModelScaleGoal = scale;
 		mvs->m_flModelScaleStartTime = gpGlobals->curtime;
@@ -6105,7 +6105,7 @@ void C_BaseAnimating::SetModelScale( float scale, float change_duration /*= 0.0f
 //-----------------------------------------------------------------------------
 void C_BaseAnimating::UpdateModelScale()
 {
-	ModelScale *mvs = ( ModelScale * )GetDataObject( MODELSCALE );
+	auto *mvs = ( ModelScale * )GetDataObject( MODELSCALE );
 	if ( !mvs )
 	{
 		return;
@@ -6383,7 +6383,7 @@ void C_BaseAnimating::GetToolRecordingState( KeyValues *msg )
 
 	// Force the animation to drive bones
 	CStudioHdr *hdr = GetModelPtr();
-	matrix3x4_t *pBones = (matrix3x4_t*)_alloca( ( hdr ? hdr->numbones() : 1 ) * sizeof(matrix3x4_t) );
+	auto *pBones = (matrix3x4_t*)_alloca( ( hdr ? hdr->numbones() : 1 ) * sizeof(matrix3x4_t) );
 	if ( hdr )
 	{
 		SetupBones( pBones, hdr->numbones(), BONE_USED_BY_ANYTHING, gpGlobals->curtime );
@@ -6414,7 +6414,7 @@ void C_BaseAnimating::CleanupToolRecordingState( KeyValues *msg )
 	if ( !ToolsEnabled() )
 		return;
 		    
-	BaseAnimatingRecordingState_t *pState = (BaseAnimatingRecordingState_t*)msg->GetPtr( "baseanimating" );
+	auto *pState = (BaseAnimatingRecordingState_t*)msg->GetPtr( "baseanimating" );
 	if ( pState && pState->m_pBoneList )
 	{
 		pState->m_pBoneList->Release();
@@ -6565,7 +6565,7 @@ void C_BaseAnimating::NotifyBoneAttached( C_BaseAnimating* attachTarget )
 	m_pAttachedTo = attachTarget;
 
 	// Special case: if we just attached to the local player and he is hidden, hide us as well.
-	C_BasePlayer *pPlayer = dynamic_cast<C_BasePlayer*>(attachTarget);
+	auto *pPlayer = dynamic_cast<C_BasePlayer*>(attachTarget);
 	if ( pPlayer && pPlayer->IsLocalPlayer() )
 	{
 		if ( !C_BasePlayer::ShouldDrawLocalPlayer() )
