@@ -266,7 +266,7 @@ const char *m_pszRoundStateStrings[] =
 	"GR_STATE_BETWEEN_RNDS",
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( m_pszRoundStateStrings ) == GR_NUM_ROUND_STATES );
+static_assert( ARRAYSIZE( m_pszRoundStateStrings ) == GR_NUM_ROUND_STATES );
 
 //-----------------------------------------------------------------------------
 // Purpose: 

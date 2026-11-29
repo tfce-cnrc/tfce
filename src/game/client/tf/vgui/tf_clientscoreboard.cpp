@@ -107,7 +107,7 @@ static const char *pszPingIconsDead[SCOREBOARD_PING_ICONS] = {
 	"../hud/scoreboard_ping_bot_red_d",
 	"../hud/scoreboard_ping_bot_blue_d",
 };
-COMPILE_TIME_ASSERT( SCOREBOARD_PING_ICONS == PING_MAX_TYPES );
+static_assert( SCOREBOARD_PING_ICONS == PING_MAX_TYPES );
 //......................................................
 
 static const char *pszDominationIcons[SCOREBOARD_DOMINATION_ICONS] = {

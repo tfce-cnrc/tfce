@@ -57,7 +57,7 @@ static const char *g_aDemoEventNames[] =
 	"Bookmark",
 	"Killstreak",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_aDemoEventNames ) == eDemoEvent_Last );
+static_assert( ARRAYSIZE( g_aDemoEventNames ) == eDemoEvent_Last );
 
 const char *GetDemoEventName( EDemoEventType eEventType )
 {

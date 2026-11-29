@@ -623,9 +623,9 @@ private:
 		CThreadLocal()
 		{
 #ifdef PLATFORM_64BITS
-			COMPILE_TIME_ASSERT( sizeof( T ) <= sizeof( void* ) );
+			static_assert( sizeof( T ) <= sizeof( void* ) );
 #else
-			COMPILE_TIME_ASSERT( sizeof( T ) == sizeof( void* ) );
+			static_assert( sizeof( T ) == sizeof( void* ) );
 #endif
 		}
 
@@ -673,7 +673,7 @@ template <class T = intp>
 	public:
 	CThreadLocalInt()
 	{
-		COMPILE_TIME_ASSERT( sizeof(T) >= sizeof(int) );
+		static_assert( sizeof(T) >= sizeof(int) );
 	}
 
 	operator int() const { return (int)this->Get(); }
@@ -760,7 +760,7 @@ template <typename T>
 class CInterlockedIntT
 {
 public:
-	CInterlockedIntT() : m_value( 0 ) 				{ COMPILE_TIME_ASSERT( ( sizeof(T) == sizeof(int32) ) || ( sizeof(T) == sizeof(int64) ) ); }
+	CInterlockedIntT() : m_value( 0 ) 				{ static_assert( ( sizeof(T) == sizeof(int32) ) || ( sizeof(T) == sizeof(int64) ) ); }
 
 	CInterlockedIntT( T value ) : m_value( value ) 	{}
 
@@ -1530,7 +1530,7 @@ public:
 	CThreadSpinRWLock()
 		: m_nWriters( 0 )
 	{
-		COMPILE_TIME_ASSERT( sizeof( LockInfo_t ) == sizeof( int64 ) );
+		static_assert( sizeof( LockInfo_t ) == sizeof( int64 ) );
 		Assert( (intp)this % 8 == 0 );
 
 		m_lockInfo.m_writerId = 0;

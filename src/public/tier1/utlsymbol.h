@@ -254,7 +254,7 @@ class CUtlFilenameSymbolTable
 	{
 		FileNameHandleInternal_t()
 		{
-			COMPILE_TIME_ASSERT( sizeof( *this ) == sizeof( FileNameHandle_t ) );
+			static_assert( sizeof( *this ) == sizeof( FileNameHandle_t ) );
 
 			path = 0;
 			file = 0;

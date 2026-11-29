@@ -785,7 +785,7 @@ CTFPlayerShared::CTFPlayerShared()
 	// of m_nPlayerCond, m_nPlayerCondEx, m_nPlayerCondEx2, m_nPlayerCondEx3, and m_nPlayerCondEx4 to get more bits.
 	// This pattern is as such to preserve replays.
 	// Don't forget to add an m_nOldCond* and m_nForceCond*
-	COMPILE_TIME_ASSERT( TF_COND_LAST < (32 + 32 + 32 + 32 + 32) );
+	static_assert( TF_COND_LAST < (32 + 32 + 32 + 32 + 32) );
 
 	m_nPlayerState.Set( TF_STATE_WELCOME );
 	m_bJumping = false;
@@ -4577,7 +4577,7 @@ static const char* s_pszBlueResistOverheadEffectName[] =
 	"vaccinator_blue_buff2",
 	"vaccinator_blue_buff3",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszRedResistOverheadEffectName ) == MEDIGUN_NUM_RESISTS && ARRAYSIZE( s_pszBlueResistOverheadEffectName ) == MEDIGUN_NUM_RESISTS );
+static_assert( ARRAYSIZE( s_pszRedResistOverheadEffectName ) == MEDIGUN_NUM_RESISTS && ARRAYSIZE( s_pszBlueResistOverheadEffectName ) == MEDIGUN_NUM_RESISTS );
 
 //-----------------------------------------------------------------------------
 // Purpose: 

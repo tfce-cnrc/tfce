@@ -1071,9 +1071,9 @@ ETFClass CTFBot::GetPresetClassToSpawn() const
 	};
 
 	// make sure we have completed list of rolls per team
-	COMPILE_TIME_ASSERT( ARRAYSIZE( offenseRoster ) == 12 );
-	COMPILE_TIME_ASSERT( ARRAYSIZE( defenseRoster ) == 12 );
-	COMPILE_TIME_ASSERT( ARRAYSIZE( compRoster ) == 12 );
+	static_assert( ARRAYSIZE( offenseRoster ) == 12 );
+	static_assert( ARRAYSIZE( defenseRoster ) == 12 );
+	static_assert( ARRAYSIZE( compRoster ) == 12 );
 
 	// assume offense
 	ETFClass *desiredRoster = offenseRoster;

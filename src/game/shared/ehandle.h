@@ -139,7 +139,7 @@ inline CHandle<T> CHandle<T>::UnsafeFromBaseHandle( const CBaseHandle &handle )
 	CHandle<T> ret;
 	// REI Hack: CBaseHandle doesn't allow us to directly access m_Index, but
 	// exposes it via ToInt().  Warning: code has not been tested
-	COMPILE_TIME_ASSERT( sizeof( uint32 ) == sizeof( handle.ToInt() ) );
+	static_assert( sizeof( uint32 ) == sizeof( handle.ToInt() ) );
 	ret.m_Index = (uint32)handle.ToInt();
 	return ret;
 }

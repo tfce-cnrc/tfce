@@ -576,7 +576,7 @@ private:
 #pragma warning(pop)
 
 // Make sure nobody adds multiple inheritance and makes this class bigger.
-COMPILE_TIME_ASSERT( sizeof(CUtlVectorUltraConservative<int>) == sizeof(void*) );
+static_assert( sizeof(CUtlVectorUltraConservative<int>) == sizeof(void*) );
 
 
 //-----------------------------------------------------------------------------

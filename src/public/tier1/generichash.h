@@ -55,7 +55,7 @@ inline uint64 HashUint64( uint64 s )
 inline intp HashIntp( intp s )
 {
 #ifdef PLATFORM_64BITS
-	COMPILE_TIME_ASSERT( sizeof( s ) == sizeof( uint64 ) );
+	static_assert( sizeof( s ) == sizeof( uint64 ) );
 	return ( intp )HashUint64( ( uint64 )s );
 #else
 	return HashInt( s );

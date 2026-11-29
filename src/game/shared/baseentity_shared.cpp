@@ -716,7 +716,7 @@ int CBaseEntity::RegisterThinkContext( const char *szContext )
 BASEPTR	CBaseEntity::ThinkSet( BASEPTR func, float thinkTime, const char *szContext )
 {
 #if !defined( CLIENT_DLL ) && defined( _DEBUG )
-	COMPILE_TIME_ASSERT( sizeof(func) == ENTITYFUNCPTR_SIZE );
+	static_assert( sizeof(func) == ENTITYFUNCPTR_SIZE );
 #endif
 
 	// Old system?

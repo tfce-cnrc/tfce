@@ -200,7 +200,7 @@ const char *g_pszMPConcepts[] =
 
 	"TLK_PLAYER_SNIPER",					// MP_CONCEPT_PLAYER_SNIPER
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszMPConcepts ) == MP_TF_CONCEPT_COUNT );
+static_assert( ARRAYSIZE( g_pszMPConcepts ) == MP_TF_CONCEPT_COUNT );
 
 //-----------------------------------------------------------------------------
 // Purpose:

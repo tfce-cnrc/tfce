@@ -800,7 +800,7 @@ void CHudMenuEngyBuild::ReplaceBuildings( EngyConstructBuilding_t (&targetBuildi
 		// no conflict, replace the building
 		for ( int j=0; j<ARRAYSIZE( flagSlots ); ++j )
 		{
-			COMPILE_TIME_ASSERT( ARRAYSIZE( targetBuildings ) == ARRAYSIZE( flagSlots ) );
+			static_assert( ARRAYSIZE( targetBuildings ) == ARRAYSIZE( flagSlots ) );
 			if ( flagSlots[j] & iReplacingSlots )
 			{
 				targetBuildings[j] = pReplace->m_building;

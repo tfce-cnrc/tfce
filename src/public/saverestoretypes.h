@@ -518,7 +518,7 @@ inline const char *CSaveRestoreSegment::StringFromSymbol( int token )
 
 inline unsigned int CSaveRestoreSegment::HashString( const char *pszToken )
 {
-	COMPILE_TIME_ASSERT( sizeof( unsigned int ) == 4 );
+	static_assert( sizeof( unsigned int ) == 4 );
 	unsigned int	hash = 0;
 
 	while ( *pszToken )

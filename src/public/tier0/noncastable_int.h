@@ -95,7 +95,7 @@ public:																												\
 	using InternalIntType_t = inttype;																				\
 	MAKE_NONCASTABLE_INTEGER_TYPE_BODY( className, inttype, defaultValue );											\
 };																													\
-COMPILE_TIME_ASSERT( ::is_copy_cheap< className >::value );
+static_assert( ::is_copy_cheap< className >::value );
 
 #define MAKE_SCHEMATIZED_NONCASTABLE_INTEGER_TYPE( className, inttype, defaultValue )								\
 schema class className																								\
@@ -106,7 +106,7 @@ public:																												\
 	typedef inttype InternalIntType_t;																				\
 	MAKE_NONCASTABLE_INTEGER_TYPE_BODY( className, inttype, defaultValue );											\
 };																													\
-COMPILE_TIME_ASSERT( ::is_copy_cheap< className >::value );
+static_assert( ::is_copy_cheap< className >::value );
 
 #define MAKE_NONAUTOCONSTRUCT_INTEGER_TYPE_BODY( className, inttype, defaultValue )									\
 	enum { IS_BOXED_INTEGER_TYPE = 1 };																				\
@@ -159,7 +159,7 @@ public:																												\
 	using InternalIntType_t = inttype;																				\
 	MAKE_NONAUTOCONSTRUCT_INTEGER_TYPE_BODY( className, inttype, defaultValue );									\
 };																													\
-COMPILE_TIME_ASSERT( ::is_copy_cheap< className >::value );
+static_assert( ::is_copy_cheap< className >::value );
 
 #define MAKE_SCHEMATIZED_NONAUTOCONSTRUCT_INTEGER_TYPE( className, inttype, defaultValue )							\
 schema class className																								\
@@ -170,7 +170,7 @@ public:																												\
 	typedef inttype InternalIntType_t;																				\
 	MAKE_NONAUTOCONSTRUCT_INTEGER_TYPE_BODY( className, inttype, defaultValue );									\
 };																													\
-COMPILE_TIME_ASSERT( ::is_copy_cheap< className >::value );
+static_assert( ::is_copy_cheap< className >::value );
 
 #define MAKE_NONCASTABLE_INTEGER_TYPE_NO_MATH_BODY( className, inttype, defaultValue )								\
 	enum { IS_BOXED_INTEGER_TYPE = 1 };																				\
@@ -220,7 +220,7 @@ public:																												\
 	using InternalIntType_t = inttype;																				\
 	MAKE_NONCASTABLE_INTEGER_TYPE_NO_MATH_BODY( className, inttype, defaultValue )									\
 };																													\
-COMPILE_TIME_ASSERT( ::is_copy_cheap< className >::value );
+static_assert( ::is_copy_cheap< className >::value );
 
 #define MAKE_SCHEMATIZED_NONCASTABLE_INTEGER_TYPE_NO_MATH( className, inttype, defaultValue )						\
 schema class className																								\
@@ -231,4 +231,4 @@ public:																												\
 	typedef inttype InternalIntType_t;																				\
 	MAKE_NONCASTABLE_INTEGER_TYPE_NO_MATH_BODY( className, inttype, defaultValue )									\
 };																													\
-COMPILE_TIME_ASSERT( ::is_copy_cheap< className >::value );
+static_assert( ::is_copy_cheap< className >::value );

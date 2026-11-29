@@ -78,7 +78,7 @@ static const char *g_szAttribColorNames[] =
 	"QualityColorrarity4",		// ATTRIB_COL_UNUSUAL
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szAttribColorNames ) == NUM_ATTRIB_COLORS );
+static_assert( ARRAYSIZE( g_szAttribColorNames ) == NUM_ATTRIB_COLORS );
 
 const char *GetColorNameForAttribColor( attrib_colors_t unAttribColor )
 {
@@ -97,7 +97,7 @@ const char *g_szRecipeCategoryStrings[] =
 	"special",		// RECIPE_CATEGORY_SPECIAL,
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szRecipeCategoryStrings ) == NUM_RECIPE_CATEGORIES );
+static_assert( ARRAYSIZE( g_szRecipeCategoryStrings ) == NUM_RECIPE_CATEGORIES );
 
 //-----------------------------------------------------------------------------
 // Item acquisition.
@@ -139,7 +139,7 @@ const char *g_pszItemPickupMethodStrings[] =
 #endif
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszItemPickupMethodStrings ) == (UNACK_NUM_METHODS - 1) );		// -1 because UNACK_ITEM_DROPPED is index 1, not 0
+static_assert( ARRAYSIZE( g_pszItemPickupMethodStrings ) == (UNACK_NUM_METHODS - 1) );		// -1 because UNACK_ITEM_DROPPED is index 1, not 0
 
 const char *g_pszItemPickupMethodStringsUnloc[] = 
 {
@@ -176,7 +176,7 @@ const char *g_pszItemPickupMethodStringsUnloc[] =
 #endif
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszItemPickupMethodStringsUnloc ) == (UNACK_NUM_METHODS - 1) );
+static_assert( ARRAYSIZE( g_pszItemPickupMethodStringsUnloc ) == (UNACK_NUM_METHODS - 1) );
 
 // Strings shown to other players in the chat dialog
 const char *g_pszItemFoundMethodStrings[] = 
@@ -215,7 +215,7 @@ const char *g_pszItemFoundMethodStrings[] =
 #endif
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszItemFoundMethodStrings ) == (UNACK_NUM_METHODS - 1) );
+static_assert( ARRAYSIZE( g_pszItemFoundMethodStrings ) == (UNACK_NUM_METHODS - 1) );
 
 
 //-----------------------------------------------------------------------------

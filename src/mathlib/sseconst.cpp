@@ -386,7 +386,7 @@ void FourVectors_TransformManyGroupsOfEightBy_128byteAligned(FourVectors * RESTR
 	/* If this has changed, you will need to change all the prefetches, *
 	 * and groups of eight are no longer the ideal unit for iterating   *
 	 * on many vectors.													*/
-	COMPILE_TIME_ASSERT( sizeof(FourVectors) == 48 ) ;
+	static_assert( sizeof(FourVectors) == 48 ) ;
 
 	Assert(numVectors > 0);
 	if ( numVectors == 0 )
@@ -989,7 +989,7 @@ void TransformManyPointsBy(VectorAligned * RESTRICT pVectors, unsigned int numVe
 	 *  up for 3x4 matrices.                          *
 	 **************************************************/
 
-	COMPILE_TIME_ASSERT(sizeof(VectorAligned) == sizeof(XMFLOAT4)); // VectorAligned's need to be 16 bytes
+	static_assert(sizeof(VectorAligned) == sizeof(XMFLOAT4)); // VectorAligned's need to be 16 bytes
 
 	XMVECTOR R0[8], R1[8], R2[8];
 	XMVECTOR vIn[8];

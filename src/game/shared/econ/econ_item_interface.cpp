@@ -38,13 +38,13 @@ bool IEconItemInterface::IsTemporaryItem() const
 // --------------------------------------------------------------------------
 RTime32 IEconItemInterface::GetExpirationDate() const
 {
-	COMPILE_TIME_ASSERT( sizeof( float ) == sizeof( RTime32 ) );
+	static_assert( sizeof( float ) == sizeof( RTime32 ) );
 
 	// dynamic attributes, if present, will override any static expiration timer
 	static CSchemaAttributeDefHandle pAttrib_ExpirationDate( "expiration date" );
 
 	attrib_value_t unAttribExpirationTimeBits;
-	COMPILE_TIME_ASSERT( sizeof( unAttribExpirationTimeBits ) == sizeof( RTime32 ) );
+	static_assert( sizeof( unAttribExpirationTimeBits ) == sizeof( RTime32 ) );
 
 	if ( pAttrib_ExpirationDate && FindAttribute( pAttrib_ExpirationDate, &unAttribExpirationTimeBits ) )
 		return *(RTime32 *)&unAttribExpirationTimeBits;

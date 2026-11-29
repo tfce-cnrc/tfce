@@ -101,7 +101,7 @@ public:
 		// or managed, or when it will be freed, for all our current use cases it makes more sense to just disable raw
 		// pointer types from being an attribute-in-memory type and instead steer people towards this message explaining
 		// why.
-		COMPILE_TIME_ASSERT( !IsPointerType<TAttribInMemoryType>::kValue );
+		static_assert( !IsPointerType<TAttribInMemoryType>::kValue );
 	}
 
 
@@ -121,7 +121,7 @@ public:
 		// If our type is smaller than an int, we don't know how to copy the memory into our flat structure. We could write
 		// this code but we have no use case for it now so this is set up to fail so if someone does come up with a use case
 		// they know where to fix.
-		COMPILE_TIME_ASSERT( sizeof( TAttribInMemoryType ) >= sizeof( uint32 ) );
+		static_assert( sizeof( TAttribInMemoryType ) >= sizeof( uint32 ) );
 
 		// Do we fit in the bottom 32-bits?
 		if ( sizeof( TAttribInMemoryType ) <= sizeof( uint32 ) )
@@ -146,7 +146,7 @@ public:
 	// this before an attribute value is allocated/set).
 	const TAttribInMemoryType& GetTypedValueContentsFromEconAttributeValue( const attribute_data_union_t& value ) const
 	{
-		COMPILE_TIME_ASSERT( sizeof( TAttribInMemoryType ) >= sizeof( uint32 ) );
+		static_assert( sizeof( TAttribInMemoryType ) >= sizeof( uint32 ) );
 
 		// Do we fit in the bottom 32-bits?
 		if ( sizeof( TAttribInMemoryType ) <= sizeof( uint32 ) )
@@ -191,7 +191,7 @@ public:
 
 	void UnloadEconAttributeValue( attribute_data_union_t *out_pValue ) const OVERRIDE
 	{
-		COMPILE_TIME_ASSERT( sizeof( TAttribInMemoryType ) >= sizeof( uint32 ) );
+		static_assert( sizeof( TAttribInMemoryType ) >= sizeof( uint32 ) );
 
 		// For smaller types, anything that fits inside the bits of a void pointer, we store the contents
 		// inline and only have to worry about calling the correct destructor. We check against the small-/
@@ -244,7 +244,7 @@ private:
 // code and calling this function seems like the only way to get the effect you
 // want, it probably just means that there is no attribute type for what you're
 // trying to do yet.
-template < typename T >	uint32 WrapDeprecatedUntypedEconItemAttribute( T tValue ) { COMPILE_TIME_ASSERT( sizeof( T ) == sizeof( uint32 ) ); return *reinterpret_cast<uint32 *>( &tValue ); }
+template < typename T >	uint32 WrapDeprecatedUntypedEconItemAttribute( T tValue ) { static_assert( sizeof( T ) == sizeof( uint32 ) ); return *reinterpret_cast<uint32 *>( &tValue ); }
 
 template < typename TAttribInMemoryType >
 schema_attribute_stat_bucket_t ISchemaAttributeTypeBase<TAttribInMemoryType>::s_InstanceStats;

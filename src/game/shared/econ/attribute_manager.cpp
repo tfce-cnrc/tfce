@@ -689,7 +689,7 @@ public:
 
 	bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) override
 	{
-		COMPILE_TIME_ASSERT( sizeof( value ) == sizeof( float ) );
+		static_assert( sizeof( value ) == sizeof( float ) );
 
 		Assert( pAttrDef );
 
@@ -781,7 +781,7 @@ public:
 
 	bool OnIterateAttributeValue( const CEconItemAttributeDefinition *pAttrDef, attrib_value_t value ) override
 	{
-		COMPILE_TIME_ASSERT( sizeof( value ) == sizeof( float ) );
+		static_assert( sizeof( value ) == sizeof( float ) );
 
 		// Do we want to process attribute of this type?
 		Assert( pAttrDef );
