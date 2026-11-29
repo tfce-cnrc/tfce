@@ -13,7 +13,7 @@ project('source-sdk-2013-tf', 'c', 'cpp',
 	meson_version: '>=1.0.0',
 	default_options: [
 		'buildtype=plain',
-		'cpp_std=c++11',
+		'cpp_std=c++17',
 		'warning_level=0',
 		'b_asneeded=false',
 		'b_lundef=false',
@@ -69,6 +69,8 @@ common_args = [
 cpp_only_args = [
 	'-Wno-overloaded-virtual', '-Wno-placement-new', '-Wno-c++20-compat', '-Wno-mismatched-new-delete',
 	'-Wno-class-memaccess', '-Wno-conversion-null', '-Wno-invalid-offsetof', '-Wno-reorder',
+	# Catch overrides that silently stopped matching their base, and unmarked switch fallthrough
+	'-Wsuggest-override', '-Wimplicit-fallthrough',
 ]
 
 # tier1's one C file (LzmaDec.c) is built as C; VPC compiled it as C++. Its
