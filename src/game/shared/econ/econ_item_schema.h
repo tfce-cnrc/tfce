@@ -56,7 +56,7 @@ struct static_attrib_t
 	static_attrib_t()
 	{
 		iDefIndex = 0;
-		m_value.asBlobPointer = NULL;
+		m_value.asBlobPointer = nullptr;
 	}
 
 	~static_attrib_t()
@@ -124,7 +124,7 @@ public:
 
 	~CEconItemSetDefinition( void ) {}
 
-	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtlString> *pVecErrors = nullptr );
 
 	void	IterateAttributes( class IEconItemAttributeIterator *pIterator ) const;
 
@@ -196,7 +196,7 @@ public:
 
 	~CEconItemAttributeDefinition( void );
 
-	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors = nullptr );
 
 	attrib_definition_index_t GetDefinitionIndex( void ) const	{ return m_nDefIndex; }
 	// Attribute name referenced in the db.
@@ -325,7 +325,7 @@ private:
 struct attachedparticlesystem_t
 {
 	attachedparticlesystem_t() :
-		pszSystemName( NULL )
+		pszSystemName( nullptr )
 		, bFollowRootBone( NULL )
 		, iCustomType( 0 )
 		, nSystemID( 0 )
@@ -447,14 +447,14 @@ public:
 			m_iViewmodelSkins[i] = -1;
 		}
 
-		m_pszName = NULL;
-		m_pszBasePlayerModel = NULL;
+		m_pszName = nullptr;
+		m_pszBasePlayerModel = nullptr;
 		m_bIsSelectable = true;
 		m_bUseSmokeParticleEffect = true;
 		m_bUseCoinParticleEffect = true;
-		m_pszInventoryImage = NULL;
+		m_pszInventoryImage = nullptr;
 
-		m_pszBodygroupName = NULL;
+		m_pszBodygroupName = nullptr;
 		m_iBodygroupSubmodelIndex = -1;
 
 		m_sIconURLSmall = "";
@@ -533,18 +533,18 @@ struct perteamvisuals_t
 
 		iSkin = -1;
 		bUsePerClassBodygroups = false;
-		pszMaterialOverride = NULL;
-		pszMuzzleFlash = NULL;
-		pszTracerEffect = NULL;
-		pszParticleEffect = NULL;
+		pszMaterialOverride = nullptr;
+		pszMuzzleFlash = nullptr;
+		pszTracerEffect = nullptr;
+		pszParticleEffect = nullptr;
 		for ( int i = 0; i < MAX_VISUALS_CUSTOM_SOUNDS; i++ )
 		{
-			pszCustomSounds[i] = NULL;
+			pszCustomSounds[i] = nullptr;
 		}
 
 		for ( int i = 0; i < NUM_SHOOT_SOUND_TYPES; i++ )
 		{
-			pszWeaponSoundReplacements[i] = NULL;
+			pszWeaponSoundReplacements[i] = nullptr;
 		}
 
 		m_iViewModelBodyGroupOverride = -1;
@@ -689,10 +689,10 @@ public:
 	virtual ~CEconItemDefinition( void );
 
 	// BInitFromKV can be implemented on subclasses to parse additional values.
-	[[nodiscard]] virtual bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL );
-	virtual bool	BPostInit( CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] virtual bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = nullptr );
+	virtual bool	BPostInit( CUtlVector<CUtlString> *pVecErrors = nullptr );
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-	[[nodiscard]] virtual bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = NULL );
+	[[nodiscard]] virtual bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = nullptr );
 	virtual void	GeneratePrecacheModelStrings( bool bDynamicLoad, CUtlVector<const char *> *out_pVecModelStrings ) const;
 	virtual void	GeneratePrecacheSoundStrings( bool bDynamicLoad, CUtlVector<const char *> *out_pVecSoundStrings ) const;
 	virtual void	CopyPolymorphic( const CEconItemDefinition *pSourceDef ) { *this = *pSourceDef; }
@@ -700,7 +700,7 @@ public:
 
 	[[nodiscard]] bool		BInitItemMappings( CUtlVector<CUtlString> *pVecErrors );
 
-	void		BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL );
+	void		BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = nullptr );
 	void		BInitStylesBlockFromKV( KeyValues *pKVStyles, perteamvisuals_t *pVisData, CUtlVector<CUtlString> *pVecErrors );
 
 	item_definition_index_t	GetDefinitionIndex( void ) const	{ return m_nDefIndex; }
@@ -728,7 +728,7 @@ public:
 	bool		IsHidden( void ) const				{ return m_bHidden; }
 	bool		IsAllowedInMatch( void ) const		{ return m_bAllowedInThisMatch; }
 	bool		IsBaseItem( void ) const			{ return m_bBaseItem; }
-	bool		IsBundle( void ) const				{ return m_BundleInfo != NULL; }
+	bool		IsBundle( void ) const				{ return m_BundleInfo != nullptr; }
 	bool		ShouldAttachToHands( void ) const	{ return m_bAttachToHands; }
 	bool		ShouldAttachToHandsVMOnly( void ) const	{ return m_bAttachToHandsVMOnly; }
 	bool		ShouldFlipViewmodels( void ) const	{ return m_bFlipViewModel; }
@@ -770,7 +770,7 @@ public:
 	const char	*GetLogClassname( void ) const					{ return m_pszItemLogClassname; }
 	const char	*GetInventoryModel( void ) const				{ return m_pszInventoryModel; }
 	const char	*GetInventoryImage( void ) const				{ return m_pszInventoryImage; }
-	const char	*GetInventoryOverlayImage( int idx ) const		{ if ( m_pszInventoryOverlayImages.IsValidIndex( idx ) ) return m_pszInventoryOverlayImages[idx]; else return NULL; }
+	const char	*GetInventoryOverlayImage( int idx ) const		{ if ( m_pszInventoryOverlayImages.IsValidIndex( idx ) ) return m_pszInventoryOverlayImages[idx]; else return nullptr; }
 	int			GetInventoryOverlayImageCount( void ) const		{ return m_pszInventoryOverlayImages.Count(); }
 	int			GetInspectPanelDistance( void ) const			{ return m_iInspectPanelDistance; }
 	const char  *GetIconURLSmall() const						{ return GetIconURL( "s" ); } // Plain small
@@ -1114,7 +1114,7 @@ inline const CEconStyleInfo *CEconItemDefinition::GetStyleInfo( style_index_t un
 {
 	const perteamvisuals_t *pBaseVisuals = GetPerTeamVisual( 0 );
 	if ( !pBaseVisuals || !pBaseVisuals->m_Styles.IsValidIndex( unStyle ) )
-		return NULL;
+		return nullptr;
 
 	return pBaseVisuals->m_Styles[unStyle];
 }
@@ -1137,11 +1137,11 @@ inline attachedmodel_t *CEconItemDefinition::GetAttachedModelData( int iTeam, in
 	perteamvisuals_t *pVisuals = GetPerTeamVisual(iTeam);
 	Assert( pVisuals );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !pVisuals )
-		return NULL;
+		return nullptr;
 
 	Assert( iIdx < pVisuals->m_AttachedModels.Count() );
 	if ( iIdx >= pVisuals->m_AttachedModels.Count() )
-		return NULL;
+		return nullptr;
 
 	return &pVisuals->m_AttachedModels[iIdx];
 }
@@ -1161,11 +1161,11 @@ inline attachedmodel_t *CEconItemDefinition::GetAttachedModelDataFestivized( int
 	perteamvisuals_t *pVisuals = GetPerTeamVisual(iTeam);
 	Assert( pVisuals );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !pVisuals )
-		return NULL;
+		return nullptr;
 
 	Assert( iIdx < pVisuals->m_AttachedModelsFestive.Count() );
 	if ( iIdx >= pVisuals->m_AttachedModelsFestive.Count() )
-		return NULL;
+		return nullptr;
 
 	return &pVisuals->m_AttachedModelsFestive[iIdx];
 }
@@ -1183,11 +1183,11 @@ inline activity_on_wearable_t *CEconItemDefinition::GetPlaybackActivityData( int
 	iTeam = GetBestVisualTeamData( iTeam );
 	Assert( GetPerTeamVisual(iTeam) );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 
 	Assert( iIdx < GetPerTeamVisual(iTeam)->m_Activities.Count() );
 	if ( iIdx >= GetPerTeamVisual(iTeam)->m_Activities.Count() )
-		return NULL;
+		return nullptr;
 
 	return &GetPerTeamVisual(iTeam)->m_Activities[iIdx];
 }
@@ -1207,11 +1207,11 @@ inline animation_on_wearable_t *CEconItemDefinition::GetAnimationData( int iTeam
 	iTeam = GetBestVisualTeamData( iTeam );
 	Assert( GetPerTeamVisual(iTeam) );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 
 	Assert( iIdx < GetPerTeamVisual(iTeam)->m_Animations.Count() );
 	if ( iIdx >= GetPerTeamVisual(iTeam)->m_Animations.Count() )
-		return NULL;
+		return nullptr;
 
 	return &GetPerTeamVisual(iTeam)->m_Animations[iIdx];
 }
@@ -1234,10 +1234,10 @@ inline poseparamtable_t *CEconItemDefinition::GetPlayerPoseParameters( int iTeam
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 
 	if ( iIdx >= GetPerTeamVisual(iTeam)->m_PlayerPoseParams.Count() )
-		return NULL;
+		return nullptr;
 
 	return &GetPerTeamVisual(iTeam)->m_PlayerPoseParams[iIdx];
 }
@@ -1260,10 +1260,10 @@ inline poseparamtable_t *CEconItemDefinition::GetItemPoseParameters( int iTeam, 
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 
 	if ( iIdx >= GetPerTeamVisual(iTeam)->m_ItemPoseParams.Count() )
-		return NULL;
+		return nullptr;
 
 	return &GetPerTeamVisual(iTeam)->m_ItemPoseParams[iIdx];
 }
@@ -1287,11 +1287,11 @@ inline attachedparticlesystem_t *CEconItemDefinition::GetAttachedParticleData( i
 	iTeam = GetBestVisualTeamData( iTeam );
 	Assert( GetPerTeamVisual(iTeam) );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 
 	Assert( iIdx < GetPerTeamVisual(iTeam)->m_AttachedParticles.Count() );
 	if ( iIdx >= GetPerTeamVisual(iTeam)->m_AttachedParticles.Count() )
-		return NULL;
+		return nullptr;
 
 	return &GetPerTeamVisual(iTeam)->m_AttachedParticles[iIdx];
 }
@@ -1303,7 +1303,7 @@ inline const char *CEconItemDefinition::GetMaterialOverride( int iTeam ) const
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 	return GetPerTeamVisual(iTeam)->pszMaterialOverride;
 }
 
@@ -1314,7 +1314,7 @@ inline const char *CEconItemDefinition::GetMuzzleFlash( int iTeam ) const
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 	return GetPerTeamVisual(iTeam)->pszMuzzleFlash;
 }
 
@@ -1325,7 +1325,7 @@ inline const char *CEconItemDefinition::GetTracerEffect( int iTeam ) const
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 	return GetPerTeamVisual(iTeam)->pszTracerEffect;
 }
 
@@ -1336,7 +1336,7 @@ inline const char *CEconItemDefinition::GetParticleEffect( int iTeam ) const
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 	return GetPerTeamVisual(iTeam)->pszParticleEffect;
 }
 
@@ -1369,7 +1369,7 @@ inline const char* CEconItemDefinition::GetModifiedBodyGroup( int iTeam, int i, 
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 	body = GetPerTeamVisual(iTeam)->m_Maps.m_ModifiedBodyGroupNames[i];
 	return GetPerTeamVisual(iTeam)->m_Maps.m_ModifiedBodyGroupNames.GetElementName(i);
 }
@@ -1392,7 +1392,7 @@ inline const char* CEconItemDefinition::GetCodeControlledBodyGroup( int iTeam, i
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 	ccbgd = GetPerTeamVisual(iTeam)->m_Maps.m_CodeControlledBodyGroupNames[i];
 	return GetPerTeamVisual(iTeam)->m_Maps.m_CodeControlledBodyGroupNames.GetElementName(i);
 }
@@ -1419,7 +1419,7 @@ inline const char* CEconItemDefinition::GetStyleInventoryImage( style_index_t un
 {
 	const CEconStyleInfo *pStyle = GetStyleInfo( unStyle );
 
-	return pStyle ? pStyle->GetInventoryImage() : NULL;
+	return pStyle ? pStyle->GetInventoryImage() : nullptr;
 }
 
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
@@ -1486,9 +1486,9 @@ inline const char *CEconItemDefinition::GetCustomSound( int iTeam, int iSound ) 
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 	if ( iSound < 0 || iSound >= MAX_VISUALS_CUSTOM_SOUNDS )
-		return NULL;
+		return nullptr;
 	return GetPerTeamVisual(iTeam)->pszCustomSounds[iSound];
 }
 
@@ -1499,9 +1499,9 @@ inline const char *CEconItemDefinition::GetWeaponReplacementSound( int iTeam, /*
 {
 	iTeam = GetBestVisualTeamData( iTeam );
 	if ( iTeam < 0 || iTeam >= TEAM_VISUAL_SECTIONS || !GetPerTeamVisual(iTeam) )
-		return NULL;
+		return nullptr;
 	if ( iSound < 0 || iSound >= NUM_SHOOT_SOUND_TYPES )
-		return NULL;
+		return nullptr;
 	return GetPerTeamVisual(iTeam)->pszWeaponSoundReplacements[iSound];
 }
 
@@ -1697,9 +1697,9 @@ public:
 	virtual ~CEconItemSchema( void ) { Reset(); };
 
 	// Setup & parse in the item data files.
-	[[nodiscard]] virtual bool BInit( const char *fileName, const char *pathID, CUtlVector<CUtlString> *pVecErrors = NULL );
-	[[nodiscard]] bool		BInitBinaryBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors = NULL );
-	[[nodiscard]] bool		BInitTextBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] virtual bool BInit( const char *fileName, const char *pathID, CUtlVector<CUtlString> *pVecErrors = nullptr );
+	[[nodiscard]] bool		BInitBinaryBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors = nullptr );
+	[[nodiscard]] bool		BInitTextBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors = nullptr );
 
 	uint32		GetVersion() const { return m_unVersion; }
 	CSHA		GetSchemaSHA() const { return m_schemaSHA; }
@@ -1709,7 +1709,7 @@ public:
 	KeyValues	*GetRawDefinition() const { return m_pKVRawDefinition; }
 
 	// Dump the schema for debug purposes
-	bool		DumpItems ( const char *fileName, const char *pathID = NULL );
+	bool		DumpItems ( const char *fileName, const char *pathID = nullptr );
 
 	// Perform the computation used to calculate the schema version
 	static uint32 CalculateKeyValuesVersion( KeyValues *pKV );
@@ -1859,12 +1859,12 @@ public:
 
 	virtual IEconTool						*CreateEconToolImpl( const char *pszToolType, const char *pszUseString, const char *pszUsageRestriction, item_capabilities_t unCapabilities, KeyValues *pUsageKV );
 
-	virtual CItemSelectionCriteria			*CreateItemCriteria( const char *pszContext, KeyValues *pItemCriteriaKV, CUtlVector<CUtlString> *pVecErrors = NULL );
+	virtual CItemSelectionCriteria			*CreateItemCriteria( const char *pszContext, KeyValues *pItemCriteriaKV, CUtlVector<CUtlString> *pVecErrors = nullptr );
 
 protected:
 	virtual void Reset( void );
 
-	[[nodiscard]] virtual bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] virtual bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = nullptr );
 	virtual bool BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors );
 #ifdef TF_CLIENT_DLL
 	virtual int CalculateNumberOfConcreteItems( const CEconItemDefinition *pItemDef );	// Let derived classes handle custom item types
@@ -2080,7 +2080,7 @@ inline const ISchemaAttributeType *static_attrib_t::GetAttributeType() const
 {
 	const CEconItemAttributeDefinition *pAttrDef = GetAttributeDefinition();
 	if ( !pAttrDef )
-		return NULL;
+		return nullptr;
 
 	return pAttrDef->GetAttributeType();
 }
@@ -2092,7 +2092,7 @@ int StringFieldToInt( const char *szValue, const CUtlVector<const char *>& vecVa
 
 void MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem );
 bool IsUnusualAttribute( const CEconItemAttributeDefinition *pAttrDef );
-bool ItemHasUnusualAttribute( const IEconItemInterface *pItem, const CEconItemAttributeDefinition **pUnusualAttribute = NULL, uint32 *pUnAttributeValue = NULL );
+bool ItemHasUnusualAttribute( const IEconItemInterface *pItem, const CEconItemAttributeDefinition **pUnusualAttribute = nullptr, uint32 *pUnAttributeValue = nullptr );
 bool IsPaintKitTool( const CEconItemDefinition *pItemDef );
 [[nodiscard]] bool CheckValveSignature(const void *data, uint32 nDataSize, const void *signature, uint32 nSignatureSize);
 bool TF_CheckSignature(const char* fileName, const char *pathID, CUtlBuffer& bufRawData);

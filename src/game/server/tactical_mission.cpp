@@ -65,7 +65,7 @@ CON_COMMAND_F( mission_show, "Show the given mission", FCVAR_GAMEDLL )
 	const CTacticalMission *mission = TheTacticalMissions().GetMission( args.Arg(1) );
 	if ( mission )
 	{
-		const CTacticalMissionZone *zone = mission->GetDeployZone( NULL );
+		const CTacticalMissionZone *zone = mission->GetDeployZone( nullptr );
 		if ( zone )
 		{
 			CShowZone show;
@@ -87,7 +87,7 @@ CON_COMMAND_F( mission_show, "Show the given mission", FCVAR_GAMEDLL )
 CNavArea *CTacticalMissionZone::SelectArea( CBasePlayer *who ) const
 {
 	if ( m_areaVector.Count() == 0 )
-		return NULL;
+		return nullptr;
 
 	int which = RandomInt( 0, m_areaVector.Count()-1 );
 	return m_areaVector[ which ];
@@ -165,7 +165,7 @@ const CTacticalMission *CTacticalMissionManager::GetMission( const char *name )
 			return m_missionVector[it];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 

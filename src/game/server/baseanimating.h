@@ -146,7 +146,7 @@ public:
 	inline void ScriptDispatchAnimEvents( HSCRIPT hScript )
 	{
 		CBaseEntity *pEntity = ToEnt( hScript );
-		CBaseAnimating *pAnimating = NULL;
+		CBaseAnimating *pAnimating = nullptr;
 		if ( pEntity )
 			pAnimating = pEntity->GetBaseAnimating();
 		return this->DispatchAnimEvents( pAnimating );
@@ -207,8 +207,8 @@ public:
 	bool GetAttachmentLocal( int iAttachment, matrix3x4_t &attachmentToLocal );
 	
 	// Non-angle versions of the attachments in world space
-	bool GetAttachment(  const char *szName, Vector &absOrigin, Vector *forward = NULL, Vector *right = NULL, Vector *up = NULL );
-	bool GetAttachment( int iAttachment, Vector &absOrigin, Vector *forward = NULL, Vector *right = NULL, Vector *up = NULL );
+	bool GetAttachment(  const char *szName, Vector &absOrigin, Vector *forward = nullptr, Vector *right = nullptr, Vector *up = nullptr );
+	bool GetAttachment( int iAttachment, Vector &absOrigin, Vector *forward = nullptr, Vector *right = nullptr, Vector *up = nullptr );
 
 	Vector ScriptGetAttachmentOrigin( int iAttachment );
 	QAngle ScriptGetAttachmentAngles( int iAttachment );
@@ -461,7 +461,7 @@ friend class CBlendingCycler;
 inline CStudioHdr *CBaseAnimating::GetModelPtr( void ) 
 { 
 	if ( IsDynamicModelLoading() )
-		return NULL;
+		return nullptr;
 
 #ifdef _DEBUG
 	if ( !HushAsserts() )
@@ -476,16 +476,16 @@ inline CStudioHdr *CBaseAnimating::GetModelPtr( void )
 	{
 		LockStudioHdr();
 	}
-	return ( m_pStudioHdr && m_pStudioHdr->IsValid() ) ? m_pStudioHdr : NULL;
+	return ( m_pStudioHdr && m_pStudioHdr->IsValid() ) ? m_pStudioHdr : nullptr;
 }
 
 inline void CBaseAnimating::InvalidateMdlCache()
 {
 	UnlockStudioHdr();
-	if ( m_pStudioHdr != NULL )
+	if ( m_pStudioHdr != nullptr )
 	{
 		delete m_pStudioHdr;
-		m_pStudioHdr = NULL;
+		m_pStudioHdr = nullptr;
 	}
 }
 

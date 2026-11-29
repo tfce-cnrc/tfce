@@ -158,11 +158,11 @@ IMaterial *CreateTempMaterialForPlayerLogo( int iPlayerIndex, player_info_t *inf
 {
 	// Doesn't have a logo?
 	if ( !info->customFiles[0] )	
-		return NULL;
+		return nullptr;
 
 	IMaterial *logo = materials->FindMaterial( VarArgs("decals/playerlogo%2.2d", iPlayerIndex), TEXTURE_GROUP_DECAL );
 	if ( IsErrorMaterial( logo ) )
-		return NULL;
+		return nullptr;
 
 	char logohex[ 16 ];
 	Q_binarytohex( (byte *)&info->customFiles[0], sizeof( info->customFiles[0] ), logohex, sizeof( logohex ) );
@@ -178,13 +178,13 @@ IMaterial *CreateTempMaterialForPlayerLogo( int iPlayerIndex, player_info_t *inf
 		Q_snprintf( custname, sizeof( custname ), "download/user_custom/%c%c/%s.dat", logohex[0], logohex[1], logohex );
 		// it may have been downloaded but not copied under materials folder
 		if ( !filesystem->FileExists( custname ) )
-			return NULL; // not downloaded yet
+			return nullptr; // not downloaded yet
 
 		// copy from download folder to materials/temp folder
 		// this is done since material system can access only materials/*.vtf files
 
 		if ( !engine->CopyLocalFile( custname, fulltexname ) )
-			return NULL;
+			return nullptr;
 	}
 
 	return logo;
@@ -246,7 +246,7 @@ void TE_PlayerDecal( IRecipientFilter& filter, float delay,
 		ent->GetAbsOrigin(), 
 		ent->GetAbsAngles(), 
 		*pos, 
-		0, 
+		nullptr, 
 		0,
 		rgbaColor );
 }

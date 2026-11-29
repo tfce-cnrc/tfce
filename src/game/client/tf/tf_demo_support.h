@@ -44,12 +44,12 @@ public:
 	bool StartRecording( void );
 	void StopRecording( bool bFromEngine = false );
 	bool IsRecording( void ){ return m_bRecording; }
-	void BookMarkCurrentTick( const char *pszValue = NULL );
+	void BookMarkCurrentTick( const char *pszValue = nullptr );
 	void Status( void );
 
 private:
 	bool IsValidPath( const char *pszFolder );
-	void LogEvent( EDemoEventType eType, int nValue = 0, const char *pszValue = NULL );
+	void LogEvent( EDemoEventType eType, int nValue = 0, const char *pszValue = nullptr );
 	void Notify( char *pszMessage );
 
 	bool m_bRecording;

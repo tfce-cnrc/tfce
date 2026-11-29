@@ -49,16 +49,16 @@ public:
 
 	// Returns true if downloaded. Optionally returns progress, which is [0, 1]
 	// Any map that returns IsValid() is either downloaded or attempting to download/sync
-	bool Downloaded( /* out */ float *flProgress = NULL );
+	bool Downloaded( /* out */ float *flProgress = nullptr );
 
 	// Only known after map state leaves refreshing
-	const char *CanonicalName() const { return m_strCanonicalName.Length() ? m_strCanonicalName.Get() : NULL; }
+	const char *CanonicalName() const { return m_strCanonicalName.Length() ? m_strCanonicalName.Get() : nullptr; }
 
 	bool GetLocalFile( /* out */ CUtlString &strLocalFile );
 
 	PublishedFileId_t FileID() const { return m_nFileID; }
 
-	const char* OriginalName() const { return m_strMapName.Length() ? m_strMapName.Get() : NULL; }
+	const char* OriginalName() const { return m_strMapName.Length() ? m_strMapName.Get() : nullptr; }
 	uint32 TimeUpdated() const { return m_rtimeUpdated; }
 
 private:
@@ -142,7 +142,7 @@ public:
 	IServerGameDLL::ePrepareLevelResourcesResult
 		AsyncPrepareLevelResources( /* in/out */ char *pszMapName, size_t nMapNameSize,
 		                            /* in/out */ char *pszMapFile, size_t nMapFileSize,
-		                            float *flProgress = NULL );
+		                            float *flProgress = nullptr );
 
 	// Blocking version of AsyncPrepareLevelResources
 	void PrepareLevelResources( /* in/out */ char *pszMapName, size_t nMapNameSize,

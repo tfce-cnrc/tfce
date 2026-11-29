@@ -37,15 +37,15 @@ public:
 public:
 
 	void SetRefEHandle( const CBaseHandle &handle ) override	{ Assert( false ); }
-	const CBaseHandle& GetRefEHandle() const override		{ return *((CBaseHandle*)0); }
+	const CBaseHandle& GetRefEHandle() const override		{ return *((CBaseHandle*)nullptr); }
 
 	IClientUnknown*		GetIClientUnknown() override		{ return this; }
-	ICollideable*		GetCollideable() override		{ return 0; }
+	ICollideable*		GetCollideable() override		{ return nullptr; }
 	IClientNetworkable*	GetClientNetworkable() override	{ return this; }
-	IClientRenderable*	GetClientRenderable() override	{ return 0; }
-	IClientEntity*		GetIClientEntity() override		{ return 0; }
-	C_BaseEntity*		GetBaseEntity() override			{ return 0; }
-	IClientThinkable*	GetClientThinkable() override	{ return 0; }
+	IClientRenderable*	GetClientRenderable() override	{ return nullptr; }
+	IClientEntity*		GetIClientEntity() override		{ return nullptr; }
+	C_BaseEntity*		GetBaseEntity() override			{ return nullptr; }
+	IClientThinkable*	GetClientThinkable() override	{ return nullptr; }
 
 
 // IClientNetworkable overrides.

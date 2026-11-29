@@ -58,7 +58,7 @@ public:
 	bool				CanPerformBackstabAgainstTarget( CTFPlayer *pTarget );		// "backstab" sometimes means "frontstab"
 	bool				IsBehindAndFacingTarget( CTFPlayer *pTarget );
 	static bool			IsBehindAndFacingTarget( CTFPlayer *pAttacker, CTFPlayer *pTarget, float flBehindCos );
-	bool				IsBackstab( void ) { return (m_hBackstabVictim.Get() != NULL); }
+	bool				IsBackstab( void ) { return (m_hBackstabVictim.Get() != nullptr); }
 	void				BackstabBlocked( void );
 	bool				ShouldDisguiseOnBackstab( void );
 	void				DisguiseOnKill();

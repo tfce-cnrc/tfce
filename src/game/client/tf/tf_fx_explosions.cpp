@@ -24,10 +24,10 @@
 CTFWeaponInfo *GetTFWeaponInfo( int nDefID )
 {
 	if ( nDefID < 0 || nDefID == INVALID_ITEM_DEF_INDEX )
-		return NULL;
+		return nullptr;
 
 	const CEconItemDefinition *pItemDef = ItemSystem()->GetStaticDataForItemByDefIndex( nDefID );
-	return pItemDef ? TF_GetWeaponInfo( pItemDef, TF_CLASS_UNDEFINED ) : NULL;
+	return pItemDef ? TF_GetWeaponInfo( pItemDef, TF_CLASS_UNDEFINED ) : nullptr;
 }
 
 //-----------------------------------------------------------------------------

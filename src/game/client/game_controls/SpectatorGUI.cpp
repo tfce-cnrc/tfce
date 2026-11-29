@@ -55,7 +55,7 @@ extern IGameUIFuncs *gameuifuncs; // for key binding details
 
 ConVar spec_scoreboard( "spec_scoreboard", "0", FCVAR_CLIENTDLL | FCVAR_ARCHIVE );
 
-CSpectatorGUI *g_pSpectatorGUI = NULL;
+CSpectatorGUI *g_pSpectatorGUI = nullptr;
 
 
 // NB disconnect between localization text and observer mode enums
@@ -100,7 +100,7 @@ private:
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CSpectatorMenu::CSpectatorMenu( IViewPort *pViewPort ) : Frame( NULL, PANEL_SPECMENU )
+CSpectatorMenu::CSpectatorMenu( IViewPort *pViewPort ) : Frame( nullptr, PANEL_SPECMENU )
 {
 	m_iDuckKey = BUTTON_CODE_INVALID;
 		
@@ -403,7 +403,7 @@ void CSpectatorMenu::Update( void )
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CSpectatorGUI::CSpectatorGUI(IViewPort *pViewPort) : EditablePanel( NULL, PANEL_SPECGUI )
+CSpectatorGUI::CSpectatorGUI(IViewPort *pViewPort) : EditablePanel( nullptr, PANEL_SPECGUI )
 {
 // 	m_bHelpShown = false;
 //	m_bInsetVisible = false;
@@ -451,7 +451,7 @@ CSpectatorGUI::CSpectatorGUI(IViewPort *pViewPort) : EditablePanel( NULL, PANEL_
 //-----------------------------------------------------------------------------
 CSpectatorGUI::~CSpectatorGUI()
 {
-	g_pSpectatorGUI = NULL;
+	g_pSpectatorGUI = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -459,7 +459,7 @@ CSpectatorGUI::~CSpectatorGUI()
 //-----------------------------------------------------------------------------
 void CSpectatorGUI::ApplySchemeSettings(IScheme *pScheme)
 {
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 #ifdef TF_CLIENT_DLL
 	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
@@ -469,7 +469,7 @@ void CSpectatorGUI::ApplySchemeSettings(IScheme *pScheme)
 	}
 #endif
 
-	LoadControlSettings( GetResFile(), NULL, NULL, pConditions );
+	LoadControlSettings( GetResFile(), nullptr, nullptr, pConditions );
 
 	if ( pConditions )
 	{
@@ -486,7 +486,7 @@ void CSpectatorGUI::ApplySchemeSettings(IScheme *pScheme)
 	// m_pBottomBar->SetBgColor(Color( 0,0,0,0 ));
 	SetPaintBorderEnabled(false);
 
-	SetBorder( NULL );
+	SetBorder( nullptr );
 }
 
 //-----------------------------------------------------------------------------

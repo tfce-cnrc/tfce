@@ -78,7 +78,7 @@ void TFOptions_Open( const char *pszTab )
 
 CON_COMMAND( tf_options, "Opens the options page. Optionally names a tab: keyboard, mouse, audio, voice, video, multiplayer, advanced" )
 {
-	TFOptions_Open( args.ArgC() > 1 ? args[1] : NULL );
+	TFOptions_Open( args.ArgC() > 1 ? args[1] : nullptr );
 }
 
 // Kept for binds and scripts that opened the old Advanced Options dialog

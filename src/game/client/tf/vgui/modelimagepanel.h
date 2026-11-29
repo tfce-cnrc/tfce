@@ -27,8 +27,8 @@ public:
 	void Paint() OVERRIDE;
 	void OnSizeChanged( int wide, int tall ) OVERRIDE;
 
-	void SetMDL( MDLHandle_t handle, void *pProxyData = NULL ) OVERRIDE;
-	void SetMDL( const char *pMDLName, void *pProxyData = NULL ) OVERRIDE;
+	void SetMDL( MDLHandle_t handle, void *pProxyData = nullptr ) OVERRIDE;
+	void SetMDL( const char *pMDLName, void *pProxyData = nullptr ) OVERRIDE;
 	void SetMDLBody( unsigned int nBody );
 	void SetMDLSkin( int nSkin );
 

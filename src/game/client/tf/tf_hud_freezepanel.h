@@ -79,7 +79,7 @@ public:
 	void ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	void FireGameEvent( IGameEvent * event ) override;
 
-	const char *GetResFilename( C_TFPlayer *pTFPlayer = NULL ) const;
+	const char *GetResFilename( C_TFPlayer *pTFPlayer = nullptr ) const;
 
 	void ShowSnapshotPanel( bool bShow );
 	void ShowSaveReplayPanel( bool bShow );

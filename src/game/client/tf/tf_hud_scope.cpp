@@ -39,7 +39,7 @@
 void WhereToDrawSniperScope ( int *pX, int *pY, int screenWide, int screenTall )
 {
 	C_BasePlayer* pPlayer = C_BasePlayer::GetLocalPlayer();
-	if ( pPlayer != NULL )
+	if ( pPlayer != nullptr )
 	{
 		// These are the correct values to use, but they lag the high-speed view data...
 		Vector vecStart = pPlayer->Weapon_ShootPosition();
@@ -102,7 +102,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CHudScopeCharge::CHudScopeCharge( const char *pElementName ) : CHudElement(pElementName), BaseClass(NULL, "HudScopeCharge")
+CHudScopeCharge::CHudScopeCharge( const char *pElementName ) : CHudElement(pElementName), BaseClass(nullptr, "HudScopeCharge")
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -257,7 +257,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CHudScope::CHudScope( const char *pElementName ) : CHudElement(pElementName), BaseClass(NULL, "HudScope")
+CHudScope::CHudScope( const char *pElementName ) : CHudElement(pElementName), BaseClass(nullptr, "HudScope")
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -350,7 +350,7 @@ void CHudScope::ApplySchemeSettings( vgui::IScheme *scheme )
 	{
 		// Make it fill the screen.
 		int iViewportWidth, iViewportHeight;
-		g_pSourceVR->GetViewportBounds( ISourceVirtualReality::VREye_Left, NULL, NULL, &iViewportWidth, &iViewportHeight );
+		g_pSourceVR->GetViewportBounds( ISourceVirtualReality::VREye_Left, nullptr, nullptr, &iViewportWidth, &iViewportHeight );
 	    SetSize ( iViewportWidth, iViewportHeight );
 		SetBounds ( 0, 0, iViewportWidth, iViewportHeight );
 		// Force it to go direct to the framebuffer.

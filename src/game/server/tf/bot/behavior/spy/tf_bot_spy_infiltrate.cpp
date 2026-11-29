@@ -21,7 +21,7 @@ ConVar tf_bot_debug_spy( "tf_bot_debug_spy", "0", FCVAR_CHEAT );
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotSpyInfiltrate::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
-	m_hideArea = NULL;
+	m_hideArea = nullptr;
 
 	m_hasEnteredCombatZone = false;
 
@@ -137,7 +137,7 @@ ActionResult< CTFBot >	CTFBotSpyInfiltrate::Update( CTFBot *me, float interval )
 				else if ( m_waitTimer.IsElapsed() )
 				{
 					// time to find a new hiding spot
-					m_hideArea = NULL;
+					m_hideArea = nullptr;
 				}
 			}
 		}
@@ -181,7 +181,7 @@ ActionResult< CTFBot >	CTFBotSpyInfiltrate::OnSuspend( CTFBot *me, Action< CTFBo
 ActionResult< CTFBot >	CTFBotSpyInfiltrate::OnResume( CTFBot *me, Action< CTFBot > *interruptingAction )
 {
 	m_repathTimer.Invalidate();
-	m_hideArea = NULL;
+	m_hideArea = nullptr;
 
 	return Continue();
 }
@@ -190,7 +190,7 @@ ActionResult< CTFBot >	CTFBotSpyInfiltrate::OnResume( CTFBot *me, Action< CTFBot
 //---------------------------------------------------------------------------------------------
 bool CTFBotSpyInfiltrate::FindHidingSpot( CTFBot *me )
 {
-	m_hideArea = NULL;
+	m_hideArea = nullptr;
 
 	if ( me->GetAliveDuration() < 5.0f && TFGameRules()->InSetup() )
 	{
@@ -291,7 +291,7 @@ bool CTFBotSpyInfiltrate::FindHidingSpot( CTFBot *me )
 //---------------------------------------------------------------------------------------------
 EventDesiredResult< CTFBot > CTFBotSpyInfiltrate::OnStuck( CTFBot *me )
 {
-	m_hideArea = NULL;
+	m_hideArea = nullptr;
 	m_findHidingSpotTimer.Invalidate();
 
 	return TryContinue( RESULT_TRY );
@@ -302,7 +302,7 @@ EventDesiredResult< CTFBot > CTFBotSpyInfiltrate::OnStuck( CTFBot *me )
 EventDesiredResult< CTFBot > CTFBotSpyInfiltrate::OnTerritoryCaptured( CTFBot *me, int territoryID )
 {
 	// enemy spawn likely changed - find new hiding spot after internal data has updated
-	m_hideArea = NULL;
+	m_hideArea = nullptr;
 	m_findHidingSpotTimer.Start( 5.0f );
 
 	return TryContinue( RESULT_TRY );
@@ -313,7 +313,7 @@ EventDesiredResult< CTFBot > CTFBotSpyInfiltrate::OnTerritoryCaptured( CTFBot *m
 EventDesiredResult< CTFBot > CTFBotSpyInfiltrate::OnTerritoryLost( CTFBot *me, int territoryID )
 {
 	// enemy spawn likely changed - find new hiding spot after internal data has updated
-	m_hideArea = NULL;
+	m_hideArea = nullptr;
 	m_findHidingSpotTimer.Start( 5.0f );
 
 	return TryContinue( RESULT_TRY );

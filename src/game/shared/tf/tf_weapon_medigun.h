@@ -95,7 +95,7 @@ public:
 	void			CycleResistType();
 	medigun_resist_types_t GetResistType() const;
 
-	CBaseEntity		*GetHealTarget( void ) { return IsAttachedToBuilding() ? NULL : m_hHealingTarget.Get(); }
+	CBaseEntity		*GetHealTarget( void ) { return IsAttachedToBuilding() ? nullptr : m_hHealingTarget.Get(); }
 
 	bool			IsAllowedToTargetBuildings( void );
 	bool			IsAttachedToBuilding( void );

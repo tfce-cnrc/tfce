@@ -42,12 +42,12 @@ CReplayGameStatsHelper &GetReplayGameStatsHelper()
 #if defined( CLIENT_DLL )
 void CReplayGameStatsHelper::SW_ReplayStats_WriteRenderDataStart( const RenderMovieParams_t& RenderParams, const CReplayRenderDialog *pDlg )
 {
-	SW_ReplayStats_WriteRenderData( true, RenderParams, pDlg, NULL );
+	SW_ReplayStats_WriteRenderData( true, RenderParams, pDlg, nullptr );
 }
 
 void CReplayGameStatsHelper::SW_ReplayStats_WriteRenderDataEnd( const RenderMovieParams_t& RenderParams, const char *pEndReason )
 {
-	SW_ReplayStats_WriteRenderData( false, RenderParams, NULL, pEndReason );
+	SW_ReplayStats_WriteRenderData( false, RenderParams, nullptr, pEndReason );
 }
 
 void CReplayGameStatsHelper::SW_ReplayStats_WriteRenderData( bool bStarting, const RenderMovieParams_t& RenderParams,

@@ -23,7 +23,7 @@
 
 #ifdef CLIENT_DLL
 #define CTFBaseProjectile C_TFBaseProjectile
-C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float flGravityBase, const char *pszParticleName = NULL, bool bStartAtMuzzle = true );
+C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float flGravityBase, const char *pszParticleName = nullptr, bool bStartAtMuzzle = true );
 #endif
 
 /*
@@ -82,7 +82,7 @@ protected:
 	CNetworkVector( m_vInitialVelocity );
 
 	static CTFBaseProjectile *Create( const char *pszClassname, const Vector &vecOrigin, 
-		const QAngle &vecAngles, CBaseEntity *pOwner, float flVelocity, short iProjModelIndex, const char *pszDispatchEffect = NULL, CBaseEntity *pScorer = NULL, bool bCritical = false, Vector vColor1=vec3_origin, Vector vColor2=vec3_origin );
+		const QAngle &vecAngles, CBaseEntity *pOwner, float flVelocity, short iProjModelIndex, const char *pszDispatchEffect = nullptr, CBaseEntity *pScorer = nullptr, bool bCritical = false, Vector vColor1=vec3_origin, Vector vColor2=vec3_origin );
 
 	virtual const char *GetProjectileModelName( void );
 	virtual float GetGravity( void ) { return 0.001f; }
@@ -105,7 +105,7 @@ public:
 
 	// IScorer interface
 	CBasePlayer *GetScorer( void ) override;
-	CBasePlayer *GetAssistant( void ) override { return NULL; }
+	CBasePlayer *GetAssistant( void ) override { return nullptr; }
 
 	void	SetScorer( CBaseEntity *pScorer );
 

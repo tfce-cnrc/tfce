@@ -131,7 +131,7 @@ static CSteamGameServerAPIContext s_SteamGameServerAPIContext;
 CSteamGameServerAPIContext *steamgameserverapicontext = &s_SteamGameServerAPIContext;
 #endif
 
-IUploadGameStats *gamestatsuploader = NULL;
+IUploadGameStats *gamestatsuploader = nullptr;
 
 // memdbgon must be the last include file in a .cpp file!!!
 #ifdef TF_DLL
@@ -148,33 +148,33 @@ ISaveRestoreBlockHandler *GetCommentarySaveRestoreBlockHandler();
 CUtlLinkedList<CMapEntityRef, unsigned short> g_MapEntityRefs;
 
 // Engine interfaces.
-IVEngineServer	*engine = NULL;
-IVoiceServer	*g_pVoiceServer = NULL;
+IVEngineServer	*engine = nullptr;
+IVoiceServer	*g_pVoiceServer = nullptr;
 #if !defined(_STATIC_LINKED)
-IFileSystem		*filesystem = NULL;
+IFileSystem		*filesystem = nullptr;
 #else
 extern IFileSystem *filesystem;
 #endif
-INetworkStringTableContainer *networkstringtable = NULL;
-IStaticPropMgrServer *staticpropmgr = NULL;
-IUniformRandomStream *random = NULL;
-IEngineSound *enginesound = NULL;
-ISpatialPartition *partition = NULL;
-IVModelInfo *modelinfo = NULL;
-IEngineTrace *enginetrace = NULL;
-IGameEventManager2 *gameeventmanager = NULL;
-IDataCache *datacache = NULL;
-IVDebugOverlay * debugoverlay = NULL;
-ISoundEmitterSystemBase *soundemitterbase = NULL;
-IServerPluginHelpers *serverpluginhelpers = NULL;
-IServerEngineTools *serverenginetools = NULL;
-ISceneFileCache *scenefilecache = NULL;
-IXboxSystem *xboxsystem = NULL;	// Xbox 360 only
-IMatchmaking *matchmaking = NULL;	// Xbox 360 only
-IScriptManager *scriptmanager = NULL;
+INetworkStringTableContainer *networkstringtable = nullptr;
+IStaticPropMgrServer *staticpropmgr = nullptr;
+IUniformRandomStream *random = nullptr;
+IEngineSound *enginesound = nullptr;
+ISpatialPartition *partition = nullptr;
+IVModelInfo *modelinfo = nullptr;
+IEngineTrace *enginetrace = nullptr;
+IGameEventManager2 *gameeventmanager = nullptr;
+IDataCache *datacache = nullptr;
+IVDebugOverlay * debugoverlay = nullptr;
+ISoundEmitterSystemBase *soundemitterbase = nullptr;
+IServerPluginHelpers *serverpluginhelpers = nullptr;
+IServerEngineTools *serverenginetools = nullptr;
+ISceneFileCache *scenefilecache = nullptr;
+IXboxSystem *xboxsystem = nullptr;	// Xbox 360 only
+IMatchmaking *matchmaking = nullptr;	// Xbox 360 only
+IScriptManager *scriptmanager = nullptr;
 #if defined( REPLAY_ENABLED )
-IReplaySystem *g_pReplay = NULL;
-IServerReplayContext *g_pReplayServerContext = NULL;
+IReplaySystem *g_pReplay = nullptr;
+IServerReplayContext *g_pReplayServerContext = nullptr;
 #endif
 
 IGameSystem *SoundEmitterSystem();
@@ -196,30 +196,30 @@ ConVar sv_massreport( "sv_massreport", "0" );
 ConVar sv_force_transmit_ents( "sv_force_transmit_ents", "0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Will transmit all entities to client, regardless of PVS conditions (will still skip based on transmit flags, however)." );
 
 ConVar sv_autosave( "sv_autosave", "1", 0, "Set to 1 to autosave game on level transition. Does not affect autosave triggers." );
-ConVar *sv_maxreplay = NULL;
-static ConVar  *g_pcv_commentary = NULL;
-static ConVar *g_pcv_ThreadMode = NULL;
-static ConVar *g_pcv_hideServer = NULL;
+ConVar *sv_maxreplay = nullptr;
+static ConVar  *g_pcv_commentary = nullptr;
+static ConVar *g_pcv_ThreadMode = nullptr;
+static ConVar *g_pcv_hideServer = nullptr;
 
 // String tables
-INetworkStringTable *g_pStringTableParticleEffectNames = NULL;
-INetworkStringTable *g_pStringTableEffectDispatch = NULL;
-INetworkStringTable *g_pStringTableVguiScreen = NULL;
-INetworkStringTable *g_pStringTableMaterials = NULL;
-INetworkStringTable *g_pStringTableInfoPanel = NULL;
-INetworkStringTable *g_pStringTableClientSideChoreoScenes = NULL;
-INetworkStringTable *g_pStringTableServerMapCycle = NULL;
+INetworkStringTable *g_pStringTableParticleEffectNames = nullptr;
+INetworkStringTable *g_pStringTableEffectDispatch = nullptr;
+INetworkStringTable *g_pStringTableVguiScreen = nullptr;
+INetworkStringTable *g_pStringTableMaterials = nullptr;
+INetworkStringTable *g_pStringTableInfoPanel = nullptr;
+INetworkStringTable *g_pStringTableClientSideChoreoScenes = nullptr;
+INetworkStringTable *g_pStringTableServerMapCycle = nullptr;
 
 #ifdef TF_DLL
-INetworkStringTable *g_pStringTableServerPopFiles = NULL;
-INetworkStringTable *g_pStringTableServerMapCycleMvM = NULL;
+INetworkStringTable *g_pStringTableServerPopFiles = nullptr;
+INetworkStringTable *g_pStringTableServerMapCycleMvM = nullptr;
 #endif
 
 CStringTableSaveRestoreOps g_VguiScreenStringOps;
 
 // Holds global variables shared between engine and game.
 CGlobalVars *gpGlobals;
-edict_t *g_pDebugEdictBase = 0;
+edict_t *g_pDebugEdictBase = nullptr;
 static int		g_nCommandClientIndex = 0;
 
 // The chapter number of the current
@@ -231,12 +231,12 @@ static ConVar sv_showhitboxes( "sv_showhitboxes", "-1", FCVAR_CHEAT, "Send serve
 
 void PrecachePointTemplates();
 
-static ClientPutInServerOverrideFn g_pClientPutInServerOverride = NULL;
+static ClientPutInServerOverrideFn g_pClientPutInServerOverride = nullptr;
 static void UpdateChapterRestrictions( const char *mapname );
 
 static void UpdateRichPresence ( void );
 
-CSharedEdictChangeInfo *g_pSharedChangeInfo = NULL;
+CSharedEdictChangeInfo *g_pSharedChangeInfo = nullptr;
 
 IChangeInfoAccessor *CBaseEdict::GetChangeAccessor()
 {
@@ -285,7 +285,7 @@ CBasePlayer *UTIL_GetCommandClient( void )
 	}
 
 	// HLDS console issued command
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -496,51 +496,51 @@ bool CServerGameDLL::DLLInit( CreateInterfaceFn appSystemFactory,
 	ConnectTier3Libraries( &appSystemFactory, 1 );
 
 	// Connected in ConnectTier1Libraries
-	if ( cvar == NULL )
+	if ( cvar == nullptr )
 		return false;
 
 	s_SteamAPIContext.Init();
 	s_SteamGameServerAPIContext.Init();
 
 	// init each (seperated for ease of debugging)
-	if ( (engine = (IVEngineServer*)appSystemFactory(INTERFACEVERSION_VENGINESERVER, NULL)) == NULL )
+	if ( (engine = (IVEngineServer*)appSystemFactory(INTERFACEVERSION_VENGINESERVER, nullptr)) == nullptr )
 		return false;
-	if ( (g_pVoiceServer = (IVoiceServer*)appSystemFactory(INTERFACEVERSION_VOICESERVER, NULL)) == NULL )
+	if ( (g_pVoiceServer = (IVoiceServer*)appSystemFactory(INTERFACEVERSION_VOICESERVER, nullptr)) == nullptr )
 		return false;
-	if ( (networkstringtable = (INetworkStringTableContainer *)appSystemFactory(INTERFACENAME_NETWORKSTRINGTABLESERVER,NULL)) == NULL )
+	if ( (networkstringtable = (INetworkStringTableContainer *)appSystemFactory(INTERFACENAME_NETWORKSTRINGTABLESERVER,nullptr)) == nullptr )
 		return false;
-	if ( (staticpropmgr = (IStaticPropMgrServer *)appSystemFactory(INTERFACEVERSION_STATICPROPMGR_SERVER,NULL)) == NULL )
+	if ( (staticpropmgr = (IStaticPropMgrServer *)appSystemFactory(INTERFACEVERSION_STATICPROPMGR_SERVER,nullptr)) == nullptr )
 		return false;
-	if ( (random = (IUniformRandomStream *)appSystemFactory(VENGINE_SERVER_RANDOM_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (random = (IUniformRandomStream *)appSystemFactory(VENGINE_SERVER_RANDOM_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (enginesound = (IEngineSound *)appSystemFactory(IENGINESOUND_SERVER_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (enginesound = (IEngineSound *)appSystemFactory(IENGINESOUND_SERVER_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (::partition = (ISpatialPartition *)appSystemFactory(INTERFACEVERSION_SPATIALPARTITION, NULL)) == NULL )
+	if ( (::partition = (ISpatialPartition *)appSystemFactory(INTERFACEVERSION_SPATIALPARTITION, nullptr)) == nullptr )
 		return false;
-	if ( (modelinfo = (IVModelInfo *)appSystemFactory(VMODELINFO_SERVER_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (modelinfo = (IVModelInfo *)appSystemFactory(VMODELINFO_SERVER_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (enginetrace = (IEngineTrace *)appSystemFactory(INTERFACEVERSION_ENGINETRACE_SERVER,NULL)) == NULL )
+	if ( (enginetrace = (IEngineTrace *)appSystemFactory(INTERFACEVERSION_ENGINETRACE_SERVER,nullptr)) == nullptr )
 		return false;
-	if ( (filesystem = (IFileSystem *)fileSystemFactory(FILESYSTEM_INTERFACE_VERSION,NULL)) == NULL )
+	if ( (filesystem = (IFileSystem *)fileSystemFactory(FILESYSTEM_INTERFACE_VERSION,nullptr)) == nullptr )
 		return false;
-	if ( (gameeventmanager = (IGameEventManager2 *)appSystemFactory(INTERFACEVERSION_GAMEEVENTSMANAGER2,NULL)) == NULL )
+	if ( (gameeventmanager = (IGameEventManager2 *)appSystemFactory(INTERFACEVERSION_GAMEEVENTSMANAGER2,nullptr)) == nullptr )
 		return false;
-	if ( (datacache = (IDataCache*)appSystemFactory(DATACACHE_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (datacache = (IDataCache*)appSystemFactory(DATACACHE_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (soundemitterbase = (ISoundEmitterSystemBase *)appSystemFactory(SOUNDEMITTERSYSTEM_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (soundemitterbase = (ISoundEmitterSystemBase *)appSystemFactory(SOUNDEMITTERSYSTEM_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (gamestatsuploader = (IUploadGameStats *)appSystemFactory( INTERFACEVERSION_UPLOADGAMESTATS, NULL )) == NULL )
+	if ( (gamestatsuploader = (IUploadGameStats *)appSystemFactory( INTERFACEVERSION_UPLOADGAMESTATS, nullptr )) == nullptr )
 		return false;
 	if ( !mdlcache )
 		return false;
-	if ( (serverpluginhelpers = (IServerPluginHelpers *)appSystemFactory(INTERFACEVERSION_ISERVERPLUGINHELPERS, NULL)) == NULL )
+	if ( (serverpluginhelpers = (IServerPluginHelpers *)appSystemFactory(INTERFACEVERSION_ISERVERPLUGINHELPERS, nullptr)) == nullptr )
 		return false;
-	if ( (scenefilecache = (ISceneFileCache *)appSystemFactory( SCENE_FILE_CACHE_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (scenefilecache = (ISceneFileCache *)appSystemFactory( SCENE_FILE_CACHE_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
 
 	if ( !CommandLine()->CheckParm( "-noscripting") )
 	{
-		scriptmanager = (IScriptManager *)appSystemFactory( VSCRIPT_INTERFACE_VERSION, NULL );
+		scriptmanager = (IScriptManager *)appSystemFactory( VSCRIPT_INTERFACE_VERSION, nullptr );
 	}
 
 	// If not running dedicated, grab the engine vgui interface
@@ -641,7 +641,7 @@ bool CServerGameDLL::DLLInit( CreateInterfaceFn appSystemFactory,
 	InvalidateQueryCache();
 
 	// try to get debug overlay, may be NULL if on HLDS
-	debugoverlay = (IVDebugOverlay *)appSystemFactory( VDEBUG_OVERLAY_INTERFACE_VERSION, NULL );
+	debugoverlay = (IVDebugOverlay *)appSystemFactory( VDEBUG_OVERLAY_INTERFACE_VERSION, nullptr );
 
 #ifdef USE_NAV_MESH
 	// create the Navigation Mesh interface
@@ -687,7 +687,7 @@ void CServerGameDLL::DLLShutdown( void )
 	if ( TheNavMesh )
 	{
 		delete TheNavMesh;
-		TheNavMesh = NULL;
+		TheNavMesh = nullptr;
 	}
 #endif
 	// reset (shutdown) the gamestatsupload connection
@@ -696,7 +696,7 @@ void CServerGameDLL::DLLShutdown( void )
 	s_SteamAPIContext.Clear(); // Steam API context shutdown
 	s_SteamGameServerAPIContext.Clear();
 
-	gameeventmanager = NULL;
+	gameeventmanager = nullptr;
 	
 	DisconnectTier3Libraries();
 	DisconnectTier2Libraries();
@@ -709,9 +709,9 @@ bool CServerGameDLL::ReplayInit( CreateInterfaceFn fnReplayFactory )
 #if defined( REPLAY_ENABLED )
 	if ( !IsPC() )
 		return false;
-	if ( (g_pReplay = ( IReplaySystem *)fnReplayFactory( REPLAY_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (g_pReplay = ( IReplaySystem *)fnReplayFactory( REPLAY_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (g_pReplayServerContext = g_pReplay->SV_GetContext()) == NULL )
+	if ( (g_pReplayServerContext = g_pReplay->SV_GetContext()) == nullptr )
 		return false;
 	return true;
 #else
@@ -818,7 +818,7 @@ void EndRestoreEntities()
 	gEntList.CleanupDeleteList();
 
 	// HACKHACK: UNDONE: We need to redesign the main loop with respect to save/load/server activate
-	g_ServerGameDLL.ServerActivate( NULL, 0, 0 );
+	g_ServerGameDLL.ServerActivate( nullptr, 0, 0 );
 	CBaseEntity::SetAllowPrecache( false );
 }
 
@@ -915,11 +915,11 @@ bool CServerGameDLL::LevelInit( const char *pMapName, char const *pMapEntities, 
 		{
 			// This is a single-player style level transition.
 			// Queue up an autosave one second into the level
-			CBaseEntity *pAutosave = CBaseEntity::Create( "logic_autosave", vec3_origin, vec3_angle, NULL );
+			CBaseEntity *pAutosave = CBaseEntity::Create( "logic_autosave", vec3_origin, vec3_angle, nullptr );
 			if ( pAutosave )
 			{
-				g_EventQueue.AddEvent( pAutosave, "Save", 1.0, NULL, NULL );
-				g_EventQueue.AddEvent( pAutosave, "Kill", 1.1, NULL, NULL );
+				g_EventQueue.AddEvent( pAutosave, "Save", 1.0, nullptr, nullptr );
+				g_EventQueue.AddEvent( pAutosave, "Kill", 1.1, nullptr, nullptr );
 			}
 		}
 	}
@@ -1002,7 +1002,7 @@ void CServerGameDLL::ServerActivate( edict_t *pEdictList, int edictCount, int cl
 		Msg( "%s", "ERROR: Entity delete queue not empty on level start!\n" );
 	}
 
-	for ( CBaseEntity *pClass = gEntList.FirstEnt(); pClass != NULL; pClass = gEntList.NextEnt(pClass) )
+	for ( CBaseEntity *pClass = gEntList.FirstEnt(); pClass != nullptr; pClass = gEntList.NextEnt(pClass) )
 	{
 		if ( pClass && !pClass->IsDormant() )
 		{
@@ -1339,7 +1339,7 @@ void CServerGameDLL::CreateNetworkStringTables( void )
 	(void)bPopFilesValid; // Avoid unreferenced variable warning
 
 #ifdef TF_DLL
-	bPopFilesValid = ( g_pStringTableServerPopFiles != NULL );
+	bPopFilesValid = ( g_pStringTableServerPopFiles != nullptr );
 #endif
 
 	Assert( g_pStringTableParticleEffectNames &&
@@ -1579,7 +1579,7 @@ void CServerGameDLL::GetSaveComment( char *text, int maxlength, float flMinutes,
 
 	char const *mapname = STRING( gpGlobals->mapname );
 
-	pName = NULL;
+	pName = nullptr;
 
 	// Try to find a matching title comment for this mapname
 	for ( i = 0; i < ARRAYSIZE(gTitleComments) && !pName; i++ )
@@ -1678,7 +1678,7 @@ bool CServerGameDLL::ShouldHideServer( void )
 void CServerGameDLL::InvalidateMdlCache()
 {
 	CBaseAnimating *pAnimating;
-	for ( CBaseEntity *pEntity = gEntList.FirstEnt(); pEntity != NULL; pEntity = gEntList.NextEnt(pEntity) )
+	for ( CBaseEntity *pEntity = gEntList.FirstEnt(); pEntity != nullptr; pEntity = gEntList.NextEnt(pEntity) )
 	{
 		pAnimating = dynamic_cast<CBaseAnimating *>(pEntity);
 		if ( pAnimating )
@@ -1692,7 +1692,7 @@ void CServerGameDLL::InvalidateMdlCache()
 IServerGCLobby *CServerGameDLL::GetServerGCLobby()
 {
 #ifdef TF_DLL
-	return NULL;
+	return nullptr;
 #else	
 	return NULL;
 #endif
@@ -1709,7 +1709,7 @@ const char *CServerGameDLL::GetServerBrowserMapOverride()
 #ifdef TF_DLL
 	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 	{
-		const char *pszFilenameShort = g_pPopulationManager ? g_pPopulationManager->GetPopulationFilenameShort() : NULL;
+		const char *pszFilenameShort = g_pPopulationManager ? g_pPopulationManager->GetPopulationFilenameShort() : nullptr;
 		if ( pszFilenameShort && pszFilenameShort[0] )
 		{
 			return pszFilenameShort;
@@ -1719,7 +1719,7 @@ const char *CServerGameDLL::GetServerBrowserMapOverride()
 	static char maptmp[256];
 	return GetCleanMapName( STRING( gpGlobals->mapname ), maptmp );
 #endif
-	return NULL;
+	return nullptr;
 }
 
 const char *CServerGameDLL::GetServerBrowserGameData()
@@ -2138,7 +2138,7 @@ edict_t* CServerGameEnts::BaseEntityToEdict( CBaseEntity *pEnt )
 	if ( pEnt )
 		return pEnt->edict();
 	else
-		return NULL;
+		return nullptr;
 }
 
 CBaseEntity* CServerGameEnts::EdictToBaseEntity( edict_t *pEdict )
@@ -2146,7 +2146,7 @@ CBaseEntity* CServerGameEnts::EdictToBaseEntity( edict_t *pEdict )
 	if ( pEdict )
 		return CBaseEntity::Instance( pEdict );
 	else
-		return NULL;
+		return nullptr;
 }
 
 
@@ -2396,7 +2396,7 @@ void CServerGameClients::ClientActive( edict_t *pEdict, bool bLoadGame )
 	if ( gpGlobals->eLoadType != MapLoad_LoadGame )
 	{
 		// notify all entities that the player is now in the game
-		for ( CBaseEntity *pEntity = gEntList.FirstEnt(); pEntity != NULL; pEntity = gEntList.NextEnt(pEntity) )
+		for ( CBaseEntity *pEntity = gEntList.FirstEnt(); pEntity != nullptr; pEntity = gEntList.NextEnt(pEntity) )
 		{
 			pEntity->PostClientActive();
 		}
@@ -2526,7 +2526,7 @@ void CServerGameClients::ClientSetupVisibility( edict_t *pViewEntity, edict_t *p
 	g_pToolFrameworkServer->PreSetupVisibility();
 
 	// Find the client's PVS
-	CBaseEntity *pVE = NULL;
+	CBaseEntity *pVE = nullptr;
 	if ( pViewEntity )
 	{
 		pVE = GetContainingEntity( pViewEntity );
@@ -2629,7 +2629,7 @@ float CServerGameClients::ProcessUsercmds( edict_t *player, bf_read *buf, int nu
 	Assert( numcmds >= 0 );
 	Assert( ( totalcmds - numcmds ) >= 0 );
 
-	CBasePlayer *pPlayer = NULL;
+	CBasePlayer *pPlayer = nullptr;
 	CBaseEntity *pEnt = CBaseEntity::Instance(player);
 	if ( pEnt && pEnt->IsPlayer() )
 	{
@@ -2733,11 +2733,11 @@ CPlayerState *CServerGameClients::GetPlayerState( edict_t *player )
 {
 	// Is the client spawned yet?
 	if ( !player || !player->GetUnknown() )
-		return NULL;
+		return nullptr;
 
 	CBasePlayer *pBasePlayer = ( CBasePlayer * )CBaseEntity::Instance( player );
 	if ( !pBasePlayer )
-		return NULL;
+		return nullptr;
 
 	return &pBasePlayer->pl;
 }
@@ -2819,7 +2819,7 @@ void CServerGameClients::ClientCommandKeyValues( edict_t *pEntity, KeyValues *pK
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-static bf_write *g_pMsgBuffer = NULL;
+static bf_write *g_pMsgBuffer = nullptr;
 
 void EntityMessageBegin( CBaseEntity * entity, bool reliable /*= false*/ ) 
 {
@@ -2852,7 +2852,7 @@ void MessageEnd( void )
 
 	engine->MessageEnd();
 
-	g_pMsgBuffer = NULL;
+	g_pMsgBuffer = nullptr;
 }
 
 void MessageWriteByte( int iValue)

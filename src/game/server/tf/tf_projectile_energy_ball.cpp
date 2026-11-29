@@ -283,7 +283,7 @@ void CTFProjectile_EnergyBall::Explode( trace_t *pTrace, CBaseEntity *pOther )
 	CPVSFilter filter( vecOrigin );
 	QAngle angExplosion( 0.f, 0.f, 0.f );
 	VectorAngles( pTrace->plane.normal, angExplosion );
-	TE_TFParticleEffect( filter, 0.f, GetExplosionParticleName(), vecOrigin, pTrace->plane.normal, angExplosion, NULL );
+	TE_TFParticleEffect( filter, 0.f, GetExplosionParticleName(), vecOrigin, pTrace->plane.normal, angExplosion, nullptr );
 	
 	// Screenshake
 	if ( m_bChargedShot )
@@ -320,7 +320,7 @@ void CTFProjectile_EnergyBall::Explode( trace_t *pTrace, CBaseEntity *pOther )
 		}
 
 		CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, GetDamage(), GetDamageType(), GetDamageCustom() );
-		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, NULL, m_bChargedShot ? TF_ROCKET_RADIUS_FOR_RJS*1.33 : TF_ROCKET_RADIUS_FOR_RJS );
+		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, nullptr, m_bChargedShot ? TF_ROCKET_RADIUS_FOR_RJS*1.33 : TF_ROCKET_RADIUS_FOR_RJS );
 		TFGameRules()->RadiusDamage( radiusinfo );
 	}
 

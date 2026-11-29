@@ -62,7 +62,7 @@ void CTFShovel::PrimaryAttack()
 			EmitSound_t params;
 			params.m_pSoundName = "General.banana_slip";
 			params.m_flSoundTime = 0;
-			params.m_pflSoundDuration = 0;
+			params.m_pflSoundDuration = nullptr;
 			//params.m_bWarnOnDirectWaveReference = true;
 			CPASFilter filter( pPlayer->GetAbsOrigin() );
 			params.m_flVolume = 0.1f;

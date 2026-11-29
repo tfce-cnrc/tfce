@@ -95,7 +95,7 @@ void C_TETFParticleEffect::PostDataUpdate( DataUpdateType_t updateType )
 	}
 	else
 	{
-		data.m_hEntity = NULL;
+		data.m_hEntity = nullptr;
 	}
 
 	data.m_nDamageType = m_iAttachType;

@@ -149,7 +149,7 @@ public:
 void CMD_SelectAmbushAreas( void )
 {
 	CBasePlayer *player = UTIL_GetListenServerHost();
-	if ( player == NULL )
+	if ( player == nullptr )
 		return;
 
 	CTFNavArea *searchSourceArea = static_cast< CTFNavArea * >( player->GetLastKnownArea() );
@@ -439,7 +439,7 @@ CTFNavMesh::CTFNavMesh( void )
 	for( int j=0; j<MAX_CONTROL_POINTS; ++j )
 	{
 		m_controlPointAreaVector[j].RemoveAll();
-		m_controlPointCenterAreaVector[j] = NULL;
+		m_controlPointCenterAreaVector[j] = nullptr;
 	}
 
 	ListenForGameEvent( "teamplay_setup_finished" );
@@ -527,7 +527,7 @@ void CTFNavMesh::OnServerActivate( void )
 	for( int i=0; i<MAX_CONTROL_POINTS; ++i )
 	{
 		m_controlPointAreaVector[i].RemoveAll();
-		m_controlPointCenterAreaVector[i] = NULL;
+		m_controlPointCenterAreaVector[i] = nullptr;
 	}
 }
 
@@ -641,7 +641,7 @@ void TestAndBlockOverlappingAreas( CBaseEntity *entity )
 {
 	Ray_t ray;
 	trace_t trace;
-	NextBotTraceFilterIgnoreActors filter( NULL, COLLISION_GROUP_NONE );
+	NextBotTraceFilterIgnoreActors filter( nullptr, COLLISION_GROUP_NONE );
 
 	const float crouchHeight = 30.0f;
 	Vector hullMin, hullMax;
@@ -736,8 +736,8 @@ void CTFNavMesh::ComputeBlockedAreas( void )
 	}
 
 	// block mesh under solid brushes
-	CFuncBrush *brush = NULL;
-	while( ( brush = (CFuncBrush *)gEntList.FindEntityByClassname( brush, "func_brush" ) ) != NULL )
+	CFuncBrush *brush = nullptr;
+	while( ( brush = (CFuncBrush *)gEntList.FindEntityByClassname( brush, "func_brush" ) ) != nullptr )
 	{
 		if ( brush->IsSolid() ) // && !brush->m_iDisabled )  // "disabled" seems to be overridden by solidity
 		{
@@ -750,8 +750,8 @@ void CTFNavMesh::ComputeBlockedAreas( void )
 	// Find all func_doors in the map.  If a func_door is surrounded by a trigger_multiple,
 	// the trigger controls access to the door.  If the func_door is bare, the door itself
 	// determines access.
-	CBaseDoor *door = NULL;
-	while( ( door = (CBaseDoor *)gEntList.FindEntityByClassname( door, "func_door*" ) ) != NULL )
+	CBaseDoor *door = nullptr;
+	while( ( door = (CBaseDoor *)gEntList.FindEntityByClassname( door, "func_door*" ) ) != nullptr )
 	{
 		// if a closed door is not controlled by a trigger assume it doesn't open at all until the scenario changes and map logic opens it
 		bool isDoorClosed = ( door->m_toggle_state == TS_AT_BOTTOM || door->m_toggle_state == TS_GOING_DOWN );
@@ -763,8 +763,8 @@ void CTFNavMesh::ComputeBlockedAreas( void )
 		Extent triggerExtent, doorExtent;
 		doorExtent.Init( door );
 
-		CTriggerMultiple *trigger = NULL;
-		while( ( trigger = (CTriggerMultiple *)gEntList.FindEntityByClassname( trigger, "trigger_multiple" ) ) != NULL )
+		CTriggerMultiple *trigger = nullptr;
+		while( ( trigger = (CTriggerMultiple *)gEntList.FindEntityByClassname( trigger, "trigger_multiple" ) ) != nullptr )
 		{
 			triggerExtent.Init( trigger );
 
@@ -777,7 +777,7 @@ void CTFNavMesh::ComputeBlockedAreas( void )
 					isDoorTriggerControlled = true;
 
 					// look for a filter attached to this trigger that limits access to one team
-					if ( trigger->m_hFilter != NULL && FClassnameIs( trigger->m_hFilter, "filter_activator_tfteam" ) )
+					if ( trigger->m_hFilter != nullptr && FClassnameIs( trigger->m_hFilter, "filter_activator_tfteam" ) )
 					{
 						doorOwnedByTeam = trigger->m_hFilter->GetTeamNumber();
 					}
@@ -854,14 +854,14 @@ void CTFNavMesh::CollectControlPointAreas( void )
 	for( int i=0; i<MAX_CONTROL_POINTS; ++i )
 	{
 		m_controlPointAreaVector[i].RemoveAll();
-		m_controlPointCenterAreaVector[i] = NULL;
+		m_controlPointCenterAreaVector[i] = nullptr;
 	}
 
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster )
 	{
-		CBaseEntity *trigger = NULL;
-		while( ( trigger = gEntList.FindEntityByClassname( trigger, "trigger_capture_area*" ) ) != NULL )
+		CBaseEntity *trigger = nullptr;
+		while( ( trigger = gEntList.FindEntityByClassname( trigger, "trigger_capture_area*" ) ) != nullptr )
 		{
 			CTeamControlPoint *point = ((CTriggerAreaCapture *)trigger)->GetControlPoint();
 
@@ -878,7 +878,7 @@ void CTFNavMesh::CollectControlPointAreas( void )
 				TheNavMesh->CollectAreasOverlappingExtent< CTFNavArea >( extent, pointAreaVector );
 
 				// find area closest to the control point's center
-				m_controlPointCenterAreaVector[ point->GetPointIndex() ] = NULL;
+				m_controlPointCenterAreaVector[ point->GetPointIndex() ] = nullptr;
 				float closeRangeSq = FLT_MAX;
 
 				for( int i=0; i<pointAreaVector->Count(); ++i )
@@ -907,7 +907,7 @@ void CTFNavMesh::ComputeLegalBombDropAreas( void )
 		return;
 	}
 
-	CTFNavArea *startArea = NULL;
+	CTFNavArea *startArea = nullptr;
 
 	FOR_EACH_VEC( TheNavAreas, it )
 	{
@@ -921,7 +921,7 @@ void CTFNavMesh::ComputeLegalBombDropAreas( void )
 		area->ClearAttributeTF( TF_NAV_BOMB_CAN_DROP_HERE );
 	}
 
-	if ( startArea == NULL )
+	if ( startArea == nullptr )
 	{
 		Warning( "Can't find blue spawn room nav areas. No legal bomb drop areas are marked" );
 		return;
@@ -931,7 +931,7 @@ void CTFNavMesh::ComputeLegalBombDropAreas( void )
 
 	startArea->AddToOpenList();
 	startArea->Mark();
-	startArea->SetParent( NULL );
+	startArea->SetParent( nullptr );
 
 	CUtlVectorFixedGrowable< const NavConnect *, 64 > adjAreaVector;
 
@@ -998,7 +998,7 @@ void CTFNavMesh::ComputeBombTargetDistance()
 		return;
 	}
 
-	CCaptureZone *zone = NULL;
+	CCaptureZone *zone = nullptr;
 	for( int i=0; i<ICaptureZoneAutoList::AutoList().Count(); ++i )
 	{
 		zone = static_cast< CCaptureZone* >( ICaptureZoneAutoList::AutoList()[i] );
@@ -1008,7 +1008,7 @@ void CTFNavMesh::ComputeBombTargetDistance()
 		}
 	}
 
-	if ( zone == NULL )
+	if ( zone == nullptr )
 	{
 		Warning( "Can't find bomb delivery zone." );
 		return;
@@ -1032,7 +1032,7 @@ void CTFNavMesh::ComputeBombTargetDistance()
 
 	zoneArea->AddToOpenList();
 	zoneArea->Mark();
-	zoneArea->SetParent( NULL );
+	zoneArea->SetParent( nullptr );
 	zoneArea->m_distanceToBombTarget = 0.0f;
 
 	CUtlVectorFixedGrowable< const NavConnect *, 64 > adjAreaVector;
@@ -1454,7 +1454,7 @@ void CTFNavMesh::ComputeIncursionDistances( void )
 		{
 			CTFTeamSpawn *spawnSpot = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[i] );
 
-			if ( !spawnSpot->IsTriggered( NULL ) )
+			if ( !spawnSpot->IsTriggered( nullptr ) )
 				continue;
 
 			if ( spawnSpot->IsDisabled() )
@@ -1536,7 +1536,7 @@ void CTFNavMesh::ComputeIncursionDistances( void )
  */
 void CTFNavMesh::ComputeIncursionDistances( CTFNavArea *spawnArea, int team )
 {
-	if ( spawnArea == NULL || team < 0 || team >= TF_TEAM_COUNT )
+	if ( spawnArea == nullptr || team < 0 || team >= TF_TEAM_COUNT )
 	{
 		return;
 	}
@@ -1546,7 +1546,7 @@ void CTFNavMesh::ComputeIncursionDistances( CTFNavArea *spawnArea, int team )
 	spawnArea->m_distanceFromSpawnRoom[ team ] = 0.0f;
 	spawnArea->AddToOpenList();
 	spawnArea->Mark();
-	spawnArea->SetParent( NULL );
+	spawnArea->SetParent( nullptr );
 
 	CUtlVectorFixedGrowable< const NavConnect *, 64 > adjAreaVector;
 	//TFNavAttributeType teamSpawnRoom = ( team == TF_TEAM_RED ) ? TF_NAV_SPAWN_ROOM_RED : TF_NAV_SPAWN_ROOM_BLUE;
@@ -1649,7 +1649,7 @@ class CCollectAndLabelSpawnRoomAreas
 public:
 	CCollectAndLabelSpawnRoomAreas( void )
 	{
-		m_room = NULL;
+		m_room = nullptr;
 	}
 
 	void Init( CFuncRespawnRoom *room, int team, CUtlVector< CTFNavArea * > *areaVector )
@@ -1718,7 +1718,7 @@ void CTFNavMesh::DecorateMesh( void )
 {
 	VPROF_BUDGET( "CTFNavMesh::DecorateMesh", "NextBot" );
 
-	CBaseEntity *entity = NULL;
+	CBaseEntity *entity = nullptr;
 	CCollectAndLabelSpawnRoomAreas collectAndLabel;
 	Extent extent;
 
@@ -1744,7 +1744,7 @@ void CTFNavMesh::DecorateMesh( void )
 		{
 			CTFTeamSpawn *spawnSpot = static_cast< CTFTeamSpawn* >( ITFTeamSpawnAutoList::AutoList()[iTFTeamSpawn] );
 
-			if ( !spawnSpot->IsTriggered( NULL ) )
+			if ( !spawnSpot->IsTriggered( nullptr ) )
 				continue;
 
 			if ( spawnSpot->IsDisabled() )
@@ -1777,8 +1777,8 @@ void CTFNavMesh::DecorateMesh( void )
 
 
 	// mark ammo areas
-	entity = NULL;
-	while( ( entity = gEntList.FindEntityByClassname( entity, "item_ammopack*" ) ) != NULL )
+	entity = nullptr;
+	while( ( entity = gEntList.FindEntityByClassname( entity, "item_ammopack*" ) ) != nullptr )
 	{
 		CTFNavArea *area = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( entity->GetAbsOrigin() );
 		if ( area )
@@ -1788,8 +1788,8 @@ void CTFNavMesh::DecorateMesh( void )
 	}
 
 	// mark health areas
-	entity = NULL;
-	while( ( entity = gEntList.FindEntityByClassname( entity, "item_healthkit*" ) ) != NULL )
+	entity = nullptr;
+	while( ( entity = gEntList.FindEntityByClassname( entity, "item_healthkit*" ) ) != nullptr )
 	{
 		CTFNavArea *area = (CTFNavArea *)TheTFNavMesh()->GetNearestNavArea( entity->GetAbsOrigin() );
 		if ( area )
@@ -1926,7 +1926,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 		return;
 
 	CBasePlayer *player = UTIL_GetListenServerHost();
-	if ( player == NULL )
+	if ( player == nullptr )
 		return;
 
 
@@ -2021,7 +2021,7 @@ void CTFNavMesh::UpdateDebugDisplay( void ) const
 		Vector to = player->EyePosition() + maxRange * forward;
 
 		trace_t result;
-		CTraceFilterWalkableEntities filter( NULL, COLLISION_GROUP_NONE, WALK_THRU_EVERYTHING );
+		CTraceFilterWalkableEntities filter( nullptr, COLLISION_GROUP_NONE, WALK_THRU_EVERYTHING );
 		UTIL_TraceLine( player->EyePosition(), to, MASK_NPCSOLID, &filter, &result );
 
 		CTFNavArea *selectedArea = static_cast< CTFNavArea * >( TheNavMesh->GetNearestNavArea( result.endpos, false, 500.0f ) );
@@ -2453,7 +2453,7 @@ void CTFNavMesh::CollectSpawnRoomThresholdAreas( CUtlVector< CTFNavArea * > *spa
 		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ i ] );
 
 		// find largest non-spawn-room area connected to this exit
-		CTFNavArea *exitArea = NULL;
+		CTFNavArea *exitArea = nullptr;
 		float exitAreaSize = 0.0f;
 
 		for( int dir=0; dir<NUM_DIRECTIONS; ++dir )

@@ -113,7 +113,7 @@ void CRagdoll::Init(
 	params.allowStretch = false;
 	params.fixedConstraints = bFixedConstraints;
 	RagdollCreate( m_ragdoll, params, physenv );
-	ent->VPhysicsSetObject( NULL );
+	ent->VPhysicsSetObject( nullptr );
 	ent->VPhysicsSetObject( m_ragdoll.list[0].pObject );
 	// Mark the ragdoll as debris.
 	ent->SetCollisionGroup( COLLISION_GROUP_DEBRIS );
@@ -176,7 +176,7 @@ void CRagdoll::RagdollBone( C_BaseEntity *ent, mstudiobone_t *pbones, int boneCo
 
 const Vector& CRagdoll::GetRagdollOrigin( )
 {
-	m_ragdoll.list[0].pObject->GetPosition( &m_origin, 0 );
+	m_ragdoll.list[0].pObject->GetPosition( &m_origin, nullptr );
 	return m_origin;
 }
 
@@ -363,7 +363,7 @@ CRagdoll *CreateRagdoll(
 	{
 		Msg("Bad ragdoll for %s\n", pstudiohdr->pszName() );
 		delete pRagdoll;
-		pRagdoll = NULL;
+		pRagdoll = nullptr;
 	}
 	return pRagdoll;
 }
@@ -577,7 +577,7 @@ void C_ServerRagdoll::BuildTransformations( CStudioHdr *hdr, Vector *pos, Quater
 	memset( boneSimulated, 0, sizeof(boneSimulated) );
 	mstudiobone_t *pbones = hdr->pBone( 0 );
 
-	mstudioseqdesc_t *pSeqDesc = NULL;
+	mstudioseqdesc_t *pSeqDesc = nullptr;
 	if ( m_nOverlaySequence >= 0 && m_nOverlaySequence < hdr->GetNumSeq() )
 	{
 		pSeqDesc = &hdr->pSeqdesc( m_nOverlaySequence );
@@ -645,7 +645,7 @@ void C_ServerRagdoll::BuildTransformations( CStudioHdr *hdr, Vector *pos, Quater
 
 IPhysicsObject *C_ServerRagdoll::GetElement( int elementNum ) 
 { 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -655,7 +655,7 @@ IPhysicsObject *C_ServerRagdoll::GetElement( int elementNum )
 void C_ServerRagdoll::UpdateOnRemove()
 {
 	C_BaseAnimating *anim = m_hUnragdoll.Get();
-	if ( NULL != anim && 
+	if ( nullptr != anim && 
 		anim->GetModel() && 
 		( anim->GetModel() == GetModel() ) )
 	{
@@ -735,7 +735,7 @@ public:
 		if ( parent )
 		{
 			Assert( parent != this );
-			parent->SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+			parent->SetupBones( nullptr, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
 
 			matrix3x4_t boneToWorld;
 			parent->GetCachedBoneMatrix( m_boneIndexAttached, boneToWorld );

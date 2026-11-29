@@ -103,7 +103,7 @@ END_DATADESC()
 // Init static variables
 //-----------------------------------------------------------------------------
 int					CBaseCombatCharacter::m_lastInteraction   = 0;
-Relationship_t**	CBaseCombatCharacter::m_DefaultRelationship	= NULL;
+Relationship_t**	CBaseCombatCharacter::m_DefaultRelationship	= nullptr;
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -126,7 +126,7 @@ public:
 		}
 
 		delete[] CBaseCombatCharacter::m_DefaultRelationship;
-		CBaseCombatCharacter::m_DefaultRelationship = NULL;
+		CBaseCombatCharacter::m_DefaultRelationship = nullptr;
 	}
 };
 
@@ -138,7 +138,7 @@ void *SendProxy_SendBaseCombatCharacterLocalDataTable( const SendProp *pProp, co
 	pRecipients->ClearAllRecipients();
 	
 	CBaseCombatCharacter *pBCC = ( CBaseCombatCharacter * )pStruct;
-	if ( pBCC != NULL)
+	if ( pBCC != nullptr)
 	{
 		if ( pBCC->IsPlayer() )
 		{
@@ -148,10 +148,10 @@ void *SendProxy_SendBaseCombatCharacterLocalDataTable( const SendProp *pProp, co
 		{
 			// If it's a vehicle, send to "driver" (e.g., operator of tf2 manned guns)
 			IServerVehicle *pVehicle = pBCC->GetServerVehicle();
-			if ( pVehicle != NULL )
+			if ( pVehicle != nullptr )
 			{
 				CBaseCombatCharacter *pDriver = pVehicle->GetPassenger();
-				if ( pDriver != NULL )
+				if ( pDriver != nullptr )
 				{
 					pRecipients->SetOnly( pDriver->entindex() - 1 );
 				}
@@ -296,7 +296,7 @@ bool CBaseCombatCharacter::FVisible( CBaseEntity *pEntity, int traceMask, CBaseE
 			{
 				if ( ppBlocker )
 				{
-					*ppBlocker = NULL;
+					*ppBlocker = nullptr;
 				}
 			}
 			return bCachedResult;
@@ -314,8 +314,8 @@ bool CBaseCombatCharacter::FVisible( CBaseEntity *pEntity, int traceMask, CBaseE
 		}
 	}
 
-	CBaseEntity *pBlocker = NULL;
-	if ( ppBlocker == NULL )
+	CBaseEntity *pBlocker = nullptr;
+	if ( ppBlocker == nullptr )
 	{
 		ppBlocker = &pBlocker;
 	}
@@ -328,7 +328,7 @@ bool CBaseCombatCharacter::FVisible( CBaseEntity *pEntity, int traceMask, CBaseE
 	}
 	else
 	{
-		g_VisibilityCache[iCache].pBlocker = NULL;
+		g_VisibilityCache[iCache].pBlocker = nullptr;
 	}
 
 	g_VisibilityCache[iCache].time = gpGlobals->curtime;
@@ -459,7 +459,7 @@ CBaseCombatCharacter::CBaseCombatCharacter( void )
 	m_flDamageAccumulator = 0.0f;
 
 	// Init weapon and Ammo data
-	m_hActiveWeapon			= NULL;
+	m_hActiveWeapon			= nullptr;
 
 	// reset all ammo values to 0
 	RemoveAllAmmo();
@@ -474,12 +474,12 @@ CBaseCombatCharacter::CBaseCombatCharacter( void )
 	}
 
 	// not standing on a nav area yet
-	m_lastNavArea = NULL;
+	m_lastNavArea = nullptr;
 	m_registeredNavTeam = TEAM_INVALID;
 
 	for (int i = 0; i < MAX_WEAPONS; i++)
 	{
-		m_hMyWeapons.Set( i, NULL );
+		m_hMyWeapons.Set( i, nullptr );
 	}
 
 	// Default so that spawned entities have this set
@@ -591,7 +591,7 @@ void CBaseCombatCharacter::UpdateOnRemove( void )
 	if ( pOwner )
 	{
 		pOwner->DeathNotice( this );
-		SetOwnerEntity( NULL );
+		SetOwnerEntity( nullptr );
 	}
 
 #ifdef GLOWS_ENABLE
@@ -975,7 +975,7 @@ CBaseEntity *CBaseCombatCharacter::CheckTraceHullAttack( const Vector &vStart, c
 
 	CBaseEntity *pEntity = traceFilter.m_pHit;
 	
-	if ( pEntity == NULL )
+	if ( pEntity == nullptr )
 	{
 		// See if perhaps I'm trying to claw/bash someone who is standing on my head.
 		Vector vecTopCenter;
@@ -998,7 +998,7 @@ CBaseEntity *CBaseCombatCharacter::CheckTraceHullAttack( const Vector &vStart, c
 	if( pEntity && !pEntity->CanBeHitByMeleeAttack(this) )
 	{
 		// If we touched something, but it shouldn't be hit, return nothing.
-		pEntity = NULL;
+		pEntity = nullptr;
 	}
 
 	return pEntity;
@@ -1113,7 +1113,7 @@ Vector CBaseCombatCharacter::CalcDamageForceVector( const CTakeDamageInfo &info 
 					{
 						pPhysics = pForce->VPhysicsGetObject();
 					}
-					pPhysics->GetVelocity( &forceVector, NULL );
+					pPhysics->GetVelocity( &forceVector, nullptr );
 					forceScale = pPhysics->GetMass();
 				}
 				else
@@ -1141,7 +1141,7 @@ void CBaseCombatCharacter::FixupBurningServerRagdoll( CBaseEntity *pRagdoll )
 	CEntityFlame *pFireChild = dynamic_cast<CEntityFlame *>( GetEffectEntity() );
 	if ( pFireChild )
 	{
-		SetEffectEntity( NULL );
+		SetEffectEntity( nullptr );
 		pRagdoll->AddFlag( FL_ONFIRE );
 		pFireChild->SetAbsOrigin( pRagdoll->GetAbsOrigin() );
 		pFireChild->AttachToEntity( pRagdoll );
@@ -1237,7 +1237,7 @@ void CBaseCombatCharacter::Event_Killed( const CTakeDamageInfo &info )
 	if ( VPhysicsGetObject() )
 	{
 		Vector weaponForce = forceVector * VPhysicsGetObject()->GetInvMass();
-		Weapon_Drop( m_hActiveWeapon, NULL, &weaponForce );
+		Weapon_Drop( m_hActiveWeapon, nullptr, &weaponForce );
 	}
 	else
 	{
@@ -1272,12 +1272,12 @@ void CBaseCombatCharacter::Event_Killed( const CTakeDamageInfo &info )
 				nDissolveType = ENTITY_DISSOLVE_ELECTRICAL;
 			}
 
-			bRagdollCreated = Dissolve( NULL, gpGlobals->curtime, false, nDissolveType );
+			bRagdollCreated = Dissolve( nullptr, gpGlobals->curtime, false, nDissolveType );
 
 			// Also dissolve any weapons we dropped
 			if ( pDroppedWeapon )
 			{
-				pDroppedWeapon->Dissolve( NULL, gpGlobals->curtime, false, nDissolveType );
+				pDroppedWeapon->Dissolve( nullptr, gpGlobals->curtime, false, nDissolveType );
 			}
 		}
 
@@ -1326,8 +1326,8 @@ bool CBaseCombatCharacter::Weapon_Detach( CBaseCombatWeapon *pWeapon )
 			{
 				pWeapon->Holster();
 			}
-			m_hMyWeapons.Set( i, NULL );
-			pWeapon->SetOwner( NULL );
+			m_hMyWeapons.Set( i, nullptr );
+			pWeapon->SetOwner( nullptr );
 
 			if ( pWeapon == m_hActiveWeapon )
 				ClearActiveWeapon();
@@ -1425,7 +1425,7 @@ void CBaseCombatCharacter::Weapon_DropAll( bool bDisallowWeaponPickup )
 	VectorAngles( BodyDirection2D(), gunAngles );
 
 	Vector vecForward;
-	AngleVectors( gunAngles, &vecForward, NULL, NULL );
+	AngleVectors( gunAngles, &vecForward, nullptr, nullptr );
 
 	float flDiameter = sqrt( CollisionProp()->OBBSize().x * CollisionProp()->OBBSize().x +
 		CollisionProp()->OBBSize().y * CollisionProp()->OBBSize().y );
@@ -1453,7 +1453,7 @@ void CBaseCombatCharacter::Weapon_DropAll( bool bDisallowWeaponPickup )
 			
 			IPhysicsObject *pObj = pWeapon->VPhysicsGetObject();
 			
-			if ( pObj != NULL )
+			if ( pObj != nullptr )
 			{	
 				pObj->SetGameFlags( FVPHYSICS_NO_PLAYER_PICKUP );
 			}
@@ -1470,7 +1470,7 @@ void CBaseCombatCharacter::Weapon_DropAll( bool bDisallowWeaponPickup )
 		// Throw a little more vigorously; it starts closer to the player
 		vecThrow *= random->RandomFloat( 800.0f, 1000.0f );
 
-		Weapon_Drop( pActiveWeapon, NULL, &vecThrow );
+		Weapon_Drop( pActiveWeapon, nullptr, &vecThrow );
 		pActiveWeapon->SetRemoveable( false );
 
 		// HACK: This hack is required to allow weapons to be disintegrated
@@ -1592,7 +1592,7 @@ void CBaseCombatCharacter::Weapon_Drop( CBaseCombatWeapon *pWeapon, const Vector
 			ConcatTransforms( transform, rootInvLocal, weaponMatrix );
 			MatrixAngles( weaponMatrix, angles, origin );
 			
-			pWeapon->Teleport( &origin, &angles, NULL );
+			pWeapon->Teleport( &origin, &angles, nullptr );
 		}
 		// Otherwise just set in front of me.
 		else 
@@ -1803,11 +1803,11 @@ bool CBaseCombatCharacter::Weapon_EquipAmmoOnly( CBaseCombatWeapon *pWeapon )
 //-----------------------------------------------------------------------------
 bool CBaseCombatCharacter::Weapon_SlotOccupied( CBaseCombatWeapon *pWeapon )
 {
-	if ( pWeapon == NULL )
+	if ( pWeapon == nullptr )
 		return false;
 
 	//Check to see if there's a resident weapon already in this slot
-	if ( Weapon_GetSlot( pWeapon->GetSlot() ) == NULL )
+	if ( Weapon_GetSlot( pWeapon->GetSlot() ) == nullptr )
 		return false;
 
 	return true;
@@ -1824,7 +1824,7 @@ CBaseCombatWeapon *CBaseCombatCharacter::Weapon_GetSlot( int slot ) const
 	// Check for that slot being occupied already
 	for ( int i=0; i < MAX_WEAPONS; i++ )
 	{
-		if ( m_hMyWeapons[i].Get() != NULL )
+		if ( m_hMyWeapons[i].Get() != nullptr )
 		{
 			// If the slots match, it's already occupied
 			if ( m_hMyWeapons[i]->GetSlot() == targetSlot )
@@ -1832,7 +1832,7 @@ CBaseCombatWeapon *CBaseCombatCharacter::Weapon_GetSlot( int slot ) const
 		}
 	}
 	
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1852,7 +1852,7 @@ CBaseCombatWeapon *CBaseCombatCharacter::Weapon_GetWpnForAmmo( int iAmmoIndex )
 			return weapon;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1924,7 +1924,7 @@ void CBaseCombatCharacter::RemoveAllWeapons()
 		if ( m_hMyWeapons[i] )
 		{
 			m_hMyWeapons[i]->Delete( );
-			m_hMyWeapons.Set( i, NULL );
+			m_hMyWeapons.Set( i, nullptr );
 		}
 	}
 }
@@ -2187,7 +2187,7 @@ void CBaseCombatCharacter::AddClassRelationship ( Class_T class_type, Dispositio
 	int index = m_Relationship.AddToTail();
 	// Add the new class relationship to our relationship table
 	m_Relationship[index].classType		= class_type;
-	m_Relationship[index].entity		= NULL;
+	m_Relationship[index].entity		= nullptr;
 	m_Relationship[index].disposition	= disposition;
 	m_Relationship[index].priority		= ( priority != DEF_RELATIONSHIP_PRIORITY ) ? priority : 0;
 }
@@ -2384,7 +2384,7 @@ CBaseEntity *CBaseCombatCharacter::FindHealthItem( const Vector &vecPosition, co
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2421,7 +2421,7 @@ CBaseEntity *CBaseCombatCharacter::Weapon_FindUsable( const Vector &range )
 	bool bConservative = false;
 
 	CBaseCombatWeapon *weaponList[64];
-	CBaseCombatWeapon *pBestWeapon = NULL;
+	CBaseCombatWeapon *pBestWeapon = nullptr;
 
 	Vector mins = GetAbsOrigin() - range;
 	Vector maxs = GetAbsOrigin() + range;
@@ -2436,7 +2436,7 @@ CBaseEntity *CBaseCombatCharacter::Weapon_FindUsable( const Vector &range )
 
 		CBaseCombatWeapon *pWeapon = weaponList[i];
 		Assert(pWeapon);
-		pWeapon->GetVelocity( &velocity, NULL );
+		pWeapon->GetVelocity( &velocity, nullptr );
 
 		if ( pWeapon->CanBePickedUpByNPCs() == false )
 			continue;
@@ -2697,7 +2697,7 @@ void CBaseCombatCharacter::VPhysicsShadowCollision( int index, gamevcollisioneve
 	if ( vehicleOther )
 	{
 		CBaseCombatCharacter *pPassenger = vehicleOther->GetPassenger();
-		if ( pPassenger != NULL )
+		if ( pPassenger != nullptr )
 		{
 			// flag as vehicle damage
 			damageType |= DMG_VEHICLE;
@@ -2839,7 +2839,7 @@ CBaseEntity *CBaseCombatCharacter::FindMissTarget( void )
 
 	for ( int i = 0; i < numEnts; i++ )
 	{
-		if ( pEnts[i] == NULL )
+		if ( pEnts[i] == nullptr )
 			continue;
 
 		// New rule for this system. Don't shoot what the player won't see.
@@ -2860,7 +2860,7 @@ CBaseEntity *CBaseCombatCharacter::FindMissTarget( void )
 	}
 
 	if( numMissCandidates == 0 )
-		return NULL;
+		return nullptr;
 
 	return pMissCandidates[ random->RandomInt( 0, numMissCandidates - 1 ) ];
 }
@@ -2877,7 +2877,7 @@ bool CBaseCombatCharacter::ShouldShootMissTarget( CBaseCombatCharacter *pAttacke
 //-----------------------------------------------------------------------------
 void CBaseCombatCharacter::InputKilledNPC( inputdata_t &inputdata )
 {
-	OnKilledNPC( inputdata.pActivator ? inputdata.pActivator->MyCombatCharacterPointer() : NULL );
+	OnKilledNPC( inputdata.pActivator ? inputdata.pActivator->MyCombatCharacterPointer() : nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -2993,7 +2993,7 @@ void CBaseCombatCharacter::UpdateLastKnownArea( void )
 	if ( nb_last_area_update_tolerance.GetFloat() > 0.0f )
 	{
 		// skip this test if we're not standing on the world (ie: elevators that move us)
-		if ( GetGroundEntity() == NULL || GetGroundEntity()->IsWorld() )
+		if ( GetGroundEntity() == nullptr || GetGroundEntity()->IsWorld() )
 		{
 			if ( m_lastNavArea && m_NavAreaUpdateMonitor.IsMarkSet() && !m_NavAreaUpdateMonitor.TargetMoved( this ) )
 				return;
@@ -3046,13 +3046,13 @@ bool CBaseCombatCharacter::IsAreaTraversable( const CNavArea *area ) const
 //-----------------------------------------------------------------------------
 void CBaseCombatCharacter::ClearLastKnownArea( void )
 {
-	OnNavAreaChanged( NULL, m_lastNavArea );
+	OnNavAreaChanged( nullptr, m_lastNavArea );
 	
 	if ( m_lastNavArea )
 	{
 		m_lastNavArea->DecrementPlayerCount( m_registeredNavTeam, entindex() );
-		m_lastNavArea->OnExit( this, NULL );
-		m_lastNavArea = NULL;
+		m_lastNavArea->OnExit( this, nullptr );
+		m_lastNavArea = nullptr;
 		m_registeredNavTeam = TEAM_INVALID;
 	}
 }

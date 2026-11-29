@@ -319,7 +319,7 @@ void TE_TFParticleEffect( IRecipientFilter &filter, float flDelay, const char *p
 //-----------------------------------------------------------------------------
 void TE_TFParticleEffect( IRecipientFilter &filter, float flDelay, const char *pszParticleName, Vector vecOrigin, QAngle vecAngles, CBaseEntity *pEntity /*= NULL*/, ParticleAttachment_t eAttachType /*= PATTACH_CUSTOMORIGIN*/ )
 {
-	TE_TFParticleEffectComplex( filter, flDelay, pszParticleName, vecOrigin, vecAngles, NULL, NULL, pEntity, eAttachType );
+	TE_TFParticleEffectComplex( filter, flDelay, pszParticleName, vecOrigin, vecAngles, nullptr, nullptr, pEntity, eAttachType );
 }
 
 //-----------------------------------------------------------------------------

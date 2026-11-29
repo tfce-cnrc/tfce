@@ -54,7 +54,7 @@ void CBlueprintPanel::SetObjectInfo( const CObjectInfo* pNewInfo )
 {
 	m_pObjectInfo = pNewInfo;
 
-	bool bVisible = pNewInfo != NULL;
+	bool bVisible = pNewInfo != nullptr;
 
 	if ( m_pItemNameLabel )
 	{

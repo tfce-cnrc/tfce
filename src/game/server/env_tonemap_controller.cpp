@@ -140,7 +140,7 @@ void CEnvTonemapController::InputBlendTonemapScale( inputdata_t &inputdata )
 	m_flBlendTonemapEnd = atof( pszParam );
 
 	// Get the blend time
-	pszParam = strtok(NULL," ");
+	pszParam = strtok(nullptr," ");
 	if ( !pszParam || !pszParam[0] )
 	{
 		Warning("%s (%s) received BlendTonemapScale input without a blend time. Syntax: <target tonemap scale> <blend time>\n", GetClassname(), GetDebugName() );

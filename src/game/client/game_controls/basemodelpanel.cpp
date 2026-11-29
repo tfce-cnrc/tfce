@@ -45,9 +45,9 @@ DECLARE_BUILD_FACTORY( CModelPanel );
 CModelPanel::CModelPanel( vgui::Panel *pParent, const char *pName ) : vgui::EditablePanel( pParent, pName )
 {
 	m_nFOV = 54;
-	m_hModel = NULL;
-	m_pModelInfo = NULL;
-	m_hScene = NULL;
+	m_hModel = nullptr;
+	m_pModelInfo = nullptr;
+	m_hScene = nullptr;
 	m_iDefaultAnimation = 0;
 	m_bPanelDirty = true;
 	m_bStartFramed = false;
@@ -64,7 +64,7 @@ CModelPanel::~CModelPanel()
 	if ( m_pModelInfo )
 	{
 		delete m_pModelInfo;
-		m_pModelInfo = NULL;
+		m_pModelInfo = nullptr;
 	}
 
 	DeleteVCDData();
@@ -83,7 +83,7 @@ void CModelPanel::ApplySettings( KeyValues *inResourceData )
 	m_bAllowOffscreen = inResourceData->GetInt( "allow_offscreen", false );
 
 	// do we have a valid "model" section in the .res file?
-	for ( KeyValues *pData = inResourceData->GetFirstSubKey() ; pData != NULL ; pData = pData->GetNextKey() )
+	for ( KeyValues *pData = inResourceData->GetFirstSubKey() ; pData != nullptr ; pData = pData->GetNextKey() )
 	{
 		if ( !Q_stricmp( pData->GetName(), "model" ) )
 		{
@@ -116,7 +116,7 @@ void CModelPanel::ParseModelInfo( KeyValues *inResourceData )
 	if ( m_pModelInfo )
 	{
 		delete m_pModelInfo;
-		m_pModelInfo = NULL;
+		m_pModelInfo = nullptr;
 	}
 
 	m_pModelInfo = new CModelPanelModelInfo;
@@ -134,7 +134,7 @@ void CModelPanel::ParseModelInfo( KeyValues *inResourceData )
 	m_pModelInfo->m_bUseSpotlight = ( inResourceData->GetInt( "spotlight", 0 ) == 1 );
 	m_pModelInfo->m_vecViewportOffset.Init();
 
-	for ( KeyValues *pData = inResourceData->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+	for ( KeyValues *pData = inResourceData->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 	{
 		if ( !Q_stricmp( pData->GetName(), "animation" ) )
 		{
@@ -174,7 +174,7 @@ void CModelPanel::OnAddAnimation( KeyValues *pData )
 		pAnimation->m_pszActivity = ReadAndAllocStringValue( pData, "activity" );
 		pAnimation->m_bDefault = ( pData->GetInt( "default", 0 ) == 1 );
 
-		for ( KeyValues *pAnimData = pData->GetFirstSubKey(); pAnimData != NULL; pAnimData = pAnimData->GetNextKey() )
+		for ( KeyValues *pAnimData = pData->GetFirstSubKey(); pAnimData != nullptr; pAnimData = pAnimData->GetNextKey() )
 		{
 			if ( !Q_stricmp( pAnimData->GetName(), "pose_parameters" ) )
 			{
@@ -272,7 +272,7 @@ void CModelPanel::DeleteVCDData( void )
 		m_hScene->StopClientOnlyScene();
 
 		m_hScene->Remove();
-		m_hScene = NULL;
+		m_hScene = nullptr;
 	}
 }
 
@@ -324,7 +324,7 @@ void CModelPanel::DeleteModelData( void )
 	if ( m_hModel.Get() )
 	{
 		m_hModel->Remove();
-		m_hModel = NULL;
+		m_hModel = nullptr;
 		m_flFrameDistance = 0;
 	}
 
@@ -344,7 +344,7 @@ void CModelPanel::DeleteModelData( void )
 const char *CModelPanel::GetModelName( void )
 {
 	if ( !m_pModelInfo )
-		return NULL;
+		return nullptr;
 
 	// check to see if we want to use a HWM model
 	if ( UseHWMorphModels() )
@@ -448,7 +448,7 @@ void CModelPanel::SetupModel( void )
 
 			if ( pAnim->m_pPoseParameters )
 			{
-				for ( KeyValues *pData = pAnim->m_pPoseParameters->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+				for ( KeyValues *pData = pAnim->m_pPoseParameters->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 				{
 					const char *pName = pData->GetName();
 					float flValue = pData->GetFloat();
@@ -503,12 +503,12 @@ void CModelPanel::InitCubeMaps()
 	// Deal with the default cubemap
 	if ( g_pMaterialSystemHardwareConfig->GetHDREnabled() )
 	{
-		pCubemapTexture = materials->FindTexture( "editor/cubemap.hdr", NULL, true );
+		pCubemapTexture = materials->FindTexture( "editor/cubemap.hdr", nullptr, true );
 		m_DefaultHDREnvCubemap.Init( pCubemapTexture );
 	}
 	else
 	{
-		pCubemapTexture = materials->FindTexture( "editor/cubemap", NULL, true );
+		pCubemapTexture = materials->FindTexture( "editor/cubemap", nullptr, true );
 		m_DefaultEnvCubemap.Init( pCubemapTexture );
 	}
 }
@@ -646,7 +646,7 @@ void CModelPanel::Paint()
 	};
 
 	g_pStudioRender->SetAmbientLightColors( white );
-	g_pStudioRender->SetLocalLights( 0, NULL );
+	g_pStudioRender->SetLocalLights( 0, nullptr );
 
 	if ( m_pModelInfo->m_bUseSpotlight )
 	{
@@ -657,7 +657,7 @@ void CModelPanel::Paint()
 	}
 
 	Frustum dummyFrustum;
-	render->Push3DView( view, 0, NULL, dummyFrustum );
+	render->Push3DView( view, 0, nullptr, dummyFrustum );
 
 	modelrender->SuppressEngineLighting( true );
 	float color[3] = { 1.0f, 1.0f, 1.0f };
@@ -677,7 +677,7 @@ void CModelPanel::Paint()
 	
 	render->PopView( dummyFrustum );
 
-	pRenderContext->BindLocalCubemap( NULL );
+	pRenderContext->BindLocalCubemap( nullptr );
 
 	/*
 	vgui::surface()->DrawSetColor( Color(0,0,0,255) );
@@ -708,7 +708,7 @@ int CModelPanel::FindAnimByName( const char *pszName )
 bool CModelPanel::SetSequence( const char *pszName )
 {
 	bool bRetVal = false;
-	const char *pszAnim = NULL;
+	const char *pszAnim = nullptr;
 
 	MDLCACHE_CRITICAL_SECTION();
 

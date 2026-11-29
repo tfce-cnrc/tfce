@@ -82,7 +82,7 @@ public:
 
 	// If rect is not specified, reconstruct all bits, otherwise just
 	// reconstruct a subrect.
-	virtual void Download( Rect_t *pRect = 0, int nAdditionalCreationFlags = 0 ) = 0;
+	virtual void Download( Rect_t *pRect = nullptr, int nAdditionalCreationFlags = 0 ) = 0;
 
 	// Uses for stats. . .get the approximate size of the texture in it's current format.
 	virtual int GetApproximateVidMemBytes( void ) const = 0;
@@ -133,7 +133,7 @@ public:
 	virtual void SetErrorTexture( bool bIsErrorTexture ) = 0;
 
 	// Download textures, except return true if we were successful and false if we were not.
-	virtual bool BDownload( Rect_t *pRect = 0, int nAdditionalCreationFlags = 0 ) = 0;
+	virtual bool BDownload( Rect_t *pRect = nullptr, int nAdditionalCreationFlags = 0 ) = 0;
 };
 
 

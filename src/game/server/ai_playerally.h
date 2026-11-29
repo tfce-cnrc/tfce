@@ -305,7 +305,7 @@ public:
 	// Speech & Acting
 	//---------------------------------
 	CBaseEntity	*EyeLookTarget( void ) override;		// Override to look at talk target
-	CBaseEntity	*FindNamedEntity( const char *pszName, IEntityFindFilter *pFilter = NULL ) override;
+	CBaseEntity	*FindNamedEntity( const char *pszName, IEntityFindFilter *pFilter = nullptr ) override;
 
 	CBaseEntity *FindSpeechTarget( int flags );
 	virtual bool IsValidSpeechTarget( int flags, CBaseEntity *pEntity );
@@ -345,7 +345,7 @@ public:
 
 	//---------------------------------
 	
-	void		DeferAllIdleSpeech( float flDelay = -1, CAI_BaseNPC *pIgnore = NULL );
+	void		DeferAllIdleSpeech( float flDelay = -1, CAI_BaseNPC *pIgnore = nullptr );
 
 	//---------------------------------
 	
@@ -359,7 +359,7 @@ public:
 	
 	bool		ShouldSpeakRandom( AIConcept_t concept, int iChance );
 	bool		IsAllowedToSpeak( AIConcept_t concept, bool bRespondingToPlayer = false );
-	virtual bool SpeakIfAllowed( AIConcept_t concept, const char *modifiers = NULL, bool bRespondingToPlayer = false, char *pszOutResponseChosen = NULL, size_t bufsize = 0 );
+	virtual bool SpeakIfAllowed( AIConcept_t concept, const char *modifiers = nullptr, bool bRespondingToPlayer = false, char *pszOutResponseChosen = nullptr, size_t bufsize = 0 );
 	void		ModifyOrAppendCriteria( AI_CriteriaSet& set ) override;
 
 	//---------------------------------

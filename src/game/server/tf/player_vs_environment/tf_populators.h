@@ -61,7 +61,7 @@ public:
 	IPopulator( CPopulationManager *manager )
 	{
 		m_manager = manager;
-		m_spawner = NULL;
+		m_spawner = nullptr;
 	}
 
 	virtual ~IPopulator()
@@ -70,7 +70,7 @@ public:
 		{
 			delete m_spawner;
 		}
-		m_spawner = NULL;
+		m_spawner = nullptr;
 	}
 
 	[[nodiscard]] virtual bool Parse( KeyValues *data ) = 0;

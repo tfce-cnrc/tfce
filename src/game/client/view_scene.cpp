@@ -108,7 +108,7 @@ void UpdateFullScreenDepthTexture( void )
 	ITexture *pDepthTex = GetFullFrameDepthTexture();
 	CMatRenderContextPtr pRenderContext( materials );
 
-	pRenderContext->CopyRenderTargetToTextureEx( pDepthTex, 0, NULL, NULL );
+	pRenderContext->CopyRenderTargetToTextureEx( pDepthTex, 0, nullptr, nullptr );
 
 	pRenderContext->SetFullScreenDepthTextureValidityFlag( true );
 
@@ -116,11 +116,11 @@ void UpdateFullScreenDepthTexture( void )
 	{
 		IMaterial *pMaterial = materials->FindMaterial( "debug/showz", TEXTURE_GROUP_OTHER, true );
 		pMaterial->IncrementReferenceCount();
-		IMaterialVar *BaseTextureVar = pMaterial->FindVar( "$basetexture", NULL, false );
-		IMaterialVar *pDepthInAlpha = NULL;
+		IMaterialVar *BaseTextureVar = pMaterial->FindVar( "$basetexture", nullptr, false );
+		IMaterialVar *pDepthInAlpha = nullptr;
 		if( IsPC() )
 		{
-			pDepthInAlpha = pMaterial->FindVar( "$ALPHADEPTH", NULL, false );
+			pDepthInAlpha = pMaterial->FindVar( "$ALPHADEPTH", nullptr, false );
 			pDepthInAlpha->SetIntValue( 1 );
 		}
 		

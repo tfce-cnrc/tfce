@@ -11,7 +11,7 @@
 class CEyeballBossEmote : public Action< CEyeballBoss >
 {
 public:
-	CEyeballBossEmote( int animationSequence, const char *soundName, Action< CEyeballBoss > *nextAction = NULL );
+	CEyeballBossEmote( int animationSequence, const char *soundName, Action< CEyeballBoss > *nextAction = nullptr );
 	virtual ~CEyeballBossEmote() { }
 
 	ActionResult< CEyeballBoss >	OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction ) override;

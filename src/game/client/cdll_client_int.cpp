@@ -168,47 +168,47 @@ extern vgui::IInputInternal *g_InputInternal;
 extern IClientMode *GetClientModeNormal();
 
 // IF YOU ADD AN INTERFACE, EXTERN IT IN THE HEADER FILE.
-IVEngineClient	*engine = NULL;
-IVModelRender *modelrender = NULL;
-IVEfx *effects = NULL;
-IVRenderView *render = NULL;
-IVDebugOverlay *debugoverlay = NULL;
-IMaterialSystemStub *materials_stub = NULL;
-IDataCache *datacache = NULL;
-IVModelInfoClient *modelinfo = NULL;
-IEngineVGui *enginevgui = NULL;
-INetworkStringTableContainer *networkstringtable = NULL;
-ISpatialPartition* partition = NULL;
-IFileSystem *filesystem = NULL;
-IShadowMgr *shadowmgr = NULL;
-IStaticPropMgrClient *staticpropmgr = NULL;
-IEngineSound *enginesound = NULL;
-IUniformRandomStream *random = NULL;
+IVEngineClient	*engine = nullptr;
+IVModelRender *modelrender = nullptr;
+IVEfx *effects = nullptr;
+IVRenderView *render = nullptr;
+IVDebugOverlay *debugoverlay = nullptr;
+IMaterialSystemStub *materials_stub = nullptr;
+IDataCache *datacache = nullptr;
+IVModelInfoClient *modelinfo = nullptr;
+IEngineVGui *enginevgui = nullptr;
+INetworkStringTableContainer *networkstringtable = nullptr;
+ISpatialPartition* partition = nullptr;
+IFileSystem *filesystem = nullptr;
+IShadowMgr *shadowmgr = nullptr;
+IStaticPropMgrClient *staticpropmgr = nullptr;
+IEngineSound *enginesound = nullptr;
+IUniformRandomStream *random = nullptr;
 static CGaussianRandomStream s_GaussianRandomStream;
 CGaussianRandomStream *randomgaussian = &s_GaussianRandomStream;
-ISharedGameRules *sharedgamerules = NULL;
-IEngineTrace *enginetrace = NULL;
-IGameUIFuncs *gameuifuncs = NULL;
-IGameEventManager2 *gameeventmanager = NULL;
-ISoundEmitterSystemBase *soundemitterbase = NULL;
-IInputSystem *inputsystem = NULL;
-ISceneFileCache *scenefilecache = NULL;
-IXboxSystem *xboxsystem = NULL;	// Xbox 360 only
-IMatchmaking *matchmaking = NULL;
-IUploadGameStats *gamestatsuploader = NULL;
-IClientReplayContext *g_pClientReplayContext = NULL;
+ISharedGameRules *sharedgamerules = nullptr;
+IEngineTrace *enginetrace = nullptr;
+IGameUIFuncs *gameuifuncs = nullptr;
+IGameEventManager2 *gameeventmanager = nullptr;
+ISoundEmitterSystemBase *soundemitterbase = nullptr;
+IInputSystem *inputsystem = nullptr;
+ISceneFileCache *scenefilecache = nullptr;
+IXboxSystem *xboxsystem = nullptr;	// Xbox 360 only
+IMatchmaking *matchmaking = nullptr;
+IUploadGameStats *gamestatsuploader = nullptr;
+IClientReplayContext *g_pClientReplayContext = nullptr;
 #if defined( REPLAY_ENABLED )
-IReplayManager *g_pReplayManager = NULL;
-IReplayMovieManager *g_pReplayMovieManager = NULL;
-IReplayScreenshotManager *g_pReplayScreenshotManager = NULL;
-IReplayPerformanceManager *g_pReplayPerformanceManager = NULL;
-IReplayPerformanceController *g_pReplayPerformanceController = NULL;
-IEngineReplay *g_pEngineReplay = NULL;
-IEngineClientReplay *g_pEngineClientReplay = NULL;
-IReplaySystem *g_pReplay = NULL;
+IReplayManager *g_pReplayManager = nullptr;
+IReplayMovieManager *g_pReplayMovieManager = nullptr;
+IReplayScreenshotManager *g_pReplayScreenshotManager = nullptr;
+IReplayPerformanceManager *g_pReplayPerformanceManager = nullptr;
+IReplayPerformanceController *g_pReplayPerformanceController = nullptr;
+IEngineReplay *g_pEngineReplay = nullptr;
+IEngineClientReplay *g_pEngineClientReplay = nullptr;
+IReplaySystem *g_pReplay = nullptr;
 #endif
 
-IHaptics* haptics = NULL;// NVNT haptics system interface singleton
+IHaptics* haptics = nullptr;// NVNT haptics system interface singleton
 
 IGameSystem *SoundEmitterSystem();
 IGameSystem *ToolFrameworkClientSystem();
@@ -248,17 +248,17 @@ void ProcessCacheUsedMaterials()
 }
 
 // String tables
-INetworkStringTable *g_pStringTableParticleEffectNames = NULL;
-INetworkStringTable *g_StringTableEffectDispatch = NULL;
-INetworkStringTable *g_StringTableVguiScreen = NULL;
-INetworkStringTable *g_pStringTableMaterials = NULL;
-INetworkStringTable *g_pStringTableInfoPanel = NULL;
-INetworkStringTable *g_pStringTableClientSideChoreoScenes = NULL;
-INetworkStringTable *g_pStringTableServerMapCycle = NULL;
+INetworkStringTable *g_pStringTableParticleEffectNames = nullptr;
+INetworkStringTable *g_StringTableEffectDispatch = nullptr;
+INetworkStringTable *g_StringTableVguiScreen = nullptr;
+INetworkStringTable *g_pStringTableMaterials = nullptr;
+INetworkStringTable *g_pStringTableInfoPanel = nullptr;
+INetworkStringTable *g_pStringTableClientSideChoreoScenes = nullptr;
+INetworkStringTable *g_pStringTableServerMapCycle = nullptr;
 
 #ifdef TF_CLIENT_DLL
-INetworkStringTable *g_pStringTableServerPopFiles = NULL;
-INetworkStringTable *g_pStringTableServerMapCycleMvM = NULL;
+INetworkStringTable *g_pStringTableServerPopFiles = nullptr;
+INetworkStringTable *g_pStringTableServerMapCycleMvM = nullptr;
 #endif
 
 static CGlobalVarsBase dummyvars( true );
@@ -271,7 +271,7 @@ extern CViewRender g_DefaultViewRender;
 
 extern void StopAllRumbleEffects( void );
 
-static C_BaseEntityClassList *s_pClassLists = NULL;
+static C_BaseEntityClassList *s_pClassLists = nullptr;
 C_BaseEntityClassList::C_BaseEntityClassList()
 {
 	m_pNextClassList = s_pClassLists;
@@ -320,7 +320,7 @@ bool g_bLevelInitialized;
 bool g_bTextMode = false;
 
 
-static ConVar *g_pcv_ThreadMode = NULL;
+static ConVar *g_pcv_ThreadMode = nullptr;
 
 //-----------------------------------------------------------------------------
 // Purpose: interface for gameui to modify voice bans
@@ -390,7 +390,7 @@ public:
 	const char *GetOperationString() override
 	{
 		// Operations are not run by the mod
-		return NULL;
+		return nullptr;
 	}
 };
 
@@ -747,7 +747,7 @@ const char *GetMaterialNameFromIndex( int nIndex )
 	}
 	else
 	{
-		return NULL;
+		return nullptr;
 	}
 }
 
@@ -816,7 +816,7 @@ extern IGameSystem *ViewportClientSystem();
 
 
 //-----------------------------------------------------------------------------
-ISourceVirtualReality *g_pSourceVR = NULL;
+ISourceVirtualReality *g_pSourceVR = nullptr;
 
 // Purpose: Called when the DLL is first loaded.
 // Input  : engineFactory - 
@@ -847,57 +847,57 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 
 	// We aren't happy unless we get all of our interfaces.
 	// please don't collapse this into one monolithic boolean expression (impossible to debug)
-	if ( (engine = (IVEngineClient *)appSystemFactory( VENGINE_CLIENT_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (engine = (IVEngineClient *)appSystemFactory( VENGINE_CLIENT_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (modelrender = (IVModelRender *)appSystemFactory( VENGINE_HUDMODEL_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (modelrender = (IVModelRender *)appSystemFactory( VENGINE_HUDMODEL_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (effects = (IVEfx *)appSystemFactory( VENGINE_EFFECTS_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (effects = (IVEfx *)appSystemFactory( VENGINE_EFFECTS_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (enginetrace = (IEngineTrace *)appSystemFactory( INTERFACEVERSION_ENGINETRACE_CLIENT, NULL )) == NULL )
+	if ( (enginetrace = (IEngineTrace *)appSystemFactory( INTERFACEVERSION_ENGINETRACE_CLIENT, nullptr )) == nullptr )
 		return false;
-	if ( (render = (IVRenderView *)appSystemFactory( VENGINE_RENDERVIEW_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (render = (IVRenderView *)appSystemFactory( VENGINE_RENDERVIEW_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (debugoverlay = (IVDebugOverlay *)appSystemFactory( VDEBUG_OVERLAY_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (debugoverlay = (IVDebugOverlay *)appSystemFactory( VDEBUG_OVERLAY_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (datacache = (IDataCache*)appSystemFactory(DATACACHE_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (datacache = (IDataCache*)appSystemFactory(DATACACHE_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
 	if ( !mdlcache )
 		return false;
-	if ( (modelinfo = (IVModelInfoClient *)appSystemFactory(VMODELINFO_CLIENT_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (modelinfo = (IVModelInfoClient *)appSystemFactory(VMODELINFO_CLIENT_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (enginevgui = (IEngineVGui *)appSystemFactory(VENGINE_VGUI_VERSION, NULL )) == NULL )
+	if ( (enginevgui = (IEngineVGui *)appSystemFactory(VENGINE_VGUI_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (networkstringtable = (INetworkStringTableContainer *)appSystemFactory(INTERFACENAME_NETWORKSTRINGTABLECLIENT,NULL)) == NULL )
+	if ( (networkstringtable = (INetworkStringTableContainer *)appSystemFactory(INTERFACENAME_NETWORKSTRINGTABLECLIENT,nullptr)) == nullptr )
 		return false;
-	if ( (::partition = (ISpatialPartition *)appSystemFactory(INTERFACEVERSION_SPATIALPARTITION, NULL)) == NULL )
+	if ( (::partition = (ISpatialPartition *)appSystemFactory(INTERFACEVERSION_SPATIALPARTITION, nullptr)) == nullptr )
 		return false;
-	if ( (shadowmgr = (IShadowMgr *)appSystemFactory(ENGINE_SHADOWMGR_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (shadowmgr = (IShadowMgr *)appSystemFactory(ENGINE_SHADOWMGR_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (staticpropmgr = (IStaticPropMgrClient *)appSystemFactory(INTERFACEVERSION_STATICPROPMGR_CLIENT, NULL)) == NULL )
+	if ( (staticpropmgr = (IStaticPropMgrClient *)appSystemFactory(INTERFACEVERSION_STATICPROPMGR_CLIENT, nullptr)) == nullptr )
 		return false;
-	if ( (enginesound = (IEngineSound *)appSystemFactory(IENGINESOUND_CLIENT_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (enginesound = (IEngineSound *)appSystemFactory(IENGINESOUND_CLIENT_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (filesystem = (IFileSystem *)appSystemFactory(FILESYSTEM_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (filesystem = (IFileSystem *)appSystemFactory(FILESYSTEM_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (random = (IUniformRandomStream *)appSystemFactory(VENGINE_CLIENT_RANDOM_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (random = (IUniformRandomStream *)appSystemFactory(VENGINE_CLIENT_RANDOM_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (gameuifuncs = (IGameUIFuncs * )appSystemFactory( VENGINE_GAMEUIFUNCS_VERSION, NULL )) == NULL )
+	if ( (gameuifuncs = (IGameUIFuncs * )appSystemFactory( VENGINE_GAMEUIFUNCS_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( (gameeventmanager = (IGameEventManager2 *)appSystemFactory(INTERFACEVERSION_GAMEEVENTSMANAGER2,NULL)) == NULL )
+	if ( (gameeventmanager = (IGameEventManager2 *)appSystemFactory(INTERFACEVERSION_GAMEEVENTSMANAGER2,nullptr)) == nullptr )
 		return false;
-	if ( (soundemitterbase = (ISoundEmitterSystemBase *)appSystemFactory(SOUNDEMITTERSYSTEM_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (soundemitterbase = (ISoundEmitterSystemBase *)appSystemFactory(SOUNDEMITTERSYSTEM_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (inputsystem = (IInputSystem *)appSystemFactory(INPUTSYSTEM_INTERFACE_VERSION, NULL)) == NULL )
+	if ( (inputsystem = (IInputSystem *)appSystemFactory(INPUTSYSTEM_INTERFACE_VERSION, nullptr)) == nullptr )
 		return false;
-	if ( (scenefilecache = (ISceneFileCache *)appSystemFactory( SCENE_FILE_CACHE_INTERFACE_VERSION, NULL )) == NULL )
+	if ( (scenefilecache = (ISceneFileCache *)appSystemFactory( SCENE_FILE_CACHE_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( ( gamestatsuploader = (IUploadGameStats *)appSystemFactory( INTERFACEVERSION_UPLOADGAMESTATS, NULL )) == NULL )
+	if ( ( gamestatsuploader = (IUploadGameStats *)appSystemFactory( INTERFACEVERSION_UPLOADGAMESTATS, nullptr )) == nullptr )
 		return false;
 
 #if defined( REPLAY_ENABLED )
-	if ( IsPC() && (g_pEngineReplay = (IEngineReplay *)appSystemFactory( ENGINE_REPLAY_INTERFACE_VERSION, NULL )) == NULL )
+	if ( IsPC() && (g_pEngineReplay = (IEngineReplay *)appSystemFactory( ENGINE_REPLAY_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
-	if ( IsPC() && (g_pEngineClientReplay = (IEngineClientReplay *)appSystemFactory( ENGINE_REPLAY_CLIENT_INTERFACE_VERSION, NULL )) == NULL )
+	if ( IsPC() && (g_pEngineClientReplay = (IEngineClientReplay *)appSystemFactory( ENGINE_REPLAY_CLIENT_INTERFACE_VERSION, nullptr )) == nullptr )
 		return false;
 #endif
 
@@ -907,7 +907,7 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 
 	// it's ok if this is NULL. That just means the sourcevr.dll wasn't found
 	if ( CommandLine()->CheckParm( "-vr" ) )
-		g_pSourceVR = (ISourceVirtualReality *)appSystemFactory(SOURCE_VIRTUAL_REALITY_INTERFACE_VERSION, NULL);
+		g_pSourceVR = (ISourceVirtualReality *)appSystemFactory(SOURCE_VIRTUAL_REALITY_INTERFACE_VERSION, nullptr);
 
 	factorylist_t factories;
 	factories.appSystemFactory = appSystemFactory;
@@ -927,7 +927,7 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 		g_MakingDevShots = true;
 
 	// Not fatal if the material system stub isn't around.
-	materials_stub = (IMaterialSystemStub*)appSystemFactory( MATERIAL_SYSTEM_STUB_INTERFACE_VERSION, NULL );
+	materials_stub = (IMaterialSystemStub*)appSystemFactory( MATERIAL_SYSTEM_STUB_INTERFACE_VERSION, nullptr );
 
 	if( !g_pMaterialSystemHardwareConfig )
 		return false;
@@ -1055,9 +1055,9 @@ bool CHLClient::ReplayInit( CreateInterfaceFn fnReplayFactory )
 #if defined( REPLAY_ENABLED )
 	if ( !IsPC() )
 		return false;
-	if ( (g_pReplay = (IReplaySystem *)fnReplayFactory( REPLAY_INTERFACE_VERSION, NULL ) ) == NULL )
+	if ( (g_pReplay = (IReplaySystem *)fnReplayFactory( REPLAY_INTERFACE_VERSION, nullptr ) ) == nullptr )
 		return false;
-	if ( (g_pClientReplayContext = g_pReplay->CL_GetContext()) == NULL )
+	if ( (g_pClientReplayContext = g_pReplay->CL_GetContext()) == nullptr )
 		return false;
 
 	return true;
@@ -1069,15 +1069,15 @@ bool CHLClient::ReplayInit( CreateInterfaceFn fnReplayFactory )
 bool CHLClient::ReplayPostInit()
 {
 #if defined( REPLAY_ENABLED )
-	if ( ( g_pReplayManager = g_pClientReplayContext->GetReplayManager() ) == NULL )
+	if ( ( g_pReplayManager = g_pClientReplayContext->GetReplayManager() ) == nullptr )
 		return false;
-	if ( ( g_pReplayScreenshotManager = g_pClientReplayContext->GetScreenshotManager() ) == NULL )
+	if ( ( g_pReplayScreenshotManager = g_pClientReplayContext->GetScreenshotManager() ) == nullptr )
 		return false;
-	if ( ( g_pReplayPerformanceManager = g_pClientReplayContext->GetPerformanceManager() ) == NULL )
+	if ( ( g_pReplayPerformanceManager = g_pClientReplayContext->GetPerformanceManager() ) == nullptr )
 		return false;
-	if ( ( g_pReplayPerformanceController = g_pClientReplayContext->GetPerformanceController() ) == NULL )
+	if ( ( g_pReplayPerformanceController = g_pClientReplayContext->GetPerformanceController() ) == nullptr )
 		return false;
-	if ( ( g_pReplayMovieManager = g_pClientReplayContext->GetMovieManager() ) == NULL )
+	if ( ( g_pReplayMovieManager = g_pClientReplayContext->GetMovieManager() ) == nullptr )
 		return false;
 	return true;
 #else
@@ -1151,7 +1151,7 @@ void CHLClient::Shutdown( void )
 	ConVar_Unregister();
 	DisconnectTier1Libraries( );
 
-	gameeventmanager = NULL;
+	gameeventmanager = nullptr;
 
 #if defined( WIN32 )
 	// NVNT Disconnect haptics system
@@ -1490,7 +1490,7 @@ void CHLClient::InvalidateMdlCache()
 //-----------------------------------------------------------------------------
 void CHLClient::View_Fade( ScreenFade_t *pSF )
 {
-	if ( pSF != NULL )
+	if ( pSF != nullptr )
 		vieweffects->Fade( *pSF );
 }
 
@@ -1591,17 +1591,17 @@ void CHLClient::LevelInitPostEntity( )
 //-----------------------------------------------------------------------------
 void CHLClient::ResetStringTablePointers()
 {
-	g_pStringTableParticleEffectNames = NULL;
-	g_StringTableEffectDispatch = NULL;
-	g_StringTableVguiScreen = NULL;
-	g_pStringTableMaterials = NULL;
-	g_pStringTableInfoPanel = NULL;
-	g_pStringTableClientSideChoreoScenes = NULL;
-	g_pStringTableServerMapCycle = NULL;
+	g_pStringTableParticleEffectNames = nullptr;
+	g_StringTableEffectDispatch = nullptr;
+	g_StringTableVguiScreen = nullptr;
+	g_pStringTableMaterials = nullptr;
+	g_pStringTableInfoPanel = nullptr;
+	g_pStringTableClientSideChoreoScenes = nullptr;
+	g_pStringTableServerMapCycle = nullptr;
 
 #ifdef TF_CLIENT_DLL
-	g_pStringTableServerPopFiles = NULL;
-	g_pStringTableServerMapCycleMvM = NULL;
+	g_pStringTableServerPopFiles = nullptr;
+	g_pStringTableServerMapCycleMvM = nullptr;
 #endif
 }
 
@@ -1761,7 +1761,7 @@ void OnParticleSystemStringTableChanged( void *object, INetworkStringTable *stri
 void OnVguiScreenTableChanged( void *object, INetworkStringTable *stringTable, int stringNumber, const char *newString, void const *newData )
 {
 	// Make sure this puppy is precached
-	vgui::Panel *pPanel = PanelMetaClassMgr()->CreatePanelMetaClass( newString, 100, NULL, NULL );
+	vgui::Panel *pPanel = PanelMetaClassMgr()->CreatePanelMetaClass( newString, 100, nullptr, nullptr );
 	if ( pPanel )
 		PanelMetaClassMgr()->DestroyPanelMetaClass( pPanel );
 }
@@ -1791,7 +1791,7 @@ void CHLClient::InstallStringTableCallback( const char *tableName )
 		g_StringTableVguiScreen = networkstringtable->FindTable( tableName );
 
 		// When the material list changes, we need to know immediately
-		g_StringTableVguiScreen->SetStringChangedCallback( NULL, OnVguiScreenTableChanged );
+		g_StringTableVguiScreen->SetStringChangedCallback( nullptr, OnVguiScreenTableChanged );
 	}
 	else if (!Q_strcasecmp(tableName, "Materials"))
 	{
@@ -1799,7 +1799,7 @@ void CHLClient::InstallStringTableCallback( const char *tableName )
 		g_pStringTableMaterials = networkstringtable->FindTable( tableName );
 
 		// When the material list changes, we need to know immediately
-		g_pStringTableMaterials->SetStringChangedCallback( NULL, OnMaterialStringTableChanged );
+		g_pStringTableMaterials->SetStringChangedCallback( nullptr, OnMaterialStringTableChanged );
 	}
 	else if ( !Q_strcasecmp( tableName, "EffectDispatch" ) )
 	{
@@ -1812,14 +1812,14 @@ void CHLClient::InstallStringTableCallback( const char *tableName )
 	else if ( !Q_strcasecmp( tableName, "Scenes" ) )
 	{
 		g_pStringTableClientSideChoreoScenes = networkstringtable->FindTable( tableName );
-		g_pStringTableClientSideChoreoScenes->SetStringChangedCallback( NULL, OnSceneStringTableChanged );
+		g_pStringTableClientSideChoreoScenes->SetStringChangedCallback( nullptr, OnSceneStringTableChanged );
 	}
 	else if ( !Q_strcasecmp( tableName, "ParticleEffectNames" ) )
 	{
 		g_pStringTableParticleEffectNames = networkstringtable->FindTable( tableName );
 		networkstringtable->SetAllowClientSideAddString( g_pStringTableParticleEffectNames, true );
 		// When the particle system list changes, we need to know immediately
-		g_pStringTableParticleEffectNames->SetStringChangedCallback( NULL, OnParticleSystemStringTableChanged );
+		g_pStringTableParticleEffectNames->SetStringChangedCallback( nullptr, OnParticleSystemStringTableChanged );
 	}
 	else if ( !Q_strcasecmp( tableName, "ServerMapCycle" ) )
 	{
@@ -1909,7 +1909,7 @@ void SimulateEntities()
 		VPROF_("C_BaseEntity::Simulate", 1, VPROF_BUDGETGROUP_CLIENT_SIM, false, BUDGETFLAG_CLIENT);
 		C_BaseEntityIterator iterator;
 		C_BaseEntity *pEnt;
-		while ( (pEnt = iterator.Next()) != NULL )
+		while ( (pEnt = iterator.Next()) != nullptr )
 		{
 			pEnt->Simulate();
 		}
@@ -2309,7 +2309,7 @@ void CHLClient::DispatchOnRestore()
 {
 	for ( int i = 0; i < g_RestoredEntities.Count(); i++ )
 	{
-		if ( g_RestoredEntities[i] != NULL )
+		if ( g_RestoredEntities[i] != nullptr )
 		{
 			MDLCACHE_CRITICAL_SECTION();
 			g_RestoredEntities[i]->OnRestore();
@@ -2522,7 +2522,7 @@ bool CHLClient::DisconnectAttempt( void )
 
 bool CHLClient::IsConnectedUserInfoChangeAllowed( IConVar *pCvar )
 {
-	return GameRules() ? GameRules()->IsConnectedUserInfoChangeAllowed( NULL ) : true;
+	return GameRules() ? GameRules()->IsConnectedUserInfoChangeAllowed( nullptr ) : true;
 }
 
 bool CHLClient::BHaveChatSuspensionInCurrentMatch()

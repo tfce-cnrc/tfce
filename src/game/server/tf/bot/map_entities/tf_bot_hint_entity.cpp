@@ -31,7 +31,7 @@ bool CBaseTFBotHintEntity::OwnerObjectHasNoOwner() const
 	if ( pOwner && pOwner->IsBaseObject() )
 	{
 		CBaseObject *pObj = static_cast< CBaseObject* >( pOwner );
-		if ( pObj->GetBuilder() == NULL )
+		if ( pObj->GetBuilder() == nullptr )
 		{
 			return true;
 		}

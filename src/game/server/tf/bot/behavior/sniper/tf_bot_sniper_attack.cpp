@@ -51,10 +51,10 @@ ActionResult< CTFBot >	CTFBotSniperAttack::Update( CTFBot *me, float interval )
 	if ( threat && !threat->GetEntity()->IsAlive() )
 	{
 		// he's dead
-		threat = NULL;
+		threat = nullptr;
 	}
 
-	if ( threat == NULL || !threat->IsVisibleInFOVNow() )
+	if ( threat == nullptr || !threat->IsVisibleInFOVNow() )
 	{
 		if ( m_lingerTimer.IsElapsed() )
 		{
@@ -175,7 +175,7 @@ bool CTFBotSniperAttack::IsImmediateThreat( const CBaseCombatCharacter *subject,
 	Vector to = subject->GetAbsOrigin() - threat->GetLastKnownPosition();
 	float threatRange = to.NormalizeInPlace();
 
-	if ( player == NULL )
+	if ( player == nullptr )
 	{
 		CObjectSentrygun *sentry = dynamic_cast< CObjectSentrygun * >( threat->GetEntity() );
 		if ( sentry )
@@ -241,5 +241,5 @@ const CKnownEntity *CTFBotSniperAttack::SelectMoreDangerousThreat( const INextBo
 	}
 
 	// both or neither are immediate threats - no preference
-	return NULL;
+	return nullptr;
 }

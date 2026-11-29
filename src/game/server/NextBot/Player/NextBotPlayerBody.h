@@ -66,14 +66,14 @@ public:
 	void AimHeadTowards( const Vector &lookAtPos, 
 								 LookAtPriorityType priority = BORING, 
 								 float duration = 0.0f,
-								 INextBotReply *replyWhenAimed = NULL,
-								 const char *reason = NULL ) override;		// aim the bot's head towards the given goal
+								 INextBotReply *replyWhenAimed = nullptr,
+								 const char *reason = nullptr ) override;		// aim the bot's head towards the given goal
 
 	void AimHeadTowards( CBaseEntity *subject,
 								 LookAtPriorityType priority = BORING, 
 								 float duration = 0.0f,
-								 INextBotReply *replyWhenAimed = NULL,
-								 const char *reason = NULL ) override;		// continually aim the bot's head towards the given subject
+								 INextBotReply *replyWhenAimed = nullptr,
+								 const char *reason = nullptr ) override;		// continually aim the bot's head towards the given subject
 
 	bool IsHeadAimingOnTarget( void ) const override;				// return true if the bot's head has achieved its most recent lookat target
 	bool IsHeadSteady( void ) const override;						// return true if head is not rapidly turning to look somewhere else

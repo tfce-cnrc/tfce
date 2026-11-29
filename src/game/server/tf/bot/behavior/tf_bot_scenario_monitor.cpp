@@ -214,7 +214,7 @@ Action< CTFBot > *CTFBotScenarioMonitor::DesiredScenarioAndClassAction( CTFBot *
 		return new CTFBotSeekAndDestroy;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 

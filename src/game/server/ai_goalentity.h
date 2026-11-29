@@ -34,7 +34,7 @@ public:
 	 	m_fStartActive(false),
 	 	m_SearchType(ST_ENTNAME),
 	 	m_iszConceptModifiers(NULL_STRING),
-	 	m_hGoalEntity(NULL),
+	 	m_hGoalEntity(nullptr),
 	 	m_flags( 0 )
 	{
 	}
@@ -156,7 +156,7 @@ inline CAI_BaseNPC *CAI_GoalEntity::GetActor( int iActor )
 	UpdateActors();
 	if (  m_actors.Count() > iActor )
 		return m_actors[iActor];
-	return NULL;
+	return nullptr;
 }
 
 //-------------------------------------

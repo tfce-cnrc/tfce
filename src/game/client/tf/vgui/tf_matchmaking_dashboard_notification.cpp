@@ -20,7 +20,7 @@ CTFDashboardNotification::CTFDashboardNotification( ENotificationType eType,
 													EAlignment eAlignment,
 													float flLifetime,
 													const char* pszName )
-	: BaseClass( NULL, pszName )
+	: BaseClass( nullptr, pszName )
 	, m_eType ( eType )
 	, m_eAlignment( eAlignment )
 {

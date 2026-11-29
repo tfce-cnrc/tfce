@@ -33,8 +33,8 @@ public:
 
 	CTFConditionList();
 
-	bool Add( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = NULL );
-	bool _Add( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = NULL );
+	bool Add( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = nullptr );
+	bool _Add( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = nullptr );
 	bool Remove( ETFCond type, bool ignore_duration=false );
 	bool _Remove( ETFCond type, bool ignore_duration=false );
 	void RemoveAll();
@@ -62,7 +62,7 @@ private:
 class CTFCondition
 {
 public:
-	CTFCondition( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = NULL );
+	CTFCondition( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = nullptr );
 	virtual ~CTFCondition();
 
 	virtual void Add( float duration );
@@ -96,7 +96,7 @@ private:
 class CTFCondition_CritBoost : public CTFCondition
 {
 public:
-	CTFCondition_CritBoost( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = NULL );
+	CTFCondition_CritBoost( ETFCond type, float duration, CTFPlayer* outer, CBaseEntity* provider = nullptr );
 
 	void OnAdded() override;
 	void OnRemoved() override;

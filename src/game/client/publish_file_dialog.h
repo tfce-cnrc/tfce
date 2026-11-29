@@ -133,7 +133,7 @@ protected:
 	virtual const char *GetFileTypes( eFilterType_t eType = IMPORT_FILTER_NONE ) { return "*.bsp"; }
 	virtual const char *GetFileTypeDescriptions( eFilterType_t eType = IMPORT_FILTER_NONE ) { return "BSP Files (*.bsp)"; }
 	virtual const char *GetResFile() const { return "PublishFileDialog.res"; }
-	virtual void ErrorMessage( ErrorCode_t errorCode, KeyValues *pkvTokens = NULL );
+	virtual void ErrorMessage( ErrorCode_t errorCode, KeyValues *pkvTokens = nullptr );
 	virtual void PopulateTags( SteamParamStringArray_t &strArray ) {}
 	virtual const char* GetStatusString( StatusCode_t statusCode );
 	virtual void ShowStatusWindow( StatusCode_t statusCode );

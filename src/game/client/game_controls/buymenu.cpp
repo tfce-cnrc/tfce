@@ -19,7 +19,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CBuyMenu::CBuyMenu(IViewPort *pViewPort) : WizardPanel( NULL, PANEL_BUY )
+CBuyMenu::CBuyMenu(IViewPort *pViewPort) : WizardPanel( nullptr, PANEL_BUY )
 {
 	SetScheme("ClientScheme");
 	SetTitle( "#Cstrike_Buy_Menu", true);

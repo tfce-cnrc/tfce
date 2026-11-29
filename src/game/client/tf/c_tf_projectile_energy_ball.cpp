@@ -27,7 +27,7 @@ END_NETWORK_TABLE()
 //-----------------------------------------------------------------------------
 C_TFProjectile_EnergyBall::C_TFProjectile_EnergyBall( void )
 {
-	pEffect = NULL;
+	pEffect = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -52,12 +52,12 @@ void C_TFProjectile_EnergyBall::CreateTrails( void )
 	if ( pEffect )
 	{
 		ParticleProp()->StopEmission( pEffect );
-		pEffect = NULL;
+		pEffect = nullptr;
 	}
 
 	bool bDeflected = m_iCachedDeflect != GetDeflected();
 
-	if ( pEffect == NULL )
+	if ( pEffect == nullptr )
 	{
 		ParticleProp()->Init( this );
 		pEffect = ParticleProp()->Create( GetTrailParticleName(), PATTACH_ABSORIGIN_FOLLOW, 0 );

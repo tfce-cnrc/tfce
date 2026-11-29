@@ -82,7 +82,7 @@ Panel* GetBackgroundDimmer()
 	{
 	public:
 		CDimmerButton()
-			:  Button( NULL, "DashboardDimmer", (const char*)NULL )
+			:  Button( nullptr, "DashboardDimmer", (const char*)nullptr )
 		{}
 
 		void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE
@@ -118,7 +118,7 @@ class CTooltipEditablePanel : public EditablePanel
 public:
 	DECLARE_CLASS_SIMPLE( CTooltipEditablePanel, EditablePanel );
 	CTooltipEditablePanel( EMMTooltips eTipType ) 
-		: EditablePanel( NULL, "TooltipPanel" ) 
+		: EditablePanel( nullptr, "TooltipPanel" ) 
 		, m_eTipType( eTipType )
 	{
 		vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx( enginevgui->GetPanel( PANEL_CLIENTDLL ), "resource/ClientScheme.res", "ClientScheme");
@@ -138,7 +138,7 @@ public:
 			case k_eLargeFont:	pKVCond->AddSubKey( new KeyValues( "if_large" ) ); break;
 		}
 		
-		LoadControlSettings( "resource/UI/MatchMakingTooltip.res", NULL, NULL, pKVCond );
+		LoadControlSettings( "resource/UI/MatchMakingTooltip.res", nullptr, nullptr, pKVCond );
 	}
 
 	void OnThink() OVERRIDE
@@ -165,7 +165,7 @@ CTFTextToolTip* GetDashboardTooltip( EMMTooltips eTipType )
 	class CTFDashboardTooltip : public CTFTextToolTip
 	{
 	public:
-		CTFDashboardTooltip() : CTFTextToolTip( NULL, NULL )
+		CTFDashboardTooltip() : CTFTextToolTip( nullptr, nullptr )
 		{}
 
 		void PerformLayout() OVERRIDE
@@ -234,7 +234,7 @@ void CDashboardSingletonManager::RecreateAll()
 		{
 			GetMMDashboardParentManager()->RemovePanel( m_pPanels[ i ] );
 			m_pPanels[ i ]->MarkForDeletion();
-			m_pPanels[ i ] = NULL;
+			m_pPanels[ i ] = nullptr;
 			GetPanel( (EMMDashboadSidePanel)i );
 		}
 	}
@@ -245,7 +245,7 @@ void CDashboardSingletonManager::RecreateAll()
 //-----------------------------------------------------------------------------
 CTFMatchmakingDashboard* GetMMDashboard()
 {
-	static CTFMatchmakingDashboard* s_pDashboardPanel = NULL;
+	static CTFMatchmakingDashboard* s_pDashboardPanel = nullptr;
 	if ( !s_pDashboardPanel )
 	{
 		s_pDashboardPanel = new CTFMatchmakingDashboard();
@@ -257,7 +257,7 @@ CTFMatchmakingDashboard* GetMMDashboard()
 
 
 CTFMatchmakingDashboard::CTFMatchmakingDashboard()
-	: CExpandablePanel( NULL, "MMDashboard" )
+	: CExpandablePanel( nullptr, "MMDashboard" )
 {
 	SetKeyBoardInputEnabled( false );
 	ivgui()->AddTickSignal( GetVPanel(), 0 );
@@ -268,10 +268,10 @@ CTFMatchmakingDashboard::CTFMatchmakingDashboard()
 
 	m_pTopBar = new EditablePanel( this, "TopBar" );
 	m_pQueuePanel = new EditablePanel( m_pTopBar, "QueueContainer" );
-	m_pPlayButton = new CExImageButton( m_pTopBar, "FindAGameButton", (const char*)NULL );
-	m_pResumeButton = new CExImageButton( m_pTopBar, "ResumeButton", (const char*)NULL );
-	m_pQuitButton = new CExImageButton( m_pTopBar, "QuitButton", (const char*)NULL );
-	m_pDisconnectButton = new CExImageButton( m_pTopBar, "DisconnectButton", (const char*)NULL );
+	m_pPlayButton = new CExImageButton( m_pTopBar, "FindAGameButton", (const char*)nullptr );
+	m_pResumeButton = new CExImageButton( m_pTopBar, "ResumeButton", (const char*)nullptr );
+	m_pQuitButton = new CExImageButton( m_pTopBar, "QuitButton", (const char*)nullptr );
+	m_pDisconnectButton = new CExImageButton( m_pTopBar, "DisconnectButton", (const char*)nullptr );
 
 	ListenForGameEvent( "gameui_hidden" );
 	ListenForGameEvent( "gameui_activated" );
@@ -308,7 +308,7 @@ Menu* CTFMatchmakingDashboard::ClearAndGetDashboardContextMenu()
 	if ( m_pContextMenu )
 	{
 		m_pContextMenu->MarkForDeletion();
-		m_pContextMenu = NULL;
+		m_pContextMenu = nullptr;
 	}
 
 	m_pContextMenu = new Menu( this, "DashboardContextMenu" );
@@ -571,7 +571,7 @@ void CTFMatchmakingDashboard::OnNotificationCleared( Panel* pPanel )
 	bool bCleared = false;
 	FOR_EACH_VEC_BACK( m_vecNotifications, i )
 	{
-		if( m_vecNotifications[ i ] == pPanel || m_vecNotifications[ i ].Get() == NULL )
+		if( m_vecNotifications[ i ] == pPanel || m_vecNotifications[ i ].Get() == nullptr )
 		{
 			m_vecNotifications.Remove( i );
 			bCleared = true;

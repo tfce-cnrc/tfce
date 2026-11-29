@@ -104,7 +104,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildTeleportExit::Update( CTFBot *me, floa
 
 	if ( m_hasPreciseBuildLocation )
 	{
-		me->GetBodyInterface()->AimHeadTowards( m_buildLocation, IBody::CRITICAL, 1.0f, NULL, "Looking toward my precise build location" );
+		me->GetBodyInterface()->AimHeadTowards( m_buildLocation, IBody::CRITICAL, 1.0f, nullptr, "Looking toward my precise build location" );
 
 		// directly create a teleporter exit at the precise position and orientation desired
 		CObjectTeleporter *myTeleporterExit = (CObjectTeleporter *)CreateEntityByName( "obj_teleporter" );
@@ -153,7 +153,7 @@ ActionResult< CTFBot >	CTFBotEngineerBuildTeleportExit::Update( CTFBot *me, floa
 
 				forward.z = 0.0f;
 
-				me->GetBodyInterface()->AimHeadTowards( me->EyePosition() - 100.0f * forward, IBody::CRITICAL, 1.0f, NULL, "Trying to place my teleport exit" );
+				me->GetBodyInterface()->AimHeadTowards( me->EyePosition() - 100.0f * forward, IBody::CRITICAL, 1.0f, nullptr, "Trying to place my teleport exit" );
 
 				m_searchTimer.Start( 1.0f );
 			}

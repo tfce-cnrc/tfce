@@ -79,11 +79,11 @@ C_BaseObject *CObjectControlPanel::GetOwningObject() const
 {
 	C_BaseEntity *pScreenEnt = GetEntity();
 	if (!pScreenEnt)
-		return NULL;
+		return nullptr;
 
 	C_BaseEntity *pObj = pScreenEnt->GetOwnerEntity();
 	if (!pObj)
-		return NULL;
+		return nullptr;
 
 	Assert( dynamic_cast<C_BaseObject*>(pObj) );
 	return static_cast<C_BaseObject*>(pObj);

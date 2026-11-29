@@ -326,7 +326,7 @@ bool CTFTeamStatusPlayerPanel::Update( void )
 //-----------------------------------------------------------------------------
 CTFTeamStatus::CTFTeamStatus( Panel *parent, const char *panelName ) : BaseClass( parent, panelName )
 {
-	m_pPlayerPanelKVs = NULL;
+	m_pPlayerPanelKVs = nullptr;
 	m_bReapplyPlayerPanelKVs = false;
 
 	Reset();
@@ -342,7 +342,7 @@ CTFTeamStatus::~CTFTeamStatus()
 	if ( m_pPlayerPanelKVs )
 	{
 		m_pPlayerPanelKVs->deleteThis();
-		m_pPlayerPanelKVs = NULL;
+		m_pPlayerPanelKVs = nullptr;
 	}
 }
 

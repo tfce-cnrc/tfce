@@ -50,7 +50,7 @@ ActionResult< CTFBot >	CTFBotSpyLurk::Update( CTFBot *me, float interval )
 		}
 	}
 
-	if ( me->GetEnemySentry() != NULL && !me->GetEnemySentry()->HasSapper() )
+	if ( me->GetEnemySentry() != nullptr && !me->GetEnemySentry()->HasSapper() )
 	{
 		return SuspendFor( new CTFBotSpySap( me->GetEnemySentry() ), "Sapping a Sentry" );
 	}

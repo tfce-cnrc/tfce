@@ -82,8 +82,8 @@ CTFPlayerDestructionLogic::CTFPlayerDestructionLogic()
 	m_nPointsOnPlayerDeath = 1;
 #endif // GAME_DLL
 
-	m_hRedTeamLeader = NULL;
-	m_hBlueTeamLeader = NULL;
+	m_hRedTeamLeader = nullptr;
+	m_hBlueTeamLeader = nullptr;
 
 	m_bUsingCountdownImage = false;
 
@@ -135,12 +135,12 @@ void CTFPlayerDestructionLogic::CalcTeamLeader( int iTeam )
 	// team leader's changed team, recalculate team leader for that team
 	if ( m_hRedTeamLeader.Get() && m_hRedTeamLeader.Get()->GetTeamNumber() != TF_TEAM_RED )
 	{
-		m_hRedTeamLeader = NULL;
+		m_hRedTeamLeader = nullptr;
 		CalcTeamLeader( TF_TEAM_RED );
 	}
 	if ( m_hBlueTeamLeader.Get() && m_hBlueTeamLeader.Get()->GetTeamNumber() != TF_TEAM_BLUE )
 	{
-		m_hBlueTeamLeader = NULL;
+		m_hBlueTeamLeader = nullptr;
 		CalcTeamLeader( TF_TEAM_BLUE );
 	}
 
@@ -160,23 +160,23 @@ void CTFPlayerDestructionLogic::CalcTeamLeader( int iTeam )
 	else
 	{
 		// reset team leader
-		pTeamLeader = NULL;
+		pTeamLeader = nullptr;
 		if ( iTeam == TF_TEAM_RED )
 		{
-			m_hRedTeamLeader = NULL;
+			m_hRedTeamLeader = nullptr;
 			UTIL_Remove( m_hRedDispenser );
-			m_hRedDispenser = NULL;
+			m_hRedDispenser = nullptr;
 		}
 		else
 		{
-			m_hBlueTeamLeader = NULL;
+			m_hBlueTeamLeader = nullptr;
 			UTIL_Remove( m_hBlueDispenser );
-			m_hBlueDispenser = NULL;
+			m_hBlueDispenser = nullptr;
 		}
 	}
 
 	// find new team leader
-	CTFPlayer *pNewTeamLeader = NULL;
+	CTFPlayer *pNewTeamLeader = nullptr;
 	FOR_EACH_VEC( playerVector, i )
 	{
 		CTFPlayer *pPlayer = playerVector[i];
@@ -198,7 +198,7 @@ void CTFPlayerDestructionLogic::CalcTeamLeader( int iTeam )
 	// set new leader
 	if ( pNewTeamLeader )
 	{
-		CObjectDispenser *pDispenser = NULL;
+		CObjectDispenser *pDispenser = nullptr;
 		if ( iTeam == TF_TEAM_RED )
 		{
 			m_hRedTeamLeader = pNewTeamLeader;
@@ -270,12 +270,12 @@ void CTFPlayerDestructionLogic::EvaluatePlayerCount()
 
 void CTFPlayerDestructionLogic::InputScoreRedPoints( inputdata_t& inputdata )
 {
-	ScorePoints( TF_TEAM_RED, 1, SCORE_CORES_COLLECTED, NULL );
+	ScorePoints( TF_TEAM_RED, 1, SCORE_CORES_COLLECTED, nullptr );
 }
 
 void CTFPlayerDestructionLogic::InputScoreBluePoints( inputdata_t& inputdata )
 {
-	ScorePoints( TF_TEAM_BLUE, 1, SCORE_CORES_COLLECTED, NULL );
+	ScorePoints( TF_TEAM_BLUE, 1, SCORE_CORES_COLLECTED, nullptr );
 }
 
 void CTFPlayerDestructionLogic::InputEnableMaxScoreUpdating( inputdata_t& inputdata )
@@ -303,7 +303,7 @@ void CTFPlayerDestructionLogic::InputSetCountdownTimer( inputdata_t& inputdata )
 	else
 	{
 		SetCountdownEndTime( -1.f );
-		SetThink( NULL );
+		SetThink( nullptr );
 	}
 }
 
@@ -316,7 +316,7 @@ void CTFPlayerDestructionLogic::CountdownThink( void )
 		{
 			m_OnCountdownTimerExpired.FireOutput( this, this );
 			m_flCountdownEndTime = -1.f;
-			SetThink( NULL );
+			SetThink( nullptr );
 			return;
 		}
 	}
@@ -355,7 +355,7 @@ void CTFPlayerDestructionLogic::InputSetPointsOnPlayerDeath( inputdata_t& inputd
 
 CObjectDispenser *CTFPlayerDestructionLogic::CreateDispenser( int iTeam )
 {
-	CPlayerDestructionDispenser *pDispenser = static_cast< CPlayerDestructionDispenser* >( CBaseEntity::CreateNoSpawn( "pd_dispenser", vec3_origin, vec3_angle, NULL ) );
+	CPlayerDestructionDispenser *pDispenser = static_cast< CPlayerDestructionDispenser* >( CBaseEntity::CreateNoSpawn( "pd_dispenser", vec3_origin, vec3_angle, nullptr ) );
 	pDispenser->ChangeTeam( iTeam );
 	pDispenser->SetObjectFlags( pDispenser->GetObjectFlags() | OF_DOESNT_HAVE_A_MODEL | OF_PLAYER_DESTRUCTION );
 	pDispenser->m_iUpgradeLevel = 1;
@@ -402,7 +402,7 @@ void CTFPlayerDestructionLogic::PlaySound( const char *pszSound, CTFPlayer *pPla
 	EmitSound_t params;
 	params.m_pSoundName = pszSound;
 	params.m_flSoundTime = 0;
-	params.m_pflSoundDuration = 0;
+	params.m_pflSoundDuration = nullptr;
 	params.m_SoundLevel = SNDLVL_70dB;
 	CPASFilter filter( pPlayer->GetAbsOrigin() );
 	pPlayer->EmitSound( filter, pPlayer->entindex(), params );

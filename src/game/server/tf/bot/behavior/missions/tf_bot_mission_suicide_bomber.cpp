@@ -36,7 +36,7 @@ ActionResult< CTFBot >	CTFBotMissionSuicideBomber::OnStart( CTFBot *me, Action< 
 
 	m_victim = me->GetMissionTarget();
 
-	if ( m_victim != NULL )
+	if ( m_victim != nullptr )
 	{
 		m_lastKnownVictimPosition = m_victim->GetAbsOrigin();
 	}
@@ -93,7 +93,7 @@ ActionResult< CTFBot >	CTFBotMissionSuicideBomber::Update( CTFBot *me, float int
 		return Continue();
 	}
 
-	if ( m_victim != NULL )
+	if ( m_victim != nullptr )
 	{
 		// update chase destination
 		if ( m_victim->IsAlive() && !m_victim->IsEffectActive( EF_NODRAW ) )
@@ -364,7 +364,7 @@ void CTFBotMissionSuicideBomber::Detonate( CTFBot *me )
 	if ( m_bWasKilled )
 	{
 		// increment num sentry killed this wave
-		CWave *pWave = g_pPopulationManager ? g_pPopulationManager->GetCurrentWave() : NULL;
+		CWave *pWave = g_pPopulationManager ? g_pPopulationManager->GetCurrentWave() : nullptr;
 		if ( pWave )
 		{
 			pWave->IncrementSentryBustersKilled();

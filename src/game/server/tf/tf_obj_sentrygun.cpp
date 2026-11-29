@@ -103,7 +103,7 @@ void* SendProxy_SendLocalObjectDataTable( const SendProp *pProp, const void *pSt
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_SendLocalObjectDataTable );
 
@@ -158,7 +158,7 @@ CObjectSentrygun::CObjectSentrygun()
 	m_flSentryRange = SENTRY_MAX_RANGE;
 	m_nShieldLevel.Set( SHIELD_NONE );
 
-	m_lastTeammateWrenchHit = NULL;
+	m_lastTeammateWrenchHit = nullptr;
 	m_lastTeammateWrenchHitTimer.Invalidate();
 
 	m_flScaledSentry = 1.0f;
@@ -196,11 +196,11 @@ void CObjectSentrygun::Spawn()
 	m_iAmmoType = GetAmmoDef()->Index( "TF_AMMO_PRIMARY" );
 
 	// Start searching for enemies
-	m_hEnemy = NULL;
+	m_hEnemy = nullptr;
 
 	m_flHeavyBulletResist = SENTRYGUN_MINIGUN_RESIST_LVL_1;
 
-	m_lastTeammateWrenchHit = NULL;
+	m_lastTeammateWrenchHit = nullptr;
 	m_lastTeammateWrenchHitTimer.Invalidate();
 
 	BaseClass::Spawn();
@@ -572,7 +572,7 @@ void CObjectSentrygun::FinishUpgrading( void )
 	BaseClass::FinishUpgrading();
 
 	m_iState.Set( SENTRY_STATE_SEARCHING );
-	m_hEnemy = NULL;
+	m_hEnemy = nullptr;
 
 	switch( m_iUpgradeLevel )
 	{
@@ -805,7 +805,7 @@ bool CObjectSentrygun::FindTarget()
 	Vector vecSegment;
 	Vector vecTargetCenter;
 	float flMinDist2 = m_flSentryRange * m_flSentryRange;
-	CBaseEntity *pTargetCurrent = NULL;
+	CBaseEntity *pTargetCurrent = nullptr;
 	CBaseEntity *pTargetOld = m_hEnemy.Get();
 	float flOldTargetDist2 = FLT_MAX;
 	bool bDummyTarget = false;
@@ -813,7 +813,7 @@ bool CObjectSentrygun::FindTarget()
 	// Sentry Decoy
 	// If we already have a sentry decoy target, keep shooting at it
 	// Otherwise look for a sentry decoy's first
-	if ( pTargetCurrent == NULL )
+	if ( pTargetCurrent == nullptr )
 	{
 		CTFTargetDummy *pDummy = dynamic_cast<CTFTargetDummy*>( pTargetOld );
 		if ( pDummy )
@@ -885,12 +885,12 @@ bool CObjectSentrygun::FindTarget()
 					}
 					else
 					{
-						m_hAutoAimTarget = NULL;
+						m_hAutoAimTarget = nullptr;
 					}
 				}
 				else
 				{
-					m_hAutoAimTarget = NULL;
+					m_hAutoAimTarget = nullptr;
 				}
 			}
 
@@ -904,7 +904,7 @@ bool CObjectSentrygun::FindTarget()
 			}
 			else
 			{
-				pTargetCurrent = NULL;
+				pTargetCurrent = nullptr;
 			}
 		}
 	}
@@ -917,7 +917,7 @@ bool CObjectSentrygun::FindTarget()
 	// is there an active truce?
 	bool bTruceActive = TFGameRules() && TFGameRules()->IsTruceActive();
 		
-	if ( ( pTargetCurrent == NULL ) && !bTruceActive )
+	if ( ( pTargetCurrent == nullptr ) && !bTruceActive )
 	{
 		// Sentries will try to target players first, then objects.  However, if the enemy held was an object it will continue
 		// to try and attack it first.
@@ -925,7 +925,7 @@ bool CObjectSentrygun::FindTarget()
 		for ( int iPlayer = 0; iPlayer < nTeamCount; ++iPlayer )
 		{
 			CTFPlayer *pTargetPlayer = static_cast<CTFPlayer*>( pTeam->GetPlayer( iPlayer ) );
-			if ( pTargetPlayer == NULL )
+			if ( pTargetPlayer == nullptr )
 				continue;
 
 			// Make sure the player is alive.
@@ -960,7 +960,7 @@ bool CObjectSentrygun::FindTarget()
 	}
 
 	// If we already have a target, don't check objects.
-	if ( pTargetCurrent == NULL )
+	if ( pTargetCurrent == nullptr )
 	{
 		// target non-player bots
 		CUtlVector< INextBot * > botVector;
@@ -985,7 +985,7 @@ bool CObjectSentrygun::FindTarget()
 			}
 		}
 
-		if ( ( pTargetCurrent == NULL ) && !bTruceActive )
+		if ( ( pTargetCurrent == nullptr ) && !bTruceActive )
 		{
 			// target objects
 			int nTeamObjectCount = pTeam->GetNumObjects();
@@ -1219,7 +1219,7 @@ void CObjectSentrygun::Attack()
 	if ( IsUsingReverseBuild() || !FindTarget() )
 	{
 		m_iState.Set( SENTRY_STATE_SEARCHING );
-		m_hEnemy = NULL;
+		m_hEnemy = nullptr;
 		return;
 	}
 
@@ -1305,7 +1305,7 @@ bool CObjectSentrygun::FireRocket()
 	if ( m_flNextRocketAttack >= gpGlobals->curtime || m_iAmmoRockets <= 0 )
 		return false;
 
-	if ( m_hEnemy.Get() == NULL )
+	if ( m_hEnemy.Get() == nullptr )
 		return false;
 
 	Vector vecAimDir;
@@ -1324,7 +1324,7 @@ bool CObjectSentrygun::FireRocket()
 	trace_t tr;
 
 	CTraceFilterSimple traceFilter( this, COLLISION_GROUP_NONE );
-	ITraceFilter *pFilterChain = NULL;
+	ITraceFilter *pFilterChain = nullptr;
 
 	CTraceFilterIgnoreFriendlyCombatItems traceFilterCombatItem( this, COLLISION_GROUP_NONE, GetTeamNumber() );
 	if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() )
@@ -1433,7 +1433,7 @@ bool CObjectSentrygun::Fire()
 			AddGesture( ACT_RANGE_ATTACK1 );
 		}
 
-		if ( m_hEnemy.Get() == NULL )
+		if ( m_hEnemy.Get() == nullptr )
 			return false;
 
 		Vector vecSrc;
@@ -1458,7 +1458,7 @@ bool CObjectSentrygun::Fire()
 		// on the eye position of the target ) then fire at the eye position
 		trace_t tr;
 		CTraceFilterSimple traceFilter( this, COLLISION_GROUP_NONE );
-		ITraceFilter *pFilterChain = NULL;
+		ITraceFilter *pFilterChain = nullptr;
 
 		CTraceFilterIgnoreFriendlyCombatItems traceFilterCombatItem( this, COLLISION_GROUP_NONE, GetTeamNumber() );
 		if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() )
@@ -1492,7 +1492,7 @@ bool CObjectSentrygun::Fire()
 		info.m_iTracerFreq = 1;
 		info.m_iShots = 1;
 		info.m_pAttacker = GetBuilder();
-		if ( info.m_pAttacker == NULL )
+		if ( info.m_pAttacker == nullptr )
 		{
 			info.m_pAttacker = this;
 		}
@@ -1539,7 +1539,7 @@ bool CObjectSentrygun::Fire()
 			EmitSound_t params;
 			params.m_pSoundName = "Building_MiniSentrygun.Fire";
 			params.m_flSoundTime = 0;
-			params.m_pflSoundDuration = 0;
+			params.m_pflSoundDuration = nullptr;
 			params.m_bWarnOnDirectWaveReference = true;
 			CPASAttenuationFilter filter( this, "Building_MiniSentrygun.Fire" );
 			EmitSound( filter, entindex(), params );
@@ -1834,7 +1834,7 @@ bool CObjectSentrygun::MoveTurret( void )
 			bReversed = true;
 		}
 
-		if ( m_hEnemy.Get() == NULL )
+		if ( m_hEnemy.Get() == nullptr )
 		{
 			if ( flDist > 30 )
 			{
@@ -1973,7 +1973,7 @@ void CObjectSentrygun::Killed( const CTakeDamageInfo &info )
 	if ( TFGameRules() && TFGameRules()->IsInTraining() )
 	{
 		CTFBotHintSentrygun *sentryHint;
-		for( sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( NULL, "bot_hint_sentrygun" ) );
+		for( sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( nullptr, "bot_hint_sentrygun" ) );
 			sentryHint;
 			sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( sentryHint, "bot_hint_sentrygun" ) ) )
 		{
@@ -2114,7 +2114,7 @@ void CObjectSentrygun::EmitSentrySound( IRecipientFilter& filter, int iEntIndex,
 	EmitSound_t params;
 	params.m_pSoundName = soundname;
 	params.m_flSoundTime = 0;
-	params.m_pflSoundDuration = 0;
+	params.m_pflSoundDuration = nullptr;
 	params.m_bWarnOnDirectWaveReference = true;
 	
 	if ( IsMiniBuilding() )
@@ -2137,7 +2137,7 @@ void CObjectSentrygun::EmitSentrySound( const char* soundname )
 	EmitSound_t params;
 	params.m_pSoundName = soundname;
 	params.m_flSoundTime = 0;
-	params.m_pflSoundDuration = 0;
+	params.m_pflSoundDuration = nullptr;
 	params.m_bWarnOnDirectWaveReference = true;
 	
 	if ( IsMiniBuilding() || m_flFireRate != 1.f )
@@ -2157,7 +2157,7 @@ void CObjectSentrygun::EmitSentrySound( const char* soundname )
 CTFPlayer *CObjectSentrygun::GetAssistingTeammate( float maxAssistDuration ) const
 {
 	if ( maxAssistDuration > 0.0f && ( !m_lastTeammateWrenchHitTimer.HasStarted() || m_lastTeammateWrenchHitTimer.IsGreaterThen( maxAssistDuration ) ) )
-		return NULL;
+		return nullptr;
 
 	return m_lastTeammateWrenchHit;
 }
@@ -2178,7 +2178,7 @@ void CObjectSentrygun::SetAutoAimTarget( CTFPlayer* pPlayer )
 		CTFTargetDummy *pDummy = dynamic_cast<CTFTargetDummy*>( pTargetOld );
 		if ( pDummy )
 		{
-			m_hAutoAimTarget = NULL;
+			m_hAutoAimTarget = nullptr;
 			return;
 		}
 	}

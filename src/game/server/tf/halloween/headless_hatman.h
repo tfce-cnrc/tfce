@@ -64,7 +64,7 @@ public:
 	QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const override;	// is the a place we can be?
 
 	INextBotEventResponder *FirstContainedResponder( void ) const override  { return m_behavior; }
-	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override { return NULL; }
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override { return nullptr; }
 
 private:
 	Behavior< CHeadlessHatman > *m_behavior;
@@ -142,7 +142,7 @@ public:
 	// return the cost (weighted distance between) of moving from "fromArea" to "area", or -1 if the move is not allowed
 	float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
-		if ( fromArea == NULL )
+		if ( fromArea == nullptr )
 		{
 			// first area in path, no cost
 			return 0.0f;

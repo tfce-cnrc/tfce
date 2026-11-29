@@ -22,7 +22,7 @@
 CTeamBitmapImage::CTeamBitmapImage() : m_Alpha(1.0f)
 {
 	memset( m_ppImage, 0, BITMAP_COUNT * sizeof(BitmapImage*) );
-	m_pEntity = NULL;
+	m_pEntity = nullptr;
 	m_bRelativeTeams = 0;
 }
 
@@ -65,7 +65,7 @@ bool CTeamBitmapImage::Init( vgui::Panel *pParent, KeyValues* pInitData, C_BaseE
 	for ( i = 0 ; i < BITMAP_COUNT; ++i )
 	{
 		// Default to null
-		m_ppImage[i] = NULL;
+		m_ppImage[i] = nullptr;
 
 		// Look for team section
 		KeyValues *pTeamKV = pInitData->FindKey( ppTeamNames[i] );

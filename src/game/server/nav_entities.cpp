@@ -89,7 +89,7 @@ void CFuncNavCost::Spawn( void )
 	{
 		char *buffer = V_strdup ( tags );
 
-		for( char *token = strtok( buffer, " " ); token; token = strtok( NULL, " " ) )
+		for( char *token = strtok( buffer, " " ); token; token = strtok( nullptr, " " ) )
 		{
 			m_tags.AddToTail( CFmtStr( "%s", token ) );
 		}

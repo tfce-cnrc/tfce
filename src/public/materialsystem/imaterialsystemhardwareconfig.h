@@ -22,7 +22,7 @@
 //-----------------------------------------------------------------------------
 FORCEINLINE bool IsEmulatingGL()
 {
-	static bool bIsEmulatingGL = ( Plat_GetCommandLineA() ) ? ( strstr( Plat_GetCommandLineA(), "-r_emulate_gl" ) != NULL ) : false;
+	static bool bIsEmulatingGL = ( Plat_GetCommandLineA() ) ? ( strstr( Plat_GetCommandLineA(), "-r_emulate_gl" ) != nullptr ) : false;
 	return bIsEmulatingGL;
 }
 

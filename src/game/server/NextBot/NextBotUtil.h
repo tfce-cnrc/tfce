@@ -71,7 +71,7 @@ public:
 		if ( CTraceFilterSimple::ShouldHitEntity( pServerEntity, contentsMask ) )
 		{
 			CBaseEntity *entity = EntityFromEntityHandle( pServerEntity );
-			return ( entity->MyNextBotPointer() == NULL );
+			return ( entity->MyNextBotPointer() == nullptr );
 		}
 		return false;
 	}
@@ -194,7 +194,7 @@ inline CBaseEntity *SelectClosestEntityByTravelDistance( INextBot *me, const CUt
 	CollectSurroundingAreas( &nearbyAreaVector, startArea, travelRange, me->GetLocomotionInterface()->GetStepHeight(), me->GetLocomotionInterface()->GetDeathDropHeight() );
 
 	// find closest entity in the collected area set
-	CBaseEntity *closeEntity = NULL;
+	CBaseEntity *closeEntity = nullptr;
 	float closeTravelRange = FLT_MAX;
 
 	for( int i=0; i<candidateEntities.Count(); ++i )

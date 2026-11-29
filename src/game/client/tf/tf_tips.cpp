@@ -58,7 +58,7 @@ bool CTFTips::Init()
 			for ( KeyValues *pSubKey = kv->GetFirstTrueSubKey(); pSubKey; pSubKey = pSubKey->GetNextTrueSubKey() )
 			{
 				// Figure out which bucket it goes in
-				CUtlVector< CaptainCanteenAsset_t > *pAssetBucket = NULL;
+				CUtlVector< CaptainCanteenAsset_t > *pAssetBucket = nullptr;
 
 				if ( V_stricmp( pSubKey->GetName(), "body" ) == 0 )
 				{

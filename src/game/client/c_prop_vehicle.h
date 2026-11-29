@@ -30,7 +30,7 @@ public:
 	C_BaseCombatCharacter* GetPassenger( int nRole ) override;
 	int	GetPassengerRole( C_BaseCombatCharacter *pEnt ) override;
 	bool IsPassengerUsingStandardWeapons( int nRole = VEHICLE_ROLE_DRIVER ) override { return false; }
-	void GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL ) override;
+	void GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = nullptr ) override;
 
 	void SetupMove( C_BasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move ) override {}
 	void ProcessMovement( C_BasePlayer *pPlayer, CMoveData *pMoveData ) override {}

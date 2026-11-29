@@ -19,27 +19,27 @@
 
 CBoneMergeCache::CBoneMergeCache()
 {
-	m_pOwner = NULL;
-	m_pFollow = NULL;
-	m_pFollowHdr = NULL;
-	m_pFollowRenderHdr = NULL;
-	m_pOwnerHdr = NULL;
+	m_pOwner = nullptr;
+	m_pFollow = nullptr;
+	m_pFollowHdr = nullptr;
+	m_pFollowRenderHdr = nullptr;
+	m_pOwnerHdr = nullptr;
 	m_nFollowBoneSetupMask = 0;
 }
 
 void CBoneMergeCache::Init( C_BaseAnimating *pOwner )
 {
 	m_pOwner = pOwner;
-	m_pFollow = NULL;
-	m_pFollowHdr = NULL;
-	m_pFollowRenderHdr = NULL;
-	m_pOwnerHdr = NULL;
+	m_pFollow = nullptr;
+	m_pFollowHdr = nullptr;
+	m_pFollowRenderHdr = nullptr;
+	m_pOwnerHdr = nullptr;
 	m_nFollowBoneSetupMask = 0;
 }
 
 void CBoneMergeCache::UpdateCache()
 {
-	CStudioHdr *pOwnerHdr = m_pOwner ? m_pOwner->GetModelPtr() : NULL;
+	CStudioHdr *pOwnerHdr = m_pOwner ? m_pOwner->GetModelPtr() : nullptr;
 	if ( !pOwnerHdr )
 	{
 		if ( m_pOwnerHdr )
@@ -47,18 +47,18 @@ void CBoneMergeCache::UpdateCache()
 			// Owner's model got swapped out
 			m_MergedBones.Purge();
 			m_BoneMergeBits.Purge();
-			m_pFollow = NULL;
-			m_pFollowHdr = NULL;
-			m_pFollowRenderHdr = NULL;
-			m_pOwnerHdr = NULL;
+			m_pFollow = nullptr;
+			m_pFollowHdr = nullptr;
+			m_pFollowRenderHdr = nullptr;
+			m_pOwnerHdr = nullptr;
 			m_nFollowBoneSetupMask = 0;
 		}
 		return;
 	}
 
 	C_BaseAnimating *pTestFollow = m_pOwner->FindFollowedEntity();
-	CStudioHdr *pTestHdr = (pTestFollow ? pTestFollow->GetModelPtr() : NULL);
-	const studiohdr_t *pTestStudioHDR = (pTestHdr ? pTestHdr->GetRenderHdr() : NULL);
+	CStudioHdr *pTestHdr = (pTestFollow ? pTestFollow->GetModelPtr() : nullptr);
+	const studiohdr_t *pTestStudioHDR = (pTestHdr ? pTestHdr->GetRenderHdr() : nullptr);
 	if ( pTestFollow != m_pFollow || pTestHdr != m_pFollowHdr || pTestStudioHDR != m_pFollowRenderHdr || pOwnerHdr != m_pOwnerHdr )
 	{
 		m_MergedBones.Purge();
@@ -108,10 +108,10 @@ void CBoneMergeCache::UpdateCache()
 		}
 		else
 		{
-			m_pFollow = NULL;
-			m_pFollowHdr = NULL;
-			m_pFollowRenderHdr = NULL;
-			m_pOwnerHdr = NULL;
+			m_pFollow = nullptr;
+			m_pFollowHdr = nullptr;
+			m_pFollowRenderHdr = nullptr;
+			m_pOwnerHdr = nullptr;
 			m_nFollowBoneSetupMask = 0;
 		}
 	}
@@ -128,7 +128,7 @@ void CBoneMergeCache::MergeMatchingBones( int boneMask )
 		return;
 
 	// Have the entity we're following setup its bones.
-	bool bWorked = m_pFollow->SetupBones( NULL, -1, m_nFollowBoneSetupMask, gpGlobals->curtime );
+	bool bWorked = m_pFollow->SetupBones( nullptr, -1, m_nFollowBoneSetupMask, gpGlobals->curtime );
 	// We suspect there's some cases where SetupBones couldn't do its thing, and then this causes Captain Canteen.
 	Assert ( bWorked );
 	if ( !bWorked )
@@ -242,7 +242,7 @@ bool CBoneMergeCache::GetAimEntOrigin( Vector *pAbsOrigin, QAngle *pAbsAngles )
 	// all over the place, then this won't get the right results.
 	
 	// Get mFollowBone.
-	m_pFollow->SetupBones( NULL, -1, m_nFollowBoneSetupMask, gpGlobals->curtime );
+	m_pFollow->SetupBones( nullptr, -1, m_nFollowBoneSetupMask, gpGlobals->curtime );
 	const matrix3x4_t &mFollowBone = m_pFollow->GetBone( m_MergedBones[0].m_iParentBone );
 
 	// Get Inverse( mBoneLocal )
@@ -267,7 +267,7 @@ bool CBoneMergeCache::GetRootBone( matrix3x4_t &rootBone )
 		return false;
 
 	// Get mFollowBone.
-	m_pFollow->SetupBones( NULL, -1, m_nFollowBoneSetupMask, gpGlobals->curtime );
+	m_pFollow->SetupBones( nullptr, -1, m_nFollowBoneSetupMask, gpGlobals->curtime );
 	rootBone = m_pFollow->GetBone( m_MergedBones[0].m_iParentBone );
 	return true;
 }

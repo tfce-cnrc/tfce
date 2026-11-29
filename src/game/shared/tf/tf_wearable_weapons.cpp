@@ -227,7 +227,7 @@ Vector CTFWearableDemoShield::GetShieldDamageForce( float flCurrentChargeMeter )
 	IPhysicsObject *pPhysicsObject = VPhysicsGetObject();
 	if ( pPhysicsObject )
 	{
-		pPhysicsObject->GetVelocity( &vecVelocity, NULL );
+		pPhysicsObject->GetVelocity( &vecVelocity, nullptr );
 		VectorNormalize( vecVelocity );
 	}
 

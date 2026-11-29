@@ -105,7 +105,7 @@ public:
 	void ApplySchemeSettings(IScheme *pScheme) override
     {
         TextEntry::ApplySchemeSettings(pScheme);
-        SetBorder(NULL);
+        SetBorder(nullptr);
         SetCursor(dc_arrow);
     }
 
@@ -383,7 +383,7 @@ public:
     {
     	Panel::ApplySchemeSettings(pScheme);
     
-    	SetBorder(NULL);
+    	SetBorder(nullptr);
    }
 
 	void OnMouseWheeled(int delta) override
@@ -523,7 +523,7 @@ TreeNode::TreeNode(Panel *parent, TreeView *pTreeView) :
 	m_nClickedItem( 0 ),
 	m_bClickedSelected( false )
 {
-    m_pData = NULL;
+    m_pData = nullptr;
     m_pTreeView = pTreeView;
     m_ItemIndex = -1;
 	m_iNodeWidth = 0; 
@@ -742,7 +742,7 @@ TreeNode *TreeNode::GetParentNode()
 	{
 		return m_pTreeView->m_NodeList[m_ParentIndex];
 	}
-	return NULL;
+	return nullptr;
 }
 
 int TreeNode::GetChildrenCount()
@@ -1032,7 +1032,7 @@ void TreeNode::ApplySchemeSettings(IScheme *pScheme)
 {
     BaseClass::ApplySchemeSettings(pScheme);
 
-    SetBorder( NULL );
+    SetBorder( nullptr );
 	SetFgColor( m_pTreeView->GetFgColor() );
 	SetBgColor( m_pTreeView->GetBgColor() );
 	SetFont( m_pTreeView->GetFont() );
@@ -1665,14 +1665,14 @@ TreeNode *TreeNode::FindItemUnderMouse( int &nStart, int& nCount, int x, int &y,
         if (nCount > 0 && m_bExpand)
         {
             TreeNode *child = m_Children[i]->FindItemUnderMouse(nStart, nCount, x, y, mx, my);
-			if ( child != NULL )
+			if ( child != nullptr )
 			{
 				return child;
 			}
         }
     }
 
-	return NULL;
+	return nullptr;
 }
 
 // counts items above this item including itself
@@ -1707,9 +1707,9 @@ TreeView::TreeView(Panel *parent, const char *panelName) : Panel(parent, panelNa
 {
 	m_bScrollbarExternal[ 0 ] = m_bScrollbarExternal[ 1 ] = false;
     m_nRowHeight = 20;
-    m_pRootNode = NULL;
-    m_pImageList = NULL;
-    m_pSortFunc = NULL;
+    m_pRootNode = nullptr;
+    m_pImageList = nullptr;
+    m_pSortFunc = nullptr;
     m_Font = 0;
 
     m_pSubPanel = new TreeViewSubPanel(this);
@@ -1755,7 +1755,7 @@ void TreeView::CleanUpImageList( )
         {
             delete m_pImageList;
         }
-		m_pImageList = NULL;
+		m_pImageList = nullptr;
     }
 }
 
@@ -1901,7 +1901,7 @@ TreeNode *TreeView::GetItem( int itemIndex )
 	if ( !m_NodeList.IsValidIndex( itemIndex ) )
 	{
 		Assert( 0 );
-		return NULL;
+		return nullptr;
 	}
 
 	return m_NodeList[ itemIndex ];
@@ -1921,7 +1921,7 @@ int TreeView::GetItemCount(void)
 KeyValues* TreeView::GetItemData(int itemIndex)
 {
     if (!m_NodeList.IsValidIndex(itemIndex))
-        return NULL;
+        return nullptr;
     else
         return m_NodeList[itemIndex]->m_pData;
 }
@@ -2009,7 +2009,7 @@ void TreeView::RemoveAll()
         m_NodeList[i]->MarkForDeletion();
     }
     m_NodeList.RemoveAll();
-	m_pRootNode = NULL;
+	m_pRootNode = nullptr;
 	ClearSelection();
 }
 

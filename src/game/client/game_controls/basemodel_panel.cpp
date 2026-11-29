@@ -71,7 +71,7 @@ void CBaseModelPanel::ApplySettings( KeyValues *inResourceData )
 	m_flPitchVelocityDecay  = inResourceData->GetFloat( "pitch_velocity_decay", 12.f );
 
 	// Parse our resource file and apply all necessary updates to the MDL.
- 	for ( KeyValues *pData = inResourceData->GetFirstSubKey() ; pData != NULL ; pData = pData->GetNextKey() )
+ 	for ( KeyValues *pData = inResourceData->GetFirstSubKey() ; pData != nullptr ; pData = pData->GetNextKey() )
  	{
  		if ( !Q_stricmp( pData->GetName(), "model" ) )
  		{
@@ -101,7 +101,7 @@ void CBaseModelPanel::ParseModelResInfo( KeyValues *inResourceData )
 	m_angPlayer = m_BMPResData.m_angModelPoseRot;
 	m_vecPlayerPos = m_BMPResData.m_vecOriginOffset;
 
-	for ( KeyValues *pData = inResourceData->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+	for ( KeyValues *pData = inResourceData->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 	{
 		if ( !Q_stricmp( pData->GetName(), "animation" ) )
 		{
@@ -133,7 +133,7 @@ void CBaseModelPanel::ParseModelAnimInfo( KeyValues *inResourceData )
 	m_BMPResData.m_aAnimations[iAnim].m_pszActivity = ReadAndAllocStringValue( inResourceData, "activity" );
 	m_BMPResData.m_aAnimations[iAnim].m_bDefault = inResourceData->GetBool( "default" );
 
-	for ( KeyValues *pAnimData = inResourceData->GetFirstSubKey(); pAnimData != NULL; pAnimData = pAnimData->GetNextKey() )
+	for ( KeyValues *pAnimData = inResourceData->GetFirstSubKey(); pAnimData != nullptr; pAnimData = pAnimData->GetNextKey() )
 	{
 		if ( !Q_stricmp( pAnimData->GetName(), "pose_parameters" ) )
 		{
@@ -627,7 +627,7 @@ void CBaseModelPanel::PlaySequence( const char *pszSequenceName )
 	if ( iSeq != ACT_INVALID )
 	{
 		m_nActiveSequence = iSeq;
-		m_flActiveSequenceDuration = Studio_Duration( &studioHDR, iSeq, NULL );
+		m_flActiveSequenceDuration = Studio_Duration( &studioHDR, iSeq, nullptr );
 		SetSequence( m_nActiveSequence, true );
 	}
 }
@@ -777,7 +777,7 @@ CBaseModelPanel::particle_data_t::~particle_data_t()
 	if ( m_pParticleSystem )
 	{
 		delete m_pParticleSystem;
-		m_pParticleSystem = NULL;
+		m_pParticleSystem = nullptr;
 	}
 }
 
@@ -828,11 +828,11 @@ CBaseModelPanel::particle_data_t *CBaseModelPanel::CreateParticleData( const cha
 {
 	Assert( m_bUseParticle );
 	if ( !m_bUseParticle )
-		return NULL;
+		return nullptr;
 
 	CParticleCollection *pParticle = g_pParticleSystemMgr->CreateParticleCollection( pszParticleName );
 	if ( !pParticle )
-		return NULL;
+		return nullptr;
 
 	particle_data_t *pData = new particle_data_t;
 	pData->m_bIsUpdateToDate = false;
@@ -859,7 +859,7 @@ bool CBaseModelPanel::SafeDeleteParticleData( particle_data_t **pData )
 			if ( *pData == m_particleList[i] )
 			{
 				delete *pData;
-				*pData = NULL;
+				*pData = nullptr;
 				m_particleList.FastRemove( i );
 				return true;
 			}

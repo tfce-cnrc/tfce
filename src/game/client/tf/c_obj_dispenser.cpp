@@ -206,7 +206,7 @@ void C_ObjectDispenser::UpdateEffects( void )
 				pEffect = ParticleProp()->Create( pszEffectName, PATTACH_POINT_FOLLOW, "heal_origin" );
 			}
 
-			ParticleProp()->AddControlPoint( pEffect, 1, pTarget, PATTACH_ABSORIGIN_FOLLOW, NULL, Vector(0,0,50) );
+			ParticleProp()->AddControlPoint( pEffect, 1, pTarget, PATTACH_ABSORIGIN_FOLLOW, nullptr, Vector(0,0,50) );
 			
 			int iIndex = m_hHealingTargetEffects.AddToTail();
 			m_hHealingTargetEffects[iIndex].pTarget = pTarget;
@@ -288,7 +288,7 @@ void C_ObjectDispenser::UpdateDamageEffects( BuildingDamageLevel_t damageLevel )
 	if ( m_hDamageEffects )
 	{
 		m_hDamageEffects->StopEmission( false, false );
-		m_hDamageEffects = NULL;
+		m_hDamageEffects = nullptr;
 	}
 
 	const char *pszEffect = "";

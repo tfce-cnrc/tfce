@@ -18,8 +18,8 @@
 
 
 VideoPanel::VideoPanel( unsigned int nXPos, unsigned int nYPos, unsigned int nHeight, unsigned int nWidth, bool allowAlternateMedia ) : 
-	BaseClass( NULL, "VideoPanel" ),
-	m_VideoMaterial( NULL ),
+	BaseClass( nullptr, "VideoPanel" ),
+	m_VideoMaterial( nullptr ),
 	m_nPlaybackWidth( 0 ),
 	m_nPlaybackHeight( 0 ),
 	m_bAllowAlternateMedia( allowAlternateMedia )
@@ -55,13 +55,13 @@ VideoPanel::VideoPanel( unsigned int nXPos, unsigned int nYPos, unsigned int nHe
 //-----------------------------------------------------------------------------
 VideoPanel::~VideoPanel( void )
 {
-	SetParent( (vgui::Panel *) NULL );
+	SetParent( (vgui::Panel *) nullptr );
 
 	// Shut down this video, destroy the video material
-	if ( g_pVideo != NULL && m_VideoMaterial != NULL )
+	if ( g_pVideo != nullptr && m_VideoMaterial != nullptr )
 	{
 		g_pVideo->DestroyVideoMaterial( m_VideoMaterial );
-		m_VideoMaterial = NULL;
+		m_VideoMaterial = nullptr;
 	}
 }
 
@@ -72,21 +72,21 @@ VideoPanel::~VideoPanel( void )
 bool VideoPanel::BeginPlayback( const char *pFilename )
 {
 	// need working video services
-	if ( g_pVideo == NULL )
+	if ( g_pVideo == nullptr )
 		return false;
 
 	// Create a new video material
-	if ( m_VideoMaterial != NULL )
+	if ( m_VideoMaterial != nullptr )
 	{
 		g_pVideo->DestroyVideoMaterial( m_VideoMaterial );
-		m_VideoMaterial = NULL;
+		m_VideoMaterial = nullptr;
 	}
 
 	m_VideoMaterial = g_pVideo->CreateVideoMaterial( "VideoMaterial", pFilename, "GAME",
 													VideoPlaybackFlags::DEFAULT_MATERIAL_OPTIONS,
 													VideoSystem::DETERMINE_FROM_FILE_EXTENSION, m_bAllowAlternateMedia );
 	
-	if ( m_VideoMaterial == NULL )
+	if ( m_VideoMaterial == nullptr )
 		return false;
 
 	// We want to be the sole audio source
@@ -229,7 +229,7 @@ void VideoPanel::Paint( void )
 {
 	BaseClass::Paint();
 
-	if ( m_VideoMaterial == NULL )
+	if ( m_VideoMaterial == nullptr )
 		return;
 
 	if ( m_VideoMaterial->Update() == false )
@@ -261,7 +261,7 @@ void VideoPanel::Paint( void )
 	pRenderContext->PushMatrix();
 	pRenderContext->LoadIdentity();
 
-	pRenderContext->Bind( m_pMaterial, NULL );
+	pRenderContext->Bind( m_pMaterial, nullptr );
 
 	CMeshBuilder meshBuilder;
 	IMesh* pMesh = pRenderContext->GetDynamicMesh( true );
@@ -329,7 +329,7 @@ bool VideoPanel_Create( unsigned int nXPos, unsigned int nYPos,
 {
 	// Create the base video panel
 	VideoPanel *pVideoPanel = new VideoPanel( nXPos, nYPos, nHeight, nWidth, false  );
-	if ( pVideoPanel == NULL )
+	if ( pVideoPanel == nullptr )
 		return false;
 
 	// Set the command we'll call (if any) when the video is interrupted or completes
@@ -339,7 +339,7 @@ bool VideoPanel_Create( unsigned int nXPos, unsigned int nYPos,
 	if ( pVideoPanel->BeginPlayback( pVideoFilename ) == false )
 	{
 		pVideoPanel->MarkForDeletion();
-		pVideoPanel = NULL;
+		pVideoPanel = nullptr;
 		return false;
 	}
 

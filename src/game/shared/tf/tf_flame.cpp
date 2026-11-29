@@ -379,7 +379,7 @@ void CTFFlameManager::PostEntityThink( void )
 	}
 	m_flHeatRamp = flHeatRamp;
 
-	CTFFlameThrower *pFlameThrower = NULL;
+	CTFFlameThrower *pFlameThrower = nullptr;
 	if ( m_hWeapon.Get() && m_hWeapon.Get()->GetWeaponID() == TF_WEAPON_FLAMETHROWER )
 	{
 		pFlameThrower = assert_cast< CTFFlameThrower* >( m_hWeapon.Get() );
@@ -779,7 +779,7 @@ void CTFFlameManager::OnCollide( CBaseEntity *pEnt, int iPointIndex )
 		SetHitTarget();
 
 		int iDamageType = m_iDmgType;
-		CTFPlayer *pVictim = NULL;
+		CTFPlayer *pVictim = nullptr;
 
 		if ( pEnt->IsPlayer() )
 		{
@@ -1000,7 +1000,7 @@ void CTFFlameManager::OnFiringStateChange()
 	if ( m_bIsFiring )
 	{
 		//DevMsg( "start new particle\n" );
-		CTFFlameThrower *pFlameThrower = NULL;
+		CTFFlameThrower *pFlameThrower = nullptr;
 		if ( m_hWeapon )
 		{
 			pFlameThrower = dynamic_cast< CTFFlameThrower* >( m_hWeapon.Get() );
@@ -1014,7 +1014,7 @@ void CTFFlameManager::OnFiringStateChange()
 		}
 		else
 		{
-			UpdateWeaponParticleControlPoint( NULL );
+			UpdateWeaponParticleControlPoint( nullptr );
 		}
 	}
 }
@@ -1027,9 +1027,9 @@ void CTFFlameManager::RemoveAllParticles()
 	if ( m_hParticleEffect )
 	{
 		ParticleProp()->StopEmissionAndDestroyImmediately( m_hParticleEffect );
-		m_hParticleEffect = NULL;
+		m_hParticleEffect = nullptr;
 	}
-	ParticleProp()->StopEmission( NULL, false, true );
+	ParticleProp()->StopEmission( nullptr, false, true );
 }
 
 #endif // CLIENT_DLL
@@ -1077,7 +1077,7 @@ void CTFFlameManager::Update()
 		if ( m_hOldParticleEffects[i]->m_nActiveParticles == 0 )
 		{
 			ParticleProp()->StopEmission( m_hOldParticleEffects[i] );
-			m_hOldParticleEffects[i] = NULL;
+			m_hOldParticleEffects[i] = nullptr;
 			m_hOldParticleEffects.Remove( i );
 		}
 	}

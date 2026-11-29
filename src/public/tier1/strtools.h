@@ -201,8 +201,8 @@ inline char *V_strchr( char *s, char c )
 // returns string immediately following prefix, (ie str+strlen(prefix)) or NULL if prefix not found
 const char *StringAfterPrefix             ( const char *str, const char *prefix );
 const char *StringAfterPrefixCaseSensitive( const char *str, const char *prefix );
-inline bool	StringHasPrefix             ( const char *str, const char *prefix ) { return StringAfterPrefix             ( str, prefix ) != NULL; }
-inline bool	StringHasPrefixCaseSensitive( const char *str, const char *prefix ) { return StringAfterPrefixCaseSensitive( str, prefix ) != NULL; }
+inline bool	StringHasPrefix             ( const char *str, const char *prefix ) { return StringAfterPrefix             ( str, prefix ) != nullptr; }
+inline bool	StringHasPrefixCaseSensitive( const char *str, const char *prefix ) { return StringAfterPrefixCaseSensitive( str, prefix ) != nullptr; }
 
 
 template< bool CASE_SENSITIVE > inline bool _V_strEndsWithInner( const char *pStr, const char *pSuffix )
@@ -721,7 +721,7 @@ const char *V_GetFileExtension( const char * path );
 inline const char *V_GetFileExtensionSafe( const char *path )
 {
 	const char *pExt = V_GetFileExtension( path );
-	if ( pExt == NULL )
+	if ( pExt == nullptr )
 		return "";
 	else
 		return pExt;
@@ -740,7 +740,7 @@ bool V_RemoveDotSlashes( char *pFilename, char separator = CORRECT_PATH_SEPARATO
 // If pPath is a relative path, this function makes it into an absolute path
 // using the current working directory as the base, or pStartingDir if it's non-NULL.
 // Returns false if it runs out of room in the string, or if pPath tries to ".." past the root directory.
-void V_MakeAbsolutePath( char *pOut, int outLen, const char *pPath, const char *pStartingDir = NULL );
+void V_MakeAbsolutePath( char *pOut, int outLen, const char *pPath, const char *pStartingDir = nullptr );
 inline void V_MakeAbsolutePath( char *pOut, int outLen, const char *pPath, const char *pStartingDir, bool bLowercaseName )
 {
 	V_MakeAbsolutePath( pOut, outLen, pPath, pStartingDir );
@@ -904,7 +904,7 @@ bool V_IsDeprecatedW( wchar_t wch );
 template < class NameArray >
 int V_GenerateUniqueNameIndex( const char *prefix, const NameArray &nameArray, int startindex = 0 )
 {
-	if ( prefix == NULL )
+	if ( prefix == nullptr )
 		return 0;
 
 	int freeindex = startindex;
@@ -934,10 +934,10 @@ int V_GenerateUniqueNameIndex( const char *prefix, const NameArray &nameArray, i
 template < class NameArray >
 bool V_GenerateUniqueName( OUT_Z_CAP(memsize) char *name, int memsize, const char *prefix, const NameArray &nameArray )
 {
-	if ( name == NULL || memsize == 0 )
+	if ( name == nullptr || memsize == 0 )
 		return false;
 
-	if ( prefix == NULL )
+	if ( prefix == nullptr )
 	{
 		name[ 0 ] = '\0';
 		return false;
@@ -995,9 +995,9 @@ public:
 	explicit CStrAutoEncode( const char *pch )
 	{
 		m_pch = pch;
-		m_pwch = NULL;
+		m_pwch = nullptr;
 #if !defined( WIN32 ) && !defined(_WIN32)
-		m_pucs2 = NULL;
+		m_pucs2 = nullptr;
 		m_bCreatedUCS2 = false;
 #endif
 		m_bCreatedUTF16 = false;
@@ -1006,10 +1006,10 @@ public:
 	// ctor
 	explicit CStrAutoEncode( const wchar_t *pwch )
 	{
-		m_pch = NULL;
+		m_pch = nullptr;
 		m_pwch = pwch;
 #if !defined( WIN32 ) && !defined(_WIN32)
-		m_pucs2 = NULL;
+		m_pucs2 = nullptr;
 		m_bCreatedUCS2 = false;
 #endif
 		m_bCreatedUTF16 = true;
@@ -1018,8 +1018,8 @@ public:
 #if !defined(WIN32) && !defined(_WINDOWS) && !defined(_WIN32)
 	explicit CStrAutoEncode( const ucs2 *pwch )
 	{
-		m_pch = NULL;
-		m_pwch = NULL;
+		m_pch = nullptr;
+		m_pwch = nullptr;
 		m_pucs2 = pwch;
 		m_bCreatedUCS2 = true;
 		m_bCreatedUTF16 = false;
@@ -1097,9 +1097,9 @@ private:
 	{
 		if ( !m_bCreatedUTF16 )
 			return;					// no work to do
-		if ( m_pwch == NULL )
+		if ( m_pwch == nullptr )
 			return;					// don't have a UTF-16 string to convert
-		if ( m_pch != NULL )
+		if ( m_pch != nullptr )
 			return;					// already been converted to UTF-8; no work to do
 
 		// each Unicode code point can expand to as many as four bytes in UTF-8; we
@@ -1131,9 +1131,9 @@ private:
 	{
 		if ( m_bCreatedUTF16 )
 			return;					// no work to do
-		if ( m_pch == NULL )
+		if ( m_pch == nullptr )
 			return;					// no UTF-8 string to convert
-		if ( m_pwch != NULL )
+		if ( m_pwch != nullptr )
 			return;					// already been converted to UTF-16; no work to do
 
 		uint32 cchMax = static_cast<uint32>( V_strlen( m_pch ) ) + 1;
@@ -1164,9 +1164,9 @@ private:
 	{
 		if ( m_bCreatedUCS2 )
 			return;
-		if ( m_pch == NULL )
+		if ( m_pch == nullptr )
 			return;					// no UTF-8 string to convert
-		if ( m_pucs2 != NULL )
+		if ( m_pucs2 != nullptr )
 			return;					// already been converted to UTF-16; no work to do
 
 		uint32 cchMax = static_cast<uint32>( V_strlen( m_pch ) ) + 1;

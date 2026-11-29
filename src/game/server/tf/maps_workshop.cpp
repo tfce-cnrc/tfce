@@ -32,11 +32,11 @@ static IServerBrowser *GetServerBrowser()
 {
 	if ( engine->IsDedicatedServer() )
 	{
-		return NULL;
+		return nullptr;
 	}
 
-	static IServerBrowser *pServerBrowser = NULL;
-	if ( pServerBrowser == NULL )
+	static IServerBrowser *pServerBrowser = nullptr;
+	if ( pServerBrowser == nullptr )
 	{
 		int iReturnCode;
 		pServerBrowser = (IServerBrowser *)g_ServerBrowser.GetFactory()( SERVERBROWSER_INTERFACE_VERSION, &iReturnCode );
@@ -351,10 +351,10 @@ void CTFWorkshopMap::OnUGCItemInstalled( ItemInstalled_t *pResult )
 // Purpose: Main maps workshop constructor
 //-----------------------------------------------------------------------------
 CTFMapsWorkshop::CTFMapsWorkshop()
-	: m_callbackDownloadItem( NULL, NULL )
-	, m_callbackItemInstalled( NULL, NULL )
-	, m_callbackDownloadItem_GameServer( NULL, NULL )
-	, m_callbackItemInstalled_GameServer( NULL, NULL )
+	: m_callbackDownloadItem( nullptr, nullptr )
+	, m_callbackItemInstalled( nullptr, nullptr )
+	, m_callbackDownloadItem_GameServer( nullptr, nullptr )
+	, m_callbackItemInstalled_GameServer( nullptr, nullptr )
 	, m_mapMaps( 0, 0, PublishedFileId_t_Less )
 	, m_nPreparingMap( k_PublishedFileIdInvalid )
 {
@@ -552,7 +552,7 @@ CTFMapsWorkshop::AsyncPrepareLevelResources( /* in/out */ char *pMapName, size_t
 	TFWorkshopDebug( "OnClientPrepareLevelResources for [ %s ]\n", pMapName );
 
 	unsigned int nIndex = m_mapMaps.Find( nMapID );
-	CTFWorkshopMap *pMap = NULL;
+	CTFWorkshopMap *pMap = nullptr;
 	if ( nIndex == m_mapMaps.InvalidIndex() )
 	{
 		TFWorkshopMsg( "Map ID %llu isn't tracked, adding\n", nMapID );
@@ -863,7 +863,7 @@ CTFWorkshopMap *CTFMapsWorkshop::FindMapByName( const char *pMapName )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -884,7 +884,7 @@ CTFWorkshopMap *CTFMapsWorkshop::FindOrCreateMapByName( const char *pMapName )
 		return pMap;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------

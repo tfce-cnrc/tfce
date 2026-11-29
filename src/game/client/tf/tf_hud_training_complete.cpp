@@ -91,19 +91,19 @@ DECLARE_HUDELEMENT_DEPTH( CTFTrainingComplete, 1 );
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTFTrainingComplete::CTFTrainingComplete( const char *pElementName ) : EditablePanel( NULL, "TrainingComplete" ), CHudElement( pElementName )
+CTFTrainingComplete::CTFTrainingComplete( const char *pElementName ) : EditablePanel( nullptr, "TrainingComplete" ), CHudElement( pElementName )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 	m_bShouldBeVisible = false;
 	m_showButtonsTime = 0.0f;
 
-	m_ResultsPanel = NULL;
-	m_pReplay = NULL;
-	m_pNext = NULL;
-	m_pQuit = NULL;
-	m_pTopBar = NULL;
-	m_pBottomBar = NULL;
+	m_ResultsPanel = nullptr;
+	m_pReplay = nullptr;
+	m_pNext = nullptr;
+	m_pQuit = nullptr;
+	m_pTopBar = nullptr;
+	m_pBottomBar = nullptr;
 	m_iReplayY = 0;
 	m_iNextY = 0;
 	m_iBottomBarY = 0;
@@ -274,7 +274,7 @@ void CTFTrainingComplete::FireGameEvent( IGameEvent * event )
 //-----------------------------------------------------------------------------
 void CTFTrainingComplete::PerformLayout()
 {
-	if ( m_pTopBar == NULL || m_pBottomBar == NULL || m_pReplay == NULL || m_pNext == NULL )
+	if ( m_pTopBar == nullptr || m_pBottomBar == nullptr || m_pReplay == nullptr || m_pNext == nullptr )
 	{
 		return;
 	}

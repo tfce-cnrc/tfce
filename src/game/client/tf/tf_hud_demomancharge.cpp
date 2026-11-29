@@ -48,7 +48,7 @@ DECLARE_HUDELEMENT( CHudDemomanChargeMeter );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudDemomanChargeMeter::CHudDemomanChargeMeter( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudDemomanCharge" )
+CHudDemomanChargeMeter::CHudDemomanChargeMeter( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudDemomanCharge" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

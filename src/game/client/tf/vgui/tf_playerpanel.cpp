@@ -48,7 +48,7 @@ extern ConVar tf_max_health_boost;
 CTFPlayerPanel::CTFPlayerPanel( vgui::Panel *parent, const char *name ) : vgui::EditablePanel( parent, name )
 {
 	m_pHealthIcon = new CTFPlayerPanelGUIHealth( this, "HealthIcon" );
-	m_pClassImage = NULL;
+	m_pClassImage = nullptr;
 	m_bPlayerReadyModeActive = false;
 	m_pReadyBG = new ScalableImagePanel( this , "ReadyBG" );
 	m_pReadyImage = new ImagePanel( this, "ReadyImage" );
@@ -299,7 +299,7 @@ void CTFPlayerPanel::SetPlayerIndex( int iIndex )
 //-----------------------------------------------------------------------------
 void CTFPlayerPanel::Setup( int iPlayerIndex, CSteamID steamID, const char *pszPlayerName, int nLobbyTeam /*= TEAM_INVALID*/ )
 {
-	if ( pszPlayerName == NULL )
+	if ( pszPlayerName == nullptr )
 		pszPlayerName = "";
 	if ( m_iPlayerIndex != iPlayerIndex
 		|| m_steamID != steamID

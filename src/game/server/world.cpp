@@ -444,7 +444,7 @@ bool CWorld::KeyValue( const char *szKeyName, const char *szValue )
 
 
 extern bool		g_fGameOver;
-static CWorld *g_WorldEntity = NULL;
+static CWorld *g_WorldEntity = nullptr;
 
 CWorld* GetWorldEntity()
 {
@@ -472,9 +472,9 @@ CWorld::~CWorld( )
 	{
 		g_pGameRules->LevelShutdown();
 		delete g_pGameRules;
-		g_pGameRules = NULL;
+		g_pGameRules = nullptr;
 	}
-	g_WorldEntity = NULL;
+	g_WorldEntity = nullptr;
 }
 
 
@@ -573,7 +573,7 @@ void CWorld::Precache( void )
 {
 	g_WorldEntity = this;
 	g_fGameOver = false;
-	g_pLastSpawn = NULL;
+	g_pLastSpawn = nullptr;
 
 	ConVarRef stepsize( "sv_stepsize" );
 	stepsize.SetValue( 18 );
@@ -676,7 +676,7 @@ void CWorld::Precache( void )
 	if ( m_iszChapterTitle != NULL_STRING )
 	{
 		DevMsg( 2, "Chapter title: %s\n", STRING(m_iszChapterTitle) );
-		CMessage *pMessage = (CMessage *)CBaseEntity::Create( "env_message", vec3_origin, vec3_angle, NULL );
+		CMessage *pMessage = (CMessage *)CBaseEntity::Create( "env_message", vec3_origin, vec3_angle, nullptr );
 		if ( pMessage )
 		{
 			pMessage->SetMessage( m_iszChapterTitle );

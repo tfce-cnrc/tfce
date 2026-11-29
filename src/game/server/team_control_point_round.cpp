@@ -42,7 +42,7 @@ LINK_ENTITY_TO_CLASS( team_control_point_round, CTeamControlPointRound );
 //-----------------------------------------------------------------------------
 void CTeamControlPointRound::Spawn( void )
 {
-	SetTouch( NULL );
+	SetTouch( nullptr );
 
 	BaseClass::Spawn();
 }
@@ -63,12 +63,12 @@ void CTeamControlPointRound::Activate( void )
 void CTeamControlPointRound::FindControlPoints( void )
 {
 	// Let out control point masters know that the round has started
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 
 	if ( pMaster )
 	{
 		// go through all the points
-		CBaseEntity *pEnt = gEntList.FindEntityByClassname( NULL, pMaster->GetControlPointName() );
+		CBaseEntity *pEnt = gEntList.FindEntityByClassname( nullptr, pMaster->GetControlPointName() );
 		
 		while( pEnt )
 		{
@@ -121,7 +121,7 @@ int CTeamControlPointRound::CheckWinConditions( void )
 #if defined( TF_DLL)
 		if ( TFGameRules() && TFGameRules()->IsInKothMode() )
 		{
-			CTeamRoundTimer *pTimer = NULL;
+			CTeamRoundTimer *pTimer = nullptr;
 			if ( iWinners == TF_TEAM_RED )
 			{
 				pTimer = TFGameRules()->GetRedKothRoundTimer();
@@ -359,7 +359,7 @@ bool CTeamControlPointRound::IsPlayable( void )
 //-----------------------------------------------------------------------------
 bool CTeamControlPointRound::MakePlayable( void )
 {
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster )
 	{
 		if ( !IsPlayable() )
@@ -410,5 +410,5 @@ CHandle<CTeamControlPoint> CTeamControlPointRound::GetPointOwnedBy( int iTeam )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }

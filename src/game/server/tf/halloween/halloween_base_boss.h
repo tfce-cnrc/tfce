@@ -55,7 +55,7 @@ public:
 	virtual int GetLevel() const { return 0; }
 
 	HalloweenBossType GetBossType() const override { return HALLOWEEN_BOSS_INVALID; }
-	static CHalloweenBaseBoss* SpawnBossAtPos( HalloweenBossType bossType, const Vector& vSpawnPos, int nTeam = TF_TEAM_HALLOWEEN, CBaseEntity* pOwner = NULL );
+	static CHalloweenBaseBoss* SpawnBossAtPos( HalloweenBossType bossType, const Vector& vSpawnPos, int nTeam = TF_TEAM_HALLOWEEN, CBaseEntity* pOwner = nullptr );
 	
 	bool IsSpell() const { return GetTeamNumber() != TF_TEAM_HALLOWEEN; }
 

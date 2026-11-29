@@ -49,7 +49,7 @@ DECLARE_HUDELEMENT( CHudBowChargeMeter );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudBowChargeMeter::CHudBowChargeMeter( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudBowCharge" )
+CHudBowChargeMeter::CHudBowChargeMeter( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudBowCharge" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -114,7 +114,7 @@ void CHudBowChargeMeter::FireGameEvent( IGameEvent *event )
 			event->GetFloat( "boneAnglesY"),
 			event->GetFloat( "boneAnglesZ") );
 
-		const char* pszModelName = NULL;
+		const char* pszModelName = nullptr;
 		int type = event->GetInt( "projectileType" );
 		float flScale = 1.0f;
 

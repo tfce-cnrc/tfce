@@ -70,7 +70,7 @@ ActionResult< CTFBot >	CTFBotPayloadPush::Update( CTFBot *me, float interval )
 		VPROF_BUDGET( "CTFBotPayloadPush::Update( repath )", "NextBot" );
 
 		Vector cartForward;
-		cart->GetVectors( &cartForward, NULL, NULL );
+		cart->GetVectors( &cartForward, nullptr, nullptr );
 
 		// default push position is behind cart
 		Vector pushPos = cart->WorldSpaceCenter() - cartForward * tf_bot_cart_push_radius.GetFloat();

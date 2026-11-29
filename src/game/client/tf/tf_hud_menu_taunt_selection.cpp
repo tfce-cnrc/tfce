@@ -32,7 +32,7 @@ DECLARE_HUDELEMENT( CHudMenuTauntSelection );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudMenuTauntSelection::CHudMenuTauntSelection( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudMenuTauntSelection" )
+CHudMenuTauntSelection::CHudMenuTauntSelection( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudMenuTauntSelection" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

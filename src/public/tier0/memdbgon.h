@@ -197,15 +197,15 @@ inline char *MemAlloc_StrDup(const char *pString)
 	char *pMemory;
 
 	if (!pString)
-		return NULL;
+		return nullptr;
 
 	size_t len = strlen(pString) + 1;
-	if ((pMemory = (char *)g_pMemAlloc->Alloc(len)) != NULL)
+	if ((pMemory = (char *)g_pMemAlloc->Alloc(len)) != nullptr)
 	{
 		return strcpy( pMemory, pString );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 inline wchar_t *MemAlloc_WcStrDup(const wchar_t *pString)
@@ -213,15 +213,15 @@ inline wchar_t *MemAlloc_WcStrDup(const wchar_t *pString)
 	wchar_t *pMemory;
 
 	if (!pString)
-		return NULL;
+		return nullptr;
 
 	size_t len = (wcslen(pString) + 1);
-	if ((pMemory = (wchar_t *)g_pMemAlloc->Alloc(len * sizeof(wchar_t))) != NULL)
+	if ((pMemory = (wchar_t *)g_pMemAlloc->Alloc(len * sizeof(wchar_t))) != nullptr)
 	{
 		return wcscpy( pMemory, pString );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 #endif // DBMEM_DEFINED_STRDUP

@@ -46,7 +46,7 @@ public:
 	QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const override;	// is the a place we can be?
 
 	INextBotEventResponder *FirstContainedResponder( void ) const override  { return m_behavior; }
-	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override { return NULL; }
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override { return nullptr; }
 
 private:
 	Behavior< CZombie > *m_behavior;
@@ -94,7 +94,7 @@ public:
 	void SetSkeletonType( SkeletonType_t nType );
 	void AddHat( const char *pszModel );
 
-	static CZombie* SpawnAtPos( const Vector& vSpawnPos, float flLifeTime = 0.f, int nTeam = TF_TEAM_HALLOWEEN, CBaseEntity *pOwner = NULL, SkeletonType_t nSkeletonType = SKELETON_NORMAL );
+	static CZombie* SpawnAtPos( const Vector& vSpawnPos, float flLifeTime = 0.f, int nTeam = TF_TEAM_HALLOWEEN, CBaseEntity *pOwner = nullptr, SkeletonType_t nSkeletonType = SKELETON_NORMAL );
 
 	float GetAttackRange() const { return m_flAttackRange; }
 	float GetAttackDamage() const { return m_flAttackDamage; }
@@ -143,7 +143,7 @@ public:
 	// return the cost (weighted distance between) of moving from "fromArea" to "area", or -1 if the move is not allowed
 	float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
-		if ( fromArea == NULL )
+		if ( fromArea == nullptr )
 		{
 			// first area in path, no cost
 			return 0.0f;

@@ -317,10 +317,10 @@ void C_PointCommentaryNode::OnDataChanged( DataUpdateType_t updateType )
 //-----------------------------------------------------------------------------
 void C_PointCommentaryNode::StopLoopingSounds( void )
 {
-	if ( m_sndCommentary != NULL )
+	if ( m_sndCommentary != nullptr )
 	{
 		(CSoundEnvelopeController::GetController()).SoundDestroy( m_sndCommentary );
-		m_sndCommentary = NULL;
+		m_sndCommentary = nullptr;
 	}
 }
 
@@ -364,7 +364,7 @@ DECLARE_HUDELEMENT( CHudCommentary );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudCommentary::CHudCommentary( const char *name ) : vgui::Panel( NULL, "HudCommentary" ), CHudElement( name )
+CHudCommentary::CHudCommentary( const char *name ) : vgui::Panel( nullptr, "HudCommentary" ), CHudElement( name )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -372,7 +372,7 @@ CHudCommentary::CHudCommentary( const char *name ) : vgui::Panel( NULL, "HudComm
 	SetPaintBorderEnabled( false );
 	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 
-	m_hActiveNode = NULL;
+	m_hActiveNode = nullptr;
 	m_bShouldPaint = true;
 }
 
@@ -413,7 +413,7 @@ void CHudCommentary::Paint()
 		// Detect the end of the commentary
 		if ( flPercentage >= 1 && m_hActiveNode )
 		{
-			m_hActiveNode = NULL;
+			m_hActiveNode = nullptr;
 			g_pClientMode->GetViewportAnimationController()->StartAnimationSequence( "HideCommentary" );
 
 			engine->ServerCmd( "commentary_finishnode\n" );
@@ -560,7 +560,7 @@ void CHudCommentary::StartCommentary( C_PointCommentaryNode *pNode, char *pszSpe
 //-----------------------------------------------------------------------------
 void CHudCommentary::StopCommentary( void )
 {
-	m_hActiveNode = NULL;
+	m_hActiveNode = nullptr;
 }
 
 //-----------------------------------------------------------------------------

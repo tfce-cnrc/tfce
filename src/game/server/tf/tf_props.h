@@ -17,7 +17,7 @@ class CPropSoccerBall : public CPhysicsProp
 	DECLARE_CLASS( CPropSoccerBall, CPhysicsProp );
 public:
 	CPropSoccerBall()
-		: m_flNextAllowedImpactTime( 0.f ), m_hLastToucher( NULL )
+		: m_flNextAllowedImpactTime( 0.f ), m_hLastToucher( nullptr )
 	{}
 
 	DECLARE_DATADESC()

@@ -293,7 +293,7 @@ CTFWeaponBase::CTFWeaponBase()
 	// Initialize the weapon modes.
 	m_iWeaponMode = TF_WEAPON_PRIMARY_MODE;
 
-	m_pWeaponInfo = NULL;
+	m_pWeaponInfo = nullptr;
 	m_unWeaponInfoItemDef = INVALID_ITEM_DEF_INDEX;
 	m_iReloadMode.Set( TF_RELOAD_START );
 
@@ -398,7 +398,7 @@ void CTFWeaponBase::Spawn()
 
 	m_flRegenTime = 0.0f;
 
-	m_hLastDrainVictim = NULL;
+	m_hLastDrainVictim = nullptr;
 	m_lastDrainVictimTimer.Invalidate();
 #endif
 
@@ -545,7 +545,7 @@ bool CTFWeaponBase::LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo )
 {
 	const CEconItemView *pItem = GetAttributeContainer()->GetItem();
 	const bool bHasItem = pItem && pItem->IsValid();
-	const CEconItemDefinition *pItemDef = bHasItem ? pItem->GetStaticData() : NULL;
+	const CEconItemDefinition *pItemDef = bHasItem ? pItem->GetStaticData() : nullptr;
 	m_unWeaponInfoItemDef = bHasItem ? pItem->GetItemDefIndex() : INVALID_ITEM_DEF_INDEX;
 
 	CTFPlayer *pOwner = GetTFPlayerOwner();
@@ -683,7 +683,7 @@ bool CTFWeaponBase::UsesPrimaryAmmo( void )
 // -----------------------------------------------------------------------------
 const char *CTFWeaponBase::GetViewModel( int iViewModel ) const
 {
-	if ( GetPlayerOwner() == NULL )
+	if ( GetPlayerOwner() == nullptr )
 		return BaseClass::GetViewModel();
 
 	CTFPlayer *pPlayer = ToTFPlayer( GetOwner() );
@@ -796,7 +796,7 @@ poseparamtable_t *CTFWeaponBase::GetPlayerPoseParamList( int &iPoseParamCount )
 		return pItem->GetStaticData()->GetPlayerPoseParameters( iTeam, 0 );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -813,7 +813,7 @@ poseparamtable_t *CTFWeaponBase::GetItemPoseParamList( int &iPoseParamCount )
 		return pItem->GetStaticData()->GetItemPoseParameters( iTeam, 0 );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1121,13 +1121,13 @@ void CTFWeaponBase::RemoveExtraWearables( void )
 	if ( m_hExtraWearable )
 	{
 		m_hExtraWearable->RemoveFrom( GetOwnerEntity() );
-		m_hExtraWearable = NULL;
+		m_hExtraWearable = nullptr;
 	}
 
 	if ( m_hExtraWearableViewModel )
 	{
 		m_hExtraWearableViewModel->RemoveFrom( GetOwnerEntity() );
-		m_hExtraWearableViewModel = NULL;
+		m_hExtraWearableViewModel = nullptr;
 	}
 }
 
@@ -1159,7 +1159,7 @@ void CTFWeaponBase::Drop( const Vector &vecVelocity )
 	if ( m_bDisguiseWeapon && m_hExtraWearableViewModel )
 	{
 		m_hExtraWearableViewModel->RemoveFrom( GetOwnerEntity() );
-		m_hExtraWearableViewModel = NULL;
+		m_hExtraWearableViewModel = nullptr;
 	}
 #endif
 
@@ -1292,7 +1292,7 @@ bool CTFWeaponBase::Deploy( void )
 		// unless the player latched to a hook target, then allow switching right away
 		CTFWeaponBase *pLastWeapon = dynamic_cast< CTFWeaponBase* >( pPlayer->GetLastWeapon() );
 		bool bPowerupModeKnife = TFGameRules() && TFGameRules()->IsPowerupMode() && ( GetWeaponID() == TF_WEAPON_KNIFE );
-		if ( pPlayer->GetGrapplingHookTarget() != NULL || ( pLastWeapon && gpGlobals->curtime - pLastWeapon->m_flLastDeployTime > flWeaponSwitchTime ) )
+		if ( pPlayer->GetGrapplingHookTarget() != nullptr || ( pLastWeapon && gpGlobals->curtime - pLastWeapon->m_flLastDeployTime > flWeaponSwitchTime ) )
 		{
 			if ( !bPowerupModeKnife )
 			{
@@ -2210,7 +2210,7 @@ const char *CTFWeaponBase::GetInventoryModel( void )
 	if ( pWorldModel )
 		return modelinfo->GetModelName( pWorldModel );
 
-	return NULL;//BaseClass::GetInventoryModel();
+	return nullptr;//BaseClass::GetInventoryModel();
 }
 
 //-----------------------------------------------------------------------------
@@ -2898,7 +2898,7 @@ const char *CTFWeaponBase::GetMuzzleFlashModel( void )
 		return pszModel;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 // -----------------------------------------------------------------------------
@@ -2923,7 +2923,7 @@ const char *CTFWeaponBase::GetMuzzleFlashParticleEffect( void )
 		return pszPEffect;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 // -----------------------------------------------------------------------------
@@ -2998,7 +2998,7 @@ CBaseEntity *CTFWeaponBase::Respawn()
 	if ( pNewWeapon )
 	{
 		pNewWeapon->AddEffects( EF_NODRAW );// invisible for now
-		pNewWeapon->SetTouch( NULL );// no touch
+		pNewWeapon->SetTouch( nullptr );// no touch
 		pNewWeapon->SetThink( &CTFWeaponBase::AttemptToMaterialize );
 
 		UTIL_DropToFloor( this, MASK_SOLID );
@@ -3059,7 +3059,7 @@ void CTFWeaponBase::SetDieThink( bool bDie )
 	}
 	else
 	{
-		SetContextThink( NULL, gpGlobals->curtime, "DieContext" );
+		SetContextThink( nullptr, gpGlobals->curtime, "DieContext" );
 	}
 }
 
@@ -3153,7 +3153,7 @@ void TE_DynamicLight( IRecipientFilter& filter, float delay,
 bool CTFWeaponBase::IsFirstPersonView()
 {
 	C_TFPlayer *pPlayerOwner = GetTFPlayerOwner();
-	if ( pPlayerOwner == NULL )
+	if ( pPlayerOwner == nullptr )
 	{
 		return false;
 	}
@@ -3164,7 +3164,7 @@ bool CTFWeaponBase::UsingViewModel()
 {
 	C_TFPlayer *pPlayerOwner = GetTFPlayerOwner();
 	bool bIsFirstPersonView = IsFirstPersonView();
-	bool bUsingViewModel = bIsFirstPersonView && ( pPlayerOwner != NULL ) && !pPlayerOwner->ShouldDrawThisPlayer();
+	bool bUsingViewModel = bIsFirstPersonView && ( pPlayerOwner != nullptr ) && !pPlayerOwner->ShouldDrawThisPlayer();
 	return bUsingViewModel;
 }
 
@@ -3178,7 +3178,7 @@ C_BaseAnimating *CTFWeaponBase::GetAppropriateWorldOrViewModel()
 		if ( pItem->IsValid() && pItem->GetStaticData()->ShouldAttachToHands() )
 		{
 			C_BaseAnimating *pVMAttach = GetViewmodelAttachment();
-			if ( pVMAttach != NULL )
+			if ( pVMAttach != nullptr )
 			{
 				return pVMAttach;
 			}
@@ -3186,7 +3186,7 @@ C_BaseAnimating *CTFWeaponBase::GetAppropriateWorldOrViewModel()
 
 		// Nope - it's a standard viewmodel.
 		C_BaseAnimating *pViewModel = pPlayerOwner->GetViewModel();
-		if ( pViewModel != NULL )
+		if ( pViewModel != nullptr )
 		{
 			return pViewModel;
 		}
@@ -3217,7 +3217,7 @@ void CTFWeaponBase::CreateMuzzleFlashEffects( C_BaseEntity *pAttachEnt, int nInd
 
 	int iMuzzleFlashAttachment = pAttachEnt->LookupAttachment( "muzzle" );
 
-	const char *pszMuzzleFlashEffect = NULL;
+	const char *pszMuzzleFlashEffect = nullptr;
 	const char *pszMuzzleFlashModel = GetMuzzleFlashModel();
 	const char *pszMuzzleFlashParticleEffect = GetMuzzleFlashParticleEffect();
 
@@ -3384,7 +3384,7 @@ int	CTFWeaponBase::InternalDrawModel( int flags )
 
 	if ( bUseInvulnMaterial )
 	{
-		modelrender->ForcedMaterialOverride( NULL );
+		modelrender->ForcedMaterialOverride( nullptr );
 	}
 
 	return ret;
@@ -3425,7 +3425,7 @@ void CTFWeaponBase::UpdateAttachmentModels( void )
 		int iTeamNumber = pDisguiseTarget ? pDisguiseTarget->GetTeamNumber() : 0;
 
 		CEconItemView *pItem = GetAttributeContainer()->GetItem();
-		GameItemDefinition_t *pItemDef = pItem && pItem->IsValid() ? pItem->GetStaticData() : NULL;
+		GameItemDefinition_t *pItemDef = pItem && pItem->IsValid() ? pItem->GetStaticData() : nullptr;
 
 		// Update the state of additional model attachments
 		m_vecAttachedModels.Purge();
@@ -3490,7 +3490,7 @@ void CTFWeaponBase::ProcessMuzzleFlashEvent( void )
 	C_BaseAnimating *pAttachEnt = GetAppropriateWorldOrViewModel();
 	C_TFPlayer *pOwner = ToTFPlayer( GetOwnerEntity() );
 
-	if ( pOwner == NULL )
+	if ( pOwner == nullptr )
 		return;
 
 
@@ -3657,7 +3657,7 @@ int CTFWeaponBase::GetWorldModelIndex( void )
 	if ( pPlayer )
 	{
 		bool bReplaceModel = true;
-		const char* pszCustomTauntProp = NULL;
+		const char* pszCustomTauntProp = nullptr;
 
 		if ( pPlayer->m_Shared.InCond( TF_COND_TAUNTING ) && ( pPlayer->m_Shared.GetTauntIndex() == TAUNT_MISC_ITEM || pPlayer->m_Shared.GetTauntIndex() == TAUNT_LONG ) )
 		{
@@ -4814,7 +4814,7 @@ float CalcViewModelBobHelper( CBasePlayer *player, BobState_t *pBobState )
 
 	//NOTENOTE: For now, let this cycle continue when in the air, because it snaps badly without it
 
-	if ( ( !gpGlobals->frametime ) || ( player == NULL ) )
+	if ( ( !gpGlobals->frametime ) || ( player == nullptr ) )
 	{
 		//NOTENOTE: We don't use this return value in our case (need to restructure the calculation function setup!)
 		return 0.0f;// just use old value
@@ -4887,7 +4887,7 @@ void AddViewModelBobHelper( Vector &origin, QAngle &angles, BobState_t *pBobStat
 		return;
 
 	Vector	forward, right;
-	AngleVectors( angles, &forward, &right, NULL );
+	AngleVectors( angles, &forward, &right, nullptr );
 
 	// Apply bob, but scaled down to 40%
 	VectorMA( origin, pBobState->m_flVerticalBob * 0.4f, forward, origin );
@@ -4944,11 +4944,11 @@ BobState_t *CTFWeaponBase::GetBobState()
 {
 	// get the view model for this weapon
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
-	if ( pOwner == NULL )
-		return NULL;
+	if ( pOwner == nullptr )
+		return nullptr;
 	CBaseViewModel *baseViewModel = pOwner->GetViewModel( m_nViewModelIndex );
-	if ( baseViewModel == NULL )
-		return NULL;
+	if ( baseViewModel == nullptr )
+		return nullptr;
 	CTFViewModel *viewModel = dynamic_cast<CTFViewModel *>(baseViewModel);
 	Assert( viewModel );
 
@@ -5445,14 +5445,14 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 			float flStunAmt = 1.f;
 			pVictim->m_Shared.StunPlayer( flStunDuration, flStunAmt, TF_STUN_MOVEMENT | TF_STUN_CONTROLS | TF_STUN_NO_EFFECTS, pAttacker );
 
-			pVictim->m_Shared.MakeBleed( ToTFPlayer( pAttacker ), NULL, flStunDuration, 75 );
+			pVictim->m_Shared.MakeBleed( ToTFPlayer( pAttacker ), nullptr, flStunDuration, 75 );
 
 			// Generate an explosion and look for nearby bots
 			float flDmgRange = 100.f;
 
 			const int nMaxEnts = 12;
 			CBaseEntity	*pObjects[ nMaxEnts ];
-			CTFPlayer* pPrevTFPlayer = NULL;
+			CTFPlayer* pPrevTFPlayer = nullptr;
 			int nCount = UTIL_EntitiesInSphere( pObjects, nMaxEnts, pVictim->GetAbsOrigin(), flDmgRange, FL_CLIENT );
 			for ( int i = 0; i < nCount; i++ )
 			{
@@ -5488,14 +5488,14 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 				pTFPlayer->m_Shared.StunPlayer( flStunDuration, flStunAmt, TF_STUN_MOVEMENT | TF_STUN_CONTROLS | TF_STUN_NO_EFFECTS, pAttacker );
 
 				// DoT
-				pTFPlayer->m_Shared.MakeBleed( ToTFPlayer( pAttacker ), NULL, flStunDuration, 75.f );
+				pTFPlayer->m_Shared.MakeBleed( ToTFPlayer( pAttacker ), nullptr, flStunDuration, 75.f );
 
 				// Shoot a beam at them
 				CPVSFilter filter( pTFPlayer->WorldSpaceCenter() );
-				Vector vStart = pPrevTFPlayer == NULL ? pVictim->EyePosition() : pPrevTFPlayer->EyePosition();
+				Vector vStart = pPrevTFPlayer == nullptr ? pVictim->EyePosition() : pPrevTFPlayer->EyePosition();
 				Vector vEnd = pTFPlayer->EyePosition();
 				te_tf_particle_effects_control_point_t controlPoint = { PATTACH_ABSORIGIN, vEnd };
-				TE_TFParticleEffectComplex( filter, 0.0f, "dxhr_arm_muzzleflash", vStart, QAngle( 0, 0, 0 ), NULL, &controlPoint, pTFPlayer, PATTACH_CUSTOMORIGIN );
+				TE_TFParticleEffectComplex( filter, 0.0f, "dxhr_arm_muzzleflash", vStart, QAngle( 0, 0, 0 ), nullptr, &controlPoint, pTFPlayer, PATTACH_CUSTOMORIGIN );
 
 				pTFPlayer->EmitSound( "Weapon_Upgrade.ExplosiveHeadshot" );
 				pPrevTFPlayer = pTFPlayer;
@@ -5565,7 +5565,7 @@ void CTFWeaponBase::ApplyOnHitAttributes( CBaseEntity *pVictimBaseEntity, CTFPla
 			// the same guy, and then the first scout marks someone else, the original victim will lose his marked-
 			// for-death status. Conditions don't have any concept of owner. This could be manually tracked for this
 			// condition if it becomes a problem.
-			if ( pAttacker->m_pMarkedForDeathTarget != NULL && pAttacker->m_pMarkedForDeathTarget->m_Shared.InCond( TF_COND_MARKEDFORDEATH ) )
+			if ( pAttacker->m_pMarkedForDeathTarget != nullptr && pAttacker->m_pMarkedForDeathTarget->m_Shared.InCond( TF_COND_MARKEDFORDEATH ) )
 			{
 				pAttacker->m_pMarkedForDeathTarget->m_Shared.RemoveCond( TF_COND_MARKEDFORDEATH );
 			}
@@ -5702,7 +5702,7 @@ void CTFWeaponBase::ApplyPostHitEffects( const CTakeDamageInfo &info, CTFPlayer 
 					EmitSound_t params;
 					params.m_flSoundTime = 0;
 					params.m_pSoundName = "Weapon_Pomson.DrainedVictim";
-					params.m_pflSoundDuration = 0;
+					params.m_pflSoundDuration = nullptr;
 
 					CPASFilter filter( pVictim->GetAbsOrigin() );
 					filter.RemoveRecipient( pAttacker );
@@ -5807,7 +5807,7 @@ void CTFWeaponBase::ReapplyProvision( void )
 		{
 			// We aren't active so stop providing to our owner.
 			GetAttributeManager()->StopProvidingTo( GetPlayerOwner() );
-			m_hOldProvidee = NULL;
+			m_hOldProvidee = nullptr;
 		}
 	}
 	else
@@ -5851,7 +5851,7 @@ void CTFWeaponBase::GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffset
 	if ( bHitTeammates )
 	{
 		CTraceFilterSimple traceFilter( pPlayer, COLLISION_GROUP_NONE );
-		ITraceFilter *pFilterChain = NULL;
+		ITraceFilter *pFilterChain = nullptr;
 
 		CTraceFilterIgnoreFriendlyCombatItems traceFilterCombatItem( pPlayer, COLLISION_GROUP_NONE, GetTeamNumber() );
 		if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() )
@@ -6649,7 +6649,7 @@ const CEconItemView *CTFWeaponBase::GetTauntItem() const
 		return pItem;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -6672,7 +6672,7 @@ void CTFWeaponBase::PlayUpgradedShootSound( const char *pszSound )
 				const char *pszSoundname = CFmtStr( "%s%d", pszSound, nLevel );
 
 				CSoundParameters params;
-				if ( !GetParametersForSound( pszSoundname, params, NULL ) )
+				if ( !GetParametersForSound( pszSoundname, params, nullptr ) )
 					return;
 
 				CPASAttenuationFilter filter( GetOwner(), params.soundlevel );

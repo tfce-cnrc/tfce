@@ -67,7 +67,7 @@ public:
 	void	Close( void );
 	void	CloseAndTestItem( void );
 	void	UpdateTestItems( void );
-	int		FindReplaceableItemsForSelectedClass( CUtlVector<item_definition_index_t> *pItemDefs = NULL, bool bWeapons = false );
+	int		FindReplaceableItemsForSelectedClass( CUtlVector<item_definition_index_t> *pItemDefs = nullptr, bool bWeapons = false );
 	void	ExportTestSetup( const char *pFilename );
 	void	ImportTestSetup( const char *pFilename );
 	void	ImportTestSetup( KeyValues *pKV );

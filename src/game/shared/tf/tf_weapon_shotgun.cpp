@@ -310,7 +310,7 @@ void CTFShotgun_Revenge::SetWeaponVisible( bool visible )
 				breakablepropparams_t breakParams( vecOrigin, vecAngle, vecBreakVelocity, angularImpulse );
 				breakParams.impactEnergyScale = 1.0f;
 
-				CreateGibsFromList( guitarGibs, nModelIndex, NULL, breakParams, NULL, -1 , false, true );
+				CreateGibsFromList( guitarGibs, nModelIndex, nullptr, breakParams, nullptr, -1 , false, true );
 			}
 		}
 	}

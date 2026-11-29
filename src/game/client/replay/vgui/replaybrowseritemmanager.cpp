@@ -112,7 +112,7 @@ IQueryableReplayItem *FindReplayItem( ReplayItemHandle_t hItem, IReplayItemManag
 
 	if ( ppItemManager )
 	{
-		*ppItemManager = NULL;
+		*ppItemManager = nullptr;
 	}
 
 	for ( int i = 0; i < 2; ++i )
@@ -127,7 +127,7 @@ IQueryableReplayItem *FindReplayItem( ReplayItemHandle_t hItem, IReplayItemManag
 			return pItem;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 #endif

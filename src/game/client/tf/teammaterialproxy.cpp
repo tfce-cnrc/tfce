@@ -37,7 +37,7 @@ private:
 //-----------------------------------------------------------------------------
 CTeamMaterialProxy::CTeamMaterialProxy()
 {
-	m_FrameVar = 0;
+	m_FrameVar = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -56,7 +56,7 @@ bool CTeamMaterialProxy::Init( IMaterial *pMaterial, KeyValues* pKeyValues )
 	m_FrameVar = pMaterial->FindVar( "$frame", &foundVar, false );
 	if( !foundVar )
 	{
-		m_FrameVar = 0;
+		m_FrameVar = nullptr;
 	}
 	return true;
 }
@@ -79,7 +79,7 @@ void CTeamMaterialProxy::OnBind( C_BaseEntity *pEnt )
 IMaterial *CTeamMaterialProxy::GetMaterial()
 {
 	if ( !m_FrameVar )
-		return NULL;
+		return nullptr;
 
 	return m_FrameVar->GetOwningMaterial();
 }

@@ -38,9 +38,9 @@ END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( vote_controller, CVoteController );
 
-CVoteController *g_voteControllerGlobal = NULL;
-CVoteController *g_voteControllerRed = NULL;
-CVoteController *g_voteControllerBlu = NULL;
+CVoteController *g_voteControllerGlobal = nullptr;
+CVoteController *g_voteControllerRed = nullptr;
+CVoteController *g_voteControllerBlu = nullptr;
 
 ConVar sv_vote_timer_duration( "sv_vote_timer_duration", "15", FCVAR_NONE, "How long to allow voting on an issue" );
 ConVar sv_vote_timer_allow_early_finish( "sv_vote_timer_allow_early_finish", "1", FCVAR_NONE, "If all votes are in, whether to end the vote (for debugging)" );
@@ -274,7 +274,7 @@ CON_COMMAND( callvote, "Start a vote on an issue." )
 
 	CVoteController *pTeamVoteController = pVoteCaller->GetTeamVoteController();
 
-	CVoteController *pVoteController = NULL;
+	CVoteController *pVoteController = nullptr;
 	if ( g_voteControllerGlobal->HasIssue( arg2 ) )
 		pVoteController = g_voteControllerGlobal;
 	else if ( pTeamVoteController && pTeamVoteController->HasIssue( arg2 ) )
@@ -318,9 +318,9 @@ CVoteController::CVoteController() : m_mapVotesBySteamID( DefLessFunc( CSteamID 
 //-----------------------------------------------------------------------------
 CVoteController::~CVoteController()
 {
-	if ( g_voteControllerGlobal == this )	{ g_voteControllerGlobal = NULL; }
-	else if ( g_voteControllerRed == this )	{ g_voteControllerRed = NULL; }
-	else if ( g_voteControllerBlu == this ) { g_voteControllerBlu = NULL; }
+	if ( g_voteControllerGlobal == this )	{ g_voteControllerGlobal = nullptr; }
+	else if ( g_voteControllerRed == this )	{ g_voteControllerRed = nullptr; }
+	else if ( g_voteControllerBlu == this ) { g_voteControllerBlu = nullptr; }
 
 
 	for( int issueIndex = 0; issueIndex < m_potentialIssues.Count(); ++issueIndex )
@@ -666,7 +666,7 @@ CVoteController::TryCastVoteResult CVoteController::TryCastVote( int iEntIndex, 
 	{
 		CBaseEntity *pVoteHolder = UTIL_EntityByIndex( m_iEntityHoldingVote );
 
-		if ( ( pVoteHolder == NULL ) || ( pVoter == NULL ) || ( GetVoterTeam( pVoteHolder ) != GetVoterTeam( pVoter ) ) )
+		if ( ( pVoteHolder == nullptr ) || ( pVoter == nullptr ) || ( GetVoterTeam( pVoteHolder ) != GetVoterTeam( pVoter ) ) )
 		{
 			return CAST_FAIL_TEAM_RESTRICTED;
 		}

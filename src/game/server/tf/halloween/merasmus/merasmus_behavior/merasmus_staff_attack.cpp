@@ -57,10 +57,10 @@ ActionResult< CMerasmus >	CMerasmusStaffAttack::Update( CMerasmus *me, float int
 	{
 		m_hitTimer.Invalidate();
 
-		if ( m_hTarget != NULL )
+		if ( m_hTarget != nullptr )
 		{
 			Vector forward;
-			me->GetVectors( &forward, NULL, NULL );
+			me->GetVectors( &forward, nullptr, nullptr );
 
 			Vector toVictim = m_hTarget->WorldSpaceCenter() - me->WorldSpaceCenter();
 			toVictim.NormalizeInPlace();

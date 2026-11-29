@@ -59,7 +59,7 @@ ActionResult< CHeadlessHatman >	CHeadlessHatmanTerrify::Update( CHeadlessHatman 
 
 					// "stun by trigger" results in the Halloween "yikes" effects
 					int stunFlags = TF_STUN_LOSER_STATE | TF_STUN_BY_TRIGGER;
-					victim->m_Shared.StunPlayer( scareTime, speedReduction, stunFlags, NULL );
+					victim->m_Shared.StunPlayer( scareTime, speedReduction, stunFlags, nullptr );
 				}
 			}
 		}

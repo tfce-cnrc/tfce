@@ -71,7 +71,7 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_laser_pointer );
 CTFLaserPointer::CTFLaserPointer()
 {
 #ifdef GAME_DLL
-	m_hLaserDot = NULL;
+	m_hLaserDot = nullptr;
 #endif
 
 	m_flNextAttack = 0.f;
@@ -278,7 +278,7 @@ void CTFLaserPointer::DestroyLaserDot( void )
 	if ( m_hLaserDot )
 	{
 		UTIL_Remove( m_hLaserDot );
-		m_hLaserDot = NULL;
+		m_hLaserDot = nullptr;
 	}
 #endif
 }
@@ -304,13 +304,13 @@ void CTFLaserPointer::UpdateLaserDot( void )
 
 	if ( m_hLaserDot )
 	{
-		CBaseEntity *pEntity = NULL;
+		CBaseEntity *pEntity = nullptr;
 		if ( trace.DidHitNonWorldEntity() )
 		{
 			pEntity = trace.m_pEnt;
 			if ( !pEntity || !pEntity->m_takedamage )
 			{
-				pEntity = NULL;
+				pEntity = nullptr;
 			}
 			else if ( pEntity->IsPlayer() )
 			{
@@ -363,11 +363,11 @@ CLaserDot::~CLaserDot( void )
 CLaserDot* CLaserDot::Create( const Vector &origin, CBaseEntity *pOwner, bool bVisibleDot )
 {
 #ifdef CLIENT_DLL
-	return NULL;
+	return nullptr;
 #else
 	CLaserDot *pDot = static_cast<CLaserDot*>( CBaseEntity::Create( "env_laserdot", origin, QAngle( 0.0f, 0.0f, 0.0f ) ) );
 	if ( !pDot )
-		return NULL;
+		return nullptr;
 
 	pDot->SetMoveType( MOVETYPE_NONE );
 	pDot->AddSolidFlags( FSOLID_NOT_SOLID );

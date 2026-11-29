@@ -140,7 +140,7 @@ CAI_Schedule *CAI_BehaviorBase::GetSchedule(int schedule)
 	}
 
 	if ( schedule == -1 )
-		return NULL;
+		return nullptr;
 
 	return g_AI_SchedulesManager.GetScheduleFromID( schedule );
 }

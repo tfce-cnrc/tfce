@@ -67,8 +67,8 @@ LINK_ENTITY_TO_CLASS( tf_gas_manager, CTFGasManager );
 gas_particle_t::gas_particle_t()
 {
 	m_nUniqueID = 0;
-	m_hParticleEffect = NULL;
-	m_hParticleOwner = NULL;
+	m_hParticleEffect = nullptr;
+	m_hParticleOwner = nullptr;
 }
 
 gas_particle_t::~gas_particle_t()
@@ -193,7 +193,7 @@ void CTFProjectile_JarGas::Explode( trace_t *pTrace, int bitsDamageType )
 		SetAbsOrigin( pTrace->endpos + ( pTrace->plane.normal * 1.0f ) );
 	}
 
-	CTFGasManager *pGasManager = NULL;
+	CTFGasManager *pGasManager = nullptr;
 	CTFPlayer *pThrower = ToTFPlayer( GetThrower() );
 	if ( pThrower )
 	{
@@ -214,7 +214,7 @@ void CTFProjectile_JarGas::Explode( trace_t *pTrace, int bitsDamageType )
 	}
 
 	SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime, "RemoveThink" );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 
 	AddEffects( EF_NODRAW );
 	SetAbsVelocity( vec3_origin );
@@ -456,10 +456,10 @@ void CTFGasManager::Ignite( void )
 	const float flTargetRadius = 32.f;
 
 	CTFPlayer *pThrower = ToTFPlayer( GetOwnerEntity() );
-	CTFWeaponBase *pGasCan = pThrower ? dynamic_cast< CTFWeaponBase* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_SECONDARY ) ) : NULL;
+	CTFWeaponBase *pGasCan = pThrower ? dynamic_cast< CTFWeaponBase* >( pThrower->GetEntityForLoadoutSlot( LOADOUT_POSITION_SECONDARY ) ) : nullptr;
 	if ( pGasCan && pGasCan->GetWeaponID() != TF_WEAPON_JAR_GAS )
 	{
-		pGasCan = NULL;
+		pGasCan = nullptr;
 	}
 
 	if ( pThrower )

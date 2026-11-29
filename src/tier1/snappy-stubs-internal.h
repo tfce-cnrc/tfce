@@ -417,17 +417,17 @@ inline const char* Varint::Parse32WithLimit(const char* p,
   const unsigned char* ptr = reinterpret_cast<const unsigned char*>(p);
   const unsigned char* limit = reinterpret_cast<const unsigned char*>(l);
   uint32 b, result;
-  if (ptr >= limit) return NULL;
+  if (ptr >= limit) return nullptr;
   b = *(ptr++); result = b & 127;          if (b < 128) goto done;
-  if (ptr >= limit) return NULL;
+  if (ptr >= limit) return nullptr;
   b = *(ptr++); result |= (b & 127) <<  7; if (b < 128) goto done;
-  if (ptr >= limit) return NULL;
+  if (ptr >= limit) return nullptr;
   b = *(ptr++); result |= (b & 127) << 14; if (b < 128) goto done;
-  if (ptr >= limit) return NULL;
+  if (ptr >= limit) return nullptr;
   b = *(ptr++); result |= (b & 127) << 21; if (b < 128) goto done;
-  if (ptr >= limit) return NULL;
+  if (ptr >= limit) return nullptr;
   b = *(ptr++); result |= (b & 127) << 28; if (b < 16) goto done;
-  return NULL;       // Value is too long to be a varint32
+  return nullptr;       // Value is too long to be a varint32
  done:
   *OUTPUT = result;
   return reinterpret_cast<const char*>(ptr);
@@ -482,7 +482,7 @@ inline void STLStringResizeUninitialized(string* s, size_t new_size) {
 // proposes this as the method. It will officially be part of the standard
 // for C++0x. This should already work on all current implementations.
 inline char* string_as_array(string* str) {
-  return str->empty() ? NULL : &*str->begin();
+  return str->empty() ? nullptr : &*str->begin();
 }
 
 }  // namespace snappy

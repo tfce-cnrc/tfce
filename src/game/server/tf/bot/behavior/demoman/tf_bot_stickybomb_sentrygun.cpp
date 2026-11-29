@@ -92,7 +92,7 @@ bool CTFBotStickybombSentrygun::IsAimOnTarget( CTFBot *me, float pitch, float ya
 	if ( ( m_sentrygun->WorldSpaceCenter() - impactSpot ).IsLengthLessThan( explosionRadius ) )
 	{
 		trace_t trace;
-		NextBotTraceFilterIgnoreActors filter( NULL, COLLISION_GROUP_NONE );
+		NextBotTraceFilterIgnoreActors filter( nullptr, COLLISION_GROUP_NONE );
 
 		UTIL_TraceLine( m_sentrygun->WorldSpaceCenter(), impactSpot, MASK_SOLID_BRUSHONLY, &filter, &trace );
 		if ( !trace.DidHit() )
@@ -122,7 +122,7 @@ ActionResult< CTFBot >	CTFBotStickybombSentrygun::Update( CTFBot *me, float inte
 		me->Weapon_Switch( stickyLauncher );
 	}
 
-	if ( m_sentrygun == NULL || !m_sentrygun->IsAlive() )
+	if ( m_sentrygun == nullptr || !m_sentrygun->IsAlive() )
 	{
 		return Done( "Sentry destroyed" );
 	}
@@ -186,7 +186,7 @@ ActionResult< CTFBot >	CTFBotStickybombSentrygun::Update( CTFBot *me, float inte
 		// fudge charge time a bit longer - better to overshoot
 		float stickyChargeTime = 1.1f * m_chargeToLaunch * TF_PIPEBOMB_MAX_CHARGE_TIME;
 
-		me->GetBodyInterface()->AimHeadTowards( m_eyeAimTarget, IBody::CRITICAL, 0.3f, NULL, "Aiming a sticky bomb at a sentrygun" );
+		me->GetBodyInterface()->AimHeadTowards( m_eyeAimTarget, IBody::CRITICAL, 0.3f, nullptr, "Aiming a sticky bomb at a sentrygun" );
 
 		if ( gpGlobals->curtime - stickyLauncher->GetChargeBeginTime() >= stickyChargeTime )
 		{
@@ -273,7 +273,7 @@ ActionResult< CTFBot >	CTFBotStickybombSentrygun::Update( CTFBot *me, float inte
 
 			// always recompute eye aim target so we can update our view
 			m_eyeAimTarget = me->EyePosition() + 500.0f * aimForward;
-			me->GetBodyInterface()->AimHeadTowards( m_eyeAimTarget, IBody::CRITICAL, 0.3f, NULL, "Searching for aim..." );
+			me->GetBodyInterface()->AimHeadTowards( m_eyeAimTarget, IBody::CRITICAL, 0.3f, nullptr, "Searching for aim..." );
 		}
 
 		if ( m_hasTarget )

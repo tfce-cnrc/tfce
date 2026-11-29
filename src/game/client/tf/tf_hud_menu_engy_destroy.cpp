@@ -83,7 +83,7 @@ void CHudMenuEngyDestroy::LevelInit( void )
 //-----------------------------------------------------------------------------
 void CHudMenuEngyDestroy::ApplySchemeSettings( IScheme *pScheme )
 {
-	const char *pszCustomDir = NULL;
+	const char *pszCustomDir = nullptr;
 	switch( m_iCurrentDestroyMenuLayout )
 	{
 	case DESTROYMENU_PIPBOY:
@@ -101,7 +101,7 @@ void CHudMenuEngyDestroy::ApplySchemeSettings( IScheme *pScheme )
 
 	for ( int i=0; i<NUM_ENGY_BUILDINGS; ++i )
 	{
-		CExLabel *pNumberLabel = NULL;
+		CExLabel *pNumberLabel = nullptr;
 		if ( m_Buildings[i].m_pszDestroyActiveObjectRes )
 		{
 			m_pActiveItems[i]->LoadControlSettings( VarArgs( "%s/%s", pszCustomDir, m_Buildings[i].m_pszDestroyActiveObjectRes ) );
@@ -304,7 +304,7 @@ void CHudMenuEngyDestroy::OnTick( void )
 		CHudMenuEngyBuild::GetBuildingIDAndModeFromSlot( i + 1, iRemappedObjectID, iMode, m_Buildings );
 
 		// update this slot
-		C_BaseObject *pObj = NULL;
+		C_BaseObject *pObj = nullptr;
 
 		if ( pLocalPlayer )
 		{
@@ -325,7 +325,7 @@ void CHudMenuEngyDestroy::OnTick( void )
 			m_pInactiveItems[i]->SetVisible( false );
 			m_pUnavailableItems[i]->SetVisible( true );
 		}
-		else if ( pObj != NULL && !pObj->IsPlacing() )
+		else if ( pObj != nullptr && !pObj->IsPlacing() )
 		{
 			m_pActiveItems[i]->SetVisible( true );
 			m_pInactiveItems[i]->SetVisible( false );

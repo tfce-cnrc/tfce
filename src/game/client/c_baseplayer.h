@@ -172,7 +172,7 @@ public:
 	bool GetRagdollInitBoneArrays( matrix3x4_t *pDeltaBones0, matrix3x4_t *pDeltaBones1, matrix3x4_t *pCurrentBones, float boneDt ) OVERRIDE;
 
 	// Returns eye vectors
-	void			EyeVectors( Vector *pForward, Vector *pRight = NULL, Vector *pUp = NULL );
+	void			EyeVectors( Vector *pForward, Vector *pRight = nullptr, Vector *pUp = nullptr );
 	void			CacheVehicleView( void );	// Calculate and cache the position of the player in the vehicle
 
 
@@ -303,7 +303,7 @@ public:
 	// Vehicles...
 	IClientVehicle			*GetVehicle();
 
-	bool			IsInAVehicle() const	{ return ( NULL != m_hVehicle.Get() ) ? true : false; }
+	bool			IsInAVehicle() const	{ return ( nullptr != m_hVehicle.Get() ) ? true : false; }
 	virtual void	SetVehicleRole( int nRole );
 	void					LeaveVehicle( void );
 
@@ -367,7 +367,7 @@ public:
 	void SetLadderNormal( Vector vecLadderNormal ) { m_vecLadderNormal = vecLadderNormal; }
 
 	// Hints
-	virtual CHintSystem		*Hints( void ) { return NULL; }
+	virtual CHintSystem		*Hints( void ) { return nullptr; }
 	bool					ShouldShowHints( void ) { return Hints() ? Hints()->ShouldShowHints() : false; }
 	bool 					HintMessage( int hint, bool bForce = false, bool bOnlyIfClear = false ) { return Hints() ? Hints()->HintMessage( hint, bForce, bOnlyIfClear ) : false; }
 	void 					HintMessage( const char *pMessage ) { if (Hints()) Hints()->HintMessage( pMessage ); }
@@ -652,7 +652,7 @@ EXTERN_RECV_TABLE(DT_BasePlayer);
 inline C_BasePlayer *ToBasePlayer( C_BaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsPlayer() )
-		return NULL;
+		return nullptr;
 
 #if _DEBUG
 	Assert( dynamic_cast<C_BasePlayer *>( pEntity ) != NULL );
@@ -670,7 +670,7 @@ inline C_BaseEntity *C_BasePlayer::GetUseEntity()
 inline IClientVehicle *C_BasePlayer::GetVehicle() 
 { 
 	C_BaseEntity *pVehicleEnt = m_hVehicle.Get();
-	return pVehicleEnt ? pVehicleEnt->GetClientVehicle() : NULL;
+	return pVehicleEnt ? pVehicleEnt->GetClientVehicle() : nullptr;
 }
 
 inline bool C_BasePlayer::IsObserver() const 

@@ -72,14 +72,14 @@ static void MergeWeaponData( KeyValues *pDest, KeyValues *pSrc )
 static KeyValues *FindItemWeaponData( item_definition_index_t unItemDefIndex )
 {
 	if ( unItemDefIndex == INVALID_ITEM_DEF_INDEX )
-		return NULL;
+		return nullptr;
 
 	const CEconItemDefinition *pItemDef = GetItemSchema()->GetItemDefinition( unItemDefIndex );
 	if ( !pItemDef )
-		return NULL;
+		return nullptr;
 
 	KeyValues *pWeaponData = pItemDef->GetDefinitionKey( "weapon_data" );
-	return ( pWeaponData && pWeaponData->GetFirstSubKey() ) ? pWeaponData : NULL;
+	return ( pWeaponData && pWeaponData->GetFirstSubKey() ) ? pWeaponData : nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -113,7 +113,7 @@ static int ChooseWeaponClass( const CEconItemDefinition *pItemDef, const char *p
 		if ( !pTFItemDef->CanBeUsedByClass( iClass ) )
 			continue;
 
-		const char *pszEntity = pszItemClass ? TranslateWeaponEntForClass( pszItemClass, iClass ) : NULL;
+		const char *pszEntity = pszItemClass ? TranslateWeaponEntForClass( pszItemClass, iClass ) : nullptr;
 		if ( !pszEntity || V_stricmp( pszEntity, pszEntityClassname ) )
 			continue;
 
@@ -168,7 +168,7 @@ static WEAPON_FILE_INFO_HANDLE GetEmptyWeaponInfo()
 	// Empty data, like a missing weapon script leaves
 	FileWeaponInfo_t *pWeaponInfo = GetFileWeaponInfoFromHandle( hWeaponInfo );
 	pWeaponInfo->m_pSourceData->deleteThis();
-	pWeaponInfo->m_pSourceData = NULL;
+	pWeaponInfo->m_pSourceData = nullptr;
 	return hWeaponInfo;
 }
 
@@ -252,7 +252,7 @@ static bool LoadItemWeaponInfo( const CEconItemDefinition *pItemDef, int iClass,
 {
 	UpdateWeaponInfos();
 
-	KeyValues *pItemData = pItemDef ? FindItemWeaponData( pItemDef->GetDefinitionIndex() ) : NULL;
+	KeyValues *pItemData = pItemDef ? FindItemWeaponData( pItemDef->GetDefinitionIndex() ) : nullptr;
 	if ( !pItemData )
 	{
 		*phWeaponInfo = GetEmptyWeaponInfo();
@@ -284,7 +284,7 @@ CTFWeaponInfo *TF_GetWeaponInfo( const CEconItemDefinition *pItemDef, int iClass
 {
 	WEAPON_FILE_INFO_HANDLE hWeaponInfo;
 	if ( !LoadItemWeaponInfo( pItemDef, iClass, &hWeaponInfo ) )
-		return NULL;
+		return nullptr;
 
 	return static_cast< CTFWeaponInfo * >( GetFileWeaponInfoFromHandle( hWeaponInfo ) );
 }

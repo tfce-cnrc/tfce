@@ -164,7 +164,7 @@ char *_V_strrchr(const char* file, int line, const char *s, char c)
     s += len;
     while (len--)
 	if (*--s == c) return (char *)s;
-    return 0;
+    return nullptr;
 }
 
 int _V_strcmp (const char* file, int line, const char *s1, const char *s2)
@@ -453,7 +453,7 @@ const char *StringAfterPrefix( const char *str, const char *prefix )
 			return str;
 	}
 	while ( FastToLower( *str++ ) == FastToLower( *prefix++ ) );
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -470,7 +470,7 @@ const char *StringAfterPrefixCaseSensitive( const char *str, const char *prefix 
 			return str;
 	}
 	while ( *str++ == *prefix++ );
-	return NULL;
+	return nullptr;
 }
 
 
@@ -737,7 +737,7 @@ char const* V_stristr( char const* pStr, char const* pSearch )
 	Assert( pStr );
 	Assert( pSearch );
 	if (!pStr || !pSearch) 
-		return 0;
+		return nullptr;
 
 	const char* pLetter = pStr;
 
@@ -754,7 +754,7 @@ char const* V_stristr( char const* pStr, char const* pSearch )
 			{
 				// We've run off the end; don't bother.
 				if (*pMatch == 0)
-					return 0;
+					return nullptr;
 
 				if ( FastASCIIToLower( *pMatch) != FastASCIIToLower( *pTest ) )
 					break;
@@ -771,7 +771,7 @@ char const* V_stristr( char const* pStr, char const* pSearch )
 		++pLetter;
 	}
 
-	return 0;
+	return nullptr;
 }
 
 char* V_stristr( char* pStr, char const* pSearch )
@@ -792,7 +792,7 @@ char const* V_strnistr( char const* pStr, char const* pSearch, int n )
 	AssertValidStringPtr(pSearch);
 
 	if (!pStr || !pSearch) 
-		return 0;
+		return nullptr;
 
 	char const* pLetter = pStr;
 
@@ -800,7 +800,7 @@ char const* V_strnistr( char const* pStr, char const* pSearch, int n )
 	while (*pLetter != 0)
 	{
 		if ( n <= 0 )
-			return 0;
+			return nullptr;
 
 		// Skip over non-matches
 		if (FastToLower(*pLetter) == FastToLower(*pSearch))
@@ -813,11 +813,11 @@ char const* V_strnistr( char const* pStr, char const* pSearch, int n )
 			while (*pTest != 0)
 			{
 				if ( n1 <= 0 )
-					return 0;
+					return nullptr;
 
 				// We've run off the end; don't bother.
 				if (*pMatch == 0)
-					return 0;
+					return nullptr;
 
 				if (FastToLower(*pMatch) != FastToLower(*pTest))
 					break;
@@ -836,7 +836,7 @@ char const* V_strnistr( char const* pStr, char const* pSearch, int n )
 		--n;
 	}
 
-	return 0;
+	return nullptr;
 }
 
 const char* V_strnchr( const char* pStr, char c, int n )
@@ -851,7 +851,7 @@ const char* V_strnchr( const char* pStr, char c, int n )
 			return pLetter;
 		++pLetter;
 	}
-	return NULL;
+	return nullptr;
 }
 
 void V_strncpy( char *pDest, char const *pSrc, int maxLen )
@@ -2262,7 +2262,7 @@ void V_ExtractFileExtension( const char *path, char *dest, int destSize )
 {
 	*dest = NULL;
 	const char * extension = V_GetFileExtension( path );
-	if ( NULL != extension )
+	if ( nullptr != extension )
 		V_strncpy( dest, extension, destSize );
 }
 
@@ -2279,7 +2279,7 @@ const char * V_GetFileExtension( const char * path )
 
 	const size_t len = strlen(path);
 	if (len < 1)
-		{ return NULL; }
+		{ return nullptr; }
 
 	src = path + len - 1;
 
@@ -2293,7 +2293,7 @@ const char * V_GetFileExtension( const char * path )
 	// check to see if the '.' is part of a pathname
 	if (src == path || PATHSEPARATOR( *src ) )
 	{		
-		return NULL;  // no extension
+		return nullptr;  // no extension
 	}
 
 	return src;
@@ -2513,8 +2513,8 @@ bool V_MakeRelativePath( const char *pFullPath, const char *pDirectory, char *pR
 	const char *pDir = pDirectory;
 
 	// Strip out common parts of the path
-	const char *pLastCommonPath = NULL;
-	const char *pLastCommonDir = NULL;
+	const char *pLastCommonPath = nullptr;
+	const char *pLastCommonDir = nullptr;
 	while ( *pPath && ( FastToLower( *pPath ) == FastToLower( *pDir ) || 
 						( PATHSEPARATOR( *pPath ) && ( PATHSEPARATOR( *pDir ) || (*pDir == 0) ) ) ) )
 	{
@@ -2708,7 +2708,7 @@ void V_SplitString2( const char *pString, const char **pSeparators, int nSeparat
 	while ( 1 )
 	{
 		int iFirstSeparator = -1;
-		const char *pFirstSeparator = 0;
+		const char *pFirstSeparator = nullptr;
 		for ( int i=0; i < nSeparators; i++ )
 		{
 			const char *pTest = V_stristr( pCurPos, pSeparators[i] );
@@ -2749,7 +2749,7 @@ void V_SplitString2( const char *pString, const char * const *pSeparators, int n
 	for ( ;; )
 	{
 		int iFirstSeparator = -1;
-		const char *pFirstSeparator = 0;
+		const char *pFirstSeparator = nullptr;
 		for ( int i = 0; i < nSeparators; i++ )
 		{
 			const char *pTest = V_stristr_fast( pCurPos, pSeparators[i] );
@@ -3257,14 +3257,14 @@ bool BGetLocalFormattedDateAndTime( time_t timeVal, char *pchDate, int cubDate, 
 		struct tm tmStruct;
 		struct tm tmToDisplay = *( Plat_localtime( ( const time_t* )&timeVal, &tmStruct ) );
 #ifdef POSIX
-		if ( pchDate != NULL )
+		if ( pchDate != nullptr )
 		{
 			pchDate[ 0 ] = 0;
 			if ( 0 == strftime( pchDate, cubDate, "%A %b %d", &tmToDisplay ) )
 				return false;
 		}
 
-		if ( pchTime != NULL )
+		if ( pchTime != nullptr )
 		{
 			pchTime[ 0 ] = 0;
 			if ( 0 == strftime( pchTime, cubTime - 6, "%I:%M ", &tmToDisplay ) )
@@ -3320,11 +3320,11 @@ bool BGetLocalFormattedDateAndTime( time_t timeVal, char *pchDate, int cubDate, 
 // And a couple of helpers so people don't have to remember the order of the parameters in the above function
 bool BGetLocalFormattedDate( time_t timeVal, char *pchDate, int cubDate )
 {
-	return BGetLocalFormattedDateAndTime( timeVal, pchDate, cubDate, NULL, 0 );
+	return BGetLocalFormattedDateAndTime( timeVal, pchDate, cubDate, nullptr, 0 );
 }
 bool BGetLocalFormattedTime( time_t timeVal, char *pchTime, int cubTime )
 {
-	return BGetLocalFormattedDateAndTime( timeVal, NULL, 0, pchTime, cubTime );
+	return BGetLocalFormattedDateAndTime( timeVal, nullptr, 0, pchTime, cubTime );
 }
 
 // Prints out a memory dump where stuff that's ascii is human readable, etc.
@@ -3380,13 +3380,13 @@ const char *nexttoken(char *token, size_t nMaxTokenLen, const char *str, char se
 	if (nMaxTokenLen < 1)
 	{
 		Assert(nMaxTokenLen > 0);
-		return NULL;
+		return nullptr;
 	}
 
-	if ((str == NULL) || (*str == '\0'))
+	if ((str == nullptr) || (*str == '\0'))
 	{
 		*token = '\0';
-		return(NULL);
+		return(nullptr);
 	}
 
 	char *pTokenLast = token + nMaxTokenLen - 1;
@@ -3424,26 +3424,26 @@ int V_StrTrim( char *pStr )
 	}
 
 	// copy everything else
-	char *pLastWhiteBlock = NULL;
+	char *pLastWhiteBlock = nullptr;
 	char *pStart = pDest;
 	while ( *pSource != 0 )
 	{
 		*pDest = *pSource++;
 		if ( V_isspace( *pDest ) )
 		{
-			if ( pLastWhiteBlock == NULL )
+			if ( pLastWhiteBlock == nullptr )
 				pLastWhiteBlock = pDest;
 		}
 		else
 		{
-			pLastWhiteBlock = NULL;
+			pLastWhiteBlock = nullptr;
 		}
 		pDest++;
 	}
 	*pDest = 0;
 
 	// did we end in a whitespace block?
-	if ( pLastWhiteBlock != NULL )
+	if ( pLastWhiteBlock != nullptr )
 	{
 		// yep; shorten the string
 		pDest = pLastWhiteBlock;
@@ -3489,13 +3489,13 @@ const static HtmlEntity_t g_BasicHTMLEntities[] = {
 		{ '<', "&lt;", 4 },
 		{ '>', "&gt;", 4 },
 		{ '&', "&amp;", 5 },
-		{ 0, NULL, 0 } // sentinel for end of array
+		{ 0, nullptr, 0 } // sentinel for end of array
 };
 
 const static HtmlEntity_t g_WhitespaceEntities[] = {
 		{ ' ', "&nbsp;", 6 },
 		{ '\n', "<br>", 4 },
-		{ 0, NULL, 0 } // sentinel for end of array
+		{ 0, nullptr, 0 } // sentinel for end of array
 };
 
 
@@ -3616,7 +3616,7 @@ const Tier1FullHTMLEntity_t g_Tier1_FullHTMLEntities[] =
 	{ L'\u00FD', "&yacute;", 8 },
 	{ L'\u00FE', "&thorn;", 7 },
 	{ L'\u00FF', "&yuml;", 6 },
-	{ 0, NULL, 0 } // sentinel for end of array
+	{ 0, nullptr, 0 } // sentinel for end of array
 };
 #pragma warning( pop )
 
@@ -3709,7 +3709,7 @@ bool V_HtmlEntityDecodeToUTF8( char *pDest, const int nDestSize, char const *pIn
 						iOffset = 3;
 					}
 
-					wrgchReplacement[ 0 ] = (uchar32)V_strtoi64( pIn + iInput + iOffset, NULL, iBase );
+					wrgchReplacement[ 0 ] = (uchar32)V_strtoi64( pIn + iInput + iOffset, nullptr, iBase );
 					if ( !Q_UTF32ToUTF8( wrgchReplacement, rgchReplacement, sizeof( rgchReplacement ) ) )
 					{
 						rgchReplacement[ 0 ] = 0;
@@ -4176,7 +4176,7 @@ bool V_ExtractDomainFromURL( const char *pchURL, char *pchDomain, int cchDomain 
 	static const char *k_pchSteamOpenUrlExt = "steam://openurl_external/";
 
 	const char *pchOpenUrlSuffix = StringAfterPrefix( pchURL, k_pchSteamOpenUrl );
-	if ( pchOpenUrlSuffix == NULL )
+	if ( pchOpenUrlSuffix == nullptr )
 		pchOpenUrlSuffix = StringAfterPrefix( pchURL, k_pchSteamOpenUrlExt );
 
 	if ( pchOpenUrlSuffix )

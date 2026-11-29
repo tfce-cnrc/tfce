@@ -96,7 +96,7 @@ public:
 
 inline HSCRIPT ToHScript( CTFBotActionPoint *pPoint )
 {
-	return ( pPoint ) ? pPoint->GetScriptInstance() : NULL;
+	return ( pPoint ) ? pPoint->GetScriptInstance() : nullptr;
 }
 
 #endif // TF_BOT_GENERATOR_H

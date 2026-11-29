@@ -36,7 +36,7 @@ static void RetrieveLeaderboardEntries( LeaderboardScoresDownloaded_t &scores, C
 	for ( int i = 0; i < scores.m_cEntryCount; ++i )
 	{
 		LeaderboardEntry_t *leaderboardEntry = new LeaderboardEntry_t;
-		if ( steamapicontext->SteamUserStats()->GetDownloadedLeaderboardEntry( scores.m_hSteamLeaderboardEntries, i, leaderboardEntry, NULL, 0 ) )
+		if ( steamapicontext->SteamUserStats()->GetDownloadedLeaderboardEntry( scores.m_hSteamLeaderboardEntries, i, leaderboardEntry, nullptr, 0 ) )
 		{
 			entries.AddToTail( leaderboardEntry );
 		}
@@ -46,7 +46,7 @@ static void RetrieveLeaderboardEntries( LeaderboardScoresDownloaded_t &scores, C
 
 CLeaderboardInfo::CLeaderboardInfo( const char *pLeaderboardName )
 {
-	m_pLeaderboardName = pLeaderboardName ? V_strdup( pLeaderboardName ) : NULL;
+	m_pLeaderboardName = pLeaderboardName ? V_strdup( pLeaderboardName ) : nullptr;
 	memset( &findLeaderboardResults, 0, sizeof( findLeaderboardResults ) );
 	iNumLeaderboardEntries = 0;
 	m_kLeaderboardType = kMapLeaderboard;
@@ -301,10 +301,10 @@ static CLeaderboardInfo *FindMapInfo( const char *pMapName )
 	FOR_EACH_VEC( gMapInfoContainer.m_vecMapInfos, i )
 	{
 		CLeaderboardInfo *pInfo = gMapInfoContainer.m_vecMapInfos[i];
-		if ( strstr( pMapName, pInfo->GetLeaderboardName() ) != NULL )
+		if ( strstr( pMapName, pInfo->GetLeaderboardName() ) != nullptr )
 			return pInfo;
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------

@@ -55,7 +55,7 @@ bool CZombieAttack::IsPotentiallyChaseable( CZombie *me, CBaseCombatCharacter *v
 		return false;
 	}
 
-	if ( victim->GetGroundEntity() != NULL )
+	if ( victim->GetGroundEntity() != nullptr )
 	{
 		Vector victimAreaPos;
 		victimArea->GetClosestPointOnArea( victim->GetAbsOrigin(), &victimAreaPos );
@@ -80,7 +80,7 @@ void CZombieAttack::SelectVictim( CZombie *me )
 	}
 
 	// pick a new victim to chase
-	CBaseCombatCharacter *newVictim = NULL;
+	CBaseCombatCharacter *newVictim = nullptr;
 	CUtlVector< CTFPlayer * > playerVector;
 
 	// collect everyone
@@ -189,7 +189,7 @@ ActionResult< CZombie >	CZombieAttack::Update( CZombie *me, float interval )
 
 	SelectVictim( me );
 
-	if ( m_attackTarget == NULL || !m_attackTarget->IsAlive() )
+	if ( m_attackTarget == nullptr || !m_attackTarget->IsAlive() )
 	{
 		return Continue();
 	}

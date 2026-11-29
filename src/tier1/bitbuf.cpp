@@ -61,7 +61,7 @@ inline unsigned int CountTrailingZeros(unsigned int elem)
 #endif
 
 
-static BitBufErrorHandler g_BitBufErrorHandler = 0;
+static BitBufErrorHandler g_BitBufErrorHandler = nullptr;
 
 inline int BitForBitnum(int bitnum)
 {
@@ -125,13 +125,13 @@ static CBitWriteMasksInit g_BitWriteMasksInit;
 
 bf_write::bf_write()
 {
-	m_pData = NULL;
+	m_pData = nullptr;
 	m_nDataBytes = 0;
 	m_nDataBits = -1; // set to -1 so we generate overflow on any operation
 	m_iCurBit = 0;
 	m_bOverflow = false;
 	m_bAssertOnOverflow = true;
-	m_pDebugName = NULL;
+	m_pDebugName = nullptr;
 }
 
 bf_write::bf_write( const char *pDebugName, void *pData, int nBytes, int nBits )
@@ -144,7 +144,7 @@ bf_write::bf_write( const char *pDebugName, void *pData, int nBytes, int nBits )
 bf_write::bf_write( void *pData, int nBytes, int nBits )
 {
 	m_bAssertOnOverflow = true;
-	m_pDebugName = NULL;
+	m_pDebugName = nullptr;
 	StartWriting( pData, nBytes, 0, nBits );
 }
 
@@ -789,13 +789,13 @@ bool bf_write::WriteString(const char *pStr)
 
 bf_read::bf_read()
 {
-	m_pData = NULL;
+	m_pData = nullptr;
 	m_nDataBytes = 0;
 	m_nDataBits = -1; // set to -1 so we overflow on any operation
 	m_iCurBit = 0;
 	m_bOverflow = false;
 	m_bAssertOnOverflow = true;
-	m_pDebugName = NULL;
+	m_pDebugName = nullptr;
 }
 
 bf_read::bf_read( const void *pData, int nBytes, int nBits )

@@ -56,7 +56,7 @@ void CTriggerStun::Spawn( void )
 	InitTrigger();
 
 	SetNextThink( TICK_NEVER_THINK );
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -95,7 +95,7 @@ bool CTriggerStun::StunEntity( CBaseEntity *pOther )
 
 	iStunFlags |= TF_STUN_BY_TRIGGER;
 
-	pTFPlayer->m_Shared.StunPlayer( m_flStunDuration, m_flMoveSpeedReduction, iStunFlags, NULL );
+	pTFPlayer->m_Shared.StunPlayer( m_flStunDuration, m_flMoveSpeedReduction, iStunFlags, nullptr );
 
 	m_OnStunPlayer.FireOutput( pOther, this );
 	m_stunEntities.AddToTail( EHANDLE(pOther) );
@@ -108,7 +108,7 @@ void CTriggerStun::StunThink()
 	// If I stun anyone, think again.
 	if ( StunAllTouchers( 0.5 ) <= 0 )
 	{
-		SetThink(NULL);
+		SetThink(nullptr);
 	}
 	else
 	{
@@ -159,7 +159,7 @@ int CTriggerStun::StunAllTouchers( float dt )
 
 void CTriggerStun::Touch( CBaseEntity *pOther )
 {
-	if ( m_pfnThink == NULL )
+	if ( m_pfnThink == nullptr )
 	{
 		SetThink( &CTriggerStun::StunThink );
 		SetNextThink( gpGlobals->curtime + m_flTriggerDelay );
@@ -287,7 +287,7 @@ void CTriggerTimerDoor::StartTouch( CBaseEntity *pOther )
 
 	if ( !m_hDoor )
 	{
-		m_hDoor = dynamic_cast< CBaseDoor* >( gEntList.FindEntityByName(NULL, m_iszDoorName ) );
+		m_hDoor = dynamic_cast< CBaseDoor* >( gEntList.FindEntityByName(nullptr, m_iszDoorName ) );
 		if ( !m_hDoor )
 		{
 			Warning( "trigger_bot_gate failed to find \"%s\" door entity", STRING( m_iszDoorName ) );
@@ -582,7 +582,7 @@ void CTriggerIgnite::Spawn()
 	InitTrigger();
 
 	SetNextThink( TICK_NEVER_THINK );
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 
@@ -612,7 +612,7 @@ void CTriggerIgnite::BurnThink()
 	}
 	else
 	{
-		SetThink( NULL );
+		SetThink( nullptr );
 	}
 }
 
@@ -633,7 +633,7 @@ void CTriggerIgnite::StartTouch( CBaseEntity *pOther )
 
 	BaseClass::StartTouch( pOther );
 
-	if ( m_pfnThink == NULL )
+	if ( m_pfnThink == nullptr )
 	{
 		m_flLastBurnTime = gpGlobals->curtime;
 		SetThink( &CTriggerIgnite::BurnThink );
@@ -655,7 +655,7 @@ void CTriggerIgnite::IgniteEntity( CBaseEntity *pOther )
 	if ( pszSoundName && *pszSoundName )
 	{
 		CSoundParameters params;
-		if ( CBaseEntity::GetParametersForSound( pszSoundName, params, NULL ) )
+		if ( CBaseEntity::GetParametersForSound( pszSoundName, params, nullptr ) )
 		{
 			CPASAttenuationFilter soundFilter( vecEffectPos, params.soundlevel );
 			EmitSound_t ep( params );
@@ -756,7 +756,7 @@ void CTriggerParticle::Spawn()
 	InitTrigger();
 
 	SetNextThink( TICK_NEVER_THINK );
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 

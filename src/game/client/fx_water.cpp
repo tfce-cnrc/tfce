@@ -49,7 +49,7 @@ static Vector s_vecSlimeColor( 46.0f/255.0f, 90.0f/255.0f, 36.0f/255.0f );
 void UTIL_GetNormalizedColorTintAndLuminosity( const Vector &color, Vector *tint, float *luminosity )
 {
 	// Give luminosity if requested
-	if ( luminosity != NULL )
+	if ( luminosity != nullptr )
 	{
 		// Each channel contributes differently than the others
 		*luminosity =	( color.x * RED_CHANNEL_CONTRIBUTION ) +
@@ -58,7 +58,7 @@ void UTIL_GetNormalizedColorTintAndLuminosity( const Vector &color, Vector *tint
 	}
 
 	// Give tint if requested
-	if ( tint != NULL )
+	if ( tint != nullptr )
 	{
 		if ( color == vec3_origin )
 		{
@@ -90,7 +90,7 @@ void FX_WaterRipple( const Vector &origin, float scale, Vector *pColor, float fl
 	Vector startPos = origin + Vector(0,0,8);
 	Vector endPos = origin + Vector(0,0,-64);
 
-	UTIL_TraceLine( startPos, endPos, MASK_WATER, NULL, COLLISION_GROUP_NONE, &tr );
+	UTIL_TraceLine( startPos, endPos, MASK_WATER, nullptr, COLLISION_GROUP_NONE, &tr );
 	
 	if ( tr.fraction < 1.0f )
 	{
@@ -166,7 +166,7 @@ void FX_GunshotSplash( const Vector &origin, const Vector &normal, float scale )
 
 		tParticle = (TrailParticle *) sparkEmitter->AddParticle( sizeof(TrailParticle), hMaterial, offset );
 
-		if ( tParticle == NULL )
+		if ( tParticle == nullptr )
 			break;
 
 		tParticle->m_flLifetime	= 0.0f;
@@ -202,7 +202,7 @@ void FX_GunshotSplash( const Vector &origin, const Vector &normal, float scale )
 	{
 		pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), hMaterial, origin );
 
-		if ( pParticle == NULL )
+		if ( pParticle == nullptr )
 			break;
 
 		pParticle->m_flLifetime = 0.0f;

@@ -124,11 +124,11 @@ namespace IntrusiveList
 				if (head)
 				{
 					Assert(head->m_pPrev==which);
-					head->m_pPrev=0;
+					head->m_pPrev=nullptr;
 				}
 			}
 		}
-		which->m_pNext=which->m_pPrev=0;
+		which->m_pNext=which->m_pPrev=nullptr;
 		ValidateDList(head);
   
 	}
@@ -167,7 +167,7 @@ namespace IntrusiveList
 		{
 			head->m_pPrev=which;
 		}
-		which->m_pPrev=0;
+		which->m_pPrev=nullptr;
 		head=which;
 		ValidateDList(head);
 	}
@@ -184,7 +184,7 @@ namespace IntrusiveList
 		{
 			tailptr=which;
 		}
-		which->m_pPrev=0;
+		which->m_pPrev=nullptr;
 		head=which;
 		ValidateDList(head);
 	}
@@ -687,14 +687,14 @@ public:
 	
 	FORCEINLINE CUtlIntrusiveList(void)
 	{
-		m_pHead = NULL;
+		m_pHead = nullptr;
 	}
 
 
 	FORCEINLINE void RemoveAll( void )
 	{
 		// empty list. doesn't touch nodes at all
-		m_pHead = NULL;
+		m_pHead = nullptr;
 	}
 	FORCEINLINE void AddToHead( T * node )
 	{
@@ -797,11 +797,11 @@ public:
 			T *pRet = CUtlIntrusiveList<T>::m_pHead;
 			CUtlIntrusiveList<T>::m_pHead = CUtlIntrusiveList<T>::m_pHead->m_pNext;
 			if ( CUtlIntrusiveList<T>::m_pHead )
-				CUtlIntrusiveList<T>::m_pHead->m_pPrev = NULL;
+				CUtlIntrusiveList<T>::m_pHead->m_pPrev = nullptr;
 			return pRet;
 		}
 		else
-			return NULL;
+			return nullptr;
 	}
 
 	T * PrevNode(T *node)
@@ -819,7 +819,7 @@ public:
 
 	FORCEINLINE CUtlIntrusiveDListWithTailPtr( void ) : CUtlIntrusiveDList<T>()
 	{
-		m_pTailPtr = NULL;
+		m_pTailPtr = nullptr;
 	}
 
 	FORCEINLINE void AddToHead( T * node )

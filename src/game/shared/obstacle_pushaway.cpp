@@ -28,7 +28,7 @@ extern ConVar sv_turbophysics;
 //-----------------------------------------------------------------------------------------------------
 bool IsPushAwayEntity( CBaseEntity *pEnt )
 {
-	if ( pEnt == NULL )
+	if ( pEnt == nullptr )
 		return false;
 
 	if ( pEnt->GetCollisionGroup() != COLLISION_GROUP_PUSHAWAY )
@@ -74,7 +74,7 @@ bool IsPushAwayEntity( CBaseEntity *pEnt )
 //-----------------------------------------------------------------------------------------------------
 bool IsPushableEntity( CBaseEntity *pEnt )
 {
-	if ( pEnt == NULL )
+	if ( pEnt == nullptr )
 		return false;
 
 	if ( sv_turbophysics.GetBool() )
@@ -99,7 +99,7 @@ bool IsPushableEntity( CBaseEntity *pEnt )
 #ifndef CLIENT_DLL
 bool IsBreakableEntity( CBaseEntity *pEnt )
 {
-	if ( pEnt == NULL )
+	if ( pEnt == nullptr )
 		return false;
 
 	// If we won't be able to break it, don't try
@@ -171,7 +171,7 @@ int GetPushawayEnts( CBaseCombatCharacter *pPushingEntity, CBaseEntity **ents, i
 	Ray_t ray;
 	ray.Init( pPushingEntity->GetAbsOrigin(), pPushingEntity->GetAbsOrigin(), pPushingEntity->GetCollideable()->OBBMins() - vExpand, pPushingEntity->GetCollideable()->OBBMaxs() + vExpand );
 
-	CPushAwayEnumerator *physPropEnum = NULL;
+	CPushAwayEnumerator *physPropEnum = nullptr;
 	if  ( !enumerator )
 	{
 		physPropEnum = new CPushAwayEnumerator( ents, nMaxEnts );
@@ -194,13 +194,13 @@ void AvoidPushawayProps( CBaseCombatCharacter *pPlayer, CUserCmd *pCmd )
 	// against physics objects.
 	Vector currentdir;
 	Vector rightdir;
-	AngleVectors( pCmd->viewangles, &currentdir, &rightdir, NULL );
+	AngleVectors( pCmd->viewangles, &currentdir, &rightdir, nullptr );
 
 	CBaseEntity *props[512];
 #ifdef CLIENT_DLL
-	int nEnts = GetPushawayEnts( pPlayer, props, ARRAYSIZE( props ), 0.0f, PARTITION_CLIENT_SOLID_EDICTS, NULL );
+	int nEnts = GetPushawayEnts( pPlayer, props, ARRAYSIZE( props ), 0.0f, PARTITION_CLIENT_SOLID_EDICTS, nullptr );
 #else
-	int nEnts = GetPushawayEnts( pPlayer, props, ARRAYSIZE( props ), 0.0f, PARTITION_ENGINE_SOLID_EDICTS, NULL );
+	int nEnts = GetPushawayEnts( pPlayer, props, ARRAYSIZE( props ), 0.0f, PARTITION_ENGINE_SOLID_EDICTS, nullptr );
 #endif
 
 	const Vector & ourCenter = pPlayer->WorldSpaceCenter();
@@ -291,13 +291,13 @@ void PerformObstaclePushaway( CBaseCombatCharacter *pPushingEntity )
 		return;
 
 	// if sv_pushaway_clientside is 1, only local player can push them
-	CBasePlayer *pPlayer = pPushingEntity->IsPlayer() ? (dynamic_cast< CBasePlayer * >(pPushingEntity)) : NULL;
+	CBasePlayer *pPlayer = pPushingEntity->IsPlayer() ? (dynamic_cast< CBasePlayer * >(pPushingEntity)) : nullptr;
 	if ( (sv_pushaway_clientside.GetInt() == 1) && (!pPlayer || !pPlayer->IsLocalPlayer()) )
 		return;
 
-	int nEnts = GetPushawayEnts( pPushingEntity, props, ARRAYSIZE( props ), 3.0f, PARTITION_CLIENT_RESPONSIVE_EDICTS, NULL );
+	int nEnts = GetPushawayEnts( pPushingEntity, props, ARRAYSIZE( props ), 3.0f, PARTITION_CLIENT_RESPONSIVE_EDICTS, nullptr );
 #else
-	int nEnts = GetPushawayEnts( pPushingEntity, props, ARRAYSIZE( props ), 3.0f, PARTITION_ENGINE_SOLID_EDICTS, NULL );
+	int nEnts = GetPushawayEnts( pPushingEntity, props, ARRAYSIZE( props ), 3.0f, PARTITION_ENGINE_SOLID_EDICTS, nullptr );
 #endif
 	
 	for ( int i=0; i < nEnts; i++ )

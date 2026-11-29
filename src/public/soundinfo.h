@@ -128,7 +128,7 @@ struct SoundInfo_t
 		nFlags = 0;
 		nSequenceNumber = 0;
 
-		pszName = NULL;
+		pszName = nullptr;
 	
 		bLooping = false;
 		bIsSentence = false;
@@ -145,7 +145,7 @@ struct SoundInfo_t
 		Soundlevel = SNDLVL_NONE;
 		nPitch = PITCH_NORM;
 		nSpecialDSP = 0;
-		pszName = NULL;
+		pszName = nullptr;
 		fDelay = 0.0f;
 		nSequenceNumber = 0;
 

@@ -48,7 +48,7 @@ public:
 	int			GetWeaponID( void ) const override				{ return TF_WEAPON_THROWABLE; }
 	virtual const char*	GetEffectLabelText( void )				{ return "#TF_Throwable"; }
 	virtual bool		ShowHudElement( void )					{ return true; }
-	virtual const char*	 ModifyEventParticles( const char* token ) { return NULL; }
+	virtual const char*	 ModifyEventParticles( const char* token ) { return nullptr; }
 
 	float		InternalGetEffectBarRechargeTime( void ) override;
 	virtual float		GetDetonationTime( void );
@@ -122,7 +122,7 @@ public:
 	float		GetShakeAmplitude() override					{ return 0.0; }
 	virtual float		GetProjectileSpeed()				{ return 1000.0f; }
 	virtual float		GetProjectileMaxSpeed()				{ return 2500.0f; }
-	virtual const char *GetThrowSoundEffect() const			{ return NULL; }
+	virtual const char *GetThrowSoundEffect() const			{ return nullptr; }
 
 #ifdef GAME_DLL
 	CTFProjectile_Throwable();

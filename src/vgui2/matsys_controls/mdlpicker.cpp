@@ -98,17 +98,17 @@ CMDLPicker::CMDLPicker( vgui::Panel *pParent, int nFlags ) :
 
 	m_nFlags = nFlags;	// remember what we show and what not
 
-	m_pRenderPage = NULL;
-	m_pSequencesPage = NULL;
-	m_pActivitiesPage = NULL;
-	m_pSkinsPage = NULL;
-	m_pInfoPage = NULL;
-	m_pScreenCapsPage = NULL;
+	m_pRenderPage = nullptr;
+	m_pSequencesPage = nullptr;
+	m_pActivitiesPage = nullptr;
+	m_pSkinsPage = nullptr;
+	m_pInfoPage = nullptr;
+	m_pScreenCapsPage = nullptr;
 
-	m_pSequencesList = NULL;
-	m_pActivitiesList = NULL;
+	m_pSequencesList = nullptr;
+	m_pActivitiesList = nullptr;
 
-	m_hDirectorySelectDialog = NULL;
+	m_hDirectorySelectDialog = nullptr;
 
 	// Horizontal splitter for mdls
 	m_pFileBrowserSplitter = new Splitter( this, "FileBrowserSplitter", SPLITTER_MODE_VERTICAL, 1 );
@@ -363,7 +363,7 @@ void CMDLPicker::OnAssetSelected( KeyValues *pParams )
 	Q_snprintf( pProbeBuf, sizeof(pProbeBuf), "materials/lightprobes/%s", pAsset );
 
 	BeginDMXContext();
-	CDmxElement *pLightProbe = NULL; 
+	CDmxElement *pLightProbe = nullptr; 
 	bool bOk = UnserializeDMX( pProbeBuf, "GAME", true, &pLightProbe );
 	if ( !pLightProbe || !bOk )
 	{
@@ -438,7 +438,7 @@ void CMDLPicker::OnCommand( const char *pCommand )
 	}
 	else if ( !Q_stricmp( pCommand, "SaveCaps" ) )
 	{
-		SaveCaps( NULL );
+		SaveCaps( nullptr );
 		return;
 	}
 	else if ( !Q_stricmp( pCommand, "RestoreCaps" ) )
@@ -478,7 +478,7 @@ void CMDLPicker::OnCommand( const char *pCommand )
 		}
 		else
 		{
-			RestoreCaps( NULL );
+			RestoreCaps( nullptr );
 		}
 		return;
 	}
@@ -608,7 +608,7 @@ const char *CMDLPicker::CaptureModel( int nModIndex, const char *AssetName, cons
 	free( pImageBlack );
 	free( pImageWhite );
 
-	if ( !bResult) return NULL;
+	if ( !bResult) return nullptr;
 
 	if ( bSelectedOnly )
 	{
@@ -649,7 +649,7 @@ void CMDLPicker::CaptureScreenCaps( void )
 	m_pMDLPreview->GetSize( PanelWidth, PanelHeight );
 	PanelColor = m_pMDLPreview->GetBackgroundColor();
 
-	m_pMDLPreview->SetParent( ( vgui::Panel * )NULL );
+	m_pMDLPreview->SetParent( ( vgui::Panel * )nullptr );
 	m_pMDLPreview->SetPos( 0, 0 );
 	m_pMDLPreview->SetSize( width, height );
 
@@ -784,7 +784,7 @@ void* MdlPickerFSFactory( const char *pName, int *pReturnCode )
 	if ( Q_stricmp( pName, FILESYSTEM_INTERFACE_VERSION ) == 0 )
 		return g_pFullFileSystem;
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -863,7 +863,7 @@ void CMDLPicker::GenerateBackpackIcons( void )
 	// slam preview panel to desired TGA size for large icon, and write it out
 	width = 512;
 	height = 512;
-	m_pMDLPreview->SetParent( ( vgui::Panel * )NULL );
+	m_pMDLPreview->SetParent( ( vgui::Panel * )nullptr );
 	m_pMDLPreview->SetPos( 0, 0 );
 	m_pMDLPreview->SetSize( width, height );
 
@@ -953,7 +953,7 @@ void CMDLPicker::GenerateBackpackIcons( void )
 	CUtlBuffer largeTGAFileData;
 	CUtlMemory<unsigned char> largeTGAImageData;
 
-	if ( !g_pFullFileSystem->ReadFile( pLargeTGAName, NULL, largeTGAFileData )
+	if ( !g_pFullFileSystem->ReadFile( pLargeTGAName, nullptr, largeTGAFileData )
 		|| !TGALoader::GetInfo( largeTGAFileData, &nCheckWidth, &nCheckHeight, &largeFmt, &gamma )
 		|| nCheckWidth != width || nCheckHeight != height )
 	{
@@ -1121,7 +1121,7 @@ void CMDLPicker::SaveCaps( const char *szFileName )
 		}
 	}
 
-	if ( szFileName != NULL )
+	if ( szFileName != nullptr )
 	{
 		strcpy( temp, szFileName );
 		V_SetExtension( temp, ".cfg", sizeof( temp ) );
@@ -1146,7 +1146,7 @@ bool CMDLPicker::RestoreCaps( const char *szFileName )
 {
 	char	temp[ _MAX_PATH ];
 
-	if ( szFileName != NULL )
+	if ( szFileName != nullptr )
 	{
 		strcpy( temp, szFileName );
 		V_SetExtension( temp, ".cfg", sizeof( temp ) );
@@ -1208,7 +1208,7 @@ bool CMDLPicker::RestoreCaps( const char *szFileName )
 	for( int i = 1; i < MAX_SELECTED_MODELS; i++ )
 	{
 		V_sprintf_safe( temp, "Merged_%d", i );
-		const char *MergedModelName = CaptureData->GetString( temp, NULL );
+		const char *MergedModelName = CaptureData->GetString( temp, nullptr );
 		if ( MergedModelName )
 		{
 			SelectMDL( MergedModelName, false, i );
@@ -1303,7 +1303,7 @@ void CMDLPicker::OnSelectedAssetPicked( const char *pMDLName )
 	}
 	else
 	{
-		SelectMDL( NULL, true, nSelectSecondary );
+		SelectMDL( nullptr, true, nSelectSecondary );
 	}
 }
 
@@ -1425,30 +1425,30 @@ int CMDLPicker::GetSelectedPage( )
 const char *CMDLPicker::GetSelectedSequenceName()
 {
 	if ( !m_pSequencesPage  )
-		return NULL;
+		return nullptr;
 
 	int nIndex = m_pSequencesList->GetSelectedItem( 0 );
 	if ( nIndex >= 0 )
 	{
 		KeyValues *pkv = m_pSequencesList->GetItem( nIndex );
-		return pkv->GetString( "sequence", NULL );
+		return pkv->GetString( "sequence", nullptr );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 const char *CMDLPicker::GetSelectedActivityName()
 {
 	if ( !m_pActivitiesPage  )
-		return NULL;
+		return nullptr;
 
 	int nIndex = m_pActivitiesList->GetSelectedItem( 0 );
 	if ( nIndex >= 0 )
 	{
 		KeyValues *pkv = m_pActivitiesList->GetItem( nIndex );
-		return pkv->GetString( "activity", NULL );
+		return pkv->GetString( "activity", nullptr );
 	}
-	return NULL;
+	return nullptr;
 }
 
 int	CMDLPicker::GetSelectedSkin()
@@ -1516,7 +1516,7 @@ void CMDLPicker::SelectSkin( int nSkin )
 //-----------------------------------------------------------------------------
 void CMDLPicker::OnItemSelected( KeyValues *kv )
 {
-	Panel *pPanel = (Panel *)kv->GetPtr("panel", NULL);
+	Panel *pPanel = (Panel *)kv->GetPtr("panel", nullptr);
 	if ( m_pSequencesList && (pPanel == m_pSequencesList ) )
 	{
 		const char *pSequenceName = GetSelectedSequenceName();

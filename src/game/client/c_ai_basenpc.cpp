@@ -35,7 +35,7 @@ bool NPC_IsImportantNPC( C_BaseAnimating *pAnimating )
 {
 	C_AI_BaseNPC *pBaseNPC = dynamic_cast < C_AI_BaseNPC* > ( pAnimating );
 
-	if ( pBaseNPC == NULL )
+	if ( pBaseNPC == nullptr )
 		return false;
 
 	return pBaseNPC->ImportantRagdoll();

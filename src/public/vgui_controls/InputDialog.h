@@ -32,7 +32,7 @@ public:
 	BaseInputDialog( vgui::Panel *parent, const char *title );
 	~BaseInputDialog();
 
-	void DoModal( KeyValues *pContextKeyValues = NULL );
+	void DoModal( KeyValues *pContextKeyValues = nullptr );
 
 protected:
 	void PerformLayout() override;

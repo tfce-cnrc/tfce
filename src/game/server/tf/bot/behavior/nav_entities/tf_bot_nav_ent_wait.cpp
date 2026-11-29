@@ -21,7 +21,7 @@ CTFBotNavEntWait::CTFBotNavEntWait( const CFuncNavPrerequisite *prereq )
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot > CTFBotNavEntWait::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
-	if ( m_prereq == NULL )
+	if ( m_prereq == nullptr )
 	{
 		return Done( "Prerequisite has been removed before we started" );
 	}
@@ -35,7 +35,7 @@ ActionResult< CTFBot > CTFBotNavEntWait::OnStart( CTFBot *me, Action< CTFBot > *
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot > CTFBotNavEntWait::Update( CTFBot *me, float interval )
 {
-	if ( m_prereq == NULL )
+	if ( m_prereq == nullptr )
 	{
 		return Done( "Prerequisite has been removed" );
 	}

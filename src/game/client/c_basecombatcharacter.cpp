@@ -31,7 +31,7 @@ C_BaseCombatCharacter::C_BaseCombatCharacter()
 	}
 
 #ifdef GLOWS_ENABLE
-	m_pGlowEffect = NULL;
+	m_pGlowEffect = nullptr;
 	m_bGlowEnabled = false;
 	m_bOldGlowEnabled = false;
 	m_bClientSideGlowEnabled = false;
@@ -159,7 +159,7 @@ void C_BaseCombatCharacter::DestroyGlowEffect( void )
 	if ( m_pGlowEffect )
 	{
 		delete m_pGlowEffect;
-		m_pGlowEffect = NULL;
+		m_pGlowEffect = nullptr;
 	}
 }
 #endif // GLOWS_ENABLE

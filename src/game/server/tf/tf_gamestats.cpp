@@ -544,7 +544,7 @@ void CTFGameStats::AccumulateAndResetPerLifeStats( CTFPlayer *pPlayer )
 
 	// add score from previous life and reset current life stats
 	int iScore = TFGameRules()->CalcPlayerScore( &stats.statsCurrentLife, pPlayer );
-	if ( m_reportedStats.m_pCurrentGame != NULL )
+	if ( m_reportedStats.m_pCurrentGame != nullptr )
 	{
 		m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iScore += iScore;
 	}
@@ -581,7 +581,7 @@ void CTFGameStats::Event_PlayerDisconnectedTF( CTFPlayer *pTFPlayer )
 	if ( pTFPlayer->IsAlive() )
 	{
 		int iClass = pTFPlayer->GetPlayerClass()->GetClassIndex();
-		if ( m_reportedStats.m_pCurrentGame != NULL )
+		if ( m_reportedStats.m_pCurrentGame != nullptr )
 		{
 			m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iTotalTime += (int) ( gpGlobals->curtime - pTFPlayer->GetSpawnTime() );
 		}
@@ -622,7 +622,7 @@ void CTFGameStats::Event_PlayerSpawned( CTFPlayer *pPlayer )
 	int iClass = pPlayer->GetPlayerClass()->GetClassIndex();
 	if ( TEAM_UNASSIGNED != iTeam && TEAM_SPECTATOR != iTeam )
 	{
-		if ( m_reportedStats.m_pCurrentGame != NULL )
+		if ( m_reportedStats.m_pCurrentGame != nullptr )
 		{
 			m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iSpawns++;
 		}
@@ -655,7 +655,7 @@ void CTFGameStats::Event_PlayerForceRespawn( CTFPlayer *pPlayer )
 
 		// if player is alive before respawn, add time from this life to class stat
 		int iClass = pPlayer->GetPlayerClass()->GetClassIndex();
-		if ( m_reportedStats.m_pCurrentGame != NULL )
+		if ( m_reportedStats.m_pCurrentGame != nullptr )
 		{
 			m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iTotalTime += (int) ( gpGlobals->curtime - pPlayer->GetSpawnTime() );
 		}
@@ -686,7 +686,7 @@ TF_Gamestats_RoundStats_t* CTFGameStats::GetRoundStatsForTeam( int iTeamNumber )
 	else if ( iTeamNumber == TF_TEAM_RED )
 		return &m_currentRoundRed;
 	else
-		return NULL;
+		return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -754,7 +754,7 @@ void CTFGameStats::Event_AssistKill( CTFPlayer *pAttacker, CBaseEntity *pVictim 
 	IncrementStat( pAttacker, TFSTAT_KILLASSISTS, 1 );
 	// increment reported class stats
 	int iClass = pAttacker->GetPlayerClass()->GetClassIndex();
-	if ( m_reportedStats.m_pCurrentGame != NULL )
+	if ( m_reportedStats.m_pCurrentGame != nullptr )
 	{
 		m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iAssists++;
 
@@ -956,7 +956,7 @@ void CTFGameStats::Event_PlayerFiredWeapon( CTFPlayer *pPlayer, bool bCritical )
 			// record shots fired in reported per-weapon stats
 			int iWeaponID = pTFWeapon->GetWeaponID();
 
-			if ( m_reportedStats.m_pCurrentGame != NULL )
+			if ( m_reportedStats.m_pCurrentGame != nullptr )
 			{
 				TF_Gamestats_WeaponStats_t *pWeaponStats = &m_reportedStats.m_pCurrentGame->m_aWeaponStats[iWeaponID];
 				pWeaponStats->iShotsFired++;
@@ -998,7 +998,7 @@ void CTFGameStats::Event_PlayerDamage( CBasePlayer *pBasePlayer, const CTakeDama
 	if ( ( iDamageTaken < 0 ) || ( iDamageTaken > INSANE_PLAYER_DAMAGE ) )
 		return;
 
-	CObjectSentrygun *pSentry = NULL;
+	CObjectSentrygun *pSentry = nullptr;
 	CTFPlayer *pTarget = ToTFPlayer( pBasePlayer );
 	CTFPlayer *pAttacker = ToTFPlayer( info.GetAttacker() );
 	if ( !pAttacker )
@@ -1094,7 +1094,7 @@ void CTFGameStats::Event_PlayerDamage( CBasePlayer *pBasePlayer, const CTakeDama
 		pSentry = dynamic_cast< CObjectSentrygun * >( pInflictor );
 	}
 
-	if ( pSentry != NULL )
+	if ( pSentry != nullptr )
 	{
 		killerOrg = pSentry->GetAbsOrigin();
 		damage.iAttackClass = TF_CLASS_ENGINEER;
@@ -1128,7 +1128,7 @@ void CTFGameStats::Event_PlayerDamage( CBasePlayer *pBasePlayer, const CTakeDama
 	if ( ( TFGameRules()->State_Get() == GR_STATE_RND_RUNNING ) && ( damage.iWeapon != TF_WEAPON_NONE  ) )
 	{
 		// record hits & damage in reported per-weapon stats
-		if ( m_reportedStats.m_pCurrentGame != NULL )
+		if ( m_reportedStats.m_pCurrentGame != nullptr )
 		{
 			TF_Gamestats_WeaponStats_t *pWeaponStats = &m_reportedStats.m_pCurrentGame->m_aWeaponStats[damage.iWeapon];
 			pWeaponStats->iHits++;
@@ -1170,7 +1170,7 @@ void CTFGameStats::Event_PlayerDamage( CBasePlayer *pBasePlayer, const CTakeDama
 
 	// set the class of the target
 	CTFPlayer *pTFPlayer = ToTFPlayer( pTarget );
-	CTFPlayerClass *pTargetClass = ( pTFPlayer ) ? pTFPlayer->GetPlayerClass() : NULL;
+	CTFPlayerClass *pTargetClass = ( pTFPlayer ) ? pTFPlayer->GetPlayerClass() : nullptr;
 	damage.iTargetClass = ( !pTargetClass ) ? TF_CLASS_UNDEFINED : pTargetClass->GetClassIndex();
 
 	Assert( damage.iTargetClass != TF_CLASS_UNDEFINED );
@@ -1185,7 +1185,7 @@ void CTFGameStats::Event_PlayerDamage( CBasePlayer *pBasePlayer, const CTakeDama
 	damage.iKill = ( pTarget->GetHealth() <= 0 );
 
 	// add it to the list of damages
-	if ( m_reportedStats.m_pCurrentGame != NULL )
+	if ( m_reportedStats.m_pCurrentGame != nullptr )
 	{
 		//m_reportedStats.m_pCurrentGame->m_aPlayerDamage.AddToTail( damage );
 		m_reportedStats.m_pCurrentGame->m_bIsRealServer = true;
@@ -1260,7 +1260,7 @@ void CTFGameStats::Event_PlayerKilledOther( CBasePlayer *pAttacker, CBaseEntity 
 	TrackKillStats( pAttacker, pPlayerVictim );
 
 	int iClass = pPlayerAttacker->GetPlayerClass()->GetClassIndex();
-	if ( m_reportedStats.m_pCurrentGame != NULL )
+	if ( m_reportedStats.m_pCurrentGame != nullptr )
 	{
 		m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iKills++;
 
@@ -1415,7 +1415,7 @@ void CTFGameStats::Event_PlayerCapturedPoint( CTFPlayer *pPlayer )
 	IncrementStat( pPlayer, TFSTAT_CAPTURES, 1 );
 	// increment reported stats
 	int iClass = pPlayer->GetPlayerClass()->GetClassIndex();
-	if ( m_reportedStats.m_pCurrentGame != NULL )
+	if ( m_reportedStats.m_pCurrentGame != nullptr )
 	{
 		m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iCaptures++;
 	}
@@ -1520,7 +1520,7 @@ void CTFGameStats::Event_PlayerKilled( CBasePlayer *pPlayer, const CTakeDamageIn
 	CBaseEntity *pKiller = info.GetAttacker();
 	CTFPlayer *pScorer = ToTFPlayer( TFGameRules()->GetDeathScorer( pKiller, pInflictor, pPlayer ) );
 
-	if ( pInflictor && pInflictor->IsBaseObject() && dynamic_cast< CObjectSentrygun * >( pInflictor ) != NULL )
+	if ( pInflictor && pInflictor->IsBaseObject() && dynamic_cast< CObjectSentrygun * >( pInflictor ) != nullptr )
 	{
 		killerOrg = pInflictor->GetAbsOrigin();
 	}
@@ -1561,7 +1561,7 @@ void CTFGameStats::Event_PlayerKilled( CBasePlayer *pPlayer, const CTakeDamageIn
 
 		int iClass = ToTFPlayer( pPlayer )->GetPlayerClass()->GetClassIndex();
 
-		if ( m_reportedStats.m_pCurrentGame != NULL )
+		if ( m_reportedStats.m_pCurrentGame != nullptr )
 		{
 			m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iDeaths++;
 			m_reportedStats.m_pCurrentGame->m_aClassStats[iClass].iTotalTime += (int) ( gpGlobals->curtime - pTFPlayer->GetSpawnTime() );
@@ -1571,7 +1571,7 @@ void CTFGameStats::Event_PlayerKilled( CBasePlayer *pPlayer, const CTakeDamageIn
 			{
 				round->m_Summary.iDeaths++;
 			}
-			if ( pKiller != NULL && pKiller == pPlayer )
+			if ( pKiller != nullptr && pKiller == pPlayer )
 			{
 				TF_Gamestats_RoundStats_t* round = GetRoundStatsForTeam( pKiller->GetTeamNumber() );
 				if ( round )
@@ -1827,7 +1827,7 @@ void CTFGameStats::TrackKillStats( CBasePlayer *pAttacker, CBasePlayer *pVictim 
 struct PlayerStats_t *CTFGameStats::FindPlayerStats( CBasePlayer *pPlayer )
 {
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
 	return &m_aPlayerStats[pPlayer->entindex()];
 }
@@ -2983,7 +2983,7 @@ void CTFGameStats::SW_FlagEvent( int iPlayer, int iCarrier, int iEventType )
 	CTFPlayer* pPlayer = ToTFPlayer( UTIL_PlayerByIndex(iPlayer) );
 
 	int iPoints = 0;
-	const char* pszEventID = NULL;
+	const char* pszEventID = nullptr;
 	switch ( iEventType )
 	{
 	case TF_FLAGEVENT_PICKUP:

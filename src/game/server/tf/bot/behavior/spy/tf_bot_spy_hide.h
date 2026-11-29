@@ -11,7 +11,7 @@
 class CTFBotSpyHide : public Action< CTFBot >
 {
 public:
-	CTFBotSpyHide( CTFPlayer *victim = NULL );
+	CTFBotSpyHide( CTFPlayer *victim = nullptr );
 	virtual ~CTFBotSpyHide() { }
 
 	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;

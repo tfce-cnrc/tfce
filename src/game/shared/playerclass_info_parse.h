@@ -53,7 +53,7 @@ public:
 
 // The weapon parse function
 bool ReadPlayerClassDataFromFileForSlot( IFileSystem* filesystem, const char *szClassName, 
-	PLAYERCLASS_FILE_INFO_HANDLE *phandle, const unsigned char *pICEKey = NULL );
+	PLAYERCLASS_FILE_INFO_HANDLE *phandle, const unsigned char *pICEKey = nullptr );
 
 // If player class info has been loaded for the specified class name, this returns it.
 PLAYERCLASS_FILE_INFO_HANDLE LookupPlayerClassInfoSlot( const char *name );

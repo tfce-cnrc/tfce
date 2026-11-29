@@ -156,7 +156,7 @@ private:
 
 		EItemCriteriaOperator	GetEOp( void ) const OVERRIDE { return m_EOp; }
 		const char		*GetField( void ) const OVERRIDE  { return m_sField.Get(); }
-		const char		*GetValue( void ) const OVERRIDE  { Assert(0); return NULL; }
+		const char		*GetValue( void ) const OVERRIDE  { Assert(0); return nullptr; }
 		bool			BRequired( void ) const OVERRIDE { return m_bRequired; }
 
 	private:

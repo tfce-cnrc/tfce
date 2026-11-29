@@ -19,7 +19,7 @@ extern IScriptVM * g_pScriptVM;
 
 HSCRIPT VScriptCompileScript( const char *pszScriptName, bool bWarnMissing = false );
 bool VScriptRunScript( const char *pszScriptName, HSCRIPT hScope, bool bWarnMissing = false );
-inline bool VScriptRunScript( const char *pszScriptName, bool bWarnMissing = false ) { return VScriptRunScript( pszScriptName, NULL, bWarnMissing ); }
+inline bool VScriptRunScript( const char *pszScriptName, bool bWarnMissing = false ) { return VScriptRunScript( pszScriptName, nullptr, bWarnMissing ); }
 
 #define DECLARE_ENT_SCRIPTDESC()													ALLOW_SCRIPT_ACCESS(); virtual ScriptClassDesc_t *GetScriptDesc()
 
@@ -56,7 +56,7 @@ class CScriptAutoRef
 {
 public:
 	/// Construct from a handle, adding a reference to it. 
-	inline CScriptAutoRef( void ) : m_h(NULL) {}
+	inline CScriptAutoRef( void ) : m_h(nullptr) {}
 	inline CScriptAutoRef( const HSCRIPT handle );
 	inline CScriptAutoRef( const CScriptAutoRef &other );
 	inline CScriptAutoRef & operator=( const CScriptAutoRef &other );
@@ -75,7 +75,7 @@ public:
 	/// Access this HSCRIPT. Does not increment the refcount of the handle it gives you.
 	inline HSCRIPT Get() const { return m_h; }
 	inline operator HSCRIPT() const { return Get(); }
-	inline operator bool() const { return m_h != NULL; }
+	inline operator bool() const { return m_h != nullptr; }
 	inline operator ScriptVariant_t() const { return ScriptVariant_t(Get()); }
 
 	/// Must be defined to point at whatever VM this autoref belongs to. At the moment this is 
@@ -103,7 +103,7 @@ HSCRIPT CScriptAutoRef::Set( HSCRIPT handle )
 	Assert( VM() );
 	// clear out existing ref if any.
 	Term();
-	if ( handle != NULL )
+	if ( handle != nullptr )
 		m_h = VM()->ReferenceScope( handle );
 	return m_h;
 }
@@ -114,12 +114,12 @@ void CScriptAutoRef::Term( )
 	if ( m_h )
 	{
 		VM()->ReleaseScript( m_h );
-		m_h = NULL;
+		m_h = nullptr;
 	}
 }
 
 inline CScriptAutoRef::CScriptAutoRef( const ScriptVariant_t &other )
-: m_h(NULL)
+: m_h(nullptr)
 {
 	Assert( other.GetType() == FIELD_HSCRIPT );
 	Set( other );
@@ -131,13 +131,13 @@ CScriptAutoRef::~CScriptAutoRef()
 }
 
 inline CScriptAutoRef::CScriptAutoRef( const HSCRIPT handle )
-: m_h(NULL) // important -- otherwise Term() will access uninitialized memory
+: m_h(nullptr) // important -- otherwise Term() will access uninitialized memory
 {
 	Set( handle );
 }
 
 inline CScriptAutoRef::CScriptAutoRef( const CScriptAutoRef &other )
-: m_h(NULL) // important -- otherwise Term() will access uninitialized memory
+: m_h(nullptr) // important -- otherwise Term() will access uninitialized memory
 {
 	Set( other.Get() );
 }

@@ -43,7 +43,7 @@ static bool UTIL_KickBotFromTeam( int kickTeam )
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
 		CTFBot* pBot = dynamic_cast<CTFBot*>(pPlayer);
 
-		if (pBot == NULL)
+		if (pBot == nullptr)
 			continue;
 
 		if ( pBot->HasAttribute( CTFBot::QUOTA_MANANGED ) == false )
@@ -67,7 +67,7 @@ static bool UTIL_KickBotFromTeam( int kickTeam )
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
 		CTFBot* pBot = dynamic_cast<CTFBot*>(pPlayer);
 
-		if (pBot == NULL)
+		if (pBot == nullptr)
 			continue;
 
 		if ( pBot->HasAttribute( CTFBot::QUOTA_MANANGED ) == false )
@@ -101,7 +101,7 @@ CTFBotManager::CTFBotManager()
 //----------------------------------------------------------------------------------------------------------------
 CTFBotManager::~CTFBotManager()
 {
-	NextBotManager::SetInstance( NULL );
+	NextBotManager::SetInstance( nullptr );
 }
 
 
@@ -120,22 +120,22 @@ void CTFBotManager::OnRoundRestart( void )
 	NextBotManager::OnRoundRestart();
 
 	// clear all hint ownership
-	CTFBotHint *hint = NULL;
-	while( ( hint = (CTFBotHint *)( gEntList.FindEntityByClassname( hint, "func_tfbot_hint" ) ) ) != NULL )
+	CTFBotHint *hint = nullptr;
+	while( ( hint = (CTFBotHint *)( gEntList.FindEntityByClassname( hint, "func_tfbot_hint" ) ) ) != nullptr )
 	{
-		hint->SetOwnerEntity( NULL );
+		hint->SetOwnerEntity( nullptr );
 	}
 
-	CTFBotHintSentrygun *sentryHint = NULL;
-	while( ( sentryHint = (CTFBotHintSentrygun *)( gEntList.FindEntityByClassname( sentryHint, "bot_hint_sentrygun" ) ) ) != NULL )
+	CTFBotHintSentrygun *sentryHint = nullptr;
+	while( ( sentryHint = (CTFBotHintSentrygun *)( gEntList.FindEntityByClassname( sentryHint, "bot_hint_sentrygun" ) ) ) != nullptr )
 	{
-		sentryHint->SetOwnerEntity( NULL );
+		sentryHint->SetOwnerEntity( nullptr );
 	}
 
-	CTFBotHintTeleporterExit *teleporterHint = NULL;
-	while( ( teleporterHint = (CTFBotHintTeleporterExit *)( gEntList.FindEntityByClassname( teleporterHint, "bot_hint_teleporter_exit" ) ) ) != NULL )
+	CTFBotHintTeleporterExit *teleporterHint = nullptr;
+	while( ( teleporterHint = (CTFBotHintTeleporterExit *)( gEntList.FindEntityByClassname( teleporterHint, "bot_hint_teleporter_exit" ) ) ) != nullptr )
 	{
-		teleporterHint->SetOwnerEntity( NULL );
+		teleporterHint->SetOwnerEntity( nullptr );
 	}
 
 	m_isMedeivalBossScenarioSetup = false;
@@ -161,7 +161,7 @@ bool CTFBotManager::RemoveBotFromTeamAndKick( int nTeam )
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
 
-		if ( pPlayer == NULL )
+		if ( pPlayer == nullptr )
 			continue;
 
 		if ( FNullEnt( pPlayer->edict() ) )
@@ -180,7 +180,7 @@ bool CTFBotManager::RemoveBotFromTeamAndKick( int nTeam )
 		}
 	}
 	
-	CTFPlayer *pVictim = NULL;
+	CTFPlayer *pVictim = nullptr;
 	if ( vecCandidates.Count() > 0 )
 	{
 		// first look for bots that are currently dead
@@ -265,7 +265,7 @@ void CTFBotManager::MaintainBotQuota()
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
 
-		if ( pPlayer == NULL )
+		if ( pPlayer == nullptr )
 			continue;
 
 		if ( FNullEnt( pPlayer->edict() ) )
@@ -338,7 +338,7 @@ void CTFBotManager::MaintainBotQuota()
 			 !TFGameRules()->WouldChangeUnbalanceTeams( TF_TEAM_RED, TEAM_UNASSIGNED ) )
 		{
 			CTFBot *pBot = GetAvailableBotFromPool();
-			if ( pBot == NULL )
+			if ( pBot == nullptr )
 			{
 				pBot = NextBotCreatePlayerBot< CTFBot >( GetRandomBotName() );
 			}
@@ -410,7 +410,7 @@ void CTFBotManager::MaintainBotQuota()
 bool CTFBotManager::IsAllBotTeam( int iTeam )
 {
 	CTeam *pTeam = GetGlobalTeam( iTeam );
-	if ( pTeam == NULL )
+	if ( pTeam == nullptr )
 	{
 		return false;
 	}
@@ -419,7 +419,7 @@ bool CTFBotManager::IsAllBotTeam( int iTeam )
 	for ( int i = 0, n = pTeam->GetNumPlayers(); i < n; ++i )
 	{
 		CTFPlayer *pPlayer = ToTFPlayer( pTeam->GetPlayer( i ) );
-		if ( pPlayer == NULL )
+		if ( pPlayer == nullptr )
 		{
 			continue;
 		}
@@ -493,7 +493,7 @@ CTFBot* CTFBotManager::GetAvailableBotFromPool()
 		CTFPlayer *pPlayer = ToTFPlayer( UTIL_PlayerByIndex( i ) );
 		CTFBot* pBot = dynamic_cast<CTFBot*>(pPlayer);
 
-		if (pBot == NULL)
+		if (pBot == nullptr)
 			continue;
 
 		if ( ( pBot->GetFlags() & FL_FAKECLIENT ) == 0 )
@@ -505,7 +505,7 @@ CTFBot* CTFBotManager::GetAvailableBotFromPool()
 			return pBot;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 
@@ -567,9 +567,9 @@ CON_COMMAND_F( tf_bot_debug_stuck_log, "Given a server logfile, visually display
 			++line;
 
 			strtok( buffer, ":" );
-			strtok( NULL, ":" );
-			strtok( NULL, ":" );
-			char *first = strtok( NULL, " " );
+			strtok( nullptr, ":" );
+			strtok( nullptr, ":" );
+			char *first = strtok( nullptr, " " );
 
 			if ( !first )
 				continue;
@@ -577,8 +577,8 @@ CON_COMMAND_F( tf_bot_debug_stuck_log, "Given a server logfile, visually display
 			if ( !strcmp( first, "Loading" ) )
 			{
 				// L 08/08/2012 - 15:10:47: Loading map "mvm_coaltown"
-				strtok( NULL, " " );
-				char *mapname = strtok( NULL, "\"" );
+				strtok( nullptr, " " );
+				char *mapname = strtok( nullptr, "\"" );
 
 				if ( mapname )
 				{
@@ -605,7 +605,7 @@ CON_COMMAND_F( tf_bot_debug_stuck_log, "Given a server logfile, visually display
 
 				int botID = atoi( botIDString );
 
-				char *second = strtok( NULL, " " );
+				char *second = strtok( nullptr, " " );
 				if ( second && !strcmp( second, "stuck" ) )
 				{
 					CStuckBot *stuckBot = TheTFBots().FindOrCreateStuckBot( botID, playerClassname );
@@ -614,26 +614,26 @@ CON_COMMAND_F( tf_bot_debug_stuck_log, "Given a server logfile, visually display
 
 
 					// L 08/08/2012 - 15:15:05: "Scout<53><BOT><Blue>" stuck (position "-180.61 2471.29 216.04") (duration "2.52") L 08/08/2012 - 15:15:05:    path_goal ( "-180.61 2471.29 216.04" )
-					strtok( NULL, " (\"" );	// (position
+					strtok( nullptr, " (\"" );	// (position
 
-					stuckEvent->m_stuckSpot.x = (float)atof( strtok( NULL, " )\"" ) );
-					stuckEvent->m_stuckSpot.y = (float)atof( strtok( NULL, " )\"" ) );
-					stuckEvent->m_stuckSpot.z = (float)atof( strtok( NULL, " )\"" ) );
+					stuckEvent->m_stuckSpot.x = (float)atof( strtok( nullptr, " )\"" ) );
+					stuckEvent->m_stuckSpot.y = (float)atof( strtok( nullptr, " )\"" ) );
+					stuckEvent->m_stuckSpot.z = (float)atof( strtok( nullptr, " )\"" ) );
 
-					strtok( NULL, ") (\"" );
-					stuckEvent->m_stuckDuration = (float)atof( strtok( NULL, "\"" ) );
+					strtok( nullptr, ") (\"" );
+					stuckEvent->m_stuckDuration = (float)atof( strtok( nullptr, "\"" ) );
 
-					strtok( NULL, ") (\"-L0123456789/:" );	// path_goal
+					strtok( nullptr, ") (\"-L0123456789/:" );	// path_goal
 
-					char *goal = strtok( NULL, ") (\"" );
+					char *goal = strtok( nullptr, ") (\"" );
 
 					if ( goal && strcmp( goal, "NULL" ) )
 					{
 						stuckEvent->m_isGoalValid = true;
 
 						stuckEvent->m_goalSpot.x = (float)atof( goal );
-						stuckEvent->m_goalSpot.y = (float)atof( strtok( NULL, ") (\"" ) );
-						stuckEvent->m_goalSpot.z = (float)atof( strtok( NULL, ") (\"" ) );
+						stuckEvent->m_goalSpot.y = (float)atof( strtok( nullptr, ") (\"" ) );
+						stuckEvent->m_goalSpot.z = (float)atof( strtok( nullptr, ") (\"" ) );
 					}
 					else
 					{
@@ -710,7 +710,7 @@ void CTFBotManager::DrawStuckBotData( float deltaT )
 	m_stuckDisplayTimer.Start( deltaT );
 
 	CBasePlayer *player = UTIL_GetListenServerHost();
-	if ( player == NULL )
+	if ( player == nullptr )
 		return;
 
 // 	Vector forward;

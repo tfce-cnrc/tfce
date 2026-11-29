@@ -85,12 +85,12 @@ static void KeepModePromptCallback( bool bConfirmed, void *pContext )
 CTFOptionsSubVideo::CTFOptionsSubVideo( Panel *pParent )
 	: BaseClass( pParent, "OptionsSubVideo", "resource/ui/menus/OptionsSubVideo.res" )
 {
-	m_pAspectRatio = NULL;
-	m_pResolution = NULL;
-	m_pDisplayMode = NULL;
-	m_pWaterDetail = NULL;
-	m_pAntialiasing = NULL;
-	m_pFiltering = NULL;
+	m_pAspectRatio = nullptr;
+	m_pResolution = nullptr;
+	m_pDisplayMode = nullptr;
+	m_pWaterDetail = nullptr;
+	m_pAntialiasing = nullptr;
+	m_pFiltering = nullptr;
 	m_flRevertTime = 0.0f;
 	V_memset( &m_PreviousMode, 0, sizeof( m_PreviousMode ) );
 
@@ -219,7 +219,7 @@ void CTFOptionsSubVideo::RebuildResolutions( int nWidth, int nHeight )
 
 	m_vecResolutions.Purge();
 
-	vmode_t *pModes = NULL;
+	vmode_t *pModes = nullptr;
 	int nModes = 0;
 	gameuifuncs->GetVideoModes( &pModes, &nModes );
 
@@ -413,7 +413,7 @@ void CTFOptionsSubVideo::OnApplyChanges()
 		SetMode( selected );
 
 		CloseKeepModePrompt();
-		m_hKeepModePrompt = ShowConfirmDialog( "#GameUI_Video", "#TF_Options_KeepVideoMode", "#TF_Options_KeepVideoModeYes", "#TF_Options_KeepVideoModeNo", &KeepModePromptCallback, NULL, this );
+		m_hKeepModePrompt = ShowConfirmDialog( "#GameUI_Video", "#TF_Options_KeepVideoMode", "#TF_Options_KeepVideoModeYes", "#TF_Options_KeepVideoModeNo", &KeepModePromptCallback, nullptr, this );
 		m_flRevertTime = Plat_FloatTime() + KEEP_MODE_TIMEOUT;
 	}
 
@@ -436,7 +436,7 @@ void CTFOptionsSubVideo::OnApplyChanges()
 //-----------------------------------------------------------------------------
 void CTFOptionsSubVideo::OnKeepModeAnswered( bool bKeep )
 {
-	m_hKeepModePrompt = NULL;
+	m_hKeepModePrompt = nullptr;
 	m_flRevertTime = 0.0f;
 
 	if ( !bKeep )
@@ -459,8 +459,8 @@ void CTFOptionsSubVideo::CloseKeepModePrompt()
 	{
 		// Closing it without an answer must not call back
 		CTFGenericConfirmDialog *pPrompt = m_hKeepModePrompt.Get();
-		m_hKeepModePrompt = NULL;
-		pPrompt->SetContext( NULL );
+		m_hKeepModePrompt = nullptr;
+		pPrompt->SetContext( nullptr );
 		static_cast< Panel * >( pPrompt )->OnCommand( "cancel" );
 	}
 }

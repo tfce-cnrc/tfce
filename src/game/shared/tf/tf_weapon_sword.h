@@ -52,7 +52,7 @@ public:
 	virtual void		OnDecapitation( CTFPlayer *pDeadPlayer ) {}
 
 #ifdef GAME_DLL
-	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) override;
 	void		FireGameEvent( IGameEvent *event ) override;
 #endif
 

@@ -58,7 +58,7 @@ public:
 	virtual CBaseEntity		*OnFailedPhysGunPickup( Vector vPhysgunPos ) = 0;
 	virtual void			OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason = PICKED_UP_BY_CANNON ) = 0;
 	virtual void			OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t Reason ) = 0;
-	virtual bool			HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer = NULL ) = 0;
+	virtual bool			HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer = nullptr ) = 0;
 	virtual QAngle			PreferredCarryAngles( void )  = 0;
 	virtual bool			ForcePhysgunOpen( CBasePlayer *pPlayer ) = 0;
 	virtual AngularImpulse	PhysGunLaunchAngularImpulse() = 0;
@@ -70,7 +70,7 @@ class CDefaultPlayerPickupVPhysics : public IPlayerPickupVPhysics
 {
 public:
 	bool			OnAttemptPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason = PICKED_UP_BY_CANNON ) override { return true; }
-	CBaseEntity		*OnFailedPhysGunPickup( Vector vPhysgunPos ) override { return NULL; }
+	CBaseEntity		*OnFailedPhysGunPickup( Vector vPhysgunPos ) override { return nullptr; }
 	void			OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason = PICKED_UP_BY_CANNON ) override {}
 	void			OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t reason ) override {}
 	bool			HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer ) override { return false; }

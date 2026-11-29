@@ -27,8 +27,8 @@ CMoviePlayerPanel::CMoviePlayerPanel( Panel *pParent, const char *pName, const c
 	m_bLooping( false ),
 	m_bFullscreen( false ),
 	m_bMouseOverScrub( false ),
-	m_pOldParent( NULL ),
-	m_pVideoMaterial( NULL )
+	m_pOldParent( nullptr ),
+	m_pVideoMaterial( nullptr )
 {
 	if ( g_pVideo )
 	{
@@ -56,7 +56,7 @@ void CMoviePlayerPanel::PerformLayout()
 {
 	BaseClass::PerformLayout();
 
-	GetPosRelativeToAncestor( NULL, m_nGlobalPos[0], m_nGlobalPos[1] );
+	GetPosRelativeToAncestor( nullptr, m_nGlobalPos[0], m_nGlobalPos[1] );
 
 	if ( m_bFullscreen )
 	{
@@ -110,13 +110,13 @@ void CMoviePlayerPanel::FreeMaterial()
 			g_pVideo->DestroyVideoMaterial( m_pVideoMaterial );
 		}
 
-		m_pVideoMaterial = NULL;
+		m_pVideoMaterial = nullptr;
 	}
 
 	if ( m_pMaterial )
 	{
 		m_pMaterial->Release();
-		m_pMaterial = NULL;
+		m_pMaterial = nullptr;
 	}
 }
 
@@ -165,13 +165,13 @@ void CMoviePlayerPanel::OnTick()
 
 void CMoviePlayerPanel::Paint()
 {
-	if ( m_pVideoMaterial == NULL )
+	if ( m_pVideoMaterial == nullptr )
 		return;
 
 	// Get panel position/dimensions
 	int x,y;
 	int w,h;
-	GetPosRelativeToAncestor( NULL, x, y );
+	GetPosRelativeToAncestor( nullptr, x, y );
 	GetSize( w,h );
 
 	CMatRenderContextPtr pRenderContext( materials );

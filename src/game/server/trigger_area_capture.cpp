@@ -79,7 +79,7 @@ CTriggerAreaCapture::CTriggerAreaCapture()
 {
 	m_TeamData.SetSize( GetNumberOfTeams() );
 	m_bStartTouch = false;
-	m_hTrainWatcher = NULL;
+	m_hTrainWatcher = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -197,7 +197,7 @@ void CTriggerAreaCapture::StartTouch(CBaseEntity *pOther)
 
 		if ( m_bCapturing )
 		{
-			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 			if ( pMaster )
 			{
 				float flRate = pMaster->GetPartialCapturePointRate();
@@ -268,7 +268,7 @@ void CTriggerAreaCapture::AreaTouch( CBaseEntity *pOther )
 		return;
 
 	// make sure this point is in the round being played (if we're playing one)
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster && m_hPoint )
 	{
 		if ( !pMaster->IsInRound( m_hPoint ) )
@@ -306,7 +306,7 @@ void CTriggerAreaCapture::CaptureThink( void )
 	SetNextThink( gpGlobals->curtime + AREA_THINK_TIME );
 
 	// make sure this point is in the round being played (if we're playing one)
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster && m_hPoint )
 	{
 		if ( !pMaster->IsInRound( m_hPoint ) )
@@ -336,7 +336,7 @@ void CTriggerAreaCapture::CaptureThink( void )
 	{
 		iNumPlayers[i] = 0;
 		iNumBlockablePlayers[i] = 0;
-		pFirstPlayerTouching[i] = NULL;
+		pFirstPlayerTouching[i] = nullptr;
 	}
 
 	if ( m_hPoint )
@@ -499,7 +499,7 @@ void CTriggerAreaCapture::CaptureThink( void )
 				// find the first player that is not on the capturing team
 				// they have just broken a cap and should be rewarded		
 				// tell the player the capture attempt number, for checking later
-				CBaseMultiplayerPlayer *pBlockingPlayer = NULL;
+				CBaseMultiplayerPlayer *pBlockingPlayer = nullptr;
 				for ( int i = FIRST_GAME_TEAM; i < GetNumberOfTeams(); i++ )
 				{
 					if ( m_nCapturingTeam == i )
@@ -535,7 +535,7 @@ void CTriggerAreaCapture::CaptureThink( void )
 
 					if ( !bRepeatBlocker )
 					{
-                        m_hPoint->CaptureBlocked( pBlockingPlayer, NULL );
+                        m_hPoint->CaptureBlocked( pBlockingPlayer, nullptr );
 
 						// Add this guy to our blocker list
 						int iNew = m_Blockers.AddToTail();
@@ -791,7 +791,7 @@ void CTriggerAreaCapture::StartCapture( int team, int capmode )
 	}
 
 	// tell all touching players to start racking up capture points
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster )
 	{
 		float flRate = pMaster->GetPartialCapturePointRate();
@@ -1006,7 +1006,7 @@ void CTriggerAreaCapture::InputRoundSpawn( inputdata_t &inputdata )
 	// find the flag we're linked to
 	if( !m_hPoint )
 	{
-		m_hPoint = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName(NULL, STRING(m_iszCapPointName) ) );
+		m_hPoint = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName(nullptr, STRING(m_iszCapPointName) ) );
 
 		if ( m_hPoint )
 		{
@@ -1047,7 +1047,7 @@ void CTriggerAreaCapture::InputSetTeamCanCap( inputdata_t &inputdata )
 	if ( pszParam && pszParam[0] )
 	{
 		int iTeam = atoi( pszParam );
-		pszParam = strtok(NULL," ");
+		pszParam = strtok(nullptr," ");
 
 		if ( pszParam && pszParam[0] )
 		{
@@ -1084,7 +1084,7 @@ void CTriggerAreaCapture::InputSetControlPoint( inputdata_t &inputdata )
 	Q_strncpy(parseString, inputdata.value.String(), sizeof(parseString));
 
 	m_iszCapPointName = MAKE_STRING( parseString );
-	m_hPoint = NULL;	// force a reset of this
+	m_hPoint = nullptr;	// force a reset of this
 	InputRoundSpawn( inputdata );
 
 	// force everyone touching to re-touch so the hud gets set up properly

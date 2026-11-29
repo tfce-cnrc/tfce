@@ -64,7 +64,7 @@ private:
 
 CConveyorMaterialProxy::CConveyorMaterialProxy()
 {
-	m_pTextureScrollVar = NULL;
+	m_pTextureScrollVar = nullptr;
 }
 
 CConveyorMaterialProxy::~CConveyorMaterialProxy()
@@ -152,7 +152,7 @@ void CConveyorMaterialProxy::OnBind( void *pC_BaseEntity )
 
 IMaterial *CConveyorMaterialProxy::GetMaterial()
 {
-	return m_pTextureScrollVar ? m_pTextureScrollVar->GetOwningMaterial() : NULL;
+	return m_pTextureScrollVar ? m_pTextureScrollVar->GetOwningMaterial() : nullptr;
 }
 
 EXPOSE_INTERFACE( CConveyorMaterialProxy, IMaterialProxy, "ConveyorScroll" IMATERIAL_PROXY_INTERFACE_VERSION );

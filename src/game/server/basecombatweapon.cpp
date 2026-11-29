@@ -158,12 +158,12 @@ void CBaseCombatWeapon::Operator_FrameUpdate( CBaseCombatCharacter *pOperator )
 	// Update and dispatch the viewmodel events
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 
-	if ( pOwner == NULL )
+	if ( pOwner == nullptr )
 		return;
 
 	CBaseViewModel *vm = pOwner->GetViewModel( m_nViewModelIndex );
 	
-	if ( vm != NULL )
+	if ( vm != nullptr )
 	{
 		vm->StudioFrameAdvance();
 		vm->DispatchAnimEvents( this );
@@ -205,7 +205,7 @@ void CBaseCombatWeapon::HandleAnimEvent( animevent_t *pEvent )
 	//If the player is receiving this message, pass it through
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 
-	if ( pOwner != NULL )
+	if ( pOwner != nullptr )
 	{
 		Operator_HandleAnimEvent( pEvent, pOwner );
 	}
@@ -223,7 +223,7 @@ CBaseEntity* CBaseCombatWeapon::Respawn( void )
 	if ( pNewWeapon )
 	{
 		pNewWeapon->AddEffects( EF_NODRAW );// invisible for now
-		pNewWeapon->SetTouch( NULL );// no touch
+		pNewWeapon->SetTouch( nullptr );// no touch
 		pNewWeapon->SetThink( &CBaseCombatWeapon::AttemptToMaterialize );
 
 		UTIL_DropToFloor( this, MASK_SOLID );
@@ -248,13 +248,13 @@ class CWeaponLOSFilter : public CTraceFilterSkipTwoEntities
 	DECLARE_CLASS( CWeaponLOSFilter, CTraceFilterSkipTwoEntities );
 public:
 	CWeaponLOSFilter( IHandleEntity *pHandleEntity, IHandleEntity *pHandleEntity2, int collisionGroup ) :
-	  CTraceFilterSkipTwoEntities( pHandleEntity, pHandleEntity2, collisionGroup ), m_pVehicle( NULL )
+	  CTraceFilterSkipTwoEntities( pHandleEntity, pHandleEntity2, collisionGroup ), m_pVehicle( nullptr )
 	{
 		// If the tracing entity is in a vehicle, then ignore it
-		if ( pHandleEntity != NULL )
+		if ( pHandleEntity != nullptr )
 		{
 			CBaseCombatCharacter *pBCC = ((CBaseEntity *)pHandleEntity)->MyCombatCharacterPointer();
-			if ( pBCC != NULL )
+			if ( pBCC != nullptr )
 			{
 				m_pVehicle = pBCC->GetVehicleEntity();
 			}
@@ -461,7 +461,7 @@ int CBaseCombatWeapon::WeaponMeleeAttack2Condition( float flDot, float flDist )
 //====================================================================================
 void CBaseCombatWeapon::Delete( void )
 {
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	// FIXME: why doesn't this just remove itself now?
 	SetThink(&CBaseCombatWeapon::SUB_Remove);
 	SetNextThink( gpGlobals->curtime + 0.1f );
@@ -482,7 +482,7 @@ void CBaseCombatWeapon::DestroyItem( void )
 
 void CBaseCombatWeapon::Kill( void )
 {
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	// FIXME: why doesn't this just remove itself now?
 	// FIXME: how is this different than Delete(), and why do they have the same code in them?
 	SetThink(&CBaseCombatWeapon::SUB_Remove);
@@ -527,7 +527,7 @@ void CBaseCombatWeapon::FallInit( void )
 				fixed.constraint.forceLimit	= lbs2kg( 10000 );
 				fixed.constraint.torqueLimit = lbs2kg( 10000 );
 
-				m_pConstraint = physenv->CreateFixedConstraint( pReferenceObject, pAttachedObject, NULL, fixed );
+				m_pConstraint = physenv->CreateFixedConstraint( pReferenceObject, pAttachedObject, nullptr, fixed );
 
 				m_pConstraint->SetGameData( (void *) this );
 			}
@@ -596,7 +596,7 @@ void CBaseCombatWeapon::Materialize( void )
 
 	SetPickupTouch();
 
-	SetThink (NULL);
+	SetThink (nullptr);
 }
 
 //-----------------------------------------------------------------------------

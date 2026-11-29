@@ -28,7 +28,7 @@
 class CEventAction
 {
 public:
-	CEventAction( const char *ActionData = NULL );
+	CEventAction( const char *ActionData = nullptr );
 
 	string_t m_iTarget; // name of the entity(s) to cause the action in
 	string_t m_iTargetInput; // the name of the action to fire

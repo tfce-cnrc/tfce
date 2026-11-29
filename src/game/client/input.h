@@ -73,7 +73,7 @@ public:
 	void		ClearStates( void ) override;
 	float		GetLookSpring( void ) override;
 
-	void		GetFullscreenMousePos( int *mx, int *my, int *unclampedx = NULL, int *unclampedy = NULL ) override;
+	void		GetFullscreenMousePos( int *mx, int *my, int *unclampedx = nullptr, int *unclampedy = nullptr ) override;
 	void		SetFullscreenMousePos( int mx, int my ) override;
 	void		ResetMouse( void ) override;
 

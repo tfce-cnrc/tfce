@@ -82,7 +82,7 @@ DECLARE_HUDELEMENT( CCriticalPanel );
 // Purpose: Constructor.
 // Input  : *parent - parent VGUI window
 //-----------------------------------------------------------------------------
-CCriticalPanel::CCriticalPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "CriticalPanel" )
+CCriticalPanel::CCriticalPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "CriticalPanel" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

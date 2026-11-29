@@ -33,9 +33,9 @@ class CSceneEventInfo
 public:
 	CSceneEventInfo()
 		:
-	m_pEvent( 0 ),
-	m_pScene( 0 ),
-	m_pActor( 0 ),
+	m_pEvent( nullptr ),
+	m_pScene( nullptr ),
+	m_pActor( nullptr ),
 	m_bStarted( false ),
 	m_iLayer( -1 ),
 	m_iPriority( 0 ),

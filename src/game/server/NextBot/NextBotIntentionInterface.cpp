@@ -53,7 +53,7 @@ const CKnownEntity *IIntention::SelectMoreDangerousThreat( const INextBot *me, c
 		if ( threat2 && !threat2->IsObsolete() )
 			return threat2;
 
-		return NULL;
+		return nullptr;
 	}
 	else if ( !threat2 || threat2->IsObsolete() )
 	{

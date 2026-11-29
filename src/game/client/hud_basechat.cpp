@@ -211,7 +211,7 @@ CBaseHudChatLine::CBaseHudChatLine( vgui::Panel *parent, const char *panelName )
 	m_flExpireTime = 0.0f;
 	m_flStartTime = 0.0f;
 	m_iNameLength	= 0;
-	m_text = NULL;
+	m_text = nullptr;
 
 	SetPaintBackgroundEnabled( true );
 	
@@ -223,7 +223,7 @@ CBaseHudChatLine::~CBaseHudChatLine()
 	if ( m_text )
 	{
 		delete[] m_text;
-		m_text = NULL;
+		m_text = nullptr;
 	}
 }
 	
@@ -583,7 +583,7 @@ int CBaseHudChat::m_nLineCounter = 1;
 // Purpose: Text chat input/output hud element
 //-----------------------------------------------------------------------------
 CBaseHudChat::CBaseHudChat( const char *pElementName )
-: CHudElement( pElementName ), BaseClass( NULL, "HudChat" )
+: CHudElement( pElementName ), BaseClass( nullptr, "HudChat" )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -646,7 +646,7 @@ void CBaseHudChat::CreateChatLines( void )
 
 CHudChatFilterPanel *CBaseHudChat::GetChatFilterPanel( void )
 {
-	if ( m_pFilterPanel == NULL )
+	if ( m_pFilterPanel == nullptr )
 	{
 		m_pFilterPanel = new CHudChatFilterPanel( this, "HudChatFilterPanel"  );
 
@@ -1125,7 +1125,7 @@ void CBaseHudChat::StartMessageMode( int iMessageModeType )
 
 	m_pChatInput->ClearEntry();
 
-	const wchar_t *pszPrompt = NULL;
+	const wchar_t *pszPrompt = nullptr;
 	switch ( m_nMessageMode )
 	{
 		case MM_SAY:		pszPrompt = g_pVGuiLocalize->Find( "#chat_say" ); break;
@@ -1344,7 +1344,7 @@ void CBaseHudChatLine::InsertAndColorizeText( wchar_t *buf, int clientIndex )
 	if ( m_text )
 	{
 		delete[] m_text;
-		m_text = NULL;
+		m_text = nullptr;
 	}
 	m_textRanges.RemoveAll();
 
@@ -1352,7 +1352,7 @@ void CBaseHudChatLine::InsertAndColorizeText( wchar_t *buf, int clientIndex )
 
 	CBaseHudChat *pChat = dynamic_cast<CBaseHudChat*>(GetParent() );
 
-	if ( pChat == NULL )
+	if ( pChat == nullptr )
 		return;
 
 	wchar_t *txt = m_text;
@@ -1578,7 +1578,7 @@ This is a very long string that I am going to attempt to paste into the cs hud c
 		}
 
 		char szbuf[144];	// more than 128
-		const char* pszCmd = NULL;
+		const char* pszCmd = nullptr;
 		switch( m_nMessageMode )
 		{
 			case MM_SAY: pszCmd = "say"; break;

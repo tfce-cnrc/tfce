@@ -29,7 +29,7 @@ public:
 
 	// constructor: lessfunc is required, but may be set after the constructor with
 	// SetLessFunc
-	CUtlPriorityQueue( int growSize = 0, int initSize = 0, LessFunc_t lessfunc = 0 );
+	CUtlPriorityQueue( int growSize = 0, int initSize = 0, LessFunc_t lessfunc = nullptr );
 	CUtlPriorityQueue( T *pMemory, int numElements, LessFunc_t lessfunc = 0 );
 
 	// gets particular elements

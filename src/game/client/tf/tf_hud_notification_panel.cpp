@@ -39,7 +39,7 @@ DECLARE_HUD_MESSAGE( CHudNotificationPanel, HudNotifyCustom );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudNotificationPanel::CHudNotificationPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "NotificationPanel" )
+CHudNotificationPanel::CHudNotificationPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "NotificationPanel" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -527,7 +527,7 @@ bool CHudNotificationPanel::LoadManifest( void )
 	}
 
 	// Load each file defined in the text
-	for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != NULL; sub = sub->GetNextKey() )
+	for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != nullptr; sub = sub->GetNextKey() )
 	{
 		if ( !Q_stricmp( sub->GetName(), "file" ) )
 		{

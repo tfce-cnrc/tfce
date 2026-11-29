@@ -31,8 +31,8 @@ struct DeathNoticeItem
 		szIcon[0]=0;
 		wzInfoText[0]=0;
 		wzInfoTextEnd[0]=0;
-		iconDeath = NULL;
-		iconCritDeath = NULL;
+		iconDeath = nullptr;
+		iconCritDeath = nullptr;
 		bSelfInflicted = false;
 		bLocalPlayerInvolved = false;
 		bCrit = false;
@@ -42,10 +42,10 @@ struct DeathNoticeItem
 		iKillerID = -1;
 		iVictimID = -1;
 
-		iconPreKillerName = NULL;
-		iconPostKillerName = NULL;
+		iconPreKillerName = nullptr;
+		iconPostKillerName = nullptr;
 		wzPreKillerText[0] = 0;
-		iconPostVictimName = NULL;
+		iconPostVictimName = nullptr;
 
 		bSpecialScore = false;
 	}

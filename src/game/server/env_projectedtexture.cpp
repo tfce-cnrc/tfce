@@ -234,7 +234,7 @@ void CEnvProjectedTexture::Activate( void )
 
 void CEnvProjectedTexture::InitialThink( void )
 {
-	m_hTargetEntity = gEntList.FindEntityByName( NULL, m_target );
+	m_hTargetEntity = gEntList.FindEntityByName( nullptr, m_target );
 }
 
 int CEnvProjectedTexture::UpdateTransmitState()
@@ -259,7 +259,7 @@ void CC_CreateFlashlight( const CCommand &args )
 		pFlashlight->SetName( AllocPooledString( args[1] ) );
 	}
 
-	pFlashlight->Teleport( &origin, &angles, NULL );
+	pFlashlight->Teleport( &origin, &angles, nullptr );
 
 }
-static ConCommand create_flashlight("create_flashlight", CC_CreateFlashlight, 0, FCVAR_CHEAT);
+static ConCommand create_flashlight("create_flashlight", CC_CreateFlashlight, nullptr, FCVAR_CHEAT);

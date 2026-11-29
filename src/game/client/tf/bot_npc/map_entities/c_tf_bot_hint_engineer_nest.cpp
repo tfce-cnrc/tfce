@@ -15,7 +15,7 @@ C_TFBotHintEngineerNest::C_TFBotHintEngineerNest( void )
 {
 	m_bHasActiveTeleporter = false;
 	m_bHadActiveTeleporter = false;
-	m_pMvMActiveTeleporter = NULL;
+	m_pMvMActiveTeleporter = nullptr;
 }
 
 
@@ -72,6 +72,6 @@ void C_TFBotHintEngineerNest::StopEffect()
 	if ( m_pMvMActiveTeleporter )
 	{
 		ParticleProp()->StopEmission( m_pMvMActiveTeleporter );
-		m_pMvMActiveTeleporter = NULL;
+		m_pMvMActiveTeleporter = nullptr;
 	}
 }

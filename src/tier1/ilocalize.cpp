@@ -50,7 +50,7 @@ void ConstructStringVArgsInternal_Impl(T *unicodeOutput, int unicodeBufferSizeIn
 	Assert( numFormatParameters <= k_cMaxFormatStringArguments );
 
 	// Safety check
-	if ( unicodeOutput == NULL || unicodeBufferSizeInBytes < 1 )
+	if ( unicodeOutput == nullptr || unicodeBufferSizeInBytes < 1 )
 	{
 		return;
 	}
@@ -94,7 +94,7 @@ void ConstructStringVArgsInternal_Impl(T *unicodeOutput, int unicodeBufferSizeIn
 			{
 				T const *param = argParams[argindex];
 
-				if ( param == NULL )
+				if ( param == nullptr )
 					param = StringFuncs<T>::NullDebugString();
 
 				int paramSize = StringFuncs<T>::Length(param);

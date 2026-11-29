@@ -107,8 +107,8 @@ CTFSpectatorGUI::CTFSpectatorGUI(IViewPort *pViewPort) : CSpectatorGUI(pViewPort
 	m_iPrevItemShown = 0;
 	m_iFirstItemShown = 0;
 	m_bShownItems = false;
-	m_hPrevItemPlayer = NULL;
-	m_pPlayerPanelKVs = NULL;
+	m_hPrevItemPlayer = nullptr;
+	m_pPlayerPanelKVs = nullptr;
 	m_bReapplyPlayerPanelKVs = false;
 
 	ListenForGameEvent( "spec_target_updated" );
@@ -123,7 +123,7 @@ CTFSpectatorGUI::~CTFSpectatorGUI()
 	if ( m_pPlayerPanelKVs )
 	{
 		m_pPlayerPanelKVs->deleteThis();
-		m_pPlayerPanelKVs = NULL;
+		m_pPlayerPanelKVs = nullptr;
 	}
 }
 
@@ -432,7 +432,7 @@ void CTFSpectatorGUI::UpdateKeyLabels( void )
 			if ( pPlayer )
 			{
 				static wchar_t wzFinal[512] = L"";
-				const wchar_t *wzTemp = NULL;
+				const wchar_t *wzTemp = nullptr;
 				const char *szAction = nullptr;
 
 				if ( TFGameRules() && TFGameRules()->IsInTraining() )
@@ -682,7 +682,7 @@ void CTFSpectatorGUI::ShowPanel(bool bShow)
 			// we want.
 			int &nDisplaySaveReplay = CPlayerSpawnCache::Instance().m_Data.m_nDisplaySaveReplay;
 			extern IReplayManager *g_pReplayManager;
-			CReplay *pCurLifeReplay = ( g_pReplayManager ) ? g_pReplayManager->GetReplayForCurrentLife() : NULL;
+			CReplay *pCurLifeReplay = ( g_pReplayManager ) ? g_pReplayManager->GetReplayForCurrentLife() : nullptr;
 			if ( g_pReplay->IsRecording() &&
 				 !engine->IsPlayingDemo() &&
 				 !::input->IsSteamControllerActive() &&
@@ -702,7 +702,7 @@ void CTFSpectatorGUI::ShowPanel(bool bShow)
 				g_pVGuiLocalize->ConstructString_safe( wText, g_pVGuiLocalize->Find( "#Replay_SaveThisLifeMsg" ), 1, wKeyBind );
 				g_pVGuiLocalize->ConvertUnicodeToANSI( wText, szText, sizeof( szText ) );
 
-				g_pClientMode->DisplayReplayMessage( szText, -1.0f, false, NULL, false );
+				g_pClientMode->DisplayReplayMessage( szText, -1.0f, false, nullptr, false );
 			}
 			++nDisplaySaveReplay;
 #endif
@@ -804,7 +804,7 @@ void CTFSpectatorGUI::UpdateItemPanel( bool bForce )
 					{
 						m_iFirstItemShown = 0;
 						m_iPrevItemShown = 0;
-						pItemToShow = NULL;
+						pItemToShow = nullptr;
 						m_bShownItems = true;
 					}
 

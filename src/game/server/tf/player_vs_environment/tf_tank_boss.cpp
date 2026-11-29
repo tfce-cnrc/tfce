@@ -178,8 +178,8 @@ void CMD_TankKill( void )
 	if ( !player )
 		return;
 
-	CBaseEntity *tank = NULL;
-	while( ( tank = gEntList.FindEntityByClassname( tank, "tank_boss" ) ) != NULL )
+	CBaseEntity *tank = nullptr;
+	while( ( tank = gEntList.FindEntityByClassname( tank, "tank_boss" ) ) != nullptr )
 	{
 		CTakeDamageInfo info( player, player, 9999999.9f, DMG_CRUSH, TF_DMG_CUSTOM_NONE );
 		tank->TakeDamage( info );
@@ -201,8 +201,8 @@ void CMD_TankHealth( const CCommand& args )
 		return;
 	}
 
-	CBaseEntity *tank = NULL;
-	while( ( tank = gEntList.FindEntityByClassname( tank, "tank_boss" ) ) != NULL )
+	CBaseEntity *tank = nullptr;
+	while( ( tank = gEntList.FindEntityByClassname( tank, "tank_boss" ) ) != nullptr )
 	{
 		tank->SetMaxHealth( atoi( args[1] ) );
 		tank->SetHealth( atoi( args[1] ) );
@@ -215,7 +215,7 @@ static ConCommand tf_mvm_tank_health( "tf_mvm_tank_health", CMD_TankHealth, "", 
 //--------------------------------------------------------------------------------------
 CTFTankBoss::CTFTankBoss()
 {
-	m_goalNode = NULL;
+	m_goalNode = nullptr;
 	m_body = new CTFTankBossBody( this );
 	m_exhaustAttachment = -1;
 	m_isSmoking = false;
@@ -223,7 +223,7 @@ CTFTankBoss::CTFTankBoss()
 	m_bPlayedHalfwayAlert = false;
 	m_bPlayedNearAlert = false;
 	m_damageModelIndex = 0;
-	m_pWaveSpawnPopulator = NULL;
+	m_pWaveSpawnPopulator = nullptr;
 	m_nDeathAnimPick = 0;
 	m_szDeathPostfix[ 0 ] = '\0';
 	m_flDroppingStart = 0.0f;
@@ -267,7 +267,7 @@ void CTFTankBoss::Precache( void )
 //--------------------------------------------------------------------------------------
 int CTFTankBoss::GetCurrencyValue( void )
 {
-	if ( m_goalNode == NULL && !m_bIsPlayerKilled )
+	if ( m_goalNode == nullptr && !m_bIsPlayerKilled )
 	{
 		return 0;
 	}
@@ -284,7 +284,7 @@ void CTFTankBoss::InputDestroyIfAtCapturePoint( inputdata_t &inputdata )
 {
 	m_nDeathAnimPick = inputdata.value.Int();
 
-	if ( m_goalNode == NULL )
+	if ( m_goalNode == nullptr )
 	{
 		TakeDamage( CTakeDamageInfo( GetContainingEntity(INDEXENT(0)), GetContainingEntity(INDEXENT(0)), 9999999.9f, DMG_CRUSH, TF_DMG_CUSTOM_NONE ) );
 	}
@@ -376,9 +376,9 @@ void CTFTankBoss::Spawn( void )
 
 	m_exhaustAttachment = LookupAttachment( "smoke_attachment" );
 
-	if ( m_goalNode == NULL )
+	if ( m_goalNode == nullptr )
 	{
-		m_goalNode = dynamic_cast< CPathTrack * >( gEntList.FindEntityByClassname( NULL, "path_track" ) );
+		m_goalNode = dynamic_cast< CPathTrack * >( gEntList.FindEntityByClassname( nullptr, "path_track" ) );
 
 		if ( m_goalNode )
 		{
@@ -406,7 +406,7 @@ void CTFTankBoss::Spawn( void )
 	m_nNodeNumber = 0;
 
 	// Orient the Tank along the path
-	if ( m_goalNode != NULL )
+	if ( m_goalNode != nullptr )
 	{
 		CPathTrack *pPrevNode = m_goalNode;
 		CPathTrack *pNextNode = m_goalNode->GetNext();
@@ -447,8 +447,8 @@ void CTFTankBoss::Spawn( void )
 	{
 		int nTankCount = 0;
 
-		CBaseEntity *tank = NULL;
-		while( ( tank = gEntList.FindEntityByClassname( tank, "tank_boss" ) ) != NULL )
+		CBaseEntity *tank = nullptr;
+		while( ( tank = gEntList.FindEntityByClassname( tank, "tank_boss" ) ) != nullptr )
 		{
 			nTankCount++;
 		}
@@ -457,7 +457,7 @@ void CTFTankBoss::Spawn( void )
 		{
 			if ( m_flLastTankAlert + 5.0f < gpGlobals->curtime )
 			{
-				CWave *pWave = g_pPopulationManager ? g_pPopulationManager->GetCurrentWave() : NULL;
+				CWave *pWave = g_pPopulationManager ? g_pPopulationManager->GetCurrentWave() : nullptr;
 				if ( pWave && pWave->NumTanksSpawned() > 1 )
 				{
 					TFGameRules()->BroadcastSound( 255, "Announcer.MVM_Tank_Alert_Another" );
@@ -562,7 +562,7 @@ void CTFTankBoss::Event_Killed( const CTakeDamageInfo &info )
 //--------------------------------------------------------------------------------------
 void CTFTankBoss::SetStartingPathTrackNode( char *name )
 {
-	m_goalNode = dynamic_cast< CPathTrack * >( gEntList.FindEntityByName( NULL, name ) );
+	m_goalNode = dynamic_cast< CPathTrack * >( gEntList.FindEntityByName( nullptr, name ) );
 }
 
 
@@ -663,7 +663,7 @@ void CTFTankBoss::TankBossThink( void )
 	}
 
 
-	if ( m_goalNode != NULL )
+	if ( m_goalNode != nullptr )
 	{
 		Vector toGoal = m_goalNode->WorldSpaceCenter() - GetAbsOrigin();
 		toGoal.z = 0.0f;
@@ -705,8 +705,8 @@ void CTFTankBoss::TankBossThink( void )
 					{
 						int nTankCount = 0;
 
-						CBaseEntity *tank = NULL;
-						while( ( tank = gEntList.FindEntityByClassname( tank, "tank_boss" ) ) != NULL )
+						CBaseEntity *tank = nullptr;
+						while( ( tank = gEntList.FindEntityByClassname( tank, "tank_boss" ) ) != nullptr )
 						{
 							nTankCount++;
 						}
@@ -740,7 +740,7 @@ void CTFTankBoss::TankBossThink( void )
 			m_goalNode = m_goalNode->GetNext();
 			m_nNodeNumber++;
 
-			if ( m_goalNode == NULL && m_bomb )
+			if ( m_goalNode == nullptr && m_bomb )
 			{
 				//DevMsg( "Tank's final position: %.2f %.2f %.2f", GetAbsOrigin().x, GetAbsOrigin().y, GetAbsOrigin().z );
 
@@ -852,7 +852,7 @@ void CTFTankBoss::TankBossThink( void )
 		{
 			CBaseEntity *victim = intersectingEntities[i];
 
-			if ( victim == NULL )
+			if ( victim == nullptr )
 				continue;
 
 			int damage = MAX( victim->GetMaxHealth(), victim->GetHealth() );
@@ -916,14 +916,14 @@ void CTFTankBoss::FirePopFileEvent( EventInfo *eventInfo )
 {
 	if ( eventInfo && eventInfo->m_action.Length() > 0 )
 	{
-		CBaseEntity *targetEntity = gEntList.FindEntityByName( NULL, eventInfo->m_target );
+		CBaseEntity *targetEntity = gEntList.FindEntityByName( nullptr, eventInfo->m_target );
 		if ( !targetEntity )
 		{
 			Warning( "CTFTankBoss: Can't find target entity '%s' for event\n", eventInfo->m_target.Access() );
 		}
 		else
 		{
-			g_EventQueue.AddEvent( targetEntity, eventInfo->m_action, 0.0f, NULL, NULL );
+			g_EventQueue.AddEvent( targetEntity, eventInfo->m_action, 0.0f, nullptr, nullptr );
 		}
 	}
 }
@@ -938,7 +938,7 @@ void CTFTankBoss::Explode( void )
 	if ( pDestruction )
 	{
 		// Only do special capture point death if it was force killed by bomb drop
-		pDestruction->m_bIsAtCapturePoint = ( m_goalNode == NULL && !m_bIsPlayerKilled );
+		pDestruction->m_bIsAtCapturePoint = ( m_goalNode == nullptr && !m_bIsPlayerKilled );
 		pDestruction->m_nDeathAnimPick = m_nDeathAnimPick;
 		V_strncpy( pDestruction->m_szDeathPostfix, m_szDeathPostfix, ARRAYSIZE( pDestruction->m_szDeathPostfix ) );
 

@@ -324,7 +324,7 @@ bool CReplayRagdollRecorder::FindEntryInRecordingList( C_BaseAnimating* pEntity,
 
 void CReplayRagdollRecorder::Record()
 {
-	static ConVar* pReplayEnable = NULL;
+	static ConVar* pReplayEnable = nullptr;
 	static bool bLookedForConvar = false;
 	if ( bLookedForConvar )
 	{
@@ -516,7 +516,7 @@ bool CReplayRagdollCache::Init( char const* pFilename )
 	DECLARE_DMX_CONTEXT();
 
 	// Attempt to read from disk
-	CDmxElement* pRagdolls = NULL;
+	CDmxElement* pRagdolls = nullptr;
 	if ( !UnserializeDMX( pFilename, "MOD", true, &pRagdolls ) )
 //	if ( !UnserializeDMX( pFilename, "GAME", false, &pRagdolls ) )
 		return false;
@@ -689,12 +689,12 @@ RagdollSimulationData_t* CReplayRagdollCache::FindRagdollEntry( C_BaseAnimating*
 		// We've got the ragdoll, but only return it if nTick is in the window
 		if ( nTick < pRagdollData->m_nStartTick ||
 			 nTick > pRagdollData->m_nStartTick + pRagdollData->m_nDuration )
-			return NULL;
+			return nullptr;
 
 		return pRagdollData;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 bool CReplayRagdollCache::FindFrame( RagdollSimulationFrame_t*& pFrameOut, RagdollSimulationFrame_t*& pNextFrameOut,
@@ -708,7 +708,7 @@ bool CReplayRagdollCache::FindFrame( RagdollSimulationFrame_t*& pFrameOut, Ragdo
 		// Get next frame if possible
 		int const nNext = pRagdollEntry->m_lstFrames.Next( j );
 		RagdollSimulationFrame_t* pNextFrame =
-			nNext == pRagdollEntry->m_lstFrames.InvalidIndex() ? NULL : pRagdollEntry->m_lstFrames[ nNext ];
+			nNext == pRagdollEntry->m_lstFrames.InvalidIndex() ? nullptr : pRagdollEntry->m_lstFrames[ nNext ];
 
 		// Use this frame?
 		if ( nTick >= pFrame->nTick &&
@@ -721,8 +721,8 @@ bool CReplayRagdollCache::FindFrame( RagdollSimulationFrame_t*& pFrameOut, Ragdo
 		}
 	}
 
-	pFrameOut     = NULL;
-	pNextFrameOut = NULL;
+	pFrameOut     = nullptr;
+	pNextFrameOut = nullptr;
 
 	return false;
 }

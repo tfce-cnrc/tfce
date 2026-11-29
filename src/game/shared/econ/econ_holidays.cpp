@@ -406,7 +406,7 @@ const char *EconHolidays_GetActiveHolidayString()
 	}
 
 	// No holidays currently active.
-	return NULL;
+	return nullptr;
 }
 
 #if defined(TF_CLIENT_DLL) || defined(TF_DLL)

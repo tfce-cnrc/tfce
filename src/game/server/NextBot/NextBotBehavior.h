@@ -73,7 +73,7 @@ enum ActionResultType
 template < typename Actor >
 struct IActionResult
 {
-	IActionResult( ActionResultType type = CONTINUE, Action< Actor > *action = NULL, const char *reason = NULL )
+	IActionResult( ActionResultType type = CONTINUE, Action< Actor > *action = NULL, const char *reason = nullptr )
 	{
 		m_type = type;
 		m_action = action;
@@ -125,7 +125,7 @@ template < typename Actor >
 struct ActionResult : public IActionResult< Actor >
 {
 	// this is derived from IActionResult to ensure that ActionResult and EventDesiredResult cannot be silently converted
-	ActionResult( ActionResultType type = CONTINUE, Action< Actor > *action = NULL, const char *reason = NULL ) : IActionResult< Actor >( type, action, reason )	{ }
+	ActionResult( ActionResultType type = CONTINUE, Action< Actor > *action = nullptr, const char *reason = nullptr ) : IActionResult< Actor >( type, action, reason )	{ }
 };
 
 
@@ -148,7 +148,7 @@ enum EventResultPriorityType
 template < typename Actor >
 struct EventDesiredResult : public IActionResult< Actor >
 {
-	EventDesiredResult( ActionResultType type = CONTINUE, Action< Actor > *action = NULL, EventResultPriorityType priority = RESULT_TRY, const char *reason = NULL ) : IActionResult< Actor >( type, action, reason )
+	EventDesiredResult( ActionResultType type = CONTINUE, Action< Actor > *action = nullptr, EventResultPriorityType priority = RESULT_TRY, const char *reason = nullptr ) : IActionResult< Actor >( type, action, reason )
 	{
 		m_priority = priority;
 	}
@@ -173,7 +173,7 @@ public:
 	Behavior( Action< Actor > *initialAction, const char *name = "" ) : m_name( "%s", name )
 	{
 		m_action = initialAction;
-		m_me = NULL;
+		m_me = nullptr;
 	}
 
 	virtual ~Behavior() 
@@ -181,8 +181,8 @@ public:
 		if ( m_me && m_action )
 		{
 			// allow all currently active Actions to end
-			m_action->InvokeOnEnd( m_me, this, NULL );
-			m_me = NULL;
+			m_action->InvokeOnEnd( m_me, this, nullptr );
+			m_me = nullptr;
 		}
 
 		// dig down to the bottom of the action stack and delete 
@@ -237,7 +237,7 @@ public:
 	 */
 	bool IsEmpty( void ) const
 	{
-		return m_action == NULL;
+		return m_action == nullptr;
 	}
 
 	/**
@@ -245,7 +245,7 @@ public:
 	 */
 	void Update( Actor *me, float interval )
 	{
-		if ( me == NULL || IsEmpty() )
+		if ( me == nullptr || IsEmpty() )
 		{
 			return;
 		}
@@ -311,7 +311,7 @@ public:
 
 	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const override
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// IContextualQuery propagation ----------------------------------------------------------------------------
@@ -536,7 +536,7 @@ public:
 
 	const CKnownEntity *SelectMoreDangerousThreat( const INextBot *me, const CBaseCombatCharacter *subject, const CKnownEntity *threat1, const CKnownEntity *threat2 ) const override	// return the more dangerous of the two threats, or NULL if we have no opinion
 	{
-		const CKnownEntity *result = NULL;
+		const CKnownEntity *result = nullptr;
 
 		if ( m_action )
 		{
@@ -546,12 +546,12 @@ public:
 				;
 
 			// work our way through our containers
-			while( action && result == NULL )
+			while( action && result == nullptr )
 			{
 				Action< Actor > *containingAction = action->m_parent;
 
 				// work our way up the stack
-				while( action && result == NULL )
+				while( action && result == nullptr )
 				{
 					result = action->SelectMoreDangerousThreat( me, subject, threat1, threat2 );
 					action = action->GetActionBuriedUnderMe();
@@ -630,12 +630,12 @@ public:
 	 * return from OnStart, Update, or OnResume. 
 	 */
 	ActionResult< Actor > Continue( void ) const;
-	ActionResult< Actor > ChangeTo( Action< Actor > *action, const char *reason = NULL ) const;
-	ActionResult< Actor > SuspendFor( Action< Actor > *action, const char *reason = NULL ) const;
-	ActionResult< Actor > Done( const char *reason = NULL ) const;
+	ActionResult< Actor > ChangeTo( Action< Actor > *action, const char *reason = nullptr ) const;
+	ActionResult< Actor > SuspendFor( Action< Actor > *action, const char *reason = nullptr ) const;
+	ActionResult< Actor > Done( const char *reason = nullptr ) const;
 
 	// create and return an Action to start as sub-action within this Action when it starts
-	virtual Action< Actor > *InitialContainedAction( Actor *me )	{ return NULL; }
+	virtual Action< Actor > *InitialContainedAction( Actor *me )	{ return nullptr; }
 
 	//-----------------------------------------------------------------------------------------
 	/**
@@ -646,7 +646,7 @@ public:
 	 */
 	virtual EventDesiredResult< Actor > OnLeaveGround( Actor *me, CBaseEntity *ground )							{ return TryContinue(); }
 	virtual EventDesiredResult< Actor > OnLandOnGround( Actor *me, CBaseEntity *ground )						{ return TryContinue(); }
-	virtual EventDesiredResult< Actor > OnContact( Actor *me, CBaseEntity *other, CGameTrace *result = NULL )	{ return TryContinue(); }
+	virtual EventDesiredResult< Actor > OnContact( Actor *me, CBaseEntity *other, CGameTrace *result = nullptr )	{ return TryContinue(); }
 	virtual EventDesiredResult< Actor > OnMoveToSuccess( Actor *me, const Path *path )							{ return TryContinue(); }
 	virtual EventDesiredResult< Actor > OnMoveToFailure( Actor *me, const Path *path, MoveToFailureType reason ) { return TryContinue(); }
 	virtual EventDesiredResult< Actor > OnStuck( Actor *me )													{ return TryContinue(); }
@@ -690,10 +690,10 @@ public:
 	 * Event handlers must return one of these.
 	 */
 	EventDesiredResult< Actor > TryContinue( EventResultPriorityType priority = RESULT_TRY ) const;
-	EventDesiredResult< Actor > TryChangeTo( Action< Actor > *action, EventResultPriorityType priority = RESULT_TRY, const char *reason = NULL ) const;
-	EventDesiredResult< Actor > TrySuspendFor( Action< Actor > *action, EventResultPriorityType priority = RESULT_TRY, const char *reason = NULL ) const;
-	EventDesiredResult< Actor > TryDone( EventResultPriorityType priority = RESULT_TRY, const char *reason = NULL ) const;
-	EventDesiredResult< Actor > TryToSustain( EventResultPriorityType priority = RESULT_TRY, const char *reason = NULL ) const;
+	EventDesiredResult< Actor > TryChangeTo( Action< Actor > *action, EventResultPriorityType priority = RESULT_TRY, const char *reason = nullptr ) const;
+	EventDesiredResult< Actor > TrySuspendFor( Action< Actor > *action, EventResultPriorityType priority = RESULT_TRY, const char *reason = nullptr ) const;
+	EventDesiredResult< Actor > TryDone( EventResultPriorityType priority = RESULT_TRY, const char *reason = nullptr ) const;
+	EventDesiredResult< Actor > TryToSustain( EventResultPriorityType priority = RESULT_TRY, const char *reason = nullptr ) const;
 
 
 	//-----------------------------------------------------------------------------------------
@@ -1065,12 +1065,12 @@ private:
 template < typename Actor >
 Action< Actor >::Action( void )
 {
-	m_parent = NULL;
-	m_child = NULL;
-	m_buriedUnderMe = NULL;
-	m_coveringMe = NULL;
-	m_actor = NULL;
-	m_behavior = NULL;
+	m_parent = nullptr;
+	m_child = nullptr;
+	m_buriedUnderMe = nullptr;
+	m_coveringMe = nullptr;
+	m_actor = nullptr;
+	m_behavior = nullptr;
 
 	m_isStarted = false;
 	m_isSuspended = false;
@@ -1104,7 +1104,7 @@ Action< Actor >::~Action()
 	// our m_child pointer always points to the topmost
 	// child in the stack, so work our way back thru the
 	// 'buried' children and delete them.
-	Action< Actor > *child, *next = NULL;
+	Action< Actor > *child, *next = nullptr;
 	for( child = m_child; child; child = next )
 	{
 		next = child->m_buriedUnderMe;
@@ -1114,7 +1114,7 @@ Action< Actor >::~Action()
 	if ( m_buriedUnderMe )
 	{
 		// we're going away, so my buried sibling is now on top
-		m_buriedUnderMe->m_coveringMe = NULL;
+		m_buriedUnderMe->m_coveringMe = nullptr;
 	}
 
 	// delete any actions stacked on top of me
@@ -1148,7 +1148,7 @@ Actor *Action< Actor >::GetActor( void ) const
 template < typename Actor >
 ActionResult< Actor > Action< Actor >::Continue( void ) const
 {
-	return ActionResult< Actor >( CONTINUE, NULL, NULL );
+	return ActionResult< Actor >( CONTINUE, nullptr, nullptr );
 }
 
 template < typename Actor >
@@ -1170,7 +1170,7 @@ ActionResult< Actor > Action< Actor >::SuspendFor( Action< Actor > *action, cons
 template < typename Actor >
 ActionResult< Actor > Action< Actor >::Done( const char *reason ) const
 {
-	return ActionResult< Actor >( DONE, NULL, reason );
+	return ActionResult< Actor >( DONE, nullptr, reason );
 }
 
 
@@ -1178,7 +1178,7 @@ ActionResult< Actor > Action< Actor >::Done( const char *reason ) const
 template < typename Actor >
 EventDesiredResult< Actor > Action< Actor >::TryContinue( EventResultPriorityType priority ) const
 {
-	return EventDesiredResult< Actor >( CONTINUE, NULL, priority );
+	return EventDesiredResult< Actor >( CONTINUE, nullptr, priority );
 }
 
 template < typename Actor >
@@ -1196,13 +1196,13 @@ EventDesiredResult< Actor > Action< Actor >::TrySuspendFor( Action< Actor > *act
 template < typename Actor >
 EventDesiredResult< Actor > Action< Actor >::TryDone( EventResultPriorityType priority, const char *reason /*= NULL*/ ) const
 {
-	return EventDesiredResult< Actor >( DONE, NULL, priority, reason );
+	return EventDesiredResult< Actor >( DONE, nullptr, priority, reason );
 }
 
 template < typename Actor >
 EventDesiredResult< Actor > Action< Actor >::TryToSustain( EventResultPriorityType priority, const char *reason /*= NULL*/ ) const
 {
-	return EventDesiredResult< Actor >( SUSTAIN, NULL, priority, reason );
+	return EventDesiredResult< Actor >( SUSTAIN, nullptr, priority, reason );
 }
 
 
@@ -1278,7 +1278,7 @@ ActionResult< Actor > Action< Actor >::InvokeOnStart( Actor *me, Behavior< Actor
 
 	// we are always on top of the stack. if our priorAction was buried, it cleared 
 	// everything covering it when it ended (which happens before we start)
-	m_coveringMe = NULL;
+	m_coveringMe = nullptr;
 
 	// start the optional child action
 	m_child = InitialContainedAction( me );
@@ -1370,7 +1370,7 @@ void Action< Actor >::InvokeOnEnd( Actor *me, Behavior< Actor > *behavior, Actio
 	m_isStarted = false;
 
 	// tell child Action(s) to leave (but don't disturb the list itself)
-	Action< Actor > *child, *next = NULL;
+	Action< Actor > *child, *next = nullptr;
 	for( child = m_child; child; child = next )
 	{
 		next = child->m_buriedUnderMe;
@@ -1418,7 +1418,7 @@ Action< Actor > * Action< Actor >::InvokeOnSuspend( Actor *me, Behavior< Actor >
 	if ( result.IsDone() )
 	{
 		// we want to be replaced instead of suspended
-		InvokeOnEnd( me, behavior, NULL );
+		InvokeOnEnd( me, behavior, nullptr );
 
 		Action< Actor > * buried = GetActionBuriedUnderMe();
 
@@ -1460,7 +1460,7 @@ ActionResult< Actor > Action< Actor >::InvokeOnResume( Actor *me, Behavior< Acto
 
 	// resume ourselves
 	m_isSuspended = false;
-	m_coveringMe = NULL;
+	m_coveringMe = nullptr;
 
 	if ( m_parent )
 	{
@@ -1496,7 +1496,7 @@ Action< Actor > *Action< Actor >::ApplyResult( Actor *me, Behavior< Actor > *beh
 		// transition to new Action
 		case CHANGE_TO:
 		{
-			if ( newAction == NULL )
+			if ( newAction == nullptr )
 			{
 				DevMsg( "Error: Attempted CHANGE_TO to a NULL Action\n" );
 				AssertMsg( false, "Action: Attempted CHANGE_TO to a NULL Action" );
@@ -1635,11 +1635,11 @@ Action< Actor > *Action< Actor >::ApplyResult( Actor *me, Behavior< Actor > *beh
 				}
 			}
 
-			if ( resumedAction == NULL )
+			if ( resumedAction == nullptr )
 			{
 				// all Actions complete
 				behavior->DestroyAction( this );
-				return NULL;
+				return nullptr;
 			}
 
 			// resume uncovered action
@@ -1682,7 +1682,7 @@ INextBotEventResponder *Action< Actor >::FirstContainedResponder( void ) const
 template < typename Actor >
 INextBotEventResponder *Action< Actor >::NextContainedResponder( INextBotEventResponder *current ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 

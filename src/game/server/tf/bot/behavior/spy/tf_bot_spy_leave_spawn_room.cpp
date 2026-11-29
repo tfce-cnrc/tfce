@@ -108,7 +108,7 @@ ActionResult< CTFBot >	CTFBotSpyLeaveSpawnRoom::Update( CTFBot *me, float interv
 
 	if ( m_waitTimer.IsElapsed() )
 	{
-		CTFPlayer *victim = NULL;
+		CTFPlayer *victim = nullptr;
 
 		CUtlVector< CTFPlayer * > enemyVector;
 		CollectPlayers( &enemyVector, GetEnemyTeam( me->GetTeamNumber() ), COLLECT_ONLY_LIVING_PLAYERS );

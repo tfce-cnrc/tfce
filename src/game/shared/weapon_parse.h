@@ -142,7 +142,7 @@ public:
 
 // The weapon parse function
 bool ReadWeaponDataFromFileForSlot( IFileSystem* filesystem, const char *szWeaponName, 
-	WEAPON_FILE_INFO_HANDLE *phandle, const unsigned char *pICEKey = NULL );
+	WEAPON_FILE_INFO_HANDLE *phandle, const unsigned char *pICEKey = nullptr );
 
 // Parse weapon info for a weapon class from data that didn't come from a script file. It's kept
 // under pszName, which can differ from the class name to keep several versions of a weapon's data.

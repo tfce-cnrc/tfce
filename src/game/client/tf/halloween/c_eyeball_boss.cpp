@@ -25,8 +25,8 @@ END_RECV_TABLE()
 //-----------------------------------------------------------------------------
 C_EyeballBoss::C_EyeballBoss()
 {
-	m_ghostEffect = NULL;
-	m_auraEffect = NULL;
+	m_ghostEffect = nullptr;
+	m_auraEffect = nullptr;
 	m_attitude = EYEBALL_CALM;
 	m_priorAttitude = m_attitude;
 }
@@ -38,13 +38,13 @@ C_EyeballBoss::~C_EyeballBoss()
 	if ( m_ghostEffect )
 	{
 		ParticleProp()->StopEmission( m_ghostEffect );
-		m_ghostEffect = NULL;
+		m_ghostEffect = nullptr;
 	}
 
 	if ( m_auraEffect )
 	{
 		ParticleProp()->StopEmission( m_auraEffect );
-		m_auraEffect = NULL;
+		m_auraEffect = nullptr;
 	}
 }
 
@@ -82,7 +82,7 @@ void C_EyeballBoss::OnDataChanged( DataUpdateType_t updateType )
 
 	if ( updateType == DATA_UPDATE_CREATED )
 	{
-		const char *pszMaterial = NULL;
+		const char *pszMaterial = nullptr;
 		const char *pszAuraEffect = "eyeboss_aura_calm";
 		switch ( GetTeamNumber() )
 		{
@@ -243,7 +243,7 @@ int	C_EyeballBoss::InternalDrawModel( int flags )
 
 	if ( bUseInvulnMaterial )
 	{
-		modelrender->ForcedMaterialOverride( NULL );
+		modelrender->ForcedMaterialOverride( nullptr );
 	}
 
 	return ret;

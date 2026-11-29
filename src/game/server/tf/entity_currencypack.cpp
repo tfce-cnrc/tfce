@@ -184,7 +184,7 @@ void CCurrencyPack::ComeToRest( void )
 		return;
 
 	// if we've come to rest in an area with no nav, just grant the money to the player
-	if ( TheNavMesh->GetNavArea( GetAbsOrigin() ) == NULL )
+	if ( TheNavMesh->GetNavArea( GetAbsOrigin() ) == nullptr )
 	{
 		TFGameRules()->DistributeCurrencyAmount( m_nAmount );
 		m_bTouched = true;

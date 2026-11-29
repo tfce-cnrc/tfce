@@ -22,7 +22,7 @@ public:
 
 	bool ProcessSceneEvent( CSceneEventInfo *info, CChoreoScene *scene, CChoreoEvent *event ) OVERRIDE;
 
-	float PlayScene( const char *pszScene, float flDelay = 0.0f, AI_Response *response = NULL, IRecipientFilter *filter = NULL ) OVERRIDE;
+	float PlayScene( const char *pszScene, float flDelay = 0.0f, AI_Response *response = nullptr, IRecipientFilter *filter = nullptr ) OVERRIDE;
 
 	void UpdateOnRemove() OVERRIDE;
 

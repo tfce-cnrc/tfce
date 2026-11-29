@@ -47,7 +47,7 @@ ConVar tf_steam_workshop_page_skip( "tf_steam_workshop_page_skip", "10", FCVAR_A
 static void MakeModalAndBringToFront( vgui::EditablePanel *dialog )
 {
 	dialog->SetVisible( true );
-	if ( dialog->GetParent() == NULL )
+	if ( dialog->GetParent() == nullptr )
 	{
 		dialog->MakePopup();
 	}
@@ -194,7 +194,7 @@ const SteamUGCDetails_t *CPublishedFiles::GetPublishedFileDetails( uint64 nPubli
 	{
 		return &m_FileDetails[idx];
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -450,7 +450,7 @@ public:
 		m_sFilePath = lpszFilename;
 
 		CUtlBuffer buffer;
-		g_pFullFileSystem->ReadFile( lpszFilename, NULL, buffer );
+		g_pFullFileSystem->ReadFile( lpszFilename, nullptr, buffer );
 		m_fileCRC = CRC32_ProcessSingleBuffer( buffer.Base(), buffer.Size() );
 
 		m_bImported = bImported;
@@ -709,7 +709,7 @@ protected:
 		{
 			for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; i++ )
 			{
-				bool bHasTag = Q_strstr( m_FileDetails.publishedFileDetails.m_rgchTags, kClassTags[i] ) != 0;
+				bool bHasTag = Q_strstr( m_FileDetails.publishedFileDetails.m_rgchTags, kClassTags[i] ) != nullptr;
 				SetChildButtonSelected( pClassUsagePanel, VarArgs("ClassCheckBox%d",i), bHasTag );
 			}
 		}
@@ -717,14 +717,14 @@ protected:
 		// other tags
 		for ( uint32 i = 0; i < kNumOtherTags; ++i )
 		{
-			bool bHasTag = Q_strstr( m_FileDetails.publishedFileDetails.m_rgchTags, kOtherTags[i].pTag ) != 0;
+			bool bHasTag = Q_strstr( m_FileDetails.publishedFileDetails.m_rgchTags, kOtherTags[i].pTag ) != nullptr;
 			SetChildButtonSelected( this, kOtherTags[i].pCheckboxElementName, bHasTag, true );
 		}
 
 		// map tags
 		for ( uint32 i = 0; i < kNumMapTags; ++i )
 		{
-			bool bHasTag = Q_strstr( m_FileDetails.publishedFileDetails.m_rgchTags, kMapTags[i].pTag ) != 0;
+			bool bHasTag = Q_strstr( m_FileDetails.publishedFileDetails.m_rgchTags, kMapTags[i].pTag ) != nullptr;
 			SetChildButtonSelected( this, kMapTags[i].pCheckboxElementName, bHasTag, true );
 		}
 
@@ -786,11 +786,11 @@ protected:
 			if ( m_bImported )
 			{
 				CUtlBuffer buffer;
-				g_pFullFileSystem->ReadFile( m_sFilePath, NULL, buffer );
+				g_pFullFileSystem->ReadFile( m_sFilePath, nullptr, buffer );
 				CRC32_t crc = CRC32_ProcessSingleBuffer( buffer.Base(), buffer.Size() );
 				if ( crc != m_fileCRC )
 				{
-					ErrorMessage( kFailedUserModifiedFile, NULL );
+					ErrorMessage( kFailedUserModifiedFile, nullptr );
 					m_bImported = false;
 					return;
 				}
@@ -853,7 +853,7 @@ public:
 		: vgui::EditablePanel( parent, panelName )
 		, m_bSelected( false )
 		, m_bPreviewDownloadPending( false )
-		, m_pUGCPreviewFileRequest( NULL )
+		, m_pUGCPreviewFileRequest( nullptr )
 		, m_previewFileCache( previewFileCache )
 
 	{
@@ -879,7 +879,7 @@ public:
 		{
 			m_bPreviewDownloadPending = false;
 			SetVisible( false );
-			m_pUGCPreviewFileRequest = NULL;
+			m_pUGCPreviewFileRequest = nullptr;
 		}
 
 		m_bSelected = false;
@@ -954,7 +954,7 @@ public:
 protected:
 	void DownloadPreviewImage()
 	{
-		m_pCroppedTextureImagePanel->SetImage( NULL );
+		m_pCroppedTextureImagePanel->SetImage( nullptr );
 		m_pUGCPreviewFileRequest = m_previewFileCache.GetFileRequest( m_FileDetails.m_hPreviewFile );
 
 		switch ( m_pUGCPreviewFileRequest->GetStatus() )
@@ -1003,7 +1003,7 @@ protected:
 
 	void SetPreviewImage( const char *lpszFilename )
 	{
-		if ( lpszFilename == NULL )
+		if ( lpszFilename == nullptr )
 			return;
 
 		ConversionErrorType nErrorCode = ImgUtl_LoadBitmap( lpszFilename, m_imgSource );
@@ -1359,10 +1359,10 @@ protected:
 	bool CheckSteamSignOn()
 	{
 		// Make sure we are connected to steam, or they are going to be disappointed
-		if ( steamapicontext == NULL
-			|| steamapicontext->SteamUtils() == NULL
-			|| steamapicontext->SteamMatchmakingServers() == NULL
-			|| steamapicontext->SteamUser() == NULL
+		if ( steamapicontext == nullptr
+			|| steamapicontext->SteamUtils() == nullptr
+			|| steamapicontext->SteamMatchmakingServers() == nullptr
+			|| steamapicontext->SteamUser() == nullptr
 			|| !steamapicontext->SteamUser()->BLoggedOn()
 		) {
 			Warning( "Steam not properly initialized or connected.\n" );
@@ -1411,7 +1411,7 @@ protected:
 				}
 				else
 				{
-					pItemPanel->SetPublishedFileDetails( NULL );
+					pItemPanel->SetPublishedFileDetails( nullptr );
 				}
 			}
 
@@ -1448,7 +1448,7 @@ protected:
 
 	void ShowPublishFileDialog()
 	{
-		CTFFilePublishDialog *pPublishDialog = new CTFFilePublishDialog( this, "PublishFileDialog", NULL );
+		CTFFilePublishDialog *pPublishDialog = new CTFFilePublishDialog( this, "PublishFileDialog", nullptr );
 		pPublishDialog->AddActionSignalTarget( this );
 		pPublishDialog->SetDeleteSelfOnClose( true );
 		pPublishDialog->SetSizeable( false );
@@ -1558,7 +1558,7 @@ static vgui::DHANDLE<CSteamWorkshopDialog> g_pSteamWorkshopDialog;
 //-----------------------------------------------------------------------------
 static void CL_OpenSteamWorkshopDialog( const CCommand &args )
 {
-	if ( g_pSteamWorkshopDialog.Get() == NULL )
+	if ( g_pSteamWorkshopDialog.Get() == nullptr )
 	{
 		IViewPortPanel *pMMOverride = ( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
 		g_pSteamWorkshopDialog = vgui::SETUP_PANEL( new CSteamWorkshopDialog( (CHudMainMenuOverride*)pMMOverride ) );
@@ -1578,7 +1578,7 @@ class CItemTestHUDPanel : public CHudElement, public vgui::EditablePanel
 public:
 	CItemTestHUDPanel( const char *pElementName ) 
 		: CHudElement( pElementName )
-		, BaseClass( NULL, "ItemTestHUDPanel" )
+		, BaseClass( nullptr, "ItemTestHUDPanel" )
 	{
 		vgui::Panel *pParent = g_pClientMode->GetViewport();
 		SetParent( pParent );

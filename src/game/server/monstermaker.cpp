@@ -174,7 +174,7 @@ bool CBaseNPCMaker::CanMakeNPC( bool bIgnoreSolidEntities )
 
 	if ( m_iszIngoreEnt != NULL_STRING )
 	{
-		m_hIgnoreEntity = gEntList.FindEntityByName( NULL, m_iszIngoreEnt );
+		m_hIgnoreEntity = gEntList.FindEntityByName( nullptr, m_iszIngoreEnt );
 	}
 
 	Vector mins = GetAbsOrigin() - Vector( 34, 34, 0 );
@@ -193,7 +193,7 @@ bool CBaseNPCMaker::CanMakeNPC( bool bIgnoreSolidEntities )
 			for ( int i = 0; i < count; i++ )
 			{
 				//Don't build on top of another entity
-				if ( pList[i] == NULL )
+				if ( pList[i] == nullptr )
 					continue;
 
 				//If one of the entities is solid, then we may not be able to spawn now
@@ -293,7 +293,7 @@ void CBaseNPCMaker::Enable( void )
 void CBaseNPCMaker::Disable( void )
 {
 	m_bDisabled = true;
-	SetThink ( NULL );
+	SetThink ( nullptr );
 }
 
 
@@ -473,8 +473,8 @@ void CNPCMaker::MakeNPC( void )
 			m_OnAllSpawned.FireOutput( this, this );
 
 			// Disable this forever.  Don't kill it because it still gets death notices
-			SetThink( NULL );
-			SetUse( NULL );
+			SetThink( nullptr );
+			SetUse( nullptr );
 		}
 	}
 }
@@ -505,7 +505,7 @@ void CBaseNPCMaker::ChildPostSpawn( CAI_BaseNPC *pChild )
 
 		bFound = false;
 	}
-	if ( m_hIgnoreEntity != NULL )
+	if ( m_hIgnoreEntity != nullptr )
 	{
 		pChild->SetOwnerEntity( m_hIgnoreEntity );
 	}
@@ -617,9 +617,9 @@ void CTemplateNPCMaker::Precache()
 	//if ( !HasSpawnFlags(SF_NPCMAKER_NOPRELOADMODELS) )
 	if ( m_iszTemplateData != NULL_STRING )
 	{
-		CBaseEntity *pEntity = NULL;
-		MapEntity_ParseEntity( pEntity, STRING(m_iszTemplateData), NULL );
-		if ( pEntity != NULL )
+		CBaseEntity *pEntity = nullptr;
+		MapEntity_ParseEntity( pEntity, STRING(m_iszTemplateData), nullptr );
+		if ( pEntity != nullptr )
 		{
 			PrecacheTemplateEntity( pEntity );
 			UTIL_RemoveImmediate( pEntity );
@@ -631,22 +631,22 @@ void CTemplateNPCMaker::Precache()
 CNPCSpawnDestination *CTemplateNPCMaker::FindSpawnDestination()
 {
 	CNPCSpawnDestination *pDestinations[ MAX_DESTINATION_ENTS ];
-	CBaseEntity *pEnt = NULL;
+	CBaseEntity *pEnt = nullptr;
 	CBasePlayer *pPlayer = UTIL_GetLocalPlayer();
 	int	count = 0;
 
 	if( !pPlayer )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// Collect all the qualifiying destination ents
-	pEnt = gEntList.FindEntityByName( NULL, m_iszDestinationGroup );
+	pEnt = gEntList.FindEntityByName( nullptr, m_iszDestinationGroup );
 
 	if( !pEnt )
 	{
 		DevWarning("Template NPC Spawner (%s) doesn't have any spawn destinations!\n", GetDebugName() );
-		return NULL;
+		return nullptr;
 	}
 	
 	while( pEnt )
@@ -696,7 +696,7 @@ CNPCSpawnDestination *CTemplateNPCMaker::FindSpawnDestination()
 	}
 
 	if( count < 1 )
-		return NULL;
+		return nullptr;
 
 	// Now find the nearest/farthest based on distance criterion
 	if( m_CriterionDistance == TS_DIST_DONT_CARE )
@@ -714,14 +714,14 @@ CNPCSpawnDestination *CTemplateNPCMaker::FindSpawnDestination()
 			}
 		}
 
-		return NULL;
+		return nullptr;
 	}
 	else
 	{
 		if( m_CriterionDistance == TS_DIST_NEAREST )
 		{
 			float flNearest = FLT_MAX;
-			CNPCSpawnDestination *pNearest = NULL;
+			CNPCSpawnDestination *pNearest = nullptr;
 
 			for( int i = 0 ; i < count ; i++ )
 			{
@@ -743,7 +743,7 @@ CNPCSpawnDestination *CTemplateNPCMaker::FindSpawnDestination()
 		else
 		{
 			float flFarthest = 0;
-			CNPCSpawnDestination *pFarthest = NULL;
+			CNPCSpawnDestination *pFarthest = nullptr;
 
 			for( int i = 0 ; i < count ; i++ )
 			{
@@ -764,7 +764,7 @@ CNPCSpawnDestination *CTemplateNPCMaker::FindSpawnDestination()
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -782,7 +782,7 @@ void CTemplateNPCMaker::MakeNPC( void )
 	if (!CanMakeNPC( ( m_iszDestinationGroup != NULL_STRING ) ))
 		return;
 
-	CNPCSpawnDestination *pDestination = NULL;
+	CNPCSpawnDestination *pDestination = nullptr;
 	if ( m_iszDestinationGroup != NULL_STRING )
 	{
 		pDestination = FindSpawnDestination();
@@ -793,10 +793,10 @@ void CTemplateNPCMaker::MakeNPC( void )
 		}
 	}
 
-	CAI_BaseNPC	*pent = NULL;
-	CBaseEntity *pEntity = NULL;
-	MapEntity_ParseEntity( pEntity, STRING(m_iszTemplateData), NULL );
-	if ( pEntity != NULL )
+	CAI_BaseNPC	*pent = nullptr;
+	CBaseEntity *pEntity = nullptr;
+	MapEntity_ParseEntity( pEntity, STRING(m_iszTemplateData), nullptr );
+	if ( pEntity != nullptr )
 	{
 		pent = (CAI_BaseNPC *)pEntity;
 	}
@@ -863,8 +863,8 @@ void CTemplateNPCMaker::MakeNPC( void )
 			m_OnAllSpawned.FireOutput( this, this );
 
 			// Disable this forever.  Don't kill it because it still gets death notices
-			SetThink( NULL );
-			SetUse( NULL );
+			SetThink( nullptr );
+			SetUse( nullptr );
 		}
 	}
 }
@@ -876,10 +876,10 @@ void CTemplateNPCMaker::MakeNPCInLine( void )
 	if (!CanMakeNPC(true))
 		return;
 
-	CAI_BaseNPC	*pent = NULL;
-	CBaseEntity *pEntity = NULL;
-	MapEntity_ParseEntity( pEntity, STRING(m_iszTemplateData), NULL );
-	if ( pEntity != NULL )
+	CAI_BaseNPC	*pent = nullptr;
+	CBaseEntity *pEntity = nullptr;
+	MapEntity_ParseEntity( pEntity, STRING(m_iszTemplateData), nullptr );
+	if ( pEntity != nullptr )
 	{
 		pent = (CAI_BaseNPC *)pEntity;
 	}
@@ -916,8 +916,8 @@ void CTemplateNPCMaker::MakeNPCInLine( void )
 			m_OnAllSpawned.FireOutput( this, this );
 
 			// Disable this forever.  Don't kill it because it still gets death notices
-			SetThink( NULL );
-			SetUse( NULL );
+			SetThink( nullptr );
+			SetUse( nullptr );
 		}
 	}
 }
@@ -928,7 +928,7 @@ bool CTemplateNPCMaker::PlaceNPCInLine( CAI_BaseNPC *pNPC )
 	Vector vecPlace;
 	Vector vecLine;
 
-	GetVectors( &vecLine, NULL, NULL );
+	GetVectors( &vecLine, nullptr, nullptr );
 
 	// invert this, line up NPC's BEHIND the maker.
 	vecLine *= -1;
@@ -971,10 +971,10 @@ void CTemplateNPCMaker::MakeNPCInRadius( void )
 	if ( !CanMakeNPC(true))
 		return;
 
-	CAI_BaseNPC	*pent = NULL;
-	CBaseEntity *pEntity = NULL;
-	MapEntity_ParseEntity( pEntity, STRING(m_iszTemplateData), NULL );
-	if ( pEntity != NULL )
+	CAI_BaseNPC	*pent = nullptr;
+	CBaseEntity *pEntity = nullptr;
+	MapEntity_ParseEntity( pEntity, STRING(m_iszTemplateData), nullptr );
+	if ( pEntity != nullptr )
 	{
 		pent = (CAI_BaseNPC *)pEntity;
 	}
@@ -1017,8 +1017,8 @@ void CTemplateNPCMaker::MakeNPCInRadius( void )
 			m_OnAllSpawned.FireOutput( this, this );
 
 			// Disable this forever.  Don't kill it because it still gets death notices
-			SetThink( NULL );
-			SetUse( NULL );
+			SetThink( nullptr );
+			SetUse( nullptr );
 		}
 	}
 }

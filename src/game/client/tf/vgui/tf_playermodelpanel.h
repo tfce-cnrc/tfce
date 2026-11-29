@@ -28,7 +28,7 @@ public:
 
 	void	ApplySettings( KeyValues *inResourceData ) override;
 
-	void	SetToPlayerClass( int iClass, bool bForceRefresh = false, const char *pszPlayerModelOverride = NULL );
+	void	SetToPlayerClass( int iClass, bool bForceRefresh = false, const char *pszPlayerModelOverride = nullptr );
 	bool	HoldItemInSlot( int iSlot );
 	bool	HoldItem( int iItemNumber );
 	void	SwitchHeldItemTo( CEconItemView *pItem );
@@ -38,7 +38,7 @@ public:
 	int		AddCarriedItem( CEconItemView *pItem );
 	void	ClearCarriedItems( void );
 
-	void	PlayVCD( const char *pszVCD, const char *pszWeaponEntityRequired = NULL, bool bLoopVCD = true, bool bFileNameOnly = true );
+	void	PlayVCD( const char *pszVCD, const char *pszWeaponEntityRequired = nullptr, bool bLoopVCD = true, bool bFileNameOnly = true );
 
 	// Handle animation events
 	void FireEvent( const char *pszEventName, const char *pszEventOptions ) override;

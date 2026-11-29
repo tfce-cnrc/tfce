@@ -117,11 +117,11 @@ public:
 			return;
 		}
 
-		m_queue.PushItem( NULL );
+		m_queue.PushItem( nullptr );
 
 		CFunctor *pFunctor;
 
-		while ( m_queue.PopItem( &pFunctor ) && pFunctor != NULL )
+		while ( m_queue.PopItem( &pFunctor ) && pFunctor != nullptr )
 		{
 #ifdef _DEBUG
 			if ( pFunctor->m_nUserID == m_nBreakSerialNumber)
@@ -147,7 +147,7 @@ public:
 
 		CFunctor *pFunctor;
 
-		while ( m_queue.PopItem( &pFunctor ) && pFunctor != NULL )
+		while ( m_queue.PopItem( &pFunctor ) && pFunctor != nullptr )
 		{
 			pFunctor->Release();
 		}

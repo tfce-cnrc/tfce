@@ -142,7 +142,7 @@ void CObjectTeleporter::TeleporterSend( CTFPlayer *pPlayer )
 
 	m_iTimesUsed++;
 
-	m_hReservedForPlayer = NULL;
+	m_hReservedForPlayer = nullptr;
 
 	if ( GetBuilder() && GetBuilder()->GetTeam() == pPlayer->GetTeam() )
 	{
@@ -356,7 +356,7 @@ void CObjectTeleporter::InitializeMapPlacedObject( void )
 	SetObjectMode( IsEntrance() ? MODE_TELEPORTER_ENTRANCE : MODE_TELEPORTER_EXIT );
 
 
-	m_hMatchingTeleporter = dynamic_cast<CObjectTeleporter*>( gEntList.FindEntityByName( NULL, m_iszMatchingMapPlacedTeleporter.ToCStr() ) );
+	m_hMatchingTeleporter = dynamic_cast<CObjectTeleporter*>( gEntList.FindEntityByName( nullptr, m_iszMatchingMapPlacedTeleporter.ToCStr() ) );
 
 	// Select the teleporter with the most upgrade
 	if ( m_hMatchingTeleporter.Get() )
@@ -598,7 +598,7 @@ void CObjectTeleporter::TeleporterTouch( CBaseEntity *pOther )
 
 		if ( m_hReservedForPlayer == pPlayer )
 		{
-			m_hReservedForPlayer = NULL;
+			m_hReservedForPlayer = nullptr;
 		}
 
 		return;
@@ -651,7 +651,7 @@ void CObjectTeleporter::TeleporterTouch( CBaseEntity *pOther )
 				// hasn't teleported, we clear his reservation to prevent griefing.
 				if ( gpGlobals->curtime - m_flLastStateChangeTime > 3.0 )
 				{
-					m_hReservedForPlayer = NULL;
+					m_hReservedForPlayer = nullptr;
 				}
 			}
 		}
@@ -731,7 +731,7 @@ bool CObjectTeleporter::IsReady( void )
 //-----------------------------------------------------------------------------
 bool CObjectTeleporter::IsMatchingTeleporterReady( void )
 {
-	if ( m_hMatchingTeleporter.Get() == NULL )
+	if ( m_hMatchingTeleporter.Get() == nullptr )
 	{
 		m_hMatchingTeleporter = FindMatch();
 	}
@@ -942,7 +942,7 @@ void CObjectTeleporter::RecieveTeleportingPlayer( CTFPlayer* pTeleportingPlayer 
 			//Iterate through the list and check the results
 			for ( int i = 0; i < numEnts && bClear; i++ )
 			{
-				if ( pEnts[i] == NULL )
+				if ( pEnts[i] == nullptr )
 					continue;
 
 				if ( pEnts[i] == this )
@@ -1157,8 +1157,8 @@ void CObjectTeleporter::TeleporterThink( void )
 			}
 
 			// reset the pointers to the player now that we're done teleporting
-			SetTeleportingPlayer( NULL );
-			pMatch->SetTeleportingPlayer( NULL );
+			SetTeleportingPlayer( nullptr );
+			pMatch->SetTeleportingPlayer( nullptr );
 
 			SetState( TELEPORTER_STATE_RECHARGING );
 
@@ -1251,7 +1251,7 @@ int CObjectTeleporter::DrawDebugTextOverlays(void)
 		char tempstr[512];
 
 		// match
-		Q_snprintf( tempstr, sizeof( tempstr ), "Match Found: %s", ( pMatch != NULL ) ? "Yes" : "No" );
+		Q_snprintf( tempstr, sizeof( tempstr ), "Match Found: %s", ( pMatch != nullptr ) ? "Yes" : "No" );
 		EntityText(text_offset,tempstr,0);
 		text_offset++;
 
@@ -1279,13 +1279,13 @@ int CObjectTeleporter::DrawDebugTextOverlays(void)
 CObjectTeleporter* CObjectTeleporter::FindMatch( void )
 {
 	int iObjType = GetType();
-	CObjectTeleporter *pMatch = NULL;
+	CObjectTeleporter *pMatch = nullptr;
 
 	CTFPlayer *pBuilder = GetBuilder();
 	Assert( pBuilder || m_bWasMapPlaced );
 	if ( !pBuilder )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	int i;
@@ -1304,7 +1304,7 @@ CObjectTeleporter* CObjectTeleporter::FindMatch( void )
 				CObjectTeleporter* pOtherMatch = pMatch->GetMatchingTeleporter();
 				if ( pOtherMatch && pOtherMatch != this )
 				{
-					pMatch = NULL;
+					pMatch = nullptr;
 					continue;
 				}
 				break;
@@ -1341,14 +1341,14 @@ void CObjectTeleporter::Explode( void )
 		{
 			pMatch->GetTeleportingPlayer()->m_Shared.RemoveCond( TF_COND_SELECTED_TO_TELEPORT );
 		}
-		pMatch->SetTeleportingPlayer( NULL );
+		pMatch->SetTeleportingPlayer( nullptr );
 	}
 
 	if ( m_hTeleportingPlayer.Get() )
 	{
 		m_hTeleportingPlayer.Get()->m_Shared.RemoveCond( TF_COND_SELECTED_TO_TELEPORT );
 	}
-	SetTeleportingPlayer( NULL );
+	SetTeleportingPlayer( nullptr );
 
 	BaseClass::Explode();
 }
@@ -1460,7 +1460,7 @@ void CObjectTeleporter::SpawnBread( const CTFPlayer* pTeleportingPlayer )
 		return;
 
 	const char* pszModelName = g_pszBreadModels[ RandomInt( 0, TF_LAST_NORMAL_CLASS - TF_FIRST_NORMAL_CLASS - 1 ) ];
-	CPhysicsProp *pProp = NULL;
+	CPhysicsProp *pProp = nullptr;
 
 	MDLHandle_t h = mdlcache->FindMDL( pszModelName );
 	if ( h != MDLHANDLE_INVALID )
@@ -1531,7 +1531,7 @@ void CObjectTeleporter::FireGameEvent( IGameEvent *event )
 		const int iUserID = event->GetInt( "userid" );
 		if ( iUserID == m_hTeleportingPlayer->GetUserID() )
 		{
-			SetTeleportingPlayer( NULL );
+			SetTeleportingPlayer( nullptr );
 		}
 	}
 }

@@ -19,9 +19,9 @@
 
 using namespace CustomTextureSystem;
 
-ITexture *CustomTextureSystem::g_pPreviewCustomTexture = NULL;
+ITexture *CustomTextureSystem::g_pPreviewCustomTexture = nullptr;
 
-CEconItemView *CustomTextureSystem::g_pPreviewEconItem = NULL;
+CEconItemView *CustomTextureSystem::g_pPreviewEconItem = nullptr;
 
 bool CustomTextureSystem::g_pPreviewCustomTextureDirty = true;
 
@@ -32,7 +32,7 @@ const char CustomTextureSystem::k_rchCustomTextureFilterPreviewTextureName[] = "
 
 static ISteamRemoteStorage *GetISteamRemoteStorage()
 {
-	return steamapicontext?steamapicontext->SteamRemoteStorage():NULL;
+	return steamapicontext?steamapicontext->SteamRemoteStorage():nullptr;
 //	return Steam3Client().SteamRemoteStorage();
 }
 
@@ -112,12 +112,12 @@ struct SCustomImageCacheEntry : private ITextureRegenerator
 
 	SCustomImageCacheEntry()
 		: m_hCloudID(0)
-		, m_pTexture(NULL)
+		, m_pTexture(nullptr)
 		, m_nStatus(0)
 		, m_hDownloadApiCall(k_uAPICallInvalid)
-		, m_pPrev(NULL)
-		, m_pNext(NULL)
-		, m_pMaterial(NULL)
+		, m_pPrev(nullptr)
+		, m_pNext(nullptr)
+		, m_pMaterial(nullptr)
 		, m_iVguiHandle(0)
 	{
 		m_szDigestAscii[0] = '\0';
@@ -135,14 +135,14 @@ struct SCustomImageCacheEntry : private ITextureRegenerator
 		if ( m_pTexture )
 		{
 			ITexture *tex = m_pTexture;
-			m_pTexture = NULL; // clear pointer first, to prevent infinite recursion
-			tex->SetTextureRegenerator( NULL );
+			m_pTexture = nullptr; // clear pointer first, to prevent infinite recursion
+			tex->SetTextureRegenerator( nullptr );
 			tex->Release();
 		}
 		if ( m_pMaterial )
 		{
 			m_pMaterial->Release();
-			m_pMaterial = NULL;
+			m_pMaterial = nullptr;
 		}
 		if ( m_iVguiHandle != 0 )
 		{
@@ -264,7 +264,7 @@ struct SCustomImageCacheEntry : private ITextureRegenerator
 			char rchTextureName[MAX_PATH];
 			GenerateLocalTextureName( rchTextureName );
 
-			ITexture *pTexture = NULL;
+			ITexture *pTexture = nullptr;
 			if ( g_pMaterialSystem->IsTextureLoaded( rchTextureName ) )
 			{
 				pTexture = g_pMaterialSystem->FindTexture( rchTextureName, TEXTURE_GROUP_VGUI );
@@ -408,13 +408,13 @@ struct SCustomImageCacheEntry : private ITextureRegenerator
 		Poll();
 
 		// If we don't have a texture yet, or don't know our logical name, then we cannot draw
-		if ( m_pTexture == NULL )
+		if ( m_pTexture == nullptr )
 		{
 			return 0;
 		}
 
 		// Make a material, if we don't already have one
-		if ( m_pMaterial == NULL )
+		if ( m_pMaterial == nullptr )
 		{
 
 			// Generate the material name
@@ -487,7 +487,7 @@ struct SCustomImageCacheEntry : private ITextureRegenerator
 };
 
 /// Head of linked list of entries, in MRU order
-static SCustomImageCacheEntry *mruCustomImageEntry = NULL;
+static SCustomImageCacheEntry *mruCustomImageEntry = nullptr;
 
 /// Map of entries, indexed by cloud ID
 typedef CUtlMap<UGCHandle_t, SCustomImageCacheEntry *, int> tCustomTextureInfoMap;
@@ -506,7 +506,7 @@ static void CustomTextureCache_Remove(SCustomImageCacheEntry *pEntry)
 	SCustomImageCacheEntry *n = pEntry->m_pNext;
 
 	// Detach from next, if we're not last
-	if ( n != NULL )
+	if ( n != nullptr )
 	{
 		Assert( n->m_pPrev == pEntry);
 		n->m_pPrev = p;
@@ -527,7 +527,7 @@ static void CustomTextureCache_Remove(SCustomImageCacheEntry *pEntry)
 	}
 
 	// Clear pointers
-	pEntry->m_pPrev = pEntry->m_pNext = NULL;
+	pEntry->m_pPrev = pEntry->m_pNext = nullptr;
 }
 
 // Insert the item at the head (MRU) slot.  The item shouldn't
@@ -671,8 +671,8 @@ private:
 EXPOSE_INTERFACE( CCustomTextureOnItemProxy, IMaterialProxy, "CustomSteamImageOnModel" IMATERIAL_PROXY_INTERFACE_VERSION );
 
 CCustomTextureOnItemProxy::CCustomTextureOnItemProxy()
-: m_pBaseTextureVar( NULL )
-, m_pOriginalTexture( NULL )
+: m_pBaseTextureVar( nullptr )
+, m_pOriginalTexture( nullptr )
 {
 	
 }
@@ -710,7 +710,7 @@ void CCustomTextureOnItemProxy::OnBind( void *pC_BaseEntity )
 {
 	if ( pC_BaseEntity )
 	{
-		CEconItemView *pScriptItem = NULL;
+		CEconItemView *pScriptItem = nullptr;
 		IClientRenderable *pRend = (IClientRenderable *)pC_BaseEntity;
 		C_BaseEntity *pEntity = pRend->GetIClientUnknown()->GetBaseEntity();
 		if ( pEntity )
@@ -748,7 +748,7 @@ void CCustomTextureOnItemProxy::Release()
 	if ( m_pOriginalTexture )
 	{
 		m_pOriginalTexture->Release();
-		m_pOriginalTexture = NULL;
+		m_pOriginalTexture = nullptr;
 	}
 }
 
@@ -766,16 +766,16 @@ void CCustomTextureOnItemProxy::OnBindInternal( CEconItemView *pScriptItem )
 
 	// Snag the original texture object the first time.
 	// And make sure we're 100% ready to go.
-	if ( m_pOriginalTexture == NULL )
+	if ( m_pOriginalTexture == nullptr )
 	{
 		m_pOriginalTexture = m_pBaseTextureVar->GetTextureValue();
-		if ( m_pOriginalTexture == NULL )
+		if ( m_pOriginalTexture == nullptr )
 		{
 			return;
 		}
 		if ( m_pOriginalTexture->IsError() )
 		{
-			m_pOriginalTexture = NULL;
+			m_pOriginalTexture = nullptr;
 			return;
 		}
 
@@ -848,8 +848,8 @@ public:
 
 		// Destroy all the cache entries
 		SCustomImageCacheEntry *pEntry = mruCustomImageEntry;
-		mruCustomImageEntry = NULL;
-		while ( pEntry != NULL )
+		mruCustomImageEntry = nullptr;
+		while ( pEntry != nullptr )
 		{
 			SCustomImageCacheEntry *pNext = pEntry->m_pNext;
 			delete pEntry;

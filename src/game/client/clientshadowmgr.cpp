@@ -1264,7 +1264,7 @@ bool CClientShadowMgr::Init()
 
 	SetShadowBlobbyCutoffArea( 0.005 );
 
-	bool bTools = CommandLine()->CheckParm( "-tools" ) != NULL;
+	bool bTools = CommandLine()->CheckParm( "-tools" ) != nullptr;
 	m_nMaxDepthTextureShadows = bTools ? 4 : 1;	// Just one shadow depth texture in games, more in tools
 
 	bool bLowEnd = ( g_pMaterialSystemHardwareConfig->GetDXSupportLevel() < 80 );
@@ -2609,17 +2609,17 @@ void CClientShadowMgr::BuildFlashlight( ClientShadowHandle_t handle )
 	if ( r_flashlight_version2.GetInt() )
 	{
 		// This will update the matrices, but not do work to add the flashlight to surfaces
-		shadowmgr->ProjectFlashlight( shadow.m_ShadowHandle, shadow.m_WorldToShadow, 0, NULL );
+		shadowmgr->ProjectFlashlight( shadow.m_ShadowHandle, shadow.m_WorldToShadow, 0, nullptr );
 		return;
 	}
 
 	VPROF_BUDGET( "CClientShadowMgr::BuildFlashlight", VPROF_BUDGETGROUP_SHADOW_DEPTH_TEXTURING );
 
 	bool bLightModels = r_flashlightmodels.GetBool();
-	bool bLightSpecificEntity = shadow.m_hTargetEntity.Get() != NULL;
+	bool bLightSpecificEntity = shadow.m_hTargetEntity.Get() != nullptr;
 	bool bLightWorld = ( shadow.m_Flags & SHADOW_FLAGS_LIGHT_WORLD ) != 0;
 	int nCount = 0;
-	const int *pLeafList = 0;
+	const int *pLeafList = nullptr;
 
 	CShadowLeafEnum leafList;
 	if ( bLightWorld || ( bLightModels && !bLightSpecificEntity ) )
@@ -2962,7 +2962,7 @@ IClientRenderable *CClientShadowMgr::GetParentShadowEntity( ClientShadowHandle_t
 			return pParent;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 
@@ -3167,7 +3167,7 @@ void CClientShadowMgr::UpdateProjectedTextureInternal( ClientShadowHandle_t hand
 		shadowmgr->EnableShadow( shadowClient.m_ShadowHandle, true );
 
 		// FIXME: What's the difference between brush and model shadows for light projectors? Answer: nothing.
-		UpdateBrushShadow( NULL, handle );
+		UpdateBrushShadow( nullptr, handle );
 	}
 	else
 	{
@@ -3843,7 +3843,7 @@ int CClientShadowMgr::BuildActiveShadowDepthList( const CViewSetup &viewSetup, i
 		// If it's not in the view frustum, move on
 		if ( R_CullBox( vecAbsMins, vecAbsMaxs, viewFrustum ) )
 		{
-			shadowmgr->SetFlashlightDepthTexture( shadow.m_ShadowHandle, NULL, 0 );
+			shadowmgr->SetFlashlightDepthTexture( shadow.m_ShadowHandle, nullptr, 0 );
 			continue;
 		}
 
@@ -3856,7 +3856,7 @@ int CClientShadowMgr::BuildActiveShadowDepthList( const CViewSetup &viewSetup, i
 				Assert( 0 );
 				s_bOverflowWarning = true;
 			}
-			shadowmgr->SetFlashlightDepthTexture( shadow.m_ShadowHandle, NULL, 0 );
+			shadowmgr->SetFlashlightDepthTexture( shadow.m_ShadowHandle, nullptr, 0 );
 			continue;
 		}
 
@@ -3923,7 +3923,7 @@ void CClientShadowMgr::ComputeShadowDepthTextures( const CViewSetup &viewSetup )
 			}
 
 			Assert(0);
-			shadowmgr->SetFlashlightDepthTexture( shadow.m_ShadowHandle, NULL, 0 );
+			shadowmgr->SetFlashlightDepthTexture( shadow.m_ShadowHandle, nullptr, 0 );
 			continue;
 		}
 
@@ -3970,7 +3970,7 @@ void CClientShadowMgr::ComputeShadowDepthTextures( const CViewSetup &viewSetup )
 //-----------------------------------------------------------------------------
 static void SetupBonesOnBaseAnimating( C_BaseAnimating *&pBaseAnimating )
 {
-	pBaseAnimating->SetupBones( NULL, -1, -1, gpGlobals->curtime );
+	pBaseAnimating->SetupBones( nullptr, -1, -1, gpGlobals->curtime );
 }
 
 
@@ -4111,7 +4111,7 @@ void CClientShadowMgr::UnlockAllShadowDepthTextures()
 	{
 		m_DepthTextureCacheLocks[i] = false;
 	}
-	SetViewFlashlightState( 0, NULL );
+	SetViewFlashlightState( 0, nullptr );
 }
 
 void CClientShadowMgr::SetFlashlightTarget( ClientShadowHandle_t shadowHandle, EHANDLE targetEntity )
@@ -4184,7 +4184,7 @@ private:
 
 CShadowProxy::CShadowProxy()
 {
-	m_BaseTextureVar = NULL;
+	m_BaseTextureVar = nullptr;
 }
 
 CShadowProxy::~CShadowProxy()
@@ -4244,13 +4244,13 @@ private:
 
 CShadowModelProxy::CShadowModelProxy()
 {
-	m_BaseTextureVar = NULL;
-	m_BaseTextureOffsetVar = NULL;
-	m_BaseTextureScaleVar = NULL;
-	m_BaseTextureMatrixVar = NULL;
-	m_FalloffOffsetVar = NULL;
-	m_FalloffDistanceVar = NULL;
-	m_FalloffAmountVar = NULL;
+	m_BaseTextureVar = nullptr;
+	m_BaseTextureOffsetVar = nullptr;
+	m_BaseTextureScaleVar = nullptr;
+	m_BaseTextureMatrixVar = nullptr;
+	m_FalloffOffsetVar = nullptr;
+	m_FalloffDistanceVar = nullptr;
+	m_FalloffAmountVar = nullptr;
 }
 
 CShadowModelProxy::~CShadowModelProxy()

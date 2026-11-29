@@ -73,7 +73,7 @@ private:
 	};
 
 	CUtlVector< ParticleEffect_t* > m_vecParticleEffects;
-	KeyValues* m_pKVParticles = NULL;
+	KeyValues* m_pKVParticles = nullptr;
 
 	// A texture to use for a lightmap
 	CTextureReference m_pLightmapTexture;

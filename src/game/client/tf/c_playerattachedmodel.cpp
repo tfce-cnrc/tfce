@@ -22,10 +22,10 @@ C_PlayerAttachedModel *C_PlayerAttachedModel::Create( const char *pszModelName, 
 {
 	C_PlayerAttachedModel *pFlash = new C_PlayerAttachedModel;
 	if ( !pFlash )
-		return NULL;
+		return nullptr;
 
 	if ( !pFlash->Initialize( pszModelName, pParent, iAttachment, vecOffset, flLifetime, iFlags ) )
-		return NULL;
+		return nullptr;
 
 	return pFlash;
 }

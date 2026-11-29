@@ -29,7 +29,7 @@ class CHudTextMessage : public IHudTextMessage
 public:
 	char *LocaliseTextString( const char *msg, char *dst_buffer, int buffer_size ) override;
 	char *BufferedLocaliseTextString( const char *msg ) override;
-	char *LookupString( const char *msg_name, int *msg_dest = NULL ) override;
+	char *LookupString( const char *msg_name, int *msg_dest = nullptr ) override;
 };
 
 // Singleton
@@ -90,7 +90,7 @@ char *CHudTextMessage::LocaliseTextString( const char *msg, char *dst_buffer, in
 
 			// Does titles.txt want to lookup into cstrike_<language>.txt?
 			wchar_t *pLocalizedStr;
-			if ( clmsg->pMessage[0] == '#' && ((pLocalizedStr = g_pVGuiLocalize->Find( clmsg->pMessage )) != NULL ) )
+			if ( clmsg->pMessage[0] == '#' && ((pLocalizedStr = g_pVGuiLocalize->Find( clmsg->pMessage )) != nullptr ) )
 			{
 				g_pVGuiLocalize->ConvertUnicodeToANSI( pLocalizedStr, dst, (int)( dst_end - dst + 1 ) );
 				dst += V_strlen( dst );

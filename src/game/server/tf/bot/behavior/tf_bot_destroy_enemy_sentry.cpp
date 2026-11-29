@@ -210,7 +210,7 @@ public:
 		}
 		else
 		{
-			m_sentryArea = NULL;
+			m_sentryArea = nullptr;
 		}
 	}
 
@@ -264,7 +264,7 @@ void CTFBotDestroyEnemySentry::ComputeSafeAttackSpot( CTFBot *me )
 	m_hasSafeAttackSpot = false;	
 
 	CObjectSentrygun *sentry = me->GetEnemySentry();
-	if ( sentry == NULL )
+	if ( sentry == nullptr )
 	{
 		return;
 	}
@@ -272,7 +272,7 @@ void CTFBotDestroyEnemySentry::ComputeSafeAttackSpot( CTFBot *me )
 	sentry->UpdateLastKnownArea();
 
 	CTFNavArea *sentryArea = (CTFNavArea *)sentry->GetLastKnownArea();
-	if ( sentryArea == NULL )
+	if ( sentryArea == nullptr )
 	{
 		return;
 	}
@@ -559,7 +559,7 @@ ActionResult< CTFBot >	CTFBotDestroyEnemySentry::OnStart( CTFBot *me, Action< CT
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotDestroyEnemySentry::Update( CTFBot *me, float interval )
 {
-	if ( me->GetEnemySentry() == NULL )
+	if ( me->GetEnemySentry() == nullptr )
 	{
 		return Done( "Enemy sentry is destroyed" );
 	}
@@ -688,7 +688,7 @@ ActionResult< CTFBot >	CTFBotDestroyEnemySentry::Update( CTFBot *me, float inter
 		if ( me->IsLineOfFireClear( me->GetEnemySentry() ) )
 		{
 			// must look at sentry entity to make use of SelectTargetPoint() 
-			me->GetBodyInterface()->AimHeadTowards( me->GetEnemySentry(), IBody::MANDATORY, 1.0f, NULL, "Aiming at enemy sentry" );
+			me->GetBodyInterface()->AimHeadTowards( me->GetEnemySentry(), IBody::MANDATORY, 1.0f, nullptr, "Aiming at enemy sentry" );
 
 			// because sentries are stationary, check if XY is on target to allow SelectTargetPoint() to adjust Z for grenades
 			Vector toSentry = me->GetEnemySentry()->WorldSpaceCenter() - me->EyePosition();
@@ -839,7 +839,7 @@ ActionResult< CTFBot > CTFBotUberAttackEnemySentry::Update( CTFBot *me, float in
 		return Done( "No longer uber" );
 	}
 
-	if ( m_targetSentry == NULL )
+	if ( m_targetSentry == nullptr )
 	{
 		return Done( "Target sentry destroyed" );
 	}
@@ -857,7 +857,7 @@ ActionResult< CTFBot > CTFBotUberAttackEnemySentry::Update( CTFBot *me, float in
 
 		// always recompute eye aim target so we can update our view
 		Vector eyeAimTarget = me->EyePosition() + 5000.0f * aimForward;
-		me->GetBodyInterface()->AimHeadTowards( eyeAimTarget, IBody::CRITICAL, 0.3f, NULL, "Aiming at opportunistic grenade shot" );
+		me->GetBodyInterface()->AimHeadTowards( eyeAimTarget, IBody::CRITICAL, 0.3f, nullptr, "Aiming at opportunistic grenade shot" );
 
 		Vector eyeForward;
 		me->EyeVectors( &eyeForward );
@@ -875,7 +875,7 @@ ActionResult< CTFBot > CTFBotUberAttackEnemySentry::Update( CTFBot *me, float in
 	else if ( me->IsLineOfFireClear( m_targetSentry ) )
 	{
 		// must look at sentry entity to make use of SelectTargetPoint() 
-		me->GetBodyInterface()->AimHeadTowards( m_targetSentry, IBody::MANDATORY, 1.0f, NULL, "Aiming at target sentry" );
+		me->GetBodyInterface()->AimHeadTowards( m_targetSentry, IBody::MANDATORY, 1.0f, nullptr, "Aiming at target sentry" );
 
 		// because sentries are stationary, check if XY is on target to allow SelectTargetPoint() to adjust Z for grenades
 		Vector toSentry = m_targetSentry->WorldSpaceCenter() - me->EyePosition();

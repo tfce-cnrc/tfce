@@ -106,8 +106,8 @@ void CTFForceRespawn::ForceRespawn( bool bSwitchTeams, int nTeam /* = TEAM_UNASS
 	}
 
 	// remove any dropped weapons/ammo packs	
-	CBaseEntity *pEnt = NULL;
-	while ( (pEnt = gEntList.FindEntityByClassname( pEnt, "tf_ammo_pack" )) != NULL )
+	CBaseEntity *pEnt = nullptr;
+	while ( (pEnt = gEntList.FindEntityByClassname( pEnt, "tf_ammo_pack" )) != nullptr )
 	{
 		UTIL_Remove( pEnt );
 	}

@@ -41,8 +41,8 @@ ActionResult< CTFBot >	CTFBotSniperLurk::OnStart( CTFBot *me, Action< CTFBot > *
 
 	m_isOpportunistic = tf_bot_sniper_allow_opportunistic.GetBool();
 
-	CTFBotHint *hint = NULL;
-	while( ( hint = (CTFBotHint *)( gEntList.FindEntityByClassname( hint, "func_tfbot_hint" ) ) ) != NULL )
+	CTFBotHint *hint = nullptr;
+	while( ( hint = (CTFBotHint *)( gEntList.FindEntityByClassname( hint, "func_tfbot_hint" ) ) ) != nullptr )
 	{
 		if ( hint->IsA( CTFBotHint::HINT_SNIPER_SPOT ) )
 		{
@@ -51,12 +51,12 @@ ActionResult< CTFBot >	CTFBotSniperLurk::OnStart( CTFBot *me, Action< CTFBot > *
 			// make sure we don't yet own any of these hints
 			if ( me->IsSelf( hint->GetOwnerEntity() ) )
 			{
-				hint->SetOwnerEntity( NULL );
+				hint->SetOwnerEntity( nullptr );
 			}
 		}
 	}
 
-	m_priorHint = NULL;
+	m_priorHint = nullptr;
 
 	if ( TFGameRules()->IsMannVsMachineMode() && me->GetTeamNumber() == TF_TEAM_PVE_INVADERS )
 	{
@@ -90,12 +90,12 @@ ActionResult< CTFBot >	CTFBotSniperLurk::Update( CTFBot *me, float interval )
 	if ( threat && !threat->GetEntity()->IsAlive() )
 	{
 		// he's dead
-		threat = NULL;
+		threat = nullptr;
 	}
 
 	if ( threat && me->GetIntentionInterface()->ShouldAttack( me, threat ) == ANSWER_NO )
 	{
-		threat = NULL;
+		threat = nullptr;
 	}
 
 	if ( threat && threat->IsVisibleInFOVNow() )
@@ -225,10 +225,10 @@ void CTFBotSniperLurk::OnEnd( CTFBot *me, Action< CTFBot > *nextAction )
 		me->PressAltFireButton();
 	}
 
-	if ( m_priorHint != NULL )
+	if ( m_priorHint != nullptr )
 	{
 		// release my hint
-		m_priorHint->SetOwnerEntity( NULL );
+		m_priorHint->SetOwnerEntity( nullptr );
 
 		if ( tf_bot_debug_sniper.GetBool() )
 		{
@@ -247,10 +247,10 @@ ActionResult< CTFBot >	CTFBotSniperLurk::OnSuspend( CTFBot *me, Action< CTFBot >
 		me->PressAltFireButton();
 	}
 
-	if ( m_priorHint != NULL )
+	if ( m_priorHint != nullptr )
 	{
 		// release my hint
-		m_priorHint->SetOwnerEntity( NULL );
+		m_priorHint->SetOwnerEntity( nullptr );
 
 		if ( tf_bot_debug_sniper.GetBool() )
 		{
@@ -266,7 +266,7 @@ ActionResult< CTFBot >	CTFBotSniperLurk::OnSuspend( CTFBot *me, Action< CTFBot >
 ActionResult< CTFBot >	CTFBotSniperLurk::OnResume( CTFBot *me, Action< CTFBot > *interruptingAction )
 {
 	m_repathTimer.Invalidate();
-	m_priorHint = NULL;
+	m_priorHint = nullptr;
 
 	// we probably just fetched some health because the enemy shot us - pick a new place to lurk
 	FindNewHome( me );
@@ -282,7 +282,7 @@ bool CTFBotSniperLurk::FindHint( CTFBot *me )
 	CUtlVector< CTFBotHint * > activeHintVector;
 	for( int i=0; i<m_hintVector.Count(); ++i )
 	{
-		if ( m_hintVector[i] != NULL && m_hintVector[i]->IsFor( me ) )
+		if ( m_hintVector[i] != nullptr && m_hintVector[i]->IsFor( me ) )
 		{
 			activeHintVector.AddToTail( m_hintVector[i] );
 		}
@@ -293,10 +293,10 @@ bool CTFBotSniperLurk::FindHint( CTFBot *me )
 		return false;
 	}
 
-	if ( m_priorHint != NULL )
+	if ( m_priorHint != nullptr )
 	{
 		// release my hint
-		m_priorHint->SetOwnerEntity( NULL );
+		m_priorHint->SetOwnerEntity( nullptr );
 
 		if ( tf_bot_debug_sniper.GetBool() )
 		{
@@ -304,9 +304,9 @@ bool CTFBotSniperLurk::FindHint( CTFBot *me )
 		}
 	}
 
-	CTFBotHint *hint = NULL;
+	CTFBotHint *hint = nullptr;
 
-	if ( m_priorHint != NULL && m_failCount < 2 )
+	if ( m_priorHint != nullptr && m_failCount < 2 )
 	{
 		// there used to be targets here - pick nearby hint
 		float nearRange = 500.0f;
@@ -319,7 +319,7 @@ bool CTFBotSniperLurk::FindHint( CTFBot *me )
 			if ( ( activeHintVector[i]->WorldSpaceCenter() - m_priorHint->WorldSpaceCenter() ).IsLengthGreaterThan( nearRange ) )
 				continue;
 
-			if ( activeHintVector[i]->GetOwnerEntity() != NULL )
+			if ( activeHintVector[i]->GetOwnerEntity() != nullptr )
 				continue;
 
 			nearHintVector.AddToTail( activeHintVector[i] );
@@ -345,7 +345,7 @@ bool CTFBotSniperLurk::FindHint( CTFBot *me )
 
 		for( int i=0; i<activeHintVector.Count(); ++i )
 		{
-			if ( activeHintVector[i]->GetOwnerEntity() != NULL )
+			if ( activeHintVector[i]->GetOwnerEntity() != nullptr )
 				continue;
 
 			freeHintVector.AddToTail( activeHintVector[i] );
@@ -388,7 +388,7 @@ bool CTFBotSniperLurk::FindHint( CTFBot *me )
 		}
 	}
 
-	if ( hint == NULL )
+	if ( hint == nullptr )
 	{
 		return false;
 	}
@@ -588,5 +588,5 @@ const CKnownEntity *CTFBotSniperLurk::SelectMoreDangerousThreat( const INextBot 
 	}
 
 	// Use normal threat selection
-	return NULL;
+	return nullptr;
 }

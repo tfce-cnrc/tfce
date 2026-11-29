@@ -829,12 +829,12 @@ void CTeamRoundTimer::SetTimerThink( int nType )
 	if ( nType == RT_THINK_SETUP )
 	{
 		SetContextThink( &CTeamRoundTimer::RoundTimerSetupThink, gpGlobals->curtime + 0.05, ROUND_TIMER_SETUP_THINK );
-		SetContextThink( NULL, 0, ROUND_TIMER_THINK );
+		SetContextThink( nullptr, 0, ROUND_TIMER_THINK );
 	}
 	else
 	{
 		SetContextThink( &CTeamRoundTimer::RoundTimerThink, gpGlobals->curtime + 0.05, ROUND_TIMER_THINK );
-		SetContextThink( NULL, 0, ROUND_TIMER_SETUP_THINK );
+		SetContextThink( nullptr, 0, ROUND_TIMER_SETUP_THINK );
 	}
 }
 
@@ -1454,7 +1454,7 @@ void CTeamRoundTimer::InputDisable( inputdata_t &input )
 
 	if ( m_bShowInHUD )
 	{
-		SetActiveTimer( NULL );
+		SetActiveTimer( nullptr );
 	}
 }
 
@@ -1467,7 +1467,7 @@ void CTeamRoundTimer::InputShowInHUD( inputdata_t &input )
 
 	if ( m_bShowInHUD && !nShow )
 	{
-		SetActiveTimer( NULL );
+		SetActiveTimer( nullptr );
 	}
 	else if ( nShow == 1 )
 	{
@@ -1515,8 +1515,8 @@ void CTeamRoundTimer::SetActiveTimer( CTeamRoundTimer *pNewlyActive )
 	CBaseEntity *pChosenTimer = pNewlyActive;	
 
 	// Ensure all other timers are off.
-	CBaseEntity *pEntity = NULL;
-	while ((pEntity = gEntList.FindEntityByClassname( pEntity, "team_round_timer" )) != NULL)
+	CBaseEntity *pEntity = nullptr;
+	while ((pEntity = gEntList.FindEntityByClassname( pEntity, "team_round_timer" )) != nullptr)
 	{
 		if ( pEntity == pNewlyActive )
 			continue;

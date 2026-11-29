@@ -27,10 +27,10 @@ public:
 	void		PostConstructor( const char *szClassname ) override;
 	void		ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet ) override;
 
-	virtual bool			SpeakIfAllowed( AIConcept_t concept, const char *modifiers = NULL, char *pszOutResponseChosen = NULL, size_t bufsize = 0, IRecipientFilter *filter = NULL );
+	virtual bool			SpeakIfAllowed( AIConcept_t concept, const char *modifiers = nullptr, char *pszOutResponseChosen = nullptr, size_t bufsize = 0, IRecipientFilter *filter = nullptr );
 	IResponseSystem *GetResponseSystem() override;
 	bool					SpeakConcept( AI_Response& response, int iConcept );
-	virtual bool			SpeakConceptIfAllowed( int iConcept, const char *modifiers = NULL, char *pszOutResponseChosen = NULL, size_t bufsize = 0, IRecipientFilter *filter = NULL );
+	virtual bool			SpeakConceptIfAllowed( int iConcept, const char *modifiers = nullptr, char *pszOutResponseChosen = nullptr, size_t bufsize = 0, IRecipientFilter *filter = nullptr );
 
 	bool		CanHearAndReadChatFrom( CBasePlayer *pPlayer ) override;
 	bool		CanSpeak( void ) override { return true; }
@@ -106,7 +106,7 @@ private:
 inline CBaseMultiplayerPlayer *ToBaseMultiplayerPlayer( CBaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsPlayer() )
-		return NULL;
+		return nullptr;
 #if _DEBUG
 	return dynamic_cast<CBaseMultiplayerPlayer *>( pEntity );
 #else

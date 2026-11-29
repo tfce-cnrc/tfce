@@ -36,7 +36,7 @@ public:
 	Panel * operator = (Panel *pPanel)		{ return Set(pPanel); }
 
 	bool operator == (Panel *pPanel)		{ return (Get() == pPanel); }
-	operator bool ()						{ return Get() != 0; }
+	operator bool ()						{ return Get() != nullptr; }
 
 private:
 	HPanel m_iPanelID;
@@ -78,7 +78,7 @@ public:
 	PanelType * operator ->() const				{ return (PanelType *)PHandle::Get(); }
 	PanelType * operator = (PanelType *pPanel)	{ return (PanelType *)PHandle::Set(pPanel); }
 	bool operator == (Panel *pPanel) const		{ return (PHandle::Get() == pPanel); }
-	operator bool () const						{ return PHandle::Get() != NULL; }
+	operator bool () const						{ return PHandle::Get() != nullptr; }
 };
 
 };

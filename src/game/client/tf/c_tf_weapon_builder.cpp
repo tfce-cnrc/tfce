@@ -88,8 +88,8 @@ C_TFWeaponBuilder::C_TFWeaponBuilder()
 {
 	m_iBuildState = 0;
 	m_iObjectType = BUILDER_INVALID_OBJECT;
-	m_pSelectionTextureActive = NULL;
-	m_pSelectionTextureInactive = NULL;
+	m_pSelectionTextureActive = nullptr;
+	m_pSelectionTextureInactive = nullptr;
 	m_iValidBuildPoseParam = -1;
 	m_flWheatleyTalkingUntil = 0;
 }
@@ -269,7 +269,7 @@ void C_TFWeaponBuilder::SetupObjectSelectionSprite( void )
 	}
 	else
 	{
-		m_pSelectionTextureActive = NULL;
+		m_pSelectionTextureActive = nullptr;
 	}
 
 	iconTexture = GetObjectInfo( m_iObjectType )->m_pIconInactive;
@@ -279,7 +279,7 @@ void C_TFWeaponBuilder::SetupObjectSelectionSprite( void )
 	}
 	else
 	{
-		m_pSelectionTextureInactive = NULL;
+		m_pSelectionTextureInactive = nullptr;
 	}
 #endif
 }
@@ -384,7 +384,7 @@ void C_TFWeaponBuilder::UpdateAttachmentModels( void )
 // -----------------------------------------------------------------------------
 const char *C_TFWeaponBuilder::GetViewModel( int iViewModel ) const
 {
-	if ( GetPlayerOwner() == NULL )
+	if ( GetPlayerOwner() == nullptr )
 	{
 		return BaseClass::GetViewModel();
 	}
@@ -405,7 +405,7 @@ const char *C_TFWeaponBuilder::GetViewModel( int iViewModel ) const
 //-----------------------------------------------------------------------------
 const char *C_TFWeaponBuilder::GetWorldModel( void ) const
 {
-	if ( GetPlayerOwner() == NULL )
+	if ( GetPlayerOwner() == nullptr )
 	{
 		return BaseClass::GetWorldModel();
 	}

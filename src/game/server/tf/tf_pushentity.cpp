@@ -79,7 +79,7 @@ bool CTFPhysicsPushEntities::SpeculativelyCheckRotPush( const RotatingPushMove_t
 	for ( int i = ( nMovedCount - 1 ); i >= 0; --i )
 	{
 		// Is the entity and TF Player?
-		CTFPlayer *pTFPlayer = NULL;
+		CTFPlayer *pTFPlayer = nullptr;
 		if ( m_rgMoved[i].m_pEntity && m_rgMoved[i].m_pEntity->IsPlayer() )
 		{
 			pTFPlayer = ToTFPlayer( m_rgMoved[i].m_pEntity );
@@ -119,7 +119,7 @@ bool CTFPhysicsPushEntities::SpeculativelyCheckLinearPush( const Vector &vecAbsP
 	for ( int i = ( nMovedCount - 1 ); i >= 0; --i )
 	{
 		// Is the entity and TF Player?
-		CTFPlayer *pTFPlayer = NULL;
+		CTFPlayer *pTFPlayer = nullptr;
 		if ( m_rgMoved[i].m_pEntity && m_rgMoved[i].m_pEntity->IsPlayer() )
 		{
 			pTFPlayer = ToTFPlayer( m_rgMoved[i].m_pEntity );
@@ -150,7 +150,7 @@ bool CTFPhysicsPushEntities::SpeculativelyCheckLinearPush( const Vector &vecAbsP
 bool CTFPhysicsPushEntities::RotationPushTFPlayer( PhysicsPushedInfo_t &info, const Vector &vecAbsPush, const RotatingPushMove_t &rotPushMove, bool bRotationalPush )
 {
 	// Clear out the collision entity so that if we early out we don't send bogus collision data to the physics system.
-	info.m_Trace.m_pEnt = NULL;
+	info.m_Trace.m_pEnt = nullptr;
 
 	// Look into doing a full engine->CM_Clear( trace)
 
@@ -274,7 +274,7 @@ bool CTFPhysicsPushEntities::RotationCheckPush( PhysicsPushedInfo_t &info )
 bool CTFPhysicsPushEntities::LinearPushTFPlayer( PhysicsPushedInfo_t &info, const Vector &vecAbsPush, bool bRotationalPush )
 {
 	// Clear out the collision entity so that if we early out we don't send bogus collision data to the physics system.
-	info.m_Trace.m_pEnt = NULL;
+	info.m_Trace.m_pEnt = nullptr;
 
 	// Get the player.
 	CTFPlayer *pPlayer = ToTFPlayer( info.m_pEntity );
@@ -424,7 +424,7 @@ void CTFPhysicsPushEntities::MovePlayer( CBaseEntity *pBlocker, PhysicsPushedInf
 	{
 		// Clear the trace entity.
 		Vector vecEnd = pBlocker->GetAbsOrigin() + ( flNewDist * vecPush );
-		UTIL_TraceEntity( pBlocker, vecStart, vecEnd, MASK_PLAYERSOLID, NULL, COLLISION_GROUP_PLAYER_MOVEMENT, &info.m_Trace );
+		UTIL_TraceEntity( pBlocker, vecStart, vecEnd, MASK_PLAYERSOLID, nullptr, COLLISION_GROUP_PLAYER_MOVEMENT, &info.m_Trace );
 
 		// we don't want trains pushing enemy players through a respawn room visualizer
 		if ( bPusherIsTrain && pBlocker->IsPlayer() )

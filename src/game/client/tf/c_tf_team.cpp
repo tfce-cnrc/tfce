@@ -112,7 +112,7 @@ void C_TFTeam::UpdateTeamName( void )
 {
 	m_bUsingCustomTeamName = false;
 
-	const wchar_t *pwzName = NULL;
+	const wchar_t *pwzName = nullptr;
 	if ( TFGameRules() && TFGameRules()->IsInTournamentMode() && ( ( m_iTeamNum == TF_TEAM_RED ) || ( m_iTeamNum == TF_TEAM_BLUE ) ) )
 	{
         const char *pTemp = ( m_iTeamNum == TF_TEAM_BLUE ) ? mp_tournament_blueteamname.GetString() : mp_tournament_redteamname.GetString();
@@ -173,7 +173,7 @@ C_TFTeam *GetGlobalTFTeam( int iTeamNumber )
 			return ( dynamic_cast< C_TFTeam* >( g_Teams[i] ) );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 

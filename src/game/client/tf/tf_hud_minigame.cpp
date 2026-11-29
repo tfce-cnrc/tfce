@@ -20,12 +20,12 @@ DECLARE_HUDELEMENT( CHudMiniGame );
 // Purpose: 
 //-----------------------------------------------------------------------------
 CHudMiniGame::CHudMiniGame( const char *pElementName ) :
-	CHudElement( pElementName ), BaseClass( NULL, "HudMiniGame" )
+	CHudElement( pElementName ), BaseClass( nullptr, "HudMiniGame" )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
-	m_pActiveMinigame = NULL;
+	m_pActiveMinigame = nullptr;
 	V_strcpy_safe( m_szResFilename, "resource/UI/HudMiniGame_Base.res" );
 	
 	SetHiddenBits( 0 );
@@ -67,7 +67,7 @@ void CHudMiniGame::OnTick()
 {
 	if ( CTFMinigameLogic::GetMinigameLogic() )
 	{
-		const char *pszResFilename = NULL;
+		const char *pszResFilename = nullptr;
 		CTFMiniGame *pActiveMinigame = CTFMinigameLogic::GetMinigameLogic()->GetActiveMinigame();
 
 		if ( pActiveMinigame )

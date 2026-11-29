@@ -20,7 +20,7 @@ public:
 	void OnTick() OVERRIDE;
 	void ApplySchemeSettings( IScheme *pScheme ) OVERRIDE;
 	void PerformLayout() OVERRIDE;
-	void LoadControlSettings(const char *dialogResourceName, const char *pathID = NULL, KeyValues *pPreloadedKeyValues = NULL, KeyValues *pConditions = NULL) OVERRIDE;
+	void LoadControlSettings(const char *dialogResourceName, const char *pathID = nullptr, KeyValues *pPreloadedKeyValues = nullptr, KeyValues *pConditions = nullptr) OVERRIDE;
 protected:
 	void OnChildSettingsApplied( KeyValues *pInResourceData, Panel *pChild ) OVERRIDE;
 

@@ -21,7 +21,7 @@ CTFBotSpyHide::CTFBotSpyHide( CTFPlayer *victim )
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotSpyHide::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
-	m_hidingSpot = NULL;
+	m_hidingSpot = nullptr;
 	m_findTimer.Invalidate();
 	m_isAtGoal = false;
 
@@ -44,7 +44,7 @@ ActionResult< CTFBot >	CTFBotSpyHide::OnStart( CTFBot *me, Action< CTFBot > *pri
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotSpyHide::Update( CTFBot *me, float interval )
 {
-	if ( m_initialVictim != NULL && !me->GetVisionInterface()->IsIgnored( m_initialVictim ) )
+	if ( m_initialVictim != nullptr && !me->GetVisionInterface()->IsIgnored( m_initialVictim ) )
 	{
 		return SuspendFor( new CTFBotSpyAttack( m_initialVictim ), "Going after our initial victim" );
 	}
@@ -94,7 +94,7 @@ ActionResult< CTFBot >	CTFBotSpyHide::Update( CTFBot *me, float interval )
 		return SuspendFor( new CTFBotSpyLurk, "Reached hiding spot - lurking" );
 	}
 
-	if ( m_hidingSpot == NULL && m_findTimer.IsElapsed() )
+	if ( m_hidingSpot == nullptr && m_findTimer.IsElapsed() )
 	{
 		FindHidingSpot( me );
 	}
@@ -103,7 +103,7 @@ ActionResult< CTFBot >	CTFBotSpyHide::Update( CTFBot *me, float interval )
 	m_path.Update( me );
 
 	// path following may invalidate our hiding spot (OnMoveToFailure())
-	if ( m_hidingSpot == NULL )
+	if ( m_hidingSpot == nullptr )
 	{
 		return Continue();
 	}
@@ -123,9 +123,9 @@ ActionResult< CTFBot >	CTFBotSpyHide::Update( CTFBot *me, float interval )
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot > CTFBotSpyHide::OnResume( CTFBot *me, Action< CTFBot > *interruptingAction )
 {
-	m_hidingSpot = NULL;
+	m_hidingSpot = nullptr;
 	m_isAtGoal = false;
-	m_initialVictim = NULL;
+	m_initialVictim = nullptr;
 
 	return Continue();
 }
@@ -143,7 +143,7 @@ EventDesiredResult< CTFBot > CTFBotSpyHide::OnMoveToSuccess( CTFBot *me, const P
 //---------------------------------------------------------------------------------------------
 EventDesiredResult< CTFBot > CTFBotSpyHide::OnMoveToFailure( CTFBot *me, const Path *path, MoveToFailureType reason )
 {
-	m_hidingSpot = NULL;
+	m_hidingSpot = nullptr;
 	m_isAtGoal = false;
 
 	return TryContinue( RESULT_IMPORTANT );
@@ -182,7 +182,7 @@ bool CTFBotSpyHide::FindHidingSpot( CTFBot *me )
 		return false;
 	}
 
-	m_hidingSpot = NULL;
+	m_hidingSpot = nullptr;
 
 	// find a spot to hide
 	const float maxRange = 3500.0f;

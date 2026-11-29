@@ -60,7 +60,7 @@ class CNodeEnt : public CServerOnlyPointEntity
 	DECLARE_CLASS( CNodeEnt, CServerOnlyPointEntity );
 
 public:
-	void SetOwnerEntity( CBaseEntity* pOwner ) override { BaseClass::SetOwnerEntity( NULL ); }
+	void SetOwnerEntity( CBaseEntity* pOwner ) override { BaseClass::SetOwnerEntity( nullptr ); }
 
 	static int			m_nNodeCount;
 

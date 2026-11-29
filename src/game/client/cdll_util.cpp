@@ -525,7 +525,7 @@ bool GetVectorInScreenSpace( Vector pos, int& iX, int& iY, Vector *vecOffset )
 	Vector screen;
 
 	// Apply the offset, if one was specified
-	if ( vecOffset != NULL )
+	if ( vecOffset != nullptr )
 		pos += *vecOffset;
 
 	// Transform to screen space
@@ -554,7 +554,7 @@ bool GetVectorInHudSpace( Vector pos, int& iX, int& iY, Vector *vecOffset )
 	Vector screen;
 
 	// Apply the offset, if one was specified
-	if ( vecOffset != NULL )
+	if ( vecOffset != nullptr )
 		pos += *vecOffset;
 
 	// Transform to HUD space
@@ -649,7 +649,7 @@ bool CFlaggedEntitiesEnum::AddToList( C_BaseEntity *pEntity )
 IterationRetval_t CFlaggedEntitiesEnum::EnumElement( IHandleEntity *pHandleEntity )
 {
 	IClientEntity *pClientEntity = cl_entitylist->GetClientEntityFromHandle( pHandleEntity->GetRefEHandle() );
-	C_BaseEntity *pEntity = pClientEntity ? pClientEntity->GetBaseEntity() : NULL;
+	C_BaseEntity *pEntity = pClientEntity ? pClientEntity->GetBaseEntity() : nullptr;
 	if ( pEntity )
 	{
 		if ( m_flagMask && !(pEntity->GetFlags() & m_flagMask) )	// Does it meet the criteria?
@@ -724,7 +724,7 @@ CBaseEntity *CEntitySphereQuery::GetCurrentEntity()
 {
 	if ( m_listIndex < m_listCount )
 		return m_pList[m_listIndex];
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -900,7 +900,7 @@ void UTIL_ReplaceKeyBindings( const wchar_t *inbuf, int inbufsizebytes, OUT_Z_BY
 		return;
 
 	int pos = 0;
-	const wchar_t *inbufend = NULL;
+	const wchar_t *inbufend = nullptr;
 	if ( inbufsizebytes > 0 )
 	{
 		inbufend = inbuf + ( inbufsizebytes / sizeof( wchar_t ) );
@@ -1031,7 +1031,7 @@ byte *UTIL_LoadFileForMe( const char *filename, int *pLength )
 	if ( FILESYSTEM_INVALID_HANDLE == file )
 	{
 		if ( pLength ) *pLength = 0;
-		return NULL;
+		return nullptr;
 	}
 
 	int size = filesystem->Size( file );
@@ -1040,7 +1040,7 @@ byte *UTIL_LoadFileForMe( const char *filename, int *pLength )
 	{
 		Warning( "UTIL_LoadFileForMe:  Couldn't allocate buffer of size %i for file %s\n", size + 1, filename );
 		filesystem->Close( file );
-		return NULL;
+		return nullptr;
 	}
 	filesystem->Read( buffer, size, file );
 	filesystem->Close( file );

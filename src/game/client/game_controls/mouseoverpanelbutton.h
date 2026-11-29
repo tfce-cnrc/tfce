@@ -37,7 +37,7 @@ public:
 	MouseOverButton(vgui::Panel *parent, const char *panelName, T *templatePanel ) :
 					Button( parent, panelName, "MouseOverButton")
 	{
-		m_pPanel = new T( parent, NULL );
+		m_pPanel = new T( parent, nullptr );
 		m_pPanel ->SetVisible( false );
 
 		// copy size&pos from template panel
@@ -90,7 +90,7 @@ public:
 		}
 		else
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		return classPanel;

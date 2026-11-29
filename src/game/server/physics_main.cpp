@@ -615,21 +615,21 @@ private:
 	{
 		CBaseEntity *pCheck = gEntList.GetBaseEntity( pHandleEntity->GetRefEHandle() );
 		if ( !pCheck )
-			return NULL;
+			return nullptr;
 
 		// Don't bother if we've already seen this one...
 		if (pCheck->m_nPushEnumCount == s_nEnumCount)
-			return NULL;
+			return nullptr;
 
 		if ( !pCheck->IsSolid() )
-			return NULL;
+			return nullptr;
 
 		if ( pCheck->GetMoveType() == MOVETYPE_PUSH || 
 			 pCheck->GetMoveType() == MOVETYPE_NONE || 
 			 pCheck->GetMoveType() == MOVETYPE_VPHYSICS ||
 			 pCheck->GetMoveType() == MOVETYPE_NOCLIP )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		bool bCollide = false;
@@ -642,11 +642,11 @@ private:
 			}
 		}
 		if ( !bCollide )
-			return NULL;
+			return nullptr;
 		// We're not pushing stuff we're hierarchically attached to
 		CBaseEntity *pCheckHighestParent = pCheck->GetRootMoveParent();
 		if (pCheckHighestParent == m_pRootHighestParent)
-			return NULL;
+			return nullptr;
 
 		// If we're standing on the pusher or any rigidly attached child
 		// of the pusher, we don't need to bother checking for interpenetration
@@ -655,7 +655,7 @@ private:
 			// Our surrounding boxes are touching. But we may well not be colliding....
 			// see if the ent's bbox is inside the pusher's final position
 			if ( !IntersectsPushers( pCheck ) )
-				return NULL;
+				return nullptr;
 		}
 
 		// NOTE: This is pretty tricky here. If a rigidly attached child comes into
@@ -766,7 +766,7 @@ void CPhysicsPushedEntities::SetupAllInHierarchy( CBaseEntity *pParent )
 	m_rgPusher[i].m_vecStartAbsOrigin = pParent->GetAbsOrigin();
 
 	CBaseEntity *pChild;
-	for ( pChild = pParent->FirstMoveChild(); pChild != NULL; pChild = pChild->NextMovePeer() )
+	for ( pChild = pParent->FirstMoveChild(); pChild != nullptr; pChild = pChild->NextMovePeer() )
 	{
 		SetupAllInHierarchy( pChild );
 	}
@@ -835,7 +835,7 @@ CBaseEntity *CPhysicsPushedEntities::PerformRotatePush( CBaseEntity *pRoot, floa
 	}
 
 	FinishPush( true, &rotPushMove );
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -895,7 +895,7 @@ CBaseEntity *CPhysicsPushedEntities::PerformLinearPush( CBaseEntity *pRoot, floa
 	}
 
 	FinishPush( );
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1283,7 +1283,7 @@ CBaseEntity *CBaseEntity::PhysicsPushMove( float movetime )
 
 	if ( GetLocalVelocity() == vec3_origin )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// Now check that the entire hierarchy can rotate into the new location
@@ -1310,7 +1310,7 @@ CBaseEntity *CBaseEntity::PhysicsPushRotate( float movetime )
 	// Not rotating
 	if ( GetLocalAngularVelocity() == vec3_angle )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// Now check that the entire hierarchy can rotate into the new location
@@ -1512,7 +1512,7 @@ void CBaseEntity::PhysicsCustom()
 	// Moving upward, off the ground, or  resting on a client/monster, remove FL_ONGROUND
 	if ( m_vecVelocity[2] > 0 || !GetGroundEntity() || !GetGroundEntity()->IsStandable() )
 	{
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 	}
 
 	// NOTE: The entity must set the position, angles, velocity in its custom movement
@@ -1631,7 +1631,7 @@ void CBaseEntity::StepSimulationThink( float dt )
 		PhysicsRunThink( THINK_FIRE_BASE_ONLY );
 
 		// do any local processing that's needed
-		if (GetBaseAnimating() != NULL)
+		if (GetBaseAnimating() != nullptr)
 		{
 			GetBaseAnimating()->UpdateStepOrigin();
 		}
@@ -1728,7 +1728,7 @@ void CBaseEntity::PhysicsStep()
 		else
 		{
 			float maxAngular;
-			VPhysicsGetObject()->GetShadowController()->GetMaxSpeed( NULL, &maxAngular );
+			VPhysicsGetObject()->GetShadowController()->GetMaxSpeed( nullptr, &maxAngular );
 			VPhysicsGetObject()->GetShadowController()->MaxSpeed( pUpdate->savedShadowControllerMaxSpeed, maxAngular );
 			DestroyDataObject(VPHYSICSUPDATEAI);
 		}
@@ -1737,7 +1737,7 @@ void CBaseEntity::PhysicsStep()
 	if ( updateFromVPhysics && VPhysicsGetObject() && !GetParent() )
 	{
 		Vector position;
-		VPhysicsGetObject()->GetShadowPosition( &position, NULL );
+		VPhysicsGetObject()->GetShadowPosition( &position, nullptr );
 		float delta = (GetAbsOrigin() - position).LengthSqr();
 		// for now, use a tolerance of 1 inch for these tests
 		if ( delta < 1 )
@@ -1874,7 +1874,7 @@ void CBaseEntity::PhysicsStepRunTimestep( float timestep )
 	{
 		Vector vecAbsVelocity = GetAbsVelocity();
 
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 		// apply friction
 		// let dead monsters who aren't completely onground slide
 		if ( wasonground )
@@ -1904,7 +1904,7 @@ void CBaseEntity::PhysicsStepRunTimestep( float timestep )
 
 		PhysicsCheckVelocity();
 
-		PhysicsTryMove( timestep, NULL );
+		PhysicsTryMove( timestep, nullptr );
 
 		PhysicsCheckVelocity();
 
@@ -1991,7 +1991,7 @@ void Physics_SimulateEntity( CBaseEntity *pEntity )
 			}
 
 			// Restore suppression filter
-			IPredictionSystem::SuppressHostEvents( NULL );
+			IPredictionSystem::SuppressHostEvents( nullptr );
 		}
 		else
 #endif

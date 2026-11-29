@@ -389,7 +389,7 @@ public:
 	// Computes light due to dynamic lighting at a point
 	// If the normal isn't specified, then it'll return the maximum lighting
 	// If pBoxColors is specified (it's an array of 6), then it'll copy the light contribution at each box side.
-	virtual void		ComputeLighting( const Vector& pt, const Vector* pNormal, bool bClamp, Vector& color, Vector *pBoxColors=NULL ) = 0;
+	virtual void		ComputeLighting( const Vector& pt, const Vector* pNormal, bool bClamp, Vector& color, Vector *pBoxColors=nullptr ) = 0;
 
 	// Activates/deactivates an occluder...
 	virtual void		ActivateOccluder( int nOccluderIndex, bool bActive ) = 0;
@@ -552,9 +552,9 @@ public:
 	virtual void			AddPhonemeFile( const char *pszPhonemeFile ) = 0;
 	virtual float			GetPausedExpireTime( void ) = 0;
 
-	virtual bool			StartDemoRecording( const char *pszFilename, const char *pszFolder = NULL ) = 0;
+	virtual bool			StartDemoRecording( const char *pszFilename, const char *pszFolder = nullptr ) = 0;
 	virtual void			StopDemoRecording( void ) = 0;
-	virtual void			TakeScreenshot( const char *pszFilename, const char *pszFolder = NULL ) = 0;
+	virtual void			TakeScreenshot( const char *pszFilename, const char *pszFolder = nullptr ) = 0;
 };
 
 abstract_class IVEngineClient : public IVEngineClient013

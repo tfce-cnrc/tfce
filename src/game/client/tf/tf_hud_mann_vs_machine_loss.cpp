@@ -41,14 +41,14 @@ CMvMWaveLossPanel::CMvMWaveLossPanel( Panel *parent, const char *pName ) : vgui:
 	m_pVoteButton = new CExImageButton( this, "VoteButton", g_pVGuiLocalize->Find( "#TF_PVE_Vote_MissionRestart" ), this );
 	m_pCloseButton = new CExImageButton( this, "ContinueButton", g_pVGuiLocalize->Find( "#ConfirmButtonText" ), this );
 
-	m_pHintContainer = NULL;
-	m_pCollectionContainer = NULL;
-	m_pUsageContainer = NULL;
-	m_pCaptainCanteenBody = NULL;
-	m_pCaptainCanteenMisc = NULL;
-	m_pCaptainCanteenHat = NULL;
-	m_pHintImage1 = NULL;
-	m_pHintImage2 = NULL;
+	m_pHintContainer = nullptr;
+	m_pCollectionContainer = nullptr;
+	m_pUsageContainer = nullptr;
+	m_pCaptainCanteenBody = nullptr;
+	m_pCaptainCanteenMisc = nullptr;
+	m_pCaptainCanteenHat = nullptr;
+	m_pHintImage1 = nullptr;
+	m_pHintImage2 = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -95,7 +95,7 @@ void CMvMWaveLossPanel::OnTick( void )
 
 	// Display Credit Usage Stats
 	CMannVsMachineStats *pMVMStats = MannVsMachineStats_GetInstance();
-	if ( pMVMStats != NULL )
+	if ( pMVMStats != nullptr )
 	{
 		if ( m_pCollectionContainer ) 
 		{

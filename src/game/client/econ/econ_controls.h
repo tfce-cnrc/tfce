@@ -68,12 +68,12 @@ class CSimplePanelToolTip : public vgui::BaseTooltip
 {
 	DECLARE_CLASS_SIMPLE( CSimplePanelToolTip, vgui::BaseTooltip );
 public:
-	CSimplePanelToolTip(vgui::Panel *parent, const char *text = NULL) : vgui::BaseTooltip( parent, text )
+	CSimplePanelToolTip(vgui::Panel *parent, const char *text = nullptr) : vgui::BaseTooltip( parent, text )
 	{
-		m_pControlledPanel = NULL;
+		m_pControlledPanel = nullptr;
 	}
 	void SetText(const char *text) override { return; }
-	const char *GetText() override { return NULL; }
+	const char *GetText() override { return nullptr; }
 
 	void ShowTooltip( vgui::Panel *currentPanel ) override { if ( m_pControlledPanel ) m_pControlledPanel->SetVisible( true ); }
 	void HideTooltip() override { if ( m_pControlledPanel ) m_pControlledPanel->SetVisible( false ); }
@@ -91,8 +91,8 @@ class CExButton : public vgui::Button
 public:
 	DECLARE_CLASS_SIMPLE( CExButton, vgui::Button );
 
-	CExButton( vgui::Panel *parent, const char *name, const char *text, vgui::Panel *pActionSignalTarget = NULL, const char *cmd = NULL );
-	CExButton( vgui::Panel *parent, const char *name, const wchar_t *wszText, vgui::Panel *pActionSignalTarget = NULL, const char *cmd = NULL );
+	CExButton( vgui::Panel *parent, const char *name, const char *text, vgui::Panel *pActionSignalTarget = nullptr, const char *cmd = nullptr );
+	CExButton( vgui::Panel *parent, const char *name, const wchar_t *wszText, vgui::Panel *pActionSignalTarget = nullptr, const char *cmd = nullptr );
 
 	void ApplySettings( KeyValues *inResourceData ) override;
 
@@ -130,8 +130,8 @@ class CExImageButton : public CExButton
 public:
 	DECLARE_CLASS_SIMPLE( CExImageButton, CExButton );
 
-	CExImageButton( vgui::Panel *parent, const char *name, const char *text = "", vgui::Panel *pActionSignalTarget = NULL, const char *cmd = NULL );
-	CExImageButton( vgui::Panel *parent, const char *name, const wchar_t *wszText = L"", vgui::Panel *pActionSignalTarget = NULL, const char *cmd = NULL );
+	CExImageButton( vgui::Panel *parent, const char *name, const char *text = "", vgui::Panel *pActionSignalTarget = nullptr, const char *cmd = nullptr );
+	CExImageButton( vgui::Panel *parent, const char *name, const wchar_t *wszText = L"", vgui::Panel *pActionSignalTarget = nullptr, const char *cmd = nullptr );
 	~CExImageButton( void );
 
 	void ApplySettings( KeyValues *inResourceData ) override;
@@ -260,8 +260,8 @@ public:
 	void	SetLimitedItem( bool bLimited ) { m_bLimitedItem = bLimited; }
 
 private:
-	void	InsertItemLink( const wchar_t *pwzItemName, int nItemIndex, Color *pColorOverride = NULL );
-	void	AddDataText( const char *pszText, bool bAddPostLines = true, const wchar_t *wpszArg = NULL, const wchar_t *wpszArg2 = NULL, const int *pItemDefIndex = NULL );
+	void	InsertItemLink( const wchar_t *pwzItemName, int nItemIndex, Color *pColorOverride = nullptr );
+	void	AddDataText( const char *pszText, bool bAddPostLines = true, const wchar_t *wpszArg = nullptr, const wchar_t *wpszArg2 = nullptr, const int *pItemDefIndex = nullptr );
 	void	DataText_AppendStoreFlags( const CEconItemDefinition *pDef );
 	void	DataText_AppendItemData( const CEconItemDefinition *pDef );
 	void	DataText_AppendBundleData( const CEconItemDefinition *pDef );

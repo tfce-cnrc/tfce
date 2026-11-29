@@ -39,13 +39,13 @@ CAI_TimedSemaphore g_AIFoesTalkSemaphore;
 ConceptHistory_t::~ConceptHistory_t()
 {
 	delete response;
-	response = NULL;
+	response = nullptr;
 }
 
 ConceptHistory_t::ConceptHistory_t( const ConceptHistory_t& src )
 {
 	timeSpoken = src.timeSpoken;
-	response = NULL;
+	response = nullptr;
 	if ( src.response )
 	{
 		response = new AI_Response( *src.response );
@@ -59,7 +59,7 @@ ConceptHistory_t& ConceptHistory_t::operator =( const ConceptHistory_t& src )
 		timeSpoken = src.timeSpoken;
 
 		delete response;
-		response = NULL;
+		response = nullptr;
 		if ( src.response )
 		{
 			response = new AI_Response( *src.response );
@@ -212,7 +212,7 @@ static int g_nExpressers;
 
 CAI_Expresser::CAI_Expresser( CBaseFlex *pOuter )
  :	m_pOuter( pOuter ),
-	m_pSink( NULL ),
+	m_pSink( nullptr ),
 	m_flStopTalkTime( 0 ),
 	m_flLastTimeAcceptedSpeak( 0 ),
 	m_flBlockedTalkTime( 0 ),
@@ -298,7 +298,7 @@ bool CAI_Expresser::SpeakFindResponse( AI_Response &outResponse, AIConcept_t con
 
 		while( pCopy )
 		{
-			pCopy = SplitContext( pCopy, key, sizeof( key ), value, sizeof( value ), NULL );
+			pCopy = SplitContext( pCopy, key, sizeof( key ), value, sizeof( value ), nullptr );
 
 			if( *key && *value )
 			{
@@ -806,7 +806,7 @@ bool CAI_Expresser::IsValidResponse( ResponseType_t type, const char *pszValue )
 CAI_TimedSemaphore *CAI_Expresser::GetMySpeechSemaphore( CBaseEntity *pNpc ) 
 {
 	if ( !pNpc->MyNPCPointer() )
-		return NULL;
+		return nullptr;
 
 	return (pNpc->MyNPCPointer()->IsPlayerAlly() ? &g_AIFriendliesTalkSemaphore : &g_AIFoesTalkSemaphore );
 }
@@ -927,10 +927,10 @@ CON_COMMAND( npc_speakall, "Force the npc to try and speak all their responses" 
 
 	if ( args[1] && *args[1] )
 	{
-		pEntity = gEntList.FindEntityByName( NULL, args[1], NULL );
+		pEntity = gEntList.FindEntityByName( nullptr, args[1], nullptr );
 		if ( !pEntity )
 		{
-			pEntity = gEntList.FindEntityByClassname( NULL, args[1] );
+			pEntity = gEntList.FindEntityByClassname( nullptr, args[1] );
 		}
 	}
 	else

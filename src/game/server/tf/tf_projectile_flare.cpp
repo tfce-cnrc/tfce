@@ -65,7 +65,7 @@ CTFProjectile_Flare *CTFProjectile_Flare::Create( CBaseEntity *pLauncher, const 
 {
 	CTFProjectile_Flare *pFlare = static_cast<CTFProjectile_Flare*>( CBaseEntity::CreateNoSpawn( "tf_projectile_flare", vecOrigin, vecAngles, pOwner ) );
 	if ( !pFlare )
-		return NULL;
+		return nullptr;
 
 	pFlare->SetLauncher( pLauncher );
 
@@ -302,7 +302,7 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 				EmitSound( filter, entindex(), "Rubber.BulletImpact" );
 
 				// Save this entity as enemy, they will take 100% damage.
-				if ( m_hEnemy.Get() == NULL )
+				if ( m_hEnemy.Get() == nullptr )
 				{
 					m_hEnemy = pTFVictim;
 				}
@@ -317,7 +317,7 @@ void CTFProjectile_Flare::Explode( trace_t *pTrace, CBaseEntity *pOther )
 		return;
 
 	// Save this entity as enemy, they will take 100% damage.
-	if ( m_hEnemy.Get() == NULL )
+	if ( m_hEnemy.Get() == nullptr )
 	{
 		m_hEnemy = pOther;
 	}
@@ -433,7 +433,7 @@ void CTFProjectile_Flare::Explode_Air( trace_t *pTrace, int bitsDamageType, bool
 		}
 
 		CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vecOrigin, GetDamage(), bitsDamageType | DMG_HALF_FALLOFF, TF_DMG_CUSTOM_FLARE_EXPLOSION );
-		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, NULL, TF_FLARE_RADIUS_FOR_FJS );
+		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, nullptr, TF_FLARE_RADIUS_FOR_FJS );
 		TFGameRules()->RadiusDamage( radiusinfo );
 
 		if ( !bSelfOnly )
@@ -489,7 +489,7 @@ void CTFProjectile_Flare::Detonate( bool bSelfOnly )
 	trace_t		tr;
 	Vector		vecSpot;
 
-	SetThink( NULL );
+	SetThink( nullptr );
 
 	vecSpot = GetAbsOrigin() + Vector ( 0 , 0 , 8 );
 	UTIL_TraceLine ( vecSpot, vecSpot + Vector ( 0, 0, -32 ), MASK_SHOT_HULL, this, COLLISION_GROUP_NONE, & tr);
@@ -542,7 +542,7 @@ void CTFProjectile_Flare::ImpactThink( void )
 
 		SendDeathNotice();
 		UTIL_Remove( this );
-		SetContextThink( NULL, 0, FLARE_THINK_CONTEXT );
+		SetContextThink( nullptr, 0, FLARE_THINK_CONTEXT );
 	}
 	else
 	{
@@ -554,7 +554,7 @@ void CTFProjectile_Flare::PerformCustomPhysics( Vector *pNewPosition, Vector *pN
 {
 	if ( m_flNextSeekUpdate < gpGlobals->curtime )
 	{
-		CTFPlayer *pBestTarget = NULL;
+		CTFPlayer *pBestTarget = nullptr;
 		const float flMaxSeekDistanceSqr = ( 1024.0f * 1024.0f );
 		float flBestDistance = flMaxSeekDistanceSqr;
 

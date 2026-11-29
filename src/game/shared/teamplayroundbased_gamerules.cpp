@@ -455,7 +455,7 @@ CTeamplayRoundBasedRules::CTeamplayRoundBasedRules( void )
 #ifdef GAME_DLL
 	ListenForGameEvent( "server_changelevel_failed" );
 
-	m_pCurStateInfo = NULL;
+	m_pCurStateInfo = nullptr;
 	State_Transition( GR_STATE_PREGAME );
 
 	m_bResetTeamScores = true;
@@ -497,7 +497,7 @@ CTeamplayRoundBasedRules::CTeamplayRoundBasedRules( void )
 
 	m_nLastEventFiredTime = 0.f;
 
-	m_hWaitingForPlayersTimer = NULL;
+	m_hWaitingForPlayersTimer = nullptr;
 	m_bStopWatchShouldBeTimedWin = false;
 #endif
 }
@@ -562,7 +562,7 @@ float CTeamplayRoundBasedRules::GetNextRespawnWave( int iTeam, CBasePlayer *pPla
 		return 0;
 
 	// If we are purely checking when the next respawn wave is for this team
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 	{
 		return GetNextRespawnWave(iTeam);
 	}
@@ -739,7 +739,7 @@ void CTeamplayRoundBasedRules::Think( void )
 bool CTeamplayRoundBasedRules::TimerMayExpire( void )
 {
 	// team_train_watchers can also prevent timer expiring ( overtime )
-	CTeamTrainWatcher *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( NULL, "team_train_watcher" ) );
+	CTeamTrainWatcher *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
 	while ( pWatcher )
 	{
 		if ( !pWatcher->TimerMayExpire() )
@@ -874,11 +874,11 @@ void CTeamplayRoundBasedRules::SetOvertime( bool bOvertime )
 	{
 		// tell train watchers that we've transitioned to overtime
 
-		CTeamTrainWatcher *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( NULL, "team_train_watcher" ) );
+		CTeamTrainWatcher *pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
 		while ( pWatcher )
 		{
 			variant_t emptyVariant;
-			pWatcher->AcceptInput( "OnStartOvertime", NULL, NULL, emptyVariant, 0 );
+			pWatcher->AcceptInput( "OnStartOvertime", nullptr, nullptr, emptyVariant, 0 );
 
 			pWatcher = dynamic_cast<CTeamTrainWatcher*>( gEntList.FindEntityByClassname( pWatcher, "team_train_watcher" ) );
 		}
@@ -915,7 +915,7 @@ void CTeamplayRoundBasedRules::CheckWaitingForPlayers( void )
 			{
 				variant_t sVariant;
 				sVariant.SetInt( m_flWaitingForPlayersTimeEnds - gpGlobals->curtime );
-				m_hWaitingForPlayersTimer->AcceptInput( "SetTime", NULL, NULL, sVariant, 0 );
+				m_hWaitingForPlayersTimer->AcceptInput( "SetTime", nullptr, nullptr, sVariant, 0 );
 			}
 		}
 		else
@@ -975,7 +975,7 @@ void CTeamplayRoundBasedRules::CheckWaitingForPlayers( void )
 
 			// if "waiting for players" is ending and we're restarting...
 			// keep the current round that we're already running around in as the first round after the restart
-			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 			if ( pMaster && pMaster->PlayingMiniRounds() && pMaster->GetCurrentRound() )
 			{
 				SetRoundToPlayNext( pMaster->GetRoundToUseAfterRestart() );
@@ -993,9 +993,9 @@ void CTeamplayRoundBasedRules::CheckWaitingForPlayers( void )
 				m_hWaitingForPlayersTimer->SetName( MAKE_STRING("zz_teamplay_waiting_timer") );
 				m_hWaitingForPlayersTimer->KeyValue( "show_in_hud", "1" );
 				sVariant.SetInt( m_flWaitingForPlayersTimeEnds - gpGlobals->curtime );
-				m_hWaitingForPlayersTimer->AcceptInput( "SetTime", NULL, NULL, sVariant, 0 );
-				m_hWaitingForPlayersTimer->AcceptInput( "Resume", NULL, NULL, sVariant, 0 );
-				m_hWaitingForPlayersTimer->AcceptInput( "Enable", NULL, NULL, sVariant, 0 );
+				m_hWaitingForPlayersTimer->AcceptInput( "SetTime", nullptr, nullptr, sVariant, 0 );
+				m_hWaitingForPlayersTimer->AcceptInput( "Resume", nullptr, nullptr, sVariant, 0 );
+				m_hWaitingForPlayersTimer->AcceptInput( "Enable", nullptr, nullptr, sVariant, 0 );
 			}
 		}
 	}
@@ -1021,7 +1021,7 @@ void CTeamplayRoundBasedRules::CheckRestartRound( void )
 		UTIL_ClientPrintAll( HUD_PRINTTALK, "#clan_ready_rules", pszReadyString );
 
 		// Don't let them put anything malicious in there
-		if( pszReadyString == NULL || Q_strlen(pszReadyString) > 16 )
+		if( pszReadyString == nullptr || Q_strlen(pszReadyString) > 16 )
 		{
 			pszReadyString = "ready";
 		}
@@ -1090,7 +1090,7 @@ void CTeamplayRoundBasedRules::CheckRestartRound( void )
 		if ( IsInTournamentMode() == false )
 		{
 			// let the players know
-			const char *pFormat = NULL;
+			const char *pFormat = nullptr;
 
 			if ( mp_restartgame.GetInt() > 0 )
 			{
@@ -1110,7 +1110,7 @@ void CTeamplayRoundBasedRules::CheckRestartRound( void )
 						gameeventmanager->FireEvent( event );
 					}
 
-					pFormat = NULL;
+					pFormat = nullptr;
 #endif
 				}
 			}
@@ -1374,15 +1374,15 @@ CGameRulesRoundStateInfo* CTeamplayRoundBasedRules::State_LookupInfo( gamerules_
 {
 	static CGameRulesRoundStateInfo playerStateInfos[] =
 	{
-		{ GR_STATE_INIT,		"GR_STATE_INIT",		&CTeamplayRoundBasedRules::State_Enter_INIT, NULL, &CTeamplayRoundBasedRules::State_Think_INIT },
-		{ GR_STATE_PREGAME,		"GR_STATE_PREGAME",		&CTeamplayRoundBasedRules::State_Enter_PREGAME, NULL, &CTeamplayRoundBasedRules::State_Think_PREGAME },
-		{ GR_STATE_STARTGAME,	"GR_STATE_STARTGAME",	&CTeamplayRoundBasedRules::State_Enter_STARTGAME, NULL, &CTeamplayRoundBasedRules::State_Think_STARTGAME },
+		{ GR_STATE_INIT,		"GR_STATE_INIT",		&CTeamplayRoundBasedRules::State_Enter_INIT, nullptr, &CTeamplayRoundBasedRules::State_Think_INIT },
+		{ GR_STATE_PREGAME,		"GR_STATE_PREGAME",		&CTeamplayRoundBasedRules::State_Enter_PREGAME, nullptr, &CTeamplayRoundBasedRules::State_Think_PREGAME },
+		{ GR_STATE_STARTGAME,	"GR_STATE_STARTGAME",	&CTeamplayRoundBasedRules::State_Enter_STARTGAME, nullptr, &CTeamplayRoundBasedRules::State_Think_STARTGAME },
 		{ GR_STATE_PREROUND,	"GR_STATE_PREROUND",	&CTeamplayRoundBasedRules::State_Enter_PREROUND, &CTeamplayRoundBasedRules::State_Leave_PREROUND, &CTeamplayRoundBasedRules::State_Think_PREROUND },
-		{ GR_STATE_RND_RUNNING,	"GR_STATE_RND_RUNNING",	&CTeamplayRoundBasedRules::State_Enter_RND_RUNNING, NULL,	&CTeamplayRoundBasedRules::State_Think_RND_RUNNING },
-		{ GR_STATE_TEAM_WIN,	"GR_STATE_TEAM_WIN",	&CTeamplayRoundBasedRules::State_Enter_TEAM_WIN, NULL,	&CTeamplayRoundBasedRules::State_Think_TEAM_WIN },
-		{ GR_STATE_RESTART,		"GR_STATE_RESTART",		&CTeamplayRoundBasedRules::State_Enter_RESTART,	NULL, &CTeamplayRoundBasedRules::State_Think_RESTART },
+		{ GR_STATE_RND_RUNNING,	"GR_STATE_RND_RUNNING",	&CTeamplayRoundBasedRules::State_Enter_RND_RUNNING, nullptr,	&CTeamplayRoundBasedRules::State_Think_RND_RUNNING },
+		{ GR_STATE_TEAM_WIN,	"GR_STATE_TEAM_WIN",	&CTeamplayRoundBasedRules::State_Enter_TEAM_WIN, nullptr,	&CTeamplayRoundBasedRules::State_Think_TEAM_WIN },
+		{ GR_STATE_RESTART,		"GR_STATE_RESTART",		&CTeamplayRoundBasedRules::State_Enter_RESTART,	nullptr, &CTeamplayRoundBasedRules::State_Think_RESTART },
 		{ GR_STATE_STALEMATE,	"GR_STATE_STALEMATE",	&CTeamplayRoundBasedRules::State_Enter_STALEMATE,	&CTeamplayRoundBasedRules::State_Leave_STALEMATE, &CTeamplayRoundBasedRules::State_Think_STALEMATE },
-		{ GR_STATE_GAME_OVER,	"GR_STATE_GAME_OVER",	NULL, NULL, NULL },
+		{ GR_STATE_GAME_OVER,	"GR_STATE_GAME_OVER",	nullptr, nullptr, nullptr },
 		{ GR_STATE_BONUS,		"GR_STATE_BONUS",		&CTeamplayRoundBasedRules::State_Enter_BONUS, &CTeamplayRoundBasedRules::State_Leave_BONUS,	&CTeamplayRoundBasedRules::State_Think_BONUS },
 		{ GR_STATE_BETWEEN_RNDS, "GR_STATE_BETWEEN_RNDS", &CTeamplayRoundBasedRules::State_Enter_BETWEEN_RNDS, &CTeamplayRoundBasedRules::State_Leave_BETWEEN_RNDS,	&CTeamplayRoundBasedRules::State_Think_BETWEEN_RNDS },
 	};
@@ -1393,7 +1393,7 @@ CGameRulesRoundStateInfo* CTeamplayRoundBasedRules::State_LookupInfo( gamerules_
 			return &playerStateInfos[i];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1505,9 +1505,9 @@ void CTeamplayRoundBasedRules::State_Enter_PREROUND( void )
 
 			sVariant.SetInt( tf_arena_preround_time.GetInt() );
 
-			m_hStalemateTimer->AcceptInput( "SetTime", NULL, NULL, sVariant, 0 );
-			m_hStalemateTimer->AcceptInput( "Resume", NULL, NULL, sVariant, 0 );
-			m_hStalemateTimer->AcceptInput( "Enable", NULL, NULL, sVariant, 0 );
+			m_hStalemateTimer->AcceptInput( "SetTime", nullptr, nullptr, sVariant, 0 );
+			m_hStalemateTimer->AcceptInput( "Resume", nullptr, nullptr, sVariant, 0 );
+			m_hStalemateTimer->AcceptInput( "Enable", nullptr, nullptr, sVariant, 0 );
 			IGameEvent *event = gameeventmanager->CreateEvent( "teamplay_update_timer" );
 			if ( event )
 			{
@@ -1898,7 +1898,7 @@ void CTeamplayRoundBasedRules::State_Enter_STALEMATE( void )
 	if ( m_hStalemateTimer )
 	{
 		UTIL_Remove( m_hStalemateTimer );
-		m_hStalemateTimer = NULL;
+		m_hStalemateTimer = nullptr;
 	}
 
 	int iTimeLimit = mp_stalemate_timelimit.GetInt();
@@ -1918,9 +1918,9 @@ void CTeamplayRoundBasedRules::State_Enter_STALEMATE( void )
 		m_hStalemateTimer->KeyValue( "show_in_hud", "1" );
 		sVariant.SetInt( iTimeLimit );
 	
-		m_hStalemateTimer->AcceptInput( "SetTime", NULL, NULL, sVariant, 0 );
-		m_hStalemateTimer->AcceptInput( "Resume", NULL, NULL, sVariant, 0 );
-		m_hStalemateTimer->AcceptInput( "Enable", NULL, NULL, sVariant, 0 );
+		m_hStalemateTimer->AcceptInput( "SetTime", nullptr, nullptr, sVariant, 0 );
+		m_hStalemateTimer->AcceptInput( "Resume", nullptr, nullptr, sVariant, 0 );
+		m_hStalemateTimer->AcceptInput( "Enable", nullptr, nullptr, sVariant, 0 );
 		IGameEvent *event = gameeventmanager->CreateEvent( "teamplay_update_timer" );
 		if ( event )
 		{
@@ -2009,20 +2009,20 @@ void CTeamplayRoundBasedRules::HideActiveTimer( void )
 	// We can't handle this, because we won't be able to restore multiple timers
 	Assert( m_hPreviousActiveTimer.Get() == NULL );
 
-	m_hPreviousActiveTimer = NULL;
+	m_hPreviousActiveTimer = nullptr;
 
-	CBaseEntity *pEntity = NULL;
+	CBaseEntity *pEntity = nullptr;
 	variant_t sVariant;
 	sVariant.SetInt( false );
 
-	while ((pEntity = gEntList.FindEntityByClassname( pEntity, "team_round_timer" )) != NULL)
+	while ((pEntity = gEntList.FindEntityByClassname( pEntity, "team_round_timer" )) != nullptr)
 	{
 		CTeamRoundTimer *pTimer = assert_cast<CTeamRoundTimer*>(pEntity);
 		if ( pTimer && pTimer->ShowInHud() )
 		{
 			Assert( !m_hPreviousActiveTimer );
 			m_hPreviousActiveTimer = pTimer;
-			pEntity->AcceptInput( "ShowInHUD", NULL, NULL, sVariant, 0 );
+			pEntity->AcceptInput( "ShowInHUD", nullptr, nullptr, sVariant, 0 );
 		}
 	}
 }
@@ -2036,8 +2036,8 @@ void CTeamplayRoundBasedRules::RestoreActiveTimer( void )
 	{
 		variant_t sVariant;
 		sVariant.SetInt( true );
-		m_hPreviousActiveTimer->AcceptInput( "ShowInHUD", NULL, NULL, sVariant, 0 );
-		m_hPreviousActiveTimer = NULL;
+		m_hPreviousActiveTimer->AcceptInput( "ShowInHUD", nullptr, nullptr, sVariant, 0 );
+		m_hPreviousActiveTimer = nullptr;
 	}
 }
 
@@ -2114,12 +2114,12 @@ void CTeamplayRoundBasedRules::State_Think_STALEMATE( void )
 			// We're not resetting the map, so give the winners control
 			// of all the points that were in play this round.
 			// Find the control point master.
-			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 			if ( pMaster )
 			{
 				variant_t sVariant;
 				sVariant.SetInt( iAliveTeam );
-				pMaster->AcceptInput( "SetWinnerAndForceCaps", NULL, NULL, sVariant, 0 );
+				pMaster->AcceptInput( "SetWinnerAndForceCaps", nullptr, nullptr, sVariant, 0 );
 				bMasterHandled = true;
 			}
 		}
@@ -2134,7 +2134,7 @@ void CTeamplayRoundBasedRules::State_Think_STALEMATE( void )
 	{
 		bool bFullReset = true;
 
-		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 
 		if ( pMaster && pMaster->PlayingMiniRounds() )
 		{
@@ -2303,7 +2303,7 @@ void CTeamplayRoundBasedRules::SetWinningTeam( int team, int iWinReason, bool bF
 			{
 				int iTeamIndex = FIRST_GAME_TEAM;
 				CTeam *pTeam;
-				for ( pTeam = GetGlobalTeam(iTeamIndex); pTeam != NULL; pTeam = GetGlobalTeam(++iTeamIndex) )
+				for ( pTeam = GetGlobalTeam(iTeamIndex); pTeam != nullptr; pTeam = GetGlobalTeam(++iTeamIndex) )
 				{
 					m_GameTeams.Insert( iTeamIndex, 0 );
 				}
@@ -2595,7 +2595,7 @@ void CTeamplayRoundBasedRules::HandleTimeLimitChange( void )
 		if ( m_hTimeLimitTimer )
 		{
 			UTIL_Remove( m_hTimeLimitTimer );
-			m_hTimeLimitTimer = NULL;
+			m_hTimeLimitTimer = nullptr;
 		}
 	}
 }
@@ -2629,8 +2629,8 @@ void CTeamplayRoundBasedRules::ResetPlayerAndTeamReadyState( void )
 //-----------------------------------------------------------------------------
 bool CTeamplayRoundBasedRules::MapHasActiveTimer( void )
 {
-	CBaseEntity *pEntity = NULL;
-	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "team_round_timer" ) ) != NULL )
+	CBaseEntity *pEntity = nullptr;
+	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "team_round_timer" ) ) != nullptr )
 	{
 		CTeamRoundTimer *pTimer = assert_cast<CTeamRoundTimer*>( pEntity );
 		if ( pTimer && pTimer->ShowInHud() && ( Q_stricmp( STRING( pTimer->GetEntityName() ), "zz_teamplay_timelimit_timer" ) != 0 ) )
@@ -2664,9 +2664,9 @@ void CTeamplayRoundBasedRules::CreateTimeLimitTimer( void )
 	variant_t sVariant;
 	m_hTimeLimitTimer->KeyValue( "show_in_hud", "1" );
 	sVariant.SetInt( GetTimeLeft() );
-	m_hTimeLimitTimer->AcceptInput( "SetTime", NULL, NULL, sVariant, 0 );
-	m_hTimeLimitTimer->AcceptInput( "Resume", NULL, NULL, sVariant, 0 );
-	m_hTimeLimitTimer->AcceptInput( "Enable", NULL, NULL, sVariant, 0 );
+	m_hTimeLimitTimer->AcceptInput( "SetTime", nullptr, nullptr, sVariant, 0 );
+	m_hTimeLimitTimer->AcceptInput( "Resume", nullptr, nullptr, sVariant, 0 );
+	m_hTimeLimitTimer->AcceptInput( "Enable", nullptr, nullptr, sVariant, 0 );
 }
 
 //-----------------------------------------------------------------------------
@@ -2844,7 +2844,7 @@ void CTeamplayRoundBasedRules::CleanUpMap()
 				// CTeamplayMapEntityFilter, which should have built the g_MapEntityRefs list
 				// with the same list of entities we're referring to here.
 				Assert( false );
-				return NULL;
+				return nullptr;
 			}
 			else
 			{
@@ -3122,7 +3122,7 @@ void CTeamplayRoundBasedRules::ResetScores( void )
 		{
 			pPlayer = ToBasePlayer( UTIL_PlayerByIndex( i ) );
 
-			if (pPlayer == NULL)
+			if (pPlayer == nullptr)
 				continue;
 
 			if (FNullEnt( pPlayer->edict() ))
@@ -3311,7 +3311,7 @@ CTeamRoundTimer *CTeamplayRoundBasedRules::GetActiveRoundTimer( void )
 {
 #if defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 	int iTimerEntIndex = ObjectiveResource()->GetTimerToShowInHUD();
-	CTeamRoundTimer *pTimer = NULL;
+	CTeamRoundTimer *pTimer = nullptr;
 
 #ifdef GAME_DLL
 	pTimer = ( dynamic_cast< CTeamRoundTimer * >( UTIL_EntityByIndex( iTimerEntIndex ) ) );
@@ -3488,7 +3488,7 @@ bool CTeamplayRoundBasedRules::WouldChangeUnbalanceTeams( int iNewTeam, int iCur
 
 	CTeam *pTeam;
 
-	for ( pTeam = GetGlobalTeam(i); pTeam != NULL; pTeam = GetGlobalTeam(++i) )
+	for ( pTeam = GetGlobalTeam(i); pTeam != nullptr; pTeam = GetGlobalTeam(++i) )
 	{
 		if ( pTeam == pNewTeam )
 			continue;
@@ -3530,7 +3530,7 @@ bool CTeamplayRoundBasedRules::AreTeamsUnbalanced( int &iHeaviestTeam, int &iLig
 
 	int i = FIRST_GAME_TEAM;
 
-	for ( CTeam *pTeam = GetGlobalTeam(i); pTeam != NULL; pTeam = GetGlobalTeam(++i) )
+	for ( CTeam *pTeam = GetGlobalTeam(i); pTeam != nullptr; pTeam = GetGlobalTeam(++i) )
 	{
 		int iNumPlayers = pTeam->GetNumPlayers();
 

@@ -58,7 +58,7 @@ ConVar cl_training_completed_with_classes( "cl_training_completed_with_classes",
 bool Training_TrainingProgressFileExists()
 {
 	const char *pFilename = TRAINING_PROGRESS_FILE;
-	return g_pFullFileSystem->FileExists( pFilename, NULL );
+	return g_pFullFileSystem->FileExists( pFilename, nullptr );
 }
 
 //------------------------------------------------------------------------------------------------------
@@ -120,7 +120,7 @@ KeyValues *Training_LoadProgressFile()
 	{
 		Warning( "Failed to save training progress!\n" );
 		AssertMsg( 0, "Failed to save training progress!\n" );
-		return NULL;
+		return nullptr;
 	}
 
 	// Attempt to load any existing progress from disk
@@ -361,7 +361,7 @@ void Training_Init()
 Panel *FindAncestorByName( Panel *pChild, const char *pName )
 {
 	if ( !pChild )
-		return NULL;
+		return nullptr;
 
 	Panel *pCurrent = pChild->GetParent();
 	while ( pCurrent )
@@ -372,10 +372,10 @@ Panel *FindAncestorByName( Panel *pChild, const char *pName )
 		pCurrent = pCurrent->GetParent();
 	}
 
-	return NULL;
+	return nullptr;
 }
 
-CExButton *SetupButtonActionSignalTarget( Panel *pParent, const char *pButtonName, const char *pCommand = NULL )
+CExButton *SetupButtonActionSignalTarget( Panel *pParent, const char *pButtonName, const char *pCommand = nullptr )
 {
 	CExButton *pButton = dynamic_cast< CExButton * >( pParent->FindChildByName( pButtonName ) );
 	EditablePanel *pTrainingDialog = static_cast< EditablePanel * >( FindAncestorByName( pParent, TRAINING_DIALOG_NAME ) );		Assert( pTrainingDialog );
@@ -404,7 +404,7 @@ class CTrainingBasePanel : public EditablePanel
 public:
 	CTrainingBasePanel( Panel *pParent, const char *pName )
 	:	EditablePanel( pParent, pName ),
-		m_pPrevPagePanel( NULL )
+		m_pPrevPagePanel( nullptr )
 	{
 	}
 
@@ -412,8 +412,8 @@ public:
 	{
 		BaseClass::ApplySettings( pInResourceData );
 
-		m_strTitleToken = pInResourceData->GetString( "TrainingTitle", NULL );
-		m_strSubTitleToken = pInResourceData->GetString( "TrainingSubTitle", NULL );
+		m_strTitleToken = pInResourceData->GetString( "TrainingTitle", nullptr );
+		m_strSubTitleToken = pInResourceData->GetString( "TrainingSubTitle", nullptr );
 	}
 
 	inline bool FindCharInWideString( const wchar_t *pStr, wchar_t c )
@@ -533,12 +533,12 @@ public:
 
 	virtual KeyValues *GetTitleFormatData() const
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	virtual const char *GetGoCommand() const
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	void SetPrevPage( CTrainingBasePanel *pPanel )
@@ -692,10 +692,10 @@ public:
 	{
 		BaseClass::ApplySettings( pInResourceData );
 		
-		m_strModeNameToken = pInResourceData->GetString( "modename", NULL );
-		m_strDescriptionToken = pInResourceData->GetString( "description", NULL );
-		m_strImageToken = pInResourceData->GetString( "image", NULL );
-		m_strStartCommand = pInResourceData->GetString( "startcommand", NULL );
+		m_strModeNameToken = pInResourceData->GetString( "modename", nullptr );
+		m_strDescriptionToken = pInResourceData->GetString( "description", nullptr );
+		m_strImageToken = pInResourceData->GetString( "image", nullptr );
+		m_strStartCommand = pInResourceData->GetString( "startcommand", nullptr );
 	}
 
 	void ApplySchemeSettings( IScheme *pScheme ) override
@@ -799,8 +799,8 @@ class CBasicTraining_ClassPanel : public EditablePanel
 public:
 	CBasicTraining_ClassPanel( Panel *pParent, const char *pName )
 	:	EditablePanel( pParent, pName ),
-		m_pImagePanel( NULL ),
-		m_pSelectButton( NULL )
+		m_pImagePanel( nullptr ),
+		m_pSelectButton( nullptr )
 	{
 		SetProportional( true );
 	}
@@ -949,13 +949,13 @@ public:
 		for ( int i = 0; i < NUM_CLASS_PANELS; ++i )
 		{
 			CFmtStr fmtToken( "Class%iToken", i );
-			m_PanelInfos[ i ].m_strSelectButtonToken = pInResourceData->GetString( fmtToken.Access(), NULL );
+			m_PanelInfos[ i ].m_strSelectButtonToken = pInResourceData->GetString( fmtToken.Access(), nullptr );
 
 			CFmtStr fmtImage( "Class%iImage", i );
-			m_PanelInfos[ i ].m_strClassImage = pInResourceData->GetString( fmtImage.Access(), NULL );
+			m_PanelInfos[ i ].m_strClassImage = pInResourceData->GetString( fmtImage.Access(), nullptr );
 
 			CFmtStr fmtCommand( "Class%iCommand", i );
-			m_PanelInfos[ i ].m_strCommand = pInResourceData->GetString( fmtCommand.Access(), NULL );
+			m_PanelInfos[ i ].m_strCommand = pInResourceData->GetString( fmtCommand.Access(), nullptr );
 		}
 
 		PRINT_KEY_VALUES( pInResourceData );
@@ -1048,7 +1048,7 @@ public:
 	CBasicTraining_ClassDetailsPanel( Panel *pParent, const char *pName )
 	:	CTrainingBasePanel( pParent, pName ),
 		m_iClass( TF_CLASS_UNDEFINED ),
-		m_pStartTrainingButton( NULL )
+		m_pStartTrainingButton( nullptr )
 	{
 		SetProportional( true );
 	}
@@ -1109,14 +1109,14 @@ public:
 	void GetWeaponPath( int iClass, int iWeapon, CFmtStr &fmtOut )	// iWeapon is in [0,2]
 	{
 		static const char *s_pWeaponNames[ TF_CLASS_COUNT ][ 3 ] = {
-			{ NULL, NULL, NULL },	// TF_CLASS_UNDEFINED
-			{ NULL, NULL, NULL },	// TF_CLASS_SCOUT
-			{ NULL, NULL, NULL },	// TF_CLASS_SNIPER
+			{ nullptr, nullptr, nullptr },	// TF_CLASS_UNDEFINED
+			{ nullptr, nullptr, nullptr },	// TF_CLASS_SCOUT
+			{ nullptr, nullptr, nullptr },	// TF_CLASS_SNIPER
 			{ "rocketlauncher", "shotgun", "shovel" },		// TF_CLASS_SOLDIER
 			{ "grenadelauncher", "stickybomb_launcher", "bottle" },	// TF_CLASS_DEMOMAN,
-			{ NULL, NULL, NULL },	// TF_CLASS_MEDIC
-			{ NULL, NULL, NULL },	// TF_CLASS_HEAVYWEAPONS
-			{ NULL, NULL, NULL },	// TF_CLASS_PYRO
+			{ nullptr, nullptr, nullptr },	// TF_CLASS_MEDIC
+			{ nullptr, nullptr, nullptr },	// TF_CLASS_HEAVYWEAPONS
+			{ nullptr, nullptr, nullptr },	// TF_CLASS_PYRO
 			{ "revolver", "c_spy_watch", "knife", },		// TF_CLASS_SPY,
 			{ "shotgun", "pistol", "wrench" },				// TF_CLASS_ENGINEER,		
 		};
@@ -1142,13 +1142,13 @@ public:
 	const char *GetGoCommand() const override
 	{
 		if ( !m_pStartTrainingButton )
-			return NULL;
+			return nullptr;
 		
 		KeyValues *pCommand = m_pStartTrainingButton->GetCommand();
 		if ( !pCommand )
-			return NULL;
+			return nullptr;
 
-		return pCommand->GetString( "command", NULL );
+		return pCommand->GetString( "command", nullptr );
 	}
 
 	void SetClass( const char *pClassName )
@@ -1194,7 +1194,7 @@ class COfflinePractice_ModeSelectionPanel : public CTrainingBaseCarouselPanel
 public:
 	COfflinePractice_ModeSelectionPanel( Panel *pParent, const char *pName )
 	:	CTrainingBaseCarouselPanel( pParent, pName ),
-		m_pGameModeImagePanel( NULL )
+		m_pGameModeImagePanel( nullptr )
 	{
 		SetProportional( true );
 	}
@@ -1206,13 +1206,13 @@ public:
 		for ( int i = 0; i < NUM_PRACTICE_MODES; ++i )
 		{
 			CFmtStr fmtModeToken( "Mode%iToken", i );
-			m_ModeInfos[ i ].m_strModeToken = pInResourceData->GetString( fmtModeToken.Access(), NULL );
+			m_ModeInfos[ i ].m_strModeToken = pInResourceData->GetString( fmtModeToken.Access(), nullptr );
 
 			CFmtStr fmtDescToken( "Desc%iToken", i );
-			m_ModeInfos[ i ].m_strDescToken = pInResourceData->GetString( fmtDescToken.Access(), NULL );
+			m_ModeInfos[ i ].m_strDescToken = pInResourceData->GetString( fmtDescToken.Access(), nullptr );
 
 			CFmtStr fmtImagePath( "Image%iPath", i );
-			m_ModeInfos[ i ].m_strImage = pInResourceData->GetString( fmtImagePath.Access(), NULL );
+			m_ModeInfos[ i ].m_strImage = pInResourceData->GetString( fmtImagePath.Access(), nullptr );
 
 			CFmtStr fmtModeId( "Mode%iId", i );
 			m_ModeInfos[ i ].m_nId = ( GameMode_t )pInResourceData->GetInt( fmtModeId.Access(), MODE_INVALID );	Assert( m_ModeInfos[ i ].m_nId != MODE_INVALID );
@@ -1310,10 +1310,10 @@ class COfflinePractice_MapSelectionPanel : public CTrainingBaseCarouselPanel
 public:
 	COfflinePractice_MapSelectionPanel( Panel *pParent, const char *pName )
 	:	CTrainingBaseCarouselPanel( pParent, pName ),
-		m_pMapImagePanel( NULL ),
-		m_pDefaultsData( NULL ),
-		m_pDifficultyComboBox( NULL ),
-		m_pSavedData( NULL ),
+		m_pMapImagePanel( nullptr ),
+		m_pDefaultsData( nullptr ),
+		m_pDifficultyComboBox( nullptr ),
+		m_pSavedData( nullptr ),
 		m_iGameMode( MODE_INVALID )
 	{
 		SetProportional( true );
@@ -1342,7 +1342,7 @@ public:
 
 	const MapInfo_t *GetSelectedMapInfo() const
 	{
-		return m_iGameMode < 0 ? NULL : m_vecMapData[ m_iGameMode ][ m_iPage ];
+		return m_iGameMode < 0 ? nullptr : m_vecMapData[ m_iGameMode ][ m_iPage ];
 	}
 
 	int GetMaxPlayers() const
@@ -1395,7 +1395,7 @@ public:
 		{
 			for ( int i = 0; i < ARRAYSIZE( g_pDifficultyModes ); ++i )
 			{
-				m_pDifficultyComboBox->AddItem( g_pDifficultyModes[i], NULL );  
+				m_pDifficultyComboBox->AddItem( g_pDifficultyModes[i], nullptr );  
 			}
 		}
 
@@ -1471,7 +1471,7 @@ public:
 		return m_vecMapData[ m_iGameMode ].Count();
 	}
 
-	void GetControlValues( int *pOutNumPlayers, int *pOutDiff, CUtlString *pOutMap = NULL )
+	void GetControlValues( int *pOutNumPlayers, int *pOutDiff, CUtlString *pOutMap = nullptr )
 	{
 		const MapInfo_t *pSelectedMapInfo = GetSelectedMapInfo();
 		if ( !pSelectedMapInfo )
@@ -1587,7 +1587,7 @@ private:
 		if ( m_pSavedData )
 		{
 			m_pSavedData->deleteThis();
-			m_pSavedData = NULL;
+			m_pSavedData = nullptr;
 		}
 
 		m_pSavedData = new KeyValues( "OfflinePracticeConfig" );
@@ -1728,16 +1728,16 @@ class CTrainingDialog : public EditablePanel
 public:
 	CTrainingDialog( Panel *parent ) 
 	:	EditablePanel( parent, TRAINING_DIALOG_NAME ),
-		m_pBackButton( NULL ),
-		m_pCancelButton( NULL ),
-		m_pGradientBgPanel( NULL ),
-		m_pModeSelectionPanel( NULL ),
-		m_pCurrentPagePanel( NULL ),
-		m_pBasicTraining_ClassSelectionPanel( NULL ),
-		m_pBasicTraining_ClassDetailsPanel( NULL ),
-		m_pOfflinePractice_ModeSelectionPanel( NULL ),
-		m_pOfflinePractice_MapSelectionPanel( NULL ),
-		m_pTrainingData( NULL ),
+		m_pBackButton( nullptr ),
+		m_pCancelButton( nullptr ),
+		m_pGradientBgPanel( nullptr ),
+		m_pModeSelectionPanel( nullptr ),
+		m_pCurrentPagePanel( nullptr ),
+		m_pBasicTraining_ClassSelectionPanel( nullptr ),
+		m_pBasicTraining_ClassDetailsPanel( nullptr ),
+		m_pOfflinePractice_ModeSelectionPanel( nullptr ),
+		m_pOfflinePractice_MapSelectionPanel( nullptr ),
+		m_pTrainingData( nullptr ),
 		m_bStartTraining( false ),
 		m_bContinue( false )
 	{
@@ -1786,7 +1786,7 @@ public:
 		m_pContainer->SetDialogVariable( pVarName, flValue );
 	}
 
-	void SetupButton( const char *pPanelName, CExButton **ppOut = NULL )
+	void SetupButton( const char *pPanelName, CExButton **ppOut = nullptr )
 	{
 		Panel *pPanel = m_pContainer->FindChildByName( pPanelName );
 		if ( pPanel )
@@ -1928,7 +1928,7 @@ public:
 
 	void ConfirmContinue()
 	{
-		ShowConfirmDialog( "#TR_ContinueTitle", "#TR_ContinueMsg", "#TR_Continue", "#TR_StartOver", &ConfirmDialogCallback, NULL, this ); 
+		ShowConfirmDialog( "#TR_ContinueTitle", "#TR_ContinueMsg", "#TR_Continue", "#TR_StartOver", &ConfirmDialogCallback, nullptr, this ); 
 	}
 
 	void BasicTraining_Start()
@@ -1963,7 +1963,7 @@ public:
 			return;
 
 		// Override map if user has selected to continue
-		const char *pMapName = pData->GetString( "map", NULL );
+		const char *pMapName = pData->GetString( "map", nullptr );
 		if ( m_bContinue )
 		{
 			pMapName = "tr_dustbowl";
@@ -2167,7 +2167,7 @@ static DHANDLE<CTrainingDialog> g_pTrainingDialog;
 
 void CL_ShowTrainingDialog( const CCommand &args )
 {
-	if ( g_pTrainingDialog.Get() == NULL )
+	if ( g_pTrainingDialog.Get() == nullptr )
 	{
 		IViewPortPanel *pMMOverride = ( gViewPortInterface->FindPanelByName( PANEL_MAINMENUOVERRIDE ) );
 		g_pTrainingDialog = new CTrainingDialog( (CHudMainMenuOverride*)pMMOverride );

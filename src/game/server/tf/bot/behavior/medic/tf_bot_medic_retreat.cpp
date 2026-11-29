@@ -21,7 +21,7 @@ ActionResult< CTFBot >	CTFBotMedicRetreat::OnStart( CTFBot *me, Action< CTFBot >
 {
 	CTFNavArea *homeArea = me->GetSpawnArea();
 
-	if ( homeArea == NULL )
+	if ( homeArea == nullptr )
 	{
 		return Done( "No home area!" );
 	}
@@ -90,7 +90,7 @@ ActionResult< CTFBot >	CTFBotMedicRetreat::Update( CTFBot *me, float interval )
 		Vector forward;
 		AngleVectors( angle, &forward );
 
-		me->GetBodyInterface()->AimHeadTowards( me->EyePosition() + forward, IBody::IMPORTANT, 0.1f, NULL, "Looking for someone to heal" );
+		me->GetBodyInterface()->AimHeadTowards( me->EyePosition() + forward, IBody::IMPORTANT, 0.1f, nullptr, "Looking for someone to heal" );
 	}
 
 	// if we see a friend, heal them

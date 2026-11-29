@@ -220,7 +220,7 @@ void VerifySequenceIndex( CStudioHdr *pstudiohdr )
 #if !defined( MAKEXVCD )
 bool IsInPrediction()
 {
-	return CBaseEntity::GetPredictionPlayer() != NULL;
+	return CBaseEntity::GetPredictionPlayer() != nullptr;
 }
 
 int SelectWeightedSequence( CStudioHdr *pstudiohdr, int activity, int curSequence )
@@ -347,7 +347,7 @@ int CStudioHdr::CActivityToSequenceMapping::SelectWeightedSequenceFromModifiers(
 
 	if ( pstudiohdr->GetNumSeq() == 1 )
 	{
-		return ( ::GetSequenceActivity( pstudiohdr, 0, NULL ) == activity ) ? 0 : ACTIVITY_NOT_AVAILABLE;
+		return ( ::GetSequenceActivity( pstudiohdr, 0, nullptr ) == activity ) ? 0 : ACTIVITY_NOT_AVAILABLE;
 	}
 
 	if (!ValidateAgainst(pstudiohdr))
@@ -656,7 +656,7 @@ int GetAnimationEvent( CStudioHdr *pstudiohdr, int sequence, animevent_t *pNPCEv
 
 		if (bOverlapEvent)
 		{
-			pNPCEvent->pSource = NULL;
+			pNPCEvent->pSource = nullptr;
 			pNPCEvent->cycle = pevent[index].cycle;
 #if !defined( MAKEXVCD )
 			pNPCEvent->eventtime = gpGlobals->curtime;

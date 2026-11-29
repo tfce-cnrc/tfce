@@ -84,8 +84,8 @@ CTFDisconnectConfirmDialog *BuildDisconnectConfirmDialog ()
 		pszBody,
 		pszConfirm,
 		"#TF_MM_Rejoin_Stay",
-		NULL,
-		NULL ) );
+		nullptr,
+		nullptr ) );
 
 	return pDialog;
 }
@@ -108,7 +108,7 @@ CTFRejoinConfirmDialog *BuildRejoinConfirmDialog ()
 				engine->DisconnectInternal();
 			}
 		},
-		NULL ) );
+		nullptr ) );
 
 	return pDialog;
 }
@@ -120,8 +120,8 @@ CON_COMMAND( cl_disconnect_prompt, "Prompt about disconnect" )
 																							 "#TF_MM_Abandon",
 																							 "#TF_Coach_Yes",
 																							 "#TF_Coach_No",
-																							 NULL,
-																							 NULL ) );
+																							 nullptr,
+																							 nullptr ) );
 
 	if ( pDialog )
 	{
@@ -140,8 +140,8 @@ bool HandleDisconnectAttempt()
 																							"#TF_MM_Abandon",
 																							"#TF_Coach_Yes",
 																							"#TF_Coach_No",
-																							NULL,
-																							NULL ) );
+																							nullptr,
+																							nullptr ) );
 
 		if ( pDialog )
 		{

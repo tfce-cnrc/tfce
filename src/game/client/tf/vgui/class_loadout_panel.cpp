@@ -271,7 +271,7 @@ static const wchar_t *GetVariantMenuName( const CTFItemDefinition *pVariantDef )
 static const wchar_t *GetPaintKitMenuName( uint32 unPaintKit )
 {
 	const CPaintKitDefinition *pPaintKit = assert_cast< const CPaintKitDefinition* >( GetProtoScriptObjDefManager()->GetDefinition( ProtoDefID_t( DEF_TYPE_PAINTKIT_DEFINITION, unPaintKit ) ) );
-	const wchar_t *pwszName = pPaintKit ? g_pVGuiLocalize->Find( pPaintKit->GetDescriptionToken() ) : NULL;
+	const wchar_t *pwszName = pPaintKit ? g_pVGuiLocalize->Find( pPaintKit->GetDescriptionToken() ) : nullptr;
 	return pwszName ? pwszName : L"?";
 }
 
@@ -321,7 +321,7 @@ void CLoadoutItemOptionsPanel::OpenStyleMenu( void )
 	ownCustom.m_unVariantDef = INVALID_ITEM_DEF_INDEX;
 	ownCustom.m_bAustralium = false;
 	const wchar_t *pwszName = g_pVGuiLocalize->Find( pDef->GetItemBaseName() );
-	AddStyleMenuItems( pMenu, this, TF_GetCustomizedItemDef( pDef, ownCustom ), "style_", TF_CanSelectItemStyle( TF_GetCustomizedItemDef( pDef, ownCustom ) ) ? NULL : ( pwszName ? pwszName : L"?" ),
+	AddStyleMenuItems( pMenu, this, TF_GetCustomizedItemDef( pDef, ownCustom ), "style_", TF_CanSelectItemStyle( TF_GetCustomizedItemDef( pDef, ownCustom ) ) ? nullptr : ( pwszName ? pwszName : L"?" ),
 		!custom.HasVariant() && !custom.m_bAustralium, custom.m_unStyle );
 
 	if ( TF_CanAustraliumItem( pDef ) )
@@ -392,7 +392,7 @@ void CLoadoutItemOptionsPanel::OpenWarPaintMenu( void )
 	// War paints are applied to the "Upgradeable" variant of stock weapons, or the picked reskin.
 	// A picked pre-painted weapon is replaced by the war paint, so it doesn't count as a reskin.
 	SLoadoutCustomization paintedCustom = GetCustomization();
-	const CTFItemDefinition *pPickedVariant = paintedCustom.HasVariant() ? GetItemSchema()->GetTFItemDefinition( paintedCustom.m_unVariantDef ) : NULL;
+	const CTFItemDefinition *pPickedVariant = paintedCustom.HasVariant() ? GetItemSchema()->GetTFItemDefinition( paintedCustom.m_unVariantDef ) : nullptr;
 	const bool bReskinPicked = pPickedVariant && !TF_IsPrePaintedItem( pPickedVariant );
 	if ( !bReskinPicked )
 	{
@@ -571,7 +571,7 @@ void CLoadoutItemOptionsPanel::SetItemSlot( loadout_positions_t eItemSlot, int i
 	if ( m_hOptionsMenu )
 	{
 		m_hOptionsMenu->MarkForDeletion();
-		m_hOptionsMenu = NULL;
+		m_hOptionsMenu = nullptr;
 	}
 
 	UpdateItemOptionsUI();
@@ -600,7 +600,7 @@ void CLoadoutItemOptionsPanel::UpdateItemOptionsUI()
 		auto AddControl = [this]( vgui::Panel *pControl )
 		{
 			pControl->SetVisible( true );
-			m_pListPanel->AddItem( NULL, pControl );
+			m_pListPanel->AddItem( nullptr, pControl );
 		};
 
 		// Paint, war paint and festive apply to the picked reskin, if any
@@ -661,30 +661,30 @@ void CLoadoutItemOptionsPanel::UpdateItemOptionsUI()
 	InvalidateLayout( true, false );
 }
 
-CClassLoadoutPanel *g_pClassLoadoutPanel = NULL;
+CClassLoadoutPanel *g_pClassLoadoutPanel = nullptr;
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 CClassLoadoutPanel::CClassLoadoutPanel( vgui::Panel *parent ) 
 	: CBaseLoadoutPanel( parent, "class_loadout_panel" )
-	, m_pItemOptionPanelKVs( NULL )
+	, m_pItemOptionPanelKVs( nullptr )
 {
 	m_iCurrentClassIndex = TF_CLASS_UNDEFINED;
 	m_iCurrentTeamIndex = TF_TEAM_RED;
 	m_iCurrentSlotIndex = -1;
-	m_pPlayerModelPanel = NULL;
-	m_pSelectionPanel = NULL;
-	m_pTauntHintLabel = NULL;
-	m_pTauntLabel = NULL;
-	m_pTauntCaratLabel = NULL;
-	m_pPassiveAttribsLabel = NULL;
-	m_pLoadoutPresetPanel = NULL;
-	m_pPresetsExplanationPopup = NULL;
-	m_pTauntsExplanationPopup = NULL;
-	m_pBuildablesButton = NULL;
+	m_pPlayerModelPanel = nullptr;
+	m_pSelectionPanel = nullptr;
+	m_pTauntHintLabel = nullptr;
+	m_pTauntLabel = nullptr;
+	m_pTauntCaratLabel = nullptr;
+	m_pPassiveAttribsLabel = nullptr;
+	m_pLoadoutPresetPanel = nullptr;
+	m_pPresetsExplanationPopup = nullptr;
+	m_pTauntsExplanationPopup = nullptr;
+	m_pBuildablesButton = nullptr;
 	
-	m_pCharacterLoadoutButton = NULL;
-	m_pTauntLoadoutButton = NULL;
+	m_pCharacterLoadoutButton = nullptr;
+	m_pTauntLoadoutButton = nullptr;
 
 	m_bInTauntLoadoutMode = false;
 
@@ -698,7 +698,7 @@ CClassLoadoutPanel::~CClassLoadoutPanel()
 	if ( m_pItemOptionPanelKVs )
 	{
 		m_pItemOptionPanelKVs->deleteThis();
-		m_pItemOptionPanelKVs = NULL;
+		m_pItemOptionPanelKVs = nullptr;
 	}
 }
 
@@ -989,7 +989,7 @@ void CClassLoadoutPanel::OnShowPanel( bool bVisible, bool bReturningFromArmory )
 		{
 			m_pSelectionPanel->SetVisible( false );
 			m_pSelectionPanel->MarkForDeletion();
-			m_pSelectionPanel = NULL;
+			m_pSelectionPanel = nullptr;
 		}
 
 		m_iCurrentSlotIndex = TF_WPN_TYPE_PRIMARY;
@@ -1081,7 +1081,7 @@ CEconItemView *CClassLoadoutPanel::GetItemInSlot( int iSlot )
 		return m_pItemModelPanels[iSlot]->GetItem();
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1213,7 +1213,7 @@ void CClassLoadoutPanel::OnSelectionReturned( KeyValues *data )
 	PostMessage( GetParent(), new KeyValues("SelectionEnded") );
 
 	// It'll have deleted itself, so we don't need to clean it up
-	m_pSelectionPanel = NULL;
+	m_pSelectionPanel = nullptr;
 	OnCancelSelection();
 
 	// find the selected item and give it the focus
@@ -1236,7 +1236,7 @@ void CClassLoadoutPanel::OnCancelSelection( void )
 	{
 		m_pSelectionPanel->SetVisible( false );
 		m_pSelectionPanel->MarkForDeletion();
-		m_pSelectionPanel = NULL;
+		m_pSelectionPanel = nullptr;
 	}
 
 	if ( m_pPlayerModelPanel )
@@ -1296,7 +1296,7 @@ void CClassLoadoutPanel::SetBorderForItem( CItemModelPanel *pItemPanel, bool bMo
 	if ( !pItemPanel )
 		return;
 
-	const char *pszBorder = NULL;
+	const char *pszBorder = nullptr;
 
 	if ( pItemPanel->IsGreyedOut() )
 	{

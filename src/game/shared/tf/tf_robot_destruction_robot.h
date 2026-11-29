@@ -129,8 +129,8 @@ struct RobotSpawnData_t
 		, m_nRobotHealth( 100 )
 		, m_nPoints( 0 )
 		, m_nNumGibs( 0 )
-		, m_pszPathName( NULL )
-		, m_pszGroupName( NULL )
+		, m_pszPathName( nullptr )
+		, m_pszGroupName( nullptr )
 	{}
 
 	RobotSpawnData_t &operator=( const RobotSpawnData_t& rhs )
@@ -185,7 +185,7 @@ public:
 	QueryResultType			IsPositionAllowed( const INextBot *me, const Vector &pos ) const OVERRIDE;	// is the a place we can be?
 
 	INextBotEventResponder *FirstContainedResponder( void ) const OVERRIDE  { return m_behavior; }
-	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const OVERRIDE { return NULL; }
+	INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const OVERRIDE { return nullptr; }
 
 private:
 	Behavior< CTFRobotDestruction_Robot > *m_behavior;
@@ -199,7 +199,7 @@ public:
 	ActionResult< CTFRobotDestruction_Robot >	OnStart( CTFRobotDestruction_Robot *me, Action< CTFRobotDestruction_Robot > *priorAction ) OVERRIDE;
 	ActionResult< CTFRobotDestruction_Robot >	Update( CTFRobotDestruction_Robot *me, float interval ) OVERRIDE;
 	EventDesiredResult< CTFRobotDestruction_Robot > OnInjured( CTFRobotDestruction_Robot *me, const CTakeDamageInfo &info ) override;
-	EventDesiredResult< CTFRobotDestruction_Robot > OnContact( CTFRobotDestruction_Robot *me, CBaseEntity *pOther, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CTFRobotDestruction_Robot > OnContact( CTFRobotDestruction_Robot *me, CBaseEntity *pOther, CGameTrace *result = nullptr ) override;
 	const char *GetName( void ) const override	{ return "RobotBehavior"; }		// return name of this action
 
 private:
@@ -378,7 +378,7 @@ public:
 	// return the cost (weighted distance between) of moving from "fromArea" to "area", or -1 if the move is not allowed
 	float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
-		if ( fromArea == NULL )
+		if ( fromArea == nullptr )
 		{
 			// first area in path, no cost
 			return 0.0f;

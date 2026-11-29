@@ -78,7 +78,7 @@ RTime32 IEconItemInterface::GetTradableAfterDateTime() const
 // --------------------------------------------------------------------------
 bool IEconItemInterface::IsPermanentlyUntradable() const
 {
-	if ( GetItemDefinition() == NULL )
+	if ( GetItemDefinition() == nullptr )
 		return true;
 
 	// tagged to not be a part of the economy?
@@ -94,7 +94,7 @@ bool IEconItemInterface::IsPermanentlyUntradable() const
 	Assert( pAttrib_AlwaysTradable != NULL );
 	Assert( pAttrib_CannotTrade != NULL );
 
-	if ( pAttrib_AlwaysTradable == NULL || pAttrib_CannotTrade == NULL || pAttrib_NonEconomy == NULL )
+	if ( pAttrib_AlwaysTradable == nullptr || pAttrib_CannotTrade == nullptr || pAttrib_NonEconomy == nullptr )
 		return true;
 
 	// Order matters, check for nonecon first.  Always tradable overrides cannot trade.
@@ -135,7 +135,7 @@ bool IEconItemInterface::IsPermanentlyUntradable() const
 // --------------------------------------------------------------------------
 bool IEconItemInterface::IsCommodity() const
 {
-	if ( GetItemDefinition() == NULL )
+	if ( GetItemDefinition() == nullptr )
 		return false;
 
 	static CSchemaAttributeDefHandle pAttrib_IsCommodity( "is commodity" );
@@ -195,7 +195,7 @@ int IEconItemInterface::GetUntradabilityFlags() const
 // --------------------------------------------------------------------------
 bool IEconItemInterface::IsUsableInCrafting() const
 {
-	if ( GetItemDefinition() == NULL )
+	if ( GetItemDefinition() == nullptr )
 		return false;
 
 	// tagged to not be a part of the economy?
@@ -256,7 +256,7 @@ bool IEconItemInterface::IsUsableInCrafting() const
 bool IEconItemInterface::IsMarketable() const
 {
 	const CEconItemDefinition *pItemDef = GetItemDefinition();
-	if ( pItemDef == NULL )
+	if ( pItemDef == nullptr )
 		return false;
 
 	// Untradeable items can never be marketed, regardless of other rules.
@@ -365,7 +365,7 @@ KeyValues *IEconItemInterface::GetDefinitionKey( const char *pszKeyName ) const
 	const GameItemDefinition_t *pDef = GetItemDefinition();
 	if ( pDef )
 		return pDef->GetDefinitionKey( pszKeyName );
-	return NULL;
+	return nullptr;
 }
 
 
@@ -411,5 +411,5 @@ const char *GetPaintKitMaterialOverride( const IEconItemInterface *pItem )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }

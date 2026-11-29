@@ -27,7 +27,7 @@
 //-----------------------------------------------------------------------------
 CComboBoxBackpackOverlayDialogBase::CComboBoxBackpackOverlayDialogBase( vgui::Panel *parent, CEconItemView *pItem )
 	: vgui::EditablePanel( parent, "ComboBoxBackpackOverlayDialogBase" )
-	, m_pPreviewModelPanel( NULL )
+	, m_pPreviewModelPanel( nullptr )
 	, m_pItem( pItem )
 {
 	if ( m_pItem )

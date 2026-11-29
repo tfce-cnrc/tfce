@@ -11,7 +11,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-Initializer	*Initializer::s_pInitializers = 0;
+Initializer	*Initializer::s_pInitializers = nullptr;
 
 
 Initializer::Initializer(void **pVar, CreateInitializerObjectFn createFn, DeleteInitializerObjectFn deleteFn)
@@ -54,7 +54,7 @@ void Initializer::FreeAllObjects()
 		if (pCur->m_pVar)
 		{
 			pCur->m_DeleteFn(*pCur->m_pVar);
-			*pCur->m_pVar = 0;
+			*pCur->m_pVar = nullptr;
 		}
 	}
 }

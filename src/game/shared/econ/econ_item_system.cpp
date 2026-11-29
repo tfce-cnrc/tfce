@@ -46,7 +46,7 @@ ConVar item_debug_validation( "item_debug_validation", "1", FCVAR_REPLICATED | F
 //-----------------------------------------------------------------------------
 CEconItemSystem *ItemSystem( void )
 {
-	static GameItemSystem_t *pSystem = NULL;
+	static GameItemSystem_t *pSystem = nullptr;
 	if ( !pSystem )
 	{
 		pSystem = new GameItemSystem_t();
@@ -329,17 +329,17 @@ item_definition_index_t CEconItemSystem::GenerateRandomItem( CItemSelectionCrite
 
 static ISteamHTTP *GetISteamHTTP()
 {
-	if ( steamapicontext != NULL && steamapicontext->SteamHTTP() )
+	if ( steamapicontext != nullptr && steamapicontext->SteamHTTP() )
 	{
 		return steamapicontext->SteamHTTP();
 	}
 	#ifndef CLIENT_DLL
-		if ( steamgameserverapicontext != NULL )
+		if ( steamgameserverapicontext != nullptr )
 		{
 			return steamgameserverapicontext->SteamHTTP();
 		}
 	#endif
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------

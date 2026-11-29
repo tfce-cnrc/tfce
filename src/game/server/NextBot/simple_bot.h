@@ -53,7 +53,7 @@ public:
 	// return the cost (weighted distance between) of moving from "fromArea" to "area", or -1 if the move is not allowed
 	float operator()( CNavArea *area, CNavArea *fromArea, const CNavLadder *ladder, const CFuncElevator *elevator, float length ) const override
 	{
-		if ( fromArea == NULL )
+		if ( fromArea == nullptr )
 		{
 			// first area in path, no cost
 			return 0.0f;

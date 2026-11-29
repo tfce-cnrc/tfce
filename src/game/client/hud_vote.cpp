@@ -219,7 +219,7 @@ CVoteSetupDialog::CVoteSetupDialog( vgui::Panel *parent ) : BaseClass( parent, "
 	m_pVoteParameterList = new SectionedListPanel( this, "VoteParameterList" );
 	m_pCallVoteButton = new Button( this, "CallVoteButton", "CallVote", this, "CallVote" );
 	m_pComboBox = new ComboBox( this, "ComboBox", 5, false );
-	m_pImageList = NULL;
+	m_pImageList = nullptr;
 
 #ifdef TF_CLIENT_DLL
 	Q_memset( m_iImageClass, 0, sizeof( m_iImageClass ) );
@@ -242,7 +242,7 @@ CVoteSetupDialog::~CVoteSetupDialog()
 	if ( m_pImageList )
 	{
 		delete m_pImageList;
-		m_pImageList = NULL;
+		m_pImageList = nullptr;
 	}
 }
 
@@ -309,14 +309,14 @@ void CVoteSetupDialog::ApplySettings(KeyValues *inResourceData)
 	IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
 
 	m_hIssueFont = INVALID_FONT;
-	const char *pszFont = inResourceData->GetString( "issue_font", NULL );
+	const char *pszFont = inResourceData->GetString( "issue_font", nullptr );
 	if ( pszFont && pszFont[0] )
 	{
 		m_hIssueFont = pScheme->GetFont( pszFont, true );
 	}
 
 	m_hHeaderFont = INVALID_FONT;
-	pszFont = inResourceData->GetString( "header_font", NULL );
+	pszFont = inResourceData->GetString( "header_font", nullptr );
 	if ( pszFont && pszFont[0] )
 	{
 		m_hHeaderFont = pScheme->GetFont( pszFont, true );
@@ -324,7 +324,7 @@ void CVoteSetupDialog::ApplySettings(KeyValues *inResourceData)
 
 #ifdef TF_CLIENT_DLL
 	m_hPlayerNameFont = INVALID_FONT;
-	pszFont = inResourceData->GetString( "player_font", NULL );
+	pszFont = inResourceData->GetString( "player_font", nullptr );
 	if ( pszFont && pszFont[0] )
 	{
 		m_hPlayerNameFont = pScheme->GetFont( pszFont, true );
@@ -476,7 +476,7 @@ void CVoteSetupDialog::Activate()
 	m_pVoteSetupList->SetSectionAlwaysVisible( 0, true );
 	m_pVoteSetupList->SetSectionFgColor( 0, Color( 255, 255, 255, 255 ) );
 	m_pVoteSetupList->SetBgColor( Color( 0, 0, 0, 0 ) );
-	m_pVoteSetupList->SetBorder( NULL );
+	m_pVoteSetupList->SetBorder( nullptr );
 	m_pVoteSetupList->AddColumnToSection( 0, "Issue", "#TF_Vote_Column_Issue", SectionedListPanel::COLUMN_CENTER, m_iIssueWidth );
 
 	if ( m_hHeaderFont != INVALID_FONT )
@@ -492,7 +492,7 @@ void CVoteSetupDialog::Activate()
 	m_pVoteParameterList->SetSectionAlwaysVisible( 0, true );
 	m_pVoteParameterList->SetSectionFgColor( 0, Color( 255, 255, 255, 255 ) );
 	m_pVoteParameterList->SetBgColor( Color( 0, 0, 0, 0 ) );
-	m_pVoteParameterList->SetBorder( NULL );
+	m_pVoteParameterList->SetBorder( nullptr );
 #ifdef TF_CLIENT_DLL
 	int nAvatarSize = QuickPropScale( 16 );
 	int nSpacerSize = QuickPropScale( 5 );
@@ -980,7 +980,7 @@ DECLARE_HUD_MESSAGE( CHudVote, VotePass );
 DECLARE_HUD_MESSAGE( CHudVote, VoteFailed );
 DECLARE_HUD_MESSAGE( CHudVote, VoteSetup );
 
-CHudVote::CHudVote( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "CHudVote" )
+CHudVote::CHudVote( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "CHudVote" )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -1056,7 +1056,7 @@ CHudVotePanel *CHudVote::GetInputVotePanel()
 {
 	CHudVotePanel *pOrderedVotePanels[ 2 ] =
 	{
-		NULL, NULL,
+		nullptr, nullptr,
 	};
 
 	if ( m_pVotePanels[ 0 ]->IsFirst() )
@@ -1070,7 +1070,7 @@ CHudVotePanel *CHudVote::GetInputVotePanel()
 		pOrderedVotePanels[ 1 ] = m_pVotePanels[ 0 ];
 	}
 
-	CHudVotePanel *pVotePanel = NULL;
+	CHudVotePanel *pVotePanel = nullptr;
 	for ( int i = 0; i < ARRAYSIZE( pOrderedVotePanels ); i++ )
 	{
 		if ( pOrderedVotePanels[ i ] && pOrderedVotePanels[ i ]->m_bVotingActive && pOrderedVotePanels[ i ]->m_bShowVoteActivePanel && !pOrderedVotePanels[ i ]->m_bPlayerVoted )
@@ -1182,7 +1182,7 @@ void CHudVote::MsgFunc_CallVoteFailed( bf_read &msg )
 	if ( !pLocalPlayer )
 		return;
 
-	CHudVotePanel *pFreeVotePanel = NULL;
+	CHudVotePanel *pFreeVotePanel = nullptr;
 	for ( int i = 0; i < ARRAYSIZE( m_pVotePanels ); i++ )
 	{
 		if ( !m_pVotePanels[ i ]->m_bVotingActive )
@@ -1333,7 +1333,7 @@ void CHudVote::MsgFunc_VoteFailed( bf_read &msg )
 
 	int nVoteIdx = msg.ReadLong();
 
-	CHudVotePanel *pVotePanel = NULL;
+	CHudVotePanel *pVotePanel = nullptr;
 	for ( int i = 0; i < ARRAYSIZE( m_pVotePanels ); i++ )
 	{
 		if ( m_pVotePanels[ i ]->m_nVoteIdx == nVoteIdx )
@@ -1410,7 +1410,7 @@ void CHudVote::MsgFunc_VoteStart( bf_read &msg )
 	if ( nVoteTeamIndex >= FIRST_GAME_TEAM && nVoteTeamIndex != pLocalPlayer->GetTeamNumber() )
 		return;
 
-	CHudVotePanel *pVotePanel = NULL;
+	CHudVotePanel *pVotePanel = nullptr;
 	for ( int i = 0; i < ARRAYSIZE( m_pVotePanels ); i++ )
 	{
 		if ( !m_pVotePanels[ i ]->m_bVotingActive )
@@ -1605,7 +1605,7 @@ void CHudVote::MsgFunc_VoteStart( bf_read &msg )
 
 	// Is the target a player?
 	int nTargetLabelX = pVotePanel->m_nVoteActiveIssueLabelX;
-	C_BasePlayer *pTargetPlayer = NULL;
+	C_BasePlayer *pTargetPlayer = nullptr;
 	if ( iTargetEntIndex )
 	{
 		pTargetPlayer = UTIL_PlayerByIndex( iTargetEntIndex );
@@ -1656,7 +1656,7 @@ void CHudVote::MsgFunc_VotePass( bf_read &msg )
 
 	int nVoteIdx = msg.ReadLong();
 
-	CHudVotePanel *pVotePanel = NULL;
+	CHudVotePanel *pVotePanel = nullptr;
 	for ( int i = 0; i < ARRAYSIZE( m_pVotePanels ); i++ )
 	{
 		if ( m_pVotePanels[ i ]->m_nVoteIdx == nVoteIdx )
@@ -1901,7 +1901,7 @@ bool CHudVote::IsVoteUIActive()
 //-----------------------------------------------------------------------------
 // Purpose:  Handles all UI for Voting
 //-----------------------------------------------------------------------------
-CHudVotePanel::CHudVotePanel( vgui::Panel *pParent, int nIdx ) : BaseClass( NULL, "CHudVotePanel" )
+CHudVotePanel::CHudVotePanel( vgui::Panel *pParent, int nIdx ) : BaseClass( nullptr, "CHudVotePanel" )
 {
 	m_nVotePanelIdx = nIdx;
 	SetParent( pParent );

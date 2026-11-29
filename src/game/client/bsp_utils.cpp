@@ -20,14 +20,14 @@ bool BSP_SyncRepack( const char *pszInputMapFile,
                      IBSPPack::eRepackBSPFlags eRepackFlags )
 {
 	// load the bsppack dll
-	IBSPPack *libBSPPack = NULL;
+	IBSPPack *libBSPPack = nullptr;
 	CSysModule *pModule = g_pFullFileSystem->LoadModule( "bsppack" );
 	if ( pModule )
 	{
 		CreateInterfaceFn BSPPackFactory = Sys_GetFactory( pModule );
 		if ( BSPPackFactory )
 		{
-			libBSPPack = ( IBSPPack * )BSPPackFactory( IBSPPACK_VERSION_STRING, NULL );
+			libBSPPack = ( IBSPPack * )BSPPackFactory( IBSPPACK_VERSION_STRING, nullptr );
 		}
 	}
 	if( !libBSPPack )
@@ -45,7 +45,7 @@ bool BSP_SyncRepack( const char *pszInputMapFile,
 	}
 
 	CUtlBuffer inputBuffer;
-	if ( !g_pFullFileSystem->ReadFile( pszInputMapFile, NULL, inputBuffer ) )
+	if ( !g_pFullFileSystem->ReadFile( pszInputMapFile, nullptr, inputBuffer ) )
 	{
 		Warning( "Couldn't read file %s - BSP compression failed\n", pszInputMapFile );
 		return false;
@@ -59,7 +59,7 @@ bool BSP_SyncRepack( const char *pszInputMapFile,
 		return false;
 	}
 
-	g_pFullFileSystem->WriteFile( pszOutputMapFile, NULL, outputBuffer );
+	g_pFullFileSystem->WriteFile( pszOutputMapFile, nullptr, outputBuffer );
 
 	Msg( "Successfully repacked %s as %s -- %u -> %u bytes\n",
 	     pszInputMapFile, pszOutputMapFile, inputBuffer.TellPut(), outputBuffer.TellPut() );
@@ -136,8 +136,8 @@ CON_COMMAND( bsp_repack, "Repack and output a (re)compressed version of a bsp fi
 
 	// Handle -nocompress
 	bool bCompress = true;
-	const char *szInFilename = NULL;
-	const char *szOutFilename = NULL;
+	const char *szInFilename = nullptr;
+	const char *szOutFilename = nullptr;
 
 	if ( args.ArgC() == 4 && V_strcasecmp( args.Arg( 1 ), "-nocompress" ) == 0 )
 	{

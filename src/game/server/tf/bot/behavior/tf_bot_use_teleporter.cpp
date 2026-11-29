@@ -35,7 +35,7 @@ ActionResult< CTFBot >	CTFBotUseTeleporter::OnStart( CTFBot *me, Action< CTFBot 
 // but players tend to use the tele only if it is ready NOW (or very soon).
 bool CTFBotUseTeleporter::IsTeleporterAvailable( void ) const
 {
-	if ( m_teleporter != NULL )
+	if ( m_teleporter != nullptr )
 	{
 		if ( !m_teleporter->IsReady() )
 			return false;
@@ -63,7 +63,7 @@ bool CTFBotUseTeleporter::IsTeleporterAvailable( void ) const
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotUseTeleporter::Update( CTFBot *me, float interval )
 {
-	if ( m_teleporter == NULL )
+	if ( m_teleporter == nullptr )
 	{
 		return Done( "Teleporter is gone" );
 	}

@@ -176,7 +176,7 @@ void CHalloweenBaseBoss::Event_Killed( const CTakeDamageInfo &info )
 	const CUtlVector< AttackerInfo > &attackerVector = GetAttackerVector();
 	for( int i=0; i<attackerVector.Count(); ++i )
 	{
-		if ( attackerVector[i].m_attacker != NULL )
+		if ( attackerVector[i].m_attacker != nullptr )
 		{
 			IGameEvent *pEvent = gameeventmanager->CreateEvent( "halloween_boss_killed" );
 			if ( pEvent )
@@ -279,7 +279,7 @@ void CHalloweenBaseBoss::Break( void )
 //---------------------------------------------------------------------------------------------
 /*static*/ CHalloweenBaseBoss* CHalloweenBaseBoss::SpawnBossAtPos( HalloweenBossType bossType, const Vector& vSpawnPos, int nTeam /*= TF_TEAM_HALLOWEEN*/, CBaseEntity* pOwner /*= NULL*/ )
 {
-	const char* pszBossType = NULL;
+	const char* pszBossType = nullptr;
 	switch ( bossType )
 	{
 	case HALLOWEEN_BOSS_HHH:
@@ -295,7 +295,7 @@ void CHalloweenBaseBoss::Break( void )
 		AssertMsg( 0, "Invalid Halloween Boss Type" );
 	}
 
-	CHalloweenBaseBoss *pBoss = NULL;
+	CHalloweenBaseBoss *pBoss = nullptr;
 	if ( pszBossType )
 	{
 		pBoss = dynamic_cast< CHalloweenBaseBoss * >( CreateEntityByName( pszBossType ) );

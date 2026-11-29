@@ -200,14 +200,14 @@ private:
 	float				m_flServerFramerateStdDeviation;
 };
 
-CNetGraphPanel *g_pNetGraphPanel = NULL;
+CNetGraphPanel *g_pNetGraphPanel = nullptr;
 
 //-----------------------------------------------------------------------------
 // Purpose: 
 // Input  : *parent - 
 //-----------------------------------------------------------------------------
 CNetGraphPanel::CNetGraphPanel( VPANEL parent )
-: BaseClass( NULL, "CNetGraphPanel" )
+: BaseClass( nullptr, "CNetGraphPanel" )
 {
 	int w, h;
 	surface()->GetScreenSize( w, h );
@@ -289,7 +289,7 @@ CNetGraphPanel::CNetGraphPanel( VPANEL parent )
 //-----------------------------------------------------------------------------
 CNetGraphPanel::~CNetGraphPanel( void )
 {
-	g_pNetGraphPanel = NULL;
+	g_pNetGraphPanel = nullptr;
 }
 
 void NetgraphFontChangeCallback( IConVar *var, const char *pOldValue, float flOldValue )
@@ -1434,7 +1434,7 @@ void CNetGraphPanel::DrawLineSegments()
 		return;
 
 	CMatRenderContextPtr pRenderContext( materials );
-	IMesh* m_pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, m_WhiteMaterial );
+	IMesh* m_pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, m_WhiteMaterial );
 	CMeshBuilder		meshBuilder;
 	meshBuilder.Begin( m_pMesh, MATERIAL_LINES, c );
 
@@ -1530,7 +1530,7 @@ private:
 public:
 	CNetGraphPanelInterface( void )
 	{
-		netGraphPanel = NULL;
+		netGraphPanel = nullptr;
 	}
 	void Create( VPANEL parent ) override
 	{
@@ -1540,9 +1540,9 @@ public:
 	{
 		if ( netGraphPanel )
 		{
-			netGraphPanel->SetParent( (Panel *)NULL );
+			netGraphPanel->SetParent( (Panel *)nullptr );
 			netGraphPanel->MarkForDeletion();
-			netGraphPanel = NULL;
+			netGraphPanel = nullptr;
 		}
 	}
 };

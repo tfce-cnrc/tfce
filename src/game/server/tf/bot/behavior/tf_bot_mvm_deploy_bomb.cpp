@@ -47,7 +47,7 @@ ActionResult< CTFBot >	CTFBotMvMDeployBomb::OnStart( CTFBot *me, Action< CTFBot 
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot > CTFBotMvMDeployBomb::Update( CTFBot *me, float interval )
 {
-	CCaptureZone *pAreaTrigger = NULL;
+	CCaptureZone *pAreaTrigger = nullptr;
 
 	if ( me->GetDeployingBombState() != TF_BOMB_DEPLOYING_COMPLETE )
 	{
@@ -85,7 +85,7 @@ ActionResult< CTFBot > CTFBotMvMDeployBomb::Update( CTFBot *me, float interval )
 		}
 
 		// face the capture zone
-		me->GetBodyInterface()->AimHeadTowards( pAreaTrigger->WorldSpaceCenter(), IBody::CRITICAL, 0.5f, NULL, "Face point for bomb deploy" );
+		me->GetBodyInterface()->AimHeadTowards( pAreaTrigger->WorldSpaceCenter(), IBody::CRITICAL, 0.5f, nullptr, "Face point for bomb deploy" );
 
 		// slam facing towards bomb hole
 		Vector to = pAreaTrigger->WorldSpaceCenter() - me->WorldSpaceCenter();

@@ -30,7 +30,7 @@ class CTFCvarCheckButton : public vgui::CheckButton
 	DECLARE_CLASS_SIMPLE( CTFCvarCheckButton, vgui::CheckButton );
 
 public:
-	CTFCvarCheckButton( vgui::Panel *pParent, const char *pszName, const char *pszText = NULL, const char *pszCvar = NULL, bool bInverted = false );
+	CTFCvarCheckButton( vgui::Panel *pParent, const char *pszName, const char *pszText = nullptr, const char *pszCvar = nullptr, bool bInverted = false );
 
 	void			SetCvar( const char *pszCvar, bool bInverted = false );
 	void			SetValues( float flOn, float flOff ) { m_flValueOn = flOn; m_flValueOff = flOff; }
@@ -63,7 +63,7 @@ class CTFCvarComboBox : public vgui::ComboBox
 	DECLARE_CLASS_SIMPLE( CTFCvarComboBox, vgui::ComboBox );
 
 public:
-	CTFCvarComboBox( vgui::Panel *pParent, const char *pszName, const char *pszCvar = NULL );
+	CTFCvarComboBox( vgui::Panel *pParent, const char *pszName, const char *pszCvar = nullptr );
 
 	void			SetCvar( const char *pszCvar ) { m_strCvar = pszCvar; }
 	void			AddValue( const char *pszLabel, const char *pszValue );
@@ -97,7 +97,7 @@ class CTFCvarTextEntry : public vgui::TextEntry
 	DECLARE_CLASS_SIMPLE( CTFCvarTextEntry, vgui::TextEntry );
 
 public:
-	CTFCvarTextEntry( vgui::Panel *pParent, const char *pszName, const char *pszCvar = NULL );
+	CTFCvarTextEntry( vgui::Panel *pParent, const char *pszName, const char *pszCvar = nullptr );
 
 	void			SetCvar( const char *pszCvar ) { m_strCvar = pszCvar; }
 

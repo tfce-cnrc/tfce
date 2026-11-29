@@ -17,8 +17,8 @@ struct hl_constraint_info_t
 {
 	hl_constraint_info_t() 
 	{ 
-		pObjects[0] = pObjects[1] = NULL;
-		pGroup = NULL;
+		pObjects[0] = pObjects[1] = nullptr;
+		pGroup = nullptr;
 		anchorPosition[0].Init();
 		anchorPosition[1].Init();
 		swapped = false; 
@@ -113,7 +113,7 @@ public:
 		if ( m_pConstraint )
 		{
 			matrix3x4_t xformRef;
-			m_pConstraint->GetConstraintTransform( &xformRef, NULL );
+			m_pConstraint->GetConstraintTransform( &xformRef, nullptr );
 			IPhysicsObject *pObj = m_pConstraint->GetReferenceObject();
 			if ( pObj && pObj->IsMoveable() )
 			{

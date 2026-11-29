@@ -138,7 +138,7 @@ void CMMDashboardParentManager::AttachToTopMostPopup()
 		m_pHUDPopup->SetVisible( false );
 	}
 
-	VPanel *top = NULL;
+	VPanel *top = nullptr;
 
 	if ( vgui::surface()->GetPopupCount() > 0 )
 	{
@@ -173,7 +173,7 @@ void CMMDashboardParentManager::AttachToTopMostPopup()
 				}
 			}
 
-			top = NULL;
+			top = nullptr;
 		} 
 	}
 
@@ -219,7 +219,7 @@ void CMMDashboardParentManager::AttachToTopMostPopup()
 //-----------------------------------------------------------------------------
 CMMDashboardParentManager* GetMMDashboardParentManager()
 {
-	static CMMDashboardParentManager* s_pParentManager = NULL;
+	static CMMDashboardParentManager* s_pParentManager = nullptr;
 	if ( !s_pParentManager )
 	{
 		s_pParentManager = new CMMDashboardParentManager();

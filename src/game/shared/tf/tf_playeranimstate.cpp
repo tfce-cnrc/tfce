@@ -63,7 +63,7 @@ CTFPlayerAnimState* CreateTFPlayerAnimState( CTFPlayer *pPlayer )
 //-----------------------------------------------------------------------------
 CTFPlayerAnimState::CTFPlayerAnimState()
 {
-	m_pTFPlayer = NULL;
+	m_pTFPlayer = nullptr;
 
 	// Don't initialize TF specific variables here. Init them in InitTF()
 }
@@ -76,7 +76,7 @@ CTFPlayerAnimState::CTFPlayerAnimState()
 CTFPlayerAnimState::CTFPlayerAnimState( CBasePlayer *pPlayer, MultiPlayerMovementData_t &movementData )
 : CMultiPlayerAnimState( pPlayer, movementData )
 {
-	m_pTFPlayer = NULL;
+	m_pTFPlayer = nullptr;
 
 	// Don't initialize TF specific variables here. Init them in InitTF()
 }
@@ -124,12 +124,12 @@ Activity CTFPlayerAnimState::TranslateActivity( Activity actDesired )
 {
 	Activity translateActivity = BaseClass::TranslateActivity( actDesired );
 
-	translateActivity = ActivityOverride( translateActivity, NULL );
+	translateActivity = ActivityOverride( translateActivity, nullptr );
 
 	CBaseCombatWeapon *pWeapon = GetTFPlayer()->GetActiveWeapon();
 	if ( pWeapon )
 	{
-		translateActivity = pWeapon->ActivityOverride( translateActivity, NULL );
+		translateActivity = pWeapon->ActivityOverride( translateActivity, nullptr );
 
 		CEconItemView *pEconItemView = pWeapon->GetAttributeContainer()->GetItem();
 		if ( pEconItemView )
@@ -221,7 +221,7 @@ static acttable_t s_acttableBuildingDeployed[] =
 
 Activity CTFPlayerAnimState::ActivityOverride( Activity baseAct, bool *pRequired )
 {
-	acttable_t *pTable = NULL;
+	acttable_t *pTable = nullptr;
 	int iActivityCount = 0;
 
 	CTFPlayer *pPlayer = GetTFPlayer();
@@ -460,7 +460,7 @@ void CTFPlayerAnimState::Update( float eyeYaw, float eyePitch )
 			Vector vOldForward;
 			QAngle vTauntAngles = pTFPlayer->GetAbsAngles();
 			vTauntAngles[ YAW ] = pTFPlayer->GetTauntYaw();
-			AngleVectors( vTauntAngles, &vOldForward, NULL, NULL );
+			AngleVectors( vTauntAngles, &vOldForward, nullptr, nullptr );
 
 			// Construct basis
 			Vector vRight = vOldForward.Cross( m_vecSmoothedUp );
@@ -1262,7 +1262,7 @@ bool CTFPlayerAnimState::HandleJumping( Activity &idealActivity )
 	TFPlayerClassData_t *pData = m_pTFPlayer->GetPlayerClass()->GetData();
 	bool bValidAirWalkClass = ( pData && pData->m_bDontDoAirwalk == false );
 
-	if ( bValidAirWalkClass && ( vecVelocity.z > 300.0f || m_bInAirWalk || m_pTFPlayer->GetGrapplingHookTarget() != NULL ) && !bInDuck )
+	if ( bValidAirWalkClass && ( vecVelocity.z > 300.0f || m_bInAirWalk || m_pTFPlayer->GetGrapplingHookTarget() != nullptr ) && !bInDuck )
 	{
 		// Check to see if we were in an airwalk and now we are basically on the ground.
 		if ( ( GetBasePlayer()->GetFlags() & FL_ONGROUND ) && m_bInAirWalk )

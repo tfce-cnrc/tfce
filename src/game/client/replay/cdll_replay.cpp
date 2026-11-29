@@ -55,7 +55,7 @@ public:
 	{
 		if ( g_pEngineReplay->IsSupportedModAndPlatform() )
 			return view->GetReplayScreenshotSystem();
-		return NULL;
+		return nullptr;
 	}
 
 	IReplayPerformancePlaybackHandler *GetPerformancePlaybackHandler() override

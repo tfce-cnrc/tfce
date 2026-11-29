@@ -88,7 +88,7 @@ void CFilterTFTeam::InputRoundActivate( inputdata_t &input )
 {
 	if ( m_iszControlPointName != NULL_STRING )
 	{
-		CTeamControlPoint *pControlPoint = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( NULL, m_iszControlPointName ) );
+		CTeamControlPoint *pControlPoint = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( nullptr, m_iszControlPointName ) );
 		if ( pControlPoint )
 		{
 			ChangeTeam( pControlPoint->GetTeamNumber() );

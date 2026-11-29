@@ -38,7 +38,7 @@ using namespace vgui;
 // Purpose: 
 //-----------------------------------------------------------------------------
 CHudBaseDeathNotice::CHudBaseDeathNotice( const char *pElementName ) :
-	CHudElement( pElementName ), BaseClass( NULL, "HudDeathNotice" )
+	CHudElement( pElementName ), BaseClass( nullptr, "HudDeathNotice" )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -502,7 +502,7 @@ void CHudBaseDeathNotice::FireGameEvent( IGameEvent *event )
 		else
 		{
 			m_DeathNotices[iMsg].bCrit= false;
-			m_DeathNotices[iMsg].iconCritDeath = NULL;
+			m_DeathNotices[iMsg].iconCritDeath = nullptr;
 		}
 
 		m_DeathNotices[iMsg].bLocalPlayerInvolved = bLocalPlayerInvolved;
@@ -662,7 +662,7 @@ void CHudBaseDeathNotice::FireGameEvent( IGameEvent *event )
 			return;
 		}
 
-		const char *pszMsgKey = NULL;
+		const char *pszMsgKey = nullptr;
 		int iEventType = event->GetInt( "eventtype" );
 
 		bool bIsMvM = TFGameRules() && TFGameRules()->IsMannVsMachineMode();
@@ -745,7 +745,7 @@ void CHudBaseDeathNotice::FireGameEvent( IGameEvent *event )
 		msg.bLocalPlayerInvolved = ( iScorer == GetLocalPlayerIndex() );
 		msg.iKillerID = iScorer;
 		msg.bCrit = false;
-		msg.iconCritDeath = NULL;
+		msg.iconCritDeath = nullptr;
 		msg.bSpecialScore = true;
 		
 		wchar_t wzCount[10];
@@ -778,7 +778,7 @@ void CHudBaseDeathNotice::FireGameEvent( IGameEvent *event )
 		msg.iKillerID = iKiller;
 		msg.iVictimID = iVictim;
 		msg.bCrit = false;
-		msg.iconCritDeath = NULL;
+		msg.iconCritDeath = nullptr;
 
 		wchar_t *pwzEventText = g_pVGuiLocalize->Find( "#TeamLeader_Kill" );
 		Assert( pwzEventText );

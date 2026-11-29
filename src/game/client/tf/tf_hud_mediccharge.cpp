@@ -79,7 +79,7 @@ static ResistIcons_t g_ResistIcons[MEDIGUN_NUM_RESISTS] =
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudMedicChargeMeter::CHudMedicChargeMeter( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudMedicCharge" )
+CHudMedicChargeMeter::CHudMedicChargeMeter( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudMedicCharge" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

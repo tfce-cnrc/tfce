@@ -152,7 +152,7 @@ void CBubbling::TurnOn()
 void CBubbling::TurnOff()
 {
 	m_state = 0;
-	SetThink( NULL );
+	SetThink( nullptr );
 	SetNextThink( TICK_NEVER_THINK );
 }
 
@@ -289,8 +289,8 @@ void CEnvTracer::Activate( void )
 {
 	BaseClass::Activate();
 
-	CBaseEntity *pEnd = gEntList.FindEntityByName( NULL, m_target );
-	if (pEnd != NULL)
+	CBaseEntity *pEnd = gEntList.FindEntityByName( nullptr, m_target );
+	if (pEnd != nullptr)
 	{
 		m_vecEnd = pEnd->GetLocalOrigin();
 		SetThink( &CEnvTracer::TracerThink );
@@ -453,7 +453,7 @@ CGib *CGibShooter::CreateGib ( void )
 {
 	ConVarRef violence_hgibs( "violence_hgibs" );
 	if ( violence_hgibs.IsValid() && !violence_hgibs.GetInt() )
-		return NULL;
+		return nullptr;
 
 	CGib *pGib = CREATE_ENTITY( CGib, "gib" );
 	pGib->Spawn( "models/gibs/hgibs.mdl" );
@@ -555,7 +555,7 @@ CBaseEntity *CGibShooter::SpawnGib( const Vector &vecShootDir, float flSpeed )
 				{
 					// Set gib velocity
 					Vector vVel		= vecShootDir * flSpeed;
-					pPhysicsObject->AddVelocity(&vVel, NULL);
+					pPhysicsObject->AddVelocity(&vVel, nullptr);
 
 					AngularImpulse torque;
 					torque.x = m_flGibAngVelocity * random->RandomFloat( 0.1f, 1.0f );
@@ -595,7 +595,7 @@ CBaseEntity *CGibShooter::SpawnGib( const Vector &vecShootDir, float flSpeed )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -622,7 +622,7 @@ void CGibShooter::ShootThink ( void )
 		if ( HasSpawnFlags(SF_GIBSHOOTER_REPEATABLE) )
 		{
 			m_iGibs = m_iGibCapacity;
-			SetThink ( NULL );
+			SetThink ( nullptr );
 			SetNextThink( gpGlobals->curtime );
 		}
 		else
@@ -754,7 +754,7 @@ CGib *CEnvShooter::CreateGib ( void )
 	{
 		// Tag an entity flame along with us
 		CEntityFlame *pFlame = CEntityFlame::Create( pGib, false );
-		if ( pFlame != NULL )
+		if ( pFlame != nullptr )
 		{
 			pFlame->SetLifetime( pGib->m_lifeTime );
 			pGib->SetFlame( pFlame );
@@ -848,7 +848,7 @@ CBaseEntity *CRotorWashShooter::DoWashPush( float flWashStartTime, const Vector 
 	if ( flWashStartTime == m_flLastWashStartTime )
 	{
 		if ( m_flNextGibTime > gpGlobals->curtime )
-			return NULL;
+			return nullptr;
 	}
 
 	m_flLastWashStartTime = flWashStartTime;
@@ -1149,7 +1149,7 @@ void CBlood::InputEmitBlood( inputdata_t &inputdata )
 		Vector start = BloodPosition( inputdata.pActivator );
 		trace_t tr;
 
-		UTIL_TraceLine( start, start + forward * BloodAmount() * 2, MASK_SOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &tr );
+		UTIL_TraceLine( start, start + forward * BloodAmount() * 2, MASK_SOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &tr );
 		if ( tr.fraction != 1.0 )
 		{
 			UTIL_BloodDecalTrace( &tr, Color() );
@@ -1187,11 +1187,11 @@ void CBlood::InputEmitBlood( inputdata_t &inputdata )
 //-----------------------------------------------------------------------------
 void CC_BloodSpray( const CCommand &args )
 {
-	CBaseEntity *pEnt = NULL;
-	while ( ( pEnt = gEntList.FindEntityGeneric( pEnt, args[1] ) ) != NULL )
+	CBaseEntity *pEnt = nullptr;
+	while ( ( pEnt = gEntList.FindEntityGeneric( pEnt, args[1] ) ) != nullptr )
 	{
 		Vector forward;
-		pEnt->GetVectors(&forward, NULL, NULL);
+		pEnt->GetVectors(&forward, nullptr, nullptr);
 		UTIL_BloodSpray( (forward * 4 ) + ( pEnt->EyePosition() + pEnt->WorldSpaceCenter() ) * 0.5f, forward, BLOOD_COLOR_RED, 4, FX_BLOODSPRAY_ALL );
 	}
 }
@@ -1403,7 +1403,7 @@ void CItemSoda::CanThink ( void )
 	AddSolidFlags( FSOLID_TRIGGER );
 	UTIL_SetSize ( this, Vector ( -8, -8, 0 ), Vector ( 8, 8, 8 ) );
 
-	SetThink ( NULL );
+	SetThink ( nullptr );
 	SetTouch ( &CItemSoda::CanTouch );
 }
 
@@ -1428,7 +1428,7 @@ void CItemSoda::CanTouch ( CBaseEntity *pOther )
 	AddSolidFlags( FSOLID_NOT_SOLID );
 	SetMoveType( MOVETYPE_NONE );
 	AddEffects( EF_NODRAW );
-	SetTouch ( NULL );
+	SetTouch ( nullptr );
 	SetThink ( &CItemSoda::SUB_Remove );
 	SetNextThink( gpGlobals->curtime );
 }
@@ -1688,7 +1688,7 @@ void CEmbers::EmberUse( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE 
 	//If we're not toggable, only allow one use
 	if ( !HasSpawnFlags( bitsSF_EMBERS_TOGGLE ) )
 	{
-		SetUse( NULL );
+		SetUse( nullptr );
 	}
 
 	//Handle it
@@ -2107,7 +2107,7 @@ void CEnvGunfire::Activate( void )
 	// Find my target
 	if (m_target != NULL_STRING)
 	{
-		m_hTarget = gEntList.FindEntityByName( NULL, m_target );
+		m_hTarget = gEntList.FindEntityByName( nullptr, m_target );
 	}
 
 	BaseClass::Activate();
@@ -2143,7 +2143,7 @@ void CEnvGunfire::UpdateTarget()
 //-----------------------------------------------------------------------------
 void CEnvGunfire::StopShooting()
 {
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -2219,7 +2219,7 @@ void CEnvGunfire::InputEnable( inputdata_t &inputdata )
 void CEnvGunfire::InputDisable( inputdata_t &inputdata )
 {
 	m_bDisabled = true;
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 //-----------------------------------------------------------------------------

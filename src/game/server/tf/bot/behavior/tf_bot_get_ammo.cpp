@@ -19,7 +19,7 @@ ConVar tf_bot_debug_ammo_scavenging( "tf_bot_debug_ammo_scavenging", "0", FCVAR_
 CTFBotGetAmmo::CTFBotGetAmmo( void )
 {
 	m_path.Invalidate();
-	m_ammo = NULL;
+	m_ammo = nullptr;
 	m_isGoalDispenser = false;
 }
 
@@ -31,7 +31,7 @@ public:
 	CAmmoFilter( CTFBot *me )
 	{
 		m_me = me;
-		m_ammoArea = NULL;
+		m_ammoArea = nullptr;
 	}
 
 	bool IsSelected( const CBaseEntity *constCandidate ) const override
@@ -106,8 +106,8 @@ public:
 
 
 //---------------------------------------------------------------------------------------------
-static CTFBot *s_possibleBot = NULL;
-static CHandle< CBaseEntity > s_possibleAmmo = NULL;
+static CTFBot *s_possibleBot = nullptr;
+static CHandle< CBaseEntity > s_possibleAmmo = nullptr;
 static int s_possibleFrame = 0;
 
 
@@ -127,7 +127,7 @@ bool CTFBotGetAmmo::IsPossible( CTFBot *me )
 	CAmmoFilter ammoFilter( me );
 
 	const CUtlVector< CHandle< CBaseEntity > > &staticAmmoVector = TFGameRules()->GetAmmoEntityVector();
-	CBaseEntity *closestAmmo = NULL;
+	CBaseEntity *closestAmmo = nullptr;
 	float closestAmmoTravelDistance = FLT_MAX;
 
 	for( i=0; i<staticAmmoVector.Count(); ++i )
@@ -157,8 +157,8 @@ bool CTFBotGetAmmo::IsPossible( CTFBot *me )
 	}
 
 	// append nearby dropped weapons
-	CBaseEntity *ammoPack = NULL;
-	while( ( ammoPack = gEntList.FindEntityByClassname( ammoPack, "tf_ammo_pack" ) ) != NULL )
+	CBaseEntity *ammoPack = nullptr;
+	while( ( ammoPack = gEntList.FindEntityByClassname( ammoPack, "tf_ammo_pack" ) ) != nullptr )
 	{
 		if ( ammoFilter.IsSelected( ammoPack ) )
 		{
@@ -205,7 +205,7 @@ ActionResult< CTFBot >	CTFBotGetAmmo::OnStart( CTFBot *me, Action< CTFBot > *pri
 	// if IsPossible() has already been called, use its cached data
 	if ( s_possibleFrame != gpGlobals->framecount || s_possibleBot != me )
 	{
-		if ( !IsPossible( me ) || s_possibleAmmo == NULL )
+		if ( !IsPossible( me ) || s_possibleAmmo == nullptr )
 		{
 			return Done( "Can't get ammo" );
 		}
@@ -241,7 +241,7 @@ ActionResult< CTFBot >	CTFBotGetAmmo::Update( CTFBot *me, float interval )
 		return Done( "My ammo is full" );
 	}
 
-	if ( m_ammo == NULL ) // || ( m_ammo->IsEffectActive( EF_NODRAW ) && !FClassnameIs( m_ammo, "func_regenerate" ) ) )
+	if ( m_ammo == nullptr ) // || ( m_ammo->IsEffectActive( EF_NODRAW ) && !FClassnameIs( m_ammo, "func_regenerate" ) ) )
 	{
 /*
 		// engineers try to gather all the metal they can

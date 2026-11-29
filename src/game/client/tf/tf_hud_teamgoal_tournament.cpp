@@ -32,7 +32,7 @@ DECLARE_HUDELEMENT( CHudTeamGoalTournament );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudTeamGoalTournament::CHudTeamGoalTournament( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudTeamGoalTournament" )
+CHudTeamGoalTournament::CHudTeamGoalTournament( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudTeamGoalTournament" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -70,7 +70,7 @@ C_TFTeam *GetTeamRoles( int iTeamRole )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -131,10 +131,10 @@ void CHudTeamGoalTournament::FireGameEvent( IGameEvent * event )
 //-----------------------------------------------------------------------------
 void CHudTeamGoalTournament::ApplySchemeSettings( IScheme *pScheme )
 {
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 	// load control settings...
-	LoadControlSettings( "resource/UI/HudTeamGoalTournament.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/HudTeamGoalTournament.res", nullptr, nullptr, pConditions );
 
 	BaseClass::ApplySchemeSettings( pScheme );
 
@@ -210,7 +210,7 @@ void CHudTeamGoalTournament::PrepareStopWatchString( wchar_t *pszString, CExRich
 	if ( m_text )
 	{
 		delete[] m_text;
-		m_text = NULL;
+		m_text = nullptr;
 	}
 
 	m_textRanges.RemoveAll();

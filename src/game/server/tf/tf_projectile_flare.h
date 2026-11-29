@@ -37,7 +37,7 @@ public:
 	~CTFProjectile_Flare();
 
 	// Creation.
-	static CTFProjectile_Flare *Create( CBaseEntity *pLauncher, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
+	static CTFProjectile_Flare *Create( CBaseEntity *pLauncher, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr );	
 	void	Spawn() override;
 	void	Precache() override;
 	int		GetWeaponID( void ) const override			{ return TF_WEAPON_FLAREGUN; }
@@ -59,7 +59,7 @@ public:
 
 	// IScorer interface
 	CBasePlayer *GetScorer( void ) override;
-	CBasePlayer *GetAssistant( void ) override { return NULL; }
+	CBasePlayer *GetAssistant( void ) override { return nullptr; }
 
 	void	SetScorer( CBaseEntity *pScorer );
 

@@ -46,7 +46,7 @@ public:
 	void			UpdateID( void );
 
 	virtual int		CalculateTargetIndex( C_TFPlayer *pLocalTFPlayer );
-	virtual wchar_t	*GetPrepend( void ) { return NULL; }
+	virtual wchar_t	*GetPrepend( void ) { return nullptr; }
 
 	int				GetTargetIndex( void ) { return m_iTargetEntIndex; }
 

@@ -54,7 +54,7 @@ public:
 			return (void *)m_HashTable[ handle ].data;
 		}
 
-		return NULL;
+		return nullptr;
 	}
 
 	void *CreateDataObject( const CBaseEntity *instance ) override
@@ -98,8 +98,8 @@ private:
 	{
 		HashEntry()
 		{
-			key = NULL;
-			data = NULL;
+			key = nullptr;
+			data = nullptr;
 		}
 
 		const CBaseEntity *key;

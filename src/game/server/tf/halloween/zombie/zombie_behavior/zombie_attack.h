@@ -15,7 +15,7 @@ public:
 	ActionResult< CZombie >	Update( CZombie *me, float interval ) override;
 
 	EventDesiredResult< CZombie > OnStuck( CZombie *me ) override;
-	EventDesiredResult< CZombie > OnContact( CZombie *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CZombie > OnContact( CZombie *me, CBaseEntity *other, CGameTrace *result = nullptr ) override;
 	EventDesiredResult< CZombie > OnOtherKilled( CZombie *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info ) override;
 
 	const char *GetName( void ) const override	{ return "Attack"; }		// return name of this action

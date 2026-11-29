@@ -65,7 +65,7 @@ public:
 	virtual void InputStartTouch( inputdata_t &inputdata );
 	virtual void InputEndTouch( inputdata_t &inputdata );
 
-	virtual bool UsesFilter( void ){ return ( m_hFilter.Get() != NULL ); }
+	virtual bool UsesFilter( void ){ return ( m_hFilter.Get() != nullptr ); }
 	virtual bool PassesTriggerFilters(CBaseEntity *pOther);
 	void StartTouch(CBaseEntity *pOther) override;
 	void EndTouch(CBaseEntity *pOther) override;

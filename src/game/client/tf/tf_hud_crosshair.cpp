@@ -94,7 +94,7 @@ void CHudTFCrosshair::LevelShutdown( void )
 	if ( m_pCrosshairMaterial )
 	{
 		delete m_pCrosshairMaterial;
-		m_pCrosshairMaterial = NULL;
+		m_pCrosshairMaterial = nullptr;
 	}
 	
 	m_flTimeToHideUntil = -1.f;
@@ -132,7 +132,7 @@ void CHudTFCrosshair::Paint()
 		return;
 
 	const char *crosshairfile = cl_crosshair_file.GetString();
-	if ( ( crosshairfile == NULL ) || ( Q_stricmp( m_szPreviousCrosshair, crosshairfile ) != 0 ) )
+	if ( ( crosshairfile == nullptr ) || ( Q_stricmp( m_szPreviousCrosshair, crosshairfile ) != 0 ) )
 	{
 		char buf[256];
 		Q_snprintf( buf, sizeof(buf), "vgui/crosshairs/%s", crosshairfile );

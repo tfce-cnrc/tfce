@@ -66,7 +66,7 @@ public:
 	void Dump() const;
 
 private:
-	static const char *StringOrNull( const CUtlString &str ) { return str.IsEmpty() ? NULL : str.Get(); }
+	static const char *StringOrNull( const CUtlString &str ) { return str.IsEmpty() ? nullptr : str.Get(); }
 
 	CUtlString m_strMapName;
 	EMapMetadataSource m_eSource;

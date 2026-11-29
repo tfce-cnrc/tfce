@@ -174,7 +174,7 @@ inline const CUtlVector< CTFNavArea * > *CTFNavMesh::GetSpawnRoomAreas( int team
 		return &m_blueSpawnRoomAreaVector;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 inline const CUtlVector< CTFNavArea * > *CTFNavMesh::GetSpawnRoomExitAreas( int team ) const
@@ -189,14 +189,14 @@ inline const CUtlVector< CTFNavArea * > *CTFNavMesh::GetSpawnRoomExitAreas( int 
 		return &m_blueSpawnRoomExitAreaVector;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 inline const CUtlVector< CTFNavArea * > *CTFNavMesh::GetControlPointAreas( int pointIndex ) const
 {
 	if ( pointIndex < 0 || pointIndex >= MAX_CONTROL_POINTS )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	return &m_controlPointAreaVector[ pointIndex ];
@@ -206,7 +206,7 @@ inline CTFNavArea *CTFNavMesh::GetControlPointCenterArea( int pointIndex ) const
 {
 	if ( pointIndex < 0 || pointIndex >= MAX_CONTROL_POINTS )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	return m_controlPointCenterAreaVector[ pointIndex ];

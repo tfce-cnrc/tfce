@@ -49,7 +49,7 @@ ActionResult< CTFBot >	CTFBotCapturePoint::Update( CTFBot *me, float interval )
 
 	CTeamControlPoint *point = me->GetMyControlPoint();
 
-	if ( point == NULL )
+	if ( point == nullptr )
 	{
 		const float roamTime = 10.0f;
 		return SuspendFor( new CTFBotSeekAndDestroy( roamTime ), "Seek and destroy until a point becomes available" );

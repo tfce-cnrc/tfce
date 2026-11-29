@@ -42,7 +42,7 @@ void CZombieSpawner::Spawn()
 
 void CZombieSpawner::Think()
 {
-	m_activeZombies.FindAndFastRemove( NULL );
+	m_activeZombies.FindAndFastRemove( nullptr );
 
 	if ( m_bEnabled && ( ( m_bInfiniteZombies && m_activeZombies.Count() < m_nMaxActiveZombies ) || ( !m_bInfiniteZombies && m_nSpawned < m_nMaxActiveZombies ) ) )
 	{
@@ -52,7 +52,7 @@ void CZombieSpawner::Think()
 		{
 			nZombieTeam = nSpawnerTeam;
 		}
-		CZombie *pZombie = CZombie::SpawnAtPos( GetAbsOrigin(), m_flZombieLifeTime, nZombieTeam, NULL, (CZombie::SkeletonType_t)m_nSkeletonType );
+		CZombie *pZombie = CZombie::SpawnAtPos( GetAbsOrigin(), m_flZombieLifeTime, nZombieTeam, nullptr, (CZombie::SkeletonType_t)m_nSkeletonType );
 		if ( pZombie )
 		{
 			m_nSpawned++;

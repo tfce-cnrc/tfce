@@ -116,9 +116,9 @@ public:
 	// [menglish] Save server information shown to the client in a persistent place
 	//=============================================================================
 	 
-	wchar_t* GetServerName() override { return NULL; }
+	wchar_t* GetServerName() override { return nullptr; }
 	void SetServerName(wchar_t* name) override {}
-	wchar_t* GetMapName() override { return NULL; }
+	wchar_t* GetMapName() override { return nullptr; }
 	void SetMapName(wchar_t* name) override {}
 	 
 	//=============================================================================

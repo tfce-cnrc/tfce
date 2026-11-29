@@ -89,7 +89,7 @@ public:
 
 	static bool IsThereAContext()
 	{
-		return s_pHead != NULL;
+		return s_pHead != nullptr;
 	}
 
 	static bool IsExtrapolationAllowed()
@@ -180,14 +180,14 @@ struct CInterpolatedVarEntryBase
 {
 	CInterpolatedVarEntryBase()
 	{
-		value = NULL;
+		value = nullptr;
 		count = 0;
 		changetime = 0;
 	}
 	~CInterpolatedVarEntryBase()
 	{
 		delete[] value;
-		value = NULL;
+		value = nullptr;
 	}
 
 	// This will transfer the data from another varentry.  This is used to avoid allocation
@@ -198,7 +198,7 @@ struct CInterpolatedVarEntryBase
 		value = src.value;
 		count = src.count;
 		changetime = src.changetime;
-		src.value = 0;
+		src.value = nullptr;
 		src.count = 0;
 	}
 
@@ -258,7 +258,7 @@ struct CInterpolatedVarEntryBase
 	void DeleteEntry()
 	{
 		delete[] value;
-		value = NULL;
+		value = nullptr;
 		count = 0;
 	}
 
@@ -307,7 +307,7 @@ class CSimpleRingBuffer
 public:
 	CSimpleRingBuffer( int startSize = 4 )
 	{
-		m_pElements = 0;
+		m_pElements = nullptr;
 		m_maxElement = 0;
 		m_firstElement = 0;
 		m_count = 0;
@@ -317,7 +317,7 @@ public:
 	~CSimpleRingBuffer()
 	{
 		delete[] m_pElements;
-		m_pElements = NULL;
+		m_pElements = nullptr;
 	}
 
 	inline int Count() const { return m_count; }
@@ -579,13 +579,13 @@ template< typename Type, bool IS_ARRAY >
 inline CInterpolatedVarArrayBase<Type, IS_ARRAY>::CInterpolatedVarArrayBase( const char *pDebugName )
 {
 	m_pDebugName = pDebugName;
-	m_pValue = NULL;
+	m_pValue = nullptr;
 	m_fType = LATCH_ANIMATION_VAR;
 	m_InterpolationAmount = 0.0f;
 	m_nMaxCount = 0;
 	m_LastNetworkedTime = 0;
-	m_LastNetworkedValue = NULL;
-	m_bLooping = NULL;
+	m_LastNetworkedValue = nullptr;
+	m_bLooping = nullptr;
 	m_bDebug = false;
 }
 
@@ -886,7 +886,7 @@ template< typename Type, bool IS_ARRAY >
 inline bool CInterpolatedVarArrayBase<Type, IS_ARRAY>::GetInterpolationInfo( float currentTime, int *pNewer, int *pOlder, int *pOldest )
 {
 	CInterpolationInfo info;
-	bool result = GetInterpolationInfo( &info, currentTime, m_InterpolationAmount, NULL );
+	bool result = GetInterpolationInfo( &info, currentTime, m_InterpolationAmount, nullptr );
 
 	if (pNewer)
 		*pNewer = (int)info.newer;
@@ -1075,7 +1075,7 @@ template< typename Type, bool IS_ARRAY >
 void CInterpolatedVarArrayBase<Type, IS_ARRAY>::GetDerivative_SmoothVelocity( Type *pOut, float currentTime )
 {
 	CInterpolationInfo info;
-	if (!GetInterpolationInfo( &info, currentTime, m_InterpolationAmount, NULL ))
+	if (!GetInterpolationInfo( &info, currentTime, m_InterpolationAmount, nullptr ))
 		return;
 
 	CVarHistory &history = m_VarHistory;
@@ -1246,7 +1246,7 @@ inline Type	*CInterpolatedVarArrayBase<Type, IS_ARRAY>::GetHistoryValue( int ind
 	else
 	{
 		changetime = 0.0f;
-		return NULL;
+		return nullptr;
 	}
 }
 
@@ -1573,7 +1573,7 @@ template< typename Type >
 class CInterpolatedVar : public CInterpolatedVarArrayBase< Type, false >
 {
 public:
-	CInterpolatedVar( const char *pDebugName = NULL )
+	CInterpolatedVar( const char *pDebugName = nullptr )
 		: CInterpolatedVarArrayBase< Type, false >(pDebugName) 
 	{
 		this->SetMaxCount( 1 );

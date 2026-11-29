@@ -67,7 +67,7 @@ static AttributeLookup s_TFAttributeTable[] =
 	{ "WITH_FOURTH_POINT", TF_NAV_WITH_FOURTH_POINT },
 	{ "WITH_FIFTH_POINT", TF_NAV_WITH_FIFTH_POINT },
 
-	{ NULL, TF_NAV_INVALID }
+	{ nullptr, TF_NAV_INVALID }
 };
 
 
@@ -86,7 +86,7 @@ static int AttributeAutocomplete( const char *input, char commands[ COMMAND_COMP
 	
 	// skip to start of argument
 	char *partialArg = Q_strrchr( command, ' ' );
-	if ( partialArg == NULL )
+	if ( partialArg == nullptr )
 	{
 		return 0;
 	}
@@ -146,7 +146,7 @@ const char *TFAttributeToName( TFNavAttributeType attribute )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 

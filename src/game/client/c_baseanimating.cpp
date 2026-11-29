@@ -306,26 +306,26 @@ void C_ClientRagdoll::OnRestore( void )
 {
 	CStudioHdr *hdr = GetModelPtr();
 
-	if ( hdr == NULL )
+	if ( hdr == nullptr )
 	{
 		const char *pModelName = STRING( GetModelName() );
 		SetModel( pModelName );
 
 		hdr = GetModelPtr();
 
-		if ( hdr == NULL )
+		if ( hdr == nullptr )
 			return;
 	}
 	
-	if ( m_pRagdoll == NULL )
+	if ( m_pRagdoll == nullptr )
 		 return;
 
 	ragdoll_t *pRagdollT = m_pRagdoll->GetRagdoll();
 
-	if ( pRagdollT == NULL || pRagdollT->list[0].pObject == NULL )
+	if ( pRagdollT == nullptr || pRagdollT->list[0].pObject == nullptr )
 	{
 		m_bReleaseRagdoll = true;
-		m_pRagdoll = NULL;
+		m_pRagdoll = nullptr;
 		Assert( !"Attempted to restore a ragdoll without physobjects!" );
 		return;
 	}
@@ -343,10 +343,10 @@ void C_ClientRagdoll::OnRestore( void )
 		SetEffectEntity( pNewFireChild );
 	}
 
-	VPhysicsSetObject( NULL );
+	VPhysicsSetObject( nullptr );
 	VPhysicsSetObject( pRagdollT->list[0].pObject );
 
-	SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+	SetupBones( nullptr, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
 
 	pRagdollT->list[0].parentIndex = -1;
 	pRagdollT->list[0].originParentSpace.Init();
@@ -419,7 +419,7 @@ void C_ClientRagdoll::HandleAnimatedFriction( void )
 	if ( m_iFrictionAnimState == RAGDOLL_FRICTION_OFF )
 		 return;
 
-	ragdoll_t *pRagdollT = NULL;
+	ragdoll_t *pRagdollT = nullptr;
 	int iBoneCount = 0;
 
 	if ( m_pRagdoll )
@@ -429,7 +429,7 @@ void C_ClientRagdoll::HandleAnimatedFriction( void )
 
 	}
 
-	if ( pRagdollT == NULL )
+	if ( pRagdollT == nullptr )
 		 return;
 	
 	switch ( m_iFrictionAnimState )
@@ -682,9 +682,9 @@ C_BaseAnimating::C_BaseAnimating() :
 
 	m_nPrevSequence = -1;
 	m_nRestoreSequence = -1;
-	m_pRagdoll		= NULL;
+	m_pRagdoll		= nullptr;
 	m_builtRagdoll = false;
-	m_hitboxBoneCacheHandle = 0;
+	m_hitboxBoneCacheHandle = nullptr;
 	int i;
 	for ( i = 0; i < ARRAYSIZE( m_flEncodedController ); i++ )
 	{
@@ -701,13 +701,13 @@ C_BaseAnimating::C_BaseAnimating() :
 	m_vecPreRagdollMaxs = vec3_origin;
 
 	m_bStoreRagdollInfo = false;
-	m_pRagdollInfo = NULL;
+	m_pRagdollInfo = nullptr;
 
 	m_flPlaybackRate = 1.0f;
 
 	m_nEventSequence = -1;
 
-	m_pIk = NULL;
+	m_pIk = nullptr;
 
 	// Assume false.  Derived classes might fill in a receive table entry
 	// and in that case this would show up as true
@@ -723,7 +723,7 @@ C_BaseAnimating::C_BaseAnimating() :
 
 	m_iEyeAttachment = 0;
 
-	m_pStudioHdr = NULL;
+	m_pStudioHdr = nullptr;
 	m_hStudioHdr = MDLHANDLE_INVALID;
 
 	m_bReceivedSequence = false;
@@ -731,7 +731,7 @@ C_BaseAnimating::C_BaseAnimating() :
 	m_boneIndexAttached = -1;
 	m_flOldModelScale = 0.0f;
 
-	m_pAttachedTo = NULL;
+	m_pAttachedTo = nullptr;
 
 	m_bDynamicModelAllowed = false;
 	m_bDynamicModelPending = false;
@@ -759,18 +759,18 @@ C_BaseAnimating::~C_BaseAnimating()
 	Assert( !m_pRagdoll );
 
 	delete m_pRagdollInfo;
-	m_pRagdollInfo = NULL;
+	m_pRagdollInfo = nullptr;
 
 	delete m_pIk;
-	m_pIk = NULL;
+	m_pIk = nullptr;
 
 	delete m_pBoneMergeCache;
-	m_pBoneMergeCache = NULL;
+	m_pBoneMergeCache = nullptr;
 
 	Studio_DestroyBoneCache( m_hitboxBoneCacheHandle );
 
 	delete m_pJiggleBones;
-	m_pJiggleBones = NULL;
+	m_pJiggleBones = nullptr;
 
 	InvalidateMdlCache();
 
@@ -781,7 +781,7 @@ C_BaseAnimating::~C_BaseAnimating()
 	if ( m_pAttachedTo )
 	{
 		m_pAttachedTo->RemoveBoneAttachment( this );
-		m_pAttachedTo = NULL;
+		m_pAttachedTo = nullptr;
 	}
 }
 
@@ -921,7 +921,7 @@ void C_BaseAnimating::LockStudioHdr()
 	
 	AUTO_LOCK( m_StudioHdrInitLock );
 
-	if ( m_hStudioHdr != MDLHANDLE_INVALID || m_pStudioHdr != NULL )
+	if ( m_hStudioHdr != MDLHANDLE_INVALID || m_pStudioHdr != nullptr )
 	{
 		Assert( m_pStudioHdr ? m_pStudioHdr->GetRenderHdr() == mdlcache->GetStudioHdr(m_hStudioHdr) : m_hStudioHdr == MDLHANDLE_INVALID );
 		return;
@@ -974,7 +974,7 @@ void C_BaseAnimating::UnlockStudioHdr()
 		m_hStudioHdr = MDLHANDLE_INVALID;
 
 		delete m_pStudioHdr;
-		m_pStudioHdr = NULL;
+		m_pStudioHdr = nullptr;
 	}
 }
 
@@ -1005,7 +1005,7 @@ CStudioHdr *C_BaseAnimating::OnNewModel()
 	if (m_pJiggleBones)
 	{
 		delete m_pJiggleBones;
-		m_pJiggleBones = NULL;
+		m_pJiggleBones = nullptr;
 	}
 
 	if ( m_bDynamicModelPending )
@@ -1017,7 +1017,7 @@ CStudioHdr *C_BaseAnimating::OnNewModel()
 	m_AutoRefModelIndex.Clear();
 
 	if ( !GetModel() || modelinfo->GetModelType( GetModel() ) != mod_studio )
-		return NULL;
+		return nullptr;
 
 	// Reference (and thus start loading) dynamic model
 	int nNewIndex = m_nModelIndex;
@@ -1041,23 +1041,23 @@ CStudioHdr *C_BaseAnimating::OnNewModel()
 	{
 		// Called while dynamic model still loading -> new model, clear deferred state
 		m_bResetSequenceInfoOnLoad = false;
-		return NULL;
+		return nullptr;
 	}
 
 	CStudioHdr *hdr = GetModelPtr();
-	if (hdr == NULL)
-		return NULL;
+	if (hdr == nullptr)
+		return nullptr;
 
 	InvalidateBoneCache();
 	if ( m_pBoneMergeCache )
 	{
 		delete m_pBoneMergeCache;
-		m_pBoneMergeCache = NULL;
+		m_pBoneMergeCache = nullptr;
 		// recreated in BuildTransformations
 	}
 
 	Studio_DestroyBoneCache( m_hitboxBoneCacheHandle );
-	m_hitboxBoneCacheHandle = 0;
+	m_hitboxBoneCacheHandle = nullptr;
 
 	// Make sure m_CachedBones has space.
 	if ( m_CachedBoneData.Count() != hdr->numbones() )
@@ -1074,7 +1074,7 @@ CStudioHdr *C_BaseAnimating::OnNewModel()
 	if (m_pIk)
 	{
 		delete m_pIk;
-		m_pIk = NULL;
+		m_pIk = nullptr;
 	}
 
 	// Don't reallocate unless a different size. 
@@ -1190,7 +1190,7 @@ void C_BaseAnimating::GetBonePosition ( int iBone, Vector &origin, QAngle &angle
 void C_BaseAnimating::GetBoneTransform( int iBone, matrix3x4_t &pBoneToWorld )
 {
 	Assert( GetModelPtr() && iBone >= 0 && iBone < GetModelPtr()->numbones() );
-	CBoneCache *pcache = GetBoneCache( NULL );
+	CBoneCache *pcache = GetBoneCache( nullptr );
 
 	matrix3x4_t *pmatrix = pcache->GetCachedBone( iBone );
 
@@ -1362,7 +1362,7 @@ float C_BaseAnimating::GetPoseParameter( int iPoseParameter )
 {
 	CStudioHdr *pStudioHdr = GetModelPtr();
 
-	if ( pStudioHdr == NULL )
+	if ( pStudioHdr == nullptr )
 		return 0.0f;
 
 	if ( pStudioHdr->GetNumPoseParameters() < iPoseParameter )
@@ -1471,7 +1471,7 @@ void C_BaseAnimating::BuildTransformations( CStudioHdr *hdr, Vector *pos, Quater
 		else
 		{
 			delete m_pBoneMergeCache;
-			m_pBoneMergeCache = NULL;
+			m_pBoneMergeCache = nullptr;
 		}
 	}
 
@@ -1647,7 +1647,7 @@ void C_BaseAnimating::CreateUnragdollInfo( C_BaseAnimating *pRagdoll )
 	}
 
 	// Now do the current bone setup
-	pRagdoll->SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+	pRagdoll->SetupBones( nullptr, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
 
 	matrix3x4_t parentTransform;
 	QAngle newAngles( 0, pRagdoll->GetAbsAngles()[YAW], 0 );
@@ -1896,7 +1896,7 @@ void C_BaseAnimating::ChildLayerBlend( Vector pos[], Quaternion q[], float curre
 
 				// FIXME: needs some kind of sequence
 				// merge over whatever bones the childs sequence modifies
-				childBoneSetup.AccumulatePose( childPos, childQ, 0, GetCycle(), 1.0, currentTime, NULL );
+				childBoneSetup.AccumulatePose( childPos, childQ, 0, GetCycle(), 1.0, currentTime, nullptr );
 
 				// copy the result back into the parents bones
 				pChildAnimating->m_pBoneMergeCache->CopyChildToParent( childPos, childQ, pos, q, boneMask );
@@ -2050,7 +2050,7 @@ bool C_BaseAnimating::CalcAttachments()
 
 
 	// Make sure m_CachedBones is valid.
-	return SetupBones( NULL, -1, BONE_USED_BY_ATTACHMENT, gpGlobals->curtime );
+	return SetupBones( nullptr, -1, BONE_USED_BY_ATTACHMENT, gpGlobals->curtime );
 }
 
 bool C_BaseAnimating::ShouldFlipViewModel()
@@ -2289,8 +2289,8 @@ CBoneCache *C_BaseAnimating::GetBoneCache( CStudioHdr *pStudioHdr )
 		if ( (pcache->m_boneMask & boneMask) != boneMask )
 		{
 			Studio_DestroyBoneCache( m_hitboxBoneCacheHandle );
-			m_hitboxBoneCacheHandle = 0;
-			pcache = NULL;
+			m_hitboxBoneCacheHandle = nullptr;
+			pcache = nullptr;
 		}
 	}
 
@@ -2299,7 +2299,7 @@ CBoneCache *C_BaseAnimating::GetBoneCache( CStudioHdr *pStudioHdr )
 	Assert(pStudioHdr);
 
 	C_BaseAnimating::PushAllowBoneAccess( true, false, "GetBoneCache" );
-	SetupBones( NULL, -1, boneMask, gpGlobals->curtime );
+	SetupBones( nullptr, -1, boneMask, gpGlobals->curtime );
 	C_BaseAnimating::PopBoneAccess( "GetBoneCache" );
 
 	if ( pcache )
@@ -2380,7 +2380,7 @@ void C_BaseAnimating::UpdateIKLocks( float currentTime )
 		if (pTarget->GetOwner() != -1)
 		{
 			C_BaseEntity *pOwner = cl_entitylist->GetEnt( pTarget->GetOwner() );
-			if (pOwner != NULL)
+			if (pOwner != nullptr)
 			{
 				pTarget->UpdateOwner( pOwner->entindex(), pOwner->GetAbsOrigin(), pOwner->GetAbsAngles() );
 			}				
@@ -2413,7 +2413,7 @@ void C_BaseAnimating::CalculateIKLocks( float currentTime )
 
 	// FIXME: trace based on gravity or trace based on angles?
 	Vector up;
-	AngleVectors( GetRenderAngles(), NULL, NULL, &up );
+	AngleVectors( GetRenderAngles(), nullptr, nullptr, &up );
 
 	// FIXME: check number of slots?
 	float minHeight = FLT_MAX;
@@ -2448,7 +2448,7 @@ void C_BaseAnimating::CalculateIKLocks( float currentTime )
 				ray.Init( p1, p2, Vector(-r,-r,0), Vector(r,r,r*2) );
 				enginetrace->TraceRay( ray, PhysicsSolidMaskForEntity(), &traceFilter, &trace );
 
-				if ( trace.m_pEnt != NULL && trace.m_pEnt->GetMoveType() == MOVETYPE_PUSH )
+				if ( trace.m_pEnt != nullptr && trace.m_pEnt->GetMoveType() == MOVETYPE_PUSH )
 				{
 					pTarget->SetOwner( trace.m_pEnt->entindex(), trace.m_pEnt->GetAbsOrigin(), trace.m_pEnt->GetAbsAngles() );
 				}
@@ -2574,12 +2574,12 @@ void C_BaseAnimating::CalculateIKLocks( float currentTime )
 
 		case IK_ATTACHMENT:
 			{
-				C_BaseEntity *pEntity = NULL;
+				C_BaseEntity *pEntity = nullptr;
 				float flDist = pTarget->est.radius;
 
 				// FIXME: make entity finding sticky!
 				// FIXME: what should the radius check be?
-				for ( CEntitySphereQuery sphere( pTarget->est.pos, 64 ); ( pEntity = sphere.GetCurrentEntity() ) != NULL; sphere.NextEntity() )
+				for ( CEntitySphereQuery sphere( pTarget->est.pos, 64 ); ( pEntity = sphere.GetCurrentEntity() ) != nullptr; sphere.NextEntity() )
 				{
 					C_BaseAnimating *pAnim = pEntity->GetBaseAnimating( );
 					if (!pAnim)
@@ -2702,7 +2702,7 @@ ConVar cl_threaded_bone_setup("cl_threaded_bone_setup", "0", FCVAR_DEVELOPMENTON
 static void SetupBonesOnBaseAnimating( C_BaseAnimating *&pBaseAnimating )
 {
 	if ( !pBaseAnimating->GetMoveParent() )
-		pBaseAnimating->SetupBones( NULL, -1, -1, gpGlobals->curtime );
+		pBaseAnimating->SetupBones( nullptr, -1, -1, gpGlobals->curtime );
 }
 
 static void PreThreadedBoneSetup()
@@ -2759,7 +2759,7 @@ bool C_BaseAnimating::SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, i
 	// purpose of this dev warning, I'm including this comment block.
 	//=============================================================================
 
-	if ( pBoneToWorldOut != NULL && !IsBoneAccessAllowed() )
+	if ( pBoneToWorldOut != nullptr && !IsBoneAccessAllowed() )
 	{
 		static float lastWarning = 0.0f;
 
@@ -2910,7 +2910,7 @@ bool C_BaseAnimating::SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, i
 				if ( m_pIk )
 				{
 					delete m_pIk;
-					m_pIk = NULL;
+					m_pIk = nullptr;
 				}
 			}
 
@@ -2990,15 +2990,15 @@ C_BaseAnimating* C_BaseAnimating::FindFollowedEntity()
 	C_BaseEntity *follow = GetFollowedEntity();
 
 	if ( !follow )
-		return NULL;
+		return nullptr;
 
 	if ( follow->IsDormant() )
-		return NULL;
+		return nullptr;
 
 	if ( !follow->GetModel() )
 	{
 		Warning( "mod_studio: MOVETYPE_FOLLOW with no model.\n" );
-		return NULL;
+		return nullptr;
 	}
 
 	if ( modelinfo->GetModelType( follow->GetModel() ) != mod_studio )
@@ -3007,7 +3007,7 @@ C_BaseAnimating* C_BaseAnimating::FindFollowedEntity()
 			modelinfo->GetModelName( GetModel() ), 
 			modelinfo->GetModelName( follow->GetModel() ), 
 			modelinfo->GetModelType( follow->GetModel() ) );
-		return NULL;
+		return nullptr;
 	}
 
 	return assert_cast< C_BaseAnimating* >( follow );
@@ -3035,7 +3035,7 @@ struct BoneAccess
 	{
 		bAllowBoneAccessForNormalModels = false;
 		bAllowBoneAccessForViewModels = false;
-		tag = NULL;
+		tag = nullptr;
 	}
 
 	bool bAllowBoneAccessForNormalModels;
@@ -3168,7 +3168,7 @@ int C_BaseAnimating::DrawModel( int flags )
 		}
 
 		if ( ( flags & ( STUDIO_SSAODEPTHTEXTURE | STUDIO_SHADOWDEPTHTEXTURE ) ) == 0 &&
-			g_pStudioStatsEntity != NULL && g_pStudioStatsEntity == GetClientRenderable() )
+			g_pStudioStatsEntity != nullptr && g_pStudioStatsEntity == GetClientRenderable() )
 		{
 			extraFlags |= STUDIO_GENERATE_STATS;
 		}
@@ -3288,12 +3288,12 @@ void C_BaseAnimating::DoInternalDrawModel( ClientModelRenderInfo_t *pInfo, DrawM
 				static color32 debugColor = {0,255,255,0};
 				matrix3x4_t matrix;
 				AngleMatrix( GetAbsAngles(), GetAbsOrigin(), matrix );
-				engine->DebugDrawPhysCollide( pCollide->solids[0], NULL, matrix, debugColor );
+				engine->DebugDrawPhysCollide( pCollide->solids[0], nullptr, matrix, debugColor );
 				if ( VPhysicsGetObject() )
 				{
 					static color32 debugColorPhys = {255,0,0,0};
 					VPhysicsGetObject()->GetPositionMatrix( &matrix );
-					engine->DebugDrawPhysCollide( pCollide->solids[0], NULL, matrix, debugColorPhys );
+					engine->DebugDrawPhysCollide( pCollide->solids[0], nullptr, matrix, debugColorPhys );
 				}
 			}
 		}
@@ -3307,7 +3307,7 @@ class MaterialOverrideRestore
 public:
 	MaterialOverrideRestore() 
 	: m_bRestore( false )
-	, m_pOverrideMaterial( NULL )
+	, m_pOverrideMaterial( nullptr )
 	, m_nOverrideType( OVERRIDE_NORMAL )
 	{ }
 
@@ -3361,7 +3361,7 @@ int C_BaseAnimating::InternalDrawModel( int flags )
 				{
 					if ( pMiscItemView->GetStaticData()->GetTauntData() )
 					{
-						bIgnoreOverride = pMiscItemView->GetStaticData()->GetTauntData()->GetProp( iClass ) != NULL;
+						bIgnoreOverride = pMiscItemView->GetStaticData()->GetTauntData()->GetProp( iClass ) != nullptr;
 					}
 				}
 			}
@@ -3372,20 +3372,20 @@ int C_BaseAnimating::InternalDrawModel( int flags )
 	{
 		// If there is some other material override, it's probably the client asking for us to render invuln or the 
 		// spy cloaking. Those are way more important than ours, so do them instead.
-		IMaterial* pOverrideMaterial = NULL;
+		IMaterial* pOverrideMaterial = nullptr;
 		OverrideType_t nDontcare = OVERRIDE_NORMAL;
 		modelrender->GetMaterialOverride( &pOverrideMaterial, &nDontcare );
 
-		bIgnoreOverride = ( pOverrideMaterial != NULL );
+		bIgnoreOverride = ( pOverrideMaterial != nullptr );
 	}
 
 	IMaterial* pOverrideMaterial = GetEconWeaponMaterialOverride( GetTeamNumber() );
 
-	bool bUseOverride = !bIgnoreOverride && pOverrideMaterial != NULL;
+	bool bUseOverride = !bIgnoreOverride && pOverrideMaterial != nullptr;
 	if ( bUseOverride && ( flags & STUDIO_RENDER ) )
 	{
 		// Set us up to restore properly on exit
-		overrideRestore.RestoreOverride( NULL, OVERRIDE_NORMAL );
+		overrideRestore.RestoreOverride( nullptr, OVERRIDE_NORMAL );
 
 		modelrender->ForcedMaterialOverride( pOverrideMaterial );
 		flags |= STUDIO_NO_OVERRIDE_FOR_ATTACH; // Don't apply override materials to attachments. 
@@ -3444,8 +3444,8 @@ int C_BaseAnimating::InternalDrawModel( int flags )
 	}
 
 	DrawModelState_t state;
-	matrix3x4_t *pBoneToWorld = NULL;
-	bool bMarkAsDrawn = modelrender->DrawModelSetup( *pInfo, &state, NULL, &pBoneToWorld );
+	matrix3x4_t *pBoneToWorld = nullptr;
+	bool bMarkAsDrawn = modelrender->DrawModelSetup( *pInfo, &state, nullptr, &pBoneToWorld );
 	
 	// Scale the base transform if we don't have a bone hierarchy
 	if ( IsModelScaled() )
@@ -3461,7 +3461,7 @@ int C_BaseAnimating::InternalDrawModel( int flags )
 		}
 	}
 
-	DoInternalDrawModel( pInfo, ( bMarkAsDrawn && ( pInfo->flags & STUDIO_RENDER ) ) ? &state : NULL, pBoneToWorld );
+	DoInternalDrawModel( pInfo, ( bMarkAsDrawn && ( pInfo->flags & STUDIO_RENDER ) ) ? &state : nullptr, pBoneToWorld );
 
 	OnPostInternalDrawModel( pInfo );
 
@@ -4389,7 +4389,7 @@ void C_BaseAnimating::ResetLatched( void )
 	if ( m_pIk )
 	{
 		delete m_pIk;
-		m_pIk = NULL;
+		m_pIk = nullptr;
 	}
 
 	BaseClass::ResetLatched();
@@ -4751,8 +4751,8 @@ C_BaseAnimating *C_BaseAnimating::CreateRagdollCopy()
 	//That way the server side version of this entity can go away. 
 	//Plus we can hook save/restore code to these ragdolls so they don't fall on restore anymore.
 	C_ClientRagdoll *pRagdoll = new C_ClientRagdoll( false );
-	if ( pRagdoll == NULL )
-		return NULL;
+	if ( pRagdoll == nullptr )
+		return nullptr;
 
 	TermRopes();
 
@@ -4762,7 +4762,7 @@ C_BaseAnimating *C_BaseAnimating::CreateRagdollCopy()
 	if ( pRagdoll->InitializeAsClientEntity( pModelName, RENDER_GROUP_OPAQUE_ENTITY ) == false )
 	{
 		pRagdoll->Release();
-		return NULL;
+		return nullptr;
 	}
 
 	// move my current model instance to the ragdoll's so decals are preserved.
@@ -4832,7 +4832,7 @@ C_BaseAnimating *C_BaseAnimating::BecomeRagdollOnClient()
 			Warning( "C_BaseAnimating::BecomeRagdollOnClient failed. pRagdoll:%p bInitBoneArrays:%d bInitAsClient:%d\n",
 					 pRagdoll, bInitBoneArrays, bInitAsClient );
 			pRagdoll->Release();
-			return NULL;
+			return nullptr;
 		}
 	}
 
@@ -4982,7 +4982,7 @@ void C_BaseAnimating::OnDataChanged( DataUpdateType_t updateType )
 	//HACKHACK!!!
 	if ( m_nRenderFX == kRenderFxRagdoll && m_builtRagdoll == true )
 	{
-		if ( m_pRagdoll == NULL )
+		if ( m_pRagdoll == nullptr )
 			 AddEffects( EF_NODRAW );
 	}
 
@@ -5000,7 +5000,7 @@ void C_BaseAnimating::OnDataChanged( DataUpdateType_t updateType )
 		Msg( "delete ragdoll due to nointerp\n" );
 		// Remove ragdoll info
 		delete m_pRagdollInfo;
-		m_pRagdollInfo = NULL;
+		m_pRagdollInfo = nullptr;
 	}
 }
 
@@ -5186,7 +5186,7 @@ bool C_BaseAnimating::TestHitboxes( const Ray_t &ray, unsigned int fContentsMask
 			IPhysicsObject *pReplace = m_pRagdoll->GetElement( tr.physicsbone );
 			if ( pReplace )
 			{
-				VPhysicsSetObject( NULL );
+				VPhysicsSetObject( nullptr );
 				VPhysicsSetObject( pReplace );
 			}
 		}
@@ -5559,7 +5559,7 @@ int C_BaseAnimating::FindTransitionSequence( int iCurrentSequence, int iGoalSequ
 		return -1;
 	}
 
-	if (piDir == NULL)
+	if (piDir == nullptr)
 	{
 		int iDir = 1;
 		int sequence = ::FindTransitionSequence( hdr, iCurrentSequence, iGoalSequence, &iDir );
@@ -5848,13 +5848,13 @@ void C_BaseAnimating::ClearRagdoll()
 		// That is to say: it is vital that the member be cleared out
 		// BEFORE the delete occurs.
 		CRagdoll * RESTRICT pDoomed = m_pRagdoll;
-		m_pRagdoll = NULL;
+		m_pRagdoll = nullptr;
 
 		delete pDoomed;
 
 		// Set to null so that the destructor's call to DestroyObject won't destroy
 		//  m_pObjects[ 0 ] twice since that's the physics object for the prop
-		VPhysicsSetObject( NULL );
+		VPhysicsSetObject( nullptr );
 
 		// If we have ragdoll mins/maxs, we've just come out of ragdoll, so restore them
 		if ( m_vecPreRagdollMins != vec3_origin || m_vecPreRagdollMaxs != vec3_origin )
@@ -5926,7 +5926,7 @@ float C_BaseAnimating::SetBoneController ( int iController, float flValue )
 void C_BaseAnimating::GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles )
 {
 	CBaseEntity *pMoveParent;
-	if ( IsEffectActive( EF_BONEMERGE ) && IsEffectActive( EF_BONEMERGE_FASTCULL ) && (pMoveParent = GetMoveParent()) != NULL )
+	if ( IsEffectActive( EF_BONEMERGE ) && IsEffectActive( EF_BONEMERGE_FASTCULL ) && (pMoveParent = GetMoveParent()) != nullptr )
 	{
 		// Doing this saves a lot of CPU.
 		*pAbsOrigin = pMoveParent->WorldSpaceCenter();
@@ -5991,7 +5991,7 @@ KeyValues *C_BaseAnimating::GetSequenceKeyValues( int iSequence )
 		}
 		seqKeyValues->deleteThis();
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -6190,7 +6190,7 @@ int C_BoneFollower::DrawModel( int flags )
 		static color32 debugColor = {0,255,255,0};
 		matrix3x4_t matrix;
 		AngleMatrix( GetAbsAngles(), GetAbsOrigin(), matrix );
-		engine->DebugDrawPhysCollide( pCollide->solids[m_solidIndex], NULL, matrix, debugColor );
+		engine->DebugDrawPhysCollide( pCollide->solids[m_solidIndex], nullptr, matrix, debugColor );
 	}
 	return 1;
 }
@@ -6323,7 +6323,7 @@ void C_BaseAnimating::UpdateClientSideAnimations()
 CBoneList *C_BaseAnimating::RecordBones( CStudioHdr *hdr, matrix3x4_t *pBoneState )
 {
 	if ( !ToolsEnabled() )
-		return NULL;
+		return nullptr;
 		
 	VPROF_BUDGET( "C_BaseAnimating::RecordBones", VPROF_BUDGETGROUP_TOOLS );
 
@@ -6390,7 +6390,7 @@ void C_BaseAnimating::GetToolRecordingState( KeyValues *msg )
 	}
 	else
 	{
-		SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+		SetupBones( nullptr, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
 	}
 
 	BaseClass::GetToolRecordingState( msg );
@@ -6399,7 +6399,7 @@ void C_BaseAnimating::GetToolRecordingState( KeyValues *msg )
 	state.m_nSkin = GetSkin();
 	state.m_nBody = m_nBody;
 	state.m_nSequence = m_nSequence;
-	state.m_pBoneList = NULL;
+	state.m_pBoneList = nullptr;
 	msg->SetPtr( "baseanimating", &state );
 	msg->SetInt( "viewmodel", IsViewModel() ? 1 : 0 );
 
@@ -6436,7 +6436,7 @@ const char *C_BaseAnimating::GetFlexDescFacs( int iFlexDesc )
 {
 	CStudioHdr *pstudiohdr = GetModelPtr( );
 	if (! pstudiohdr)
-		return 0;
+		return nullptr;
 
 	mstudioflexdesc_t *pflexdesc = pstudiohdr->pFlexdesc( iFlexDesc );
 
@@ -6447,7 +6447,7 @@ const char *C_BaseAnimating::GetFlexControllerName( LocalFlexController_t iFlexC
 {
 	CStudioHdr *pstudiohdr = GetModelPtr( );
 	if (! pstudiohdr)
-		return 0;
+		return nullptr;
 
 	mstudioflexcontroller_t *pflexcontroller = pstudiohdr->pFlexcontroller( iFlexController );
 
@@ -6458,7 +6458,7 @@ const char *C_BaseAnimating::GetFlexControllerType( LocalFlexController_t iFlexC
 {
 	CStudioHdr *pstudiohdr = GetModelPtr( );
 	if (! pstudiohdr)
-		return 0;
+		return nullptr;
 
 	mstudioflexcontroller_t *pflexcontroller = pstudiohdr->pFlexcontroller( iFlexController );
 
@@ -6558,7 +6558,7 @@ void C_BaseAnimating::NotifyBoneAttached( C_BaseAnimating* attachTarget )
 	if ( m_pAttachedTo )
 	{
 		m_pAttachedTo->RemoveBoneAttachment( this );
-		m_pAttachedTo = NULL;
+		m_pAttachedTo = nullptr;
 	}
 
 	// Remember the new attach target.
@@ -6618,7 +6618,7 @@ C_BaseAnimating* C_BaseAnimating::GetBoneAttachment( int i )
 	{
 		return m_BoneAttachments[i];
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------

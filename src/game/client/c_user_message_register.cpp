@@ -10,7 +10,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-CUserMessageRegister *CUserMessageRegister::s_pHead = NULL;
+CUserMessageRegister *CUserMessageRegister::s_pHead = nullptr;
 
 
 CUserMessageRegister::CUserMessageRegister( const char *pMessageName, pfnUserMsgHook pHookFn )

@@ -61,10 +61,10 @@ ConVar replay_msgduration_connectrecording( "replay_msgduration_connectrecording
 //-----------------------------------------------------------------------------
 
 CReplayMessageDlg::CReplayMessageDlg( const char *pText )
-:	BaseClass( NULL, "ReplayMessageDlg" ),
-	m_pOKButton( NULL ),
-	m_pDlg( NULL ),
-	m_pMsgLabel( NULL )
+:	BaseClass( nullptr, "ReplayMessageDlg" ),
+	m_pOKButton( nullptr ),
+	m_pDlg( nullptr ),
+	m_pMsgLabel( nullptr )
 {
 	InvalidateLayout( true, true );
 

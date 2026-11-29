@@ -162,7 +162,7 @@ class CItemCriteriaSelectionPanel : public CItemSelectionPanel
 {
 	DECLARE_CLASS_SIMPLE( CItemCriteriaSelectionPanel, CItemSelectionPanel );
 public:
-	CItemCriteriaSelectionPanel(Panel *parent, const CItemSelectionCriteria *pCriteria, itemid_t pExceptions[] = NULL, int iNumExceptions = 0 );
+	CItemCriteriaSelectionPanel(Panel *parent, const CItemSelectionCriteria *pCriteria, itemid_t pExceptions[] = nullptr, int iNumExceptions = 0 );
 
 	void	ApplySchemeSettings( vgui::IScheme *pScheme ) override;
 	void			UpdateExceptions( itemid_t pExceptions[], int iNumExceptions );
@@ -189,7 +189,7 @@ public:
 	const char *GetItemNotSelectableReason( const CEconItemView *pItem ) const override;
 	bool	ShouldDeleteOnClose( void ) override { return false; }
 
-	void			UpdateOnShow( const CItemSelectionCriteria *pCriteria, bool bForceBackpack, itemid_t pExceptions[] = NULL, int iNumExceptions = 0 );
+	void			UpdateOnShow( const CItemSelectionCriteria *pCriteria, bool bForceBackpack, itemid_t pExceptions[] = nullptr, int iNumExceptions = 0 );
 };
 
 #endif // ITEM_SELECTION_PANEL_H

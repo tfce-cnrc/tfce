@@ -64,7 +64,7 @@ CFlashlightEffect::CFlashlightEffect(int nEntIndex)
 	m_nEntIndex = nEntIndex;
 
 	m_bIsOn = false;
-	m_pPointLight = NULL;
+	m_pPointLight = nullptr;
 	if( engine->GetDXSupportLevel() < 70 )
 	{
 		r_newflashlight.SetValue( 0 );
@@ -126,8 +126,8 @@ public:
 		if ( !pEntity )
 			return true;
 
-		if ( ( dynamic_cast<C_BaseViewModel *>( pEntity ) != NULL ) ||
-			 ( dynamic_cast<C_BasePlayer *>( pEntity ) != NULL ) ||
+		if ( ( dynamic_cast<C_BaseViewModel *>( pEntity ) != nullptr ) ||
+			 ( dynamic_cast<C_BasePlayer *>( pEntity ) != nullptr ) ||
 			 pEntity->GetCollisionGroup() == COLLISION_GROUP_DEBRIS ||
 			 pEntity->GetCollisionGroup() == COLLISION_GROUP_INTERACTIVE_DEBRIS )
 		{
@@ -395,7 +395,7 @@ void CFlashlightEffect::LightOffNew()
 		msg->SetFloat( "time", gpGlobals->curtime );
 		msg->SetInt( "entindex", m_nEntIndex );
 		msg->SetInt( "flashlightHandle", m_FlashlightHandle );
-		msg->SetPtr( "flashlightState", NULL );
+		msg->SetPtr( "flashlightState", nullptr );
 		ToolFramework_PostToolMessage( HTOOLHANDLE_INVALID, msg );
 		msg->deleteThis();
 	}
@@ -417,7 +417,7 @@ void CFlashlightEffect::LightOffOld()
 	if ( m_pPointLight && ( m_pPointLight->key == m_nEntIndex ) )
 	{
 		m_pPointLight->die = gpGlobals->curtime;
-		m_pPointLight = NULL;
+		m_pPointLight = nullptr;
 	}
 }
 

@@ -20,7 +20,7 @@ CFXQuad::CFXQuad( const FXQuadData_t &data )
 {
 	m_FXData = data;
 
-	if ( data.m_pMaterial != NULL )
+	if ( data.m_pMaterial != nullptr )
 	{
 		// If we've got a material, use that as our effectname instead of just "Quad".
 		//  This should hopefully help narrow down messages like "No room for effect Quad".
@@ -82,7 +82,7 @@ void CFXQuad::Draw( double frametime )
 	CMatRenderContextPtr pRenderContext( materials );
 
 	//Bind the material
-	IMesh* pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, m_FXData.m_pMaterial );
+	IMesh* pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, m_FXData.m_pMaterial );
 	CMeshBuilder meshBuilder;
 
 	meshBuilder.Begin( pMesh, MATERIAL_QUADS, 1 );
@@ -171,10 +171,10 @@ void CFXQuad::Destroy( void )
 	SetEffectName( g_EffectName );
 
 	//Release the material
-	if ( m_FXData.m_pMaterial != NULL )
+	if ( m_FXData.m_pMaterial != nullptr )
 	{
 		m_FXData.m_pMaterial->DecrementReferenceCount();
-		m_FXData.m_pMaterial = NULL;
+		m_FXData.m_pMaterial = nullptr;
 	}
 }
 

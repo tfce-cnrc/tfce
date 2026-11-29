@@ -71,7 +71,7 @@ extern int GetBuildModeDialogCount();
 static char *CopyString( const char *in )
 {
 	if ( !in )
-		return NULL;
+		return nullptr;
 
 	int len = V_strlen( in );
 	char *n = new char[ len + 1 ];
@@ -163,7 +163,7 @@ vgui::DHANDLE< CDragDropHelperPanel >	s_DragDropHelper;
 
 BoundKey_t::BoundKey_t():
 	isbuiltin( true ),
-	bindingname( 0 ),
+	bindingname( nullptr ),
 	keycode( KEY_NONE ),
 	modifiers( 0 )
 {
@@ -198,10 +198,10 @@ BoundKey_t::~BoundKey_t()
 }
 
 KeyBindingMap_t::KeyBindingMap_t() :
-	bindingname( 0 ),
-	func( 0 ),
-	helpstring( 0 ),
-	docstring( 0 ),
+	bindingname( nullptr ),
+	func( nullptr ),
+	helpstring( nullptr ),
+	docstring( nullptr ),
 	passive( false )
 {
 }
@@ -318,7 +318,7 @@ public:
 		int idx = m_Bindings.Find( search );
 		if ( idx == m_Bindings.InvalidIndex() )
 		{
-			return NULL;
+			return nullptr;
 		}
 		return &m_Bindings[ idx ];
 	}
@@ -342,7 +342,7 @@ public:
 			return kb->m_KeyBindingsPathID.String();
 		}
 		Assert( 0 );
-		return NULL;
+		return nullptr;
 	}
 
 	int GetPanelsWithKeyBindingsCount( KeyBindingContextHandle_t handle )
@@ -370,7 +370,7 @@ public:
 			return kb->m_Panels[ index ];
 		}
 		Assert( 0 );
-		return 0;
+		return nullptr;
 	}
 
 	CUtlRBTree< KBContext_t, int >	m_Bindings;
@@ -390,7 +390,7 @@ KeyBindingContextHandle_t Panel::CreateKeyBindingsContext( char const *filename,
 }
 
 static_assert( ( MOUSE_MIDDLE - MOUSE_LEFT ) == 2 );
-Panel* Panel::m_sMousePressedPanels[] = { NULL, NULL, NULL };
+Panel* Panel::m_sMousePressedPanels[] = { nullptr, nullptr, nullptr };
 
 //-----------------------------------------------------------------------------
 // Purpose: static method
@@ -656,10 +656,10 @@ Panel::Panel( Panel *parent, const char *panelName, HScheme scheme )
 //-----------------------------------------------------------------------------
 void Panel::Init( int x, int y, int wide, int tall )
 {
-	_panelName = NULL;
-	_tooltipText = NULL;
-	_pinToSibling = NULL;
-	m_hMouseEventHandler = NULL;
+	_panelName = nullptr;
+	_tooltipText = nullptr;
+	_pinToSibling = nullptr;
+	m_hMouseEventHandler = nullptr;
 	_pinCornerToSibling = PIN_TOPLEFT;
 	_pinToSiblingCorner = PIN_TOPLEFT;
 
@@ -679,7 +679,7 @@ void Panel::Init( int x, int y, int wide, int tall )
 	_autoResizeDirection = AUTORESIZE_NO;
 	_pinCorner = PIN_TOPLEFT;
 	_cursor = dc_arrow;
-	_border = NULL;
+	_border = nullptr;
 	_buildGroup = nullptr;
 	_tabPosition = 0;
 	m_iScheme = 0;
@@ -688,7 +688,7 @@ void Panel::Init( int x, int y, int wide, int tall )
 
 	_buildModeFlags = 0; // not editable or deletable in buildmode dialog by default
 
-	m_pTooltips = NULL;
+	m_pTooltips = nullptr;
 	m_bToolTipOverridden = false;
 
 	m_flAlpha = 255.0f;
@@ -722,20 +722,20 @@ void Panel::Init( int x, int y, int wide, int tall )
 	REGISTER_COLOR_AS_OVERRIDABLE( _bgColor, "bgcolor_override" );
 
 	m_bIsConsoleStylePanel = false;
-	m_NavUp = NULL;
-	m_NavDown = NULL;
-	m_NavLeft = NULL;
-	m_NavRight = NULL;
-	m_NavToRelay = NULL;
-	m_NavActivate = NULL;
-	m_NavBack = NULL;
-	m_sNavUpName = NULL;
-	m_sNavDownName = NULL;
-	m_sNavLeftName = NULL;
-	m_sNavRightName = NULL;
-	m_sNavToRelayName = NULL;
-	m_sNavActivateName = NULL;
-	m_sNavBackName = NULL;
+	m_NavUp = nullptr;
+	m_NavDown = nullptr;
+	m_NavLeft = nullptr;
+	m_NavRight = nullptr;
+	m_NavToRelay = nullptr;
+	m_NavActivate = nullptr;
+	m_NavBack = nullptr;
+	m_sNavUpName = nullptr;
+	m_sNavDownName = nullptr;
+	m_sNavLeftName = nullptr;
+	m_sNavRightName = nullptr;
+	m_sNavToRelayName = nullptr;
+	m_sNavActivateName = nullptr;
+	m_sNavBackName = nullptr;
 
 	m_PassUnhandledInput = true;
 	m_LastNavDirection = ND_NONE;
@@ -848,7 +848,7 @@ void Panel::SetName( const char *panelName )
 	if (_panelName)
 	{
 		delete [] _panelName;
-		_panelName = NULL;
+		_panelName = nullptr;
 	}
 
 	if (panelName)
@@ -1001,7 +1001,7 @@ Panel *Panel::GetParent()
 	    }
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1643,7 +1643,7 @@ Panel *Panel::FindChildByName(const char *childName, bool recurseDown)
 	}
 
 	m_dictChidlren.Insert( childName ); // Defaults the handle to INVALID_PANEL
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1652,7 +1652,7 @@ Panel *Panel::FindChildByName(const char *childName, bool recurseDown)
 Panel *Panel::FindSiblingByName(const char *siblingName)
 {
 	if ( !GetVParent() )
-		return NULL;
+		return nullptr;
 
 	int siblingCount = ipanel()->GetChildCount(GetVParent());
 	for (int i = 0; i < siblingCount; i++)
@@ -1665,7 +1665,7 @@ Panel *Panel::FindSiblingByName(const char *siblingName)
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1761,7 +1761,7 @@ void Panel::SetScheme(HScheme scheme)
 //-----------------------------------------------------------------------------
 Panel *Panel::HasHotkey(wchar_t key)
 {
-	return NULL;
+	return nullptr;
 }
 
 #if defined( VGUI_USEDRAGDROP )
@@ -2233,7 +2233,7 @@ KeyBindingMap_t *Panel::LookupBinding( char const *bindingName )
 		map = map->baseMap;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 PanelKeyBindingMap *Panel::LookupMapForBinding( char const *bindingName )
@@ -2252,7 +2252,7 @@ PanelKeyBindingMap *Panel::LookupMapForBinding( char const *bindingName )
 		map = map->baseMap;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 KeyBindingMap_t *Panel::LookupBindingByKeyCode( KeyCode code, int modifiers )
@@ -2278,7 +2278,7 @@ KeyBindingMap_t *Panel::LookupBindingByKeyCode( KeyCode code, int modifiers )
 		map = map->baseMap;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 BoundKey_t *Panel::LookupDefaultKey( char const *bindingName )
@@ -2298,7 +2298,7 @@ BoundKey_t *Panel::LookupDefaultKey( char const *bindingName )
 
 		map = map->baseMap;
 	}
-	return NULL;
+	return nullptr;
 }
 
 void Panel::LookupBoundKeys( char const *bindingName, CUtlVector< BoundKey_t * >& list )
@@ -2631,7 +2631,7 @@ bool Panel::ParseKeyBindings( KeyValues *kv )
 	RemoveAllKeyBindings();
 
 	// Walk through bindings
-	for ( KeyValues *binding = kv->GetFirstSubKey(); binding != NULL; binding = binding->GetNextKey() )
+	for ( KeyValues *binding = kv->GetFirstSubKey(); binding != nullptr; binding = binding->GetNextKey() )
 	{
 		char const *bindingName = binding->GetName();
 		if ( !bindingName || !bindingName[ 0 ] )
@@ -2956,7 +2956,7 @@ void Panel::InternalSetCursor()
 #if defined( VGUI_USEDRAGDROP )
 		// Drag drop is overriding cursor?
 		if ( m_pDragDrop->m_bDragging ||
-			g_DragDropCapture.Get() != NULL )
+			g_DragDropCapture.Get() != nullptr )
 			return;
 #endif
 		// chain up and make sure all our parents are also visible
@@ -4133,7 +4133,7 @@ void Panel::PinToSibling( const char *pszSibling, PinCorner_e pinOurCorner, PinC
 	if (_pinToSibling)
 	{
 		delete [] _pinToSibling;
-		_pinToSibling = NULL;
+		_pinToSibling = nullptr;
 	}
 
 	if (pszSibling)
@@ -4142,7 +4142,7 @@ void Panel::PinToSibling( const char *pszSibling, PinCorner_e pinOurCorner, PinC
 		_pinToSibling = new char[ len ];
 		Q_strncpy( _pinToSibling, pszSibling, len );
 	}
-	m_pinSibling = NULL;
+	m_pinSibling = nullptr;
 
 	UpdateSiblingPin();
 }
@@ -4341,7 +4341,7 @@ ConVar panel_test_title_safe( "panel_test_title_safe", "0", FCVAR_CHEAT, "Test v
 
 Panel::PinCorner_e GetPinCornerFromString( const char* pszCornerName )
 {
-	if ( pszCornerName == NULL )
+	if ( pszCornerName == nullptr )
 	{
 		return Panel::PIN_TOPLEFT;
 	}
@@ -4425,7 +4425,7 @@ void Panel::ApplySettings(KeyValues *inResourceData)
 	if ( inResourceData->GetInt( "proportionalToParent", 0 ) == 1 )
 	{
 		_buildModeFlags |= BUILDMODE_SAVE_PROPORTIONAL_TO_PARENT;
-		if ( GetParent() != NULL )
+		if ( GetParent() != nullptr )
 		{
 			GetParent()->GetBounds( parentX, parentY, alignScreenWide, alignScreenTall );
 		}
@@ -4437,8 +4437,8 @@ void Panel::ApplySettings(KeyValues *inResourceData)
 
 	int x, y;
 	GetPos(x, y);
-	const char *xstr = inResourceData->GetString( "xpos", NULL );
-	const char *ystr = inResourceData->GetString( "ypos", NULL );
+	const char *xstr = inResourceData->GetString( "xpos", nullptr );
+	const char *ystr = inResourceData->GetString( "ypos", nullptr );
 	_buildModeFlags |= ComputePos( this, xstr, x, wide, alignScreenWide, true, OP_SET );
 	_buildModeFlags |= ComputePos( this, ystr, y, tall, alignScreenTall, false, OP_SET );
 	
@@ -4604,7 +4604,7 @@ void Panel::ApplySettings(KeyValues *inResourceData)
 	// tab order
 	SetTabPosition(inResourceData->GetInt("tabPosition", 0));
 
-	const char *tooltip = inResourceData->GetString("tooltiptext", NULL);
+	const char *tooltip = inResourceData->GetString("tooltiptext", nullptr);
 	if (tooltip && *tooltip)
 	{
 		GetTooltip()->SetText(tooltip);
@@ -4633,7 +4633,7 @@ void Panel::ApplySettings(KeyValues *inResourceData)
 	}
 
 	// check to see if we have a new name assigned
-	const char *newName = inResourceData->GetString("fieldName", NULL);
+	const char *newName = inResourceData->GetString("fieldName", nullptr);
 	if ( newName )
 	{
 		// Only slam the name if the new one differs...
@@ -4672,9 +4672,9 @@ void Panel::ApplySettings(KeyValues *inResourceData)
 	//=============================================================================
 
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s - %s: Pin Sibling", __FUNCTION__, GetName() );
-	const char *pszSiblingName = inResourceData->GetString("pin_to_sibling", NULL);
-	PinCorner_e pinOurCornerToSibling = GetPinCornerFromString( inResourceData->GetString( "pin_corner_to_sibling", NULL ) );
-	PinCorner_e pinSiblingCorner = GetPinCornerFromString( inResourceData->GetString( "pin_to_sibling_corner", NULL ) );
+	const char *pszSiblingName = inResourceData->GetString("pin_to_sibling", nullptr);
+	PinCorner_e pinOurCornerToSibling = GetPinCornerFromString( inResourceData->GetString( "pin_corner_to_sibling", nullptr ) );
+	PinCorner_e pinSiblingCorner = GetPinCornerFromString( inResourceData->GetString( "pin_to_sibling_corner", nullptr ) );
 	PinToSibling( pszSiblingName, pinOurCornerToSibling, pinSiblingCorner );
 
 
@@ -4710,7 +4710,7 @@ void Panel::ApplySettings(KeyValues *inResourceData)
 	}
 
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s - %s: Keyboard enabled", __FUNCTION__, GetName() );
-	const char *pKeyboardInputEnabled = inResourceData->GetString( "keyboardinputenabled", NULL );
+	const char *pKeyboardInputEnabled = inResourceData->GetString( "keyboardinputenabled", nullptr );
 	if ( pKeyboardInputEnabled && pKeyboardInputEnabled[0] )
 	{
 		SetKeyBoardInputEnabled( atoi( pKeyboardInputEnabled ) );
@@ -4972,7 +4972,7 @@ void *Panel::QueryInterface(EInterfaceID id)
 		return this;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -4986,7 +4986,7 @@ MessageMapItem_t Panel::m_MessageMap[] =
 };
 
 // IMPLEMENT_PANELMAP( Panel, NULL )
-PanelMap_t Panel::m_PanelMap = { Panel::m_MessageMap, ARRAYSIZE(Panel::m_MessageMap), "Panel", NULL };
+PanelMap_t Panel::m_PanelMap = { Panel::m_MessageMap, ARRAYSIZE(Panel::m_MessageMap), "Panel", nullptr };
 PanelMap_t *Panel::GetPanelMap( void ) { return &m_PanelMap; }
 
 //-----------------------------------------------------------------------------
@@ -4995,7 +4995,7 @@ PanelMap_t *Panel::GetPanelMap( void ) { return &m_PanelMap; }
 void PreparePanelMessageMap(PanelMessageMap *panelMap)
 {
 	// iterate through the class hierarchy message maps
-	while ( panelMap != NULL && !panelMap->processed )
+	while ( panelMap != nullptr && !panelMap->processed )
 	{
 		// hash message map strings into symbols
 		for (int i = 0; i < panelMap->entries.Count(); i++)
@@ -5051,7 +5051,7 @@ void Panel::OnMessage(const KeyValues *params, VPANEL ifromPanel)
 	}
 
 	// iterate through the class hierarchy message maps
-	for ( ; panelMap != NULL && !bFound; panelMap = panelMap->baseMap )
+	for ( ; panelMap != nullptr && !bFound; panelMap = panelMap->baseMap )
 	{
 #if defined( _DEBUG )
 //		char const *className = panelMap->pfnClassName();
@@ -5247,7 +5247,7 @@ void Panel::OnOldMessage(KeyValues *params, VPANEL ifromPanel)
 	}
 
 	// iterate through the class hierarchy message maps
-	for ( ; panelMap != NULL && !bFound; panelMap = panelMap->baseMap )
+	for ( ; panelMap != nullptr && !bFound; panelMap = panelMap->baseMap )
 	{
 		MessageMapItem_t *pMessageMap = panelMap->dataDesc;
 
@@ -5529,7 +5529,7 @@ void Panel::InstallMouseHandler( Panel *pHandler, bool bThisHandlesAsWell /* = f
 void Panel::PreparePanelMap( PanelMap_t *panelMap )
 {
 	// iterate through the class hierarchy message maps
-	while ( panelMap != NULL && !panelMap->processed )
+	while ( panelMap != nullptr && !panelMap->processed )
 	{
 		// fixup cross-dll boundary panel maps
 		if ( panelMap->baseMap == (PanelMap_t*)0x00000001 )
@@ -5602,7 +5602,7 @@ Panel *PHandle::Get() const
 			return vguiPanel;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -5666,7 +5666,7 @@ BaseTooltip *Panel::GetTooltip()
 {
 	if (!m_pTooltips)
 	{
-		m_pTooltips = new TextTooltip(this, NULL);
+		m_pTooltips = new TextTooltip(this, nullptr);
 		m_bToolTipOverridden = false;
 		
 		if ( IsConsoleStylePanel() )
@@ -5695,7 +5695,7 @@ void Panel::SetTooltip( BaseTooltip *pToolTip, const char *pszText )
 	if ( _tooltipText )
 	{
 		delete [] _tooltipText;
-		_tooltipText = NULL;
+		_tooltipText = nullptr;
 	}
 
 	if ( pszText )
@@ -6248,7 +6248,7 @@ static IPanelAnimationPropertyConverter *FindConverter( char const *typeName )
 {
 	int lookup = g_AnimationPropertyConverters.Find( typeName );
 	if ( lookup == g_AnimationPropertyConverters.InvalidIndex() )
-		return NULL;
+		return nullptr;
 
 	IPanelAnimationPropertyConverter *converter = g_AnimationPropertyConverters[ lookup ];
 	return converter;
@@ -6348,7 +6348,7 @@ bool Panel::InternalSetInfo( PanelAnimationMap *map, KeyValues *inputData )
 PanelAnimationMapEntry *Panel::FindPanelAnimationEntry( char const *scriptname, PanelAnimationMap *map )
 {
 	if ( !map )
-		return NULL;
+		return nullptr;
 
 	Assert( scriptname );
 
@@ -6370,7 +6370,7 @@ PanelAnimationMapEntry *Panel::FindPanelAnimationEntry( char const *scriptname, 
 		return FindPanelAnimationEntry( scriptname, map->baseMap );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 // Recursively invoke settings for PanelAnimationVars
@@ -6840,7 +6840,7 @@ Panel *Panel::GetDropTarget( CUtlVector< KeyValues * >& msglist )
 	}
 #endif
 	// No luck
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -6853,7 +6853,7 @@ Panel *Panel::GetDragPanel()
 #if defined( VGUI_USEDRAGDROP )
 	// If we encounter a blocker, stop chaining
 	if ( m_pDragDrop->m_bPreventChaining )
-		return NULL;
+		return nullptr;
 
 	if ( m_pDragDrop->m_bDragEnabled )
 		return this;
@@ -6865,7 +6865,7 @@ Panel *Panel::GetDragPanel()
 	}
 #endif
 	// No luck
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -6913,7 +6913,7 @@ void Panel::OnDragFailed( CUtlVector< KeyValues * >& msglist )
 void Panel::OnFinishDragging( bool mousereleased, MouseCode code, bool abort /*= false*/ )
 {
 #if defined( VGUI_USEDRAGDROP )
-	g_DragDropCapture = NULL;
+	g_DragDropCapture = nullptr;
 
 	if ( !m_pDragDrop->m_bDragEnabled )
 		return;
@@ -6939,7 +6939,7 @@ void Panel::OnFinishDragging( bool mousereleased, MouseCode code, bool abort /*=
 	CUtlVector< KeyValues * >& data = m_pDragDrop->m_DragData;
 	int nData = data.Count();
 
-	Panel *target = NULL;
+	Panel *target = nullptr;
 	bool shouldDrop = false;
 
 	if ( m_pDragDrop->m_bDragStarted )
@@ -6982,7 +6982,7 @@ void Panel::OnFinishDragging( bool mousereleased, MouseCode code, bool abort /*=
 			}
 
 			delete menu;
-			m_pDragDrop->m_hDropContextMenu = NULL;
+			m_pDragDrop->m_hDropContextMenu = nullptr;
 		}
 
 		for ( int i = 0 ; i < nData; ++i )
@@ -7021,7 +7021,7 @@ void Panel::OnFinishDragging( bool mousereleased, MouseCode code, bool abort /*=
 
 	m_pDragDrop->m_bDragStarted = false;
 	m_pDragDrop->m_DragPanels.RemoveAll();
-	m_pDragDrop->m_hCurrentDrop = NULL;
+	m_pDragDrop->m_hCurrentDrop = nullptr;
 
 	// Copy data ptrs out of data because OnPanelDropped might cause this panel to be deleted
 	// and our this ptr will be hosed...
@@ -7162,7 +7162,7 @@ void Panel::OnContinueDragging()
 	vgui::PHandle oldDrop = m_pDragDrop->m_hCurrentDrop;
 
 	// See what's under that
-	m_pDragDrop->m_hCurrentDrop = NULL;
+	m_pDragDrop->m_hCurrentDrop = nullptr;
 
 	// Search under mouse pos...
 	Panel *dropTarget = FindDropTargetPanel();
@@ -7338,7 +7338,7 @@ void Panel::GetDragData( CUtlVector< KeyValues * >& list )
 }
 
 #if defined( VGUI_USEDRAGDROP )
-CDragDropHelperPanel::CDragDropHelperPanel() : BaseClass( NULL, "DragDropHelper" )
+CDragDropHelperPanel::CDragDropHelperPanel() : BaseClass( nullptr, "DragDropHelper" )
 {
 	SetVisible( true );
 	SetPaintEnabled( false );
@@ -7488,7 +7488,7 @@ Panel *Panel::FindDropTargetPanel()
 {
 #if defined( VGUI_USEDRAGDROP )
 	if ( !s_DragDropHelper.Get() )
-		return NULL;
+		return nullptr;
 
 	CUtlVector< VPANEL > hits;
 
@@ -7528,10 +7528,10 @@ Panel *Panel::FindDropTargetPanel()
 
 	// Nothing under mouse...
 	if ( !hits.Count() )
-		return NULL;
+		return nullptr;
 
 	// Return topmost panel under mouse, if it's visible to this .dll
-	Panel *panel = NULL;
+	Panel *panel = nullptr;
 	int nCount = hits.Count();
 	while ( --nCount >= 0 )
 	{
@@ -7540,7 +7540,7 @@ Panel *Panel::FindDropTargetPanel()
 			return panel;
 	}
 #endif
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -7926,7 +7926,7 @@ void Panel::NavigateFrom()
 	for ( int i = 0; i < GetChildCount(); ++i )
 	{
 		Panel* currentNav = GetChild(i);
-		if ( currentNav != 0 )
+		if ( currentNav != nullptr )
 		{
 			currentNav->NavigateFrom();
 		}
@@ -8068,9 +8068,9 @@ void Panel::OnNavigateFrom( const char* panelName )
 //-----------------------------------------------------------------------------
 void Panel::SetNavUp( const char* controlName )
 {
-	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != 0 )
+	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != nullptr )
 	{
-		m_NavUp = NULL;
+		m_NavUp = nullptr;
 		m_sNavUpName = controlName;
 	}
 }
@@ -8080,9 +8080,9 @@ void Panel::SetNavUp( const char* controlName )
 //-----------------------------------------------------------------------------
 void Panel::SetNavDown( const char* controlName )
 {
-	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != 0 )
+	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != nullptr )
 	{
-		m_NavDown = NULL;
+		m_NavDown = nullptr;
 		m_sNavDownName = controlName;
 	}
 }
@@ -8091,9 +8091,9 @@ void Panel::SetNavDown( const char* controlName )
 //-----------------------------------------------------------------------------
 void Panel::SetNavLeft( const char* controlName )
 {
-	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != 0 )
+	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != nullptr )
 	{
-		m_NavLeft = NULL;
+		m_NavLeft = nullptr;
 		m_sNavLeftName = controlName;
 	}
 }
@@ -8103,36 +8103,36 @@ void Panel::SetNavLeft( const char* controlName )
 //-----------------------------------------------------------------------------
 void Panel::SetNavRight( const char* controlName )
 {
-	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != 0 )
+	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != nullptr )
 	{
-		m_NavRight = NULL;
+		m_NavRight = nullptr;
 		m_sNavRightName = controlName;
 	}
 }
 
 void Panel::SetNavToRelay( const char* controlName )
 {
-	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != 0 )
+	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != nullptr )
 	{
-		m_NavToRelay = NULL;
+		m_NavToRelay = nullptr;
 		m_sNavToRelayName = controlName;
 	}
 }
 
 void Panel::SetNavActivate( const char* controlName )
 {
-	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != 0 )
+	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != nullptr )
 	{
-		m_NavActivate = NULL;
+		m_NavActivate = nullptr;
 		m_sNavActivateName = controlName;
 	}
 }
 
 void Panel::SetNavBack( const char* controlName )
 {
-	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != 0 )
+	if ( controlName && 0 < Q_strlen( controlName ) && GetParent() != nullptr )
 	{
-		m_NavBack = NULL;
+		m_NavBack = nullptr;
 		m_sNavBackName = controlName;
 	}
 }
@@ -8154,11 +8154,11 @@ vgui::Panel* Panel::GetNavUp( Panel *first )
 
 		if ( !pParent )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		Panel *foundPanel = pParent->FindChildByName( pName, true );
-		if ( foundPanel != 0 )
+		if ( foundPanel != nullptr )
 		{
 			m_NavUp = foundPanel;
 		}
@@ -8167,7 +8167,7 @@ vgui::Panel* Panel::GetNavUp( Panel *first )
 	vgui::Panel* nextPanel = m_NavUp;
 	if( m_NavUp && m_NavUp != first && !m_NavUp->IsVisible() )
 	{
-		Panel *firstPanel = first == NULL ? this : first;
+		Panel *firstPanel = first == nullptr ? this : first;
 		nextPanel = nextPanel->GetNavUp( firstPanel );
 	}
 
@@ -8188,11 +8188,11 @@ vgui::Panel* Panel::GetNavDown( Panel *first )
 
 		if ( !pParent )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		Panel* foundPanel = pParent->FindChildByName( pName, true );
-		if ( foundPanel != 0 )
+		if ( foundPanel != nullptr )
 		{
 			m_NavDown = foundPanel->GetPanel();
 		}
@@ -8201,7 +8201,7 @@ vgui::Panel* Panel::GetNavDown( Panel *first )
 	vgui::Panel* nextPanel = m_NavDown;
 	if( m_NavDown && m_NavDown != first && !m_NavDown->IsVisible() )
 	{
-		Panel *firstPanel = first == NULL ? this : first;
+		Panel *firstPanel = first == nullptr ? this : first;
 		nextPanel = nextPanel->GetNavDown( firstPanel );
 	}
 
@@ -8222,11 +8222,11 @@ vgui::Panel* Panel::GetNavLeft( Panel *first )
 
 		if ( !pParent )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		Panel* foundPanel = pParent->FindChildByName( pName, true );
-		if ( foundPanel != 0 )
+		if ( foundPanel != nullptr )
 		{
 			m_NavLeft = foundPanel->GetPanel();
 		}
@@ -8235,7 +8235,7 @@ vgui::Panel* Panel::GetNavLeft( Panel *first )
 	vgui::Panel* nextPanel = m_NavLeft;
 	if( m_NavLeft && m_NavLeft != first && !m_NavLeft->IsVisible() )
 	{
-		Panel *firstPanel = first == NULL ? this : first;
+		Panel *firstPanel = first == nullptr ? this : first;
 		nextPanel = nextPanel->GetNavLeft( firstPanel );
 	}
 
@@ -8256,11 +8256,11 @@ vgui::Panel* Panel::GetNavRight( Panel *first )
 
 		if ( !pParent )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		Panel* foundPanel = pParent->FindChildByName( pName, true );
-		if ( foundPanel != 0 )
+		if ( foundPanel != nullptr )
 		{
 			m_NavRight = foundPanel->GetPanel();
 		}
@@ -8269,7 +8269,7 @@ vgui::Panel* Panel::GetNavRight( Panel *first )
 	vgui::Panel* nextPanel = m_NavRight;
 	if( m_NavRight && m_NavRight != first && !m_NavRight->IsVisible() )
 	{
-		Panel *firstPanel = first == NULL ? this : first;
+		Panel *firstPanel = first == nullptr ? this : first;
 		nextPanel = nextPanel->GetNavRight( firstPanel );
 	}
 
@@ -8290,11 +8290,11 @@ vgui::Panel* Panel::GetNavToRelay( Panel *first )
 
 		if ( !pParent )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		Panel* foundPanel = pParent->FindChildByName( pName, true );
-		if ( foundPanel != 0 )
+		if ( foundPanel != nullptr )
 		{
 			m_NavToRelay = foundPanel->GetPanel();
 		}
@@ -8303,7 +8303,7 @@ vgui::Panel* Panel::GetNavToRelay( Panel *first )
 	vgui::Panel* nextPanel = m_NavToRelay;
 	if ( m_NavToRelay && m_NavToRelay != first && !m_NavToRelay->IsVisible() )
 	{
-		Panel *firstPanel = first == NULL ? this : first;
+		Panel *firstPanel = first == nullptr ? this : first;
 		nextPanel = nextPanel->GetNavToRelay( firstPanel );
 	}
 
@@ -8324,11 +8324,11 @@ vgui::Panel* Panel::GetNavActivate( Panel *first )
 
 		if ( !pParent )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		Panel* foundPanel = pParent->FindChildByName( pName, true );
-		if ( foundPanel != 0 )
+		if ( foundPanel != nullptr )
 		{
 			m_NavActivate = foundPanel->GetPanel();
 		}
@@ -8337,7 +8337,7 @@ vgui::Panel* Panel::GetNavActivate( Panel *first )
 	vgui::Panel* nextPanel = m_NavActivate;
 	if ( m_NavActivate && m_NavActivate != first && !m_NavActivate->IsVisible() )
 	{
-		Panel *firstPanel = first == NULL ? this : first;
+		Panel *firstPanel = first == nullptr ? this : first;
 		nextPanel = nextPanel->GetNavActivate( firstPanel );
 	}
 
@@ -8358,7 +8358,7 @@ vgui::Panel* Panel::GetNavBack( Panel *first )
 
 		if ( !pParent )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		Panel *foundPanel = pParent->FindChildByName( pName );
@@ -8371,7 +8371,7 @@ vgui::Panel* Panel::GetNavBack( Panel *first )
 	vgui::Panel* nextPanel = m_NavBack;
 	if ( m_NavBack && m_NavBack != first && !m_NavBack->IsVisible() )
 	{
-		Panel *firstPanel = first == NULL ? this : first;
+		Panel *firstPanel = first == nullptr ? this : first;
 		nextPanel = nextPanel->GetNavBack( firstPanel );
 	}
 
@@ -8469,7 +8469,7 @@ PanelMessageMap *CPanelMessageMapDictionary::FindPanelMessageMap( char const *cl
 	{
 		return m_MessageMaps[ lookup ].map;
 	}
-	return NULL;
+	return nullptr;
 }
 
 #include <tier0/memdbgoff.h>
@@ -8538,7 +8538,7 @@ PanelKeyBindingMap *CPanelKeyBindingMapDictionary::FindPanelKeyBindingMap( char 
 	{
 		return m_MessageMaps[ lookup ].map;
 	}
-	return NULL;
+	return nullptr;
 }
 
 #include <tier0/memdbgoff.h>
@@ -8665,7 +8665,7 @@ void VguiPanelGetSortedChildButtonList( Panel *pParentPanel, void *pSortedPanels
 			// Substring
 			else if ( nFilterType == 1 )
 			{
-				if ( V_strstr( szBuff, pchFilter ) == NULL )
+				if ( V_strstr( szBuff, pchFilter ) == nullptr )
 				{
 					continue;
 				}
@@ -8723,7 +8723,7 @@ int ComputeWide(Panel* pPanel, unsigned int& nBuildFlags, KeyValues *inResourceD
 {
 	int wide = pPanel->GetWide();
 
-	const char *wstr = inResourceData->GetString("wide", NULL);
+	const char *wstr = inResourceData->GetString("wide", nullptr);
 	if (wstr)
 	{
 		if (wstr[0] == 'f' || wstr[0] == 'F')
@@ -8806,7 +8806,7 @@ int ComputeTall(Panel* pPanel, unsigned int& nBuildFlags, KeyValues *inResourceD
 	int tall = pPanel->GetTall();
 
 	// allow tall to be use the "fill" option, set to the height of the parent/screen
-	const char *tstr = inResourceData->GetString("tall", NULL);
+	const char *tstr = inResourceData->GetString("tall", nullptr);
 	if (tstr)
 	{
 		if (tstr[0] == 'f' || tstr[0] == 'F')

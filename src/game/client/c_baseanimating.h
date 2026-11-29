@@ -152,9 +152,9 @@ public:
 	virtual int	InternalDrawModel( int flags );
 	virtual bool OnInternalDrawModel( ClientModelRenderInfo_t *pInfo );
 	virtual bool OnPostInternalDrawModel( ClientModelRenderInfo_t *pInfo );
-	void		DoInternalDrawModel( ClientModelRenderInfo_t *pInfo, DrawModelState_t *pState, matrix3x4_t *pBoneToWorldArray = NULL );
+	void		DoInternalDrawModel( ClientModelRenderInfo_t *pInfo, DrawModelState_t *pState, matrix3x4_t *pBoneToWorldArray = nullptr );
 
-	virtual IMaterial* GetEconWeaponMaterialOverride( int iTeam ) { return NULL; }
+	virtual IMaterial* GetEconWeaponMaterialOverride( int iTeam ) { return nullptr; }
 
 	//
 	CMouthInfo *GetMouth() override;
@@ -749,7 +749,7 @@ inline float C_BaseAnimating::GetCycle() const
 inline CStudioHdr *C_BaseAnimating::GetModelPtr() const
 { 
 	if ( IsDynamicModelLoading() )
-		return NULL;
+		return nullptr;
 
 #ifdef _DEBUG
 	// GetModelPtr() is often called before OnNewModel() so go ahead and set it up first chance.

@@ -63,7 +63,7 @@ C_PlayerResource::C_PlayerResource()
 	memset( m_iAccountID, 0, sizeof( m_iAccountID ) );
 	memset( m_bValid, 0, sizeof( m_bValid ) );
 	memset( m_iUserID, 0, sizeof( m_iUserID ) );
-	m_szUnconnectedName = 0;
+	m_szUnconnectedName = nullptr;
 	
 	for ( int i=0; i<MAX_TEAMS; i++ )
 	{
@@ -78,7 +78,7 @@ C_PlayerResource::C_PlayerResource()
 //-----------------------------------------------------------------------------
 C_PlayerResource::~C_PlayerResource()
 {
-	g_PR = NULL;
+	g_PR = nullptr;
 }
 
 void C_PlayerResource::OnDataChanged(DataUpdateType_t updateType)

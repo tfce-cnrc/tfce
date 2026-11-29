@@ -85,46 +85,46 @@ StatMap_t g_SteamStats[] = {
 // class specific stats
 StatMap_t g_SteamStats_Pyro[] = {
 	{ "iFireDamage",			TFSTAT_FIREDAMAGE,			-1,								}, // Added post-XBox, isn't saved in Live
-	{ NULL,						0,							0,								},
+	{ nullptr,						0,							0,								},
 };
 
 StatMap_t g_SteamStats_Demoman[] = {
 	{ "iBlastDamage",			TFSTAT_BLASTDAMAGE,			-1,								}, // Added post-XBox, isn't saved in Live
-	{ NULL,						0,							0,								},
+	{ nullptr,						0,							0,								},
 };
 
 StatMap_t g_SteamStats_Engineer[] = {
 	{ "iBuildingsBuilt",		TFSTAT_BUILDINGSBUILT,		PROPERTY_BUILDINGS_BUILT,		},
 	{ "iSentryKills",			TFSTAT_MAXSENTRYKILLS,		PROPERTY_SENTRY_KILLS,			},
 	{ "iNumTeleports",			TFSTAT_TELEPORTS,			PROPERTY_TELEPORTS,				},
-	{ NULL,						0,							0,								},
+	{ nullptr,						0,							0,								},
 };
 
 StatMap_t g_SteamStats_Medic[] = {
 	{ "iHealthPointsHealed",	TFSTAT_HEALING,				PROPERTY_HEALTH_POINTS_HEALED,	},
-	{ NULL,						0,							0,								},
+	{ nullptr,						0,							0,								},
 };
 
 StatMap_t g_SteamStats_Sniper[] = {
 	{ "iHeadshots",				TFSTAT_HEADSHOTS,			PROPERTY_HEADSHOTS,				},
-	{ NULL,						0,							0,								},
+	{ nullptr,						0,							0,								},
 };
 
 StatMap_t g_SteamStats_Spy[] = {
 	{ "iHeadshots",				TFSTAT_HEADSHOTS,			PROPERTY_HEADSHOTS,				},
 	{ "iBackstabs",				TFSTAT_BACKSTABS,			PROPERTY_BACKSTABS,				},
 	{ "iHealthPointsLeached",	TFSTAT_HEALTHLEACHED,		PROPERTY_HEALTH_POINTS_LEACHED,	},
-	{ NULL,						0,							0,								},
+	{ nullptr,						0,							0,								},
 };
 
 StatMap_t* g_SteamStats_Class[] = {
-	NULL,					// Undefined
-	NULL,					// Scout
+	nullptr,					// Undefined
+	nullptr,					// Scout
 	g_SteamStats_Sniper,	// Sniper
-	NULL,					// Soldier
+	nullptr,					// Soldier
 	g_SteamStats_Demoman,	// Demoman
 	g_SteamStats_Medic,		// Medic
-	NULL,					// Heavy
+	nullptr,					// Heavy
 	g_SteamStats_Pyro,		// Pyro
 	g_SteamStats_Spy,		// Spy
 	g_SteamStats_Engineer,	// Engineer

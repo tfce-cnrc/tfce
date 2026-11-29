@@ -296,7 +296,7 @@ void CTFParticleCannon::ModifyProjectile( CBaseEntity* pProj )
 {
 #ifdef GAME_DLL
 	CTFProjectile_EnergyBall* pEnergyBall = dynamic_cast<CTFProjectile_EnergyBall*>( pProj );
-	if ( pEnergyBall == NULL )
+	if ( pEnergyBall == nullptr )
 		return;
 
 	pEnergyBall->SetChargedShot( m_bChargedShot );

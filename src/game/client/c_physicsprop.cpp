@@ -32,7 +32,7 @@ ConVar r_PhysPropStaticLighting( "r_PhysPropStaticLighting", "1" );
 //-----------------------------------------------------------------------------
 C_PhysicsProp::C_PhysicsProp( void )
 {
-	m_pPhysicsObject = NULL;
+	m_pPhysicsObject = nullptr;
 	m_takedamage = DAMAGE_YES;
 
 	// default true so static lighting will get recomputed when we go to sleep

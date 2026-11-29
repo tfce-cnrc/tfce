@@ -99,7 +99,7 @@ public:
 
 	void			AddTemplate( const char *pClassname, HSCRIPT spawnTable );
 	void			SetGroupSpawnTables( HSCRIPT templateSpawnTable, HSCRIPT spawnTables );
-	virtual bool	CreateInstance( const Vector &vecOrigin, const QAngle &vecAngles, CUtlVector<CBaseEntity*> *pEntities, CBaseEntity *pEntityMaker = NULL, bool bCreateTime = false );
+	virtual bool	CreateInstance( const Vector &vecOrigin, const QAngle &vecAngles, CUtlVector<CBaseEntity*> *pEntities, CBaseEntity *pEntityMaker = nullptr, bool bCreateTime = false );
 	void			CreationComplete( const CUtlVector<CBaseEntity*> &entities );
 
 	// Inputs

@@ -192,7 +192,7 @@ ActionResult< CTFBot >	CTFBotSpyAttack::Update( CTFBot *me, float interval )
 			if ( threatRange < circleStrafeRange )
 			{
 				// we're close - aim our stab attack
-				me->GetBodyInterface()->AimHeadTowards( playerThreat, IBody::MANDATORY, 0.1f, NULL, "Aiming my stab!" );
+				me->GetBodyInterface()->AimHeadTowards( playerThreat, IBody::MANDATORY, 0.1f, nullptr, "Aiming my stab!" );
 
 				if ( !isBehindVictim )
 				{
@@ -250,7 +250,7 @@ ActionResult< CTFBot >	CTFBotSpyAttack::Update( CTFBot *me, float interval )
 	else
 	{
 		// aim our pistol
-		me->GetBodyInterface()->AimHeadTowards( playerThreat, IBody::MANDATORY, 0.1f, NULL, "Aiming my pistol" );
+		me->GetBodyInterface()->AimHeadTowards( playerThreat, IBody::MANDATORY, 0.1f, nullptr, "Aiming my pistol" );
 	}
 
 	if ( isMovingTowardVictim )
@@ -282,7 +282,7 @@ ActionResult< CTFBot >	CTFBotSpyAttack::Update( CTFBot *me, float interval )
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot > CTFBotSpyAttack::OnResume( CTFBot *me, Action< CTFBot > *interruptingAction )
 {
-	m_victim = NULL;
+	m_victim = nullptr;
 	m_path.Invalidate();
 	m_isCoverBlown = false;
 
@@ -407,6 +407,6 @@ const CKnownEntity * CTFBotSpyAttack::SelectMoreDangerousThreat( const INextBot 
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 

@@ -134,7 +134,7 @@ enum BuffClass_t
 struct CTFBuffInfo
 {
 public:
-	CTFBuffInfo( ETFCond eCond, BuffClass_t eClass, vgui::ImagePanel* pPanel, const char* pzsBlueImage = NULL, const char* pzsRedImage = NULL )
+	CTFBuffInfo( ETFCond eCond, BuffClass_t eClass, vgui::ImagePanel* pPanel, const char* pzsBlueImage = nullptr, const char* pzsRedImage = nullptr )
 	{
 		m_eCond = eCond;
 		m_eClass = eClass;

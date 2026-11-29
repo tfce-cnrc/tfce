@@ -370,7 +370,7 @@ bool CTraceFilterSkipTwoEntities::ShouldHitEntity( IHandleEntity *pHandleEntity,
 // Trace filter that can take a list of entities to ignore
 //-----------------------------------------------------------------------------
 CTraceFilterSimpleList::CTraceFilterSimpleList( int collisionGroup ) :
-	CTraceFilterSimple( NULL, collisionGroup )
+	CTraceFilterSimple( nullptr, collisionGroup )
 {
 }
 
@@ -1035,7 +1035,7 @@ CBasePlayer *UTIL_PlayerBySteamID( const CSteamID &steamID )
 		if ( steamIDPlayer == steamID )
 			return pPlayer;
 	}
-	return NULL;
+	return nullptr;
 }
 
 // Helper for use with console commands and the like.
@@ -1053,7 +1053,7 @@ CBasePlayer* UTIL_PlayerByCommandArg( const char *arg )
 {
 	size_t nLength = V_strlen( arg );
 	if ( nLength < 1 )
-		{ return NULL; }
+		{ return nullptr; }
 
 	// Is the argument numeric?
 	bool bAllButFirstNumbers = true;
@@ -1064,7 +1064,7 @@ CBasePlayer* UTIL_PlayerByCommandArg( const char *arg )
 	bool bAllNumbers = V_isdigit( arg[0] ) && bAllButFirstNumbers;
 
 	// Keep searching when we find a match to track ambiguous results
-	CBasePlayer *pFound = NULL;
+	CBasePlayer *pFound = nullptr;
 
 	// Assign pFound unless we already found a different player, in which case return NULL due to ambiguous
 	// WTB Lambdas
@@ -1086,7 +1086,7 @@ CBasePlayer* UTIL_PlayerByCommandArg( const char *arg )
 	{
 		CSteamID steamID;
 		bool bMatch = steamID.SetFromStringStrict( arg, GetUniverse() );
-		UTIL_PLAYERBYCMDARG_CHECKMATCH( bMatch ? UTIL_PlayerBySteamID( steamID ) : NULL );
+		UTIL_PLAYERBYCMDARG_CHECKMATCH( bMatch ? UTIL_PlayerBySteamID( steamID ) : nullptr );
 	}
 
 	// Legacy SteamID?
@@ -1095,7 +1095,7 @@ CBasePlayer* UTIL_PlayerByCommandArg( const char *arg )
 	{
 		CSteamID steamID;
 		bool bMatch = SteamIDFromSteam2String( arg, GetUniverse(), &steamID );
-		UTIL_PLAYERBYCMDARG_CHECKMATCH( bMatch ? UTIL_PlayerBySteamID( steamID ) : NULL );
+		UTIL_PLAYERBYCMDARG_CHECKMATCH( bMatch ? UTIL_PlayerBySteamID( steamID ) : nullptr );
 	}
 
 	// UserID preceded by a pound (#4)
@@ -1122,7 +1122,7 @@ CBasePlayer* UTIL_PlayerByCommandArg( const char *arg )
 CBasePlayer* UTIL_PlayerByName( const char *name )
 {
 	if ( !name || !name[0] )
-		return NULL;
+		return nullptr;
 
 	for (int i = 1; i<=gpGlobals->maxClients; i++ )
 	{
@@ -1142,16 +1142,16 @@ CBasePlayer* UTIL_PlayerByName( const char *name )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 // Finds a player who has this non-ambiguous substring
 CBasePlayer* UTIL_PlayerByPartialName( const char *name )
 {
 	if ( !name || !name[0] )
-		return NULL;
+		return nullptr;
 
-	CBasePlayer *pFound = NULL;
+	CBasePlayer *pFound = nullptr;
 	for (int i = 1; i<=gpGlobals->maxClients; i++ )
 	{
 		CBasePlayer *pPlayer = UTIL_PlayerByIndex( i );
@@ -1169,7 +1169,7 @@ CBasePlayer* UTIL_PlayerByPartialName( const char *name )
 			if ( pFound )
 			{
 				// Ambiguous
-				return NULL;
+				return nullptr;
 			}
 			pFound = pPlayer;
 		}
@@ -1198,7 +1198,7 @@ CBasePlayer* UTIL_PlayerByUserId( int userID )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 #ifdef CLIENT_DLL
@@ -1280,7 +1280,7 @@ char *UTIL_GetFilteredChatText( int iPlayerIndex, char *pszText, int nTextBuffer
 
 char* ReadAndAllocStringValue( KeyValues *pSub, const char *pName, const char *pFilename )
 {
-	const char *pValue = pSub->GetString( pName, NULL );
+	const char *pValue = pSub->GetString( pName, nullptr );
 	if ( !pValue )
 	{
 		if ( pFilename )
@@ -1398,7 +1398,7 @@ const char *UTIL_GetRandomSoundFromEntry( const char* pszEntryName )
 	if ( pszEntryName )
 	{
 		int soundIndex = soundemitterbase->GetSoundIndex( pszEntryName );
-		CSoundParametersInternal *internal = ( soundIndex != -1 ) ? soundemitterbase->InternalGetParametersForSound( soundIndex ) : NULL;
+		CSoundParametersInternal *internal = ( soundIndex != -1 ) ? soundemitterbase->InternalGetParametersForSound( soundIndex ) : nullptr;
 		// See if we need to pick a random one
 		if ( internal )
 		{
@@ -1444,10 +1444,10 @@ ISteamUtils* GetSteamUtils()
 	// Use steamgameserver context if this isn't a client/listenserver.
 	if ( engine->IsDedicatedServer() )
 	{
-		return steamgameserverapicontext ? steamgameserverapicontext->SteamGameServerUtils() : NULL;
+		return steamgameserverapicontext ? steamgameserverapicontext->SteamGameServerUtils() : nullptr;
 	}
 #endif
-	return steamapicontext ? steamapicontext->SteamUtils() : NULL;
+	return steamapicontext ? steamapicontext->SteamUtils() : nullptr;
 }
 
 //-----------------------------------------------------------------------------

@@ -62,7 +62,7 @@ ToolWindow::ToolWindow(
 	// create the property sheet
 	m_pPropertySheet = new PropertySheet(this, "ToolWindowSheet", true );
 	m_pPropertySheet->ShowContextButtons( contextlabel );
-	m_pPropertySheet->AddPage( page, title, 0, contextMenu );
+	m_pPropertySheet->AddPage( page, title, nullptr, contextMenu );
 	m_pPropertySheet->AddActionSignalTarget(this);
 	m_pPropertySheet->SetSmallTabs( true );
 	m_pPropertySheet->SetKBNavigationEnabled( false );
@@ -132,7 +132,7 @@ void ToolWindow::SetActivePage( Panel *page )
 //-----------------------------------------------------------------------------
 void ToolWindow::AddPage(Panel *page, const char *title, bool contextMenu)
 {
-	m_pPropertySheet->AddPage(page, title, 0, contextMenu );
+	m_pPropertySheet->AddPage(page, title, nullptr, contextMenu );
 }
 
 //-----------------------------------------------------------------------------

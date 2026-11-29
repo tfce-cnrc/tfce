@@ -78,7 +78,7 @@ public:
 
 	virtual void	SetBuildingSize( void );
 
-	void			ClearTarget( void ) { m_hEnemy = NULL; }
+	void			ClearTarget( void ) { m_hEnemy = nullptr; }
 	CBaseEntity		*GetTarget( void ) { return m_hEnemy.Get(); }
 	void			FireNextFrame( void ) { m_bFireNextFrame = true; }
 	void			FireRocketNextFrame( void ) {m_bFireRocketNextFrame = true; }
@@ -235,7 +235,7 @@ public:
 	int GetProjectileType() const OVERRIDE { return TF_PROJECTILE_SENTRY_ROCKET; }
 
 	// Creation.
-	static CTFProjectile_SentryRocket *Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
+	static CTFProjectile_SentryRocket *Create( const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr );	
 
 	void Spawn() override;
 };

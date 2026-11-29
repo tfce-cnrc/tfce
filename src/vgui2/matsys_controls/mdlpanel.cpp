@@ -67,13 +67,13 @@ CMDLPanel::CMDLPanel( vgui::Panel *pParent, const char *pName ) : BaseClass( pPa
 	vgui::ivgui()->AddTickSignal( GetVPanel() );
 
 	// Deal with the default cubemap
-	ITexture *pCubemapTexture = vgui::MaterialSystem()->FindTexture( "editor/cubemap", NULL, true );
+	ITexture *pCubemapTexture = vgui::MaterialSystem()->FindTexture( "editor/cubemap", nullptr, true );
 	m_DefaultEnvCubemap.Init( pCubemapTexture );
-	pCubemapTexture = vgui::MaterialSystem()->FindTexture( "editor/cubemap.hdr", NULL, true );
+	pCubemapTexture = vgui::MaterialSystem()->FindTexture( "editor/cubemap.hdr", nullptr, true );
 	m_DefaultHDREnvCubemap.Init( pCubemapTexture );
 
 	SetIdentityMatrix( m_RootMDL.m_MDLToWorld );
-	m_RootMDL.m_pStudioHdr = NULL;
+	m_RootMDL.m_pStudioHdr = nullptr;
 	m_RootMDL.m_unMdlCacheSerial = 0;
 	m_bDrawCollisionModel = false;
 	m_bWireFrame = false;
@@ -93,7 +93,7 @@ CMDLPanel::~CMDLPanel()
 	if ( m_RootMDL.m_pStudioHdr )
 	{
 		delete m_RootMDL.m_pStudioHdr;
-		m_RootMDL.m_pStudioHdr = NULL;
+		m_RootMDL.m_pStudioHdr = nullptr;
 	}
 }
 
@@ -170,10 +170,10 @@ void CMDLPanel::SetMDL( MDLHandle_t handle, void *pProxyData )
 	m_RootMDL.m_flCycleStartTime = 0.f;
 
 	// Set the pose parameters to the default for the mdl
-	SetPoseParameters( NULL, 0 );
+	SetPoseParameters( nullptr, 0 );
 	
 	// Clear any sequence layers
-	SetSequenceLayers( NULL, 0 );
+	SetSequenceLayers( nullptr, 0 );
 
 	ResetAnimationEventState( &m_EventState );
 }
@@ -349,7 +349,7 @@ void CMDLPanel::DrawCollisionModel()
 		{
 			solid_t solid;
 
-			pParser->ParseSolid( &solid, NULL );
+			pParser->ParseSolid( &solid, nullptr );
 			int boneIndex = Studio_BoneIndexByName( &studioHdr, solid.name );
 			Vector *outVerts;
 			int vertCount = g_pPhysicsCollision->CreateDebugMesh( pCollide->solids[solid.index], &outVerts );
@@ -370,7 +370,7 @@ void CMDLPanel::DrawCollisionModel()
 				{
 					MatrixCopy( pBoneToWorld[ boneIndex ], xform );
 				}
-				IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, m_Wireframe );
+				IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, m_Wireframe );
 
 				CMeshBuilder meshBuilder;
 				meshBuilder.Begin( pMesh, MATERIAL_TRIANGLES, vertCount/3 );
@@ -464,15 +464,15 @@ void CMDLPanel::OnPaint3D()
 	g_pStudioRender->UnlockBoneMatrices();
 
 	IMaterial* pOverrideMaterial = GetOverrideMaterial( m_RootMDL.m_MDL.GetMDL() );
-	if ( pOverrideMaterial != NULL )
+	if ( pOverrideMaterial != nullptr )
 		g_pStudioRender->ForcedMaterialOverride( pOverrideMaterial );
 
 	m_RootMDL.m_MDL.Draw( m_RootMDL.m_MDLToWorld, pBoneToWorld );
 
-	if ( pOverrideMaterial != NULL )
-		g_pStudioRender->ForcedMaterialOverride( NULL );
+	if ( pOverrideMaterial != nullptr )
+		g_pStudioRender->ForcedMaterialOverride( nullptr );
 
-	pOverrideMaterial = NULL;
+	pOverrideMaterial = nullptr;
 
 	// Draw the merge MDLs.
 	matrix3x4_t matMergeBoneToWorld[MAXSTUDIOBONES];
@@ -488,19 +488,19 @@ void CMDLPanel::OnPaint3D()
 
 		// If we have a valid mesh, bonemerge it. If we have an invalid mesh we can't bonemerge because
 		// it'll crash trying to pull data from the missing header.
-		if ( pMergeHdr != NULL )
+		if ( pMergeHdr != nullptr )
 		{
 			CStudioHdr &mergeHdr = *pMergeHdr;
 			m_aMergeMDLs[iMerge].m_MDL.SetupBonesWithBoneMerge( &mergeHdr, pMergeBoneToWorld, &studioHdr, pBoneToWorld, m_RootMDL.m_MDLToWorld );		
 
 			pOverrideMaterial = GetOverrideMaterial( m_aMergeMDLs[iMerge].m_MDL.GetMDL() );
-			if ( pOverrideMaterial != NULL ) 
+			if ( pOverrideMaterial != nullptr ) 
 				g_pStudioRender->ForcedMaterialOverride( pOverrideMaterial );
 
 			m_aMergeMDLs[iMerge].m_MDL.Draw( m_aMergeMDLs[iMerge].m_MDLToWorld, pMergeBoneToWorld );
 
-			if ( pOverrideMaterial != NULL )
-				g_pStudioRender->ForcedMaterialOverride( NULL );
+			if ( pOverrideMaterial != nullptr )
+				g_pStudioRender->ForcedMaterialOverride( nullptr );
 
 			// Notify of model render
 			RenderingMergedModel( pRenderContext, &mergeHdr, m_aMergeMDLs[iMerge].m_MDL.GetMDL(), pMergeBoneToWorld );
@@ -928,7 +928,7 @@ CMDL *CMDLPanel::GetMergeMDL( MDLHandle_t handle )
 			return (&m_aMergeMDLs[iMerge].m_MDL);
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -945,7 +945,7 @@ CStudioHdr *CMDLPanel::GetMergeMDLStudioHdr( MDLHandle_t handle )
 			return ( m_aMergeMDLs[ iMerge ].m_pStudioHdr );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -961,7 +961,7 @@ void CMDLPanel::ClearMergeMDLs( void )
 			continue;
 		}
 		delete m_aMergeMDLs[iMerge].m_pStudioHdr;
-		m_aMergeMDLs[iMerge].m_pStudioHdr = NULL;
+		m_aMergeMDLs[iMerge].m_pStudioHdr = nullptr;
 	}
 
 	m_aMergeMDLs.Purge();

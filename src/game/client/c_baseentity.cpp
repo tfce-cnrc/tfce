@@ -66,7 +66,7 @@ void cc_cl_interp_all_changed( IConVar *pConVar, const char *pOldString, float f
 	{
 		C_BaseEntityIterator iterator;
 		C_BaseEntity *pEnt;
-		while ( (pEnt = iterator.Next()) != NULL )	
+		while ( (pEnt = iterator.Next()) != nullptr )	
 		{
 			if ( pEnt->ShouldInterpolate() )
 			{
@@ -83,7 +83,7 @@ static ConVar  cl_interp_all( "cl_interp_all", "0", 0, "Disable interpolation li
 ConVar  r_drawmodeldecals( "r_drawmodeldecals", "1", FCVAR_ALLOWED_IN_COMPETITIVE );
 extern ConVar	cl_showerror;
 int C_BaseEntity::m_nPredictionRandomSeed = -1;
-C_BasePlayer *C_BaseEntity::m_pPredictionPlayer = NULL;
+C_BasePlayer *C_BaseEntity::m_pPredictionPlayer = nullptr;
 bool C_BaseEntity::s_bAbsQueriesValid = true;
 bool C_BaseEntity::s_bAbsRecomputationEnabled = true;
 bool C_BaseEntity::s_bInterpolate = true;
@@ -228,7 +228,7 @@ static C_BaseEntity *FindPreviouslyCreatedEntity( CPredictableId& testId )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 #endif
 
@@ -900,7 +900,7 @@ C_BaseEntity::C_BaseEntity() :
 	m_iv_angRotation( "C_BaseEntity::m_iv_angRotation" ),
 	m_iv_vecVelocity( "C_BaseEntity::m_iv_vecVelocity" )
 {
-	m_pAttributes = NULL;
+	m_pAttributes = nullptr;
 
 	AddVar( &m_vecOrigin, &m_iv_vecOrigin, LATCH_SIMULATION_VAR );
 	AddVar( &m_angRotation, &m_iv_angRotation, LATCH_SIMULATION_VAR );
@@ -922,7 +922,7 @@ C_BaseEntity::C_BaseEntity() :
 
 	m_bSimulatedEveryTick = false;
 	m_bAnimatedEveryTick = false;
-	m_pPhysicsObject = NULL;
+	m_pPhysicsObject = nullptr;
 
 #ifdef _DEBUG
 	m_vecAbsOrigin = vec3_origin;
@@ -948,7 +948,7 @@ C_BaseEntity::C_BaseEntity() :
 
 	m_fBBoxVisFlags = 0;
 #if !defined( NO_ENTITY_PREDICTION )
-	m_pPredictionContext = NULL;
+	m_pPredictionContext = nullptr;
 #endif
 	
 	//NOTE: not virtual! we are in the constructor!
@@ -1007,7 +1007,7 @@ void C_BaseEntity::Clear( void )
 	m_Collision.Init( this );
 	SetLocalOrigin( vec3_origin );
 	SetLocalAngles( vec3_angle );
-	model = NULL;
+	model = nullptr;
 	m_vecAbsOrigin.Init();
 	m_angAbsRotation.Init();
 	m_vecVelocity.Init();
@@ -1031,14 +1031,14 @@ void C_BaseEntity::Clear( void )
 	m_flFriction = 0.0f;       
 	m_flGravity = 0.0f;
 	SetCheckUntouch( false );
-	m_ShadowDirUseOtherEntity = NULL;
+	m_ShadowDirUseOtherEntity = nullptr;
 
 	m_nLastThinkTick = gpGlobals->tickcount;
 
 	// Remove prediction context if it exists
 #if !defined( NO_ENTITY_PREDICTION )
 	delete m_pPredictionContext;
-	m_pPredictionContext = NULL;
+	m_pPredictionContext = nullptr;
 #endif
 	// Do not enable this on all entities. It forces bone setup for entities that
 	// don't need it.
@@ -1126,7 +1126,7 @@ bool C_BaseEntity::InitializeAsClientEntity( const char *pszModelName, RenderGro
 {
 	int nModelIndex;
 
-	if ( pszModelName != NULL )
+	if ( pszModelName != nullptr )
 	{
 		nModelIndex = modelinfo->GetModelIndex( pszModelName );
 		
@@ -1345,18 +1345,18 @@ void C_BaseEntity::GetVectors(Vector* pForward, Vector* pRight, Vector* pUp) con
 	// This call is necessary to cause m_rgflCoordinateFrame to be recomputed
 	const matrix3x4_t &entityToWorld = EntityToWorldTransform();
 
-	if (pForward != NULL)
+	if (pForward != nullptr)
 	{
 		MatrixGetColumn( entityToWorld, 0, *pForward ); 
 	}
 
-	if (pRight != NULL)
+	if (pRight != nullptr)
 	{
 		MatrixGetColumn( entityToWorld, 1, *pRight ); 
 		*pRight *= -1.0f;
 	}
 
-	if (pUp != NULL)
+	if (pUp != nullptr)
 	{
 		MatrixGetColumn( entityToWorld, 2, *pUp ); 
 	}
@@ -1435,7 +1435,7 @@ bool C_BaseEntity::ShouldDraw()
 	if ( m_nRenderMode == kRenderNone )
 		return false;
 
-	return (model != 0) && !IsEffectActive(EF_NODRAW) && (index != 0);
+	return (model != nullptr) && !IsEffectActive(EF_NODRAW) && (index != 0);
 }
 
 bool C_BaseEntity::TestCollision( const Ray_t& ray, unsigned int mask, trace_t& trace )
@@ -1601,19 +1601,19 @@ void C_BaseEntity::MarkShadowDirty( bool bDirty )
 IClientRenderable *C_BaseEntity::GetShadowParent()
 {
 	C_BaseEntity *pParent = GetMoveParent();
-	return pParent ? pParent->GetClientRenderable() : NULL;
+	return pParent ? pParent->GetClientRenderable() : nullptr;
 }
 
 IClientRenderable *C_BaseEntity::FirstShadowChild()
 {
 	C_BaseEntity *pChild = FirstMoveChild();
-	return pChild ? pChild->GetClientRenderable() : NULL;
+	return pChild ? pChild->GetClientRenderable() : nullptr;
 }
 
 IClientRenderable *C_BaseEntity::NextShadowPeer()
 {
 	C_BaseEntity *pPeer = NextMovePeer();
-	return pPeer ? pPeer->GetClientRenderable() : NULL;
+	return pPeer ? pPeer->GetClientRenderable() : nullptr;
 }
 
 	
@@ -1657,7 +1657,7 @@ const matrix3x4_t &C_BaseEntity::RenderableToWorldTransform()
 
 IPVSNotify* C_BaseEntity::GetPVSNotifyInterface()
 {
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1840,7 +1840,7 @@ bool C_BaseEntity::IgnoresZBuffer( void ) const
 //-----------------------------------------------------------------------------
 CMouthInfo *C_BaseEntity::GetMouth( void )
 {
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1937,7 +1937,7 @@ float *C_BaseEntity::GetRenderClipPlane( void )
 	if( m_bEnableRenderingClipPlane )
 		return m_fRenderingClipPlane;
 	else
-		return NULL;
+		return nullptr;
 }
 
 
@@ -2211,9 +2211,9 @@ void C_BaseEntity::UnlinkChild( C_BaseEntity *pParent, C_BaseEntity *pChild )
 		pChild->m_pMovePeer->m_pMovePrevPeer = pChild->m_pMovePrevPeer;
 	}
 
-	pChild->m_pMovePeer = NULL;
-	pChild->m_pMovePrevPeer = NULL;
-	pChild->m_pMoveParent = NULL;
+	pChild->m_pMovePeer = nullptr;
+	pChild->m_pMovePrevPeer = nullptr;
+	pChild->m_pMoveParent = nullptr;
 	pChild->RemoveFromAimEntsList();
 
 	Interp_HierarchyUpdateInterpolationAmounts();
@@ -2235,7 +2235,7 @@ void C_BaseEntity::LinkChild( C_BaseEntity *pParent, C_BaseEntity *pChild )
 	}
 #endif
 
-	pChild->m_pMovePrevPeer = NULL;
+	pChild->m_pMovePrevPeer = nullptr;
 	pChild->m_pMovePeer = pParent->m_pMoveChild;
 	if (pChild->m_pMovePeer)
 	{
@@ -2597,7 +2597,7 @@ void C_BaseEntity::PostDataUpdate( DataUpdateType_t updateType )
 #if !defined( NO_ENTITY_PREDICTION )
 	C_BasePlayer *local = C_BasePlayer::GetLocalPlayer();
 	if ( IsPlayerSimulated() &&
-		( NULL != local ) && 
+		( nullptr != local ) && 
 		( local == m_hOwnerEntity ) )
 	{
 		// Make sure player is driving simulation (field is only ever sent to local player)
@@ -2904,7 +2904,7 @@ CStudioHdr *C_BaseEntity::OnNewModel()
 	m_bValidatedOwner = false;
 #endif
 
-	return NULL;
+	return nullptr;
 }
 
 void C_BaseEntity::OnNewParticleEffect( const char *pszParticleName, CNewParticleEffect *pNewParticleEffect )
@@ -3129,7 +3129,7 @@ void C_BaseEntity::StopFollowingEntity( )
 {
 	Assert( IsFollowingEntity() );
 
-	SetParent( NULL );
+	SetParent( nullptr );
 	RemoveEffects( EF_BONEMERGE );
 	RemoveSolidFlags( FSOLID_NOT_SOLID );
 	SetMoveType( MOVETYPE_NONE );
@@ -3143,7 +3143,7 @@ bool C_BaseEntity::IsFollowingEntity()
 C_BaseEntity *CBaseEntity::GetFollowedEntity()
 {
 	if (!IsFollowingEntity())
-		return NULL;
+		return nullptr;
 	return GetMoveParent();
 }
 
@@ -3207,7 +3207,7 @@ void C_BaseEntity::InterpolateServerEntities()
 
 		C_BaseEntityIterator iterator;
 		C_BaseEntity *pEnt;
-		while ( (pEnt = iterator.Next()) != NULL )
+		while ( (pEnt = iterator.Next()) != nullptr )
 		{
 			pEnt->Interp_UpdateInterpolationAmounts( pEnt->GetVarMapping() );
 		}
@@ -3672,7 +3672,7 @@ void C_BaseEntity::AddBrushModelDecal( const Ray_t& ray, const Vector& decalCent
 	}
 
 	effects->DecalShoot( decalIndex, index, 
-		model, GetAbsOrigin(), GetAbsAngles(), decalCenter, 0, 0 );
+		model, GetAbsOrigin(), GetAbsAngles(), decalCenter, nullptr, 0 );
 }
 
 
@@ -3747,7 +3747,7 @@ void C_BaseEntity::AddColoredDecal( const Vector& rayStart, const Vector& rayEnd
 	case mod_brush:
 		{
 			color32 cColor32 = { (byte)cColor.r(), (byte)cColor.g(), (byte)cColor.b(), (byte)cColor.a() };
-			effects->DecalColorShoot( decalIndex, index, model, GetAbsOrigin(), GetAbsAngles(), decalCenter, 0, 0, cColor32 );
+			effects->DecalColorShoot( decalIndex, index, model, GetAbsOrigin(), GetAbsAngles(), decalCenter, nullptr, 0, cColor32 );
 		}
 		break;
 
@@ -4799,7 +4799,7 @@ C_BaseEntity *CreateEntityByName( const char *className )
 	}
 
 	Warning( "Can't find factory for entity: %s\n", className );
-	return NULL;
+	return nullptr;
 }
 
 #ifdef _DEBUG
@@ -4846,7 +4846,7 @@ CON_COMMAND_F( dlight_debug, "Creates a dlight in front of the player", FCVAR_CH
 bool C_BaseEntity::IsClientCreated( void ) const
 {
 #ifndef NO_ENTITY_PREDICTION
-	if ( m_pPredictionContext != NULL )
+	if ( m_pPredictionContext != nullptr )
 	{
 		// For now can't be both
 		Assert( !GetPredictable() );
@@ -4872,7 +4872,7 @@ C_BaseEntity *C_BaseEntity::CreatePredictedEntityByName( const char *classname, 
 	Assert( player->m_pCurrentCommand );
 	Assert( prediction->InPrediction() );
 
-	C_BaseEntity *ent = NULL;
+	C_BaseEntity *ent = nullptr;
 
 	// What's my birthday (should match server)
 	int command_number	= player->m_pCurrentCommand->command_number;
@@ -4896,14 +4896,14 @@ C_BaseEntity *C_BaseEntity::CreatePredictedEntityByName( const char *classname, 
 			}
 		}
 
-		return NULL;
+		return nullptr;
 	}
 
 	// Try to create it
 	ent = CreateEntityByName( classname );
 	if ( !ent )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// It's predictable
@@ -5041,7 +5041,7 @@ void C_BaseEntity::UpdateOnRemove( void )
 
 	Assert( !GetMoveParent() );
 	UnlinkFromHierarchy();
-	SetGroundEntity( NULL );
+	SetGroundEntity( nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -5118,7 +5118,7 @@ bool C_BaseEntity::BecameDormantThisPacket( void ) const
 bool C_BaseEntity::IsIntermediateDataAllocated( void ) const
 {
 #if !defined( NO_ENTITY_PREDICTION )
-	return m_pOriginalData != NULL ? true : false;
+	return m_pOriginalData != nullptr ? true : false;
 #else
 	return false;
 #endif
@@ -5158,10 +5158,10 @@ void C_BaseEntity::DestroyIntermediateData( void )
 	for ( int i = 0; i < MULTIPLAYER_BACKUP; i++ )
 	{
 		delete[] m_pIntermediateData[ i ];
-		m_pIntermediateData[ i ] = NULL;
+		m_pIntermediateData[ i ] = nullptr;
 	}
 	delete[] m_pOriginalData;
-	m_pOriginalData = NULL;
+	m_pOriginalData = nullptr;
 
 	m_nIntermediateDataCount = 0;
 #endif
@@ -5215,7 +5215,7 @@ void *C_BaseEntity::GetPredictedFrame( int framenumber )
 	if ( !m_pOriginalData )
 	{
 		Assert( 0 );
-		return NULL;
+		return nullptr;
 	}
 	return (void *)m_pIntermediateData[ framenumber % MULTIPLAYER_BACKUP ];
 #else
@@ -5232,7 +5232,7 @@ void *C_BaseEntity::GetOriginalNetworkDataObject( void )
 	if ( !m_pOriginalData )
 	{
 		Assert( 0 );
-		return NULL;
+		return nullptr;
 	}
 	return (void *)m_pOriginalData;
 #else
@@ -5471,7 +5471,7 @@ CBaseEntity *FindEntityInFrontOfLocalPlayer()
 			return tr.m_pEnt;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -6048,7 +6048,7 @@ int C_BaseEntity::Restore( IRestore &restore )
 	MatrixSetColumn( m_vecAbsOrigin, 3, m_rgflCoordinateFrame );
 
 	// Restablish ground entity
-	if ( m_hGroundEntity != NULL )
+	if ( m_hGroundEntity != nullptr )
 	{
 		m_hGroundEntity->AddEntityToGroundList( this );
 	}
@@ -6084,7 +6084,7 @@ C_AI_BaseNPC *C_BaseEntity::MyNPCPointer( void )
 		return assert_cast<C_AI_BaseNPC *>(this);
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -6405,7 +6405,7 @@ void C_BaseEntity::CheckCLInterpChanged()
 		// Tell all the existing entities to update their interpolation amounts to account for the change.
 		C_BaseEntityIterator iterator;
 		C_BaseEntity *pEnt;
-		while ( (pEnt = iterator.Next()) != NULL )
+		while ( (pEnt = iterator.Next()) != nullptr )
 		{
 			pEnt->Interp_UpdateInterpolationAmounts( pEnt->GetVarMapping() );
 		}
@@ -6437,8 +6437,8 @@ void CC_CL_Find_Ent( const CCommand& args )
 	const char *pszSubString = args[1];
 	Msg("Searching for client entities with classname containing substring: '%s'\n", pszSubString );
 
-	C_BaseEntity *ent = NULL;
-	while ( (ent = ClientEntityList().NextBaseEntity(ent)) != NULL )
+	C_BaseEntity *ent = nullptr;
+	while ( (ent = ClientEntityList().NextBaseEntity(ent)) != nullptr )
 	{
 		const char *pszClassname = ent->GetClassname();
 

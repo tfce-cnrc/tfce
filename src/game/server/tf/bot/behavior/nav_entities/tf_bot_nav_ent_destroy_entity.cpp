@@ -21,7 +21,7 @@ CTFBotNavEntDestroyEntity::CTFBotNavEntDestroyEntity( const CFuncNavPrerequisite
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotNavEntDestroyEntity::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
-	if ( m_prereq == NULL )
+	if ( m_prereq == nullptr )
 	{
 		return Done( "Prerequisite has been removed before we started" );
 	}
@@ -68,13 +68,13 @@ void CTFBotNavEntDestroyEntity::DetonateStickiesWhenSet( CTFBot *me, CTFPipebomb
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotNavEntDestroyEntity::Update( CTFBot *me, float interval )
 {
-	if ( m_prereq == NULL )
+	if ( m_prereq == nullptr )
 	{
 		return Done( "Prerequisite has been removed" );
 	}
 
 	CBaseEntity *target = m_prereq->GetTaskEntity();
-	if ( target == NULL )
+	if ( target == nullptr )
 	{
 		return Done( "Target entity is NULL" );
 	}
@@ -90,7 +90,7 @@ ActionResult< CTFBot >	CTFBotNavEntDestroyEntity::Update( CTFBot *me, float inte
 	{
 		me->SetAttribute( CTFBot::IGNORE_ENEMIES );
 
-		me->GetBodyInterface()->AimHeadTowards( target->WorldSpaceCenter(), IBody::CRITICAL, 0.2f, NULL, "Aiming at target we need to destroy to progress" );
+		me->GetBodyInterface()->AimHeadTowards( target->WorldSpaceCenter(), IBody::CRITICAL, 0.2f, nullptr, "Aiming at target we need to destroy to progress" );
 
 		if ( me->GetBodyInterface()->IsHeadAimingOnTarget() )
 		{
@@ -118,7 +118,7 @@ ActionResult< CTFBot >	CTFBotNavEntDestroyEntity::Update( CTFBot *me, float inte
 				return Continue();
 			}
 
-			me->EquipBestWeaponForThreat( NULL );
+			me->EquipBestWeaponForThreat( nullptr );
 			me->PressFireButton();
 		}
 

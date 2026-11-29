@@ -76,8 +76,8 @@ public:
 	uint32			GetLastConnectedServerIP( void ) const;			// return the IP of the last server we have connected to
 	int				GetLastConnectedServerPort( void ) const;		// return the port of the last server we have connected to
 
-	void			PrintTextToChat( const char *pText, KeyValues *pKeyValues = NULL );
-	void			PrintTextToChatPlayer( int iPlayerIndex, const char *pText, KeyValues *pKeyValues = NULL );
+	void			PrintTextToChat( const char *pText, KeyValues *pKeyValues = nullptr );
+	void			PrintTextToChatPlayer( int iPlayerIndex, const char *pText, KeyValues *pKeyValues = nullptr );
 
 #if !defined(NO_STEAM)
 	STEAM_CALLBACK_MANUAL( ClientModeTFNormal, OnScreenshotRequested, ScreenshotRequested_t, m_CallbackScreenshotRequested );

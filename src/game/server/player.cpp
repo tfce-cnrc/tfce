@@ -458,7 +458,7 @@ END_DATADESC()
 
 int giPrecacheGrunt = 0;
 
-edict_t *CBasePlayer::s_PlayerEdict = NULL;
+edict_t *CBasePlayer::s_PlayerEdict = nullptr;
 
 
 inline bool ShouldRunCommandsInContext( const CCommandContext *ctx )
@@ -518,7 +518,7 @@ void CBasePlayer::DestroyViewModels( void )
 			continue;
 
 		UTIL_Remove( vm );
-		m_hViewModel.Set( i, NULL );
+		m_hViewModel.Set( i, nullptr );
 	}
 }
 
@@ -561,7 +561,7 @@ CBasePlayer::CBasePlayer( )
 		// take the assigned edict_t and attach it
 		Assert( s_PlayerEdict != NULL );
 		NetworkProp()->AttachEdict( s_PlayerEdict );
-		s_PlayerEdict = NULL;
+		s_PlayerEdict = nullptr;
 	}
 
 	m_flFlashTime = -1;
@@ -574,19 +574,19 @@ CBasePlayer::CBasePlayer( )
 	m_szNetname[0] = '\0';
 
 	m_iHealth = 0;
-	Weapon_SetLast( NULL );
+	Weapon_SetLast( nullptr );
 	m_bitsDamageType = 0;
 
 	m_bForceOrigin = false;
-	m_hVehicle = NULL;
-	m_pCurrentCommand = NULL;
+	m_hVehicle = nullptr;
+	m_pCurrentCommand = nullptr;
 	m_iLockViewanglesTickNumber = 0;
 	m_qangLockViewangles.Init();
 
 	// Setup our default FOV
 	m_iDefaultFOV = g_pGameRules->DefaultFOV();
 
-	m_hZoomOwner = NULL;
+	m_hZoomOwner = nullptr;
 
 	m_bPendingClientSettings = false;
 	m_nUpdateRate = 20;  // cl_updaterate defualt
@@ -606,7 +606,7 @@ CBasePlayer::CBasePlayer( )
 	ResetObserverMode();
 
 	m_surfaceProps = 0;
-	m_pSurfaceData = NULL;
+	m_pSurfaceData = nullptr;
 	m_surfaceFriction = 1.0f;
 	m_chTextureType = 0;
 	m_chPreviousTextureType = 0;
@@ -1037,7 +1037,7 @@ bool CBasePlayer::ShouldTakeDamageInCommentaryMode( const CTakeDamageInfo &input
 
 	// We let DMG_CRUSH pass the check above so that we can check here for stress damage. Deny the CRUSH damage if there is no attacker,
 	// or if the attacker isn't a BSP model. Therefore, we're allowing any CRUSH damage done by a BSP model.
-	if ( (inputInfo.GetDamageType() & DMG_CRUSH) && ( inputInfo.GetAttacker() == NULL || !inputInfo.GetAttacker()->IsBSPModel() ) )
+	if ( (inputInfo.GetDamageType() & DMG_CRUSH) && ( inputInfo.GetAttacker() == nullptr || !inputInfo.GetAttacker()->IsBSPModel() ) )
 		return false;
 
 	return true;
@@ -1529,7 +1529,7 @@ void CBasePlayer::RemoveAllItems( bool removeSuit )
 		GetActiveWeapon()->Holster( );
 	}
 
-	Weapon_SetLast( NULL );
+	Weapon_SetLast( nullptr );
 	RemoveAllWeapons();
  	RemoveAllAmmo();
 
@@ -1689,10 +1689,10 @@ void CBasePlayer::Event_Killed( const CTakeDamageInfo &info )
 	}
 
 	SetMoveType( MOVETYPE_FLYGRAVITY );
-	SetGroundEntity( NULL );
+	SetGroundEntity( nullptr );
 
 	// clear out the suit message cache so we don't keep chattering
-	SetSuitUpdate(NULL, false, 0);
+	SetSuitUpdate(nullptr, false, 0);
 
 	// reset FOV
 	SetFOV( this, 0 );
@@ -2009,7 +2009,7 @@ void CBasePlayer::ShowViewPortPanel( const char * name, bool bShow, KeyValues *d
 	filter.MakeReliable();
 
 	int count = 0;
-	KeyValues *subkey = NULL;
+	KeyValues *subkey = nullptr;
 
 	if ( data )
 	{
@@ -2227,9 +2227,9 @@ bool CBasePlayer::StartObserverMode(int mode)
 		GetActiveWeapon()->Holster();
 
 	// clear out the suit message cache so we don't keep chattering
-    SetSuitUpdate(NULL, FALSE, 0);
+    SetSuitUpdate(nullptr, FALSE, 0);
 
-	SetGroundEntity( (CBaseEntity *)NULL );
+	SetGroundEntity( (CBaseEntity *)nullptr );
 	
 	RemoveFlag( FL_DUCKING );
 	
@@ -2455,7 +2455,7 @@ void CBasePlayer::ValidateCurrentObserverTarget( void )
 			{
 				// fix player view right where it is
 				ForceObserverMode( OBS_MODE_FIXED );
-				m_hObserverTarget.Set( NULL ); // no target to follow
+				m_hObserverTarget.Set( nullptr ); // no target to follow
 			}
 		}
 	}
@@ -2471,7 +2471,7 @@ void CBasePlayer::AttemptToExitFreezeCam( void )
 
 bool CBasePlayer::StartReplayMode( float fDelay, float fDuration, int iEntity )
 {
-	if ( ( sv_maxreplay == NULL ) || ( sv_maxreplay->GetFloat() <= 0 ) )
+	if ( ( sv_maxreplay == nullptr ) || ( sv_maxreplay->GetFloat() <= 0 ) )
 		return false;
 
 	m_fDelay = fDelay;
@@ -2592,7 +2592,7 @@ bool CBasePlayer::SetObserverTarget(CBaseEntity *target)
 
 bool CBasePlayer::IsValidObserverTarget(CBaseEntity * target)
 {
-	if ( target == NULL )
+	if ( target == nullptr )
 		return false;
 
 	// MOD AUTHORS: Add checks on target here or in derived method
@@ -2702,7 +2702,7 @@ CBaseEntity * CBasePlayer::FindNextObserverTarget(bool bReverse)
 
 	} while ( currentIndex != startIndex );
 		
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2839,7 +2839,7 @@ int CBasePlayer::GetCommandContextCount( void ) const
 CCommandContext *CBasePlayer::GetCommandContext( int index )
 {
 	if ( index < 0 || index >= m_CommandContext.Count() )
-		return NULL;
+		return nullptr;
 
 	return &m_CommandContext[ index ];
 }
@@ -2968,7 +2968,7 @@ void CBasePlayer::AdjustPlayerTimeBase( int simulation_ticks )
 	if ( simulation_ticks < 0 )
 		return;
 
-	CPlayerSimInfo *pi = NULL;
+	CPlayerSimInfo *pi = nullptr;
 	if ( sv_playerperfhistorycount.GetInt() > 0 )
 	{
 		while ( m_vecPlayerSimInfo.Count() > sv_playerperfhistorycount.GetInt() )
@@ -3063,7 +3063,7 @@ void CBasePlayer::RunNullCommand( void )
 	gpGlobals->frametime = flOldFrametime;
 	gpGlobals->curtime = flOldCurtime;
 
-	MoveHelperServer()->SetHost( NULL );
+	MoveHelperServer()->SetHost( nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -3278,12 +3278,12 @@ void CBasePlayer::PhysicsSimulate( void )
 	}
 
 	// Always reset after running commands
-	IPredictionSystem::SuppressHostEvents( NULL );
+	IPredictionSystem::SuppressHostEvents( nullptr );
 
-	MoveHelperServer()->SetHost( NULL );
+	MoveHelperServer()->SetHost( nullptr );
 
 	// Copy in final origin from simulation
-	CPlayerSimInfo *pi = NULL;
+	CPlayerSimInfo *pi = nullptr;
 	if ( m_vecPlayerSimInfo.Count() > 0 )
 	{
 		pi = &m_vecPlayerSimInfo[ m_vecPlayerSimInfo.Tail() ];
@@ -3728,7 +3728,7 @@ void CBasePlayer::HandleFuncTrain(void)
 	if ( pTrain )
 	{
 		if ( !(pTrain->ObjectCaps() & FCAP_DIRECTIONAL_USE) )
-			pTrain = NULL;
+			pTrain = nullptr;
 	}
 	
 	if ( !pTrain )
@@ -4472,7 +4472,7 @@ IPhysicsObject *CBasePlayer::GetGroundVPhysics()
 		if ( pPhysGround && pPhysGround->IsMoveable() )
 			return pPhysGround;
 	}
-	return NULL;
+	return nullptr;
 }
 
 
@@ -4516,7 +4516,7 @@ void CBasePlayer::PostThink()
 
 			VPROF_SCOPE_BEGIN( "CBasePlayer::PostThink-Use" );
 			// Handle controlling an entity
-			if ( m_hUseEntity != NULL )
+			if ( m_hUseEntity != nullptr )
 			{ 
 				// if they've moved too far from the gun, or deployed another weapon, unuse the gun
 				if ( m_hUseEntity->OnControls( this ) && 
@@ -4677,7 +4677,7 @@ void CBasePlayer::PostThinkVPhysics( void )
 		{
 			// don't ever teleport into solid
 			Vector position, end;
-			VPhysicsGetObject()->GetPosition( &position, NULL );
+			VPhysicsGetObject()->GetPosition( &position, nullptr );
 			end = position;
 			end.z += g_pMoveData->m_outStepHeight;
 			trace_t trace;
@@ -4721,7 +4721,7 @@ void CBasePlayer::UpdateVPhysicsPosition( const Vector &position, const Vector &
 	// the player controller will solve movement differently in this case.
 	if ( !IsRideablePhysics(pPhysGround) )
 	{
-		pPhysGround = NULL;
+		pPhysGround = nullptr;
 	}
 
 	m_pPhysicsController->Update( position, velocity, secondsToArrival, onground, pPhysGround );
@@ -4747,7 +4747,7 @@ Vector CBasePlayer::GetSmoothedVelocity( void )
 }
 
 
-CBaseEntity	*g_pLastSpawn = NULL;
+CBaseEntity	*g_pLastSpawn = nullptr;
 
 
 //-----------------------------------------------------------------------------
@@ -4762,9 +4762,9 @@ CBaseEntity *FindPlayerStart(const char *pszClassName)
 {
 	#define SF_PLAYER_START_MASTER	1
 	
-	CBaseEntity *pStart = gEntList.FindEntityByClassname(NULL, pszClassName);
+	CBaseEntity *pStart = gEntList.FindEntityByClassname(nullptr, pszClassName);
 	CBaseEntity *pStartFirst = pStart;
-	while (pStart != NULL)
+	while (pStart != nullptr)
 	{
 		if (pStart->HasSpawnFlags(SF_PLAYER_START_MASTER))
 		{
@@ -4838,8 +4838,8 @@ CBaseEntity *CBasePlayer::EntSelectSpawnPoint()
 		// we haven't found a place to spawn yet,  so kill any guy at the first spawn point and spawn there
 		if ( pSpot )
 		{
-			CBaseEntity *ent = NULL;
-			for ( CEntitySphereQuery sphere( pSpot->GetAbsOrigin(), 128 ); (ent = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
+			CBaseEntity *ent = nullptr;
+			for ( CEntitySphereQuery sphere( pSpot->GetAbsOrigin(), 128 ); (ent = sphere.GetCurrentEntity()) != nullptr; sphere.NextEntity() )
 			{
 				// if ent is a client, kill em (unless they are ourselves)
 				if ( ent->IsPlayer() && !(ent->edict() == player) )
@@ -4858,7 +4858,7 @@ CBaseEntity *CBasePlayer::EntSelectSpawnPoint()
 	}
 	else
 	{
-		pSpot = gEntList.FindEntityByName( NULL, gpGlobals->startspot );
+		pSpot = gEntList.FindEntityByName( nullptr, gpGlobals->startspot );
 		if ( pSpot )
 			goto ReturnSpot;
 	}
@@ -4980,7 +4980,7 @@ void CBasePlayer::Spawn( void )
 		Msg( "Couldn't alloc player sound slot!\n" );
 	}
 
-	SetThink(NULL);
+	SetThink(nullptr);
 	m_fInitHUD = true;
 	m_fWeapon = false;
 	m_iClientBattery = -1;
@@ -5134,7 +5134,7 @@ void CBasePlayer::ForceRespawn( void )
 	RemoveAllItems( true );
 
 	// Reset ground state for airwalk animations
-	SetGroundEntity( NULL );
+	SetGroundEntity( nullptr );
 
 	// Stop any firing that was taking place before respawn.
 	m_nButtons = 0;
@@ -5367,7 +5367,7 @@ bool CBasePlayer::HasWeapons( void )
 void CBasePlayer::VelocityPunch( const Vector &vecForce )
 {
 	// Clear onground and add velocity.
-	SetGroundEntity( NULL );
+	SetGroundEntity( nullptr );
 	ApplyAbsVelocityImpulse(vecForce );
 }
 
@@ -5391,7 +5391,7 @@ bool CBasePlayer::CanEnterVehicle( IServerVehicle *pVehicle, int nRole )
 	{
 		//Must be able to stow our weapon
 		CBaseCombatWeapon *pWeapon = GetActiveWeapon();
-		if ( ( pWeapon != NULL ) && ( pWeapon->CanHolster() == false ) )
+		if ( ( pWeapon != nullptr ) && ( pWeapon->CanHolster() == false ) )
 			return false;
 	}
 
@@ -5425,9 +5425,9 @@ bool CBasePlayer::GetInVehicle( IServerVehicle *pVehicle, int nRole )
 	if ( pVehicle->IsPassengerUsingStandardWeapons( nRole ) == false )
 	{
 		CBaseCombatWeapon *pWeapon = GetActiveWeapon();
-		if ( pWeapon != NULL )
+		if ( pWeapon != nullptr )
 		{
-			pWeapon->Holster( NULL );
+			pWeapon->Holster( nullptr );
 		}
 
 		m_Local.m_iHideHUD |= HIDEHUD_WEAPONSELECTION;
@@ -5509,7 +5509,7 @@ bool CBasePlayer::GetInVehicle( IServerVehicle *pVehicle, int nRole )
 //-----------------------------------------------------------------------------
 void CBasePlayer::LeaveVehicle( const Vector &vecExitPoint, const QAngle &vecExitAngles )
 {
-	if ( NULL == m_hVehicle.Get() )
+	if ( nullptr == m_hVehicle.Get() )
 		return;
 
 	IServerVehicle *pVehicle = GetVehicle();
@@ -5518,7 +5518,7 @@ void CBasePlayer::LeaveVehicle( const Vector &vecExitPoint, const QAngle &vecExi
 	int nRole = pVehicle->GetPassengerRole( this );
 	Assert( nRole >= 0 );
 
-	SetParent( NULL );
+	SetParent( nullptr );
 
 	// Find the first non-blocked exit point:
 	Vector vNewPos = GetAbsOrigin();
@@ -5556,8 +5556,8 @@ void CBasePlayer::LeaveVehicle( const Vector &vecExitPoint, const QAngle &vecExi
 		VPhysicsGetObject()->SetPosition( vNewPos, vec3_angle, true );
 	}
 
-	m_hVehicle = NULL;
-	pVehicle->SetPassenger(nRole, NULL);
+	m_hVehicle = nullptr;
+	pVehicle->SetPassenger(nRole, nullptr);
 
 	// Re-deploy our weapon
 	if ( IsAlive() )
@@ -5694,17 +5694,17 @@ CBaseEntity	*CBasePlayer::GiveNamedItem( const char *pszName, int iSubType )
 {
 	// If I already own this type don't create one
 	if ( Weapon_OwnsThisType(pszName, iSubType) )
-		return NULL;
+		return nullptr;
 
 	// Msg( "giving %s\n", pszName );
 
 	EHANDLE pent;
 
 	pent = CreateEntityByName(pszName);
-	if ( pent == NULL )
+	if ( pent == nullptr )
 	{
 		Msg( "NULL Ent in GiveNamedItem!\n" );
-		return NULL;
+		return nullptr;
 	}
 
 	pent->SetLocalOrigin( GetLocalOrigin() );
@@ -5718,7 +5718,7 @@ CBaseEntity	*CBasePlayer::GiveNamedItem( const char *pszName, int iSubType )
 
 	DispatchSpawn( pent );
 
-	if ( pent != NULL && !(pent->IsMarkedForDeletion()) ) 
+	if ( pent != nullptr && !(pent->IsMarkedForDeletion()) ) 
 	{
 		pent->Touch( this );
 	}
@@ -5749,7 +5749,7 @@ CBaseEntity *FindEntityClassForward( CBasePlayer *pMe, char *classname )
 			return pHit;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -5786,7 +5786,7 @@ CBaseEntity *FindEntityForward( CBasePlayer *pMe, bool fHull )
 			return tr.m_pEnt;
 		}
 	}
-	return NULL;
+	return nullptr;
 
 }
 
@@ -6009,7 +6009,7 @@ static void CreateJeep( CBasePlayer *pPlayer )
 		pJeep->KeyValue( "vehiclescript", "scripts/vehicles/jeep_test.txt" );
 		DispatchSpawn( pJeep );
 		pJeep->Activate();
-		pJeep->Teleport( &vecOrigin, &vecAngles, NULL );
+		pJeep->Teleport( &vecOrigin, &vecAngles, nullptr );
 	}
 }
 
@@ -6218,7 +6218,7 @@ void CBasePlayer::CheatImpulseCommands( int iImpulse )
 		if ( pEntity )
 		{
 			CAI_BaseNPC *pNPC = pEntity->MyNPCPointer();
-			if ( pNPC != NULL )
+			if ( pNPC != nullptr )
 			{
 				Msg( "Debugging %s (0x%p)\n", pNPC->GetClassname(), pNPC );
 				CAI_BaseNPC::SetDebugNPC( pNPC );
@@ -6593,12 +6593,12 @@ bool CBasePlayer::RemovePlayerItem( CBaseCombatWeapon *pItem )
 		ResetAutoaim( );
 		pItem->Holster( );
 		pItem->SetNextThink( TICK_NEVER_THINK ); // crowbar may be trying to swing again, etc
-		pItem->SetThink( NULL );
+		pItem->SetThink( nullptr );
 	}
 
 	if ( m_hLastWeapon.Get() == pItem )
 	{
-		Weapon_SetLast( NULL );
+		Weapon_SetLast( nullptr );
 	}
 
 	return Weapon_Detach( pItem );
@@ -6845,7 +6845,7 @@ void CBasePlayer::GetAutoaimVector( autoaim_params_t &params )
 		AngleVectors( EyeAngles() + m_Local.m_vecPunchAngle, &forward );
 
 		params.m_vecAutoAimDir = forward;
-		params.m_hAutoAimEntity.Set(NULL);
+		params.m_hAutoAimEntity.Set(nullptr);
 		params.m_vecAutoAimPoint = vec3_invalid;
 		params.m_bAutoAimAssisting = false;
 		return;
@@ -6906,7 +6906,7 @@ float CBasePlayer::GetAutoaimScore( const Vector &eyePosition, const Vector &vie
 	float radiusSqr;
 	float targetRadius = pTarget->GetAutoAimRadius() * fScale;
 
-	if( pActiveWeapon != NULL )
+	if( pActiveWeapon != nullptr )
 		targetRadius *= pActiveWeapon->WeaponAutoAimScale();
 
 	float targetRadiusSqr = Square( targetRadius );
@@ -6959,13 +6959,13 @@ QAngle CBasePlayer::AutoaimDeflection( Vector &vecSrc, autoaim_params_t &params 
 	// try all possible entities
 	bestdir = v_forward;
 	bestscore = 0.0f;
-	bestent = NULL;
+	bestent = nullptr;
 
 	//Reset this data
 	m_fOnTarget					= false;
 	params.m_bOnTargetNatural	= false;
 	
-	CBaseEntity *pIgnore = NULL;
+	CBaseEntity *pIgnore = nullptr;
 
 	if( IsInAVehicle() )
 	{
@@ -7082,7 +7082,7 @@ QAngle CBasePlayer::AutoaimDeflection( Vector &vecSrc, autoaim_params_t &params 
 			if( !(pEntity->GetFlags() & FL_FLY) )
 			{
 				// Refuse to take wild shots at targets far from reticle.
-				if( GetActiveWeapon() != NULL && dot < GetActiveWeapon()->GetMaxAutoAimDeflection() )
+				if( GetActiveWeapon() != nullptr && dot < GetActiveWeapon()->GetMaxAutoAimDeflection() )
 				{
 					// Be lenient if the player is looking down, though. 30 degrees through 90 degrees of pitch.
 					// (90 degrees is looking down at player's own 'feet'. Looking straight ahead is 0 degrees pitch.
@@ -7196,7 +7196,7 @@ void CBasePlayer::Weapon_Drop( CBaseCombatWeapon *pWeapon, const Vector *pvecTar
 
 	if ( bWasActiveWeapon )
 	{
-		if (!SwitchToNextBestWeapon( NULL ))
+		if (!SwitchToNextBestWeapon( nullptr ))
 		{
 			CBaseViewModel *vm = GetViewModel();
 			if ( vm )
@@ -7220,12 +7220,12 @@ void CBasePlayer::Weapon_DropSlot( int weaponSlot )
 	{
 		pWeapon = GetWeapon( i );
 		
-		if ( pWeapon != NULL )
+		if ( pWeapon != nullptr )
 		{
 			// If the slots match, it's already occupied
 			if ( pWeapon->GetSlot() == weaponSlot )
 			{
-				Weapon_Drop( pWeapon, NULL, NULL );
+				Weapon_Drop( pWeapon, nullptr, nullptr );
 			}
 		}
 	}
@@ -7264,7 +7264,7 @@ CBaseEntity *CBasePlayer::HasNamedPlayerItem( const char *pszItemName )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 #if defined USES_ECON_ITEMS
@@ -7432,12 +7432,12 @@ void CBasePlayer::UnlockPlayer( void )
 
 bool CBasePlayer::ClearUseEntity()
 {
-	if ( m_hUseEntity != NULL )
+	if ( m_hUseEntity != nullptr )
 	{
 		// Stop controlling the train/object
 		// TODO: Send HUD Update
 		m_hUseEntity->Use( this, this, USE_OFF, 0 );
-		m_hUseEntity = NULL;
+		m_hUseEntity = nullptr;
 		return true;
 	}
 
@@ -7455,7 +7455,7 @@ void CBasePlayer::HideViewModels( void )
 		if ( !vm )
 			continue;
 
-		vm->SetWeaponModel( NULL, NULL );
+		vm->SetWeaponModel( nullptr, nullptr );
 	}
 }
 
@@ -7502,7 +7502,7 @@ void CStripWeapons::InputStripWeaponsAndSuit(inputdata_t &data)
 
 void CStripWeapons::StripWeapons(inputdata_t &data, bool stripSuit)
 {
-	CBasePlayer *pPlayer = NULL;
+	CBasePlayer *pPlayer = nullptr;
 
 	if ( data.pActivator && data.pActivator->IsPlayer() )
 	{
@@ -7566,8 +7566,8 @@ CBaseEntity *CreatePlayerLoadSave( Vector vOrigin, float flDuration, float flHol
 {
 	CRevertSaved *pRevertSaved = (CRevertSaved *) CreateEntityByName( "player_loadsaved" );
 
-	if ( pRevertSaved == NULL )
-		return NULL;
+	if ( pRevertSaved == nullptr )
+		return nullptr;
 
 	UTIL_SetOrigin( pRevertSaved, vOrigin );
 
@@ -7697,7 +7697,7 @@ int CMovementSpeedMod::GetDisabledButtonMask( void )
 
 void CMovementSpeedMod::InputSpeedMod(inputdata_t &data)
 {
-	CBasePlayer *pPlayer = NULL;
+	CBasePlayer *pPlayer = nullptr;
 
 	if ( data.pActivator && data.pActivator->IsPlayer() )
 	{
@@ -7744,7 +7744,7 @@ void CMovementSpeedMod::InputSpeedMod(inputdata_t &data)
 		else
 		{
 			// Bring the weapon back
-			if  ( HasSpawnFlags( SF_SPEED_MOD_SUPPRESS_WEAPONS ) && pPlayer->GetActiveWeapon() == NULL )
+			if  ( HasSpawnFlags( SF_SPEED_MOD_SUPPRESS_WEAPONS ) && pPlayer->GetActiveWeapon() == nullptr )
 			{
 				pPlayer->SetActiveWeapon( pPlayer->GetLastWeapon() );
 				if ( pPlayer->GetActiveWeapon() )
@@ -7856,7 +7856,7 @@ void CMovementSpeedMod::InputSpeedMod(inputdata_t &data)
 		SendPropString	(SENDINFO(m_szLastPlaceName) ),
 
 #if defined USES_ECON_ITEMS
-		SendPropUtlVector( SENDINFO_UTLVECTOR( m_hMyWearables ), MAX_WEARABLES_SENT_FROM_SERVER, SendPropEHandle( NULL, 0 ) ),
+		SendPropUtlVector( SENDINFO_UTLVECTOR( m_hMyWearables ), MAX_WEARABLES_SENT_FROM_SERVER, SendPropEHandle( nullptr, 0 ) ),
 #endif // USES_ECON_ITEMS
 
 		// Data that only gets sent to the local player.
@@ -7957,7 +7957,7 @@ void CBasePlayer::VPhysicsShadowUpdate( IPhysicsObject *pPhysics )
 
 	Vector newPosition;
 
-	bool physicsUpdated = m_pPhysicsController->GetShadowPosition( &newPosition, NULL ) > 0 ? true : false;
+	bool physicsUpdated = m_pPhysicsController->GetShadowPosition( &newPosition, nullptr ) > 0 ? true : false;
 
 	// UNDONE: If the player is penetrating, but the player's game collisions are not stuck, teleport the physics shadow to the game position
 	if ( pPhysics->GetGameFlags() & FVPHYSICS_PENETRATING )
@@ -8023,7 +8023,7 @@ void CBasePlayer::VPhysicsShadowUpdate( IPhysicsObject *pPhysics )
 	IPhysicsObject *pPhysGround = GetGroundVPhysics();
 
 	Vector newVelocity;
-	pPhysics->GetPosition( &newPosition, 0 );
+	pPhysics->GetPosition( &newPosition, nullptr );
 	m_pPhysicsController->GetShadowVelocity( &newVelocity );
 	// assume vphysics gave us back a position without penetration
 	Vector lastValidPosition = newPosition;
@@ -8199,27 +8199,27 @@ void CBasePlayer::VPhysicsDestroyObject()
 	// Since CBasePlayer aliases its pointer to the physics object, tell CBaseEntity to 
 	// clear out its physics object pointer so we don't wind up deleting one of
 	// the aliased objects twice.
-	VPhysicsSetObject( NULL );
+	VPhysicsSetObject( nullptr );
 
 	PhysRemoveShadow( this );
 	
 	if ( m_pPhysicsController )
 	{
 		physenv->DestroyPlayerController( m_pPhysicsController );
-		m_pPhysicsController = NULL;
+		m_pPhysicsController = nullptr;
 	}
 
 	if ( m_pShadowStand )
 	{
 		m_pShadowStand->EnableCollisions( false );
 		PhysDestroyObject( m_pShadowStand );
-		m_pShadowStand = NULL;
+		m_pShadowStand = nullptr;
 	}
 	if ( m_pShadowCrouch )
 	{
 		m_pShadowCrouch->EnableCollisions( false );
 		PhysDestroyObject( m_pShadowCrouch );
-		m_pShadowCrouch = NULL;
+		m_pShadowCrouch = nullptr;
 	}
 
 	BaseClass::VPhysicsDestroyObject();
@@ -8236,7 +8236,7 @@ void CBasePlayer::SetVCollisionState( const Vector &vecAbsOrigin, const Vector &
 	{
 	case VPHYS_WALK:
  		m_pShadowStand->SetPosition( vecAbsOrigin, vec3_angle, true );
-		m_pShadowStand->SetVelocity( &vecAbsVelocity, NULL );
+		m_pShadowStand->SetVelocity( &vecAbsVelocity, nullptr );
 		m_pShadowCrouch->EnableCollisions( false );
 		m_pPhysicsController->SetObject( m_pShadowStand );
 		VPhysicsSwapObject( m_pShadowStand );
@@ -8245,7 +8245,7 @@ void CBasePlayer::SetVCollisionState( const Vector &vecAbsOrigin, const Vector &
 
 	case VPHYS_CROUCH:
 		m_pShadowCrouch->SetPosition( vecAbsOrigin, vec3_angle, true );
-		m_pShadowCrouch->SetVelocity( &vecAbsVelocity, NULL );
+		m_pShadowCrouch->SetVelocity( &vecAbsVelocity, nullptr );
 		m_pShadowStand->EnableCollisions( false );
 		m_pPhysicsController->SetObject( m_pShadowCrouch );
 		VPhysicsSwapObject( m_pShadowCrouch );
@@ -8433,7 +8433,7 @@ void CBasePlayer::ActivateMovementConstraint( CBaseEntity *pEntity, const Vector
 //-----------------------------------------------------------------------------
 void CBasePlayer::DeactivateMovementConstraint( )
 {
-	m_hConstraintEntity = NULL;
+	m_hConstraintEntity = nullptr;
 	m_flConstraintRadius = 0.0f;
 	m_vecConstraintCenter = vec3_origin;
 }
@@ -8504,7 +8504,7 @@ CBaseEntity *CBasePlayer::DoubleCheckUseNPC( CBaseEntity *pNPC, const Vector &ve
 
 	UTIL_TraceLine( vecSrc, vecSrc + vecDir * 1024, MASK_SHOT, this, COLLISION_GROUP_NONE, &tr );
 
-	if( tr.m_pEnt != NULL && tr.m_pEnt->MyNPCPointer() && tr.m_pEnt != pNPC )
+	if( tr.m_pEnt != nullptr && tr.m_pEnt->MyNPCPointer() && tr.m_pEnt != pNPC )
 	{
 		// Player is selecting a different NPC through some negative space
 		// in the first NPC's hitboxes (between legs, over shoulder, etc).
@@ -8605,7 +8605,7 @@ void CBasePlayer::InputSetHUDVisibility( inputdata_t &inputdata )
 void CBasePlayer::InputSetFogController( inputdata_t &inputdata )
 {
 	// Find the fog controller with the given name.
-	CFogController *pFogController = dynamic_cast<CFogController*>( gEntList.FindEntityByName( NULL, inputdata.value.String() ) );
+	CFogController *pFogController = dynamic_cast<CFogController*>( gEntList.FindEntityByName( nullptr, inputdata.value.String() ) );
 	if ( pFogController )
 	{
 		m_Local.m_PlayerFog.m_hCtrl.Set( pFogController );
@@ -8706,7 +8706,7 @@ bool CBasePlayer::HandleVoteCommands( const CCommand &args )
 		const char *arg2 = args[2];
 		char szResultString[MAX_COMMAND_LENGTH];
 
-		CVoteController *pVoteController = NULL;
+		CVoteController *pVoteController = nullptr;
 
 		// Is there a global or team vote to participate in and if so, which?
 		if ( g_voteControllerGlobal && g_voteControllerGlobal->IsAVoteInProgress() && g_voteControllerGlobal->GetVoteID() == nVoteIdx )
@@ -9032,7 +9032,7 @@ const char *CPlayerInfo::GetWeaponName()
 	CBaseCombatWeapon *weap = m_pParent->GetActiveWeapon();
 	if ( !weap )
 	{
-		return NULL;
+		return nullptr;
 	}
 	return weap->GetName();
 }
@@ -9194,7 +9194,7 @@ void CPlayerInfo::RunPlayerMove( CBotCmd *ucmd )
 		// Restore the globals..
 		gpGlobals->frametime = flOldFrametime;
 		gpGlobals->curtime = flOldCurtime;
-		MoveHelperServer()->SetHost( NULL );
+		MoveHelperServer()->SetHost( nullptr );
 	}
 }
 

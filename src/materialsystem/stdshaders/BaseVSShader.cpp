@@ -729,7 +729,7 @@ void CBaseVSShader::SetEnvMapTintPixelShaderDynamicState( int pixelReg, int tint
 	float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 	if( g_pConfig->bShowSpecular && mat_fullbright.GetInt() != 2 )
 	{
-		IMaterialVar* pAlphaVar = NULL;
+		IMaterialVar* pAlphaVar = nullptr;
 		if( alphaVar >= 0 )
 		{
 			pAlphaVar = s_ppParams[alphaVar];

@@ -97,8 +97,8 @@ CTFGrenadePipebombProjectile::CTFGrenadePipebombProjectile()
 	m_bSendPlayerDestroyedEvent = true;
 	m_bCanTakeDamage = true;
 #else
-	pEffectTrail = NULL;
-	pEffectCrit = NULL;
+	pEffectTrail = nullptr;
+	pEffectCrit = nullptr;
 	m_iCachedDeflect = 0;
 	m_bHighlight = false;
 #endif
@@ -123,7 +123,7 @@ CTFGrenadePipebombProjectile::~CTFGrenadePipebombProjectile()
 	if ( m_pGlowEffect )
 	{
 		delete m_pGlowEffect;
-		m_pGlowEffect = NULL;
+		m_pGlowEffect = nullptr;
 	}
 
 #endif
@@ -908,7 +908,7 @@ void CTFGrenadePipebombProjectile::VPhysicsCollision( int index, gamevcollisione
 		return;
 	}
 
-	bool bIsDynamicProp = ( NULL != dynamic_cast<CDynamicProp *>( pHitEntity ) );
+	bool bIsDynamicProp = ( nullptr != dynamic_cast<CDynamicProp *>( pHitEntity ) );
 
 	// Temp: Don't stick to the saw blades in sawmill.
 	// We should make the saws their own entity type for networking.
@@ -1080,7 +1080,7 @@ void CTFGrenadePipebombProjectile::DetonateThink( void )
 	if ( m_flDeflectedTime <= gpGlobals->curtime && HasStickyEffects() )
 	{
 		ResetDeflected();
-		SetDeflectOwner( NULL );
+		SetDeflectOwner( nullptr );
 	}
 
 	// If we received our crit via a medic, make sure they still exist.
@@ -1216,7 +1216,7 @@ void CTFGrenadePipebombProjectile::Deflected( CBaseEntity *pDeflectedBy, Vector&
 	if ( !pTFDeflector )
 		return;
 
-	CTFPlayer* pOldOwner = NULL;
+	CTFPlayer* pOldOwner = nullptr;
 	if ( HasStickyEffects() )
 	{
 		CTakeDamageInfo info;
@@ -1288,7 +1288,7 @@ public:
 			return;
 		}
 
-		CTFGrenadePipebombProjectile *pGrenade = NULL;
+		CTFGrenadePipebombProjectile *pGrenade = nullptr;
 		C_BaseEntity *pEntity = BindArgToEntity( pC_BaseEntity );
 		if ( !pEntity )
 		{

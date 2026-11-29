@@ -26,14 +26,14 @@ INextBot::INextBot( void ) : m_debugHistory( MAX_NEXTBOT_DEBUG_HISTORY, 0 )	// C
 {
 	m_tickLastUpdate = -999;
 	m_id = -1;
-	m_componentList = NULL;
+	m_componentList = nullptr;
 	m_debugDisplayLine = 0;
 
 	m_immobileTimer.Invalidate();
 	m_immobileCheckTimer.Invalidate();
 	m_immobileAnchor = vec3_origin;
 
-	m_currentPath = NULL;
+	m_currentPath = nullptr;
 
 	// register with the manager
 	m_id = TheNextBots().Register( this );
@@ -177,7 +177,7 @@ const Vector &INextBot::GetPosition( void ) const
  */
 bool INextBot::IsEnemy( const CBaseEntity *them ) const
 {
-	if ( them == NULL )
+	if ( them == nullptr )
 		return false;
 		
 	// this is not strictly correct, as spectators are not enemies
@@ -191,7 +191,7 @@ bool INextBot::IsEnemy( const CBaseEntity *them ) const
  */
 bool INextBot::IsFriend( const CBaseEntity  *them ) const
 {
-	if ( them == NULL )
+	if ( them == nullptr )
 		return false;
 		
 	return const_cast< INextBot * >( this )->GetEntity()->GetTeamNumber() == them->GetTeamNumber();
@@ -204,7 +204,7 @@ bool INextBot::IsFriend( const CBaseEntity  *them ) const
  */
 bool INextBot::IsSelf( const CBaseEntity *them ) const
 {
-	if ( them == NULL )
+	if ( them == nullptr )
 		return false;
 
 	return const_cast< INextBot * >( this )->GetEntity()->entindex() == them->entindex();
@@ -368,7 +368,7 @@ bool INextBot::IsDebugFilterMatch( const char *name ) const
  */
 bool INextBot::IsAbleToClimbOnto( const CBaseEntity *object ) const
 {
-	if ( object == NULL || !const_cast<CBaseEntity *>(object)->IsAIWalkable() )
+	if ( object == nullptr || !const_cast<CBaseEntity *>(object)->IsAIWalkable() )
 	{
 		return false;
 	}
@@ -403,7 +403,7 @@ bool INextBot::IsAbleToBreak( const CBaseEntity *object ) const
 			return true;
 		}
 
-		if ( dynamic_cast< const CBreakableProp * >( object ) != NULL )
+		if ( dynamic_cast< const CBreakableProp * >( object ) != nullptr )
 		{
 			return true;
 		}
@@ -463,7 +463,7 @@ void INextBot::DebugConColorMsg( NextBotDebugType debugType, const Color &color,
 	if ( lastLine >= 0 )
 	{
 		NextBotDebugLineType *line = m_debugHistory[lastLine];
-		if ( line->debugType == debugType && V_strstr( line->data, "\n" ) == NULL )
+		if ( line->debugType == debugType && V_strstr( line->data, "\n" ) == nullptr )
 		{
 			// append onto previous line
 			V_strncat( line->data, data, MAX_NEXTBOT_DEBUG_LINE_LENGTH );
@@ -472,7 +472,7 @@ void INextBot::DebugConColorMsg( NextBotDebugType debugType, const Color &color,
 	}
 
 	// Prune out an old line if needed, keeping a pointer to re-use the memory
-	NextBotDebugLineType *line = NULL;
+	NextBotDebugLineType *line = nullptr;
 	if ( m_debugHistory.Count() == MAX_NEXTBOT_DEBUG_HISTORY )
 	{
 		line = m_debugHistory[0];

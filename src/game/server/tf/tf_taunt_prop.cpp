@@ -84,7 +84,7 @@ float CTFTauntProp::PlayScene( const char *pszScene, float flDelay /*= 0.0f*/, A
 	if ( m_hScene.Get() )
 	{
 		StopScriptedScene( this, m_hScene );
-		m_hScene = NULL;
+		m_hScene = nullptr;
 	}
 
 	MDLCACHE_CRITICAL_SECTION();
@@ -110,7 +110,7 @@ void CTFTauntProp::UpdateOnRemove()
 	if ( m_hScene.Get() )
 	{
 		StopScriptedScene( this, m_hScene );
-		m_hScene = NULL;
+		m_hScene = nullptr;
 	}
 		
 	BaseClass::UpdateOnRemove();

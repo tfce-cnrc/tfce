@@ -36,7 +36,7 @@ CAI_Expresser *CBaseMultiplayerPlayer::CreateExpresser( void )
 {
 	m_pExpresser = new CMultiplayer_Expresser(this);
 	if ( !m_pExpresser)
-		return NULL;
+		return nullptr;
 
 	m_pExpresser->Connect(this);
 	return m_pExpresser;
@@ -277,6 +277,6 @@ void CBaseMultiplayerPlayer::StartScoringEscortPoints( float flRate )
 //-----------------------------------------------------------------------------
 void CBaseMultiplayerPlayer::StopScoringEscortPoints( void )
 {
-	SetContextThink( NULL, 0, ESCORT_SCORE_CONTEXT );
+	SetContextThink( nullptr, 0, ESCORT_SCORE_CONTEXT );
 }
 

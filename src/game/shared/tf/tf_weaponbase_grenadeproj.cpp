@@ -126,9 +126,9 @@ void CTFWeaponBaseGrenadeProj::BounceOff( IPhysicsObject *pPhysics )
 		return;
 
 	Vector vecVel;
-	pPhysics->GetVelocity( &vecVel, NULL );
+	pPhysics->GetVelocity( &vecVel, nullptr );
 	vecVel *= -GRENADE_COEFFICIENT_OF_RESTITUTION;
-	pPhysics->SetVelocity( &vecVel, NULL );
+	pPhysics->SetVelocity( &vecVel, nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -237,7 +237,7 @@ void CTFWeaponBaseGrenadeProj::InitGrenade( const Vector &velocity, const Angula
 {
 	// We can't use OwnerEntity for grenades, because then the owner can't shoot them with his hitscan weapons (due to collide rules)
 	// Thrower is used to store the person who threw the grenade, for damage purposes.
-	SetOwnerEntity( NULL );
+	SetOwnerEntity( nullptr );
 	SetThrower( pOwner ); 
 
 	SetupInitialTransmittedGrenadeVelocity( velocity );
@@ -388,7 +388,7 @@ void CTFWeaponBaseGrenadeProj::Explode( trace_t *pTrace, int bitsDamageType )
 
 	float flRadius = GetDamageRadius();
 
-	CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, NULL, TF_GRENADE_JUMP_RADIUS );
+	CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, nullptr, TF_GRENADE_JUMP_RADIUS );
 	TFGameRules()->RadiusDamage( radiusinfo );
 
 	// Don't decal players with scorch.
@@ -407,7 +407,7 @@ void CTFWeaponBaseGrenadeProj::Explode( trace_t *pTrace, int bitsDamageType )
 	}
 
 	SetThink( &CBaseGrenade::SUB_Remove );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 
 	AddEffects( EF_NODRAW );
 	SetAbsVelocity( vec3_origin );
@@ -462,7 +462,7 @@ void CTFWeaponBaseGrenadeProj::Detonate( void )
 	trace_t		tr;
 	Vector		vecSpot;// trace starts here!
 
-	SetThink( NULL );
+	SetThink( nullptr );
 
 	vecSpot = GetAbsOrigin() + Vector ( 0 , 0 , 8 );
 	UTIL_TraceLine ( vecSpot, vecSpot + Vector ( 0, 0, -32 ), MASK_SHOT_HULL, this, COLLISION_GROUP_NONE, & tr);
@@ -599,7 +599,7 @@ void CTFWeaponBaseGrenadeProj::Destroy( bool bBlinkOut, bool bBreak )
 	// Kill it
 	SetThink( &BaseClass::SUB_Remove );
 	SetNextThink( gpGlobals->curtime );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	AddEffects( EF_NODRAW );
 
 	if ( bBlinkOut )
@@ -681,7 +681,7 @@ void CTFWeaponBaseGrenadeProj::VPhysicsUpdate( IPhysicsObject *pPhysics )
 	// find all entities that my collision group wouldn't hit, but COLLISION_GROUP_NONE would and bounce off of them as a ray cast
 	CTraceFilterCollisionGrenades filter( this, GetThrower() );
 	
-	ITraceFilter *pFilterChain = NULL;
+	ITraceFilter *pFilterChain = nullptr;
 	CTraceFilterIgnoreFriendlyCombatItems filterCombatItems( this, COLLISION_GROUP_NONE, GetTeamNumber(), true );
 	if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() )
 	{

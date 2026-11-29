@@ -207,7 +207,7 @@ public:
 	int						GetSkin() override { return 0; }
 	bool					UsesFlexDelayedWeights() override { return false; }
 
-	const model_t*			GetModel( ) const override		{ return NULL; }
+	const model_t*			GetModel( ) const override		{ return nullptr; }
 	int						DrawModel( int flags ) override	{ return 0; }
 	void					ComputeFxBlend( ) override		{ return; }
 	int						GetFxBlend( ) override			{ return 255; }
@@ -215,7 +215,7 @@ public:
 	bool					SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime ) override	{ return true; }
 	void					SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights ) override {}
 	void					DoAnimationEvents( void ) override						{}
-	IPVSNotify*				GetPVSNotifyInterface() override { return NULL; }
+	IPVSNotify*				GetPVSNotifyInterface() override { return nullptr; }
 	void					GetRenderBoundsWorldspace( Vector& absMins, Vector& absMaxs ) override { DefaultRenderBoundsWorldspace( this, absMins, absMaxs ); }
 
 	// Determine the color modulation amount
@@ -242,9 +242,9 @@ public:
 
 	bool IsShadowDirty( ) override			     { return false; }
 	void MarkShadowDirty( bool bDirty ) override  {}
-	IClientRenderable *GetShadowParent() override { return NULL; }
-	IClientRenderable *FirstShadowChild() override{ return NULL; }
-	IClientRenderable *NextShadowPeer() override  { return NULL; }
+	IClientRenderable *GetShadowParent() override { return nullptr; }
+	IClientRenderable *FirstShadowChild() override{ return nullptr; }
+	IClientRenderable *NextShadowPeer() override  { return nullptr; }
 	ShadowType_t ShadowCastType() override		 { return SHADOWS_NONE; }
 	void CreateModelInstance() override			 {}
 	ModelInstanceHandle_t GetModelInstance() override { return MODEL_INSTANCE_INVALID; }
@@ -255,7 +255,7 @@ public:
 	bool GetAttachment( int number, matrix3x4_t &matrix ) override {	return false; }
 
 	// Rendering clip plane, should be 4 floats, return value of NULL indicates a disabled render clip plane
-	float *GetRenderClipPlane() override { return NULL; }
+	float *GetRenderClipPlane() override { return nullptr; }
 
 	void RecordToolMessage() override {}
 	bool IgnoresZBuffer( void ) const override { return false; }
@@ -263,15 +263,15 @@ public:
 // IClientUnknown implementation.
 public:
 	void SetRefEHandle( const CBaseHandle &handle ) override	{ Assert( false ); }
-	const CBaseHandle& GetRefEHandle() const override		{ Assert( false ); return *((CBaseHandle*)0); }
+	const CBaseHandle& GetRefEHandle() const override		{ Assert( false ); return *((CBaseHandle*)nullptr); }
 
 	IClientUnknown*		GetIClientUnknown() override		{ return this; }
-	ICollideable*		GetCollideable() override		{ return 0; }
+	ICollideable*		GetCollideable() override		{ return nullptr; }
 	IClientRenderable*	GetClientRenderable() override	{ return this; }
-	IClientNetworkable*	GetClientNetworkable() override	{ return 0; }
-	IClientEntity*		GetIClientEntity() override		{ return 0; }
-	C_BaseEntity*		GetBaseEntity() override			{ return 0; }
-	IClientThinkable*	GetClientThinkable() override	{ return 0; }
+	IClientNetworkable*	GetClientNetworkable() override	{ return nullptr; }
+	IClientEntity*		GetIClientEntity() override		{ return nullptr; }
+	C_BaseEntity*		GetBaseEntity() override			{ return nullptr; }
+	IClientThinkable*	GetClientThinkable() override	{ return nullptr; }
 
 
 public:

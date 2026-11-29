@@ -33,7 +33,7 @@ public:
 	virtual void	SetCrosshair( CHudTexture *texture, const Color& clr );
 	virtual void	ResetCrosshair();
 	virtual void	DrawCrosshair( void ) {}
-  	virtual bool	HasCrosshair( void ) { return ( m_pCrosshair != NULL ); }
+  	virtual bool	HasCrosshair( void ) { return ( m_pCrosshair != nullptr ); }
 	bool	ShouldDraw() override;
 
 	// any UI element that wants to be at the aim point can use this to figure out where to draw

@@ -290,7 +290,7 @@ void TFViewport::ApplySchemeSettings( vgui::IScheme *pScheme )
 //
 IViewPortPanel* TFViewport::CreatePanelByName(const char *szPanelName)
 {
-	IViewPortPanel* newpanel = NULL;
+	IViewPortPanel* newpanel = nullptr;
 
 	// overwrite MOD specific panel creation
 

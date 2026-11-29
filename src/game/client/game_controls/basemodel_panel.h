@@ -24,10 +24,10 @@ struct BMPResAnimData_t
 
 	BMPResAnimData_t()
 	{
-		m_pszName = NULL;
-		m_pszSequence = NULL;
-		m_pszActivity = NULL;
-		m_pPoseParameters = NULL;
+		m_pszName = nullptr;
+		m_pszSequence = nullptr;
+		m_pszActivity = nullptr;
+		m_pPoseParameters = nullptr;
 		m_bDefault = false;
 	}
 
@@ -36,25 +36,25 @@ struct BMPResAnimData_t
 		if ( m_pszName && m_pszName[0] )
 		{
 			delete [] m_pszName;
-			m_pszName = NULL;
+			m_pszName = nullptr;
 		}
 
 		if ( m_pszSequence && m_pszSequence[0] )
 		{
 			delete [] m_pszSequence;
-			m_pszSequence = NULL;
+			m_pszSequence = nullptr;
 		}
 
 		if ( m_pszActivity && m_pszActivity[0] )
 		{
 			delete [] m_pszActivity;
-			m_pszActivity = NULL;
+			m_pszActivity = nullptr;
 		}
 
 		if ( m_pPoseParameters )
 		{
 			m_pPoseParameters->deleteThis();
-			m_pPoseParameters = NULL;
+			m_pPoseParameters = nullptr;
 		}
 	}
 };
@@ -66,7 +66,7 @@ struct BMPResAttachData_t
 
 	BMPResAttachData_t()
 	{
-		m_pszModelName = NULL;
+		m_pszModelName = nullptr;
 		m_nSkin = 0;
 	}
 
@@ -75,7 +75,7 @@ struct BMPResAttachData_t
 		if ( m_pszModelName && m_pszModelName[0] )
 		{
 			delete [] m_pszModelName;
-			m_pszModelName = NULL;
+			m_pszModelName = nullptr;
 		}
 	}
 };
@@ -101,9 +101,9 @@ struct BMPResData_t
 	{
 		m_flFOV = 0.0f;
 
-		m_pszModelName = NULL;
-		m_pszModelName_HWM = NULL;
-		m_pszVCD = NULL;
+		m_pszModelName = nullptr;
+		m_pszModelName_HWM = nullptr;
+		m_pszVCD = nullptr;
 		m_angModelPoseRot.Init();
 		m_vecOriginOffset.Init();
 		m_vecFramedOriginOffset.Init();
@@ -117,19 +117,19 @@ struct BMPResData_t
 		if ( m_pszModelName && m_pszModelName[0] )
 		{
 			delete [] m_pszModelName;
-			m_pszModelName = NULL;
+			m_pszModelName = nullptr;
 		}
 
 		if ( m_pszModelName_HWM && m_pszModelName_HWM[0] )
 		{
 			delete [] m_pszModelName_HWM;
-			m_pszModelName_HWM = NULL;
+			m_pszModelName_HWM = nullptr;
 		}
 
 		if ( m_pszVCD && m_pszVCD[0] )
 		{
 			delete [] m_pszVCD;
-			m_pszVCD = NULL;
+			m_pszVCD = nullptr;
 		}
 
 		m_aAnimations.Purge();
@@ -158,8 +158,8 @@ public:
 	virtual ~CBaseModelPanel();
 
 	// Overridden mdlpanel.h
-	void SetMDL( MDLHandle_t handle, void *pProxyData = NULL ) override;
-	void SetMDL( const char *pMDLName, void *pProxyData = NULL ) override;
+	void SetMDL( MDLHandle_t handle, void *pProxyData = nullptr ) override;
+	void SetMDL( const char *pMDLName, void *pProxyData = nullptr ) override;
 	void SetModelAnglesAndPosition( const QAngle &angRot, const Vector &vecPos ) override;
 
 	// Overridden methods of vgui::Panel

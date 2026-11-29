@@ -60,7 +60,7 @@ ActionResult< CTFBot >	CTFBotEscort::Update( CTFBot *me, float interval )
 	else
 	{
 		// no enemy is visible - move near who we are escorting
-		if ( m_who != NULL )
+		if ( m_who != nullptr )
 		{
 			if ( me->IsRangeGreaterThan( m_who, tf_bot_escort_range.GetFloat() ) )
 			{

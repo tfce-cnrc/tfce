@@ -137,7 +137,7 @@ static void ComputeItemSchemaDigest( const void *pData, uint32 unSize, uint8 *pu
 // SERVER
 //=============================================================================
 
-static INetworkStringTable *s_pItemSchemaTable = NULL;
+static INetworkStringTable *s_pItemSchemaTable = nullptr;
 
 // The compressed schema is cached since compressing it takes a moment
 static CUtlBuffer s_bufCompressedSchema;
@@ -389,7 +389,7 @@ static uint8 s_rgubApplyingDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
 
 // Set when we disconnect because we couldn't get the server's schema, shown once we're out
 static bool s_bAbortingConnection = false;
-static const char *s_pszAbortReason = NULL;
+static const char *s_pszAbortReason = nullptr;
 
 static ConVar tf_item_schema_always_apply( "tf_item_schema_always_apply", "0", FCVAR_HIDDEN, "Apply the server's item schema even if it matches ours (for testing)." );
 
@@ -560,7 +560,7 @@ static void OnServerItemSchemaApplied( void )
 //-----------------------------------------------------------------------------
 static void QueueItemSchema( CUtlBuffer &bufText, uint32 unExpectedVersion, const uint8 *pubServerDigest )
 {
-	const bool bFromServer = pubServerDigest != NULL;
+	const bool bFromServer = pubServerDigest != nullptr;
 	if ( bFromServer )
 	{
 		V_memcpy( s_rgubApplyingDigest, pubServerDigest, sizeof( s_rgubApplyingDigest ) );
@@ -781,12 +781,12 @@ void TF_InstallItemSchemaStringTable( INetworkStringTable *pTable )
 
 	// The server sends its schema with this table, so it must send the header
 	s_bHeaderExpected = true;
-	pTable->SetStringChangedCallback( NULL, OnItemSchemaTableChanged );
+	pTable->SetStringChangedCallback( nullptr, OnItemSchemaTableChanged );
 
 	// The table can arrive already filled in, without calling the callback
 	for ( int i = 0; i < pTable->GetNumStrings(); i++ )
 	{
-		OnItemSchemaTableChanged( NULL, pTable, i, pTable->GetString( i ), NULL );
+		OnItemSchemaTableChanged( nullptr, pTable, i, pTable->GetString( i ), nullptr );
 	}
 }
 
@@ -848,7 +848,7 @@ void TF_UpdateItemSchemaConnectionState( void )
 		if ( s_pszAbortReason )
 		{
 			ShowMessageBox( "#TF_ItemSchema_Error_Title", s_pszAbortReason );
-			s_pszAbortReason = NULL;
+			s_pszAbortReason = nullptr;
 		}
 	}
 
@@ -865,7 +865,7 @@ void TF_UpdateItemSchemaConnectionState( void )
 	}
 
 	Msg( "Restoring the local item schema.\n" );
-	QueueItemSchema( bufText, 0, NULL );
+	QueueItemSchema( bufText, 0, nullptr );
 }
 
 #endif // CLIENT_DLL

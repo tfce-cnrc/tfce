@@ -89,8 +89,8 @@ void PlayerBody::Reset( void )
 	m_posture = STAND;
 
 	m_lookAtPos = vec3_origin;
-	m_lookAtSubject = NULL;
-	m_lookAtReplyWhenAimed = NULL;
+	m_lookAtSubject = nullptr;
+	m_lookAtReplyWhenAimed = nullptr;
 	m_lookAtVelocity = vec3_origin;
 	m_lookAtExpireTimer.Invalidate();
 
@@ -282,7 +282,7 @@ void PlayerBody::Upkeep( void )
 		if ( m_lookAtReplyWhenAimed )
 		{
 			m_lookAtReplyWhenAimed->OnSuccess( GetBot() );
-			m_lookAtReplyWhenAimed = NULL;
+			m_lookAtReplyWhenAimed = nullptr;
 		}
 	}
 	else
@@ -441,7 +441,7 @@ void PlayerBody::AimHeadTowards( const Vector &lookAtPos, LookAtPriorityType pri
 	// new look-at point
 
 	m_lookAtPos = lookAtPos;
-	m_lookAtSubject = NULL;
+	m_lookAtSubject = nullptr;
 
 	m_lookAtPriority = priority;
 	m_lookAtDurationTimer.Start();
@@ -486,7 +486,7 @@ void PlayerBody::AimHeadTowards( CBaseEntity *subject, LookAtPriorityType priori
 		duration = 0.1f;
 	}
 
-	if ( subject == NULL )
+	if ( subject == nullptr )
 	{
 		return;
 	}
@@ -632,7 +632,7 @@ float PlayerBody::GetHeadSteadyDuration( void ) const
 // Clear out currently pending replyWhenAimed callback
 void PlayerBody::ClearPendingAimReply( void )
 {
-	m_lookAtReplyWhenAimed = NULL;
+	m_lookAtReplyWhenAimed = nullptr;
 }
 
 

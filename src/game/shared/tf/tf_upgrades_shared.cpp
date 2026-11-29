@@ -46,7 +46,7 @@ void CMannVsMachineUpgradeManager::ParseUpgradeBlockForUIGroup( KeyValues *pKV, 
 	if ( !pKV )
 		return;
 
-	for ( KeyValues *pData = pKV->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+	for ( KeyValues *pData = pKV->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 	{
 		// Check that the expected data is there
 		KeyValues *pkvAttribute = pData->FindKey( "attribute" );
@@ -159,7 +159,7 @@ void CMannVsMachineUpgradeManager::LoadUpgradesFileFromPath( const char *pszPath
 		V_strstr( pszPath, "\r" ) || V_strstr( pszPath, "\n" ) ||
 		V_strstr( pszPath, ":" ) || V_strstr( pszPath, "\\\\" ) ||
 		V_IsAbsolutePath( pszPath ) ||
-		pszExtension == NULL || V_strcmp( pszExtension, "txt" ) != 0 )
+		pszExtension == nullptr || V_strcmp( pszExtension, "txt" ) != 0 )
 	{
 		return;
 	}
@@ -189,7 +189,7 @@ int GetUpgradeStepData( CTFPlayer *pPlayer, int nWeaponSlot, int nUpgradeIndex, 
 
 	// Get the item entity. We use the entity, not the item in the loadout, because we want
 	// the dynamic attributes that have already been purchases and attached.
-	CEconEntity *pEntity = NULL;
+	CEconEntity *pEntity = nullptr;
 	const CEconItemView *pItemData = CTFPlayerSharedUtils::GetEconItemViewByLoadoutSlot( pPlayer, nWeaponSlot, &pEntity );
 
 	const CMannVsMachineUpgrades *pMannVsMachineUpgrade = &( g_MannVsMachineUpgrades.m_Upgrades[ nUpgradeIndex ] );

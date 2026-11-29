@@ -23,9 +23,9 @@ END_RECV_TABLE()
 //-----------------------------------------------------------------------------
 C_Merasmus::C_Merasmus()
 {
-	m_ghostEffect = NULL;
-	m_aoeEffect = NULL;
-	m_stunEffect = NULL;
+	m_ghostEffect = nullptr;
+	m_aoeEffect = nullptr;
+	m_stunEffect = nullptr;
 	m_bRevealed = false;
 	m_bWasRevealed = false;
 	m_bIsDoingAOEAttack = false;
@@ -39,19 +39,19 @@ C_Merasmus::~C_Merasmus()
 	if ( m_ghostEffect )
 	{
 		ParticleProp()->StopEmission( m_ghostEffect );
-		m_ghostEffect = NULL;
+		m_ghostEffect = nullptr;
 	}
 
 	if ( m_aoeEffect )
 	{
 		ParticleProp()->StopEmission( m_aoeEffect );
-		m_aoeEffect = NULL;
+		m_aoeEffect = nullptr;
 	}
 
 	if ( m_stunEffect )
 	{
 		ParticleProp()->StopEmission( m_stunEffect );
-		m_stunEffect = NULL;
+		m_stunEffect = nullptr;
 	}
 }
 
@@ -101,7 +101,7 @@ void C_Merasmus::OnDataChanged( DataUpdateType_t updateType )
 			if ( m_ghostEffect )
 			{
 				ParticleProp()->StopEmission( m_ghostEffect );
-				m_ghostEffect = NULL;
+				m_ghostEffect = nullptr;
 			}
 		}
 	}
@@ -119,7 +119,7 @@ void C_Merasmus::OnDataChanged( DataUpdateType_t updateType )
 		if ( m_aoeEffect )
 		{
 			ParticleProp()->StopEmission( m_aoeEffect );
-			m_aoeEffect = NULL;
+			m_aoeEffect = nullptr;
 		}
 	}
 
@@ -136,7 +136,7 @@ void C_Merasmus::OnDataChanged( DataUpdateType_t updateType )
 		if ( m_stunEffect )
 		{
 			ParticleProp()->StopEmission( m_stunEffect );
-			m_stunEffect = NULL;
+			m_stunEffect = nullptr;
 		}
 	}
 }

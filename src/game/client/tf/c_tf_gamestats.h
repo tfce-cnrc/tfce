@@ -197,13 +197,13 @@ public:
 	void Event_AchievementProgress( int achievementID, const char* achievementName ) override;
 	virtual void Event_PlayerHurt( IGameEvent* event /*player_hurt*/ );
 	virtual void Event_PlayerFiredWeapon( C_TFPlayer *pPlayer, bool bCritical );
-	virtual void Event_Catalog( int eventID, const char* filter=NULL, CEconItemView* item=NULL );
-	virtual void Event_Crafting( int eventID, CEconItemView* item=NULL, int numAttempts=0, int recipeFound=0 );
-	virtual void Event_ItemTransaction( int eventID, CEconItemView* item, const char* pszReason=NULL );
-	virtual void Event_Trading( int eventID, CEconItemView* item=NULL, bool localPlayerIsPartyA=false,
+	virtual void Event_Catalog( int eventID, const char* filter=nullptr, CEconItemView* item=nullptr );
+	virtual void Event_Crafting( int eventID, CEconItemView* item=nullptr, int numAttempts=0, int recipeFound=0 );
+	virtual void Event_ItemTransaction( int eventID, CEconItemView* item, const char* pszReason=nullptr );
+	virtual void Event_Trading( int eventID, CEconItemView* item=nullptr, bool localPlayerIsPartyA=false,
 		uint64 steamIDPartyA=0, uint64 steamIDPartyB=0, int iTradeRequests=0, int iTradeAttempts=0 );
 	virtual void Event_Trading( int eventID, uint64 steamIDRequested=0, int iTradeRequests=0, int iTradeAttempts=0 );
-	virtual void Event_Trading( int eventID, int iTradeRequests=0, const char* reason=NULL, int iTradeAttempts=0 );
+	virtual void Event_Trading( int eventID, int iTradeRequests=0, const char* reason=nullptr, int iTradeAttempts=0 );
 	virtual void Event_Trading( TF_Gamestats_TradeEvent& event );
 
 	void FireGameEvent( IGameEvent * event ) override;

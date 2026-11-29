@@ -204,18 +204,18 @@ private:
 inline HSCRIPT ToHScript( CNavArea *pArea )
 {
 	CTFNavArea* pTerrorArea = ( CTFNavArea* )pArea;
-	return ( pTerrorArea ) ? pTerrorArea->GetScriptInstance() : NULL;
+	return ( pTerrorArea ) ? pTerrorArea->GetScriptInstance() : nullptr;
 }
 
 inline HSCRIPT ToHScript( CTFNavArea *pArea )
 {
-	return ( pArea ) ? pArea->GetScriptInstance() : NULL;
+	return ( pArea ) ? pArea->GetScriptInstance() : nullptr;
 }
 
 template <> ScriptClassDesc_t *GetScriptDesc<CTFNavArea>( CTFNavArea * );
 inline CTFNavArea *ToNavArea( HSCRIPT hScript )
 {
-	return ( IsValid( hScript ) ) ? (CTFNavArea *)g_pScriptVM->GetInstanceValue( hScript, GetScriptDescForClass(CTFNavArea) ) : NULL;
+	return ( IsValid( hScript ) ) ? (CTFNavArea *)g_pScriptVM->GetInstanceValue( hScript, GetScriptDescForClass(CTFNavArea) ) : nullptr;
 }
 
 inline float CTFNavArea::GetTravelDistanceToBombTarget( void ) const
@@ -242,7 +242,7 @@ inline int CTFNavArea::GetWanderCount( void ) const
 
 inline bool CTFNavArea::IsPotentiallyVisibleToActor( CBaseCombatCharacter *who ) const
 {
-	if ( who == NULL )
+	if ( who == nullptr )
 		return false;
 
 	int team = who->GetTeamNumber();

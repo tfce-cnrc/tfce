@@ -67,7 +67,7 @@ void CTakeDamageInfo::Init( CBaseEntity *pInflictor, CBaseEntity *pAttacker, CBa
 
 CTakeDamageInfo::CTakeDamageInfo()
 {
-	Init( NULL, NULL, NULL, vec3_origin, vec3_origin, vec3_origin, 0, 0, 0 );
+	Init( nullptr, nullptr, nullptr, vec3_origin, vec3_origin, vec3_origin, 0, 0, 0 );
 }
 
 CTakeDamageInfo::CTakeDamageInfo( CBaseEntity *pInflictor, CBaseEntity *pAttacker, float flDamage, int bitsDamageType, int iKillType )
@@ -92,7 +92,7 @@ CTakeDamageInfo::CTakeDamageInfo( CBaseEntity *pInflictor, CBaseEntity *pAttacke
 
 void CTakeDamageInfo::Set( CBaseEntity *pInflictor, CBaseEntity *pAttacker, float flDamage, int bitsDamageType, int iKillType )
 {
-	Init( pInflictor, pAttacker, NULL, vec3_origin, vec3_origin, vec3_origin, flDamage, bitsDamageType, iKillType );
+	Init( pInflictor, pAttacker, nullptr, vec3_origin, vec3_origin, vec3_origin, flDamage, bitsDamageType, iKillType );
 }
 
 void CTakeDamageInfo::Set( CBaseEntity *pInflictor, CBaseEntity *pAttacker, CBaseEntity *pWeapon, float flDamage, int bitsDamageType, int iKillType )
@@ -102,7 +102,7 @@ void CTakeDamageInfo::Set( CBaseEntity *pInflictor, CBaseEntity *pAttacker, CBas
 
 void CTakeDamageInfo::Set( CBaseEntity *pInflictor, CBaseEntity *pAttacker, const Vector &damageForce, const Vector &damagePosition, float flDamage, int bitsDamageType, int iKillType, Vector *reportedPosition )
 {
-	Set( pInflictor, pAttacker, NULL, damageForce, damagePosition, flDamage, bitsDamageType, iKillType, reportedPosition );
+	Set( pInflictor, pAttacker, nullptr, damageForce, damagePosition, flDamage, bitsDamageType, iKillType, reportedPosition );
 }
 
 void CTakeDamageInfo::Set( CBaseEntity *pInflictor, CBaseEntity *pAttacker, CBaseEntity *pWeapon, const Vector &damageForce, const Vector &damagePosition, float flDamage, int bitsDamageType, int iKillType, Vector *reportedPosition )
@@ -150,7 +150,7 @@ const char *CTakeDamageInfo::GetAmmoName() const
 		pszAmmoType = GetAmmoDef()->GetAmmoOfIndex( m_iAmmoType )->pName;
 	}
 	// no ammoType, so get the ammo name from the inflictor
-	else if ( m_hInflictor != NULL )
+	else if ( m_hInflictor != nullptr )
 	{
 		pszAmmoType = m_hInflictor->GetClassname();
 
@@ -180,7 +180,7 @@ CMultiDamage g_MultiDamage;
 
 CMultiDamage::CMultiDamage()
 {
-	m_hTarget = NULL;
+	m_hTarget = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -197,7 +197,7 @@ void CMultiDamage::Init( CBaseEntity *pTarget, CBaseEntity *pInflictor, CBaseEnt
 //-----------------------------------------------------------------------------
 void ClearMultiDamage( void )
 {
-	g_MultiDamage.Init( NULL, NULL, NULL, NULL, vec3_origin, vec3_origin, vec3_origin, 0, 0, 0 );
+	g_MultiDamage.Init( nullptr, nullptr, nullptr, nullptr, vec3_origin, vec3_origin, vec3_origin, 0, 0, 0 );
 }
 
 //-----------------------------------------------------------------------------
@@ -214,7 +214,7 @@ void ApplyMultiDamage( void )
 
 #ifndef CLIENT_DLL
 	const CBaseEntity *host = te->GetSuppressHost();
-	te->SetSuppressHost( NULL );
+	te->SetSuppressHost( nullptr );
 		
 	g_MultiDamage.GetTarget()->TakeDamage( g_MultiDamage );
 

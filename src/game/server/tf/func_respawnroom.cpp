@@ -406,7 +406,7 @@ void CFuncRespawnRoomVisualizer::InputRoundActivate( inputdata_t &inputdata )
 {
 	if ( m_iszRespawnRoomName != NULL_STRING )
 	{
-		m_hRespawnRoom = dynamic_cast<CFuncRespawnRoom*>(gEntList.FindEntityByName( NULL, m_iszRespawnRoomName ));
+		m_hRespawnRoom = dynamic_cast<CFuncRespawnRoom*>(gEntList.FindEntityByName( nullptr, m_iszRespawnRoomName ));
 		if ( m_hRespawnRoom )
 		{
 			m_hRespawnRoom->AddVisualizer( this );

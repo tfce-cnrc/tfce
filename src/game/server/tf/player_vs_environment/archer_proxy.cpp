@@ -45,7 +45,7 @@ CTFPlayer *CTFArcherProxy::SelectTarget( void )
 	CollectPlayers( &playerVector, TF_TEAM_RED, COLLECT_ONLY_LIVING_PLAYERS );
 	CollectPlayers( &playerVector, TF_TEAM_BLUE, COLLECT_ONLY_LIVING_PLAYERS, APPEND_PLAYERS );
 
-	CTFPlayer *newVictim = NULL;
+	CTFPlayer *newVictim = nullptr;
 	float victimRangeSq = FLT_MAX;
 	trace_t result;
 
@@ -169,7 +169,7 @@ void CTFArcherProxy::ShootGrenadeAt( CBaseEntity *target )
 	Vector velocity = ( to * launchSpeed ) + ( Vector( 0, 0, 1.0f ) * 200.0f );
 	AngularImpulse angVelocity = AngularImpulse( 600, random->RandomInt( -1200, 1200 ), 0 );
 
-	CTFGrenadePipebombProjectile *grenade = static_cast< CTFGrenadePipebombProjectile * >( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), angles, NULL ) );
+	CTFGrenadePipebombProjectile *grenade = static_cast< CTFGrenadePipebombProjectile * >( CBaseEntity::CreateNoSpawn( "tf_projectile_pipe", GetAbsOrigin(), angles, nullptr ) );
 	if ( grenade )
 	{
 		// Set the pipebomb mode before calling spawn, so the model & associated vphysics get setup properly
@@ -179,7 +179,7 @@ void CTFArcherProxy::ShootGrenadeAt( CBaseEntity *target )
 		const int damage = 100;
 		const float radius = 100.0f;
 
-		grenade->InitGrenade( velocity, angVelocity, NULL, damage, radius );
+		grenade->InitGrenade( velocity, angVelocity, nullptr, damage, radius );
 		grenade->m_flFullDamage = grenade->GetDamage();
 		grenade->ApplyLocalAngularVelocityImpulse( angVelocity );
 		grenade->SetCritical( false );

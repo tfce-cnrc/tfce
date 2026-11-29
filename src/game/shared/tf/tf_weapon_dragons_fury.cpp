@@ -65,7 +65,7 @@ CTFWeaponFlameBall::CTFWeaponFlameBall()
 	m_flFireIntervalSetTime = 0.f;
 	
 #ifdef GAME_DLL
-	m_pSndPressure = NULL;
+	m_pSndPressure = nullptr;
 #endif
 }
 
@@ -193,7 +193,7 @@ CBaseEntity* CTFWeaponFlameBall::FireProjectile( CTFPlayer *pPlayer )
 	DoFireEffects();
 #endif
 
-	return NULL;
+	return nullptr;
 }
 
 bool CTFWeaponFlameBall::HasFullCharge() const
@@ -312,7 +312,7 @@ void CTFWeaponFlameBall::StopPressureSound()
 	if ( m_pSndPressure )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pSndPressure );
-		m_pSndPressure = NULL;
+		m_pSndPressure = nullptr;
 	}
 }
 

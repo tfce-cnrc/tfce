@@ -73,7 +73,7 @@ C_TF_PlayerResource::C_TF_PlayerResource()
 //-----------------------------------------------------------------------------
 C_TF_PlayerResource::~C_TF_PlayerResource()
 {
-	g_TF_PR = NULL;
+	g_TF_PR = nullptr;
 }
 
 //-----------------------------------------------------------------------------

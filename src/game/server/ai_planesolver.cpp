@@ -152,7 +152,7 @@ bool CAI_PlaneSolver::DetectUnsolvable( const AILocalMoveGoal_t &goal )
 
 float CAI_PlaneSolver::AdjustRegulationWeight( CBaseEntity *pEntity, float weight )
 {
-	if ( pEntity->MyNPCPointer() != NULL )
+	if ( pEntity->MyNPCPointer() != nullptr )
 	{
 		// @TODO (toml 10-03-02): How to do this with non-NPC entities. Should be using intended solve velocity...
 		Vector2D velOwner = GetNpc()->GetMotor()->GetCurVel().AsVector2D();
@@ -227,7 +227,7 @@ void CAI_PlaneSolver::GenerateSuggestionFromTrace( const AILocalMoveGoal_t &goal
 		default:					type = AIMST_NO_KNOWLEDGE;	AssertMsg( 0, "Unexpected mode status" ); break; 
 	}
 
-	if ( goal.pMoveTarget != NULL && goal.pMoveTarget == moveTrace.pObstruction )
+	if ( goal.pMoveTarget != nullptr && goal.pMoveTarget == moveTrace.pObstruction )
 	{
 		suggestion.Set( type, 0,
 						arcCenter, arcSpan, 
@@ -751,7 +751,7 @@ bool CAI_PlaneSolver::GenerateCircleObstacleSuggestions( const AILocalMoveGoal_t
 	
 	for ( int i = 0; i < m_Obstacles.Count(); i++ )
 	{
-		CBaseEntity *pObstacleEntity = NULL;
+		CBaseEntity *pObstacleEntity = nullptr;
 
 		float zDistTooFar;
 		if ( m_Obstacles[i].hEntity && m_Obstacles[i].hEntity->CollisionProp() )
@@ -835,7 +835,7 @@ bool CAI_PlaneSolver::GenerateCircleObstacleSuggestions( const AILocalMoveGoal_t
 				weight = 1.0;
 			}
 
-			if ( m_Obstacles[i].hEntity != NULL )
+			if ( m_Obstacles[i].hEntity != nullptr )
 			{
 				weight = AdjustRegulationWeight( m_Obstacles[i].hEntity, weight );
 			}

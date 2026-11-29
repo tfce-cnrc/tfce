@@ -33,7 +33,7 @@ bool CRecipeComponentMatchingIterator::OnIterateAttributeValue( const CEconItemA
 
 	// If this isn't a match and the item isn't NULL, we skip.  We consider NULL to mean
 	// that we want to tally ALL attributes of this type
-	if ( !DefinedItemAttribMatch( value, m_pTargetItem ) && m_pTargetItem != NULL )
+	if ( !DefinedItemAttribMatch( value, m_pTargetItem ) && m_pTargetItem != nullptr )
 		return true;
 
 	// Dont let non-craftable items through

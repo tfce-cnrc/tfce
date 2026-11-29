@@ -143,9 +143,9 @@ bool PhysIsInCallback()
 
 bool PhysicsDLLInit( CreateInterfaceFn physicsFactory )
 {
-	if ((physics = (IPhysics *)physicsFactory( VPHYSICS_INTERFACE_VERSION, NULL )) == NULL ||
-		(physprops = (IPhysicsSurfaceProps *)physicsFactory( VPHYSICS_SURFACEPROPS_INTERFACE_VERSION, NULL )) == NULL ||
-		(physcollision = (IPhysicsCollision *)physicsFactory( VPHYSICS_COLLISION_INTERFACE_VERSION, NULL )) == NULL )
+	if ((physics = (IPhysics *)physicsFactory( VPHYSICS_INTERFACE_VERSION, nullptr )) == nullptr ||
+		(physprops = (IPhysicsSurfaceProps *)physicsFactory( VPHYSICS_SURFACEPROPS_INTERFACE_VERSION, nullptr )) == nullptr ||
+		(physcollision = (IPhysicsCollision *)physicsFactory( VPHYSICS_COLLISION_INTERFACE_VERSION, nullptr )) == nullptr )
 	{
 		return false;
 	}
@@ -176,7 +176,7 @@ void PhysicsLevelInit( void )
 
 	g_PhysWorldObject = PhysCreateWorld_Shared( GetClientWorldEntity(), modelinfo->GetVCollide(1), g_PhysDefaultObjectParams );
 
-	staticpropmgr->CreateVPhysicsRepresentations( physenv, &g_SolidSetup, NULL );
+	staticpropmgr->CreateVPhysicsRepresentations( physenv, &g_SolidSetup, nullptr );
 }
 
 void PhysicsReset()
@@ -397,12 +397,12 @@ void CPhysicsSystem::LevelShutdownPostEntity()
 		physics->DestroyEnvironment( physenv );
 	}
 	physics->DestroyObjectPairHash( g_EntityCollisionHash );
-	g_EntityCollisionHash = NULL;
+	g_EntityCollisionHash = nullptr;
 
 	physics->DestroyAllCollisionSets();
 
-	physenv = NULL;
-	g_PhysWorldObject = NULL;
+	physenv = nullptr;
+	g_PhysWorldObject = nullptr;
 }
 
 void CPhysicsSystem::AddImpactSound( void *pGameData, IPhysicsObject *pObject, int surfaceProps, int surfacePropsHit, float volume, float speed )
@@ -434,7 +434,7 @@ void CPhysicsSystem::PhysicsSimulate()
 		physenv->Simulate( frametime * cl_phys_timescale.GetFloat() );
 
 		int activeCount = physenv->GetActiveObjectCount();
-		IPhysicsObject **pActiveList = NULL;
+		IPhysicsObject **pActiveList = nullptr;
 		if ( activeCount )
 		{
 			pActiveList = (IPhysicsObject **)stackalloc( sizeof(IPhysicsObject *)*activeCount );
@@ -681,7 +681,7 @@ void CCollisionEvent::Friction( IPhysicsObject *pObject, float energy, int surfa
 
 friction_t *CCollisionEvent::FindFriction( CBaseEntity *pObject )
 {
-	friction_t *pFree = NULL;
+	friction_t *pFree = nullptr;
 
 	for ( int i = 0; i < ARRAYSIZE(m_current); i++ )
 	{
@@ -699,8 +699,8 @@ void CCollisionEvent::ShutdownFriction( friction_t &friction )
 {
 //	Msg( "Scrape Stop %s \n", STRING(friction.pObject->m_iClassname) );
 	CSoundEnvelopeController::GetController().SoundDestroy( friction.patch );
-	friction.patch = NULL;
-	friction.pObject = NULL;
+	friction.patch = nullptr;
+	friction.pObject = nullptr;
 }
 
 void CCollisionEvent::UpdateFrictionSounds( void )
@@ -756,7 +756,7 @@ void PhysicsSplash( IPhysicsFluidController *pFluid, IPhysicsObject *pObject, CB
 		return;
 
 	Vector velocity;
-	pObject->GetVelocity( &velocity, NULL );
+	pObject->GetVelocity( &velocity, nullptr );
 	
 	float impactSpeed = velocity.Length();
 
@@ -928,7 +928,7 @@ float CCollisionEvent::DeltaTimeSinceLastFluid( CBaseEntity *pEntity )
 void CCollisionEvent::FluidStartTouch( IPhysicsObject *pObject, IPhysicsFluidController *pFluid )
 {
 	CallbackContext callback(this);
-	if ( ( pObject == NULL ) || ( pFluid == NULL ) )
+	if ( ( pObject == nullptr ) || ( pFluid == nullptr ) )
 		return;
 
 	CBaseEntity *pEntity = static_cast<CBaseEntity *>(pObject->GetGameData());
@@ -975,7 +975,7 @@ void PhysFrictionSound( CBaseEntity *pEntity, IPhysicsObject *pObject, const cha
 			return;
 
 		CSoundParameters params;
-		if ( !CBaseEntity::GetParametersForSound( pSoundName, handle, params, NULL ) )
+		if ( !CBaseEntity::GetParametersForSound( pSoundName, handle, params, nullptr ) )
 			return;
 
 		if ( !pFriction->pObject )

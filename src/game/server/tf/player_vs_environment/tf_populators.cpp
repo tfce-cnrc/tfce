@@ -29,14 +29,14 @@ static void FireEvent( EventInfo *eventInfo, const char *eventName )
 {
 	if ( eventInfo )
 	{
-		CBaseEntity *targetEntity = gEntList.FindEntityByName( NULL, eventInfo->m_target );
+		CBaseEntity *targetEntity = gEntList.FindEntityByName( nullptr, eventInfo->m_target );
 		if ( !targetEntity )
 		{
 			Warning( "WaveSpawnPopulator: Can't find target entity '%s' for %s\n", eventInfo->m_target.Access(), eventName );
 		}
 		else
 		{
-			g_EventQueue.AddEvent( targetEntity, eventInfo->m_action, eventInfo->m_param, eventInfo->m_delay, NULL, NULL );
+			g_EventQueue.AddEvent( targetEntity, eventInfo->m_action, eventInfo->m_param, eventInfo->m_delay, nullptr, nullptr );
 		}
 	}
 }
@@ -46,7 +46,7 @@ static EventInfo *ParseEvent( KeyValues *values )
 {
 	EventInfo *eventInfo = new EventInfo;
 
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -75,14 +75,14 @@ static EventInfo *ParseEvent( KeyValues *values )
 		{
 			Warning( "Unknown field '%s' in WaveSpawn event definition.\n", data->GetString() );
 			delete eventInfo;
-			return NULL;
+			return nullptr;
 		}
 	}
 
 	return eventInfo;
 }
 
-static CHandle<CBaseEntity> s_lastTeleporter = NULL;
+static CHandle<CBaseEntity> s_lastTeleporter = nullptr;
 static float s_flLastTeleportTime = -1;
 
 //-----------------------------------------------------------------------
@@ -165,7 +165,7 @@ void OnBotTeleported( CTFBot* bot )
 
 	// force bot to face in the direction specified by the teleporter
 	Vector vForward;
-	AngleVectors( s_lastTeleporter->GetAbsAngles(), &vForward, NULL, NULL );
+	AngleVectors( s_lastTeleporter->GetAbsAngles(), &vForward, nullptr, nullptr );
 	bot->GetLocomotionInterface()->FaceTowards( bot->GetAbsOrigin() + 50 * vForward );
 
 	// spy shouldn't get any effect from the teleporter
@@ -297,7 +297,7 @@ CTFNavArea *CSpawnLocation::SelectSpawnArea( void ) const
 
 	if ( m_relative == UNDEFINED )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	//
@@ -320,7 +320,7 @@ CTFNavArea *CSpawnLocation::SelectSpawnArea( void ) const
 		if ( bot && bot->HasAttribute( CTFBot::IS_NPC ) )
 			continue;
 
-		if ( teamMember->GetLastKnownArea() == NULL )
+		if ( teamMember->GetLastKnownArea() == nullptr )
 			continue;
 
 		// collect areas surrounding this invader
@@ -357,11 +357,11 @@ CTFNavArea *CSpawnLocation::SelectSpawnArea( void ) const
 		{
 			DevMsg( "%3.2f: SelectSpawnArea: Empty theater!\n", gpGlobals->curtime );
 		}
-		return NULL;
+		return nullptr;
 	}
 
 	const int maxRetries = 5;
-	CTFNavArea *spawnArea = NULL;
+	CTFNavArea *spawnArea = nullptr;
 
 	for( int r=0; r<maxRetries; ++r )
 	{
@@ -395,7 +395,7 @@ CTFNavArea *CSpawnLocation::SelectSpawnArea( void ) const
 		
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------
@@ -418,7 +418,7 @@ bool CMissionPopulator::Parse( KeyValues *values )
 {
 	int waveDuration = 99999;
 
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -484,7 +484,7 @@ bool CMissionPopulator::Parse( KeyValues *values )
 		{
 			m_spawner = IPopulationSpawner::ParseSpawner( this, data );
 
-			if ( m_spawner == NULL )
+			if ( m_spawner == nullptr )
 			{
 				Warning( "Unknown attribute '%s' in Mission definition.\n", name );
 			}
@@ -600,7 +600,7 @@ bool CMissionPopulator::UpdateMissionDestroySentries( void )
 					CTFBot *bot = ToTFBot( spawnVector[k] );
 					if ( bot )
 					{
-						bot->SetFlagTarget( NULL );
+						bot->SetFlagTarget( nullptr );
 						bot->SetMission( CTFBot::MISSION_DESTROY_SENTRIES );
 						bot->SetMissionTarget( targetSentry );
 
@@ -766,7 +766,7 @@ bool CMissionPopulator::UpdateMission( CTFBot::MissionType mission )
 					CTFBot *bot = ToTFBot( spawnedVector[iSpawn] );
 					if ( bot )
 					{
-						bot->SetFlagTarget( NULL );
+						bot->SetFlagTarget( nullptr );
 						bot->SetMission( mission );
 						//bot->SetMissionString( "" );
 						bot->MarkAsMissionEnemy();
@@ -899,7 +899,7 @@ CRandomPlacementPopulator::CRandomPlacementPopulator( CPopulationManager *manage
 //-----------------------------------------------------------------------
 bool CRandomPlacementPopulator::Parse( KeyValues *values )
 {
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -935,7 +935,7 @@ bool CRandomPlacementPopulator::Parse( KeyValues *values )
 		{
 			m_spawner = IPopulationSpawner::ParseSpawner( this, data );
 
-			if ( m_spawner == NULL )
+			if ( m_spawner == nullptr )
 			{
 				Warning( "Unknown attribute '%s' in RandomPlacement definition.\n", name );
 			}
@@ -988,7 +988,7 @@ CPeriodicSpawnPopulator::CPeriodicSpawnPopulator( CPopulationManager *manager ) 
 //-----------------------------------------------------------------------
 bool CPeriodicSpawnPopulator::Parse( KeyValues *values )
 {
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -1006,7 +1006,7 @@ bool CPeriodicSpawnPopulator::Parse( KeyValues *values )
 		{
 			if ( data->GetFirstSubKey() )
 			{
-				for ( KeyValues *whenData = data->GetFirstSubKey(); whenData != NULL; whenData = whenData->GetNextKey() )
+				for ( KeyValues *whenData = data->GetFirstSubKey(); whenData != nullptr; whenData = whenData->GetNextKey() )
 				{
 					if ( !Q_stricmp( whenData->GetName(), "MinInterval" ) )
 					{
@@ -1034,7 +1034,7 @@ bool CPeriodicSpawnPopulator::Parse( KeyValues *values )
 		{
 			m_spawner = IPopulationSpawner::ParseSpawner( this, data );
 
-			if ( m_spawner == NULL )
+			if ( m_spawner == nullptr )
 			{
 				Warning( "Unknown attribute '%s' in PeriodicSpawn definition.\n", name );
 			}
@@ -1114,14 +1114,14 @@ CWaveSpawnPopulator::CWaveSpawnPopulator( CPopulationManager *manager ) : IPopul
 	m_totalCurrency = -1;
 	SetState( PENDING );
 
-	m_startWaveOutput = NULL;
-	m_firstSpawnOutput = NULL;
-	m_lastSpawnOutput = NULL;
-	m_doneOutput = NULL;
+	m_startWaveOutput = nullptr;
+	m_firstSpawnOutput = nullptr;
+	m_lastSpawnOutput = nullptr;
+	m_doneOutput = nullptr;
 
 	m_bSupportWave = false;
 	m_bLimitedSupport = false;
-	m_pParent = NULL;
+	m_pParent = nullptr;
 
 	m_bRandomSpawn = false;
 	m_spawnLocationResult = SPAWN_LOCATION_NOT_FOUND;
@@ -1188,7 +1188,7 @@ bool CWaveSpawnPopulator::Parse( KeyValues *values )
 		}
 	}
 
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -1304,7 +1304,7 @@ bool CWaveSpawnPopulator::Parse( KeyValues *values )
 		{
 			m_spawner = IPopulationSpawner::ParseSpawner( this, data );
 
-			if ( m_spawner == NULL )
+			if ( m_spawner == nullptr )
 			{
 				Warning( "Unknown attribute '%s' in WaveSpawn definition.\n", name );
 			}
@@ -1397,7 +1397,7 @@ void CWaveSpawnPopulator::OnNonSupportWavesDone( void )
 		case WAIT_FOR_ALL_DEAD:
 			if ( TFGameRules() && ( m_unallocatedCurrency > 0 ) )
 			{
-				TFGameRules()->DistributeCurrencyAmount( m_unallocatedCurrency, NULL, true, true );
+				TFGameRules()->DistributeCurrencyAmount( m_unallocatedCurrency, nullptr, true, true );
 				m_unallocatedCurrency = 0;
 			}
 			SetState( WAIT_FOR_ALL_DEAD );
@@ -1513,7 +1513,7 @@ void CWaveSpawnPopulator::Update( void )
 			int currentActive = 0;
 			for( int i=0; i<m_activeVector.Count(); ++i )
 			{
-				if ( m_activeVector[i] != NULL && m_activeVector[i]->IsAlive() )
+				if ( m_activeVector[i] != nullptr && m_activeVector[i]->IsAlive() )
 				{
 					++currentActive;
 				}
@@ -1606,7 +1606,7 @@ void CWaveSpawnPopulator::Update( void )
 
 				FOR_EACH_VEC( m_justSpawnedVector, i )
 				{
-					if ( m_justSpawnedVector[i].Get() == NULL )
+					if ( m_justSpawnedVector[i].Get() == nullptr )
 						continue;
 
 					CTFBot *bot = ToTFBot( m_justSpawnedVector[i] );
@@ -1658,7 +1658,7 @@ void CWaveSpawnPopulator::Update( void )
 
 					for( int j = 0 ; j < m_activeVector.Count() ; ++j )
 					{
-						if ( m_activeVector[j] == NULL )
+						if ( m_activeVector[j] == nullptr )
 							continue;
 
 						if ( m_activeVector[j]->entindex() == newEntity->entindex() )
@@ -1702,7 +1702,7 @@ void CWaveSpawnPopulator::Update( void )
 	case WAIT_FOR_ALL_DEAD:
 		FOR_EACH_VEC( m_activeVector, i )
 		{
-			if ( m_activeVector[i] != NULL && m_activeVector[i]->IsAlive() )
+			if ( m_activeVector[i] != nullptr && m_activeVector[i]->IsAlive() )
 			{
 				// not done yet
 				return;
@@ -1737,9 +1737,9 @@ CWave::CWave( CPopulationManager *manager ) : IPopulator( manager )
 	m_waitWhenDone = 0.0f;
 	m_isStarted = false;
 	m_bFiredInitWaveOutput = false;
-	m_startOutput = NULL;
-	m_doneOutput = NULL;
-	m_initOutput = NULL;
+	m_startOutput = nullptr;
+	m_doneOutput = nullptr;
+	m_initOutput = nullptr;
 	m_bCheckBonusCreditsMin = true;
 	m_bCheckBonusCreditsMax = true;
 	m_bPlayedUpgradeAlert = false;
@@ -1957,7 +1957,7 @@ CWaveSpawnPopulator *CWave::FindWaveSpawnPopulator( const char *name )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-------------------------------------------------------------------------
@@ -2133,7 +2133,7 @@ void CWave::WaveCompleteUpdate( void )
 	{
 		if ( bAdvancedPopfile )
 		{
-			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 			if ( pMaster && ( pMaster->GetNumPoints() > 0 ) )
 			{
 				if ( pMaster->GetNumPointsOwnedByTeam( TF_TEAM_PVE_DEFENDERS ) == pMaster->GetNumPoints() )
@@ -2257,7 +2257,7 @@ void CWave::WaveIntermissionUpdate ( void )
 			if ( m_bCheckBonusCreditsMax && nDropped > 0 && flRatioCollected >= flMaxBonus )
 			{
 				int nAmount = (float)TFGameRules()->CalculateCurrencyAmount_ByType( TF_CURRENCY_WAVE_COLLECTION_BONUS ) * 0.5f;
-				TFGameRules()->DistributeCurrencyAmount( nAmount, NULL, true, false, true );
+				TFGameRules()->DistributeCurrencyAmount( nAmount, nullptr, true, false, true );
 
 				TFGameRules()->BroadcastSound( 255, "Announcer.MVM_Bonus" );
 				IGameEvent *event = gameeventmanager->CreateEvent( "mvm_creditbonus_wave" );
@@ -2273,7 +2273,7 @@ void CWave::WaveIntermissionUpdate ( void )
 			if ( m_bCheckBonusCreditsMin && nDropped > 0 && flRatioCollected >= flMinBonus )
 			{
 				int nAmount = (float)TFGameRules()->CalculateCurrencyAmount_ByType( TF_CURRENCY_WAVE_COLLECTION_BONUS ) * 0.5f;
-				TFGameRules()->DistributeCurrencyAmount( nAmount, NULL, true, false, true );
+				TFGameRules()->DistributeCurrencyAmount( nAmount, nullptr, true, false, true );
 
 				TFGameRules()->BroadcastSound( 255, "Announcer.MVM_Bonus" );
 				IGameEvent *event = gameeventmanager->CreateEvent( "mvm_creditbonus_wave" );

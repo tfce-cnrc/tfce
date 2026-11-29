@@ -178,7 +178,7 @@ struct condition_source_t
 	{
 		m_nPreventedDamageFromCondition = 0;
 		m_flExpireTime = 0.f;
-		m_pProvider = NULL;
+		m_pProvider = nullptr;
 		m_bPrevActive = false;
 	}
 
@@ -289,7 +289,7 @@ public:
 	void	SharedThink( void );
 
 	// Condition (TF_COND_*).
-	void	AddCond( ETFCond eCond, float flDuration = PERMANENT_CONDITION, CBaseEntity *pProvider = NULL );
+	void	AddCond( ETFCond eCond, float flDuration = PERMANENT_CONDITION, CBaseEntity *pProvider = nullptr );
 	void	RemoveCond( ETFCond eCond, bool ignore_duration=false );
 	bool	InCond( ETFCond eCond ) const;
 	bool	WasInCond( ETFCond eCond ) const;
@@ -352,7 +352,7 @@ public:
 	bool	CanBeDebuffed( void ) const;
 	bool	IsImmuneToPushback( void ) const;
 
-	void	Disguise( int nTeam, int nClass, CTFPlayer* pDesiredTarget=NULL, bool bOnKill = false );
+	void	Disguise( int nTeam, int nClass, CTFPlayer* pDesiredTarget=nullptr, bool bOnKill = false );
 	void	CompleteDisguise( void );
 	void	RemoveDisguise( void );
 	void	RemoveDisguiseWeapon( void );
@@ -398,7 +398,7 @@ public:
 	void	DetermineDisguiseWeapon( bool bForcePrimary = false );
 	void	DetermineDisguiseWearables();
 	void	RemoveDisguiseWearables();
-	void	Heal( CBaseEntity *pHealer, float flAmount, float flOverhealBonus, float flOverhealDecayMult, bool bDispenserHeal = false, CTFPlayer *pHealScorer = NULL );
+	void	Heal( CBaseEntity *pHealer, float flAmount, float flOverhealBonus, float flOverhealDecayMult, bool bDispenserHeal = false, CTFPlayer *pHealScorer = nullptr );
 	float	StopHealing( CBaseEntity *pHealer );
 	void	TestAndExpireChargeEffect( medigun_charge_types iCharge );
 	void	RecalculateChargeEffects( bool bInstantRemove = false );
@@ -547,7 +547,7 @@ public:
 
 	// Stuns
 	stun_struct_t *GetActiveStunInfo( void ) const;
-	void	StunPlayer( float flTime, float flReductionAmount, int iStunFlags = TF_STUN_MOVEMENT, CTFPlayer* pAttacker = NULL );
+	void	StunPlayer( float flTime, float flReductionAmount, int iStunFlags = TF_STUN_MOVEMENT, CTFPlayer* pAttacker = nullptr );
 	float	GetAmountStunned( int iStunFlags );
 	bool	IsLoserStateStunned( void ) const;
 	bool	IsControlStunned( void );
@@ -916,7 +916,7 @@ private:
 	int	  GetNumKillsInTime( float flTime );
 
 	// Invulnerable.
-	void  SetChargeEffect( medigun_charge_types iCharge, bool bState, bool bInstant, const struct MedigunEffects_t& effects, float flWearOffTime, CTFPlayer *pProvider = NULL );
+	void  SetChargeEffect( medigun_charge_types iCharge, bool bState, bool bInstant, const struct MedigunEffects_t& effects, float flWearOffTime, CTFPlayer *pProvider = nullptr );
 	void  SetCritBoosted( bool bState );
 
 	void RadiusCurrencyCollectionCheck( void );
@@ -1273,7 +1273,7 @@ extern ETFCond g_SoldierBuffAttributeIDToConditionMap[kSoldierBuffCount + 1];
 class CTFPlayerSharedUtils
 {
 public:
-	static CEconItemView *GetEconItemViewByLoadoutSlot( CTFPlayer *pTFPlayer, int iSlot, CEconEntity **pEntity = NULL );
+	static CEconItemView *GetEconItemViewByLoadoutSlot( CTFPlayer *pTFPlayer, int iSlot, CEconEntity **pEntity = nullptr );
 	static bool ConceptIsPartnerTaunt( int iConcept );
 	static CTFWeaponBuilder *GetBuilderForObjectType( CTFPlayer *pTFPlayer, int iObjectType );
 };

@@ -77,7 +77,7 @@ private:	// Disallow copying, use Detach() instead to avoid ambiguity
 
 public:
 	void Attach( T *p )							{ m_p = p; }
-	T * Detach( void )							{ T * p( m_p ); m_p = NULL; return p; }
+	T * Detach( void )							{ T * p( m_p ); m_p = nullptr; return p; }
 
 public:
 	bool IsValid( void ) const					{ return m_p != NULL; }
@@ -149,20 +149,20 @@ private:
 template< class T, class RefCountAccessor >
 inline CSmartPtr<T,RefCountAccessor>::CSmartPtr()
 {
-	m_pObj = NULL;
+	m_pObj = nullptr;
 }
 
 template< class T, class RefCountAccessor >
 inline CSmartPtr<T,RefCountAccessor>::CSmartPtr( T *pObj )
 {
-	m_pObj = NULL;
+	m_pObj = nullptr;
 	*this = pObj;
 }
 
 template< class T, class RefCountAccessor >
 inline CSmartPtr<T,RefCountAccessor>::CSmartPtr( const CSmartPtr<T,RefCountAccessor> &other )
 {
-	m_pObj = NULL;
+	m_pObj = nullptr;
 	*this = other;
 }
 
@@ -196,7 +196,7 @@ inline T* CSmartPtr<T,RefCountAccessor>::operator=( T *pObj )
 template< class T, class RefCountAccessor >
 inline void	CSmartPtr<T,RefCountAccessor>::MarkDeleted()
 {
-	m_pObj = NULL;
+	m_pObj = nullptr;
 }
 
 template< class T, class RefCountAccessor >
@@ -232,7 +232,7 @@ inline bool CSmartPtr<T,RefCountAccessor>::operator==( const T *pOther ) const
 template< class T, class RefCountAccessor >
 inline bool CSmartPtr<T,RefCountAccessor>::IsValid() const
 {
-	return m_pObj != NULL;
+	return m_pObj != nullptr;
 }
 
 template< class T, class RefCountAccessor >

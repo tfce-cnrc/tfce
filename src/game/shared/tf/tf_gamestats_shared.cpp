@@ -228,7 +228,7 @@ TFReportedStats_t::TFReportedStats_t()
 {
 	Clear();
 	m_bValidData = false;
-	m_pCurrentGame = NULL;
+	m_pCurrentGame = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -239,7 +239,7 @@ TFReportedStats_t::~TFReportedStats_t()
 	if ( m_pCurrentGame )
 	{
 		delete m_pCurrentGame;
-		m_pCurrentGame = NULL;
+		m_pCurrentGame = nullptr;
 	}
 }
 
@@ -248,7 +248,7 @@ TFReportedStats_t::~TFReportedStats_t()
 //-----------------------------------------------------------------------------
 void TFReportedStats_t::Clear()
 {
-	m_pCurrentGame = NULL;
+	m_pCurrentGame = nullptr;
 	m_dictMapStats.Purge();
 }
 
@@ -331,7 +331,7 @@ bool TFReportedStats_t::LoadCustomDataFromBuffer( CUtlBuffer &LoadBuffer )
 		return false;
 	}
 
-	TF_Gamestats_LevelStats_t *pCurrentGame = NULL;
+	TF_Gamestats_LevelStats_t *pCurrentGame = nullptr;
 
 	// read all the lumps in the file
 	while( CBaseGameStats::GetLumpHeader( MAX_LUMP_COUNT, LoadBuffer, iLump, iLumpCount ) )
@@ -554,7 +554,7 @@ const char* GetGameTypeID()
 	ConVarRef tf_gamemode_mvm( "tf_gamemode_mvm" );
 	ConVarRef tf_powerup_mode( "tf_powerup_mode" );
 
-	const char* pszGameTypeID = NULL;
+	const char* pszGameTypeID = nullptr;
 	if ( tf_gamemode_arena.GetBool() )
 	{
 		pszGameTypeID = "arena";

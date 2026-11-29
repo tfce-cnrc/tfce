@@ -23,7 +23,7 @@ public:
 
 	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
 	EventDesiredResult< CTFBot > OnInjured( CTFBot *me, const CTakeDamageInfo &info ) override;
-	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = nullptr ) override;
 
 	QueryResultType	ShouldRetreat( const INextBot *me ) const override;							// is it time to retreat?
 	QueryResultType ShouldHurry( const INextBot *me ) const override;							// are we in a hurry?

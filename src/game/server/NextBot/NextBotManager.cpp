@@ -41,7 +41,7 @@ NextBotManager &TheNextBots( void )
 	}
 }
 
-NextBotManager* NextBotManager::sInstance = NULL;
+NextBotManager* NextBotManager::sInstance = nullptr;
 
 //---------------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------------
@@ -56,7 +56,7 @@ static const char *debugTypeName[] =
 	"HEARING",
 	"EVENTS",
 	"ERRORS",
-	NULL
+	nullptr
 };
 
 
@@ -138,7 +138,7 @@ public:
 		m_player = player;
 		player->EyeVectors( &m_forward );
 
-		m_pick = NULL;
+		m_pick = nullptr;
 		m_pickRange = 99999999999999.9f;
 		m_useLOS = useLOS;
 	}
@@ -197,7 +197,7 @@ static void CC_ForceLookAt( const CCommand &args )
 
 	if ( player && pick )
 	{
-		pick->GetBodyInterface()->AimHeadTowards( player, IBody::CRITICAL, 9999999.9f, NULL, "Aim forced" );
+		pick->GetBodyInterface()->AimHeadTowards( player, IBody::CRITICAL, 9999999.9f, nullptr, "Aim forced" );
 	}
 }
 static ConCommand ForceLookAt( "nb_force_look_at", CC_ForceLookAt, "Force selected bot to look at the local player's position", FCVAR_CHEAT );
@@ -209,7 +209,7 @@ void CC_WarpSelectedHere( const CCommand &args )
 	CBasePlayer *me = dynamic_cast< CBasePlayer * >( UTIL_GetCommandClient() ); 
 	INextBot *pick = TheNextBots().GetSelected();
 
-	if ( me == NULL || pick == NULL )
+	if ( me == nullptr || pick == nullptr )
 	{
 		return;
 	}
@@ -233,7 +233,7 @@ static ConCommand WarpSelectedHere( "nb_warp_selected_here", CC_WarpSelectedHere
 NextBotManager::NextBotManager( void )
 {
 	m_debugType = 0;
-	m_selectedBot = NULL;
+	m_selectedBot = nullptr;
 	
 	m_iUpdateTickrate = 0;
 }
@@ -263,7 +263,7 @@ void NextBotManager::Reset( void )
 		i = iNext;
 	}
 
-	m_selectedBot = NULL;
+	m_selectedBot = nullptr;
 }
 
 
@@ -512,7 +512,7 @@ void NextBotManager::UnRegister( INextBot *bot )
 	if ( bot == m_selectedBot)
 	{
 		// we can't access virtual methods because this is called from a destructor, so just clear it
-		m_selectedBot = NULL;
+		m_selectedBot = nullptr;
 	}
 }
 
@@ -821,7 +821,7 @@ bool NextBotManager::IsDebugFilterMatch( const INextBot *bot ) const
 INextBot *NextBotManager::GetBotUnderCrosshair( CBasePlayer *picker )
 {
 	if ( !picker )
-		return NULL;
+		return nullptr;
 
 	const float MaxDot = 0.7f;
 	const float MaxRange = 4000.0f;
@@ -831,7 +831,7 @@ INextBot *NextBotManager::GetBotUnderCrosshair( CBasePlayer *picker )
 	if ( target && target->MyNextBotPointer() )
 		return target->MyNextBotPointer();
 
-	return NULL;
+	return nullptr;
 }
 
 #ifdef NEED_BLACK_BOX

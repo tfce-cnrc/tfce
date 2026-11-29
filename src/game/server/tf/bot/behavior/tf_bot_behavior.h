@@ -18,7 +18,7 @@ public:
 
 	EventDesiredResult< CTFBot > OnKilled( CTFBot *me, const CTakeDamageInfo &info ) override;
 	EventDesiredResult< CTFBot > OnInjured( CTFBot *me, const CTakeDamageInfo &info ) override;
-	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = nullptr ) override;
 	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
 
 	EventDesiredResult< CTFBot > OnOtherKilled( CTFBot *me, CBaseCombatCharacter *victim, const CTakeDamageInfo &info ) override;

@@ -168,7 +168,7 @@ bool CTFWeaponBaseMelee::Holster( CBaseCombatWeapon *pSwitchingTo )
 	}
 
 #ifdef GAME_DLL
-	m_hConsecutiveHitTarget = NULL;
+	m_hConsecutiveHitTarget = nullptr;
 #endif
 
 	return BaseClass::Holster( pSwitchingTo );
@@ -391,7 +391,7 @@ void CTFWeaponBaseMelee::ItemPostFrame()
 	CTFPlayer *pOwner = GetTFPlayerOwner();
 	if ( pOwner && !( pOwner->m_nButtons & ( IN_ATTACK | IN_ATTACK2 ) ) )
 	{
-		m_hConsecutiveHitTarget = NULL;
+		m_hConsecutiveHitTarget = nullptr;
 	}
 #endif
 
@@ -495,7 +495,7 @@ bool CTFWeaponBaseMelee::DoSwingTraceInternal( trace_t &trace, bool bCleave, CUt
 		CALL_ATTRIB_HOOK_INT( iDmgSappers, set_dmg_apply_to_sapper );
 		if ( iDmgSappers != 0 )
 		{
-			CTraceFilterIgnorePlayers ignorePlayersFilter( NULL, COLLISION_GROUP_NONE );
+			CTraceFilterIgnorePlayers ignorePlayersFilter( nullptr, COLLISION_GROUP_NONE );
 			UTIL_TraceLine( vecSwingStart, vecSwingEnd, MASK_SOLID, &ignorePlayersFilter, &trace );
 			if ( trace.fraction >= 1.0 )
 			{
@@ -564,7 +564,7 @@ bool CTFWeaponBaseMelee::DoSwingTraceInternal( trace_t &trace, bool bCleave, CUt
 
 bool CTFWeaponBaseMelee::DoSwingTrace( trace_t &trace )
 {
-	return DoSwingTraceInternal( trace, false, NULL );
+	return DoSwingTraceInternal( trace, false, nullptr );
 }
 
 
@@ -611,18 +611,18 @@ bool CTFWeaponBaseMelee::OnSwingHit( trace_t &trace )
 				{
 					V_strcat(szMeleeSoundStr, shootsound, sizeof( szMeleeSoundStr ));
 					CSoundParameters params;
-					if ( CBaseEntity::GetParametersForSound( szMeleeSoundStr, params, NULL ) )
+					if ( CBaseEntity::GetParametersForSound( szMeleeSoundStr, params, nullptr ) )
 					{
-						EmitSound( filter, GetOwner()->entindex(), szMeleeSoundStr, NULL );
+						EmitSound( filter, GetOwner()->entindex(), szMeleeSoundStr, nullptr );
 					}
 					else
 					{
-						EmitSound( filter, GetOwner()->entindex(), "MVM_Weapon_Default.HitFlesh", NULL );
+						EmitSound( filter, GetOwner()->entindex(), "MVM_Weapon_Default.HitFlesh", nullptr );
 					}
 				}
 				else
 				{
-					EmitSound( filter, GetOwner()->entindex(), "MVM_Weapon_Default.HitFlesh", NULL );
+					EmitSound( filter, GetOwner()->entindex(), "MVM_Weapon_Default.HitFlesh", nullptr );
 				}
 			}
 		} 
@@ -757,11 +757,11 @@ void CTFWeaponBaseMelee::Smack( void )
 
 #ifdef GAME_DLL
 		// A miss ends a consecutive hit streak
-		m_hConsecutiveHitTarget = NULL;
+		m_hConsecutiveHitTarget = nullptr;
 
 		for( int i=0; i<m_potentialVictimVector.Count(); ++i )
 		{
-			if ( m_potentialVictimVector[i] != NULL && m_potentialVictimVector[i]->IsAlive() )
+			if ( m_potentialVictimVector[i] != nullptr && m_potentialVictimVector[i]->IsAlive() )
 			{
 				bIsCleanMiss = false;
 				break;
@@ -841,7 +841,7 @@ void CTFWeaponBaseMelee::DoMeleeDamage( CBaseEntity* ent, trace_t& trace, float 
 			if ( m_hConsecutiveHitTarget == pVictim )
 			{
 				iDmgType |= DMG_CRITICAL;
-				m_hConsecutiveHitTarget = NULL;
+				m_hConsecutiveHitTarget = nullptr;
 			}
 			else
 			{
@@ -850,7 +850,7 @@ void CTFWeaponBaseMelee::DoMeleeDamage( CBaseEntity* ent, trace_t& trace, float 
 		}
 		else
 		{
-			m_hConsecutiveHitTarget = NULL;
+			m_hConsecutiveHitTarget = nullptr;
 		}
 	}
 

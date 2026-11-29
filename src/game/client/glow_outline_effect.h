@@ -59,7 +59,7 @@ public:
 		Assert( !m_GlowObjectDefinitions[nGlowObjectHandle].IsUnused() );
 
 		m_GlowObjectDefinitions[nGlowObjectHandle].m_nNextFreeSlot = m_nFirstFreeSlot;
-		m_GlowObjectDefinitions[nGlowObjectHandle].m_hEntity = NULL;
+		m_GlowObjectDefinitions[nGlowObjectHandle].m_hEntity = nullptr;
 		m_nFirstFreeSlot = nGlowObjectHandle;
 	}
 

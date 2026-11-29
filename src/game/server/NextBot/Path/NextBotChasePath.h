@@ -32,7 +32,7 @@ public:
 
 	virtual ~ChasePath() { }
 
-	virtual void Update( INextBot *bot, CBaseEntity *subject, const IPathCost &cost, Vector *pPredictedSubjectPos = NULL );	// update path to chase target and move bot along path
+	virtual void Update( INextBot *bot, CBaseEntity *subject, const IPathCost &cost, Vector *pPredictedSubjectPos = nullptr );	// update path to chase target and move bot along path
 
 	virtual float GetLeadRadius( void ) const;			// range where movement leading begins - beyond this just head right for the subject
 	virtual float GetMaxPathLength( void ) const;		// return maximum path length
@@ -58,7 +58,7 @@ inline ChasePath::ChasePath( SubjectChaseType chaseHow )
 	m_failTimer.Invalidate();
 	m_throttleTimer.Invalidate();
 	m_lifetimeTimer.Invalidate();
-	m_lastPathSubject = NULL;
+	m_lastPathSubject = nullptr;
 	m_chaseHow = chaseHow;
 }
 
@@ -150,7 +150,7 @@ inline void ChasePath::RefreshPath( INextBot *bot, CBaseEntity *subject, const I
 		return;
 	}
 
-	if ( subject == NULL )
+	if ( subject == nullptr )
 	{
 		if ( bot->IsDebugging( NEXTBOT_PATH ) )
 		{
@@ -284,7 +284,7 @@ public:
 	}
 
 	//-------------------------------------------------------------------------------------------------------
-	void Update( INextBot *me, CBaseEntity *victim, const IPathCost &pathCost, Vector *pPredictedSubjectPos = NULL ) override	// update path to chase target and move bot along path
+	void Update( INextBot *me, CBaseEntity *victim, const IPathCost &pathCost, Vector *pPredictedSubjectPos = nullptr ) override	// update path to chase target and move bot along path
 	{
 		Assert( !pPredictedSubjectPos );
 		bool bComputedPredictedPosition;
@@ -292,7 +292,7 @@ public:
 		if ( !DirectChase( &bComputedPredictedPosition, &vecPredictedPosition, me, victim ) )
 		{
 			// path around obstacles to reach our victim
-			ChasePath::Update( me, victim, pathCost, bComputedPredictedPosition ? &vecPredictedPosition : NULL );
+			ChasePath::Update( me, victim, pathCost, bComputedPredictedPosition ? &vecPredictedPosition : nullptr );
 		}
 		NotifyVictim( me, victim );
 	}

@@ -220,21 +220,21 @@ static unsigned int spriteOriginCache = 0;
 static unsigned int spriteOrientationCache = 0;
 bool CEngineSprite::Init( const char *pName )
 {
-	m_VideoMaterial = NULL;
+	m_VideoMaterial = nullptr;
 	for ( int i = 0; i < kRenderModeCount; ++i )
 	{
-		m_material[ i ] = NULL;
+		m_material[ i ] = nullptr;
 	}
 
 	m_width = m_height = m_numFrames = 1;
 
 	Assert( g_pVideo != NULL );
 	
-	if ( g_pVideo != NULL && g_pVideo->LocateVideoSystemForPlayingFile( pName ) != VideoSystem::NONE ) 
+	if ( g_pVideo != nullptr && g_pVideo->LocateVideoSystemForPlayingFile( pName ) != VideoSystem::NONE ) 
 	{
 		m_VideoMaterial = g_pVideo->CreateVideoMaterial( pName, pName, "GAME", VideoPlaybackFlags::DEFAULT_MATERIAL_OPTIONS, VideoSystem::DETERMINE_FROM_FILE_EXTENSION, false ); 
 		
-		if ( m_VideoMaterial == NULL )
+		if ( m_VideoMaterial == nullptr )
 			return false;
 
 		IMaterial *pMaterial = m_VideoMaterial->GetMaterial();
@@ -280,7 +280,7 @@ bool CEngineSprite::Init( const char *pName )
 		{	
 			if ( i == kRenderNone || i == kRenderEnvironmental )
 			{
-				m_material[i] = NULL;
+				m_material[i] = nullptr;
 				continue;
 			}
 
@@ -336,10 +336,10 @@ bool CEngineSprite::Init( const char *pName )
 //-----------------------------------------------------------------------------
 void CEngineSprite::Shutdown( void )
 {
-	if ( g_pVideo != NULL && m_VideoMaterial != NULL )
+	if ( g_pVideo != nullptr && m_VideoMaterial != nullptr )
 	{
 		g_pVideo->DestroyVideoMaterial( m_VideoMaterial );
-		m_VideoMaterial = NULL;
+		m_VideoMaterial = nullptr;
 	}
 
 	UnloadMaterial();
@@ -352,7 +352,7 @@ void CEngineSprite::Shutdown( void )
 //-----------------------------------------------------------------------------
 bool CEngineSprite::IsVideo()
 {
-	return ( m_VideoMaterial != NULL );
+	return ( m_VideoMaterial != nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -406,7 +406,7 @@ static unsigned int frameCache = 0;
 IMaterial *CEngineSprite::GetMaterial( RenderMode_t nRenderMode, int nFrame ) 
 {
 	if ( nRenderMode == kRenderNone || nRenderMode == kRenderEnvironmental )
-		return NULL;
+		return nullptr;
 
 	if ( IsVideo() )
 	{
@@ -467,7 +467,7 @@ void CEngineSprite::UnloadMaterial( void )
 		if( m_material[i] )
 		{
 			m_material[i]->DecrementReferenceCount();
-			m_material[i] = NULL;
+			m_material[i] = nullptr;
 		}
 	}
 }
@@ -509,7 +509,7 @@ void CEngineSprite::DrawFrameOfSize( RenderMode_t nRenderMode, int frame, int x,
 	SetFrame( nRenderMode, frame );
 
 	CMatRenderContextPtr pRenderContext( materials );
-	IMesh* pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, GetMaterial( nRenderMode ) );
+	IMesh* pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, GetMaterial( nRenderMode ) );
 
 	CMeshBuilder meshBuilder;
 	meshBuilder.Begin( pMesh, MATERIAL_QUADS, 1 );

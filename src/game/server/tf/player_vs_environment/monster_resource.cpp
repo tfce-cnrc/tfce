@@ -42,7 +42,7 @@ END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( monster_resource, CMonsterResource );
 
-CMonsterResource *g_pMonsterResource = NULL;
+CMonsterResource *g_pMonsterResource = nullptr;
 
 
 //-----------------------------------------------------------------------------

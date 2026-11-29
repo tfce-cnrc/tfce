@@ -21,7 +21,7 @@ DECLARE_BUILD_FACTORY( CBitmapPanel );
 //-----------------------------------------------------------------------------
 // Constructor
 //-----------------------------------------------------------------------------
-CBitmapPanel::CBitmapPanel( ) :	BaseClass( NULL, "CBitmapPanel" ), m_pImage(0)
+CBitmapPanel::CBitmapPanel( ) :	BaseClass( nullptr, "CBitmapPanel" ), m_pImage(nullptr)
 {
 	SetPaintBackgroundEnabled( false );
 	m_szMouseOverText[ 0 ] = 0;
@@ -30,7 +30,7 @@ CBitmapPanel::CBitmapPanel( ) :	BaseClass( NULL, "CBitmapPanel" ), m_pImage(0)
 }
 
 CBitmapPanel::CBitmapPanel( vgui::Panel *pParent, const char *pName ) : 
-	BaseClass( pParent, pName ), m_pImage(0)
+	BaseClass( pParent, pName ), m_pImage(nullptr)
 {
 	SetPaintBackgroundEnabled( false );
 	m_szMouseOverText[ 0 ] = 0;
@@ -43,7 +43,7 @@ CBitmapPanel::~CBitmapPanel()
 	if (m_pImage && m_bOwnsImage)
 	{
 		delete m_pImage;
-		m_pImage = NULL;
+		m_pImage = nullptr;
 	}
 }
 
@@ -95,7 +95,7 @@ void CBitmapPanel::ApplySettings(KeyValues *pInitData)
 	if (m_pImage && m_bOwnsImage)
 	{
 		delete m_pImage;
-		m_pImage = NULL;
+		m_pImage = nullptr;
 	}
 
 	// modulation color. Can't use ParseRGBA since this uses a vgui::KeyValues (feh)
@@ -176,7 +176,7 @@ const char *CBitmapPanel::GetMouseOverText( void )
 void CBitmapPanel::SetImage( BitmapImage *pImage )
 {
 	m_pImage = pImage;
-	m_bOwnsImage = (pImage == NULL);
+	m_bOwnsImage = (pImage == nullptr);
 
 	// Get the color from the image
 	if ( m_pImage )
@@ -192,10 +192,10 @@ void CBitmapPanel::SetBitmap( const Bitmap_t &bitmap )
 {
 
 	// Make sure we have an image that we own
-	if ( m_pImage == NULL || !m_bOwnsImage )
+	if ( m_pImage == nullptr || !m_bOwnsImage )
 	{
 		delete m_pImage;
-		m_pImage = new BitmapImage( GetVPanel(), NULL );
+		m_pImage = new BitmapImage( GetVPanel(), nullptr );
 		m_bOwnsImage = true;
 	}
 

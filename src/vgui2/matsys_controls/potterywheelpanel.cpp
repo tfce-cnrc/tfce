@@ -224,11 +224,11 @@ void CRotationManipulator::UpdateFromMatrix( void )
 //-----------------------------------------------------------------------------
 CPotteryWheelPanel::CPotteryWheelPanel( vgui::Panel *pParent, const char *pName ) :
 	BaseClass( pParent, pName ), 
-	m_pCameraRotate( NULL ), 
-	m_pCameraTranslate( NULL ),
-	m_pCameraZoom( NULL ),
-	m_pLightManip( NULL ),
-	m_pCurrentManip( NULL ),
+	m_pCameraRotate( nullptr ), 
+	m_pCameraTranslate( nullptr ),
+	m_pCameraZoom( nullptr ),
+	m_pLightManip( nullptr ),
+	m_pCurrentManip( nullptr ),
 	m_nCaptureMouseCode( vgui::MouseCode( -1 ) ),
 	m_xoffset( 0 ), m_yoffset( 0 ),
 	m_bRenderToTexture( true )
@@ -295,19 +295,19 @@ CPotteryWheelPanel::~CPotteryWheelPanel()
 	if ( m_pCameraRotate )
 	{
 		delete m_pCameraRotate;
-		m_pCameraRotate = NULL;
+		m_pCameraRotate = nullptr;
 	}
 
 	if ( m_pCameraZoom )
 	{
 		delete m_pCameraZoom;
-		m_pCameraZoom = NULL;
+		m_pCameraZoom = nullptr;
 	}
 
 	if ( m_pCameraTranslate )
 	{
 		delete m_pCameraTranslate;
-		m_pCameraTranslate = NULL;
+		m_pCameraTranslate = nullptr;
 	}
 
 	DestroyLights();
@@ -341,7 +341,7 @@ void CPotteryWheelPanel::DestroyLights()
 	if ( m_pLightManip )
 	{
 		delete m_pLightManip;
-		m_pLightManip = NULL;
+		m_pLightManip = nullptr;
 	}
 
 	m_nLightCount = 0;
@@ -491,7 +491,7 @@ void CPotteryWheelPanel::SetLightProbe( CDmxElement *pLightProbe )
 
 	DestroyLights();
 
-	m_bHasLightProbe = ( pLightProbe != NULL );
+	m_bHasLightProbe = ( pLightProbe != nullptr );
 	if ( !m_bHasLightProbe )
 	{
 		CreateDefaultLights();
@@ -594,7 +594,7 @@ bool CPotteryWheelPanel::HasLightProbe() const
 ITexture *CPotteryWheelPanel::GetLightProbeCubemap( bool bHDR )
 {
 	if ( !m_bHasLightProbe )
-		return NULL;
+		return nullptr;
 
 	return bHDR ? m_LightProbeHDRCubemap : m_LightProbeCubemap;
 }
@@ -1121,7 +1121,7 @@ void CPotteryWheelPanel::AcceptManipulation( bool bReleaseMouseCapture )
 			input()->SetCursorPos( m_nManipStartX, m_nManipStartY );
 		}
 
-		m_pCurrentManip = NULL;
+		m_pCurrentManip = nullptr;
 	}
 }
 
@@ -1134,7 +1134,7 @@ void CPotteryWheelPanel::CancelManipulation()
 		EnableMouseCapture( false );
 		input()->SetCursorPos( m_nManipStartX, m_nManipStartY );
 
-		m_pCurrentManip = NULL;
+		m_pCurrentManip = nullptr;
 	}
 	
 }

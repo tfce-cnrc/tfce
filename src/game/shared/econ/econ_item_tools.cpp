@@ -15,10 +15,10 @@
 
 bool BStringsEqual( const char *pszA, const char *pszB )
 {
-	if ( pszA == NULL )
-		return pszB == NULL;
+	if ( pszA == nullptr )
+		return pszB == nullptr;
 
-	if ( pszB == NULL )
+	if ( pszB == nullptr )
 		return false;
 
 	return !V_strcmp( pszA, pszB );
@@ -86,16 +86,16 @@ bool IEconTool::ShouldDisplayQuantity( const IEconItemInterface *pTool ) const
 // Purpose:
 //---------------------------------------------------------------------------------------
 CEconTool_WrappedGift::CEconTool_WrappedGift( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-	: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities )
-	, m_pszDeliveredGiftItemDefName( NULL )
-	, m_pDeliveredGiftItemDef( NULL )
+	: IEconTool( pszTypeName, pszUseString, nullptr, unCapabilities )
+	, m_pszDeliveredGiftItemDefName( nullptr )
+	, m_pDeliveredGiftItemDef( nullptr )
 	, m_bIsGlobalGift( false )
 	, m_bIsDirectGift( false )
 {
 	if ( pUsageKV )
 	{
 		m_bIsGlobalGift = pUsageKV->GetBool( "target_type_global", false );
-		m_pszDeliveredGiftItemDefName = pUsageKV->GetString( "delivered_gift_item_def", NULL );
+		m_pszDeliveredGiftItemDefName = pUsageKV->GetString( "delivered_gift_item_def", nullptr );
 		m_bIsDirectGift = pUsageKV->GetBool( "is_direct_gift", false );
 	}
 }
@@ -112,7 +112,7 @@ bool CEconTool_WrappedGift::BFinishInitialization()
 	}
 
 	// We're done with this value.
-	m_pszDeliveredGiftItemDefName = NULL;
+	m_pszDeliveredGiftItemDefName = nullptr;
 
 	return IEconTool::BFinishInitialization();
 }
@@ -121,13 +121,13 @@ bool CEconTool_WrappedGift::BFinishInitialization()
 // Purpose:
 //---------------------------------------------------------------------------------------
 CEconTool_GiftWrap::CEconTool_GiftWrap( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-	: IEconTool( pszTypeName, NULL, NULL, unCapabilities )
-	, m_pszWrappedGiftItemDefName( NULL )
-	, m_pWrappedGiftItemDef( NULL )
+	: IEconTool( pszTypeName, nullptr, nullptr, unCapabilities )
+	, m_pszWrappedGiftItemDefName( nullptr )
+	, m_pWrappedGiftItemDef( nullptr )
 {
 	if ( pUsageKV )
 	{
-		m_pszWrappedGiftItemDefName = pUsageKV->GetString( "wrapped_gift_item_def", NULL );
+		m_pszWrappedGiftItemDefName = pUsageKV->GetString( "wrapped_gift_item_def", nullptr );
 	}
 }
 
@@ -143,9 +143,9 @@ bool CEconTool_GiftWrap::BFinishInitialization()
 	}
 
 	// We're done with this value.
-	m_pszWrappedGiftItemDefName = NULL;
+	m_pszWrappedGiftItemDefName = nullptr;
 
-	return m_pWrappedGiftItemDef != NULL
+	return m_pWrappedGiftItemDef != nullptr
 		&& IEconTool::BFinishInitialization();
 }
 
@@ -183,7 +183,7 @@ bool CEconTool_GiftWrap::CanApplyTo( const IEconItemInterface *pTool, const IEco
 // Purpose: 
 //-----------------------------------------------------------------------------
 CEconTool_ItemDynamicRecipe::CEconTool_ItemDynamicRecipe( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-	: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities )
+	: IEconTool( pszTypeName, pszUseString, nullptr, unCapabilities )
 {
 	static_assert( sizeof( attrib_value_t ) == sizeof( uint32 ) );
 	static_assert( sizeof( attrib_value_t ) == sizeof( float ) );
@@ -334,7 +334,7 @@ bool CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentDefinedItem::BFinishIni
 	bool bAnyDataSet = false;
 
 	// Item def?
-	if ( m_pParent == NULL && GetItemSchema()->GetItemDefinitionByName( m_strName ) )
+	if ( m_pParent == nullptr && GetItemSchema()->GetItemDefinitionByName( m_strName ) )
 	{
 		bAnyDataSet = true;
 	}
@@ -378,7 +378,7 @@ bool CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentDefinedItem::ParseKV( K
 	// If they specified an item name, then we need to grab it
 	if ( bItemName )
 	{
-		m_strName = pKV->GetString( "item_name", NULL );
+		m_strName = pKV->GetString( "item_name", nullptr );
 	}
 
 	return BaseClass::ParseKV( pKV, pVecErrors );
@@ -420,7 +420,7 @@ bool CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentLootList::BFinishInitia
 bool CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentLootList::ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors )
 {
 	const char* pszLootListName = pKV->GetString( "lootlist_name" );
-	SCHEMA_INIT_CHECK( pszLootListName != NULL,
+	SCHEMA_INIT_CHECK( pszLootListName != nullptr,
 					   "Missing lootlist name in lootlist recipe component" );
 
 	m_strName = pszLootListName;
@@ -478,7 +478,7 @@ bool CEconTool_ItemDynamicRecipe::CRecipeComponentInputDefIndexIterator::OnItera
 bool CEconTool_ItemDynamicRecipe::BInitFromKV( KeyValues *pKVDef, CUtlVector<CUtlString> *pVecErrors )
 {
 	// Parse the components blocks
-	SCHEMA_INIT_SUBSTEP( CBaseRecipeComponent::ParseComponentsBlock( pKVDef, m_vecComponents, pVecErrors, NULL ) );
+	SCHEMA_INIT_SUBSTEP( CBaseRecipeComponent::ParseComponentsBlock( pKVDef, m_vecComponents, pVecErrors, nullptr ) );
 
 	// Sort the component vector such that inputs go first
 	struct RecipeComponentSorter
@@ -535,7 +535,7 @@ bool CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::ParseComponents( KeyValu
 	while( pEntry )
 	{
 		// Find which type is being specified.
-		CBaseRecipeComponent *pComponent = NULL;
+		CBaseRecipeComponent *pComponent = nullptr;
 		if( pEntry->FindKey( "lootlist_name" ) )
 		{
 			pComponent = vecComponents[vecComponents.AddToTail( new CDynamicRecipeComponentLootList( bIsOutput, pParent ) )];
@@ -567,7 +567,7 @@ bool CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::ParseComponents( KeyValu
 //-----------------------------------------------------------------------------
 bool CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::ParseKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors )
 {
-	const char* pszAttributesMatchingType = pKV->GetString( "attributes_matching_type", NULL );
+	const char* pszAttributesMatchingType = pKV->GetString( "attributes_matching_type", nullptr );
 	if ( pszAttributesMatchingType )
 	{
 		if ( !V_stricmp( pszAttributesMatchingType, "all" ) )
@@ -595,7 +595,7 @@ bool CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::ParseKV( KeyValues *pKV,
 			SCHEMA_INIT_SUBSTEP( staticAttrib.BInitFromKV_SingleLine( "attributes", pKVAttribute, pVecErrors ) );
 
 			const CEconItemAttributeDefinition * pAttrDef = staticAttrib.GetAttributeDefinition();
-			SCHEMA_INIT_CHECK( pAttrDef != NULL, "Attribute index %i not found when specifying dynamic recipe", staticAttrib.iDefIndex );
+			SCHEMA_INIT_CHECK( pAttrDef != nullptr, "Attribute index %i not found when specifying dynamic recipe", staticAttrib.iDefIndex );
 
 			StringEncodedAttribute_t& attrib = m_vecDynamicAttributes[ m_vecDynamicAttributes.AddToTail() ];
 			attrib.m_AttrIndex = pAttrDef->GetDefinitionIndex();
@@ -920,11 +920,11 @@ bool CEconTool_DuckToken::CanApplyTo( const IEconItemInterface *pTool, const IEc
 //---------------------------------------------------------------------------------------
 /* static */ bool CEconSharedToolSupport::ToolCanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject )
 {
-	if ( pTool == NULL || pToolSubject == NULL )
+	if ( pTool == nullptr || pToolSubject == nullptr )
 		return false;
 
 	const GameItemDefinition_t *pToolDef = pTool->GetItemDefinition();
-	if ( pToolDef == NULL )
+	if ( pToolDef == nullptr )
 		return false;
 
 	// If we have a tool that's in escrow it can't be used on anything.
@@ -939,7 +939,7 @@ bool CEconTool_DuckToken::CanApplyTo( const IEconItemInterface *pTool, const IEc
 	Assert( pToolSubject->GetOrigin() != kEconItemOrigin_PreviewItem );
 
 	const GameItemDefinition_t *pToolSubjectDef = pToolSubject->GetItemDefinition();
-	if ( pToolSubjectDef == NULL )
+	if ( pToolSubjectDef == nullptr )
 		return false;
 
 	if ( !ToolCanApplyToDefinition( pToolDef, pToolSubjectDef ) )

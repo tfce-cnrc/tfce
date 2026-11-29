@@ -51,9 +51,9 @@ abstract_class CAI_BehaviorBase : public CAI_Component
 {
 	DECLARE_CLASS( CAI_BehaviorBase, CAI_Component )
 public:
-	CAI_BehaviorBase(CAI_BaseNPC *pOuter = NULL)
+	CAI_BehaviorBase(CAI_BaseNPC *pOuter = nullptr)
 	 : 	CAI_Component(pOuter),
-	 	m_pBackBridge(NULL)
+	 	m_pBackBridge(nullptr)
 	{
 	}
 
@@ -299,7 +299,7 @@ public:
 	}
 
 protected:
-	CAI_Behavior(NPC_CLASS *pOuter = NULL)
+	CAI_Behavior(NPC_CLASS *pOuter = nullptr)
 	 : CAI_ComponentWithOuter<NPC_CLASS, CAI_BehaviorBase>(pOuter)
 	{
 	}
@@ -384,14 +384,14 @@ public:
 	DECLARE_CLASS_NOFRIEND( CAI_BehaviorHost, BASE_NPC );
 
 	CAI_BehaviorHost()
-	  : m_pCurBehavior(NULL)
+	  : m_pCurBehavior(nullptr)
 	{
 #ifdef DEBUG
   		m_fDebugInCreateBehaviors = false;
 #endif
 	}
 
-	void CleanupOnDeath( CBaseEntity *pCulprit = NULL, bool bFireDeathOutput = true );
+	void CleanupOnDeath( CBaseEntity *pCulprit = nullptr, bool bFireDeathOutput = true );
 
 	virtual int		Save( ISave &save );
 	virtual int		Restore( IRestore &restore );
@@ -642,7 +642,7 @@ inline int CAI_BehaviorBase::BridgeTranslateSchedule( int scheduleType )
 inline bool CAI_BehaviorBase::BridgeGetSchedule( int localScheduleID, CAI_Schedule **ppResult )
 {
 	*ppResult = GetSchedule( localScheduleID );
-	return (*ppResult != NULL );
+	return (*ppResult != nullptr );
 }
 
 //-------------------------------------
@@ -652,7 +652,7 @@ inline bool CAI_BehaviorBase::BridgeTaskName( int taskID, const char **ppResult 
 	if ( AI_IdIsLocal( taskID ) )
 	{
 		*ppResult = GetSchedulingSymbols()->TaskIdToSymbol( GetClassScheduleIdSpace()->TaskLocalToGlobal( taskID ) );
-		return (*ppResult != NULL );
+		return (*ppResult != nullptr );
 	}
 	return false;
 }
@@ -892,7 +892,7 @@ inline void CAI_BehaviorBase::BridgeHandleAnimEvent( animevent_t *pEvent )
 template <class BASE_NPC>
 inline void CAI_BehaviorHost<BASE_NPC>::CleanupOnDeath( CBaseEntity *pCulprit, bool bFireDeathOutput )
 {
-	DeferSchedulingToBehavior( NULL );
+	DeferSchedulingToBehavior( nullptr );
 	for( int i = 0; i < m_Behaviors.Count(); i++ )
 	{
 		m_Behaviors[i]->BridgeCleanupOnDeath( pCulprit, bFireDeathOutput );
@@ -983,7 +983,7 @@ inline bool CAI_BehaviorHost<BASE_NPC>::BehaviorSelectSchedule()
 template <class BASE_NPC>
 inline bool CAI_BehaviorHost<BASE_NPC>::IsRunningBehavior() const
 {
-	return ( m_pCurBehavior != NULL );
+	return ( m_pCurBehavior != nullptr );
 }
 
 //-------------------------------------
@@ -1002,7 +1002,7 @@ inline CAI_Schedule *CAI_BehaviorHost<BASE_NPC>::GetNewSchedule()
 	m_bCalledBehaviorSelectSchedule = false;
 	CAI_Schedule *pResult = BaseClass::GetNewSchedule();
 	if ( !m_bCalledBehaviorSelectSchedule && m_pCurBehavior )
-		DeferSchedulingToBehavior( NULL );
+		DeferSchedulingToBehavior( nullptr );
 	return pResult;
 }
 
@@ -1014,7 +1014,7 @@ inline CAI_Schedule *CAI_BehaviorHost<BASE_NPC>::GetFailSchedule()
 	m_bCalledBehaviorSelectSchedule = false;
 	CAI_Schedule *pResult = BaseClass::GetFailSchedule();
 	if ( !m_bCalledBehaviorSelectSchedule && m_pCurBehavior )
-		DeferSchedulingToBehavior( NULL );
+		DeferSchedulingToBehavior( nullptr );
 	return pResult;
 }
 
@@ -1169,7 +1169,7 @@ inline CAI_Schedule *CAI_BehaviorHost<BASE_NPC>::GetSchedule(int localScheduleID
 template <class BASE_NPC>
 inline const char *CAI_BehaviorHost<BASE_NPC>::TaskName(int taskID)
 {
-	const char *pszResult = NULL;
+	const char *pszResult = nullptr;
 	if ( m_pCurBehavior && m_pCurBehavior->BridgeTaskName( taskID, &pszResult ) )
 		return pszResult;
 	return BaseClass::TaskName( taskID );
@@ -1727,7 +1727,7 @@ template <class BASE_NPC>
 inline bool CAI_BehaviorHost<BASE_NPC>::ScheduledMoveToGoalEntity( int scheduleType, CBaseEntity *pGoalEntity, Activity movementActivity )
 {
 	// If a behavior is active, we need to stop running it
-	ChangeBehaviorTo( NULL );
+	ChangeBehaviorTo( nullptr );
 
 	return BaseClass::ScheduledMoveToGoalEntity( scheduleType, pGoalEntity, movementActivity );
 }
@@ -1738,7 +1738,7 @@ template <class BASE_NPC>
 inline bool CAI_BehaviorHost<BASE_NPC>::ScheduledFollowPath( int scheduleType, CBaseEntity *pPathStart, Activity movementActivity )
 {
 	// If a behavior is active, we need to stop running it
-	ChangeBehaviorTo( NULL );
+	ChangeBehaviorTo( nullptr );
 
 	return BaseClass::ScheduledFollowPath( scheduleType, pPathStart, movementActivity );
 }
@@ -1749,7 +1749,7 @@ template <class BASE_NPC>
 inline void CAI_BehaviorHost<BASE_NPC>::ForceSelectedGo(CBaseEntity *pPlayer, const Vector &targetPos, const Vector &traceDir, bool bRun)
 {
 	// If a behavior is active, we need to stop running it
-	ChangeBehaviorTo( NULL );
+	ChangeBehaviorTo( nullptr );
 
 	BaseClass::ForceSelectedGo(pPlayer, targetPos, traceDir, bRun);
 }
@@ -1760,7 +1760,7 @@ template <class BASE_NPC>
 inline void CAI_BehaviorHost<BASE_NPC>::ForceSelectedGoRandom(void)
 {
 	// If a behavior is active, we need to stop running it
-	ChangeBehaviorTo( NULL );
+	ChangeBehaviorTo( nullptr );
 
 	BaseClass::ForceSelectedGoRandom();
 }
@@ -1872,7 +1872,7 @@ inline bool CAI_BehaviorHost<BASE_NPC>::OnBehaviorChangeStatus(  CAI_BehaviorBas
 {
 	if ( pBehavior == GetRunningBehavior() && !pBehavior->CanSelectSchedule() && !fCanFinishSchedule )
 	{
-		DeferSchedulingToBehavior( NULL );
+		DeferSchedulingToBehavior( nullptr );
 		return true;
 	}
 	return false;
@@ -1910,7 +1910,7 @@ inline CAI_BehaviorBase **CAI_BehaviorHost<BASE_NPC>::AccessBehaviors()
 {
 	if (m_Behaviors.Count())
 		return m_Behaviors.Base();
-	return NULL;
+	return nullptr;
 }
 
 //-------------------------------------
@@ -1944,7 +1944,7 @@ inline int CAI_BehaviorHost<BASE_NPC>::Restore( IRestore &restore )
 		if ( iCurrent != -1 )
 			m_pCurBehavior = AccessBehaviors()[iCurrent];
 		else
-			m_pCurBehavior = NULL;
+			m_pCurBehavior = nullptr;
 	}
 	return result;
 }

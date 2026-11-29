@@ -86,8 +86,8 @@ public:
 	virtual void SetLoadingBackgroundDialog( vgui::VPANEL panel ) = 0;
 
 	// Bonus maps interfaces
-	virtual void BonusMapUnlock( const char *pchFileName = NULL, const char *pchMapName = NULL ) = 0;
-	virtual void BonusMapComplete( const char *pchFileName = NULL, const char *pchMapName = NULL ) = 0;
+	virtual void BonusMapUnlock( const char *pchFileName = nullptr, const char *pchMapName = nullptr ) = 0;
+	virtual void BonusMapComplete( const char *pchFileName = nullptr, const char *pchMapName = nullptr ) = 0;
 	virtual void BonusMapChallengeUpdate( const char *pchFileName, const char *pchMapName, const char *pchChallengeName, int iBest ) = 0;
 	virtual void BonusMapChallengeNames( char *pchFileName, char *pchMapName, char *pchChallengeName ) = 0;
 	virtual void BonusMapChallengeObjectives( int &iBronze, int &iSilver, int &iGold ) = 0;

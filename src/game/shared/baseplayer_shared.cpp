@@ -157,7 +157,7 @@ void CBasePlayer::ItemPreFrame()
 	{
 		CBaseCombatWeapon *pWeapon = GetWeapon( i );
 
-		if ( pWeapon == NULL )
+		if ( pWeapon == nullptr )
 			continue;
 
 		if ( pActive == pWeapon )
@@ -243,7 +243,7 @@ void CBasePlayer::ItemPostFrame()
 
 
 	// check if the player is using something
-	if ( m_hUseEntity != NULL )
+	if ( m_hUseEntity != nullptr )
 	{
 #if !defined( CLIENT_DLL )
 		Assert( !IsInAVehicle() );
@@ -318,7 +318,7 @@ const QAngle &CBasePlayer::LocalEyeAngles()
 //-----------------------------------------------------------------------------
 Vector CBasePlayer::EyePosition( )
 {
-	if ( GetVehicle() != NULL )
+	if ( GetVehicle() != nullptr )
 	{
 		// Return the cached result
 		CacheVehicleView();
@@ -406,7 +406,7 @@ void CBasePlayer::CacheVehicleView( void )
 	IServerVehicle *pVehicle = GetVehicle();
 #endif
 
-	if ( pVehicle != NULL )
+	if ( pVehicle != nullptr )
 	{		
 		int nRole = pVehicle->GetPassengerRole( this );
 
@@ -438,7 +438,7 @@ void CBasePlayer::CacheVehicleView( void )
 //-----------------------------------------------------------------------------
 void CBasePlayer::EyeVectors( Vector *pForward, Vector *pRight, Vector *pUp )
 {
-	if ( GetVehicle() != NULL )
+	if ( GetVehicle() != nullptr )
 	{
 		// Cache or retrieve our calculated position in the vehicle
 		CacheVehicleView();
@@ -457,12 +457,12 @@ void CBasePlayer::EyePositionAndVectors( Vector *pPosition, Vector *pForward,
 										 Vector *pRight, Vector *pUp )
 {
 	// Handle the view in the vehicle
-	if ( GetVehicle() != NULL )
+	if ( GetVehicle() != nullptr )
 	{
 		CacheVehicleView();
 		AngleVectors( m_vecVehicleViewAngles, pForward, pRight, pUp );
 		
-		if ( pPosition != NULL )
+		if ( pPosition != nullptr )
 		{
 			*pPosition = m_vecVehicleViewOrigin;
 		}
@@ -677,7 +677,7 @@ void CBasePlayer::PlayStepSound( Vector &vecOrigin, surfacedata_t *psurface, flo
 		// Give child classes an opportunity to override.
 		pSoundName = GetOverrideStepSound( pSoundName );
 
-		if ( !CBaseEntity::GetParametersForSound( pSoundName, params, NULL ) )
+		if ( !CBaseEntity::GetParametersForSound( pSoundName, params, nullptr ) )
 			return;
 
 		// Only cache if there's one option.  Otherwise we'd never here any other sounds
@@ -837,7 +837,7 @@ bool CBasePlayer::Weapon_Switch( CBaseCombatWeapon *pWeapon, int viewmodelindex 
 
 void CBasePlayer::SelectLastItem(void)
 {
-	if ( m_hLastWeapon.Get() == NULL )
+	if ( m_hLastWeapon.Get() == nullptr )
 		return;
 
 	if ( GetActiveWeapon() && !GetActiveWeapon()->CanHolster() )
@@ -1043,7 +1043,7 @@ float IntervalDistance( float x, float x0, float x1 )
 CBaseEntity *CBasePlayer::FindUseEntity()
 {
 	Vector forward, up;
-	EyeVectors( &forward, NULL, &up );
+	EyeVectors( &forward, nullptr, &up );
 
 	trace_t tr;
 	// Search for objects in a sphere (tests for entities that are not solid, yet still useable)
@@ -1054,15 +1054,15 @@ CBaseEntity *CBasePlayer::FindUseEntity()
 	int useableContents = MASK_SOLID | CONTENTS_DEBRIS | CONTENTS_PLAYERCLIP;
 
 #ifndef CLIENT_DLL
-	CBaseEntity *pFoundByTrace = NULL;
+	CBaseEntity *pFoundByTrace = nullptr;
 #endif
 
 	// UNDONE: Might be faster to just fold this range into the sphere query
-	CBaseEntity *pObject = NULL;
+	CBaseEntity *pObject = nullptr;
 
 	float nearestDist = FLT_MAX;
 	// try the hit entity if there is one, or the ground entity if there isn't.
-	CBaseEntity *pNearest = NULL;
+	CBaseEntity *pNearest = nullptr;
 
 	const int NUM_TANGENTS = 8;
 	// trace a box at successive angles down
@@ -1148,7 +1148,7 @@ CBaseEntity *CBasePlayer::FindUseEntity()
 		}
 	}
 
-	for ( CEntitySphereQuery sphere( searchCenter, PLAYER_USE_RADIUS ); ( pObject = sphere.GetCurrentEntity() ) != NULL; sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( searchCenter, PLAYER_USE_RADIUS ); ( pObject = sphere.GetCurrentEntity() ) != nullptr; sphere.NextEntity() )
 	{
 		if ( !pObject )
 			continue;
@@ -1262,7 +1262,7 @@ void CBasePlayer::PlayerUse ( void )
 	if ( (m_nButtons & IN_USE) && sv_turbophysics.GetBool() )
 	{
 		Vector forward, up;
-		EyeVectors( &forward, NULL, &up );
+		EyeVectors( &forward, nullptr, &up );
 
 		trace_t tr;
 		// Search for objects in a sphere (tests for entities that are not solid, yet still useable)
@@ -1418,7 +1418,7 @@ void CBasePlayer::SmoothViewOnStairs( Vector& eyeOrigin )
 
 	// Smooth out stair step ups
 	// NOTE: Don't want to do this when the ground entity is moving the player
-	if ( ( pGroundEntity != NULL && pGroundEntity->GetMoveType() == MOVETYPE_NONE ) && ( flCurrentPlayerZ != m_flOldPlayerZ ) && smoothstairs.GetBool() &&
+	if ( ( pGroundEntity != nullptr && pGroundEntity->GetMoveType() == MOVETYPE_NONE ) && ( flCurrentPlayerZ != m_flOldPlayerZ ) && smoothstairs.GetBool() &&
 		 m_flOldPlayerViewOffsetZ == flCurrentPlayerViewOffsetZ )
 	{
 		int dir = ( flCurrentPlayerZ > m_flOldPlayerZ ) ? 1 : -1;
@@ -1479,7 +1479,7 @@ static bool IsWaterContents( int contents )
 void CBasePlayer::ResetObserverMode()
 {
 
-	m_hObserverTarget.Set( 0 );
+	m_hObserverTarget.Set( nullptr );
 	m_iObserverMode = (int)OBS_MODE_NONE;
 
 #ifndef CLIENT_DLL
@@ -1889,7 +1889,7 @@ const char *CBasePlayer::GetTracerType( void )
 //-----------------------------------------------------------------------------
 void CBasePlayer::ClearZoomOwner( void )
 {
-	m_hZoomOwner = NULL;
+	m_hZoomOwner = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1901,11 +1901,11 @@ bool CBasePlayer::SetFOV( CBaseEntity *pRequester, int FOV, float zoomRate, int 
 {
 	//NOTENOTE: You MUST specify who is requesting the zoom change
 	assert( pRequester != NULL );
-	if ( pRequester == NULL )
+	if ( pRequester == nullptr )
 		return false;
 
 	// If we already have an owner, we only allow requests from that owner
-	if ( ( m_hZoomOwner.Get() != NULL ) && ( m_hZoomOwner.Get() != pRequester ) )
+	if ( ( m_hZoomOwner.Get() != nullptr ) && ( m_hZoomOwner.Get() != pRequester ) )
 	{
 #ifdef GAME_DLL
 		if ( CanOverrideEnvZoomOwner( m_hZoomOwner.Get() ) == false )
@@ -1917,7 +1917,7 @@ bool CBasePlayer::SetFOV( CBaseEntity *pRequester, int FOV, float zoomRate, int 
 		//FIXME: Maybe do this is as an accessor instead
 		if ( FOV == 0 )
 		{
-			m_hZoomOwner = NULL;
+			m_hZoomOwner = nullptr;
 		}
 		else
 		{

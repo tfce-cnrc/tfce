@@ -70,7 +70,7 @@ public:
 	virtual int			GetMaxItemCount( void ) const { return DEFAULT_NUM_BACKPACK_SLOTS; }
 	CEconItemView		*GetItem( int i ) { return &m_aInventoryItems[i]; }
 
-	virtual CEconItemView	*GetItemInLoadout( int iClass, int iSlot ) { AssertMsg( 0, "Implement me!" ); return NULL; }
+	virtual CEconItemView	*GetItemInLoadout( int iClass, int iSlot ) { AssertMsg( 0, "Implement me!" ); return nullptr; }
 	
 	// Stops sending inventory updates to this listener
 	void				RemoveListener( IInventoryUpdateListener *pListener );
@@ -79,13 +79,13 @@ public:
 	void				NotifyListeners();
 
 	// Finds the item in our inventory that matches the specified global index
-	CEconItemView		*GetInventoryItemByItemID( itemid_t iIndex, int *pIndex = NULL );
+	CEconItemView		*GetInventoryItemByItemID( itemid_t iIndex, int *pIndex = nullptr );
 
 	// Finds the item in our inventory that matches the specified global original id
-	CEconItemView		*GetInventoryItemByOriginalID( itemid_t iOriginalID, int *pIndex = NULL );
+	CEconItemView		*GetInventoryItemByOriginalID( itemid_t iOriginalID, int *pIndex = nullptr );
 
 	// Finds the item in our inventory in the specified position
-	CEconItemView		*GetItemByPosition( int iPosition, int *pIndex = NULL );
+	CEconItemView		*GetItemByPosition( int iPosition, int *pIndex = nullptr );
 
 	// Finds the first item in our backpack with match itemdef
 	CEconItemView		*FindFirstItembyItemDef( item_definition_index_t iItemDef );
@@ -116,7 +116,7 @@ public:
 	const CCopyableUtlVector< itemid_t >& GetItemsWithPaintkitDefindex( uint32 nDefindex );
 
 #ifdef CLIENT_DLL
-	virtual ITexture	*GetWeaponSkinBaseLowRes( itemid_t nItemId, int iTeam ) const { return NULL; }
+	virtual ITexture	*GetWeaponSkinBaseLowRes( itemid_t nItemId, int iTeam ) const { return nullptr; }
 #endif
 
 
@@ -174,7 +174,7 @@ public:
 	// Adds the inventory to the list of inventories that should be maintained.
 	// This causes the game to load the items for the SteamID into this inventory.
 	// NOTE: This fires off a request to Steam. The data will not be filled out immediately.
-	void SteamRequestInventory( CPlayerInventory *pInventory, CSteamID pSteamID, IInventoryUpdateListener *pListener = NULL );
+	void SteamRequestInventory( CPlayerInventory *pInventory, CSteamID pSteamID, IInventoryUpdateListener *pListener = nullptr );
 
 
 public:
@@ -223,7 +223,7 @@ public:
 	// Override GetLocalInventory() in your inventory manager and return your custom local inventory.
 	//-----------------------------------------------------------------------
 	virtual void				UpdateLocalInventory( void );
-	virtual CPlayerInventory	*GetLocalInventory( void ) { return NULL; }
+	virtual CPlayerInventory	*GetLocalInventory( void ) { return nullptr; }
 
 	virtual void		PersonaName_Precache( uint32 unAccountID );
 	virtual const char *PersonaName_Get( uint32 unAccountID );
@@ -355,14 +355,14 @@ class CEconItemViewHandle
 {
 public:
 	CEconItemViewHandle()
-		: m_pItem( NULL )
-		, m_pInv( NULL )
+		: m_pItem( nullptr )
+		, m_pInv( nullptr )
 		, m_bPointerDirty( false )
 	{}
 
 	CEconItemViewHandle( CEconItemView* pItem )
 		: m_pItem( pItem )
-		, m_pInv( NULL )
+		, m_pInv( nullptr )
 		, m_bPointerDirty( false )
 	{
 		SetItem( pItem );
@@ -396,14 +396,14 @@ public:
 		// Inventory told us the item is going away
 		if ( m_pItem == pItem )
 		{
-			m_pItem = NULL;
+			m_pItem = nullptr;
 		}
 	}
 
 	void InventoryIsBeingDeleted()
 	{
-		m_pInv = NULL;
-		m_pItem = NULL;
+		m_pInv = nullptr;
+		m_pItem = nullptr;
 		m_bPointerDirty = false;	// So we dont keep trying to look up the item
 	}
 

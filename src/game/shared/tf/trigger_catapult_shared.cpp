@@ -158,7 +158,7 @@ void CTriggerCatapult::LaunchByTarget( CBaseEntity *pVictim, CBaseEntity *pTarge
 	Vector vecVictim;
 	if ( pVictim->VPhysicsGetObject() )
 	{
-		pVictim->VPhysicsGetObject()->GetVelocity( &vecVictim, NULL );
+		pVictim->VPhysicsGetObject()->GetVelocity( &vecVictim, nullptr );
 	}
 	else
 	{
@@ -176,7 +176,7 @@ void CTriggerCatapult::LaunchByTarget( CBaseEntity *pVictim, CBaseEntity *pTarge
 		// Send us flying
 		if ( pVictim->GetFlags() & FL_ONGROUND )
 		{
-			pVictim->SetGroundEntity( NULL );
+			pVictim->SetGroundEntity( nullptr );
 			pVictim->SetGroundChangeTime( gpGlobals->curtime + 0.5f );
 		}
 
@@ -190,7 +190,7 @@ void CTriggerCatapult::LaunchByTarget( CBaseEntity *pVictim, CBaseEntity *pTarge
 				flSupressionTimeInSeconds = m_flAirControlSupressionTime;
 			}
 			//pPlayer->SetAirControlSupressionTime( flSupressionTimeInSeconds * 1000.0f ); // fix units, this method expects milliseconds
-			pVictim->Teleport( NULL, NULL, &vecVelocity );
+			pVictim->Teleport( nullptr, nullptr, &vecVelocity );
 			OnLaunchedVictim( pVictim );
 
 #if defined( GAME_DLL ) && !defined( _GAMECONSOLE ) && !defined( NO_STEAM )
@@ -213,7 +213,7 @@ void CTriggerCatapult::LaunchByTarget( CBaseEntity *pVictim, CBaseEntity *pTarge
 
 #if defined( GAME_DLL )
 				CPhysicsProp *pProp = dynamic_cast<CPhysicsProp *>(pVictim);
-				if ( pProp != NULL )
+				if ( pProp != nullptr )
 				{
 					//HACK!
 					pProp->OnPhysGunDrop( UTIL_GetLocalPlayer(), LAUNCHED_BY_CANNON );
@@ -236,7 +236,7 @@ void CTriggerCatapult::LaunchByDirection( CBaseEntity *pVictim  )
 #endif
 
 	Vector vecForward;
-	AngleVectors( m_vecLaunchAngles, &vecForward, NULL, NULL );
+	AngleVectors( m_vecLaunchAngles, &vecForward, nullptr, nullptr );
 
 	// Handle a player
 	if ( pVictim->IsPlayer() )
@@ -253,7 +253,7 @@ void CTriggerCatapult::LaunchByDirection( CBaseEntity *pVictim  )
 		// Send us flying
 		if ( pVictim->GetFlags() & FL_ONGROUND )
 		{
-			pVictim->SetGroundEntity( NULL );
+			pVictim->SetGroundEntity( nullptr );
 			pVictim->SetGroundChangeTime( gpGlobals->curtime + 0.5f );
 		}
 
@@ -300,7 +300,7 @@ void CTriggerCatapult::LaunchByDirection( CBaseEntity *pVictim  )
 				pPhysObject->SetDamping( &flNull, &flNull );
 
 				CPhysicsProp *pProp = dynamic_cast<CPhysicsProp *>(pVictim);
-				if ( pProp != NULL )
+				if ( pProp != nullptr )
 				{
 					//HACK!
 					pProp->OnPhysGunDrop( UTIL_GetLocalPlayer(), LAUNCHED_BY_CANNON );
@@ -355,7 +355,7 @@ void CTriggerCatapult::OnLaunchedVictim( CBaseEntity *pVictim )
 //-----------------------------------------------------------------------------
 void CTriggerCatapult::StartTouch( CBaseEntity *pOther )
 {
-	if ( pOther == NULL )
+	if ( pOther == nullptr )
 		return;
 
 #if defined( CLIENT_DLL )
@@ -436,7 +436,7 @@ void CTriggerCatapult::StartTouch( CBaseEntity *pOther )
 			}
 			else if( pOther->VPhysicsGetObject() )
 			{
-				pOther->VPhysicsGetObject()->GetVelocity( &vecVictim, NULL );
+				pOther->VPhysicsGetObject()->GetVelocity( &vecVictim, nullptr );
 			}
 			else
 			{
@@ -534,7 +534,7 @@ void CTriggerCatapult::StartTouch( CBaseEntity *pOther )
 			}
 			else if( pOther->VPhysicsGetObject() )
 			{
-				pOther->VPhysicsGetObject()->GetVelocity( &vecVictim, NULL );
+				pOther->VPhysicsGetObject()->GetVelocity( &vecVictim, nullptr );
 			}
 			else
 			{
@@ -543,7 +543,7 @@ void CTriggerCatapult::StartTouch( CBaseEntity *pOther )
 			}
 
 			Vector vecForward;
-			AngleVectors( m_vecLaunchAngles, &vecForward, NULL, NULL );
+			AngleVectors( m_vecLaunchAngles, &vecForward, nullptr, nullptr );
 
 			float flDot = DotProduct( vecForward, vecVictim );
 			float flLower = m_flPlayerVelocity - (m_flPlayerVelocity * m_flLowerThreshold);

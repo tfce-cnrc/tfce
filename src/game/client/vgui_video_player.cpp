@@ -19,8 +19,8 @@
 
 VideoPlayerPanel::VideoPlayerPanel( vgui::Panel *parent, const char *panelName, int nXpos, int nYpos, int nWidth, int nHeight, const char *pVideoFile ) : 
 	BaseClass( parent, panelName ),
-	m_VideoMaterial( NULL ),
-	m_VideoFileName( NULL ),
+	m_VideoMaterial( nullptr ),
+	m_VideoFileName( nullptr ),
 	m_VideoLoaded( false ),
 	m_VideoPlaying( false )
 {
@@ -63,7 +63,7 @@ VideoPlayerPanel::VideoPlayerPanel( vgui::Panel *parent, const char *panelName, 
 //-----------------------------------------------------------------------------
 VideoPlayerPanel::~VideoPlayerPanel( void )
 {
-	SetParent( (vgui::Panel *) NULL );
+	SetParent( (vgui::Panel *) nullptr );
 
 	StopVideo();
 	ClearVideo();
@@ -76,7 +76,7 @@ bool VideoPlayerPanel::SetVideo( const char *pVideoFile )
 	ClearVideo();
 
 	// clearing the video?
-	if ( pVideoFile == NULL || pVideoFile[0] == 0x00 )
+	if ( pVideoFile == nullptr || pVideoFile[0] == 0x00 )
 	{
 		return true;
 	}
@@ -86,7 +86,7 @@ bool VideoPlayerPanel::SetVideo( const char *pVideoFile )
 													VideoPlaybackFlags::DEFAULT_MATERIAL_OPTIONS,
 													VideoSystem::DETERMINE_FROM_FILE_EXTENSION, true );
 	
-	if ( m_VideoMaterial == NULL )
+	if ( m_VideoMaterial == nullptr )
 	{
 		return false;
 	}
@@ -142,19 +142,19 @@ void VideoPlayerPanel::ClearVideo()
 	}
 
 	// Shut down this video, destroy the video material
-	if ( g_pVideo != NULL && m_VideoMaterial != NULL )
+	if ( g_pVideo != nullptr && m_VideoMaterial != nullptr )
 	{
 		g_pVideo->DestroyVideoMaterial( m_VideoMaterial );
-		m_VideoMaterial = NULL;
+		m_VideoMaterial = nullptr;
 	}
 	
-	if ( m_VideoFileName != NULL )
+	if ( m_VideoFileName != nullptr )
 	{
 		delete[] m_VideoFileName;
-		m_VideoFileName = NULL;
+		m_VideoFileName = nullptr;
 	}
 
-	m_pMaterial = NULL;
+	m_pMaterial = nullptr;
 	
 	m_VideoLoaded = false;
 	m_VideoPlaying = false;
@@ -225,7 +225,7 @@ void VideoPlayerPanel::Paint( void )
 		return;		
 	}
 	
-	if ( m_VideoMaterial == NULL )
+	if ( m_VideoMaterial == nullptr )
 		return;
 
 	if ( m_VideoMaterial->Update() == false )
@@ -271,7 +271,7 @@ void VideoPlayerPanel::Paint( void )
 	pRenderContext->PushMatrix();
 	pRenderContext->LoadIdentity();
 
-	pRenderContext->Bind( m_pMaterial, NULL );
+	pRenderContext->Bind( m_pMaterial, nullptr );
 
 	CMeshBuilder meshBuilder;
 	IMesh* pMesh = pRenderContext->GetDynamicMesh( true );

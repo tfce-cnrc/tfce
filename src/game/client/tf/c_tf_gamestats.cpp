@@ -160,7 +160,7 @@ bool C_CTFGameStats::AddDataForSend( KeyValues *pKV, StatSendType_t sendType )
 
 	KeyValues *pKVData = new KeyValues( "tf_configdata" );
 
-	if ( NULL == pKVData )
+	if ( nullptr == pKVData )
 	{
 		Clear();
 		return false;
@@ -197,7 +197,7 @@ bool C_CTFGameStats::Init( void )
 		// We want to track the country code to help with localization. The countrycode is empty when testing on SteamBeta, so we won't get
 		// data until users in the wild play
 		const char * countryCode = steamapicontext->SteamUtils()->GetIPCountry();
-		if ( countryCode != NULL )
+		if ( countryCode != nullptr )
 		{
 			V_strncpy( m_szCountryCode, countryCode, ARRAYSIZE( m_szCountryCode ) );
 		}
@@ -956,7 +956,7 @@ TF_Gamestats_ItemEvent::TF_Gamestats_ItemEvent( int in_eventNum, CEconItemView* 
 	{
 		itemDefIndex = 0;
 		itemID = 0;
-		itemName = NULL;
+		itemName = nullptr;
 	}
 }
 
@@ -985,7 +985,7 @@ void C_CTFGameStats::Event_Catalog( int eventID, const char* filter, CEconItemVi
 	{
 		pKVData->SetInt( "DefIndex", event.itemDefIndex );
 	}
-	if ( event.GetItemName() != NULL )
+	if ( event.GetItemName() != nullptr )
 	{
 		pKVData->SetString( "ItemNameID", event.GetItemName() );
 	}
@@ -1024,7 +1024,7 @@ void C_CTFGameStats::Event_Crafting( int eventID, CEconItemView* item, int numAt
 	{
 		pKVData->SetInt( "DefIndex", event.itemDefIndex );
 	}
-	if ( event.GetItemName() != NULL )
+	if ( event.GetItemName() != nullptr )
 	{
 		pKVData->SetString( "ItemNameID", event.GetItemName() );
 	}
@@ -1074,7 +1074,7 @@ void C_CTFGameStats::Event_ItemTransaction( int eventID, CEconItemView* item, co
 	{
 		pKVData->SetInt( "DefIndex", event.itemDefIndex );
 	}
-	if ( event.GetItemName() != NULL )
+	if ( event.GetItemName() != nullptr )
 	{
 		pKVData->SetString( "ItemNameID", event.GetItemName() );
 	}
@@ -1111,7 +1111,7 @@ void C_CTFGameStats::Event_Trading( TF_Gamestats_TradeEvent& event )
 	{
 		pKVData->SetInt( "DefIndex", event.itemDefIndex );
 	}
-	if ( event.GetItemName() != NULL )
+	if ( event.GetItemName() != nullptr )
 	{
 		pKVData->SetString( "ItemNameID", event.GetItemName() );
 	}
@@ -1200,12 +1200,12 @@ TF_Gamestats_TradeEvent::TF_Gamestats_TradeEvent( int in_eventNum, CEconItemView
 	tradeRequests = in_tradeRequests;
 	tradeAttempts = in_tradeAttempts;
 
-	reason = NULL;
+	reason = nullptr;
 }
 
 TF_Gamestats_TradeEvent::TF_Gamestats_TradeEvent( int in_eventNum, uint64 in_steamIDRequested, 
 												 int in_tradeRequests, int in_tradeAttempts )
-: TF_Gamestats_ItemEvent( in_eventNum, NULL )
+: TF_Gamestats_ItemEvent( in_eventNum, nullptr )
 {
 	localPlayerPartyMatters = false;
 	localPlayerIsPartyA = false;
@@ -1216,11 +1216,11 @@ TF_Gamestats_TradeEvent::TF_Gamestats_TradeEvent( int in_eventNum, uint64 in_ste
 	tradeRequests = in_tradeRequests;
 	tradeAttempts = in_tradeAttempts;
 
-	reason = NULL;
+	reason = nullptr;
 }
 
 TF_Gamestats_TradeEvent::TF_Gamestats_TradeEvent( int in_eventNum, int in_tradeRequests, const char* in_reason, int in_tradeAttempts )
-: TF_Gamestats_ItemEvent( in_eventNum, NULL )
+: TF_Gamestats_ItemEvent( in_eventNum, nullptr )
 {
 	localPlayerPartyMatters = false;
 	localPlayerIsPartyA = false;

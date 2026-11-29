@@ -94,7 +94,7 @@ CTFBotGenerator::CTFBotGenerator( void )
 	, m_bSpawnOnlyWhenTriggered(false)
 	, m_bEnabled(true)
 {
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 //------------------------------------------------------------------------------
@@ -124,7 +124,7 @@ void CTFBotGenerator::InputDisable( inputdata_t &inputdata )
 	m_bEnabled = false;
 
 	// just stop thinking
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 //------------------------------------------------------------------------------
@@ -148,15 +148,15 @@ void CTFBotGenerator::InputSetDifficulty( inputdata_t &inputdata )
 //------------------------------------------------------------------------------
 void CTFBotGenerator::InputCommandGotoActionPoint( inputdata_t &inputdata )
 {
-	CTFBotActionPoint *pActionPoint = dynamic_cast<CTFBotActionPoint *>( gEntList.FindEntityByName( NULL, inputdata.value.String() ) );
-	if ( pActionPoint == NULL )
+	CTFBotActionPoint *pActionPoint = dynamic_cast<CTFBotActionPoint *>( gEntList.FindEntityByName( nullptr, inputdata.value.String() ) );
+	if ( pActionPoint == nullptr )
 	{
 		return;
 	}
 	for ( int i = 0; i < m_spawnedBotVector.Count(); )
 	{
 		CHandle< CTFBot > hBot = m_spawnedBotVector[i];
-		if ( hBot == NULL )
+		if ( hBot == nullptr )
 		{
 			m_spawnedBotVector.FastRemove(i);
 			continue;
@@ -175,9 +175,9 @@ void CTFBotGenerator::InputCommandGotoActionPoint( inputdata_t &inputdata )
 //------------------------------------------------------------------------------
 void CTFBotGenerator::InputSetAttentionFocus( inputdata_t &inputdata )
 {
-	CBaseEntity *focus = gEntList.FindEntityByName( NULL, inputdata.value.String() );
+	CBaseEntity *focus = gEntList.FindEntityByName( nullptr, inputdata.value.String() );
 
-	if ( focus == NULL )
+	if ( focus == nullptr )
 	{
 		return;
 	}
@@ -254,7 +254,7 @@ void CTFBotGenerator::Activate()
 {
 	BaseClass::Activate();
 	m_bBotChoosesClass = FStrEq( m_className.ToCStr(), "auto" );
-	m_moveGoal = gEntList.FindEntityByName( NULL, m_actionPointName.ToCStr() );
+	m_moveGoal = gEntList.FindEntityByName( nullptr, m_actionPointName.ToCStr() );
 }
 
 //------------------------------------------------------------------------------
@@ -282,7 +282,7 @@ void CTFBotGenerator::SpawnBot( void )
 	for ( int i = 0; i < m_spawnedBotVector.Count(); )
 	{
 		CHandle< CTFBot > hBot = m_spawnedBotVector[i];
-		if ( hBot == NULL )
+		if ( hBot == nullptr )
 		{
 			m_spawnedBotVector.FastRemove(i);
 			continue;
@@ -303,7 +303,7 @@ void CTFBotGenerator::SpawnBot( void )
 
 	char name[256];
 	CTFBot *bot = TheTFBots().GetAvailableBotFromPool();
-	if ( bot == NULL )
+	if ( bot == nullptr )
 	{
 		CreateBotName( TEAM_UNASSIGNED, TF_CLASS_UNDEFINED, (CTFBot::DifficultyType)m_difficulty, name, sizeof(name) );
 		bot = NextBotCreatePlayerBot< CTFBot >( name );
@@ -421,7 +421,7 @@ void CTFBotGenerator::SpawnBot( void )
 		}
 		else
 		{
-			SetThink( NULL );
+			SetThink( nullptr );
 			m_onExpended.FireOutput( this, this );
 			m_bExpended = true;
 		}
@@ -455,7 +455,7 @@ CTFBotActionPoint::CTFBotActionPoint()
 void CTFBotActionPoint::Activate()
 {
 	BaseClass::Activate();
-	m_moveGoal = gEntList.FindEntityByName( NULL, m_nextActionPointName.ToCStr() );
+	m_moveGoal = gEntList.FindEntityByName( nullptr, m_nextActionPointName.ToCStr() );
 }
 
 //------------------------------------------------------------------------------

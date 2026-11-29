@@ -12,7 +12,7 @@
 
 // Default global singleton.  Mods should override this.
 static CBasePresence s_basePresence;
-IPresence *presence = NULL;
+IPresence *presence = nullptr;
 
 //-----------------------------------------------------------------------------
 // Steam version of Rich Presence is a WIP, so PC implementation is stubbed for now.
@@ -52,7 +52,7 @@ unsigned int CBasePresence::GetPresenceID( const char *pIDName )
 }
 const char *CBasePresence::GetPropertyIdString( const uint id )
 {
-	return NULL;
+	return nullptr;
 }
 void CBasePresence::GetPropertyDisplayString( uint id, uint value, char *pOutput, int nBytes )
 {
@@ -85,7 +85,7 @@ void CBasePresence::DebugUserSetProperty( const CCommand &args )
 {
 	if ( args.ArgC() == 3 )
 	{
-		UserSetProperty( 0, strtoul( args.Arg( 1 ), NULL, 0 ), sizeof(int), args.Arg( 2 ) );
+		UserSetProperty( 0, strtoul( args.Arg( 1 ), nullptr, 0 ), sizeof(int), args.Arg( 2 ) );
 	}
 	else
 	{

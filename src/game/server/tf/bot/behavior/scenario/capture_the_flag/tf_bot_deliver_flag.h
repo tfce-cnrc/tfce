@@ -21,7 +21,7 @@ public:
 	QueryResultType ShouldHurry( const INextBot *me ) const override;
 	QueryResultType	ShouldRetreat( const INextBot *me ) const override;
 
-	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = nullptr ) override;
 
 	const char *GetName( void ) const override	{ return "DeliverFlag"; };
 
@@ -44,7 +44,7 @@ private:
 class CTFBotPushToCapturePoint : public Action< CTFBot >
 {
 public:
-	CTFBotPushToCapturePoint( Action< CTFBot > *nextAction = NULL );
+	CTFBotPushToCapturePoint( Action< CTFBot > *nextAction = nullptr );
 	virtual ~CTFBotPushToCapturePoint() { }
 
 	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;

@@ -39,10 +39,10 @@ CSteamFriendPanel::CSteamFriendPanel( Panel *parent, const char *panelName )
 	m_pAvatar->SetShouldScaleImage( true );
 	m_pAvatar->SetShouldDrawFriendIcon( false );
 
-	m_pStatusLabel = new Label( this, "StatusLabel", (const char*)NULL );
+	m_pStatusLabel = new Label( this, "StatusLabel", (const char*)nullptr );
 	m_pStatusLabel->AddActionSignalTarget( this );
 
-	m_pInteractButton = new CExButton( this, "InteractButton", (const char*)NULL );
+	m_pInteractButton = new CExButton( this, "InteractButton", (const char*)nullptr );
 	m_pInteractButton->SetMouseClickEnabled( MOUSE_RIGHT, true );
 }
 
@@ -214,7 +214,7 @@ CSteamFriendsListPanel::~CSteamFriendsListPanel()
 	if ( m_pKVFriendPanel )
 	{
 		m_pKVFriendPanel->deleteThis();
-		m_pKVFriendPanel = NULL;
+		m_pKVFriendPanel = nullptr;
 	}
 }
 
@@ -243,7 +243,7 @@ void CSteamFriendsListPanel::ApplySettings( KeyValues *inResourceData )
 		if ( m_pKVFriendPanel )
 		{
 			m_pKVFriendPanel->deleteThis();
-			m_pKVFriendPanel = NULL;
+			m_pKVFriendPanel = nullptr;
 		}
 
 		m_pKVFriendPanel = pKVFriendPanelSettings->MakeCopy();

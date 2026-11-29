@@ -22,7 +22,7 @@ class CTFProjectile_Syringe : public CTFBaseProjectile
 
 public:
 	// Creation.
-	static CTFBaseProjectile *Create( const Vector &vecOrigin, const QAngle &vecAngles, CTFWeaponBaseGun *pLauncher = NULL, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL, bool bCritical = false );	
+	static CTFBaseProjectile *Create( const Vector &vecOrigin, const QAngle &vecAngles, CTFWeaponBaseGun *pLauncher = nullptr, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr, bool bCritical = false );	
 
 	unsigned int PhysicsSolidMaskForEntity( void ) const override;
 	const char *GetProjectileModelName( void ) override	{ return "models/weapons/w_models/w_syringe_proj.mdl"; }

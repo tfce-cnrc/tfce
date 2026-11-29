@@ -34,9 +34,9 @@
 //-----------------------------------------------------------------------------
 CConfirmDialog::CConfirmDialog( vgui::Panel *parent )
 :	BaseClass( parent, "ConfirmDialog" ),
-	m_pCancelButton( NULL ),
-	m_pConfirmButton( NULL ),
-	m_pIcon( NULL )
+	m_pCancelButton( nullptr ),
+	m_pConfirmButton( nullptr ),
+	m_pIcon( nullptr )
 {
 }
 
@@ -264,7 +264,7 @@ CTFGenericConfirmDialog::CTFGenericConfirmDialog( const char *pTitle, const wcha
 												  const char *pConfirmBtnText, const char *pCancelBtnText,
 												  GenericConfirmDialogCallback callback, vgui::Panel *pParent )
 :	BaseClass( pParent ),
-	m_pTextKey( NULL )
+	m_pTextKey( nullptr )
 {
 	CommonInit( pTitle, pConfirmBtnText, pCancelBtnText, callback, pParent );
 
@@ -277,7 +277,7 @@ CTFGenericConfirmDialog::CTFGenericConfirmDialog( const char *pTitle, const wcha
 void CTFGenericConfirmDialog::CommonInit( const char *pTitle, const char *pConfirmBtnText, const char *pCancelBtnText,
 				 GenericConfirmDialogCallback callback, vgui::Panel *pParent )
 {
-	if ( pParent == NULL )
+	if ( pParent == nullptr )
 	{
 		vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx( enginevgui->GetPanel( PANEL_CLIENTDLL ), "resource/ClientScheme.res", "ClientScheme");
 		SetScheme(scheme);
@@ -288,8 +288,8 @@ void CTFGenericConfirmDialog::CommonInit( const char *pTitle, const char *pConfi
 	m_pConfirmBtnText = pConfirmBtnText;
 	m_pCancelBtnText = pCancelBtnText;
 	m_pCallback = callback;
-	m_pContext = NULL;
-	m_pKeyValues = NULL;
+	m_pContext = nullptr;
+	m_pKeyValues = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -395,7 +395,7 @@ void CTFGenericConfirmDialog::OnCommand( const char *command )
 //-----------------------------------------------------------------------------
 void CTFGenericConfirmDialog::SetStringTokens( KeyValues *pKeyValues )
 {
-	if ( m_pKeyValues != NULL )
+	if ( m_pKeyValues != nullptr )
 	{
 		m_pKeyValues->deleteThis();
 	}
@@ -407,7 +407,7 @@ void CTFGenericConfirmDialog::SetStringTokens( KeyValues *pKeyValues )
 //-----------------------------------------------------------------------------
 void CTFGenericConfirmDialog::AddStringToken( const char* pToken, const wchar_t* pValue )
 {
-	if ( m_pKeyValues == NULL )
+	if ( m_pKeyValues == nullptr )
 	{
 		m_pKeyValues = new KeyValues( "GenericConfirmDialog" );
 	}
@@ -438,7 +438,7 @@ CTFGenericConfirmOptOutDialog::CTFGenericConfirmOptOutDialog( const char *pTitle
 															  CTFGenericConfirmDialog( pTitle, pText, pConfirmBtnText, pCancelBtnText, callback, parent )
 {
 	m_optOutText = pOptOutText;
-	m_optOutCheckbox = NULL;
+	m_optOutCheckbox = nullptr;
 	m_optOutConVarName = pOptOutConVarName;
 }
 
@@ -541,7 +541,7 @@ CTFGenericConfirmDialog *ShowConfirmDialog( const char *pTitle, const char *pTex
 //-----------------------------------------------------------------------------
 CTFMessageBoxDialog *ShowMessageBox( const char *pTitle, const char *pText, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent, void *pContext )
 {
-	return	ShowMessageBox( pTitle, pText, NULL, pConfirmBtnText, callback, parent, pContext );
+	return	ShowMessageBox( pTitle, pText, nullptr, pConfirmBtnText, callback, parent, pContext );
 }
 
 //-----------------------------------------------------------------------------
@@ -621,7 +621,7 @@ CTFGenericConfirmOptOutDialog *ShowConfirmOptOutDialog( const char *pTitle, cons
 //-----------------------------------------------------------------------------
 CTFMessageBoxDialogWithSound *ShowMessageBoxWithSound( const char *pTitle, const char *pText, const char *pszSound, float flDelay, const char *pConfirmBtnText, GenericConfirmDialogCallback callback, vgui::Panel *parent, void *pContext )
 {
-	return ShowMessageBoxWithSound( pTitle, pText, NULL, pszSound, flDelay, pConfirmBtnText, callback, parent, pContext );
+	return ShowMessageBoxWithSound( pTitle, pText, nullptr, pszSound, flDelay, pConfirmBtnText, callback, parent, pContext );
 }
 
 //-----------------------------------------------------------------------------

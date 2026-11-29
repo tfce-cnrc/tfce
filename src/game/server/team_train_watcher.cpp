@@ -298,11 +298,11 @@ CTeamTrainWatcher::CTeamTrainWatcher()
 	m_bCapBlocked = false;
 
 	m_flNextSpeakForwardConceptTime = 0;
-	m_hAreaCap = NULL;
+	m_hAreaCap = nullptr;
 
 	m_bTrainCanRecede = true;
 	m_bAlarmPlayed = false;
-	m_pAlarm = NULL;
+	m_pAlarm = nullptr;
 	m_flAlarmEndTime = -1;
 
 	m_bHandleTrainMovement = false;
@@ -317,7 +317,7 @@ CTeamTrainWatcher::CTeamTrainWatcher()
 	m_nTrainRecedeTime = 0;
 
 #ifdef GLOWS_ENABLE
-	m_hGlowEnt.Set( NULL );
+	m_hGlowEnt.Set( nullptr );
 #endif // GLOWS_ENABLE
 
 #ifdef TF_DLL
@@ -383,14 +383,14 @@ void CTeamTrainWatcher::InputDisable( inputdata_t &inputdata )
 	StopCaptureAlarm();
 
 	m_bDisabled = true;
-	SetContextThink( NULL, 0, TW_THINK );
+	SetContextThink( nullptr, 0, TW_THINK );
 
 	m_bWaitingToRecede = false;
 
 	m_Sparks.Purge();
 
 #ifdef GLOWS_ENABLE
-	m_hGlowEnt.Set( NULL );
+	m_hGlowEnt.Set( nullptr );
 #endif // GLOWS_ENABLE
 
 	// if we're moving the train, let's shut it down
@@ -765,10 +765,10 @@ void CTeamTrainWatcher::FindGlowEntity( void )
 	if ( m_hTrain && ( m_hTrain->GetEntityName() != NULL_STRING ) )
 	{
 		string_t iszTrainName = m_hTrain->GetEntityName();
-		CBaseEntity *pGlowEnt = NULL;
+		CBaseEntity *pGlowEnt = nullptr;
 
 		// first try to find a phys_constraint relationship with the train
-		CPhysFixed *pPhysConstraint = dynamic_cast<CPhysFixed*>( gEntList.FindEntityByClassname( NULL, "phys_constraint" ) );
+		CPhysFixed *pPhysConstraint = dynamic_cast<CPhysFixed*>( gEntList.FindEntityByClassname( nullptr, "phys_constraint" ) );
 		while ( pPhysConstraint )
 		{
 			string_t iszName1 = pPhysConstraint->GetNameAttach1();
@@ -776,12 +776,12 @@ void CTeamTrainWatcher::FindGlowEntity( void )
 
 			if ( iszTrainName == iszName1 )
 			{
-				pGlowEnt = gEntList.FindEntityByName( NULL, STRING( iszName2 ) );
+				pGlowEnt = gEntList.FindEntityByName( nullptr, STRING( iszName2 ) );
 				break;
 			}
 			else if ( iszTrainName == iszName2 )
 			{
-				pGlowEnt = gEntList.FindEntityByName( NULL, STRING( iszName1 ) );
+				pGlowEnt = gEntList.FindEntityByName( nullptr, STRING( iszName1 ) );
 				break;
 			}
 			
@@ -791,7 +791,7 @@ void CTeamTrainWatcher::FindGlowEntity( void )
 		if ( !pGlowEnt )
 		{
 			// if we're here, we haven't found the glow entity yet...try all of the prop_dynamic entities
-			CDynamicProp *pPropDynamic = dynamic_cast<CDynamicProp*>( gEntList.FindEntityByClassname( NULL, "prop_dynamic" ) );
+			CDynamicProp *pPropDynamic = dynamic_cast<CDynamicProp*>( gEntList.FindEntityByClassname( nullptr, "prop_dynamic" ) );
 			while ( pPropDynamic )
 			{
 				if ( pPropDynamic->GetParent() == m_hTrain )
@@ -829,7 +829,7 @@ void CTeamTrainWatcher::WatcherActivate( void )
 	m_bWaitingToRecede = false;
 	m_bCapBlocked = false;
 	m_flNextSpeakForwardConceptTime = 0;
-	m_hAreaCap = NULL;
+	m_hAreaCap = nullptr;
 	m_flTrainDistanceFromStart = 0.0f;
 
 	m_bAlarmPlayed = false;
@@ -839,7 +839,7 @@ void CTeamTrainWatcher::WatcherActivate( void )
 	StopCaptureAlarm();
 
 	// init our train
-	m_hTrain = dynamic_cast<CFuncTrackTrain*>( gEntList.FindEntityByName( NULL, m_iszTrain ) );
+	m_hTrain = dynamic_cast<CFuncTrackTrain*>( gEntList.FindEntityByName( nullptr, m_iszTrain ) );
 	if ( !m_hTrain )
 	{
 		Warning("%s failed to find train named '%s'\n", GetClassname(), STRING( m_iszTrain ) );
@@ -863,7 +863,7 @@ void CTeamTrainWatcher::WatcherActivate( void )
 		}
 
 		// init the sprites (if any)
-		CEnvSpark *pSpark = dynamic_cast<CEnvSpark*>( gEntList.FindEntityByName( NULL, m_iszSparkName ) );
+		CEnvSpark *pSpark = dynamic_cast<CEnvSpark*>( gEntList.FindEntityByName( nullptr, m_iszSparkName ) );
 		while ( pSpark )
 		{
 			m_Sparks.AddToTail( pSpark );
@@ -877,8 +877,8 @@ void CTeamTrainWatcher::WatcherActivate( void )
 	int i;
 	for ( i = 0 ; i < MAX_CONTROL_POINTS ; i++ )
 	{
-		CPathTrack *pPathTrack = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( NULL, m_iszLinkedPathTracks[i] ) );
-		CTeamControlPoint *pCP = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( NULL, m_iszLinkedCPs[i] ) );
+		CPathTrack *pPathTrack = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( nullptr, m_iszLinkedPathTracks[i] ) );
+		CTeamControlPoint *pCP = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( nullptr, m_iszLinkedCPs[i] ) );
 		if ( pPathTrack && pCP )
 		{
 			m_CPLinks[m_iNumCPLinks].hPathTrack = pPathTrack;
@@ -890,13 +890,13 @@ void CTeamTrainWatcher::WatcherActivate( void )
 	}
 
 	// init our start and goal nodes
-	m_hStartNode = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( NULL, m_iszStartNode ) );
+	m_hStartNode = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( nullptr, m_iszStartNode ) );
 	if ( !m_hStartNode )
 	{
 		Warning("%s failed to find path_track named '%s'\n", GetClassname(), STRING(m_iszStartNode) );
 	}
 
-	m_hGoalNode = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( NULL, m_iszGoalNode ) );
+	m_hGoalNode = dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( nullptr, m_iszGoalNode ) );
 	if ( !m_hGoalNode )
 	{
 		Warning("%s failed to find path_track named '%s'\n", GetClassname(), STRING(m_iszGoalNode) );
@@ -915,7 +915,7 @@ void CTeamTrainWatcher::WatcherActivate( void )
 	{
 		CPathTrack *pNode = m_hStartNode;
 		CPathTrack *pPrev = pNode;
-		CPathTrack *pHillStart = NULL;
+		CPathTrack *pHillStart = nullptr;
 		pNode = pNode->GetNext();
 		int iHillType = HILL_TYPE_NONE;
 
@@ -969,7 +969,7 @@ void CTeamTrainWatcher::WatcherActivate( void )
 					else
 					{
 						bOnHill = false;
-						pHillStart = NULL;
+						pHillStart = nullptr;
 					}
 				}
 
@@ -1043,11 +1043,11 @@ void CTeamTrainWatcher::StopCaptureAlarm( void )
 	if ( m_pAlarm )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pAlarm );
-		m_pAlarm = NULL;
+		m_pAlarm = nullptr;
 		m_flAlarmEndTime = -1.0f;
 	}
 
-	SetContextThink( NULL, 0, TW_ALARM_THINK );
+	SetContextThink( nullptr, 0, TW_ALARM_THINK );
 }
 
 void CTeamTrainWatcher::StartCaptureAlarm( CTeamControlPoint *pPoint )
@@ -1194,7 +1194,7 @@ void CTeamTrainWatcher::WatcherThink( void )
 		}
 
 		// what percent progress are we at?
-		CPathTrack *pNode = ( pTrain->m_ppath ) ? pTrain->m_ppath->GetNext() : NULL;
+		CPathTrack *pNode = ( pTrain->m_ppath ) ? pTrain->m_ppath->GetNext() : nullptr;
 
 		// if we're moving backwards, GetNext is going to be wrong
 		if ( flSpeed < 0 )
@@ -1300,7 +1300,7 @@ void CTeamTrainWatcher::WatcherThink( void )
 						bool bFinalPointInMap = false;
 
 						CTeamControlPoint *pCurrentPoint = m_CPLinks[iCount].hCP.Get();
-						CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+						CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 						if ( pMaster )
 						{
 							// if we're not playing mini-rounds 
@@ -1391,7 +1391,7 @@ void CTeamTrainWatcher::WatcherThink( void )
 
 		if ( tf_show_train_path.GetBool() )
 		{
-			CPathTrack *nextNode = NULL;
+			CPathTrack *nextNode = nullptr;
 			CPathTrack *node = m_hStartNode;
 
 			CPathTrack::BeginIteration();
@@ -1461,7 +1461,7 @@ bool CTeamTrainWatcher::TimerMayExpire( void )
 // Project the given position onto the track and return the point and how far along that projected position is
 void CTeamTrainWatcher::ProjectPointOntoPath( const Vector &pos, Vector *posOnPathResult, float *distanceAlongPathResult ) const
 {
-	CPathTrack *nextNode = NULL;
+	CPathTrack *nextNode = nullptr;
 	CPathTrack *node = m_hStartNode;
 
 	Vector toPos;
@@ -1522,7 +1522,7 @@ void CTeamTrainWatcher::ProjectPointOntoPath( const Vector &pos, Vector *posOnPa
 bool CTeamTrainWatcher::IsAheadOfTrain( const Vector &pos ) const
 {
 	float distanceAlongPath;
-	ProjectPointOntoPath( pos, NULL, &distanceAlongPath );
+	ProjectPointOntoPath( pos, nullptr, &distanceAlongPath );
 
 	return ( distanceAlongPath > m_flTrainDistanceFromStart );
 }

@@ -241,7 +241,7 @@ class CHudAccountPanel : public CHudElement, public CAccountPanel
 public:
 	CHudAccountPanel( const char *pElementName ) 
 		: CHudElement( pElementName )
-		, CAccountPanel( NULL, pElementName )
+		, CAccountPanel( nullptr, pElementName )
 	{
 		Panel *pParent = g_pClientMode->GetViewport();
 		SetParent( pParent );
@@ -583,14 +583,14 @@ public:
 
 					CSoundParameters params;
 					CLocalPlayerFilter filter;
-					const char *pszSound = NULL;
-					const hitsound_params_t *pHitSound = NULL;
+					const char *pszSound = nullptr;
+					const hitsound_params_t *pHitSound = nullptr;
 
 					if ( bLastHit && bLastHitEnabled )
 					{
 						pszSound = g_LastHitSounds[tf_dingalingaling_last_effect.GetInt()].m_pszName;
 						pHitSound = &g_LastHitSounds[tf_dingalingaling_last_effect.GetInt()];
-						if ( pszSound && pHitSound && CBaseEntity::GetParametersForSound( pszSound, params, NULL ) )
+						if ( pszSound && pHitSound && CBaseEntity::GetParametersForSound( pszSound, params, nullptr ) )
 						{
 							EmitSound_t es( params );
 							es.m_nPitch = pHitSound->GetPitchFromDamage( iDamage, bLastHit );
@@ -602,7 +602,7 @@ public:
 					{
 						pszSound = g_HitSounds[tf_dingalingaling_effect.GetInt()].m_pszName;
 						pHitSound = &g_HitSounds[tf_dingalingaling_effect.GetInt()];
-						if ( pszSound && pHitSound && CBaseEntity::GetParametersForSound( pszSound, params, NULL ) )
+						if ( pszSound && pHitSound && CBaseEntity::GetParametersForSound( pszSound, params, nullptr ) )
 						{
 							EmitSound_t es( params );
 							es.m_nPitch = pHitSound->GetPitchFromDamage( iDamage, false );
@@ -617,7 +617,7 @@ public:
 			{
 				// Ignore damage events on targets that we can't see, so it's not a cheat
 				trace_t	tr;
-				UTIL_TraceLine( pVictim->WorldSpaceCenter(), MainViewOrigin(), MASK_SOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &tr );
+				UTIL_TraceLine( pVictim->WorldSpaceCenter(), MainViewOrigin(), MASK_SOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &tr );
 				if ( tr.fraction >= 1.f )
 				{
 					account_delta_t *pNewAccount = OnAccountValueChanged( 0, -iDamage, account_delta_t::ACCOUNT_DELTA_DAMAGE );
@@ -994,14 +994,14 @@ void CAccountPanel::ApplySettings( KeyValues *inResourceData )
 
 	// Backwards compatibility.  If we DONT find "delta_item_end_x" specified in the keyvalues,
 	// then just take the starting x-pos as the ending x-pos.
-	if ( inResourceData->FindKey( "delta_item_end_x" ) == NULL )
+	if ( inResourceData->FindKey( "delta_item_end_x" ) == nullptr )
 	{
 		m_flDeltaItemXEndPos = m_flDeltaItemX;
 	}
 
 	m_bNegativeFlipDir = inResourceData->FindKey( "negative_flip_dir", false );
 
-	const char *pszBGTextureName = inResourceData->GetString( "bg_texture", NULL );
+	const char *pszBGTextureName = inResourceData->GetString( "bg_texture", nullptr );
 	if ( m_nBGTexture == -1 && pszBGTextureName && pszBGTextureName[0] )
 	{
 		m_nBGTexture = vgui::surface()->CreateNewTextureID();
@@ -1042,7 +1042,7 @@ account_delta_t *CAccountPanel::OnAccountValueChanged( int iOldValue, int iNewVa
 		return &m_AccountDeltaItems[index];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 Color CAccountPanel::GetColor( const account_delta_t::eAccountDeltaType_t &type, const int iDeltaValue )

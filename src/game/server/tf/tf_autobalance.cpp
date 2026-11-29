@@ -130,7 +130,7 @@ bool CTFAutobalance::AreTeamsUnbalanced()
     int iLeastPlayers = MAX_PLAYERS_ARRAY_SAFE;
     int i = FIRST_GAME_TEAM;
 
-    for ( CTeam *pTeam = GetGlobalTeam( i ); pTeam != NULL; pTeam = GetGlobalTeam( ++i ) )
+    for ( CTeam *pTeam = GetGlobalTeam( i ); pTeam != nullptr; pTeam = GetGlobalTeam( ++i ) )
     {
         int iNumPlayers = pTeam->GetNumPlayers();
 
@@ -257,7 +257,7 @@ bool CTFAutobalance::ValidateCandidates()
 //-----------------------------------------------------------------------------
 CTFPlayer *CTFAutobalance::FindNextCandidate()
 {
-	CTFPlayer *pRetVal = NULL;
+	CTFPlayer *pRetVal = nullptr;
 
 	CUtlVector< CTFPlayer* > vecCandidates;
 	CTeam *pTeam = GetGlobalTeam( m_iHeaviestTeam );

@@ -81,7 +81,7 @@ public:
 	 * If 'visibleSpot' is non-NULL, the highest priority spot on the subject that is visible is returned.
 	 */ 
 	enum FieldOfViewCheckType { USE_FOV, DISREGARD_FOV };
-	virtual bool IsAbleToSee( CBaseEntity *subject, FieldOfViewCheckType checkFOV, Vector *visibleSpot = NULL ) const;
+	virtual bool IsAbleToSee( CBaseEntity *subject, FieldOfViewCheckType checkFOV, Vector *visibleSpot = nullptr ) const;
 	virtual bool IsAbleToSee( const Vector &pos, FieldOfViewCheckType checkFOV ) const;
 
 	virtual bool IsIgnored( CBaseEntity *subject ) const;		// return true to completely ignore this entity (may not be in sight when this is called)
@@ -102,7 +102,7 @@ public:
 	 * Returns true if the ray between the position and the subject is unobstructed.
 	 * A visible spot on the subject is returned in 'visibleSpot'.
 	 */
-	virtual bool IsLineOfSightClearToEntity( const CBaseEntity *subject, Vector *visibleSpot = NULL ) const;
+	virtual bool IsLineOfSightClearToEntity( const CBaseEntity *subject, Vector *visibleSpot = nullptr ) const;
 
 	/// @todo: Implement LookAt system
 	virtual bool IsLookingAt( const Vector &pos, float cosTolerance = 0.95f ) const;					// are we looking at the given position

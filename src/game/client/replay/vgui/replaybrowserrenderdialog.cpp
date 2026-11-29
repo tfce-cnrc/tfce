@@ -51,30 +51,30 @@ CReplayRenderDialog::CReplayRenderDialog( Panel *pParent, ReplayHandle_t hReplay
 	m_hReplay( hReplay ),
 	m_bSetQuit( bSetQuit ),
 	m_iPerformance( iPerformance ),
-	m_pVideoModesCombo( NULL ),
-	m_pCodecCombo( NULL ),
-	m_pPlayVoiceCheck( NULL ),
-	m_pShowAdvancedOptionsCheck( NULL ),
-	m_pQuitWhenDoneCheck( NULL ),
-	m_pExportRawCheck( NULL ),
-	m_pTitleText( NULL ),
-	m_pResolutionNoteLabel( NULL ),
-	m_pEnterANameLabel( NULL ),
-	m_pVideoModeLabel( NULL ),
-	m_pCodecLabel( NULL ),
-	m_pMotionBlurLabel( NULL ),
-	m_pMotionBlurSlider( NULL ),
-	m_pQualityLabel( NULL ),
-	m_pQualitySlider( NULL ),
-	m_pTitleLabel( NULL ),
-	m_pCancelButton( NULL ),
-	m_pRenderButton( NULL ),
-	m_pBgPanel( NULL ),
-	m_pMotionBlurCheck( NULL ),
-	m_pQualityPresetLabel( NULL ),
-	m_pQualityPresetCombo( NULL ),
-	m_pSeparator( NULL ),
-	m_pGlowEnabledCheck( NULL )
+	m_pVideoModesCombo( nullptr ),
+	m_pCodecCombo( nullptr ),
+	m_pPlayVoiceCheck( nullptr ),
+	m_pShowAdvancedOptionsCheck( nullptr ),
+	m_pQuitWhenDoneCheck( nullptr ),
+	m_pExportRawCheck( nullptr ),
+	m_pTitleText( nullptr ),
+	m_pResolutionNoteLabel( nullptr ),
+	m_pEnterANameLabel( nullptr ),
+	m_pVideoModeLabel( nullptr ),
+	m_pCodecLabel( nullptr ),
+	m_pMotionBlurLabel( nullptr ),
+	m_pMotionBlurSlider( nullptr ),
+	m_pQualityLabel( nullptr ),
+	m_pQualitySlider( nullptr ),
+	m_pTitleLabel( nullptr ),
+	m_pCancelButton( nullptr ),
+	m_pRenderButton( nullptr ),
+	m_pBgPanel( nullptr ),
+	m_pMotionBlurCheck( nullptr ),
+	m_pQualityPresetLabel( nullptr ),
+	m_pQualityPresetCombo( nullptr ),
+	m_pSeparator( nullptr ),
+	m_pGlowEnabledCheck( nullptr )
 {
 	m_iQualityPreset = ReplayVideo_GetDefaultQualityPreset();
 }
@@ -238,7 +238,7 @@ void CReplayRenderDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 	for ( i = 0; i < nQualityPresetCount; ++i )
 	{
 		const ReplayQualityPreset_t &CurQualityPreset = ReplayVideo_GetQualityPreset( i );
-		m_pQualityPresetCombo->AddItem( CurQualityPreset.m_pName, NULL );
+		m_pQualityPresetCombo->AddItem( CurQualityPreset.m_pName, nullptr );
 		m_pQualityPresetCombo->SetItemEnabled( i, true );
 	}
 	m_pQualityPresetCombo->ActivateItem( m_pQualityPresetCombo->GetItemIDFromRow( m_iQualityPreset ) );
@@ -265,7 +265,7 @@ void CReplayRenderDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 		if (!bEnable)
 			bSkipped = true;
 		
-		m_pVideoModesCombo->AddItem( CurVideoMode.m_pName, NULL );
+		m_pVideoModesCombo->AddItem( CurVideoMode.m_pName, nullptr );
 		m_pVideoModesCombo->SetItemEnabled( i, bEnable );
 
 		if (bEnable)
@@ -282,7 +282,7 @@ void CReplayRenderDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 	for ( i = 0; i < nNumCodecs; ++i )
 	{
 		const ReplayCodec_t &CurCodec = ReplayVideo_GetCodec( i );
-		m_pCodecCombo->AddItem( CurCodec.m_pName, NULL );
+		m_pCodecCombo->AddItem( CurCodec.m_pName, nullptr );
 		m_pCodecCombo->SetItemEnabled( i, true );
 	}
 	m_pCodecCombo->ActivateItem( m_pCodecCombo->GetItemIDFromRow( 0 ) );
@@ -348,7 +348,7 @@ void CReplayRenderDialog::PerformLayout()
 	m_pResolutionNoteLabel->SizeToContents();	// Get the proper height
 
 	int nY = m_nStartY;
-	Panel *pPrevPanel = NULL;
+	Panel *pPrevPanel = nullptr;
 	int nLastCtrlHeight = 0;
 
 	FOR_EACH_LL( m_lstControls, i )
@@ -528,7 +528,7 @@ void CReplayRenderDialog::OnKeyCodeTyped( vgui::KeyCode code )
 
 void CReplayRenderDialog::OnThink()
 {
-	if ( m_pEstimateTimeLabel == NULL || m_pEstimateFileLabel == NULL )
+	if ( m_pEstimateTimeLabel == nullptr || m_pEstimateFileLabel == nullptr )
 		return;
 
 	// The replay may be NULL if this dialog is created by 'save all' from the quit confirmation dialog.  In this

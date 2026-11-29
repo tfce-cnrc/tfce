@@ -15,7 +15,7 @@ using namespace vgui;
 //=========================================================
 CLayeredMapToolTip::CLayeredMapToolTip(vgui::Panel *parent, const char *text ) : vgui::BaseTooltip( parent, text )
 {
-	m_hCurrentPanel = NULL;
+	m_hCurrentPanel = nullptr;
 }
 
 //=========================================================
@@ -83,7 +83,7 @@ void CLayeredMapToolTip::HideTooltip()
 		return;
 
 	m_pControlledPanel->SetVisible( false );
-	m_hCurrentPanel = NULL;
+	m_hCurrentPanel = nullptr;
 }
 
 //=========================================================
@@ -198,7 +198,7 @@ CTFLayeredMapItemPanel::CTFLayeredMapItemPanel( Panel *parent, const char *pName
 	m_bIsCompleted = false;
 	m_bIsMouseOvered = false;
 
-	m_kvData = NULL;
+	m_kvData = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -292,7 +292,7 @@ DECLARE_BUILD_FACTORY( CTFLayeredMapPanel );
 
 CTFLayeredMapPanel::CTFLayeredMapPanel( Panel *parent, const char *pName ) : vgui::EditablePanel( parent, pName )
 {
-	m_pLayeredMapKv = NULL;
+	m_pLayeredMapKv = nullptr;
 }
 
 //-----------------------------------------------------------------------------

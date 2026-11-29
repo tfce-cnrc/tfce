@@ -25,7 +25,7 @@ public:
 	virtual ~PathFollower();
 
 	void Invalidate( void ) override;				// (EXTEND) cause the path to become invalid
-	void Draw( const Path::Segment *start = NULL ) const override;	// (EXTEND) draw the path for debugging
+	void Draw( const Path::Segment *start = nullptr ) const override;	// (EXTEND) draw the path for debugging
 	void OnPathChanged( INextBot *bot, Path::ResultType result ) override;	// invoked when the path is (re)computed (path is valid at the time of this call)
 
 	virtual void Update( INextBot *bot );			// move bot along path

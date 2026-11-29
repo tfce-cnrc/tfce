@@ -41,7 +41,7 @@
 static ConVar sv_soundemitter_trace( "sv_soundemitter_trace", "0", FCVAR_REPLICATED, "Show all EmitSound calls including their symbolic name and the actual wave file they resolved to\n" );
 
 extern ISoundEmitterSystemBase *soundemitterbase;
-static ConVar *g_pClosecaption = NULL;
+static ConVar *g_pClosecaption = nullptr;
 
 bool g_bPermitDirectSoundPrecache = false;
 
@@ -77,9 +77,9 @@ EmitSound_t::EmitSound_t( const CSoundParameters &src )
 	m_nFlags = 0;
 	m_nPitch = src.pitch;
 	m_nSpecialDSP = 0;
-	m_pOrigin = 0;
+	m_pOrigin = nullptr;
 	m_flSoundTime = ( src.delay_msec == 0 ) ? 0.0f : gpGlobals->curtime + ( (float)src.delay_msec / 1000.0f );
-	m_pflSoundDuration = 0;
+	m_pflSoundDuration = nullptr;
 	m_bEmitCloseCaption = true;
 	m_bWarnOnMissingCloseCaption = false;
 	m_bWarnOnDirectWaveReference = false;
@@ -514,7 +514,7 @@ public:
 			params.pitch,
 			ep.m_nSpecialDSP,
 			ep.m_pOrigin,
-			NULL,
+			nullptr,
 			&ep.m_UtlVecSoundOrigin,
 			true,
 			st,
@@ -587,7 +587,7 @@ public:
 				ep.m_nPitch, 
 				ep.m_nSpecialDSP,
 				ep.m_pOrigin,
-				NULL, 
+				nullptr, 
 				&ep.m_UtlVecSoundOrigin,
 				true, 
 				ep.m_flSoundTime,
@@ -1051,7 +1051,7 @@ void Playgamesound_f( const CCommand &args )
 		{
 			Vector position = pPlayer->EyePosition();
 			Vector forward;
-			pPlayer->GetVectors( &forward, NULL, NULL );
+			pPlayer->GetVectors( &forward, nullptr, nullptr );
 			position += atof( args[2] ) * forward;
 			CPASAttenuationFilter filter( pPlayer );
 			EmitSound_t params;
@@ -1080,7 +1080,7 @@ static int GamesoundCompletion( const char *partial, char commands[ COMMAND_COMP
 	int current = 0;
 
 	const char *cmdname = "playgamesound";
-	char *substring = NULL;
+	char *substring = nullptr;
 	int substringLen = 0;
 	if ( Q_strstr( partial, cmdname ) && strlen(partial) > strlen(cmdname) + 1 )
 	{

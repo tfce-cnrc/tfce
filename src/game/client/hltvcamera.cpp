@@ -28,7 +28,7 @@ ConVar spec_autodirector( "spec_autodirector", "1", FCVAR_CLIENTDLL | FCVAR_CLIE
 
 static Vector WALL_MIN(-WALL_OFFSET,-WALL_OFFSET,-WALL_OFFSET);
 static Vector WALL_MAX(WALL_OFFSET,WALL_OFFSET,WALL_OFFSET);
-static const ConVar	*tv_transmitall = NULL;
+static const ConVar	*tv_transmitall = nullptr;
 
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
@@ -134,7 +134,7 @@ void C_HLTVCamera::CalcChaseCamView( Vector& eyeOrigin, QAngle& eyeAngles, float
 	}
 
 	// get secondary target if set
-	C_BaseEntity *target2 = NULL;
+	C_BaseEntity *target2 = nullptr;
 
 	if ( m_iTraget2 > 0 && (m_iTraget2 != m_iTraget1) && !bManual )
 	{
@@ -142,7 +142,7 @@ void C_HLTVCamera::CalcChaseCamView( Vector& eyeOrigin, QAngle& eyeAngles, float
 
 		// if target is out PVS and not dead, it's not valid
 		if ( target2 && target2->IsDormant() && target2->IsAlive() )
-			target2 = NULL;
+			target2 = nullptr;
 
 		if ( target2 )
 		{
@@ -281,7 +281,7 @@ C_BaseEntity* C_HLTVCamera::GetPrimaryTarget()
 	}
 
 	if ( m_iTraget1 <= 0 )
-		return NULL;
+		return nullptr;
 
 	C_BaseEntity* target = ClientEntityList().GetEnt( m_iTraget1 );
 
@@ -850,7 +850,7 @@ void C_HLTVCamera::ToggleChaseAsFirstPerson()
 
 bool C_HLTVCamera::IsPVSLocked()
 {
-	if ( tv_transmitall != NULL )
+	if ( tv_transmitall != nullptr )
 	{
 		return !tv_transmitall->GetBool();
 	}

@@ -242,7 +242,7 @@ TextTooltip::TextTooltip(Panel *parent, const char *text) : BaseTooltip( parent,
 {
 	if (!s_TooltipWindow.Get())
 	{
-		s_TooltipWindow = new TextEntry(NULL, "tooltip");
+		s_TooltipWindow = new TextEntry(nullptr, "tooltip");
 
  		s_TooltipWindow->InvalidateLayout(false, true);
 
@@ -280,7 +280,7 @@ TextTooltip::~TextTooltip()
 		{
 			s_TooltipWindow->MarkForDeletion();
 		}
-		s_TooltipWindow = NULL;
+		s_TooltipWindow = nullptr;
 	}
 }
 

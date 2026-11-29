@@ -440,7 +440,7 @@ RumbleChannel_t *CRumbleEffects::FindExistingChannel( int index )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //---------------------------------------------------------
@@ -462,7 +462,7 @@ RumbleChannel_t	*CRumbleEffects::FindAvailableChannel( int priority )
 	}
 
 	int lowestPriority = priority;
-	RumbleChannel_t	*pBestChannel = NULL;
+	RumbleChannel_t	*pBestChannel = nullptr;
 	float oldestChannel = FLT_MAX;
 
 	// All channels already in use. Find a channel to slam.
@@ -538,7 +538,7 @@ void CRumbleEffects::StartEffect( unsigned char effectIndex, unsigned char rumbl
 	}
 
 	int priority = 1;
-	RumbleChannel_t *pChannel = NULL;
+	RumbleChannel_t *pChannel = nullptr;
 
 	if( (rumbleFlags & RUMBLE_FLAG_RESTART) )
 	{

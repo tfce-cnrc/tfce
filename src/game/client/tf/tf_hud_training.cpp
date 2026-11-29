@@ -122,8 +122,8 @@ bool CTFHudTraining::FormatTrainingText(const char* inputString, wchar_t* output
 //-----------------------------------------------------------------------------
 CTFHudTraining::CTFHudTraining( Panel *parent, const char *name ) : EditablePanel( parent, name )
 {
-	m_pMsgLabel = NULL;
-	m_pPressSpacebarToContinueLabel = NULL;
+	m_pMsgLabel = nullptr;
+	m_pPressSpacebarToContinueLabel = nullptr;
 
 	ivgui()->AddTickSignal( GetVPanel(), 10 );
 

@@ -66,7 +66,7 @@ public:
 	// Applies the loadout a client sent. Returns false if the message was malformed.
 	// Applies the valid entries of a loadout. Returns false if there is no loadout at all.
 	// pnRejected counts the class, slot and item entries it had to drop.
-	[[nodiscard]] bool				ApplyLoadoutFromKV( KeyValues *pKV, int *pnRejected = NULL );
+	[[nodiscard]] bool				ApplyLoadoutFromKV( KeyValues *pKV, int *pnRejected = nullptr );
 #endif
 
 #ifdef CLIENT_DLL
@@ -102,7 +102,7 @@ public:
 	// Debugging
 	void		DumpInventoryToConsole( bool bRoot ) override;
 
-	static CEconItemView *GetFirstItemOfItemDef( item_definition_index_t nDefIndex, CPlayerInventory* pInventory = NULL );
+	static CEconItemView *GetFirstItemOfItemDef( item_definition_index_t nDefIndex, CPlayerInventory* pInventory = nullptr );
 
 private:
 	void				RebuildLoadoutView( int iClass, int iSlot );
@@ -199,7 +199,7 @@ public:
 	CTFPlayerInventory	*GetInventoryForPlayer( const CSteamID &playerID );
 
 	// Returns the item in the specified loadout slot for a given class
-	CEconItemView		*GetItemInLoadoutForClass( int iClass, int iSlot, CSteamID *pID = NULL );
+	CEconItemView		*GetItemInLoadoutForClass( int iClass, int iSlot, CSteamID *pID = nullptr );
 
 	// Fills out the vector with the sets that are currently active on the specified player & class
 	void				GetActiveSets( CUtlVector<const CEconItemSetDefinition *> *pItemSets, CSteamID steamIDForPlayer, int iClass );
@@ -287,7 +287,7 @@ public:
 		return m_bShowInGame;
 	}
 
-	static bool IsNotificationType( CEconNotification *pNotification ) { return dynamic_cast<CEconNotification_HasNewItems *>( pNotification ) != NULL; }
+	static bool IsNotificationType( CEconNotification *pNotification ) { return dynamic_cast<CEconNotification_HasNewItems *>( pNotification ) != nullptr; }
 
 protected:
 
@@ -305,7 +305,7 @@ public:
 	void Trigger() override {}
 
 	static bool HasUnacknowledgedItems();
-	static bool IsNotificationType( CEconNotification *pNotification ) { return dynamic_cast<CEconNotification_HasNewItemsOnKill *>( pNotification ) != NULL; }
+	static bool IsNotificationType( CEconNotification *pNotification ) { return dynamic_cast<CEconNotification_HasNewItemsOnKill *>( pNotification ) != nullptr; }
 };
 #endif
 

@@ -127,7 +127,7 @@ KeyValues* ReadEncryptedKVPlayerClassFile( IFileSystem *pFilesystem, const char 
 			if (!f)
 			{
 				pKV->deleteThis();
-				return NULL;
+				return nullptr;
 			}
 			// load file into a null-terminated buffer
 			int fileSize = pFilesystem->Size(f);
@@ -148,13 +148,13 @@ KeyValues* ReadEncryptedKVPlayerClassFile( IFileSystem *pFilesystem, const char 
 			if ( !retOK )
 			{
 				pKV->deleteThis();
-				return NULL;
+				return nullptr;
 			}
 		}
 		else
 		{
 			pKV->deleteThis();
-			return NULL;
+			return nullptr;
 		}
 	}
 

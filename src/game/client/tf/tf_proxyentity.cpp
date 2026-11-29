@@ -11,7 +11,7 @@
 
 CBaseInvisMaterialProxy::CBaseInvisMaterialProxy()
 {
-	m_pPercentInvisible = NULL;
+	m_pPercentInvisible = nullptr;
 }
 
 
@@ -31,7 +31,7 @@ void CBaseInvisMaterialProxy::Release()
 IMaterial *CBaseInvisMaterialProxy::GetMaterial()
 {
 	if ( !m_pPercentInvisible )
-		return NULL;
+		return nullptr;
 
 	return m_pPercentInvisible->GetOwningMaterial();
 }

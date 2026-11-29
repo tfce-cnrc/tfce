@@ -41,7 +41,7 @@ IPhysicsObject *GetWorldPhysObject( void );
 //-----------------------------------------------------------------------------
 void CreateCrossbowBoltTF( const Vector &vecOrigin, const Vector &vecDirection, const int iFlags, unsigned char nColor )
 {
-	const char* pszModelName = NULL;
+	const char* pszModelName = nullptr;
 	float flDirOffset = 5.0f;
 	float flScale = 1.0f;
 	float flLifeTime = 30.0f;
@@ -118,15 +118,15 @@ void StickRagdollNowTF(
 	Ray_t	shotRay;
 	trace_t tr;
 	
-	UTIL_TraceLine( vecOrigin - vecDirection * 16, vecOrigin + vecDirection * 64, MASK_SOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &tr );
+	UTIL_TraceLine( vecOrigin - vecDirection * 16, vecOrigin + vecDirection * 64, MASK_SOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &tr );
 	if ( tr.surface.flags & SURF_SKY )
 		return;
 
 	C_BaseAnimating *pModel = dynamic_cast< C_BaseAnimating * >( entHandle.Get() );
 	if ( pModel  )
 	{
-		IPhysicsObject	*pPhysicsObject = NULL;
-		ragdoll_t *pRagdollT = NULL;
+		IPhysicsObject	*pPhysicsObject = nullptr;
+		ragdoll_t *pRagdollT = nullptr;
 		if ( pModel->m_pRagdoll )
 		{
 			CRagdoll *pCRagdoll = dynamic_cast < CRagdoll * > ( pModel->m_pRagdoll );
@@ -142,7 +142,7 @@ void StickRagdollNowTF(
 
 		IPhysicsObject *pReference = GetWorldPhysObject();
 
-		if ( pReference == NULL || pPhysicsObject == NULL )
+		if ( pReference == nullptr || pPhysicsObject == nullptr )
 			return;
 
 		float frand = (float) rand() / VALVE_RAND_MAX;

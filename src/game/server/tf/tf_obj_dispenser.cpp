@@ -112,7 +112,7 @@ LINK_ENTITY_TO_CLASS( dispenser_touch_trigger, CDispenserTouchTrigger );
 CObjectDispenser::CObjectDispenser()
 {
 	int iHealth = GetMaxHealthForCurrentLevel();
-	m_hTouchTrigger = NULL;
+	m_hTouchTrigger = nullptr;
 	SetMaxHealth( iHealth );
 	SetHealth( iHealth );
 	UseClientSideAnimation();
@@ -410,25 +410,25 @@ void CObjectDispenser::OnGoActive( void )
 
 	m_flNextAmmoDispense = gpGlobals->curtime + 0.5;
 
-	if ( m_hTouchTrigger.Get() && dynamic_cast<CObjectCartDispenser*>(this) != NULL )
+	if ( m_hTouchTrigger.Get() && dynamic_cast<CObjectCartDispenser*>(this) != nullptr )
 	{
 		UTIL_Remove( m_hTouchTrigger.Get() );
-		m_hTouchTrigger = NULL;
+		m_hTouchTrigger = nullptr;
 	}
 
 	float flRadius = GetDispenserRadius();
 	
 	if ( m_iszCustomTouchTrigger != NULL_STRING )
 	{
-		m_hTouchTrigger = dynamic_cast<CDispenserTouchTrigger *> ( gEntList.FindEntityByName( NULL, m_iszCustomTouchTrigger ) );
+		m_hTouchTrigger = dynamic_cast<CDispenserTouchTrigger *> ( gEntList.FindEntityByName( nullptr, m_iszCustomTouchTrigger ) );
 
-		if ( m_hTouchTrigger.Get() != NULL )
+		if ( m_hTouchTrigger.Get() != nullptr )
 		{
 			m_hTouchTrigger->SetOwnerEntity( this );	//owned
 		}
 	}
 
-	if ( m_hTouchTrigger.Get() == NULL )
+	if ( m_hTouchTrigger.Get() == nullptr )
 	{
 		m_hTouchTrigger = CBaseEntity::Create( "dispenser_touch_trigger", GetAbsOrigin(), vec3_angle, this );
 		UTIL_SetSize(m_hTouchTrigger.Get(), Vector(-flRadius,-flRadius,-flRadius), Vector(flRadius,flRadius,flRadius) );

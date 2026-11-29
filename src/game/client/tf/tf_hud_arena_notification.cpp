@@ -64,7 +64,7 @@ DECLARE_HUDELEMENT( CHudArenaNotification );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudArenaNotification::CHudArenaNotification( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudArenaNotification" )
+CHudArenaNotification::CHudArenaNotification( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudArenaNotification" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -73,7 +73,7 @@ CHudArenaNotification::CHudArenaNotification( const char *pElementName ) : CHudE
 
 	m_flHideAt = 0;
 	vgui::ivgui()->AddTickSignal( GetVPanel(), 100 );
-	m_pTeamSwitchPanel = NULL;
+	m_pTeamSwitchPanel = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -109,7 +109,7 @@ void CHudArenaNotification::FireGameEvent( IGameEvent * event )
 			m_flHideAt = gpGlobals->curtime + TF_ARENA_NOTIFICATION_HIDETIME;
 			SetVisible( true );
 
-			if ( m_pTeamSwitchPanel == NULL )
+			if ( m_pTeamSwitchPanel == nullptr )
 			{
 				m_pTeamSwitchPanel = GET_HUDELEMENT( CHudTeamSwitch );
 			}

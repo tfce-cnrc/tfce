@@ -52,8 +52,8 @@ public:
 	{
 		// Be sure to clear all members here, as we can potentially get an OnSuccess() call
 		//  after the ~CTFBotPrepareStickybombTrap.
-		m_bombTargetArea = NULL;
-		m_pLaunchWaitTimer = NULL;
+		m_bombTargetArea = nullptr;
+		m_pLaunchWaitTimer = nullptr;
 	}
 
 	CTFBotPrepareStickybombTrap::BombTargetArea *m_bombTargetArea;
@@ -67,7 +67,7 @@ static PlaceStickyBombReply bombReply;
 //---------------------------------------------------------------------------------------------
 CTFBotPrepareStickybombTrap::CTFBotPrepareStickybombTrap( void )
 {
-	m_myArea = NULL;
+	m_myArea = nullptr;
 }
 
 

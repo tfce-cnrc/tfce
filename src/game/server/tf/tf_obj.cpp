@@ -442,7 +442,7 @@ void CBaseObject::FirstSpawn()
 //-----------------------------------------------------------------------------
 void CBaseObject::GetControlPanelInfo( int nPanelIndex, const char *&pPanelName )
 {
-	pPanelName = NULL;
+	pPanelName = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -515,7 +515,7 @@ void CBaseObject::SpawnControlPanels()
 				return;
 		}
 
-		const char *pScreenName = NULL;
+		const char *pScreenName = nullptr;
 		GetControlPanelInfo( nPanel, pScreenName );
 		if (!pScreenName)
 			continue;
@@ -645,9 +645,9 @@ void CBaseObject::ResetPlacement( void )
 	// Clear out previous parent 
 	if ( m_hBuiltOnEntity.Get() )
 	{
-		m_hBuiltOnEntity = NULL;
+		m_hBuiltOnEntity = nullptr;
 		m_iBuiltOnPoint = 0;
-		SetParent( NULL );
+		SetParent( nullptr );
 	}
 
 	// teleport to builder's origin
@@ -655,7 +655,7 @@ void CBaseObject::ResetPlacement( void )
 
 	if ( pPlayer )
 	{
-		Teleport( &pPlayer->WorldSpaceCenter(), &GetLocalAngles(), NULL );
+		Teleport( &pPlayer->WorldSpaceCenter(), &GetLocalAngles(), nullptr );
 	}
 }
 
@@ -667,7 +667,7 @@ bool CBaseObject::UpdateAttachmentPlacement( CBaseObject *pObjectOverride )
 	{
 		m_bPlacementOK = true;
 
-		Teleport( &m_vecBuildOrigin, &GetLocalAngles(), NULL );
+		Teleport( &m_vecBuildOrigin, &GetLocalAngles(), nullptr );
 	}
 	else
 	{
@@ -703,10 +703,10 @@ bool CBaseObject::EstimateValidBuildPos( void )
 	if ( IsTakingTriggerHurtDamageAtPoint( m_vecBuildCenterOfMass ) )
 		return false;
 
-	if ( PointInRespawnRoom( NULL, m_vecBuildOrigin ) && !g_pServerBenchmark->IsBenchmarkRunning() )
+	if ( PointInRespawnRoom( nullptr, m_vecBuildOrigin ) && !g_pServerBenchmark->IsBenchmarkRunning() )
 		return false;
 
-	if ( PointInRespawnRoom( NULL, m_vecBuildCenterOfMass ) && !g_pServerBenchmark->IsBenchmarkRunning() )
+	if ( PointInRespawnRoom( nullptr, m_vecBuildCenterOfMass ) && !g_pServerBenchmark->IsBenchmarkRunning() )
 		return false;
 
 	Vector vecBuildFarEdge = m_vecBuildOrigin + m_vecBuildForward * ( m_flBuildDistance + 8.0f );
@@ -1166,7 +1166,7 @@ bool CBaseObject::UpdatePlacement( void )
 	// Checks for validity, nearby to other entities, in line of sight
 	m_bPlacementOK = IsPlacementPosValid();
 
-	Teleport( &m_vecBuildOrigin, &GetLocalAngles(), NULL );
+	Teleport( &m_vecBuildOrigin, &GetLocalAngles(), nullptr );
 
 	return m_bPlacementOK;
 }
@@ -1309,7 +1309,7 @@ const char *CBaseObject::GetResponseRulesModifier( void )
 	default:
 		break;
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1805,7 +1805,7 @@ void ReportDamage( const char* szInflictor, const char* szVictim, float fAmount,
 //-----------------------------------------------------------------------------
 CBaseEntity *CBaseObject::GetFirstFriendlyObjectOnMe( void )
 {
-	CBaseObject *pFirstObject = NULL;
+	CBaseObject *pFirstObject = nullptr;
 
 	IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>(this);
 	int iNumObjects = pBPInterface->GetNumObjectsOnMe();
@@ -1962,7 +1962,7 @@ int CBaseObject::OnTakeDamage( const CTakeDamageInfo &info )
 		CTFPlayer *pAttacker = ToTFPlayer( info.GetAttacker() );
 		if ( pAttacker )
 		{
-			pWeapon->ApplyOnHitAttributes( NULL, pAttacker, info );
+			pWeapon->ApplyOnHitAttributes( nullptr, pAttacker, info );
 		}
 	}
 
@@ -2373,7 +2373,7 @@ void CBaseObject::Killed( const CTakeDamageInfo &info )
 	CBaseEntity *pInflictor = info.GetInflictor();
 	CBaseEntity *pKiller = info.GetAttacker();
 	CTFPlayer *pScorer = ToTFPlayer( TFGameRules()->GetDeathScorer( pKiller, pInflictor, this ) );
-	CTFPlayer *pAssister = NULL;
+	CTFPlayer *pAssister = nullptr;
 
 	m_OnDestroyed.FireOutput( pKiller, this );
 
@@ -2408,7 +2408,7 @@ void CBaseObject::Killed( const CTakeDamageInfo &info )
 
 		// Work out what killed the player, and send a message to all clients about it
 		int iWeaponID;
-		const char *killer_weapon_name = TFGameRules()->GetKillingWeaponName( info, NULL, &iWeaponID );
+		const char *killer_weapon_name = TFGameRules()->GetKillingWeaponName( info, nullptr, &iWeaponID );
 		const char *killer_weapon_log_name = killer_weapon_name;
 
 		CTFPlayer *pTFPlayer = GetOwner();
@@ -2572,7 +2572,7 @@ void CBaseObject::ChangeTeam( int iTeamNum )
 CObjectSapper* CBaseObject::GetSapper( void )
 {
 	if ( !HasSapper() )
-		return NULL;
+		return nullptr;
 
 	return dynamic_cast< CObjectSapper* >( FirstMoveChild() );
 }
@@ -2694,7 +2694,7 @@ void CBaseObject::InputSetSolidToPlayer( inputdata_t &inputdata )
 void CBaseObject::InputSetBuilder( inputdata_t &inputdata )
 {
 	CTFPlayer *pPlayer = ToTFPlayer( inputdata.pActivator );
-	if ( GetBuilder() == NULL && pPlayer != NULL )
+	if ( GetBuilder() == nullptr && pPlayer != nullptr )
 	{
 		SetBuilder( pPlayer );
 		ChangeTeam( pPlayer->GetTeamNumber() );
@@ -3230,10 +3230,10 @@ void CBaseObject::DetachObjectFromObject( void )
 	// Clear the build point
 	IHasBuildPoints *pBPInterface = dynamic_cast<IHasBuildPoints*>(GetParentObject() );
 	Assert( pBPInterface );
-	pBPInterface->SetObjectOnBuildPoint( m_iBuiltOnPoint, NULL );
+	pBPInterface->SetObjectOnBuildPoint( m_iBuiltOnPoint, nullptr );
 
-	SetParent( NULL );
-	m_hBuiltOnEntity = NULL;
+	SetParent( nullptr );
+	m_hBuiltOnEntity = nullptr;
 	m_iBuiltOnPoint = 0;
 }
 
@@ -3566,7 +3566,7 @@ void CBaseObject::InitializeMapPlacedObject( void )
 	if ( m_hBuiltOnEntity.Get() )
 		return;
 
-	SetBuilder( NULL );
+	SetBuilder( nullptr );
 
 	// NOTE: We must spawn the control panels now, instead of during
 	// Spawn, because until placement is started, we don't actually know
@@ -3629,7 +3629,7 @@ void CBaseObject::DropCarriedObject( CTFPlayer* pCarrier )
 
 	if ( pCarrier )
 	{
-		pCarrier->m_Shared.SetCarriedObject( NULL );
+		pCarrier->m_Shared.SetCarriedObject( nullptr );
 	}
 
 	StopFollowingEntity();

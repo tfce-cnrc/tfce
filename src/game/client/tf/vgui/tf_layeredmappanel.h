@@ -26,10 +26,10 @@ class CLayeredMapToolTip : public vgui::BaseTooltip
 {
 	DECLARE_CLASS_SIMPLE( CLayeredMapToolTip, vgui::BaseTooltip );
 public:
-	CLayeredMapToolTip(vgui::Panel *parent, const char *text = NULL);
+	CLayeredMapToolTip(vgui::Panel *parent, const char *text = nullptr);
 
 	void SetText(const char *text) override { return; }
-	const char *GetText() override { return NULL; }
+	const char *GetText() override { return nullptr; }
 
 	void PerformLayout() override;
 	void ShowTooltip( vgui::Panel *currentPanel ) override;

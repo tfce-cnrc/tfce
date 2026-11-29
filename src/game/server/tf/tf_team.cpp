@@ -216,7 +216,7 @@ CTFTeam *CTFTeamManager::GetTeam( int iTeam )
 		return static_cast<CTFTeam*>( g_Teams[iTeam] );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -283,7 +283,7 @@ CTFTeam::CTFTeam()
 	m_flTotalSecondsKOTHPointOwned = 0.f;
 	m_flTotalPLRTrackPercentTraveled = 0.f;
 
-	m_hLeader = NULL;
+	m_hLeader = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -412,7 +412,7 @@ CBaseObject *CTFTeam::GetObject( int num )
 CTFTeam *GetGlobalTFTeam( int iIndex )
 {
 	if ( iIndex < 0 || iIndex >= GetNumberOfTeams() )
-		return NULL;
+		return nullptr;
 
 	return ( dynamic_cast< CTFTeam* >( g_Teams[iIndex] ) );
 }
@@ -451,7 +451,7 @@ void CTFTeam::AddPlayer( CBasePlayer *pPlayer )
 {
 	BaseClass::AddPlayer( pPlayer );
 
-	if ( GetTeamLeader() == NULL )
+	if ( GetTeamLeader() == nullptr )
 	{
 		SetTeamLeader( pPlayer );
 	}
@@ -468,7 +468,7 @@ void CTFTeam::RemovePlayer( CBasePlayer *pPlayer )
 
 	if ( pPlayer == m_hLeader.Get() )
 	{
-		m_hLeader = NULL;
+		m_hLeader = nullptr;
 
 		if ( m_aPlayers.Count() > 0 )
 		{

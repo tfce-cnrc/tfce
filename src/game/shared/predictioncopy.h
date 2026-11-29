@@ -56,7 +56,7 @@ public:
 
 	CPredictionCopy( int type, void *dest, bool dest_packed, void const *src, bool src_packed,
 		bool counterrors = false, bool reporterrors = false, bool performcopy = true, 
-		bool describefields = false, FN_FIELD_COMPARE func = NULL );
+		bool describefields = false, FN_FIELD_COMPARE func = nullptr );
 
 	void	CopyShort( difftype_t dt, short *outvalue, const short *invalue, int count );
 	void	CopyInt( difftype_t dt, int *outvalue, const int *invalue, int count );		// Copy an int
@@ -168,7 +168,7 @@ typedef void (*FN_FIELD_DESCRIPTION)( const char *classname, const char *fieldna
 class CPredictionDescribeData
 {
 public:
-	CPredictionDescribeData( void const *src, bool src_packed, FN_FIELD_DESCRIPTION func = 0 );
+	CPredictionDescribeData( void const *src, bool src_packed, FN_FIELD_DESCRIPTION func = nullptr );
 
 	void	DescribeShort( const short *invalue, int count );
 	void	DescribeInt( const int *invalue, int count );		

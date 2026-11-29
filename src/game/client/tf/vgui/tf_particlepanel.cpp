@@ -22,16 +22,16 @@ using namespace vgui;
 
 CTFParticlePanel::ParticleEffect_t::ParticleEffect_t()
 	: m_bLoop( true )
-	, m_pParticleSystem( NULL )
+	, m_pParticleSystem( nullptr )
 	, m_flLastTime( FLT_MAX )
-	, m_ParticleSystemName( NULL )
+	, m_ParticleSystemName( nullptr )
 	, m_bStartActivated( true )
 	, m_flScale( 1.f )
 	, m_flEndTime( FLT_MAX )
 	, m_nXPos( 0 )
 	, m_nYPos( 0 )
 	, m_Angles( 0.f, 0.f, 0.f )
-	, m_pParent( NULL )
+	, m_pParent( nullptr )
 	, m_bForceStopped( false )
 	, m_bAutoDelete( false )
 	, m_bStarted( false )
@@ -42,7 +42,7 @@ CTFParticlePanel::ParticleEffect_t::~ParticleEffect_t()
 	if ( m_pParticleSystem )
 	{
 		delete m_pParticleSystem;
-		m_pParticleSystem = NULL;
+		m_pParticleSystem = nullptr;
 	}
 }
 
@@ -73,7 +73,7 @@ CTFParticlePanel::~CTFParticlePanel()
 	if ( m_pKVParticles )
 	{
 		m_pKVParticles->deleteThis();
-		m_pKVParticles = NULL;
+		m_pKVParticles = nullptr;
 	}
 }
 
@@ -88,7 +88,7 @@ void CTFParticlePanel::ApplySettings( KeyValues *inResourceData )
 		if ( m_pKVParticles )
 		{
 			m_pKVParticles->deleteThis();
-			m_pKVParticles = NULL;
+			m_pKVParticles = nullptr;
 		}
 
 		m_pKVParticles = pKVParticleEffects->MakeCopy();
@@ -245,7 +245,7 @@ void CTFParticlePanel::OnTick()
 	{
 		bAnyActive |= m_vecParticleEffects[i]->Update( flTime );
 		// If this effect is done and should auto-delete, then now is when we delete
-		if( m_vecParticleEffects[i]->m_pParticleSystem == NULL && m_vecParticleEffects[i]->m_bAutoDelete )
+		if( m_vecParticleEffects[i]->m_pParticleSystem == nullptr && m_vecParticleEffects[i]->m_bAutoDelete )
 		{
 			delete m_vecParticleEffects[i];
 			m_vecParticleEffects.FastRemove( i );
@@ -349,8 +349,8 @@ void CTFParticlePanel::UpdateParticlesFromKV()
 
 		int x, y;
 		GetPos(x, y);
-		const char *xstr = pKVEffect->GetString( "particle_xpos", NULL );
-		const char *ystr = pKVEffect->GetString( "particle_ypos", NULL );
+		const char *xstr = pKVEffect->GetString( "particle_xpos", nullptr );
+		const char *ystr = pKVEffect->GetString( "particle_ypos", nullptr );
 
 		if (xstr)
 		{
@@ -457,7 +457,7 @@ void CTFParticlePanel::UpdateParticlesFromKV()
 
 		pEffect->SetControlPointValue( 0, Vector(0,0,0) );
 		// Read all control point values
-		const char* pszControlPoint = NULL;
+		const char* pszControlPoint = nullptr;
 		int nControlPointNumber = 0;
 		do
 		{
@@ -517,7 +517,7 @@ bool CTFParticlePanel::ParticleEffect_t::Update( float flTime )
 	if ( m_pParticleSystem->IsFinished() || bIsInvalid || bEnd )
 	{
 		delete m_pParticleSystem;
-		m_pParticleSystem = NULL;
+		m_pParticleSystem = nullptr;
 
 		// Loop if we're supposed to
 		if ( m_bLoop && m_ParticleSystemName.Length() && !m_bForceStopped )
@@ -532,7 +532,7 @@ bool CTFParticlePanel::ParticleEffect_t::Update( float flTime )
 		m_flLastTime = FLT_MAX;
 	}
 
-	return m_pParticleSystem != NULL;
+	return m_pParticleSystem != nullptr;
 }
 
 
@@ -554,7 +554,7 @@ void CTFParticlePanel::ParticleEffect_t::ShutdownParticleCollection()
 	if ( m_pParticleSystem && m_pParent )
 	{
 		delete m_pParticleSystem;
-		m_pParticleSystem = NULL;
+		m_pParticleSystem = nullptr;
 	}
 	m_bStarted = false;
 }

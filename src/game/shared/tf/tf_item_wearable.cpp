@@ -71,7 +71,7 @@ PRECACHE_REGISTER( tf_wearable_vm );
 CTFWearable::CTFWearable() : CEconWearable()
 {
 	m_bDisguiseWearable = false;
-	m_hWeaponAssociatedWith = NULL;
+	m_hWeaponAssociatedWith = nullptr;
 #if defined( CLIENT_DLL )
 	m_nWorldModelIndex = 0;
 #endif
@@ -195,7 +195,7 @@ void HandleBreakModel( bf_read &msg, bool bCheap )
 	breakParams.impactEnergyScale = 1.0f;
 	breakParams.nDefaultSkin = nSkin;
 
-	CreateGibsFromList( aGibs, nModelIndex, NULL, breakParams, NULL, -1 , false, true );
+	CreateGibsFromList( aGibs, nModelIndex, nullptr, breakParams, nullptr, -1 , false, true );
 }
 
 //-----------------------------------------------------------------------------
@@ -243,7 +243,7 @@ USER_MESSAGE( BreakModel_Pumpkin )
 	}
 
 	CUtlVector<EHANDLE>	hSpawnedGibs;
-	CreateGibsFromList( aGibs, nModelIndex, NULL, breakParams, NULL, -1 , false, true, &hSpawnedGibs );
+	CreateGibsFromList( aGibs, nModelIndex, nullptr, breakParams, nullptr, -1 , false, true, &hSpawnedGibs );
 
 	// Make the base stay low to the ground.
 	for ( int i=0; i<hSpawnedGibs.Count(); ++i )
@@ -306,7 +306,7 @@ int	CTFWearable::InternalDrawModel( int flags )
 
 	if ( bUseInvulnMaterial && (flags & STUDIO_RENDER) )
 	{
-		modelrender->ForcedMaterialOverride( NULL );
+		modelrender->ForcedMaterialOverride( nullptr );
 	}
 
 	return ret;
@@ -589,7 +589,7 @@ bool CTFWearable::UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState )
 	if ( pDisguiseWeapon )
 	{
 		CAttributeContainer *pCont = pDisguiseWeapon->GetAttributeContainer();
-		CEconItemView *pItem = pCont ? pCont->GetItem() : NULL;
+		CEconItemView *pItem = pCont ? pCont->GetItem() : nullptr;
 		CTFPlayer *pDisguiseTarget = pTFOwner->m_Shared.GetDisguiseTarget();
 
 		if ( pItem && pDisguiseTarget )
@@ -620,14 +620,14 @@ bool CTFWearable::UpdateBodygroups( CBaseCombatCharacter* pOwner, int iState )
 		UpdateDisguiseForcedBodygroups( pTFOwner, pTFOwner->m_Shared.GetDisguiseTarget() );
 	}
 
-	CEconItemView *pItem = GetAttributeContainer() ? GetAttributeContainer()->GetItem() : NULL;
+	CEconItemView *pItem = GetAttributeContainer() ? GetAttributeContainer()->GetItem() : nullptr;
 	if ( pItem )
 	{		
 		int iTeam = pTFOwner->GetTeamNumber();
 		int iNumBodyGroups = pItem->GetStaticData()->GetNumCodeControlledBodyGroups( iTeam );
 		for ( int i=0; i<iNumBodyGroups; ++i )
 		{
-			codecontrolledbodygroupdata_t ccbgd = { NULL, NULL };
+			codecontrolledbodygroupdata_t ccbgd = { nullptr, nullptr };
 			const char *pszBodyGroup = pItem->GetStaticData()->GetCodeControlledBodyGroup( iTeam, i, ccbgd );
 			int iBodyGroup = FindBodygroupByName( pszBodyGroup );
 			if ( iBodyGroup != -1 )

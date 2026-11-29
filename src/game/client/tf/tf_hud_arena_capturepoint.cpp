@@ -60,7 +60,7 @@ DECLARE_HUDELEMENT( CHudArenaCapPointCountdown );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudArenaCapPointCountdown::CHudArenaCapPointCountdown( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudArenaCapPointCountdown" )
+CHudArenaCapPointCountdown::CHudArenaCapPointCountdown( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudArenaCapPointCountdown" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -114,7 +114,7 @@ void CHudArenaCapPointCountdown::OnTick( void )
 {
 	BaseClass::OnTick();
 
-	if ( TFGameRules() == NULL || ( TFGameRules() && TFGameRules()->IsInArenaMode() == false ) )
+	if ( TFGameRules() == nullptr || ( TFGameRules() && TFGameRules()->IsInArenaMode() == false ) )
 	{
 		SetVisible( false );
 		return;

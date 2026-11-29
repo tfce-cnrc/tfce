@@ -223,7 +223,7 @@ void CTFBotEngineerMoveToBuild::SelectBuildLocation( CTFBot *me )
 {
 	m_path.Invalidate();
 
-	m_sentryBuildHint = NULL;
+	m_sentryBuildHint = nullptr;
 	m_sentryBuildLocation = vec3_origin;
 
 
@@ -238,14 +238,14 @@ void CTFBotEngineerMoveToBuild::SelectBuildLocation( CTFBot *me )
 	CUtlVector< CTFBotHintSentrygun * > sentryHintVector;
 
 	CTFBotHintSentrygun *sentryHint;
-	for( sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( NULL, "bot_hint_sentrygun" ) );
+	for( sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( nullptr, "bot_hint_sentrygun" ) );
 		 sentryHint;
 		 sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( sentryHint, "bot_hint_sentrygun" ) ) )
 	{
 		// clear the previous owner if it is us
 		if ( sentryHint->GetPlayerOwner() == me )
 		{
-			sentryHint->SetPlayerOwner( NULL );
+			sentryHint->SetPlayerOwner( nullptr );
 		}
 		if ( sentryHint->IsAvailableForSelection( me ) )
 		{
@@ -327,7 +327,7 @@ ActionResult< CTFBot >	CTFBotEngineerMoveToBuild::Update( CTFBot *me, float inte
 
 		// if we used a sentry hint last time, reuse it
 		CTFBotHintSentrygun *sentryHint;
-		for( sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( NULL, "bot_hint_sentrygun" ) );
+		for( sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( nullptr, "bot_hint_sentrygun" ) );
 			 sentryHint;
 			 sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( sentryHint, "bot_hint_sentrygun" ) ) )
 		{
@@ -366,7 +366,7 @@ ActionResult< CTFBot >	CTFBotEngineerMoveToBuild::Update( CTFBot *me, float inte
 					{
 						// too far, destroy it
 						myTeleportExit->DestroyObject();
-						myTeleportExit = NULL;
+						myTeleportExit = nullptr;
 					}
 				}
 			}
@@ -436,7 +436,7 @@ ActionResult< CTFBot >	CTFBotEngineerMoveToBuild::Update( CTFBot *me, float inte
 		// we need to wait until we're on the ground since the Build action assumes our position OnStart is where we are going to build
 		if ( toMe.AsVector2D().IsLengthLessThan( closeToHome ) || toBuild.AsVector2D().IsLengthLessThan( closeToHome ) )
 		{
-			if ( m_sentryBuildHint != NULL )
+			if ( m_sentryBuildHint != nullptr )
 			{
 				return ChangeTo( new CTFBotEngineerBuilding( m_sentryBuildHint ), "Reached my precise build location" );
 			}

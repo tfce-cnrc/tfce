@@ -207,10 +207,10 @@ private:
 	{
 	public:
 		FlameEffect_t( CTFFlameThrower* pFlamethrower )
-			: m_pFlameEffect( NULL )
+			: m_pFlameEffect( nullptr )
 			, m_pFlamethrower( pFlamethrower )
-			, m_pOwner( NULL )
-			, m_hEffectWeapon( NULL )
+			, m_pOwner( nullptr )
+			, m_hEffectWeapon( nullptr )
 		{}
 
 		void StartEffects( CTFPlayer *pTFOwner, const char *pszEffectName );

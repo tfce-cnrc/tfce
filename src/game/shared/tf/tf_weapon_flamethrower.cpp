@@ -171,7 +171,7 @@ void* SendProxy_SendLocalFlameThrowerDataTable( const SendProp *pProp, const voi
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_SendLocalFlameThrowerDataTable );
 #endif	// CLIENT_DLL
@@ -243,14 +243,14 @@ CTFFlameThrower::CTFFlameThrower()
 	WeaponReset();
 
 #if defined( CLIENT_DLL )
-	m_pFiringStartSound = NULL;
-	m_pFiringLoop = NULL;
-	m_pFiringAccuracyLoop = NULL;
-	m_pFiringHitLoop = NULL;
+	m_pFiringStartSound = nullptr;
+	m_pFiringLoop = nullptr;
+	m_pFiringAccuracyLoop = nullptr;
+	m_pFiringHitLoop = nullptr;
 	m_bFiringLoopCritical = false;
-	m_pPilotLightSound = NULL;
-	m_pSpinUpSound = NULL;
-	m_szAccuracySound = NULL;
+	m_pPilotLightSound = nullptr;
+	m_pSpinUpSound = nullptr;
+	m_szAccuracySound = nullptr;
 	m_bEffectsThinking = false;
 	m_bFullRageEffect = false;
 #else
@@ -426,27 +426,27 @@ void CTFFlameThrower::DestroySounds( void )
 	if ( m_pFiringStartSound )
 	{
 		controller.SoundDestroy( m_pFiringStartSound );
-		m_pFiringStartSound = NULL;
+		m_pFiringStartSound = nullptr;
 	}
 	if ( m_pFiringLoop )
 	{
 		controller.SoundDestroy( m_pFiringLoop );
-		m_pFiringLoop = NULL;
+		m_pFiringLoop = nullptr;
 	}
 	if ( m_pPilotLightSound )
 	{
 		controller.SoundDestroy( m_pPilotLightSound );
-		m_pPilotLightSound = NULL;
+		m_pPilotLightSound = nullptr;
 	}
 	if ( m_pSpinUpSound )
 	{
 		controller.SoundDestroy( m_pSpinUpSound );
-		m_pSpinUpSound = NULL;
+		m_pSpinUpSound = nullptr;
 	}
 	if ( m_pFiringAccuracyLoop )
 	{
 		controller.SoundDestroy( m_pFiringAccuracyLoop );
-		m_pFiringAccuracyLoop = NULL;
+		m_pFiringAccuracyLoop = nullptr;
 	}
 
 	StopHitSound();
@@ -1457,7 +1457,7 @@ void CTFFlameThrower::ComputeCrayAirBlastForce( CTFPlayer *pTarget, CTFPlayer *p
 	// doing reflects to entities currently-on-the-ground.  But this would mean you couldn't purposefully direct a
 	// flying enemy into the ground.
 
-	bool bTargetOnGround = pTarget->GetGroundEntity() != NULL;
+	bool bTargetOnGround = pTarget->GetGroundEntity() != nullptr;
 	if ( bGroundReflect && bTargetOnGround )
 	{
 		// Find ground normal
@@ -1734,7 +1734,7 @@ bool CTFFlameThrower::DeflectPlayer( CTFPlayer *pTarget, CTFPlayer *pOwner, Vect
 
 			// This is bypassing ApplyGenericPushbackImpulse because it implements its own pushback logic.
 			pTarget->RemoveFlag( FL_ONGROUND );
-			pTarget->SetGroundEntity( NULL ); // We'll restick if necessary, but we want to bypass the gamemovement
+			pTarget->SetGroundEntity( nullptr ); // We'll restick if necessary, but we want to bypass the gamemovement
 											  // requirements for un-sticking.
 			// Only apply stun if we're about to apply knocked into air initially
 			if ( !pTarget->m_Shared.InCond( TF_COND_KNOCKED_INTO_AIR ) )
@@ -1898,7 +1898,7 @@ bool CTFFlameThrower::DeflectEntity( CBaseEntity *pTarget, CTFPlayer *pOwner, Ve
 
 		pProjectile->Destroy( false, true );
 		EmitSound( "Halloween.HeadlessBossAxeHitWorld" );	// Todo: need a sound for stopping a projectile
-		CTF_GameStats.Event_PlayerAwardBonusPoints( pOwner, NULL, 2 );
+		CTF_GameStats.Event_PlayerAwardBonusPoints( pOwner, nullptr, 2 );
 
 		return true;
 	}
@@ -2214,7 +2214,7 @@ void CTFFlameThrower::OnDataChanged(DataUpdateType_t updateType)
 					if ( m_pFiringAccuracyLoop )
 					{
 						controller.SoundDestroy( m_pFiringAccuracyLoop );
-						m_pFiringAccuracyLoop = NULL;					
+						m_pFiringAccuracyLoop = nullptr;					
 					}
 
 					return;
@@ -2232,7 +2232,7 @@ void CTFFlameThrower::OnDataChanged(DataUpdateType_t updateType)
 		else if ( m_pFiringAccuracyLoop )
 		{
 			CSoundEnvelopeController::GetController().SoundDestroy( m_pFiringAccuracyLoop );
-			m_pFiringAccuracyLoop = NULL;
+			m_pFiringAccuracyLoop = nullptr;
 		}
 	}
 
@@ -2400,7 +2400,7 @@ void CTFFlameThrower::StopHitSound()
 	if ( m_pFiringHitLoop )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pFiringHitLoop );
-		m_pFiringHitLoop = NULL;
+		m_pFiringHitLoop = nullptr;
 	}
 
 	m_bHitTarget = m_bFiringHitTarget = false;
@@ -2422,13 +2422,13 @@ void CTFFlameThrower::StopFlame( bool bAbrupt /* = false */ )
 	if ( m_pFiringLoop )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pFiringLoop );
-		m_pFiringLoop = NULL;
+		m_pFiringLoop = nullptr;
 	}
 
 	if ( m_pFiringStartSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pFiringStartSound );
-		m_pFiringStartSound = NULL;
+		m_pFiringStartSound = nullptr;
 	}
 
 	if ( m_FlameEffects.StopEffects() )
@@ -2478,7 +2478,7 @@ void CTFFlameThrower::StopPilotLight()
 	if ( m_pPilotLightSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pPilotLightSound );
-		m_pPilotLightSound = NULL;
+		m_pPilotLightSound = nullptr;
 	}
 }
 
@@ -2518,7 +2518,7 @@ const char* CTFFlameThrower::FlameEffectName( bool bIsFirstPersonView )
 {
 	CTFPlayer *pOwner = GetTFPlayerOwner();
 	if ( !pOwner )
-		return NULL;
+		return nullptr;
 
 	// Halloween Spell
 	if ( m_bHasHalloweenSpell )
@@ -2545,7 +2545,7 @@ const char* CTFFlameThrower::FlameCritEffectName( bool bIsFirstPersonView )
 {
 	CTFPlayer *pOwner = GetTFPlayerOwner();
 	if ( !pOwner )
-		return NULL;
+		return nullptr;
 
 	// Halloween Spell
 	if ( m_bHasHalloweenSpell )
@@ -2585,9 +2585,9 @@ const char* CTFFlameThrower::GetParticleEffectName( void )
 {
 	CTFPlayer *pOwner = GetTFPlayerOwner();
 	if ( !pOwner )
-		return NULL;
+		return nullptr;
 
-	const char *pszParticleEffect = NULL;
+	const char *pszParticleEffect = nullptr;
 
 	bool bIsFirstPersonView = IsFirstPersonView();
 
@@ -2694,8 +2694,8 @@ bool CTFFlameThrower::FlameEffect_t::StopEffects()
 		bStopped = true;
 	}
 
-	m_pFlameEffect = NULL;
-	m_hEffectWeapon = NULL;
+	m_pFlameEffect = nullptr;
+	m_hEffectWeapon = nullptr;
 
 	return bStopped;
 }
@@ -2711,7 +2711,7 @@ void CTFFlameThrower::HitTargetThink( void )
 	{
 		m_bHitTarget = false;
 		m_flTimeToStopHitSound = 0;
-		SetContextThink( NULL, 0, s_pszFlameThrowerHitTargetThink );
+		SetContextThink( nullptr, 0, s_pszFlameThrowerHitTargetThink );
 		return;
 	}
 
@@ -2801,7 +2801,7 @@ CTFFlameEntity *CTFFlameEntity::Create( const Vector &vecOrigin, const QAngle &v
 {
 	CTFFlameEntity *pFlame = static_cast<CTFFlameEntity*>( CBaseEntity::Create( "tf_flame", vecOrigin, vecAngles, pOwner ) );
 	if ( !pFlame )
-		return NULL;
+		return nullptr;
 
 	// Initialize the owner.
 	pFlame->SetOwnerEntity( pOwner );
@@ -3102,7 +3102,7 @@ float CTFFlameEntity::DotProductToTarget( CBaseEntity *pTarget )
 
 	// Get the forward view vector of the target, ignore Z
 	Vector vecVictimForward;
-	AngleVectors( pTarget->EyeAngles(), &vecVictimForward, NULL, NULL );
+	AngleVectors( pTarget->EyeAngles(), &vecVictimForward, nullptr, nullptr );
 	vecVictimForward.z = 0.0f;
 	vecVictimForward.NormalizeInPlace();
 

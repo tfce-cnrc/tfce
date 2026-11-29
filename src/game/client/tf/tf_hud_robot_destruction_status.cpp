@@ -30,8 +30,8 @@ extern ConVar tf_rd_points_per_approach;
 //-----------------------------------------------------------------------------
 CTFHudRobotDestruction_StateImage::CTFHudRobotDestruction_StateImage( Panel *parent, const char *name, const char *pszResFile  )
 	: vgui::EditablePanel( parent, name )
-	, m_pImage( NULL )
-	, m_pRobotImage( NULL )
+	, m_pImage( nullptr )
+	, m_pRobotImage( nullptr )
 	, m_pszResFile( pszResFile )
 {
 	m_pImage = new ImagePanel( this, "Image" );
@@ -82,7 +82,7 @@ void CTFHudRobotDestruction_StateImage::ApplySettings( KeyValues *inResourceData
 //-----------------------------------------------------------------------------
 CTFHudRobotDestruction_DeadImage::CTFHudRobotDestruction_DeadImage( Panel *parent, const char *name, const char *pszResFile )
 	: CTFHudRobotDestruction_StateImage( parent, name, pszResFile )
-	, m_pRespawnProgressBar( NULL )
+	, m_pRespawnProgressBar( nullptr )
 {
 	m_pRespawnProgressBar = new CTFProgressBar( this, "RespawnProgressBar" );
 }
@@ -124,8 +124,8 @@ void CTFHudRobotDestruction_ActiveImage::ApplySettings( KeyValues *inResourceDat
 CTFHudRobotDestruction_RobotIndicator::CTFHudRobotDestruction_RobotIndicator( vgui::Panel *pParent, const char *pszName, CTFRobotDestruction_RobotGroup *pGroup )
 	: EditablePanel( pParent, pszName )
 	, m_hGroup( pGroup )
-	, m_pNextRobotIndicator( NULL )
-	, m_pPrevRobotIndicator( NULL )
+	, m_pNextRobotIndicator( nullptr )
+	, m_pPrevRobotIndicator( nullptr )
 {
 	Assert( pGroup );
 
@@ -294,7 +294,7 @@ CTFHUDRobotDestruction::CTFHUDRobotDestruction( Panel *parent, const char *name 
 	: EditablePanel( parent, name )
 	, m_bPlayingRD( false )
 {
-	m_pRobotIndicatorKVs = NULL;
+	m_pRobotIndicatorKVs = nullptr;
 
 	ReinitializeEverything();
 
@@ -314,7 +314,7 @@ CTFHUDRobotDestruction::~CTFHUDRobotDestruction()
 	if ( m_pRobotIndicatorKVs )
 	{
 		m_pRobotIndicatorKVs->deleteThis();
-		m_pRobotIndicatorKVs = NULL;
+		m_pRobotIndicatorKVs = nullptr;
 	}
 }
 
@@ -368,7 +368,7 @@ void CTFHUDRobotDestruction::ReinitializeEverything()
 		vgui::ipanel()->DeletePanel(child);
 	}
 
-	m_pPlayingTo = NULL;
+	m_pPlayingTo = nullptr;
 
 	m_pCarriedContainer = new EditablePanel( this, "CarriedContainer" );
 	m_pCarriedImage = new ImagePanel( m_pCarriedContainer, "CarriedImage" );
@@ -391,9 +391,9 @@ void CTFHUDRobotDestruction::ReinitializeEverything()
 	m_pRedProgressBar = new CProgressPanel( m_pProgressBarsContainer, "RedProgressBarFill" );
 	m_pRedProgressBarEscrow = new CProgressPanel( m_pProgressBarsContainer, "RedProgressBarEscrow" );
 
-	m_pCountdownContainer = NULL;
+	m_pCountdownContainer = nullptr;
 
-	m_pTeamLeaderImage = NULL;
+	m_pTeamLeaderImage = nullptr;
 
 	m_vecRedRobots.Purge();
 	m_vecBlueRobots.Purge();
@@ -487,7 +487,7 @@ void CTFHUDRobotDestruction::PerformRobotLayout( RobotVector_t& vecRobots, int n
 	const int nYOffest = nParentTall - m_iRobotYOffset;
 	const int nXStep = m_iRobotXStep;
 	const int nYStep = m_iRobotYStep;
-	Panel *pPrevPanel = NULL;
+	Panel *pPrevPanel = nullptr;
 
 	// Position the robot panels, spanning out from the bottom center
 	FOR_EACH_VEC_BACK( vecRobots, i )
@@ -561,7 +561,7 @@ void CTFHUDRobotDestruction::OnTick()
 {
 	CTFRobotDestructionLogic* pRoboLogic = CTFRobotDestructionLogic::GetRobotDestructionLogic();
 
-	bool bPlayindRD = ( pRoboLogic != NULL );
+	bool bPlayindRD = ( pRoboLogic != nullptr );
 	if ( m_bPlayingRD != bPlayindRD )
 	{
 		if ( bPlayindRD )
@@ -779,7 +779,7 @@ void CTFHUDRobotDestruction::OnTick()
 	SetPlayingToLabelVisible( true );
 	SetDialogVariable( "rounds", pRoboLogic->GetMaxPoints() );
 	// HACK!  Fix the events
-	UpdateCarriedFlagStatus( NULL, NULL );
+	UpdateCarriedFlagStatus( nullptr, nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -871,11 +871,11 @@ void CTFHUDRobotDestruction::UpdateStolenPoints( int nTeam, EditablePanel* pCont
 	CCaptureFlag *pStolenFlag = nTeam == TF_TEAM_RED ? m_hRedFlag : m_hBlueFlag;
 	if ( pStolenFlag && pStolenFlag->IsHome() )
 	{
-		pStolenFlag = NULL;
+		pStolenFlag = nullptr;
 	}
 
 
-	C_CaptureZone *pStartCaptureZone = NULL, *pEndCaptureZone = NULL;
+	C_CaptureZone *pStartCaptureZone = nullptr, *pEndCaptureZone = nullptr;
 	// Go through all the capture zones and find ours and theirs
 	for ( int i = 0; i<ICaptureZoneAutoList::AutoList().Count(); i++ )
 	{
@@ -929,7 +929,7 @@ void CTFHUDRobotDestruction::UpdateCarriedFlagStatus( C_BasePlayer *pNewOwner /*
 	}
 
 	// are we carrying a flag?
-	CCaptureFlag *pPlayerFlag = NULL;
+	CCaptureFlag *pPlayerFlag = nullptr;
 	if ( pLocalPlayer && pLocalPlayer->HasItem() && pLocalPlayer->GetItem()->GetItemID() == TF_ITEM_CAPTURE_FLAG )
 	{
 		if ( !pNewOwner || pNewOwner == pLocalPlayer )

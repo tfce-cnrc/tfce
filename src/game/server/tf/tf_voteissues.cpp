@@ -156,7 +156,7 @@ ConVar sv_vote_issue_kick_limit_mvm( "sv_vote_issue_kick_limit_mvm", "0", FCVAR_
 void CKickIssue::Init( void )
 {
 	m_szTargetPlayerName[0] = 0;
-	m_hPlayerTarget = NULL;
+	m_hPlayerTarget = nullptr;
 	m_eKickReason = TFVoteKickReason_Other;
 	m_steamIDVoteCaller.Clear();
 	m_steamIDVoteTarget.Clear();
@@ -464,7 +464,7 @@ bool CKickIssue::CreateVoteDataFromDetails( const char *pszDetails )
 {
 	int iUserID = 0;
 	const char *pReasonString = strstr( pszDetails, " " );
-	if ( pReasonString != NULL )
+	if ( pReasonString != nullptr )
 	{
 		pReasonString += 1;
 		CUtlString userID;
@@ -575,7 +575,7 @@ ConVar sv_vote_issue_changelevel_allowed_mvm( "sv_vote_issue_changelevel_allowed
 //-----------------------------------------------------------------------------
 void CChangeLevelIssue::ExecuteCommand( void )
 {
-	engine->ChangeLevel( m_szDetailsString, NULL );
+	engine->ChangeLevel( m_szDetailsString, nullptr );
 }
 
 //-----------------------------------------------------------------------------

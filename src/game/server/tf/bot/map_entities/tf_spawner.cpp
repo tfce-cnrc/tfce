@@ -43,7 +43,7 @@ void CTFSpawner::Reset( void )
 	m_bExpended = false;
 	m_spawnCountRemaining = 0;
 	m_spawnedVector.RemoveAll();
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 
@@ -73,8 +73,8 @@ void CTFSpawner::InputEnable( inputdata_t &inputdata )
 	SetNextThink( gpGlobals->curtime );
 	m_spawnCountRemaining = m_spawnCount;
 
-	m_template = dynamic_cast< CTFSpawnTemplate * >( gEntList.FindEntityByName( NULL, m_templateName ) );
-	if ( m_template == NULL )
+	m_template = dynamic_cast< CTFSpawnTemplate * >( gEntList.FindEntityByName( nullptr, m_templateName ) );
+	if ( m_template == nullptr )
 	{
 		Warning( "%s failed to find template named '%s'\n", GetClassname(), STRING( m_templateName ) );
 	}
@@ -85,7 +85,7 @@ void CTFSpawner::InputEnable( inputdata_t &inputdata )
 void CTFSpawner::InputDisable( inputdata_t &inputdata )
 {
 	// just stop thinking
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 
@@ -112,7 +112,7 @@ void CTFSpawner::SpawnerThink( void )
 	{
 		CHandle< CBaseEntity > child = m_spawnedVector[i];
 
-		if ( child == NULL )
+		if ( child == nullptr )
 		{
 			m_spawnedVector.FastRemove(i);
 			m_onKilled.FireOutput( this, this );
@@ -129,7 +129,7 @@ void CTFSpawner::SpawnerThink( void )
 		return;
 	}
 
-	if ( m_template == NULL )
+	if ( m_template == nullptr )
 	{
 		// nothing to spawn!
 		return;
@@ -155,7 +155,7 @@ void CTFSpawner::SpawnerThink( void )
 		}
 		else
 		{
-			SetThink( NULL );
+			SetThink( nullptr );
 			m_onExpended.FireOutput( this, this );
 			m_bExpended = true;
 		}

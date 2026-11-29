@@ -36,13 +36,13 @@ public:
 	void PreDataUpdate( DataUpdateType_t updateType ) override;
 
 	virtual void StopClientOnlyScene();
-	virtual void SetupClientOnlyScene( const char *pszFilename, C_BaseFlex *pOwner = NULL , bool bMultiplayer = false );
+	virtual void SetupClientOnlyScene( const char *pszFilename, C_BaseFlex *pOwner = nullptr , bool bMultiplayer = false );
 
 	void ClientThink() override;
 
 	void					OnResetClientTime();
 
-	CHandle< C_BaseFlex >	GetActor( int i ){ return ( i < m_hActorList.Count() ) ? m_hActorList[i] : NULL; }
+	CHandle< C_BaseFlex >	GetActor( int i ){ return ( i < m_hActorList.Count() ) ? m_hActorList[i] : nullptr; }
 
 	virtual	void			DispatchStartSpeak( CChoreoScene *scene, C_BaseFlex *actor, CChoreoEvent *event, soundlevel_t iSoundlevel );
 	virtual void			DispatchEndSpeak( CChoreoScene *scene, C_BaseFlex *actor, CChoreoEvent *event );
@@ -141,7 +141,7 @@ bool C_SceneEntity::GetHWMorphSceneFileName( const char *pFilename, OUT_Z_ARRAY 
 		return false;
 
 	// Check to see if we already have an player/hwm/* filename.
-	if ( ( V_strstr( pFilename, "/high" ) != NULL ) || ( V_strstr( pFilename, "\\high" ) != NULL ) )
+	if ( ( V_strstr( pFilename, "/high" ) != nullptr ) || ( V_strstr( pFilename, "\\high" ) != nullptr ) )
 	{
 		V_strcpy_safe( hwmFilename, pFilename );
 		return true;
@@ -155,7 +155,7 @@ bool C_SceneEntity::GetHWMorphSceneFileName( const char *pFilename, OUT_Z_ARRAY 
 	szSceneHWM[ 0 ] = '\0';
 
 	char *pszToken = strtok( szScene, "/\\" );
-	while ( pszToken != NULL )
+	while ( pszToken != nullptr )
 	{
 		if ( !V_stricmp( pszToken, "low" ) )
 		{
@@ -166,8 +166,8 @@ bool C_SceneEntity::GetHWMorphSceneFileName( const char *pFilename, OUT_Z_ARRAY 
 			V_strcat_safe( szSceneHWM, pszToken, sizeof( szSceneHWM ) );
 		}
 
-		pszToken = strtok( NULL, "/\\" );
-		if ( pszToken != NULL )
+		pszToken = strtok( nullptr, "/\\" );
+		if ( pszToken != nullptr )
 		{
 			V_strcat_safe( szSceneHWM, "\\", sizeof( szSceneHWM ) );
 		}

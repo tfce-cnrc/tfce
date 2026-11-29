@@ -36,7 +36,7 @@ DECLARE_HUDELEMENT_DEPTH( CHudEurekaEffectTeleportMenu, 41 );	// in front of eng
 //-----------------------------------------------------------------------------
 CHudEurekaEffectTeleportMenu::CHudEurekaEffectTeleportMenu( const char *pElementName )
 	: CHudElement( pElementName )
-	, BaseClass( NULL, "HudEurekaEffectTeleportMenu" )
+	, BaseClass( nullptr, "HudEurekaEffectTeleportMenu" )
 	, m_bWantsToTeleport( false )
 	, m_eSelectedTeleportTarget( EUREKA_TELEPORT_HOME )
 	, m_eCurrentBuildMenuLayout( BUILDMENU_DEFAULT )
@@ -62,7 +62,7 @@ CHudEurekaEffectTeleportMenu::CHudEurekaEffectTeleportMenu( const char *pElement
 //-----------------------------------------------------------------------------
 void CHudEurekaEffectTeleportMenu::ApplySchemeSettings( IScheme *pScheme )
 {
-	const char *pszCustomDir = NULL;
+	const char *pszCustomDir = nullptr;
 	switch( m_eCurrentBuildMenuLayout )
 	{
 	case BUILDMENU_PIPBOY:

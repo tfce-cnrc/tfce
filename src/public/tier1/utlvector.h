@@ -193,7 +193,7 @@ public:
 
 	void Sort( int (__cdecl *pfnCompare)(const T *, const T *) );
 
-	void Shuffle( IUniformRandomStream* pSteam = NULL );
+	void Shuffle( IUniformRandomStream* pSteam = nullptr );
 	
 	// Call this to quickly sort non-contiguously allocated vectors
 	void InPlaceQuickSort( int (__cdecl *pfnCompare)(const T *, const T *) );

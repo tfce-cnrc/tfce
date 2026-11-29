@@ -38,7 +38,7 @@ public:
 class CEconTool_DuelingMinigame : public IEconTool
 {
 public:
-	CEconTool_DuelingMinigame( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE ) { }
+	CEconTool_DuelingMinigame( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, nullptr, ITEM_CAP_NONE ) { }
 
 
 };
@@ -49,7 +49,7 @@ public:
 class CEconTool_Noisemaker : public IEconTool
 {
 public:
-	CEconTool_Noisemaker( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE ) { }
+	CEconTool_Noisemaker( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, nullptr, ITEM_CAP_NONE ) { }
 
 };
 
@@ -84,7 +84,7 @@ private:
 class CEconTool_WeddingRing : public IEconTool
 {
 public:
-	CEconTool_WeddingRing( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) { }
+	CEconTool_WeddingRing( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, pszUseString, nullptr, unCapabilities ) { }
 
 	bool RequiresToolEscrowPeriod() const override { return false; }
 
@@ -308,8 +308,8 @@ class CEconTool_Xifier : public IEconTool
 {
 public:
 	CEconTool_Xifier( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) 
-		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : NULL )
+		: IEconTool( pszTypeName, pszUseString, nullptr, unCapabilities ) 
+		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : nullptr )
 	{
 		if ( pUsageKV )
 		{
@@ -387,8 +387,8 @@ class CEconTool_ItemEaterRecharger: public IEconTool
 {
 public:
 	CEconTool_ItemEaterRecharger( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) 
-		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : NULL )
+		: IEconTool( pszTypeName, pszUseString, nullptr, unCapabilities ) 
+		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : nullptr )
 	{
 		if ( pUsageKV )
 		{
@@ -434,8 +434,8 @@ public:
 	typedef CUtlVectorFixedGrowable<upgrade_card_attr_value_t, 1>	UpgradeCardAttributeVec_t;
 
 	CEconTool_UpgradeCard( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) 
-		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : NULL )
+		: IEconTool( pszTypeName, pszUseString, nullptr, unCapabilities ) 
+		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : nullptr )
 	{
 		static_assert( sizeof( attrib_value_t ) == sizeof( uint32 ) );
 		static_assert( sizeof( attrib_value_t ) == sizeof( float ) );
@@ -478,7 +478,7 @@ public:
 		// Make sure we didn't fail to find any attributes.
 		FOR_EACH_VEC( m_vecAttributes, i )
 		{
-			if ( m_vecAttributes[i].m_pAttrDef == NULL )
+			if ( m_vecAttributes[i].m_pAttrDef == nullptr )
 				return false;
 		}
 
@@ -509,8 +509,8 @@ class CEconTool_ClassTransmogrifier : public IEconTool
 {
 public:
 	CEconTool_ClassTransmogrifier( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
-		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) 
-		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : NULL )
+		: IEconTool( pszTypeName, pszUseString, nullptr, unCapabilities ) 
+		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : nullptr )
 		, m_iClass( -1 )
 	{
 		KeyValues *pKVOutputClass = pUsageKV->FindKey( "output_class" );
@@ -549,7 +549,7 @@ class CEconTool_BackpackExpander : public IEconTool
 {
 public:
 	CEconTool_BackpackExpander ( const char *pszTypeName, const char *pszUseString, KeyValues *pUsageKV )
-		: IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE )
+		: IEconTool( pszTypeName, pszUseString, nullptr, ITEM_CAP_NONE )
 		, m_iBackpackSlots( 0 )
 	{
 		if ( pUsageKV )
@@ -578,7 +578,7 @@ private:
 class CEconTool_AccountUpgradeToPremium : public IEconTool
 {
 public:
-	CEconTool_AccountUpgradeToPremium( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE ) { }
+	CEconTool_AccountUpgradeToPremium( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, nullptr, ITEM_CAP_NONE ) { }
 
 
 };
@@ -587,7 +587,7 @@ public:
 class CEconTool_DuckToken: public IEconTool
 {
 public:
-	CEconTool_DuckToken( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
+	CEconTool_DuckToken( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, nullptr, nullptr, unCapabilities ) { }
 
 	bool CanApplyTo( const IEconItemInterface *pTool, const IEconItemInterface *pToolSubject ) const override;
 
@@ -598,15 +598,15 @@ public:
 class CEconTool_GrantOperationPass : public IEconTool
 {
 public:
-	CEconTool_GrantOperationPass( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE )
+	CEconTool_GrantOperationPass( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV ) : IEconTool( pszTypeName, pszUseString, nullptr, ITEM_CAP_NONE )
 	{ 
-		m_pOperationPassName = NULL;
-		m_pOptionalBonusLootList = NULL;
+		m_pOperationPassName = nullptr;
+		m_pOptionalBonusLootList = nullptr;
 		if ( pUsageKV )
 		{
 			// Find the Item
-			m_pOperationPassName = pUsageKV->GetString( "operation_pass", NULL );
-			m_pOptionalBonusLootList = pUsageKV->GetString( "bonus_lootlist", NULL );
+			m_pOperationPassName = pUsageKV->GetString( "operation_pass", nullptr );
+			m_pOptionalBonusLootList = pUsageKV->GetString( "bonus_lootlist", nullptr );
 		}
 	}
 
@@ -623,12 +623,12 @@ class CEconTool_ClaimCode : public IEconTool
 {
 public:
 	CEconTool_ClaimCode ( const char *pszTypeName, const char *pszUseString, KeyValues *pUsageKV )
-		: IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE )
-		, m_pszClaimType( NULL )
+		: IEconTool( pszTypeName, pszUseString, nullptr, ITEM_CAP_NONE )
+		, m_pszClaimType( nullptr )
 	{
 		if ( pUsageKV )
 		{
-			m_pszClaimType = pUsageKV->GetString( "claim_type", NULL );
+			m_pszClaimType = pUsageKV->GetString( "claim_type", nullptr );
 		}
 	}
 
@@ -659,14 +659,14 @@ class CEconTool_Gift : public IEconTool
 {
 public:
 	CEconTool_Gift ( const char *pszTypeName, const char *pszUseString, KeyValues *pUsageKV )
-		: IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE )
-		, m_pszLootListName( NULL )
+		: IEconTool( pszTypeName, pszUseString, nullptr, ITEM_CAP_NONE )
+		, m_pszLootListName( nullptr )
 		, m_iMaxRecipients( 0 )
 		, m_eTargetRule( kGiftTargetRule_OnlySelf )
 	{
 		if ( pUsageKV )
 		{
-			m_pszLootListName = pUsageKV->GetString( "loot_list", NULL );
+			m_pszLootListName = pUsageKV->GetString( "loot_list", nullptr );
 			m_iMaxRecipients = pUsageKV->GetInt( "max_recipients", 0 );
 			m_eTargetRule = !Q_stricmp( pUsageKV->GetString( "target_rule", "only_others" ), "only_self" )
 						  ? kGiftTargetRule_OnlySelf
@@ -699,7 +699,7 @@ private:
 class CEconTool_PaintCan : public IEconTool
 {
 public:
-	CEconTool_PaintCan( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
+	CEconTool_PaintCan( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, nullptr, nullptr, unCapabilities ) { }
 
 };
 
@@ -729,7 +729,7 @@ private:
 class CEconTool_NameTag : public IEconTool
 {
 public:
-	CEconTool_NameTag( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
+	CEconTool_NameTag( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, nullptr, nullptr, unCapabilities ) { }
 
 };
 
@@ -739,7 +739,7 @@ public:
 class CEconTool_DescTag : public IEconTool
 {
 public:
-	CEconTool_DescTag( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
+	CEconTool_DescTag( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, nullptr, nullptr, unCapabilities ) { }
 
 };
 
@@ -749,7 +749,7 @@ public:
 class CEconTool_CustomizeTexture : public IEconTool
 {
 public:
-	CEconTool_CustomizeTexture( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, NULL, unCapabilities ) { }
+	CEconTool_CustomizeTexture( const char *pszTypeName, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, nullptr, nullptr, unCapabilities ) { }
 
 };
 
@@ -759,7 +759,7 @@ public:
 class CEconTool_CrateKey : public IEconTool
 {
 public:
-	CEconTool_CrateKey( const char *pszTypeName, const char *pszUsageRestriction, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, NULL, pszUsageRestriction, unCapabilities ) { }
+	CEconTool_CrateKey( const char *pszTypeName, const char *pszUsageRestriction, item_capabilities_t unCapabilities ) : IEconTool( pszTypeName, nullptr, pszUsageRestriction, unCapabilities ) { }
 
 };
 
@@ -769,7 +769,7 @@ public:
 class CEconTool_KeylessCase : public IEconTool
 {
 public:
-	CEconTool_KeylessCase( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, NULL, ITEM_CAP_NONE ) { }
+	CEconTool_KeylessCase( const char *pszTypeName, const char *pszUseString ) : IEconTool( pszTypeName, pszUseString, nullptr, ITEM_CAP_NONE ) { }
 
 };
 
@@ -778,7 +778,7 @@ class CEconTool_PaintKit : public IEconTool
 {
 public:
 	CEconTool_PaintKit( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities )
-		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) {}
+		: IEconTool( pszTypeName, pszUseString, nullptr, unCapabilities ) {}
 
 #ifdef CLIENT_DLL
 	bool ShouldDisplayAsUseableOnItemsInArmory() const OVERRIDE { return false; }

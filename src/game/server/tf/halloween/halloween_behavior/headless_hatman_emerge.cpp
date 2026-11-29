@@ -36,7 +36,7 @@ ActionResult< CHeadlessHatman >	CHeadlessHatmanEmerge::OnStart( CHeadlessHatman 
 	CollectPlayers( &playerVector, TF_TEAM_BLUE, COLLECT_ONLY_LIVING_PLAYERS, APPEND_PLAYERS );
 
 	float closeRangeSq = FLT_MAX;
-	CTFPlayer *close = NULL;
+	CTFPlayer *close = nullptr;
 
 	for( int i=0; i<playerVector.Count(); ++i )
 	{

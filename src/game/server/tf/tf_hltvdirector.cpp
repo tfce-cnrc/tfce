@@ -13,7 +13,7 @@
 
 CBaseEntity* GetCapturePointByIndex( int iCaptureIndex )
 {
-	CTeamControlPoint *pTeamControlPoint = (CTeamControlPoint *)gEntList.FindEntityByClassname( NULL, "team_control_point" );
+	CTeamControlPoint *pTeamControlPoint = (CTeamControlPoint *)gEntList.FindEntityByClassname( nullptr, "team_control_point" );
 
 	while ( pTeamControlPoint )
 	{
@@ -25,7 +25,7 @@ CBaseEntity* GetCapturePointByIndex( int iCaptureIndex )
 		pTeamControlPoint = (CTeamControlPoint *)gEntList.FindEntityByClassname( pTeamControlPoint, "team_control_point" );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 class CTFHLTVDirector : public CHLTVDirector
@@ -98,7 +98,7 @@ void CTFHLTVDirector::CreateShotFromEvent( CHLTVGameEvent *event )
 			}
 		}
 
-		CBasePlayer *pPlayer = NULL;
+		CBasePlayer *pPlayer = nullptr;
 
 		if ( !Q_strcmp( "teamplay_point_captured", name ) )
 		{
@@ -211,7 +211,7 @@ const char** CTFHLTVDirector::GetModEvents()
 		"tf_game_over",
 		"object_destroyed",
 			
-		NULL
+		nullptr
 	};
 
 	return s_modevents;

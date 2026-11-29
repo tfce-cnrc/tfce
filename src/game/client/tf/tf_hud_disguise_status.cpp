@@ -79,22 +79,22 @@ DECLARE_HUDELEMENT( CDisguiseStatus );
 // Purpose: 
 //-----------------------------------------------------------------------------
 CDisguiseStatus::CDisguiseStatus( const char *pElementName ) :
-	CHudElement( pElementName ), BaseClass( NULL, "DisguiseStatus" )
+	CHudElement( pElementName ), BaseClass( nullptr, "DisguiseStatus" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
 	SetHiddenBits( HIDEHUD_MISCSTATUS );
 
-	m_pModelPanel = NULL;
-	m_pBGPanel = NULL;
-	m_pDisguiseNameLabel = NULL;
-	m_pWeaponNameLabel = NULL;
+	m_pModelPanel = nullptr;
+	m_pBGPanel = nullptr;
+	m_pDisguiseNameLabel = nullptr;
+	m_pWeaponNameLabel = nullptr;
 
 	m_pDisguiseHealth = new CTFSpectatorGUIHealth( this, "SpectatorGUIHealth" );
 
 	m_bDisguised = true;
-	m_pDisguiseWeapon = NULL;
+	m_pDisguiseWeapon = nullptr;
 	m_iDisguiseTeam = TEAM_UNASSIGNED;
 }
 
@@ -245,7 +245,7 @@ void CDisguiseStatus::CheckName( void )
 	C_TFPlayer *pTargetPlayer = pPlayer->m_Shared.GetDisguiseTarget();
 	if ( pTargetPlayer )
 	{
-		if ( g_PR != NULL )
+		if ( g_PR != nullptr )
 		{
 			const char *pszName = pTargetPlayer->GetPlayerName();
 			if ( pszName && pszName[0] )

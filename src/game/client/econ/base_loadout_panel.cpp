@@ -36,15 +36,15 @@ CBaseLoadoutPanel::CBaseLoadoutPanel( vgui::Panel *parent, const char *panelName
 	SetScheme(scheme);
 	SetProportional( true );
 
-	m_pItemModelPanelKVs = NULL;
+	m_pItemModelPanelKVs = nullptr;
 	m_pMouseOverItemPanel = vgui::SETUP_PANEL( new CItemModelPanel( this, "mouseoveritempanel" ) );
 	m_pMouseOverTooltip = new CItemModelPanelToolTip( this );
 	m_pMouseOverTooltip->SetupPanels( this, m_pMouseOverItemPanel );
 
 
-	m_pItemPanelBeingMousedOver = NULL;
-	m_pCaratLabel = NULL;
-	m_pClassLabel = NULL;
+	m_pItemPanelBeingMousedOver = nullptr;
+	m_pCaratLabel = nullptr;
+	m_pClassLabel = nullptr;
 	m_nCurrentPage = 0;
 	m_bTooltipKeyPressed = false;
 
@@ -62,7 +62,7 @@ CBaseLoadoutPanel::~CBaseLoadoutPanel()
 	if ( m_pItemModelPanelKVs )
 	{
 		m_pItemModelPanelKVs->deleteThis();
-		m_pItemModelPanelKVs = NULL;
+		m_pItemModelPanelKVs = nullptr;
 	}
 }
 
@@ -116,7 +116,7 @@ void CBaseLoadoutPanel::SetBorderForItem( CItemModelPanel *pItemPanel, bool bMou
 	if ( !pItemPanel )
 		return;
 
-	const char *pszBorder = NULL;
+	const char *pszBorder = nullptr;
 
 	if ( pItemPanel->IsGreyedOut() )
 	{
@@ -264,7 +264,7 @@ void CBaseLoadoutPanel::ShowPanel( int iClass, bool bBackpack, bool bReturningFr
 		// clear items from panels to make sure that items get invalidate on show panel
 		FOR_EACH_VEC( m_pItemModelPanels, i )
 		{
-			m_pItemModelPanels[i]->SetItem( NULL );
+			m_pItemModelPanels[i]->SetItem( nullptr );
 		}
 	}
 
@@ -303,7 +303,7 @@ void CBaseLoadoutPanel::FireGameEvent( IGameEvent *event )
 
 CItemModelPanel *CBaseLoadoutPanel::FindBestPanelNavigationForDirection( const CItemModelPanel *pCurrentPanel, const Vector2D &vPos, const Vector2D &vDirection )
 {
-	CItemModelPanel *pBestPanel = NULL;
+	CItemModelPanel *pBestPanel = nullptr;
 
 	// Start with the worst allowable score
 	float flDistance = GetWide() + GetTall();
@@ -360,10 +360,10 @@ void CBaseLoadoutPanel::LinkModelPanelControllerNavigation( bool bForceRelink )
 			if ( !pCurrentPanel )
 				continue;
 
-			pCurrentPanel->SetNavUp( (vgui::Panel*)NULL );
-			pCurrentPanel->SetNavDown( (vgui::Panel*)NULL );
-			pCurrentPanel->SetNavLeft( (vgui::Panel*)NULL );
-			pCurrentPanel->SetNavRight( (vgui::Panel*)NULL );
+			pCurrentPanel->SetNavUp( (vgui::Panel*)nullptr );
+			pCurrentPanel->SetNavDown( (vgui::Panel*)nullptr );
+			pCurrentPanel->SetNavLeft( (vgui::Panel*)nullptr );
+			pCurrentPanel->SetNavRight( (vgui::Panel*)nullptr );
 		}
 	}
 
@@ -468,7 +468,7 @@ void CBaseLoadoutPanel::HideMouseOverPanel( void )
 	if ( m_pMouseOverItemPanel->IsVisible() )
 	{
 		m_pMouseOverItemPanel->SetVisible( false );
-		m_pItemPanelBeingMousedOver = NULL;
+		m_pItemPanelBeingMousedOver = nullptr;
 	}
 
 }
@@ -498,7 +498,7 @@ CItemModelPanel *CBaseLoadoutPanel::GetFirstSelectedItemModelPanel (bool bInclud
 {
 	int i = GetFirstSelectedItemIndex( bIncludeEmptySlots );
 	if( i == -1 )
-		return NULL;
+		return nullptr;
 	else
 		return m_pItemModelPanels[ i ];
 }
@@ -514,7 +514,7 @@ CEconItemView *CBaseLoadoutPanel::GetFirstSelectedItem()
 	if( pItemModelPanel )
 		return pItemModelPanel->GetItem();
 	else
-		return NULL;
+		return nullptr;
 }
 
 

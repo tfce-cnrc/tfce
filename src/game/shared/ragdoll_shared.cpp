@@ -279,7 +279,7 @@ static void RagdollAddConstraint( IPhysicsEnvironment *pPhysEnv, ragdoll_t &ragd
 static void RagdollCreateObjects( IPhysicsEnvironment *pPhysEnv, ragdoll_t &ragdoll, const ragdollparams_t &params )
 {
 	ragdoll.listCount = 0;
-	ragdoll.pGroup = NULL;
+	ragdoll.pGroup = nullptr;
 	ragdoll.allowStretch = params.allowStretch;
 	memset( ragdoll.list, 0, sizeof(ragdoll.list) );
 	memset( &ragdoll.animfriction, 0, sizeof(ragdoll.animfriction) );
@@ -305,7 +305,7 @@ static void RagdollCreateObjects( IPhysicsEnvironment *pPhysEnv, ragdoll_t &ragd
 		else if ( !strcmpi( pBlock, "ragdollconstraint" ) )
 		{
 			constraint_ragdollparams_t constraint;
-			pParse->ParseRagdollConstraint( &constraint, NULL );
+			pParse->ParseRagdollConstraint( &constraint, nullptr );
 			RagdollAddConstraint( pPhysEnv, ragdoll, params, constraint );
 		}
 		else if ( !strcmpi( pBlock, "collisionrules" ) )
@@ -460,7 +460,7 @@ bool RagdollCreate( ragdoll_t &ragdoll, const ragdollparams_t &params, IPhysicsE
 	{
 		ragdoll.list[forceBone].pObject->ApplyForceCenter( nudgeForce );
 		//nudgeForce *= 0.5;
-		ragdoll.list[forceBone].pObject->GetPosition( &forcePosition, NULL );
+		ragdoll.list[forceBone].pObject->GetPosition( &forcePosition, nullptr );
 	}
 
 	for ( i = 0; i < ragdoll.listCount; i++ )
@@ -539,7 +539,7 @@ void RagdollDestroy( ragdoll_t &ragdoll )
 	for ( i = 0; i < ragdoll.listCount; i++ )
 	{
 		physenv->DestroyConstraint( ragdoll.list[i].pConstraint );
-		ragdoll.list[i].pConstraint = NULL;
+		ragdoll.list[i].pConstraint = nullptr;
 	}
 	for ( i = 0; i < ragdoll.listCount; i++ )
 	{
@@ -551,10 +551,10 @@ void RagdollDestroy( ragdoll_t &ragdoll )
 		{
 			physenv->DestroyObject( ragdoll.list[i].pObject );
 		}
-		ragdoll.list[i].pObject = NULL;
+		ragdoll.list[i].pObject = nullptr;
 	}
 	physenv->DestroyConstraintGroup( ragdoll.pGroup );
-	ragdoll.pGroup = NULL;
+	ragdoll.pGroup = nullptr;
 	ragdoll.listCount = 0;
 }
 
@@ -571,7 +571,7 @@ int RagdollExtractBoneIndices( int *boneIndexOut, CStudioHdr *pStudioHdr, vcolli
 		if ( !strcmpi( pBlock, "solid" ) )
 		{
 			solid_t solid;
-			pParse->ParseSolid( &solid, NULL );
+			pParse->ParseSolid( &solid, nullptr );
 			if ( elementCount < RAGDOLL_MAX_ELEMENTS )
 			{
 				boneIndexOut[elementCount] = Studio_BoneIndexByName( pStudioHdr, solid.name );
@@ -663,7 +663,7 @@ void RagdollSolveSeparation( ragdoll_t &ragdoll, CBaseEntity *pEntity )
 		if ( element.pConstraint && element.parentIndex >= 0 )
 		{
 			Vector start, target;
-			element.pObject->GetPosition( &start, NULL );
+			element.pObject->GetPosition( &start, nullptr );
 			ragdoll.list[element.parentIndex].pObject->LocalToWorld( &target, element.originParentSpace );
 			if ( needsFix[element.parentIndex] )
 			{
@@ -977,10 +977,10 @@ C_EntityDissolve *DissolveEffect( C_BaseEntity *pTarget, float flTime )
 	if ( pDissolve->InitializeAsClientEntity( "sprites/blueglow1.vmt", RENDER_GROUP_TRANSLUCENT_ENTITY ) == false )
 	{
 		pDissolve->Release();
-		return NULL;
+		return nullptr;
 	}
 
-	if ( pDissolve != NULL )
+	if ( pDissolve != nullptr )
 	{
 		pTarget->AddFlag( FL_DISSOLVING );
 		pDissolve->SetParent( pTarget );
@@ -1011,13 +1011,13 @@ C_EntityFlame *FireEffect( C_BaseAnimating *pTarget, C_BaseEntity *pServerFire, 
 {
 	C_EntityFlame *pFire = new C_EntityFlame;
 
-	if ( pFire->InitializeAsClientEntity( NULL, RENDER_GROUP_TRANSLUCENT_ENTITY ) == false )
+	if ( pFire->InitializeAsClientEntity( nullptr, RENDER_GROUP_TRANSLUCENT_ENTITY ) == false )
 	{
 		pFire->Release();
-		return NULL;
+		return nullptr;
 	}
 
-	if ( pFire != NULL )
+	if ( pFire != nullptr )
 	{
 		pFire->RemoveFromLeafSystem();
 		
@@ -1049,7 +1049,7 @@ void C_BaseAnimating::IgniteRagdoll( C_BaseAnimating *pSource )
 
 		if ( pFireChild )
 		{
-			pRagdoll->SetEffectEntity ( FireEffect( pRagdoll, pFireChild, NULL, NULL, NULL ) );
+			pRagdoll->SetEffectEntity ( FireEffect( pRagdoll, pFireChild, nullptr, nullptr, nullptr ) );
 		}
 	}
 }

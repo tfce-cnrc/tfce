@@ -35,7 +35,7 @@ ActionResult< CTFBot >	CTFBotAttackFlagDefenders::OnStart( CTFBot *me, Action< C
 {
 	m_path.SetMinLookAheadDistance( me->GetDesiredPathLookAheadRange() );
 
-	m_chasePlayer = NULL;
+	m_chasePlayer = nullptr;
 	return CTFBotAttack::OnStart( me, priorAction );
 }
 
@@ -96,12 +96,12 @@ ActionResult< CTFBot > CTFBotAttackFlagDefenders::Update( CTFBot *me, float inte
 	{
 		// nothing to attack, move towards a random player
 
-		if ( m_chasePlayer == NULL || !m_chasePlayer->IsAlive() )
+		if ( m_chasePlayer == nullptr || !m_chasePlayer->IsAlive() )
 		{
 			m_chasePlayer = me->SelectRandomReachableEnemy();
 		}
 
-		if ( m_chasePlayer == NULL )
+		if ( m_chasePlayer == nullptr )
 		{
 			// everyone is dead or hiding in the spawn room - go escort the flag
 			return ChangeTo( new CTFBotEscortFlagCarrier, "No reachable victim - escorting flag" );

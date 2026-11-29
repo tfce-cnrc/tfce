@@ -136,7 +136,7 @@ public:
 	CBaseCombatCharacter *GetPassenger( int nRole = VEHICLE_ROLE_DRIVER ) override;
 
 	int				GetPassengerRole( CBaseCombatCharacter *pPassenger ) override;
-	void			GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL ) override;
+	void			GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = nullptr ) override;
 	bool			IsPassengerUsingStandardWeapons( int nRole = VEHICLE_ROLE_DRIVER ) override { return false; }
 	void			SetupMove( CBasePlayer *player, CUserCmd *ucmd, IMoveHelper *pHelper, CMoveData *move ) override;
 	void			ProcessMovement( CBasePlayer *pPlayer, CMoveData *pMoveData ) override;
@@ -162,9 +162,9 @@ public:
 	bool			GetPassengerExitPoint( int nRole, Vector *pPoint, QAngle *pAngles ) override;
 	Class_T			ClassifyPassenger( CBaseCombatCharacter *pPassenger, Class_T defaultClassification ) override { return defaultClassification; }
 	float			PassengerDamageModifier( const CTakeDamageInfo &info ) override { return 1.0; }
-	const vehicleparams_t	*GetVehicleParams( void ) override { return NULL; }
+	const vehicleparams_t	*GetVehicleParams( void ) override { return nullptr; }
 	virtual bool			IsVehicleBodyInWater( void ) { return false; }
-	IPhysicsVehicleController *GetVehicleController() override { return NULL; }
+	IPhysicsVehicleController *GetVehicleController() override { return nullptr; }
 
 	// NPC Driving
 	bool			NPC_CanDrive( void ) override { return true; }
@@ -223,7 +223,7 @@ protected:
 	int		NPC_GetAvailableSeat_Any( CBaseCombatCharacter *pPassenger, int nRoleID );
 	int		NPC_GetAvailableSeat_Nearest( CBaseCombatCharacter *pPassenger, int nRoleID );
 
-	CPassengerRole *FindOrCreatePassengerRole( string_t strName, int *nIndex = NULL );
+	CPassengerRole *FindOrCreatePassengerRole( string_t strName, int *nIndex = nullptr );
 
 	CUtlVector< CPassengerInfo >	m_PassengerInfo;
 	CUtlVector< CPassengerRole >	m_PassengerRoles;	// Not save/restored

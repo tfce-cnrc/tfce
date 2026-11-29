@@ -428,7 +428,7 @@ void CTFFooter::ApplySettings( KeyValues *inResourceData )
 	// clear the buttons because we're going to re-add them here
 	ClearButtons();
 
-	for ( KeyValues *pButton = inResourceData->GetFirstSubKey(); pButton != NULL; pButton = pButton->GetNextKey() )
+	for ( KeyValues *pButton = inResourceData->GetFirstSubKey(); pButton != nullptr; pButton = pButton->GetNextKey() )
 	{
 		const char *pNameButton = pButton->GetName();
 
@@ -756,7 +756,7 @@ void CTFTextToolTip::ShowTooltip( Panel *pCurrentPanel )
 	if ( pEditableCurrentPanel )
 	{
 		KeyValues* pKVVariables = pEditableCurrentPanel->GetDialogVariables();
-		const wchar_t *pwszTipText = pKVVariables->GetWString( "tiptext", NULL );
+		const wchar_t *pwszTipText = pKVVariables->GetWString( "tiptext", nullptr );
 		if ( pwszTipText && *pwszTipText )
 		{
 			m_pEmbeddedPanel->SetDialogVariable( "tiptext", pwszTipText );
@@ -872,7 +872,7 @@ void CExScrollingEditablePanel::PerformLayout()
 			continue;
 
 		// Skip panels that are pinned.  They'll move when their pin sibling moves
-		if ( pChild->GetPinSibling().Get() != NULL )
+		if ( pChild->GetPinSibling().Get() != nullptr )
 			continue;
 
 		int x,y,wide,tall;
@@ -1413,7 +1413,7 @@ const CDraggableScrollingPanel::ChildPositionInfo_t* CDraggableScrollingPanel::G
 	} );
 
 	if ( idx == m_vecChildOriginalData.InvalidIndex() )
-		return NULL;
+		return nullptr;
 
 	return &m_vecChildOriginalData[ idx ];
 }
@@ -1680,7 +1680,7 @@ public:
 							  int nXTravel,
 							  int nYTravel,
 							  bool bPositive )
-		: BaseClass( NULL, "Indicator" )
+		: BaseClass( nullptr, "Indicator" )
 		, m_strSound( pszSoundName )
 		, m_nXTravel( nXTravel )
 		, m_nYTravel( nYTravel )
@@ -1794,7 +1794,7 @@ class CAutoFittingLabel : public Label
 public:
 
 	CAutoFittingLabel( Panel *parent, const char *name )
-		: Label( parent, name, (const char*)NULL )
+		: Label( parent, name, (const char*)nullptr )
 		, m_mapColors( DefLessFunc( int ) )
 	{}
 
@@ -1889,7 +1889,7 @@ class CGenericSwoop : public CControlPointIconSwoop
 {
 	DECLARE_CLASS_SIMPLE( CGenericSwoop, CControlPointIconSwoop );
 	CGenericSwoop( float flSwoopTime, bool bDown )
-		: CControlPointIconSwoop( NULL, "swoop", bDown )
+		: CControlPointIconSwoop( nullptr, "swoop", bDown )
 	{
 		vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx( enginevgui->GetPanel( PANEL_CLIENTDLL ), "resource/ClientScheme.res", "ClientScheme");
 		SetScheme(scheme);

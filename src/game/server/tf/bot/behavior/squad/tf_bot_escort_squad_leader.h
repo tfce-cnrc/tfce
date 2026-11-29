@@ -15,7 +15,7 @@
 class CTFBotEscortSquadLeader : public Action< CTFBot >
 {
 public:
-	CTFBotEscortSquadLeader( Action< CTFBot > *actionToDoAfterSquadDisbands = NULL );
+	CTFBotEscortSquadLeader( Action< CTFBot > *actionToDoAfterSquadDisbands = nullptr );
 	virtual ~CTFBotEscortSquadLeader() { }
 
 	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;

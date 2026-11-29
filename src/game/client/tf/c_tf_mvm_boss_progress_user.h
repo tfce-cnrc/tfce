@@ -11,7 +11,7 @@ DECLARE_AUTO_LIST( ITFMvMBossProgressUserAutoList );
 class C_TFMvMBossProgressUser : public ITFMvMBossProgressUserAutoList
 {
 public:
-	virtual const char* GetBossProgressImageName() const { return NULL; }
+	virtual const char* GetBossProgressImageName() const { return nullptr; }
 	virtual float GetBossStatusProgress() const { return 0.f; }
 };
 

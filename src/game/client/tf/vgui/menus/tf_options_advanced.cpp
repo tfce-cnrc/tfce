@@ -22,7 +22,7 @@ CTFOptionsSubAdvanced::CTFOptionsSubAdvanced( Panel *pParent ) : BaseClass( pPar
 	m_pDescription = new CInfoDescription();
 	m_pDescription->InitFromFile( DEFAULT_OPTIONS_FILE );
 	m_pDescription->InitFromFile( OPTIONS_FILE, false );
-	m_pDescription->TransferCurrentValues( NULL );
+	m_pDescription->TransferCurrentValues( nullptr );
 	SetDescription( m_pDescription );
 }
 
@@ -31,7 +31,7 @@ CTFOptionsSubAdvanced::CTFOptionsSubAdvanced( Panel *pParent ) : BaseClass( pPar
 //-----------------------------------------------------------------------------
 CTFOptionsSubAdvanced::~CTFOptionsSubAdvanced()
 {
-	SetDescription( NULL );
+	SetDescription( nullptr );
 	delete m_pDescription;
 }
 
@@ -40,7 +40,7 @@ CTFOptionsSubAdvanced::~CTFOptionsSubAdvanced()
 //-----------------------------------------------------------------------------
 void CTFOptionsSubAdvanced::OnResetData()
 {
-	m_pDescription->TransferCurrentValues( NULL );
+	m_pDescription->TransferCurrentValues( nullptr );
 	CreateControls();
 }
 
@@ -100,7 +100,7 @@ void CTFOptionsSubAdvanced::OnCreatingControls()
 {
 	// Build out the clan dropdown
 	CScriptObject *pClanObj = m_pDescription->FindObject( "cl_clanid" );
-	ISteamFriends *pFriends = steamapicontext ? steamapicontext->SteamFriends() : NULL;
+	ISteamFriends *pFriends = steamapicontext ? steamapicontext->SteamFriends() : nullptr;
 	if ( pFriends && pClanObj )
 	{
 		pClanObj->RemoveAndDeleteAllItems();

@@ -369,7 +369,7 @@ void CBaseDoor::StartMovingSound( void )
 
 void CBaseDoor::StopMovingSound(void)
 {
-	SetContextThink( NULL, gpGlobals->curtime, "MovingSound" );
+	SetContextThink( nullptr, gpGlobals->curtime, "MovingSound" );
 	char *pSoundName;
 	if ( m_NoiseMovingClosed == NULL_STRING || m_toggle_state == TS_GOING_UP || m_toggle_state == TS_AT_TOP )
 	{
@@ -593,7 +593,7 @@ void CBaseDoor::DoorTouch( CBaseEntity *pOther )
 	if (DoorActivate( ))
 	{
 		// Temporarily disable the touch function, until movement is finished.
-		SetTouch( NULL );
+		SetTouch( nullptr );
 	}
 }
 
@@ -604,7 +604,7 @@ void CBaseDoor::DoorTouch( CBaseEntity *pOther )
 void CBaseDoor::CloseAreaPortalsThink( void )
 {
 	UpdateAreaPortals( false );
-	SetContextThink( NULL, gpGlobals->curtime, CLOSE_AREAPORTAL_THINK_CONTEXT );
+	SetContextThink( nullptr, gpGlobals->curtime, CLOSE_AREAPORTAL_THINK_CONTEXT );
 }
 
 
@@ -615,7 +615,7 @@ void CBaseDoor::CloseAreaPortalsThink( void )
 void CBaseDoor::UpdateAreaPortals( bool isOpen )
 {
 	// cancel pending close
-	SetContextThink( NULL, gpGlobals->curtime, CLOSE_AREAPORTAL_THINK_CONTEXT );
+	SetContextThink( nullptr, gpGlobals->curtime, CLOSE_AREAPORTAL_THINK_CONTEXT );
 
 	if ( IsRotatingDoor() && HasSpawnFlags(SF_DOOR_START_OPEN_OBSOLETE) ) // logic inverted when using rot doors that start open
 		isOpen = !isOpen;
@@ -624,8 +624,8 @@ void CBaseDoor::UpdateAreaPortals( bool isOpen )
 	if ( !name )
 		return;
 	
-	CBaseEntity *pPortal = NULL;
-	while ( ( pPortal = gEntList.FindEntityByClassname( pPortal, "func_areaportal" ) ) != NULL )
+	CBaseEntity *pPortal = nullptr;
+	while ( ( pPortal = gEntList.FindEntityByClassname( pPortal, "func_areaportal" ) ) != nullptr )
 	{
 		if ( pPortal->HasTarget( name ) )
 		{
@@ -651,7 +651,7 @@ void CBaseDoor::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE use
 		ChainUse();
 
 	// We can't +use this if it can't be +used
-	if ( m_hActivator != NULL && m_hActivator->IsPlayer() && HasSpawnFlags( SF_DOOR_PUSE ) == false )
+	if ( m_hActivator != nullptr && m_hActivator->IsPlayer() && HasSpawnFlags( SF_DOOR_PUSE ) == false )
 	{
 		PlayLockSounds( this, &m_ls, TRUE, FALSE );
 		return;
@@ -699,8 +699,8 @@ void CBaseDoor::ChainUse( void )
 	if ( m_isChaining )
 		return;
 
-	CBaseEntity *ent = NULL;
-	while ( ( ent = gEntList.FindEntityByName( ent, m_ChainTarget, NULL ) ) != NULL )
+	CBaseEntity *ent = nullptr;
+	while ( ( ent = gEntList.FindEntityByName( ent, m_ChainTarget, nullptr ) ) != nullptr )
 	{
 		if ( ent == this )
 			continue;
@@ -709,7 +709,7 @@ void CBaseDoor::ChainUse( void )
 		if ( door )
 		{
 			door->SetChaining( true );
-			door->Use( m_hActivator, NULL, USE_TOGGLE, 0.0f ); // only the first param is used
+			door->Use( m_hActivator, nullptr, USE_TOGGLE, 0.0f ); // only the first param is used
 			door->SetChaining( false );
 		}
 	}
@@ -724,8 +724,8 @@ void CBaseDoor::ChainTouch( CBaseEntity *pOther )
 	if ( m_isChaining )
 		return;
 
-	CBaseEntity *ent = NULL;
-	while ( ( ent = gEntList.FindEntityByName( ent, m_ChainTarget, NULL ) ) != NULL )
+	CBaseEntity *ent = nullptr;
+	while ( ( ent = gEntList.FindEntityByName( ent, m_ChainTarget, nullptr ) ) != nullptr )
 	{
 		if ( ent == this )
 			continue;
@@ -892,7 +892,7 @@ void CBaseDoor::DoorGoUp( void )
 	{
 		float	sign = 1.0;
 
-		if ( m_hActivator != NULL )
+		if ( m_hActivator != nullptr )
 		{
 			pevActivator = m_hActivator->edict();
 			
@@ -1063,14 +1063,14 @@ void CBaseDoor::DoorHitBottom( void )
 int CBaseDoor::GetDoorMovementGroup( CBaseDoor *pDoorList[], int listMax )
 {
 	int count = 0;
-	CBaseEntity	*pTarget = NULL;
+	CBaseEntity	*pTarget = nullptr;
 
 	// Block all door pieces with the same targetname here.
 	if ( GetEntityName() != NULL_STRING )
 	{
 		for (;;)
 		{
-			pTarget = gEntList.FindEntityByName( pTarget, GetEntityName(), NULL );
+			pTarget = gEntList.FindEntityByName( pTarget, GetEntityName(), nullptr );
 
 			if ( pTarget != this )
 			{
@@ -1308,7 +1308,7 @@ void CRotDoor::Spawn( void )
 
 		// We've already had our physics setup in BaseClass::Spawn, so teleport to our
 		// current position. If we don't do this, our vphysics shadow will not update.
-		Teleport( NULL, &m_vecAngle1, NULL );
+		Teleport( nullptr, &m_vecAngle1, nullptr );
 
 		m_toggle_state = TS_AT_BOTTOM;
 	}
@@ -1316,7 +1316,7 @@ void CRotDoor::Spawn( void )
 	{	
 		// We've already had our physics setup in BaseClass::Spawn, so teleport to our
 		// current position. If we don't do this, our vphysics shadow will not update.
-		Teleport( NULL, &m_vecAngle2, NULL );
+		Teleport( nullptr, &m_vecAngle2, nullptr );
 		m_toggle_state = TS_AT_TOP;
 	}
 	else

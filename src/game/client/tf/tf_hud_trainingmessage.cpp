@@ -51,7 +51,7 @@ DECLARE_HUD_MESSAGE( CHudTrainingMsg, TrainingObjective );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudTrainingMsg::CHudTrainingMsg( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudTrainingMsg" )
+CHudTrainingMsg::CHudTrainingMsg( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudTrainingMsg" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

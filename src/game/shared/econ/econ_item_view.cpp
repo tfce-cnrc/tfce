@@ -224,7 +224,7 @@ CEconItemView::CEconItemView( void )
 	m_bInitialized = false;
 	m_bOnlyIterateItemViewAttributes = false;
 	m_iAccountID = 0;
-	m_pNonSOEconItem = NULL;
+	m_pNonSOEconItem = nullptr;
 	m_bColorInit = false;
 	m_bPaintOverrideInit = false;
 	m_bHasPaintOverride = false;
@@ -237,13 +237,13 @@ CEconItemView::CEconItemView( void )
 	m_unOverrideOrigin = kEconItemOrigin_Max;
 #endif
 #if BUILD_ITEM_NAME_AND_DESC
-	m_pDescription = NULL;
-	m_pszGrayedOutReason = NULL;
+	m_pDescription = nullptr;
+	m_pszGrayedOutReason = nullptr;
 #endif
 
 #ifdef CLIENT_DLL
-	m_pWeaponSkinBase = NULL;
-	m_pWeaponSkinBaseCompositor = NULL;
+	m_pWeaponSkinBase = nullptr;
+	m_pWeaponSkinBaseCompositor = nullptr;
 	m_iLastGeneratedTeamSkin = TF_TEAM_RED;
 	m_bWeaponSkinUseHighRes = false;
 	m_bWeaponSkinUseLowRes = false;
@@ -276,14 +276,14 @@ CEconItemView::~CEconItemView( void )
 CEconItemView::CEconItemView( const CEconItemView &src )
 {
 #if BUILD_ITEM_NAME_AND_DESC
-	m_pDescription = NULL;
-	m_pszGrayedOutReason = NULL;
+	m_pDescription = nullptr;
+	m_pszGrayedOutReason = nullptr;
 #endif
 
 #ifdef CLIENT_DLL
 	// Need to null these out here for initial behavior.
-	m_pWeaponSkinBase = NULL;
-	m_pWeaponSkinBaseCompositor = NULL;
+	m_pWeaponSkinBase = nullptr;
+	m_pWeaponSkinBaseCompositor = nullptr;
 	m_nWeaponSkinGeneration = 0;
 	m_iLastGeneratedTeamSkin = TF_TEAM_RED;
 	m_unWeaponSkinBaseCreateFlags = 0;
@@ -457,7 +457,7 @@ int CEconItemView::GetQuantity() const
 //-----------------------------------------------------------------------------
 const char *CEconItemView::GetCustomName() const
 {
-	return GetSOCData() ? GetSOCData()->GetCustomName() : NULL;
+	return GetSOCData() ? GetSOCData()->GetCustomName() : nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -465,7 +465,7 @@ const char *CEconItemView::GetCustomName() const
 //-----------------------------------------------------------------------------
 const char *CEconItemView::GetCustomDesc() const
 {
-	return GetSOCData() ? GetSOCData()->GetCustomDesc() : NULL;
+	return GetSOCData() ? GetSOCData()->GetCustomDesc() : nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -633,7 +633,7 @@ void CEconItemView::MarkDescriptionDirty()
 	if ( m_pDescription )
 	{
 		delete m_pDescription;
-		m_pDescription = NULL;
+		m_pDescription = nullptr;
 	}
 #endif
 }
@@ -647,7 +647,7 @@ void CEconItemView::SetGrayedOutReason( const char *pszGrayedOutReason )
 	if ( m_pszGrayedOutReason )
 	{
 		free( m_pszGrayedOutReason );
-		m_pszGrayedOutReason = NULL;
+		m_pszGrayedOutReason = nullptr;
 	}
 
 	if ( pszGrayedOutReason )
@@ -766,7 +766,7 @@ CEconItem *CEconItemView::GetSOCData( void ) const
 const char *CEconItemView::GetInventoryModel( void )
 {
 	if ( !GetStaticData() )
-		return NULL;
+		return nullptr;
 	return GetStaticData()->GetInventoryModel();
 }
 
@@ -776,10 +776,10 @@ const char *CEconItemView::GetInventoryModel( void )
 const char *CEconItemView::GetInventoryImage( void )
 {
 	if ( !GetStaticData() )
-		return NULL;
+		return nullptr;
 
 	// Do we have a style set?
-	const char* pStyleImage = NULL;
+	const char* pStyleImage = nullptr;
 	if ( GetStaticData()->GetNumStyles() )
 		pStyleImage = GetStaticData()->GetStyleInventoryImage( GetItemStyle() );
 		
@@ -810,7 +810,7 @@ bool CEconItemView::GetInventoryImageData( int *iPosition, int *iSize )
 const char *CEconItemView::GetInventoryOverlayImage( int idx )
 {
 	if ( !GetStaticData() )
-		return NULL;
+		return nullptr;
 	return GetStaticData()->GetInventoryOverlayImage( idx );
 }
 
@@ -828,7 +828,7 @@ const char *CEconItemView::GetPlayerDisplayModel( int iClass, int iTeam ) const
 {
 	const CEconItemDefinition *pDef = GetStaticData();
 	if ( !pDef )
-		return NULL;
+		return nullptr;
 
 	// If we have styles, give the style system a chance to change the mesh used for this
 	// player class.
@@ -936,7 +936,7 @@ const char *CEconItemView::GetWorldDisplayModel() const
 {
 	CEconItemDefinition *pData = GetStaticData();
 	if ( !pData )
-		return NULL;
+		return nullptr;
 
 	return pData->GetWorldDisplayModel();
 }
@@ -948,7 +948,7 @@ const char *CEconItemView::GetExtraWearableModel() const
 {
 	CEconItemDefinition *pData = GetStaticData();
 	if ( !pData )
-		return NULL;
+		return nullptr;
 
 	return pData->GetExtraWearableModel();
 }
@@ -957,7 +957,7 @@ const char *CEconItemView::GetExtraWearableViewModel() const
 {
 	CEconItemDefinition *pData = GetStaticData();
 	if ( !pData )
-		return NULL;
+		return nullptr;
 
 	return pData->GetExtraWearableViewModel();
 }
@@ -966,7 +966,7 @@ const char *CEconItemView::GetVisionFilteredDisplayModel() const
 {
 	CEconItemDefinition *pData = GetStaticData();
 	if ( !pData )
-		return NULL;
+		return nullptr;
 
 	return pData->GetVisionFilteredDisplayModel();
 }
@@ -1548,7 +1548,7 @@ uint64 CEconItemView::GetCustomUserTextureID()
 //-----------------------------------------------------------------------------
 CAttributeList::CAttributeList()
 {
-	m_pManager = NULL;
+	m_pManager = nullptr;
 	m_Attributes.Purge();
 }
 
@@ -1749,7 +1749,7 @@ const CEconItemAttribute *CAttributeList::GetAttributeByID( int iAttributeID ) c
 			return &m_Attributes[i];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1759,7 +1759,7 @@ const CEconItemAttribute *CAttributeList::GetAttributeByName( const char *pszAtt
 {
 	CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByName( pszAttribDefName );
 	if ( !pDef )
-		return NULL;
+		return nullptr;
 
 	int iAttributes = m_Attributes.Count();
 	for ( int i = 0; i < iAttributes; i++ )
@@ -1769,7 +1769,7 @@ const CEconItemAttribute *CAttributeList::GetAttributeByName( const char *pszAtt
 			return &m_Attributes[i];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1783,7 +1783,7 @@ void CAttributeList::operator=( const CAttributeList& src )
 	// CEconItemViews, which we duplicate inside CItemModelPanels all the time. If the manager
 	// is copied, copies will mess with the attribute caches of the copied item.
 	// Our manager will be setup properly by the CAttributeManager itself if we have an associated entity.
-	m_pManager = NULL;
+	m_pManager = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1838,7 +1838,7 @@ CBasePlayer *GetPlayerByAccountID( uint32 unAccountID )
 	for ( int i = 1; i <= gpGlobals->maxClients; i++ )
 	{
 		CBasePlayer *pPlayer = UTIL_PlayerByIndex( i );
-		if ( pPlayer == NULL )
+		if ( pPlayer == nullptr )
 			continue;
 
 		CSteamID steamIDPlayer;
@@ -1852,7 +1852,7 @@ CBasePlayer *GetPlayerByAccountID( uint32 unAccountID )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 #endif // CLIENT_DLL

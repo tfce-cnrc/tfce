@@ -106,7 +106,7 @@ protected:
 		{
 			lockCount = 0;
 			serial = 1;
-			pStore = 0;
+			pStore = nullptr;
 		}
 
 		unsigned short lockCount;
@@ -162,7 +162,7 @@ public:
 		{
 			return StoragePointer(pLock)->GetData();
 		}
-		return NULL;
+		return nullptr;
 	}
 
 	// Use GetData() to translate pointer to LOCK_TYPE

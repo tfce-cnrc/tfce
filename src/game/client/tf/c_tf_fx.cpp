@@ -53,6 +53,6 @@ void C_TEFireBullets::PostDataUpdate( DataUpdateType_t updateType )
 	{
 		// Create the effect.
 		m_vecAngles.z = 0;
-		FX_FireBullets( NULL, m_iPlayer + 1, m_vecOrigin, m_vecAngles, m_iWeaponID, m_iMode, m_iSeed, m_flSpread, -1, m_bCritical );
+		FX_FireBullets( nullptr, m_iPlayer + 1, m_vecOrigin, m_vecAngles, m_iWeaponID, m_iMode, m_iSeed, m_flSpread, -1, m_bCritical );
 	}
 }

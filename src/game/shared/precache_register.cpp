@@ -10,7 +10,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-static CPrecacheRegister	*g_pPrecacheRegisters = 0;
+static CPrecacheRegister	*g_pPrecacheRegisters = nullptr;
 
 CPrecacheRegister::CPrecacheRegister(PrecacheFn fn, const void *pUser)
 {

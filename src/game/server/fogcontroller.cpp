@@ -356,7 +356,7 @@ void CFogController::SetLerpValues( void )
 //-----------------------------------------------------------------------------
 void CFogSystem::LevelInitPreEntity( void )
 {
-	m_pMasterController = NULL;
+	m_pMasterController = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -365,7 +365,7 @@ void CFogSystem::LevelInitPreEntity( void )
 //-----------------------------------------------------------------------------
 void CFogSystem::LevelInitPostEntity( void )
 {
-	CFogController *pFogController = NULL;
+	CFogController *pFogController = nullptr;
 	do
 	{
 		pFogController = static_cast<CFogController*>( gEntList.FindEntityByClassname( pFogController, "env_fog_controller" ) );
@@ -377,7 +377,7 @@ void CFogSystem::LevelInitPostEntity( void )
 				pFogController->m_fog.radial = true;
 			}
 
-			if ( m_pMasterController == NULL )
+			if ( m_pMasterController == nullptr )
 			{
 				m_pMasterController = pFogController;
 			}
@@ -398,7 +398,7 @@ void CFogSystem::LevelInitPostEntity( void )
 	if ( gpGlobals->maxClients == 1 )
 	{
 		CBasePlayer *pPlayer = UTIL_GetLocalPlayer();
-		if ( pPlayer && ( pPlayer->m_Local.m_PlayerFog.m_hCtrl.Get() == NULL ) )
+		if ( pPlayer && ( pPlayer->m_Local.m_PlayerFog.m_hCtrl.Get() == nullptr ) )
 		{
 			pPlayer->InitFogController();
 		}

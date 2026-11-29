@@ -47,7 +47,7 @@ C_PhysPropClientside *C_PhysPropClientside::CreateNew( bool bForce )
 	if ( (s_PhysPropList.Count() >= cl_phys_props_max.GetInt()) && !bForce )
 	{
 		DevMsg("Warning! Client physic props overflow *max %i).\n", cl_phys_props_max.GetInt() );
-		return NULL;
+		return nullptr;
 	}
 
 	return new C_PhysPropClientside();
@@ -60,7 +60,7 @@ C_PhysPropClientside::C_PhysPropClientside()
 	m_iHealth = 0;
 	m_iPhysicsMode = PHYSICS_MULTIPLAYER_AUTODETECT;
 	m_flTouchDelta = 0;
-	m_pRespawnZone = NULL;
+	m_pRespawnZone = nullptr;
 
 	s_PhysPropList.AddToTail( this );
 }
@@ -525,7 +525,7 @@ void C_PhysPropClientside::Clone( Vector &velocity )
 		float rndf = RandomFloat( -0.025, 0.025 );
 		Vector rndVel = velocity + rndf*velocity;
 
-		pPhysicsObject->AddVelocity( &rndVel, NULL );
+		pPhysicsObject->AddVelocity( &rndVel, nullptr );
 	}
 	else
 	{
@@ -710,7 +710,7 @@ CBaseEntity *BreakModelCreateSingle( CBaseEntity *pOwner, breakmodel_t *pModel, 
 	C_PhysPropClientside *pEntity = C_PhysPropClientside::CreateNew();
 
 	if ( !pEntity )
-		return NULL;
+		return nullptr;
 
 	// UNDONE: Allow .qc to override spawnflags for child pieces
 	C_PhysPropClientside *pBreakableOwner = dynamic_cast<C_PhysPropClientside *>(pOwner);
@@ -743,7 +743,7 @@ CBaseEntity *BreakModelCreateSingle( CBaseEntity *pOwner, breakmodel_t *pModel, 
 	if ( !pEntity->Initialize() )
 	{
 		pEntity->Release();
-		return NULL;
+		return nullptr;
 	}
 
 	pEntity->m_nSkin = nSkin;
@@ -795,7 +795,7 @@ CBaseEntity *BreakModelCreateSingle( CBaseEntity *pOwner, breakmodel_t *pModel, 
 	{
 		// failed to create a physics object
 		pEntity->Release();
-		return NULL;
+		return nullptr;
 	}
 
 	return pEntity;

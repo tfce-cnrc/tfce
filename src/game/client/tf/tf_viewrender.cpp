@@ -42,7 +42,7 @@ ConVarFlags s_flaggedConVars[] =
 {
 	{ "r_screenfademinsize", FCVAR_CHEAT, "0" },
 	{ "r_screenfademaxsize", FCVAR_CHEAT, "0" },
-	{ "mat_dxlevel", FCVAR_SPONLY, NULL },
+	{ "mat_dxlevel", FCVAR_SPONLY, nullptr },
 };
 
 //-----------------------------------------------------------------------------

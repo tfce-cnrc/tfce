@@ -33,7 +33,7 @@ public:
 	CLaserDot( void );
 	~CLaserDot( void );
 
-	static CLaserDot *Create( const Vector &origin, CBaseEntity *pOwner = NULL, bool bVisibleDot = true );
+	static CLaserDot *Create( const Vector &origin, CBaseEntity *pOwner = nullptr, bool bVisibleDot = true );
 #ifdef CLIENT_DLL
 	int DrawModel( int flags ) override;
 	bool ShouldDraw( void ) override { return false; }

@@ -52,7 +52,7 @@ CMultiPlayerAnimState::CMultiPlayerAnimState( CBasePlayer *pPlayer, MultiPlayerM
 	m_PoseParameterData.Init();
 	m_DebugAnimData.Init();
 
-	m_pPlayer = NULL;
+	m_pPlayer = nullptr;
 	m_angRender.Init();
 
 	m_bCurrentFeetYawInitialized = false;
@@ -81,7 +81,7 @@ CMultiPlayerAnimState::CMultiPlayerAnimState( CBasePlayer *pPlayer, MultiPlayerM
 	m_nSpecificMainSequence = -1;
 
 	// Weapon data.
-	m_hActiveWeapon = NULL;
+	m_hActiveWeapon = nullptr;
 
 	// Ground speed interpolators.
 #ifdef CLIENT_DLL
@@ -400,7 +400,7 @@ bool CMultiPlayerAnimState::InitGestureSlots( void )
 	// Assign all of the the CAnimationLayer pointers to null early in case we bail.
 	for ( int iGesture = 0; iGesture < GESTURE_SLOT_COUNT; ++iGesture )
 	{
-		m_aGestureSlots[iGesture].m_pAnimLayer = NULL;
+		m_aGestureSlots[iGesture].m_pAnimLayer = nullptr;
 	}
 
 	// Get the base player.
@@ -545,7 +545,7 @@ bool CMultiPlayerAnimState::VerifyAnimLayerInSlot( int iGestureSlot )
 	{
 		AssertMsg2( false, "Player %d doesn't have gesture slot %d any more.", GetBasePlayer()->entindex(), iGestureSlot );
 		Msg( "Player %d doesn't have gesture slot %d any more.\n", GetBasePlayer()->entindex(), iGestureSlot );
-		m_aGestureSlots[iGestureSlot].m_pAnimLayer = NULL;
+		m_aGestureSlots[iGestureSlot].m_pAnimLayer = nullptr;
 		return false;
 	}
 
@@ -1010,7 +1010,7 @@ float CMultiPlayerAnimState::GetCurrentMaxGroundSpeed()
 {
 	CStudioHdr *pStudioHdr = GetBasePlayer()->GetModelPtr();
 
-	if ( pStudioHdr == NULL )
+	if ( pStudioHdr == nullptr )
 		return 1.0f;
 
 	float prevX = GetBasePlayer()->GetPoseParameter( m_PoseParameterData.m_iMoveX );

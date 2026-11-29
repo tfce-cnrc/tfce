@@ -38,7 +38,7 @@ public:
 		VectorVectors( m_vecShotDirection, m_vecRight, m_vecUp );
 	}
 
-	const Vector &ApplySpread( const Vector &vecSpread, float bias = 1.0, IUniformRandomStream* pCustomRandom = NULL );
+	const Vector &ApplySpread( const Vector &vecSpread, float bias = 1.0, IUniformRandomStream* pCustomRandom = nullptr );
 
 	const Vector &GetShotDirection()	{ return m_vecShotDirection; }
 	const Vector &GetResult()			{ return m_vecResult; }

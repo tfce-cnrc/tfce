@@ -138,7 +138,7 @@ CBaseEntity *CTFJar::FireJar( CTFPlayer *pPlayer )
 	StartEffectBarRegen();
 	SetContextThink( &CTFJar::TossJarThink, gpGlobals->curtime + 0.1f, "TOSS_JAR_THINK" );
 
-	return NULL;
+	return nullptr;
 }
 
 #ifdef GAME_DLL
@@ -389,7 +389,7 @@ void JarExplode( int iEntIndex, CTFPlayer *pAttacker, CBaseEntity *pOriginalWeap
 						WRITE_BYTE( pPlayer->entindex() );
 					MessageEnd();
 
-					const char *pszEvent = NULL;
+					const char *pszEvent = nullptr;
 					switch( cond )
 					{
 					case TF_COND_URINE:
@@ -487,7 +487,7 @@ void CTFProjectile_Jar::Explode( trace_t *pTrace, int bitsDamageType )
 	//DrawRadius( GetDamageRadius() );
 
 	SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime, "RemoveThink" );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 
 	AddEffects( EF_NODRAW );
 	SetAbsVelocity( vec3_origin );
@@ -699,8 +699,8 @@ void CTFProjectile_Jar::CreateStickyAttachmentToTarget( CTFPlayer *pOwner, CTFPl
 	}
 
 	// If I hit a player, remove the jar and replace with the face eater version
-	CStudioHdr *pStudioHdr = NULL;
-	mstudiohitboxset_t *set = NULL;
+	CStudioHdr *pStudioHdr = nullptr;
+	mstudiohitboxset_t *set = nullptr;
 	pStudioHdr = pVictim->GetModelPtr();
 	if ( pStudioHdr )
 	{
@@ -708,7 +708,7 @@ void CTFProjectile_Jar::CreateStickyAttachmentToTarget( CTFPlayer *pOwner, CTFPl
 	}
 
 	// Look for nearest hitbox
-	mstudiobbox_t *closest_box = NULL;
+	mstudiobbox_t *closest_box = nullptr;
 	if ( trace->m_pEnt && trace->m_pEnt->GetTeamNumber() != GetTeamNumber() )
 	{
 		closest_box = set->pHitbox( trace->hitbox );
@@ -933,7 +933,7 @@ void CTFCleaver::SecondaryAttack( void )
 //-----------------------------------------------------------------------------
 const char* CTFCleaver::ModifyEventParticles( const char* token )
 {
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1057,7 +1057,7 @@ void CTFProjectile_Cleaver::OnHit( CBaseEntity *pOther )
 	// sound effects
 	EmitSound_t params;
 	params.m_flSoundTime = 0;
-	params.m_pflSoundDuration = 0;
+	params.m_pflSoundDuration = nullptr;
 	params.m_pSoundName = TF_WEAPON_CLEAVER_IMPACT_FLESH_SOUND;
 
 	CPASFilter filter( GetAbsOrigin() );
@@ -1086,7 +1086,7 @@ void CTFProjectile_Cleaver::Explode( trace_t *pTrace, int bitsDamageType )
 		}
 
 		SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime + 2, "RemoveThink" );
-		SetTouch( NULL );
+		SetTouch( nullptr );
 	}
 }
 
@@ -1098,7 +1098,7 @@ void CTFProjectile_Cleaver::Detonate( void )
 	trace_t		tr;
 	Vector		vecSpot;// trace starts here!
 
-	SetThink( NULL );
+	SetThink( nullptr );
 
 	vecSpot = GetAbsOrigin() + Vector ( 0 , 0 , 8 );
 	UTIL_TraceLine ( vecSpot, vecSpot + Vector ( 0, 0, -32 ), MASK_SHOT_HULL, this, COLLISION_GROUP_NONE, & tr);
@@ -1140,7 +1140,7 @@ void CTFProjectile_Cleaver::RemoveCleaver( void )
 	AddEffects( EF_NODRAW );
 	SetAbsVelocity( vec3_origin );
 	SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime + 2, "RemoveThink" );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 }
 
 #else

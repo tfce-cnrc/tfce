@@ -279,13 +279,13 @@ static void __MsgFunc_VGUIMenu( bf_read &msg )
 //-----------------------------------------------------------------------------
 ClientModeShared::ClientModeShared()
 {
-	m_pViewport = NULL;
-	m_pChatElement = NULL;
-	m_pWeaponSelection = NULL;
+	m_pViewport = nullptr;
+	m_pChatElement = nullptr;
+	m_pWeaponSelection = nullptr;
 	m_nRootSize[ 0 ] = m_nRootSize[ 1 ] = -1;
 
 #if defined( REPLAY_ENABLED )
-	m_pReplayReminderPanel = NULL;
+	m_pReplayReminderPanel = nullptr;
 	m_flReplayStartRecordTime = 0.0f;
 	m_flReplayStopRecordTime = 0.0f;
 #endif
@@ -342,7 +342,7 @@ void ClientModeShared::Init()
 
 	// Derived ClientMode class must make sure m_Viewport is instantiated
 	Assert( m_pViewport );
-	m_pViewport->LoadControlSettings( "scripts/HudLayout.res", NULL, NULL, pConditions );
+	m_pViewport->LoadControlSettings( "scripts/HudLayout.res", nullptr, nullptr, pConditions );
 
 #if defined( REPLAY_ENABLED )
  	m_pReplayReminderPanel = GET_HUDELEMENT( CReplayReminderPanel );
@@ -385,7 +385,7 @@ void ClientModeShared::InitViewport()
 void ClientModeShared::VGui_Shutdown()
 {
 	delete m_pViewport;
-	m_pViewport = NULL;
+	m_pViewport = nullptr;
 }
 
 
@@ -624,7 +624,7 @@ void ClientModeShared::Update()
 				continue;
 
 			for ( CParticleCollection *pCurCollection = pParticleSystem->FirstCollection();
-				  pCurCollection != NULL;
+				  pCurCollection != nullptr;
 				  pCurCollection = pCurCollection->GetNextCollectionUsingSameDef() )
 			{
 				++nCount;
@@ -810,7 +810,7 @@ vgui::Panel *ClientModeShared::GetMessagePanel()
 	if ( m_pChatElement && m_pChatElement->GetInputPanel() && m_pChatElement->GetInputPanel()->IsVisible() )
 		return m_pChatElement->GetInputPanel();
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1237,7 +1237,7 @@ void ClientModeShared::FireGameEvent( IGameEvent *event )
 #if defined( REPLAY_ENABLED )
 	else if ( !V_strcmp( "replay_servererror", eventname ) )
 	{
-		DisplayReplayMessage( event->GetString( "error", "#Replay_DefaultServerError" ), replay_msgduration_error.GetFloat(), true, NULL, false );
+		DisplayReplayMessage( event->GetString( "error", "#Replay_DefaultServerError" ), replay_msgduration_error.GetFloat(), true, nullptr, false );
 	}
 	else if ( !V_strcmp( "replay_startrecord", eventname ) )
 	{
@@ -1249,7 +1249,7 @@ void ClientModeShared::FireGameEvent( IGameEvent *event )
 	}
 	else if ( !V_strcmp( "replay_replaysavailable", eventname ) )
 	{
-		DisplayReplayMessage( "#Replay_ReplaysAvailable", replay_msgduration_replaysavailable.GetFloat(), false, NULL, false );
+		DisplayReplayMessage( "#Replay_ReplaysAvailable", replay_msgduration_replaysavailable.GetFloat(), false, nullptr, false );
 	}
 
 	else if ( !V_strcmp( "game_newmap", eventname ) )

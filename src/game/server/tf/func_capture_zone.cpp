@@ -96,7 +96,7 @@ void CCaptureZone::Activate( void )
 	}
 	else
 	{
-		SetThink( NULL );
+		SetThink( nullptr );
 	}
 }
 
@@ -395,7 +395,7 @@ void CCaptureZone::SetDisabled( bool bDisabled )
 	if ( bDisabled )
 	{
 		BaseClass::Disable();
-		SetTouch( NULL );
+		SetTouch( nullptr );
 	}
 	else
 	{
@@ -603,7 +603,7 @@ void CFlagDetectionZone::SetDisabled( bool bDisabled )
 	if ( bDisabled )
 	{
 		BaseClass::Disable();
-		SetTouch( NULL );
+		SetTouch( nullptr );
 	}
 	else
 	{

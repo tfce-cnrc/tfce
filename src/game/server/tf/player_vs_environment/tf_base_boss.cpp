@@ -96,7 +96,7 @@ void CTFBaseBossLocomotion::FaceTowards( const Vector &target )
 	}
 
 	Vector forward, right;
-	pTank->GetVectors( NULL, &right, NULL );
+	pTank->GetVectors( nullptr, &right, nullptr );
 
 	forward = CrossProduct( GetGroundNormal(), right );
 

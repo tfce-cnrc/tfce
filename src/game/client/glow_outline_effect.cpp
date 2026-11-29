@@ -96,7 +96,7 @@ void CGlowObjectManager::RenderGlowModels( const CViewSetup *pSetup, int nSplitS
 	float flOrigBlend = render->GetBlend();
 
 	// Get pointer to FullFrameFB
-	ITexture *pRtFullFrame = NULL;
+	ITexture *pRtFullFrame = nullptr;
 	pRtFullFrame = materials->FindTexture( FULL_FRAME_TEXTURE, TEXTURE_GROUP_RENDER_TARGET );
 
 	SetRenderTargetAndViewPort( pRtFullFrame, pSetup->width, pSetup->height );
@@ -105,7 +105,7 @@ void CGlowObjectManager::RenderGlowModels( const CViewSetup *pSetup, int nSplitS
 	pRenderContext->ClearBuffers( true, false, false );
 
 	// Set override material for glow color
-	IMaterial *pMatGlowColor = NULL;
+	IMaterial *pMatGlowColor = nullptr;
 
 	pMatGlowColor = materials->FindMaterial( "dev/glow_color", TEXTURE_GROUP_OTHER, true );
 	g_pStudioRender->ForcedMaterialOverride( pMatGlowColor );
@@ -141,7 +141,7 @@ void CGlowObjectManager::RenderGlowModels( const CViewSetup *pSetup, int nSplitS
 		DumpTGAofRenderTarget( pSetup->width, pSetup->height, "GlowModels" );
 	}
 
-	g_pStudioRender->ForcedMaterialOverride( NULL );
+	g_pStudioRender->ForcedMaterialOverride( nullptr );
 	render->SetColorModulation( vOrigColor.Base() );
 	render->SetBlend( flOrigBlend );
 	
@@ -251,7 +251,7 @@ void CGlowObjectManager::ApplyEntityGlowEffects( const CViewSetup *pSetup, int n
 	pRenderContext->OverrideDepthEnable( false, false );
 	render->SetBlend( flSavedBlend );
 	stencilStateDisable.SetStencilState( pRenderContext );
-	g_pStudioRender->ForcedMaterialOverride( NULL );
+	g_pStudioRender->ForcedMaterialOverride( nullptr );
 
 	// If there aren't any objects to glow, don't do all this other stuff
 	// this fixes a bug where if there are glow objects in the list, but none of them are glowing,
@@ -285,7 +285,7 @@ void CGlowObjectManager::ApplyEntityGlowEffects( const CViewSetup *pSetup, int n
 		IMaterial *pMatHaloAddToScreen = materials->FindMaterial( "dev/halo_add_to_screen", TEXTURE_GROUP_OTHER, true );
 
 		// Do not fade the glows out at all (weight = 1.0)
-		IMaterialVar *pDimVar = pMatHaloAddToScreen->FindVar( "$C0_X", NULL );
+		IMaterialVar *pDimVar = pMatHaloAddToScreen->FindVar( "$C0_X", nullptr );
 		pDimVar->SetFloatValue( 1.0f );
 
 		// Set stencil state
@@ -317,7 +317,7 @@ void CGlowObjectManager::GlowObjectDefinition_t::DrawModel()
 		m_hEntity->DrawModel( STUDIO_RENDER );
 		C_BaseEntity *pAttachment = m_hEntity->FirstMoveChild();
 
-		while ( pAttachment != NULL )
+		while ( pAttachment != nullptr )
 		{
 			if ( !g_GlowObjectManager.HasGlowEffect( pAttachment ) && pAttachment->ShouldDraw() )
 			{

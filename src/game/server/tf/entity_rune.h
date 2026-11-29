@@ -196,7 +196,7 @@ public:
 	void Spawn() OVERRIDE;
 
 	bool IsDisabled() const { return m_bDisabled; }
-	bool HasRune() const { return m_hRune != NULL; }
+	bool HasRune() const { return m_hRune != nullptr; }
 	void SetRune( CTFRune *pRune ) { m_hRune = pRune; }
 
 private:

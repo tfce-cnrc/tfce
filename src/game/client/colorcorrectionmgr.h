@@ -32,7 +32,7 @@ public:
 	CColorCorrectionMgr();
 
 	// Create, destroy color correction
-	ClientCCHandle_t AddColorCorrection( const char *pName, const char *pFileName = NULL );
+	ClientCCHandle_t AddColorCorrection( const char *pName, const char *pFileName = nullptr );
 	void RemoveColorCorrection( ClientCCHandle_t );
 
 	// Modify color correction weights

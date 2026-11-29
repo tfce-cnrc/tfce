@@ -29,7 +29,7 @@ IMPLEMENT_AUTO_LIST( IFuncNavPrerequisiteAutoList );
 CFuncNavPrerequisite::CFuncNavPrerequisite()
 {
 	m_task = TASK_NONE;
-	m_hTaskEntity = NULL;
+	m_hTaskEntity = nullptr;
 }
 
 
@@ -53,9 +53,9 @@ bool CFuncNavPrerequisite::IsTask( TaskType task ) const
 //-----------------------------------------------------------------------------
 CBaseEntity *CFuncNavPrerequisite::GetTaskEntity( void )
 {
-	if ( m_hTaskEntity == NULL )
+	if ( m_hTaskEntity == nullptr )
 	{
-		m_hTaskEntity = gEntList.FindEntityByName( NULL, m_taskEntityName );
+		m_hTaskEntity = gEntList.FindEntityByName( nullptr, m_taskEntityName );
 	}
 	return m_hTaskEntity;
 }

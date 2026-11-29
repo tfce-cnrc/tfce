@@ -35,7 +35,7 @@ DECLARE_HUDELEMENT_DEPTH( CTFWinPanel, 1 );
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTFWinPanel::CTFWinPanel( const char *pElementName ) : EditablePanel( NULL, "WinPanel" ), CHudElement( pElementName )
+CTFWinPanel::CTFWinPanel( const char *pElementName ) : EditablePanel( nullptr, "WinPanel" ), CHudElement( pElementName )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -138,7 +138,7 @@ void CTFWinPanel::FireGameEvent( IGameEvent * event )
 		bool bUseMoreOpaqueBorder = false;
 
 		// non-final rounds of stopwatch mode should say something different
-		CTeamRoundTimer *pTimer = NULL;
+		CTeamRoundTimer *pTimer = nullptr;
 		if ( TFGameRules() && TFGameRules()->IsInTournamentMode() && TFGameRules()->IsInStopWatch() )
 		{
 			int iActiveTimer = ObjectiveResource()->GetStopWatchTimer();
@@ -307,7 +307,7 @@ void CTFWinPanel::FireGameEvent( IGameEvent * event )
 				wchar_t wzFlagCaptureLimit[16];
 				_snwprintf( wzFlagCaptureLimit, ARRAYSIZE( wzFlagCaptureLimit), L"%i", iFlagCapLimit );
 
-				const wchar_t *wpszFormatString = NULL;
+				const wchar_t *wpszFormatString = nullptr;
 				if ( iFlagCapLimit == 1 )
 				{
 					wpszFormatString = g_pVGuiLocalize->Find( "#Winreason_FlagCaptureLimit_One" );
@@ -356,7 +356,7 @@ void CTFWinPanel::FireGameEvent( IGameEvent * event )
 				wchar_t wzScoreLimit[16];
 				_snwprintf( wzScoreLimit, ARRAYSIZE( wzScoreLimit ), L"%i", iFlagCapLimit );
 
-				const wchar_t *wpszFormatString = NULL;
+				const wchar_t *wpszFormatString = nullptr;
 				if ( iFlagCapLimit == 1 )
 				{
 					wpszFormatString = g_pVGuiLocalize->Find( "#Winreason_ScoreLimit_One" );

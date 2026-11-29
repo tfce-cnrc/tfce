@@ -124,9 +124,9 @@ CEnemyCountPanel::CEnemyCountPanel( Panel *parent, const char *pName ): vgui::Ed
 
 	ListenForGameEvent( "localplayer_respawn" );
 
-	m_pEnemyCountImage = NULL;
-	m_pEnemyCountImageBG = NULL;
-	m_pEnemyCountCritBG = NULL;
+	m_pEnemyCountImage = nullptr;
+	m_pEnemyCountImageBG = nullptr;
+	m_pEnemyCountCritBG = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -305,7 +305,7 @@ void CMvMBossStatusPanel::OnTick( void )
 	for ( int i = 0; i < ITFMvMBossProgressUserAutoList::AutoList().Count(); ++i )
 	{
 		C_TFMvMBossProgressUser *pBossProgressUser = static_cast< C_TFMvMBossProgressUser* >( ITFMvMBossProgressUserAutoList::AutoList()[i] );
-		if ( pBossProgressUser->GetBossProgressImageName() != NULL )
+		if ( pBossProgressUser->GetBossProgressImageName() != nullptr )
 		{
 			C_BaseEntity *pEnt = dynamic_cast< C_BaseEntity* >( pBossProgressUser );
 			if ( pEnt && !pEnt->IsDormant() )
@@ -400,7 +400,7 @@ void CWaveStatusPanel::ApplySchemeSettings( IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 	if ( m_bVerbose )
 	{
@@ -408,7 +408,7 @@ void CWaveStatusPanel::ApplySchemeSettings( IScheme *pScheme )
 		AddSubKeyNamed( pConditions, "if_verbose" );
 	}
 
-	LoadControlSettings( "resource/UI/WaveStatusPanel.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/WaveStatusPanel.res", nullptr, nullptr, pConditions );
 
 	if ( pConditions )
 	{
@@ -961,7 +961,7 @@ DECLARE_HUDELEMENT( CCurrencyStatusPanel );
 
 CCurrencyStatusPanel::CCurrencyStatusPanel( const char *pElementName )
 	: CHudElement( pElementName )
-	, vgui::EditablePanel( NULL, "CurrencyStatusPanel" )
+	, vgui::EditablePanel( nullptr, "CurrencyStatusPanel" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -1097,8 +1097,8 @@ CInWorldCurrencyStatus::CInWorldCurrencyStatus( Panel *parent, const char *name 
 
 	SetDialogVariable( "currency", "" );
 
-	m_pGood = NULL;
-	m_pBad = NULL;
+	m_pGood = nullptr;
+	m_pBad = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1215,17 +1215,17 @@ CWaveCompleteSummaryPanel::CWaveCompleteSummaryPanel( Panel *parent, const char 
 {
 	m_eState = FINISHED;
 
-	m_pWaveCompleteContainer = NULL;
-	m_pCreditContainerPanel = NULL;
-	m_pRatingContainerPanel = NULL;
+	m_pWaveCompleteContainer = nullptr;
+	m_pCreditContainerPanel = nullptr;
+	m_pRatingContainerPanel = nullptr;
 
-	m_pCreditBonusTextLabel = NULL;
-	m_pCreditBonusCountLabel = NULL;
+	m_pCreditBonusTextLabel = nullptr;
+	m_pCreditBonusCountLabel = nullptr;
 
-	m_pRespecBackground = NULL;
-	m_pRespecContainerPanel = NULL;
-	m_pRespecTextLabel = NULL;
-	m_pRespecCountLabel = NULL;
+	m_pRespecBackground = nullptr;
+	m_pRespecContainerPanel = nullptr;
+	m_pRespecTextLabel = nullptr;
+	m_pRespecCountLabel = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1620,7 +1620,7 @@ void CMvMBombCarrierProgress::ApplySchemeSettings( IScheme *pScheme )
 DECLARE_HUDELEMENT( CTFHudMannVsMachineStatus );
 
 CTFHudMannVsMachineStatus::CTFHudMannVsMachineStatus( const char *pElementName ) :
-CHudElement( pElementName ), BaseClass( NULL, "HudMannVsMachineStatus" )
+CHudElement( pElementName ), BaseClass( nullptr, "HudMannVsMachineStatus" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

@@ -101,7 +101,7 @@ void StartGroupingSounds()
 void EndGroupingSounds()
 {
 	g_aGroupedSounds.Purge();
-	SetImpactSoundRoute( NULL );
+	SetImpactSoundRoute( nullptr );
 }
 
 // Server specific.
@@ -185,7 +185,7 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 	// The data of the weapon that fired. Other clients only get the weapon ID, so they
 	// look for the player's weapon of that ID.
 	CTFWeaponBase *pFiringWeapon = pWpn ? pWpn : pPlayer->Weapon_OwnsThisID( iWeapon );
-	const CTFWeaponInfo *pWeaponInfo = pFiringWeapon ? &pFiringWeapon->GetTFWpnData() : NULL;
+	const CTFWeaponInfo *pWeaponInfo = pFiringWeapon ? &pFiringWeapon->GetTFWpnData() : nullptr;
 	if ( !pWeaponInfo )
 	{
 		DevMsg( 1, "FX_FireBullets: no weapon data for weapon %s\n", pszWeaponAlias );
@@ -289,7 +289,7 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 #if !defined (CLIENT_DLL)
 	// If this weapon fires multiple projectiles per shot, and can penetrate multiple
 	// targets, aggregate CTakeDamageInfo events and send them off as one event
-	CDmgAccumulator *pDmgAccumulator = pWpn ? pWpn->GetDmgAccumulator() : NULL;
+	CDmgAccumulator *pDmgAccumulator = pWpn ? pWpn->GetDmgAccumulator() : nullptr;
 	if ( pDmgAccumulator )
 	{
 		pDmgAccumulator->Start();

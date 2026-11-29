@@ -27,7 +27,7 @@ public:
 
 	CHudBaseBuildMenu( const char *pElementName, const char *pMenuName )
 		: CHudElement( pElementName )
-		, BaseClass( NULL, pMenuName )
+		, BaseClass( nullptr, pMenuName )
 	{
 		m_bBuilderEquipped = false;
 	}

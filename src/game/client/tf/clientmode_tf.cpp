@@ -126,7 +126,7 @@ extern bool ShouldScoreBoardHandleKeyInput( int down, ButtonCode_t keynum, const
 
 static bool TrainingHandlesKeyInput( int down, ButtonCode_t keynum, const char *pszCurrentBinding )
 {
-	if ( TFGameRules() != NULL && TFGameRules()->IsInTraining() && TFGameRules()->IsWaitingForTrainingContinue() )
+	if ( TFGameRules() != nullptr && TFGameRules()->IsInTraining() && TFGameRules()->IsWaitingForTrainingContinue() )
 	{
 		if ( down && keynum == KEY_SPACE )
 		{								  
@@ -274,7 +274,7 @@ void HUDMinModeChangedCallBack( IConVar *var, const char *pOldString, float flOl
 }
 ConVar cl_hud_minmode( "cl_hud_minmode", "0", FCVAR_ARCHIVE, "Set to 1 to turn on the advanced minimalist HUD mode.", HUDMinModeChangedCallBack );
 
-IClientMode *g_pClientMode = NULL;
+IClientMode *g_pClientMode = nullptr;
 
 // --------------------------------------------------------------------------------- //
 // CTFModeManager.
@@ -339,21 +339,21 @@ void CTFModeManager::LevelShutdown( void )
 //-----------------------------------------------------------------------------
 ClientModeTFNormal::ClientModeTFNormal()
 {
-	m_pMenuEngyBuild = NULL;
-	m_pMenuEngyDestroy = NULL;
-	m_pMenuSpyDisguise = NULL;
-	m_pEurekaTeleportMenu = NULL;
-	m_pMenuTauntSelection = NULL;
-	m_pGameUI = NULL;
-	m_pFreezePanel = NULL;
-	m_pQuickSwitch = NULL;
-	m_pInspectPanel = NULL;
+	m_pMenuEngyBuild = nullptr;
+	m_pMenuEngyDestroy = nullptr;
+	m_pMenuSpyDisguise = nullptr;
+	m_pEurekaTeleportMenu = nullptr;
+	m_pMenuTauntSelection = nullptr;
+	m_pGameUI = nullptr;
+	m_pFreezePanel = nullptr;
+	m_pQuickSwitch = nullptr;
+	m_pInspectPanel = nullptr;
 	m_wasConnectedLastUpdate = false;
 	m_lastServerIP = 0;
 	m_lastServerPort = 0;
-	m_lastServerName = NULL;
+	m_lastServerName = nullptr;
 	m_lastServerConnectTime = 0;
-	m_pTeamGoalTournament = NULL;
+	m_pTeamGoalTournament = nullptr;
 	
 #if !defined(NO_STEAM)
 	m_CallbackScreenshotRequested.Register( this, &ClientModeTFNormal::OnScreenshotRequested );
@@ -414,7 +414,7 @@ void ClientModeTFNormal::Init()
 
 	m_lastServerIP = 0;
 	m_lastServerPort = 0;
-	m_lastServerName = NULL;
+	m_lastServerName = nullptr;
 	m_lastServerConnectTime = 0;
 
 	m_flNextAllowedHighFiveHintTime = 0.0f;
@@ -425,8 +425,8 @@ void ClientModeTFNormal::Init()
 	CreateInterfaceFn gameUIFactory = g_GameUI.GetFactory();
 	if ( gameUIFactory )
 	{
-		m_pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, NULL );
-		if ( NULL != m_pGameUI )
+		m_pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, nullptr );
+		if ( nullptr != m_pGameUI )
 		{
 			// insert stats summary panel as the loading background dialog
 			CTFStatsSummaryPanel *pPanel = GStatsSummaryPanel();
@@ -740,7 +740,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 						}
 						else
 						{
-							const char *pszSound = NULL;
+							const char *pszSound = nullptr;
 
 							if ( ( RandomInt( 1, 100 ) <= 20 ) || ( pLocalPlayer->GetTeamNumber() < FIRST_GAME_TEAM ) )
 							{
@@ -772,7 +772,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 		if ( g_TF_PR )
 		{
 			pKeyValues->SetString( "player", g_TF_PR->GetPlayerName( idxPlayer ) );
-			const char *pText = NULL;
+			const char *pText = nullptr;
 			switch ( event->GetInt( "type" ) )
 			{
 			case POWERUP_BOTTLE_CRITBOOST: pText = "#TF_PVE_Player_UsedCritsBottle"; break;
@@ -782,7 +782,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 			case POWERUP_BOTTLE_BUILDINGS_INSTANT_UPGRADE: pText = "#TF_PVE_Player_UsedBuildingUpgrade"; break;
 			case POWERUP_BOTTLE_RADIUS_STEALTH: pText = "#TF_PVE_Player_UsedRadiusStealth"; break;
 			}
-			if ( pText != NULL )
+			if ( pText != nullptr )
 			{
 				PrintTextToChatPlayer( idxPlayer, pText, pKeyValues );
 			}
@@ -840,7 +840,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 				if ( m_lastServerName )
 				{
 					delete [] m_lastServerName;
-					m_lastServerName = NULL;
+					m_lastServerName = nullptr;
 				}
 
 				int hostnameLength = V_strlen( hostname )+1;
@@ -1287,7 +1287,7 @@ void ClientModeTFNormal::FireGameEvent( IGameEvent *event )
 					trace_t tr;
 					UTIL_TraceLine( vecStart, vecEnd, MASK_SOLID, pLocalPlayer, COLLISION_GROUP_NONE, &tr );
 
-					if ( !tr.startsolid && tr.m_pEnt != NULL && tr.m_pEnt == pHighFiveInitiator )
+					if ( !tr.startsolid && tr.m_pEnt != nullptr && tr.m_pEnt == pHighFiveInitiator )
 					{
 						IGameEvent *pEvent = gameeventmanager->CreateEvent( "show_annotation" );
 						if ( pEvent )
@@ -1623,7 +1623,7 @@ void ClientModeTFNormal::AskFavoriteOrBlacklist() const
 			ShowConfirmOptOutDialog( "#TF_Serverlist_Ask_Favorite_Title", "#TF_Serverlist_Ask_Favorite_Text", 
 				"#TF_Serverlist_Ask_Yes", "#TF_Serverlist_Ask_No", 
 				"#TF_ServerList_Ask_Favorite_Opt_Out", "cl_ask_favorite_opt_out", 
-				OnAskFavoriteDialogButtonPressed, NULL );
+				OnAskFavoriteDialogButtonPressed, nullptr );
 		}
 
 		// blacklist?
@@ -1651,7 +1651,7 @@ void ClientModeTFNormal::AskFavoriteOrBlacklist() const
 			ShowConfirmOptOutDialog( "#TF_Serverlist_Ask_Blacklist_Title", "#TF_Serverlist_Ask_Blacklist_Text", 
 				"#TF_Serverlist_Ask_Yes", "#TF_Serverlist_Ask_No",
 				"#TF_ServerList_Ask_Blacklist_Opt_Out", "cl_ask_blacklist_opt_out", 
-				OnAskBlacklistDialogButtonPressed, NULL );
+				OnAskBlacklistDialogButtonPressed, nullptr );
 		}
 	}
 }

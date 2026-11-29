@@ -293,7 +293,7 @@ void CTriggerCatapult::Spawn( void )
 
 	SetTransmitState( FL_EDICT_PVSCHECK );
 
-	m_hLaunchTarget = gEntList.FindEntityByName( NULL, m_strLaunchTarget );
+	m_hLaunchTarget = gEntList.FindEntityByName( nullptr, m_strLaunchTarget );
 
 	SetContextThink( &CTriggerCatapult::PlayerPassesTriggerFiltersThink, gpGlobals->curtime + 1.0f, s_szPlayerPassesTriggerFiltersThinkContext );
 }
@@ -323,7 +323,7 @@ void CTriggerCatapult::InputSetLaunchTarget( inputdata_t &in )
 {
 	m_strLaunchTarget = in.value.StringID();
 
-	m_hLaunchTarget = gEntList.FindEntityByName( NULL, m_strLaunchTarget );
+	m_hLaunchTarget = gEntList.FindEntityByName( nullptr, m_strLaunchTarget );
 }
 
 //-----------------------------------------------------------------------------
@@ -382,7 +382,7 @@ void CTriggerCatapult::LaunchThink( void )
 	}
 	else
 	{
-		SetThink( NULL );
+		SetThink( nullptr );
 	}
 }
 
@@ -395,7 +395,7 @@ void CTriggerCatapult::PlayerPassesTriggerFiltersThink( void )
 		if( pPlayer && pPlayer->IsAlive() )
 		{
 			m_bPlayersPassTriggerFilters = PassesTriggerFilters( pPlayer );
-			SetContextThink( NULL, TICK_NEVER_THINK, s_szPlayerPassesTriggerFiltersThinkContext ); //never test again
+			SetContextThink( nullptr, TICK_NEVER_THINK, s_szPlayerPassesTriggerFiltersThinkContext ); //never test again
 			return;
 		}
 	}

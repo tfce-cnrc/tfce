@@ -58,7 +58,7 @@ char *strrchrcount(char *string, int character, int count )
 			return string + i-1;
 		}
 	}
-	return 0;
+	return nullptr;
 }
 
 
@@ -212,9 +212,9 @@ void QCInfo::SyncToControls()
 CBrowseButton::CBrowseButton( vgui::Panel *pParent ) : BaseClass( pParent, "Browse Button", "...", pParent, "browse" )
 {	
 	SetParent( pParent );
-	pszStartingDirectory = NULL;
-	pszFileFilter = NULL;
-	pszTargetField = NULL;
+	pszStartingDirectory = nullptr;
+	pszFileFilter = nullptr;
+	pszTargetField = nullptr;
 }
 
 CBrowseButton::~CBrowseButton()
@@ -231,7 +231,7 @@ void CBrowseButton::SetCharVar( char **pVar, const char *pszNewText )
     if ( *pVar )
 	{
 		delete [] *pVar;
-		*pVar = NULL;
+		*pVar = nullptr;
 	}
 
 	if ( pszNewText )
@@ -264,7 +264,7 @@ const char *ParseKeyvalue( const char *pBuffer, char *key, char *value )
 {
 	char com_token[1024];
 
-	pBuffer = (const char *)ParseFile( pBuffer, com_token, NULL );
+	pBuffer = (const char *)ParseFile( pBuffer, com_token, nullptr );
 	if ( Q_strlen( com_token ) < MAX_KEYVALUE )
 	{
 		Q_strncpy( key, com_token, MAX_KEYVALUE );
@@ -277,7 +277,7 @@ const char *ParseKeyvalue( const char *pBuffer, char *key, char *value )
 		return pBuffer;
 	}
 
-	pBuffer = (const char *)ParseFile( pBuffer, com_token, NULL );
+	pBuffer = (const char *)ParseFile( pBuffer, com_token, nullptr );
 	if ( Q_strlen( com_token ) < MAX_KEYVALUE )
 	{
 		Q_strncpy( value, com_token, MAX_KEYVALUE );
@@ -359,7 +359,7 @@ CQCGenerator::CQCGenerator( vgui::Panel *pParent, const char *pszPath, const cha
 	while ( szSurfacePropContents )
 	{
 		szSurfacePropContents = ParseKeyvalue( szSurfacePropContents, key, value );
-		((ComboBox *)pSurfacePropDropDown)->AddItem( key, NULL );							
+		((ComboBox *)pSurfacePropDropDown)->AddItem( key, nullptr );							
 		while ( szSurfacePropContents )
 		{
 			szSurfacePropContents = ParseKeyvalue( szSurfacePropContents, key, value );
@@ -371,7 +371,7 @@ CQCGenerator::CQCGenerator( vgui::Panel *pParent, const char *pszPath, const cha
 	}	
     m_QCInfo_t.SyncToControls();
 
-	m_pLODEdit = 0;
+	m_pLODEdit = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -574,7 +574,7 @@ bool CQCGenerator::GenerateQCFile()
 	char szGamePath[MAX_PATH];
 	
 	char studiomdlPath[512];
-	g_pFullFileSystem->RelativePathToFullPath( "studiomdl.bat", NULL, studiomdlPath, sizeof( studiomdlPath ));
+	g_pFullFileSystem->RelativePathToFullPath( "studiomdl.bat", nullptr, studiomdlPath, sizeof( studiomdlPath ));
 
 	GetVConfigRegistrySetting( GAMEDIR_TOKEN, szGamePath, sizeof( szGamePath ) );	
 
@@ -694,7 +694,7 @@ void CQCGenerator::EditLOD()
 		if ( m_pLODEdit )
 		{
 			m_pLODEdit->MarkForDeletion();
-			m_pLODEdit = NULL;
+			m_pLODEdit = nullptr;
 		}
 		m_pLODEdit = new vgui::TextEntry( this, "Edit" );
 		m_pLODEdit->SendNewLine( true );

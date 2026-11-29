@@ -88,22 +88,22 @@ DECLARE_BUILD_FACTORY( CTFClassImage );
 //-----------------------------------------------------------------------------
 CTFHudPlayerClass::CTFHudPlayerClass( Panel *parent, const char *name ) : EditablePanel( parent, name )
 {
-	m_pClassImage = NULL;
-	m_pClassImageBG = NULL;
-	m_pSpyImage = NULL;
-	m_pSpyOutlineImage = NULL;
-	m_pPlayerModelPanel = NULL;
-	m_pPlayerModelPanelBG = NULL;
-	m_pCarryingWeaponPanel = NULL;
-	m_pCarryingLabel = NULL;
-	m_pCarryingOwnerLabel = NULL;
-	m_pCarryingBG = NULL;
+	m_pClassImage = nullptr;
+	m_pClassImageBG = nullptr;
+	m_pSpyImage = nullptr;
+	m_pSpyOutlineImage = nullptr;
+	m_pPlayerModelPanel = nullptr;
+	m_pPlayerModelPanelBG = nullptr;
+	m_pCarryingWeaponPanel = nullptr;
+	m_pCarryingLabel = nullptr;
+	m_pCarryingOwnerLabel = nullptr;
+	m_pCarryingBG = nullptr;
 
 	m_nTeam = TEAM_UNASSIGNED;
 	m_nClass = TF_CLASS_UNDEFINED;
 	m_nDisguiseTeam = TEAM_UNASSIGNED;
 	m_nDisguiseClass = TF_CLASS_UNDEFINED;
-	m_hDisguiseWeapon = NULL;
+	m_hDisguiseWeapon = nullptr;
 	m_flNextThink = 0.0f;
 
 	m_bUsePlayerModel = cl_hud_playerclass_use_playermodel.GetBool();
@@ -152,7 +152,7 @@ void CTFHudPlayerClass::ApplySchemeSettings( IScheme *pScheme )
 	m_nClass = TF_CLASS_UNDEFINED;
 	m_nDisguiseTeam = TEAM_UNASSIGNED;
 	m_nDisguiseClass = TF_CLASS_UNDEFINED;
-	m_hDisguiseWeapon = NULL;
+	m_hDisguiseWeapon = nullptr;
 	m_flNextThink = 0.0f;
 	m_nCloakLevel = 0;
 	m_nLoadoutPosition = LOADOUT_POSITION_PRIMARY;
@@ -261,7 +261,7 @@ void CTFHudPlayerClass::OnThink()
 		{
 			m_nDisguiseTeam = TEAM_UNASSIGNED;
 			m_nDisguiseClass = TF_CLASS_UNDEFINED;
-			m_hDisguiseWeapon = NULL;
+			m_hDisguiseWeapon = nullptr;
 		}
 
 		if ( m_bUsePlayerModel && m_pPlayerModelPanel && m_pPlayerModelPanelBG )
@@ -431,7 +431,7 @@ void CTFHudPlayerClass::UpdateModelPanel()
 		int nClass;
 		int nTeam;
 		int nItemSlot = m_nLoadoutPosition;
-		CEconItemView *pWeapon = NULL;
+		CEconItemView *pWeapon = nullptr;
 
 		bool bDisguised = pPlayer->m_Shared.InCond( TF_COND_DISGUISED );
 		if ( bDisguised )
@@ -442,7 +442,7 @@ void CTFHudPlayerClass::UpdateModelPanel()
 			if ( pPlayer->m_Shared.GetDisguiseWeapon() )
 			{
 				CAttributeContainer *pCont = pPlayer->m_Shared.GetDisguiseWeapon()->GetAttributeContainer();
-				pWeapon = pCont ? pCont->GetItem() : NULL;
+				pWeapon = pCont ? pCont->GetItem() : nullptr;
 				if ( pWeapon )
 				{
 					nItemSlot = pWeapon->GetStaticData()->GetLoadoutSlot( nClass );
@@ -486,7 +486,7 @@ void CTFHudPlayerClass::UpdateModelPanel()
 				continue;
 
 			CAttributeContainer *pCont		   = pItem->GetAttributeContainer();
-			CEconItemView		*pEconItemView = pCont ? pCont->GetItem() : NULL;
+			CEconItemView		*pEconItemView = pCont ? pCont->GetItem() : nullptr;
 
 			if ( pEconItemView && pEconItemView->IsValid() )
 			{
@@ -1034,7 +1034,7 @@ DECLARE_HUDELEMENT( CTFHudPlayerStatus );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CTFHudPlayerStatus::CTFHudPlayerStatus( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudPlayerStatus" ) 
+CTFHudPlayerStatus::CTFHudPlayerStatus( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudPlayerStatus" ) 
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

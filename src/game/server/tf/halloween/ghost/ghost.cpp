@@ -44,7 +44,7 @@ void CC_GhostSpawn( const CCommand& args )
 		{
 			// Raise the end position a little up off the floor, place the npc and drop him down
 			tr.endpos.z += 12;
-			entity->Teleport( &tr.endpos, NULL, NULL );
+			entity->Teleport( &tr.endpos, nullptr, nullptr );
 		}
 	}
 }
@@ -66,7 +66,7 @@ CGhost *SpawnGhost( const Vector &spot, const QAngle &angles, float lifetime )
 		return ghost;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -159,7 +159,7 @@ public:
 		m_stuckAnchor = me->GetAbsOrigin();
 		m_stuckTimer.Start( 1.0f );
 
-		me->GetVectors( &m_forward, NULL, NULL );
+		me->GetVectors( &m_forward, nullptr, nullptr );
 
 		DispatchParticleEffect( "ghost_appearation", me->WorldSpaceCenter(), me->GetAbsAngles() );
 
@@ -283,7 +283,7 @@ public:
 
 							// "stun by trigger" results in the Halloween "yikes" effects
 							int stunFlags = TF_STUN_LOSER_STATE | TF_STUN_BY_TRIGGER;
-							victim->m_Shared.StunPlayer( scareTime, speedReduction, stunFlags, NULL );
+							victim->m_Shared.StunPlayer( scareTime, speedReduction, stunFlags, nullptr );
 						}
 					}
 				}

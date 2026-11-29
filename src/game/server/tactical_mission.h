@@ -49,17 +49,17 @@ public:
 
 inline const CTacticalMissionZone *CTacticalMission::GetDeployZone( CBasePlayer *who ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 inline const CTacticalMissionZone *CTacticalMission::GetObjectiveZone( void ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 inline const CTacticalMissionZone *CTacticalMission::GetEnemyZone( void ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 

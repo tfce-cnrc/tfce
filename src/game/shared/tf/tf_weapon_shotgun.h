@@ -95,7 +95,7 @@ public:
 	void				Precache() override;
 	void		PrimaryAttack() override;
 	virtual void		SentryKilled( int iKills );
-	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) override;
 	bool		Deploy( void ) override;
 	int         GetCustomDamageType() const override;
 	int					GetCount( void );

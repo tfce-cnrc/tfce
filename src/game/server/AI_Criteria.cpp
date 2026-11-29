@@ -195,7 +195,7 @@ AI_Response::AI_Response()
 	m_szResponseName[0] = 0;
 	m_szMatchingRule[0] = 0;
 
-	m_pCriteria = NULL;
+	m_pCriteria = nullptr;
 	m_bApplyContextToWorld = false;
 }
 
@@ -203,7 +203,7 @@ AI_Response::AI_Response()
 //-----------------------------------------------------------------------------
 AI_Response::AI_Response( const AI_Response &from )
 {
-	m_pCriteria = NULL;
+	m_pCriteria = nullptr;
 	*this = from;
 }
 
@@ -213,7 +213,7 @@ AI_Response::AI_Response( const AI_Response &from )
 AI_Response::~AI_Response()
 {
 	delete m_pCriteria;
-	m_pCriteria = NULL;
+	m_pCriteria = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -230,7 +230,7 @@ AI_Response &AI_Response::operator=( const AI_Response &from )
 	V_strcpy_safe( m_szMatchingRule, from.m_szMatchingRule );
 
 	delete m_pCriteria;
-	m_pCriteria = NULL;
+	m_pCriteria = nullptr;
 
 	// Copy criteria.
 	if (from.m_pCriteria)
@@ -461,7 +461,7 @@ const char *SplitContext( const char *raw, char *key, int keylen, char *value, i
 	{
 		DevMsg( "SplitContext:  warning, ignoring context '%s', missing colon separator!\n", raw );
 		*key = *value = 0;
-		return NULL;
+		return nullptr;
 	}
 
 	int len = colon1 - raw;
@@ -497,5 +497,5 @@ const char *SplitContext( const char *raw, char *key, int keylen, char *value, i
 		value[ len ] = 0;
 	}
 
-	return last ? NULL : end + 1;
+	return last ? nullptr : end + 1;
 }

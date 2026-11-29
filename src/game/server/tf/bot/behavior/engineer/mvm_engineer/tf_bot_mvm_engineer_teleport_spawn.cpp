@@ -55,7 +55,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerTeleportSpawn::Update( CTFBot *me, float
 		Vector origin = m_hintEntity->GetAbsOrigin();
 		origin.z += 10.f; // move up off the around a little bit to prevent the engineer from getting stuck in the ground
 
-		me->Teleport( &origin, &angles, NULL );
+		me->Teleport( &origin, &angles, nullptr );
 
 		CPVSFilter filter( origin );
 		TE_TFParticleEffect( filter, 0.0, "teleported_blue", origin, vec3_angle );

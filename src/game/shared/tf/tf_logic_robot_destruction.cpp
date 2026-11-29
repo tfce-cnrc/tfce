@@ -118,7 +118,7 @@ void CTFRobotDestruction_RobotSpawn::Activate()
 	}
 
 	// Make sure the group exists
-	CBaseEntity *pEnt = gEntList.FindEntityByName( NULL, m_spawnData.m_pszGroupName );
+	CBaseEntity *pEnt = gEntList.FindEntityByName( nullptr, m_spawnData.m_pszGroupName );
 	CTFRobotDestruction_RobotGroup *pGroup  = dynamic_cast<CTFRobotDestruction_RobotGroup*>( pEnt );
 	if ( pEnt != pGroup )
 	{
@@ -144,7 +144,7 @@ void CTFRobotDestruction_RobotSpawn::Activate()
 	}
 
 	// Make sure the path exists
-	pEnt = gEntList.FindEntityByName( NULL, m_spawnData.m_pszPathName );
+	pEnt = gEntList.FindEntityByName( nullptr, m_spawnData.m_pszPathName );
 	CPathTrack *pPath = dynamic_cast< CPathTrack * >( pEnt );
 	if ( pPath != pEnt )
 	{
@@ -156,7 +156,7 @@ void CTFRobotDestruction_RobotSpawn::Activate()
 		AssertMsg( 0, "%s", pszMsg );
 		Warning( "%s", pszMsg );
 	}
-	else if ( pEnt == NULL )
+	else if ( pEnt == nullptr )
 	{ 
 		const char *pszMsg = CFmtStr( "%s specified '%s' as its first path, but %s doesn't exist"
 									, STRING( GetEntityName() )
@@ -173,14 +173,14 @@ void CTFRobotDestruction_RobotSpawn::Activate()
 
 void CTFRobotDestruction_RobotSpawn::SpawnRobot()
 {
-	if ( m_hGroup.Get() == NULL )
+	if ( m_hGroup.Get() == nullptr )
 	{
 		Assert(0);
 		Warning( "Spawnpoint '%s' tried to spawn a robot, but group name '%s' didnt find any groups!\n", STRING(GetEntityName()), m_spawnData.m_pszGroupName );
 		return;
 	}
 
-	if ( m_hRobot == NULL )
+	if ( m_hRobot == nullptr )
 	{
 		m_hRobot = assert_cast< CTFRobotDestruction_Robot* >( CreateEntityByName( "tf_robot_destruction_robot" ) );
 		m_hRobot->SetModel( g_RobotData[ m_spawnData.m_eType ]->GetStringData( RobotData_t::MODEL_KEY ) );
@@ -212,7 +212,7 @@ void CTFRobotDestruction_RobotSpawn::OnRobotKilled()
 
 void CTFRobotDestruction_RobotSpawn::ClearRobot()
 {
-	m_hRobot = NULL;
+	m_hRobot = nullptr;
 }
 
 void CTFRobotDestruction_RobotSpawn::Precache()
@@ -332,7 +332,7 @@ void CTFRobotDestruction_RobotGroup::RemoveFromGroup( CTFRobotDestruction_RobotS
 {
 	Assert( m_vecSpawns.Find( pSpawn ) != m_vecSpawns.InvalidIndex() );
 
-	pSpawn->SetGroup( NULL );
+	pSpawn->SetGroup( nullptr );
 	m_vecSpawns.FindAndRemove( pSpawn );
 }
 
@@ -444,12 +444,12 @@ int CTFRobotDestruction_RobotGroup::GetNumAliveBots() const
 
 void CTFRobotDestruction_RobotGroup::StopRespawnTimer()
 {
-	SetContextThink( NULL, TICK_NEVER_THINK, GROUP_RESPAWN_CONTEXT );
+	SetContextThink( nullptr, TICK_NEVER_THINK, GROUP_RESPAWN_CONTEXT );
 }
 
 void CTFRobotDestruction_RobotGroup::StartRespawnTimerIfNeeded( CTFRobotDestruction_RobotGroup *pMasterGroup )
 {
-	bool bIsMaster = pMasterGroup == this || pMasterGroup == NULL;
+	bool bIsMaster = pMasterGroup == this || pMasterGroup == nullptr;
 
 	// We're already thinking and we're the master
 	if ( GetNextThink( GROUP_RESPAWN_CONTEXT ) != TICK_NEVER_THINK && bIsMaster )
@@ -540,7 +540,7 @@ void CTFRobotDestruction_RobotGroup::SetDormant( bool bDormant )
 
 static CTFRobotDestruction_RobotGroup * GetLowestAlive( const CUtlVector < CTFRobotDestruction_RobotGroup * >& vecGroups )
 {
-	CTFRobotDestruction_RobotGroup *pLowest = NULL;
+	CTFRobotDestruction_RobotGroup *pLowest = nullptr;
 	FOR_EACH_VEC( vecGroups, i )
 	{
 		CTFRobotDestruction_RobotGroup *pGroup = vecGroups[i];
@@ -548,7 +548,7 @@ static CTFRobotDestruction_RobotGroup * GetLowestAlive( const CUtlVector < CTFRo
 		if ( pGroup->GetNumAliveBots() == 0 )
 			continue;
 
-		if ( pLowest == NULL || pGroup->GetGroupNumber() < pLowest->GetGroupNumber() )
+		if ( pLowest == nullptr || pGroup->GetGroupNumber() < pLowest->GetGroupNumber() )
 		{
 			pLowest = pGroup;
 		}
@@ -559,7 +559,7 @@ static CTFRobotDestruction_RobotGroup * GetLowestAlive( const CUtlVector < CTFRo
 
 static CTFRobotDestruction_RobotGroup * GetHighestDead( const CUtlVector < CTFRobotDestruction_RobotGroup * >& vecGroups )
 {
-	CTFRobotDestruction_RobotGroup *pHighest = NULL;
+	CTFRobotDestruction_RobotGroup *pHighest = nullptr;
 	FOR_EACH_VEC( vecGroups, i )
 	{
 		CTFRobotDestruction_RobotGroup *pGroup = vecGroups[i];
@@ -567,7 +567,7 @@ static CTFRobotDestruction_RobotGroup * GetHighestDead( const CUtlVector < CTFRo
 		if ( pGroup->GetNumAliveBots() > 0 )
 			continue;
 
-		if ( pHighest == NULL || pGroup->GetGroupNumber() > pHighest->GetGroupNumber() )
+		if ( pHighest == nullptr || pGroup->GetGroupNumber() > pHighest->GetGroupNumber() )
 		{
 			pHighest = pGroup;
 		}
@@ -620,7 +620,7 @@ CTFRobotDestructionLogic::~CTFRobotDestructionLogic()
 {
 	Assert( m_sCTFRobotDestructionLogic == this );
 	if ( m_sCTFRobotDestructionLogic == this )
-		m_sCTFRobotDestructionLogic = NULL;
+		m_sCTFRobotDestructionLogic = nullptr;
 
 #ifdef GAME_DLL
 	m_mapRateLimitedSounds.PurgeAndDeleteElements();
@@ -786,7 +786,7 @@ int CTFRobotDestructionLogic::ApproachTeamTargetScore( int nTeam, int nApproachS
 			{
 				m_OnRedLeaveMaxPoints.FireOutput( this, this );
 				m_flRedFinaleEndTime = FLT_MAX;
-				SetContextThink( NULL, 0.f, "RedWin" );
+				SetContextThink( nullptr, 0.f, "RedWin" );
 				if ( m_flBlueFinaleEndTime == FLT_MAX )
 				{
 					CUtlVector< CTFPlayer* > vecAllPlayers;
@@ -803,7 +803,7 @@ int CTFRobotDestructionLogic::ApproachTeamTargetScore( int nTeam, int nApproachS
 			{
 				m_OnBlueLeaveMaxPoints.FireOutput( this, this );
 				m_flBlueFinaleEndTime = FLT_MAX;
-				SetContextThink( NULL, 0.f, "BlueWin" );
+				SetContextThink( nullptr, 0.f, "BlueWin" );
 				if ( m_flRedFinaleEndTime == FLT_MAX )
 				{
 					CUtlVector< CTFPlayer* > vecAllPlayers;
@@ -897,7 +897,7 @@ void CTFRobotDestructionLogic::ScorePoints( int nTeam, int nPoints, RDScoreMetho
 	// Earn 1 score point for every 10 bonus points
 	if ( pPlayer && nPoints > 0 )
 	{
-		CTF_GameStats.Event_PlayerAwardBonusPoints( pPlayer, NULL, ( nPoints ) );
+		CTF_GameStats.Event_PlayerAwardBonusPoints( pPlayer, nullptr, ( nPoints ) );
 	}
 
 	// Possibly have the announcer speak about how close the team is to winning if the
@@ -956,7 +956,7 @@ CTFRobotDestructionLogic* CTFRobotDestructionLogic::GetRobotDestructionLogic()
 	return m_sCTFRobotDestructionLogic;
 }
 
-CTFRobotDestructionLogic* CTFRobotDestructionLogic::m_sCTFRobotDestructionLogic = NULL;
+CTFRobotDestructionLogic* CTFRobotDestructionLogic::m_sCTFRobotDestructionLogic = nullptr;
 
 							   
 void CTFRobotDestructionLogic::PlaySoundInfoForScoreEvent( CTFPlayer* pPlayer, bool bPositive, int nNewScore, int nTeam, RDScoreMethod_t eMethod )
@@ -969,7 +969,7 @@ void CTFRobotDestructionLogic::PlaySoundInfoForScoreEvent( CTFPlayer* pPlayer, b
 	EmitSound_t params;
 	float soundlen = 0;
 	params.m_flSoundTime = 0;
-	params.m_pSoundName = NULL;
+	params.m_pSoundName = nullptr;
 	params.m_pflSoundDuration = &soundlen;
 
 	switch ( eMethod )
@@ -1147,7 +1147,7 @@ CTFRobotDestruction_Robot* CTFRobotDestructionLogic::IterateRobots( CTFRobotDest
 		return m_vecRobots.Head();
 	// Found, but at the end?  Return NULL
 	if ( (nIndex + 1) >= m_vecRobots.Count() )
-		return NULL;
+		return nullptr;
 	// Return the next
 	return m_vecRobots[ nIndex + 1 ];
 }
@@ -1524,7 +1524,7 @@ void CRobotDestructionVaultTrigger::EndTouch(CBaseEntity *pOther)
 	// Last guy stopped touching us.  Stop thinking
 	if ( m_hTouchingEntities.Count() == 0 )
 	{
-		SetContextThink( NULL, 0, ADD_POINTS_CONTEXT );
+		SetContextThink( nullptr, 0, ADD_POINTS_CONTEXT );
 	}
 
 	// Force the stealing player to drop the flag if they didnt steal enough points

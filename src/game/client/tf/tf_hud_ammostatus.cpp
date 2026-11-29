@@ -45,7 +45,7 @@ static ConVar hud_low_ammo_warning_max_pos_adjust( "hud_lowammowarning_maxposadj
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTFHudWeaponAmmo::CTFHudWeaponAmmo( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudWeaponAmmo" ) 
+CTFHudWeaponAmmo::CTFHudWeaponAmmo( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudWeaponAmmo" ) 
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -57,16 +57,16 @@ CTFHudWeaponAmmo::CTFHudWeaponAmmo( const char *pElementName ) : CHudElement( pE
 	hudlcd->SetGlobalStat( "(weapon_print_name)", "" );
 	hudlcd->SetGlobalStat( "(weapon_name)", "" );
 
-	m_pInClip = NULL;
-	m_pInClipShadow = NULL;
-	m_pInReserve = NULL;
-	m_pInReserveShadow = NULL;
-	m_pNoClip = NULL;
-	m_pNoClipShadow = NULL;
+	m_pInClip = nullptr;
+	m_pInClipShadow = nullptr;
+	m_pInReserve = nullptr;
+	m_pInReserveShadow = nullptr;
+	m_pNoClip = nullptr;
+	m_pNoClipShadow = nullptr;
 
 	m_nAmmo	= -1;
 	m_nAmmo2 = -1;
-	m_hCurrentActiveWeapon = NULL;
+	m_hCurrentActiveWeapon = nullptr;
 	m_flNextThink = 0.0f;
 
 	RegisterForRenderGroup( "inspect_panel" );
@@ -108,7 +108,7 @@ void CTFHudWeaponAmmo::ApplySchemeSettings( IScheme *pScheme )
 
 	m_nAmmo	= -1;
 	m_nAmmo2 = -1;
-	m_hCurrentActiveWeapon = NULL;
+	m_hCurrentActiveWeapon = nullptr;
 	m_flNextThink = 0.0f;
 
 	UpdateAmmoLabels( false, false, false );

@@ -122,7 +122,7 @@ void C_EnvProjectedTexture::UpdateLight( bool bForceUpdate )
 	Vector vForward, vRight, vUp, vPos = GetAbsOrigin();
 	FlashlightState_t state;
 
-	if ( m_hTargetEntity != NULL )
+	if ( m_hTargetEntity != nullptr )
 	{
 		if ( m_bCameraSpace )
 		{
@@ -204,7 +204,7 @@ void C_EnvProjectedTexture::UpdateLight( bool bForceUpdate )
 	}
 	else
 	{
-		if ( m_hTargetEntity != NULL || bForceUpdate == true )
+		if ( m_hTargetEntity != nullptr || bForceUpdate == true )
 		{
 			g_pClientShadowMgr->UpdateFlashlightState( m_LightHandle, state );
 		}
@@ -216,7 +216,7 @@ void C_EnvProjectedTexture::UpdateLight( bool bForceUpdate )
 	}
 	else
 	{
-		g_pClientShadowMgr->SetFlashlightTarget( m_LightHandle, NULL );
+		g_pClientShadowMgr->SetFlashlightTarget( m_LightHandle, nullptr );
 	}
 
 	g_pClientShadowMgr->SetFlashlightLightWorld( m_LightHandle, m_bLightWorld );

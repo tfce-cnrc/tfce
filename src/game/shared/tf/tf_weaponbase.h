@@ -307,7 +307,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	void UpdateOnRemove( void ) override;
 	bool CanHolster( void ) const override;
 	virtual void StartHolsterAnim( void );
-	bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) override;
 	bool Deploy( void ) override;
 	bool ForceWeaponSwitch() const OVERRIDE;
 	void Detach( void ) override;
@@ -453,8 +453,8 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	virtual void	WeaponRegenerate( void );
 
 	// Muzzleflashes
-	virtual const char *GetMuzzleFlashEffectName_3rd( void ) { return NULL; }
-	virtual const char *GetMuzzleFlashEffectName_1st( void ) { return NULL; }
+	virtual const char *GetMuzzleFlashEffectName_3rd( void ) { return nullptr; }
+	virtual const char *GetMuzzleFlashEffectName_1st( void ) { return nullptr; }
 	virtual const char *GetMuzzleFlashModel( void );
 	virtual float	GetMuzzleFlashModelLifetime( void );
 	virtual const char *GetMuzzleFlashParticleEffect( void );
@@ -468,7 +468,7 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	void		ReapplyProvision( void ) override;
 	virtual float		GetSpeedMod( void ) { return 1.f; };
 
-	virtual bool		CanFireCriticalShot( bool bIsHeadshot = false, CBaseEntity *pTarget = NULL );
+	virtual bool		CanFireCriticalShot( bool bIsHeadshot = false, CBaseEntity *pTarget = nullptr );
 	virtual bool		CanFireRandomCriticalShot( float flCritChance );
 
 	char const	*GetShootSound( int iIndex ) const override;

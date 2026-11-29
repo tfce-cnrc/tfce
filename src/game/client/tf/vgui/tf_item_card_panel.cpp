@@ -72,7 +72,7 @@ void CRepeatingContainer::ApplySettings( KeyValues *inResourceData )
 		}
 	}
 
-	const char *pszSpacingMethod = inResourceData->GetString( "spacing_method", NULL );
+	const char *pszSpacingMethod = inResourceData->GetString( "spacing_method", nullptr );
 	if ( pszSpacingMethod )
 	{
 		// Figure out how we're going to layout all these panels
@@ -140,25 +140,25 @@ DECLARE_BUILD_FACTORY( CTFItemCardPanel );
 //-----------------------------------------------------------------------------
 CTFItemCardPanel::CTFItemCardPanel( Panel *pParent, const char *pszName )
 	: BaseClass( pParent, pszName )
-	, m_pItem( NULL )
+	, m_pItem( nullptr )
 	, m_bAllControlsValid( false )
 	, m_bPinned( false )
-	, m_pDropShadow( NULL )
-	, m_pCardTop( NULL )
-	, m_pItemModel( NULL )
-	, m_pNameContainer( NULL )
-	, m_pItemName( NULL )
-	, m_pInfoContainer( NULL )
-	, m_pClassLabel( NULL )
-	, m_pClassIconContainer( NULL )
-	, m_pTypeLabel( NULL )
-	, m_pTypeLabelValue( NULL )
-	, m_pExteriorLabel( NULL )
-	, m_pExteriorLabelValue( NULL )
-	, m_pBottomContainer( NULL )
-	, m_pBottomScrollingContainer( NULL )
-	, m_pAttribsLabel( NULL )
-	, m_pEquipSlotLabel( NULL )
+	, m_pDropShadow( nullptr )
+	, m_pCardTop( nullptr )
+	, m_pItemModel( nullptr )
+	, m_pNameContainer( nullptr )
+	, m_pItemName( nullptr )
+	, m_pInfoContainer( nullptr )
+	, m_pClassLabel( nullptr )
+	, m_pClassIconContainer( nullptr )
+	, m_pTypeLabel( nullptr )
+	, m_pTypeLabelValue( nullptr )
+	, m_pExteriorLabel( nullptr )
+	, m_pExteriorLabelValue( nullptr )
+	, m_pBottomContainer( nullptr )
+	, m_pBottomScrollingContainer( nullptr )
+	, m_pAttribsLabel( nullptr )
+	, m_pEquipSlotLabel( nullptr )
 {
 	m_pDropShadow = new ImagePanel( pParent, "ItemCardShadow" );
 	m_pDropShadow->SetVisible( false );
@@ -171,7 +171,7 @@ CTFItemCardPanel::CTFItemCardPanel( Panel *pParent, const char *pszName )
 CTFItemCardPanel::~CTFItemCardPanel()
 {
 	m_pDropShadow->MarkForDeletion();
-	m_pDropShadow = NULL;
+	m_pDropShadow = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -181,12 +181,12 @@ template < class T >
 T* CTFItemCardPanel::FindAndVerifyControl( Panel* pParent, const char* pszPanelName )
 {
 	if ( !m_bAllControlsValid )
-		return NULL;
+		return nullptr;
 
 	// Find the panel
 	T* pChild = pParent->FindControl< T >( pszPanelName, true );
 	// Make sure it's still there
-	m_bAllControlsValid &= pChild != NULL;
+	m_bAllControlsValid &= pChild != nullptr;
 
 	return pChild;
 }
@@ -494,12 +494,12 @@ void CTFItemCardPanel::LoadResFileForCurrentItem()
 	m_pItemName = FindAndVerifyControl< Label >( m_pNameContainer, "ItemNameLabel" );
 
 	// TF2's layout has a grade overlay and label, which items no longer have
-	Panel *pGradeOverlay = m_pMainContainer ? m_pMainContainer->FindChildByName( "RarityBackgroundOverlay" ) : NULL;
+	Panel *pGradeOverlay = m_pMainContainer ? m_pMainContainer->FindChildByName( "RarityBackgroundOverlay" ) : nullptr;
 	if ( pGradeOverlay )
 	{
 		pGradeOverlay->SetVisible( false );
 	}
-	Panel *pGradeLabel = m_pNameContainer ? m_pNameContainer->FindChildByName( "ItemRarityLabel" ) : NULL;
+	Panel *pGradeLabel = m_pNameContainer ? m_pNameContainer->FindChildByName( "ItemRarityLabel" ) : nullptr;
 	if ( pGradeLabel )
 	{
 		pGradeLabel->SetVisible( false );
@@ -523,10 +523,10 @@ void CTFItemCardPanel::LoadResFileForCurrentItem()
 //-----------------------------------------------------------------------------
 CItemCardPanelToolTip::CItemCardPanelToolTip( Panel *parent, const char *text ) 
 : BaseTooltip( parent, text )
-, m_pMouseOverItemPanel( NULL )
+, m_pMouseOverItemPanel( nullptr )
 , m_iPositioningStrategy( IPTTP_BOTTOM_SIDE )
 {
-	m_hCurrentPanel = NULL;
+	m_hCurrentPanel = nullptr;
 	SetTooltipDelay( 100 );
 }
 
@@ -656,6 +656,6 @@ void CItemCardPanelToolTip::HideTooltip()
 	if ( m_hCurrentPanel )
 	{
 		m_hCurrentPanel.Get()->PostActionSignal( new KeyValues("ItemPanelExited") );
-		m_hCurrentPanel = NULL;
+		m_hCurrentPanel = nullptr;
 	}
 }

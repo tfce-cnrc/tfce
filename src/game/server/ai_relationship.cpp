@@ -34,11 +34,11 @@ public:
 	void Activate() override;
 
 	void SetActive( bool bActive );
-	void ChangeRelationships( int disposition, int iReverting, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
+	void ChangeRelationships( int disposition, int iReverting, CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr );
 
-	void ApplyRelationship( CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
-	void RevertRelationship( CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
-	void RevertToDefaultRelationship( CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL );
+	void ApplyRelationship( CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr );
+	void RevertRelationship( CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr );
+	void RevertToDefaultRelationship( CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr );
 
 	void UpdateOnRemove() override;
 	void OnRestore() override;
@@ -314,7 +314,7 @@ CBaseEntity *CAI_Relationship::FindEntityForProceduralName( string_t iszName, CB
 	if ( iszName == AllocPooledString( CALLER_KEYNAME ) )
 		return pCaller;
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -324,11 +324,11 @@ CBaseEntity *CAI_Relationship::FindEntityForProceduralName( string_t iszName, CB
 //-----------------------------------------------------------------------------
 void CAI_Relationship::DiscloseNPCLocation( CBaseCombatCharacter *pSubject, CBaseCombatCharacter *pTarget )
 {
-	if ( pSubject == NULL || pTarget == NULL )
+	if ( pSubject == nullptr || pTarget == nullptr )
 		return;
 
 	CAI_BaseNPC *pNPC = pSubject->MyNPCPointer();
-	if ( pNPC != NULL )
+	if ( pNPC != nullptr )
 	{
 		pNPC->UpdateEnemyMemory( pTarget, pTarget->GetAbsOrigin() );
 	}

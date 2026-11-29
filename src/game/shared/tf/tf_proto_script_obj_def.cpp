@@ -32,19 +32,19 @@ const char* g_pszProtoDefFile = "scripts/protodefs/proto_defs.vpd";
 const char* g_pszProtoLocFileName = "resource/tf_proto_obj_defs_english.txt";
 
 #ifdef CLIENT_DLL
-ProtoDefTypeDesc_t g_ProtoDefTypeDescs[] = { { "Quest Map Node",		false, NULL },
-											 { "Quest Map",				false, NULL },
-											 { "Quest Theme",			false, NULL },
-											 { "Quest Map Region",		false, NULL },
-											 { "Quest",					false, NULL },
-											 { "Quest Objective",		false, NULL },
-											 { "Paintkit Variable",		false, NULL },
-											 { "Paintkit Operation",	false, NULL },
-											 { "Paintkit Item Def",		false, NULL },
-											 { "Paintkit Def",			false, NULL },
-											 { "Header",				false, NULL },
-											 { "Quest Map Store Item",	false, NULL },
-											 { "Quest Map Star Type",	false, NULL } };
+ProtoDefTypeDesc_t g_ProtoDefTypeDescs[] = { { "Quest Map Node",		false, nullptr },
+											 { "Quest Map",				false, nullptr },
+											 { "Quest Theme",			false, nullptr },
+											 { "Quest Map Region",		false, nullptr },
+											 { "Quest",					false, nullptr },
+											 { "Quest Objective",		false, nullptr },
+											 { "Paintkit Variable",		false, nullptr },
+											 { "Paintkit Operation",	false, nullptr },
+											 { "Paintkit Item Def",		false, nullptr },
+											 { "Paintkit Def",			false, nullptr },
+											 { "Header",				false, nullptr },
+											 { "Quest Map Store Item",	false, nullptr },
+											 { "Quest Map Star Type",	false, nullptr } };
 
 static_assert( ARRAYSIZE( g_ProtoDefTypeDescs ) == ProtoDefTypes_ARRAYSIZE );
 #endif
@@ -224,7 +224,7 @@ void SpewFieldID( const CMsgFieldID& fieldID, const google::protobuf::Message* p
 			if ( !pNewMsg )
 			{
 				Assert( false );
-				pMsg = NULL;
+				pMsg = nullptr;
 				return;
 			}
 			pMsg = pNewMsg;
@@ -293,7 +293,7 @@ const google::protobuf::FieldDescriptor* GetMergingKeyField( const google::proto
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 void GetMessageHierarchyFromFieldID( const CMsgFieldID& startingFieldID, const google::protobuf::Message* pStartingMsg, ProtoMessageHierarchyVector_t& root )
@@ -319,7 +319,7 @@ void GetMessageHierarchyFromFieldID( const CMsgFieldID& startingFieldID, const g
 		}
 		else
 		{
-			pMsgNode->m_pMsg = NULL;
+			pMsgNode->m_pMsg = nullptr;
 		}
 	}
 }
@@ -580,8 +580,8 @@ int GetRepeatedIndexForInheritedMessage( const google::protobuf::Message* pMsgTo
 
 CProtoBufScriptObjectDefinitionManager* GetProtoScriptObjDefManager()
 {
-	static CProtoBufScriptObjectDefinitionManager* s_pMgr = NULL;
-	if ( s_pMgr == NULL )
+	static CProtoBufScriptObjectDefinitionManager* s_pMgr = nullptr;
+	if ( s_pMgr == nullptr )
 	{
 		s_pMgr = new CProtoBufScriptObjectDefinitionManager();
 	}
@@ -656,7 +656,7 @@ void CProtoBufScriptObjectDefinitionManager::RemoveWarPaintNameSuffixes()
 	FOR_EACH_MAP_FAST( mapDefs, i )
 	{
 		const char *pszToken = assert_cast< const CPaintKitDefinition * >( mapDefs[i] )->GetDescriptionToken();
-		const wchar_t *pwszName = pszToken && *pszToken ? g_pVGuiLocalize->Find( pszToken ) : NULL;
+		const wchar_t *pwszName = pszToken && *pszToken ? g_pVGuiLocalize->Find( pszToken ) : nullptr;
 		if ( !pwszName )
 			continue;
 
@@ -667,7 +667,7 @@ void CProtoBufScriptObjectDefinitionManager::RemoveWarPaintNameSuffixes()
 		wchar_t wszName[ 256 ];
 		V_wcsncpy( wszName, pwszName, sizeof( wszName ) );
 		wszName[ Min( nLen - nSuffixLen, (int)V_ARRAYSIZE( wszName ) - 1 ) ] = L'\0';
-		g_pVGuiLocalize->AddString( pszToken, wszName, NULL );
+		g_pVGuiLocalize->AddString( pszToken, wszName, nullptr );
 	}
 }
 #endif
@@ -859,7 +859,7 @@ IProtoBufScriptObjectDefinition* CProtoBufScriptObjectDefinitionManager::GetMuta
 		return mapType[ idx ];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 void CProtoBufScriptObjectDefinitionManager::InsertObjectIntoMap( IProtoBufScriptObjectDefinition* pObject )
@@ -913,7 +913,7 @@ const ::google::protobuf::Message* GetSubMessage( const ::google::protobuf::Mess
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 ::google::protobuf::Message* GetMutableSubMessage( ::google::protobuf::Message* pMsg,
@@ -934,7 +934,7 @@ const ::google::protobuf::Message* GetSubMessage( const ::google::protobuf::Mess
 		Assert( false );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 ::google::protobuf::Message* AddSubMessage( ::google::protobuf::Message* pMsg, const ::google::protobuf::FieldDescriptor *pField )

@@ -23,7 +23,7 @@ using namespace vgui;
 CTFOptionsSubMouse::CTFOptionsSubMouse( Panel *pParent )
 	: BaseClass( pParent, "OptionsSubMouse", "resource/ui/menus/OptionsSubMouse.res" )
 {
-	m_pReverseMouse = NULL;
+	m_pReverseMouse = nullptr;
 }
 
 void CTFOptionsSubMouse::ApplySchemeSettings( IScheme *pScheme )
@@ -76,8 +76,8 @@ enum
 CTFOptionsSubAudio::CTFOptionsSubAudio( Panel *pParent )
 	: BaseClass( pParent, "OptionsSubAudio", "resource/ui/menus/OptionsSubAudio.res" )
 {
-	m_pSoundQuality = NULL;
-	m_pCaptions = NULL;
+	m_pSoundQuality = nullptr;
+	m_pCaptions = nullptr;
 }
 
 void CTFOptionsSubAudio::ApplySchemeSettings( IScheme *pScheme )
@@ -177,10 +177,10 @@ CTFOptionsSubVoice::CTFOptionsSubVoice( Panel *pParent )
 {
 	m_pVoiceTweak = engine->GetVoiceTweakAPI();
 	m_bTestingMic = false;
-	m_pMicVolume = NULL;
-	m_pMicBoost = NULL;
-	m_pMicMeter = NULL;
-	m_pTestMicButton = NULL;
+	m_pMicVolume = nullptr;
+	m_pMicBoost = nullptr;
+	m_pMicMeter = nullptr;
+	m_pTestMicButton = nullptr;
 	m_flStartMicVolume = 1.0f;
 	m_bStartMicBoost = false;
 
@@ -201,13 +201,13 @@ void CTFOptionsSubVoice::ApplySchemeSettings( IScheme *pScheme )
 	{
 		m_pMicVolume->SetRange( 0, 100 );
 		m_pMicVolume->AddActionSignalTarget( this );
-		m_pMicVolume->SetEnabled( m_pVoiceTweak != NULL );
+		m_pMicVolume->SetEnabled( m_pVoiceTweak != nullptr );
 	}
 
 	m_pMicBoost = dynamic_cast< CTFCvarCheckButton * >( FindChildByName( "MicBoost" ) );
 	if ( m_pMicBoost )
 	{
-		m_pMicBoost->SetEnabled( m_pVoiceTweak != NULL );
+		m_pMicBoost->SetEnabled( m_pVoiceTweak != nullptr );
 	}
 
 	m_pMicMeter = dynamic_cast< ContinuousProgressBar * >( FindChildByName( "MicMeter" ) );
@@ -219,7 +219,7 @@ void CTFOptionsSubVoice::ApplySchemeSettings( IScheme *pScheme )
 	m_pTestMicButton = dynamic_cast< Button * >( FindChildByName( "TestMicButton" ) );
 	if ( m_pTestMicButton )
 	{
-		m_pTestMicButton->SetEnabled( m_pVoiceTweak != NULL );
+		m_pTestMicButton->SetEnabled( m_pVoiceTweak != nullptr );
 	}
 }
 
@@ -386,8 +386,8 @@ void CTFOptionsSubVoice::EndMicTest()
 CTFOptionsSubMultiplayer::CTFOptionsSubMultiplayer( Panel *pParent )
 	: BaseClass( pParent, "OptionsSubMultiplayer", "resource/ui/menus/OptionsSubMultiplayer.res" )
 {
-	m_pSprayList = NULL;
-	m_pSprayPreview = NULL;
+	m_pSprayList = nullptr;
+	m_pSprayPreview = nullptr;
 	m_bRefreshing = false;
 }
 
@@ -523,7 +523,7 @@ void CTFOptionsSubMultiplayer::RefreshSprayList( const char *pszSelect )
 	int nSelect = 0;
 	FOR_EACH_VEC( m_vecSprays, i )
 	{
-		m_pSprayList->AddItem( m_vecSprays[i].Get(), NULL );
+		m_pSprayList->AddItem( m_vecSprays[i].Get(), nullptr );
 		if ( pszSelect && !V_stricmp( m_vecSprays[i].Get(), pszSelect ) )
 		{
 			nSelect = i;
@@ -541,10 +541,10 @@ void CTFOptionsSubMultiplayer::RefreshSprayList( const char *pszSelect )
 const char *CTFOptionsSubMultiplayer::GetSelectedSpray()
 {
 	if ( !m_pSprayList )
-		return NULL;
+		return nullptr;
 
 	int nRow = m_pSprayList->GetActiveItem();
-	return m_vecSprays.IsValidIndex( nRow ) ? m_vecSprays[nRow].Get() : NULL;
+	return m_vecSprays.IsValidIndex( nRow ) ? m_vecSprays[nRow].Get() : nullptr;
 }
 
 void CTFOptionsSubMultiplayer::UpdateSprayPreview()

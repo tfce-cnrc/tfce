@@ -31,7 +31,7 @@ ActionResult< CMerasmus >	CMerasmusAttack::OnStart( CMerasmus *me, Action< CMera
 
 	m_attackTimer.Invalidate();
 
-	m_attackTarget = NULL;
+	m_attackTarget = nullptr;
 	m_attackTargetFocusTimer.Start( 0.f );
 
 	RandomGrenadeTimer();
@@ -67,7 +67,7 @@ bool CMerasmusAttack::IsPotentiallyChaseable( CMerasmus *me, CTFPlayer *victim )
 		return false;
 	}
 
-	if ( victim->GetGroundEntity() != NULL )
+	if ( victim->GetGroundEntity() != nullptr )
 	{
 		Vector victimAreaPos;
 		victimArea->GetClosestPointOnArea( victim->GetAbsOrigin(), &victimAreaPos );
@@ -104,7 +104,7 @@ void CMerasmusAttack::SelectVictim( CMerasmus *me )
 	}
 
 	// pick a new victim to chase
-	CTFPlayer *newVictim = NULL;
+	CTFPlayer *newVictim = nullptr;
 	CUtlVector< CTFPlayer * > playerVector;
 
 	// collect everyone
@@ -153,7 +153,7 @@ ActionResult< CMerasmus >	CMerasmusAttack::Update( CMerasmus *me, float interval
 	SelectVictim( me );
 	RecomputeHomePosition();
 
-	if ( m_attackTarget == NULL )
+	if ( m_attackTarget == nullptr )
 	{
 		// go home
 		const float atHomeRange = 50.0f;
@@ -204,7 +204,7 @@ ActionResult< CMerasmus >	CMerasmusAttack::Update( CMerasmus *me, float interval
 	}
 
 	// swing our axe at our attack target if they are in range
-	if ( m_attackTarget != NULL && m_attackTarget->IsAlive() )
+	if ( m_attackTarget != nullptr && m_attackTarget->IsAlive() )
 	{
 		if ( m_zapTimer.IsElapsed() )
 		{
@@ -285,8 +285,8 @@ void CMerasmusAttack::RecomputeHomePosition( void )
 
 	m_homePosRecalcTimer.Reset();
 
-	CTeamControlPoint *contestedPoint = NULL;
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPoint *contestedPoint = nullptr;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster )
 	{
 		for( int i=0; i<pMaster->GetNumPoints(); ++i )
@@ -338,14 +338,14 @@ ActionResult< CMerasmus > CMerasmusTaunt::OnStart( CMerasmus *me, Action< CMeras
 		"taunt01",		// wave
 		"taunt06",		// thriller
 		"taunt_laugh",
-		NULL
+		nullptr
 	};
 
 	// count the available taunts
 	int count = 0;
 	while( true )
 	{
-		if ( taunts[ count ] == NULL )
+		if ( taunts[ count ] == nullptr )
 			break;
 
 		++count;

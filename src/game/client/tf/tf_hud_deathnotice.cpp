@@ -109,7 +109,7 @@ private:
 };
 
 //-----------------------------------------------------------------------------
-CTFStreakNotice::CTFStreakNotice( const char *pName ) : CHudElement( pName ), vgui::EditablePanel( NULL, pName )
+CTFStreakNotice::CTFStreakNotice( const char *pName ) : CHudElement( pName ), vgui::EditablePanel( nullptr, pName )
 {
 	SetParent( g_pClientMode->GetViewport() );
 
@@ -217,7 +217,7 @@ void CTFStreakNotice::StreakEnded( CTFPlayerShared::ETFStreak eStreakType, int i
 	m_flLastMessageTime = gpGlobals->realtime;
 	
 	// Generate the String
-	const wchar_t *wzMsg = NULL;
+	const wchar_t *wzMsg = nullptr;
 	bool bSelfKill = false;
 	if ( iKillerID == iVictimID )
 	{
@@ -393,7 +393,7 @@ void CTFStreakNotice::StreakUpdated( CTFPlayerShared::ETFStreak eStreakType, int
 	m_nCurrStreakCount = iStreak;
 	m_nCurrStreakType = eStreakType;
 
-	const wchar_t *wzMsg = NULL;
+	const wchar_t *wzMsg = nullptr;
 	const char *pszSoundName = "Game.KillStreak";
 	Color cCustomColor(235, 226, 202, 255);
 	if ( eStreakType == CTFPlayerShared::kTFStreak_Ducks )
@@ -720,7 +720,7 @@ void CTFHudDeathNotice::PlayRivalrySounds( int iKillerIndex, int iVictimIndex, i
 	if ( iKillerIndex != iLocalPlayerIndex && iVictimIndex != iLocalPlayerIndex )
 		return;
 
-	const char *pszSoundName = NULL;
+	const char *pszSoundName = nullptr;
 
 	if ( iType == TF_DEATH_DOMINATION )
 	{
@@ -795,7 +795,7 @@ void CTFHudDeathNotice::OnGameEvent( IGameEvent *event, int iDeathNoticeMsg )
 
 		EHorriblePyroVisionHack ePyroVisionHack = kHorriblePyroVisionHack_KillAssisterType_Default;
 		CUtlConstString sAssisterNameScratch;
-		const char *assister_name = ( iAssisterID > 0 ? g_PR->GetPlayerName( iAssisterID ) : NULL );
+		const char *assister_name = ( iAssisterID > 0 ? g_PR->GetPlayerName( iAssisterID ) : nullptr );
 		
 		// If we don't have a real assister (would have been passed in to us as a player index) and
 		// we're in crazy pyrovision mode and we got a dummy assister, than fall back and display
@@ -960,7 +960,7 @@ void CTFHudDeathNotice::OnGameEvent( IGameEvent *event, int iDeathNoticeMsg )
 			}
 		}
 
-		const wchar_t *pMsg = NULL;
+		const wchar_t *pMsg = nullptr;
 		DeathNoticeItem &msg = m_DeathNotices[ iDeathNoticeMsg ];
 
 		switch ( iCustomDamage )
@@ -1295,7 +1295,7 @@ void CTFHudDeathNotice::OnGameEvent( IGameEvent *event, int iDeathNoticeMsg )
 
 		// if there was an assister, put both the killer's and assister's names in the death message
 		int iAssisterID = engine->GetPlayerForUserID( event->GetInt( "assister" ) );
-		const char *assister_name = ( iAssisterID > 0 ? g_PR->GetPlayerName( iAssisterID ) : NULL );
+		const char *assister_name = ( iAssisterID > 0 ? g_PR->GetPlayerName( iAssisterID ) : nullptr );
 		if ( assister_name )
 		{
 			char szKillerBuf[MAX_PLAYER_NAME_LENGTH*2];
@@ -1514,7 +1514,7 @@ CHudTexture* CTFHudDeathNotice::GetMannPowerIcon( RuneTypes_t tRuneType, bool bI
 	case RUNE_KING:						return bIsRedTeam ? gHUD.GetIcon( "d_mannpower_king" ) : gHUD.GetIcon( "dneg_mannpower_king" ); 
 	case RUNE_PLAGUE:					return bIsRedTeam ? gHUD.GetIcon( "d_mannpower_plague" ) : gHUD.GetIcon( "dneg_mannpower_plague" );
 	case RUNE_SUPERNOVA:				return bIsRedTeam ? gHUD.GetIcon( "d_mannpower_supernova" ) : gHUD.GetIcon( "dneg_mannpower_supernova" );
-	default:							return NULL;
+	default:							return nullptr;
 	}
-	return NULL;
+	return nullptr;
 }

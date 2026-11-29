@@ -68,7 +68,7 @@ void CPropSoccerBall::TriggerTouchThink()
 
 void CPropSoccerBall::Activate()
 {
-	CBaseTrigger* pTrigger = NULL;
+	CBaseTrigger* pTrigger = nullptr;
 	do
 	{
 		pTrigger = dynamic_cast<CBaseTrigger *> ( gEntList.FindEntityByName( pTrigger, m_iszTriggers.ToCStr() ) );
@@ -146,7 +146,7 @@ void CPropSoccerBall::BallTouch( CBaseEntity *pOther )
 
 		IPhysicsObject *pObj = VPhysicsGetObject();
 		pObj->Wake();
-		pObj->AddVelocity( &vecVelocity, NULL );
+		pObj->AddVelocity( &vecVelocity, nullptr );
 		m_flNextAllowedImpactTime = gpGlobals->curtime + 0.1f;
 
 		EmitSound( "BumperCar.HitBall" );

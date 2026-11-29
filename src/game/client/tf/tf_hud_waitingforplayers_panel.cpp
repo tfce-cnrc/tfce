@@ -48,7 +48,7 @@ DECLARE_HUDELEMENT_DEPTH( CTFWaitingForPlayersPanel, 1 );
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CTFWaitingForPlayersPanel::CTFWaitingForPlayersPanel( const char *pElementName )
-	: EditablePanel( NULL, "WaitingForPlayersPanel" ), CHudElement( pElementName )
+	: EditablePanel( nullptr, "WaitingForPlayersPanel" ), CHudElement( pElementName )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

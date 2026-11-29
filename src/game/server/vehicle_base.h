@@ -45,7 +45,7 @@ public:
 							CFourWheelServerVehicle( void );
 	bool			IsVehicleUpright( void ) override;
 	bool			IsVehicleBodyInWater( void ) override;
-	void			GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = NULL ) override;
+	void			GetVehicleViewPosition( int nRole, Vector *pOrigin, QAngle *pAngles, float *pFOV = nullptr ) override;
 	IPhysicsVehicleController *GetVehicleController() override;
 	const vehicleparams_t	*GetVehicleParams( void ) override;
 	const vehicle_controlparams_t *GetVehicleControlParams( void );
@@ -225,7 +225,7 @@ public:
 
 protected:
 
-	virtual bool	ShouldThink() { return ( GetDriver() != NULL ); }
+	virtual bool	ShouldThink() { return ( GetDriver() != nullptr ); }
 
 	inline bool HasGun();
 	void DestroyServerVehicle();

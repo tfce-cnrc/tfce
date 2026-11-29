@@ -35,7 +35,7 @@ static const float LIFE_TIME = 1.0f;
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CTFAnnotationsPanel::CTFAnnotationsPanel( const char *pElementName )
-	: EditablePanel( NULL, "AnnotationsPanel" ), CHudElement( pElementName )
+	: EditablePanel( nullptr, "AnnotationsPanel" ), CHudElement( pElementName )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -108,7 +108,7 @@ CTFAnnotationsPanelCallout *CTFAnnotationsPanel::TestAndAddCallout( int id, Vect
 	// Find an available slot and also see if this call out already exists in the list.
 	for (int i=0; i<m_pCalloutPanels.Count(); ++i)
 	{
-		if (NULL == m_pCalloutPanels[i])
+		if (nullptr == m_pCalloutPanels[i])
 		{
 			insertSlot = i;
 			continue;
@@ -118,7 +118,7 @@ CTFAnnotationsPanelCallout *CTFAnnotationsPanel::TestAndAddCallout( int id, Vect
 		{
 			m_pCalloutPanels[i]->SetText( text );
 			m_pCalloutPanels[i]->SetLocation( origin );
-			m_pCalloutPanels[i]->SetFollowEntity( NULL );
+			m_pCalloutPanels[i]->SetFollowEntity( nullptr );
 			m_pCalloutPanels[i]->InvalidateLayout();
 			return m_pCalloutPanels[i];
 		}
@@ -138,7 +138,7 @@ CTFAnnotationsPanelCallout *CTFAnnotationsPanel::TestAndAddCallout( int id, Vect
 	}
 	else
 	{
-		if ( m_pCalloutPanels[insertSlot] != NULL )
+		if ( m_pCalloutPanels[insertSlot] != nullptr )
 		{
 			m_pCalloutPanels[insertSlot]->MarkForDeletion();
 		}
@@ -206,7 +206,7 @@ void CTFAnnotationsPanel::AddAnnotation( IGameEvent * event )
 
 	if ( pCallout )
 	{
-		C_BaseEntity *pFollowEntity = iFollowEntIndex != 0 ? ClientEntityList().GetEnt( iFollowEntIndex) : NULL;
+		C_BaseEntity *pFollowEntity = iFollowEntIndex != 0 ? ClientEntityList().GetEnt( iFollowEntIndex) : nullptr;
 		pCallout->Touch();
 		pCallout->SetLifetime( flLifetime );
 		pCallout->SetVisibilityBitfield( iVisibilityBitfield );
@@ -311,9 +311,9 @@ CTFAnnotationsPanelCallout::~CTFAnnotationsPanelCallout()
 //-----------------------------------------------------------------------------
 CTFAnnotationsPanelCallout::CTFAnnotationsPanelCallout( Panel *parent, const char *name, int id, Vector &location, const char* text ) : EditablePanel( parent, name )
 {
-	m_pAnnotationLabel = NULL;
-	m_pDistanceLabel = NULL;
-	m_pArrowImages = NULL;
+	m_pAnnotationLabel = nullptr;
+	m_pDistanceLabel = nullptr;
+	m_pArrowImages = nullptr;
 	m_ID = id;
 	m_Location = location;
 	m_Text = text;
@@ -376,7 +376,7 @@ void CTFAnnotationsPanelCallout::PerformLayout( void )
 		return;
 
 	C_TFPlayer *pLocalTFPlayer = C_TFPlayer::GetLocalTFPlayer();
-	if ( pLocalTFPlayer == NULL )
+	if ( pLocalTFPlayer == nullptr )
 		return;
 
 	// @todo Tom Bui: not sure why we need to do this again, but if we don't
@@ -442,7 +442,7 @@ void CTFAnnotationsPanelCallout::PerformLayout( void )
 		// On screen
 		// If our target isn't visible, we draw transparently
 		trace_t	tr;
-		UTIL_TraceLine( vecTarget, MainViewOrigin(), MASK_OPAQUE, NULL, COLLISION_GROUP_NONE, &tr );
+		UTIL_TraceLine( vecTarget, MainViewOrigin(), MASK_OPAQUE, nullptr, COLLISION_GROUP_NONE, &tr );
 		
 		if ( tr.fraction < 1.0f )
 		{
@@ -485,7 +485,7 @@ void CTFAnnotationsPanelCallout::PerformLayout( void )
 
 	if ( m_bShowDistance )
 	{
-		wchar_t *wzFollowEntityName = NULL;
+		wchar_t *wzFollowEntityName = nullptr;
 		if ( m_FollowEntity.Get() )
 		{
 			C_BaseObject *pBuilding = dynamic_cast< C_BaseObject* >( m_FollowEntity.Get() );
@@ -508,7 +508,7 @@ void CTFAnnotationsPanelCallout::PerformLayout( void )
 		_snwprintf( wzValue, ARRAYSIZE( wzValue ), L"%u", distance );
 
 		wchar_t wzText[256];
-		if ( wzFollowEntityName == NULL )
+		if ( wzFollowEntityName == nullptr )
 		{
 			g_pVGuiLocalize->ConstructString_safe( wzText, g_pVGuiLocalize->Find( "#TR_DistanceTo" ), 1, wzValue );
 		}

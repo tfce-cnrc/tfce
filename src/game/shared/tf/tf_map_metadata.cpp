@@ -51,7 +51,7 @@ CTFMapMetadata::CTFMapMetadata( const char *pszMapName, EMapMetadataSource eSour
 	m_strGameType = pKV->GetString( "game_type" );
 	m_strAuthors = pKV->GetString( "authors" );
 
-	const char *pszOfficial = pKV->GetString( "official", NULL );
+	const char *pszOfficial = pKV->GetString( "official", nullptr );
 	if ( pszOfficial )
 	{
 		if ( eSource != k_EMapMetadataSource_Loose )
@@ -101,12 +101,12 @@ CTFMapMetadata::CTFMapMetadata( const char *pszMapName, EMapMetadataSource eSour
 	{
 		Vector &vecOrigin = m_vecSoldierStatueOrigin;
 		QAngle &angAngles = m_angSoldierStatueAngles;
-		m_bHasSoldierStatue = ParseVector( pKVStatue->GetString( "origin", NULL ), vecOrigin.x, vecOrigin.y, vecOrigin.z );
+		m_bHasSoldierStatue = ParseVector( pKVStatue->GetString( "origin", nullptr ), vecOrigin.x, vecOrigin.y, vecOrigin.z );
 		if ( !m_bHasSoldierStatue )
 		{
 			Warning( "Map metadata for %s: \"soldier_statue\" needs an \"origin\"\n", pszMapName );
 		}
-		ParseVector( pKVStatue->GetString( "angles", NULL ), angAngles.x, angAngles.y, angAngles.z );
+		ParseVector( pKVStatue->GetString( "angles", nullptr ), angAngles.x, angAngles.y, angAngles.z );
 	}
 }
 
@@ -156,7 +156,7 @@ void CTFMapMetadata::Dump() const
 //-----------------------------------------------------------------------------
 CTFMapMetadataSystem::CTFMapMetadataSystem()
 	: CAutoGameSystem( "CTFMapMetadataSystem" )
-	, m_pCurrentMapPacked( NULL )
+	, m_pCurrentMapPacked( nullptr )
 {
 }
 
@@ -175,7 +175,7 @@ void CTFMapMetadataSystem::Shutdown()
 {
 	m_dictLoose.PurgeAndDeleteElements();
 	delete m_pCurrentMapPacked;
-	m_pCurrentMapPacked = NULL;
+	m_pCurrentMapPacked = nullptr;
 }
 
 void CTFMapMetadataSystem::LevelInitPreEntity()
@@ -186,7 +186,7 @@ void CTFMapMetadataSystem::LevelInitPreEntity()
 void CTFMapMetadataSystem::LevelShutdownPostEntity()
 {
 	delete m_pCurrentMapPacked;
-	m_pCurrentMapPacked = NULL;
+	m_pCurrentMapPacked = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -244,7 +244,7 @@ void CTFMapMetadataSystem::LoadLooseFiles()
 void CTFMapMetadataSystem::LoadCurrentMapFile( const char *pszMapName )
 {
 	delete m_pCurrentMapPacked;
-	m_pCurrentMapPacked = NULL;
+	m_pCurrentMapPacked = nullptr;
 
 	if ( !pszMapName || !*pszMapName )
 		return;
@@ -278,7 +278,7 @@ void CTFMapMetadataSystem::Reload()
 const CTFMapMetadata *CTFMapMetadataSystem::Find( const char *pszMapName ) const
 {
 	if ( !pszMapName || !*pszMapName )
-		return NULL;
+		return nullptr;
 
 	char szMapName[MAX_PATH];
 	CleanMapName( pszMapName, szMapName, sizeof( szMapName ) );
@@ -290,7 +290,7 @@ const CTFMapMetadata *CTFMapMetadataSystem::Find( const char *pszMapName ) const
 	if ( m_pCurrentMapPacked && !V_stricmp( m_pCurrentMapPacked->GetMapName(), szMapName ) )
 		return m_pCurrentMapPacked;
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -302,7 +302,7 @@ const CTFMapMetadata *CTFMapMetadataSystem::FindByDefIndex( MapDefIndex_t unDefI
 			return m_dictLoose[i];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------

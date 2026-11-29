@@ -77,8 +77,8 @@ CReplayPerformanceSaveDlg::CReplayPerformanceSaveDlg( Panel *pParent, const char
 	m_pContext( pContext ),
 	m_pReplay( pReplay ),
 	m_bExitEditorWhenDone( bExitEditorWhenDone ),
-	m_pDlg( NULL ),
-	m_pTitleEntry( NULL )
+	m_pDlg( nullptr ),
+	m_pTitleEntry( nullptr )
 {
 	Assert( m_pContext );
 
@@ -88,7 +88,7 @@ CReplayPerformanceSaveDlg::CReplayPerformanceSaveDlg( Panel *pParent, const char
 
 CReplayPerformanceSaveDlg::~CReplayPerformanceSaveDlg()
 {
-	ms_hDlg = NULL;
+	ms_hDlg = nullptr;
 }
 
 /*static*/ void CReplayPerformanceSaveDlg::Show( OnConfirmSaveCallback pfnCallback, void *pContext, CReplay *pReplay,
@@ -96,7 +96,7 @@ CReplayPerformanceSaveDlg::~CReplayPerformanceSaveDlg()
 {
 	Assert( !ms_hDlg.Get() );
 
-	ms_hDlg = vgui::SETUP_PANEL( new CReplayPerformanceSaveDlg( NULL, "ReplayInputPanel", pfnCallback, pContext, pReplay, bExitEditorWhenDone ) );
+	ms_hDlg = vgui::SETUP_PANEL( new CReplayPerformanceSaveDlg( nullptr, "ReplayInputPanel", pfnCallback, pContext, pReplay, bExitEditorWhenDone ) );
 	ms_hDlg->SetVisible( true );
 	ms_hDlg->MakePopup();
 	ms_hDlg->MoveToFront();
@@ -184,7 +184,7 @@ bool CReplayPerformanceSaveDlg::ConfirmOverwriteOrSaveNow()
 	if ( pExistingPerformance )
 	{
 		ShowConfirmDialog( "#Replay_OverwriteDlgTitle", "#Replay_OverwriteDlgText",
-			"#Replay_ConfirmOverwrite", "#Replay_Cancel", OnConfirmOverwrite, NULL, this );
+			"#Replay_ConfirmOverwrite", "#Replay_Cancel", OnConfirmOverwrite, nullptr, this );
 		return false;
 	}
 
@@ -247,7 +247,7 @@ void ReplayUI_ShowPerformanceSaveDlg( OnConfirmSaveCallback pfnCallback,
 
 bool ReplayUI_IsPerformanceSaveDlgOpen()
 {
-	return CReplayPerformanceSaveDlg::ms_hDlg.Get() != NULL;
+	return CReplayPerformanceSaveDlg::ms_hDlg.Get() != nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -255,7 +255,7 @@ bool ReplayUI_IsPerformanceSaveDlgOpen()
 //-----------------------------------------------------------------------------
 CON_COMMAND_F( replay_test_take_save_dlg, "Open replay save take dlg", FCVAR_NONE )
 {
-	ReplayUI_ShowPerformanceSaveDlg( NULL, NULL, NULL, false );
+	ReplayUI_ShowPerformanceSaveDlg( nullptr, nullptr, nullptr, false );
 }
 
 #endif

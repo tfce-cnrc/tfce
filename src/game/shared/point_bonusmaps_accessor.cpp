@@ -60,7 +60,7 @@ void CPointBonusMapsAccessor::Activate( void )
 	CreateInterfaceFn gameUIFactory = g_GameUI.GetFactory();
 	if ( gameUIFactory )
 	{
-		m_pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, NULL );
+		m_pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, nullptr );
 	}
 }
 
@@ -100,7 +100,7 @@ void BonusMapChallengeUpdate( const char *pchFileName, const char *pchMapName, c
 	CreateInterfaceFn gameUIFactory = g_GameUI.GetFactory();
 	if ( gameUIFactory )
 	{
-		IGameUI *pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, NULL );
+		IGameUI *pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, nullptr );
 		if ( pGameUI )
 		{
 			pGameUI->BonusMapChallengeUpdate( pchFileName, pchMapName, pchChallengeName, iBest );
@@ -125,7 +125,7 @@ void BonusMapChallengeNames( char *pchFileName, char *pchMapName, char *pchChall
 	CreateInterfaceFn gameUIFactory = g_GameUI.GetFactory();
 	if ( gameUIFactory )
 	{
-		IGameUI *pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, NULL );
+		IGameUI *pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, nullptr );
 		if ( pGameUI )
 		{
 			pGameUI->BonusMapChallengeNames( pchFileName, pchMapName, pchChallengeName );
@@ -138,7 +138,7 @@ void BonusMapChallengeObjectives( int &iBronze, int &iSilver, int &iGold )
 	CreateInterfaceFn gameUIFactory = g_GameUI.GetFactory();
 	if ( gameUIFactory )
 	{
-		IGameUI *pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, NULL );
+		IGameUI *pGameUI = (IGameUI *) gameUIFactory(GAMEUI_INTERFACE_VERSION, nullptr );
 		if ( pGameUI )
 		{
 			pGameUI->BonusMapChallengeObjectives( iBronze, iSilver, iGold );

@@ -280,7 +280,7 @@ CBaseEntity *CTFWeaponBaseGun::FireProjectile( CTFPlayer *pPlayer )
 		iProjectile = GetWeaponProjectileType();
 	}
 
-	CBaseEntity *pProjectile = NULL;
+	CBaseEntity *pProjectile = nullptr;
 
 	// Anyone ever hear of a factory? This is a disgrace.
 	switch( iProjectile )
@@ -555,7 +555,7 @@ CBaseEntity *CTFWeaponBaseGun::FireRocket( CTFPlayer *pPlayer, int iRocketType )
 
 #endif
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -608,7 +608,7 @@ CBaseEntity *CTFWeaponBaseGun::FireEnergyBall( CTFPlayer *pPlayer, bool bRing )
 	}
 
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -625,7 +625,7 @@ CBaseEntity *CTFWeaponBaseGun::FireNail( CTFPlayer *pPlayer, int iSpecificNail )
 	float flSpread = 1.5;
 	flSpread += GetProjectileSpread();
 
-	CTFBaseProjectile *pProjectile = NULL;
+	CTFBaseProjectile *pProjectile = nullptr;
 	switch( iSpecificNail )
 	{
 	case TF_PROJECTILE_SYRINGE:
@@ -694,7 +694,7 @@ CBaseEntity *CTFWeaponBaseGun::FirePipeBomb( CTFPlayer *pPlayer, int iPipeBombTy
 
 	// If we started in solid, don't let them fire at all
 	if ( trace.startsolid )
-		return NULL;
+		return nullptr;
 
 	float flLaunchSpeed = GetProjectileSpeed();
 	CALL_ATTRIB_HOOK_FLOAT( flLaunchSpeed, mult_projectile_range );
@@ -749,7 +749,7 @@ CBaseEntity *CTFWeaponBaseGun::FirePipeBomb( CTFPlayer *pPlayer, int iPipeBombTy
 
 #endif
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -787,7 +787,7 @@ CBaseEntity *CTFWeaponBaseGun::FireFlare( CTFPlayer *pPlayer )
 
 #endif
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -825,7 +825,7 @@ CBaseEntity *CTFWeaponBaseGun::FireArrow( CTFPlayer *pPlayer, ProjectileType_t p
 
 #endif
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -833,7 +833,7 @@ CBaseEntity *CTFWeaponBaseGun::FireArrow( CTFPlayer *pPlayer, ProjectileType_t p
 //-----------------------------------------------------------------------------
 CBaseEntity *CTFWeaponBaseGun::FireJar( CTFPlayer *pPlayer )
 {
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -841,7 +841,7 @@ CBaseEntity *CTFWeaponBaseGun::FireJar( CTFPlayer *pPlayer )
 //-----------------------------------------------------------------------------
 CBaseEntity *CTFWeaponBaseGun::FireFlameRocket( CTFPlayer *pPlayer )
 {
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -962,7 +962,7 @@ float CTFWeaponBaseGun::GetProjectileDamage( void )
 			bool bHealedByMedic = false;
 			for ( int i=0; i<numHealers; i++ )
 			{
-				if ( ToTFPlayer( pPlayer->m_Shared.GetHealerByIndex( i ) ) != NULL )
+				if ( ToTFPlayer( pPlayer->m_Shared.GetHealerByIndex( i ) ) != nullptr )
 				{
 					bHealedByMedic = true;
 				}
@@ -1015,7 +1015,7 @@ bool CTFWeaponBaseGun::Holster( CBaseCombatWeapon *pSwitchingTo )
 
 	// Make sure to zoom out before we holster the weapon.
 	ZoomOut();
-	SetContextThink( NULL, 0, ZOOM_CONTEXT );
+	SetContextThink( nullptr, 0, ZOOM_CONTEXT );
 
 #endif
 

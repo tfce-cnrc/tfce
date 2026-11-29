@@ -61,7 +61,7 @@ void CTFCvarCheckButton::ApplySettings( KeyValues *pResourceData )
 {
 	BaseClass::ApplySettings( pResourceData );
 
-	const char *pszCvar = pResourceData->GetString( "cvar_name", NULL );
+	const char *pszCvar = pResourceData->GetString( "cvar_name", nullptr );
 	if ( pszCvar )
 	{
 		SetCvar( pszCvar, pResourceData->GetBool( "inverted" ) );
@@ -151,7 +151,7 @@ void CTFCvarComboBox::ApplySettings( KeyValues *pResourceData )
 {
 	BaseClass::ApplySettings( pResourceData );
 
-	const char *pszCvar = pResourceData->GetString( "cvar_name", NULL );
+	const char *pszCvar = pResourceData->GetString( "cvar_name", nullptr );
 	if ( pszCvar )
 	{
 		SetCvar( pszCvar );
@@ -176,7 +176,7 @@ void CTFCvarComboBox::ApplySchemeSettings( IScheme *pScheme )
 
 void CTFCvarComboBox::AddValue( const char *pszLabel, const char *pszValue )
 {
-	AddItem( pszLabel, NULL );
+	AddItem( pszLabel, nullptr );
 	m_vecValues.AddToTail( CUtlString( pszValue ) );
 }
 
@@ -273,7 +273,7 @@ void CTFCvarTextEntry::ApplySettings( KeyValues *pResourceData )
 {
 	BaseClass::ApplySettings( pResourceData );
 
-	const char *pszCvar = pResourceData->GetString( "cvar_name", NULL );
+	const char *pszCvar = pResourceData->GetString( "cvar_name", nullptr );
 	if ( pszCvar )
 	{
 		SetCvar( pszCvar );

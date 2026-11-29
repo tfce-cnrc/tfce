@@ -149,32 +149,32 @@ struct spell_data_t
 
 static const spell_data_t g_NormalSpellList[] =
 {
-	spell_data_t( "#TF_Spell_Fireball",			2,		SPELL_ROCKET,	"tf_projectile_spellfireball",			NULL,	"Halloween.spell_fireball_cast", 1.f,MP_CONCEPT_PLAYER_CAST_BOMB_HEAD_CURSE,	MP_CONCEPT_PLAYER_SPELL_BOMB_HEAD_CURSE,		"spellbook_fireball" ),
-	spell_data_t( "#TF_Spell_Bats",				2,		SPELL_JAR,		"tf_projectile_spellbats",				NULL,	"Halloween.spell_bat_cast", 1.f,	MP_CONCEPT_PLAYER_CAST_MERASMUS_ZAP,		MP_CONCEPT_PLAYER_SPELL_MERASMUS_ZAP,	"spellbook_bats" ),
-	spell_data_t( "#TF_Spell_OverHeal",			1,		SPELL_SELF,		NULL,	CTFSpellBook::CastSelfHeal,				"Halloween.spell_overheal", 1.f,	MP_CONCEPT_PLAYER_CAST_SELF_HEAL,			MP_CONCEPT_PLAYER_SPELL_SELF_HEAL,		"spellbook_overheal" ),
-	spell_data_t( "#TF_Spell_MIRV",				1,		SPELL_JAR,		"tf_projectile_spellmirv",				NULL,	"Halloween.spell_mirv_cast", 1.f,	MP_CONCEPT_PLAYER_CAST_MIRV,				MP_CONCEPT_PLAYER_SPELL_MIRV,			"spellbook_mirv" ),																													
-	spell_data_t( "#TF_Spell_BlastJump",		2,		SPELL_SELF,		NULL,	CTFSpellBook::CastRocketJump,			"Halloween.spell_blastjump", 1.f,	MP_CONCEPT_PLAYER_CAST_BLAST_JUMP,			MP_CONCEPT_PLAYER_SPELL_BLAST_JUMP,		"spellbook_blastjump"),
-	spell_data_t( "#TF_Spell_Stealth",			1,		SPELL_SELF,		NULL,	CTFSpellBook::CastSelfStealth,			"Halloween.spell_stealth", 1.f,		MP_CONCEPT_PLAYER_CAST_STEALTH,				MP_CONCEPT_PLAYER_SPELL_STEALTH,		"spellbook_stealth"),
-	spell_data_t( "#TF_Spell_Teleport",			2,		SPELL_JAR,		"tf_projectile_spelltransposeteleport",	NULL,	"Halloween.spell_teleport", 1.f,	MP_CONCEPT_PLAYER_CAST_TELEPORT,			MP_CONCEPT_PLAYER_SPELL_TELEPORT,		"spellbook_teleport"),
+	spell_data_t( "#TF_Spell_Fireball",			2,		SPELL_ROCKET,	"tf_projectile_spellfireball",			nullptr,	"Halloween.spell_fireball_cast", 1.f,MP_CONCEPT_PLAYER_CAST_BOMB_HEAD_CURSE,	MP_CONCEPT_PLAYER_SPELL_BOMB_HEAD_CURSE,		"spellbook_fireball" ),
+	spell_data_t( "#TF_Spell_Bats",				2,		SPELL_JAR,		"tf_projectile_spellbats",				nullptr,	"Halloween.spell_bat_cast", 1.f,	MP_CONCEPT_PLAYER_CAST_MERASMUS_ZAP,		MP_CONCEPT_PLAYER_SPELL_MERASMUS_ZAP,	"spellbook_bats" ),
+	spell_data_t( "#TF_Spell_OverHeal",			1,		SPELL_SELF,		nullptr,	CTFSpellBook::CastSelfHeal,				"Halloween.spell_overheal", 1.f,	MP_CONCEPT_PLAYER_CAST_SELF_HEAL,			MP_CONCEPT_PLAYER_SPELL_SELF_HEAL,		"spellbook_overheal" ),
+	spell_data_t( "#TF_Spell_MIRV",				1,		SPELL_JAR,		"tf_projectile_spellmirv",				nullptr,	"Halloween.spell_mirv_cast", 1.f,	MP_CONCEPT_PLAYER_CAST_MIRV,				MP_CONCEPT_PLAYER_SPELL_MIRV,			"spellbook_mirv" ),																													
+	spell_data_t( "#TF_Spell_BlastJump",		2,		SPELL_SELF,		nullptr,	CTFSpellBook::CastRocketJump,			"Halloween.spell_blastjump", 1.f,	MP_CONCEPT_PLAYER_CAST_BLAST_JUMP,			MP_CONCEPT_PLAYER_SPELL_BLAST_JUMP,		"spellbook_blastjump"),
+	spell_data_t( "#TF_Spell_Stealth",			1,		SPELL_SELF,		nullptr,	CTFSpellBook::CastSelfStealth,			"Halloween.spell_stealth", 1.f,		MP_CONCEPT_PLAYER_CAST_STEALTH,				MP_CONCEPT_PLAYER_SPELL_STEALTH,		"spellbook_stealth"),
+	spell_data_t( "#TF_Spell_Teleport",			2,		SPELL_JAR,		"tf_projectile_spelltransposeteleport",	nullptr,	"Halloween.spell_teleport", 1.f,	MP_CONCEPT_PLAYER_CAST_TELEPORT,			MP_CONCEPT_PLAYER_SPELL_TELEPORT,		"spellbook_teleport"),
 };
 
 static const int g_NavMeshSpells = 2; // Number of spells in this list that require a navmesh, they must be at the end of this array
 static const spell_data_t g_RareSpellList[] =
 {
-	spell_data_t( "#TF_Spell_LightningBall",	1,		SPELL_ROCKET,	"tf_projectile_lightningorb",			NULL,	"Halloween.spell_lightning_cast", 0.4f,	MP_CONCEPT_PLAYER_CAST_LIGHTNING_BALL,		MP_CONCEPT_PLAYER_SPELL_LIGHTNING_BALL,		"spellbook_lightning"),
-	spell_data_t( "#TF_Spell_Athletic",			1,		SPELL_SELF,		NULL,	CTFSpellBook::CastSelfSpeedBoost,		"Halloween.spell_athletic", 1.f,	MP_CONCEPT_PLAYER_CAST_MOVEMENT_BUFF,			MP_CONCEPT_PLAYER_SPELL_MOVEMENT_BUFF,		"spellbook_athletic"),
-	spell_data_t( "#TF_Spell_Meteor",			1,		SPELL_JAR,		"tf_projectile_spellmeteorshower",		NULL,	"Halloween.spell_meteor_cast", 1.f,	MP_CONCEPT_PLAYER_CAST_METEOR_SWARM,			MP_CONCEPT_PLAYER_SPELL_METEOR_SWARM,		"spellbook_meteor"),
-	spell_data_t( "#TF_Spell_SpawnBoss",		1,		SPELL_JAR,		"tf_projectile_spellspawnboss",			NULL,	"Halloween.Merasmus_Spell", 1.f,	MP_CONCEPT_PLAYER_CAST_MONOCULOUS,				MP_CONCEPT_PLAYER_SPELL_MONOCULOUS,			"spellbook_boss"),
-	spell_data_t( "#TF_Spell_SkeletonHorde",	1,		SPELL_JAR,		"tf_projectile_spellspawnhorde",		NULL,	"Halloween.spell_skeleton_horde_cast", 1.f,	MP_CONCEPT_PLAYER_CAST_SKELETON_HORDE,	MP_CONCEPT_PLAYER_SPELL_SKELETON_HORDE,		"spellbook_skeleton"),
+	spell_data_t( "#TF_Spell_LightningBall",	1,		SPELL_ROCKET,	"tf_projectile_lightningorb",			nullptr,	"Halloween.spell_lightning_cast", 0.4f,	MP_CONCEPT_PLAYER_CAST_LIGHTNING_BALL,		MP_CONCEPT_PLAYER_SPELL_LIGHTNING_BALL,		"spellbook_lightning"),
+	spell_data_t( "#TF_Spell_Athletic",			1,		SPELL_SELF,		nullptr,	CTFSpellBook::CastSelfSpeedBoost,		"Halloween.spell_athletic", 1.f,	MP_CONCEPT_PLAYER_CAST_MOVEMENT_BUFF,			MP_CONCEPT_PLAYER_SPELL_MOVEMENT_BUFF,		"spellbook_athletic"),
+	spell_data_t( "#TF_Spell_Meteor",			1,		SPELL_JAR,		"tf_projectile_spellmeteorshower",		nullptr,	"Halloween.spell_meteor_cast", 1.f,	MP_CONCEPT_PLAYER_CAST_METEOR_SWARM,			MP_CONCEPT_PLAYER_SPELL_METEOR_SWARM,		"spellbook_meteor"),
+	spell_data_t( "#TF_Spell_SpawnBoss",		1,		SPELL_JAR,		"tf_projectile_spellspawnboss",			nullptr,	"Halloween.Merasmus_Spell", 1.f,	MP_CONCEPT_PLAYER_CAST_MONOCULOUS,				MP_CONCEPT_PLAYER_SPELL_MONOCULOUS,			"spellbook_boss"),
+	spell_data_t( "#TF_Spell_SkeletonHorde",	1,		SPELL_JAR,		"tf_projectile_spellspawnhorde",		nullptr,	"Halloween.spell_skeleton_horde_cast", 1.f,	MP_CONCEPT_PLAYER_CAST_SKELETON_HORDE,	MP_CONCEPT_PLAYER_SPELL_SKELETON_HORDE,		"spellbook_skeleton"),
 };
 
 static const spell_data_t g_KartSpellList[] =
 {
 	// Kart Spells
-	spell_data_t( "#TF_Spell_Fireball",			1,		SPELL_ROCKET,	"tf_projectile_spellkartorb",			NULL, "Halloween.spell_fireball_cast", 1.f,		MP_CONCEPT_PLAYER_CAST_MERASMUS_ZAP,		MP_CONCEPT_PLAYER_SPELL_MERASMUS_ZAP, "../hud/Punchglove_icon" ),
-	spell_data_t( "#TF_Spell_BlastJump",		1,		SPELL_SELF,		NULL,	CTFSpellBook::CastKartRocketJump,			"Halloween.spell_blastjump", 1.f,	MP_CONCEPT_PLAYER_CAST_BLAST_JUMP,			MP_CONCEPT_PLAYER_SPELL_BLAST_JUMP,		"../hud/Parachute_icon"),
-	spell_data_t( "#TF_Spell_OverHeal",			1,		SPELL_SELF,		NULL,	CTFSpellBook::CastKartUber,				"Halloween.spell_overheal", 1.f,		MP_CONCEPT_PLAYER_CAST_SELF_HEAL,			MP_CONCEPT_PLAYER_SPELL_SELF_HEAL,		"spellbook_overheal" ),
-	spell_data_t( "#TF_Spell_BombHead",			1,		SPELL_SELF,		NULL,	CTFSpellBook::CastKartBombHead,				"Halloween.spell_overheal", 1.f,	MP_CONCEPT_PLAYER_CAST_FIREBALL,		MP_CONCEPT_PLAYER_SPELL_FIREBALL,		"../hud/bombhead_icon" ),
+	spell_data_t( "#TF_Spell_Fireball",			1,		SPELL_ROCKET,	"tf_projectile_spellkartorb",			nullptr, "Halloween.spell_fireball_cast", 1.f,		MP_CONCEPT_PLAYER_CAST_MERASMUS_ZAP,		MP_CONCEPT_PLAYER_SPELL_MERASMUS_ZAP, "../hud/Punchglove_icon" ),
+	spell_data_t( "#TF_Spell_BlastJump",		1,		SPELL_SELF,		nullptr,	CTFSpellBook::CastKartRocketJump,			"Halloween.spell_blastjump", 1.f,	MP_CONCEPT_PLAYER_CAST_BLAST_JUMP,			MP_CONCEPT_PLAYER_SPELL_BLAST_JUMP,		"../hud/Parachute_icon"),
+	spell_data_t( "#TF_Spell_OverHeal",			1,		SPELL_SELF,		nullptr,	CTFSpellBook::CastKartUber,				"Halloween.spell_overheal", 1.f,		MP_CONCEPT_PLAYER_CAST_SELF_HEAL,			MP_CONCEPT_PLAYER_SPELL_SELF_HEAL,		"spellbook_overheal" ),
+	spell_data_t( "#TF_Spell_BombHead",			1,		SPELL_SELF,		nullptr,	CTFSpellBook::CastKartBombHead,				"Halloween.spell_overheal", 1.f,	MP_CONCEPT_PLAYER_CAST_FIREBALL,		MP_CONCEPT_PLAYER_SPELL_FIREBALL,		"../hud/bombhead_icon" ),
 };
 
 // Do not allow all spells in doomsday
@@ -236,7 +236,7 @@ const spell_data_t* GetSpellData( int iSpellIndex )
 	}
 
 	if ( iSpellIndex < 0 )
-		return NULL;
+		return nullptr;
 
 	const int nNormalSpellCount = ARRAYSIZE( g_NormalSpellList );
 	if ( iSpellIndex < nNormalSpellCount )
@@ -250,7 +250,7 @@ const spell_data_t* GetSpellData( int iSpellIndex )
 	if ( iSpellIndex < nKartSpellRange )
 		return &g_KartSpellList[ iSpellIndex - nRareSpellRange];
 
-	return NULL;
+	return nullptr;
 }
 
 int GetSpellIndexFromContext( int iContext )
@@ -284,7 +284,7 @@ int GetSpellIndexFromContext( int iContext )
 extern ConVar cl_hud_minmode;
 
 DECLARE_HUDELEMENT_DEPTH( CHudSpellMenu, 2 );
-CHudSpellMenu::CHudSpellMenu( const char *pElementName ) : CHudElement( pElementName ), BaseClass ( NULL, "HudSpellMenu" )
+CHudSpellMenu::CHudSpellMenu( const char *pElementName ) : CHudElement( pElementName ), BaseClass ( nullptr, "HudSpellMenu" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -311,7 +311,7 @@ void CHudSpellMenu::ApplySchemeSettings( vgui::IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 	if ( m_bKillstreakMeterDrawing )
 	{
 		pConditions = new KeyValues( "conditions" );
@@ -322,7 +322,7 @@ void CHudSpellMenu::ApplySchemeSettings( vgui::IScheme *pScheme )
 	}
 
 	// load control settings...
-	LoadControlSettings( "resource/UI/HudSpellSelection.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/HudSpellSelection.res", nullptr, nullptr, pConditions );
 	SetVisible( false );
 	UpdateSpellText( -1, -1 );
 
@@ -336,7 +336,7 @@ void CHudSpellMenu::ApplySchemeSettings( vgui::IScheme *pScheme )
 void CHudSpellMenu::OnTick( void )
 {
 	bool bKillstreakMeterDrawing = false;
-	CHudItemEffectMeter *pMeter = NULL;
+	CHudItemEffectMeter *pMeter = nullptr;
 	for ( int i = 0; i < IHudItemEffectMeterAutoList::AutoList().Count(); ++i )
 	{
 		pMeter = static_cast<CHudItemEffectMeter*>( IHudItemEffectMeterAutoList::AutoList()[i] );
@@ -470,12 +470,12 @@ CTFSpellBook::CTFSpellBook()
 	m_bFiredAttack = false;
 #ifdef CLIENT_DLL
 	m_flTimeNextErrorSound = 0;
-	m_hHandEffect = NULL;
-	m_hHandEffectWeapon = NULL;
+	m_hHandEffect = nullptr;
+	m_hHandEffectWeapon = nullptr;
 #endif // CLIENT_DLL
 
 #ifdef GAME_DLL
-	m_pStoredLastWpn = NULL;
+	m_pStoredLastWpn = nullptr;
 	m_iPreviouslyCastSpell = -1;
 #endif // GAME_DLL
 }
@@ -662,8 +662,8 @@ void CTFSpellBook::ItemBusyFrame( void )
 		if ( m_hHandEffect )
 		{
 			m_hHandEffectWeapon->ParticleProp()->StopEmission( m_hHandEffect );
-			m_hHandEffectWeapon = NULL;
-			m_hHandEffect		= NULL;
+			m_hHandEffectWeapon = nullptr;
+			m_hHandEffect		= nullptr;
 		}
 	}
 #endif
@@ -680,8 +680,8 @@ void CTFSpellBook::ItemHolsterFrame( void )
 	if ( m_hHandEffect )
 	{
 		m_hHandEffectWeapon->ParticleProp()->StopEmission( m_hHandEffect );
-		m_hHandEffectWeapon = NULL;
-		m_hHandEffect		= NULL;
+		m_hHandEffectWeapon = nullptr;
+		m_hHandEffect		= nullptr;
 	}
 #endif
 
@@ -704,8 +704,8 @@ void CTFSpellBook::ItemPostFrame( void )
 		if ( m_hHandEffect )
 		{
 			m_hHandEffectWeapon->ParticleProp()->StopEmission( m_hHandEffect );
-			m_hHandEffectWeapon = NULL;
-			m_hHandEffect		= NULL;
+			m_hHandEffectWeapon = nullptr;
+			m_hHandEffect		= nullptr;
 		}
 	}
 #endif
@@ -733,14 +733,14 @@ void CTFSpellBook::ItemPostFrame( void )
 
 		if ( pPlayer->Weapon_Switch( pPlayer->GetLastWeapon() ) )
 		{
-			if ( m_pStoredLastWpn != NULL && pPlayer->Weapon_CanSwitchTo( m_pStoredLastWpn.Get() ) )
+			if ( m_pStoredLastWpn != nullptr && pPlayer->Weapon_CanSwitchTo( m_pStoredLastWpn.Get() ) )
 			{
 				pPlayer->Weapon_SetLast( m_pStoredLastWpn.Get() );
-				m_pStoredLastWpn = NULL;
+				m_pStoredLastWpn = nullptr;
 			}
 			else
 			{
-				pPlayer->Weapon_SetLast( NULL );
+				pPlayer->Weapon_SetLast( nullptr );
 			}
 			m_bFiredAttack = false;
 		}
@@ -831,7 +831,7 @@ CBaseEntity *CTFSpellBook::FireJar( CTFPlayer *pPlayer )
 		SetContextThink( &CTFJar::TossJarThink, gpGlobals->curtime + 0.01f, "TOSS_JAR_THINK" );
 	}
 #endif
-	return NULL;
+	return nullptr;
 }
 
 #ifdef GAME_DLL
@@ -941,7 +941,7 @@ void CTFSpellBook::CreateSpellRocket( const Vector &position, const QAngle &angl
 		pRocket->SetLauncher( this ); 
 
 		Vector vForward;
-		AngleVectors( angles, &vForward, NULL, NULL );
+		AngleVectors( angles, &vForward, nullptr, nullptr );
 		pRocket->SetAbsVelocity( vForward * velocity.Length() );
 
 		pRocket->SetDamage( weaponInfo.GetWeaponData(TF_WEAPON_PRIMARY_MODE).m_nDamage );
@@ -1034,7 +1034,7 @@ void CTFSpellBook::RollNewSpell( int iTier, bool bForceReroll /*= false*/ )
 			// g_NavMeshSpells
 			// If there's no Nav mesh do not allow the upper range of spells (summons)
 			int iIndexReduction = 1;
-			if ( ( TheNavMesh == NULL ) || ( TheNavMesh->GetNavAreaCount() <= 0 ) )
+			if ( ( TheNavMesh == nullptr ) || ( TheNavMesh->GetNavAreaCount() <= 0 ) )
 			{
 				iIndexReduction += g_NavMeshSpells;
 			}
@@ -1208,7 +1208,7 @@ bool CTFSpellBook::CastSelfHeal( CTFPlayer *pPlayer )
 	int iEntities = UTIL_EntitiesInSphere( pListOfEntities, ARRAYSIZE( pListOfEntities ), origin, 250.0f, FL_CLIENT | FL_FAKECLIENT | FL_NPC );
 	for ( int i = 0; i < iEntities; ++i )
 	{
-		CBaseCombatCharacter *pBaseTarget = NULL;
+		CBaseCombatCharacter *pBaseTarget = nullptr;
 		CTFPlayer *pTarget = ToTFPlayer( pListOfEntities[i] );
 		if ( !pTarget )
 		{
@@ -1295,7 +1295,7 @@ bool CTFSpellBook::CastRocketJump( CTFPlayer *pPlayer )
 	int iEntities = UTIL_EntitiesInSphere( pListOfEntities, ARRAYSIZE( pListOfEntities ), origin, flBlastRadius, FL_CLIENT | FL_FAKECLIENT | FL_NPC );
 	for ( int i = 0; i < iEntities; ++i )
 	{
-		CBaseCombatCharacter *pBaseTarget = NULL;
+		CBaseCombatCharacter *pBaseTarget = nullptr;
 		CTFPlayer *pTarget = ToTFPlayer( pListOfEntities[i] );
 		if ( !pTarget )
 		{
@@ -1565,7 +1565,7 @@ public:
 				int iEntities = UTIL_EntitiesInSphere( pListOfEntities, ARRAYSIZE( pListOfEntities ), vecOrigin, GetDamageRadius(), FL_CLIENT | FL_FAKECLIENT | FL_NPC );
 				for ( int i = 0; i < iEntities; ++i )
 				{
-					CBaseCombatCharacter *pBasePlayer = NULL;
+					CBaseCombatCharacter *pBasePlayer = nullptr;
 					CTFPlayer *pPlayer = ToTFPlayer( pListOfEntities[i] );
 					if ( !pPlayer )
 					{
@@ -1619,7 +1619,7 @@ public:
 		// Remove the rocket.
 		UTIL_Remove( this );
 		
-		SetTouch( NULL );
+		SetTouch( nullptr );
 		AddEffects( EF_NODRAW );
 		SetAbsVelocity( vec3_origin );
 	}	
@@ -1771,7 +1771,7 @@ public:
 				int iEntities = UTIL_EntitiesInSphere( pListOfEntities, ARRAYSIZE( pListOfEntities ), vecOrigin, GetDamageRadius(), FL_CLIENT | FL_FAKECLIENT | FL_NPC );
 				for ( int i = 0; i < iEntities; ++i )
 				{
-					CBaseCombatCharacter *pBasePlayer = NULL;
+					CBaseCombatCharacter *pBasePlayer = nullptr;
 					CTFPlayer *pPlayer = ToTFPlayer( pListOfEntities[i] );
 					if ( !pPlayer )
 					{
@@ -1809,7 +1809,7 @@ public:
 		}
 
 		SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime, "RemoveThink" );
-		SetTouch( NULL );
+		SetTouch( nullptr );
 
 		AddEffects( EF_NODRAW );
 		SetAbsVelocity( vec3_origin );
@@ -1943,7 +1943,7 @@ public:
 		// no owner? spawn skeletons anyways
 		if ( !GetThrower() )
 		{
-			InitialExplodeEffects( NULL, pTrace );
+			InitialExplodeEffects( nullptr, pTrace );
 			
 			// Particle
 			if ( GetExplodeEffectParticle() )
@@ -1959,7 +1959,7 @@ public:
 			}
 
 			SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime, "RemoveThink" );
-			SetTouch( NULL );
+			SetTouch( nullptr );
 
 			AddEffects( EF_NODRAW );
 			SetAbsVelocity( vec3_origin );
@@ -2134,7 +2134,7 @@ public:
 		// Spawn a pumkin bomb here
 		// Set the angles to what I want
 		QAngle angle(0, RandomFloat( 0, 360 ) ,0);
-		CTFPumpkinBomb *pGrenade = static_cast<CTFPumpkinBomb*>( CBaseEntity::CreateNoSpawn( "tf_pumpkin_bomb", GetAbsOrigin(), angle, NULL ) );
+		CTFPumpkinBomb *pGrenade = static_cast<CTFPumpkinBomb*>( CBaseEntity::CreateNoSpawn( "tf_pumpkin_bomb", GetAbsOrigin(), angle, nullptr ) );
 		if ( pGrenade )
 		{
 			pGrenade->SetInitParams( 0.60, 80.0f, 200.0f, GetTeamNumber(), 40.0f + RandomFloat(0 , 1.0f) );
@@ -2317,7 +2317,7 @@ public:
 				if ( !bFoundValidSpawnPos )
 				{
 					UTIL_Remove( pBoss );
-					pBoss = NULL;
+					pBoss = nullptr;
 				}
 			}
 
@@ -2413,7 +2413,7 @@ public:
 
 				// Check for a spot
 				trace_t trace;
-				UTIL_TraceLine( GetAbsOrigin(), vecEmit, ( MASK_SHOT & ~( CONTENTS_HITBOX ) ), NULL, COLLISION_GROUP_NONE, &trace );
+				UTIL_TraceLine( GetAbsOrigin(), vecEmit, ( MASK_SHOT & ~( CONTENTS_HITBOX ) ), nullptr, COLLISION_GROUP_NONE, &trace );
 				if ( !trace.DidHit() )
 				{
 					SpawnMeteor( pPlayer, trace.endpos, vec3_angle, vecVelocity );
@@ -2450,7 +2450,7 @@ public:
 			IPhysicsObject *pPhysicsObject = pRocket->VPhysicsGetObject();
 			if ( pPhysicsObject )
 			{
-				pPhysicsObject->AddVelocity( &velocity, NULL );
+				pPhysicsObject->AddVelocity( &velocity, nullptr );
 			}
 
 			DispatchSpawn( pRocket );
@@ -2525,7 +2525,7 @@ public:
 
 		SetModelName( NULL_STRING );
 		AddSolidFlags( FSOLID_NOT_SOLID );
-		SetTouch( NULL );
+		SetTouch( nullptr );
 		AddEffects( EF_NODRAW );
 		SetAbsVelocity( vec3_origin );
 
@@ -2625,7 +2625,7 @@ public:
 				TE_TFParticleEffect( pvsFilter, 0.0, GetExplodeEffectParticle(), vecOrigin, vec3_angle );
 
 				// Move 'em!
-				pThrower->Teleport( &vecStart, &pThrower->GetAbsAngles(), NULL );
+				pThrower->Teleport( &vecStart, &pThrower->GetAbsAngles(), nullptr );
 
 				// Do a zoom effect
 				pThrower->SetFOV( pThrower, 0, 0.3f, 120 );
@@ -2675,8 +2675,8 @@ PRECACHE_WEAPON_REGISTER( tf_projectile_spelltransposeteleport );
 #ifdef GAME_DLL
 void RemoveAll2013HalloweenTeleportSpellsInMidFlight( void )
 {
-	CBaseEntity *pTeleport = NULL;
-	while ( ( pTeleport = gEntList.FindEntityByClassname( pTeleport, "tf_projectile_spelltransposeteleport" ) ) != NULL )
+	CBaseEntity *pTeleport = nullptr;
+	while ( ( pTeleport = gEntList.FindEntityByClassname( pTeleport, "tf_projectile_spelltransposeteleport" ) ) != nullptr )
 	{
 		UTIL_Remove( pTeleport );
 	}
@@ -2696,7 +2696,7 @@ public:
 		if ( m_pTrailParticle )
 		{
 			ParticleProp()->StopEmissionAndDestroyImmediately( m_pTrailParticle );
-			m_pTrailParticle = NULL;
+			m_pTrailParticle = nullptr;
 		}
 #endif // CLIENT_DLL
 	}
@@ -2859,7 +2859,7 @@ public:
 			Vector vEnd = pTarget->EyePosition();
 			const char *pszHitEffect = GetTeamNumber() == TF_TEAM_BLUE ? "spell_lightningball_hit_blue" : "spell_lightningball_hit_red";
 			te_tf_particle_effects_control_point_t controlPoint = { PATTACH_ABSORIGIN, vEnd };
-			TE_TFParticleEffectComplex( filter, 0.0f, pszHitEffect, vStart, QAngle( 0, 0, 0 ), NULL, &controlPoint, pTFPlayer, PATTACH_CUSTOMORIGIN );
+			TE_TFParticleEffectComplex( filter, 0.0f, pszHitEffect, vStart, QAngle( 0, 0, 0 ), nullptr, &controlPoint, pTFPlayer, PATTACH_CUSTOMORIGIN );
 
 			// Hurt 'em.
 			Vector dir;
@@ -2918,11 +2918,11 @@ public:
 			if ( pEntity->GetFlags() & FL_ONGROUND )
 			{
 				vecVelocity.z += 150.f;
-				pEntity->SetGroundEntity( NULL );
+				pEntity->SetGroundEntity( nullptr );
 				pEntity->SetGroundChangeTime( gpGlobals->curtime + 0.5f );
 			}
 
-			pEntity->Teleport( NULL, NULL, &vecVelocity );
+			pEntity->Teleport( nullptr, nullptr, &vecVelocity );
 		}
 
 		SetContextThink( &CTFProjectile_SpellLightningOrb::VortexThink, gpGlobals->curtime + 0.2f, "VortexThink" );
@@ -2931,7 +2931,7 @@ public:
 #endif
 
 #ifdef CLIENT_DLL
-	const char *GetTrailParticleName( void ) override		{ return NULL; } // CRUTGUN!
+	const char *GetTrailParticleName( void ) override		{ return nullptr; } // CRUTGUN!
 	void CreateTrails( void ) override
 	{
 		BaseClass::CreateTrails();
@@ -2991,9 +2991,9 @@ public:
 
 		if ( m_iszCustomTouchTrigger != NULL_STRING )
 		{
-			m_hTouchTrigger = dynamic_cast<CDispenserTouchTrigger *> ( gEntList.FindEntityByName( NULL, m_iszCustomTouchTrigger ) );
+			m_hTouchTrigger = dynamic_cast<CDispenserTouchTrigger *> ( gEntList.FindEntityByName( nullptr, m_iszCustomTouchTrigger ) );
 
-			if ( m_hTouchTrigger.Get() != NULL )
+			if ( m_hTouchTrigger.Get() != nullptr )
 			{
 				Assert( m_hTouchTrigger->GetOwnerEntity() == NULL );
 				m_hTouchTrigger->SetOwnerEntity( this );	//owned
@@ -3018,7 +3018,7 @@ public:
 			Vector vStart = WorldSpaceCenter();
 			Vector vEnd = pZapTarget->WorldSpaceCenter();
 			te_tf_particle_effects_control_point_t controlPoint = { PATTACH_CUSTOMORIGIN, vEnd };
-			TE_TFParticleEffectComplex( filter, 0.0f, m_iszParticleName.ToCStr(), vStart, QAngle( 0, 0, 0 ), NULL, &controlPoint, this, PATTACH_CUSTOMORIGIN );
+			TE_TFParticleEffectComplex( filter, 0.0f, m_iszParticleName.ToCStr(), vStart, QAngle( 0, 0, 0 ), nullptr, &controlPoint, this, PATTACH_CUSTOMORIGIN );
 		}
 	}
 
@@ -3054,7 +3054,7 @@ public:
 		// No more targets.  Stop thinking!
 		if ( m_vecZapTargets.Count() == 0 && m_eType == ZAP_ON_TOUCH )
 		{
-			SetContextThink( NULL, 0, "ZapThink" );
+			SetContextThink( nullptr, 0, "ZapThink" );
 		}
 	}
 
@@ -3071,7 +3071,7 @@ public:
 	void InputDisable( inputdata_t &inputdata )
 	{
 		m_bEnabled = false;
-		SetContextThink( NULL, 0, "ZapThink" );
+		SetContextThink( nullptr, 0, "ZapThink" );
 	}
 
 	void InputZapAllTouching( inputdata_t &inputdata )
@@ -3253,7 +3253,7 @@ public:
 				int iEntities = UTIL_EntitiesInSphere( pListOfEntities, ARRAYSIZE( pListOfEntities ), vecOrigin, GetDamageRadius(), FL_CLIENT | FL_FAKECLIENT | FL_NPC );
 				for ( int i = 0; i < iEntities; ++i )
 				{
-					CBaseCombatCharacter *pBasePlayer = NULL;
+					CBaseCombatCharacter *pBasePlayer = nullptr;
 					CTFPlayer *pPlayer = ToTFPlayer( pListOfEntities[i] );
 					if ( !pPlayer )
 					{

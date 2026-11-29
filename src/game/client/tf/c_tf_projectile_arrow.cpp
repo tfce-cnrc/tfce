@@ -45,7 +45,7 @@ C_TFProjectile_Arrow::C_TFProjectile_Arrow( void )
 	m_bNearMiss = false;
 	m_bArrowAlight = false;
 	m_bCritical = true;
-	m_pCritEffect = NULL;
+	m_pCritEffect = nullptr;
 	m_iCachedDeflect = false;
 	m_flLifeTime = 40.0f;
 }
@@ -108,7 +108,7 @@ void C_TFProjectile_Arrow::ClientThink( void )
 	if ( GetMoveType() == MOVETYPE_NONE && m_pCritEffect )
 	{
 		ParticleProp()->StopEmission( m_pCritEffect );
-		m_pCritEffect = NULL;
+		m_pCritEffect = nullptr;
 	}
 
 	BaseClass::ClientThink();
@@ -171,7 +171,7 @@ void C_TFProjectile_Arrow::CreateCritTrail( void )
 	if ( m_pCritEffect )
 	{
 		ParticleProp()->StopEmission( m_pCritEffect );
-		m_pCritEffect = NULL;
+		m_pCritEffect = nullptr;
 	}
 
 	if ( m_bCritical )
@@ -310,6 +310,6 @@ void C_TFProjectile_GrapplingHook::RemoveRope()
 	if ( m_hRope )
 	{
 		m_hRope->Release();
-		m_hRope = NULL;
+		m_hRope = nullptr;
 	}
 }

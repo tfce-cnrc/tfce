@@ -169,8 +169,8 @@ CEmbeddedItemModelPanel::CEmbeddedItemModelPanel( vgui::Panel *pParent, const ch
 {
 	m_bUseItemRenderTarget = false;
 	m_bForceUseModel = false;
-	m_pItem = NULL;
-	m_pszToolTargetItemImage = NULL;
+	m_pItem = nullptr;
+	m_pszToolTargetItemImage = nullptr;
 	m_iTextureID = -1;
 	m_iToolTargetItemTextureID = -1;
 	m_iOverlayTextureIDs.SetLessFunc( DefLessFunc(int) );
@@ -181,8 +181,8 @@ CEmbeddedItemModelPanel::CEmbeddedItemModelPanel( vgui::Panel *pParent, const ch
 	m_bUseRenderTargetAsIcon = false;
 
 	m_bWeaponAllowInspect = false;
-	m_pCachedWeaponIcon = NULL;
-	m_pCachedWeaponMaterial = NULL;
+	m_pCachedWeaponIcon = nullptr;
+	m_pCachedWeaponMaterial = nullptr;
 	m_iCachedTextureID = -1;
 
 	m_flModelRotateYawSpeed = 0;
@@ -190,7 +190,7 @@ CEmbeddedItemModelPanel::CEmbeddedItemModelPanel( vgui::Panel *pParent, const ch
 	m_bUsePedestal = false;
 	m_bOfflineIconGeneration = false;
 
-	m_pItemParticle = NULL;
+	m_pItemParticle = nullptr;
 
 }
 
@@ -283,7 +283,7 @@ void CEmbeddedItemModelPanel::SetItem( CEconItemView *pItem )
 	if ( !m_pItem )
 		return;
 
-	const char* pszInventoryImage = m_pItem->IsValid() ? m_pItem->GetInventoryImage() : NULL;
+	const char* pszInventoryImage = m_pItem->IsValid() ? m_pItem->GetInventoryImage() : nullptr;
 	if ( ( pszInventoryImage && pszInventoryImage[0] && !g_pMaterialSystem->IsMaterialLoaded( pszInventoryImage ) )
 		)
 	{
@@ -303,7 +303,7 @@ void CEmbeddedItemModelPanel::SetItem( CEconItemView *pItem )
 	}
 	else
 	{
-		m_pszToolTargetItemImage = NULL;
+		m_pszToolTargetItemImage = nullptr;
 	}
    
 	float flInspect = 0;
@@ -347,11 +347,11 @@ void CEmbeddedItemModelPanel::SetItem( CEconItemView *pItem )
 			const char *pszModelName = m_pItem->GetPlayerDisplayModel( nClass, 0 );
 			if ( pszModelName )
 			{
-				CMDL *pMDL = NULL;
+				CMDL *pMDL = nullptr;
 				if ( m_bUsePedestal )
 				{
 					MDLHandle_t hPedestalMDL = mdlcache->FindMDL( "models/weapons/pedestal/pedestal.mdl" ); 
-					SetMDL( hPedestalMDL, NULL );
+					SetMDL( hPedestalMDL, nullptr );
 					mdlcache->Release( hPedestalMDL ); // counterbalance addref from within FindMDL
 
 					MDLHandle_t hFoundMDL = mdlcache->FindMDL( pszModelName );
@@ -396,7 +396,7 @@ void CEmbeddedItemModelPanel::SetItem( CEconItemView *pItem )
 
 						// should we override this model bodygroup
 						const CEconStyleInfo *pStyle = m_pItem->GetItemDefinition()->GetStyleInfo( m_pItem->GetStyle() );
-						if ( pStyle && pStyle->GetBodygroupName() != NULL )
+						if ( pStyle && pStyle->GetBodygroupName() != nullptr )
 						{
 							int iBodyGroup = ::FindBodygroupByName( &HDR, pStyle->GetBodygroupName() );
 							if ( iBodyGroup != -1 )
@@ -520,7 +520,7 @@ bool CEmbeddedItemModelPanel::IsLoadingWeaponSkin( void ) const
 	{
 		if ( m_bWeaponAllowInspect && m_bIsPaintKitItem )
 		{
-			return m_pItem->GetWeaponSkinBaseCompositor() != NULL || !m_pCachedWeaponIcon || !m_pCachedWeaponIcon->GetTexture();
+			return m_pItem->GetWeaponSkinBaseCompositor() != nullptr || !m_pCachedWeaponIcon || !m_pCachedWeaponIcon->GetTexture();
 		}
 		else if ( UseRenderTargetAsIcon() )
 		{
@@ -546,11 +546,11 @@ bool CEmbeddedItemModelPanel::IsImageNotLoaded( void ) const
 
 IMaterial* GetMaterialForImage( CEmbeddedItemModelPanel::InventoryImageType_t eImageType, const char* pszBaseName )
 {
-	IMaterial *pMaterial = NULL;
+	IMaterial *pMaterial = nullptr;
 	
 	Assert( pszBaseName );
 	if ( !pszBaseName )
-		return NULL;
+		return nullptr;
 
 
 	switch ( eImageType )
@@ -658,7 +658,7 @@ void CEmbeddedItemModelPanel::Paint( void )
 		if ( m_pCachedWeaponIcon && m_pCachedWeaponIcon->GetTexture() )
 		{
 			// Clear out the composited texture--we're finished with it.
-			m_pItem->SetWeaponSkinBase( NULL );
+			m_pItem->SetWeaponSkinBase( nullptr );
 			// The compositor should have been cleaned up by the material proxy.
 			Assert( m_pItem->GetWeaponSkinBaseCompositor() == NULL );
 
@@ -874,15 +874,15 @@ void CEmbeddedItemModelPanel::Paint( void )
 		return;
 	}
 
-	item_model_cache_t *pCacheRenderTarget = NULL;
-	const char *pszCacheRenderTargetName = NULL;
+	item_model_cache_t *pCacheRenderTarget = nullptr;
+	const char *pszCacheRenderTargetName = nullptr;
 	// find available render target
 	for ( int i=0; i<ITEM_MODEL_IMAGE_CACHE_SIZE; ++i )
 	{
 		CEmbeddedItemModelPanel *pLockPanel = g_ItemModelImageCache[i].m_hModelPanelLock.Get();
 
 		// found available render target?
-		if ( pLockPanel == NULL )
+		if ( pLockPanel == nullptr )
 		{
 			pszCacheRenderTargetName = m_bOfflineIconGeneration ? "offline_icon_generation" : g_ItemModelPanelRenderTargetNames[i];
 			pCacheRenderTarget = &g_ItemModelImageCache[i];
@@ -926,7 +926,7 @@ void CEmbeddedItemModelPanel::Paint( void )
 	}
 
 	// make sure the weapon skin is ready before we render the model
-	bool bDrawWeaponWithSkin = bIsLoadingWeaponSkin && m_pCachedWeaponIcon == NULL && m_pItem->GetWeaponSkinBase();
+	bool bDrawWeaponWithSkin = bIsLoadingWeaponSkin && m_pCachedWeaponIcon == nullptr && m_pItem->GetWeaponSkinBase();
 
 	m_pItem->SetWeaponSkinBaseCreateFlags( TEX_COMPOSITE_CREATE_FLAGS_NO_COMPRESSION | TEX_COMPOSITE_CREATE_FLAGS_NO_MIPMAPS );
 
@@ -968,7 +968,7 @@ void CEmbeddedItemModelPanel::Paint( void )
 			ITexture* resTexture = materials->FindTexture( buffer, TEXTURE_GROUP_RUNTIME_COMPOSITE, false, 0 );
 			if ( resTexture && resTexture->IsError() == false )
 			{
-				m_pCachedWeaponIcon->OnAsyncCreateComplete( resTexture, NULL );
+				m_pCachedWeaponIcon->OnAsyncCreateComplete( resTexture, nullptr );
 			}
 		}
 		else
@@ -977,7 +977,7 @@ void CEmbeddedItemModelPanel::Paint( void )
 			ITexture *pRenderTarget = g_pMaterialSystem->FindTexture( pszCacheRenderTargetName, TEXTURE_GROUP_RENDER_TARGET );
 			if ( pRenderTarget )
 			{
-				pRenderContext->AsyncCreateTextureFromRenderTarget( pRenderTarget, buffer, IMAGE_FORMAT_RGBA8888, false, 0, m_pCachedWeaponIcon, NULL );
+				pRenderContext->AsyncCreateTextureFromRenderTarget( pRenderTarget, buffer, IMAGE_FORMAT_RGBA8888, false, 0, m_pCachedWeaponIcon, nullptr );
 			
 				pCacheRenderTarget->iItemID = m_pItem->GetItemID();
 				pCacheRenderTarget->iItemDefinitionIndex = m_pItem->GetItemDefIndex();
@@ -1007,8 +1007,8 @@ void CEmbeddedItemModelPanel::Paint( void )
 ITexture *CEmbeddedItemModelPanel::GetCachedGeneratedIcon() 
 {
 	if ( m_iCachedTextureID == -1 )
-		return NULL;
-	return m_pCachedWeaponIcon ? m_pCachedWeaponIcon->GetTexture() : NULL;
+		return nullptr;
+	return m_pCachedWeaponIcon ? m_pCachedWeaponIcon->GetTexture() : nullptr;
 }
 
 
@@ -1047,7 +1047,7 @@ bool CEmbeddedItemModelPanel::UpdateParticle(
 	if ( !m_pItem || !m_pItem->IsValid() )
 		return false;
 
-	attachedparticlesystem_t *pParticleSystem = NULL;
+	attachedparticlesystem_t *pParticleSystem = nullptr;
 
 	// does this hat even have a particle effect
 	static CSchemaAttributeDefHandle pAttrDef_AttachParticleEffect( "attach particle effect" );
@@ -1174,7 +1174,7 @@ bool CEmbeddedItemModelPanel::RenderAttachedModels( CStudioHdr *pStudioHdr, matr
 
 		// If we have a valid mesh, bonemerge it. If we have an invalid mesh we can't bonemerge because
 		// it'll crash trying to pull data from the missing header.
-		if ( pAttachedStudioHdr != NULL )
+		if ( pAttachedStudioHdr != nullptr )
 		{
 			CStudioHdr mergeHdr( pAttachedStudioHdr, g_pMDLCache );
 			m_AttachedModels[iModel].m_MDL.SetupBonesWithBoneMerge( &mergeHdr, pMergeBoneToWorld, pStudioHdr, pWorldMatrix, m_AttachedModels[iModel].m_MDLToWorld );
@@ -1200,7 +1200,7 @@ void CEmbeddedItemModelPanel::RenderingRootModel( IMatRenderContext *pRenderCont
 
 	studiohdr_t *pItemStudioHdr = m_ItemModel.m_MDL.GetStudioHdr();
 	
-	if ( pItemStudioHdr != NULL )
+	if ( pItemStudioHdr != nullptr )
 	{
 		matrix3x4_t matIdentity;
 		SetIdentityMatrix( matIdentity );
@@ -1223,13 +1223,13 @@ void CEmbeddedItemModelPanel::RenderingRootModel( IMatRenderContext *pRenderCont
 		g_pStudioRender->UnlockBoneMatrices();
 
 		IMaterial* pOverrideMaterial = GetOverrideMaterial( m_ItemModel.m_MDL.GetMDL() );
-		if ( pOverrideMaterial != NULL )
+		if ( pOverrideMaterial != nullptr )
 			g_pStudioRender->ForcedMaterialOverride( pOverrideMaterial );
 
 		m_ItemModel.m_MDL.Draw( m_ItemModel.m_MDLToWorld, pBoneToWorld );
 
-		if ( pOverrideMaterial != NULL )
-			g_pStudioRender->ForcedMaterialOverride( NULL );
+		if ( pOverrideMaterial != nullptr )
+			g_pStudioRender->ForcedMaterialOverride( nullptr );
 
 		CStudioHdr HDR( pItemStudioHdr, g_pMDLCache );
 
@@ -1248,10 +1248,10 @@ IMaterial *CEmbeddedItemModelPanel::GetOverrideMaterial( MDLHandle_t mdlHandle )
 	// then we expect mdlHandle to not match m_ItemModel and that's fine--we should
 	// just get the override from the m_pItem
 	if ( !m_ItemModel.m_bDisabled && m_ItemModel.m_MDL.GetMDL() != mdlHandle )
-		return NULL;
+		return nullptr;
 
 	if ( !m_pItem ) 
-		return NULL;
+		return nullptr;
 
 	int iTeam = GetLocalPlayerTeam();
 
@@ -1276,19 +1276,19 @@ int CItemModelPanel::sai_NumLoadingRequests[NUM_LOADING_TYPES] = {0,0,0};
 //-----------------------------------------------------------------------------
 CItemModelPanel::CItemModelPanel( vgui::Panel *parent, const char *name ) : vgui::EditablePanel( parent, name )
 {
-	m_pModelPanel = NULL;
-	m_pItemNameLabel = NULL;
-	m_pPaintIcon = NULL;
-	m_pTF2Icon = NULL;
-	m_pItemAttribLabel = NULL;
-	m_pItemEquippedLabel = NULL;
-	m_pItemQuantityLabel = NULL;
-	m_pVisionRestrictionImage = NULL;
-	m_pIsUnusualImage = NULL;
-	m_pIsLoanerImage = NULL;
-	m_pSeriesLabel = NULL;
-	m_pMainContentContainer = NULL;
-	m_pLoadingSpinner = NULL;
+	m_pModelPanel = nullptr;
+	m_pItemNameLabel = nullptr;
+	m_pPaintIcon = nullptr;
+	m_pTF2Icon = nullptr;
+	m_pItemAttribLabel = nullptr;
+	m_pItemEquippedLabel = nullptr;
+	m_pItemQuantityLabel = nullptr;
+	m_pVisionRestrictionImage = nullptr;
+	m_pIsUnusualImage = nullptr;
+	m_pIsLoanerImage = nullptr;
+	m_pSeriesLabel = nullptr;
+	m_pMainContentContainer = nullptr;
+	m_pLoadingSpinner = nullptr;
 //	m_ItemData = NULL;
 	m_pFontNameSmallest = vgui::INVALID_FONT;
 	m_pFontNameSmall = vgui::INVALID_FONT;
@@ -1297,9 +1297,9 @@ CItemModelPanel::CItemModelPanel( vgui::Panel *parent, const char *name ) : vgui
 	m_pFontAttribSmall = vgui::INVALID_FONT;
 	m_pFontAttribLarge = vgui::INVALID_FONT;
 
-	m_pszNoItemText = NULL;
-	m_pwcNoItemText = NULL;
-	m_pwcNoItemAttrib = NULL;
+	m_pszNoItemText = nullptr;
+	m_pwcNoItemText = nullptr;
+	m_pwcNoItemAttrib = nullptr;
 	REGISTER_COLOR_AS_OVERRIDABLE( m_NoItemTextColor, "noitem_textcolor" );
 
 	m_bClickable = false;
@@ -1308,7 +1308,7 @@ CItemModelPanel::CItemModelPanel( vgui::Panel *parent, const char *name ) : vgui
 	m_bShowEquipped = false;
 	m_bForceShowEquipped = false;
 	m_bShowQuantity = false;
-	m_pszGreyedOutReason = NULL;
+	m_pszGreyedOutReason = nullptr;
 	m_bShowGreyedOutTooltip = false;
 	m_bShouldSendPanelEnterExits = false;
 	m_bContainedItem = false;
@@ -1316,7 +1316,7 @@ CItemModelPanel::CItemModelPanel( vgui::Panel *parent, const char *name ) : vgui
 	m_bDescriptionDirty = false;
 	m_nRecipeMatchingIndex = 0;
 
-	m_pContainedItemPanel = NULL;
+	m_pContainedItemPanel = nullptr;
 
 	m_bFakeButton = false;
 
@@ -1346,18 +1346,18 @@ void CItemModelPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 	// if you use pageheap/AppVerifier.
 	// This set of pointers is simply the set of pointers that are initialized after
 	// LoadControlSettings.
-	m_pModelPanel = NULL;
-	m_pItemNameLabel = NULL;
-	m_pItemAttribLabel = NULL;
-	m_pItemEquippedLabel = NULL;
-	m_pItemQuantityLabel = NULL;
-	m_pVisionRestrictionImage = NULL;
-	m_pIsUnusualImage = NULL;
-	m_pIsLoanerImage = NULL;
-	m_pSeriesLabel = NULL;
-	m_pMatchesLabel = NULL;
-	m_pPaintIcon = NULL;
-	m_pTF2Icon = NULL;
+	m_pModelPanel = nullptr;
+	m_pItemNameLabel = nullptr;
+	m_pItemAttribLabel = nullptr;
+	m_pItemEquippedLabel = nullptr;
+	m_pItemQuantityLabel = nullptr;
+	m_pVisionRestrictionImage = nullptr;
+	m_pIsUnusualImage = nullptr;
+	m_pIsLoanerImage = nullptr;
+	m_pSeriesLabel = nullptr;
+	m_pMatchesLabel = nullptr;
+	m_pPaintIcon = nullptr;
+	m_pTF2Icon = nullptr;
 	m_pFontNameSmallest = NULL;
 	m_pFontNameSmall = NULL;
 	m_pFontNameLarge = NULL;
@@ -1366,9 +1366,9 @@ void CItemModelPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 	m_pFontAttribSmall = NULL;
 	m_pFontAttribLarge = NULL;
 	m_pFontAttribLarger = NULL;
-	m_pContainedItemPanel = NULL;
-	m_pMainContentContainer = NULL;
-	m_pLoadingSpinner = NULL;
+	m_pContainedItemPanel = nullptr;
+	m_pMainContentContainer = nullptr;
+	m_pLoadingSpinner = nullptr;
 	LoadResFileForCurrentItem( true );
 
 	m_pFontNameSmallest = pScheme->GetFont( "ItemFontNameSmallest", true );
@@ -1536,7 +1536,7 @@ void CItemModelPanel::LoadResFileForCurrentItem( bool bForceLoad )
 		if ( m_bInitializedAsContainedItem )
 		{
 			m_pContainedItemPanel->MarkForDeletion();
-			m_pContainedItemPanel = NULL;
+			m_pContainedItemPanel = nullptr;
 		}
 	}
 
@@ -2063,7 +2063,7 @@ void CItemModelPanel::ShowContainedItemPanel( const CEconItemView *pItem )
 
 		const IEconTool *pEconTool = pItem->GetItemDefinition()
 								   ? pItem->GetItemDefinition()->GetEconTool()
-								   : NULL;
+								   : nullptr;
 		if ( !pEconTool )
 			return;
 
@@ -2141,12 +2141,12 @@ void CItemModelPanel::CleanupNoItemWChars( void )
 	if ( m_pwcNoItemText )
 	{
 		delete m_pwcNoItemText;
-		m_pwcNoItemText = NULL;
+		m_pwcNoItemText = nullptr;
 	}
 	if ( m_pwcNoItemAttrib )
 	{
 		delete m_pwcNoItemAttrib;
-		m_pwcNoItemAttrib = NULL;
+		m_pwcNoItemAttrib = nullptr;
 	}
 }
 
@@ -2212,7 +2212,7 @@ bool CItemModelPanel::CheckRecipeMatches()
 	if( m_pMatchesLabel && m_bShowQuantity )
 	{
 		CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
-		if ( pLocalInv == NULL )
+		if ( pLocalInv == nullptr )
 			return false;
 
 		// We still need to match recipe components
@@ -2268,7 +2268,7 @@ bool CItemModelPanel::CheckRecipeMatches()
 		
 		if( !bStillWorking )
 		{
-			CRecipeComponentMatchingIterator matchingIterator( &m_ItemData, NULL );
+			CRecipeComponentMatchingIterator matchingIterator( &m_ItemData, nullptr );
 			m_ItemData.IterateAttributes( &matchingIterator );
 			int nTotalAttribs = matchingIterator.GetTotalInputs() - matchingIterator.GetInputsFulfilled();
 			int nMatchingAttribs = 0;
@@ -2457,7 +2457,7 @@ bool CItemModelPanel::UpdateQuantityLabel()
 {
 	if ( m_pItemQuantityLabel )
 	{
-		bool bVisible = m_bShowQuantity && m_ItemData.GetStaticData() != NULL;
+		bool bVisible = m_bShowQuantity && m_ItemData.GetStaticData() != nullptr;
 		if ( bVisible )
 		{
 			const IEconTool *pEconTool = m_ItemData.GetStaticData()->GetEconTool();
@@ -2503,7 +2503,7 @@ void CItemModelPanel::SetNoItemText( const wchar_t *pwszTitleOverride, const wch
 	CleanupNoItemWChars();
 
 	m_pwcNoItemText = CloneWString( pwszTitleOverride );
-	m_pszNoItemText = NULL;
+	m_pszNoItemText = nullptr;
 
 	if ( pwszAttribs )
 	{
@@ -2640,7 +2640,7 @@ void CItemModelPanel::UpdatePanels( void )
 		{
 			if ( m_pItemNameLabel )
 			{
-				const wchar_t *wcNOText = NULL;
+				const wchar_t *wcNOText = nullptr;
 				if ( m_pszNoItemText && m_pszNoItemText[0] )
 				{
 					wcNOText = g_pVGuiLocalize->Find( m_pszNoItemText ); 
@@ -2929,7 +2929,7 @@ void CItemModelPanel::SetGreyedOut( const char *pszGreyedOutReason )
 	m_pszGreyedOutReason = pszGreyedOutReason;
 	if ( m_pModelPanel )
 	{
-		m_pModelPanel->SetGreyedOut( m_pszGreyedOutReason != NULL );
+		m_pModelPanel->SetGreyedOut( m_pszGreyedOutReason != nullptr );
 	}
 	UpdateEquippedLabel(); 
 }
@@ -3303,10 +3303,10 @@ itempanel_tooltippos_t g_iTooltipStrategies[NUM_IPTTP_STRATEGIES][NUM_POSITIONS_
 //-----------------------------------------------------------------------------
 CItemModelPanelToolTip::CItemModelPanelToolTip( vgui::Panel *parent, const char *text ) 
 : vgui::BaseTooltip( parent, text )
-, m_pMouseOverItemPanel( NULL )
+, m_pMouseOverItemPanel( nullptr )
 , m_iPositioningStrategy( IPTTP_BOTTOM_SIDE )
 {
-	m_hCurrentPanel = NULL;
+	m_hCurrentPanel = nullptr;
 	SetTooltipDelay( 100 );
 }
 
@@ -3501,6 +3501,6 @@ void CItemModelPanelToolTip::HideTooltip()
 	if ( m_hCurrentPanel )
 	{
 		m_hCurrentPanel.Get()->PostActionSignal( new KeyValues("ItemPanelExited") );
-		m_hCurrentPanel = NULL;
+		m_hCurrentPanel = nullptr;
 	}
 }

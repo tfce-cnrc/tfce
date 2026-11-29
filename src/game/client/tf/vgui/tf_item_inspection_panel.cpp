@@ -36,8 +36,8 @@ ConVar tf_item_inspect_model_auto_spin( "tf_item_inspect_model_auto_spin", "1", 
 //-----------------------------------------------------------------------------
 CTFItemInspectionPanel::CTFItemInspectionPanel( Panel* pPanel, const char *pszName )
 	: BaseClass( pPanel, pszName )
-	, m_pItemViewData( NULL )
-	, m_pSOEconItemData( NULL )
+	, m_pItemViewData( nullptr )
+	, m_pSOEconItemData( nullptr )
 	, m_nValidItemsPaintkitDefindex( INVALID_ITEM_DEF_INDEX )
 	, m_nValidPaintkitsItemDefindex( 0xFFFF )
 {
@@ -376,7 +376,7 @@ void CTFItemInspectionPanel::SetItemCopy( CEconItemView *pItem, bool bReset )
 	if ( m_pSOEconItemData )
 	{
 		delete m_pSOEconItemData;
-		m_pSOEconItemData = NULL;
+		m_pSOEconItemData = nullptr;
 	}
 
 	if ( pItem )
@@ -407,7 +407,7 @@ void CTFItemInspectionPanel::SetItemCopy( CEconItemView *pItem, bool bReset )
 	}
 	else
 	{
-		SetItem( NULL, bReset );
+		SetItem( nullptr, bReset );
 	}
 }
 
@@ -433,7 +433,7 @@ void CTFItemInspectionPanel::SetOptions( bool bFixedItem, bool bFixedPaintkit, b
 //-----------------------------------------------------------------------------
 void CTFItemInspectionPanel::RepopulateItemsForPaintkit( const CEconItemView* pItem )
 {
-	const CPaintKitDefinition* pPaintKitDef = NULL;
+	const CPaintKitDefinition* pPaintKitDef = nullptr;
 	uint32 unPaintKitIndex = 0;
 	if ( pItem && GetPaintKitDefIndex( pItem, &unPaintKitIndex ) )
 	{
@@ -560,7 +560,7 @@ void CTFItemInspectionPanel::RepopulatePaintKitsForItem( const CEconItemView* pI
 	// that don't support the item we're viewing
 	bool bAllPaintkits = !m_bFixedItem && !m_bFixedPaintkit;
 
-	const CPaintKitDefinition* pAppliedPaintKitDef = NULL;
+	const CPaintKitDefinition* pAppliedPaintKitDef = nullptr;
 	uint32 unPaintKitIndex = 0;
 	if ( pItem && GetPaintKitDefIndex( pItem, &unPaintKitIndex ) )
 	{
@@ -723,8 +723,8 @@ void CTFItemInspectionPanel::RecompositeItem()
 	{
 		{
 			pItem->CancelWeaponSkinComposite();
-			pItem->SetWeaponSkinBase( NULL );
-			pItem->SetWeaponSkinBaseCompositor( NULL );
+			pItem->SetWeaponSkinBase( nullptr );
+			pItem->SetWeaponSkinBaseCompositor( nullptr );
 		}
 	}
 }

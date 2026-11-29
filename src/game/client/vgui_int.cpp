@@ -31,7 +31,7 @@
 using namespace vgui;
 
 #include <vgui/IInputInternal.h>
-vgui::IInputInternal *g_InputInternal = NULL;
+vgui::IInputInternal *g_InputInternal = nullptr;
 
 #include <vgui_controls/Controls.h>
 
@@ -84,7 +84,7 @@ public:
 		}
 		else
 		{
-			pHandle->Set( NULL );
+			pHandle->Set( nullptr );
 		}
 	}
 
@@ -102,7 +102,7 @@ public:
 		}
 		else
 		{
-			pHandle->Set( NULL );
+			pHandle->Set( nullptr );
 		}
 	}
 };
@@ -163,7 +163,7 @@ bool VGui_Startup( CreateInterfaceFn appSystemFactory )
 	if ( !vgui::VGui_InitMatSysInterfacesList( "CLIENT", &appSystemFactory, 1 ) )
 		return false;
 
-	g_InputInternal = (IInputInternal *)appSystemFactory( VGUI_INPUTINTERNAL_INTERFACE_VERSION,  NULL );
+	g_InputInternal = (IInputInternal *)appSystemFactory( VGUI_INPUTINTERNAL_INTERFACE_VERSION,  nullptr );
 	if ( !g_InputInternal )
 	{
 		return false; // c_vguiscreen.cpp needs this!
@@ -273,7 +273,7 @@ CON_COMMAND( cl_panelanimation, "Shows panel animation variables: <panelname | b
 	}
 	else
 	{
-		PanelAnimationDumpVars( NULL );
+		PanelAnimationDumpVars( nullptr );
 	}
 }
 

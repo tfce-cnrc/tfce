@@ -127,7 +127,7 @@ void CFuncSuggestedBuild::Activate( void )
 	BaseClass::Activate();
 	SetActive( true );
 
-	m_hFaceEntity = gEntList.FindEntityByName( NULL, m_sFaceEntityName.ToCStr() );
+	m_hFaceEntity = gEntList.FindEntityByName( nullptr, m_sFaceEntityName.ToCStr() );
 	m_flFaceEntityFOV = cos( DEG2RAD( m_flFaceEntityFOV ) );
 }
 
@@ -268,8 +268,8 @@ bool NotifyObjectBuiltInSuggestedArea( CBaseObject &baseObject )
 	const Vector &vecBuildOrigin = baseObject.GetAbsOrigin();
 	int iObjectType = baseObject.ObjectType();
 	int iObjectMode = baseObject.GetObjectMode();
-	CBaseEntity *pEntity = NULL;
-	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "func_suggested_build" ) ) != NULL )
+	CBaseEntity *pEntity = nullptr;
+	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "func_suggested_build" ) ) != nullptr )
 	{
 		CFuncSuggestedBuild *pSuggestedBuild = (CFuncSuggestedBuild *)pEntity;
 		if ( pSuggestedBuild->GetActive() == false )
@@ -313,8 +313,8 @@ bool NotifyObjectUpgradedInSuggestedArea( CBaseObject &baseObject )
 	const Vector &vecBuildOrigin = baseObject.GetAbsOrigin();
 	int iObjectType = baseObject.ObjectType();
 	int iObjectMode = baseObject.GetObjectMode();
-	CBaseEntity *pEntity = NULL;
-	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "func_suggested_build" ) ) != NULL )
+	CBaseEntity *pEntity = nullptr;
+	while ( ( pEntity = gEntList.FindEntityByClassname( pEntity, "func_suggested_build" ) ) != nullptr )
 	{
 		CFuncSuggestedBuild *pSuggestedBuild = (CFuncSuggestedBuild *)pEntity;
 		if ( pSuggestedBuild->GetActive() == false )

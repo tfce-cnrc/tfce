@@ -65,7 +65,7 @@ public:
 	void			DrainAmmo( bool bForceCooldown = false );
 
 	void	Detach( void ) OVERRIDE;
-	bool	Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) OVERRIDE;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) OVERRIDE;
 
 #ifdef GAME_DLL
 	void			ApplyBiteEffects( CTFPlayer *pPlayer );
@@ -114,7 +114,7 @@ public:
 
 #ifdef CLIENT_DLL
 	const char* ModifyEventParticles( const char* token ) override;
-	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) override;
 #endif
 };
 

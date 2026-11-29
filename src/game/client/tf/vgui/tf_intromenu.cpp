@@ -252,9 +252,9 @@ bool CTFIntroMenu::LoadCaptions( void )
 	if ( m_pCaptionLabel )
 	{
 		const char *szVideoFileName = GetVideoFileName( false );
-		KeyValues *kvCaptions = NULL;
+		KeyValues *kvCaptions = nullptr;
 		char strFullpath[MAX_PATH];
-		if ( szVideoFileName != NULL )
+		if ( szVideoFileName != nullptr )
 		{
 			//=============================================================================
 			// HPE_BEGIN
@@ -276,7 +276,7 @@ bool CTFIntroMenu::LoadCaptions( void )
 				{
 					if ( kvCaptions->LoadFromFile( g_pFullFileSystem, strFullpath ) )
 					{
-						for ( KeyValues *pData = kvCaptions->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+						for ( KeyValues *pData = kvCaptions->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 						{
 							CVideoCaption *pCaption = new CVideoCaption;
 							if ( pCaption )
@@ -378,7 +378,7 @@ void CTFIntroMenu::ShowPanel( bool bShow )
 		{			
 			VideoSystem_t  playbackSystem = VideoSystem::NONE;
 			char resolvedFile[MAX_PATH];
-			if ( g_pVideo != NULL && g_pVideo->LocatePlayableVideoFile( GetVideoFileName(), "GAME", &playbackSystem, resolvedFile, sizeof(resolvedFile) ) != VideoResult::SUCCESS  )
+			if ( g_pVideo != nullptr && g_pVideo->LocatePlayableVideoFile( GetVideoFileName(), "GAME", &playbackSystem, resolvedFile, sizeof(resolvedFile) ) != VideoResult::SUCCESS  )
 			{
 				//If we have no movie, no need to show the intro screen on a training mission.
 				bShow = false;

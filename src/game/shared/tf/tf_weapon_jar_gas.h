@@ -55,7 +55,7 @@ public:
 	void OnResourceMeterFilled() OVERRIDE;
 #else
 	const char* ModifyEventParticles( const char* token ) OVERRIDE;
-	bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) OVERRIDE;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) OVERRIDE;
 #endif // GAME_DLL
 
 	virtual const char* GetEffectLabelText( void ) OVERRIDE { return "#TF_Gas"; }

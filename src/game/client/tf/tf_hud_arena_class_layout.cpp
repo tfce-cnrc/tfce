@@ -72,7 +72,7 @@ bool ArenaClassLayoutKeyInput( int down, ButtonCode_t keynum, const char *pszCur
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudArenaClassLayout::CHudArenaClassLayout( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudArenaClassLayout" )
+CHudArenaClassLayout::CHudArenaClassLayout( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudArenaClassLayout" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -132,7 +132,7 @@ void CHudArenaClassLayout::PerformLayout( void )
 	CUtlVector<int> teamPlayers;
 	int nLocalPlayerTeam = GetLocalPlayerTeam();
 	int iImageIndex = 0;
-	CTFImagePanel *pImage = NULL;
+	CTFImagePanel *pImage = nullptr;
 	int nImageXPos = 0, nImageYPos = 0;
 
 	if ( GetLocalPlayerTeam() <= LAST_SHARED_TEAM )
@@ -269,7 +269,7 @@ void CHudArenaClassLayout::PerformLayout( void )
 //-----------------------------------------------------------------------------
 bool CHudArenaClassLayout::ShouldDraw( void )
 {
-	if ( TFGameRules() == NULL )
+	if ( TFGameRules() == nullptr )
 		return false;
 
 	if ( CHudElement::ShouldDraw() == false )

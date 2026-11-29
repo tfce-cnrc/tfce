@@ -125,7 +125,7 @@ void CTFBotTacticalMonitor::AvoidBumpingEnemies( CTFBot *me )
 	CUtlVector< CTFPlayer * > enemyVector;
 	CollectPlayers( &enemyVector, GetEnemyTeam( me->GetTeamNumber() ), COLLECT_ONLY_LIVING_PLAYERS );
 
-	CTFPlayer *closestEnemy = NULL;
+	CTFPlayer *closestEnemy = nullptr;
 	float closestRangeSq = avoidRange * avoidRange;
 
 	for( int i=0; i<enemyVector.Count(); ++i )
@@ -222,7 +222,7 @@ ActionResult< CTFBot >	CTFBotTacticalMonitor::Update( CTFBot *me, float interval
 					if ( !m_acknowledgeAttentionTimer.HasStarted() )
 					{
 						// look toward them
-						me->GetBodyInterface()->AimHeadTowards( watcher, IBody::IMPORTANT, 3.0f, NULL, "Acknowledging friendly human attention" );
+						me->GetBodyInterface()->AimHeadTowards( watcher, IBody::IMPORTANT, 3.0f, nullptr, "Acknowledging friendly human attention" );
 						m_acknowledgeAttentionTimer.Start( RandomFloat( 0.0f, 2.0f ) );
 					}
 					else if ( m_acknowledgeAttentionTimer.IsElapsed() )
@@ -443,17 +443,17 @@ EventDesiredResult< CTFBot > CTFBotTacticalMonitor::OnCommandString( CTFBot *me,
 	{
 		if ( me->IsPlayerClass( TF_CLASS_ENGINEER ) )
 		{
-			CTFBotHintSentrygun *bestSentryHint = NULL;
+			CTFBotHintSentrygun *bestSentryHint = nullptr;
 			float bestDist2 = FLT_MAX;
 			CTFBotHintSentrygun *sentryHint;
-			for( sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( NULL, "bot_hint_sentrygun" ) );
+			for( sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( nullptr, "bot_hint_sentrygun" ) );
 				 sentryHint;
 				 sentryHint = static_cast< CTFBotHintSentrygun * >( gEntList.FindEntityByClassname( sentryHint, "bot_hint_sentrygun" ) ) )
 			{
 				// clear the previous owner if it is us
 				if ( sentryHint->GetPlayerOwner() == me )
 				{
-					sentryHint->SetPlayerOwner( NULL );
+					sentryHint->SetPlayerOwner( nullptr );
 				}
 				if ( sentryHint->IsAvailableForSelection( me ) )
 				{
@@ -490,7 +490,7 @@ bool CTFBotTacticalMonitor::ShouldOpportunisticallyTeleport( CTFBot *me ) const
 	{
 		CBaseObject *teleporterEntrance = me->GetObjectOfType( OBJ_TELEPORTER, MODE_TELEPORTER_ENTRANCE );
 
-		return ( teleporterEntrance != NULL );
+		return ( teleporterEntrance != nullptr );
 	}
 
 	// Medics don't automatically take teleporters unless they actively decide to follow their patient through
@@ -508,15 +508,15 @@ CObjectTeleporter *CTFBotTacticalMonitor::FindNearbyTeleporter( CTFBot *me )
 {
 	if ( !m_findTeleporterTimer.IsElapsed() )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	m_findTeleporterTimer.Start( RandomFloat( 1.0f, 2.0f ) );
 
 	CTFNavArea *myArea = (CTFNavArea *)me->GetLastKnownArea();
-	if ( myArea == NULL )
+	if ( myArea == nullptr )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	CUtlVector< CNavArea * > nearbyAreaVector;
@@ -561,5 +561,5 @@ CObjectTeleporter *CTFBotTacticalMonitor::FindNearbyTeleporter( CTFBot *me )
 		return nearbyTeleporterEntranceVector[ which ];
 	}
 
-	return NULL;
+	return nullptr;
 }

@@ -35,7 +35,7 @@ CMannVsMachineLogic::CMannVsMachineLogic()
 //-------------------------------------------------------------------------
 CMannVsMachineLogic::~CMannVsMachineLogic()
 {
-	g_hMannVsMachineLogic = NULL;
+	g_hMannVsMachineLogic = nullptr;
 }
 
 
@@ -174,7 +174,7 @@ void CMannVsMachineLogic::InitPopulationManager( void )
 	if ( m_populationManager && V_strcmp( m_populationManager->GetPopulationFilename(), szFileName ) != 0 )
 	{
 		UTIL_RemoveImmediate( m_populationManager );
-		m_populationManager = NULL;
+		m_populationManager = nullptr;
 	}
 
 	if ( !m_populationManager )

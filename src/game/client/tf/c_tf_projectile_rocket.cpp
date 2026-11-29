@@ -20,7 +20,7 @@ END_NETWORK_TABLE()
 //-----------------------------------------------------------------------------
 C_TFProjectile_Rocket::C_TFProjectile_Rocket( void )
 {
-	pEffect = NULL;
+	pEffect = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -55,7 +55,7 @@ void C_TFProjectile_Rocket::CreateTrails( void )
 	if ( pEffect )
 	{
 		ParticleProp()->StopEmission( pEffect );
-		pEffect = NULL;
+		pEffect = nullptr;
 	}
 
 	int iAttachment = LookupAttachment( "trail" );
@@ -77,7 +77,7 @@ void C_TFProjectile_Rocket::CreateTrails( void )
 		// Halloween Spell Effect Check
 		int iHalloweenSpell = 0;
 		// if the owner is a Sentry, Check its owner
-		CBaseObject *pSentry = GetOwnerEntity() && GetOwnerEntity()->IsBaseObject() ? assert_cast<CBaseObject*>( GetOwnerEntity() ) : NULL;
+		CBaseObject *pSentry = GetOwnerEntity() && GetOwnerEntity()->IsBaseObject() ? assert_cast<CBaseObject*>( GetOwnerEntity() ) : nullptr;
 		if ( TF_IsHolidayActive( kHoliday_HalloweenOrFullMoon ) )
 		{
 			if ( pSentry )

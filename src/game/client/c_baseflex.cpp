@@ -74,7 +74,7 @@ bool GetHWMExpressionFileName( const char *pFilename, char *pHWMFilename )
 		return false;
 
 	// Check to see if we already have an player/hwm/* filename.
-	if ( ( V_strstr( pFilename, "player/hwm" ) != NULL ) || ( V_strstr( pFilename, "player\\hwm" ) != NULL ) )
+	if ( ( V_strstr( pFilename, "player/hwm" ) != nullptr ) || ( V_strstr( pFilename, "player\\hwm" ) != nullptr ) )
 	{
 		V_strcpy( pHWMFilename, pFilename );
 		return true;
@@ -88,7 +88,7 @@ bool GetHWMExpressionFileName( const char *pFilename, char *pHWMFilename )
 	szExpressionHWM[0] = '\0';
 
 	char *pszToken = strtok( szExpression, "/\\" );
-	while ( pszToken != NULL )
+	while ( pszToken != nullptr )
 	{
 		V_strcat( szExpressionHWM, pszToken, sizeof( szExpressionHWM ) );
 		if ( !V_stricmp( pszToken, "player" ) )
@@ -96,8 +96,8 @@ bool GetHWMExpressionFileName( const char *pFilename, char *pHWMFilename )
 			V_strcat( szExpressionHWM, "\\hwm", sizeof( szExpressionHWM ) );
 		}
 
-		pszToken = strtok( NULL, "/\\" );
-		if ( pszToken != NULL )
+		pszToken = strtok( nullptr, "/\\" );
+		if ( pszToken != nullptr )
 		{
 			V_strcat( szExpressionHWM, "\\", sizeof( szExpressionHWM ) );
 		}
@@ -122,7 +122,7 @@ C_BaseFlex::C_BaseFlex() :
 	// Fill in phoneme class lookup
 	SetupMappings( "phonemes" );
 
-	m_flFlexDelayedWeight = NULL;
+	m_flFlexDelayedWeight = nullptr;
 	m_cFlexDelayedWeight = 0;
 
 	/// Make sure size is correct
@@ -181,7 +181,7 @@ CStudioHdr *C_BaseFlex::OnNewModel()
 	m_iMouthAttachment = 0;
 
 	delete[] m_flFlexDelayedWeight;
-	m_flFlexDelayedWeight = NULL;
+	m_flFlexDelayedWeight = nullptr;
 	m_cFlexDelayedWeight = 0;
 
 	if (hdr)
@@ -276,9 +276,9 @@ void C_BaseFlex::RunFlexRules( CStudioHdr *hdr, float *dest )
 bool CFlexSceneFileManager::Init()
 {
 	// Trakcer 16692:  Preload these at startup to avoid hitch first time we try to load them during actual gameplay
-	FindSceneFile( NULL, "phonemes", true );
-	FindSceneFile( NULL, "phonemes_weak", true );
-	FindSceneFile(NULL,  "phonemes_strong", true );
+	FindSceneFile( nullptr, "phonemes", true );
+	FindSceneFile( nullptr, "phonemes_weak", true );
+	FindSceneFile(nullptr,  "phonemes_strong", true );
 
 #if defined( TF_CLIENT_DLL )
 	// HACK TO ALL TF TO HAVE PER CLASS OVERRIDES
@@ -299,23 +299,23 @@ bool CFlexSceneFileManager::Init()
 	for ( int i = 0; i < ARRAYSIZE( pTFClasses ); ++i )
 	{
 		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes", pTFClasses[i] );
-		FindSceneFile( NULL, fn, true );
+		FindSceneFile( nullptr, fn, true );
 		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes_weak", pTFClasses[i] );
-		FindSceneFile( NULL, fn, true );
+		FindSceneFile( nullptr, fn, true );
 		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes_strong", pTFClasses[i] );
-		FindSceneFile( NULL, fn, true );
+		FindSceneFile( nullptr, fn, true );
 
 		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes", pTFClasses[i] );
-		FindSceneFile( NULL, fn, true );
+		FindSceneFile( nullptr, fn, true );
 		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes_weak", pTFClasses[i] );
-		FindSceneFile( NULL, fn, true );
+		FindSceneFile( nullptr, fn, true );
 		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes_strong", pTFClasses[i] );
-		FindSceneFile( NULL, fn, true );
+		FindSceneFile( nullptr, fn, true );
 
 		Q_snprintf( fn, sizeof( fn ), "player/%s/emotion/emotion", pTFClasses[i] );
-		FindSceneFile( NULL, fn, true );
+		FindSceneFile( nullptr, fn, true );
 		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/emotion/emotion", pTFClasses[i] );
-		FindSceneFile( NULL, fn, true );
+		FindSceneFile( nullptr, fn, true );
 	}
 #endif
 
@@ -380,15 +380,15 @@ void *CFlexSceneFileManager::FindSceneFile( IHasLocalToGlobalFlexSettings *insta
 	
 	if ( !allowBlockingIO )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// Load file into memory
-	void *buffer = NULL;
+	void *buffer = nullptr;
 	int len = filesystem->ReadFileEx( VarArgs( "expressions/%s.vfe", szFilename ), "GAME", &buffer );
 
 	if ( !len )
-		return NULL;
+		return nullptr;
 
 	// Create scene entry
 	CFlexSceneFile *pfile = new CFlexSceneFile;
@@ -639,7 +639,7 @@ void C_BaseFlex::AddViseme( Emphasized_Phoneme *classes, float emphasis_intensit
 			continue;
 		}
 
-		flexweight_t *pWeights = NULL;
+		flexweight_t *pWeights = nullptr;
 
 		int truecount = pSetting->psetting( (byte *)actual_flexsetting_header, 0, &pWeights );
 		if ( pWeights )
@@ -684,7 +684,7 @@ bool C_BaseFlex::SetupEmphasisBlend( Emphasized_Phoneme *classes, int phoneme )
 			info->basechecked = true;
 			info->base = (flexsettinghdr_t *)FindSceneFile( info->classname );
 		}
-		info->exp = NULL;
+		info->exp = nullptr;
 		if ( info->base )
 		{
 			Assert( info->base->id == ('V' << 16) + ('F' << 8) + ('E') );
@@ -1272,7 +1272,7 @@ char const *C_BaseFlex::GetGlobalFlexControllerName( int idx )
 const flexsetting_t *C_BaseFlex::FindNamedSetting( const flexsettinghdr_t *pSettinghdr, const char *expr )
 {
 	int i;
-	const flexsetting_t *pSetting = NULL;
+	const flexsetting_t *pSetting = nullptr;
 
 	for ( i = 0; i < pSettinghdr->numflexsettings; i++ )
 	{
@@ -1288,7 +1288,7 @@ const flexsetting_t *C_BaseFlex::FindNamedSetting( const flexsettinghdr_t *pSett
 
 	if ( i>=pSettinghdr->numflexsettings )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	return pSetting;
@@ -1347,8 +1347,8 @@ void C_BaseFlex::ClearSceneEvents( CChoreoScene *scene, bool canceled )
 		}
 
 		// Free this slot
-		info->m_pEvent		= NULL;
-		info->m_pScene		= NULL;
+		info->m_pEvent		= nullptr;
+		info->m_pScene		= nullptr;
 		info->m_bStarted	= false;
 
 		m_SceneEvents.Remove( i );
@@ -1487,8 +1487,8 @@ void C_BaseFlex::RemoveSceneEvent( CChoreoScene *scene, CChoreoEvent *event, boo
 		if (ClearSceneEvent( info, fastKill, false ))
 		{
 			// Free this slot
-			info->m_pEvent		= NULL;
-			info->m_pScene		= NULL;
+			info->m_pEvent		= nullptr;
+			info->m_pScene		= nullptr;
 			info->m_bStarted	= false;
 
 			m_SceneEvents.Remove( i );
@@ -1746,7 +1746,7 @@ void C_BaseFlex::AddFlexSetting( const char *expr, float scale,
 	const flexsettinghdr_t *pSettinghdr, bool newexpression )
 {
 	int i;
-	const flexsetting_t *pSetting = NULL;
+	const flexsetting_t *pSetting = nullptr;
 
 	// Find the named setting in the base
 	for ( i = 0; i < pSettinghdr->numflexsettings; i++ )
@@ -1766,7 +1766,7 @@ void C_BaseFlex::AddFlexSetting( const char *expr, float scale,
 		return;
 	}
 
-	flexweight_t *pWeights = NULL;
+	flexweight_t *pWeights = nullptr;
 	int truecount = pSetting->psetting( (byte *)pSettinghdr, 0, &pWeights );
 	if ( !pWeights )
 		return;

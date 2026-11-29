@@ -51,10 +51,10 @@ void CTFVideoPanel::ReleaseVideo()
 	enginesound->NotifyEndMoviePlayback();
 
 	// Destroy any previously allocated video
-	if ( g_pVideo && m_VideoMaterial != NULL )
+	if ( g_pVideo && m_VideoMaterial != nullptr )
 	{
 		g_pVideo->DestroyVideoMaterial( m_VideoMaterial );
-		m_VideoMaterial = NULL;
+		m_VideoMaterial = nullptr;
 	}
 }
 

@@ -36,7 +36,7 @@ namespace vgui
 {
 AnimationController *GetAnimationController()
 {
-	static AnimationController *s_pAnimationController = new AnimationController(NULL);
+	static AnimationController *s_pAnimationController = new AnimationController(nullptr);
 	return s_pAnimationController;
 }
 }
@@ -44,7 +44,7 @@ AnimationController *GetAnimationController()
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-AnimationController::AnimationController(Panel *parent) : BaseClass(parent, NULL)
+AnimationController::AnimationController(Panel *parent) : BaseClass(parent, nullptr)
 {
 	m_hSizePanel = 0;
 	m_nScreenBounds[ 0 ] = m_nScreenBounds[ 1 ] = -1;
@@ -299,7 +299,7 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 
 	// start by getting the first token
 	char token[512];
-	pMem = ParseFile(pMem, token, NULL);
+	pMem = ParseFile(pMem, token, nullptr);
 	while (token[0])
 	{
 		bool bAccepted = true;
@@ -312,7 +312,7 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 		}
 
 		// get the event name
-		pMem = ParseFile(pMem, token, NULL);
+		pMem = ParseFile(pMem, token, nullptr);
 		if (strlen(token) < 1)
 		{
 			Warning("Couldn't parse script file: expected <event name>, found nothing\n");
@@ -329,13 +329,13 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 		seq.duration = 0.0f;
 
 		// get the open brace or a conditional
-		pMem = ParseFile(pMem, token, NULL);
+		pMem = ParseFile(pMem, token, nullptr);
 		if ( Q_stristr( token, "[$" ) || Q_stristr( token, "[!$" ) )
 		{
 			bAccepted = EvaluateConditional( token );
 
 			// now get the open brace
-			pMem = ParseFile(pMem, token, NULL);
+			pMem = ParseFile(pMem, token, nullptr);
 		}
 
 		if (stricmp(token, "{"))
@@ -348,7 +348,7 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 		while (token[0])
 		{
 			// get the command type
-			pMem = ParseFile(pMem, token, NULL);
+			pMem = ParseFile(pMem, token, nullptr);
 
 			// skip out when we hit the end of the sequence
 			if (token[0] == '}')
@@ -364,13 +364,13 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 				// parse out the animation commands
 				AnimCmdAnimate_t &cmdAnimate = animCmd.cmdData.animate;
 				// panel to manipulate
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				cmdAnimate.panel = g_ScriptSymbols.AddString(token);
 				// variable to change
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				cmdAnimate.variable = g_ScriptSymbols.AddString(token);
 				// target value
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				if (cmdAnimate.variable == m_sPosition)
 				{
 					// Get first token
@@ -378,8 +378,8 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 
 					// Get second token from "token"
 					char token2[32];
-					char *psz = ParseFile(token, token2, NULL);
-					psz = ParseFile(psz, token2, NULL);
+					char *psz = ParseFile(token, token2, nullptr);
+					psz = ParseFile(psz, token2, nullptr);
 					psz = token2;
 
 					// Position Y goes into ".b"
@@ -455,7 +455,7 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 				}
 				
 				// interpolation function
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				if (!stricmp(token, "Accel"))
 				{
 					cmdAnimate.interpolationFunction = INTERPOLATOR_ACCEL;
@@ -472,28 +472,28 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 				{
 					cmdAnimate.interpolationFunction = INTERPOLATOR_PULSE;
 					// frequencey
-					pMem = ParseFile(pMem, token, NULL);
+					pMem = ParseFile(pMem, token, nullptr);
 					cmdAnimate.interpolationParameter = (float)atof(token);
 				}
 				else if (!stricmp(token,"Bias"))
 				{
 					cmdAnimate.interpolationFunction = INTERPOLATOR_BIAS;
 					// bias
-					pMem = ParseFile(pMem, token, NULL);
+					pMem = ParseFile(pMem, token, nullptr);
 					cmdAnimate.interpolationParameter = (float)atof(token);
 				}
 				else if (!stricmp(token,"Gain"))
 				{
 					cmdAnimate.interpolationFunction = INTERPOLATOR_GAIN;
 					// bias
-					pMem = ParseFile(pMem, token, NULL);
+					pMem = ParseFile(pMem, token, nullptr);
 					cmdAnimate.interpolationParameter = (float)atof(token);
 				}
 				else if ( !stricmp( token, "Flicker"))
 				{
 					cmdAnimate.interpolationFunction = INTERPOLATOR_FLICKER;
 					// noiseamount
-					pMem = ParseFile(pMem, token, NULL);
+					pMem = ParseFile(pMem, token, nullptr);
 					cmdAnimate.interpolationParameter = (float)atof(token);
 				}
 				else if (!stricmp(token, "Bounce"))
@@ -505,10 +505,10 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 					cmdAnimate.interpolationFunction = INTERPOLATOR_LINEAR;
 				}
 				// start time
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				cmdAnimate.startTime = (float)atof(token);
 				// duration
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				cmdAnimate.duration = (float)atof(token);
 				// check max duration
 				if (cmdAnimate.startTime + cmdAnimate.duration > seq.duration)
@@ -519,132 +519,132 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 			else if (!stricmp(token, "runevent"))
 			{
 				animCmd.commandType = CMD_RUNEVENT;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.event = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if (!stricmp(token, "runeventchild"))
 			{
 				animCmd.commandType = CMD_RUNEVENTCHILD;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.event = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if (!stricmp(token, "firecommand"))
 			{
 				animCmd.commandType = CMD_FIRECOMMAND;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
 			}
 			else if ( !stricmp(token, "playsound") )
 			{
 				animCmd.commandType = CMD_PLAYSOUND;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
 			}
 			else if (!stricmp(token, "setvisible"))
 			{
 				animCmd.commandType = CMD_SETVISIBLE;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable2 = atoi(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if (!stricmp(token, "setinputenabled"))
 			{
 				animCmd.commandType = CMD_SETINPUTENABLED;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable2 = atoi(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if (!stricmp(token, "stopevent"))
 			{
 				animCmd.commandType = CMD_STOPEVENT;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.event = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if (!stricmp(token, "StopPanelAnimations"))
 			{
 				animCmd.commandType = CMD_STOPPANELANIMATIONS;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.event = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if (!stricmp(token, "stopanimation"))
 			{
 				animCmd.commandType = CMD_STOPANIMATION;
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.event = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if ( !stricmp( token, "SetFont" ))
 			{
 				animCmd.commandType = CMD_SETFONT;
 				// Panel name
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.event = g_ScriptSymbols.AddString(token);
 				// Font parameter
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
 				// Font name from scheme
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable2 = g_ScriptSymbols.AddString(token);
 
 				// Set time
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if ( !stricmp( token, "SetTexture" ))
 			{
 				animCmd.commandType = CMD_SETTEXTURE;
 				// Panel name
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.event = g_ScriptSymbols.AddString(token);
 				// Texture Id
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
 				// material name
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable2 = g_ScriptSymbols.AddString(token);
 
 				// Set time
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else if ( !stricmp( token, "SetString" ))
 			{
 				animCmd.commandType = CMD_SETSTRING;
 				// Panel name
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.event = g_ScriptSymbols.AddString(token);
 				// String variable name
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable = g_ScriptSymbols.AddString(token);
 				// String value to set
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.variable2 = g_ScriptSymbols.AddString(token);
 
 				// Set time
-				pMem = ParseFile(pMem, token, NULL);
+				pMem = ParseFile(pMem, token, nullptr);
 				animCmd.cmdData.runEvent.timeDelay = (float)atof(token);
 			}
 			else
@@ -654,7 +654,7 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 			}
 			
 			// Look ahead one token for a conditional
-			char *peek = ParseFile(pMem, token, NULL);
+			char *peek = ParseFile(pMem, token, nullptr);
 			if ( Q_stristr( token, "[$" ) || Q_stristr( token, "[!$" ) )
 			{
 				if ( !EvaluateConditional( token ) )
@@ -686,7 +686,7 @@ bool AnimationController::ParseScriptFile(char *pMem, int length)
 		}
 
 		// get the next token, if any
-		pMem = ParseFile(pMem, token, NULL);
+		pMem = ParseFile(pMem, token, nullptr);
 	}
 
 	return true;
@@ -719,7 +719,7 @@ void AnimationController::UpdatePostedMessages(bool bRunToCompletion)
 		// reset the count, start the whole queue again
 		i = -1;
 
-		if ( msg.parent.Get() == NULL )
+		if ( msg.parent.Get() == nullptr )
 			continue;
 
 		// handle the event
@@ -728,7 +728,7 @@ void AnimationController::UpdatePostedMessages(bool bRunToCompletion)
 		case CMD_RUNEVENT:
 			{
 				RanEvent_t curEvent;
-				curEvent.pParent = NULL;
+				curEvent.pParent = nullptr;
 				curEvent.event = msg.event;
 
 				curEvent.pParent = msg.parent.Get();
@@ -744,7 +744,7 @@ void AnimationController::UpdatePostedMessages(bool bRunToCompletion)
 		case CMD_RUNEVENTCHILD:
 			{
 				RanEvent_t curEvent;
-				curEvent.pParent = NULL;
+				curEvent.pParent = nullptr;
 				curEvent.event =  msg.event;
 
 				curEvent.pParent = msg.parent.Get()->FindChildByName( g_ScriptSymbols.String(msg.variable), true );
@@ -1771,7 +1771,7 @@ PanelAnimationMap *CPanelAnimationDictionary::FindPanelAnimationMap( char const 
 	{
 		return m_AnimationMaps[ lookup ].map;
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1818,7 +1818,7 @@ void CPanelAnimationDictionary::PanelAnimationDumpMap( PanelAnimationMap *map, b
 //-----------------------------------------------------------------------------
 void CPanelAnimationDictionary::PanelAnimationDumpVars( char const *className )
 {
-	if ( className == NULL )
+	if ( className == nullptr )
 	{
 		for ( int i = 0; i < (int)m_AnimationMaps.Count(); i++ )
 		{

@@ -51,22 +51,22 @@ T * NextBotCreatePlayerBot( const char *name, bool bReportFakeClient = true )
 	edict_t *botEdict = engine->CreateFakeClientEx( name, bReportFakeClient );
 
 	// close the "back door"
-	ClientPutInServerOverride( NULL );
+	ClientPutInServerOverride( nullptr );
 
-	if ( botEdict == NULL )
+	if ( botEdict == nullptr )
 	{
 		Msg( "CreatePlayerBot: Unable to create bot %s - CreateFakeClient() returned NULL.\n", name );
-		return NULL;
+		return nullptr;
 	}
 
 	// create an instance of the bot's class and bind it to the edict
 	T *bot = dynamic_cast< T * >( CBaseEntity::Instance( botEdict ) );
 
-	if ( bot == NULL )
+	if ( bot == nullptr )
 	{
 		Assert( false );
 		Error( "CreatePlayerBot: Could not Instance() from the bot edict.\n" );
-		return NULL;
+		return nullptr;
 	}
 
 	bot->SetPlayerName( name );
@@ -273,7 +273,7 @@ inline void NextBotPlayer< PlayerType >::SetSpawnPoint( CBaseEntity *spawnPoint 
 template < typename PlayerType >
 inline CBaseEntity *NextBotPlayer< PlayerType >::EntSelectSpawnPoint( void )
 {
-	if ( m_spawnPointEntity != NULL )
+	if ( m_spawnPointEntity != nullptr )
 		return m_spawnPointEntity;
 
 	return BaseClass::EntSelectSpawnPoint();
@@ -512,7 +512,7 @@ inline NextBotPlayer< PlayerType >::NextBotPlayer( void )
 	m_prevInputButtons = 0;
 	m_inputButtons = 0;
 	m_burningTimer.Invalidate();
-	m_spawnPointEntity = NULL;
+	m_spawnPointEntity = nullptr;
 }
 
 
@@ -765,7 +765,7 @@ inline void NextBotPlayer< PlayerType >::Touch( CBaseEntity *other )
 template < typename PlayerType >
 inline void NextBotPlayer< PlayerType >::Weapon_Equip( CBaseCombatWeapon *weapon )
 {
-	OnPickUp( weapon, NULL );
+	OnPickUp( weapon, nullptr );
 
 	BaseClass::Weapon_Equip( weapon );
 }

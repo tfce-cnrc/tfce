@@ -208,7 +208,7 @@ CTFNavArea *CTFBotSeekAndDestroy::ChooseGoalArea( CTFBot *me )
 		return goalVector[ RandomInt( 0, goalVector.Count()-1 ) ];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 

@@ -288,7 +288,7 @@ void CAmbientGeneric::Spawn( void )
 		m_fLooping = true;
 	}
 
-	m_hSoundSource = NULL;
+	m_hSoundSource = nullptr;
 	m_nSoundSourceEntIndex = -1;
 
 	Precache( );
@@ -502,18 +502,18 @@ void CAmbientGeneric::Activate( void )
 
 	// Initialize sound source.  If no source was given, or source can't be found
 	// then this is the source
-	if (m_hSoundSource == NULL)
+	if (m_hSoundSource == nullptr)
 	{
 		if (m_sSourceEntName != NULL_STRING)
 		{
-			m_hSoundSource = gEntList.FindEntityByName( NULL, m_sSourceEntName );
-			if ( m_hSoundSource != NULL )
+			m_hSoundSource = gEntList.FindEntityByName( nullptr, m_sSourceEntName );
+			if ( m_hSoundSource != nullptr )
 			{
 				m_nSoundSourceEntIndex = m_hSoundSource->entindex();
 			}
 		}
 
-		if (m_hSoundSource == NULL)
+		if (m_hSoundSource == nullptr)
 		{
 			m_hSoundSource = this;
 			m_nSoundSourceEntIndex = entindex();
@@ -1370,8 +1370,8 @@ int SENTENCEG_GetIndex(const char *szrootname)
 
 void UTIL_RestartAmbientSounds( void )
 {
-	CAmbientGeneric *pAmbient = NULL;
-	while ( ( pAmbient = (CAmbientGeneric*) gEntList.FindEntityByClassname( pAmbient, "ambient_generic" ) ) != NULL )
+	CAmbientGeneric *pAmbient = nullptr;
+	while ( ( pAmbient = (CAmbientGeneric*) gEntList.FindEntityByClassname( pAmbient, "ambient_generic" ) ) != nullptr )
 	{
 		if ( pAmbient->m_fActive )
 		{

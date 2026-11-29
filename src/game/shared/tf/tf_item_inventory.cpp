@@ -190,7 +190,7 @@ CTFInventoryManager *TFInventoryManager( void )
 // Purpose: 
 //-----------------------------------------------------------------------------
 CTFInventoryManager::CTFInventoryManager( void )
-	: m_pDefaultItem( NULL )
+	: m_pDefaultItem( nullptr )
 {
 #ifdef CLIENT_DLL
 	m_bLoadoutDirty = false;
@@ -326,7 +326,7 @@ CEconItemView *CTFInventoryManager::GetItemInLoadoutForClass( int iClass, int iS
 	{
 		// If they didn't specify a steamID, use the local player
 		if ( !steamapicontext || !steamapicontext->SteamUser() )
-			return NULL;
+			return nullptr;
 
 		localSteamID = steamapicontext->SteamUser()->GetSteamID();
 		pID = &localSteamID;
@@ -353,7 +353,7 @@ CTFPlayerInventory *CTFInventoryManager::GetInventoryForPlayer( const CSteamID &
 		return assert_cast<CTFPlayerInventory*>( m_pInventories[i].pInventory );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 #ifdef CLIENT_DLL
@@ -487,7 +487,7 @@ void CTFInventoryManager::GetActiveSets( CUtlVector<const CEconItemSetDefinition
 	CUtlVector<CEconItemView*> equippedSetItems;
 	for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT; i++ )
 	{
-		CEconItemView *pItem = NULL;
+		CEconItemView *pItem = nullptr;
 
 #ifdef GAME_DLL
 		// On the server we need to look at what the player actually has equipped
@@ -739,7 +739,7 @@ void CTFPlayerInventory::ClearClassLoadoutChangeTracking( void )
 CEconItemView *CTFPlayerInventory::GetItemInLoadout( int iClass, int iSlot )
 {
 	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
-		return NULL;
+		return nullptr;
 
 	// If we don't have an item in the loadout at that slot, we return the base item
 	if ( !m_LoadoutEntries[iClass][iSlot].IsStock() && m_LoadoutViews[iClass][iSlot].IsValid() )
@@ -957,7 +957,7 @@ CEconItemView *CTFPlayerInventory::GetSchemaItem( item_definition_index_t unDefI
 			return &m_aInventoryItems[i];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1207,7 +1207,7 @@ void CTFPlayerInventory::WriteLoadoutToKV( KeyValues *pKV )
 {
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 	{
-		KeyValues *pClassKV = NULL;
+		KeyValues *pClassKV = nullptr;
 		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 		{
 			const SLoadoutEntry &entry = m_LoadoutEntries[iClass][iSlot];
@@ -1259,7 +1259,7 @@ ITexture *CTFPlayerInventory::GetWeaponSkinBaseLowRes( itemid_t nItemId, int iTe
 	Assert( iTeam >= 0 && iTeam < TF_TEAM_COUNT );
 	int index = m_CachedBaseTextureLowRes[ iTeam ].Find( nItemId );
 	if ( index == m_CachedBaseTextureLowRes[ iTeam ].InvalidIndex() )
-		return NULL;
+		return nullptr;
 
 	return m_CachedBaseTextureLowRes[ iTeam ][ index ];
 }
@@ -1325,7 +1325,7 @@ void CTFPlayerInventory::UpdateWeaponSkinRequest()
 			mdl.Draw( matIdentity );
 
 			if ( pOverrideMaterial )
-				modelrender->ForcedMaterialOverride( NULL );
+				modelrender->ForcedMaterialOverride( nullptr );
 
 			pItem->SetTeamNumber( nRestoreTeam );
 			pItem->SetWeaponSkinUseLowRes( false );
@@ -1340,7 +1340,7 @@ void CTFPlayerInventory::UpdateWeaponSkinRequest()
 			{
 				pTex->AddRef(); // We need to hold a ref to the texture.
 				m_CachedBaseTextureLowRes[ req.m_nTeam ].InsertOrReplace( req.m_nID, pTex );
-				pItem->SetWeaponSkinBase( NULL ); // Clean up.
+				pItem->SetWeaponSkinBase( nullptr ); // Clean up.
 			}
 
 			// We do RED, then BLUE. Then drop it out of the list.
@@ -1401,14 +1401,14 @@ void CTFPlayerInventory::DumpInventoryToConsole( bool bRoot )
 CEconItemView *CTFPlayerInventory::GetFirstItemOfItemDef( item_definition_index_t nDefIndex, CPlayerInventory* pInventory )
 {
 #ifdef CLIENT_DLL
-	if ( pInventory == NULL )
+	if ( pInventory == nullptr )
 	{
 		pInventory = InventoryManager()->GetLocalInventory();
 	}
 #endif
 
 	if ( !pInventory )
-		return NULL;
+		return nullptr;
 
 	for ( int i = 0; i < pInventory->GetItemCount(); i++ )
 	{
@@ -1419,7 +1419,7 @@ CEconItemView *CTFPlayerInventory::GetFirstItemOfItemDef( item_definition_index_
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 

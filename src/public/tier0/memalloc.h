@@ -179,12 +179,12 @@ inline void *MemAlloc_AllocAligned( size_t size, size_t align )
 	unsigned char *pAlloc, *pResult;
 
 	if (!IsPowerOfTwo(align))
-		return NULL;
+		return nullptr;
 
 	align = (align > sizeof(void *) ? align : sizeof(void *)) - 1;
 
-	if ( (pAlloc = (unsigned char*)g_pMemAlloc->Alloc( sizeof(void *) + align + size ) ) == (unsigned char*)NULL)
-		return NULL;
+	if ( (pAlloc = (unsigned char*)g_pMemAlloc->Alloc( sizeof(void *) + align + size ) ) == (unsigned char*)nullptr)
+		return nullptr;
 
 	pResult = (unsigned char*)( (size_t)(pAlloc + sizeof(void *) + align ) & ~align );
 	((unsigned char**)(pResult))[-1] = pAlloc;
@@ -197,12 +197,12 @@ inline void *MemAlloc_AllocAligned( size_t size, size_t align, const char *pszFi
 	unsigned char *pAlloc, *pResult;
 
 	if (!IsPowerOfTwo(align))
-		return NULL;
+		return nullptr;
 
 	align = (align > sizeof(void *) ? align : sizeof(void *)) - 1;
 
-	if ( (pAlloc = (unsigned char*)g_pMemAlloc->Alloc( sizeof(void *) + align + size, pszFile, nLine ) ) == (unsigned char*)NULL)
-		return NULL;
+	if ( (pAlloc = (unsigned char*)g_pMemAlloc->Alloc( sizeof(void *) + align + size, pszFile, nLine ) ) == (unsigned char*)nullptr)
+		return nullptr;
 
 	pResult = (unsigned char*)( (size_t)(pAlloc + sizeof(void *) + align ) & ~align );
 	((unsigned char**)(pResult))[-1] = pAlloc;
@@ -215,12 +215,12 @@ inline void *MemAlloc_AllocAlignedUnattributed( size_t size, size_t align )
 	unsigned char *pAlloc, *pResult;
 
 	if (!ValueIsPowerOfTwo(align))
-		return NULL;
+		return nullptr;
 
 	align = (align > sizeof(void *) ? align : sizeof(void *)) - 1;
 
-	if ( (pAlloc = (unsigned char*)MemAlloc_Alloc( sizeof(void *) + align + size ) ) == (unsigned char*)NULL)
-		return NULL;
+	if ( (pAlloc = (unsigned char*)MemAlloc_Alloc( sizeof(void *) + align + size ) ) == (unsigned char*)nullptr)
+		return nullptr;
 
 	pResult = (unsigned char*)( (size_t)(pAlloc + sizeof(void *) + align ) & ~align );
 	((unsigned char**)(pResult))[-1] = pAlloc;
@@ -233,12 +233,12 @@ inline void *MemAlloc_AllocAlignedFileLine( size_t size, size_t align, const cha
 	unsigned char *pAlloc, *pResult;
 
 	if (!ValueIsPowerOfTwo(align))
-		return NULL;
+		return nullptr;
 
 	align = (align > sizeof(void *) ? align : sizeof(void *)) - 1;
 
-	if ( (pAlloc = (unsigned char*)MemAlloc_Alloc( sizeof(void *) + align + size, pszFile, nLine ) ) == (unsigned char*)NULL)
-		return NULL;
+	if ( (pAlloc = (unsigned char*)MemAlloc_Alloc( sizeof(void *) + align + size, pszFile, nLine ) ) == (unsigned char*)nullptr)
+		return nullptr;
 
 	pResult = (unsigned char*)( (size_t)(pAlloc + sizeof(void *) + align ) & ~align );
 	((unsigned char**)(pResult))[-1] = pAlloc;
@@ -249,11 +249,11 @@ inline void *MemAlloc_AllocAlignedFileLine( size_t size, size_t align, const cha
 inline void *MemAlloc_ReallocAligned( void *ptr, size_t size, size_t align )
 {
 	if ( !IsPowerOfTwo( align ) )
-		return NULL;
+		return nullptr;
 
 	// Don't change alignment between allocation + reallocation.
 	if ( ( (size_t)ptr & ( align - 1 ) ) != 0 )
-		return NULL;
+		return nullptr;
 
 	if ( !ptr )
 		return MemAlloc_AllocAligned( size, align );
@@ -281,7 +281,7 @@ inline void MemAlloc_FreeAligned( void *pMemBlock )
 {
 	void *pAlloc;
 
-	if ( pMemBlock == NULL )
+	if ( pMemBlock == nullptr )
 		return;
 
 	pAlloc = pMemBlock;
@@ -298,7 +298,7 @@ inline void MemAlloc_FreeAligned( void *pMemBlock, const char *pFileName, int nL
 {
 	void *pAlloc;
 
-	if ( pMemBlock == NULL )
+	if ( pMemBlock == nullptr )
 		return;
 
 	pAlloc = pMemBlock;
@@ -315,7 +315,7 @@ inline size_t MemAlloc_GetSizeAligned( void *pMemBlock )
 {
 	void *pAlloc;
 
-	if ( pMemBlock == NULL )
+	if ( pMemBlock == nullptr )
 		return 0;
 
 	pAlloc = pMemBlock;

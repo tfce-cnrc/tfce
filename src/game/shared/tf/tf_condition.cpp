@@ -65,7 +65,7 @@ bool CTFConditionList::_Add( ETFCond type, float duration, CTFPlayer* outer, CBa
 	}
 
 	// Add a new condition.
-	CTFCondition* newCond = NULL;
+	CTFCondition* newCond = nullptr;
 	switch ( type )
 	{
 		// TODO: Register new conditions anonymously instead of switching.
@@ -163,7 +163,7 @@ bool CTFConditionList::InCond( ETFCond type ) const
 //-----------------------------------------------------------------------------
 CBaseEntity *CTFConditionList::GetProvider( ETFCond type ) const
 {
-	CBaseEntity *pProvider = NULL;
+	CBaseEntity *pProvider = nullptr;
 	for ( int i = 0; i < _conditions.Count(); ++i )
 	{
 		if ( _conditions[i]->GetType() == type )
@@ -364,7 +364,7 @@ void CTFCondition_CritBoost::OnThink()
 #ifdef CLIENT_DLL
 	if ( GetOuter()->m_pCritBoostEffect )
 	{
-		CBaseEntity *pWeapon = NULL;
+		CBaseEntity *pWeapon = nullptr;
 		// Use GetRenderedWeaponModel() instead?
 		if ( GetOuter()->IsLocalPlayer() )
 		{

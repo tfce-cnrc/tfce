@@ -25,7 +25,7 @@ inline CBasePlayer *AI_GetSinglePlayer()
 {
 	if ( gpGlobals->maxClients > 1 )
 	{
-		return NULL;
+		return nullptr;
 	}
 	
 	return UTIL_GetLocalPlayer();
@@ -75,7 +75,7 @@ public:
 
 	bool TargetMoved( CBaseEntity *pEntity )
 	{
-		if ( IsMarkSet() && pEntity != NULL )
+		if ( IsMarkSet() && pEntity != nullptr )
 		{
 			float distance = ( m_vMark - pEntity->GetAbsOrigin() ).Length();
 			if ( distance > m_flMarkTolerance )
@@ -86,7 +86,7 @@ public:
 
 	bool TargetMoved2D( CBaseEntity *pEntity )
 	{
-		if ( IsMarkSet() && pEntity != NULL )
+		if ( IsMarkSet() && pEntity != nullptr )
 		{
 			float distance = ( m_vMark.AsVector2D() - pEntity->GetAbsOrigin().AsVector2D() ).Length();
 			if ( distance > m_flMarkTolerance )

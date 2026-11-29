@@ -18,9 +18,9 @@ END_RECV_TABLE()
 //-----------------------------------------------------------------------------
 C_HeadlessHatman::C_HeadlessHatman()
 {
-	m_ghostEffect = NULL;
-	m_leftEyeEffect = NULL;
-	m_rightEyeEffect = NULL;
+	m_ghostEffect = nullptr;
+	m_leftEyeEffect = nullptr;
+	m_rightEyeEffect = nullptr;
 }
 
 
@@ -30,19 +30,19 @@ C_HeadlessHatman::~C_HeadlessHatman()
 	if ( m_ghostEffect )
 	{
 		ParticleProp()->StopEmission( m_ghostEffect );
-		m_ghostEffect = NULL;
+		m_ghostEffect = nullptr;
 	}
 
 	if ( m_leftEyeEffect )
 	{
 		ParticleProp()->StopEmission( m_leftEyeEffect );
-		m_leftEyeEffect = NULL;
+		m_leftEyeEffect = nullptr;
 	}
 
 	if ( m_rightEyeEffect )
 	{
 		ParticleProp()->StopEmission( m_rightEyeEffect );
-		m_rightEyeEffect = NULL;
+		m_rightEyeEffect = nullptr;
 	}
 }
 

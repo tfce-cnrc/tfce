@@ -46,9 +46,9 @@ ActionResult< CMerasmus >	CMerasmusAOEAttack::OnStart( CMerasmus *me, Action< CM
 	
 	// This is only to play sound since animation doesn't work with the vcd
 	CFmtStr vcdName( "scenes/bot/merasmus/low/bomb_attack_00%d.vcd", RandomInt( 1, 9 ) );
-	InstancedScriptedScene( me, vcdName.Get(), NULL, 0.0f, false, NULL, true );
+	InstancedScriptedScene( me, vcdName.Get(), nullptr, 0.0f, false, nullptr, true );
 
-	m_wanderArea = NULL;
+	m_wanderArea = nullptr;
 
 	return Continue();
 }
@@ -212,7 +212,7 @@ ActionResult< CMerasmus >	CMerasmusAOEAttack::Update( CMerasmus *me, float inter
 			LaunchPendingGrenades( me );
 
 			// wander among nav areas near the cap point
-			if ( m_wanderTimer.IsElapsed() || m_wanderArea == NULL )
+			if ( m_wanderTimer.IsElapsed() || m_wanderArea == nullptr )
 			{
 				m_wanderTimer.Start( RandomFloat( 1.0f, 3.0f ) );
 

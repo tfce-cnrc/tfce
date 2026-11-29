@@ -49,7 +49,7 @@ void GetRagdollCurSequenceWithDeathPose( C_BaseAnimating *entity, matrix3x4_t *c
 
 		entity->Interpolate( gpGlobals->curtime );
 
-		entity->SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+		entity->SetupBones( nullptr, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
 	}
 	else
 	{
@@ -58,7 +58,7 @@ void GetRagdollCurSequenceWithDeathPose( C_BaseAnimating *entity, matrix3x4_t *c
 		// blow the cached prev bones
 		entity->InvalidateBoneCache();
 
-		entity->SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, flTime );
+		entity->SetupBones( nullptr, -1, BONE_USED_BY_ANYTHING, flTime );
 	}
 }
 
@@ -74,7 +74,7 @@ Activity GetDeathPoseActivity( CBaseAnimating *entity, const CTakeDamageInfo &in
 	Activity aActivity;
 
 	Vector vForward, vRight;
-	entity->GetVectors( &vForward, &vRight, NULL );
+	entity->GetVectors( &vForward, &vRight, nullptr );
 
 	Vector vDir = -info.GetDamageForce();
 	VectorNormalize( vDir );

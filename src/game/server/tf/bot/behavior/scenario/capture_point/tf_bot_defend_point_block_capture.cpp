@@ -26,13 +26,13 @@ ActionResult< CTFBot >	CTFBotDefendPointBlockCapture::OnStart( CTFBot *me, Actio
 	m_path.SetMinLookAheadDistance( me->GetDesiredPathLookAheadRange() );
 
 	m_point = me->GetMyControlPoint();
-	if ( m_point == NULL )
+	if ( m_point == nullptr )
 	{
 		return Done( "Point is NULL" );
 	}
 
 	m_defenseArea = static_cast< CTFNavArea * >( TheTFNavMesh()->GetNearestNavArea( m_point->GetAbsOrigin() ) );
-	if ( m_defenseArea == NULL )
+	if ( m_defenseArea == nullptr )
 	{
 		return Done( "Can't find nav area on point" );
 	}
@@ -50,7 +50,7 @@ bool CTFBotDefendPointBlockCapture::IsPointSafe( CTFBot *me )
 		return false;
 	}
 
-	if ( m_point == NULL )
+	if ( m_point == nullptr )
 	{
 		return true;
 	}
@@ -136,7 +136,7 @@ ActionResult< CTFBot >	CTFBotDefendPointBlockCapture::Update( CTFBot *me, float 
 			}
 
 			float which = RandomFloat( 0.0f, totalArea - 1.0f );
-			CTFNavArea *goalArea = NULL;
+			CTFNavArea *goalArea = nullptr;
 			for( i=0; i<controlPointAreas->Count(); ++i )
 			{
 				CTFNavArea *area = controlPointAreas->Element(i);

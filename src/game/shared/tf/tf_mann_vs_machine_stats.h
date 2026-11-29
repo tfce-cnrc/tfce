@@ -336,9 +336,9 @@ public:
 	// Shared stats
 	void ClearCurrentPlayerWaveSpendingStats( int idxWave );
 	CPlayerWaveSpendingStats *GetSpending( int iWaveIndex, uint64 steamId );
-	int GetUpgradeSpending( CTFPlayer *pTFPlayer = NULL );
-	int GetBottleSpending( CTFPlayer *pTFPlayer = NULL );
-	int GetBuyBackSpending( CTFPlayer *pTFPlayer = NULL );
+	int GetUpgradeSpending( CTFPlayer *pTFPlayer = nullptr );
+	int GetBottleSpending( CTFPlayer *pTFPlayer = nullptr );
+	int GetBuyBackSpending( CTFPlayer *pTFPlayer = nullptr );
 
 #ifdef CLIENT_DLL
 	void OnDataChanged( DataUpdateType_t updateType ) override;

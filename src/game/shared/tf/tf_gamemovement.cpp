@@ -178,7 +178,7 @@ EXPOSE_SINGLE_INTERFACE_GLOBALVAR(CGameMovement, IGameMovement,INTERFACENAME_GAM
 
 CTFGameMovement::CTFGameMovement()
 {
-	m_pTFPlayer = NULL;
+	m_pTFPlayer = nullptr;
 	m_isPassingThroughEnemies = false;
 
 }
@@ -353,7 +353,7 @@ bool CTFGameMovement::GrapplingHookMove()
 		return false;
 	}
 
-	m_pTFPlayer->SetGroundEntity( NULL );
+	m_pTFPlayer->SetGroundEntity( nullptr );
 
 	Vector vDesiredMove = pHookTarget->WorldSpaceCenter() - m_pTFPlayer->WorldSpaceCenter();
 
@@ -956,7 +956,7 @@ bool CTFGameMovement::CheckWaterJumpButton( void )
 	if ( player->GetWaterLevel() >= 2 || m_pTFPlayer->m_Shared.InCond( TF_COND_SWIMMING_NO_EFFECTS ) )
 	{	
 		// Swimming, not jumping.
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 
 		int iCannotSwim = 0;
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( m_pTFPlayer, iCannotSwim, cannot_swim );
@@ -1035,7 +1035,7 @@ void CTFGameMovement::AirDash( void )
 
 	// Get the wish direction.
 	Vector vecForward, vecRight;
-	AngleVectors( mv->m_vecViewAngles, &vecForward, &vecRight, NULL );
+	AngleVectors( mv->m_vecViewAngles, &vecForward, &vecRight, nullptr );
 	vecForward.z = 0.0f;
 	vecRight.z = 0.0f;		
 	VectorNormalize( vecForward );
@@ -1095,7 +1095,7 @@ void CTFGameMovement::AirDash( void )
 		EmitSound_t params;
 		params.m_pSoundName = "General.banana_slip";
 		params.m_flSoundTime = 0;
-		params.m_pflSoundDuration = 0;
+		params.m_pflSoundDuration = nullptr;
 		//params.m_bWarnOnDirectWaveReference = true;
 		CPASFilter filter( m_pTFPlayer->GetAbsOrigin( ) );
 		params.m_flVolume = 0.1f;
@@ -1243,7 +1243,7 @@ bool CTFGameMovement::CheckJumpButton()
 	// Check to see if the player can air dash
 	bool bCanAirDash = m_pTFPlayer->CanAirDash();
 	bool bAirDash = false;
-	bool bOnGround = ( player->GetGroundEntity() != NULL );
+	bool bOnGround = ( player->GetGroundEntity() != nullptr );
 
 	ToggleParachute();
 
@@ -1302,7 +1302,7 @@ bool CTFGameMovement::CheckJumpButton()
 	}
 
 	// Set the player as in the air.
-	SetGroundEntity( NULL );
+	SetGroundEntity( nullptr );
 
 	// Check the surface the player is standing on to see if it impacts jumping.
 	float flGroundFactor = 1.0f;
@@ -1973,7 +1973,7 @@ void CTFGameMovement::CheckKartWallBumping()
 			Vector vOld = m_pTFPlayer->GetLocalVelocity();
 			Vector vNew = ( -2.0f * pWallTrace.plane.normal.Dot( vOld ) * pWallTrace.plane.normal + vOld );
 			vNew.NormalizeInPlace();
-			m_pTFPlayer->AddHalloweenKartPushEvent( m_pTFPlayer, NULL, NULL, vNew * vOld.Length() / 2.0f, 0 );
+			m_pTFPlayer->AddHalloweenKartPushEvent( m_pTFPlayer, nullptr, nullptr, vNew * vOld.Length() / 2.0f, 0 );
 			if ( bDashing )
 			{
 				// Stop moving
@@ -2159,7 +2159,7 @@ void CTFGameMovement::AirMove( void )
 	// Add in any base velocity to the current velocity.
 	VectorAdd( mv->m_vecVelocity, player->GetBaseVelocity(), mv->m_vecVelocity );
 
-	int iBlocked = TryPlayerMove( NULL, NULL, flWallSlideCoeff );
+	int iBlocked = TryPlayerMove( nullptr, nullptr, flWallSlideCoeff );
 
 	// TryPlayerMove uses '2' to indictate wall colision wtf
 	if ( iBlocked & 2 )
@@ -2324,7 +2324,7 @@ void CTFGameMovement::CategorizePosition( void )
 	// If standing on a ladder we are not on ground.
 	if ( player->GetMoveType() == MOVETYPE_LADDER )
 	{
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 		return;
 	}
 
@@ -2338,7 +2338,7 @@ void CTFGameMovement::CategorizePosition( void )
 		}
 #endif
 
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 		return;
 	}
 
@@ -2350,7 +2350,7 @@ void CTFGameMovement::CategorizePosition( void )
 	bool bUnderwater = ( player->GetWaterLevel() >= WL_Eyes );
 	bool bMoveToEndPos = false;
 	if ( player->GetMoveType() == MOVETYPE_WALK && 
-		player->GetGroundEntity() != NULL && !bUnderwater )
+		player->GetGroundEntity() != nullptr && !bUnderwater )
 	{
 		// if walking and still think we're on ground, we'll extend trace down by stepsize so we don't bounce down slopes
 		vecEndPos.z -= player->GetStepSize();
@@ -2428,7 +2428,7 @@ void CTFGameMovement::CategorizePosition( void )
 		}
 	}
 
-	SetGroundEntity( bInAir ? NULL : &trace );
+	SetGroundEntity( bInAir ? nullptr : &trace );
 	player->m_surfaceFriction *= bInAir ? flAirFrictionMult : flGroundFrictionMult;
 }
 
@@ -2445,7 +2445,7 @@ void CTFGameMovement::CheckWaterJump( void )
 	bool bJump = ( ( mv->m_nButtons & IN_JUMP ) != 0 );
 
 	Vector forward, right;
-	AngleVectors( mv->m_vecViewAngles, &forward, &right, NULL );  // Determine movement angles
+	AngleVectors( mv->m_vecViewAngles, &forward, &right, nullptr );  // Determine movement angles
 
 	// Already water jumping.
 	if (player->m_flWaterJumpTime)
@@ -2524,7 +2524,7 @@ void CTFGameMovement::CheckWaterJump( void )
 void CTFGameMovement::CheckFalling( void )
 {
 	// if we landed on the ground
-	if ( player->GetGroundEntity() != NULL && !IsDead() )
+	if ( player->GetGroundEntity() != nullptr && !IsDead() )
 	{
 		// turn off the jumping flag if we're on ground after a jump
 		if ( m_pTFPlayer->m_Shared.IsJumping() )
@@ -2578,7 +2578,7 @@ void CTFGameMovement::FullWalkMoveUnderwater()
 	CategorizePosition();
 
 	// If we are on ground, no downward velocity.
-	if ( player->GetGroundEntity() != NULL )
+	if ( player->GetGroundEntity() != nullptr )
 	{
 		mv->m_vecVelocity[2] = 0;			
 	}
@@ -2640,7 +2640,7 @@ void CTFGameMovement::FullWalkMove()
 	// Make sure velocity is valid.
 	CheckVelocity();
 
-	if (player->GetGroundEntity() != NULL)
+	if (player->GetGroundEntity() != nullptr)
 	{
 		mv->m_vecVelocity[2] = 0.0;
 		Friction();
@@ -2661,7 +2661,7 @@ void CTFGameMovement::FullWalkMove()
 	}
 
 	// If we are on ground, no downward velocity.
-	if ( player->GetGroundEntity() != NULL )
+	if ( player->GetGroundEntity() != nullptr )
 	{
 		mv->m_vecVelocity[2] = 0;
 	}
@@ -2739,11 +2739,11 @@ void CTFGameMovement::FullTossMove( void )
 
 	if ( mv->m_vecVelocity[2] > 0 )
 	{
-		SetGroundEntity( NULL );
+		SetGroundEntity( nullptr );
 	}
 
 	// If on ground and not moving, return.
-	if ( player->GetGroundEntity() != NULL )
+	if ( player->GetGroundEntity() != nullptr )
 	{
 		if (VectorCompare(player->GetBaseVelocity(), vec3_origin) &&
 			VectorCompare(mv->m_vecVelocity, vec3_origin))
@@ -2979,7 +2979,7 @@ void CTFGameMovement::PlayerRoughLandingEffects( float fvol )
 //-----------------------------------------------------------------------------
 void CTFGameMovement::DuckOverrides()
 {
-	bool bOnGround = ( player->GetGroundEntity() != NULL );
+	bool bOnGround = ( player->GetGroundEntity() != nullptr );
 
 	// Don't allowing ducking in water.
 	if ( ( ( player->GetWaterLevel() >= WL_Feet ) && !bOnGround ) ||
@@ -3030,7 +3030,7 @@ void CTFGameMovement::DuckOverrides()
 void CTFGameMovement::OnDuck( int nButtonsPressed )
 {
 	// Check to see if we are in the air or ducking.
-	bool bInAir = ( player->GetGroundEntity() == NULL );
+	bool bInAir = ( player->GetGroundEntity() == nullptr );
 	bool bInDuck = ( player->GetFlags() & FL_DUCKING ) ? true : false;
 
 	// XBOX SERVER ONLY
@@ -3076,7 +3076,7 @@ void CTFGameMovement::OnDuck( int nButtonsPressed )
 void CTFGameMovement::OnUnDuck( int nButtonsReleased )
 {
 	// Check to see if we are in the air or ducking.
-	bool bInAir = ( player->GetGroundEntity() == NULL );
+	bool bInAir = ( player->GetGroundEntity() == nullptr );
 	bool bInDuck = ( player->GetFlags() & FL_DUCKING ) ? true : false;
 
 	// Once the duck button is released, start a timer. The player will not be able to engage in a duck

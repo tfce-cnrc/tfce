@@ -219,7 +219,7 @@ public:
 	//-----------------------------------------------------------------------------
 	bool Update( void ) override
 	{
-		if ( m_pOwner == NULL )
+		if ( m_pOwner == nullptr )
 			return false;
 
 		float scale	 = m_pOwner->GetScale();

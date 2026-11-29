@@ -200,7 +200,7 @@ void C_SlideshowDisplay::BuildSlideShowImagesList( void )
 	char szDirectory[_MAX_PATH];
 	char szMatFileName[_MAX_PATH] = {'\0'};
 	char szFileBuffer[ SLIDESHOW_LIST_BUFFER_MAX ];
-	char *pchCurrentLine = NULL;
+	char *pchCurrentLine = nullptr;
 
 	Q_snprintf( szDirectory, sizeof( szDirectory ), "materials/vgui/%s/*.vmt", m_szSlideshowDirectory );
 	const char *pMatFileName = g_pFullFileSystem->FindFirst( szDirectory, &matHandle );
@@ -223,7 +223,7 @@ void C_SlideshowDisplay::BuildSlideShowImagesList( void )
 		Q_snprintf( szFullFileName, sizeof( szFullFileName ), "materials/vgui/%s/%s", m_szSlideshowDirectory, szMatFileName );
 
 		KeyValuesAD pMaterialKeys( "material" );
-		bool bLoaded = pMaterialKeys->LoadFromFile( g_pFullFileSystem, szFullFileName, NULL );
+		bool bLoaded = pMaterialKeys->LoadFromFile( g_pFullFileSystem, szFullFileName, nullptr );
 
 		if ( bLoaded )
 		{

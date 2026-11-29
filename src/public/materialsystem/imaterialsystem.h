@@ -664,7 +664,7 @@ public:
 	virtual CreateInterfaceFn	Init( char const* pShaderAPIDLL, 
 		IMaterialProxyFactory *pMaterialProxyFactory,
 		CreateInterfaceFn fileSystemFactory,
-		CreateInterfaceFn cvarFactory=NULL ) = 0;
+		CreateInterfaceFn cvarFactory=nullptr ) = 0;
 
 	// Call this to set an explicit shader version to use 
 	// Must be called before Init().
@@ -894,7 +894,7 @@ public:
 	virtual void				ReloadTextures( ) = 0;
 
 	// Reloads materials
-	virtual void				ReloadMaterials( const char *pSubString = NULL ) = 0;
+	virtual void				ReloadMaterials( const char *pSubString = nullptr ) = 0;
 
 	// Create a procedural material. The keyvalues looks like a VMT file
 	virtual IMaterial *			CreateMaterial( const char *pMaterialName, KeyValues *pVMTKeyValues ) = 0;
@@ -911,7 +911,7 @@ public:
 	// Note: if the material can't be found, this returns a checkerboard material. You can 
 	// find out if you have that material by calling IMaterial::IsErrorMaterial().
 	// (Or use the global IsErrorMaterial function, which checks if it's null too).
-	virtual IMaterial *			FindMaterial( char const* pMaterialName, const char *pTextureGroupName, bool complain = true, const char *pComplainPrefix = NULL ) = 0;
+	virtual IMaterial *			FindMaterial( char const* pMaterialName, const char *pTextureGroupName, bool complain = true, const char *pComplainPrefix = nullptr ) = 0;
 
 	// Query whether a material is loaded (eg, whether FindMaterial will be nonblocking)
 	virtual bool				IsMaterialLoaded( char const* pMaterialName ) = 0;
@@ -1119,7 +1119,7 @@ public:
 
 	// Extended version of FindMaterial().
 	// Contains context in so it can make decisions (i.e. if it's a model, ignore certain cheat parameters)
-	virtual IMaterial *			FindMaterialEx( char const* pMaterialName, const char *pTextureGroupName, int nContext, bool complain = true, const char *pComplainPrefix = NULL ) = 0;
+	virtual IMaterial *			FindMaterialEx( char const* pMaterialName, const char *pTextureGroupName, int nContext, bool complain = true, const char *pComplainPrefix = nullptr ) = 0;
 
 #ifdef DX_TO_GL_ABSTRACTION
 	virtual void				DoStartupShaderPreloading( void ) = 0;
@@ -1207,7 +1207,7 @@ public:
 	virtual void				GetRenderTargetDimensions( int &width, int &height) const = 0;
 
 	// Bind a material is current for rendering.
-	virtual void				Bind( IMaterial *material, void *proxyData = 0 ) = 0;
+	virtual void				Bind( IMaterial *material, void *proxyData = nullptr ) = 0;
 	// Bind a lightmap page current for rendering.  You only have to 
 	// do this for materials that require lightmaps.
 	virtual void				BindLightmapPage( int lightmapPageID ) = 0;
@@ -1291,7 +1291,7 @@ public:
 	virtual void				SetNumBoneWeights( int numBones ) = 0;
 
 	// Creates/destroys Mesh
-	virtual IMesh* CreateStaticMesh( VertexFormat_t fmt, const char *pTextureBudgetGroup, IMaterial * pMaterial = NULL ) = 0;
+	virtual IMesh* CreateStaticMesh( VertexFormat_t fmt, const char *pTextureBudgetGroup, IMaterial * pMaterial = nullptr ) = 0;
 	virtual void DestroyStaticMesh( IMesh* mesh ) = 0;
 
 	// Gets the dynamic mesh associated with the currently bound material
@@ -1316,9 +1316,9 @@ public:
 	// going to use BEFORE calling GetDynamicMesh.
 	virtual IMesh* GetDynamicMesh( 
 		bool buffered = true, 
-		IMesh* pVertexOverride = 0,	
-		IMesh* pIndexOverride = 0, 
-		IMaterial *pAutoBind = 0 ) = 0;
+		IMesh* pVertexOverride = nullptr,	
+		IMesh* pIndexOverride = nullptr, 
+		IMaterial *pAutoBind = nullptr ) = 0;
 
 	// ------------ New Vertex/Index Buffer interface ----------------------------
 	// Do we need support for bForceTempMesh and bSoftwareVertexShader?
@@ -1442,7 +1442,7 @@ public:
 		float src_texture_x1, float src_texture_y1,			// which texel you want to appear at
 		// destx+width-1, desty+height-1
 		int src_texture_width, int src_texture_height,		// needed for fixup
-		void *pClientRenderable = NULL,
+		void *pClientRenderable = nullptr,
 		int nXDice = 1,
 		int nYDice = 1 )=0;
 
@@ -1467,8 +1467,8 @@ public:
 	virtual void BindLightmapTexture( ITexture *pLightmapTexture ) = 0;
 
 	// Blit a subrect of the current render target to another texture
-	virtual void CopyRenderTargetToTextureEx( ITexture *pTexture, int nRenderTargetID, Rect_t *pSrcRect, Rect_t *pDstRect = NULL ) = 0;
-	virtual void CopyTextureToRenderTargetEx( int nRenderTargetID, ITexture *pTexture, Rect_t *pSrcRect, Rect_t *pDstRect = NULL ) = 0;
+	virtual void CopyRenderTargetToTextureEx( ITexture *pTexture, int nRenderTargetID, Rect_t *pSrcRect, Rect_t *pDstRect = nullptr ) = 0;
+	virtual void CopyTextureToRenderTargetEx( int nRenderTargetID, ITexture *pTexture, Rect_t *pSrcRect, Rect_t *pDstRect = nullptr ) = 0;
 
 	// Special off-center perspective matrix for DoF, MSAA jitter and poster rendering
 	virtual void PerspectiveOffCenterX( double fovx, double aspect, double zNear, double zFar, double bottom, double top, double left, double right ) = 0;
@@ -1536,7 +1536,7 @@ public:
 	// from changelist 166623:
 	// - replaced obtuse material system batch usage with an explicit and easier to thread API
 	virtual void BeginBatch( IMesh* pIndices ) = 0;
-	virtual void BindBatch( IMesh* pVertices, IMaterial *pAutoBind = NULL ) = 0;
+	virtual void BindBatch( IMesh* pVertices, IMaterial *pAutoBind = nullptr ) = 0;
 	virtual void DrawBatch(int firstIndex, int numIndices ) = 0;
 	virtual void EndBatch() = 0;
 
@@ -1584,7 +1584,7 @@ public:
 
 	// Version of get dynamic mesh that specifies a specific vertex format
 	virtual IMesh*				GetDynamicMeshEx( VertexFormat_t vertexFormat, bool bBuffered = true, 
-		IMesh* pVertexOverride = 0,	IMesh* pIndexOverride = 0, IMaterial *pAutoBind = 0 ) = 0;
+		IMesh* pVertexOverride = nullptr,	IMesh* pIndexOverride = nullptr, IMaterial *pAutoBind = nullptr ) = 0;
 
 	virtual void				FogMaxDensity( float flMaxDensity ) = 0;
 
@@ -1638,7 +1638,7 @@ public:
 	virtual bool			IsRenderData( const void *pData ) const = 0;
 	virtual void			PrintfVA( char *fmt, va_list vargs ) = 0;
 	virtual void			Printf( PRINTF_FORMAT_STRING const char *fmt, ... ) = 0;
-	virtual float			Knob( char *knobname, float *setvalue = NULL ) = 0;
+	virtual float			Knob( char *knobname, float *setvalue = nullptr ) = 0;
 	// Allows us to override the alpha write setting of a material
 	virtual void OverrideAlphaWriteEnable( bool bEnable, bool bAlphaWriteEnable ) = 0;
 	virtual void OverrideColorWriteEnable( bool bOverrideEnable, bool bColorWriteEnable ) = 0;
@@ -1685,12 +1685,12 @@ private:
 
 inline CMatRenderDataReference::CMatRenderDataReference()
 {
-	m_pRenderContext = NULL;
+	m_pRenderContext = nullptr;
 }
 
 inline CMatRenderDataReference::CMatRenderDataReference( IMatRenderContext* pRenderContext )
 {
-	m_pRenderContext = NULL;
+	m_pRenderContext = nullptr;
 	Lock( pRenderContext );
 }
 
@@ -1713,7 +1713,7 @@ inline void CMatRenderDataReference::Release()
 	if ( m_pRenderContext )
 	{
 		m_pRenderContext->ReleaseRenderData( );
-		m_pRenderContext = NULL;
+		m_pRenderContext = nullptr;
 	}
 }
 

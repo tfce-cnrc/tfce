@@ -30,7 +30,7 @@ struct HierarchicalSpawnMapData_t
 	int			m_iMapDataLength;
 };
 
-static CStringRegistry *g_pClassnameSpawnPriority = NULL;
+static CStringRegistry *g_pClassnameSpawnPriority = nullptr;
 extern edict_t *g_pForceAttachEdict;
 
 // creates an entity by string name, but does not spawn it
@@ -44,10 +44,10 @@ CBaseEntity *CreateEntityByName( const char *className, int iForceEdictIndex )
 	}
 
 	IServerNetworkable *pNetwork = EntityFactoryDictionary()->Create( className );
-	g_pForceAttachEdict = NULL;
+	g_pForceAttachEdict = nullptr;
 
 	if ( !pNetwork )
-		return NULL;
+		return nullptr;
 
 	CBaseEntity *pEntity = pNetwork->GetBaseEntity();
 	Assert( pEntity );
@@ -60,7 +60,7 @@ CBaseNetworkable *CreateNetworkableByName( const char *className )
 {
 	IServerNetworkable *pNetwork = EntityFactoryDictionary()->Create( className );
 	if ( !pNetwork )
-		return NULL;
+		return nullptr;
 
 	CBaseNetworkable *pNetworkable = pNetwork->GetBaseNetworkable();
 	Assert( pNetworkable );
@@ -74,7 +74,7 @@ void FreeContainingEntity( edict_t *ed )
 		CBaseEntity *ent = GetContainingEntity( ed );
 		if ( ent )
 		{
-			ed->SetEdict( NULL, false );
+			ed->SetEdict( nullptr, false );
 			CBaseEntity::PhysicsRemoveTouchedList( ent );
 			CBaseEntity::PhysicsRemoveGroundList( ent );
 			UTIL_RemoveImmediate( ent );
@@ -134,7 +134,7 @@ static int ComputeSpawnHierarchyDepth_r( CBaseEntity *pEntity )
 	if (pEntity->m_iParent == NULL_STRING)
 		return 1;
 
-	CBaseEntity *pParent = gEntList.FindEntityByName( NULL, ExtractParentName(pEntity->m_iParent) );
+	CBaseEntity *pParent = gEntList.FindEntityByName( nullptr, ExtractParentName(pEntity->m_iParent) );
 	if (!pParent)
 		return 1;
 	
@@ -197,7 +197,7 @@ static void SortSpawnListByHierarchy( int nEntities, HierarchicalSpawn_t *pSpawn
 	qsort(&pSpawnList[0], nEntities, sizeof(pSpawnList[0]), (int (*)(const void *, const void *))CompareSpawnOrder);
 #endif
 	delete g_pClassnameSpawnPriority;
-	g_pClassnameSpawnPriority = NULL;
+	g_pClassnameSpawnPriority = nullptr;
 }
 
 void SetupParentsForSpawnList( int nEntities, HierarchicalSpawn_t *pSpawnList )
@@ -213,7 +213,7 @@ void SetupParentsForSpawnList( int nEntities, HierarchicalSpawn_t *pSpawnList )
 				char szToken[256];
 				const char *pAttachmentName = nexttoken(szToken, STRING(pEntity->m_iParent), ',');
 				pEntity->m_iParent = AllocPooledString(szToken);
-				CBaseEntity *pParent = gEntList.FindEntityByName( NULL, pEntity->m_iParent );
+				CBaseEntity *pParent = gEntList.FindEntityByName( nullptr, pEntity->m_iParent );
 
 				// setparent in the spawn pass instead - so the model will have been set & loaded
 				pSpawnList[nEntity].m_pDeferredParent = pParent;
@@ -221,9 +221,9 @@ void SetupParentsForSpawnList( int nEntities, HierarchicalSpawn_t *pSpawnList )
 			}
 			else
 			{
-				CBaseEntity *pParent = gEntList.FindEntityByName( NULL, pEntity->m_iParent );
+				CBaseEntity *pParent = gEntList.FindEntityByName( nullptr, pEntity->m_iParent );
 
-				if ((pParent != NULL) && (pParent->edict() != NULL))
+				if ((pParent != nullptr) && (pParent->edict() != nullptr))
 				{
 					pEntity->SetParent( pParent ); 
 				}
@@ -277,13 +277,13 @@ void SpawnAllEntities( int nEntities, HierarchicalSpawn_t *pSpawnList, bool bAct
 					// this is a child object that will be deleted now
 					if ( pSpawnList[i].m_hEntity && pSpawnList[i].m_hEntity->IsMarkedForDeletion() )
 					{
-						pSpawnList[i].m_hEntity = NULL;
+						pSpawnList[i].m_hEntity = nullptr;
 					}
 				}
 				// Spawn failed.
 				gEntList.CleanupDeleteList();
 				// Remove the entity from the spawn list
-				pSpawnList[nEntity].m_hEntity = NULL;
+				pSpawnList[nEntity].m_hEntity = nullptr;
 			}
 		}
 	}
@@ -355,7 +355,7 @@ void MapEntity_ParseAllEntities(const char *pMapData, IMapEntityFilter *pFilter,
 		CBaseEntity *pEntity;
 		const char *pCurMapData = pMapData;
 		pMapData = MapEntity_ParseEntity(pEntity, pMapData, pFilter);
-		if (pEntity == NULL)
+		if (pEntity == nullptr)
 			continue;
 
 		if (pEntity->IsTemplate())
@@ -428,8 +428,8 @@ void MapEntity_ParseAllEntities(const char *pMapData, IMapEntityFilter *pFilter,
 			// Queue up this entity for spawning
 			pSpawnList[nEntities].m_hEntity = pEntity;
 			pSpawnList[nEntities].m_nDepth = 0;
-			pSpawnList[nEntities].m_pDeferredParentAttachment = NULL;
-			pSpawnList[nEntities].m_pDeferredParent = NULL;
+			pSpawnList[nEntities].m_pDeferredParentAttachment = nullptr;
+			pSpawnList[nEntities].m_pDeferredParent = nullptr;
 
 			pSpawnMapData[nEntities].m_pMapData = pCurMapData;
 			pSpawnMapData[nEntities].m_iMapDataLength = (pMapData - pCurMapData) + 2;
@@ -474,7 +474,7 @@ void MapEntity_ParseAllEntities(const char *pMapData, IMapEntityFilter *pFilter,
 						gEntList.CleanupDeleteList();
 
 						// Remove the entity from the spawn list
-						pSpawnList[iEntNum].m_hEntity = NULL;
+						pSpawnList[iEntNum].m_hEntity = nullptr;
 					}
 					break;
 				}
@@ -534,7 +534,7 @@ void MapEntity_PrecacheEntity( const char *pEntData, int &nStringSize )
 	//
 	// Set up keyvalues, which can set the model name, which is why we don't just do UTIL_PrecacheOther here...
 	//
-	if ( pEntity != NULL )
+	if ( pEntity != nullptr )
 	{
 		pEntity->ParseMapData(&entData);
 		pEntity->Precache();
@@ -558,7 +558,7 @@ const char *MapEntity_ParseEntity(CBaseEntity *&pEntity, const char *pEntData, I
 		Error( "classname missing from entity!\n" );
 	}
 
-	pEntity = NULL;
+	pEntity = nullptr;
 	if ( !pFilter || pFilter->ShouldCreateEntity( className ) )
 	{
 		//
@@ -572,7 +572,7 @@ const char *MapEntity_ParseEntity(CBaseEntity *&pEntity, const char *pEntData, I
 		//
 		// Set up keyvalues.
 		//
-		if (pEntity != NULL)
+		if (pEntity != nullptr)
 		{
 			pEntity->ParseMapData(&entData);
 		}

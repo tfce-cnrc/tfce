@@ -31,10 +31,10 @@ MEMALLOC_DEFINE_EXTERNAL_TRACKING(CMemoryStack);
 //-----------------------------------------------------------------------------
 
 CMemoryStack::CMemoryStack()
- : 	m_pBase( NULL ),
-	m_pNextAlloc( NULL ),
-	m_pAllocLimit( NULL ),
-	m_pCommitLimit( NULL ),
+ : 	m_pBase( nullptr ),
+	m_pNextAlloc( nullptr ),
+	m_pAllocLimit( nullptr ),
+	m_pCommitLimit( nullptr ),
 	m_alignment( 16 ),
 #if defined(_WIN32)
  	m_commitSize( 0 ),
@@ -121,7 +121,7 @@ bool CMemoryStack::Init( unsigned maxSize, unsigned commitSize, unsigned initial
 
 	m_pAllocLimit = m_pBase + m_maxSize;
 
-	return ( m_pBase != NULL );
+	return ( m_pBase != nullptr );
 }
 
 //-------------------------------------
@@ -166,7 +166,7 @@ void CMemoryStack::Term()
 #else
 		MemAlloc_FreeAligned( m_pBase );
 #endif
-		m_pBase = NULL;
+		m_pBase = nullptr;
 	}
 }
 

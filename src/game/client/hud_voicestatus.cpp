@@ -16,7 +16,7 @@
 #include "voice_common.h"
 #include "vgui_avatarimage.h"
 
-ConVar *sv_alltalk = NULL;
+ConVar *sv_alltalk = nullptr;
 
 //=============================================================================
 // Icon for the local player using voice
@@ -44,11 +44,11 @@ DECLARE_HUDELEMENT( CHudVoiceSelfStatus );
 
 
 CHudVoiceSelfStatus::CHudVoiceSelfStatus( const char *pName ) :
-	vgui::Panel( NULL, "HudVoiceSelfStatus" ), CHudElement( pName )
+	vgui::Panel( nullptr, "HudVoiceSelfStatus" ), CHudElement( pName )
 {
 	SetParent( g_pClientMode->GetViewport() );
 
-	m_pVoiceIcon = NULL;
+	m_pVoiceIcon = nullptr;
 
 	SetHiddenBits( 0 );
 
@@ -157,11 +157,11 @@ DECLARE_HUDELEMENT( CHudVoiceStatus );
 
 
 CHudVoiceStatus::CHudVoiceStatus( const char *pName ) :
-	vgui::Panel( NULL, "HudVoiceStatus" ), CHudElement( pName )
+	vgui::Panel( nullptr, "HudVoiceStatus" ), CHudElement( pName )
 {
 	SetParent( g_pClientMode->GetViewport() );
 
-	m_pVoiceIcon = NULL;
+	m_pVoiceIcon = nullptr;
 
 	SetHiddenBits( 0 );
 
@@ -222,7 +222,7 @@ void CHudVoiceStatus::OnThink( void )
 				activeSpeaker.playerId = iPlayerIndex;
 				activeSpeaker.bSpeaking = true;
 				activeSpeaker.fAlpha = 0.0f;
-				activeSpeaker.pAvatar = NULL;
+				activeSpeaker.pAvatar = nullptr;
 
 				//=============================================================================
 				// HPE_BEGIN:
@@ -234,7 +234,7 @@ void CHudVoiceStatus::OnThink( void )
 				player_info_t pi;
 				if ( engine->GetPlayerInfo( iPlayerIndex, &pi ) )
 				{
-					if ( steamapicontext != NULL && steamapicontext->SteamUtils() != NULL )
+					if ( steamapicontext != nullptr && steamapicontext->SteamUtils() != nullptr )
 					{
 						CSteamID steamIDForPlayer( pi.friendsID, 1, GetUniverse(), k_EAccountTypeIndividual );
 						activeSpeaker.pAvatar->SetAvatarSteamID(steamIDForPlayer, k_EAvatarSize32x32);

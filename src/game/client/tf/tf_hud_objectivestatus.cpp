@@ -53,27 +53,27 @@ DECLARE_HUDELEMENT( CTFHudObjectiveStatus );
 //-----------------------------------------------------------------------------
 CTFHudObjectiveStatus::CTFHudObjectiveStatus( const char *pElementName ) 
 	: CHudElement( pElementName )
-	, BaseClass( NULL, "HudObjectiveStatus" ) 
-	, m_pFlagPanel( NULL )
-	, m_pControlPointIconsPanel( NULL )
-	, m_pControlPointProgressBar( NULL )
-	, m_pEscortPanel( NULL )
-	, m_pMultipleEscortPanel( NULL )
-	, m_pTrainingPanel( NULL )
-	, m_pRobotDestructionPanel( NULL )
-	, m_pTeamStatus( NULL )
-	, m_pTimePanel( NULL )
+	, BaseClass( nullptr, "HudObjectiveStatus" ) 
+	, m_pFlagPanel( nullptr )
+	, m_pControlPointIconsPanel( nullptr )
+	, m_pControlPointProgressBar( nullptr )
+	, m_pEscortPanel( nullptr )
+	, m_pMultipleEscortPanel( nullptr )
+	, m_pTrainingPanel( nullptr )
+	, m_pRobotDestructionPanel( nullptr )
+	, m_pTeamStatus( nullptr )
+	, m_pTimePanel( nullptr )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
 	m_pFlagPanel = new CTFHudFlagObjectives( this, "ObjectiveStatusFlagPanel" );
-	m_pControlPointIconsPanel = NULL;
+	m_pControlPointIconsPanel = nullptr;
 	m_pControlPointProgressBar = new CControlPointProgressBar( this );
 	m_pEscortPanel = new CTFHudEscort( this, "ObjectiveStatusEscort" );
 	m_pMultipleEscortPanel = new CTFHudMultipleEscort( this, "ObjectiveStatusMultipleEscort" );
 	m_pTrainingPanel = new CTFHudTraining(this, "ObjectiveStatusTraining" );
-	m_pRobotDestructionPanel = NULL;
+	m_pRobotDestructionPanel = nullptr;
 	m_pTeamStatus = new CTFTeamStatus( this, "TeamStatus" );
 	m_pTimePanel = new CTFHudTimeStatus( this, "ObjectiveStatusTimePanel" );
 
@@ -91,7 +91,7 @@ void CTFHudObjectiveStatus::ApplySchemeSettings( IScheme *pScheme )
 	if ( m_pRobotDestructionPanel )
 	{
 		m_pRobotDestructionPanel->MarkForDeletion();
-		m_pRobotDestructionPanel = NULL;
+		m_pRobotDestructionPanel = nullptr;
 	}
 	m_pRobotDestructionPanel = new CTFHUDRobotDestruction( this, "ObjectiveStatusRobotDestruction" );
 
@@ -192,7 +192,7 @@ CControlPointProgressBar *CTFHudObjectiveStatus::GetControlPointProgressBar( voi
 //-----------------------------------------------------------------------------
 void CTFHudObjectiveStatus::SetTrainingText( char *text )
 {
-	if ( NULL == m_pTrainingPanel )
+	if ( nullptr == m_pTrainingPanel )
   		return;
 
 	m_pTrainingPanel->SetTrainingText( text );
@@ -203,7 +203,7 @@ void CTFHudObjectiveStatus::SetTrainingText( char *text )
 //-----------------------------------------------------------------------------
 void CTFHudObjectiveStatus::SetTrainingObjective( char *text )
 {
-	if ( NULL == m_pTrainingPanel )
+	if ( nullptr == m_pTrainingPanel )
 		return;
 
 	m_pTrainingPanel->SetTrainingObjective( text );

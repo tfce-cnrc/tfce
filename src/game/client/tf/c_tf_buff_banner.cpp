@@ -33,7 +33,7 @@ void CTFBuffBanner::NotifyBoneAttached( C_BaseAnimating* attachTarget )
 		if ( attachTarget != m_hBuffItem->GetOwner() )
 		{
 			// We are being moved to a corpse. Let our associated buff item know.
-			m_hBuffItem->SetBanner( NULL );
+			m_hBuffItem->SetBanner( nullptr );
 		}
 		else
 		{
@@ -60,7 +60,7 @@ void CTFBuffBanner::ClientThink( void )
 	{
 		if ( m_hBuffItem )
 		{
-			m_hBuffItem->SetBanner( NULL );
+			m_hBuffItem->SetBanner( nullptr );
 		}
 		Release();
 		return;
@@ -80,7 +80,7 @@ void CTFBuffBanner::ClientThink( void )
 			// Destroy us automatically after a period of time.
 			if ( m_hBuffItem )
 			{
-				m_hBuffItem->SetBanner( NULL );
+				m_hBuffItem->SetBanner( nullptr );
 			}
 			Release();
 		}

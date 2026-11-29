@@ -411,7 +411,7 @@ public:
 						pClassTipsItemPanel->SetClassTip( pwszTextMvM, szIcon );
 					}
 
-					m_pClassTipsListPanel->AddItem( NULL, pClassTipsItemPanel );
+					m_pClassTipsListPanel->AddItem( nullptr, pClassTipsItemPanel );
 				}
 			}
 
@@ -455,8 +455,8 @@ CTFClassMenu::CTFClassMenu( IViewPort *pViewPort )
 	m_iClassMenuKey = BUTTON_CODE_INVALID;
 	m_iCurrentClassIndex = TF_CLASS_HEAVYWEAPONS;
 
-	m_pTFPlayerModelPanel = NULL;
-	m_pSelectAClassLabel = NULL;
+	m_pTFPlayerModelPanel = nullptr;
+	m_pSelectAClassLabel = nullptr;
 
 	m_pClassTipsPanel = new CTFClassTipsPanel( this, "ClassTipsPanel" );
 
@@ -469,7 +469,7 @@ CTFClassMenu::CTFClassMenu( IViewPort *pViewPort )
 		m_ClassCountImages[i] = new CTFImagePanel( this, tempName );
 	}
 
-	m_pCountLabel = NULL;
+	m_pCountLabel = nullptr;
 
 	m_pLocalPlayerImage = new CTFImagePanel( this, "localPlayerImage" );
 	m_pLocalPlayerBG = new CTFImagePanel( this, "localPlayerBG" );
@@ -486,7 +486,7 @@ CTFClassMenu::CTFClassMenu( IViewPort *pViewPort )
 	m_pClassButtons[TF_CLASS_SPY] = new CExImageButton( this, "spy", "", this );
 	m_pClassButtons[TF_CLASS_RANDOM] = new CExImageButton( this, "random", "", this );
 
-	m_pEditLoadoutButton = NULL;
+	m_pEditLoadoutButton = nullptr;
 	m_nBaseMusicGuid = -1;
 
 	ListenForGameEvent( "localplayer_changeteam" );
@@ -634,7 +634,7 @@ void CTFClassMenu::ShowPanel( bool bShow )
 			 && GetSpectatorMode() == OBS_MODE_NONE ) ||
 			 TFGameRules()->State_Get() == GR_STATE_GAME_OVER ||
 			( TFGameRules()->IsInTraining() && C_TFPlayer::GetLocalTFPlayer() &&
-			  ( C_TFPlayer::GetLocalTFPlayer()->GetPlayerClass() == NULL || C_TFPlayer::GetLocalTFPlayer()->GetPlayerClass()->GetClassIndex() != TF_CLASS_UNDEFINED ) ) )
+			  ( C_TFPlayer::GetLocalTFPlayer()->GetPlayerClass() == nullptr || C_TFPlayer::GetLocalTFPlayer()->GetPlayerClass()->GetClassIndex() != TF_CLASS_UNDEFINED ) ) )
 		{
 			SetVisible( false );
 
@@ -855,7 +855,7 @@ void CTFClassMenu::LoadItems()
 		}
 	}
 
-	m_pTFPlayerModelPanel->PlayVCD( bCanUseFancyClassSelectAnimation ? pszVCD : NULL, g_pszLegacyClassSelectVCDWeapons[iClass] );
+	m_pTFPlayerModelPanel->PlayVCD( bCanUseFancyClassSelectAnimation ? pszVCD : nullptr, g_pszLegacyClassSelectVCDWeapons[iClass] );
 	m_pTFPlayerModelPanel->HoldItemInSlot( g_iLegacyClassSelectWeaponSlots[iClass] );
 }
 
@@ -908,7 +908,7 @@ void CTFClassMenu::OnKeyCodePressed( KeyCode code )
 			loopCheck++;
 			nCurrentClass++;
 			nCurrentClass = ( nCurrentClass % TF_CLASS_MENU_BUTTONS );
-		} while( ( m_pClassButtons[ iRemapIndexToClass[nCurrentClass] ] == NULL ) && ( loopCheck < TF_CLASS_MENU_BUTTONS ) );
+		} while( ( m_pClassButtons[ iRemapIndexToClass[nCurrentClass] ] == nullptr ) && ( loopCheck < TF_CLASS_MENU_BUTTONS ) );
 		
 		SelectClass(  iRemapIndexToClass[ nCurrentClass ] );
 	}
@@ -929,7 +929,7 @@ void CTFClassMenu::OnKeyCodePressed( KeyCode code )
 			{
 				nCurrentClass = GetRemappedMenuIndexForClass( TF_CLASS_RANDOM );
 			}
-		} while( ( m_pClassButtons[ iRemapIndexToClass[nCurrentClass] ] == NULL ) && ( loopCheck < TF_CLASS_MENU_BUTTONS ) );
+		} while( ( m_pClassButtons[ iRemapIndexToClass[nCurrentClass] ] == nullptr ) && ( loopCheck < TF_CLASS_MENU_BUTTONS ) );
 		
 		SelectClass(  iRemapIndexToClass[ nCurrentClass ] );
 	}
@@ -1219,7 +1219,7 @@ void CTFClassMenu::Go()
 		g_pVGuiLocalize->ConvertUnicodeToANSI( wText, szText, sizeof( szText ) );
 
 		extern ConVar replay_msgduration_connectrecording;
-		g_pClientMode->DisplayReplayMessage( szText, replay_msgduration_connectrecording.GetFloat(), false, NULL, true );
+		g_pClientMode->DisplayReplayMessage( szText, replay_msgduration_connectrecording.GetFloat(), false, nullptr, true );
 
 		// Don't execute this clause next time the player spawns, unless the cache has been cleared
 		++nDisplayedConnectedRecording;
@@ -1597,7 +1597,7 @@ void CTFClassMenu::CheckMvMUpgrades()
 	// Set MvM Icons invisible
 	for ( int icons = 0; icons < ARRAYSIZE( m_pMvmUpgradeImages ); ++icons )
 	{
-		if ( m_pMvmUpgradeImages[icons] == NULL )
+		if ( m_pMvmUpgradeImages[icons] == nullptr )
 			continue;
 		m_pMvmUpgradeImages[icons]->SetVisible( false );
 	}

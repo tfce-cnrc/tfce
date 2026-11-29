@@ -74,7 +74,7 @@ BEGIN_SEND_TABLE_NOBASE( CBaseAnimatingOverlay, DT_OverlayVars )
 	SendPropUtlVector( 
 		SENDINFO_UTLVECTOR( m_AnimOverlay ),
 		CBaseAnimatingOverlay::MAX_OVERLAYS, // max elements
-		SendPropDataTable( NULL, 0, &REFERENCE_SEND_TABLE( DT_Animationlayer ) )  )
+		SendPropDataTable( nullptr, 0, &REFERENCE_SEND_TABLE( DT_Animationlayer ) )  )
 END_SEND_TABLE()
 
 
@@ -88,7 +88,7 @@ END_SEND_TABLE()
 
 CAnimationLayer::CAnimationLayer( )
 {
-	Init( NULL );
+	Init( nullptr );
 }
 
 
@@ -487,7 +487,7 @@ void CBaseAnimatingOverlay::GetSkeleton( CStudioHdr *pStudioHdr, Vector pos[], Q
 	}
 	else
 	{
-		boneSetup.CalcAutoplaySequences( pos, q, gpGlobals->curtime, NULL );
+		boneSetup.CalcAutoplaySequences( pos, q, gpGlobals->curtime, nullptr );
 	}
 	boneSetup.CalcBoneAdj( pos, q, GetEncodedControllerArray() );
 }

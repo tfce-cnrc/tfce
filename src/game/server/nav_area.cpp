@@ -39,8 +39,8 @@ unsigned int CNavArea::m_nextID = 1;
 NavAreaVector TheNavAreas;
 
 unsigned int CNavArea::m_masterMarker = 1;
-CNavArea *CNavArea::m_openList = NULL;
-CNavArea *CNavArea::m_openListTail = NULL;
+CNavArea *CNavArea::m_openList = nullptr;
+CNavArea *CNavArea::m_openListTail = nullptr;
 
 bool CNavArea::m_isReset = false;
 uint32 CNavArea::s_nCurrVisTestCounter = 0;
@@ -100,14 +100,14 @@ int CNavVectorNoEditAllocator::m_nBytesCurrent;
 
 CNavVectorNoEditAllocator::CNavVectorNoEditAllocator()
 {
-	m_pCurrent = NULL;
+	m_pCurrent = nullptr;
 	m_nBytesCurrent = 0;
 }
 
 void CNavVectorNoEditAllocator::Reset()
 {
 	m_memory.FreeAll();
-	m_pCurrent = NULL;
+	m_pCurrent = nullptr;
 	m_nBytesCurrent = 0;
 }
 
@@ -179,7 +179,7 @@ CNavArea::CNavArea( void )
 	m_damagingTickCount = 0;
 	m_openMarker = 0;
 
-	m_parent = NULL;
+	m_parent = nullptr;
 	m_parentHow = GO_NORTH;
 	m_attributeFlags = 0;
 	m_place = TheNavMesh->GetNavPlace();
@@ -211,8 +211,8 @@ CNavArea::CNavArea( void )
 	m_id = m_nextID++;
 	m_debugid = 0;
 
-	m_prevHash = NULL;
-	m_nextHash = NULL;
+	m_prevHash = nullptr;
+	m_nextHash = nullptr;
 
 	m_isBattlefront = false;
 
@@ -231,13 +231,13 @@ CNavArea::CNavArea( void )
 		m_lightIntensity[i] = 1.0f;
 	}
 
-	m_elevator = NULL;
+	m_elevator = nullptr;
 	m_elevatorAreas.RemoveAll();
 
 	m_invDxCorners = 0;
 	m_invDyCorners = 0;
 
-	m_inheritVisibilityFrom.area = NULL;
+	m_inheritVisibilityFrom.area = nullptr;
 	m_isInheritedFrom = false;
 
 	m_funcNavCostVector.RemoveAll();
@@ -388,12 +388,12 @@ void CNavArea::GetExtent( Extent *extent ) const
 CNavNode *CNavArea::FindClosestNode( const Vector &pos, NavDirType dir ) const
 {
 	if ( !HasNodes() )
-		return NULL;
+		return nullptr;
 
 	CUtlVector< CNavNode * > nodes;
 	GetNodes( dir, &nodes );
 
-	CNavNode *bestNode = NULL;
+	CNavNode *bestNode = nullptr;
 	float bestDistanceSq = FLT_MAX;
 
 	for ( int i=0; i<nodes.Count(); ++i )
@@ -553,7 +553,7 @@ CNavArea::~CNavArea()
  */
 void CNavArea::ConnectElevators( void )
 {
-	m_elevator = NULL;
+	m_elevator = nullptr;
 	m_attributeFlags &= ~NAV_MESH_HAS_ELEVATOR;
 	m_elevatorAreas.RemoveAll();
 }
@@ -632,7 +632,7 @@ void CNavArea::ResetNodes( void )
 {
 	for ( int i=0; i<NUM_CORNERS; ++i )
 	{
-		m_node[i] = NULL;
+		m_node[i] = nullptr;
 	}
 }
 
@@ -668,7 +668,7 @@ void CNavArea::OnDestroyNotify( CNavArea *dead )
 	}
 
 	// remove all visibility info, since we're editing the mesh anyways
-	m_inheritVisibilityFrom.area = NULL;
+	m_inheritVisibilityFrom.area = nullptr;
 	m_potentiallyVisibleAreas.RemoveAll();
 	m_isInheritedFrom = false;
 }
@@ -1015,8 +1015,8 @@ public:
  */
 bool CNavArea::SplitEdit( bool splitAlongX, float splitEdge, CNavArea **outAlpha, CNavArea **outBeta )
 {
-	CNavArea *alpha = NULL;
-	CNavArea *beta = NULL;
+	CNavArea *alpha = nullptr;
+	CNavArea *beta = nullptr;
 
 	if (splitAlongX)
 	{
@@ -1431,7 +1431,7 @@ void CNavArea::FinishSplitEdit( CNavArea *newArea, NavDirType ignoreEdge )
  */
 bool CNavArea::SpliceEdit( CNavArea *other )
 {
-	CNavArea *newArea = NULL;
+	CNavArea *newArea = nullptr;
 	Vector nw, ne, se, sw;
 
 	if (m_nwCorner.x > other->m_seCorner.x)
@@ -1457,7 +1457,7 @@ bool CNavArea::SpliceEdit( CNavArea *other )
 		sw.z = other->GetZ( sw );
 
 		newArea = TheNavMesh->CreateArea();
-		if (newArea == NULL)
+		if (newArea == nullptr)
 		{
 			Warning( "SpliceEdit: Out of memory.\n" );
 			return false;
@@ -1494,7 +1494,7 @@ bool CNavArea::SpliceEdit( CNavArea *other )
 		sw.z = GetZ( sw );
 
 		newArea = TheNavMesh->CreateArea();
-		if (newArea == NULL)
+		if (newArea == nullptr)
 		{
 			Warning( "SpliceEdit: Out of memory.\n" );
 			return false;
@@ -1533,7 +1533,7 @@ bool CNavArea::SpliceEdit( CNavArea *other )
 			sw.z = GetZ( sw );
 
 			newArea = TheNavMesh->CreateArea();
-			if (newArea == NULL)
+			if (newArea == nullptr)
 			{
 				Warning( "SpliceEdit: Out of memory.\n" );
 				return false;
@@ -1570,7 +1570,7 @@ bool CNavArea::SpliceEdit( CNavArea *other )
 			sw.z = other->GetZ( sw );
 
 			newArea = TheNavMesh->CreateArea();
-			if (newArea == NULL)
+			if (newArea == nullptr)
 			{
 				Warning( "SpliceEdit: Out of memory.\n" );
 				return false;
@@ -2174,7 +2174,7 @@ CNavArea *CNavArea::GetRandomAdjacentArea( NavDirType dir ) const
 		++i;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -3134,7 +3134,7 @@ void CNavArea::DrawConnectedAreas( void ) const
 	int i;
 
 	CBasePlayer *player = UTIL_GetListenServerHost();
-	if (player == NULL)
+	if (player == nullptr)
 		return;
 
 	// draw self
@@ -3263,17 +3263,17 @@ void CNavArea::AddToOpenList( void )
 	m_openMarker = m_masterMarker;
 
 	// if list is empty, add and return
-	if ( m_openList == NULL )
+	if ( m_openList == nullptr )
 	{
 		m_openList = this;
 		m_openListTail = this;
-		this->m_prevOpen = NULL;
-		this->m_nextOpen = NULL;
+		this->m_prevOpen = nullptr;
+		this->m_nextOpen = nullptr;
 		return;
 	}
 
 	// insert self in ascending cost order
-	CNavArea *area, *last = NULL;
+	CNavArea *area, *last = nullptr;
 	for( area = m_openList; area; area = area->m_nextOpen )
 	{
 		if ( GetTotalCost() < area->GetTotalCost() )
@@ -3306,7 +3306,7 @@ void CNavArea::AddToOpenList( void )
 		last->m_nextOpen = this;
 		this->m_prevOpen = last;
 	
-		this->m_nextOpen = NULL;
+		this->m_nextOpen = nullptr;
 
 		m_openListTail = this;
 	}
@@ -3333,12 +3333,12 @@ void CNavArea::AddToOpenListTail( void )
 	m_openMarker = m_masterMarker;
 
 	// if list is empty, add and return
-	if ( m_openList == NULL )
+	if ( m_openList == nullptr )
 	{
 		m_openList = this;
 		m_openListTail = this;
-		this->m_prevOpen = NULL;
-		this->m_nextOpen = NULL;
+		this->m_prevOpen = nullptr;
+		this->m_nextOpen = nullptr;
 
 		Assert( (m_openList && m_openList->m_prevOpen == NULL) || m_openList == NULL );
 		return;
@@ -3348,7 +3348,7 @@ void CNavArea::AddToOpenListTail( void )
 	m_openListTail->m_nextOpen = this;
 
 	this->m_prevOpen = m_openListTail;
-	this->m_nextOpen = NULL;
+	this->m_nextOpen = nullptr;
 
 	m_openListTail = this;
 
@@ -3436,8 +3436,8 @@ void CNavArea::ClearSearchLists( void )
 	// effectively clears all open list pointers and closed flags
 	CNavArea::MakeNewMarker();
 
-	m_openList = NULL;
-	m_openListTail = NULL;
+	m_openList = nullptr;
+	m_openListTail = nullptr;
 }
 
 //--------------------------------------------------------------------------------------------------------------
@@ -3526,7 +3526,7 @@ bool IsHidingSpotInCover( const Vector &spot )
 
 	// if we are crouched underneath something, that counts as good cover
 	to = from + Vector( 0, 0, 20.0f );
-	UTIL_TraceLine( from, to, MASK_NPCSOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &result );
+	UTIL_TraceLine( from, to, MASK_NPCSOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &result );
 	if (result.fraction != 1.0f)
 		return true;
 
@@ -3537,7 +3537,7 @@ bool IsHidingSpotInCover( const Vector &spot )
 	{
 		to = from + Vector( coverRange * (float)cos(angle), coverRange * (float)sin(angle), HalfHumanHeight );
 
-		UTIL_TraceLine( from, to, MASK_NPCSOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &result );
+		UTIL_TraceLine( from, to, MASK_NPCSOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &result );
 
 		// if traceline hit something, it hit "cover"
 		if (result.fraction != 1.0f)
@@ -3780,7 +3780,7 @@ void ClassifySniperSpot( HidingSpot *spot )
 				walkable.z = area->GetZ( walkable ) + HalfHumanHeight;
 				
 				// check line of sight
-				UTIL_TraceLine( eye, walkable, CONTENTS_SOLID|CONTENTS_MOVEABLE|CONTENTS_PLAYERCLIP, NULL, COLLISION_GROUP_NONE, &result );
+				UTIL_TraceLine( eye, walkable, CONTENTS_SOLID|CONTENTS_MOVEABLE|CONTENTS_PLAYERCLIP, nullptr, COLLISION_GROUP_NONE, &result );
 
 				if (result.fraction == 1.0f && !result.startsolid)
 				{
@@ -3873,7 +3873,7 @@ SpotEncounter *CNavArea::GetSpotEncounter( const CNavArea *from, const CNavArea 
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //--------------------------------------------------------------------------------------------------------------
@@ -3951,7 +3951,7 @@ void CNavArea::AddSpotEncounters( const CNavArea *from, NavDirType fromDir, cons
 
 			// check if we have LOS
 			// BOTPORT: ignore glass here
-			UTIL_TraceLine( eye, Vector( spotPos.x, spotPos.y, spotPos.z + HalfHumanHeight ), MASK_NPCSOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &result );
+			UTIL_TraceLine( eye, Vector( spotPos.x, spotPos.y, spotPos.z + HalfHumanHeight ), MASK_NPCSOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &result );
 			if (result.fraction != 1.0f)
 				continue;
 
@@ -4471,7 +4471,7 @@ static void CommandNavUpdateBlocked( void )
 	else
 	{
 		float start = Plat_FloatTime();
-		CNavArea *blockedArea = NULL;
+		CNavArea *blockedArea = nullptr;
 		FOR_EACH_VEC( TheNavAreas, nit )
 		{
 			CNavArea *area = TheNavAreas[ nit ];
@@ -4733,7 +4733,7 @@ void CNavArea::UpdateBlocked( bool force, int teamID )
 	bool wasBlocked = IsBlocked( TEAM_ANY );
 
 	// See if spot is valid
-	CTraceFilterWalkableEntities filter( NULL, COLLISION_GROUP_PLAYER_MOVEMENT, WALK_THRU_DOORS | WALK_THRU_BREAKABLES );
+	CTraceFilterWalkableEntities filter( nullptr, COLLISION_GROUP_PLAYER_MOVEMENT, WALK_THRU_DOORS | WALK_THRU_BREAKABLES );
 	trace_t tr;
 	{
 	VPROF( "CNavArea::UpdateBlocked-Trace" );
@@ -4847,7 +4847,7 @@ void CNavArea::CheckFloor( CBaseEntity *ignore )
 	// If the center is open space, we're effectively blocked
 	if ( !tr.startsolid )
 	{
-		MarkAsBlocked( TEAM_ANY, NULL );
+		MarkAsBlocked( TEAM_ANY, nullptr );
 	}
 
 	/*
@@ -4960,7 +4960,7 @@ float CNavArea::ComputeFuncNavCost( CBaseCombatCharacter *who ) const
 
 	for( int i=0; i<m_funcNavCostVector.Count(); ++i )
 	{
-		if ( m_funcNavCostVector[i] != NULL )
+		if ( m_funcNavCostVector[i] != nullptr )
 		{
 			funcCost *= m_funcNavCostVector[i]->GetCostMultiplier( who );
 		}
@@ -5026,7 +5026,7 @@ static void CommandNavCheckFloor( void )
 	if ( TheNavMesh->GetMarkedArea() )
 	{
 		CNavArea *area = TheNavMesh->GetMarkedArea();
-		area->CheckFloor( NULL );
+		area->CheckFloor( nullptr );
 		if ( area->IsBlocked( TEAM_ANY ) )
 		{
 			DevMsg( "Area #%d %s is blocked\n", area->GetID(), VecToString( area->GetCenter() + Vector( 0, 0, HalfHumanHeight ) ) );
@@ -5038,7 +5038,7 @@ static void CommandNavCheckFloor( void )
 		FOR_EACH_VEC( TheNavAreas, nit )
 		{
 			CNavArea *area = TheNavAreas[ nit ];
-			area->CheckFloor( NULL );
+			area->CheckFloor( nullptr );
 			if ( area->IsBlocked( TEAM_ANY ) )
 			{
 				DevMsg( "Area #%d %s is blocked\n", area->GetID(), VecToString( area->GetCenter() + Vector( 0, 0, HalfHumanHeight ) ) );
@@ -5056,8 +5056,8 @@ static ConCommand nav_check_floor( "nav_check_floor", CommandNavCheckFloor, "Upd
 //--------------------------------------------------------------------------------------------------------------
 bool SelectOverlappingAreas::operator()( CNavArea *area )
 {
-	CNavArea *overlappingArea = NULL;
-	CNavLadder *overlappingLadder = NULL;
+	CNavArea *overlappingArea = nullptr;
+	CNavLadder *overlappingLadder = nullptr;
 
 	Vector nw = area->GetCorner( NORTH_WEST );
 	Vector se = area->GetCorner( SOUTH_EAST );
@@ -5238,7 +5238,7 @@ CNavArea::VisibilityType CNavArea::ComputeVisibility( const CNavArea *area, bool
 	vTarget.z = area->GetZ( vTarget ) + eye.z;
 
 	trace_t tr;
-	CTraceFilterNoNPCsOrPlayer traceFilter( NULL, COLLISION_GROUP_NONE );
+	CTraceFilterNoNPCsOrPlayer traceFilter( nullptr, COLLISION_GROUP_NONE );
 
 	UTIL_TraceHull( vThisCenter, vTarget, vTraceMins, vTraceMaxs, MASK_NAV_VISION, &traceFilter, &tr );
 
@@ -5320,7 +5320,7 @@ const CNavArea::CAreaBindInfoArray &CNavArea::ComputeVisibilityDelta( const CNav
 	delta.RemoveAll();
 	
 	// do not delta from a delta - if 'other' is already inheriting, use its inherited source directly
-	if ( other->m_inheritVisibilityFrom.area != NULL )
+	if ( other->m_inheritVisibilityFrom.area != nullptr )
 	{
 		Assert( false && "Visibility inheriting from inherited area" );
 
@@ -5451,7 +5451,7 @@ void CNavArea::ComputeVisToArea( CNavArea *&pOtherArea )
  */
 void CNavArea::ComputeVisibilityToMesh( void )
 {
-	m_inheritVisibilityFrom.area = NULL;
+	m_inheritVisibilityFrom.area = nullptr;
 	m_isInheritedFrom = false;
 
 	// collect all possible nav areas that could be visible from this area
@@ -5583,7 +5583,7 @@ bool CNavArea::IsPotentiallyVisible( const CNavArea *viewedArea ) const
 {
 	VPROF_BUDGET( "CNavArea::IsPotentiallyVisible", "NextBot" );
 
-	if ( viewedArea == NULL )
+	if ( viewedArea == nullptr )
 	{
 		return false;
 	}
@@ -5628,7 +5628,7 @@ bool CNavArea::IsCompletelyVisible( const CNavArea *viewedArea ) const
 {
 	VPROF_BUDGET( "CNavArea::IsCompletelyVisible", "NextBot" );
 
-	if ( viewedArea == NULL )
+	if ( viewedArea == nullptr )
 	{
 		return false;
 	}

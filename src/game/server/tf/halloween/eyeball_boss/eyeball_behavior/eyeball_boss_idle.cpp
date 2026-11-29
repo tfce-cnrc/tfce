@@ -18,7 +18,7 @@
 //---------------------------------------------------------------------------------------------
 ActionResult< CEyeballBoss > CEyeballBossIdle::OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction )
 {
-	m_attacker = NULL;
+	m_attacker = nullptr;
 
 	m_talkTimer.Start( RandomFloat( 3.0f, 5.0f ) );
 
@@ -140,12 +140,12 @@ ActionResult< CEyeballBoss > CEyeballBossIdle::Update( CEyeballBoss *me, float i
 		return SuspendFor( new CEyeballBossNotice, "Target found..." );
 	}
 
-	if ( m_attacker != NULL )
+	if ( m_attacker != nullptr )
 	{
 		// look at attacker that just injured us
 		me->GetBodyInterface()->AimHeadTowards( m_attacker );
 
-		m_attacker = NULL;
+		m_attacker = nullptr;
 		m_lookAroundTimer.Start( RandomFloat( 0.5f, 2.0f ) );
 	}
 	else

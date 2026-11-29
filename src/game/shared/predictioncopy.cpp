@@ -75,9 +75,9 @@ CPredictionCopy::CPredictionCopy( int type, void *dest, bool dest_packed, void c
 	m_bPerformCopy		= performcopy;
 	m_bDescribeFields	= describefields;
 
-	m_pCurrentField		= NULL;
-	m_pCurrentMap		= NULL;
-	m_pCurrentClassName = NULL;
+	m_pCurrentField		= nullptr;
+	m_pCurrentMap		= nullptr;
+	m_pCurrentClassName = nullptr;
 	m_bShouldReport		= false;
 	m_bShouldDescribe	= false;
 	m_nErrorCount		= 0;
@@ -1029,7 +1029,7 @@ void CPredictionCopy::CopyFields( int chain_count, datamap_t *pRootMap, typedesc
 		flags = m_pCurrentField->flags;
 
 		// Mark any subchains first
-		if ( m_pCurrentField->override_field != NULL )
+		if ( m_pCurrentField->override_field != nullptr )
 		{
 			m_pCurrentField->override_field->override_count = chain_count;
 		}
@@ -1245,7 +1245,7 @@ void CPredictionCopy::CopyFields( int chain_count, datamap_t *pRootMap, typedesc
 		}
 	}
 
-	m_pCurrentClassName = NULL;
+	m_pCurrentClassName = nullptr;
 }
 
 void CPredictionCopy::TransferData_R( int chaincount, datamap_t *dmap )
@@ -1291,7 +1291,7 @@ static typedescription_t *FindFieldByName_R( const char *fieldname, datamap_t *d
 	{
 		return FindFieldByName_R( fieldname, dmap->baseMap );
 	}
-	return NULL;
+	return nullptr;
 }
 
 void ValidateChains_R( datamap_t *dmap )
@@ -1375,7 +1375,7 @@ void CPredictionCopy::WatchMsg( const char *fmt, ... )
 //-----------------------------------------------------------------------------
 void CPredictionCopy::DetermineWatchField( const char *operation, int entindex,  datamap_t *dmap )
 {
-	m_pWatchField = NULL;
+	m_pWatchField = nullptr;
 	m_pOperation = operation;
 	if ( !m_pOperation || !m_pOperation[0] )
 		return;
@@ -1454,9 +1454,9 @@ CPredictionDescribeData::CPredictionDescribeData( void const *src, bool src_pack
 	m_pSrc				= src;
 	m_nSrcOffsetIndex	= src_packed ? TD_OFFSET_PACKED : TD_OFFSET_NORMAL;
 
-	m_pCurrentField		= NULL;
-	m_pCurrentMap		= NULL;
-	m_pCurrentClassName = NULL;
+	m_pCurrentField		= nullptr;
+	m_pCurrentMap		= nullptr;
+	m_pCurrentClassName = nullptr;
 	m_bShouldReport		= false;
 
 	m_FieldDescFunc		= func;
@@ -1635,7 +1635,7 @@ void CPredictionDescribeData::DescribeFields_R( int chain_count, datamap_t *pRoo
 		flags = m_pCurrentField->flags;
 		
 		// Mark any subchains first
-		if ( m_pCurrentField->override_field != NULL )
+		if ( m_pCurrentField->override_field != nullptr )
 		{
 			m_pCurrentField->override_field->override_count = chain_count;
 		}
@@ -1751,7 +1751,7 @@ void CPredictionDescribeData::DescribeFields_R( int chain_count, datamap_t *pRoo
 		}
 	}
 
-	m_pCurrentClassName = NULL;
+	m_pCurrentClassName = nullptr;
 }
 
 void CPredictionDescribeData::DumpDescription( datamap_t *pMap )
@@ -1793,7 +1793,7 @@ void CValueChangeTracker::GetValue( char *buf, size_t bufsize )
 		return;
 
 	void const *pInputData = ( const void * )m_hEntityToTrack.Get();
-	typedescription_t *td = NULL;
+	typedescription_t *td = nullptr;
 	for ( int i = 0; i < m_FieldStack.Count(); ++i )
 	{
 		td = m_FieldStack[ i ];
@@ -1925,7 +1925,7 @@ void CValueChangeTracker::ClearTracking()
 {
 	m_bActive = false;
 	m_bTracking = false;
-	m_hEntityToTrack = NULL;
+	m_hEntityToTrack = nullptr;
 	m_strFieldName = "";
 	m_History.RemoveAll();
 	m_FieldStack.RemoveAll();

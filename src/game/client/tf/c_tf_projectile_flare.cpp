@@ -21,7 +21,7 @@ END_NETWORK_TABLE()
 //-----------------------------------------------------------------------------
 C_TFProjectile_Flare::C_TFProjectile_Flare( void )
 {
-	pEffect = NULL;
+	pEffect = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -32,7 +32,7 @@ C_TFProjectile_Flare::~C_TFProjectile_Flare( void )
 	if ( pEffect )
 	{
 		ParticleProp()->StopEmission( pEffect );
-		pEffect = NULL;
+		pEffect = nullptr;
 	}
 }
 
@@ -93,7 +93,7 @@ void C_TFProjectile_Flare::CreateTrails( void )
 	if ( pEffect )
 	{
 		ParticleProp()->StopEmission( pEffect );
-		pEffect = NULL;
+		pEffect = nullptr;
 	}
 
 	int nType = 0;

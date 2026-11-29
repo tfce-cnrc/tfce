@@ -68,7 +68,7 @@ void GetParticleManifest( CUtlVector<CUtlString>& list )
 	KeyValues *manifest = new KeyValues( PARTICLES_MANIFEST_FILE );
 	if ( manifest->LoadFromFile( filesystem, PARTICLES_MANIFEST_FILE, "GAME" ) )
 	{
-		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != NULL; sub = sub->GetNextKey() )
+		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != nullptr; sub = sub->GetNextKey() )
 		{
 			if ( !Q_stricmp( sub->GetName(), "file" ) )
 			{
@@ -147,7 +147,7 @@ void ReloadParticleEffects()
 	//}
 
 	// Then check to see if we need to reload the map's particles
-	const char *pszMapName = NULL;
+	const char *pszMapName = nullptr;
 #ifdef CLIENT_DLL
 	pszMapName = engine->GetLevelName();	
 #else
@@ -200,7 +200,7 @@ void ParseParticleEffectsMap( const char *pMapName, bool bLoadSheets )
 	if ( bLoaded )
 	{
 		DevMsg( "Successfully loaded particle effects manifest '%s' for map '%s'\n", szMapManifestFilename, pMapName );
-		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != NULL; sub = sub->GetNextKey() )
+		for ( KeyValues *sub = manifest->GetFirstSubKey(); sub != nullptr; sub = sub->GetNextKey() )
 		{
 			if ( files.Count() >= PARTICLES_MANIFEST_MAX_MAP_ENTRIES )
 			{
@@ -424,7 +424,7 @@ void DispatchParticleEffect( int iEffectIndex, Vector vecOrigin, Vector vecStart
 	else
 	{
 #ifdef CLIENT_DLL
-		data.m_hEntity = NULL;
+		data.m_hEntity = nullptr;
 #else
 		data.m_nEntIndex = 0;
 #endif
@@ -460,7 +460,7 @@ void DispatchParticleEffect( const char *pszParticleName, Vector vecOrigin, QAng
 	else
 	{
 #ifdef CLIENT_DLL
-		data.m_hEntity = NULL;
+		data.m_hEntity = nullptr;
 #else
 		data.m_nEntIndex = 0;
 #endif
@@ -544,8 +544,8 @@ void StopParticleEffects( CBaseEntity *pEntity )
 
 		const char *pszParticleFile = particle_test_file.GetString();
 
-		CBaseEntity *pEntity = NULL;
-		while ( (pEntity = GetNextCommandEntity( pPlayer, name, pEntity )) != NULL )
+		CBaseEntity *pEntity = nullptr;
+		while ( (pEntity = GetNextCommandEntity( pPlayer, name, pEntity )) != nullptr )
 		{
 			/* 
 			Fire the test particle system on this entity
@@ -572,8 +572,8 @@ void StopParticleEffects( CBaseEntity *pEntity )
 		if ( !pPlayer )
 			return;
 
-		CBaseEntity *pEntity = NULL;
-		while ( (pEntity = GetNextCommandEntity( pPlayer, name, pEntity )) != NULL )
+		CBaseEntity *pEntity = nullptr;
+		while ( (pEntity = GetNextCommandEntity( pPlayer, name, pEntity )) != nullptr )
 		{
 			//Stop all particle systems on the selected entity
 			DispatchParticleEffect( "", PATTACH_ABSORIGIN, pEntity, 0, true );

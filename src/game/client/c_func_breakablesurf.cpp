@@ -291,7 +291,7 @@ END_RECV_TABLE()
 //-----------------------------------------------------------------------------
 void C_BreakableSurface::FindCrackedMaterial()
 {
-	m_pCrackedMaterial = 0;
+	m_pCrackedMaterial = nullptr;
 
 	// First time we've seen it, get the material on the brush model
 	int materialCount = modelinfo->GetModelMaterialCount( const_cast<model_t*>(GetModel()) );
@@ -329,7 +329,7 @@ static ITexture* GetBaseTexture( IMaterial* pMaterial )
 	bool foundVar;
 	IMaterialVar* pTextureVar = pMaterial->FindVar( "$basetexture", &foundVar, false );
 	if (!foundVar)
-		return 0;
+		return nullptr;
 
 	return pTextureVar->GetTextureValue();
 }
@@ -357,7 +357,7 @@ C_BreakableSurface::C_BreakableSurface()
 	m_vCorner.Init();
 	m_bIsBroken = false;
 
-	m_pCurrentDetailTexture = NULL;
+	m_pCurrentDetailTexture = nullptr;
 
 	Q_memset( m_PrevRawPanelBitVec, 0xff, sizeof( m_PrevRawPanelBitVec ) );
 }
@@ -528,7 +528,7 @@ int C_BreakableSurface::DrawModel( int flags )
 	BaseClass::DrawModel( m_bIsBroken ? flags | STUDIO_TRANSPARENCY : flags );
 
 	// Remove our nonstandard brush surface renderer...
-	render->InstallBrushSurfaceRenderer( 0 );
+	render->InstallBrushSurfaceRenderer( nullptr );
 
 	return 0;
 }
@@ -558,12 +558,12 @@ void C_BreakableSurface::DrawRenderList(IBrushSurface* pBrushSurface)
 	QAngle vAngles;
 	VectorAngles(-1*m_vNormal,vAngles);
 	Vector vWidthStep,vHeightStep;
-	AngleVectors(vAngles,NULL,&vWidthStep,&vHeightStep);
+	AngleVectors(vAngles,nullptr,&vWidthStep,&vHeightStep);
 	vWidthStep	*= m_flPanelWidth;
 	vHeightStep *= m_flPanelHeight;
 
 	CMeshBuilder	pMeshBuilder;
-	IMesh*			pMesh			= NULL;
+	IMesh*			pMesh			= nullptr;
 	int				nCurStyle		= -1;
 	int				nCurEdgeType	= -1;
 	CMatRenderContextPtr pRenderContext( materials );
@@ -602,13 +602,13 @@ void C_BreakableSurface::DrawRenderListHighlights(IBrushSurface* pBrushSurface)
 	QAngle vAngles;
 	VectorAngles(-1*m_vNormal,vAngles);
 	Vector vWidthStep,vHeightStep;
-	AngleVectors(vAngles,NULL,&vWidthStep,&vHeightStep);
+	AngleVectors(vAngles,nullptr,&vWidthStep,&vHeightStep);
 	vWidthStep	*= m_flPanelWidth;
 	vHeightStep *= m_flPanelHeight;
 
 
 	CMeshBuilder	pMeshBuilder;
-	IMesh*			pMesh			= NULL;
+	IMesh*			pMesh			= nullptr;
 	int				nCurStyle		= -1;
 	int				nCurEdgeType	= -1;
 	CMatRenderContextPtr pRenderContext( materials );
@@ -622,7 +622,7 @@ void C_BreakableSurface::DrawRenderListHighlights(IBrushSurface* pBrushSurface)
 			nCurEdgeType = m_RenderList[i].m_nEdgeType;
 			
 			IMaterial *pMat = m_pEdge[nCurEdgeType][nCurStyle].m_pMaterialEdge;
-			pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, pMat );
+			pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, pMat );
 		}
 
 		Vector vRenderPos = m_vCorner + 
@@ -933,7 +933,7 @@ void C_BreakableSurface::DrawSolidBlocks(IBrushSurface* pBrushSurface)
 	QAngle vAngles;
 	VectorAngles(-1*m_vNormal,vAngles);
 	Vector vWidthStep,vHeightStep;
-	AngleVectors(vAngles,NULL,&vWidthStep,&vHeightStep);
+	AngleVectors(vAngles,nullptr,&vWidthStep,&vHeightStep);
 	vWidthStep	*= m_flPanelWidth;
 	vHeightStep *= m_flPanelHeight;
 
@@ -1304,7 +1304,7 @@ private:
 
 CBreakableSurfaceProxy::CBreakableSurfaceProxy()
 {
-	m_BaseTextureVar = NULL;
+	m_BaseTextureVar = nullptr;
 }
 
 CBreakableSurfaceProxy::~CBreakableSurfaceProxy()
@@ -1334,7 +1334,7 @@ void CBreakableSurfaceProxy::OnBind( C_BaseEntity *pC_BaseEntity )
 IMaterial *CBreakableSurfaceProxy::GetMaterial()
 {
 	if ( !m_BaseTextureVar )
-		return NULL;
+		return nullptr;
 
 	return m_BaseTextureVar->GetOwningMaterial();
 }

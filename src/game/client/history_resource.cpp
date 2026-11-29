@@ -28,7 +28,7 @@ DECLARE_HUD_MESSAGE( CHudHistoryResource, AmmoDenied );
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CHudHistoryResource::CHudHistoryResource( const char *pElementName ) :
-	CHudElement( pElementName ), BaseClass( NULL, "HudHistoryResource" )
+	CHudElement( pElementName ), BaseClass( nullptr, "HudHistoryResource" )
 {	
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -103,7 +103,7 @@ void CHudHistoryResource::AddToHistory( C_BaseCombatWeapon *weapon )
 		}
 	}
 	
-	AddIconToHistory( HISTSLOT_WEAP, iId, weapon, 0, NULL );
+	AddIconToHistory( HISTSLOT_WEAP, iId, weapon, 0, nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -131,7 +131,7 @@ void CHudHistoryResource::AddToHistory( int iType, int iId, int iCount )
 		}
 	}
 
-	AddIconToHistory( iType, iId, NULL, iCount, NULL );
+	AddIconToHistory( iType, iId, nullptr, iCount, nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -144,10 +144,10 @@ void CHudHistoryResource::AddToHistory( int iType, const char *szName, int iCoun
 
 	// Get the item's icon
 	CHudTexture *i = gHUD.GetIcon( szName );
-	if ( i == NULL )
+	if ( i == nullptr )
 		return;  
 
-	AddIconToHistory( iType, 1, NULL, iCount, i );
+	AddIconToHistory( iType, 1, nullptr, iCount, i );
 }
 
 //-----------------------------------------------------------------------------
@@ -317,8 +317,8 @@ void CHudHistoryResource::Paint( void )
 			bool bUseAmmoFullMsg = false;
 
 			// get the icon and number to draw
-			const CHudTexture *itemIcon = NULL;
-			const CHudTexture *itemAmmoIcon = NULL;
+			const CHudTexture *itemIcon = nullptr;
+			const CHudTexture *itemAmmoIcon = nullptr;
 			int iAmount = 0;
 			bool bHalfHeight = true;
 
@@ -337,7 +337,7 @@ void CHudHistoryResource::Paint( void )
 					else
 					{
 						itemIcon = gWR.GetAmmoIconFromWeapon( m_PickupHistory[i].iId );
-						itemAmmoIcon = NULL;
+						itemAmmoIcon = nullptr;
 					}
 
 					iAmount = m_PickupHistory[i].iCount;

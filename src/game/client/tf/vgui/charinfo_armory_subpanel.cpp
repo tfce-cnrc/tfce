@@ -55,16 +55,16 @@ CArmoryPanel::CArmoryPanel(Panel *parent, const char *panelName) : vgui::Editabl
 {
 	m_pSelectedItemModelPanel = new CItemModelPanel( this, "SelectedItemModelPanel" );
 	m_pSelectedItemImageModelPanel = new CItemModelPanel( this, "SelectedItemImageModelPanel" );
-	m_pThumbnailModelPanelKVs = NULL;
+	m_pThumbnailModelPanelKVs = nullptr;
 	m_bReapplyItemKVs = false;
 	m_CurrentFilter = ARMFILT_ALL_ITEMS;
 	m_OldFilter = ARMFILT_ALL_ITEMS;
 	m_iFilterPage = 0;
-	m_pViewSetButton = NULL;
-	m_pStoreButton = NULL;
+	m_pViewSetButton = nullptr;
+	m_pStoreButton = nullptr;
 
 	m_pDataPanel = new vgui::EditablePanel( this, "DataPanel" );
-	m_pDataTextRichText = NULL;
+	m_pDataTextRichText = nullptr;
 
 	m_pMouseOverItemPanel = new CItemModelPanel( this, "mouseoveritempanel" );
 	m_pMouseOverTooltip = new CItemModelPanelToolTip( this );
@@ -89,7 +89,7 @@ CArmoryPanel::~CArmoryPanel()
 	if ( m_pThumbnailModelPanelKVs )
 	{
 		m_pThumbnailModelPanelKVs->deleteThis();
-		m_pThumbnailModelPanelKVs = NULL;
+		m_pThumbnailModelPanelKVs = nullptr;
 	}
 }
 
@@ -113,9 +113,9 @@ void CArmoryPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 
 	m_colSetName = GetSchemeColor( "ItemSetName", Color(255, 255, 255, 255), pScheme );
 
-	SetupComboBox( NULL );
+	SetupComboBox( nullptr );
 	UpdateSelectedItem();
-	m_pFilterComboBox->SetBorder( NULL );
+	m_pFilterComboBox->SetBorder( nullptr );
 
 	m_pMouseOverItemPanel->SetVisible( false );
 }
@@ -391,7 +391,7 @@ void CArmoryPanel::OnCommand( const char *command )
 				Q_snprintf( szURL, sizeof( szURL ), "https://wiki.teamfortress.com/scripts/itemredirect.php?id=%d&lang=%s", m_SelectedItem.GetItemDefIndex(), GetLanguageICUName( iLang ) );
 				steamapicontext->SteamFriends()->ActivateGameOverlayToWebPage( szURL );
 
-				C_CTF_GameStats.Event_Catalog( IE_ARMORY_BROWSE_WIKI, NULL, &m_SelectedItem );
+				C_CTF_GameStats.Event_Catalog( IE_ARMORY_BROWSE_WIKI, nullptr, &m_SelectedItem );
 			}
 		}
 	}
@@ -688,7 +688,7 @@ void CArmoryPanel::UpdateItemList( void )
 		int iItemPos = iStartPos + i;
 		if ( iItemPos >= m_FilteredItemList.Count() )
 		{
-			m_pThumbnailModelPanels[i]->SetItem( NULL );
+			m_pThumbnailModelPanels[i]->SetItem( nullptr );
 			m_pThumbnailModelPanels[i]->SetVisible( false );
 			continue;
 		}
@@ -825,7 +825,7 @@ void CArmoryPanel::OnItemPanelEntered( vgui::Panel *panel )
 	if ( pItemPanel && IsVisible() )
 	{
 		CEconItemView *pItem = pItemPanel->GetItem();
-		SetBorderForItem( pItemPanel, pItem != NULL );
+		SetBorderForItem( pItemPanel, pItem != nullptr );
 	}
 }
 
@@ -898,7 +898,7 @@ void CArmoryPanel::SetBorderForItem( CItemModelPanel *pItemPanel, bool bMouseOve
 		return;
 
 	// Store panels use backgrounds instead of borders
-	pItemPanel->SetBorder( NULL );
+	pItemPanel->SetBorder( nullptr );
 	pItemPanel->SetPaintBackgroundEnabled( true );
 
 	if ( pItemPanel->IsSelected() )

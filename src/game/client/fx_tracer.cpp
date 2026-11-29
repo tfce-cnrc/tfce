@@ -31,7 +31,7 @@ Vector GetTracerOrigin( const CEffectData &data )
 	// Attachment?
 	if ( data.m_fFlags & TRACER_FLAG_USEATTACHMENT )
 	{
-		C_BaseViewModel *pViewModel = NULL;
+		C_BaseViewModel *pViewModel = nullptr;
 
 		// If the entity specified is a weapon being carried by this player, use the viewmodel instead
 		IClientRenderable *pRenderable = data.GetRenderable();
@@ -52,7 +52,7 @@ Vector GetTracerOrigin( const CEffectData &data )
 			C_BasePlayer *player = ToBasePlayer( pWpn->GetOwner() );
 
 			// Use GetRenderedWeaponModel() instead?
-			pViewModel = player ? player->GetViewModel( 0 ) : NULL;
+			pViewModel = player ? player->GetViewModel( 0 ) : nullptr;
 			if ( pViewModel )
 			{
 				// Get the viewmodel and use it instead

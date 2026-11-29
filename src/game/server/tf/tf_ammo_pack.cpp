@@ -155,7 +155,7 @@ void CTFAmmoPack::InitAmmoPack( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, int 
 	}
 
 	Vector vecRight, vecUp;
-	AngleVectors( EyeAngles(), NULL, &vecRight, &vecUp );
+	AngleVectors( EyeAngles(), nullptr, &vecRight, &vecUp );
 
 	// Calculate the initial impulse on the weapon.
 	Vector vecImpulse( 0.0f, 0.0f, 0.0f );

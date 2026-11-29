@@ -63,9 +63,9 @@ const float tf_mecharm_orb_refire = 0.67f;
 CTFMechanicalArm::CTFMechanicalArm()
 {
 #ifdef CLIENT_DLL
-	m_pParticleBeamEffect = NULL;
-	m_pParticleBeamSpark = NULL;
-	m_pEffectOwner = NULL;
+	m_pParticleBeamEffect = nullptr;
+	m_pParticleBeamSpark = nullptr;
+	m_pEffectOwner = nullptr;
 #endif // CLIENT_DLL
 }
 
@@ -77,16 +77,16 @@ CTFMechanicalArm::~CTFMechanicalArm()
 		if ( m_pParticleBeamEffect )
 		{
 			m_pEffectOwner->ParticleProp()->StopEmissionAndDestroyImmediately( m_pParticleBeamEffect );
-			m_pParticleBeamEffect = NULL;
+			m_pParticleBeamEffect = nullptr;
 		}
 
 		if ( m_pParticleBeamSpark )
 		{
 			m_pEffectOwner->ParticleProp()->StopEmissionAndDestroyImmediately( m_pParticleBeamSpark );
-			m_pParticleBeamSpark = NULL;
+			m_pParticleBeamSpark = nullptr;
 		}
 
-		m_pEffectOwner = NULL;
+		m_pEffectOwner = nullptr;
 	}
 #endif // CLIENT_DLL
 }
@@ -139,7 +139,7 @@ bool CTFMechanicalArm::ShockAttack( void )
 //-----------------------------------------------------------------------------
 bool CTFMechanicalArm::IsValidVictim( CTFPlayer *pOwner, CBaseEntity *pTarget )
 {
-	if ( pTarget == NULL )
+	if ( pTarget == nullptr )
 		return false;
 
 	if ( pTarget == pOwner )
@@ -173,7 +173,7 @@ void CTFMechanicalArm::ShockVictim( CTFPlayer *pOwner, CBaseEntity *pTarget )
 	{
 		pTarget->SetThink( &BaseClass::SUB_Remove );
 		pTarget->SetNextThink( gpGlobals->curtime );
-		pTarget->SetTouch( NULL );
+		pTarget->SetTouch( nullptr );
 		pTarget->AddEffects( EF_NODRAW );
 		pTarget->RemoveFlag( FL_GRENADE );
 	}
@@ -248,7 +248,7 @@ void CTFMechanicalArm::PrimaryAttack( void )
 				pOrb->SetLauncher( this );
 
 				Vector vForward;
-				AngleVectors( angForward, &vForward, NULL, NULL );
+				AngleVectors( angForward, &vForward, nullptr, nullptr );
 
 				pOrb->SetAbsVelocity( vForward * tf_mecharm_orb_speed );
 
@@ -317,16 +317,16 @@ void CTFMechanicalArm::StopParticleBeam( void )
 	if ( m_pParticleBeamEffect )
 	{
 		m_pEffectOwner->ParticleProp()->StopEmissionAndDestroyImmediately( m_pParticleBeamEffect );
-		m_pParticleBeamEffect = NULL;
+		m_pParticleBeamEffect = nullptr;
 	}
 
 	if ( m_pParticleBeamSpark )
 	{
 		m_pEffectOwner->ParticleProp()->StopEmissionAndDestroyImmediately( m_pParticleBeamSpark );
-		m_pParticleBeamSpark = NULL;
+		m_pParticleBeamSpark = nullptr;
 	}
 
-	m_pEffectOwner = NULL;
+	m_pEffectOwner = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -391,7 +391,7 @@ void CTFMechanicalArm::UpdateParticleBeam()
 		if ( m_pParticleBeamEffect )
 		{
 			Vector vEndPos = tr.endpos - pFiringPlayer->GetAbsOrigin();
-			pEffectOwner->ParticleProp()->AddControlPoint( m_pParticleBeamEffect, 1, pFiringPlayer, PATTACH_ABSORIGIN_FOLLOW, NULL, vEndPos );
+			pEffectOwner->ParticleProp()->AddControlPoint( m_pParticleBeamEffect, 1, pFiringPlayer, PATTACH_ABSORIGIN_FOLLOW, nullptr, vEndPos );
 		}
 
 		// Spark
@@ -402,13 +402,13 @@ void CTFMechanicalArm::UpdateParticleBeam()
 		else if ( m_pParticleBeamSpark && (!tr.m_pEnt || !tr.m_pEnt->IsPlayer() ) )
 		{
 			m_pEffectOwner->ParticleProp()->StopEmissionAndDestroyImmediately( m_pParticleBeamSpark );
-			m_pParticleBeamSpark = NULL;
+			m_pParticleBeamSpark = nullptr;
 		}
 
 		if ( m_pParticleBeamSpark )
 		{
 			Vector vEndPos = tr.endpos - pFiringPlayer->GetAbsOrigin();
-			pEffectOwner->ParticleProp( )->AddControlPoint( m_pParticleBeamSpark, 1, pFiringPlayer, PATTACH_ABSORIGIN_FOLLOW, NULL, vEndPos );
+			pEffectOwner->ParticleProp( )->AddControlPoint( m_pParticleBeamSpark, 1, pFiringPlayer, PATTACH_ABSORIGIN_FOLLOW, nullptr, vEndPos );
 		}
 	}
 	else if ( m_pEffectOwner )
@@ -472,7 +472,7 @@ const char *pszParticleBlue = "dxhr_lightningball_parent_blue";
 CTFProjectile_MechanicalArmOrb::CTFProjectile_MechanicalArmOrb()
 {
 #ifdef CLIENT_DLL
-	m_pTrailParticle = NULL;
+	m_pTrailParticle = nullptr;
 #endif // CLIENT_DLL
 }
 
@@ -485,7 +485,7 @@ CTFProjectile_MechanicalArmOrb::~CTFProjectile_MechanicalArmOrb()
 	if ( m_pTrailParticle )
 	{
 		ParticleProp()->StopEmissionAndDestroyImmediately( m_pTrailParticle );
-		m_pTrailParticle = NULL;
+		m_pTrailParticle = nullptr;
 	}
 #endif // CLIENT_DLL
 }
@@ -634,7 +634,7 @@ void CTFProjectile_MechanicalArmOrb::ZapPlayer( const CTakeDamageInfo &info, tra
 	Vector vEnd = pTFPlayer->EyePosition();
 	const char *pszHitEffect = ( GetTeamNumber() == TF_TEAM_BLUE ) ? "dxhr_lightningball_hit_blue" : "dxhr_lightningball_hit_red";
 	te_tf_particle_effects_control_point_t controlPoint = { PATTACH_ABSORIGIN, vEnd };
-	TE_TFParticleEffectComplex( filter, 0.0f, pszHitEffect, vStart, QAngle( 0, 0, 0 ), NULL, &controlPoint, pTFPlayer, PATTACH_CUSTOMORIGIN );
+	TE_TFParticleEffectComplex( filter, 0.0f, pszHitEffect, vStart, QAngle( 0, 0, 0 ), nullptr, &controlPoint, pTFPlayer, PATTACH_CUSTOMORIGIN );
 
 	// Hurt 'em.
 	Vector dir;
@@ -767,7 +767,7 @@ void CTFProjectile_MechanicalArmOrb::CheckForProjectiles( void )
 			CPVSFilter filter( WorldSpaceCenter() );
 			const char *pszHitEffect = ( GetTeamNumber() == TF_TEAM_BLUE ) ? "dxhr_lightningball_hit_blue" : "dxhr_lightningball_hit_red";
 			te_tf_particle_effects_control_point_t controlPoint = { PATTACH_ABSORIGIN, pObjects[i]->GetAbsOrigin() };
-			TE_TFParticleEffectComplex( filter, 0.0f, pszHitEffect, WorldSpaceCenter(), QAngle( 0, 0, 0 ), NULL, &controlPoint, pProjectile, PATTACH_CUSTOMORIGIN );
+			TE_TFParticleEffectComplex( filter, 0.0f, pszHitEffect, WorldSpaceCenter(), QAngle( 0, 0, 0 ), nullptr, &controlPoint, pProjectile, PATTACH_CUSTOMORIGIN );
 
 			EmitSound( "Weapon_Upgrade.ExplosiveHeadshot" );
 
@@ -785,7 +785,7 @@ void CTFProjectile_MechanicalArmOrb::CheckForProjectiles( void )
 
 			if ( pTFOwner )
 			{
-				CTF_GameStats.Event_PlayerAwardBonusPoints( pTFOwner, NULL, 2 );
+				CTF_GameStats.Event_PlayerAwardBonusPoints( pTFOwner, nullptr, 2 );
 			}
 		}
 	}
@@ -835,7 +835,7 @@ void CTFProjectile_MechanicalArmOrb::OnDataChanged( DataUpdateType_t updateType 
 			if ( m_pTrailParticle )
 			{
 				ParticleProp()->StopEmissionAndDestroyImmediately( m_pTrailParticle );
-				m_pTrailParticle = NULL;
+				m_pTrailParticle = nullptr;
 			}
 			CreateTrails();
 		}

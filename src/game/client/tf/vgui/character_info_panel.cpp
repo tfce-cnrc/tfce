@@ -34,12 +34,12 @@ CCharacterInfoPanel* GetCharInfoPanel( bool bRecreate )
 	if ( bRecreate && g_CharInfoPanel.Get() )
 	{
 		g_CharInfoPanel->MarkForDeletion();
-		g_CharInfoPanel = NULL;
+		g_CharInfoPanel = nullptr;
 	}
 
 	if (!g_CharInfoPanel.Get())
 	{
-		g_CharInfoPanel = new CCharacterInfoPanel( NULL );
+		g_CharInfoPanel = new CCharacterInfoPanel( nullptr );
 		g_CharInfoPanel->MakeReadyForUse();
 		g_CharInfoPanel->InvalidateLayout( false, true );
 	}
@@ -103,7 +103,7 @@ CCharacterInfoPanel::CCharacterInfoPanel( Panel *parent ) : PropertyDialog(paren
 
 	m_pLoadoutPanel->SetVisible( false );
 
-	m_pNotificationsPresentPanel = NULL;
+	m_pNotificationsPresentPanel = nullptr;
 	m_bPreventClosure = false;
 	m_iClosePanel = ECONUI_BASEUI;
 	m_iDefaultTeam = TF_TEAM_RED;
@@ -403,7 +403,7 @@ void CCharacterInfoPanel::OnThink()
 
 		bShouldBeVisible = false;
 
-		if ( m_pNotificationsPresentPanel != NULL && m_pNotificationsPresentPanel->IsVisible() != bShouldBeVisible )
+		if ( m_pNotificationsPresentPanel != nullptr && m_pNotificationsPresentPanel->IsVisible() != bShouldBeVisible )
 		{
 			m_pNotificationsPresentPanel->SetVisible( bShouldBeVisible );
 			if ( bShouldBeVisible )
@@ -586,7 +586,7 @@ CServerNotConnectedToSteamDialog *OpenServerNotConnectedToSteamDialog( vgui::Pan
 {
 	if (!g_ServerNotConnectedPanel.Get())
 	{
-		g_ServerNotConnectedPanel = vgui::SETUP_PANEL( new CServerNotConnectedToSteamDialog( pParent, NULL ) );
+		g_ServerNotConnectedPanel = vgui::SETUP_PANEL( new CServerNotConnectedToSteamDialog( pParent, nullptr ) );
 	}
 	g_ServerNotConnectedPanel->InvalidateLayout( false, true );
 
@@ -704,7 +704,7 @@ CCheatDetectionDialog *OpenCheatDetectionDialog( vgui::Panel *pParent, const cha
 {
 	if (!g_CheatDetectionDialog.Get())
 	{
-		g_CheatDetectionDialog = vgui::SETUP_PANEL( new CCheatDetectionDialog( pParent, NULL ) );
+		g_CheatDetectionDialog = vgui::SETUP_PANEL( new CCheatDetectionDialog( pParent, nullptr ) );
 	}
 	g_CheatDetectionDialog->InvalidateLayout( false, true );
 

@@ -126,12 +126,12 @@ public:
 public:
 
 	IClientUnknown*		GetIClientUnknown() override		{ return this; }
-	ICollideable*		GetCollideable() override		{ return 0; }		// Static props DO implement this.
-	IClientNetworkable*	GetClientNetworkable() override	{ return 0; }
+	ICollideable*		GetCollideable() override		{ return nullptr; }		// Static props DO implement this.
+	IClientNetworkable*	GetClientNetworkable() override	{ return nullptr; }
 	IClientRenderable*	GetClientRenderable() override	{ return this; }
-	IClientEntity*		GetIClientEntity() override		{ return 0; }
-	C_BaseEntity*		GetBaseEntity() override			{ return 0; }
-	IClientThinkable*	GetClientThinkable() override	{ return 0; }
+	IClientEntity*		GetIClientEntity() override		{ return nullptr; }
+	C_BaseEntity*		GetBaseEntity() override			{ return nullptr; }
+	IClientThinkable*	GetClientThinkable() override	{ return nullptr; }
 
 
 	// IClientRenderable overrides.
@@ -169,16 +169,16 @@ public:
 	void				GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType ) override;
 	bool IsShadowDirty( ) override			     { return false; }
 	void MarkShadowDirty( bool bDirty ) override  {}
-	IClientRenderable *GetShadowParent() override { return NULL; }
-	IClientRenderable *FirstShadowChild() override{ return NULL; }
-	IClientRenderable *NextShadowPeer() override  { return NULL; }
+	IClientRenderable *GetShadowParent() override { return nullptr; }
+	IClientRenderable *FirstShadowChild() override{ return nullptr; }
+	IClientRenderable *NextShadowPeer() override  { return nullptr; }
 	ShadowType_t		ShadowCastType() override { return SHADOWS_NONE; }
 	void CreateModelInstance() override			 {}
 	ModelInstanceHandle_t GetModelInstance() override { return MODEL_INSTANCE_INVALID; }
 	int					LookupAttachment( const char *pAttachmentName ) override { return -1; }
 	bool				GetAttachment( int number, matrix3x4_t &matrix ) override;
 	bool				GetAttachment( int number, Vector &origin, QAngle &angles ) override;
-	float *				GetRenderClipPlane() override { return NULL; }
+	float *				GetRenderClipPlane() override { return nullptr; }
 	int					GetSkin() override { return 0; }
 	void				RecordToolMessage() override {}
 
@@ -220,7 +220,7 @@ public:
 	// IHandleEntity stubs.
 public:
 	void SetRefEHandle( const CBaseHandle &handle ) override	{ Assert( false ); }
-	const CBaseHandle& GetRefEHandle() const override		{ Assert( false ); return *((CBaseHandle*)0); }
+	const CBaseHandle& GetRefEHandle() const override		{ Assert( false ); return *((CBaseHandle*)nullptr); }
 
 	//---------------------------------
 	struct LightStyleInfo_t
@@ -603,7 +603,7 @@ void CDetailModel::GetRenderBounds( Vector& mins, Vector& maxs )
 
 IPVSNotify* CDetailModel::GetPVSNotifyInterface()
 {
-	return NULL;
+	return nullptr;
 }
 
 void CDetailModel::GetRenderBoundsWorldspace( Vector& mins, Vector& maxs )
@@ -639,7 +639,7 @@ ClientShadowHandle_t CDetailModel::GetShadowHandle() const
 ClientRenderHandle_t& CDetailModel::RenderHandle()
 {
 	AssertMsg( 0, "CDetailModel has no render handle" );
-	return *((ClientRenderHandle_t*)NULL);
+	return *((ClientRenderHandle_t*)nullptr);
 }	
 
 
@@ -1016,7 +1016,7 @@ void CDetailModel::DrawTypeSprite( CMeshBuilder &meshBuilder )
 	DetailPropSpriteDict_t &dict = s_DetailObjectSystem.DetailSpriteDict( m_SpriteInfo.m_nSpriteIndex );
 
 	Vector vecOrigin, dx, dy;
-	AngleVectors( m_Angles, NULL, &dx, &dy );
+	AngleVectors( m_Angles, nullptr, &dx, &dy );
 
 	Vector2D ul, lr;
 	float scale = m_SpriteInfo.m_flScale.GetFloat();
@@ -1395,10 +1395,10 @@ void CDetailModel::DrawSwayingQuad( CMeshBuilder &meshBuilder, Vector vecOrigin,
 //-----------------------------------------------------------------------------
 CDetailObjectSystem::CDetailObjectSystem() : m_DetailSpriteDict( 0, 32 ), m_DetailObjectDict( 0, 32 ), m_DetailSpriteDictFlipped( 0, 32 )
 {
-	m_pFastSpriteData = NULL;
-	m_pSortInfo = NULL;
-	m_pFastSortInfo = NULL;
-	m_pBuildoutBuffer = NULL;
+	m_pFastSpriteData = nullptr;
+	m_pSortInfo = nullptr;
+	m_pFastSortInfo = nullptr;
+	m_pBuildoutBuffer = nullptr;
 }
 
 void CDetailObjectSystem::FreeSortBuffers( void )
@@ -1406,17 +1406,17 @@ void CDetailObjectSystem::FreeSortBuffers( void )
 	if ( m_pSortInfo )
 	{
 		MemAlloc_FreeAligned(  m_pSortInfo );
-		m_pSortInfo = NULL;
+		m_pSortInfo = nullptr;
 	}
 	if ( m_pFastSortInfo )
 	{
 		MemAlloc_FreeAligned(  m_pFastSortInfo );
-		m_pFastSortInfo = NULL;
+		m_pFastSortInfo = nullptr;
 	}
 	if ( m_pBuildoutBuffer )
 	{
 		MemAlloc_FreeAligned(  m_pBuildoutBuffer );
-		m_pBuildoutBuffer = NULL;
+		m_pBuildoutBuffer = nullptr;
 	}
 }
 
@@ -1425,7 +1425,7 @@ CDetailObjectSystem::~CDetailObjectSystem()
 	if ( m_pFastSpriteData )
 	{
 		MemAlloc_FreeAligned( m_pFastSpriteData );
-		m_pFastSpriteData = NULL;
+		m_pFastSpriteData = nullptr;
 	}
 	FreeSortBuffers();
 
@@ -1541,7 +1541,7 @@ void CDetailObjectSystem::LevelShutdownPreEntity()
 	if ( m_pFastSpriteData )
 	{
 		MemAlloc_FreeAligned( m_pFastSpriteData );
-		m_pFastSpriteData = NULL;
+		m_pFastSpriteData = nullptr;
 	}
 	FreeSortBuffers();
 
@@ -1571,7 +1571,7 @@ IClientRenderable* CDetailObjectSystem::GetDetailModel( int idx )
 	// FIXME: This is necessary because we have intermixed models + sprites
 	// in a single list (m_DetailObjects)
 	if (m_DetailObjects[idx].GetType() != DETAIL_PROP_TYPE_MODEL)
-		return NULL;
+		return nullptr;
 	
 	return &m_DetailObjects[idx];
 }
@@ -1890,7 +1890,7 @@ Vector CDetailObjectSystem::GetSpriteMiddleBottomPosition( DetailObjectLump_t co
 	VectorAngles( vecDir, Angles );
 
 	Vector vecOrigin, dx, dy;
-	AngleVectors( Angles, NULL, &dx, &dy );
+	AngleVectors( Angles, nullptr, &dx, &dy );
 
 	Vector2D ul, lr;
 	float scale = lump.m_flScale;
@@ -2273,7 +2273,7 @@ void CDetailObjectSystem::RenderFastSprites( const Vector &viewOrigin, const Vec
 	}
 
 	CMeshBuilder meshBuilder;
-	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, pMaterial );
+	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, pMaterial );
 
 	int nMaxVerts, nMaxIndices;
 	pRenderContext->GetMaxToRender( pMesh, false, &nMaxVerts, &nMaxIndices );
@@ -2418,7 +2418,7 @@ void CDetailObjectSystem::RenderTranslucentDetailObjects( const Vector &viewOrig
 	}
 
 	CMeshBuilder meshBuilder;
-	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, pMaterial );
+	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, pMaterial );
 
 	int nMaxVerts, nMaxIndices;
 	pRenderContext->GetMaxToRender( pMesh, false, &nMaxVerts, &nMaxIndices );
@@ -2531,7 +2531,7 @@ void CDetailObjectSystem::RenderFastTranslucentDetailObjectsInLeaf( const Vector
 	}
 		
 	CMeshBuilder meshBuilder;
-	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, pMaterial );
+	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, pMaterial );
 
 	int nMaxVerts, nMaxIndices;
 	pRenderContext->GetMaxToRender( pMesh, false, &nMaxVerts, &nMaxIndices );
@@ -2676,7 +2676,7 @@ void CDetailObjectSystem::RenderTranslucentDetailObjectsInLeaf( const Vector &vi
 	}
 
 	CMeshBuilder meshBuilder;
-	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, pMaterial );
+	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, pMaterial );
 
 	int nMaxVerts, nMaxIndices;
 	pRenderContext->GetMaxToRender( pMesh, false, &nMaxVerts, &nMaxIndices );
@@ -2802,7 +2802,7 @@ void CDetailObjectSystem::BuildDetailObjectRenderLists( const Vector &vViewOrigi
 	{
 		if (modelinfo->ModelHasMaterialProxy( m_DetailObjectDict[i].m_pModel ))
 		{
-			modelinfo->RecomputeTranslucency( m_DetailObjectDict[i].m_pModel, 0, 0, NULL );
+			modelinfo->RecomputeTranslucency( m_DetailObjectDict[i].m_pModel, 0, 0, nullptr );
 		}
 	}
 

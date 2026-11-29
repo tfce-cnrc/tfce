@@ -97,7 +97,7 @@ public:
 #else
 	void OnDataChanged( DataUpdateType_t updateType ) OVERRIDE;
 	void CreateTrails( void ) OVERRIDE;
-	const char *GetTrailParticleName( void ) OVERRIDE { return NULL; }
+	const char *GetTrailParticleName( void ) OVERRIDE { return nullptr; }
 #endif
 
 private:

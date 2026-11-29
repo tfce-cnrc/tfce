@@ -256,7 +256,7 @@ bool CUpgrades::PlayerPurchasingUpgrade( CTFPlayer *pTFPlayer, int iItemSlot, in
 			{ return false; }
 	}
 
-	CEconItemView *pItem = NULL;
+	CEconItemView *pItem = nullptr;
 
 	// Make sure the item slot is correct for attributes that need to attach to an item
 	if ( g_MannVsMachineUpgrades.m_Upgrades[ iUpgrade ].nUIGroup != UIGROUP_UPGRADE_ATTACHED_TO_PLAYER )
@@ -611,7 +611,7 @@ attrib_definition_index_t CUpgrades::ApplyUpgradeToItem( CTFPlayer *pTFPlayer, C
 const char *CUpgrades::GetUpgradeAttributeName( int iUpgrade ) const
 {
 	if ( iUpgrade < 0 || iUpgrade >= g_MannVsMachineUpgrades.m_Upgrades.Count() )
-		return NULL;
+		return nullptr;
 
 	return g_MannVsMachineUpgrades.m_Upgrades[ iUpgrade ].szAttrib;
 }
@@ -849,8 +849,8 @@ void CUpgrades::ApplyUpgradeAttributeBlock( UpgradeAttribBlock_t *upgradeBlock, 
 		if ( !upgradeBlock[i].szName[0] )
 			continue;
 
-		CAttributeList *pAttribList = NULL;
-		CEconItemView *pItem = NULL;
+		CAttributeList *pAttribList = nullptr;
+		CEconItemView *pItem = nullptr;
 
 		// Player or item?
 		if ( upgradeBlock[i].iSlot == LOADOUT_POSITION_INVALID )

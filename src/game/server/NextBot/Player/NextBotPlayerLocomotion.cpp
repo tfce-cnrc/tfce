@@ -19,7 +19,7 @@ ConVar NextBotPlayerMoveDirect( "nb_player_move_direct", "0" );
 //-----------------------------------------------------------------------------------------------------
 PlayerLocomotion::PlayerLocomotion( INextBot *bot ) : ILocomotion( bot )
 {
-	m_player = NULL;
+	m_player = nullptr;
 	Reset();
 }
 
@@ -40,8 +40,8 @@ void PlayerLocomotion::Reset( void )
 
 
 	m_ladderState = NO_LADDER;
-	m_ladderInfo = NULL;
-	m_ladderDismountGoal = NULL;
+	m_ladderInfo = nullptr;
+	m_ladderDismountGoal = nullptr;
 	m_ladderTimer.Invalidate();
 
 	m_minSpeedLimit = 0.0f;
@@ -82,7 +82,7 @@ bool PlayerLocomotion::TraverseLadder( void )
 
 	case NO_LADDER:
 	default:
-		m_ladderInfo = NULL;
+		m_ladderInfo = nullptr;
 
 		if ( GetBot()->GetEntity()->GetMoveType() == MOVETYPE_LADDER )
 		{
@@ -102,7 +102,7 @@ bool PlayerLocomotion::TraverseLadder( void )
  */
 PlayerLocomotion::LadderState PlayerLocomotion::ApproachAscendingLadder( void )
 {
-	if ( m_ladderInfo == NULL )
+	if ( m_ladderInfo == nullptr )
 	{
 		return NO_LADDER;
 	}
@@ -143,7 +143,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::ApproachAscendingLadder( void )
 //-----------------------------------------------------------------------------------------------------
 PlayerLocomotion::LadderState PlayerLocomotion::ApproachDescendingLadder( void )
 {
-	if ( m_ladderInfo == NULL )
+	if ( m_ladderInfo == nullptr )
 	{
 		return NO_LADDER;
 	}
@@ -221,7 +221,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::ApproachDescendingLadder( void )
 //-----------------------------------------------------------------------------------------------------
 PlayerLocomotion::LadderState PlayerLocomotion::AscendLadder( void )
 {
-	if ( m_ladderInfo == NULL )
+	if ( m_ladderInfo == nullptr )
 	{
 		return NO_LADDER;
 	}
@@ -229,7 +229,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::AscendLadder( void )
 	if ( GetBot()->GetEntity()->GetMoveType() != MOVETYPE_LADDER )
 	{
 		// slipped off ladder
-		m_ladderInfo = NULL;
+		m_ladderInfo = nullptr;
 		return NO_LADDER;
 	}
 
@@ -243,7 +243,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::AscendLadder( void )
 	// climb up this ladder - look up
 	Vector goal = GetFeet() + 100.0f * ( -m_ladderInfo->GetNormal() + Vector( 0, 0, 2 ) );
 
-	GetBot()->GetBodyInterface()->AimHeadTowards( goal, IBody::MANDATORY, 0.1f, NULL, "Ladder" );
+	GetBot()->GetBodyInterface()->AimHeadTowards( goal, IBody::MANDATORY, 0.1f, nullptr, "Ladder" );
 
 	// it is important to approach precisely, so use a very large weight to wash out all other Approaches
 	Approach( goal, 9999999.9f );
@@ -260,7 +260,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::AscendLadder( void )
 //-----------------------------------------------------------------------------------------------------
 PlayerLocomotion::LadderState PlayerLocomotion::DescendLadder( void )
 {
-	if ( m_ladderInfo == NULL )
+	if ( m_ladderInfo == nullptr )
 	{
 		return NO_LADDER;
 	}
@@ -268,7 +268,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::DescendLadder( void )
 	if ( GetBot()->GetEntity()->GetMoveType() != MOVETYPE_LADDER )
 	{
 		// slipped off ladder
-		m_ladderInfo = NULL;
+		m_ladderInfo = nullptr;
 		return NO_LADDER;
 	}
 
@@ -282,7 +282,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::DescendLadder( void )
 	// climb down this ladder - look down 
 	Vector goal = GetFeet() + 100.0f * ( m_ladderInfo->GetNormal() + Vector( 0, 0, -2 ) );
 
-	GetBot()->GetBodyInterface()->AimHeadTowards( goal, IBody::MANDATORY, 0.1f, NULL, "Ladder" );
+	GetBot()->GetBodyInterface()->AimHeadTowards( goal, IBody::MANDATORY, 0.1f, nullptr, "Ladder" );
 
 	// it is important to approach precisely, so use a very large weight to wash out all other Approaches
 	Approach( goal, 9999999.9f );
@@ -299,9 +299,9 @@ PlayerLocomotion::LadderState PlayerLocomotion::DescendLadder( void )
 //-----------------------------------------------------------------------------------------------------
 PlayerLocomotion::LadderState PlayerLocomotion::DismountLadderTop( void )
 {
-	if ( m_ladderInfo == NULL || m_ladderTimer.IsElapsed() )
+	if ( m_ladderInfo == nullptr || m_ladderTimer.IsElapsed() )
 	{
-		m_ladderInfo = NULL;
+		m_ladderInfo = nullptr;
 		return NO_LADDER;
 	}
 
@@ -311,7 +311,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::DismountLadderTop( void )
 	float range = toGoal.NormalizeInPlace();
 	toGoal.z = 1.0f;
 	
-	body->AimHeadTowards( body->GetEyePosition() + 100.0f * toGoal, IBody::MANDATORY, 0.1f, NULL, "Ladder dismount" );
+	body->AimHeadTowards( body->GetEyePosition() + 100.0f * toGoal, IBody::MANDATORY, 0.1f, nullptr, "Ladder dismount" );
 
 	// it is important to approach precisely, so use a very large weight to wash out all other Approaches
 	Approach( GetFeet() + 100.0f * toGoal, 9999999.9f );
@@ -327,7 +327,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::DismountLadderTop( void )
 	if ( GetBot()->GetEntity()->GetLastKnownArea() == m_ladderDismountGoal && range < tolerance )
 	{
 		// reached dismount goal
-		m_ladderInfo = NULL;
+		m_ladderInfo = nullptr;
 		return NO_LADDER;
 	}
 
@@ -338,9 +338,9 @@ PlayerLocomotion::LadderState PlayerLocomotion::DismountLadderTop( void )
 //-----------------------------------------------------------------------------------------------------
 PlayerLocomotion::LadderState PlayerLocomotion::DismountLadderBottom( void )
 {
-	if ( m_ladderInfo == NULL || m_ladderTimer.IsElapsed() )
+	if ( m_ladderInfo == nullptr || m_ladderTimer.IsElapsed() )
 	{
-		m_ladderInfo = NULL;
+		m_ladderInfo = nullptr;
 		return NO_LADDER;
 	}
 
@@ -348,7 +348,7 @@ PlayerLocomotion::LadderState PlayerLocomotion::DismountLadderBottom( void )
 	{
 		// near the bottom - just let go
 		GetBot()->GetEntity()->SetMoveType( MOVETYPE_WALK );
-		m_ladderInfo = NULL;
+		m_ladderInfo = nullptr;
 	}
 
 	return NO_LADDER;
@@ -378,7 +378,7 @@ void PlayerLocomotion::Update( void )
 		if ( m_hasLeftTheGround )
 		{
 			// face into the jump/climb
-			GetBot()->GetBodyInterface()->AimHeadTowards( GetBot()->GetEntity()->EyePosition() + 100.0 * toLanding, IBody::MANDATORY, 0.25f, NULL, "Facing impending jump/climb" );
+			GetBot()->GetBodyInterface()->AimHeadTowards( GetBot()->GetEntity()->EyePosition() + 100.0 * toLanding, IBody::MANDATORY, 0.25f, nullptr, "Facing impending jump/climb" );
 
 			if ( IsOnGround() )
 			{
@@ -652,7 +652,7 @@ void PlayerLocomotion::JumpAcrossGap( const Vector &landingGoal, const Vector &l
 	Jump();
 
 	// face forward
-	GetBot()->GetBodyInterface()->AimHeadTowards( landingGoal, IBody::MANDATORY, 1.0f, NULL, "Looking forward while jumping a gap" );
+	GetBot()->GetBodyInterface()->AimHeadTowards( landingGoal, IBody::MANDATORY, 1.0f, nullptr, "Looking forward while jumping a gap" );
 
 	m_isJumpingAcrossGap = true;
 	m_landingGoal = landingGoal;
@@ -710,7 +710,7 @@ bool PlayerLocomotion::IsJumpingAcrossGap( void ) const
  */
 bool PlayerLocomotion::IsOnGround( void ) const
 {
-	return (m_player->GetGroundEntity() != NULL);
+	return (m_player->GetGroundEntity() != nullptr);
 }
 
 
@@ -787,7 +787,7 @@ void PlayerLocomotion::FaceTowards( const Vector &target )
 	// player body follows view direction
 	Vector look( target.x, target.y, GetBot()->GetEntity()->EyePosition().z );
 
-	GetBot()->GetBodyInterface()->AimHeadTowards( look, IBody::BORING, 0.1f, NULL, "Body facing" );
+	GetBot()->GetBodyInterface()->AimHeadTowards( look, IBody::BORING, 0.1f, nullptr, "Body facing" );
 }
 
 

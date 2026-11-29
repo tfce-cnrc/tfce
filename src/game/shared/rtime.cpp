@@ -216,7 +216,7 @@ CRTime::CRTime()
 {
 	if ( sm_nTimeCur == 0 )
 	{
-		sm_nTimeCur = time(NULL);
+		sm_nTimeCur = time(nullptr);
 	}
 
 	m_nStartTime = sm_nTimeCur;
@@ -245,7 +245,7 @@ void CRTime::UpdateRealTime()
 {
 	// BUGBUG Alfred: update this less often than once per frame?
 	RTime32 nTimePrev = sm_nTimeCur;
-	sm_nTimeCur = time(NULL);
+	sm_nTimeCur = time(nullptr);
 
 	if ( sm_nTimeCur < nTimePrev )
 	{
@@ -330,7 +330,7 @@ const char* CRTime::Render( const RTime32 rTime32, char (&buf)[k_RTimeRenderBuff
 	time_t tTime = rTime32;
 	char pchTime[32];
 	if ( !Plat_ctime( &tTime, pchTime, Q_ARRAYSIZE( pchTime ) ) )
-		return 0;
+		return nullptr;
 
 	// Remove '\n'
 	Assert( Q_strlen( pchTime ) == 25 );
@@ -512,13 +512,13 @@ RTime32 CRTime::RTime32FromFmtString( const char *pchFmt, const char* pchValue )
 	{
 		pchYYYY = rgchValue + ( pchYYYY - pchFmt );
 		Q_strncpy( rgchNum, pchYYYY, 5 );
-		tm.tm_year = strtol( rgchNum, 0, 10 ) - 1900;
+		tm.tm_year = strtol( rgchNum, nullptr, 10 ) - 1900;
 	}
 	else if ( pchYY )
 	{
 		pchYY = rgchValue + ( pchYY - pchFmt );
 		Q_strncpy( rgchNum, pchYY, 3 );
-		tm.tm_year = strtol( rgchNum, 0, 10 ) + 100;
+		tm.tm_year = strtol( rgchNum, nullptr, 10 ) + 100;
 	}
 	else
 		return k_RTime32Nil;	// must have a year
@@ -527,7 +527,7 @@ RTime32 CRTime::RTime32FromFmtString( const char *pchFmt, const char* pchValue )
 	{
 		pchMM = rgchValue + ( pchMM - pchFmt );
 		Q_strncpy( rgchNum, pchMM, 3 );
-		tm.tm_mon = strtol( rgchNum, 0, 10 ) - 1;
+		tm.tm_mon = strtol( rgchNum, nullptr, 10 ) - 1;
 	}
 	if ( pchMnt )
 	{
@@ -546,32 +546,32 @@ RTime32 CRTime::RTime32FromFmtString( const char *pchFmt, const char* pchValue )
 	{
 		pchDD = rgchValue + (pchDD - pchFmt );
 		Q_strncpy( rgchNum, pchDD, 3 );
-		tm.tm_mday = strtol( rgchNum, 0, 10 );
+		tm.tm_mday = strtol( rgchNum, nullptr, 10 );
 	}
 	if ( pchThh )
 	{
 		pchThh = rgchValue + ( pchThh - pchFmt );
 		Q_strncpy( rgchNum, pchThh, 3 );
-		tm.tm_hour = strtol( rgchNum, 0, 10 );
+		tm.tm_hour = strtol( rgchNum, nullptr, 10 );
 	}
 	if ( pchTmm )
 	{
 		pchTmm = rgchValue + ( pchTmm - pchFmt );
 		Q_strncpy( rgchNum, pchTmm, 3 );
-		tm.tm_min = strtol( rgchNum, 0, 10 );
+		tm.tm_min = strtol( rgchNum, nullptr, 10 );
 	}
 	if ( pchTss )
 	{
 		pchTss = rgchValue + (pchTss - pchFmt );
 		Q_strncpy( rgchNum, pchTss, 3 );
-		tm.tm_sec = strtol( rgchNum, 0, 10 );
+		tm.tm_sec = strtol( rgchNum, nullptr, 10 );
 	}
 	if ( pchTzone )
 	{
 		long nOffset = 0;
 		pchTzone = rgchValue + (pchTzone - pchFmt);
 		Q_strncpy( rgchNum, pchTzone, 6 );
-		nOffset = strtol( rgchNum, 0, 10 );
+		nOffset = strtol( rgchNum, nullptr, 10 );
 		tm.tm_hour -= nOffset / 100; // to go from -0700 to UTC, need to ADD seven
 
 		// is this a sub-hour timezone? eg +0545 Kathmandu
@@ -694,13 +694,13 @@ RTime32 CRTime::RTime32FromString( const char* pszValue )
 	const char *str= szValue;
 
 	num[0] =*str++; num[1] =*str++; num[2] =*str++; num[3] =*str++; num[4] = 0;
-	tm.tm_year = strtol( num, 0, 10 ) - 1900;
+	tm.tm_year = strtol( num, nullptr, 10 ) - 1900;
 	if (*str == '-') str++;
 	num[0] = *str++; num[1] = *str++; num[2] = 0;
-	tm.tm_mon = strtol( num, 0, 10 ) - 1;
+	tm.tm_mon = strtol( num, nullptr, 10 ) - 1;
 	if (*str == '-') str++;
 	num[0] = *str++; num[1] = *str++; num[2] = 0;
-	tm.tm_mday = strtol( num, 0, 10 );
+	tm.tm_mday = strtol( num, nullptr, 10 );
 
 	if ( *str != 0 )
 	{
@@ -710,13 +710,13 @@ RTime32 CRTime::RTime32FromString( const char* pszValue )
 
 		// time is given too
 		num[0] = *str++; num[1] = *str++; num[2] = 0;
-		tm.tm_hour = strtol( num, 0, 10 );
+		tm.tm_hour = strtol( num, nullptr, 10 );
 		if (*str == ':') str++;
 		num[0] = *str++; num[1] = *str++; num[2] = 0;
-		tm.tm_min = strtol( num, 0, 10 );
+		tm.tm_min = strtol( num, nullptr, 10 );
 		if (*str == ':') str++;
 		num[0] = *str++; num[1] = *str++; num[2] = 0;
-		tm.tm_sec = strtol( num, 0, 10 );
+		tm.tm_sec = strtol( num, nullptr, 10 );
 	}
 	tm.tm_isdst = -1;
 

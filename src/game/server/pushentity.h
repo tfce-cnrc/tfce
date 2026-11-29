@@ -86,7 +86,7 @@ protected:
 	virtual void	FinishRotPushedEntity( CBaseEntity *pPushedEntity, const RotatingPushMove_t &rotPushMove );
 
 	// Commits the speculative movement
-	void	FinishPush( bool bIsRotPush = false, const RotatingPushMove_t *pRotPushMove = NULL );
+	void	FinishPush( bool bIsRotPush = false, const RotatingPushMove_t *pRotPushMove = nullptr );
 
 	// Generates a list of all entities potentially blocking all pushers
 	void	GenerateBlockingEntityList();

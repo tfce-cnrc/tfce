@@ -126,9 +126,9 @@ PLATFORM_INTERFACE bool ReleaseThreadHandle( ThreadHandle_t );
 PLATFORM_INTERFACE void ThreadSleep(unsigned duration = 0);
 PLATFORM_INTERFACE ThreadId_t ThreadGetCurrentId();
 PLATFORM_INTERFACE ThreadHandle_t ThreadGetCurrentHandle();
-PLATFORM_INTERFACE int ThreadGetPriority( ThreadHandle_t hThread = NULL );
+PLATFORM_INTERFACE int ThreadGetPriority( ThreadHandle_t hThread = nullptr );
 PLATFORM_INTERFACE bool ThreadSetPriority( ThreadHandle_t hThread, int priority );
-inline		 bool ThreadSetPriority( int priority ) { return ThreadSetPriority( NULL, priority ); }
+inline		 bool ThreadSetPriority( int priority ) { return ThreadSetPriority( nullptr, priority ); }
 PLATFORM_INTERFACE bool ThreadInMainThread();
 PLATFORM_INTERFACE void DeclareCurrentThreadIsMainThread();
 
@@ -648,7 +648,7 @@ private:
 		void Set(T val)
 		{
 #ifdef PLATFORM_64BITS
-			void *pData = 0;
+			void *pData = nullptr;
 			*reinterpret_cast<T*>( &pData ) = val;
 			CThreadLocalBase::Set( pData );
 #else
@@ -881,7 +881,7 @@ template <typename T>
 class CInterlockedPtr
 {
 public:
-	CInterlockedPtr() : m_value( 0 ) 				{}
+	CInterlockedPtr() : m_value( nullptr ) 				{}
 	CInterlockedPtr( T *value ) : m_value( value ) 	{}
 
 	operator T *() const			{ return m_value; }
@@ -1790,17 +1790,17 @@ public:
 	//-----------------------------------------------------
 
 	// Master: Signal the thread, and block for a response
-	int CallWorker( unsigned, unsigned timeout = TT_INFINITE, bool fBoostWorkerPriorityToMaster = true, CFunctor *pParamFunctor = NULL );
+	int CallWorker( unsigned, unsigned timeout = TT_INFINITE, bool fBoostWorkerPriorityToMaster = true, CFunctor *pParamFunctor = nullptr );
 
 	// Worker: Signal the thread, and block for a response
 	int CallMaster( unsigned, unsigned timeout = TT_INFINITE );
 
 	// Wait for the next request
-	bool WaitForCall( unsigned dwTimeout, unsigned *pResult = NULL );
-	bool WaitForCall( unsigned *pResult = NULL );
+	bool WaitForCall( unsigned dwTimeout, unsigned *pResult = nullptr );
+	bool WaitForCall( unsigned *pResult = nullptr );
 
 	// Is there a request?
-	bool PeekCall( unsigned *pParam = NULL, CFunctor **ppParamFunctor = NULL );
+	bool PeekCall( unsigned *pParam = nullptr, CFunctor **ppParamFunctor = nullptr );
 
 	// Reply to the request
 	void Reply( unsigned );
@@ -1812,7 +1812,7 @@ public:
 	// this handle in your wait list or you won't be responsive
 	CThreadEvent &GetCallHandle();
 	// Find out what the request was
-	unsigned GetCallParam( CFunctor **ppParamFunctor = NULL ) const;
+	unsigned GetCallParam( CFunctor **ppParamFunctor = nullptr ) const;
 
 	// Boost the worker thread to the master thread, if worker thread is lesser, return old priority
 	int BoostPriority();
@@ -1823,7 +1823,7 @@ protected:
 #endif
 	typedef uint32 (__stdcall *WaitFunc_t)( int nEvents, CThreadEvent * const *pEvents, int bWaitAll, uint32 timeout );
 	
-	int Call( unsigned, unsigned timeout, bool fBoost, WaitFunc_t = NULL, CFunctor *pParamFunctor = NULL );
+	int Call( unsigned, unsigned timeout, bool fBoost, WaitFunc_t = nullptr, CFunctor *pParamFunctor = nullptr );
 	int WaitForReply( unsigned timeout, WaitFunc_t );
 
 private:

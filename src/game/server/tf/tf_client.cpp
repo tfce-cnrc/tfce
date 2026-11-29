@@ -64,7 +64,7 @@ void FinishClientPutInServer( CTFPlayer *pPlayer )
 	Q_strncpy( sName, pPlayer->GetPlayerName(), sizeof( sName ) );
 	
 	// First parse the name and remove any %'s
-	for ( char *pApersand = sName; pApersand != NULL && *pApersand != 0; pApersand++ )
+	for ( char *pApersand = sName; pApersand != nullptr && *pApersand != 0; pApersand++ )
 	{
 		// Replace it with a space
 		if ( *pApersand == '%' )
@@ -139,7 +139,7 @@ void ClientGamePrecache( void )
 		return;
 	}
 
-	for ( KeyValues *pData = pValues->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+	for ( KeyValues *pData = pValues->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 	{
 		const char *pszType = pData->GetName();
 		const char *pszFile = pData->GetString();

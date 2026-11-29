@@ -19,7 +19,7 @@
  */
 CTFPathFollower::CTFPathFollower( void )
 {
-	m_goal = NULL;
+	m_goal = nullptr;
 	m_minLookAheadRange = 300.0f;
 }
 
@@ -47,7 +47,7 @@ void CTFPathFollower::Invalidate( void )
 	// extend
 	Path::Invalidate();
 
-	m_goal = NULL;
+	m_goal = nullptr;
 	MoveCursorToStart();
 }
 
@@ -76,7 +76,7 @@ void CTFPathFollower::Update( INextBot *bot )
 	// track most recent path followed
 	bot->SetCurrentPath( this );
 
-	if ( !IsValid() || m_goal == NULL )
+	if ( !IsValid() || m_goal == nullptr )
 	{
 		return;
 	}

@@ -58,7 +58,7 @@ void BitmapImage::DestroyTexture()
 bool BitmapImage::Init( vgui::VPANEL pParent, const char *pFileName )
 {
 	UsePanelRenderSize( pParent );
-	if ( pFileName != NULL )
+	if ( pFileName != nullptr )
 	{
 		DestroyTexture();
 		m_nTextureId = vgui::surface()->CreateNewTextureID();

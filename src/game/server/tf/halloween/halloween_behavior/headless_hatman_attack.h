@@ -15,7 +15,7 @@ public:
 	ActionResult< CHeadlessHatman >	Update( CHeadlessHatman *me, float interval ) override;
 
 	EventDesiredResult< CHeadlessHatman > OnStuck( CHeadlessHatman *me ) override;
-	EventDesiredResult< CHeadlessHatman > OnContact( CHeadlessHatman *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CHeadlessHatman > OnContact( CHeadlessHatman *me, CBaseEntity *other, CGameTrace *result = nullptr ) override;
 
 	const char *GetName( void ) const override	{ return "Attack"; }		// return name of this action
 

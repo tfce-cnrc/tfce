@@ -72,9 +72,9 @@ public:
 	CNewParticleEffect* ReplaceWith( const char *pParticleSystemName );
 
 	static CSmartPtr<CNewParticleEffect> Create( CBaseEntity *pOwner, const char *pParticleSystemName,
-												 const char *pDebugName = NULL );
+												 const char *pDebugName = nullptr );
 	static CSmartPtr<CNewParticleEffect> Create( CBaseEntity *pOwner, CParticleSystemDefinition *pDef,
-												 const char *pDebugName = NULL );
+												 const char *pDebugName = nullptr );
 	int DrawModel( int flags ) override;
 
 	void DebugDrawBbox ( bool bCulled );
@@ -230,14 +230,14 @@ inline PMaterialHandle CNewParticleEffect::GetPMaterial(const char *name)
 {
 	//!!
 	Assert( 0 );
-	return NULL;
+	return nullptr;
 }
 
 inline Particle* CNewParticleEffect::AddParticle( unsigned int particleSize, PMaterialHandle material, const Vector &origin )
 {
 	//!!
 	Assert( 0 );
-	return NULL;
+	return nullptr;
 }
 
 

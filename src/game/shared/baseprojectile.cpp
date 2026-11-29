@@ -63,7 +63,7 @@ CBaseProjectile::CBaseProjectile()
 #ifdef TF_DLL
 	m_bRandomCritical = false;
 #endif
-	m_hOriginalLauncher = NULL;
+	m_hOriginalLauncher = nullptr;
 
 }
 
@@ -109,7 +109,7 @@ CBaseProjectile::~CBaseProjectile()
 //-----------------------------------------------------------------------------
 void CBaseProjectile::SetLauncher( CBaseEntity *pLauncher )
 {
-	if ( m_hOriginalLauncher == NULL )
+	if ( m_hOriginalLauncher == nullptr )
 	{
 		m_hOriginalLauncher = pLauncher;
 
@@ -163,11 +163,11 @@ bool CBaseProjectile::ShouldTouchNonWorldSolid( CBaseEntity *pOther, const trace
 	// Used when checking against things like FUNC_BRUSHES
 	if ( !pOther->IsWorld() && pOther->GetSolid() == SOLID_VPHYSICS )
 	{
-		vcollide_t *pOtherVCollide = NULL;
+		vcollide_t *pOtherVCollide = nullptr;
 		IPhysicsObject *pList[VPHYSICS_MAX_OBJECT_LIST_COUNT];
 		int nPhysicsCount = 0;
 
-		CPhysCollide *pTriggerCollide = ( modelinfo->GetVCollide( GetModelIndex() ) ) ? modelinfo->GetVCollide( GetModelIndex() )->solids[0] : NULL;
+		CPhysCollide *pTriggerCollide = ( modelinfo->GetVCollide( GetModelIndex() ) ) ? modelinfo->GetVCollide( GetModelIndex() )->solids[0] : nullptr;
 		Assert( pTriggerCollide );
 		if ( pTriggerCollide )
 		{

@@ -29,7 +29,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTFMapInfoMenu::CTFMapInfoMenu( IViewPort *pViewPort ) : Frame( NULL, PANEL_MAPINFO )
+CTFMapInfoMenu::CTFMapInfoMenu( IViewPort *pViewPort ) : Frame( nullptr, PANEL_MAPINFO )
 {
 	m_pViewPort = pViewPort;
 
@@ -139,7 +139,7 @@ void CTFMapInfoMenu::ShowPanel( bool bShow )
 bool CTFMapInfoMenu::CheckForIntroMovie()
 {
 	const char *pVideoFileName = TFGameRules()->GetVideoFileForMap();
-	if ( pVideoFileName == NULL )
+	if ( pVideoFileName == nullptr )
 	{
 		return false;
 	}
@@ -433,7 +433,7 @@ void CTFMapInfoMenu::LoadMapPage()
 		else
 		{
 			// try loading map descriptions from localization files next
-			const char *pszDescription = NULL;
+			const char *pszDescription = nullptr;
 			char mapInfoKey[ 64 ];
 
 			if ( TFGameRules() && TFGameRules()->IsPowerupMode() && ( FStrEq( m_szMapName, "ctf_foundry" ) || FStrEq( m_szMapName, "ctf_gorge" ) ) )
