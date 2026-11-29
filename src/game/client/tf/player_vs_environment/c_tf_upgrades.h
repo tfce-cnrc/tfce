@@ -18,7 +18,7 @@
 #include "vgui_controls/EditablePanel.h"
 #include "tf_controls.h"
 
-#define MAX_ITEM_SLOT_BUY_PANELS 6
+constexpr int MAX_ITEM_SLOT_BUY_PANELS = 6;
 
 class CItemModelPanel;
 class CImageButton;

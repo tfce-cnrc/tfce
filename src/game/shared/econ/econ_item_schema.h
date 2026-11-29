@@ -319,8 +319,8 @@ private:
 //-----------------------------------------------------------------------------
 // Visual data storage in item definitions
 //-----------------------------------------------------------------------------
-#define TEAM_VISUAL_SECTIONS			5
-#define MAX_VISUALS_CUSTOM_SOUNDS		10
+constexpr int TEAM_VISUAL_SECTIONS			= 5;
+constexpr int MAX_VISUALS_CUSTOM_SOUNDS		= 10;
 
 struct attachedparticlesystem_t
 {

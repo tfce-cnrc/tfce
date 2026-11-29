@@ -16,15 +16,15 @@
 #include "vgui_controls/ScrollableEditablePanel.h"
 #include "base_loadout_panel.h"
 
-#define BACKPACK_SLOTS_PER_PAGE		50
-#define BACKPACK_ROWS				5
+constexpr int BACKPACK_SLOTS_PER_PAGE		= 50;
+constexpr int BACKPACK_ROWS				= 5;
 #define BACKPACK_COLUMNS			(BACKPACK_SLOTS_PER_PAGE / BACKPACK_ROWS)
 #define BACKPACK_MAX_PAGES			(MAX_NUM_BACKPACK_SLOTS / BACKPACK_SLOTS_PER_PAGE)
 
 class CItemModelPanel;
 
-#define SELECTION_DISPLAY_SLOTS_PER_PAGE	18
-#define SELECTION_DISPLAY_ROWS				3
+constexpr int SELECTION_DISPLAY_SLOTS_PER_PAGE	= 18;
+constexpr int SELECTION_DISPLAY_ROWS				= 3;
 #define SELECTION_DISPLAY_COLUMNS			(SELECTION_DISPLAY_SLOTS_PER_PAGE / SELECTION_DISPLAY_ROWS)
 
 //-----------------------------------------------------------------------------

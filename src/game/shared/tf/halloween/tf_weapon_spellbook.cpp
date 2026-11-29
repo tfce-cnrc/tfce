@@ -91,8 +91,8 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFSpellBook, DT_TFWeaponSpellBook )
 PRECACHE_WEAPON_REGISTER( tf_weapon_spellbook );
 // -- SpellBook
 
-#define SPELL_EMPTY		-1
-#define SPELL_UNKNOWN	-2
+constexpr int SPELL_EMPTY		= -1;
+constexpr int SPELL_UNKNOWN	= -2;
 #define SPELL_BOXING_GLOVE "models/props_halloween/hwn_spell_boxing_glove.mdl"
 
 //=============================================================================

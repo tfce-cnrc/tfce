@@ -14,7 +14,7 @@
 #include "basegrenade_shared.h"
 #include "networkstringtabledefs.h"
 
-#define TF_GRENADE_DESTROYABLE_TIMER	(0.25)
+constexpr auto TF_GRENADE_DESTROYABLE_TIMER	= (0.25);
 
 // Client specific.
 #ifdef CLIENT_DLL

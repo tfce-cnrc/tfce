@@ -209,19 +209,19 @@ extern ConVar mp_developer;
 
 //ConVar tf_spy_stealth_blink_time( "tf_spy_stealth_blink_time", "0.3", FCVAR_DEVELOPMENTONLY, "time after being hit the spy blinks into view" );
 //ConVar tf_spy_stealth_blink_scale( "tf_spy_stealth_blink_scale", "0.85", FCVAR_DEVELOPMENTONLY, "percentage visible scalar after being hit the spy blinks into view" );
-#define TF_SPY_STEALTH_BLINKTIME   0.3f
-#define TF_SPY_CLOAK_FLICKER_DAMAGE			10		// Hits over this much damage make the cloak flicker
-#define TF_SPY_CLOAKED_AFTERBURN_MULT		0.5f	// Cloaked Spies take this much of the afterburn they're given
-#define TF_SPY_STEALTH_BURN_REVEAL_TIME		5.f		// Uncloaked equivalent afterburn that reveals a cloaked Spy
-#define TF_TIMED_SPEED_BONUS				1.2f
-#define TF_MOVESPEED_PERCENT_HU				300.f	// Movement speed that a +100% movement speed bonus adds
-#define TF_HEAVY_ENERGY_BUFF_SPEED_BONUS	0.3f	// Movement speed bonus while Heavy's energy buff lasts, as a fraction of TF_MOVESPEED_PERCENT_HU
-#define TF_SPY_QUIET_CLOAK_VOLUME			0.4f	// Volume of the cloak sound for items with a quieter decloak
-#define TF_SPY_STEALTH_BLINKSCALE  0.85f
+constexpr float TF_SPY_STEALTH_BLINKTIME   = 0.3f;
+constexpr int TF_SPY_CLOAK_FLICKER_DAMAGE			= 10;		// Hits over this much damage make the cloak flicker
+constexpr float TF_SPY_CLOAKED_AFTERBURN_MULT		= 0.5f;	// Cloaked Spies take this much of the afterburn they're given
+constexpr float TF_SPY_STEALTH_BURN_REVEAL_TIME		= 5.f;		// Uncloaked equivalent afterburn that reveals a cloaked Spy
+constexpr float TF_TIMED_SPEED_BONUS				= 1.2f;
+constexpr float TF_MOVESPEED_PERCENT_HU				= 300.f;	// Movement speed that a +100% movement speed bonus adds
+constexpr float TF_HEAVY_ENERGY_BUFF_SPEED_BONUS	= 0.3f;	// Movement speed bonus while Heavy's energy buff lasts, as a fraction of TF_MOVESPEED_PERCENT_HU
+constexpr float TF_SPY_QUIET_CLOAK_VOLUME			= 0.4f;	// Volume of the cloak sound for items with a quieter decloak
+constexpr float TF_SPY_STEALTH_BLINKSCALE  = 0.85f;
 
-#define TF_BUILDING_PICKUP_RANGE 150
-#define TF_BUILDING_RESCUE_MIN_RANGE_SQ 62500  //250 * 250
-#define TF_BUILDING_RESCUE_MAX_RANGE 5500
+constexpr int TF_BUILDING_PICKUP_RANGE = 150;
+constexpr int TF_BUILDING_RESCUE_MIN_RANGE_SQ = 62500;  //250 * 250
+constexpr int TF_BUILDING_RESCUE_MAX_RANGE = 5500;
 
 #define TF_PLAYER_CONDITION_CONTEXT	"TFPlayerConditionContext"
 
@@ -238,7 +238,7 @@ extern ConVar mp_developer;
 
 #define TF_SCREEN_OVERLAY_MATERIAL_PHASE	"effects/dodge_overlay"
 
-#define MAX_DAMAGE_EVENTS		128
+constexpr int MAX_DAMAGE_EVENTS		= 128;
 
 const char *g_pszBDayGibs[22] = 
 {
@@ -9277,7 +9277,7 @@ void CTFPlayerShared::UpdateCritMult( void )
 	m_iCritMult = (int)( flFraction * 255.0f );
 }
 
-#define CRIT_DAMAGE_TIME		0.1f
+constexpr float CRIT_DAMAGE_TIME		= 0.1f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

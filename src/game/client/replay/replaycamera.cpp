@@ -41,8 +41,8 @@ extern ConVar spec_autodirector;
 
 #define CHASE_CAM_DISTANCE_MAX	96.0f
 #define WALL_OFFSET				6.0f
-#define DEFAULT_ROAMING_ACCEL	5.0f
-#define DEFAULT_ROAMING_SPEED	3.0f
+constexpr float DEFAULT_ROAMING_ACCEL	= 5.0f;
+constexpr float DEFAULT_ROAMING_SPEED	= 3.0f;
 
 static Vector WALL_MIN(-WALL_OFFSET,-WALL_OFFSET,-WALL_OFFSET);
 static Vector WALL_MAX(WALL_OFFSET,WALL_OFFSET,WALL_OFFSET);

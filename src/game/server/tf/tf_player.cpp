@@ -132,11 +132,11 @@
 
 ConVar sv_motd_unload_on_dismissal( "sv_motd_unload_on_dismissal", "0", 0, "If enabled, the MOTD contents will be unloaded when the player closes the MOTD." );
 
-#define DAMAGE_FORCE_SCALE_SELF				9
-#define SCOUT_ADD_BIRD_ON_GIB_CHANCE		5
-#define MEDIC_RELEASE_DOVE_COUNT			10
+constexpr int DAMAGE_FORCE_SCALE_SELF				= 9;
+constexpr int SCOUT_ADD_BIRD_ON_GIB_CHANCE		= 5;
+constexpr int MEDIC_RELEASE_DOVE_COUNT			= 10;
 
-#define JUMP_MIN_SPEED	268.3281572999747f		
+constexpr float JUMP_MIN_SPEED	= 268.3281572999747f;
 
 extern bool IsInCommentaryMode( void );
 extern void SpawnClientsideFlyingBird( Vector &vecSpawn );
@@ -173,7 +173,7 @@ EHANDLE g_pLastSpawnPoints[TF_TEAM_COUNT];
 EHANDLE	g_hTestSub;
 
 // Movement speed reduction from the headshot_slow_duration attribute
-#define TF_HEADSHOT_SLOW_AMOUNT		0.4f
+constexpr float TF_HEADSHOT_SLOW_AMOUNT		= 0.4f;
 
 ConVar tf_playerstatetransitions( "tf_playerstatetransitions", "-2", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "tf_playerstatetransitions <ent index or -1 for all>. Show player state transitions." );
 ConVar tf_playergib( "tf_playergib", "1", FCVAR_NOTIFY, "Allow player gibbing. 0: never, 1: normal, 2: always", true, 0, true, 2 );
@@ -219,8 +219,8 @@ extern ConVar tf_powerup_mode;
 extern ConVar tf_mvm_buybacks_method;
 extern ConVar tf_mvm_buybacks_per_wave;
 
-#define TF_CANNONBALL_FORCE_SCALE	80.f
-#define TF_CANNONBALL_FORCE_UPWARD	300.f
+constexpr float TF_CANNONBALL_FORCE_SCALE	= 80.f;
+constexpr float TF_CANNONBALL_FORCE_UPWARD	= 300.f;
 
 
 ConVar tf_halloween_unlimited_spells( "tf_halloween_unlimited_spells", "0", FCVAR_CHEAT );
@@ -246,12 +246,12 @@ ConVar tf_tauntcam_fov_override( "tf_tauntcam_fov_override", "0", FCVAR_CHEAT );
 
 // Ullapool Caber taunt kill
 #define TF_CABER_TAUNT_SCENE				"scenes/player/demoman/low/taunt04"	// Matches the _v1 and _v2 scenes
-#define TF_CABER_TAUNT_ATTACK_TIME			4.0f	// Seconds into the taunt that the kill zone is checked
-#define TF_CABER_TAUNT_EXPLOSION_FORWARD	56.f	// Explosion distance in front of the wielder
-#define TF_CABER_TAUNT_EXPLOSION_HEIGHT		80.f	// Explosion height above the bottom of the wielder
-#define TF_CABER_TAUNT_KILL_RADIUS			48.f	// Enemies this close to the explosion point trigger it
-#define TF_CABER_TAUNT_EXPLOSION_RADIUS		64.f
-#define TF_CABER_TAUNT_EXPLOSION_DAMAGE		1000.f	// Lethal to enemies in the explosion and to the wielder
+constexpr float TF_CABER_TAUNT_ATTACK_TIME			= 4.0f;	// Seconds into the taunt that the kill zone is checked
+constexpr float TF_CABER_TAUNT_EXPLOSION_FORWARD	= 56.f;	// Explosion distance in front of the wielder
+constexpr float TF_CABER_TAUNT_EXPLOSION_HEIGHT		= 80.f;	// Explosion height above the bottom of the wielder
+constexpr float TF_CABER_TAUNT_KILL_RADIUS			= 48.f;	// Enemies this close to the explosion point trigger it
+constexpr float TF_CABER_TAUNT_EXPLOSION_RADIUS		= 64.f;
+constexpr float TF_CABER_TAUNT_EXPLOSION_DAMAGE		= 1000.f;	// Lethal to enemies in the explosion and to the wielder
 
 ConVar tf_nav_in_combat_range( "tf_nav_in_combat_range", "1000", FCVAR_CHEAT );
 

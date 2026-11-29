@@ -7,7 +7,7 @@
 #ifndef AI_LOOKTARGET_H
 #define AI_LOOKTARGET_H
 
-#define SF_LOOKTARGET_ONLYONCE	0x00000001
+constexpr auto SF_LOOKTARGET_ONLYONCE	= 0x00000001;
 
 //=============================================================================
 //=============================================================================

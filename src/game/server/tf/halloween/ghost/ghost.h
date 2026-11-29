@@ -11,8 +11,8 @@
 #include "NextBotGroundLocomotion.h"
 #include "Path/NextBotPathFollow.h"
 
-#define GHOST_SPEED 90
-#define GHOST_SCARE_RADIUS 192
+constexpr int GHOST_SPEED = 90;
+constexpr int GHOST_SCARE_RADIUS = 192;
 
 class CTFPlayer;
 

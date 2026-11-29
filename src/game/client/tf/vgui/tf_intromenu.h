@@ -14,7 +14,7 @@
 #include "tf_vgui_video.h"
 #include "basemodelpanel.h"
 
-#define MAX_CAPTION_LENGTH	256
+constexpr int MAX_CAPTION_LENGTH	= 256;
 
 class CVideoCaption
 {

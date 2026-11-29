@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#define TEAMNUM_NUM_BITS	6
+constexpr int TEAMNUM_NUM_BITS	= 6;
 
 #include "entitylist.h"
 #include "entityoutput.h"
@@ -49,7 +49,7 @@ struct IsSame<T, T>
 
 // Matching the high level concept is significantly better than other criteria
 // FIXME:  Could do this in the script file by making it required and bumping up weighting there instead...
-#define CONCEPT_WEIGHT 5.0f
+constexpr float CONCEPT_WEIGHT = 5.0f;
 
 typedef CHandle<CBaseEntity> EHANDLE;
 

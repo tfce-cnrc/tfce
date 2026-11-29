@@ -28,7 +28,7 @@
 //
 // We also prefer to load particles manifests from the BSP now to prevent this, but we have no way with the legacy
 // download system to prevent maps with no particles manifest from having one provided by another source.
-#define PARTICLES_MANIFEST_MAX_MAP_ENTRIES	64
+constexpr int PARTICLES_MANIFEST_MAX_MAP_ENTRIES	= 64;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

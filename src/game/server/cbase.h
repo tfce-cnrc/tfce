@@ -80,7 +80,7 @@ class ISave;
 class IRestore;
 
 // maximum number of targets a single multi_manager entity may be assigned.
-#define MAX_MULTI_TARGETS	16 
+constexpr int MAX_MULTI_TARGETS	= 16;
 
 // NPCEvent.h declarations
 struct animevent_t;
@@ -91,9 +91,9 @@ class CStudioHdr;
 extern void FireTargets( const char *targetName, CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 
 // people gib if their health is <= this at the time of death
-#define	GIB_HEALTH_VALUE	-30
+constexpr int GIB_HEALTH_VALUE	= -30;
 
-#define MAX_OLD_ENEMIES		4 // how many old enemies to remember
+constexpr int MAX_OLD_ENEMIES		= 4; // how many old enemies to remember
 
 // used by suit voice to indicate damage sustained and repaired type to player
 
@@ -114,9 +114,9 @@ enum
 
 // when calling KILLED(), a value that governs gib behavior is expected to be 
 // one of these three values
-#define GIB_NORMAL			0// gib if entity was overkilled
-#define GIB_NEVER			1// never gib, no matter how much death damage is done ( freezing, etc )
-#define GIB_ALWAYS			2// always gib
+constexpr int GIB_NORMAL			= 0;// gib if entity was overkilled
+constexpr int GIB_NEVER			= 1;// never gib, no matter how much death damage is done ( freezing, etc )
+constexpr int GIB_ALWAYS			= 2;// always gib
 
 class CAI_BaseNPC;
 class CAI_ScriptedSequence;

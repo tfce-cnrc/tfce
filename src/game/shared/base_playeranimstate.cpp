@@ -31,10 +31,10 @@
 #define FADE_TURN_DEGREES	45.0f
 
 // After this, need to start turning feet
-#define MAX_TORSO_ANGLE		70.0f
+constexpr float MAX_TORSO_ANGLE		= 70.0f;
 
 // Below this amount, don't play a turning animation/perform IK
-#define MIN_TURN_ANGLE_REQUIRING_TURN_ANIMATION		15.0f
+constexpr float MIN_TURN_ANGLE_REQUIRING_TURN_ANIMATION		= 15.0f;
 
 
 ConVar mp_feetyawrate( 

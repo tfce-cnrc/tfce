@@ -11,8 +11,8 @@
 #include "tf_weapon_parse.h"
 #include "econ_item_system.h"
 
-#define TE_RIFLE_SHELL 1024
-#define TE_PISTOL_SHELL 2048
+constexpr int TE_RIFLE_SHELL = 1024;
+constexpr int TE_PISTOL_SHELL = 2048;
 
 extern CTFWeaponInfo *GetTFWeaponInfo( int nDefID );
 

@@ -22,9 +22,9 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define		SF_BRUSH_ACCDCC	16// brush should accelerate and decelerate when toggled
-#define		SF_BRUSH_HURT		32// rotating brush that inflicts pain based on rotation speed
-#define		SF_ROTATING_NOT_SOLID	64	// some special rotating objects are not solid.
+constexpr int SF_BRUSH_ACCDCC	= 16;// brush should accelerate and decelerate when toggled
+constexpr int SF_BRUSH_HURT		= 32;// rotating brush that inflicts pain based on rotation speed
+constexpr int SF_ROTATING_NOT_SOLID	= 64;	// some special rotating objects are not solid.
 
 // =================== FUNC_WALL ==============================================
 class CFuncWall : public CBaseEntity
@@ -92,7 +92,7 @@ void CFuncWall::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE use
 }
 
 
-#define SF_WALL_START_OFF		0x0001
+constexpr auto SF_WALL_START_OFF		= 0x0001;
 
 class CFuncWallToggle : public CFuncWall
 {
@@ -260,8 +260,8 @@ void CFuncVehicleClip::InputDisable( inputdata_t &data )
 
 //============================= FUNC_CONVEYOR =======================================
 
-#define SF_CONVEYOR_VISUAL		0x0001
-#define SF_CONVEYOR_NOTSOLID	0x0002
+constexpr auto SF_CONVEYOR_VISUAL		= 0x0001;
+constexpr auto SF_CONVEYOR_NOTSOLID	= 0x0002;
 
 class CFuncConveyor : public CFuncWall
 {
@@ -828,8 +828,8 @@ void CFuncRotating::HurtTouch ( CBaseEntity *pOther )
 }
 
 
-#define FANPITCHMIN		30
-#define FANPITCHMAX		100
+constexpr int FANPITCHMIN		= 30;
+constexpr int FANPITCHMAX		= 100;
 
 
 //-----------------------------------------------------------------------------

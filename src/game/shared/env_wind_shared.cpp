@@ -133,7 +133,7 @@ void CEnvWindShared::Init( int nEntIndex, int iRandomSeed, float flTime,
 // Computes wind variation
 //-----------------------------------------------------------------------------
 
-#define WIND_VARIATION_UPDATE_TIME 0.1f
+constexpr float WIND_VARIATION_UPDATE_TIME = 0.1f;
 
 void CEnvWindShared::ComputeWindVariation( float flTime )
 {
@@ -172,7 +172,7 @@ void CEnvWindShared::UpdateWindSound( float flTotalWindSpeed )
 //-----------------------------------------------------------------------------
 // Updates the swaying of trees
 //-----------------------------------------------------------------------------
-#define TREE_SWAY_UPDATE_TIME 2.0f
+constexpr float TREE_SWAY_UPDATE_TIME = 2.0f;
 
 void CEnvWindShared::UpdateTreeSway( float flTime )
 {
@@ -199,8 +199,8 @@ void CEnvWindShared::UpdateTreeSway( float flTime )
 // Updates the wind speed
 //-----------------------------------------------------------------------------
 
-#define WIND_ACCELERATION	150.0f	// wind speed can accelerate this many units per second
-#define WIND_DECELERATION	15.0f	// wind speed can decelerate this many units per second
+constexpr float WIND_ACCELERATION	= 150.0f;	// wind speed can accelerate this many units per second
+constexpr float WIND_DECELERATION	= 15.0f;	// wind speed can decelerate this many units per second
 
 float CEnvWindShared::WindThink( float flTime )
 {

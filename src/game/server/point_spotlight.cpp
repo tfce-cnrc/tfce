@@ -12,8 +12,8 @@
 #include "tier0/memdbgon.h"
 
 // Spawnflags
-#define SF_SPOTLIGHT_START_LIGHT_ON			0x1
-#define SF_SPOTLIGHT_NO_DYNAMIC_LIGHT		0x2
+constexpr auto SF_SPOTLIGHT_START_LIGHT_ON			= 0x1;
+constexpr auto SF_SPOTLIGHT_NO_DYNAMIC_LIGHT		= 0x2;
 
 
 //-----------------------------------------------------------------------------

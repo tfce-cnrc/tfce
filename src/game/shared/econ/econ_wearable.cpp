@@ -683,7 +683,7 @@ bool C_EconWearableGib::ValidateEntityAttachedToPlayer( bool &bShouldRetry )
 	return (GetMoveParent() == nullptr);
 }
 
-#define WEARABLE_FADEOUT_TIME	1.0f
+constexpr float WEARABLE_FADEOUT_TIME	= 1.0f;
 
 //-----------------------------------------------------------------------------
 // Purpose: Figure out if we need to think or not

@@ -116,32 +116,32 @@ extern CServerGameDLL g_ServerGameDLL;
 
 // TIME BASED DAMAGE AMOUNT
 // tweak these values based on gameplay feedback:
-#define PARALYZE_DURATION	2		// number of 2 second intervals to take damage
-#define PARALYZE_DAMAGE		1.0		// damage to take each 2 second interval
+constexpr int PARALYZE_DURATION	= 2;		// number of 2 second intervals to take damage
+constexpr double PARALYZE_DAMAGE		= 1.0;		// damage to take each 2 second interval
 
-#define NERVEGAS_DURATION	2
-#define NERVEGAS_DAMAGE		5.0
+constexpr int NERVEGAS_DURATION	= 2;
+constexpr double NERVEGAS_DAMAGE		= 5.0;
 
-#define POISON_DURATION		5
-#define POISON_DAMAGE		2.0
+constexpr int POISON_DURATION		= 5;
+constexpr double POISON_DAMAGE		= 2.0;
 
-#define RADIATION_DURATION	2
-#define RADIATION_DAMAGE	1.0
+constexpr int RADIATION_DURATION	= 2;
+constexpr double RADIATION_DAMAGE	= 1.0;
 
-#define ACID_DURATION		2
-#define ACID_DAMAGE			5.0
+constexpr int ACID_DURATION		= 2;
+constexpr double ACID_DAMAGE			= 5.0;
 
-#define SLOWBURN_DURATION	2
-#define SLOWBURN_DAMAGE		1.0
+constexpr int SLOWBURN_DURATION	= 2;
+constexpr double SLOWBURN_DAMAGE		= 1.0;
 
-#define SLOWFREEZE_DURATION	2
-#define SLOWFREEZE_DAMAGE	1.0
+constexpr int SLOWFREEZE_DURATION	= 2;
+constexpr double SLOWFREEZE_DAMAGE	= 1.0;
 
 //----------------------------------------------------
 // Player Physics Shadow
 //----------------------------------------------------
-#define VPHYS_MAX_DISTANCE		2.0
-#define VPHYS_MAX_VEL			10
+constexpr double VPHYS_MAX_DISTANCE		= 2.0;
+constexpr int VPHYS_MAX_VEL			= 10;
 #define VPHYS_MAX_DISTSQR		(VPHYS_MAX_DISTANCE*VPHYS_MAX_DISTANCE)
 #define VPHYS_MAX_VELSQR		(VPHYS_MAX_VEL*VPHYS_MAX_VEL)
 
@@ -157,7 +157,7 @@ extern void	SpawnBlood(Vector vecSpot, const Vector &vecDir, int bloodColor, flo
 extern void AddMultiDamage( const CTakeDamageInfo &info, CBaseEntity *pEntity );
 
 
-#define CMD_MOSTRECENT 0
+constexpr int CMD_MOSTRECENT = 0;
 
 //#define	FLASH_DRAIN_TIME	 1.2 //100 units/3 minutes
 //#define	FLASH_CHARGE_TIME	 0.2 // 100 units/20 seconds  (seconds per unit)
@@ -1011,12 +1011,12 @@ void CBasePlayer::DamageEffect(float flDamage, int fDamageType)
 */
 
 // Old values
-#define OLD_ARMOR_RATIO	 0.2	// Armor Takes 80% of the damage
-#define OLD_ARMOR_BONUS  0.5	// Each Point of Armor is work 1/x points of health
+constexpr double OLD_ARMOR_RATIO	 = 0.2;	// Armor Takes 80% of the damage
+constexpr double OLD_ARMOR_BONUS  = 0.5;	// Each Point of Armor is work 1/x points of health
 
 // New values
-#define ARMOR_RATIO	0.2
-#define ARMOR_BONUS	1.0
+constexpr double ARMOR_RATIO	= 0.2;
+constexpr double ARMOR_BONUS	= 1.0;
 
 //---------------------------------------------------------
 //---------------------------------------------------------
@@ -1388,8 +1388,8 @@ int CBasePlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 // Input  : &info - 
 //			damageAmount - 
 //-----------------------------------------------------------------------------
-#define MIN_SHOCK_AND_CONFUSION_DAMAGE	30.0f
-#define MIN_EAR_RINGING_DISTANCE		240.0f  // 20 feet
+constexpr float MIN_SHOCK_AND_CONFUSION_DAMAGE	= 30.0f;
+constexpr float MIN_EAR_RINGING_DISTANCE		= 240.0f;  // 20 feet
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1887,9 +1887,9 @@ void CBasePlayer::SetAnimation( PLAYER_ANIM playerAnim )
 WaterMove
 ============
 */
-#define AIRTIME						12		// lung full of air lasts this many seconds
-#define DROWNING_DAMAGE_INITIAL		2
-#define DROWNING_DAMAGE_MAX			5
+constexpr int AIRTIME						= 12;		// lung full of air lasts this many seconds
+constexpr int DROWNING_DAMAGE_INITIAL		= 2;
+constexpr int DROWNING_DAMAGE_MAX			= 5;
 
 void CBasePlayer::WaterMove()
 {
@@ -3864,13 +3864,13 @@ void CBasePlayer::PreThink(void)
 /* Time based Damage works as follows: 
 	1) There are several types of timebased damage:
 
-		#define DMG_PARALYZE		(1 << 14)	// slows affected creature down
-		#define DMG_NERVEGAS		(1 << 15)	// nerve toxins, very bad
-		#define DMG_POISON			(1 << 16)	// blood poisioning
-		#define DMG_RADIATION		(1 << 17)	// radiation exposure
-		#define DMG_DROWNRECOVER	(1 << 18)	// drown recovery
-		#define DMG_ACID			(1 << 19)	// toxic chemicals or acid burns
-		#define DMG_SLOWBURN		(1 << 20)	// in an oven
+		constexpr auto DMG_PARALYZE		= (1 << 14);	// slows affected creature down
+		constexpr auto DMG_NERVEGAS		= (1 << 15);	// nerve toxins, very bad
+		constexpr auto DMG_POISON			= (1 << 16);	// blood poisioning
+		constexpr auto DMG_RADIATION		= (1 << 17);	// radiation exposure
+		constexpr auto DMG_DROWNRECOVER	= (1 << 18);	// drown recovery
+		constexpr auto DMG_ACID			= (1 << 19);	// toxic chemicals or acid burns
+		constexpr auto DMG_SLOWBURN		= (1 << 20);	// in an oven
 
 	2) A new hit inflicting tbd restarts the tbd counter - each NPC has an 8bit counter,
 		per damage type. The counter is decremented every second, so the maximum time 
@@ -4114,7 +4114,7 @@ Things powered by the battery
 
 // if in range of radiation source, ping geiger counter
 
-#define GEIGERDELAY 0.25
+constexpr double GEIGERDELAY = 0.25;
 
 void CBasePlayer::UpdateGeigerCounter( void )
 {
@@ -4161,8 +4161,8 @@ Play suit update if it's time
 ================
 */
 
-#define SUITUPDATETIME	3.5
-#define SUITFIRSTUPDATETIME 0.1
+constexpr double SUITUPDATETIME	= 3.5;
+constexpr double SUITFIRSTUPDATETIME = 0.1;
 
 void CBasePlayer::CheckSuitUpdate()
 {
@@ -4443,7 +4443,7 @@ void FixPlayerCrouchStuck( CBasePlayer *pPlayer )
 			return;
 	}
 }
-#define SMOOTHING_FACTOR 0.9
+constexpr double SMOOTHING_FACTOR = 0.9;
 extern CMoveData *g_pMoveData;
 
 // UNDONE: Look and see if the ground entity is in hierarchy with a MOVETYPE_VPHYSICS?
@@ -7611,14 +7611,14 @@ void CRevertSaved::LoadThink( void )
 	}
 }
 
-#define SF_SPEED_MOD_SUPPRESS_WEAPONS	(1<<0)	// Take away weapons
-#define SF_SPEED_MOD_SUPPRESS_HUD		(1<<1)	// Take away the HUD
-#define SF_SPEED_MOD_SUPPRESS_JUMP		(1<<2)
-#define SF_SPEED_MOD_SUPPRESS_DUCK		(1<<3)
-#define SF_SPEED_MOD_SUPPRESS_USE		(1<<4)
-#define SF_SPEED_MOD_SUPPRESS_SPEED		(1<<5)
-#define SF_SPEED_MOD_SUPPRESS_ATTACK	(1<<6)
-#define SF_SPEED_MOD_SUPPRESS_ZOOM		(1<<7)
+constexpr auto SF_SPEED_MOD_SUPPRESS_WEAPONS	= (1<<0);	// Take away weapons
+constexpr auto SF_SPEED_MOD_SUPPRESS_HUD		= (1<<1);	// Take away the HUD
+constexpr auto SF_SPEED_MOD_SUPPRESS_JUMP		= (1<<2);
+constexpr auto SF_SPEED_MOD_SUPPRESS_DUCK		= (1<<3);
+constexpr auto SF_SPEED_MOD_SUPPRESS_USE		= (1<<4);
+constexpr auto SF_SPEED_MOD_SUPPRESS_SPEED		= (1<<5);
+constexpr auto SF_SPEED_MOD_SUPPRESS_ATTACK	= (1<<6);
+constexpr auto SF_SPEED_MOD_SUPPRESS_ZOOM		= (1<<7);
 
 class CMovementSpeedMod : public CPointEntity
 {

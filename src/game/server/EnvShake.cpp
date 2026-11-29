@@ -111,12 +111,12 @@ END_DATADESC()
 
 
 
-#define SF_SHAKE_EVERYONE	0x0001		// Don't check radius
-#define SF_SHAKE_INAIR		0x0004		// Shake players in air
-#define SF_SHAKE_PHYSICS	0x0008		// Shake physically (not just camera)
-#define SF_SHAKE_ROPES		0x0010		// Shake ropes too.
-#define SF_SHAKE_NO_VIEW	0x0020		// DON'T shake the view (only ropes and/or physics objects)
-#define SF_SHAKE_NO_RUMBLE	0x0040		// DON'T Rumble the XBox Controller
+constexpr auto SF_SHAKE_EVERYONE	= 0x0001;		// Don't check radius
+constexpr auto SF_SHAKE_INAIR		= 0x0004;		// Shake players in air
+constexpr auto SF_SHAKE_PHYSICS	= 0x0008;		// Shake physically (not just camera)
+constexpr auto SF_SHAKE_ROPES		= 0x0010;		// Shake ropes too.
+constexpr auto SF_SHAKE_NO_VIEW	= 0x0020;		// DON'T shake the view (only ropes and/or physics objects)
+constexpr auto SF_SHAKE_NO_RUMBLE	= 0x0040;		// DON'T Rumble the XBox Controller
 
 
 //-----------------------------------------------------------------------------

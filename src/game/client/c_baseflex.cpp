@@ -541,8 +541,8 @@ Vector C_BaseFlex::SetViewTarget( CStudioHdr *pStudioHdr )
 	return tmp;
 }
 
-#define STRONG_CROSSFADE_START		0.60f
-#define WEAK_CROSSFADE_START		0.40f
+constexpr float STRONG_CROSSFADE_START		= 0.60f;
+constexpr float WEAK_CROSSFADE_START		= 0.40f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

@@ -47,7 +47,7 @@ void AddRestoredEntity( C_BaseEntity *pEntity );
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define MAX_ENTITYARRAY 1024
+constexpr int MAX_ENTITYARRAY = 1024;
 #define ZERO_TIME ((FLT_MAX*-0.5))
 // A bit arbitrary, but unlikely to collide with any saved games...
 #define TICK_NEVER_THINK_ENCODE	( INT_MAX - 3 )

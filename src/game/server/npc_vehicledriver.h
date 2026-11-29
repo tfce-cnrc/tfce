@@ -17,7 +17,7 @@ class CPropVehicleDriveable;
 //------------------------------------
 // Spawnflags
 //------------------------------------
-#define SF_VEHICLEDRIVER_INACTIVE		(1 << 16)
+constexpr auto SF_VEHICLEDRIVER_INACTIVE		= (1 << 16);
 
 //=========================================================
 // Custom schedules

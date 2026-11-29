@@ -21,7 +21,7 @@
 #include "tier0/memdbgon.h"
 
 
-#define DISMANTLE_WAIT_TIME 5.0
+constexpr double DISMANTLE_WAIT_TIME = 5.0;
 
 
 //-----------------------------------------------------------------------------

@@ -12,7 +12,7 @@
 #endif
 
 
-#define MAX_NUM_PANELS 16	//Must match client
+constexpr int MAX_NUM_PANELS = 16;	//Must match client
 
 #include "func_break.h"
 

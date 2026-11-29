@@ -40,7 +40,7 @@ enum testitem_itemtypes_t
 
 	TI_TYPE_COUNT,
 };
-#define TESTITEM_DEFINITIONS_BEGIN_AT		40000
+constexpr int TESTITEM_DEFINITIONS_BEGIN_AT		= 40000;
 
 //-----------------------------------------------------------------------------
 // Actions for the ItemAudit table
@@ -393,48 +393,48 @@ const attrib_definition_index_t INVALID_ATTRIB_DEF_INDEX= ((attrib_definition_in
 //-----------------------------------------------------------------------------
 
 // Standard/default backpack size
-#define DEFAULT_NUM_BACKPACK_SLOTS						300
-#define DEFAULT_NUM_BACKPACK_SLOTS_FREE_TRIAL_ACCOUNT	50
-#define MAX_NUM_BACKPACK_SLOTS							4000
+constexpr int DEFAULT_NUM_BACKPACK_SLOTS						= 300;
+constexpr int DEFAULT_NUM_BACKPACK_SLOTS_FREE_TRIAL_ACCOUNT	= 50;
+constexpr int MAX_NUM_BACKPACK_SLOTS							= 4000;
 
 // Current item level range
-#define MIN_ITEM_LEVEL					0
-#define MAX_ITEM_LEVEL					100
+constexpr int MIN_ITEM_LEVEL					= 0;
+constexpr int MAX_ITEM_LEVEL					= 100;
 
 // Maximum number of attributes allowed on a single item
-#define MAX_ATTRIBUTES_PER_ITEM					20
+constexpr int MAX_ATTRIBUTES_PER_ITEM					= 20;
 // The maximum length of a single attribute's description
 //	divide by locchar_t, so we can ensure 192 bytes, whether that's 128 wchars on client or 256 utf-8 bytes on gc
 #define MAX_ATTRIBUTE_DESCRIPTION_LENGTH		( 256 / sizeof( locchar_t ) )
 
 // The maximum length of an item's name
-#define MAX_ITEM_NAME_LENGTH					128
-#define MAX_ITEM_DESC_LENGTH					256
+constexpr int MAX_ITEM_NAME_LENGTH					= 128;
+constexpr int MAX_ITEM_DESC_LENGTH					= 256;
 // The maximum length of an item description. (Extra +1 line is for the base item type line)
 #define MAX_ITEM_DESCRIPTION_LENGTH				((MAX_ATTRIBUTES_PER_ITEM+1) * MAX_ATTRIBUTE_DESCRIPTION_LENGTH)
 
 // For custom user-naming of econ items.
-#define MAX_ITEM_CUSTOM_NAME_LENGTH				40
+constexpr int MAX_ITEM_CUSTOM_NAME_LENGTH				= 40;
 #define MAX_ITEM_CUSTOM_NAME_DATABASE_SIZE		((4 * MAX_ITEM_CUSTOM_NAME_LENGTH) + 1)	// Ensures we can store MAX_ITEM_CUSTOM_NAME_LENGTH
 																						// characters worth of obscure unicode characters in UTF8
-#define MAX_ITEM_CUSTOM_DESC_LENGTH				80
+constexpr int MAX_ITEM_CUSTOM_DESC_LENGTH				= 80;
 #define MAX_ITEM_CUSTOM_DESC_DATABASE_SIZE		((4 * MAX_ITEM_CUSTOM_DESC_LENGTH) + 1)
 
-#define MAX_KILLCAM_MESSAGE_LENGTH				40
+constexpr int MAX_KILLCAM_MESSAGE_LENGTH				= 40;
 #define MAX_KILLCAM_MESSAGE_DATABASE_SIZE		((4 * MAX_KILLCAM_MESSAGE_LENGTH) + 1)
 
 // max length in the DB for claim codes
-#define MAX_CLAIM_CODE_LENGTH					128	
+constexpr int MAX_CLAIM_CODE_LENGTH					= 128;
 
 // The item definition index reserved for the preview item
 #define PREVIEW_ITEM_DEFINITION_INDEX			(item_definition_index_t)-1
 
 // The number of items to work on in a job before checking if a yield is necessary
-#define MAX_ITEMS_BEFORE_YIELD					50
+constexpr int MAX_ITEMS_BEFORE_YIELD					= 50;
 
 // TF team-color paints (moved from econ_item_view.h)
-#define RGB_INT_RED  12073019
-#define RGB_INT_BLUE 5801378
+constexpr int RGB_INT_RED  = 12073019;
+constexpr int RGB_INT_BLUE = 5801378;
 
 // Custom textures
 const int k_nCustomImageSize = 128;
@@ -463,7 +463,7 @@ enum attrib_colors_t
 };
 
 
-#define AE_USE_SCRIPT_VALUE			9999		// Can't be -1, due to unsigned ints used on the backend
+constexpr int AE_USE_SCRIPT_VALUE			= 9999;		// Can't be -1, due to unsigned ints used on the backend
 
 extern const char *GetColorNameForAttribColor( attrib_colors_t unAttribColor );
 
@@ -481,14 +481,14 @@ extern const char *g_szRecipeCategoryStrings[NUM_RECIPE_CATEGORIES];
 int GetMaxCardUpgradesPerItem();
 const class CEconItemAttributeDefinition *GetCardUpgradeForIndex( const class IEconItemInterface *pItem, int i );
 
-#define GUARANTEED_OUTPUT	(1<<0)
-#define GUARANTEED_INPUT	(1<<1)
+constexpr auto GUARANTEED_OUTPUT	= (1<<0);
+constexpr auto GUARANTEED_INPUT	= (1<<1);
 
-#define DYNAMIC_RECIPE_FLAG_IS_OUTPUT			(1<<0)
-#define DYNAMIC_RECIPE_FLAG_IS_UNTRADABLE		(1<<1)
-#define DYNAMIC_RECIPE_FLAG_PARAM_ITEM_DEF_SET	(1<<2)
-#define DYNAMIC_RECIPE_FLAG_PARAM_ATTRIBUTE_SET_ALL	(1<<4)
-#define DYNAMIC_RECIPE_FLAG_PARAM_ATTRIBUTE_SET_ANY	(1<<5)
+constexpr auto DYNAMIC_RECIPE_FLAG_IS_OUTPUT			= (1<<0);
+constexpr auto DYNAMIC_RECIPE_FLAG_IS_UNTRADABLE		= (1<<1);
+constexpr auto DYNAMIC_RECIPE_FLAG_PARAM_ITEM_DEF_SET	= (1<<2);
+constexpr auto DYNAMIC_RECIPE_FLAG_PARAM_ATTRIBUTE_SET_ALL	= (1<<4);
+constexpr auto DYNAMIC_RECIPE_FLAG_PARAM_ATTRIBUTE_SET_ANY	= (1<<5);
 
 //===============================================================================================================
 // POSITION HANDLING

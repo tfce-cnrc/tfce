@@ -17,7 +17,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define UPDATE_INTERVAL	0.3
+constexpr double UPDATE_INTERVAL	= 0.3;
 
 
 // These are stored off as CVoiceGameMgr is created and deleted.

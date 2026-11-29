@@ -33,7 +33,7 @@ enum vehiclesound
 extern const char *vehiclesound_parsenames[VS_NUM_SOUNDS];
 
 // This is a list of vehiclesounds to automatically stop when the vehicle's driver exits the vehicle
-#define NUM_SOUNDS_TO_STOP_ON_EXIT	4
+constexpr int NUM_SOUNDS_TO_STOP_ON_EXIT	= 4;
 extern vehiclesound g_iSoundsToStopOnExit[NUM_SOUNDS_TO_STOP_ON_EXIT];
 
 //-----------------------------------------------------------------------------

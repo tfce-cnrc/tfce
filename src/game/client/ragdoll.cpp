@@ -262,7 +262,7 @@ void CRagdoll::PhysForceRagdollToSleep()
 	}
 }
 
-#define RAGDOLL_SLEEP_TOLERANCE	1.0f
+constexpr float RAGDOLL_SLEEP_TOLERANCE	= 1.0f;
 static ConVar ragdoll_sleepaftertime( "ragdoll_sleepaftertime", "5.0f", 0, "After this many seconds of being basically stationary, the ragdoll will go to sleep." );
 
 void CRagdoll::CheckSettleStationaryRagdoll()
@@ -687,7 +687,7 @@ static int GetHighestBit( int flags )
 	return 0;
 }
 
-#define ATTACH_INTERP_TIME	0.2
+constexpr double ATTACH_INTERP_TIME	= 0.2;
 class C_ServerRagdollAttached : public C_ServerRagdoll
 {
 	DECLARE_CLASS( C_ServerRagdollAttached, C_ServerRagdoll );

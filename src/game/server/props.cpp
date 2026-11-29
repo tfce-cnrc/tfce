@@ -49,14 +49,14 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define DOOR_HARDWARE_GROUP 1
+constexpr int DOOR_HARDWARE_GROUP = 1;
 
 // Any barrel farther away than this is ignited rather than exploded.
 #define PROP_EXPLOSION_IGNITE_RADIUS	32.0f
 
 // How many times to remind the player that supply crates can be broken
 // (displayed when the supply crate is picked up)
-#define NUM_SUPPLY_CRATE_HUD_HINTS		3
+constexpr int NUM_SUPPLY_CRATE_HUD_HINTS		= 3;
 
 extern CBaseEntity *FindPickerEntity( CBasePlayer *pPlayer );
 
@@ -5549,7 +5549,7 @@ IMPLEMENT_SERVERCLASS_ST( CPhysicsPropMultiplayer, DT_PhysicsPropMultiplayer )
 	SendPropVector( SENDINFO( m_collisionMaxs ), 0, SPROP_NOSCALE ),
 END_SEND_TABLE()
 
-#define RESPAWNABLE_PROP_DEFAULT_TIME 60.0f
+constexpr float RESPAWNABLE_PROP_DEFAULT_TIME = 60.0f;
 
 class CPhysicsPropRespawnable : public CPhysicsProp
 {

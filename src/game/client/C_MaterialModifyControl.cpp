@@ -17,8 +17,8 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define MATERIAL_MODIFY_STRING_SIZE			255
-#define MATERIAL_MODIFY_ANIMATION_UNSET		-1
+constexpr int MATERIAL_MODIFY_STRING_SIZE			= 255;
+constexpr int MATERIAL_MODIFY_ANIMATION_UNSET		= -1;
 
 // Must match MaterialModifyControl.cpp
 enum MaterialModifyMode_t

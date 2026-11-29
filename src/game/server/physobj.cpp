@@ -39,7 +39,7 @@ const char *GetMassEquivalent(float flMass);
 // and infinite force), they can penetrate any other object (or spring). They do not occupy any space.
 // 
 
-#define SF_SPRING_ONLYSTRETCH		0x0001
+constexpr auto SF_SPRING_ONLYSTRETCH		= 0x0001;
 
 class CPhysicsSpring : public CBaseEntity
 {
@@ -854,11 +854,11 @@ bool CPhysBox::HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer )
 // CPhysExplosion -- physically simulated explosion
 //
 // ---------------------------------------------------------------------
-#define SF_PHYSEXPLOSION_NODAMAGE			0x0001
-#define SF_PHYSEXPLOSION_PUSH_PLAYER		0x0002
-#define SF_PHYSEXPLOSION_RADIAL				0x0004
-#define	SF_PHYSEXPLOSION_TEST_LOS			0x0008
-#define SF_PHYSEXPLOSION_DISORIENT_PLAYER	0x0010
+constexpr auto SF_PHYSEXPLOSION_NODAMAGE			= 0x0001;
+constexpr auto SF_PHYSEXPLOSION_PUSH_PLAYER		= 0x0002;
+constexpr auto SF_PHYSEXPLOSION_RADIAL				= 0x0004;
+constexpr auto SF_PHYSEXPLOSION_TEST_LOS			= 0x0008;
+constexpr auto SF_PHYSEXPLOSION_DISORIENT_PLAYER	= 0x0010;
 
 LINK_ENTITY_TO_CLASS( env_physexplosion, CPhysExplosion );
 
@@ -1084,12 +1084,12 @@ int CPhysExplosion::DrawDebugTextOverlays( void )
 // CPhysImpact
 //==================================================
 
-#define	bitsPHYSIMPACT_NOFALLOFF		0x00000001
-#define	bitsPHYSIMPACT_INFINITE_LENGTH	0x00000002
-#define	bitsPHYSIMPACT_IGNORE_MASS		0x00000004
-#define bitsPHYSIMPACT_IGNORE_NORMAL	0x00000008
+constexpr auto bitsPHYSIMPACT_NOFALLOFF		= 0x00000001;
+constexpr auto bitsPHYSIMPACT_INFINITE_LENGTH	= 0x00000002;
+constexpr auto bitsPHYSIMPACT_IGNORE_MASS		= 0x00000004;
+constexpr auto bitsPHYSIMPACT_IGNORE_NORMAL	= 0x00000008;
 
-#define	DEFAULT_EXPLODE_DISTANCE	256
+constexpr int DEFAULT_EXPLODE_DISTANCE	= 256;
 LINK_ENTITY_TO_CLASS( env_physimpact, CPhysImpact );
 
 BEGIN_DATADESC( CPhysImpact )
@@ -1343,8 +1343,8 @@ static CBaseEntity *CreateSimplePhysicsObject( CBaseEntity *pEntity, bool create
 	return pPhysEntity;
 }
 
-#define SF_CONVERT_ASLEEP		0x0001
-#define SF_CONVERT_AS_DEBRIS	0x0002
+constexpr auto SF_CONVERT_ASLEEP		= 0x0001;
+constexpr auto SF_CONVERT_AS_DEBRIS	= 0x0002;
 
 class CPhysConvert : public CLogicalEntity
 {
@@ -1458,11 +1458,11 @@ void CPhysConvert::InputConvertTarget( inputdata_t &inputdata )
 //============================================================================================================
 // PHYS MAGNET
 //============================================================================================================
-#define SF_MAGNET_ASLEEP			0x0001
-#define SF_MAGNET_MOTIONDISABLED	0x0002
-#define SF_MAGNET_SUCK				0x0004
-#define SF_MAGNET_ALLOWROTATION		0x0008
-#define SF_MAGNET_COAST_HACK		0x0010
+constexpr auto SF_MAGNET_ASLEEP			= 0x0001;
+constexpr auto SF_MAGNET_MOTIONDISABLED	= 0x0002;
+constexpr auto SF_MAGNET_SUCK				= 0x0004;
+constexpr auto SF_MAGNET_ALLOWROTATION		= 0x0008;
+constexpr auto SF_MAGNET_COAST_HACK		= 0x0010;
 
 LINK_ENTITY_TO_CLASS( phys_magnet, CPhysMagnet );
 
@@ -1965,11 +1965,11 @@ BEGIN_DATADESC( CPointPush )
 END_DATADESC();
 
 // Spawnflags
-#define	SF_PUSH_TEST_LOS			0x0001
-#define SF_PUSH_DIRECTIONAL			0x0002
-#define SF_PUSH_NO_FALLOFF			0x0004
-#define	SF_PUSH_PLAYER				0x0008
-#define SF_PUSH_PHYSICS				0x0010
+constexpr auto SF_PUSH_TEST_LOS			= 0x0001;
+constexpr auto SF_PUSH_DIRECTIONAL			= 0x0002;
+constexpr auto SF_PUSH_NO_FALLOFF			= 0x0004;
+constexpr auto SF_PUSH_PLAYER				= 0x0008;
+constexpr auto SF_PUSH_PHYSICS				= 0x0010;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

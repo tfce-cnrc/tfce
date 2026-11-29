@@ -22,7 +22,7 @@
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imaterialvar.h"
 
-#define MAX_TRAINING_MSG_LENGTH 512
+constexpr int MAX_TRAINING_MSG_LENGTH = 512;
 
 extern int Training_GetCompletedTrainingClasses();
 extern void Training_MarkClassComplete( int iClass, int iStage );

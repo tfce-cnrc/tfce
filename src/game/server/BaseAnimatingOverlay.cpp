@@ -58,8 +58,8 @@ BEGIN_DATADESC( CBaseAnimatingOverlay )
 END_DATADESC()
 
 
-#define ORDER_BITS			4
-#define WEIGHT_BITS			8
+constexpr int ORDER_BITS			= 4;
+constexpr int WEIGHT_BITS			= 8;
 
 BEGIN_SEND_TABLE_NOBASE(CAnimationLayer, DT_Animationlayer)
 	SendPropInt		(SENDINFO(m_nSequence),		ANIMATION_SEQUENCE_BITS,SPROP_UNSIGNED),

@@ -23,13 +23,13 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	VEHICLE_HITBOX_DRIVER		1
+constexpr int VEHICLE_HITBOX_DRIVER		= 1;
 
-#define CHOREO_VEHICLE_VIEW_FOV		90
-#define CHOREO_VEHICLE_VIEW_YAW_MIN	-60
-#define CHOREO_VEHICLE_VIEW_YAW_MAX	60
-#define CHOREO_VEHICLE_VIEW_PITCH_MIN	-90
-#define CHOREO_VEHICLE_VIEW_PITCH_MAX	38	
+constexpr int CHOREO_VEHICLE_VIEW_FOV		= 90;
+constexpr int CHOREO_VEHICLE_VIEW_YAW_MIN	= -60;
+constexpr int CHOREO_VEHICLE_VIEW_YAW_MAX	= 60;
+constexpr int CHOREO_VEHICLE_VIEW_PITCH_MIN	= -90;
+constexpr int CHOREO_VEHICLE_VIEW_PITCH_MAX	= 38;
 
 BEGIN_DATADESC_NO_BASE( vehicleview_t )
 	DEFINE_FIELD( bClampEyeAngles, FIELD_BOOLEAN ),

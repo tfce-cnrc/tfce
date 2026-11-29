@@ -2112,11 +2112,11 @@ int CDetailObjectSystem::SortSpritesBackToFront( int nLeaf, const Vector &viewOr
 }
 
 
-#define MAGIC_NUMBER (1<<23)
+constexpr auto MAGIC_NUMBER = (1<<23);
 #ifdef VALVE_BIG_ENDIAN
-#define MANTISSA_LSB_OFFSET 3
+constexpr int MANTISSA_LSB_OFFSET = 3;
 #else
-#define MANTISSA_LSB_OFFSET 0
+constexpr int MANTISSA_LSB_OFFSET = 0;
 #endif
 static fltx4 Four_MagicNumbers={ MAGIC_NUMBER, MAGIC_NUMBER, MAGIC_NUMBER, MAGIC_NUMBER };
 static fltx4 Four_255s={ 255.0, 255.0, 255.0, 255.0 };

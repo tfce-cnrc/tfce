@@ -17,12 +17,12 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define PI 3.14159265359
-#define GLASS_SHARD_MIN_LIFE 2
-#define GLASS_SHARD_MAX_LIFE 5
-#define GLASS_SHARD_NOISE	 0.3
-#define GLASS_SHARD_GRAVITY  500
-#define GLASS_SHARD_DAMPING	 0.3
+constexpr double PI = 3.14159265359;
+constexpr int GLASS_SHARD_MIN_LIFE = 2;
+constexpr int GLASS_SHARD_MAX_LIFE = 5;
+constexpr double GLASS_SHARD_NOISE	 = 0.3;
+constexpr int GLASS_SHARD_GRAVITY  = 500;
+constexpr double GLASS_SHARD_DAMPING	 = 0.3;
 
 #include "clienteffectprecachesystem.h"
 

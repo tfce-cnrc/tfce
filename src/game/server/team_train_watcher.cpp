@@ -60,7 +60,7 @@
 
 EHANDLE g_hTeamTrainWatcherMaster = NULL;
 */
-#define MAX_ALARM_TIME_NO_RECEDE 18 // max amount of time to play the alarm if the train isn't going to recede
+constexpr int MAX_ALARM_TIME_NO_RECEDE = 18; // max amount of time to play the alarm if the train isn't going to recede
 
 BEGIN_DATADESC( CTeamTrainWatcher )
 

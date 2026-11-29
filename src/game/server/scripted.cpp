@@ -1941,11 +1941,11 @@ private:
 };
 
 
-#define SF_SENTENCE_ONCE				0x0001
-#define SF_SENTENCE_FOLLOWERS			0x0002	// only say if following player
-#define SF_SENTENCE_INTERRUPT			0x0004	// force talking except when dead
-#define SF_SENTENCE_CONCURRENT			0x0008	// allow other people to keep talking
-#define SF_SENTENCE_SPEAKTOACTIVATOR	0x0010
+constexpr auto SF_SENTENCE_ONCE				= 0x0001;
+constexpr auto SF_SENTENCE_FOLLOWERS			= 0x0002;	// only say if following player
+constexpr auto SF_SENTENCE_INTERRUPT			= 0x0004;	// force talking except when dead
+constexpr auto SF_SENTENCE_CONCURRENT			= 0x0008;	// allow other people to keep talking
+constexpr auto SF_SENTENCE_SPEAKTOACTIVATOR	= 0x0010;
 
 BEGIN_DATADESC( CAI_ScriptedSentence )
 

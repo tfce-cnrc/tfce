@@ -262,7 +262,7 @@ END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( trigger_timer_door, CTriggerTimerDoor );
 
-#define GATE_THINK_TIME 0.1f
+constexpr float GATE_THINK_TIME = 0.1f;
 
 
 //-----------------------------------------------------------------------------
@@ -565,7 +565,7 @@ END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( trigger_ignite, CTriggerIgnite );
 
-#define BURN_INTERVAL 0.1f
+constexpr float BURN_INTERVAL = 0.1f;
 
 
 CTriggerIgnite::CTriggerIgnite()

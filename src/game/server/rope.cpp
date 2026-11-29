@@ -19,7 +19,7 @@
 //--------------------------------------------
 // Rope Spawn Flags
 //--------------------------------------------
-#define SF_ROPE_RESIZE			1		// Automatically resize the rope
+constexpr int SF_ROPE_RESIZE			= 1;		// Automatically resize the rope
 
 // -------------------------------------------------------------------------------- //
 // Fun With Tables.

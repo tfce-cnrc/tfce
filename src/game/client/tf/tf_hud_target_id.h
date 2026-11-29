@@ -21,10 +21,10 @@
 class CFloatingHealthIcon;
 class CAvatarImagePanel;
 
-#define PLAYER_HINT_DISTANCE	150
+constexpr int PLAYER_HINT_DISTANCE	= 150;
 #define PLAYER_HINT_DISTANCE_SQ	(PLAYER_HINT_DISTANCE*PLAYER_HINT_DISTANCE)
 #define MAX_ID_STRING			256
-#define MAX_PREPEND_STRING		32
+constexpr int MAX_PREPEND_STRING		= 32;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

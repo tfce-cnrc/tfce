@@ -28,11 +28,11 @@
 #include "baseprojectile.h"
 #endif
 
-#define MAX_BARREL_SPIN_VELOCITY	20
-#define TF_MINIGUN_SPINUP_TIME 0.75f
-#define TF_MINIGUN_PENALTY_PERIOD 1.f
-#define TF_MINIGUN_MIN_AFTERBURN 1.f			// Afterburn from a minigun_afterburn_per_bullet hit on a target that isn't burning
-#define TF_MINIGUN_RING_OF_FIRE_HEIGHT 96.f	// How far above the wearer's feet the ring of fire reaches
+constexpr int MAX_BARREL_SPIN_VELOCITY	= 20;
+constexpr float TF_MINIGUN_SPINUP_TIME = 0.75f;
+constexpr float TF_MINIGUN_PENALTY_PERIOD = 1.f;
+constexpr float TF_MINIGUN_MIN_AFTERBURN = 1.f;			// Afterburn from a minigun_afterburn_per_bullet hit on a target that isn't burning
+constexpr float TF_MINIGUN_RING_OF_FIRE_HEIGHT = 96.f;	// How far above the wearer's feet the ring of fire reaches
 
 //=============================================================================
 //

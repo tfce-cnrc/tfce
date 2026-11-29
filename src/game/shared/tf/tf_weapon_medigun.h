@@ -46,9 +46,9 @@ struct MedigunEffects_t
 
 extern MedigunEffects_t g_MedigunEffects[MEDIGUN_NUM_CHARGE_TYPES];
 
-#define MAX_HEALING_TARGETS			1	//6
+constexpr int MAX_HEALING_TARGETS			= 1;	//6
 
-#define CLEAR_ALL_TARGETS			-1
+constexpr int CLEAR_ALL_TARGETS			= -1;
 
 
 

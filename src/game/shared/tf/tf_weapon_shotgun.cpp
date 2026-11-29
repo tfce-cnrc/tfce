@@ -37,11 +37,11 @@ CREATE_SIMPLE_WEAPON_TABLE( TFSodaPopper, tf_weapon_soda_popper )
 CREATE_SIMPLE_WEAPON_TABLE( TFPEPBrawlerBlaster, tf_weapon_pep_brawler_blaster )
 CREATE_SIMPLE_WEAPON_TABLE( TFShotgunBuildingRescue, tf_weapon_shotgun_building_rescue )
 
-#define SHOTGUN_PELLET_SLOW_MIN_DURATION	0.2f
-#define SHOTGUN_PELLET_SLOW_AMOUNT			0.4f
+constexpr float SHOTGUN_PELLET_SLOW_MIN_DURATION	= 0.2f;
+constexpr float SHOTGUN_PELLET_SLOW_AMOUNT			= 0.4f;
 
-#define SCATTERGUN_KNOCKBACK_MIN_DMG		30.0f
-#define SCATTERGUN_KNOCKBACK_MIN_RANGE_SQ	160000.0f //400x400
+constexpr float SCATTERGUN_KNOCKBACK_MIN_DMG		= 30.0f;
+constexpr float SCATTERGUN_KNOCKBACK_MIN_RANGE_SQ	= 160000.0f; //400x400
 //=============================================================================
 //
 // Weapon Shotgun functions.
@@ -369,7 +369,7 @@ bool CTFScatterGun::Reload( void )
 	return BaseClass::Reload();
 }
 
-#define JUMP_SPEED	268.3281572999747f
+constexpr float JUMP_SPEED	= 268.3281572999747f;
 extern float AirBurstDamageForce( const Vector &size, float damage, float scale );
 
 //-----------------------------------------------------------------------------

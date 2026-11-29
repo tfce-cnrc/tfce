@@ -54,7 +54,7 @@ typedef struct
 
 } timer_delta_t;
 
-#define NUM_TIMER_DELTA_ITEMS 10
+constexpr int NUM_TIMER_DELTA_ITEMS = 10;
 
 class CExLabel;
 

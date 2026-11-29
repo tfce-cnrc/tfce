@@ -18,7 +18,7 @@
 
 static CUtlDict< FilePlayerClassInfo_t*, unsigned short > m_PlayerClassInfoDatabase;
 
-#define MAX_PLAYERCLASSES	32
+constexpr int MAX_PLAYERCLASSES	= 32;
 
 #ifdef _DEBUG
 

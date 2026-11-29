@@ -40,7 +40,7 @@ public:
 typedef CHandle< CInfoLadderDismount > CInfoLadderDismountHandle;
 
 // Spawnflags
-#define SF_LADDER_DONTGETON			1			// Set for ladders that are acting as automount points, but not really ladders
+constexpr int SF_LADDER_DONTGETON			= 1;			// Set for ladders that are acting as automount points, but not really ladders
 
 //-----------------------------------------------------------------------------
 // Purpose: A player-climbable ladder

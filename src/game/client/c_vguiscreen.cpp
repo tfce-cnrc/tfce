@@ -35,7 +35,7 @@ extern vgui::IInputInternal *g_InputInternal;
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define VGUI_SCREEN_MODE_RADIUS	80
+constexpr int VGUI_SCREEN_MODE_RADIUS	= 80;
 
 //Precache the materials
 CLIENTEFFECT_REGISTER_BEGIN( PrecacheEffectVGuiScreen )

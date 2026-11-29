@@ -22,14 +22,14 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_CONSTRAINT_DISABLE_COLLISION			0x0001
-#define SF_SLIDE_LIMIT_ENDS						0x0002
-#define SF_PULLEY_RIGID							0x0002
-#define SF_LENGTH_RIGID							0x0002
-#define SF_RAGDOLL_FREEMOVEMENT					0x0002
-#define SF_CONSTRAINT_START_INACTIVE			0x0004
-#define SF_CONSTRAINT_ASSUME_WORLD_GEOMETRY		0x0008
-#define SF_CONSTRAINT_NO_CONNECT_UNTIL_ACTIVATED	0x0010	// Will only check the two attached entities at activation
+constexpr auto SF_CONSTRAINT_DISABLE_COLLISION			= 0x0001;
+constexpr auto SF_SLIDE_LIMIT_ENDS						= 0x0002;
+constexpr auto SF_PULLEY_RIGID							= 0x0002;
+constexpr auto SF_LENGTH_RIGID							= 0x0002;
+constexpr auto SF_RAGDOLL_FREEMOVEMENT					= 0x0002;
+constexpr auto SF_CONSTRAINT_START_INACTIVE			= 0x0004;
+constexpr auto SF_CONSTRAINT_ASSUME_WORLD_GEOMETRY		= 0x0008;
+constexpr auto SF_CONSTRAINT_NO_CONNECT_UNTIL_ACTIVATED	= 0x0010;	// Will only check the two attached entities at activation
 
 
 ConVar    g_debug_constraint_sounds	  ( "g_debug_constraint_sounds", "0", FCVAR_CHEAT, "Enable debug printing about constraint sounds.");

@@ -30,7 +30,7 @@ static bool GameEventLessFunc( CHLTVGameEvent const &e1, CHLTVGameEvent const &e
 	return e1.m_Tick < e2.m_Tick;
 }
 
-#define RANDOM_MAX_ELEMENTS		256
+constexpr int RANDOM_MAX_ELEMENTS		= 256;
 static int s_RndOrder[RANDOM_MAX_ELEMENTS];
 static void InitRandomOrder(int nFields)
 {

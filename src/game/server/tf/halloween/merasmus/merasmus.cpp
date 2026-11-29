@@ -1292,7 +1292,7 @@ bool CMerasmusLocomotion::ShouldCollideWith( const CBaseEntity *object ) const
 
 //---------------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------------
-#define MERASMUS_ACCELERATION 250.0f //500.0f
+constexpr float MERASMUS_ACCELERATION = 250.0f; //500.0f
 
 CMerasmusFlyingLocomotion::CMerasmusFlyingLocomotion( INextBot *bot ) : ILocomotion( bot )
 {

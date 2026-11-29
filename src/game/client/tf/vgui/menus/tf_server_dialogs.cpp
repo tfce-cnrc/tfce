@@ -18,7 +18,7 @@
 using namespace vgui;
 
 // How often the info dialog re-queries its server
-#define SERVER_INFO_REFRESH_INTERVAL	5.0f
+constexpr float SERVER_INFO_REFRESH_INTERVAL	= 5.0f;
 
 //-----------------------------------------------------------------------------
 // Purpose:

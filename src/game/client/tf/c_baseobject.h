@@ -23,7 +23,7 @@
 class C_TFPlayer;
 
 // Max Length of ID Strings
-#define MAX_ID_STRING		256
+constexpr int MAX_ID_STRING		= 256;
 
 extern mstudioevent_t *GetEventIndexForSequence( mstudioseqdesc_t &seqdesc );
 

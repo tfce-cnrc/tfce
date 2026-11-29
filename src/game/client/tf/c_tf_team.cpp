@@ -53,7 +53,7 @@ IMPLEMENT_CLIENTCLASS_DT( C_TFTeam, DT_TFTeam, CTFTeam )
 
 END_RECV_TABLE()
 
-#define TEAM_THINK_RATE 0.5f
+constexpr float TEAM_THINK_RATE = 0.5f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

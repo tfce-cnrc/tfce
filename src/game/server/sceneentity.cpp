@@ -52,25 +52,25 @@ static ConVar scene_forcecombined( "scene_forcecombined", "0", 0, "When playing 
 static ConVar scene_maxcaptionradius( "scene_maxcaptionradius", "1200", 0, "Only show closed captions if recipient is within this many units of speaking actor (0==disabled)." );
 
 // Assume sound system is 100 msec lagged (only used if we can't find snd_mixahead cvar!)
-#define SOUND_SYSTEM_LATENCY_DEFAULT ( 0.1f )
+constexpr auto SOUND_SYSTEM_LATENCY_DEFAULT = ( 0.1f );
 
 // Think every 50 msec (FIXME: Try 10hz?)
-#define SCENE_THINK_INTERVAL 0.001 // FIXME: make scene's think in concert with their npc's	
+constexpr double SCENE_THINK_INTERVAL = 0.001; // FIXME: make scene's think in concert with their npc's	
 
-#define FINDNAMEDENTITY_MAX_ENTITIES	32		// max number of entities to be considered for random entity selection in FindNamedEntity
+constexpr int FINDNAMEDENTITY_MAX_ENTITIES	= 32;		// max number of entities to be considered for random entity selection in FindNamedEntity
 
 // List of the last 5 lines of speech from NPCs for bug reports
 static recentNPCSpeech_t speechListSounds[ SPEECH_LIST_MAX_SOUNDS ] = { { 0, "", "" }, { 0, "", "" }, { 0, "", "" }, { 0, "", "" }, { 0, "", "" } };
 static int  speechListIndex = 0;
 
 // Only allow scenes to change their pitch within a range of values
-#define SCENE_MIN_PITCH	0.25f
-#define SCENE_MAX_PITCH 2.5f
+constexpr float SCENE_MIN_PITCH	= 0.25f;
+constexpr float SCENE_MAX_PITCH = 2.5f;
 
 //===========================================================================================================
 // SCENE LIST MANAGER
 //===========================================================================================================
-#define SCENE_LIST_MANAGER_MAX_SCENES	16
+constexpr int SCENE_LIST_MANAGER_MAX_SCENES	= 16;
 
 //-----------------------------------------------------------------------------
 // Purpose: Entity that manages a list of scenes

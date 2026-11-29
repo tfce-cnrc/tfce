@@ -18,14 +18,14 @@
 //-----------------------------------------------------------------------------
 // Spawnflag for CPathTrack
 //-----------------------------------------------------------------------------
-#define SF_PATH_DISABLED		0x00000001
+constexpr auto SF_PATH_DISABLED		= 0x00000001;
 //#define SF_PATH_FIREONCE		0x00000002
-#define SF_PATH_ALTREVERSE		0x00000004
-#define SF_PATH_DISABLE_TRAIN	0x00000008
-#define SF_PATH_TELEPORT		0x00000010
-#define SF_PATH_UPHILL			0x00000020
-#define SF_PATH_DOWNHILL		0x00000040
-#define SF_PATH_ALTERNATE		0x00008000
+constexpr auto SF_PATH_ALTREVERSE		= 0x00000004;
+constexpr auto SF_PATH_DISABLE_TRAIN	= 0x00000008;
+constexpr auto SF_PATH_TELEPORT		= 0x00000010;
+constexpr auto SF_PATH_UPHILL			= 0x00000020;
+constexpr auto SF_PATH_DOWNHILL		= 0x00000040;
+constexpr auto SF_PATH_ALTERNATE		= 0x00008000;
 
 
 enum TrackOrientationType_t

@@ -27,18 +27,18 @@
 //#define INTERPOLATEDVAR_PARANOID_MEASUREMENT
 
 
-#define LATCH_ANIMATION_VAR  (1<<0)		// use AnimTime as sample basis
-#define LATCH_SIMULATION_VAR (1<<1)		// use SimulationTime as sample basis
+constexpr auto LATCH_ANIMATION_VAR  = (1<<0);		// use AnimTime as sample basis
+constexpr auto LATCH_SIMULATION_VAR = (1<<1);		// use SimulationTime as sample basis
 
-#define EXCLUDE_AUTO_LATCH			(1<<2)
-#define EXCLUDE_AUTO_INTERPOLATE	(1<<3)
+constexpr auto EXCLUDE_AUTO_LATCH			= (1<<2);
+constexpr auto EXCLUDE_AUTO_INTERPOLATE	= (1<<3);
 
-#define INTERPOLATE_LINEAR_ONLY		(1<<4)	// don't do hermite interpolation
-#define INTERPOLATE_OMIT_UPDATE_LAST_NETWORKED (1<<5)
+constexpr auto INTERPOLATE_LINEAR_ONLY		= (1<<4);	// don't do hermite interpolation
+constexpr auto INTERPOLATE_OMIT_UPDATE_LAST_NETWORKED = (1<<5);
 
 
 
-#define EXTRA_INTERPOLATION_HISTORY_STORED 0.05f	// It stores this much extra interpolation history,
+constexpr float EXTRA_INTERPOLATION_HISTORY_STORED = 0.05f;	// It stores this much extra interpolation history,
 													// so you can always call Interpolate() this far
 													// in the past from your last call and be able to 
 													// get an interpolated value.

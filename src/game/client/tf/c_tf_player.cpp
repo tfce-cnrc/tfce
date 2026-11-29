@@ -271,8 +271,8 @@ BonusEffect_t g_BonusEffects[ kBonusEffect_Count ] =
 
 extern SkyBoxMaterials_t s_PyroSkyboxMaterials;
 
-#define TF_PLAYER_HEAD_LABEL_RED 0
-#define TF_PLAYER_HEAD_LABEL_BLUE 1
+constexpr int TF_PLAYER_HEAD_LABEL_RED = 0;
+constexpr int TF_PLAYER_HEAD_LABEL_BLUE = 1;
 
 CLIENTEFFECT_REGISTER_BEGIN( PrecacheInvuln )
 CLIENTEFFECT_MATERIAL( "models/effects/invulnfx_blue.vmt" )
@@ -494,7 +494,7 @@ END_RECV_TABLE()
 ConVar cl_ragdoll_physics_enable( "cl_ragdoll_physics_enable", "1", 0, "Enable/disable ragdoll physics." );
 
 // How fast a cloaked backstab victim corpse disappears (fully invisible after 0.5 seconds)
-#define TF_RAGDOLL_BACKSTAB_CLOAK_RATE	2.f
+constexpr float TF_RAGDOLL_BACKSTAB_CLOAK_RATE	= 2.f;
 
 ConVar cl_ragdoll_fade_time( "cl_ragdoll_fade_time", "15", FCVAR_CLIENTDLL );
 ConVar cl_ragdoll_forcefade( "cl_ragdoll_forcefade", "0", FCVAR_CLIENTDLL );
@@ -1350,12 +1350,12 @@ bool C_TFRagdoll::IsRagdollVisible()
 
 	return true;
 }
-#define DISSOLVE_FADE_IN_START_TIME			0.0f
-#define DISSOLVE_FADE_IN_END_TIME			1.0f
-#define DISSOLVE_FADE_OUT_MODEL_START_TIME	1.9f
-#define DISSOLVE_FADE_OUT_MODEL_END_TIME	2.0f
-#define DISSOLVE_FADE_OUT_START_TIME		2.0f
-#define DISSOLVE_FADE_OUT_END_TIME			2.0f
+constexpr float DISSOLVE_FADE_IN_START_TIME			= 0.0f;
+constexpr float DISSOLVE_FADE_IN_END_TIME			= 1.0f;
+constexpr float DISSOLVE_FADE_OUT_MODEL_START_TIME	= 1.9f;
+constexpr float DISSOLVE_FADE_OUT_MODEL_END_TIME	= 2.0f;
+constexpr float DISSOLVE_FADE_OUT_START_TIME		= 2.0f;
+constexpr float DISSOLVE_FADE_OUT_END_TIME			= 2.0f;
 
 void C_TFRagdoll::ClientThink( void )
 {
@@ -4919,15 +4919,15 @@ bool C_TFPlayer::HasBombinomiconEffectOnDeath( void )
 }
 
 
-#define	TF_TAUNT_PITCH	0
-#define TF_TAUNT_YAW	1
-#define TF_TAUNT_DIST	2
+constexpr int TF_TAUNT_PITCH	= 0;
+constexpr int TF_TAUNT_YAW	= 1;
+constexpr int TF_TAUNT_DIST	= 2;
 
-#define TF_TAUNT_MAXYAW		135
-#define TF_TAUNT_MINYAW		-135
-#define TF_TAUNT_MAXPITCH	90
-#define TF_TAUNT_MINPITCH	0
-#define TF_TAUNT_IDEALLAG	4.0f
+constexpr int TF_TAUNT_MAXYAW		= 135;
+constexpr int TF_TAUNT_MINYAW		= -135;
+constexpr int TF_TAUNT_MAXPITCH	= 90;
+constexpr int TF_TAUNT_MINPITCH	= 0;
+constexpr float TF_TAUNT_IDEALLAG	= 4.0f;
 
 static Vector TF_TAUNTCAM_HULL_MIN( -9.0f, -9.0f, -9.0f );
 static Vector TF_TAUNTCAM_HULL_MAX( 9.0f, 9.0f, 9.0f );
@@ -5659,8 +5659,8 @@ void C_TFPlayer::UpdateLookAt( void )
 //-----------------------------------------------------------------------------
 // Purpose: Try to steer away from any players and objects we might interpenetrate
 //-----------------------------------------------------------------------------
-#define TF_AVOID_MAX_RADIUS_SQR		5184.0f			// Based on player extents and max buildable extents.
-#define TF_OO_AVOID_MAX_RADIUS_SQR	0.00019f
+constexpr float TF_AVOID_MAX_RADIUS_SQR		= 5184.0f;			// Based on player extents and max buildable extents.
+constexpr float TF_OO_AVOID_MAX_RADIUS_SQR	= 0.00019f;
 
 ConVar tf_max_separation_force ( "tf_max_separation_force", "256", FCVAR_DEVELOPMENTONLY );
 
@@ -8406,8 +8406,8 @@ void C_TFPlayer::Simulate( void )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-#define PLAYER_HALFWIDTH	 10
-#define SURFACE_SNOW		 91
+constexpr int PLAYER_HALFWIDTH	 = 10;
+constexpr int SURFACE_SNOW		 = 91;
 void C_TFPlayer::FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options )
 {
 	if ( event == 7001 )

@@ -23,8 +23,8 @@ class CIKContext;
 class KeyValues;
 FORWARD_DECLARE_HANDLE( memhandle_t );
 
-#define	BCF_NO_ANIMATION_SKIP	( 1 << 0 )	// Do not allow PVS animation skipping (mostly for attachments being critical to an entity)
-#define	BCF_IS_IN_SPAWN			( 1 << 1 )	// Is currently inside of spawn, always evaluate animations
+constexpr auto BCF_NO_ANIMATION_SKIP	= ( 1 << 0 );	// Do not allow PVS animation skipping (mostly for attachments being critical to an entity)
+constexpr auto BCF_IS_IN_SPAWN			= ( 1 << 1 );	// Is currently inside of spawn, always evaluate animations
 
 class CBaseAnimating : public CBaseEntity
 {
@@ -549,15 +549,15 @@ EXTERN_SEND_TABLE(DT_BaseAnimating);
 
 
 
-#define ANIMATION_SEQUENCE_BITS			12	// 4096 sequences
-#define ANIMATION_SKIN_BITS				10	// 1024 body skin selections FIXME: this seems way high
-#define ANIMATION_BODY_BITS				32	// body combinations
-#define ANIMATION_HITBOXSET_BITS		2	// hit box sets 
+constexpr int ANIMATION_SEQUENCE_BITS			= 12;	// 4096 sequences
+constexpr int ANIMATION_SKIN_BITS				= 10;	// 1024 body skin selections FIXME: this seems way high
+constexpr int ANIMATION_BODY_BITS				= 32;	// body combinations
+constexpr int ANIMATION_HITBOXSET_BITS		= 2;	// hit box sets 
 #if defined( TF_DLL )
-#define ANIMATION_POSEPARAMETER_BITS	8	// pose parameter resolution
+constexpr int ANIMATION_POSEPARAMETER_BITS	= 8;	// pose parameter resolution
 #else
-#define ANIMATION_POSEPARAMETER_BITS	11	// pose parameter resolution
+constexpr int ANIMATION_POSEPARAMETER_BITS	= 11;	// pose parameter resolution
 #endif
-#define ANIMATION_PLAYBACKRATE_BITS		8	// default playback rate, only used on leading edge detect sequence changes
+constexpr int ANIMATION_PLAYBACKRATE_BITS		= 8;	// default playback rate, only used on leading edge detect sequence changes
 
 #endif // BASEANIMATING_H

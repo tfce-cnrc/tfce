@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#define WATER_BULLET_BUBBLES_PER_INCH 0.05f
+constexpr float WATER_BULLET_BUBBLES_PER_INCH = 0.05f;
 
 //=========================================================
 //=========================================================

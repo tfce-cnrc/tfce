@@ -22,11 +22,11 @@
 #define CTFProjectile_EnergyRing C_TFProjectile_EnergyRing
 #endif
 
-#define BISON_PROJECTILE_SPEED		1200.f
-#define BISON_HIT_HALF_WIDTH		4.f	// Bison projectiles hit players this far to either side...
-#define BISON_HIT_HALF_HEIGHT		4.f	// ...and this far above and below
-#define POMSON_PROJECTILE_SPEED		1800.f
-#define POMSON_PROJECTILE_LENGTH	200.f	// Pomson projectiles hit anything crossing this far behind their head
+constexpr float BISON_PROJECTILE_SPEED		= 1200.f;
+constexpr float BISON_HIT_HALF_WIDTH		= 4.f;	// Bison projectiles hit players this far to either side...
+constexpr float BISON_HIT_HALF_HEIGHT		= 4.f;	// ...and this far above and below
+constexpr float POMSON_PROJECTILE_SPEED		= 1800.f;
+constexpr float POMSON_PROJECTILE_LENGTH	= 200.f;	// Pomson projectiles hit anything crossing this far behind their head
 
 class CTFProjectile_EnergyRing : public CTFBaseProjectile
 {

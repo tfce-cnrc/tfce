@@ -742,8 +742,8 @@ Vector CAI_BaseActor::EyePosition( )
 }
 
 
-#define MIN_LOOK_TARGET_DIST 1.0f
-#define MAX_FULL_LOOK_TARGET_DIST 10.0f
+constexpr float MIN_LOOK_TARGET_DIST = 1.0f;
+constexpr float MAX_FULL_LOOK_TARGET_DIST = 10.0f;
 
 //-----------------------------------------------------------------------------
 // Purpose: Returns true if target is in legal range of eye movement for the current head position

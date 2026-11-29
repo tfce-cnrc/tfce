@@ -16,7 +16,7 @@
 #endif
 
 // Time holstered before the clip is passively reloaded, matching the reload animation
-#define SYRINGEGUN_PASSIVE_RELOAD_TIME	1.6f
+constexpr float SYRINGEGUN_PASSIVE_RELOAD_TIME	= 1.6f;
 
 //=============================================================================
 //

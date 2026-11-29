@@ -14,8 +14,8 @@
 
 #include "shareddefs.h"
 
-#define MAX_COMMAND_LENGTH 64
-#define MAX_CREATE_ERROR_STRING 96
+constexpr int MAX_COMMAND_LENGTH = 64;
+constexpr int MAX_CREATE_ERROR_STRING = 96;
 
 struct VoteParams_t
 {

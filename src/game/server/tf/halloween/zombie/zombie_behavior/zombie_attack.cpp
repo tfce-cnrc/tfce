@@ -14,7 +14,7 @@
 #include "zombie_attack.h"
 #include "zombie_special_attack.h"
 
-#define ZOMBIE_CHASE_MIN_DURATION 3.0f
+constexpr float ZOMBIE_CHASE_MIN_DURATION = 3.0f;
 
 ConVar tf_halloween_zombie_damage( "tf_halloween_zombie_damage", "10", FCVAR_CHEAT, "How much damage a zombie melee hit does." );
 

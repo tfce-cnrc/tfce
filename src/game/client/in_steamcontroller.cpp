@@ -114,9 +114,9 @@ void CInput::ApplySteamControllerCameraMove( QAngle& viewangles, CUserCmd *cmd, 
 	cmd->mousedy = (int)vecPosition.y;
 }
 
-#define CONTROLLER_ACTION_FLAGS_NONE 0
-#define CONTROLLER_ACTION_FLAGS_STOPS_TAUNT ( 1 << 0 )
-#define CONTROLLER_ACTION_FLAGS_NEEDS_DEBOUNCE ( 1 << 1 )
+constexpr int CONTROLLER_ACTION_FLAGS_NONE = 0;
+constexpr auto CONTROLLER_ACTION_FLAGS_STOPS_TAUNT = ( 1 << 0 );
+constexpr auto CONTROLLER_ACTION_FLAGS_NEEDS_DEBOUNCE = ( 1 << 1 );
 		
 struct ControllerDigitalActionToCommand
 {

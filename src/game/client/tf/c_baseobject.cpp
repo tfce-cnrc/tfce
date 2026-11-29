@@ -39,7 +39,7 @@
 // forward declarations
 void ToolFramework_RecordMaterialParams( IMaterial *pMaterial );
 
-#define MAX_VISIBLE_BUILDPOINT_DISTANCE		(400 * 400)
+constexpr auto MAX_VISIBLE_BUILDPOINT_DISTANCE		= (400 * 400);
 
 // Remove aliasing of name due to shared code
 #undef CBaseObject
@@ -295,8 +295,8 @@ void C_BaseObject::SetDormant( bool bDormant )
 	//ENTITY_PANEL_ACTIVATE( "analyzed_object", !bDormant );
 }
 
-#define TF_OBJ_BODYGROUPTURNON			1
-#define TF_OBJ_BODYGROUPTURNOFF			0
+constexpr int TF_OBJ_BODYGROUPTURNON			= 1;
+constexpr int TF_OBJ_BODYGROUPTURNOFF			= 0;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

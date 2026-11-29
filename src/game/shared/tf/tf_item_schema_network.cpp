@@ -150,8 +150,8 @@ static bool s_bCompressedSchemaValid = false;
 // download a few times per connection. A client that needs the schema downloads it
 // once and reconnects.
 static ConVar tf_item_schema_send_rate( "tf_item_schema_send_rate", "131072", FCVAR_NONE, "Bytes per second of compressed item schema sent to each downloading client.", true, TF_ITEM_SCHEMA_WINDOW_SIZE, false, 0.0f );
-#define TF_ITEM_SCHEMA_MAX_STARTS		3		// Downloads a client may start per connection
-#define TF_ITEM_SCHEMA_RESTART_DELAY	2.0		// Seconds between starts
+constexpr int TF_ITEM_SCHEMA_MAX_STARTS		= 3;		// Downloads a client may start per connection
+constexpr double TF_ITEM_SCHEMA_RESTART_DELAY	= 2.0;		// Seconds between starts
 
 // Progress of each player's download
 struct SItemSchemaTransfer
@@ -363,8 +363,8 @@ void TF_ResetItemSchemaTransfer( CTFPlayer *pPlayer )
 //=============================================================================
 
 #define TF_ITEM_SCHEMA_CACHE_DIR		"cache/item_schemas"
-#define TF_ITEM_SCHEMA_MAX_SIZE			( 64 * 1024 * 1024 )	// Largest schema we'll decompress
-#define TF_ITEM_SCHEMA_DOWNLOAD_TIMEOUT	30.0					// Seconds without progress before giving up
+constexpr auto TF_ITEM_SCHEMA_MAX_SIZE			= ( 64 * 1024 * 1024 );	// Largest schema we'll decompress
+constexpr double TF_ITEM_SCHEMA_DOWNLOAD_TIMEOUT	= 30.0;					// Seconds without progress before giving up
 
 static bool s_bServerSchemaPending = false;		// A received schema waits for the next level init
 static bool s_bUsingServerSchema = false;		// We're running a schema a server sent us

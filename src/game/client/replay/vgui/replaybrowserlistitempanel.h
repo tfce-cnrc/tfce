@@ -206,7 +206,7 @@ public:
 	Panel			*m_pUnconvertedBg;
 };
 
-#define OLDER_MOVIES_COLLECTION		-2
+constexpr int OLDER_MOVIES_COLLECTION		= -2;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

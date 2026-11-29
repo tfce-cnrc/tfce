@@ -23,7 +23,7 @@ enum
 	TTYPE_EXIT,
 };
 
-#define TELEPORTER_MAX_HEALTH	150
+constexpr int TELEPORTER_MAX_HEALTH	= 150;
 
 // ------------------------------------------------------------------------ //
 // Base Teleporter object

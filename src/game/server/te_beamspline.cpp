@@ -16,7 +16,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define MAX_SPLINE_POINTS 16
+constexpr int MAX_SPLINE_POINTS = 16;
 //-----------------------------------------------------------------------------
 // Purpose: Dispatches beam spline tempentity
 //-----------------------------------------------------------------------------

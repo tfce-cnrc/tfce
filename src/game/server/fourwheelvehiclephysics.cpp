@@ -22,16 +22,16 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define STICK_EXTENTS	400.0f
+constexpr float STICK_EXTENTS	= 400.0f;
 
 
-#define DUST_SPEED			5		// speed at which dust starts
-#define REAR_AXLE			1		// indexes of axlex
-#define	FRONT_AXLE			0
-#define MAX_GUAGE_SPEED		100.0	// 100 mph is max speed shown on guage
+constexpr int DUST_SPEED			= 5;		// speed at which dust starts
+constexpr int REAR_AXLE			= 1;		// indexes of axlex
+constexpr int FRONT_AXLE			= 0;
+constexpr double MAX_GUAGE_SPEED		= 100.0;	// 100 mph is max speed shown on guage
 
-#define BRAKE_MAX_VALUE				1.0f
-#define BRAKE_BACK_FORWARD_SCALAR	2.0f
+constexpr float BRAKE_MAX_VALUE				= 1.0f;
+constexpr float BRAKE_BACK_FORWARD_SCALAR	= 2.0f;
 
 ConVar r_vehicleBrakeRate( "r_vehicleBrakeRate", "1.5", FCVAR_CHEAT );
 

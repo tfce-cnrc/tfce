@@ -40,8 +40,8 @@ const int DT_RIGHT = 3;
 #define G15_RESOURCE_FILE "resource/g15.res"
 #define G15_MODULE_NAME "bin/g15.dll"
 
-#define SMALL_ITEM_HEIGHT	10
-#define G15_DEFAULT_MAX_CHAT_HISTORY 4
+constexpr int SMALL_ITEM_HEIGHT	= 10;
+constexpr int G15_DEFAULT_MAX_CHAT_HISTORY = 4;
 
 CLCD gLCD;
 IHudLCD *hudlcd = &gLCD;

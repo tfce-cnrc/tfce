@@ -22,42 +22,42 @@
 // and as the dwPropertyId value in the XUSER_PROPERTY structure.
 //
 
-#define PROPERTY_CAPS_OWNED                         0x10000000
-#define PROPERTY_CAPS_TOTAL                         0x10000001
-#define PROPERTY_PLAYER_TEAM_SCORE                  0x10000002
-#define PROPERTY_OPPONENT_TEAM_SCORE                0x10000003
-#define PROPERTY_FLAG_CAPTURE_LIMIT                 0x1000000B
-#define PROPERTY_NUMBER_OF_ROUNDS                   0x1000000C
-#define PROPERTY_GAME_SIZE                          0x1000000D
-#define PROPERTY_AUTOBALANCE                        0x1000000E
-#define PROPERTY_PRIVATE_SLOTS                      0x1000000F
-#define PROPERTY_MAX_GAME_TIME                      0x10000010
-#define PROPERTY_NUMBER_OF_KILLS                    0x10000011
-#define PROPERTY_DAMAGE_DEALT                       0x10000012
-#define PROPERTY_PLAY_TIME                          0x10000013
-#define PROPERTY_POINT_CAPTURES                     0x10000014
-#define PROPERTY_POINT_DEFENSES                     0x10000015
-#define PROPERTY_DOMINATIONS                        0x10000016
-#define PROPERTY_REVENGE                            0x10000017
-#define PROPERTY_BUILDINGS_DESTROYED                0x10000019
-#define PROPERTY_HEADSHOTS                          0x1000001A
-#define PROPERTY_HEALTH_POINTS_HEALED               0x1000001B
-#define PROPERTY_INVULNS                            0x1000001C
-#define PROPERTY_KILL_ASSISTS                       0x1000001D
-#define PROPERTY_BACKSTABS                          0x1000001E
-#define PROPERTY_HEALTH_POINTS_LEACHED              0x1000001F
-#define PROPERTY_BUILDINGS_BUILT                    0x10000020
-#define PROPERTY_SENTRY_KILLS                       0x10000021
-#define PROPERTY_TELEPORTS                          0x10000022
-#define PROPERTY_KILLS                              0x10000023
-#define PROPERTY_NUMBER_OF_TEAMS                    0x10000025
-#define PROPERTY_TEAM_RED                           0x10000026
-#define PROPERTY_TEAM_BLUE                          0x10000027
-#define PROPERTY_TEAM_SPECTATOR                     0x10000028
-#define PROPERTY_TEAM                               0x10000029
-#define PROPERTY_WIN_LIMIT                          0x1000002A
-#define PROPERTY_RANKING_TEST                       0x2000000A
-#define PROPERTY_POINTS_SCORED                      0x20000018
+constexpr auto PROPERTY_CAPS_OWNED                         = 0x10000000;
+constexpr auto PROPERTY_CAPS_TOTAL                         = 0x10000001;
+constexpr auto PROPERTY_PLAYER_TEAM_SCORE                  = 0x10000002;
+constexpr auto PROPERTY_OPPONENT_TEAM_SCORE                = 0x10000003;
+constexpr auto PROPERTY_FLAG_CAPTURE_LIMIT                 = 0x1000000B;
+constexpr auto PROPERTY_NUMBER_OF_ROUNDS                   = 0x1000000C;
+constexpr auto PROPERTY_GAME_SIZE                          = 0x1000000D;
+constexpr auto PROPERTY_AUTOBALANCE                        = 0x1000000E;
+constexpr auto PROPERTY_PRIVATE_SLOTS                      = 0x1000000F;
+constexpr auto PROPERTY_MAX_GAME_TIME                      = 0x10000010;
+constexpr auto PROPERTY_NUMBER_OF_KILLS                    = 0x10000011;
+constexpr auto PROPERTY_DAMAGE_DEALT                       = 0x10000012;
+constexpr auto PROPERTY_PLAY_TIME                          = 0x10000013;
+constexpr auto PROPERTY_POINT_CAPTURES                     = 0x10000014;
+constexpr auto PROPERTY_POINT_DEFENSES                     = 0x10000015;
+constexpr auto PROPERTY_DOMINATIONS                        = 0x10000016;
+constexpr auto PROPERTY_REVENGE                            = 0x10000017;
+constexpr auto PROPERTY_BUILDINGS_DESTROYED                = 0x10000019;
+constexpr auto PROPERTY_HEADSHOTS                          = 0x1000001A;
+constexpr auto PROPERTY_HEALTH_POINTS_HEALED               = 0x1000001B;
+constexpr auto PROPERTY_INVULNS                            = 0x1000001C;
+constexpr auto PROPERTY_KILL_ASSISTS                       = 0x1000001D;
+constexpr auto PROPERTY_BACKSTABS                          = 0x1000001E;
+constexpr auto PROPERTY_HEALTH_POINTS_LEACHED              = 0x1000001F;
+constexpr auto PROPERTY_BUILDINGS_BUILT                    = 0x10000020;
+constexpr auto PROPERTY_SENTRY_KILLS                       = 0x10000021;
+constexpr auto PROPERTY_TELEPORTS                          = 0x10000022;
+constexpr auto PROPERTY_KILLS                              = 0x10000023;
+constexpr auto PROPERTY_NUMBER_OF_TEAMS                    = 0x10000025;
+constexpr auto PROPERTY_TEAM_RED                           = 0x10000026;
+constexpr auto PROPERTY_TEAM_BLUE                          = 0x10000027;
+constexpr auto PROPERTY_TEAM_SPECTATOR                     = 0x10000028;
+constexpr auto PROPERTY_TEAM                               = 0x10000029;
+constexpr auto PROPERTY_WIN_LIMIT                          = 0x1000002A;
+constexpr auto PROPERTY_RANKING_TEST                       = 0x2000000A;
+constexpr auto PROPERTY_POINTS_SCORED                      = 0x20000018;
 
 struct StatMap_t
 {

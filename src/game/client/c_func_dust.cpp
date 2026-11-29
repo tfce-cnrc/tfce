@@ -38,7 +38,7 @@ END_RECV_TABLE()
 // ------------------------------------------------------------------------------------ //
 // CDustEffect implementation.
 // ------------------------------------------------------------------------------------ //
-#define DUST_ACCEL 50
+constexpr int DUST_ACCEL = 50;
 
 
 void CDustEffect::RenderParticles( CParticleRenderIterator *pIterator )

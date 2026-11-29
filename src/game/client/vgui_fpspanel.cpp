@@ -72,7 +72,7 @@ private:
 	float			m_lastBatteryPercent;
 };
 
-#define FPS_PANEL_WIDTH 300
+constexpr int FPS_PANEL_WIDTH = 300;
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -463,8 +463,8 @@ private:
 	void			SpewItem( const RecentPeaks_t& item );
 };
 
-#define IO_PANEL_WIDTH		400
-#define IO_DECAY_FRAC		0.95f
+constexpr int IO_PANEL_WIDTH		= 400;
+constexpr float IO_DECAY_FRAC		= 0.95f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

@@ -26,7 +26,7 @@
 
 ConVar tf_double_donk_window( "tf_double_donk_window", "0.5", FCVAR_CHEAT | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "How long after an impact from a cannonball that an explosion will count as a double-donk." );
 
-#define TF_TUBE_COUNT 6
+constexpr int TF_TUBE_COUNT = 6;
 
 // X is time as a fraction of cProceduralBarrelRotationTime, which is in seconds.
 // Y is rotation in degrees
@@ -80,9 +80,9 @@ BEGIN_DATADESC( CTFGrenadeLauncher )
 END_DATADESC()
 #endif
 
-#define TF_GRENADE_LAUNCER_MIN_VEL 1200
+constexpr int TF_GRENADE_LAUNCER_MIN_VEL = 1200;
 
-#define TF_DETONATE_MODE_AIR		2
+constexpr int TF_DETONATE_MODE_AIR		= 2;
 
 #define TF_WEAPON_CANNON_CHARGE_SOUND			"Weapon_LooseCannon.Charge"
 

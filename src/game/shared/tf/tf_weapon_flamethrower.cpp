@@ -133,18 +133,18 @@ ConVar tf_airblast_cray_pitch_control( "tf_airblast_cray_pitch_control", "0", FC
 #include "tier0/memdbgon.h"
 
 // position of end of muzzle relative to shoot position
-#define TF_FLAMETHROWER_MUZZLEPOS_FORWARD		70.0f
-#define TF_FLAMETHROWER_MUZZLEPOS_RIGHT			12.0f
-#define TF_FLAMETHROWER_MUZZLEPOS_UP			-12.0f
+constexpr float TF_FLAMETHROWER_MUZZLEPOS_FORWARD		= 70.0f;
+constexpr float TF_FLAMETHROWER_MUZZLEPOS_RIGHT			= 12.0f;
+constexpr float TF_FLAMETHROWER_MUZZLEPOS_UP			= -12.0f;
 
-#define TF_FLAMETHROWER_AMMO_PER_SECOND_PRIMARY_ATTACK		14.0f
+constexpr float TF_FLAMETHROWER_AMMO_PER_SECOND_PRIMARY_ATTACK		= 14.0f;
 
-#define TF_FLAMETHROWER_FLAME_COOLDOWN_TIME		0.2f	// Time from the end of one flame burst to the start of the next
-#define TF_FLAMETHROWER_AIRBLAST_REFIRE_TIME	1.1f	// Time between airblasts
-#define TF_FLAMETHROWER_AIRBLAST_TO_FIRE_TIME	0.7f	// Time from an airblast to the next flame burst
+constexpr float TF_FLAMETHROWER_FLAME_COOLDOWN_TIME		= 0.2f;	// Time from the end of one flame burst to the start of the next
+constexpr float TF_FLAMETHROWER_AIRBLAST_REFIRE_TIME	= 1.1f;	// Time between airblasts
+constexpr float TF_FLAMETHROWER_AIRBLAST_TO_FIRE_TIME	= 0.7f;	// Time from an airblast to the next flame burst
 
-#define TF_FLAMETHROWER_HITACCURACY_MED			40.0f
-#define TF_FLAMETHROWER_HITACCURACY_HIGH		60.0f
+constexpr float TF_FLAMETHROWER_HITACCURACY_MED			= 40.0f;
+constexpr float TF_FLAMETHROWER_HITACCURACY_HIGH		= 60.0f;
 
 //-----------------------------------------------------------------------------
 

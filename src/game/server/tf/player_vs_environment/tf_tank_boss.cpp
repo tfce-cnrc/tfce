@@ -10,8 +10,8 @@
 #include "logicrelay.h"
 
 
-#define TANK_DAMAGE_MODEL_COUNT 4
-#define TANK_DEFAULT_HEALTH 1000
+constexpr int TANK_DAMAGE_MODEL_COUNT = 4;
+constexpr int TANK_DEFAULT_HEALTH = 1000;
 
 
 static const char *s_TankModel[ TANK_DAMAGE_MODEL_COUNT ] =
@@ -27,7 +27,7 @@ static const char *s_TankModel[ TANK_DAMAGE_MODEL_COUNT ] =
 #define TANK_BOMB				"models/bots/boss_bot/bomb_mechanism.mdl"
 #define TANK_DESTRUCTION		"models/bots/boss_bot/boss_tank_part1_destruction.mdl"
 
-#define MVM_DESTROY_TANK_QUICKLY_TIME 25.0f
+constexpr float MVM_DESTROY_TANK_QUICKLY_TIME = 25.0f;
 
 float CTFTankBoss::m_flLastTankAlert = 0.0f;
 
@@ -962,7 +962,7 @@ void CTFTankBoss::Explode( void )
 		}
 	}
 }
-#define TANK_PING_TIME 5.0
+constexpr double TANK_PING_TIME = 5.0;
 void CTFTankBoss::UpdatePingSound( void )
 {
 	if( gpGlobals->curtime - m_flLastPingTime >= TANK_PING_TIME )

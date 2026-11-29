@@ -33,7 +33,7 @@ struct touchlink_t
 };
 
 // means this touchlink is managed external to the main physics system
-#define TOUCHSTAMP_EVENT_DRIVEN		-1
+constexpr int TOUCHSTAMP_EVENT_DRIVEN		= -1;
 
 
 #endif // TOUCHLINK_H

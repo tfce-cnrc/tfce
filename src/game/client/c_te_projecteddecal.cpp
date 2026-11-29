@@ -18,7 +18,7 @@
 #include "tier0/memdbgon.h"
 
 // UNDONE:  Get rid of this?
-#define FDECAL_PERMANENT			0x01
+constexpr auto FDECAL_PERMANENT			= 0x01;
 
 //-----------------------------------------------------------------------------
 // Purpose: Projected Decal TE

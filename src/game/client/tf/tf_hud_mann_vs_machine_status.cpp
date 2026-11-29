@@ -28,13 +28,13 @@ extern const ConVar *sv_cheats;
 extern ConVar cl_hud_minmode;
 
 
-#define VICTORY_SPLASH_TIME			1.0f
-#define CREDITS_COLLECTED_TIME		2.0f
-#define CREDITS_MISSED_TIME			1.0f
-#define CREDITS_BONUS_TIME			0.5f
-#define RATING_LABEL_TIME			0.5f
-#define RATING_SCORE_TIME			0.5f
-#define WAIT_TIME					12.0f
+constexpr float VICTORY_SPLASH_TIME			= 1.0f;
+constexpr float CREDITS_COLLECTED_TIME		= 2.0f;
+constexpr float CREDITS_MISSED_TIME			= 1.0f;
+constexpr float CREDITS_BONUS_TIME			= 0.5f;
+constexpr float RATING_LABEL_TIME			= 0.5f;
+constexpr float RATING_SCORE_TIME			= 0.5f;
+constexpr float WAIT_TIME					= 12.0f;
 
 // String constants that match variable names in .res files
 #define CREDITS_COLLECTED_STR		"creditscollected"

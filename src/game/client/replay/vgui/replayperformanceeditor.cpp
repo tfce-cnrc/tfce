@@ -68,16 +68,16 @@ ConVar replay_replayeditor_rewindmsgcounter( "replay_replayeditor_rewindmsgcount
 
 //-----------------------------------------------------------------------------
 
-#define MAX_TIP_DISPLAYS		1
+constexpr int MAX_TIP_DISPLAYS		= 1;
 
 //-----------------------------------------------------------------------------
 
-#define TIMESCALE_MIN			0.01f
-#define TIMESCALE_MAX			3.0f
+constexpr float TIMESCALE_MIN			= 0.01f;
+constexpr float TIMESCALE_MAX			= 3.0f;
 
 //-----------------------------------------------------------------------------
 
-#define SLIDER_RANGE_MAX		10000.0f
+constexpr float SLIDER_RANGE_MAX		= 10000.0f;
 
 //-----------------------------------------------------------------------------
 
@@ -882,7 +882,7 @@ DECLARE_BUILD_FACTORY_DEFAULT_TEXT( CReplayButton, CExImageButton );
 
 //-----------------------------------------------------------------------------
 
-#define MAX_FF_RAMP_TIME		8.0f	// The amount of time until we ramp to max scale value.
+constexpr float MAX_FF_RAMP_TIME		= 8.0f;	// The amount of time until we ramp to max scale value.
 
 class CReplayEditorFastForwardButton : public CReplayButton
 {

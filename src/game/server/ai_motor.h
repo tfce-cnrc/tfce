@@ -26,8 +26,8 @@ class CAI_PlaneSolver;
 class CAI_MoveProbe;
 class CAI_Navigator;
 
-#define AI_CALC_YAW_SPEED -1
-#define AI_KEEP_YAW_SPEED -2
+constexpr int AI_CALC_YAW_SPEED = -1;
+constexpr int AI_KEEP_YAW_SPEED = -2;
 
 //-----------------------------------------------------------------------------
 

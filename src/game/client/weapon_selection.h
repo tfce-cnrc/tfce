@@ -18,10 +18,10 @@ class C_BasePlayer;
 extern ConVar hud_fastswitch;
 
 // weapon switch types for Convar hud_fastswitch
-#define HUDTYPE_BUCKETS					0	// PC buckets
-#define HUDTYPE_FASTSWITCH				1	// PC fastswitch
-#define	HUDTYPE_PLUS					2	// console buckets
-#define HUDTYPE_CAROUSEL				3	// console carousel scroll
+constexpr int HUDTYPE_BUCKETS					= 0;	// PC buckets
+constexpr int HUDTYPE_FASTSWITCH				= 1;	// PC fastswitch
+constexpr int HUDTYPE_PLUS					= 2;	// console buckets
+constexpr int HUDTYPE_CAROUSEL				= 3;	// console carousel scroll
 
 //-----------------------------------------------------------------------------
 // Purpose: Base class for tf2 & hl2 weapon selection hud elements

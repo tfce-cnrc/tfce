@@ -15,7 +15,7 @@
 	#include "particle_parse.h"
 #endif
 
-#define TF_SOULS_TIMEOUT		10.0f		// How long before dropped souls disappear
+constexpr float TF_SOULS_TIMEOUT		= 10.0f;		// How long before dropped souls disappear
 
 LINK_ENTITY_TO_CLASS( halloween_souls_pack, CHalloweenSoulPack );
 PRECACHE_REGISTER( halloween_souls_pack );

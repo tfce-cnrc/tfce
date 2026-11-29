@@ -32,15 +32,15 @@ class KeyValues;
 class CTFPlayer;
 
 #define TF_ITEM_SCHEMA_TABLE_NAME		"ItemSchema"
-#define TF_ITEM_SCHEMA_TABLE_SIZE		4			// Must be a power of two
+constexpr int TF_ITEM_SCHEMA_TABLE_SIZE		= 4;			// Must be a power of two
 #define TF_ITEM_SCHEMA_HEADER_NAME		"header"
 
 #define TF_ITEM_SCHEMA_MESSAGE			"ItemSchemaData"
 #define TF_ITEM_SCHEMA_ACK_COMMAND		"item_schema_ack"
-#define TF_ITEM_SCHEMA_CHUNK_SIZE		240			// Bytes of compressed schema per user message (255 max with our fields)
+constexpr int TF_ITEM_SCHEMA_CHUNK_SIZE		= 240;			// Bytes of compressed schema per user message (255 max with our fields)
 #define TF_ITEM_SCHEMA_WINDOW_SIZE		( TF_ITEM_SCHEMA_CHUNK_SIZE * 64 )	// Bytes sent per acknowledgement
 
-#define TF_ITEM_SCHEMA_DIGEST_SIZE		32			// SHA-256
+constexpr int TF_ITEM_SCHEMA_DIGEST_SIZE		= 32;			// SHA-256
 
 struct SItemSchemaNetHeader
 {

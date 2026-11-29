@@ -29,7 +29,7 @@
 
 #include "props_shared.h"
 
-#define RD_POINTS_STOLEN_PER_TICK 2
+constexpr int RD_POINTS_STOLEN_PER_TICK = 2;
 
 //-----------------------------------------------------------------------------
 class CTFRobotDestruction_RobotSpawn : public CBaseEntity

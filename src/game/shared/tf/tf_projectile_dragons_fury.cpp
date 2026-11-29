@@ -40,7 +40,7 @@ ConVar tf_fireball_burning_bonus( "tf_fireball_burning_bonus", "2", FCVAR_REPLIC
 ConVar tf_fireball_max_lifetime( "tf_fireball_max_lifetime", "0.5", FCVAR_REPLICATED | FCVAR_CHEAT );
 
 // Damage multiplier against buildings and anything else that can't burn
-#define TF_FIREBALL_NONPLAYER_DAMAGE_MULT	2.f
+constexpr float TF_FIREBALL_NONPLAYER_DAMAGE_MULT	= 2.f;
 
 
 class CTFProjectile_BallOfFire : public CTFProjectile_Rocket

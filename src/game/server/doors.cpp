@@ -93,9 +93,9 @@ IMPLEMENT_SERVERCLASS_ST(CBaseDoor, DT_BaseDoor)
 	SendPropFloat	(SENDINFO(m_flWaveHeight),		8,	SPROP_ROUNDUP,	0.0f,	8.0f),
 END_SEND_TABLE()
 
-#define DOOR_SENTENCEWAIT	6
-#define DOOR_SOUNDWAIT		1
-#define BUTTON_SOUNDWAIT	0.5
+constexpr int DOOR_SENTENCEWAIT	= 6;
+constexpr int DOOR_SOUNDWAIT		= 1;
+constexpr double BUTTON_SOUNDWAIT	= 0.5;
 
 
 //-----------------------------------------------------------------------------

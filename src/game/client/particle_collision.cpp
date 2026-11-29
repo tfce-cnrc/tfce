@@ -14,12 +14,12 @@
 #define	__DEBUG_PARTICLE_COLLISION_RETEST			1
 
 #define	__DEBUG_PARTICLE_COLLISION_OVERLAY			0
-#define	__DEBUG_PARTICLE_COLLISION_OVERLAY_LIFETIME	0.1f
+constexpr float __DEBUG_PARTICLE_COLLISION_OVERLAY_LIFETIME	= 0.1f;
 
-#define	NUM_DISCREET_STEPS		8.0f
-#define	NUM_SIMULATION_SECONDS	2.0f
+constexpr float NUM_DISCREET_STEPS		= 8.0f;
+constexpr float NUM_SIMULATION_SECONDS	= 2.0f;
 
-#define	COLLISION_EPSILON		0.01f
+constexpr float COLLISION_EPSILON		= 0.01f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

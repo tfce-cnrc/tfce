@@ -14,7 +14,7 @@
 LINK_ENTITY_TO_CLASS( func_changeclass, CChangeClassZone );
 
 #define TF_CHANGECLASS_SOUND				"ChangeClass.Touch"
-#define TF_CHANGECLASS_NEXT_USE_TIME		10.0f
+constexpr float TF_CHANGECLASS_NEXT_USE_TIME		= 10.0f;
 
 //=============================================================================
 //

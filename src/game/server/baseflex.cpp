@@ -34,7 +34,7 @@ static ConVar scene_showunlock( "scene_showunlock", "0", FCVAR_ARCHIVE, "Show wh
 // static ConVar scene_checktagposition( "scene_checktagposition", "0", FCVAR_ARCHIVE, "When playing back a choreographed scene, check the current position of the tags relative to where they were authored." );
 
 // Fake layer # to force HandleProcessSceneEvent to actually allocate the layer during npc think time instead of in between.
-#define REQUEST_DEFERRED_LAYER_ALLOCATION	-2
+constexpr int REQUEST_DEFERRED_LAYER_ALLOCATION	= -2;
 
 extern bool g_bClientFlex;
 

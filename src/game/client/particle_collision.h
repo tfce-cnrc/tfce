@@ -20,7 +20,7 @@
 #include "particles_simple.h"
 #include "particlemgr.h"
 
-#define	MAX_COLLISION_PLANES	6
+constexpr int MAX_COLLISION_PLANES	= 6;
 
 //
 // CBaseSimpleCollision

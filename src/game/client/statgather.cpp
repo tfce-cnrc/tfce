@@ -13,8 +13,8 @@
 #include "tier0/memdbgon.h"
 
 
-#define STATS_WINDOW_SIZE ( 60 * 10 )						// # of records to hold
-#define STATS_RECORD_INTERVAL 1								// # of seconds between data grabs. 2 * 300 = every 10 minutes
+constexpr auto STATS_WINDOW_SIZE = ( 60 * 10 );						// # of records to hold
+constexpr int STATS_RECORD_INTERVAL = 1;								// # of seconds between data grabs. 2 * 300 = every 10 minutes
 
 
 struct StatsBufferRecord_t

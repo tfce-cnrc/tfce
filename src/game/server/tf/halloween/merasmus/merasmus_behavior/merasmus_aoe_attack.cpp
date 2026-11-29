@@ -17,7 +17,7 @@
 #include "merasmus_aoe_attack.h"
 
 //---------------------------------------------------------------------------------------------
-#define MAX_BOMBS_PER_TICK		4
+constexpr int MAX_BOMBS_PER_TICK		= 4;
 
 //---------------------------------------------------------------------------------------------
 ActionResult< CMerasmus >	CMerasmusAOEAttack::OnStart( CMerasmus *me, Action< CMerasmus > *priorAction )
@@ -54,8 +54,8 @@ ActionResult< CMerasmus >	CMerasmusAOEAttack::OnStart( CMerasmus *me, Action< CM
 }
 
 
-#define BOMB_SCALE 1.0f // 0.85f
-#define BOMB_VERT_VEL 750.0f
+constexpr float BOMB_SCALE = 1.0f; // 0.85f
+constexpr float BOMB_VERT_VEL = 750.0f;
 #define BOMB_START_OFFSET	Vector( 0.0f, 0.0f, 150.0f )
 
 //---------------------------------------------------------------------------------------------

@@ -17,25 +17,25 @@
 	#include "baseplayer.h"
 #endif
 
-#define DIST_FORWARD 0
-#define DIST_RIGHT 1
-#define DIST_UP 2
+constexpr int DIST_FORWARD = 0;
+constexpr int DIST_RIGHT = 1;
+constexpr int DIST_UP = 2;
 
 //-------------------------------------------------- Constants
 
-#define CAM_MIN_DIST 30.0
-#define CAM_ANGLE_MOVE .5
-#define MAX_ANGLE_DIFF 10.0
-#define PITCH_MAX 90.0
-#define PITCH_MIN 0
-#define YAW_MAX  135.0
-#define YAW_MIN	 -135.0
-#define	DIST	 2
-#define CAM_HULL_OFFSET		14.0    // the size of the bounding hull used for collision checking
+constexpr double CAM_MIN_DIST = 30.0;
+constexpr double CAM_ANGLE_MOVE = .5;
+constexpr double MAX_ANGLE_DIFF = 10.0;
+constexpr double PITCH_MAX = 90.0;
+constexpr int PITCH_MIN = 0;
+constexpr double YAW_MAX  = 135.0;
+constexpr double YAW_MIN	 = -135.0;
+constexpr int DIST	 = 2;
+constexpr double CAM_HULL_OFFSET		= 14.0;    // the size of the bounding hull used for collision checking
 
-#define CAMERA_UP_OFFSET	25.0f
-#define CAMERA_OFFSET_LERP_TIME 0.5f
-#define CAMERA_UP_OFFSET_LERP_TIME 0.25f
+constexpr float CAMERA_UP_OFFSET	= 25.0f;
+constexpr float CAMERA_OFFSET_LERP_TIME = 0.5f;
+constexpr float CAMERA_UP_OFFSET_LERP_TIME = 0.25f;
 
 class CThirdPersonManager
 {
