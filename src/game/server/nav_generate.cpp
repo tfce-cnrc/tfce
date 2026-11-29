@@ -841,6 +841,7 @@ void CNavMesh::RaiseAreasWithInternalObstacles()
 				corner[SOUTH_EAST].x = corner[SOUTH_WEST].x + obstacleEndDist;				
 				corner[NORTH_WEST].x += obstacleStartDist;
 				corner[SOUTH_WEST].x += obstacleStartDist;
+				break;
 			case WEST:
 				corner[NORTH_WEST].x = corner[NORTH_EAST].x - obstacleEndDist;
 				corner[SOUTH_WEST].x = corner[SOUTH_EAST].x - obstacleEndDist;				

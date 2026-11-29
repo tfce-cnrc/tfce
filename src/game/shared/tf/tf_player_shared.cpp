@@ -13431,6 +13431,7 @@ void CTFPlayerShared::ActivateRageBuff( CBaseEntity *pBuffItem, int iBuffType )
 	case 3:
 		// FIXME: new sound file for samurai buff?
 		m_pOuter->SpeakConceptIfAllowed( MP_CONCEPT_PLAYER_BATTLECRY );
+		break;
 	case 5:
 		// Pyro Rage
 		m_pOuter->SpeakConceptIfAllowed( MP_CONCEPT_PLAYER_BATTLECRY );
