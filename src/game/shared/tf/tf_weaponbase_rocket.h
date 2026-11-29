@@ -24,15 +24,15 @@
 
 class CTFPlayer;
 
-#define TF_ROCKET_RADIUS_FOR_RJS	(110.0f * 1.1f)	// radius * TF scale up factor (121) - Used when applying damage to attacker.
-#define TF_ROCKET_RADIUS			(146)			// Radius used when applying damage to others
-#define TF_ROCKETLAUNCHER_RADIUS	(160)			// Same, for rockets fired by rocket launchers
-#define TF_ROCKET_SPEED				1100.0f
-#define TF_ROCKETLAUNCHER_DIRECT_HIT_MULT	( 90.0f / 65.0f )	// 90 damage to the opponent a launcher's rocket hits directly, with 65 base damage
-#define TF_ROCKETLAUNCHER_JUMP_FORCE_MULT	( 90.0f / 65.0f )	// Keeps rocket jumps as strong as with 90 base damage
-#define TF_FLARE_DET_RADIUS			(110)			// Special version of the flare that can be detonated by the player
-#define TF_FLARE_RADIUS_FOR_FJS		(100.0f)
-#define TF_ROCKET_DESTROYABLE_TIMER	(0.25)
+constexpr auto TF_ROCKET_RADIUS_FOR_RJS	= (110.0f * 1.1f);	// radius * TF scale up factor (121) - Used when applying damage to attacker.
+constexpr auto TF_ROCKET_RADIUS			= (146);			// Radius used when applying damage to others
+constexpr auto TF_ROCKETLAUNCHER_RADIUS	= (160);			// Same, for rockets fired by rocket launchers
+constexpr float TF_ROCKET_SPEED				= 1100.0f;
+constexpr auto TF_ROCKETLAUNCHER_DIRECT_HIT_MULT	= ( 90.0f / 65.0f );	// 90 damage to the opponent a launcher's rocket hits directly, with 65 base damage
+constexpr auto TF_ROCKETLAUNCHER_JUMP_FORCE_MULT	= ( 90.0f / 65.0f );	// Keeps rocket jumps as strong as with 90 base damage
+constexpr auto TF_FLARE_DET_RADIUS			= (110);			// Special version of the flare that can be detonated by the player
+constexpr auto TF_FLARE_RADIUS_FOR_FJS		= (100.0f);
+constexpr auto TF_ROCKET_DESTROYABLE_TIMER	= (0.25);
 
 
 //=============================================================================

@@ -75,8 +75,8 @@ private:
 
 DECLARE_HUDELEMENT( CCriticalPanel );
 
-#define CRITICAL_PANEL_WIDTH	300
-#define CRITICAL_BLEND_WEIGHT   0.1f
+constexpr int CRITICAL_PANEL_WIDTH	= 300;
+constexpr float CRITICAL_BLEND_WEIGHT   = 0.1f;
 
 //-----------------------------------------------------------------------------
 // Purpose: Constructor.

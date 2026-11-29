@@ -17,7 +17,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define FGUNTARGET_START_ON			0x0001
+constexpr auto FGUNTARGET_START_ON			= 0x0001;
 
 
 class CGunTarget : public CBaseToggle

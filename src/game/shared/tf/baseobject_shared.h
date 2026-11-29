@@ -31,7 +31,7 @@ struct BuildPoint_t
 	bool			m_bValidObjects[ OBJ_LAST ];
 };
 
-#define TF_OBJ_GROUND_CLEARANCE	32
+constexpr int TF_OBJ_GROUND_CLEARANCE	= 32;
 
 // Shared header file for players
 #if defined( CLIENT_DLL )

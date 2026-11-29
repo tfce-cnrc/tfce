@@ -12,10 +12,10 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define VAR		0
-#define ON		1
-#define OFF		2
-#define DETAILS	3
+constexpr int VAR		= 0;
+constexpr int ON		= 1;
+constexpr int OFF		= 2;
+constexpr int DETAILS	= 3;
 
 static CPerfVisualBenchmark s_PerfVisualBenchmark; // singleton
 

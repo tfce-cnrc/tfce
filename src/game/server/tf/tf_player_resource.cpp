@@ -15,7 +15,7 @@
 #include "tf_mann_vs_machine_stats.h"
 #include "player_vs_environment/tf_population_manager.h"
 
-#define STATS_SEND_FREQUENCY 1.f
+constexpr float STATS_SEND_FREQUENCY = 1.f;
 
 // Datatable
 IMPLEMENT_SERVERCLASS_ST( CTFPlayerResource, DT_TFPlayerResource )

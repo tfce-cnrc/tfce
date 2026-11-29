@@ -24,10 +24,10 @@
 #include "c_playerresource.h"
 #endif // TF_CLIENT_DLL
 
-#define TIMELINE_NO_PRIORITY	50
-#define TIMELINE_LOW_PRIORITY	75
-#define TIMELINE_MED_PRIORITY	100
-#define TIMELINE_HIGH_PRIORITY	125
+constexpr int TIMELINE_NO_PRIORITY	= 50;
+constexpr int TIMELINE_LOW_PRIORITY	= 75;
+constexpr int TIMELINE_MED_PRIORITY	= 100;
+constexpr int TIMELINE_HIGH_PRIORITY	= 125;
 
 bool ShouldHaveLocalPlayerPickupTimelineEvents();
 

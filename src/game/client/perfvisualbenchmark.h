@@ -9,9 +9,9 @@
 #if !defined PERFVISUALBENCHMARK_H
 #define PERFVISUALBENCHMARK_H
 
-#define FPS_STABILIZE_TIME 1.5
-#define FPS_STABILIZE_TIME_RELOAD_MATERIALS 10.0
-#define FPS_MEASURE_TIME 2.0
+constexpr double FPS_STABILIZE_TIME = 1.5;
+constexpr double FPS_STABILIZE_TIME_RELOAD_MATERIALS = 10.0;
+constexpr double FPS_MEASURE_TIME = 2.0;
 
 #ifdef _WIN32
 #pragma once

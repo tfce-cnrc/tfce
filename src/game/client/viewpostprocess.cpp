@@ -340,7 +340,7 @@ static void SetRenderTargetAndViewPort(ITexture *rt)
 	pRenderContext->Viewport(0,0,rt->GetActualWidth(),rt->GetActualHeight());
 }
 
-#define FILTER_KERNEL_SLOP 20
+constexpr int FILTER_KERNEL_SLOP = 20;
 
 // Note carefully about the downsampling: the first downsampling samples from the full rendertarget
 // down to a temp. When doing this sampling, the texture source clamping will take care of the out
@@ -387,9 +387,9 @@ enum Histogram_entry_state_t
 	HESTATE_QUERY_DONE,
 };
 
-#define N_LUMINANCE_RANGES 31
-#define N_LUMINANCE_RANGES_NEW 17
-#define MAX_QUERIES_PER_FRAME 1
+constexpr int N_LUMINANCE_RANGES = 31;
+constexpr int N_LUMINANCE_RANGES_NEW = 17;
+constexpr int MAX_QUERIES_PER_FRAME = 1;
 
 class CHistogram_entry_t
 {
@@ -525,7 +525,7 @@ void CHistogram_entry_t::IssueQuery( int frm_num )
 	m_frame_queued = frm_num;
 }
 
-#define HISTOGRAM_BAR_SIZE 200
+constexpr int HISTOGRAM_BAR_SIZE = 200;
 
 class CLuminanceHistogramSystem
 {
@@ -1599,12 +1599,12 @@ typedef struct SPyroSide
 	bool		m_bAlive;
 } TPyroSide;
 
-#define MAX_PYRO_SIDES			50
-#define NUM_PYRO_SEGMENTS		8
-#define MIN_PYRO_SIDE_LENGTH	0.5f
-#define MAX_PYRO_SIDE_LENGTH	0.90f
-#define MIN_PYRO_SIDE_WIDTH		0.25f
-#define MAX_PYRO_SIDE_WIDTH		0.95f
+constexpr int MAX_PYRO_SIDES			= 50;
+constexpr int NUM_PYRO_SEGMENTS		= 8;
+constexpr float MIN_PYRO_SIDE_LENGTH	= 0.5f;
+constexpr float MAX_PYRO_SIDE_LENGTH	= 0.90f;
+constexpr float MIN_PYRO_SIDE_WIDTH		= 0.25f;
+constexpr float MAX_PYRO_SIDE_WIDTH		= 0.95f;
 
 static TPyroSide	PyroSides[ MAX_PYRO_SIDES ];
 

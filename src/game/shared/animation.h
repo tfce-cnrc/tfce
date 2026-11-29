@@ -31,7 +31,7 @@ void GetEyePosition( CStudioHdr *pstudiohdr, Vector &vecEyePosition );
 int LookupActivity( CStudioHdr *pstudiohdr, const char *label );
 int LookupSequence( CStudioHdr *pstudiohdr, const char *label );
 
-#define NOMOTION 99999
+constexpr int NOMOTION = 99999;
 void GetSequenceLinearMotion( CStudioHdr *pstudiohdr, int iSequence, const float poseParameter[], Vector *pVec );
 
 const char *GetSequenceName( CStudioHdr *pstudiohdr, int sequence );

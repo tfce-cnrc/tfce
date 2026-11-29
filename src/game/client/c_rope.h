@@ -22,7 +22,7 @@ class KeyValues;
 class C_BaseAnimating;
 struct RopeSegData_t;
 
-#define MAX_ROPE_SUBDIVS		8
+constexpr int MAX_ROPE_SUBDIVS		= 8;
 #define MAX_ROPE_SEGMENTS		(ROPE_MAX_SEGMENTS+(ROPE_MAX_SEGMENTS-1)*MAX_ROPE_SUBDIVS)
 
 //=============================================================================

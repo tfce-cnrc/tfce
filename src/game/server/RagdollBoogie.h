@@ -15,8 +15,8 @@
 //-----------------------------------------------------------------------------
 // Set this spawnflag before calling Spawn to get electrical effects
 //-----------------------------------------------------------------------------
-#define SF_RAGDOLL_BOOGIE_ELECTRICAL	0x10000
-#define SF_RAGDOLL_BOOGIE_ELECTRICAL_NARROW_BEAM	0x20000
+constexpr auto SF_RAGDOLL_BOOGIE_ELECTRICAL	= 0x10000;
+constexpr auto SF_RAGDOLL_BOOGIE_ELECTRICAL_NARROW_BEAM	= 0x20000;
 
 
 //-----------------------------------------------------------------------------

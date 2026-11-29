@@ -300,7 +300,7 @@ float CSimpleEmitter::UpdateScale( const SimpleParticle *pParticle )
 // Output : Vector
 //-----------------------------------------------------------------------------
 
-#define WIND_ACCEL 50
+constexpr int WIND_ACCEL = 50;
 
 void CSimpleEmitter::UpdateVelocity( SimpleParticle *pParticle, float timeDelta )
 {

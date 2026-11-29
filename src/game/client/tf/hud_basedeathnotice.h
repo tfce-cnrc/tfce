@@ -79,7 +79,7 @@ struct DeathNoticeItem
 	bool		bSpecialScore;
 };
 
-#define NUM_CORNER_COORD 10
+constexpr int NUM_CORNER_COORD = 10;
 #define NUM_BACKGROUND_COORD NUM_CORNER_COORD*4
 
 //-----------------------------------------------------------------------------

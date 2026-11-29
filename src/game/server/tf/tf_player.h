@@ -37,7 +37,7 @@ class CTFDroppedWeapon;
 
 extern const float tf_afterburn_max_duration;
 
-#define MAX_FIRE_WEAPON_SCENES 4
+constexpr int MAX_FIRE_WEAPON_SCENES = 4;
 
 //=============================================================================
 //

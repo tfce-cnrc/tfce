@@ -30,13 +30,13 @@ class CTFAmmoPack;
 class CObjectSapper;
 struct animevent_t;
 
-#define WRENCH_DMG_VS_SAPPER	65
-#define OBJECT_REPAIR_RATE		10			// Health healed per second while repairing
+constexpr int WRENCH_DMG_VS_SAPPER	= 65;
+constexpr int OBJECT_REPAIR_RATE		= 10;			// Health healed per second while repairing
 
 // Construction
-#define OBJECT_CONSTRUCTION_INTERVAL			0.1
-#define OBJECT_CONSTRUCTION_STARTINGHEALTH		50
-#define OBJECT_REDEPLOY_BUILD_RATE_BONUS		2.0f	// Added to the construction rate when redeploying
+constexpr double OBJECT_CONSTRUCTION_INTERVAL			= 0.1;
+constexpr int OBJECT_CONSTRUCTION_STARTINGHEALTH		= 50;
+constexpr float OBJECT_REDEPLOY_BUILD_RATE_BONUS		= 2.0f;	// Added to the construction rate when redeploying
 
 extern ConVar object_verbose;
 extern ConVar obj_child_range_factor;
@@ -51,7 +51,7 @@ if ( object_verbose.GetInt() )									\
 #define TRACE_OBJECT( string )
 #endif
 
-#define SF_BASEOBJ_INVULN	(1<<1)
+constexpr auto SF_BASEOBJ_INVULN	= (1<<1);
 #define LAST_SF_BASEOBJ		SF_BASEOBJ_INVULN
 
 DECLARE_AUTO_LIST( IBaseObjectAutoList );
@@ -64,14 +64,14 @@ enum
 };
 
 // Wrangled sentries take less damage, get less from repairs and refill ammo slower
-#define SHIELD_NORMAL_DAMAGE_VALUE	0.5f
-#define SHIELD_NORMAL_REPAIR_VALUE	0.7f
-#define SHIELD_NORMAL_AMMO_VALUE	0.33f
-#define SHIELD_MAX_VALUE		0.10f
+constexpr float SHIELD_NORMAL_DAMAGE_VALUE	= 0.5f;
+constexpr float SHIELD_NORMAL_REPAIR_VALUE	= 0.7f;
+constexpr float SHIELD_NORMAL_AMMO_VALUE	= 0.33f;
+constexpr float SHIELD_MAX_VALUE		= 0.10f;
 
-#define OBJECT_BLAST_DAMAGE_MULT	1.25f
-#define OBJECT_SAPPER_SPY_DAMAGE_MULT	0.7f	// Part of an enemy Spy's non-melee damage to a sapped building that its sapper also takes
-#define OBJECT_BUCKSHOT_DAMAGE_MULT	0.75f
+constexpr float OBJECT_BLAST_DAMAGE_MULT	= 1.25f;
+constexpr float OBJECT_SAPPER_SPY_DAMAGE_MULT	= 0.7f;	// Part of an enemy Spy's non-melee damage to a sapped building that its sapper also takes
+constexpr float OBJECT_BUCKSHOT_DAMAGE_MULT	= 0.75f;
 
 // ------------------------------------------------------------------------ //
 // Resupply object that's built by the player

@@ -14,7 +14,7 @@
 
 class CTFPlayer;
 
-#define CATAPULT_MAX_HEALTH		150
+constexpr int CATAPULT_MAX_HEALTH		= 150;
 
 
 #endif // TF_OBJ_CATAPULT_H

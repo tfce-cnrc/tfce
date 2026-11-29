@@ -22,7 +22,7 @@
 	#define CTFHalloweenMinigame_FallingPlatforms C_TFHalloweenMinigame_FallingPlatforms
 #endif
 
-#define MINIGAME_INVALID -1
+constexpr int MINIGAME_INVALID = -1;
 
 DECLARE_AUTO_LIST( IMinigameAutoList );
 

@@ -54,10 +54,10 @@ END_DATADESC()
 
 
 
-#define SF_FADE_IN				0x0001		// Fade in, not out
-#define SF_FADE_MODULATE		0x0002		// Modulate, don't blend
-#define SF_FADE_ONLYONE			0x0004
-#define SF_FADE_STAYOUT			0x0008
+constexpr auto SF_FADE_IN				= 0x0001;		// Fade in, not out
+constexpr auto SF_FADE_MODULATE		= 0x0002;		// Modulate, don't blend
+constexpr auto SF_FADE_ONLYONE			= 0x0004;
+constexpr auto SF_FADE_STAYOUT			= 0x0008;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

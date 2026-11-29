@@ -16,7 +16,7 @@
 ConVar r_drawtracers( "r_drawtracers", "1", FCVAR_CHEAT );
 ConVar r_drawtracers_firstperson( "r_drawtracers_firstperson", "1", FCVAR_ARCHIVE, "Toggle visibility of first person weapon tracers" );
 
-#define	TRACER_SPEED			5000 
+constexpr int TRACER_SPEED			= 5000;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

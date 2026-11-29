@@ -461,7 +461,7 @@ int	CAI_BehaviorBase::Restore( IRestore &restore )
 //-------------------------------------
 
 #define BEHAVIOR_SAVE_BLOCKNAME "AI_Behaviors"
-#define BEHAVIOR_SAVE_VERSION	2
+constexpr int BEHAVIOR_SAVE_VERSION	= 2;
 
 void CAI_BehaviorBase::SaveBehaviors(ISave &save, CAI_BehaviorBase *pCurrentBehavior, CAI_BehaviorBase **ppBehavior, int nBehaviors )		
 { 

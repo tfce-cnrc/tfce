@@ -16,9 +16,9 @@
 // ------------------------------------------------------------------------- //
 // Definitions
 // ------------------------------------------------------------------------- //
-#define NUM_MOVIEEXPLOSION_EMITTERS	50
-#define EXPLOSION_EMITTER_LIFETIME	3
-#define EMITTED_PARTICLE_LIFETIME	1
+constexpr int NUM_MOVIEEXPLOSION_EMITTERS	= 50;
+constexpr int EXPLOSION_EMITTER_LIFETIME	= 3;
+constexpr int EMITTED_PARTICLE_LIFETIME	= 1;
 
 
 // ------------------------------------------------------------------------- //

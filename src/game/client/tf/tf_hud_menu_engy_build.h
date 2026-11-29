@@ -20,8 +20,8 @@
 
 using namespace vgui;
 
-#define ALL_BUILDINGS	-1
-#define NUM_ENGY_BUILDINGS 4
+constexpr int ALL_BUILDINGS	= -1;
+constexpr int NUM_ENGY_BUILDINGS = 4;
 
 enum buildmenulayouts_t
 {

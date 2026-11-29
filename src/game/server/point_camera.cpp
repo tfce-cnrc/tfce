@@ -12,13 +12,13 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define CAM_THINK_INTERVAL 0.05
+constexpr double CAM_THINK_INTERVAL = 0.05;
 
 // Spawnflags
-#define SF_CAMERA_START_OFF				0x01
+constexpr auto SF_CAMERA_START_OFF				= 0x01;
 
 // UNDONE: Share properly with the client code!!!
-#define POINT_CAMERA_MSG_SETACTIVE		1
+constexpr int POINT_CAMERA_MSG_SETACTIVE		= 1;
 
 CEntityClassList<CPointCamera> g_PointCameraList;
 template <> CPointCamera *CEntityClassList<CPointCamera>::m_pClassList = nullptr;

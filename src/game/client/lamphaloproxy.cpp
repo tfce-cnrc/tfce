@@ -66,7 +66,7 @@ bool CLampHaloProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 // Purpose: 
 // Input  : *pC_BaseEntity - 
 //-----------------------------------------------------------------------------
-#define FADE_DIST	150
+constexpr int FADE_DIST	= 150;
 
 void CLampHaloProxy::OnBind( C_BaseEntity *pEnt )
 {

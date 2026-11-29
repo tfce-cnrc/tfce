@@ -34,7 +34,7 @@ extern INetworkStringTable *g_pStringTableServerPopFiles;
 extern INetworkStringTable *g_pStringTableServerMapCycleMvM;
 #endif
 
-#define VOICE_COMMAND_MAX_SUBTITLE_DIST	1900
+constexpr int VOICE_COMMAND_MAX_SUBTITLE_DIST	= 1900;
 
 class CBaseMultiplayerPlayer;
 
@@ -42,8 +42,8 @@ class CBaseMultiplayerPlayer;
 
 extern ConVar mp_show_voice_icons;
 
-#define MAX_SPEAK_CONCEPT_LEN 64
-#define MAX_VOICE_COMMAND_SUBTITLE	256
+constexpr int MAX_SPEAK_CONCEPT_LEN = 64;
+constexpr int MAX_VOICE_COMMAND_SUBTITLE	= 256;
 
 typedef struct
 {

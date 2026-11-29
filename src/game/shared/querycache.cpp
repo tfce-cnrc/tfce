@@ -18,7 +18,7 @@
 
 
 
-#define QUERYCACHE_SIZE 1024
+constexpr int QUERYCACHE_SIZE = 1024;
 
 static QueryCacheEntry_t s_QCache[QUERYCACHE_SIZE];
 
@@ -212,7 +212,7 @@ void ProcessQueryCacheUpdate( QueryCacheUpdateRecord_t &workItem )
 }
 
 
-#define N_WAYS_TO_SPLIT_CACHE_UPDATE 8
+constexpr int N_WAYS_TO_SPLIT_CACHE_UPDATE = 8;
 
 static void PreUpdateQueryCache()
 {

@@ -26,7 +26,7 @@ ConVar	ai_follow_use_points( "ai_follow_use_points", "1" );
 ConVar	ai_follow_use_points_when_moving( "ai_follow_use_points_when_moving", "1" );
 #define FollowMsg(s) if ( !GetOuter() || !ai_debug_follow.GetBool() ) ; else DevMsg( GetOuter(), "Follow: " s )
 
-#define WAIT_HINT_MIN_DIST		(16*16)		// Was: Square(GetHullWidth())
+constexpr auto WAIT_HINT_MIN_DIST		= (16*16);		// Was: Square(GetHullWidth())
 
 //-----------------------------------------------------------------------------
 //
@@ -2235,7 +2235,7 @@ static AI_FollowFormation_t g_AntlionFollowFormation =
 
 //-------------------------------------
 
-#define COMMANDER_TOLERANCE (13.0 * 1.415)
+constexpr auto COMMANDER_TOLERANCE = (13.0 * 1.415);
 
 static AI_FollowSlot_t g_CommanderFollowFormationSlots[] = 
 {

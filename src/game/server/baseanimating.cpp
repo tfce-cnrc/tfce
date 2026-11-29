@@ -431,7 +431,7 @@ void CBaseAnimating::UseClientSideAnimation()
 	m_bClientSideAnimation = true;
 }
 
-#define MAX_ANIMTIME_INTERVAL 0.2f
+constexpr float MAX_ANIMTIME_INTERVAL = 0.2f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

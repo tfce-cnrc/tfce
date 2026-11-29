@@ -21,8 +21,8 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	STOP_EPSILON		0.1
-#define	MAX_CLIP_PLANES		5
+constexpr double STOP_EPSILON		= 0.1;
+constexpr int MAX_CLIP_PLANES		= 5;
 
 #include "filesystem.h"
 #include <stdarg.h>
@@ -53,19 +53,19 @@ bool g_bMovementOptimizations = true;
 
 // Roughly how often we want to update the info about the ground surface we're on.
 // We don't need to do this very often.
-#define CATEGORIZE_GROUND_SURFACE_INTERVAL			0.3f
+constexpr float CATEGORIZE_GROUND_SURFACE_INTERVAL			= 0.3f;
 #define CATEGORIZE_GROUND_SURFACE_TICK_INTERVAL   ( (int)( CATEGORIZE_GROUND_SURFACE_INTERVAL / TICK_INTERVAL ) )
 
-#define CHECK_STUCK_INTERVAL			1.0f
+constexpr float CHECK_STUCK_INTERVAL			= 1.0f;
 #define CHECK_STUCK_TICK_INTERVAL		( (int)( CHECK_STUCK_INTERVAL / TICK_INTERVAL ) )
 
-#define CHECK_STUCK_INTERVAL_SP			0.2f
+constexpr float CHECK_STUCK_INTERVAL_SP			= 0.2f;
 #define CHECK_STUCK_TICK_INTERVAL_SP	( (int)( CHECK_STUCK_INTERVAL_SP / TICK_INTERVAL ) )
 
-#define CHECK_LADDER_INTERVAL			0.2f
+constexpr float CHECK_LADDER_INTERVAL			= 0.2f;
 #define CHECK_LADDER_TICK_INTERVAL		( (int)( CHECK_LADDER_INTERVAL / TICK_INTERVAL ) )
 
-#define	NUM_CROUCH_HINTS	3
+constexpr int NUM_CROUCH_HINTS	= 3;
 
 extern IGameMovement *g_pGameMovement;
 
@@ -770,7 +770,7 @@ bool CGameMovement::IsWet() const
 // Plants player footprint decals
 //-----------------------------------------------------------------------------
 
-#define PLAYER_HALFWIDTH 12
+constexpr int PLAYER_HALFWIDTH = 12;
 void CGameMovement::PlantFootprint( surfacedata_t *psurface )
 {
 	// Can't plant footprints on fake materials (ladders, wading)
@@ -826,8 +826,8 @@ void CGameMovement::PlantFootprint( surfacedata_t *psurface )
 	m_IsFootprintOnLeft = !m_IsFootprintOnLeft;
 }
 
-#define WET_TIME			    5.f	// how many seconds till we're completely wet/dry
-#define DRY_TIME			   20.f	// how many seconds till we're completely wet/dry
+constexpr float WET_TIME			    = 5.f;	// how many seconds till we're completely wet/dry
+constexpr float DRY_TIME			   = 20.f;	// how many seconds till we're completely wet/dry
 
 void CBasePlayer::UpdateWetness()
 {
@@ -1163,9 +1163,9 @@ void CGameMovement::FinishMove( void )
 	mv->m_flOldForwardMove = mv->m_flForwardMove;
 }
 
-#define PUNCH_DAMPING		9.0f		// bigger number makes the response more damped, smaller is less damped
+constexpr float PUNCH_DAMPING		= 9.0f;		// bigger number makes the response more damped, smaller is less damped
 										// currently the system will overshoot, with larger damping values it won't
-#define PUNCH_SPRING_CONSTANT	65.0f	// bigger number increases the speed at which the view corrects
+constexpr float PUNCH_SPRING_CONSTANT	= 65.0f;	// bigger number increases the speed at which the view corrects
 
 //-----------------------------------------------------------------------------
 // Purpose: Decays the punchangle toward 0,0,0.
@@ -3149,7 +3149,7 @@ float CGameMovement::CalcRoll ( const QAngle &angles, const Vector &velocity, fl
 	return side*sign;
 }
 
-#define CHECKSTUCK_MINTIME 0.05  // Don't check again too quickly.
+constexpr double CHECKSTUCK_MINTIME = 0.05;  // Don't check again too quickly.
 
 #if !defined(_STATIC_LINKED) || defined(CLIENT_DLL)
 Vector rgv3tStuckTable[54];

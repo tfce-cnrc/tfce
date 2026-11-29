@@ -13,7 +13,7 @@
 
 #include "shared_classnames.h"
 
-#define NUM_AUDIO_LOCAL_SOUNDS	8
+constexpr int NUM_AUDIO_LOCAL_SOUNDS	= 8;
 
 // These structs are contained in each player's local data and shared by the client & server
 

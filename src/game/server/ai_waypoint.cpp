@@ -14,7 +14,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	WAYPOINT_POOL_SIZE 512
+constexpr int WAYPOINT_POOL_SIZE = 512;
 
 //-----------------------------------------------------------------------------
 // Init static variables

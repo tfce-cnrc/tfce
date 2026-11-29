@@ -77,7 +77,7 @@ BEGIN_NETWORK_TABLE_NOBASE( CTFMiniGame, DT_TFMinigame )
 #endif
 END_NETWORK_TABLE()
 
-#define NO_TEAM_ADVANTAGE -1
+constexpr int NO_TEAM_ADVANTAGE = -1;
 
 
 CTFMiniGame::CTFMiniGame()

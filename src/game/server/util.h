@@ -316,7 +316,7 @@ void UTIL_EnableRemoveImmediate();
 void UTIL_RemoveImmediate( CBaseEntity *oldObj );
 
 // make this a fixed size so it just sits on the stack
-#define MAX_SPHERE_QUERY	512
+constexpr int MAX_SPHERE_QUERY	= 512;
 class CEntitySphereQuery
 {
 public:
@@ -505,36 +505,36 @@ float UTIL_ScaleForGravity( float desiredGravity );
 
 #include "globals.h"
 
-#define	LFO_SQUARE			1
-#define LFO_TRIANGLE		2
-#define LFO_RANDOM			3
+constexpr int LFO_SQUARE			= 1;
+constexpr int LFO_TRIANGLE		= 2;
+constexpr int LFO_RANDOM			= 3;
 
 // func_rotating
-#define SF_BRUSH_ROTATE_Y_AXIS		0
-#define SF_BRUSH_ROTATE_START_ON	1
-#define SF_BRUSH_ROTATE_BACKWARDS	2
-#define SF_BRUSH_ROTATE_Z_AXIS		4
-#define SF_BRUSH_ROTATE_X_AXIS		8
-#define SF_BRUSH_ROTATE_CLIENTSIDE	16
+constexpr int SF_BRUSH_ROTATE_Y_AXIS		= 0;
+constexpr int SF_BRUSH_ROTATE_START_ON	= 1;
+constexpr int SF_BRUSH_ROTATE_BACKWARDS	= 2;
+constexpr int SF_BRUSH_ROTATE_Z_AXIS		= 4;
+constexpr int SF_BRUSH_ROTATE_X_AXIS		= 8;
+constexpr int SF_BRUSH_ROTATE_CLIENTSIDE	= 16;
 
 
-#define SF_BRUSH_ROTATE_SMALLRADIUS	128
-#define SF_BRUSH_ROTATE_MEDIUMRADIUS 256
-#define SF_BRUSH_ROTATE_LARGERADIUS 512
+constexpr int SF_BRUSH_ROTATE_SMALLRADIUS	= 128;
+constexpr int SF_BRUSH_ROTATE_MEDIUMRADIUS = 256;
+constexpr int SF_BRUSH_ROTATE_LARGERADIUS = 512;
 
-#define PUSH_BLOCK_ONLY_X	1
-#define PUSH_BLOCK_ONLY_Y	2
+constexpr int PUSH_BLOCK_ONLY_X	= 1;
+constexpr int PUSH_BLOCK_ONLY_Y	= 2;
 
-#define SF_LIGHT_START_OFF		1
+constexpr int SF_LIGHT_START_OFF		= 1;
 
-#define SPAWNFLAG_NOMESSAGE	1
-#define SPAWNFLAG_NOTOUCH	1
-#define SPAWNFLAG_DROIDONLY	4
+constexpr int SPAWNFLAG_NOMESSAGE	= 1;
+constexpr int SPAWNFLAG_NOTOUCH	= 1;
+constexpr int SPAWNFLAG_DROIDONLY	= 4;
 
-#define SPAWNFLAG_USEONLY	1		// can't be touched, must be used (buttons)
+constexpr int SPAWNFLAG_USEONLY	= 1;		// can't be touched, must be used (buttons)
 
-#define TELE_PLAYER_ONLY	1
-#define TELE_SILENT			2
+constexpr int TELE_PLAYER_ONLY	= 1;
+constexpr int TELE_SILENT			= 2;
 
 // Sound Utilities
 

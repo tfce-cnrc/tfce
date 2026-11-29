@@ -84,7 +84,7 @@ struct DeathNoticeItem {
 	float flDisplayTime;
 };
 
-#define MAX_DEATHNOTICES	4
+constexpr int MAX_DEATHNOTICES	= 4;
 static int DEATHNOTICE_DISPLAY_TIME = 6;
 
 // Robin HACKHACK: HL2 doesn't use deathmsgs, so I just forced these down below our minimap.

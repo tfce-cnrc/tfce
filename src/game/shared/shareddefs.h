@@ -17,12 +17,12 @@
 #define TIME_TO_TICKS( dt )		( (int)( 0.5f + (float)(dt) / TICK_INTERVAL ) )
 #define TICKS_TO_TIME( t )		( TICK_INTERVAL *( t ) )
 #define ROUND_TO_TICKS( t )		( TICK_INTERVAL * TIME_TO_TICKS( t ) )
-#define TICK_NEVER_THINK		(-1)
+constexpr auto TICK_NEVER_THINK		= (-1);
 
 #if defined( TF_DLL )
-#define ANIMATION_CYCLE_BITS		10
+constexpr int ANIMATION_CYCLE_BITS		= 10;
 #else
-#define ANIMATION_CYCLE_BITS		15
+constexpr int ANIMATION_CYCLE_BITS		= 15;
 #endif
 #define ANIMATION_CYCLE_MINFRAC		(1.0f / (1<<ANIMATION_CYCLE_BITS))
 
@@ -98,36 +98,36 @@ public:
 
 #define VEC_DEAD_VIEWHEIGHT_SCALED( player )	( g_pGameRules->GetViewVectors()->m_vDeadViewHeight * player->GetModelScale() )
 
-#define WATERJUMP_HEIGHT			8
+constexpr int WATERJUMP_HEIGHT			= 8;
 
-#define MAX_CLIMB_SPEED		200
+constexpr int MAX_CLIMB_SPEED		= 200;
 
 #if defined(TF_DLL) || defined(TF_CLIENT_DLL)
-	#define TIME_TO_DUCK		0.2
-	#define TIME_TO_DUCK_MS		200.0f
+	constexpr double TIME_TO_DUCK		= 0.2;
+	constexpr float TIME_TO_DUCK_MS		= 200.0f;
 #else
-	#define TIME_TO_DUCK		0.4
-	#define TIME_TO_DUCK_MS		400.0f
+	constexpr double TIME_TO_DUCK		= 0.4;
+	constexpr float TIME_TO_DUCK_MS		= 400.0f;
 #endif 
-#define TIME_TO_UNDUCK		0.2
-#define TIME_TO_UNDUCK_MS	200.0f
+constexpr double TIME_TO_UNDUCK		= 0.2;
+constexpr float TIME_TO_UNDUCK_MS	= 200.0f;
 
-#define MAX_WEAPON_SLOTS		6	// hud item selection slots
-#define MAX_WEAPON_POSITIONS	20	// max number of items within a slot
-#define MAX_ITEM_TYPES			6	// hud item selection slots
-#define MAX_WEAPONS				48	// Max number of weapons available
+constexpr int MAX_WEAPON_SLOTS		= 6;	// hud item selection slots
+constexpr int MAX_WEAPON_POSITIONS	= 20;	// max number of items within a slot
+constexpr int MAX_ITEM_TYPES			= 6;	// hud item selection slots
+constexpr int MAX_WEAPONS				= 48;	// Max number of weapons available
 
-#define MAX_ITEMS				5	// hard coded item types
+constexpr int MAX_ITEMS				= 5;	// hard coded item types
 
-#define WEAPON_NOCLIP			-1	// clip sizes set to this tell the weapon it doesn't use a clip
+constexpr int WEAPON_NOCLIP			= -1;	// clip sizes set to this tell the weapon it doesn't use a clip
 
-#define	MAX_AMMO_TYPES	32		// ???
-#define MAX_AMMO_SLOTS  32		// not really slots
+constexpr int MAX_AMMO_TYPES	= 32;		// ???
+constexpr int MAX_AMMO_SLOTS  = 32;		// not really slots
 
-#define HUD_PRINTNOTIFY		1
-#define HUD_PRINTCONSOLE	2
-#define HUD_PRINTTALK		3
-#define HUD_PRINTCENTER		4
+constexpr int HUD_PRINTNOTIFY		= 1;
+constexpr int HUD_PRINTCONSOLE	= 2;
+constexpr int HUD_PRINTTALK		= 3;
+constexpr int HUD_PRINTCENTER		= 4;
 
 // Vote creation or processing failure codes
 typedef enum
@@ -171,10 +171,10 @@ typedef enum
 } vote_create_failed_t;
 
 
-#define MAX_VOTE_DETAILS_LENGTH 64
-#define INVALID_ISSUE			-1
-#define MAX_VOTE_OPTIONS		5
-#define DEDICATED_SERVER		99
+constexpr int MAX_VOTE_DETAILS_LENGTH = 64;
+constexpr int INVALID_ISSUE			= -1;
+constexpr int MAX_VOTE_OPTIONS		= 5;
+constexpr int DEDICATED_SERVER		= 99;
 
 enum CastVote
 {
@@ -192,46 +192,46 @@ enum CastVote
 
 //===================================================================================================================
 // Close caption flags
-#define CLOSE_CAPTION_WARNIFMISSING	( 1<<0 )
-#define CLOSE_CAPTION_FROMPLAYER	( 1<<1 )
-#define CLOSE_CAPTION_GENDER_MALE	( 1<<2 )
-#define CLOSE_CAPTION_GENDER_FEMALE	( 1<<3 )
+constexpr auto CLOSE_CAPTION_WARNIFMISSING	= ( 1<<0 );
+constexpr auto CLOSE_CAPTION_FROMPLAYER	= ( 1<<1 );
+constexpr auto CLOSE_CAPTION_GENDER_MALE	= ( 1<<2 );
+constexpr auto CLOSE_CAPTION_GENDER_FEMALE	= ( 1<<3 );
 
 //===================================================================================================================
 // Hud Element hiding flags
-#define	HIDEHUD_WEAPONSELECTION		( 1<<0 )	// Hide ammo count & weapon selection
-#define	HIDEHUD_FLASHLIGHT			( 1<<1 )
-#define	HIDEHUD_ALL					( 1<<2 )
-#define HIDEHUD_HEALTH				( 1<<3 )	// Hide health & armor / suit battery
-#define HIDEHUD_PLAYERDEAD			( 1<<4 )	// Hide when local player's dead
-#define HIDEHUD_NEEDSUIT			( 1<<5 )	// Hide when the local player doesn't have the HEV suit
-#define HIDEHUD_MISCSTATUS			( 1<<6 )	// Hide miscellaneous status elements (trains, pickup history, death notices, etc)
-#define HIDEHUD_CHAT				( 1<<7 )	// Hide all communication elements (saytext, voice icon, etc)
-#define	HIDEHUD_CROSSHAIR			( 1<<8 )	// Hide crosshairs
-#define	HIDEHUD_VEHICLE_CROSSHAIR	( 1<<9 )	// Hide vehicle crosshair
-#define HIDEHUD_INVEHICLE			( 1<<10 )
-#define HIDEHUD_BONUS_PROGRESS		( 1<<11 )	// Hide bonus progress display (for bonus map challenges)
+constexpr auto HIDEHUD_WEAPONSELECTION		= ( 1<<0 );	// Hide ammo count & weapon selection
+constexpr auto HIDEHUD_FLASHLIGHT			= ( 1<<1 );
+constexpr auto HIDEHUD_ALL					= ( 1<<2 );
+constexpr auto HIDEHUD_HEALTH				= ( 1<<3 );	// Hide health & armor / suit battery
+constexpr auto HIDEHUD_PLAYERDEAD			= ( 1<<4 );	// Hide when local player's dead
+constexpr auto HIDEHUD_NEEDSUIT			= ( 1<<5 );	// Hide when the local player doesn't have the HEV suit
+constexpr auto HIDEHUD_MISCSTATUS			= ( 1<<6 );	// Hide miscellaneous status elements (trains, pickup history, death notices, etc)
+constexpr auto HIDEHUD_CHAT				= ( 1<<7 );	// Hide all communication elements (saytext, voice icon, etc)
+constexpr auto HIDEHUD_CROSSHAIR			= ( 1<<8 );	// Hide crosshairs
+constexpr auto HIDEHUD_VEHICLE_CROSSHAIR	= ( 1<<9 );	// Hide vehicle crosshair
+constexpr auto HIDEHUD_INVEHICLE			= ( 1<<10 );
+constexpr auto HIDEHUD_BONUS_PROGRESS		= ( 1<<11 );	// Hide bonus progress display (for bonus map challenges)
 
 #if defined( TF_DLL ) || defined ( TF_CLIENT_DLL )
-#define HIDEHUD_BUILDING_STATUS		        ( 1<<12 )	// Hide Engineer building status
-#define HIDEHUD_CLOAK_AND_FEIGN             ( 1<<13 )	// Hide item effect meter (cloak, etc)
-#define HIDEHUD_PIPES_AND_CHARGE            ( 1<<14 )	// Hide demo hud
-#define HIDEHUD_METAL                       ( 1<<15 )	// Metal/account hud
-#define HIDEHUD_TARGET_ID                   ( 1<<16 )	// Target ID
-#define HIDEHUD_MATCH_STATUS				( 1<<17 )	// Hide match status
-#define HIDEHUD_BITCOUNT			18
+constexpr auto HIDEHUD_BUILDING_STATUS		        = ( 1<<12 );	// Hide Engineer building status
+constexpr auto HIDEHUD_CLOAK_AND_FEIGN             = ( 1<<13 );	// Hide item effect meter (cloak, etc)
+constexpr auto HIDEHUD_PIPES_AND_CHARGE            = ( 1<<14 );	// Hide demo hud
+constexpr auto HIDEHUD_METAL                       = ( 1<<15 );	// Metal/account hud
+constexpr auto HIDEHUD_TARGET_ID                   = ( 1<<16 );	// Target ID
+constexpr auto HIDEHUD_MATCH_STATUS				= ( 1<<17 );	// Hide match status
+constexpr int HIDEHUD_BITCOUNT			= 18;
 #else
-#define HIDEHUD_BITCOUNT			12
+constexpr int HIDEHUD_BITCOUNT			= 12;
 #endif
 
 
 //===================================================================================================================
 // suit usage bits
-#define bits_SUIT_DEVICE_SPRINT		0x00000001
-#define bits_SUIT_DEVICE_FLASHLIGHT	0x00000002
-#define bits_SUIT_DEVICE_BREATHER	0x00000004
+constexpr auto bits_SUIT_DEVICE_SPRINT		= 0x00000001;
+constexpr auto bits_SUIT_DEVICE_FLASHLIGHT	= 0x00000002;
+constexpr auto bits_SUIT_DEVICE_BREATHER	= 0x00000004;
 
-#define MAX_SUIT_DEVICES			3
+constexpr int MAX_SUIT_DEVICES			= 3;
 
 
 //===================================================================================================================
@@ -246,9 +246,9 @@ enum CastVote
 //This is ok since MAX_PLAYERS is used for code specific things like arrays and loops, but it doesn't really means that this is the max number of players allowed
 //Since this is decided by the gamerules (and it can be whatever number as long as its less than MAX_PLAYERS).
 #if defined( TF_DLL ) || defined ( TF_CLIENT_DLL )
-	#define MAX_PLAYERS				101
+	constexpr int MAX_PLAYERS				= 101;
 #else
-	#define MAX_PLAYERS				33  // Absolute max players supported
+	constexpr int MAX_PLAYERS				= 33;  // Absolute max players supported
 #endif
 
 // Josh: Accounts for code that may index this array by an entindex
@@ -263,76 +263,76 @@ inline bool IsIndexIntoPlayerArrayValid( int iIndex )
 	return true;
 }
 
-#define MAX_PLACE_NAME_LENGTH		18
+constexpr int MAX_PLACE_NAME_LENGTH		= 18;
 
 #if defined( TF_DLL ) || defined ( TF_CLIENT_DLL )
-    #define MAX_FOV				    100
+    constexpr int MAX_FOV				    = 100;
 #else
-    #define MAX_FOV                 110
+    constexpr int MAX_FOV                 = 110;
 #endif
 
 //===================================================================================================================
 // Team Defines
-#define TEAM_ANY				-2
-#define	TEAM_INVALID			-1
-#define TEAM_UNASSIGNED			0	// not assigned to a team
-#define TEAM_SPECTATOR			1	// spectator team
+constexpr int TEAM_ANY				= -2;
+constexpr int TEAM_INVALID			= -1;
+constexpr int TEAM_UNASSIGNED			= 0;	// not assigned to a team
+constexpr int TEAM_SPECTATOR			= 1;	// spectator team
 // Start your team numbers after this
 #define LAST_SHARED_TEAM		TEAM_SPECTATOR
 
 // The first team that's game specific (i.e. not unassigned / spectator)
 #define FIRST_GAME_TEAM			(LAST_SHARED_TEAM+1)
 
-#define MAX_TEAMS				32	// Max number of teams in a game
-#define MAX_TEAM_NAME_LENGTH	32	// Max length of a team's name
+constexpr int MAX_TEAMS				= 32;	// Max number of teams in a game
+constexpr int MAX_TEAM_NAME_LENGTH	= 32;	// Max length of a team's name
 
 #define MAX_TEAMS_ARRAY_SAFE 	MAX_TEAMS
 
 // Weapon m_iState
-#define WEAPON_IS_ONTARGET				0x40
+constexpr auto WEAPON_IS_ONTARGET				= 0x40;
 
-#define WEAPON_NOT_CARRIED				0	// Weapon is on the ground
-#define WEAPON_IS_CARRIED_BY_PLAYER		1	// This client is carrying this weapon.
-#define WEAPON_IS_ACTIVE				2	// This client is carrying this weapon and it's the currently held weapon
+constexpr int WEAPON_NOT_CARRIED				= 0;	// Weapon is on the ground
+constexpr int WEAPON_IS_CARRIED_BY_PLAYER		= 1;	// This client is carrying this weapon.
+constexpr int WEAPON_IS_ACTIVE				= 2;	// This client is carrying this weapon and it's the currently held weapon
 
 // -----------------------------------------
 // Skill Level
 // -----------------------------------------
-#define SKILL_EASY		1
-#define SKILL_MEDIUM	2
-#define SKILL_HARD		3
+constexpr int SKILL_EASY		= 1;
+constexpr int SKILL_MEDIUM	= 2;
+constexpr int SKILL_HARD		= 3;
 
 
 // Weapon flags
 // -----------------------------------------
 //	Flags - NOTE: KEEP g_ItemFlags IN WEAPON_PARSE.CPP UPDATED WITH THESE
 // -----------------------------------------
-#define ITEM_FLAG_SELECTONEMPTY		(1<<0)
-#define ITEM_FLAG_NOAUTORELOAD		(1<<1)
-#define ITEM_FLAG_NOAUTOSWITCHEMPTY	(1<<2)
-#define ITEM_FLAG_LIMITINWORLD		(1<<3)
-#define ITEM_FLAG_EXHAUSTIBLE		(1<<4)	// A player can totally exhaust their ammo supply and lose this weapon
-#define ITEM_FLAG_DOHITLOCATIONDMG	(1<<5)	// This weapon take hit location into account when applying damage
-#define ITEM_FLAG_NOAMMOPICKUPS		(1<<6)	// Don't draw ammo pickup sprites/sounds when ammo is received
-#define ITEM_FLAG_NOITEMPICKUP		(1<<7)	// Don't draw weapon pickup when this weapon is picked up by the player
+constexpr auto ITEM_FLAG_SELECTONEMPTY		= (1<<0);
+constexpr auto ITEM_FLAG_NOAUTORELOAD		= (1<<1);
+constexpr auto ITEM_FLAG_NOAUTOSWITCHEMPTY	= (1<<2);
+constexpr auto ITEM_FLAG_LIMITINWORLD		= (1<<3);
+constexpr auto ITEM_FLAG_EXHAUSTIBLE		= (1<<4);	// A player can totally exhaust their ammo supply and lose this weapon
+constexpr auto ITEM_FLAG_DOHITLOCATIONDMG	= (1<<5);	// This weapon take hit location into account when applying damage
+constexpr auto ITEM_FLAG_NOAMMOPICKUPS		= (1<<6);	// Don't draw ammo pickup sprites/sounds when ammo is received
+constexpr auto ITEM_FLAG_NOITEMPICKUP		= (1<<7);	// Don't draw weapon pickup when this weapon is picked up by the player
 // NOTE: KEEP g_ItemFlags IN WEAPON_PARSE.CPP UPDATED WITH THESE
 
 
 // Humans only have left and right hands, though we might have aliens with more
 //  than two, sigh
-#define MAX_VIEWMODELS			2
+constexpr int MAX_VIEWMODELS			= 2;
 
-#define MAX_BEAM_ENTS			10
+constexpr int MAX_BEAM_ENTS			= 10;
 
-#define TRACER_TYPE_DEFAULT		0x00000001
-#define TRACER_TYPE_GUNSHIP		0x00000002
-#define TRACER_TYPE_STRIDER		0x00000004 // Here ya go, Jay!
-#define TRACER_TYPE_GAUSS		0x00000008
-#define TRACER_TYPE_WATERBULLET	0x00000010
+constexpr auto TRACER_TYPE_DEFAULT		= 0x00000001;
+constexpr auto TRACER_TYPE_GUNSHIP		= 0x00000002;
+constexpr auto TRACER_TYPE_STRIDER		= 0x00000004; // Here ya go, Jay!
+constexpr auto TRACER_TYPE_GAUSS		= 0x00000008;
+constexpr auto TRACER_TYPE_WATERBULLET	= 0x00000010;
 
-#define MUZZLEFLASH_TYPE_DEFAULT	0x00000001
-#define MUZZLEFLASH_TYPE_GUNSHIP	0x00000002
-#define MUZZLEFLASH_TYPE_STRIDER	0x00000004
+constexpr auto MUZZLEFLASH_TYPE_DEFAULT	= 0x00000001;
+constexpr auto MUZZLEFLASH_TYPE_GUNSHIP	= 0x00000002;
+constexpr auto MUZZLEFLASH_TYPE_STRIDER	= 0x00000004;
 
 // Muzzle flash definitions (for the flags field of the "MuzzleFlash" DispatchEffect)
 enum
@@ -351,10 +351,10 @@ enum
 };
 
 // Tracer Flags
-#define TRACER_FLAG_WHIZ			0x0001
-#define TRACER_FLAG_USEATTACHMENT	0x0002
+constexpr auto TRACER_FLAG_WHIZ			= 0x0001;
+constexpr auto TRACER_FLAG_USEATTACHMENT	= 0x0002;
 
-#define TRACER_DONT_USE_ATTACHMENT	-1
+constexpr int TRACER_DONT_USE_ATTACHMENT	= -1;
 
 // Entity Dissolve types
 enum
@@ -371,15 +371,15 @@ enum
 // ---------------------------
 //  Hit Group standards
 // ---------------------------
-#define	HITGROUP_GENERIC	0
-#define	HITGROUP_HEAD		1
-#define	HITGROUP_CHEST		2
-#define	HITGROUP_STOMACH	3
-#define HITGROUP_LEFTARM	4	
-#define HITGROUP_RIGHTARM	5
-#define HITGROUP_LEFTLEG	6
-#define HITGROUP_RIGHTLEG	7
-#define HITGROUP_GEAR		10			// alerts NPC, but doesn't do damage or bleed (1/100th damage)
+constexpr int HITGROUP_GENERIC	= 0;
+constexpr int HITGROUP_HEAD		= 1;
+constexpr int HITGROUP_CHEST		= 2;
+constexpr int HITGROUP_STOMACH	= 3;
+constexpr int HITGROUP_LEFTARM	= 4;
+constexpr int HITGROUP_RIGHTARM	= 5;
+constexpr int HITGROUP_LEFTLEG	= 6;
+constexpr int HITGROUP_RIGHTLEG	= 7;
+constexpr int HITGROUP_GEAR		= 10;			// alerts NPC, but doesn't do damage or bleed (1/100th damage)
 
 //
 // Enumerations for setting player animation.
@@ -400,66 +400,66 @@ enum PLAYER_ANIM
 	PLAYER_LEAVE_AIMING,
 };
 
-#define PLAYER_FATAL_FALL_SPEED		1024 // approx 60 feet
-#define PLAYER_MAX_SAFE_FALL_SPEED	580 // approx 20 feet
-#define PLAYER_LAND_ON_FLOATING_OBJECT	200 // Can go another 200 units without getting hurt
-#define PLAYER_MIN_BOUNCE_SPEED		200
+constexpr int PLAYER_FATAL_FALL_SPEED		= 1024; // approx 60 feet
+constexpr int PLAYER_MAX_SAFE_FALL_SPEED	= 580; // approx 20 feet
+constexpr int PLAYER_LAND_ON_FLOATING_OBJECT	= 200; // Can go another 200 units without getting hurt
+constexpr int PLAYER_MIN_BOUNCE_SPEED		= 200;
 #define PLAYER_FALL_PUNCH_THRESHOLD (float)350 // won't punch player's screen/make scrape noise unless player falling at least this fast.
 #define DAMAGE_FOR_FALL_SPEED		100.0f / ( PLAYER_FATAL_FALL_SPEED - PLAYER_MAX_SAFE_FALL_SPEED ) // damage per unit per second.
 
 
-#define AUTOAIM_2DEGREES  0.0348994967025
-#define AUTOAIM_5DEGREES  0.08715574274766
-#define AUTOAIM_8DEGREES  0.1391731009601
-#define AUTOAIM_10DEGREES 0.1736481776669
-#define AUTOAIM_20DEGREES 0.3490658503989
+constexpr double AUTOAIM_2DEGREES  = 0.0348994967025;
+constexpr double AUTOAIM_5DEGREES  = 0.08715574274766;
+constexpr double AUTOAIM_8DEGREES  = 0.1391731009601;
+constexpr double AUTOAIM_10DEGREES = 0.1736481776669;
+constexpr double AUTOAIM_20DEGREES = 0.3490658503989;
 
-#define AUTOAIM_SCALE_DEFAULT		1.0f
-#define AUTOAIM_SCALE_DIRECT_ONLY	0.0f
+constexpr float AUTOAIM_SCALE_DEFAULT		= 1.0f;
+constexpr float AUTOAIM_SCALE_DIRECT_ONLY	= 0.0f;
 
 // instant damage
 
 // For a means of resolving these consts into debug string text, see function
 // CTakeDamageInfo::DebugGetDamageTypeString(unsigned int DamageType, char *outbuf, unsigned int outbuflength )
-#define DMG_GENERIC			0			// generic damage -- do not use if you want players to flinch and bleed!
-#define DMG_CRUSH			(1 << 0)	// crushed by falling or moving object. 
+constexpr int DMG_GENERIC			= 0;			// generic damage -- do not use if you want players to flinch and bleed!
+constexpr auto DMG_CRUSH			= (1 << 0);	// crushed by falling or moving object. 
 										// NOTE: It's assumed crush damage is occurring as a result of physics collision, so no extra physics force is generated by crush damage.
 										// DON'T use DMG_CRUSH when damaging entities unless it's the result of a physics collision. You probably want DMG_CLUB instead.
-#define DMG_BULLET			(1 << 1)	// shot
-#define DMG_SLASH			(1 << 2)	// cut, clawed, stabbed
-#define DMG_BURN			(1 << 3)	// heat burned
-#define DMG_VEHICLE			(1 << 4)	// hit by a vehicle
-#define DMG_FALL			(1 << 5)	// fell too far
-#define DMG_BLAST			(1 << 6)	// explosive blast damage
-#define DMG_CLUB			(1 << 7)	// crowbar, punch, headbutt
-#define DMG_SHOCK			(1 << 8)	// electric shock
-#define DMG_SONIC			(1 << 9)	// sound pulse shockwave
-#define DMG_ENERGYBEAM		(1 << 10)	// laser or other high energy beam 
-#define DMG_PREVENT_PHYSICS_FORCE		(1 << 11)	// Prevent a physics force 
-#define DMG_NEVERGIB		(1 << 12)	// with this bit OR'd in, no damage type will be able to gib victims upon death
-#define DMG_ALWAYSGIB		(1 << 13)	// with this bit OR'd in, any damage type can be made to gib victims upon death.
-#define DMG_DROWN			(1 << 14)	// Drowning
+constexpr auto DMG_BULLET			= (1 << 1);	// shot
+constexpr auto DMG_SLASH			= (1 << 2);	// cut, clawed, stabbed
+constexpr auto DMG_BURN			= (1 << 3);	// heat burned
+constexpr auto DMG_VEHICLE			= (1 << 4);	// hit by a vehicle
+constexpr auto DMG_FALL			= (1 << 5);	// fell too far
+constexpr auto DMG_BLAST			= (1 << 6);	// explosive blast damage
+constexpr auto DMG_CLUB			= (1 << 7);	// crowbar, punch, headbutt
+constexpr auto DMG_SHOCK			= (1 << 8);	// electric shock
+constexpr auto DMG_SONIC			= (1 << 9);	// sound pulse shockwave
+constexpr auto DMG_ENERGYBEAM		= (1 << 10);	// laser or other high energy beam 
+constexpr auto DMG_PREVENT_PHYSICS_FORCE		= (1 << 11);	// Prevent a physics force 
+constexpr auto DMG_NEVERGIB		= (1 << 12);	// with this bit OR'd in, no damage type will be able to gib victims upon death
+constexpr auto DMG_ALWAYSGIB		= (1 << 13);	// with this bit OR'd in, any damage type can be made to gib victims upon death.
+constexpr auto DMG_DROWN			= (1 << 14);	// Drowning
 
 
-#define DMG_PARALYZE		(1 << 15)	// slows affected creature down
-#define DMG_NERVEGAS		(1 << 16)	// nerve toxins, very bad
-#define DMG_POISON			(1 << 17)	// blood poisoning - heals over time like drowning damage
-#define DMG_RADIATION		(1 << 18)	// radiation exposure
-#define DMG_DROWNRECOVER	(1 << 19)	// drowning recovery
-#define DMG_ACID			(1 << 20)	// toxic chemicals or acid burns
-#define DMG_SLOWBURN		(1 << 21)	// in an oven
+constexpr auto DMG_PARALYZE		= (1 << 15);	// slows affected creature down
+constexpr auto DMG_NERVEGAS		= (1 << 16);	// nerve toxins, very bad
+constexpr auto DMG_POISON			= (1 << 17);	// blood poisoning - heals over time like drowning damage
+constexpr auto DMG_RADIATION		= (1 << 18);	// radiation exposure
+constexpr auto DMG_DROWNRECOVER	= (1 << 19);	// drowning recovery
+constexpr auto DMG_ACID			= (1 << 20);	// toxic chemicals or acid burns
+constexpr auto DMG_SLOWBURN		= (1 << 21);	// in an oven
 
-#define DMG_REMOVENORAGDOLL	(1<<22)		// with this bit OR'd in, no ragdoll will be created, and the target will be quietly removed.
+constexpr auto DMG_REMOVENORAGDOLL	= (1<<22);		// with this bit OR'd in, no ragdoll will be created, and the target will be quietly removed.
 										// use this to kill an entity that you've already got a server-side ragdoll for
 
-#define DMG_PHYSGUN			(1<<23)		// Hit by manipulator. Usually doesn't do any damage.
-#define DMG_PLASMA			(1<<24)		// Shot by Cremator
-#define DMG_AIRBOAT			(1<<25)		// Hit by the airboat's gun
+constexpr auto DMG_PHYSGUN			= (1<<23);		// Hit by manipulator. Usually doesn't do any damage.
+constexpr auto DMG_PLASMA			= (1<<24);		// Shot by Cremator
+constexpr auto DMG_AIRBOAT			= (1<<25);		// Hit by the airboat's gun
 
-#define DMG_DISSOLVE		(1<<26)		// Dissolving!
-#define DMG_BLAST_SURFACE	(1<<27)		// A blast on the surface of water that cannot harm things underwater
-#define DMG_DIRECT			(1<<28)
-#define DMG_BUCKSHOT		(1<<29)		// not quite a bullet. Little, rounder, different.
+constexpr auto DMG_DISSOLVE		= (1<<26);		// Dissolving!
+constexpr auto DMG_BLAST_SURFACE	= (1<<27);		// A blast on the surface of water that cannot harm things underwater
+constexpr auto DMG_DIRECT			= (1<<28);
+constexpr auto DMG_BUCKSHOT		= (1<<29);		// not quite a bullet. Little, rounder, different.
 
 // NOTE: DO NOT ADD ANY MORE CUSTOM DMG_ TYPES. MODS USE THE DMG_LASTGENERICFLAG BELOW, AND
 //		 IF YOU ADD NEW DMG_ TYPES, THEIR TYPES WILL BE HOSED. WE NEED A BETTER SOLUTION.
@@ -470,10 +470,10 @@ enum PLAYER_ANIM
 
 
 // settings for m_takedamage
-#define	DAMAGE_NO				0
-#define DAMAGE_EVENTS_ONLY		1		// Call damage functions, but don't modify health
-#define	DAMAGE_YES				2
-#define	DAMAGE_AIM				3
+constexpr int DAMAGE_NO				= 0;
+constexpr int DAMAGE_EVENTS_ONLY		= 1;		// Call damage functions, but don't modify health
+constexpr int DAMAGE_YES				= 2;
+constexpr int DAMAGE_AIM				= 3;
 
 // Spectator Movement modes
 enum {
@@ -591,8 +591,8 @@ enum
 
 
 // Shared think context stuff
-#define	MAX_CONTEXT_LENGTH		32
-#define NO_THINK_CONTEXT	-1
+constexpr int MAX_CONTEXT_LENGTH		= 32;
+constexpr int NO_THINK_CONTEXT	= -1;
 
 // entity flags, CBaseEntity::m_iEFlags
 enum
@@ -656,7 +656,7 @@ const int FX_BLOODSPRAY_CLOUD	= 0x04;
 const int FX_BLOODSPRAY_ALL		= 0xFF;
 
 //-----------------------------------------------------------------------------
-#define MAX_SCREEN_OVERLAYS		10
+constexpr int MAX_SCREEN_OVERLAYS		= 10;
 
 // These are the types of data that hang off of CBaseEntities and the flag bits used to mark their presence
 enum
@@ -850,31 +850,31 @@ struct EmitSound_t
 	mutable HSOUNDSCRIPTHANDLE		m_hSoundScriptHandle;
 };
 
-#define MAX_ACTORS_IN_SCENE 16
+constexpr int MAX_ACTORS_IN_SCENE = 16;
 
 //-----------------------------------------------------------------------------
 // Multiplayer specific defines
 //-----------------------------------------------------------------------------
-#define MAX_CONTROL_POINTS			8
-#define MAX_CONTROL_POINT_GROUPS	8
+constexpr int MAX_CONTROL_POINTS			= 8;
+constexpr int MAX_CONTROL_POINT_GROUPS	= 8;
 
 // Maximum number of points that a control point may need owned to be cappable
-#define MAX_PREVIOUS_POINTS			3
+constexpr int MAX_PREVIOUS_POINTS			= 3;
 
 // The maximum number of teams the control point system knows how to deal with
-#define MAX_CONTROL_POINT_TEAMS		8
+constexpr int MAX_CONTROL_POINT_TEAMS		= 8;
 
 // Maximum length of the cap layout string
-#define MAX_CAPLAYOUT_LENGTH		32
+constexpr int MAX_CAPLAYOUT_LENGTH		= 32;
 
 // Maximum length of the current round printname
-#define MAX_ROUND_NAME				32
+constexpr int MAX_ROUND_NAME				= 32;
 
 // Maximum length of the current round name
-#define MAX_ROUND_IMAGE_NAME		64
+constexpr int MAX_ROUND_IMAGE_NAME		= 64;
 
 // Score added to the team score for a round win
-#define TEAMPLAY_ROUND_WIN_SCORE	1
+constexpr int TEAMPLAY_ROUND_WIN_SCORE	= 1;
 
 enum
 {
@@ -925,9 +925,9 @@ enum
 #define COMMENTARY_BUTTONS		(IN_USE)
 #endif
 
-#define TEAM_TRAIN_MAX_TEAMS			4
-#define TEAM_TRAIN_MAX_HILLS			5
-#define TEAM_TRAIN_FLOATS_PER_HILL		2
+constexpr int TEAM_TRAIN_MAX_TEAMS			= 4;
+constexpr int TEAM_TRAIN_MAX_HILLS			= 5;
+constexpr int TEAM_TRAIN_FLOATS_PER_HILL		= 2;
 #define TEAM_TRAIN_HILLS_ARRAY_SIZE		TEAM_TRAIN_MAX_TEAMS * TEAM_TRAIN_MAX_HILLS * TEAM_TRAIN_FLOATS_PER_HILL
 
 enum
@@ -937,8 +937,8 @@ enum
 	HILL_TYPE_DOWNHILL,
 };
 
-#define NOINTERP_PARITY_MAX			4
-#define NOINTERP_PARITY_MAX_BITS	2
+constexpr int NOINTERP_PARITY_MAX			= 4;
+constexpr int NOINTERP_PARITY_MAX_BITS	= 2;
 
 //-----------------------------------------------------------------------------
 // Generic activity lookup support
@@ -954,9 +954,9 @@ enum
 // Vision Filters.
 //-----------------------------------------------------------------------------
 // Also used in the item schema to define vision filter or vision mode opt in
-#define TF_VISION_FILTER_NONE			0
-#define TF_VISION_FILTER_PYRO			(1<<0)		// 1
-#define TF_VISION_FILTER_HALLOWEEN		(1<<1)		// 2
+constexpr int TF_VISION_FILTER_NONE			= 0;
+constexpr auto TF_VISION_FILTER_PYRO			= (1<<0);		// 1
+constexpr auto TF_VISION_FILTER_HALLOWEEN		= (1<<1);		// 2
 
 // THIS ENUM SHOULD MATCH THE ORDER OF THE FLAGS ABOVE
 enum

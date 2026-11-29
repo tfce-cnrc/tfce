@@ -259,7 +259,7 @@ IMaterial *CTFDroppedWeapon::GetEconWeaponMaterialOverride( int iTeam )
 #endif // CLIENT_DLL
 
 #ifdef GAME_DLL
-#define MAX_DROPPED_WEAPON_COUNT	32
+constexpr int MAX_DROPPED_WEAPON_COUNT	= 32;
 //-----------------------------------------------------------------------------
 CTFDroppedWeapon *CTFDroppedWeapon::Create( CTFPlayer *pLastOwner, const Vector &vecOrigin, const QAngle &vecAngles, const char *pszModelName, const CEconItemView *pItem )
 {

@@ -338,9 +338,9 @@ bool CMultiplayRules::Init()
 
 	extern bool			g_fGameOver;
 
-	#define ITEM_RESPAWN_TIME	30
-	#define WEAPON_RESPAWN_TIME	20
-	#define AMMO_RESPAWN_TIME	20
+	constexpr int ITEM_RESPAWN_TIME	= 30;
+	constexpr int WEAPON_RESPAWN_TIME	= 20;
+	constexpr int AMMO_RESPAWN_TIME	= 20;
 
 	//=========================================================
 	//=========================================================
@@ -896,7 +896,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 
 	// when we are within this close to running out of entities,  items 
 	// marked with the ITEM_FLAG_LIMITINWORLD will delay their respawn
-	#define ENTITY_INTOLERANCE	100
+	constexpr int ENTITY_INTOLERANCE	= 100;
 
 	//=========================================================
 	// FlWeaponRespawnTime - Returns 0 if the weapon can respawn 

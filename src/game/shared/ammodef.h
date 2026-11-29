@@ -38,9 +38,9 @@ struct Ammo_t
 };
 
 // Used to tell AmmoDef to use the cvars, not the integers
-#define		USE_CVAR		-1
+constexpr int USE_CVAR		= -1;
 // Ammo is infinite
-#define		INFINITE_AMMO	-2
+constexpr int INFINITE_AMMO	= -2;
 
 enum AmmoTracer_t
 {

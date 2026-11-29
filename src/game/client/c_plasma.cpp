@@ -17,16 +17,16 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	NUM_CHILD_FLAMES	6
-#define	CHILD_SPREAD		40
+constexpr int NUM_CHILD_FLAMES	= 6;
+constexpr int CHILD_SPREAD		= 40;
 
 //==================================================
 // C_Plasma
 //==================================================
 
 //NOTENOTE: Mirrored in dlls/fire_smoke.h
-#define	bitsFIRESMOKE_NONE				0x00000000
-#define	bitsFIRESMOKE_ACTIVE			0x00000001
+constexpr auto bitsFIRESMOKE_NONE				= 0x00000000;
+constexpr auto bitsFIRESMOKE_ACTIVE			= 0x00000001;
 
 
 class C_PlasmaSprite : public C_Sprite
@@ -239,10 +239,10 @@ void C_Plasma::AddEntity( void )
 	m_entGlow.SetLocalOriginDim( Z_INDEX, m_entGlow.GetLocalOriginDim( Z_INDEX ) + ( dScale * 32.0f ) );
 }
 
-#define	FLAME_ALPHA_START	0.8f
-#define FLAME_ALPHA_END		1.0f
+constexpr float FLAME_ALPHA_START	= 0.8f;
+constexpr float FLAME_ALPHA_END		= 1.0f;
 
-#define	FLAME_TRANS_START	0.75f
+constexpr float FLAME_TRANS_START	= 0.75f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

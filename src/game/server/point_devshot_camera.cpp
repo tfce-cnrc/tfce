@@ -16,8 +16,8 @@
 #include "tier0/memdbgon.h"
 
 int g_iDevShotCameraCount = 0;
-#define DEVSHOT_INITIAL_WAIT		5			// Time after the level spawn before the first devshot camera takes it's shot
-#define DEVSHOT_INTERVAL			5			// Time between each devshot camera taking it's shot
+constexpr int DEVSHOT_INITIAL_WAIT		= 5;			// Time after the level spawn before the first devshot camera takes it's shot
+constexpr int DEVSHOT_INTERVAL			= 5;			// Time between each devshot camera taking it's shot
 
 //-----------------------------------------------------------------------------
 // Purpose: A camera entity that's used by the -makedevshots system to take

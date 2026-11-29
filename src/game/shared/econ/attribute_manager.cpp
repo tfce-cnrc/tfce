@@ -17,7 +17,7 @@
 	#include "tf_gamerules.h"								// attribute cache flushing; can be generalized if/when Dota needs similar functionality
 #endif // defined( TF_DLL ) || defined( TF_CLIENT_DLL )
 
-#define PROVIDER_PARITY_BITS		6
+constexpr int PROVIDER_PARITY_BITS		= 6;
 #define PROVIDER_PARITY_MASK		((1<<PROVIDER_PARITY_BITS)-1)
 
 //==================================================================================================================

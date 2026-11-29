@@ -14,7 +14,7 @@
 #include "tier0/memdbgon.h"
 
 // TF2 specific, need enough space for OBJ_LAST items from tf_shareddefs.h
-#define WEAPON_SUBTYPE_BITS	6
+constexpr int WEAPON_SUBTYPE_BITS	= 6;
 
 //-----------------------------------------------------------------------------
 // Purpose: Write a delta compressed user command.

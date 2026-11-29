@@ -17,18 +17,18 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define LC_NONE				0
-#define LC_ALIVE			(1<<0)
+constexpr int LC_NONE				= 0;
+constexpr auto LC_ALIVE			= (1<<0);
 
-#define LC_ORIGIN_CHANGED	(1<<8)
-#define LC_ANGLES_CHANGED	(1<<9)
-#define LC_SIZE_CHANGED		(1<<10)
-#define LC_ANIMATION_CHANGED (1<<11)
+constexpr auto LC_ORIGIN_CHANGED	= (1<<8);
+constexpr auto LC_ANGLES_CHANGED	= (1<<9);
+constexpr auto LC_SIZE_CHANGED		= (1<<10);
+constexpr auto LC_ANIMATION_CHANGED = (1<<11);
 
 static ConVar sv_lagcompensation_teleport_dist( "sv_lagcompensation_teleport_dist", "64", FCVAR_DEVELOPMENTONLY | FCVAR_CHEAT, "How far a player got moved by game code before we can't lag compensate their position back" );
-#define LAG_COMPENSATION_EPS_SQR ( 0.1f * 0.1f )
+constexpr auto LAG_COMPENSATION_EPS_SQR = ( 0.1f * 0.1f );
 // Allow 4 units of error ( about 1 / 8 bbox width )
-#define LAG_COMPENSATION_ERROR_EPS_SQR ( 4.0f * 4.0f )
+constexpr auto LAG_COMPENSATION_ERROR_EPS_SQR = ( 4.0f * 4.0f );
 
 ConVar sv_unlag( "sv_unlag", "1", FCVAR_DEVELOPMENTONLY, "Enables player lag compensation" );
 ConVar sv_maxunlag( "sv_maxunlag", "1.0", FCVAR_DEVELOPMENTONLY, "Maximum lag compensation in seconds", true, 0.0f, true, 1.0f );

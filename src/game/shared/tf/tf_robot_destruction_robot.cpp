@@ -840,7 +840,7 @@ void CTFRobotDestruction_Robot::SetNewActivity( Activity activity )
 	}
 }
 
-#define CLOSE_ENOUGH_TO_PATH 50.f
+constexpr float CLOSE_ENOUGH_TO_PATH = 50.f;
 
 //---------------------------------------------------------------------------------------------
 class CRobotPatrol : public Action< CTFRobotDestruction_Robot >

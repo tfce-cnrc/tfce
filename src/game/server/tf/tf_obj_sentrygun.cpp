@@ -48,25 +48,25 @@ extern ConVar tf_nav_in_combat_range;
 #define SENTRYGUN_MINS			Vector(-20, -20, 0)
 #define SENTRYGUN_MAXS			Vector( 20,  20, 66)
 
-#define SENTRYGUN_ADD_SHELLS	40
-#define SENTRYGUN_ADD_ROCKETS	8
+constexpr int SENTRYGUN_ADD_SHELLS	= 40;
+constexpr int SENTRYGUN_ADD_ROCKETS	= 8;
 
-#define SENTRY_THINK_DELAY	0.05
+constexpr double SENTRY_THINK_DELAY	= 0.05;
 
 #define	SENTRYGUN_CONTEXT	"SentrygunContext"
 
-#define SENTRYGUN_RECENTLY_ATTACKED_TIME 2.0
+constexpr double SENTRYGUN_RECENTLY_ATTACKED_TIME = 2.0;
 
-#define SENTRYGUN_MINIGUN_RESIST_LVL_1		0.0
-#define SENTRYGUN_MINIGUN_RESIST_LVL_2		0.15
-#define SENTRYGUN_MINIGUN_RESIST_LVL_3		0.20
+constexpr double SENTRYGUN_MINIGUN_RESIST_LVL_1		= 0.0;
+constexpr double SENTRYGUN_MINIGUN_RESIST_LVL_2		= 0.15;
+constexpr double SENTRYGUN_MINIGUN_RESIST_LVL_3		= 0.20;
 
-#define SENTRYGUN_MAX_LEVEL_MINI			1
-#define MINI_SENTRY_SCALE			0.75f
-#define DISPOSABLE_SCALE			0.65f
-#define SMALL_SENTRY_SCALE			0.80f
+constexpr int SENTRYGUN_MAX_LEVEL_MINI			= 1;
+constexpr float MINI_SENTRY_SCALE			= 0.75f;
+constexpr float DISPOSABLE_SCALE			= 0.65f;
+constexpr float SMALL_SENTRY_SCALE			= 0.80f;
 
-#define WRANGLER_DISABLE_TIME		1.5f
+constexpr float WRANGLER_DISABLE_TIME		= 1.5f;
 
 enum
 {	

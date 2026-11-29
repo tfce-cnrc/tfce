@@ -5,7 +5,7 @@
 //===========================================================================//
 
 
-#define MAX_POSE_CONTROLLED_PROPS 4		// Number of entities by the same name that can be controlled
+constexpr int MAX_POSE_CONTROLLED_PROPS = 4;		// Number of entities by the same name that can be controlled
 
 
 // Type of frequency modulations

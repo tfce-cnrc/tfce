@@ -13,7 +13,7 @@
 #include "UtlCachedFileData.h"
 #include "SoundEmitterSystem/isoundemittersystembase.h"
 
-#define MODELSOUNDSCACHE_VERSION		5
+constexpr int MODELSOUNDSCACHE_VERSION		= 5;
 
 class CStudioHdr;
 

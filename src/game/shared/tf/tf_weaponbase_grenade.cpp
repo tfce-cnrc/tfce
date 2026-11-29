@@ -22,7 +22,7 @@
 #include "items.h"
 #endif
 
-#define GRENADE_TIMER	1.5f			// seconds
+constexpr float GRENADE_TIMER	= 1.5f;			// seconds
 
 //=============================================================================
 //

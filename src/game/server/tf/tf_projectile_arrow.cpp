@@ -38,7 +38,7 @@
 #define ARROW_MODEL_GIB1			"models/weapons/w_models/w_arrow_gib1.mdl"
 #define ARROW_MODEL_GIB2			"models/weapons/w_models/w_arrow_gib2.mdl"
 
-#define ARROW_GRAVITY				0.3f
+constexpr float ARROW_GRAVITY				= 0.3f;
 
 #define ARROW_THINK_CONTEXT			"CTFProjectile_ArrowThink"
 

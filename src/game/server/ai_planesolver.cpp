@@ -562,7 +562,7 @@ void CAI_PlaneSolver::VisualizeSolution( const Vector &vecGoal, const Vector& ve
 //-----------------------------------------------------------------------------
 // Adjust the solution for fliers
 //-----------------------------------------------------------------------------
-#define MIN_ZDIR_TO_RADIUS	0.1f
+constexpr float MIN_ZDIR_TO_RADIUS	= 0.1f;
 
 void CAI_PlaneSolver::AdjustSolutionForFliers( const AILocalMoveGoal_t &goal, float flSolutionYaw, Vector *pSolution )
 {

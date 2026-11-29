@@ -18,8 +18,8 @@
 #define CTFDRGPomson C_TFDRGPomson
 #endif
 
-#define RAYGUN_ENERGY_PER_SHOT		20
-#define RAYGUN_ENERGY_PER_PUMP		100
+constexpr int RAYGUN_ENERGY_PER_SHOT		= 20;
+constexpr int RAYGUN_ENERGY_PER_PUMP		= 100;
 
 class CTFRaygun_Revenge : public CTFRaygun
 {

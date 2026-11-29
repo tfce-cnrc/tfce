@@ -17,7 +17,7 @@
 
 using namespace vgui;
 
-#define MAX_CLASS_IMAGES	12
+constexpr int MAX_CLASS_IMAGES	= 12;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

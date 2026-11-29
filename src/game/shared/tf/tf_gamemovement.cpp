@@ -57,7 +57,7 @@ ConVar  tf_parachute_maxspeed_onfire_z( "tf_parachute_maxspeed_onfire_z", "-100.
 ConVar  tf_parachute_aircontrol( "tf_parachute_aircontrol", "1.0f", FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Multiplier for how much air control players have when Parachute is deployed" );
 ConVar	tf_parachute_deploy_toggle_allowed( "tf_parachute_deploy_toggle_allowed", "1", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
 
-#define TF_PARACHUTE_TOGGLE_DELAY	1.f
+constexpr float TF_PARACHUTE_TOGGLE_DELAY	= 1.f;
 
 ConVar  tf_halloween_kart_aircontrol( "tf_halloween_kart_aircontrol", "1.2f", FCVAR_CHEAT | FCVAR_REPLICATED, "Multiplier for how much air control players have when in Kart Mode" );
 ConVar	tf_ghost_up_speed( "tf_ghost_up_speed", "300.f", FCVAR_CHEAT | FCVAR_REPLICATED, "Speed that ghost go upward while holding jump key" );
@@ -86,14 +86,14 @@ extern ConVar mp_tournament_readymode_countdown;
 
 ConVar tf_maxspeed_limit( "tf_maxspeed_limit", "520.f", FCVAR_CHEAT | FCVAR_REPLICATED );
 
-#define TF_WATERJUMP_FORWARD	30
-#define TF_WATERJUMP_UP			300
-#define TF_TIME_TO_DUCK			0.3f
-#define TF_AIRDUCKED_COUNT		2
+constexpr int TF_WATERJUMP_FORWARD	= 30;
+constexpr int TF_WATERJUMP_UP			= 300;
+constexpr float TF_TIME_TO_DUCK			= 0.3f;
+constexpr int TF_AIRDUCKED_COUNT		= 2;
 //ConVar	tf_waterjump_up( "tf_waterjump_up", "300", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 //ConVar	tf_waterjump_forward( "tf_waterjump_forward", "30", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 
-#define	NUM_CROUCH_HINTS	3
+constexpr int NUM_CROUCH_HINTS	= 3;
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1109,7 +1109,7 @@ void CTFGameMovement::AirDash( void )
 }
 
 // Only allow bunny jumping up to 1.2x server / player maxspeed setting
-#define BUNNYJUMP_MAX_SPEED_FACTOR 1.2f
+constexpr float BUNNYJUMP_MAX_SPEED_FACTOR = 1.2f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

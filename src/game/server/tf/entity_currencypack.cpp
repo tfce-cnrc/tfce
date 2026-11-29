@@ -28,10 +28,10 @@
 #define TF_CURRENCYPACK_PICKUP_SOUND	"MVM.MoneyPickup"
 #define TF_CURRENCYPACK_VANISH_SOUND	"MVM.MoneyVanish"
 
-#define TF_CURRENCYPACK_BLINK_PERIOD	5.0f		// how long pack blinks before it vanishes
-#define TF_CURRENCYPACK_BLINK_DURATION  0.25f		// how long a blink lasts
+constexpr float TF_CURRENCYPACK_BLINK_PERIOD	= 5.0f;		// how long pack blinks before it vanishes
+constexpr float TF_CURRENCYPACK_BLINK_DURATION  = 0.25f;		// how long a blink lasts
 
-#define TF_CURRENCYPACK_GLOW_THINK_TIME	0.1f		// how often should we check if cash should glow
+constexpr float TF_CURRENCYPACK_GLOW_THINK_TIME	= 0.1f;		// how often should we check if cash should glow
 
 
 LINK_ENTITY_TO_CLASS( item_currencypack_large, CCurrencyPack );

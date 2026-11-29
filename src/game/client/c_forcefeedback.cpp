@@ -4,7 +4,7 @@
 #include "hud_macros.h"
 #include "input.h"
 
-#define FF_CLIENT_FLAG	0x8000
+constexpr auto FF_CLIENT_FLAG	= 0x8000;
 
 class FFParams
 {

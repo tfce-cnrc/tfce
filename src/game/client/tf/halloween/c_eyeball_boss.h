@@ -4,9 +4,9 @@
 
 #include "c_ai_basenpc.h"
 
-#define EYEBALL_ANGRY	2
-#define EYEBALL_GRUMPY	1
-#define EYEBALL_CALM	0
+constexpr int EYEBALL_ANGRY	= 2;
+constexpr int EYEBALL_GRUMPY	= 1;
+constexpr int EYEBALL_CALM	= 0;
 
 //--------------------------------------------------------------------------------------------------------
 /**

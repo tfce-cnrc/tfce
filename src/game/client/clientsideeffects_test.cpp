@@ -137,7 +137,7 @@ FX_PlayerTracer
 ==================================================
 */
 
-#define	TRACER_BASE_OFFSET	8
+constexpr int TRACER_BASE_OFFSET	= 8;
 
 void FX_PlayerTracer( Vector& start, Vector& end )
 {
@@ -177,9 +177,9 @@ FX_Tracer
 ==================================================
 */
 // Tracer must be this close to be considered for hearing
-#define	TRACER_MAX_HEAR_DIST	(6*12)
-#define TRACER_SOUND_TIME_MIN	0.1f
-#define TRACER_SOUND_TIME_MAX	0.1f
+constexpr auto TRACER_MAX_HEAR_DIST	= (6*12);
+constexpr float TRACER_SOUND_TIME_MIN	= 0.1f;
+constexpr float TRACER_SOUND_TIME_MAX	= 0.1f;
 
 
 class CBulletWhizTimer : public CAutoGameSystem
@@ -206,7 +206,7 @@ CBulletWhizTimer g_BulletWhiz( "CBulletWhizTimer" );
 //			&vecDir - 
 //			iTracerType - 
 //-----------------------------------------------------------------------------
-#define LISTENER_HEIGHT 24
+constexpr int LISTENER_HEIGHT = 24;
 
 void FX_TracerSound( const Vector &start, const Vector &end, int iTracerType )
 {

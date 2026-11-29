@@ -627,7 +627,7 @@ void CTemplateNPCMaker::Precache()
 	}
 }
 
-#define MAX_DESTINATION_ENTS	100
+constexpr int MAX_DESTINATION_ENTS	= 100;
 CNPCSpawnDestination *CTemplateNPCMaker::FindSpawnDestination()
 {
 	CNPCSpawnDestination *pDestinations[ MAX_DESTINATION_ENTS ];

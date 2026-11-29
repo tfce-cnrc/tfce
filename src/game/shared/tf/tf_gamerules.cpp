@@ -139,20 +139,20 @@
 #include "tier0/memdbgon.h"
 
 
-#define ITEM_RESPAWN_TIME	10.0f
+constexpr float ITEM_RESPAWN_TIME	= 10.0f;
 #define MASK_RADIUS_DAMAGE  ( MASK_SHOT & ~( CONTENTS_HITBOX ) )
 
 // Damage from a backstab blocked by a shield such as the Razorback, before crits and melee resistance
-#define TF_BLOCKED_BACKSTAB_DAMAGE			65.f
+constexpr float TF_BLOCKED_BACKSTAB_DAMAGE			= 65.f;
 
 // Scoped sniper rifle shots do full damage up to the start distance, then fall off linearly until the end distance
-#define TF_SNIPERRIFLE_SCOPED_FALLOFF_START	1024.f
-#define TF_SNIPERRIFLE_SCOPED_FALLOFF_END	2048.f
+constexpr float TF_SNIPERRIFLE_SCOPED_FALLOFF_START	= 1024.f;
+constexpr float TF_SNIPERRIFLE_SCOPED_FALLOFF_END	= 2048.f;
 
 // Halloween 2013 VO defines for plr_hightower_event
 #define HELLTOWER_TIMER_INTERVAL	( 60 + RandomInt( -30, 30 )	)
-#define HELLTOWER_RARE_LINE_CHANCE	0.15	// 15%
-#define HELLTOWER_MISC_CHANCE		0.50	// 50%
+constexpr double HELLTOWER_RARE_LINE_CHANCE	= 0.15;	// 15%
+constexpr double HELLTOWER_MISC_CHANCE		= 0.50;	// 50%
 
 
 extern ConVar mp_capstyle;
@@ -379,9 +379,9 @@ ConVar tf_training_client_message( "tf_training_client_message", "0", FCVAR_REPL
 // HPE_END
 //=============================================================================
 
-#define TF_ARENA_MODE_FIRST_BLOOD_CRIT_TIME 5.0f
-#define TF_ARENA_MODE_FAST_FIRST_BLOOD_TIME 20.0f
-#define TF_ARENA_MODE_SLOW_FIRST_BLOOD_TIME 50.0f
+constexpr float TF_ARENA_MODE_FIRST_BLOOD_CRIT_TIME = 5.0f;
+constexpr float TF_ARENA_MODE_FAST_FIRST_BLOOD_TIME = 20.0f;
+constexpr float TF_ARENA_MODE_SLOW_FIRST_BLOOD_TIME = 50.0f;
 
 ConVar tf_mvm_defenders_team_size( "tf_mvm_defenders_team_size", "6", FCVAR_REPLICATED | FCVAR_NOTIFY, "Maximum number of defenders in MvM" );
 ConVar tf_mvm_max_connected_players( "tf_mvm_max_connected_players", "10", FCVAR_GAMEDLL, "Maximum number of connected real players in MvM" );
@@ -536,7 +536,7 @@ bool TF_IsHolidayActive( /*EHoliday*/ int eHoliday )
 // TF overrides the default value of this convar
 
 #ifdef _DEBUG
-#define WAITING_FOR_PLAYERS_FLAGS	0
+constexpr int WAITING_FOR_PLAYERS_FLAGS	= 0;
 #else
 #define WAITING_FOR_PLAYERS_FLAGS	FCVAR_DEVELOPMENTONLY
 #endif
@@ -9818,7 +9818,7 @@ void CTFGameRules::ClientDisconnected( edict_t *pClient )
 }
 
 // Falling damage stuff.
-#define TF_PLAYER_MAX_SAFE_FALL_SPEED	650		
+constexpr int TF_PLAYER_MAX_SAFE_FALL_SPEED	= 650;
 
 ConVar tf_fall_damage_spread( "tf_fall_damage_spread", "1", FCVAR_NOTIFY | FCVAR_REPLICATED,
     "Toggles random damage spread for player fall damage:\n"
@@ -10696,7 +10696,7 @@ void CTFGameRules::Arena_PrepareNewPlayerQueue( bool bResetAll )
 	}
 }
 
-#define TF_ARENA_TEAM_COUNT 3
+constexpr int TF_ARENA_TEAM_COUNT = 3;
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -14386,7 +14386,7 @@ void CTFGameRules::OnFileReceived( const char * fileName, unsigned int transferI
 #define BULLET_MASS_GRAINS_TO_KG(grains)	lbs2kg(BULLET_MASS_GRAINS_TO_LB(grains))
 
 // exaggerate all of the forces, but use real numbers to keep them consistent
-#define BULLET_IMPULSE_EXAGGERATION			1	
+constexpr int BULLET_IMPULSE_EXAGGERATION			= 1;
 
 // convert a velocity in ft/sec and a mass in grains to an impulse in kg in/s
 #define BULLET_IMPULSE(grains, ftpersec)	((ftpersec)*12*BULLET_MASS_GRAINS_TO_KG(grains)*BULLET_IMPULSE_EXAGGERATION)
@@ -15237,7 +15237,7 @@ CON_COMMAND( training_continue, "Tells training that it should continue." )
 	TFGameRules()->GetTrainingModeLogic()->OnPlayerWantsToContinue();
 }
 
-#define SF_TF_DYNAMICPROP_GRENADE_COLLISION			512
+constexpr int SF_TF_DYNAMICPROP_GRENADE_COLLISION			= 512;
 class CTFTrainingDynamicProp : public CDynamicProp
 {
 	DECLARE_CLASS( CTFTrainingDynamicProp, CDynamicProp );

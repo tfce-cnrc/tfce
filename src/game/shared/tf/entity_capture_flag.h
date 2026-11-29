@@ -18,11 +18,11 @@
 class CTFBot;
 #endif
 
-#define TF_FLAG_THINK_TIME			0.25f
-#define	TF_FLAG_OWNER_PICKUP_TIME	3.0f
+constexpr float TF_FLAG_THINK_TIME			= 0.25f;
+constexpr float TF_FLAG_OWNER_PICKUP_TIME	= 3.0f;
 
-#define TF_FLAG_TRAIL_ALPHA			96
-#define TF_FLAG_NUMBEROFSKINS		3
+constexpr int TF_FLAG_TRAIL_ALPHA			= 96;
+constexpr int TF_FLAG_NUMBEROFSKINS		= 3;
 
 #define TF_FLAG_MODEL				"models/flag/briefcase.mdl"
 #define TF_FLAG_ICON				"../hud/objectives_flagpanel_carried"
@@ -46,7 +46,7 @@ class CTFBot;
 
 #define TF_CTF_FLAGSPAWN			"CaptureFlag.FlagSpawn"
 
-#define TF_CTF_CAPTURED_TEAM_SCORE	1
+constexpr int TF_CTF_CAPTURED_TEAM_SCORE	= 1;
 
 //=============================================================================
 //
@@ -85,9 +85,9 @@ class CTFBot;
 
 #define TF_INVADE_FLAG_RETURNED			"Invade.FlagReturned"
 
-#define TF_INVADE_CAPTURED_TEAM_SCORE	1
+constexpr int TF_INVADE_CAPTURED_TEAM_SCORE	= 1;
 
-#define TF_INVADE_NEUTRAL_TIME			30.0f
+constexpr float TF_INVADE_NEUTRAL_TIME			= 30.0f;
 
 //=============================================================================
 //
@@ -129,7 +129,7 @@ class CTFBot;
 #define TF_RD_TEAM_CAPTURED		"RD.TeamCaptured"
 #define TF_RD_TEAM_RETURNED		"RD.TeamReturned"
 
-#define TF_RESOURCE_CAPTURED_TEAM_SCORE	1
+constexpr int TF_RESOURCE_CAPTURED_TEAM_SCORE	= 1;
 
 //=============================================================================
 //

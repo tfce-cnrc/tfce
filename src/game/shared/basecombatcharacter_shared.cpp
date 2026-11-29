@@ -248,7 +248,7 @@ enum
 	VIS_CACHE_INVALID = 0x80000000
 };
 
-#define VIS_CACHE_ENTRY_LIFE .090f
+constexpr float VIS_CACHE_ENTRY_LIFE = .090f;
 
 class CCombatCharVisCache : public CAutoGameSystemPerFrame
 {

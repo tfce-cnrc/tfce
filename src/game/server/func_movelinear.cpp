@@ -19,7 +19,7 @@
 // -------------------------------
 //  SPAWN_FLAGS
 // -------------------------------
-#define SF_MOVELINEAR_NOTSOLID		8
+constexpr int SF_MOVELINEAR_NOTSOLID		= 8;
 
 LINK_ENTITY_TO_CLASS( func_movelinear, CFuncMoveLinear );
 LINK_ENTITY_TO_CLASS( momentary_door, CFuncMoveLinear );	// For backward compatibility

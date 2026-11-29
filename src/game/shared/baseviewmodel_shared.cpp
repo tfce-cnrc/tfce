@@ -20,7 +20,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define VIEWMODEL_ANIMATION_PARITY_BITS 3
+constexpr int VIEWMODEL_ANIMATION_PARITY_BITS = 3;
 #define SCREEN_OVERLAY_MATERIAL "vgui/screens/vgui_overlay"
 
 //-----------------------------------------------------------------------------

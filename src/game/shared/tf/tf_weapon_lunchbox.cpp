@@ -80,11 +80,11 @@ END_DATADESC()
 #define LUNCHBOX_DROPPED_MINS	Vector( -17, -17, -10 )
 #define LUNCHBOX_DROPPED_MAXS	Vector( 17, 17, 10 )
 
-#define LUNCHBOX_BREAK_BODYGROUP 0
+constexpr int LUNCHBOX_BREAK_BODYGROUP = 0;
 // Absolute body number of broken/not-broken since the server can't figure them out from the studiohdr.  Would only
 // matter if we had other body groups going on anyway
-#define LUNCHBOX_BODY_NOTBROKEN 0
-#define LUNCHBOX_BODY_BROKEN 1
+constexpr int LUNCHBOX_BODY_NOTBROKEN = 0;
+constexpr int LUNCHBOX_BODY_BROKEN = 1;
 
 static const char *s_pszLunchboxMaxHealThink = "LunchboxMaxHealThink";
 

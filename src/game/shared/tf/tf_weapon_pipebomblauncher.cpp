@@ -25,8 +25,8 @@
 #include "tf_gamestats.h"
 #endif
 
-#define TF_PIPEBOMB_HIGHLIGHT 1
-#define TF_PIPEBOMB_DETONATE  2
+constexpr int TF_PIPEBOMB_HIGHLIGHT = 1;
+constexpr int TF_PIPEBOMB_DETONATE  = 2;
 
 #define TF_WEAPON_PIPEBOMBD_MODEL		"models/weapons/w_models/w_stickybomb_d.mdl"
 

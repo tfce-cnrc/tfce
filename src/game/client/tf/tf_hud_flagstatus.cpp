@@ -947,9 +947,9 @@ void CTFHudFlagObjectives::FireGameEvent( IGameEvent *event )
 #define FLAG_CALLER_TALL ( YRES( 30 ) )
 #define FLAG_CALLER_ARROW_WIDE ( XRES( 8 ) )
 #define FLAG_CALLER_ARROW_TALL ( YRES( 10 ) )
-#define FLAG_CALLER_DISPLAY_ENEMY_ONE 1
-#define FLAG_CALLER_DISPLAY_ENEMY_ALL 2
-#define FLAG_CALLER_DISPLAY_ALL 3
+constexpr int FLAG_CALLER_DISPLAY_ENEMY_ONE = 1;
+constexpr int FLAG_CALLER_DISPLAY_ENEMY_ALL = 2;
+constexpr int FLAG_CALLER_DISPLAY_ALL = 3;
 
 CUtlVector< CTFFlagCalloutPanel* > CTFFlagCalloutPanel::m_FlagCalloutPanels;
 

@@ -10,7 +10,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	SF_TELEPORT_TO_SPAWN_POS	0x00000001
+constexpr auto SF_TELEPORT_TO_SPAWN_POS	= 0x00000001;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

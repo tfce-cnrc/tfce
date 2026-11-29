@@ -22,7 +22,7 @@
 #endif
 
 		   
-#define	MAX_MVM_WAVE_STRING 256
+constexpr int MAX_MVM_WAVE_STRING = 256;
 
 
 //-----------------------------------------------------------------------------
@@ -49,7 +49,7 @@ enum
 #define TF_TEAM_PVE_INVADERS	TF_TEAM_BLUE		// invading bot team in mann vs machine
 #define TF_TEAM_PVE_DEFENDERS	TF_TEAM_RED			// defending player team in mann vs machine
 
-#define TF_TEAM_PVE_INVADERS_GIANTS 4				// hack for replacing visuals via itemdef
+constexpr int TF_TEAM_PVE_INVADERS_GIANTS = 4;				// hack for replacing visuals via itemdef
 
 extern const char *g_aTeamNames[TF_TEAM_COUNT];
 extern color32 g_aTeamColors[TF_TEAM_COUNT];
@@ -146,14 +146,14 @@ enum
 // Random crit chances, the damage-scaled chance offsets, and the damage total/time window used
 // to scale them are configured through the tf_weapon_criticals_chance* and
 // tf_weapon_criticals_damage_* ConVars (see CTFPlayerShared::GetRandomCritChance).
-#define TF_DAMAGE_CRIT_DURATION_RAPID		2.0f
+constexpr float TF_DAMAGE_CRIT_DURATION_RAPID		= 2.0f;
 
-#define TF_DAMAGE_CRITMOD_MINTIME			2
-#define TF_DAMAGE_CRITMOD_MAXMULT			6
+constexpr int TF_DAMAGE_CRITMOD_MINTIME			= 2;
+constexpr int TF_DAMAGE_CRITMOD_MAXMULT			= 6;
 
-#define TF_DAMAGE_CRIT_MULTIPLIER			3.0f
-#define TF_DAMAGE_MINICRIT_MULTIPLIER		1.5f
-#define TF_SHIELD_CHARGE_PROJECTILE_SPEED_MULT	1.3f	// Projectiles fired during a shield charge are faster
+constexpr float TF_DAMAGE_CRIT_MULTIPLIER			= 3.0f;
+constexpr float TF_DAMAGE_MINICRIT_MULTIPLIER		= 1.5f;
+constexpr float TF_SHIELD_CHARGE_PROJECTILE_SPEED_MULT	= 1.3f;	// Projectiles fired during a shield charge are faster
 
 //-----------------------------------------------------------------------------
 // TF-specific viewport panels
@@ -182,7 +182,7 @@ enum
 //-----------------------------------------------------------------------------
 // Used in calculating the health percentage of a player
 //-----------------------------------------------------------------------------
-#define TF_HEALTH_UNDEFINED		1
+constexpr int TF_HEALTH_UNDEFINED		= 1;
 
 //-----------------------------------------------------------------------------
 // Used to mark a spy's disguise attribute (team or class) as "unused"
@@ -368,31 +368,31 @@ const char *GetAmmoName( int iAmmoType );
 //-----------------------------------------------------------------------------
 // Weapons.
 //-----------------------------------------------------------------------------
-#define TF_PLAYER_WEAPON_COUNT		6
-#define TF_PLAYER_GRENADE_COUNT		2
-#define TF_PLAYER_BUILDABLE_COUNT	3
-#define TF_PLAYER_BLUEPRINT_COUNT	6
+constexpr int TF_PLAYER_WEAPON_COUNT		= 6;
+constexpr int TF_PLAYER_GRENADE_COUNT		= 2;
+constexpr int TF_PLAYER_BUILDABLE_COUNT	= 3;
+constexpr int TF_PLAYER_BLUEPRINT_COUNT	= 6;
 
-#define TF_WEAPON_PRIMARY_MODE		0
-#define TF_WEAPON_SECONDARY_MODE	1
+constexpr int TF_WEAPON_PRIMARY_MODE		= 0;
+constexpr int TF_WEAPON_SECONDARY_MODE	= 1;
 
-#define TF_WEAPON_GRENADE_FRICTION						0.6f
-#define TF_WEAPON_GRENADE_GRAVITY						0.81f
-#define TF_WEAPON_GRENADE_INITPRIME						0.8f
-#define TF_WEAPON_GRENADE_CONCUSSION_TIME				15.0f
-#define TF_WEAPON_GRENADE_MIRV_BOMB_COUNT				4
-#define TF_WEAPON_GRENADE_CALTROP_TIME					8.0f
+constexpr float TF_WEAPON_GRENADE_FRICTION						= 0.6f;
+constexpr float TF_WEAPON_GRENADE_GRAVITY						= 0.81f;
+constexpr float TF_WEAPON_GRENADE_INITPRIME						= 0.8f;
+constexpr float TF_WEAPON_GRENADE_CONCUSSION_TIME				= 15.0f;
+constexpr int TF_WEAPON_GRENADE_MIRV_BOMB_COUNT				= 4;
+constexpr float TF_WEAPON_GRENADE_CALTROP_TIME					= 8.0f;
 
-#define TF_WEAPON_PIPEBOMB_WORLD_COUNT					15
-#define TF_WEAPON_PIPEBOMB_COUNT						8
-#define TF_WEAPON_PIPEBOMB_INTERVAL						0.6f
+constexpr int TF_WEAPON_PIPEBOMB_WORLD_COUNT					= 15;
+constexpr int TF_WEAPON_PIPEBOMB_COUNT						= 8;
+constexpr float TF_WEAPON_PIPEBOMB_INTERVAL						= 0.6f;
 
-#define TF_WEAPON_ROCKET_INTERVAL						0.8f
+constexpr float TF_WEAPON_ROCKET_INTERVAL						= 0.8f;
 
-#define TF_WEAPON_FLAMETHROWER_INTERVAL					0.15f
-#define TF_WEAPON_FLAMETHROWER_ROCKET_INTERVAL			0.8f
+constexpr float TF_WEAPON_FLAMETHROWER_INTERVAL					= 0.15f;
+constexpr float TF_WEAPON_FLAMETHROWER_ROCKET_INTERVAL			= 0.8f;
 
-#define TF_WEAPON_ZOOM_FOV								20
+constexpr int TF_WEAPON_ZOOM_FOV								= 20;
 
 //
 // NOTE: Inserting to most or all of the enums in this file will BREAK DEMOS -
@@ -631,9 +631,9 @@ extern const char *g_pszDeathCallingCardModels[TF_CALLING_CARD_MODEL_COUNT];
 extern const char *g_pszInvasionMaps[];
 bool IsPlayingInvasionMap( void );
 
-#define SCOREBOARD_DOMINATION_ICONS		17
-#define SCOREBOARD_CLASS_ICONS			19
-#define SCOREBOARD_PING_ICONS			6
+constexpr int SCOREBOARD_DOMINATION_ICONS		= 17;
+constexpr int SCOREBOARD_CLASS_ICONS			= 19;
+constexpr int SCOREBOARD_PING_ICONS			= 6;
 
 extern const char *g_pszClassIcons[];
 
@@ -657,23 +657,23 @@ extern const char *g_pszItemClassImagesBlue[];
 //-----------------------------------------------------------------------------
 
 // Burning
-#define TF_BURNING_FREQUENCY		0.5f
-#define TF_BURNING_FLAME_LIFE		10.0
-#define TF_BURNING_FLAME_LIFE_PYRO	0.25
-#define TF_BURNING_DMG				4
+constexpr float TF_BURNING_FREQUENCY		= 0.5f;
+constexpr double TF_BURNING_FLAME_LIFE		= 10.0;
+constexpr double TF_BURNING_FLAME_LIFE_PYRO	= 0.25;
+constexpr int TF_BURNING_DMG				= 4;
 
 // Bleeding
-#define TF_BLEEDING_FREQUENCY		0.5f
-#define TF_BLEEDING_DMG				4
+constexpr float TF_BLEEDING_FREQUENCY		= 0.5f;
+constexpr int TF_BLEEDING_DMG				= 4;
 
 // disguising
-#define TF_TIME_TO_DISGUISE			2.0f
-#define TF_TIME_TO_QUICK_DISGUISE	0.5f
-#define TF_TIME_TO_SHOW_DISGUISED_FINISHED_EFFECT 5.0
+constexpr float TF_TIME_TO_DISGUISE			= 2.0f;
+constexpr float TF_TIME_TO_QUICK_DISGUISE	= 0.5f;
+constexpr double TF_TIME_TO_SHOW_DISGUISED_FINISHED_EFFECT = 5.0;
 
 // phasing
 
-#define TF_SCOUT_NUMBEROFPHASEATTACHMENTS	5
+constexpr int TF_SCOUT_NUMBEROFPHASEATTACHMENTS	= 5;
 
 #define SHOW_DISGUISE_EFFECT 1
 
@@ -867,9 +867,9 @@ enum
 //-----------------------------------------------------------------------------
 // TF FlagInfo State.
 //-----------------------------------------------------------------------------
-#define TF_FLAGINFO_HOME		0
-#define TF_FLAGINFO_STOLEN		(1<<0)
-#define TF_FLAGINFO_DROPPED		(1<<1)
+constexpr int TF_FLAGINFO_HOME		= 0;
+constexpr auto TF_FLAGINFO_STOLEN		= (1<<0);
+constexpr auto TF_FLAGINFO_DROPPED		= (1<<1);
 
 enum ETFFlagEventTypes
 {
@@ -909,20 +909,20 @@ RDScoreMethod_t GetRDScoreMethodFromName( const char *pszName );
 //-----------------------------------------------------------------------------
 // Class data
 //-----------------------------------------------------------------------------
-#define TF_REGEN_TIME			1.0			// Number of seconds between each regen.
-#define TF_REGEN_AMOUNT			3 			// Amount of health regenerated each regen.
-#define TF_REGEN_TIME_RUNE		0.25		// Number of seconds between each regen generated by a powerup.
+constexpr double TF_REGEN_TIME			= 1.0;			// Number of seconds between each regen.
+constexpr int TF_REGEN_AMOUNT			= 3; 			// Amount of health regenerated each regen.
+constexpr double TF_REGEN_TIME_RUNE		= 0.25;		// Number of seconds between each regen generated by a powerup.
 
 //-----------------------------------------------------------------------------
 // Assist-damage constants
 //-----------------------------------------------------------------------------
-#define TF_TIME_ASSIST_KILL				3.0f	// Time window for a recent damager to get credit for an assist for a kill
-#define TF_TIME_SUICIDE_KILL_CREDIT		10.0f	// Time window for a recent damager to get credit for a kill if target suicides
+constexpr float TF_TIME_ASSIST_KILL				= 3.0f;	// Time window for a recent damager to get credit for an assist for a kill
+constexpr float TF_TIME_SUICIDE_KILL_CREDIT		= 10.0f;	// Time window for a recent damager to get credit for a kill if target suicides
 
 //-----------------------------------------------------------------------------
 // Domination/nemesis constants
 //-----------------------------------------------------------------------------
-#define TF_KILLS_DOMINATION				4		// # of unanswered kills to dominate another player
+constexpr int TF_KILLS_DOMINATION				= 4;		// # of unanswered kills to dominate another player
 
 //-----------------------------------------------------------------------------
 // Taunt attacks
@@ -1048,32 +1048,32 @@ extern const char *g_pszHintMessages[];
 //      Menu stuff      //
 /*======================*/
 
-#define MENU_DEFAULT				1
-#define MENU_TEAM 					2
-#define MENU_CLASS 					3
-#define MENU_MAPBRIEFING			4
-#define MENU_INTRO 					5
-#define MENU_CLASSHELP				6
-#define MENU_CLASSHELP2 			7
-#define MENU_REPEATHELP 			8
+constexpr int MENU_DEFAULT				= 1;
+constexpr int MENU_TEAM 					= 2;
+constexpr int MENU_CLASS 					= 3;
+constexpr int MENU_MAPBRIEFING			= 4;
+constexpr int MENU_INTRO 					= 5;
+constexpr int MENU_CLASSHELP				= 6;
+constexpr int MENU_CLASSHELP2 			= 7;
+constexpr int MENU_REPEATHELP 			= 8;
 
-#define MENU_SPECHELP				9
+constexpr int MENU_SPECHELP				= 9;
 
 
-#define MENU_SPY					12
-#define MENU_SPY_SKIN				13
-#define MENU_SPY_COLOR				14
-#define MENU_ENGINEER				15
-#define MENU_ENGINEER_FIX_DISPENSER	16
-#define MENU_ENGINEER_FIX_SENTRYGUN	17
-#define MENU_ENGINEER_FIX_MORTAR	18
-#define MENU_DISPENSER				19
-#define MENU_CLASS_CHANGE			20
-#define MENU_TEAM_CHANGE			21
+constexpr int MENU_SPY					= 12;
+constexpr int MENU_SPY_SKIN				= 13;
+constexpr int MENU_SPY_COLOR				= 14;
+constexpr int MENU_ENGINEER				= 15;
+constexpr int MENU_ENGINEER_FIX_DISPENSER	= 16;
+constexpr int MENU_ENGINEER_FIX_SENTRYGUN	= 17;
+constexpr int MENU_ENGINEER_FIX_MORTAR	= 18;
+constexpr int MENU_DISPENSER				= 19;
+constexpr int MENU_CLASS_CHANGE			= 20;
+constexpr int MENU_TEAM_CHANGE			= 21;
 
-#define MENU_REFRESH_RATE 			25
+constexpr int MENU_REFRESH_RATE 			= 25;
 
-#define MENU_VOICETWEAK				50
+constexpr int MENU_VOICETWEAK				= 50;
 
 // Additional classes
 // NOTE: adding them onto the Class_T's in baseentity.h is cheesy, but so is
@@ -1085,58 +1085,58 @@ extern const char *g_pszHintMessages[];
 #define CLASS_MACHINE				((Class_T)(NUM_AI_CLASSES+4))
 
 // TeamFortress State Flags
-#define TFSTATE_GRENPRIMED		0x000001 // Whether the player has a primed grenade
-#define TFSTATE_RELOADING		0x000002 // Whether the player is reloading
-#define TFSTATE_ALTKILL			0x000004 // #TRUE if killed with a weapon not in self.weapon: NOT USED ANYMORE
-#define TFSTATE_RANDOMPC		0x000008 // Whether Playerclass is random, new one each respawn
-#define TFSTATE_INFECTED		0x000010 // set when player is infected by the bioweapon
-#define TFSTATE_INVINCIBLE		0x000020 // Player has permanent Invincibility (Usually by GoalItem)
-#define TFSTATE_INVISIBLE		0x000040 // Player has permanent Invisibility (Usually by GoalItem)
-#define TFSTATE_QUAD			0x000080 // Player has permanent Quad Damage (Usually by GoalItem)
-#define TFSTATE_RADSUIT			0x000100 // Player has permanent Radsuit (Usually by GoalItem)
-#define TFSTATE_BURNING			0x000200 // Is on fire
-#define TFSTATE_GRENTHROWING	0x000400  // is throwing a grenade
-#define TFSTATE_AIMING			0x000800  // is using the laser sight
-#define TFSTATE_ZOOMOFF			0x001000  // doesn't want the FOV changed when zooming
-#define TFSTATE_RESPAWN_READY	0x002000  // is waiting for respawn, and has pressed fire
-#define TFSTATE_HALLUCINATING	0x004000  // set when player is hallucinating
-#define TFSTATE_TRANQUILISED	0x008000  // set when player is tranquilised
-#define TFSTATE_CANT_MOVE		0x010000  // player isn't allowed to move
-#define TFSTATE_RESET_FLAMETIME 0x020000 // set when the player has to have his flames increased in health
+constexpr auto TFSTATE_GRENPRIMED		= 0x000001; // Whether the player has a primed grenade
+constexpr auto TFSTATE_RELOADING		= 0x000002; // Whether the player is reloading
+constexpr auto TFSTATE_ALTKILL			= 0x000004; // #TRUE if killed with a weapon not in self.weapon: NOT USED ANYMORE
+constexpr auto TFSTATE_RANDOMPC		= 0x000008; // Whether Playerclass is random, new one each respawn
+constexpr auto TFSTATE_INFECTED		= 0x000010; // set when player is infected by the bioweapon
+constexpr auto TFSTATE_INVINCIBLE		= 0x000020; // Player has permanent Invincibility (Usually by GoalItem)
+constexpr auto TFSTATE_INVISIBLE		= 0x000040; // Player has permanent Invisibility (Usually by GoalItem)
+constexpr auto TFSTATE_QUAD			= 0x000080; // Player has permanent Quad Damage (Usually by GoalItem)
+constexpr auto TFSTATE_RADSUIT			= 0x000100; // Player has permanent Radsuit (Usually by GoalItem)
+constexpr auto TFSTATE_BURNING			= 0x000200; // Is on fire
+constexpr auto TFSTATE_GRENTHROWING	= 0x000400;  // is throwing a grenade
+constexpr auto TFSTATE_AIMING			= 0x000800;  // is using the laser sight
+constexpr auto TFSTATE_ZOOMOFF			= 0x001000;  // doesn't want the FOV changed when zooming
+constexpr auto TFSTATE_RESPAWN_READY	= 0x002000;  // is waiting for respawn, and has pressed fire
+constexpr auto TFSTATE_HALLUCINATING	= 0x004000;  // set when player is hallucinating
+constexpr auto TFSTATE_TRANQUILISED	= 0x008000;  // set when player is tranquilised
+constexpr auto TFSTATE_CANT_MOVE		= 0x010000;  // player isn't allowed to move
+constexpr auto TFSTATE_RESET_FLAMETIME = 0x020000; // set when the player has to have his flames increased in health
 #define TFSTATE_HIGHEST_VALUE	TFSTATE_RESET_FLAMETIME
 
 // items
-#define IT_SHOTGUN				(1<<0)
-#define IT_SUPER_SHOTGUN		(1<<1) 
-#define IT_NAILGUN				(1<<2) 
-#define IT_SUPER_NAILGUN		(1<<3) 
-#define IT_GRENADE_LAUNCHER		(1<<4) 
-#define IT_ROCKET_LAUNCHER		(1<<5) 
-#define IT_LIGHTNING			(1<<6) 
-#define IT_EXTRA_WEAPON			(1<<7) 
+constexpr auto IT_SHOTGUN				= (1<<0);
+constexpr auto IT_SUPER_SHOTGUN		= (1<<1);
+constexpr auto IT_NAILGUN				= (1<<2);
+constexpr auto IT_SUPER_NAILGUN		= (1<<3);
+constexpr auto IT_GRENADE_LAUNCHER		= (1<<4);
+constexpr auto IT_ROCKET_LAUNCHER		= (1<<5);
+constexpr auto IT_LIGHTNING			= (1<<6);
+constexpr auto IT_EXTRA_WEAPON			= (1<<7);
 
-#define IT_SHELLS				(1<<8) 
-#define IT_BULLETS				(1<<9) 
-#define IT_ROCKETS				(1<<10) 
-#define IT_CELLS				(1<<11) 
-#define IT_AXE					(1<<12) 
+constexpr auto IT_SHELLS				= (1<<8);
+constexpr auto IT_BULLETS				= (1<<9);
+constexpr auto IT_ROCKETS				= (1<<10);
+constexpr auto IT_CELLS				= (1<<11);
+constexpr auto IT_AXE					= (1<<12);
 
-#define IT_ARMOR1				(1<<13) 
-#define IT_ARMOR2				(1<<14) 
-#define IT_ARMOR3				(1<<15) 
-#define IT_SUPERHEALTH			(1<<16) 
+constexpr auto IT_ARMOR1				= (1<<13);
+constexpr auto IT_ARMOR2				= (1<<14);
+constexpr auto IT_ARMOR3				= (1<<15);
+constexpr auto IT_SUPERHEALTH			= (1<<16);
 
-#define IT_KEY1					(1<<17) 
-#define IT_KEY2					(1<<18) 
+constexpr auto IT_KEY1					= (1<<17);
+constexpr auto IT_KEY2					= (1<<18);
 
-#define IT_INVISIBILITY			(1<<19) 
-#define IT_INVULNERABILITY		(1<<20) 
-#define IT_SUIT					(1<<21)
-#define IT_QUAD					(1<<22) 
-#define IT_HOOK					(1<<23)
+constexpr auto IT_INVISIBILITY			= (1<<19);
+constexpr auto IT_INVULNERABILITY		= (1<<20);
+constexpr auto IT_SUIT					= (1<<21);
+constexpr auto IT_QUAD					= (1<<22);
+constexpr auto IT_HOOK					= (1<<23);
 
-#define IT_KEY3					(1<<24)	// Stomp invisibility
-#define IT_KEY4					(1<<25)	// Stomp invulnerability
+constexpr auto IT_KEY3					= (1<<24);	// Stomp invisibility
+constexpr auto IT_KEY4					= (1<<25);	// Stomp invulnerability
 #define IT_LAST_ITEM			IT_KEY4
 
 /*==================================================*/
@@ -1144,8 +1144,8 @@ extern const char *g_pszHintMessages[];
 /*==================================================*/
 
 // Medikit
-#define WEAP_MEDIKIT_OVERHEAL 50 // Amount of superhealth over max_health the medikit will dispense
-#define WEAP_MEDIKIT_HEAL	200  // Amount medikit heals per hit
+constexpr int WEAP_MEDIKIT_OVERHEAL = 50; // Amount of superhealth over max_health the medikit will dispense
+constexpr int WEAP_MEDIKIT_HEAL	= 200;  // Amount medikit heals per hit
 
 //--------------
 // TF Specific damage flags
@@ -1323,36 +1323,36 @@ enum
 };
 
 // Stun flags
-#define TF_STUN_NONE						0
-#define TF_STUN_MOVEMENT					(1<<0)
-#define	TF_STUN_CONTROLS					(1<<1)
-#define TF_STUN_MOVEMENT_FORWARD_ONLY		(1<<2)
-#define TF_STUN_SPECIAL_SOUND				(1<<3)
-#define TF_STUN_DODGE_COOLDOWN				(1<<4)
-#define TF_STUN_NO_EFFECTS					(1<<5)
-#define TF_STUN_LOSER_STATE					(1<<6)
-#define TF_STUN_BY_TRIGGER					(1<<7)
+constexpr int TF_STUN_NONE						= 0;
+constexpr auto TF_STUN_MOVEMENT					= (1<<0);
+constexpr auto TF_STUN_CONTROLS					= (1<<1);
+constexpr auto TF_STUN_MOVEMENT_FORWARD_ONLY		= (1<<2);
+constexpr auto TF_STUN_SPECIAL_SOUND				= (1<<3);
+constexpr auto TF_STUN_DODGE_COOLDOWN				= (1<<4);
+constexpr auto TF_STUN_NO_EFFECTS					= (1<<5);
+constexpr auto TF_STUN_LOSER_STATE					= (1<<6);
+constexpr auto TF_STUN_BY_TRIGGER					= (1<<7);
 #define TF_STUN_BOTH						TF_STUN_MOVEMENT | TF_STUN_CONTROLS
-#define TF_STUN_SOUND						(1<<8)
+constexpr auto TF_STUN_SOUND						= (1<<8);
 
 
 //-----------------
 // TF Objects Info
 //-----------------
 
-#define SENTRYGUN_UPGRADE_COST			130
-#define SENTRYGUN_UPGRADE_METAL			200
+constexpr int SENTRYGUN_UPGRADE_COST			= 130;
+constexpr int SENTRYGUN_UPGRADE_METAL			= 200;
 #define SENTRYGUN_EYE_OFFSET_LEVEL_1	Vector( 0, 0, 32 )
 #define SENTRYGUN_EYE_OFFSET_LEVEL_2	Vector( 0, 0, 40 )
 #define SENTRYGUN_EYE_OFFSET_LEVEL_3	Vector( 0, 0, 46 )
-#define SENTRYGUN_MAX_SHELLS_1			150
-#define SENTRYGUN_MAX_SHELLS_2			200
-#define SENTRYGUN_MAX_SHELLS_3			200
-#define SENTRYGUN_MAX_ROCKETS			20
+constexpr int SENTRYGUN_MAX_SHELLS_1			= 150;
+constexpr int SENTRYGUN_MAX_SHELLS_2			= 200;
+constexpr int SENTRYGUN_MAX_SHELLS_3			= 200;
+constexpr int SENTRYGUN_MAX_ROCKETS			= 20;
 
 // Dispenser's maximum carrying capability
-#define DISPENSER_MAX_METAL_AMMO		400
-#define MINI_DISPENSER_MAX_METAL	200
+constexpr int DISPENSER_MAX_METAL_AMMO		= 400;
+constexpr int MINI_DISPENSER_MAX_METAL	= 200;
 
 //--------------------------------------------------------------------------
 // OBJECTS
@@ -1376,7 +1376,7 @@ enum ObjectType_t
 	OBJ_LAST,
 };
 
-#define BUILDING_MODE_ANY -1
+constexpr int BUILDING_MODE_ANY = -1;
 
 enum
 {
@@ -1441,24 +1441,24 @@ typedef enum
 // Scoring
 //--------------
 
-#define TF_SCORE_KILL							1
-#define TF_SCORE_DEATH							0
-#define TF_SCORE_CAPTURE						2
-#define TF_SCORE_DEFEND							1
-#define TF_SCORE_DESTROY_BUILDING				1
-#define TF_SCORE_HEADSHOT_DIVISOR				2
-#define TF_SCORE_BACKSTAB						1
-#define TF_SCORE_INVULN							1
-#define TF_SCORE_REVENGE						1
-#define TF_SCORE_KILL_ASSISTS_PER_POINT			2
-#define TF_SCORE_TELEPORTS_PER_POINT			2
-#define TF_SCORE_HEAL_HEALTHUNITS_PER_POINT		600
-#define TF_SCORE_BONUS_POINT_DIVISOR			10
-#define TF_SCORE_DAMAGE							250
-#define TF_SCORE_CURRENCY_COLLECTED				20
-#define TF_SCORE_CAPTURE_POWERUPMODE			5 // With these CTF rules capturing flags is tougher, hence the higher scoring for flag events
-#define TF_SCORE_FLAG_RETURN					4
-#define TF_SCORE_KILL_RUNECARRIER				1
+constexpr int TF_SCORE_KILL							= 1;
+constexpr int TF_SCORE_DEATH							= 0;
+constexpr int TF_SCORE_CAPTURE						= 2;
+constexpr int TF_SCORE_DEFEND							= 1;
+constexpr int TF_SCORE_DESTROY_BUILDING				= 1;
+constexpr int TF_SCORE_HEADSHOT_DIVISOR				= 2;
+constexpr int TF_SCORE_BACKSTAB						= 1;
+constexpr int TF_SCORE_INVULN							= 1;
+constexpr int TF_SCORE_REVENGE						= 1;
+constexpr int TF_SCORE_KILL_ASSISTS_PER_POINT			= 2;
+constexpr int TF_SCORE_TELEPORTS_PER_POINT			= 2;
+constexpr int TF_SCORE_HEAL_HEALTHUNITS_PER_POINT		= 600;
+constexpr int TF_SCORE_BONUS_POINT_DIVISOR			= 10;
+constexpr int TF_SCORE_DAMAGE							= 250;
+constexpr int TF_SCORE_CURRENCY_COLLECTED				= 20;
+constexpr int TF_SCORE_CAPTURE_POWERUPMODE			= 5; // With these CTF rules capturing flags is tougher, hence the higher scoring for flag events
+constexpr int TF_SCORE_FLAG_RETURN					= 4;
+constexpr int TF_SCORE_KILL_RUNECARRIER				= 1;
 
 
 //-------------------------
@@ -1493,8 +1493,8 @@ enum
 	//
 };
 
-#define TELEPORTER_TYPE_ENTRANCE	0
-#define TELEPORTER_TYPE_EXIT		1
+constexpr int TELEPORTER_TYPE_ENTRANCE	= 0;
+constexpr int TELEPORTER_TYPE_EXIT		= 1;
 
 //-------------------------
 // Shared Sentry State
@@ -1564,11 +1564,11 @@ enum
 };
 
 // Max number of objects a team can have
-#define MAX_OBJECTS_PER_PLAYER	6
+constexpr int MAX_OBJECTS_PER_PLAYER	= 6;
 //#define MAX_OBJECTS_PER_TEAM	128
 
 // sanity check that commands send via user command are somewhat valid
-#define MAX_OBJECT_SCREEN_INPUT_DISTANCE	100
+constexpr int MAX_OBJECT_SCREEN_INPUT_DISTANCE	= 100;
 
 //--------------------------------------------------------------------------
 // BUILDING
@@ -1589,20 +1589,20 @@ enum
 };
 
 // Build animation events
-#define TF_OBJ_ENABLEBODYGROUP			6000
-#define TF_OBJ_DISABLEBODYGROUP			6001
-#define TF_OBJ_ENABLEALLBODYGROUPS		6002
-#define TF_OBJ_DISABLEALLBODYGROUPS		6003
-#define TF_OBJ_PLAYBUILDSOUND			6004
+constexpr int TF_OBJ_ENABLEBODYGROUP			= 6000;
+constexpr int TF_OBJ_DISABLEBODYGROUP			= 6001;
+constexpr int TF_OBJ_ENABLEALLBODYGROUPS		= 6002;
+constexpr int TF_OBJ_DISABLEALLBODYGROUPS		= 6003;
+constexpr int TF_OBJ_PLAYBUILDSOUND			= 6004;
 
-#define TF_AE_CIGARETTE_THROW			7000
-#define TF_AE_GUN_SALUTE				7001
-#define TF_AE_PICKAXE_THROW				7002
-#define TF_AE_HEAD_THROW				7003
+constexpr int TF_AE_CIGARETTE_THROW			= 7000;
+constexpr int TF_AE_GUN_SALUTE				= 7001;
+constexpr int TF_AE_PICKAXE_THROW				= 7002;
+constexpr int TF_AE_HEAD_THROW				= 7003;
 
-#define OBJ_MAX_UPGRADE_LEVEL						3
-#define OBJECT_COST_MULTIPLIER_PER_OBJECT			3
-#define OBJECT_UPGRADE_COST_MULTIPLIER_PER_LEVEL	3
+constexpr int OBJ_MAX_UPGRADE_LEVEL						= 3;
+constexpr int OBJECT_COST_MULTIPLIER_PER_OBJECT			= 3;
+constexpr int OBJECT_UPGRADE_COST_MULTIPLIER_PER_LEVEL	= 3;
 
 //--------------------------------------------------------------------------
 // Powerups
@@ -1621,7 +1621,7 @@ enum
 	MAX_POWERUPS
 };
 
-#define	MAX_CABLE_CONNECTIONS 4
+constexpr int MAX_CABLE_CONNECTIONS = 4;
 
 bool IsObjectAnUpgrade( int iObjectType );
 bool IsObjectAVehicle( int iObjectType );
@@ -1629,8 +1629,8 @@ bool IsObjectADefensiveBuilding( int iObjectType );
 
 class CHudTexture;
 
-#define OBJECT_MAX_GIB_MODELS	9
-#define OBJECT_MAX_MODES		3
+constexpr int OBJECT_MAX_GIB_MODELS	= 9;
+constexpr int OBJECT_MAX_MODES		= 3;
 
 // This should be moved into its own header.
 class CObjectInfo
@@ -1720,7 +1720,7 @@ enum
 	WINPANEL_BASIC = 0,
 };
 
-#define TF_DEATH_ANIMATION_TIME			2.0
+constexpr double TF_DEATH_ANIMATION_TIME			= 2.0;
 
 
 enum HudNotification_t
@@ -1788,30 +1788,30 @@ enum testitem_botanims_t
 	TI_BOTANIM_COUNT,
 };
 
-#define TF_DEATH_DOMINATION				0x0001	// killer is dominating victim
-#define TF_DEATH_ASSISTER_DOMINATION	0x0002	// assister is dominating victim
-#define TF_DEATH_REVENGE				0x0004	// killer got revenge on victim
-#define TF_DEATH_ASSISTER_REVENGE		0x0008	// assister got revenge on victim
-#define TF_DEATH_FIRST_BLOOD			0x0010  // death triggered a first blood
-#define TF_DEATH_FEIGN_DEATH			0x0020  // feign death
-#define TF_DEATH_INTERRUPTED			0x0040	// interrupted a player doing an important game event (like capping or carrying flag)
-#define TF_DEATH_GIBBED					0x0080	// player was gibbed
-#define TF_DEATH_PURGATORY				0x0100	// player died while in purgatory
-#define TF_DEATH_MINIBOSS				0x0200	// player killed was a miniboss
-#define TF_DEATH_AUSTRALIUM				0x0400	// player killed by a Australium Weapon
+constexpr auto TF_DEATH_DOMINATION				= 0x0001;	// killer is dominating victim
+constexpr auto TF_DEATH_ASSISTER_DOMINATION	= 0x0002;	// assister is dominating victim
+constexpr auto TF_DEATH_REVENGE				= 0x0004;	// killer got revenge on victim
+constexpr auto TF_DEATH_ASSISTER_REVENGE		= 0x0008;	// assister got revenge on victim
+constexpr auto TF_DEATH_FIRST_BLOOD			= 0x0010;  // death triggered a first blood
+constexpr auto TF_DEATH_FEIGN_DEATH			= 0x0020;  // feign death
+constexpr auto TF_DEATH_INTERRUPTED			= 0x0040;	// interrupted a player doing an important game event (like capping or carrying flag)
+constexpr auto TF_DEATH_GIBBED					= 0x0080;	// player was gibbed
+constexpr auto TF_DEATH_PURGATORY				= 0x0100;	// player died while in purgatory
+constexpr auto TF_DEATH_MINIBOSS				= 0x0200;	// player killed was a miniboss
+constexpr auto TF_DEATH_AUSTRALIUM				= 0x0400;	// player killed by a Australium Weapon
 
-#define MAX_DECAPITATIONS		4
+constexpr int MAX_DECAPITATIONS		= 4;
 
 extern const char *TranslateWeaponEntForClass( const char *pszName, int iClass );
 
 // Item Giveaways
-#define PLAYER_ROLL_MIN			1
-#define PLAYER_ROLL_MAX			500
+constexpr int PLAYER_ROLL_MIN			= 1;
+constexpr int PLAYER_ROLL_MAX			= 500;
 
 // Generalized Jump State
-#define TF_PLAYER_ROCKET_JUMPED		( 1 << 0 )
-#define TF_PLAYER_STICKY_JUMPED		( 1 << 1 )
-#define TF_PLAYER_ENEMY_BLASTED_ME	( 1 << 2 )
+constexpr auto TF_PLAYER_ROCKET_JUMPED		= ( 1 << 0 );
+constexpr auto TF_PLAYER_STICKY_JUMPED		= ( 1 << 1 );
+constexpr auto TF_PLAYER_ENEMY_BLASTED_ME	= ( 1 << 2 );
 
 enum taunts_t
 {
@@ -1837,7 +1837,7 @@ enum eEurekaTeleportTargets
 	EUREKA_NUM_TARGETS
 };
 
-#define TF_HIGHFIVE_HINT_MASK			( 0x10100 ) // annotations have id ( TF_HIGHFIVE_HINT_MASK | entindex )
+constexpr auto TF_HIGHFIVE_HINT_MASK			= ( 0x10100 ); // annotations have id ( TF_HIGHFIVE_HINT_MASK | entindex )
 
 enum BombDeployingState_t
 {
@@ -1901,9 +1901,9 @@ enum mvm_announcement_t
 	TF_MVM_ANNOUNCEMENT_TOTAL
 };
 
-#define RD_MAX_ROBOT_GROUPS_PER_TEAM 6
+constexpr int RD_MAX_ROBOT_GROUPS_PER_TEAM = 6;
 
-#define MAX_RAIDMODE_UPGRADES		60
+constexpr int MAX_RAIDMODE_UPGRADES		= 60;
 
 enum mvm_upgrade_uigroups_t
 {
@@ -1919,19 +1919,19 @@ enum
 	MVM_UPGRADE_QAULITY_HIGH,
 };
 
-#define MVM_BUYBACK_COST_PER_SEC		5
+constexpr int MVM_BUYBACK_COST_PER_SEC		= 5;
 
-#define MVM_CLASS_TYPES_PER_WAVE_MAX			12
+constexpr int MVM_CLASS_TYPES_PER_WAVE_MAX			= 12;
 // this is ugly, but we need to increase the max types per wave and changing the old define will break demos
 #define MVM_CLASS_TYPES_PER_WAVE_MAX_NEW		( MVM_CLASS_TYPES_PER_WAVE_MAX * 2 )
 
-#define MVM_CLASS_FLAG_NONE				0
-#define MVM_CLASS_FLAG_NORMAL			(1<<0)
-#define MVM_CLASS_FLAG_SUPPORT			(1<<1)
-#define MVM_CLASS_FLAG_MISSION			(1<<2)
-#define MVM_CLASS_FLAG_MINIBOSS			(1<<3)
-#define MVM_CLASS_FLAG_ALWAYSCRIT		(1<<4)
-#define MVM_CLASS_FLAG_SUPPORT_LIMITED	(1<<5)
+constexpr int MVM_CLASS_FLAG_NONE				= 0;
+constexpr auto MVM_CLASS_FLAG_NORMAL			= (1<<0);
+constexpr auto MVM_CLASS_FLAG_SUPPORT			= (1<<1);
+constexpr auto MVM_CLASS_FLAG_MISSION			= (1<<2);
+constexpr auto MVM_CLASS_FLAG_MINIBOSS			= (1<<3);
+constexpr auto MVM_CLASS_FLAG_ALWAYSCRIT		= (1<<4);
+constexpr auto MVM_CLASS_FLAG_SUPPORT_LIMITED	= (1<<5);
 
 
 enum MedicCallerType
@@ -2014,8 +2014,8 @@ struct helltower_vo_t
 extern helltower_vo_t g_pszHelltowerAnnouncerLines[];
 
 // flags to ignore certain check in CanAttack function
-#define TF_CAN_ATTACK_FLAG_NONE				0
-#define TF_CAN_ATTACK_FLAG_GRAPPLINGHOOK	0x01
+constexpr int TF_CAN_ATTACK_FLAG_NONE				= 0;
+constexpr auto TF_CAN_ATTACK_FLAG_GRAPPLINGHOOK	= 0x01;
 
 struct PlayerHistoryInfo_t
 {
@@ -2083,7 +2083,7 @@ enum TemporaryRuneTypes_t
 
 const char *GetPowerupIconName( RuneTypes_t type, int iTeam );
 
-#define TOURNAMENT_NOCANCEL_TIME 10
+constexpr int TOURNAMENT_NOCANCEL_TIME = 10;
 
 enum CampaignMedalDisplayType_t
 {
@@ -2187,15 +2187,15 @@ enum StatMedal_t
 	StatMedal_Max
 };
 
-#define SF_TEAMSPAWN_SCOUT		1
-#define SF_TEAMSPAWN_SNIPER		2
-#define	SF_TEAMSPAWN_SOLDIER	4
-#define SF_TEAMSPAWN_DEMOMAN	8
-#define SF_TEAMSPAWN_MEDIC		16
-#define SF_TEAMSPAWN_HEAVY		32
-#define SF_TEAMSPAWN_PYRO		64
-#define	SF_TEAMSPAWN_SPY		128
-#define	SF_TEAMSPAWN_ENGINEER	256
+constexpr int SF_TEAMSPAWN_SCOUT		= 1;
+constexpr int SF_TEAMSPAWN_SNIPER		= 2;
+constexpr int SF_TEAMSPAWN_SOLDIER	= 4;
+constexpr int SF_TEAMSPAWN_DEMOMAN	= 8;
+constexpr int SF_TEAMSPAWN_MEDIC		= 16;
+constexpr int SF_TEAMSPAWN_HEAVY		= 32;
+constexpr int SF_TEAMSPAWN_PYRO		= 64;
+constexpr int SF_TEAMSPAWN_SPY		= 128;
+constexpr int SF_TEAMSPAWN_ENGINEER	= 256;
 
 enum MM_PlayerConnectionState_t
 {
@@ -2214,7 +2214,7 @@ enum AttributeMeter_Type_t
 	ATTRIBUTE_METER_TYPE_COMBO,
 };
 
-#define PYRO_AFTERBURN_HEALING_REDUCTION 0.2f
+constexpr float PYRO_AFTERBURN_HEALING_REDUCTION = 0.2f;
 
 #define TF_GRENADE_PROJECTILE_MINS	Vector( -2.0f, -2.0f, -2.0f )
 #define TF_GRENADE_PROJECTILE_MAXS	Vector( 2.0f, 2.0f, 2.0f )

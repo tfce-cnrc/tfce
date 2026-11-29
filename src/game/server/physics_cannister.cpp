@@ -26,8 +26,8 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_CANNISTER_ASLEEP		0x0001
-#define SF_CANNISTER_EXPLODE	0x0002
+constexpr auto SF_CANNISTER_ASLEEP		= 0x0001;
+constexpr auto SF_CANNISTER_EXPLODE	= 0x0002;
 
 BEGIN_SIMPLE_DATADESC( CThrustController )
 

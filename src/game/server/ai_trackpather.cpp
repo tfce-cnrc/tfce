@@ -12,9 +12,9 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	TRACKPATHER_DEBUG_LEADING	1
-#define	TRACKPATHER_DEBUG_PATH		2
-#define TRACKPATHER_DEBUG_TRACKS	3
+constexpr int TRACKPATHER_DEBUG_LEADING	= 1;
+constexpr int TRACKPATHER_DEBUG_PATH		= 2;
+constexpr int TRACKPATHER_DEBUG_TRACKS	= 3;
 ConVar g_debug_trackpather( "g_debug_trackpather", "0", FCVAR_CHEAT );
 
 //------------------------------------------------------------------------------

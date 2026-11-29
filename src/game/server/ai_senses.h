@@ -36,9 +36,9 @@ enum seentype_t
 	SEEN_MISC
 };
 
-#define SENSING_FLAGS_NONE			0x00000000
-#define SENSING_FLAGS_DONT_LOOK		0x00000001 // Effectively makes the NPC blind
-#define SENSING_FLAGS_DONT_LISTEN	0x00000002 // Effectively makes the NPC deaf
+constexpr auto SENSING_FLAGS_NONE			= 0x00000000;
+constexpr auto SENSING_FLAGS_DONT_LOOK		= 0x00000001; // Effectively makes the NPC blind
+constexpr auto SENSING_FLAGS_DONT_LISTEN	= 0x00000002; // Effectively makes the NPC deaf
 
 //-----------------------------------------------------------------------------
 // class CAI_ScriptConditions

@@ -245,9 +245,9 @@ private:
 };
 
 // Spawnflags
-#define SF_DYNAMICPROP_USEHITBOX_FOR_RENDERBOX		64
-#define SF_DYNAMICPROP_NO_VPHYSICS					128
-#define SF_DYNAMICPROP_DISABLE_COLLISION			256
+constexpr int SF_DYNAMICPROP_USEHITBOX_FOR_RENDERBOX		= 64;
+constexpr int SF_DYNAMICPROP_NO_VPHYSICS					= 128;
+constexpr int SF_DYNAMICPROP_DISABLE_COLLISION			= 256;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

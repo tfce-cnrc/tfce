@@ -8,7 +8,7 @@
 
 class CTFPlayer;
 
-#define TF_BASE_BOSS_CURRENCY	125
+constexpr int TF_BASE_BOSS_CURRENCY	= 125;
 
 
 //----------------------------------------------------------------------------

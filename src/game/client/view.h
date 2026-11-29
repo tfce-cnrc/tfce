@@ -22,7 +22,7 @@ class VPlane;
 
 
 // near and far Z it uses to render the world.
-#define VIEW_NEARZ	3
+constexpr int VIEW_NEARZ	= 3;
 //#define VIEW_FARZ	28400
 
 

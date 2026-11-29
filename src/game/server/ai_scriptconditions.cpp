@@ -17,7 +17,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_ACTOR_AS_ACTIVATOR	( 1 << 0 )
+constexpr auto SF_ACTOR_AS_ACTIVATOR	= ( 1 << 0 );
 
 ConVar debugscriptconditions( "ai_debugscriptconditions", "0" );
 

@@ -72,7 +72,7 @@ bool CPlayerVoiceListener::ScriptIsPlayerSpeaking( int nPlayerIndex )
 }
 
 
-#define SPEECH_DURATION_HACK	1.0f	// This is a total hack to guess a duration of a voice packet, this has no real value
+constexpr float SPEECH_DURATION_HACK	= 1.0f;	// This is a total hack to guess a duration of a voice packet, this has no real value
 
 //---------------------------------------------------------------------------
 // Purpose:

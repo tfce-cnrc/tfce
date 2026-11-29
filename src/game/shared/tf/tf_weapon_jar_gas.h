@@ -25,13 +25,13 @@
 #define CTFGasManager C_TFGasManager
 #endif
 
-#define TF_GAS_LIFETIME	6.f
-#define TF_GAS_POINT_RADIUS	25.f
-#define TF_GAS_AFTERBURN_RATE 10.f
-#define TF_GAS_PROJ_SPEED 2000.f
-#define TF_GAS_FALLRATE 5.f
-#define TF_GAS_MOVE_DISTANCE 10.f
-#define TF_GAS_EXPLOSION_DAMAGE 50.f	// Dealt to enemies in the cloud when fire from the thrower's team sets it off
+constexpr float TF_GAS_LIFETIME	= 6.f;
+constexpr float TF_GAS_POINT_RADIUS	= 25.f;
+constexpr float TF_GAS_AFTERBURN_RATE = 10.f;
+constexpr float TF_GAS_PROJ_SPEED = 2000.f;
+constexpr float TF_GAS_FALLRATE = 5.f;
+constexpr float TF_GAS_MOVE_DISTANCE = 10.f;
+constexpr float TF_GAS_EXPLOSION_DAMAGE = 50.f;	// Dealt to enemies in the cloud when fire from the thrower's team sets it off
 
 #define TF_WEAPON_JAR_GAS_JAR_MODEL	"models/weapons/c_models/c_gascan/c_gascan.mdl"
 #define TF_WEAPON_JAR_GAS_JAR_MODEL_FESTIVIZED	"models/weapons/c_models/c_gascan/c_gascan_festivizer_projectile.mdl"

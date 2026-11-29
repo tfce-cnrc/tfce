@@ -14,7 +14,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_HUDHINT_ALLPLAYERS			0x0001
+constexpr auto SF_HUDHINT_ALLPLAYERS			= 0x0001;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

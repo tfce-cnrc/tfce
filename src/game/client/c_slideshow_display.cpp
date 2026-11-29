@@ -20,7 +20,7 @@
 #include "tier0/memdbgon.h"
 
 
-#define SLIDESHOW_LIST_BUFFER_MAX 8192
+constexpr int SLIDESHOW_LIST_BUFFER_MAX = 8192;
 
 
 enum SlideshowCycleTypes

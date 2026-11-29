@@ -47,7 +47,7 @@ LINK_ENTITY_TO_CLASS( rope_anchor, CRopeAnchor );
 
 //---------------------------------------------------------
 //---------------------------------------------------------
-#define RAPPEL_ROPE_WIDTH 1
+constexpr int RAPPEL_ROPE_WIDTH = 1;
 void CRopeAnchor::Spawn()
 {
 	BaseClass::Spawn();
@@ -130,9 +130,9 @@ void CAI_RappelBehavior::Precache()
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-#define RAPPEL_MAX_SPEED	600	// Go this fast if you're really high.
-#define RAPPEL_MIN_SPEED	60 // Go no slower than this.
-#define RAPPEL_DECEL_DIST	(20.0f * 12.0f)	// Start slowing down when you're this close to the ground.
+constexpr int RAPPEL_MAX_SPEED	= 600;	// Go this fast if you're really high.
+constexpr int RAPPEL_MIN_SPEED	= 60; // Go no slower than this.
+constexpr auto RAPPEL_DECEL_DIST	= (20.0f * 12.0f);	// Start slowing down when you're this close to the ground.
 void CAI_RappelBehavior::SetDescentSpeed()
 {
 	// Trace to the floor and see how close we're getting. Slow down if we're close.

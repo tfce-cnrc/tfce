@@ -21,15 +21,15 @@ void PlayLockSounds( CBaseEntity *pEdict, locksound_t *pls, int flocked, int fbu
 string_t MakeButtonSound( int sound );				// get string of button sound number
 
 
-#define SF_BUTTON_DONTMOVE				1
-#define SF_ROTBUTTON_NOTSOLID			1
-#define	SF_BUTTON_TOGGLE				32		// button stays pushed until reactivated
-#define SF_BUTTON_TOUCH_ACTIVATES		256		// Button fires when touched.
-#define SF_BUTTON_DAMAGE_ACTIVATES		512		// Button fires when damaged.
-#define SF_BUTTON_USE_ACTIVATES			1024	// Button fires when used.
-#define SF_BUTTON_LOCKED				2048	// Whether the button is initially locked.
-#define	SF_BUTTON_SPARK_IF_OFF			4096	// button sparks in OFF state
-#define	SF_BUTTON_JIGGLE_ON_USE_LOCKED	8192	// whether to jiggle if someone uses us when we're locked
+constexpr int SF_BUTTON_DONTMOVE				= 1;
+constexpr int SF_ROTBUTTON_NOTSOLID			= 1;
+constexpr int SF_BUTTON_TOGGLE				= 32;		// button stays pushed until reactivated
+constexpr int SF_BUTTON_TOUCH_ACTIVATES		= 256;		// Button fires when touched.
+constexpr int SF_BUTTON_DAMAGE_ACTIVATES		= 512;		// Button fires when damaged.
+constexpr int SF_BUTTON_USE_ACTIVATES			= 1024;	// Button fires when used.
+constexpr int SF_BUTTON_LOCKED				= 2048;	// Whether the button is initially locked.
+constexpr int SF_BUTTON_SPARK_IF_OFF			= 4096;	// button sparks in OFF state
+constexpr int SF_BUTTON_JIGGLE_ON_USE_LOCKED	= 8192;	// whether to jiggle if someone uses us when we're locked
 
 BEGIN_DATADESC( CBaseButton )
 
@@ -920,9 +920,9 @@ bool CRotButton::CreateVPhysics( void )
 //-----------------------------------------------------------------------------
 // CMomentaryRotButton spawnflags
 //-----------------------------------------------------------------------------
-#define SF_MOMENTARY_DOOR			1
-#define SF_MOMENTARY_NOT_USABLE		2
-#define SF_MOMENTARY_AUTO_RETURN	16
+constexpr int SF_MOMENTARY_DOOR			= 1;
+constexpr int SF_MOMENTARY_NOT_USABLE		= 2;
+constexpr int SF_MOMENTARY_AUTO_RETURN	= 16;
 
 
 BEGIN_DATADESC( CMomentaryRotButton )

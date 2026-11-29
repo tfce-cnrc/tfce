@@ -23,7 +23,7 @@
 
 using namespace vgui;
 
-#define ANIM_INFO_START_Y 50
+constexpr int ANIM_INFO_START_Y = 50;
 #define ANIM_INFO_WIDTH XRES( 300 )
 
 class CHudAnimationInfo : public CHudElement, public vgui::Panel

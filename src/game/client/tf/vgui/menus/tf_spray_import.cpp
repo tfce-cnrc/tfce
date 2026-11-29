@@ -12,7 +12,7 @@
 #include "tier0/memdbgon.h"
 
 #define SPRAY_DIR			"materials/vgui/logos"
-#define SPRAY_MAX_SIDE		256
+constexpr int SPRAY_MAX_SIDE		= 256;
 
 //-----------------------------------------------------------------------------
 // Purpose: Largest power of two no greater than n, clamped to [1, SPRAY_MAX_SIDE]

@@ -25,7 +25,7 @@
 // TF Energy Ball Projectile functions (Server specific).
 //
 #define ENERGY_BALL_MODEL					"models/weapons/w_models/w_drg_ball.mdl"
-#define ARROW_GRAVITY				0.3f
+constexpr float ARROW_GRAVITY				= 0.3f;
 
 #define ENERGY_BALL_THINK_CONTEXT			"CTFProjectile_EnergyBallThink"
 

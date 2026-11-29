@@ -12,7 +12,7 @@
 #define CTFPointManager C_TFPointManager
 #endif // CLIENT_DLL
 
-#define MAX_POINT_MANAGER_POINTS	30
+constexpr int MAX_POINT_MANAGER_POINTS	= 30;
 
 // basic information of points
 // derived class should add extra data to its own struct

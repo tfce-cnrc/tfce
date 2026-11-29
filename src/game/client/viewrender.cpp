@@ -184,7 +184,7 @@ static int g_CurrentViewID = VIEW_NONE;
 bool g_bRenderingScreenshot = false;
 
 
-#define FREEZECAM_SNAPSHOT_FADE_SPEED 340
+constexpr int FREEZECAM_SNAPSHOT_FADE_SPEED = 340;
 float g_flFreezeFlash = 0.0f;
 
 //-----------------------------------------------------------------------------

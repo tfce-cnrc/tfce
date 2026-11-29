@@ -28,17 +28,17 @@ CLIENTEFFECT_MATERIAL( "effects/slime1" )
 CLIENTEFFECT_REGISTER_END()
 
 
-#define	SPLASH_MIN_SPEED	50.0f
-#define	SPLASH_MAX_SPEED	100.0f
+constexpr float SPLASH_MIN_SPEED	= 50.0f;
+constexpr float SPLASH_MAX_SPEED	= 100.0f;
 
 ConVar	cl_show_splashes( "cl_show_splashes", "1" );
 
 static Vector s_vecSlimeColor( 46.0f/255.0f, 90.0f/255.0f, 36.0f/255.0f );
 
 // Each channel does not contribute to the luminosity equally, as represented here
-#define	RED_CHANNEL_CONTRIBUTION	0.30f
-#define GREEN_CHANNEL_CONTRIBUTION	0.59f
-#define	BLUE_CHANNEL_CONTRIBUTION	0.11f
+constexpr float RED_CHANNEL_CONTRIBUTION	= 0.30f;
+constexpr float GREEN_CHANNEL_CONTRIBUTION	= 0.59f;
+constexpr float BLUE_CHANNEL_CONTRIBUTION	= 0.11f;
 
 //-----------------------------------------------------------------------------
 // Purpose: Returns a normalized tint and luminosity for a specified color

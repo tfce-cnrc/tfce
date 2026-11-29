@@ -133,14 +133,14 @@
 
 //-----------------------------------------------------------------------------
 
-#define TALKRANGE_MIN 500.0				// don't talk to anyone farther away than this
+constexpr double TALKRANGE_MIN = 500.0;				// don't talk to anyone farther away than this
 
 //-----------------------------------------------------------------------------
 
-#define TALKER_STARE_DIST	128				// anyone closer than this and looking at me is probably staring at me.
+constexpr int TALKER_STARE_DIST	= 128;				// anyone closer than this and looking at me is probably staring at me.
 
-#define TALKER_DEFER_IDLE_SPEAK_MIN		10
-#define TALKER_DEFER_IDLE_SPEAK_MAX		20
+constexpr int TALKER_DEFER_IDLE_SPEAK_MIN		= 10;
+constexpr int TALKER_DEFER_IDLE_SPEAK_MAX		= 20;
 
 //-----------------------------------------------------------------------------
 

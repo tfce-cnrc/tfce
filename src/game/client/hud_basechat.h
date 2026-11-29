@@ -29,14 +29,14 @@ namespace vgui
 	class IScheme;
 };
 
-#define CHATLINE_NUM_FLASHES 8.0f
-#define CHATLINE_FLASH_TIME 5.0f
-#define CHATLINE_FADE_TIME 1.0f
+constexpr float CHATLINE_NUM_FLASHES = 8.0f;
+constexpr float CHATLINE_FLASH_TIME = 5.0f;
+constexpr float CHATLINE_FADE_TIME = 1.0f;
 
-#define CHAT_HISTORY_FADE_TIME 0.25f
-#define CHAT_HISTORY_IDLE_TIME 15.0f
-#define CHAT_HISTORY_IDLE_FADE_TIME 2.5f
-#define CHAT_HISTORY_ALPHA 127
+constexpr float CHAT_HISTORY_FADE_TIME = 0.25f;
+constexpr float CHAT_HISTORY_IDLE_TIME = 15.0f;
+constexpr float CHAT_HISTORY_IDLE_FADE_TIME = 2.5f;
+constexpr int CHAT_HISTORY_ALPHA = 127;
 
 extern Color g_ColorBlue;
 extern Color g_ColorRed;

@@ -650,10 +650,10 @@ void CTextureAllocator::GetTextureRect(TextureHandle_t handle, int& x, int& y, i
 //-----------------------------------------------------------------------------
 // Defines how big of a shadow texture we should be making per caster...
 //-----------------------------------------------------------------------------
-#define TEXEL_SIZE_PER_CASTER_SIZE	2.0f 
-#define MAX_FALLOFF_AMOUNT 240
-#define MAX_CLIP_PLANE_COUNT 4
-#define SHADOW_CULL_TOLERANCE 0.5f
+constexpr float TEXEL_SIZE_PER_CASTER_SIZE	= 2.0f;
+constexpr int MAX_FALLOFF_AMOUNT = 240;
+constexpr int MAX_CLIP_PLANE_COUNT = 4;
+constexpr float SHADOW_CULL_TOLERANCE = 0.5f;
 
 static ConVar r_shadows( "r_shadows", "1" ); // hook into engine's cvars..
 static ConVar r_shadowmaxrendered("r_shadowmaxrendered", "32");

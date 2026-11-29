@@ -19,7 +19,7 @@
 
 class CSprite;
 
-#define GRENADE_TIMER		5		// Try 5 seconds instead of 3?
+constexpr int GRENADE_TIMER		= 5;		// Try 5 seconds instead of 3?
 
 //-----------------------------------------------------------------------------
 // Purpose: Base Thrown-Grenade class

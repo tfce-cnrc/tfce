@@ -17,7 +17,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define MAX_NUM_PANELS 16
+constexpr int MAX_NUM_PANELS = 16;
 
 extern IVDebugOverlay *debugoverlay;
 
@@ -41,8 +41,8 @@ enum WinEdge_t
 
 #define STYLE_HIGHLIGHT = -1;
 
-#define NUM_EDGE_TYPES		4
-#define NUM_EDGE_STYLES		3
+constexpr int NUM_EDGE_TYPES		= 4;
+constexpr int NUM_EDGE_STYLES		= 3;
 
 
 //==================================================
@@ -70,8 +70,8 @@ struct EdgeTexture_t
 };
 
 // Bits for m_nPanelBits
-#define BITS_PANEL_IS_SOLID		(1<<0)
-#define BITS_PANEL_IS_STALE		(1<<1)
+constexpr auto BITS_PANEL_IS_SOLID		= (1<<0);
+constexpr auto BITS_PANEL_IS_STALE		= (1<<1);
 
 
 class C_BreakableSurface : public C_BaseEntity, public IBrushRenderer

@@ -10,13 +10,13 @@
 #pragma once
 #endif
 
-#define PAM_PERMANENT			-1
+constexpr int PAM_PERMANENT			= -1;
 
 // Flags
-#define PAM_SPIN_Z				(1<<0)
-#define PAM_ROTATE_RANDOMLY		(1<<1)
-#define PAM_SCALEUP				(1<<2)
-#define PAM_ANIMATE_RANDOMLY	(1<<3)
+constexpr auto PAM_SPIN_Z				= (1<<0);
+constexpr auto PAM_ROTATE_RANDOMLY		= (1<<1);
+constexpr auto PAM_SCALEUP				= (1<<2);
+constexpr auto PAM_ANIMATE_RANDOMLY	= (1<<3);
 
 //-----------------------------------------------------------------------------
 // Purpose: A clientside, visual only model that's attached to players
