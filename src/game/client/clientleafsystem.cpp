@@ -506,12 +506,12 @@ void CClientLeafSystem::LevelShutdownPostEntity()
 	// delete subsystem data
 	for( int i = 0; i < m_Leaf.Count() ; i++ )
 	{
-		for( int j = 0 ; j < ARRAYSIZE( m_Leaf[i].m_pSubSystemData ) ; j++ )
+		for ( auto &pSubSystemData : m_Leaf[i].m_pSubSystemData )
 		{
-			if ( m_Leaf[i].m_pSubSystemData[j] )
+			if ( pSubSystemData )
 			{
-				delete m_Leaf[i].m_pSubSystemData[j];
-				m_Leaf[i].m_pSubSystemData[j] = nullptr;
+				delete pSubSystemData;
+				pSubSystemData = nullptr;
 			}
 		}
 	}

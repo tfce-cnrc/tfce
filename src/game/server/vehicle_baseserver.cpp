@@ -2203,9 +2203,9 @@ void CBaseServerVehicle::SoundShutdown( float flFadeTime )
 
 	// Stop any looping sounds that may be running, as the following stop sound may not exist
 	// and thus leave a looping sound playing after the user gets out.
-	for ( int i = 0; i < NUM_SOUNDS_TO_STOP_ON_EXIT; i++ )
+	for ( auto &iSoundsToStopOnExit : g_iSoundsToStopOnExit )
 	{
-		StopSound( g_iSoundsToStopOnExit[i] );
+		StopSound( iSoundsToStopOnExit );
 	}
 
 	CSoundEnvelopeController &controller = CSoundEnvelopeController::GetController();

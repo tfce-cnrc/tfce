@@ -608,10 +608,10 @@ void C_FuncSmokeVolume::FillVolume()
 						// Cast some rays and if it's too close to anything, fade its alpha down.
 						pInfo->m_FadeAlpha = 1;
 
-						for(int i=0; i < NUM_FADE_PLANES; i++)
+						for ( const auto &FadePlaneDirection : s_FadePlaneDirections )
 						{
 							trace_t trace;
-							WorldTraceLine(vPos, vPos + s_FadePlaneDirections[i] * 100, MASK_SOLID_BRUSHONLY, &trace);
+							WorldTraceLine(vPos, vPos + FadePlaneDirection * 100, MASK_SOLID_BRUSHONLY, &trace);
 							if(trace.fraction < 1.0f)
 							{
 								float dist = DotProduct(trace.plane.normal, vPos) - trace.plane.dist;

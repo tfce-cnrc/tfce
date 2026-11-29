@@ -200,9 +200,9 @@ void CMerasmus::PrecacheMerasmus()
 	PrecacheGibsForModel( model );
 
 	// precache disguise prop list
-	for ( int i=0; i<ARRAYSIZE( s_pszDisguiseProps ); ++i )
+	for ( auto &pszDisguiseProp : s_pszDisguiseProps )
 	{
-		PrecacheModel( s_pszDisguiseProps[i] );
+		PrecacheModel( pszDisguiseProp );
 	}
 
 	PrecacheModel( MERASMUS_BOMB_MODEL );

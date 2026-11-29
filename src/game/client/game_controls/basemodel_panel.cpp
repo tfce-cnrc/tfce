@@ -724,12 +724,12 @@ void CBaseModelPanel::LookAtBounds( const Vector &vecBoundsMin, const Vector &ve
 
 	// Find the min/max and center of the 2D bounding box of the object.
 	Vector2D vecScreenMin( 99999.0f, 99999.0f ), vecScreenMax( -99999.0f, -99999.0f );
-	for ( int iPoint = 0; iPoint < 8; ++iPoint )
+	for ( auto &aScreenPoint : aScreenPoints )
 	{
-		vecScreenMin.x = MIN( vecScreenMin.x, aScreenPoints[iPoint].x );
-		vecScreenMin.y = MIN( vecScreenMin.y, aScreenPoints[iPoint].y );
-		vecScreenMax.x = MAX( vecScreenMax.x, aScreenPoints[iPoint].x );
-		vecScreenMax.y = MAX( vecScreenMax.y, aScreenPoints[iPoint].y );
+		vecScreenMin.x = MIN( vecScreenMin.x, aScreenPoint.x );
+		vecScreenMin.y = MIN( vecScreenMin.y, aScreenPoint.y );
+		vecScreenMax.x = MAX( vecScreenMax.x, aScreenPoint.x );
+		vecScreenMax.y = MAX( vecScreenMax.y, aScreenPoint.y );
 	}
 
 	// Offset the model to the be the correct distance away from the camera.

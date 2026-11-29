@@ -123,9 +123,9 @@ CTFPlayerModelPanel::CTFPlayerModelPanel( vgui::Panel *pParent, const char *pNam
 
 	SetIgnoreDoubleClick( true );
 
-	for ( int i = 0; i < ARRAYSIZE( m_aParticleSystems ); i++ )
+	for ( auto &aParticleSystem : m_aParticleSystems )
 	{
-		m_aParticleSystems[i] = nullptr;
+		aParticleSystem = nullptr;
 	}
 
 	m_bUpdateEyeGlow = false;
@@ -141,9 +141,9 @@ CTFPlayerModelPanel::~CTFPlayerModelPanel( void )
 	m_vecItemsLoaded.PurgeAndDeleteElements();
 	m_ItemsToCarry.PurgeAndDeleteElements();
 
-	for ( int i = 0; i < ARRAYSIZE( m_aParticleSystems ); i++ )
+	for ( auto &aParticleSystem : m_aParticleSystems )
 	{
-		SafeDeleteParticleData( &m_aParticleSystems[i] );
+		SafeDeleteParticleData( &aParticleSystem );
 	}
 }
 
@@ -1289,11 +1289,11 @@ void CTFPlayerModelPanel::PostPaint3D( IMatRenderContext *pRenderContext )
 	m_bUpdateEyeGlow = false;
 
 	// remove all particles that are not up-to-date before simulating the updated ones in the base
-	for ( int i = 0; i < ARRAYSIZE( m_aParticleSystems ); i++ )
+	for ( auto &aParticleSystem : m_aParticleSystems )
 	{
-		if ( m_aParticleSystems[i] && !m_aParticleSystems[i]->m_bIsUpdateToDate )
+		if ( aParticleSystem && !aParticleSystem->m_bIsUpdateToDate )
 		{
-			SafeDeleteParticleData( &m_aParticleSystems[i] );
+			SafeDeleteParticleData( &aParticleSystem );
 		}
 	}
 
@@ -1515,9 +1515,8 @@ bool CTFPlayerModelPanel::UpdateCosmeticParticles(
 	if ( !pEconItem->FindAttribute( pAttrDef_UseHead, &iUseHead ) || !iUseHead == 0 )
 	{
 		// not using head? try searching for attachment points
-		for ( int i=0; i<ARRAYSIZE( pParticleSystem->pszControlPoints ); ++i )
+		for ( auto pszAttachmentName : pParticleSystem->pszControlPoints )
 		{
-			const char *pszAttachmentName = pParticleSystem->pszControlPoints[i];
 			if ( pszAttachmentName && pszAttachmentName[0] )
 			{
 				int iAttachment = Studio_FindAttachment( pStudioHdr, pszAttachmentName );
@@ -1639,11 +1638,11 @@ void CTFPlayerModelPanel::UpdateActionSlotEffects(
 //-----------------------------------------------------------------------------
 void CTFPlayerModelPanel::InvalidateParticleEffects()
 {
-	for ( int i=0; i<ARRAYSIZE(m_aParticleSystems); ++i )
+	for ( auto &aParticleSystem : m_aParticleSystems )
 	{
-		if ( m_aParticleSystems[i] )
+		if ( aParticleSystem )
 		{
-			SafeDeleteParticleData( &m_aParticleSystems[i] );
+			SafeDeleteParticleData( &aParticleSystem );
 		}
 	}
 }

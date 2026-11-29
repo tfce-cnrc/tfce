@@ -296,25 +296,25 @@ bool CFlexSceneFileManager::Init()
 	};
 
 	char fn[ MAX_PATH ];
-	for ( int i = 0; i < ARRAYSIZE( pTFClasses ); ++i )
+	for ( auto &pTFClass : pTFClasses )
 	{
-		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes", pTFClasses[i] );
+		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes", pTFClass );
 		FindSceneFile( nullptr, fn, true );
-		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes_weak", pTFClasses[i] );
+		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes_weak", pTFClass );
 		FindSceneFile( nullptr, fn, true );
-		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes_strong", pTFClasses[i] );
-		FindSceneFile( nullptr, fn, true );
-
-		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes", pTFClasses[i] );
-		FindSceneFile( nullptr, fn, true );
-		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes_weak", pTFClasses[i] );
-		FindSceneFile( nullptr, fn, true );
-		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes_strong", pTFClasses[i] );
+		Q_snprintf( fn, sizeof( fn ), "player/%s/phonemes/phonemes_strong", pTFClass );
 		FindSceneFile( nullptr, fn, true );
 
-		Q_snprintf( fn, sizeof( fn ), "player/%s/emotion/emotion", pTFClasses[i] );
+		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes", pTFClass );
 		FindSceneFile( nullptr, fn, true );
-		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/emotion/emotion", pTFClasses[i] );
+		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes_weak", pTFClass );
+		FindSceneFile( nullptr, fn, true );
+		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/phonemes/phonemes_strong", pTFClass );
+		FindSceneFile( nullptr, fn, true );
+
+		Q_snprintf( fn, sizeof( fn ), "player/%s/emotion/emotion", pTFClass );
+		FindSceneFile( nullptr, fn, true );
+		Q_snprintf( fn, sizeof( fn ), "player/hwm/%s/emotion/emotion", pTFClass );
 		FindSceneFile( nullptr, fn, true );
 	}
 #endif

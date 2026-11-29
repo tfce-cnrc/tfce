@@ -212,9 +212,9 @@ void CNavMesh::DestroyNavigationMesh( bool incremental )
 	}
 
 	// clear the hash table
-	for( int i=0; i<HASH_TABLE_SIZE; ++i )
+	for ( auto &hashTable : m_hashTable )
 	{
-		m_hashTable[i] = nullptr;
+		hashTable = nullptr;
 	}
 
 	if ( !incremental )

@@ -147,10 +147,10 @@ public:
 
 	void Shutdown() override
 	{
-		for ( int i = 0; i < MAX_ACCESSORS; i++ )
+		for ( auto &Accessor : m_Accessors )
 		{
-			delete m_Accessors[ i ];
-			m_Accessors[ i ]  = nullptr;
+			delete Accessor;
+			Accessor  = nullptr;
 		}
 	}
 

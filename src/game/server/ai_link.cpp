@@ -49,9 +49,9 @@ CAI_Link::CAI_Link(void)
 	m_timeStaleExpires = 0;
 	m_pDynamicLink = nullptr;
 
-	for (int hull=0;hull<NUM_HULLS;hull++)
+	for ( unsigned char &iAcceptedMoveType : m_iAcceptedMoveTypes )
 	{
-		m_iAcceptedMoveTypes[hull] = 0;
+		iAcceptedMoveType = 0;
 	}
 
 };

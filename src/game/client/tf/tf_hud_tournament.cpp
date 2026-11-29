@@ -74,9 +74,9 @@ CHudTournament::CHudTournament( const char *pElementName ) : CHudElement( pEleme
 
 	vgui::ivgui()->AddTickSignal( GetVPanel(), 50 );
 
-	for ( int i = 0; i < MAX_TEAMS; i++ )
+	for ( bool &bTeamReady : m_bTeamReady )
 	{
-		m_bTeamReady[i] = false;
+		bTeamReady = false;
 	}
 
 	m_bReadyStatusMode = false;

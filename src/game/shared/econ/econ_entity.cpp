@@ -624,9 +624,9 @@ bool CEconEntity::ValidateEntityAttachedToPlayer( bool &bShouldRetry )
 	if ( pszClientModel && g_modelWhiteList[0] )
 	{
 		// Certain builder models are okay to have.
-		for ( int i=0; i<ARRAYSIZE( g_modelWhiteList ); ++i )
+		for ( auto &modelWhiteList : g_modelWhiteList )
 		{
-			if ( FStrEq( pszClientModel, g_modelWhiteList[i] ) )
+			if ( FStrEq( pszClientModel, modelWhiteList ) )
 				return true;
 		}
 	}

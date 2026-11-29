@@ -399,24 +399,24 @@ public:
 	template<class T> T AverageStat( T StatsBufferRecord_t::*field ) const
 	{
 		T sum = 0;
-		for( int i = 0; i < STATS_WINDOW_SIZE; i++ )
-			sum += m_StatsBuffer[i].*field;
+		for ( auto StatsBuffer : m_StatsBuffer )
+			sum += StatsBuffer.*field;
 		return sum / STATS_WINDOW_SIZE;
 	}
 
 	template<class T> T MaxStat( T StatsBufferRecord_t::*field ) const
 	{
 		T maxsofar = -16000000;
-		for( int i = 0; i < STATS_WINDOW_SIZE; i++ )
-			maxsofar = MAX( maxsofar, m_StatsBuffer[i].*field );
+		for ( auto StatsBuffer : m_StatsBuffer )
+			maxsofar = MAX( maxsofar, StatsBuffer.*field );
 		return maxsofar;
 	}
 
 	template<class T> T MinStat( T StatsBufferRecord_t::*field ) const
 	{
 		T minsofar = 16000000;
-		for( int i = 0; i < STATS_WINDOW_SIZE; i++ )
-			minsofar = MIN( minsofar, m_StatsBuffer[i].*field );
+		for ( auto StatsBuffer : m_StatsBuffer )
+			minsofar = MIN( minsofar, StatsBuffer.*field );
 		return minsofar;
 	}
 

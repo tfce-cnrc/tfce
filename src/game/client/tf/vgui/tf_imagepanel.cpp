@@ -28,9 +28,9 @@ DECLARE_BUILD_FACTORY( CTFImagePanel );
 //-----------------------------------------------------------------------------
 CTFImagePanel::CTFImagePanel( Panel *parent, const char *name ) : ScalableImagePanel( parent, name )
 {
-	for ( int i = 0; i < TF_TEAM_COUNT; i++ )
+	for ( auto &szTeamBG : m_szTeamBG )
 	{
-		m_szTeamBG[i][0] = '\0';
+		szTeamBG[0] = '\0';
 	}
 
 	C_TFPlayer *pPlayer = ToTFPlayer( C_BasePlayer::GetLocalPlayer() );

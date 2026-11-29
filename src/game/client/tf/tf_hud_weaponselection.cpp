@@ -362,9 +362,9 @@ void CHudWeaponSelection::LevelInit()
 
 	m_iMaxSlots = clamp( m_iMaxSlots, 0, MAX_WEAPON_SLOTS );
 
-	for ( int i = 0; i < MAX_WEAPON_SLOTS; i++ )
+	for ( auto &pModelPanel : m_pModelPanels )
 	{
-		m_pModelPanels[i]->SetVisible( false );
+		pModelPanel->SetVisible( false );
 	}
 	InvalidateLayout( false, true );
 }
@@ -377,13 +377,13 @@ void CHudWeaponSelection::LevelShutdown( void )
 	CHudElement::LevelShutdown();
 
 	// Clear out our weaponry on level change
-	m_hSelectedWeapon = NULL;
+	m_hSelectedWeapon = nullptr;
 
-	for ( int i = 0; i < MAX_WEAPON_SLOTS; i++ )
+	for ( auto &pModelPanel : m_pModelPanels )
 	{
-		if ( m_pModelPanels[i] )
+		if ( pModelPanel )
 		{
-			m_pModelPanels[i]->SetItem( nullptr );
+			pModelPanel->SetItem( nullptr );
 		}
 	}
 }
@@ -930,11 +930,11 @@ void CHudWeaponSelection::OpenSelection( void )
 //-----------------------------------------------------------------------------
 void CHudWeaponSelection::HideSelection( void )
 {
-	for ( int i = 0; i < MAX_WEAPON_SLOTS; i++ )
+	for ( auto &pModelPanel : m_pModelPanels )
 	{
-		if ( m_pModelPanels[i] )
+		if ( pModelPanel )
 		{
-			m_pModelPanels[i]->SetVisible( false );
+			pModelPanel->SetVisible( false );
 		}
 	}
 
@@ -1207,13 +1207,13 @@ void CHudWeaponSelection::FireGameEvent( IGameEvent *event )
 
 	if ( Q_strcmp(type, "localplayer_changeclass") == 0 )
 	{
-		m_hSelectedWeapon = NULL;
+		m_hSelectedWeapon = nullptr;
 
-		for ( int i = 0; i < MAX_WEAPON_SLOTS; i++ )
+		for ( auto &pModelPanel : m_pModelPanels )
 		{
-			if ( m_pModelPanels[i] )
+			if ( pModelPanel )
 			{
-				m_pModelPanels[i]->SetVisible( false );
+				pModelPanel->SetVisible( false );
 			}
 		}
 

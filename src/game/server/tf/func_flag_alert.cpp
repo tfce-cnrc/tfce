@@ -30,9 +30,9 @@ END_DATADESC();
 //-----------------------------------------------------------------------------
 CFuncFlagAlertZone::CFuncFlagAlertZone()
 {
-	for ( int i = 0 ; i < TF_TEAM_COUNT ; i++ )
+	for ( float &flNextAlertTime : m_flNextAlertTime )
 	{
-		m_flNextAlertTime[i] = 0.0f;
+		flNextAlertTime = 0.0f;
 	}
 	
 	m_bPlaySound = true;

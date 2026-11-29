@@ -95,9 +95,9 @@ public:
 		if ( teamNumber == TEAM_ANY )
 		{
 			bool isBlocked = false;
-			for ( int i=0; i<MAX_NAV_TEAMS; ++i )
+			for ( bool isBlockingNav : m_isBlockingNav )
 			{
-				isBlocked |= m_isBlockingNav[ i ];
+				isBlocked |= isBlockingNav;
 			}
 
 			return isBlocked;

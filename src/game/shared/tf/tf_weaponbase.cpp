@@ -2644,11 +2644,11 @@ Activity CTFWeaponBase::GetInspectActivity( TFWeaponInspectStage inspectStage )
 
 	// default to primary slot
 	Activity act = s_inspectActivities[0].stages[inspectStage];
-	for ( int i=0; i < ARRAYSIZE( s_inspectActivities ); ++i )
+	for ( auto &inspectActivity : s_inspectActivities )
 	{
-		if ( s_inspectActivities[i].loadoutSlot == iLoadoutSlot )
+		if ( inspectActivity.loadoutSlot == iLoadoutSlot )
 		{
-			act = s_inspectActivities[i].stages[inspectStage];
+			act = inspectActivity.stages[inspectStage];
 			break;
 		}
 	}

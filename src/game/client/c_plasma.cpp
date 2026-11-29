@@ -194,9 +194,9 @@ C_Plasma::C_Plasma()
 	m_entGlow.Clear();
 	
 	//Clear all child flames
-	for ( int i = 0; i < NUM_CHILD_FLAMES; i++ )
+	for ( auto &entFlame : m_entFlames )
 	{
-		m_entFlames[i].Clear();
+		entFlame.Clear();
 	}
 }
 
@@ -261,15 +261,15 @@ void C_Plasma::AddFlames( void )
 		alpha = 1.0f;
 	}
 
-	for ( int i = 0; i < NUM_CHILD_FLAMES; i++ )
+	for ( auto &entFlame : m_entFlames )
 	{
-		if ( m_entFlames[i].GetScale() > 0.0f )
+		if ( entFlame.GetScale() > 0.0f )
 		{
-			m_entFlames[i].SetRenderColor( ( 255.0f * alpha ), ( 255.0f * alpha ), ( 255.0f * alpha ) );
-			m_entFlames[i].SetBrightness( 255.0f * alpha );
+			entFlame.SetRenderColor( ( 255.0f * alpha ), ( 255.0f * alpha ), ( 255.0f * alpha ) );
+			entFlame.SetBrightness( 255.0f * alpha );
 		}
 
-		m_entFlames[i].AddToLeafSystem();
+		entFlame.AddToLeafSystem();
 	}
 }
 
@@ -373,15 +373,15 @@ void C_Plasma::UpdateAnimation( void )
 	int		numFrames;
 	float	frametime	= gpGlobals->frametime;
 
-	for ( int i = 0; i < NUM_CHILD_FLAMES; i++ )
+	for ( auto &entFlame : m_entFlames )
 	{
-		m_entFlames[i].m_flFrame += m_entFlames[i].m_flSpriteFramerate * frametime;
+		entFlame.m_flFrame += entFlame.m_flSpriteFramerate * frametime;
 
-		numFrames = modelinfo->GetModelFrameCount( m_entFlames[i].GetModel() );
+		numFrames = modelinfo->GetModelFrameCount( entFlame.GetModel() );
 
-		if ( m_entFlames[i].m_flFrame >= numFrames )
+		if ( entFlame.m_flFrame >= numFrames )
 		{
-			m_entFlames[i].m_flFrame = m_entFlames[i].m_flFrame - (int)(m_entFlames[i].m_flFrame);
+			entFlame.m_flFrame = entFlame.m_flFrame - (int)(entFlame.m_flFrame);
 		}
 	}
 }

@@ -297,9 +297,9 @@ void CAI_HintManager::ResetFoundHints()
 
 bool CAI_HintManager::IsInFoundHintList( CAI_Hint *hint )
 {
-	for ( int i = 0; i < CAI_HintManager::HINT_HISTORY; ++i )
+	for ( auto &gm_pLastFoundHint : gm_pLastFoundHints )
 	{
-		if ( gm_pLastFoundHints[ i ] == hint )
+		if ( gm_pLastFoundHint == hint )
 			return true;
 	}
 	return false;
@@ -1621,10 +1621,10 @@ hinttypedescs_t g_pszHintDescriptions[] =
 //-----------------------------------------------------------------------------
 const char *GetHintTypeDescription( Hint_e iHintType )
 {
-	for ( int i = 0; i < ARRAYSIZE(g_pszHintDescriptions); i++ )
+	for ( auto &pszHintDescription : g_pszHintDescriptions )
 	{
-		if ( g_pszHintDescriptions[i].iType == iHintType )
-			return g_pszHintDescriptions[i].pszDesc;
+		if ( pszHintDescription.iType == iHintType )
+			return pszHintDescription.pszDesc;
 	}
 
 	return "Obsolete / Unused";
@@ -1651,9 +1651,9 @@ void CC_ai_drop_hint( const CCommand &args )
 	{
 		Msg("Invalid hint type specified. Format: ai_drop_hint <hint type>\nValid hint types:\n");
 
-		for ( int i = 0; i < ARRAYSIZE(g_pszHintDescriptions); i++ )
+		for ( auto &pszHintDescription : g_pszHintDescriptions )
 		{
-			Msg("%d : %s\n", g_pszHintDescriptions[i].iType, g_pszHintDescriptions[i].pszDesc );
+			Msg("%d : %s\n", pszHintDescription.iType, pszHintDescription.pszDesc );
 		}
 		return;
 	}

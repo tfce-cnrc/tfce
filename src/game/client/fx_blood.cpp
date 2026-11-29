@@ -499,13 +499,13 @@ void BloodImpactCallback( const CEffectData & data )
 	bool bFoundBlood = false;
 
 	// Find which sort of blood we are
-	for ( int i = 0; i < ARRAYSIZE( bloodCallbacks ); i++ )
+	for ( auto &bloodCallback : bloodCallbacks )
 	{
-		if ( bloodCallbacks[i].nColor == data.m_nColor )
+		if ( bloodCallback.nColor == data.m_nColor )
 		{
 			QAngle	vecAngles;
 			VectorAngles( -data.m_vNormal, vecAngles );
-			DispatchParticleEffect( bloodCallbacks[i].lpszParticleSystemName, data.m_vOrigin, vecAngles );
+			DispatchParticleEffect( bloodCallback.lpszParticleSystemName, data.m_vOrigin, vecAngles );
 			bFoundBlood = true;
 			break;
 		}

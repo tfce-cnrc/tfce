@@ -41,8 +41,8 @@ static bool ValidateKeysAreSubset( KeyValues* kv, const CUtlVector<const char *>
 		bool matchAny = false;
 		const char* testVal = pKey->GetName();
 
-		for ( auto it = testKeys.begin(); it != testKeys.end(); ++it ) {
-			if (0 == V_stricmp((*it), testVal)) {
+		for (auto testKey : testKeys) {
+			if (0 == V_stricmp(testKey, testVal)) {
 				matchAny = true;
 				break;
 			}
@@ -569,11 +569,11 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 	bool bHasAnyWearableSlots = false,
 		 bHasAnyNonwearableSlots = false;
 
-	for ( int i = 0; i < LOADOUT_COUNT; i++ )
+	for ( int iLoadoutSlot : m_iLoadoutSlots )
 	{
-		if ( m_iLoadoutSlots[i] != LOADOUT_POSITION_INVALID )
+		if ( iLoadoutSlot != LOADOUT_POSITION_INVALID )
 		{
-			const bool bThisIsWearableSlot = IsWearableSlot( m_iLoadoutSlots[i] );
+			const bool bThisIsWearableSlot = IsWearableSlot( iLoadoutSlot );
 
 			(bThisIsWearableSlot ? bHasAnyWearableSlots : bHasAnyNonwearableSlots) = true;
 		}
@@ -798,11 +798,11 @@ void CTFStyleInfo::GeneratePrecacheModelStringsForStyle( CUtlVector<const char *
 {
 	Assert( out_pVecModelStrings );
 
-	for ( int i = 0; i < ARRAYSIZE( m_pszPlayerDisplayModel ); i++ )
+	for ( const auto &pszPlayerDisplayModel : m_pszPlayerDisplayModel )
 	{
-		for ( int j = 0; j < ARRAYSIZE( m_pszPlayerDisplayModel[i] ); j++ )
+		for ( int j = 0; j < ARRAYSIZE( pszPlayerDisplayModel ); j++ )
 		{
-			const char* pszModelName = m_pszPlayerDisplayModel[i][j];
+			const char* pszModelName = pszPlayerDisplayModel[j];
 			if ( pszModelName && *pszModelName )
 			{
 				out_pVecModelStrings->AddToTail( pszModelName );
@@ -910,12 +910,12 @@ void CTFItemDefinition::FilloutSlotUsage( CBitVec<LOADOUT_COUNT> *pBV ) const
 {
 	pBV->ClearAll();
 
-	for ( int i = 0; i < LOADOUT_COUNT; i++ )
+	for ( int iLoadoutSlot : m_iLoadoutSlots )
 	{
-		if ( m_iLoadoutSlots[i] == LOADOUT_POSITION_INVALID )
+		if ( iLoadoutSlot == LOADOUT_POSITION_INVALID )
 			continue;
 
-		pBV->Set( m_iLoadoutSlots[i] );
+		pBV->Set( iLoadoutSlot );
 	}
 }
 
@@ -938,9 +938,9 @@ bool CTFItemDefinition::CanBeUsedByAllClasses( void ) const
 //-----------------------------------------------------------------------------
 bool CTFItemDefinition::CanBePlacedInSlot( int nSlot ) const
 {
-	for ( int i = 0; i < LOADOUT_COUNT; i++ )
+	for ( int iLoadoutSlot : m_iLoadoutSlots )
 	{
-		if ( m_iLoadoutSlots[i] == nSlot )
+		if ( iLoadoutSlot == nSlot )
 			return true;
 	}
 	return false;

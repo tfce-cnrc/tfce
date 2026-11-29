@@ -275,9 +275,8 @@ void CStatsPanel::PerformLayout()
 	BaseClass::PerformLayout();
 
 	int nY = 0;
-	for ( int i = 0; i < REPLAY_MAX_DISPLAY_GAMESTATS; ++i )
+	for ( auto pCurStatLabels : m_paStatLabels )
 	{
-		CKeyValueLabelPanel *pCurStatLabels = m_paStatLabels[ i ];
 		if ( pCurStatLabels )
 		{
 			pCurStatLabels->SetBounds( 0, nY, GetInset()->GetWide(), YRES(13) );

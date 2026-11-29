@@ -36,11 +36,11 @@ OverlayLine_t* GetDebugOverlayLine(void)
 	// Make casing pool if not initialized
 	if (m_nDebugOverlayIndex == -1)
 	{
-		for (int i=0;i<NUM_DEBUG_OVERLAY_LINES;i++)
+		for ( auto &debugOverlayLine : m_debugOverlayLine )
 		{
-			m_debugOverlayLine[i]				= new OverlayLine_t;
-			m_debugOverlayLine[i]->noDepthTest  = true;
-			m_debugOverlayLine[i]->draw			= false;
+			debugOverlayLine				= new OverlayLine_t;
+			debugOverlayLine->noDepthTest  = true;
+			debugOverlayLine->draw			= false;
 		}
 		m_nDebugOverlayIndex = 0;
 	}
@@ -220,16 +220,16 @@ void UTIL_DrawOverlayLines(void)
 {
 	if (m_nDebugOverlayIndex != -1)
 	{
-		for (int i=0;i<NUM_DEBUG_OVERLAY_LINES;i++)
+		for ( auto &debugOverlayLine : m_debugOverlayLine )
 		{
-			if (m_debugOverlayLine[i]->draw)
+			if (debugOverlayLine->draw)
 			{
-				NDebugOverlay::Line(m_debugOverlayLine[i]->origin,
-									 m_debugOverlayLine[i]->dest,
-									 m_debugOverlayLine[i]->r,
-									 m_debugOverlayLine[i]->g,
-									 m_debugOverlayLine[i]->b,
-									 m_debugOverlayLine[i]->noDepthTest,0);
+				NDebugOverlay::Line(debugOverlayLine->origin,
+									 debugOverlayLine->dest,
+									 debugOverlayLine->r,
+									 debugOverlayLine->g,
+									 debugOverlayLine->b,
+									 debugOverlayLine->noDepthTest,0);
 			}
 		}
 	}

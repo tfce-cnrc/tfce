@@ -135,10 +135,10 @@ void CHudMenuEngyDestroy::ApplySchemeSettings( IScheme *pScheme )
 		}
 	}
 
-	for ( int i = 0; i < NUM_ENGY_BUILDINGS; ++i )
+	for ( auto &pUnavailableItem : m_pUnavailableItems )
 	{
-		vgui::Panel* pNotBuiltLabel = m_pUnavailableItems[i]->FindChildByName( "NotBuiltLabel" );
-		vgui::Panel* pUnavailableLabel = m_pUnavailableItems[i]->FindChildByName( "UnavailableLabel" );
+		vgui::Panel* pNotBuiltLabel = pUnavailableItem->FindChildByName( "NotBuiltLabel" );
+		vgui::Panel* pUnavailableLabel = pUnavailableItem->FindChildByName( "UnavailableLabel" );
 		if ( pNotBuiltLabel )
 		{
 			pNotBuiltLabel->SetVisible( false );

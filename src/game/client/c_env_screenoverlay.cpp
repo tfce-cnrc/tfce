@@ -92,11 +92,11 @@ void C_EnvScreenOverlay::PostDataUpdate( DataUpdateType_t updateType )
 	if ( updateType == DATA_UPDATE_CREATED &&
 		CommandLine()->FindParm( "-makereslists" ) )
 	{
-		for ( int i = 0; i < MAX_SCREEN_OVERLAYS; ++i )
+		for ( auto &iszOverlayName : m_iszOverlayNames )
 		{
-			if ( m_iszOverlayNames[ i ][ 0 ] )
+			if ( iszOverlayName[ 0 ] )
 			{
-				materials->FindMaterial( m_iszOverlayNames[ i ], TEXTURE_GROUP_CLIENT_EFFECTS, false );
+				materials->FindMaterial( iszOverlayName, TEXTURE_GROUP_CLIENT_EFFECTS, false );
 			}
 		}
 	}

@@ -237,9 +237,9 @@ void C_ParticleFire::Update(float fTimeDelta)
 					// we can put fire here.
 					Vector basePos = pSourceEmitter->m_Pos + g_Offsets[iOffset] * fireSpreadDist;
 					int nSolidCorners = 0;
-					for(int iCorner=0; iCorner < NUM_FIREGRID_OFFSETS; iCorner++)
+					for ( const auto &Offset : g_Offsets )
 					{
-						Vector vCorner = basePos + g_Offsets[iCorner]*fireSpreadDist;
+						Vector vCorner = basePos + Offset*fireSpreadDist;
 						if ( enginetrace->GetPointContents(vCorner) & CONTENTS_SOLID )
 							++nSolidCorners;
 					}

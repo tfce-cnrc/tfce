@@ -729,9 +729,9 @@ void CTFNavArea::ComputeInvasionAreaVectors( void )
 {
 	static unsigned int searchMarker = RandomInt( 0, 1024*1024 );
 
-	for( int i=0; i<TF_TEAM_COUNT; ++i )
+	for ( auto &invasionAreaVector : m_invasionAreaVector )
 	{
-		m_invasionAreaVector[ i ].RemoveAll();
+		invasionAreaVector.RemoveAll();
 	}
 
 	++searchMarker;

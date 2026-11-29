@@ -140,8 +140,8 @@ char * CheckChatText( CBasePlayer *pPlayer, char *text )
 
 	int oldLength = length;
 	for (int i = 0; i < length && oldLength == length; i++) {
-		for (int j = 0; j < ARRAYSIZE(s_blacklist); j++) {
-			if (p[i] == s_blacklist[j]) {
+		for (char j : s_blacklist) {
+			if (p[i] == j) {
 				p[i] = '\0';
 				length = i;
 			}

@@ -1114,14 +1114,14 @@ void CAI_MappedActivityBehavior_Temporary::UpdateTranslateActivityMap()
 	
 	CBaseCombatWeapon *pWeapon = GetOuter()->GetActiveWeapon();
 	const char *pszWeaponClass = ( pWeapon ) ? pWeapon->GetClassname() : "";
-	for ( int i = 0; i < ARRAYSIZE(mappings); i++ )
+	for ( auto &mapping : mappings )
 	{
-		if ( !mappings[i].pszWeapon || stricmp( mappings[i].pszWeapon, pszWeaponClass ) == 0 )
+		if ( !mapping.pszWeapon || stricmp( mapping.pszWeapon, pszWeaponClass ) == 0 )
 		{
-			if ( HaveSequenceForActivity( mappings[i].translation ) || HaveSequenceForActivity( GetOuter()->Weapon_TranslateActivity( mappings[i].translation ) ) )
+			if ( HaveSequenceForActivity( mapping.translation ) || HaveSequenceForActivity( GetOuter()->Weapon_TranslateActivity( mapping.translation ) ) )
 			{
 				Assert( m_ActivityMap.Find( MAKE_ACTMAP_KEY( mappings[i].posture, mappings[i].activity ) ) == m_ActivityMap.InvalidIndex() );
-				m_ActivityMap.Insert( MAKE_ACTMAP_KEY( mappings[i].posture, mappings[i].activity ), mappings[i].translation );
+				m_ActivityMap.Insert( MAKE_ACTMAP_KEY( mapping.posture, mapping.activity ), mapping.translation );
 			}
 		}
 	}

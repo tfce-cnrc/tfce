@@ -876,9 +876,9 @@ void CParticleEffectBinding::DoBucketSort( CEffectMaterial *pMaterial, float *zC
 	// Do an O(N) bucket sort. This helps the sort when there are lots of particles.
 	#define NUM_BUCKETS	32
 	Particle buckets[NUM_BUCKETS];
-	for( int iBucket=0; iBucket < NUM_BUCKETS; iBucket++ )
+	for ( auto &bucket : buckets )
 	{
-		buckets[iBucket].m_pPrev = buckets[iBucket].m_pNext = &buckets[iBucket];
+		bucket.m_pPrev = bucket.m_pNext = &bucket;
 	}
 	
 	// Sort into buckets.
@@ -910,9 +910,9 @@ void CParticleEffectBinding::DoBucketSort( CEffectMaterial *pMaterial, float *zC
 	}
 
 	// Put the buckets back into the main list.
-	for( int iReAddBucket=0; iReAddBucket < NUM_BUCKETS; iReAddBucket++ )
+	for ( auto &bucket : buckets )
 	{
-		Particle *pListHead = &buckets[iReAddBucket];
+		Particle *pListHead = &bucket;
 		for( pCur=pListHead->m_pNext; pCur != pListHead; pCur=pNext )
 		{
 			pNext = pCur->m_pNext;

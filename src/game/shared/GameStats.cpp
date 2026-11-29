@@ -1121,9 +1121,9 @@ bool CBaseGameStats_Driver::AddBaseDataForSend( KeyValues *pKV, StatSendType_t s
 
 			float flDeviationsquared = 0;
 			// Compute std deviation
-			for( int i = 0; i < STATS_WINDOW_SIZE; i++ )
+			for ( auto &StatsBuffer : m_StatsBuffer )
 			{
-				float val = m_StatsBuffer[i].m_flFrameRate - flAverageFrameRate;
+				float val = StatsBuffer.m_flFrameRate - flAverageFrameRate;
 				flDeviationsquared += ( val * val );
 			}
 

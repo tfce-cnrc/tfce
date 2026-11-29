@@ -217,12 +217,12 @@ void CEmbeddedItemModelPanel::CleanUpCachedWeaponIcon()
 	}
 
 	// If we match a cache here, clear it so we redraw once when we appear.
-	for ( int i = 0; i < ITEM_MODEL_IMAGE_CACHE_SIZE; i++ )
+	for ( auto &ItemModelImageCache : g_ItemModelImageCache )
 	{
-		bool bMatch = g_ItemModelImageCache[i].m_hModelPanelLock.Get() == this;
+		bool bMatch = ItemModelImageCache.m_hModelPanelLock.Get() == this;
 		if ( bMatch )
 		{
-			g_ItemModelImageCache[i].Clear();
+			ItemModelImageCache.Clear();
 		}
 	}
 }
@@ -1102,9 +1102,8 @@ bool CEmbeddedItemModelPanel::UpdateParticle(
 	if ( !m_pItem->FindAttribute( pAttrDef_UseHead, &iUseHead ) || !iUseHead == 0 )
 	{
 		// not using head? try searching for attachment points
-		for ( int i=0; i<ARRAYSIZE( pParticleSystem->pszControlPoints ); ++i )
+		for ( auto pszAttachmentName : pParticleSystem->pszControlPoints )
 		{
-			const char *pszAttachmentName = pParticleSystem->pszControlPoints[i];
 			if ( pszAttachmentName && pszAttachmentName[0] )
 			{
 				int iAttachment = Studio_FindAttachment( pStudioHdr, pszAttachmentName );

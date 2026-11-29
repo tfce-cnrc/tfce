@@ -1431,9 +1431,9 @@ void CTFNavMesh::ComputeIncursionDistances( void )
 	{
 		CTFNavArea *area = static_cast< CTFNavArea * >( TheNavAreas[ it ] );
 
-		for( int i=0; i<TF_TEAM_COUNT; ++i )
+		for ( float &distanceFromSpawnRoom : area->m_distanceFromSpawnRoom )
 		{
-			area->m_distanceFromSpawnRoom[i] = -1.0f;
+			distanceFromSpawnRoom = -1.0f;
 		}
 	}
 
@@ -1799,9 +1799,9 @@ void CTFNavMesh::DecorateMesh( void )
 	}
 
 	// mark control points
-	for( int p=0; p<MAX_CONTROL_POINTS; ++p )
+	for ( auto &controlPointAreaVector : m_controlPointAreaVector )
 	{
-		CUtlVector< CTFNavArea * > *pointAreaVector = &m_controlPointAreaVector[ p ];
+		CUtlVector< CTFNavArea * > *pointAreaVector = &controlPointAreaVector;
 
 		for( int i=0; i<pointAreaVector->Count(); ++i )
 		{

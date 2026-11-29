@@ -115,14 +115,14 @@ IQueryableReplayItem *FindReplayItem( ReplayItemHandle_t hItem, IReplayItemManag
 		*ppItemManager = nullptr;
 	}
 
-	for ( int i = 0; i < 2; ++i )
+	for ( auto &pItemManager : s_pItemManagers )
 	{
-		IQueryableReplayItem *pItem = s_pItemManagers[ i ]->GetItem( hItem );
+		IQueryableReplayItem *pItem = pItemManager->GetItem( hItem );
 		if ( pItem )
 		{
 			if ( ppItemManager )
 			{
-				*ppItemManager = s_pItemManagers[ i ];
+				*ppItemManager = pItemManager;
 			}
 			return pItem;
 		}

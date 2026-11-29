@@ -242,6 +242,6 @@ void ReleaseRenderTargets( void )
 	s_pQuarterSizedFB1.Shutdown();
 	s_pFullFrameDepthTexture.Shutdown();
 
-	for (int i=0; i<MAX_FB_TEXTURES; ++i)
-		s_pFullFrameFrameBufferTexture[i].Shutdown();
+	for ( auto &pFullFrameFrameBufferTexture : s_pFullFrameFrameBufferTexture )
+		pFullFrameFrameBufferTexture.Shutdown();
 }

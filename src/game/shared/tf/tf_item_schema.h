@@ -224,11 +224,11 @@ class CTFStyleInfo : public CEconStyleInfo
 public:
 	CTFStyleInfo()
 	{
-		for ( int i = 0; i < ARRAYSIZE( m_pszPlayerDisplayModel ); i++ )
+		for ( auto &pszPlayerDisplayModel : m_pszPlayerDisplayModel )
 		{
-			for ( int j = 0; j < ARRAYSIZE( m_pszPlayerDisplayModel[i] ); j++ )
+			for ( int j = 0; j < ARRAYSIZE( pszPlayerDisplayModel ); j++ )
 			{
-				m_pszPlayerDisplayModel[i][j] = nullptr;
+				pszPlayerDisplayModel[j] = nullptr;
 			}
 		}
 	}

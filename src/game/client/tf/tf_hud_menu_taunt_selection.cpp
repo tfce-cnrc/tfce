@@ -138,12 +138,12 @@ int	CHudMenuTauntSelection::HudElementKeyInput( int down, ButtonCode_t keynum, c
 	};
 
 	// Handles specific key
-	for ( int i=0; i<ARRAYSIZE( s_tauntInput ); ++i )
+	for ( auto &tauntInput : s_tauntInput )
 	{
-		if ( keynum == gameuifuncs->GetButtonCodeForBind( s_tauntInput[i].m_pszCommand ) )
+		if ( keynum == gameuifuncs->GetButtonCodeForBind( tauntInput.m_pszCommand ) )
 		{
 			CTFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
-			if ( s_tauntInput[i].m_bDoWeaponTaunt )
+			if ( tauntInput.m_bDoWeaponTaunt )
 			{
 				SelectTaunt( 0 );
 			}
@@ -152,7 +152,7 @@ int	CHudMenuTauntSelection::HudElementKeyInput( int down, ButtonCode_t keynum, c
 				pPlayer->SetShowHudMenuTauntSelection( false );
 			}
 
-			return s_tauntInput[i].m_iReturnValue;
+			return tauntInput.m_iReturnValue;
 		}
 	}
 

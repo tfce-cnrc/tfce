@@ -87,11 +87,11 @@ const char *CExtraMapEntity::ValidateKeyName( const char *pszKey )
 {
 	if ( pszKey && pszKey[0] )
 	{
-		for ( int i = 0; i < ARRAYSIZE( g_szEntityWhiteList ); i++ )
+		for ( auto &szEntityWhiteList : g_szEntityWhiteList )
 		{
-			if ( FStrEq( pszKey, g_szEntityWhiteList[i].pszKeyName ) )
+			if ( FStrEq( pszKey, szEntityWhiteList.pszKeyName ) )
 			{
-				return g_szEntityWhiteList[i].pszEntName;
+				return szEntityWhiteList.pszEntName;
 			}
 		}
 	}

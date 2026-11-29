@@ -206,10 +206,10 @@ void CBaseSimpleCollision::TestForPlane( const Vector &start, const Vector &dir,
 //-----------------------------------------------------------------------------
 void CBaseSimpleCollision::ClearActivePlanes( void )
 { 
-	for ( int i = 0; i < MAX_COLLISION_PLANES; i++ )
+	for ( auto &collisionPlane : m_collisionPlanes )
 	{
-		m_collisionPlanes[i].m_Dist	= -1.0f;
-		m_collisionPlanes[i].m_Normal.Init();
+		collisionPlane.m_Dist	= -1.0f;
+		collisionPlane.m_Normal.Init();
 	}
 
 	m_nActivePlanes = 0; 

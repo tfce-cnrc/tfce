@@ -272,16 +272,16 @@ static halloween_map_info g_HalloweenMapInfo[] =
 //
 void AddHalloweenGiftPositionsForMap( const char *pszMapName, CUtlVector<Vector> &vLocations )
 {
-	for ( int i = 0; i < ARRAYSIZE( g_HalloweenMapInfo ); i++ )
+	for ( auto &HalloweenMapInfo : g_HalloweenMapInfo )
 	{
-		if ( FStrEq( pszMapName, g_HalloweenMapInfo[i].m_pszMapName ) )
+		if ( FStrEq( pszMapName, HalloweenMapInfo.m_pszMapName ) )
 		{
-			for ( int iPoint = 0; iPoint < g_HalloweenMapInfo[i].m_pPositionCount; iPoint++ )
+			for ( int iPoint = 0; iPoint < HalloweenMapInfo.m_pPositionCount; iPoint++ )
 			{
 				vLocations.AddToTail( Vector(
-					g_HalloweenMapInfo[ i ].m_pPositions[ iPoint ].x,
-					g_HalloweenMapInfo[ i ].m_pPositions[ iPoint ].y,
-					g_HalloweenMapInfo[ i ].m_pPositions[ iPoint ].z
+					HalloweenMapInfo.m_pPositions[ iPoint ].x,
+					HalloweenMapInfo.m_pPositions[ iPoint ].y,
+					HalloweenMapInfo.m_pPositions[ iPoint ].z
 				) );
 			}
 			return;

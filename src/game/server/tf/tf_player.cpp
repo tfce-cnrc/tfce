@@ -2758,9 +2758,9 @@ void CTFPlayer::PrecachePlayerModels( void )
 	{
 		TFPlayerClassData_t *pData = GetPlayerClassData( i );
 
-		for ( int i = 0; i < ARRAYSIZE( pData->m_szDeathSound ); ++i )
+		for ( auto &szDeathSound : pData->m_szDeathSound )
 		{
-			PrecacheScriptSound( pData->m_szDeathSound[ i ] ); 
+			PrecacheScriptSound( szDeathSound ); 
 		}
 	}
 
@@ -2906,9 +2906,9 @@ void CTFPlayer::PrecacheTFPlayer()
 	PrecacheParticleSystem( "dxhr_sniper_rail_red" );
 	PrecacheParticleSystem( "tfc_sniper_distortion_trail" );
 
-	for ( int i=0; i<ARRAYSIZE( s_pszTauntRPSParticleNames ); ++i )
+	for ( auto &pszTauntRPSParticleName : s_pszTauntRPSParticleNames )
 	{
-		PrecacheParticleSystem( s_pszTauntRPSParticleNames[i] );
+		PrecacheParticleSystem( pszTauntRPSParticleName );
 	}
 
 	PrecacheParticleSystem( "blood_decap" );
@@ -11994,10 +11994,10 @@ CPlayerStateInfo *CTFPlayer::StateLookupInfo( int nState )
 		{ TF_STATE_DYING,				"TF_STATE_DYING",				&CTFPlayer::StateEnterDYING,				nullptr,	&CTFPlayer::StateThinkDYING },
 	};
 
-	for ( int iState = 0; iState < ARRAYSIZE( playerStateInfos ); ++iState )
+	for ( auto &playerStateInfo : playerStateInfos )
 	{
-		if ( playerStateInfos[iState].m_nPlayerState == nState )
-			return &playerStateInfos[iState];
+		if ( playerStateInfo.m_nPlayerState == nState )
+			return &playerStateInfo;
 	}
 
 	return nullptr;
@@ -15298,9 +15298,9 @@ void CTFPlayer::DoNoiseMaker( void )
 		return;
 
 	int iNumSounds = 0;
-	for ( int i=0; i<MAX_VISUALS_CUSTOM_SOUNDS; ++i )
+	for ( auto &pszCustomSound : vis->pszCustomSounds )
 	{
-		if ( vis->pszCustomSounds[i] )
+		if ( pszCustomSound )
 			iNumSounds++;
 	}
 
@@ -18075,11 +18075,11 @@ void CTFPlayer::ClearExpression( void )
 	{
 		StopScriptedScene( this, m_hExpressionSceneEnt );
 	}
-	for ( int i = 0; i < MAX_FIRE_WEAPON_SCENES; i++ )
+	for ( const auto &hFireWeaponScene : m_hFireWeaponScenes )
 	{
-		if ( m_hFireWeaponScenes[ i ] != nullptr )
+		if ( hFireWeaponScene != nullptr )
 		{
-			StopScriptedScene( this, m_hFireWeaponScenes[ i ] );
+			StopScriptedScene( this, hFireWeaponScene );
 		}
 	}
 	m_flNextRandomExpressionTime = gpGlobals->curtime;
@@ -20505,9 +20505,9 @@ bool CTFPlayer::CanScorePointForPD( void ) const
 							  , TF_COND_PHASE };			// Bonked Scouts
 	
 	// Check for blocking conditions
-	for( int i=0; i<ARRAYSIZE(blockingConds); ++i )
+	for ( auto &blockingCond : blockingConds )
 	{
-		if ( m_Shared.InCond( blockingConds[i] ) )
+		if ( m_Shared.InCond( blockingCond ) )
 		{
 			return false;
 		}

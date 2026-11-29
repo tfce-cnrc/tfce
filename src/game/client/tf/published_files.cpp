@@ -1273,33 +1273,33 @@ public:
 		}
 		else if ( FStrEq( pCommand, "view" ) )
 		{
-			for ( uint32 i = 0; i < MAX_ITEMS_VIEWABLE; ++i )
+			for ( auto &pItem : m_items )
 			{
-				if ( m_items[i]->GetSelected() )
+				if ( pItem->GetSelected() )
 				{
-					ViewPublishedFile( m_items[i]->GetPublishedFileID() );
+					ViewPublishedFile( pItem->GetPublishedFileID() );
 					break;
 				}
 			}
 		}
 		else if ( FStrEq( pCommand, "edit" ) )
 		{
-			for ( uint32 i = 0; i < MAX_ITEMS_VIEWABLE; ++i )
+			for ( auto &pItem : m_items )
 			{
-				if ( m_items[i]->GetSelected() )
+				if ( pItem->GetSelected() )
 				{
-					EditPublishedFile( m_items[i]->GetPublishedFileID() );
+					EditPublishedFile( pItem->GetPublishedFileID() );
 					break;
 				}
 			}
 		}
 		else if ( FStrEq( pCommand, "delete_item" ) )
 		{
-			for ( uint32 i = 0; i < MAX_ITEMS_VIEWABLE; ++i )
+			for ( auto &pItem : m_items )
 			{
-				if ( m_items[i]->GetSelected() )
+				if ( pItem->GetSelected() )
 				{
-					DeletePublishedFile( m_items[i]->GetPublishedFileID() );
+					DeletePublishedFile( pItem->GetPublishedFileID() );
 					break;
 				}
 			}
@@ -1337,10 +1337,10 @@ public:
 	MESSAGE_FUNC_PTR( OnItemPanelMousePressed, "ItemPanelMousePressed", panel )
 	{
 		CSteamWorkshopItemPanel *pItemPanel = static_cast< CSteamWorkshopItemPanel * >( panel );
-		for ( uint32 i = 0; i < MAX_ITEMS_VIEWABLE; ++i )
+		for ( auto &pItem : m_items )
 		{
-			m_items[i]->SetSelected( m_items[i] == pItemPanel );
-			m_items[i]->UpdateBorder();
+			pItem->SetSelected( pItem == pItemPanel );
+			pItem->UpdateBorder();
 		}
 
 		// enable per item controls
@@ -1394,9 +1394,8 @@ protected:
 				nFileIdx = m_publishedFiles.m_FileDetails.NextInorder( nFileIdx );
 			}
 			bool bSelected = false;
-			for ( uint32 i = 0; i < MAX_ITEMS_VIEWABLE; ++i )
+			for ( auto pItemPanel : m_items )
 			{
-				CSteamWorkshopItemPanel *pItemPanel = m_items[i];
 				if ( nFileIdx != m_publishedFiles.m_FileDetails.InvalidIndex() )
 				{
 					SteamUGCDetails_t &details = m_publishedFiles.m_FileDetails[ nFileIdx ];
@@ -1502,11 +1501,11 @@ protected:
 		{
 			CSteamWorkshopDialog *pDialog = static_cast< CSteamWorkshopDialog* >( pContext );
 			uint64 nPublishedFileID = 0;
-			for ( uint32 i = 0; i < MAX_ITEMS_VIEWABLE; ++i )
+			for ( auto &pItem : pDialog->m_items )
 			{
-				if ( pDialog->m_items[i]->GetSelected() )
+				if ( pItem->GetSelected() )
 				{
-					nPublishedFileID = pDialog->m_items[i]->GetPublishedFileID();
+					nPublishedFileID = pItem->GetPublishedFileID();
 					break;
 				}
 			}

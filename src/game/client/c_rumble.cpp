@@ -428,9 +428,9 @@ RumbleChannel_t *CRumbleEffects::FindExistingChannel( int index )
 {
 	RumbleChannel_t *pChannel;
 
-	for( int i = 0 ; i < MAX_RUMBLE_CHANNELS ; i++ )
+	for ( auto &Channel : m_Channels )
 	{
-		pChannel = &m_Channels[i];
+		pChannel = &Channel;
 
 		if( pChannel->in_use && pChannel->waveformIndex == index )
 		{
@@ -604,11 +604,11 @@ void CRumbleEffects::StartEffect( unsigned char effectIndex, unsigned char rumbl
 //---------------------------------------------------------
 void CRumbleEffects::StopEffect( int effectIndex )
 {
-	for( int i = 0 ; i < MAX_RUMBLE_CHANNELS ; i++ )
+	for ( auto &Channel : m_Channels )
 	{
-		if( m_Channels[i].in_use && m_Channels[i].waveformIndex == effectIndex )
+		if( Channel.in_use && Channel.waveformIndex == effectIndex )
 		{
-			m_Channels[i].in_use = false;
+			Channel.in_use = false;
 		}
 	}
 }
@@ -617,9 +617,9 @@ void CRumbleEffects::StopEffect( int effectIndex )
 //---------------------------------------------------------
 void CRumbleEffects::StopAllEffects()
 {
-	for( int i = 0 ; i < MAX_RUMBLE_CHANNELS ; i++ )
+	for ( auto &Channel : m_Channels )
 	{
-		m_Channels[i].in_use = false;
+		Channel.in_use = false;
 	}
 
 	m_flScreenShake = 0.0f;
@@ -728,10 +728,10 @@ void CRumbleEffects::UpdateEffects( float curtime )
 	float fLeftMotor = 0.0f;
 	float fRightMotor = 0.0f;
 
-	for( int i = 0 ; i < MAX_RUMBLE_CHANNELS ; i++ )
+	for ( auto &Channel : m_Channels )
 	{
 		// Expire old channels
-		RumbleChannel_t *pChannel = & m_Channels[i];
+		RumbleChannel_t *pChannel = & Channel;
 
 		if( pChannel->in_use )
 		{

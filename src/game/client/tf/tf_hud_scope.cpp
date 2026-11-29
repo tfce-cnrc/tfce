@@ -264,14 +264,14 @@ CHudScope::CHudScope( const char *pElementName ) : CHudElement(pElementName), Ba
 	
 	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 
-	for ( int i = 0; i < ARRAYSIZE( m_iScopeTexture ); i++ )
+	for ( int &iScopeTexture : m_iScopeTexture )
 	{
-		m_iScopeTexture[ i ] = -1;
+		iScopeTexture = -1;
 	}
 
-	for ( int i = 0; i < ARRAYSIZE( m_iScopeTextureAlt ); i++ )
+	for ( int &iScopeTextureAlt : m_iScopeTextureAlt )
 	{
-		m_iScopeTextureAlt[i] = -1;
+		iScopeTextureAlt = -1;
 	}
 
 	m_bAltScopeMode = false;
@@ -281,21 +281,21 @@ CHudScope::~CHudScope( void )
 {
 	if ( vgui::surface() )
 	{
-		for ( int i = 0; i < ARRAYSIZE( m_iScopeTexture ); i++ )
+		for ( int &iScopeTexture : m_iScopeTexture )
 		{
-			if ( m_iScopeTexture[ i ] != -1 )
+			if ( iScopeTexture != -1 )
 			{
-				vgui::surface()->DestroyTextureID( m_iScopeTexture[ i ] );
-				m_iScopeTexture[ i ] = -1;
+				vgui::surface()->DestroyTextureID( iScopeTexture );
+				iScopeTexture = -1;
 			}
 		}
 
-		for ( int i = 0; i < ARRAYSIZE( m_iScopeTextureAlt ); i++ )
+		for ( int &iScopeTextureAlt : m_iScopeTextureAlt )
 		{
-			if ( m_iScopeTextureAlt[i] != -1 )
+			if ( iScopeTextureAlt != -1 )
 			{
-				vgui::surface()->DestroyTextureID( m_iScopeTextureAlt[i] );
-				m_iScopeTextureAlt[i] = -1;
+				vgui::surface()->DestroyTextureID( iScopeTextureAlt );
+				iScopeTextureAlt = -1;
 			}
 		}
 	}
@@ -306,11 +306,11 @@ CHudScope::~CHudScope( void )
 //-----------------------------------------------------------------------------
 void CHudScope::Init( void )
 {
-	for ( int i = 0; i < ARRAYSIZE( m_iScopeTexture ); i++ )
+	for ( int &iScopeTexture : m_iScopeTexture )
 	{
-		if ( m_iScopeTexture[ i ] == -1 )
+		if ( iScopeTexture == -1 )
 		{
-			m_iScopeTexture[ i ] = vgui::surface()->CreateNewTextureID();
+			iScopeTexture = vgui::surface()->CreateNewTextureID();
 		}
 	}
 
@@ -319,11 +319,11 @@ void CHudScope::Init( void )
 	vgui::surface()->DrawSetTextureFile( m_iScopeTexture[2], "HUD/scope_sniper_lr", true, false );
 	vgui::surface()->DrawSetTextureFile( m_iScopeTexture[3], "HUD/scope_sniper_ll", true, false );
 
-	for ( int i = 0; i < ARRAYSIZE( m_iScopeTextureAlt ); i++ )
+	for ( int &iScopeTextureAlt : m_iScopeTextureAlt )
 	{
-		if ( m_iScopeTextureAlt[i] == -1 )
+		if ( iScopeTextureAlt == -1 )
 		{
-			m_iScopeTextureAlt[i] = vgui::surface()->CreateNewTextureID();
+			iScopeTextureAlt = vgui::surface()->CreateNewTextureID();
 		}
 	}
 

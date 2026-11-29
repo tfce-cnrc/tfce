@@ -27,9 +27,9 @@ void BasicGameStatsRecord_t::SaveToBuffer( CUtlBuffer &buf )
 	buf.PutInt( m_nCommentary );
 	buf.PutInt( m_nHDR );
 	buf.PutInt( m_nCaptions );
-	for ( int i = 0; i < 3; ++i )
+	for ( int nSkill : m_nSkill )
 	{
-		buf.PutInt( m_nSkill[ i ] );
+		buf.PutInt( nSkill );
 	}
 
 	buf.PutChar( m_bSteam ? 1 : 0 );
@@ -69,10 +69,10 @@ bool BasicGameStatsRecord_t::ParseFromBuffer( CUtlBuffer &buf, int iBufferStatsV
 		bret = false;
 	}
 
-	for ( int i = 0; i < 3; ++i )
+	for ( int &nSkill : m_nSkill )
 	{
-		m_nSkill[ i ] = buf.GetInt();
-		if ( m_nSkill[ i ] < 0 || m_nSkill[ i ]  > 100000 )
+		nSkill = buf.GetInt();
+		if ( nSkill < 0 || nSkill  > 100000 )
 		{
 			bret = false;
 		}

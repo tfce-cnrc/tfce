@@ -22,9 +22,9 @@ CBitmapButton::CBitmapButton( vgui::Panel *pParent, const char *pName, const cha
 	BaseClass( pParent, pName, pText )
 {
 	SetPaintBackgroundEnabled( false );
-	for ( int i = 0; i < BUTTON_STATE_COUNT; ++i )
+	for ( bool &bImageLoaded : m_bImageLoaded )
 	{
-		m_bImageLoaded[i] = false;
+		bImageLoaded = false;
 	}
 }
 

@@ -486,9 +486,9 @@ void CFuncNavBlocker::BlockNav( void )
 {
 	if ( m_blockedTeamNumber == TEAM_ANY )
 	{
-		for ( int i=0; i<MAX_NAV_TEAMS; ++i )
+		for ( bool &isBlockingNav : m_isBlockingNav )
 		{
-			m_isBlockingNav[ i ] = true;
+			isBlockingNav = true;
 		}
 	}
 	else
@@ -508,9 +508,9 @@ void CFuncNavBlocker::UnblockNav( void )
 {
 	if ( m_blockedTeamNumber == TEAM_ANY )
 	{
-		for ( int i=0; i<MAX_NAV_TEAMS; ++i )
+		for ( bool &isBlockingNav : m_isBlockingNav )
 		{
-			m_isBlockingNav[ i ] = false;
+			isBlockingNav = false;
 		}
 	}
 	else

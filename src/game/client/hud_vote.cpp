@@ -130,9 +130,9 @@ private:
 //-----------------------------------------------------------------------------
 VoteBarPanel::VoteBarPanel( vgui::Panel *parent, const char *panelName ) : vgui::Panel( parent, panelName )
 {
-	for( int index = 0; index < MAX_VOTE_OPTIONS; index++ )
+	for ( int &index : m_nVoteOptionCount )
 	{
-		m_nVoteOptionCount[index] = 0;
+		index = 0;
 	}
 	m_nPotentialVotes = 0;
 
@@ -1071,11 +1071,11 @@ CHudVotePanel *CHudVote::GetInputVotePanel()
 	}
 
 	CHudVotePanel *pVotePanel = nullptr;
-	for ( int i = 0; i < ARRAYSIZE( pOrderedVotePanels ); i++ )
+	for ( auto &pOrderedVotePanel : pOrderedVotePanels )
 	{
-		if ( pOrderedVotePanels[ i ] && pOrderedVotePanels[ i ]->m_bVotingActive && pOrderedVotePanels[ i ]->m_bShowVoteActivePanel && !pOrderedVotePanels[ i ]->m_bPlayerVoted )
+		if ( pOrderedVotePanel && pOrderedVotePanel->m_bVotingActive && pOrderedVotePanel->m_bShowVoteActivePanel && !pOrderedVotePanel->m_bPlayerVoted )
 		{
-			pVotePanel = pOrderedVotePanels[ i ];
+			pVotePanel = pOrderedVotePanel;
 			break;
 		}
 	}
@@ -1913,9 +1913,9 @@ CHudVotePanel::CHudVotePanel( vgui::Panel *pParent, int nIdx ) : BaseClass( null
 
 	SetProportional( true );
 
-	for( int index = 0; index < MAX_VOTE_OPTIONS; index++ )
+	for ( int &index : m_nVoteOptionCount )
 	{
-		m_nVoteOptionCount[index] = 0;
+		index = 0;
 	}
 	m_pVoteActive = new EditablePanel( this, "VoteActive" );
 	m_pVoteActiveIssueLabel = new vgui::Label( m_pVoteActive, "Issue", "" );

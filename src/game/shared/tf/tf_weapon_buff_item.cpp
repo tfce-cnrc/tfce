@@ -89,9 +89,9 @@ CTFBuffItem::~CTFBuffItem()
 void CTFBuffItem::Precache()
 {
 	// Need to make this dynamic, but the item data isn't available here?
-	for ( int i=0; i<ARRAYSIZE(BannerModels); i++ )
+	for ( auto &BannerModel : BannerModels )
 	{
-		PrecacheModel( BannerModels[i] );
+		PrecacheModel( BannerModel );
 	}
 
 	PrecacheModel( "models/weapons/c_models/c_buffpack/c_buffpack.mdl" );

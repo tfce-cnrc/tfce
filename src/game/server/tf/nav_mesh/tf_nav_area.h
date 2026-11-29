@@ -263,11 +263,11 @@ inline bool CTFNavArea::ForEachPotentiallyVisibleActor( CTFNavArea::IForEachPote
 {
 	if ( team == TEAM_ANY )
 	{
-		for( int t=0; t<TF_TEAM_COUNT; ++t )
+		for ( auto &potentiallyVisibleActor : m_potentiallyVisibleActor )
 		{
-			for( int i=0; i<m_potentiallyVisibleActor[ t ].Count(); ++i )
+			for( int i=0; i<potentiallyVisibleActor.Count(); ++i )
 			{
-				CBaseCombatCharacter *who = m_potentiallyVisibleActor[ t ][ i ];
+				CBaseCombatCharacter *who = potentiallyVisibleActor[ i ];
 
 				if ( who && func.Inspect( who ) == false )
 				{
@@ -294,14 +294,14 @@ inline bool CTFNavArea::ForEachPotentiallyVisibleActor( CTFNavArea::IForEachPote
 
 inline void CTFNavArea::RemovePotentiallyVisibleActor( CBaseCombatCharacter *who )
 {
-	for( int i=0; i<TF_TEAM_COUNT; ++i )
-		m_potentiallyVisibleActor[i].FindAndFastRemove( who );
+	for ( auto &potentiallyVisibleActor : m_potentiallyVisibleActor )
+		potentiallyVisibleActor.FindAndFastRemove( who );
 }
 
 inline void CTFNavArea::ClearAllPotentiallyVisibleActors( void )
 {
-	for( int i=0; i<TF_TEAM_COUNT; ++i )
-		m_potentiallyVisibleActor[i].RemoveAll();
+	for ( auto &potentiallyVisibleActor : m_potentiallyVisibleActor )
+		potentiallyVisibleActor.RemoveAll();
 }
 
 inline float CTFNavArea::GetIncursionDistance( int team ) const

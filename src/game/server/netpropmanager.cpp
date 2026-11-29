@@ -168,9 +168,9 @@ static int FindCharArraySizeAtOffset( datamap_t *pMap, int nTargetOffset, int nB
 //-----------------------------------------------------------------------------
 inline CNetPropManager::PropInfo_t CNetPropManager::GetEntityPropInfo( CBaseEntity* pBaseEntity, const char *pszProperty, int element )
 {
-	for ( int i = 0; i < ARRAYSIZE( s_pszBannedNetProps ); i++ )
+	for ( auto &pszBannedNetProp : s_pszBannedNetProps )
 	{
-		if ( V_stristr( pszProperty, s_pszBannedNetProps[ i ] ) != nullptr)
+		if ( V_stristr( pszProperty, pszBannedNetProp ) != nullptr)
 		{
 			// Replace any banned properties with a dummy string.
 			pszProperty = "Y6WP5EH4I45F2LMKSDY2";

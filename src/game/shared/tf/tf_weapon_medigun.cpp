@@ -373,13 +373,13 @@ void CWeaponMedigun::Precache()
 	PrecacheScriptSound( "WeaponMedigun.HealingWorld" );
 	// PrecacheParticleSystem( "medicgun_beam_machinery" );
 
-	for( int i=0; i<ARRAYSIZE(g_MedigunEffects); ++i )
+	for ( auto &MedigunEffect : g_MedigunEffects )
 	{
-		if( g_MedigunEffects[i].pszChargeOnSound[0] )
-			PrecacheScriptSound( g_MedigunEffects[i].pszChargeOnSound );
+		if( MedigunEffect.pszChargeOnSound[0] )
+			PrecacheScriptSound( MedigunEffect.pszChargeOnSound );
 
-		if( g_MedigunEffects[i].pszChargeOffSound[0] )
-			PrecacheScriptSound( g_MedigunEffects[i].pszChargeOffSound );
+		if( MedigunEffect.pszChargeOffSound[0] )
+			PrecacheScriptSound( MedigunEffect.pszChargeOffSound );
 	}
 }
 
