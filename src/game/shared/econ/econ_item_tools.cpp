@@ -53,7 +53,7 @@ const unsigned int g_CapabilityApplicationMap[] =
 	ITEM_CAP_CAN_UNUSUALIFY,								// ITEM_CAP_CAN_UNUSUALIFY
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_CapabilityApplicationMap ) == NUM_ITEM_CAPS );
+static_assert( ARRAYSIZE( g_CapabilityApplicationMap ) == NUM_ITEM_CAPS );
 
 //---------------------------------------------------------------------------------------
 // Purpose:
@@ -185,8 +185,8 @@ bool CEconTool_GiftWrap::CanApplyTo( const IEconItemInterface *pTool, const IEco
 CEconTool_ItemDynamicRecipe::CEconTool_ItemDynamicRecipe( const char *pszTypeName, const char *pszUseString, item_capabilities_t unCapabilities, KeyValues *pUsageKV )
 	: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities )
 {
-	COMPILE_TIME_ASSERT( sizeof( attrib_value_t ) == sizeof( uint32 ) );
-	COMPILE_TIME_ASSERT( sizeof( attrib_value_t ) == sizeof( float ) );
+	static_assert( sizeof( attrib_value_t ) == sizeof( uint32 ) );
+	static_assert( sizeof( attrib_value_t ) == sizeof( float ) );
 
 	if ( pUsageKV )
 	{

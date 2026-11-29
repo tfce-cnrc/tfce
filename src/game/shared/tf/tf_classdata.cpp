@@ -241,7 +241,7 @@ bool CTFPlayerClassDataMgr::Init( void )
 	// Initialize the classes.
 	for ( int iClass = 1; iClass < TF_CLASS_COUNT_ALL; ++iClass )
 	{
-		COMPILE_TIME_ASSERT( ARRAYSIZE( s_aPlayerClassFiles ) == TF_CLASS_COUNT_ALL );
+		static_assert( ARRAYSIZE( s_aPlayerClassFiles ) == TF_CLASS_COUNT_ALL );
 		pClassData = &m_aTFPlayerClassData[iClass];
 		Assert( pClassData );
 		pClassData->Parse( s_aPlayerClassFiles[iClass] );

@@ -864,7 +864,7 @@ static const char *s_pszDefaultAnimForWpnSlot[] =
 	"ACT_MP_STAND_ITEM4",			// TF_WPN_TYPE_ITEM4
 	"ACT_MP_STAND_PASSTIME",		// TF_WPN_TYPE_PASSTIME_BALL
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszDefaultAnimForWpnSlot ) == TF_WPN_TYPE_COUNT );
+static_assert( ARRAYSIZE( s_pszDefaultAnimForWpnSlot ) == TF_WPN_TYPE_COUNT );
 
 //-----------------------------------------------------------------------------
 // Purpose: 

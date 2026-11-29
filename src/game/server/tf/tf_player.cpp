@@ -2620,11 +2620,11 @@ void CTFPlayer::PrecacheMvM()
 {
 	for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; ++i )
 	{
-		COMPILE_TIME_ASSERT( ARRAYSIZE( g_szBotModels ) == TF_LAST_NORMAL_CLASS );
+		static_assert( ARRAYSIZE( g_szBotModels ) == TF_LAST_NORMAL_CLASS );
 		int iModelIndex = PrecacheModel( g_szBotModels[ i ] );
 		PrecacheGibsForModel( iModelIndex );
 
-		COMPILE_TIME_ASSERT( ARRAYSIZE( g_szBotBossModels ) == TF_LAST_NORMAL_CLASS );
+		static_assert( ARRAYSIZE( g_szBotBossModels ) == TF_LAST_NORMAL_CLASS );
 		iModelIndex = PrecacheModel( g_szBotBossModels[ i ] );
 		PrecacheGibsForModel( iModelIndex );
 	}
@@ -2766,7 +2766,7 @@ void CTFPlayer::PrecachePlayerModels( void )
 	}
 
 
-	COMPILE_TIME_ASSERT( TF_CALLING_CARD_MODEL_COUNT == ARRAYSIZE( g_pszDeathCallingCardModels ) );
+	static_assert( TF_CALLING_CARD_MODEL_COUNT == ARRAYSIZE( g_pszDeathCallingCardModels ) );
 	// Precache, Deliberatly skipping zero
 	for ( i = 1; i < TF_CALLING_CARD_MODEL_COUNT; i++ )		
 	{
@@ -5704,7 +5704,7 @@ void CTFPlayer::HandleCommand_JoinTeam( const char *pTeamName )
 	{
 		for ( int i = 0; i < TF_TEAM_COUNT; ++i )
 		{
-			COMPILE_TIME_ASSERT( TF_TEAM_COUNT == ARRAYSIZE( g_aTeamNames ) );
+			static_assert( TF_TEAM_COUNT == ARRAYSIZE( g_aTeamNames ) );
 			if ( stricmp( pTeamName, g_aTeamNames[i] ) == 0 )
 			{
 				iTeam = i;
@@ -5854,7 +5854,7 @@ void CTFPlayer::HandleCommand_JoinTeam_NoMenus( const char *pTeamName )
 	{
 		for ( int i = 0; i < TF_TEAM_COUNT; ++i )
 		{
-			COMPILE_TIME_ASSERT( TF_TEAM_COUNT == ARRAYSIZE( g_aTeamNames ) );
+			static_assert( TF_TEAM_COUNT == ARRAYSIZE( g_aTeamNames ) );
 			if ( stricmp( pTeamName, g_aTeamNames[i] ) == 0 )
 			{
 				iTeam = i;
@@ -17480,7 +17480,7 @@ void CTFPlayer::ModifyOrAppendCriteria( AI_CriteriaSet& criteriaSet )
 			"loadout_slot_taunt7",		// LOADOUT_POSITION_TAUNT7
 			"loadout_slot_taunt8",		// LOADOUT_POSITION_TAUNT8
 		};
-		COMPILE_TIME_ASSERT( ARRAYSIZE(kSlotCriteriaName) == CLASS_LOADOUT_POSITION_COUNT );
+		static_assert( ARRAYSIZE(kSlotCriteriaName) == CLASS_LOADOUT_POSITION_COUNT );
 		CEconItemView *pItem = NULL;
 		for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT; ++i )
 		{

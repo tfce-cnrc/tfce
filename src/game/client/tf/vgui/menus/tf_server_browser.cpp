@@ -36,7 +36,7 @@ static const char *s_pszPingLimitLabels[] =
 	"#ServerBrowser_LessThan350",
 	"#ServerBrowser_LessThan600",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_nPingLimits ) == ARRAYSIZE( s_pszPingLimitLabels ) );
+static_assert( ARRAYSIZE( s_nPingLimits ) == ARRAYSIZE( s_pszPingLimitLabels ) );
 
 enum
 {

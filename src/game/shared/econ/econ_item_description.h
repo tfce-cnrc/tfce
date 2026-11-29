@@ -279,7 +279,7 @@ public:
 		IAccountPersonaLocalizer *pOptionalAccountPersonaLocalizer = NULL
 	)
 	{
-		COMPILE_TIME_ASSERT( sizeof( T ) == sizeof( attrib_value_t ) );
+		static_assert( sizeof( T ) == sizeof( attrib_value_t ) );
 
 		InternalConstruct( pLocalizationProvider, pAttribDef, *(attrib_value_t *)&value, TF_ANTI_IDLEBOT_VERIFICATION_ONLY_ARG( pHashContext ) TF_ANTI_IDLEBOT_VERIFICATION_ONLY_COMMA pOptionalAccountPersonaLocalizer  );
 	}

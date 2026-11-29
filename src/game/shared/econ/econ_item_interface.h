@@ -240,7 +240,7 @@ public:
 		// If you added a new type and didn't make a specialization for it, this will fail. If you
 		// *didn't* add a new type, it probably means you're passing a pointer of an incorrect type
 		// in to FindAttribute().
-		COMPILE_TIME_ASSERT( IsValidAttributeValueType<TActualTypeInMemory>::kValue );
+		static_assert( IsValidAttributeValueType<TActualTypeInMemory>::kValue );
 
 		// The only reason we allow callers to specify a different TTreatAsThisType (versus having
 		// it always match TActualTypeInMemory) is to deal with the old attribute system, which sometimes
@@ -248,7 +248,7 @@ public:
 		// arbitrary bits. We test here to make sure that we're only using the "treat these bits as
 		// a different type" behavior code when dealing with attributes using the old storage system
 		// (attrib_value_t) or when we're trying to get the pointer to buffer contents for a string.
-		COMPILE_TIME_ASSERT( ((AreTypesIdentical<TActualTypeInMemory, attrib_value_t>::kValue && AreTypesIdentical<TTreatAsThisType, float>::kValue) ||
+		static_assert( ((AreTypesIdentical<TActualTypeInMemory, attrib_value_t>::kValue && AreTypesIdentical<TTreatAsThisType, float>::kValue) ||
 							  (AreTypesIdentical<TActualTypeInMemory, CAttribute_String>::kValue && AreTypesIdentical<TTreatAsThisType, const char *>::kValue) ||
 							   AreTypesIdentical<TActualTypeInMemory, TTreatAsThisType>::kValue) );
 
@@ -309,7 +309,7 @@ private:
 	template < typename TAnyOtherType >
 	bool OnIterateAttributeValueTyped( const CEconItemAttributeDefinition *pAttrDef, const TAnyOtherType& value )
 	{
-		COMPILE_TIME_ASSERT( IsValidAttributeValueType<TAnyOtherType>::kValue );
+		static_assert( IsValidAttributeValueType<TAnyOtherType>::kValue );
 
 		// We don't assert because we might be reusing the same iterator between calls.
 		// Assert( !m_bFound );
@@ -344,7 +344,7 @@ private:
 		// Even if we are using the old attribute type system, we need to guarantee that the type
 		// in memory (ie., uint32) and the type we're considering it as (ie., float) are the same size
 		// because we're going to be doing bitwise casts.
-		COMPILE_TIME_ASSERT( sizeof( TActualTypeInMemory ) == sizeof( TTreatAsThisType ) );
+		static_assert( sizeof( TActualTypeInMemory ) == sizeof( TTreatAsThisType ) );
 
 		Assert( pValue );
 		Assert( out_pValue );

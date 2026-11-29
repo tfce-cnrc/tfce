@@ -423,7 +423,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 																	 , CSchemaItemDefHandle( "Powerup Plague" ) 
 																	 , CSchemaItemDefHandle( "Powerup Supernova" ) };
 
-					COMPILE_TIME_ASSERT( ARRAYSIZE( rgPowerupItems ) == RUNE_TYPES_MAX );
+					static_assert( ARRAYSIZE( rgPowerupItems ) == RUNE_TYPES_MAX );
 
 					// Get the item 
 					const CSchemaItemDefHandle& itemDef = rgPowerupItems[pTFPlayerKiller->m_Shared.GetCarryingRuneType()];

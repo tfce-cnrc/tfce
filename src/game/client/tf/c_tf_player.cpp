@@ -9948,7 +9948,7 @@ void C_TFPlayer::FireGameEvent( IGameEvent *event )
 
 	if ( FStrEq( event->GetName(), "player_hurt" ) )
 	{
-		COMPILE_TIME_ASSERT( ARRAYSIZE( g_BonusEffects ) == kBonusEffect_Count );
+		static_assert( ARRAYSIZE( g_BonusEffects ) == kBonusEffect_Count );
 
 		// These only should affect the local player
 		if ( !pLocalPlayer || pLocalPlayer != this )

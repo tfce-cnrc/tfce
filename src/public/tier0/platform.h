@@ -45,14 +45,6 @@
 #include "basetypes.h"
 #include "tier0/valve_off.h"
 
-//-----------------------------------------------------------------------------
-// This macro predates universal static_assert support in our toolchains
-#define COMPILE_TIME_ASSERT( pred ) static_assert( pred, "Compile time assert constraint is not true: " #pred )
-
-// ASSERT_INVARIANT used to be needed in order to allow COMPILE_TIME_ASSERTs at global
-// scope. However the new COMPILE_TIME_ASSERT macro supports that by default.
-#define ASSERT_INVARIANT( pred )	COMPILE_TIME_ASSERT( pred )
-
 #ifdef _WIN32
 #pragma once
 #endif
@@ -971,7 +963,7 @@ inline T WordSwapC( T w )
 {
    uint16 temp;
 
-   COMPILE_TIME_ASSERT( sizeof( T ) == sizeof(uint16) );
+   static_assert( sizeof( T ) == sizeof(uint16) );
 
    temp  = ((*((uint16 *)&w) & 0xff00) >> 8);
    temp |= ((*((uint16 *)&w) & 0x00ff) << 8);
@@ -984,7 +976,7 @@ inline T DWordSwapC( T dw )
 {
    uint32 temp;
 
-   COMPILE_TIME_ASSERT( sizeof( T ) == sizeof(uint32) );
+   static_assert( sizeof( T ) == sizeof(uint32) );
 
    temp  =   *((uint32 *)&dw) 				>> 24;
    temp |= ((*((uint32 *)&dw) & 0x00FF0000) >> 8);
@@ -1000,7 +992,7 @@ inline T QWordSwapC( T dw )
 	// Assert sizes passed to this are already correct, otherwise
 	// the cast to uint64 * below is unsafe and may have wrong results 
 	// or even crash.
-	COMPILE_TIME_ASSERT( sizeof( dw ) == sizeof(uint64) );
+	static_assert( sizeof( dw ) == sizeof(uint64) );
 
 	uint64 temp;
 
@@ -1837,7 +1829,7 @@ PLATFORM_INTERFACE void Plat_SetWatchdogHandlerFunction( Plat_WatchDogHandlerFun
 PLATFORM_INTERFACE void SecureRandomBytes( void *pDest, size_t cbSize );
 
 // Use ValidateAlignment to sanity-check alignment usage when allocating arrays of an aligned type
-#define ALIGN_ASSERT( pred ) { COMPILE_TIME_ASSERT( pred ); }
+#define ALIGN_ASSERT( pred ) { static_assert( pred ); }
 template< class T, int ALIGN >
 inline void ValidateAlignmentExplicit(void)
 {

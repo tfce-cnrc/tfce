@@ -48,7 +48,7 @@ const char* BannerModels[] =
 #define CLOSED_PARACHUTE_MDL "models/workshop/weapons/c_models/c_paratooper_pack/c_paratrooper_pack.mdl"
 #define OPEN_PARACHUTE_MDL "models/workshop/weapons/c_models/c_paratooper_pack/c_paratrooper_pack_open.mdl"
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( BannerModels ) == NUM_BUFF_ITEM_TYPES );
+static_assert( ARRAYSIZE( BannerModels ) == NUM_BUFF_ITEM_TYPES );
 //=============================================================================
 //
 // Weapon Buff Item functions.

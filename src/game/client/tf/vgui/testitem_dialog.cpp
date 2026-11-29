@@ -38,7 +38,7 @@ static const char *g_pszTestItemHideBodygroup[] =
 	"rightarm",		//	TI_HIDEBG_RIGHTARM
 	"shoes_socks",	//	TI_HIDEBG_SHOES_SOCKS
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszTestItemHideBodygroup ) == TI_HIDEBG_COUNT );
+static_assert( ARRAYSIZE( g_pszTestItemHideBodygroup ) == TI_HIDEBG_COUNT );
 
 static const char *g_pszClassSubdirectories[] =
 {

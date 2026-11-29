@@ -2122,7 +2122,7 @@ CTFGameRules::CTFGameRules()
 	// If you hit these asserts its because you added or removed a weapon type 
 	// and didn't also add or remove the weapon name or damage type from the
 	// arrays defined in tf_shareddefs.cpp
-	COMPILE_TIME_ASSERT( TF_WEAPON_COUNT == ARRAYSIZE( g_aWeaponDamageTypes ) );
+	static_assert( TF_WEAPON_COUNT == ARRAYSIZE( g_aWeaponDamageTypes ) );
 
 	m_iPreviousRoundWinners = TEAM_UNASSIGNED;
 
@@ -5164,7 +5164,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 				Warning( "    MINICRIT: Dmg %.2f -> ", flDamage );
 			}
 
-			COMPILE_TIME_ASSERT( TF_DAMAGE_MINICRIT_MULTIPLIER > 1.f );
+			static_assert( TF_DAMAGE_MINICRIT_MULTIPLIER > 1.f );
 			flCritDamage = ( TF_DAMAGE_MINICRIT_MULTIPLIER - 1.f ) * flDamage;
 
 			bitsDamage |= DMG_CRITICAL;
@@ -5206,7 +5206,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		{
 			if ( info.GetCritType() != CTakeDamageInfo::CRIT_MINI  )
 			{
-				COMPILE_TIME_ASSERT( TF_DAMAGE_CRIT_MULTIPLIER > 1.f );
+				static_assert( TF_DAMAGE_CRIT_MULTIPLIER > 1.f );
 
 				// Some weapons scale their total critical damage
 				float flCritMult = 1.f;

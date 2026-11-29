@@ -155,7 +155,7 @@ const char *g_Capabilities[] =
 	"duck_upgradable",			// ITEM_CAP_DUCK_UPGRADABLE
 	"can_unusualify",			// ITEM_CAP_CAN_UNUSUALIFY
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE(g_Capabilities) == NUM_ITEM_CAPS );
+static_assert( ARRAYSIZE(g_Capabilities) == NUM_ITEM_CAPS );
 
 #define RETURN_ATTRIBUTE_STRING( attrib_name, default_string ) \
 	static CSchemaAttributeDefHandle pAttribString( attrib_name ); \
@@ -3394,7 +3394,7 @@ bool CEconItemSchema::BInitAttributeControlledParticleSystems( KeyValues *pKVPar
 				system.bDrawInViewModel = pKVEntry->GetBool( "draw_in_viewmodel", false );
 				system.bUseSuffixName = pKVEntry->GetBool( "use_suffix_name", false );
 
-				COMPILE_TIME_ASSERT( ARRAYSIZE( system.pszControlPoints ) == ARRAYSIZE( s_particle_controlpoint_names ) );
+				static_assert( ARRAYSIZE( system.pszControlPoints ) == ARRAYSIZE( s_particle_controlpoint_names ) );
 				for ( int i=0; i<ARRAYSIZE( system.pszControlPoints ); ++i )
 				{
 					system.pszControlPoints[i] = pKVEntry->GetString( s_particle_controlpoint_names[i], NULL );

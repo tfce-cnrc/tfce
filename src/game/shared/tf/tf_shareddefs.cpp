@@ -401,7 +401,7 @@ static const char *g_aConditionNames[] =
 	// ******** Keep this block last! ********
 	// Keep experimental conditions below and graduate out of it before shipping
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_aConditionNames ) == TF_COND_LAST );
+static_assert( ARRAYSIZE( g_aConditionNames ) == TF_COND_LAST );
 
 const char *GetTFConditionName( ETFCond eCond )
 {
@@ -441,7 +441,7 @@ static const char *s_aGameTypeNames[] =
 	"#GameType_Passtime",
 	"#GameType_PlayerDestruction",
 };
-COMPILE_TIME_ASSERT( TF_GAMETYPE_COUNT == ARRAYSIZE( s_aGameTypeNames ) );
+static_assert( TF_GAMETYPE_COUNT == ARRAYSIZE( s_aGameTypeNames ) );
 
 const char *GetGameTypeName( ETFGameType gameType )
 {
@@ -460,7 +460,7 @@ static const char *s_aEnumGameTypeName[] =
 	"TF_GAMETYPE_PASSTIME",
 	"TF_GAMETYPE_PD"
 };
-COMPILE_TIME_ASSERT( TF_GAMETYPE_COUNT == ARRAYSIZE( s_aEnumGameTypeName ) );
+static_assert( TF_GAMETYPE_COUNT == ARRAYSIZE( s_aEnumGameTypeName ) );
 
 const char *GetEnumGameTypeName( ETFGameType gameType )
 {
@@ -491,7 +491,7 @@ const char *g_aAmmoNames[] =
 	"TF_AMMO_GRENADES2",
 	"TF_AMMO_GRENADES3"
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_aAmmoNames ) == TF_AMMO_COUNT );
+static_assert( ARRAYSIZE( g_aAmmoNames ) == TF_AMMO_COUNT );
 
 const char *GetAmmoName( int iAmmoType )
 {
@@ -508,7 +508,7 @@ const char *g_aCTFEventNames[] =
 	"TF_FLAGEVENT_DROPPED",
 	"TF_FLAGEVENT_RETURNED",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_aCTFEventNames ) == TF_NUM_FLAG_EVENTS );
+static_assert( ARRAYSIZE( g_aCTFEventNames ) == TF_NUM_FLAG_EVENTS );
 
 const char *GetCTFEventName( ETFFlagEventTypes iEventType )
 {
@@ -678,7 +678,7 @@ const char *g_aWeaponNames[] =
 	"TF_WEPON_FLAME_BALL",
 
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_aWeaponNames ) == TF_WEAPON_COUNT );
+static_assert( ARRAYSIZE( g_aWeaponNames ) == TF_WEAPON_COUNT );
 
 int g_aWeaponDamageTypes[] =
 {
@@ -885,7 +885,7 @@ const char *g_szSpecialDamageNames[] =
 	"TF_DMG_CUSTOM_KRAMPUS_RANGED",
 	"TF_DMG_CUSTOM_GRENADE_ROLLER_CONTACT",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szSpecialDamageNames ) == TF_DMG_CUSTOM_END );
+static_assert( ARRAYSIZE( g_szSpecialDamageNames ) == TF_DMG_CUSTOM_END );
 
 const char *GetCustomDamageName( ETFDmgCustom eDmgCustom )
 {
@@ -943,7 +943,7 @@ const char *g_szProjectileNames[] =
 	"tf_projectile_balloffire",
 
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szProjectileNames ) == TF_NUM_PROJECTILES );
+static_assert( ARRAYSIZE( g_szProjectileNames ) == TF_NUM_PROJECTILES );
 
 // these map to the projectiles named in g_szProjectileNames
 int g_iProjectileWeapons[] = 
@@ -982,7 +982,7 @@ int g_iProjectileWeapons[] =
 
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szProjectileNames ) == ARRAYSIZE( g_iProjectileWeapons ) );
+static_assert( ARRAYSIZE( g_szProjectileNames ) == ARRAYSIZE( g_iProjectileWeapons ) );
 
 //-----------------------------------------------------------------------------
 // Taunt attacks
@@ -1027,7 +1027,7 @@ static const char* taunt_attack_name[] =
 	//
 };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( taunt_attack_name ) == TAUNTATK_COUNT );
+static_assert( ARRAYSIZE( taunt_attack_name ) == TAUNTATK_COUNT );
 
 taunt_attack_t GetTauntAttackByName( const char* pszTauntAttackName )
 {
@@ -1117,7 +1117,7 @@ const char *g_pszArrowModels[] =
 	"models/weapons/c_models/c_grapple_proj/c_grapple_proj.mdl",
 	"models/workshop_partner/weapons/c_models/c_sd_cleaver/c_sd_cleaver.mdl"
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszArrowModels ) == TF_ARROW_MODEL_COUNT );
+static_assert( ARRAYSIZE( g_pszArrowModels ) == TF_ARROW_MODEL_COUNT );
 
 const char *g_pszCampaignMedalIcons[] =
 {
@@ -1148,7 +1148,7 @@ const char *g_pszCampaignMedalIcons[] =
 	"../HUD/stamp_winter2016_silver2",
 	"../HUD/stamp_winter2016_gold2",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszCampaignMedalIcons ) == CAMPAIGN_MEDAL_DISPLAY_TYPE_COUNT );
+static_assert( ARRAYSIZE( g_pszCampaignMedalIcons ) == CAMPAIGN_MEDAL_DISPLAY_TYPE_COUNT );
 
 //-----------------------------------------------------------------------------
 // Dead Calling Cards
@@ -1172,7 +1172,7 @@ const char *GetWeaponIDName( int iWeaponID )
 int GetWeaponId( const char *pszWeaponName )
 {
 	// if this doesn't match, you need to add missing weapons to the array
-	COMPILE_TIME_ASSERT( TF_WEAPON_COUNT == ARRAYSIZE( g_aWeaponNames ) );
+	static_assert( TF_WEAPON_COUNT == ARRAYSIZE( g_aWeaponNames ) );
 
 	for ( int iWeapon = 0; iWeapon < ARRAYSIZE( g_aWeaponNames ); ++iWeapon )
 	{
@@ -1190,7 +1190,7 @@ int GetWeaponId( const char *pszWeaponName )
 const char *WeaponIdToAlias( int iWeapon )
 {
 	// if this doesn't match, you need to add missing weapons to the array
-	COMPILE_TIME_ASSERT( TF_WEAPON_COUNT == ARRAYSIZE( g_aWeaponNames ) );
+	static_assert( TF_WEAPON_COUNT == ARRAYSIZE( g_aWeaponNames ) );
 
 	if ( ( iWeapon >= ARRAYSIZE( g_aWeaponNames ) ) || ( iWeapon < 0 ) )
 		return NULL;
@@ -1337,7 +1337,7 @@ CObjectInfo g_ObjectInfos[OBJ_LAST] =
 	CObjectInfo( "OBJ_SENTRYGUN" ),
 	CObjectInfo( "OBJ_ATTACHMENT_SAPPER" ),
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_ObjectInfos ) == OBJ_LAST );
+static_assert( ARRAYSIZE( g_ObjectInfos ) == OBJ_LAST );
 
 //-----------------------------------------------------------------------------
 // Purpose:
@@ -1927,7 +1927,7 @@ const char *g_pszCompetitiveMedalImages[] =
 	"competitive/competitive_coin_silver",
 	"competitive/competitive_coin_gold",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_pszCompetitiveMedalImages ) == StatMedal_Max );
+static_assert( ARRAYSIZE( g_pszCompetitiveMedalImages ) == StatMedal_Max );
 
 #endif // TF_CLIENT_DLL
 
@@ -1966,8 +1966,8 @@ static const char *s_pszRuneIcons[2][RUNE_TYPES_MAX] =
 		"powerup_icon_supernova_blue",
 	}
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszRuneIcons[0] ) == RUNE_TYPES_MAX );
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszRuneIcons[1] ) == RUNE_TYPES_MAX );
+static_assert( ARRAYSIZE( s_pszRuneIcons[0] ) == RUNE_TYPES_MAX );
+static_assert( ARRAYSIZE( s_pszRuneIcons[1] ) == RUNE_TYPES_MAX );
 
 const char *GetPowerupIconName( RuneTypes_t type, int iTeam )
 {

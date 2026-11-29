@@ -1080,21 +1080,21 @@ public:
 	void FunctionCheck( void *pFunction, const char *name );
 	ENTITYFUNCPTR TouchSet( ENTITYFUNCPTR func, char *name ) 
 	{ 
-		COMPILE_TIME_ASSERT( sizeof(func) == ENTITYFUNCPTR_SIZE );
+		static_assert( sizeof(func) == ENTITYFUNCPTR_SIZE );
 		m_pfnTouch = func; 
 		FunctionCheck( *(reinterpret_cast<void **>(&m_pfnTouch)), name ); 
 		return func;
 	}
 	USEPTR	UseSet( USEPTR func, char *name ) 
 	{ 
-		COMPILE_TIME_ASSERT( sizeof(func) == ENTITYFUNCPTR_SIZE );
+		static_assert( sizeof(func) == ENTITYFUNCPTR_SIZE );
 		m_pfnUse = func; 
 		FunctionCheck( *(reinterpret_cast<void **>(&m_pfnUse)), name ); 
 		return func;
 	}
 	ENTITYFUNCPTR	BlockedSet( ENTITYFUNCPTR func, char *name ) 
 	{ 
-		COMPILE_TIME_ASSERT( sizeof(func) == ENTITYFUNCPTR_SIZE );
+		static_assert( sizeof(func) == ENTITYFUNCPTR_SIZE );
 		m_pfnBlocked = func; 
 		FunctionCheck( *(reinterpret_cast<void **>(&m_pfnBlocked)), name ); 
 		return func;
@@ -1102,7 +1102,7 @@ public:
 	template <typename T>
 	void			SetMoveDone( T func )
 	{
-		//COMPILE_TIME_ASSERT( IsSame<T, std::nullptr_t>::value || sizeof(func) == ENTITYFUNCPTR_SIZE );
+		//static_assert( IsSame<T, std::nullptr_t>::value || sizeof(func) == ENTITYFUNCPTR_SIZE );
 		m_pfnMoveDone = static_cast<BASEPTR>(func);
 		FunctionCheck( *(reinterpret_cast<void **>(&m_pfnMoveDone)), "BaseMoveFunc" );
 	}
