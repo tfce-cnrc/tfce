@@ -212,7 +212,7 @@ public:
 
 protected:
 	// Can't copy this unless we explicitly do it!
-	CUtlVector( CUtlVector const& vec ) { Assert(0); }
+	CUtlVector( CUtlVector const& vec ) = delete;
 
 	// Grows the vector
 	void GrowVector( int num = 1 );
