@@ -124,8 +124,8 @@ public:
 
 
 // defines for subsystem ids. each subsystem id uses up one pointer in each leaf
-#define CLSUBSYSTEM_DETAILOBJECTS 0
-#define N_CLSUBSYSTEMS 1
+constexpr int CLSUBSYSTEM_DETAILOBJECTS = 0;
+constexpr int N_CLSUBSYSTEMS = 1;
 
 
 

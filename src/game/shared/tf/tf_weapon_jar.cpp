@@ -81,8 +81,8 @@ END_NETWORK_TABLE()
 LINK_ENTITY_TO_CLASS( tf_projectile_cleaver, CTFProjectile_Cleaver );
 PRECACHE_WEAPON_REGISTER( tf_projectile_cleaver );
 
-#define TF_JAR_LAUNCH_SPEED		1000.f
-#define TF_CLEAVER_LAUNCH_SPEED		7000.f
+constexpr float TF_JAR_LAUNCH_SPEED		= 1000.f;
+constexpr float TF_CLEAVER_LAUNCH_SPEED		= 7000.f;
 #define TF_WEAPON_PEEJAR_MODEL	"models/weapons/c_models/urinejar.mdl"
 #define TF_WEAPON_PEEJAR_MODEL_FESTIVIZED	"models/weapons/c_models/urinejar_festivizer_projectile.mdl"
 #define TF_WEAPON_FESTIVE_PEEJAR_MODEL	"models/weapons/c_models/c_xms_urinejar.mdl"
@@ -981,7 +981,7 @@ CTFProjectile_Cleaver::CTFProjectile_Cleaver()
 }
 
 #ifdef GAME_DLL
-#define FLIGHT_TIME_TO_REDUCE_COOLDOWN	0.5f
+constexpr float FLIGHT_TIME_TO_REDUCE_COOLDOWN	= 0.5f;
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------

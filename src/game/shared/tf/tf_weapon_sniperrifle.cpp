@@ -32,21 +32,21 @@ void ToolFramework_RecordMaterialParams( IMaterial *pMaterial );
 #include "tf_fx.h"
 #endif
 
-#define	TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN		40
-#define TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX		120
-#define TF_WEAPON_SNIPERRIFLE_CHARGE_TIME		3.0f	// Time from when charging starts until full charge
+constexpr int TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN		= 40;
+constexpr int TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX		= 120;
+constexpr float TF_WEAPON_SNIPERRIFLE_CHARGE_TIME		= 3.0f;	// Time from when charging starts until full charge
 #define TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC	( TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX / TF_WEAPON_SNIPERRIFLE_CHARGE_TIME )
-#define TF_WEAPON_SNIPERRIFLE_UNCHARGE_PER_SEC	75.0
-#define TF_WEAPON_SNIPERRIFLE_ZOOM_TIME			0.4f	// Charging starts this long after scoping in
+constexpr double TF_WEAPON_SNIPERRIFLE_UNCHARGE_PER_SEC	= 75.0;
+constexpr float TF_WEAPON_SNIPERRIFLE_ZOOM_TIME			= 0.4f;	// Charging starts this long after scoping in
 
-#define TF_WEAPON_SNIPERRIFLE_DAMAGE_CHARGE_DELAY		0.7f	// Charge only adds damage this long after scoping in
-#define TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME	0.4f
-#define TF_WEAPON_SNIPERRIFLE_JARATE_MIN_TIME			4.f		// Jarate duration from an uncharged shot
-#define TF_WEAPON_SNIPERRIFLE_CLIP_RELOAD_TIME			2.f	// Time to reload the clip of rifles that have one
+constexpr float TF_WEAPON_SNIPERRIFLE_DAMAGE_CHARGE_DELAY		= 0.7f;	// Charge only adds damage this long after scoping in
+constexpr float TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME	= 0.4f;
+constexpr float TF_WEAPON_SNIPERRIFLE_JARATE_MIN_TIME			= 4.f;		// Jarate duration from an uncharged shot
+constexpr float TF_WEAPON_SNIPERRIFLE_CLIP_RELOAD_TIME			= 2.f;	// Time to reload the clip of rifles that have one
 
-#define TF_WEAPON_SNIPERRIFLE_DECAP_MAX_HEADS			3
-#define TF_WEAPON_SNIPERRIFLE_DECAP_BASE_CHARGE_TIME	1.2f	// Charge time without heads, relative to other rifles
-#define TF_WEAPON_SNIPERRIFLE_DECAP_HEAD_CHARGE_TIME	0.3f	// Charge time each head removes, relative to other rifles
+constexpr int TF_WEAPON_SNIPERRIFLE_DECAP_MAX_HEADS			= 3;
+constexpr float TF_WEAPON_SNIPERRIFLE_DECAP_BASE_CHARGE_TIME	= 1.2f;	// Charge time without heads, relative to other rifles
+constexpr float TF_WEAPON_SNIPERRIFLE_DECAP_HEAD_CHARGE_TIME	= 0.3f;	// Charge time each head removes, relative to other rifles
 
 #define SNIPER_DOT_SPRITE_RED		"effects/sniperdot_red.vmt"
 #define SNIPER_DOT_SPRITE_BLUE		"effects/sniperdot_blue.vmt"

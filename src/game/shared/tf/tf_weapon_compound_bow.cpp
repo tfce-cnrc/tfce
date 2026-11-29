@@ -56,7 +56,7 @@ BEGIN_DATADESC( CTFCompoundBow )
 END_DATADESC()
 #endif
 
-#define TF_ARROW_MAX_CHARGE_TIME 5.0f
+constexpr float TF_ARROW_MAX_CHARGE_TIME = 5.0f;
 
 //=============================================================================
 //

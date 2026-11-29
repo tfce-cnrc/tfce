@@ -14,27 +14,27 @@
 #include <KeyValues.h>
 
 // Phys prop spawnflags
-#define SF_PHYSPROP_START_ASLEEP				0x000001
-#define SF_PHYSPROP_DONT_TAKE_PHYSICS_DAMAGE	0x000002		// this prop can't be damaged by physics collisions
-#define SF_PHYSPROP_DEBRIS						0x000004
-#define SF_PHYSPROP_MOTIONDISABLED				0x000008		// motion disabled at startup (flag only valid in spawn - motion can be enabled via input)
-#define	SF_PHYSPROP_TOUCH						0x000010		// can be 'crashed through' by running player (plate glass)
-#define SF_PHYSPROP_PRESSURE					0x000020		// can be broken by a player standing on it
-#define SF_PHYSPROP_ENABLE_ON_PHYSCANNON		0x000040		// enable motion only if the player grabs it with the physcannon
-#define SF_PHYSPROP_NO_ROTORWASH_PUSH			0x000080		// The rotorwash doesn't push these
-#define SF_PHYSPROP_ENABLE_PICKUP_OUTPUT		0x000100		// If set, allow the player to +USE this for the purposes of generating an output
-#define SF_PHYSPROP_PREVENT_PICKUP				0x000200		// If set, prevent +USE/Physcannon pickup of this prop
-#define SF_PHYSPROP_PREVENT_PLAYER_TOUCH_ENABLE	0x000400		// If set, the player will not cause the object to enable its motion when bumped into
-#define SF_PHYSPROP_HAS_ATTACHED_RAGDOLLS		0x000800		// Need to remove attached ragdolls on enable motion/etc
-#define SF_PHYSPROP_FORCE_TOUCH_TRIGGERS		0x001000		// Override normal debris behavior and respond to triggers anyway
-#define SF_PHYSPROP_FORCE_SERVER_SIDE			0x002000		// Force multiplayer physics object to be serverside
-#define SF_PHYSPROP_RADIUS_PICKUP				0x004000		// For Xbox, makes small objects easier to pick up by allowing them to be found 
-#define SF_PHYSPROP_ALWAYS_PICK_UP				0x100000		// Physcannon can always pick this up, no matter what mass or constraints may apply.
-#define SF_PHYSPROP_NO_COLLISIONS				0x200000		// Don't enable collisions on spawn
-#define SF_PHYSPROP_IS_GIB						0x400000		// Limit # of active gibs
+constexpr auto SF_PHYSPROP_START_ASLEEP				= 0x000001;
+constexpr auto SF_PHYSPROP_DONT_TAKE_PHYSICS_DAMAGE	= 0x000002;		// this prop can't be damaged by physics collisions
+constexpr auto SF_PHYSPROP_DEBRIS						= 0x000004;
+constexpr auto SF_PHYSPROP_MOTIONDISABLED				= 0x000008;		// motion disabled at startup (flag only valid in spawn - motion can be enabled via input)
+constexpr auto SF_PHYSPROP_TOUCH						= 0x000010;		// can be 'crashed through' by running player (plate glass)
+constexpr auto SF_PHYSPROP_PRESSURE					= 0x000020;		// can be broken by a player standing on it
+constexpr auto SF_PHYSPROP_ENABLE_ON_PHYSCANNON		= 0x000040;		// enable motion only if the player grabs it with the physcannon
+constexpr auto SF_PHYSPROP_NO_ROTORWASH_PUSH			= 0x000080;		// The rotorwash doesn't push these
+constexpr auto SF_PHYSPROP_ENABLE_PICKUP_OUTPUT		= 0x000100;		// If set, allow the player to +USE this for the purposes of generating an output
+constexpr auto SF_PHYSPROP_PREVENT_PICKUP				= 0x000200;		// If set, prevent +USE/Physcannon pickup of this prop
+constexpr auto SF_PHYSPROP_PREVENT_PLAYER_TOUCH_ENABLE	= 0x000400;		// If set, the player will not cause the object to enable its motion when bumped into
+constexpr auto SF_PHYSPROP_HAS_ATTACHED_RAGDOLLS		= 0x000800;		// Need to remove attached ragdolls on enable motion/etc
+constexpr auto SF_PHYSPROP_FORCE_TOUCH_TRIGGERS		= 0x001000;		// Override normal debris behavior and respond to triggers anyway
+constexpr auto SF_PHYSPROP_FORCE_SERVER_SIDE			= 0x002000;		// Force multiplayer physics object to be serverside
+constexpr auto SF_PHYSPROP_RADIUS_PICKUP				= 0x004000;		// For Xbox, makes small objects easier to pick up by allowing them to be found 
+constexpr auto SF_PHYSPROP_ALWAYS_PICK_UP				= 0x100000;		// Physcannon can always pick this up, no matter what mass or constraints may apply.
+constexpr auto SF_PHYSPROP_NO_COLLISIONS				= 0x200000;		// Don't enable collisions on spawn
+constexpr auto SF_PHYSPROP_IS_GIB						= 0x400000;		// Limit # of active gibs
 
 // Any barrel farther away than this is ignited rather than exploded.
-#define PROP_EXPLOSION_IGNITE_RADIUS			32.0f
+constexpr float PROP_EXPLOSION_IGNITE_RADIUS			= 32.0f;
 
 // ParsePropData returns
 enum
@@ -83,10 +83,10 @@ public:
 	virtual bool	IsAsleep() = 0;
 };
 
-#define PHYSICS_MULTIPLAYER_AUTODETECT	0	// use multiplayer physics mode as defined in model prop data
-#define PHYSICS_MULTIPLAYER_SOLID		1	// soild, pushes player away 
-#define PHYSICS_MULTIPLAYER_NON_SOLID	2	// nonsolid, but pushed by player
-#define PHYSICS_MULTIPLAYER_CLIENTSIDE	3	// Clientside only, nonsolid 	
+constexpr int PHYSICS_MULTIPLAYER_AUTODETECT	= 0;	// use multiplayer physics mode as defined in model prop data
+constexpr int PHYSICS_MULTIPLAYER_SOLID		= 1;	// soild, pushes player away 
+constexpr int PHYSICS_MULTIPLAYER_NON_SOLID	= 2;	// nonsolid, but pushed by player
+constexpr int PHYSICS_MULTIPLAYER_CLIENTSIDE	= 3;	// Clientside only, nonsolid 	
 
 enum mp_break_t
 {

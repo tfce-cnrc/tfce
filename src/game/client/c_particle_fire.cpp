@@ -18,8 +18,8 @@
 // Defines.
 // ------------------------------------------------------------------------- //
 
-#define MAX_FIRE_EMITTERS		128
-#define FIRE_PARTICLE_LIFETIME	2
+constexpr int MAX_FIRE_EMITTERS		= 128;
+constexpr int FIRE_PARTICLE_LIFETIME	= 2;
 
 Vector g_FireSpreadDirection(0,0,1);
 
@@ -45,7 +45,7 @@ FireRamp g_FireRamps[] =
 #define NUM_FIRE_RAMPS	(sizeof(g_FireRamps) / sizeof(g_FireRamps[0]))
 
 
-#define NUM_FIREGRID_OFFSETS	8
+constexpr int NUM_FIREGRID_OFFSETS	= 8;
 Vector g_Offsets[NUM_FIREGRID_OFFSETS] =
 {
 	Vector(-1,-1,-1),

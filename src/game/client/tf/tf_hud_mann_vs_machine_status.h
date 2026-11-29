@@ -27,7 +27,7 @@
 #include "tf_hud_mann_vs_machine_loss.h"
 #include "tf_mann_vs_machine_stats.h"
 
-#define MAX_TANK_PROGRESS_BARS 5
+constexpr int MAX_TANK_PROGRESS_BARS = 5;
 
 //=========================================================
 typedef struct 

@@ -21,11 +21,11 @@
 extern float RemapAngleRange( float startInterval, float endInterval, float value );
 
 
-#define ROLL_CURVE_ZERO		5		// roll less than this is clamped to zero
-#define ROLL_CURVE_LINEAR	45		// roll greater than this is copied out
+constexpr int ROLL_CURVE_ZERO		= 5;		// roll less than this is clamped to zero
+constexpr int ROLL_CURVE_LINEAR	= 45;		// roll greater than this is copied out
 
-#define PITCH_CURVE_ZERO		10	// pitch less than this is clamped to zero
-#define PITCH_CURVE_LINEAR		45	// pitch greater than this is copied out
+constexpr int PITCH_CURVE_ZERO		= 10;	// pitch less than this is clamped to zero
+constexpr int PITCH_CURVE_LINEAR		= 45;	// pitch greater than this is copied out
 									// spline in between
 
 //-----------------------------------------------------------------------------

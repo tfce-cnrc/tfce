@@ -1397,7 +1397,7 @@ static void SpewFileInfo( IBaseFileSystem *pFileSystem, const char *resourceName
 }
 
 // Base construction time in seconds for dispensers and teleporters
-#define OBJECT_UTILITY_BUILD_TIME	15.0f
+constexpr float OBJECT_UTILITY_BUILD_TIME	= 15.0f;
 
 void LoadObjectInfos( IBaseFileSystem *pFileSystem )
 {

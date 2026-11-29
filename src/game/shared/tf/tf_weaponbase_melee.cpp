@@ -55,8 +55,8 @@ extern ConVar tf_weapon_criticals_force_random;
 #endif // _DEBUG
 
 // Movement slow from slow_self_on_holster, the same as the Sandman's
-#define TF_MELEE_HOLSTER_SLOW_AMOUNT	0.5f
-#define TF_MELEE_SWING_RANGE			56
+constexpr float TF_MELEE_HOLSTER_SLOW_AMOUNT	= 0.5f;
+constexpr int TF_MELEE_SWING_RANGE			= 56;
 
 //=============================================================================
 //

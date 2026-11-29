@@ -16,7 +16,7 @@
 #include "ai_moveshoot.h"
 #include "ai_utils.h"
 
-#define CUE_POINT_TOLERANCE (3.0*12.0)
+constexpr auto CUE_POINT_TOLERANCE = (3.0*12.0);
 
 enum RallySelectMethod_t
 {
@@ -46,9 +46,9 @@ enum
 };
 
 // Allow diversion from the assault up to this amount of time after last having an enemy
-#define ASSAULT_DIVERSION_TIME		4
+constexpr int ASSAULT_DIVERSION_TIME		= 4;
 
-#define SF_ASSAULTPOINT_CLEARONARRIVAL	0x00000001
+constexpr auto SF_ASSAULTPOINT_CLEARONARRIVAL	= 0x00000001;
 
 //=============================================================================
 //=============================================================================

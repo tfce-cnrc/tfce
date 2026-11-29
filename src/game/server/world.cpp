@@ -41,7 +41,7 @@ extern void W_Precache(void);
 extern void ActivityList_Free( void );
 extern CUtlMemoryPool g_EntityListPool;
 
-#define SF_DECAL_NOTINDEATHMATCH		2048
+constexpr int SF_DECAL_NOTINDEATHMATCH		= 2048;
 
 class CDecal : public CPointEntity
 {

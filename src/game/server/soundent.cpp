@@ -18,8 +18,8 @@
 //-----------------------------------------------------------------------------
 
 // identifiers passed to functions that can operate on either list, to indicate which list to operate on.
-#define SOUNDLISTTYPE_FREE		1
-#define SOUNDLISTTYPE_ACTIVE	2
+constexpr int SOUNDLISTTYPE_FREE		= 1;
+constexpr int SOUNDLISTTYPE_ACTIVE	= 2;
 
 
 

@@ -40,16 +40,16 @@ class IPhysicsConstraint;
 class CUserCmd;
 
 // How many times to display altfire hud hints (per weapon)
-#define WEAPON_ALTFIRE_HUD_HINT_COUNT	1
-#define WEAPON_RELOAD_HUD_HINT_COUNT	1
+constexpr int WEAPON_ALTFIRE_HUD_HINT_COUNT	= 1;
+constexpr int WEAPON_RELOAD_HUD_HINT_COUNT	= 1;
 
 //Start with a constraint in place (don't drop to floor)
-#define	SF_WEAPON_START_CONSTRAINED	(1<<0)	
-#define SF_WEAPON_NO_PLAYER_PICKUP	(1<<1)
-#define SF_WEAPON_NO_PHYSCANNON_PUNT (1<<2)
+constexpr auto SF_WEAPON_START_CONSTRAINED	= (1<<0);
+constexpr auto SF_WEAPON_NO_PLAYER_PICKUP	= (1<<1);
+constexpr auto SF_WEAPON_NO_PHYSCANNON_PUNT = (1<<2);
 
 //Percent
-#define	CLIP_PERC_THRESHOLD		0.75f	
+constexpr float CLIP_PERC_THRESHOLD		= 0.75f;
 
 // Put this in your derived class definition to declare it's activity table
 // UNDONE: Cascade these?

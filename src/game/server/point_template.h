@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#define MAX_NUM_TEMPLATES		16
+constexpr int MAX_NUM_TEMPLATES		= 16;
 
 struct template_t
 {

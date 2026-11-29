@@ -15,8 +15,8 @@
 #include "glow_overlay.h"
 
 //JDW: For now we're clamping this value
-#define	EXPLOSION_FORCE_MAX	2
-#define	EXPLOSION_FORCE_MIN	2
+constexpr int EXPLOSION_FORCE_MAX	= 2;
+constexpr int EXPLOSION_FORCE_MIN	= 2;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

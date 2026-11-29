@@ -44,23 +44,23 @@
 
 
 
-#define	FIRE_HEIGHT				256.0f
+constexpr float FIRE_HEIGHT				= 256.0f;
 #define FIRE_SCALE_FROM_SIZE(firesize)		(firesize * (1/FIRE_HEIGHT))
 
-#define	FIRE_MAX_GROUND_OFFSET	24.0f	//(2 feet)
+constexpr float FIRE_MAX_GROUND_OFFSET	= 24.0f;	//(2 feet)
 
-#define	DEFAULT_ATTACK_TIME	4.0f
-#define	DEFAULT_DECAY_TIME	8.0f
+constexpr float DEFAULT_ATTACK_TIME	= 4.0f;
+constexpr float DEFAULT_DECAY_TIME	= 8.0f;
 
 // UNDONE: This shouldn't be constant but depend on specific fire
-#define	FIRE_WIDTH				128
+constexpr int FIRE_WIDTH				= 128;
 #define	FIRE_MINS				Vector(-20,-20,0 )   // Sould be FIRE_WIDTH in size
 #define FIRE_MAXS				Vector( 20, 20,20)	 // Sould be FIRE_WIDTH in size
-#define FIRE_SPREAD_DAMAGE_MULTIPLIER 2.0
+constexpr double FIRE_SPREAD_DAMAGE_MULTIPLIER = 2.0;
 
-#define FIRE_MAX_HEAT_LEVEL		64.0f
-#define	FIRE_NORMAL_ATTACK_TIME	20.0f
-#define FIRE_THINK_INTERVAL		0.1
+constexpr float FIRE_MAX_HEAT_LEVEL		= 64.0f;
+constexpr float FIRE_NORMAL_ATTACK_TIME	= 20.0f;
+constexpr double FIRE_THINK_INTERVAL		= 0.1;
 
 ConVar fire_maxabsorb( "fire_maxabsorb", "50" );
 ConVar fire_absorbrate( "fire_absorbrate", "3" );
@@ -1213,9 +1213,9 @@ bool CFire::GoOut()
 // cannot put out
 //==================================================
 
-#define FIRESOURCE_THINK_TIME		0.25		// seconds to 
+constexpr double FIRESOURCE_THINK_TIME		= 0.25;		// seconds to 
 
-#define SF_FIRESOURCE_START_ON		0x0001
+constexpr auto SF_FIRESOURCE_START_ON		= 0x0001;
 
 class CEnvFireSource : public CBaseEntity
 {
@@ -1306,7 +1306,7 @@ void CEnvFireSource::InputDisable( inputdata_t &inputdata )
 //==================================================
 // CEnvFireSensor detects changes in heat
 //==================================================
-#define SF_FIRESENSOR_START_ON	1
+constexpr int SF_FIRESENSOR_START_ON	= 1;
 
 class CEnvFireSensor : public CBaseEntity
 {

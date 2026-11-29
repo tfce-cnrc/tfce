@@ -63,8 +63,8 @@ IMPLEMENT_CLIENTCLASS_DT_NOBASE( C_RopeKeyframe, DT_RopeKeyframe, CRopeKeyframe 
 	RecvPropInt( RECVINFO( m_iParentAttachment ) ),
 END_RECV_TABLE()
 
-#define ROPE_IMPULSE_SCALE	20
-#define ROPE_IMPULSE_DECAY	0.95
+constexpr int ROPE_IMPULSE_SCALE	= 20;
+constexpr double ROPE_IMPULSE_DECAY	= 0.95;
 
 static ConVar rope_shake( "rope_shake", "0" );
 static ConVar rope_subdiv( "rope_subdiv", "2", 0, "Rope subdivision amount", true, 0, true, MAX_ROPE_SUBDIVS );
@@ -876,7 +876,7 @@ DECLARE_CLIENT_EFFECT( "ShakeRopes", ShakeRopesCallback );
 // ------------------------------------------------------------------------------------ //
 // C_RopeKeyframe::CPhysicsDelegate
 // ------------------------------------------------------------------------------------ //
-#define WIND_FORCE_FACTOR 10
+constexpr int WIND_FORCE_FACTOR = 10;
 
 void C_RopeKeyframe::CPhysicsDelegate::GetNodeForces( CSimplePhysics::CNode *pNodes, int iNode, Vector *pAccel )
 {

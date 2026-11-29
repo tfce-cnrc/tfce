@@ -115,7 +115,7 @@ enum {
 };
 
 // How many achievements we show in the summary screen.
-#define MAX_SHOWN_ACHIEVEMENTS 6
+constexpr int MAX_SHOWN_ACHIEVEMENTS = 6;
 //=============================================================================
 // HPE_END
 //=============================================================================
@@ -123,7 +123,7 @@ enum {
 
 extern Vector g_TFClassViewVectors[];
 
-#define NO_CLASS_LIMIT -1
+constexpr int NO_CLASS_LIMIT = -1;
 
 enum {
 	STOPWATCH_CAPTURE_TIME_NOT_SET = 0,
@@ -284,8 +284,8 @@ public:
 	}
 };
 
-#define MAX_TEAMGOAL_STRING		256
-#define MAX_TEAMNAME_STRING		6
+constexpr int MAX_TEAMGOAL_STRING		= 256;
+constexpr int MAX_TEAMNAME_STRING		= 6;
 
 class CTFGameRules : public CTeamplayRoundBasedRules
 {

@@ -31,7 +31,7 @@
 #endif
 
 #define ZOOM_CONTEXT		"ZoomContext"
-#define ZOOM_REZOOM_TIME	1.4f
+constexpr float ZOOM_REZOOM_TIME	= 1.4f;
 
 //=============================================================================
 //

@@ -14,7 +14,7 @@
 
 // The server will still send entities through a window even after it opaque 
 // to allow for net lag.
-#define FADE_DIST_BUFFER	10
+constexpr int FADE_DIST_BUFFER	= 10;
 
 
 LINK_ENTITY_TO_CLASS( func_areaportalwindow, CFuncAreaPortalWindow );

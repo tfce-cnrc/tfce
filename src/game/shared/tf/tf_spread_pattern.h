@@ -20,7 +20,7 @@ enum ESpreadDomain
 };
 
 // Largest pattern that can be generated at once.
-#define TF_SPREAD_PATTERN_MAX_POINTS	64
+constexpr int TF_SPREAD_PATTERN_MAX_POINTS	= 64;
 
 //-----------------------------------------------------------------------------
 // Fills pPoints with exactly nPoints random but evenly spaced points inside

@@ -80,7 +80,7 @@ void CBaseFilter::InputTestActivator( inputdata_t &inputdata )
 //
 //   Allows one to filter through mutiple filters
 // ###################################################################
-#define MAX_FILTERS 5
+constexpr int MAX_FILTERS = 5;
 enum filter_t
 {
 	FILTER_AND,
@@ -391,7 +391,7 @@ END_DATADESC()
 //	> CFilterEnemy
 // ###################################################################
 
-#define SF_FILTER_ENEMY_NO_LOSE_AQUIRED	(1<<0)
+constexpr auto SF_FILTER_ENEMY_NO_LOSE_AQUIRED	= (1<<0);
 
 class CFilterEnemy : public CBaseFilter
 {

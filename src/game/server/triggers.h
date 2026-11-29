@@ -131,7 +131,7 @@ extern CUtlVector< CHandle<CTriggerMultiple> >	g_hWeaponFireTriggers;
 // NOTE: This uses vphysics to compute touch events.  It doesn't do a per-frame Touch call, so the 
 // Entity I/O is different from a regular trigger
 //------------------------------------------------------------------------------
-#define SF_VPHYSICS_MOTION_MOVEABLE	0x1000
+constexpr auto SF_VPHYSICS_MOTION_MOVEABLE	= 0x1000;
 
 class CBaseVPhysicsTrigger : public CBaseEntity
 {

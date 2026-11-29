@@ -42,12 +42,12 @@ const float ATTACHED_DAMPING_SCALE = 50.0f;
 //-----------------------------------------------------------------------------
 // Spawnflags
 //-----------------------------------------------------------------------------
-#define	SF_RAGDOLLPROP_DEBRIS		0x0004
-#define SF_RAGDOLLPROP_USE_LRU_RETIREMENT	0x1000
-#define	SF_RAGDOLLPROP_ALLOW_DISSOLVE		0x2000	// Allow this prop to be dissolved
-#define	SF_RAGDOLLPROP_MOTIONDISABLED		0x4000
-#define	SF_RAGDOLLPROP_ALLOW_STRETCH		0x8000
-#define	SF_RAGDOLLPROP_STARTASLEEP			0x10000
+constexpr auto SF_RAGDOLLPROP_DEBRIS		= 0x0004;
+constexpr auto SF_RAGDOLLPROP_USE_LRU_RETIREMENT	= 0x1000;
+constexpr auto SF_RAGDOLLPROP_ALLOW_DISSOLVE		= 0x2000;	// Allow this prop to be dissolved
+constexpr auto SF_RAGDOLLPROP_MOTIONDISABLED		= 0x4000;
+constexpr auto SF_RAGDOLLPROP_ALLOW_STRETCH		= 0x8000;
+constexpr auto SF_RAGDOLLPROP_STARTASLEEP			= 0x10000;
 
 //-----------------------------------------------------------------------------
 // Networking
@@ -1084,7 +1084,7 @@ void CRagdollProp::UpdateNetworkDataFromVPhysics( IPhysicsObject *pPhysics, int 
 //-----------------------------------------------------------------------------
 // Fade out due to the LRU telling it do
 //-----------------------------------------------------------------------------
-#define FADE_OUT_LENGTH 0.5f
+constexpr float FADE_OUT_LENGTH = 0.5f;
 
 void CRagdollProp::FadeOut( float flDelay, float fadeTime ) 
 {

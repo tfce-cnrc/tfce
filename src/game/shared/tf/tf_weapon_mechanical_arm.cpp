@@ -40,7 +40,7 @@ LINK_ENTITY_TO_CLASS( tf_weapon_mechanical_arm, CTFMechanicalArm );
 PRECACHE_WEAPON_REGISTER( tf_weapon_mechanical_arm );
 
 
-#define		AMMO_PER_PROJECTILE_SHOCK		5
+constexpr int AMMO_PER_PROJECTILE_SHOCK		= 5;
 
 const float tf_mecharm_orb_size = 100.f;
 const float tf_mecharm_orb_speed = 700.f;

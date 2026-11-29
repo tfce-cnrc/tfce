@@ -53,8 +53,8 @@
 // Control panels
 #define SCREEN_OVERLAY_MATERIAL "vgui/screens/vgui_overlay"
 
-#define ROPE_HANG_DIST	150
-#define UPGRADE_LEVEL_HEALTH_MULTIPLIER 1.2f
+constexpr int ROPE_HANG_DIST	= 150;
+constexpr float UPGRADE_LEVEL_HEALTH_MULTIPLIER = 1.2f;
 
 #ifdef _DEBUG
 //------------------------------------------------------------------------------
@@ -110,20 +110,20 @@ extern short g_sModelIndexFireball;
 extern ConVar tf_cheapobjects;
 
 // Minimum distance between 2 objects to ensure player movement between them
-#define MINIMUM_OBJECT_SAFE_DISTANCE		100
+constexpr int MINIMUM_OBJECT_SAFE_DISTANCE		= 100;
 
 // Maximum number of a type of objects on a single resource zone
-#define MAX_OBJECTS_PER_ZONE			1
+constexpr int MAX_OBJECTS_PER_ZONE			= 1;
 
 // Time it takes a fully healed object to deteriorate
 ConVar  object_deterioration_time( "object_deterioration_time", "30", 0, "Time it takes for a fully-healed object to deteriorate." );
 
 // Time after taking damage that an object will still drop resources on death
-#define MAX_DROP_TIME_AFTER_DAMAGE			5
+constexpr int MAX_DROP_TIME_AFTER_DAMAGE			= 5;
 
 #define OBJ_BASE_THINK_CONTEXT				"BaseObjectThink"
 
-#define PLASMA_DISABLE_TIME					4
+constexpr int PLASMA_DISABLE_TIME					= 4;
 
 IMPLEMENT_AUTO_LIST( IBaseObjectAutoList );
 
@@ -566,7 +566,7 @@ bool CBaseObject::ClientCommand( CTFPlayer *pSender, const CCommand &args )
 	return false;
 }
 
-#define BASE_OBJECT_THINK_DELAY	0.1
+constexpr double BASE_OBJECT_THINK_DELAY	= 0.1;
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------

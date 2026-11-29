@@ -26,7 +26,7 @@
 
 #endif
 
-#define BASEGRENADE_EXPLOSION_VOLUME	1024
+constexpr int BASEGRENADE_EXPLOSION_VOLUME	= 1024;
 
 class CTakeDamageInfo;
 

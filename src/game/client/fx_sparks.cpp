@@ -291,11 +291,11 @@ void CTrailParticles::SimulateParticles( CParticleSimulateIterator *pIterator )
 // Purpose: Electric spark
 // Input  : &pos - origin point of effect
 //-----------------------------------------------------------------------------
-#define	SPARK_ELECTRIC_SPREAD	0.0f
-#define	SPARK_ELECTRIC_MINSPEED	64.0f
-#define	SPARK_ELECTRIC_MAXSPEED	300.0f
-#define	SPARK_ELECTRIC_GRAVITY	800.0f
-#define	SPARK_ELECTRIC_DAMPEN	0.3f
+constexpr float SPARK_ELECTRIC_SPREAD	= 0.0f;
+constexpr float SPARK_ELECTRIC_MINSPEED	= 64.0f;
+constexpr float SPARK_ELECTRIC_MAXSPEED	= 300.0f;
+constexpr float SPARK_ELECTRIC_GRAVITY	= 800.0f;
+constexpr float SPARK_ELECTRIC_DAMPEN	= 0.3f;
 
 void FX_ElectricSpark( const Vector &pos, int nMagnitude, int nTrailLength, const Vector *vecDir )
 {
@@ -498,11 +498,11 @@ void FX_ElectricSpark( const Vector &pos, int nMagnitude, int nTrailLength, cons
 //			&normal - direction of spark travel
 //-----------------------------------------------------------------------------
 
-#define	METAL_SCRAPE_MINSPEED	128.0f
-#define METAL_SCRAPE_MAXSPEED	512.0f
-#define METAL_SCRAPE_SPREAD		0.3f
-#define METAL_SCRAPE_GRAVITY	800.0f
-#define METAL_SCRAPE_DAMPEN		0.4f
+constexpr float METAL_SCRAPE_MINSPEED	= 128.0f;
+constexpr float METAL_SCRAPE_MAXSPEED	= 512.0f;
+constexpr float METAL_SCRAPE_SPREAD		= 0.3f;
+constexpr float METAL_SCRAPE_GRAVITY	= 800.0f;
+constexpr float METAL_SCRAPE_DAMPEN		= 0.4f;
 
 void FX_MetalScrape( Vector &position, Vector &normal )
 {
@@ -568,11 +568,11 @@ void FX_MetalScrape( Vector &position, Vector &normal )
 // Input  : &position - origin of effect
 //			&normal - normal of the surface struck
 //-----------------------------------------------------------------------------
-#define	METAL_SPARK_SPREAD		0.5f
-#define	METAL_SPARK_MINSPEED	128.0f
-#define	METAL_SPARK_MAXSPEED	512.0f
-#define	METAL_SPARK_GRAVITY		400.0f
-#define	METAL_SPARK_DAMPEN		0.25f
+constexpr float METAL_SPARK_SPREAD		= 0.5f;
+constexpr float METAL_SPARK_MINSPEED	= 128.0f;
+constexpr float METAL_SPARK_MAXSPEED	= 512.0f;
+constexpr float METAL_SPARK_GRAVITY		= 400.0f;
+constexpr float METAL_SPARK_DAMPEN		= 0.25f;
 
 void FX_MetalSpark( const Vector &position, const Vector &direction, const Vector &surfaceNormal, int iScale )
 {
@@ -672,9 +672,9 @@ void FX_MetalSpark( const Vector &position, const Vector &direction, const Vecto
 // Purpose: Spark effect. Nothing but sparks.
 // Input  : &pos - origin point of effect
 //-----------------------------------------------------------------------------
-#define	SPARK_SPREAD	3.0f
-#define	SPARK_GRAVITY	800.0f
-#define	SPARK_DAMPEN	0.3f
+constexpr float SPARK_SPREAD	= 3.0f;
+constexpr float SPARK_GRAVITY	= 800.0f;
+constexpr float SPARK_DAMPEN	= 0.3f;
 
 void FX_Sparks( const Vector &pos, int nMagnitude, int nTrailLength, const Vector &vecDir, float flWidth, float flMinSpeed, float flMaxSpeed, char *pSparkMaterial )
 {
@@ -803,11 +803,11 @@ void FX_Sparks( const Vector &pos, int nMagnitude, int nTrailLength, const Vecto
 // Purpose: Energy splash for plasma/beam weapon impacts
 // Input  : &pos - origin point of effect
 //-----------------------------------------------------------------------------
-#define	ENERGY_SPLASH_SPREAD	0.7f
-#define	ENERGY_SPLASH_MINSPEED	128.0f
-#define	ENERGY_SPLASH_MAXSPEED	160.0f
-#define	ENERGY_SPLASH_GRAVITY	800.0f
-#define	ENERGY_SPLASH_DAMPEN	0.3f
+constexpr float ENERGY_SPLASH_SPREAD	= 0.7f;
+constexpr float ENERGY_SPLASH_MINSPEED	= 128.0f;
+constexpr float ENERGY_SPLASH_MAXSPEED	= 160.0f;
+constexpr float ENERGY_SPLASH_GRAVITY	= 800.0f;
+constexpr float ENERGY_SPLASH_DAMPEN	= 0.3f;
 
 void FX_EnergySplash( const Vector &pos, const Vector &normal, int nFlags )
 {
@@ -901,11 +901,11 @@ void FX_EnergySplash( const Vector &pos, const Vector &normal, int nFlags )
 //			&normal - normal of the surface struck
 //-----------------------------------------------------------------------------
 
-#define	MICRO_EXPLOSION_MINSPEED	100.0f
-#define MICRO_EXPLOSION_MAXSPEED	150.0f
-#define MICRO_EXPLOSION_SPREAD		1.0f
-#define MICRO_EXPLOSION_GRAVITY		0.0f
-#define MICRO_EXPLOSION_DAMPEN		0.4f
+constexpr float MICRO_EXPLOSION_MINSPEED	= 100.0f;
+constexpr float MICRO_EXPLOSION_MAXSPEED	= 150.0f;
+constexpr float MICRO_EXPLOSION_SPREAD		= 1.0f;
+constexpr float MICRO_EXPLOSION_GRAVITY		= 0.0f;
+constexpr float MICRO_EXPLOSION_DAMPEN		= 0.4f;
 
 void FX_MicroExplosion( Vector &position, Vector &normal )
 {
@@ -995,17 +995,17 @@ void FX_MicroExplosion( Vector &position, Vector &normal )
 //-----------------------------------------------------------------------------
 // Purpose: Ugly prototype explosion effect
 //-----------------------------------------------------------------------------
-#define	EXPLOSION_MINSPEED		300.0f
-#define EXPLOSION_MAXSPEED		300.0f
-#define EXPLOSION_SPREAD		0.8f
-#define EXPLOSION_GRAVITY		800.0f
-#define EXPLOSION_DAMPEN		0.4f
+constexpr float EXPLOSION_MINSPEED		= 300.0f;
+constexpr float EXPLOSION_MAXSPEED		= 300.0f;
+constexpr float EXPLOSION_SPREAD		= 0.8f;
+constexpr float EXPLOSION_GRAVITY		= 800.0f;
+constexpr float EXPLOSION_DAMPEN		= 0.4f;
 
-#define	EXPLOSION_FLECK_MIN_SPEED		150.0f
-#define	EXPLOSION_FLECK_MAX_SPEED		350.0f
-#define	EXPLOSION_FLECK_GRAVITY			800.0f
-#define	EXPLOSION_FLECK_DAMPEN			0.3f
-#define	EXPLOSION_FLECK_ANGULAR_SPRAY	0.8f
+constexpr float EXPLOSION_FLECK_MIN_SPEED		= 150.0f;
+constexpr float EXPLOSION_FLECK_MAX_SPEED		= 350.0f;
+constexpr float EXPLOSION_FLECK_GRAVITY			= 800.0f;
+constexpr float EXPLOSION_FLECK_DAMPEN			= 0.3f;
+constexpr float EXPLOSION_FLECK_ANGULAR_SPRAY	= 0.8f;
 
 void FX_Explosion( Vector& origin, Vector& normal, char materialType )
 {

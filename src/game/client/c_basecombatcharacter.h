@@ -21,7 +21,7 @@
 class C_BaseCombatWeapon;
 class C_WeaponCombatShield;
 
-#define BCC_DEFAULT_LOOK_TOWARDS_TOLERANCE 0.9f
+constexpr float BCC_DEFAULT_LOOK_TOWARDS_TOLERANCE = 0.9f;
 
 class C_BaseCombatCharacter : public C_BaseFlex
 {

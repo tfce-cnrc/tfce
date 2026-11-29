@@ -17,15 +17,15 @@
 //
 // Shared Meteor Class
 //
-#define METEOR_INVALID_TIME		-9999.9f
-#define METEOR_PASSIVE_TIME		0.0f
-#define METEOR_MAX_LIFETIME		60.0f
+constexpr float METEOR_INVALID_TIME		= -9999.9f;
+constexpr float METEOR_PASSIVE_TIME		= 0.0f;
+constexpr float METEOR_MAX_LIFETIME		= 60.0f;
 #define METEOR_MIN_SIZE			Vector( -100, -100, -100 )
 #define METEOR_MAX_SIZE			Vector(  100,  100,  100 )
 
-#define METEOR_LOCATION_INVALID		-1
-#define METEOR_LOCATION_WORLD		0
-#define METEOR_LOCATION_SKYBOX		1
+constexpr int METEOR_LOCATION_INVALID		= -1;
+constexpr int METEOR_LOCATION_WORLD		= 0;
+constexpr int METEOR_LOCATION_SKYBOX		= 1;
 
 class CEnvMeteorShared
 {

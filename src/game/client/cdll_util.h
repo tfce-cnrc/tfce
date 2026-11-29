@@ -121,7 +121,7 @@ int			UTIL_EntitiesInSphere( C_BaseEntity **pList, int listMax, const Vector &ce
 int			UTIL_EntitiesAlongRay( C_BaseEntity **pList, int listMax, const Ray_t &ray, int flagMask, int partitionMask = PARTITION_CLIENT_NON_STATIC_EDICTS );
 
 // make this a fixed size so it just sits on the stack
-#define MAX_SPHERE_QUERY	256
+constexpr int MAX_SPHERE_QUERY	= 256;
 class CEntitySphereQuery
 {
 public:

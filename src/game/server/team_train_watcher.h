@@ -20,8 +20,8 @@ class CFuncTrackTrain;
 class CPathTrack;
 class CTeamControlPoint;
 
-#define TEAM_TRAIN_ALERT_DISTANCE	750   // alert is the VO warning
-#define TEAM_TRAIN_ALARM_DISTANCE	200   // alarm is the looping sound played at the control point
+constexpr int TEAM_TRAIN_ALERT_DISTANCE	= 750;   // alert is the VO warning
+constexpr int TEAM_TRAIN_ALARM_DISTANCE	= 200;   // alarm is the looping sound played at the control point
 
 #define TEAM_TRAIN_ALERT			"Announcer.Cart.Warning"
 #define TEAM_TRAIN_FINAL_ALERT		"Announcer.Cart.FinalWarning"
@@ -30,7 +30,7 @@ class CTeamControlPoint;
 
 #define TW_THINK		"CTeamTrainWatcherThink"
 #define TW_ALARM_THINK	"CTeamTrainWatcherAlarmThink"
-#define TW_ALARM_THINK_INTERVAL	8.0
+constexpr double TW_ALARM_THINK_INTERVAL	= 8.0;
 
 // #define TWMASTER_THINK	"CTeamTrainWatcherMasterThink"
 

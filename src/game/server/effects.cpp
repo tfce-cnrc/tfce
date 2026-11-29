@@ -33,11 +33,11 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_FUNNEL_REVERSE			1 // funnel effect repels particles instead of attracting them.
+constexpr int SF_FUNNEL_REVERSE			= 1; // funnel effect repels particles instead of attracting them.
 
-#define	SF_GIBSHOOTER_REPEATABLE	(1<<0)	// allows a gibshooter to be refired
-#define	SF_SHOOTER_FLAMING			(1<<1)	// gib is on fire
-#define SF_SHOOTER_STRICT_REMOVE	(1<<2)	// remove this gib even if it is in the player's view
+constexpr auto SF_GIBSHOOTER_REPEATABLE	= (1<<0);	// allows a gibshooter to be refired
+constexpr auto SF_SHOOTER_FLAMING			= (1<<1);	// gib is on fire
+constexpr auto SF_SHOOTER_STRICT_REMOVE	= (1<<2);	// remove this gib even if it is in the player's view
 
 // UNDONE: This should be client-side and not use TempEnts
 class CBubbling : public CBaseEntity
@@ -99,7 +99,7 @@ END_DATADESC()
 
 
 
-#define SF_BUBBLES_STARTOFF		0x0001
+constexpr auto SF_BUBBLES_STARTOFF		= 0x0001;
 
 void CBubbling::Spawn( void )
 {
@@ -1023,13 +1023,13 @@ BEGIN_DATADESC( CBlood )
 END_DATADESC()
 
 
-#define SF_BLOOD_RANDOM		0x0001
-#define SF_BLOOD_STREAM		0x0002
-#define SF_BLOOD_PLAYER		0x0004
-#define SF_BLOOD_DECAL		0x0008
-#define SF_BLOOD_CLOUD		0x0010
-#define SF_BLOOD_DROPS		0x0020
-#define SF_BLOOD_GORE		0x0040
+constexpr auto SF_BLOOD_RANDOM		= 0x0001;
+constexpr auto SF_BLOOD_STREAM		= 0x0002;
+constexpr auto SF_BLOOD_PLAYER		= 0x0004;
+constexpr auto SF_BLOOD_DECAL		= 0x0008;
+constexpr auto SF_BLOOD_CLOUD		= 0x0010;
+constexpr auto SF_BLOOD_DROPS		= 0x0020;
+constexpr auto SF_BLOOD_GORE		= 0x0040;
 
 
 //-----------------------------------------------------------------------------
@@ -1602,8 +1602,8 @@ void CEnvWind::WindThink( void )
 // CEmbers
 //==================================================
 
-#define	bitsSF_EMBERS_START_ON	0x00000001
-#define	bitsSF_EMBERS_TOGGLE	0x00000002
+constexpr auto bitsSF_EMBERS_START_ON	= 0x00000001;
+constexpr auto bitsSF_EMBERS_TOGGLE	= 0x00000002;
 
 // UNDONE: This is a brush effect-in-volume entity, move client side.
 class CEmbers : public CBaseEntity
@@ -1885,8 +1885,8 @@ void CEnvMuzzleFlash::InputFire( inputdata_t &inputdata )
 //=========================================================
 // Splash!
 //=========================================================
-#define SF_ENVSPLASH_FINDWATERSURFACE	0x00000001
-#define SF_ENVSPLASH_DIMINISH			0x00000002
+constexpr auto SF_ENVSPLASH_FINDWATERSURFACE	= 0x00000001;
+constexpr auto SF_ENVSPLASH_DIMINISH			= 0x00000002;
 class CEnvSplash : public CPointEntity
 {
 	DECLARE_CLASS( CEnvSplash, CPointEntity );
@@ -1914,7 +1914,7 @@ LINK_ENTITY_TO_CLASS( env_splash, CEnvSplash );
 // Purpose:
 // Input  : &inputdata -
 //-----------------------------------------------------------------------------
-#define SPLASH_MAX_DEPTH	120.0f
+constexpr float SPLASH_MAX_DEPTH	= 120.0f;
 void CEnvSplash::InputSplash( inputdata_t &inputdata )
 {
 	CEffectData	data;
@@ -2317,8 +2317,8 @@ BEGIN_DATADESC( CEnvViewPunch )
 
 END_DATADESC()
 
-#define SF_PUNCH_EVERYONE	0x0001		// Don't check radius
-#define SF_PUNCH_IN_AIR		0x0002		// Punch players in air
+constexpr auto SF_PUNCH_EVERYONE	= 0x0001;		// Don't check radius
+constexpr auto SF_PUNCH_IN_AIR		= 0x0002;		// Punch players in air
 
 
 //-----------------------------------------------------------------------------

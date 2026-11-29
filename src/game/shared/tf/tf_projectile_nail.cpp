@@ -43,12 +43,12 @@ PRECACHE_REGISTER_FN(PrecacheSyringe);
 //-----------------------------------------------------------------------------
 // CTFProjectile_Syringe
 //-----------------------------------------------------------------------------
-#define SYRINGE_GRAVITY		0.3f
+constexpr float SYRINGE_GRAVITY		= 0.3f;
 
 // Syringes launch fast and slow down to a cruising speed
-#define SYRINGE_VELOCITY_START	1400.0f
-#define SYRINGE_VELOCITY_END	900.0f
-#define SYRINGE_SLOWDOWN_TIME	1.0f
+constexpr float SYRINGE_VELOCITY_START	= 1400.0f;
+constexpr float SYRINGE_VELOCITY_END	= 900.0f;
+constexpr float SYRINGE_SLOWDOWN_TIME	= 1.0f;
 
 // Same for the server projectile and the one clients see
 #define SYRINGE_SOLID_MASK		( MASK_SOLID | CONTENTS_HITBOX | CONTENTS_REDTEAM | CONTENTS_BLUETEAM )

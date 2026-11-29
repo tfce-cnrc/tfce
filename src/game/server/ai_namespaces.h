@@ -14,7 +14,7 @@ class CStringRegistry;
 #pragma once
 #endif
 
-#define MAX_STRING_INDEX 9999
+constexpr int MAX_STRING_INDEX = 9999;
 const int GLOBAL_IDS_BASE = 1000000000; // decimal for debugging readability
 
 //-----------------------------------------------------------------------------

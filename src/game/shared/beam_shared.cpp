@@ -26,7 +26,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define BEAM_DEFAULT_HALO_SCALE		10
+constexpr int BEAM_DEFAULT_HALO_SCALE		= 10;
 
 #if !defined( CLIENT_DLL )
 // Lightning target, just alias landmark

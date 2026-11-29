@@ -36,10 +36,10 @@ extern ConVar developer;	// developer mode
 //-----------------------------------------------------------------------------
 // Language IDs.
 //-----------------------------------------------------------------------------
-#define LANGUAGE_ENGLISH				0
-#define LANGUAGE_GERMAN					1
-#define LANGUAGE_FRENCH					2
-#define LANGUAGE_BRITISH				3
+constexpr int LANGUAGE_ENGLISH				= 0;
+constexpr int LANGUAGE_GERMAN					= 1;
+constexpr int LANGUAGE_FRENCH					= 2;
+constexpr int LANGUAGE_BRITISH				= 3;
 
 
 //-----------------------------------------------------------------------------

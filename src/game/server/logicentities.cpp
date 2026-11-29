@@ -25,7 +25,7 @@ extern CServerGameDLL g_ServerGameDLL;
 // Purpose: An entity that acts as a container for game scripts.
 //-----------------------------------------------------------------------------
 
-#define MAX_SCRIPT_GROUP 16
+constexpr int MAX_SCRIPT_GROUP = 16;
 
 class CLogicScript : public CPointEntity
 {
@@ -1210,7 +1210,7 @@ int CEnvGlobal::DrawDebugTextOverlays(void)
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-#define MS_MAX_TARGETS 32
+constexpr int MS_MAX_TARGETS = 32;
 
 const int SF_MULTI_INIT	= 1;
 
@@ -1780,7 +1780,7 @@ void CMathCounter::UpdateOutValue(CBaseEntity *pActivator, float fNewValue)
 //
 //			This can also be used to fire a random output from a set of outputs.
 //-----------------------------------------------------------------------------
-#define MAX_LOGIC_CASES 16
+constexpr int MAX_LOGIC_CASES = 16;
 
 class CLogicCase : public CLogicalEntity
 {
@@ -2628,7 +2628,7 @@ LINK_ENTITY_TO_CLASS( logic_collision_pair, CLogicCollisionPair );
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-#define MAX_LOGIC_BRANCH_NAMES 16
+constexpr int MAX_LOGIC_BRANCH_NAMES = 16;
 
 class CLogicBranchList : public CLogicalEntity
 {

@@ -22,9 +22,9 @@
 #include "tier0/memdbgon.h"
 
 // Minimum time between leader nags
-#define LEAD_NAG_TIME		3.0
+constexpr double LEAD_NAG_TIME		= 3.0;
 
-#define LEAD_MIN_RETRIEVEDIST_OFFSET		24
+constexpr int LEAD_MIN_RETRIEVEDIST_OFFSET		= 24;
 
 //-----------------------------------------------------------------------------
 // class CAI_LeadBehavior

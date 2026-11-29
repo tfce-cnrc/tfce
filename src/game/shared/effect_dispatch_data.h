@@ -30,12 +30,12 @@
 #endif
 
 // NOTE: These flags are specifically *not* networked; so it's placed above the max effect flag bits
-#define EFFECTDATA_NO_RECORD 0x80000000
+constexpr auto EFFECTDATA_NO_RECORD = 0x80000000;
 
-#define MAX_EFFECT_FLAG_BITS 8
+constexpr int MAX_EFFECT_FLAG_BITS = 8;
 
-#define CUSTOM_COLOR_CP1		9
-#define CUSTOM_COLOR_CP2		10
+constexpr int CUSTOM_COLOR_CP1		= 9;
+constexpr int CUSTOM_COLOR_CP2		= 10;
 
 // This is the class that holds whatever data we're sending down to the client to make the effect.
 class CEffectData
@@ -129,7 +129,7 @@ private:
 };
 
 
-#define MAX_EFFECT_DISPATCH_STRING_BITS	10
+constexpr int MAX_EFFECT_DISPATCH_STRING_BITS	= 10;
 #define MAX_EFFECT_DISPATCH_STRINGS		( 1 << MAX_EFFECT_DISPATCH_STRING_BITS )
 
 #ifdef CLIENT_DLL

@@ -14,11 +14,11 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_ENTMAKER_AUTOSPAWN				0x0001
-#define SF_ENTMAKER_WAITFORDESTRUCTION		0x0002
-#define SF_ENTMAKER_IGNOREFACING			0x0004
-#define SF_ENTMAKER_CHECK_FOR_SPACE			0x0008
-#define SF_ENTMAKER_CHECK_PLAYER_LOOKING	0x0010
+constexpr auto SF_ENTMAKER_AUTOSPAWN				= 0x0001;
+constexpr auto SF_ENTMAKER_WAITFORDESTRUCTION		= 0x0002;
+constexpr auto SF_ENTMAKER_IGNOREFACING			= 0x0004;
+constexpr auto SF_ENTMAKER_CHECK_FOR_SPACE			= 0x0008;
+constexpr auto SF_ENTMAKER_CHECK_PLAYER_LOOKING	= 0x0010;
 
 
 //-----------------------------------------------------------------------------

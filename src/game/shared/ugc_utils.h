@@ -39,7 +39,7 @@ bool    UGC_SetFileTime( const char *pFileRelativePath, RTime32 uTimestamp );
 
 // Simulates stalling of the file IO for testing
 // #define FILEREQUEST_IO_STALL
-#define FILEREQUEST_IO_STALL_DELAY	1.0f // Seconds
+constexpr float FILEREQUEST_IO_STALL_DELAY	= 1.0f; // Seconds
 
 enum UGCFileRequestStatus_t
 {

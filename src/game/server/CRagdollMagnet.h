@@ -10,7 +10,7 @@
 #ifndef CRAGDOLLMAGNET_H
 #define CRAGDOLLMAGNET_H
 
-#define SF_RAGDOLLMAGNET_BAR	0x00000002	// this is a bar magnet.
+constexpr auto SF_RAGDOLLMAGNET_BAR	= 0x00000002;	// this is a bar magnet.
 
 class CRagdollMagnet : public CPointEntity
 {

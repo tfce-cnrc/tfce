@@ -27,13 +27,13 @@ class CBoneAccessor;
 #include "bone_accessor.h"
 
 // UNDONE: Remove and make dynamic?
-#define RAGDOLL_MAX_ELEMENTS	24
-#define RAGDOLL_INDEX_BITS		5			// NOTE 1<<RAGDOLL_INDEX_BITS >= RAGDOLL_MAX_ELEMENTS
+constexpr int RAGDOLL_MAX_ELEMENTS	= 24;
+constexpr int RAGDOLL_INDEX_BITS		= 5;			// NOTE 1<<RAGDOLL_INDEX_BITS >= RAGDOLL_MAX_ELEMENTS
 
-#define CORE_DISSOLVE_FADE_START 0.2f
-#define CORE_DISSOLVE_MODEL_FADE_START 0.1f
-#define CORE_DISSOLVE_MODEL_FADE_LENGTH 0.05f
-#define CORE_DISSOLVE_FADEIN_LENGTH 0.1f
+constexpr float CORE_DISSOLVE_FADE_START = 0.2f;
+constexpr float CORE_DISSOLVE_MODEL_FADE_START = 0.1f;
+constexpr float CORE_DISSOLVE_MODEL_FADE_LENGTH = 0.05f;
+constexpr float CORE_DISSOLVE_FADEIN_LENGTH = 0.1f;
 
 struct ragdollelement_t
 {

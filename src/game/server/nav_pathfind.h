@@ -495,10 +495,10 @@ inline void AddAreaToOpenList( CNavArea *area, CNavArea *parent, const Vector &s
 /****************************************************************
  * DEPRECATED: Use filter-based SearchSurroundingAreas below
  ****************************************************************/
-#define INCLUDE_INCOMING_CONNECTIONS	0x1
-#define INCLUDE_BLOCKED_AREAS			0x2
-#define EXCLUDE_OUTGOING_CONNECTIONS	0x4
-#define EXCLUDE_ELEVATORS				0x8
+constexpr auto INCLUDE_INCOMING_CONNECTIONS	= 0x1;
+constexpr auto INCLUDE_BLOCKED_AREAS			= 0x2;
+constexpr auto EXCLUDE_OUTGOING_CONNECTIONS	= 0x4;
+constexpr auto EXCLUDE_ELEVATORS				= 0x8;
 template < typename Functor >
 void SearchSurroundingAreas( CNavArea *startArea, const Vector &startPos, Functor &func, float maxRange = -1.0f, unsigned int options = 0, int teamID = TEAM_ANY )
 {

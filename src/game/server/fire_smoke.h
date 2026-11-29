@@ -16,8 +16,8 @@
 //==================================================
 
 //NOTENOTE: Reserved for all descendants
-#define	bitsFIRE_NONE	0x00000000
-#define	bitsFIRE_ACTIVE	0x00000001
+constexpr auto bitsFIRE_NONE	= 0x00000000;
+constexpr auto bitsFIRE_ACTIVE	= 0x00000001;
 
 class CBaseFire : public CBaseEntity
 {
@@ -44,10 +44,10 @@ public:
 //==================================================
 
 //NOTENOTE: Mirrored in cl_dll/c_fire_smoke.cpp
-#define	bitsFIRESMOKE_SMOKE					0x00000002
-#define	bitsFIRESMOKE_SMOKE_COLLISION		0x00000004
-#define	bitsFIRESMOKE_GLOW					0x00000008
-#define	bitsFIRESMOKE_VISIBLE_FROM_ABOVE	0x00000010
+constexpr auto bitsFIRESMOKE_SMOKE					= 0x00000002;
+constexpr auto bitsFIRESMOKE_SMOKE_COLLISION		= 0x00000004;
+constexpr auto bitsFIRESMOKE_GLOW					= 0x00000008;
+constexpr auto bitsFIRESMOKE_VISIBLE_FROM_ABOVE	= 0x00000010;
 
 class CFireSmoke : public CBaseFire
 {

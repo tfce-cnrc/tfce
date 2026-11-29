@@ -283,10 +283,10 @@ private:
 };
 
 
-#define EXC_SIDE_TOP		0
-#define EXC_SIDE_RIGHT		1
-#define EXC_SIDE_BOTTOM		2
-#define EXC_SIDE_LEFT		3
+constexpr int EXC_SIDE_TOP		= 0;
+constexpr int EXC_SIDE_RIGHT		= 1;
+constexpr int EXC_SIDE_BOTTOM		= 2;
+constexpr int EXC_SIDE_LEFT		= 3;
 
 //-----------------------------------------------------------------------------
 // Purpose: A small callout arrow that's created by a CExplanationPopup to

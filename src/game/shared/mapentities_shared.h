@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#define MAPKEY_MAXLENGTH	2048
+constexpr int MAPKEY_MAXLENGTH	= 2048;
 
 
 //-----------------------------------------------------------------------------

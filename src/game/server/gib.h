@@ -20,9 +20,9 @@
 
 extern CBaseEntity *CreateRagGib( const char *szModel, const Vector &vecOrigin, const QAngle &vecAngles, const Vector &vecForce, float flFadeTime = 0.0, bool bShouldIgnite = false );
 
-#define GERMAN_GIB_COUNT		4
-#define	HUMAN_GIB_COUNT			6
-#define ALIEN_GIB_COUNT			4
+constexpr int GERMAN_GIB_COUNT		= 4;
+constexpr int HUMAN_GIB_COUNT			= 6;
+constexpr int ALIEN_GIB_COUNT			= 4;
 
 enum GibType_e
 {

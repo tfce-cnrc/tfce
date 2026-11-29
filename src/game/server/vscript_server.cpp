@@ -1696,7 +1696,7 @@ static bool Script_StringToFile( const char *pszFileName, const char *pszTmp )
 	return true;
 }
 
-#define FILE_TO_STRING_BUF_SIZE 16384
+constexpr int FILE_TO_STRING_BUF_SIZE = 16384;
 static char fileReadBuf[ FILE_TO_STRING_BUF_SIZE + 1 ];
 static const char *Script_FileToString( const char *pszFileName )
 {

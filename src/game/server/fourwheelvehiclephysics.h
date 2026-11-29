@@ -18,7 +18,7 @@
 #include "vehicle_sounds.h"
 
 // in/sec to miles/hour
-#define INS2MPH_SCALE	( 3600 * (1/5280.0f) * (1/12.0f) )
+constexpr auto INS2MPH_SCALE	= ( 3600 * (1/5280.0f) * (1/12.0f) );
 #define INS2MPH(x)		( (x) * INS2MPH_SCALE )
 #define MPH2INS(x)		( (x) * (1/INS2MPH_SCALE) )
 
@@ -209,10 +209,10 @@ inline void CFourWheelVehiclePhysics::SetOuter( CBaseAnimating *pOuter, CFourWhe
 
 float RemapAngleRange( float startInterval, float endInterval, float value );
 
-#define ROLL_CURVE_ZERO		5		// roll less than this is clamped to zero
-#define ROLL_CURVE_LINEAR	45		// roll greater than this is copied out
+constexpr int ROLL_CURVE_ZERO		= 5;		// roll less than this is clamped to zero
+constexpr int ROLL_CURVE_LINEAR	= 45;		// roll greater than this is copied out
 
-#define PITCH_CURVE_ZERO		10	// pitch less than this is clamped to zero
-#define PITCH_CURVE_LINEAR		45	// pitch greater than this is copied out
+constexpr int PITCH_CURVE_ZERO		= 10;	// pitch less than this is clamped to zero
+constexpr int PITCH_CURVE_LINEAR		= 45;	// pitch greater than this is copied out
 
 #endif // FOUR_WHEEL_VEHICLE_PHYSICS_H

@@ -11,8 +11,8 @@
 #pragma once
 #endif
 
-#define TF_MAX_GRENADES			4
-#define TF_MAX_FILENAME_LENGTH	128
+constexpr int TF_MAX_GRENADES			= 4;
+constexpr int TF_MAX_FILENAME_LENGTH	= 128;
 
 //-----------------------------------------------------------------------------
 // Purpose:  Displays weapon ammo data

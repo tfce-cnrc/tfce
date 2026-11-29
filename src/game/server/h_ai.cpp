@@ -12,10 +12,10 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define		NUM_LATERAL_CHECKS		13  // how many checks are made on each side of a NPC looking for lateral cover
-#define		NUM_LATERAL_LOS_CHECKS		6  // how many checks are made on each side of a NPC looking for lateral cover
+constexpr int NUM_LATERAL_CHECKS		= 13;  // how many checks are made on each side of a NPC looking for lateral cover
+constexpr int NUM_LATERAL_LOS_CHECKS		= 6;  // how many checks are made on each side of a NPC looking for lateral cover
 
-#define		TOSS_HEIGHT_MAX		300 // altitude of initial trace done to see how high something can be tossed
+constexpr int TOSS_HEIGHT_MAX		= 300; // altitude of initial trace done to see how high something can be tossed
 
 //float flRandom = random->RandomFloat(0,1);
 

@@ -18,7 +18,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	OLD_EXPLOSION	0
+constexpr int OLD_EXPLOSION	= 0;
 
 
 // Enumator class for ragdolls being affected by explosive forces

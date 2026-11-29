@@ -141,11 +141,11 @@ void GetColorForSurface( trace_t *trace, Vector *color )
 //-----------------------------------------------------------------------------
 // This does the actual debris flecks
 //-----------------------------------------------------------------------------
-#define	FLECK_MIN_SPEED		64.0f
-#define	FLECK_MAX_SPEED		128.0f
-#define	FLECK_GRAVITY		800.0f
-#define	FLECK_DAMPEN		0.3f
-#define	FLECK_ANGULAR_SPRAY	0.6f
+constexpr float FLECK_MIN_SPEED		= 64.0f;
+constexpr float FLECK_MAX_SPEED		= 128.0f;
+constexpr float FLECK_GRAVITY		= 800.0f;
+constexpr float FLECK_DAMPEN		= 0.3f;
+constexpr float FLECK_ANGULAR_SPRAY	= 0.6f;
 
 //
 // PC ONLY!
@@ -350,13 +350,13 @@ void FX_DebrisFlecks( const Vector& origin, trace_t *tr, char materialType, int 
 	AddSimpleParticle( &newParticle, g_Mat_DustPuff[0] );
 }
 
-#define	GLASS_SHARD_MIN_LIFE	2.5f
-#define	GLASS_SHARD_MAX_LIFE	5.0f
-#define	GLASS_SHARD_NOISE		0.8
-#define	GLASS_SHARD_GRAVITY		800
-#define	GLASS_SHARD_DAMPING		0.3
-#define	GLASS_SHARD_MIN_SPEED	1
-#define	GLASS_SHARD_MAX_SPEED	300
+constexpr float GLASS_SHARD_MIN_LIFE	= 2.5f;
+constexpr float GLASS_SHARD_MAX_LIFE	= 5.0f;
+constexpr double GLASS_SHARD_NOISE		= 0.8;
+constexpr int GLASS_SHARD_GRAVITY		= 800;
+constexpr double GLASS_SHARD_DAMPING		= 0.3;
+constexpr int GLASS_SHARD_MIN_SPEED	= 1;
+constexpr int GLASS_SHARD_MAX_SPEED	= 300;
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -636,9 +636,9 @@ void FX_AntlionImpact( const Vector &pos, trace_t *trace )
 // Input  : &pos - 
 //			&dir - 
 //-----------------------------------------------------------------------------
-#define NUM_BUG_BLOOD	32
-#define NUM_BUG_BLOOD2	16
-#define NUM_BUG_SPLATS	16
+constexpr int NUM_BUG_BLOOD	= 32;
+constexpr int NUM_BUG_BLOOD2	= 16;
+constexpr int NUM_BUG_SPLATS	= 16;
 void FX_BugBlood( Vector &pos, Vector &dir, Vector &vWorldMins, Vector &vWorldMaxs )
 {
 	VPROF_BUDGET( "FX_BugBlood", VPROF_BUDGETGROUP_PARTICLE_RENDERING );

@@ -24,7 +24,7 @@ struct ClassDetails_t
 extern ClassDetails_t g_PerClassStatDetails[15];
 
 #define MAKESTATFLAG(x)	( 1 << x )
-#define ALL_CLASSES		0xFFFFFFFF
+constexpr auto ALL_CLASSES		= 0xFFFFFFFF;
 
 class CTFStatsSummaryPanel : public vgui::EditablePanel, public CGameEventListener
 {

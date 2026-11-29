@@ -20,7 +20,7 @@
 #include "tier0/memdbgon.h"
 
 // Simultaneous message limit
-#define MAX_TEXTMESSAGE_CHARS 2048
+constexpr int MAX_TEXTMESSAGE_CHARS = 2048;
 
 //-----------------------------------------------------------------------------
 // Purpose: For rendering the Titles.txt characters to the screen from the HUD

@@ -189,9 +189,9 @@ BEGIN_PREDICTION_DATA( CWeaponMedigun  )
 END_PREDICTION_DATA()
 #endif
 
-#define PARTICLE_PATH_VEL				140.0
-#define NUM_PATH_PARTICLES_PER_SEC		300.0f
-#define NUM_MEDIGUN_PATH_POINTS		8
+constexpr double PARTICLE_PATH_VEL				= 140.0;
+constexpr float NUM_PATH_PARTICLES_PER_SEC		= 300.0f;
+constexpr int NUM_MEDIGUN_PATH_POINTS		= 8;
 
 
 extern ConVar tf_max_health_boost;

@@ -8,12 +8,12 @@
 #include "c_playerattachedmodel.h"
 
 // Todo: Turn these all into parameters
-#define PAM_ANIMATE_TIME		0.075
-#define PAM_ROTATE_TIME			0.075
+constexpr double PAM_ANIMATE_TIME		= 0.075;
+constexpr double PAM_ROTATE_TIME			= 0.075;
 
-#define PAM_SCALE_SPEED			7
-#define PAM_MAX_SCALE			3
-#define PAM_SPIN_SPEED			360
+constexpr int PAM_SCALE_SPEED			= 7;
+constexpr int PAM_MAX_SCALE			= 3;
+constexpr int PAM_SPIN_SPEED			= 360;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

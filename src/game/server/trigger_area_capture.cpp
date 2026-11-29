@@ -296,7 +296,7 @@ void CTriggerAreaCapture::AreaTouch( CBaseEntity *pOther )
 
 ConVar mp_simulatemultiplecappers( "mp_simulatemultiplecappers", "1", FCVAR_CHEAT );
 
-#define MAX_CAPTURE_TEAMS 8
+constexpr int MAX_CAPTURE_TEAMS = 8;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

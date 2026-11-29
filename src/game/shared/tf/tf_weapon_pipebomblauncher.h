@@ -18,15 +18,15 @@
 #define CTFPipebombLauncher C_TFPipebombLauncher
 #endif
 
-#define TF_PIPEBOMB_MAX_CHARGE_TIME	 3.0f
+constexpr float TF_PIPEBOMB_MAX_CHARGE_TIME	 = 3.0f;
 
-#define TF_DETONATE_MODE_STANDARD	0
-#define TF_DETONATE_MODE_DOT		1
-#define TF_DETONATE_MODE_AIR		2
+constexpr int TF_DETONATE_MODE_STANDARD	= 0;
+constexpr int TF_DETONATE_MODE_DOT		= 1;
+constexpr int TF_DETONATE_MODE_AIR		= 2;
 
 // hard code these eventually
-#define TF_PIPEBOMB_MIN_CHARGE_VEL 900
-#define TF_PIPEBOMB_MAX_CHARGE_VEL 2400
+constexpr int TF_PIPEBOMB_MIN_CHARGE_VEL = 900;
+constexpr int TF_PIPEBOMB_MAX_CHARGE_VEL = 2400;
 
 
 //=============================================================================

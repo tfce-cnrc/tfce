@@ -21,10 +21,10 @@ CLIENTEFFECT_REGISTER_BEGIN( PrecacheTFTracers )
 	CLIENTEFFECT_MATERIAL( "effects/spark" )
 CLIENTEFFECT_REGISTER_END()
 
-#define LISTENER_HEIGHT 24
+constexpr int LISTENER_HEIGHT = 24;
 
 
-#define TRACER_TYPE_FAINT	4
+constexpr int TRACER_TYPE_FAINT	= 4;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

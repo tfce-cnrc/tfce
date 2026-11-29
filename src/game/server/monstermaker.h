@@ -16,14 +16,14 @@
 //-----------------------------------------------------------------------------
 // Spawnflags
 //-----------------------------------------------------------------------------
-#define	SF_NPCMAKER_START_ON		1	// start active ( if has targetname )
-#define SF_NPCMAKER_NPCCLIP			8	// Children are blocked by NPCclip
-#define SF_NPCMAKER_FADE			16	// Children's corpses fade
-#define SF_NPCMAKER_INF_CHILD		32	// Infinite number of children
-#define	SF_NPCMAKER_NO_DROP			64	// Do not adjust for the ground's position when checking for spawn
-#define SF_NPCMAKER_HIDEFROMPLAYER	128 // Don't spawn if the player's looking at me
-#define SF_NPCMAKER_ALWAYSUSERADIUS	256	// Use radius spawn whenever spawning
-#define SF_NPCMAKER_NOPRELOADMODELS 512	// Suppress preloading into the cache of all referenced .mdl files
+constexpr int SF_NPCMAKER_START_ON		= 1;	// start active ( if has targetname )
+constexpr int SF_NPCMAKER_NPCCLIP			= 8;	// Children are blocked by NPCclip
+constexpr int SF_NPCMAKER_FADE			= 16;	// Children's corpses fade
+constexpr int SF_NPCMAKER_INF_CHILD		= 32;	// Infinite number of children
+constexpr int SF_NPCMAKER_NO_DROP			= 64;	// Do not adjust for the ground's position when checking for spawn
+constexpr int SF_NPCMAKER_HIDEFROMPLAYER	= 128; // Don't spawn if the player's looking at me
+constexpr int SF_NPCMAKER_ALWAYSUSERADIUS	= 256;	// Use radius spawn whenever spawning
+constexpr int SF_NPCMAKER_NOPRELOADMODELS = 512;	// Suppress preloading into the cache of all referenced .mdl files
 
 //=========================================================
 //=========================================================

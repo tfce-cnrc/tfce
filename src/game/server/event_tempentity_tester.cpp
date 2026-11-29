@@ -14,7 +14,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define TEMPENT_TEST_GAP		1.0f
+constexpr float TEMPENT_TEST_GAP		= 1.0f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

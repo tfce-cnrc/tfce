@@ -34,22 +34,22 @@ const float ClimbUpHeight = 200.0f;				// height to check for climbing up
 const float CliffHeight = 300.0f;				// height which we consider a significant cliff which we would not want to fall off of
 
 // TERROR: Converted these values to use the same numbers as the player bounding boxes etc
-#define HalfHumanWidth			16
-#define HalfHumanHeight			35.5
-#define HumanHeight				71
-#define HumanEyeHeight			62
-#define HumanCrouchHeight		55
-#define HumanCrouchEyeHeight	37
+constexpr int HalfHumanWidth			= 16;
+constexpr double HalfHumanHeight			= 35.5;
+constexpr int HumanHeight				= 71;
+constexpr int HumanEyeHeight			= 62;
+constexpr int HumanCrouchHeight		= 55;
+constexpr int HumanCrouchEyeHeight	= 37;
 
 
-#define NAV_MAGIC_NUMBER 0xFEEDFACE				// to help identify nav files
+constexpr auto NAV_MAGIC_NUMBER = 0xFEEDFACE;				// to help identify nav files
 
 /**
  * A place is a named group of navigation areas
  */
 typedef unsigned int Place;
-#define UNDEFINED_PLACE 0				// ie: "no place"
-#define ANY_PLACE 0xFFFF
+constexpr int UNDEFINED_PLACE = 0;				// ie: "no place"
+constexpr auto ANY_PLACE = 0xFFFF;
 
 enum NavErrorType
 {
@@ -386,11 +386,11 @@ inline float RoundToUnits( float val, float unit )
 /**
  * Return true if given entity can be ignored when moving
  */
-#define WALK_THRU_PROP_DOORS		0x01
-#define WALK_THRU_FUNC_DOORS		0x02
+constexpr auto WALK_THRU_PROP_DOORS		= 0x01;
+constexpr auto WALK_THRU_FUNC_DOORS		= 0x02;
 #define WALK_THRU_DOORS				(WALK_THRU_PROP_DOORS | WALK_THRU_FUNC_DOORS)
-#define WALK_THRU_BREAKABLES		0x04
-#define WALK_THRU_TOGGLE_BRUSHES	0x08
+constexpr auto WALK_THRU_BREAKABLES		= 0x04;
+constexpr auto WALK_THRU_TOGGLE_BRUSHES	= 0x08;
 #define WALK_THRU_EVERYTHING		(WALK_THRU_DOORS | WALK_THRU_BREAKABLES | WALK_THRU_TOGGLE_BRUSHES)
 extern ConVar nav_solid_props;
 inline bool IsEntityWalkable( CBaseEntity *entity, unsigned int flags )

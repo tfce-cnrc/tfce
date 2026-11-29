@@ -31,7 +31,7 @@ ConVar sv_vehicle_autoaim_scale("sv_vehicle_autoaim_scale", "8");
 
 bool ShouldVehicleIgnoreEntity( CBaseEntity *pVehicle, CBaseEntity *pCollide );
 
-#define HITBOX_SET	2
+constexpr int HITBOX_SET	= 2;
 
 //-----------------------------------------------------------------------------
 // Save/load

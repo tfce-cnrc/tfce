@@ -39,7 +39,7 @@ enum EEntityOffsetMode_t
 };
 
 
-#define QCACHE_MAXPNTS 3									// maximum number of points/entities
+constexpr int QCACHE_MAXPNTS = 3;									// maximum number of points/entities
 															// involved in a query
 
 struct QueryCacheKey_t

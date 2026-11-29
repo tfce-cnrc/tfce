@@ -14,7 +14,7 @@
 #ifndef	SQUADSLOT_H
 #define	SQUADSLOT_H
 
-#define	MAX_SQUADSLOTS 32
+constexpr int MAX_SQUADSLOTS = 32;
 
 //=========================================================
 // These are the default shared squad slots

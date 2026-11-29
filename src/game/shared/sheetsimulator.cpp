@@ -18,7 +18,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define COLLISION_PLANE_OFFSET 6.0f
+constexpr float COLLISION_PLANE_OFFSET = 6.0f;
 		  
 //-----------------------------------------------------------------------------
 // constructor, destructor
@@ -575,7 +575,7 @@ void CSheetSimulator::Simulate( float dt, int steps )
 }
 
 
-#define CLAMP_DIST 6.0
+constexpr double CLAMP_DIST = 6.0;
 
 void CSheetSimulator::ClampPointsToCollisionPlanes()
 {

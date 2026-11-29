@@ -77,7 +77,7 @@ enum Capability_t
 
 class CBaseCombatWeapon;
 
-#define BCC_DEFAULT_LOOK_TOWARDS_TOLERANCE 0.9f
+constexpr float BCC_DEFAULT_LOOK_TOWARDS_TOLERANCE = 0.9f;
 
 enum Disposition_t 
 {

@@ -45,7 +45,7 @@ void AddSubKeyNamed( KeyValues *pKeys, const char *pszName );
 
 using namespace vgui;
 
-#define TOURNAMENT_PANEL_UPDATE_INTERVAL 0.25f
+constexpr float TOURNAMENT_PANEL_UPDATE_INTERVAL = 0.25f;
 
 extern ConVar mp_timelimit;
 extern ConVar mp_winlimit;

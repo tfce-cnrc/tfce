@@ -15,8 +15,8 @@
 #include "entityoutput.h"
 
 
-#define SF_MESSAGE_ONCE			0x0001		// Fade in, not out
-#define SF_MESSAGE_ALL			0x0002		// Send to all clients
+constexpr auto SF_MESSAGE_ONCE			= 0x0001;		// Fade in, not out
+constexpr auto SF_MESSAGE_ALL			= 0x0002;		// Send to all clients
 
 class CMessage : public CPointEntity
 {

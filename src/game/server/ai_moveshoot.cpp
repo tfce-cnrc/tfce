@@ -34,7 +34,7 @@ BEGIN_SIMPLE_DATADESC( CAI_MoveAndShootOverlay )
 	DEFINE_FIELD( m_flSuspendUntilTime, FIELD_TIME ),
 END_DATADESC()
 
-#define MOVESHOOT_DO_NOT_SUSPEND	-1.0f
+constexpr float MOVESHOOT_DO_NOT_SUSPEND	= -1.0f;
 
 //-------------------------------------
 

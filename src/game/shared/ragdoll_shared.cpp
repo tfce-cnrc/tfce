@@ -963,10 +963,10 @@ void CRagdollLRURetirement::MoveToTopOfLRU( CBaseAnimating *pRagdoll, bool bImpo
 //CLIENT
 #ifdef CLIENT_DLL
 
-#define DEFAULT_FADE_START 2.0f
-#define DEFAULT_MODEL_FADE_START 1.9f
-#define DEFAULT_MODEL_FADE_LENGTH 0.1f
-#define DEFAULT_FADEIN_LENGTH 1.0f
+constexpr float DEFAULT_FADE_START = 2.0f;
+constexpr float DEFAULT_MODEL_FADE_START = 1.9f;
+constexpr float DEFAULT_MODEL_FADE_LENGTH = 0.1f;
+constexpr float DEFAULT_FADEIN_LENGTH = 1.0f;
 
 
 

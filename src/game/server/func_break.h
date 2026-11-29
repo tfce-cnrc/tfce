@@ -17,19 +17,19 @@ typedef enum { expRandom = 0, expDirected, expUsePrecise} Explosions;
 typedef enum { matGlass = 0, matWood, matMetal, matFlesh, matCinderBlock, matCeilingTile, matComputer, matUnbreakableGlass, matRocks, matWeb, matNone, matLastMaterial } Materials;
 
 
-#define	NUM_SHARDS 6 // this many shards spawned when breakable objects break;
+constexpr int NUM_SHARDS = 6; // this many shards spawned when breakable objects break;
 
 // Spawnflags for func breakable
-#define SF_BREAK_TRIGGER_ONLY				0x0001	// may only be broken by trigger
-#define	SF_BREAK_TOUCH						0x0002	// can be 'crashed through' by running player (plate glass)
-#define SF_BREAK_PRESSURE					0x0004	// can be broken by a player standing on it
-#define SF_BREAK_PHYSICS_BREAK_IMMEDIATELY	0x0200	// the first physics collision this breakable has will immediately break it
-#define SF_BREAK_DONT_TAKE_PHYSICS_DAMAGE	0x0400	// this breakable doesn't take damage from physics collisions
-#define SF_BREAK_NO_BULLET_PENETRATION		0x0800  // don't allow bullets to penetrate
+constexpr auto SF_BREAK_TRIGGER_ONLY				= 0x0001;	// may only be broken by trigger
+constexpr auto SF_BREAK_TOUCH						= 0x0002;	// can be 'crashed through' by running player (plate glass)
+constexpr auto SF_BREAK_PRESSURE					= 0x0004;	// can be broken by a player standing on it
+constexpr auto SF_BREAK_PHYSICS_BREAK_IMMEDIATELY	= 0x0200;	// the first physics collision this breakable has will immediately break it
+constexpr auto SF_BREAK_DONT_TAKE_PHYSICS_DAMAGE	= 0x0400;	// this breakable doesn't take damage from physics collisions
+constexpr auto SF_BREAK_NO_BULLET_PENETRATION		= 0x0800;  // don't allow bullets to penetrate
 
 // Spawnflags for func_pushable (it's also func_breakable, so don't collide with those flags)
-#define SF_PUSH_BREAKABLE					0x0080
-#define SF_PUSH_NO_USE						0x0100	// player cannot +use pickup this ent
+constexpr auto SF_PUSH_BREAKABLE					= 0x0080;
+constexpr auto SF_PUSH_NO_USE						= 0x0100;	// player cannot +use pickup this ent
 
 DECLARE_AUTO_LIST( IBreakablePropAutoList );
 

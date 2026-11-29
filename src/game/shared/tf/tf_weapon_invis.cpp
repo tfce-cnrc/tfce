@@ -20,7 +20,7 @@ extern ConVar tf_spy_cloak_consume_rate;
 extern ConVar tf_spy_cloak_regen_rate;
 
 // Cloak used per second by feign death watches, from 100 max (9 seconds of cloak)
-#define TF_SPY_FEIGN_CLOAK_CONSUME_RATE		( 100.f / 9.f )
+constexpr auto TF_SPY_FEIGN_CLOAK_CONSUME_RATE		= ( 100.f / 9.f );
 
 //=============================================================================
 //

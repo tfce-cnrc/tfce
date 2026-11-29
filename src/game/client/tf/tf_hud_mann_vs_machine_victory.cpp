@@ -18,23 +18,23 @@
 using namespace vgui;
 extern const ConVar *sv_cheats;
 
-#define MVM_PLAYER_COUNT	6
-#define SQUAD_SURPLUS_COUNT 6
+constexpr int MVM_PLAYER_COUNT	= 6;
+constexpr int SQUAD_SURPLUS_COUNT = 6;
 
 //#define WAVE_SUMMARY_TOTAL_TIME		5.0f;
-#define CREDITS_COLLECTED_TIME		2.0f
-#define CREDITS_MISSED_TIME			1.0f
-#define CREDITS_BONUS_TIME			0.5f
-#define RATING_LABEL_TIME			0.5f
-#define RATING_SCORE_TIME			0.5f
-#define SHORT_TIME					0.5f
+constexpr float CREDITS_COLLECTED_TIME		= 2.0f;
+constexpr float CREDITS_MISSED_TIME			= 1.0f;
+constexpr float CREDITS_BONUS_TIME			= 0.5f;
+constexpr float RATING_LABEL_TIME			= 0.5f;
+constexpr float RATING_SCORE_TIME			= 0.5f;
+constexpr float SHORT_TIME					= 0.5f;
 
 #define RATING_LABEL_TIME			0.5f
 #define RATING_SCORE_TIME			0.5f
 
-#define WAIT_TIME					12.0f
+constexpr float WAIT_TIME					= 12.0f;
 
-#define STARTING_LOOT_PAUSE_TIME	2.f
+constexpr float STARTING_LOOT_PAUSE_TIME	= 2.f;
 
 // String constants that match variable names in .res files
 #define CREDITS_COLLECTED_STR		"creditscollected"

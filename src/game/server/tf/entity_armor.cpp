@@ -18,7 +18,7 @@
 //
 
 #define TF_ARMOR_PICKUP_SOUND	"Armor.Touch"
-#define TF_ARMOR_CAPACITY		200
+constexpr int TF_ARMOR_CAPACITY		= 200;
 
 LINK_ENTITY_TO_CLASS( item_armor, CArmor );
 

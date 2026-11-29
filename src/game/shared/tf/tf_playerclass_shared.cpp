@@ -19,7 +19,7 @@
 // Tables.
 //
 
-#define CLASSMODEL_PARITY_BITS		3
+constexpr int CLASSMODEL_PARITY_BITS		= 3;
 #define CLASSMODEL_PARITY_MASK		((1<<CLASSMODEL_PARITY_BITS)-1)
 
 

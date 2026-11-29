@@ -32,7 +32,7 @@ class Panel;
 // [tj] Moved this from the .cpp file so derived classes could access it
 //=============================================================================
  
-#define ACHIEVEMENT_ANNOUNCEMENT_MIN_TIME 10
+constexpr int ACHIEVEMENT_ANNOUNCEMENT_MIN_TIME = 10;
  
 //=============================================================================
 // HPE_END

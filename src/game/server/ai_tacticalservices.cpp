@@ -182,8 +182,8 @@ bool CAI_TacticalServices::TestLateralCover( const Vector &vecCheckStart, const 
 // conceal them from view of pSightEnt
 //-------------------------------------
 
-#define	COVER_CHECKS	5// how many checks are made
-#define COVER_DELTA		48// distance between checks
+constexpr int COVER_CHECKS	= 5;// how many checks are made
+constexpr int COVER_DELTA		= 48;// distance between checks
 bool CAI_TacticalServices::FindLateralCover( const Vector &vecThreat, float flMinDist, Vector *pResult )
 {
 	return FindLateralCover( vecThreat, flMinDist, COVER_CHECKS * COVER_DELTA, COVER_CHECKS, pResult );

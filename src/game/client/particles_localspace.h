@@ -12,7 +12,7 @@
 
 #include "particles_simple.h"
 
-#define	FLE_VIEWMODEL	0x00000001
+constexpr auto FLE_VIEWMODEL	= 0x00000001;
 
 class CLocalSpaceEmitter : public CSimpleEmitter
 {

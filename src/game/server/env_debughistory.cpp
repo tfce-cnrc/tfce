@@ -12,9 +12,9 @@
 #include "tier0/memdbgon.h"
 
 // Number of characters worth of debug to use per history category
-#define DEBUG_HISTORY_VERSION			6
-#define DEBUG_HISTORY_FIRST_VERSIONED	5
-#define MAX_DEBUG_HISTORY_LINE_LENGTH	256
+constexpr int DEBUG_HISTORY_VERSION			= 6;
+constexpr int DEBUG_HISTORY_FIRST_VERSIONED	= 5;
+constexpr int MAX_DEBUG_HISTORY_LINE_LENGTH	= 256;
 #define MAX_DEBUG_HISTORY_LENGTH		(1000 * MAX_DEBUG_HISTORY_LINE_LENGTH)
 
 //-----------------------------------------------------------------------------

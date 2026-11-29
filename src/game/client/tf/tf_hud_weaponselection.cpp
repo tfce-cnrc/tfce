@@ -37,11 +37,11 @@
 #define _cdecl
 #endif
 
-#define SELECTION_TIMEOUT_THRESHOLD		2.5f	// Seconds
-#define SELECTION_FADEOUT_TIME			3.0f
+constexpr float SELECTION_TIMEOUT_THRESHOLD		= 2.5f;	// Seconds
+constexpr float SELECTION_FADEOUT_TIME			= 3.0f;
 
-#define FASTSWITCH_DISPLAY_TIMEOUT		0.5f
-#define FASTSWITCH_FADEOUT_TIME			0.5f
+constexpr float FASTSWITCH_DISPLAY_TIMEOUT		= 0.5f;
+constexpr float FASTSWITCH_FADEOUT_TIME			= 0.5f;
 
 ConVar tf_weapon_select_demo_start_delay( "tf_weapon_select_demo_start_delay", "1.0", FCVAR_CLIENTDLL | FCVAR_ARCHIVE, "Delay after spawning to start the weapon bucket demo." );
 ConVar tf_weapon_select_demo_time( "tf_weapon_select_demo_time", "0.5", FCVAR_CLIENTDLL | FCVAR_ARCHIVE, "Time to pulse each weapon bucket upon spawning as a new class. 0 to turn off." );

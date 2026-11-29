@@ -18,9 +18,9 @@
 #define BONUS_PACK_BLINK_CONTEXT "blink_think"
 
 ConVar tf_bonuspack_score( "tf_bonuspack_score", "1", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
-#define BLINK_TIME 5.f
-#define REMOVE_TIME 20.f
-#define PICKUP_TIME 0.5f
+constexpr float BLINK_TIME = 5.f;
+constexpr float REMOVE_TIME = 20.f;
+constexpr float PICKUP_TIME = 0.5f;
 
 IMPLEMENT_NETWORKCLASS_ALIASED( BonusPack, DT_CBonusPack )
 

@@ -15,7 +15,7 @@
 #include "c_tf_objective_resource.h"
 #include "c_func_capture_zone.h"
 
-#define ATTACK_BLINK_TIME 2.f
+constexpr float ATTACK_BLINK_TIME = 2.f;
 
 using namespace vgui;
 

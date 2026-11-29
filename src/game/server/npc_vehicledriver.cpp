@@ -27,8 +27,8 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	DRIVER_DEBUG_PATH				1
-#define	DRIVER_DEBUG_PATH_SPLINE		2
+constexpr int DRIVER_DEBUG_PATH				= 1;
+constexpr int DRIVER_DEBUG_PATH_SPLINE		= 2;
 
 //------------------------------------
 // 

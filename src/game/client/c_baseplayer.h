@@ -58,9 +58,9 @@ public:
 	Vector	error;
 };
 
-#define CHASE_CAM_DISTANCE_MIN	16.0f
-#define CHASE_CAM_DISTANCE_MAX	96.0f
-#define WALL_OFFSET				6.0f
+constexpr float CHASE_CAM_DISTANCE_MIN	= 16.0f;
+constexpr float CHASE_CAM_DISTANCE_MAX	= 96.0f;
+constexpr float WALL_OFFSET				= 6.0f;
 
 
 bool IsInFreezeCam( void );

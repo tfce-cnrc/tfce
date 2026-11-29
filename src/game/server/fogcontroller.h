@@ -14,7 +14,7 @@
 #include "igamesystem.h"
 
 // Spawn Flags
-#define SF_FOG_MASTER		0x0001
+constexpr auto SF_FOG_MASTER		= 0x0001;
 
 //=============================================================================
 //

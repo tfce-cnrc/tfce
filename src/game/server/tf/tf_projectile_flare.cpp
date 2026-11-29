@@ -18,10 +18,10 @@
 // TF Flare Projectile functions (Server specific).
 //
 #define FLARE_MODEL					"models/weapons/w_models/w_flaregun_shell.mdl"
-#define FLARE_GRAVITY				0.3f
-#define FLARE_SPEED					2000.0f
-#define FLARE_SLOW_AMOUNT			0.4f	// Movement speed reduction from slow_enemy_on_hit_duration
-#define FLARE_SCORCHSHOT_KNOCKBACK	400.0f
+constexpr float FLARE_GRAVITY				= 0.3f;
+constexpr float FLARE_SPEED					= 2000.0f;
+constexpr float FLARE_SLOW_AMOUNT			= 0.4f;	// Movement speed reduction from slow_enemy_on_hit_duration
+constexpr float FLARE_SCORCHSHOT_KNOCKBACK	= 400.0f;
 
 #define FLARE_THINK_CONTEXT			"CTFProjectile_FlareThink"
 

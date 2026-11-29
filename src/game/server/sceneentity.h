@@ -11,7 +11,7 @@
 #endif
 
 // List of the last 5 lines of speech from NPCs for bug reports
-#define SPEECH_LIST_MAX_SOUNDS	5
+constexpr int SPEECH_LIST_MAX_SOUNDS	= 5;
 
 class AI_Response;
 

@@ -23,9 +23,9 @@ using namespace vgui;
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define HUD_POSTURE_UPDATES_PER_SECOND	10
-#define HUD_POSTURE_FADE_TIME 0.4f
-#define CROUCHING_CHARACTER_INDEX 92  // index of the crouching dude in the TTF font
+constexpr int HUD_POSTURE_UPDATES_PER_SECOND	= 10;
+constexpr float HUD_POSTURE_FADE_TIME = 0.4f;
+constexpr int CROUCHING_CHARACTER_INDEX = 92;  // index of the crouching dude in the TTF font
 
 //-----------------------------------------------------------------------------
 // Purpose: Shows the sprint power bar

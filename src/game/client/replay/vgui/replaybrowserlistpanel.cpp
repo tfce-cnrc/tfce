@@ -35,7 +35,7 @@ DECLARE_BUILD_FACTORY( CReplayListPanel );
 
 //-----------------------------------------------------------------------------
 
-#define MAX_MOVIE_THUMBNAILS	12		// The remaining movies will be put into a single collection
+constexpr int MAX_MOVIE_THUMBNAILS	= 12;		// The remaining movies will be put into a single collection
 
 //-----------------------------------------------------------------------------
 

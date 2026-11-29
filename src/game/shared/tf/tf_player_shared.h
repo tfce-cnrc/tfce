@@ -65,9 +65,9 @@ struct stun_struct_t
 
 //=============================================================================
 
-#define PERMANENT_CONDITION		-1
+constexpr int PERMANENT_CONDITION		= -1;
 
-#define MOVEMENTSTUN_PARITY_BITS	2
+constexpr int MOVEMENTSTUN_PARITY_BITS	= 2;
 
 // Damage storage for crit multiplier calculation
 class CTFDamageEvent
@@ -200,9 +200,9 @@ public:
 	int m_nCost;								// price of the upgrade
 };
 
-#define CONTROL_STUN_ANIM_TIME	1.5f
+constexpr float CONTROL_STUN_ANIM_TIME	= 1.5f;
 
-#define TF_AIR_DASH_SLOW_SPEED	340.f
+constexpr float TF_AIR_DASH_SLOW_SPEED	= 340.f;
 
 enum TFStunAnimState_t
 {

@@ -20,8 +20,8 @@
 #include "tier0/memdbgon.h"
 
 // Simultaneous message limit
-#define MAX_MESSAGECHARS_MESSAGES 1024
-#define MAX_MESSAGECHARSPANEL_LEN 1024
+constexpr int MAX_MESSAGECHARS_MESSAGES = 1024;
+constexpr int MAX_MESSAGECHARSPANEL_LEN = 1024;
 
 //-----------------------------------------------------------------------------
 // Purpose: Panel for displaying console characters at specified locations

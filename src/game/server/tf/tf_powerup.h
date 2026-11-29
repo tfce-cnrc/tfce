@@ -13,7 +13,7 @@
 #include "items.h"
 
 
-#define TF_POWERUP_LIFETIME		30.0f		// normal powerup timeout
+constexpr float TF_POWERUP_LIFETIME		= 30.0f;		// normal powerup timeout
 
 
 enum powerupsize_t

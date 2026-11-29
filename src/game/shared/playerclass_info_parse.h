@@ -18,7 +18,7 @@ class KeyValues;
 
 typedef unsigned short PLAYERCLASS_FILE_INFO_HANDLE;
 
-#define MAX_PLAYERCLASS_NAME_LENGTH		128
+constexpr int MAX_PLAYERCLASS_NAME_LENGTH		= 128;
 
 //-----------------------------------------------------------------------------
 // Purpose: Contains the data read from the player class script files. 

@@ -30,8 +30,8 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
 
-#define TF2_PREVIEW_IMAGE_HEIGHT 512
-#define TF2_PREVIEW_IMAGE_WIDTH 512
+constexpr int TF2_PREVIEW_IMAGE_HEIGHT = 512;
+constexpr int TF2_PREVIEW_IMAGE_WIDTH = 512;
 
 #define COMMUNITY_DEV_HOST "http://localhost/"
 
@@ -1028,7 +1028,7 @@ protected:
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-#define MAX_ITEMS_VIEWABLE 4
+constexpr int MAX_ITEMS_VIEWABLE = 4;
 
 class CSteamWorkshopDialog : public vgui::EditablePanel
 {

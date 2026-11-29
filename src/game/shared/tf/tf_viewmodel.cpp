@@ -422,8 +422,8 @@ public:
 	void OnBind( C_BaseEntity *pC_BaseEntity ) override;
 };
 
-#define TF_VM_MIN_INVIS		0.22
-#define TF_VM_MAX_INVIS		0.5
+constexpr double TF_VM_MIN_INVIS		= 0.22;
+constexpr double TF_VM_MAX_INVIS		= 0.5;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

@@ -18,24 +18,24 @@
 
 
 // Armor given by a battery
-#define MAX_NORMAL_BATTERY	100
+constexpr int MAX_NORMAL_BATTERY	= 100;
 
 // Ammo counts given by ammo items
-#define SIZE_AMMO_PISTOL			20
-#define SIZE_AMMO_PISTOL_LARGE		100
-#define SIZE_AMMO_SMG1				45
-#define SIZE_AMMO_SMG1_LARGE		225
-#define SIZE_AMMO_AR2				20
-#define SIZE_AMMO_AR2_LARGE			100
-#define SIZE_AMMO_RPG_ROUND			1
-#define SIZE_AMMO_SMG1_GRENADE		1
-#define SIZE_AMMO_BUCKSHOT			20
-#define SIZE_AMMO_357				6
-#define SIZE_AMMO_357_LARGE			20
-#define SIZE_AMMO_CROSSBOW			6
-#define	SIZE_AMMO_AR2_ALTFIRE		1
+constexpr int SIZE_AMMO_PISTOL			= 20;
+constexpr int SIZE_AMMO_PISTOL_LARGE		= 100;
+constexpr int SIZE_AMMO_SMG1				= 45;
+constexpr int SIZE_AMMO_SMG1_LARGE		= 225;
+constexpr int SIZE_AMMO_AR2				= 20;
+constexpr int SIZE_AMMO_AR2_LARGE			= 100;
+constexpr int SIZE_AMMO_RPG_ROUND			= 1;
+constexpr int SIZE_AMMO_SMG1_GRENADE		= 1;
+constexpr int SIZE_AMMO_BUCKSHOT			= 20;
+constexpr int SIZE_AMMO_357				= 6;
+constexpr int SIZE_AMMO_357_LARGE			= 20;
+constexpr int SIZE_AMMO_CROSSBOW			= 6;
+constexpr int SIZE_AMMO_AR2_ALTFIRE		= 1;
 
-#define SF_ITEM_START_CONSTRAINED	0x00000001
+constexpr auto SF_ITEM_START_CONSTRAINED	= 0x00000001;
 
 
 class CItem : public CBaseAnimating, public CDefaultPlayerPickupVPhysics

@@ -22,24 +22,24 @@
 #include "tf_controls.h"
 #include "IconPanel.h"
 
-#define PULSE_TIME_PER_ICON		1.5f
+constexpr float PULSE_TIME_PER_ICON		= 1.5f;
 
-#define PULSE_RAMP_TIME			0.5
-#define PULSE_REMAP_SIZE		6.0
-#define FAKE_CAPTURE_TIME		5.0
-#define FAKE_CAPTURE_POST_PAUSE	2.0
+constexpr double PULSE_RAMP_TIME			= 0.5;
+constexpr double PULSE_REMAP_SIZE		= 6.0;
+constexpr double FAKE_CAPTURE_TIME		= 5.0;
+constexpr double FAKE_CAPTURE_POST_PAUSE	= 2.0;
 
 extern ConVar mp_capstyle;
 extern ConVar mp_blockstyle;
 
-#define STARTCAPANIM_SWOOP_LENGTH		0.4
-#define STARTCAPANIM_ICON_SWITCH		0.15
-#define FINISHCAPANIM_SWOOP_LENGTH		0.2
+constexpr double STARTCAPANIM_SWOOP_LENGTH		= 0.4;
+constexpr double STARTCAPANIM_ICON_SWITCH		= 0.15;
+constexpr double FINISHCAPANIM_SWOOP_LENGTH		= 0.2;
 
 #define CAP_BOX_INDENT_X				XRES(2)
 #define CAP_BOX_INDENT_Y				YRES(2)
 
-#define CP_TEXTURE_COUNT	8
+constexpr int CP_TEXTURE_COUNT	= 8;
 
 class CControlPointIcon;
 

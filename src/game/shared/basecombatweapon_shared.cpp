@@ -41,7 +41,7 @@
 // this, then teh hud hint counter will be deremented so the hint will be shown again, as
 // if it had never been seen. The total display time for a hud hint is specified in client
 // script HudAnimations.txt (which I can't read here). 
-#define MIN_HUDHINT_DISPLAY_TIME 7.0f
+constexpr float MIN_HUDHINT_DISPLAY_TIME = 7.0f;
 
 #define HIDEWEAPON_THINK_CONTEXT			"BaseCombatWeapon_HideThink"
 

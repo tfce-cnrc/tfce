@@ -18,10 +18,10 @@
 #include "props.h"
 
 
-#define MAX_POSE_INTERPOLATION_TIME 10.0f
-#define MAX_POSE_CYCLE_FREQUENCY 10.0f
-#define MAX_POSE_FMOD_RATE 10.0f
-#define MAX_POSE_FMOD_AMPLITUDE 10.0f
+constexpr float MAX_POSE_INTERPOLATION_TIME = 10.0f;
+constexpr float MAX_POSE_CYCLE_FREQUENCY = 10.0f;
+constexpr float MAX_POSE_FMOD_RATE = 10.0f;
+constexpr float MAX_POSE_FMOD_AMPLITUDE = 10.0f;
 
 
 LINK_ENTITY_TO_CLASS( point_posecontroller, CPoseController );	

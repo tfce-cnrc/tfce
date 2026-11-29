@@ -47,24 +47,24 @@ static ConVar	net_graphheight		( "net_graphheight", "64", FCVAR_ARCHIVE, "Height
 static ConVar	net_graphproportionalfont( "net_graphproportionalfont", "1", FCVAR_ARCHIVE, "Determines whether netgraph font is proportional or not", NetgraphFontChangeCallback );
 
 
-#define	TIMINGS	1024       // Number of values to track (must be power of 2) b/c of masking
-#define FRAMERATE_AVG_FRAC 0.9
-#define PACKETLOSS_AVG_FRAC 0.5
-#define PACKETCHOKE_AVG_FRAC 0.5
+constexpr int TIMINGS	= 1024;       // Number of values to track (must be power of 2) b/c of masking
+constexpr double FRAMERATE_AVG_FRAC = 0.9;
+constexpr double PACKETLOSS_AVG_FRAC = 0.5;
+constexpr double PACKETCHOKE_AVG_FRAC = 0.5;
 
-#define NUM_LATENCY_SAMPLES 8
+constexpr int NUM_LATENCY_SAMPLES = 8;
 
-#define GRAPH_RED	(0.9 * 255)
-#define GRAPH_GREEN (0.9 * 255)
-#define GRAPH_BLUE	(0.7 * 255)
+constexpr auto GRAPH_RED	= (0.9 * 255);
+constexpr auto GRAPH_GREEN = (0.9 * 255);
+constexpr auto GRAPH_BLUE	= (0.7 * 255);
 
-#define LERP_HEIGHT 24
+constexpr int LERP_HEIGHT = 24;
 
-#define COLOR_DROPPED	0
-#define COLOR_INVALID	1
-#define COLOR_SKIPPED	2
-#define COLOR_CHOKED	3
-#define COLOR_NORMAL	4
+constexpr int COLOR_DROPPED	= 0;
+constexpr int COLOR_INVALID	= 1;
+constexpr int COLOR_SKIPPED	= 2;
+constexpr int COLOR_CHOKED	= 3;
+constexpr int COLOR_NORMAL	= 4;
 
 //-----------------------------------------------------------------------------
 // Purpose: Displays the NetGraph 

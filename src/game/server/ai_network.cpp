@@ -100,7 +100,7 @@ public:
 
 // for searching for the nearest node
 // PERFORMANCE: Tune this number
-#define MAX_NEAR_NODES	10			// Trace to 10 nodes at most
+constexpr int MAX_NEAR_NODES	= 10;			// Trace to 10 nodes at most
 
 //-----------------------------------------------------------------------------
 

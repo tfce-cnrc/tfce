@@ -12,7 +12,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	MAX_OVERLAY_DIST_SQR	90000000
+constexpr int MAX_OVERLAY_DIST_SQR	= 90000000;
 
 //-----------------------------------------------------------------------------
 // Purpose: Local player on the server or client

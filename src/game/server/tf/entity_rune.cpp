@@ -26,11 +26,11 @@ extern ConVar tf_powerup_mode;
 
 #define RUNE_BLINK_CONTEXT "blink_think"
 
-#define TF_RUNE_TEMP_RESPAWN_DELAY 	90.f
-#define TF_RUNE_TEMP_UBER_RESPAWN_DELAY 	180.f
+constexpr float TF_RUNE_TEMP_RESPAWN_DELAY 	= 90.f;
+constexpr float TF_RUNE_TEMP_UBER_RESPAWN_DELAY 	= 180.f;
 
 // Regular Runes (non temporary) will reposition themselves if they haven't been picked up in time
-#define BLINK_TIME 10.f
+constexpr float BLINK_TIME = 10.f;
 
 LINK_ENTITY_TO_CLASS( item_powerup_rune, CTFRune );
 LINK_ENTITY_TO_CLASS( item_powerup_rune_temp, CTFRuneTemp );

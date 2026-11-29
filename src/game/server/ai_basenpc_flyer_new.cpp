@@ -13,7 +13,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define FLYER_ROUTE_REBUILD_TIME	3.0		// Time between route rebuilds
+constexpr double FLYER_ROUTE_REBUILD_TIME	= 3.0;		// Time between route rebuilds
 
 
 // NOTE: Never instantiate ai_base_npc_flyer_new directly!!

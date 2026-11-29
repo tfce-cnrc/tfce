@@ -12,11 +12,11 @@
 
 #include "c_tf_player.h"
 
-#define PRM_PERMANENT			-1
+constexpr int PRM_PERMANENT			= -1;
 
 //
 // Flags
-#define PRM_SPIN_Z				(1<<0)
+constexpr auto PRM_SPIN_Z				= (1<<0);
 
 //-----------------------------------------------------------------------------
 // Purpose: A clientside, visual only model that's positioned relative to players

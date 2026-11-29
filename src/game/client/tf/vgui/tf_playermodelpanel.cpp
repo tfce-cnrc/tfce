@@ -34,7 +34,7 @@
 
 DECLARE_BUILD_FACTORY( CTFPlayerModelPanel );
 
-#define SCENE_LERP_TIME 0.1f
+constexpr float SCENE_LERP_TIME = 0.1f;
 
 char g_szSceneTmpName[256];
 
@@ -2580,8 +2580,8 @@ bool CTFPlayerModelPanel::SetupEmphasisBlend( Emphasized_Phoneme *classes, int p
 	return skip;
 }
 
-#define STRONG_CROSSFADE_START		0.60f
-#define WEAK_CROSSFADE_START		0.40f
+constexpr float STRONG_CROSSFADE_START		= 0.60f;
+constexpr float WEAK_CROSSFADE_START		= 0.40f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

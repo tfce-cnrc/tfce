@@ -38,7 +38,7 @@ typedef C_TF_PlayerResource					C_ReplayGame_PlayerResource_t;
 
 #  define ReplayStatType_t					TFStatType_t
 
-#  define REPLAY_MAX_DISPLAY_GAMESTATS		23
+constexpr int REPLAY_MAX_DISPLAY_GAMESTATS		= 23;
 #endif
 
 struct StatInfo_t

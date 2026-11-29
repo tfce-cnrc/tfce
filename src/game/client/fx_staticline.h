@@ -19,8 +19,8 @@
 
 class IMaterial;
 
-#define FXSTATICLINE_FLIP_HORIZONTAL	0x00000001	//Swaps the TC's so the texture is flipped horizontally
-#define FXSTATICLINE_FLIP_VERTICAL		0x00000002	//Swaps the TC's so the texture is flipped vertically
+constexpr auto FXSTATICLINE_FLIP_HORIZONTAL	= 0x00000001;	//Swaps the TC's so the texture is flipped horizontally
+constexpr auto FXSTATICLINE_FLIP_VERTICAL		= 0x00000002;	//Swaps the TC's so the texture is flipped vertically
 
 class CFXStaticLine : public CClientSideEffect
 {

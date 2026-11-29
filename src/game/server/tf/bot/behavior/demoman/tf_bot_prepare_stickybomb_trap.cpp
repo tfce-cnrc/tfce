@@ -9,7 +9,7 @@
 #include "bot/behavior/demoman/tf_bot_prepare_stickybomb_trap.h"
 #include "tf_weapon_pipebomblauncher.h"
 
-#define MAX_STICKYBOMB_COUNT 8
+constexpr int MAX_STICKYBOMB_COUNT = 8;
 
 ConVar tf_bot_stickybomb_density( "tf_bot_stickybomb_density", "0.0001", FCVAR_CHEAT, "Number of stickies to place per square inch" );
 

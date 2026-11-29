@@ -116,10 +116,10 @@ void C_FireSmoke::Simulate( void )
 {
 }
 
-#define	FLAME_ALPHA_START	0.9f
-#define FLAME_ALPHA_END		1.0f
+constexpr float FLAME_ALPHA_START	= 0.9f;
+constexpr float FLAME_ALPHA_END		= 1.0f;
 
-#define	FLAME_TRANS_START	0.75f
+constexpr float FLAME_TRANS_START	= 0.75f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

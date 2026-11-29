@@ -20,7 +20,7 @@
 #include "econ_notifications.h"
 #endif
 
-#define LOADOUT_SLOT_USE_BASE_ITEM		0
+constexpr int LOADOUT_SLOT_USE_BASE_ITEM		= 0;
 
 bool AreSlotsConsideredIdentical( int iBaseSlot, int iTestSlot );
 

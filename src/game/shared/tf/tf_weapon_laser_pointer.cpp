@@ -29,14 +29,14 @@ void ToolFramework_RecordMaterialParams( IMaterial *pMaterial );
 #include "tf_obj_sentrygun.h"
 #endif
 
-#define TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC	50.0
-#define TF_WEAPON_SNIPERRIFLE_UNCHARGE_PER_SEC	75.0
-#define	TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN		50
-#define TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX		150
-#define TF_WEAPON_SNIPERRIFLE_RELOAD_TIME		1.5f
-#define TF_WEAPON_SNIPERRIFLE_ZOOM_TIME			0.3f
+constexpr double TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC	= 50.0;
+constexpr double TF_WEAPON_SNIPERRIFLE_UNCHARGE_PER_SEC	= 75.0;
+constexpr int TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN		= 50;
+constexpr int TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX		= 150;
+constexpr float TF_WEAPON_SNIPERRIFLE_RELOAD_TIME		= 1.5f;
+constexpr float TF_WEAPON_SNIPERRIFLE_ZOOM_TIME			= 0.3f;
 
-#define TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME	0.2f
+constexpr float TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME	= 0.2f;
 
 #define LASER_DOT_SPRITE_RED		"effects/sniperdot_red.vmt"
 #define LASER_DOT_SPRITE_BLUE		"effects/sniperdot_blue.vmt"

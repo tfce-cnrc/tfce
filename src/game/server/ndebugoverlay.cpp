@@ -23,7 +23,7 @@
 #include "tier0/memdbgon.h"
 
 
-#define		NUM_DEBUG_OVERLAY_LINES		20
+constexpr int NUM_DEBUG_OVERLAY_LINES		= 20;
 
 int				m_nDebugOverlayIndex	= -1;
 OverlayLine_t*	m_debugOverlayLine[NUM_DEBUG_OVERLAY_LINES];

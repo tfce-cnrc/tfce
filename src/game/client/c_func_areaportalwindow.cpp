@@ -14,7 +14,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define VIEWER_PADDING	80.0f
+constexpr float VIEWER_PADDING	= 80.0f;
 
 class C_FuncAreaPortalWindow : public C_BaseEntity
 {

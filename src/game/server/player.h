@@ -97,7 +97,7 @@ class CEconWearable;
 struct surfacedata_t;
 
 // !!!set this bit on guns and stuff that should never respawn.
-#define	SF_NORESPAWN	( 1 << 30 )
+constexpr auto SF_NORESPAWN	= ( 1 << 30 );
 
 //
 // Player PHYSICS FLAGS bits
@@ -121,23 +121,23 @@ enum PlayerPhysFlag_e
 //-----------------------------------------------------
 //This is Half-Life player entity
 //-----------------------------------------------------
-#define CSUITPLAYLIST	4		// max of 4 suit sentences queued up at any time
-#define	SUIT_REPEAT_OK		0
+constexpr int CSUITPLAYLIST	= 4;		// max of 4 suit sentences queued up at any time
+constexpr int SUIT_REPEAT_OK		= 0;
 
-#define SUIT_NEXT_IN_30SEC	30
-#define SUIT_NEXT_IN_1MIN	60
-#define SUIT_NEXT_IN_5MIN	300
-#define SUIT_NEXT_IN_10MIN	600
-#define SUIT_NEXT_IN_30MIN	1800
-#define SUIT_NEXT_IN_1HOUR	3600
+constexpr int SUIT_NEXT_IN_30SEC	= 30;
+constexpr int SUIT_NEXT_IN_1MIN	= 60;
+constexpr int SUIT_NEXT_IN_5MIN	= 300;
+constexpr int SUIT_NEXT_IN_10MIN	= 600;
+constexpr int SUIT_NEXT_IN_30MIN	= 1800;
+constexpr int SUIT_NEXT_IN_1HOUR	= 3600;
 
-#define CSUITNOREPEAT		32
+constexpr int CSUITNOREPEAT		= 32;
 
-#define TEAM_NAME_LENGTH	16
+constexpr int TEAM_NAME_LENGTH	= 16;
 
 // constant items
-#define ITEM_HEALTHKIT		1
-#define ITEM_BATTERY		4
+constexpr int ITEM_HEALTHKIT		= 1;
+constexpr int ITEM_BATTERY		= 4;
 
 #define AUTOAIM_2DEGREES  0.0348994967025
 #define AUTOAIM_5DEGREES  0.08715574274766
@@ -146,21 +146,21 @@ enum PlayerPhysFlag_e
 #define AUTOAIM_20DEGREES 0.3490658503989
 
 // useful cosines
-#define DOT_1DEGREE   0.9998476951564
-#define DOT_2DEGREE   0.9993908270191
-#define DOT_3DEGREE   0.9986295347546
-#define DOT_4DEGREE   0.9975640502598
-#define DOT_5DEGREE   0.9961946980917
-#define DOT_6DEGREE   0.9945218953683
-#define DOT_7DEGREE   0.9925461516413
-#define DOT_8DEGREE   0.9902680687416
-#define DOT_9DEGREE   0.9876883405951
-#define DOT_10DEGREE  0.9848077530122
-#define DOT_15DEGREE  0.9659258262891
-#define DOT_20DEGREE  0.9396926207859
-#define DOT_25DEGREE  0.9063077870367
-#define DOT_30DEGREE  0.866025403784
-#define DOT_45DEGREE  0.707106781187
+constexpr double DOT_1DEGREE   = 0.9998476951564;
+constexpr double DOT_2DEGREE   = 0.9993908270191;
+constexpr double DOT_3DEGREE   = 0.9986295347546;
+constexpr double DOT_4DEGREE   = 0.9975640502598;
+constexpr double DOT_5DEGREE   = 0.9961946980917;
+constexpr double DOT_6DEGREE   = 0.9945218953683;
+constexpr double DOT_7DEGREE   = 0.9925461516413;
+constexpr double DOT_8DEGREE   = 0.9902680687416;
+constexpr double DOT_9DEGREE   = 0.9876883405951;
+constexpr double DOT_10DEGREE  = 0.9848077530122;
+constexpr double DOT_15DEGREE  = 0.9659258262891;
+constexpr double DOT_20DEGREE  = 0.9396926207859;
+constexpr double DOT_25DEGREE  = 0.9063077870367;
+constexpr double DOT_30DEGREE  = 0.866025403784;
+constexpr double DOT_45DEGREE  = 0.707106781187;
 enum
 {
 	VPHYS_WALK = 0,

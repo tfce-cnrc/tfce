@@ -206,7 +206,7 @@ public:
 #endif // CLIENT_DLL
 };
 
-#define ITEM_PICKUP_BOX_BLOAT		24
+constexpr int ITEM_PICKUP_BOX_BLOAT		= 24;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

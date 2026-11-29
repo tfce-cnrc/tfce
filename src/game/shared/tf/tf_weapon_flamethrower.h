@@ -45,7 +45,7 @@ enum FlameThrowerMode_t
 	TF_FLAMETHROWER_MODE_RAINBOW = 3
 };
 
-#define MAX_PARTICLE_EFFECT_NAME_LENGTH 128
+constexpr int MAX_PARTICLE_EFFECT_NAME_LENGTH = 128;
 
 //=========================================================
 // Flamethrower Weapon

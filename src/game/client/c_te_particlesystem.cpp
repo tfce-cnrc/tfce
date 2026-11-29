@@ -46,7 +46,7 @@ int		ramp3[][3] =
 	{ 47, 47, 47 },
 };
 
-#define SPARK_COLORCOUNT	9
+constexpr int SPARK_COLORCOUNT	= 9;
 
 int		gSparkRamp[ SPARK_COLORCOUNT ][3] =
 {

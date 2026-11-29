@@ -137,20 +137,20 @@ C_ReplayCamera *ReplayCamera();
 
 //-----------------------------------------------------------------------------
 
-#define FREE_CAM_ACCEL_MIN			1.1f
-#define FREE_CAM_ACCEL_MAX			10.0f
-#define FREE_CAM_SPEED_MIN			0.1f
-#define FREE_CAM_SPEED_MAX			20.0f
-#define FREE_CAM_FOV_MIN			10.0f
-#define FREE_CAM_FOV_MAX			130.0f
-#define FREE_CAM_ROT_FILTER_MIN		30.0f
-#define FREE_CAM_ROT_FILTER_MAX		5.0f
-#define FREE_CAM_SHAKE_SPEED_MIN	0.1f
-#define FREE_CAM_SHAKE_SPEED_MAX	15.0f
-#define FREE_CAM_SHAKE_AMOUNT_MIN	0.0f
-#define FREE_CAM_SHAKE_AMOUNT_MAX	35.0f
-#define FREE_CAM_SHAKE_DIR_MIN		-1.0f
-#define FREE_CAM_SHAKE_DIR_MAX		1.0f
+constexpr float FREE_CAM_ACCEL_MIN			= 1.1f;
+constexpr float FREE_CAM_ACCEL_MAX			= 10.0f;
+constexpr float FREE_CAM_SPEED_MIN			= 0.1f;
+constexpr float FREE_CAM_SPEED_MAX			= 20.0f;
+constexpr float FREE_CAM_FOV_MIN			= 10.0f;
+constexpr float FREE_CAM_FOV_MAX			= 130.0f;
+constexpr float FREE_CAM_ROT_FILTER_MIN		= 30.0f;
+constexpr float FREE_CAM_ROT_FILTER_MAX		= 5.0f;
+constexpr float FREE_CAM_SHAKE_SPEED_MIN	= 0.1f;
+constexpr float FREE_CAM_SHAKE_SPEED_MAX	= 15.0f;
+constexpr float FREE_CAM_SHAKE_AMOUNT_MIN	= 0.0f;
+constexpr float FREE_CAM_SHAKE_AMOUNT_MAX	= 35.0f;
+constexpr float FREE_CAM_SHAKE_DIR_MIN		= -1.0f;
+constexpr float FREE_CAM_SHAKE_DIR_MAX		= 1.0f;
 
 //-----------------------------------------------------------------------------
 

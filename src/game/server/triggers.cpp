@@ -38,7 +38,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define DEBUG_TRANSITIONS_VERBOSE	2
+constexpr int DEBUG_TRANSITIONS_VERBOSE	= 2;
 ConVar g_debug_transitions( "g_debug_transitions", "0", FCVAR_NONE, "Set to 1 and restart the map to be warned if the map has no trigger_transition volumes. Set to 2 to see a dump of all entities & associated results during a transition." );
 
 // Global list of triggers that care about weapon fire
@@ -827,7 +827,7 @@ void CTriggerHurt::EndTouch( CBaseEntity *pOther )
 // Input  : dt - time since last call
 // Output : int - number of entities actually hurt
 //-----------------------------------------------------------------------------
-#define TRIGGER_HURT_FORGIVE_TIME	3.0f	// time in seconds
+constexpr float TRIGGER_HURT_FORGIVE_TIME	= 3.0f;	// time in seconds
 int CTriggerHurt::HurtAllTouchers( float dt )
 {
 	int hurtCount = 0;
@@ -1029,8 +1029,8 @@ void CTriggerOnce::Spawn( void )
 //  Triggers once when player is looking at m_target
 //
 // ##################################################################################
-#define SF_TRIGGERLOOK_FIREONCE		128
-#define SF_TRIGGERLOOK_USEVELOCITY	256
+constexpr int SF_TRIGGERLOOK_FIREONCE		= 128;
+constexpr int SF_TRIGGERLOOK_USEVELOCITY	= 256;
 
 class CTriggerLook : public CTriggerOnce
 {
@@ -1300,10 +1300,10 @@ void CTriggerVolume::Spawn( void )
 	}
 }
 
-#define SF_CHANGELEVEL_NOTOUCH		0x0002
-#define SF_CHANGELEVEL_CHAPTER		0x0004
+constexpr auto SF_CHANGELEVEL_NOTOUCH		= 0x0002;
+constexpr auto SF_CHANGELEVEL_CHAPTER		= 0x0004;
 
-#define cchMapNameMost 32
+constexpr int cchMapNameMost = 32;
 
 enum
 {
@@ -2122,7 +2122,7 @@ int CChangeLevel::AddDependentEntities( int nCount, CBaseEntity **ppEntList, int
 //------------------------------------------------------------------------------
 
 // We can only ever move 512 entities across a transition
-#define MAX_ENTITY 512
+constexpr int MAX_ENTITY = 512;
 
 // FIXME: This has grown into a complicated beast. Can we make this more elegant?
 int CChangeLevel::ChangeList( levellist_t *pLevelList, int maxList )
@@ -2799,13 +2799,13 @@ void CAI_ChangeHintGroup::InputActivate( inputdata_t &inputdata )
 
 
 
-#define SF_CAMERA_PLAYER_POSITION		1
-#define SF_CAMERA_PLAYER_TARGET			2
-#define SF_CAMERA_PLAYER_TAKECONTROL	4
-#define SF_CAMERA_PLAYER_INFINITE_WAIT	8
-#define SF_CAMERA_PLAYER_SNAP_TO		16
-#define SF_CAMERA_PLAYER_NOT_SOLID		32
-#define SF_CAMERA_PLAYER_INTERRUPT		64
+constexpr int SF_CAMERA_PLAYER_POSITION		= 1;
+constexpr int SF_CAMERA_PLAYER_TARGET			= 2;
+constexpr int SF_CAMERA_PLAYER_TAKECONTROL	= 4;
+constexpr int SF_CAMERA_PLAYER_INFINITE_WAIT	= 8;
+constexpr int SF_CAMERA_PLAYER_SNAP_TO		= 16;
+constexpr int SF_CAMERA_PLAYER_NOT_SOLID		= 32;
+constexpr int SF_CAMERA_PLAYER_INTERRUPT		= 64;
 
 
 //-----------------------------------------------------------------------------
@@ -3643,7 +3643,7 @@ void CTriggerProximity::MeasureThink( void )
 //
 // ##################################################################################
 
-#define MAX_WIND_CHANGE		5.0f
+constexpr float MAX_WIND_CHANGE		= 5.0f;
 
 //------------------------------------------------------------------------------
 // Purpose :
@@ -3983,7 +3983,7 @@ int CTriggerWind::DrawDebugTextOverlays(void)
 //  Blows physics objects in the trigger
 //
 // ##################################################################################
-#define TRIGGERIMPACT_VIEWKICK_SCALE 0.1
+constexpr double TRIGGERIMPACT_VIEWKICK_SCALE = 0.1;
 
 class CTriggerImpact : public CTriggerMultiple
 {

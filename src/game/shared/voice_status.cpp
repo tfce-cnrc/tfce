@@ -39,8 +39,8 @@ using namespace vgui;
 extern int cam_thirdperson;
 
 
-#define VOICE_MODEL_INTERVAL		0.3
-#define SQUELCHOSCILLATE_PER_SECOND	2.0f
+constexpr double VOICE_MODEL_INTERVAL		= 0.3;
+constexpr float SQUELCHOSCILLATE_PER_SECOND	= 2.0f;
 
 ConVar voice_modenable( "voice_modenable", "1", FCVAR_ARCHIVE | FCVAR_CLIENTCMD_CAN_EXECUTE, "Enable/disable voice in this mod." );
 ConVar voice_clientdebug( "voice_clientdebug", "0" );

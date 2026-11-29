@@ -17,15 +17,15 @@
 #include <ihltv.h>
 #include <utlrbtree.h>
 
-#define	HLTV_MIN_DIRECTOR_DELAY		10	// minimum delay if director is enabled
-#define	HLTV_MAX_DELAY				120	// maximum delay
+constexpr int HLTV_MIN_DIRECTOR_DELAY		= 10;	// minimum delay if director is enabled
+constexpr int HLTV_MAX_DELAY				= 120;	// maximum delay
 
 
-#define MAX_NUM_CAMERAS				64	// support up to 64 fixed cameras per level
+constexpr int MAX_NUM_CAMERAS				= 64;	// support up to 64 fixed cameras per level
 
-#define MIN_SHOT_LENGTH				4.0f  // minimum time of a cut (seconds)
-#define MAX_SHOT_LENGTH				8.0f  // maximum time of a cut (seconds)
-#define DEF_SHOT_LENGTH				6.0f  // average time of a cut (seconds)
+constexpr float MIN_SHOT_LENGTH				= 4.0f;  // minimum time of a cut (seconds)
+constexpr float MAX_SHOT_LENGTH				= 8.0f;  // maximum time of a cut (seconds)
+constexpr float DEF_SHOT_LENGTH				= 6.0f;  // average time of a cut (seconds)
 
 class CHLTVGameEvent
 {

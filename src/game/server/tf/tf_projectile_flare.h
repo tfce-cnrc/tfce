@@ -13,16 +13,16 @@
 #include "iscorer.h"
 
 // Base force scaler
-#define TF_FLARE_PELLET_FORCE 20.0f
+constexpr float TF_FLARE_PELLET_FORCE = 20.0f;
 
 // The farther the pellet flies, the more force it does up to a max of 4X at 1 second
-#define TF_FLARE_PELLET_FORCE_DISTANCE_SCALE 3.75f
+constexpr float TF_FLARE_PELLET_FORCE_DISTANCE_SCALE = 3.75f;
 
 // We need this to get the player off the ground
-#define TF_FLARE_PELLET_FORCE_UPWARD 275
+constexpr int TF_FLARE_PELLET_FORCE_UPWARD = 275;
 
 // We need this to get the heavy off the ground
-#define TF_FLARE_PELLET_FORCE_UPWARD_HEAVY 525
+constexpr int TF_FLARE_PELLET_FORCE_UPWARD_HEAVY = 525;
 
 
 class CTFProjectile_Flare : public CTFBaseRocket, public IScorer

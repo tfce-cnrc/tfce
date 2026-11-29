@@ -12,8 +12,8 @@
 //-----------------------------------------------------------------------------
 // Cache structure for the TF player class data (includes citizen). 
 //-----------------------------------------------------------------------------
-#define MAX_PLAYERCLASS_SOUND_LENGTH	128
-#define TF_NAME_LENGTH		128
+constexpr int MAX_PLAYERCLASS_SOUND_LENGTH	= 128;
+constexpr int TF_NAME_LENGTH		= 128;
 
 
 #define DEATH_SOUND_FIRST			( DEATH_SOUND_GENERIC )

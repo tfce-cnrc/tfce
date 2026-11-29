@@ -41,7 +41,7 @@
 
 extern ConVar muzzleflash_light;
 
-#define TENT_WIND_ACCEL 50
+constexpr int TENT_WIND_ACCEL = 50;
 
 //Precache the effects
 #ifndef TF_CLIENT_DLL
@@ -1014,7 +1014,7 @@ void CTempEnts::BubbleTrail( const Vector &start, const Vector &end, float flWat
 	}
 }
 
-#define SHARD_VOLUME 12.0	// on shard ever n^3 units
+constexpr double SHARD_VOLUME = 12.0;	// on shard ever n^3 units
 
 //-----------------------------------------------------------------------------
 // Purpose: Only used by BreakModel temp ents for now.  Allows them to share a single
@@ -3348,9 +3348,9 @@ void CTempEnts::HL1EjectBrass( const Vector &vecPosition, const QAngle &angAngle
 	pTemp->die = gpGlobals->curtime + 2.5;
 }
 
-#define SHELLTYPE_PISTOL	0
-#define SHELLTYPE_RIFLE		1
-#define SHELLTYPE_SHOTGUN	2
+constexpr int SHELLTYPE_PISTOL	= 0;
+constexpr int SHELLTYPE_RIFLE		= 1;
+constexpr int SHELLTYPE_SHOTGUN	= 2;
 
 
 void CTempEnts::CSEjectBrass( const Vector &vecPosition, const QAngle &angVelocity, int nVelocity, int shellType, CBasePlayer *pShooter )

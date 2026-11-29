@@ -47,13 +47,13 @@
 // Used for scientists and barneys
 //=========================================================
 
-#define TLK_CFRIENDS		4
+constexpr int TLK_CFRIENDS		= 4;
 
 //=============================================================================
 // >> CNPCSimpleTalker
 //=============================================================================
 
-#define MONOLOGNAME_LEN	16				// sentence names passed as monolog may be no longer than this.
+constexpr int MONOLOGNAME_LEN	= 16;				// sentence names passed as monolog may be no longer than this.
 #define AI_SP_START_MONOLOG 	'~'
 #define AI_SP_MONOLOG_LINE  	'@'
 

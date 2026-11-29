@@ -29,7 +29,7 @@
 
 using namespace vgui;
 
-#define CLASS_COUNT_IMAGES	11
+constexpr int CLASS_COUNT_IMAGES	= 11;
 
 class CTFClassTipsPanel;
 

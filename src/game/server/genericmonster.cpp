@@ -22,7 +22,7 @@
 #include "tier0/memdbgon.h"
 
 // For holograms, make them not solid so the player can walk through them
-#define	SF_GENERICNPC_NOTSOLID					(1 << 16) 
+constexpr auto SF_GENERICNPC_NOTSOLID					= (1 << 16);
 
 //=========================================================
 // NPC's Anim Events Go Here

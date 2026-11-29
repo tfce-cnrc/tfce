@@ -29,7 +29,7 @@
 #endif
 
 // Maximum time between robo arm hits to maintain the three-hit-combo
-#define ROBOARM_COMBO_TIMEOUT 1.0f
+constexpr float ROBOARM_COMBO_TIMEOUT = 1.0f;
 
 //=============================================================================
 //

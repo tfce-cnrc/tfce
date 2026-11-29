@@ -12,18 +12,18 @@
 #include "bot_npc/bot_npc_body.h"
 #include "../halloween_base_boss.h"
 
-#define EYEBALL_RADIUS 100.0f
+constexpr float EYEBALL_RADIUS = 100.0f;
 
-#define EYEBALL_NORMAL_SKIN 0
-#define EYEBALL_RED_SKIN 1
-#define EYEBALL_TEAM_RED 2
-#define EYEBALL_TEAM_BLUE 3
+constexpr int EYEBALL_NORMAL_SKIN = 0;
+constexpr int EYEBALL_RED_SKIN = 1;
+constexpr int EYEBALL_TEAM_RED = 2;
+constexpr int EYEBALL_TEAM_BLUE = 3;
 
-#define PURGATORY_Z -1152
+constexpr int PURGATORY_Z = -1152;
 
-#define EYEBALL_ANGRY	2
-#define EYEBALL_GRUMPY	1
-#define EYEBALL_CALM	0
+constexpr int EYEBALL_ANGRY	= 2;
+constexpr int EYEBALL_GRUMPY	= 1;
+constexpr int EYEBALL_CALM	= 0;
 
 extern ConVar tf_eyeball_boss_debug;
 extern ConVar tf_eyeball_boss_debug_orientation;

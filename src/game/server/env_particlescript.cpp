@@ -14,7 +14,7 @@
 #include "tier0/memdbgon.h"
 
 // HACK HACK:  Must match cl_dll/cl_animevent.h!!!!
-#define CL_EVENT_SPRITEGROUP_CREATE		6002
+constexpr int CL_EVENT_SPRITEGROUP_CREATE		= 6002;
 
 //-----------------------------------------------------------------------------
 // An entity which emits other entities at points 

@@ -86,7 +86,7 @@ enum
 	GESTURE_SLOT_COUNT,
 };
 
-#define GESTURE_SLOT_INVALID	-1
+constexpr int GESTURE_SLOT_INVALID	= -1;
 
 struct GestureSlot_t
 {

@@ -2815,8 +2815,8 @@ void UTIL_BoundToWorldSize( Vector *pVecPos )
 // Tests!
 //
 
-#define NUM_KDTREE_TESTS		2500
-#define NUM_KDTREE_ENTITY_SIZE	256
+constexpr int NUM_KDTREE_TESTS		= 2500;
+constexpr int NUM_KDTREE_ENTITY_SIZE	= 256;
 
 void CC_KDTreeTest( const CCommand &args )
 {
@@ -3118,7 +3118,7 @@ static ConCommand voxeltree_sphere( "voxeltree_sphere", CC_VoxelTreeSphere, "Vie
 
 
 
-#define NUM_COLLISION_TESTS 2500
+constexpr int NUM_COLLISION_TESTS = 2500;
 void CC_CollisionTest( const CCommand &args )
 {
 	if ( !physenv )

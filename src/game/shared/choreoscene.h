@@ -27,12 +27,12 @@ class IChoreoStringPool;
 #include "expressionsample.h"
 #include "choreoevent.h"
 
-#define DEFAULT_SCENE_FPS	60
-#define MIN_SCENE_FPS		10
-#define MAX_SCENE_FPS		240
+constexpr int DEFAULT_SCENE_FPS	= 60;
+constexpr int MIN_SCENE_FPS		= 10;
+constexpr int MAX_SCENE_FPS		= 240;
 
 #define SCENE_BINARY_TAG		MAKEID( 'b', 'v', 'c', 'd' )
-#define SCENE_BINARY_VERSION	0x04
+constexpr auto SCENE_BINARY_VERSION	= 0x04;
 
 //-----------------------------------------------------------------------------
 // Purpose: Container for choreographed scene of events for actors

@@ -112,9 +112,9 @@ public:
 const Vector AIN_NO_DEST( FLT_MAX, FLT_MAX, FLT_MAX );
 #define NavVecToString(v) ((v == AIN_NO_DEST) ? "AIN_NO_DEST" : VecToString(v))
 
-#define FLIER_CUT_CORNER_DIST		16 // 8 means the npc's bounding box is contained without the box of the node in WC
+constexpr int FLIER_CUT_CORNER_DIST		= 16; // 8 means the npc's bounding box is contained without the box of the node in WC
 
-#define NAV_STOP_MOVING_TOLERANCE	6	// Goal tolerance for TASK_STOP_MOVING stopping paths
+constexpr int NAV_STOP_MOVING_TOLERANCE	= 6;	// Goal tolerance for TASK_STOP_MOVING stopping paths
 
 //-----------------------------------------------------------------------------
 // class CAI_Navigator
@@ -3116,8 +3116,8 @@ void CAI_Navigator::SimplifyFlyPath( unsigned collisionMask, const CBaseEntity *
 
 //-----------------------------------------------------------------------------
 
-#define FLY_ROUTE_SIMPLIFY_TIME_DELAY 0.3
-#define FLY_ROUTE_SIMPLIFY_LOOK_DIST (12.0*12.0)
+constexpr double FLY_ROUTE_SIMPLIFY_TIME_DELAY = 0.3;
+constexpr auto FLY_ROUTE_SIMPLIFY_LOOK_DIST = (12.0*12.0);
 
 bool CAI_Navigator::SimplifyFlyPath(  const AI_ProgressFlyPathParams_t &params )
 {

@@ -43,7 +43,7 @@ PRECACHE_REGISTER(obj_attachment_sapper);
 ConVar	obj_sapper_amount( "obj_sapper_amount", "30", FCVAR_NONE, "Amount of health inflicted by a Sapper object per second" );
 
 #define SAPPER_THINK_CONTEXT		"SapperThink"
-#define SAPPER_REMOVE_DISABLE_TIME			1.0f
+constexpr float SAPPER_REMOVE_DISABLE_TIME			= 1.0f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

@@ -26,7 +26,7 @@ class CVGuiScreen;
 #define CBaseCombatWeapon C_BaseCombatWeapon
 #endif
 
-#define VIEWMODEL_INDEX_BITS 1
+constexpr int VIEWMODEL_INDEX_BITS = 1;
 
 class CBaseViewModel : public CBaseAnimating, public IHasOwner
 {

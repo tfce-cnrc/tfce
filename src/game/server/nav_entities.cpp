@@ -56,7 +56,7 @@ LINK_ENTITY_TO_CLASS( func_nav_prefer, CFuncNavPrefer );
 CUtlVector< CHandle< CFuncNavCost > > CFuncNavCost::gm_masterCostVector;
 CountdownTimer CFuncNavCost::gm_dirtyTimer;
 
-#define UPDATE_DIRTY_TIME 0.2f
+constexpr float UPDATE_DIRTY_TIME = 0.2f;
 
 
 //--------------------------------------------------------------------------------------------------------

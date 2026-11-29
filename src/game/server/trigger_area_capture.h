@@ -16,15 +16,15 @@
 
 class CTeamTrainWatcher;
 
-#define AREA_ATTEND_TIME 0.7f
+constexpr float AREA_ATTEND_TIME = 0.7f;
 
-#define AREA_THINK_TIME 0.1f
+constexpr float AREA_THINK_TIME = 0.1f;
 
-#define CAPTURE_NORMAL					0
-#define CAPTURE_CATCHUP_ALIVEPLAYERS	1
+constexpr int CAPTURE_NORMAL					= 0;
+constexpr int CAPTURE_CATCHUP_ALIVEPLAYERS	= 1;
 
-#define MAX_CLIENT_AREAS				128
-#define MAX_AREA_CAPPERS				9
+constexpr int MAX_CLIENT_AREAS				= 128;
+constexpr int MAX_AREA_CAPPERS				= 9;
 
 //-----------------------------------------------------------------------------
 // Purpose: An area entity that players must remain in in order to active another entity

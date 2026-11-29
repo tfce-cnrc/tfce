@@ -16,15 +16,15 @@
 #include "c_baseplayer.h"
 
 // size of the friend background frame (see texture ico_friend_indicator_avatar)
-#define FRIEND_ICON_SIZE_X	(55)	
-#define FRIEND_ICON_SIZE_Y	(34)
+constexpr auto FRIEND_ICON_SIZE_X	= (55);
+constexpr auto FRIEND_ICON_SIZE_Y	= (34);
 
 // offset of avatar within the friend icon
-#define FRIEND_ICON_AVATAR_INDENT_X	(22)
-#define FRIEND_ICON_AVATAR_INDENT_Y	(1)
+constexpr auto FRIEND_ICON_AVATAR_INDENT_X	= (22);
+constexpr auto FRIEND_ICON_AVATAR_INDENT_Y	= (1);
 
 // size of the standard avatar icon (unless override by SetAvatarSize)
-#define DEFAULT_AVATAR_SIZE		(32)
+constexpr auto DEFAULT_AVATAR_SIZE		= (32);
 
 
 //=============================================================================

@@ -15,11 +15,11 @@
 #include "tier0/memdbgon.h"
 
 //NOTENOTE: Mirrored in dlls\steamjet.h
-#define	STEAM_NORMAL	0
-#define	STEAM_HEATWAVE	1
+constexpr int STEAM_NORMAL	= 0;
+constexpr int STEAM_HEATWAVE	= 1;
 
-#define STEAMJET_NUMRAMPS			5
-#define SF_EMISSIVE					0x00000001
+constexpr int STEAMJET_NUMRAMPS			= 5;
+constexpr auto SF_EMISSIVE					= 0x00000001;
 
 
 //==================================================

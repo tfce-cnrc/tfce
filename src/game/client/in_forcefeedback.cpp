@@ -15,7 +15,7 @@
 #include "forcefeedback.h"
 #include "filesystem.h"
 
-#define DIRECTINPUT_VERSION 0x0800
+constexpr auto DIRECTINPUT_VERSION = 0x0800;
 
 #include "dinput.h"
 

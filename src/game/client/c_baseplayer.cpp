@@ -75,8 +75,8 @@ int g_nKillCamTarget2 = 0;
 
 extern ConVar mp_forcecamera; // in gamevars_shared.h
 
-#define FLASHLIGHT_DISTANCE		1000
-#define MAX_VGUI_INPUT_MODE_SPEED 30
+constexpr int FLASHLIGHT_DISTANCE		= 1000;
+constexpr int MAX_VGUI_INPUT_MODE_SPEED = 30;
 #define MAX_VGUI_INPUT_MODE_SPEED_SQ (MAX_VGUI_INPUT_MODE_SPEED*MAX_VGUI_INPUT_MODE_SPEED)
 
 static Vector WALL_MIN(-WALL_OFFSET,-WALL_OFFSET,-WALL_OFFSET);

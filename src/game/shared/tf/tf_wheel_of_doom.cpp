@@ -33,13 +33,13 @@ END_DATADESC()
 
 extern ConVar sv_gravity;
 
-#define WHEEL_SPIN_TIME 5.75f
-#define	WHEEL_SPIN_TIME_BIAS 0.3f
-#define	WHEEL_FASTEST_SPIN_RATE 0.1f
-#define	WHEEL_SLOWEST_SPIN_RATE 0.55f
+constexpr float WHEEL_SPIN_TIME = 5.75f;
+constexpr float WHEEL_SPIN_TIME_BIAS = 0.3f;
+constexpr float WHEEL_FASTEST_SPIN_RATE = 0.1f;
+constexpr float WHEEL_SLOWEST_SPIN_RATE = 0.55f;
 
-#define	WHEEL_SPIRAL_GROW_RATE 0.55f
-#define	WHEEL_SPIRAL_SHRINK_RATE 0.55f
+constexpr float WHEEL_SPIRAL_GROW_RATE = 0.55f;
+constexpr float WHEEL_SPIRAL_SHRINK_RATE = 0.55f;
 
 
 #define EFFECT_WHAMMY	1<<0

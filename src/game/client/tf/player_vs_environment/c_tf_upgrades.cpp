@@ -33,7 +33,7 @@
 #include "tf_mann_vs_machine_stats.h"
 #include "c_tf_playerresource.h"
 
-#define UPGRADE_PANEL_LEVEL_LABEL_COUNT 10
+constexpr int UPGRADE_PANEL_LEVEL_LABEL_COUNT = 10;
 
 
 ConVar tf_mvm_tabs_discovered( "tf_mvm_tabs_discovered", "0", FCVAR_ARCHIVE, "Remember how many times players have clicked tabs." );

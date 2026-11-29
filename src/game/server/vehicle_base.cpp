@@ -22,7 +22,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_PROP_VEHICLE_ALWAYSTHINK		0x00000001
+constexpr auto SF_PROP_VEHICLE_ALWAYSTHINK		= 0x00000001;
 
 ConVar g_debug_vehiclebase( "g_debug_vehiclebase", "0", FCVAR_CHEAT );
 extern ConVar g_debug_vehicledriver;
@@ -238,7 +238,7 @@ void CPropVehicle::Think()
 	}
 }
 
-#define SMOOTHING_FACTOR 0.9
+constexpr double SMOOTHING_FACTOR = 0.9;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

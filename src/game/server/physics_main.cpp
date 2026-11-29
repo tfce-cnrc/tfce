@@ -983,7 +983,7 @@ void CBaseEntity::PhysicsCheckSweep( const Vector& vecAbsStart, const Vector &ve
 
 
 
-#define	MAX_CLIP_PLANES	5
+constexpr int MAX_CLIP_PLANES	= 5;
 //-----------------------------------------------------------------------------
 // Purpose: The basic solid body movement attempt/clip that slides along multiple planes
 // Input  : time - Amount of time to try moving for
@@ -1586,7 +1586,7 @@ void CBaseEntity::CheckStepSimulationChanged()
 }
 
 
-#define STEP_TELPORTATION_VEL_SQ	( 4096.0f * 4096.0f )
+constexpr auto STEP_TELPORTATION_VEL_SQ	= ( 4096.0f * 4096.0f );
 //-----------------------------------------------------------------------------
 // Purpose: Run regular think and latch off angle/origin changes so we can interpolate them on the server to fake simulation
 // Input  : *step - 
@@ -1929,7 +1929,7 @@ void CBaseEntity::PhysicsStepRunTimestep( float timestep )
 }
 
 // After this long, if a player isn't updating, then return it's projectiles to server control
-#define PLAYER_PACKETS_STOPPED_SO_RETURN_TO_PHYSICS_TIME 1.0f
+constexpr float PLAYER_PACKETS_STOPPED_SO_RETURN_TO_PHYSICS_TIME = 1.0f;
 
 void Physics_SimulateEntity( CBaseEntity *pEntity )
 {

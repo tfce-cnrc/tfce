@@ -86,7 +86,7 @@ LINK_ENTITY_TO_CLASS(obj_dispenser, CObjectDispenser);
 PRECACHE_REGISTER(obj_dispenser);
 
 // How much ammo is given our per use
-#define DISPENSER_DROP_METAL		40
+constexpr int DISPENSER_DROP_METAL		= 40;
 
 float g_flDispenserHealRates[4] = 
 {

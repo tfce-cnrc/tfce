@@ -14,9 +14,9 @@
 #include "predictable_entity.h"
 #include "baseentity_shared.h"
 
-#define SF_SPRITE_STARTON		0x0001
-#define SF_SPRITE_ONCE			0x0002
-#define SF_SPRITE_TEMPORARY		0x8000
+constexpr auto SF_SPRITE_STARTON		= 0x0001;
+constexpr auto SF_SPRITE_ONCE			= 0x0002;
+constexpr auto SF_SPRITE_TEMPORARY		= 0x8000;
 
 class CBasePlayer;
 

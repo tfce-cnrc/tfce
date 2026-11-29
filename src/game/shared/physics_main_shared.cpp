@@ -1280,7 +1280,7 @@ void CBaseEntity::PhysicsAddGravityMove( Vector &move )
 }
 
 
-#define	STOP_EPSILON	0.1
+constexpr double STOP_EPSILON	= 0.1;
 //-----------------------------------------------------------------------------
 // Purpose: Slide off of the impacting object.  Returns the blocked flags (1 = floor, 2 = step / wall)
 // Input  : in - 

@@ -34,8 +34,8 @@ enum ParticleAttachment_t
 
 extern int GetAttachTypeFromString( const char *pszString );
 
-#define PARTICLE_DISPATCH_FROM_ENTITY		(1<<0)
-#define PARTICLE_DISPATCH_RESET_PARTICLES	(1<<1)
+constexpr auto PARTICLE_DISPATCH_FROM_ENTITY		= (1<<0);
+constexpr auto PARTICLE_DISPATCH_RESET_PARTICLES	= (1<<1);
 
 struct te_tf_particle_effects_colors_t
 {

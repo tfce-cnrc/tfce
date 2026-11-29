@@ -23,7 +23,7 @@
 #define CTFParticleCannon C_TFParticleCannon
 #endif
 
-#define TF_PARTICLE_MAX_CHARGE_TIME 2.f
+constexpr float TF_PARTICLE_MAX_CHARGE_TIME = 2.f;
 
 class CTFParticleCannon : public CTFRocketLauncher
 {

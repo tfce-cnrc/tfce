@@ -15,11 +15,11 @@
 #include <game/client/iviewport.h>
 #include "GameEventListener.h"
 
-#define TYPE_NOTEAM			0	// NOTEAM must be zero :)
-#define TYPE_TEAM			1	// a section for a single team	
-#define TYPE_PLAYERS		2
-#define TYPE_SPECTATORS		3	// a section for a spectator group
-#define TYPE_BLANK			4
+constexpr int TYPE_NOTEAM			= 0;	// NOTEAM must be zero :)
+constexpr int TYPE_TEAM			= 1;	// a section for a single team	
+constexpr int TYPE_PLAYERS		= 2;
+constexpr int TYPE_SPECTATORS		= 3;	// a section for a spectator group
+constexpr int TYPE_BLANK			= 4;
 
 
 //-----------------------------------------------------------------------------

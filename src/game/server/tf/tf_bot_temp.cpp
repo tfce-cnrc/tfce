@@ -995,7 +995,7 @@ void botdata_t::Bot_AliveMovementThink( QAngle *vecAngles, Vector *vecMove )
 }
 
 //------------------------------------------------------------------------------------------------------------
-#define COS_TABLE_SIZE 256
+constexpr int COS_TABLE_SIZE = 256;
 static float cosTable[ COS_TABLE_SIZE ];
 static bool bBotTrigInitted = false;
 

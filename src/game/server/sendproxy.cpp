@@ -103,7 +103,7 @@ void* SendProxy_OnlyToTeam( const SendProp *pProp, const void *pStruct, const vo
 }
 REGISTER_SEND_PROXY_NON_MODIFIED_POINTER( SendProxy_OnlyToTeam );
 
-#define TIME_BITS 24
+constexpr int TIME_BITS = 24;
 
 // This table encodes edict data.
 
@@ -127,7 +127,7 @@ SendProp SendPropTime(
 
 #if !defined( NO_ENTITY_PREDICTION )
 
-#define PREDICTABLE_ID_BITS 31
+constexpr int PREDICTABLE_ID_BITS = 31;
 
 //-----------------------------------------------------------------------------
 // Purpose: Converts a predictable Id to an integer

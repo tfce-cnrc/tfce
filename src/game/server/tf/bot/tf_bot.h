@@ -21,7 +21,7 @@
 #include "utlstack.h"
 #include "bot/map_entities/tf_bot_generator.h"		// action point
 
-#define TF_BOT_TYPE	1337
+constexpr int TF_BOT_TYPE	= 1337;
 
 class CTriggerAreaCapture;
 class CTFBotActionPoint;
@@ -32,21 +32,21 @@ extern void BotGenerateAndWearItem( CTFPlayer *pBot, const char *itemName );
 
 //----------------------------------------------------------------------------
 // These must remain in sync with the bot_generator's spawnflags in tf.fgd:
-#define TFBOT_IGNORE_ENEMY_SCOUTS		0x0001
-#define TFBOT_IGNORE_ENEMY_SOLDIERS		0x0002
-#define TFBOT_IGNORE_ENEMY_PYROS		0x0004
-#define TFBOT_IGNORE_ENEMY_DEMOMEN		0x0008
-#define TFBOT_IGNORE_ENEMY_HEAVIES		0x0010
-#define TFBOT_IGNORE_ENEMY_MEDICS		0x0020
-#define TFBOT_IGNORE_ENEMY_ENGINEERS	0x0040
-#define TFBOT_IGNORE_ENEMY_SNIPERS		0x0080
-#define TFBOT_IGNORE_ENEMY_SPIES		0x0100
-#define TFBOT_IGNORE_ENEMY_SENTRY_GUNS	0x0200
-#define TFBOT_IGNORE_SCENARIO_GOALS		0x0400
+constexpr auto TFBOT_IGNORE_ENEMY_SCOUTS		= 0x0001;
+constexpr auto TFBOT_IGNORE_ENEMY_SOLDIERS		= 0x0002;
+constexpr auto TFBOT_IGNORE_ENEMY_PYROS		= 0x0004;
+constexpr auto TFBOT_IGNORE_ENEMY_DEMOMEN		= 0x0008;
+constexpr auto TFBOT_IGNORE_ENEMY_HEAVIES		= 0x0010;
+constexpr auto TFBOT_IGNORE_ENEMY_MEDICS		= 0x0020;
+constexpr auto TFBOT_IGNORE_ENEMY_ENGINEERS	= 0x0040;
+constexpr auto TFBOT_IGNORE_ENEMY_SNIPERS		= 0x0080;
+constexpr auto TFBOT_IGNORE_ENEMY_SPIES		= 0x0100;
+constexpr auto TFBOT_IGNORE_ENEMY_SENTRY_GUNS	= 0x0200;
+constexpr auto TFBOT_IGNORE_SCENARIO_GOALS		= 0x0400;
 
-#define TFBOT_ALL_BEHAVIOR_FLAGS		0xFFFF
+constexpr auto TFBOT_ALL_BEHAVIOR_FLAGS		= 0xFFFF;
 
-#define TFBOT_MVM_MAX_PATH_LENGTH		0.0f // 7000.0f			// in MvM, all pathfinds are limited to this (0 == no limit)
+constexpr float TFBOT_MVM_MAX_PATH_LENGTH		= 0.0f; // 7000.0f			// in MvM, all pathfinds are limited to this (0 == no limit)
 
 
 //----------------------------------------------------------------------------

@@ -42,7 +42,7 @@ enum teleport_stages_t
 };
 
 // Convar restoration save/restore
-#define MAX_MODIFIED_CONVAR_STRING		128
+constexpr int MAX_MODIFIED_CONVAR_STRING		= 128;
 struct modifiedconvars_t 
 {
 	DECLARE_SIMPLE_DATADESC();

@@ -2526,7 +2526,7 @@ void ActivityList_RegisterSharedActivities( void )
 } 
 
 // HACKHACK: Keep backwards compatibility on broken activities temporarily
-#define ACTIVITY_FILE_TAG 0x80800000
+constexpr auto ACTIVITY_FILE_TAG = 0x80800000;
 
 class CActivityDataOps : public CDefSaveRestoreOps
 {

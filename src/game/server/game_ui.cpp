@@ -22,10 +22,10 @@
 //----------------------------------------------------------------
 // Spawn flags
 //----------------------------------------------------------------
-#define  SF_GAMEUI_FREEZE_PLAYER		32	
-#define  SF_GAMEUI_HIDE_WEAPON			64	
-#define  SF_GAMEUI_USE_DEACTIVATES		128
-#define  SF_GAMEUI_JUMP_DEACTIVATES		256
+constexpr int SF_GAMEUI_FREEZE_PLAYER		= 32;
+constexpr int SF_GAMEUI_HIDE_WEAPON			= 64;
+constexpr int SF_GAMEUI_USE_DEACTIVATES		= 128;
+constexpr int SF_GAMEUI_JUMP_DEACTIVATES		= 256;
 
 
 class CGameUI : public CBaseEntity

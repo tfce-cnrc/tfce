@@ -26,7 +26,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define CC_INSET		6
+constexpr int CC_INSET		= 6;
 
 extern ISoundEmitterSystemBase *soundemitterbase;
 
@@ -40,10 +40,10 @@ static ConVar cc_subtitles( "cc_subtitles", "0", FCVAR_ARCHIVE | FCVAR_ARCHIVE_X
 ConVar english( "english", "1", FCVAR_USERINFO, "If set to 1, running the english language set of assets." );
 static ConVar cc_smallfontlength( "cc_smallfontlength", "300", 0, "If text stream is this long, force usage of small font size." );
 
-#define	MAX_CAPTION_CHARACTERS		4096
+constexpr int MAX_CAPTION_CHARACTERS		= 4096;
 
-#define CAPTION_PAN_FADE_TIME		0.5			// The time it takes for a line to fade while panning over a large entry
-#define CAPTION_PAN_SLIDE_TIME		0.5			// The time it takes for a line to slide on while panning over a large entry
+constexpr double CAPTION_PAN_FADE_TIME		= 0.5;			// The time it takes for a line to fade while panning over a large entry
+constexpr double CAPTION_PAN_SLIDE_TIME		= 0.5;			// The time it takes for a line to slide on while panning over a large entry
 
 
 // A work unit is a pre-processed chunk of CC text to display

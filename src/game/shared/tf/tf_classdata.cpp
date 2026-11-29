@@ -11,7 +11,7 @@
 extern bool UseHWMorphModels();
 
 // Spy speed, overriding scripts/playerclasses/spy.txt (110% of 300 HU)
-#define TF_SPY_MAX_SPEED				330.0f
+constexpr float TF_SPY_MAX_SPEED				= 330.0f;
 
 // Player class files
 #define TF_CLASS_UNDEFINED_FILE			""

@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#define	DEFAULT_GIB_LIFETIME	4.0f
+constexpr float DEFAULT_GIB_LIFETIME	= 4.0f;
 
 // Base client gibs
 

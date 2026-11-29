@@ -12,7 +12,7 @@
 #include "tier0/memdbgon.h"
 
 // A sphere around the player used for backface culling of areaportals.
-#define VIEWER_PADDING	80
+constexpr int VIEWER_PADDING	= 80;
 
 
 CUtlLinkedList<CFuncAreaPortalBase*, unsigned short> g_AreaPortals;

@@ -10,7 +10,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define ENV_PROJECTEDTEXTURE_STARTON			(1<<0)
+constexpr auto ENV_PROJECTEDTEXTURE_STARTON			= (1<<0);
 
 //-----------------------------------------------------------------------------
 // Purpose: 

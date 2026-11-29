@@ -12,7 +12,7 @@
 #include "tier0/memdbgon.h"
 
 
-#define NUM_DL_EXPONENT_BITS	8
+constexpr int NUM_DL_EXPONENT_BITS	= 8;
 #define MIN_DL_EXPONENT_VALUE	-((1 << (NUM_DL_EXPONENT_BITS-1)) - 1)
 #define MAX_DL_EXPONENT_VALUE	((1 << (NUM_DL_EXPONENT_BITS-1)) - 1)
 

@@ -144,8 +144,8 @@ void CEntityBird::SpawnRandomBirds( void )
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-#define ENTITY_FLYING_BIRD_SPEED_MIN		200
-#define ENTITY_FLYING_BIRD_SPEED_MAX		500
+constexpr int ENTITY_FLYING_BIRD_SPEED_MIN		= 200;
+constexpr int ENTITY_FLYING_BIRD_SPEED_MAX		= 500;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

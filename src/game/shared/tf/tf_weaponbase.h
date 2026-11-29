@@ -43,7 +43,7 @@
 #include "ihasgenericmeter.h"
 #endif // GAME_DLL
 
-#define MAX_TRACER_NAME		128
+constexpr int MAX_TRACER_NAME		= 128;
 
 class CTFPlayer;
 class CBaseObject;
@@ -235,7 +235,7 @@ protected:
 	const IHandleEntity *m_pPassEnt2;
 };
 
-#define ENERGY_WEAPON_MAX_CHARGE		20
+constexpr int ENERGY_WEAPON_MAX_CHARGE		= 20;
 
 #define TF_PARTICLE_WEAPON_BLUE_1	Vector( 0.345, 0.52, 0.635 )
 #define TF_PARTICLE_WEAPON_BLUE_2	Vector( 0.145, 0.427, 0.55 )
@@ -782,6 +782,6 @@ private:
 bool WeaponID_IsSniperRifle( int iWeaponID );
 bool WeaponID_IsSniperRifleOrBow( int iWeaponID );
 
-#define WEAPON_RANDOM_RANGE 10000
+constexpr int WEAPON_RANDOM_RANGE = 10000;
 
 #endif // TF_WEAPONBASE_H

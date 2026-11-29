@@ -12,8 +12,8 @@
 #endif
 
 //!! replace this with generic start enabled/disabled
-#define SF_WALL_START_OFF		0x0001
-#define SF_IGNORE_PLAYERUSE		0x0002
+constexpr auto SF_WALL_START_OFF		= 0x0001;
+constexpr auto SF_IGNORE_PLAYERUSE		= 0x0002;
 
 //-----------------------------------------------------------------------------
 // Purpose: basic solid geometry

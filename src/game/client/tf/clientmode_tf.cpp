@@ -102,9 +102,9 @@ ConVar default_fov( "default_fov", "100", FCVAR_CHEAT );
 ConVar fov_desired( "fov_desired", "100", FCVAR_ARCHIVE | FCVAR_USERINFO, "Sets the base field-of-view.", true, 20.0, true, MAX_FOV );
 
 
-#define TF_HIGHFIVE_HINT_MAXDIST		512.0f
-#define TF_HIGHFIVE_HINT_MAXHINTS		3
-#define TF_HIGHFIVE_HINT_MINTIMEBETWEEN	10.0f
+constexpr float TF_HIGHFIVE_HINT_MAXDIST		= 512.0f;
+constexpr int TF_HIGHFIVE_HINT_MAXHINTS		= 3;
+constexpr float TF_HIGHFIVE_HINT_MINTIMEBETWEEN	= 10.0f;
 ConVar tf_highfive_hintcount( "tf_highfive_hintcount", "0", FCVAR_CLIENTDLL | FCVAR_DONTRECORD | FCVAR_ARCHIVE, "Counts the number of times the high five hint has been displayed", true, 0, false, 0 );
 
 ConVar tf_delete_temp_files( "tf_delete_temp_files", "1", FCVAR_CLIENTDLL | FCVAR_ARCHIVE, "Delete custom player sprays and other temp files during shutdown" );

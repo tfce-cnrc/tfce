@@ -24,11 +24,11 @@ void ModelSoundsCache_FinishModel( CStudioHdr *hdr );
 void VerifySequenceIndex( CStudioHdr *pstudiohdr );
 
 // HACK:  This must match the #define in cl_animevent.h in the client .dll code!!!
-#define CL_EVENT_SOUND				5004
-#define CL_EVENT_FOOTSTEP_LEFT		6004
-#define CL_EVENT_FOOTSTEP_RIGHT		6005
-#define CL_EVENT_MFOOTSTEP_LEFT		6006
-#define CL_EVENT_MFOOTSTEP_RIGHT	6007
+constexpr int CL_EVENT_SOUND				= 5004;
+constexpr int CL_EVENT_FOOTSTEP_LEFT		= 6004;
+constexpr int CL_EVENT_FOOTSTEP_RIGHT		= 6005;
+constexpr int CL_EVENT_MFOOTSTEP_LEFT		= 6006;
+constexpr int CL_EVENT_MFOOTSTEP_RIGHT	= 6007;
 
 
 extern ISoundEmitterSystemBase *soundemitterbase;

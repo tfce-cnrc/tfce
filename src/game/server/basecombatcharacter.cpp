@@ -2824,7 +2824,7 @@ bool CBaseCombatCharacter::IsGlowEffectActive( void )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-#define MAX_MISS_CANDIDATES 16
+constexpr int MAX_MISS_CANDIDATES = 16;
 CBaseEntity *CBaseCombatCharacter::FindMissTarget( void )
 {
 	CBaseEntity *pMissCandidates[ MAX_MISS_CANDIDATES ];

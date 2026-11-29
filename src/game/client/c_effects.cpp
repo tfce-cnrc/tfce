@@ -645,11 +645,11 @@ CClient_Precipitation::~CClient_Precipitation()
 // Precache data
 //-----------------------------------------------------------------------------
 
-#define SNOW_SPEED	80.0f
-#define RAIN_SPEED	425.0f
+constexpr float SNOW_SPEED	= 80.0f;
+constexpr float RAIN_SPEED	= 425.0f;
 
-#define RAIN_TRACER_WIDTH 0.35f
-#define SNOW_TRACER_WIDTH 0.7f
+constexpr float RAIN_TRACER_WIDTH = 0.35f;
+constexpr float SNOW_TRACER_WIDTH = 0.7f;
 
 void CClient_Precipitation::Precache( )
 {
@@ -814,7 +814,7 @@ float AshDebrisEffect::UpdateAlpha( const SimpleParticle *pParticle )
 	return ( ((float)pParticle->m_uchStartAlpha/255.0f) * sin( M_PI * (pParticle->m_flLifetime / pParticle->m_flDieTime) ) );
 }
 
-#define ASH_PARTICLE_NOISE 0x4
+constexpr auto ASH_PARTICLE_NOISE = 0x4;
 
 float AshDebrisEffect::UpdateRoll( SimpleParticle *pParticle, float timeDelta )
 {

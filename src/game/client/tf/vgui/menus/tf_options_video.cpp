@@ -15,7 +15,7 @@
 using namespace vgui;
 
 // Seconds before a display mode change nobody confirmed is reverted
-#define KEEP_MODE_TIMEOUT	15.0f
+constexpr float KEEP_MODE_TIMEOUT	= 15.0f;
 
 enum
 {

@@ -19,7 +19,7 @@
 
 using namespace vgui;
 
-#define NUM_TAUNT_SLOTS 8
+constexpr int NUM_TAUNT_SLOTS = 8;
 
 class CHudMenuTauntSelection : public CHudElement, public EditablePanel
 {

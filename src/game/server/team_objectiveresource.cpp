@@ -14,10 +14,10 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define CAPHUD_PARITY_BITS		6
+constexpr int CAPHUD_PARITY_BITS		= 6;
 #define CAPHUD_PARITY_MASK		((1<<CAPHUD_PARITY_BITS)-1)
 
-#define LAZY_UPDATE_TIME		3
+constexpr int LAZY_UPDATE_TIME		= 3;
 
 // Datatable
 IMPLEMENT_SERVERCLASS_ST_NOBASE(CBaseTeamObjectiveResource, DT_BaseTeamObjectiveResource)

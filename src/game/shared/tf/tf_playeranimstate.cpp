@@ -28,9 +28,9 @@
 #include "func_capture_zone.h"
 #endif
 
-#define TF_RUN_SPEED			320.0f
-#define TF_WALK_SPEED			75.0f
-#define TF_CROUCHWALK_SPEED		110.0f
+constexpr float TF_RUN_SPEED			= 320.0f;
+constexpr float TF_WALK_SPEED			= 75.0f;
+constexpr float TF_CROUCHWALK_SPEED		= 110.0f;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

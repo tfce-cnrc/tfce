@@ -18,7 +18,7 @@
 #include "basemodelpanel.h"
 #include "econ_controls.h"
 
-#define ITEM_MODEL_IMAGE_CACHE_SIZE		3
+constexpr int ITEM_MODEL_IMAGE_CACHE_SIZE		= 3;
 
 #define ATTRIB_LABEL_INDENT				XRES(5)
 

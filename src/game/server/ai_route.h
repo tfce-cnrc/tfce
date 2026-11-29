@@ -26,7 +26,7 @@ class CAI_BaseNPC;
 //	>> CAI_Path
 //=============================================================================
 
-#define DEF_WAYPOINT_TOLERANCE (0.1)
+constexpr auto DEF_WAYPOINT_TOLERANCE = (0.1);
 
 class CAI_Path
 {

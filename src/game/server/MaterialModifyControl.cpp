@@ -13,8 +13,8 @@
 // FIXME: This really should inherit from something	more lightweight.
 //------------------------------------------------------------------------------
 
-#define MATERIAL_MODIFY_STRING_SIZE			255
-#define MATERIAL_MODIFY_ANIMATION_UNSET		-1
+constexpr int MATERIAL_MODIFY_STRING_SIZE			= 255;
+constexpr int MATERIAL_MODIFY_ANIMATION_UNSET		= -1;
 
 // Must match C_MaterialModifyControl.cpp
 enum MaterialModifyMode_t

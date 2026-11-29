@@ -19,7 +19,7 @@
 #include "hud_controlpointicons.h"
 #include "GameEventListener.h"
 
-#define MAX_BOSS_STUN_SKILL_SHOTS 3
+constexpr int MAX_BOSS_STUN_SKILL_SHOTS = 3;
 
 //-----------------------------------------------------------------------------
 // Purpose:  Parent panel for the various objective displays

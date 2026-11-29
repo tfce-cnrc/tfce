@@ -25,7 +25,7 @@
 #include "tier0/memdbgon.h"
 
 // Spawnflags
-#define SF_MESSAGE_DISABLED		1
+constexpr int SF_MESSAGE_DISABLED		= 1;
 
 //-----------------------------------------------------------------------------
 // Purpose: 

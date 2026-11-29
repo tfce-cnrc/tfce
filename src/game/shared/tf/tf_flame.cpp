@@ -28,7 +28,7 @@ const float tf_flame_burn_index_per_collide_remap_y = 50.f;
 const float tf_flame_burn_index_damage_scale_min = 0.5f;
 
 // How much bigger flames look at full damage ramp up
-#define TF_FLAME_RAMP_VISUAL_SIZE_BONUS	0.3f
+constexpr float TF_FLAME_RAMP_VISUAL_SIZE_BONUS	= 0.3f;
 
 ConVar tf_flame_dmg_mode_dist( "tf_flame_dmg_mode_dist", "0", FCVAR_REPLICATED | FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_HIDDEN );
 

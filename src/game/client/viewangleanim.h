@@ -6,10 +6,10 @@
 
 #include "utlvector.h"
 
-#define VIEWANIM_RELATIVE (1<<0)	// angles in keyframe are relative, add anim to current angles
-#define VIEWANIM_IGNORE_X (1<<1)	// ignore the x component of this animation
-#define VIEWANIM_IGNORE_Y (1<<2)	// ditto for y
-#define VIEWANIM_IGNORE_Z (1<<3)	// ditto for z
+constexpr auto VIEWANIM_RELATIVE = (1<<0);	// angles in keyframe are relative, add anim to current angles
+constexpr auto VIEWANIM_IGNORE_X = (1<<1);	// ignore the x component of this animation
+constexpr auto VIEWANIM_IGNORE_Y = (1<<2);	// ditto for y
+constexpr auto VIEWANIM_IGNORE_Z = (1<<3);	// ditto for z
 
 #define QAngleToVector(a,v) { v[0] = a[0]; v[1] = a[1]; v[2] = a[2]; }
 

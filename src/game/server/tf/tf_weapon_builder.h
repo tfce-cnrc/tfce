@@ -162,8 +162,8 @@ private:
 	CNetworkVar( float, m_flChargeBeginTime );
 };
 
-#define WHEATLEY_IDLE_WAIT_SECS_MIN 10.0
-#define WHEATLEY_IDLE_WAIT_SECS_MAX 20.0
+constexpr double WHEATLEY_IDLE_WAIT_SECS_MIN = 10.0;
+constexpr double WHEATLEY_IDLE_WAIT_SECS_MAX = 20.0;
 
 
 #endif // TF_WEAPON_BUILDER_H

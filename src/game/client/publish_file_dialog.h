@@ -29,7 +29,7 @@ struct PublishedFileDetails_t
 	const char        *lpszFilename;
 };
 
-#define APPID_PORTAL2	852
+constexpr int APPID_PORTAL2	= 852;
 
 using namespace vgui;
 
@@ -71,8 +71,8 @@ enum eFilterType_t
 //
 
 // This is the size for the preview for P2 map preview images
-#define PREVIEW_WIDTH	225
-#define PREVIEW_HEIGHT	152
+constexpr int PREVIEW_WIDTH	= 225;
+constexpr int PREVIEW_HEIGHT	= 152;
 
 //-----------------------------------------------------------------------------
 // Purpose: Main dialog for media browser

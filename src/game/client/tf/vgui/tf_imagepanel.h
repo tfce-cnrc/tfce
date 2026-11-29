@@ -16,7 +16,7 @@
 #include <vgui_controls/ScalableImagePanel.h>
 #include "GameEventListener.h"
 
-#define MAX_BG_LENGTH		128
+constexpr int MAX_BG_LENGTH		= 128;
 
 class CTFImagePanel : public vgui::ScalableImagePanel, public CGameEventListener
 {

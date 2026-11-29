@@ -287,10 +287,10 @@ int CFogController::DrawDebugTextOverlays(void)
 	return text_offset;
 }
 
-#define FOG_CONTROLLER_COLORPRIMARY_LERP 1
-#define FOG_CONTROLLER_COLORSECONDARY_LERP 2
-#define FOG_CONTROLLER_START_LERP 4
-#define FOG_CONTROLLER_END_LERP 8
+constexpr int FOG_CONTROLLER_COLORPRIMARY_LERP = 1;
+constexpr int FOG_CONTROLLER_COLORSECONDARY_LERP = 2;
+constexpr int FOG_CONTROLLER_START_LERP = 4;
+constexpr int FOG_CONTROLLER_END_LERP = 8;
 
 void CFogController::InputSetColorLerpTo(inputdata_t &data)
 {

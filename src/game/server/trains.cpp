@@ -20,7 +20,7 @@
 
 static void PlatSpawnInsideTrigger(edict_t *pevPlatform);
 
-#define SF_PLAT_TOGGLE				0x0001
+constexpr auto SF_PLAT_TOGGLE				= 0x0001;
 
 class CBasePlatTrain : public CBaseToggle
 {
@@ -1651,7 +1651,7 @@ void CFuncTrackTrain::Blocked( CBaseEntity *pOther )
 
 extern void FixupAngles( QAngle &v );
 
-#define TRAIN_MAXSPEED		1000	// approx max speed for sound pitch calculation
+constexpr int TRAIN_MAXSPEED		= 1000;	// approx max speed for sound pitch calculation
 
 
 //-----------------------------------------------------------------------------
@@ -2756,11 +2756,11 @@ void CFuncTrainControls::Spawn( void )
 }
 
 
-#define SF_TRACK_ACTIVATETRAIN		0x00000001
-#define SF_TRACK_RELINK				0x00000002
-#define SF_TRACK_ROTMOVE			0x00000004
-#define SF_TRACK_STARTBOTTOM		0x00000008
-#define SF_TRACK_DONT_MOVE			0x00000010
+constexpr auto SF_TRACK_ACTIVATETRAIN		= 0x00000001;
+constexpr auto SF_TRACK_RELINK				= 0x00000002;
+constexpr auto SF_TRACK_ROTMOVE			= 0x00000004;
+constexpr auto SF_TRACK_STARTBOTTOM		= 0x00000008;
+constexpr auto SF_TRACK_DONT_MOVE			= 0x00000010;
 
 
 typedef enum { TRAIN_SAFE, TRAIN_BLOCKING, TRAIN_FOLLOWING } TRAIN_CODE;

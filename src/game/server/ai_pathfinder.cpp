@@ -28,7 +28,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define NUM_NPC_DEBUG_OVERLAYS	  50
+constexpr int NUM_NPC_DEBUG_OVERLAYS	  = 50;
 
 const float MAX_LOCAL_NAV_DIST_GROUND[2] = { (50*12), (25*12) };
 const float MAX_LOCAL_NAV_DIST_FLY[2] = { (750*12), (750*12) };
@@ -1665,8 +1665,8 @@ bool CAI_Pathfinder::CheckStaleRoute(const Vector &vStart, const Vector &vEnd, i
 
 //-----------------------------------------------------------------------------
 
-#define MAX_NODE_TRIES 4
-#define MAX_TRIANGULATIONS 2
+constexpr int MAX_NODE_TRIES = 4;
+constexpr int MAX_TRIANGULATIONS = 2;
 
 class CPathfindNearestNodeFilter : public INearestNodeFilter
 {
@@ -1868,7 +1868,7 @@ bool CAI_Pathfinder::TestTriangulationRoute( Navigation_t navType, const Vector&
 // FIXME: this has no concept that the blocker may not be exactly along the vecStart, vecEnd vector.
 // FIXME: it should take a position (and size?) to avoid
 // FIXME: this does the position checks in the same order as GiveWay() so they tend to fight each other when both are active
-#define MAX_TRIAGULATION_DIST (32*12)
+constexpr auto MAX_TRIAGULATION_DIST = (32*12);
 bool CAI_Pathfinder::Triangulate( Navigation_t navType, const Vector &vecStart, const Vector &vecEndIn, 
 	float flDistToBlocker, const CBaseEntity *pTargetEnt, Vector *pApex )
 {

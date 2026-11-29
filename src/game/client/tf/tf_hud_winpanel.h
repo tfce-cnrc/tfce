@@ -21,9 +21,9 @@
 
 using namespace vgui;
 
-#define NUM_NOTABLE_PLAYERS	3
-#define NUM_CATEGORIES	2
-#define NUM_ITEMS_PER_CATEGORY	3
+constexpr int NUM_NOTABLE_PLAYERS	= 3;
+constexpr int NUM_CATEGORIES	= 2;
+constexpr int NUM_ITEMS_PER_CATEGORY	= 3;
 
 class CTFWinPanel : public EditablePanel, public CHudElement
 {

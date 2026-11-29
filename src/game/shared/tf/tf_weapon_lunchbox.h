@@ -29,8 +29,8 @@ enum lunchbox_weapontypes_t
 	LUNCHBOX_FISHCAKE,
 };
 
-#define TF_SANDWICH_REGENTIME	30
-#define TF_CHOCOLATE_BAR_REGENTIME	10
+constexpr int TF_SANDWICH_REGENTIME	= 30;
+constexpr int TF_CHOCOLATE_BAR_REGENTIME	= 10;
 
 //=============================================================================
 //

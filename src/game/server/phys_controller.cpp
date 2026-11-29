@@ -15,12 +15,12 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_THRUST_STARTACTIVE		0x0001
-#define SF_THRUST_FORCE				0x0002
-#define SF_THRUST_TORQUE			0x0004
-#define SF_THRUST_LOCAL_ORIENTATION	0x0008
-#define SF_THRUST_MASS_INDEPENDENT	0x0010
-#define SF_THRUST_IGNORE_POS		0x0020
+constexpr auto SF_THRUST_STARTACTIVE		= 0x0001;
+constexpr auto SF_THRUST_FORCE				= 0x0002;
+constexpr auto SF_THRUST_TORQUE			= 0x0004;
+constexpr auto SF_THRUST_LOCAL_ORIENTATION	= 0x0008;
+constexpr auto SF_THRUST_MASS_INDEPENDENT	= 0x0010;
+constexpr auto SF_THRUST_IGNORE_POS		= 0x0020;
 
 class CPhysThruster;
 
@@ -574,11 +574,11 @@ IMotionEvent::simresult_e CMotorController::Simulate( IPhysicsMotionController *
 	return SIM_LOCAL_FORCE;
 }
 
-#define SF_MOTOR_START_ON		0x0001				// starts on by default
-#define SF_MOTOR_NOCOLLIDE		0x0002				// don't collide with world geometry
-#define SF_MOTOR_HINGE			0x0004				// motor also acts as a hinge constraining the object to this axis
+constexpr auto SF_MOTOR_START_ON		= 0x0001;				// starts on by default
+constexpr auto SF_MOTOR_NOCOLLIDE		= 0x0002;				// don't collide with world geometry
+constexpr auto SF_MOTOR_HINGE			= 0x0004;				// motor also acts as a hinge constraining the object to this axis
 // NOTE: THIS DOESN'T WORK YET
-#define SF_MOTOR_LOCAL			0x0008				// Maintain local relationship with the attached object
+constexpr auto SF_MOTOR_LOCAL			= 0x0008;				// Maintain local relationship with the attached object
 
 class CPhysMotor : public CLogicalEntity
 {
@@ -882,7 +882,7 @@ private:
 	bool						m_bDampAllRotation;
 };
 
-#define SF_KEEPUPRIGHT_START_INACTIVE		0x0001
+constexpr auto SF_KEEPUPRIGHT_START_INACTIVE		= 0x0001;
 
 LINK_ENTITY_TO_CLASS( phys_keepupright, CKeepUpright );
 

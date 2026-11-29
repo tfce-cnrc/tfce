@@ -35,9 +35,9 @@
 #include "tier0/memdbgon.h"
 
 // Control like a joystick
-#define JOY_ABSOLUTE_AXIS	0x00000000		
+constexpr auto JOY_ABSOLUTE_AXIS	= 0x00000000;
 // Control like a mouse, spinner, trackball
-#define JOY_RELATIVE_AXIS	0x00000010		
+constexpr auto JOY_RELATIVE_AXIS	= 0x00000010;
 
 // Axis mapping
 static ConVar joy_name( "joy_name", "joystick", FCVAR_ARCHIVE );

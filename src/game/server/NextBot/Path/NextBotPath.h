@@ -10,7 +10,7 @@
 
 #include "tier0/vprof.h"
 
-#define PATH_NO_LENGTH_LIMIT 0.0f				// non-default argument value for Path::Compute()
+constexpr float PATH_NO_LENGTH_LIMIT = 0.0f;				// non-default argument value for Path::Compute()
 #define PATH_TRUNCATE_INCOMPLETE_PATH false		// non-default argument value for Path::Compute()
 
 class INextBot;

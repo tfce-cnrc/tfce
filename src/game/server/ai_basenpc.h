@@ -84,13 +84,13 @@ extern bool AIStrongOpt( void );
 // Constants & enumerations
 //
 //=============================================================================
-#define TURRET_CLOSE_RANGE	200
-#define TURRET_MEDIUM_RANGE 500
+constexpr int TURRET_CLOSE_RANGE	= 200;
+constexpr int TURRET_MEDIUM_RANGE = 500;
 
-#define COMMAND_GOAL_TOLERANCE	48	// 48 inches.
-#define TIME_CARE_ABOUT_DAMAGE	3.0
+constexpr int COMMAND_GOAL_TOLERANCE	= 48;	// 48 inches.
+constexpr double TIME_CARE_ABOUT_DAMAGE	= 3.0;
 
-#define ITEM_PICKUP_TOLERANCE	48.0f
+constexpr float ITEM_PICKUP_TOLERANCE	= 48.0f;
 
 // Max's of the box used to search for a weapon to pick up. 45x45x~8 ft.
 #define WEAPON_SEARCH_DELTA	Vector( 540, 540, 100 )
@@ -106,52 +106,52 @@ enum Interruptability_t
 // Memory
 //-------------------------------------
 
-#define MEMORY_CLEAR					0
-#define bits_MEMORY_PROVOKED			( 1 << 0 )// right now only used for houndeyes.
-#define bits_MEMORY_INCOVER				( 1 << 1 )// npc knows it is in a covered position.
-#define bits_MEMORY_SUSPICIOUS			( 1 << 2 )// Ally is suspicious of the player, and will move to provoked more easily
-#define	bits_MEMORY_TASK_EXPENSIVE		( 1 << 3 )// NPC has completed a task which is considered costly, so don't do another task this frame
+constexpr int MEMORY_CLEAR					= 0;
+constexpr auto bits_MEMORY_PROVOKED			= ( 1 << 0 );// right now only used for houndeyes.
+constexpr auto bits_MEMORY_INCOVER				= ( 1 << 1 );// npc knows it is in a covered position.
+constexpr auto bits_MEMORY_SUSPICIOUS			= ( 1 << 2 );// Ally is suspicious of the player, and will move to provoked more easily
+constexpr auto bits_MEMORY_TASK_EXPENSIVE		= ( 1 << 3 );// NPC has completed a task which is considered costly, so don't do another task this frame
 //#define	bits_MEMORY_				( 1 << 4 )
-#define bits_MEMORY_PATH_FAILED			( 1 << 5 )// Failed to find a path
-#define bits_MEMORY_FLINCHED			( 1 << 6 )// Has already flinched
+constexpr auto bits_MEMORY_PATH_FAILED			= ( 1 << 5 );// Failed to find a path
+constexpr auto bits_MEMORY_FLINCHED			= ( 1 << 6 );// Has already flinched
 //#define bits_MEMORY_ 					( 1 << 7 )
-#define bits_MEMORY_TOURGUIDE			( 1 << 8 )// I have been acting as a tourguide.
+constexpr auto bits_MEMORY_TOURGUIDE			= ( 1 << 8 );// I have been acting as a tourguide.
 //#define bits_MEMORY_					( 1 << 9 )// 
-#define bits_MEMORY_LOCKED_HINT			( 1 << 10 )// 
+constexpr auto bits_MEMORY_LOCKED_HINT			= ( 1 << 10 );// 
 //#define bits_MEMORY_					( 1 << 12 )
 
-#define bits_MEMORY_TURNING				( 1 << 13 )// Turning, don't interrupt me.
-#define bits_MEMORY_TURNHACK			( 1 << 14 )
+constexpr auto bits_MEMORY_TURNING				= ( 1 << 13 );// Turning, don't interrupt me.
+constexpr auto bits_MEMORY_TURNHACK			= ( 1 << 14 );
 
-#define bits_MEMORY_HAD_ENEMY			( 1 << 15 )// Had an enemy
-#define bits_MEMORY_HAD_PLAYER			( 1 << 16 )// Had player
-#define bits_MEMORY_HAD_LOS				( 1 << 17 )// Had LOS to enemy
+constexpr auto bits_MEMORY_HAD_ENEMY			= ( 1 << 15 );// Had an enemy
+constexpr auto bits_MEMORY_HAD_PLAYER			= ( 1 << 16 );// Had player
+constexpr auto bits_MEMORY_HAD_LOS				= ( 1 << 17 );// Had LOS to enemy
 
-#define bits_MEMORY_MOVED_FROM_SPAWN	( 1 << 18 )// Has moved since spawning.
+constexpr auto bits_MEMORY_MOVED_FROM_SPAWN	= ( 1 << 18 );// Has moved since spawning.
 
-#define bits_MEMORY_CUSTOM4				( 1 << 28 )	// NPC-specific memory
-#define bits_MEMORY_CUSTOM3				( 1 << 29 )	// NPC-specific memory
-#define bits_MEMORY_CUSTOM2				( 1 << 30 )	// NPC-specific memory
-#define bits_MEMORY_CUSTOM1				( 1 << 31 )	// NPC-specific memory
+constexpr auto bits_MEMORY_CUSTOM4				= ( 1 << 28 );	// NPC-specific memory
+constexpr auto bits_MEMORY_CUSTOM3				= ( 1 << 29 );	// NPC-specific memory
+constexpr auto bits_MEMORY_CUSTOM2				= ( 1 << 30 );	// NPC-specific memory
+constexpr auto bits_MEMORY_CUSTOM1				= ( 1 << 31 );	// NPC-specific memory
 
 //-------------------------------------
 // Spawn flags
 //-------------------------------------
-#define SF_NPC_WAIT_TILL_SEEN			( 1 << 0  )	// spawnflag that makes npcs wait until player can see them before attacking.
-#define SF_NPC_GAG						( 1 << 1  )	// no idle noises from this npc
-#define SF_NPC_FALL_TO_GROUND			( 1 << 2  )	// used my NPC_Maker
-#define SF_NPC_DROP_HEALTHKIT			( 1 << 3  )	// Drop a healthkit upon death
-#define SF_NPC_START_EFFICIENT			( 1 << 4  ) // Set into efficiency mode from spawn
+constexpr auto SF_NPC_WAIT_TILL_SEEN			= ( 1 << 0  );	// spawnflag that makes npcs wait until player can see them before attacking.
+constexpr auto SF_NPC_GAG						= ( 1 << 1  );	// no idle noises from this npc
+constexpr auto SF_NPC_FALL_TO_GROUND			= ( 1 << 2  );	// used my NPC_Maker
+constexpr auto SF_NPC_DROP_HEALTHKIT			= ( 1 << 3  );	// Drop a healthkit upon death
+constexpr auto SF_NPC_START_EFFICIENT			= ( 1 << 4  ); // Set into efficiency mode from spawn
 //										( 1 << 5  )
 //										( 1 << 6  )
-#define SF_NPC_WAIT_FOR_SCRIPT			( 1 << 7  )	// spawnflag that makes npcs wait to check for attacking until the script is done or they've been attacked
-#define SF_NPC_LONG_RANGE				( 1 << 8  )	// makes npcs look far and relaxes weapon range limit 
-#define SF_NPC_FADE_CORPSE				( 1 << 9  )	// Fade out corpse after death
-#define SF_NPC_ALWAYSTHINK				( 1 << 10 )	// Simulate even when player isn't in PVS.
-#define SF_NPC_TEMPLATE					( 1 << 11 )	// This NPC will be used as a template by an npc_maker -- do not spawn.
-#define SF_NPC_ALTCOLLISION				( 1 << 12 )
-#define SF_NPC_NO_WEAPON_DROP			( 1 << 13 )	// This NPC will not actually drop a weapon that can be picked up
-#define SF_NPC_NO_PLAYER_PUSHAWAY		( 1 << 14 )	
+constexpr auto SF_NPC_WAIT_FOR_SCRIPT			= ( 1 << 7  );	// spawnflag that makes npcs wait to check for attacking until the script is done or they've been attacked
+constexpr auto SF_NPC_LONG_RANGE				= ( 1 << 8  );	// makes npcs look far and relaxes weapon range limit 
+constexpr auto SF_NPC_FADE_CORPSE				= ( 1 << 9  );	// Fade out corpse after death
+constexpr auto SF_NPC_ALWAYSTHINK				= ( 1 << 10 );	// Simulate even when player isn't in PVS.
+constexpr auto SF_NPC_TEMPLATE					= ( 1 << 11 );	// This NPC will be used as a template by an npc_maker -- do not spawn.
+constexpr auto SF_NPC_ALTCOLLISION				= ( 1 << 12 );
+constexpr auto SF_NPC_NO_WEAPON_DROP			= ( 1 << 13 );	// This NPC will not actually drop a weapon that can be picked up
+constexpr auto SF_NPC_NO_PLAYER_PUSHAWAY		= ( 1 << 14 );
 //										( 1 << 15 )	
 // !! Flags above ( 1 << 15 )	 are reserved for NPC sub-classes
 
@@ -227,9 +227,9 @@ enum AI_SleepState_t
 	AISS_AUTO_PVS_AFTER_PVS, // Same as AUTO_PVS, except doesn't activate until/unless the NPC is IN the player's PVS. 
 };
 
-#define AI_SLEEP_FLAGS_NONE					0x00000000
-#define AI_SLEEP_FLAG_AUTO_PVS				0x00000001
-#define AI_SLEEP_FLAG_AUTO_PVS_AFTER_PVS	0x00000002
+constexpr auto AI_SLEEP_FLAGS_NONE					= 0x00000000;
+constexpr auto AI_SLEEP_FLAG_AUTO_PVS				= 0x00000001;
+constexpr auto AI_SLEEP_FLAG_AUTO_PVS_AFTER_PVS	= 0x00000002;
 
 
 //-------------------------------------
@@ -309,13 +309,13 @@ struct UnreachableEnt_t
 // -----------------------------------------
 //	Scripted NPC interaction flags
 // -----------------------------------------
-#define SCNPC_FLAG_TEST_OTHER_ANGLES			( 1 << 1 )
-#define SCNPC_FLAG_TEST_OTHER_VELOCITY			( 1 << 2 )
-#define SCNPC_FLAG_LOOP_IN_ACTION				( 1 << 3 )
-#define SCNPC_FLAG_NEEDS_WEAPON_ME				( 1 << 4 )
-#define SCNPC_FLAG_NEEDS_WEAPON_THEM			( 1 << 5 )
-#define SCNPC_FLAG_DONT_TELEPORT_AT_END_ME		( 1 << 6 )
-#define SCNPC_FLAG_DONT_TELEPORT_AT_END_THEM	( 1 << 7 )
+constexpr auto SCNPC_FLAG_TEST_OTHER_ANGLES			= ( 1 << 1 );
+constexpr auto SCNPC_FLAG_TEST_OTHER_VELOCITY			= ( 1 << 2 );
+constexpr auto SCNPC_FLAG_LOOP_IN_ACTION				= ( 1 << 3 );
+constexpr auto SCNPC_FLAG_NEEDS_WEAPON_ME				= ( 1 << 4 );
+constexpr auto SCNPC_FLAG_NEEDS_WEAPON_THEM			= ( 1 << 5 );
+constexpr auto SCNPC_FLAG_DONT_TELEPORT_AT_END_ME		= ( 1 << 6 );
+constexpr auto SCNPC_FLAG_DONT_TELEPORT_AT_END_THEM	= ( 1 << 7 );
 
 // -----------------------------------------
 //	Scripted NPC interaction trigger methods
@@ -329,8 +329,8 @@ enum
 // -----------------------------------------
 //	Scripted NPC interaction loop breaking trigger methods
 // -----------------------------------------
-#define SNPCINT_LOOPBREAK_ON_DAMAGE				( 1 << 1 )
-#define SNPCINT_LOOPBREAK_ON_FLASHLIGHT_ILLUM	( 1 << 2 )
+constexpr auto SNPCINT_LOOPBREAK_ON_DAMAGE				= ( 1 << 1 );
+constexpr auto SNPCINT_LOOPBREAK_ON_FLASHLIGHT_ILLUM	= ( 1 << 2 );
 
 // -----------------------------------------
 //	Scripted NPC interaction anim phases
@@ -353,8 +353,8 @@ struct ScriptedNPCInteraction_Phases_t
 };
 
 // Allowable delta from the desired dynamic scripted sequence point
-#define DSS_MAX_DIST			6
-#define DSS_MAX_ANGLE_DIFF		4
+constexpr int DSS_MAX_DIST			= 6;
+constexpr int DSS_MAX_ANGLE_DIFF		= 4;
 
 // Interaction Logic States
 enum
@@ -365,9 +365,9 @@ enum
 	NPCINT_MOVING_TO_MARK,		// I'm moving to a position to do an interaction
 };
 
-#define NPCINT_NONE				-1
+constexpr int NPCINT_NONE				= -1;
 
-#define MAXTACLAT_IGNORE		-1
+constexpr int MAXTACLAT_IGNORE		= -1;
 
 // -----------------------------------------
 //	A scripted interaction between NPCs

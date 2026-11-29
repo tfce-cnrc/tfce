@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#define ACTIVITY_NOT_AVAILABLE		-1
+constexpr int ACTIVITY_NOT_AVAILABLE		= -1;
 
 typedef enum
 {

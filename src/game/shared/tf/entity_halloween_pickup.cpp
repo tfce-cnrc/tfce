@@ -24,7 +24,7 @@
 #include "tf_shareddefs.h"
 
 
-#define TF_HALLOWEEN_PICKUP_RETURN_DELAY	10
+constexpr int TF_HALLOWEEN_PICKUP_RETURN_DELAY	= 10;
 
 #ifdef GAME_DLL
 IMPLEMENT_AUTO_LIST( IHalloweenGiftSpawnAutoList );
@@ -360,7 +360,7 @@ bool CBonusDuckPickup::ValidTouch( CBasePlayer *pPlayer )
 	return true;
 }
 //-----------------------------------------------------------------------------
-#define DUCK_BLINK_TIME 3.0f
+constexpr float DUCK_BLINK_TIME = 3.0f;
 void CBonusDuckPickup::Spawn( void )
 {
 	BaseClass::Spawn();

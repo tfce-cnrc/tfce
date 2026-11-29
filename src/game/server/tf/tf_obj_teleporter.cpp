@@ -82,16 +82,16 @@ PRECACHE_REGISTER( obj_teleporter );
 
 #define TELEPORTER_THINK_CONTEXT				"TeleporterContext"
 
-#define BUILD_TELEPORTER_DAMAGE					25		// how much damage an exploding teleporter can do
+constexpr int BUILD_TELEPORTER_DAMAGE					= 25;		// how much damage an exploding teleporter can do
 
-#define BUILD_TELEPORTER_FADEOUT_TIME			0.25	// time to teleport a player out (teleporter with full health)
-#define BUILD_TELEPORTER_FADEIN_TIME			0.25	// time to teleport a player in (teleporter with full health)
+constexpr double BUILD_TELEPORTER_FADEOUT_TIME			= 0.25;	// time to teleport a player out (teleporter with full health)
+constexpr double BUILD_TELEPORTER_FADEIN_TIME			= 0.25;	// time to teleport a player in (teleporter with full health)
 
-#define BUILD_TELEPORTER_NEXT_THINK				0.05
+constexpr double BUILD_TELEPORTER_NEXT_THINK				= 0.05;
 
-#define BUILD_TELEPORTER_PLAYER_OFFSET			20		// how far above the origin of the teleporter to place a player
+constexpr int BUILD_TELEPORTER_PLAYER_OFFSET			= 20;		// how far above the origin of the teleporter to place a player
 
-#define BUILD_TELEPORTER_EFFECT_TIME			12.0	// seconds that player glows after teleporting
+constexpr double BUILD_TELEPORTER_EFFECT_TIME			= 12.0;	// seconds that player glows after teleporting
 
 ConVar tf_teleporter_fov_start( "tf_teleporter_fov_start", "120", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Starting FOV for teleporter zoom.", true, 1, false, 0 );
 ConVar tf_teleporter_fov_time( "tf_teleporter_fov_time", "0.5", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "How quickly to restore FOV after teleport.", true, 0.0, false, 0 );

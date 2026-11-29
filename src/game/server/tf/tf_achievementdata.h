@@ -7,8 +7,8 @@
 
 #include "UtlSortVector.h"
 
-#define MAX_ACHIEVEMENT_HISTORY_SLOTS	4
-#define MAX_ACHIEVEMENT_DAMAGE_HISTORY_SLOTS	128
+constexpr int MAX_ACHIEVEMENT_HISTORY_SLOTS	= 4;
+constexpr int MAX_ACHIEVEMENT_DAMAGE_HISTORY_SLOTS	= 128;
 
 //=============================================================================
 // Custom class to manage lists of history events. Maintains a prioritized list of 

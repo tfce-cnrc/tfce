@@ -19,7 +19,7 @@
 #include "tier0/memdbgon.h"
 
 // how far a bot must move to not be considered "stuck"
-#define STUCK_RADIUS 100.0f
+constexpr float STUCK_RADIUS = 100.0f;
 
 
 

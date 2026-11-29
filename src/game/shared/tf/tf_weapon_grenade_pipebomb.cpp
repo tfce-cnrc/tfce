@@ -35,16 +35,16 @@
 #include "tf_weapon_medigun.h"
 #endif
 
-#define TF_WEAPON_PIPEBOMB_TIMER		3.0f //Seconds
+constexpr float TF_WEAPON_PIPEBOMB_TIMER		= 3.0f; //Seconds
 
-#define TF_WEAPON_PIPEBOMB_GRAVITY		0.5f
-#define TF_WEAPON_PIPEBOMB_FRICTION		0.8f
-#define TF_WEAPON_PIPEBOMB_ELASTICITY	0.45f
+constexpr float TF_WEAPON_PIPEBOMB_GRAVITY		= 0.5f;
+constexpr float TF_WEAPON_PIPEBOMB_FRICTION		= 0.8f;
+constexpr float TF_WEAPON_PIPEBOMB_ELASTICITY	= 0.45f;
 
-#define TF_WEAPON_PIPEBOMB_TIMER_DMG_REDUCTION		0.6
-#define TF_WEAPON_GRENADE_ROLLER_DMG_REDUCTION		0.4		// Grenades that aren't direct hits explode for 40% damage
-#define TF_WEAPON_GRENADE_ROLLER_CONTACT_DAMAGE		20.f	// Extra damage a roller deals to the enemy it explodes on
-#define TF_WEAPON_STICKYBOMB_AIR_DET_DMG_MULT		0.7f	// Damage of stickybombs detonated before attaching to a surface
+constexpr double TF_WEAPON_PIPEBOMB_TIMER_DMG_REDUCTION		= 0.6;
+constexpr double TF_WEAPON_GRENADE_ROLLER_DMG_REDUCTION		= 0.4;		// Grenades that aren't direct hits explode for 40% damage
+constexpr float TF_WEAPON_GRENADE_ROLLER_CONTACT_DAMAGE		= 20.f;	// Extra damage a roller deals to the enemy it explodes on
+constexpr float TF_WEAPON_STICKYBOMB_AIR_DET_DMG_MULT		= 0.7f;	// Damage of stickybombs detonated before attaching to a surface
 
 extern ConVar tf_grenadelauncher_max_chargetime;
 ConVar tf_grenadelauncher_chargescale( "tf_grenadelauncher_chargescale", "1.0", FCVAR_CHEAT | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
@@ -379,8 +379,8 @@ int CTFGrenadePipebombProjectile::DrawModel( int flags )
 #define TF_WEAPON_PIPEBOMBD_MODEL		"models/weapons/w_models/w_stickybomb_d.mdl"
 #define TF_WEAPON_PIPEBOMB_BOUNCE_SOUND	"Weapon_Grenade_Pipebomb.Bounce"
 #define TF_WEAPON_CANNON_IMPACT_SOUND	"Weapon_LooseCannon.BallImpact"
-#define TF_WEAPON_GRENADE_DETONATE_TIME		2.0f
-#define TF_WEAPON_GRENADE_XBOX_DAMAGE 112
+constexpr float TF_WEAPON_GRENADE_DETONATE_TIME		= 2.0f;
+constexpr int TF_WEAPON_GRENADE_XBOX_DAMAGE = 112;
 
 BEGIN_DATADESC( CTFGrenadePipebombProjectile )
 END_DATADESC()

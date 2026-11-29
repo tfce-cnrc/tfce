@@ -13,8 +13,8 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define	EMEMORY_POOL_SIZE		  64
-#define AI_FREE_KNOWLEDGE_DURATION 1.75
+constexpr int EMEMORY_POOL_SIZE		  = 64;
+constexpr double AI_FREE_KNOWLEDGE_DURATION = 1.75;
 
 //-----------------------------------------------------------------------------
 // AI_EnemyInfo_t

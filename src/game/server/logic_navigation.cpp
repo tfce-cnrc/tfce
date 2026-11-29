@@ -10,7 +10,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_NAV_START_ON		0x0001
+constexpr auto SF_NAV_START_ON		= 0x0001;
 
 enum navproperties_t
 {

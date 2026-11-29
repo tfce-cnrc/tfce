@@ -17,7 +17,7 @@
 #include "baseentity.h"
 
 
-#define EVENT_FIRE_ALWAYS	-1
+constexpr int EVENT_FIRE_ALWAYS	= -1;
 
 
 //-----------------------------------------------------------------------------

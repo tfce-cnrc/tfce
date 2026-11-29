@@ -18,7 +18,7 @@ class CEconItemView;
 class CTFItemDefinition;
 class KeyValues;
 
-#define TF_LOADOUT_DEFAULT_WEAR		0.2f	// Factory New
+constexpr float TF_LOADOUT_DEFAULT_WEAR		= 0.2f;	// Factory New
 
 //-----------------------------------------------------------------------------
 // Purpose: Visual customizations a player can apply to an item definition
@@ -130,7 +130,7 @@ bool TF_SanitizeCustomization( const CTFItemDefinition *pDef, SLoadoutCustomizat
 void TF_BuildItemViewForEntry( const SLoadoutEntry &entry, CEconItemView *pView );
 
 // Deterministic item ID for a picked definition + customizations. Changes whenever the look changes.
-#define TF_SCHEMA_ITEM_ID_FLAG		( 1ull << 62 )
+constexpr auto TF_SCHEMA_ITEM_ID_FLAG		= ( 1ull << 62 );
 itemid_t TF_GetSchemaItemID( item_definition_index_t unDefIndex, const SLoadoutCustomization &custom );
 
 // The picked definition encoded in a schema item ID, or INVALID_ITEM_DEF_INDEX

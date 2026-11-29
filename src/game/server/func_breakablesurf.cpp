@@ -33,25 +33,25 @@
 #include "tier0/memdbgon.h"
 
 // Spawn flags
-#define SF_BREAKABLESURF_CRACK_DECALS				0x00000001
-#define SF_BREAKABLESURF_DAMAGE_FROM_HELD_OBJECTS	0x00000002
+constexpr auto SF_BREAKABLESURF_CRACK_DECALS				= 0x00000001;
+constexpr auto SF_BREAKABLESURF_DAMAGE_FROM_HELD_OBJECTS	= 0x00000002;
 
 //#############################################################################
 //  > CWindowPane
 //#############################################################################
-#define WINDOW_PANEL_SIZE			12
-#define WINDOW_SMALL_SHARD_SIZE		4
-#define WINDOW_LARGE_SHARD_SIZE		7
-#define WINDOW_MAX_SUPPORT			6.75
-#define WINDOW_BREAK_SUPPORT		0.20
+constexpr int WINDOW_PANEL_SIZE			= 12;
+constexpr int WINDOW_SMALL_SHARD_SIZE		= 4;
+constexpr int WINDOW_LARGE_SHARD_SIZE		= 7;
+constexpr double WINDOW_MAX_SUPPORT			= 6.75;
+constexpr double WINDOW_BREAK_SUPPORT		= 0.20;
 
-#define WINDOW_PANE_BROKEN			-1
-#define WINDOW_PANE_HEALTHY			1
+constexpr int WINDOW_PANE_BROKEN			= -1;
+constexpr int WINDOW_PANE_HEALTHY			= 1;
 
 // Also defined in WC
-#define QUAD_ERR_NONE				0
-#define QUAD_ERR_MULT_FACES			1
-#define QUAD_ERR_NOT_QUAD			2
+constexpr int QUAD_ERR_NONE				= 0;
+constexpr int QUAD_ERR_MULT_FACES			= 1;
+constexpr int QUAD_ERR_NOT_QUAD			= 2;
 
 //
 // func_breakable - bmodel that breaks into pieces after taking damage

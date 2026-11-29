@@ -28,7 +28,7 @@
 #define CTFCrossbow C_TFCrossbow
 #endif // CLIENT_DLL
 
-#define TF_ROCKETLAUNCHER_MAX_OVERLOADS		3
+constexpr int TF_ROCKETLAUNCHER_MAX_OVERLOADS		= 3;
 
 //=============================================================================
 //

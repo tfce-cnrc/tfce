@@ -32,8 +32,8 @@ class	CAI_Link;
 class	CAI_Hint;
 class	CAI_BaseNPC;
 
-#define NOT_CACHED			-2			// Returned if data not in cache
-#define	NO_NODE				-1			// Returned when no node meets the qualification
+constexpr int NOT_CACHED			= -2;			// Returned if data not in cache
+constexpr int NO_NODE				= -1;			// Returned when no node meets the qualification
 
 #define	MAX_NODE_LINK_DIST			60*12		// Maximum connection length between nodes as well as furthest
 #define	MAX_NODE_LINK_DIST_SQ		(MAX_NODE_LINK_DIST*MAX_NODE_LINK_DIST)	//   distance allowed to travel to node via local moves
@@ -43,10 +43,10 @@ class	CAI_BaseNPC;
 
 
 	
-#define	NODE_HEIGHT			8	// how high to lift nodes off the ground after we drop them all (make stair/ramp mapping easier)
-#define NODE_CLIMB_OFFSET	8
+constexpr int NODE_HEIGHT			= 8;	// how high to lift nodes off the ground after we drop them all (make stair/ramp mapping easier)
+constexpr int NODE_CLIMB_OFFSET	= 8;
 
-#define	HULL_TEST_STEP_SIZE 16  // how far the test hull moves on each step
+constexpr int HULL_TEST_STEP_SIZE = 16;  // how far the test hull moves on each step
 
 //=========================================================
 //	The type of node

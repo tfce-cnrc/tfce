@@ -36,12 +36,12 @@
 // Input  : radius - 
 //			playEverywhere - (disable attenuation)
 //-----------------------------------------------------------------------------
-#define REFERENCE_dB			60.0
+constexpr double REFERENCE_dB			= 60.0;
 
-#define AMBIENT_GENERIC_UPDATE_RATE	5	// update at 5hz
+constexpr int AMBIENT_GENERIC_UPDATE_RATE	= 5;	// update at 5hz
 #define AMBIENT_GENERIC_THINK_DELAY ( 1.0f / float( AMBIENT_GENERIC_UPDATE_RATE ) )
 
-#define REFERENCE_dB_DISTANCE	36.0
+constexpr double REFERENCE_dB_DISTANCE	= 36.0;
 
 static soundlevel_t ComputeSoundlevel( float radius, bool playEverywhere )
 {
@@ -109,7 +109,7 @@ typedef struct dynpitchvol
 
 } dynpitchvol_t;
 
-#define CDPVPRESETMAX 27
+constexpr int CDPVPRESETMAX = 27;
 
 // presets for runtime pitch and vol modulation of ambient sounds
 
@@ -235,9 +235,9 @@ BEGIN_DATADESC( CAmbientGeneric )
 END_DATADESC()
 
 
-#define SF_AMBIENT_SOUND_EVERYWHERE			1
-#define SF_AMBIENT_SOUND_START_SILENT		16
-#define SF_AMBIENT_SOUND_NOT_LOOPING		32
+constexpr int SF_AMBIENT_SOUND_EVERYWHERE			= 1;
+constexpr int SF_AMBIENT_SOUND_START_SILENT		= 16;
+constexpr int SF_AMBIENT_SOUND_NOT_LOOPING		= 32;
 
 
 //-----------------------------------------------------------------------------
@@ -301,7 +301,7 @@ void CAmbientGeneric::Spawn( void )
 //-----------------------------------------------------------------------------
 // Computes the max audible radius for a given sound level
 //-----------------------------------------------------------------------------
-#define MIN_AUDIBLE_VOLUME 1.01e-3
+constexpr double MIN_AUDIBLE_VOLUME = 1.01e-3;
 
 void CAmbientGeneric::ComputeMaxAudibleDistance( )
 {

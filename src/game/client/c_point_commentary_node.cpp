@@ -22,8 +22,8 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define MAX_SPEAKER_NAME	256
-#define MAX_COUNT_STRING	64
+constexpr int MAX_SPEAKER_NAME	= 256;
+constexpr int MAX_COUNT_STRING	= 64;
 
 extern ConVar english;
 extern ConVar closecaption;

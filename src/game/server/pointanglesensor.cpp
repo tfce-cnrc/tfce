@@ -19,7 +19,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_USE_TARGET_FACING	(1<<0)	// Use the target entity's direction instead of position
+constexpr auto SF_USE_TARGET_FACING	= (1<<0);	// Use the target entity's direction instead of position
 
 class CPointAngleSensor : public CPointEntity
 {
@@ -393,7 +393,7 @@ int CPointAngleSensor::DrawDebugTextOverlays(void)
 //  Proximity sensor
 // ====================================================================
 
-#define SF_PROXIMITY_TEST_AGAINST_AXIS	(1<<0)
+constexpr auto SF_PROXIMITY_TEST_AGAINST_AXIS	= (1<<0);
 
 class CPointProximitySensor : public CPointEntity
 {

@@ -28,7 +28,7 @@
 #include "datacache/idatacache.h"
 
 #define LIPSYNC_POSEPARAM_NAME "mouth"
-#define NUM_HITBOX_FIRES	10
+constexpr int NUM_HITBOX_FIRES	= 10;
 
 /*
 class C_BaseClientShader

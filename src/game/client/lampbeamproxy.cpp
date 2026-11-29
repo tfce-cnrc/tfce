@@ -65,7 +65,7 @@ bool CLampBeamProxy::Init( IMaterial *pMaterial, KeyValues* pKeyValues )
 // Purpose: 
 // Input  : *pC_BaseEntity - 
 //-----------------------------------------------------------------------------
-#define FADE_DIST	150
+constexpr int FADE_DIST	= 150;
 
 void CLampBeamProxy::OnBind( C_BaseEntity *pEnt )
 {

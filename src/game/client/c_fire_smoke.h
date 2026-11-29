@@ -82,29 +82,29 @@ class C_FireFromAboveSprite : public C_Sprite
 	}
 };
 
-#define	NUM_CHILD_FLAMES	4
+constexpr int NUM_CHILD_FLAMES	= 4;
 
-#define	SMOKE_RISE_RATE		92.0f
-#define	SMOKE_LIFETIME		2.0f
-#define	EMBER_LIFETIME		2.0f
+constexpr float SMOKE_RISE_RATE		= 92.0f;
+constexpr float SMOKE_LIFETIME		= 2.0f;
+constexpr float EMBER_LIFETIME		= 2.0f;
 
-#define	FLAME_CHILD_SPREAD	64.0f
-#define	FLAME_SOURCE_HEIGHT	128.0f
-#define	FLAME_FROM_ABOVE_SOURCE_HEIGHT	32.0f
+constexpr float FLAME_CHILD_SPREAD	= 64.0f;
+constexpr float FLAME_SOURCE_HEIGHT	= 128.0f;
+constexpr float FLAME_FROM_ABOVE_SOURCE_HEIGHT	= 32.0f;
 
 //==================================================
 // C_FireSmoke
 //==================================================
 
 //NOTENOTE: Mirrored in dlls/fire_smoke.h
-#define	bitsFIRESMOKE_NONE					0x00000000
-#define	bitsFIRESMOKE_ACTIVE				0x00000001
-#define	bitsFIRESMOKE_SMOKE					0x00000002
-#define	bitsFIRESMOKE_SMOKE_COLLISION		0x00000004
-#define	bitsFIRESMOKE_GLOW					0x00000008
-#define	bitsFIRESMOKE_VISIBLE_FROM_ABOVE	0x00000010
+constexpr auto bitsFIRESMOKE_NONE					= 0x00000000;
+constexpr auto bitsFIRESMOKE_ACTIVE				= 0x00000001;
+constexpr auto bitsFIRESMOKE_SMOKE					= 0x00000002;
+constexpr auto bitsFIRESMOKE_SMOKE_COLLISION		= 0x00000004;
+constexpr auto bitsFIRESMOKE_GLOW					= 0x00000008;
+constexpr auto bitsFIRESMOKE_VISIBLE_FROM_ABOVE	= 0x00000010;
 
-#define	OVERLAY_MAX_VISIBLE_RANGE	512.0f
+constexpr float OVERLAY_MAX_VISIBLE_RANGE	= 512.0f;
 
 
 class C_FireSmoke : public C_BaseEntity
@@ -268,7 +268,7 @@ public:
 // Entity flame, client-side implementation
 //
 
-#define	NUM_FLAMELETS	5
+constexpr int NUM_FLAMELETS	= 5;
 
 class C_EntityFlame : public C_BaseEntity
 {

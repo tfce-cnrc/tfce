@@ -106,7 +106,7 @@ struct VarMapping_t
 
 
 // How many data slots to use when in multiplayer.
-#define MULTIPLAYER_BACKUP			90
+constexpr int MULTIPLAYER_BACKUP			= 90;
 
 
 struct serialentity_t;
@@ -165,9 +165,9 @@ struct thinkfunc_t
 
 
 // Entity flags that only exist on the client.
-#define ENTCLIENTFLAG_GETTINGSHADOWRENDERBOUNDS	0x0001		// Tells us if we're getting the real ent render bounds or the shadow render bounds.
-#define ENTCLIENTFLAG_DONTUSEIK					0x0002		// Don't use IK on this entity even if its model has IK.
-#define ENTCLIENTFLAG_ALWAYS_INTERPOLATE		0x0004		// Used by view models.
+constexpr auto ENTCLIENTFLAG_GETTINGSHADOWRENDERBOUNDS	= 0x0001;		// Tells us if we're getting the real ent render bounds or the shadow render bounds.
+constexpr auto ENTCLIENTFLAG_DONTUSEIK					= 0x0002;		// Don't use IK on this entity even if its model has IK.
+constexpr auto ENTCLIENTFLAG_ALWAYS_INTERPOLATE		= 0x0004;		// Used by view models.
 
 //-----------------------------------------------------------------------------
 // Purpose: Base client side entity object

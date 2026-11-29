@@ -55,9 +55,9 @@ END_DATADESC()
 #define DRAGONS_FURY_NEEDLE_POSEPARAM "charge_level"
 #define DRAGONS_FURY_BARREL_RECOIL "reload"
 
-#define TF_FIREBALL_INTERVAL_STEP		0.2f	// Change to the time between shots on a burning player hit or a miss
-#define TF_FIREBALL_INTERVAL_RECOVERY	0.04f	// Rise of the time between shots per second, up to the base time
-#define TF_FIREBALL_INTERVAL_SCALE_MIN	0.6f	// Shortest time between shots, as a fraction of the base time
+constexpr float TF_FIREBALL_INTERVAL_STEP		= 0.2f;	// Change to the time between shots on a burning player hit or a miss
+constexpr float TF_FIREBALL_INTERVAL_RECOVERY	= 0.04f;	// Rise of the time between shots per second, up to the base time
+constexpr float TF_FIREBALL_INTERVAL_SCALE_MIN	= 0.6f;	// Shortest time between shots, as a fraction of the base time
 
 CTFWeaponFlameBall::CTFWeaponFlameBall()
 {

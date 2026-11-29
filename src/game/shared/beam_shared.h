@@ -19,23 +19,23 @@
 
 #include "beam_flags.h"
 
-#define MAX_BEAM_WIDTH			102.3f
-#define MAX_BEAM_SCROLLSPEED	100.0f
-#define MAX_BEAM_NOISEAMPLITUDE		64
+constexpr float MAX_BEAM_WIDTH			= 102.3f;
+constexpr float MAX_BEAM_SCROLLSPEED	= 100.0f;
+constexpr int MAX_BEAM_NOISEAMPLITUDE		= 64;
 
-#define SF_BEAM_STARTON			0x0001
-#define SF_BEAM_TOGGLE			0x0002
-#define SF_BEAM_RANDOM			0x0004
-#define SF_BEAM_RING			0x0008
-#define SF_BEAM_SPARKSTART		0x0010
-#define SF_BEAM_SPARKEND		0x0020
-#define SF_BEAM_DECALS			0x0040
-#define SF_BEAM_SHADEIN			0x0080
-#define SF_BEAM_SHADEOUT		0x0100
-#define	SF_BEAM_TAPEROUT		0x0200	// Tapers to zero
-#define SF_BEAM_TEMPORARY		0x8000
+constexpr auto SF_BEAM_STARTON			= 0x0001;
+constexpr auto SF_BEAM_TOGGLE			= 0x0002;
+constexpr auto SF_BEAM_RANDOM			= 0x0004;
+constexpr auto SF_BEAM_RING			= 0x0008;
+constexpr auto SF_BEAM_SPARKSTART		= 0x0010;
+constexpr auto SF_BEAM_SPARKEND		= 0x0020;
+constexpr auto SF_BEAM_DECALS			= 0x0040;
+constexpr auto SF_BEAM_SHADEIN			= 0x0080;
+constexpr auto SF_BEAM_SHADEOUT		= 0x0100;
+constexpr auto SF_BEAM_TAPEROUT		= 0x0200;	// Tapers to zero
+constexpr auto SF_BEAM_TEMPORARY		= 0x8000;
 
-#define ATTACHMENT_INDEX_BITS	5
+constexpr int ATTACHMENT_INDEX_BITS	= 5;
 #define ATTACHMENT_INDEX_MASK	((1 << ATTACHMENT_INDEX_BITS) - 1)
 
 #if defined( CLIENT_DLL )

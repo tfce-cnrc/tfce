@@ -18,7 +18,7 @@
 #include "view.h"
 #include "teamplay_gamerules.h"
 
-#define INTRO_NUM_FAKE_PLAYERS		3
+constexpr int INTRO_NUM_FAKE_PLAYERS		= 3;
 
 extern ConVar mp_capstyle;
 extern ConVar mp_blockstyle;

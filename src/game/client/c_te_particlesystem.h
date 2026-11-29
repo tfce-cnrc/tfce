@@ -20,7 +20,7 @@
 #include "particles_simple.h"
 
 
-#define SIMSHIFT	10
+constexpr int SIMSHIFT	= 10;
 
 
 typedef enum {

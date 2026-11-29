@@ -2610,7 +2610,7 @@ void CServerGameClients::ClientSetupVisibility( edict_t *pViewEntity, edict_t *p
 //			paused - 
 // Output : float
 //-----------------------------------------------------------------------------
-#define CMD_MAXBACKUP 64
+constexpr int CMD_MAXBACKUP = 64;
 
 static ConVar sv_max_usercmd_move_magnitude( "sv_max_usercmd_move_magnitude", "1000", 0, "Maximum move magnitude that can be requested by client." );	
 

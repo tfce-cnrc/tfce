@@ -58,8 +58,8 @@ static ConVar cl_particle_stats_trigger_count( "cl_particle_stats_trigger_count"
 
 
 
-#define BUCKET_SORT_EVERY_N		8			// It does a bucket sort for each material approximately every N times.
-#define BBOX_UPDATE_EVERY_N		8			// It does a full bbox update (checks all particles instead of every eighth one).
+constexpr int BUCKET_SORT_EVERY_N		= 8;			// It does a bucket sort for each material approximately every N times.
+constexpr int BBOX_UPDATE_EVERY_N		= 8;			// It does a full bbox update (checks all particles instead of every eighth one).
 
 //-----------------------------------------------------------------------------
 //
@@ -67,7 +67,7 @@ static ConVar cl_particle_stats_trigger_count( "cl_particle_stats_trigger_count"
 //
 //-----------------------------------------------------------------------------
 
-#define PARTICLE_SIZE	96
+constexpr int PARTICLE_SIZE	= 96;
 
 CParticleMgr *ParticleMgr()
 {

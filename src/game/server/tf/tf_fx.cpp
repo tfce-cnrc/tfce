@@ -10,7 +10,7 @@
 #include "tf_shareddefs.h"
 #include "coordsize.h"
 
-#define NUM_BULLET_SEED_BITS	8
+constexpr int NUM_BULLET_SEED_BITS	= 8;
 
 //-----------------------------------------------------------------------------
 // Purpose: Display a blood sprite

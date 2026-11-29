@@ -14,7 +14,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define BANMGR_FILEVERSION	1
+constexpr int BANMGR_FILEVERSION	= 1;
 const char *g_pBanMgrFilename = "voice_ban.dt";
 
 

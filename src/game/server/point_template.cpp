@@ -18,12 +18,12 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#define SF_POINTTEMPLATE_DONTREMOVETEMPLATEENTITIES		0x0001
+constexpr auto SF_POINTTEMPLATE_DONTREMOVETEMPLATEENTITIES		= 0x0001;
 
 // Level designers can suppress the uniquification of the spawned entity
 // names with a spawnflag, provided they guarantee that only one instance
 // of the entities will ever be spawned at a time.
-#define	SF_POINTTEMPLATE_PRESERVE_NAMES					0x0002
+constexpr auto SF_POINTTEMPLATE_PRESERVE_NAMES					= 0x0002;
 
 
 LINK_ENTITY_TO_CLASS(point_template, CPointTemplate);

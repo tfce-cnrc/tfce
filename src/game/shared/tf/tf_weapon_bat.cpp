@@ -162,19 +162,19 @@ END_NETWORK_TABLE()
 LINK_ENTITY_TO_CLASS( tf_projectile_bat_fireball, CTFProjectile_BatFireball );
 PRECACHE_WEAPON_REGISTER( tf_projectile_bat_fireball );
 
-#define TF_BAT_FIREBALL_SPEED				2000.f
-#define TF_BAT_FIREBALL_DAMAGE				15.f
-#define TF_BAT_FIREBALL_AFTERBURN			4.f
+constexpr float TF_BAT_FIREBALL_SPEED				= 2000.f;
+constexpr float TF_BAT_FIREBALL_DAMAGE				= 15.f;
+constexpr float TF_BAT_FIREBALL_AFTERBURN			= 4.f;
 #define TF_BAT_FIREBALL_SOUND				"Weapon_FlareGun.Single"
 #define TF_BAT_FIREBALL_BURNOUT_PARTICLE	"ExplosionCore_MidAir_Flare"
 // -- CTFProjectile_BatFireball
 
 
-#define TF_BAT_SNACK_SPEED					500.f
-#define TF_BAT_SNACK_PITCH					-10.f
+constexpr float TF_BAT_SNACK_SPEED					= 500.f;
+constexpr float TF_BAT_SNACK_PITCH					= -10.f;
 #define TF_BAT_SNACK_MINS					Vector( -17, -17, -10 )
 #define TF_BAT_SNACK_MAXS					Vector( 17, 17, 10 )
-#define TF_BAT_SNACK_THROWER_TOUCH_DELAY	0.3f
+constexpr float TF_BAT_SNACK_THROWER_TOUCH_DELAY	= 0.3f;
 #define TF_BAT_SNACK_SOUND					"Weapon_BaseballBat.HitBall"
 
 
@@ -182,7 +182,7 @@ PRECACHE_WEAPON_REGISTER( tf_projectile_bat_fireball );
 static string_t s_iszTrainName;
 
 //=============================================================================
-#define STUNBALL_TRAIL_ALPHA						128
+constexpr int STUNBALL_TRAIL_ALPHA						= 128;
 
 
 //=============================================================================
@@ -767,8 +767,8 @@ void CTFStunBall::Explode( trace_t *pTrace, int bitsDamageType )
 //-----------------------------------------------------------------------------
 // Purpose: Stun the person we smashed into.
 //-----------------------------------------------------------------------------
-#define FLIGHT_TIME_TO_MAX_STUN	0.8f
-#define TF_STUNBALL_LONG_RANGE_DURATION	5.f
+constexpr float FLIGHT_TIME_TO_MAX_STUN	= 0.8f;
+constexpr float TF_STUNBALL_LONG_RANGE_DURATION	= 5.f;
 void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 {
 	if ( !pOther || !pOther->IsPlayer() )

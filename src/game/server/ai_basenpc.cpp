@@ -102,12 +102,12 @@ extern ConVar sk_healthkit;
 
 bool RagdollManager_SaveImportant( CAI_BaseNPC *pNPC );
 
-#define	MIN_PHYSICS_FLINCH_DAMAGE	5.0f
+constexpr float MIN_PHYSICS_FLINCH_DAMAGE	= 5.0f;
 
-#define	NPC_GRENADE_FEAR_DIST		200
-#define	MAX_GLASS_PENETRATION_DEPTH	16.0f
+constexpr int NPC_GRENADE_FEAR_DIST		= 200;
+constexpr float MAX_GLASS_PENETRATION_DEPTH	= 16.0f;
 
-#define FINDNAMEDENTITY_MAX_ENTITIES	32		// max number of entities to be considered for random entity selection in FindNamedEntity
+constexpr int FINDNAMEDENTITY_MAX_ENTITIES	= 32;		// max number of entities to be considered for random entity selection in FindNamedEntity
 
 extern bool			g_fDrawLines;
 extern short		g_sModelIndexLaser;		// holds the index for the laser beam
@@ -1261,7 +1261,7 @@ CBaseEntity *CAI_BaseNPC::PlayerInRange( const Vector &vecLocation, float flDist
 }
 
 
-#define BULLET_WIZZDIST	80.0
+constexpr double BULLET_WIZZDIST	= 80.0;
 #define SLOPE ( -1.0 / BULLET_WIZZDIST )
 
 void BulletWizz( Vector vecSrc, Vector vecEndPos, edict_t *pShooter, bool isTracer )
@@ -1462,7 +1462,7 @@ void CBaseEntity::HandleShotImpactingGlass( const FireBulletsInfo_t &info,
 //-----------------------------------------------------------------------------
 // Computes the tracer start position
 //-----------------------------------------------------------------------------
-#define SHOT_UNDERWATER_BUBBLE_DIST 400
+constexpr int SHOT_UNDERWATER_BUBBLE_DIST = 400;
 
 void CBaseEntity::CreateBubbleTrailTracer( const Vector &vecShotSrc, const Vector &vecShotEnd, const Vector &vecShotDir )
 {

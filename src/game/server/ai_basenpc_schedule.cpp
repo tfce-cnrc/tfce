@@ -45,7 +45,7 @@ extern ConVar ai_use_think_optimizations;
 
 ConVar	ai_simulate_task_overtime( "ai_simulate_task_overtime", "0" );
 
-#define MAX_TASKS_RUN 10
+constexpr int MAX_TASKS_RUN = 10;
 
 struct TaskTimings
 {
@@ -157,7 +157,7 @@ bool CAI_BaseNPC::SetSchedule( int localScheduleID )
 // with the passed pointer, and sets the ScheduleIndex back
 // to 0
 //=========================================================
-#define SCHEDULE_HISTORY_SIZE	10
+constexpr int SCHEDULE_HISTORY_SIZE	= 10;
 void CAI_BaseNPC::SetSchedule( CAI_Schedule *pNewSchedule )
 {
 	Assert( pNewSchedule != NULL );

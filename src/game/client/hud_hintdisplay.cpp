@@ -62,7 +62,7 @@ protected:
 DECLARE_HUDELEMENT( CHudHintDisplay );
 DECLARE_HUD_MESSAGE( CHudHintDisplay, HintText );
 
-#define MAX_HINT_STRINGS 5
+constexpr int MAX_HINT_STRINGS = 5;
 
 
 //-----------------------------------------------------------------------------

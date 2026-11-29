@@ -20,7 +20,7 @@
 // Purpose: Dispatches footprint decal tempentity
 //-----------------------------------------------------------------------------
 
-#define FOOTPRINT_DECAY_TIME 3.0f
+constexpr float FOOTPRINT_DECAY_TIME = 3.0f;
 
 class CTEFootprintDecal : public CBaseTempEntity
 {
