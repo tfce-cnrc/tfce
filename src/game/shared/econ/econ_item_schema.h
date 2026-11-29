@@ -82,7 +82,7 @@ struct static_attrib_t
 	//
 	// It's impossible to specify GC-generated attributes in this format. Will return true/false based on
 	// whether the whole attribute and value parsed successfully.
-	bool BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode = true );
+	[[nodiscard]] bool BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode = true );
 
 	// Data access helpers.
 	const class CEconItemAttributeDefinition *GetAttributeDefinition() const;
@@ -124,7 +124,7 @@ public:
 
 	~CEconItemSetDefinition( void ) {}
 
-	bool	BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtlString> *pVecErrors = NULL );
 
 	void	IterateAttributes( class IEconItemAttributeIterator *pIterator ) const;
 
@@ -196,7 +196,7 @@ public:
 
 	~CEconItemAttributeDefinition( void );
 
-	bool	BInitFromKV( KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors = NULL );
 
 	attrib_definition_index_t GetDefinitionIndex( void ) const	{ return m_nDefIndex; }
 	// Attribute name referenced in the db.
@@ -689,16 +689,16 @@ public:
 	virtual ~CEconItemDefinition( void );
 
 	// BInitFromKV can be implemented on subclasses to parse additional values.
-	virtual bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] virtual bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL );
 	virtual bool	BPostInit( CUtlVector<CUtlString> *pVecErrors = NULL );
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-	virtual bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = NULL );
+	[[nodiscard]] virtual bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = NULL );
 	virtual void	GeneratePrecacheModelStrings( bool bDynamicLoad, CUtlVector<const char *> *out_pVecModelStrings ) const;
 	virtual void	GeneratePrecacheSoundStrings( bool bDynamicLoad, CUtlVector<const char *> *out_pVecSoundStrings ) const;
 	virtual void	CopyPolymorphic( const CEconItemDefinition *pSourceDef ) { *this = *pSourceDef; }
 #endif
 
-	bool		BInitItemMappings( CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool		BInitItemMappings( CUtlVector<CUtlString> *pVecErrors );
 
 	void		BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL );
 	void		BInitStylesBlockFromKV( KeyValues *pKVStyles, perteamvisuals_t *pVisData, CUtlVector<CUtlString> *pVecErrors );
@@ -1678,7 +1678,7 @@ public:
 protected:
 	// Passing '0' as the expected version means "we weren't expecting any version in particular" and will
 	// skip the sanity checking.
-	bool InitializeSchemaInternal( CEconItemSchema *pItemSchema, CUtlBuffer& bufRawData, bool bInitAsBinary, uint32 nExpectedVersion );
+	[[nodiscard]] bool InitializeSchemaInternal( CEconItemSchema *pItemSchema, CUtlBuffer& bufRawData, bool bInitAsBinary, uint32 nExpectedVersion );
 };
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
 
@@ -1697,9 +1697,9 @@ public:
 	virtual ~CEconItemSchema( void ) { Reset(); };
 
 	// Setup & parse in the item data files.
-	virtual bool BInit( const char *fileName, const char *pathID, CUtlVector<CUtlString> *pVecErrors = NULL );
-	bool		BInitBinaryBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors = NULL );
-	bool		BInitTextBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] virtual bool BInit( const char *fileName, const char *pathID, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] bool		BInitBinaryBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] bool		BInitTextBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors = NULL );
 
 	uint32		GetVersion() const { return m_unVersion; }
 	CSHA		GetSchemaSHA() const { return m_schemaSHA; }
@@ -1721,7 +1721,7 @@ public:
 
 	// If there is saved schema initialization data, initialize it now. If there is no saved data, this
 	// will return success.
-	bool		BInitFromDelayedBuffer();
+	[[nodiscard]] bool		BInitFromDelayedBuffer();
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
 
 	// Accessors to the base properties
@@ -1864,32 +1864,32 @@ public:
 protected:
 	virtual void Reset( void );
 
-	virtual bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = NULL );
+	[[nodiscard]] virtual bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = NULL );
 	virtual bool BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors );
 #ifdef TF_CLIENT_DLL
 	virtual int CalculateNumberOfConcreteItems( const CEconItemDefinition *pItemDef );	// Let derived classes handle custom item types
 #endif // TF_CLIENT_DLL
 
 private:
-	bool BInitAttributeTypes( CUtlVector<CUtlString> *pVecErrors );
-	bool BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitEquipRegions( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitEquipRegionConflicts( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitItems( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitItemSets( KeyValues *pKVItemSets, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitAttributeTypes( CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitEquipRegions( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitEquipRegionConflicts( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitItems( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitItemSets( KeyValues *pKVItemSets, CUtlVector<CUtlString> *pVecErrors );
 
 #ifdef TF_CLIENT_DLL
-	bool BInitConcreteItemCounts( CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitConcreteItemCounts( CUtlVector<CUtlString> *pVecErrors );
 #endif // TF_CLIENT_DLL
 
-	bool BInitAttributeControlledParticleSystems( KeyValues *pKVParticleSystems, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitAttributeControlledParticleSystems( KeyValues *pKVParticleSystems, CUtlVector<CUtlString> *pVecErrors );
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-	bool BInitArmoryData( KeyValues *pKVArmoryData, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitArmoryData( KeyValues *pKVArmoryData, CUtlVector<CUtlString> *pVecErrors );
 #else
-	bool BInitExperiements( KeyValues *pKVExperiments, CUtlVector<CUtlString> *pVecErrors );
-	bool BInitForeignImports( CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitExperiements( KeyValues *pKVExperiments, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitForeignImports( CUtlVector<CUtlString> *pVecErrors );
 
 	CForeignAppImports *FindOrAddAppImports( AppId_t unAppID );
 #endif
@@ -2094,7 +2094,7 @@ void MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem );
 bool IsUnusualAttribute( const CEconItemAttributeDefinition *pAttrDef );
 bool ItemHasUnusualAttribute( const IEconItemInterface *pItem, const CEconItemAttributeDefinition **pUnusualAttribute = NULL, uint32 *pUnAttributeValue = NULL );
 bool IsPaintKitTool( const CEconItemDefinition *pItemDef );
-bool CheckValveSignature(const void *data, uint32 nDataSize, const void *signature, uint32 nSignatureSize);
+[[nodiscard]] bool CheckValveSignature(const void *data, uint32 nDataSize, const void *signature, uint32 nSignatureSize);
 bool TF_CheckSignature(const char* fileName, const char *pathID, CUtlBuffer& bufRawData);
 
 // The function will determine whether the date and time falls within DST or not.

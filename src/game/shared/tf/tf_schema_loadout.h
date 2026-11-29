@@ -123,7 +123,7 @@ bool TF_SanitizeCustomization( const CTFItemDefinition *pDef, SLoadoutCustomizat
 
 // Validates an entry for a class & slot. Unsupported customizations are cleared.
 // Returns false if the item itself is not allowed there, in which case the entry is reset to stock.
-bool TF_ValidateLoadoutEntry( int iClass, int iSlot, SLoadoutEntry &entry );
+[[nodiscard]] bool TF_ValidateLoadoutEntry( int iClass, int iSlot, SLoadoutEntry &entry );
 
 // Builds the item view given to a player for an entry. Customizations are stored as
 // attributes on the view so they are networked to every client.

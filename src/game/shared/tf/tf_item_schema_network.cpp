@@ -801,7 +801,8 @@ void TF_ApplyPendingItemSchema( void )
 
 	s_bServerSchemaPending = false;
 	s_bServerSchemaFailed = false;
-	GetItemSchema()->BInitFromDelayedBuffer();
+	// A server schema that fails sets s_bServerSchemaFailed, which disconnects below
+	(void)GetItemSchema()->BInitFromDelayedBuffer();
 	TFInventoryManager()->OnItemSchemaChanged();
 	OnServerItemSchemaApplied();
 }

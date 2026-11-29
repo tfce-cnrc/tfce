@@ -2654,7 +2654,7 @@ bool CEconItemSchema::MaybeInitFromBuffer( IDelayedSchemaData *pDelayedSchemaDat
 	// If we aren't in a game we can parse immediately now.
 	if ( !engine->IsInGame() )
 	{
-		BInitFromDelayedBuffer();
+		(void)BInitFromDelayedBuffer();
 		bDidInit = true;
 	}
 #endif // CLIENT_DLL
@@ -3764,7 +3764,8 @@ bool CEconItemSchema::BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors )
 	// We need the protodefs to be initialized
 	if ( !GetProtoScriptObjDefManager()->BDefinitionsLoaded() )
 	{
-		GetProtoScriptObjDefManager()->BInitDefinitions();
+		// The definitions report their own errors
+		(void)GetProtoScriptObjDefManager()->BInitDefinitions();
 	}
 	else
 	{

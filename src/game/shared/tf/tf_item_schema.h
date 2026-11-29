@@ -43,7 +43,7 @@ class CTFTauntInfo
 public:
 	CTFTauntInfo();
 
-	bool BInitFromKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitFromKV( KeyValues *pKV, CUtlVector<CUtlString> *pVecErrors );
 
 	int GetIntroSceneCount( int iClass ) const { Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_vecIntroScenes[iClass].Count(); }
 	const char *GetIntroScene( int iClass, int iSceneIndex ) const
@@ -114,7 +114,7 @@ public:
 
 private:
 
-	bool InitTauntInputRemap( KeyValues *pKV, CUtlVector<TauntInputRemap_t>( &outputArray ), CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool InitTauntInputRemap( KeyValues *pKV, CUtlVector<TauntInputRemap_t>( &outputArray ), CUtlVector<CUtlString> *pVecErrors );
 
 	CUtlVector< const char* >	m_vecIntroScenes[LOADOUT_COUNT];
 	CUtlVector< const char* >	m_vecOutroScenes[LOADOUT_COUNT];
@@ -161,9 +161,9 @@ public:
 	}
 
 	// CEconItemDefinition interface.
-	bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
+	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-	bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = NULL ) OVERRIDE;
+	[[nodiscard]] bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = NULL ) OVERRIDE;
 	void	CopyPolymorphic( const CEconItemDefinition *pSourceDef ) override;
 	void	GeneratePrecacheModelStrings( bool bDynamicLoad, CUtlVector<const char *> *out_pVecModelStrings ) const override;
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
@@ -332,7 +332,7 @@ public:
 
 	IEconTool						*CreateEconToolImpl( const char *pszToolType, const char *pszUseString, const char *pszUsageRestriction, item_capabilities_t unCapabilities, KeyValues *pUsageKV ) OVERRIDE;
 
-	bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
+	[[nodiscard]] bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
 	bool BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
 
 	RTime32 GetCustomExpirationDate( const char *pszExpirationDate ) const OVERRIDE;
@@ -344,7 +344,7 @@ protected:
 private:
 	void InitializeStringTable( const char **ppStringTable, unsigned int unStringCount, CUtlVector<const char *> *out_pvecStringTable );
 
-	bool BInitMvmMissions( KeyValues *pKVMvmMaps, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitMvmMissions( KeyValues *pKVMvmMaps, CUtlVector<CUtlString> *pVecErrors );
 
 
 

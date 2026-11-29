@@ -861,7 +861,7 @@ bool CServerGameDLL::LevelInit( const char *pMapName, char const *pMapEntities, 
 	GameItemSchema_t *pItemSchema = ItemSystem()->GetItemSchema();
 	if ( pItemSchema )
 	{
-		pItemSchema->BInitFromDelayedBuffer();
+		(void)pItemSchema->BInitFromDelayedBuffer();
 	}
 #endif // USES_ECON_ITEMS
 

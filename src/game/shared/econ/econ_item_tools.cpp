@@ -190,7 +190,8 @@ CEconTool_ItemDynamicRecipe::CEconTool_ItemDynamicRecipe( const char *pszTypeNam
 
 	if ( pUsageKV )
 	{
-		BInitFromKV( pUsageKV, &m_vecErrors );
+		// Errors are kept in m_vecErrors
+		(void)BInitFromKV( pUsageKV, &m_vecErrors );
 	}
 }
 
@@ -511,7 +512,8 @@ bool CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::ParseComponentsBlock( Ke
 		KeyValues *pKVParameters = pKVComponents->FindKey( "input" );
 		if( pKVParameters )
 		{
-			ParseComponents( pKVParameters, vecComponents, false, pVecErrors, pParent );
+			// Errors go to pVecErrors; the result only says whether a component always applies
+			(void)ParseComponents( pKVParameters, vecComponents, false, pVecErrors, pParent );
 		}
 
 	}

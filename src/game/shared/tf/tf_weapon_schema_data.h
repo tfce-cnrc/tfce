@@ -25,7 +25,7 @@ class CTFWeaponInfo;
 // pick the player class block: the class the definition becomes this entity for, preferring the
 // owner's. Returns false if there's no definition or it has no weapon data. The handle is still
 // valid then, to empty data.
-bool TF_LoadWeaponInfo( const CEconItemDefinition *pItemDef, const char *pszEntityClassname, int iOwnerClass, WEAPON_FILE_INFO_HANDLE *phWeaponInfo );
+[[nodiscard]] bool TF_LoadWeaponInfo( const CEconItemDefinition *pItemDef, const char *pszEntityClassname, int iOwnerClass, WEAPON_FILE_INFO_HANDLE *phWeaponInfo );
 
 // The data of an item definition for a player class, for code with no weapon entity. NULL if the
 // definition has no weapon data.
