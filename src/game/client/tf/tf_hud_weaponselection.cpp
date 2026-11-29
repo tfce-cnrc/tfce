@@ -1411,6 +1411,7 @@ void CHudWeaponSelection::SelectWeaponSlot( int iSlot )
 		// ------------------------------------------------------
 
 
+		[[fallthrough]];
 	case HUDTYPE_BUCKETS:
 		{
 			int slotPos = 0;

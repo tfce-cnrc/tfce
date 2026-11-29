@@ -2033,6 +2033,7 @@ void CPointPush::PushEntity( CBaseEntity *pTarget )
 			// NOTE: Falls through!
 		}
 
+		[[fallthrough]];
 	default:
 		{
 			Vector vecPush = (m_flMagnitude * vecPushDir * flFalloff);

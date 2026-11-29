@@ -1401,7 +1401,8 @@ void CWaveSpawnPopulator::OnNonSupportWavesDone( void )
 				m_unallocatedCurrency = 0;
 			}
 			SetState( WAIT_FOR_ALL_DEAD );
- 		case DONE:
+			[[fallthrough]];
+		case DONE:
 			break;
 		}
 	}

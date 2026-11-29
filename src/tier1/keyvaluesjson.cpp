@@ -388,6 +388,7 @@ void KeyValuesJSONParser::NextToken()
 				// | through
 				// V
 
+				[[fallthrough]];
 			default:
 			unexpected_char:
 				if ( V_isprint(c) )

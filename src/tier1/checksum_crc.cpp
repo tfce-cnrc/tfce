@@ -112,12 +112,15 @@ JustAfew:
     case 7:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
 
+        [[fallthrough]];
     case 6:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
 
+        [[fallthrough]];
     case 5:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
 
+        [[fallthrough]];
     case 4:
         ulCrc ^= LittleLong( *(CRC32_t *)pb );
         ulCrc  = pulCRCTable[(unsigned char)ulCrc] ^ (ulCrc >> 8);
@@ -130,12 +133,15 @@ JustAfew:
     case 3:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
 
+        [[fallthrough]];
     case 2:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
 
+        [[fallthrough]];
     case 1:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
 
+        [[fallthrough]];
     case 0:
 		*pulCRC = ulCrc;
         return;
@@ -153,8 +159,10 @@ JustAfew:
     {
     case 3:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
+        [[fallthrough]];
     case 2:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
+        [[fallthrough]];
     case 1:
         ulCrc  = pulCRCTable[*pb++ ^ (unsigned char)ulCrc] ^ (ulCrc >> 8);
     }
