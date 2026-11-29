@@ -287,18 +287,18 @@ void CTFProgressBar::Paint()
 CTFHudTimeStatus::CTFHudTimeStatus( Panel *parent, const char *name ) : EditablePanel( parent, name )
 {
 	m_pTimeValue = new CExLabel( this, "TimePanelValue", L"" );
-	m_pProgressBar = NULL;
-	m_pOvertimeLabel = NULL;
-	m_pOvertimeBG = NULL;
-	m_pSuddenDeathLabel = NULL;
-	m_pSuddenDeathBG = NULL;
-	m_pWaitingForPlayersBG = NULL;
-	m_pWaitingForPlayersLabel = NULL;
-	m_pSetupLabel = NULL;
-	m_pSetupBG = NULL;
-	m_pTimerBG = NULL;
-	m_pServerTimeLabel = NULL;
-	m_pServerTimeLabelBG = NULL;
+	m_pProgressBar = nullptr;
+	m_pOvertimeLabel = nullptr;
+	m_pOvertimeBG = nullptr;
+	m_pSuddenDeathLabel = nullptr;
+	m_pSuddenDeathBG = nullptr;
+	m_pWaitingForPlayersBG = nullptr;
+	m_pWaitingForPlayersLabel = nullptr;
+	m_pSetupLabel = nullptr;
+	m_pSetupBG = nullptr;
+	m_pTimerBG = nullptr;
+	m_pServerTimeLabel = nullptr;
+	m_pServerTimeLabelBG = nullptr;
 
 	m_flNextThink = 0.0f;
 	m_iTimerIndex = 0;
@@ -618,10 +618,10 @@ void CTFHudTimeStatus::Reset()
 //-----------------------------------------------------------------------------
 void CTFHudTimeStatus::ApplySchemeSettings( IScheme *pScheme )
 {
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 	// load control settings...
-	LoadControlSettings( "resource/UI/HudObjectiveTimePanel.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/HudObjectiveTimePanel.res", nullptr, nullptr, pConditions );
 
 	if ( pConditions )
 	{
@@ -880,10 +880,10 @@ DECLARE_HUDELEMENT( CTFHudKothTimeStatus );
 //-----------------------------------------------------------------------------
 CTFHudKothTimeStatus::CTFHudKothTimeStatus( const char *pElementName )
 	: CHudElement( pElementName )
-	, BaseClass( NULL, "HudKothTimeStatus" )
-	, m_pBluePanel( NULL )
-	, m_pRedPanel( NULL )
-	, m_pActiveTimerBG( NULL )
+	, BaseClass( nullptr, "HudKothTimeStatus" )
+	, m_pBluePanel( nullptr )
+	, m_pRedPanel( nullptr )
+	, m_pActiveTimerBG( nullptr )
 	, m_nActiveTeam( TEAM_UNASSIGNED )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
@@ -964,9 +964,9 @@ void CTFHudKothTimeStatus::ApplySchemeSettings( IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
-	LoadControlSettings( "resource/UI/HudObjectiveKothTimePanel.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/HudObjectiveKothTimePanel.res", nullptr, nullptr, pConditions );
 
 	m_pActiveTimerBG = FindChildByName( "ActiveTimerBG" );
 

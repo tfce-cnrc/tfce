@@ -128,7 +128,7 @@ public:
 
 	int GetCustomDamageType() const override;
 
-	bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) override;
 	bool Deploy( void ) override;
 
 #ifdef GAME_DLL

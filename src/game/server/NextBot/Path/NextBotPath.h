@@ -85,8 +85,8 @@ public:
 	};
 
 	virtual float GetLength( void ) const;						// return length of path from start to finish
-	virtual const Vector &GetPosition( float distanceFromStart, const Segment *start = NULL ) const;	// return a position on the path at the given distance from the path start
-	virtual const Vector &GetClosestPosition( const Vector &pos, const Segment *start = NULL, float alongLimit = 0.0f ) const;		// return the closest point on the path to the given position
+	virtual const Vector &GetPosition( float distanceFromStart, const Segment *start = nullptr ) const;	// return a position on the path at the given distance from the path start
+	virtual const Vector &GetClosestPosition( const Vector &pos, const Segment *start = nullptr, float alongLimit = 0.0f ) const;		// return the closest point on the path to the given position
 
 	virtual const Vector &GetStartPosition( void ) const;	// return the position where this path starts
 	virtual const Vector &GetEndPosition( void ) const;		// return the position where this path ends
@@ -126,7 +126,7 @@ public:
 	virtual bool IsValid( void ) const;
 	virtual void Invalidate( void );					// make path invalid (clear it)
 
-	virtual void Draw( const Path::Segment *start = NULL ) const;	// draw the path for debugging
+	virtual void Draw( const Path::Segment *start = nullptr ) const;	// draw the path for debugging
 	virtual void DrawInterpolated( float from, float to );	// draw the path for debugging - MODIFIES cursor position
 
 	virtual const Segment *FirstSegment( void ) const;	// return first segment of path
@@ -189,11 +189,11 @@ public:
 		//
 		// Compute shortest path to subject
 		//
-		CNavArea *closestArea = NULL;
+		CNavArea *closestArea = nullptr;
 		bool pathResult = NavAreaBuildPath( startArea, subjectArea, &subjectPos, costFunc, &closestArea, maxPathLength, bot->GetEntity()->GetTeamNumber() );
 
 		// Failed?
-		if ( closestArea == NULL )
+		if ( closestArea == nullptr )
 			return false;
 
 		//
@@ -237,7 +237,7 @@ public:
 			// append actual subject position
 			m_path[ m_segmentCount ].area = closestArea;
 			m_path[ m_segmentCount ].pos = subjectPos;
-			m_path[ m_segmentCount ].ladder = NULL;
+			m_path[ m_segmentCount ].ladder = nullptr;
 			m_path[ m_segmentCount ].how = NUM_TRAVERSE_TYPES;
 			m_path[ m_segmentCount ].type = ON_GROUND;
 			++m_segmentCount;
@@ -317,11 +317,11 @@ public:
 		//
 		// Compute shortest path to goal
 		//
-		CNavArea *closestArea = NULL;
+		CNavArea *closestArea = nullptr;
 		bool pathResult = NavAreaBuildPath( startArea, goalArea, &goal, costFunc, &closestArea, maxPathLength, bot->GetEntity()->GetTeamNumber() );
 
 		// Failed?
-		if ( closestArea == NULL )
+		if ( closestArea == nullptr )
 			return false;
 
 		//
@@ -365,7 +365,7 @@ public:
 			// append actual goal position
 			m_path[ m_segmentCount ].area = closestArea;
 			m_path[ m_segmentCount ].pos = pathEndPosition;
-			m_path[ m_segmentCount ].ladder = NULL;
+			m_path[ m_segmentCount ].ladder = nullptr;
 			m_path[ m_segmentCount ].how = NUM_TRAVERSE_TYPES;
 			m_path[ m_segmentCount ].type = ON_GROUND;
 			++m_segmentCount;
@@ -404,15 +404,15 @@ public:
 
 		CNavArea *startArea = bot->GetEntity()->GetLastKnownArea();
 
-		if ( startArea == NULL )
+		if ( startArea == nullptr )
 			return NULL;
 
-		startArea->SetParent( NULL );
+		startArea->SetParent( nullptr );
 
 		// start search
 		CNavArea::ClearSearchLists();
 
-		float initCost = costFunc( startArea, NULL, NULL, NULL, -1.0f );
+		float initCost = costFunc( startArea, nullptr, nullptr, nullptr, -1.0f );
 		if ( initCost < 0.0f )
 			return NULL;
 
@@ -420,7 +420,7 @@ public:
 		startArea->AddToOpenList();
 
 		// find our goal as we search
-		CNavArea *goalArea = NULL;
+		CNavArea *goalArea = nullptr;
 
 		//
 		// Dijkstra's algorithm (since we don't know our goal).
@@ -457,7 +457,7 @@ public:
 					continue;
 
 				// determine cost of traversing this area
-				float newCost = costFunc( newArea, area, m_adjAreaVector[ i ].ladder, NULL, -1.0f );
+				float newCost = costFunc( newArea, area, m_adjAreaVector[ i ].ladder, nullptr, -1.0f );
 
 				// don't use adjacent area if cost functor says it is a dead-end
 				if ( newCost < 0.0f )
@@ -554,7 +554,7 @@ public:
 		// append actual goal position
 		m_path[ m_segmentCount ].area = endArea;
 		m_path[ m_segmentCount ].pos = goal;
-		m_path[ m_segmentCount ].ladder = NULL;
+		m_path[ m_segmentCount ].ladder = nullptr;
 		m_path[ m_segmentCount ].how = NUM_TRAVERSE_TYPES;
 		m_path[ m_segmentCount ].type = ON_GROUND;
 		++m_segmentCount;
@@ -625,7 +625,7 @@ private:
 
 			m_adjAreaVector[ m_adjAreaIndex ].area = adjNorth[ it ].area;
 			m_adjAreaVector[ m_adjAreaIndex ].how = GO_NORTH;
-			m_adjAreaVector[ m_adjAreaIndex ].ladder = NULL;
+			m_adjAreaVector[ m_adjAreaIndex ].ladder = nullptr;
 			++m_adjAreaIndex;
 		}
 
@@ -637,7 +637,7 @@ private:
 
 			m_adjAreaVector[ m_adjAreaIndex ].area = adjSouth[ it ].area;
 			m_adjAreaVector[ m_adjAreaIndex ].how = GO_SOUTH;
-			m_adjAreaVector[ m_adjAreaIndex ].ladder = NULL;
+			m_adjAreaVector[ m_adjAreaIndex ].ladder = nullptr;
 			++m_adjAreaIndex;
 		}
 
@@ -649,7 +649,7 @@ private:
 
 			m_adjAreaVector[ m_adjAreaIndex ].area = adjWest[ it ].area;
 			m_adjAreaVector[ m_adjAreaIndex ].how = GO_WEST;
-			m_adjAreaVector[ m_adjAreaIndex ].ladder = NULL;
+			m_adjAreaVector[ m_adjAreaIndex ].ladder = nullptr;
 			++m_adjAreaIndex;
 		}
 
@@ -661,7 +661,7 @@ private:
 
 			m_adjAreaVector[ m_adjAreaIndex ].area = adjEast[ it ].area;
 			m_adjAreaVector[ m_adjAreaIndex ].how = GO_EAST;
-			m_adjAreaVector[ m_adjAreaIndex ].ladder = NULL;
+			m_adjAreaVector[ m_adjAreaIndex ].ladder = nullptr;
 			++m_adjAreaIndex;
 		}
 
@@ -752,28 +752,28 @@ inline void Path::Invalidate( void )
 	m_cursorData.pos = vec3_origin;
 	m_cursorData.forward = Vector( 1.0f, 0, 0 );
 	m_cursorData.curvature = 0.0f;
-	m_cursorData.segmentPrior = NULL;
+	m_cursorData.segmentPrior = nullptr;
 	
 	m_isCursorDataDirty = true;
 
-	m_subject = NULL;
+	m_subject = nullptr;
 }
 
 inline const Path::Segment *Path::FirstSegment( void ) const
 {
-	return (IsValid()) ? &m_path[0] : NULL;
+	return (IsValid()) ? &m_path[0] : nullptr;
 }
 
 inline const Path::Segment *Path::NextSegment( const Segment *currentSegment ) const
 {
-	if (currentSegment == NULL || !IsValid())
-		return NULL;
+	if (currentSegment == nullptr || !IsValid())
+		return nullptr;
 		
 	int i = currentSegment - m_path;
 
 	if (i < 0 || i >= m_segmentCount-1)
 	{
-		return NULL;
+		return nullptr;
 	}
 	
 	return &m_path[ i+1 ];
@@ -781,14 +781,14 @@ inline const Path::Segment *Path::NextSegment( const Segment *currentSegment ) c
 
 inline const Path::Segment *Path::PriorSegment( const Segment *currentSegment ) const
 {
-	if (currentSegment == NULL || !IsValid())
-		return NULL;
+	if (currentSegment == nullptr || !IsValid())
+		return nullptr;
 		
 	int i = currentSegment - m_path;
 
 	if (i < 1 || i >= m_segmentCount)
 	{
-		return NULL;
+		return nullptr;
 	}
 	
 	return &m_path[ i-1 ];
@@ -796,7 +796,7 @@ inline const Path::Segment *Path::PriorSegment( const Segment *currentSegment ) 
 
 inline const Path::Segment *Path::LastSegment( void ) const
 {
-	return ( IsValid() ) ? &m_path[ m_segmentCount-1 ] : NULL;
+	return ( IsValid() ) ? &m_path[ m_segmentCount-1 ] : nullptr;
 }
 
 inline const Vector &Path::GetStartPosition( void ) const
@@ -856,7 +856,7 @@ inline float Path::GetCursorPosition( void ) const
 
 inline const Path::Segment *Path::GetCurrentGoal( void ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 inline float Path::GetAge( void ) const

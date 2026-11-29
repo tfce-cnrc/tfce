@@ -25,7 +25,7 @@ CAvatarImage::CAvatarImage( void )
 : m_sPersonaStateChangedCallback( this, &CAvatarImage::OnPersonaStateChanged )
 {
 	ClearAvatarSteamID();
-	m_pFriendIcon = NULL;
+	m_pFriendIcon = nullptr;
 	m_nX = 0;
 	m_nY = 0;
 	m_wide = m_tall = 0;
@@ -48,7 +48,7 @@ CAvatarImage::CAvatarImage( void )
 	// set up friend icon
 	m_pFriendIcon = gHUD.GetIcon( "ico_friend_indicator_avatar" );
 
-	m_pDefaultImage = NULL;
+	m_pDefaultImage = nullptr;
 
 	SetAvatarSize(DEFAULT_AVATAR_SIZE, DEFAULT_AVATAR_SIZE);
 

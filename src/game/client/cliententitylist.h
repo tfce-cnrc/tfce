@@ -49,7 +49,7 @@ template< class T >
 class C_EntityClassList : public C_BaseEntityClassList
 {
 public:
-	void LevelShutdown() override  { m_pClassList = NULL; }
+	void LevelShutdown() override  { m_pClassList = nullptr; }
 
 	void Insert( T *pEntity )
 	{
@@ -253,7 +253,7 @@ private:
 //-----------------------------------------------------------------------------
 inline bool	CClientEntityList::IsHandleValid( ClientEntityHandle_t handle ) const
 {
-	return handle.Get() != 0;
+	return handle.Get() != nullptr;
 }
 
 inline IClientUnknown* CClientEntityList::GetListedEntity( int entnum )

@@ -139,7 +139,7 @@ CTFBaseProjectile *CTFBaseProjectile::Create( const char *pszClassname, const Ve
 											 const QAngle &vecAngles, CBaseEntity *pOwner, float flVelocity, short iProjModelIndex, const char *pszDispatchEffect,
 											CBaseEntity *pScorer, bool bCritical, Vector vColor1, Vector vColor2 )
 {
-	CTFBaseProjectile *pProjectile = NULL;
+	CTFBaseProjectile *pProjectile = nullptr;
 
 	Vector vecForward, vecRight, vecUp;
 	AngleVectors( vecAngles, &vecForward, &vecRight, &vecUp );
@@ -149,7 +149,7 @@ CTFBaseProjectile *CTFBaseProjectile::Create( const char *pszClassname, const Ve
 #ifdef GAME_DLL
 	pProjectile = static_cast<CTFBaseProjectile*>( CBaseEntity::Create( pszClassname, vecOrigin, vecAngles, pOwner ) );
 	if ( !pProjectile )
-		return NULL;
+		return nullptr;
 
 	// Initialize the owner.
 	pProjectile->SetOwnerEntity( pOwner );
@@ -183,7 +183,7 @@ CTFBaseProjectile *CTFBaseProjectile::Create( const char *pszClassname, const Ve
 		// of the trace's endpoint. 
 		trace_t tr;
 		CTraceFilterSimple traceFilter( pOwner, COLLISION_GROUP_NONE );
-		ITraceFilter *pFilterChain = NULL;
+		ITraceFilter *pFilterChain = nullptr;
 
 		CTraceFilterIgnoreFriendlyCombatItems traceFilterCombatItem( pOwner, COLLISION_GROUP_NONE, pOwner->GetTeamNumber() );
 		if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() )
@@ -310,7 +310,7 @@ C_LocalTempEntity *ClientsideProjectileCallback( const CEffectData &data, float 
 	if ( !pEnt || pEnt->IsDormant() )
 	{
 		//Assert( 0 );
-		return NULL;
+		return nullptr;
 	}
 
 	Vector vecSrc = data.m_vOrigin;

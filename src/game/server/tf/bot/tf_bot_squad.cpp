@@ -11,7 +11,7 @@
 //----------------------------------------------------------------------
 CTFBotSquad::CTFBotSquad( void )
 {
-	m_leader = NULL;
+	m_leader = nullptr;
 	m_formationSize = -1.0f;
 	m_bShouldPreserveSquad = false;
 }
@@ -27,7 +27,7 @@ void CTFBotSquad::Join( CTFBot *bot )
 	}
 	else if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 	{
-		bot->SetFlagTarget( NULL );
+		bot->SetFlagTarget( nullptr );
 	}
 
 	m_roster.AddToTail( bot );
@@ -41,7 +41,7 @@ void CTFBotSquad::Leave( CTFBot *bot )
 
 	if ( bot == m_leader.Get() )
 	{
-		m_leader = NULL;
+		m_leader = nullptr;
 
 		// pick the next living leader that's left in the squad
 		if ( m_bShouldPreserveSquad )
@@ -74,7 +74,7 @@ void CTFBotSquad::Leave( CTFBot *bot )
 //----------------------------------------------------------------------
 INextBotEventResponder *CTFBotSquad::FirstContainedResponder( void ) const
 {
-	return m_roster.Count() ? m_roster[0] : NULL;
+	return m_roster.Count() ? m_roster[0] : nullptr;
 }
 
 
@@ -86,10 +86,10 @@ INextBotEventResponder *CTFBotSquad::NextContainedResponder( INextBotEventRespon
 	int i = m_roster.Find( currentBot );
 
 	if ( i == m_roster.InvalidIndex() )
-		return NULL;
+		return nullptr;
 
 	if ( ++i >= m_roster.Count() )
-		return NULL;
+		return nullptr;
 
 	return (CTFBot *)m_roster[i];
 }
@@ -107,7 +107,7 @@ void CTFBotSquad::CollectMembers( CUtlVector< CTFBot * > *memberVector ) const
 {
 	for( int i=0; i<m_roster.Count(); ++i )
 	{
-		if ( m_roster[i] != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i] != nullptr && m_roster[i]->IsAlive() )
 		{
 			memberVector->AddToTail( m_roster[i] );
 		}
@@ -120,7 +120,7 @@ CTFBotSquad::Iterator CTFBotSquad::GetFirstMember( void ) const
 {
 	// find first non-NULL member
 	for( int i=0; i<m_roster.Count(); ++i )
-		if ( m_roster[i].Get() != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i].Get() != nullptr && m_roster[i]->IsAlive() )
 			return Iterator( m_roster[i], i );
 
 	return InvalidIterator();
@@ -132,7 +132,7 @@ CTFBotSquad::Iterator CTFBotSquad::GetNextMember( const Iterator &it ) const
 {
 	// find next non-NULL member
 	for( int i=it.m_index+1; i<m_roster.Count(); ++i )
-		if ( m_roster[i].Get() != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i].Get() != nullptr && m_roster[i]->IsAlive() )
 			return Iterator( m_roster[i], i );
 
 	return InvalidIterator();
@@ -145,7 +145,7 @@ int CTFBotSquad::GetMemberCount( void ) const
 	// count the non-NULL members
 	int count = 0;
 	for( int i=0; i<m_roster.Count(); ++i )
-		if ( m_roster[i].Get() != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i].Get() != nullptr && m_roster[i]->IsAlive() )
 			++count;
 
 	return count;
@@ -162,7 +162,7 @@ float CTFBotSquad::GetSlowestMemberSpeed( bool includeLeader ) const
 
 	for( ; i<m_roster.Count(); ++i )
 	{
-		if ( m_roster[i].Get() != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i].Get() != nullptr && m_roster[i]->IsAlive() )
 		{
 			float memberSpeed = m_roster[i]->MaxSpeed();
 			if ( memberSpeed < speed )
@@ -187,7 +187,7 @@ float CTFBotSquad::GetSlowestMemberIdealSpeed( bool includeLeader ) const
 
 	for( ; i<m_roster.Count(); ++i )
 	{
-		if ( m_roster[i].Get() != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i].Get() != nullptr && m_roster[i]->IsAlive() )
 		{
 			float memberSpeed = m_roster[i]->GetPlayerClass()->GetMaxSpeed();
 			if ( memberSpeed < speed )
@@ -210,7 +210,7 @@ float CTFBotSquad::GetMaxSquadFormationError( void ) const
 	// skip the leader since he's what the formation forms around
 	for( int i=1; i<m_roster.Count(); ++i )
 	{
-		if ( m_roster[i].Get() != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i].Get() != nullptr && m_roster[i]->IsAlive() )
 		{
 			float error = m_roster[i]->GetSquadFormationError();
 			if ( error > maxError )
@@ -232,7 +232,7 @@ bool CTFBotSquad::ShouldSquadLeaderWaitForFormation( void ) const
 	for( int i=1; i<m_roster.Count(); ++i )
 	{
 		// the squad leader should wait if any member is out of position, but not yet broken ranks
-		if ( m_roster[i].Get() != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i].Get() != nullptr && m_roster[i]->IsAlive() )
 		{
 			if ( m_roster[i]->GetSquadFormationError() >= 1.0f && 
 				 !m_roster[i]->HasBrokenFormation() && 
@@ -256,7 +256,7 @@ bool CTFBotSquad::IsInFormation( void ) const
 	// skip the leader since he's what the formation forms around
 	for( int i=1; i<m_roster.Count(); ++i )
 	{
-		if ( m_roster[i].Get() != NULL && m_roster[i]->IsAlive() )
+		if ( m_roster[i].Get() != nullptr && m_roster[i]->IsAlive() )
 		{
 			if ( m_roster[i]->HasBrokenFormation() ||
 				 m_roster[i]->GetLocomotionInterface()->IsStuck() ||
@@ -284,7 +284,7 @@ void CTFBotSquad::DisbandAndDeleteSquad( void )
 	// Tell each member of the squad to remove this reference
 	for( int i=0; i < m_roster.Count(); ++i )
 	{
-		if ( m_roster[i].Get() != NULL )
+		if ( m_roster[i].Get() != nullptr )
 		{
 			m_roster[i]->DeleteSquad();
 		}

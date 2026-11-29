@@ -121,7 +121,7 @@ private:
 	struct HToolEntry_t
 	{
 		HToolEntry_t() : m_Handle( 0 ) {}
-		HToolEntry_t( int handle, C_BaseEntity *pEntity = NULL )
+		HToolEntry_t( int handle, C_BaseEntity *pEntity = nullptr )
 			: m_Handle( handle ), m_hEntity( pEntity )
 		{
 			if ( pEntity )
@@ -390,7 +390,7 @@ C_BaseEntity *CClientTools::LookupEntity( HTOOLHANDLE handle )
 {
 	int idx = m_Handles.Find( HToolEntry_t( handle ) );
 	if ( idx == m_Handles.InvalidIndex() )
-		return NULL;
+		return nullptr;
 
 	return m_Handles[ idx ].m_hEntity;
 }
@@ -418,7 +418,7 @@ HTOOLHANDLE CClientTools::GetRecordable( int index )
 EntitySearchResult CClientTools::NextEntity( EntitySearchResult currentEnt )
 {
 	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
-	if ( ent == NULL )
+	if ( ent == nullptr )
 	{
 		ent = cl_entitylist->FirstBaseEntity();
 	}
@@ -441,11 +441,11 @@ void CClientTools::SetEnabled( HTOOLHANDLE handle, bool enabled )
 
 	HToolEntry_t *slot = &m_Handles[ idx ];
 	Assert( slot );
-	if ( slot == NULL )
+	if ( slot == nullptr )
 		return;
 
 	C_BaseEntity *ent = slot->m_hEntity.Get();
-	if ( ent == NULL ||	ent->entindex() == 0 )
+	if ( ent == nullptr ||	ent->entindex() == 0 )
 		return; // Don't disable/enable the "world"
 
 	ent->EnableInToolView( enabled );
@@ -505,7 +505,7 @@ const char* CClientTools::GetModelName( HTOOLHANDLE handle )
 {
 	int idx = m_Handles.Find( HToolEntry_t( handle ) );
 	if ( idx == m_Handles.InvalidIndex() )
-		return NULL;
+		return nullptr;
 
 	HToolEntry_t &entry = m_Handles[ idx ];
 	if ( entry.m_hEntity )
@@ -513,7 +513,7 @@ const char* CClientTools::GetModelName( HTOOLHANDLE handle )
 		return STRING( entry.m_hEntity->GetModelName() );
 	}
 	Assert( 0 );
-	return NULL;
+	return nullptr;
 }
 
 
@@ -524,7 +524,7 @@ const char* CClientTools::GetClassname( HTOOLHANDLE handle )
 {
 	int idx = m_Handles.Find( HToolEntry_t( handle ) );
 	if ( idx == m_Handles.InvalidIndex() )
-		return NULL;
+		return nullptr;
 
 	HToolEntry_t &entry = m_Handles[ idx ];
 	if ( entry.m_hEntity )
@@ -532,7 +532,7 @@ const char* CClientTools::GetClassname( HTOOLHANDLE handle )
 		return STRING( entry.m_hEntity->GetClassname() );
 	}
 	Assert( 0 );
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -592,7 +592,7 @@ EntitySearchResult CClientTools::GetLocalPlayer()
 bool CClientTools::GetLocalPlayerEyePosition( Vector& org, QAngle& ang, float &fov )
 {
 	C_BasePlayer *pl = C_BasePlayer::GetLocalPlayer();
-	if ( pl == NULL )
+	if ( pl == nullptr )
 		return false;
 
 	org = pl->EyePosition();
@@ -660,7 +660,7 @@ char const *CClientTools::GetGlobalFlexControllerName( int idx )
 EntitySearchResult CClientTools::GetOwnerEntity( EntitySearchResult currentEnt )
 {
 	C_BaseEntity *ent = reinterpret_cast< C_BaseEntity* >( currentEnt );
-	return ent ? ent->GetOwnerEntity() : NULL;
+	return ent ? ent->GetOwnerEntity() : nullptr;
 }
 //-----------------------------------------------------------------------------
 // common and useful types to query for hierarchically

@@ -48,7 +48,7 @@ public:
 		void	GetControlPanelInfo( int nPanelIndex, const char *&pPanelName ) override;
 #else
 		float	CalcViewmodelBob( void ) override;
-		virtual CHudBaseBuildMenu *GetBuildMenu() const { return NULL; }
+		virtual CHudBaseBuildMenu *GetBuildMenu() const { return nullptr; }
 #endif
 
 	bool	ShouldShowControlPanels( void ) override;

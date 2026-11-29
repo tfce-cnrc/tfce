@@ -149,7 +149,7 @@ public:
 	 * Return true if this locomotor could potentially move along the line given.
 	 * If false is returned, fraction of walkable ray is returned in 'fraction'
 	 */
-	virtual bool IsPotentiallyTraversable( const Vector &from, const Vector &to, TraverseWhenType when = EVENTUALLY, float *fraction = NULL ) const;
+	virtual bool IsPotentiallyTraversable( const Vector &from, const Vector &to, TraverseWhenType when = EVENTUALLY, float *fraction = nullptr ) const;
 	float ScriptFractionPotentiallyTraversable( const Vector &from, const Vector &to, bool bImmediately )
 	{
 		float flFraction = 0.0f;
@@ -158,14 +158,14 @@ public:
 	}
 	float ScriptIsPotentiallyTraversable( const Vector &from, const Vector &to, bool bImmediately )
 	{
-		return this->IsPotentiallyTraversable( from, to, bImmediately ? IMMEDIATELY : EVENTUALLY, NULL );
+		return this->IsPotentiallyTraversable( from, to, bImmediately ? IMMEDIATELY : EVENTUALLY, nullptr );
 	}
 
 	/**
 	 * Return true if there is a possible "gap" that will need to be jumped over
 	 * If true is returned, fraction of ray before gap is returned in 'fraction'
 	 */
-	virtual bool HasPotentialGap( const Vector &from, const Vector &to, float *fraction = NULL ) const;
+	virtual bool HasPotentialGap( const Vector &from, const Vector &to, float *fraction = nullptr ) const;
 	float ScriptFractionPotentialGap( const Vector &from, const Vector &to )
 	{
 		float flFraction = 0.0f;
@@ -174,7 +174,7 @@ public:
 	}
 	float ScriptHasPotentialGap( const Vector &from, const Vector &to )
 	{
-		return this->HasPotentialGap( from, to, NULL );
+		return this->HasPotentialGap( from, to, nullptr );
 	}
 
 	// return true if there is a "gap" here when moving in the given direction
@@ -281,7 +281,7 @@ inline bool ILocomotion::IsOnGround( void ) const
 
 inline CBaseEntity *ILocomotion::GetGround( void ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 inline const Vector &ILocomotion::GetGroundNormal( void ) const

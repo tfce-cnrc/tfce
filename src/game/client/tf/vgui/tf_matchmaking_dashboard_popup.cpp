@@ -35,7 +35,7 @@ extern ConVar tf_mm_next_map_vote_time;
 // Purpose:
 //-----------------------------------------------------------------------------
 CTFMatchmakingPopup::CTFMatchmakingPopup( const char* pszName )
-	: CExpandablePanel( NULL, pszName )
+	: CExpandablePanel( nullptr, pszName )
 	, m_bActive( false )
 {
 	vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx( enginevgui->GetPanel( PANEL_CLIENTDLL ), "resource/ClientScheme.res", "ClientScheme");

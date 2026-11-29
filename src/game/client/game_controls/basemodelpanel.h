@@ -37,10 +37,10 @@ class CModelPanelModelAnimation
 public:
 	CModelPanelModelAnimation()
 	{
-		m_pszName = NULL;
-		m_pszSequence = NULL;
-		m_pszActivity = NULL;
-		m_pPoseParameters = NULL;
+		m_pszName = nullptr;
+		m_pszSequence = nullptr;
+		m_pszActivity = nullptr;
+		m_pPoseParameters = nullptr;
 		m_bDefault = false;
 	}
 
@@ -49,25 +49,25 @@ public:
 		if ( m_pszName && m_pszName[0] )
 		{
 			delete [] m_pszName;
-			m_pszName = NULL;
+			m_pszName = nullptr;
 		}
 
 		if ( m_pszSequence && m_pszSequence[0] )
 		{
 			delete [] m_pszSequence;
-			m_pszSequence = NULL;
+			m_pszSequence = nullptr;
 		}
 
 		if ( m_pszActivity && m_pszActivity[0] )
 		{
 			delete [] m_pszActivity;
-			m_pszActivity = NULL;
+			m_pszActivity = nullptr;
 		}
 
 		if ( m_pPoseParameters )
 		{
 			m_pPoseParameters->deleteThis();
-			m_pPoseParameters = NULL;
+			m_pPoseParameters = nullptr;
 		}
 	}
 
@@ -87,7 +87,7 @@ class CModelPanelAttachedModelInfo
 public:
 	CModelPanelAttachedModelInfo()
 	{
-		m_pszModelName = NULL;
+		m_pszModelName = nullptr;
 		m_nSkin = 0;
 	}
 
@@ -96,7 +96,7 @@ public:
 		if ( m_pszModelName && m_pszModelName[0] )
 		{
 			delete [] m_pszModelName;
-			m_pszModelName = NULL;
+			m_pszModelName = nullptr;
 		}
 	}
 
@@ -114,8 +114,8 @@ public:
 	CModelPanelModelInfo()
 		: m_mapBodygroupValues( DefLessFunc( int ) )
 	{
-		m_pszModelName = NULL;
-		m_pszModelName_HWM = NULL;
+		m_pszModelName = nullptr;
+		m_pszModelName_HWM = nullptr;
 		m_nSkin = -1;
 		m_vecAbsAngles.Init();
 		m_vecOriginOffset.Init();
@@ -128,19 +128,19 @@ public:
 		if ( m_pszModelName && m_pszModelName[0] )
 		{
 			delete [] m_pszModelName;
-			m_pszModelName = NULL;
+			m_pszModelName = nullptr;
 		}
 
 		if ( m_pszModelName_HWM && m_pszModelName_HWM[0] )
 		{
 			delete [] m_pszModelName_HWM;
-			m_pszModelName_HWM = NULL;
+			m_pszModelName_HWM = nullptr;
 		}
 
 		if ( m_pszVCD && m_pszVCD[0] )
 		{
 			delete [] m_pszVCD;
-			m_pszVCD = NULL;
+			m_pszVCD = nullptr;
 		}
 
 		m_Animations.PurgeAndDeleteElements();
@@ -190,7 +190,7 @@ public:
 	MESSAGE_FUNC_PARAMS( OnSetAnimation, "SetAnimation", data );
 
 	void	SetDefaultAnimation( const char *pszName );
-	void	SwapModel( const char *pszName, const char *pszAttached = NULL );
+	void	SwapModel( const char *pszName, const char *pszAttached = nullptr );
 
 	virtual void ParseModelInfo( KeyValues *inResourceData );
 

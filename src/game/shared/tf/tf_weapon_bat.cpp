@@ -232,7 +232,7 @@ CTFBat_Wood::CTFBat_Wood()
 {
 	m_iEnemyBallID = 0;
 #ifdef CLIENT_DLL
-	m_hStunBallVM = NULL;
+	m_hStunBallVM = nullptr;
 #endif
 }
 
@@ -278,7 +278,7 @@ void CTFBat_Wood::SecondaryAttackAnim( CTFPlayer *pPlayer )
 void CTFBat_Wood::GetBallDynamics( Vector& vecLoc, QAngle& vecAngles, Vector& vecVelocity, AngularImpulse& angImpulse, CTFPlayer* pPlayer )
 {
 	Vector vecForward, vecUp;
-	AngleVectors( pPlayer->EyeAngles(), &vecForward, NULL, &vecUp );
+	AngleVectors( pPlayer->EyeAngles(), &vecForward, nullptr, &vecUp );
 	vecLoc    = pPlayer->GetAbsOrigin() + pPlayer->GetModelScale() * ( Vector( 0, 0, 50 ) + vecForward * 32.f );
 	vecAngles = pPlayer->GetAbsAngles();
 
@@ -398,7 +398,7 @@ void CTFBat_Wood::AddBallChild( void )
 		return;
 
 	CTFViewModel* pBall = new class CTFViewModel();
-	if ( pBall != NULL )
+	if ( pBall != nullptr )
 	{
 		pBall->InitializeAsClientEntity( GetBallViewModelName(), RENDER_GROUP_OPAQUE_ENTITY );
 		pBall->SetAbsOrigin( pPlayer->GetViewModel()->GetAbsOrigin() );
@@ -456,7 +456,7 @@ void CTFBat_Wood::RemoveBallChild()
 	if ( m_hStunBallVM )
 	{
 		m_hStunBallVM->Remove();
-		m_hStunBallVM = NULL;
+		m_hStunBallVM = nullptr;
 	}
 }
 
@@ -484,7 +484,7 @@ bool CTFBat_Wood::CanCreateBall( CTFPlayer* pPlayer )
 		return false;
 
 	Vector vecForward, vecUp;
-	AngleVectors( pPlayer->EyeAngles(), &vecForward, NULL, &vecUp );
+	AngleVectors( pPlayer->EyeAngles(), &vecForward, nullptr, &vecUp );
 	Vector vecBallStart = pPlayer->GetAbsOrigin() + Vector( 0, 0, 50 );
 	Vector vecBallEnd   = vecBallStart + vecForward * 32.f;
 	
@@ -543,13 +543,13 @@ CBaseEntity* CTFBat_Wood::CreateBall( void )
 {
 	CTFPlayer *pPlayer = GetTFPlayerOwner();
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
 	// Do another check here, as the player may have moved to an invalid position
 	// since the first check (0.1 seconds ago).  This fixes the ball sometimes
 	// going through thin geometry, such as windows and spawn blockers.
 	if ( !CanCreateBall( pPlayer ) )
-		return NULL;
+		return nullptr;
 
 	// Determine the ball's initial location, angles, and velocity.
 	Vector vecLocation, vecVelocity;
@@ -561,7 +561,7 @@ CBaseEntity* CTFBat_Wood::CreateBall( void )
 	CTFStunBall* pBall = CTFStunBall::Create( vecLocation, vecAngles, pPlayer );
 	Assert( pBall );
 	if ( !pBall )
-		return NULL;
+		return nullptr;
 
 	InitBall( pBall, vecVelocity, angImpulse, pPlayer );
 
@@ -668,7 +668,7 @@ CTFStunBall::CTFStunBall()
 {
 	s_iszTrainName = AllocPooledString( "models/props_vehicles/train_enginecar.mdl" );
 	m_iOriginalOwnerID = 0;
-	m_pBallTrail = NULL;
+	m_pBallTrail = nullptr;
 	m_flBallTrailLife = 1.0f;
 }
 
@@ -737,7 +737,7 @@ void CTFStunBall::Spawn( void )
 	if ( !m_pBallTrail && HasBallTrail() )
 	{
 		const char *pTrailTeamName = ( GetTeamNumber() == TF_TEAM_RED ) ? "effects/baseballtrail_red.vmt" : "effects/baseballtrail_blu.vmt";
-		CSpriteTrail *pTempTrail = NULL;
+		CSpriteTrail *pTempTrail = nullptr;
 
 		pTempTrail = CSpriteTrail::SpriteTrailCreate( pTrailTeamName, GetAbsOrigin(), true );
 		pTempTrail->FollowEntity( this );
@@ -881,7 +881,7 @@ Vector CTFStunBall::GetDamageForce( void )
 	IPhysicsObject *pPhysicsObject = VPhysicsGetObject();
 	if ( pPhysicsObject )
 	{
-		pPhysicsObject->GetVelocity( &vecVelocity, NULL );
+		pPhysicsObject->GetVelocity( &vecVelocity, nullptr );
 		VectorNormalize( vecVelocity );
 	}
 
@@ -908,7 +908,7 @@ void CTFStunBall::PipebombTouch( CBaseEntity *pOther )
 	if ( m_bTouched )
 	{
 		CTFPlayer* pPlayer = ToTFPlayer( pOther );
-		CTFBat_Wood *pPlayerBat = pPlayer ? dynamic_cast< CTFBat_Wood* >( pPlayer->Weapon_OwnsThisID( TF_WEAPON_BAT_WOOD ) ) : NULL;
+		CTFBat_Wood *pPlayerBat = pPlayer ? dynamic_cast< CTFBat_Wood* >( pPlayer->Weapon_OwnsThisID( TF_WEAPON_BAT_WOOD ) ) : nullptr;
 		if ( pPlayer && pPlayer->IsPlayerClass( TF_CLASS_SCOUT ) &&
 			( !pPlayerBat || pPlayerBat->CanPickUpBalls() ) &&
 			(pPlayer->GetAmmoCount( TF_AMMO_GRENADES1 ) < pPlayer->GetMaxAmmo( TF_AMMO_GRENADES1 )) )
@@ -1131,13 +1131,13 @@ CBaseEntity *CTFBat_Giftwrap::CreateBall( void )
 {
 	CTFPlayer *pPlayer = GetTFPlayerOwner();
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
 	// Do another check here, as the player may have moved to an invalid position
 	// since the first check (0.1 seconds ago).  This fixes the ball sometimes
 	// going through thin geometry, such as windows and spawn blockers.
 	if ( !CanCreateBall( pPlayer ) )
-		return NULL;
+		return nullptr;
 
 	// Determine the ball's initial location, angles, and velocity.
 	Vector vecLocation, vecVelocity;
@@ -1149,7 +1149,7 @@ CBaseEntity *CTFBat_Giftwrap::CreateBall( void )
 	CTFBall_Ornament *pBall = CTFBall_Ornament::Create( vecLocation, vecAngles, pPlayer );
 	Assert( pBall );
 	if ( !pBall )
-		return NULL;
+		return nullptr;
 
 	InitBall( pBall, vecVelocity, angImpulse, pPlayer );
 	pBall->m_nSkin = ( pPlayer->GetTeamNumber() == TF_TEAM_BLUE ) ? 1 : 0;
@@ -1356,7 +1356,7 @@ void CTFBall_Ornament::Explode( trace_t *pTrace, int bitsDamageType )
 	// sound effects
 	EmitSound_t params;
 	params.m_flSoundTime = 0;
-	params.m_pflSoundDuration = 0;
+	params.m_pflSoundDuration = nullptr;
 	params.m_pSoundName = "BallBuster.OrnamentImpact";
 	CPASFilter filter( vecOrigin );
 	filter.RemoveRecipient( pOwner );
@@ -1435,7 +1435,7 @@ CBaseEntity *CTFBat_Fireball::CreateBall( void )
 {
 	CTFPlayer *pPlayer = GetTFPlayerOwner();
 	if ( !pPlayer || !CanCreateBall( pPlayer ) )
-		return NULL;
+		return nullptr;
 
 	Vector vecLocation, vecVelocity, vecForward;
 	QAngle vecAngles;
@@ -1453,11 +1453,11 @@ CBaseEntity *CTFBat_Fireball::CreateBall( void )
 	CTraceFilterSimple traceFilter( this, COLLISION_GROUP_NONE );
 	UTIL_TraceHull( pPlayer->EyePosition(), vecLocation, -Vector( 8, 8, 8 ), Vector( 8, 8, 8 ), MASK_SOLID_BRUSHONLY, &traceFilter, &trace );
 	if ( trace.fraction < 1.f || trace.startsolid || ( trace.m_pEnt && dynamic_cast< CBaseDoor* >( trace.m_pEnt ) ) )
-		return NULL;
+		return nullptr;
 
 	CTFProjectile_BatFireball *pFireball = static_cast< CTFProjectile_BatFireball* >( CBaseAnimating::CreateNoSpawn( "tf_projectile_bat_fireball", vecLocation, vecAngles, pPlayer ) );
 	if ( !pFireball )
-		return NULL;
+		return nullptr;
 
 	DispatchSpawn( pFireball );
 	InitBall( pFireball, vecVelocity, angImpulse, pPlayer );
@@ -1516,7 +1516,7 @@ CBaseEntity *CTFBat_Snack::CreateBall( void )
 {
 	CTFPlayer *pPlayer = GetTFPlayerOwner();
 	if ( !pPlayer || !CanCreateBall( pPlayer ) )
-		return NULL;
+		return nullptr;
 
 	// Only one at a time, like a thrown Sandvich
 	if ( m_hThrownSnack )
@@ -1532,7 +1532,7 @@ CBaseEntity *CTFBat_Snack::CreateBall( void )
 	// Upright, so that it plays its idle animation like any other health kit
 	CHealthKitSnack *pSnack = assert_cast< CHealthKitSnack* >( CBaseEntity::Create( "item_healthkit_snack", pPlayer->EyePosition() + Vector( 0, 0, -8 ), vec3_angle, pPlayer ) );
 	if ( !pSnack )
-		return NULL;
+		return nullptr;
 
 	pSnack->SetSize( TF_BAT_SNACK_MINS, TF_BAT_SNACK_MAXS );
 	pSnack->DropSingleInstance( vecVelocity, pPlayer, TF_BAT_SNACK_THROWER_TOUCH_DELAY );
@@ -1671,7 +1671,7 @@ void CTFProjectile_BatFireball::BurnOut( void )
 	m_bTouched = true;
 
 	DispatchParticleEffect( TF_BAT_FIREBALL_BURNOUT_PARTICLE, GetAbsOrigin(), GetAbsAngles() );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	UTIL_Remove( this );
 }
 
@@ -1684,7 +1684,7 @@ const char *CTFProjectile_BatFireball::GetTrailParticleName( void )
 {
 	int iTeamNumber = GetTeamNumber();
 
-	CTFPlayer *pDeflector = GetDeflected() ? ToTFPlayer( GetDeflectOwner() ) : NULL;
+	CTFPlayer *pDeflector = GetDeflected() ? ToTFPlayer( GetDeflectOwner() ) : nullptr;
 	if ( pDeflector )
 	{
 		iTeamNumber = pDeflector->GetTeamNumber();

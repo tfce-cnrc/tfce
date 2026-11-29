@@ -128,7 +128,7 @@ private:
 
 #ifdef GAME_DLL
 	bool IsValidBurnTarget( CBaseEntity *pEntity ) const;
-	float GetFlameDamageScale( const tf_point_t* pPoint, CTFPlayer *pTFTarget = NULL ) const;
+	float GetFlameDamageScale( const tf_point_t* pPoint, CTFPlayer *pTFTarget = nullptr ) const;
 
 	void SetHitTarget( void );
 
@@ -148,7 +148,7 @@ private:
 	void RemoveAllParticles();
 
 	CUtlVector< HPARTICLEFFECT > m_hOldParticleEffects;
-	HPARTICLEFFECT	m_hParticleEffect = NULL;
+	HPARTICLEFFECT	m_hParticleEffect = nullptr;
 	int				m_nMuzzleAttachment;
 	bool			m_bOldFiring;
 #endif // GAME_DLL

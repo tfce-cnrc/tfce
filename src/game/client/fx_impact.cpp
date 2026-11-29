@@ -24,7 +24,7 @@
 static ConVar  r_drawflecks( "r_drawflecks", "1", FCVAR_ALLOWED_IN_COMPETITIVE );
 extern ConVar r_drawmodeldecals;
 
-ImpactSoundRouteFn g_pImpactSoundRouteFn = NULL;
+ImpactSoundRouteFn g_pImpactSoundRouteFn = nullptr;
 
 //==========================================================================================================================
 // RAGDOLL ENUMERATOR
@@ -39,17 +39,17 @@ CRagdollEnumerator::CRagdollEnumerator( Ray_t& shot, int iDamageType )
 IterationRetval_t CRagdollEnumerator::EnumElement( IHandleEntity *pHandleEntity )
 {
 	C_BaseEntity *pEnt = ClientEntityList().GetBaseEntityFromHandle( pHandleEntity->GetRefEHandle() );
-	if ( pEnt == NULL )
+	if ( pEnt == nullptr )
 		return ITERATION_CONTINUE;
 
 	C_BaseAnimating *pModel = static_cast< C_BaseAnimating * >( pEnt );
 
 	// If the ragdoll was created on this tick, then the forces were already applied on the server
-	if ( pModel == NULL || WasRagdollCreatedOnCurrentTick( pEnt ) )
+	if ( pModel == nullptr || WasRagdollCreatedOnCurrentTick( pEnt ) )
 		return ITERATION_CONTINUE;
 
 	IPhysicsObject *pPhysicsObject = pModel->VPhysicsGetObject();
-	if ( pPhysicsObject == NULL )
+	if ( pPhysicsObject == nullptr )
 		return ITERATION_CONTINUE;
 
 	trace_t tr;
@@ -57,7 +57,7 @@ IterationRetval_t CRagdollEnumerator::EnumElement( IHandleEntity *pHandleEntity 
 
 	if ( tr.fraction < 1.0 )
 	{
-		pModel->ImpactTrace( &tr, m_iDamageType, NULL );
+		pModel->ImpactTrace( &tr, m_iDamageType, nullptr );
 		m_bHit = true;
 
 		//FIXME: Yes?  No?
@@ -218,32 +218,32 @@ struct ImpactEffect_t
 
 static ImpactEffect_t s_pImpactEffect[26] = 
 {
-	{ "impact_antlion",		NULL },							// CHAR_TEX_ANTLION
-	{ NULL,					NULL },							// CHAR_TEX_BLOODYFLESH	
+	{ "impact_antlion",		nullptr },							// CHAR_TEX_ANTLION
+	{ nullptr,					nullptr },							// CHAR_TEX_BLOODYFLESH	
 	{ "impact_concrete",	"impact_concrete_noflecks" },	// CHAR_TEX_CONCRETE		
-	{ "impact_dirt",		NULL },							// CHAR_TEX_DIRT			
-	{ NULL,					NULL },							// CHAR_TEX_EGGSHELL		
-	{ NULL,					NULL },							// CHAR_TEX_FLESH			
-	{ NULL,					NULL },							// CHAR_TEX_GRATE			
-	{ NULL,					NULL },							// CHAR_TEX_ALIENFLESH		
-	{ NULL,					NULL },							// CHAR_TEX_CLIP			
-	{ NULL,					NULL },							// CHAR_TEX_UNUSED		
-	{ NULL,					NULL },							// CHAR_TEX_UNUSED		
-	{ NULL,					NULL },							// CHAR_TEX_PLASTIC		
-	{ "impact_metal",		NULL },							// CHAR_TEX_METAL			
-	{ "impact_dirt",		NULL },							// CHAR_TEX_SAND			
-	{ NULL,					NULL },							// CHAR_TEX_FOLIAGE		
-	{ "impact_computer",	NULL },							// CHAR_TEX_COMPUTER		
-	{ NULL,					NULL },							// CHAR_TEX_UNUSED		
-	{ NULL,					NULL },							// CHAR_TEX_UNUSED		
-	{ NULL,					NULL },							// CHAR_TEX_SLOSH			
+	{ "impact_dirt",		nullptr },							// CHAR_TEX_DIRT			
+	{ nullptr,					nullptr },							// CHAR_TEX_EGGSHELL		
+	{ nullptr,					nullptr },							// CHAR_TEX_FLESH			
+	{ nullptr,					nullptr },							// CHAR_TEX_GRATE			
+	{ nullptr,					nullptr },							// CHAR_TEX_ALIENFLESH		
+	{ nullptr,					nullptr },							// CHAR_TEX_CLIP			
+	{ nullptr,					nullptr },							// CHAR_TEX_UNUSED		
+	{ nullptr,					nullptr },							// CHAR_TEX_UNUSED		
+	{ nullptr,					nullptr },							// CHAR_TEX_PLASTIC		
+	{ "impact_metal",		nullptr },							// CHAR_TEX_METAL			
+	{ "impact_dirt",		nullptr },							// CHAR_TEX_SAND			
+	{ nullptr,					nullptr },							// CHAR_TEX_FOLIAGE		
+	{ "impact_computer",	nullptr },							// CHAR_TEX_COMPUTER		
+	{ nullptr,					nullptr },							// CHAR_TEX_UNUSED		
+	{ nullptr,					nullptr },							// CHAR_TEX_UNUSED		
+	{ nullptr,					nullptr },							// CHAR_TEX_SLOSH			
 	{ "impact_concrete",	"impact_concrete_noflecks" },	// CHAR_TEX_TILE			
-	{ NULL,					NULL },							// CHAR_TEX_UNUSED		
-	{ "impact_metal",		NULL },							// CHAR_TEX_VENT			
+	{ nullptr,					nullptr },							// CHAR_TEX_UNUSED		
+	{ "impact_metal",		nullptr },							// CHAR_TEX_VENT			
 	{ "impact_wood",		"impact_wood_noflecks" },		// CHAR_TEX_WOOD			
-	{ NULL,					NULL },							// CHAR_TEX_UNUSED		
-	{ "impact_glass",		NULL },							// CHAR_TEX_GLASS			
-	{ "warp_shield_impact", NULL },							// CHAR_TEX_WARPSHIELD		
+	{ nullptr,					nullptr },							// CHAR_TEX_UNUSED		
+	{ "impact_glass",		nullptr },							// CHAR_TEX_GLASS			
+	{ "warp_shield_impact", nullptr },							// CHAR_TEX_WARPSHIELD		
 };
 
 static void SetImpactControlPoint( CNewParticleEffect *pEffect, int nPoint, const Vector &vecImpactPoint, const Vector &vecForward, C_BaseEntity *pEntity )
@@ -275,7 +275,7 @@ static void PerformNewCustomEffects( const Vector &vecOrigin, trace_t &tr, const
 	if ( !pImpactName )
 		return;
 
-	CSmartPtr<CNewParticleEffect> pEffect = CNewParticleEffect::Create( NULL, pImpactName );
+	CSmartPtr<CNewParticleEffect> pEffect = CNewParticleEffect::Create( nullptr, pImpactName );
 	if ( !pEffect->IsValid() )
 		return;
 

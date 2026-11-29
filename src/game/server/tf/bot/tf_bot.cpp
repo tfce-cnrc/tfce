@@ -235,7 +235,7 @@ const char *GetRandomBotName( void )
 		"Kill Me",
 		"Glorified Toaster with Legs",
 
-		NULL
+		nullptr
 	};
 	static int nameCount = 0;
 	static int nameIndex = 0;
@@ -270,7 +270,7 @@ void CreateBotName( int iTeam, int iClassIndex, CTFBot::DifficultyType skill, ch
 	if ( TFGameRules()->IsInTraining() )
 	{
 		// get the friendly/enemy title
-		const char *pBotTitle = NULL;
+		const char *pBotTitle = nullptr;
 		if ( iTeam != TEAM_UNASSIGNED )
 		{
 			int iHumanTeam = TFGameRules()->GetAssignedHumanTeam();
@@ -286,7 +286,7 @@ void CreateBotName( int iTeam, int iClassIndex, CTFBot::DifficultyType skill, ch
 				}
 			}
 		}
-		wchar_t *pLocalizedTitle = pBotTitle ? g_pVGuiLocalize->Find( pBotTitle ) : NULL;
+		wchar_t *pLocalizedTitle = pBotTitle ? g_pVGuiLocalize->Find( pBotTitle ) : nullptr;
 		if ( pLocalizedTitle )
 		{
 			g_pVGuiLocalize->ConvertUnicodeToANSI( pLocalizedTitle, szEnemyOrFriendlyString, sizeof( szEnemyOrFriendlyString ) );
@@ -294,7 +294,7 @@ void CreateBotName( int iTeam, int iClassIndex, CTFBot::DifficultyType skill, ch
 		}
 
 		// get the class name
-		wchar_t *pLocalizedName = NULL;
+		wchar_t *pLocalizedName = nullptr;
 		if ( iClassIndex >= TF_FIRST_NORMAL_CLASS && iClassIndex < TF_LAST_NORMAL_CLASS )
 		{
 			pLocalizedName = g_pVGuiLocalize->Find( g_aPlayerClassNames[ iClassIndex ] );
@@ -329,9 +329,9 @@ CON_COMMAND_F( tf_bot_add, "Add a bot.", FCVAR_GAMEDLL )
 
 	bool bQuotaManaged = true;
 	int botCount = 1;
-	const char *classname = NULL;
+	const char *classname = nullptr;
 	const char *teamname = "auto";
-	const char *pszBotNameViaArg = NULL;
+	const char *pszBotNameViaArg = nullptr;
 	CTFBot::DifficultyType skill = clamp( (CTFBot::DifficultyType)tf_bot_difficulty.GetInt(), CTFBot::EASY, CTFBot::EXPERT );
 
 	int i;
@@ -360,7 +360,7 @@ CON_COMMAND_F( tf_bot_add, "Add a bot.", FCVAR_GAMEDLL )
 		else if ( nArgAsInteger > 0 )
 		{
 			botCount = nArgAsInteger;
-			pszBotNameViaArg = NULL; // can't have a custom name if spawning multiple bots
+			pszBotNameViaArg = nullptr; // can't have a custom name if spawning multiple bots
 		}
 		else if ( botCount == 1 )
 		{
@@ -395,8 +395,8 @@ CON_COMMAND_F( tf_bot_add, "Add a bot.", FCVAR_GAMEDLL )
 	int iNumAdded = 0;
 	for( i=0; i<botCount; ++i )
 	{
-		CTFBot *pBot = NULL;
-		const char *pszBotName = NULL;
+		CTFBot *pBot = nullptr;
+		const char *pszBotName = nullptr;
 
 		if ( !pszBotNameViaArg )
 		{
@@ -1250,17 +1250,17 @@ CTFBot::CTFBot()
 	m_vision = new CTFBotVision( this );
 	ALLOCATE_INTENTION_INTERFACE( CTFBot );
 
-	m_spawnArea = NULL;
+	m_spawnArea = nullptr;
 	m_weaponRestrictionFlags = 0;
 	m_attributeFlags = 0;
-	m_homeArea = NULL;
-	m_squad = NULL;
+	m_homeArea = nullptr;
+	m_squad = nullptr;
 	m_didReselectClass = false;
-	m_enemySentry = NULL;
+	m_enemySentry = nullptr;
 	m_spotWhereEnemySentryLastInjuredMe = vec3_origin;
 	m_isLookingAroundForEnemies = true;
 	m_behaviorFlags = 0;
-	m_attentionFocusEntity = NULL;
+	m_attentionFocusEntity = nullptr;
 	m_noisyTimer.Invalidate();
 
 	if ( TFGameRules()->IsInTraining() )
@@ -1272,21 +1272,21 @@ CTFBot::CTFBot()
 		m_difficulty = clamp( (CTFBot::DifficultyType)tf_bot_difficulty.GetInt(), CTFBot::EASY, CTFBot::EXPERT );
 	}
 
-	m_actionPoint = NULL;
-	m_proxy = NULL;
-	m_spawner = NULL;
+	m_actionPoint = nullptr;
+	m_proxy = nullptr;
+	m_spawner = nullptr;
 
-	m_myControlPoint = NULL;
+	m_myControlPoint = nullptr;
 
 	SetMission( NO_MISSION, MISSION_DOESNT_RESET_BEHAVIOR_SYSTEM );
-	SetMissionTarget( NULL );
+	SetMissionTarget( nullptr );
 	m_missionString.Clear();
 
 	m_fModelScaleOverride = -1.0f;
 	m_maxVisionRangeOverride = -1.0f;
 	m_squadFormationError = 0.0f;
 
-	m_hFollowingFlagTarget = NULL;
+	m_hFollowingFlagTarget = nullptr;
 
 	SetShouldQuickBuild( false );
 	SetAutoJump( 0.f, 0.f );
@@ -1324,22 +1324,22 @@ void CTFBot::Spawn()
 {
 	BaseClass::Spawn();
 
-	m_spawnArea = NULL;
+	m_spawnArea = nullptr;
 	m_justLostPointTimer.Invalidate();
-	m_squad = NULL;
+	m_squad = nullptr;
 	m_didReselectClass = false;
 	m_isLookingAroundForEnemies = true;
-	m_attentionFocusEntity = NULL;
+	m_attentionFocusEntity = nullptr;
 
 	m_suspectedSpyVector.PurgeAndDeleteElements();
 	m_knownSpyVector.RemoveAll();
 	m_delayedNoticeVector.RemoveAll();
 
-	m_myControlPoint = NULL;
+	m_myControlPoint = nullptr;
 	ClearSniperSpots();
 	ClearTags();
 
-	m_hFollowingFlagTarget = NULL;
+	m_hFollowingFlagTarget = nullptr;
 
 	m_requiredWeaponStack.Clear();
 	SetShouldQuickBuild( false );
@@ -1395,7 +1395,7 @@ void CTFBot::PhysicsSimulate( void )
 {
 	BaseClass::PhysicsSimulate();
 
-	if ( m_spawnArea == NULL )
+	if ( m_spawnArea == nullptr )
 	{
 		m_spawnArea = GetLastKnownArea();
 	}
@@ -1410,7 +1410,7 @@ void CTFBot::PhysicsSimulate( void )
 
 	if ( IsInASquad() )
 	{
-		if ( GetSquad()->GetMemberCount() <= 1 || GetSquad()->GetLeader() == NULL )
+		if ( GetSquad()->GetMemberCount() <= 1 || GetSquad()->GetLeader() == nullptr )
 		{
 			// squad has collapsed - disband it
 			LeaveSquad();
@@ -1688,7 +1688,7 @@ void CTFBot::FireGameEvent( IGameEvent *event )
 			if ( iPlayer == entindex() )
 			{
 				// I just picked up the flag
-				OnPickUp( NULL, NULL );
+				OnPickUp( nullptr, nullptr );
 			}
 		}
 	}
@@ -1739,8 +1739,8 @@ void CTFBot::Event_Killed( const CTakeDamageInfo &info )
 				CBaseObject *pObject = GetObject( 0 );
 				if ( pObject )
 				{
-					pObject->SetOwnerEntity( NULL );
-					pObject->SetBuilder( NULL );
+					pObject->SetOwnerEntity( nullptr );
+					pObject->SetBuilder( nullptr );
 				}
 				RemoveObject( pObject );
 			}
@@ -1751,7 +1751,7 @@ void CTFBot::Event_Killed( const CTakeDamageInfo &info )
 				CBaseTFBotHintEntity* pHint = static_cast< CBaseTFBotHintEntity* >( ITFBotHintEntityAutoList::AutoList()[i] );
 				if ( pHint->GetOwnerEntity() == this )
 				{
-					pHint->SetOwnerEntity( NULL );
+					pHint->SetOwnerEntity( nullptr );
 				}
 			}
 
@@ -1850,7 +1850,7 @@ CTeamControlPoint *CTFBot::SelectPointToCapture( CUtlVector< CTeamControlPoint *
 {
 	if ( !captureVector || captureVector->Count() == 0 )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	if ( captureVector->Count() == 1 )
@@ -1894,7 +1894,7 @@ CTeamControlPoint *CTFBot::SelectPointToCapture( CUtlVector< CTeamControlPoint *
 	}
 
 	// no points are currently being captured - pick the point with the least combat
-	CTeamControlPoint *safestPoint = NULL;
+	CTeamControlPoint *safestPoint = nullptr;
 	float safestPointCombat = FLT_MAX;
 	bool areAllPointsCombatFree = true;
 
@@ -1951,7 +1951,7 @@ CTeamControlPoint *CTFBot::SelectPointToDefend( CUtlVector< CTeamControlPoint * 
 		return defendVector->Element( RandomInt( 0, defendVector->Count()-1 ) );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1961,7 +1961,7 @@ CTeamControlPoint *CTFBot::SelectPointToDefend( CUtlVector< CTeamControlPoint * 
  */
 CTeamControlPoint *CTFBot::GetMyControlPoint( void ) const
 {
-	if ( m_myControlPoint != NULL && !m_evaluateControlPointTimer.IsElapsed() )
+	if ( m_myControlPoint != nullptr && !m_evaluateControlPointTimer.IsElapsed() )
 	{
 		return m_myControlPoint;
 	}
@@ -1990,7 +1990,7 @@ CTeamControlPoint *CTFBot::GetMyControlPoint( void ) const
 	// if we have a point we can capture - do it
 	m_myControlPoint = SelectPointToCapture( &captureVector );
 
-	if ( m_myControlPoint == NULL )
+	if ( m_myControlPoint == nullptr )
 	{
 		// otherwise, defend our point(s) from capture
 		m_myControlPoint = SelectPointToDefend( &defendVector );
@@ -2012,12 +2012,12 @@ CCaptureFlag *CTFBot::GetFlagToFetch( void ) const
 	{
 		if ( GetTeamNumber() == TF_TEAM_PVE_INVADERS && IsPlayerClass( TF_CLASS_ENGINEER ) )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		if( HasAttribute( CTFBot::IGNORE_FLAG ) )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		if ( TFGameRules()->IsMannVsMachineMode() && HasFlagTaget() )
@@ -2070,9 +2070,9 @@ CCaptureFlag *CTFBot::GetFlagToFetch( void ) const
 		}
 	}
 
-	CCaptureFlag *pClosestFlag = NULL;
+	CCaptureFlag *pClosestFlag = nullptr;
 	float flClosestFlagDist = FLT_MAX;
-	CCaptureFlag *pClosestUncarriedFlag = NULL;
+	CCaptureFlag *pClosestUncarriedFlag = nullptr;
 	float flClosestUncarriedFlagDist = FLT_MAX;
 
 	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
@@ -2089,9 +2089,9 @@ CCaptureFlag *CTFBot::GetFlagToFetch( void ) const
 				{
 					nMinFollower = pFlag->GetNumFollowers();
 
-					pClosestFlag = NULL;
+					pClosestFlag = nullptr;
 					flClosestFlagDist = FLT_MAX;
-					pClosestUncarriedFlag = NULL;
+					pClosestUncarriedFlag = nullptr;
 					flClosestUncarriedFlagDist = FLT_MAX;
 				}
 				
@@ -2166,7 +2166,7 @@ CCaptureZone *CTFBot::GetFlagCaptureZone( void ) const
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -2174,7 +2174,7 @@ CCaptureZone *CTFBot::GetFlagCaptureZone( void ) const
 //-----------------------------------------------------------------------------------------------------
 void CTFBot::ClearMyControlPoint( void )
 {
-	m_myControlPoint = NULL;
+	m_myControlPoint = nullptr;
 	m_evaluateControlPointTimer.Invalidate();
 }
 
@@ -2185,7 +2185,7 @@ void CTFBot::ClearMyControlPoint( void )
  */
 bool CTFBot::AreAllPointsUncontestedSoFar( void ) const
 {
-	CTeamControlPointMaster *master = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *master = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( master )
 	{
 		for( int i=0; i<master->GetNumPoints(); ++i )
@@ -2205,7 +2205,7 @@ bool CTFBot::AreAllPointsUncontestedSoFar( void ) const
 // Return true if the given point is being captured
 bool CTFBot::IsPointBeingCaptured( CTeamControlPoint *point ) const
 {
-	if ( point == NULL )
+	if ( point == nullptr )
 		return false;
 
 	if ( point->LastContestedAt() > 0.0f && ( gpGlobals->curtime - point->LastContestedAt() ) < 5.0f )
@@ -2222,7 +2222,7 @@ bool CTFBot::IsPointBeingCaptured( CTeamControlPoint *point ) const
 // Return true if any point is being captured
 bool CTFBot::IsAnyPointBeingCaptured( void ) const
 {
-	CTeamControlPointMaster *master = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *master = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( master )
 	{
 		for( int i=0; i<master->GetNumPoints(); ++i )
@@ -2288,7 +2288,7 @@ void CTFBot::SetupSniperSpotAccumulation( void )
 {
 	VPROF_BUDGET( "CTFBot::SetupSniperSpotAccumulation", "NextBot" );
 
-	CBaseEntity *goalEntity = NULL;
+	CBaseEntity *goalEntity = nullptr;
 
 	if ( TFGameRules()->GetGameType() == TF_GAMETYPE_ESCORT )
 	{
@@ -2334,7 +2334,7 @@ void CTFBot::SetupSniperSpotAccumulation( void )
 	int enemyTeam = ( myTeam == TF_TEAM_BLUE ) ? TF_TEAM_RED : TF_TEAM_BLUE;
 
 	bool isDefendingPoint = false;
-	CTFNavArea *goalEntityArea = NULL;
+	CTFNavArea *goalEntityArea = nullptr;
 
 	if ( TFGameRules()->GetGameType() == TF_GAMETYPE_ESCORT )
 	{
@@ -2501,7 +2501,7 @@ void CTFBot::ClearSniperSpots( void )
 	m_sniperSpotVector.RemoveAll();
 	m_sniperVantageAreaVector.RemoveAll();
 	m_sniperTheaterAreaVector.RemoveAll();
-	m_snipingGoalEntity = NULL;
+	m_snipingGoalEntity = nullptr;
 	m_retrySniperSpotSetupTimer.Start( RandomFloat( 5.0f, 10.0f ) );
 }
 
@@ -2570,7 +2570,7 @@ void CTFBot::SelectReachableObjects( const CUtlVector< CHandle< CBaseEntity > > 
 									 CNavArea *startSearchArea, 
 									 float maxRange ) const
 {
-	if ( startSearchArea == NULL || selectedObjectVector == NULL )
+	if ( startSearchArea == nullptr || selectedObjectVector == nullptr )
 		return;
 
 	selectedObjectVector->RemoveAll();
@@ -2772,7 +2772,7 @@ public:
 	CFindClosestPotentiallyVisibleAreaToPos( const Vector &pos )
 	{
 		m_pos = pos;
-		m_closeArea = NULL;
+		m_closeArea = nullptr;
 		m_closeRangeSq = FLT_MAX;
 	}
 
@@ -2837,7 +2837,7 @@ void CTFBot::UpdateLookingAroundForIncomingPlayers( bool lookForEnemies )
 				if ( IsRangeGreaterThan( gazeSpot, minGazeRange ) && GetVisionInterface()->IsLineOfSightClear( gazeSpot ) )
 				{
 					// use maxLookInterval so these looks override body aiming from path following
-					GetBodyInterface()->AimHeadTowards( gazeSpot, IBody::INTERESTING, maxLookInterval, NULL, "Looking toward enemy invasion areas" );
+					GetBodyInterface()->AimHeadTowards( gazeSpot, IBody::INTERESTING, maxLookInterval, nullptr, "Looking toward enemy invasion areas" );
 					break;
 				}
 			}
@@ -2881,7 +2881,7 @@ void CTFBot::UpdateLookingAroundForEnemies( void )
 			}
 
 			// I see you!
-			GetBodyInterface()->AimHeadTowards( known->GetEntity(), IBody::CRITICAL, 1.0f, NULL, "Aiming at a visible threat" );
+			GetBodyInterface()->AimHeadTowards( known->GetEntity(), IBody::CRITICAL, 1.0f, nullptr, "Aiming at a visible threat" );
 			return;
 		}
 
@@ -2912,7 +2912,7 @@ void CTFBot::UpdateLookingAroundForEnemies( void )
 			imperfectAimSpot.x += RandomFloat( -error, error );
 			imperfectAimSpot.y += RandomFloat( -error, error );
 
-			GetBodyInterface()->AimHeadTowards( imperfectAimSpot, IBody::IMPORTANT, 1.0f, NULL, "Turning around to find threat out of our FOV" );
+			GetBodyInterface()->AimHeadTowards( imperfectAimSpot, IBody::IMPORTANT, 1.0f, nullptr, "Turning around to find threat out of our FOV" );
 			return;
 		}
 			
@@ -2922,7 +2922,7 @@ void CTFBot::UpdateLookingAroundForEnemies( void )
 			CTFNavArea *myArea = GetLastKnownArea();
 			if ( myArea )
 			{
-				const CTFNavArea *closeArea = NULL;
+				const CTFNavArea *closeArea = nullptr;
 				CFindClosestPotentiallyVisibleAreaToPos find( known->GetLastKnownPosition() );
 				myArea->ForAllPotentiallyVisibleAreas( find );
 
@@ -2939,7 +2939,7 @@ void CTFBot::UpdateLookingAroundForEnemies( void )
 						if ( GetVisionInterface()->IsLineOfSightClear( gazeSpot ) )
 						{
 							// use maxLookInterval so these looks override body aiming from path following
-							GetBodyInterface()->AimHeadTowards( gazeSpot, IBody::IMPORTANT, maxLookInterval, NULL, "Looking toward potentially visible area near known but hidden threat" );
+							GetBodyInterface()->AimHeadTowards( gazeSpot, IBody::IMPORTANT, maxLookInterval, nullptr, "Looking toward potentially visible area near known but hidden threat" );
 							return;
 						}
 					}					
@@ -2980,7 +2980,7 @@ public:
 	CFindVantagePoint( int enemyTeamIndex )
 	{
 		m_enemyTeamIndex = enemyTeamIndex;
-		m_vantageArea = NULL;
+		m_vantageArea = nullptr;
 	}
 
 	bool operator() ( CNavArea *baseArea, CNavArea *priorArea, float travelDistanceSoFar ) override
@@ -3030,7 +3030,7 @@ CTFNavArea *CTFBot::FindVantagePoint( float maxTravelDistance ) const
  */
 float CTFBot::GetThreatDanger( CBaseCombatCharacter *who ) const
 {
-	if ( who == NULL )
+	if ( who == nullptr )
 		return 0.0f;
 
 	if ( IsPlayerClass( TF_CLASS_SNIPER ) )
@@ -3232,13 +3232,13 @@ void CTFBot::EquipBestWeaponForThreat( const CKnownEntity *threat )
 	CTFWeaponBase *primary = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_PRIMARY ) );
 	if ( !IsCombatWeapon( primary ) )
 	{
-		primary = NULL;
+		primary = nullptr;
 	}
 
 	CTFWeaponBase *secondary = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
 	if ( !IsCombatWeapon( secondary ) )
 	{
-		secondary = NULL;
+		secondary = nullptr;
 	}
 
 	// no secondary weapons in MvM
@@ -3251,16 +3251,16 @@ void CTFBot::EquipBestWeaponForThreat( const CKnownEntity *threat )
 			return;
 		}
 
-		secondary = NULL;
+		secondary = nullptr;
 	}
 
 	CTFWeaponBase *melee = dynamic_cast< CTFWeaponBase *>( Weapon_GetSlot( TF_WPN_TYPE_MELEE ) );
 	if ( !IsCombatWeapon( melee ) )
 	{
-		melee = NULL;
+		melee = nullptr;
 	}
 
-	CTFWeaponBase *gun = NULL;
+	CTFWeaponBase *gun = nullptr;
 	if ( primary )
 	{
 		gun = primary;
@@ -3299,12 +3299,12 @@ void CTFBot::EquipBestWeaponForThreat( const CKnownEntity *threat )
 	// now filter weapons by available ammo
 	if ( GetAmmoCount( TF_AMMO_PRIMARY ) <= 0 )
 	{
-		primary = NULL;
+		primary = nullptr;
 	}
 
 	if ( GetAmmoCount( TF_WPN_TYPE_SECONDARY ) <= 0 )
 	{
-		secondary = NULL;
+		secondary = nullptr;
 	}
 
 	// modify our gun choice based on threat situation (range, etc)
@@ -3641,7 +3641,7 @@ bool CTFBot::IsQuietWeapon( CTFWeaponBase *weapon ) const
 bool CTFBot::IsLineOfFireClear( const Vector &from, const Vector &to ) const
 {
 	trace_t trace;
-	NextBotTraceFilterIgnoreActors botFilter( NULL, COLLISION_GROUP_NONE );
+	NextBotTraceFilterIgnoreActors botFilter( nullptr, COLLISION_GROUP_NONE );
 	CTraceFilterIgnoreFriendlyCombatItems ignoreFriendlyCombatFilter( this, COLLISION_GROUP_NONE, GetTeamNumber() );
 	CTraceFilterChain filter( &botFilter, &ignoreFriendlyCombatFilter );
 
@@ -3664,7 +3664,7 @@ bool CTFBot::IsLineOfFireClear( const Vector &where ) const
 bool CTFBot::IsLineOfFireClear( const Vector &from, CBaseEntity *who ) const
 {
 	trace_t trace;
-	NextBotTraceFilterIgnoreActors botFilter( NULL, COLLISION_GROUP_NONE );
+	NextBotTraceFilterIgnoreActors botFilter( nullptr, COLLISION_GROUP_NONE );
 	CTraceFilterIgnoreFriendlyCombatItems ignoreFriendlyCombatFilter( this, COLLISION_GROUP_NONE, GetTeamNumber() );
 	CTraceFilterChain filter( &botFilter, &ignoreFriendlyCombatFilter );
 
@@ -3726,7 +3726,7 @@ CTFBot::SuspectedSpyInfo_t* CTFBot::IsSuspectedSpy( CTFPlayer *pPlayer )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -3737,7 +3737,7 @@ void CTFBot::SuspectSpy( CTFPlayer *pPlayer )
 	SuspectedSpyInfo_t* pSpyInfo = IsSuspectedSpy( pPlayer );
 
 	// Start suspecting this spy if we're not aware of them until now
-	if( pSpyInfo == NULL )
+	if( pSpyInfo == nullptr )
 	{
 		// add to head for LRU effect
 		pSpyInfo = new SuspectedSpyInfo_t;
@@ -3907,7 +3907,7 @@ CTFPlayer *CTFBot::GetClosestHumanLookingAtMe( int team ) const
 	CollectPlayers( &otherVector, team, COLLECT_ONLY_LIVING_PLAYERS );
 
 	float closeRange = FLT_MAX;
-	CTFPlayer *close = NULL;
+	CTFPlayer *close = nullptr;
 
 	for( int i=0; i<otherVector.Count(); ++i )
 	{
@@ -3917,7 +3917,7 @@ CTFPlayer *CTFBot::GetClosestHumanLookingAtMe( int team ) const
 			continue;
 
 		Vector otherEye, otherForward;
-		other->EyePositionAndVectors( &otherEye, &otherForward, NULL, NULL );
+		other->EyePositionAndVectors( &otherEye, &otherForward, nullptr, nullptr );
 
 		Vector toMe = const_cast< CTFBot * >( this )->EyePosition() - otherEye;
 		float range = toMe.NormalizeInPlace();
@@ -3960,7 +3960,7 @@ void CTFBot::LeaveSquad( void )
 	if ( m_squad )
 	{
 		m_squad->Leave( this );
-		m_squad = NULL;
+		m_squad = nullptr;
 	}
 }
 
@@ -3970,7 +3970,7 @@ void CTFBot::DeleteSquad( void )
 {
 	if ( m_squad )
 	{
-		m_squad = NULL;
+		m_squad = nullptr;
 	}
 }
 
@@ -4080,7 +4080,7 @@ bool CTFBot::ShouldFireCompressionBlast( void )
 					return true;
 				}
 
-				if ( pushVictim->GetGroundEntity() == NULL )
+				if ( pushVictim->GetGroundEntity() == nullptr )
 				{
 					// they are in the air - juggle them some of the time
 					return ( TransientlyConsistentRandomValue( 0.5f ) < 0.5f );
@@ -4190,7 +4190,7 @@ bool CTFBot::FindSplashTarget( CBaseEntity *target, float maxSplashRadius, Vecto
 		Vector probe = target->WorldSpaceCenter() + RandomVector( -maxSplashRadius, maxSplashRadius );
 
 		trace_t trace;
-		NextBotTraceFilterIgnoreActors filter( NULL, COLLISION_GROUP_NONE );
+		NextBotTraceFilterIgnoreActors filter( nullptr, COLLISION_GROUP_NONE );
 
 		UTIL_TraceLine( target->WorldSpaceCenter(), probe, MASK_SOLID_BRUSHONLY, &filter, &trace );
 		if ( trace.DidHitWorld() )
@@ -4225,21 +4225,21 @@ void CTFBot::SetAttentionFocus( CBaseEntity *focusOn )
 // Remove attention focus restrictions
 void CTFBot::ClearAttentionFocus( void )
 {
-	m_attentionFocusEntity = NULL;
+	m_attentionFocusEntity = nullptr;
 }
 
 
 //---------------------------------------------------------------------------------------------
 bool CTFBot::IsAttentionFocused( void ) const
 {
-	return m_attentionFocusEntity != NULL;
+	return m_attentionFocusEntity != nullptr;
 }
 
 
 //---------------------------------------------------------------------------------------------
 bool CTFBot::IsAttentionFocusedOn( CBaseEntity *who ) const
 {
-	if ( m_attentionFocusEntity == NULL || who == NULL )
+	if ( m_attentionFocusEntity == nullptr || who == nullptr )
 	{
 		return false;
 	}
@@ -4443,7 +4443,7 @@ CBaseObject *CTFBot::GetNearestKnownSappableTarget( void )
 	CUtlVector< CKnownEntity > knownVector;
 	GetVisionInterface()->CollectKnownEntities( &knownVector );
 
-	CBaseObject *closeObject = NULL;
+	CBaseObject *closeObject = nullptr;
 	float closeObjectRangeSq = 500.0f * 500.0f;
 
 	for( int i=0; i<knownVector.Count(); ++i )
@@ -4469,7 +4469,7 @@ Action< CTFBot > *CTFBot::OpportunisticallyUseWeaponAbilities( void )
 {
 	if ( !m_opportunisticTimer.IsElapsed() )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	m_opportunisticTimer.Start( RandomFloat( 0.1f, 0.2f ) );
@@ -4522,7 +4522,7 @@ Action< CTFBot > *CTFBot::OpportunisticallyUseWeaponAbilities( void )
 	// don't use items if we have the flag, since most of them are unusable (unless we're a bomb carrier in MvM)
 	if ( HasTheFlag() && !TFGameRules()->IsMannVsMachineMode() )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	for ( int w=0; w<MAX_WEAPONS; ++w )
@@ -4568,7 +4568,7 @@ Action< CTFBot > *CTFBot::OpportunisticallyUseWeaponAbilities( void )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -4595,7 +4595,7 @@ CTFPlayer *CTFBot::SelectRandomReachableEnemy( void )
 		return playerVector[ RandomInt( 0, playerVector.Count()-1 ) ];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -4618,7 +4618,7 @@ void CTFBot::StartIdleSound( void )
 	// SHIELD YOUR EYES MIKEB!!!
 	if ( IsMiniBoss() )
 	{
-		const char *pszSoundName = NULL;
+		const char *pszSoundName = nullptr;
 
 		int iClass = GetPlayerClass()->GetClassIndex();
 		switch ( iClass )
@@ -4673,7 +4673,7 @@ void CTFBot::StopIdleSound( void )
 	if ( m_pIdleSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pIdleSound );
-		m_pIdleSound = NULL;
+		m_pIdleSound = nullptr;
 	}
 }
 
@@ -4748,7 +4748,7 @@ const CTFBot::EventChangeAttributes_t* CTFBot::GetEventChangeAttributes( const c
 			return m_eventChangeAttributes[i];
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 
@@ -4814,7 +4814,7 @@ void CTFBot::OnEventChangeAttributes( const CTFBot::EventChangeAttributes_t* pEv
 
 			for ( int iItemSlot = LOADOUT_POSITION_PRIMARY ; iItemSlot < CLASS_LOADOUT_POSITION_COUNT ; iItemSlot++ )
 			{
-				CEconEntity* pEntity = NULL;
+				CEconEntity* pEntity = nullptr;
 				CEconItemView *pCurItemData = CTFPlayerSharedUtils::GetEconItemViewByLoadoutSlot( this, iItemSlot, &pEntity );
 				if ( pCurItemData && itemDef && ( pCurItemData->GetItemDefIndex() == itemDef->GetDefinitionIndex() ) )
 				{

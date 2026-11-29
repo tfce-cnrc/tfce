@@ -69,7 +69,7 @@ BEGIN_VS_SHADER_FLAGS( SDK_screenspace_general_dx9, "Help for screenspace_genera
 			return "screenspace_general_dx8";
 		}
 
-		return 0;
+		return nullptr;
 	}
 
 	SHADER_DRAW
@@ -125,7 +125,7 @@ BEGIN_VS_SHADER_FLAGS( SDK_screenspace_general_dx9, "Help for screenspace_genera
 				fmt |= VERTEX_COLOR;
 				EnableAlphaBlending( SHADER_BLEND_SRC_ALPHA, SHADER_BLEND_ONE_MINUS_SRC_ALPHA );
 			}
-			pShaderShadow->VertexShaderVertexFormat( fmt, 1, 0, 0 );
+			pShaderShadow->VertexShaderVertexFormat( fmt, 1, nullptr, 0 );
 
 			// maybe convert from linear to gamma on write.
 			bool srgb_write=true;

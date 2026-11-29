@@ -37,7 +37,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerBuildSentryGun::OnStart( CTFBot *me, Act
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotMvMEngineerBuildSentryGun::Update( CTFBot *me, float interval )
 {
-	if ( m_sentryBuildHint == NULL )
+	if ( m_sentryBuildHint == nullptr )
 		return Done( "No hint entity" );
 
 	float rangeToBuildSpot = me->GetRangeTo( m_sentryBuildHint->GetAbsOrigin() );
@@ -47,7 +47,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerBuildSentryGun::Update( CTFBot *me, floa
 		// crouch as we get close so we don't overshoot
 		me->PressCrouchButton();
 
-		me->GetBodyInterface()->AimHeadTowards( m_sentryBuildHint->GetAbsOrigin(), IBody::MANDATORY, 0.1f, NULL, "Placing sentry" );
+		me->GetBodyInterface()->AimHeadTowards( m_sentryBuildHint->GetAbsOrigin(), IBody::MANDATORY, 0.1f, nullptr, "Placing sentry" );
 	}
 
 	// various interruptions could mean we're away from our build location - move to it
@@ -100,7 +100,7 @@ ActionResult< CTFBot >	CTFBotMvMEngineerBuildSentryGun::Update( CTFBot *me, floa
 			// the sentry owns this hint now
 			m_sentryBuildHint->SetOwnerEntity( m_sentry );
 
-			m_sentry = NULL;
+			m_sentry = nullptr;
 		}
 
 		return Done( "Built a sentry" );
@@ -118,6 +118,6 @@ void CTFBotMvMEngineerBuildSentryGun::OnEnd( CTFBot *me, Action< CTFBot > *nextA
 	{
 		m_sentry->DropCarriedObject( me );
 		UTIL_Remove( m_sentry );
-		m_sentry = NULL;
+		m_sentry = nullptr;
 	}
 }

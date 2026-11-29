@@ -58,7 +58,7 @@ public:
 		IGNORE_ACTORS
 	};
 	virtual bool IsLineOfSightClear( CBaseEntity *entity, LineOfSightCheckType checkType = IGNORE_NOTHING ) const;// strictly LOS check with no other considerations
-	virtual bool IsLineOfSightClear( const Vector &pos, LineOfSightCheckType checkType = IGNORE_NOTHING, CBaseEntity *entityToIgnore = NULL ) const;
+	virtual bool IsLineOfSightClear( const Vector &pos, LineOfSightCheckType checkType = IGNORE_NOTHING, CBaseEntity *entityToIgnore = nullptr ) const;
 
 
 	// -----------------------
@@ -138,7 +138,7 @@ private:
 inline C_BaseCombatCharacter *ToBaseCombatCharacter( C_BaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsBaseCombatCharacter() )
-		return NULL;
+		return nullptr;
 
 #if _DEBUG
 	return dynamic_cast<C_BaseCombatCharacter *>( pEntity );

@@ -34,6 +34,6 @@ private:
 };
 
 // Opens the options page, creating it on first use
-void TFOptions_Open( const char *pszTab = NULL );
+void TFOptions_Open( const char *pszTab = nullptr );
 
 #endif // TF_OPTIONS_PAGE_H

@@ -263,7 +263,7 @@ public:
 	CControlPointIconPulseable(Panel *parent, const char *name, int iIndex) : vgui::ImagePanel( parent, name )
 	{
 		SetShouldScaleImage( true );
-		m_pPulseImage = NULL;
+		m_pPulseImage = nullptr;
 		m_iCPIndex = iIndex;
 	}
 
@@ -389,7 +389,7 @@ public:
 	void DrawBackgroundBox( int xpos, int ypos, int nBoxWidth, int nBoxHeight, bool bCutCorner );
 	bool PaintTeamBaseIcon( int index, float flXPos, float flYPos, float flIconSize );
 
-	bool IsFakingCapture( int index = -1, bool *bMult = NULL, float *flFakeTime = NULL ) 
+	bool IsFakingCapture( int index = -1, bool *bMult = nullptr, float *flFakeTime = nullptr ) 
 	{ 
 		if ( m_bFakingCapture && m_flFakeCaptureTime < gpGlobals->curtime )
 		{

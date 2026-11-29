@@ -74,7 +74,7 @@ extern ConVar sensitivity;
 ConVar zoom_sensitivity_ratio( "zoom_sensitivity_ratio", "1.0", FCVAR_ARCHIVE, "Additional mouse sensitivity scale factor applied when FOV is zoomed in." );
 
 CViewRender g_DefaultViewRender;
-IViewRender *view = NULL;	// set in cldll_client_init.cpp if no mod creates their own
+IViewRender *view = nullptr;	// set in cldll_client_init.cpp if no mod creates their own
 
 bool g_bRenderingCameraView = false;
 
@@ -96,7 +96,7 @@ static ConVar v_centerspeed( "v_centerspeed","500" );
 #ifdef TF_CLIENT_DLL
 // 54 degrees approximates a 35mm camera - we determined that this makes the viewmodels
 // and motions look the most natural.
-ConVar v_viewmodel_fov( "viewmodel_fov", "54", FCVAR_ARCHIVE, "Sets the field-of-view for the viewmodel.", true, 0.1, true, 179.9, true, 54, true, 70, NULL );
+ConVar v_viewmodel_fov( "viewmodel_fov", "54", FCVAR_ARCHIVE, "Sets the field-of-view for the viewmodel.", true, 0.1, true, 179.9, true, 54, true, 70, nullptr );
 #else
 ConVar v_viewmodel_fov( "viewmodel_fov", "54", FCVAR_CHEAT, "Sets the field-of-view for the viewmodel.", true, 0.1, true, 179.9 );
 #endif
@@ -299,7 +299,7 @@ void CViewRender::Init( void )
 	AngleVectors( angles, &m_vecLastFacing );
 
 #if defined( REPLAY_ENABLED )
-	m_pReplayScreenshotTaker = NULL;
+	m_pReplayScreenshotTaker = nullptr;
 #endif
 }
 
@@ -321,7 +321,7 @@ void CViewRender::LevelInit( void )
 	m_flFreezeFrameUntil = 0;
 
 	// Clear our overlay materials
-	m_ScreenOverlayMaterial.Init( NULL );
+	m_ScreenOverlayMaterial.Init( nullptr );
 
 	// Init all IScreenSpaceEffects
 	g_pScreenSpaceEffects->InitScreenSpaceEffects( );
@@ -393,7 +393,7 @@ void CViewRender::DriftPitch (void)
 		return;
 
 #if defined( REPLAY_ENABLED )
-	if ( engine->IsHLTV() || g_pEngineClientReplay->IsPlayingReplayDemo() || ( player->GetGroundEntity() == NULL ) || engine->IsPlayingDemo() )
+	if ( engine->IsHLTV() || g_pEngineClientReplay->IsPlayingReplayDemo() || ( player->GetGroundEntity() == nullptr ) || engine->IsPlayingDemo() )
 #else
 	if ( engine->IsHLTV() || ( player->GetGroundEntity() == NULL ) || engine->IsPlayingDemo() )
 #endif
@@ -799,7 +799,7 @@ void CViewRender::WriteSaveGameScreenshotOfSize( const char *pFilename, int widt
 	g_bRenderingScreenshot = true;
 
 	// Push back buffer on the stack with small viewport
-	pRenderContext->PushRenderTargetAndViewport( NULL, 0, 0, width, height );
+	pRenderContext->PushRenderTargetAndViewport( nullptr, 0, 0, width, height );
 
 	// render out to the backbuffer
     CViewSetup viewSetup = GetView ( STEREO_EYE_MONO );
@@ -826,7 +826,7 @@ void CViewRender::WriteSaveGameScreenshotOfSize( const char *pFilename, int widt
 	unsigned char *pSrcImage;
 
 	// Create a padded version if necessary
-	unsigned char *pPaddedImage = NULL;
+	unsigned char *pPaddedImage = nullptr;
 	if ( bCreatePowerOf2Padded )
 	{
 		// Setup dimensions as needed
@@ -1213,7 +1213,7 @@ void CViewRender::Render( vrect_t *rect )
 		view2d.width			= rect->width;
 		view2d.height			= rect->height;
 
-		render->Push2DView( view2d, 0, NULL, GetFrustum() );
+		render->Push2DView( view2d, 0, nullptr, GetFrustum() );
 		render->VGui_Paint( PAINT_UIPANELS | PAINT_CURSOR );
 		render->PopView( GetFrustum() );
 	}

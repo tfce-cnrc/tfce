@@ -24,7 +24,7 @@
 
 using namespace vgui;
 
-ConVar tf_simple_disguise_menu( "tf_simple_disguise_menu", NULL, FCVAR_ARCHIVE, "Use a more concise disguise selection menu." );
+ConVar tf_simple_disguise_menu( "tf_simple_disguise_menu", nullptr, FCVAR_ARCHIVE, "Use a more concise disguise selection menu." );
 
 //======================================
 
@@ -74,7 +74,7 @@ CHudMenuSpyDisguise::CHudMenuSpyDisguise( const char *pElementName )
 	m_iSelectedItem = -1;
 	m_iGroupSelection = -1;
 
-	m_pActiveSelection = NULL;
+	m_pActiveSelection = nullptr;
 
 	InvalidateLayout( false, true );
 
@@ -150,7 +150,7 @@ void CHudMenuSpyDisguise::ApplySchemeSettings( IScheme *pScheme )
 		m_pClassItems_Blue[7]->LoadControlSettings( "resource/UI/disguise_menu/sniper_blue.res" );
 		m_pClassItems_Blue[8]->LoadControlSettings( "resource/UI/disguise_menu/spy_blue.res" );
 
-		m_pActiveSelection = NULL;
+		m_pActiveSelection = nullptr;
 	}
 
 	m_iGroupSelection = -1;

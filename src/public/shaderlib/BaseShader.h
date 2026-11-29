@@ -99,7 +99,7 @@ public:
 	CBaseShader();
 
 	// Methods inherited from IShader
-	char const* GetFallbackShader( IMaterialVar** params ) const override { return 0; }
+	char const* GetFallbackShader( IMaterialVar** params ) const override { return nullptr; }
 	int GetNumParams( ) const override;
 	char const* GetParamName( int paramIndex ) const override;
 	char const* GetParamHelp( int paramIndex ) const override;
@@ -174,7 +174,7 @@ public:
 	bool TextureIsTranslucent( int textureVar, bool isBaseTexture );
 
 	// Returns the translucency...
-	float GetAlpha( IMaterialVar** params = NULL );
+	float GetAlpha( IMaterialVar** params = nullptr );
 
 	// Is the color var white?
 	bool IsWhite( int colorVar );
@@ -299,7 +299,7 @@ inline int CBaseShader::CurrentMaterialVarFlags() const
 //-----------------------------------------------------------------------------
 inline bool CBaseShader::IsSnapshotting() const
 {
-	return (s_pShaderShadow != NULL);
+	return (s_pShaderShadow != nullptr);
 }
 
 //-----------------------------------------------------------------------------

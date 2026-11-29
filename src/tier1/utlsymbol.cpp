@@ -44,7 +44,7 @@
 // globals
 //-----------------------------------------------------------------------------
 
-CUtlSymbolTableMT* CUtlSymbol::s_pSymbolTable = 0; 
+CUtlSymbolTableMT* CUtlSymbol::s_pSymbolTable = nullptr; 
 bool CUtlSymbol::s_bAllowStaticSymbolTable = true;
 
 
@@ -77,7 +77,7 @@ public:
 	~CCleanupUtlSymbolTable()
 	{
 		delete CUtlSymbol::s_pSymbolTable;
-		CUtlSymbol::s_pSymbolTable = NULL;
+		CUtlSymbol::s_pSymbolTable = nullptr;
 	}
 };
 
@@ -313,7 +313,7 @@ FileNameHandle_t CUtlFilenameSymbolTable::FindOrAddFileName( const char *pFileNa
 {
 	if ( !pFileName )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// find first
@@ -361,7 +361,7 @@ FileNameHandle_t CUtlFilenameSymbolTable::FindFileName( const char *pFileName )
 {
 	if ( !pFileName )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// Fix slashes+dotslashes and make lower case first..
@@ -388,7 +388,7 @@ FileNameHandle_t CUtlFilenameSymbolTable::FindFileName( const char *pFileName )
 	m_lock.UnlockRead();
 
 	if ( handle.path == 0 || handle.file == 0 )
-		return NULL;
+		return nullptr;
 
 	return *( FileNameHandle_t * )( &handle );
 }

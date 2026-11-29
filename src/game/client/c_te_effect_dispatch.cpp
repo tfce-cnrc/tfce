@@ -22,7 +22,7 @@
 // CClientEffectRegistration registration
 //-----------------------------------------------------------------------------
 
-CClientEffectRegistration *CClientEffectRegistration::s_pHead = NULL;
+CClientEffectRegistration *CClientEffectRegistration::s_pHead = nullptr;
 
 CClientEffectRegistration::CClientEffectRegistration( const char *pEffectName, ClientEffectCallback fn )
 {

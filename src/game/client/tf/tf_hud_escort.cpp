@@ -187,7 +187,7 @@ bool CEscortStatusTeardrop::IsVisible( void )
 	if ( IsInFreezeCam() == true )
 		return false;
 
-	if ( m_iMidGroupIndex != -1 && gHUD.IsRenderGroupLockedFor( NULL, m_iMidGroupIndex ) )
+	if ( m_iMidGroupIndex != -1 && gHUD.IsRenderGroupLockedFor( nullptr, m_iMidGroupIndex ) )
 		return false;
 
 	return BaseClass::IsVisible();
@@ -489,7 +489,7 @@ CTFHudEscort::~CTFHudEscort()
 	if ( m_pHilightSwoop )
 	{
 		m_pHilightSwoop->MarkForDeletion();
-		m_pHilightSwoop = NULL;
+		m_pHilightSwoop = nullptr;
 	}
 }
 
@@ -566,7 +566,7 @@ void CTFHudEscort::ApplySchemeSettings( IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 	if ( m_nTeam > LAST_SHARED_TEAM )
 	{
 		pConditions = new KeyValues( "conditions" );
@@ -624,7 +624,7 @@ void CTFHudEscort::ApplySchemeSettings( IScheme *pScheme )
 	}
 
 	// load control settings...
-	LoadControlSettings( "resource/UI/ObjectiveStatusEscort.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/ObjectiveStatusEscort.res", nullptr, nullptr, pConditions );
 
 	UpdateCPImages();
 
@@ -1178,7 +1178,7 @@ void CTFHudMultipleEscort::ApplySchemeSettings( IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 	if ( TFGameRules() && TFGameRules()->HasMultipleTrains() )
 	{
 		pConditions = new KeyValues( "conditions" );
@@ -1199,7 +1199,7 @@ void CTFHudMultipleEscort::ApplySchemeSettings( IScheme *pScheme )
 	}
 
 	// load control settings...
-	LoadControlSettings( "resource/UI/ObjectiveStatusMultipleEscort.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/ObjectiveStatusMultipleEscort.res", nullptr, nullptr, pConditions );
 
 	if ( pConditions )
 	{

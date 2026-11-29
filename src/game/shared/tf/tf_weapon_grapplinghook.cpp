@@ -216,7 +216,7 @@ CTFGrapplingHook::CTFGrapplingHook()
 #endif // GAME_DLL
 
 #ifdef CLIENT_DLL
-	m_pHookSound = NULL;
+	m_pHookSound = nullptr;
 	m_bLatched = false;
 #endif // CLIENT_DLL
 }
@@ -262,7 +262,7 @@ void CTFGrapplingHook::ItemPostFrame( void )
 
 	CBaseEntity *pHookTarget = pOwner->GetGrapplingHookTarget();
 	bool bJump = ( pOwner->m_nButtons & IN_JUMP ) > 0;
-	bool bForceReleaseHook = pHookTarget != NULL && bJump;
+	bool bForceReleaseHook = pHookTarget != nullptr && bJump;
 
 	if ( !bForceReleaseHook && ( pOwner->m_nButtons & IN_ATTACK || pOwner->IsUsingActionSlot() ) )
 	{
@@ -586,7 +586,7 @@ void CTFGrapplingHook::ActivateRune()
 				Vector vStart = pOwner->WorldSpaceCenter();
 				Vector vEnd = pOther->GetAbsOrigin() + Vector( 0, 0, 56 );
 				te_tf_particle_effects_control_point_t controlPoint = { PATTACH_ABSORIGIN, vEnd };
-				TE_TFParticleEffectComplex( filter, 0.f, pszEffect, vStart, QAngle( 0.f, 0.f, 0.f ), NULL, &controlPoint, pOther, PATTACH_CUSTOMORIGIN );
+				TE_TFParticleEffectComplex( filter, 0.f, pszEffect, vStart, QAngle( 0.f, 0.f, 0.f ), nullptr, &controlPoint, pOther, PATTACH_CUSTOMORIGIN );
 
 					
 				pOther->DropRune( false, pOwner->GetTeamNumber() );
@@ -660,7 +660,7 @@ void CTFGrapplingHook::RemoveHookProjectile( bool bForce /*= false*/ )
 	if ( m_hProjectile )
 	{
 		UTIL_Remove( m_hProjectile );
-		m_hProjectile = NULL;
+		m_hProjectile = nullptr;
 	}
 }
 
@@ -732,7 +732,7 @@ void CTFGrapplingHook::StopHookSound()
 	if ( m_pHookSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pHookSound );
-		m_pHookSound = NULL;
+		m_pHookSound = nullptr;
 	}
 }
 
@@ -744,7 +744,7 @@ void CTFGrapplingHook::UpdateHookSound()
 	CTFPlayer *pOwner = GetTFPlayerOwner();
 	if ( pOwner )
 	{
-		bool bLatched = pOwner->GetGrapplingHookTarget() != NULL && m_hProjectile != NULL;
+		bool bLatched = pOwner->GetGrapplingHookTarget() != nullptr && m_hProjectile != nullptr;
 		if ( m_bLatched != bLatched )
 		{
 			if ( !m_bLatched )

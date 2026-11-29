@@ -643,7 +643,7 @@ CTFWearableDemoShield* GetEquippedDemoShield( CTFPlayer * pPlayer )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 CTFPlayer *GetRuneCarrier( RuneTypes_t type, int iTeam = TEAM_ANY )
@@ -663,7 +663,7 @@ CTFPlayer *GetRuneCarrier( RuneTypes_t type, int iTeam = TEAM_ANY )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 // --------------------------------------------------------------------------------------------------- //
@@ -711,7 +711,7 @@ bool CTFPlayer::IsAllowedToTaunt( void )
 		return false;
 
 	// Check to see if we are on the ground.
-	if ( GetGroundEntity() == NULL && !m_Shared.InCond( TF_COND_HALLOWEEN_KART ) )
+	if ( GetGroundEntity() == nullptr && !m_Shared.InCond( TF_COND_HALLOWEEN_KART ) )
 		return false;
 
 	CTFWeaponBase *pActiveWeapon = m_Shared.GetActiveTFWeapon();
@@ -817,10 +817,10 @@ CTFPlayerShared::CTFPlayerShared()
 
 	m_bMotionCloak = false;
 
-	m_hStunner = NULL;
+	m_hStunner = nullptr;
 	m_iStunFlags = 0;
 
-	m_hAssist = NULL;
+	m_hAssist = nullptr;
 
 	m_bLastDisguisedAsOwnTeam = false;
 
@@ -859,7 +859,7 @@ CTFPlayerShared::CTFPlayerShared()
 
 #ifdef GAME_DLL
 	m_flBestOverhealDecayMult = -1;
-	m_hPeeAttacker = NULL;
+	m_hPeeAttacker = nullptr;
 
 	m_flHealedPerSecondTimer = -1000;
 	m_bPulseRadiusHeal = false;
@@ -869,10 +869,10 @@ CTFPlayerShared::CTFPlayerShared()
 
 	ListenForGameEvent( "player_disconnect" );
 #else
-	m_pWheelEffect = NULL;
+	m_pWheelEffect = nullptr;
 	m_angVehicleMoveAngles = QAngle( 0.f, 0.f, 0.f );
 	m_angVehicleMovePitchLast = 0.0f;
-	m_hKartParachuteEntity = NULL;
+	m_hKartParachuteEntity = nullptr;
 #endif
 
 	m_nForceConditions = 0;
@@ -898,7 +898,7 @@ CTFPlayerShared::CTFPlayerShared()
 	m_flHypeMeter = 0;
 
 	m_bCarryingObject = false;
-	m_hCarriedObject = NULL;
+	m_hCarriedObject = nullptr;
 
 	m_iStunIndex = -1;
 	m_flLastNoMovementTime = -1.f;
@@ -912,7 +912,7 @@ CTFPlayerShared::CTFPlayerShared()
 
 
 	m_flHolsterAnimTime = 0.f;
-	m_hSwitchTo = NULL;
+	m_hSwitchTo = nullptr;
 
 	// make sure we have all conditions in the list
 	m_ConditionData.EnsureCount( TF_COND_LAST );
@@ -931,7 +931,7 @@ void CTFPlayerShared::Init( CTFPlayer *pPlayer )
 	m_iStunAnimState = STUN_ANIM_NONE;
 	m_iPhaseDamage = 0;
 	m_iWeaponKnockbackID = -1;
-	m_hStunner = NULL;
+	m_hStunner = nullptr;
 
 
 	m_bMotionCloak = false;
@@ -945,7 +945,7 @@ void CTFPlayerShared::Init( CTFPlayer *pPlayer )
 	m_iDecapitations = m_iOldDecapitations = 0;
 
 	SetJumping( false );
-	SetAssist( NULL );
+	SetAssist( nullptr );
 
 	m_flInvulnerabilityRemoveTime = -1;
 
@@ -973,7 +973,7 @@ void CTFPlayerShared::ResetRageBuffs( void )
 void CTFPlayerShared::Spawn( void )
 {
 #ifdef GAME_DLL
-	m_hPeeAttacker = NULL;
+	m_hPeeAttacker = nullptr;
 
 	if ( m_bCarryingObject )
 	{
@@ -985,7 +985,7 @@ void CTFPlayerShared::Spawn( void )
 	}
 
 	m_bCarryingObject = false;
-	m_hCarriedObject = NULL;
+	m_hCarriedObject = nullptr;
 
 	m_flRadiusHealCheckTime = 0;
 	m_flKingRuneBuffCheckTime = 0.f;
@@ -1019,7 +1019,7 @@ void CTFPlayerShared::Spawn( void )
 
 	// Reset our assist here incase something happens before we get killed
 	// again that checks this (getting slapped with a fish)
-	SetAssist( NULL );
+	SetAssist( nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -1189,7 +1189,7 @@ void CTFPlayerShared::RemoveCond( ETFCond eCond, bool ignore_duration )
 	}
 
 	m_ConditionData[eCond].m_flExpireTime = 0;
-	m_ConditionData[eCond].m_pProvider = NULL;
+	m_ConditionData[eCond].m_pProvider = nullptr;
 	m_ConditionData[eCond].m_bPrevActive = false;
 
 }
@@ -1260,7 +1260,7 @@ CBaseEntity *CTFPlayerShared::GetConditionProvider( ETFCond eCond ) const
 	Assert( eCond >= 0 && eCond < TF_COND_LAST );
 	Assert( eCond < m_ConditionData.Count() );
 
-	CBaseEntity *pProvider = NULL;
+	CBaseEntity *pProvider = nullptr;
 	if ( InCond( eCond ) )
 	{
 		if ( eCond == TF_COND_CRITBOOSTED )
@@ -1291,7 +1291,7 @@ CBaseEntity *CTFPlayerShared::GetConditionAssistFromVictim( void )
 		TF_COND_GAS,
 	};
 
-	CBaseEntity *pProvider = NULL;
+	CBaseEntity *pProvider = nullptr;
 	for ( int i = 0; i < ARRAYSIZE( nTrackedConditions ); i++ )
 	{
 		if ( InCond( nTrackedConditions[i] ) )
@@ -1319,7 +1319,7 @@ CBaseEntity *CTFPlayerShared::GetConditionAssistFromAttacker( void )
 		TF_COND_NOHEALINGDAMAGEBUFF,	// Lowest priority
 	};
 
-	CBaseEntity *pProvider = NULL;
+	CBaseEntity *pProvider = nullptr;
 	for ( int i = 0; i < ARRAYSIZE( nTrackedConditions ); i++ )
 	{
 		if ( InCond( nTrackedConditions[i] ) )
@@ -2262,7 +2262,7 @@ float CTFPlayerShared::GetMaxOverhealMultiplier( void )
 	for ( int i = 0; i < m_aHealers.Count(); i++ )
 	{
 		CTFPlayer *pTFMedic = ToTFPlayer( m_aHealers[i].pHealer );
-		CWeaponMedigun *pMedigun = ( ( pTFMedic && pTFMedic->GetActiveTFWeapon() && pTFMedic->GetActiveTFWeapon()->GetWeaponID() == TF_WEAPON_MEDIGUN ) ? static_cast<CWeaponMedigun*>( pTFMedic->GetActiveTFWeapon() ) : NULL );
+		CWeaponMedigun *pMedigun = ( ( pTFMedic && pTFMedic->GetActiveTFWeapon() && pTFMedic->GetActiveTFWeapon()->GetWeaponID() == TF_WEAPON_MEDIGUN ) ? static_cast<CWeaponMedigun*>( pTFMedic->GetActiveTFWeapon() ) : nullptr );
 		float flOverHealBonus = ( ( pMedigun ) ? pMedigun->GetOverHealBonus( m_pOuter ) : m_aHealers[i].flOverhealBonus );
 		if ( flOverHealBonus > flMax )
 		{
@@ -3213,7 +3213,7 @@ void CTFPlayerShared::ConditionThink( void )
 				// Remove stun stars if they are still around.
 				// They might be if we died, etc.
 				m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pStunnedEffect );
-				m_pOuter->m_pStunnedEffect = NULL;
+				m_pOuter->m_pStunnedEffect = nullptr;
 			}
 		}
 #endif
@@ -3362,7 +3362,7 @@ void CTFPlayerShared::OnAddDisguised( void )
 	{
 		// turn off disguising particles
 //		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pDisguisingEffect );
-		m_pOuter->m_pDisguisingEffect = NULL;
+		m_pOuter->m_pDisguisingEffect = nullptr;
 	}
 	m_pOuter->m_flDisguiseEndEffectStartTime = gpGlobals->curtime;
 
@@ -3422,7 +3422,7 @@ void CTFPlayerShared::OnAddInvulnerable( void )
 
 	if ( m_pOuter->IsLocalPlayer() )
 	{
-		const char *pEffectName = NULL;
+		const char *pEffectName = nullptr;
 
 		switch( m_pOuter->GetTeamNumber() )
 		{
@@ -3490,7 +3490,7 @@ void CTFPlayerShared::OnRemoveInvulnerable( void )
 				( FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_INVULN_BLUE ) || 
 				  FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_INVULN_RED ) ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 	}
 #endif
@@ -3599,7 +3599,7 @@ void CTFPlayerShared::OnRemoveUrine( void )
 	if ( m_pOuter->m_pUrineEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pUrineEffect );
-		m_pOuter->m_pUrineEffect = NULL;
+		m_pOuter->m_pUrineEffect = nullptr;
 	}
 
 	if ( m_pOuter->IsLocalPlayer() )
@@ -3609,7 +3609,7 @@ void CTFPlayerShared::OnRemoveUrine( void )
 
 		if ( pMaterial && FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_URINE ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 	}
 #else
@@ -3627,7 +3627,7 @@ void CTFPlayerShared::OnRemoveUrine( void )
 		MessageEnd();
 	}
 
-	m_hPeeAttacker = NULL;
+	m_hPeeAttacker = nullptr;
 #endif
 }
 
@@ -3742,7 +3742,7 @@ void CTFPlayerShared::OnRemoveCondParachute( void )
 	if ( m_hKartParachuteEntity )
 	{
 		m_hKartParachuteEntity->Release();
-		m_hKartParachuteEntity = NULL;
+		m_hKartParachuteEntity = nullptr;
 	}
 
 	if ( !InCond( TF_COND_HALLOWEEN_KART ) )
@@ -3825,7 +3825,7 @@ void CTFPlayerShared::OnRemoveMadMilk( void )
 	if ( m_pOuter->m_pMilkEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pMilkEffect );
-		m_pOuter->m_pMilkEffect = NULL;
+		m_pOuter->m_pMilkEffect = nullptr;
 	}
 
 	if ( m_pOuter->IsLocalPlayer() )
@@ -3928,11 +3928,11 @@ void CTFPlayerShared::OnRemoveTaunting( void )
 
 	m_bBiteEffectWasApplied = false;
 
-	if ( m_pOuter->m_hTauntItem != NULL )
+	if ( m_pOuter->m_hTauntItem != nullptr )
 	{
 		// destroy the item we were showing off
 		UTIL_Remove( m_pOuter->m_hTauntItem );
-		m_pOuter->m_hTauntItem = NULL;
+		m_pOuter->m_hTauntItem = nullptr;
 	}
 
 	m_pOuter->ClearTauntAttack();
@@ -3989,7 +3989,7 @@ void CTFPlayerShared::OnRemoveBleeding( void )
 
 		if ( pMaterial && FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_BLEED ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 	}
 #else
@@ -4045,7 +4045,7 @@ void CTFPlayerShared::OnRemoveSoldierOffensiveBuff( void )
 	if ( m_pOuter->m_pSoldierOffensiveBuffEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pSoldierOffensiveBuffEffect );
-		m_pOuter->m_pSoldierOffensiveBuffEffect = NULL;
+		m_pOuter->m_pSoldierOffensiveBuffEffect = nullptr;
 	}
 #endif
 }
@@ -4068,7 +4068,7 @@ void CTFPlayerShared::OnRemoveSoldierDefensiveBuff( void )
 	if ( m_pOuter->m_pSoldierDefensiveBuffEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pSoldierDefensiveBuffEffect );
-		m_pOuter->m_pSoldierDefensiveBuffEffect = NULL;
+		m_pOuter->m_pSoldierDefensiveBuffEffect = nullptr;
 	}
 #endif
 }
@@ -4095,7 +4095,7 @@ void CTFPlayerShared::OnRemoveSoldierOffensiveHealthRegenBuff( void )
 	if ( m_pOuter->m_pSoldierOffensiveHealthRegenBuffEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pSoldierOffensiveHealthRegenBuffEffect );
-		m_pOuter->m_pSoldierOffensiveHealthRegenBuffEffect = NULL;
+		m_pOuter->m_pSoldierOffensiveHealthRegenBuffEffect = nullptr;
 	}
 #endif
 }
@@ -4118,7 +4118,7 @@ void CTFPlayerShared::OnRemoveSoldierNoHealingDamageBuff( void )
 	if ( m_pOuter->m_pSoldierNoHealingDamageBuffEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pSoldierNoHealingDamageBuffEffect );
-		m_pOuter->m_pSoldierNoHealingDamageBuffEffect = NULL;
+		m_pOuter->m_pSoldierNoHealingDamageBuffEffect = nullptr;
 	}
 #endif
 }
@@ -4224,7 +4224,7 @@ void CTFPlayerShared::OnRemoveSpeedBoost( bool IsNonCombat )
 	if ( m_pOuter->m_pSpeedBoostEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pSpeedBoostEffect );
-		m_pOuter->m_pSpeedBoostEffect = NULL;
+		m_pOuter->m_pSpeedBoostEffect = nullptr;
 	}
 
 	if ( !IsNonCombat && m_pOuter->IsLocalPlayer() )
@@ -4263,7 +4263,7 @@ void CTFPlayerShared::OnRemoveSapped( void )
 	if ( m_pOuter->m_pSappedPlayerEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pSappedPlayerEffect );
-		m_pOuter->m_pSappedPlayerEffect = NULL;
+		m_pOuter->m_pSappedPlayerEffect = nullptr;
 	}
 #endif	// CLIENT_DLL
 }
@@ -4327,9 +4327,9 @@ void CTFPlayerShared::OnRemoveHalloweenBombHead( void )
 		{
 			if ( !m_pOuter->GetKartBombHeadTarget() )
 			{
-				m_pOuter->AddHalloweenKartPushEvent( m_pOuter, NULL, NULL, Vector( 0, 0, 100 ), 50 );
+				m_pOuter->AddHalloweenKartPushEvent( m_pOuter, nullptr, nullptr, Vector( 0, 0, 100 ), 50 );
 			}
-			m_pOuter->SetKartBombHeadTarget( NULL );
+			m_pOuter->SetKartBombHeadTarget( nullptr );
 		}
 		else if ( !TFGameRules()->IsHalloweenScenario( CTFGameRules::HALLOWEEN_SCENARIO_LAKESIDE ) )
 		{
@@ -4528,7 +4528,7 @@ static void AddUberScreenEffect( const CTFPlayer* pPlayer )
 	// Add the uber effect onto the local player's screen
 	if ( pPlayer && pPlayer->IsLocalPlayer() )
 	{
-		const char *pEffectName = NULL;
+		const char *pEffectName = nullptr;
 		if ( pPlayer->GetTeamNumber() == TF_TEAM_RED )
 		{
 			pEffectName = TF_SCREEN_OVERLAY_MATERIAL_INVULN_RED;
@@ -4560,7 +4560,7 @@ static void RemoveUberScreenEffect( const CTFPlayer* pPlayer )
 			( FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_INVULN_BLUE ) || 
 			FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_INVULN_RED ) ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 	}
 }
@@ -4731,7 +4731,7 @@ static void RemoveResistShield( C_LocalTempEntity** pShield, CTFPlayer* pPlayer 
 			(*pShield)->flags = FTENT_FADEOUT | FTENT_PLYRATTACHMENT;
 			(*pShield)->die = gpGlobals->curtime;
 			(*pShield)->fadeSpeed = 1.0f;
-			(*pShield) = NULL;
+			(*pShield) = nullptr;
 		}
 	}
 }
@@ -5039,7 +5039,7 @@ void CTFPlayerShared::OnRemoveMVMBotRadiowave( void )
 	if ( m_pOuter->m_pMVMBotRadiowave )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pMVMBotRadiowave );
-		m_pOuter->m_pMVMBotRadiowave = NULL;
+		m_pOuter->m_pMVMBotRadiowave = nullptr;
 	}
 #endif
 }
@@ -5142,7 +5142,7 @@ void CTFPlayerShared::OnAddHalloweenTiny( void )
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::OnAddHalloweenGhostMode( void )
 {
-	m_pOuter->SetGroundEntity( NULL );
+	m_pOuter->SetGroundEntity( nullptr );
 	m_pOuter->SetSolid( SOLID_NONE );
 	m_pOuter->SetSolidFlags( FSOLID_NOT_SOLID );
 	m_pOuter->AddFlag( FL_NOTARGET );
@@ -5173,14 +5173,14 @@ void CTFPlayerShared::OnAddHalloweenGhostMode( void )
 
 	// Push them up a little bit
 	Vector vecNewVel( 0, 0, 40 );
-	m_pOuter->Teleport( NULL, NULL, &vecNewVel );
+	m_pOuter->Teleport( nullptr, nullptr, &vecNewVel );
 
 	if ( m_pOuter->GetActiveWeapon() )
 	{
 		m_pOuter->GetActiveWeapon()->SendViewModelAnim( ACT_IDLE );
 		m_pOuter->GetActiveWeapon()->Holster();
 	}
-	m_pOuter->SetActiveWeapon( NULL );	
+	m_pOuter->SetActiveWeapon( nullptr );	
 
 	CBaseObject * pCarriedObj = GetCarriedObject();
 	if ( pCarriedObj )
@@ -5228,7 +5228,7 @@ void CTFPlayerShared::OnRemoveHalloweenKartDash()
 	if ( m_pOuter->m_pSpeedBoostEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pSpeedBoostEffect );
-		m_pOuter->m_pSpeedBoostEffect = NULL;
+		m_pOuter->m_pSpeedBoostEffect = nullptr;
 	}
 #else // CLIENT_DLL
 	m_pOuter->EmitSound( "BumperCar.SpeedBoostStop" );
@@ -5275,7 +5275,7 @@ void CTFPlayerShared::OnRemoveHalloweenTiny( void )
 			if ( !result.DidHit() )
 			{
 				//NDebugOverlay::Box( vTestPos, vHullMins, vHullMaxs, 0, 255, 0, 0, 5.f );
-				m_pOuter->Teleport( &vTestPos, &qAngle, NULL );
+				m_pOuter->Teleport( &vTestPos, &qAngle, nullptr );
 				return;
 			}
 			else
@@ -5420,7 +5420,7 @@ void CTFPlayerShared::OnRemoveHalloweenKart( void )
 	if ( m_hKartParachuteEntity )
 	{
 		m_hKartParachuteEntity->Release();
-		m_hKartParachuteEntity = NULL;
+		m_hKartParachuteEntity = nullptr;
 	}
 #endif
 }
@@ -5516,7 +5516,7 @@ void CTFPlayerShared::OnRemoveSwimmingCurse( void )
 
 		if ( pMaterial && FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_SWIMMING_CURSE ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 	}
 #else
@@ -5586,7 +5586,7 @@ void CTFPlayerShared::OnRemoveRunePlague( void )
 	if ( m_pOuter->m_pRunePlagueEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pRunePlagueEffect );
-		m_pOuter->m_pRunePlagueEffect = NULL;
+		m_pOuter->m_pRunePlagueEffect = nullptr;
 	}
 	RemoveResistShield( &m_pOuter->m_pTempShield, m_pOuter );
 #endif // CLIENT_DLL
@@ -5608,7 +5608,7 @@ void CTFPlayerShared::OnAddPlague( void )
 
 	if ( pProvider )
 	{
-		MakeBleed( pProvider, NULL, 0.f, flPlagueDmg, true );
+		MakeBleed( pProvider, nullptr, 0.f, flPlagueDmg, true );
 		CSingleUserRecipientFilter localFilter( pProvider );
 		pProvider->EmitSound( localFilter, pProvider->entindex(), "Powerup.PickUpPlagueInfected" );
 	}
@@ -5638,7 +5638,7 @@ void CTFPlayerShared::OnRemovePlague( void )
 
 		if ( pMaterial && FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_BLEED ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 
 		// remove shield from the current plague rune carrier
@@ -5901,7 +5901,7 @@ float CTFPlayerShared::CalculateChargeCap( void ) const
 
 bool CTFPlayerShared::HasDemoShieldEquipped() const
 {
-	return GetEquippedDemoShield( m_pOuter ) != NULL;
+	return GetEquippedDemoShield( m_pOuter ) != nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -6074,7 +6074,7 @@ void CTFPlayerShared::EndRadiusHealEffect( void )
 	if ( m_pOuter->m_pRadiusHealEffect )
 	{
 		m_pOuter->m_pRadiusHealEffect->StopEmission();
-		m_pOuter->m_pRadiusHealEffect = NULL;
+		m_pOuter->m_pRadiusHealEffect = nullptr;
 	}
 }
 
@@ -6087,13 +6087,13 @@ void CTFPlayerShared::EndKingBuffRadiusEffect( void )
 	if ( m_pOuter->m_pKingBuffRadiusEffect )
 	{
 		m_pOuter->m_pKingBuffRadiusEffect->StopEmission();
-		m_pOuter->m_pKingBuffRadiusEffect = NULL;
+		m_pOuter->m_pKingBuffRadiusEffect = nullptr;
 	}
 	// For carrier of King Rune
 	if ( m_pOuter->m_pKingRuneRadiusEffect )
 	{
 		m_pOuter->m_pKingRuneRadiusEffect->StopEmission();
-		m_pOuter->m_pKingRuneRadiusEffect = NULL;
+		m_pOuter->m_pKingRuneRadiusEffect = nullptr;
 	}
 }
 #endif
@@ -6154,7 +6154,7 @@ void CTFPlayerShared::OnAddMegaHeal( void )
 #ifdef CLIENT_DLL
 	if ( m_pOuter->IsLocalPlayer() )
 	{
-		const char *pEffectName = NULL;
+		const char *pEffectName = nullptr;
 		if ( m_pOuter->GetTeamNumber() == TF_TEAM_RED )
 		{
 			pEffectName = TF_SCREEN_OVERLAY_MATERIAL_INVULN_RED;
@@ -6200,7 +6200,7 @@ void CTFPlayerShared::OnRemoveMegaHeal( void )
 	if ( m_pOuter->m_pMegaHealEffect )
 	{
 		m_pOuter->m_pMegaHealEffect->StopEmission();
-		m_pOuter->m_pMegaHealEffect = NULL;
+		m_pOuter->m_pMegaHealEffect = nullptr;
 	}
 
 	if ( m_pOuter->IsLocalPlayer() )
@@ -6212,7 +6212,7 @@ void CTFPlayerShared::OnRemoveMegaHeal( void )
 			( FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_INVULN_BLUE ) || 
 			FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_INVULN_RED ) ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 	}
 #endif
@@ -6520,7 +6520,7 @@ void CTFPlayerShared::Burn( CTFPlayer *pAttacker, CTFWeaponBase *pWeapon, float 
 void CTFPlayerShared::SelfBurn( float flBurningTime )
 {
 #ifdef GAME_DLL
-	Burn( m_pOuter, NULL, flBurningTime );
+	Burn( m_pOuter, nullptr, flBurningTime );
 #endif // GAME_DLL
 }
 
@@ -6625,7 +6625,7 @@ void CTFPlayerShared::OnRemoveBurning( void )
 	if ( m_pOuter->m_pBurningEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pBurningEffect );
-		m_pOuter->m_pBurningEffect = NULL;
+		m_pOuter->m_pBurningEffect = nullptr;
 	}
 
 	if ( m_pOuter->IsLocalPlayer() )
@@ -6635,15 +6635,15 @@ void CTFPlayerShared::OnRemoveBurning( void )
 
 		if ( pMaterial && FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_BURNING ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 	}
 
 	m_pOuter->m_flBurnEffectStartTime = 0;
 #else
-	m_hBurnAttacker = NULL;
-	m_hOriginalBurnAttacker = NULL;
-	m_hBurnWeapon = NULL;
+	m_hBurnAttacker = nullptr;
+	m_hOriginalBurnAttacker = nullptr;
+	m_hBurnWeapon = nullptr;
 
 	m_pOuter->ClearBurnFromBehindAttackers();
 
@@ -6715,7 +6715,7 @@ void CTFPlayerShared::OnAddStealthed( void )
 			int iReducedCloak = 0;
 			CALL_ATTRIB_HOOK_INT_ON_OTHER( m_pOuter, iReducedCloak, set_quiet_unstealth );
 			CSoundParameters params;
-			if ( iReducedCloak == 1 && CBaseEntity::GetParametersForSound( "Player.Spy_Cloak", params, NULL ) )
+			if ( iReducedCloak == 1 && CBaseEntity::GetParametersForSound( "Player.Spy_Cloak", params, nullptr ) )
 			{
 				CPASAttenuationFilter filter( m_pOuter, params.soundlevel );
 				EmitSound_t ep( params );
@@ -6837,7 +6837,7 @@ void CTFPlayerShared::OnRemoveStealthed( void )
 			IMaterial *pMaterial = view->GetScreenOverlayMaterial();
 			if ( pMaterial && FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_STEALTH ) )
 			{
-				view->SetScreenOverlayMaterial( NULL );
+				view->SetScreenOverlayMaterial( nullptr );
 			}
 		}
 
@@ -6899,7 +6899,7 @@ void CTFPlayerShared::OnRemoveStealthedUserBuffFade( void )
 		IMaterial *pMaterial = view->GetScreenOverlayMaterial();
 		if ( pMaterial && FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_STEALTH ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 			return;
 		}
 	}
@@ -6954,7 +6954,7 @@ void CTFPlayerShared::OnRemoveDisguising( void )
 	if ( m_pOuter->m_pDisguisingEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pDisguisingEffect );
-		m_pOuter->m_pDisguisingEffect = NULL;
+		m_pOuter->m_pDisguisingEffect = nullptr;
 	}
 #else
 	m_nDesiredDisguiseTeam = TF_SPY_UNDEFINED;
@@ -7009,7 +7009,7 @@ void CTFPlayerShared::OnRemoveDisguised( void )
 	m_nDisguiseTeam  = TF_SPY_UNDEFINED;
 	m_nDisguiseClass.Set( TF_CLASS_UNDEFINED );
 	m_nDisguiseSkinOverride = 0;
-	m_hDisguiseTarget.Set( NULL );
+	m_hDisguiseTarget.Set( nullptr );
 	m_iDisguiseHealth = 0;
 	SetDisguiseBody( 0 );
 	m_iDisguiseAmmo = 0;
@@ -7040,7 +7040,7 @@ void CTFPlayerShared::UpdateBurningEffectVisibility( void )
 	if ( !bShowFlames && m_pOuter->m_pBurningEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pBurningEffect );
-		m_pOuter->m_pBurningEffect = NULL;
+		m_pOuter->m_pBurningEffect = nullptr;
 	}
 	else if ( bShowFlames && !m_pOuter->m_pBurningEffect && !( IsLocalPlayerUsingVisionFilterFlags( TF_VISION_FILTER_PYRO ) && m_pOuter->IsLocalPlayer() ) )
 	{
@@ -7146,7 +7146,7 @@ void CTFPlayerShared::OnAddStunned( void )
 void CTFPlayerShared::OnRemoveStunned( void )
 {
 	m_iStunFlags = 0;
-	m_hStunner = NULL;
+	m_hStunner = nullptr;
 
 	m_iStunIndex = -1;
 
@@ -7156,7 +7156,7 @@ void CTFPlayerShared::OnRemoveStunned( void )
 		// Remove stun stars if they are still around.
 		// They might be if we died, etc.
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pStunnedEffect );
-		m_pOuter->m_pStunnedEffect = NULL;
+		m_pOuter->m_pStunnedEffect = nullptr;
 	}
 #else
 	m_PlayerStuns.RemoveAll();
@@ -7175,7 +7175,7 @@ void CTFPlayerShared::ControlStunFading( void )
 	{
 		// Remove stun stars early...
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pStunnedEffect );
-		m_pOuter->m_pStunnedEffect = NULL;
+		m_pOuter->m_pStunnedEffect = nullptr;
 	}
 #endif
 }
@@ -7232,9 +7232,9 @@ void CTFPlayerShared::UpdateLegacyStunSystem( void )
 stun_struct_t *CTFPlayerShared::GetActiveStunInfo( void ) const
 {
 #ifdef GAME_DLL
-	return ( m_PlayerStuns.IsValidIndex( m_iStunIndex ) ) ? const_cast<stun_struct_t*>( &m_PlayerStuns[m_iStunIndex] ) : NULL;
+	return ( m_PlayerStuns.IsValidIndex( m_iStunIndex ) ) ? const_cast<stun_struct_t*>( &m_PlayerStuns[m_iStunIndex] ) : nullptr;
 #else
-	return ( m_iStunIndex >= 0 ) ? const_cast<stun_struct_t*>( &m_ActiveStunInfo ) : NULL;
+	return ( m_iStunIndex >= 0 ) ? const_cast<stun_struct_t*>( &m_ActiveStunInfo ) : nullptr;
 #endif
 }
 
@@ -7243,7 +7243,7 @@ stun_struct_t *CTFPlayerShared::GetActiveStunInfo( void ) const
 //-----------------------------------------------------------------------------
 CTFPlayer *CTFPlayerShared::GetStunner( void )
 { 
-	return GetActiveStunInfo() ? GetActiveStunInfo()->hPlayer : NULL;
+	return GetActiveStunInfo() ? GetActiveStunInfo()->hPlayer : nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -7297,14 +7297,14 @@ void CTFPlayerShared::UpdateCritBoostEffect( ECritBoostUpdateType eUpdateType )
 				m_pOuter->m_pCritBoostEffect->StopEmission();
 			}
 
-			m_pOuter->m_pCritBoostEffect = NULL;
+			m_pOuter->m_pCritBoostEffect = nullptr;
 		}
 
 #ifdef CLIENT_DLL
 		if ( m_pCritBoostSoundLoop )
 		{
 			CSoundEnvelopeController::GetController().SoundDestroy( m_pCritBoostSoundLoop );
-			m_pCritBoostSoundLoop = NULL;
+			m_pCritBoostSoundLoop = nullptr;
 		}
 #endif
 	}
@@ -7312,7 +7312,7 @@ void CTFPlayerShared::UpdateCritBoostEffect( ECritBoostUpdateType eUpdateType )
 	// Should we have an active crit effect?
 	if ( bShouldDisplayCritBoostEffect )
 	{
-		CBaseEntity *pWeapon = NULL;
+		CBaseEntity *pWeapon = nullptr;
 		// Use GetRenderedWeaponModel() instead?
 		if ( m_pOuter->IsLocalPlayer() )
 		{
@@ -7434,7 +7434,7 @@ void CTFPlayerShared::OnRemoveCondGas( void )
 	if ( m_pOuter->m_pGasEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pGasEffect );
-		m_pOuter->m_pGasEffect = NULL;
+		m_pOuter->m_pGasEffect = nullptr;
 	}
 
 	if ( m_pOuter->IsLocalPlayer() )
@@ -7443,7 +7443,7 @@ void CTFPlayerShared::OnRemoveCondGas( void )
 		IMaterial *pMaterial = view->GetScreenOverlayMaterial();
 		if ( pMaterial && FStrEq( pMaterial->GetName(), TF_SCREEN_OVERLAY_MATERIAL_GAS ) )
 		{
-			view->SetScreenOverlayMaterial( NULL );
+			view->SetScreenOverlayMaterial( nullptr );
 		}
 	}
 #endif // CLIENT_DLL
@@ -8005,7 +8005,7 @@ void CTFPlayerShared::Disguise( int nTeam, int nClass, CTFPlayer* pDesiredTarget
 			if ( m_flCloakMeter < 100.f )
 			{
 				CSingleUserRecipientFilter filter ( m_pOuter );
-				m_pOuter->EmitSound ( filter, m_pOuter->entindex (), "Player.UseDeny", NULL, 0.f );
+				m_pOuter->EmitSound ( filter, m_pOuter->entindex (), "Player.UseDeny", nullptr, 0.f );
 				return;
 			}
 
@@ -8062,7 +8062,7 @@ void CTFPlayerShared::FindDisguiseTarget( void )
 	if ( m_hDesiredDisguiseTarget )
 	{
 		m_hDisguiseTarget = m_hDesiredDisguiseTarget;
-		m_hDesiredDisguiseTarget = NULL;
+		m_hDesiredDisguiseTarget = nullptr;
 	}
 	else
 	{
@@ -8182,12 +8182,12 @@ void CTFPlayerShared::DetermineDisguiseWeapon( bool bForcePrimary )
 {
 	Assert( m_pOuter->GetPlayerClass()->GetClassIndex() == TF_CLASS_SPY );
 
-	const char* strDisguiseWeapon = NULL;
+	const char* strDisguiseWeapon = nullptr;
 
 	CTFPlayer *pDisguiseTarget = ToTFPlayer( m_hDisguiseTarget.Get() );
 	if ( pDisguiseTarget && (pDisguiseTarget->GetPlayerClass()->GetClassIndex() != m_nDisguiseClass) )
 	{
-		pDisguiseTarget = NULL;
+		pDisguiseTarget = nullptr;
 	}
 
 	// Determine which slot we have active.
@@ -8202,11 +8202,11 @@ void CTFPlayerShared::DetermineDisguiseWeapon( bool bForcePrimary )
 		}
 	}
 
-	CTFWeaponBase *pItemWeapon = NULL;
+	CTFWeaponBase *pItemWeapon = nullptr;
 	if ( pDisguiseTarget )
 	{
 		CTFWeaponBase *pLastDisguiseWeapon = m_hDisguiseWeapon;
-		CTFWeaponBase *pFirstValidWeapon = NULL;
+		CTFWeaponBase *pFirstValidWeapon = nullptr;
 
 		// Cycle through the target's weapons and see if we have a match.
 		// Note that it's possible the disguise target doesn't have a weapon in the slot we want,
@@ -8248,7 +8248,7 @@ void CTFPlayerShared::DetermineDisguiseWeapon( bool bForcePrimary )
 		}
 	}
 
-	CEconItemView *pBaseItem = NULL;
+	CEconItemView *pBaseItem = nullptr;
 	if ( !pItemWeapon )
 	{
 		// We have not found our item yet, so cycle through the class's stock weapons
@@ -8296,7 +8296,7 @@ void CTFPlayerShared::DetermineDisguiseWeapon( bool bForcePrimary )
 		{
 			m_hDisguiseWeapon->SetSolid( SOLID_NONE );
 			m_hDisguiseWeapon->SetSolidFlags( FSOLID_NOT_SOLID );
-			m_hDisguiseWeapon->SetTouch( NULL );// no touch
+			m_hDisguiseWeapon->SetTouch( nullptr );// no touch
 			m_hDisguiseWeapon->SetOwner( dynamic_cast<CBaseCombatCharacter*>(m_pOuter) );
 			m_hDisguiseWeapon->SetOwnerEntity( m_pOuter );
 			m_hDisguiseWeapon->SetParent( m_pOuter );
@@ -8637,7 +8637,7 @@ void CTFPlayerShared::RecalculateChargeEffects( bool bInstantRemove )
 	for ( int i = 0; i < ARRAYSIZE( aCharges ); i++ )
 	{
 		aCharges[ i ].bActive = false;
-		aCharges[i].pProvider = NULL;
+		aCharges[i].pProvider = nullptr;
 	}
 
 	medigun_charge_types iMyCharge = m_pOuter->GetChargeEffectBeingProvided();
@@ -9122,7 +9122,7 @@ CBaseEntity *CTFPlayerShared::GetHealerByIndex( int index )
 	int iNumHealers = m_aHealers.Count();
 
 	if ( index < 0 || index >= iNumHealers )
-		return NULL;
+		return nullptr;
 
 	return m_aHealers[index].pHealer;
 }
@@ -9149,7 +9149,7 @@ EHANDLE CTFPlayerShared::GetFirstHealer()
 	if ( m_aHealers.Count() > 0 )
 		return m_aHealers.Head().pHealer;
 
-	return NULL;
+	return nullptr;
 }
 
 #endif // GAME_DLL
@@ -9782,7 +9782,7 @@ void CTFPlayer::MaybeDrawRailgunBeam( IRecipientFilter *pFilter, CTFWeaponBase *
 #ifdef GAME_DLL
 		te_tf_particle_effects_control_point_t controlPoint = { PATTACH_WORLDORIGIN, vEndPos };
 
-		TE_TFParticleEffectComplex( *pFilter, 0.0f, pParticleSystemName, vStartPos, QAngle( 0, 0, 0 ), NULL, &controlPoint, pWeapon, PATTACH_CUSTOMORIGIN );
+		TE_TFParticleEffectComplex( *pFilter, 0.0f, pParticleSystemName, vStartPos, QAngle( 0, 0, 0 ), nullptr, &controlPoint, pWeapon, PATTACH_CUSTOMORIGIN );
 #else // !GAME_DLL
 		CSmartPtr<CNewParticleEffect> pEffect = pWeapon->ParticleProp()->Create( pParticleSystemName, PATTACH_CUSTOMORIGIN, 0 );
 		if ( pEffect.IsValid() && pEffect->IsValid() )
@@ -10057,7 +10057,7 @@ void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, 
 
 			if ( pTraceToUse->m_pEnt == pTarget )
 			{
-				CTFPlayer *pTargetPlayer = NULL;
+				CTFPlayer *pTargetPlayer = nullptr;
 				if ( pTarget->IsPlayer() )
 					pTargetPlayer = ToTFPlayer( pTarget );
 
@@ -10073,7 +10073,7 @@ void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, 
 				ModifyDamageInfo( &dmgInfo, pTarget );
 				CalculateBulletDamageForce( &dmgInfo, info.m_iAmmoType, info.m_vecDirShooting, pTraceToUse->endpos, 1.0 );
 				dmgInfo.SetPlayerPenetrationCount( iPenetratedPlayerCount );
-				pTarget->DispatchTraceAttack( dmgInfo, info.m_vecDirShooting, pTraceToUse, GetActiveWeapon() ? GetActiveWeapon()->GetDmgAccumulator() : NULL );
+				pTarget->DispatchTraceAttack( dmgInfo, info.m_vecDirShooting, pTraceToUse, GetActiveWeapon() ? GetActiveWeapon()->GetDmgAccumulator() : nullptr );
 #ifdef GAME_DLL
 				if ( pWpn )
 				{
@@ -10081,7 +10081,7 @@ void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, 
 				}
 #endif
 
-				const bool bIsPenetratingPlayer = pTargetPlayer != NULL;
+				const bool bIsPenetratingPlayer = pTargetPlayer != nullptr;
 				if ( bIsPenetratingPlayer )
 				{
 					iPenetratedPlayerCount++;
@@ -10201,7 +10201,7 @@ void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, 
 				Vector vStartPos;
 				GetHorriblyHackedRailgunPosition( trace.startpos, &vStartPos );
 
-				MaybeDrawRailgunBeam( NULL, pWpn, vStartPos, trace.endpos );
+				MaybeDrawRailgunBeam( nullptr, pWpn, vStartPos, trace.endpos );
 			}
 
 			static int	tracerCount;
@@ -10227,10 +10227,10 @@ void CTFPlayer::FireBullet( CTFWeaponBase *pWpn, const FireBulletsInfo_t &info, 
 				bool bInToolRecordingMode = clienttools->IsInRecordingMode();
 
 				// If we're using a viewmodel, override vecStart with the muzzle of that - just for the visual effect, not gameplay.
-				if ( ( pLocalPlayer != NULL ) && !pLocalPlayer->ShouldDrawThisPlayer() && !bInToolRecordingMode && pWpn )
+				if ( ( pLocalPlayer != nullptr ) && !pLocalPlayer->ShouldDrawThisPlayer() && !bInToolRecordingMode && pWpn )
 				{
 					C_BaseAnimating *pAttachEnt = pWpn->GetAppropriateWorldOrViewModel();
-					if ( pAttachEnt != NULL )
+					if ( pAttachEnt != nullptr )
 					{
 						pAttachEnt->GetAttachment( iAttachment, vecStart );
 					}
@@ -10348,7 +10348,7 @@ CTFWeaponBase *CTFPlayer::GetActiveTFWeapon( void ) const
 		return static_cast< CTFWeaponBase * >( pRet );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -10850,7 +10850,7 @@ void CTFPlayer::TeamFortress_SetSpeed()
 //-----------------------------------------------------------------------------
 bool CTFPlayer::HasItem( void ) const
 {
-	return ( m_hItem != NULL );
+	return ( m_hItem != nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -10940,12 +10940,12 @@ CCaptureZone *CTFPlayer::GetCaptureZoneStandingOn( void )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 CCaptureZone *CTFPlayer::GetClosestCaptureZone( void )
 {
-	CCaptureZone *pCaptureZone = NULL;
+	CCaptureZone *pCaptureZone = nullptr;
 	float flClosestDistance = FLT_MAX;
 
 	for ( int i=0; i<ICaptureZoneAutoList::AutoList().Count(); ++i )
@@ -11589,13 +11589,13 @@ CTFWearable *CTFPlayer::GetEquippedWearableForLoadoutSlot( int iLoadoutSlot )
 		if ( pItemDef->GetLoadoutSlot(iClass) == iLoadoutSlot )
 			return pWearableItem;
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
 CBaseEntity *CTFPlayer::GetEntityForLoadoutSlot( int iLoadoutSlot, bool bForceCheckWearable /*= false*/ )
 {
-	CBaseEntity *pEntity = NULL;
+	CBaseEntity *pEntity = nullptr;
 	if ( IsWearableSlot( iLoadoutSlot ) || bForceCheckWearable )
 	{
 		// Search Wearables first otherwise search Weapons as a fall back
@@ -11623,7 +11623,7 @@ CBaseEntity *CTFPlayer::GetEntityForLoadoutSlot( int iLoadoutSlot, bool bForceCh
 				return GetWeapon(i);
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 #ifdef CLIENT_DLL
@@ -12200,7 +12200,7 @@ bool CTFPlayer::TryToPickupBuilding()
 
 	// Check to see if a building we own is in front of us.
 	Vector vecForward;
-	AngleVectors( EyeAngles(), &vecForward, NULL, NULL );
+	AngleVectors( EyeAngles(), &vecForward, nullptr, nullptr );
 
 	int iPickUpRange = TF_BUILDING_PICKUP_RANGE;
 	int iIncreasedRangeCost = 0;
@@ -12221,7 +12221,7 @@ bool CTFPlayer::TryToPickupBuilding()
 	CBulletPenetrateEnum ePickupPenetrate( vecStart, vecEnd, this, TF_DMG_CUSTOM_PENETRATE_ALL_PLAYERS, false );
 	enginetrace->EnumerateEntities( ray, false, &ePickupPenetrate );
 
-	CBaseObject *pPickupObject = NULL;
+	CBaseObject *pPickupObject = nullptr;
 	float flCurrDistanceSq = iPickUpRange * iPickUpRange;
 
 	for ( int i=0; i<GetObjectCount(); i++ )
@@ -12260,7 +12260,7 @@ bool CTFPlayer::TryToPickupBuilding()
 		if ( pPickupObject )
 		{
 			CSingleUserRecipientFilter filter( this );
-			EmitSound( filter, entindex(), "Player.UseDeny", NULL, 0.0f );
+			EmitSound( filter, entindex(), "Player.UseDeny", nullptr, 0.0f );
 		}
 
 		return false;
@@ -12293,7 +12293,7 @@ bool CTFPlayer::TryToPickupBuilding()
 				TE_TFParticleEffect( filter, 0.0, pTeleParticleName, origin, vec3_angle );
 
 				te_tf_particle_effects_control_point_t controlPoint = { PATTACH_WORLDORIGIN, pPickupObject->GetAbsOrigin() + Vector(0,0,32) };
-				TE_TFParticleEffectComplex( filter, 0.0f, pRailParticleName, GetAbsOrigin() + Vector(0,0,32), QAngle( 0, 0, 0 ), NULL, &controlPoint );
+				TE_TFParticleEffectComplex( filter, 0.0f, pRailParticleName, GetAbsOrigin() + Vector(0,0,32), QAngle( 0, 0, 0 ), nullptr, &controlPoint );
 
 				// Play Sounds
 				pPickupObject->EmitSound( "Building_Teleporter.Send" );
@@ -12307,7 +12307,7 @@ bool CTFPlayer::TryToPickupBuilding()
 		if ( pBuilder )
 		{
 			if ( GetActiveTFWeapon() == pBuilder )
-				SetActiveWeapon( NULL );
+				SetActiveWeapon( nullptr );
 
 			Weapon_Switch( pBuilder );
 			pBuilder->m_flNextSecondaryAttack = gpGlobals->curtime + 0.5f;
@@ -12409,7 +12409,7 @@ CTFWeaponBase *CTFPlayer::Weapon_OwnsThisID( int iWeaponID ) const
 	{
 		CTFWeaponBase *pWpn = ( CTFWeaponBase *)GetWeapon( i );
 
-		if ( pWpn == NULL )
+		if ( pWpn == nullptr )
 			continue;
 
 		if ( pWpn->GetWeaponID() == iWeaponID )
@@ -12418,7 +12418,7 @@ CTFWeaponBase *CTFPlayer::Weapon_OwnsThisID( int iWeaponID ) const
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 CTFWeaponBase *CTFPlayer::Weapon_GetWeaponByType( int iType )
@@ -12427,7 +12427,7 @@ CTFWeaponBase *CTFPlayer::Weapon_GetWeaponByType( int iType )
 	{
 		CTFWeaponBase *pWpn = ( CTFWeaponBase *)GetWeapon( i );
 
-		if ( pWpn == NULL )
+		if ( pWpn == nullptr )
 			continue;
 
 		int iWeaponRole = pWpn->GetTFWpnData().m_iWeaponType;
@@ -12438,7 +12438,7 @@ CTFWeaponBase *CTFPlayer::Weapon_GetWeaponByType( int iType )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 bool CTFPlayer::Weapon_CanSwitchTo( CBaseCombatWeapon *pWeapon )
@@ -12577,7 +12577,7 @@ void CTFPlayerShared::RemoveDisguiseWeapon( void )
 	if ( m_hDisguiseWeapon )
 	{
 		m_hDisguiseWeapon->Drop( Vector(0,0,0) );
-		m_hDisguiseWeapon = NULL;
+		m_hDisguiseWeapon = nullptr;
 	}
 #endif
 }
@@ -12700,7 +12700,7 @@ CBaseEntity *CTFPlayer::MedicGetHealTarget( void )
 			return pWeapon->GetHealTarget();
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -12713,7 +12713,7 @@ float CTFPlayer::MedicGetChargeLevel( CTFWeaponBase **pRetMedigun )
 	{
 		CTFWeaponBase *pWpn = ( CTFWeaponBase *)Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
 
-		if ( pWpn == NULL )
+		if ( pWpn == nullptr )
 			return 0;
 
 		CWeaponMedigun *pMedigun = dynamic_cast <CWeaponMedigun*>( pWpn );
@@ -12888,7 +12888,7 @@ void CTFPlayer::StartBuildingObjectOfType( int iType, int iMode )
 
 		if ( GetActiveTFWeapon() == pBuilder )
 		{
-			SetActiveWeapon( NULL );
+			SetActiveWeapon( nullptr );
 		}	
 #endif
 
@@ -12928,7 +12928,7 @@ void CTFPlayerShared::UpdatePhaseEffects( void )
 		else if ( bRunning && m_pOuter->m_pPhaseStandingEffect )
 		{
 			m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pPhaseStandingEffect );
-			m_pOuter->m_pPhaseStandingEffect = NULL;
+			m_pOuter->m_pPhaseStandingEffect = nullptr;
 		}
 	}
 #else
@@ -12993,7 +12993,7 @@ void CTFPlayerShared::AddPhaseEffects( void )
 
 	const char *pTrailTeamName = ( m_pOuter->GetTeamNumber() == TF_TEAM_RED ) ? "effects/beam001_red.vmt" : "effects/beam001_blu.vmt";
 
-	CSpriteTrail *pTempTrail = NULL;
+	CSpriteTrail *pTempTrail = nullptr;
 
 	pTempTrail = CSpriteTrail::SpriteTrailCreate( pTrailTeamName, m_pOuter->GetAbsOrigin(), true );
 	pTempTrail->FollowEntity( m_pOuter );
@@ -13065,7 +13065,7 @@ void CTFPlayerShared::RemovePhaseEffects( void )
 	if ( m_pOuter->m_pPhaseStandingEffect )
 	{
 		m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pPhaseStandingEffect );
-		m_pOuter->m_pPhaseStandingEffect = NULL;
+		m_pOuter->m_pPhaseStandingEffect = nullptr;
 	}
 
 #else
@@ -13256,7 +13256,7 @@ void CTFPlayerShared::VehicleThink( void )
 	};
 
 	const float flCurrentSpeed = m_pOuter->GetCurrentTauntMoveSpeed();
-	const WheelEffect_t* pDesiredEffect = NULL;
+	const WheelEffect_t* pDesiredEffect = nullptr;
 
 	if ( InCond( TF_COND_HALLOWEEN_KART ) )
 	{
@@ -13891,7 +13891,7 @@ void CTFPlayerShared::Heal_Radius( bool bActive )
 		{
 			m_pOuter->ParticleProp()->StopEmission( m_pOuter->m_pRadiusHealEffect );
 		}
-		m_pOuter->m_pRadiusHealEffect = NULL;
+		m_pOuter->m_pRadiusHealEffect = nullptr;
 #endif	// CLIENT_DLL
 	}
 }
@@ -13958,7 +13958,7 @@ void CTFPlayerShared::PulseMedicRadiusHeal( void )
 			{
 				// Ignore players we can't see
 				trace_t	trace;
-				UTIL_TraceLine( pTFPlayer->WorldSpaceCenter(), m_pOuter->WorldSpaceCenter(), MASK_SOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &trace );
+				UTIL_TraceLine( pTFPlayer->WorldSpaceCenter(), m_pOuter->WorldSpaceCenter(), MASK_SOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &trace );
 
 				if ( trace.fraction < 1.0f )
 					continue;
@@ -14161,7 +14161,7 @@ bool CTraceFilterIgnoreTeammatesAndTeamObjects::ShouldHitEntity( IHandleEntity *
 
 void CTFPlayerShared::SetCarriedObject( CBaseObject* pObj )
 {
-	m_bCarryingObject = (pObj != NULL);
+	m_bCarryingObject = (pObj != nullptr);
 	m_hCarriedObject.Set( pObj ); 
 #ifdef GAME_DLL
 	if ( m_pOuter )
@@ -14278,9 +14278,9 @@ CEconItemView *CTFPlayerSharedUtils::GetEconItemViewByLoadoutSlot( CTFPlayer *pT
 	// Nothing we currently have equipped claims to be in this slot.
 	if ( pEntity )
 	{
-		*pEntity = NULL;
+		*pEntity = nullptr;
 	}
-	return NULL;
+	return nullptr;
 }
 
 bool CTFPlayerSharedUtils::ConceptIsPartnerTaunt( int iConcept )
@@ -14296,7 +14296,7 @@ CTFWeaponBuilder *CTFPlayerSharedUtils::GetBuilderForObjectType( CTFPlayer *pTFP
 	const int OBJ_ANY = -1;
 
 	if ( !pTFPlayer )
-		return NULL;
+		return nullptr;
 
 	for ( int i = 0; i < MAX_WEAPONS; i++ )
 	{
@@ -14313,7 +14313,7 @@ CTFWeaponBuilder *CTFPlayerSharedUtils::GetBuilderForObjectType( CTFPlayer *pTFP
 			return pBuilder;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 

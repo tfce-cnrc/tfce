@@ -188,7 +188,7 @@ int KB_ConvertString( char *in, char **ppout )
 	if ( !ppout )
 		return 0;
 
-	*ppout = NULL;
+	*ppout = nullptr;
 	p = in;
 	pOut = sz;
 	while ( *p )
@@ -203,7 +203,7 @@ int KB_ConvertString( char *in, char **ppout )
 
 			*pEnd =  '\0';
 
-			pBinding = NULL;
+			pBinding = nullptr;
 			if ( strlen( binding + 1 ) > 0 )
 			{
 				// See if there is a binding for binding?
@@ -266,7 +266,7 @@ kbutton_t *CInput::FindKey( const char *name )
 
 		p = p->next;
 	}
-	return NULL;
+	return nullptr;
 }
 
 /*
@@ -300,9 +300,9 @@ void CInput::AddKeyButton( const char *name, kbutton_t *pkb )
 //-----------------------------------------------------------------------------
 CInput::CInput( void )
 {
-	m_pCommands = NULL;
-	m_pCameraThirdData = NULL;
-	m_pVerifiedCommands = NULL;
+	m_pCommands = nullptr;
+	m_pCameraThirdData = nullptr;
+	m_pVerifiedCommands = nullptr;
 	m_PreferredGameActionSet = GAME_ACTION_SET_MENUCONTROLS;
 	m_bSteamControllerGameActionsInitialized = false;
 }
@@ -323,7 +323,7 @@ Add kbutton_t definitions that the engine can query if needed
 */
 void CInput::Init_Keyboard( void )
 {
-	m_pKeys = NULL;
+	m_pKeys = nullptr;
 
 	AddKeyButton( "in_graph", &in_graph );
 	AddKeyButton( "in_jlook", &in_jlook );
@@ -346,7 +346,7 @@ void CInput::Shutdown_Keyboard( void )
 		delete p;
 		p = n;
 	}
-	m_pKeys = NULL;
+	m_pKeys = nullptr;
 }
 
 /*
@@ -1121,7 +1121,7 @@ void CInput::CreateMove ( int sequence_number, float input_sample_frametime, boo
 	in_impulse = 0;
 
 	// Latch and clear weapon selection
-	if ( m_hSelectedWeapon != NULL )
+	if ( m_hSelectedWeapon != nullptr )
 	{
 		C_BaseCombatWeapon *weapon = m_hSelectedWeapon;
 
@@ -1129,7 +1129,7 @@ void CInput::CreateMove ( int sequence_number, float input_sample_frametime, boo
 		cmd->weaponsubtype = weapon->GetSubType();
 
 		// Always clear weapon selection
-		m_hSelectedWeapon = NULL;
+		m_hSelectedWeapon = nullptr;
 	}
 
 	// Set button and flag bits
@@ -1320,7 +1320,7 @@ CUserCmd *CInput::GetUserCmd( int sequence_number )
 
 	if ( usercmd->command_number != sequence_number )
 	{
-		return NULL;	// usercmd was overwritten by newer command
+		return nullptr;	// usercmd was overwritten by newer command
 	}
 
 	return usercmd;
@@ -1586,10 +1586,10 @@ void CInput::Shutdown_All(void)
 	Shutdown_Keyboard();
 
 	delete[] m_pCommands;
-	m_pCommands = NULL;
+	m_pCommands = nullptr;
 
 	delete[] m_pVerifiedCommands;
-	m_pVerifiedCommands = NULL;
+	m_pVerifiedCommands = nullptr;
 }
 
 void CInput::LevelInit( void )

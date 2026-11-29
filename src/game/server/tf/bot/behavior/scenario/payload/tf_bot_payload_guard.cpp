@@ -21,7 +21,7 @@
 extern ConVar tf_bot_path_lookahead_range;
 
 ConVar tf_bot_payload_guard_range( "tf_bot_payload_guard_range", "1000", FCVAR_CHEAT );
-ConVar tf_bot_debug_payload_guard_vantage_points( "tf_bot_debug_payload_guard_vantage_points", 0, FCVAR_CHEAT );
+ConVar tf_bot_debug_payload_guard_vantage_points( "tf_bot_debug_payload_guard_vantage_points", nullptr, FCVAR_CHEAT );
 
 
 //---------------------------------------------------------------------------------------------
@@ -232,7 +232,7 @@ public:
 		// TODO: only use areas that are at/farther along than the payload
 
 		trace_t trace;
-		NextBotTraceFilterIgnoreActors filter( NULL, COLLISION_GROUP_NONE );
+		NextBotTraceFilterIgnoreActors filter( nullptr, COLLISION_GROUP_NONE );
 
 		const int tryCount = 3;
 

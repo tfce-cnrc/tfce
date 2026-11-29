@@ -74,7 +74,7 @@ DECLARE_BUILD_FACTORY( CTFFreezePanelHealth );
 
 //-----------------------------------------------------------------------------
 
-CTFFreezePanel *CTFFreezePanel::s_pFreezePanel = NULL;
+CTFFreezePanel *CTFFreezePanel::s_pFreezePanel = nullptr;
 
 //-----------------------------------------------------------------------------
 
@@ -87,7 +87,7 @@ CTFFreezePanel *CTFFreezePanel::Instance()
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CTFFreezePanel::CTFFreezePanel( const char *pElementName )
-	: EditablePanel( NULL, "FreezePanel" ), CHudElement( pElementName )
+	: EditablePanel( nullptr, "FreezePanel" ), CHudElement( pElementName )
 {
 	AssertMsg( !s_pFreezePanel, "There can be only one." );
 	s_pFreezePanel = this;
@@ -257,7 +257,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 #if defined( REPLAY_ENABLED )
 		// If Replay is enabled on the server, show the replay download reminder.  If GetPendingReplay()
 		// returns NULL, we know we've already saved the replay.
-		CReplay *pCurLifeReplay = ( g_pReplayManager ) ? g_pReplayManager->GetReplayForCurrentLife() : NULL;
+		CReplay *pCurLifeReplay = ( g_pReplayManager ) ? g_pReplayManager->GetReplayForCurrentLife() : nullptr;
 		if ( g_pReplay->IsRecording() && ( pCurLifeReplay && !pCurLifeReplay->m_bRequestedByUser && !pCurLifeReplay->m_bSaved ) )
 		{
 			ShowSaveReplayPanelIn( 1.25 );
@@ -294,7 +294,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 		// Get the entity who killed us
 		m_iKillerIndex = event->GetInt( "killer" );
 		C_BaseEntity *pKiller =  ClientEntityList().GetBaseEntity( m_iKillerIndex );
-		CTFPlayer *pTFPlayerKiller = NULL;
+		CTFPlayer *pTFPlayerKiller = nullptr;
 		if ( pKiller )
 		{
 			if ( pKiller->IsPlayer() )
@@ -442,7 +442,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 				else
 				{
 					// If our killer is using an item, display its stats.
-					CTFWeaponBase *pWeapon = pTFPlayerKiller ? pTFPlayerKiller->GetActiveTFWeapon() : NULL;
+					CTFWeaponBase *pWeapon = pTFPlayerKiller ? pTFPlayerKiller->GetActiveTFWeapon() : nullptr;
 					bool bShowItem = false;
 					if ( pWeapon )
 					{
@@ -536,7 +536,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 					m_pBasePanel->SetDialogVariable( "objectkiller", wszLocalized );
 				}
 			}
-			else if ( dynamic_cast< C_HeadlessHatman * >( pKiller ) != NULL )
+			else if ( dynamic_cast< C_HeadlessHatman * >( pKiller ) != nullptr )
 			{
 				m_pBasePanel->SetDialogVariable( "killername", g_pVGuiLocalize->Find( "#TF_HALLOWEEN_BOSS_DEATHCAM_NAME" ) );
 
@@ -545,7 +545,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 					m_pAvatar->SetVisible( false );
 				}
 			}
-			else if ( dynamic_cast< C_EyeballBoss * >( pKiller ) != NULL )
+			else if ( dynamic_cast< C_EyeballBoss * >( pKiller ) != nullptr )
 			{
 				m_pBasePanel->SetDialogVariable( "killername", g_pVGuiLocalize->Find( "#TF_HALLOWEEN_EYEBALL_BOSS_DEATHCAM_NAME" ) );
 
@@ -554,7 +554,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 					m_pAvatar->SetVisible( false );
 				}
 			}
-			else if ( dynamic_cast< C_Merasmus * >( pKiller ) != NULL )
+			else if ( dynamic_cast< C_Merasmus * >( pKiller ) != nullptr )
 			{
 				m_pBasePanel->SetDialogVariable( "killername", g_pVGuiLocalize->Find( "#TF_HALLOWEEN_MERASMUS_DEATHCAM_NAME" ) );
 
@@ -598,7 +598,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 		
 		// see if we should show nemesis panel
 		bool bAdvice = false;
-		const wchar_t *pchNemesisText = NULL;
+		const wchar_t *pchNemesisText = nullptr;
 		switch ( m_iShowNemesisPanel )
 		{
 		case SHOW_NO_NEMESIS:
@@ -658,7 +658,7 @@ void CTFFreezePanel::FireGameEvent( IGameEvent * event )
 			}
 		}
 
-		ShowNemesisPanel( pchNemesisText != NULL );
+		ShowNemesisPanel( pchNemesisText != nullptr );
 		m_iShowNemesisPanel = SHOW_NO_NEMESIS;
 	}
 }
@@ -720,7 +720,7 @@ CTFFreezePanelCallout *CTFFreezePanel::TestAndAddCallout( Vector &origin, Vector
 					{
 						// Verify that we have LOS to the gib
 						trace_t	tr;
-						UTIL_TraceLine( origin, MainViewOrigin(), MASK_OPAQUE, NULL, COLLISION_GROUP_NONE, &tr );
+						UTIL_TraceLine( origin, MainViewOrigin(), MASK_OPAQUE, nullptr, COLLISION_GROUP_NONE, &tr );
 						bClear = ( tr.fraction >= 1.0f );
 					}
 
@@ -739,7 +739,7 @@ CTFFreezePanelCallout *CTFFreezePanel::TestAndAddCallout( Vector &origin, Vector
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -757,7 +757,7 @@ void CTFFreezePanel::UpdateCallout( void )
 	if ( (!pGibList || pGibList->Count() == 0) && !pRagdoll )
 		return;
 
-	if ( m_pFreezePanelBG == NULL )
+	if ( m_pFreezePanelBG == nullptr )
 		return;
 
 	// Precalc the vectors of the freezepanel & statpanel
@@ -987,7 +987,7 @@ void CTFFreezePanel::ShowSnapshotPanel( bool bShow )
 
 	const char *key = engine->Key_LookupBinding( "screenshot" );
 
-	if ( key == NULL || FStrEq( key, "(null)" ) )
+	if ( key == nullptr || FStrEq( key, "(null)" ) )
 	{
 		bShow = false;
 		key = " ";
@@ -1247,7 +1247,7 @@ void CTFFreezePanel::ShowNemesisPanel( bool bShow )
 //-----------------------------------------------------------------------------
 CTFFreezePanelCallout::CTFFreezePanelCallout( Panel *parent, const char *name ) : EditablePanel(parent,name)
 {
-	m_pGibLabel = NULL;
+	m_pGibLabel = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1268,7 +1268,7 @@ const char *pszCalloutGibNames[] =
 	"#Callout_Foot",
 	"#Callout_Hand",
 	"#Callout_Torso",
-	NULL,	// Random
+	nullptr,	// Random
 };
 const char *pszCalloutRandomGibNames[] =
 {

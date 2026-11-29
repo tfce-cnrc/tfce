@@ -32,7 +32,7 @@ float CollateAttributeValues( const CEconItemAttributeDefinition *pAttrDef1, con
 //  and asserts the return value is == to dynamic_cast< IHasAttributes * >( pEntity ).
 inline IHasAttributes *GetAttribInterface( CBaseEntity *pEntity )
 {
-	IHasAttributes *pAttribInterface = pEntity ? pEntity->GetHasAttributesInterfacePtr() : NULL;
+	IHasAttributes *pAttribInterface = pEntity ? pEntity->GetHasAttributesInterfacePtr() : nullptr;
 	// If this assert hits it most likely means that m_pAttribInterface has not been set
 	//  in the leaf class constructor for this object. See CTFPlayer::CTFPlayer() for an
 	//  example.
@@ -103,21 +103,21 @@ public:
 
 	//--------------------------------------------------------
 	// Attribute hook. Use the CALL_ATTRIB_HOOK macros above.
-	template <class T> static T AttribHookValue( T TValue, const char *pszAttribHook, const CBaseEntity *pEntity, CUtlVector<CBaseEntity*> *pItemList = NULL, bool bIsGlobalConstString = false )
+	template <class T> static T AttribHookValue( T TValue, const char *pszAttribHook, const CBaseEntity *pEntity, CUtlVector<CBaseEntity*> *pItemList = nullptr, bool bIsGlobalConstString = false )
 	{
 		VPROF_BUDGET( "CAttributeManager::AttribHookValue", VPROF_BUDGETGROUP_ATTRIBUTES );
 
 		// Do we have a hook?
-		if ( pszAttribHook == NULL || pszAttribHook[0] == '\0' )
+		if ( pszAttribHook == nullptr || pszAttribHook[0] == '\0' )
 			return TValue;
 
 		// Verify that we have an entity, at least as "this"
-		if ( pEntity == NULL )
+		if ( pEntity == nullptr )
 			return TValue;
 
 		IHasAttributes *pAttribInterface = GetAttribInterface( (CBaseEntity*) pEntity );
 		AssertMsg( pAttribInterface, "If you hit this, you've probably got a hook incorrectly setup, because the entity it's hooking on doesn't know about attributes." );
-		if ( pAttribInterface == NULL )
+		if ( pAttribInterface == nullptr )
 			return TValue;
 
 		// Hook base attribute.
@@ -169,8 +169,8 @@ private:
 	int m_nCalls;
 
 public:
-	virtual float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL );
-	virtual string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL );
+	virtual float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = nullptr );
+	virtual string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = nullptr );
 
 	//--------------------------------------------------------
 	// Networking
@@ -203,8 +203,8 @@ private:
 	void	ClearCache();
 	int		GetGlobalCacheVersion() const;
 
-	virtual float	ApplyAttributeFloatWrapper( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook, CUtlVector<CBaseEntity*> *pItemList = NULL );
-	virtual string_t ApplyAttributeStringWrapper( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook, CUtlVector<CBaseEntity*> *pItemList = NULL );
+	virtual float	ApplyAttributeFloatWrapper( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook, CUtlVector<CBaseEntity*> *pItemList = nullptr );
+	virtual string_t ApplyAttributeStringWrapper( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook, CUtlVector<CBaseEntity*> *pItemList = nullptr );
 
 	// Cached attribute results
 	// We cache off requests for data, and wipe the cache whenever our providers change.
@@ -243,8 +243,8 @@ public:
 
 	//--------------------------------------------------------
 	// Attribute hook. Use the CALL_ATTRIB_HOOK macros above.
-	float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
-	string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
+	float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = nullptr ) OVERRIDE;
+	string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = nullptr ) OVERRIDE;
 
 	CEconItemView *GetItem( void ) { return &m_Item; }
 	const CEconItemView *GetItem( void ) const { return &m_Item; }
@@ -272,8 +272,8 @@ public:
 	DECLARE_CLASS( CAttributeContainerPlayer, CAttributeManager );
 	DECLARE_EMBEDDED_NETWORKVAR();
 
-	float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
-	string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = NULL ) OVERRIDE;
+	float	ApplyAttributeFloat( float flValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = nullptr ) OVERRIDE;
+	string_t	ApplyAttributeString( string_t iszValue, CBaseEntity *pInitiator, string_t iszAttribHook = NULL_STRING, CUtlVector<CBaseEntity*> *pItemList = nullptr ) OVERRIDE;
 
 	CBasePlayer*	GetPlayer( void ) { return m_hPlayer; }
 	void			SetPlayer( CBasePlayer *pPlayer ) { m_hPlayer = pPlayer; }

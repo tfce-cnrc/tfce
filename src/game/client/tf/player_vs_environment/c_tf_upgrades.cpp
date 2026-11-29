@@ -58,7 +58,7 @@ CUpgradeBuyPanel::CUpgradeBuyPanel( Panel *parent, const char *panelName ) : Bas
 	m_pIncrementButton = new CImageButton( this, "IncrementButton" );
 	m_pDecrementButton = new CImageButton( this, "DecrementButton" );
 
-	m_pSkillTreeButtonKVs = NULL;
+	m_pSkillTreeButtonKVs = nullptr;
 
 	m_nPurchases = 0;
 
@@ -73,7 +73,7 @@ CUpgradeBuyPanel::~CUpgradeBuyPanel()
 	if ( m_pSkillTreeButtonKVs )
 	{
 		m_pSkillTreeButtonKVs->deleteThis();
-		m_pSkillTreeButtonKVs = NULL;
+		m_pSkillTreeButtonKVs = nullptr;
 	}
 }
 
@@ -302,7 +302,7 @@ DECLARE_HUDELEMENT( CHudUpgradePanel );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudUpgradePanel::CHudUpgradePanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudUpgradePanel" )
+CHudUpgradePanel::CHudUpgradePanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudUpgradePanel" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -312,7 +312,7 @@ CHudUpgradePanel::CHudUpgradePanel( const char *pElementName ) : CHudElement( pE
 	RegisterForRenderGroup( "mid" );
 	RegisterForRenderGroup( "commentary" );
 
-	m_pItemModelPanelKVs = NULL;
+	m_pItemModelPanelKVs = nullptr;
 	m_bShowUpgradeMenu = false;
 	m_bCancelUpgrades = false;
 	m_bOpenLoadout = false;
@@ -324,13 +324,13 @@ CHudUpgradePanel::CHudUpgradePanel( const char *pElementName ) : CHudElement( pE
 	m_pSelectWeaponPanel = new vgui::EditablePanel( this, "SelectWeaponPanel" );
 	m_pTipPanel = new vgui::EditablePanel( this, "TipPanel" );
 
-	m_pUpgradeItemStatsLabel = NULL;
-	m_pPlayerUpgradeButton = NULL;
-	m_pActiveTabPanel = NULL;
-	m_pMouseOverTabPanel = NULL;
-	m_pMouseOverUpgradePanel = NULL;
-	m_pActiveUpgradeBuyPanel = NULL;
-	m_pPlayerRespecButton = NULL;
+	m_pUpgradeItemStatsLabel = nullptr;
+	m_pPlayerUpgradeButton = nullptr;
+	m_pActiveTabPanel = nullptr;
+	m_pMouseOverTabPanel = nullptr;
+	m_pMouseOverUpgradePanel = nullptr;
+	m_pActiveUpgradeBuyPanel = nullptr;
+	m_pPlayerRespecButton = nullptr;
 
 	m_nCurrency = 0;
 	m_nUpgradeActivity = 0;
@@ -342,7 +342,7 @@ CHudUpgradePanel::CHudUpgradePanel( const char *pElementName ) : CHudElement( pE
 	m_bNavButtonPressed = true;
 	m_bUsingController = false;
 	m_bInspectMode = false;
-	m_hPlayer = NULL;
+	m_hPlayer = nullptr;
 
 	ListenForGameEvent( "player_currency_changed" );
 	ListenForGameEvent( "game_newmap" );
@@ -362,7 +362,7 @@ CHudUpgradePanel::~CHudUpgradePanel()
 	if ( m_pItemModelPanelKVs )
 	{
 		m_pItemModelPanelKVs->deleteThis();
-		m_pItemModelPanelKVs = NULL;
+		m_pItemModelPanelKVs = nullptr;
 	}
 }
 
@@ -427,7 +427,7 @@ void CHudUpgradePanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 	{
 		m_pPlayerRespecButton->AddActionSignalTarget( this );
 	}
-	m_pActiveUpgradeBuyPanel = NULL;
+	m_pActiveUpgradeBuyPanel = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -517,7 +517,7 @@ void CHudUpgradePanel::SetActive( bool bActive )
 		// Reset our upgrade activity
 		m_nUpgradeActivity = 0;
 
-		m_pActiveUpgradeBuyPanel = NULL;
+		m_pActiveUpgradeBuyPanel = nullptr;
 		m_bNavUpDownPressed = true;
 		m_bNavLeftRightPressed = true;
 		m_bNavButtonPressed = true;
@@ -890,7 +890,7 @@ void CHudUpgradePanel::CreateItemModelPanel( int iLoadoutSlot )
 	if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS )
 		return;
 
-	CItemModelPanel *pItemPanel = NULL;
+	CItemModelPanel *pItemPanel = nullptr;
 
 	if ( m_iVisibleItemPanels < m_pItemPanels.Count() )
 	{
@@ -921,7 +921,7 @@ void CHudUpgradePanel::CreateItemModelPanel( int iLoadoutSlot )
 	// the dynamic attributes that have already been purchases and attached.
 	CEconItemView *pCurItemData = CTFPlayerSharedUtils::GetEconItemViewByLoadoutSlot( m_hPlayer, iLoadoutSlot );
 	pItemPanel->SetItem( pCurItemData );
-	pItemPanel->SetGreyedOut( NULL );
+	pItemPanel->SetGreyedOut( nullptr );
 
 	bool bVisible = pCurItemData && pCurItemData->IsValid();
 	if ( iLoadoutSlot == LOADOUT_POSITION_ACTION && ( !bVisible || !dynamic_cast< CTFPowerupBottle* >( m_hPlayer->GetEquippedWearableForLoadoutSlot( LOADOUT_POSITION_ACTION ) ) ) )
@@ -1029,7 +1029,7 @@ void CHudUpgradePanel::UpgradeItemInSlot( int iSlot )
 
 			if ( m_iWeaponSlotBeingUpgraded == pItemSlotBuyPanel->nSlot )
 			{
-				m_pActiveUpgradeBuyPanel = pItemSlotBuyPanel->upgradeBuyPanels.Count() > 0 ? pItemSlotBuyPanel->upgradeBuyPanels[ 0 ] : NULL;
+				m_pActiveUpgradeBuyPanel = pItemSlotBuyPanel->upgradeBuyPanels.Count() > 0 ? pItemSlotBuyPanel->upgradeBuyPanels[ 0 ] : nullptr;
 
 				FOR_EACH_VEC( pItemSlotBuyPanel->upgradeBuyPanels, i )
 				{
@@ -1317,7 +1317,7 @@ void CHudUpgradePanel::UpdateJoystickControls( void )
 			{
 				OnCommand( VarArgs( "mvm_upgrade%03d_%i", m_pActiveUpgradeBuyPanel->m_nUpgradeIndex, m_pActiveUpgradeBuyPanel->m_nPrice ) );
 			}
-			else if ( m_iWeaponSlotBeingUpgraded == LOADOUT_POSITION_ACTION && GetLocalPlayerBottleFromInventory() != NULL )
+			else if ( m_iWeaponSlotBeingUpgraded == LOADOUT_POSITION_ACTION && GetLocalPlayerBottleFromInventory() != nullptr )
 			{
 				OnCommand( "quick_equip_bottle" );
 			}
@@ -1406,7 +1406,7 @@ void CHudUpgradePanel::UpdateHighlights( void )
 			if ( !( bIsUpgradeButton || bIsPlayerUpgradeButton ) )
 			{
 				// It's not mousing over any of the buttons
-				pTabPanel = NULL;
+				pTabPanel = nullptr;
 
 				// If the player hasn't discovered tabs, cycle the highlight
 				if ( !m_bHighlightedTab )
@@ -1570,7 +1570,7 @@ void CHudUpgradePanel::UpdateButtonStates( int nCurrentMoney, int nUpgrade /*= 0
 			{
 				bHideBottleHintText = false;
 
-				bool bHasBottle = ( GetLocalPlayerBottleFromInventory() != NULL );
+				bool bHasBottle = ( GetLocalPlayerBottleFromInventory() != nullptr );
 
 				wchar_t wszFinalLabel[ 512 ] = L"";
 				const wchar_t *pLocalized = g_pVGuiLocalize->Find( bHasBottle ? "#TF_PVE_Unequipped_Powerup_Bottle" : "#TF_PVE_No_Powerup_Bottle" );
@@ -1714,7 +1714,7 @@ void CHudUpgradePanel::UpdateItemStatsLabel( void )
 	}
 	
 	attrIt.SortAttributes();
-	attrIt.Finalize( NULL, &itemDesc, GLocalizationProvider() );
+	attrIt.Finalize( nullptr, &itemDesc, GLocalizationProvider() );
 
 	int iOutputAttributeLineCount = 0;
 	for ( unsigned int i = 0; i < itemDesc.GetLineCount(); i++ )
@@ -1820,7 +1820,7 @@ CEconItemView* CHudUpgradePanel::GetLocalPlayerBottleFromInventory( void )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 bool CHudUpgradePanel::QuickEquipBottle( void )
@@ -1853,7 +1853,7 @@ bool CHudUpgradePanel::QuickEquipBottle( void )
 	m_bCancelUpgrades = true;
 	m_bOpenLoadout = false;
 	m_bInspectMode = false;
-	m_hPlayer = NULL;
+	m_hPlayer = nullptr;
 
 	TFInventoryManager()->EquipItemInLoadout( nClass, LOADOUT_POSITION_ACTION, iItemId );
 
@@ -1881,7 +1881,7 @@ void CHudUpgradePanel::OnCommand( const char *command )
 		m_bCancelUpgrades = true;
 		m_bOpenLoadout = false;
 		m_bInspectMode = false;
-		m_hPlayer = NULL;
+		m_hPlayer = nullptr;
 		return;
 	}
 	else if ( !Q_stricmp( command, "next" ) )

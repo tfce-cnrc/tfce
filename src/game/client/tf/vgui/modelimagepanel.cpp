@@ -22,8 +22,8 @@ DECLARE_BUILD_FACTORY( CModelImagePanel );
 CModelImagePanel::CModelImagePanel( vgui::Panel *pParent, const char *pName )
 	: BaseClass( pParent, pName )
 {
-	m_pCachedIcon = NULL;
-	m_pCachedMaterial = NULL;
+	m_pCachedIcon = nullptr;
+	m_pCachedMaterial = nullptr;
 	m_iCachedTextureID = -1;
 }
 
@@ -60,7 +60,7 @@ void CModelImagePanel::Paint()
 		// waiting for async copy to finish
 		if ( s_hModelImageLockPanel->m_pCachedIcon && s_hModelImageLockPanel->m_pCachedIcon->GetTexture() )
 		{
-			s_hModelImageLockPanel = NULL;
+			s_hModelImageLockPanel = nullptr;
 		}
 	}
 
@@ -158,7 +158,7 @@ void CModelImagePanel::Paint()
 		ITexture* resTexture = materials->FindTexture( buffer, TEXTURE_GROUP_RUNTIME_COMPOSITE, false, 0 );
 		if ( resTexture && resTexture->IsError() == false )
 		{
-			m_pCachedIcon->OnAsyncCreateComplete( resTexture, NULL );
+			m_pCachedIcon->OnAsyncCreateComplete( resTexture, nullptr );
 		}
 	}
 	else
@@ -167,7 +167,7 @@ void CModelImagePanel::Paint()
 		ITexture *pRenderTarget = g_pMaterialSystem->FindTexture( g_pszModelImagePanelRTName, TEXTURE_GROUP_RENDER_TARGET );
 		if ( pRenderTarget )
 		{
-			pRenderContext->AsyncCreateTextureFromRenderTarget( pRenderTarget, buffer, IMAGE_FORMAT_RGBA8888, false, TEXTUREFLAGS_IMMEDIATE_CLEANUP, m_pCachedIcon, NULL );
+			pRenderContext->AsyncCreateTextureFromRenderTarget( pRenderTarget, buffer, IMAGE_FORMAT_RGBA8888, false, TEXTUREFLAGS_IMMEDIATE_CLEANUP, m_pCachedIcon, nullptr );
 			
 			// make this panel lock the render target
 			s_hModelImageLockPanel = this;

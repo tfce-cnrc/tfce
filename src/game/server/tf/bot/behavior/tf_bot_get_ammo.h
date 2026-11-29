@@ -18,7 +18,7 @@ public:
 	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;
 	ActionResult< CTFBot >	Update( CTFBot *me, float interval ) override;
 
-	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CTFBot > OnContact( CTFBot *me, CBaseEntity *other, CGameTrace *result = nullptr ) override;
 
 	EventDesiredResult< CTFBot > OnStuck( CTFBot *me ) override;
 	EventDesiredResult< CTFBot > OnMoveToSuccess( CTFBot *me, const Path *path ) override;

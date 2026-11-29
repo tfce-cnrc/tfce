@@ -63,7 +63,7 @@ void CTFTeamSpawn::Activate( void )
 	Vector maxs = VEC_HULL_MAX;
 
 	trace_t trace;
-	UTIL_TraceHull( GetAbsOrigin(), GetAbsOrigin(), mins, maxs, MASK_PLAYERSOLID, NULL, COLLISION_GROUP_PLAYER_MOVEMENT, &trace );
+	UTIL_TraceHull( GetAbsOrigin(), GetAbsOrigin(), mins, maxs, MASK_PLAYERSOLID, nullptr, COLLISION_GROUP_PLAYER_MOVEMENT, &trace );
 	bool bClear = ( trace.fraction == 1 && trace.allsolid != 1 && (trace.startsolid != 1) );
 	if ( !bClear )
 	{
@@ -124,7 +124,7 @@ int CTFTeamSpawn::DrawDebugTextOverlays(void)
 		Vector vTestMaxs = GetAbsOrigin() + maxs;
 
 		// First test the starting origin.
-		if ( UTIL_IsSpaceEmpty( NULL, vTestMins, vTestMaxs ) )
+		if ( UTIL_IsSpaceEmpty( nullptr, vTestMins, vTestMaxs ) )
 		{
 			NDebugOverlay::Box( GetAbsOrigin(), mins, maxs, teamcolor.r, teamcolor.g, teamcolor.b, teamcolor.a, 0.1);
 		}
@@ -149,7 +149,7 @@ void CTFTeamSpawn::InputRoundSpawn( inputdata_t &input )
 	if ( m_iszControlPointName != NULL_STRING )
 	{
 		// We need to re-find our control point, because they're recreated over round restarts
-		m_hControlPoint = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( NULL, m_iszControlPointName ) );
+		m_hControlPoint = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( nullptr, m_iszControlPointName ) );
 		if ( !m_hControlPoint )
 		{
 			Warning("%s failed to find control point named '%s'\n", GetClassname(), STRING(m_iszControlPointName) );
@@ -159,7 +159,7 @@ void CTFTeamSpawn::InputRoundSpawn( inputdata_t &input )
 	if ( m_iszRoundBlueSpawn != NULL_STRING )
 	{
 		// We need to re-find our control point round, because they're recreated over round restarts
-		m_hRoundBlueSpawn = dynamic_cast<CTeamControlPointRound*>( gEntList.FindEntityByName( NULL, m_iszRoundBlueSpawn ) );
+		m_hRoundBlueSpawn = dynamic_cast<CTeamControlPointRound*>( gEntList.FindEntityByName( nullptr, m_iszRoundBlueSpawn ) );
 		if ( !m_hRoundBlueSpawn )
 		{
 			Warning("%s failed to find control point round named '%s'\n", GetClassname(), STRING(m_iszRoundBlueSpawn) );
@@ -169,7 +169,7 @@ void CTFTeamSpawn::InputRoundSpawn( inputdata_t &input )
 	if ( m_iszRoundRedSpawn != NULL_STRING )
 	{
 		// We need to re-find our control point round, because they're recreated over round restarts
-		m_hRoundRedSpawn = dynamic_cast<CTeamControlPointRound*>( gEntList.FindEntityByName( NULL, m_iszRoundRedSpawn ) );
+		m_hRoundRedSpawn = dynamic_cast<CTeamControlPointRound*>( gEntList.FindEntityByName( nullptr, m_iszRoundRedSpawn ) );
 		if ( !m_hRoundRedSpawn )
 		{
 			Warning("%s failed to find control point round named '%s'\n", GetClassname(), STRING(m_iszRoundRedSpawn) );

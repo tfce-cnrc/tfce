@@ -249,8 +249,8 @@ struct GeneratePolyhedronFromPlanes_UnorderedPointLL //an unordered collection o
 
 CPolyhedron *ClipPolyhedron( const CPolyhedron *pExistingPolyhedron, const float *pOutwardFacingPlanes, int iPlaneCount, float fOnPlaneEpsilon, bool bUseTemporaryMemory )
 {
-	if( pExistingPolyhedron == NULL )
-		return NULL;
+	if( pExistingPolyhedron == nullptr )
+		return nullptr;
 
 	AssertMsg( (pExistingPolyhedron->iVertexCount >= 3) && (pExistingPolyhedron->iPolygonCount >= 2), "Polyhedron doesn't meet absolute minimum spec" );
 
@@ -282,7 +282,7 @@ CPolyhedron *ClipPolyhedron( const CPolyhedron *pExistingPolyhedron, const float
 			if( iLiveCount == 0 )
 			{
 				//all points are dead or on the plane, so the polyhedron is dead
-				return NULL;
+				return nullptr;
 			}
 
 			if( iDeadCount != 0 )
@@ -340,7 +340,7 @@ CPolyhedron *ClipPolyhedron( const CPolyhedron *pExistingPolyhedron, const float
 	for( int i = 0; i != pExistingPolyhedron->iVertexCount; ++i )
 	{
 		pStartPoints[i].ptPosition = pExistingPolyhedron->pVertices[i];
-		pStartPoints[i].pConnectedLines = NULL; //we won't be circular linking until later
+		pStartPoints[i].pConnectedLines = nullptr; //we won't be circular linking until later
 	}
 
 	//setup lines and interlink to points (line links are not yet circularly linked, and are unordered)
@@ -449,7 +449,7 @@ CPolyhedron *ClipPolyhedron( const CPolyhedron *pExistingPolyhedron, const float
 
 	//setup point collection
 	{
-		pPoints[0].pPrev = NULL;
+		pPoints[0].pPrev = nullptr;
 		pPoints[0].pPoint = &pStartPoints[0];
 		pPoints[0].pNext = &pPoints[1];
 		int iLastPoint = pExistingPolyhedron->iVertexCount - 1;
@@ -461,12 +461,12 @@ CPolyhedron *ClipPolyhedron( const CPolyhedron *pExistingPolyhedron, const float
 		}
 		pPoints[iLastPoint].pPrev = &pPoints[iLastPoint - 1];
 		pPoints[iLastPoint].pPoint = &pStartPoints[iLastPoint];
-		pPoints[iLastPoint].pNext = NULL;
+		pPoints[iLastPoint].pNext = nullptr;
 	}
 
 	//setup line collection
 	{
-		pLines[0].pPrev = NULL;
+		pLines[0].pPrev = nullptr;
 		pLines[0].pLine = &pStartLines[0];
 		pLines[0].pNext = &pLines[1];
 		int iLastLine = pExistingPolyhedron->iLineCount - 1;
@@ -478,12 +478,12 @@ CPolyhedron *ClipPolyhedron( const CPolyhedron *pExistingPolyhedron, const float
 		}
 		pLines[iLastLine].pPrev = &pLines[iLastLine - 1];
 		pLines[iLastLine].pLine = &pStartLines[iLastLine];
-		pLines[iLastLine].pNext = NULL;
+		pLines[iLastLine].pNext = nullptr;
 	}
 
 	//setup polygon collection
 	{
-		pPolygons[0].pPrev = NULL;
+		pPolygons[0].pPrev = nullptr;
 		pPolygons[0].pPolygon = &pStartPolygons[0];
 		pPolygons[0].pNext = &pPolygons[1];
 		int iLastPolygon = pExistingPolyhedron->iPolygonCount - 1;
@@ -495,7 +495,7 @@ CPolyhedron *ClipPolyhedron( const CPolyhedron *pExistingPolyhedron, const float
 		}
 		pPolygons[iLastPolygon].pPrev = &pPolygons[iLastPolygon - 1];
 		pPolygons[iLastPolygon].pPolygon = &pStartPolygons[iLastPolygon];
-		pPolygons[iLastPolygon].pNext = NULL;
+		pPolygons[iLastPolygon].pNext = nullptr;
 	}
 
 	return ClipLinkedGeometry( pPolygons, pLines, pPoints, pUsefulPlanes, iUsefulPlaneCount, fOnPlaneEpsilon, bUseTemporaryMemory );
@@ -523,7 +523,7 @@ Vector FindPointInPlanes( const float *pPlanes, int planeCount )
 bool FindConvexShapeLooseAABB( const float *pInwardFacingPlanes, int iPlaneCount, Vector *pAABBMins, Vector *pAABBMaxs ) //bounding box of the convex shape (subject to floating point error)
 {
 	//returns false if the AABB hasn't been set
-	if( pAABBMins == NULL && pAABBMaxs == NULL ) //no use in actually finding out what it is
+	if( pAABBMins == nullptr && pAABBMaxs == nullptr ) //no use in actually finding out what it is
 		return false;
 
 	struct FindConvexShapeAABB_Polygon_t
@@ -546,7 +546,7 @@ bool FindConvexShapeLooseAABB( const float *pInwardFacingPlanes, int iPlaneCount
 	
 
 	//vAABBMins = vAABBMaxs = FindPointInPlanes( pPlanes, iPlaneCount );
-	float *vertsIn = NULL; //we'll be allocating a new buffer for this with each new polygon, and moving it off to the polygon array
+	float *vertsIn = nullptr; //we'll be allocating a new buffer for this with each new polygon, and moving it off to the polygon array
 	float *vertsOut = (float *)stackalloc( (iPlaneCount + 4) * (sizeof( float ) * 3) ); //each plane will initially have 4 points in its polygon representation, and each plane clip has the possibility to add 1 point to the polygon
 	float *vertsSwap;
 
@@ -558,7 +558,7 @@ bool FindConvexShapeLooseAABB( const float *pInwardFacingPlanes, int iPlaneCount
 		Vector *pPlaneNormal = (Vector *)&pInwardFacingPlanes[i*4];
 		float fPlaneDist = pInwardFacingPlanes[(i*4) + 3];
 
-		if( vertsIn == NULL )
+		if( vertsIn == nullptr )
 			vertsIn = (float *)stackalloc( (iPlaneCount + 4) * (sizeof( float ) * 3) );
 
 		// Build a big-ass poly in this plane
@@ -587,7 +587,7 @@ bool FindConvexShapeLooseAABB( const float *pInwardFacingPlanes, int iPlaneCount
 
 		pPolygons[iPolyCount].iVertCount = vertCount;
 		pPolygons[iPolyCount].verts = vertsIn;
-		vertsIn = NULL;
+		vertsIn = nullptr;
 		++iPolyCount;
 	}
 
@@ -889,10 +889,10 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 
 
 	//Collections of dead pointers for reallocation, shouldn't be touched until the current loop iteration is done.
-	GeneratePolyhedronFromPlanes_UnorderedPointLL	*pDeadPointCollection = NULL;
-	GeneratePolyhedronFromPlanes_UnorderedLineLL	*pDeadLineCollection = NULL;
-	GeneratePolyhedronFromPlanes_UnorderedPolygonLL	*pDeadPolygonCollection = NULL;
-	GeneratePolyhedronFromPlanes_LineLL				*pDeadLineLinkCollection = NULL;
+	GeneratePolyhedronFromPlanes_UnorderedPointLL	*pDeadPointCollection = nullptr;
+	GeneratePolyhedronFromPlanes_UnorderedLineLL	*pDeadLineCollection = nullptr;
+	GeneratePolyhedronFromPlanes_UnorderedPolygonLL	*pDeadPolygonCollection = nullptr;
+	GeneratePolyhedronFromPlanes_LineLL				*pDeadLineLinkCollection = nullptr;
 
 
 	for( int iCurrentPlane = 0; iCurrentPlane != iPlaneCount; ++iCurrentPlane )
@@ -910,10 +910,10 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 		}
 		
 		//TODO: Move these pointers into a reallocation pool
-		pDeadPointCollection = NULL; 
-		pDeadLineCollection = NULL;
-		pDeadLineLinkCollection = NULL;
-		pDeadPolygonCollection = NULL;
+		pDeadPointCollection = nullptr; 
+		pDeadLineCollection = nullptr;
+		pDeadLineLinkCollection = nullptr;
+		pDeadPolygonCollection = nullptr;
 
 		Vector vNormal = *((Vector *)&pOutwardFacingPlanes[(iCurrentPlane * 4) + 0]);
 		/*double vNormalAsDouble[3];
@@ -1006,7 +1006,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 				DebugCutHistory.RemoveAll();
 #endif
 
-				return NULL; 
+				return nullptr; 
 			}
 
 			if( bAllPointsAlive )
@@ -1129,7 +1129,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 						if( pLineLink->pNext == pLineLink )
 						{
 							//this was the last line of the polygon, it's dead
-							pPolygon->pLines = NULL;
+							pPolygon->pLines = nullptr;
 						}
 						else
 						{
@@ -1153,7 +1153,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 						if( pLineLink->pNext == pLineLink )
 						{					
 							//this is the last line
-							pPoint->pConnectedLines = NULL;
+							pPoint->pConnectedLines = nullptr;
 							Assert( pPoint->planarity != POINT_ALIVE );
 							pPoint->planarity = POINT_DEAD; //in case it was merely POINT_ONPLANE before
 						}
@@ -1209,7 +1209,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 				GeneratePolyhedronFromPlanes_Polygon *pPolygon = pActivePolygonWalk->pPolygon;
 				GeneratePolyhedronFromPlanes_LineLL *pHeadLine = pPolygon->pLines;
 
-				bool bDead = (pHeadLine == NULL) || (pHeadLine->pNext == pHeadLine);
+				bool bDead = (pHeadLine == nullptr) || (pHeadLine->pNext == pHeadLine);
 				if( !bDead )
 				{
 					//there's a rare case where a polygon can be almost entirely coplanar with the cut, it comes purely out of the land of imprecision
@@ -1324,7 +1324,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 						pAllPoints->pPrev = (GeneratePolyhedronFromPlanes_UnorderedPointLL *)stackalloc( sizeof( GeneratePolyhedronFromPlanes_UnorderedPointLL ) );
 						pAllPoints->pPrev->pNext = pAllPoints;
 						pAllPoints = pAllPoints->pPrev;
-						pAllPoints->pPrev = NULL;
+						pAllPoints->pPrev = nullptr;
 						pAllPoints->pPoint = pNewPoint;
 
 
@@ -1371,7 +1371,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 			// We'll then walk from polygon to polygon using line connections so that we can generate the new polygon in a clockwise manner.
 			GeneratePolyhedronFromPlanes_UnorderedPolygonLL *pActivePolygonWalk = pAllPolygons;
 
-			while( (pActivePolygonWalk != NULL) && (pActivePolygonWalk->pPolygon->bMissingASide == false) )
+			while( (pActivePolygonWalk != nullptr) && (pActivePolygonWalk->pPolygon->bMissingASide == false) )
 			{
 				pActivePolygonWalk = pActivePolygonWalk->pNext;
 			}
@@ -1411,7 +1411,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 			{
 				//apparently the plane was entirely through existing polygonal borders, extremely rare but it can happen with inefficient cutting planes
                 GeneratePolyhedronFromPlanes_UnorderedPointLL *pActivePointWalk = pAllPoints;
-				while( (pActivePointWalk != NULL) && (pActivePointWalk->pPoint->planarity != POINT_ONPLANE) )
+				while( (pActivePointWalk != nullptr) && (pActivePointWalk->pPoint->planarity != POINT_ONPLANE) )
 				{
 					pActivePointWalk = pActivePointWalk->pNext;
 				}
@@ -1441,12 +1441,12 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 				pAllPolygons->pPrev = (GeneratePolyhedronFromPlanes_UnorderedPolygonLL *)stackalloc( sizeof( GeneratePolyhedronFromPlanes_UnorderedPolygonLL ) );
 				pAllPolygons->pPrev->pNext = pAllPolygons;
 				pAllPolygons = pAllPolygons->pPrev;
-				pAllPolygons->pPrev = NULL;
+				pAllPolygons->pPrev = nullptr;
 				pAllPolygons->pPolygon = pNewPolygon;
 
 				pNewPolygon->bMissingASide = false; //technically missing all it's sides, but we're fixing it now
 				pNewPolygon->vSurfaceNormal = vNormal;
-				pNewPolygon->pLines = NULL;
+				pNewPolygon->pLines = nullptr;
 			}
 
 
@@ -1490,7 +1490,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 						pAllLines->pPrev = (GeneratePolyhedronFromPlanes_UnorderedLineLL *)stackalloc( sizeof( GeneratePolyhedronFromPlanes_UnorderedLineLL ) );
 						pAllLines->pPrev->pNext = pAllLines;
 						pAllLines = pAllLines->pPrev;
-						pAllLines->pPrev = NULL;
+						pAllLines->pPrev = nullptr;
 						pAllLines->pLine = pJoinLine;
 
 						pJoinLine->bAlive = false;
@@ -1557,7 +1557,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 
 					//Insert before the head line in the new polygon (at the end of the clockwise order)
 					{
-						if( pNewPolygon->pLines == NULL )
+						if( pNewPolygon->pLines == nullptr )
 						{
 							//this is the first line being added to the polygon
 							pNewPolygon->pLines = pPolygonLinks[0];
@@ -1625,7 +1625,7 @@ CPolyhedron *ClipLinkedGeometry( GeneratePolyhedronFromPlanes_UnorderedPolygonLL
 
 					//Insert before the head line in the new polygon (at the end of the clockwise order)
 					{
-						if( pNewPolygon->pLines == NULL )
+						if( pNewPolygon->pLines == nullptr )
 						{
 							//this is the first line being added to the polygon
 							pNewPolygon->pLines = pNewLineLink;
@@ -1772,7 +1772,7 @@ CPolyhedron *GeneratePolyhedronFromPlanes( const float *pOutwardFacingPlanes, in
 	//our first goal is to find the size of a cube big enough to encapsulate all points that will be in the final polyhedron
 	Vector vAABBMins, vAABBMaxs;
 	if( FindConvexShapeLooseAABB( pFlippedPlanes, iPlaneCount, &vAABBMins, &vAABBMaxs ) == false )
-		return NULL; //no shape to work with apparently
+		return nullptr; //no shape to work with apparently
 
 	
 	//grow the bounding box to a larger size since it's probably inaccurate a bit
@@ -1874,7 +1874,7 @@ CPolyhedron *GeneratePolyhedronFromPlanes( const float *pOutwardFacingPlanes, in
 		{
 			StartingPolygonList[0].pPolygon = &StartingBoxPolygons[0];
 			StartingPolygonList[0].pNext = &StartingPolygonList[1];
-			StartingPolygonList[0].pPrev = NULL;
+			StartingPolygonList[0].pPrev = nullptr;
 
 			StartingPolygonList[1].pPolygon = &StartingBoxPolygons[1];
 			StartingPolygonList[1].pNext = &StartingPolygonList[2];
@@ -1893,7 +1893,7 @@ CPolyhedron *GeneratePolyhedronFromPlanes( const float *pOutwardFacingPlanes, in
 			StartingPolygonList[4].pPrev = &StartingPolygonList[3];
 
 			StartingPolygonList[5].pPolygon = &StartingBoxPolygons[5];
-			StartingPolygonList[5].pNext = NULL;
+			StartingPolygonList[5].pNext = nullptr;
 			StartingPolygonList[5].pPrev = &StartingPolygonList[4];
 		}
 
@@ -1902,7 +1902,7 @@ CPolyhedron *GeneratePolyhedronFromPlanes( const float *pOutwardFacingPlanes, in
 		{
 			StartingLineList[0].pLine = &StartingBoxLines[0];
 			StartingLineList[0].pNext = &StartingLineList[1];
-			StartingLineList[0].pPrev = NULL;
+			StartingLineList[0].pPrev = nullptr;
 
 			StartingLineList[1].pLine = &StartingBoxLines[1];
 			StartingLineList[1].pNext = &StartingLineList[2];
@@ -1945,14 +1945,14 @@ CPolyhedron *GeneratePolyhedronFromPlanes( const float *pOutwardFacingPlanes, in
 			StartingLineList[10].pPrev = &StartingLineList[9];
 
 			StartingLineList[11].pLine = &StartingBoxLines[11];
-			StartingLineList[11].pNext = NULL;
+			StartingLineList[11].pNext = nullptr;
 			StartingLineList[11].pPrev = &StartingLineList[10];
 		}
 
 		{
 			StartingPointList[0].pPoint = &StartingBoxPoints[0];
 			StartingPointList[0].pNext = &StartingPointList[1];
-			StartingPointList[0].pPrev = NULL;
+			StartingPointList[0].pPrev = nullptr;
 
 			StartingPointList[1].pPoint = &StartingBoxPoints[1];
 			StartingPointList[1].pNext = &StartingPointList[2];
@@ -1979,7 +1979,7 @@ CPolyhedron *GeneratePolyhedronFromPlanes( const float *pOutwardFacingPlanes, in
 			StartingPointList[6].pPrev = &StartingPointList[5];
 
 			StartingPointList[7].pPoint = &StartingBoxPoints[7];
-			StartingPointList[7].pNext = NULL;
+			StartingPointList[7].pNext = nullptr;
 			StartingPointList[7].pPrev = &StartingPointList[6];
 		}
 	}

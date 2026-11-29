@@ -61,7 +61,7 @@ void CTFItem::PickUp( CTFPlayer *pPlayer, bool bInvisible )
 void CTFItem::Drop( CTFPlayer *pPlayer, bool bVisible, bool bThrown /*= false*/, bool bMessage /*= true*/ )
 {
 	// Remove the item from the player's item inventory.
-	pPlayer->SetItem( NULL );
+	pPlayer->SetItem( nullptr );
 
 	// Make visible?
 	if ( bVisible )
@@ -76,8 +76,8 @@ void CTFItem::Drop( CTFPlayer *pPlayer, bool bVisible, bool bThrown /*= false*/,
 #endif
 
 	// Clear the parent.
-	SetParent( NULL );
-	SetOwnerEntity( NULL );
+	SetParent( nullptr );
+	SetOwnerEntity( nullptr );
 }
 
 #ifdef CLIENT_DLL

@@ -27,8 +27,8 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 CBuySubMenu::CBuySubMenu(vgui::Panel *parent, const char *name) : WizardSubPanel(parent, name)
 {
-	m_NextPanel = NULL;
-	m_pFirstButton = NULL;
+	m_NextPanel = nullptr;
+	m_pFirstButton = nullptr;
 	SetProportional(true);
 	
 	m_pPanel = new EditablePanel( this, "ItemInfo" );// info window about these items
@@ -92,7 +92,7 @@ CBuySubMenu* CBuySubMenu::CreateNewSubMenu()
 
 MouseOverPanelButton* CBuySubMenu::CreateNewMouseOverPanelButton(EditablePanel *panel)
 { 
-	return new MouseOverPanelButton(this, NULL, panel);
+	return new MouseOverPanelButton(this, nullptr, panel);
 }
 
 
@@ -152,10 +152,10 @@ void CBuySubMenu::DeleteSubPanels()
 	if ( m_NextPanel )
 	{
 		m_NextPanel->SetVisible( false );
-		m_NextPanel = NULL;
+		m_NextPanel = nullptr;
 	}
 
-	m_pFirstButton = NULL;
+	m_pFirstButton = nullptr;
 }
 
 //-----------------------------------------------------------------------------

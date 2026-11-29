@@ -39,9 +39,9 @@ C_TeamTrainWatcher::C_TeamTrainWatcher()
 	m_flRecedeTime = -1;
 
 #ifdef GLOWS_ENABLE
-	m_pGlowEffect = NULL;
-	m_hGlowEnt = NULL;
-	m_hOldGlowEnt = NULL;
+	m_pGlowEffect = nullptr;
+	m_hGlowEnt = nullptr;
+	m_hOldGlowEnt = nullptr;
 #endif // GLOWS_ENABLE
 }
 
@@ -61,11 +61,11 @@ C_TeamTrainWatcher::~C_TeamTrainWatcher()
 void C_TeamTrainWatcher::ClientThink()
 {
 #ifdef GLOWS_ENABLE
-	if ( IsDormant() || ( m_hGlowEnt.Get() == NULL ) )
+	if ( IsDormant() || ( m_hGlowEnt.Get() == nullptr ) )
 	{
 		DestroyGlowEffect();
-		m_hOldGlowEnt = NULL;
-		m_hGlowEnt = NULL;
+		m_hOldGlowEnt = nullptr;
+		m_hGlowEnt = nullptr;
 	}
 #endif // GLOWS_ENABLE
 }
@@ -99,7 +99,7 @@ void C_TeamTrainWatcher::DestroyGlowEffect( void )
 	if ( m_pGlowEffect )
 	{
 		delete m_pGlowEffect;
-		m_pGlowEffect = NULL;
+		m_pGlowEffect = nullptr;
 	}
 }
 #endif // GLOWS_ENABLE

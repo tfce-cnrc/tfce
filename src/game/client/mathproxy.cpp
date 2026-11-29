@@ -846,7 +846,7 @@ public:
 	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override { return true; }
 	void OnBind( void *pC_BaseEntity ) override {}
 	void Release( void ) override { delete this; }
-	IMaterial *GetMaterial() override { return NULL; }
+	IMaterial *GetMaterial() override { return nullptr; }
 };
 
 

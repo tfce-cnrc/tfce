@@ -35,7 +35,7 @@
 extern ConVar tf_mvm_respec_limit;
 extern ConVar tf_mvm_respec_credit_goal;
 
-static CMannVsMachineStats *g_pMVMStats = NULL;
+static CMannVsMachineStats *g_pMVMStats = nullptr;
 
 //-----------------------------------------------------------------------------
 #ifdef CLIENT_DLL
@@ -322,7 +322,7 @@ CMannVsMachineStats::CMannVsMachineStats()
 //-----------------------------------------------------------------------------
 CMannVsMachineStats::~CMannVsMachineStats()
 {
-	g_pMVMStats = NULL;
+	g_pMVMStats = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -804,7 +804,7 @@ void CMannVsMachineStats::SendUpgradesToPlayer( CTFPlayer *pTFPlayer, CUtlVector
 	CRecipientFilter filter;
 	filter.AddRecipient( pTFPlayer );
 
-	if ( upgrades == NULL )
+	if ( upgrades == nullptr )
 	{
 		UserMessageBegin( filter, "MVMLocalPlayerUpgradesClear" );
 		WRITE_BYTE( 0 );
@@ -915,7 +915,7 @@ CPlayerWaveSpendingStats *CMannVsMachineStats::GetSpending( int iWaveIndex, uint
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1071,7 +1071,7 @@ CPlayerWaveSpendingStats *CMannVsMachineStats::GetLocalSpending ( int iWaveIdx )
 		return GetSpending( iWaveIdx, steamId.ConvertToUint64() );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1151,7 +1151,7 @@ void CMannVsMachineStats::AddLocalPlayerUpgrade ( int iPlayerClass, item_definit
 int CMannVsMachineStats::GetLocalPlayerUpgradeSpending( int idxWave )
 {
 	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return 0;
 
 	CPlayerWaveSpendingStats *pStats = GetLocalSpending( idxWave );
@@ -1162,7 +1162,7 @@ int CMannVsMachineStats::GetLocalPlayerUpgradeSpending( int idxWave )
 int CMannVsMachineStats::GetLocalPlayerBottleSpending( int idxWave )
 {
 	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return 0;
 
 	CPlayerWaveSpendingStats *pStats = GetLocalSpending( idxWave );
@@ -1173,7 +1173,7 @@ int CMannVsMachineStats::GetLocalPlayerBottleSpending( int idxWave )
 int CMannVsMachineStats::GetLocalPlayerBuyBackSpending ( int idxWave )
 {
 	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return 0;
 
 	CPlayerWaveSpendingStats *pStats = GetLocalSpending( idxWave );

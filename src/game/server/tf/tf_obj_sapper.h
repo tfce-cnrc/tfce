@@ -47,7 +47,7 @@ public:
 	void	OnGoActive( void ) override;
 	bool			IsParentValid( void );
 
-	const char*		GetSapperModelName( SapperModel_t nModel, const char *pchModelName = NULL );
+	const char*		GetSapperModelName( SapperModel_t nModel, const char *pchModelName = nullptr );
 	const char*		GetSapperSoundName( void );
 
 	virtual void	SapperThink( void );

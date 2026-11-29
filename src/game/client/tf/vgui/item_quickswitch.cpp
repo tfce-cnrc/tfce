@@ -225,7 +225,7 @@ static ConCommand closequickswitch( "-quickswitch", IN_QuickSwitchUp );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CItemQuickSwitchPanel::CItemQuickSwitchPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "ItemQuickSwitchPanel" )
+CItemQuickSwitchPanel::CItemQuickSwitchPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "ItemQuickSwitchPanel" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -235,10 +235,10 @@ CItemQuickSwitchPanel::CItemQuickSwitchPanel( const char *pElementName ) : CHudE
 
 	m_pItemContainer = vgui::SETUP_PANEL( new vgui::EditablePanel( this, "itemcontainer" ) );
 	m_pItemContainerScroller = vgui::SETUP_PANEL( new vgui::ScrollableEditablePanel( this, m_pItemContainer, "itemcontainerscroller" ) );
-	m_pItemKV = NULL;
-	m_pWeaponLabel = NULL;
-	m_pEquipYourClassLabel = NULL;
-	m_pLoadoutPresetPanel = NULL;
+	m_pItemKV = nullptr;
+	m_pWeaponLabel = nullptr;
+	m_pEquipYourClassLabel = nullptr;
+	m_pLoadoutPresetPanel = nullptr;
 	m_iClass = TF_CLASS_UNDEFINED;
 	m_iSlot = 0;
 
@@ -255,7 +255,7 @@ CItemQuickSwitchPanel::~CItemQuickSwitchPanel()
 	if ( m_pItemKV )
 	{
 		m_pItemKV->deleteThis();
-		m_pItemKV = NULL;
+		m_pItemKV = nullptr;
 	}
 }
 
@@ -643,7 +643,7 @@ void CItemQuickSwitchPanel::UpdateModelPanels( void )
 
 	if ( !TFInventoryManager()->SlotContainsBaseItems( m_iSlot ) )
 	{
-		SetButtonToItem( iButton++, NULL );
+		SetButtonToItem( iButton++, nullptr );
 	}
 
 	if ( m_pNoItemsToEquipLabel )

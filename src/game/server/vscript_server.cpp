@@ -343,7 +343,7 @@ public:
 		if ( !pOutput )
 			return;
 
-		CEventAction *pAction = new CEventAction( NULL );
+		CEventAction *pAction = new CEventAction( nullptr );
 		pAction->m_iTarget = AllocPooledString( szTarget );
 		pAction->m_iTargetInput = AllocPooledString( szTargetInput );
 		pAction->m_iParameter = AllocPooledString( szParameter );
@@ -564,7 +564,7 @@ bool VScriptServerScriptErrorFunc( ScriptErrorLevel_t /*eLevel*/, const char *ps
 class CScriptEntityIterator : public IEntityFindFilter
 {
 public:
-	HSCRIPT First() { return Next(NULL); }
+	HSCRIPT First() { return Next(nullptr); }
 
 	HSCRIPT Next( HSCRIPT hStartEntity )
 	{
@@ -583,7 +583,7 @@ public:
 
 	HSCRIPT FindByName( HSCRIPT hStartEntity, const char *szName )
 	{
-		return ToHScript( gEntList.FindEntityByName( ToEnt( hStartEntity ), szName, NULL, NULL, NULL, this ) );
+		return ToHScript( gEntList.FindEntityByName( ToEnt( hStartEntity ), szName, nullptr, nullptr, nullptr, this ) );
 	}
 
 	HSCRIPT FindInSphere( HSCRIPT hStartEntity, const Vector &vecCenter, float flRadius )
@@ -603,12 +603,12 @@ public:
 
 	HSCRIPT FindByNameNearest( const char *szName, const Vector &vecSrc, float flRadius )
 	{
-		return ToHScript( gEntList.FindEntityByNameNearest( szName, vecSrc, flRadius, NULL, NULL, NULL, this ) );
+		return ToHScript( gEntList.FindEntityByNameNearest( szName, vecSrc, flRadius, nullptr, nullptr, nullptr, this ) );
 	}
 
 	HSCRIPT FindByNameWithin( HSCRIPT hStartEntity, const char *szName, const Vector &vecSrc, float flRadius )
 	{
-		return ToHScript( gEntList.FindEntityByNameWithin( ToEnt( hStartEntity ), szName, vecSrc, flRadius, NULL, NULL, NULL, this ) );
+		return ToHScript( gEntList.FindEntityByNameWithin( ToEnt( hStartEntity ), szName, vecSrc, flRadius, nullptr, nullptr, nullptr, this ) );
 	}
 
 	HSCRIPT FindByClassnameNearest( const char *szName, const Vector &vecSrc, float flRadius )
@@ -643,7 +643,7 @@ public:
 
 	CBaseEntity *GetFilterResult( void ) override
 	{
-		return NULL;
+		return nullptr;
 	}
 
 private:
@@ -720,7 +720,7 @@ void CVScriptGameEventListener::RunGameEventCallbacks( const char* szName, HSCRI
 
 	if ( m_RunGameEventCallbacksFunc )
 	{
-		g_pScriptVM->Call( m_RunGameEventCallbacksFunc, NULL, true, NULL, szName, params );
+		g_pScriptVM->Call( m_RunGameEventCallbacksFunc, nullptr, true, nullptr, szName, params );
 	}
 }
 
@@ -735,7 +735,7 @@ void CVScriptGameEventListener::RunScriptHookCallbacks( const char* szName, HSCR
 
 	if ( m_ScriptHookCallbacksFunc )
 	{
-		g_pScriptVM->Call( m_ScriptHookCallbacksFunc, NULL, true, NULL, szName, params );
+		g_pScriptVM->Call( m_ScriptHookCallbacksFunc, nullptr, true, nullptr, szName, params );
 	}
 }
 
@@ -746,7 +746,7 @@ void CVScriptGameEventListener::CollectGameEventCallbacksInScope( HSCRIPT scope 
 
 	if ( m_CollectGameEventCallbacksFunc )
 	{
-		g_pScriptVM->Call( m_CollectGameEventCallbacksFunc, NULL, true, NULL, scope );
+		g_pScriptVM->Call( m_CollectGameEventCallbacksFunc, nullptr, true, nullptr, scope );
 	}
 }
 
@@ -869,8 +869,8 @@ END_SCRIPTDESC();
 HSCRIPT CScriptKeyValues::ScriptFindKey( const char *pszName )
 {
 	KeyValues *pKeyValues = m_pKeyValues->FindKey(pszName);
-	if ( pKeyValues == NULL )
-		return NULL;
+	if ( pKeyValues == nullptr )
+		return nullptr;
 
 	CScriptKeyValues *pScriptKey = new CScriptKeyValues( pKeyValues );
 
@@ -882,8 +882,8 @@ HSCRIPT CScriptKeyValues::ScriptFindKey( const char *pszName )
 HSCRIPT CScriptKeyValues::ScriptGetFirstSubKey( void )
 {
 	KeyValues *pKeyValues = m_pKeyValues->GetFirstSubKey();
-	if ( pKeyValues == NULL )
-		return NULL;
+	if ( pKeyValues == nullptr )
+		return nullptr;
 
 	CScriptKeyValues *pScriptKey = new CScriptKeyValues( pKeyValues );
 
@@ -895,8 +895,8 @@ HSCRIPT CScriptKeyValues::ScriptGetFirstSubKey( void )
 HSCRIPT CScriptKeyValues::ScriptGetNextKey( void )
 {
 	KeyValues *pKeyValues = m_pKeyValues->GetNextKey();
-	if ( pKeyValues == NULL )
-		return NULL;
+	if ( pKeyValues == nullptr )
+		return nullptr;
 
 	CScriptKeyValues *pScriptKey = new CScriptKeyValues( pKeyValues );
 
@@ -938,7 +938,7 @@ bool CScriptKeyValues::ScriptGetKeyValueBool( const char *pszName )
 void CScriptKeyValues::ScriptReleaseKeyValues( )
 {
 	m_pKeyValues->deleteThis();
-	m_pKeyValues = NULL;
+	m_pKeyValues = nullptr;
 }
 
 
@@ -955,7 +955,7 @@ CScriptKeyValues::~CScriptKeyValues( )
 	{
 		m_pKeyValues->deleteThis();
 	}
-	m_pKeyValues = NULL;
+	m_pKeyValues = nullptr;
 }
 
 
@@ -1073,10 +1073,10 @@ HSCRIPT PlayerInstanceFromIndex( int idx )
 	CBasePlayer *pPlayer = UTIL_PlayerByIndex( idx );
 
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
 	if ( pPlayer->IsHLTV() )
-		return NULL;
+		return nullptr;
 
 	return ToHScript( pPlayer );
 }
@@ -1172,7 +1172,7 @@ QAngle RotateOrientation( QAngle posAngles, QAngle entAngles )
 }
 
 //-----------------------------------------------------------------------------
-static void ParseTable( CBaseEntity *pEntity, HSCRIPT spawn_table, const char *pKeyNameOverride = NULL )
+static void ParseTable( CBaseEntity *pEntity, HSCRIPT spawn_table, const char *pKeyNameOverride = nullptr )
 {
 	ScriptVariant_t vKey, vValue;
 	int nIter = 0;
@@ -1219,13 +1219,13 @@ static void ParseTable( CBaseEntity *pEntity, HSCRIPT spawn_table, const char *p
 static CBaseEntity *VScript_ParseEntity( const char *pszClassname, HSCRIPT hSpawnTable )
 {
 	if ( !pszClassname || !*pszClassname )
-		return NULL;
+		return nullptr;
 
 	CBaseEntity *pEntity = CreateEntityByName( pszClassname );
 	if ( !pEntity )
 	{
 		Warning( "Cannot spawn entity %s\n", pszClassname );
-		return NULL;
+		return nullptr;
 	}
 
 	ParseTable( pEntity, hSpawnTable );
@@ -1236,7 +1236,7 @@ static CBaseEntity *VScript_ParseEntity( const char *pszClassname, HSCRIPT hSpaw
 CBaseEntity *ScriptCreateEntityFromTable( const char *pszClassname, HSCRIPT hSpawnTable )
 {
 	if ( !pszClassname || !*pszClassname )
-		return NULL;
+		return nullptr;
 
 	CBaseEntity *pEntity = VScript_ParseEntity( pszClassname, hSpawnTable );
 
@@ -1247,11 +1247,11 @@ CBaseEntity *ScriptCreateEntityFromTable( const char *pszClassname, HSCRIPT hSpa
 static HSCRIPT Script_SpawnEntityFromTable( const char *pszName, HSCRIPT spawn_table )
 {
 	if ( !pszName || !*pszName )
-		return NULL;
+		return nullptr;
 
 	CBaseEntity *pEntity = ScriptCreateEntityFromTable( pszName, spawn_table );
 	if ( !pEntity )
-		return 0;
+		return nullptr;
 
 	pEntity->Precache();
 	DispatchSpawn( pEntity );
@@ -1279,7 +1279,7 @@ static bool Script_SpawnEntityGroupFromTable( HSCRIPT groupSpawnTables )
 
 		// Create the entity from the spawn table
 		CBaseEntity *pEntity = ScriptCreateEntityFromTable( vClassname, vSpawnTable );
-		if ( pEntity == NULL )
+		if ( pEntity == nullptr )
 		{
 			Msg( "Failed to spawn group entity %s\n", (const char *)vClassname );
 			continue;
@@ -1287,7 +1287,7 @@ static bool Script_SpawnEntityGroupFromTable( HSCRIPT groupSpawnTables )
 
 		pSpawnList[numEnts].m_hEntity = pEntity;
 		pSpawnList[numEnts].m_nDepth = 0;
-		pSpawnList[numEnts].m_pDeferredParent = NULL;
+		pSpawnList[numEnts].m_pDeferredParent = nullptr;
 		++numEnts;
 
  		g_pScriptVM->ReleaseValue( vKey );	
@@ -1356,7 +1356,7 @@ enum EScriptRecipientFilter
 
 typedef CPASAttenuationFilter CScriptRecipientFilter;
 
-void SetupScriptRecipientFilter( CScriptRecipientFilter& filter, EScriptRecipientFilter type, int nParam, Vector *pOrigin = NULL, CBaseEntity *pEntity = NULL, const char *pszSoundName = NULL )
+void SetupScriptRecipientFilter( CScriptRecipientFilter& filter, EScriptRecipientFilter type, int nParam, Vector *pOrigin = nullptr, CBaseEntity *pEntity = nullptr, const char *pszSoundName = nullptr )
 {
 	Vector vecOrigin = vec3_origin;
 	if ( pEntity )
@@ -1428,7 +1428,7 @@ static void Script_EmitSoundEx( HSCRIPT params )
 	if ( !params )
 		return;
 
-	CBaseEntity *pOutputEntity = NULL;
+	CBaseEntity *pOutputEntity = nullptr;
 
 	int nFilterParam = -1;
 	bool bSetOrigin = false;
@@ -1460,7 +1460,7 @@ static void Script_EmitSoundEx( HSCRIPT params )
 		return;
 
 	CScriptRecipientFilter filter;
-	SetupScriptRecipientFilter( filter, eFilter, nFilterParam, bSetOrigin ? &vecOriginCache : NULL, pOutputEntity, soundParams.m_pSoundName );
+	SetupScriptRecipientFilter( filter, eFilter, nFilterParam, bSetOrigin ? &vecOriginCache : nullptr, pOutputEntity, soundParams.m_pSoundName );
 
 	CBaseEntity::EmitSound( filter, pOutputEntity ? pOutputEntity->entindex() : -1, soundParams );
 }
@@ -1541,7 +1541,7 @@ static const Vector& Script_GetPhysVelocity( HSCRIPT hEnt )
 	{
 		static Vector vVel;
 		if (pEnt->VPhysicsGetObject())
-			pEnt->VPhysicsGetObject()->GetVelocity( &vVel, NULL );
+			pEnt->VPhysicsGetObject()->GetVelocity( &vVel, nullptr );
 		return vVel;
 	}
 	else
@@ -1559,7 +1559,7 @@ static const Vector& Script_GetPhysAngularVelocity( HSCRIPT hEnt )
 	if ( pEnt->GetMoveType() == MOVETYPE_VPHYSICS )
 	{
 		if (pEnt->VPhysicsGetObject())
-			pEnt->VPhysicsGetObject()->GetVelocity( NULL, &vAng );
+			pEnt->VPhysicsGetObject()->GetVelocity( nullptr, &vAng );
 	}
 	else
 	{
@@ -1589,7 +1589,7 @@ static void Script_Say( HSCRIPT srcEnt, const char *pszStr, bool bTeamOnly = fal
 	}
 	else
 	{
-		Host_Say( NULL, tmpArg, 0 );
+		Host_Say( nullptr, tmpArg, 0 );
 	}
 }
 
@@ -1607,7 +1607,7 @@ static void Script_AddThinkToEnt( HSCRIPT srcEnt, const char *pszThinkFunc )
 		pEntity->SetContextThink(&CBaseEntity::ScriptThink, gpGlobals->curtime + ref_script_think_interval.GetFloat(), "ScriptThink" );
 	}
 	else 
-		pEntity->SetContextThink(NULL, 0, "ScriptThink" );  		//pEntity->m_iszScriptThinkFunction = NULL_STRING;
+		pEntity->SetContextThink(nullptr, 0, "ScriptThink" );  		//pEntity->m_iszScriptThinkFunction = NULL_STRING;
 }
 
 static HSCRIPT Script_GetPlayerFromUserID( int userID )
@@ -1615,10 +1615,10 @@ static HSCRIPT Script_GetPlayerFromUserID( int userID )
 	CBasePlayer *pPlayer = UTIL_PlayerByUserId( userID );     // returns NULL if nonexistant
 	// DevMsg("p.s. id %d player %x is %s\n", userID, pPlayer, engine->IsUserIDInUse( userID ) ? "InUse" : "NotInUse" );
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
 	if ( pPlayer->IsHLTV() )
-		return NULL;
+		return nullptr;
 
 	return ToHScript( pPlayer );
 }
@@ -1703,29 +1703,29 @@ static const char *Script_FileToString( const char *pszFileName )
 	if ( !pszFileName || !*pszFileName )
 	{
 		Log_Warning( LOG_VScript, "Script_FileToString: NULL/empty file name\n" );
-		return NULL;
+		return nullptr;
 	}
 
 	if ( V_strstr( pszFileName, "..") )
 	{
 		Log_Warning( LOG_VScript, "FileToString() file name cannot contain '..'\n" );
-		return NULL;
+		return nullptr;
 	}
 
 	char szFilePath[MAX_PATH];
 	if ( !CreateAndValidateFileLocation( szFilePath, pszFileName ) )
-		return NULL;
+		return nullptr;
 
 	FileHandle_t hFile = g_pFullFileSystem->Open( szFilePath, "r", "DEFAULT_WRITE_PATH" );
 	if (hFile == FILESYSTEM_INVALID_HANDLE )
-		return NULL;
+		return nullptr;
 
 	g_pFullFileSystem->Seek( hFile, 0, FILESYSTEM_SEEK_TAIL );
 	uint iFLen = g_pFullFileSystem->Tell( hFile );
 	if ( iFLen > FILE_TO_STRING_BUF_SIZE )
 	{
 		Warning("File %s (from %s) is len %d too long for a ScriptFileRead\n", szFilePath, pszFileName, iFLen );
-		return NULL;
+		return nullptr;
 	}
 	g_pFullFileSystem->Seek( hFile, 0, FILESYSTEM_SEEK_HEAD );
 	uint rval = g_pFullFileSystem->Read( fileReadBuf, iFLen, hFile);
@@ -1764,7 +1764,7 @@ static bool Script_TraceLineEx( HSCRIPT hTable )
 	int coll = COLLISION_GROUP_NONE;
 	ScriptVariant_t rval;
 	Vector vStart, vEnd;
-	CBaseEntity *pIgnoreEnt = NULL;
+	CBaseEntity *pIgnoreEnt = nullptr;
 	bool bNoParams = false;
 
 	if (g_pScriptVM->GetValue( hTable, "start", &rval ) )
@@ -1803,7 +1803,7 @@ static bool Script_TraceHull( HSCRIPT hTable )
 	ScriptVariant_t rval;
 	Vector vStart, vEnd;
 	Vector vHullMin, vHullMax;
-	CBaseEntity* pIgnoreEnt = NULL;
+	CBaseEntity* pIgnoreEnt = nullptr;
 	bool bNoParams = false;
 
 	if (g_pScriptVM->GetValue( hTable, "start", &rval ) )
@@ -1882,7 +1882,7 @@ static void ScriptEmitAmbientSoundOn( const char *soundname, float volume, int s
 	if ( !pEntity )
 		return;
 
-	UTIL_EmitAmbientSound( pEntity->GetSoundSourceIndex(), pEntity->GetAbsOrigin(), soundname, volume, (soundlevel_t)soundlevel, 131, pitch, 0.0f, 0 );
+	UTIL_EmitAmbientSound( pEntity->GetSoundSourceIndex(), pEntity->GetAbsOrigin(), soundname, volume, (soundlevel_t)soundlevel, 131, pitch, 0.0f, nullptr );
 }
 
 static void ScriptStopAmbientSoundOn( const char *soundname, HSCRIPT entity )
@@ -1894,7 +1894,7 @@ static void ScriptStopAmbientSoundOn( const char *soundname, HSCRIPT entity )
 	if ( !pEntity )
 		return;
 
-	UTIL_EmitAmbientSound( pEntity->GetSoundSourceIndex(), pEntity->GetAbsOrigin(), soundname, 0.0f, SNDLVL_NONE, 4, 0, 0.0f, 0 );
+	UTIL_EmitAmbientSound( pEntity->GetSoundSourceIndex(), pEntity->GetAbsOrigin(), soundname, 0.0f, SNDLVL_NONE, 4, 0, 0.0f, nullptr );
 }
 
 static void Script_SetFakeClientConVarValue( HSCRIPT fakeclient, const char *cvar, const char *value )
@@ -2120,7 +2120,7 @@ static void ScriptSetSkyboxTexture( const char* pszSkyboxName )
 HSCRIPT CreateProp( const char *pszEntityName, const Vector &vOrigin, const char *pszModelName, int iAnim )
 {
 	if ( !pszEntityName || !*pszEntityName )
-		return NULL;
+		return nullptr;
 
 	CBaseAnimating *pBaseEntity = (CBaseAnimating *)CreateEntityByName( pszEntityName );
 	pBaseEntity->SetAbsOrigin( vOrigin );
@@ -2208,7 +2208,7 @@ bool VScriptServerInit()
 {
 	VMPROF_START
 
-	if( scriptmanager != NULL )
+	if( scriptmanager != nullptr )
 	{
 		ScriptLanguage_t scriptLanguage = SL_DEFAULT;
 
@@ -2236,7 +2236,7 @@ bool VScriptServerInit()
 		}
 		if( scriptLanguage != SL_NONE )
 		{
-			if ( g_pScriptVM == NULL )
+			if ( g_pScriptVM == nullptr )
 				g_pScriptVM = scriptmanager->CreateVM( scriptLanguage );
 
 			if ( ( script_attach_debugger_at_startup.GetBool() || CommandLine()->CheckParm( "-vscriptdebug" ) ) && g_pScriptVM )
@@ -3251,18 +3251,18 @@ REGISTER_SCRIPT_CONST_TABLE( Server )
 	{
 		Log_Msg( LOG_VScript, "\nVSCRIPT: Scripting is disabled.\n" );
 	}
-	g_pScriptVM = NULL;
+	g_pScriptVM = nullptr;
 	return false;
 }
 
 void VScriptServerTerm()
 {
-	if( g_pScriptVM != NULL )
+	if( g_pScriptVM != nullptr )
 	{
 		if( g_pScriptVM )
 		{
 			scriptmanager->DestroyVM( g_pScriptVM );
-			g_pScriptVM = NULL;
+			g_pScriptVM = nullptr;
 		}
 	}
 }
@@ -3287,7 +3287,7 @@ bool VScriptServerReplaceClosures( const char *pszScriptName, HSCRIPT hScope, bo
 		return false;
 	}
 
-	g_pScriptVM->Call( hReplaceClosuresFunc, NULL, true, NULL, hNewScript, hScope );
+	g_pScriptVM->Call( hReplaceClosuresFunc, nullptr, true, nullptr, hNewScript, hScope );
 	g_pScriptVM->ReleaseFunction( hReplaceClosuresFunc );
 	g_pScriptVM->ReleaseScript( hNewScript );
 	return true;
@@ -3309,7 +3309,7 @@ void VScriptServerToggleGameDebug()
 	HSCRIPT hFunction = g_pScriptVM->LookupFunction( pszFunction );
 	if ( !hFunction )
 		return;
-	g_pScriptVM->ExecuteFunction( hFunction, NULL, 0, NULL, NULL, true );
+	g_pScriptVM->ExecuteFunction( hFunction, nullptr, 0, nullptr, nullptr, true );
 	g_pScriptVM->ReleaseFunction( hFunction );
 }
 
@@ -3582,7 +3582,7 @@ CON_COMMAND_F( script_find, "Find a key in the VM ", FCVAR_CHEAT )
 	HSCRIPT hFunction = g_pScriptVM->LookupFunction( pszFunction );
 	if ( !hFunction )
 		return;
-	g_pScriptVM->Call( hFunction, NULL, true, NULL, args[1] );
+	g_pScriptVM->Call( hFunction, nullptr, true, nullptr, args[1] );
 	g_pScriptVM->ReleaseFunction( hFunction );
 }
 
@@ -3603,7 +3603,7 @@ CON_COMMAND( script_reload_code, "Execute a vscript file, replacing existing fun
 		return;
 	}
 
-	VScriptServerReplaceClosures( args[1], NULL, true );
+	VScriptServerReplaceClosures( args[1], nullptr, true );
 }
 
 CON_COMMAND( script_reload_entity_code, "Execute all of this entity's VScripts, replacing existing functions with the functions in the run scripts" )
@@ -3629,8 +3629,8 @@ CON_COMMAND( script_reload_entity_code, "Execute all of this entity's VScripts, 
 	if ( !pPlayer )
 		return;
 
-	CBaseEntity *pEntity = NULL;
-	while ( (pEntity = GetNextCommandEntity( pPlayer, pszTarget, pEntity )) != NULL )
+	CBaseEntity *pEntity = nullptr;
+	while ( (pEntity = GetNextCommandEntity( pPlayer, pszTarget, pEntity )) != nullptr )
 	{
 		if ( pEntity->m_ScriptScope.IsInitialized() && pEntity->m_iszVScripts != NULL_STRING )
 		{
@@ -3670,8 +3670,8 @@ CON_COMMAND( script_reload_think, "Execute an activation script, replacing exist
 	if ( !pPlayer )
 		return;
 
-	CBaseEntity *pEntity = NULL;
-	while ( (pEntity = GetNextCommandEntity( pPlayer, pszTarget, pEntity )) != NULL )
+	CBaseEntity *pEntity = nullptr;
+	while ( (pEntity = GetNextCommandEntity( pPlayer, pszTarget, pEntity )) != nullptr )
 	{
 		if ( pEntity->m_ScriptScope.IsInitialized() && pEntity->m_iszScriptThinkFunction != NULL_STRING )
 		{
@@ -3750,7 +3750,7 @@ public:
 	{
 		pSave->StartBlock();
 
-		int temp = g_pScriptVM != NULL;
+		int temp = g_pScriptVM != nullptr;
 		pSave->WriteInt( &temp );
 		if ( g_pScriptVM )
 		{
@@ -3886,7 +3886,7 @@ void *CBaseEntityScriptInstanceHelper::BindOnRead( HSCRIPT hInstance, void *pOld
 		pEnt->m_hScriptInstance = hInstance;
 		return pEnt;
 	}
-	return NULL;
+	return nullptr;
 }
 
 

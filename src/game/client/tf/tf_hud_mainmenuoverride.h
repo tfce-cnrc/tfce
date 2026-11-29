@@ -192,7 +192,7 @@ private:
 
 	bool m_bStabilizedInitialLayout;
 	bool m_bBackgroundUsesCharacterImages;
-	const char* m_pszForcedCharacterImage = NULL;
+	const char* m_pszForcedCharacterImage = nullptr;
 
 	CPanelAnimationVarAliasType( int, m_iButtonXOffset, "button_x_offset", "0", "proportional_int" );
 	CPanelAnimationVarAliasType( int, m_iButtonY, "button_y", "0", "proportional_int" );

@@ -74,35 +74,35 @@ inline bool ScriptVmStringFromVariant( ScriptVariant_t &varValue, char chScratch
 
 inline KeyValues * ScriptVmKeyValueFromVariant( IScriptVM *pVM, ScriptVariant_t &varValue )
 {
-	KeyValues *val = NULL;
+	KeyValues *val = nullptr;
 
 	switch ( varValue.GetType() )
 	{
 	case FIELD_INTEGER:
 		val = new KeyValues( "" );
-		val->SetInt( NULL, ( int ) varValue );
+		val->SetInt( nullptr, ( int ) varValue );
 		return val;
 	case FIELD_FLOAT:
 		val = new KeyValues( "" );
-		val->SetFloat( NULL, ( float ) varValue );
+		val->SetFloat( nullptr, ( float ) varValue );
 		return val;
 	case FIELD_BOOLEAN:
 		val = new KeyValues( "" );
-		val->SetInt( NULL, ( ( bool ) varValue ) ? 1 : 0 );
+		val->SetInt( nullptr, ( ( bool ) varValue ) ? 1 : 0 );
 		return val;
 	case FIELD_CHARACTER:
 		val = new KeyValues( "" );
-		val->SetString( NULL, CFmtStr( "%c", ( char ) varValue ) );
+		val->SetString( nullptr, CFmtStr( "%c", ( char ) varValue ) );
 		return val;
 	case FIELD_CSTRING:
 		val = new KeyValues( "" );
-		val->SetString( NULL, ( char const * ) varValue );
+		val->SetString( nullptr, ( char const * ) varValue );
 		return val;
 	case FIELD_HSCRIPT:
 		return ScriptTableToKeyValues( pVM, "", ( HSCRIPT ) varValue );
 	default:
 		Warning( "ScriptVmKeyValueFromVariant failed to unpack parameter variant type %d\n", varValue.GetType() );
-		return NULL;
+		return nullptr;
 	}
 }
 
@@ -150,7 +150,7 @@ inline KeyValues * ScriptTableToKeyValues( IScriptVM *pVM, char const *szName, H
 inline HSCRIPT ScriptTableFromKeyValues( IScriptVM *pVM, KeyValues *kv, HSCRIPT hTable )
 {
 	if ( !kv || !pVM )
-		return NULL;
+		return nullptr;
 
 	if ( hTable == INVALID_HSCRIPT )
 	{

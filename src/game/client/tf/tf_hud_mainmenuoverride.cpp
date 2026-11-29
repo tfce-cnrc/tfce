@@ -105,20 +105,20 @@ void PromptOrFireCommand( const char* pszCommand )
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( NULL, PANEL_MAINMENUOVERRIDE )
+CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( nullptr, PANEL_MAINMENUOVERRIDE )
 {
 	// We don't want the gameui to delete us, or things get messy
 	SetAutoDelete( false );
 	SetVisible( true );
 
-	m_pVRModeButton = NULL;
-	m_pVRModeBackground = NULL;
+	m_pVRModeButton = nullptr;
+	m_pVRModeBackground = nullptr;
 
-	m_pButtonKV = NULL;
-	m_pQuitButton = NULL;
-	m_pDisconnectButton = NULL;
-	m_pBackToReplaysButton = NULL;
-	m_pStoreHasNewItemsImage = NULL;
+	m_pButtonKV = nullptr;
+	m_pQuitButton = nullptr;
+	m_pDisconnectButton = nullptr;
+	m_pBackToReplaysButton = nullptr;
+	m_pStoreHasNewItemsImage = nullptr;
 
 	m_iNotiPanelWide = 0;
 
@@ -144,7 +144,7 @@ CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( 
 	ListenForGameEvent( "party_updated" );
 	ListenForGameEvent( "server_spawn" );
 
-	m_pNotificationsShowPanel = NULL;
+	m_pNotificationsShowPanel = nullptr;
 	m_pNotificationsPanel = new vgui::EditablePanel( this, "Notifications_Panel" );
 	m_pNotificationsControl = NotificationQueue_CreateMainMenuUIElement( m_pNotificationsPanel, "Notifications_Control" );
 	m_pNotificationsScroller = new vgui::ScrollableEditablePanel( m_pNotificationsPanel, m_pNotificationsControl, "Notifications_Scroller" );
@@ -183,7 +183,7 @@ CHudMainMenuOverride::~CHudMainMenuOverride( void )
 	if ( m_pButtonKV )
 	{
 		m_pButtonKV->deleteThis();
-		m_pButtonKV = NULL;
+		m_pButtonKV = nullptr;
 	}
 
 	// Stop Animation Sequences
@@ -295,10 +295,10 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 	SetProportional( true );
 
 	m_bBackgroundUsesCharacterImages = true;
-	m_pszForcedCharacterImage = NULL;
+	m_pszForcedCharacterImage = nullptr;
 
 	bool bHolidayActive = false;
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 	const char *pszHoliday = UTIL_GetActiveHolidayString();
 
 
@@ -343,7 +343,7 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 
 	RemoveAllMenuEntries();
 
-	LoadControlSettings( "resource/UI/MainMenuOverride.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/MainMenuOverride.res", nullptr, nullptr, pConditions );
 
 	BaseClass::ApplySchemeSettings( vgui::scheme()->GetIScheme(pScheme) );
 
@@ -534,17 +534,17 @@ void CHudMainMenuOverride::LoadMenuEntries( void )
 		}
 	}
 
-	for (KeyValues *dat = datafile->GetFirstSubKey(); dat != NULL; dat = dat->GetNextKey())
+	for (KeyValues *dat = datafile->GetFirstSubKey(); dat != nullptr; dat = dat->GetNextKey())
 	{
 		const char *label = dat->GetString("label", "<unknown>");
-		const char *cmd = dat->GetString("command", NULL);
+		const char *cmd = dat->GetString("command", nullptr);
 		const char *name = dat->GetName();
 		int iStyle = dat->GetInt("style", 0 );
 
 		if ( !cmd || !cmd[0] )
 		{
 			int iIdx = m_pMMButtonEntries.AddToTail();
-			m_pMMButtonEntries[iIdx].pPanel = NULL;
+			m_pMMButtonEntries[iIdx].pPanel = nullptr;
 			m_pMMButtonEntries[iIdx].bOnlyInGame = dat->GetBool( "OnlyInGame" );
 			m_pMMButtonEntries[iIdx].bOnlyInReplay = dat->GetBool( "OnlyInReplay" );
 			m_pMMButtonEntries[iIdx].bOnlyAtMenu = dat->GetBool( "OnlyAtMenu" );
@@ -582,7 +582,7 @@ void CHudMainMenuOverride::LoadMenuEntries( void )
 			m_pMMButtonEntries[iIdx].bOnlyVREnabled = dat->GetBool( "OnlyWhenVREnabled" );
 			m_pMMButtonEntries[iIdx].iStyle = iStyle;
 			m_pMMButtonEntries[iIdx].pszImage = dat->GetString( "subimage" );
-			m_pMMButtonEntries[iIdx].pszTooltip = dat->GetString( "tooltip", NULL );
+			m_pMMButtonEntries[iIdx].pszTooltip = dat->GetString( "tooltip", nullptr );
 
 			// Tell the button that we'd like messages from it
 			CExImageButton *pButton = dynamic_cast<CExImageButton*>( pPanel->FindChildByName("SubButton") );
@@ -644,7 +644,7 @@ void CHudMainMenuOverride::PerformLayout( void )
 		if ( !bIsVisible )
 			continue;
 
-		if ( bFirstButton && m_pMMButtonEntries[i].pPanel != NULL )
+		if ( bFirstButton && m_pMMButtonEntries[i].pPanel != nullptr )
 		{
 			m_pMMButtonEntries[i].pPanel->NavigateTo();
 			bFirstButton = false;
@@ -655,7 +655,7 @@ void CHudMainMenuOverride::PerformLayout( void )
 			continue;
 
 		// If we're a spacer, just leave a blank and move on
-		if ( m_pMMButtonEntries[i].pPanel == NULL )
+		if ( m_pMMButtonEntries[i].pPanel == nullptr )
 		{
 			iYPos += YRES(20);
 			continue;
@@ -1148,7 +1148,7 @@ CExplanationPopup* CHudMainMenuOverride::StartHighlightAnimation( mm_highlight_a
 	}
 
 	Assert( false );
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------

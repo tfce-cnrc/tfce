@@ -428,7 +428,7 @@ public:
 
 	void TeleportEffect( void );
 	void RemoveTeleportEffect( void );
-	bool HasTheFlag( ETFFlagType exceptionTypes[] = NULL, int nNumExceptions = 0 ) const;
+	bool HasTheFlag( ETFFlagType exceptionTypes[] = nullptr, int nNumExceptions = 0 ) const;
 	virtual bool IsAllowedToPickUpFlag( void ) const;
 
 	// Death & Ragdolls.
@@ -453,7 +453,7 @@ public:
 	void DropAmmoPackFromProjectile( CBaseEntity *pProjectile );
 	void DropExtraAmmo( const CTakeDamageInfo& info, bool bFromDeath = false );
 	void DropHealthPack( const CTakeDamageInfo &info, bool bEmpty );
-	void DropCurrencyPack( CurrencyRewards_t nSize = TF_CURRENCY_PACK_SMALL, int nAmount = 0, bool bForceDistribute = false, CBasePlayer* pMoneyMaker = NULL );	// Only pass in an amount when nSize = TF_CURRENCY_PACK_CUSTOM
+	void DropCurrencyPack( CurrencyRewards_t nSize = TF_CURRENCY_PACK_SMALL, int nAmount = 0, bool bForceDistribute = false, CBasePlayer* pMoneyMaker = nullptr );	// Only pass in an amount when nSize = TF_CURRENCY_PACK_CUSTOM
 	
 	bool CanDisguise( void );
 	bool CanDisguise_OnKill( void );
@@ -489,7 +489,7 @@ public:
 	void SetMedigunAutoHeal( bool bMedigunAutoHeal ){ m_bMedigunAutoHeal = bMedigunAutoHeal; }
 	CBaseEntity		*MedicGetHealTarget( void );
 	HSCRIPT ScriptGetHealTarget() { return ToHScript( MedicGetHealTarget() ); }
-	float			MedicGetChargeLevel( CTFWeaponBase **pRetMedigun = NULL );
+	float			MedicGetChargeLevel( CTFWeaponBase **pRetMedigun = nullptr );
 	bool IsCallingForMedic( void ) const;			// return true if this player has called for a Medic in the last few seconds
 	float GetTimeSinceCalledForMedic( void ) const;
 	void NoteMedicCall( void );
@@ -510,7 +510,7 @@ public:
 	void	ClearExpression( void );
 
 	IResponseSystem *GetResponseSystem() override;
-	bool			SpeakConceptIfAllowed( int iConcept, const char *modifiers = NULL, char *pszOutResponseChosen = NULL, size_t bufsize = 0, IRecipientFilter *filter = NULL ) override;
+	bool			SpeakConceptIfAllowed( int iConcept, const char *modifiers = nullptr, char *pszOutResponseChosen = nullptr, size_t bufsize = 0, IRecipientFilter *filter = nullptr ) override;
 
 	bool CanSpeakVoiceCommand( void ) override;
 	bool ShouldShowVoiceSubtitleToEnemy( void ) override;
@@ -604,7 +604,7 @@ public:
 	CEconItemView *GetEquippedItemForLoadoutSlot( int iLoadoutSlot )
 	{
 		if ( iLoadoutSlot < 0 || iLoadoutSlot >= CLASS_LOADOUT_POSITION_COUNT || !m_EquippedLoadoutItems[iLoadoutSlot].IsValid() )
-			return NULL;
+			return nullptr;
 		return &m_EquippedLoadoutItems[iLoadoutSlot];
 	}
 	CBaseEntity *GetEntityForLoadoutSlot( int iLoadoutSlot, bool bForceCheckWearable = false );			//Gets whatever entity is associated with the loadout slot (wearable or weapon)
@@ -622,8 +622,8 @@ public:
 
 	// IHasAttributes
 	CAttributeManager		*GetAttributeManager( void ) override { return &m_AttributeManager; }
-	CAttributeContainer		*GetAttributeContainer( void ) override { return NULL; }
-	CBaseEntity				*GetAttributeOwner( void ) override { return NULL; }
+	CAttributeContainer		*GetAttributeContainer( void ) override { return nullptr; }
+	CBaseEntity				*GetAttributeOwner( void ) override { return nullptr; }
 	CAttributeList			*GetAttributeList( void ) override { return &m_AttributeList; }
 	void			ReapplyProvision( void ) override { return; }
 
@@ -683,10 +683,10 @@ public:
 
 	void		OnMyWeaponFired( CBaseCombatWeapon *weapon ) override;	// call this when this player fires a weapon to allow other systems to react
 
-	bool				ItemsMatch( TFPlayerClassData_t *pData, CEconItemView *pCurWeaponItem, CEconItemView *pNewWeaponItem, CTFWeaponBase *pWpnEntity = NULL );
+	bool				ItemsMatch( TFPlayerClassData_t *pData, CEconItemView *pCurWeaponItem, CEconItemView *pNewWeaponItem, CTFWeaponBase *pWpnEntity = nullptr );
 	void				ManageRegularWeapons( TFPlayerClassData_t *pData );
 	void				ManageBuilderWeapons( TFPlayerClassData_t *pData );
-	virtual CBaseEntity	*GiveNamedItem( const char *szName, int iSubType = 0, const CEconItemView *pScriptItem = NULL, bool bForce = false );
+	virtual CBaseEntity	*GiveNamedItem( const char *szName, int iSubType = 0, const CEconItemView *pScriptItem = nullptr, bool bForce = false );
 	void				PostInventoryApplication( void );
 	bool				ItemIsAllowed( CEconItemView *pItem );
 	void				RemovePlayerAttributes( bool bSetBonuses );
@@ -723,7 +723,7 @@ public:
 	float				GetTauntMoveSpeed() const { return m_flTauntForceMoveForwardSpeed; }
 	float				GetTauntTurnAccelerationTime() const { return m_flTauntTurnAccelerationTime; }
 	virtual int			GetAllowedTauntPartnerTeam() const;
-	CEconItemView		*GetTauntEconItemView() { return m_TauntEconItemView.IsValid() ? &m_TauntEconItemView : NULL; }
+	CEconItemView		*GetTauntEconItemView() { return m_TauntEconItemView.IsValid() ? &m_TauntEconItemView : nullptr; }
 
 	int					GetTauntConcept( CEconItemDefinition *pItemDef );
 	bool				PlayTauntSceneFromItem( const CEconItemView *pEconItemView );
@@ -735,7 +735,7 @@ public:
 	void				DoTauntAttack( void );
 	bool				IsAllowedToTaunt( void );
 	bool				FindOpenTauntPartnerPosition( const CEconItemView *pEconItemView, Vector &position, float *flTolerance );
-	bool				IsAllowedToInitiateTauntWithPartner( const CEconItemView *pEconItemView, char *pszErrorMessage = NULL, int cubErrorMessage = 0 );
+	bool				IsAllowedToInitiateTauntWithPartner( const CEconItemView *pEconItemView, char *pszErrorMessage = nullptr, int cubErrorMessage = 0 );
 	void				CancelTaunt( void );
 	void				StopTaunt( bool bForceRemoveProp = true );
 	void				EndLongTaunt();
@@ -850,7 +850,7 @@ public:
 	int ScriptGetBotType() const { return this->GetBotType(); }
 	bool ScriptIsBotOfType(int nType) const { return this->IsBotOfType(nType); }
 
-	void ScriptStunPlayer( float flTime, float flReductionAmount, int iStunFlags = TF_STUN_MOVEMENT, HSCRIPT hAttacker = NULL );
+	void ScriptStunPlayer( float flTime, float flReductionAmount, int iStunFlags = TF_STUN_MOVEMENT, HSCRIPT hAttacker = nullptr );
 
 private:
 	void				GetReadyToTauntWithPartner( void );
@@ -916,7 +916,7 @@ private:
 public:
 	int			GetSpecialDSP( void ) override;
 
-	float		PlayScene( const char *pszScene, float flDelay = 0.0f, AI_Response *response = NULL, IRecipientFilter *filter = NULL ) override;
+	float		PlayScene( const char *pszScene, float flDelay = 0.0f, AI_Response *response = nullptr, IRecipientFilter *filter = nullptr ) override;
 	void				SetDeathFlags( int iDeathFlags ) { m_iDeathFlags = iDeathFlags; }
 	int					GetDeathFlags() { return m_iDeathFlags; }
 	void				SetMaxSentryKills( int iMaxSentryKills ) { m_iMaxSentryKills = iMaxSentryKills; }
@@ -1025,7 +1025,7 @@ public:
 	void				SetExperienceLevel( int nValue ) { m_nExperienceLevel.Set( MAX( nValue, 1 ) ); }
 	int					GetExperiencePoints( void ) { return m_nExperiencePoints; }
 	void				SetExperiencePoints( int nValue ) { m_nExperiencePoints = MAX( nValue, 0 ); }
-	void				AddExperiencePoints( int nValue, bool bGiveCurrency = false, CTFPlayer *pSource = NULL );
+	void				AddExperiencePoints( int nValue, bool bGiveCurrency = false, CTFPlayer *pSource = nullptr );
 	void				CalculateExperienceLevel( bool bAnnounce = true );
 	void				RefundExperiencePoints( void );
 
@@ -1069,7 +1069,7 @@ public:
 
 	float				GetTimeSinceLastThink( void ) const { return ( m_flLastThinkTime >= 0.f ) ? gpGlobals->curtime - m_flLastThinkTime : -1.f; }
 	float				GetRespawnTimeOverride( void ) const { return m_flRespawnTimeOverride; }
-	const char			*GetRespawnLocationOverride( void ) const { return ( m_strRespawnLocationOverride == NULL_STRING ) ? NULL : m_strRespawnLocationOverride.ToCStr(); }
+	const char			*GetRespawnLocationOverride( void ) const { return ( m_strRespawnLocationOverride == NULL_STRING ) ? nullptr : m_strRespawnLocationOverride.ToCStr(); }
 	void				SetRespawnOverride( float flRespawnTime, string_t respawnLocation ) { m_flRespawnTimeOverride = flRespawnTime; m_strRespawnLocationOverride = respawnLocation; }
 	void				ResetIdleCheck( void ) { m_flLastAction = gpGlobals->curtime; }
 
@@ -1563,7 +1563,7 @@ public:
 inline CTFPlayer *ToTFPlayer( CBaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsPlayer() )
-		return NULL;
+		return nullptr;
 
 	Assert( dynamic_cast<CTFPlayer*>( pEntity ) != 0 );
 	return static_cast< CTFPlayer* >( pEntity );

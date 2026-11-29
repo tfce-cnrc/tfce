@@ -40,7 +40,7 @@ void IVision::Reset( void )
 
 	m_knownEntityVector.RemoveAll();
 	m_lastVisionUpdateTimestamp = 0.0f;
-	m_primaryThreat = NULL;
+	m_primaryThreat = nullptr;
 
 	m_FOV = GetDefaultFieldOfView();
 	m_cosHalfFOV = cos( 0.5f * m_FOV * M_PI / 180.0f );
@@ -61,9 +61,9 @@ void IVision::Reset( void )
 const CKnownEntity *IVision::GetPrimaryKnownThreat( bool onlyVisibleThreats ) const
 {
 	if ( m_knownEntityVector.Count() == 0 )
-		return NULL;
+		return nullptr;
 
-	const CKnownEntity *threat = NULL;
+	const CKnownEntity *threat = nullptr;
 	int i;
 
 	// find the first valid entity
@@ -82,10 +82,10 @@ const CKnownEntity *IVision::GetPrimaryKnownThreat( bool onlyVisibleThreats ) co
 		}
 	}
 
-	if ( threat == NULL )
+	if ( threat == nullptr )
 	{
-		m_primaryThreat = NULL;
-		return NULL;
+		m_primaryThreat = nullptr;
+		return nullptr;
 	}
 
 	for( ++i; i<m_knownEntityVector.Count(); ++i )
@@ -103,7 +103,7 @@ const CKnownEntity *IVision::GetPrimaryKnownThreat( bool onlyVisibleThreats ) co
 	}
 
 	// cache off threat
-	m_primaryThreat = threat ? threat->GetEntity() : NULL;
+	m_primaryThreat = threat ? threat->GetEntity() : nullptr;
 
 	return threat;
 }
@@ -117,7 +117,7 @@ const CKnownEntity *IVision::GetClosestKnown( int team ) const
 {
 	const Vector &myPos = GetBot()->GetPosition();
 	
-	const CKnownEntity *close = NULL;
+	const CKnownEntity *close = nullptr;
 	float closeRange = 999999999.9f;
 	
 	for( int i=0; i < m_knownEntityVector.Count(); ++i )
@@ -152,7 +152,7 @@ const CKnownEntity *IVision::GetClosestKnown( const INextBotEntityFilter &filter
 {
 	const Vector &myPos = GetBot()->GetPosition();
 
-	const CKnownEntity *close = NULL;
+	const CKnownEntity *close = nullptr;
 	float closeRange = 999999999.9f;
 
 	for( int i=0; i < m_knownEntityVector.Count(); ++i )
@@ -185,8 +185,8 @@ const CKnownEntity *IVision::GetClosestKnown( const INextBotEntityFilter &filter
  */
 const CKnownEntity *IVision::GetKnown( const CBaseEntity *entity ) const
 {
-	if ( entity == NULL )
-		return NULL;
+	if ( entity == nullptr )
+		return nullptr;
 
 	for( int i=0; i < m_knownEntityVector.Count(); ++i )
 	{
@@ -198,7 +198,7 @@ const CKnownEntity *IVision::GetKnown( const CBaseEntity *entity ) const
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -210,7 +210,7 @@ const CKnownEntity *IVision::GetKnown( const CBaseEntity *entity ) const
  */
 void IVision::AddKnownEntity( CBaseEntity *entity )
 {
-	if ( entity == NULL || entity->IsWorld() )
+	if ( entity == nullptr || entity->IsWorld() )
 	{
 		// the world is not an entity we can deal with
 		return;
@@ -387,7 +387,7 @@ void IVision::UpdateKnownEntities( void )
 			CKnownEntity &known = m_knownEntityVector[i];
 
 			// clear out obsolete knowledge
-			if ( known.GetEntity() == NULL || known.IsObsolete() )
+			if ( known.GetEntity() == nullptr || known.IsObsolete() )
 			{
 				m_knownEntityVector.Remove( i );
 				--i;

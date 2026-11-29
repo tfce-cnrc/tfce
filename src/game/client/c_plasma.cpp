@@ -467,7 +467,7 @@ void C_Plasma::Update( void )
 				int iDecal = decalsystem->GetDecalIndexForName( "PlasmaGlowFade" );
 				if ( iDecal >= 0 )
 				{
-					effects->DecalShoot( iDecal, 0, ent->GetModel(), ent->GetAbsOrigin(), ent->GetAbsAngles(), GetAbsOrigin(), 0, 0 );
+					effects->DecalShoot( iDecal, 0, ent->GetModel(), ent->GetAbsOrigin(), ent->GetAbsAngles(), GetAbsOrigin(), nullptr, 0 );
 				}
 			}
 		}

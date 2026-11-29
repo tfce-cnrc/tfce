@@ -91,7 +91,7 @@ bool CRallyPoint::IsExclusive()
 		// are set to Never Time Out then set this rally point to 
 		// be exclusive to stop other NPC's walking down the chain
 		// and ending up clumped up at the infinite rally point.
-		CAssaultPoint *pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( NULL, m_AssaultPointName );
+		CAssaultPoint *pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( nullptr, m_AssaultPointName );
 
 		if( !pAssaultEnt )
 		{
@@ -117,9 +117,9 @@ bool CRallyPoint::IsExclusive()
 					break;
 				}
 
-				pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( NULL, pAssaultEnt->m_NextAssaultPointName );
+				pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( nullptr, pAssaultEnt->m_NextAssaultPointName );
 				
-			} while( (pAssaultEnt != NULL) && (pAssaultEnt != pFirstAssaultEnt) );
+			} while( (pAssaultEnt != nullptr) && (pAssaultEnt != pFirstAssaultEnt) );
 
 		}
 	}
@@ -248,9 +248,9 @@ CAssaultPoint *CAI_AssaultBehavior::FindAssaultPoint( string_t iszAssaultPointNa
 	CUtlVector<CAssaultPoint*>pAssaultPoints;
 	CUtlVector<CAssaultPoint*>pClearAssaultPoints;
 
-	CAssaultPoint *pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( NULL, iszAssaultPointName );
+	CAssaultPoint *pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( nullptr, iszAssaultPointName );
 
-	while( pAssaultEnt != NULL )
+	while( pAssaultEnt != nullptr )
 	{
 		pAssaultPoints.AddToTail( pAssaultEnt );
 		pAssaultEnt = (CAssaultPoint *)gEntList.FindEntityByName( pAssaultEnt, iszAssaultPointName );
@@ -258,7 +258,7 @@ CAssaultPoint *CAI_AssaultBehavior::FindAssaultPoint( string_t iszAssaultPointNa
 
 	// Didn't find any?!
 	if( pAssaultPoints.Count() < 1 )
-		return NULL;
+		return nullptr;
 
 	// Only found one, just return it.
 	if( pAssaultPoints.Count() == 1 )
@@ -681,7 +681,7 @@ void CAI_AssaultBehavior::RunTask( const Task_t *pTask )
 		{
 			CBaseEntity *pNewEnemy = GetOuter()->BestEnemy();
 
-			if( pNewEnemy != NULL && pNewEnemy != GetOuter()->GetEnemy() )
+			if( pNewEnemy != nullptr && pNewEnemy != GetOuter()->GetEnemy() )
 			{
 				GetOuter()->SetEnemy( pNewEnemy );
 				GetOuter()->SetState( NPC_STATE_COMBAT );
@@ -707,7 +707,7 @@ CRallyPoint *CAI_AssaultBehavior::FindBestRallyPointInRadius( const Vector &vecC
 	CBaseEntity *pEntities[RALLY_SEARCH_ENTS];
 	int iNumEntities = UTIL_EntitiesInSphere( pEntities, RALLY_SEARCH_ENTS, vecCenter, flRadius, 0 );
 
-	CRallyPoint *pBest = NULL;
+	CRallyPoint *pBest = nullptr;
 	int iBestPriority = -1;
 
 	for ( int i = 0; i < iNumEntities; i++ )
@@ -736,12 +736,12 @@ CRallyPoint *CAI_AssaultBehavior::FindBestRallyPointInRadius( const Vector &vecC
 //-----------------------------------------------------------------------------
 bool CAI_AssaultBehavior::IsValidShootPosition( const Vector &vLocation, CAI_Node *pNode, CAI_Hint const *pHint )
 {
-	CBaseEntity *pCuePoint = NULL;
+	CBaseEntity *pCuePoint = nullptr;
 	float flTolerance = 0.0f;
 
 	if( m_bHitRallyPoint && !m_bHitAssaultPoint && !AssaultHasBegun() )
 	{
-		if( m_hRallyPoint != NULL )
+		if( m_hRallyPoint != nullptr )
 		{
 			pCuePoint = m_hRallyPoint;
 			flTolerance = CUE_POINT_TOLERANCE;
@@ -749,7 +749,7 @@ bool CAI_AssaultBehavior::IsValidShootPosition( const Vector &vLocation, CAI_Nod
 	}
 	else if( m_bHitAssaultPoint )
 	{
-		if( m_hAssaultPoint != NULL )
+		if( m_hAssaultPoint != nullptr )
 		{
 			pCuePoint = m_hAssaultPoint;
 			flTolerance = m_hAssaultPoint->m_flAssaultPointTolerance;
@@ -905,9 +905,9 @@ void CAI_AssaultBehavior::SetParameters( string_t rallypointname, AssaultCue_t a
 	UnlockRallyPoint();
 
 	// Firstly, find a rally point. 
-	CRallyPoint *pRallyEnt = dynamic_cast<CRallyPoint *>(gEntList.FindEntityByName( NULL, rallypointname ) );
+	CRallyPoint *pRallyEnt = dynamic_cast<CRallyPoint *>(gEntList.FindEntityByName( nullptr, rallypointname ) );
 
-	CRallyPoint *pBest = NULL;
+	CRallyPoint *pBest = nullptr;
 	int iBestPriority = -1;
 
 	switch( rallySelectMethod )
@@ -944,7 +944,7 @@ void CAI_AssaultBehavior::SetParameters( string_t rallypointname, AssaultCue_t a
 					}
 				}
 
-				pRallyEnt = dynamic_cast<CRallyPoint *>(gEntList.FindEntityByName( pRallyEnt, rallypointname, NULL ) );
+				pRallyEnt = dynamic_cast<CRallyPoint *>(gEntList.FindEntityByName( pRallyEnt, rallypointname, nullptr ) );
 			}
 		}
 		break;
@@ -1013,7 +1013,7 @@ void CAI_AssaultBehavior::InitializeBehavior()
 	m_bHitRallyPoint = false;
 	m_bHitAssaultPoint = false;
 
-	m_hAssaultPoint = 0;
+	m_hAssaultPoint = nullptr;
 
 	m_bDiverting = false;
 	m_flLastSawAnEnemyAt = 0;
@@ -1170,7 +1170,7 @@ void CAI_AssaultBehavior::EndScheduleSelection()
 {
 	m_bHitAssaultPoint = false;
 
-	if( m_hRallyPoint != NULL )
+	if( m_hRallyPoint != nullptr )
 	{
 		if( !m_hRallyPoint->IsExclusive() )
 			m_bHitRallyPoint = false;
@@ -1280,7 +1280,7 @@ bool CAI_AssaultBehavior::IsAllowedToDivert( void )
 {
 	if ( m_hAssaultPoint && m_hAssaultPoint->m_bAllowDiversion )
 	{
-		if ( m_hAssaultPoint->m_flAllowDiversionRadius == 0.0f || (m_bHitAssaultPoint && GetEnemy() != NULL && GetEnemy()->GetAbsOrigin().DistToSqr(m_hAssaultPoint->GetAbsOrigin()) <= Square(m_hAssaultPoint->m_flAllowDiversionRadius)) ) 
+		if ( m_hAssaultPoint->m_flAllowDiversionRadius == 0.0f || (m_bHitAssaultPoint && GetEnemy() != nullptr && GetEnemy()->GetAbsOrigin().DistToSqr(m_hAssaultPoint->GetAbsOrigin()) <= Square(m_hAssaultPoint->m_flAllowDiversionRadius)) ) 
 		{
 			if ( m_flLastSawAnEnemyAt && ((gpGlobals->curtime - m_flLastSawAnEnemyAt) < ASSAULT_DIVERSION_TIME) )
 				return true;

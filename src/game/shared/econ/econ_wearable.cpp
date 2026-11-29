@@ -179,7 +179,7 @@ void CEconWearable::Equip( CBasePlayer* pOwner )
 		return;
 	}
 
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	SetAbsVelocity( vec3_origin );
 
 	CBaseEntity *pFollowEntity = pOwner;
@@ -220,7 +220,7 @@ void CEconWearable::UnEquip( CBasePlayer* pOwner )
 #endif
 
 	StopFollowingEntity();
-	SetOwnerEntity( NULL );
+	SetOwnerEntity( nullptr );
 
 	ReapplyProvision();
 }
@@ -472,7 +472,7 @@ public:
 
 		if ( pC_BaseEntity )
 		{
-			CEconItemView *pScriptItem = NULL;
+			CEconItemView *pScriptItem = nullptr;
 
 			IClientRenderable *pRend = (IClientRenderable *)pC_BaseEntity;
 			C_BaseEntity *pEntity = pRend->GetIClientUnknown()->GetBaseEntity();
@@ -680,7 +680,7 @@ bool C_EconWearableGib::ValidateEntityAttachedToPlayer( bool &bShouldRetry )
 	bShouldRetry = false;
 
 	// Always valid as long as we're not parented to anything
-	return (GetMoveParent() == NULL);
+	return (GetMoveParent() == nullptr);
 }
 
 #define WEARABLE_FADEOUT_TIME	1.0f

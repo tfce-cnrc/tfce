@@ -35,7 +35,7 @@ public:
 		unsigned char noise, unsigned char red, unsigned char green,
 		unsigned char blue, unsigned char brightness, unsigned char speed) override;
 	void Smoke( const Vector &origin, int mModel, float flScale, float flFramerate ) override;
-	void Sparks( const Vector &position, int nMagnitude = 1, int nTrailLength = 1, const Vector *pvecDir = NULL ) override;
+	void Sparks( const Vector &position, int nMagnitude = 1, int nTrailLength = 1, const Vector *pvecDir = nullptr ) override;
 	void Dust( const Vector &pos, const Vector &dir, float size, float speed ) override;
 	void MuzzleFlash( const Vector &origin, const QAngle &angles, float scale, int type ) override;
 	void MetalSparks( const Vector &position, const Vector &direction ) override; 

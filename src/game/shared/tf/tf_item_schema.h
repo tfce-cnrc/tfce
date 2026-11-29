@@ -156,14 +156,14 @@ public:
 		if ( m_pTauntData )
 		{
 			delete m_pTauntData;
-			m_pTauntData = NULL;
+			m_pTauntData = nullptr;
 		}
 	}
 
 	// CEconItemDefinition interface.
-	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
+	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors = nullptr ) OVERRIDE;
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-	[[nodiscard]] bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = NULL ) OVERRIDE;
+	[[nodiscard]] bool	BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKVItem, CUtlVector<CUtlString>* pVecErrors = nullptr ) OVERRIDE;
 	void	CopyPolymorphic( const CEconItemDefinition *pSourceDef ) override;
 	void	GeneratePrecacheModelStrings( bool bDynamicLoad, CUtlVector<const char *> *out_pVecModelStrings ) const override;
 #endif // defined(CLIENT_DLL) || defined(GAME_DLL)
@@ -228,7 +228,7 @@ public:
 		{
 			for ( int j = 0; j < ARRAYSIZE( m_pszPlayerDisplayModel[i] ); j++ )
 			{
-				m_pszPlayerDisplayModel[i][j] = NULL;
+				m_pszPlayerDisplayModel[i][j] = nullptr;
 			}
 		}
 	}
@@ -332,7 +332,7 @@ public:
 
 	IEconTool						*CreateEconToolImpl( const char *pszToolType, const char *pszUseString, const char *pszUsageRestriction, item_capabilities_t unCapabilities, KeyValues *pUsageKV ) OVERRIDE;
 
-	[[nodiscard]] bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = NULL ) OVERRIDE;
+	[[nodiscard]] bool BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlString> *pVecErrors = nullptr ) OVERRIDE;
 	bool BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors ) OVERRIDE;
 
 	RTime32 GetCustomExpirationDate( const char *pszExpirationDate ) const OVERRIDE;

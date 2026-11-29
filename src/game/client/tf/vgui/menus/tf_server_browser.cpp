@@ -155,7 +155,7 @@ void CTFServerBlacklist::Add( const char *pszName, uint32 unIP, uint16 usPort )
 	entry.m_strName = pszName;
 	entry.m_unIP = unIP;
 	entry.m_usPort = usPort;
-	entry.m_unDateAdded = (uint32)time( NULL );
+	entry.m_unDateAdded = (uint32)time( nullptr );
 	m_vecEntries.AddToTail( entry );
 }
 
@@ -220,7 +220,7 @@ CTFServerListTab::CTFServerListTab( Panel *pParent, const char *pszName, EListTy
 	SetProportional( true );
 
 	m_eType = eType;
-	m_hRequest = NULL;
+	m_hRequest = nullptr;
 	m_bRefreshing = false;
 	m_bEverRefreshed = false;
 
@@ -241,7 +241,7 @@ CTFServerListTab::CTFServerListTab( Panel *pParent, const char *pszName, EListTy
 	m_pPingFilter = new ComboBox( this, "PingFilter", ARRAYSIZE( s_nPingLimits ), false );
 	for ( int i = 0; i < ARRAYSIZE( s_pszPingLimitLabels ); i++ )
 	{
-		m_pPingFilter->AddItem( s_pszPingLimitLabels[i], NULL );
+		m_pPingFilter->AddItem( s_pszPingLimitLabels[i], nullptr );
 	}
 	m_pPingFilter->SilentActivateItemByRow( 0 );
 	m_pPingFilter->AddActionSignalTarget( this );
@@ -256,7 +256,7 @@ CTFServerListTab::~CTFServerListTab()
 	{
 		steamapicontext->SteamMatchmakingServers()->ReleaseRequest( m_hRequest );
 	}
-	m_hRequest = NULL;
+	m_hRequest = nullptr;
 }
 
 void CTFServerListTab::ApplySchemeSettings( IScheme *pScheme )
@@ -345,7 +345,7 @@ void CTFServerListTab::OnPageShow()
 
 void CTFServerListTab::StartRefresh()
 {
-	ISteamMatchmakingServers *pServers = steamapicontext ? steamapicontext->SteamMatchmakingServers() : NULL;
+	ISteamMatchmakingServers *pServers = steamapicontext ? steamapicontext->SteamMatchmakingServers() : nullptr;
 	if ( !pServers )
 		return;
 
@@ -354,7 +354,7 @@ void CTFServerListTab::StartRefresh()
 	if ( m_hRequest )
 	{
 		pServers->ReleaseRequest( m_hRequest );
-		m_hRequest = NULL;
+		m_hRequest = nullptr;
 	}
 
 	m_vecServers.Purge();
@@ -395,7 +395,7 @@ void CTFServerListTab::StartRefresh()
 	case LIST_LAN:			m_hRequest = pServers->RequestLANServerList( nAppID, this ); break;
 	}
 
-	m_bRefreshing = m_hRequest != NULL;
+	m_bRefreshing = m_hRequest != nullptr;
 	m_bEverRefreshed = true;
 
 	UpdateStatus();
@@ -744,7 +744,7 @@ void CTFServerListTab::ShowInfoForSelected()
 void CTFServerListTab::SetSelectedFavorite( bool bFavorite )
 {
 	int nServer = GetSelectedServer();
-	ISteamMatchmaking *pMatchmaking = steamapicontext ? steamapicontext->SteamMatchmaking() : NULL;
+	ISteamMatchmaking *pMatchmaking = steamapicontext ? steamapicontext->SteamMatchmaking() : nullptr;
 	if ( nServer < 0 || !pMatchmaking )
 		return;
 
@@ -754,7 +754,7 @@ void CTFServerListTab::SetSelectedFavorite( bool bFavorite )
 	if ( bFavorite )
 	{
 		pMatchmaking->AddFavoriteGame( nAppID, server.m_NetAdr.GetIP(), server.m_NetAdr.GetConnectionPort(),
-			server.m_NetAdr.GetQueryPort(), k_unFavoriteFlagFavorite, (uint32)time( NULL ) );
+			server.m_NetAdr.GetQueryPort(), k_unFavoriteFlagFavorite, (uint32)time( nullptr ) );
 	}
 	else
 	{

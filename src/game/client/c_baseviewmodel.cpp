@@ -135,7 +135,7 @@ void C_BaseViewModel::FireEvent( const Vector& origin, const QAngle& angles, int
 	if ( ( event == AE_CL_PLAYSOUND ) || ( event == CL_EVENT_SOUND ) )
 	{
 		// Only do this if we're owned by someone
-		if ( GetOwner() != NULL )
+		if ( GetOwner() != nullptr )
 		{
 			CLocalPlayerFilter filter;
 			EmitSound( filter, GetOwner()->GetSoundSourceIndex(), options, &GetAbsOrigin() );

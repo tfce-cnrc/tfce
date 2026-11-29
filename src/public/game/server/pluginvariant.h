@@ -158,7 +158,7 @@ inline const edict_t *pluginvariant::Edict(void) const
 	if ( fieldType == FIELD_EHANDLE )
 		return eVal;
 
-	return NULL;
+	return nullptr;
 }
 
 

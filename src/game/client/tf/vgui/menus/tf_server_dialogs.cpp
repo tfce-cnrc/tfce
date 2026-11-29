@@ -54,11 +54,11 @@ bool TFServerBrowser_ParseAddress( const char *pszAddress, uint32 &unIP, uint16 
 static void ConnectToAddress( const gameserveritem_t &server )
 {
 	// Steam keeps the history list; record the join there
-	ISteamMatchmaking *pMatchmaking = steamapicontext ? steamapicontext->SteamMatchmaking() : NULL;
+	ISteamMatchmaking *pMatchmaking = steamapicontext ? steamapicontext->SteamMatchmaking() : nullptr;
 	if ( pMatchmaking )
 	{
 		pMatchmaking->AddFavoriteGame( server.m_nAppID, server.m_NetAdr.GetIP(), server.m_NetAdr.GetConnectionPort(),
-			server.m_NetAdr.GetQueryPort(), k_unFavoriteFlagHistory, (uint32)time( NULL ) );
+			server.m_NetAdr.GetQueryPort(), k_unFavoriteFlagHistory, (uint32)time( nullptr ) );
 	}
 
 	engine->ClientCmd_Unrestricted( CFmtStr( "connect %s\n", server.m_NetAdr.GetConnectionAddressString() ) );
@@ -81,7 +81,7 @@ void TFServerBrowser_Connect( const gameserveritem_t &server )
 // CTFServerDialogBase
 //=============================================================================
 CTFServerDialogBase::CTFServerDialogBase( const char *pszName, const char *pszResFile )
-	: BaseClass( NULL, pszName )
+	: BaseClass( nullptr, pszName )
 {
 	SetParent( enginevgui->GetPanel( PANEL_GAMEUIDLL ) );
 
@@ -195,7 +195,7 @@ void CTFAddServerDialog::OnCommand( const char *pszCommand )
 
 		uint32 unIP;
 		uint16 usPort;
-		ISteamMatchmaking *pMatchmaking = steamapicontext ? steamapicontext->SteamMatchmaking() : NULL;
+		ISteamMatchmaking *pMatchmaking = steamapicontext ? steamapicontext->SteamMatchmaking() : nullptr;
 		if ( !TFServerBrowser_ParseAddress( szAddress, unIP, usPort, 27015 ) || !pMatchmaking || !steamapicontext->SteamUtils() )
 		{
 			SetDialogVariable( "error", g_pVGuiLocalize->Find( "#ServerBrowser_AddServerError" ) );
@@ -203,7 +203,7 @@ void CTFAddServerDialog::OnCommand( const char *pszCommand )
 		}
 
 		// Source servers answer queries on their game port
-		pMatchmaking->AddFavoriteGame( steamapicontext->SteamUtils()->GetAppID(), unIP, usPort, usPort, k_unFavoriteFlagFavorite, (uint32)time( NULL ) );
+		pMatchmaking->AddFavoriteGame( steamapicontext->SteamUtils()->GetAppID(), unIP, usPort, usPort, k_unFavoriteFlagFavorite, (uint32)time( nullptr ) );
 
 		if ( m_hTarget.Get() )
 		{
@@ -303,7 +303,7 @@ void CTFServerInfoDialog::OnTick()
 
 void CTFServerInfoDialog::Refresh()
 {
-	ISteamMatchmakingServers *pServers = steamapicontext ? steamapicontext->SteamMatchmakingServers() : NULL;
+	ISteamMatchmakingServers *pServers = steamapicontext ? steamapicontext->SteamMatchmakingServers() : nullptr;
 	if ( !pServers )
 		return;
 
@@ -316,7 +316,7 @@ void CTFServerInfoDialog::Refresh()
 
 void CTFServerInfoDialog::CancelQueries()
 {
-	ISteamMatchmakingServers *pServers = steamapicontext ? steamapicontext->SteamMatchmakingServers() : NULL;
+	ISteamMatchmakingServers *pServers = steamapicontext ? steamapicontext->SteamMatchmakingServers() : nullptr;
 
 	if ( m_hPingQuery != HSERVERQUERY_INVALID )
 	{

@@ -68,7 +68,7 @@ DECLARE_HUD_MESSAGE( CHudHintDisplay, HintText );
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CHudHintDisplay::CHudHintDisplay( const char *pElementName ) : BaseClass(NULL, "HudHintDisplay"), CHudElement( pElementName )
+CHudHintDisplay::CHudHintDisplay( const char *pElementName ) : BaseClass(nullptr, "HudHintDisplay"), CHudElement( pElementName )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -92,7 +92,7 @@ void CHudHintDisplay::Init()
 //-----------------------------------------------------------------------------
 void CHudHintDisplay::Reset()
 {
-	SetHintText( NULL );
+	SetHintText( nullptr );
 	g_pClientMode->GetViewportAnimationController()->StartAnimationSequence( "HintMessageHide" ); 
 	m_bLastLabelUpdateHack = true;
 }
@@ -116,7 +116,7 @@ void CHudHintDisplay::ApplySchemeSettings( vgui::IScheme *pScheme )
 //-----------------------------------------------------------------------------
 bool CHudHintDisplay::SetHintText( wchar_t *text )
 {
-	if ( text == NULL || text[0] == L'\0' )
+	if ( text == nullptr || text[0] == L'\0' )
 	{
 		return false;
 	}
@@ -143,7 +143,7 @@ bool CHudHintDisplay::SetHintText( wchar_t *text )
 		}
 		else
 		{
-			p = NULL;
+			p = nullptr;
 		}		
 
 		// replace any key references with bound keys
@@ -151,7 +151,7 @@ bool CHudHintDisplay::SetHintText( wchar_t *text )
 		UTIL_ReplaceKeyBindings( line, linelengthbytes, buf, sizeof( buf ) );
 
 		// put it in a label
-		vgui::Label *label = vgui::SETUP_PANEL(new vgui::Label(this, NULL, buf));
+		vgui::Label *label = vgui::SETUP_PANEL(new vgui::Label(this, nullptr, buf));
 		label->SetFont( m_hFont );
 		label->SetPaintBackgroundEnabled( false );
 		label->SetPaintBorderEnabled( false );
@@ -265,7 +265,7 @@ void CHudHintDisplay::MsgFunc_HintText( bf_read &msg )
 	char szString[255];
 	msg.ReadString( szString, sizeof(szString) );
 
-	char *tmpStr = hudtextmessage->LookupString( szString, NULL );
+	char *tmpStr = hudtextmessage->LookupString( szString, nullptr );
 	LocalizeAndDisplay( tmpStr, szString );
 }
 
@@ -275,7 +275,7 @@ void CHudHintDisplay::MsgFunc_HintText( bf_read &msg )
 void CHudHintDisplay::FireGameEvent( IGameEvent * event)
 {
 	const char *hintmessage = event->GetString( "hintmessage" );
-	char *tmpStr = hudtextmessage->LookupString( hintmessage, NULL );
+	char *tmpStr = hudtextmessage->LookupString( hintmessage, nullptr );
 	LocalizeAndDisplay( tmpStr, hintmessage );
 }
 
@@ -378,7 +378,7 @@ DECLARE_HUD_MESSAGE( CHudHintKeyDisplay, KeyHintText );
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CHudHintKeyDisplay::CHudHintKeyDisplay( const char *pElementName ) : BaseClass(NULL, "HudHintKeyDisplay"), CHudElement( pElementName )
+CHudHintKeyDisplay::CHudHintKeyDisplay( const char *pElementName ) : BaseClass(nullptr, "HudHintKeyDisplay"), CHudElement( pElementName )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -399,7 +399,7 @@ void CHudHintKeyDisplay::Init()
 //-----------------------------------------------------------------------------
 void CHudHintKeyDisplay::Reset()
 {
-	SetHintText( NULL );
+	SetHintText( nullptr );
 	SetAlpha( 0 );
 }
 
@@ -444,7 +444,7 @@ void CHudHintKeyDisplay::OnThink()
 //-----------------------------------------------------------------------------
 bool CHudHintKeyDisplay::SetHintText( const char *text )
 {
-	if ( text == NULL || text[0] == L'\0' )
+	if ( text == nullptr || text[0] == L'\0' )
 		return false;
 
 	// clear the existing text
@@ -504,7 +504,7 @@ bool CHudHintKeyDisplay::SetHintText( const char *text )
 		}
 
 		// put it in a label
-		vgui::Label *label = vgui::SETUP_PANEL(new vgui::Label(this, NULL, token));
+		vgui::Label *label = vgui::SETUP_PANEL(new vgui::Label(this, nullptr, token));
 
 		bool bIsBitmap = false;
 

@@ -87,7 +87,7 @@ ClassDetails_t g_PerClassMVMStatDetails[12] =
 	{ TFSTAT_BACKSTABS,				MAKESTATFLAG(TF_CLASS_SPY),			"#TF_ClassRecord_MostBackstabs", "#TF_ClassRecord_Alt_MostBackstabs" },
 };
 
-CTFStatsSummaryPanel *g_pTFStatsSummaryPanel = NULL;
+CTFStatsSummaryPanel *g_pTFStatsSummaryPanel = nullptr;
 
 CUtlVector<CTFStatsSummaryPanel *> g_vecStatPanels;
 
@@ -107,7 +107,7 @@ void UpdateStatSummaryPanels( CUtlVector<ClassStats_t> &vecClassStats )
 //-----------------------------------------------------------------------------
 CTFStatsSummaryPanel *GStatsSummaryPanel()
 {
-	if ( NULL == g_pTFStatsSummaryPanel )
+	if ( nullptr == g_pTFStatsSummaryPanel )
 	{
 		g_pTFStatsSummaryPanel = new CTFStatsSummaryPanel();
 	}
@@ -119,10 +119,10 @@ CTFStatsSummaryPanel *GStatsSummaryPanel()
 //-----------------------------------------------------------------------------
 void DestroyStatsSummaryPanel()
 {
-	if ( NULL != g_pTFStatsSummaryPanel )
+	if ( nullptr != g_pTFStatsSummaryPanel )
 	{
 		g_pTFStatsSummaryPanel->MarkForDeletion();
-		g_pTFStatsSummaryPanel = NULL;
+		g_pTFStatsSummaryPanel = nullptr;
 	}
 }
 
@@ -130,7 +130,7 @@ void DestroyStatsSummaryPanel()
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CTFStatsSummaryPanel::CTFStatsSummaryPanel() 
-  : BaseClass( NULL, "TFStatsSummary", vgui::scheme()->LoadSchemeFromFile( "Resource/ClientScheme.res", "ClientScheme" ) )
+  : BaseClass( nullptr, "TFStatsSummary", vgui::scheme()->LoadSchemeFromFile( "Resource/ClientScheme.res", "ClientScheme" ) )
   ,	m_bShowingLeaderboard( false )
   , m_bLoadingCommunityMap( false )
 {
@@ -158,10 +158,10 @@ void CTFStatsSummaryPanel::Init( void )
 	m_pClassComboBox = new vgui::ComboBox( m_pInteractiveHeaders, "ClassCombo", 10, false );	
 	m_pTipImage = new CTFImagePanel( this, "TipImage" );
 	m_pTipText = new vgui::Label( this, "TipText", "" );
-	m_pMapInfoPanel = NULL;
-	m_pMainBackground = NULL;
-	m_pLeaderboardTitle = NULL;
-	m_pContributedPanel = NULL;
+	m_pMapInfoPanel = nullptr;
+	m_pMainBackground = nullptr;
+	m_pLeaderboardTitle = nullptr;
+	m_pContributedPanel = nullptr;
 
 	m_pNextTipButton = new vgui::Button( this, "NextTipButton", "" );	
 	m_pResetStatsButton = new vgui::Button( this, "ResetStatsButton", "" );
@@ -277,7 +277,7 @@ void CTFStatsSummaryPanel::OnCommand( const char *command )
 	else if ( 0 == Q_stricmp( command, "resetstatsbutton" ) )
 	{
 		QueryBox *qb = new QueryBox( "#GameUI_Confirm", "#TF_ConfirmResetStats" );
-		if (qb != NULL)
+		if (qb != nullptr)
 		{
 			qb->SetOKCommand(new KeyValues("DoResetStats") );
 			qb->AddActionSignalTarget(this);
@@ -513,7 +513,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 
 	bool bIsMVM = ( pMapName && !Q_strncmp( pMapName, "mvm_", 4 ) );
 	bool bIsMVMBackground = false;
-	const char *pszBackgroundOverride = NULL;
+	const char *pszBackgroundOverride = nullptr;
 	
 	if ( bIsMVM && !pszBackgroundOverride )
 	{
@@ -523,7 +523,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 	}
 
 	bool bIsCommunityMap = false;
-	const char *pAuthors = NULL;
+	const char *pAuthors = nullptr;
 	
 	const CTFMapMetadata *pMapInfo = TFMapMetadata()->Find( pMapName );
 	if ( pMapInfo )
@@ -532,7 +532,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 		pAuthors = pMapInfo->GetAuthorsToken();
 	}
 	
-	ShowMapInfo( true, bIsMVM, ( pszBackgroundOverride != NULL ) );
+	ShowMapInfo( true, bIsMVM, ( pszBackgroundOverride != nullptr ) );
 
 	m_xStartLeaderboard = 0;
 	m_yStartLeaderboard = 0;
@@ -564,7 +564,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 			pLabel->SetVisible( true );
 		}
 
-		ImagePanel *pMapImage = m_pMapInfoPanel ? dynamic_cast< ImagePanel *>( m_pMapInfoPanel->FindChildByName( "MapImage" ) ) : NULL;
+		ImagePanel *pMapImage = m_pMapInfoPanel ? dynamic_cast< ImagePanel *>( m_pMapInfoPanel->FindChildByName( "MapImage" ) ) : nullptr;
 		if ( pMapImage )
 		{
 			// load the map image (if it exists for the current map)
@@ -587,7 +587,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 			}
 		}
 
-		ImagePanel *pBackgroundImage = m_pMapInfoPanel ? dynamic_cast< ImagePanel *>( m_pMapInfoPanel->FindChildByName( "Background" ) ) : NULL;
+		ImagePanel *pBackgroundImage = m_pMapInfoPanel ? dynamic_cast< ImagePanel *>( m_pMapInfoPanel->FindChildByName( "Background" ) ) : nullptr;
 		if ( pBackgroundImage )
 		{
 			const char* pszBackgroundImage = pszBackgroundOverride ? pszBackgroundOverride : "stamp_background_map";
@@ -624,7 +624,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 		}
 		else
 		{
-			m_pLeaderboardTitle = NULL;
+			m_pLeaderboardTitle = nullptr;
 			// add authors
 			if ( m_pMapInfoPanel )
 			{
@@ -678,7 +678,7 @@ void CTFStatsSummaryPanel::OnMapLoad( const char *pMapName )
 
 void CTFStatsSummaryPanel::UpdateLeaderboard()
 {
-	if ( m_pMapInfoPanel == NULL || steamapicontext == NULL || steamapicontext->SteamUserStats() == NULL || steamapicontext->SteamUser() == NULL )
+	if ( m_pMapInfoPanel == nullptr || steamapicontext == nullptr || steamapicontext->SteamUserStats() == nullptr || steamapicontext->SteamUser() == nullptr )
 		return;
 
 	const int kMaxVisible_Supporters = 5;

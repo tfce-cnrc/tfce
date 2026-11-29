@@ -186,7 +186,7 @@ void CDirtySpatialPartitionEntityList::OnPreQuery( SpatialPartitionListMask_t li
 		m_partitionMutex.LockForWrite();
 		m_partitionWriteId = ThreadGetCurrentId();
 		CTSListWithFreeList<CBaseHandle>::Node_t *pCurrent, *pNext;
-		while ( ( pCurrent = m_DirtyEntities.Detach() ) != NULL )
+		while ( ( pCurrent = m_DirtyEntities.Detach() ) != nullptr )
 		{
 			while ( pCurrent )
 			{
@@ -405,7 +405,7 @@ END_NETWORK_TABLE()
 CCollisionProperty::CCollisionProperty()
 {
 	m_Partition = PARTITION_INVALID_HANDLE;
-	Init( NULL );
+	Init( nullptr );
 }
 
 CCollisionProperty::~CCollisionProperty()
@@ -488,7 +488,7 @@ const matrix3x4_t *CCollisionProperty::GetRootParentToWorldTransform() const
 			return &pEntity->CollisionProp()->CollisionToWorldTransform();
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -499,7 +499,7 @@ IClientUnknown* CCollisionProperty::GetIClientUnknown()
 #ifdef CLIENT_DLL
 	return m_pOuter->GetIClientUnknown();
 #else
-	return NULL;
+	return nullptr;
 #endif
 }
 

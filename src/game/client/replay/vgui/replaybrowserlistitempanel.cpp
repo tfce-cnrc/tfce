@@ -71,7 +71,7 @@ CReplayBrowserThumbnail::CReplayBrowserThumbnail( Panel *pParent, const char *pN
 	m_hReplayItem( hReplayItem ),
 	m_pReplayItemManager( pReplayItemManager ),
 	m_bMouseOver( false ),
-	m_pMoviePlayer( NULL ),
+	m_pMoviePlayer( nullptr ),
 	m_flLastMovieScrubTime( 0.0f ),
 	m_flHoverStartTime( 0.0f ),
 	m_flLastProgressChangeTime( 0.0f )
@@ -122,10 +122,10 @@ CReplayBrowserThumbnail::~CReplayBrowserThumbnail()
 	CGenericClassBasedReplay *pReplay = GetReplay();
 	if ( pReplay )
 	{
-		pReplay->m_pDownloadEventHandler = NULL;
+		pReplay->m_pDownloadEventHandler = nullptr;
 	}
 
-	SetupReplayItemUserData( NULL );
+	SetupReplayItemUserData( nullptr );
 
 	ivgui()->RemoveTickSignal( GetVPanel() );
 }
@@ -137,10 +137,10 @@ void CReplayBrowserThumbnail::SetReplayItem( QueryableReplayItemHandle_t hReplay
 		IQueryableReplayItem *pReplayItem = m_pReplayItemManager->GetItem( m_hReplayItem );
 		if ( pReplayItem )
 		{
-			pReplayItem->SetUserData( NULL );
+			pReplayItem->SetUserData( nullptr );
 
 			CGenericClassBasedReplay *pTFReplay = ToGenericClassBasedReplay( pReplayItem->GetItemReplay() );
-			pTFReplay->m_pDownloadEventHandler = NULL;
+			pTFReplay->m_pDownloadEventHandler = nullptr;
 		}
 	}
 
@@ -418,7 +418,7 @@ CGenericClassBasedReplay *CReplayBrowserThumbnail::GetReplay()
 {
 	IQueryableReplayItem *pItem = m_pReplayItemManager->GetItem( m_hReplayItem );
 	if ( !pItem )
-		return NULL;
+		return nullptr;
 
 	return ToGenericClassBasedReplay( pItem->GetItemReplay() );
 }
@@ -489,7 +489,7 @@ CReplayBrowserThumbnail *CReplayBrowserThumbnailRow::FindThumbnail( const IQuery
 		if ( pThumbnail->GetReplayItem() == pReplayItem )
 			return pThumbnail;
 	}
-	return NULL;
+	return nullptr;
 }
 
 void CReplayBrowserThumbnailRow::ApplySchemeSettings( vgui::IScheme *pScheme )
@@ -521,14 +521,14 @@ CBaseThumbnailCollection::CBaseThumbnailCollection( CReplayListPanel *pParent, c
 :	EditablePanel( pParent, pName ),
 	m_pReplayItemManager( pReplayItemManager ),
 	m_nStartX( XRES(15) ),
-	m_pCaratLabel( NULL ),
-	m_pTitleLabel( NULL ),
-	m_pNoReplayItemsLabel( NULL ),
-	m_pRenderAllButton( NULL )
+	m_pCaratLabel( nullptr ),
+	m_pTitleLabel( nullptr ),
+	m_pNoReplayItemsLabel( nullptr ),
+	m_pRenderAllButton( nullptr )
 {
 	m_pParentListPanel = static_cast< CReplayListPanel * >( pParent );
-	m_pShowNextButton = NULL;
-	m_pShowPrevButton = NULL;
+	m_pShowNextButton = nullptr;
+	m_pShowPrevButton = nullptr;
 	m_iViewingPage = 0;
 
 	m_nReplayThumbnailsPerRow = 6;
@@ -589,7 +589,7 @@ CReplayBrowserThumbnailRow *CBaseThumbnailCollection::FindReplayItemThumbnailRow
 			return pRow;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 void CBaseThumbnailCollection::RemoveEmptyRows()
@@ -856,8 +856,8 @@ void CBaseThumbnailCollection::PerformLayout()
 
 CReplayThumbnailCollection::CReplayThumbnailCollection( CReplayListPanel *pParent, const char *pName, IReplayItemManager *pReplayItemManager )
 :	BaseClass( pParent, pName, pReplayItemManager ),
-	m_pWarningLabel( NULL ),
-	m_pUnconvertedBg( NULL )
+	m_pWarningLabel( nullptr ),
+	m_pUnconvertedBg( nullptr )
 {
 	// Create additional panels for unconverted rows
 	m_pLinePanel = new Panel( this, "Line" );
@@ -1004,7 +1004,7 @@ void CMovieThumbnailCollection::Init( int nDay, int nMonth, int nYear, bool bSho
 	}
 	else
 	{
-		m_pDateLabel = m_nDay >= 0 ? new CExLabel( this, "DateLabel", CReplayTime::GetLocalizedDate( g_pVGuiLocalize, nDay, nMonth, nYear ) ) : NULL;
+		m_pDateLabel = m_nDay >= 0 ? new CExLabel( this, "DateLabel", CReplayTime::GetLocalizedDate( g_pVGuiLocalize, nDay, nMonth, nYear ) ) : nullptr;
 	}
 	m_bShowSavedMoviesLabel = bShowSavedMoviesLabel;
 }

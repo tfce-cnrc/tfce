@@ -48,13 +48,13 @@ public:
 	virtual void AimHeadTowards( const Vector &lookAtPos, 
 								 LookAtPriorityType priority = BORING, 
 								 float duration = 0.0f,
-								 INextBotReply *replyWhenAimed = NULL,
-								 const char *reason = NULL );		// aim the bot's head towards the given goal
+								 INextBotReply *replyWhenAimed = nullptr,
+								 const char *reason = nullptr );		// aim the bot's head towards the given goal
 	virtual void AimHeadTowards( CBaseEntity *subject,
 								 LookAtPriorityType priority = BORING, 
 								 float duration = 0.0f,
-								 INextBotReply *replyWhenAimed = NULL,
-								 const char *reason = NULL );		// continually aim the bot's head towards the given subject
+								 INextBotReply *replyWhenAimed = nullptr,
+								 const char *reason = nullptr );		// continually aim the bot's head towards the given subject
 
 	virtual bool IsHeadAimingOnTarget( void ) const;				// return true if the bot's head has achieved its most recent lookat target
 	virtual bool IsHeadSteady( void ) const;						// return true if head is not rapidly turning to look somewhere else

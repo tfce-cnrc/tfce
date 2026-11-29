@@ -506,7 +506,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 
 		int iCurrentWeight = -1;
 		int iBestWeight = -1;// no weapon lower than -1 can be autoswitched to
-		pBest = NULL;
+		pBest = nullptr;
 
 		// If I have a weapon, make sure I'm allowed to holster it
 		if ( pCurrentWeapon )
@@ -515,7 +515,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 			{
 				// Either this weapon doesn't allow autoswitching away from it or I
 				// can't put this weapon away right now, so I can't switch.
-				return NULL;
+				return nullptr;
 			}
 
 			iCurrentWeight = pCurrentWeapon->GetWeight();
@@ -574,7 +574,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 	{
 		CBaseCombatWeapon *pWeapon = GetNextBestWeapon( pPlayer, pCurrentWeapon );
 
-		if ( pWeapon != NULL )
+		if ( pWeapon != nullptr )
 			return pPlayer->Weapon_Switch( pWeapon );
 		
 		return false;
@@ -665,13 +665,13 @@ ConVarRef suitcharger( "sk_suitcharger" );
 	void CMultiplayRules::PlayerSpawn( CBasePlayer *pPlayer )
 	{
 		bool		addDefault;
-		CBaseEntity	*pWeaponEntity = NULL;
+		CBaseEntity	*pWeaponEntity = nullptr;
 
 		pPlayer->EquipSuit();
 		
 		addDefault = true;
 
-		while ( (pWeaponEntity = gEntList.FindEntityByClassname( pWeaponEntity, "game_player_equip" )) != NULL)
+		while ( (pWeaponEntity = gEntList.FindEntityByClassname( pWeaponEntity, "game_player_equip" )) != nullptr)
 		{
 			pWeaponEntity->Touch( pPlayer );
 			addDefault = false;
@@ -735,7 +735,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 			}
 		}
 
-		return NULL;
+		return nullptr;
 	}
 
 	//-----------------------------------------------------------------------------
@@ -1524,7 +1524,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 		g_fGameOver = true;
 		m_flTimeLastMapChangeOrPlayerWasConnected = 0.0f;
 		Msg( "CHANGE LEVEL: %s\n", pszMap );
-		engine->ChangeLevel( pszMap, NULL );
+		engine->ChangeLevel( pszMap, nullptr );
 	}
 
 
@@ -1540,14 +1540,14 @@ ConVarRef suitcharger( "sk_suitcharger" );
 
 		if ( pKV->LoadFromFile( filesystem, "scripts/voicecommands.txt", "GAME" ) )
 		{
-			for ( KeyValues *menu = pKV->GetFirstSubKey(); menu != NULL; menu = menu->GetNextKey() )
+			for ( KeyValues *menu = pKV->GetFirstSubKey(); menu != nullptr; menu = menu->GetNextKey() )
 			{
 				int iMenuIndex = m_VoiceCommandMenus.AddToTail();
 
 				int iNumItems = 0;
 
 				// for each subkey of this menu, add a menu item
-				for ( KeyValues *menuitem = menu->GetFirstSubKey(); menuitem != NULL; menuitem = menuitem->GetNextKey() )
+				for ( KeyValues *menuitem = menu->GetFirstSubKey(); menuitem != nullptr; menuitem = menuitem->GetNextKey() )
 				{
 					iNumItems++;
 
@@ -1647,13 +1647,13 @@ ConVarRef suitcharger( "sk_suitcharger" );
 	{
 		// have the player speak the concept that is in a particular menu slot
 		if ( !pPlayer )
-			return NULL;
+			return nullptr;
 
 		if ( iMenu < 0 || iMenu >= m_VoiceCommandMenus.Count() )
-			return NULL;
+			return nullptr;
 
 		if ( iItem < 0 || iItem >= m_VoiceCommandMenus.Element( iMenu ).Count() )
-			return NULL;
+			return nullptr;
 
 		VoiceCommandMenuItem_t *pItem = &m_VoiceCommandMenus.Element( iMenu ).Element( iItem );
 
@@ -1667,7 +1667,7 @@ ConVarRef suitcharger( "sk_suitcharger" );
 			Assert( pExpresser );
 			pExpresser->AllowMultipleScenes();
 
-			if ( pPlayer->SpeakConceptIfAllowed( pItem->m_iConcept, NULL, szResponse, AI_Response::MAX_RESPONSE_NAME ) )
+			if ( pPlayer->SpeakConceptIfAllowed( pItem->m_iConcept, nullptr, szResponse, AI_Response::MAX_RESPONSE_NAME ) )
 			{
 				// show a subtitle if we need to
 				if ( pItem->m_bShowSubtitle )
@@ -1733,14 +1733,14 @@ ConVarRef suitcharger( "sk_suitcharger" );
 			}
 			else
 			{
-				pItem = NULL;
+				pItem = nullptr;
 			}
 
 			pExpresser->DisallowMultipleScenes();
 			return pItem;
 		}
 
-		return NULL;
+		return nullptr;
 	}
 
 	bool CMultiplayRules::IsLoadingBugBaitReport()

@@ -70,8 +70,8 @@ void CFuncRespawnFlagZone::Touch( CBaseEntity *pOther )
 //-----------------------------------------------------------------------------
 bool PointInRespawnFlagZone( const Vector &vecPoint )
 {
-	CBaseEntity *pTempEnt = NULL;
-	while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_respawnflag" ) ) != NULL )
+	CBaseEntity *pTempEnt = nullptr;
+	while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_respawnflag" ) ) != nullptr )
 	{
 		CFuncRespawnFlagZone *pZone = dynamic_cast<CFuncRespawnFlagZone *>(pTempEnt);
 

@@ -56,11 +56,11 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 bool CPointTeleport::EntityMayTeleport( CBaseEntity *pTarget )
 {
-	if ( pTarget->GetMoveParent() != NULL )
+	if ( pTarget->GetMoveParent() != nullptr )
 	{
 		// Passengers in a vehicle are allowed to teleport; their behavior handles it
 		CBaseCombatCharacter *pBCC = pTarget->MyCombatCharacterPointer();
-		if ( pBCC == NULL || ( pBCC != NULL && pBCC->IsInAVehicle() == false ) )
+		if ( pBCC == nullptr || ( pBCC != nullptr && pBCC->IsInAVehicle() == false ) )
 			return false;
 	}
 
@@ -79,7 +79,7 @@ void CPointTeleport::Activate( void )
 	// Save off the spawn position of the target if instructed to do so
 	if ( m_spawnflags & SF_TELEPORT_TO_SPAWN_POS )
 	{
-		CBaseEntity *pTarget = gEntList.FindEntityByName( NULL, m_target );
+		CBaseEntity *pTarget = gEntList.FindEntityByName( nullptr, m_target );
 		if ( pTarget )
 		{
 			// If teleport object is in a movement hierarchy, remove it first
@@ -113,8 +113,8 @@ void CPointTeleport::Activate( void )
 void CPointTeleport::InputTeleport( inputdata_t &inputdata )
 {
 	// Attempt to find the entity in question
-	CBaseEntity *pTarget = gEntList.FindEntityByName( NULL, m_target, this, inputdata.pActivator, inputdata.pCaller );
-	if ( pTarget == NULL )
+	CBaseEntity *pTarget = gEntList.FindEntityByName( nullptr, m_target, this, inputdata.pActivator, inputdata.pCaller );
+	if ( pTarget == nullptr )
 		return;
 
 	// If teleport object is in a movement hierarchy, remove it first
@@ -124,6 +124,6 @@ void CPointTeleport::InputTeleport( inputdata_t &inputdata )
 		return;
 	}
 
-	pTarget->Teleport( &m_vSaveOrigin, &m_vSaveAngles, NULL );
+	pTarget->Teleport( &m_vSaveOrigin, &m_vSaveAngles, nullptr );
 }
 

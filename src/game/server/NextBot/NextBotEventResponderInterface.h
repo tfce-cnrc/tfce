@@ -40,8 +40,8 @@ public:
 	virtual ~INextBotEventResponder() { }
 	
 	// these methods are used by derived classes to define how events propagate
-	virtual INextBotEventResponder *FirstContainedResponder( void ) const  { return NULL; }
-	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const { return NULL; }
+	virtual INextBotEventResponder *FirstContainedResponder( void ) const  { return nullptr; }
+	virtual INextBotEventResponder *NextContainedResponder( INextBotEventResponder *current ) const { return nullptr; }
 	
 	//
 	// Events.  All events must be 'extended' by calling the derived class explicitly to ensure propagation.
@@ -50,7 +50,7 @@ public:
 	virtual void OnLeaveGround( CBaseEntity *ground );		// invoked when bot leaves ground for any reason
 	virtual void OnLandOnGround( CBaseEntity *ground );		// invoked when bot lands on the ground after being in the air
 
-	virtual void OnContact( CBaseEntity *other, CGameTrace *result = NULL );	// invoked when bot touches 'other'
+	virtual void OnContact( CBaseEntity *other, CGameTrace *result = nullptr );	// invoked when bot touches 'other'
 
 	virtual void OnMoveToSuccess( const Path *path );		// invoked when a bot reaches the end of the given Path
 	virtual void OnMoveToFailure( const Path *path, MoveToFailureType reason );	// invoked when a bot fails to reach the end of the given Path

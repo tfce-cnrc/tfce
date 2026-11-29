@@ -795,7 +795,7 @@ const CEconItemView *CTFRocketPack::GetTauntItem() const
 		return BaseClass::GetTauntItem();
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------

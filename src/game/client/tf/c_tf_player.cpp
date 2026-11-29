@@ -215,7 +215,7 @@ ConVar tf_chat_particle( "tf_chat_particle", "1", FCVAR_ARCHIVE, "Show typing bu
 #define BOMB_HAT_MODEL		"models/props_lakeside_event/bomb_temp_hat.mdl"
 #define BOMBONOMICON_MODEL  "models/props_halloween/bombonomicon.mdl"
 
-IMaterial	*g_pHeadLabelMaterial[2] = { NULL, NULL }; 
+IMaterial	*g_pHeadLabelMaterial[2] = { nullptr, nullptr }; 
 void	SetupHeadLabelMaterials( void );
 
 extern CBaseEntity *BreakModelCreateSingle( CBaseEntity *pOwner, breakmodel_t *pModel, const Vector &position, 
@@ -263,9 +263,9 @@ BonusEffect_t g_BonusEffects[ kBonusEffect_Count ] =
 	{ "TFPlayer.CritHit",					"crit_text",			PATTACH_POINT_FOLLOW,	"head",			kEffectFilter_AttackerOnly, kEffectFilter_AttackerOnly,		true, true },
 	{ "TFPlayer.CritHitMini",				"minicrit_text",		PATTACH_POINT_FOLLOW,	"head",			kEffectFilter_AttackerOnly, kEffectFilter_AttackerOnly,		true, true },
 	{ "TFPlayer.DoubleDonk",				"doubledonk_text",		PATTACH_POINT_FOLLOW,	"head",			kEffectFilter_BothTeams,	kEffectFilter_BothTeams,		true, true },
-	{ NULL,									"sploosh_text",			PATTACH_POINT_FOLLOW,	"head",			kEffectFilter_BothTeams,	kEffectFilter_BothTeams,		true, false },
-	{ NULL,									NULL,					PATTACH_POINT_FOLLOW,	"head",			kEffectFilter_AttackerOnly,	kEffectFilter_AttackerOnly,		true, false },
-	{ NULL,									"dragons_fury_effect",	PATTACH_ABSORIGIN,		NULL,			kEffectFilter_AttackerOnly, kEffectFilter_AttackerOnly,		true, true },
+	{ nullptr,									"sploosh_text",			PATTACH_POINT_FOLLOW,	"head",			kEffectFilter_BothTeams,	kEffectFilter_BothTeams,		true, false },
+	{ nullptr,									nullptr,					PATTACH_POINT_FOLLOW,	"head",			kEffectFilter_AttackerOnly,	kEffectFilter_AttackerOnly,		true, false },
+	{ nullptr,									"dragons_fury_effect",	PATTACH_ABSORIGIN,		nullptr,			kEffectFilter_AttackerOnly, kEffectFilter_AttackerOnly,		true, true },
 	{ "TFPlayer.Stomp",						"stomp_text",			PATTACH_POINT_FOLLOW,	"head",			kEffectFilter_BothTeams,	kEffectFilter_BothTeams,		true, true },
 };
 
@@ -322,7 +322,7 @@ struct killstreak_params_t
 // Base Sheen Colors (Team Red)
 static const killstreak_params_t g_KillStreakEffectsBase[] =
 {
-	killstreak_params_t( 0, NULL, false,	0, 0, 0, 0, 0, 0, 0, 0,0, 0, 0, 0 ),	// Empty (Index 0)
+	killstreak_params_t( 0, nullptr, false,	0, 0, 0, 0, 0, 0, 0, 0,0, 0, 0, 0 ),	// Empty (Index 0)
 	killstreak_params_t( 0, "Effects/AnimatedSheen/animatedsheen0", true,	200, 20,  15,  255, 255, 118, 118, 255, 255, 35,  28,  255 ),
 	killstreak_params_t( 0, "Effects/AnimatedSheen/animatedsheen0", false,	242, 172, 10,  255, 255, 237, 138, 255, 255, 213, 65,  255 ),
 	killstreak_params_t( 0, "Effects/AnimatedSheen/animatedsheen0", false,	255, 75,  5,   255, 255, 111, 5,   255, 255, 137, 31,  255 ),
@@ -335,7 +335,7 @@ static const killstreak_params_t g_KillStreakEffectsBase[] =
 // Optional Team Color
 static const killstreak_params_t g_KillStreakEffectsBlue[] =
 {
-	killstreak_params_t( 0, NULL, false,	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ),	// Empty (Index 0)
+	killstreak_params_t( 0, nullptr, false,	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ),	// Empty (Index 0)
 	killstreak_params_t( 0, "Effects/AnimatedSheen/animatedsheen0", true, 40, 98, 200, 255, 0, 92, 255, 255, 134, 203, 243, 255 ),
 };
 
@@ -375,7 +375,7 @@ void C_TFPlayerPreviewEffect::SetTeam(int nTeam)
 
 	m_nTeam = nTeam;
 
-	const char *pszMaterial = NULL;
+	const char *pszMaterial = nullptr;
 	switch ( m_nTeam )
 	{
 	case TF_TEAM_BLUE:	
@@ -517,7 +517,7 @@ IMPLEMENT_CLIENTCLASS_DT_NOBASE( C_TFRagdoll, DT_TFRagdoll, CTFRagdoll )
 	RecvPropInt( RECVINFO( m_iDamageCustom ) ),
 	RecvPropInt( RECVINFO( m_iTeam ) ),
 	RecvPropInt( RECVINFO( m_iClass ) ),		
-	RecvPropUtlVector( RECVINFO_UTLVECTOR( m_hRagWearables ), 8,	RecvPropEHandle(NULL, 0, 0) ),
+	RecvPropUtlVector( RECVINFO_UTLVECTOR( m_hRagWearables ), 8,	RecvPropEHandle(nullptr, 0, 0) ),
 	RecvPropBool( RECVINFO( m_bGoldRagdoll ) ),
 	RecvPropBool( RECVINFO( m_bIceRagdoll ) ),
 	RecvPropBool( RECVINFO( m_bCritOnHardHit ) ),
@@ -879,7 +879,7 @@ void C_TFRagdoll::CreateTFRagdoll()
 		// the ragdoll Hdr, if we try to create a ragdoll in the same frame that the player
 		// changes their player model.
 		CStudioHdr *pRagdollHdr = GetModelPtr();
-		CStudioHdr *pPlayerHdr = pPlayer ? pPlayer->GetModelPtr() : NULL;
+		CStudioHdr *pPlayerHdr = pPlayer ? pPlayer->GetModelPtr() : nullptr;
 
 		bool bChangedModel = false;
 
@@ -943,7 +943,7 @@ void C_TFRagdoll::CreateTFRagdoll()
 		pPlayer->DropPartyHat( breakParams, m_vecRagdollVelocity.GetForModify() );
 	}
 
-	const char *materialOverrideFilename = NULL;
+	const char *materialOverrideFilename = nullptr;
 
 	if ( m_bFixedConstraints )
 	{
@@ -1052,7 +1052,7 @@ void C_TFRagdoll::CreateTFHeadGib( void )
 {
 	C_TFPlayer *pPlayer = GetPlayer();
 
-	if ( pPlayer && ((pPlayer->m_hFirstGib == NULL) || m_bFeignDeath) )
+	if ( pPlayer && ((pPlayer->m_hFirstGib == nullptr) || m_bFeignDeath) )
 	{
 		Vector vecVelocity = m_vecForce + m_vecRagdollVelocity;
 		VectorNormalize( vecVelocity );
@@ -1062,7 +1062,7 @@ void C_TFRagdoll::CreateTFHeadGib( void )
 		// Use normal Deathcam
 		if ( m_iDamageCustom == TF_DMG_CUSTOM_HEADSHOT_DECAPITATION )
 		{
-			pPlayer->m_hHeadGib = NULL;
+			pPlayer->m_hHeadGib = nullptr;
 		}
 	}
 }
@@ -1084,7 +1084,7 @@ void C_TFRagdoll::CreateTFGibs( bool bDestroyRagdoll, bool bCurrentPosition )
 		EmitSound( "Bombinomicon.Explode" );
 	}
 
-	if ( pPlayer && ((pPlayer->m_hFirstGib == NULL) || m_bFeignDeath) )
+	if ( pPlayer && ((pPlayer->m_hFirstGib == nullptr) || m_bFeignDeath) )
 	{
 		Vector vecVelocity = m_vecForce + m_vecRagdollVelocity;
 		VectorNormalize( vecVelocity );
@@ -1273,7 +1273,7 @@ int C_TFRagdoll::InternalDrawModel( int flags )
 
 	if ( m_MaterialOverride.IsValid() )
 	{
-		modelrender->ForcedMaterialOverride( NULL );
+		modelrender->ForcedMaterialOverride( nullptr );
 	}
 
 	return ret;
@@ -1383,7 +1383,7 @@ void C_TFRagdoll::ClientThink( void )
 		m_bBaseTransform = false;
 
 		m_BoneAccessor.SetReadableBones( 0 );
-		SetupBones( NULL, -1, BONE_USED_BY_ATTACHMENT, gpGlobals->curtime );
+		SetupBones( nullptr, -1, BONE_USED_BY_ATTACHMENT, gpGlobals->curtime );
 	}
 
 	if ( m_bCloaked && m_flPercentInvisible < 1.f )
@@ -1679,7 +1679,7 @@ private:
 //-----------------------------------------------------------------------------
 CSpyInvisProxy::CSpyInvisProxy( void )
 {
-	m_pCloakColorTint = NULL;
+	m_pCloakColorTint = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1785,7 +1785,7 @@ public:
 
 		float flResult = 1.0;
 
-		C_TFPlayer *pPlayer = NULL;
+		C_TFPlayer *pPlayer = nullptr;
 		C_BaseEntity *pEntity = BindArgToEntity( pC_BaseEntity );
 		if ( !pEntity )
 		{
@@ -1936,7 +1936,7 @@ public:
 			return;
 		}
 
-		C_TFPlayer *pPlayer = NULL;
+		C_TFPlayer *pPlayer = nullptr;
 		if ( pEntity->IsPlayer() )
 		{
 			pPlayer = assert_cast< C_TFPlayer* >( pEntity );
@@ -1997,7 +1997,7 @@ public:
 	{
 		Assert( m_pResult );
 
-		C_TFPlayer *pPlayer = NULL;
+		C_TFPlayer *pPlayer = nullptr;
 		C_BaseEntity *pEntity = BindArgToEntity( pC_BaseEntity );
 		if ( !pEntity )
 		{
@@ -2421,7 +2421,7 @@ CEconItemView *GetEconItemViewFromProxyEntity( void *pEntity )
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
 
 	IClientRenderable *pRend = (IClientRenderable *)pEntity;
-	CBaseEntity *pBaseEntity = pRend ? pRend->GetIClientUnknown()->GetBaseEntity() : NULL;
+	CBaseEntity *pBaseEntity = pRend ? pRend->GetIClientUnknown()->GetBaseEntity() : nullptr;
 	
 	// If an entity, find out what types it is and get the econ item view
 	if ( pBaseEntity )
@@ -2460,7 +2460,7 @@ CEconItemView *GetEconItemViewFromProxyEntity( void *pEntity )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2469,7 +2469,7 @@ C_TFPlayer *GetOwnerFromProxyEntity( void *pEntity )
 	tmZone( TELEMETRY_LEVEL0, TMZF_NONE, "%s", __FUNCTION__ );
 
 	IClientRenderable *pRend = ( IClientRenderable * ) pEntity;
-	CBaseEntity *pBaseEntity = pRend ? pRend->GetIClientUnknown()->GetBaseEntity() : NULL;
+	CBaseEntity *pBaseEntity = pRend ? pRend->GetIClientUnknown()->GetBaseEntity() : nullptr;
 
 	// If an entity, find out what types it is and get the econ item view
 	if ( pBaseEntity )
@@ -2479,7 +2479,7 @@ C_TFPlayer *GetOwnerFromProxyEntity( void *pEntity )
 			return dynamic_cast<C_TFPlayer*>( pOwner->GetOwnerEntity() );
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -2502,12 +2502,12 @@ public:
 		m_flSheenOffsetY = 0;
 		m_iSheenDir = 0;
 
-		m_pScaleXVar = NULL;
-		m_pScaleYVar = NULL;
-		m_pOffsetXVar = NULL;
-		m_pOffsetYVar = NULL;
-		m_pDirectionVar = NULL;
-		m_pSheenIndexVar = NULL;
+		m_pScaleXVar = nullptr;
+		m_pScaleYVar = nullptr;
+		m_pOffsetXVar = nullptr;
+		m_pOffsetYVar = nullptr;
+		m_pDirectionVar = nullptr;
+		m_pSheenIndexVar = nullptr;
 
 		// Get Tint
 		m_pTintVar = pMaterial->FindVar( "$sheenmaptint", &foundVar );
@@ -2593,7 +2593,7 @@ public:
 
 		// Find the tf player owner
 		bool bIsFirstPerson = false;
-		C_TFPlayer* pTFPlayer = NULL;
+		C_TFPlayer* pTFPlayer = nullptr;
 		if ( pItem )	// ItemModelPanels
 		{
 			if ( !pBaseEntity )
@@ -2769,7 +2769,7 @@ public:
 			}
 			else
 			{
-				m_flNextStartTime = gpGlobals->curtime + GetTimeBetweenAnims( NULL );
+				m_flNextStartTime = gpGlobals->curtime + GetTimeBetweenAnims( nullptr );
 			}
 		}
 
@@ -2913,7 +2913,7 @@ public:
 
 	void Cleanup()
 	{
-		m_pTintVar = NULL;
+		m_pTintVar = nullptr;
 		CBaseAnimatedTextureProxy::Cleanup();
 	}
 
@@ -2976,9 +2976,9 @@ class CWeaponSkinProxy : public IMaterialProxy
 {
 public:
 	CWeaponSkinProxy( void )
-	: m_pMaterial( NULL )
-	, m_pBaseTextureVar( NULL )
-	, m_pBaseTextureOrig( NULL )
+	: m_pMaterial( nullptr )
+	, m_pBaseTextureVar( nullptr )
+	, m_pBaseTextureOrig( nullptr )
 	, m_nGeneration( CRTime::RTime32TimeCur() )
 	{
 	}
@@ -2991,11 +2991,11 @@ public:
 	inline ITexture* GetWeaponSkinBaseLowRes( bool bPlayerIsLocalPlayer, itemid_t nID, int iTeam ) const
 	{
 		if ( !bPlayerIsLocalPlayer )
-			return NULL;
+			return nullptr;
 		
 		CPlayerInventory *pLocalInv = TFInventoryManager()->GetLocalInventory();
 		if ( !pLocalInv )
-			return NULL;
+			return nullptr;
 
 		return pLocalInv->GetWeaponSkinBaseLowRes( nID, iTeam );
 	}
@@ -3073,7 +3073,7 @@ public:
 		// item to be referred to from multiple materials. The code treats the 
 		// override material as the controller material. 
 		const IMaterial* pMaterialOverride = pItem->GetMaterialOverride( pItem->GetTeamNumber() );
-		const bool cbIsControllingMaterial = pMaterialOverride == NULL || pMaterialOverride == m_pMaterial;
+		const bool cbIsControllingMaterial = pMaterialOverride == nullptr || pMaterialOverride == m_pMaterial;
 
 		// if we're not using high res, check if we should down res
 		// We may force low res for some composites. 
@@ -3089,8 +3089,8 @@ public:
 		{
 			// Skip this so we dont see a pop in staging
 			{
-				pItem->SetWeaponSkinBase( NULL );
-				pItem->SetWeaponSkinBaseCompositor( NULL );
+				pItem->SetWeaponSkinBase( nullptr );
+				pItem->SetWeaponSkinBaseCompositor( nullptr );
 			}
 		}
 
@@ -3169,8 +3169,8 @@ public:
 
 			if ( cleanupCompositor )
 			{
-				pItem->SetWeaponSkinBaseCompositor( NULL );
-				pWeaponSkinBaseCompositor = NULL;
+				pItem->SetWeaponSkinBaseCompositor( nullptr );
+				pWeaponSkinBaseCompositor = nullptr;
 			}
 
 			if ( bUseLowRes )
@@ -3184,7 +3184,7 @@ public:
 		}
 
 		// Start the composite. 
-		KeyValues* rootKV = NULL;
+		KeyValues* rootKV = nullptr;
 		float flWear = 0;
 		if ( !GetPaintKitWear( pItem, flWear ) )
 		{
@@ -3456,41 +3456,41 @@ C_TFPlayer::C_TFPlayer() :
 	memset( m_pKartParticles, NULL, sizeof( m_pKartParticles ) );
 	memset( m_pKartSounds, NULL, sizeof( m_pKartSounds ) );
 
-	m_pMVMEyeGlowEffect[ 0 ] = NULL;
-	m_pMVMEyeGlowEffect[ 1 ] = NULL;
+	m_pMVMEyeGlowEffect[ 0 ] = nullptr;
+	m_pMVMEyeGlowEffect[ 1 ] = nullptr;
 
 	m_flNextSheenStartTime = 0;
 	
-	m_pTeleporterEffect = NULL;
-	m_pBurningSound = NULL;
-	m_pBurningEffect = NULL;
-	m_pUrineEffect = NULL;
-	m_pMilkEffect = NULL;
-	m_pGasEffect = NULL;
-	m_pSoldierOffensiveBuffEffect = NULL;
-	m_pSoldierDefensiveBuffEffect = NULL;
-	m_pSoldierOffensiveHealthRegenBuffEffect = NULL;
-	m_pSoldierNoHealingDamageBuffEffect = NULL;
-	m_pCritBoostEffect = NULL;
+	m_pTeleporterEffect = nullptr;
+	m_pBurningSound = nullptr;
+	m_pBurningEffect = nullptr;
+	m_pUrineEffect = nullptr;
+	m_pMilkEffect = nullptr;
+	m_pGasEffect = nullptr;
+	m_pSoldierOffensiveBuffEffect = nullptr;
+	m_pSoldierDefensiveBuffEffect = nullptr;
+	m_pSoldierOffensiveHealthRegenBuffEffect = nullptr;
+	m_pSoldierNoHealingDamageBuffEffect = nullptr;
+	m_pCritBoostEffect = nullptr;
 	m_flBurnEffectStartTime = 0;
-	m_pDisguisingEffect = NULL;
-	m_pSaveMeEffect = NULL;
-	m_pTypingEffect = NULL;
-	m_pTauntWithMeEffect = NULL;
-	m_hOldObserverTarget = NULL;
+	m_pDisguisingEffect = nullptr;
+	m_pSaveMeEffect = nullptr;
+	m_pTypingEffect = nullptr;
+	m_pTauntWithMeEffect = nullptr;
+	m_hOldObserverTarget = nullptr;
 	m_iOldObserverMode = OBS_MODE_NONE;
-	m_pStunnedEffect = NULL;
-	m_pPhaseStandingEffect = NULL;
-	m_pRadiusHealEffect = NULL;
-	m_pKingRuneRadiusEffect = NULL;
-	m_pKingBuffRadiusEffect = NULL;
-	m_pRunePlagueEffect = NULL;
-	m_pMegaHealEffect = NULL;
-	m_pTempShield = NULL;
+	m_pStunnedEffect = nullptr;
+	m_pPhaseStandingEffect = nullptr;
+	m_pRadiusHealEffect = nullptr;
+	m_pKingRuneRadiusEffect = nullptr;
+	m_pKingBuffRadiusEffect = nullptr;
+	m_pRunePlagueEffect = nullptr;
+	m_pMegaHealEffect = nullptr;
+	m_pTempShield = nullptr;
 
-	m_pMVMBotRadiowave = NULL;
+	m_pMVMBotRadiowave = nullptr;
 
-	m_pRuneChargeReadyEffect = NULL;
+	m_pRuneChargeReadyEffect = nullptr;
 
 	m_aGibs.Purge();
 	m_aNormalGibs.PurgeAndDeleteElements();
@@ -3498,7 +3498,7 @@ C_TFPlayer::C_TFPlayer() :
 
 	m_bCigaretteSmokeActive = false;
 
-	m_hRagdoll.Set( NULL );
+	m_hRagdoll.Set( nullptr );
 
 	m_iPreviousMetal = 0;
 	m_bIsDisplayingNemesisIcon = false;
@@ -3508,7 +3508,7 @@ C_TFPlayer::C_TFPlayer() :
 	m_bWasTaunting = false;
 	m_angTauntPredViewAngles.Init();
 	m_angTauntEngViewAngles.Init();
-	m_pTauntSoundLoop = NULL;
+	m_pTauntSoundLoop = nullptr;
 
 	m_flWaterImpactTime = 0.0f;
 //	m_rtSpottedInPVSTime = 0;
@@ -3530,7 +3530,7 @@ C_TFPlayer::C_TFPlayer() :
 	m_flLastDuckJumpInterp = 0.0f;
 	m_flDuckJumpInterp = 0.0f;
 
-	m_pPowerupGlowEffect = NULL;
+	m_pPowerupGlowEffect = nullptr;
 
 	m_nBotSkill = -1;
 	m_nOldBotSkill = -1;
@@ -3540,10 +3540,10 @@ C_TFPlayer::C_TFPlayer() :
 
 	m_bBodygroupsDirty = false;
 	
-	m_pBlastJumpLoop = NULL;
+	m_pBlastJumpLoop = nullptr;
 	m_flBlastJumpLaunchTime = 0.f;
 
-	m_pFallingSoundLoop = NULL;
+	m_pFallingSoundLoop = nullptr;
 
 	m_nExperienceLevel = 0;
 	m_nExperienceLevelProgress = 0;
@@ -3568,12 +3568,12 @@ C_TFPlayer::C_TFPlayer() :
 
 	m_flChangeClassTime = 0.f;
 
-	m_hRevivePrompt = NULL;
+	m_hRevivePrompt = nullptr;
 
 	m_bIsDisplayingTranqMark = false;
 	m_eDisplayingRuneIcon = RUNE_NONE;
 
-	m_pKart = NULL;
+	m_pKart = nullptr;
 	m_iOldKartHealth = 0;
 
 	m_bUsingActionSlot = false;
@@ -3609,7 +3609,7 @@ C_TFPlayer::C_TFPlayer() :
 	//AddPhonemeFile
 	engine->AddPhonemeFile( "scripts/game_sounds_vo_phonemes.txt" );
 	engine->AddPhonemeFile( "scripts/game_sounds_vo_phonemes_local.txt" );	// Stomp over english for phoneme data
-	engine->AddPhonemeFile( NULL );			// Null indicates to engine that we are done loading phonemes if there are any present
+	engine->AddPhonemeFile( nullptr );			// Null indicates to engine that we are done loading phonemes if there are any present
 }
 
 C_TFPlayer::~C_TFPlayer()
@@ -3621,13 +3621,13 @@ C_TFPlayer::~C_TFPlayer()
 	if ( m_pBlastJumpLoop )
 	{
 		controller.SoundDestroy( m_pBlastJumpLoop );
-		m_pBlastJumpLoop = NULL;
+		m_pBlastJumpLoop = nullptr;
 	}
 
 	if ( m_pFallingSoundLoop )
 	{
 		controller.SoundDestroy( m_pFallingSoundLoop );
-		m_pFallingSoundLoop = NULL;
+		m_pFallingSoundLoop = nullptr;
 	}
 
 	StopTauntSoundLoop();
@@ -4048,7 +4048,7 @@ void C_TFPlayer::OnDataChanged( DataUpdateType_t updateType )
 		}
 
 		bool bNeedsPowerupGlow = ShouldShowPowerupGlowEffect();
-		bool bHasPowerupGlow = m_pPowerupGlowEffect != NULL;
+		bool bHasPowerupGlow = m_pPowerupGlowEffect != nullptr;
 		if ( bNeedsPowerupGlow != bHasPowerupGlow )
 		{
 			UpdateGlowEffect();
@@ -4146,7 +4146,7 @@ void C_TFPlayer::OnDataChanged( DataUpdateType_t updateType )
 		if ( ( nNewWaterLevel == WL_Eyes ) && ( gpGlobals->curtime - m_flWaterEntryTime ) < 0.5f ) 
 		{
 			CNewParticleEffect *pEffect = ParticleProp()->Create( "water_playerdive", PATTACH_ABSORIGIN_FOLLOW );
-			ParticleProp()->AddControlPoint( pEffect, 1, NULL, PATTACH_WORLDORIGIN, NULL, WorldSpaceCenter() );
+			ParticleProp()->AddControlPoint( pEffect, 1, nullptr, PATTACH_WORLDORIGIN, nullptr, WorldSpaceCenter() );
 		}		
 		// If player was up to his eyes in water and is now out to waist level or less, play a water drip effect
 		else if ( m_nOldWaterLevel == WL_Eyes && ( nNewWaterLevel < WL_Eyes ) && !bJustSpawned )
@@ -4403,7 +4403,7 @@ void C_TFPlayer::UpdateTauntItem()
 		int iClass = GetPlayerClass()->GetClassIndex();
 
 		// Only the local player's loadout is known on the client
-		CEconItemView *pMiscItemView = IsLocalPlayer() ? TFInventoryManager()->GetLocalTFInventory()->GetItemInLoadout( iClass, m_nActiveTauntSlot ) : NULL;
+		CEconItemView *pMiscItemView = IsLocalPlayer() ? TFInventoryManager()->GetLocalTFInventory()->GetItemInLoadout( iClass, m_nActiveTauntSlot ) : nullptr;
 		if ( pMiscItemView )
 		{
 			m_TauntEconItemView = *pMiscItemView;
@@ -4425,7 +4425,7 @@ void C_TFPlayer::UpdateKartEffects()
 	if ( m_hKartDamageEffect )
 	{
 		ParticleProp()->StopEmission( m_hKartDamageEffect );
-		m_hKartDamageEffect = NULL;
+		m_hKartDamageEffect = nullptr;
 	}
 
 	if ( !m_Shared.InCond( TF_COND_HALLOWEEN_KART ) )
@@ -4467,7 +4467,7 @@ void C_TFPlayer::UpdateKartSounds()
 	// Create our engine sound if we dont have one and need one
 	if ( m_Shared.InCond( TF_COND_HALLOWEEN_KART ) )
 	{
-		if ( m_pKartSounds[ KART_SOUND_ENGINE_LOOP ] == NULL )
+		if ( m_pKartSounds[ KART_SOUND_ENGINE_LOOP ] == nullptr )
 		{
 			CBroadcastRecipientFilter filter;
 			m_pKartSounds[ KART_SOUND_ENGINE_LOOP ] = controller.SoundCreate( filter, entindex(), "BumperCar.GoLoop" );
@@ -4477,7 +4477,7 @@ void C_TFPlayer::UpdateKartSounds()
 	else if ( m_pKartSounds[ KART_SOUND_ENGINE_LOOP ] )
 	{
 		controller.SoundDestroy( m_pKartSounds[ KART_SOUND_ENGINE_LOOP ] );
-		m_pKartSounds[ KART_SOUND_ENGINE_LOOP ] = NULL;
+		m_pKartSounds[ KART_SOUND_ENGINE_LOOP ] = nullptr;
 	}
 
 	if ( m_pKartSounds[ KART_SOUND_ENGINE_LOOP ] )
@@ -4512,7 +4512,7 @@ void C_TFPlayer::InitInvulnerableMaterial( void )
 	if ( !pLocalPlayer )
 		return;
 
-	const char *pszMaterial = NULL;
+	const char *pszMaterial = nullptr;
 
 	int iVisibleTeam = GetTeamNumber();
 	// if this player is disguised and on the other team, use disguise team
@@ -4568,7 +4568,7 @@ void C_TFPlayer::StopBurningSound( void )
 	if ( m_pBurningSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pBurningSound );
-		m_pBurningSound = NULL;
+		m_pBurningSound = nullptr;
 	}
 }
 
@@ -4583,7 +4583,7 @@ void C_TFPlayer::StopBlastJumpLoopSound( int iUserID )
 		{
 			CSoundEnvelopeController &controller = CSoundEnvelopeController::GetController();
 			controller.SoundDestroy( m_pBlastJumpLoop );
-			m_pBlastJumpLoop = NULL;
+			m_pBlastJumpLoop = nullptr;
 		}
 	}
 }
@@ -4606,7 +4606,7 @@ void C_TFPlayer::UpdateRecentlyTeleportedEffect( void )
 		}
 		if ( !m_pTeleporterEffect )
 		{
-			const char *pszEffectName = NULL;
+			const char *pszEffectName = nullptr;
 
 			int iTeam = GetTeamNumber();
 			if ( m_Shared.InCond( TF_COND_DISGUISED ) )
@@ -4628,7 +4628,7 @@ void C_TFPlayer::UpdateRecentlyTeleportedEffect( void )
 
 			if ( TFGameRules()->IsMannVsMachineMode() && IsABot() )
 			{
-				pszEffectName = NULL;
+				pszEffectName = nullptr;
 			}
 
 			if ( pszEffectName )
@@ -4648,7 +4648,7 @@ void C_TFPlayer::UpdateRecentlyTeleportedEffect( void )
 		if ( m_pTeleporterEffect )
 		{
 			ParticleProp()->StopEmission( m_pTeleporterEffect );
-			m_pTeleporterEffect = NULL;
+			m_pTeleporterEffect = nullptr;
 		}
 	}
 }
@@ -4713,7 +4713,7 @@ void C_TFPlayer::UpdateRuneIcon( bool bForceStop /*= false */ )
 
 	if ( bAllowedToShow && ( carryingRuneType != m_eDisplayingRuneIcon ) )
 	{
-		const char* pszEffect = NULL;
+		const char* pszEffect = nullptr;
 		if ( carryingRuneType > RUNE_NONE && carryingRuneType < RUNE_TYPES_MAX )
 		{
 			pszEffect = GetPowerupIconName( carryingRuneType, iTeam );
@@ -4812,7 +4812,7 @@ CStudioHdr *C_TFPlayer::OnNewModel( void )
 	InitializePoseParams();
 
 	// Init flexes, cancel any scenes we're playing
-	ClearSceneEvents( NULL, false );
+	ClearSceneEvents( nullptr, false );
 
 	// Reset the flex weights.
 	ResetFlexWeights( hdr );
@@ -4874,7 +4874,7 @@ void C_TFPlayer::ShowNemesisIcon( bool bShow )
 {
 	if ( bShow )
 	{
-		const char *pszEffect = NULL;
+		const char *pszEffect = nullptr;
 		switch ( GetTeamNumber() )
 		{
 		case TF_TEAM_RED:
@@ -5058,7 +5058,7 @@ void C_TFPlayer::TurnOffTauntCam_Finish( void )
 		angles = vec3_angle;
 	}
 
-	::input->CAM_SetCameraThirdData( NULL, angles );
+	::input->CAM_SetCameraThirdData( nullptr, angles );
 
 	// Reset the old view angles.
 //	engine->SetViewAngles( m_angTauntEngViewAngles );
@@ -5181,7 +5181,7 @@ void C_TFPlayer::TauntCamInterpolation()
 		vecOrigin += pLocalPlayer->GetViewOffset();
 
 		Vector vecForward, vecUp;
-		AngleVectors( QAngle( vecCamOffset[PITCH], vecCamOffset[YAW], 0 ), &vecForward, NULL, &vecUp );
+		AngleVectors( QAngle( vecCamOffset[PITCH], vecCamOffset[YAW], 0 ), &vecForward, nullptr, &vecUp );
 
 		trace_t trace;
 		UTIL_TraceHull( vecOrigin, vecOrigin - ( vecForward * m_flTauntCamCurrentDist ) + ( vecUp * m_flTauntCamCurrentDistUp ), Vector( -9.f, -9.f, -9.f ), 
@@ -5230,7 +5230,7 @@ void C_TFPlayer::StopTauntSoundLoop()
 	{
 		CSoundEnvelopeController &controller = CSoundEnvelopeController::GetController();
 		controller.SoundDestroy( m_pTauntSoundLoop );
-		m_pTauntSoundLoop = NULL;
+		m_pTauntSoundLoop = nullptr;
 	}
 }
 
@@ -5374,7 +5374,7 @@ void C_TFPlayer::ClientThink()
 	}
 
 	// Clear our healer, it'll be reset by the medigun client think if we're being healed
-	m_hHealer = NULL;
+	m_hHealer = nullptr;
 
 	// Start smoke if we're not invisible or disguised.
 	if ( CanLightCigarette() )
@@ -5436,7 +5436,7 @@ void C_TFPlayer::ClientThink()
 		if ( !IsAlive() )
 		{
 			controller.SoundDestroy( m_pBlastJumpLoop );
-			m_pBlastJumpLoop = NULL;
+			m_pBlastJumpLoop = nullptr;
 		}
 		else
 		{
@@ -5459,7 +5459,7 @@ void C_TFPlayer::ClientThink()
 	{
 		CSoundEnvelopeController &controller = CSoundEnvelopeController::GetController();
 		controller.SoundDestroy( m_pFallingSoundLoop );
-		m_pFallingSoundLoop = NULL;
+		m_pFallingSoundLoop = nullptr;
 	}
 
 	if ( HasTheFlag() && GetGlowObject() )
@@ -5467,7 +5467,7 @@ void C_TFPlayer::ClientThink()
 		C_TFItem *pFlag = GetItem();
 		if ( pFlag->ShouldHideGlowEffect() )
 		{
-			GetGlowObject()->SetEntity( NULL );
+			GetGlowObject()->SetEntity( nullptr );
 		}
 		else
 		{
@@ -5505,7 +5505,7 @@ void C_TFPlayer::ClientThink()
 	else if ( m_pRuneChargeReadyEffect && ( m_Shared.IsStealthed() || !m_Shared.IsRuneCharged() ) )
 	{
 		ParticleProp()->StopEmission( m_pRuneChargeReadyEffect );
-		m_pRuneChargeReadyEffect = NULL;
+		m_pRuneChargeReadyEffect = nullptr;
 	}
 
 	UpdateRuneIcon();
@@ -5714,15 +5714,15 @@ void C_TFPlayer::AvoidPlayers( CUserCmd *pCmd )
 	int nAvoidPlayerCount = 0;
 	C_TFPlayer *pAvoidPlayerList[MAX_PLAYERS_ARRAY_SAFE];
 
-	C_TFPlayer *pIntersectPlayer = NULL;
-	CBaseObject *pIntersectObject = NULL;
+	C_TFPlayer *pIntersectPlayer = nullptr;
+	CBaseObject *pIntersectObject = nullptr;
 	float flAvoidRadius = 0.0f;
 
 	Vector vecAvoidCenter, vecAvoidMin, vecAvoidMax;
 	for ( int i = 0; i < pTeam->GetNumPlayers(); ++i )
 	{
 		C_TFPlayer *pAvoidPlayer = static_cast< C_TFPlayer * >( pTeam->GetPlayer( i ) );
-		if ( pAvoidPlayer == NULL )
+		if ( pAvoidPlayer == nullptr )
 			continue;
 		// Is the avoid player me?
 		if ( pAvoidPlayer == this )
@@ -5860,7 +5860,7 @@ void C_TFPlayer::AvoidPlayers( CUserCmd *pCmd )
 		// We are not moving, but we're still intersecting.
 		QAngle angView = pCmd->viewangles;
 		angView.x = 0.0f;
-		AngleVectors( angView, NULL, &vecPush, NULL );
+		AngleVectors( angView, nullptr, &vecPush, nullptr );
 	}
 
 	// Move away from the other player/object.
@@ -5878,7 +5878,7 @@ void C_TFPlayer::AvoidPlayers( CUserCmd *pCmd )
 	float flMaxPlayerSpeed = MaxSpeed();
 	float flCropFraction = 1.33333333f;
 
-	if ( ( GetFlags() & FL_DUCKING ) && ( GetGroundEntity() != NULL ) )
+	if ( ( GetFlags() & FL_DUCKING ) && ( GetGroundEntity() != nullptr ) )
 	{	
 		flMaxPlayerSpeed *= flCropFraction;
 	}	
@@ -5896,7 +5896,7 @@ void C_TFPlayer::AvoidPlayers( CUserCmd *pCmd )
 	Vector currentdir;
 	Vector rightdir;
 
-	AngleVectors( vAngles, &currentdir, &rightdir, NULL );
+	AngleVectors( vAngles, &currentdir, &rightdir, nullptr );
 
 	Vector vDirection = vecSeparationVelocity;
 
@@ -6110,7 +6110,7 @@ void C_TFPlayer::CreateBombonomiconHint()
 
 		CSingleUserRecipientFilter filter(this);
 		CSoundParameters params;
-		if ( CBaseEntity::GetParametersForSound( "Halloween.BombinomiconSpin", params, NULL ) )
+		if ( CBaseEntity::GetParametersForSound( "Halloween.BombinomiconSpin", params, nullptr ) )
 		{
 			EmitSound_t es( params );
 			EmitSound( filter, m_hBombonomiconHint->entindex(), es );
@@ -6145,7 +6145,7 @@ void C_TFPlayer::CleanUpAnimationOnSpawn()
 	InitializePoseParams();
 
 	// Init flexes, cancel any scenes we're playing
-	ClearSceneEvents( NULL, false );
+	ClearSceneEvents( nullptr, false );
 
 	// Reset the flex weights.
 	ResetFlexWeights( GetModelPtr() );
@@ -6538,7 +6538,7 @@ Vector C_TFPlayer::GetDeathViewPosition()
 void C_TFPlayer::CalcDeathCamView(Vector& eyeOrigin, QAngle& eyeAngles, float& fov)
 {
 	CBaseEntity	* killer = GetObserverTarget();
-	C_BaseAnimating *pKillerAnimating = killer ? killer->GetBaseAnimating() : NULL;
+	C_BaseAnimating *pKillerAnimating = killer ? killer->GetBaseAnimating() : nullptr;
 
 	// Swing to face our killer within half the death anim time
 	float interpolation = ( gpGlobals->curtime - m_flDeathTime ) / (TF_DEATH_ANIMATION_TIME * 0.5);
@@ -6686,7 +6686,7 @@ void C_TFPlayer::GetTeamColor( Color &color )
 C_BaseAnimating *C_TFPlayer::BecomeRagdollOnClient()
 {
 	// Let the C_TFRagdoll take care of this.
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -6700,13 +6700,13 @@ IRagdoll* C_TFPlayer::GetRepresentativeRagdoll() const
 	{
 		C_TFRagdoll *pRagdoll = static_cast<C_TFRagdoll*>( m_hRagdoll.Get() );
 		if ( !pRagdoll )
-			return NULL;
+			return nullptr;
 
 		return pRagdoll->GetIRagdoll();
 	}
 	else
 	{
-		return NULL;
+		return nullptr;
 	}
 }
 
@@ -6808,7 +6808,7 @@ void C_TFPlayer::CreatePlayerGibs( const Vector &vecOrigin, const Vector &vecVel
 	if ( !bWearableGibs )
 	{
 		// Gib the player's body.
-		m_hHeadGib = NULL;
+		m_hHeadGib = nullptr;
 		m_hSpawnedGibs.Purge();
 
 		bool bHasCustomModel = GetPlayerClass()->HasCustomModel();
@@ -6846,7 +6846,7 @@ void C_TFPlayer::CreatePlayerGibs( const Vector &vecOrigin, const Vector &vecVel
 				}
 			}
 			
-			m_hFirstGib = CreateGibsFromList( headGib, nModelIndex, NULL, breakParams, this, -1 , false, true, &m_hSpawnedGibs, bBurning );
+			m_hFirstGib = CreateGibsFromList( headGib, nModelIndex, nullptr, breakParams, this, -1 , false, true, &m_hSpawnedGibs, bBurning );
 			m_hHeadGib = m_hFirstGib;
 			if ( m_hFirstGib )
 			{
@@ -6864,7 +6864,7 @@ void C_TFPlayer::CreatePlayerGibs( const Vector &vecOrigin, const Vector &vecVel
 		else
 		{
 			CheckAndUpdateGibType();
-			m_hFirstGib = CreateGibsFromList( m_aGibs, nModelIndex, NULL, breakParams, this, -1 , false, true, &m_hSpawnedGibs, bBurning );
+			m_hFirstGib = CreateGibsFromList( m_aGibs, nModelIndex, nullptr, breakParams, this, -1 , false, true, &m_hSpawnedGibs, bBurning );
 		}
 		DropPartyHat( breakParams, vecBreakVelocity );
 	}
@@ -7055,7 +7055,7 @@ C_BaseObject *C_TFPlayer::GetObjectOfType( int iObjectType, int iObjectMode ) co
 		return pObj;
 	}
 	
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -7156,7 +7156,7 @@ int C_TFPlayer::GetSkin()
 	int iVisibleTeam = GetTeamNumber();
 
 	// if this player is disguised and on the other team, use disguise team
-	if ( m_Shared.InCond( TF_COND_DISGUISED_AS_DISPENSER ) && IsEnemyPlayer() && ( GetFlags() & FL_DUCKING ) && ( GetGroundEntity() != NULL ) )
+	if ( m_Shared.InCond( TF_COND_DISGUISED_AS_DISPENSER ) && IsEnemyPlayer() && ( GetFlags() & FL_DUCKING ) && ( GetGroundEntity() != nullptr ) )
 	{
 		iVisibleTeam = ( iVisibleTeam == TF_TEAM_RED ? TF_TEAM_BLUE : TF_TEAM_RED );
 	}
@@ -7295,7 +7295,7 @@ void C_TFPlayer::ClientPlayerRespawn( void )
 		ResetToneMapping(1.0);
 
 		// Release the duck toggle key
-		KeyUp( &in_ducktoggle, NULL ); 
+		KeyUp( &in_ducktoggle, nullptr ); 
 
 		IGameEvent *event = gameeventmanager->CreateEvent( "localplayer_respawn" );
 		if ( event )
@@ -7319,7 +7319,7 @@ void C_TFPlayer::ClientPlayerRespawn( void )
 		if ( m_hRevivePrompt )
 		{
 			m_hRevivePrompt->MarkForDeletion();
-			m_hRevivePrompt = NULL;
+			m_hRevivePrompt = nullptr;
 		}
 
 		m_bNotifiedWeaponInspectThisLife = false;
@@ -7336,8 +7336,8 @@ void C_TFPlayer::ClientPlayerRespawn( void )
 
 	UpdateMVMEyeGlowEffect( true );
 
-	m_hHeadGib = NULL;
-	m_hFirstGib = NULL;
+	m_hHeadGib = nullptr;
+	m_hFirstGib = nullptr;
 	m_hSpawnedGibs.Purge();
 
 	m_fMetersRan = 0;
@@ -7550,7 +7550,7 @@ void C_TFPlayer::StopSaveMeEffect( bool bForceRemoveInstantly /*= false*/ )
 			ParticleProp()->StopEmission( m_pSaveMeEffect );
 		}
 		
-		m_pSaveMeEffect = NULL;
+		m_pSaveMeEffect = nullptr;
 	}
 }
 
@@ -7591,7 +7591,7 @@ void C_TFPlayer::ToggleTypingEffect( bool bToggle )
 		if ( m_pTypingEffect )
 		{
 			ParticleProp()->StopEmissionAndDestroyImmediately( m_pTypingEffect );
-			m_pTypingEffect = NULL;
+			m_pTypingEffect = nullptr;
 		}
 	}
 }
@@ -7638,7 +7638,7 @@ void C_TFPlayer::StopTauntWithMeEffect()
 	if ( m_pTauntWithMeEffect )
 	{
 		ParticleProp()->StopEmissionAndDestroyImmediately( m_pTauntWithMeEffect );		
-		m_pTauntWithMeEffect = NULL;
+		m_pTauntWithMeEffect = nullptr;
 	}
 }
 
@@ -7683,7 +7683,7 @@ void C_TFPlayer::RemoveKart()
 		// Remove from the client entity list.
 		ClientEntityList().RemoveEntity( m_pKart->GetClientHandle() );
 		m_pKart->Release();
-		m_pKart = NULL;
+		m_pKart = nullptr;
 
 		TrackAngRotation( true );
 	}
@@ -7723,7 +7723,7 @@ void C_TFPlayer::StopKartEffect()
 		if ( m_pKartParticles[i] )
 		{
 			m_pKart->ParticleProp()->StopEmission( m_pKartParticles[i] );
-			m_pKartParticles[i] = NULL;
+			m_pKartParticles[i] = nullptr;
 		}
 	}
 }
@@ -7830,7 +7830,7 @@ int	C_TFPlayer::DrawOverriddenViewmodel( C_BaseViewModel *pViewmodel, int flags 
 
 		if ( flags & STUDIO_RENDER )
 		{
-			modelrender->ForcedMaterialOverride( NULL );
+			modelrender->ForcedMaterialOverride( nullptr );
 		}
 	}
 
@@ -8131,7 +8131,7 @@ void C_TFPlayer::BuildTransformations( CStudioHdr *hdr, Vector *pos, Quaternion 
 {
 	BaseClass::BuildTransformations( hdr, pos, q, cameraTransform, boneMask, boneComputed );
 
-	if ( GetGroundEntity() == NULL )
+	if ( GetGroundEntity() == nullptr )
 	{
 		Vector hullSizeNormal = VEC_HULL_MAX_SCALED( this ) - VEC_HULL_MIN_SCALED( this );
 		Vector hullSizeCrouch = VEC_DUCK_HULL_MAX_SCALED( this ) - VEC_DUCK_HULL_MIN_SCALED( this );
@@ -8254,7 +8254,7 @@ bool C_TFPlayer::MedicIsReleasingCharge( void )
 	{
 		CTFWeaponBase *pWpn = GetActiveTFWeapon();
 
-		if ( pWpn == NULL )
+		if ( pWpn == nullptr )
 			return false;
 
 		CWeaponMedigun *pMedigun = dynamic_cast <CWeaponMedigun*>( pWpn );
@@ -8345,7 +8345,7 @@ Vector C_TFPlayer::GetChaseCamViewOffset( CBaseEntity *target )
 //-----------------------------------------------------------------------------
 void C_TFPlayer::ValidateModelIndex( void )
 {
-	if ( m_Shared.InCond( TF_COND_DISGUISED_AS_DISPENSER ) && IsEnemyPlayer() && ( GetFlags() & FL_DUCKING ) && ( GetGroundEntity() != NULL ) )
+	if ( m_Shared.InCond( TF_COND_DISGUISED_AS_DISPENSER ) && IsEnemyPlayer() && ( GetFlags() & FL_DUCKING ) && ( GetGroundEntity() != nullptr ) )
 	{
 		m_nModelIndex = modelinfo->GetModelIndex( "models/buildables/dispenser_light.mdl" );
 
@@ -8379,7 +8379,7 @@ void C_TFPlayer::ValidateModelIndex( void )
 		}
 	}
 
-	if ( m_iSpyMaskBodygroup > -1 && GetModelPtr() != NULL && IsPlayerClass( TF_CLASS_SPY ) )
+	if ( m_iSpyMaskBodygroup > -1 && GetModelPtr() != nullptr && IsPlayerClass( TF_CLASS_SPY ) )
 	{
 		if ( m_Shared.InCond( TF_COND_DISGUISED ) || m_Shared.InCond( TF_COND_DISGUISED_AS_DISPENSER ) )
 		{
@@ -8437,7 +8437,7 @@ void C_TFPlayer::FireEvent( const Vector& origin, const QAngle& angles, int even
 			{
 				ParticleProp()->Create("snow_steppuff01", PATTACH_ABSORIGIN, 0 );
 				Vector right;
-				AngleVectors( angles, 0, &right, 0 );
+				AngleVectors( angles, nullptr, &right, nullptr );
 
 				// Figure out where the top of the stepping leg is 
 				trace_t tr;
@@ -8446,7 +8446,7 @@ void C_TFPlayer::FireEvent( const Vector& origin, const QAngle& angles, int even
 
 				// Find where that leg hits the ground
 				UTIL_TraceLine( hipOrigin, hipOrigin + Vector(0, 0, -COORD_EXTENT * 1.74), 
-					MASK_SOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &tr);
+					MASK_SOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &tr);
 
 				// Create the decal
 				CPVSFilter filter( tr.endpos );
@@ -8854,7 +8854,7 @@ bool C_TFPlayer::IsAllowedToSwitchWeapons( void )
 
 IMaterial *C_TFPlayer::GetHeadLabelMaterial( void )
 {
-	if ( g_pHeadLabelMaterial[0] == NULL )
+	if ( g_pHeadLabelMaterial[0] == nullptr )
 		SetupHeadLabelMaterials();
 
 	int nTeam;
@@ -8891,7 +8891,7 @@ void SetupHeadLabelMaterials( void )
 		if ( g_pHeadLabelMaterial[i] )
 		{
 			g_pHeadLabelMaterial[i]->DecrementReferenceCount();
-			g_pHeadLabelMaterial[i] = NULL;
+			g_pHeadLabelMaterial[i] = nullptr;
 		}
 
 		g_pHeadLabelMaterial[i] = materials->FindMaterial( pszHeadLabelNames[i], TEXTURE_GROUP_VGUI );
@@ -8933,7 +8933,7 @@ static void cc_tf_player_lastdisguise( const CCommand &args )
 {
 	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return;
 
 	// disguise as our last known disguise. desired disguise will be initted to something sensible
@@ -8976,7 +8976,7 @@ static void cc_tf_player_disguise( const CCommand &args )
 {
 	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return;
 
 	if ( args.ArgC() >= 3 )
@@ -9120,7 +9120,7 @@ void C_TFPlayer::GetTargetIDDataString( bool bIsDisguised, OUT_Z_BYTECAP(iMaxLen
 
 	if ( IsPlayerClass( TF_CLASS_MEDIC ) )
 	{
-		CTFWeaponBase *pMedigun = NULL;
+		CTFWeaponBase *pMedigun = nullptr;
 
 		// Medics put their ubercharge & medigun type into the data string
 		wchar_t wszChargeLevel[ 10 ];
@@ -9359,7 +9359,7 @@ void C_TFPlayer::UpdateSpyStateChange( void )
 		if ( m_pSpeedBoostEffect )
 		{
 			ParticleProp()->StopEmission( m_pSpeedBoostEffect );
-			m_pSpeedBoostEffect = NULL;
+			m_pSpeedBoostEffect = nullptr;
 		}
 
 		m_Shared.EndRadiusHealEffect();
@@ -9404,7 +9404,7 @@ void C_TFPlayer::UpdateOverhealEffect( void )
 		else if ( m_pOverHealedEffect )
 		{
 			ParticleProp()->StopEmission( m_pOverHealedEffect );
-			m_pOverHealedEffect = NULL;
+			m_pOverHealedEffect = nullptr;
 			CreateOverhealEffect( iTeam );
 		}
 	}
@@ -9413,7 +9413,7 @@ void C_TFPlayer::UpdateOverhealEffect( void )
 		if ( m_pOverHealedEffect )
 		{
 			ParticleProp()->StopEmission( m_pOverHealedEffect );
-			m_pOverHealedEffect = NULL;
+			m_pOverHealedEffect = nullptr;
 		}
 	}
 }
@@ -9423,7 +9423,7 @@ void C_TFPlayer::UpdateOverhealEffect( void )
 //-----------------------------------------------------------------------------
 void C_TFPlayer::CreateOverhealEffect( int iTeam )
 {
-	const char *pEffect = NULL;
+	const char *pEffect = nullptr;
 	switch( iTeam )
 	{
 	case TF_TEAM_BLUE:
@@ -9456,7 +9456,7 @@ void C_TFPlayer::SetMetersRan( float fMeters, int iFrame )
 
 bool C_TFPlayer::InSameDisguisedTeam( CBaseEntity *pEnt )
 {
-	if ( pEnt == NULL )
+	if ( pEnt == nullptr )
 		return false;
 
 	int iMyApparentTeam = GetTeamNumber();
@@ -9523,7 +9523,7 @@ void C_TFPlayer::CreateBoneAttachmentsFromWearables( C_TFRagdoll *pRagdoll, bool
 			continue;
 
 		CAttributeContainer *pCont		   = pItem->GetAttributeContainer();
-		CEconItemView		*pEconItemView = pCont ? pCont->GetItem() : NULL;
+		CEconItemView		*pEconItemView = pCont ? pCont->GetItem() : nullptr;
 
 		// If this is a decapitated ragdoll, don't attach anything in our head/misc item slots.
 		if ( IsDecapitationCustomDamageType( pRagdoll->GetDamageCustom() ) )
@@ -9587,7 +9587,7 @@ void C_TFPlayer::CreateBoneAttachmentsFromWearables( C_TFRagdoll *pRagdoll, bool
 CEconItemView *C_TFPlayer::GetInspectItem( int *pLastItem )
 {
 	int iItemsFound = 0;
-	CEconItemView *pFirstItem = NULL;
+	CEconItemView *pFirstItem = nullptr;
 	int nCount = WeaponCount();
 	for ( int i = 0; i < nCount; ++i )
 	{
@@ -9650,7 +9650,7 @@ CEconItemView *C_TFPlayer::GetInspectItem( int *pLastItem )
 		return pFirstItem;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -9681,7 +9681,7 @@ void C_TFPlayer::UpdateDemomanEyeEffect( int iDecapitations )
 	if ( m_pEyeEffect )
 	{
 		ParticleProp()->StopEmission( m_pEyeEffect );
-		m_pEyeEffect = NULL;
+		m_pEyeEffect = nullptr;
 	}
 	
 	if ( iDecapitations == 0 )
@@ -9700,7 +9700,7 @@ void C_TFPlayer::UpdateDemomanEyeEffect( int iDecapitations )
 const char *C_TFPlayer::GetDemomanEyeEffectName( int iDecapitations )
 {
 	if ( iDecapitations < 1 )
-		return NULL;
+		return nullptr;
 
 	switch ( iDecapitations )
 	{
@@ -9724,8 +9724,8 @@ void C_TFPlayer::UpdateMVMEyeGlowEffect( bool bVisible )
 	
 	// Remove the eye glows
 	ParticleProp()->StopParticlesNamed( "bot_eye_glow", true );
-	m_pMVMEyeGlowEffect[ 0 ] = NULL;
-	m_pMVMEyeGlowEffect[ 1 ] = NULL;
+	m_pMVMEyeGlowEffect[ 0 ] = nullptr;
+	m_pMVMEyeGlowEffect[ 1 ] = nullptr;
 
 	if ( bVisible )
 	{
@@ -9875,7 +9875,7 @@ const char* C_TFPlayer::GetBossProgressImageName() const
 		return GetPlayerClass()->GetClassIconName();
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -10064,14 +10064,14 @@ void C_TFPlayer::FireGameEvent( IGameEvent *event )
 		}
 
 		// Play the sound!
-		if( ShouldPlayEffect( eSoundFilter, pAttacker, pVictim ) && g_BonusEffects[ eBonusEffect ].m_pszSoundName != NULL )
+		if( ShouldPlayEffect( eSoundFilter, pAttacker, pVictim ) && g_BonusEffects[ eBonusEffect ].m_pszSoundName != nullptr )
 		{
 			const bool& bPlayInAttackersEars = g_BonusEffects[ eBonusEffect ].m_bPlaySoundInAttackersEars;
 
 			// sound effects
 			EmitSound_t params;
 			params.m_flSoundTime = 0;
-			params.m_pflSoundDuration = 0;
+			params.m_pflSoundDuration = nullptr;
 			params.m_pSoundName = g_BonusEffects[ eBonusEffect ].m_pszSoundName;
 
 			CPASFilter filter( pVictim->GetAbsOrigin() );
@@ -10193,7 +10193,7 @@ void C_TFPlayer::FireGameEvent( IGameEvent *event )
 			CBaseEntity *pMarker = ClientEntityList().GetEnt( nMarkerIndex );
 			if ( pMarker )
 			{
-				m_hRevivePrompt = ShowRevivePrompt( pMarker, "#TF_Prompt_Revive_Title", "#TF_Prompt_Revive_Message", "#TF_Prompt_Revive_Cancel", &PromptAcceptReviveCallback, NULL, NULL );
+				m_hRevivePrompt = ShowRevivePrompt( pMarker, "#TF_Prompt_Revive_Title", "#TF_Prompt_Revive_Message", "#TF_Prompt_Revive_Cancel", &PromptAcceptReviveCallback, nullptr, nullptr );
 				if ( m_hRevivePrompt )
 				{
 					m_hRevivePrompt->SetKeyBoardInputEnabled( false );
@@ -10209,7 +10209,7 @@ void C_TFPlayer::FireGameEvent( IGameEvent *event )
 		if ( m_hRevivePrompt )
 		{
 			m_hRevivePrompt->MarkForDeletion();
-			m_hRevivePrompt = NULL;
+			m_hRevivePrompt = nullptr;
 		}
 	}
 	else if ( FStrEq( event->GetName(), "player_abandoned_match" ) )
@@ -10380,7 +10380,7 @@ void C_TFPlayer::DestroyGlowEffect( void )
 	if ( m_pPowerupGlowEffect )
 	{
 		delete m_pPowerupGlowEffect;
-		m_pPowerupGlowEffect = NULL;
+		m_pPowerupGlowEffect = nullptr;
 	}
 }
 
@@ -10617,7 +10617,7 @@ void C_TFPlayer::UpdateOverheadEffects()
 		{
 			float flCurrentOffset = flFirstEffectOffset + flEffectGap * iValidParticleIndex;
 			Vector vecOffset = vecOverheadEffectPosition + flCurrentOffset * vecRightOffset;
-			ParticleProp()->AddControlPoint( hEffect, 0, this, PATTACH_ABSORIGIN_FOLLOW, 0, vecOffset );
+			ParticleProp()->AddControlPoint( hEffect, 0, this, PATTACH_ABSORIGIN_FOLLOW, nullptr, vecOffset );
 			iValidParticleIndex++;
 		}
 	}

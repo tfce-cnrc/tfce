@@ -416,7 +416,7 @@ const char* CObjectSapper::GetSapperSoundName( void )
 {
 	if ( szSapperSound[ 0 ] == '\0' )
 	{
-		const char *pchModelName = NULL;
+		const char *pchModelName = nullptr;
 		if ( GetBuilder() )
 		{
 			CTFWeaponBuilder *pWeapon = dynamic_cast< CTFWeaponBuilder* >( GetBuilder()->Weapon_GetWeaponByType( TF_WPN_TYPE_BUILDING ) );
@@ -577,7 +577,7 @@ void CObjectSapper::TakeSpyWeaponDamage( const CTakeDamageInfo &info, float flDa
 	sapperInfo.SetDamage( flDamage );
 	sapperInfo.SetDamageType( ( info.GetDamageType() & ~( DMG_USEDISTANCEMOD | DMG_BLAST | DMG_BUCKSHOT | DMG_CRITICAL ) ) | DMG_FROM_OTHER_SAPPER );
 	sapperInfo.SetCritType( CTakeDamageInfo::CRIT_NONE );
-	sapperInfo.SetWeapon( NULL );
+	sapperInfo.SetWeapon( nullptr );
 
 	m_bTakingSpyWeaponDamage = true;
 	TakeDamage( sapperInfo );
@@ -723,7 +723,7 @@ void CObjectSapper::ApplyRoboSapper( CTFPlayer *pTarget, float flDuration, int n
 
 			// Ignore bots we can't see
 			trace_t	trace;
-			UTIL_TraceLine( pPlayer->WorldSpaceCenter(), WorldSpaceCenter(), MASK_SOLID_BRUSHONLY, NULL, COLLISION_GROUP_NONE, &trace );
+			UTIL_TraceLine( pPlayer->WorldSpaceCenter(), WorldSpaceCenter(), MASK_SOLID_BRUSHONLY, nullptr, COLLISION_GROUP_NONE, &trace );
 			if ( trace.fraction < 1.0f )
 				continue;
 

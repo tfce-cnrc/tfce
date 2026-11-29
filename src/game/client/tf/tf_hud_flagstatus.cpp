@@ -228,7 +228,7 @@ void CTFArrowPanel::Paint()
 	panelRotation.SetTranslation( Vector( x + nWidth/2, y + nHeight/2, 0 ) );
 	pRenderContext->LoadMatrix( panelRotation );
 
-	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, m_pMaterial );
+	IMesh *pMesh = pRenderContext->GetDynamicMesh( true, nullptr, nullptr, m_pMaterial );
 
 	CMeshBuilder meshBuilder;
 	meshBuilder.Begin( pMesh, MATERIAL_QUADS, 1 );
@@ -278,7 +278,7 @@ CTFFlagStatus::CTFFlagStatus( Panel *parent, const char *name ) : EditablePanel(
 	m_pArrow = new CTFArrowPanel( this, "Arrow" );
 	m_pStatusIcon = new CTFImagePanel( this, "StatusIcon" );
 	m_pBriefcase = new CTFImagePanel( this, "Briefcase" );
-	m_hEntity = NULL;
+	m_hEntity = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -288,7 +288,7 @@ void CTFFlagStatus::ApplySchemeSettings( IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 	{
@@ -301,7 +301,7 @@ void CTFFlagStatus::ApplySchemeSettings( IScheme *pScheme )
 	}
 
 	// load control settings...
-	LoadControlSettings( "resource/UI/FlagStatus.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/FlagStatus.res", nullptr, nullptr, pConditions );
 
 	if ( pConditions )
 	{
@@ -363,13 +363,13 @@ void CTFFlagStatus::UpdateStatus( void )
 //-----------------------------------------------------------------------------
 CTFHudFlagObjectives::CTFHudFlagObjectives( Panel *parent, const char *name ) : EditablePanel( parent, name )
 {
-	m_pCarriedImage = NULL;
-	m_pPlayingTo = NULL;
+	m_pCarriedImage = nullptr;
+	m_pPlayingTo = nullptr;
 	m_bFlagAnimationPlayed = false;
 	m_bCarryingFlag = false;
-	m_pSpecCarriedImage = NULL;
-	m_pPoisonImage = NULL;
-	m_pPoisonTimeLabel = NULL;
+	m_pSpecCarriedImage = nullptr;
+	m_pPoisonImage = nullptr;
+	m_pPoisonTimeLabel = nullptr;
 
 	m_pRedFlag = new CTFFlagStatus( this, "RedFlag" );
 	m_pBlueFlag = new CTFFlagStatus( this, "BlueFlag" );
@@ -402,7 +402,7 @@ void CTFHudFlagObjectives::ApplySchemeSettings( IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 	bool bHybrid = TFGameRules() && TFGameRules()->IsPlayingHybrid_CTF_CP();
 	bool bMVM = TFGameRules() && TFGameRules()->IsMannVsMachineMode();
@@ -410,12 +410,12 @@ void CTFHudFlagObjectives::ApplySchemeSettings( IScheme *pScheme )
 
 	int nNumFlags = 0;
 
-	if ( m_pRedFlag && m_pRedFlag->GetEntity() != NULL )
+	if ( m_pRedFlag && m_pRedFlag->GetEntity() != nullptr )
 	{
 		nNumFlags++;
 	}
 	
-	if ( m_pBlueFlag && m_pBlueFlag->GetEntity() != NULL )
+	if ( m_pBlueFlag && m_pBlueFlag->GetEntity() != nullptr )
 	{
 		nNumFlags++;
 	}
@@ -474,7 +474,7 @@ void CTFHudFlagObjectives::ApplySchemeSettings( IScheme *pScheme )
 	}
 	
 	// load control settings...
-	LoadControlSettings( "resource/UI/HudObjectiveFlagPanel.res", NULL, NULL, pConditions );
+	LoadControlSettings( "resource/UI/HudObjectiveFlagPanel.res", nullptr, nullptr, pConditions );
 
 	m_pCarriedImage = dynamic_cast<ImagePanel *>( FindChildByName( "CarriedImage" ) );
 	m_pPlayingTo = dynamic_cast<CExLabel *>( FindChildByName( "PlayingTo" ) );
@@ -544,7 +544,7 @@ void CTFHudFlagObjectives::OnTick()
 		CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag* >( m_pBlueFlag->GetEntity() );
 		if ( !pFlag || pFlag->IsDisabled() )
 		{
-			m_pBlueFlag->SetEntity( NULL );
+			m_pBlueFlag->SetEntity( nullptr );
 		}
 	}
 
@@ -554,7 +554,7 @@ void CTFHudFlagObjectives::OnTick()
 		CCaptureFlag *pFlag = dynamic_cast< CCaptureFlag* >( m_pRedFlag->GetEntity() );
 		if ( !pFlag || pFlag->IsDisabled() )
 		{
-			m_pRedFlag->SetEntity( NULL );
+			m_pRedFlag->SetEntity( nullptr );
 		}
 	}
 
@@ -680,7 +680,7 @@ void CTFHudFlagObjectives::OnTick()
 
 	// check the local player to see if they're spectating, OBS_MODE_IN_EYE, and the target entity is carrying the flag
 	bool bSpecCarriedImage = false;
-	CCaptureFlag *pPoisonFlag = NULL;
+	CCaptureFlag *pPoisonFlag = nullptr;
 	C_TFPlayer *pPlayer = C_TFPlayer::GetLocalTFPlayer();
 	if ( pPlayer )
 	{
@@ -777,7 +777,7 @@ void CTFHudFlagObjectives::UpdateStatus( C_BasePlayer *pNewOwner /*= NULL*/, C_B
 	C_TFPlayer *pLocalPlayer = ToTFPlayer( C_BasePlayer::GetLocalPlayer() );
 
 	// are we carrying a flag?
-	CCaptureFlag *pPlayerFlag = NULL;
+	CCaptureFlag *pPlayerFlag = nullptr;
 	if ( pLocalPlayer && pLocalPlayer->HasItem() && pLocalPlayer->GetItem()->GetItemID() == TF_ITEM_CAPTURE_FLAG )
 	{
 		if ( !pNewOwner || pNewOwner == pLocalPlayer )
@@ -881,7 +881,7 @@ void CTFHudFlagObjectives::UpdateStatus( C_BasePlayer *pNewOwner /*= NULL*/, C_B
 
 		if ( m_pBlueFlag )
 		{
-			if ( m_pBlueFlag->GetEntity() != NULL )
+			if ( m_pBlueFlag->GetEntity() != nullptr )
 			{
 				if ( !m_pBlueFlag->IsVisible() )
 				{
@@ -901,7 +901,7 @@ void CTFHudFlagObjectives::UpdateStatus( C_BasePlayer *pNewOwner /*= NULL*/, C_B
 
 		if ( m_pRedFlag )
 		{
-			if ( m_pRedFlag->GetEntity() != NULL )
+			if ( m_pRedFlag->GetEntity() != nullptr )
 			{
 				if ( !m_pRedFlag->IsVisible() )
 				{
@@ -956,7 +956,7 @@ CUtlVector< CTFFlagCalloutPanel* > CTFFlagCalloutPanel::m_FlagCalloutPanels;
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CTFFlagCalloutPanel::CTFFlagCalloutPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, pElementName )
+CTFFlagCalloutPanel::CTFFlagCalloutPanel( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, pElementName )
 {
 	m_FlagCalloutPanels.AddToTail( this );
 
@@ -975,7 +975,7 @@ CTFFlagCalloutPanel::CTFFlagCalloutPanel( const char *pElementName ) : CHudEleme
 
 	m_flRemoveTime = 1.f;
 	m_flFirstDisplayTime = 1.f;
-	m_pArrowMaterial = NULL;
+	m_pArrowMaterial = nullptr;
 	m_iDrawArrow = DRAW_ARROW_UP;
 	m_bFlagVisible = false;		// On screen, line-of-sight
 
@@ -1062,7 +1062,7 @@ void CTFFlagCalloutPanel::GetCalloutPosition( const Vector &vecDelta, float flRa
 	QAngle playerAngles = MainViewAngles();
 
 	Vector forward, right, up( 0.f, 0.f, 1.f );
-	AngleVectors( playerAngles, &forward, NULL, NULL );
+	AngleVectors( playerAngles, &forward, nullptr, nullptr );
 	forward.z = 0.f;
 	VectorNormalize( forward );
 	CrossProduct( up, forward, right );
@@ -1105,7 +1105,7 @@ void CTFFlagCalloutPanel::OnTick( void )
 	if ( nDisplayMode == FLAG_CALLER_DISPLAY_ENEMY_ONE )
 	{
 		int nHighestValue = 0;
-		CCaptureFlag *pMostValuableFlag = NULL;
+		CCaptureFlag *pMostValuableFlag = nullptr;
 
 		for ( int i = 0; i < ICaptureFlagAutoList::AutoList().Count(); ++i )
 		{
@@ -1207,7 +1207,7 @@ void CTFFlagCalloutPanel::OnTick( void )
 		// On screen
 		// If our target isn't visible, we draw transparently
 		trace_t	tr;
-		UTIL_TraceLine( vecTarget, MainViewOrigin(), MASK_VISIBLE, NULL, COLLISION_GROUP_NONE, &tr );
+		UTIL_TraceLine( vecTarget, MainViewOrigin(), MASK_VISIBLE, nullptr, COLLISION_GROUP_NONE, &tr );
 		if ( tr.fraction >= 1.f )
 		{
 			m_bFlagVisible = true;
@@ -1359,7 +1359,7 @@ CTFFlagCalloutPanel *CTFFlagCalloutPanel::AddFlagCalloutIfNotFound( CCaptureFlag
 	{
 		if ( m_FlagCalloutPanels[i]->m_hFlag == pFlag )
 		{
-			return NULL;
+			return nullptr;
 		}
 	}
 

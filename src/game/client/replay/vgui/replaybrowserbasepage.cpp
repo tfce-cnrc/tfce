@@ -179,7 +179,7 @@ void CReplayBrowserBasePage::DeleteDetailsPanelAndShowReplayList()
 	if ( m_hReplayDetailsPanel )
 	{
 		m_hReplayDetailsPanel->MarkForDeletion();
-		m_hReplayDetailsPanel = NULL;
+		m_hReplayDetailsPanel = nullptr;
 	}
 
 	m_pReplayList->SetVisible( true );
@@ -210,7 +210,7 @@ void CReplayBrowserBasePage::FreeDetailsPanelMovieLock()
 
 bool CReplayBrowserBasePage::IsDetailsViewOpen()
 {
-	return m_hReplayDetailsPanel.Get() != NULL && m_hReplayDetailsPanel->IsVisible();
+	return m_hReplayDetailsPanel.Get() != nullptr && m_hReplayDetailsPanel->IsVisible();
 }
 
 #endif

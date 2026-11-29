@@ -30,9 +30,9 @@ Path::Path( void )
 	
 	m_cursorPos = 0.0f;
 	m_isCursorDataDirty = true;
-	m_cursorData.segmentPrior = NULL;
+	m_cursorData.segmentPrior = nullptr;
 	m_ageTimer.Invalidate();
-	m_subject = NULL;
+	m_subject = nullptr;
 }
 
 
@@ -65,7 +65,7 @@ bool Path::ComputePathDetails( INextBot *bot, const Vector &start )
 		// start in first area's center
 		m_path[0].pos = m_path[0].area->GetCenter();
 	}	
-	m_path[0].ladder = NULL;
+	m_path[0].ladder = nullptr;
 	m_path[0].how = NUM_TRAVERSE_TYPES;
 	m_path[0].type = ON_GROUND;
 
@@ -77,7 +77,7 @@ bool Path::ComputePathDetails( INextBot *bot, const Vector &start )
 		
 		if ( to->how <= GO_WEST )		// walk along the floor to the next area
 		{
-			to->ladder = NULL;
+			to->ladder = nullptr;
 
 			from->area->ComputePortal( to->area, (NavDirType)to->how, &to->m_portalCenter, &to->m_portalHalfWidth );
 
@@ -243,7 +243,7 @@ bool Path::ComputePathDetails( INextBot *bot, const Vector &start )
 		else if ( to->how == GO_ELEVATOR_UP || to->how == GO_ELEVATOR_DOWN )
 		{
 			to->pos = to->area->GetCenter();
-			to->ladder = NULL;
+			to->ladder = nullptr;
 		}
 	}
 
@@ -411,11 +411,11 @@ bool Path::BuildTrivialPath( INextBot *bot, const Vector &goal )
 
 	/// @todo Dangerous to use "nearset" nav area - could be far away
 	CNavArea *startArea = TheNavMesh->GetNearestNavArea( start );
-	if (startArea == NULL)
+	if (startArea == nullptr)
 		return false;
 
 	CNavArea *goalArea = TheNavMesh->GetNearestNavArea( goal );
-	if (goalArea == NULL)
+	if (goalArea == nullptr)
 		return false;
 
 	m_segmentCount = 2;
@@ -424,7 +424,7 @@ bool Path::BuildTrivialPath( INextBot *bot, const Vector &goal )
 	m_path[0].pos.x = start.x;
 	m_path[0].pos.y = start.y;
 	m_path[0].pos.z = startArea->GetZ( start );
-	m_path[0].ladder = NULL;
+	m_path[0].ladder = nullptr;
 	m_path[0].how = NUM_TRAVERSE_TYPES;
 	m_path[0].type = ON_GROUND;
 
@@ -432,7 +432,7 @@ bool Path::BuildTrivialPath( INextBot *bot, const Vector &goal )
 	m_path[1].pos.x = goal.x;
 	m_path[1].pos.y = goal.y;
 	m_path[1].pos.z = goalArea->GetZ( goal );
-	m_path[1].ladder = NULL;
+	m_path[1].ladder = nullptr;
 	m_path[1].how = NUM_TRAVERSE_TYPES;
 	m_path[1].type = ON_GROUND;
 
@@ -471,7 +471,7 @@ void Path::Draw( const Path::Segment *start ) const
 	while( s && count-- )
 	{
 		const Segment *next = NextSegment( s );
-		if ( next == NULL )
+		if ( next == nullptr )
 		{
 			// end of the path
 			break;
@@ -577,7 +577,7 @@ void Path::DrawInterpolated( float from, float to )
 int Path::FindNextOccludedNode( INextBot *bot, int anchorIndex )
 {
 	ILocomotion *mover = bot->GetLocomotionInterface();
-	if ( mover == NULL)
+	if ( mover == nullptr)
 	{
 		return m_segmentCount;
 	}
@@ -798,7 +798,7 @@ const Vector &Path::GetClosestPosition( const Vector &pos, const Segment *start,
 {
 	const Segment *segment = (start) ? start : &m_path[0];
 	
-	if (segment == NULL)
+	if (segment == nullptr)
 	{
 		return pos;
 	}
@@ -1040,7 +1040,7 @@ const Path::Data &Path::GetCursorData( void ) const
 		m_cursorData.pos = vec3_origin;
 		m_cursorData.forward = Vector( 1.0f, 0, 0 );
 		m_cursorData.curvature = 0.0f;
-		m_cursorData.segmentPrior = NULL;
+		m_cursorData.segmentPrior = nullptr;
 	}
 	
 	return m_cursorData;

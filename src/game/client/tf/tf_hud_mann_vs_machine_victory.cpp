@@ -60,13 +60,13 @@ DECLARE_BUILD_FACTORY( CVictoryPanel );
 
 CVictoryPanel::CVictoryPanel( Panel *parent, const char *pName )
 	: vgui::EditablePanel( parent, pName )
-	, m_pHeaderContainer( NULL )
-	, m_pCreditContainerPanel( NULL )
-	, m_pTotalGameCreditSpendPanel( NULL )
-	, m_pTeamStatsContainerPanel( NULL) 
-	, m_pYourStatsContainerPanel( NULL) 
-	, m_pRatingContainerPanel( NULL) 
-	, m_pDoneButton( NULL) 
+	, m_pHeaderContainer( nullptr )
+	, m_pCreditContainerPanel( nullptr )
+	, m_pTotalGameCreditSpendPanel( nullptr )
+	, m_pTeamStatsContainerPanel( nullptr) 
+	, m_pYourStatsContainerPanel( nullptr) 
+	, m_pRatingContainerPanel( nullptr) 
+	, m_pDoneButton( nullptr) 
 {
 	SetMouseInputEnabled( true );
 

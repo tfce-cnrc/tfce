@@ -32,7 +32,7 @@
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTFPVEWinPanel::CTFPVEWinPanel( IViewPort *pViewPort ) : EditablePanel( NULL, "PVEWinPanel" )
+CTFPVEWinPanel::CTFPVEWinPanel( IViewPort *pViewPort ) : EditablePanel( nullptr, "PVEWinPanel" )
 {
 	//SetAlpha( 0 );
 	SetScheme( "ClientScheme" );
@@ -44,10 +44,10 @@ CTFPVEWinPanel::CTFPVEWinPanel( IViewPort *pViewPort ) : EditablePanel( NULL, "P
 
 	m_bShouldBeVisible = false;
 
-	m_pRespecContainerPanel = NULL;
-	m_pRespecBackground = NULL;
-	m_pRespecCountLabel = NULL;
-	m_pRespecTextLabel = NULL;
+	m_pRespecContainerPanel = nullptr;
+	m_pRespecBackground = nullptr;
+	m_pRespecCountLabel = nullptr;
+	m_pRespecTextLabel = nullptr;
 
 	vgui::ivgui()->AddTickSignal( GetVPanel(), 50 );
 }

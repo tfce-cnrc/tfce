@@ -15,7 +15,7 @@ public:
 	ActionResult< CMerasmus >	Update( CMerasmus *me, float interval ) override;
 
 	EventDesiredResult< CMerasmus > OnStuck( CMerasmus *me ) override;
-	EventDesiredResult< CMerasmus > OnContact( CMerasmus *me, CBaseEntity *other, CGameTrace *result = NULL ) override;
+	EventDesiredResult< CMerasmus > OnContact( CMerasmus *me, CBaseEntity *other, CGameTrace *result = nullptr ) override;
 
 	const char *GetName( void ) const override	{ return "Attack"; }		// return name of this action
 

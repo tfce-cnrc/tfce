@@ -28,7 +28,7 @@ class CAI_Component
 {
 	DECLARE_CLASS_NOBASE( CAI_Component );
 protected:
-	CAI_Component( CAI_BaseNPC *pOuter = NULL )
+	CAI_Component( CAI_BaseNPC *pOuter = nullptr )
 	 : m_pOuter(pOuter)
 	{
 	}
@@ -114,7 +114,7 @@ protected:
 	
 	int					CapabilitiesGet();
 
-	float				GetLastThink( const char *szContext = NULL );
+	float				GetLastThink( const char *szContext = nullptr );
 
 public:
 #if defined(new)

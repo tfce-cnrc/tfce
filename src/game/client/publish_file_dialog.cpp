@@ -37,7 +37,7 @@ static CUtlString g_PreviewFilename;
 
 ConVar publish_file_last_dir( "publish_file_last_dir", "", FCVAR_ARCHIVE | FCVAR_CLIENTDLL | FCVAR_HIDDEN | FCVAR_DONTRECORD );
 
-CFilePublishDialog *g_pSteamFilePublishDialog = NULL;
+CFilePublishDialog *g_pSteamFilePublishDialog = nullptr;
 
 #define WORKSHOP_TEMP_UPLOAD_DIR "workshop/upload"
 
@@ -74,7 +74,7 @@ private:
 //-----------------------------------------------------------------------------
 CFilePublishDialog::CFilePublishDialog( Panel *parent, const char *name, PublishedFileDetails_t *pDetails ) : BaseClass( parent, name )
 {
-	m_pPrepareFileThread = NULL;
+	m_pPrepareFileThread = nullptr;
 
 	g_pSteamFilePublishDialog = this;
 
@@ -85,7 +85,7 @@ CFilePublishDialog::CFilePublishDialog( Panel *parent, const char *name, Publish
 	vgui::ivgui()->AddTickSignal( GetVPanel(), 0 );
 
 	// Save this for later
-	if ( pDetails != NULL )
+	if ( pDetails != nullptr )
 	{
 		m_FileDetails = *pDetails;
 		m_bAddingNewFile = false;
@@ -95,7 +95,7 @@ CFilePublishDialog::CFilePublishDialog( Panel *parent, const char *name, Publish
 	else
 	{
 		// Clear it out
-		m_FileDetails.lpszFilename = NULL;
+		m_FileDetails.lpszFilename = nullptr;
 		m_FileDetails.publishedFileDetails.m_eVisibility = k_ERemoteStoragePublishedFileVisibilityPublic;
 		m_FileDetails.publishedFileDetails.m_hFile = k_UGCHandleInvalid;
 		m_FileDetails.publishedFileDetails.m_hPreviewFile = k_UGCHandleInvalid;
@@ -122,7 +122,7 @@ CFilePublishDialog::CFilePublishDialog( Panel *parent, const char *name, Publish
 	m_pCroppedTextureImagePanel->SetSize( DesiredPreviewWidth(), DesiredPreviewHeight() );
 	m_pCroppedTextureImagePanel->SetVisible( true );
 
-	m_pStatusBox = NULL;
+	m_pStatusBox = nullptr;
 
 	// Start downloading our preview image
 	m_bPreviewDownloadPending = false;
@@ -135,7 +135,7 @@ CFilePublishDialog::CFilePublishDialog( Panel *parent, const char *name, Publish
 CFilePublishDialog::~CFilePublishDialog()
 {
 	//delete m_pConfigCombo;
-	g_pSteamFilePublishDialog = NULL;
+	g_pSteamFilePublishDialog = nullptr;
 
 	// We should be in a modal dialog when this is running, not closable
 	Assert( !m_pPrepareFileThread );
@@ -143,7 +143,7 @@ CFilePublishDialog::~CFilePublishDialog()
 	{
 		m_pPrepareFileThread->Stop();
 		delete m_pPrepareFileThread;
-		m_pPrepareFileThread = NULL;
+		m_pPrepareFileThread = nullptr;
 	}
 }
 
@@ -233,7 +233,7 @@ void CFilePublishDialog::ShowStatusWindow( StatusCode_t statusCode )
 	if ( m_pStatusBox )
 	{
 		m_pStatusBox->CloseModal();
-		m_pStatusBox = NULL; // FIXME: Does this clear up the memory?
+		m_pStatusBox = nullptr; // FIXME: Does this clear up the memory?
 	}
 
 	const char *lpszText = GetStatusString( statusCode );
@@ -254,7 +254,7 @@ void CFilePublishDialog::ShowStatusWindow( StatusCode_t statusCode )
 void CFilePublishDialog::HideStatusWindow( void )
 {
 	m_pStatusBox->CloseModal();
-	m_pStatusBox = NULL;
+	m_pStatusBox = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -287,7 +287,7 @@ void CFilePublishDialog::OnTick( void )
 			// Finished, trigger handler
 			int result = m_pPrepareFileThread->GetResult();
 			delete m_pPrepareFileThread;
-			m_pPrepareFileThread = NULL;
+			m_pPrepareFileThread = nullptr;
 			OnFilePrepared( result == 0 ? kNoError : kFailedToPrepareFile );
 		}
 	}
@@ -325,7 +325,7 @@ void CFilePublishDialog::OnTick( void )
 //-----------------------------------------------------------------------------
 void CFilePublishDialog::SetPreviewImage( const char *lpszFilename )
 {
-	if ( lpszFilename == NULL )
+	if ( lpszFilename == nullptr )
 		return;
 
 	// Retain this
@@ -787,7 +787,7 @@ bool CFilePublishDialog::UpdateFileInternal()
 
 	if ( !bError )
 	{
-		SteamAPICall_t hSteamAPICall = steamapicontext->SteamUGC()->SubmitItemUpdate( hItem, NULL );
+		SteamAPICall_t hSteamAPICall = steamapicontext->SteamUGC()->SubmitItemUpdate( hItem, nullptr );
 		m_callbackPublishFile.Set( hSteamAPICall, this, &CFilePublishDialog::Steam_OnPublishFile );
 		return true;
 	}
@@ -851,7 +851,7 @@ void CFilePublishDialog::OnCommand( const char *command )
 		m_fileOpenMode = FILEOPEN_MAIN_FILE;
 
 		// Create a new dialog
-		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( NULL, "Select File", true );
+		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
 		pDlg->AddFilter( GetFileTypes( IMPORT_FILTER_MAP ), GetFileTypeDescriptions( IMPORT_FILTER_MAP ), true );
 		if ( !FStrEq( publish_file_last_dir.GetString(), "" ) )
 		{
@@ -880,7 +880,7 @@ void CFilePublishDialog::OnCommand( const char *command )
 		m_fileOpenMode = FILEOPEN_MAIN_FILE;
 
 		// Create a new dialog
-		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( NULL, "Select File", true );
+		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
 		pDlg->AddFilter( GetFileTypes( IMPORT_FILTER_OTHER ), GetFileTypeDescriptions( IMPORT_FILTER_OTHER ), true );
 		if ( !FStrEq( publish_file_last_dir.GetString(), "" ) )
 		{
@@ -909,7 +909,7 @@ void CFilePublishDialog::OnCommand( const char *command )
 		m_fileOpenMode = FILEOPEN_PREVIEW;
 		
 		// Create a new dialog
-		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( NULL, "Select File", true );
+		vgui::FileOpenDialog *pDlg = new vgui::FileOpenDialog( nullptr, "Select File", true );
 		pDlg->AddFilter( GetPreviewFileTypes(), GetPreviewFileTypeDescriptions(), true );
 		if ( !FStrEq( publish_file_last_dir.GetString(), "" ) )
 		{

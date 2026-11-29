@@ -111,7 +111,7 @@ public: // IGameEventListener:
 
 private:
 	
-	void UpdateStatus( C_BasePlayer *pNewOwner = NULL, C_BaseEntity *pFlagEntity = NULL );
+	void UpdateStatus( C_BasePlayer *pNewOwner = nullptr, C_BaseEntity *pFlagEntity = nullptr );
 	void SetPlayingToLabelVisible( bool bVisible );
 	void SetCarriedImage( const char *pchIcon );
 

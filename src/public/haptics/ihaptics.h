@@ -136,7 +136,7 @@ public: // Notify methods
 
 inline void IHaptics::ClearNavigationClass( void )
 {
-	 SetNavigationClass(0);
+	 SetNavigationClass(nullptr);
 }
 
 extern IHaptics* haptics;

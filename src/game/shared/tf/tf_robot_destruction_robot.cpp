@@ -90,7 +90,7 @@ void CTFRobotDestruction_RobotAnimController::Update()
 	Approach( m_vecImpulse, vec3_origin, 200.f );
 
 	Vector vecForward, vecRight;
-	AngleVectors( m_pOuter->GetAbsAngles(), &vecForward, &vecRight, NULL );
+	AngleVectors( m_pOuter->GetAbsAngles(), &vecForward, &vecRight, nullptr );
 
 	float flRightLean = vecRight.Dot( m_vecLean );
 	float flForwardLean = vecForward.Dot( m_vecLean );
@@ -163,7 +163,7 @@ CTFRobotDestruction_Robot::CTFRobotDestruction_Robot()
 CTFRobotDestruction_Robot::~CTFRobotDestruction_Robot()
 {
 #ifdef CLIENT_DLL
-	m_hDamagedParticleEffect = NULL;
+	m_hDamagedParticleEffect = nullptr;
 #else
 	if ( m_hSpawn )
 		m_hSpawn->ClearRobot();
@@ -216,7 +216,7 @@ void CTFRobotDestruction_Robot::Spawn()
 		m_hGroup->UpdateState();
 	}
 
-	m_hNextPath.Set( dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( NULL, m_spawnData.m_pszPathName ) ) );
+	m_hNextPath.Set( dynamic_cast<CPathTrack*>( gEntList.FindEntityByName( nullptr, m_spawnData.m_pszPathName ) ) );
 	// The path needs to exist
 	if ( !m_hNextPath )
 	{
@@ -291,7 +291,7 @@ void CTFRobotDestruction_Robot::UpdateDamagedEffects()
 	else if ( !bLowHealth && m_hDamagedParticleEffect )
 	{
 		ParticleProp()->StopEmission( m_hDamagedParticleEffect );
-		m_hDamagedParticleEffect = NULL;
+		m_hDamagedParticleEffect = nullptr;
 	}
 }
 
@@ -333,7 +333,7 @@ void CTFRobotDestruction_Robot::FireEvent( const Vector& origin, const QAngle& a
 			breakParams.defBurstScale = 3.f;
 			int nModelIndex = GetModelIndex();
 
-			CreateGibsFromList( vecProp, nModelIndex, NULL, breakParams, this, -1 , false, true );
+			CreateGibsFromList( vecProp, nModelIndex, nullptr, breakParams, this, -1 , false, true );
 		}
 	}
 
@@ -444,7 +444,7 @@ void CTFRobotDestruction_Robot::Event_Killed( const CTakeDamageInfo &info )
 	CBaseEntity *pInflictor = info.GetInflictor();
 	CBaseEntity *pKiller = info.GetAttacker();
 	CTFPlayer *pScorer = ToTFPlayer( TFGameRules()->GetDeathScorer( pKiller, pInflictor, this ) );
-	CTFPlayer *pAssister = NULL;
+	CTFPlayer *pAssister = nullptr;
 
 	if ( pScorer )
 	{
@@ -459,7 +459,7 @@ void CTFRobotDestruction_Robot::Event_Killed( const CTakeDamageInfo &info )
 
 		// Work out what killed the player, and send a message to all clients about it
 		int iWeaponID;
-		const char *killer_weapon_name = TFGameRules()->GetKillingWeaponName( info, NULL, &iWeaponID );
+		const char *killer_weapon_name = TFGameRules()->GetKillingWeaponName( info, nullptr, &iWeaponID );
 		const char *killer_weapon_log_name = killer_weapon_name;
 
 		CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase * >( pScorer->Weapon_OwnsThisID( iWeaponID ) );
@@ -747,7 +747,7 @@ void CTFRobotDestruction_Robot::SpewBars( int nNumToSpew )
 			pBonusPack->m_nSkin = GetTeamNumber() == TF_TEAM_RED ? 0 : 1;
 
 			DispatchSpawn( pBonusPack );
-			pBonusPack->DropSingleInstance( vecImpulse, NULL, 0, 0 );
+			pBonusPack->DropSingleInstance( vecImpulse, nullptr, 0, 0 );
 			pBonusPack->SetCycle( RandomFloat( 0.f, 1.f ) );
 			pBonusPack->SetGravity( 0.2f );
 		}

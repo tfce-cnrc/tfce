@@ -643,7 +643,7 @@ private:
 //-----------------------------------------------------------------------------
 inline CVertexBuilder::CVertexBuilder()
 {
-	m_pVertexBuffer = NULL;
+	m_pVertexBuffer = nullptr;
 	m_nBufferOffset = INVALID_BUFFER_OFFSET;
 	m_nBufferFirstVertex = 0;
 	m_nVertexCount = 0;
@@ -775,7 +775,7 @@ inline void CVertexBuilder::Bind( IMatRenderContext *pContext, int nStreamID, Ve
 	}
 	else
 	{
-		pContext->BindVertexBuffer( nStreamID, NULL, 0, 0, 0, 0 );
+		pContext->BindVertexBuffer( nStreamID, nullptr, 0, 0, 0, 0 );
 	}
 }
 
@@ -862,7 +862,7 @@ inline void CVertexBuilder::End( bool bSpewData )
 	// Unlock our buffers
 	m_pVertexBuffer->Unlock( m_nVertexCount, *this );
 
-	m_pVertexBuffer = 0;
+	m_pVertexBuffer = nullptr;
 	m_nMaxVertexCount = 0;
 
 	m_CompressionType = VERTEX_COMPRESSION_INVALID;
@@ -912,7 +912,7 @@ inline void CVertexBuilder::AttachEnd()
 	Assert( !m_bModify );
 
 	m_nMaxVertexCount = 0;
-	m_pVertexBuffer = NULL;
+	m_pVertexBuffer = nullptr;
 
 	m_CompressionType = VERTEX_COMPRESSION_INVALID;
 
@@ -945,7 +945,7 @@ inline void CVertexBuilder::AttachEndModify()
 	Assert( m_pVertexBuffer );
 	Assert( m_bModify );	// Make sure they called BeginModify.
 
-	m_pVertexBuffer = 0;
+	m_pVertexBuffer = nullptr;
 	m_nMaxVertexCount = 0;
 
 	m_CompressionType = VERTEX_COMPRESSION_INVALID;
@@ -2492,7 +2492,7 @@ private:
 //-----------------------------------------------------------------------------
 // Constructor
 //-----------------------------------------------------------------------------
-inline CIndexBuilder::CIndexBuilder() : m_pIndexBuffer(0), m_nIndexCount(0), 
+inline CIndexBuilder::CIndexBuilder() : m_pIndexBuffer(nullptr), m_nIndexCount(0), 
 	m_nCurrentIndex(0),	m_nMaxIndexCount(0)
 {
 	m_nTotalIndexCount = 0;
@@ -2602,7 +2602,7 @@ inline void CIndexBuilder::Bind( IMatRenderContext *pContext )
 	}
 	else
 	{
-		pContext->BindIndexBuffer( NULL, 0 );
+		pContext->BindIndexBuffer( nullptr, 0 );
 	}
 }
 
@@ -2655,7 +2655,7 @@ inline void CIndexBuilder::End( bool bSpewData )
 	// Unlock our buffers
 	m_pIndexBuffer->Unlock( m_nIndexCount, *this );
 
-	m_pIndexBuffer = 0;
+	m_pIndexBuffer = nullptr;
 	m_nMaxIndexCount = 0;
 
 #ifdef _DEBUG
@@ -2696,7 +2696,7 @@ inline void CIndexBuilder::EndModify( bool bSpewData )
 	// Unlock our buffers
 	m_pIndexBuffer->ModifyEnd( *this );
 
-	m_pIndexBuffer = 0;
+	m_pIndexBuffer = nullptr;
 	m_nMaxIndexCount = 0;
 
 #ifdef _DEBUG
@@ -2731,7 +2731,7 @@ inline void CIndexBuilder::AttachEnd()
 	Assert( m_pIndexBuffer );
 	Assert( !m_bModify );	// Make sure they called AttachBegin.
 
-	m_pIndexBuffer = 0;
+	m_pIndexBuffer = nullptr;
 	m_nMaxIndexCount = 0;
 
 #ifdef _DEBUG
@@ -2761,7 +2761,7 @@ inline void CIndexBuilder::AttachEndModify()
 	Assert( m_pIndexBuffer );
 	Assert( m_bModify );	// Make sure they called AttachBeginModify.
 
-	m_pIndexBuffer = 0;
+	m_pIndexBuffer = nullptr;
 	m_nMaxIndexCount = 0;
 
 #ifdef _DEBUG
@@ -3266,7 +3266,7 @@ inline void CMeshBuilder::Begin( IVertexBuffer* pVertexBuffer, IIndexBuffer *pIn
 //-----------------------------------------------------------------------------
 // Constructor
 //-----------------------------------------------------------------------------
-inline CMeshBuilder::CMeshBuilder()	: m_pMesh(0), m_bGenerateIndices(false)
+inline CMeshBuilder::CMeshBuilder()	: m_pMesh(nullptr), m_bGenerateIndices(false)
 {
 }
 
@@ -3483,7 +3483,7 @@ inline void CMeshBuilder::End( bool bSpewData, bool bDraw )
 		m_pMesh->Draw();
 	}
 
-	m_pMesh = 0;
+	m_pMesh = nullptr;
 
 #ifdef _DEBUG
 	memset( (MeshDesc_t*)this, 0, sizeof(MeshDesc_t) );
@@ -3530,7 +3530,7 @@ inline void CMeshBuilder::EndModify( bool bSpewData )
 
 	// Unlocks mesh
 	m_pMesh->ModifyEnd( *this );
-	m_pMesh = 0;
+	m_pMesh = nullptr;
 
 	m_IndexBuilder.AttachEndModify();
 	m_VertexBuilder.AttachEndModify();

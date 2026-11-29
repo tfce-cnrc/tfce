@@ -75,7 +75,7 @@ void FX_TFTracerSound( const Vector &start, const Vector &end, int iTracerType )
 		return;
 
 	CSoundParameters params;
-	if( C_BaseEntity::GetParametersForSound( pszSoundName, params, NULL ) )
+	if( C_BaseEntity::GetParametersForSound( pszSoundName, params, nullptr ) )
 	{
 		// Get shot direction
 		Vector shotDir;
@@ -84,7 +84,7 @@ void FX_TFTracerSound( const Vector &start, const Vector &end, int iTracerType )
 
 		CLocalPlayerFilter filter;
 		enginesound->EmitSound(	filter, SOUND_FROM_WORLD, CHAN_STATIC, params.soundname, 
-			params.volume, SNDLVL_TO_ATTN(params.soundlevel), 0, params.pitch, 0, &start, &shotDir, NULL);
+			params.volume, SNDLVL_TO_ATTN(params.soundlevel), 0, params.pitch, 0, &start, &shotDir, nullptr);
 	}
 
 	// Don't play another bullet whiz for this client until this time has run out

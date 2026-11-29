@@ -43,9 +43,9 @@ CTFBotProxy::CTFBotProxy( void )
 	V_strcpy_safe( m_botName, "TFBot" );
 	V_strcpy_safe( m_teamName, "auto" );
 	V_strcpy_safe( m_className, "auto" );
-	m_bot = NULL;
-	m_moveGoal = NULL;
-	SetThink( NULL );
+	m_bot = nullptr;
+	m_moveGoal = nullptr;
+	SetThink( nullptr );
 }
 
 
@@ -65,7 +65,7 @@ void CTFBotProxy::InputSetTeam( inputdata_t &inputdata )
 		V_strcpy_safe( m_teamName, teamName );
 
 		// if m_bot exists, tell it to change team
-		if ( m_bot != NULL )
+		if ( m_bot != nullptr )
 		{
 			m_bot->HandleCommand_JoinTeam( m_teamName );
 		}
@@ -82,7 +82,7 @@ void CTFBotProxy::InputSetClass( inputdata_t &inputdata )
 		V_strcpy_safe( m_className, className );		
 
 		// if m_bot exists, tell it to change class
-		if ( m_bot != NULL )
+		if ( m_bot != nullptr )
 		{
 			m_bot->HandleCommand_JoinClass( m_className );
 		}
@@ -96,10 +96,10 @@ void CTFBotProxy::InputSetMovementGoal( inputdata_t &inputdata )
 	const char *entityName = inputdata.value.String();
 	if ( entityName && entityName[0] )
 	{
-		m_moveGoal = dynamic_cast< CTFBotActionPoint * >( gEntList.FindEntityByName( NULL, entityName ) );
+		m_moveGoal = dynamic_cast< CTFBotActionPoint * >( gEntList.FindEntityByName( nullptr, entityName ) );
 
 		// if m_bot exists, tell it to move to the new action point
-		if ( m_bot != NULL )
+		if ( m_bot != nullptr )
 		{
 			m_bot->SetActionPoint( (CTFBotActionPoint *)m_moveGoal.Get() );
 		}
@@ -111,7 +111,7 @@ void CTFBotProxy::InputSetMovementGoal( inputdata_t &inputdata )
 void CTFBotProxy::InputSpawn( inputdata_t &inputdata )
 {
 	m_bot = NextBotCreatePlayerBot< CTFBot >( m_botName );
-	if ( m_bot != NULL )
+	if ( m_bot != nullptr )
 	{
 		m_bot->SetSpawnPoint( this );
 		m_bot->SetAttribute( CTFBot::REMOVE_ON_DEATH );
@@ -130,10 +130,10 @@ void CTFBotProxy::InputSpawn( inputdata_t &inputdata )
 //------------------------------------------------------------------------------
 void CTFBotProxy::InputDelete( inputdata_t &inputdata )
 {
-	if ( m_bot != NULL )
+	if ( m_bot != nullptr )
 	{
 		engine->ServerCommand( UTIL_VarArgs( "kickid %d\n", m_bot->GetUserID() ) );
-		m_bot = NULL;
+		m_bot = nullptr;
 	}
 }
 

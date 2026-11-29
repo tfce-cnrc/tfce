@@ -56,7 +56,7 @@ DECLARE_HUDELEMENT( CHudDemomanPipes );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudDemomanPipes::CHudDemomanPipes( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudDemomanPipes" )
+CHudDemomanPipes::CHudDemomanPipes( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudDemomanPipes" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );

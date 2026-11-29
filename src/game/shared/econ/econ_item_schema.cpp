@@ -75,7 +75,7 @@ const char *g_szDropTypeStrings[] =
 const char *g_TeamVisualSections[TEAM_VISUAL_SECTIONS] = 
 {
 	"visuals",		// TF_TEAM_UNASSIGNED. Visual changes applied to both teams.
-	NULL,			// TF_TEAM_SPECTATOR. Unused.
+	nullptr,			// TF_TEAM_SPECTATOR. Unused.
 	"visuals_red",	// TF_TEAM_RED
 	"visuals_blu",	// TF_TEAM_BLUE
 	"visuals_mvm_boss",	// Hack to override things in MvM at a general level
@@ -189,8 +189,8 @@ static void ParseCapability( item_capabilities_t &capsBitfield, KeyValues* pEntr
 // 
 //-----------------------------------------------------------------------------
 CEconItemSetDefinition::CEconItemSetDefinition( void )
-	: m_strName( NULL )
-	, m_pszLocalizedName( NULL )
+	: m_strName( nullptr )
+	, m_pszLocalizedName( nullptr )
 	, m_iBundleItemDef( INVALID_ITEM_DEF_INDEX )
 	, m_bIsHiddenSet( false )
 {
@@ -237,11 +237,11 @@ bool CEconItemSetDefinition::BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtl
 		}
 
 		SCHEMA_INIT_CHECK( 
-			pDef != NULL,
+			pDef != nullptr,
 			"Item set %s: Bundle definition \"%s\" was not found", m_strName.Get(), pszBundleName );
 	}
 
-	m_pszLocalizedName = pKVItemSet->GetString( "name", NULL );
+	m_pszLocalizedName = pKVItemSet->GetString( "name", nullptr );
 	m_bIsHiddenSet = pKVItemSet->GetBool( "is_hidden_set", false );
 
 	KeyValues *pKVItems = pKVItemSet->FindKey( "items" );
@@ -254,7 +254,7 @@ bool CEconItemSetDefinition::BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtl
 			CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( pszName );
 
 			SCHEMA_INIT_CHECK( 
-				pDef != NULL,
+				pDef != nullptr,
 				"Item set %s: Item definition \"%s\" was not found", m_strName.Get(), pszName );
 
 			const item_definition_index_t unDefIndex = pDef->GetDefinitionIndex();
@@ -283,7 +283,7 @@ bool CEconItemSetDefinition::BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtl
 
 			const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pszName );
 			SCHEMA_INIT_CHECK( 
-				pAttrDef != NULL,
+				pAttrDef != nullptr,
 				"Item set %s: Attribute definition \"%s\" was not found", m_strName.Get(), pszName );
 			SCHEMA_INIT_CHECK(
 				pAttrDef->BIsSetBonusAttribute(),
@@ -296,7 +296,7 @@ bool CEconItemSetDefinition::BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtl
 	}
 
 	// Sanity check.
-	SCHEMA_INIT_CHECK( m_pszLocalizedName != NULL,
+	SCHEMA_INIT_CHECK( m_pszLocalizedName != nullptr,
 	                   "Item set %s: Set contains no localized name", m_strName.Get() );
 	SCHEMA_INIT_CHECK( m_iItemDefs.Count() > 0,
 	                   "Item set %s: Set contains no items", m_strName.Get() );
@@ -719,8 +719,8 @@ private:
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CEconItemAttributeDefinition::CEconItemAttributeDefinition( void )
-:	m_pKVAttribute( NULL ),
-	m_pAttrType( NULL ),
+:	m_pKVAttribute( nullptr ),
+	m_pAttrType( nullptr ),
 	m_bHidden( false ),
 	m_bWebSchemaOutputForced( false ),
 	m_bStoredAsInteger( false ),
@@ -729,10 +729,10 @@ CEconItemAttributeDefinition::CEconItemAttributeDefinition( void )
 	m_iUserGenerationType( 0 ),
 	m_iEffectType( ATTRIB_EFFECT_NEUTRAL ),
 	m_iDescriptionFormat( 0 ),
-	m_pszDescriptionString( NULL ),
-	m_pszArmoryDesc( NULL ),
-	m_pszDefinitionName( NULL ),
-	m_pszAttributeClass( NULL ),
+	m_pszDescriptionString( nullptr ),
+	m_pszArmoryDesc( nullptr ),
+	m_pszDefinitionName( nullptr ),
+	m_pszAttributeClass( nullptr ),
 	m_ItemDefinitionTag( INVALID_ECON_TAG_HANDLE ),
 	m_bCanAffectMarketName( false ),
 	m_bCanAffectRecipeComponentName( false )
@@ -774,16 +774,16 @@ CEconItemAttributeDefinition &CEconItemAttributeDefinition::operator=( const CEc
 	m_bCanAffectRecipeComponentName = rhs.m_bCanAffectRecipeComponentName;
 	m_iszAttributeClass = rhs.m_iszAttributeClass;
 
-	m_pKVAttribute = NULL;
-	if ( NULL != rhs.m_pKVAttribute )
+	m_pKVAttribute = nullptr;
+	if ( nullptr != rhs.m_pKVAttribute )
 	{
 		m_pKVAttribute = rhs.m_pKVAttribute->MakeCopy();
 
 		// Re-assign string pointers
 		m_pszDefinitionName = m_pKVAttribute->GetString("name");
-		m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", NULL );
-		m_pszArmoryDesc = m_pKVAttribute->GetString( "armory_desc", NULL );
-		m_pszAttributeClass = m_pKVAttribute->GetString( "attribute_class", NULL );
+		m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", nullptr );
+		m_pszArmoryDesc = m_pKVAttribute->GetString( "armory_desc", nullptr );
+		m_pszAttributeClass = m_pKVAttribute->GetString( "attribute_class", nullptr );
 
 		Assert( V_strcmp( m_pszDefinitionName, rhs.m_pszDefinitionName ) == 0 );
 		Assert( V_strcmp( m_pszDescriptionString, rhs.m_pszDescriptionString ) == 0 );
@@ -808,7 +808,7 @@ CEconItemAttributeDefinition::~CEconItemAttributeDefinition( void )
 {
 	if ( m_pKVAttribute )
 		m_pKVAttribute->deleteThis();
-	m_pKVAttribute = NULL;
+	m_pKVAttribute = nullptr;
 }
 
 
@@ -835,26 +835,26 @@ bool CEconItemAttributeDefinition::BInitFromKV( KeyValues *pKVAttribute, CUtlVec
 	m_iUserGenerationType = m_pKVAttribute->GetInt( "is_user_generated", 0 );
 	m_iEffectType = (attrib_effect_types_t)StringFieldToInt( m_pKVAttribute->GetString("effect_type"), g_EffectTypes, ARRAYSIZE(g_EffectTypes) );
 	m_iDescriptionFormat = StringFieldToInt( m_pKVAttribute->GetString("description_format"), g_AttributeDescriptionFormats, ARRAYSIZE(g_AttributeDescriptionFormats) );
-	m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", NULL );
-	m_pszArmoryDesc = m_pKVAttribute->GetString( "armory_desc", NULL );
-	m_pszAttributeClass = m_pKVAttribute->GetString( "attribute_class", NULL );
+	m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", nullptr );
+	m_pszArmoryDesc = m_pKVAttribute->GetString( "armory_desc", nullptr );
+	m_pszAttributeClass = m_pKVAttribute->GetString( "attribute_class", nullptr );
 	m_bInstanceData = pKVAttribute->GetBool( "instance_data", false );
 
-	const char *pszTag = m_pKVAttribute->GetString( "apply_tag_to_item_definition", NULL );
+	const char *pszTag = m_pKVAttribute->GetString( "apply_tag_to_item_definition", nullptr );
 	m_ItemDefinitionTag = pszTag ? GetItemSchema()->GetHandleForTag( pszTag ) : INVALID_ECON_TAG_HANDLE;
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 	m_iszAttributeClass = NULL_STRING;
 #endif
-	const char *pszAttrType = m_pKVAttribute->GetString( "attribute_type", NULL );		// NULL implies "default type" for backwards compatibility
+	const char *pszAttrType = m_pKVAttribute->GetString( "attribute_type", nullptr );		// NULL implies "default type" for backwards compatibility
 	m_pAttrType = GetItemSchema()->GetAttributeType( pszAttrType );
 
 	SCHEMA_INIT_CHECK( 
-		NULL != m_pKVAttribute->FindKey( "name" ), 
+		nullptr != m_pKVAttribute->FindKey( "name" ), 
 		"Attribute definition %s: Missing required field \"name\"", m_pKVAttribute->GetName() );
 
 	SCHEMA_INIT_CHECK(
-		NULL != m_pAttrType,
+		nullptr != m_pAttrType,
 		"Attribute definition %s: Unable to find attribute data type '%s'", m_pszDefinitionName, pszAttrType ? pszAttrType : "(default)" );
 
 	if ( m_bIsSetBonus )
@@ -866,7 +866,7 @@ bool CEconItemAttributeDefinition::BInitFromKV( KeyValues *pKVAttribute, CUtlVec
 
 	m_unAssetClassBucket = pKVAttribute->GetInt( "asset_class_bucket", 0 );
 	m_eAssetClassAttrExportRule = k_EAssetClassAttrExportRule_Default;
-	if ( char const *szRule = pKVAttribute->GetString( "asset_class_export", NULL ) )
+	if ( char const *szRule = pKVAttribute->GetString( "asset_class_export", nullptr ) )
 	{
 		if ( !V_stricmp( szRule, "skip" ) )
 		{
@@ -904,35 +904,35 @@ bool CEconItemAttributeDefinition::BInitFromKV( KeyValues *pKVAttribute, CUtlVec
 // Purpose:	Constructor
 //-----------------------------------------------------------------------------
 CEconItemDefinition::CEconItemDefinition( void )
-:	m_pKVItem( NULL ),
+:	m_pKVItem( nullptr ),
 m_bEnabled( false ),
 m_unMinItemLevel( 1 ),
 m_unMaxItemLevel( 1 ),
 m_iArmoryRemap( 0 ),
 m_bLoadOnDemand( false ),
-m_pTool( NULL ),
+m_pTool( nullptr ),
 m_rtExpiration( 0 ),
-m_BundleInfo( NULL ),
+m_BundleInfo( nullptr ),
 #ifdef TF_CLIENT_DLL
 m_unNumConcreteItems( 0 ),
 #endif // TF_CLIENT_DLL
-m_pszDefinitionName( NULL ),
-m_pszItemClassname( NULL ),
-m_pszItemBaseName( NULL ),
-m_pszItemTypeName( NULL ),
-m_pszItemDesc( NULL ),
-m_pszArmoryDesc( NULL ),
-m_pszInventoryModel( NULL ),
-m_pszInventoryImage( NULL ),
-m_pszHolidayRestriction( NULL ),
+m_pszDefinitionName( nullptr ),
+m_pszItemClassname( nullptr ),
+m_pszItemBaseName( nullptr ),
+m_pszItemTypeName( nullptr ),
+m_pszItemDesc( nullptr ),
+m_pszArmoryDesc( nullptr ),
+m_pszInventoryModel( nullptr ),
+m_pszInventoryImage( nullptr ),
+m_pszHolidayRestriction( nullptr ),
 m_iSubType( 0 ),
-m_pszBaseDisplayModel( NULL ),
+m_pszBaseDisplayModel( nullptr ),
 m_iDefaultSkin( -1 ),
-m_pszWorldDisplayModel( NULL ),
-m_pszWorldExtraWearableModel( NULL ),
-m_pszWorldExtraWearableViewModel( NULL ),
-m_pszVisionFilteredDisplayModel( NULL ),
-m_pszBrassModelOverride( NULL ),
+m_pszWorldDisplayModel( nullptr ),
+m_pszWorldExtraWearableModel( nullptr ),
+m_pszWorldExtraWearableViewModel( nullptr ),
+m_pszVisionFilteredDisplayModel( nullptr ),
+m_pszBrassModelOverride( nullptr ),
 m_bHideBodyGroupsDeployedOnly( false ),
 m_bAttachToHands( false ),
 m_bAttachToHandsVMOnly( false ),
@@ -943,21 +943,21 @@ m_iDropType( 1 ),
 m_bHidden( false ),
 m_bShouldShowInArmory( false ),
 m_bIsPackBundle( false ),
-m_pOwningPackBundle( NULL ),
+m_pOwningPackBundle( nullptr ),
 m_bIsPackItem( false ),
 m_bBaseItem( false ),
-m_pszItemLogClassname( NULL ),
-m_pszItemIconClassname( NULL ),
-m_pItemSetDef( NULL ),
-m_pszArmoryRemap( NULL ),
+m_pszItemLogClassname( nullptr ),
+m_pszItemIconClassname( nullptr ),
+m_pItemSetDef( nullptr ),
+m_pszArmoryRemap( nullptr ),
 m_unSetItemRemapDefIndex( INVALID_ITEM_DEF_INDEX ),
-m_pszXifierRemapClass( NULL ),
-m_pszParticleSuffix( NULL ),
+m_pszXifierRemapClass( nullptr ),
+m_pszParticleSuffix( nullptr ),
 m_nRemappedDefIndex( INVALID_ITEM_DEF_INDEX )
 {
 	for ( int team = 0; team < TEAM_VISUAL_SECTIONS; team++ )
 	{
-		m_PerTeamVisuals[team] = NULL;
+		m_PerTeamVisuals[team] = nullptr;
 	}
 
 	m_pDictIcons = new CUtlDict< CUtlString >;
@@ -974,7 +974,7 @@ CEconItemDefinition::~CEconItemDefinition( void )
 
 	if ( m_pKVItem )
 		m_pKVItem->deleteThis();
-	m_pKVItem = NULL;
+	m_pKVItem = nullptr;
 	delete m_pTool;
 	delete m_BundleInfo;
 	delete m_pDictIcons;
@@ -994,8 +994,8 @@ bool CEconItemDefinition::BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKV
 	bool bTestingExistingItem = pKVItem->GetBool( "test_existing_item", false );
 	if ( !bTestingExistingItem )
 	{
-		m_pszDefinitionName = pKVItem->GetString( "name", NULL );
-		m_pszItemBaseName = pKVItem->GetString( "name", NULL );
+		m_pszDefinitionName = pKVItem->GetString( "name", nullptr );
+		m_pszItemBaseName = pKVItem->GetString( "name", nullptr );
 
 #ifdef CLIENT_DLL
 		pKVItem->SetString( "name", VarArgs("Test Item %d", iNewDefIndex) );
@@ -1003,8 +1003,8 @@ bool CEconItemDefinition::BInitFromTestItemKVs( int iNewDefIndex, KeyValues *pKV
 		pKVItem->SetString( "name", UTIL_VarArgs("Test Item %d", iNewDefIndex) );
 #endif
 
-		m_pszBaseDisplayModel = pKVItem->GetString( "model_player", NULL );
-		m_pszVisionFilteredDisplayModel = pKVItem->GetString( "model_vision_filtered", NULL );
+		m_pszBaseDisplayModel = pKVItem->GetString( "model_player", nullptr );
+		m_pszVisionFilteredDisplayModel = pKVItem->GetString( "model_vision_filtered", nullptr );
 		m_bAttachToHands = pKVItem->GetInt( "attach_to_hands", 0 ) != 0;
 
 		BInitVisualBlockFromKV( pKVItem );
@@ -1061,10 +1061,10 @@ animation_on_wearable_t *GetOrCreateAnimationActivity( perteamvisuals_t *pVisDat
 	pEntry->iActivity = kActivityLookup_Unknown;	// We can't look it up yet, the activity list hasn't been populated.
 	pEntry->pszActivity = pszActivityName;
 	pEntry->iReplacement = kActivityLookup_Unknown;
-	pEntry->pszReplacement = NULL;
-	pEntry->pszSequence = NULL;
-	pEntry->pszScene = NULL;
-	pEntry->pszRequiredItem = NULL;
+	pEntry->pszReplacement = nullptr;
+	pEntry->pszSequence = nullptr;
+	pEntry->pszScene = nullptr;
+	pEntry->pszRequiredItem = nullptr;
 
 	return pEntry;
 }
@@ -1081,7 +1081,7 @@ activity_on_wearable_t *GetOrCreatePlaybackActivity( perteamvisuals_t *pVisData,
 
 	pEntry->iPlayback = iPlayback;
 	pEntry->iActivity = kActivityLookup_Unknown;	// We can't look it up yet, the activity list hasn't been populated.
-	pEntry->pszActivity = NULL;
+	pEntry->pszActivity = nullptr;
 
 	return pEntry;
 }
@@ -1096,7 +1096,7 @@ void CEconItemDefinition::BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector
 	// Visuals
 	for ( int team = 0; team < TEAM_VISUAL_SECTIONS; team++ )
 	{
-		m_PerTeamVisuals[team] = NULL;
+		m_PerTeamVisuals[team] = nullptr;
 
 		if ( !g_TeamVisualSections[team] )
 			continue;
@@ -1131,7 +1131,7 @@ void CEconItemDefinition::BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector
 					{
 						int iAtt = pVisData->m_AttachedModels.AddToTail();
 						pVisData->m_AttachedModels[iAtt].m_iModelDisplayFlags = pKVAttachedModelData->GetInt( "model_display_flags", kAttachedModelDisplayFlag_MaskAll );
-						pVisData->m_AttachedModels[iAtt].m_pszModelName = pKVAttachedModelData->GetString( "model", NULL );
+						pVisData->m_AttachedModels[iAtt].m_pszModelName = pKVAttachedModelData->GetString( "model", nullptr );
 					}
 				}
 				else if ( !Q_stricmp( pszEntry, "attached_models_festive" ) )
@@ -1140,7 +1140,7 @@ void CEconItemDefinition::BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector
 					{
 						int iAtt = pVisData->m_AttachedModelsFestive.AddToTail();
 						pVisData->m_AttachedModelsFestive[iAtt].m_iModelDisplayFlags = pKVAttachedModelData->GetInt( "model_display_flags", kAttachedModelDisplayFlag_MaskAll );
-						pVisData->m_AttachedModelsFestive[iAtt].m_pszModelName = pKVAttachedModelData->GetString( "model", NULL );
+						pVisData->m_AttachedModelsFestive[iAtt].m_pszModelName = pKVAttachedModelData->GetString( "model", nullptr );
 					}
 				}
 				else if ( !Q_stricmp( pszEntry, "attached_particlesystems" ) )
@@ -1148,8 +1148,8 @@ void CEconItemDefinition::BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector
 					FOR_EACH_SUBKEY( pKVEntry, pKVAttachedParticleSystemData )
 					{
 						int iAtt = pVisData->m_AttachedParticles.AddToTail();
-						pVisData->m_AttachedParticles[iAtt].pszSystemName = pKVAttachedParticleSystemData->GetString( "system", NULL );
-						pVisData->m_AttachedParticles[iAtt].pszControlPoints[0] = pKVAttachedParticleSystemData->GetString( "attachment", NULL );
+						pVisData->m_AttachedParticles[iAtt].pszSystemName = pKVAttachedParticleSystemData->GetString( "system", nullptr );
+						pVisData->m_AttachedParticles[iAtt].pszControlPoints[0] = pKVAttachedParticleSystemData->GetString( "attachment", nullptr );
 						pVisData->m_AttachedParticles[iAtt].bFollowRootBone = pKVAttachedParticleSystemData->GetBool( "attach_to_rootbone" );
 						pVisData->m_AttachedParticles[iAtt].iCustomType = 0;
 					}
@@ -1157,13 +1157,13 @@ void CEconItemDefinition::BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector
 				else if ( !Q_stricmp( pszEntry, "custom_particlesystem2" ) )
 				{
 					int iAtt = pVisData->m_AttachedParticles.AddToTail();
-					pVisData->m_AttachedParticles[iAtt].pszSystemName = pKVEntry->GetString( "system", NULL );
+					pVisData->m_AttachedParticles[iAtt].pszSystemName = pKVEntry->GetString( "system", nullptr );
 					pVisData->m_AttachedParticles[iAtt].iCustomType = 2;
 				}
 				else if ( !Q_stricmp( pszEntry, "custom_particlesystem" ) )
 				{
 					int iAtt = pVisData->m_AttachedParticles.AddToTail();
-					pVisData->m_AttachedParticles[iAtt].pszSystemName = pKVEntry->GetString( "system", NULL );
+					pVisData->m_AttachedParticles[iAtt].pszSystemName = pKVEntry->GetString( "system", nullptr );
 					pVisData->m_AttachedParticles[iAtt].iCustomType = 1;
 				}
 				else if ( !Q_stricmp( pszEntry, "playback_activity" ) )
@@ -1285,11 +1285,11 @@ void CEconItemDefinition::BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector
 				}
 				else if ( !Q_stricmp( pszEntry, "code_controlled_bodygroup" ) )
 				{
-					const char *pBodyGroupName = pKVEntry->GetString( "bodygroup", NULL );
-					const char *pFuncName = pKVEntry->GetString( "function", NULL );
+					const char *pBodyGroupName = pKVEntry->GetString( "bodygroup", nullptr );
+					const char *pFuncName = pKVEntry->GetString( "function", nullptr );
 					if ( pBodyGroupName && pFuncName )
 					{
-						codecontrolledbodygroupdata_t ccbgd = { pFuncName, NULL };
+						codecontrolledbodygroupdata_t ccbgd = { pFuncName, nullptr };
 						pVisData->m_Maps.m_CodeControlledBodyGroupNames.Insert( pBodyGroupName, ccbgd );
 					}
 				}
@@ -1429,7 +1429,7 @@ KeyValues	*CEconItemDefinition::GetDefinitionKey( const char *pszKeyName ) const
 	// This could save a lot of duplicated data
 	if ( m_pKVItem )
 		return m_pKVItem->FindKey( pszKeyName );
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1503,16 +1503,16 @@ void CEconStyleInfo::BInitFromKV( KeyValues *pKVStyle, CUtlVector<CUtlString> *p
 
 	// Remaining common properties.
 	m_pszName = pKVStyle->GetString( "name", "#TF_UnknownStyle" );
-	m_pszBasePlayerModel = pKVStyle->GetString( "model_player", NULL );
+	m_pszBasePlayerModel = pKVStyle->GetString( "model_player", nullptr );
 	m_bIsSelectable = pKVStyle->GetBool( "selectable", true );
-	m_pszInventoryImage = pKVStyle->GetString( "image_inventory", NULL );
+	m_pszInventoryImage = pKVStyle->GetString( "image_inventory", nullptr );
 	m_bUseSmokeParticleEffect = pKVStyle->GetBool( "use_smoke_particle_effect", true );
 	m_bUseCoinParticleEffect = pKVStyle->GetBool( "use_coin_particle_effect", true );
 
 	KeyValues *pKVBodygroup = pKVStyle->FindKey( "bodygroup" );
 	if ( pKVBodygroup )
 	{
-		m_pszBodygroupName = pKVBodygroup->GetString( "name", NULL );
+		m_pszBodygroupName = pKVBodygroup->GetString( "name", nullptr );
 		Assert( m_pszBodygroupName );
 		m_iBodygroupSubmodelIndex = pKVBodygroup->GetInt( "submodel_index", -1 );
 		Assert( m_iBodygroupSubmodelIndex != -1 );
@@ -1527,7 +1527,7 @@ void CEconStyleInfo::GeneratePrecacheModelStringsForStyle( CUtlVector<const char
 {
 	Assert( out_pVecModelStrings );
 
-	if ( GetBasePlayerDisplayModel() != NULL )
+	if ( GetBasePlayerDisplayModel() != nullptr )
 	{
 		out_pVecModelStrings->AddToTail( GetBasePlayerDisplayModel() );
 	}
@@ -1539,8 +1539,8 @@ void CEconStyleInfo::GeneratePrecacheModelStringsForStyle( CUtlVector<const char
 //-----------------------------------------------------------------------------
 static void RecursiveInheritKeyValues( KeyValues *out_pValues, KeyValues *pInstance )
 {
-	KeyValues *pPrevSubKey = NULL;
-	for ( KeyValues * pSubKey = pInstance->GetFirstSubKey(); pSubKey != NULL; pPrevSubKey = pSubKey, pSubKey = pSubKey->GetNextKey() )
+	KeyValues *pPrevSubKey = nullptr;
+	for ( KeyValues * pSubKey = pInstance->GetFirstSubKey(); pSubKey != nullptr; pPrevSubKey = pSubKey, pSubKey = pSubKey->GetNextKey() )
 	{
 		// If this assert triggers, you have an item that uses a prefab but has multiple keys with the same name
 		AssertMsg2 ( !pPrevSubKey || pPrevSubKey->GetNameSymbol() != pSubKey->GetNameSymbol(),
@@ -1585,7 +1585,7 @@ void MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem )
 	Assert( pKVWriteItem );
 	Assert( pKVSourceItem );
 
-	const char *svPrefabName = pKVSourceItem->GetString( "prefab", NULL );
+	const char *svPrefabName = pKVSourceItem->GetString( "prefab", nullptr );
 	
 	if ( svPrefabName )
 	{
@@ -1616,7 +1616,7 @@ KeyValues *CEconItemSchema::FindDefinitionPrefabByName( const char *pszPrefabNam
 	if ( m_dictDefinitionPrefabs.IsValidIndex( iIndex ) )
 		return m_dictDefinitionPrefabs[iIndex];
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1649,7 +1649,7 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_bEnabled = m_pKVItem->GetBool( "enabled" );
 
     // initializing this one first so that it will be available for all the errors below
-    m_pszDefinitionName = m_pKVItem->GetString( "name", NULL );
+    m_pszDefinitionName = m_pKVItem->GetString( "name", nullptr );
 
 #if defined( WITH_STREAMABLE_WEAPONS )
     bool bGotDefault = false;
@@ -1673,11 +1673,11 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 
 	// Check for required fields
 	SCHEMA_INIT_CHECK( 
-		NULL != m_pKVItem->FindKey( "name" ), 
+		nullptr != m_pKVItem->FindKey( "name" ), 
 		"Item definition %s: Missing required field \"name\"", m_pKVItem->GetName() );
 
 	SCHEMA_INIT_CHECK( 
-		NULL != m_pKVItem->FindKey( "item_class" ), 
+		nullptr != m_pKVItem->FindKey( "item_class" ), 
 		"Item definition %s: Missing required field \"item_class\"", m_pKVItem->GetName() );
 
 	// Check value ranges
@@ -1692,11 +1692,11 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	// Check for consistency
 
 	// Get the item class
-	m_pszItemClassname = m_pKVItem->GetString( "item_class", NULL );
+	m_pszItemClassname = m_pKVItem->GetString( "item_class", nullptr );
 
 
 	// expiration data
-	const char *pchExpiration = m_pKVItem->GetString( "expiration_date", NULL );
+	const char *pchExpiration = m_pKVItem->GetString( "expiration_date", nullptr );
 	if( pchExpiration && pchExpiration[0] )
 	{
 		if ( pchExpiration[0] == '!' )
@@ -1727,17 +1727,17 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	// Display data
 	m_pszItemBaseName = m_pKVItem->GetString( "item_name", "" ); // non-NULL to ensure we can sort
 	m_pszItemTypeName = m_pKVItem->GetString( "item_type_name", "" ); // non-NULL to ensure we can sort
-	m_pszItemDesc = m_pKVItem->GetString( "item_description", NULL );
-	m_pszArmoryDesc = m_pKVItem->GetString( "armory_desc", NULL );
-	m_pszInventoryModel = m_pKVItem->GetString( "model_inventory", NULL );
-	m_pszInventoryImage = m_pKVItem->GetString( "image_inventory", NULL );
+	m_pszItemDesc = m_pKVItem->GetString( "item_description", nullptr );
+	m_pszArmoryDesc = m_pKVItem->GetString( "armory_desc", nullptr );
+	m_pszInventoryModel = m_pKVItem->GetString( "model_inventory", nullptr );
+	m_pszInventoryImage = m_pKVItem->GetString( "image_inventory", nullptr );
 
-	const char* pOverlay = m_pKVItem->GetString( "image_inventory_overlay", NULL );
+	const char* pOverlay = m_pKVItem->GetString( "image_inventory_overlay", nullptr );
 	if ( pOverlay )
 	{
 		m_pszInventoryOverlayImages.AddToTail( pOverlay );
 	}
-	pOverlay = m_pKVItem->GetString( "image_inventory_overlay2", NULL );
+	pOverlay = m_pKVItem->GetString( "image_inventory_overlay2", nullptr );
 	if ( pOverlay )
 	{
 		m_pszInventoryOverlayImages.AddToTail( pOverlay );
@@ -1748,16 +1748,16 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_iInventoryImageSize[0] = atoi( m_pKVItem->GetString( "image_inventory_size_w", "128" ) );
 	m_iInventoryImageSize[1] = atoi( m_pKVItem->GetString( "image_inventory_size_h", "82" ) );
 	m_iInspectPanelDistance = m_pKVItem->GetInt( "inspect_panel_dist", 70 );
-	m_pszHolidayRestriction = m_pKVItem->GetString( "holiday_restriction", NULL );
+	m_pszHolidayRestriction = m_pKVItem->GetString( "holiday_restriction", nullptr );
 	m_nVisionFilterFlags = m_pKVItem->GetInt( "vision_filter_flags", 0 );
 	m_iSubType = atoi( m_pKVItem->GetString( "subtype", "0" ) );
-	m_pszBaseDisplayModel = m_pKVItem->GetString( "model_player", NULL );
+	m_pszBaseDisplayModel = m_pKVItem->GetString( "model_player", nullptr );
 	m_iDefaultSkin = m_pKVItem->GetInt( "default_skin", -1 );
-	m_pszWorldDisplayModel = m_pKVItem->GetString( "model_world", NULL ); // Not the ideal method. c_models are better, but this is to solve a retrofit problem with the sticky launcher.
-	m_pszWorldExtraWearableModel = m_pKVItem->GetString( "extra_wearable", NULL ); 
-	m_pszWorldExtraWearableViewModel = m_pKVItem->GetString( "extra_wearable_vm", NULL );
-	m_pszVisionFilteredDisplayModel = pKVItem->GetString( "model_vision_filtered", NULL );
-	m_pszBrassModelOverride = m_pKVItem->GetString( "brass_eject_model", NULL );
+	m_pszWorldDisplayModel = m_pKVItem->GetString( "model_world", nullptr ); // Not the ideal method. c_models are better, but this is to solve a retrofit problem with the sticky launcher.
+	m_pszWorldExtraWearableModel = m_pKVItem->GetString( "extra_wearable", nullptr ); 
+	m_pszWorldExtraWearableViewModel = m_pKVItem->GetString( "extra_wearable_vm", nullptr );
+	m_pszVisionFilteredDisplayModel = pKVItem->GetString( "model_vision_filtered", nullptr );
+	m_pszBrassModelOverride = m_pKVItem->GetString( "brass_eject_model", nullptr );
 	m_bHideBodyGroupsDeployedOnly = m_pKVItem->GetBool( "hide_bodygroups_deployed_only" );
 	m_bAttachToHands = m_pKVItem->GetInt( "attach_to_hands", 0 ) != 0;
 	m_bAttachToHandsVMOnly = m_pKVItem->GetInt( "attach_to_hands_vm_only", 0 ) != 0;
@@ -1771,20 +1771,20 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	m_bHidden = m_pKVItem->GetInt( "hidden", 0 ) != 0;
 	m_bShouldShowInArmory = m_pKVItem->GetInt( "show_in_armory", 0 ) != 0;
 	m_bBaseItem = m_pKVItem->GetInt( "baseitem", 0 ) != 0;
-	m_pszItemLogClassname = m_pKVItem->GetString( "item_logname", NULL );
-	m_pszItemIconClassname = m_pKVItem->GetString( "item_iconname", NULL );
+	m_pszItemLogClassname = m_pKVItem->GetString( "item_logname", nullptr );
+	m_pszItemIconClassname = m_pKVItem->GetString( "item_iconname", nullptr );
 
 	// Tool data
-	m_pTool = NULL;
+	m_pTool = nullptr;
 	KeyValues *pToolDataKV = m_pKVItem->FindKey( "tool" );
 	if ( pToolDataKV )
 	{
-		const char *pszType = pToolDataKV->GetString( "type", NULL );
-		SCHEMA_INIT_CHECK( pszType != NULL, "Tool '%s' missing required type.", m_pKVItem->GetName() );
+		const char *pszType = pToolDataKV->GetString( "type", nullptr );
+		SCHEMA_INIT_CHECK( pszType != nullptr, "Tool '%s' missing required type.", m_pKVItem->GetName() );
 
 		// Common-to-all-tools settings.
-		const char *pszUseString = pToolDataKV->GetString( "use_string", NULL );
-		const char *pszUsageRestriction = pToolDataKV->GetString( "restriction", NULL );
+		const char *pszUseString = pToolDataKV->GetString( "use_string", nullptr );
+		const char *pszUsageRestriction = pToolDataKV->GetString( "restriction", nullptr );
 		KeyValues *pToolUsageKV = pToolDataKV->FindKey( "usage" );
 
 		// Common-to-all-tools usage capability flags.
@@ -1801,7 +1801,7 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		}
 
 		m_pTool = GetItemSchema()->CreateEconToolImpl( pszType, pszUseString, pszUsageRestriction, usageCapabilities, pToolUsageKV );
-		SCHEMA_INIT_CHECK( m_pTool != NULL, "Unable to create tool implementation for '%s', of type '%s'.", m_pKVItem->GetName(), pszType );
+		SCHEMA_INIT_CHECK( m_pTool != nullptr, "Unable to create tool implementation for '%s', of type '%s'.", m_pKVItem->GetName(), pszType );
 	}
 
 	// Bundle
@@ -1812,7 +1812,7 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		FOR_EACH_SUBKEY( pBundleDataKV, pKVCurItem )
 		{
 			CEconItemDefinition *pItemDef = GetItemSchema()->GetItemDefinitionByName( pKVCurItem->GetName() );
-			SCHEMA_INIT_CHECK( pItemDef != NULL, "Unable to find item definition '%s' for bundle '%s'.", pKVCurItem->GetName(), m_pszDefinitionName );
+			SCHEMA_INIT_CHECK( pItemDef != nullptr, "Unable to find item definition '%s' for bundle '%s'.", pKVCurItem->GetName(), m_pszDefinitionName );
 
 			m_BundleInfo->vecItemDefs.AddToTail( pItemDef );
 		}
@@ -1835,9 +1835,9 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	}
 
 	// item_set
-	SCHEMA_INIT_CHECK( (!m_pKVItem->GetString( "item_set", NULL )), "Item definition '%s' specifies deprecated \"item_set\" field. Items sets are now specified only in the set itself, not on the definition.", GetDefinitionName() );
+	SCHEMA_INIT_CHECK( (!m_pKVItem->GetString( "item_set", nullptr )), "Item definition '%s' specifies deprecated \"item_set\" field. Items sets are now specified only in the set itself, not on the definition.", GetDefinitionName() );
 
-	const char *pszSetItemRemapDefIndexName = m_pKVItem->GetString( "set_item_remap", NULL );
+	const char *pszSetItemRemapDefIndexName = m_pKVItem->GetString( "set_item_remap", nullptr );
 	if ( pszSetItemRemapDefIndexName )
 	{
 		const CEconItemDefinition *pRemapItemDef = GetItemSchema()->GetItemDefinitionByName( pszSetItemRemapDefIndexName );
@@ -1852,13 +1852,13 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 	}
 
 	// cache item map names
-	m_pszArmoryRemap = m_pKVItem->GetString( "armory_remap", NULL );
+	m_pszArmoryRemap = m_pKVItem->GetString( "armory_remap", nullptr );
 
-	m_pszXifierRemapClass = m_pKVItem->GetString( "xifier_class_remap", NULL );
-	m_pszParticleSuffix = m_pKVItem->GetString( "particle_suffix", NULL );
+	m_pszXifierRemapClass = m_pKVItem->GetString( "xifier_class_remap", nullptr );
+	m_pszParticleSuffix = m_pKVItem->GetString( "particle_suffix", nullptr );
 
 
-	m_pszRemappedDefItemName = m_pKVItem->GetString( "remapped_item_def_index", NULL );
+	m_pszRemappedDefItemName = m_pKVItem->GetString( "remapped_item_def_index", nullptr );
 
 	// Init our visuals blocks.
 	BInitVisualBlockFromKV( m_pKVItem, pVecErrors );
@@ -1890,7 +1890,7 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		// This is our one-and-only-one equip region.
 		else if ( pKVSingleEquipRegion )
 		{
-			const char *pEquipRegionName = pKVSingleEquipRegion->GetString( (const char *)NULL, NULL );
+			const char *pEquipRegionName = pKVSingleEquipRegion->GetString( (const char *)nullptr, nullptr );
 			if ( pEquipRegionName )
 			{
 				vecEquipRegionNames.AddToTail( pEquipRegionName );
@@ -1978,7 +1978,7 @@ bool CEconItemDefinition::BPostInit( CUtlVector<CUtlString> *pVecErrors /*= NULL
 	if ( m_pszRemappedDefItemName )
 	{
 		const CEconItemDefinition *pDef = GetItemSchema()->GetItemDefinitionByName( m_pszRemappedDefItemName );
-		SCHEMA_INIT_CHECK( pDef != NULL, "Can't find remapped item %s", m_pszRemappedDefItemName );
+		SCHEMA_INIT_CHECK( pDef != nullptr, "Can't find remapped item %s", m_pszRemappedDefItemName );
 
 		m_nRemappedDefIndex = pDef->GetDefinitionIndex();
 	}
@@ -1992,7 +1992,7 @@ bool static_attrib_t::BInitFromKV_SingleLine( const char *pszContext, KeyValues 
 	const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pKVAttribute->GetName() );
 
 	SCHEMA_INIT_CHECK( 
-		NULL != pAttrDef,
+		nullptr != pAttrDef,
 		"Context '%s': Attribute \"%s\" in \"attributes\" did not match any attribute definitions", pszContext, pKVAttribute->GetName() );
 
 	if ( pAttrDef )
@@ -2034,7 +2034,7 @@ bool CEconItemDefinition::BInitItemMappings( CUtlVector<CUtlString> *pVecErrors 
 		}
 
 		SCHEMA_INIT_CHECK( 
-			pDef != NULL,
+			pDef != nullptr,
 			"Item %s: Armory remap definition \"%s\" was not found", m_pszItemBaseName, m_pszArmoryRemap );
 	}
 
@@ -2046,7 +2046,7 @@ const char* CEconItemDefinition::GetIconURL( const char* pszKey ) const
 	auto idx = m_pDictIcons->Find( pszKey );
 	if ( idx == m_pDictIcons->InvalidIndex() )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	return (*m_pDictIcons)[ idx ];
@@ -2130,7 +2130,7 @@ const char *CEconItemDefinition::GetActivityOverride( int iTeam, const char *psz
 			return pData->pszReplacement;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2150,7 +2150,7 @@ const char *CEconItemDefinition::GetReplacementForActivityOverride( int iTeam, A
 			return pData->pszReplacement;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2192,7 +2192,7 @@ const CEconItemDefinition *CForeignAppImports::FindMapping( uint16 unForeignDefI
 	if( m_mapDefinitions.IsValidIndex( i ) )
 		return m_mapDefinitions[i];
 	else
-		return NULL;
+		return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2200,7 +2200,7 @@ const CEconItemDefinition *CForeignAppImports::FindMapping( uint16 unForeignDefI
 //-----------------------------------------------------------------------------
 CEconItemSchema::CEconItemSchema( )
 : 	m_unResetCount( 0 )
-,	m_pKVRawDefinition( NULL )
+,	m_pKVRawDefinition( nullptr )
 ,	m_mapAttributes( DefLessFunc(int) )
 ,	m_dictAttributesByName( k_eDictCompareTypeCaseInsensitive )
 ,	m_mapItemsSorted( DefLessFunc(int) )
@@ -2210,14 +2210,14 @@ CEconItemSchema::CEconItemSchema( )
 ,	m_mapBaseItems( DefLessFunc(int) )
 ,	m_unVersion( 0 )
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
-,	m_pDefaultItemDefinition( NULL )
+,	m_pDefaultItemDefinition( nullptr )
 #endif
 ,	m_dictItemSets( k_eDictCompareTypeCaseInsensitive )
 ,	m_dictDefinitionPrefabs( k_eDictCompareTypeCaseInsensitive )
 ,	m_mapAttributeControlledParticleSystems( DefLessFunc(int) )
 ,	m_dictDefaultBodygroupState( k_eDictCompareTypeCaseInsensitive )
 #if   defined(CLIENT_DLL) || defined(GAME_DLL)
-,	m_pDelayedSchemaData( NULL )
+,	m_pDelayedSchemaData( nullptr )
 #endif
 {
 	Reset();
@@ -2233,9 +2233,9 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "duel_minigame" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( unCapabilities != ITEM_CAP_NONE )		return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( unCapabilities != ITEM_CAP_NONE )		return nullptr;
+			if ( pUsageKV )								return nullptr;
 				
 			return new CEconTool_DuelingMinigame( pszToolType, pszUseString );
 		}
@@ -2243,9 +2243,9 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "noise_maker" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( unCapabilities != ITEM_CAP_NONE )		return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( unCapabilities != ITEM_CAP_NONE )		return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_Noisemaker( pszToolType, pszUseString );
 		}
@@ -2253,7 +2253,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "wrapped_gift" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 
 			return new CEconTool_WrappedGift( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
@@ -2261,8 +2261,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "backpack_expander" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( unCapabilities != ITEM_CAP_NONE )		return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( unCapabilities != ITEM_CAP_NONE )		return nullptr;
 
 			return new CEconTool_BackpackExpander( pszToolType, pszUseString, pUsageKV );
 		}
@@ -2270,9 +2270,9 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "account_upgrade_to_premium" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( unCapabilities != ITEM_CAP_NONE )		return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( unCapabilities != ITEM_CAP_NONE )		return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_AccountUpgradeToPremium( pszToolType, pszUseString );
 		}
@@ -2280,8 +2280,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "claimcode" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( unCapabilities != ITEM_CAP_NONE )		return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( unCapabilities != ITEM_CAP_NONE )		return nullptr;
 
 			return new CEconTool_ClaimCode( pszToolType, pszUseString, pUsageKV );
 		}
@@ -2289,8 +2289,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "gift" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( unCapabilities != ITEM_CAP_NONE )		return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( unCapabilities != ITEM_CAP_NONE )		return nullptr;
 
 			return new CEconTool_Gift( pszToolType, pszUseString, pUsageKV );
 		}
@@ -2298,8 +2298,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "keyless_case" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( unCapabilities != ITEM_CAP_NONE )		return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( unCapabilities != ITEM_CAP_NONE )		return nullptr;
 
 			return new CEconTool_KeylessCase( pszToolType, pszUseString );
 		}
@@ -2307,8 +2307,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "paint_can" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_PaintCan( pszToolType, unCapabilities );
 		}
@@ -2316,8 +2316,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "name" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_NameTag( pszToolType, unCapabilities );
 		}
@@ -2325,8 +2325,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "desc" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_DescTag( pszToolType, unCapabilities );
 		}
@@ -2334,7 +2334,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "decoder_ring" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pUsageKV )								return NULL;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_CrateKey( pszToolType, pszUsageRestriction, unCapabilities );
 		}
@@ -2342,8 +2342,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "customize_texture_item" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_CustomizeTexture( pszToolType, unCapabilities );
 		}
@@ -2351,7 +2351,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "gift_wrap" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 
 			return new CEconTool_GiftWrap( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
@@ -2359,8 +2359,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "wedding_ring" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_WeddingRing( pszToolType, pszUseString, unCapabilities );
 		}
@@ -2368,7 +2368,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "apply_custom_attrib" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 			
 			return new CEconTool_UpgradeCard( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
@@ -2376,7 +2376,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "killstreakifier" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 
 			return new CEconTool_KillStreakifier( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
@@ -2384,7 +2384,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if( !V_stricmp( pszToolType, "dynamic_recipe" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 			
 			return new CEconTool_ItemDynamicRecipe( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
@@ -2392,7 +2392,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "item_eater_recharger" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 
 			return new CEconTool_ItemEaterRecharger( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
@@ -2400,7 +2400,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "class_transmogrifier" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 
 			return new CEconTool_ClassTransmogrifier( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
@@ -2408,8 +2408,8 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "duck_token" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
-			if ( pUsageKV )								return NULL;
+			if ( pszUsageRestriction )					return nullptr;
+			if ( pUsageKV )								return nullptr;
 
 			return new CEconTool_DuckToken( pszToolType, unCapabilities );
 		}
@@ -2417,7 +2417,7 @@ IEconTool *CEconItemSchema::CreateEconToolImpl( const char *pszToolType, const c
 		if ( !V_stricmp( pszToolType, "grant_operation_pass" ) )
 		{
 			// Error checking -- make sure we aren't setting properties in the schema that we don't support.
-			if ( pszUsageRestriction )					return NULL;
+			if ( pszUsageRestriction )					return nullptr;
 
 			return new CEconTool_GrantOperationPass( pszToolType, pszUseString, unCapabilities, pUsageKV );
 		}
@@ -2451,7 +2451,7 @@ CItemSelectionCriteria *CEconItemSchema::CreateItemCriteria( const char *pszCont
 	}
 
 	delete pCriteria;
-	return NULL;
+	return nullptr;
 }
 
 
@@ -2487,12 +2487,12 @@ void CEconItemSchema::Reset( void )
 	if ( m_pKVRawDefinition )
 	{
 		m_pKVRawDefinition->deleteThis();
-		m_pKVRawDefinition = NULL;
+		m_pKVRawDefinition = nullptr;
 	}
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 	delete m_pDefaultItemDefinition;
-	m_pDefaultItemDefinition = NULL;
+	m_pDefaultItemDefinition = nullptr;
 #endif
 
 	for ( int idx = m_dictDefinitionPrefabs.First(); m_dictDefinitionPrefabs.IsValidIndex( idx ); idx = m_dictDefinitionPrefabs.Next( idx ) )
@@ -2581,7 +2581,7 @@ bool CEconItemSchema::BInitTextBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString
 
 	Reset();
 	m_pKVRawDefinition = new KeyValues( "CEconItemSchema" );
-	if ( m_pKVRawDefinition->LoadFromBuffer( NULL, buffer ) )
+	if ( m_pKVRawDefinition->LoadFromBuffer( nullptr, buffer ) )
 	{
 		return BInitSchema( m_pKVRawDefinition, pVecErrors )
 			&& BPostSchemaInit( pVecErrors );
@@ -2673,7 +2673,7 @@ bool CEconItemSchema::BInitFromDelayedBuffer()
 
 	bool bSuccess = m_pDelayedSchemaData->InitializeSchema( this );
 	delete m_pDelayedSchemaData;
-	m_pDelayedSchemaData = NULL;
+	m_pDelayedSchemaData = nullptr;
 	 
 	// We just got a new schema.  We need another PostInit()
 	ItemSystem()->PostInit();
@@ -2799,7 +2799,7 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	// Parse the prefabs block first so the prefabs will be populated in case anything else wants
 	// to use them later.
 	KeyValues *pKVPrefabs = pKVRawDefinition->FindKey( "prefabs" );
-	if ( NULL != pKVPrefabs )
+	if ( nullptr != pKVPrefabs )
 	{
 		SCHEMA_INIT_SUBSTEP( BInitDefinitionPrefabs( pKVPrefabs, pVecErrors ) );
 	}
@@ -2810,9 +2810,9 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 
 	// Initialize the attributes block
 	KeyValues *pKVAttributes = pKVRawDefinition->FindKey( "attributes" );
-	SCHEMA_INIT_CHECK( NULL != pKVAttributes, "Required key \"attributes\" missing.\n" );
+	SCHEMA_INIT_CHECK( nullptr != pKVAttributes, "Required key \"attributes\" missing.\n" );
 
-	if ( NULL != pKVAttributes )
+	if ( nullptr != pKVAttributes )
 	{
 		SCHEMA_INIT_SUBSTEP( BInitAttributes( pKVAttributes, pVecErrors ) );
 	}
@@ -2820,7 +2820,7 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 
 	// Initialize the "equip_regions_list" block -- this is an optional block
 	KeyValues *pKVEquipRegions = pKVRawDefinition->FindKey( "equip_regions_list" );
-	if ( NULL != pKVEquipRegions )
+	if ( nullptr != pKVEquipRegions )
 	{
 		SCHEMA_INIT_SUBSTEP( BInitEquipRegions( pKVEquipRegions, pVecErrors ) );
 	}
@@ -2829,16 +2829,16 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	// make any sense and will probably fail internally if there is no corresponding "equip_regions"
 	// block as well
 	KeyValues *pKVEquipRegionConflicts = pKVRawDefinition->FindKey( "equip_conflicts" );
-	if ( NULL != pKVEquipRegionConflicts )
+	if ( nullptr != pKVEquipRegionConflicts )
 	{
 		SCHEMA_INIT_SUBSTEP( BInitEquipRegionConflicts( pKVEquipRegionConflicts, pVecErrors ) );
 	}
 
 	// Initialize the items block
 	KeyValues *pKVItems = pKVRawDefinition->FindKey( "items" );
-	SCHEMA_INIT_CHECK( NULL != pKVItems, "Required key \"items\" missing.\n" );
+	SCHEMA_INIT_CHECK( nullptr != pKVItems, "Required key \"items\" missing.\n" );
 
-	if ( NULL != pKVItems )
+	if ( nullptr != pKVItems )
 	{
 		SCHEMA_INIT_SUBSTEP( BInitItems( pKVItems, pVecErrors ) );
 	}
@@ -2884,7 +2884,7 @@ bool CEconItemSchema::BInitAttributeTypes( CUtlVector<CUtlString> *pVecErrors )
 	}
 	m_vecAttributeTypes.Purge();
 
-	m_vecAttributeTypes.AddToTail( attr_type_t( NULL,										new CSchemaAttributeType_Default ) );
+	m_vecAttributeTypes.AddToTail( attr_type_t( nullptr,										new CSchemaAttributeType_Default ) );
 	m_vecAttributeTypes.AddToTail( attr_type_t( "float",									new CSchemaAttributeType_Float ) );
 	m_vecAttributeTypes.AddToTail( attr_type_t( "uint64",									new CSchemaAttributeType_UInt64 ) );
 	m_vecAttributeTypes.AddToTail( attr_type_t( "string",									new CSchemaAttributeType_String ) );
@@ -3194,12 +3194,12 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 	if ( m_pDefaultItemDefinition )
 	{
 		delete m_pDefaultItemDefinition;
-		m_pDefaultItemDefinition = NULL;
+		m_pDefaultItemDefinition = nullptr;
 	}
 #endif
 
 	// initialize the item definitions
-	if ( NULL != pKVItems )
+	if ( nullptr != pKVItems )
 	{
 		FOR_EACH_TRUE_SUBKEY( pKVItems, pKVItem )
 		{
@@ -3207,7 +3207,7 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 			{
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
 				SCHEMA_INIT_CHECK(
-					m_pDefaultItemDefinition == NULL,
+					m_pDefaultItemDefinition == nullptr,
 					"Duplicate 'default' item definition." );
 
 				m_pDefaultItemDefinition = CreateEconItemDefinition();
@@ -3280,7 +3280,7 @@ bool CEconItemSchema::BInitItems( KeyValues *pKVItems, CUtlVector<CUtlString> *p
 						FOR_EACH_VEC( pBundleInfo->vecItemDefs, iCurItem )
 						{
 							CEconItemDefinition *pCurItemDef = pBundleInfo->vecItemDefs[ iCurItem ];
-							SCHEMA_INIT_CHECK( NULL == pCurItemDef->m_pOwningPackBundle, "Pack item \"%s\" included in more than one pack bundle - not allowed!", pCurItemDef->GetDefinitionName() );
+							SCHEMA_INIT_CHECK( nullptr == pCurItemDef->m_pOwningPackBundle, "Pack item \"%s\" included in more than one pack bundle - not allowed!", pCurItemDef->GetDefinitionName() );
 							pCurItemDef->m_pOwningPackBundle = pItemDef;
 						}
 					}
@@ -3318,13 +3318,13 @@ bool CEconItemSchema::BInitItemSets( KeyValues *pKVItemSets, CUtlVector<CUtlStri
 {
 	m_dictItemSets.RemoveAll();
 
-	if ( NULL != pKVItemSets )
+	if ( nullptr != pKVItemSets )
 	{
 		FOR_EACH_TRUE_SUBKEY( pKVItemSets, pKVItemSet )
 		{
 			const char* setName = pKVItemSet->GetName();
 
-			SCHEMA_INIT_CHECK( setName != NULL, "All itemsets must have names." );
+			SCHEMA_INIT_CHECK( setName != nullptr, "All itemsets must have names." );
 			SCHEMA_INIT_CHECK( m_dictItemSets.Find( setName ) == m_dictItemSets.InvalidIndex(), "Duplicate itemset name (%s) found!", setName );
 
 			int idx = m_dictItemSets.Insert( setName, new CEconItemSetDefinition );
@@ -3420,7 +3420,7 @@ bool CEconItemSchema::BInitAttributeControlledParticleSystems( KeyValues *pKVPar
 {
 	m_mapAttributeControlledParticleSystems.RemoveAll();
 
-	if ( NULL != pKVParticleSystems )
+	if ( nullptr != pKVParticleSystems )
 	{
 		// Effects are grouped into categories, which the mod ignores
 		FOR_EACH_TRUE_SUBKEY( pKVParticleSystems, pKVCategory )
@@ -3436,7 +3436,7 @@ bool CEconItemSchema::BInitAttributeControlledParticleSystems( KeyValues *pKVPar
 					continue;
 				int iIndex = m_mapAttributeControlledParticleSystems.Insert( nItemIndex );
 				attachedparticlesystem_t &system = m_mapAttributeControlledParticleSystems[iIndex];
-				system.pszSystemName = pKVEntry->GetString( "system", NULL );
+				system.pszSystemName = pKVEntry->GetString( "system", nullptr );
 				system.bFollowRootBone = pKVEntry->GetInt( "attach_to_rootbone", 0 ) != 0;
 				system.iCustomType = 0;
 				system.nSystemID = nItemIndex;
@@ -3447,7 +3447,7 @@ bool CEconItemSchema::BInitAttributeControlledParticleSystems( KeyValues *pKVPar
 				static_assert( ARRAYSIZE( system.pszControlPoints ) == ARRAYSIZE( s_particle_controlpoint_names ) );
 				for ( int i=0; i<ARRAYSIZE( system.pszControlPoints ); ++i )
 				{
-					system.pszControlPoints[i] = pKVEntry->GetString( s_particle_controlpoint_names[i], NULL );
+					system.pszControlPoints[i] = pKVEntry->GetString( s_particle_controlpoint_names[i], nullptr );
 				}
 			}
 		}
@@ -3460,7 +3460,7 @@ locchar_t *CEconItemSchema::GetParticleSystemLocalizedName( int index ) const
 {
 	const attachedparticlesystem_t *pSystem = GetItemSchema()->GetAttributeControlledParticleSystem( index );
 	if ( !pSystem )
-		return NULL;
+		return nullptr;
 
 	char particleNameEntry[128];
 	Q_snprintf( particleNameEntry, ARRAYSIZE( particleNameEntry ), "#Attrib_Particle%d", pSystem->nSystemID );
@@ -3481,7 +3481,7 @@ const ISchemaAttributeType *CEconItemSchema::GetAttributeType( const char *pszAt
 			return m_vecAttributeTypes[i].m_pAttrType;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -3546,7 +3546,7 @@ bool CEconItemSchema::BInitArmoryData( KeyValues *pKVArmoryData, CUtlVector<CUtl
 {
 	m_dictArmoryItemDataStrings.RemoveAll();
 	m_dictArmoryAttributeDataStrings.RemoveAll();
-	if ( NULL != pKVArmoryData )
+	if ( nullptr != pKVArmoryData )
 	{
 		KeyValues *pKVItemTypes = pKVArmoryData->FindKey( "armory_item_types" );
 		if ( pKVItemTypes )
@@ -3642,7 +3642,7 @@ CEconItemDefinition *CEconItemSchema::GetItemDefinitionByName( const char *pszDe
 	int nIndex = m_mapItemsName.Find( pszDefName );
 	if ( nIndex != m_mapItemsName.InvalidIndex() )
 		return m_mapItemsName[nIndex];
-	return NULL;
+	return nullptr;
 }
 
 const CEconItemDefinition *CEconItemSchema::GetItemDefinitionByName( const char *pszDefName ) const
@@ -3660,7 +3660,7 @@ CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinition( int iAttr
 { 
 	if ( m_vecAttributesByIndex.IsValidIndex( iAttribIndex ) )
 		return m_vecAttributesByIndex[iAttribIndex];
-	return NULL;
+	return nullptr;
 }
 const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinition( int iAttribIndex ) const
 {
@@ -3671,12 +3671,12 @@ CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( con
 {
 	Assert( pszDefName );
 	if ( !pszDefName )
-		return NULL;
+		return nullptr;
 
 	int iIndex = m_dictAttributesByName.Find( pszDefName );
 	if ( m_dictAttributesByName.IsValidIndex( iIndex ) )
 		return &m_mapAttributes[ m_dictAttributesByName[iIndex] ];
-	return NULL;
+	return nullptr;
 }
 const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( const char *pszDefName ) const
 {
@@ -3691,7 +3691,7 @@ attachedparticlesystem_t* CEconItemSchema::GetAttributeControlledParticleSystem(
 	int iIndex = m_mapAttributeControlledParticleSystems.Find( id );
 	if ( m_mapAttributeControlledParticleSystems.IsValidIndex( iIndex ) )
 		return &m_mapAttributeControlledParticleSystems[iIndex];
-	return NULL;
+	return nullptr;
 }
 
 attachedparticlesystem_t* CEconItemSchema::FindAttributeControlledParticleSystem( const char *pchSystemName )
@@ -3701,7 +3701,7 @@ attachedparticlesystem_t* CEconItemSchema::FindAttributeControlledParticleSystem
 		if( !Q_stricmp( m_mapAttributeControlledParticleSystems[nSystem].pszSystemName, pchSystemName ) )
 			return &m_mapAttributeControlledParticleSystems[nSystem];
 	}
-	return NULL;
+	return nullptr;
 }
 
 #if defined(CLIENT_DLL) || defined(GAME_DLL)
@@ -3851,7 +3851,7 @@ const CEconItemDefinition *CEconItemSchema::GetPaintKitItemDefinition( uint32 un
 		return m_mapPaintKitTools[ iIndex ];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 

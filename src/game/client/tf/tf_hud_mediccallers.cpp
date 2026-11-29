@@ -30,7 +30,7 @@
 //-----------------------------------------------------------------------------
 CTFMedicCallerPanel::CTFMedicCallerPanel( Panel *parent, const char *name ) : EditablePanel(parent,name)
 {
-	m_pArrowMaterial = NULL;
+	m_pArrowMaterial = nullptr;
 	m_iDrawArrow = DRAW_ARROW_UP;
 	m_bOnscreen = false;
 	m_flPanelScale = 1.0f;
@@ -232,7 +232,7 @@ void CTFMedicCallerPanel::GetCallerPosition( const Vector &vecDelta, float flRad
 	QAngle playerAngles = MainViewAngles();
 
 	Vector forward, right, up(0,0,1);
-	AngleVectors (playerAngles, &forward, NULL, NULL );
+	AngleVectors (playerAngles, &forward, nullptr, nullptr );
 	forward.z = 0;
 	VectorNormalize(forward);
 	CrossProduct( up, forward, right );
@@ -381,7 +381,7 @@ void CTFMedicCallerPanel::PaintBackground( void )
 		// On screen
 		// If our target isn't visible, we draw transparently
 		trace_t	tr;
-		UTIL_TraceLine( vecTarget, MainViewOrigin(), MASK_OPAQUE, NULL, COLLISION_GROUP_NONE, &tr );
+		UTIL_TraceLine( vecTarget, MainViewOrigin(), MASK_OPAQUE, nullptr, COLLISION_GROUP_NONE, &tr );
 		if ( tr.fraction >= 1.0f )
 		{
 			m_bOnscreen = true;

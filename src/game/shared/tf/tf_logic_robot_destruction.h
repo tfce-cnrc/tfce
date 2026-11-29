@@ -220,7 +220,7 @@ public:
 
 	virtual void SetCountdownEndTime( float flTime ){ m_flCountdownEndTime = flTime; }
 	virtual float GetCountdownEndTime(){ return m_flCountdownEndTime; }
-	virtual CTFPlayer *GetTeamLeader( int iTeam ) const { return NULL; }
+	virtual CTFPlayer *GetTeamLeader( int iTeam ) const { return nullptr; }
 	virtual string_t GetCountdownImage( void ) { return NULL_STRING; }
 	virtual bool IsUsingCustomCountdownImage( void ) { return false; }
 

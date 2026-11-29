@@ -41,7 +41,7 @@ public:
 	float GetGravity( void ) override;
 
 	// Creation.
-	static CTFProjectile_EnergyRing *Create( CTFWeaponBaseGun *pLauncher, const Vector& vecOrigin, const QAngle& vecAngles, float fSpeed, float fGravity, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL, Vector vColor1=vec3_origin, Vector vColor2=vec3_origin, bool bCritical=false );	
+	static CTFProjectile_EnergyRing *Create( CTFWeaponBaseGun *pLauncher, const Vector& vecOrigin, const QAngle& vecAngles, float fSpeed, float fGravity, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr, Vector vColor1=vec3_origin, Vector vColor2=vec3_origin, bool bCritical=false );	
 	void	Spawn() override;
 	void	Precache() override;
 	int		GetWeaponID( void ) const override			{ return ShouldPenetrate() ? TF_WEAPON_RAYGUN : TF_WEAPON_DRG_POMSON; }

@@ -34,7 +34,7 @@ public:
 	public:
 		Iterator( void )
 		{
-			m_bot = NULL;
+			m_bot = nullptr;
 			m_index = -1;
 		}
 
@@ -103,7 +103,7 @@ inline bool CTFBotSquad::IsLeader( CTFBot *bot ) const
 
 inline CTFBotSquad::Iterator CTFBotSquad::InvalidIterator() const
 {
-	return Iterator( NULL, -1 );
+	return Iterator( nullptr, -1 );
 }
 
 inline float CTFBotSquad::GetFormationSize( void ) const

@@ -25,10 +25,10 @@ class CNavButton : public CExImageButton
 {
 	DECLARE_CLASS_SIMPLE( CNavButton, CExImageButton );
 public:
-	CNavButton( Panel *parent, const char *name, const char *text = "", Panel *pActionSignalTarget = NULL, const char *cmd = NULL )
+	CNavButton( Panel *parent, const char *name, const char *text = "", Panel *pActionSignalTarget = nullptr, const char *cmd = nullptr )
 	:	CExImageButton( parent, name, text, pActionSignalTarget, cmd ), m_iUserData( -1 ) {}
 
-	CNavButton( Panel *parent, const char *name, const wchar_t *wszText = L"", Panel *pActionSignalTarget = NULL, const char *cmd = NULL )
+	CNavButton( Panel *parent, const char *name, const wchar_t *wszText = L"", Panel *pActionSignalTarget = nullptr, const char *cmd = nullptr )
 	:	CExImageButton( parent, name, wszText, pActionSignalTarget, cmd ) , m_iUserData( -1 ) {}
 
 	void ApplySettings( KeyValues *pInResourceData ) override
@@ -53,7 +53,7 @@ CNavigationPanel::CNavigationPanel( Panel *pParent, const char *pName, bool bAdd
 	m_bDisplayVertical( false ),
 	m_iSelectedButton( 0 ),
 //	m_nAlignment( ALIGN_CENTER ),
-	m_pKVButtonSettings( NULL )
+	m_pKVButtonSettings( nullptr )
 {
 	if ( bAddParentAsActionSignalTarget && pParent )
 	{
@@ -118,7 +118,7 @@ void CNavigationPanel::ApplySettings( KeyValues *pInResourceData )
 	if ( m_pKVButtonSettings )
 	{
 		m_pKVButtonSettings->deleteThis();
-		m_pKVButtonSettings = NULL;
+		m_pKVButtonSettings = nullptr;
 	}
 	m_pKVButtonSettings = pKVButtonSettings->MakeCopy();
 

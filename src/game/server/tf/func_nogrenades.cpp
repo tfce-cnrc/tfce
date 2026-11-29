@@ -107,8 +107,8 @@ bool InNoGrenadeZone( CBaseEntity *pEntity )
 {
 	if ( pEntity )
 	{
-		CBaseEntity *pTempEnt = NULL;
-		while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_nogrenades" ) ) != NULL )
+		CBaseEntity *pTempEnt = nullptr;
+		while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_nogrenades" ) ) != nullptr )
 		{
 			CNoGrenadesZone *pZone = dynamic_cast<CNoGrenadesZone *>( pTempEnt );
 

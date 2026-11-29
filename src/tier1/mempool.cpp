@@ -15,7 +15,7 @@
 // Should be last include
 #include "tier0/memdbgon.h"
  
-MemoryPoolReportFunc_t CUtlMemoryPool::g_ReportFunc = 0;
+MemoryPoolReportFunc_t CUtlMemoryPool::g_ReportFunc = nullptr;
 
 //-----------------------------------------------------------------------------
 // Error reporting...  (debug only)
@@ -76,7 +76,7 @@ void CUtlMemoryPool::Init()
 {
 	m_NumBlobs = 0;
 	m_BlocksAllocated = 0;
-	m_pHeadOfFreeList = 0;
+	m_pHeadOfFreeList = nullptr;
 	m_BlobHead.m_pNext = m_BlobHead.m_pPrev = &m_BlobHead;
 }
 
@@ -201,7 +201,7 @@ void CUtlMemoryPool::AddNewBlob()
 	}
 
 	// null terminate list
-	newBlob[0] = NULL;
+	newBlob[0] = nullptr;
 	m_NumBlobs++;
 }
 
@@ -227,7 +227,7 @@ void *CUtlMemoryPool::Alloc( size_t amount )
 	void *returnBlock;
 
 	if ( amount > (unsigned int)m_BlockSize )
-		return NULL;
+		return nullptr;
 
 	if( !m_pHeadOfFreeList )
 	{
@@ -235,7 +235,7 @@ void *CUtlMemoryPool::Alloc( size_t amount )
 		if( m_GrowMode == UTLMEMORYPOOL_GROW_NONE )
 		{
 			//Assert( !"CUtlMemoryPool::Alloc: tried to make new blob with UTLMEMORYPOOL_GROW_NONE" );
-			return NULL;
+			return nullptr;
 		}
 
 		// overflow
@@ -245,7 +245,7 @@ void *CUtlMemoryPool::Alloc( size_t amount )
 		if( !m_pHeadOfFreeList )
 		{
 			Assert( !"CUtlMemoryPool::Alloc: ran out of memory" );
-			return NULL;
+			return nullptr;
 		}
 	}
 	m_BlocksAllocated++;

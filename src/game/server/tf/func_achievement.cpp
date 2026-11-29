@@ -112,8 +112,8 @@ CAchievementZone *InAchievementZone( CBaseEntity *pEntity )
 {
 	if ( pEntity )
 	{
-		CBaseEntity *pTempEnt = NULL;
-		while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_achievement" ) ) != NULL )
+		CBaseEntity *pTempEnt = nullptr;
+		while ( ( pTempEnt = gEntList.FindEntityByClassname( pTempEnt, "func_achievement" ) ) != nullptr )
 		{
 			CAchievementZone *pZone = dynamic_cast<CAchievementZone *>( pTempEnt );
 
@@ -128,5 +128,5 @@ CAchievementZone *InAchievementZone( CBaseEntity *pEntity )
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }

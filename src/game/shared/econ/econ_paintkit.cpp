@@ -81,7 +81,7 @@ const char* CPaintKitDefinition::GetMaterialOverride( item_definition_index_t iD
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 void CPaintKitDefinition::GenerateSupportedItems() const
@@ -137,7 +137,7 @@ void CPaintKitDefinition::GenerateSupportedItems() const
 			SupportedItem_t *pSupportedItem = tempVec.AddToTailGetPtr();
 			pSupportedItem->m_itemDef = iDefIndex;
 			const char *pszMaterialOverride = pItemMsg->data().material_override().c_str();
-			pSupportedItem->m_pszMaterialOverride = pszMaterialOverride && *pszMaterialOverride ? pszMaterialOverride : NULL;
+			pSupportedItem->m_pszMaterialOverride = pszMaterialOverride && *pszMaterialOverride ? pszMaterialOverride : nullptr;
 
 			return true;
 		};
@@ -167,7 +167,7 @@ const google::protobuf::Message *GetMsgFromDefIDMsg( const CMsgProtoDefID *pDefI
 		}
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 bool BShouldExcludeVar( const CMsgProtoDefHeader& header, const char *pszVarName )
@@ -184,7 +184,7 @@ bool BShouldExcludeVar( const CMsgProtoDefHeader& header, const char *pszVarName
 	return false;
 }
 
-void UpdateMsgVariables( google::protobuf::Message *pVariableContainerMsg, const CMsgProtoDefHeader& header, bool bKeepOldValues, const CMsgProtoDefHeader* pExcludeHeader = NULL )
+void UpdateMsgVariables( google::protobuf::Message *pVariableContainerMsg, const CMsgProtoDefHeader& header, bool bKeepOldValues, const CMsgProtoDefHeader* pExcludeHeader = nullptr )
 {
 	// add all variables to msg
 	const char *pszVariableFieldName = "variable";
@@ -226,7 +226,7 @@ void UpdateMsgVariables( google::protobuf::Message *pVariableContainerMsg, const
 		}
 
 		const char *pszName = headerVar.name().c_str();
-		const char *pszValue = NULL;
+		const char *pszValue = nullptr;
 
 		if ( pExcludeHeader && BShouldExcludeVar( *pExcludeHeader, pszName ) )
 		{
@@ -276,7 +276,7 @@ void OperationToKV( const google::protobuf::Message *pMsg, KeyValues *pOutKV );
 
 KeyValues *HandleOperationToKVMsg( const google::protobuf::Message* pMsg, const google::protobuf::FieldDescriptor* pField, int nRepeatedIndex, KeyValues *pOutKV )
 {
-	const google::protobuf::Message* pSubMsg = NULL;
+	const google::protobuf::Message* pSubMsg = nullptr;
 	if ( pField->type() == google::protobuf::FieldDescriptor::TYPE_MESSAGE )
 	{
 		pSubMsg = GetSubMessage( pMsg, pField, nRepeatedIndex );
@@ -316,7 +316,7 @@ KeyValues *HandleOperationToKVMsg( const google::protobuf::Message* pMsg, const 
 			const char *pszValueOrVariable = pVarField->has_variable() ? ( strVarName.sprintf( "$[%s]", pVarField->variable().c_str() ), strVarName.Get() ) : pVarField->string().c_str();
 
 			// we only allow 'select' field to have multiple entries. warn if something else has multiple entries
-			if ( !FStrEq( pszFieldName, "select" ) && pOutKV->FindKey( pszFieldName ) != NULL )
+			if ( !FStrEq( pszFieldName, "select" ) && pOutKV->FindKey( pszFieldName ) != nullptr )
 			{
 				Warning( "Multiple variable [%s] defined in this operation.\n", pszFieldName );
 			}
@@ -424,7 +424,7 @@ KeyValues *CPaintKitDefinition::GetItemPaintKitDefinitionKV( item_definition_ind
 
 	const CMsgPaintKit_Definition *pPaintKitDef = static_cast< const CMsgPaintKit_Definition * >( GetMsg() );
 
-	KeyValues *pPaintKitKV = NULL;
+	KeyValues *pPaintKitKV = nullptr;
 	auto lambdaCreatePaintKitKV = [&pPaintKitKV, pPaintKitDef, key, this]( const google::protobuf::Message* pMsgVar, const google::protobuf::FieldDescriptor* pField, const CMsgFieldID& fieldID )->bool
 	{
 		if ( !BMessagesTypesAreTheSame( pMsgVar->GetDescriptor(), CMsgPaintKit_Definition_Item::descriptor() ) )
@@ -446,7 +446,7 @@ KeyValues *CPaintKitDefinition::GetItemPaintKitDefinitionKV( item_definition_ind
 
 			const CMsgProtoDefHeader *pBaseVarHeader = &pPaintKitDef->header();
 
-			const CMsgPaintKit_Operation *pOperationMsg = NULL;
+			const CMsgPaintKit_Operation *pOperationMsg = nullptr;
 			if ( pPaintKitDef->has_operation_template() )
 			{
 				pOperationMsg = assert_cast< const CMsgPaintKit_Operation * >( GetMsgFromDefIDMsg( &pPaintKitDef->operation_template(), false ) );

@@ -126,7 +126,7 @@ ActionResult< CEyeballBoss > CEyeballBossEscape::Update( CEyeballBoss *me, float
 
 		UTIL_Remove( me );
 
-		me->SetVictim( NULL );
+		me->SetVictim( nullptr );
 
 		if ( !me->IsSpell() )
 		{

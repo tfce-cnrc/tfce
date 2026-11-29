@@ -25,7 +25,7 @@ namespace vgui
 class BaseTooltip
 {
 public:
-	BaseTooltip(Panel *parent, const char *text = NULL);
+	BaseTooltip(Panel *parent, const char *text = nullptr);
 	virtual ~BaseTooltip();
 
 	virtual void SetText(const char *text);
@@ -61,7 +61,7 @@ protected:
 class TextTooltip : public BaseTooltip
 {
 public:
-	TextTooltip(Panel *parent, const char *text = NULL);
+	TextTooltip(Panel *parent, const char *text = nullptr);
 	~TextTooltip();
 
 	void SetText(const char *text) override;

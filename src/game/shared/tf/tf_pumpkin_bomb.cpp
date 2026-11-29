@@ -151,7 +151,7 @@ void CTFPumpkinBomb::PumpkinTouch( CBaseEntity *pOther )
 	if ( pOther->GetFlags() & FL_GRENADE )
 	{
 		// Only let my team destroy
-		CBaseEntity *pAttacker = NULL;
+		CBaseEntity *pAttacker = nullptr;
 
 		CBaseGrenade *pGrenade = dynamic_cast<CBaseGrenade*>(pOther);
 		if ( pGrenade )
@@ -259,7 +259,7 @@ void CTFPumpkinBomb::Event_Killed( const CTakeDamageInfo &info )
 	{
 		ChangeTeam( info.GetAttacker()->GetTeamNumber() );
 	}
-	CTakeDamageInfo damage_info( this, info.GetAttacker(), NULL, m_flDamage, DMG_BLAST | DMG_HALF_FALLOFF | DMG_NOCLOSEDISTANCEMOD );
+	CTakeDamageInfo damage_info( this, info.GetAttacker(), nullptr, m_flDamage, DMG_BLAST | DMG_HALF_FALLOFF | DMG_NOCLOSEDISTANCEMOD );
 	damage_info.SetDamageCustom( m_bIsSpell ? TF_DMG_CUSTOM_SPELL_MIRV : TF_DMG_CUSTOM_PUMPKIN_BOMB );
 
 	if ( TFGameRules() )

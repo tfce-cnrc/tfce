@@ -36,7 +36,7 @@ public:
 
 	bool 	CanSelectSchedule() override;
 	void GatherConditions() override;
-	void CleanupOnDeath( CBaseEntity *pCulprit = NULL, bool bFireDeathOutput = true ) override;
+	void CleanupOnDeath( CBaseEntity *pCulprit = nullptr, bool bFireDeathOutput = true ) override;
 	
 	//virtual void	BeginScheduleSelection();
 	//virtual void	EndScheduleSelection();

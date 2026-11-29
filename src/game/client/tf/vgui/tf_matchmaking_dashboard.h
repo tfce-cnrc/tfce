@@ -158,7 +158,7 @@ private:
 	CExImageButton* m_pDisconnectButton;
 	CExImageButton* m_pPlayButton;
 	CExImageButton* m_pResumeButton;
-	vgui::Menu* m_pContextMenu = NULL;
+	vgui::Menu* m_pContextMenu = nullptr;
 
 	CUtlVector< vgui::DHANDLE< CMatchMakingDashboardSidePanel > > m_vecSideSlideStack[ 2 ]; // A left and right
 	CUtlVector< vgui::DHANDLE< CTFDashboardNotification > > m_vecNotifications;

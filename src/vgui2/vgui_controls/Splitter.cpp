@@ -190,12 +190,12 @@ public:
 //-----------------------------------------------------------------------------
 vgui::Panel *Splitter_V_Factory()
 {
-	return new Splitter( NULL, NULL, SPLITTER_MODE_VERTICAL, 1 );
+	return new Splitter( nullptr, nullptr, SPLITTER_MODE_VERTICAL, 1 );
 }
 
 vgui::Panel *Splitter_H_Factory()
 {
-	return new Splitter( NULL, NULL, SPLITTER_MODE_HORIZONTAL, 1 );
+	return new Splitter( nullptr, nullptr, SPLITTER_MODE_HORIZONTAL, 1 );
 }
 
 //-----------------------------------------------------------------------------
@@ -254,7 +254,7 @@ void Splitter::RecreateSplitters( int nCount )
 		m_Splitters[i].m_pHandle = pHandle;
 		pHandle->MoveToFront();
 	}
-	m_Splitters[nCount].m_pHandle = NULL;
+	m_Splitters[nCount].m_pHandle = nullptr;
 }
 
 

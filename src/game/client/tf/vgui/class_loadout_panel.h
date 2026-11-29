@@ -105,7 +105,7 @@ public:
 	void		SetSelectionPanel( CEquipSlotItemSelectionPanel *pPanel ) { m_pSelectionPanel = pPanel; }
 	void		UpdatePassiveAttributes( void );
 
-	bool		IsInSelectionPanel() const	{ return m_pSelectionPanel != NULL; }
+	bool		IsInSelectionPanel() const	{ return m_pSelectionPanel != nullptr; }
 	CEquipSlotItemSelectionPanel	*GetItemSelectionPanel() { return m_pSelectionPanel; }
 
 	bool		IsEditingTauntSlots() const { return m_bInTauntLoadoutMode; }

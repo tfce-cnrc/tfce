@@ -66,12 +66,12 @@ CTestItemDialog::CTestItemDialog( vgui::Panel *parent, testitem_itemtypes_t iIte
 
 	ListenForGameEvent( "gameui_hidden" );
 
-	m_hImportModelDialog = NULL;
-	m_pModelLabel = NULL;
-	m_pSelectModelLabel = NULL;
-	m_pNoItemsToReplaceLabel = NULL;
-	m_pSelectModelButton = NULL;
-	m_pOkButton = NULL;
+	m_hImportModelDialog = nullptr;
+	m_pModelLabel = nullptr;
+	m_pSelectModelLabel = nullptr;
+	m_pNoItemsToReplaceLabel = nullptr;
+	m_pSelectModelButton = nullptr;
+	m_pOkButton = nullptr;
 	
 	m_pItemReplacedPanel = new vgui::EditablePanel( this, "ItemReplacedPanel" );
 	m_pItemReplacedComboBox = new vgui::ComboBox( m_pItemReplacedPanel, "ItemReplacedComboBox", 20, false );
@@ -157,7 +157,7 @@ void CTestItemDialog::InitializeFromExistingKVs( KeyValues *pExistingKVs )
 	}
 	else
 	{
-		const char *pszModel = pExistingKVs->GetString( "model_player", NULL );
+		const char *pszModel = pExistingKVs->GetString( "model_player", nullptr );
 		if ( pszModel && pszModel[0] )
 		{
 			Q_strncpy( m_szRelativePath, pszModel, MAX_PATH );
@@ -333,7 +333,7 @@ void CTestItemDialog::CloseAndUpdateItem( void )
 	for ( int i = 0; i < TI_HIDEBG_COUNT; i++ )
 	{
 		KeyValues *pKVBG = new KeyValues( g_pszTestItemHideBodygroup[i] );
-		pKVBG->SetInt( NULL, m_pBodygroupCheckButtons[i]->IsSelected() ? 0 : 1 );
+		pKVBG->SetInt( nullptr, m_pBodygroupCheckButtons[i]->IsSelected() ? 0 : 1 );
 		pkvPlayerBodyGroups->AddSubKey( pKVBG );
 	}
 
@@ -441,9 +441,9 @@ void CTestItemDialog::OnCommand( const char *command )
 //-----------------------------------------------------------------------------
 void CTestItemDialog::OpenSelectModelDialog( void )
 {
-	if (m_hImportModelDialog == NULL)
+	if (m_hImportModelDialog == nullptr)
 	{
-		m_hImportModelDialog = new vgui::FileOpenDialog( NULL, "#ToolCustomizeTextureTitle", true );
+		m_hImportModelDialog = new vgui::FileOpenDialog( nullptr, "#ToolCustomizeTextureTitle", true );
 		m_hImportModelDialog->AddFilter( "*.mdl", "#IT_MDL_Files", true );
 		m_hImportModelDialog->AddActionSignalTarget( this );
 	}
@@ -462,7 +462,7 @@ void CTestItemDialog::OpenSelectModelDialog( void )
 	case TI_TYPE_MISC1:
 	case TI_TYPE_MISC2:
 		{
-			const char *pszSubDir = NULL;
+			const char *pszSubDir = nullptr;
 
 			// All classes?
 			if ( m_iClassUsage == 1 )
@@ -483,7 +483,7 @@ void CTestItemDialog::OpenSelectModelDialog( void )
 						else
 						{
 							// Found multiple classes. Move back up to the base dir.
-							pszSubDir = NULL;
+							pszSubDir = nullptr;
 							break;
 						}
 					}
@@ -740,6 +740,6 @@ void CTestItemDialog::OnFileSelected(const char *fullpath)
 
 	// Nuke the file open dialog
 	m_hImportModelDialog->MarkForDeletion();
-	m_hImportModelDialog = NULL;
+	m_hImportModelDialog = nullptr;
 }
 

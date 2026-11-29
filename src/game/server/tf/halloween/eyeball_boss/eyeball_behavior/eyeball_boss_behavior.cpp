@@ -90,7 +90,7 @@ EventDesiredResult< CEyeballBoss > CEyeballBossBehavior::OnKilled( CEyeballBoss 
 	const CUtlVector< CEyeballBoss::AttackerInfo > &attackerVector = me->GetAttackerVector();
 	for( int i=0; i<attackerVector.Count(); ++i )
 	{
-		if ( attackerVector[i].m_attacker != NULL && 
+		if ( attackerVector[i].m_attacker != nullptr && 
 			gpGlobals->curtime - attackerVector[i].m_timestamp < deathTime )
 		{
 			if ( !me->IsSpell() )
@@ -162,7 +162,7 @@ ActionResult< CEyeballBoss > CEyeballBossDead::Update( CEyeballBoss *me, float i
 
 		UTIL_Remove( me );
 
-		me->SetVictim( NULL );
+		me->SetVictim( nullptr );
 
 		if ( !me->IsSpell() )
 		{

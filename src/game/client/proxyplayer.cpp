@@ -399,7 +399,7 @@ private:
 CPlayerLogoProxy::CPlayerLogoProxy()
 : m_Logos( 0, 0, LogoLessFunc )
 {
-	m_pDefaultTexture = NULL;
+	m_pDefaultTexture = nullptr;
 }
 
 #define DEFAULT_DECAL_NAME "decals/YBlood1"
@@ -448,11 +448,11 @@ void CPlayerLogoProxy::OnLogoBindInternal( int playerindex )
 
 	// So we don't trash this too hard
 
-	ITexture *texture = NULL;
+	ITexture *texture = nullptr;
 
 	PlayerLogo logo;
 	logo.crc = (unsigned int)info.customFiles[0];
-	logo.texture = NULL;
+	logo.texture = nullptr;
 
 	int lookup = m_Logos.Find( logo );
 	if ( lookup == m_Logos.InvalidIndex() )

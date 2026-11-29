@@ -118,12 +118,12 @@ public:
 
 vgui::Panel *ScrollBar_Vertical_Factory()
 {
-	return new ScrollBar(NULL, NULL, true );
+	return new ScrollBar(nullptr, nullptr, true );
 }
 
 vgui::Panel *ScrollBar_Horizontal_Factory()
 {
-	return new ScrollBar(NULL, NULL, false );
+	return new ScrollBar(nullptr, nullptr, false );
 }
 
 DECLARE_BUILD_FACTORY_CUSTOM_ALIAS( ScrollBar, ScrollBar_Vertical, ScrollBar_Vertical_Factory );
@@ -141,20 +141,20 @@ ScrollBar::ScrollBar(Panel *parent, const char *panelName, bool vertical) : Pane
 	_button[1]=null;
 	_scrollDelay = SCROLL_BAR_DELAY;
 	_respond = true;
-	m_pUpArrow = NULL;
-	m_pLine = NULL;
-	m_pDownArrow = NULL;
-	m_pBox = NULL;
+	m_pUpArrow = nullptr;
+	m_pLine = nullptr;
+	m_pDownArrow = nullptr;
+	m_pBox = nullptr;
 	m_bNoButtons = false;
-	m_pOverriddenButtons[0] = NULL;
-	m_pOverriddenButtons[1] = NULL;
+	m_pOverriddenButtons[0] = nullptr;
+	m_pOverriddenButtons[1] = nullptr;
 
 	if (vertical)
 	{
 		// FIXME: proportional changes needed???
-		SetSlider(new ScrollBarSlider(NULL, "Slider", true));
-		SetButton(new ScrollBarButton(NULL, "UpButton", "t"), 0);
-		SetButton(new ScrollBarButton(NULL, "DownButton", "u"), 1);
+		SetSlider(new ScrollBarSlider(nullptr, "Slider", true));
+		SetButton(new ScrollBarButton(nullptr, "UpButton", "t"), 0);
+		SetButton(new ScrollBarButton(nullptr, "DownButton", "u"), 1);
 		_button[0]->SetTextInset(0, QuickPropScale( 1 ));
 		_button[1]->SetTextInset(0, QuickPropScale( -1 ));
 
@@ -162,9 +162,9 @@ ScrollBar::ScrollBar(Panel *parent, const char *panelName, bool vertical) : Pane
 	}
 	else
 	{
-		SetSlider(new ScrollBarSlider(NULL, NULL, false));
-		SetButton(new ScrollBarButton(NULL, NULL, "w"), 0);
-		SetButton(new ScrollBarButton(NULL, NULL, "4"), 1);
+		SetSlider(new ScrollBarSlider(nullptr, nullptr, false));
+		SetButton(new ScrollBarButton(nullptr, nullptr, "w"), 0);
+		SetButton(new ScrollBarButton(nullptr, nullptr, "4"), 1);
 		_button[0]->SetTextInset(0, 0);
 		_button[1]->SetTextInset(0, 0);
 
@@ -403,7 +403,7 @@ void ScrollBar::SetButton(Button *button, int index)
 {
 	if(_button[index]!=null)
 	{
-		_button[index]->SetParent((Panel *)NULL);
+		_button[index]->SetParent((Panel *)nullptr);
 	}
 	_button[index]=button;
 	_button[index]->SetParent(this);
@@ -431,7 +431,7 @@ void ScrollBar::SetSlider(ScrollBarSlider *slider)
 {
 	if(_slider!=null)
 	{
-		_slider->SetParent((Panel *)NULL);
+		_slider->SetParent((Panel *)nullptr);
 	}
 	_slider=slider;
 	_slider->AddActionSignalTarget(this);
@@ -630,7 +630,7 @@ void ScrollBar::UseImages( const char *pszUpArrow, const char *pszDownArrow, con
 	else if ( m_pUpArrow )
 	{
 		m_pUpArrow->MarkForDeletion();
-		m_pUpArrow = NULL;
+		m_pUpArrow = nullptr;
 	}
 
 	if ( pszDownArrow )
@@ -653,7 +653,7 @@ void ScrollBar::UseImages( const char *pszUpArrow, const char *pszDownArrow, con
 	else if ( m_pDownArrow )
 	{
 		m_pDownArrow->MarkForDeletion();
-		m_pDownArrow = NULL;
+		m_pDownArrow = nullptr;
 	}
 
 	if ( pszLine )
@@ -674,7 +674,7 @@ void ScrollBar::UseImages( const char *pszUpArrow, const char *pszDownArrow, con
 	else if ( m_pLine )
 	{
 		m_pLine->MarkForDeletion();
-		m_pLine = NULL;
+		m_pLine = nullptr;
 	}
 
 	if ( pszBox )
@@ -695,7 +695,7 @@ void ScrollBar::UseImages( const char *pszUpArrow, const char *pszDownArrow, con
 	else if ( m_pBox )
 	{
 		m_pBox->MarkForDeletion();
-		m_pBox = NULL;
+		m_pBox = nullptr;
 	}
 
 	UpdateButtonsForImages();

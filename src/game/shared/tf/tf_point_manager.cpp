@@ -97,7 +97,7 @@ tf_point_t* CTFPointManager::AddPointInternal( int nPointIndex )
 		return pNewPoint;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -146,7 +146,7 @@ bool CTFPointManager::AddPoint( int iCurrentTick )
 	if ( !CanAddPoint() )
 		return false;
 
-	if ( AddPointInternal( m_unNextPointIndex ) != NULL )
+	if ( AddPointInternal( m_unNextPointIndex ) != nullptr )
 	{
 		// network tickcount to make sure client spawns on the same frame
 		m_nSpawnTime.Set( m_unNextPointIndex, iCurrentTick );

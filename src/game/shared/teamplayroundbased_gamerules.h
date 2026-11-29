@@ -394,7 +394,7 @@ public:
 
 	bool PlayThrottledAlert( int iTeam, const char *sound, float fDelayBeforeNext );
 
-	virtual void BroadcastSound( int iTeam, const char *sound, int iAdditionalSoundFlags = 0, CBasePlayer *pPlayer = NULL );
+	virtual void BroadcastSound( int iTeam, const char *sound, int iAdditionalSoundFlags = 0, CBasePlayer *pPlayer = nullptr );
 
 	virtual void RecalculateControlPointState( void ){ return; }
 

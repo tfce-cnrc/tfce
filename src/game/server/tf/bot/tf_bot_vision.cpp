@@ -72,7 +72,7 @@ void CTFBotVision::CollectPotentiallyVisibleEntities( CUtlVector< CBaseEntity * 
 	{
 		CBasePlayer *player = UTIL_PlayerByIndex( i );
 
-		if ( player == NULL )
+		if ( player == nullptr )
 			continue;
 
 		if ( FNullEnt( player->edict() ) )

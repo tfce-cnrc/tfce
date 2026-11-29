@@ -44,12 +44,12 @@ private:
 DECLARE_HUDELEMENT( CHudVguiScreenCursor );
 
 CHudVguiScreenCursor::CHudVguiScreenCursor( const char *pElementName ) :
-	CHudElement( pElementName ), BaseClass( NULL, "VguiScreenCursor" )
+	CHudElement( pElementName ), BaseClass( nullptr, "VguiScreenCursor" )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
-	m_pCursor = 0;
+	m_pCursor = nullptr;
 
 	m_clrCrosshair = Color( 0, 0, 0, 0 );
 

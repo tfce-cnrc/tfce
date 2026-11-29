@@ -26,7 +26,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
 
-ConVar tf_item_selection_panel_sort_type( "tf_item_selection_panel_sort_type", 0, FCVAR_NONE, "0 - Sort is off, 1 - Sort is Alphabet (Pub)" );
+ConVar tf_item_selection_panel_sort_type( "tf_item_selection_panel_sort_type", nullptr, FCVAR_NONE, "0 - Sort is off, 1 - Sort is Alphabet (Pub)" );
 
 const char *g_szEquipSlotHeader[] = 
 {
@@ -73,21 +73,21 @@ static bool ShouldItemNotStack( CEconItemView *pItemData )
 CItemSelectionPanel::CItemSelectionPanel(Panel *parent) : CBaseLoadoutPanel(parent, "ItemSelectionPanel")
 {
 	m_pCaller = parent;
-	m_pSelectionItemModelPanelKVs = NULL;
-	m_pDuplicateLabelKVs = NULL;
+	m_pSelectionItemModelPanelKVs = nullptr;
+	m_pDuplicateLabelKVs = nullptr;
 	m_bShowingEntireBackpack = false;
 	m_iItemsInSelection = 0;
 
 	m_bShowDuplicates = false;
 	m_bForceBackpack = false;
-	m_pShowBackpack = NULL;
-	m_pShowSelection = NULL;
-	m_pNextPageButton = NULL;
-	m_pPrevPageButton = NULL;
-	m_pCurPageLabel = NULL;
-	m_pNoItemsInSelectionLabel = NULL;
+	m_pShowBackpack = nullptr;
+	m_pShowSelection = nullptr;
+	m_pNextPageButton = nullptr;
+	m_pPrevPageButton = nullptr;
+	m_pCurPageLabel = nullptr;
+	m_pNoItemsInSelectionLabel = nullptr;
 	m_bGotMousePressed = false;
-	m_pNameFilterTextEntry = NULL;
+	m_pNameFilterTextEntry = nullptr;
 
 	m_DuplicateCounts.SetLessFunc( DefLessFunc( DuplicateCountsMap_t::KeyType_t ) );
 }
@@ -100,12 +100,12 @@ CItemSelectionPanel::~CItemSelectionPanel()
 	if ( m_pSelectionItemModelPanelKVs )
 	{
 		m_pSelectionItemModelPanelKVs->deleteThis();
-		m_pSelectionItemModelPanelKVs = NULL;
+		m_pSelectionItemModelPanelKVs = nullptr;
 	}
 	if ( m_pDuplicateLabelKVs )
 	{
 		m_pDuplicateLabelKVs->deleteThis();
-		m_pDuplicateLabelKVs = NULL;
+		m_pDuplicateLabelKVs = nullptr;
 	}
 }
 
@@ -114,7 +114,7 @@ CItemSelectionPanel::~CItemSelectionPanel()
 //-----------------------------------------------------------------------------
 void CItemSelectionPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 {
-	m_pNameFilterTextEntry = NULL;
+	m_pNameFilterTextEntry = nullptr;
 
 	BaseClass::ApplySchemeSettings( pScheme );
 
@@ -444,7 +444,7 @@ void CItemSelectionPanel::NotifySelectionReturned( CItemModelPanel *pItemPanel )
 	if ( pItemPanel && IsVisible() )
 	{
 		CEconItemView *pItemData = pItemPanel->GetItem();
-		if ( GetItemNotSelectableReason( pItemData ) != NULL )
+		if ( GetItemNotSelectableReason( pItemData ) != nullptr )
 			return;
 
 		if ( DisableItemSelectionFromGrayedOutPanels() && pItemPanel->IsGreyedOut() )
@@ -648,7 +648,7 @@ CEquipSlotItemSelectionPanel::CEquipSlotItemSelectionPanel(Panel *parent, int iC
 	m_iClass = iClass;
 	m_iSlot = iSlot;
 
-	m_pWeaponLabel = NULL;
+	m_pWeaponLabel = nullptr;
 
 	m_flFilterItemTime = 0.f;
 
@@ -784,7 +784,7 @@ static bool IsItemEquippedForClass( const CEconItemView *pItem, int iClass )
 //			loadout and what order they should appear in.
 //-----------------------------------------------------------------------------
 CEquippableItemsForSlotGenerator::CEquippableItemsForSlotGenerator( int iClass, int iSlot, equip_region_mask_t unUsedEquipRegionMask, unsigned int unFlags )
-	: m_pEquippedItemView( NULL )
+	: m_pEquippedItemView( nullptr )
 {
 	m_DuplicateCountsMap.SetLessFunc( DefLessFunc( DuplicateCountMap_t::KeyType_t ) );
 
@@ -811,7 +811,7 @@ CEquippableItemsForSlotGenerator::CEquippableItemsForSlotGenerator( int iClass, 
 	CUtlVector<CEconItemView*> vecItems;
 	int iNumItems = TFInventoryManager()->GetAllUsableItemsForSlot( iClass, iSearchSlot, &vecItems );
 
-	CEconItemView *pEquippedItem = NULL;
+	CEconItemView *pEquippedItem = nullptr;
 	CEconItemView *pCurItemData = TFInventoryManager()->GetItemInLoadoutForClass( iClass, iSlot );
 	CEconItemView *pBaseItem = TFInventoryManager()->GetBaseItemForClass( iClass, iSlot );
 	const bool bBaseItemValid = pBaseItem && pBaseItem->IsValid();
@@ -918,7 +918,7 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 	const bool bShowEquippedItemFirst = true;
 
 	CEquippableItemsForSlotGenerator::EquippableResultsVec_t vecDisplayItems;
-	const wchar_t* wscFilter = m_wNameFilter.Count() ? m_wNameFilter.Base() : NULL;
+	const wchar_t* wscFilter = m_wNameFilter.Count() ? m_wNameFilter.Base() : nullptr;
 
 	// Generate a mask that is "every equip region we're using except for whatever is in this current slot" and use
 	// that to generate a list of everything we could possibly equip for this current slot.
@@ -975,7 +975,7 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 	// If the loadout slot is one that players can have empty, put a "nothing" entry at the end of the list. 
 	if ( !TFInventoryManager()->SlotContainsBaseItems( m_iSlot ) )
 	{
-		vecDisplayItems.AddToHead( NULL );
+		vecDisplayItems.AddToHead( nullptr );
 	}
 
 	m_iItemsInSelection = vecDisplayItems.Count();
@@ -1006,7 +1006,7 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 		// We only show the equipped state for the equipped items, below
 		m_pItemModelPanels[i]->SetShowEquipped( false );
 		m_pItemModelPanels[i]->SetShowGreyedOutTooltip( true );
-		m_pItemModelPanels[i]->SetGreyedOut( NULL );
+		m_pItemModelPanels[i]->SetGreyedOut( nullptr );
 		m_pItemModelPanels[i]->SetNoItemText( "#SelectNoItemSlot" );
 		bool bSelected = bSteamController && iItemIndex == nOldSelection;
 		m_pItemModelPanels[i]->SetSelected( bSelected );
@@ -1016,14 +1016,14 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 		bool bShowEquipped = false;
 		if ( vecDisplayItems.Count() > iItemIndex )
 		{
-			const char* pszGreyOutReason = NULL;
+			const char* pszGreyOutReason = nullptr;
 			if( m_bShowingEntireBackpack )
 			{
 				pszGreyOutReason = GetItemNotSelectableReason( vecDisplayItems[iItemIndex].m_pEconItemView );
 			}
 			else
 			{
-				pszGreyOutReason = vecDisplayItems[iItemIndex].m_eDisplayType == CEquippableItemsForSlotGenerator::kSlotDisplay_Normal ? NULL : "#Econ_GreyOutReason_EquipRegionConflict";
+				pszGreyOutReason = vecDisplayItems[iItemIndex].m_eDisplayType == CEquippableItemsForSlotGenerator::kSlotDisplay_Normal ? nullptr : "#Econ_GreyOutReason_EquipRegionConflict";
 			}
 			// Show equipped state on base items too
 			bShowEquipped = false;
@@ -1045,7 +1045,7 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 		}
 		else
 		{
-			m_pItemModelPanels[i]->SetItem( NULL );
+			m_pItemModelPanels[i]->SetItem( nullptr );
 		}
 
 		SetBorderForItem( m_pItemModelPanels[i], false );
@@ -1058,7 +1058,7 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 const char *CEquipSlotItemSelectionPanel::GetItemNotSelectableReason( const CEconItemView *pItem ) const
 {
 	if ( !pItem )
-		return NULL;
+		return nullptr;
 
 	CTFItemDefinition *pItemData = pItem->GetStaticData();
 
@@ -1075,7 +1075,7 @@ const char *CEquipSlotItemSelectionPanel::GetItemNotSelectableReason( const CEco
 	if ( pItemData->GetEquipRegionMask() & unUsedEquipRegionMask )
 		return "#Econ_GreyOutReason_EquipRegionConflict";
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1173,7 +1173,7 @@ void CItemCriteriaSelectionPanel::UpdateModelPanelsForSelection( void )
 
 	CUtlVector<item_stack_type_t> vecDefsFound;
 
-	const wchar_t* wscFilter = m_wNameFilter.Count() ? m_wNameFilter.Base() : NULL;
+	const wchar_t* wscFilter = m_wNameFilter.Count() ? m_wNameFilter.Base() : nullptr;
 	
 	int iNumItems = TFInventoryManager()->GetLocalTFInventory()->GetMaxItemCount();
 	for ( int i = 1; i <= iNumItems; i++ )
@@ -1184,7 +1184,7 @@ void CItemCriteriaSelectionPanel::UpdateModelPanelsForSelection( void )
 		{
 			// If this is a valid item, we want to show this if we're showing our entire backpack
 			// or we doing the tailored list and this item matches.
-			if ( m_bShowingEntireBackpack || GetItemNotSelectableReason( pItemData ) == NULL )
+			if ( m_bShowingEntireBackpack || GetItemNotSelectableReason( pItemData ) == nullptr )
 			{
 				// The item also needs to pass the text search filter as well
 				if( DoesItemPassSearchFilter( pItemData->GetDescription(), wscFilter ) )
@@ -1194,7 +1194,7 @@ void CItemCriteriaSelectionPanel::UpdateModelPanelsForSelection( void )
 			}
 		}
 		// When showing our entire backpack we take everything so long as we arent filtering
-		else if( wscFilter == NULL && m_bShowingEntireBackpack )
+		else if( wscFilter == nullptr && m_bShowingEntireBackpack )
 		{
 			bAdd = true;
 		}
@@ -1242,7 +1242,7 @@ void CItemCriteriaSelectionPanel::UpdateModelPanelsForSelection( void )
 	}
 
 	// Add an "Empty" item to the start
-	vecDisplayItems.AddToHead( NULL );
+	vecDisplayItems.AddToHead( nullptr );
 
 	m_iItemsInSelection = vecDisplayItems.Count();
 
@@ -1261,7 +1261,7 @@ void CItemCriteriaSelectionPanel::UpdateModelPanelsForSelection( void )
 		}
 		else
 		{
-			m_pItemModelPanels[i]->SetItem( NULL );
+			m_pItemModelPanels[i]->SetItem( nullptr );
 		}
 
 		// We only show the equipped state for the equipped items, below
@@ -1280,7 +1280,7 @@ void CItemCriteriaSelectionPanel::UpdateModelPanelsForSelection( void )
 const char *CItemCriteriaSelectionPanel::GetItemNotSelectableReason( const CEconItemView *pItem ) const
 {
 	if ( !pItem )
-		return NULL;
+		return nullptr;
 
 	// Ignore it if it's in our exceptions list
 	if ( m_Exceptions.Find( pItem->GetItemID() ) != m_Exceptions.InvalidIndex() )
@@ -1288,10 +1288,10 @@ const char *CItemCriteriaSelectionPanel::GetItemNotSelectableReason( const CEcon
 
 	// Matching all items?
 	if ( !m_pCriteria )
-		return NULL;
+		return nullptr;
 
 	CTFItemDefinition *pItemData = pItem->GetStaticData();
-	return m_pCriteria->BEvaluate( pItemData ) ? NULL : "";
+	return m_pCriteria->BEvaluate( pItemData ) ? nullptr : "";
 }
 
 //=====================================================================================================================
@@ -1301,7 +1301,7 @@ const char *CItemCriteriaSelectionPanel::GetItemNotSelectableReason( const CEcon
 // Purpose: 
 //-----------------------------------------------------------------------------
 CCraftingItemSelectionPanel::CCraftingItemSelectionPanel(Panel *parent ) 
-	: CItemCriteriaSelectionPanel( parent, NULL, NULL, 0 )
+	: CItemCriteriaSelectionPanel( parent, nullptr, nullptr, 0 )
 {
 }
 
@@ -1335,7 +1335,7 @@ void CCraftingItemSelectionPanel::UpdateOnShow( const CItemSelectionCriteria *pC
 const char *CCraftingItemSelectionPanel::GetItemNotSelectableReason( const CEconItemView *pItem ) const
 {
 	if ( !pItem )
-		return NULL;
+		return nullptr;
 
 	// Must not be marked no-craft
 	if ( !pItem->IsUsableInCrafting() )

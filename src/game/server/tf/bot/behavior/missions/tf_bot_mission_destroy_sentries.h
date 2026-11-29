@@ -11,7 +11,7 @@
 class CTFBotMissionDestroySentries : public Action< CTFBot >
 {
 public:
-	CTFBotMissionDestroySentries( CObjectSentrygun *goalSentry = NULL );
+	CTFBotMissionDestroySentries( CObjectSentrygun *goalSentry = nullptr );
 	virtual ~CTFBotMissionDestroySentries() { }
 
 	ActionResult< CTFBot >	OnStart( CTFBot *me, Action< CTFBot > *priorAction ) override;

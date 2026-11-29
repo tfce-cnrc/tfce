@@ -78,7 +78,7 @@ private:
 // Purpose: 
 // Input  : *parent - 
 //-----------------------------------------------------------------------------
-CFPSPanel::CFPSPanel( vgui::VPANEL parent ) : BaseClass( NULL, "CFPSPanel" )
+CFPSPanel::CFPSPanel( vgui::VPANEL parent ) : BaseClass( nullptr, "CFPSPanel" )
 {
 	SetParent( parent );
 	SetVisible( false );
@@ -380,7 +380,7 @@ private:
 public:
 	CFPS( void )
 	{
-		fpsPanel = NULL;
+		fpsPanel = nullptr;
 	}
 
 	void Create( vgui::VPANEL parent ) override
@@ -392,9 +392,9 @@ public:
 	{
 		if ( fpsPanel )
 		{
-			fpsPanel->SetParent( (vgui::Panel *)NULL );
+			fpsPanel->SetParent( (vgui::Panel *)nullptr );
 			fpsPanel->MarkForDeletion();
-			fpsPanel = NULL;
+			fpsPanel = nullptr;
 		}
 	}
 };

@@ -228,7 +228,7 @@ public:
 	virtual bool			DefaultDeploy( char *szViewModel, char *szWeaponModel, int iActivity, char *szAnimExt );
 	virtual bool			CanDeploy( void ) { return true; }			// return true if the weapon's allowed to deploy
 	virtual bool			Deploy( void );								// returns true is deploy was successful
-	virtual bool			Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
+	virtual bool			Holster( CBaseCombatWeapon *pSwitchingTo = nullptr );
 	virtual CBaseCombatWeapon *GetLastWeapon( void ) { return this; }
 	virtual void			SetWeaponVisible( bool visible );
 	virtual bool			IsWeaponVisible( void );
@@ -393,7 +393,7 @@ public:
 	virtual CHudTexture const	*GetSpriteZoomedAutoaim( void ) const;
 
 	virtual Activity		ActivityOverride( Activity baseAct, bool *pRequired );
-	virtual	acttable_t*		ActivityList( int &iActivityCount ) { return NULL; }
+	virtual	acttable_t*		ActivityList( int &iActivityCount ) { return nullptr; }
 
 	void			Activate( void ) override;
 
@@ -407,7 +407,7 @@ public:
 	virtual void			FallThink( void );						// make the weapon fall to the ground after spawning
 
 	// Weapon spawning
-	bool					IsConstrained() { return m_pConstraint != NULL; }
+	bool					IsConstrained() { return m_pConstraint != nullptr; }
 	bool					IsInBadPosition ( void );				// Is weapon in bad position to pickup?
 	bool					RepositionWeapon ( void );				// Attempts to reposition the weapon in a location where it can be
 	virtual void			Materialize( void );					// make a weapon visible and tangible
@@ -447,7 +447,7 @@ public:
 	void					InputHideWeapon( inputdata_t &inputdata );
 	void					Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value ) override;
 
-	virtual CDmgAccumulator	*GetDmgAccumulator( void ) { return NULL; }
+	virtual CDmgAccumulator	*GetDmgAccumulator( void ) { return nullptr; }
 
 	void					SetSoundsEnabled( bool bSoundsEnabled ) { m_bSoundsEnabled = bSoundsEnabled; }
 

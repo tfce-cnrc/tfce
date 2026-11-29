@@ -37,7 +37,7 @@ ActionResult< CTFBot >	CTFBotDefendPoint::OnStart( CTFBot *me, Action< CTFBot > 
 {
 	m_path.SetMinLookAheadDistance( me->GetDesiredPathLookAheadRange() );
 
-	m_defenseArea = NULL;
+	m_defenseArea = nullptr;
 
 	// higher skilled bots prefer to seek and destroy until the time is almost up
 	static float roamChance[ CTFBot::NUM_DIFFICULTY_LEVELS ] = { 10.0f, 50.0f, 75.0f, 90.0f };
@@ -55,7 +55,7 @@ bool CTFBotDefendPoint::IsPointThreatened( CTFBot *me )
 {
 	CTeamControlPoint *point = me->GetMyControlPoint();
 
-	if ( point == NULL )
+	if ( point == nullptr )
 		return false;
 
 	if ( point->LastContestedAt() > 0.0f && ( gpGlobals->curtime - point->LastContestedAt() ) < 5.0f )
@@ -113,7 +113,7 @@ bool CTFBotDefendPoint::WillBlockCapture( CTFBot *me ) const
 ActionResult< CTFBot >	CTFBotDefendPoint::Update( CTFBot *me, float interval )
 {
 	// King of the Hill logic
-	CTeamControlPointMaster *master = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *master = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( master && master->GetNumPoints() == 1 )
 	{
 		// if we don't own the only point, switch to capture behavior
@@ -126,7 +126,7 @@ ActionResult< CTFBot >	CTFBotDefendPoint::Update( CTFBot *me, float interval )
 
 	CTeamControlPoint *point = me->GetMyControlPoint();
 
-	if ( point == NULL )
+	if ( point == nullptr )
 	{
 		const float roamTime = 10.0f;
 		return SuspendFor( new CTFBotSeekAndDestroy( roamTime ), "Seek and destroy until a point becomes available" );
@@ -198,7 +198,7 @@ ActionResult< CTFBot >	CTFBotDefendPoint::Update( CTFBot *me, float interval )
 	}
 
 	// choose where we'll defend from
-	if ( m_defenseArea == NULL || m_idleTimer.IsElapsed() )
+	if ( m_defenseArea == nullptr || m_idleTimer.IsElapsed() )
 	{
 		m_defenseArea = SelectAreaToDefendFrom( me );
 	}
@@ -388,7 +388,7 @@ CTFNavArea *CTFBotDefendPoint::SelectAreaToDefendFrom( CTFBot *me )
 	CTeamControlPoint *point = me->GetMyControlPoint();
 	if ( !point )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// decide where we will defend from
@@ -421,7 +421,7 @@ CTFNavArea *CTFBotDefendPoint::SelectAreaToDefendFrom( CTFBot *me )
 	// select a specific area from the potential defense set
 	if ( defenseAreas.Count() == 0 )
 	{
-		return NULL;
+		return nullptr;
 	}
 
 	// how long will we wait if we don't see any action

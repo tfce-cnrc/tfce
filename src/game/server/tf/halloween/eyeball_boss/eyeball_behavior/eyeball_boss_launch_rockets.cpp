@@ -15,14 +15,14 @@
 //---------------------------------------------------------------------------------------------
 ActionResult< CEyeballBoss > CEyeballBossLaunchRockets::OnStart( CEyeballBoss *me, Action< CEyeballBoss > *priorAction )
 {
-	if ( me->GetVictim() == NULL )
+	if ( me->GetVictim() == nullptr )
 	{
 		return Done( "No target" );
 	}
 
 	m_lastTargetPosition = me->GetVictim()->GetAbsOrigin();
 
-	const char *firingAnimation = NULL;
+	const char *firingAnimation = nullptr;
 
 	if ( me->IsEnraged() )
 	{
@@ -77,7 +77,7 @@ ActionResult< CEyeballBoss > CEyeballBossLaunchRockets::Update( CEyeballBoss *me
 
 		// circle around them
 		Vector forward, right;
-		me->GetVectors( &forward, &right, NULL );
+		me->GetVectors( &forward, &right, nullptr );
 
 		me->GetLocomotionInterface()->SetDesiredSpeed( tf_eyeball_boss_speed.GetFloat() );
 
@@ -157,7 +157,7 @@ ActionResult< CEyeballBoss > CEyeballBossLaunchRockets::Update( CEyeballBoss *me
 			pRocket->SetModel( "models/props_halloween/eyeball_projectile.mdl" );
 
 			Vector forward;
-			AngleVectors( launchAngles, &forward, NULL, NULL );
+			AngleVectors( launchAngles, &forward, nullptr, nullptr );
 
 			Vector vecVelocity = forward * rocketSpeed;
 			pRocket->SetAbsVelocity( vecVelocity );	

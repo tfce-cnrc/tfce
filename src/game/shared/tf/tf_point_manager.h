@@ -82,7 +82,7 @@ protected:
 
 	// update funcs
 	virtual void Update();
-	virtual bool UpdatePoint( tf_point_t *pPoint, int nIndex, float flDT, Vector *pVecNewPos = NULL, Vector *pVecMins = NULL, Vector *pVecMaxs = NULL );
+	virtual bool UpdatePoint( tf_point_t *pPoint, int nIndex, float flDT, Vector *pVecNewPos = nullptr, Vector *pVecMins = nullptr, Vector *pVecMaxs = nullptr );
 	virtual bool OnPointHitWall( tf_point_t *pPoint, Vector &vecNewPos, Vector &vecNewVelocity, const trace_t& tr, float flDT ); // return true if point needs to be removed
 	virtual void ModifyAdditionalMovementInfo( tf_point_t *pPoint, float flDT ) {}
 

@@ -510,7 +510,7 @@ void CTFWeaponBuilder::SwitchOwnersWeaponToLast()
 		}
 		else
 		{
-			pOwner->SwitchToNextBestWeapon( NULL );
+			pOwner->SwitchToNextBestWeapon( nullptr );
 		}
 
 		if ( pWpn == pLastWpn )
@@ -748,7 +748,7 @@ void CTFWeaponBuilder::WheatleySapperIdle( CTFPlayer *pOwner )
 		//Is there a sapper event? (sapper placed / sapper finished)
 		else if( pOwner->GetSappingEvent() != TF_SAPEVENT_NONE)
 		{
-			char *pVoicePakString = NULL;
+			char *pVoicePakString = nullptr;
 			switch ( pOwner->GetSappingEvent() )
 			{
 			case TF_SAPEVENT_PLACED:
@@ -844,7 +844,7 @@ void CTFWeaponBuilder::WheatleySapperIdle( CTFPlayer *pOwner )
 		{
 			bool bNoRepeats = false;
 			bool bEmitAll = false;
-			char *pVoicePakString = NULL;
+			char *pVoicePakString = nullptr;
 			//Sapped! vo
 			if ( m_iSapState == TF_PSAPSTATE_WAITINGHACKED )
 			{
@@ -903,7 +903,7 @@ void CTFWeaponBuilder::WheatleySapperIdle( CTFPlayer *pOwner )
 			//If Wheatley's talking, skip & check again later
 			else if ( IsWheatleyTalking() )
 			{
-				pVoicePakString = NULL;
+				pVoicePakString = nullptr;
 				m_flNextVoicePakIdleStartTime = gpGlobals->curtime + 5.0;
 			}
 			//Are we in the SPECIAL IDLE SEQUENCE "HACK"?
@@ -978,7 +978,7 @@ void CTFWeaponBuilder::WheatleySapperIdle( CTFPlayer *pOwner )
 			}
 			else
 			{
-				pVoicePakString = NULL;
+				pVoicePakString = nullptr;
 			}
 			if (!pVoicePakString)
 			{
@@ -1053,7 +1053,7 @@ void CTFWeaponBuilder::StopPlacement( void )
 		{
 			m_hObjectBeingBuilt->StopPlacement();
 		}
-		m_hObjectBeingBuilt = NULL;
+		m_hObjectBeingBuilt = nullptr;
 	}
 }
 
@@ -1109,13 +1109,13 @@ void CTFWeaponBuilder::StartBuilding( void )
 
 	pObj->StartBuilding( GetOwner() );
 
-	m_hObjectBeingBuilt = NULL;
+	m_hObjectBeingBuilt = nullptr;
 
 	CTFPlayer *pOwner = ToTFPlayer( GetOwner() );
 	if ( pOwner )
 	{
 		pOwner->RemoveInvisibility();
-		pOwner->m_Shared.SetCarriedObject( NULL );
+		pOwner->m_Shared.SetCarriedObject( nullptr );
 
 		if ( TFGameRules() && TFGameRules()->GameModeUsesUpgrades() )
 		{

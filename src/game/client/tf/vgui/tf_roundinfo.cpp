@@ -264,7 +264,7 @@ void RoundInfoOverlay::DrawTeamIcon( int x, int y, bool bBlueTeam, float flBloat
 
 void RoundInfoOverlay::Update( const char *szMapName )
 {
-	KeyValues *kvCapPoints = NULL;
+	KeyValues *kvCapPoints = nullptr;
 
 	char strFullpath[MAX_PATH];
 	Q_strncpy( strFullpath, "resource/roundinfo/", MAX_PATH );	// Assume we must play out of the media directory
@@ -282,7 +282,7 @@ void RoundInfoOverlay::Update( const char *szMapName )
 			{
 				m_ControlPoints.RemoveAll();
 
-				for ( KeyValues *pData = kvCapPoints->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+				for ( KeyValues *pData = kvCapPoints->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 				{
 					roundinfo_control_point_t point;
 
@@ -423,7 +423,7 @@ void RoundInfoOverlay::OnTick( void )
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CTFRoundInfo::CTFRoundInfo( IViewPort *pViewPort ) : Frame( NULL, PANEL_ROUNDINFO )
+CTFRoundInfo::CTFRoundInfo( IViewPort *pViewPort ) : Frame( nullptr, PANEL_ROUNDINFO )
 {
 	m_pViewPort = pViewPort;
 

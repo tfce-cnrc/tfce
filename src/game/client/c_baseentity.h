@@ -133,9 +133,9 @@ struct PredictionContext
 	{
 		m_bActive					= false;
 		m_nCreationCommandNumber	= -1;
-		m_pszCreationModule			= NULL;
+		m_pszCreationModule			= nullptr;
 		m_nCreationLineNumber		= 0;
-		m_hServerEntity				= NULL;
+		m_hServerEntity				= nullptr;
 	}
 
 	// The command_number of the usercmd which created this entity
@@ -198,8 +198,8 @@ public:
 	virtual bool					HandleShotImpactingWater( const FireBulletsInfo_t &info, 
 		const Vector &vecEnd, ITraceFilter *pTraceFilter, Vector *pVecTracerDest );
 	virtual ITraceFilter*			GetBeamTraceFilter( void );
-	virtual void					DispatchTraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator = NULL );
-	virtual void					TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator = NULL );
+	virtual void					DispatchTraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator = nullptr );
+	virtual void					TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr, CDmgAccumulator *pAccumulator = nullptr );
 	virtual void					DoImpactEffect( trace_t &tr, int nDamageType );
 	virtual void					MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType );
 	virtual int						GetTracerAttachment( void );
@@ -252,7 +252,7 @@ public:
 
 	// This just picks one of the routes to IClientUnknown.
 	IClientUnknown*					GetIClientUnknown() override	{ return this; }
-	virtual C_BaseAnimating*		GetBaseAnimating() { return NULL; }
+	virtual C_BaseAnimating*		GetBaseAnimating() { return nullptr; }
 	virtual void					SetClassname( const char *className );
 
 	string_t						m_iClassname;
@@ -427,11 +427,11 @@ public:
 	IPhysicsObject *VPhysicsInitStatic( void );
 
 	// This creates a normal vphysics simulated object
-	IPhysicsObject *VPhysicsInitNormal( SolidType_t solidType, int nSolidFlags, bool createAsleep, solid_t *pSolid = NULL );
+	IPhysicsObject *VPhysicsInitNormal( SolidType_t solidType, int nSolidFlags, bool createAsleep, solid_t *pSolid = nullptr );
 
 	// This creates a vphysics object with a shadow controller that follows the AI
 	// Move the object to where it should be and call UpdatePhysicsShadowToCurrentPosition()
-	IPhysicsObject *VPhysicsInitShadow( bool allowPhysicsMovement, bool allowPhysicsRotation, solid_t *pSolid = NULL );
+	IPhysicsObject *VPhysicsInitShadow( bool allowPhysicsMovement, bool allowPhysicsRotation, solid_t *pSolid = nullptr );
 
 private:
 	// called by all vphysics inits
@@ -586,8 +586,8 @@ public:
 	// See CSoundEmitterSystem
 	virtual void ModifyEmitSoundParams( EmitSound_t &params );
 
-	void	EmitSound( const char *soundname, float soundtime = 0.0f, float *duration = NULL );  // Override for doing the general case of CPASAttenuationFilter( this ), and EmitSound( filter, entindex(), etc. );
-	void	EmitSound( const char *soundname, HSOUNDSCRIPTHANDLE& handle, float soundtime = 0.0f, float *duration = NULL );  // Override for doing the general case of CPASAttenuationFilter( this ), and EmitSound( filter, entindex(), etc. );
+	void	EmitSound( const char *soundname, float soundtime = 0.0f, float *duration = nullptr );  // Override for doing the general case of CPASAttenuationFilter( this ), and EmitSound( filter, entindex(), etc. );
+	void	EmitSound( const char *soundname, HSOUNDSCRIPTHANDLE& handle, float soundtime = 0.0f, float *duration = nullptr );  // Override for doing the general case of CPASAttenuationFilter( this ), and EmitSound( filter, entindex(), etc. );
 	void	StopSound( const char *soundname );
 	void	StopSound( const char *soundname, HSOUNDSCRIPTHANDLE& handle );
 	void	GenderExpandString( char const *in, char *out, int maxlen );
@@ -597,8 +597,8 @@ public:
 	static bool	GetParametersForSound( const char *soundname, CSoundParameters &params, const char *actormodel );
 	static bool	GetParametersForSound( const char *soundname, HSOUNDSCRIPTHANDLE& handle, CSoundParameters &params, const char *actormodel );
 
-	static void EmitSound( IRecipientFilter& filter, int iEntIndex, const char *soundname, const Vector *pOrigin = NULL, float soundtime = 0.0f, float *duration = NULL );
-	static void EmitSound( IRecipientFilter& filter, int iEntIndex, const char *soundname, HSOUNDSCRIPTHANDLE& handle, const Vector *pOrigin = NULL, float soundtime = 0.0f, float *duration = NULL );
+	static void EmitSound( IRecipientFilter& filter, int iEntIndex, const char *soundname, const Vector *pOrigin = nullptr, float soundtime = 0.0f, float *duration = nullptr );
+	static void EmitSound( IRecipientFilter& filter, int iEntIndex, const char *soundname, HSOUNDSCRIPTHANDLE& handle, const Vector *pOrigin = nullptr, float soundtime = 0.0f, float *duration = nullptr );
 	static void StopSound( int iEntIndex, const char *soundname );
 	static soundlevel_t LookupSoundLevel( const char *soundname );
 	static soundlevel_t LookupSoundLevel( const char *soundname, HSOUNDSCRIPTHANDLE& handle );
@@ -608,7 +608,7 @@ public:
 
 	static void StopSound( int iEntIndex, int iChannel, const char *pSample );
 
-	static void EmitAmbientSound( int entindex, const Vector& origin, const char *soundname, int flags = 0, float soundtime = 0.0f, float *duration = NULL );
+	static void EmitAmbientSound( int entindex, const Vector& origin, const char *soundname, int flags = 0, float soundtime = 0.0f, float *duration = nullptr );
 
 	// These files need to be listed in scripts/game_sounds_manifest.txt
 	static HSOUNDSCRIPTHANDLE PrecacheScriptSound( const char *soundname );
@@ -661,7 +661,7 @@ public:
 
 	
 	// If this is a vehicle, returns the vehicle interface
-	virtual IClientVehicle*			GetClientVehicle() { return NULL; }
+	virtual IClientVehicle*			GetClientVehicle() { return nullptr; }
 
 	// Returns the aiment render origin + angles
 	virtual void					GetAimEntOrigin( IClientEntity *pAttachedTo, Vector *pAbsOrigin, QAngle *pAbsAngles );
@@ -897,7 +897,7 @@ public:
 
 	// Sorry folks, here lies TF2-specific stuff that really has no other place to go
 	virtual bool			CanBePoweredUp( void ) { return false; }
-	virtual bool			AttemptToPowerup( int iPowerup, float flTime, float flAmount = 0, C_BaseEntity *pAttacker = NULL, CDamageModifier *pDamageModifier = NULL ) { return false; }
+	virtual bool			AttemptToPowerup( int iPowerup, float flTime, float flAmount = 0, C_BaseEntity *pAttacker = nullptr, CDamageModifier *pDamageModifier = nullptr ) { return false; }
 
 	void					SetCheckUntouch( bool check );
 	bool					GetCheckUntouch() const;
@@ -1006,14 +1006,14 @@ public:
 
 	virtual bool					IsPlayer( void ) const { return false; };
 	virtual bool					IsBaseCombatCharacter( void ) { return false; };
-	virtual C_BaseCombatCharacter	*MyCombatCharacterPointer( void ) { return NULL; }
+	virtual C_BaseCombatCharacter	*MyCombatCharacterPointer( void ) { return nullptr; }
 	virtual bool					IsNPC( void ) { return false; }
 	C_AI_BaseNPC					*MyNPCPointer( void ); 
 	virtual bool					IsNextBot() { return false; }
 	// TF2 specific
 	virtual bool					IsBaseObject( void ) const { return false; }
 	virtual bool					IsBaseCombatWeapon( void ) const { return false; }
-	virtual class C_BaseCombatWeapon		*MyCombatWeaponPointer() { return NULL; }
+	virtual class C_BaseCombatWeapon		*MyCombatWeaponPointer() { return nullptr; }
 	virtual bool					IsCombatItem( void ) const { return false; }
 
 	virtual bool					IsBaseTrain( void ) const { return false; }
@@ -1120,12 +1120,12 @@ public:
 
 	// Think functions with contexts
 	int		RegisterThinkContext( const char *szContext );
-	BASEPTR	ThinkSet( BASEPTR func, float flNextThinkTime = 0, const char *szContext = NULL );
-	void	SetNextThink( float nextThinkTime, const char *szContext = NULL );
-	float	GetNextThink( const char *szContext = NULL );
-	float	GetLastThink( const char *szContext = NULL );
-	int		GetNextThinkTick( const char *szContext = NULL );
-	int		GetLastThinkTick( const char *szContext = NULL );
+	BASEPTR	ThinkSet( BASEPTR func, float flNextThinkTime = 0, const char *szContext = nullptr );
+	void	SetNextThink( float nextThinkTime, const char *szContext = nullptr );
+	float	GetNextThink( const char *szContext = nullptr );
+	float	GetLastThink( const char *szContext = nullptr );
+	int		GetNextThinkTick( const char *szContext = nullptr );
+	int		GetLastThinkTick( const char *szContext = nullptr );
 	
 	// These set entity flags (EFL_*) to help optimize queries
 	void	CheckHasThinkFunction( bool isThinkingHint = false );
@@ -1390,7 +1390,7 @@ public:
 
 	virtual bool					IsDeflectable() { return false; }
 
-	bool			IsCombatCharacter() { return MyCombatCharacterPointer() == NULL ? false : true; }
+	bool			IsCombatCharacter() { return MyCombatCharacterPointer() == nullptr ? false : true; }
 protected:
 	int								m_nFXComputeFrame;
 
@@ -1706,7 +1706,7 @@ EXTERN_RECV_TABLE(DT_BaseEntity);
 inline bool FClassnameIs( C_BaseEntity *pEntity, const char *szClassname )
 { 
 	Assert( pEntity );
-	if ( pEntity == NULL )
+	if ( pEntity == nullptr )
 		return false;
 
 	return !strcmp( pEntity->GetClassname(), szClassname ) ? true : false; 
@@ -1831,7 +1831,7 @@ inline const Vector &C_BaseEntity::GetAbsVelocity( ) const
 
 inline C_BaseEntity	*C_BaseEntity::Instance( IClientEntity *ent )
 {
-	return ent ? ent->GetBaseEntity() : NULL;
+	return ent ? ent->GetBaseEntity() : nullptr;
 }
 
 // For debugging shared code

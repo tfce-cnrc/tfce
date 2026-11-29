@@ -218,12 +218,12 @@ public:
 	
 	// Key insertion or lookup, always returns a valid handle
 	handle_t Insert( KeyArg_t k ) { return DoInsert<KeyArg_t>( k, m_hash(k) ); }
-	handle_t Insert( KeyArg_t k, ValueArg_t v, bool *pDidInsert = NULL ) { return DoInsert<KeyArg_t>( k, v, m_hash(k), pDidInsert ); }
-	handle_t Insert( KeyArg_t k, ValueArg_t v, unsigned int hash, bool *pDidInsert = NULL ) { Assert( hash == m_hash(k) ); return DoInsert<KeyArg_t>( k, v, hash, pDidInsert ); }
+	handle_t Insert( KeyArg_t k, ValueArg_t v, bool *pDidInsert = nullptr ) { return DoInsert<KeyArg_t>( k, v, m_hash(k), pDidInsert ); }
+	handle_t Insert( KeyArg_t k, ValueArg_t v, unsigned int hash, bool *pDidInsert = nullptr ) { Assert( hash == m_hash(k) ); return DoInsert<KeyArg_t>( k, v, hash, pDidInsert ); }
 	// Alternate-type key insertion or lookup, always returns a valid handle
 	handle_t Insert( KeyAlt_t k ) { return DoInsert<KeyAlt_t>( k, m_hash(k) ); }
-	handle_t Insert( KeyAlt_t k, ValueArg_t v, bool *pDidInsert = NULL ) { return DoInsert<KeyAlt_t>( k, v, m_hash(k), pDidInsert ); }
-	handle_t Insert( KeyAlt_t k, ValueArg_t v, unsigned int hash, bool *pDidInsert = NULL ) { Assert( hash == m_hash(k) ); return DoInsert<KeyAlt_t>( k, v, hash, pDidInsert ); }
+	handle_t Insert( KeyAlt_t k, ValueArg_t v, bool *pDidInsert = nullptr ) { return DoInsert<KeyAlt_t>( k, v, m_hash(k), pDidInsert ); }
+	handle_t Insert( KeyAlt_t k, ValueArg_t v, unsigned int hash, bool *pDidInsert = nullptr ) { Assert( hash == m_hash(k) ); return DoInsert<KeyAlt_t>( k, v, hash, pDidInsert ); }
 
 	// Key removal, returns false if not found
 	bool Remove( KeyArg_t k ) { return DoRemove<KeyArg_t>( k, m_hash(k) ) >= 0; }
@@ -522,7 +522,7 @@ template <typename KeyT, typename ValueT, typename KeyHashT, typename KeyIsEqual
 template <typename KeyParamT>
 UtlHashHandle_t CUtlHashtable<KeyT, ValueT, KeyHashT, KeyIsEqualT, AltKeyT>::DoInsert( KeyParamT k, unsigned int h )
 {
-	handle_t idx = DoLookup<KeyParamT>( k, h, NULL );
+	handle_t idx = DoLookup<KeyParamT>( k, h, nullptr );
 	if ( idx == (handle_t) -1 )
 	{
 		idx = (handle_t) DoInsertUnconstructed( h, true );
@@ -536,7 +536,7 @@ template <typename KeyT, typename ValueT, typename KeyHashT, typename KeyIsEqual
 template <typename KeyParamT>
 UtlHashHandle_t CUtlHashtable<KeyT, ValueT, KeyHashT, KeyIsEqualT, AltKeyT>::DoInsert( KeyParamT k, typename ArgumentTypeInfo<ValueT>::Arg_t v, unsigned int h, bool *pDidInsert )
 {
-	handle_t idx = DoLookup<KeyParamT>( k, h, NULL );
+	handle_t idx = DoLookup<KeyParamT>( k, h, nullptr );
 	if ( idx == (handle_t) -1 )
 	{
 		idx = (handle_t) DoInsertUnconstructed( h, true );
@@ -948,7 +948,7 @@ template <typename KeyArgumentT>
 inline UtlHashHandle_t CUtlStableHashtable<K,V,H,E,S,A>::DoFind( KeyArgumentT k ) const
 {
 	unsigned int hash = m_table.GetHashRef()( k );
-	UtlHashHandle_t h = m_table.template DoLookup<KeyArgumentT>( k, hash, NULL );
+	UtlHashHandle_t h = m_table.template DoLookup<KeyArgumentT>( k, hash, nullptr );
 	if ( h != m_table.InvalidHandle() )
 		return m_table[ h ].m_index;
 
@@ -960,7 +960,7 @@ template <typename KeyArgumentT>
 inline UtlHashHandle_t CUtlStableHashtable<K,V,H,E,S,A>::DoInsert( KeyArgumentT k )
 {
 	unsigned int hash = m_table.GetHashRef()( k );
-	UtlHashHandle_t h = m_table.template DoLookup<KeyArgumentT>( k, hash, NULL );
+	UtlHashHandle_t h = m_table.template DoLookup<KeyArgumentT>( k, hash, nullptr );
 	if ( h != m_table.InvalidHandle() )
 		return m_table[ h ].m_index;
 

@@ -37,7 +37,7 @@ ScrollBarSlider::ScrollBarSlider(Panel *parent, const char *panelName, bool vert
 	_range[1]=0;
 	_rangeWindow=0;
 	_buttonOffset=0;
-	_ScrollBarSliderBorder=NULL;
+	_ScrollBarSliderBorder=nullptr;
 	RecomputeNobPosFromValue();
 	SetBlockDragChaining( true );
 }
@@ -341,7 +341,7 @@ void ScrollBarSlider::ApplySettings( KeyValues *pInResourceData )
 {
 	BaseClass::ApplySettings( pInResourceData );
 
-	const char *pButtonBorderName = pInResourceData->GetString( "ButtonBorder", NULL );
+	const char *pButtonBorderName = pInResourceData->GetString( "ButtonBorder", nullptr );
 	if ( pButtonBorderName )
 	{
 		_ScrollBarSliderBorder = vgui::scheme()->GetIScheme( GetScheme() )->GetBorder( pButtonBorderName );

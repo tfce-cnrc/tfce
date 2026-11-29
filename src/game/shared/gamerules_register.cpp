@@ -14,7 +14,7 @@
 // CGameRulesRegister implementation.
 // ------------------------------------------------------------------------------------------ //
 
-CGameRulesRegister* CGameRulesRegister::s_pHead = NULL;
+CGameRulesRegister* CGameRulesRegister::s_pHead = nullptr;
 
 
 CGameRulesRegister::CGameRulesRegister( const char *pClassName, CreateGameRulesFn fn )
@@ -38,7 +38,7 @@ CGameRulesRegister* CGameRulesRegister::FindByName( const char *pName )
 		if ( Q_stricmp( pName, pCur->m_pClassName ) == 0 )
 			return pCur;
 	}
-	return NULL;
+	return nullptr;
 }
 
 
@@ -50,13 +50,13 @@ CGameRulesRegister* CGameRulesRegister::FindByName( const char *pName )
 #ifdef CLIENT_DLL
 	#include "networkstringtable_clientdll.h"
 
-	INetworkStringTable *g_StringTableGameRules = NULL;
+	INetworkStringTable *g_StringTableGameRules = nullptr;
 
 	void OnGameRulesCreationStringChanged( void *object, INetworkStringTable *stringTable, int stringNumber, const char *newString, void const *newData )
 	{
 		// The server has created a new CGameRules object.
 		delete g_pGameRules;
-		g_pGameRules = NULL;
+		g_pGameRules = nullptr;
 
 		const char *pClassName = (const char*)newData;
 		CGameRulesRegister *pReg = CGameRulesRegister::FindByName( pClassName );
@@ -82,7 +82,7 @@ CGameRulesRegister* CGameRulesRegister::FindByName( const char *pName )
 			g_StringTableGameRules = networkstringtable->FindTable( GAMERULES_STRINGTABLE_NAME );
 			if ( g_StringTableGameRules )
 			{
-				g_StringTableGameRules->SetStringChangedCallback( NULL, OnGameRulesCreationStringChanged );
+				g_StringTableGameRules->SetStringChangedCallback( nullptr, OnGameRulesCreationStringChanged );
 			}
 		}
 	}
@@ -90,7 +90,7 @@ CGameRulesRegister* CGameRulesRegister::FindByName( const char *pName )
 #else
 	#include "networkstringtable_gamedll.h"
 
-	INetworkStringTable *g_StringTableGameRules = NULL;
+	INetworkStringTable *g_StringTableGameRules = nullptr;
 
 	void CreateNetworkStringTables_GameRules()
 	{
@@ -102,7 +102,7 @@ CGameRulesRegister* CGameRulesRegister::FindByName( const char *pName )
 	{
 		// Delete the old game rules object.
 		delete g_pGameRules;
-		g_pGameRules = NULL;
+		g_pGameRules = nullptr;
 
 		// Create a new game rules object.
 		CGameRulesRegister *pReg = CGameRulesRegister::FindByName( pClassName );

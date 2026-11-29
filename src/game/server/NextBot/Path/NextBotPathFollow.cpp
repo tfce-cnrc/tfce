@@ -38,12 +38,12 @@ ConVar NextBotDebugClimbing( "nb_debug_climbing", "0", FCVAR_CHEAT );
  */
 PathFollower::PathFollower( void )
 {
-	m_goal = NULL;
+	m_goal = nullptr;
 	m_didAvoidCheck = false;
 
 	m_avoidTimer.Invalidate();
 	m_waitTimer.Invalidate();
-	m_hindrance = NULL;
+	m_hindrance = nullptr;
 
 	m_minLookAheadRange = -1.0f;
 
@@ -88,11 +88,11 @@ void PathFollower::Invalidate( void )
 	// extend
 	Path::Invalidate();
 
-	m_goal = NULL;
+	m_goal = nullptr;
 
 	m_avoidTimer.Invalidate();
 	m_waitTimer.Invalidate();
-	m_hindrance = NULL;
+	m_hindrance = nullptr;
 }
 
 
@@ -156,7 +156,7 @@ bool PathFollower::IsAtGoal( INextBot *bot ) const
 // 		return false;
 // 	}
 
-	if ( current == NULL )
+	if ( current == nullptr )
 	{
 		// passed goal
 		return true;
@@ -166,7 +166,7 @@ bool PathFollower::IsAtGoal( INextBot *bot ) const
 		// m_goal is the top of the drop-down, and the following segment is the landing point
 		const Segment *landing = NextSegment( m_goal );
 
-		if ( landing == NULL )
+		if ( landing == nullptr )
 		{
 			// passed goal or corrupt path
 			return true;
@@ -190,7 +190,7 @@ bool PathFollower::IsAtGoal( INextBot *bot ) const
 		// nav mesh may be substantially off from actual ground height at landing
 		const Segment *landing = NextSegment( m_goal );
 
-		if ( landing == NULL )
+		if ( landing == nullptr )
 		{
 			// passed goal or corrupt path
 			return true;
@@ -278,7 +278,7 @@ bool PathFollower::LadderUpdate( INextBot *bot )
 		return true;
 	}
 
-	if ( m_goal->ladder == NULL )
+	if ( m_goal->ladder == nullptr )
 	{
 		// Check if we have somehow ended up on a ladder, if so, and its a tall down-ladder we are expecting, jump the path ahead.
 		// This happens for players, who run off ledges and the gamemovement sticks them onto ladders.  We only care about
@@ -288,7 +288,7 @@ bool PathFollower::LadderUpdate( INextBot *bot )
 		{
 			// 'current' is the segment we are on/just passed over
 			const Segment *current = PriorSegment( m_goal );
-			if ( current == NULL )
+			if ( current == nullptr )
 			{
 				return false;
 			}
@@ -306,7 +306,7 @@ bool PathFollower::LadderUpdate( INextBot *bot )
 				}
 
 				// Only consider reasonably tall down ladders - if we don't grab onto a short ladder, it hopefully won't be a bad fall.
-				if ( s->ladder != NULL && s->how == GO_LADDER_DOWN && s->ladder->m_length > mover->GetMaxJumpHeight() )
+				if ( s->ladder != nullptr && s->how == GO_LADDER_DOWN && s->ladder->m_length > mover->GetMaxJumpHeight() )
 				{
 					float destinationHeightDelta = s->pos.z - mover->GetFeet().z;
 					if ( fabs(destinationHeightDelta) < mover->GetMaxJumpHeight() )
@@ -319,7 +319,7 @@ bool PathFollower::LadderUpdate( INextBot *bot )
 			}
 		}
 
-		if ( m_goal->ladder == NULL )
+		if ( m_goal->ladder == nullptr )
 		{
 			// no ladder to use
 			return false;
@@ -346,7 +346,7 @@ bool PathFollower::LadderUpdate( INextBot *bot )
 		body->AimHeadTowards( m_goal->ladder->m_top - 50.0f * m_goal->ladder->GetNormal() + Vector( 0, 0, body->GetCrouchHullHeight() ), 
 							  IBody::CRITICAL, 
 							  2.0f, 
-							  NULL,
+							  nullptr,
 							  "Mounting upward ladder" );
 
 		float range = to.NormalizeInPlace();
@@ -429,7 +429,7 @@ bool PathFollower::LadderUpdate( INextBot *bot )
 			body->AimHeadTowards( m_goal->ladder->m_bottom + 50.0f * m_goal->ladder->GetNormal() + Vector( 0, 0, body->GetCrouchHullHeight() ), 
 								  IBody::CRITICAL, 
 								  1.0f, 
-								  NULL,
+								  nullptr,
 								  "Mounting downward ladder" );
 
 			float range = to.NormalizeInPlace();
@@ -465,7 +465,7 @@ bool PathFollower::CheckProgress( INextBot *bot )
 	ILocomotion *mover = bot->GetLocomotionInterface();
 
 	// skip nearby goal points that are redundant to smooth path following motion
-	const Path::Segment *pSkipToGoal = NULL;
+	const Path::Segment *pSkipToGoal = nullptr;
 	if ( m_minLookAheadRange > 0.0f )
 	{
 		pSkipToGoal = m_goal;
@@ -510,7 +510,7 @@ bool PathFollower::CheckProgress( INextBot *bot )
 		// didn't find any goal to skip to
 		if ( pSkipToGoal == m_goal )
 		{
-			pSkipToGoal = NULL;
+			pSkipToGoal = nullptr;
 		}
 	}
 
@@ -519,7 +519,7 @@ bool PathFollower::CheckProgress( INextBot *bot )
 		// iterate to next segment of the path
 		const Path::Segment *nextSegment = pSkipToGoal ? pSkipToGoal : NextSegment( m_goal );
 
-		if ( nextSegment == NULL )
+		if ( nextSegment == nullptr )
 		{
 			// must be on ground to complete the path
 			if ( mover->IsOnGround() )
@@ -572,7 +572,7 @@ void PathFollower::Update( INextBot *bot )
 
 	ILocomotion *mover = bot->GetLocomotionInterface();
 	
-	if ( !IsValid() || m_goal == NULL )
+	if ( !IsValid() || m_goal == nullptr )
 	{
 		return;
 	}
@@ -788,7 +788,7 @@ CBaseEntity *PathFollower::FindBlocker( INextBot *bot )
 
 	// if we don't care about hindrances, don't do the expensive tests
 	if ( think->IsHindrance( bot, IS_ANY_HINDRANCE_POSSIBLE ) != ANSWER_YES )
-		return NULL;
+		return nullptr;
 
 	ILocomotion *mover = bot->GetLocomotionInterface();
 	IBody *body = bot->GetBodyInterface();
@@ -854,7 +854,7 @@ CBaseEntity *PathFollower::FindBlocker( INextBot *bot )
 		range += s->length;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -892,7 +892,7 @@ Vector PathFollower::Avoid( INextBot *bot, const Vector &goalPos, const Vector &
 	// Check for potential blockers along our path and wait if we're blocked
 	//
 	m_hindrance = FindBlocker( bot );
-	if ( m_hindrance != NULL )
+	if ( m_hindrance != nullptr )
 	{
 		// wait 
 		m_waitTimer.Start( avoidInterval * RandomFloat( 1.0f, 2.0f ) );
@@ -931,7 +931,7 @@ Vector PathFollower::Avoid( INextBot *bot, const Vector &goalPos, const Vector &
 	Vector nextStepHullMin( -size, -size, 2.0f * mover->GetStepHeight() + 0.1f );
 
 	// avoid any open doors in our way
-	CBasePropDoor *door = NULL;
+	CBasePropDoor *door = nullptr;
 
 	// check left side
 	m_leftFrom = mover->GetFeet() + offset * left;
@@ -1158,7 +1158,7 @@ bool PathFollower::Climbing( INextBot *bot, const Path::Segment *goal, const Vec
 
 	// can be in any posture when we climb
 
-	if ( m_goal == NULL )
+	if ( m_goal == nullptr )
 	{
 		return false;
 	}
@@ -1182,7 +1182,7 @@ bool PathFollower::Climbing( INextBot *bot, const Path::Segment *goal, const Vec
 				climbDirection.z = 0.0f;
 				climbDirection.NormalizeInPlace();
 
-				if ( mover->ClimbUpToLedge( nearClimbGoal, climbDirection, NULL ) )
+				if ( mover->ClimbUpToLedge( nearClimbGoal, climbDirection, nullptr ) )
 					return true;
 			}
 		}
@@ -1227,7 +1227,7 @@ bool PathFollower::Climbing( INextBot *bot, const Path::Segment *goal, const Vec
 
 	// 'current' is the segment we are on/just passed over
 	const Segment *current = PriorSegment( m_goal );
-	if ( current == NULL )
+	if ( current == nullptr )
 	{
 		return false;
 	}
@@ -1728,7 +1728,7 @@ bool PathFollower::JumpOverGaps( INextBot *bot, const Path::Segment *goal, const
 		return false;
 	}
 
-	if ( m_goal == NULL )
+	if ( m_goal == nullptr )
 	{
 		return false;
 	}
@@ -1740,14 +1740,14 @@ bool PathFollower::JumpOverGaps( INextBot *bot, const Path::Segment *goal, const
 
 	// 'current' is the segment we are on/just passed over
 	const Segment *current = PriorSegment( m_goal );
-	if ( current == NULL )
+	if ( current == nullptr )
 	{
 		return false;
 	}
 
 	const float minGapJumpRange = 2.0f * hullWidth;
 
-	const Segment *gap = NULL;
+	const Segment *gap = nullptr;
 
 	if ( current->type == JUMP_OVER_GAP )
 	{
@@ -1810,7 +1810,7 @@ bool PathFollower::JumpOverGaps( INextBot *bot, const Path::Segment *goal, const
  */
 void PathFollower::Draw( const Path::Segment *start ) const
 {
-	if ( m_goal == NULL )
+	if ( m_goal == nullptr )
 		return;
 		
 	// show avoid volumes	

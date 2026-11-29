@@ -51,9 +51,9 @@ void CBaseASyncPanel::PerformLayout()
 
 void CBaseASyncPanel::OnChildSettingsApplied( KeyValues *pInResourceData, Panel *pChild )
 {
-	const char *pszAsync = pInResourceData->GetString( "asynchandling", NULL );
+	const char *pszAsync = pInResourceData->GetString( "asynchandling", nullptr );
 
-	if ( pszAsync == NULL )
+	if ( pszAsync == nullptr )
 		return;
 
 	if ( FStrEq( pszAsync, "content" ) )

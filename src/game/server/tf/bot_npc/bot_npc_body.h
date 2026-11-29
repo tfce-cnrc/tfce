@@ -27,13 +27,13 @@ public:
 	void AimHeadTowards( const Vector &lookAtPos, 
 								 LookAtPriorityType priority = BORING, 
 								 float duration = 0.0f,
-								 INextBotReply *replyWhenAimed = NULL,
-								 const char *reason = NULL ) override;		// aim the bot's head towards the given goal
+								 INextBotReply *replyWhenAimed = nullptr,
+								 const char *reason = nullptr ) override;		// aim the bot's head towards the given goal
 	void AimHeadTowards( CBaseEntity *subject,
 								 LookAtPriorityType priority = BORING, 
 								 float duration = 0.0f,
-								 INextBotReply *replyWhenAimed = NULL,
-								 const char *reason = NULL ) override;		// continually aim the bot's head towards the given subject
+								 INextBotReply *replyWhenAimed = nullptr,
+								 const char *reason = nullptr ) override;		// continually aim the bot's head towards the given subject
 
 	unsigned int GetSolidMask( void ) const override;					// return the bot's collision mask (hack until we get a general hull trace abstraction here or in the locomotion interface)
 	unsigned int GetCollisionGroup( void ) const override;

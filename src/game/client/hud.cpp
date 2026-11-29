@@ -99,7 +99,7 @@ void LoadHudTexturesFromKeyValues( CUtlDict< CHudTexture *, int >& list, KeyValu
 			pTemp = pTextureSection->GetFirstSubKey();
 			while ( pTemp )
 			{
-				if ( pTemp->GetString( "font", NULL ) )
+				if ( pTemp->GetString( "font", nullptr ) )
 				{
 					CHudTexture *tex = new CHudTexture();
 
@@ -122,7 +122,7 @@ void LoadHudTexturesFromKeyValues( CUtlDict< CHudTexture *, int >& list, KeyValu
 
 					for ( int i = 0; i < hudTextureFileRefs.Size(); i++ )
 					{
-						const char *cszFilename = pTemp->GetString( hudTextureFileRefs[i].m_fileKeySymbol, NULL );
+						const char *cszFilename = pTemp->GetString( hudTextureFileRefs[i].m_fileKeySymbol, nullptr );
 						if ( cszFilename )
 						{
 							CHudTexture *tex = new CHudTexture();
@@ -461,8 +461,8 @@ void CHud::Init( void )
 	CUtlDict< CHudTexture *, int >	textureList;
 
 	// check to see if we have sprites for this res; if not, step down
-	LoadHudTextures( textureList, "scripts/hud_textures", NULL );
-	LoadHudTextures( textureList, "scripts/mod_textures", NULL );
+	LoadHudTextures( textureList, "scripts/hud_textures", nullptr );
+	LoadHudTextures( textureList, "scripts/mod_textures", nullptr );
 
 	int c = textureList.Count();
 	for ( int index = 0; index < c; index++ )
@@ -785,7 +785,7 @@ CHudTexture *CHud::GetIcon( const char *szIcon )
 {
 	int i = m_Icons.Find( szIcon );
 	if ( i == m_Icons.InvalidIndex() )
-		return NULL;
+		return nullptr;
 
 	return m_Icons[ i ];
 }
@@ -804,8 +804,8 @@ void CHud::RefreshHudTextures()
 	CUtlDict< CHudTexture *, int >	textureList;
 
 	// check to see if we have sprites for this res; if not, step down
-	LoadHudTextures( textureList, "scripts/hud_textures", NULL );
-	LoadHudTextures( textureList, "scripts/mod_textures", NULL );
+	LoadHudTextures( textureList, "scripts/hud_textures", nullptr );
+	LoadHudTextures( textureList, "scripts/mod_textures", nullptr );
 
 	// fix up all the texture icons first
 	int c = textureList.Count();
@@ -898,7 +898,7 @@ CHudElement *CHud::FindElement( const char *pName )
 
 	DevWarning(1, "Could not find Hud Element: %s\n", pName );
 	Assert(0);
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1018,7 +1018,7 @@ bool CHud::LockRenderGroup( int iGroupIndex, CHudElement *pLocker /* = NULL */ )
 	if ( group )
 	{
 		// NULL pLocker means some higher power is globally hiding this group
-		if ( pLocker == NULL )
+		if ( pLocker == nullptr )
 		{
 			group->bHidden = true;
 		}
@@ -1065,7 +1065,7 @@ bool CHud::UnlockRenderGroup( int iGroupIndex, CHudElement *pLocker /* = NULL */
 	if ( group )
 	{
 		// NULL pLocker means some higher power is globally hiding this group
-		if ( group->bHidden && pLocker == NULL )
+		if ( group->bHidden && pLocker == nullptr )
 		{
 			group->bHidden = false;
 			return true;

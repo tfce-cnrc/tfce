@@ -31,7 +31,7 @@ ActionResult< CTFBot >	CTFBotUseItem::OnStart( CTFBot *me, Action< CTFBot > *pri
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotUseItem::Update( CTFBot *me, float interval )
 {
-	if ( m_item == NULL )
+	if ( m_item == nullptr )
 	{
 		return Done( "NULL item" );
 	}

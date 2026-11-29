@@ -1226,7 +1226,7 @@ public:
 		{
 			return (IndexType_t)p;
 		}
-		return NULL; 
+		return nullptr; 
 	}
 
 	bool IsValidIndex( IndexType_t i ) const
@@ -1237,7 +1237,7 @@ public:
 
 	inline static IndexType_t  InvalidIndex()			
 	{ 
-		return NULL; 
+		return nullptr; 
 	}
 private:
 

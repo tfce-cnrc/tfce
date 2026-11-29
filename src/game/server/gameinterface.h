@@ -145,7 +145,7 @@ public:
 
 	ePrepareLevelResourcesResult AsyncPrepareLevelResources( /* in/out */ char *pszMapName, size_t nMapNameSize,
 	                                                                 /* in/out */ char *pszMapFile, size_t nMapFileSize,
-	                                                                 float *flProgress = NULL ) OVERRIDE;
+	                                                                 float *flProgress = nullptr ) OVERRIDE;
 
 	eCanProvideLevelResult CanProvideLevel( /* in/out */ char *pMapName, int nMapNameMax ) OVERRIDE;
 

@@ -63,7 +63,7 @@ Action< CTFBot > *CTFBotMainAction::InitialContainedAction( CTFBot *me )
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotMainAction::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
-	m_lastTouch = NULL;
+	m_lastTouch = nullptr;
 	m_lastTouchTime = 0.0f;
 	m_aimErrorRadius = 0.0f;
 	m_aimErrorAngle = 0.0f;
@@ -472,9 +472,9 @@ EventDesiredResult< CTFBot > CTFBotMainAction::OnStuck( CTFBot *me )
 			return TryContinue();
 		}
 
-		if ( m_lastTouch != NULL && gpGlobals->curtime - m_lastTouchTime < 2.0f )
+		if ( m_lastTouch != nullptr && gpGlobals->curtime - m_lastTouchTime < 2.0f )
 		{
-			if ( m_lastTouch->IsBaseObject() && dynamic_cast< CObjectSentrygun * >( m_lastTouch.Get() ) == NULL )
+			if ( m_lastTouch->IsBaseObject() && dynamic_cast< CObjectSentrygun * >( m_lastTouch.Get() ) == nullptr )
 			{
 				// we are stuck on a teleporter or dispenser - destroy it!
 				int damage = MAX( m_lastTouch->GetMaxHealth(), m_lastTouch->GetHealth() );
@@ -635,7 +635,7 @@ Vector CTFBotMainAction::SelectTargetPoint( const INextBot *meBot, const CBaseCo
 					}
 
 					// aim at the ground under the subject
-					if ( subject->GetGroundEntity() == NULL )
+					if ( subject->GetGroundEntity() == nullptr )
 					{
 						// they are airborne, find the ground underneath them, if they aren't too high
 						trace_t result;
@@ -893,7 +893,7 @@ bool CTFBotMainAction::IsImmediateThreat( const CBaseCombatCharacter *subject, c
 		return true;
 	}
 
-	if ( threatPlayer == NULL )
+	if ( threatPlayer == nullptr )
 	{
 		// non-player threat - sentry guns
 
@@ -966,7 +966,7 @@ const CKnownEntity *CTFBotMainAction::SelectCloserThreat( CTFBot *me, const CKno
 const CKnownEntity *CTFBotMainAction::GetHealerOfThreat( const CKnownEntity *threat ) const
 {
 	if ( !threat || !threat->GetEntity() )
-		return NULL;
+		return nullptr;
 
 	CTFPlayer *playerThreat = ToTFPlayer( threat->GetEntity() );
 	if ( playerThreat )
@@ -1043,7 +1043,7 @@ const CKnownEntity *SelectClosestSpyToMe( CTFBot *me, const CKnownEntity *threat
 		return threat2;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1074,13 +1074,13 @@ const CKnownEntity *CTFBotMainAction::SelectMoreDangerousThreatInternal( const I
 
 	if ( shouldFearSentryGuns )
 	{
-		CObjectSentrygun *sentry1 = NULL;
+		CObjectSentrygun *sentry1 = nullptr;
 		if ( threat1->IsVisibleRecently() && !threat1->GetEntity()->IsPlayer() )
 		{
 			sentry1 = dynamic_cast< CObjectSentrygun * >( threat1->GetEntity() );
 		}
 
-		CObjectSentrygun *sentry2 = NULL;
+		CObjectSentrygun *sentry2 = nullptr;
 		if ( threat2->IsVisibleRecently() && !threat2->GetEntity()->IsPlayer() )
 		{
 			sentry2 = dynamic_cast< CObjectSentrygun * >( threat2->GetEntity() );
@@ -1285,7 +1285,7 @@ void CTFBotMainAction::FireWeaponAtEnemy( CTFBot *me )
 	const CKnownEntity *threat = me->GetVisionInterface()->GetPrimaryKnownThreat();
 
 	// ignore non-visible threats here so we don't force a premature weapon switch if we're doing something else
-	if ( threat == NULL || !threat->GetEntity() || !threat->IsVisibleRecently() )
+	if ( threat == nullptr || !threat->GetEntity() || !threat->IsVisibleRecently() )
 		return;
 
 	// don't shoot through windows/etc

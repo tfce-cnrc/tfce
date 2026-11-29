@@ -59,8 +59,8 @@ C_ObjectSentrygun::C_ObjectSentrygun()
 	m_bOldPlayerControlled = false;
 	m_nShieldLevel = SHIELD_NONE;
 	m_nOldShieldLevel = SHIELD_NONE;
-	m_hLaserBeamEffect = NULL;
-	m_hShieldModel = NULL;
+	m_hLaserBeamEffect = nullptr;
+	m_hShieldModel = nullptr;
 	m_bNearMiss = false;
 	m_flNextNearMissCheck = 0.f;
 
@@ -300,7 +300,7 @@ void C_ObjectSentrygun::DestroyLaserBeam( void )
 	{
 		SetNextClientThink( CLIENT_THINK_NEVER );
 		ParticleProp()->StopEmissionAndDestroyImmediately( m_hLaserBeamEffect );
-		m_hLaserBeamEffect = NULL;
+		m_hLaserBeamEffect = nullptr;
 	}
 }
 
@@ -358,13 +358,13 @@ void C_ObjectSentrygun::DestroyShield( void )
 	if ( m_hShieldModel )
 	{
 		m_hShieldModel->StartFadeOut( 1.0f );
-		m_hShieldModel = NULL;
+		m_hShieldModel = nullptr;
 	}
 
 	if ( m_hShieldEffect )
 	{
 		ParticleProp()->StopEmission( m_hShieldEffect );
-		m_hShieldEffect = NULL;
+		m_hShieldEffect = nullptr;
 	}
 }
 
@@ -398,7 +398,7 @@ void C_ObjectSentrygun::DestroySiren( void )
 	if ( m_hSirenEffect )
 	{
 		ParticleProp()->StopEmission( m_hSirenEffect );
-		m_hSirenEffect = NULL;
+		m_hSirenEffect = nullptr;
 	}
 }
 
@@ -632,7 +632,7 @@ void C_ObjectSentrygun::UpdateDamageEffects( BuildingDamageLevel_t damageLevel )
 	if ( m_hDamageEffects )
 	{
 		m_hDamageEffects->StopEmission( false, false );
-		m_hDamageEffects = NULL;
+		m_hDamageEffects = nullptr;
 	}
 
 	const char *pszEffect = "";
@@ -762,12 +762,12 @@ C_SentrygunShield *C_SentrygunShield::Create( const char *pszModelName )
 {
 	C_SentrygunShield *pShield = new C_SentrygunShield();
 	if ( !pShield )
-		return NULL;
+		return nullptr;
 
 	if ( !pShield->InitializeAsClientEntity( pszModelName, RENDER_GROUP_TRANSLUCENT_ENTITY ) )
 	{
 		pShield->Release();
-		return NULL;
+		return nullptr;
 	}
 
 	pShield->AddEffects( EF_NORECEIVESHADOW | EF_NOSHADOW );

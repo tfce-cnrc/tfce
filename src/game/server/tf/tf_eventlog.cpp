@@ -101,7 +101,7 @@ protected:
 			}
 			else if ( pAttacker )
 			{
- 				const char *pszCustom = NULL;
+ 				const char *pszCustom = nullptr;
  
  				switch( iCustomDamage )
  				{
@@ -351,7 +351,7 @@ protected:
 				// Some events have "object" and some have "objecttype". We can't change them as there are third-party
 				// scripts that listen for these events.
 				const int objectid = !event->IsEmpty( "objecttype" ) ? event->GetInt( "objecttype" ) : event->GetInt( "object" );
-				const CObjectInfo *pInfo = ( objectid >= 0 && objectid < OBJ_LAST ) ? GetObjectInfo( objectid ) : NULL;
+				const CObjectInfo *pInfo = ( objectid >= 0 && objectid < OBJ_LAST ) ? GetObjectInfo( objectid ) : nullptr;
 				if ( pInfo )
 				{
 					UTIL_LogPrintf( "\"%s<%i><%s><%s>\" triggered \"%s\" (object \"%s\") (position \"%d %d %d\")\n",
@@ -372,7 +372,7 @@ protected:
 		else if ( FStrEq( eventName, "object_destroyed" ) )
  		{
  			int objectid = event->GetInt( "objecttype" );
- 			const CObjectInfo *pInfo = ( objectid >= 0 && objectid < OBJ_LAST ) ? GetObjectInfo( objectid ) : NULL;
+ 			const CObjectInfo *pInfo = ( objectid >= 0 && objectid < OBJ_LAST ) ? GetObjectInfo( objectid ) : nullptr;
  			if ( !pInfo )
  				return false;
  
@@ -599,7 +599,7 @@ protected:
 					pszWinner = "Blue";
 				}
 
-				CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+				CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 				if ( pMaster && pMaster->PlayingMiniRounds() )
 				{
 					UTIL_LogPrintf( "World triggered \"Mini_Round_Win\" (winner \"%s\") (round \"%s\")\n", pszWinner, pMaster->GetCurrentRound()->GetEntityName().ToCStr() );

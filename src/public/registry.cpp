@@ -39,7 +39,7 @@ public:
 	int				ReadInt( const char *key, int defaultValue = 0) override;
 	void			WriteInt( const char *key, int value ) override;
 
-	const char		*ReadString( const char *key, const char *defaultValue = NULL ) override;
+	const char		*ReadString( const char *key, const char *defaultValue = nullptr ) override;
 	void			WriteString( const char *key, const char *value ) override;
 
 	// Read/write helper methods

@@ -109,7 +109,7 @@ void CTFViewModel::CalcViewModelLag( Vector& origin, QAngle& angles, QAngle& ori
 	// Now take the 100ms angle difference and figure out how far the forward vector moved in local space.
 	Vector vLaggedForward;
 	QAngle angleDiff = m_vLagAngles - angles;
-	AngleVectors( -angleDiff, &vLaggedForward, 0, 0 );
+	AngleVectors( -angleDiff, &vLaggedForward, nullptr, nullptr );
 	Vector vForwardDiff = Vector(1,0,0) - vLaggedForward;
 
 	// Now offset the origin using that.
@@ -436,7 +436,7 @@ void CViewModelInvisProxy::OnBind( C_BaseEntity *pEnt )
 
 	bool bIsViewModel = false;
 
-	CTFPlayer *pPlayer = NULL;
+	CTFPlayer *pPlayer = nullptr;
 	C_BaseEntity *pMoveParent = pEnt->GetMoveParent();
 
 	//Check if we have a move parent and if its a player
@@ -449,11 +449,11 @@ void CViewModelInvisProxy::OnBind( C_BaseEntity *pEnt )
 	}
 	
 	//If its not a player then check for viewmodel.
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 	{
 		CBaseEntity *pEntParent = pMoveParent;
 
-		if ( pEntParent == NULL )
+		if ( pEntParent == nullptr )
 		{
 			pEntParent = pEnt;
 		}
@@ -525,7 +525,7 @@ void CInvisProxy::OnBind( C_BaseEntity *pC_BaseEntity )
 
 	C_BaseEntity *pEnt = pC_BaseEntity;
 
-	CTFPlayer *pPlayer = NULL;
+	CTFPlayer *pPlayer = nullptr;
 
 	// Check if we have a move parent and if it's a player
 	C_BaseEntity *pMoveParent = pEnt->GetMoveParent();

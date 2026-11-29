@@ -24,10 +24,10 @@ CTFScriptOptionsTab::CTFScriptOptionsTab( Panel *pParent, const char *pszName, c
 	SetProportional( true );
 
 	m_strResFile = pszResFile;
-	m_pDescription = NULL;
+	m_pDescription = nullptr;
 
 	m_pListPanel = new PanelListPanel( this, "PanelListPanel" );
-	m_pList = NULL;
+	m_pList = nullptr;
 	m_bCreatingControls = false;
 
 	m_pToolTip = new CTFTextToolTip( this );
@@ -149,7 +149,7 @@ void CTFScriptOptionsTab::CreateControls()
 	HFont hTextFont = pScheme->GetFont( "HudFontSmallestBold", true );
 	Color tanDark = pScheme->GetColor( "TanDark", Color( 255, 0, 0, 255 ) );
 
-	mpcontrol_t *pTail = NULL;
+	mpcontrol_t *pTail = nullptr;
 
 	for ( CScriptObject *pObj = m_pDescription->pObjList; pObj; pObj = pObj->pNext )
 	{
@@ -202,7 +202,7 @@ void CTFScriptOptionsTab::CreateControls()
 					if ( iRow == -1 && !V_stricmp( pListItem->szValue, pObj->curValue ) )
 						iRow = iCount;
 
-					pCombo->AddItem( pListItem->szItemText, NULL );
+					pCombo->AddItem( pListItem->szItemText, nullptr );
 				}
 
 				// Silent, so filling the list doesn't count as an edit
@@ -282,10 +282,10 @@ void CTFScriptOptionsTab::CreateControls()
 			}
 		}
 
-		m_pListPanel->AddItem( NULL, pCtrl );
+		m_pListPanel->AddItem( nullptr, pCtrl );
 
 		// Link it in
-		pCtrl->next = NULL;
+		pCtrl->next = nullptr;
 		if ( pTail )
 		{
 			pTail->next = pCtrl;
@@ -307,5 +307,5 @@ void CTFScriptOptionsTab::DestroyControls()
 {
 	// The list panel owns the mpcontrol_t panels themselves
 	m_pListPanel->DeleteAllItems();
-	m_pList = NULL;
+	m_pList = nullptr;
 }

@@ -178,12 +178,12 @@ CTFClientScoreBoardDialog::CTFClientScoreBoardDialog( IViewPort *pViewPort ) : C
 	m_pBlueLeaderAvatarBG = new EditablePanel( this, "BlueLeaderAvatarBG" );
 	m_pBlueTeamImage = new ImagePanel( this, "BlueTeamImage" );
 
-	m_pServerTimeLeftValue = NULL;
+	m_pServerTimeLeftValue = nullptr;
 	m_pFontTimeLeftNumbers = vgui::INVALID_FONT;
 	m_pFontTimeLeftString = vgui::INVALID_FONT;
 
 	m_pMvMScoreboard = new CTFHudMannVsMachineScoreboard( this, "MvMScoreboard" );
-	m_pRightClickMenu = NULL;
+	m_pRightClickMenu = nullptr;
 
 	m_iImageDominated = 0;
 	m_iImageDominatedDead = 0;
@@ -211,7 +211,7 @@ CTFClientScoreBoardDialog::CTFClientScoreBoardDialog( IViewPort *pViewPort ) : C
 	m_bRedScrollBarVisible = false;
 	m_bBlueScrollBarVisible = false;
 	m_nExtraSpace = 0;
-	m_hSelectedPlayer = NULL;
+	m_hSelectedPlayer = nullptr;
 	m_bUsePlayerModel = false;
 }
 
@@ -250,7 +250,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerModel()
 	int nClass = pPlayer->GetPlayerClass()->GetClassIndex();
 	int nTeam = pPlayer->GetTeamNumber();
 	int nItemSlot = ( pPlayer->IsAlive() && pPlayer->GetActiveTFWeapon() ) ? pPlayer->GetActiveTFWeapon()->GetAttributeContainer()->GetItem()->GetStaticData()->GetLoadoutSlot( nClass ) : LOADOUT_POSITION_PRIMARY;
-	CEconItemView *pWeapon = NULL;
+	CEconItemView *pWeapon = nullptr;
 
 	CTFWeaponBase *pEnt = dynamic_cast<CTFWeaponBase*>( pPlayer->GetEntityForLoadoutSlot( nItemSlot ) );
 	if ( pEnt )
@@ -280,7 +280,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerModel()
 			continue;
 
 		CAttributeContainer *pCont = pItem->GetAttributeContainer();
-		CEconItemView		*pEconItemView = pCont ? pCont->GetItem() : NULL;
+		CEconItemView		*pEconItemView = pCont ? pCont->GetItem() : nullptr;
 
 		if ( pEconItemView && pEconItemView->IsValid() )
 		{
@@ -298,7 +298,7 @@ void CTFClientScoreBoardDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	KeyValues *pConditions = NULL;
+	KeyValues *pConditions = nullptr;
 
 	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 	{
@@ -306,7 +306,7 @@ void CTFClientScoreBoardDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 		AddSubKeyNamed( pConditions, "if_mvm" );
 	}
 
-	LoadControlSettings( "Resource/UI/Scoreboard.res", NULL, NULL, pConditions );
+	LoadControlSettings( "Resource/UI/Scoreboard.res", nullptr, nullptr, pConditions );
 	m_hScoreFontDefault = pScheme->GetFont( "Default", true );
 	m_hScoreFontSmallest = pScheme->GetFont( "ScoreboardSmallest", true );
 
@@ -352,7 +352,7 @@ void CTFClientScoreBoardDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 	SetPlayerListImages( m_pPlayerListRed );
 
 	SetBgColor( Color( 0, 0, 0, 0) );
-	SetBorder( NULL );
+	SetBorder( nullptr );
 	SetVisible( false );
 
 	m_duelPanelLocalPlayer.m_pAvatar = dynamic_cast< CAvatarImagePanel *>( m_duelPanelLocalPlayer.m_pPanel->FindChildByName("AvatarImage") );
@@ -394,7 +394,7 @@ void CTFClientScoreBoardDialog::ShowPanel( bool bShow )
 {
 	// Catch the case where we call ShowPanel before ApplySchemeSettings, eg when
 	// going from windowed <-> fullscreen
-	if ( m_pImageList == NULL )
+	if ( m_pImageList == nullptr )
 	{
 		InvalidateLayout( true, true );
 	}
@@ -440,7 +440,7 @@ void CTFClientScoreBoardDialog::ShowPanel( bool bShow )
 		UpdateServerTimeLeft();
 
 		m_nPlayerModelPanelIndex = -1;
-		m_hSelectedPlayer = NULL;
+		m_hSelectedPlayer = nullptr;
 		UpdatePlayerModel();
 	}
 	else
@@ -450,7 +450,7 @@ void CTFClientScoreBoardDialog::ShowPanel( bool bShow )
 		if ( m_pRightClickMenu )
 		{
 			delete m_pRightClickMenu;
-			m_pRightClickMenu = NULL;
+			m_pRightClickMenu = nullptr;
 		}
 
 		gHUD.UnlockRenderGroup( iRenderGroup );
@@ -847,7 +847,7 @@ void CTFClientScoreBoardDialog::InitPlayerList( SectionedListPanel *pPlayerList 
 	pPlayerList->SetSectionAlwaysVisible( 0, true );
 	pPlayerList->SetSectionFgColor( 0, Color( 255, 255, 255, 255 ) );
 	pPlayerList->SetBgColor( Color( 0, 0, 0, 0 ) );
-	pPlayerList->SetBorder( NULL );
+	pPlayerList->SetBorder( nullptr );
 
 	pPlayerList->AddColumnToSection( 0, "medal", "", SectionedListPanel::COLUMN_IMAGE | SectionedListPanel::COLUMN_CENTER, m_iMedalColumnWidth );
 
@@ -1091,7 +1091,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 	{
 		if ( g_PR->IsConnected( playerIndex ) || g_PR->IsValid( playerIndex ) )
 		{
-			SectionedListPanel *pPlayerList = NULL;
+			SectionedListPanel *pPlayerList = nullptr;
 			int nTeam = g_PR->GetTeam( playerIndex );
 			switch ( nTeam )
 			{
@@ -1106,7 +1106,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 				continue;
 
 			MM_PlayerConnectionState_t eConnectionState = g_TF_PR->GetPlayerConnectionState( playerIndex );
-			const wchar_t *pwszFormat = NULL;
+			const wchar_t *pwszFormat = nullptr;
 			if ( eConnectionState == MM_DISCONNECTED )
 			{
 				pwszFormat = g_pVGuiLocalize->Find( "#TF_MM_PlayerLostConnection" );
@@ -1388,7 +1388,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerList()
 			MM_PlayerConnectionState_t eConnectionState = g_TF_PR->GetPlayerConnectionState( playerIndex );
 			if ( eConnectionState == MM_WAITING_FOR_PLAYER )
 			{
-				SectionedListPanel *pPlayerList = NULL;
+				SectionedListPanel *pPlayerList = nullptr;
 				int nTeam = g_PR->GetTeam( playerIndex );
 				switch ( nTeam )
 				{
@@ -1546,7 +1546,7 @@ static void PopulateDuelPanel( CTFClientScoreBoardDialog::duel_panel_t &duelPane
 		duelPanel.m_pAvatar->SetPlayer( steamID, k_EAvatarSize64x64 );
 	}
 
-	if ( duelPanel.m_pPlayerNameLabel && g_TF_PR != NULL )
+	if ( duelPanel.m_pPlayerNameLabel && g_TF_PR != nullptr )
 	{
 		duelPanel.m_pPanel->SetDialogVariable( "playername", g_TF_PR->GetPlayerName( pPlayer->entindex() ) );
 		Color clr = g_PR->GetTeamColor( g_PR->GetTeam( pPlayer->entindex() ) );
@@ -1695,7 +1695,7 @@ void CTFClientScoreBoardDialog::UpdatePlayerDetails()
 		m_pBonusLabel->SetFgColor( pSelectedPlayer->m_Shared.GetBonusPoints( playerIndex ) ? cGreen : cWhite );
 	}
 
-	int nSupport = TFGameRules() ? TFGameRules()->CalcPlayerSupportScore( NULL, playerIndex ) : 0;
+	int nSupport = TFGameRules() ? TFGameRules()->CalcPlayerSupportScore( nullptr, playerIndex ) : 0;
 	m_pLocalPlayerStatsPanel->SetDialogVariable( "support", nSupport );
 	if ( m_pSupportLabel )
 	{
@@ -2039,7 +2039,7 @@ void CTFClientScoreBoardDialog::FireGameEvent( IGameEvent *event )
 //-----------------------------------------------------------------------------
 SectionedListPanel *CTFClientScoreBoardDialog::GetSelectedPlayerList( void )
 {
-	SectionedListPanel *pList = NULL;
+	SectionedListPanel *pList = nullptr;
 
 	// navigation
 	if ( m_pPlayerListBlue->GetSelectedItem() >= 0 )

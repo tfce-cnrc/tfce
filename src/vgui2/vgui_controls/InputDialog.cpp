@@ -21,9 +21,9 @@ using namespace vgui;
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 BaseInputDialog::BaseInputDialog( vgui::Panel *parent, const char *title ) :
-	BaseClass( parent, NULL )
+	BaseClass( parent, nullptr )
 {
-	m_pContextKeyValues = NULL;
+	m_pContextKeyValues = nullptr;
 
 	SetDeleteSelfOnClose( true );
 	SetTitle(title, true);
@@ -55,7 +55,7 @@ void BaseInputDialog::CleanUpContextKeyValues()
 	if ( m_pContextKeyValues )
 	{
 		m_pContextKeyValues->deleteThis();
-		m_pContextKeyValues = NULL;
+		m_pContextKeyValues = nullptr;
 	}
 }
 
@@ -95,7 +95,7 @@ void BaseInputDialog::PerformLayout()
 //-----------------------------------------------------------------------------
 void BaseInputDialog::OnCommand(const char *command)
 {
-	KeyValues *kv = NULL;
+	KeyValues *kv = nullptr;
 	if ( !stricmp( command, "OK" ) )
 	{
 		kv = new KeyValues( "InputCompleted" );
@@ -114,7 +114,7 @@ void BaseInputDialog::OnCommand(const char *command)
 	if ( m_pContextKeyValues )
 	{
 		kv->AddSubKey( m_pContextKeyValues );
-		m_pContextKeyValues = NULL;
+		m_pContextKeyValues = nullptr;
 	}
 	PostActionSignal( kv );
 	CloseModal();
@@ -213,7 +213,7 @@ void InputDialog::OnCommand(const char *command)
 		if ( m_pContextKeyValues )
 		{
 			kv->AddSubKey( m_pContextKeyValues );
-			m_pContextKeyValues = NULL;
+			m_pContextKeyValues = nullptr;
 		}
 		PostActionSignal( kv );
 		CloseModal();
@@ -224,7 +224,7 @@ void InputDialog::OnCommand(const char *command)
 		if ( m_pContextKeyValues )
 		{
 			kv->AddSubKey( m_pContextKeyValues );
-			m_pContextKeyValues = NULL;
+			m_pContextKeyValues = nullptr;
 		}
 		PostActionSignal( kv );
 		CloseModal();

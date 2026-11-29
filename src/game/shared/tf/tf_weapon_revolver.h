@@ -39,7 +39,7 @@ public:
 	int		GetWeaponID( void ) const override			{ return TF_WEAPON_REVOLVER; }
 	virtual int		GetDamageType( void ) const;
 
-	bool	CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget = NULL ) OVERRIDE;
+	bool	CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget = nullptr ) OVERRIDE;
 
 	void	PrimaryAttack( void ) override;
 	float	GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const OVERRIDE;
@@ -51,7 +51,7 @@ public:
 
 	bool			SapperKillsCollectCrits( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, sapper_kills_collect_crits ); return (iMode == 1); };
 
-	bool		Holster( CBaseCombatWeapon *pSwitchingTo = NULL ) override;
+	bool		Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) override;
 	bool		Deploy( void ) override;
 	
 	int					GetCount( void );

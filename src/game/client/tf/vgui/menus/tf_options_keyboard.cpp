@@ -231,7 +231,7 @@ void CTFOptionsSubKeyboard::UseDefaultBindings()
 
 		// Use the input system's spelling of the key name
 		ButtonCode_t code = inputsystem->StringToButtonCode( pszKey );
-		const char *pszName = code != BUTTON_CODE_INVALID ? inputsystem->ButtonCodeToString( code ) : NULL;
+		const char *pszName = code != BUTTON_CODE_INVALID ? inputsystem->ButtonCodeToString( code ) : nullptr;
 		m_vecActions[nAction].m_strKey = ( pszName && pszName[0] ) ? pszName : pszKey;
 	} );
 
@@ -373,7 +373,7 @@ void CTFOptionsSubKeyboard::FinishCapture( ButtonCode_t code )
 	m_nCaptureAction = -1;
 
 	// Escape always opens the menu, so it backs out instead of binding
-	const char *pszKey = ( code != KEY_ESCAPE && code != BUTTON_CODE_INVALID ) ? inputsystem->ButtonCodeToString( code ) : NULL;
+	const char *pszKey = ( code != KEY_ESCAPE && code != BUTTON_CODE_INVALID ) ? inputsystem->ButtonCodeToString( code ) : nullptr;
 	if ( pszKey && pszKey[0] && m_vecActions.IsValidIndex( nAction ) )
 	{
 		// A key can only do one thing; take it from any other action

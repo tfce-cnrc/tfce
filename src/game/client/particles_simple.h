@@ -180,7 +180,7 @@ public:
 	
 // Overridables for variants like CEmberEffect.
 protected:
-					CSimpleEmitter( const char *pDebugName = NULL );
+					CSimpleEmitter( const char *pDebugName = nullptr );
 	virtual			~CSimpleEmitter();
 
 	virtual	float	UpdateAlpha( const SimpleParticle *pParticle );

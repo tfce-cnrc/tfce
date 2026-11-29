@@ -42,7 +42,7 @@ CBaseEntity *CItemGeneration::GenerateRandomItem( CItemSelectionCriteria *pCrite
 {
 	int iChosenItem = ItemSystem()->GenerateRandomItem( pCriteria );
 	if ( iChosenItem == INVALID_ITEM_DEF_INDEX )
-		return NULL;
+		return nullptr;
 
 	return SpawnItem( iChosenItem, vecOrigin, vecAngles, pCriteria->GetItemLevel(), pszOverrideClassName );
 }
@@ -52,7 +52,7 @@ CBaseEntity *CItemGeneration::GenerateRandomItem( CItemSelectionCriteria *pCrite
 //-----------------------------------------------------------------------------
 CBaseEntity *CItemGeneration::GenerateItemFromDefIndex( int iDefIndex, const Vector &vecOrigin, const QAngle &vecAngles )
 {
-	return SpawnItem( iDefIndex, vecOrigin, vecAngles, 1, NULL );
+	return SpawnItem( iDefIndex, vecOrigin, vecAngles, 1, nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -70,9 +70,9 @@ CBaseEntity *CItemGeneration::GenerateBaseItem( struct baseitemcriteria_t *pCrit
 {
 	int iChosenItem = ItemSystem()->GenerateBaseItem( pCriteria );
 	if ( iChosenItem == INVALID_ITEM_DEF_INDEX )
-		return NULL;
+		return nullptr;
 
-	return SpawnItem( iChosenItem, vec3_origin, vec3_angle, 1, NULL );
+	return SpawnItem( iChosenItem, vec3_origin, vec3_angle, 1, nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -82,9 +82,9 @@ CBaseEntity *CItemGeneration::SpawnItem( int iChosenItem, const Vector &vecAbsOr
 {
 	CEconItemDefinition *pData = ItemSystem()->GetStaticDataForItemByDefIndex( iChosenItem );
 	if ( !pData )
-		return NULL;
+		return nullptr;
 
-	CBaseEntity* pItem = NULL;
+	CBaseEntity* pItem = nullptr;
 
 	// Josh: Attempt to spawn with a pszOverrideClassName, otherwise, fallback
 	// to the ItemClass of the EconItemDefinition.
@@ -102,13 +102,13 @@ CBaseEntity *CItemGeneration::SpawnItem( int iChosenItem, const Vector &vecAbsOr
 		pszOverrideClassName = pData->GetItemClass();
 
 		if ( !pszOverrideClassName )
-			return NULL;
+			return nullptr;
 
 		pItem = CreateEntityByName( pszOverrideClassName );
 	}
 
 	if ( !pItem )
-		return NULL;
+		return nullptr;
 
 	// Set the item level
 	IHasAttributes *pItemInterface = GetAttribInterface( pItem );
@@ -129,7 +129,7 @@ CBaseEntity *CItemGeneration::SpawnItem( int iChosenItem, const Vector &vecAbsOr
 CBaseEntity *CItemGeneration::SpawnItem( const CEconItemView *pData, const Vector &vecAbsOrigin, const QAngle &vecAbsAngles, const char *pszOverrideClassName )
 {
 	if ( !pData->GetStaticData() )
-		return NULL;
+		return nullptr;
 
 	if ( !pszOverrideClassName )
 	{
@@ -137,11 +137,11 @@ CBaseEntity *CItemGeneration::SpawnItem( const CEconItemView *pData, const Vecto
 	}
 
 	if ( !pszOverrideClassName )
-		return NULL;
+		return nullptr;
 
 	CBaseEntity *pItem = CreateEntityByName( pszOverrideClassName );
 	if ( !pItem )
-		return NULL;
+		return nullptr;
 
 	// Set the item data
 	IHasAttributes *pItemInterface = GetAttribInterface( pItem );
@@ -160,7 +160,7 @@ CBaseEntity *CItemGeneration::SpawnItem( const CEconItemView *pData, const Vecto
 CBaseEntity *CItemGeneration::PostSpawnItem( CBaseEntity *pItem, IHasAttributes *pItemInterface, const Vector &vecAbsOrigin, const QAngle &vecAbsAngles )
 {
 #ifdef CLIENT_DLL
-	const char *pszPlayerModel = NULL;
+	const char *pszPlayerModel = nullptr;
 	if ( pItemInterface )
 	{
 		CEconItemView *pScriptItem = pItemInterface->GetAttributeContainer()->GetItem();
@@ -180,7 +180,7 @@ CBaseEntity *CItemGeneration::PostSpawnItem( CBaseEntity *pItem, IHasAttributes 
 
 	// If we create a clientside item, we need to force it to initialize attributes
 	if ( pItem->InitializeAsClientEntity( pszPlayerModel, RENDER_GROUP_OPAQUE_ENTITY ) == false )
-		return NULL;
+		return nullptr;
 #endif // CLIENT_DLL
 
 	pItem->SetAbsOrigin( vecAbsOrigin );

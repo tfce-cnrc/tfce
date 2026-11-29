@@ -288,7 +288,7 @@ CBaseEntity *CTFThrowable::FireJar( CTFPlayer *pPlayer )
 #ifdef GAME_DLL
 	return FireProjectileInternal();
 #endif
-	return NULL;
+	return nullptr;
 }
 
 #ifdef GAME_DLL
@@ -303,12 +303,12 @@ CTFProjectile_Throwable *CTFThrowable::FireProjectileInternal( void )
 {
 	CTFPlayer *pPlayer = GetTFPlayerOwner();
 	if ( !pPlayer )
-		return NULL;
+		return nullptr;
 
 	CAttribute_String attrProjectileEntityName;
 	GetProjectileEntityName( &attrProjectileEntityName );
 	if ( !attrProjectileEntityName.has_value() )
-		return NULL;
+		return nullptr;
 
 	Vector vecForward, vecRight, vecUp;
 	AngleVectors( pPlayer->EyeAngles(), &vecForward, &vecRight, &vecUp );
@@ -330,7 +330,7 @@ CTFProjectile_Throwable *CTFThrowable::FireProjectileInternal( void )
 
 	// If we started in solid, don't let them fire at all
 	if ( trace.startsolid )
-		return NULL;
+		return nullptr;
 
 	CalcIsAttackCritical();
 
@@ -426,7 +426,7 @@ void CTFProjectile_Throwable::Explode()
 {
 	trace_t		tr;
 	Vector		vecSpot;// trace starts here!
-	SetThink( NULL );
+	SetThink( nullptr );
 	vecSpot = GetAbsOrigin() + Vector ( 0 , 0 , 8 );
 	UTIL_TraceLine ( vecSpot, vecSpot + Vector ( 0, 0, -32 ), MASK_SHOT_HULL, this, COLLISION_GROUP_NONE, & tr);
 	Explode( &tr, GetDamageType() );
@@ -437,7 +437,7 @@ void CTFProjectile_Throwable::Explode( trace_t *pTrace, int bitsDamageType )
 {
 	if ( GetThrower() )
 	{
-		InitialExplodeEffects( NULL, pTrace );
+		InitialExplodeEffects( nullptr, pTrace );
 
 		// Particle
 		const char* pszExplodeEffect = GetExplodeEffectParticle();
@@ -456,7 +456,7 @@ void CTFProjectile_Throwable::Explode( trace_t *pTrace, int bitsDamageType )
 	}
 
 	SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime, "RemoveThink" );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 
 	AddEffects( EF_NODRAW );
 	SetAbsVelocity( vec3_origin );
@@ -614,7 +614,7 @@ void CTFProjectile_ThrowableBreadMonster::OnHit( CBaseEntity *pOther )
 void CTFProjectile_ThrowableBreadMonster::Detonate() 
 {
 	SetContextThink( &CBaseGrenade::SUB_Remove, gpGlobals->curtime, "RemoveThink" );
-	SetTouch( NULL );
+	SetTouch( nullptr );
 
 	AddEffects( EF_NODRAW );
 	SetAbsVelocity( vec3_origin );

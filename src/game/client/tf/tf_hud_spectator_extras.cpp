@@ -30,7 +30,7 @@ DECLARE_HUDELEMENT( CTFHudSpectatorExtras );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CTFHudSpectatorExtras::CTFHudSpectatorExtras( const char *pszElementName ) : CHudElement( pszElementName ), EditablePanel( NULL, "HudSpectatorExtras" )
+CTFHudSpectatorExtras::CTFHudSpectatorExtras( const char *pszElementName ) : CHudElement( pszElementName ), EditablePanel( nullptr, "HudSpectatorExtras" )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -212,7 +212,7 @@ void CTFHudSpectatorExtras::OnTick()
 			}
 
 			// disguised Spy?
-			C_TFPlayer *pDisguiseTarget = NULL;
+			C_TFPlayer *pDisguiseTarget = nullptr;
 			if ( !bIsHLTV && ( nLocalPlayerTeam >= FIRST_GAME_TEAM ) )
 			{
 				if ( pPlayer->IsPlayerClass( TF_CLASS_SPY ) && pPlayer->m_Shared.InCond( TF_COND_DISGUISED ) && ( nPlayerTeamNumber != nLocalPlayerTeam ) )

@@ -33,8 +33,8 @@ ConVar replay_quitmsg_dontaskagain( "replay_quitmsg_dontaskagain", "0", FCVAR_CL
 
 CReplayConfirmQuitDialog::CReplayConfirmQuitDialog( Panel *pParent )
 :	BaseClass( pParent, "confirmquitdlg" ),
-	m_pDontShowAgain( NULL ),
-	m_pQuitButton( NULL )
+	m_pDontShowAgain( nullptr ),
+	m_pQuitButton( nullptr )
 {
 	SetScheme( "ClientScheme" );
 	InvalidateLayout( true, true );
@@ -78,7 +78,7 @@ void CReplayConfirmQuitDialog::OnCommand( const char *pCommand )
 		MarkForDeletion();
 
 		// Render all unrendered replays now
-		ReplayUI_ShowRenderDialog( NULL, REPLAY_HANDLE_INVALID, true, -1 );
+		ReplayUI_ShowRenderDialog( nullptr, REPLAY_HANDLE_INVALID, true, -1 );
 	}
 	else if ( FStrEq( pCommand, "rendernow" ) )
 	{
@@ -147,7 +147,7 @@ bool ReplayUI_ShowConfirmQuitDlg()
 	if ( replay_quitmsg_dontaskagain.GetBool() )
 		return false;
 
-	CReplayConfirmQuitDialog *pConfirmQuitDlg = vgui::SETUP_PANEL( new CReplayConfirmQuitDialog( NULL ) );
+	CReplayConfirmQuitDialog *pConfirmQuitDlg = vgui::SETUP_PANEL( new CReplayConfirmQuitDialog( nullptr ) );
 	if ( pConfirmQuitDlg )
 	{
 		vgui::surface()->PlaySound( "replay\\replaydialog_warn.wav" );

@@ -28,7 +28,7 @@ CLoadoutPresetPanel::CLoadoutPresetPanel( vgui::Panel *pParent, const char *pNam
 	V_memset( m_pPresetButtons, 0, sizeof( m_pPresetButtons ) );
 
 	m_iClass = TF_CLASS_UNDEFINED;
-	m_pPresetButtonKv = NULL;
+	m_pPresetButtonKv = nullptr;
 	m_bDisplayVertical = false;
 
 	// Create all buttons
@@ -40,7 +40,7 @@ CLoadoutPresetPanel::CLoadoutPresetPanel( vgui::Panel *pParent, const char *pNam
 		m_pPresetButtons[i] = new CExButton( this, fmtButtonName.Access(), pwszPresetName, this );
 	}
 
-	m_pClassLoadoutPanel = NULL;
+	m_pClassLoadoutPanel = nullptr;
 }
 
 //-----------------------------------------------------------------------------

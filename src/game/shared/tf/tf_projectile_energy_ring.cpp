@@ -108,7 +108,7 @@ float CTFProjectile_EnergyRing::GetInitialVelocity( void )
 CTFProjectile_EnergyRing *CTFProjectile_EnergyRing::Create( CTFWeaponBaseGun *pLauncher, const Vector &vecOrigin, const QAngle& vecAngles, float fSpeed, float fGravity, 
 														    CBaseEntity *pOwner, CBaseEntity *pScorer, Vector vColor1, Vector vColor2, bool bCritical )
 {
-	CTFProjectile_EnergyRing *pRing = NULL;
+	CTFProjectile_EnergyRing *pRing = nullptr;
 	
 #ifdef GAME_DLL
 	Vector vecForward, vecRight, vecUp;
@@ -116,7 +116,7 @@ CTFProjectile_EnergyRing *CTFProjectile_EnergyRing::Create( CTFWeaponBaseGun *pL
 
 	pRing = static_cast<CTFProjectile_EnergyRing*>( CBaseEntity::Create( "tf_projectile_energy_ring", vecOrigin, vecAngles, pOwner ) );
 	if ( !pRing )
-		return NULL;
+		return nullptr;
 
 	// Initialize the owner.
 	pRing->SetOwnerEntity( pOwner );
@@ -448,8 +448,8 @@ void CTFProjectile_EnergyRing::PlayImpactEffects( const Vector& vecPos, bool bHi
 	CTFWeaponBaseGun* pTFGun = dynamic_cast< CTFWeaponBaseGun* >( GetLauncher() );
 	if ( pTFGun )
 	{
-		DispatchParticleEffect( g_pszEnergyProjectileImpactParticle, vecPos, GetAbsAngles(), pTFGun->GetParticleColor( 1 ), pTFGun->GetParticleColor( 2 ), true, NULL, 0 );
-		const char* pszSoundString = NULL;
+		DispatchParticleEffect( g_pszEnergyProjectileImpactParticle, vecPos, GetAbsAngles(), pTFGun->GetParticleColor( 1 ), pTFGun->GetParticleColor( 2 ), true, nullptr, 0 );
+		const char* pszSoundString = nullptr;
 		if ( ShouldPenetrate() )
 		{
 			pszSoundString = bHitFlesh ? g_pszBisonImpactFleshSound : g_pszBisonImpactWorldSound;

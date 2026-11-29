@@ -200,8 +200,8 @@ bool CHalloweenPickup::MyTouch( CBasePlayer *pPlayer )
 		{
 			inputdata_t inputdata;
 
-			inputdata.pActivator = NULL;
-			inputdata.pCaller = NULL;
+			inputdata.pActivator = nullptr;
+			inputdata.pCaller = nullptr;
 			inputdata.value.SetInt( 1 );
 			inputdata.nOutputID = 0;
 
@@ -244,7 +244,7 @@ float CHalloweenPickup::GetRespawnDelay( void )
 //-----------------------------------------------------------------------------
 CBaseEntity* CHalloweenPickup::Respawn( void )
 {
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	AddEffects( EF_NODRAW );
 
 	VPhysicsDestroyObject();
@@ -296,7 +296,7 @@ CBonusDuckPickup::CBonusDuckPickup()
 	m_iAssisterId = -1;
 	m_iFlags = 0;
 #else
-	pGlowEffect = NULL;
+	pGlowEffect = nullptr;
 #endif
 
 	m_bSpecial = false;
@@ -315,7 +315,7 @@ CBonusDuckPickup::~CBonusDuckPickup()
 	if ( pGlowEffect )
 	{
 		ParticleProp()->StopEmission( pGlowEffect );
-		pGlowEffect = NULL;
+		pGlowEffect = nullptr;
 	}
 #endif
 }
@@ -468,7 +468,7 @@ void CBonusDuckPickup::OnDataChanged( DataUpdateType_t updateType )
 			if ( pGlowEffect )
 			{
 				ParticleProp()->StopEmission( pGlowEffect );
-				pGlowEffect = NULL;
+				pGlowEffect = nullptr;
 			}
 
 			if ( m_bSpecial )
@@ -504,9 +504,9 @@ CHalloweenGiftSpawnLocation::CHalloweenGiftSpawnLocation()
 //-----------------------------------------------------------------------------
 CHalloweenGiftPickup::CHalloweenGiftPickup()
 {
-	m_hTargetPlayer = NULL;
+	m_hTargetPlayer = nullptr;
 #ifdef CLIENT_DLL
-	m_pPreviousTargetPlayer = NULL;
+	m_pPreviousTargetPlayer = nullptr;
 #endif
 }
 //-----------------------------------------------------------------------------
@@ -536,7 +536,7 @@ void CHalloweenGiftPickup::Spawn( void )
 //------------------------------------------------------------------------
 void CHalloweenGiftPickup::DespawnGift()
 {
-	SetTargetPlayer( NULL );
+	SetTargetPlayer( nullptr );
 	SetContextThink( &CHalloweenGiftPickup::RemoveGift, gpGlobals->curtime + 1.0, "RemoveGift" );
 }
 //------------------------------------------------------------------------
@@ -602,7 +602,7 @@ void CHalloweenGiftPickup::OnDataChanged( DataUpdateType_t updateType )
 		if ( pLocalPlayer )
 		{
 			// Gift Added
-			if ( m_hTargetPlayer.Get() != NULL && m_pPreviousTargetPlayer == NULL && m_hTargetPlayer.Get() == pLocalPlayer  )
+			if ( m_hTargetPlayer.Get() != nullptr && m_pPreviousTargetPlayer == nullptr && m_hTargetPlayer.Get() == pLocalPlayer  )
 			{
 				// Notification
 				CEconNotification *pNotification = new CEconNotification();
@@ -613,7 +613,7 @@ void CHalloweenGiftPickup::OnDataChanged( DataUpdateType_t updateType )
 				pLocalPlayer->EmitSound( "sf15.Merasmus.Gargoyle.Spawn" );
 			}
 			// Gift Despawned
-			if ( m_hTargetPlayer.Get() == NULL && m_pPreviousTargetPlayer != NULL && m_pPreviousTargetPlayer == pLocalPlayer )
+			if ( m_hTargetPlayer.Get() == nullptr && m_pPreviousTargetPlayer != nullptr && m_pPreviousTargetPlayer == pLocalPlayer )
 			{
 				// Notification
 				CEconNotification *pNotification = new CEconNotification();

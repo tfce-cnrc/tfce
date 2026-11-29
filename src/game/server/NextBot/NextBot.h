@@ -81,7 +81,7 @@ private:
 
 inline CBaseCombatCharacter *NextBotCombatCharacter::GetLastAttacker( void ) const
 {
-	return ( m_lastAttacker.Get() == NULL ) ? NULL : m_lastAttacker->MyCombatCharacterPointer();
+	return ( m_lastAttacker.Get() == nullptr ) ? nullptr : m_lastAttacker->MyCombatCharacterPointer();
 }
 
 inline int NextBotCombatCharacter::GetLastHitGroup( void ) const

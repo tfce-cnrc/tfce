@@ -139,10 +139,10 @@ CExButton::CExButton( Panel *parent, const char *name, const char *text, vgui::P
 {
 	m_szFont[0] = '\0';
 	m_szColor[0] = '\0';
-	m_pArmedBorder = NULL;
-	m_pDefaultBorderOverride = NULL;
-	m_pSelectedBorder = NULL;
-	m_pDisabledBorder = NULL;
+	m_pArmedBorder = nullptr;
+	m_pDefaultBorderOverride = nullptr;
+	m_pSelectedBorder = nullptr;
+	m_pDisabledBorder = nullptr;
 	m_bbCursorEnterExitEvent = false;
 }
 
@@ -153,10 +153,10 @@ CExButton::CExButton( Panel *parent, const char *name, const wchar_t *wszText, v
 {
 	m_szFont[0] = '\0';
 	m_szColor[0] = '\0';
-	m_pArmedBorder = NULL;
-	m_pDefaultBorderOverride = NULL;
-	m_pSelectedBorder = NULL;
-	m_pDisabledBorder = NULL;
+	m_pArmedBorder = nullptr;
+	m_pDefaultBorderOverride = nullptr;
+	m_pSelectedBorder = nullptr;
+	m_pDisabledBorder = nullptr;
 	m_bbCursorEnterExitEvent = false;
 }
 
@@ -322,7 +322,7 @@ CExImageButton::CExImageButton( Panel *parent, const char *name, const wchar_t *
 CExImageButton::~CExImageButton( void )
 {
 	m_pEmbeddedImagePanel->MarkForDeletion();
-	m_pEmbeddedImagePanel = 0;
+	m_pEmbeddedImagePanel = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -592,8 +592,8 @@ CExRichText::CExRichText( Panel *parent, const char *name ) : RichText( parent, 
 	m_szImageLine[0] = '\0';
 	m_szImageBox[0] = '\0';
 	m_bUseImageBorders = false;
-	m_pBox = NULL;
-	m_pLine = NULL;
+	m_pBox = nullptr;
+	m_pLine = nullptr;
 
 	SetCursor(dc_arrow);
 
@@ -668,13 +668,13 @@ void CExRichText::ApplySettings( KeyValues *inResourceData )
 	SetCustomImage( m_pLine, inResourceData->GetString( "image_line", "chalkboard_scroll_line" ), m_szImageLine );
 	SetCustomImage( m_pBox, inResourceData->GetString( "image_box", "chalkboard_scroll_box" ), m_szImageBox );
 
-	const char *pszMouseover = inResourceData->GetString( "image_up_arrow_mouseover", NULL );
+	const char *pszMouseover = inResourceData->GetString( "image_up_arrow_mouseover", nullptr );
 	if ( pszMouseover )
 	{
 		m_pUpArrow->SetImageArmed( pszMouseover );
 		m_pUpArrow->SetImageDefault( m_szImageUpArrow );
 	}
-	pszMouseover = inResourceData->GetString( "image_down_arrow_mouseover", NULL );
+	pszMouseover = inResourceData->GetString( "image_down_arrow_mouseover", nullptr );
 	if ( pszMouseover )
 	{
 		m_pDownArrow->SetImageArmed( pszMouseover );
@@ -753,10 +753,10 @@ void CExRichText::ApplySchemeSettings( IScheme *pScheme )
 	// Reapply any custom font/color, so we stomp the base scheme's
 	SetFontStr( m_szFont );
 	SetColorStr( m_szColor );
-	SetCustomImage( m_pUpArrow->GetImage(), m_szImageUpArrow, NULL );
-	SetCustomImage( m_pDownArrow->GetImage(), m_szImageDownArrow, NULL );
-	SetCustomImage( m_pLine, m_szImageLine, NULL );
-	SetCustomImage( m_pBox, m_szImageBox, NULL );
+	SetCustomImage( m_pUpArrow->GetImage(), m_szImageUpArrow, nullptr );
+	SetCustomImage( m_pDownArrow->GetImage(), m_szImageDownArrow, nullptr );
+	SetCustomImage( m_pLine, m_szImageLine, nullptr );
+	SetCustomImage( m_pBox, m_szImageBox, nullptr );
 
 	SetBorder( pScheme->GetBorder( "NoBorder" ) );
 	SetBgColor( pScheme->GetColor( "Blank", Color( 0,0,0,0 ) ) );
@@ -1141,7 +1141,7 @@ void CEconItemDetailsRichText::DataText_AppendUsageData( const CEconItemDefiniti
 	// Class usage
 	if ( pDef->CanBeUsedByAllClasses() )
 	{
-		if ( pDef->GetBundleInfo() != NULL )
+		if ( pDef->GetBundleInfo() != nullptr )
 		{
 			AddDataText( "#TF_Armory_Item_ClassUsageAllBundle", false );
 		}
@@ -1162,7 +1162,7 @@ void CEconItemDetailsRichText::DataText_AppendUsageData( const CEconItemDefiniti
 				{
 					bFirst = false;
 
-					if ( pDef->GetBundleInfo() != NULL )
+					if ( pDef->GetBundleInfo() != nullptr )
 					{
 						AddDataText( "#TF_Armory_Item_ClassUsageBundle", false );
 					}
@@ -1290,7 +1290,7 @@ void CEconItemDetailsRichText::DataText_AppendStoreFlags( const CEconItemDefinit
 	if ( !ItemSystem() || !ItemSystem()->GetItemSchema() )
 		return;
 
-	const bool bHolidayRestriction = pDef->GetHolidayRestriction() != NULL && V_strlen( pDef->GetHolidayRestriction() ) > 0;
+	const bool bHolidayRestriction = pDef->GetHolidayRestriction() != nullptr && V_strlen( pDef->GetHolidayRestriction() ) > 0;
 	if ( bHolidayRestriction )
 	{
 		wchar_t *pRestrictedText = g_pVGuiLocalize->Find( "#Store_HolidayRestrictionText" );
@@ -1353,7 +1353,7 @@ void CEconItemDetailsRichText::DataText_AppendItemData( const CEconItemDefinitio
 		DataText_AppendSetData( pDef );
 	}
 
-	if ( pDef->GetBundleInfo() != NULL )
+	if ( pDef->GetBundleInfo() != nullptr )
 	{
 		DataText_AppendBundleData( pDef );
 	}
@@ -1497,7 +1497,7 @@ void CEconItemDetailsRichText::DataText_AppendSetData( const CEconItemDefinition
 
 				// Insert the set description
 				wchar_t *pLocText = g_pVGuiLocalize->Find( pItemSet->m_pszLocalizedName );
-				AddDataText( "#TF_Armory_Item_InSet", false, pLocText, NULL, m_bAllowItemSetLinks ? &pItemSet->m_iBundleItemDef : NULL );
+				AddDataText( "#TF_Armory_Item_InSet", false, pLocText, nullptr, m_bAllowItemSetLinks ? &pItemSet->m_iBundleItemDef : nullptr );
 
 				for ( int i = 0;  i < pItemSet->m_iAttributes.Count(); i++ )
 				{
@@ -1522,7 +1522,7 @@ void CEconItemDetailsRichText::DataText_AppendSetData( const CEconItemDefinition
 			{
 				// Insert the set description
 				wchar_t *pLocText = g_pVGuiLocalize->Find( pItemSet->m_pszLocalizedName );
-				AddDataText( "#TF_Armory_Item_InSet_NoBonus", false, pLocText, NULL, m_bAllowItemSetLinks ? &pItemSet->m_iBundleItemDef : NULL );
+				AddDataText( "#TF_Armory_Item_InSet_NoBonus", false, pLocText, nullptr, m_bAllowItemSetLinks ? &pItemSet->m_iBundleItemDef : nullptr );
 			}
 		}
 	}
@@ -1612,7 +1612,7 @@ CExplanationPopup::CExplanationPopup(Panel *parent, const char *panelName) : vgu
 CExplanationPopup::~CExplanationPopup( void )
 {
 	m_pCallout->MarkForDeletion();
-	m_pCallout = NULL;
+	m_pCallout = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1644,7 +1644,7 @@ void CExplanationPopup::OnCommand( const char *command )
 void CExplanationPopup::Hide( int iExplanationDelta ) 
 {
 	int iPos = m_iPositionInChain;
-	const char *pszMoveTo = NULL;
+	const char *pszMoveTo = nullptr;
 	if ( iExplanationDelta == -1 )
 	{
 		if ( !m_szPrevExplanation || m_szPrevExplanation[ 0 ] == '\0' )
@@ -2048,7 +2048,7 @@ void CExplanationPopupCalloutArrow::Paint( void )
 	vgui::ipanel()->GetAbsPos(GetVPanel(), x,y );
 
 	CMatRenderContextPtr pRenderContext( materials );
-	pRenderContext->Bind( materials->FindMaterial( "vgui/callout_tail", TEXTURE_GROUP_OTHER ), NULL );
+	pRenderContext->Bind( materials->FindMaterial( "vgui/callout_tail", TEXTURE_GROUP_OTHER ), nullptr );
 	IMesh *pMesh = pRenderContext->GetDynamicMesh();
 	CMeshBuilder meshBuilder;
 	meshBuilder.Begin( pMesh, MATERIAL_TRIANGLES, 1 );
@@ -2100,8 +2100,8 @@ void CExplanationPopup::ApplySettings( KeyValues *inResourceData )
 
 	Q_strncpy( m_szNextExplanation, inResourceData->GetString( "next_explanation", "" ), sizeof( m_szNextExplanation ) );
 
-	m_strTitle = inResourceData->GetString( "explanation_title", NULL );
-	m_strBody = inResourceData->GetString( "explanation_body", NULL );
+	m_strTitle = inResourceData->GetString( "explanation_title", nullptr );
+	m_strBody = inResourceData->GetString( "explanation_body", nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -2290,7 +2290,7 @@ CGenericWaitingDialog::CGenericWaitingDialog( vgui::Panel *pParent )
 	, m_bAnimateEllipses(false)
 	, m_iNumEllipses(0)	  
 {
-	if ( pParent == NULL )
+	if ( pParent == nullptr )
 	{
 		vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx( enginevgui->GetPanel( PANEL_CLIENTDLL ), "resource/ClientScheme.res", "ClientScheme");
 		SetScheme(scheme);
@@ -2434,7 +2434,7 @@ void ShowWaitingDialog( CGenericWaitingDialog *pWaitingDialog, const char* pUpda
 		g_WaitingDialog->SetMouseInputEnabled(true);
 		TFModalStack()->PushModal( g_WaitingDialog );
 
-		if ( pUpdateText != NULL )
+		if ( pUpdateText != nullptr )
 		{
 			g_WaitingDialog->SetDialogVariable( "updatetext", g_pVGuiLocalize->Find( pUpdateText ) );
 		}
@@ -2447,7 +2447,7 @@ void CloseWaitingDialog()
 	if ( g_WaitingDialog.Get() )
 	{
 		g_WaitingDialog->Close();
-		g_WaitingDialog = NULL;
+		g_WaitingDialog = nullptr;
 	}
 }
 

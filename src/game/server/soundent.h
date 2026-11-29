@@ -202,7 +202,7 @@ inline int CSound::SoundChannel( void ) const
 //		-The sound was assigned an owner and that owner still exists
 inline bool CSound::ValidateOwner( void ) const
 {
-	return ( !m_bHasOwner || (m_hOwner.Get() != NULL) );
+	return ( !m_bHasOwner || (m_hOwner.Get() != nullptr) );
 }
 
 //=========================================================
@@ -231,7 +231,7 @@ public:
 	void Initialize ( void );
 	int ObjectCaps( void ) override { return BaseClass::ObjectCaps() & ~FCAP_ACROSS_TRANSITION; }
 
-	static void		InsertSound ( int iType, const Vector &vecOrigin, int iVolume, float flDuration, CBaseEntity *pOwner = NULL, int soundChannelIndex = SOUNDENT_CHANNEL_UNSPECIFIED, CBaseEntity *pSoundTarget = NULL );
+	static void		InsertSound ( int iType, const Vector &vecOrigin, int iVolume, float flDuration, CBaseEntity *pOwner = nullptr, int soundChannelIndex = SOUNDENT_CHANNEL_UNSPECIFIED, CBaseEntity *pSoundTarget = nullptr );
 	static void		FreeSound ( int iSound, int iPrevious );
 	static int		ActiveList( void );// return the head of the active list
 	static int		FreeList( void );// return the head of the free list

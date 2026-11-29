@@ -202,7 +202,7 @@ CON_COMMAND_F( tf_mvm_jump_to_wave, "Jumps directly to the given Mann Vs Machine
 	}
 
 	// find the population manager
-	CPopulationManager *manager = (CPopulationManager *)gEntList.FindEntityByClassname( NULL, "info_populator" );
+	CPopulationManager *manager = (CPopulationManager *)gEntList.FindEntityByClassname( nullptr, "info_populator" );
 	if ( !manager )
 	{
 		Msg( "No Population Manager found in the map\n" );
@@ -236,7 +236,7 @@ END_DATADESC()
 LINK_ENTITY_TO_CLASS( info_populator, CPopulationManager );
 PRECACHE_REGISTER( info_populator );
 
-CPopulationManager *g_pPopulationManager = NULL;
+CPopulationManager *g_pPopulationManager = nullptr;
 
 // initialized to zero (1st wave), and not reset unless game won or map change event received.
 int CPopulationManager::m_checkpointWaveIndex = 0;
@@ -259,7 +259,7 @@ CPopulationManager::CPopulationManager( void )
 	m_nStartingCurrency = 0;
 	m_nLobbyBonusCurrency = 0;
 	m_canBotsAttackWhileInSpawnRoom = true;
-	m_pTemplates = NULL;
+	m_pTemplates = nullptr;
 	m_isRestoringCheckpoint = false;
 	m_nRespawnWaveTime = 10;
 	m_bFixedRespawnWaveTime = false;
@@ -279,7 +279,7 @@ CPopulationManager::CPopulationManager( void )
 	g_pPopulationManager = this;
 	m_pMVMStats = MannVsMachineStats_GetInstance();
 
-	m_pKvpMvMMapCycle = NULL;
+	m_pKvpMvMMapCycle = nullptr;
 	
 	ListenForGameEvent( "pve_win_panel" );
 
@@ -294,7 +294,7 @@ CPopulationManager::CPopulationManager( void )
 	m_bShouldResetFlag = false;
 
 	m_bBonusRound = false;
-	m_hBonusBoss = NULL;
+	m_hBonusBoss = nullptr;
 
 	m_nRespecsAwarded = 0;
 	m_nRespecsAwardedInWave = 0;
@@ -317,10 +317,10 @@ CPopulationManager::~CPopulationManager()
 	if ( m_pTemplates )
 	{
 		m_pTemplates->deleteThis();
-		m_pTemplates = NULL;
+		m_pTemplates = nullptr;
 	}
 
-	g_pPopulationManager = NULL;
+	g_pPopulationManager = nullptr;
 }
 
 //-------------------------------------------------------------------------
@@ -369,7 +369,7 @@ void CPopulationManager::Reset( void )
 //-------------------------------------------------------------------------
 bool CPopulationManager::Initialize( void )
 {
-	if ( ( TheNavMesh == NULL ) || ( TheNavMesh->GetNavAreaCount() <= 0 ) )
+	if ( ( TheNavMesh == nullptr ) || ( TheNavMesh->GetNavAreaCount() <= 0 ) )
 	{
 		Warning( "No Nav Mesh CPopulationManager::Initialize for %s\n", m_popfileFull );
 		return false;
@@ -904,8 +904,8 @@ bool CPopulationManager::LoadMvMMission ( KeyValues *pNextMission )
 	if ( !pNextMission )
 		return false;
 
-	const char * pNextMap = pNextMission->GetString( "map", NULL );
-	const char * pNextPopfile = pNextMission->GetString( "popfile", NULL );
+	const char * pNextMap = pNextMission->GetString( "map", nullptr );
+	const char * pNextPopfile = pNextMission->GetString( "popfile", nullptr );
 
 	if ( pNextMap && pNextPopfile )
 	{
@@ -913,7 +913,7 @@ bool CPopulationManager::LoadMvMMission ( KeyValues *pNextMission )
 		Q_snprintf( szPopFileName, sizeof( szPopFileName ), MVM_POP_FILE_PATH "/%s.pop", pNextPopfile );
 		if ( g_pFullFileSystem->FileExists( szPopFileName, "MOD" ) && HaveMap( pNextMap ) )
 		{
-			engine->ChangeLevel( pNextMap, NULL );
+			engine->ChangeLevel( pNextMap, nullptr );
 			TFGameRules()->SetNextMvMPopfile( pNextPopfile );
 			return true;
 		}
@@ -990,7 +990,7 @@ void CPopulationManager::StartCurrentWave( void )
 CWave * CPopulationManager::GetCurrentWave( void )
 {
 	if ( !m_bIsInitialized || m_waveVector.Count() == 0 )
-		return NULL;
+		return nullptr;
 
 	// Wrap for Infinite MVM
 	if ( IsInEndlessWaves() )
@@ -1002,7 +1002,7 @@ CWave * CPopulationManager::GetCurrentWave( void )
 		return m_waveVector[m_iCurrentWaveIndex];
 	}
 	
-	return NULL;
+	return nullptr;
 }
 
 //-------------------------------------------------------------------------
@@ -1106,7 +1106,7 @@ void CPopulationManager::WaveEnd( bool bSuccess )
 			if ( m_hBonusBoss )
 			{
 				UTIL_Remove( m_hBonusBoss );
-				m_hBonusBoss = NULL;
+				m_hBonusBoss = nullptr;
 			}
 			m_bBonusRound = false;
 		}
@@ -1195,7 +1195,7 @@ void CPopulationManager::SetCheckpoint( int waveNumber )
 	{
 		// Get this players check point
 		CheckpointSnapshotInfo *snapshot = FindCheckpointSnapshot( m_playerUpgrades[i]->m_steamId );
-		if ( snapshot == NULL )
+		if ( snapshot == nullptr )
 		{
 			// New SnapshotInfo, save the player id
 			snapshot = new CheckpointSnapshotInfo;
@@ -1305,7 +1305,7 @@ CUtlVector< CUpgradeInfo > *CPopulationManager::GetPlayerUpgradeHistory ( CTFPla
 	PlayerUpgradeHistory *history = FindOrAddPlayerUpgradeHistory ( player );
 
 	if ( !history )
-		return NULL;
+		return nullptr;
 
 	return &(history->m_upgradeVector);
 }
@@ -1668,7 +1668,7 @@ void CPopulationManager::EndlessParseBotUpgrades ()
 		return;
 	}
 
-	for ( KeyValues *pData = pKV->GetFirstSubKey(); pData != NULL; pData = pData->GetNextKey() )
+	for ( KeyValues *pData = pKV->GetFirstSubKey(); pData != nullptr; pData = pData->GetNextKey() )
 	{
 		const char *pszAttrib = pData->GetString( "attribute" );
 		int iAttribIndex = 0;
@@ -1900,7 +1900,7 @@ bool CPopulationManager::IsValidPopfile( CUtlString fullPath )
 	if ( !values->LoadFromFile( filesystem, pszFullPath, "GAME" ) )
 		return false;
 
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -1949,7 +1949,7 @@ bool CPopulationManager::Parse( void )
 	if ( m_pTemplates )
 	{
 		m_pTemplates->deleteThis();
-		m_pTemplates = NULL;
+		m_pTemplates = nullptr;
 	}
 
 	// find templates first
@@ -1960,7 +1960,7 @@ bool CPopulationManager::Parse( void )
 		m_pTemplates = pTemplates->MakeCopy();
 	}
 
-	for ( KeyValues *data = values->GetFirstSubKey(); data != NULL; data = data->GetNextKey() )
+	for ( KeyValues *data = values->GetFirstSubKey(); data != nullptr; data = data->GetNextKey() )
 	{
 		const char *name = data->GetName();
 
@@ -2127,7 +2127,7 @@ CPopulationManager::CheckpointSnapshotInfo *CPopulationManager::FindCheckpointSn
 {
 	CSteamID steamId;
 	if (!player->GetSteamID( &steamId ))
-		return NULL;
+		return nullptr;
 
 	return FindCheckpointSnapshot( steamId );
 }
@@ -2145,7 +2145,7 @@ CPopulationManager::CheckpointSnapshotInfo *CPopulationManager::FindCheckpointSn
 			return snapshot;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 // ----------------------------------------------------------------------------------
@@ -2157,7 +2157,7 @@ CPopulationManager::PlayerUpgradeHistory *CPopulationManager::FindOrAddPlayerUpg
 	if (!player->GetSteamID( &steamId ))
 	{
 		Log( "MvM : Unable to Find SteamID for player %s, unable to locate their upgrade history!", player->GetPlayerName() );
-		return NULL;
+		return nullptr;
 	}
 
 	return FindOrAddPlayerUpgradeHistory( steamId );
@@ -2570,7 +2570,7 @@ bool CPopulationManager::HasEventChangeAttributes( const char* pszEventName ) co
 	{
 		CTFPlayer *player = ToTFPlayer( UTIL_PlayerByIndex( i ) );
 
-		if ( player == NULL )
+		if ( player == nullptr )
 			continue;
 
 		if ( FNullEnt( player->edict() ) )

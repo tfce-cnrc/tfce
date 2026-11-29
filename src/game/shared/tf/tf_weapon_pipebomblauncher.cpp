@@ -601,7 +601,7 @@ bool CTFPipebombLauncher::ModifyPipebombsInView( int iEffect )
 		vecToTarget.NormalizeInPlace();
 
 		Vector vecPlayerForward;
-		AngleVectors( pPlayer->EyeAngles(), &vecPlayerForward, NULL, NULL );
+		AngleVectors( pPlayer->EyeAngles(), &vecPlayerForward, nullptr, nullptr );
 		vecPlayerForward.NormalizeInPlace();
 
 		bool bArmed = pTemp->IsArmed();

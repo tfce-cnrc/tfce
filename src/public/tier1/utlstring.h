@@ -76,7 +76,7 @@ public:
 		// Move the string pointer from the source to this -- be sure to
 		// zero out the source to avoid double frees.
 		m_pString = rhs.m_pString;
-		rhs.m_pString = 0;
+		rhs.m_pString = nullptr;
 	}
 	// Move assignment operator:
 	CUtlString& operator=( CUtlString&& rhs )
@@ -85,7 +85,7 @@ public:
 		// zero out the source to avoid double frees.  SetPtr will free our existing
 		// value if needed.
 		SetPtr( rhs.m_pString );
-		rhs.m_pString = 0;
+		rhs.m_pString = nullptr;
 		return *this;
 	}
 
@@ -186,7 +186,7 @@ public:
 	char operator[]( int i ) const;
 
 	// is valid?
-	bool IsValid() const { return m_pString != NULL; }
+	bool IsValid() const { return m_pString != nullptr; }
 
 #if ! defined(SWIG)
 	// Don't let SWIG see the PRINTF_FORMAT_STRING attribute or it will complain.
@@ -222,7 +222,7 @@ public:
 	CUtlString Remove( char const *pTextToRemove, bool bCaseSensitive = false ) const;
 
 	// Get this string as an absolute path (calls right through to V_MakeAbsolutePath).
-	CUtlString AbsPath( const char *pStartingDir=NULL ) const;	
+	CUtlString AbsPath( const char *pStartingDir=nullptr ) const;	
 
 	// Gets the filename (everything except the path.. c:\a\b\c\somefile.txt -> somefile.txt).
 	CUtlString UnqualifiedFilename() const;
@@ -297,24 +297,24 @@ inline bool operator!=( const CUtlString &utlString, const char *pString )
 // Inline methods
 //-----------------------------------------------------------------------------
 inline CUtlString::CUtlString()
-: m_pString( NULL )
+: m_pString( nullptr )
 {
 }
 
 inline CUtlString::CUtlString( const char *pString )
-: m_pString( NULL )
+: m_pString( nullptr )
 {
 	Set( pString );
 }
 
 inline CUtlString::CUtlString( const char *pString, int length )
-: m_pString( NULL )
+: m_pString( nullptr )
 {
 	SetDirect( pString, length );
 }
 
 inline CUtlString::CUtlString( const CUtlString& string )
-: m_pString( NULL )
+: m_pString( nullptr )
 {
 	Set( string.Get() );
 }
@@ -431,10 +431,10 @@ template < typename T = char >
 class CUtlConstStringBase
 {
 public:
-	CUtlConstStringBase() : m_pString( NULL ) {}
-	explicit CUtlConstStringBase( const T *pString ) : m_pString( NULL ) { Set( pString ); }
-	CUtlConstStringBase( const CUtlConstStringBase& src ) : m_pString( NULL ) { Set( src.m_pString ); }
-	~CUtlConstStringBase() { Set( NULL ); }
+	CUtlConstStringBase() : m_pString( nullptr ) {}
+	explicit CUtlConstStringBase( const T *pString ) : m_pString( nullptr ) { Set( pString ); }
+	CUtlConstStringBase( const CUtlConstStringBase& src ) : m_pString( nullptr ) { Set( src.m_pString ); }
+	~CUtlConstStringBase() { Set( nullptr ); }
 
 	void Set( const T *pValue );
 	void Clear() { Set( NULL ); }
@@ -442,7 +442,7 @@ public:
 	const T *Get() const { return m_pString ? m_pString : StringFuncs<T>::EmptyString(); }
 	operator const T*() const { return m_pString ? m_pString : StringFuncs<T>::EmptyString(); }
 
-	bool IsEmpty() const { return m_pString == NULL; } // Note: empty strings are never stored by Set
+	bool IsEmpty() const { return m_pString == nullptr; } // Note: empty strings are never stored by Set
 
 	int Compare( const T *rhs ) const;
 
@@ -477,7 +477,7 @@ void CUtlConstStringBase<T>::Set( const T *pValue )
 	if ( pValue != m_pString )
 	{
 		free( ( void* ) m_pString );
-		m_pString = pValue && pValue[0] ? StringFuncs<T>::Duplicate( pValue ) : NULL;
+		m_pString = pValue && pValue[0] ? StringFuncs<T>::Duplicate( pValue ) : nullptr;
 	}
 }
 
@@ -570,7 +570,7 @@ public:
 		Assert(!m_data.HasError());
 
 		if ( !IsValid() || ( Capacity() == 0 ) ) 
-			return NULL;
+			return nullptr;
 
 		return m_data.Access(); 
 	}
@@ -672,7 +672,7 @@ public:
 	char *AccessNoAssert() 
 	{
 		if ( !IsValid() ) 
-			return NULL;
+			return nullptr;
 		return m_data.Access(); 
 	}
 
@@ -686,7 +686,7 @@ private:
 	// nChars is the number of characters you want, NOT including the null
 	char *PrepareBuffer( size_t nChars, bool bCopyOld = false, size_t nMinCapacity = 0 )
 	{
-		char *pszString = NULL;
+		char *pszString = nullptr;
 		size_t nCapacity = m_data.Capacity();
 		if ( ( nChars <= nCapacity ) && ( nMinCapacity <= nCapacity ) )
 		{
@@ -703,7 +703,7 @@ private:
 		}
 
 		if ( HasError() )
-			return NULL;
+			return nullptr;
 
 		// Need to actually adjust the capacity
 		return InternalPrepareBuffer( nChars, bCopyOld, Max( nChars, nMinCapacity ) );
@@ -786,7 +786,7 @@ private:
 				return;
 
 			FreeHeap();
-			Heap.m_pchString = NULL;
+			Heap.m_pchString = nullptr;
 
 			Construct();
 		}
@@ -820,7 +820,7 @@ private:
 			{
 				nLen = 0;
 				nCapacity = 0;
-				return NULL;
+				return nullptr;
 			}
 
 			nLen = Heap.m_nLength;
@@ -939,7 +939,7 @@ inline CUtlStringBuilder::~CUtlStringBuilder()
 //-----------------------------------------------------------------------------
 inline bool CUtlStringBuilder::EnsureCapacity( size_t nLength )
 {
-	return PrepareBuffer( Length(), true, nLength ) != NULL;
+	return PrepareBuffer( Length(), true, nLength ) != nullptr;
 }
 
 
@@ -1209,7 +1209,7 @@ inline size_t CUtlStringBuilder::VFormat( const char *pFormat, va_list args )
     // Scope ReuseArgs.
     {
         CReuseVaList ReuseArgs( args );
-        len = vsnprintf( NULL, 0, pFormat, ReuseArgs.m_ReuseList );
+        len = vsnprintf( nullptr, 0, pFormat, ReuseArgs.m_ReuseList );
     }
 #endif
 	if ( len > 0 )
@@ -1265,7 +1265,7 @@ inline size_t CUtlStringBuilder::VAppendFormat( const char *pFormat, va_list arg
     // Scope ReuseArgs.
     {
         CReuseVaList ReuseArgs( args );
-        len = vsnprintf( NULL, 0, pFormat, ReuseArgs.m_ReuseList );
+        len = vsnprintf( nullptr, 0, pFormat, ReuseArgs.m_ReuseList );
     }
 #endif
 	size_t nOldLen = Length();

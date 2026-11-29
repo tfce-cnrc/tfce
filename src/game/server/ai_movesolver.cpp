@@ -114,7 +114,7 @@ bool CAI_MoveSolver::Solve( const AI_MoveSuggestion_t *pSuggestions, int nSugges
 		AI_MoveSuggestion_t *pHighSuggestion;
 	};
 
-	Solution_t 	solutions[NUM_SOLUTIONS]	= { { 0, 0, NULL } };
+	Solution_t 	solutions[NUM_SOLUTIONS]	= { { 0, 0, nullptr } };
 
 	//---------------------------------
 
@@ -267,7 +267,7 @@ bool CAI_MoveSolver::HaveRegulationForObstacle( CBaseEntity *pEntity)
 {
    for ( int i = 0; i < m_Regulations.Count(); ++i )
    {
-      if ( m_Regulations[i].hObstacleEntity != NULL &&
+      if ( m_Regulations[i].hObstacleEntity != nullptr &&
            pEntity == m_Regulations[i].hObstacleEntity.Get() )
       {
          return true;

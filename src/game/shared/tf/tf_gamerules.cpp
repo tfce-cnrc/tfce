@@ -1015,13 +1015,13 @@ void CTFGameRulesProxy::InputSetRedKothClockActive( inputdata_t &inputdata )
 		CTeamRoundTimer *pTimer = TFGameRules()->GetKothTeamTimer( TF_TEAM_BLUE );
 		if ( pTimer )
 		{
-			pTimer->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+			pTimer->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 		}
 
 		pTimer = TFGameRules()->GetKothTeamTimer( TF_TEAM_RED );
 		if ( pTimer )
 		{
-			pTimer->AcceptInput( "Resume", NULL, NULL, sVariant, 0 );
+			pTimer->AcceptInput( "Resume", nullptr, nullptr, sVariant, 0 );
 		}
 	}
 }
@@ -1048,13 +1048,13 @@ void CTFGameRulesProxy::InputSetBlueKothClockActive( inputdata_t &inputdata )
 		CTeamRoundTimer *pTimer = TFGameRules()->GetKothTeamTimer( TF_TEAM_BLUE );
 		if ( pTimer )
 		{
-			pTimer->AcceptInput( "Resume", NULL, NULL, sVariant, 0 );
+			pTimer->AcceptInput( "Resume", nullptr, nullptr, sVariant, 0 );
 		}
 
 		pTimer = TFGameRules()->GetKothTeamTimer( TF_TEAM_RED );
 		if ( pTimer )
 		{
-			pTimer->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+			pTimer->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 		}
 	}
 }
@@ -1065,11 +1065,11 @@ void CTFGameRulesProxy::InputSetBlueKothClockActive( inputdata_t &inputdata )
 void CTFGameRulesProxy::InputSetRequiredObserverTarget( inputdata_t &inputdata )
 {
 	const char *pszEntName = inputdata.value.String();
-	CBaseEntity *pEnt = NULL;
+	CBaseEntity *pEnt = nullptr;
 
 	if ( pszEntName && pszEntName[0] )
 	{
-		pEnt = gEntList.FindEntityByName( NULL, pszEntName );
+		pEnt = gEntList.FindEntityByName( nullptr, pszEntName );
 	}
 
 	TFGameRules()->SetRequiredObserverTarget( pEnt );
@@ -1549,7 +1549,7 @@ bool CTFGameRules::IsCommunityGameMode( void ) const
 //-----------------------------------------------------------------------------
 bool CTFGameRules::IsAttackDefenseMode( void )
 {
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	bool bRetVal = !HasMultipleTrains() && ( tf_gamemode_payload.GetBool() || ( pMaster && ( pMaster->PlayingMiniRounds() || pMaster->ShouldSwitchTeamsOnRoundWin() ) ) );
 
 	tf_attack_defend_map.SetValue( bRetVal );
@@ -2010,10 +2010,10 @@ CTFGameRules::CTFGameRules()
 
 	m_bOvertimeAllowedForCTF = true;
 
-	m_redPayloadToPush = NULL;
-	m_bluePayloadToPush = NULL;
-	m_redPayloadToBlock = NULL;
-	m_bluePayloadToBlock = NULL;
+	m_redPayloadToPush = nullptr;
+	m_bluePayloadToPush = nullptr;
+	m_redPayloadToBlock = nullptr;
+	m_bluePayloadToBlock = nullptr;
 
 	SetCTFCaptureBonusTime( -1 );
 
@@ -2032,7 +2032,7 @@ CTFGameRules::CTFGameRules()
 	m_flTimeToStopImbalanceMeasures = 0.f;
 	m_bPowerupImbalanceMeasuresRunning = false;
 
-	m_hRequiredObserverTarget = NULL;
+	m_hRequiredObserverTarget = nullptr;
 	m_bStopWatchWinner.Set( false );
 
 #else // GAME_DLL
@@ -2115,9 +2115,9 @@ CTFGameRules::CTFGameRules()
 
 	m_flCapturePointEnableTime = 0.0f;
 
-	m_itHandle = 0;
+	m_itHandle = nullptr;
 
-	m_hBirthdayPlayer = NULL;
+	m_hBirthdayPlayer = nullptr;
 
 	m_nBossHealth = 0;
 	m_nMaxBossHealth = 0;
@@ -2139,7 +2139,7 @@ CTFGameRules::CTFGameRules()
 
 	m_flCheckPlayersConnectingTime = 0;
 
-	m_pUpgrades = NULL;
+	m_pUpgrades = nullptr;
 
 	// Determine if a halloween event map is active
 	// Map active always turns on Halloween
@@ -2221,7 +2221,7 @@ void CTFGameRules::LevelInitPostEntity( void )
 
 #ifdef GAME_DLL
 	// Refind our proxy, because we might have had it deleted due to a mapmaker placed one
-	m_hGamerulesProxy = dynamic_cast<CTFGameRulesProxy*>( gEntList.FindEntityByClassname( NULL, "tf_gamerules" ) );
+	m_hGamerulesProxy = dynamic_cast<CTFGameRulesProxy*>( gEntList.FindEntityByClassname( nullptr, "tf_gamerules" ) );
 
 	// Halloween
 	// Flush Halloween Gift Location and grab locations if applicable.  NonHalloween maps will have these as zero
@@ -2520,7 +2520,7 @@ void CTFGameRules::RemoveAllProjectilesAndBuildings( bool bExplodeBuildings /*= 
 //-----------------------------------------------------------------------------
 bool CTFGameRules::CanChangelevelBecauseOfTimeLimit( void )
 {
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 
 	// we only want to deny a map change triggered by mp_timelimit if we're not forcing a map reset,
 	// we're playing mini-rounds, and the master says we need to play all of them before changing (for maps like Dustbowl)
@@ -2654,10 +2654,10 @@ void CTFGameRules::Activate()
 	m_bPlayingRobotDestructionMode.Set( false );
 	m_bPowerupMode.Set( false );
 
-	m_redPayloadToPush = NULL;
-	m_bluePayloadToPush = NULL;
-	m_redPayloadToBlock = NULL;
-	m_bluePayloadToBlock = NULL;
+	m_redPayloadToPush = nullptr;
+	m_bluePayloadToPush = nullptr;
+	m_redPayloadToBlock = nullptr;
+	m_bluePayloadToBlock = nullptr;
 	
 	m_zombieMobTimer.Invalidate();
 	m_zombiesLeftToSpawn = 0;
@@ -2668,9 +2668,9 @@ void CTFGameRules::Activate()
 
 	m_nMapHolidayType.Set( kHoliday_None );
 
-	CArenaLogic *pArenaLogic = dynamic_cast< CArenaLogic * > (gEntList.FindEntityByClassname( NULL, "tf_logic_arena" ) );
+	CArenaLogic *pArenaLogic = dynamic_cast< CArenaLogic * > (gEntList.FindEntityByClassname( nullptr, "tf_logic_arena" ) );
 
-	if ( pArenaLogic != NULL )
+	if ( pArenaLogic != nullptr )
 	{
 		m_hArenaEntity = pArenaLogic;
 
@@ -2696,8 +2696,8 @@ void CTFGameRules::Activate()
 		tf_gamemode_tc.SetValue( 1 );
 	}
 	
-	CMannVsMachineLogic *pMannVsMachineLogic = dynamic_cast< CMannVsMachineLogic * >( gEntList.FindEntityByClassname( NULL, "tf_logic_mann_vs_machine" ) );
-	CTeamTrainWatcher *pTrainWatch = dynamic_cast<CTeamTrainWatcher*> ( gEntList.FindEntityByClassname( NULL, "team_train_watcher" ) );
+	CMannVsMachineLogic *pMannVsMachineLogic = dynamic_cast< CMannVsMachineLogic * >( gEntList.FindEntityByClassname( nullptr, "tf_logic_mann_vs_machine" ) );
+	CTeamTrainWatcher *pTrainWatch = dynamic_cast<CTeamTrainWatcher*> ( gEntList.FindEntityByClassname( nullptr, "team_train_watcher" ) );
 	bool bFlag = ICaptureFlagAutoList::AutoList().Count() > 0;
 	if ( CTFRobotDestructionLogic::GetRobotDestructionLogic() )
 	{
@@ -2735,8 +2735,8 @@ void CTFGameRules::Activate()
 		m_nGameType.Set( TF_GAMETYPE_ESCORT );
 		tf_gamemode_payload.SetValue( 1 );
 		
-		CMultipleEscort *pMultipleEscort = dynamic_cast<CMultipleEscort*> ( gEntList.FindEntityByClassname( NULL, "tf_logic_multiple_escort" ) );
-		SetMultipleTrains( pMultipleEscort != NULL );
+		CMultipleEscort *pMultipleEscort = dynamic_cast<CMultipleEscort*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_multiple_escort" ) );
+		SetMultipleTrains( pMultipleEscort != nullptr );
 	}
 	else if ( g_hControlPointMasters.Count() && m_nGameType != TF_GAMETYPE_ARENA ) // We have cap points in arena but we're not CP
 	{
@@ -2745,8 +2745,8 @@ void CTFGameRules::Activate()
 	}
 	
 	// the game is in training mode if this entity is found
-	m_hTrainingModeLogic = dynamic_cast< CTrainingModeLogic * > ( gEntList.FindEntityByClassname( NULL, "tf_logic_training_mode" ) );
-	if ( NULL != m_hTrainingModeLogic )
+	m_hTrainingModeLogic = dynamic_cast< CTrainingModeLogic * > ( gEntList.FindEntityByClassname( nullptr, "tf_logic_training_mode" ) );
+	if ( nullptr != m_hTrainingModeLogic )
 	{
 		m_bIsInTraining.Set( true );
 		m_bAllowTrainingAchievements.Set( false );
@@ -2757,35 +2757,35 @@ void CTFGameRules::Activate()
 
 	m_bIsInItemTestingMode.Set( false );
 
-	CKothLogic *pKoth = dynamic_cast<CKothLogic*> ( gEntList.FindEntityByClassname( NULL, "tf_logic_koth" ) );
+	CKothLogic *pKoth = dynamic_cast<CKothLogic*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_koth" ) );
 	if ( pKoth )
 	{
 		m_bPlayingKoth.Set( true );
 	}
 
-	CMedievalLogic *pMedieval = dynamic_cast<CMedievalLogic*> ( gEntList.FindEntityByClassname( NULL, "tf_logic_medieval" ) );
+	CMedievalLogic *pMedieval = dynamic_cast<CMedievalLogic*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_medieval" ) );
 	if ( pMedieval || tf_medieval.GetBool() )
 	{
 		m_bPlayingMedieval.Set( true );
 	}
 
-	CHybridMap_CTF_CP *pHybridMap_CTF_CP = dynamic_cast<CHybridMap_CTF_CP*> ( gEntList.FindEntityByClassname( NULL, "tf_logic_hybrid_ctf_cp" ) );
+	CHybridMap_CTF_CP *pHybridMap_CTF_CP = dynamic_cast<CHybridMap_CTF_CP*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_hybrid_ctf_cp" ) );
 	if ( pHybridMap_CTF_CP )
 	{
 		m_bPlayingHybrid_CTF_CP.Set( true );
 	}
 
-	CTFHolidayEntity *pHolidayEntity = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( NULL, "tf_logic_holiday" ) );
+	CTFHolidayEntity *pHolidayEntity = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_holiday" ) );
 	if ( pHolidayEntity )
 	{
 		m_nMapHolidayType.Set( pHolidayEntity->GetHolidayType() );
 	}
 
 	// bot roster
-	m_hBlueBotRoster = NULL;
-	m_hRedBotRoster = NULL;
-	CHandle<CTFBotRoster> hBotRoster = dynamic_cast< CTFBotRoster* >( gEntList.FindEntityByClassname( NULL, "bot_roster" ) );
-	while ( hBotRoster != NULL )
+	m_hBlueBotRoster = nullptr;
+	m_hRedBotRoster = nullptr;
+	CHandle<CTFBotRoster> hBotRoster = dynamic_cast< CTFBotRoster* >( gEntList.FindEntityByClassname( nullptr, "bot_roster" ) );
+	while ( hBotRoster != nullptr )
 	{
 		if ( FStrEq( hBotRoster->m_teamName.ToCStr(), "blue" ) )
 		{
@@ -2797,11 +2797,11 @@ void CTFGameRules::Activate()
 		}
 		else
 		{
-			if ( m_hBlueBotRoster == NULL )
+			if ( m_hBlueBotRoster == nullptr )
 			{
 				m_hBlueBotRoster = hBotRoster;
 			}
-			if ( m_hRedBotRoster == NULL )
+			if ( m_hRedBotRoster == nullptr )
 			{
 				m_hRedBotRoster = hBotRoster;
 			}
@@ -2809,8 +2809,8 @@ void CTFGameRules::Activate()
 		hBotRoster = dynamic_cast< CTFBotRoster* >( gEntList.FindEntityByClassname( hBotRoster, "bot_roster" ) );
 	}
 
-	CHandle<CCPTimerLogic> hCPTimer = dynamic_cast< CCPTimerLogic* >( gEntList.FindEntityByClassname( NULL, "tf_logic_cp_timer" ) );
-	while ( hCPTimer != NULL )
+	CHandle<CCPTimerLogic> hCPTimer = dynamic_cast< CCPTimerLogic* >( gEntList.FindEntityByClassname( nullptr, "tf_logic_cp_timer" ) );
+	while ( hCPTimer != nullptr )
 	{
 		m_CPTimerEnts.AddToTail( hCPTimer );
 		hCPTimer = dynamic_cast< CCPTimerLogic* >( gEntList.FindEntityByClassname( hCPTimer, "tf_logic_cp_timer" ) );
@@ -2847,7 +2847,7 @@ void CTFGameRules::Activate()
 		mp_tournament.SetValue( false );
 	}
 
-	if ( GameModeUsesUpgrades() && g_pPopulationManager == NULL )
+	if ( GameModeUsesUpgrades() && g_pPopulationManager == nullptr )
 	{
 		(CPopulationManager *)CreateEntityByName( "info_populator" );
 	}
@@ -2857,7 +2857,7 @@ void CTFGameRules::Activate()
 		tf_gamemode_misc.SetValue( 1 );
 	}
 
-	CLogicMannPower *pLogicMannPower = dynamic_cast< CLogicMannPower* > ( gEntList.FindEntityByClassname( NULL, "tf_logic_mannpower" ) );
+	CLogicMannPower *pLogicMannPower = dynamic_cast< CLogicMannPower* > ( gEntList.FindEntityByClassname( nullptr, "tf_logic_mannpower" ) );
 	tf_powerup_mode.SetValue( pLogicMannPower ? 1 : 0 );
 
 	if ( !IsInTraining() && IsHolidayActive( kHoliday_Soldier ) )
@@ -3186,15 +3186,15 @@ void CTFGameRules::SetupOnRoundStart( void )
 
 	SetOvertime( false );
 
-	m_hRedKothTimer.Set( NULL );
-	m_hBlueKothTimer.Set( NULL );
+	m_hRedKothTimer.Set( nullptr );
+	m_hBlueKothTimer.Set( nullptr );
 
 	// Let all entities know that a new round is starting
 	CBaseEntity *pEnt = gEntList.FirstEnt();
 	while( pEnt )
 	{
 		variant_t emptyVariant;
-		pEnt->AcceptInput( "RoundSpawn", NULL, NULL, emptyVariant, 0 );
+		pEnt->AcceptInput( "RoundSpawn", nullptr, nullptr, emptyVariant, 0 );
 
 		pEnt = gEntList.NextEnt( pEnt );
 	}
@@ -3208,7 +3208,7 @@ void CTFGameRules::SetupOnRoundStart( void )
 	while( pEnt )
 	{
 		variant_t emptyVariant;
-		pEnt->AcceptInput( "RoundActivate", NULL, NULL, emptyVariant, 0 );
+		pEnt->AcceptInput( "RoundActivate", nullptr, nullptr, emptyVariant, 0 );
 
 		pEnt = gEntList.NextEnt( pEnt );
 	}
@@ -3248,8 +3248,8 @@ void CTFGameRules::SetupOnRoundStart( void )
 	m_zombieMobTimer.Invalidate();
 	m_zombiesLeftToSpawn = 0;
 
-	SetIT( NULL );
-	SetBirthdayPlayer( NULL );
+	SetIT( nullptr );
+	SetBirthdayPlayer( nullptr );
 
 	if ( g_pMonsterResource )
 	{
@@ -3264,10 +3264,10 @@ void CTFGameRules::SetupOnRoundStart( void )
 		}
 	}
 
-	m_redPayloadToPush = NULL;
-	m_bluePayloadToPush = NULL;
-	m_redPayloadToBlock = NULL;
-	m_bluePayloadToBlock = NULL;
+	m_redPayloadToPush = nullptr;
+	m_bluePayloadToPush = nullptr;
+	m_redPayloadToBlock = nullptr;
+	m_bluePayloadToBlock = nullptr;
 
 	// Tell the clients to recalculate the holiday
 	IGameEvent *event = gameeventmanager->CreateEvent( "recalculate_holidays" );
@@ -3294,7 +3294,7 @@ void CTFGameRules::SetupOnRoundStart( void )
 		SpawnRunes();
 	}
 
-	m_hHolidayLogic = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( NULL, "tf_logic_holiday" ) );
+	m_hHolidayLogic = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_holiday" ) );
 	if ( m_hHolidayLogic.IsValid() )
 	{
 		m_hHolidayLogic->ResetWinner();
@@ -3403,15 +3403,15 @@ void CTFGameRules::StopWatchShouldBeTimedWin_Calculate( void )
 		CTeamRoundTimer *pStopWatch = dynamic_cast< CTeamRoundTimer* >( UTIL_EntityByIndex( iStopWatchTimer ) );
 		if ( pStopWatch && !pStopWatch->IsWatchingTimeStamps() )
 		{
-			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+			CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 
-			if ( pMaster == NULL )
+			if ( pMaster == nullptr )
 				return;
 
 			int iNumPoints = pMaster->GetNumPoints();
 
-			CTFTeam *pAttacker = NULL;
-			CTFTeam *pDefender = NULL;
+			CTFTeam *pAttacker = nullptr;
+			CTFTeam *pDefender = nullptr;
 
 			for ( int i = LAST_SHARED_TEAM+1; i < GetNumberOfTeams(); i++ )
 			{
@@ -3431,7 +3431,7 @@ void CTFGameRules::StopWatchShouldBeTimedWin_Calculate( void )
 				}
 			}
 
-			if ( pAttacker == NULL || pDefender == NULL )
+			if ( pAttacker == nullptr || pDefender == nullptr )
 				return;
 
 			m_bStopWatchShouldBeTimedWin = ( pDefender->GetScore() == iNumPoints );
@@ -3456,15 +3456,15 @@ void CTFGameRules::StopWatchModeThink( void )
 	if ( IsInTournamentMode() == false || IsInStopWatch() == false )
 		return;
 
-	if ( GetStopWatchTimer() == NULL )
+	if ( GetStopWatchTimer() == nullptr )
 		return;
 
 	CTeamRoundTimer *pTimer = GetStopWatchTimer();
 
 	bool bWatchingCaps = pTimer->IsWatchingTimeStamps();
 	
-	CTFTeam *pAttacker = NULL;
-	CTFTeam *pDefender = NULL;
+	CTFTeam *pAttacker = nullptr;
+	CTFTeam *pDefender = nullptr;
 
 	for ( int i = LAST_SHARED_TEAM+1; i < GetNumberOfTeams(); i++ )
 	{
@@ -3484,7 +3484,7 @@ void CTFGameRules::StopWatchModeThink( void )
 		}
 	}
 
-	if ( pAttacker == NULL || pDefender == NULL )
+	if ( pAttacker == nullptr || pDefender == nullptr )
 		return;
 
 	m_bStopWatchWinner.Set( false );
@@ -3513,7 +3513,7 @@ void CTFGameRules::StopWatchModeThink( void )
 			if ( pTimer->IsTimerPaused() == false )
 			{
 				variant_t sVariant;
-				pTimer->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+				pTimer->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 			}
 
 			m_nStopWatchState.Set( STOPWATCH_OVERTIME );
@@ -3542,7 +3542,7 @@ void CTFGameRules::StopWatchModeThink( void )
 	if ( m_bStopWatchWinner == true )
 	{
 		UTIL_Remove( pTimer	);
-		m_hStopWatchTimer = NULL;
+		m_hStopWatchTimer = nullptr;
 		m_flStopWatchTotalTime = -1.0f;
 		m_bStopWatch = false;
 		m_nStopWatchState.Set( STOPWATCH_CAPTURE_TIME_NOT_SET );
@@ -3596,7 +3596,7 @@ void CTFGameRules::ManageStopwatchTimer( bool bInSetup )
 
 	if ( IsInStopWatch() == true )
 	{
-		if ( m_hStopWatchTimer == NULL )
+		if ( m_hStopWatchTimer == nullptr )
 		{
 			variant_t sVariant;
 			CTeamRoundTimer *pStopWatch = (CTeamRoundTimer*)CBaseEntity::CreateNoSpawn( "team_round_timer", vec3_origin, vec3_angle );
@@ -3611,7 +3611,7 @@ void CTFGameRules::ManageStopwatchTimer( bool bInSetup )
 				pStopWatch->SetCaptureWatchState( true );
 				DispatchSpawn( pStopWatch );
 			
-				pStopWatch->AcceptInput( "Enable", NULL, NULL, sVariant, 0 );
+				pStopWatch->AcceptInput( "Enable", nullptr, nullptr, sVariant, 0 );
 			}
 			else
 			{
@@ -3620,14 +3620,14 @@ void CTFGameRules::ManageStopwatchTimer( bool bInSetup )
 				
 
 				sVariant.SetInt( m_flStopWatchTotalTime );
-				pStopWatch->AcceptInput( "Enable", NULL, NULL, sVariant, 0 );
-				pStopWatch->AcceptInput( "SetTime", NULL, NULL, sVariant, 0 );
+				pStopWatch->AcceptInput( "Enable", nullptr, nullptr, sVariant, 0 );
+				pStopWatch->AcceptInput( "SetTime", nullptr, nullptr, sVariant, 0 );
 				pStopWatch->SetAutoCountdown( true );
 			}
 
 			if ( bInSetup == true )
 			{
-				pStopWatch->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+				pStopWatch->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 			}
 
 			ObjectiveResource()->SetStopWatchTimer( pStopWatch );
@@ -3637,12 +3637,12 @@ void CTFGameRules::ManageStopwatchTimer( bool bInSetup )
 			if ( bInSetup == false )
 			{
 				variant_t sVariant;
-				m_hStopWatchTimer->AcceptInput( "Resume", NULL, NULL, sVariant, 0 );
+				m_hStopWatchTimer->AcceptInput( "Resume", nullptr, nullptr, sVariant, 0 );
 			}
 			else
 			{
 				variant_t sVariant;
-				m_hStopWatchTimer->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+				m_hStopWatchTimer->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 			}
 		}
 	}
@@ -3672,7 +3672,7 @@ void CTFGameRules::SetupOnRoundRunning( void )
 		variant_t emptyVariant;
 		if ( g_hControlPointMasters[i] )
 		{
-			g_hControlPointMasters[i]->AcceptInput( "RoundStart", NULL, NULL, emptyVariant, 0 );
+			g_hControlPointMasters[i]->AcceptInput( "RoundStart", nullptr, nullptr, emptyVariant, 0 );
 		}
 	}
 
@@ -3765,7 +3765,7 @@ void CTFGameRules::SetupOnStalemateStart( void )
 
 		// Disable all the active health packs in the world
 		m_hDisabledHealthKits.Purge();
-		CHealthKit *pHealthPack = gEntList.NextEntByClass( (CHealthKit *)NULL );
+		CHealthKit *pHealthPack = gEntList.NextEntByClass( (CHealthKit *)nullptr );
 		while ( pHealthPack )
 		{
 			if ( !pHealthPack->IsDisabled() )
@@ -3778,7 +3778,7 @@ void CTFGameRules::SetupOnStalemateStart( void )
 	}
 	else
 	{
-		CArenaLogic *pArenaLogic = dynamic_cast< CArenaLogic * > (gEntList.FindEntityByClassname( NULL, "tf_logic_arena" ) );
+		CArenaLogic *pArenaLogic = dynamic_cast< CArenaLogic * > (gEntList.FindEntityByClassname( nullptr, "tf_logic_arena" ) );
 
 		if ( pArenaLogic )
 		{
@@ -3896,8 +3896,8 @@ void CTFGameRules::RadiusDamage( CTFRadiusDamageInfo &info )
 	if ( info.flRadius > 0 )
 	{
 		// Find all the entities in the radius, and attempt to damage them.
-		CBaseEntity *pEntity = NULL;
-		for ( CEntitySphereQuery sphere( info.vecSrc, info.flRadius ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
+		CBaseEntity *pEntity = nullptr;
+		for ( CEntitySphereQuery sphere( info.vecSrc, info.flRadius ); (pEntity = sphere.GetCurrentEntity()) != nullptr; sphere.NextEntity() )
 		{
 			// Skip the attacker, if we have a RJ radius set. We'll do it post.
 			if ( info.flRJRadius && pEntity == info.dmgInfo->GetAttacker() )
@@ -3993,7 +3993,7 @@ void CTFRadiusDamageInfo::CalculateFalloff( void )
 		flFalloff = 1.f;
 
 	CBaseEntity *pWeapon = dmgInfo->GetWeapon();
-	if ( pWeapon != NULL )
+	if ( pWeapon != nullptr )
 	{
 		float flFalloffMod = 1.f;
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flFalloffMod, mult_dmg_falloff );
@@ -4468,7 +4468,7 @@ static bool IsPlayerConnectedByHealing( CTFPlayer *pPlayer )
 	if ( pPlayer->m_Shared.GetNumHealers() > 0 )
 		return true;
 
-	return pPlayer->IsPlayerClass( TF_CLASS_MEDIC ) && pPlayer->MedicGetHealTarget() != NULL;
+	return pPlayer->IsPlayerClass( TF_CLASS_MEDIC ) && pPlayer->MedicGetHealTarget() != nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -5092,7 +5092,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			else if ( pVictim->m_Shared.InCond( TF_COND_DEFENSEBUFF ) || pVictim->m_Shared.InCond( TF_COND_DEFENSEBUFF_NO_CRIT_BLOCK ) )
 			{
 				// defense buffs gives 50% to sentry dmg and 35% from all other sources
-				CObjectSentrygun *pSentry = ( info.GetInflictor() && info.GetInflictor()->IsBaseObject() ) ? dynamic_cast< CObjectSentrygun* >( info.GetInflictor() ) : NULL;
+				CObjectSentrygun *pSentry = ( info.GetInflictor() && info.GetInflictor()->IsBaseObject() ) ? dynamic_cast< CObjectSentrygun* >( info.GetInflictor() ) : nullptr;
 				if ( pSentry )
 				{
 					flDamage *= 0.50f;
@@ -5134,7 +5134,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		// that effect - even if we don't apply it.  In the case of our crit rocket that normally would lose 50 
 		// damage, we fabs'd so that we can account for it as a bonus - since it's present in a crit.
 		float flBonusDamage = bForceCritFalloff ? 0.f : fabs( flDmgVariance );
-		CTFPlayer *pProvider = NULL;
+		CTFPlayer *pProvider = nullptr;
 
 		auto lambdaDoMinicrit = [&]( bool bDemote )
 		{
@@ -6654,7 +6654,7 @@ void CTFGameRules::Think()
 		{
 			m_doomsdaySetupTimer.Invalidate();
 
-			const char *pszSound = NULL;
+			const char *pszSound = nullptr;
 			switch( GetRoundsPlayed() )
 			{
 			case 0:
@@ -6709,7 +6709,7 @@ void CTFGameRules::Think()
 				case TRAINING_CLIENT_MESSAGE_REPLAY:
 				{
 					// Reload the map
-					engine->ChangeLevel( STRING( gpGlobals->mapname ), NULL );
+					engine->ChangeLevel( STRING( gpGlobals->mapname ), nullptr );
 					tf_training_client_message.SetValue( (int)TRAINING_CLIENT_MESSAGE_NONE );
 				}
 				break;
@@ -6762,7 +6762,7 @@ void CTFGameRules::PeriodicHalloweenUpdate()
 	FOR_EACH_VEC( playerVector, i )
 	{
 		Vector vLocation = m_halloweenGiftSpawnLocations.Element( RandomInt( 0, m_halloweenGiftSpawnLocations.Count() - 1 ) );
-		CHalloweenGiftPickup *pGift = assert_cast<CHalloweenGiftPickup*>( CBaseEntity::CreateNoSpawn( "tf_halloween_gift_pickup", vLocation, vec3_angle, NULL ) );
+		CHalloweenGiftPickup *pGift = assert_cast<CHalloweenGiftPickup*>( CBaseEntity::CreateNoSpawn( "tf_halloween_gift_pickup", vLocation, vec3_angle, nullptr ) );
 		if ( pGift )
 		{
 			pGift->SetTargetPlayer( playerVector[i] );
@@ -6782,7 +6782,7 @@ bool CTFGameRules::SwitchToNextBestWeapon( CBaseCombatCharacter *pPlayer, CBaseC
 	{
 		CBaseCombatWeapon *lastWeapon = ToTFPlayer( pPlayer )->GetLastWeapon();	
 
-		if ( lastWeapon != NULL && lastWeapon->HasAnyAmmo() )
+		if ( lastWeapon != nullptr && lastWeapon->HasAnyAmmo() )
 		{
 			return pPlayer->Weapon_Switch( lastWeapon );
 		}
@@ -6996,7 +6996,7 @@ void CTFGameRules::SpawnHalloweenBoss( void )
 		}
 
 		// check if the wheel is still spinning
-		CWheelOfDoom* pWheel = assert_cast< CWheelOfDoom* >( gEntList.FindEntityByClassname( NULL, "wheel_of_doom" ) );
+		CWheelOfDoom* pWheel = assert_cast< CWheelOfDoom* >( gEntList.FindEntityByClassname( nullptr, "wheel_of_doom" ) );
 		if ( pWheel && !pWheel->IsDoneBoardcastingEffectSound() )
 		{
 			return;
@@ -7067,8 +7067,8 @@ void CTFGameRules::SpawnHalloweenBoss( void )
 		Vector bossSpawnPos = vec3_origin;
 
 		// spawn on the currently contested point
-		CTeamControlPoint *contestedPoint = NULL;
-		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+		CTeamControlPoint *contestedPoint = nullptr;
+		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 		if ( pMaster )
 		{
 			for( int i=0; i<pMaster->GetNumPoints(); ++i )
@@ -7088,7 +7088,7 @@ void CTFGameRules::SpawnHalloweenBoss( void )
 			}
 		}
 
-		CBaseEntity *pCustomSpawnBossPos = gEntList.FindEntityByClassname( NULL, "spawn_boss" );
+		CBaseEntity *pCustomSpawnBossPos = gEntList.FindEntityByClassname( nullptr, "spawn_boss" );
 		if ( pCustomSpawnBossPos )
 		{
 			bossSpawnPos = pCustomSpawnBossPos->GetAbsOrigin();
@@ -7109,13 +7109,13 @@ void CTFGameRules::SpawnHalloweenBoss( void )
 					CTeamRoundTimer *pTimer = GetKothTeamTimer( TF_TEAM_BLUE );
 					if ( pTimer )
 					{
-						pTimer->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+						pTimer->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 					}
 
 					pTimer = GetKothTeamTimer( TF_TEAM_RED );
 					if ( pTimer )
 					{
-						pTimer->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+						pTimer->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 					}
 				}
 			}
@@ -7187,7 +7187,7 @@ void CTFGameRules::BeginHaunting( int nDesiredCount, float flMinDuration, float 
 
 	if ( !IsHalloweenScenario( HALLOWEEN_SCENARIO_VIADUCT ) && !IsHalloweenScenario( HALLOWEEN_SCENARIO_LAKESIDE ) )
 	{
-		CTFHolidayEntity *pHolidayEntity = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( NULL, "tf_logic_holiday" ) );
+		CTFHolidayEntity *pHolidayEntity = dynamic_cast<CTFHolidayEntity*> ( gEntList.FindEntityByClassname( nullptr, "tf_logic_holiday" ) );
 		if ( !pHolidayEntity || !pHolidayEntity->ShouldAllowHaunting() )
 			return;
 	}
@@ -7198,7 +7198,7 @@ void CTFGameRules::BeginHaunting( int nDesiredCount, float flMinDuration, float 
 	CUtlVector< CGhost * > priorGhostVector;
 	for( int g=0; g<m_ghostVector.Count(); ++g )
 	{
-		if ( m_ghostVector[g] != NULL )
+		if ( m_ghostVector[g] != nullptr )
 		{
 			priorGhostVector.AddToTail( m_ghostVector[g] );
 		}
@@ -7314,12 +7314,12 @@ void CTFGameRules::PlayerHistory_AddPlayer( CTFPlayer *pTFPlayer )
 PlayerHistoryInfo_t *CTFGameRules::PlayerHistory_GetPlayerInfo( CTFPlayer *pTFPlayer )
 {
 	if ( !pTFPlayer )
-		return NULL;
+		return nullptr;
 
 	CSteamID steamID;
 	pTFPlayer->GetSteamID( &steamID );
 	if ( !steamID.IsValid() || !steamID.BIndividualAccount() )
-		return NULL;
+		return nullptr;
 
 	FOR_EACH_VEC_BACK( m_vecPlayerHistory, i )
 	{
@@ -7327,7 +7327,7 @@ PlayerHistoryInfo_t *CTFGameRules::PlayerHistory_GetPlayerInfo( CTFPlayer *pTFPl
 			return &m_vecPlayerHistory[i];
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -7357,18 +7357,18 @@ void CTFGameRules::LoadNextTrainingMap()
 		if ( pNextMap && FStrEq( pNextMap, "" ) == false )
 		{
 			Msg( "CHANGE LEVEL: %s\n", pNextMap );
-			engine->ChangeLevel( pNextMap, NULL );
+			engine->ChangeLevel( pNextMap, nullptr );
 		}
 		else
 		{
 			Msg( "CHANGE LEVEL: %s\n", STRING( gpGlobals->mapname ) );
-			engine->ChangeLevel( STRING( gpGlobals->mapname ), NULL );
+			engine->ChangeLevel( STRING( gpGlobals->mapname ), nullptr );
 		}
 		return;
 	}
 		
 	Msg( "CHANGE LEVEL: %s\n", STRING( gpGlobals->mapname ) );
-	engine->ChangeLevel( STRING( gpGlobals->mapname ), NULL );
+	engine->ChangeLevel( STRING( gpGlobals->mapname ), nullptr );
 }
 //=============================================================================
 // HPE_END
@@ -7415,7 +7415,7 @@ bool CTFGameRules::SetCtfWinningTeam()
 	if ( tf_flag_caps_per_round.GetInt() > 0 )
 	{
 		int iMaxCaps = -1;
-		CTFTeam *pMaxTeam = NULL;
+		CTFTeam *pMaxTeam = nullptr;
 
 		// check to see if any team has won a "round"
 		int nTeamCount = TFTeamMgr()->GetTeamCount();
@@ -7437,7 +7437,7 @@ bool CTFGameRules::SetCtfWinningTeam()
 			}
 		}
 
-		if ( iMaxCaps != -1 && pMaxTeam != NULL )
+		if ( iMaxCaps != -1 && pMaxTeam != nullptr )
 		{
 			SetWinningTeam( pMaxTeam->GetTeamNumber(), WINREASON_FLAG_CAPTURE_LIMIT );
 			return true;
@@ -7665,7 +7665,7 @@ void CTFGameRules::SetWinningTeam( int team, int iWinReason, bool bForceMapReset
 		}
 	}
 
-	SetBirthdayPlayer( NULL );
+	SetBirthdayPlayer( nullptr );
 
 #ifdef GAME_DLL
 	if ( m_bPlayingKoth )
@@ -7885,7 +7885,7 @@ Vector DropToGround(
 void TestSpawnPointType( const char *pEntClassName )
 {
 	// Find the next spawn spot.
-	CBaseEntity *pSpot = gEntList.FindEntityByClassname( NULL, pEntClassName );
+	CBaseEntity *pSpot = gEntList.FindEntityByClassname( nullptr, pEntClassName );
 
 	while( pSpot )
 	{
@@ -7899,7 +7899,7 @@ void TestSpawnPointType( const char *pEntClassName )
 			NDebugOverlay::Box( pSpot->GetAbsOrigin(), VEC_HULL_MIN, VEC_HULL_MAX, 0, 255, 0, 100, 60 );
 
 			// drop down to ground
-			Vector GroundPos = DropToGround( NULL, pSpot->GetAbsOrigin(), VEC_HULL_MIN, VEC_HULL_MAX );
+			Vector GroundPos = DropToGround( nullptr, pSpot->GetAbsOrigin(), VEC_HULL_MIN, VEC_HULL_MAX );
 
 			// the location the player will spawn at
 			NDebugOverlay::Box( GroundPos, VEC_HULL_MIN, VEC_HULL_MAX, 0, 0, 255, 100, 60 );
@@ -7941,11 +7941,11 @@ void cc_ShowRespawnTimes()
 	{
 		float flRedMin = ( pRules->m_TeamRespawnWaveTimes[TF_TEAM_RED] >= 0 ? pRules->m_TeamRespawnWaveTimes[TF_TEAM_RED] : mp_respawnwavetime.GetFloat() );
 		float flRedScalar = pRules->GetRespawnTimeScalar( TF_TEAM_RED );
-		float flNextRedRespawn = pRules->GetNextRespawnWave( TF_TEAM_RED, NULL ) - gpGlobals->curtime;
+		float flNextRedRespawn = pRules->GetNextRespawnWave( TF_TEAM_RED, nullptr ) - gpGlobals->curtime;
 
 		float flBlueMin = ( pRules->m_TeamRespawnWaveTimes[TF_TEAM_BLUE] >= 0 ? pRules->m_TeamRespawnWaveTimes[TF_TEAM_BLUE] : mp_respawnwavetime.GetFloat() );
 		float flBlueScalar = pRules->GetRespawnTimeScalar( TF_TEAM_BLUE );
-		float flNextBlueRespawn = pRules->GetNextRespawnWave( TF_TEAM_BLUE, NULL ) - gpGlobals->curtime;
+		float flNextBlueRespawn = pRules->GetNextRespawnWave( TF_TEAM_BLUE, nullptr ) - gpGlobals->curtime;
 
 		char tempRed[128];
 		Q_snprintf( tempRed, sizeof( tempRed ),   "Red:  Min Spawn %2.2f, Scalar %2.2f, Next Spawn In: %.2f\n", flRedMin, flRedScalar, flNextRedRespawn );
@@ -7970,7 +7970,7 @@ CBaseEntity *CTFGameRules::GetPlayerSpawnSpot( CBasePlayer *pPlayer )
 	if ( IsInItemTestingMode() && pTFPlayer->m_bItemTestingRespawn )
 	{
 		pTFPlayer->m_bItemTestingRespawn = false;
-		return NULL;
+		return nullptr;
 	}
 
 	// get valid spawn point
@@ -8069,10 +8069,10 @@ const char *CTFGameRules::GetChatFormat( bool bTeamOnly, CBasePlayer *pPlayer )
 {
 	if ( !pPlayer )  // dedicated server output
 	{
-		return NULL;
+		return nullptr;
 	}
 
-	const char *pszFormat = NULL;
+	const char *pszFormat = nullptr;
 
 	// team only
 	if ( bTeamOnly == true )
@@ -8132,7 +8132,7 @@ VoiceCommandMenuItem_t *CTFGameRules::VoiceCommand( CBaseMultiplayerPlayer *pPla
 		if ( pTFPlayer->m_Shared.InCond( TF_COND_HALLOWEEN_GHOST_MODE ) )
 		{
 			engine->ClientCommand( pTFPlayer->edict(), "boo" );
-			return NULL;
+			return nullptr;
 		}
 	}
 
@@ -8285,7 +8285,7 @@ void CTFGameRules::DropHalloweenSoulPackToTeam( int nAmount, const Vector& vecPo
 void CTFGameRules::DropHalloweenSoulPack( int nAmount, const Vector& vecSource, CBaseEntity *pTarget, int nSourceTeam )
 {
 	QAngle angles(0,0,0);
-	CHalloweenSoulPack *pSoulsPack = assert_cast<CHalloweenSoulPack*>( CBaseEntity::CreateNoSpawn( "halloween_souls_pack", vecSource, angles, NULL ) );
+	CHalloweenSoulPack *pSoulsPack = assert_cast<CHalloweenSoulPack*>( CBaseEntity::CreateNoSpawn( "halloween_souls_pack", vecSource, angles, nullptr ) );
 
 	if ( pSoulsPack )
 	{	
@@ -8317,7 +8317,7 @@ void CTFGameRules::DropSpellPickup( const Vector& vPosition, int nTier /*= 0*/ )
 	if ( !IsUsingSpells() )
 		return;
 
-	CSpellPickup *pSpellPickup = assert_cast<CSpellPickup*>( CBaseEntity::CreateNoSpawn( "tf_spell_pickup", vPosition + Vector( 0, 0, 50 ), vec3_angle, NULL ) );
+	CSpellPickup *pSpellPickup = assert_cast<CSpellPickup*>( CBaseEntity::CreateNoSpawn( "tf_spell_pickup", vPosition + Vector( 0, 0, 50 ), vec3_angle, nullptr ) );
 	if ( pSpellPickup )
 	{
 		pSpellPickup->SetTier( nTier );
@@ -8329,7 +8329,7 @@ void CTFGameRules::DropSpellPickup( const Vector& vPosition, int nTier /*= 0*/ )
 		VectorNormalize( vecImpulse );
 
 		Vector vecVelocity = vecImpulse * 500.f;
-		pSpellPickup->DropSingleInstance( vecVelocity, NULL, 0 );
+		pSpellPickup->DropSingleInstance( vecVelocity, nullptr, 0 );
 	}
 }
 
@@ -8339,8 +8339,8 @@ void CTFGameRules::PlayerKilled( CBasePlayer *pVictim, const CTakeDamageInfo &in
 	CBaseEntity *pInflictor = info.GetInflictor();
 	CBaseEntity *pKiller = info.GetAttacker();
 	CBaseMultiplayerPlayer *pScorer = ToBaseMultiplayerPlayer( GetDeathScorer( pKiller, pInflictor, pVictim ) );
-	CTFPlayer *pAssister = NULL;
-	CBaseObject *pObject = NULL;
+	CTFPlayer *pAssister = nullptr;
+	CBaseObject *pObject = nullptr;
 
 	// if inflictor or killer is a base object, tell them that they got a kill
 	// ( depends if a sentry rocket got the kill, sentry may be inflictor or killer )
@@ -9275,7 +9275,7 @@ CBasePlayer *CTFGameRules::GetAssister( CBasePlayer *pVictim, CBasePlayer *pScor
 	{
 		// if victim killed himself, don't award an assist to anyone else, even if there was a recent damager
 		if ( pTFScorer == pTFVictim )
-			return NULL;
+			return nullptr;
 
 		// If an assist has been specified already, use it.
 		if ( pTFVictim->m_Shared.GetAssist() )
@@ -9287,7 +9287,7 @@ CBasePlayer *CTFGameRules::GetAssister( CBasePlayer *pVictim, CBasePlayer *pScor
 		CTFPlayer *pHealer = ToTFPlayer( pTFScorer->m_Shared.GetFirstHealer() );
 		// Must be a medic to receive a healing assist, otherwise engineers get credit for assists from dispensers doing healing.
 		// Also don't give an assist for healing if the inflictor was a sentry gun, otherwise medics healing engineers get assists for the engineer's sentry kills.
-		if ( pHealer && ( TF_CLASS_MEDIC == pHealer->GetPlayerClass()->GetClassIndex() ) && ( NULL == dynamic_cast<CObjectSentrygun *>( pInflictor ) ) )
+		if ( pHealer && ( TF_CLASS_MEDIC == pHealer->GetPlayerClass()->GetClassIndex() ) && ( nullptr == dynamic_cast<CObjectSentrygun *>( pInflictor ) ) )
 		{
 			return pHealer;
 		}
@@ -9312,7 +9312,7 @@ CBasePlayer *CTFGameRules::GetAssister( CBasePlayer *pVictim, CBasePlayer *pScor
 				return pAssister;
 		}
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -9324,7 +9324,7 @@ CTFPlayer *CTFGameRules::GetRecentDamager( CTFPlayer *pVictim, int iDamager, flo
 {
 	EntityHistory_t *damagerHistory = pVictim->m_AchievementData.GetDamagerHistory( iDamager );
 	if ( !damagerHistory )
-		return NULL;
+		return nullptr;
 
 	if ( damagerHistory->hEntity && ( gpGlobals->curtime - damagerHistory->flTimeDamage <= flMaxElapsed ) )
 	{
@@ -9332,7 +9332,7 @@ CTFPlayer *CTFGameRules::GetRecentDamager( CTFPlayer *pVictim, int iDamager, flo
 		if ( pRecentDamager )
 			return pRecentDamager;
 	}
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -9370,7 +9370,7 @@ CBasePlayer *CTFGameRules::GetDeathScorer( CBaseEntity *pKiller, CBaseEntity *pI
 					else
 					{
 						pBaseGrenade->ResetDeflected();
-						pBaseGrenade->SetDeflectOwner( NULL );
+						pBaseGrenade->SetDeflectOwner( nullptr );
 					}
 				}
 			}
@@ -9406,7 +9406,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 	Assert( pScorer != pAssister || !pScorer );
 	if ( pScorer == pAssister && pScorer )
 	{
-		pAssister = NULL;
+		pAssister = nullptr;
 	}
 
 	// Silent killers cause no death notices.
@@ -9441,7 +9441,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 		killer_ID = pScorer->GetUserID();
 	}
 
-	CTFWeaponBase *pScorerWeapon = NULL;
+	CTFWeaponBase *pScorerWeapon = nullptr;
 	if ( pScorer )
 	{
 		pScorerWeapon = dynamic_cast< CTFWeaponBase * >( pScorer->Weapon_OwnsThisID( iWeaponID ) );
@@ -9646,7 +9646,7 @@ void CTFGameRules::DeathNotice( CBasePlayer *pVictim, const CTakeDamageInfo &inf
 				// Track the streak if universal killstreaks are on or the weapon has the Killstreak attribute.
 				int iKillStreak = 0;
 				int iKills = 0;
-				CBaseEntity *pKillStreakTarget = NULL;
+				CBaseEntity *pKillStreakTarget = nullptr;
 				if ( !pAttribInterface )
 				{
 					// Check if you are a sentry and if so, use the wrench
@@ -10082,7 +10082,7 @@ void CTFGameRules::SendWinPanelInfo( bool bGameOver )
 
 		bool bRoundComplete = m_bForceMapReset || ( IsGameUnderTimeLimit() && ( GetTimeLeft() <= 0 ) );
 
-		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 		bool bScoringPerCapture = ( pMaster ) ? ( pMaster->ShouldScorePerCapture() ) : false;
 
 		if ( m_nGameType == TF_GAMETYPE_CTF )
@@ -10354,7 +10354,7 @@ int CTFGameRules::SetCurrentRoundStateBitString( void )
 {
 	m_iPrevRoundState = m_iCurrentRoundState;
 
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 
 	if ( !pMaster )
 	{
@@ -10416,7 +10416,7 @@ void CTFGameRules::ShowRoundInfoPanel( CTFPlayer *pPlayer /* = NULL */ )
 	}
 
 	// if prev and cur are equal, we are starting from a fresh round
-	if ( m_iPrevRoundState >= 0 && pPlayer == NULL )	// we have data about a previous state
+	if ( m_iPrevRoundState >= 0 && pPlayer == nullptr )	// we have data about a previous state
 	{
 		data->SetInt( "prev", m_iPrevRoundState );
 	}
@@ -10603,7 +10603,7 @@ void CTFGameRules::Arena_ClientDisconnect( const char *playername )
 		CTeam *pTeamHeavy = GetGlobalTeam( iHeavy );
 		CTeam *pTeamLight = GetGlobalTeam( iLight );
 
-		if ( pTeamHeavy == NULL || pTeamLight == NULL )
+		if ( pTeamHeavy == nullptr || pTeamLight == nullptr )
 			return;
 
 		int iPlayersNeeded = pTeamHeavy->GetNumPlayers() - pTeamLight->GetNumPlayers();
@@ -10772,7 +10772,7 @@ int	CTFGameRules::Arena_PlayersNeededForMatch( void )
 	{
 		while ( iPlayersInWinningTeam > iDesiredTeamSize )
 		{
-			CTFPlayer *pBalancedWinner = NULL;
+			CTFPlayer *pBalancedWinner = nullptr;
 			float flShortestTeamJoinTime = 9999.9f;
 
 			for ( int i = 1;  i <= MAX_PLAYERS; i++ )
@@ -11831,8 +11831,8 @@ void CTFGameRules::SpawnPlayerInHell( CTFPlayer *pPlayer, const char *pszSpawnPo
 	else
 	{
 		CUtlVector< CBaseEntity* > m_vecPossibleSpawns;
-		CBaseEntity* pSpawn = NULL;
-		while( (pSpawn = gEntList.FindEntityByName( pSpawn, pszSpawnPointName ) ) != NULL )
+		CBaseEntity* pSpawn = nullptr;
+		while( (pSpawn = gEntList.FindEntityByName( pSpawn, pszSpawnPointName ) ) != nullptr )
 		{
 			m_vecPossibleSpawns.AddToTail( pSpawn );
 		}
@@ -11942,7 +11942,7 @@ void CTFGameRules::HandleMapEvent( inputdata_t &inputdata )
 	if ( FStrEq( "sd_doomsday", STRING( gpGlobals->mapname ) ) )
 	{
 		// find the flag in the map
-		CCaptureFlag *pFlag = NULL;
+		CCaptureFlag *pFlag = nullptr;
 		for ( int i=0; i<ICaptureFlagAutoList::AutoList().Count(); ++i )
 		{
 			pFlag = static_cast< CCaptureFlag* >( ICaptureFlagAutoList::AutoList()[i] );
@@ -12107,7 +12107,7 @@ void CTFGameRules::TeleportPlayersToTargetEntities( int iTeam, const char *pszEn
 
 	string_t sName = MAKE_STRING( pszEntTargetName );
 	int iCachedLocationIndex = m_mapTeleportLocations.Find( sName );
-	CUtlVector< TeleportLocation_t > *pCachedLocations = NULL;
+	CUtlVector< TeleportLocation_t > *pCachedLocations = nullptr;
 	// is there any cached entities to teleport to
 	if ( m_mapTeleportLocations.IsValidIndex( iCachedLocationIndex ) )
 	{
@@ -12116,7 +12116,7 @@ void CTFGameRules::TeleportPlayersToTargetEntities( int iTeam, const char *pszEn
 
 	
 	int iCurrentTeleportLocation = 0;
-	CBaseEntity *pSpawnPoint = NULL;
+	CBaseEntity *pSpawnPoint = nullptr;
 	FOR_EACH_VEC_BACK( vecRandomOrderPlayers, i )
 	{
 		// don't do anything if we run out of spawn point
@@ -12246,7 +12246,7 @@ void CTFGameRules::InternalHandleTeamWin( int iWinningTeam )
 	if ( IsInStopWatch() == true && GetStopWatchTimer() )
 	{
 		variant_t sVariant;
-		GetStopWatchTimer()->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+		GetStopWatchTimer()->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 
 		if ( m_bForceMapReset )
 		{
@@ -12258,7 +12258,7 @@ void CTFGameRules::InternalHandleTeamWin( int iWinningTeam )
 			{
 				ShouldResetScores( true, false );
 				UTIL_Remove( m_hStopWatchTimer	);
-				m_hStopWatchTimer = NULL;
+				m_hStopWatchTimer = nullptr;
 				m_flStopWatchTotalTime = -1.0f;
 				m_bStopWatch = false;
 				m_nStopWatchState.Set( STOPWATCH_CAPTURE_TIME_NOT_SET );
@@ -12277,8 +12277,8 @@ void CTFGameRules::InternalHandleTeamWin( int iWinningTeam )
 
 		CUtlVector< CBaseEntity * > spawnVector;
 
-		CBaseEntity *spawnPoint = NULL;
-		while( ( spawnPoint = gEntList.FindEntityByClassname( spawnPoint, "info_target" ) ) != NULL )
+		CBaseEntity *spawnPoint = nullptr;
+		while( ( spawnPoint = gEntList.FindEntityByClassname( spawnPoint, "info_target" ) ) != nullptr )
 		{
 			if ( FStrEq( STRING( spawnPoint->GetEntityName() ), "spawn_warcrimes" ) )
 			{
@@ -12785,7 +12785,7 @@ bool CTFGameRules::CanChangeTeam( int iCurrentTeam ) const
 //-----------------------------------------------------------------------------
 void CTFGameRules::SetRoundOverlayDetails( void )
 {
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 
 	if ( pMaster && pMaster->PlayingMiniRounds() )
 	{
@@ -12821,7 +12821,7 @@ bool CTFGameRules::ShouldScorePerRound( void )
 { 
 	bool bRetVal = true;
 
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster && pMaster->ShouldScorePerCapture() )
 	{
 		bRetVal = false;
@@ -13102,8 +13102,8 @@ bool CTFGameRules::PlayerMayCapturePoint( CBasePlayer *pPlayer, int iPointIndex,
 				// after that, bots can start it moving again
 
 				// assume only one cart in the map
-				CTeamTrainWatcher *watcher = NULL;
-				while( ( watcher = dynamic_cast< CTeamTrainWatcher * >( gEntList.FindEntityByClassname( watcher, "team_train_watcher" ) ) ) != NULL )
+				CTeamTrainWatcher *watcher = nullptr;
+				while( ( watcher = dynamic_cast< CTeamTrainWatcher * >( gEntList.FindEntityByClassname( watcher, "team_train_watcher" ) ) ) != nullptr )
 				{
 					if ( !watcher->IsDisabled() )
 					{
@@ -13652,7 +13652,7 @@ const char* CTFGameRules::TranslateEffectForVisionFilter( const char *pchEffectT
 	KeyValues *pkvParticles = m_pkvVisionFilterTranslations->FindKey( pchEffectType );
 	if ( pkvParticles )
 	{
-		for ( KeyValues *pkvFlag = pkvParticles->GetFirstTrueSubKey(); pkvFlag != NULL; pkvFlag = pkvFlag->GetNextTrueSubKey() )
+		for ( KeyValues *pkvFlag = pkvParticles->GetFirstTrueSubKey(); pkvFlag != nullptr; pkvFlag = pkvFlag->GetNextTrueSubKey() )
 		{
 			int nFlag = atoi( pkvFlag->GetName() );
 
@@ -13661,7 +13661,7 @@ const char* CTFGameRules::TranslateEffectForVisionFilter( const char *pchEffectT
 			if ( ( nVisionOptInFlags & nFlag ) != 0 || nFlag == 0 )
 			{
 				// We either have this vision flag or we have no flags and this is the no flag block
-				const char *pchTranslatedString = pkvFlag->GetString( pchEffectName, NULL );
+				const char *pchTranslatedString = pkvFlag->GetString( pchEffectName, nullptr );
 
 				if ( pchTranslatedString )
 				{
@@ -13897,7 +13897,7 @@ void CTFGameRules::CollectCapturePoints( CBasePlayer *player, CUtlVector< CTeamC
 
 	captureVector->RemoveAll();
 
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster )
 	{
 		// special case hack for KotH mode to use control points that are locked at the start of the round
@@ -13941,7 +13941,7 @@ void CTFGameRules::CollectDefendPoints( CBasePlayer *player, CUtlVector< CTeamCo
 
 	defendVector->RemoveAll();
 
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster )
 	{
 		for( int i=0; i<pMaster->GetNumPoints(); ++i )
@@ -13972,7 +13972,7 @@ void CTFGameRules::CollectDefendPoints( CBasePlayer *player, CUtlVector< CTeamCo
 //-----------------------------------------------------------------------------
 CObjectSentrygun *CTFGameRules::FindSentryGunWithMostKills( int team ) const
 {
-	CObjectSentrygun *dangerousSentry = NULL;
+	CObjectSentrygun *dangerousSentry = nullptr;
 	int dangerousSentryKills = -1;
 
 	for ( int i=0; i<IBaseObjectAutoList::AutoList().Count(); ++i )
@@ -14406,7 +14406,7 @@ CAmmoDef* GetAmmoDef()
 		for ( int i=1; i < TF_AMMO_COUNT; i++ )
 		{
 			const char *pszAmmoName = GetAmmoName( i );
-			def.AddAmmoType( pszAmmoName, DMG_BULLET | DMG_USEDISTANCEMOD | DMG_NOCLOSEDISTANCEMOD, TRACER_LINE, 0, 0, "ammo_max", 2400, 10, 14 );
+			def.AddAmmoType( pszAmmoName, DMG_BULLET | DMG_USEDISTANCEMOD | DMG_NOCLOSEDISTANCEMOD, TRACER_LINE, nullptr, nullptr, "ammo_max", 2400, 10, 14 );
 			Assert( def.Index( pszAmmoName ) == i );
 		}
 	}
@@ -14423,7 +14423,7 @@ const char *CTFGameRules::GetTeamGoalString( int iTeam )
 		return m_pszTeamGoalStringRed.Get();
 	if ( iTeam == TF_TEAM_BLUE )
 		return m_pszTeamGoalStringBlue.Get();
-	return NULL;
+	return nullptr;
 }
 
 #ifdef GAME_DLL
@@ -14540,13 +14540,13 @@ CTFGameRules::~CTFGameRules()
 	if ( m_pkvVisionFilterTranslations )
 	{
 		m_pkvVisionFilterTranslations->deleteThis();
-		m_pkvVisionFilterTranslations = NULL;
+		m_pkvVisionFilterTranslations = nullptr;
 	}
 
 	if ( m_pkvVisionFilterShadersMapWhitelist )
 	{
 		m_pkvVisionFilterShadersMapWhitelist->deleteThis();
-		m_pkvVisionFilterShadersMapWhitelist = NULL;
+		m_pkvVisionFilterShadersMapWhitelist = nullptr;
 	}
 }
 
@@ -14760,32 +14760,32 @@ static bool BIgnoreConvarChangeInPVEMode(void)
 // tags are recalculated and uploaded to the master server when the convar is changed.
 convar_tags_t convars_to_check_for_tags[] =
 {
-	{ "mp_friendlyfire", "friendlyfire", NULL },
-	{ "tf_birthday", "birthday", NULL },
-	{ "mp_respawnwavetime", "respawntimes", NULL },
-	{ "mp_fadetoblack", "fadetoblack", NULL },
-	{ "tf_weapon_criticals", "nocrits", NULL },
-	{ "mp_disable_respawn_times", "norespawntime", NULL },
-	{ "tf_gamemode_arena", "arena", NULL },
-	{ "tf_gamemode_cp", "cp", NULL },
-	{ "tf_gamemode_ctf", "ctf", NULL },
-	{ "tf_gamemode_sd", "sd", NULL },
-	{ "tf_gamemode_mvm", "mvm", NULL },
-	{ "tf_gamemode_payload", "payload", NULL },
-	{ "tf_gamemode_rd",	"rd", NULL },
-	{ "tf_gamemode_pd",	"pd", NULL },
-	{ "tf_gamemode_tc",	"tc", NULL },
-	{ "tf_beta_content", "beta", NULL },
-	{ "tf_damage_disablespread", "dmgspread", NULL },
-	{ "mp_highlander", "highlander", NULL },
+	{ "mp_friendlyfire", "friendlyfire", nullptr },
+	{ "tf_birthday", "birthday", nullptr },
+	{ "mp_respawnwavetime", "respawntimes", nullptr },
+	{ "mp_fadetoblack", "fadetoblack", nullptr },
+	{ "tf_weapon_criticals", "nocrits", nullptr },
+	{ "mp_disable_respawn_times", "norespawntime", nullptr },
+	{ "tf_gamemode_arena", "arena", nullptr },
+	{ "tf_gamemode_cp", "cp", nullptr },
+	{ "tf_gamemode_ctf", "ctf", nullptr },
+	{ "tf_gamemode_sd", "sd", nullptr },
+	{ "tf_gamemode_mvm", "mvm", nullptr },
+	{ "tf_gamemode_payload", "payload", nullptr },
+	{ "tf_gamemode_rd",	"rd", nullptr },
+	{ "tf_gamemode_pd",	"pd", nullptr },
+	{ "tf_gamemode_tc",	"tc", nullptr },
+	{ "tf_beta_content", "beta", nullptr },
+	{ "tf_damage_disablespread", "dmgspread", nullptr },
+	{ "mp_highlander", "highlander", nullptr },
 	{ "tf_bot_count", "bots", &BIgnoreConvarChangeInPVEMode },
 	{ "tf_pve_mode", "pve" },
-	{ "sv_registration_successful", "_registered", NULL },
-	{ "tf_server_identity_disable_quickplay", "noquickplay", NULL },
-	{ "tf_medieval", "medieval", NULL },
+	{ "sv_registration_successful", "_registered", nullptr },
+	{ "tf_server_identity_disable_quickplay", "noquickplay", nullptr },
+	{ "tf_medieval", "medieval", nullptr },
 	{ "mp_holiday_nogifts", "nogifts" },
-	{ "tf_powerup_mode", "powerup", NULL },
-	{ "tf_gamemode_misc", "misc", NULL }, // catch-all for matchmaking to identify sd, tc, and pd servers via sv_tags
+	{ "tf_powerup_mode", "powerup", nullptr },
+	{ "tf_gamemode_misc", "misc", nullptr }, // catch-all for matchmaking to identify sd, tc, and pd servers via sv_tags
 };
 
 //-----------------------------------------------------------------------------
@@ -14825,7 +14825,7 @@ void CTFGameRules::PlaySpecialCapSounds( int iCappingTeam, CTeamControlPoint *pP
 		{
 			if ( pPoint && ShouldScorePerRound() )
 			{
-				CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+				CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 				if ( pMaster && !pMaster->WouldNewCPOwnerWinGame( pPoint, iCappingTeam ) )
 				{
 					bPlayControlPointCappedSound = true;
@@ -14878,7 +14878,7 @@ const char *CTFGameRules::GetVideoFileForMap( bool bWithExtension /*= true*/ )
 	Q_FileBase( engine->GetLevelName(), mapname, sizeof( mapname ) );
 	if ( mapname[0] == 0 )
 	{
-		return NULL;
+		return nullptr;
 	}
 	
 	Q_strlower( mapname );
@@ -14985,7 +14985,7 @@ const char *GetMapDisplayName( const char *mapName, bool bTitleCase /* = false *
 {
 	static char szDisplayName[256];
 	char szTempName[256];
-	const char *pszSrc = NULL;
+	const char *pszSrc = nullptr;
 
 	szDisplayName[0] = '\0';
 
@@ -15076,7 +15076,7 @@ const char *GetMapDisplayName( const char *mapName, bool bTitleCase /* = false *
 	Q_strncpy( szDisplayName, pszSrc, sizeof( szDisplayName ) );
 
 	// replace underscores with spaces
-	for ( char *pszUnderscore = szDisplayName ; pszUnderscore != NULL && *pszUnderscore != 0 ; pszUnderscore++ )
+	for ( char *pszUnderscore = szDisplayName ; pszUnderscore != nullptr && *pszUnderscore != 0 ; pszUnderscore++ )
 	{
 		// Replace it with a space
 		if ( *pszUnderscore == '_' )
@@ -15230,7 +15230,7 @@ LINK_ENTITY_TO_CLASS( tf_logic_mannpower, CLogicMannPower );
 // Training Mode
 CON_COMMAND( training_continue, "Tells training that it should continue." )
 {
-	if ( TFGameRules() == NULL || TFGameRules()->IsInTraining() == false || TFGameRules()->GetTrainingModeLogic() == NULL )
+	if ( TFGameRules() == nullptr || TFGameRules()->IsInTraining() == false || TFGameRules()->GetTrainingModeLogic() == nullptr )
 	{
 		return;
 	}
@@ -15348,7 +15348,7 @@ void CTrainingModeLogic::OnBotDied( CTFPlayer *pPlayer, CBaseEntity *pKiller )
 void CTrainingModeLogic::OnPlayerSwitchedWeapons( CTFPlayer *pPlayer )
 {
 	CTFWeaponBase *pWeapon = (CTFWeaponBase*)pPlayer->GetActiveWeapon();
-	if ( pWeapon == NULL )
+	if ( pWeapon == nullptr )
 	{
 		return;
 	}
@@ -15364,10 +15364,10 @@ void CTrainingModeLogic::OnPlayerSwitchedWeapons( CTFPlayer *pPlayer )
 
 void CTrainingModeLogic::OnPlayerWantsToContinue()
 {
-	if ( m_waitingForKeypressTimer.Get() != NULL )
+	if ( m_waitingForKeypressTimer.Get() != nullptr )
 	{
 		m_waitingForKeypressTimer->FireNamedOutput( "OnTimer", variant_t(), this, this );
-		m_waitingForKeypressTimer = NULL;
+		m_waitingForKeypressTimer = nullptr;
 		TFGameRules()->SetIsWaitingForTrainingContinue( false );
 	}
 }
@@ -15460,10 +15460,10 @@ void CTrainingModeLogic::InputShowTrainingObjective( inputdata_t &inputdata )
 		return;
   
 	//First try to find the unicode string to send over.
-	wchar_t *strPtr = NULL;
-	strPtr = g_pVGuiLocalize ? g_pVGuiLocalize->Find( inputdata.value.String() ) : NULL;
+	wchar_t *strPtr = nullptr;
+	strPtr = g_pVGuiLocalize ? g_pVGuiLocalize->Find( inputdata.value.String() ) : nullptr;
 
-	if (NULL == strPtr)
+	if (nullptr == strPtr)
 	{
 		V_strcpy_safe(m_objText, inputdata.value.String());
 	}
@@ -15500,7 +15500,7 @@ void CTrainingModeLogic::InputEndTraining( inputdata_t &inputdata )
 
 	CTFPlayer* pHumanPlayer = ToTFPlayer( UTIL_GetListenServerHost() );
 	    
-	if (NULL == pHumanPlayer) return;
+	if (nullptr == pHumanPlayer) return;
 	
 	int iTeam = pHumanPlayer->GetTeamNumber();
 	
@@ -15526,7 +15526,7 @@ void CTrainingModeLogic::InputPlaySoundOnPlayer( inputdata_t &inputdata )
 		return;
 	CTFPlayer* pHumanPlayer = ToTFPlayer( UTIL_GetListenServerHost() );
 
-	if (NULL == pHumanPlayer) 
+	if (nullptr == pHumanPlayer) 
 		return;
 
 	pHumanPlayer->EmitSound( inputdata.value.String() );
@@ -15537,8 +15537,8 @@ void CTrainingModeLogic::InputWaitForTimerOrKeypress( inputdata_t &inputdata )
 	if ( !TFGameRules()->IsInTraining() )
 		return;
 
-	m_waitingForKeypressTimer = gEntList.FindEntityByName( NULL, inputdata.value.String() );
-	TFGameRules()->SetIsWaitingForTrainingContinue( m_waitingForKeypressTimer.Get() != NULL );
+	m_waitingForKeypressTimer = gEntList.FindEntityByName( nullptr, inputdata.value.String() );
+	TFGameRules()->SetIsWaitingForTrainingContinue( m_waitingForKeypressTimer.Get() != nullptr );
 }
 
 void CTrainingModeLogic::InputSetNextMap( inputdata_t &inputdata )
@@ -15550,10 +15550,10 @@ void CTrainingModeLogic::InputForcePlayerSwapToWeapon( inputdata_t &inputdata )
 {
 	CTFPlayer* pHumanPlayer = ToTFPlayer( UTIL_GetListenServerHost() );
 
-	if (NULL == pHumanPlayer) 
+	if (nullptr == pHumanPlayer) 
 		return;
 
-	CBaseCombatWeapon *pWeapon = NULL;
+	CBaseCombatWeapon *pWeapon = nullptr;
 
 	if ( FStrEq( inputdata.value.String(), "primary" ) )
 	{
@@ -15817,7 +15817,7 @@ void CKothLogic::InputRoundSpawn( inputdata_t &input )
 		variant_t sVariant;
 		sVariant.SetInt( m_nTimerInitialLength );
 
-		CTeamRoundTimer *pTimer = NULL;
+		CTeamRoundTimer *pTimer = nullptr;
 
 		pTimer = (CTeamRoundTimer*)CBaseEntity::Create( "team_round_timer", vec3_origin, vec3_angle );
 		if ( pTimer )
@@ -15825,8 +15825,8 @@ void CKothLogic::InputRoundSpawn( inputdata_t &input )
 			TFGameRules()->SetKothTeamTimer( TF_TEAM_BLUE, pTimer );
 			pTimer->SetName( MAKE_STRING( "zz_blue_koth_timer" ) );
 			pTimer->SetShowInHud( true );
-			pTimer->AcceptInput( "SetTime", NULL, NULL, sVariant, 0 );
-			pTimer->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+			pTimer->AcceptInput( "SetTime", nullptr, nullptr, sVariant, 0 );
+			pTimer->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 
 			m_hBlueTimer = pTimer;
 		}
@@ -15837,8 +15837,8 @@ void CKothLogic::InputRoundSpawn( inputdata_t &input )
 			TFGameRules()->SetKothTeamTimer( TF_TEAM_RED, pTimer );
 			pTimer->SetName( MAKE_STRING( "zz_red_koth_timer" ) );
 			pTimer->SetShowInHud( true );
-			pTimer->AcceptInput( "SetTime", NULL, NULL, sVariant, 0 );
-			pTimer->AcceptInput( "Pause", NULL, NULL, sVariant, 0 );
+			pTimer->AcceptInput( "SetTime", nullptr, nullptr, sVariant, 0 );
+			pTimer->AcceptInput( "Pause", nullptr, nullptr, sVariant, 0 );
 
 			m_hRedTimer = pTimer;
 		}
@@ -15852,7 +15852,7 @@ void CKothLogic::InputRoundActivate( inputdata_t &inputdata )
 {
 	if ( TFGameRules() && TFGameRules()->IsInKothMode() )
 	{
-		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+		CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 		if ( pMaster )
 		{
 			variant_t sVariant;
@@ -15863,11 +15863,11 @@ void CKothLogic::InputRoundActivate( inputdata_t &inputdata )
 				CTeamControlPoint *pPoint = pMaster->GetControlPoint( i );
 				if ( pPoint )
 				{
-					pPoint->AcceptInput( "SetLocked", NULL, NULL, sVariant, 0 );
+					pPoint->AcceptInput( "SetLocked", nullptr, nullptr, sVariant, 0 );
 
 					if ( m_nTimeToUnlockPoint > 0 )
 					{
-						pPoint->AcceptInput( "SetUnlockTime", NULL, NULL, sVariant, 0 );
+						pPoint->AcceptInput( "SetUnlockTime", nullptr, nullptr, sVariant, 0 );
 					}
 				}
 			}
@@ -15955,7 +15955,7 @@ void CCPTimerLogic::InputRoundSpawn( inputdata_t &input )
 	if ( m_iszControlPointName != NULL_STRING )
 	{
 		// We need to re-find our control point, because they're recreated over round restarts
-		m_hControlPoint = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( NULL, m_iszControlPointName ) );
+		m_hControlPoint = dynamic_cast<CTeamControlPoint*>( gEntList.FindEntityByName( nullptr, m_iszControlPointName ) );
 		if ( !m_hControlPoint )
 		{
 			Warning( "%s failed to find control point named '%s'\n", GetClassname(), STRING(m_iszControlPointName) );
@@ -16149,7 +16149,7 @@ static bool CanFindBallSpawnLocation( const Vector& vSearchOrigin, Vector *out_p
 		Vector dropSpot = vSearchOrigin + 1.2f * ( playerRadius + ballRadius ) * forward;
 
 		trace_t result;
-		UTIL_TraceHull( dropSpot, dropSpot, hullMins, hullMaxs, MASK_PLAYERSOLID, NULL, &result );
+		UTIL_TraceHull( dropSpot, dropSpot, hullMins, hullMaxs, MASK_PLAYERSOLID, nullptr, &result );
 
 		if ( !result.DidHit() )
 		{
@@ -16281,7 +16281,7 @@ int CTFGameRules::GetStatsMinimumPlayedTime( void )
 
 bool CTFGameRules::IsConnectedUserInfoChangeAllowed( CBasePlayer *pPlayer )
 {
-	CTFPlayer* pTFPlayer = NULL;
+	CTFPlayer* pTFPlayer = nullptr;
 #ifdef GAME_DLL
 	pTFPlayer = ToTFPlayer( pPlayer );
 #else
@@ -16613,11 +16613,11 @@ const CUtlVector< CHandle< CBaseEntity > > &CTFGameRules::GetAmmoEntityVector( v
 CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToPush( int pushingTeam ) const
 {
 	if ( TFGameRules()->GetGameType() != TF_GAMETYPE_ESCORT )
-		return NULL;
+		return nullptr;
 
 	if ( pushingTeam == TF_TEAM_RED )
 	{
-		if ( m_redPayloadToPush == NULL )
+		if ( m_redPayloadToPush == nullptr )
 		{
 			// find our cart!
 			if ( TFGameRules()->HasMultipleTrains() )
@@ -16627,7 +16627,7 @@ CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToPush( int pushingTeam ) c
 			else
 			{
 				// normal Escort scenario, red always blocks
-				return NULL;
+				return nullptr;
 			}
 		}
 
@@ -16636,7 +16636,7 @@ CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToPush( int pushingTeam ) c
 
 	if ( pushingTeam == TF_TEAM_BLUE )
 	{
-		if ( m_bluePayloadToPush == NULL )
+		if ( m_bluePayloadToPush == nullptr )
 		{
 			if ( TFGameRules()->HasMultipleTrains() )
 			{
@@ -16645,8 +16645,8 @@ CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToPush( int pushingTeam ) c
 			else
 			{
 				// only one cart in the map, and we need to push it
-				CTeamTrainWatcher *watcher = NULL;
-				while( ( watcher = dynamic_cast< CTeamTrainWatcher * >( gEntList.FindEntityByClassname( watcher, "team_train_watcher" ) ) ) != NULL )
+				CTeamTrainWatcher *watcher = nullptr;
+				while( ( watcher = dynamic_cast< CTeamTrainWatcher * >( gEntList.FindEntityByClassname( watcher, "team_train_watcher" ) ) ) != nullptr )
 				{
 					if ( !watcher->IsDisabled() )
 					{
@@ -16660,7 +16660,7 @@ CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToPush( int pushingTeam ) c
 		return m_bluePayloadToPush;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -16670,11 +16670,11 @@ CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToPush( int pushingTeam ) c
 CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToBlock( int blockingTeam ) const
 {
 	if ( TFGameRules()->GetGameType() != TF_GAMETYPE_ESCORT )
-		return NULL;
+		return nullptr;
 
 	if ( blockingTeam == TF_TEAM_RED )
 	{
-		if ( m_redPayloadToBlock == NULL )
+		if ( m_redPayloadToBlock == nullptr )
 		{
 			// find our cart!
 			if ( TFGameRules()->HasMultipleTrains() )
@@ -16684,8 +16684,8 @@ CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToBlock( int blockingTeam )
 			else
 			{
 				// normal Escort scenario, red always blocks
-				CTeamTrainWatcher *watcher = NULL;
-				while( ( watcher = dynamic_cast< CTeamTrainWatcher * >( gEntList.FindEntityByClassname( watcher, "team_train_watcher" ) ) ) != NULL )
+				CTeamTrainWatcher *watcher = nullptr;
+				while( ( watcher = dynamic_cast< CTeamTrainWatcher * >( gEntList.FindEntityByClassname( watcher, "team_train_watcher" ) ) ) != nullptr )
 				{
 					if ( !watcher->IsDisabled() )
 					{
@@ -16701,7 +16701,7 @@ CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToBlock( int blockingTeam )
 
 	if ( blockingTeam == TF_TEAM_BLUE )
 	{
-		if ( m_bluePayloadToBlock == NULL )
+		if ( m_bluePayloadToBlock == nullptr )
 		{
 			if ( TFGameRules()->HasMultipleTrains() )
 			{
@@ -16710,14 +16710,14 @@ CHandle< CTeamTrainWatcher > CTFGameRules::GetPayloadToBlock( int blockingTeam )
 			else
 			{
 				// normal Payload, blue never blocks
-				return NULL;
+				return nullptr;
 			}
 		}
 
 		return m_bluePayloadToBlock;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 
@@ -16759,11 +16759,11 @@ EXTERN_RECV_TABLE( DT_ScriptCreatedItem );
 
 BEGIN_NETWORK_TABLE_NOBASE( CBonusRoundLogic, DT_BonusRoundLogic )
 #ifdef CLIENT_DLL
-	RecvPropUtlVector( RECVINFO_UTLVECTOR( m_aBonusPlayerRoll ), MAX_PLAYERS, RecvPropInt( NULL, 0, 4 ) ),
+	RecvPropUtlVector( RECVINFO_UTLVECTOR( m_aBonusPlayerRoll ), MAX_PLAYERS, RecvPropInt( nullptr, 0, 4 ) ),
 	RecvPropEHandle( RECVINFO( m_hBonusWinner ) ),
 	RecvPropDataTable(RECVINFO_DT(m_Item), 0, &REFERENCE_RECV_TABLE(DT_ScriptCreatedItem)),
 #else
-	SendPropUtlVector( SENDINFO_UTLVECTOR( m_aBonusPlayerRoll ), MAX_PLAYERS, SendPropInt( NULL, 0, 4, 12, SPROP_UNSIGNED ) ),
+	SendPropUtlVector( SENDINFO_UTLVECTOR( m_aBonusPlayerRoll ), MAX_PLAYERS, SendPropInt( nullptr, 0, 4, 12, SPROP_UNSIGNED ) ),
 	SendPropEHandle( SENDINFO( m_hBonusWinner ) ),
 	SendPropDataTable(SENDINFO_DT(m_Item), &REFERENCE_SEND_TABLE(DT_ScriptCreatedItem)),
 #endif
@@ -16799,7 +16799,7 @@ bool CBonusRoundLogic::InitBonusRound( void )
 {
 	m_bAbortedBonusRound = false;
 	SetBonusItem( 0 );
-	m_hBonusWinner = NULL;
+	m_hBonusWinner = nullptr;
 
 	BuildBonusPlayerList();
 
@@ -16951,10 +16951,10 @@ int CTFGameRules::GetTeamAssignmentOverride( CTFPlayer *pTFPlayer, int iDesiredT
 //-----------------------------------------------------------------------------
 static CPhysicsProp *CreatePhysicsToy( const char* pszModelName, const Vector &vSpawnPos, const QAngle &qSpawnAngles )
 {
-	if ( pszModelName == NULL )
-		return NULL;
+	if ( pszModelName == nullptr )
+		return nullptr;
 
-	CPhysicsProp *pProp = NULL;
+	CPhysicsProp *pProp = nullptr;
 
 	MDLCACHE_CRITICAL_SECTION();
 
@@ -17163,7 +17163,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 	CTFWeaponBase *pWeapon = dynamic_cast< CTFWeaponBase* > ( pEntity );
 	CTFWeaponBaseGun *pWeaponGun = dynamic_cast< CTFWeaponBaseGun* > ( pEntity );
 	int iWeaponID = ( pWeapon ) ? pWeapon->GetWeaponID() : TF_WEAPON_NONE;
-	CTFWearableDemoShield *pShield = ( pPlayer->IsPlayerClass( TF_CLASS_DEMOMAN ) ) ? dynamic_cast< CTFWearableDemoShield* >( pEntity ) : NULL;
+	CTFWearableDemoShield *pShield = ( pPlayer->IsPlayerClass( TF_CLASS_DEMOMAN ) ) ? dynamic_cast< CTFWearableDemoShield* >( pEntity ) : nullptr;
 	bool bShield = ( pShield ) ? true : false;
 	bool bRocketPack = ( iWeaponID == TF_WEAPON_ROCKETPACK );
 
@@ -17242,7 +17242,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 			}
 
 			// Non-melee version
-			return ( dynamic_cast< CTFWeaponBaseMelee* >( pEntity ) == NULL && 
+			return ( dynamic_cast< CTFWeaponBaseMelee* >( pEntity ) == nullptr && 
 				iWeaponID != TF_WEAPON_NONE && !bHideDmgUpgrades && 
 				iWeaponID != TF_WEAPON_FLAMETHROWER && 
 				iWeaponID != TF_WEAPON_FLAME_BALL &&
@@ -17522,7 +17522,7 @@ bool CTFGameRules::IsUpgradeTierEnabled( CTFPlayer *pTFPlayer, int iItemSlot, in
 		return false;
 
 	bool bIsAvailable = true;
-	CEconItemView *pItem = NULL;
+	CEconItemView *pItem = nullptr;
 	float flValue = 0.f;
 
 	// Go through the upgrades and see if it could apply, and if we already have it

@@ -97,7 +97,7 @@ void CBuildingHealthBar::ApplySchemeSettings(vgui::IScheme *pScheme)
 	SetBgColor(GetSchemeColor("BuildingHealthBar.BgColor", pScheme));
 	m_cHealthColor = GetSchemeColor("BuildingHealthBar.Health", pScheme);
 	m_cLowHealthColor = GetSchemeColor("BuildingHealthBar.LowHealth", pScheme);
-	SetBorder(NULL);
+	SetBorder(nullptr);
 }
 
 //============================================================================
@@ -118,7 +118,7 @@ BaseClass( parent, "BuildingStatusItem" )
 
 	SetPositioned( false );
 
-	m_pObject = NULL;
+	m_pObject = nullptr;
 	m_iObjectType = iObjectType;
 	m_iObjectMode = iObjectMode;
 
@@ -178,7 +178,7 @@ void CBuildingStatusItem::PerformLayout( void )
 
 	C_BaseObject *pObj = m_pObject.Get();
 
-	m_bActive = ( pObj != NULL );
+	m_bActive = ( pObj != nullptr );
 
 	m_pHealthBar->SetVisible( m_bActive );
 
@@ -432,7 +432,7 @@ C_BaseObject *CBuildingStatusItem::GetRepresentativeObject( void )
 {
 	if ( !m_bActive )
 	{
-		return NULL;
+		return nullptr;
 	}
 	else
 	{
@@ -482,12 +482,12 @@ DECLARE_BUILD_FACTORY( CBuildingStatusAlertTray );
 //-----------------------------------------------------------------------------
 CBuildingStatusAlertTray::CBuildingStatusAlertTray(Panel *parent, const char *panelName) : BaseClass( parent, panelName )
 {
-	m_pAlertPanelMaterial = NULL;
+	m_pAlertPanelMaterial = nullptr;
 	m_flAlertDeployedPercent = 0.0f;
 	m_bIsTrayOut = false;
 
-	m_pAlertPanelHudTexture = NULL;
-	m_pAlertPanelMaterial = NULL;
+	m_pAlertPanelHudTexture = nullptr;
+	m_pAlertPanelMaterial = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -1111,7 +1111,7 @@ void CBuildingStatusItem_Sapper::PerformLayout( void )
 	C_ObjectSapper *pSapper = static_cast<C_ObjectSapper*>(GetRepresentativeObject());
 
 	// only visible 
-	SetVisible( pSapper != NULL );
+	SetVisible( pSapper != nullptr );
 
 	if ( !IsActive() || !pSapper )
 	{
@@ -1271,7 +1271,7 @@ static bool BuildingOrderLessFunc( const BUILDINGSTATUSITEM_PTR &left, const BUI
 // Purpose: 
 //-----------------------------------------------------------------------------
 CHudBuildingStatusContainer::CHudBuildingStatusContainer( const char *pElementName ) :
-CHudElement( pElementName ), BaseClass( NULL, pElementName )
+CHudElement( pElementName ), BaseClass( nullptr, pElementName )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -1328,7 +1328,7 @@ void CHudBuildingStatusContainer::LevelInit( void )
 //-----------------------------------------------------------------------------
 CBuildingStatusItem *CHudBuildingStatusContainer::CreateItemPanel( int iObjectType, int iObjectMode )
 {
-	CBuildingStatusItem *pBuildingItem = NULL;
+	CBuildingStatusItem *pBuildingItem = nullptr;
 	
 	switch( iObjectType )
 	{
@@ -1359,7 +1359,7 @@ CBuildingStatusItem *CHudBuildingStatusContainer::CreateItemPanel( int iObjectTy
 		pBuildingItem = new CBuildingStatusItem_Sapper( this );
 		break;
 	default:
-		pBuildingItem = NULL;
+		pBuildingItem = nullptr;
 		break;
 	}
 	
@@ -1401,7 +1401,7 @@ void CHudBuildingStatusContainer::UpdateAllBuildings( void )
 		if ( pItem )
 		{
 			// find the item that represents this building type
-			C_BaseObject *pObj = NULL;
+			C_BaseObject *pObj = nullptr;
 			if ( pObj )
 			{
 				// find the object
@@ -1427,7 +1427,7 @@ void CHudBuildingStatusContainer::OnBuildingChanged( int iBuildingType, int iBui
 		if ( pItem && pItem->GetRepresentativeObjectType() == iBuildingType && pItem->GetRepresentativeObjectMode() == iBuildingMode )
 		{
 			// find the item that represents this building type
-			C_BaseObject *pObj = NULL;
+			C_BaseObject *pObj = nullptr;
 
 			// find the object
 			C_TFPlayer *pLocalPlayer = C_TFPlayer::GetLocalTFPlayer();

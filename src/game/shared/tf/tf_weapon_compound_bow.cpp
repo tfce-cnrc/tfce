@@ -236,7 +236,7 @@ void CTFCompoundBow::PrimaryAttack( void )
 		{
 			// Increase the pitch of the pull sound when the fire rate is higher
 			CSoundParameters params;
-			if ( CBaseEntity::GetParametersForSound( "Weapon_CompoundBow.SinglePull", params, NULL ) )
+			if ( CBaseEntity::GetParametersForSound( "Weapon_CompoundBow.SinglePull", params, nullptr ) )
 			{
 				CPASAttenuationFilter filter( pPlayer->GetAbsOrigin(), params.soundlevel );
 #ifdef GAME_DLL
@@ -594,7 +594,7 @@ void CTFCompoundBow::StopBurningEffect( void )
 			m_hParticleEffectOwner->ParticleProp()->StopEmission( m_pBurningArrowEffect );
 		}
 
-		m_pBurningArrowEffect = NULL;
+		m_pBurningArrowEffect = nullptr;
 	}
 }
 

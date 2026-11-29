@@ -290,7 +290,7 @@ struct mstudiobone_t
 	int					proctype;
 	int					procindex;		// procedural rule
 	mutable int			physicsbone;	// index into physically simulated bone
-	inline void *pProcedure( ) const { if (procindex == 0) return NULL; else return  (void *)(((byte *)this) + procindex); };
+	inline void *pProcedure( ) const { if (procindex == 0) return nullptr; else return  (void *)(((byte *)this) + procindex); };
 	int					surfacepropidx;	// index into string tablefor property name
 	inline char * const pszSurfaceProp( void ) const { return ((char *)this) + surfacepropidx; }
 	int					contents;		// See BSPFlags.h for the contents flags
@@ -546,7 +546,7 @@ struct mstudiocompressedikerror_t
 	DECLARE_BYTESWAP_DATADESC();
 	float	scale[6];
 	short	offset[6];
-	inline mstudioanimvalue_t *pAnimvalue( int i ) const { if (offset[i] > 0) return  (mstudioanimvalue_t *)(((byte *)this) + offset[i]); else return NULL; };
+	inline mstudioanimvalue_t *pAnimvalue( int i ) const { if (offset[i] > 0) return  (mstudioanimvalue_t *)(((byte *)this) + offset[i]); else return nullptr; };
 	mstudiocompressedikerror_t() = default;
 
 private:
@@ -577,7 +577,7 @@ struct mstudioikrule_t
 
 	int			iStart;
 	int			ikerrorindex;
-	inline mstudioikerror_t *pError( int i ) const { return  (ikerrorindex) ? (mstudioikerror_t *)(((byte *)this) + ikerrorindex) + (i - iStart) : NULL; };
+	inline mstudioikerror_t *pError( int i ) const { return  (ikerrorindex) ? (mstudioikerror_t *)(((byte *)this) + ikerrorindex) + (i - iStart) : nullptr; };
 
 	float		start;	// beginning of influence
 	float		peak;	// start of full influence
@@ -654,7 +654,7 @@ struct mstudioanim_valueptr_t
 {
 	DECLARE_BYTESWAP_DATADESC();
 	short	offset[3];
-	inline mstudioanimvalue_t *pAnimvalue( int i ) const { if (offset[i] > 0) return  (mstudioanimvalue_t *)(((byte *)this) + offset[i]); else return NULL; };
+	inline mstudioanimvalue_t *pAnimvalue( int i ) const { if (offset[i] > 0) return  (mstudioanimvalue_t *)(((byte *)this) + offset[i]); else return nullptr; };
 };
 
 #define STUDIO_ANIM_RAWPOS	0x01 // Vector48
@@ -683,7 +683,7 @@ struct mstudioanim_t
 	inline Vector48			*pPos( void ) const { return (Vector48 *)(pData() + ((flags & STUDIO_ANIM_RAWROT) != 0) * sizeof( *pQuat48() ) + ((flags & STUDIO_ANIM_RAWROT2) != 0) * sizeof( *pQuat64() ) ); };
 
 	short				nextoffset;
-	inline mstudioanim_t	*pNext( void ) const { if (nextoffset != 0) return  (mstudioanim_t *)(((byte *)this) + nextoffset); else return NULL; };
+	inline mstudioanim_t	*pNext( void ) const { if (nextoffset != 0) return  (mstudioanim_t *)(((byte *)this) + nextoffset); else return nullptr; };
 };
 
 struct mstudiomovement_t
@@ -763,7 +763,7 @@ struct mstudioanimdesc_t
 	short				zeroframespan;	// frames per span
 	short				zeroframecount; // number of spans
 	int					zeroframeindex;
-	byte				*pZeroFrameData( ) const { if (zeroframeindex) return (((byte *)this) + zeroframeindex); else return NULL; };
+	byte				*pZeroFrameData( ) const { if (zeroframeindex) return (((byte *)this) + zeroframeindex); else return nullptr; };
 	mutable float		zeroframestalltime;		// saved during read stalls
 
 	mstudioanimdesc_t() = default;
@@ -793,7 +793,7 @@ struct mstudioactivitymodifier_t
 	DECLARE_BYTESWAP_DATADESC();
 	
 	int					sznameindex;
-	inline char			*pszName() { return (sznameindex) ? (char *)(((byte *)this) + sznameindex ) : NULL; }
+	inline char			*pszName() { return (sznameindex) ? (char *)(((byte *)this) + sznameindex ) : nullptr; }
 };
 
 // sequence descriptions
@@ -888,13 +888,13 @@ struct mstudioseqdesc_t
 	// Key values
 	int					keyvalueindex;
 	int					keyvaluesize;
-	inline const char * KeyValueText( void ) const { return keyvaluesize != 0 ? ((char *)this) + keyvalueindex : NULL; }
+	inline const char * KeyValueText( void ) const { return keyvaluesize != 0 ? ((char *)this) + keyvalueindex : nullptr; }
 
 	int					cycleposeindex;		// index of pose parameter to use as cycle index
 
 	int					activitymodifierindex;
 	int					numactivitymodifiers;
-	inline mstudioactivitymodifier_t *pActivityModifier( int i ) const { Assert( i >= 0 && i < numactivitymodifiers); return activitymodifierindex != 0 ? (mstudioactivitymodifier_t *)(((byte *)this) + activitymodifierindex) + i : NULL; };
+	inline mstudioactivitymodifier_t *pActivityModifier( int i ) const { Assert( i >= 0 && i < numactivitymodifiers); return activitymodifierindex != 0 ? (mstudioactivitymodifier_t *)(((byte *)this) + activitymodifierindex) + i : nullptr; };
 
 	int					unused[5];		// remove/add as appropriate (grow back to 8 ints on version change!)
 
@@ -968,30 +968,30 @@ struct mstudioflexcontrollerui_t
 
 	inline const mstudioflexcontroller_t *pController( void ) const
 	{
-		return !stereo ? (mstudioflexcontroller_t *)( (char *)this + szindex0 ) : NULL;
+		return !stereo ? (mstudioflexcontroller_t *)( (char *)this + szindex0 ) : nullptr;
 	}
-	inline char * const	pszControllerName( void ) const { return !stereo ? pController()->pszName() : NULL; }
+	inline char * const	pszControllerName( void ) const { return !stereo ? pController()->pszName() : nullptr; }
 	inline int			controllerIndex( const CStudioHdr &cStudioHdr ) const;
 
 	inline const mstudioflexcontroller_t *pLeftController( void ) const
 	{
-		return stereo ? (mstudioflexcontroller_t *)( (char *)this + szindex0 ) : NULL;
+		return stereo ? (mstudioflexcontroller_t *)( (char *)this + szindex0 ) : nullptr;
 	}
-	inline char * const	pszLeftName( void ) const { return stereo ? pLeftController()->pszName() : NULL; }
+	inline char * const	pszLeftName( void ) const { return stereo ? pLeftController()->pszName() : nullptr; }
 	inline int			leftIndex( const CStudioHdr &cStudioHdr ) const;
 
 	inline const mstudioflexcontroller_t *pRightController( void ) const
 	{
-		return stereo ? (mstudioflexcontroller_t *)( (char *)this + szindex1 ): NULL;
+		return stereo ? (mstudioflexcontroller_t *)( (char *)this + szindex1 ): nullptr;
 	}
-	inline char * const	pszRightName( void ) const { return stereo ? pRightController()->pszName() : NULL; }
+	inline char * const	pszRightName( void ) const { return stereo ? pRightController()->pszName() : nullptr; }
 	inline int			rightIndex( const CStudioHdr &cStudioHdr ) const;
 
 	inline const mstudioflexcontroller_t *pNWayValueController( void ) const
 	{
-		return remaptype == FLEXCONTROLLER_REMAP_NWAY ? (mstudioflexcontroller_t *)( (char *)this + szindex2 ) : NULL;
+		return remaptype == FLEXCONTROLLER_REMAP_NWAY ? (mstudioflexcontroller_t *)( (char *)this + szindex2 ) : nullptr;
 	}
-	inline char * const	pszNWayValueName( void ) const { return remaptype == FLEXCONTROLLER_REMAP_NWAY ? pNWayValueController()->pszName() : NULL; }
+	inline char * const	pszNWayValueName( void ) const { return remaptype == FLEXCONTROLLER_REMAP_NWAY ? pNWayValueController()->pszName() : nullptr; }
 	inline int			nWayValueIndex( const CStudioHdr &cStudioHdr ) const;
 
 	// Number of controllers this ui description contains, 1, 2 or 3
@@ -1371,8 +1371,8 @@ struct mstudiomesh_t
 	int					vertexoffset;		// vertex mstudiovertex_t
 
 	// Access thin/fat mesh vertex data (only one will return a non-NULL result)
-	const mstudio_meshvertexdata_t	*GetVertexData(		void *pModelData = NULL );
-	const thinModelVertices_t		*GetThinVertexData(	void *pModelData = NULL );
+	const mstudio_meshvertexdata_t	*GetVertexData(		void *pModelData = nullptr );
+	const thinModelVertices_t		*GetThinVertexData(	void *pModelData = nullptr );
 	
 	int					numflexes;			// vertex animation
 	int					flexindex;
@@ -1425,8 +1425,8 @@ struct mstudiomodel_t
 	const vertexFileHeader_t			*CacheVertexData(			void *pModelData );
 
 	// Access thin/fat mesh vertex data (only one will return a non-NULL result)
-	const mstudio_modelvertexdata_t		*GetVertexData(		void *pModelData = NULL );
-	const thinModelVertices_t			*GetThinVertexData(	void *pModelData = NULL );
+	const mstudio_modelvertexdata_t		*GetVertexData(		void *pModelData = nullptr );
+	const thinModelVertices_t			*GetThinVertexData(	void *pModelData = nullptr );
 
 	int					numattachments;
 	int					attachmentindex;
@@ -1450,7 +1450,7 @@ struct mstudiomodel_t
 
 inline bool mstudio_modelvertexdata_t::HasTangentData( void ) const 
 {
-	return (pTangentData != NULL);
+	return (pTangentData != nullptr);
 }
 
 inline int mstudio_modelvertexdata_t::GetGlobalVertexIndex( int i ) const
@@ -1518,7 +1518,7 @@ inline const mstudio_meshvertexdata_t *mstudiomesh_t::GetVertexData( void *pMode
 	vertexdata.modelvertexdata = &( this->pModel()->vertexdata );
 
 	if ( !vertexdata.modelvertexdata->pVertexData )
-		return NULL;
+		return nullptr;
 
 	return &vertexdata;
 }
@@ -1716,7 +1716,7 @@ struct mstudiosrcbonetransform_t
 class virtualgroup_t 
 {
 public:
-	virtualgroup_t( void ) { cache = NULL; };
+	virtualgroup_t( void ) { cache = nullptr; };
 	// tool dependant.  In engine this is a model_t, in tool it's a direct pointer
 	void *cache;
 	// converts cache entry into a usable studiohdr_t *
@@ -1781,7 +1781,7 @@ struct virtualmodel_t
 		if ( (unsigned)sequence >= (unsigned)m_seq.Count() )
 		{
 			Assert( 0 );
-			return 0;
+			return nullptr;
 		}
 		return &m_group[ m_seq[ sequence ].group ];
 	} // Note: user must manage mutex for this
@@ -1961,7 +1961,7 @@ public:
 		if ( ( id == MODEL_VERTEX_FILE_ID ) && ( vertexDataStart != 0 ) )
 			return ( mstudiovertex_t * ) ( vertexDataStart + (byte *)this );
 		else
-			return NULL;
+			return nullptr;
 	}
 	// Accessor to (fat) tangent vertex data (tangents aren't stored in compressed data)
 	const Vector4D *GetTangentData() const
@@ -1969,7 +1969,7 @@ public:
 		if ( ( id == MODEL_VERTEX_FILE_ID ) && ( tangentDataStart != 0 ) )
 			return ( Vector4D * ) ( tangentDataStart + (byte *)this );
 		else
-			return NULL;
+			return nullptr;
 	}
 	// Accessor to thin vertex data
 	const  thinModelVertices_t *GetThinVertexData() const
@@ -1977,7 +1977,7 @@ public:
 		if ( ( id == MODEL_VERTEX_FILE_THIN_ID ) && ( vertexDataStart != 0 ) )
 			return ( thinModelVertices_t * ) ( vertexDataStart + (byte *)this );
 		else
-			return NULL;
+			return nullptr;
 	}
 };
 
@@ -1987,16 +1987,16 @@ inline const mstudio_modelvertexdata_t * mstudiomodel_t::GetVertexData( void *pM
 	const vertexFileHeader_t * pVertexHdr = CacheVertexData( pModelData );
 	if ( !pVertexHdr )
 	{
-		vertexdata.pVertexData = NULL;
-		vertexdata.pTangentData = NULL;
-		return NULL;
+		vertexdata.pVertexData = nullptr;
+		vertexdata.pTangentData = nullptr;
+		return nullptr;
 	}
 
 	vertexdata.pVertexData  = pVertexHdr->GetVertexData();
 	vertexdata.pTangentData = pVertexHdr->GetTangentData();
 
 	if ( !vertexdata.pVertexData )
-		return NULL;
+		return nullptr;
 
 	return &vertexdata;
 }
@@ -2006,7 +2006,7 @@ inline const thinModelVertices_t * mstudiomodel_t::GetThinVertexData( void *pMod
 {
 	const vertexFileHeader_t * pVertexHdr = CacheVertexData( pModelData );
 	if ( !pVertexHdr )
-		return NULL;
+		return nullptr;
 
 	return pVertexHdr->GetThinVertexData();
 }
@@ -2109,10 +2109,10 @@ struct studiohdr2_t
 	inline float		MaxEyeDeflection() const { return flMaxEyeDeflection != 0.0f ? flMaxEyeDeflection : 0.866f; } // default to cos(30) if not set
 
 	int linearboneindex;
-	inline mstudiolinearbone_t *pLinearBones() const { return (linearboneindex) ? (mstudiolinearbone_t *)(((byte *)this) + linearboneindex) : NULL; }
+	inline mstudiolinearbone_t *pLinearBones() const { return (linearboneindex) ? (mstudiolinearbone_t *)(((byte *)this) + linearboneindex) : nullptr; }
 
 	int sznameindex;
-	inline char *pszName() { return (sznameindex) ? (char *)(((byte *)this) + sznameindex ) : NULL; }
+	inline char *pszName() { return (sznameindex) ? (char *)(((byte *)this) + sznameindex ) : nullptr; }
 
 	int m_nBoneFlexDriverCount;
 	int m_nBoneFlexDriverIndex;
@@ -2181,7 +2181,7 @@ struct studiohdr_t
 	{ 
 		mstudiohitboxset_t const *s = pHitboxSet( set );
 		if ( !s )
-			return NULL;
+			return nullptr;
 
 		return s->pHitbox( i );
 	};
@@ -2307,7 +2307,7 @@ struct studiohdr_t
 	// Key values
 	int					keyvalueindex;
 	int					keyvaluesize;
-	inline const char * KeyValueText( void ) const { return keyvaluesize != 0 ? ((char *)this) + keyvalueindex : NULL; }
+	inline const char * KeyValueText( void ) const { return keyvaluesize != 0 ? ((char *)this) + keyvalueindex : nullptr; }
 
 	int					numlocalikautoplaylocks;
 	int					localikautoplaylockindex;
@@ -2408,10 +2408,10 @@ struct studiohdr_t
 
 	inline float		MaxEyeDeflection() const { return studiohdr2index ? pStudioHdr2()->MaxEyeDeflection() : 0.866f; } // default to cos(30) if not set
 
-	inline mstudiolinearbone_t *pLinearBones() const { return studiohdr2index ? pStudioHdr2()->pLinearBones() : NULL; }
+	inline mstudiolinearbone_t *pLinearBones() const { return studiohdr2index ? pStudioHdr2()->pLinearBones() : nullptr; }
 
 	inline int			BoneFlexDriverCount() const { return studiohdr2index ? pStudioHdr2()->m_nBoneFlexDriverCount : 0; }
-	inline const mstudioboneflexdriver_t* BoneFlexDriver( int i ) const { Assert( i >= 0 && i < BoneFlexDriverCount() ); return studiohdr2index ? pStudioHdr2()->pBoneFlexDriver( i ) : NULL; }
+	inline const mstudioboneflexdriver_t* BoneFlexDriver( int i ) const { Assert( i >= 0 && i < BoneFlexDriverCount() ); return studiohdr2index ? pStudioHdr2()->pBoneFlexDriver( i ) : nullptr; }
 
 #ifdef PLATFORM_64BITS
 	void* 				VirtualModel() const { return studiohdr2index ? (void *)( pStudioHdr2()->virtualModel ) : nullptr; }
@@ -2458,16 +2458,16 @@ class CStudioHdr
 {
 public:
 	CStudioHdr( void );
-	CStudioHdr( const studiohdr_t *pStudioHdr, IMDLCache *mdlcache = NULL );
+	CStudioHdr( const studiohdr_t *pStudioHdr, IMDLCache *mdlcache = nullptr );
 	~CStudioHdr() { Term(); }
 
-	void Init( const studiohdr_t *pStudioHdr, IMDLCache *mdlcache = NULL );
+	void Init( const studiohdr_t *pStudioHdr, IMDLCache *mdlcache = nullptr );
 	void Term();
 
 public:
-	inline bool IsVirtual( void ) { return (m_pVModel != NULL); };
-	inline bool IsValid( void ) { return (m_pStudioHdr != NULL); };
-	inline bool IsReadyForAccess( void ) const { return (m_pStudioHdr != NULL); };
+	inline bool IsVirtual( void ) { return (m_pVModel != nullptr); };
+	inline bool IsValid( void ) { return (m_pStudioHdr != nullptr); };
+	inline bool IsReadyForAccess( void ) const { return (m_pStudioHdr != nullptr); };
 	inline virtualmodel_t		*GetVirtualModel( void ) const { return m_pVModel; };
 	inline const studiohdr_t	*GetRenderHdr( void ) const { return m_pStudioHdr; };
 	const studiohdr_t *pSeqStudioHdr( int sequence );
@@ -2692,7 +2692,7 @@ public:
 
 		// ctor
 		CActivityToSequenceMapping( void ) 
-			: m_pSequenceTuples(NULL), m_iSequenceTuplesCount(0), m_ActToSeqHash(8,0,0), m_expectedPStudioHdr(NULL), m_expectedVModel(NULL) 
+			: m_pSequenceTuples(nullptr), m_iSequenceTuplesCount(0), m_ActToSeqHash(8,0,0), m_expectedPStudioHdr(nullptr), m_expectedVModel(nullptr) 
 #if STUDIO_SEQUENCE_ACTIVITY_LAZY_INITIALIZE
 			, m_bIsInitialized(false) 
 #endif
@@ -2701,9 +2701,9 @@ public:
 		// dtor -- not virtual because this class has no inheritors
 		~CActivityToSequenceMapping()
 		{	
-			if ( m_pSequenceTuples != NULL )
+			if ( m_pSequenceTuples != nullptr )
 			{
-				if ( m_pSequenceTuples->pActivityModifiers != NULL )
+				if ( m_pSequenceTuples->pActivityModifiers != nullptr )
 				{
 					delete[] m_pSequenceTuples->pActivityModifiers;
 				}
@@ -2928,14 +2928,14 @@ struct flexsettinghdr_t
 	{ 
 		if ( index < 0 || index >= numindexes )
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		int i = *((int *)(((byte *)this) + indexindex) + index);
 		
 		if (i == -1) 
 		{
-			return NULL;
+			return nullptr;
 		}
 
 		return pSetting( i );
@@ -3003,7 +3003,7 @@ inline int mstudioflexcontrollerui_t::nWayValueIndex( const CStudioHdr &cStudioH
 inline const mstudioflexcontroller_t *mstudioflexcontrollerui_t::pController( int index ) const
 {
 	if ( index < 0 || index > Count() )
-		return NULL;
+		return nullptr;
 
 	if ( remaptype == FLEXCONTROLLER_REMAP_NWAY )
 	{
@@ -3016,17 +3016,17 @@ inline const mstudioflexcontroller_t *mstudioflexcontrollerui_t::pController( in
 		if ( index == 1 )
 			return pNWayValueController();
 
-		return NULL;
+		return nullptr;
 	}
 
 	if ( index > 1 )
-		return NULL;
+		return nullptr;
 
 	if ( stereo )
 		return (mstudioflexcontroller_t *)( ( char * ) this ) + *( &szindex0 + index );
 
 	if ( index > 0 )
-		return NULL;
+		return nullptr;
 
 	return pController();
 }

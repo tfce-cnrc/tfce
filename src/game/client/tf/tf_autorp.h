@@ -29,7 +29,7 @@ class CTFAutoRP : public CAutoGameSystem
 public:
 	CTFAutoRP() : CAutoGameSystem( "CTFAutoRP" )
 	{
-		m_pDataFileKV = NULL;
+		m_pDataFileKV = nullptr;
 		m_pWordTable = new CUtlSymbolTable( 0, 32, true );
 	}
 

@@ -236,16 +236,16 @@ IMPLEMENT_AUTO_LIST( ICaptureFlagAutoList );
 CCaptureFlag::CCaptureFlag()
 {
 #ifdef CLIENT_DLL
-	m_pGlowTrailEffect = NULL;
-	m_pPaperTrailEffect = NULL;
-	m_pGlowEffect = NULL;
-	m_hOldOwner = NULL;
+	m_pGlowTrailEffect = nullptr;
+	m_pPaperTrailEffect = nullptr;
+	m_pGlowEffect = nullptr;
+	m_hOldOwner = nullptr;
 	m_bOldGlowEnabled = true;
 #else
-	m_hReturnIcon = NULL;
+	m_hReturnIcon = nullptr;
 	m_nReturnTime = 60;
-	m_hInitialPlayer = NULL;
-	m_hInitialParent = NULL;
+	m_hInitialPlayer = nullptr;
+	m_hInitialParent = nullptr;
 	m_vecOffset.Init( 0, 0, 0 ); 
 
 	m_iszModel = NULL_STRING;
@@ -287,7 +287,7 @@ CCaptureFlag::~CCaptureFlag()
 	if ( m_pGlowEffect )
 	{
 		delete m_pGlowEffect;
-		m_pGlowEffect = NULL;
+		m_pGlowEffect = nullptr;
 	}
 #endif
 }
@@ -508,7 +508,7 @@ void CCaptureFlag::DestroySiren( void )
 	if ( m_hSirenEffect )
 	{
 		ParticleProp()->StopEmission( m_hSirenEffect );
-		m_hSirenEffect = NULL;
+		m_hSirenEffect = nullptr;
 	}
 }
 
@@ -526,7 +526,7 @@ void CCaptureFlag::UpdateGlowEffect( void )
 	{
 		if ( ShouldHideGlowEffect() )
 		{
-			m_pGlowEffect->SetEntity( NULL );
+			m_pGlowEffect->SetEntity( nullptr );
 		}
 		else
 		{
@@ -656,10 +656,10 @@ void CCaptureFlag::Spawn( void )
 	ResetFlagReturnTime();
 	ResetFlagNeutralTime();
 
-	m_hInitialPlayer = NULL;
+	m_hInitialPlayer = nullptr;
 
 	m_bAllowOwnerPickup = true;
-	m_hPrevOwner = NULL;
+	m_hPrevOwner = nullptr;
 
 	m_bCaptured = false;
 
@@ -692,7 +692,7 @@ void CCaptureFlag::UpdateOnRemove( void )
 	CTFPlayer *pOwnerPlayer = dynamic_cast< CTFPlayer * >( GetOwnerEntity() );
 	if ( pOwnerPlayer )
 	{
-		pOwnerPlayer->SetItem( NULL );
+		pOwnerPlayer->SetItem( nullptr );
 	}
 
 	BaseClass::UpdateOnRemove();
@@ -817,7 +817,7 @@ void CCaptureFlag::Activate( void )
 //-----------------------------------------------------------------------------
 CCaptureFlag* CCaptureFlag::Create( const Vector& vecOrigin, const char *pszModelName, ETFFlagType type )
 {
-	CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( CBaseEntity::CreateNoSpawn( "item_teamflag", vecOrigin, vec3_angle, NULL ) );
+	CCaptureFlag *pFlag = static_cast< CCaptureFlag* >( CBaseEntity::CreateNoSpawn( "item_teamflag", vecOrigin, vec3_angle, nullptr ) );
 	pFlag->m_iszModel = MAKE_STRING( pszModelName );
 	pFlag->m_nType = type;
 
@@ -853,7 +853,7 @@ void CCaptureFlag::Reset( void )
 				CTFRobotDestructionLogic::GetRobotDestructionLogic()->ScorePoints( GetTeamNumber()
 																				 , m_nPointValue.Get()
 																				 , SCORE_REACTOR_RETURNED
-																				 , NULL );
+																				 , nullptr );
 
 				CTFRobotDestructionLogic::GetRobotDestructionLogic()->FlagDestroyed( GetTeamNumber() );
 				m_nPointValue = 0;
@@ -873,7 +873,7 @@ void CCaptureFlag::Reset( void )
 	if ( !m_hInitialParent.Get() )
 	{
 		SetAbsOrigin( m_vecResetPos );
-		SetParent( NULL );
+		SetParent( nullptr );
 	}
 	else
 	{
@@ -888,10 +888,10 @@ void CCaptureFlag::Reset( void )
 	ResetFlagReturnTime();
 	ResetFlagNeutralTime();
 
-	m_hInitialPlayer = NULL;
+	m_hInitialPlayer = nullptr;
 
 	m_bAllowOwnerPickup = true;
-	m_hPrevOwner = NULL;
+	m_hPrevOwner = nullptr;
 	m_flTimeToSetPoisonous = 0.f;
 
 	if ( m_nType == TF_FLAGTYPE_INVADE || m_nType == TF_FLAGTYPE_RESOURCE_CONTROL )
@@ -1255,12 +1255,12 @@ void CCaptureFlag::PickUp( CTFPlayer *pPlayer, bool bInvisible )
 	m_nSkin = m_nSkin + TF_FLAG_NUMBEROFSKINS;
 
 	// Remove the touch function.
-	SetTouch( NULL );
+	SetTouch( nullptr );
 
 	m_hPrevOwner = pPlayer;
 	m_bAllowOwnerPickup = true;
 
-	if ( m_hInitialPlayer.Get() == NULL )
+	if ( m_hInitialPlayer.Get() == nullptr )
 	{
 		m_hInitialPlayer = pPlayer;
 	}
@@ -1567,7 +1567,7 @@ void CCaptureFlag::Capture( CTFPlayer *pPlayer, int nCapturePoint )
 		if ( m_hInitialPlayer.Get() && m_hInitialPlayer.Get() != pPlayer )
 		{
 			CTF_GameStats.Event_PlayerCapturedPoint( ToTFPlayer( m_hInitialPlayer.Get() ) );
-			m_hInitialPlayer = NULL;
+			m_hInitialPlayer = nullptr;
 		}
 
 		// Reward the team
@@ -1680,7 +1680,7 @@ void CCaptureFlag::Capture( CTFPlayer *pPlayer, int nCapturePoint )
 		if ( m_hInitialPlayer.Get() && m_hInitialPlayer.Get() != pPlayer )
 		{
 			CTF_GameStats.Event_PlayerCapturedPoint( ToTFPlayer( m_hInitialPlayer.Get() ) );
-			m_hInitialPlayer = NULL;
+			m_hInitialPlayer = nullptr;
 		}
 
 		// Reward the team
@@ -1920,7 +1920,7 @@ void CCaptureFlag::Drop( CTFPlayer *pPlayer, bool bVisible,  bool bThrown /*= fa
 
 			TheNavMesh->CollectAreasOverlappingExtent< CTFNavArea >( nearExtent, &nearAreaVector );
 
-			CTFNavArea *nearValidArea = NULL;
+			CTFNavArea *nearValidArea = nullptr;
 			float nearRangeSq = FLT_MAX;
 			Vector nearSpot;
 
@@ -2205,8 +2205,8 @@ void CCaptureFlag::SetDisabled( bool bDisabled )
 			AddEffects( EF_NODRAW );
 		}
 
-		SetTouch( NULL );
-		SetThink( NULL );
+		SetTouch( nullptr );
+		SetThink( nullptr );
 	}
 	else
 	{
@@ -2445,7 +2445,7 @@ void CCaptureFlag::DestroyReturnIcon( void )
 		return;
 
 	UTIL_Remove( m_hReturnIcon );
-	m_hReturnIcon = NULL;
+	m_hReturnIcon = nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -2631,7 +2631,7 @@ void CCaptureFlag::ManageTrailEffects( void )
 			{
 				if ( pPlayer->GetAbsVelocity().Length() >= pPlayer->MaxSpeed() * 0.2f )	
 				{
-					if ( m_pPaperTrailEffect == NULL )
+					if ( m_pPaperTrailEffect == nullptr )
 					{
 						if ( !( TFGameRules() && TFGameRules()->IsPVEModeActive() ) )
 						{
@@ -2644,7 +2644,7 @@ void CCaptureFlag::ManageTrailEffects( void )
 					if ( m_pPaperTrailEffect )
 					{
 						ParticleProp()->StopEmission( m_pPaperTrailEffect );
-						m_pPaperTrailEffect = NULL;
+						m_pPaperTrailEffect = nullptr;
 					}
 				}
 			}
@@ -2657,7 +2657,7 @@ void CCaptureFlag::ManageTrailEffects( void )
 		if ( m_pPaperTrailEffect )
 		{
 			ParticleProp()->StopEmission( m_pPaperTrailEffect );
-			m_pPaperTrailEffect = NULL;
+			m_pPaperTrailEffect = nullptr;
 		}
 	}
 }
@@ -2676,8 +2676,8 @@ END_NETWORK_TABLE()
 CCaptureFlagReturnIcon::CCaptureFlagReturnIcon()
 {
 #ifdef CLIENT_DLL
-	m_pReturnProgressMaterial_Empty = NULL;
-	m_pReturnProgressMaterial_Full = NULL;
+	m_pReturnProgressMaterial_Empty = nullptr;
+	m_pReturnProgressMaterial_Full = nullptr;
 #endif
 }
 
@@ -2717,7 +2717,7 @@ void CCaptureFlag::StartFlagTrail( void )
 			char szTrailTeamName[ MAX_PATH ];
 			GetTrailEffect( pPlayer->GetTeamNumber(), szTrailTeamName, sizeof( szTrailTeamName ) );
 
-			CSpriteTrail *pTempTrail = NULL;
+			CSpriteTrail *pTempTrail = nullptr;
 
 			pTempTrail = CSpriteTrail::SpriteTrailCreate( szTrailTeamName, GetAbsOrigin(), true );
 			pTempTrail->SetTransmit( false );

@@ -38,7 +38,7 @@ void CEntitySpawnManager::Spawn( void )
 	BaseClass::Spawn();
 
 	SetNextThink( TICK_NEVER_THINK );
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -198,7 +198,7 @@ void CEntitySpawnPoint::Spawn( void )
 	BaseClass::Spawn();
 
 	SetNextThink( TICK_NEVER_THINK );
-	SetThink( NULL );
+	SetThink( nullptr );
 
 	if ( !m_iszSpawnManagerName )
 	{
@@ -206,7 +206,7 @@ void CEntitySpawnPoint::Spawn( void )
 		return;
 	}
 
-	m_hSpawnManager = dynamic_cast<CEntitySpawnManager*>( gEntList.FindEntityByName( NULL, m_iszSpawnManagerName ) );
+	m_hSpawnManager = dynamic_cast<CEntitySpawnManager*>( gEntList.FindEntityByName( nullptr, m_iszSpawnManagerName ) );
 	if ( !m_hSpawnManager )
 	{
 		AssertMsg2( 0, ("entity_spawn_point %s unable to find spawn_manager_name %s!"), GetEntityName().ToCStr(), m_iszSpawnManagerName.ToCStr() );
@@ -240,7 +240,7 @@ void CEntitySpawnPoint::OnEntityDeleted( CBaseEntity *pEntity )
 	if ( pEntity == m_hMyEntity )
 	{
 		m_flNodeFree = gpGlobals->curtime + 10.f;
-		m_hMyEntity = NULL;
+		m_hMyEntity = nullptr;
 		SetNextThink( gpGlobals->curtime + m_hSpawnManager->GetRespawnTime() );
 		SetThink( &CEntitySpawnPoint::RespawnNotifyThink );
 	}
@@ -250,7 +250,7 @@ void CEntitySpawnPoint::RespawnNotifyThink( void )
 {
 	if ( (gpGlobals->curtime > m_flNodeFree) && m_hSpawnManager->SpawnEntity() )
 	{
-		SetThink( NULL );
+		SetThink( nullptr );
 		SetNextThink( TICK_NEVER_THINK );
 	}
 	else

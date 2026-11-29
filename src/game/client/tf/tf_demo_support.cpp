@@ -31,7 +31,7 @@ ConVar ds_autodelete( "ds_autodelete", "0", FCVAR_CLIENTDLL | FCVAR_DONTRECORD |
 
 CON_COMMAND_F( ds_mark, "Demo support - bookmark (with optional single-word description) the current tick count for the demo being recorded.", FCVAR_CLIENTDLL | FCVAR_DONTRECORD )
 {
-	g_DemoSupport.BookMarkCurrentTick( ( args.ArgC() > 1 ) ? args[1] : NULL );
+	g_DemoSupport.BookMarkCurrentTick( ( args.ArgC() > 1 ) ? args[1] : nullptr );
 }
 
 CON_COMMAND_F( ds_record, "Demo support - start recording a demo.", FCVAR_CLIENTDLL | FCVAR_DONTRECORD )
@@ -62,7 +62,7 @@ static_assert( ARRAYSIZE( g_aDemoEventNames ) == eDemoEvent_Last );
 const char *GetDemoEventName( EDemoEventType eEventType )
 {
 	if ( ( eEventType >= ARRAYSIZE( g_aDemoEventNames ) ) || ( eEventType < 0 ) )
-		return NULL;
+		return nullptr;
 
 	return g_aDemoEventNames[eEventType];
 }

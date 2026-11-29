@@ -25,14 +25,14 @@ public:
 	DECLARE_NETWORKCLASS();
 
 	// Creation.
-	static CTFProjectile_Rocket *Create( CBaseEntity *pLauncher, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = NULL, CBaseEntity *pScorer = NULL );	
+	static CTFProjectile_Rocket *Create( CBaseEntity *pLauncher, const Vector &vecOrigin, const QAngle &vecAngles, CBaseEntity *pOwner = nullptr, CBaseEntity *pScorer = nullptr );	
 	void Spawn() override;
 	void Precache() override;
 	void RocketTouch( CBaseEntity *pOther ) OVERRIDE;
 
 	// IScorer interface
 	CBasePlayer *GetScorer( void ) override;
-	CBasePlayer *GetAssistant( void ) override { return NULL; }
+	CBasePlayer *GetAssistant( void ) override { return nullptr; }
 
 	void	SetScorer( CBaseEntity *pScorer );
 

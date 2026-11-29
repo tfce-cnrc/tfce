@@ -95,7 +95,7 @@ inline QueryResultType IContextualQuery::IsPositionAllowed( const INextBot *me, 
 
 inline const CKnownEntity *IContextualQuery::SelectMoreDangerousThreat( const INextBot *me, const CBaseCombatCharacter *subject, const CKnownEntity *threat1, const CKnownEntity *threat2 ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 

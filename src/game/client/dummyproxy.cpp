@@ -19,7 +19,7 @@ public:
 	bool Init( IMaterial *pMaterial, KeyValues *pKeyValues ) override;
 	void OnBind( void *pC_BaseEntity ) override;
 	void Release( void ) override { delete this; }
-	IMaterial *GetMaterial() override { return NULL; }
+	IMaterial *GetMaterial() override { return nullptr; }
 };
 
 CDummyMaterialProxy::CDummyMaterialProxy()

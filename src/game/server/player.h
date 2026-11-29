@@ -183,7 +183,7 @@ class CBasePlayer;
 class CPlayerInfo : public IBotController, public IPlayerInfo
 {
 public:
-	CPlayerInfo () { m_pParent = NULL; } 
+	CPlayerInfo () { m_pParent = nullptr; } 
 	~CPlayerInfo () {}
 	void SetParent( CBasePlayer *parent ) { m_pParent = parent; } 
 
@@ -294,7 +294,7 @@ public:
 
 	virtual void			InitialSpawn( void );
 	virtual void			InitHUD( void ) {}
-	virtual void			ShowViewPortPanel( const char * name, bool bShow = true, KeyValues *data = NULL );
+	virtual void			ShowViewPortPanel( const char * name, bool bShow = true, KeyValues *data = nullptr );
 
 	virtual void			PlayerDeathThink( void );
 
@@ -344,7 +344,7 @@ public:
 	const QAngle			&EyeAngles( ) override;
 	void					EyePositionAndVectors( Vector *pPosition, Vector *pForward, Vector *pRight, Vector *pUp );
 	const QAngle	&LocalEyeAngles() override;		// Direction of eyes
-	void					EyeVectors( Vector *pForward, Vector *pRight = NULL, Vector *pUp = NULL );
+	void					EyeVectors( Vector *pForward, Vector *pRight = nullptr, Vector *pUp = nullptr );
 	void					CacheVehicleView( void );	// Calculate and cache the position of the player in the vehicle
 
 	// Sets the view angles
@@ -563,7 +563,7 @@ public:
 	// mass/size limit set to zero for none
 	static bool				CanPickupObject( CBaseEntity *pObject, float massLimit, float sizeLimit );
 	virtual void			PickupObject( CBaseEntity *pObject, bool bLimitMassAndSize = true ) {}
-	virtual void			ForceDropOfCarriedPhysObjects( CBaseEntity *pOnlyIfHoldindThis = NULL ) {}
+	virtual void			ForceDropOfCarriedPhysObjects( CBaseEntity *pOnlyIfHoldindThis = nullptr ) {}
 	virtual float			GetHeldObjectMass( IPhysicsObject *pHeldObject );
 
 	void					CheckSuitUpdate();
@@ -660,7 +660,7 @@ public:
 	void					UpdateVPhysicsPosition( const Vector &position, const Vector &velocity, float secondsToArrival );
 
 	// Hint system
-	virtual CHintSystem		*Hints( void ) { return NULL; }
+	virtual CHintSystem		*Hints( void ) { return nullptr; }
 	bool					ShouldShowHints( void ) { return Hints() ? Hints()->ShouldShowHints() : false; }
 	void					SetShowHints( bool bShowHints ) { if (Hints()) Hints()->SetShowHints( bShowHints ); }
 	bool 					HintMessage( int hint, bool bForce = false ) { return Hints() ? Hints()->HintMessage( hint, bForce ) : false; }
@@ -789,7 +789,7 @@ public:
 	void SetLadderNormal( Vector vecLadderNormal ) { m_vecLadderNormal = vecLadderNormal; }
 
 	// Here so that derived classes can use the expresser
-	virtual CAI_Expresser *GetExpresser() { return NULL; };
+	virtual CAI_Expresser *GetExpresser() { return nullptr; };
 
 #if !defined(NO_STEAM)
 	//----------------------------
@@ -1357,7 +1357,7 @@ inline const CUserCmd *CBasePlayer::GetCurrentUserCommand() const
 inline IServerVehicle *CBasePlayer::GetVehicle() 
 { 
 	CBaseEntity *pVehicleEnt = m_hVehicle.Get();
-	return pVehicleEnt ? pVehicleEnt->GetServerVehicle() : NULL;
+	return pVehicleEnt ? pVehicleEnt->GetServerVehicle() : nullptr;
 }
 
 inline CBaseEntity *CBasePlayer::GetVehicleEntity() 
@@ -1367,7 +1367,7 @@ inline CBaseEntity *CBasePlayer::GetVehicleEntity()
 
 inline bool CBasePlayer::IsInAVehicle( void ) const 
 { 
-	return ( NULL != m_hVehicle.Get() ) ? true : false; 
+	return ( nullptr != m_hVehicle.Get() ) ? true : false; 
 }
 
 inline void CBasePlayer::SetTouchedPhysics( bool bTouch ) 
@@ -1403,7 +1403,7 @@ inline bool CBasePlayer::IsFiringWeapon( void ) const
 inline CBasePlayer *ToBasePlayer( CBaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsPlayer() )
-		return NULL;
+		return nullptr;
 #if _DEBUG
 	return dynamic_cast<CBasePlayer *>( pEntity );
 #else
@@ -1414,7 +1414,7 @@ inline CBasePlayer *ToBasePlayer( CBaseEntity *pEntity )
 inline const CBasePlayer *ToBasePlayer( const CBaseEntity *pEntity )
 {
 	if ( !pEntity || !pEntity->IsPlayer() )
-		return NULL;
+		return nullptr;
 #if _DEBUG
 	return dynamic_cast<const CBasePlayer *>( pEntity );
 #else
@@ -1436,7 +1436,7 @@ bool ForEachPlayer( Functor &func )
 	{
 		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 
-		if (player == NULL)
+		if (player == nullptr)
 			continue;
 
 		if (FNullEnt( player->edict() ))
@@ -1487,7 +1487,7 @@ inline bool ForEachPlayer( IPlayerFunctor &func )
 	{
 		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 
-		if (player == NULL)
+		if (player == nullptr)
 			continue;
 
 		if (FNullEnt( player->edict() ))
@@ -1530,7 +1530,7 @@ int CollectPlayers( CUtlVector< T * > *playerVector, int team = TEAM_ANY, bool i
 	{
 		CBasePlayer *player = UTIL_PlayerByIndex( i );
 
-		if ( player == NULL )
+		if ( player == nullptr )
 			continue;
 
 		if ( FNullEnt( player->edict() ) )
@@ -1566,7 +1566,7 @@ int CollectHumanPlayers( CUtlVector< T * > *playerVector, int team = TEAM_ANY, b
 	{
 		CBasePlayer *player = UTIL_PlayerByIndex( i );
 
-		if ( player == NULL )
+		if ( player == nullptr )
 			continue;
 
 		if ( FNullEnt( player->edict() ) )

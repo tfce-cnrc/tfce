@@ -39,7 +39,7 @@ public:
 	int		GetWeaponID( void ) const override			{ return TF_WEAPON_SMG; }
 
 	virtual int		GetDamageType( void ) const;
-	bool	CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget = NULL ) OVERRIDE;
+	bool	CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget = nullptr ) OVERRIDE;
 
 	bool			CanHeadshot( void ) const { int iMode = 0; CALL_ATTRIB_HOOK_INT( iMode, set_weapon_mode ); return (iMode == 1); };
 

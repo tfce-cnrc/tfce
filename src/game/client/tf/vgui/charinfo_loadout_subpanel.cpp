@@ -32,11 +32,11 @@ ConVar tf_explanations_charinfopanel( "tf_explanations_charinfopanel", "0", FCVA
 //-----------------------------------------------------------------------------
 CImageButton::CImageButton( vgui::Panel *parent, const char *panelName ) : BaseClass( parent, panelName, "" )
 {
-	m_pszActiveImageName = NULL;
-	m_pszInactiveImageName = NULL;
+	m_pszActiveImageName = nullptr;
+	m_pszInactiveImageName = nullptr;
 
-	m_pActiveImage = NULL;
-	m_pInactiveImage = NULL;
+	m_pActiveImage = nullptr;
+	m_pInactiveImage = nullptr;
 
 	m_ActiveDrawColor = Color(255,255,255,255);
 	m_InactiveDrawColor = Color(255,255,255,255);
@@ -51,7 +51,7 @@ void CImageButton::ApplySettings( KeyValues *inResourceData )
 
 	// Active Image
 	delete [] m_pszActiveImageName;
-	m_pszActiveImageName = NULL;
+	m_pszActiveImageName = nullptr;
 
 	const char *activeImageName = inResourceData->GetString( "activeimage", "" );
 	if ( *activeImageName )
@@ -61,7 +61,7 @@ void CImageButton::ApplySettings( KeyValues *inResourceData )
 
 	// Inactive Image
 	delete [] m_pszInactiveImageName;
-	m_pszInactiveImageName = NULL;
+	m_pszInactiveImageName = nullptr;
 
 	const char *inactiveImageName = inResourceData->GetString( "inactiveimage", "" );
 	if ( *inactiveImageName )
@@ -319,12 +319,12 @@ CCharInfoLoadoutSubPanel::CCharInfoLoadoutSubPanel(Panel *parent) : vgui::Proper
 	m_pClassLoadoutPanel = new CClassLoadoutPanel( this );
 	m_pArmoryPanel = new CArmoryPanel( this, "armory_panel" );
 	m_pInspectPanel = new CTFItemInspectionPanel( this, "InspectionPanel" );
-	m_pSelectLabel = NULL;
-	m_pLoadoutChangesLabel = NULL;
-	m_pNoSteamLabel = NULL;
-	m_pNoGCLabel = NULL;
-	m_pClassLabel = NULL;
-	m_pItemsLabel = NULL;
+	m_pSelectLabel = nullptr;
+	m_pLoadoutChangesLabel = nullptr;
+	m_pNoSteamLabel = nullptr;
+	m_pNoGCLabel = nullptr;
+	m_pClassLabel = nullptr;
+	m_pItemsLabel = nullptr;
 	m_bSnapClassLayout = false;
 	m_bClassLayoutDirty = false;
 	m_flStartExplanationsAt = 0;

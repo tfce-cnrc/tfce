@@ -217,7 +217,7 @@ public:
 	//-----------------------------------------------------------------------------
 	// Purpose: Sets the flag status
 	//-----------------------------------------------------------------------------
-	void SetFlagStatus( int iStatus, CBasePlayer *pNewOwner = NULL );
+	void SetFlagStatus( int iStatus, CBasePlayer *pNewOwner = nullptr );
 
 // Game DLL Functions
 #ifdef GAME_DLL

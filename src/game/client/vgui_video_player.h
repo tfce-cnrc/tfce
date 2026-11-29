@@ -25,7 +25,7 @@ class VideoPlayerPanel : public vgui::Panel		// Should this be EditablePanel ?
 
 		DECLARE_CLASS_SIMPLE( VideoPlayerPanel, vgui::Panel );
 	
-							VideoPlayerPanel( vgui::Panel *parent, const char *panelName, int nXpos, int nYpos, int nWidth, int nHeight, const char *pVideoFile = NULL );
+							VideoPlayerPanel( vgui::Panel *parent, const char *panelName, int nXpos, int nYpos, int nWidth, int nHeight, const char *pVideoFile = nullptr );
 	
 		virtual			   ~VideoPlayerPanel();
 

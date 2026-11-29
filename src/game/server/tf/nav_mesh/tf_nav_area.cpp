@@ -130,7 +130,7 @@ void CTFNavArea::ScriptGetAdjacentAreas( int dir, HSCRIPT hTable )
 HSCRIPT CTFNavArea::ScriptGetAdjacentArea( int dir, int i )
 {
 	if ( dir >= NUM_DIRECTIONS )
-		return NULL;
+		return nullptr;
 
 	return ToHScript( GetAdjacentArea( (NavDirType)dir, i ) );
 }
@@ -139,7 +139,7 @@ HSCRIPT CTFNavArea::ScriptGetAdjacentArea( int dir, int i )
 HSCRIPT CTFNavArea::ScriptGetRandomAdjacentArea( int dir )
 {
 	if ( dir >= NUM_DIRECTIONS )
-		return NULL;
+		return nullptr;
 
 	return ToHScript( GetRandomAdjacentArea( (NavDirType)dir ) );
 }
@@ -221,7 +221,7 @@ bool CTFNavArea::ScriptIsConnectedArea( HSCRIPT hArea, int dir )
 void CTFNavArea::ScriptMarkAsBlocked( int teamID )
 {
 	m_attributeFlags |= NAV_MESH_NAV_BLOCKER;
-	MarkAsBlocked( teamID, NULL );
+	MarkAsBlocked( teamID, nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -414,7 +414,7 @@ CTFNavArea::CTFNavArea( void )
 	m_distanceToBombTarget = 0.0f;
 	m_TFMark = 0;
 	m_invasionSearchMarker = (unsigned int)-1;
-	m_hScriptInstance = NULL;
+	m_hScriptInstance = nullptr;
 }
 
 CTFNavArea::~CTFNavArea( void )
@@ -422,7 +422,7 @@ CTFNavArea::~CTFNavArea( void )
 	if ( g_pScriptVM && m_hScriptInstance )
 	{
 		g_pScriptVM->RemoveInstance( m_hScriptInstance );
-		m_hScriptInstance = NULL;
+		m_hScriptInstance = nullptr;
 	}
 }
 
@@ -523,7 +523,7 @@ void CTFNavArea::Draw( void ) const
  */
 CTFNavArea *CTFNavArea::GetNextIncursionArea( int team ) const
 {
-	CTFNavArea *nextIncursionArea = NULL;
+	CTFNavArea *nextIncursionArea = nullptr;
 	float nextIncursionDistance = GetIncursionDistance( team );
 
 	for( int dir=0; dir<NUM_DIRECTIONS; ++dir )
@@ -854,7 +854,7 @@ bool CTFNavArea::IsValidForWanderingPopulation( void ) const
 //--------------------------------------------------------------------------------------------------------
 void CTFNavArea::AddPotentiallyVisibleActor( CBaseCombatCharacter *who )
 {
-	if ( who == NULL )
+	if ( who == nullptr )
 	{
 		return;
 	}

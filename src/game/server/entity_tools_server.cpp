@@ -23,11 +23,11 @@ class CServerTools : public IServerTools
 public:
 	// Inherited from IServerTools
 	IServerEntity *GetIServerEntity( IClientEntity *pClientEntity ) override;
-	bool GetPlayerPosition( Vector &org, QAngle &ang, IClientEntity *pClientPlayer = NULL ) override;
-	bool SnapPlayerToPosition( const Vector &org, const QAngle &ang, IClientEntity *pClientPlayer = NULL ) override;
-	int GetPlayerFOV( IClientEntity *pClientPlayer = NULL ) override;
-	bool SetPlayerFOV( int fov, IClientEntity *pClientPlayer = NULL ) override;
-	bool IsInNoClipMode( IClientEntity *pClientPlayer = NULL ) override;
+	bool GetPlayerPosition( Vector &org, QAngle &ang, IClientEntity *pClientPlayer = nullptr ) override;
+	bool SnapPlayerToPosition( const Vector &org, const QAngle &ang, IClientEntity *pClientPlayer = nullptr ) override;
+	int GetPlayerFOV( IClientEntity *pClientPlayer = nullptr ) override;
+	bool SetPlayerFOV( int fov, IClientEntity *pClientPlayer = nullptr ) override;
+	bool IsInNoClipMode( IClientEntity *pClientPlayer = nullptr ) override;
 	CBaseEntity *FirstEntity( void ) override;
 	CBaseEntity *NextEntity( CBaseEntity *pEntity ) override;
 	CBaseEntity *FindEntityByHammerID( int iHammerID ) override;
@@ -59,21 +59,21 @@ public:
 	CGlobalEntityList *GetEntityList( void ) override;
 	bool IsEntityPtr( void *pTest ) override;
 	CBaseEntity *FindEntityByClassname( CBaseEntity *pStartEntity, const char *szName ) override;
-	CBaseEntity *FindEntityByName( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL, IEntityFindFilter *pFilter = NULL ) override;
+	CBaseEntity *FindEntityByName( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity = nullptr, CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr, IEntityFindFilter *pFilter = nullptr ) override;
 	CBaseEntity *FindEntityInSphere( CBaseEntity *pStartEntity, const Vector &vecCenter, float flRadius ) override;
 	CBaseEntity *FindEntityByTarget( CBaseEntity *pStartEntity, const char *szName ) override;
 	CBaseEntity *FindEntityByModel( CBaseEntity *pStartEntity, const char *szModelName ) override;
-	CBaseEntity *FindEntityByNameNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
-	CBaseEntity *FindEntityByNameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
+	CBaseEntity *FindEntityByNameNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = nullptr, CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr ) override;
+	CBaseEntity *FindEntityByNameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = nullptr, CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr ) override;
 	CBaseEntity *FindEntityByClassnameNearest( const char *szName, const Vector &vecSrc, float flRadius ) override;
 	CBaseEntity *FindEntityByClassnameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius ) override;
 	CBaseEntity *FindEntityByClassnameWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecMins, const Vector &vecMaxs ) override;
-	CBaseEntity *FindEntityGeneric( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
-	CBaseEntity *FindEntityGenericWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
-	CBaseEntity *FindEntityGenericNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
+	CBaseEntity *FindEntityGeneric( CBaseEntity *pStartEntity, const char *szName, CBaseEntity *pSearchingEntity = nullptr, CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr ) override;
+	CBaseEntity *FindEntityGenericWithin( CBaseEntity *pStartEntity, const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = nullptr, CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr ) override;
+	CBaseEntity *FindEntityGenericNearest( const char *szName, const Vector &vecSrc, float flRadius, CBaseEntity *pSearchingEntity = nullptr, CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr ) override;
 	CBaseEntity *FindEntityNearestFacing( const Vector &origin, const Vector &facing, float threshold ) override;
 	CBaseEntity *FindEntityClassNearestFacing( const Vector &origin, const Vector &facing, float threshold, char *classname ) override;
-	CBaseEntity *FindEntityProcedural( const char *szName, CBaseEntity *pSearchingEntity = NULL, CBaseEntity *pActivator = NULL, CBaseEntity *pCaller = NULL ) override;
+	CBaseEntity *FindEntityProcedural( const char *szName, CBaseEntity *pSearchingEntity = nullptr, CBaseEntity *pActivator = nullptr, CBaseEntity *pCaller = nullptr ) override;
 };
 
 
@@ -93,21 +93,21 @@ static_assert( VSERVERTOOLS_INTERFACE_VERSION_INT == 3 );
 
 IServerEntity *CServerTools::GetIServerEntity( IClientEntity *pClientEntity )
 {
-	if ( pClientEntity == NULL )
-		return NULL;
+	if ( pClientEntity == nullptr )
+		return nullptr;
 
 	CBaseHandle ehandle = pClientEntity->GetRefEHandle();
 	if ( ehandle.GetEntryIndex() >= MAX_EDICTS )
-		return NULL; // the first MAX_EDICTS entities are networked, the rest are client or server only
+		return nullptr; // the first MAX_EDICTS entities are networked, the rest are client or server only
 
 	IHandleEntity *pEnt = gEntList.LookupEntityByNetworkIndex( ehandle.GetEntryIndex() );
-	if ( pEnt == NULL )
-		return NULL;
+	if ( pEnt == nullptr )
+		return nullptr;
 
 	CBaseHandle h = gEntList.GetNetworkableHandle( ehandle.GetEntryIndex() );
 	const int mask = ( 1 << NUM_NETWORKED_EHANDLE_SERIAL_NUMBER_BITS ) - 1;
 	if ( !h.IsValid() || ( ( h.GetSerialNumber() & mask ) != ( ehandle.GetSerialNumber() & mask ) ) )
-		return NULL;
+		return nullptr;
 
 	IServerUnknown *pUnk = static_cast< IServerUnknown* >( pEnt );
 	return pUnk->GetBaseEntity();
@@ -117,7 +117,7 @@ bool CServerTools::GetPlayerPosition( Vector &org, QAngle &ang, IClientEntity *p
 {
 	IServerEntity *pServerPlayer = GetIServerEntity( pClientPlayer );
 	CBasePlayer *pPlayer = pServerPlayer ? ( CBasePlayer* )pServerPlayer : UTIL_GetLocalPlayer();
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return false;
 
 	org = pPlayer->EyePosition();
@@ -129,14 +129,14 @@ bool CServerTools::SnapPlayerToPosition( const Vector &org, const QAngle &ang, I
 {
 	IServerEntity *pServerPlayer = GetIServerEntity( pClientPlayer );
 	CBasePlayer *pPlayer = pServerPlayer ? ( CBasePlayer* )pServerPlayer : UTIL_GetLocalPlayer();
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return false;
 
 	pPlayer->SetAbsOrigin( org - pPlayer->GetViewOffset() );
 	pPlayer->SnapEyeAngles( ang );
 
 	// Disengage from hierarchy
-	pPlayer->SetParent( NULL );
+	pPlayer->SetParent( nullptr );
 
 	return true;
 }
@@ -145,7 +145,7 @@ int CServerTools::GetPlayerFOV( IClientEntity *pClientPlayer )
 {
 	IServerEntity *pServerPlayer = GetIServerEntity( pClientPlayer );
 	CBasePlayer *pPlayer = pServerPlayer ? ( CBasePlayer* )pServerPlayer : UTIL_GetLocalPlayer();
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return 0;
 
 	return pPlayer->GetFOV();
@@ -155,7 +155,7 @@ bool CServerTools::SetPlayerFOV( int fov, IClientEntity *pClientPlayer )
 {
 	IServerEntity *pServerPlayer = GetIServerEntity( pClientPlayer );
 	CBasePlayer *pPlayer = pServerPlayer ? ( CBasePlayer* )pServerPlayer : UTIL_GetLocalPlayer();
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return false;
 
 	pPlayer->SetDefaultFOV( fov );
@@ -167,7 +167,7 @@ bool CServerTools::IsInNoClipMode( IClientEntity *pClientPlayer )
 {
 	IServerEntity *pServerPlayer = GetIServerEntity( pClientPlayer );
 	CBasePlayer *pPlayer = pServerPlayer ? ( CBasePlayer* )pServerPlayer : UTIL_GetLocalPlayer();
-	if ( pPlayer == NULL )
+	if ( pPlayer == nullptr )
 		return true;
 
 	return pPlayer->GetMoveType() == MOVETYPE_NOCLIP;
@@ -182,7 +182,7 @@ CBaseEntity *CServerTools::NextEntity( CBaseEntity *pEntity )
 {
 	CBaseEntity *pEnt;
 
-	if ( pEntity == NULL )
+	if ( pEntity == nullptr )
 	{
 		pEnt = gEntList.FirstEnt();
 	}
@@ -203,7 +203,7 @@ CBaseEntity *CServerTools::FindEntityByHammerID( int iHammerID )
 			return pEntity;
 		pEntity = gEntList.NextEnt( pEntity );
 	}
-	return NULL;
+	return nullptr;
 }
 
 bool CServerTools::GetKeyValue( CBaseEntity *pEntity, const char *szField, char *szValue, int iMaxLen )
@@ -297,7 +297,7 @@ CBaseEntity *CServerTools::GetBaseEntityByEntIndex( int iEntIndex )
 	if ( pEdict )
 		return CBaseEntity::Instance( pEdict );
 	else
-		return NULL;
+		return nullptr;
 }
 
 IEntityFactoryDictionary *CServerTools::GetEntityFactoryDictionary( void )

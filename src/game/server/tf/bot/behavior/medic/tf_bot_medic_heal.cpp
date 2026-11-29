@@ -29,8 +29,8 @@ ConVar tf_bot_medic_max_call_response_range( "tf_bot_medic_max_call_response_ran
 ActionResult< CTFBot >	CTFBotMedicHeal::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
 	m_chasePath.SetMinLookAheadDistance( me->GetDesiredPathLookAheadRange() );
-	m_patient = NULL;
-	m_coverArea = NULL;
+	m_patient = nullptr;
+	m_coverArea = nullptr;
 	m_patientAnchorPos = vec3_origin;
 	m_isPatientRunningTimer.Invalidate();
 
@@ -129,8 +129,8 @@ public:
 
 		// respond to calls for help
 		// NOTE: For now, only attend to HUMAN calls for help
-		CTFPlayer *currentCaller = NULL;
-		CTFPlayer *contenderCaller = NULL;
+		CTFPlayer *currentCaller = nullptr;
+		CTFPlayer *contenderCaller = nullptr;
 		CTFBotPathCost cost( m_me, FASTEST_ROUTE );
 		
 		if ( !current->IsBot() && current->IsCallingForMedic() && m_me->IsRangeLessThan( current, tf_bot_medic_max_call_response_range.GetFloat() ) )
@@ -213,7 +213,7 @@ public:
 			return true;
 
 		CTFPlayer *player = dynamic_cast< CTFPlayer * >( known.GetEntity() );
-		if ( player == NULL )
+		if ( player == nullptr )
 			return true;
 
 		if ( m_me->IsSelf( player ) )
@@ -252,7 +252,7 @@ CTFPlayer *CTFBotMedicHeal::SelectPatient( CTFBot *me, CTFPlayer *current )
 
 	if ( medigun )
 	{
-		if ( current == NULL || !current->IsAlive() )
+		if ( current == nullptr || !current->IsAlive() )
 		{
 			current = ToTFPlayer( medigun->GetHealTarget() );
 		}
@@ -328,7 +328,7 @@ public:
 	CFindMostInjuredNeighbor( CTFBot *me, float maxRange, bool isInCombat )
 	{
 		m_me = me;
-		m_mostInjured = NULL;
+		m_mostInjured = nullptr;
 		m_injuredHealthRatio = 1.0f;
 		m_isOnFire = false;
 		m_maxRange = maxRange;
@@ -485,7 +485,7 @@ ActionResult< CTFBot >	CTFBotMedicHeal::Update( CTFBot *me, float interval )
 	m_patient = SelectPatient( me, m_patient );
 
 	// prevent a group of medic healing each other in a loop. always heal the top guy in the chain
-	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() && m_patient != NULL && m_patient->IsPlayerClass( TF_CLASS_MEDIC ) )
+	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() && m_patient != nullptr && m_patient->IsPlayerClass( TF_CLASS_MEDIC ) )
 	{
 		CUtlVector< CBaseEntity* > seenPatients;
 		seenPatients.AddToTail( m_patient );
@@ -502,7 +502,7 @@ ActionResult< CTFBot >	CTFBotMedicHeal::Update( CTFBot *me, float interval )
 		}
 	}
 
-	if ( m_patient == NULL )
+	if ( m_patient == nullptr )
 	{
 		// no patients
 
@@ -534,7 +534,7 @@ ActionResult< CTFBot >	CTFBotMedicHeal::Update( CTFBot *me, float interval )
 	if ( m_patient->m_Shared.InCond( TF_COND_SELECTED_TO_TELEPORT ) )
 	{
 		// find closest teleporter entrance to patient's location
-		CObjectTeleporter *closeTeleporter = NULL;
+		CObjectTeleporter *closeTeleporter = nullptr;
 		float closeRangeSq = FLT_MAX;
 
 		CUtlVector< CBaseObject * > objVector;
@@ -604,14 +604,14 @@ ActionResult< CTFBot >	CTFBotMedicHeal::Update( CTFBot *me, float interval )
 		}
 
 		// juice 'em
-		me->GetBodyInterface()->AimHeadTowards( actualHealTarget, IBody::CRITICAL, 1.0f, NULL, "Aiming at my patient" );
+		me->GetBodyInterface()->AimHeadTowards( actualHealTarget, IBody::CRITICAL, 1.0f, nullptr, "Aiming at my patient" );
 
-		if ( medigun->GetHealTarget() == NULL || medigun->GetHealTarget() == actualHealTarget )
+		if ( medigun->GetHealTarget() == nullptr || medigun->GetHealTarget() == actualHealTarget )
 		{
 			// only hold fire button if we're healing who we think we're healing
 			me->PressFireButton();
 			isHealTargetBlocked = false;
-			isActivelyHealing = ( medigun->GetHealTarget() != NULL );
+			isActivelyHealing = ( medigun->GetHealTarget() != nullptr );
 		}
 		else
 		{
@@ -742,7 +742,7 @@ ActionResult< CTFBot >	CTFBotMedicHeal::Update( CTFBot *me, float interval )
 
 		if ( knownThreat && knownThreat->GetEntity() )
 		{
-			me->GetBodyInterface()->AimHeadTowards( knownThreat->GetEntity(), IBody::IMPORTANT, 1.0f, NULL, "Aiming at an enemy" );
+			me->GetBodyInterface()->AimHeadTowards( knownThreat->GetEntity(), IBody::IMPORTANT, 1.0f, nullptr, "Aiming at an enemy" );
 		}
 	}
 	else
@@ -905,7 +905,7 @@ void CTFBotMedicHeal::ComputeFollowPosition( CTFBot *me )
 
 	m_followGoal = me->GetAbsOrigin();
 
-	if ( m_patient == NULL )
+	if ( m_patient == nullptr )
 	{
 		return;
 	}
@@ -960,7 +960,7 @@ void CTFBotMedicHeal::ComputeFollowPosition( CTFBot *me )
 	float closeSafetyRangeSq = FLT_MAX;
 
 	trace_t trace;
-	NextBotTraceFilterIgnoreActors traceFilter( NULL, COLLISION_GROUP_NONE );
+	NextBotTraceFilterIgnoreActors traceFilter( nullptr, COLLISION_GROUP_NONE );
 
 	float angle;
 	float inc = M_PI / tf_bot_medic_cover_test_resolution.GetFloat();

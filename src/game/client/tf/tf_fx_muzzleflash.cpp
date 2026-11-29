@@ -69,7 +69,7 @@ void TF_3rdPersonMuzzleFlashCallback( const CEffectData &data )
 
 			SimpleParticle *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), pSimple->GetPMaterial( VarArgs( "effects/muzzleflash%d", random->RandomInt(1,4) ) ), offset );
 				
-			if ( pParticle == NULL )
+			if ( pParticle == nullptr )
 				return;
 
 			pParticle->m_flLifetime		= 0.0f;
@@ -101,7 +101,7 @@ void TF_3rdPersonMuzzleFlashCallback( const CEffectData &data )
 
 			SimpleParticle *pParticle = (SimpleParticle *) pSimple->AddParticle( sizeof( SimpleParticle ), pSimple->GetPMaterial( VarArgs( "effects/muzzleflash%d", random->RandomInt(1,4) ) ), offset );
 				
-			if ( pParticle == NULL )
+			if ( pParticle == nullptr )
 				return;
 
 			pParticle->m_flLifetime		= 0.0f;
@@ -165,7 +165,7 @@ void TF_3rdPersonMuzzleFlashCallback_SentryGun( const CEffectData &data )
 		// The created entity kills itself
 		//C_MuzzleFlashModel::CreateMuzzleFlashModel( "models/effects/sentry1_muzzle/sentry1_muzzle.mdl", pEnt, iMuzzleFlashAttachment );
 
-		const char *pszMuzzleFlashParticleEffect = NULL;
+		const char *pszMuzzleFlashParticleEffect = nullptr;
 		switch( iUpgradeLevel )
 		{
 		case 1:
@@ -199,10 +199,10 @@ C_MuzzleFlashModel *C_MuzzleFlashModel::CreateMuzzleFlashModel( const char *pszM
 {
 	C_MuzzleFlashModel *pFlash = new C_MuzzleFlashModel;
 	if ( !pFlash )
-		return NULL;
+		return nullptr;
 
 	if ( !pFlash->InitializeMuzzleFlash( pszModelName, pParent, iAttachment, flLifetime ) )
-		return NULL;
+		return nullptr;
 
 	return pFlash;
 }

@@ -29,8 +29,8 @@
 //----------------------------------------------------------------------------------------------------------
 NextBotGroundLocomotion::NextBotGroundLocomotion( INextBot *bot ) : ILocomotion( bot )
 {
-	m_nextBot = NULL;
-	m_ladder = NULL;
+	m_nextBot = nullptr;
+	m_ladder = nullptr;
 	m_desiredLean.x = 0.0f;
 	m_desiredLean.y = 0.0f;
 	m_desiredLean.z = 0.0f;
@@ -66,11 +66,11 @@ void NextBotGroundLocomotion::Reset( void )
 	m_desiredLean.y = 0.0f;
 	m_desiredLean.z = 0.0f;
 	
-	m_ladder = NULL;
+	m_ladder = nullptr;
 
 	m_isJumping = false;
 	m_isJumpingAcrossGap = false;
-	m_ground = NULL;
+	m_ground = nullptr;
 	m_groundNormal = Vector( 0, 0, 1.0f );
 	m_isClimbingUpToLedge = false;
 	m_isUsingFullFeetTrace = false;
@@ -490,7 +490,7 @@ bool NextBotGroundLocomotion::DetectCollision( trace_t *pTrace, int &recursionLi
 {
 	IBody *body = GetBot()->GetBodyInterface();
 
-	CBaseEntity *ignore = m_ignorePhysicsPropTimer.IsElapsed() ? NULL : m_ignorePhysicsProp;
+	CBaseEntity *ignore = m_ignorePhysicsPropTimer.IsElapsed() ? nullptr : m_ignorePhysicsProp;
 	GroundLocomotionCollisionTraceFilter filter( GetBot(), ignore, body->GetCollisionGroup() );
 
 	TraceHull( from, to, vecMins, vecMaxs, body->GetSolidMask(), &filter, pTrace );
@@ -503,7 +503,7 @@ bool NextBotGroundLocomotion::DetectCollision( trace_t *pTrace, int &recursionLi
 	//
 
 	// bust through "flimsy" breakables and keep on going
-	if ( pTrace->DidHitNonWorldEntity() && pTrace->m_pEnt != NULL )
+	if ( pTrace->DidHitNonWorldEntity() && pTrace->m_pEnt != nullptr )
 	{
 		CBaseEntity *other = pTrace->m_pEnt;
 
@@ -552,7 +552,7 @@ Vector NextBotGroundLocomotion::ResolveCollision( const Vector &from, const Vect
 	VPROF_BUDGET( "NextBotGroundLocomotion::ResolveCollision", "NextBotExpensive" );
 
 	IBody *body = GetBot()->GetBodyInterface();
-	if ( body == NULL || recursionLimit < 0 )
+	if ( body == nullptr || recursionLimit < 0 )
 	{
 		Assert( !m_bRecomputePostureOnCollision );
 		return to;
@@ -677,7 +677,7 @@ Vector NextBotGroundLocomotion::ResolveCollision( const Vector &from, const Vect
 			if ( trace.m_pEnt && !trace.m_pEnt->IsWorld() )
 			{
 				// only ignore physics props that are not doors
-				if ( dynamic_cast< CPhysicsProp * >( trace.m_pEnt ) != NULL && dynamic_cast< CBasePropDoor * >( trace.m_pEnt ) == NULL )
+				if ( dynamic_cast< CPhysicsProp * >( trace.m_pEnt ) != nullptr && dynamic_cast< CBasePropDoor * >( trace.m_pEnt ) == nullptr )
 				{
 					IPhysicsObject *physics = trace.m_pEnt->VPhysicsGetObject();
 					if ( physics && physics->IsMoveable() )
@@ -772,11 +772,11 @@ Vector NextBotGroundLocomotion::ResolveCollision( const Vector &from, const Vect
 class ClosestActorsScan
 {
 public:
-	ClosestActorsScan( const Vector &spot, int team, float maxRange = 0.0f, CBaseCombatCharacter *ignore = NULL )
+	ClosestActorsScan( const Vector &spot, int team, float maxRange = 0.0f, CBaseCombatCharacter *ignore = nullptr )
 	{
 		m_spot = spot;
 		m_team = team;
-		m_close = NULL;
+		m_close = nullptr;
 		
 		if ( maxRange > 0.0f )
 		{
@@ -935,7 +935,7 @@ void NextBotGroundLocomotion::UpdateGroundConstraint( void )
 	}
 		
 	IBody *body = GetBot()->GetBodyInterface();
-	if ( body == NULL )
+	if ( body == nullptr )
 	{
 		return;
 	}
@@ -1200,7 +1200,7 @@ void NextBotGroundLocomotion::Stop( void )
  */
 bool NextBotGroundLocomotion::IsOnGround( void ) const
 {
-	return (m_nextBot->GetGroundEntity() != NULL);
+	return (m_nextBot->GetGroundEntity() != nullptr);
 }
 
 
@@ -1210,8 +1210,8 @@ bool NextBotGroundLocomotion::IsOnGround( void ) const
  */
 void NextBotGroundLocomotion::OnLeaveGround( CBaseEntity *ground )
 {
-	m_nextBot->SetGroundEntity( NULL );
-	m_ground = NULL;
+	m_nextBot->SetGroundEntity( nullptr );
+	m_ground = nullptr;
 
 	if ( GetBot()->IsDebugging( NEXTBOT_LOCOMOTION ) )
 	{
@@ -1320,7 +1320,7 @@ void NextBotGroundLocomotion::DescendLadder( const CNavLadder *ladder, const CNa
 //----------------------------------------------------------------------------------------------------------
 bool NextBotGroundLocomotion::IsUsingLadder( void ) const
 {
-	return ( m_ladder != NULL );
+	return ( m_ladder != nullptr );
 }
 
 

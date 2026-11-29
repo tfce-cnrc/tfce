@@ -238,7 +238,7 @@ void CBaseTrigger::Activate( void )
 	// Get a handle to my filter entity if there is one
 	if (m_iFilterName != NULL_STRING)
 	{
-		m_hFilter = dynamic_cast<CBaseFilter *>(gEntList.FindEntityByName( NULL, m_iFilterName ));
+		m_hFilter = dynamic_cast<CBaseFilter *>(gEntList.FindEntityByName( nullptr, m_iFilterName ));
 	}
 
 	BaseClass::Activate();
@@ -426,7 +426,7 @@ bool CBaseTrigger::PassesTriggerFilters(CBaseEntity *pOther)
 
 				// Make sure we're also not exiting the vehicle at the moment
 				IServerVehicle *pVehicleServer = pPlayer->GetVehicle();
-				if ( pVehicleServer == NULL )
+				if ( pVehicleServer == nullptr )
 					return false;
 
 				if ( pVehicleServer->IsPassengerExiting() )
@@ -575,7 +575,7 @@ CBaseEntity *CBaseTrigger::GetTouchedEntityOfType( const char *sClassName )
 			return pEntity;
 	}
 
-	return NULL;
+	return nullptr;
 }
 
 //-----------------------------------------------------------------------------
@@ -693,7 +693,7 @@ void CTriggerHurt::Spawn( void )
 	m_flOriginalDamage = m_flDamage;
 
 	SetNextThink( TICK_NEVER_THINK );
-	SetThink( NULL );
+	SetThink( nullptr );
 	if (m_bitsDamageInflict & DMG_RADIATION)
 	{
 		SetThink ( &CTriggerHurtShim::RadiationThinkShim );
@@ -796,7 +796,7 @@ void CTriggerHurt::HurtThink()
 	// if I hurt anyone, think again
 	if ( HurtAllTouchers( 0.5 ) <= 0 )
 	{
-		SetThink(NULL);
+		SetThink(nullptr);
 	}
 	else
 	{
@@ -888,7 +888,7 @@ int CTriggerHurt::HurtAllTouchers( float dt )
 
 void CTriggerHurt::Touch( CBaseEntity *pOther )
 {
-	if ( m_pfnThink == NULL )
+	if ( m_pfnThink == nullptr )
 	{
 		SetThink( &CTriggerHurtShim::HurtThinkShim );
 		SetNextThink( gpGlobals->curtime );
@@ -987,7 +987,7 @@ void CTriggerMultiple::ActivateMultiTrigger(CBaseEntity *pActivator)
 	{
 		// we can't just remove (self) here, because this is a touch function
 		// called while C code is looping through area links...
-		SetTouch( NULL );
+		SetTouch( nullptr );
 		SetNextThink( gpGlobals->curtime + 0.1f );
 		SetThink(  &CTriggerMultiple::SUB_Remove );
 	}
@@ -999,7 +999,7 @@ void CTriggerMultiple::ActivateMultiTrigger(CBaseEntity *pActivator)
 //-----------------------------------------------------------------------------
 void CTriggerMultiple::MultiWaitOver( void )
 {
-	SetThink( NULL );
+	SetThink( nullptr );
 }
 
 // ##################################################################################
@@ -1088,7 +1088,7 @@ END_DATADESC()
 //------------------------------------------------------------------------------
 void CTriggerLook::Spawn( void )
 {
-	m_hLookTarget = NULL;
+	m_hLookTarget = nullptr;
 	m_flLookTimeTotal = -1;
 	m_bTimeoutFired = false;
 
@@ -1132,7 +1132,7 @@ void CTriggerLook::EndTouch(CBaseEntity *pOther)
 
 	if (pOther->IsPlayer())
 	{
-		SetThink(NULL);
+		SetThink(nullptr);
 		SetNextThink( TICK_NEVER_THINK );
 
 		m_flLookTimeTotal = -1;
@@ -1153,10 +1153,10 @@ void CTriggerLook::Touch(CBaseEntity *pOther)
 	// --------------------------------
 	// Make sure we have a look target
 	// --------------------------------
-	if (m_hLookTarget == NULL)
+	if (m_hLookTarget == nullptr)
 	{
 		m_hLookTarget = GetNextTarget();
-		if (m_hLookTarget == NULL)
+		if (m_hLookTarget == nullptr)
 		{
 			return;
 		}
@@ -1240,7 +1240,7 @@ void CTriggerLook::Trigger(CBaseEntity *pActivator, bool bTimeout)
 		m_flLookTimeTotal = -1;
 
 		// Cancel the timeout think.
-		SetThink(NULL);
+		SetThink(nullptr);
 		SetNextThink( TICK_NEVER_THINK );
 	}
 
@@ -1455,7 +1455,7 @@ void CChangeLevel::Activate( void )
 		{
 			VPhysicsInitStatic();
 			RemoveSolidFlags( FSOLID_NOT_SOLID | FSOLID_TRIGGER );
-			SetTouch( NULL );
+			SetTouch( nullptr );
 			return;
 		}
 	}
@@ -1473,7 +1473,7 @@ void CChangeLevel::Activate( void )
 
 		if ( g_debug_transitions.GetInt() )
 		{
-			if ( !gEntList.FindEntityByClassname( NULL, "trigger_transition" ) )
+			if ( !gEntList.FindEntityByClassname( nullptr, "trigger_transition" ) )
 			{
 				Warning( "Map has no trigger_transition volumes for landmark %s\n", m_szLandmarkName );
 			}
@@ -1494,7 +1494,7 @@ CBaseEntity *CChangeLevel::FindLandmark( const char *pLandmarkName )
 {
 	CBaseEntity *pentLandmark;
 
-	pentLandmark = gEntList.FindEntityByName( NULL, pLandmarkName );
+	pentLandmark = gEntList.FindEntityByName( nullptr, pLandmarkName );
 	while ( pentLandmark )
 	{
 		// Found the landmark
@@ -1504,7 +1504,7 @@ CBaseEntity *CChangeLevel::FindLandmark( const char *pLandmarkName )
 			pentLandmark = gEntList.FindEntityByName( pentLandmark, pLandmarkName );
 	}
 	Warning( "Can't find landmark %s\n", pLandmarkName );
-	return NULL;
+	return nullptr;
 }
 
 
@@ -1690,7 +1690,7 @@ void CChangeLevel::ChangeLevelNow( CBaseEntity *pActivator )
 			g_pGameSaveRestoreBlockSet->PostSave();
 		}
 
-		SetTouch( NULL );
+		SetTouch( nullptr );
 	}
 }
 
@@ -1848,7 +1848,7 @@ int CChangeLevel::InTransitionVolume( CBaseEntity *pEntity, const char *pVolumeN
 
 	int inVolume = TRANSITION_VOLUME_NOT_FOUND;	// Unless we find a trigger_transition, everything is in the volume
 
-	pVolume = gEntList.FindEntityByName( NULL, pVolumeName );
+	pVolume = gEntList.FindEntityByName( nullptr, pVolumeName );
 	while ( pVolume )
 	{
 		if ( pVolume && FClassnameIs( pVolume, "trigger_transition" ) )
@@ -1871,7 +1871,7 @@ int CChangeLevel::BuildChangeLevelList( levellist_t *pLevelList, int maxList )
 {
 	int nCount = 0;
 
-	CBaseEntity *pentChangelevel = gEntList.FindEntityByClassname( NULL, "trigger_changelevel" );
+	CBaseEntity *pentChangelevel = gEntList.FindEntityByClassname( nullptr, "trigger_changelevel" );
 	while ( pentChangelevel )
 	{
 		CChangeLevel *pTrigger = dynamic_cast<CChangeLevel *>(pentChangelevel);
@@ -1989,8 +1989,8 @@ int CChangeLevel::BuildEntityTransitionList( CBaseEntity *pLandmarkEntity, const
 	}
 
 	// Follow the linked list of entities in the PVS of the transition landmark
-	CBaseEntity *pEntity = NULL; 
-	while ( (pEntity = UTIL_EntitiesInPVS( pLandmarkEntity, pEntity)) != NULL )
+	CBaseEntity *pEntity = nullptr; 
+	while ( (pEntity = UTIL_EntitiesInPVS( pLandmarkEntity, pEntity)) != nullptr )
 	{
 		int flags = ComputeEntitySaveFlags( pEntity );
 		if ( !flags )
@@ -2265,7 +2265,7 @@ void CTriggerPush::Touch( CBaseEntity *pOther )
 
 		if ( vecAbsDir.z > 0 )
 		{
-			pOther->SetGroundEntity( NULL );
+			pOther->SetGroundEntity( nullptr );
 		}
 		UTIL_Remove( this );
 		return;
@@ -2299,7 +2299,7 @@ void CTriggerPush::Touch( CBaseEntity *pOther )
 			}
 			if ( vecPush.z > 0 && (pOther->GetFlags() & FL_ONGROUND) )
 			{
-				pOther->SetGroundEntity( NULL );
+				pOther->SetGroundEntity( nullptr );
 				Vector origin = pOther->GetAbsOrigin();
 				origin.z += 1.0f;
 				pOther->SetAbsOrigin( origin );
@@ -2357,7 +2357,7 @@ void CTriggerTeleport::Spawn( void )
 //-----------------------------------------------------------------------------
 void CTriggerTeleport::Touch( CBaseEntity *pOther )
 {
-	CBaseEntity	*pentTarget = NULL;
+	CBaseEntity	*pentTarget = nullptr;
 
 	if (!PassesTriggerFilters(pOther))
 	{
@@ -2365,7 +2365,7 @@ void CTriggerTeleport::Touch( CBaseEntity *pOther )
 	}
 
 	// The activator and caller are the same
-	pentTarget = gEntList.FindEntityByName( pentTarget, m_target, NULL, pOther, pOther );
+	pentTarget = gEntList.FindEntityByName( pentTarget, m_target, nullptr, pOther, pOther );
 	if (!pentTarget)
 	{
 	   return;
@@ -2374,19 +2374,19 @@ void CTriggerTeleport::Touch( CBaseEntity *pOther )
 	//
 	// If a landmark was specified, offset the player relative to the landmark.
 	//
-	CBaseEntity	*pentLandmark = NULL;
+	CBaseEntity	*pentLandmark = nullptr;
 	Vector vecLandmarkOffset(0, 0, 0);
 	if (m_iLandmark != NULL_STRING)
 	{
 		// The activator and caller are the same
-		pentLandmark = gEntList.FindEntityByName(pentLandmark, m_iLandmark, NULL, pOther, pOther );
+		pentLandmark = gEntList.FindEntityByName(pentLandmark, m_iLandmark, nullptr, pOther, pOther );
 		if (pentLandmark)
 		{
 			vecLandmarkOffset = pOther->GetAbsOrigin() - pentLandmark->GetAbsOrigin();
 		}
 	}
 
-	pOther->SetGroundEntity( NULL );
+	pOther->SetGroundEntity( nullptr );
 	
 	Vector tmp = pentTarget->GetAbsOrigin();
 
@@ -2399,14 +2399,14 @@ void CTriggerTeleport::Touch( CBaseEntity *pOther )
 	//
 	// Only modify the toucher's angles and zero their velocity if no landmark was specified.
 	//
-	const QAngle *pAngles = NULL;
-	Vector *pVelocity = NULL;
+	const QAngle *pAngles = nullptr;
+	Vector *pVelocity = nullptr;
 
 	if (!pentLandmark && !HasSpawnFlags(SF_TELEPORT_PRESERVE_ANGLES) )
 	{
 		pAngles = &pentTarget->GetAbsAngles();
 
-		pVelocity = NULL;	//BUGBUG - This does not set the player's velocity to zero!!!
+		pVelocity = nullptr;	//BUGBUG - This does not set the player's velocity to zero!!!
 	}
 
 	tmp += vecLandmarkOffset;
@@ -2454,7 +2454,7 @@ void CTriggerTeleportRelative::Touch( CBaseEntity *pOther )
 	const Vector finalPos = m_TeleportOffset + WorldSpaceCenter();
 	const Vector *momentum = &vec3_origin;
 
-	pOther->Teleport( &finalPos, NULL, momentum );
+	pOther->Teleport( &finalPos, nullptr, momentum );
 }
 
 //-----------------------------------------------------------------------------
@@ -2685,15 +2685,15 @@ END_DATADESC()
 
 void CAI_ChangeTarget::InputActivate( inputdata_t &inputdata )
 {
-	CBaseEntity *pTarget = NULL;
+	CBaseEntity *pTarget = nullptr;
 
-	while ((pTarget = gEntList.FindEntityByName( pTarget, m_target, NULL, inputdata.pActivator, inputdata.pCaller )) != NULL)
+	while ((pTarget = gEntList.FindEntityByName( pTarget, m_target, nullptr, inputdata.pActivator, inputdata.pCaller )) != nullptr)
 	{
 		pTarget->m_target = m_iszNewTarget;
 		CAI_BaseNPC *pNPC = pTarget->MyNPCPointer( );
 		if (pNPC)
 		{
-			pNPC->SetGoalEnt( NULL );
+			pNPC->SetGoalEnt( nullptr );
 		}
 	}
 }
@@ -2746,7 +2746,7 @@ END_DATADESC()
 CAI_BaseNPC *CAI_ChangeHintGroup::FindQualifiedNPC( CAI_BaseNPC *pPrev, CBaseEntity *pActivator, CBaseEntity *pCaller )
 {
 	CBaseEntity *pEntity = pPrev;
-	CAI_BaseNPC *pResult = NULL;
+	CAI_BaseNPC *pResult = nullptr;
 	const char *pszSearchName = STRING(m_strSearchName);
 	while ( !pResult )
 	{
@@ -2755,7 +2755,7 @@ CAI_BaseNPC *CAI_ChangeHintGroup::FindQualifiedNPC( CAI_BaseNPC *pPrev, CBaseEnt
 		{
 			case 0:
 			{
-				pEntity = gEntList.FindEntityByNameWithin( pEntity, pszSearchName, GetLocalOrigin(), m_flRadius, NULL, pActivator, pCaller );
+				pEntity = gEntList.FindEntityByNameWithin( pEntity, pszSearchName, GetLocalOrigin(), m_flRadius, nullptr, pActivator, pCaller );
 				break;
 			}
 			
@@ -2773,13 +2773,13 @@ CAI_BaseNPC *CAI_ChangeHintGroup::FindQualifiedNPC( CAI_BaseNPC *pPrev, CBaseEnt
 		}
 
 		if ( !pEntity )
-			return NULL;
+			return nullptr;
 
 		// Qualify
 		pResult = pEntity->MyNPCPointer();
 		if ( pResult && m_iSearchType == 2 && (!FStrEq( STRING(pResult->GetHintGroup()), pszSearchName ) ) )
 		{
-			pResult = NULL;
+			pResult = nullptr;
 		}
 	}
 
@@ -2788,9 +2788,9 @@ CAI_BaseNPC *CAI_ChangeHintGroup::FindQualifiedNPC( CAI_BaseNPC *pPrev, CBaseEnt
 
 void CAI_ChangeHintGroup::InputActivate( inputdata_t &inputdata )
 {
-	CAI_BaseNPC *pTarget = NULL;
+	CAI_BaseNPC *pTarget = nullptr;
 
-	while((pTarget = FindQualifiedNPC( pTarget, inputdata.pActivator, inputdata.pCaller )) != NULL)
+	while((pTarget = FindQualifiedNPC( pTarget, inputdata.pActivator, inputdata.pCaller )) != nullptr)
 	{
 		pTarget->SetHintGroup( m_strNewHintGroup, m_bHintGroupNavLimiting );
 	}
@@ -3000,7 +3000,7 @@ void CTriggerCamera::Enable( void )
 	}
 
 	Assert( m_hPlayer->IsPlayer() );
-	CBasePlayer *pPlayer = NULL;
+	CBasePlayer *pPlayer = nullptr;
 
 	if ( m_hPlayer->IsPlayer() )
 	{
@@ -3094,11 +3094,11 @@ void CTriggerCamera::Enable( void )
 
 	if ( m_sPath != NULL_STRING )
 	{
-		m_pPath = gEntList.FindEntityByName( NULL, m_sPath, NULL, m_hPlayer );
+		m_pPath = gEntList.FindEntityByName( nullptr, m_sPath, nullptr, m_hPlayer );
 	}
 	else
 	{
-		m_pPath = NULL;
+		m_pPath = nullptr;
 	}
 
 	m_flStopTime = gpGlobals->curtime;
@@ -3170,7 +3170,7 @@ void CTriggerCamera::Disable( void )
 
 	m_state = USE_OFF;
 	m_flReturnTime = gpGlobals->curtime;
-	SetThink( NULL );
+	SetThink( nullptr );
 
 	m_OnEndFollow.FireOutput(this, this); // dvsents2: what is the best name for this output?
 	SetLocalAngularVelocity( vec3_angle );
@@ -3203,10 +3203,10 @@ void CTriggerCamera::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYP
 //-----------------------------------------------------------------------------
 void CTriggerCamera::FollowTarget( )
 {
-	if (m_hPlayer == NULL)
+	if (m_hPlayer == nullptr)
 		return;
 
-	if ( m_hTarget == NULL )
+	if ( m_hTarget == nullptr )
 	{
 		Disable();
 		return;
@@ -3444,7 +3444,7 @@ void CTriggerCDAudio::PlayTrack( void )
 {
 	PlayCDTrack( (int)m_iHealth );
 	
-	SetTouch( NULL );
+	SetTouch( nullptr );
 	UTIL_Remove( this );
 }
 
@@ -3525,12 +3525,12 @@ void CTriggerProximity::Spawn(void)
 void CTriggerProximity::Activate(void)
 {
 	BaseClass::Activate();
-	m_hMeasureTarget = gEntList.FindEntityByName(NULL, m_iszMeasureTarget );
+	m_hMeasureTarget = gEntList.FindEntityByName(nullptr, m_iszMeasureTarget );
 
 	//
 	// Disable our Touch function if we were given a bad measure target.
 	//
-	if ((m_hMeasureTarget == NULL) || (m_hMeasureTarget->edict() == NULL))
+	if ((m_hMeasureTarget == nullptr) || (m_hMeasureTarget->edict() == nullptr))
 	{
 		Warning( "TriggerProximity - Missing measure target or measure target with no origin!\n");
 	}
@@ -3571,7 +3571,7 @@ void CTriggerProximity::EndTouch(CBaseEntity *pOther)
 
 		if ( m_nTouchers == 0 )
 		{
-			SetThink( NULL );
+			SetThink( nullptr );
 			SetNextThink( TICK_NEVER_THINK );
 		}
 	}
@@ -3585,9 +3585,9 @@ void CTriggerProximity::EndTouch(CBaseEntity *pOther)
 //-----------------------------------------------------------------------------
 void CTriggerProximity::MeasureThink( void )
 {
-	if ( ( m_hMeasureTarget == NULL ) || ( m_hMeasureTarget->edict() == NULL ) )
+	if ( ( m_hMeasureTarget == nullptr ) || ( m_hMeasureTarget->edict() == nullptr ) )
 	{
-		SetThink(NULL);
+		SetThink(nullptr);
 		SetNextThink( TICK_NEVER_THINK );
 		return;
 	}
@@ -3597,7 +3597,7 @@ void CTriggerProximity::MeasureThink( void )
 	// measure target.
 	//
 	float fMinDistance = m_fRadius + 100;
-	CBaseEntity *pNearestEntity = NULL;
+	CBaseEntity *pNearestEntity = nullptr;
 
 	touchlink_t *root = ( touchlink_t * )GetDataObject( TOUCHLINK );
 	if ( root )
@@ -3608,7 +3608,7 @@ void CTriggerProximity::MeasureThink( void )
 			CBaseEntity *pEntity = pLink->entityTouched;
 
 			// If this is an entity that we care about, check its distance.
-			if ( ( pEntity != NULL ) && PassesTriggerFilters( pEntity ) )
+			if ( ( pEntity != nullptr ) && PassesTriggerFilters( pEntity ) )
 			{
 				float flDistance = (pEntity->GetLocalOrigin() - m_hMeasureTarget->GetLocalOrigin()).Length();
 				if (flDistance < fMinDistance)
@@ -3816,7 +3816,7 @@ void CTriggerWind::UpdateOnRemove()
 	if ( m_pWindController )
 	{
 		physenv->DestroyMotionController( m_pWindController );
-		m_pWindController = NULL;
+		m_pWindController = nullptr;
 	}
 
 	BaseClass::UpdateOnRemove();
@@ -4069,7 +4069,7 @@ void CTriggerImpact::InputImpact( inputdata_t &inputdata )
 void CTriggerImpact::StartTouch(CBaseEntity *pOther)
 {
 	//If the entity is valid and has physics, hit it
-	if ( ( pOther != NULL  ) && ( pOther->VPhysicsGetObject() != NULL ) )
+	if ( ( pOther != nullptr  ) && ( pOther->VPhysicsGetObject() != nullptr ) )
 	{
 		Vector vDir;
 		AngleVectors( GetLocalAngles(),&vDir );
@@ -4287,7 +4287,7 @@ void CBaseVPhysicsTrigger::Activate( void )
 	// Get a handle to my filter entity if there is one
 	if (m_iFilterName != NULL_STRING)
 	{
-		m_hFilter = dynamic_cast<CBaseFilter *>(gEntList.FindEntityByName( NULL, m_iFilterName ));
+		m_hFilter = dynamic_cast<CBaseFilter *>(gEntList.FindEntityByName( nullptr, m_iFilterName ));
 	}
 
 	BaseClass::Activate();
@@ -4540,7 +4540,7 @@ void CTriggerVPhysicsMotion::UpdateOnRemove()
 	if ( m_pController )
 	{
 		physenv->DestroyMotionController( m_pController );
-		m_pController = NULL;
+		m_pController = nullptr;
 	}
 
 	BaseClass::UpdateOnRemove();
@@ -4862,13 +4862,13 @@ void CTriggerApplyImpulse::InputApplyImpulse( inputdata_t& )
 
 bool IsTriggerClass( CBaseEntity *pEntity )
 {
-	if ( NULL != dynamic_cast<CBaseTrigger *>(pEntity) )
+	if ( nullptr != dynamic_cast<CBaseTrigger *>(pEntity) )
 		return true;
 
-	if ( NULL != dynamic_cast<CTriggerVPhysicsMotion *>(pEntity) )
+	if ( nullptr != dynamic_cast<CTriggerVPhysicsMotion *>(pEntity) )
 		return true;
 
-	if ( NULL != dynamic_cast<CTriggerVolume *>(pEntity) )
+	if ( nullptr != dynamic_cast<CTriggerVolume *>(pEntity) )
 		return true;
 	
 	return false;

@@ -29,7 +29,7 @@ public:
 
 	void Save( const SaveRestoreFieldInfo_t &fieldInfo, ISave *pSave ) override
 	{		
-		datamap_t *pArrayTypeDatamap = CTypedescDeducer<FIELD_TYPE>::Deduce( (UTLVECTOR *)NULL );
+		datamap_t *pArrayTypeDatamap = CTypedescDeducer<FIELD_TYPE>::Deduce( (UTLVECTOR *)nullptr );
 		typedescription_t dataDesc = 
 		{
 			(fieldtype_t)FIELD_TYPE, 
@@ -37,9 +37,9 @@ public:
 			{ 0, 0 },
 			1, 
 			FTYPEDESC_SAVE, 
-			NULL, 
-			NULL, 
-			NULL,
+			nullptr, 
+			nullptr, 
+			nullptr,
 			pArrayTypeDatamap,
 			-1,
 		};
@@ -49,7 +49,7 @@ public:
 			&dataDesc,
 			1,
 			"uv",
-			NULL,
+			nullptr,
 			false,
 			false,
 			0,
@@ -62,7 +62,7 @@ public:
 		int nElems = pUtlVector->Count();
 		
 		pSave->WriteInt( &nElems, 1 );
-		if ( pArrayTypeDatamap == NULL )
+		if ( pArrayTypeDatamap == nullptr )
 		{
 			if ( nElems )
 			{
@@ -82,7 +82,7 @@ public:
 	
 	void Restore( const SaveRestoreFieldInfo_t &fieldInfo, IRestore *pRestore ) override
 	{
-		datamap_t *pArrayTypeDatamap = CTypedescDeducer<FIELD_TYPE>::Deduce( (UTLVECTOR *)NULL );
+		datamap_t *pArrayTypeDatamap = CTypedescDeducer<FIELD_TYPE>::Deduce( (UTLVECTOR *)nullptr );
 		typedescription_t dataDesc = 
 		{
 			(fieldtype_t)FIELD_TYPE, 
@@ -90,9 +90,9 @@ public:
 			{ 0, 0 },
 			1, 
 			FTYPEDESC_SAVE, 
-			NULL, 
-			NULL, 
-			NULL,
+			nullptr, 
+			nullptr, 
+			nullptr,
 			pArrayTypeDatamap,
 			-1,
 		};
@@ -102,7 +102,7 @@ public:
 			&dataDesc,
 			1,
 			"uv",
-			NULL,
+			nullptr,
 			false,
 			false,
 			0,
@@ -116,7 +116,7 @@ public:
 		int nElems = pRestore->ReadInt();
 		
 		pUtlVector->SetCount( nElems );
-		if ( pArrayTypeDatamap == NULL )
+		if ( pArrayTypeDatamap == nullptr )
 		{
 			if ( nElems )
 			{

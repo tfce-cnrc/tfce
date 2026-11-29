@@ -87,7 +87,7 @@ bool CommentaryModeShouldSwallowInput( C_BasePlayer *pPlayer );
 extern ConVar default_fov;
 extern ConVar sensitivity;
 
-static C_BasePlayer *s_pLocalPlayer = NULL;
+static C_BasePlayer *s_pLocalPlayer = nullptr;
 
 static ConVar	cl_customsounds ( "cl_customsounds", "0", 0, "Enable customized player sound playback" );
 static ConVar	spec_track		( "spec_track", "0", 0, "Tracks an entity in spec mode" );
@@ -296,7 +296,7 @@ END_RECV_TABLE()
 		RecvPropString( RECVINFO(m_szLastPlaceName) ),
 
 #if defined USES_ECON_ITEMS
-		RecvPropUtlVector( RECVINFO_UTLVECTOR( m_hMyWearables ), MAX_WEARABLES_SENT_FROM_SERVER,	RecvPropEHandle(NULL, 0, 0) ),
+		RecvPropUtlVector( RECVINFO_UTLVECTOR( m_hMyWearables ), MAX_WEARABLES_SENT_FROM_SERVER,	RecvPropEHandle(nullptr, 0, 0) ),
 #endif
 
 	END_RECV_TABLE()
@@ -418,10 +418,10 @@ C_BasePlayer::C_BasePlayer() : m_iv_vecViewOffset( "C_BasePlayer::m_iv_vecViewOf
 	m_vecOldViewAngles.Init();
 #endif
 
-	m_pFlashlight = NULL;
+	m_pFlashlight = nullptr;
 
-	m_pCurrentVguiScreen = NULL;
-	m_pCurrentCommand = NULL;
+	m_pCurrentVguiScreen = nullptr;
+	m_pCurrentCommand = nullptr;
 
 	m_flPredictionErrorTime = -100;
 	m_StuckLast = 0;
@@ -435,7 +435,7 @@ C_BasePlayer::C_BasePlayer() : m_iv_vecViewOffset( "C_BasePlayer::m_iv_vecViewOf
 	m_flPredictionErrorTime = 0;
 
 	m_surfaceProps = 0;
-	m_pSurfaceData = NULL;
+	m_pSurfaceData = nullptr;
 	m_surfaceFriction = 1.0f;
 	m_chTextureType = 0;
 
@@ -457,7 +457,7 @@ C_BasePlayer::~C_BasePlayer()
 	DeactivateVguiScreen( m_pCurrentVguiScreen.Get() );
 	if ( this == s_pLocalPlayer )
 	{
-		s_pLocalPlayer = NULL;
+		s_pLocalPlayer = nullptr;
 	}
 
 	delete m_pFlashlight;
@@ -488,7 +488,7 @@ void C_BasePlayer::Spawn( void )
 
 	Precache();
 
-	SetThink(NULL);
+	SetThink(nullptr);
 
 	SharedSpawn();
 
@@ -544,7 +544,7 @@ CBaseEntity	*C_BasePlayer::GetObserverTarget() const	// returns players target o
 	
 	if ( GetObserverMode() == OBS_MODE_ROAMING )
 	{
-		return NULL;	// no target in roaming mode
+		return nullptr;	// no target in roaming mode
 	}
 	else
 	{
@@ -718,7 +718,7 @@ surfacedata_t* C_BasePlayer::GetGroundSurface()
 	UTIL_TraceRay( ray, MASK_PLAYERSOLID_BRUSHONLY, this, COLLISION_GROUP_PLAYER_MOVEMENT, &trace );
 
 	if ( trace.fraction == 1.0f )
-		return NULL;	// no ground
+		return nullptr;	// no ground
 	
 	return physprops->GetSurfaceData( trace.surface.surfaceProps );
 }
@@ -1061,7 +1061,7 @@ bool C_BasePlayer::JustEnteredVehicle()
 //-----------------------------------------------------------------------------
 bool C_BasePlayer::IsInVGuiInputMode() const
 {
-	return (m_pCurrentVguiScreen.Get() != NULL);
+	return (m_pCurrentVguiScreen.Get() != nullptr);
 }
 
 //-----------------------------------------------------------------------------
@@ -1089,7 +1089,7 @@ void C_BasePlayer::DetermineVguiInputMode( CUserCmd *pCmd )
 	if ( !IsAlive() )
 	{
 		DeactivateVguiScreen( m_pCurrentVguiScreen.Get() );
-		m_pCurrentVguiScreen.Set( NULL );
+		m_pCurrentVguiScreen.Set( nullptr );
 		return;
 	}
 
@@ -1113,7 +1113,7 @@ void C_BasePlayer::DetermineVguiInputMode( CUserCmd *pCmd )
 	if ( 0 )
 	{
 		DeactivateVguiScreen( m_pCurrentVguiScreen.Get() );
-		m_pCurrentVguiScreen.Set( NULL );
+		m_pCurrentVguiScreen.Set( nullptr );
 		return;
 	}
 
@@ -1135,7 +1135,7 @@ void C_BasePlayer::DetermineVguiInputMode( CUserCmd *pCmd )
 	if ( bAttacking || IsInAVehicle() )
 	{ 
 		DeactivateVguiScreen( m_pCurrentVguiScreen.Get() );
-		m_pCurrentVguiScreen.Set( NULL );
+		m_pCurrentVguiScreen.Set( nullptr );
 		return;
 	}
 
@@ -1143,7 +1143,7 @@ void C_BasePlayer::DetermineVguiInputMode( CUserCmd *pCmd )
 	if ( vgui::surface()->IsCursorVisible() )
 	{
 		DeactivateVguiScreen( m_pCurrentVguiScreen.Get() );
-		m_pCurrentVguiScreen.Set( NULL );
+		m_pCurrentVguiScreen.Set( nullptr );
 		return;
 	}
 
@@ -1266,7 +1266,7 @@ void C_BasePlayer::UpdateFlashlight()
 	{
 		// Turned off the flashlight; delete it.
 		delete m_pFlashlight;
-		m_pFlashlight = NULL;
+		m_pFlashlight = nullptr;
 	}
 }
 
@@ -1346,14 +1346,14 @@ void C_BasePlayer::CreateWaterEffects( void )
 	}
 
 	// Make sure the emitter is setup
-	if ( m_pWaterEmitter == NULL )
+	if ( m_pWaterEmitter == nullptr )
 	{
-		if ( ( m_pWaterEmitter = WaterDebrisEffect::Create( "splish" ) ) == NULL )
+		if ( ( m_pWaterEmitter = WaterDebrisEffect::Create( "splish" ) ) == nullptr )
 			return;
 	}
 
 	Vector vecVelocity;
-	GetVectors( &vecVelocity, NULL, NULL );
+	GetVectors( &vecVelocity, nullptr, nullptr );
 
 	Vector offset = WorldSpaceCenter();
 
@@ -1376,7 +1376,7 @@ void C_BasePlayer::CreateWaterEffects( void )
 
 		pParticle = (SimpleParticle *) m_pWaterEmitter->AddParticle( sizeof(SimpleParticle), g_Mat_Fleck_Cement[random->RandomInt(0,1)], offset );
 
-		if (pParticle == NULL)
+		if (pParticle == nullptr)
 			continue;
 
 		pParticle->m_flLifetime	= 0.0f;
@@ -1752,7 +1752,7 @@ float C_BasePlayer::GetDeathCamInterpolationTime()
 
 void C_BasePlayer::CalcDeathCamView(Vector& eyeOrigin, QAngle& eyeAngles, float& fov)
 {
-	CBaseEntity	* pKiller = NULL; 
+	CBaseEntity	* pKiller = nullptr; 
 
 	if ( mp_forcecamera.GetInt() == OBS_ALLOW_ALL )
 	{
@@ -1877,7 +1877,7 @@ void C_BasePlayer::ThirdPersonSwitch( bool bThirdperson )
 /*static*/ bool C_BasePlayer::LocalPlayerInFirstPersonView()
 {
 	C_BasePlayer *pLocalPlayer = C_BasePlayer::GetLocalPlayer();
-	if ( pLocalPlayer == NULL )
+	if ( pLocalPlayer == nullptr )
 	{
 		return false;
 	}
@@ -1924,7 +1924,7 @@ bool C_BasePlayer::InFirstPersonView()
 		return LocalPlayerInFirstPersonView();
 	}
 	C_BasePlayer *pLocalPlayer = C_BasePlayer::GetLocalPlayer();
-	if ( pLocalPlayer == NULL )
+	if ( pLocalPlayer == nullptr )
 	{
 		return false;
 	}
@@ -2324,7 +2324,7 @@ void C_BasePlayer::PhysicsSimulate( void )
 		this, 
 		&ctx->cmd, 
 		MoveHelper() );
-	MoveHelper()->SetHost( NULL );
+	MoveHelper()->SetHost( nullptr );
 #endif
 }
 
@@ -2524,7 +2524,7 @@ void RecvProxy_ObserverMode( const CRecvProxyData *pData, void *pStruct, void *p
 //-----------------------------------------------------------------------------
 void C_BasePlayer::LeaveVehicle( void )
 {
-	if ( NULL == m_hVehicle.Get() )
+	if ( nullptr == m_hVehicle.Get() )
 		return;
 
 // Let server do this for now
@@ -2656,8 +2656,8 @@ IRagdoll* C_BasePlayer::GetRepresentativeRagdoll() const
 
 IMaterial *C_BasePlayer::GetHeadLabelMaterial( void )
 {
-	if ( GetClientVoiceMgr() == NULL )
-		return NULL;
+	if ( GetClientVoiceMgr() == nullptr )
+		return nullptr;
 
 	return GetClientVoiceMgr()->GetHeadLabelMaterial();
 }

@@ -153,7 +153,7 @@ ReplayHandle_t CReplayPreviewPanelBase::GetReplayHandle()
 
 CReplayPreviewPanelSlideshow::CReplayPreviewPanelSlideshow( Panel *pParent, QueryableReplayItemHandle_t hReplay, IReplayItemManager *pItemManager )
 :	BaseClass( pParent, hReplay, pItemManager ),
-	m_pScreenshotPanel( NULL )
+	m_pScreenshotPanel( nullptr )
 {
 	// Setup screenshot slideshow panel
 	CGenericClassBasedReplay *pReplay = GetReplay();
@@ -229,7 +229,7 @@ void CReplayPreviewPanelSlideshow::LayoutView( int &nWide, int &nTall, int &nCur
 
 CReplayPreviewPanelMovie::CReplayPreviewPanelMovie( Panel *pParent, QueryableReplayItemHandle_t hItem, IReplayItemManager *pItemManager )
 :	BaseClass( pParent, hItem, pItemManager ),
-	m_pMoviePlayerPanel( NULL )
+	m_pMoviePlayerPanel( nullptr )
 {
 	m_flCreateTime = gpGlobals->realtime;
 

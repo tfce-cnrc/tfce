@@ -96,7 +96,7 @@ CTFProjectile_Arrow::CTFProjectile_Arrow()
 {
 	m_flImpactTime = 0.0f;
 	m_flTrailLife = 0.f;
-	m_pTrail = NULL;
+	m_pTrail = nullptr;
 	m_bStruckEnemy = false;
 	m_bArrowAlight = false;
 	m_iDeflected = 0;
@@ -295,7 +295,7 @@ CBasePlayer *CTFProjectile_Arrow::GetScorer( void )
 bool CTFProjectile_Arrow::CanHeadshot() 
 { 
 	CBaseEntity *pOwner = GetScorer();
-	if ( pOwner == NULL )
+	if ( pOwner == nullptr )
 		return false;
 
 	if ( m_iProjectileType == TF_PROJECTILE_BUILDING_REPAIR_BOLT 
@@ -425,7 +425,7 @@ bool CTFProjectile_Arrow::StrikeTarget( mstudiobbox_t *pBox, CBaseEntity *pOther
 	if ( !pOtherAnim )
 		return false;
 
-	bool bBreakArrow = IsBreakable() && ( ( dynamic_cast< CTFTankBoss* >( pOther ) != NULL ) || ( dynamic_cast< CHalloweenBaseBoss* >( pOther ) != NULL ) );
+	bool bBreakArrow = IsBreakable() && ( ( dynamic_cast< CTFTankBoss* >( pOther ) != nullptr ) || ( dynamic_cast< CHalloweenBaseBoss* >( pOther ) != nullptr ) );
 
 	// Position the arrow so its on the bone, within a reasonable region defined by the bbox.
 	if ( !m_bPenetrate && !bBreakArrow )
@@ -758,8 +758,8 @@ void CTFProjectile_Arrow::ArrowTouch( CBaseEntity *pOther )
 	}
 
 	CBaseAnimating *pAnimOther = dynamic_cast<CBaseAnimating*>(pOther);
-	CStudioHdr *pStudioHdr = NULL;
-	mstudiohitboxset_t *set = NULL;
+	CStudioHdr *pStudioHdr = nullptr;
+	mstudiohitboxset_t *set = nullptr;
 	if ( pAnimOther )
 	{
 		pStudioHdr = pAnimOther->GetModelPtr();
@@ -785,7 +785,7 @@ void CTFProjectile_Arrow::ArrowTouch( CBaseEntity *pOther )
 	UTIL_TraceLine( start, start + vel * gpGlobals->frametime, CONTENTS_HITBOX|CONTENTS_MONSTER|CONTENTS_SOLID, &filter, &tr );
 
 	// If we hit a hitbox, stop tracing.
-	mstudiobbox_t *closest_box = NULL;
+	mstudiobbox_t *closest_box = nullptr;
 	if ( tr.m_pEnt && tr.m_pEnt == pOther && tr.m_pEnt->GetTeamNumber() != GetTeamNumber() )
 	{
 		// This means the arrow was true and was flying directly at a hitbox on the target.
@@ -975,7 +975,7 @@ bool CTFProjectile_Arrow::CheckRagdollPinned( const Vector &start, const Vector 
 {
 	// Pin to the wall.
 	trace_t tr;
-	UTIL_TraceLine( start, start + vel * 125, MASK_BLOCKLOS, NULL, COLLISION_GROUP_NONE, &tr );
+	UTIL_TraceLine( start, start + vel * 125, MASK_BLOCKLOS, nullptr, COLLISION_GROUP_NONE, &tr );
 	if ( tr.fraction != 1.0f && tr.DidHitWorld() )
 	{
 		CEffectData	data;
@@ -1063,7 +1063,7 @@ void CTFProjectile_Arrow::CreateTrail( void )
 		}
 		
 		const char *pTrailTeamName = GetTrailParticleName();
-		CSpriteTrail *pTempTrail = NULL;
+		CSpriteTrail *pTempTrail = nullptr;
 
 		pTempTrail = CSpriteTrail::SpriteTrailCreate( pTrailTeamName, GetAbsOrigin(), true );
 		pTempTrail->FollowEntity( this );
@@ -1132,7 +1132,7 @@ void CTFProjectile_Arrow::IncrementDeflected( void )
 	if ( m_pTrail )
 	{
 		UTIL_Remove( m_pTrail );
-		m_pTrail = NULL;
+		m_pTrail = nullptr;
 		m_flTrailLife = 1.0f;
 	}
 	CreateTrail();
@@ -1286,7 +1286,7 @@ void CTFProjectile_HealingBolt::ImpactTeamPlayer( CTFPlayer *pOther )
 
 
 CTFProjectile_GrapplingHook::CTFProjectile_GrapplingHook()
-	: m_pImpactFleshSoundLoop( NULL )
+	: m_pImpactFleshSoundLoop( nullptr )
 {
 }
 
@@ -1321,7 +1321,7 @@ void CTFProjectile_GrapplingHook::UpdateOnRemove()
 	CTFPlayer *pTFPlayer = ToTFPlayer( GetOwnerEntity() );
 	if ( pTFPlayer )
 	{
-		pTFPlayer->SetGrapplingHookTarget( NULL );
+		pTFPlayer->SetGrapplingHookTarget( nullptr );
 		pTFPlayer->m_Shared.RemoveCond( TF_COND_GRAPPLINGHOOK );
 	}
 
@@ -1391,7 +1391,7 @@ void CTFProjectile_GrapplingHook::CheckSkyboxImpact( CBaseEntity *pOther )
 
 		// rotate the hook model to be perpendicular to the world surface
 		Vector vUp;
-		AngleVectors( GetAbsAngles(), NULL, NULL, &vUp );
+		AngleVectors( GetAbsAngles(), nullptr, nullptr, &vUp );
 		QAngle qNewAngles;
 		VectorAngles( -tr.plane.normal, vUp, qNewAngles );
 		SetAbsAngles( qNewAngles );
@@ -1413,7 +1413,7 @@ void CTFProjectile_GrapplingHook::HookTarget( CBaseEntity *pOther )
 		return;
 
 	CBaseEntity *pTarget = pOther->IsWorld() ? this : pOther;
-	const char *pszSoundName = NULL;
+	const char *pszSoundName = nullptr;
 	if ( pTarget->IsPlayer() )
 	{
 		pszSoundName = "WeaponGrapplingHook.ImpactFlesh";
@@ -1485,6 +1485,6 @@ void CTFProjectile_GrapplingHook::StopImpactFleshSoundLoop()
 	{
 		CSoundEnvelopeController &controller = CSoundEnvelopeController::GetController();
 		controller.SoundDestroy( m_pImpactFleshSoundLoop );
-		m_pImpactFleshSoundLoop = NULL;
+		m_pImpactFleshSoundLoop = nullptr;
 	}
 }

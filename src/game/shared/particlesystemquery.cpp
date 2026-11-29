@@ -68,7 +68,7 @@ public:
 		int nControlPointNumber, Vector vecPos, bool bBBoxOnly ) override;
 
 	Vector GetLocalPlayerPos( void ) override;
-	void GetLocalPlayerEyeVectors( Vector *pForward, Vector *pRight = NULL, Vector *pUp = NULL ) override;
+	void GetLocalPlayerEyeVectors( Vector *pForward, Vector *pRight = nullptr, Vector *pUp = nullptr ) override;
 
 	float GetPixelVisibility( int *pQueryHandle, const Vector &vecOrigin, float flScale ) override;
 	void SetUpLightingEnvironment( const Vector& pos ) override;
@@ -203,7 +203,7 @@ void CParticleSystemQuery::GetRandomPointsOnControllingObjectHitBox(
 #ifndef GAME_DLL
 
 	EHANDLE *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
-	CBaseEntity *pMoveParent = NULL;
+	CBaseEntity *pMoveParent = nullptr;
 	if ( phMoveParent )
 	{
 		pMoveParent = *( phMoveParent );
@@ -401,7 +401,7 @@ int CParticleSystemQuery::GetControllingObjectHitBoxInfo(
 	s_BoneMutex.Lock();
 
 	EHANDLE *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
-	CBaseEntity *pMoveParent = NULL;
+	CBaseEntity *pMoveParent = nullptr;
 	if ( phMoveParent )
 	{
 		pMoveParent = *( phMoveParent );
@@ -471,7 +471,7 @@ bool CParticleSystemQuery::IsPointInControllingObjectHitBox(
 #ifndef GAME_DLL
 
 	EHANDLE *phMoveParent = reinterpret_cast<EHANDLE *> ( pParticles->m_ControlPoints[nControlPointNumber].m_pObject );
-	CBaseEntity *pMoveParent = NULL;
+	CBaseEntity *pMoveParent = nullptr;
 	if ( phMoveParent )
 	{
 		pMoveParent = *( phMoveParent );

@@ -35,7 +35,7 @@ static CUtlSymbolTable g_RS;
 inline static char *CopyString( const char *in )
 {
 	if ( !in )
-		return NULL;
+		return nullptr;
 
 	int len = Q_strlen( in );
 	char *out = new char[ len + 1 ];
@@ -157,7 +157,7 @@ struct Response
 	Response()
 	{
 		type = RESPONSE_NONE;
-		value = NULL;
+		value = nullptr;
 		weight.SetFloat( 1.0f );
 		depletioncount = 0;
 		first = false;
@@ -392,8 +392,8 @@ struct Criteria
 {
 	Criteria()
 	{
-		name = NULL;
-		value = NULL;
+		name = nullptr;
+		value = nullptr;
 		weight.SetFloat( 1.0f );
 		required = false;
 	}
@@ -460,7 +460,7 @@ struct Rule
 	{
 		m_bMatchOnce = false;
 		m_bEnabled = true;
-		m_szContext = NULL;
+		m_szContext = nullptr;
 		m_bApplyContextToWorld = false;
 	}
 
@@ -554,7 +554,7 @@ public:
 	~CResponseSystem();
 
 	// IResponseSystem
-	bool FindBestResponse( const AI_CriteriaSet& set, AI_Response& response, IResponseFilter *pFilter = NULL ) override;
+	bool FindBestResponse( const AI_CriteriaSet& set, AI_Response& response, IResponseFilter *pFilter = nullptr ) override;
 	void GetAllResponses( CUtlVector<AI_Response *> *pResponses ) override;
 
 	virtual void Release() = 0;
@@ -603,8 +603,8 @@ public:
 	{
 		ResponseSearchResult()
 		{
-			group = NULL;
-			action = NULL;
+			group = nullptr;
+			action = nullptr;
 		}
 
 		ResponseGroup	*group;
@@ -626,7 +626,7 @@ public:
 
 		m_ScriptStack[ 0 ].currenttoken = engine->ParseFile( m_ScriptStack[ 0 ].currenttoken, token, sizeof( token ) );
 		m_ScriptStack[ 0 ].tokencount++;
-		return m_ScriptStack[ 0 ].currenttoken != NULL ? true : false;
+		return m_ScriptStack[ 0 ].currenttoken != nullptr ? true : false;
 	}
 
 	inline void Unget()
@@ -687,8 +687,8 @@ public:
 	float		ScoreCriteriaAgainstRule( const AI_CriteriaSet& set, int irule, bool verbose = false );
 	float		RecursiveScoreSubcriteriaAgainstRule( const AI_CriteriaSet& set, Criteria *parent, bool& exclude, bool verbose /*=false*/ );
 	float		ScoreCriteriaAgainstRuleCriteria( const AI_CriteriaSet& set, int icriterion, bool& exclude, bool verbose = false );
-	bool		GetBestResponse( ResponseSearchResult& result, Rule *rule, bool verbose = false, IResponseFilter *pFilter = NULL );
-	bool		ResolveResponse( ResponseSearchResult& result, int depth, const char *name, bool verbose = false, IResponseFilter *pFilter = NULL );
+	bool		GetBestResponse( ResponseSearchResult& result, Rule *rule, bool verbose = false, IResponseFilter *pFilter = nullptr );
+	bool		ResolveResponse( ResponseSearchResult& result, int depth, const char *name, bool verbose = false, IResponseFilter *pFilter = nullptr );
 	int			SelectWeightedResponseFromResponseGroup( ResponseGroup *g, IResponseFilter *pFilter );
 	void		DescribeResponseGroup( ResponseGroup *group, int selected, int depth );
 	void		DebugPrint( int depth, const char *fmt, ... );
@@ -1748,7 +1748,7 @@ bool CResponseSystem::FindBestResponse( const AI_CriteriaSet& set, AI_Response& 
 	bool bcontexttoworld;
 	ruleName[ 0 ] = 0;
 	responseName[ 0 ] = 0;
-	context = NULL;
+	context = nullptr;
 	bcontexttoworld = false;
 	if ( bestRule != -1 )
 	{
@@ -1813,7 +1813,7 @@ void CResponseSystem::GetAllResponses( CUtlVector<AI_Response *> *pResponses )
 			if ( response.type != RESPONSE_RESPONSE )
 			{
 				AI_Response *pResponse = new AI_Response;
-				pResponse->Init( response.GetType(), response.value, AI_CriteriaSet(), group.rp, NULL, NULL, false );
+				pResponse->Init( response.GetType(), response.value, AI_CriteriaSet(), group.rp, nullptr, nullptr, false );
 				pResponses->AddToTail(pResponse);
 			}
 		}
@@ -1901,7 +1901,7 @@ void CResponseSystem::ParseInclude( CStringPool &includedFiles )
 	Q_snprintf( includefile, sizeof( includefile ), "scripts/%s", token );
 
 	// check if the file is already included
-	if ( includedFiles.Find( includefile ) != NULL )
+	if ( includedFiles.Find( includefile ) != nullptr )
 	{
 		return;
 	}
@@ -2538,7 +2538,7 @@ void CResponseSystem::ParseRule( void )
 		if ( !Q_stricmp( token, "applyContext" ) )
 		{
 			ParseToken();
-			if ( newRule.GetContext() == NULL )
+			if ( newRule.GetContext() == nullptr )
 			{
 				newRule.SetContext( token );
 			}
@@ -2811,7 +2811,7 @@ class CInstancedResponseSystem : public CResponseSystem
 
 public:
 	CInstancedResponseSystem( const char *scriptfile ) :
-	  m_pszScriptFile( 0 )
+	  m_pszScriptFile( nullptr )
 	{
 		Assert( scriptfile );
 
@@ -2893,7 +2893,7 @@ public:
 	{
 		int idx = m_InstancedSystems.Find( scriptfile );
 		if ( idx == m_InstancedSystems.InvalidIndex() )
-			return NULL;
+			return nullptr;
 		return m_InstancedSystems[ idx ];
 	}
 

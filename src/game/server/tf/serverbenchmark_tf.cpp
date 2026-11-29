@@ -53,13 +53,13 @@ public:
 		if ( !bBest )
 		{
 			if ( spawns.Count() == 0 )
-				return NULL;
+				return nullptr;
 
 			return spawns[ g_pServerBenchmark->RandomInt( 0, spawns.Count()-1 ) ];
 		}
 
 		float flBestSpawn = 0;
-		CTFTeamSpawn *pBestSpawn = NULL;
+		CTFTeamSpawn *pBestSpawn = nullptr;
 		for ( int i=0; i < spawns.Count(); i++ )
 		{
 			Vector vForward;
@@ -124,8 +124,8 @@ public:
 				// Lock the player in place for a little bit, then let them go free when we have some bots.
 				if ( !sv_benchmark_freeroam.GetBool() || m_nBotsCreated < 2 )
 				{
-					pLocalPlayer->Teleport( &m_vLocalPlayerOrigin, &m_vLocalPlayerEyeAngles, NULL );
-					pLocalPlayer->SetObserverTarget( NULL );
+					pLocalPlayer->Teleport( &m_vLocalPlayerOrigin, &m_vLocalPlayerEyeAngles, nullptr );
+					pLocalPlayer->SetObserverTarget( nullptr );
 					
 					if ( !sv_benchmark_freeroam.GetBool() )
 						pLocalPlayer->AddFlag( FL_FROZEN );
@@ -160,7 +160,7 @@ public:
 
 			// Get the current # of sentries.
 			int nSentries = 0;
-			CBaseEntity *pSpot = gEntList.FindEntityByClassname( NULL, pSentryClassName );
+			CBaseEntity *pSpot = gEntList.FindEntityByClassname( nullptr, pSentryClassName );
 			while( pSpot )
 			{
 				if ( pSpot->GetTeamNumber() == iTeam )
@@ -200,7 +200,7 @@ public:
 				CBaseEntity *pSpawn = GetBlueSpawnPoint( false );
 				if ( pPlayer->GetAbsOrigin().DistTo( pSpawn->GetAbsOrigin() ) > 2000 )
 				{
-					pPlayer->Teleport( &pSpawn->GetAbsOrigin(), NULL, NULL );
+					pPlayer->Teleport( &pSpawn->GetAbsOrigin(), nullptr, nullptr );
 				}
 			}
 		}
@@ -216,7 +216,7 @@ public:
 		if ( m_nBotsCreated < 4 )
 			iClass = TF_CLASS_ENGINEER; // Make engineers first so they'll build sentries.
 
-		CBasePlayer *pPlayer = BotPutInServer( false, false, iTeam, iClass, NULL );
+		CBasePlayer *pPlayer = BotPutInServer( false, false, iTeam, iClass, nullptr );
 		if ( !pPlayer )
 			Error( "Server benchmark: Can't create bot." );
  		

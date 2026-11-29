@@ -29,16 +29,16 @@ CSelectPlayerDialog::CSelectPlayerDialog( vgui::Panel *parent )
   , m_bAllowSameTeam( true )
   , m_bAllowOutsideServer( true )
 {
-	if ( parent == NULL )
+	if ( parent == nullptr )
 	{
 		vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx( enginevgui->GetPanel( PANEL_CLIENTDLL ), "resource/ClientScheme.res", "ClientScheme");
 		SetScheme(scheme);
 		SetProportional( true );
 	}
 
-	m_pSelectFromServerButton = NULL;
-	m_pCancelButton = NULL;
-	m_pButtonKV = NULL;
+	m_pSelectFromServerButton = nullptr;
+	m_pCancelButton = nullptr;
+	m_pButtonKV = nullptr;
 	m_bReapplyButtonKVs = false;
 
 	for ( int i = 0; i < SPDS_NUM_STATES; i++ )
@@ -60,7 +60,7 @@ CSelectPlayerDialog::~CSelectPlayerDialog( void )
 	if ( m_pButtonKV )
 	{
 		m_pButtonKV->deleteThis();
-		m_pButtonKV = NULL;
+		m_pButtonKV = nullptr;
 	}
 }
 
@@ -108,7 +108,7 @@ void CSelectPlayerDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 	for ( int i = 0; i < SPDS_NUM_STATES; i++ )
 	{
 		int iButton = 0;
-		CExButton *pButton = NULL;
+		CExButton *pButton = nullptr;
 		do
 		{
 			pButton = dynamic_cast<CExButton*>( m_pStatePanels[i]->FindChildByName( VarArgs("subbutton%d",iButton)) );

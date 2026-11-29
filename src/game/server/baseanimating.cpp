@@ -40,7 +40,7 @@ class CIKSaveRestoreOps : public CClassPtrSaveRestoreOps
 	{
 		Assert( fieldInfo.pTypeDesc->fieldSize == 1 );
 		CIKContext **pIK = (CIKContext **)fieldInfo.pField;
-		bool bHasIK = (*pIK) != 0;
+		bool bHasIK = (*pIK) != nullptr;
 		pSave->WriteBool( &bHasIK );
 	}
 
@@ -51,7 +51,7 @@ class CIKSaveRestoreOps : public CClassPtrSaveRestoreOps
 
 		bool bHasIK;
 		pRestore->ReadBool( &bHasIK );
-		*pIK = (bHasIK) ? new CIKContext : NULL;
+		*pIK = (bHasIK) ? new CIKContext : nullptr;
 	}
 };
 
@@ -94,11 +94,11 @@ void CInfoLightingRelative::Activate()
 	BaseClass::Activate();
 	if ( m_strLightingLandmark == NULL_STRING )
 	{
-		m_hLightingLandmark = NULL;
+		m_hLightingLandmark = nullptr;
 	}
 	else
 	{
-		m_hLightingLandmark = gEntList.FindEntityByName( NULL, m_strLightingLandmark );
+		m_hLightingLandmark = gEntList.FindEntityByName( nullptr, m_strLightingLandmark );
 		if ( !m_hLightingLandmark )
 		{
 			DevWarning( "%s: Could not find lighting landmark '%s'!\n", GetClassname(), STRING( m_strLightingLandmark ) );
@@ -313,7 +313,7 @@ CBaseAnimating::CBaseAnimating()
 
 	m_bResetSequenceInfoOnLoad = false;
 	m_bClientSideAnimation = false;
-	m_pIk = NULL;
+	m_pIk = nullptr;
 	m_iIKCounter = 0;
 
 	InitStepHeightAdjust();
@@ -324,8 +324,8 @@ CBaseAnimating::CBaseAnimating()
 	m_flPrevAnimTime = gpGlobals->curtime;
 	m_nNewSequenceParity = 0;
 	m_nResetEventsParity = 0;
-	m_boneCacheHandle = 0;
-	m_pStudioHdr = NULL;
+	m_boneCacheHandle = nullptr;
+	m_pStudioHdr = nullptr;
 	m_fadeMinDist = 0;
 	m_fadeMaxDist = 0;
 	m_flFadeScale = 0.0f;
@@ -571,11 +571,11 @@ void CBaseAnimating::SetLightingOriginRelative( string_t strLightingOriginRelati
 {
 	if ( strLightingOriginRelative == NULL_STRING )
 	{
-		SetLightingOriginRelative( NULL );
+		SetLightingOriginRelative( nullptr );
 	}
 	else
 	{
-		CBaseEntity *pLightingOrigin = gEntList.FindEntityByName( NULL, strLightingOriginRelative );
+		CBaseEntity *pLightingOrigin = gEntList.FindEntityByName( nullptr, strLightingOriginRelative );
 		if ( !pLightingOrigin )
 		{
 			DevWarning( "%s: Could not find info_lighting_relative '%s'!\n", GetClassname(), STRING( strLightingOriginRelative ) );
@@ -609,11 +609,11 @@ void CBaseAnimating::SetLightingOrigin( string_t strLightingOrigin )
 {
 	if ( strLightingOrigin == NULL_STRING )
 	{
-		SetLightingOrigin( NULL );
+		SetLightingOrigin( nullptr );
 	}
 	else
 	{
-		CBaseEntity *pLightingOrigin = gEntList.FindEntityByName( NULL, strLightingOrigin );
+		CBaseEntity *pLightingOrigin = gEntList.FindEntityByName( nullptr, strLightingOrigin );
 		if ( !pLightingOrigin )
 		{
 			DevWarning( "%s: Could not find lighting origin entity named '%s'!\n", GetClassname(), STRING( strLightingOrigin ) );
@@ -810,7 +810,7 @@ KeyValues *CBaseAnimating::GetSequenceKeyValues( int iSequence )
 		}
 		seqKeyValues->deleteThis();
 	}
-	return NULL;
+	return nullptr;
 }
 
 
@@ -926,13 +926,13 @@ bool CBaseAnimating::BecomeRagdollOnClient( const Vector &force )
 		ClampRagdollForce( force, &vecClampedForce );
 		m_vecForce = vecClampedForce;
 
-		SetParent( NULL );
+		SetParent( nullptr );
 
 		AddFlag( FL_TRANSRAGDOLL );
 
 		SetMoveType( MOVETYPE_NONE );
 		//UTIL_SetSize( this, vec3_origin, vec3_origin );
-		SetThink( NULL );
+		SetThink( nullptr );
 	
 		SetNextThink( gpGlobals->curtime + 2.0f );
 		//If we're here, then we can vanish safely
@@ -1606,7 +1606,7 @@ void CBaseAnimating::UpdateStepOrigin()
 
 	if (m_flIKGroundContactTime > 0.2 && m_flIKGroundContactTime > gpGlobals->curtime - 0.2)
 	{
-		if ((GetFlags() & (FL_FLY | FL_SWIM)) == 0 && GetMoveParent() == NULL && GetGroundEntity() != NULL && !GetGroundEntity()->IsMoving())
+		if ((GetFlags() & (FL_FLY | FL_SWIM)) == 0 && GetMoveParent() == nullptr && GetGroundEntity() != nullptr && !GetGroundEntity()->IsMoving())
 		{
 			Vector toAbs = GetAbsOrigin() - GetLocalOrigin();
 			if (toAbs.z == 0.0)
@@ -1671,7 +1671,7 @@ void CBaseAnimating::CalculateIKLocks( float currentTime )
 		Ray_t ray;
 		CTraceFilterSkipNPCs traceFilter( this, GetCollisionGroup() );
 		Vector up;
-		GetVectors( NULL, NULL, &up );
+		GetVectors( nullptr, nullptr, &up );
 		// FIXME: check number of slots?
 		for (int i = 0; i < m_pIk->m_target.Count(); i++)
 		{
@@ -2208,7 +2208,7 @@ int CBaseAnimating::FindTransitionSequence( int iCurrentSequence, int iGoalSeque
 {
 	AssertMsg( GetModelPtr(), "GetModelPtr NULL. %s", STRING(GetEntityName()) ? STRING(GetEntityName()) : "" );
 
-	if (piDir == NULL)
+	if (piDir == nullptr)
 	{
 		int iDir = 1;
 		int sequence = ::FindTransitionSequence( GetModelPtr(), iCurrentSequence, iGoalSequence, &iDir );
@@ -2404,7 +2404,7 @@ const char *CBaseAnimating::GetFlexDescFacs( int iFlexDesc )
 {
 	CStudioHdr *pstudiohdr = GetModelPtr( );
 	if (! pstudiohdr)
-		return 0;
+		return nullptr;
 
 	mstudioflexdesc_t *pflexdesc = pstudiohdr->pFlexdesc( iFlexDesc );
 
@@ -2415,7 +2415,7 @@ const char *CBaseAnimating::GetFlexControllerName( LocalFlexController_t iFlexCo
 {
 	CStudioHdr *pstudiohdr = GetModelPtr( );
 	if (! pstudiohdr)
-		return 0;
+		return nullptr;
 
 	mstudioflexcontroller_t *pflexcontroller = pstudiohdr->pFlexcontroller( iFlexController );
 
@@ -2426,7 +2426,7 @@ const char *CBaseAnimating::GetFlexControllerType( LocalFlexController_t iFlexCo
 {
 	CStudioHdr *pstudiohdr = GetModelPtr( );
 	if (! pstudiohdr)
-		return 0;
+		return nullptr;
 
 	mstudioflexcontroller_t *pflexcontroller = pstudiohdr->pFlexcontroller( iFlexController );
 
@@ -2620,7 +2620,7 @@ void CBaseAnimating::SetModel( const char *szModelName )
 	// delete exiting studio model container
 	UnlockStudioHdr();
 	delete m_pStudioHdr;
-	m_pStudioHdr = NULL;
+	m_pStudioHdr = nullptr;
 	
 	if ( szModelName[0] )
 	{
@@ -2635,7 +2635,7 @@ void CBaseAnimating::SetModel( const char *szModelName )
 	if ( m_boneCacheHandle )
 	{
 		Studio_DestroyBoneCache( m_boneCacheHandle );
-		m_boneCacheHandle = 0;
+		m_boneCacheHandle = nullptr;
 	}
 
 	UTIL_SetModel( this, szModelName );
@@ -2660,7 +2660,7 @@ void CBaseAnimating::LockStudioHdr()
 		if ( hStudioHdr != MDLHANDLE_INVALID )
 		{
 			const studiohdr_t *pStudioHdr = mdlcache->LockStudioHdr( hStudioHdr );
-			CStudioHdr *pStudioHdrContainer = NULL;
+			CStudioHdr *pStudioHdrContainer = nullptr;
 			if ( !m_pStudioHdr )
 			{
 				if ( pStudioHdr )
@@ -2731,8 +2731,8 @@ CBoneCache *CBaseAnimating::GetBoneCache( void )
 		if ( (pcache->m_boneMask & boneMask) != boneMask )
 		{
 			Studio_DestroyBoneCache( m_boneCacheHandle );
-			m_boneCacheHandle = 0;
-			pcache = NULL;
+			m_boneCacheHandle = nullptr;
+			pcache = nullptr;
 		}
 	}
 
@@ -2902,7 +2902,7 @@ void CBaseAnimating::GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity
 	}
 	else
 	{
-		if (vVelocity != NULL)
+		if (vVelocity != nullptr)
 		{
 			Vector	vRawVel;
 
@@ -2913,7 +2913,7 @@ void CBaseAnimating::GetVelocity(Vector *vVelocity, AngularImpulse *vAngVelocity
 			AngleMatrix(GetLocalAngles(), fRotateMatrix);
 			VectorRotate( vRawVel, fRotateMatrix, *vVelocity);
 		}
-		if (vAngVelocity != NULL)
+		if (vAngVelocity != nullptr)
 		{
 			QAngle tmp = GetLocalAngularVelocity();
 			QAngleToAngularImpulse( tmp, *vAngVelocity );
@@ -2946,7 +2946,7 @@ void CBaseAnimating::GetSkeleton( CStudioHdr *pStudioHdr, Vector pos[], Quaterni
 	}
 	else
 	{
-		boneSetup.CalcAutoplaySequences( pos, q, gpGlobals->curtime, NULL );
+		boneSetup.CalcAutoplaySequences( pos, q, gpGlobals->curtime, nullptr );
 	}
 	boneSetup.CalcBoneAdj( pos, q, GetEncodedControllerArray() );
 }
@@ -3384,7 +3384,7 @@ void CBaseAnimating::EnableServerIK()
 void CBaseAnimating::DisableServerIK()
 {
 	delete m_pIk;
-	m_pIk = NULL;
+	m_pIk = nullptr;
 }
 
 Activity CBaseAnimating::GetSequenceActivity( int iSequence )
@@ -3713,7 +3713,7 @@ CStudioHdr *CBaseAnimating::OnNewModel()
 	{
 		// Called while dynamic model still loading -> new model, clear deferred state
 		m_bResetSequenceInfoOnLoad = false;
-		return NULL;
+		return nullptr;
 	}
 
 	CStudioHdr *hdr = GetModelPtr(); 

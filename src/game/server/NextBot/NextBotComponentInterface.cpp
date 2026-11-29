@@ -15,7 +15,7 @@
 INextBotComponent::INextBotComponent( INextBot *bot )
 {
 	m_curInterval = TICK_INTERVAL;
-	m_hScriptInstance = NULL;
+	m_hScriptInstance = nullptr;
 	m_lastUpdateTime = 0;
 	m_bot = bot;
 	
@@ -28,7 +28,7 @@ INextBotComponent::~INextBotComponent()
 	if ( g_pScriptVM && m_hScriptInstance )
 	{
 		g_pScriptVM->RemoveInstance( m_hScriptInstance );
-		m_hScriptInstance = NULL;
+		m_hScriptInstance = nullptr;
 	}
 }
 

@@ -12,7 +12,7 @@ struct StartSoundParams_t
 		userdata( 0 ),
 		soundsource( 0 ), 
 		entchannel( CHAN_AUTO ), 
-		pSfx( 0 ), 
+		pSfx( nullptr ), 
 		bUpdatePositions( true ),
 		fvol( 1.0f ),  
 		soundlevel( SNDLVL_NORM ), 

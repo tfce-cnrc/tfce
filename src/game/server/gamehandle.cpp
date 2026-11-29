@@ -22,7 +22,7 @@ void *GetGameModuleHandle()
 	return (void *)win32DLLHandle;
 #elif defined(POSIX)
 	Assert(0);
-	return NULL; // NOT implemented
+	return nullptr; // NOT implemented
 #else
 #error "GetGameModuleHandle() needs to be implemented"
 #endif

@@ -132,14 +132,14 @@ CMerasmus::CMerasmus()
 	m_bRevealed = false;
 	m_bIsDoingAOEAttack = false;
 
-	m_wheel = NULL;
+	m_wheel = nullptr;
 
 	m_stunTimer.Invalidate();
 	m_bStunned = false;
 
 	m_nBombHitCount = 0;
 
-	m_hMerasmusRevealer = NULL;
+	m_hMerasmusRevealer = nullptr;
 
 	m_isFlying = false;
 	m_isHiding=false;
@@ -283,7 +283,7 @@ void CMerasmus::Spawn( void )
 		health += ( totalPlayers - tf_merasmus_min_player_count.GetInt() ) * tf_merasmus_health_per_player.GetInt();
 	}
 
-	CBaseEntity *pWheel = gEntList.FindEntityByName( NULL, "wheel_of_fortress" );
+	CBaseEntity *pWheel = gEntList.FindEntityByName( nullptr, "wheel_of_fortress" );
 	if ( pWheel )
 	{
 		m_wheel = assert_cast< CWheelOfDoom* >( pWheel );
@@ -301,7 +301,7 @@ void CMerasmus::Spawn( void )
 	if ( m_pIdleSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pIdleSound );
-		m_pIdleSound = NULL;
+		m_pIdleSound = nullptr;
 	}
 
 	// Collect all of the players that are alive at this moment.  These are the players who will get
@@ -375,7 +375,7 @@ void CMerasmus::UpdateOnRemove()
 	if ( m_pIdleSound )
 	{
 		CSoundEnvelopeController::GetController().SoundDestroy( m_pIdleSound );
-		m_pIdleSound = NULL;
+		m_pIdleSound = nullptr;
 	}
 
 	// the boss is NULL, remove bomb head condition won't give players power play
@@ -552,7 +552,7 @@ void RemoveAllGrenades( CMerasmus *me )
 
 	for( int i = 0; i < count; ++i )
 	{
-		if ( pObjects[i] == NULL )
+		if ( pObjects[i] == nullptr )
 			continue;
 
 		if ( pObjects[i]->IsPlayer() )
@@ -561,7 +561,7 @@ void RemoveAllGrenades( CMerasmus *me )
 		// Remove the enemy pipe 
 		pObjects[i]->SetThink( &CBaseEntity::SUB_Remove );
 		pObjects[i]->SetNextThink( gpGlobals->curtime );
-		pObjects[i]->SetTouch( NULL );
+		pObjects[i]->SetTouch( nullptr );
 		pObjects[i]->AddEffects( EF_NODRAW );
 	}
 }
@@ -600,7 +600,7 @@ void CMerasmus::OnRevealed(bool bPlaySound)
 		m_hMerasmusRevealer->m_Shared.AddCond( TF_COND_SPEED_BOOST, buffDuration );
 		m_hMerasmusRevealer->m_Shared.AddCond( TF_COND_INVULNERABLE, buffDuration );
 	}
-	m_hMerasmusRevealer = NULL;
+	m_hMerasmusRevealer = nullptr;
 
 	// show Boss' health meter on HUD
 	if ( m_hHealthBar )
@@ -615,7 +615,7 @@ void CMerasmus::OnRevealed(bool bPlaySound)
 	CollectPlayers( &playerVector, TF_TEAM_BLUE, COLLECT_ONLY_LIVING_PLAYERS, APPEND_PLAYERS );
 
 	float closeRangeSq = FLT_MAX;
-	CTFPlayer *close = NULL;
+	CTFPlayer *close = nullptr;
 
 	for( int i=0; i<playerVector.Count(); ++i )
 	{
@@ -655,7 +655,7 @@ bool CMerasmus::ShouldReveal() const
 	int nDestroyedProps = 0;
 	for ( int i=0; i<m_fakePropVector.Count(); ++i )
 	{
-		if ( m_fakePropVector[i] == NULL )
+		if ( m_fakePropVector[i] == nullptr )
 		{
 			nDestroyedProps++;
 		}
@@ -669,7 +669,7 @@ bool CMerasmus::IsNextKilledPropMerasmus() const
 	int nDestroyedProps = 0;
 	for ( int i=0; i<m_fakePropVector.Count(); ++i )
 	{
-		if ( m_fakePropVector[i] == NULL )
+		if ( m_fakePropVector[i] == nullptr )
 		{
 			nDestroyedProps++;
 		}
@@ -827,7 +827,7 @@ void CMerasmus::RemoveAllFakeProps()
 {
 	for ( int i=0; i<m_fakePropVector.Count(); ++i )
 	{
-		if ( m_fakePropVector[i] != NULL )
+		if ( m_fakePropVector[i] != nullptr )
 		{
 			UTIL_Remove( m_fakePropVector[i] );
 		}
@@ -851,7 +851,7 @@ void BombHeadForTeam( int nTeam, int nBombHeadPlayers )
 	for( int n=0; n<nBombHeadPlayers; ++n )
 	{
 		// find the living player who was a bombhead the longest time ago and give them the bomb
-		CTFPlayer *pVictim = NULL;
+		CTFPlayer *pVictim = nullptr;
 		float oldestTimeStamp = -1.0f;
 
 		for( int i=0; i<playerVector.Count(); ++i )
@@ -943,7 +943,7 @@ void CMerasmus::OnLeaveWhileInPropForm()
 	CUtlVector< CBaseEntity* > validProps;
 	for ( int i=0; i<m_fakePropVector.Count(); ++i )
 	{
-		if ( m_fakePropVector[i] != NULL )
+		if ( m_fakePropVector[i] != nullptr )
 		{
 			validProps.AddToTail( m_fakePropVector[i] );
 		}
@@ -959,7 +959,7 @@ void CMerasmus::OnLeaveWhileInPropForm()
 
 void CMerasmus::TriggerLogicRelay( const char* pszLogicRelayName, bool bSpawn /*= false*/ )
 {
-	CLogicRelay* pLogicRelay = assert_cast< CLogicRelay* >( gEntList.FindEntityByName( NULL, pszLogicRelayName ) );
+	CLogicRelay* pLogicRelay = assert_cast< CLogicRelay* >( gEntList.FindEntityByName( nullptr, pszLogicRelayName ) );
 	if ( pLogicRelay )
 	{
 		inputdata_t data;
@@ -978,7 +978,7 @@ void CMerasmus::TriggerLogicRelay( const char* pszLogicRelayName, bool bSpawn /*
 void CMerasmus::PlayLowPrioritySound( IRecipientFilter &filter, const char* pszSoundEntryName )
 {
 	CSoundParameters params;
-	if ( CBaseEntity::GetParametersForSound( pszSoundEntryName, params, NULL ) )
+	if ( CBaseEntity::GetParametersForSound( pszSoundEntryName, params, nullptr ) )
 	{
 		EmitSound_t es( params );
 		es.m_nFlags |= SND_DO_NOT_OVERWRITE_EXISTING_ON_CHANNEL;
@@ -990,7 +990,7 @@ void CMerasmus::PlayHighPrioritySound( const char* pszSoundEntryName )
 {
 	CBroadcastRecipientFilter filter;
 	CSoundParameters params;
-	if ( CBaseEntity::GetParametersForSound( pszSoundEntryName, params, NULL ) )
+	if ( CBaseEntity::GetParametersForSound( pszSoundEntryName, params, nullptr ) )
 	{
 		EmitSound_t es( params );
 		EmitSound( filter, entindex(), es );
@@ -1105,7 +1105,7 @@ void CastSpell( CBaseCombatCharacter* pCaster, const char* pszCastingAttachmentN
 	pCaster->GetAttachment( pszCastingAttachmentName, vStartPos, qStartAngles );
 	Vector vEnd = pTarget->EyePosition();
 	te_tf_particle_effects_control_point_t controlPoint = { PATTACH_ABSORIGIN, vEnd };
-	TE_TFParticleEffectComplex( filter, 0.0f, "merasmus_zap", vStartPos, qStartAngles, NULL, &controlPoint, pCaster, PATTACH_CUSTOMORIGIN );
+	TE_TFParticleEffectComplex( filter, 0.0f, "merasmus_zap", vStartPos, qStartAngles, nullptr, &controlPoint, pCaster, PATTACH_CUSTOMORIGIN );
 }
 
 
@@ -1156,7 +1156,7 @@ public:
 				const CUtlVector< CMerasmus::AttackerInfo > &attackerVector = me->GetAttackerVector();
 				for( int i=0; i<attackerVector.Count(); ++i )
 				{
-					if ( attackerVector[i].m_attacker != NULL && 
+					if ( attackerVector[i].m_attacker != nullptr && 
 						gpGlobals->curtime - attackerVector[i].m_timestamp < deathTime )
 					{
 						CReliableBroadcastRecipientFilter filter;
@@ -1167,7 +1167,7 @@ public:
 			}
 
 			// nobody is IT any longer
-			TFGameRules()->SetIT( NULL );
+			TFGameRules()->SetIT( nullptr );
 
 			return ChangeTo( new CMerasmusDying, "I am dead!" );
 		}

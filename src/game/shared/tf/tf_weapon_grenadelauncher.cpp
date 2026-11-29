@@ -100,8 +100,8 @@ CTFGrenadeLauncher::CTFGrenadeLauncher()
 	m_bReloadsSingly = true;
 
 #ifdef CLIENT_DLL
-	m_pCannonFuseSparkEffect = NULL;
-	m_pCannonCharge = NULL;
+	m_pCannonFuseSparkEffect = nullptr;
+	m_pCannonCharge = nullptr;
 #endif // CLIENT_DLL
 }
 
@@ -575,12 +575,12 @@ void CTFGrenadeLauncher::StopChargeEffects()
 	if ( m_pCannonFuseSparkEffect )
 	{
 		ParticleProp()->StopEmission( m_pCannonFuseSparkEffect );
-		m_pCannonFuseSparkEffect = NULL;
+		m_pCannonFuseSparkEffect = nullptr;
 	}
 	if ( m_pCannonCharge )
 	{
 		ParticleProp()->StopEmission( m_pCannonCharge );
-		m_pCannonCharge = NULL;
+		m_pCannonCharge = nullptr;
 	}
 }
 
@@ -641,8 +641,8 @@ void CTFGrenadeLauncher::UpdateBarrelMovement( void )
 			Assert( cProceduralBarrelRotationAnimationPoints[ 0 ].x == 0.0f );
 			Assert( cProceduralBarrelRotationAnimationPoints[ ARRAYSIZE( cProceduralBarrelRotationAnimationPoints ) - 1 ].x == 1.0f );
 
-			const Vector* pFirst = NULL;
-			const Vector* pSecond  = NULL;
+			const Vector* pFirst = nullptr;
+			const Vector* pSecond  = nullptr;
 
 			for ( int i = 1; i < ARRAYSIZE( cProceduralBarrelRotationAnimationPoints ); ++i ) 
 			{

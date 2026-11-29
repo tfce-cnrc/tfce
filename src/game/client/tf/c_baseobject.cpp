@@ -110,7 +110,7 @@ C_BaseObject::C_BaseObject(  )
 
 	m_bWasMapPlaced = false;
 
-	m_hDamageEffects = NULL;
+	m_hDamageEffects = nullptr;
 
 	m_bPlasmaDisable = false;
 }

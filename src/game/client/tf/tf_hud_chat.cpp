@@ -41,7 +41,7 @@ void CHudChatLine::ApplySchemeSettings(vgui::IScheme *pScheme)
 	BaseClass::ApplySchemeSettings( pScheme );
 
 	m_hFont = pScheme->GetFont( "ChatFont" );
-	SetBorder( NULL );
+	SetBorder( nullptr );
 	SetBgColor( Color( 0, 0, 0, 0 ) );
 	SetFgColor( Color( 0, 0, 0, 0 ) );
 
@@ -50,7 +50,7 @@ void CHudChatLine::ApplySchemeSettings(vgui::IScheme *pScheme)
 
 CHudChatLine::CHudChatLine( vgui::Panel *parent, const char *panelName ) : CBaseHudChatLine( parent, panelName )
 {
-	m_text = NULL;
+	m_text = nullptr;
 }
 
 
@@ -153,7 +153,7 @@ Color CHudChat::GetClientColor( int clientIndex )
 {
 	IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
 
-	if ( pScheme == NULL )
+	if ( pScheme == nullptr )
 		return Color( 255, 255, 255, 255 );
 
 	if ( clientIndex == 0 ) // console msg
@@ -233,7 +233,7 @@ Color CHudChat::GetTextColorForClient( TextColor colorNum, int clientIndex )
 {
 	IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
 
-	if ( pScheme == NULL )
+	if ( pScheme == nullptr )
 		return Color( 255, 255, 255, 255 );
 
 	Color c;

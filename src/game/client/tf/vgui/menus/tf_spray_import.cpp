@@ -62,7 +62,7 @@ static bool WriteTextFile( const char *pszPath, const char *pszText )
 bool TFSpray_ImportTGA( const char *pszPath, char *pszNameOut, int nNameOutLen )
 {
 	CUtlBuffer fileBuf;
-	if ( !g_pFullFileSystem->ReadFile( pszPath, NULL, fileBuf ) )
+	if ( !g_pFullFileSystem->ReadFile( pszPath, nullptr, fileBuf ) )
 	{
 		Warning( "Spray import: can't read '%s'\n", pszPath );
 		return false;

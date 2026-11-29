@@ -32,7 +32,7 @@ DECLARE_HUDELEMENT( CHudArenaPlayerCount );
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-CHudArenaPlayerCount::CHudArenaPlayerCount( const char *pElementName ) : CHudElement( pElementName ), BaseClass( NULL, "HudArenaPlayerCount" )
+CHudArenaPlayerCount::CHudArenaPlayerCount( const char *pElementName ) : CHudElement( pElementName ), BaseClass( nullptr, "HudArenaPlayerCount" )
 {
 	Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
@@ -96,10 +96,10 @@ void CHudArenaPlayerCount::UpdateCounts( void )
 	// update the team sections in the scoreboard
 	for ( int teamIndex = TF_TEAM_RED; teamIndex <= TF_TEAM_BLUE; teamIndex++ )
 	{
-		EditablePanel *pPanel = NULL;
+		EditablePanel *pPanel = nullptr;
 
 		// choose dialog variables to set depending on team
-		const char *pDialogVar = NULL;
+		const char *pDialogVar = nullptr;
 		switch ( teamIndex ) 
 		{
 			case TF_TEAM_RED:

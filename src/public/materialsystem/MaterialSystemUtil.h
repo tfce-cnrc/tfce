@@ -33,7 +33,7 @@ class CMaterialReference
 {
 public:
 	// constructor, destructor
-	CMaterialReference( char const* pMaterialName = 0, const char *pTextureGroupName = 0, bool bComplain = true );
+	CMaterialReference( char const* pMaterialName = nullptr, const char *pTextureGroupName = nullptr, bool bComplain = true );
 	~CMaterialReference();
 
 	// Attach to a material
@@ -45,7 +45,7 @@ public:
 
 	// Detach from a material
 	void Shutdown();
-	bool IsValid() { return m_pMaterial != 0; }
+	bool IsValid() { return m_pMaterial != nullptr; }
 
 	// Automatic casts to IMaterial
 	operator IMaterial*() { return m_pMaterial; }
@@ -71,7 +71,7 @@ public:
 	// Attach to a texture
 	void Init( char const* pTexture, const char *pTextureGroupName, bool bComplain = true );
 	void InitProceduralTexture( const char *pTextureName, const char *pTextureGroupName, int w, int h, ImageFormat fmt, int nFlags );
-	void InitRenderTarget( int w, int h, RenderTargetSizeMode_t sizeMode, ImageFormat fmt, MaterialRenderTargetDepth_t depth, bool bHDR, char *pStrOptionalName = NULL );
+	void InitRenderTarget( int w, int h, RenderTargetSizeMode_t sizeMode, ImageFormat fmt, MaterialRenderTargetDepth_t depth, bool bHDR, char *pStrOptionalName = nullptr );
 #if defined( _X360 )
 	// used when RT coupling is disparate (texture is DDR based, surface is EDRAM based)
 	void InitRenderTargetTexture( int width, int height, RenderTargetSizeMode_t sizeMode, ImageFormat fmt, MaterialRenderTargetDepth_t depth, bool bHDR, char *pStrOptionalName = NULL );
@@ -81,7 +81,7 @@ public:
 
 	// Detach from a texture
 	void Shutdown( bool bDeleteIfUnReferenced = false );
-	bool IsValid() { return m_pTexture != 0; }
+	bool IsValid() { return m_pTexture != nullptr; }
 
 	// Automatic casts to ITexture
 	operator ITexture*() { return m_pTexture; }

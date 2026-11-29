@@ -197,7 +197,7 @@ public:
 	float			GetPreDelay() const;
 
 	void			SetContext( const char *context );
-	const char *	GetContext( void ) const { return m_szContext.Length() ? m_szContext.Get() : NULL; }
+	const char *	GetContext( void ) const { return m_szContext.Length() ? m_szContext.Get() : nullptr; }
 
 	bool			IsApplyContextToWorld( void ) { return m_bApplyContextToWorld; }
 

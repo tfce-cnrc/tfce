@@ -220,7 +220,7 @@ public:
 				const CUtlVector< CHeadlessHatman::AttackerInfo > &attackerVector = me->GetAttackerVector();
 				for( int i=0; i<attackerVector.Count(); ++i )
 				{
-					if ( attackerVector[i].m_attacker != NULL && 
+					if ( attackerVector[i].m_attacker != nullptr && 
 						 gpGlobals->curtime - attackerVector[i].m_timestamp < deathTime )
 					{
 						CReliableBroadcastRecipientFilter filter;
@@ -230,7 +230,7 @@ public:
 			}
 
 			// nobody is IT any longer
-			TFGameRules()->SetIT( NULL );
+			TFGameRules()->SetIT( nullptr );
 
 			return ChangeTo( new CHeadlessHatmanDying, "I am dead!" );
 		}

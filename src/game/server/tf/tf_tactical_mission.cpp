@@ -152,7 +152,7 @@ const CTacticalMissionZone *CTFDefendPointMission::GetDeployZone( CBasePlayer *b
 // control points, setup gates, sections of cart path, etc.
 const CTacticalMissionZone *CTFDefendPointMission::GetObjectiveZone( void ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 
@@ -160,7 +160,7 @@ const CTacticalMissionZone *CTFDefendPointMission::GetObjectiveZone( void ) cons
 // where we expect enemies to be during this mission
 const CTacticalMissionZone *CTFDefendPointMission::GetEnemyZone( void ) const
 {
-	return NULL;
+	return nullptr;
 }
 
 
@@ -191,7 +191,7 @@ void CTFTacticalMissionManager::OnRoundRestart( void )
 
 
 	// generate a defensive mission for each control point
-	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : NULL;
+	CTeamControlPointMaster *pMaster = g_hControlPointMasters.Count() ? g_hControlPointMasters[0] : nullptr;
 	if ( pMaster )
 	{
 		for( int i=0; i<pMaster->GetNumPoints(); ++i )

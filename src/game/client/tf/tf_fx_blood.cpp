@@ -88,7 +88,7 @@ void TFBloodSprayCallback( Vector vecOrigin, Vector vecNormal, ClientEntityHandl
 
 	// If the normal's too close to being along the view, push it out
 	Vector vecForward, vecRight;
-	AngleVectors( MainViewAngles(), &vecForward, &vecRight, NULL );
+	AngleVectors( MainViewAngles(), &vecForward, &vecRight, nullptr );
 	float flDot = DotProduct( vecNormal, vecForward );
 	if ( fabs(flDot) > 0.5 )
 	{

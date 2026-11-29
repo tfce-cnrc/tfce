@@ -28,7 +28,7 @@ Panel* GetExplanationManager()
 REGISTER_FUNC_FOR_DASHBOARD_PANEL_TYPE( GetExplanationManager, k_eExplanations );
 
 CExplanationManager::CExplanationManager()
-	: EditablePanel( NULL, "ExplanationManager" )
+	: EditablePanel( nullptr, "ExplanationManager" )
 {
 	vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx( enginevgui->GetPanel( PANEL_CLIENTDLL ), "resource/ClientScheme.res", "ClientScheme");
 	SetScheme(scheme);
@@ -69,7 +69,7 @@ void CExplanationManager::OnChildAdded( VPANEL child )
 
 CExplanationPopup* CExplanationManager::ShowExplanation( const char* pszExplanationName )
 {
-	CExplanationPopup* pDesiredPopup = NULL;
+	CExplanationPopup* pDesiredPopup = nullptr;
 	FOR_EACH_VEC( m_vecPopups, i )
 	{
 		auto pPopup = m_vecPopups[ i ];

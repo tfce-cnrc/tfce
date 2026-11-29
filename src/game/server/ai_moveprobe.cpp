@@ -130,7 +130,7 @@ void CAI_MoveProbe::TraceLine( const Vector &vecStart, const Vector &vecEnd, uns
 CAI_MoveProbe::CAI_MoveProbe(CAI_BaseNPC *pOuter)
  : 	CAI_Component( pOuter ),
 	m_bIgnoreTransientEntities( false ),
-	m_pTraceListData( NULL )
+	m_pTraceListData( nullptr )
 {
 }
 
@@ -233,7 +233,7 @@ bool CAI_MoveProbe::CheckStep( const CheckStepArgs_t &args, CheckStepResult_t *p
 	pResult->endPoint = args.vecStart;
 	pResult->fStartSolid = false;
 	pResult->hitNormal = vec3_origin;
-	pResult->pBlocker = NULL;
+	pResult->pBlocker = nullptr;
 
 	// This is fundamentally a 2D operation; we just want the end
 	// position in Z to be no more than a step height from the start position
@@ -442,7 +442,7 @@ bool CAI_MoveProbe::CheckStep( const CheckStepArgs_t &args, CheckStepResult_t *p
 	if ( g_bAIDebugStep )
 		NDebugOverlay::Cross3D( trace.endpos, 32, 0, 255, 0, true, 5 );
 
-	return ( pResult->pBlocker == NULL ); // totally clear if pBlocker is NULL, partial blockage otherwise
+	return ( pResult->pBlocker == nullptr ); // totally clear if pBlocker is NULL, partial blockage otherwise
 }
 
 //-----------------------------------------------------------------------------
@@ -460,7 +460,7 @@ bool CAI_MoveProbe::TestGroundMove( const Vector &vecActualStart, const Vector &
 
 	// Set a reasonable default set of values
 	pMoveTrace->flDistObstructed = 0.0f;
-	pMoveTrace->pObstruction 	 = NULL;
+	pMoveTrace->pObstruction 	 = nullptr;
 	pMoveTrace->vHitNormal		 = vec3_origin;
 	pMoveTrace->fStatus 		 = AIMR_OK;
 	pMoveTrace->vEndPosition 	 = vecActualStart;
@@ -515,7 +515,7 @@ bool CAI_MoveProbe::TestGroundMove( const Vector &vecActualStart, const Vector &
 
 	checkStepResult.endPoint = vecActualStart;
 	checkStepResult.hitNormal = vec3_origin;
-	checkStepResult.pBlocker = NULL;
+	checkStepResult.pBlocker = nullptr;
 	
 	float distStartToIgnoreGround = (pctToCheckStandPositions == 100) ? pMoveTrace->flTotalDist : pMoveTrace->flTotalDist * ( pctToCheckStandPositions * 0.01);
 	bool bTryNavIgnore = ( ( vecActualStart - GetLocalOrigin() ).Length2DSqr() < 0.1 && fabsf(vecActualStart.z - GetLocalOrigin().z) < checkStepArgs.stepHeight * 0.5 );
@@ -696,10 +696,10 @@ void CAI_MoveProbe::GroundMoveLimit( const Vector &vecStart, const Vector &vecEn
 	// Check to see if the target is in a vehicle and the vehicle is blocking our way
 	bool bVehicleMatchesObstruction = false;
 
-	if ( pTarget != NULL )
+	if ( pTarget != nullptr )
 	{
 		CBaseCombatCharacter *pCCTarget = ((CBaseEntity *)pTarget)->MyCombatCharacterPointer();
-		if ( pCCTarget != NULL && pCCTarget->IsInAVehicle() )
+		if ( pCCTarget != nullptr && pCCTarget->IsInAVehicle() )
 		{
 			CBaseEntity *pVehicleEnt = pCCTarget->GetVehicleEntity();
 			if ( pVehicleEnt == pTrace->pObstruction )
@@ -712,7 +712,7 @@ void CAI_MoveProbe::GroundMoveLimit( const Vector &vecStart, const Vector &vecEn
 		// Collided with target entity, return there was no collision!!
 		// but leave the end trace position
 		pTrace->flDistObstructed = 0.0f;
-		pTrace->pObstruction = NULL;
+		pTrace->pObstruction = nullptr;
 		pTrace->vHitNormal = vec3_origin;
 		pTrace->fStatus = AIMR_OK;
 	}
@@ -825,7 +825,7 @@ void CAI_MoveProbe::JumpMoveLimit( const Vector &vecStart, const Vector &vecEnd,
 	}
 
 	// intialize error state to it being an illegal jump
-	CBaseEntity *pObstruction = NULL;
+	CBaseEntity *pObstruction = nullptr;
 	AIMoveResult_t fStatus = AIMR_ILLEGAL;
 	float flDistObstructed = flDist;
 
@@ -999,7 +999,7 @@ bool CAI_MoveProbe::MoveLimit( Navigation_t navType, const Vector &vecStart,
 	// Set a reasonable default set of values
 	pTrace->flTotalDist = ComputePathDistance( navType, vecStart, vecEnd );
 	pTrace->flDistObstructed = 0.0f;
-	pTrace->pObstruction = NULL;
+	pTrace->pObstruction = nullptr;
 	pTrace->vHitNormal = vec3_origin;
 	pTrace->fStatus = AIMR_OK;
 	pTrace->vEndPosition = vecStart;

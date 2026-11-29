@@ -31,7 +31,7 @@ ActionResult< CTFBot >	CTFBotApproachObject::OnStart( CTFBot *me, Action< CTFBot
 //---------------------------------------------------------------------------------------------
 ActionResult< CTFBot >	CTFBotApproachObject::Update( CTFBot *me, float interval )
 {
-	if ( m_loot == NULL )
+	if ( m_loot == nullptr )
 	{
 		return Done( "Object is NULL" );
 	}

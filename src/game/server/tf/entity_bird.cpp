@@ -94,7 +94,7 @@ void CEntityBird::SpawnRandomBirds( void )
 
 	// Build a list of birds in the map already, and make sure we don't spawn any on those spots again
 	CUtlVector<Vector>	vecExistingBirds;
-	CBaseEntity *pBird = gEntList.FindEntityByClassname( NULL, "entity_bird" );
+	CBaseEntity *pBird = gEntList.FindEntityByClassname( nullptr, "entity_bird" );
 	while( pBird ) 
 	{
 		vecExistingBirds.AddToTail( pBird->GetAbsOrigin() );

@@ -311,8 +311,8 @@ CTFRune* CTFRune::CreateRune( const Vector &vecOrigin, RuneTypes_t nType, int nT
 	// Make sure we're passing in a valid rune type
 	Assert( nType >= 0 && nType < RUNE_TYPES_MAX );
 
-	CTFRune *pRune = NULL;
-	pRune = static_cast< CTFRune* >( CBaseEntity::CreateNoSpawn( "item_powerup_rune", vecOrigin + Vector( 0.f, 0.f, 48.f ), vec3_angle, NULL ) );
+	CTFRune *pRune = nullptr;
+	pRune = static_cast< CTFRune* >( CBaseEntity::CreateNoSpawn( "item_powerup_rune", vecOrigin + Vector( 0.f, 0.f, 48.f ), vec3_angle, nullptr ) );
 	pRune->m_bApplyForce = bApplyForce;
 	pRune->m_nRuneType = nType;
 	pRune->m_vecSpawnDirection = vecSpawnDirection;

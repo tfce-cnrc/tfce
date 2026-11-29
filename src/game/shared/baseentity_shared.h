@@ -220,14 +220,14 @@ inline bool CBaseEntity::IsEffectActive( int nEffects ) const
 #ifdef GAME_DLL
 inline HSCRIPT ToHScript( CBaseEntity *pEnt )
 {
-	return ( pEnt ) ? pEnt->GetScriptInstance() : NULL;
+	return ( pEnt ) ? pEnt->GetScriptInstance() : nullptr;
 }
 
 template <> ScriptClassDesc_t *GetScriptDesc<CBaseEntity>( CBaseEntity * );
 inline CBaseEntity *ToEnt( HSCRIPT hScript )
 {
 
-	return ( hScript ) ? (CBaseEntity *)g_pScriptVM->GetInstanceValue( hScript, GetScriptDescForClass(CBaseEntity) ) : NULL;
+	return ( hScript ) ? (CBaseEntity *)g_pScriptVM->GetInstanceValue( hScript, GetScriptDescForClass(CBaseEntity) ) : nullptr;
 }
 
 template <typename T>
@@ -235,7 +235,7 @@ inline T* ScriptToEntClass( HSCRIPT hScript )
 {
 	CBaseEntity *pEntity = ToEnt( hScript );
 	if ( !pEntity )
-		return NULL;
+		return nullptr;
 
 	return dynamic_cast< T* >( pEntity );
 }

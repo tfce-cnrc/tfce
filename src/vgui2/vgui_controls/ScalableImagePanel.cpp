@@ -33,8 +33,8 @@ ScalableImagePanel::ScalableImagePanel(Panel *parent, const char *name) : Panel(
 	m_iCornerHeight = 0;
 	m_iCornerWidth = 0;
 
-	m_pszImageName = NULL;
-	m_pszDrawColorName = NULL;
+	m_pszImageName = nullptr;
+	m_pszDrawColorName = nullptr;
 
 	m_DrawColor = Color(255,255,255,255);
 
@@ -83,7 +83,7 @@ void ScalableImagePanel::SetImage(const char *imageName)
 	else
 	{
 		delete [] m_pszImageName;
-		m_pszImageName = NULL;
+		m_pszImageName = nullptr;
 	}
 
 	InvalidateLayout();
@@ -199,7 +199,7 @@ void ScalableImagePanel::ApplySettings(KeyValues *inResourceData)
 	BaseClass::ApplySettings(inResourceData);
 
 	delete [] m_pszDrawColorName;
-	m_pszDrawColorName = NULL;
+	m_pszDrawColorName = nullptr;
 
 	const char *pszDrawColor = inResourceData->GetString("drawcolor", "");
 	if (*pszDrawColor)

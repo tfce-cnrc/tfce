@@ -92,7 +92,7 @@ void CEntitySoldierStatue::PlaySound( void )
 	CPASAttenuationFilter filter( this );
 	CSoundParameters params;
 
-	if ( CBaseEntity::GetParametersForSound( ENTITY_SOLDIER_STATUE_SOUND, params, NULL ) )
+	if ( CBaseEntity::GetParametersForSound( ENTITY_SOLDIER_STATUE_SOUND, params, nullptr ) )
 	{
 		EmitSound_t es( params );
 		EmitSound( filter, entindex(), es );

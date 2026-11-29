@@ -73,7 +73,7 @@ private:
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
-CLoadingDiscPanel::CLoadingDiscPanel( vgui::VPANEL parent ) : BaseClass( NULL, "CLoadingDiscPanel" )
+CLoadingDiscPanel::CLoadingDiscPanel( vgui::VPANEL parent ) : BaseClass( nullptr, "CLoadingDiscPanel" )
 {
 	int w, h;
 	w = ScreenWidth();
@@ -118,8 +118,8 @@ private:
 public:
 	CLoadingDisc( void )
 	{
-		loadingDiscPanel = NULL;
-		m_pPauseDiscPanel = NULL;
+		loadingDiscPanel = nullptr;
+		m_pPauseDiscPanel = nullptr;
 		m_nPrevTimeRemaining = -1;
 	}
 
@@ -133,16 +133,16 @@ public:
 	{
 		if ( loadingDiscPanel )
 		{
-			loadingDiscPanel->SetParent( (vgui::Panel *)NULL );
+			loadingDiscPanel->SetParent( (vgui::Panel *)nullptr );
 			loadingDiscPanel->MarkForDeletion();
-			loadingDiscPanel = NULL;
+			loadingDiscPanel = nullptr;
 		}
 
 		if ( m_pPauseDiscPanel )
 		{
-			m_pPauseDiscPanel->SetParent( (vgui::Panel *)NULL );
+			m_pPauseDiscPanel->SetParent( (vgui::Panel *)nullptr );
 			m_pPauseDiscPanel->MarkForDeletion();
-			m_pPauseDiscPanel = NULL;
+			m_pPauseDiscPanel = nullptr;
 		}
 
 		m_hParent = NULL;

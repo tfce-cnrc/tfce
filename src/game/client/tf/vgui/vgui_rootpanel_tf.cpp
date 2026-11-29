@@ -15,7 +15,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-C_TFRootPanel *g_pRootPanel = NULL;
+C_TFRootPanel *g_pRootPanel = nullptr;
 
 static ConVar tf_ui_version( "tf_ui_version", "3", FCVAR_DEVELOPMENTONLY );
 
@@ -79,7 +79,7 @@ void VGUI_CreateClientDLLRootPanel( void )
 void VGUI_DestroyClientDLLRootPanel( void )
 {
 	g_pRootPanel->MarkForDeletion();
-	g_pRootPanel = NULL;
+	g_pRootPanel = nullptr;
 }
 
 vgui::VPANEL VGui_GetClientDLLRootPanel( void )
@@ -92,7 +92,7 @@ vgui::VPANEL VGui_GetClientDLLRootPanel( void )
 // C_TFRootPanel implementation.
 //-----------------------------------------------------------------------------
 C_TFRootPanel::C_TFRootPanel( vgui::VPANEL parent )
-	: BaseClass( NULL, "TF Root Panel" )
+	: BaseClass( nullptr, "TF Root Panel" )
 {
 	SetParent( parent );
 	SetPaintEnabled( false );

@@ -24,7 +24,7 @@
 class CReplayScreenshot : public CBaseReplaySerializeable
 {
 public:
-	inline CReplayScreenshot( int nWidth = 0, int nHeight = 0, const char *pBaseFilename = NULL )
+	inline CReplayScreenshot( int nWidth = 0, int nHeight = 0, const char *pBaseFilename = nullptr )
 	:	m_nWidth( nWidth ), m_nHeight( nHeight )
 	{
 		if ( pBaseFilename )
