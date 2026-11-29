@@ -345,8 +345,8 @@ uint32 MurmurHash2( const void * key, int len, uint32 seed )
 
 	switch(len)
 	{
-	case 3: h ^= data[2] << 16;
-	case 2: h ^= data[1] << 8;
+	case 3: h ^= data[2] << 16; [[fallthrough]];
+	case 2: h ^= data[1] << 8; [[fallthrough]];
 	case 1: h ^= data[0];
 		h *= m;
 	};
@@ -417,8 +417,8 @@ uint64 MurmurHash64( const void * key, int len, uint32 seed )
 	// Handle the last few bytes of the input array
 	switch(len)
 	{
-	case 3: h2 ^= ((uint8*)data)[2] << 16;
-	case 2: h2 ^= ((uint8*)data)[1] << 8;
+	case 3: h2 ^= ((uint8*)data)[2] << 16; [[fallthrough]];
+	case 2: h2 ^= ((uint8*)data)[1] << 8; [[fallthrough]];
 	case 1: h2 ^= ((uint8*)data)[0];
 			h2 *= m;
 	};

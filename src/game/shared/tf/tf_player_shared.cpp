@@ -1613,6 +1613,7 @@ void CTFPlayerShared::OnConditionAdded( ETFCond eCond )
 	// First blood falls through on purpose.
 	case TF_COND_CRITBOOSTED_FIRST_BLOOD:
 		SetFirstBloodBoosted( true );
+		[[fallthrough]];
 	case TF_COND_CRITBOOSTED_PUMPKIN:
 	case TF_COND_CRITBOOSTED_USER_BUFF:
 	case TF_COND_CRITBOOSTED_BONUS_TIME:
@@ -1898,6 +1899,7 @@ void CTFPlayerShared::OnConditionRemoved( ETFCond eCond )
 	// First blood falls through on purpose.
 	case TF_COND_CRITBOOSTED_FIRST_BLOOD:
 		SetFirstBloodBoosted( false );
+		[[fallthrough]];
 	case TF_COND_CRITBOOSTED_PUMPKIN:
 	case TF_COND_CRITBOOSTED_USER_BUFF:
 	case TF_COND_CRITBOOSTED_BONUS_TIME:

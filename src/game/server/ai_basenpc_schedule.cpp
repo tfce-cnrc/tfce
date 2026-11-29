@@ -1269,6 +1269,7 @@ void CAI_BaseNPC::StartTask( const Task_t *pTask )
 		}
 		// Fall through on TASK_FIND_LOCK_HINTNODE...
 		
+		[[fallthrough]];
 	case TASK_LOCK_HINTNODE:
 	{
 		if (!GetHintNode())

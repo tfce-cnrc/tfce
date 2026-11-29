@@ -49,8 +49,8 @@ uint32 MurmurHash3_32( const void * key, size_t len, uint32 seed, bool bCaseless
 
 	switch(len & 3)
 	{
-	case 3: k1 ^= tail[2] << 16;
-	case 2: k1 ^= tail[1] << 8;
+	case 3: k1 ^= tail[2] << 16; [[fallthrough]];
+	case 2: k1 ^= tail[1] << 8; [[fallthrough]];
 	case 1: k1 ^= tail[0];
 		k1 &= uSourceBitwiseAndMask;
 		k1 *= 0xcc9e2d51;

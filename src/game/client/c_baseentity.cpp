@@ -3730,6 +3730,7 @@ void C_BaseEntity::AddColoredDecal( const Vector& rayStart, const Vector& rayEnd
 		case mod_brush:
 			if ( tr.fraction == 1.0f )
 				return;		// Explicitly end
+			[[fallthrough]];
 		default:
 			// By default, no collision
 			tr.fraction = 1.0f;

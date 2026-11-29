@@ -207,6 +207,7 @@ void Interpolator_CurveInterpolate( int interpolationType,
 		Warning( "Unknown interpolation type %d\n",
 			(int)interpolationType );
 		// break; // Fall through and use catmull_rom as default
+		[[fallthrough]];
 	case INTERPOLATE_DEFAULT:
 	case INTERPOLATE_CATMULL_ROM_NORMALIZEX:
 		Catmull_Rom_Spline_NormalizeX( 
@@ -343,6 +344,7 @@ void Interpolator_CurveInterpolate_NonNormalized( int interpolationType,
 		Warning( "Unknown interpolation type %d\n",
 			(int)interpolationType );
 		// break; // Fall through and use catmull_rom as default
+		[[fallthrough]];
 	case INTERPOLATE_CATMULL_ROM_NORMALIZEX:
 	case INTERPOLATE_DEFAULT:
 	case INTERPOLATE_CATMULL_ROM:
@@ -456,6 +458,7 @@ void Interpolator_CurveInterpolate_NonNormalized( int interpolationType,
 		Warning( "Unknown interpolation type %d\n",
 			(int)interpolationType );
 		// break; // Fall through and use catmull_rom as default
+		[[fallthrough]];
 	case INTERPOLATE_CATMULL_ROM_NORMALIZEX:
 	case INTERPOLATE_DEFAULT:
 	case INTERPOLATE_CATMULL_ROM:

@@ -263,6 +263,7 @@ void ModelPoseDebugInfo::PrintPendingInfoText( int &rnPosPrint )
 				break;
 			else
 				NULL; // Fall-through to keep showing in green
+			[[fallthrough]];
 		case F_SEEN_THIS_FRAME :
 			if ( flFadeInTime > 0.f )
 			{

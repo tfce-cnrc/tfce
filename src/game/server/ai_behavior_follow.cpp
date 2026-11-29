@@ -1580,6 +1580,7 @@ void CAI_FollowBehavior::RunTask( const Task_t *pTask )
 				// Fall through...
 				}
 
+				[[fallthrough]];
 			case 2:
 				{
 					Assert( !m_bMovingToCover );
