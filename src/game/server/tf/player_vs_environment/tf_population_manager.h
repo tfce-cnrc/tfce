@@ -62,7 +62,7 @@ public:
 	void ResetMap( void );
 
 	void CycleMission ( void );
-	bool LoadMissionCycleFile ( void );
+	[[nodiscard]] bool LoadMissionCycleFile ( void );
 	bool IsValidMvMMap( const char *pszMapName );
 	bool IsValidPopfile( CUtlString fullPath );
 
@@ -176,7 +176,7 @@ private:
 	};
 
 	void PostInitialize( void );
-	bool Parse( void );	// read in population from file from m_filename
+	[[nodiscard]] bool Parse( void );	// read in population from file from m_filename
 
 	CheckpointSnapshotInfo *FindCheckpointSnapshot( CTFPlayer *player ) const;
 	CheckpointSnapshotInfo *FindCheckpointSnapshot( CSteamID id ) const;
@@ -184,7 +184,7 @@ private:
 	PlayerUpgradeHistory *FindOrAddPlayerUpgradeHistory ( CSteamID steamId );
 
 	void LoadLastKnownMission();
-	bool LoadMvMMission( KeyValues *pNextMission );
+	[[nodiscard]] bool LoadMvMMission( KeyValues *pNextMission );
 
 	CUtlVector< IPopulator * > m_populatorVector;
 	char m_popfileFull[ MAX_PATH ];

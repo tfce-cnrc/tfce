@@ -65,12 +65,12 @@ bool DefinedItemAttribMatch( const CAttribute_DynamicRecipeComponent& attribValu
 // Purpose: Decodes the encoded attributes in attribValue and applies those attributes to pItem
 //			Returns true on success, false if anything fails
 //-----------------------------------------------------------------------------
-bool DecodeAttributeStringIntoAttributes( const CAttribute_DynamicRecipeComponent& attribValue, CUtlVector<CEconItem::attribute_t>& vecAttribs);
+[[nodiscard]] bool DecodeAttributeStringIntoAttributes( const CAttribute_DynamicRecipeComponent& attribValue, CUtlVector<CEconItem::attribute_t>& vecAttribs);
 
 //-----------------------------------------------------------------------------
 // Purpose: Decodes the encoded attributes in attribValue forms pItem into the
 //			item that it describes
 //-----------------------------------------------------------------------------
-bool DecodeItemFromEncodedAttributeString( const CAttribute_DynamicRecipeComponent& attribValue, CEconItem* pItem );
+[[nodiscard]] bool DecodeItemFromEncodedAttributeString( const CAttribute_DynamicRecipeComponent& attribValue, CEconItem* pItem );
 
 #endif //ECON_DYNAMIC_RECIPE

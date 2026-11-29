@@ -630,7 +630,7 @@ bool CProtoBufScriptObjectDefinitionManager::Init()
 #endif
 
 	{
-		BInitDefinitions();
+		(void)BInitDefinitions();
 #if CLIENT_DLL
 		RemoveWarPaintNameSuffixes();
 #endif

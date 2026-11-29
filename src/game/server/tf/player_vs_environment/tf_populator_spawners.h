@@ -105,7 +105,7 @@ public:
 		return m_populator;
 	}
 
-	virtual bool Parse( KeyValues *data ) = 0;
+	[[nodiscard]] virtual bool Parse( KeyValues *data ) = 0;
 	virtual bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) = 0;
 	virtual bool IsWhereRequired( void ) const		// does this spawner need a valid Where parameter?
 	{
@@ -136,7 +136,7 @@ public:
 	CRandomChoiceSpawner( IPopulator *populator );
 	virtual ~CRandomChoiceSpawner();
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 	bool Spawn( const Vector &here, CUtlVector< CHandle< CBaseEntity > > *result = NULL ) override;
 
 	bool IsVarious( void ) override { return true; }
@@ -162,8 +162,8 @@ public:
 	CTFBotSpawner( IPopulator *populator );
 	virtual ~CTFBotSpawner() { }
 
-	bool Parse( KeyValues *data ) override;
-	bool ParseEventChangeAttributes( KeyValues *data );
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool ParseEventChangeAttributes( KeyValues *data );
 	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 
 	int GetClass( int nSpawnNum = -1 ) override;
@@ -198,7 +198,7 @@ public:
 	string_t GetClassIcon( int nSpawnNum = -1 ) override { return MAKE_STRING( "tank" ); }
 	int GetHealth( int nSpawnNum = -1  ) override{ return m_health; }
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 
 	bool IsWhereRequired( void ) const override		// does this spawner need a valid Where parameter?
@@ -226,7 +226,7 @@ class CSentryGunSpawner : public IPopulationSpawner
 public:
 	CSentryGunSpawner( IPopulator *populator );
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 
 	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE { return false; }
@@ -242,7 +242,7 @@ public:
 	CSquadSpawner( IPopulator *populator );
 	virtual ~CSquadSpawner();
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 
 	bool IsVarious( void ) override { return true; }
@@ -268,7 +268,7 @@ public:
 	CMobSpawner( IPopulator *populator );
 	virtual ~CMobSpawner();
 
-	bool Parse( KeyValues *data ) override;
+	[[nodiscard]] bool Parse( KeyValues *data ) override;
 	bool Spawn( const Vector &here, EntityHandleVector_t *result = NULL ) override;
 	bool HasEventChangeAttributes( const char* pszEventName ) const OVERRIDE;
 

@@ -138,8 +138,8 @@ public:
 protected:
 
 	void SerializeToBuffer( CUtlBuffer& bufOut ) const;
-	bool BParseFromBuffer( CUtlBuffer& bufIn, CUtlVector<CUtlString> *pVecErrors );
-	bool BParseFromString( std::string& strIn, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BParseFromBuffer( CUtlBuffer& bufIn, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BParseFromString( std::string& strIn, CUtlVector<CUtlString> *pVecErrors );
 
 
 	// Occurs after all objects of this type have been created and their data set.  Useful
@@ -279,7 +279,7 @@ public:
 	bool Init() OVERRIDE;
 	void PostInit() override;
 
-	bool BInitDefinitions();
+	[[nodiscard]] bool BInitDefinitions();
 #ifdef CLIENT_DLL
 	void RemoveWarPaintNameSuffixes();
 #endif
