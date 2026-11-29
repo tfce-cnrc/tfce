@@ -16,6 +16,9 @@
 #define CTFGrenadePipebombProjectile C_TFGrenadePipebombProjectile
 #endif
 
+constexpr float TF_WEAPON_GRENADE_ROLLER_DMG_REDUCTION		= 0.4f;		// Grenades that aren't direct hits explode for 40% damage
+constexpr float TF_WEAPON_GRENADE_ROLLER_DIRECT_HIT_MULT	= ( 0.6f / TF_WEAPON_GRENADE_ROLLER_DMG_REDUCTION );	// 60% damage to the opponent a roller explodes on
+
 //-----------------------------------------------------------------------------
 // Grenade Launcher mode (for pipebombs).
 //-----------------------------------------------------------------------------
@@ -51,6 +54,7 @@ public:
 	int GetType( void ) const { return m_iType; } 
 	int			GetDamageType() override;
 	bool				HasStickyEffects() const { return m_iType == TF_GL_MODE_REMOTE_DETONATE || m_iType == TF_GL_MODE_REMOTE_DETONATE_PRACTICE; }
+	bool				IsRoller() const { return m_iType == TF_GL_MODE_REGULAR && m_bTouched; }
 
 	void				SetChargeTime( float flChargeTime )				{ m_flChargeTime = flChargeTime; }
 
