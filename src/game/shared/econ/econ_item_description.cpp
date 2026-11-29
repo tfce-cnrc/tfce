@@ -1756,6 +1756,7 @@ void CEconAttributeDescription::InternalConstruct
 
 		// We intentionally fall through when value_as_float >= 1.0f to treat it the same as "value as
 		// percentage".
+		[[fallthrough]];
 	case ATTDESCFORM_VALUE_IS_PERCENTAGE:
 		m_loc_sValue = CLocalizedStringArg<float>( (value_as_float * 100.0f) - 100.0f ).GetLocArg();
 		break;

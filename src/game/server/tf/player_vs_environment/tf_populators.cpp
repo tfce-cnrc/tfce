@@ -1408,6 +1408,7 @@ void CWaveSpawnPopulator::OnNonSupportWavesDone( void )
 			break;
 		case SPAWNING:
 			SetState(WAIT_FOR_ALL_DEAD);
+			[[fallthrough]];
 		case WAIT_FOR_ALL_DEAD:
 		case DONE:
 			if ( TFGameRules() && ( m_unallocatedCurrency > 0 ) )
