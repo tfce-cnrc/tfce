@@ -53,7 +53,7 @@ const char* g_ItemModelPanelRenderTargetNames[] =
 	"_rt_ItemModelPanel1",
 	"_rt_ItemModelPanel2"
 };
-COMPILE_TIME_ASSERT( ITEM_MODEL_IMAGE_CACHE_SIZE == ARRAYSIZE( g_ItemModelPanelRenderTargetNames ) );
+static_assert( ITEM_MODEL_IMAGE_CACHE_SIZE == ARRAYSIZE( g_ItemModelPanelRenderTargetNames ) );
 
 CItemMaterialCustomizationIconPanel::CItemMaterialCustomizationIconPanel( vgui::Panel *pParent, const char *pName ) 
 	: BaseClass( pParent, pName )

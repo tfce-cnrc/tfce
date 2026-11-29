@@ -46,7 +46,7 @@ ProtoDefTypeDesc_t g_ProtoDefTypeDescs[] = { { "Quest Map Node",		false, NULL },
 											 { "Quest Map Store Item",	false, NULL },
 											 { "Quest Map Star Type",	false, NULL } };
 
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_ProtoDefTypeDescs ) == ProtoDefTypes_ARRAYSIZE );
+static_assert( ARRAYSIZE( g_ProtoDefTypeDescs ) == ProtoDefTypes_ARRAYSIZE );
 #endif
 
 const IProtoBufScriptObjectDefinition* ProtoDefID_t::operator()() const

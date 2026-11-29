@@ -170,7 +170,7 @@ public:
 	CTypedProtoBufScriptObjectDefinition()
 	{
 		// If you hit this, your Protobuf Message doesn't have a CMsgProtoDefHeader field named "header".  Add one!
-		COMPILE_TIME_ASSERT( MsgType::kHeaderFieldNumber );
+		static_assert( MsgType::kHeaderFieldNumber );
 	}
 
 	const google::protobuf::Message* GetTopLayerMessage() const OVERRIDE

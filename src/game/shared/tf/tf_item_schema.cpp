@@ -320,7 +320,7 @@ bool CTFTauntInfo::InitTauntInputRemap( KeyValues *pKV, CUtlVector<TauntInputRem
 		IN_FORWARD,
 		IN_BACK
 	};
-	COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszAllowedTauntInputButtonNames ) == ARRAYSIZE( s_iAllowedTauntInputButtons ) );
+	static_assert( ARRAYSIZE( s_pszAllowedTauntInputButtonNames ) == ARRAYSIZE( s_iAllowedTauntInputButtons ) );
 
 	FOR_EACH_SUBKEY( pKV, pButtonKey )
 	{
@@ -1020,7 +1020,7 @@ const char *g_szLoadoutStrings[] =
 	"",				// LOADOUT_POSITION_TAUNT8
 
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szLoadoutStrings ) <= CLASS_LOADOUT_POSITION_COUNT );	// we don't support mapping directly to slots like "misc2", "taunt2-8", etc.
+static_assert( ARRAYSIZE( g_szLoadoutStrings ) <= CLASS_LOADOUT_POSITION_COUNT );	// we don't support mapping directly to slots like "misc2", "taunt2-8", etc.
 
 // Loadout positions used to display loadout slots to players (localized)
 const char *g_szLoadoutStringsForDisplay[] =
@@ -1050,7 +1050,7 @@ const char *g_szLoadoutStringsForDisplay[] =
 	"#LoadoutSlot_Taunt8",		// LOADOUT_POSITION_TAUNT8,
 
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szLoadoutStringsForDisplay ) == CLASS_LOADOUT_POSITION_COUNT );
+static_assert( ARRAYSIZE( g_szLoadoutStringsForDisplay ) == CLASS_LOADOUT_POSITION_COUNT );
 
 // Weapon types
 const char *g_szWeaponTypeSubstrings[] =
@@ -1073,7 +1073,7 @@ const char *g_szWeaponTypeSubstrings[] =
 	"ITEM4",
 	"PASSTIME_BALL"
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( g_szWeaponTypeSubstrings ) == TF_WPN_TYPE_COUNT );
+static_assert( ARRAYSIZE( g_szWeaponTypeSubstrings ) == TF_WPN_TYPE_COUNT );
 
 CTFItemSchema::CTFItemSchema()
 {

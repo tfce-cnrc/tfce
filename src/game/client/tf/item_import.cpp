@@ -162,7 +162,7 @@ static const char *kWorkshopID = "workshop_id";
 
 // The default triangle budget for items
 static const int kDefaultTriangleBudget[] = { 1400, 1000, 700 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( kDefaultTriangleBudget ) == NUM_IMPORT_LODS );
+static_assert( ARRAYSIZE( kDefaultTriangleBudget ) == NUM_IMPORT_LODS );
 
 static const int kDefaultBoneBudget = 5;
 
@@ -201,7 +201,7 @@ static const char *kBuildResultMessages[] = {
 	"#TF_ImportFile_BuildFailedVCDMissingEventSequence",
 	"#TF_ImportFile_BuildFailedVCDEventSequenceTooLong",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( kBuildResultMessages ) == CTFFileImportDialog::NUM_BUILD_RESULTS );
+static_assert( ARRAYSIZE( kBuildResultMessages ) == CTFFileImportDialog::NUM_BUILD_RESULTS );
 
 static const char *kLoadResultMessages[ CTFFileImportDialog::NUM_LOAD_RESULTS ] = {
 	"",
@@ -214,19 +214,19 @@ static const char *kLoadResultMessages[ CTFFileImportDialog::NUM_LOAD_RESULTS ] 
 	"#TF_ImportFile_LoadFailedMaterialCountMismatch",
 	"#TF_ImportFile_LoadFailedAnimationTooLong",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( kLoadResultMessages ) == CTFFileImportDialog::NUM_LOAD_RESULTS );
+static_assert( ARRAYSIZE( kLoadResultMessages ) == CTFFileImportDialog::NUM_LOAD_RESULTS );
 
 static const char *kSaveResultMessages[ CTFFileImportDialog::NUM_SAVE_RESULTS ] = {
 	"",
 	"#TF_ImportFile_SaveFailedBadFile",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( kSaveResultMessages ) == CTFFileImportDialog::NUM_SAVE_RESULTS );
+static_assert( ARRAYSIZE( kSaveResultMessages ) == CTFFileImportDialog::NUM_SAVE_RESULTS );
 
 static const char *kWarningMessages[ CTFFileImportDialog::NUM_WARNINGS ] =
 {
 	"TF_ImportFile_Warning_BaseAlphaMask",
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( kWarningMessages ) == CTFFileImportDialog::NUM_WARNINGS );
+static_assert( ARRAYSIZE( kWarningMessages ) == CTFFileImportDialog::NUM_WARNINGS );
 
 static const char *kLODLevels[] =
 {
@@ -234,7 +234,7 @@ static const char *kLODLevels[] =
 	"MEDIUM LOD",
 	"LOW LOD"
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( kLODLevels ) == NUM_IMPORT_LODS );
+static_assert( ARRAYSIZE( kLODLevels ) == NUM_IMPORT_LODS );
 
 static const char *kPrefabs[] =
 {
@@ -242,7 +242,7 @@ static const char *kPrefabs[] =
 	"misc",
 	"taunt"
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( kPrefabs ) == CTFFileImportDialog::PREFAB_COUNT );
+static_assert( ARRAYSIZE( kPrefabs ) == CTFFileImportDialog::PREFAB_COUNT );
 
 static const char* kDefaultPrefab = "hat";
 static const char* kDefaultEquipRegion = "hat";
@@ -271,7 +271,7 @@ static const char* s_pszMaterialFilePrefixes[] =
 	"phongexponent",
 	"selfillum"
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_pszMaterialFilePrefixes ) == NUM_MATERIAL_TEXTURE_FILE_TYPE );
+static_assert( ARRAYSIZE( s_pszMaterialFilePrefixes ) == NUM_MATERIAL_TEXTURE_FILE_TYPE );
 
 // Each preview needs a unique model name so it actually gets reloaded if it changes
 static int s_nLastPreviewModel;

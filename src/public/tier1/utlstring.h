@@ -855,17 +855,17 @@ private:
 			// If this fails when the heap sentinel and where the stack string stores its bytes left
 			// aren't aliases.  This is needed so that regardless of how the 'sentinel' to mark
 			// that the string is on the heap is set, it is set as expected on both sides of the union.
-			COMPILE_TIME_ASSERT( offsetof(_Heap, sentinel) == (offsetof(_Stack, m_szString) + MAX_STACK_STRLEN ) );
+			static_assert( offsetof(_Heap, sentinel) == (offsetof(_Stack, m_szString) + MAX_STACK_STRLEN ) );
 
 			// Lots of code assumes it can look at m_data.Stack.m_nBytesLeft for an empty string; which
 			// means that it will equal MAX_STACK_STRLEN.  Therefor it must be a different value than
 			// the STRING_TYPE_SENTINEL which will be set if the string is in the heap.
-			COMPILE_TIME_ASSERT( MAX_STACK_STRLEN < STRING_TYPE_SENTINEL );
-			COMPILE_TIME_ASSERT( MAX_STACK_STRLEN < STRING_TYPE_ERROR );
+			static_assert( MAX_STACK_STRLEN < STRING_TYPE_SENTINEL );
+			static_assert( MAX_STACK_STRLEN < STRING_TYPE_ERROR );
 
 			// this is a no brainer, and I don't know anywhere in the world this isn't true,
 			// but this code does take this dependency.
-			COMPILE_TIME_ASSERT( 0 == '\0');
+			static_assert( 0 == '\0');
 		}
 	};
 

@@ -437,8 +437,8 @@ public:
 		: IEconTool( pszTypeName, pszUseString, NULL, unCapabilities ) 
 		, m_RequiredTags( pUsageKV ? pUsageKV->FindKey( "required_tags" ) : NULL )
 	{
-		COMPILE_TIME_ASSERT( sizeof( attrib_value_t ) == sizeof( uint32 ) );
-		COMPILE_TIME_ASSERT( sizeof( attrib_value_t ) == sizeof( float ) );
+		static_assert( sizeof( attrib_value_t ) == sizeof( uint32 ) );
+		static_assert( sizeof( attrib_value_t ) == sizeof( float ) );
 
 		if ( pUsageKV )
 		{

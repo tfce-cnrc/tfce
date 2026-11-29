@@ -598,7 +598,7 @@ CTFPlayerInventory::CTFPlayerInventory()
 
 	// INVALID_ITEM_DEF_INDEX is all bits set
 	memset( m_PresetItems, 0xFF, sizeof( m_PresetItems ) );
-	COMPILE_TIME_ASSERT( INVALID_ITEM_DEF_INDEX == 0xFFFF );
+	static_assert( INVALID_ITEM_DEF_INDEX == 0xFFFF );
 #endif
 
 	ClearClassLoadoutChangeTracking();

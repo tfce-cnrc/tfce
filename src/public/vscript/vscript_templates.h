@@ -76,7 +76,7 @@ template <typename FUNCPTR_TYPE>
 inline ScriptFunctionBindingStorageType_t ScriptConvertFreeFuncPtrToVoid( FUNCPTR_TYPE pFunc )
 {
 	ScriptFunctionBindingStorageType_t type = { };
-	COMPILE_TIME_ASSERT( sizeof( type ) >= sizeof( pFunc ) );
+	static_assert( sizeof( type ) >= sizeof( pFunc ) );
 
 	memcpy( &type, &pFunc, sizeof( pFunc ) );
 	return type;
@@ -86,7 +86,7 @@ template <typename FUNCPTR_TYPE>
 inline FUNCPTR_TYPE ScriptConvertFreeFuncPtrFromVoid( ScriptFunctionBindingStorageType_t p )
 {
 	FUNCPTR_TYPE func = { };
-	COMPILE_TIME_ASSERT( sizeof( func ) <= sizeof( p ) );
+	static_assert( sizeof( func ) <= sizeof( p ) );
 
 	memcpy( &func, &p, sizeof( func ) );
 	return func;

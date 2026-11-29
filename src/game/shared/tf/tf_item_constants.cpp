@@ -39,7 +39,7 @@ static const char *s_loadout_position_names[] =
 	"LOADOUT_POSITION_TAUNT8",
 	
 };
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_loadout_position_names ) == CLASS_LOADOUT_POSITION_COUNT );
+static_assert( ARRAYSIZE( s_loadout_position_names ) == CLASS_LOADOUT_POSITION_COUNT );
 
 const char *GetLoadoutPositionName( loadout_positions_t iLoadout )
 {

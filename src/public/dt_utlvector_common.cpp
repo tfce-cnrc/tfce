@@ -223,7 +223,7 @@ const char *s_DTElementNames[] =
 };
 
 // IF ONLY THERE WAS A WAY TO STATICALLY GENERATE THIS LOOKUP TABLE
-COMPILE_TIME_ASSERT( ARRAYSIZE( s_DTElementNames ) == MAX_ARRAY_ELEMENTS );
+static_assert( ARRAYSIZE( s_DTElementNames ) == MAX_ARRAY_ELEMENTS );
 
 const char *DT_ArrayElementNameForIdx( size_t i )
 {
