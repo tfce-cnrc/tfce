@@ -2144,7 +2144,8 @@ void CTFPlayerShared::OnConditionRemoved( ETFCond eCond )
 		break;
 
 	case TF_COND_SWIMMING_CURSE:
-		OnRemoveSwimmingCurse();				
+		OnRemoveSwimmingCurse();
+		break;
 
 	case TF_COND_HALLOWEEN_KART_CAGE:
 		OnRemoveHalloweenKartCage();
