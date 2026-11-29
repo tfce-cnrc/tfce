@@ -4088,6 +4088,13 @@ int CTFRadiusDamageInfo::ApplyToEntity( CBaseEntity *pEntity )
 		flAdjustedDamage *= TF_ROCKETLAUNCHER_DIRECT_HIT_MULT;
 	}
 
+	// Rollers deal extra damage to the opponent they explode on
+	auto *pGrenade = dynamic_cast< CTFGrenadePipebombProjectile* >( pInflictor );
+	if ( bDirectHit && pGrenade && pGrenade->IsRoller() && !pEntity->InSameTeam( dmgInfo->GetAttacker() ) )
+	{
+		flAdjustedDamage *= TF_WEAPON_GRENADE_ROLLER_DIRECT_HIT_MULT;
+	}
+
 	// Some weapons deal less splash damage to everything but the entity they hit directly.
 	// This doesn't weaken rocket jumps.
 	if ( pWeapon && !bDirectHit && !( bLauncherRocket && pEntity == dmgInfo->GetAttacker() ) )
