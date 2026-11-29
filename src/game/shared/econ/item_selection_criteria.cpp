@@ -44,10 +44,10 @@ static const SItemCriteriaOperatorName s_ItemCriteriaOperatorNames[] =
 
 EItemCriteriaOperator EItemCriteriaOperatorFromName( const char *pch )
 {
-	for ( int i = 0; i < ARRAYSIZE( s_ItemCriteriaOperatorNames ); i++ )
+	for ( auto ItemCriteriaOperatorName : s_ItemCriteriaOperatorNames )
 	{
-		if ( !Q_stricmp( s_ItemCriteriaOperatorNames[i].m_pszName, pch ) )
-			return s_ItemCriteriaOperatorNames[i].m_eOperator;
+		if ( !Q_stricmp( ItemCriteriaOperatorName.m_pszName, pch ) )
+			return ItemCriteriaOperatorName.m_eOperator;
 	}
 
 	return k_EItemCriteriaOperator_Count;

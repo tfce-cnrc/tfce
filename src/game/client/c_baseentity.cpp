@@ -5137,10 +5137,10 @@ void C_BaseEntity::AllocateIntermediateData( void )
 
 	m_pOriginalData = new unsigned char[ allocsize ];
 	Q_memset( m_pOriginalData, 0, allocsize );
-	for ( int i = 0; i < MULTIPLAYER_BACKUP; i++ )
+	for ( auto &pIntermediateData : m_pIntermediateData )
 	{
-		m_pIntermediateData[ i ] = new unsigned char[ allocsize ];
-		Q_memset( m_pIntermediateData[ i ], 0, allocsize );
+		pIntermediateData = new unsigned char[ allocsize ];
+		Q_memset( pIntermediateData, 0, allocsize );
 	}
 
 	m_nIntermediateDataCount = 0;
@@ -5155,10 +5155,10 @@ void C_BaseEntity::DestroyIntermediateData( void )
 #if !defined( NO_ENTITY_PREDICTION )
 	if ( !m_pOriginalData )
 		return;
-	for ( int i = 0; i < MULTIPLAYER_BACKUP; i++ )
+	for ( auto &pIntermediateData : m_pIntermediateData )
 	{
-		delete[] m_pIntermediateData[ i ];
-		m_pIntermediateData[ i ] = nullptr;
+		delete[] pIntermediateData;
+		pIntermediateData = nullptr;
 	}
 	delete[] m_pOriginalData;
 	m_pOriginalData = nullptr;

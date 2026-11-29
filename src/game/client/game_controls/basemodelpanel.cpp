@@ -844,10 +844,10 @@ void CModelPanel::CalculateFrameDistanceInternal( const model_t *pModel )
 
 	// Find the max value of x, y, or z
 	float flDist = 0.0f;
-	for ( int iPoint = 0; iPoint < 8; ++iPoint )
+	for ( auto &aXFormPoint : aXFormPoints )
 	{
-		float flDistZ = fabs( aXFormPoints[iPoint].z / flTanFOVy - aXFormPoints[iPoint].x );
-		float flDistY = fabs( aXFormPoints[iPoint].y / flTanFOVx - aXFormPoints[iPoint].x );
+		float flDistZ = fabs( aXFormPoint.z / flTanFOVy - aXFormPoint.x );
+		float flDistY = fabs( aXFormPoint.y / flTanFOVx - aXFormPoint.x );
 		float flTestDist = MAX( flDistZ, flDistY );
 		flDist = MAX( flDist, flTestDist );
 	}
@@ -880,12 +880,12 @@ void CModelPanel::CalculateFrameDistanceInternal( const model_t *pModel )
 
 	// Find the min/max and center of the 2D bounding box of the object.
 	Vector2D vecScreenMin( 99999.0f, 99999.0f ), vecScreenMax( -99999.0f, -99999.0f );
-	for ( int iPoint = 0; iPoint < 8; ++iPoint )
+	for ( auto &aScreenPoint : aScreenPoints )
 	{
-		vecScreenMin.x = MIN( vecScreenMin.x, aScreenPoints[iPoint].x );
-		vecScreenMin.y = MIN( vecScreenMin.y, aScreenPoints[iPoint].y );
-		vecScreenMax.x = MAX( vecScreenMax.x, aScreenPoints[iPoint].x );
-		vecScreenMax.y = MAX( vecScreenMax.y, aScreenPoints[iPoint].y );
+		vecScreenMin.x = MIN( vecScreenMin.x, aScreenPoint.x );
+		vecScreenMin.y = MIN( vecScreenMin.y, aScreenPoint.y );
+		vecScreenMax.x = MAX( vecScreenMax.x, aScreenPoint.x );
+		vecScreenMax.y = MAX( vecScreenMax.y, aScreenPoint.y );
 	}
 
 	vecScreenMin.x = clamp( vecScreenMin.x, 0.0f, flW );

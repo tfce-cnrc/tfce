@@ -40,9 +40,9 @@ static const char *s_pszServerTabCvars[] =
 
 static bool IsServerTabCvar( const char *pszCvar )
 {
-	for ( int i = 0; i < ARRAYSIZE( s_pszServerTabCvars ); i++ )
+	for ( auto &pszServerTabCvar : s_pszServerTabCvars )
 	{
-		if ( !V_stricmp( pszCvar, s_pszServerTabCvars[i] ) )
+		if ( !V_stricmp( pszCvar, pszServerTabCvar ) )
 			return true;
 	}
 	return false;

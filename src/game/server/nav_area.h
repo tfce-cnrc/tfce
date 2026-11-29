@@ -992,9 +992,9 @@ inline unsigned char CNavArea::GetPlayerCount( int teamID ) const
 
 	// sum all players
 	unsigned char total = 0;
-	for( int i=0; i<MAX_NAV_TEAMS; ++i )
+	for ( unsigned char playerCount : m_playerCount )
 	{
-		total += m_playerCount[i];
+		total += playerCount;
 	}
 
 	return total;

@@ -415,12 +415,12 @@ bool CVoteController::SetupVote( int iEntIndex )
 	// Passing an nIssueCount of 0 triggers a "Voting disabled on server" message in the setup UI
 	if ( IsVoteSystemEnabled() )
 	{
-		for ( int j = 0; j < ARRAYSIZE( pVoteControllers ); j++ ) 
+		for ( auto &pVoteController : pVoteControllers )
 		{
-			if ( !pVoteControllers[ j ] )
+			if ( !pVoteController )
 				continue;
 
-			auto &potentialIssues = pVoteControllers[ j ]->m_potentialIssues;
+			auto &potentialIssues = pVoteController->m_potentialIssues;
 			for( int iIndex = 0; iIndex < potentialIssues.Count(); ++iIndex )
 			{
 				// Hide disabled issues?
@@ -442,12 +442,12 @@ bool CVoteController::SetupVote( int iEntIndex )
 	WRITE_BYTE( nIssueCount );
 	int nMsgSize = 0;
 
-	for ( int j = 0; j < ARRAYSIZE( pVoteControllers ); j++ ) 
+	for ( auto &pVoteController : pVoteControllers )
 	{
-		if ( !pVoteControllers[ j ] )
+		if ( !pVoteController )
 			continue;
 
-		auto &potentialIssues = pVoteControllers[ j ]->m_potentialIssues;
+		auto &potentialIssues = pVoteController->m_potentialIssues;
 
 		for( int iIndex = 0; iIndex < potentialIssues.Count(); ++iIndex )
 		{

@@ -401,9 +401,8 @@ void CTFGameStats::ResetKillHistory( CTFPlayer *pPlayer )
 		return;
 
 	// for every other player, set all all the kills with respect to this player to 0
-	for ( int i = 0; i < ARRAYSIZE( m_aPlayerStats ); i++ )
+	for ( auto &statsOther : m_aPlayerStats )
 	{
-		PlayerStats_t &statsOther = m_aPlayerStats[i];
 		statsOther.statsKills.iNumKilled[iPlayerIndex] = 0;
 		statsOther.statsKills.iNumKilledBy[iPlayerIndex] = 0;
 		statsOther.statsKills.iNumKilledByUnanswered[iPlayerIndex] = 0;
@@ -415,9 +414,9 @@ void CTFGameStats::ResetKillHistory( CTFPlayer *pPlayer )
 //-----------------------------------------------------------------------------
 void CTFGameStats::ResetRoundStats()
 {
-	for ( int i = 0; i < ARRAYSIZE( m_aPlayerStats ); i++ )
+	for ( auto &aPlayerStat : m_aPlayerStats )
 	{		
-		m_aPlayerStats[i].statsCurrentRound.Reset();
+		aPlayerStat.statsCurrentRound.Reset();
 	}
 	m_currentRoundRed.Reset();
 	m_currentRoundBlue.Reset();

@@ -410,11 +410,11 @@ void CReplayRenderer::ShutdownRenderer()
 		m_AccumBuffSample.Shutdown( true );
 	}
 
-	for ( int i = 0; i < 2; ++i )
+	for ( auto &AccumBuffPingPong : m_AccumBuffPingPong )
 	{
-		if ( m_AccumBuffPingPong[i].IsValid() )
+		if ( AccumBuffPingPong.IsValid() )
 		{
-			m_AccumBuffPingPong[i].Shutdown( true );
+			AccumBuffPingPong.Shutdown( true );
 		}
 	}
 

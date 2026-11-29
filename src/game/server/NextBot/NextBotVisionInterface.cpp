@@ -45,9 +45,9 @@ void IVision::Reset( void )
 	m_FOV = GetDefaultFieldOfView();
 	m_cosHalfFOV = cos( 0.5f * m_FOV * M_PI / 180.0f );
 	
-	for( int i=0; i<MAX_TEAMS; ++i )
+	for ( auto &notVisibleTimer : m_notVisibleTimer )
 	{
-		m_notVisibleTimer[i].Invalidate();
+		notVisibleTimer.Invalidate();
 	}
 }
 

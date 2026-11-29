@@ -616,19 +616,19 @@ NavErrorType CNavArea::Load( CUtlBuffer &fileBuffer, unsigned int version, unsig
 		return NAV_OK;
 
 	// load earliest occupy times
-	for( int i=0; i<MAX_NAV_TEAMS; ++i )
+	for ( float &earliestOccupyTime : m_earliestOccupyTime )
 	{
 		// no spot in the map should take longer than this to reach
-		m_earliestOccupyTime[i] = fileBuffer.GetFloat();
+		earliestOccupyTime = fileBuffer.GetFloat();
 	}
 
 	if ( version < 11 )
 		return NAV_OK;
 
 	// load light intensity
-	for ( int i=0; i<NUM_CORNERS; ++i )
+	for ( float &lightIntensity : m_lightIntensity )
 	{
-		m_lightIntensity[i] = fileBuffer.GetFloat();
+		lightIntensity = fileBuffer.GetFloat();
 	}
 
 	if ( version < 16 )
@@ -830,9 +830,9 @@ float NavAreaTravelDistance( const Vector &startPos, const Vector &goalPos, Cost
  */
 void CNavArea::ComputeEarliestOccupyTimes( void )
 {
-	for( int i=0; i<MAX_NAV_TEAMS; ++i )
+	for ( float &earliestOccupyTime : m_earliestOccupyTime )
 	{
-		m_earliestOccupyTime[i] = 0.0f;
+		earliestOccupyTime = 0.0f;
 	}
 }
 

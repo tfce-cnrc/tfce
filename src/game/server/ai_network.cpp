@@ -111,10 +111,10 @@ CAI_Network::CAI_Network()
 
 	m_iNearestCacheNext	= NEARNODE_CACHE_SIZE - 1;
 	// Force empty node caches to be rebuild
-	for (int node=0;node<NEARNODE_CACHE_SIZE;node++)
+	for ( auto &node : m_NearestCache )
 	{
-		m_NearestCache[node].hull = HULL_NONE;
-		m_NearestCache[node].expiration	= FLT_MIN;
+		node.hull = HULL_NONE;
+		node.expiration	= FLT_MIN;
 	}
 
 #ifdef AI_NODE_TREE

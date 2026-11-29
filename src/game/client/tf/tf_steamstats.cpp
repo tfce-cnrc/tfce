@@ -190,32 +190,32 @@ void CTFSteamStats::FireGameEvent( IGameEvent *event )
 		{
 			// Grab generic stats:
 			ClassStats_t &classStats = CTFStatPanel::GetClassStats( iClass );
-			for ( int iStat = 0; iStat < ARRAYSIZE( g_SteamStats ); iStat++ )
+			for ( auto &SteamStat : g_SteamStats )
 			{
 				char szStatName[256];
 				int iData;
 
-				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s", g_aPlayerClassNames_NonLocalized[iClass], g_SteamStats[iStat].pszName );
+				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s", g_aPlayerClassNames_NonLocalized[iClass], SteamStat.pszName );
 				if ( steamapicontext->SteamUserStats()->GetStat( szStatName, &iData ) )
 				{					
-					classStats.accumulated.m_iStat[g_SteamStats[iStat].iStat] = iData;					
+					classStats.accumulated.m_iStat[SteamStat.iStat] = iData;					
 				}
-				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.max.%s", g_aPlayerClassNames_NonLocalized[iClass], g_SteamStats[iStat].pszName );
+				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.max.%s", g_aPlayerClassNames_NonLocalized[iClass], SteamStat.pszName );
 				if ( steamapicontext->SteamUserStats()->GetStat( szStatName, &iData ) )
 				{		
-					classStats.max.m_iStat[g_SteamStats[iStat].iStat] = iData;
+					classStats.max.m_iStat[SteamStat.iStat] = iData;
 				}
 
 				// MVM Stats
-				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.mvm.accum.%s", g_aPlayerClassNames_NonLocalized[iClass], g_SteamStats[iStat].pszName );
+				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.mvm.accum.%s", g_aPlayerClassNames_NonLocalized[iClass], SteamStat.pszName );
 				if ( steamapicontext->SteamUserStats()->GetStat( szStatName, &iData ) )
 				{					
-					classStats.accumulatedMVM.m_iStat[g_SteamStats[iStat].iStat] = iData;					
+					classStats.accumulatedMVM.m_iStat[SteamStat.iStat] = iData;					
 				}
-				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.mvm.max.%s", g_aPlayerClassNames_NonLocalized[iClass], g_SteamStats[iStat].pszName );
+				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.mvm.max.%s", g_aPlayerClassNames_NonLocalized[iClass], SteamStat.pszName );
 				if ( steamapicontext->SteamUserStats()->GetStat( szStatName, &iData ) )
 				{		
-					classStats.maxMVM.m_iStat[g_SteamStats[iStat].iStat] = iData;
+					classStats.maxMVM.m_iStat[SteamStat.iStat] = iData;
 				}	
 			}
 
@@ -267,15 +267,15 @@ void CTFSteamStats::FireGameEvent( IGameEvent *event )
 
 			// Grab generic stats:
 			MapStats_t &mapStats = CTFStatPanel::GetMapStats( pMap->GetStatsIdentifier() );
-			for ( int iStat = 0; iStat < ARRAYSIZE( g_SteamMapStats ); iStat++ )
+			for ( auto &SteamMapStat : g_SteamMapStats )
 			{
 				char szStatName[256];
 				int iData;
 
-				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s",  pMap->GetMapName(), g_SteamMapStats[iStat].pszName );
+				Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s",  pMap->GetMapName(), SteamMapStat.pszName );
 				if ( steamapicontext->SteamUserStats()->GetStat( szStatName, &iData ) )
 				{					
-					mapStats.accumulated.m_iStat[g_SteamMapStats[iStat].iStat] = iData;					
+					mapStats.accumulated.m_iStat[SteamMapStat.iStat] = iData;					
 				}
 			}
 		}
@@ -307,22 +307,22 @@ void CTFSteamStats::UploadStats()
 	{
 		// Set generic stats:
 		ClassStats_t &classStats = CTFStatPanel::GetClassStats( iClass );
-		for ( int iStat = 0; iStat < ARRAYSIZE( g_SteamStats ); iStat++ )
+		for ( auto &SteamStat : g_SteamStats )
 		{
 			char szStatName[256];
 
-			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s", g_aPlayerClassNames_NonLocalized[iClass], g_SteamStats[iStat].pszName );
-			steamapicontext->SteamUserStats()->SetStat( szStatName, classStats.accumulated.m_iStat[g_SteamStats[iStat].iStat] );
+			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s", g_aPlayerClassNames_NonLocalized[iClass], SteamStat.pszName );
+			steamapicontext->SteamUserStats()->SetStat( szStatName, classStats.accumulated.m_iStat[SteamStat.iStat] );
 
-			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.max.%s", g_aPlayerClassNames_NonLocalized[iClass], g_SteamStats[iStat].pszName );
-			steamapicontext->SteamUserStats()->SetStat( szStatName, classStats.max.m_iStat[g_SteamStats[iStat].iStat] );
+			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.max.%s", g_aPlayerClassNames_NonLocalized[iClass], SteamStat.pszName );
+			steamapicontext->SteamUserStats()->SetStat( szStatName, classStats.max.m_iStat[SteamStat.iStat] );
 
 			// MVM Stats
-			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.mvm.accum.%s", g_aPlayerClassNames_NonLocalized[iClass], g_SteamStats[iStat].pszName );
-			steamapicontext->SteamUserStats()->SetStat( szStatName, classStats.accumulatedMVM.m_iStat[g_SteamStats[iStat].iStat] );
+			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.mvm.accum.%s", g_aPlayerClassNames_NonLocalized[iClass], SteamStat.pszName );
+			steamapicontext->SteamUserStats()->SetStat( szStatName, classStats.accumulatedMVM.m_iStat[SteamStat.iStat] );
 
-			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.mvm.max.%s", g_aPlayerClassNames_NonLocalized[iClass], g_SteamStats[iStat].pszName );
-			steamapicontext->SteamUserStats()->SetStat( szStatName, classStats.maxMVM.m_iStat[g_SteamStats[iStat].iStat] );
+			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.mvm.max.%s", g_aPlayerClassNames_NonLocalized[iClass], SteamStat.pszName );
+			steamapicontext->SteamUserStats()->SetStat( szStatName, classStats.maxMVM.m_iStat[SteamStat.iStat] );
 		}
 
 		// Set class specific stats:
@@ -364,12 +364,12 @@ void CTFSteamStats::UploadStats()
 
 		// Set generic stats:
 		MapStats_t &mapStats = CTFStatPanel::GetMapStats( pMap->GetStatsIdentifier() );
-		for ( int iStat = 0; iStat < ARRAYSIZE( g_SteamMapStats ); iStat++ )
+		for ( auto &SteamMapStat : g_SteamMapStats )
 		{
 			char szStatName[256];
 
-			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s", pMap->GetMapName(), g_SteamMapStats[iStat].pszName );
-			steamapicontext->SteamUserStats()->SetStat( szStatName, mapStats.accumulated.m_iStat[g_SteamMapStats[iStat].iStat] );
+			Q_snprintf( szStatName, ARRAYSIZE( szStatName ), "%s.accum.%s", pMap->GetMapName(), SteamMapStat.pszName );
+			steamapicontext->SteamUserStats()->SetStat( szStatName, mapStats.accumulated.m_iStat[SteamMapStat.iStat] );
 		}
 	}
 

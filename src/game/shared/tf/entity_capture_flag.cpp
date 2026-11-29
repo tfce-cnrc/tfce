@@ -248,9 +248,9 @@ CCaptureFlag::CCaptureFlag()
 	m_flTimeToSetPoisonous = 0.f;
 
 	// Team specific sound throttling for Special Delivery
-	for ( int i = 0; i < ARRAYSIZE( m_flNextTeamSoundTime ); i++ )
+	for ( float &flNextTeamSoundTime : m_flNextTeamSoundTime )
 	{
-		m_flNextTeamSoundTime[i] = 0.f;
+		flNextTeamSoundTime = 0.f;
 	}
 #endif	
 

@@ -687,9 +687,9 @@ void CHudUpgradePanel::PlayerInventoryChanged( C_TFPlayer *pPlayer )
 		if ( !pCurrentItem )
 			continue;
 
-		for ( int nPanelIndex = 0; nPanelIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nPanelIndex )
+		for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 		{
-			ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[nPanelIndex] );
+			ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 			if ( !pItemSlotBuyPanel )
 				continue;
 
@@ -815,9 +815,9 @@ void CHudUpgradePanel::PerformLayout( void )
 		}
 	}
 
-	for ( int nSlotIndex = 0; nSlotIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nSlotIndex )
+	for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 	{
-		ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[ nSlotIndex ] );
+		ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 
 		if ( pItemSlotBuyPanel->upgradeBuyPanels.Count() > 0 )
 		{
@@ -1023,9 +1023,9 @@ void CHudUpgradePanel::UpgradeItemInSlot( int iSlot )
 
 	if ( m_pMouseOverUpgradePanel )
 	{
-		for ( int nSlotIndex = 0; nSlotIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nSlotIndex )
+		for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 		{
-			ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[ nSlotIndex ] );
+			ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 
 			if ( m_iWeaponSlotBeingUpgraded == pItemSlotBuyPanel->nSlot )
 			{
@@ -1080,9 +1080,9 @@ void CHudUpgradePanel::UpdateUpgradeButtons( void )
 	if ( !m_hPlayer )
 		return;
 
-	for ( int nSlotIndex = 0; nSlotIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nSlotIndex )
+	for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 	{
-		ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[ nSlotIndex ] );
+		ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 
 		if ( pItemSlotBuyPanel->nSlot != -2 )
 		{
@@ -1229,9 +1229,9 @@ void CHudUpgradePanel::UpdateJoystickControls( void )
 			nGridPosY += 1;
 		}
 
-		for ( int nSlotIndex = 0; nSlotIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nSlotIndex )
+		for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 		{
-			ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[ nSlotIndex ] );
+			ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 
 			if ( m_iWeaponSlotBeingUpgraded == pItemSlotBuyPanel->nSlot )
 			{
@@ -1276,9 +1276,9 @@ void CHudUpgradePanel::UpdateJoystickControls( void )
 			nGridPosX += 1;
 		}
 
-		for ( int nSlotIndex = 0; nSlotIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nSlotIndex )
+		for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 		{
-			ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[ nSlotIndex ] );
+			ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 
 			if ( m_iWeaponSlotBeingUpgraded == pItemSlotBuyPanel->nSlot )
 			{
@@ -1444,9 +1444,9 @@ void CHudUpgradePanel::UpdateHighlights( void )
 			m_pMouseOverTabPanel->SetVisible( false );
 		}
 
-		for ( int nSlotIndex = 0; nSlotIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nSlotIndex )
+		for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 		{
-			ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[ nSlotIndex ] );
+			ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 
 			FOR_EACH_VEC( pItemSlotBuyPanel->upgradeBuyPanels, i )
 			{
@@ -1506,9 +1506,9 @@ void CHudUpgradePanel::UpdateMouseOverHighlight( void )
 
 void CHudUpgradePanel::UpdateButtonStates( int nCurrentMoney, int nUpgrade /*= 0*/, int nNumPurchased /*= 0*/ )
 {	
-	for ( int nSlotIndex = 0; nSlotIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nSlotIndex )
+	for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 	{
-		ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[ nSlotIndex ] );
+		ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 
 		if ( m_iWeaponSlotBeingUpgraded != pItemSlotBuyPanel->nSlot )
 		{
@@ -1749,9 +1749,9 @@ void CHudUpgradePanel::CancelUpgrades( void )
 
 	KeyValues *kv = new KeyValues( "MVM_Upgrade" );
 
-	for ( int nSlotIndex = 0; nSlotIndex < ARRAYSIZE( m_ItemSlotBuyPanels ); ++nSlotIndex )
+	for ( auto &ItemSlotBuyPanel : m_ItemSlotBuyPanels )
 	{
-		ItemSlotBuyPanels *pItemSlotBuyPanel = &( m_ItemSlotBuyPanels[ nSlotIndex ] );
+		ItemSlotBuyPanels *pItemSlotBuyPanel = &ItemSlotBuyPanel;
 
 		FOR_EACH_VEC( pItemSlotBuyPanel->upgradeBuyPanels, i )
 		{

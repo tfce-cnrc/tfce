@@ -517,12 +517,12 @@ void CTFHudEscort::PerformLayout( void )
 {
 	BaseClass::PerformLayout();
 
-	for ( int i = 0 ; i < TEAM_TRAIN_MAX_HILLS ; i++ )
+	for ( auto &pHillPanel : m_pHillPanels )
 	{
-		if ( m_pHillPanels[i] )
+		if ( pHillPanel )
 		{
-			m_pHillPanels[i]->SetTeamNumber( m_nTeam );
-			m_pHillPanels[i]->SetVisible( false );
+			pHillPanel->SetTeamNumber( m_nTeam );
+			pHillPanel->SetVisible( false );
 		}
 	}
 

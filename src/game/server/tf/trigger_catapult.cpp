@@ -283,9 +283,9 @@ void CTriggerCatapult::Spawn( void )
 	// Don't let the camera shoot through us!
 	InitTrigger();
 
-	for ( int i = 0; i < MAX_PLAYERS_ARRAY_SAFE; ++i )
+	for ( float &flRefireDelay : m_flRefireDelay )
 	{
-		m_flRefireDelay[i] = 0.0f;
+		flRefireDelay = 0.0f;
 	}
 
 	m_flLowerThreshold = clamp( m_flLowerThreshold, 0.0f, 1.0f );

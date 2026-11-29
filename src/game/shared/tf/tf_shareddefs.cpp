@@ -1819,9 +1819,9 @@ bool IsPlayingInvasionMap( void )
 {
 	const char *pszCurrentMap = engine->GetLevelName();
 
-	for ( int i = 0; i < ARRAYSIZE( g_pszInvasionMaps ); i++ )
+	for ( auto &pszInvasionMap : g_pszInvasionMaps )
 	{
-		if ( FStrEq( g_pszInvasionMaps[i], pszCurrentMap ) )
+		if ( FStrEq( pszInvasionMap, pszCurrentMap ) )
 			return true;
 	}
 

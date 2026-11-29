@@ -1645,9 +1645,9 @@ END_RECV_TABLE()
 // ------------------------------------------------------------------------- //
 C_DustTrail::C_DustTrail()
 {
-	for (int i = 0; i < DUSTTRAIL_MATERIALS; i++)
+	for ( auto &MaterialHandle : m_MaterialHandle )
 	{
-        m_MaterialHandle[i] = nullptr;
+        MaterialHandle = nullptr;
 	}
 
 	m_SpawnRate = 10;
@@ -1769,11 +1769,11 @@ void C_DustTrail::Start( CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArgs 
 	m_pDustEmitter->SetSortOrigin( GetAbsOrigin() );
 	m_pDustEmitter->SetNearClip( 64.0f, 128.0f );
 
-	for (int i = 0; i < DUSTTRAIL_MATERIALS; i++)
+	for ( auto &MaterialHandle : m_MaterialHandle )
 	{
 		//char name[256];
-		//Q_snprintf( name, sizeof( name ), "particle/smokesprites_%04d", i + 1 );
-		m_MaterialHandle[i] = m_pDustEmitter->GetPMaterial( "particle/smokesprites_0001" );
+		//Q_snprintf( name, sizeof( name ), "particle/smokesprites_%04d", MaterialHandle + 1 );
+		MaterialHandle = m_pDustEmitter->GetPMaterial( "particle/smokesprites_0001" );
 	}
 	
 	m_ParticleSpawn.Init( m_SpawnRate );

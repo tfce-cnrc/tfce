@@ -2152,9 +2152,9 @@ CTFGameRules::CTFGameRules()
 
 #ifdef GAME_DLL
 
-	for ( int i = 0; i < TF_TEAM_COUNT; i++ )
+	for ( bool &bHasSpawnedSoccerBall : m_bHasSpawnedSoccerBall )
 	{
-		m_bHasSpawnedSoccerBall[i] = false;
+		bHasSpawnedSoccerBall = false;
 	}
 
 	m_flCheckPlayersConnectingTime = 0;
@@ -3075,9 +3075,9 @@ void CTFGameRules::CleanUpMap( void )
 
 #ifdef GAME_DLL
 	m_hasSpawnedToy = false;
-	for ( int i = 0; i < TF_TEAM_COUNT; i++ )
+	for ( bool &bHasSpawnedSoccerBall : m_bHasSpawnedSoccerBall )
 	{
-		m_bHasSpawnedSoccerBall[i] = false;
+		bHasSpawnedSoccerBall = false;
 	}
 
 	// If we're in a mode with upgrades, we force the players to recreate their weapons on next spawn.
@@ -3199,9 +3199,9 @@ void CTFGameRules::SetupOnRoundStart( void )
 		ObjectiveResource()->SetBaseCP( -1, i );
 	}
 
-	for ( int i = 0; i < TF_TEAM_COUNT; i++ )
+	for ( int &iNumCap : m_iNumCaps )
 	{
-		m_iNumCaps[i] = 0;
+		iNumCap = 0;
 	}
 
 	SetOvertime( false );
@@ -11426,9 +11426,9 @@ int CTFGameRules::DistributeCurrencyAmount( int nAmount, CTFPlayer *pTFPlayer /*
 void CTFGameRules::RoundRespawn( void )
 {
 	m_hasSpawnedToy = false;
-	for ( int i = 0; i < TF_TEAM_COUNT; i++ )
+	for ( bool &bHasSpawnedSoccerBall : m_bHasSpawnedSoccerBall )
 	{
-		m_bHasSpawnedSoccerBall[i] = false;
+		bHasSpawnedSoccerBall = false;
 	}
 
 	// remove any buildings, grenades, rockets, etc. the player put into the world
@@ -14792,14 +14792,14 @@ void CTFGameRules::GetTaggedConVarList( KeyValues *pCvarTagList )
 {
 	BaseClass::GetTaggedConVarList( pCvarTagList );
 
-	for ( int i = 0; i < ARRAYSIZE(convars_to_check_for_tags); i++ )
+	for ( auto &convars_to_check_for_tag : convars_to_check_for_tags )
 	{
-		if ( convars_to_check_for_tags[i].ignoreConvarFunc && convars_to_check_for_tags[i].ignoreConvarFunc() )
+		if ( convars_to_check_for_tag.ignoreConvarFunc && convars_to_check_for_tag.ignoreConvarFunc() )
 			continue;
 
 		KeyValues *pKV = new KeyValues( "tag" );
-		pKV->SetString( "convar", convars_to_check_for_tags[i].pszConVar );
-		pKV->SetString( "tag", convars_to_check_for_tags[i].pszTag );
+		pKV->SetString( "convar", convars_to_check_for_tag.pszConVar );
+		pKV->SetString( "tag", convars_to_check_for_tag.pszTag );
 
 		pCvarTagList->AddSubKey( pKV );
 	}

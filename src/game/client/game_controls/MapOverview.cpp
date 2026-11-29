@@ -240,10 +240,10 @@ void CMapOverview::UpdatePlayers()
 		return;
 
 	// first disable all players health
-	for ( int i=0; i<MAX_PLAYERS; i++ )
+	for ( auto &Player : m_Players )
 	{
-		m_Players[i].health = 0;
-		m_Players[i].team = TEAM_SPECTATOR;
+		Player.health = 0;
+		Player.team = TEAM_SPECTATOR;
 	}
 
 	for ( int i = 1; i<= gpGlobals->maxClients; i++)
@@ -292,9 +292,9 @@ void CMapOverview::UpdatePlayerTrails()
 
 	m_fNextTrailUpdate = m_fWorldTime + 1.0f; // update once a second
 
-	for (int i=0; i<MAX_PLAYERS; i++)
+	for ( auto &Player : m_Players )
 	{
-		MapPlayer_t *p = &m_Players[i];
+		MapPlayer_t *p = &Player;
 		
 		// no trails for spectators or dead players
 		if ( (p->team <= TEAM_SPECTATOR) || (p->health <= 0) )
@@ -503,9 +503,9 @@ void CMapOverview::SetData(KeyValues *data)
 
 CMapOverview::MapPlayer_t* CMapOverview::GetPlayerByUserID( int userID )
 {
-	for (int i=0; i<MAX_PLAYERS; i++)
+	for ( auto &Player : m_Players )
 	{
-		MapPlayer_t *player = &m_Players[i];
+		MapPlayer_t *player = &Player;
 
 		if ( player->userid == userID )
 			return player;
@@ -555,9 +555,9 @@ void CMapOverview::DrawMapPlayerTrails()
 	if ( m_fTrailUpdateInterval <= 0 )
 		return; // turned off
 
-	for (int i=0; i<MAX_PLAYERS; i++)
+	for ( auto &Player : m_Players )
 	{
-		MapPlayer_t *player = &m_Players[i];
+		MapPlayer_t *player = &Player;
 
 		if ( !CanPlayerBeSeen(player) )
 			continue;
@@ -730,9 +730,9 @@ void CMapOverview::DrawMapPlayers()
 
 	Color colorGreen( 0, 255, 0, 255 );	// health bar color
 	
-	for (int i=0; i<MAX_PLAYERS; i++)
+	for ( auto &Player : m_Players )
 	{
-		MapPlayer_t *player = &m_Players[i];
+		MapPlayer_t *player = &Player;
 
 		if ( !CanPlayerBeSeen( player ) )
 			continue;
@@ -888,9 +888,9 @@ void CMapOverview::SetMap(const char * levelname)
 
 void CMapOverview::ResetRound()
 {
-	for (int i=0; i<MAX_PLAYERS; i++)
+	for ( auto &Player : m_Players )
 	{
-		MapPlayer_t *p = &m_Players[i];
+		MapPlayer_t *p = &Player;
 		
 		if ( p->team > TEAM_SPECTATOR )
 		{

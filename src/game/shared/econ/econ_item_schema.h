@@ -525,14 +525,14 @@ struct perteamvisuals_t
 		pszMuzzleFlash = nullptr;
 		pszTracerEffect = nullptr;
 		pszParticleEffect = nullptr;
-		for ( int i = 0; i < MAX_VISUALS_CUSTOM_SOUNDS; i++ )
+		for ( auto &pszCustomSound : pszCustomSounds )
 		{
-			pszCustomSounds[i] = nullptr;
+			pszCustomSound = nullptr;
 		}
 
-		for ( int i = 0; i < NUM_SHOOT_SOUND_TYPES; i++ )
+		for ( auto &pszWeaponSoundReplacement : pszWeaponSoundReplacements )
 		{
-			pszWeaponSoundReplacements[i] = nullptr;
+			pszWeaponSoundReplacement = nullptr;
 		}
 
 		m_iViewModelBodyGroupOverride = -1;

@@ -955,9 +955,9 @@ m_pszXifierRemapClass( nullptr ),
 m_pszParticleSuffix( nullptr ),
 m_nRemappedDefIndex( INVALID_ITEM_DEF_INDEX )
 {
-	for ( int team = 0; team < TEAM_VISUAL_SECTIONS; team++ )
+	for ( auto &PerTeamVisual : m_PerTeamVisuals )
 	{
-		m_PerTeamVisuals[team] = nullptr;
+		PerTeamVisual = nullptr;
 	}
 
 	m_pDictIcons = new CUtlDict< CUtlString >;
@@ -968,8 +968,8 @@ m_nRemappedDefIndex( INVALID_ITEM_DEF_INDEX )
 //-----------------------------------------------------------------------------
 CEconItemDefinition::~CEconItemDefinition( void )
 {
-	for ( int i = 0; i < ARRAYSIZE( m_PerTeamVisuals ); i++ )
-		delete m_PerTeamVisuals[i];
+	for ( auto &PerTeamVisual : m_PerTeamVisuals )
+		delete PerTeamVisual;
 
 
 	if ( m_pKVItem )
@@ -1470,9 +1470,9 @@ void CEconStyleInfo::BInitFromKV( KeyValues *pKVStyle, CUtlVector<CUtlString> *p
 	int iCommonViewmodelSkin = pKVStyle->GetInt( "v_skin", kInvalidSkinKey );
 	if ( iCommonViewmodelSkin != kInvalidSkinKey )
 	{
-		for ( int i=0; i<TEAM_VISUAL_SECTIONS; i++ )
+		for ( int &iViewmodelSkin : m_iViewmodelSkins )
 		{
-			m_iViewmodelSkins[i] = iCommonViewmodelSkin;
+			iViewmodelSkin = iCommonViewmodelSkin;
 		}
 	}
 
@@ -3756,9 +3756,9 @@ static CSchemaAttributeDefHandle s_pAttrDef_Unusual[] =
 
 bool IsUnusualAttribute( const CEconItemAttributeDefinition *pAttrDef )
 {
-	for ( int i=0; i<ARRAYSIZE( s_pAttrDef_Unusual ); ++i )
+	for ( const auto &pAttrDef_Unusual : s_pAttrDef_Unusual )
 	{
-		if ( pAttrDef == s_pAttrDef_Unusual[i] )
+		if ( pAttrDef == pAttrDef_Unusual )
 		{
 			return true;
 		}
@@ -3769,14 +3769,14 @@ bool IsUnusualAttribute( const CEconItemAttributeDefinition *pAttrDef )
 
 bool ItemHasUnusualAttribute( const IEconItemInterface *pItem, const CEconItemAttributeDefinition **pUnusualAttribute /*= NULL*/, uint32 *pUnAttributeValue /*= NULL*/ )
 {
-	for ( int i=0; i<ARRAYSIZE( s_pAttrDef_Unusual ); ++i )
+	for ( const auto &pAttrDef_Unusual : s_pAttrDef_Unusual )
 	{
 		uint32 unVal = 0;
-		if ( pItem->FindAttribute( s_pAttrDef_Unusual[i], &unVal ) )
+		if ( pItem->FindAttribute( pAttrDef_Unusual, &unVal ) )
 		{
 			if ( pUnusualAttribute )
 			{
-				*pUnusualAttribute = s_pAttrDef_Unusual[i];
+				*pUnusualAttribute = pAttrDef_Unusual;
 			}
 
 			if ( pUnAttributeValue )

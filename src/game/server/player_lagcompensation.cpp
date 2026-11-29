@@ -80,9 +80,9 @@ public:
 		m_masterSequence = 0;
 		m_masterCycle = 0;
 
-		for( int i=0; i<MAXSTUDIOPOSEPARAM; i++ )
+		for ( float &flPoseParameter : m_flPoseParameters )
 		{
-			m_flPoseParameters[i] = 0;
+			flPoseParameter = 0;
 		}
 	}
 
@@ -214,8 +214,8 @@ private:
 
 	void ClearHistory()
 	{
-		for ( int i=0; i<MAX_PLAYERS; i++ )
-			m_PlayerTrack[i].Purge();
+		for ( auto &PlayerTrack : m_PlayerTrack )
+			PlayerTrack.Purge();
 	}
 
 	// keep a list of lag records for each player

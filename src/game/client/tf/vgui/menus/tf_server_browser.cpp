@@ -239,9 +239,9 @@ CTFServerListTab::CTFServerListTab( Panel *pParent, const char *pszName, EListTy
 	m_pNoPasswordFilter->AddActionSignalTarget( this );
 
 	m_pPingFilter = new ComboBox( this, "PingFilter", ARRAYSIZE( s_nPingLimits ), false );
-	for ( int i = 0; i < ARRAYSIZE( s_pszPingLimitLabels ); i++ )
+	for ( auto &pszPingLimitLabel : s_pszPingLimitLabels )
 	{
-		m_pPingFilter->AddItem( s_pszPingLimitLabels[i], nullptr );
+		m_pPingFilter->AddItem( pszPingLimitLabel, nullptr );
 	}
 	m_pPingFilter->SilentActivateItemByRow( 0 );
 	m_pPingFilter->AddActionSignalTarget( this );
@@ -588,9 +588,9 @@ void CTFServerListTab::UpdateButtons()
 	}
 
 	static const char *s_pszSelectionButtons[] = { "ConnectButton", "InfoButton", "FavoriteButton", "BlacklistButton" };
-	for ( int i = 0; i < ARRAYSIZE( s_pszSelectionButtons ); i++ )
+	for ( auto &pszSelectionButton : s_pszSelectionButtons )
 	{
-		if ( Panel *pButton = FindChildByName( s_pszSelectionButtons[i] ) )
+		if ( Panel *pButton = FindChildByName( pszSelectionButton ) )
 		{
 			pButton->SetEnabled( bSelected );
 		}
@@ -945,11 +945,11 @@ CTFServerBrowserPage::CTFServerBrowserPage() : BaseClass( "ServerBrowserPage" )
 		{ "LanTab",			"#ServerBrowser_LanTab",		CTFServerListTab::LIST_LAN },
 	};
 
-	for ( int i = 0; i < ARRAYSIZE( s_Tabs ); i++ )
+	for ( const auto &Tab : s_Tabs )
 	{
-		CTFServerListTab *pTab = new CTFServerListTab( this, s_Tabs[i].m_pszName, s_Tabs[i].m_eType );
+		CTFServerListTab *pTab = new CTFServerListTab( this, Tab.m_pszName, Tab.m_eType );
 		m_vecListTabs.AddToTail( pTab );
-		AddPage( pTab, s_Tabs[i].m_pszTitle );
+		AddPage( pTab, Tab.m_pszTitle );
 	}
 
 	m_pBlacklistTab = new CTFBlacklistTab( this );

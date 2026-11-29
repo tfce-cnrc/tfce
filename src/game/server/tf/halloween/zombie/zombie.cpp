@@ -104,9 +104,9 @@ void CZombie::PrecacheZombie()
 
 	if( TFGameRules()->GetHalloweenScenario() == CTFGameRules::HALLOWEEN_SCENARIO_DOOMSDAY )
 	{
-		for ( int i=0; i<ARRAYSIZE( s_skeletonHatModels ) ; ++i )
+		for ( auto &skeletonHatModel : s_skeletonHatModels )
 		{
-			PrecacheModel( s_skeletonHatModels[i] );
+			PrecacheModel( skeletonHatModel );
 		}
 	}
 

@@ -129,9 +129,9 @@ struct RoundStats_t
 
 	void Reset()
 	{
-		for ( int i = 0; i < ARRAYSIZE( m_iStat ); i++ )
+		for ( int &iStat : m_iStat )
 		{
-			m_iStat[i] = 0;
+			iStat = 0;
 		}
 	};
 
@@ -164,9 +164,9 @@ struct RoundMapStats_t
 
 	void Reset()
 	{
-		for ( int i = 0; i < ARRAYSIZE( m_iStat ); i++ )
+		for ( int &iStat : m_iStat )
 		{
-			m_iStat[i] = 0;
+			iStat = 0;
 		}
 	};
 

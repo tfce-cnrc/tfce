@@ -959,11 +959,11 @@ void CTFPlayerShared::Init( CTFPlayer *pPlayer )
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::ResetRageBuffs( void )
 {
-	for ( int i = 0; i < kBuffSlot_MAX; i++ )
+	for ( auto &RageBuffSlot : m_RageBuffSlots )
 	{
-		m_RageBuffSlots[i].m_iBuffTypeActive = 0;
-		m_RageBuffSlots[i].m_iBuffPulseCount = 0;
-		m_RageBuffSlots[i].m_flNextBuffPulseTime = 0.0f;
+		RageBuffSlot.m_iBuffTypeActive = 0;
+		RageBuffSlot.m_iBuffPulseCount = 0;
+		RageBuffSlot.m_flNextBuffPulseTime = 0.0f;
 	}
 }
 
@@ -1292,11 +1292,11 @@ CBaseEntity *CTFPlayerShared::GetConditionAssistFromVictim( void )
 	};
 
 	CBaseEntity *pProvider = nullptr;
-	for ( int i = 0; i < ARRAYSIZE( nTrackedConditions ); i++ )
+	for ( auto nTrackedCondition : nTrackedConditions )
 	{
-		if ( InCond( nTrackedConditions[i] ) )
+		if ( InCond( nTrackedCondition ) )
 		{
-			pProvider = GetConditionProvider( nTrackedConditions[i] );
+			pProvider = GetConditionProvider( nTrackedCondition );
 			break;
 		}
 	}
@@ -1320,11 +1320,11 @@ CBaseEntity *CTFPlayerShared::GetConditionAssistFromAttacker( void )
 	};
 
 	CBaseEntity *pProvider = nullptr;
-	for ( int i = 0; i < ARRAYSIZE( nTrackedConditions ); i++ )
+	for ( auto nTrackedCondition : nTrackedConditions )
 	{
-		if ( InCond( nTrackedConditions[i] ) )
+		if ( InCond( nTrackedCondition ) )
 		{
-			CBaseEntity* pPotentialProvider = GetConditionProvider( nTrackedConditions[i] );
+			CBaseEntity* pPotentialProvider = GetConditionProvider( nTrackedCondition );
 			// Check to make sure we're not providing the condition to ourselves
 			if( pPotentialProvider != m_pOuter )
 			{
@@ -3228,11 +3228,11 @@ void CTFPlayerShared::ConditionThink( void )
 			int nStage;
 		} s_vecBombStages[] = { { 8.0f, 0 }, { 3.0f, 1 }, { 0.0f, 2 } };
 
-		for ( int i = 0; i < ARRAYSIZE( s_vecBombStages ); ++i )
+		for ( auto &vecBombStage : s_vecBombStages )
 		{
-			if ( m_ConditionData[TF_COND_HALLOWEEN_BOMB_HEAD].m_flExpireTime >= s_vecBombStages[i].flTimeLeft )
+			if ( m_ConditionData[TF_COND_HALLOWEEN_BOMB_HEAD].m_flExpireTime >= vecBombStage.flTimeLeft )
 			{
-				m_nHalloweenBombHeadStage = s_vecBombStages[i].nStage;
+				m_nHalloweenBombHeadStage = vecBombStage.nStage;
 				break;
 			}
 		}
@@ -5268,9 +5268,9 @@ void CTFPlayerShared::OnRemoveHalloweenTiny( void )
 			Vector( 0, 0, flPlayerHeight + flExtraHeight ),
 			Vector( 0, 0, -flPlayerHeight - flExtraHeight )
 		};
-		for ( int i=0; i<ARRAYSIZE( vTest ); ++i )
+		for ( const auto &vecOffset : vTest )
 		{
-			Vector vTestPos = vOrigin + vTest[i];
+			Vector vTestPos = vOrigin + vecOffset;
 			UTIL_TraceHull( vOrigin, vTestPos, vHullMins, vHullMaxs, MASK_PLAYERSOLID, &filter, &result );
 			if ( !result.DidHit() )
 			{
@@ -8634,10 +8634,10 @@ void CTFPlayerShared::RecalculateChargeEffects( bool bInstantRemove )
 
 	medic_charges_t aCharges[MEDIGUN_NUM_CHARGE_TYPES];
 
-	for ( int i = 0; i < ARRAYSIZE( aCharges ); i++ )
+	for ( auto &aCharge : aCharges )
 	{
-		aCharges[ i ].bActive = false;
-		aCharges[i].pProvider = nullptr;
+		aCharge.bActive = false;
+		aCharge.pProvider = nullptr;
 	}
 
 	medigun_charge_types iMyCharge = m_pOuter->GetChargeEffectBeingProvided();
@@ -11774,13 +11774,13 @@ const char *CTFPlayer::GetOverrideStepSound( const char *pszBaseStepSoundName )
 			{ kFootstepSoundSet_TreasureChest,	"",		"Chest.Step" },
 		};
 
-		for ( int i = 0; i < ARRAYSIZE( s_ReplacementSounds ); i++ )
+		for ( const auto &ReplacementSound : s_ReplacementSounds )
 		{
-			if ( iOverrideFootstepSoundSet == s_ReplacementSounds[i].iOverrideIndex )
+			if ( iOverrideFootstepSoundSet == ReplacementSound.iOverrideIndex )
 			{
-				if ( !s_ReplacementSounds[i].pszBaseSoundName[0] ||
-					 !Q_stricmp( pszBaseStepSoundName, s_ReplacementSounds[i].pszBaseSoundName ) )
-					return s_ReplacementSounds[i].pszNewSoundName;
+				if ( !ReplacementSound.pszBaseSoundName[0] ||
+					 !Q_stricmp( pszBaseStepSoundName, ReplacementSound.pszBaseSoundName ) )
+					return ReplacementSound.pszNewSoundName;
 			}
 		}
 	}
@@ -12951,9 +12951,9 @@ void CTFPlayerShared::UpdatePhaseEffects( void )
 			if ( m_flEnergyDrinkMeter <= 10.0f )
 			{
 				float fAlpha = ( m_flEnergyDrinkMeter / 10 ) * 255;
-				for ( int i = 0; i < TF_SCOUT_NUMBEROFPHASEATTACHMENTS; ++i )
+				for ( const auto &pPhaseTrail : m_pPhaseTrail )
 				{
-					CSpriteTrail *pTempTrail = dynamic_cast< CSpriteTrail*>( m_pPhaseTrail[i].Get() );
+					CSpriteTrail *pTempTrail = dynamic_cast< CSpriteTrail*>( pPhaseTrail.Get() );
 
 					if ( pTempTrail )
 					{
@@ -12967,9 +12967,9 @@ void CTFPlayerShared::UpdatePhaseEffects( void )
 			else if ( InCond( TF_COND_SHIELD_CHARGE ) )
 //#endif // STAGING_ONLY
 			{
-				for ( int i = 0; i < TF_SCOUT_NUMBEROFPHASEATTACHMENTS; ++i )
+				for ( const auto &pPhaseTrail : m_pPhaseTrail )
 				{
-					CSpriteTrail *pTempTrail = dynamic_cast< CSpriteTrail*>( m_pPhaseTrail[i].Get() );
+					CSpriteTrail *pTempTrail = dynamic_cast< CSpriteTrail*>( pPhaseTrail.Get() );
 
 					if ( pTempTrail )
 					{
@@ -13069,9 +13069,9 @@ void CTFPlayerShared::RemovePhaseEffects( void )
 	}
 
 #else
-	for ( int i = 0; i < TF_SCOUT_NUMBEROFPHASEATTACHMENTS; ++i )
+	for ( auto &pPhaseTrail : m_pPhaseTrail )
 	{
-		UTIL_Remove(m_pPhaseTrail[i]);
+		UTIL_Remove(pPhaseTrail);
 	}
 	m_bPhaseFXOn = false;
 	
@@ -13261,9 +13261,8 @@ void CTFPlayerShared::VehicleThink( void )
 	if ( InCond( TF_COND_HALLOWEEN_KART ) )
 	{
 		// Go through the effects, and figure out which effect to use
-		for( int i=0; i < ARRAYSIZE(wheelEffects); ++ i )
+		for ( const auto &effect : wheelEffects )
 		{
-			const WheelEffect_t& effect = wheelEffects[ i ];
 			if ( effect.m_flMinTriggerSpeed <= flCurrentSpeed )
 			{
 				pDesiredEffect = &effect;

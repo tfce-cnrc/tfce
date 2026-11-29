@@ -303,10 +303,10 @@ CCharInfoLoadoutSubPanel::CCharInfoLoadoutSubPanel(Panel *parent) : vgui::Proper
 	m_pClassButtons[ TF_CLASS_SNIPER ] = new CImageButton( this, "sniper" );
 	m_pClassButtons[ TF_CLASS_SPY ] = new CImageButton( this, "spy" );
 
-	for( int i = 0; i < Q_ARRAYSIZE( m_pClassButtons ); i++ )
+	for ( auto &pClassButton : m_pClassButtons )
 	{
-		if( m_pClassButtons[ i ] )
-			m_pClassButtons[ i ]->SetParentNeedsCursorMoveEvents( true );
+		if( pClassButton )
+			pClassButton->SetParentNeedsCursorMoveEvents( true );
 	}
 
 	for ( int i = 0; i < CHSB_NUM_BUTTONS; i++ )
@@ -713,29 +713,27 @@ void CCharInfoLoadoutSubPanel::PerformLayout( void )
 	m_bClassLayoutDirty = false;
 
 	// Now Layout the class images. 
-	for ( int iPanel = 0; iPanel < ARRAYSIZE( g_nLoadoutClassOrder ); iPanel++ )
+	for ( int iClass : g_nLoadoutClassOrder )
 	{
-		int i = g_nLoadoutClassOrder[iPanel];
-
-		int iX = m_iClassLayout[i][0];
-		int iY = m_iClassLayout[i][1];
-		int iWide = m_iClassLayout[i][2];
-		int iTall = m_iClassLayout[i][3];
+		int iX = m_iClassLayout[iClass][0];
+		int iY = m_iClassLayout[iClass][1];
+		int iWide = m_iClassLayout[iClass][2];
+		int iTall = m_iClassLayout[iClass][3];
 
 		if ( m_bSnapClassLayout )
 		{
-			m_pClassButtons[i]->SetBounds( iX, iY, iWide, iTall );
+			m_pClassButtons[iClass]->SetBounds( iX, iY, iWide, iTall );
 		}
 		else
 		{
 			// Lerp towards the target
 			int iCurX, iCurY, iCurWide, iCurTall;
-			m_pClassButtons[i]->GetBounds( iCurX, iCurY, iCurWide, iCurTall );
+			m_pClassButtons[iClass]->GetBounds( iCurX, iCurY, iCurWide, iCurTall );
 			int iNewX = Lerp( 0.2, iCurX, iX );
 			int iNewY = Lerp( 0.2, iCurY, iY );
 			int iNewWide = Lerp( 0.2, iCurWide, iWide );
 			int iNewTall = Lerp( 0.2, iCurTall, iTall );
-			m_pClassButtons[i]->SetBounds( iNewX, iNewY, iNewWide, iNewTall );
+			m_pClassButtons[iClass]->SetBounds( iNewX, iNewY, iNewWide, iNewTall );
 			if ( abs(iNewX-iX) > 5 || abs(iNewY-iY) > 5 || abs(iNewWide-iWide) > 5 || abs(iNewTall-iTall) > 5 )
 			{
 				m_bClassLayoutDirty = true;
@@ -753,17 +751,16 @@ void CCharInfoLoadoutSubPanel::PerformLayout( void )
 	// cached pos might have come from the keyboard.
 	if( x < 0 )
 		vgui::input()->GetCursorPos(x, y);
-	for ( int iPanel = 0; iPanel < ARRAYSIZE( g_nLoadoutClassOrder ); iPanel++ )
+	for ( int iClass : g_nLoadoutClassOrder )
 	{
-		int i = g_nLoadoutClassOrder[iPanel];
-		m_pClassButtons[i]->SetArmed( false );
+		m_pClassButtons[iClass]->SetArmed( false );
 
-		m_pClassButtons[i]->SetEnabled( TFInventoryManager()->GetLocalTFInventory()->RetrievedInventoryFromSteam() );
+		m_pClassButtons[iClass]->SetEnabled( TFInventoryManager()->GetLocalTFInventory()->RetrievedInventoryFromSteam() );
 
-		if ( m_pClassButtons[i]->IsWithin( x,y ) && iBestZ < m_pClassButtons[i]->GetZPos() )
+		if ( m_pClassButtons[iClass]->IsWithin( x,y ) && iBestZ < m_pClassButtons[iClass]->GetZPos() )
 		{
-			iBestButton = i;
-			iBestZ = m_pClassButtons[i]->GetZPos();
+			iBestButton = iClass;
+			iBestZ = m_pClassButtons[iClass]->GetZPos();
 		}
 	}
 
@@ -874,9 +871,9 @@ void CCharInfoLoadoutSubPanel::UpdateLabelFromSubButton( int nButton )
 	m_pItemsLabel->SetPos( iX - (m_pItemsLabel->GetWide() * 0.5), iY + (m_iItemLabelYPos - m_iClassLabelYPos) );
 	m_pItemsLabel->SetColorStr( m_ItemColor );
 
-	for ( int i = 0; i < CHSB_NUM_BUTTONS; i++ )
+	for ( auto &pSubButton : m_pSubButtons )
 	{
-		m_pSubButtons[i]->SetArmed( false );
+		pSubButton->SetArmed( false );
 	}
 
 	m_pSubButtons[nButton]->SetArmed( true );
@@ -1055,9 +1052,9 @@ void CCharInfoLoadoutSubPanel::MoveCharacterSelection( int nDirection )
 		}
 	}
 
-	for ( int i = 0; i < ARRAYSIZE( g_nLoadoutClassOrder ); i++ )
+	for ( int iClass : g_nLoadoutClassOrder )
 	{
-		m_pClassButtons[ g_nLoadoutClassOrder[ i ] ]->SetArmed( false );
+		m_pClassButtons[ iClass ]->SetArmed( false );
 	}
 
 	// animate the class buttons
@@ -1168,10 +1165,9 @@ void CCharInfoLoadoutSubPanel::OnKeyCodePressed(vgui::KeyCode code)
 			m_pClassLabel->SetVisible( false );
 			m_pItemsLabel->SetVisible( false );
 
-			for ( int iPanel = 0; iPanel < ARRAYSIZE( g_nLoadoutClassOrder ); iPanel++ )
+			for ( int iClass : g_nLoadoutClassOrder )
 			{
-				int i = g_nLoadoutClassOrder[iPanel];
-				m_pClassButtons[i]->SetArmed( false );
+				m_pClassButtons[iClass]->SetArmed( false );
 			}
 
 			UpdateLabelFromSubButton( 0 );

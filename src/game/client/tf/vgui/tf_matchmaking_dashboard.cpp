@@ -796,9 +796,9 @@ void CTFMatchmakingDashboard::UpdateDisconnectAndResume()
 
 bool CTFMatchmakingDashboard::BAnySidePanelsShowing() const
 {
-	for( int i=0; i < ARRAYSIZE( m_vecSideSlideStack ); ++i )
+	for ( const auto &vecSideSlideStack : m_vecSideSlideStack )
 	{
-		if ( !m_vecSideSlideStack[ i ].IsEmpty() )
+		if ( !vecSideSlideStack.IsEmpty() )
 			return true;
 	}
 

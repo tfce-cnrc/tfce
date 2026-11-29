@@ -8100,7 +8100,7 @@ void CBaseEntity::RunVScripts()
 	ScriptLanguage_t language = g_pScriptVM->GetLanguage();
 
 	// Make a call chainer for each in this entities scope
-	for ( int j = 0; j < ARRAYSIZE( sCallChainFunctions ); ++j )
+	for ( auto &sCallChainFunction : sCallChainFunctions )
 	{
 		
 		if ( language == SL_PYTHON )
@@ -8111,7 +8111,7 @@ void CBaseEntity::RunVScripts()
 		else if ( language == SL_SQUIRREL )
 		{
 			//TODO: For perf, this should be precompiled and the %s should be passed as a parameter
-			HSCRIPT hCreateChainScript = g_pScriptVM->CompileScript( CFmtStr( "%sCallChain <- CSimpleCallChainer(\"%s\", self.GetScriptScope(), true)", sCallChainFunctions[j], sCallChainFunctions[j] ) );
+			HSCRIPT hCreateChainScript = g_pScriptVM->CompileScript( CFmtStr( "%sCallChain <- CSimpleCallChainer(\"%s\", self.GetScriptScope(), true)", sCallChainFunction, sCallChainFunction ) );
 			g_pScriptVM->Run( hCreateChainScript, (HSCRIPT)m_ScriptScope ); 
 			g_pScriptVM->ReleaseScript( hCreateChainScript );
 		}
@@ -8129,7 +8129,7 @@ void CBaseEntity::RunVScripts()
 
 		RunScriptFile( szScripts[i], IsWorld() );
 
-		for ( int j = 0; j < ARRAYSIZE( sCallChainFunctions ); ++j )
+		for ( auto &sCallChainFunction : sCallChainFunctions )
 		{
 			if ( language == SL_PYTHON )
 			{
@@ -8139,7 +8139,7 @@ void CBaseEntity::RunVScripts()
 			else if ( language == SL_SQUIRREL )
 			{
 				//TODO: For perf, this should be precompiled and the %s should be passed as a parameter.
-				HSCRIPT hRunPostScriptExecute = g_pScriptVM->CompileScript( CFmtStr( "%sCallChain.PostScriptExecute()", sCallChainFunctions[j] ) );
+				HSCRIPT hRunPostScriptExecute = g_pScriptVM->CompileScript( CFmtStr( "%sCallChain.PostScriptExecute()", sCallChainFunction ) );
 				g_pScriptVM->Run( hRunPostScriptExecute, (HSCRIPT)m_ScriptScope ); 
 				g_pScriptVM->ReleaseScript( hRunPostScriptExecute );
 			}

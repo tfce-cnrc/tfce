@@ -3529,9 +3529,9 @@ C_TFPlayer::C_TFPlayer() :
 
 	m_bMatchSafeToLeave = true;
 
-	for( int i=0; i<kBonusEffect_Count; ++i )
+	for ( float &flNextMiniCritEffectTime : m_flNextMiniCritEffectTime )
 	{
-		m_flNextMiniCritEffectTime[i] = 0;
+		flNextMiniCritEffectTime = 0;
 	}
 
 	m_flHeadScale = 1.f;
@@ -7707,12 +7707,12 @@ void C_TFPlayer::StopKartEffect()
 	if ( !m_pKart )
 		return;
 
-	for ( int i=0; i<ARRAYSIZE( m_pKartParticles ); ++i )
+	for ( auto &pKartParticle : m_pKartParticles )
 	{
-		if ( m_pKartParticles[i] )
+		if ( pKartParticle )
 		{
-			m_pKart->ParticleProp()->StopEmission( m_pKartParticles[i] );
-			m_pKartParticles[i] = nullptr;
+			m_pKart->ParticleProp()->StopEmission( pKartParticle );
+			pKartParticle = nullptr;
 		}
 	}
 }
@@ -8028,9 +8028,9 @@ void BuildTorsoScaleTransformations( CBaseAnimating *pObject, CStudioHdr *hdr, V
 	};
 
 	// Compress torso bones toward pelvis in order.
-	for ( int i=0; i<ARRAYSIZE( s_torsoBoneNames ); ++i )
+	for ( auto &torsoBoneName : s_torsoBoneNames )
 	{
-		int iMoveBone = pObject->LookupBone( s_torsoBoneNames[i] );
+		int iMoveBone = pObject->LookupBone( torsoBoneName );
 		if ( iMoveBone == -1 )
 		{
 			return;
@@ -8086,9 +8086,9 @@ void BuildHandScaleTransformations( CBaseAnimating *pObject, CStudioHdr *hdr, Ve
 	};
 
 	// scale hand bones
-	for ( int i=0; i<ARRAYSIZE( s_handBoneNames ); ++i )
+	for ( auto &handBoneName : s_handBoneNames )
 	{
-		int iHand = pObject->LookupBone( s_handBoneNames[i] );
+		int iHand = pObject->LookupBone( handBoneName );
 		if ( iHand == -1 )
 		{
 			continue;

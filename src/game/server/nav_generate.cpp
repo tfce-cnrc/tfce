@@ -435,9 +435,8 @@ void CNavLadder::ConnectGeneratedLadder( float maxHeightAboveTopArea )
 	topAreaList[2] = m_topRightArea;
 	topAreaList[3] = m_topBehindArea;
 
-	for( int a=0; a<4; ++a )
+	for ( auto topArea : topAreaList )
 	{
-		CNavArea *topArea = topAreaList[a];
 		if (topArea == nullptr)
 			continue;
 
@@ -868,9 +867,9 @@ void CNavMesh::RaiseAreasWithInternalObstacles()
 			area->SetAttributes( area->GetAttributes() | NAV_MESH_NO_MERGE | NAV_MESH_OBSTACLE_TOP );
 			area->SetAttributes( area->GetAttributes() & ( ~NAV_MESH_JUMP ) );
 			// clear out the nodes associated with this area's corners -- corners don't match the node positions any more
-			for ( int i = 0; i < NUM_CORNERS; i++ )
+			for ( auto &pNode : area->m_node )
 			{
-				area->m_node[i] = nullptr;		
+				pNode = nullptr;		
 			}
 		}
 	}
@@ -4851,9 +4850,9 @@ void CNavMesh::PostProcessCliffAreas()
 			corner[0] = (NavCornerType) i;
 			corner[1] = (NavCornerType) ( ( i+ 1 ) % NUM_CORNERS );
 
-			for ( int j = 0; j < 2; j++ )
+			for ( auto &nCorner : corner )
 			{
-				Vector cornerPos = area->GetCorner( corner[j] );
+				Vector cornerPos = area->GetCorner( nCorner );
 				if ( CheckCliff( &cornerPos, dir ) )
 				{
 					bHasCliff = true;

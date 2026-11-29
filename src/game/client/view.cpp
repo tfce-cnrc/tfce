@@ -314,9 +314,9 @@ void CViewRender::LevelInit( void )
 	m_BuildWorldListsNumber = 0;
 	m_BuildRenderableListsNumber = 0;
 
-	for( int i=0; i < STEREO_EYE_MAX; i++ )
+	for ( bool &rbTakeFreezeFrame : m_rbTakeFreezeFrame )
 	{
-		m_rbTakeFreezeFrame[ i ] = false;
+		rbTakeFreezeFrame = false;
 	}
 	m_flFreezeFrameUntil = 0;
 

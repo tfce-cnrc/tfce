@@ -1199,13 +1199,13 @@ CReplayPerformanceEditorPanel::CReplayPerformanceEditorPanel( Panel *parent, Rep
 
 	// Add player cells
 	m_pPlayerCellsPanel = new EditablePanel( m_pBottom, "PlayerCellsPanel" );
-	for ( int i = 0; i < 2; ++i )
+	for ( auto &pPlayerCell : m_pPlayerCells )
 	{
 		for ( int j = 0; j <= MAX_PLAYERS; ++j )
 		{
-			m_pPlayerCells[i][j] = new CPlayerCell( m_pPlayerCellsPanel, "PlayerCell", &m_iCurPlayerTarget );
-			m_pPlayerCells[i][j]->SetVisible( false );
-			AddPanelKeyboardInputDisableList( m_pPlayerCells[i][j] );
+			pPlayerCell[j] = new CPlayerCell( m_pPlayerCellsPanel, "PlayerCell", &m_iCurPlayerTarget );
+			pPlayerCell[j]->SetVisible( false );
+			AddPanelKeyboardInputDisableList( pPlayerCell[j] );
 		}
 	}
 
@@ -1359,11 +1359,11 @@ void CReplayPerformanceEditorPanel::ApplySchemeSettings( IScheme *pScheme )
 	// Get mouse target panel
 	m_pMouseTargetPanel = dynamic_cast< EditablePanel * >( FindChildByName( "MouseTargetPanel" ) );
 
-	for ( int i = 0; i < 2; ++i )
+	for ( auto &pPlayerCell : m_pPlayerCells )
 	{
 		for ( int j = 0; j <= MAX_PLAYERS; ++j )
 		{
-			m_pPlayerCells[i][j]->SetMouseInputEnabled( true );
+			pPlayerCell[j]->SetMouseInputEnabled( true );
 		}
 	}
 
@@ -1575,10 +1575,10 @@ void CReplayPerformanceEditorPanel::OnTick()
 	// Make all player cells invisible
 	int nTeamCounts[2] = {0,0};
 	int nCurTeam = 0;
-	for ( int i = 0; i < 2; ++i )
+	for ( auto &pPlayerCell : m_pPlayerCells )
 	for ( int j = 0; j <= MAX_PLAYERS; ++j )
 	{
-		m_pPlayerCells[i][j]->SetVisible( false );
+		pPlayerCell[j]->SetVisible( false );
 	}
 
 	int iMouseOverPlayerIndex = -1;

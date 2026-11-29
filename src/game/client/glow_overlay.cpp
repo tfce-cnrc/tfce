@@ -96,12 +96,12 @@ CGlowOverlay::CGlowOverlay()
 	m_flHDRColorScale = 1.0f;
 
 	//Init our sprites
-	for ( int i = 0; i < MAX_SUN_LAYERS; i++ )
+	for ( auto &Sprite : m_Sprites )
 	{
-		m_Sprites[i].m_vColor.Init();
-		m_Sprites[i].m_flHorzSize	= 1.0f;
-		m_Sprites[i].m_flVertSize	= 1.0f;
-		m_Sprites[i].m_pMaterial	= nullptr;
+		Sprite.m_vColor.Init();
+		Sprite.m_flHorzSize	= 1.0f;
+		Sprite.m_flVertSize	= 1.0f;
+		Sprite.m_pMaterial	= nullptr;
 	}
 }
 

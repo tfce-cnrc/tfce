@@ -242,9 +242,9 @@ CTFTankBoss::~CTFTankBoss()
 //--------------------------------------------------------------------------------------
 void CTFTankBoss::Precache( void )
 {
-	for( int i=0; i<TANK_DAMAGE_MODEL_COUNT; ++i )
+	for ( auto &TankModel : s_TankModel )
 	{
-		PrecacheModel( s_TankModel[i] );
+		PrecacheModel( TankModel );
 	}
 
 	PrecacheModel( TANK_BOMB );
