@@ -42,8 +42,6 @@ constexpr float TF_WEAPON_PIPEBOMB_FRICTION		= 0.8f;
 constexpr float TF_WEAPON_PIPEBOMB_ELASTICITY	= 0.45f;
 
 constexpr double TF_WEAPON_PIPEBOMB_TIMER_DMG_REDUCTION		= 0.6;
-constexpr double TF_WEAPON_GRENADE_ROLLER_DMG_REDUCTION		= 0.4;		// Grenades that aren't direct hits explode for 40% damage
-constexpr float TF_WEAPON_GRENADE_ROLLER_CONTACT_DAMAGE		= 20.f;	// Extra damage a roller deals to the enemy it explodes on
 constexpr float TF_WEAPON_STICKYBOMB_AIR_DET_DMG_MULT		= 0.7f;	// Damage of stickybombs detonated before attaching to a surface
 
 extern ConVar tf_grenadelauncher_max_chargetime;
@@ -709,27 +707,14 @@ void CTFGrenadePipebombProjectile::PipebombTouch( CBaseEntity *pOther )
 		return;
 	}
 
-	// Grenades that already touched a surface (rollers) still explode on enemy contact, at roller damage,
-	// and deal extra damage to the enemy they touched
+	// Grenades that already touched a surface (rollers) still explode on enemy contact, at roller damage.
+	// The enemy they touched takes extra explosion damage, see TF_WEAPON_GRENADE_ROLLER_DIRECT_HIT_MULT.
 	if ( m_bTouched == true )
 	{
 		if ( m_iType == TF_GL_MODE_REGULAR && pOther->IsCombatCharacter() && pOther->GetTeamNumber() && pOther->GetTeamNumber() != GetTeamNumber() && pOther->m_takedamage != DAMAGE_NO )
 		{
-			int iDmgType = GetDamageType();
-
-			// Explode() only fizzles the grenade where it can't detonate, such as in a func_nogrenades
-			const bool bDetonates = !ShouldNotDetonate();
-
 			m_hEnemy = pOther;
-			Explode( &pTrace, iDmgType );
-
-			// Dealt after the explosion, so the HUD can add it to the explosion's damage number
-			CBaseEntity *pAttacker = GetThrower();
-			if ( bDetonates && pAttacker && pOther->IsAlive() )
-			{
-				CTakeDamageInfo info( this, pAttacker, m_hLauncher, vec3_origin, vOrigin, TF_WEAPON_GRENADE_ROLLER_CONTACT_DAMAGE, iDmgType | DMG_PREVENT_PHYSICS_FORCE, TF_DMG_CUSTOM_GRENADE_ROLLER_CONTACT );
-				pOther->TakeDamage( info );
-			}
+			Explode( &pTrace, GetDamageType() );
 		}
 		return;
 	}

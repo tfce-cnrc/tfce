@@ -695,10 +695,8 @@ public:
 				bLargeText |= event->GetBool( "minicrit", false );
 			}
 
-			// Some damage is shown as one number with the hit before it: the Caber's explosion
-			// with its melee hit, and a roller's contact damage with its explosion
-			const int iCustom = event->GetInt( "custom" );
-			bool bMergeWithPrevious = ( iCustom == TF_DMG_CUSTOM_STICKBOMB_EXPLOSION || iCustom == TF_DMG_CUSTOM_GRENADE_ROLLER_CONTACT );
+			// The Caber's explosion is shown as one number with its melee hit
+			bool bMergeWithPrevious = ( event->GetInt( "custom" ) == TF_DMG_CUSTOM_STICKBOMB_EXPLOSION );
 
 			DisplayDamageFeedback( pAttacker, pVictim, iDamage, iHealth, bLargeText, bMergeWithPrevious );
 		}

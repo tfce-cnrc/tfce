@@ -884,7 +884,6 @@ const char *g_szSpecialDamageNames[] =
 	"TF_DMG_CUSTOM_KRAMPUS_MELEE",
 	"TF_DMG_CUSTOM_KRAMPUS_RANGED",
 	"TF_DMG_CUSTOM_NUTCRACKER",
-	"TF_DMG_CUSTOM_GRENADE_ROLLER_CONTACT",
 };
 static_assert( ARRAYSIZE( g_szSpecialDamageNames ) == TF_DMG_CUSTOM_END );
 
