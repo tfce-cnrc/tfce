@@ -255,9 +255,9 @@ CAI_Node::CAI_Node( int id, const Vector &origin, float yaw  )
 	m_vOrigin		= origin;
 	m_iID			= id;
 
-	for (int i = 0; i < NUM_HULLS; i++)
+	for ( float &flVOffset : m_flVOffset )
 	{
-		m_flVOffset[i] = 0.0;
+		flVOffset = 0.0;
 	}
 
 	m_eNodeType		= NODE_GROUND;

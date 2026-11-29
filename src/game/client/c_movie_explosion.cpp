@@ -114,9 +114,9 @@ void C_MovieExplosion::Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pA
 		return;
 
 	// Setup our emitters.
-	for(int iEmitter=0; iEmitter < NUM_MOVIEEXPLOSION_EMITTERS; iEmitter++)
+	for ( auto &Emitter : m_Emitters )
 	{
-		MovieExplosionEmitter *pEmitter = &m_Emitters[iEmitter];
+		MovieExplosionEmitter *pEmitter = &Emitter;
 		pEmitter->m_Velocity = RandomVector(-1, 1) * 200;
 
 		pEmitter->m_Pos = GetAbsOrigin();
@@ -145,9 +145,9 @@ void C_MovieExplosion::Update(float fTimeDelta)
 	m_EmitterAlpha = (float)sin(m_EmitterLifetime * 3.14159f / EXPLOSION_EMITTER_LIFETIME);
 
 	// Simulate the emitters and have them spit out particles.
-	for(int iEmitter=0; iEmitter < NUM_MOVIEEXPLOSION_EMITTERS; iEmitter++)
+	for ( auto &Emitter : m_Emitters )
 	{
-		MovieExplosionEmitter *pEmitter = &m_Emitters[iEmitter];
+		MovieExplosionEmitter *pEmitter = &Emitter;
 
 		pEmitter->m_Pos = pEmitter->m_Pos + pEmitter->m_Velocity * fTimeDelta;
 		pEmitter->m_Velocity = pEmitter->m_Velocity * 0.9;

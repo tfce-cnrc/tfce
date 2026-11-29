@@ -468,9 +468,9 @@ CBaseCombatCharacter::CBaseCombatCharacter( void )
 	m_aliveTimer.Invalidate();
 	m_hasBeenInjured = 0;
 
-	for( int t=0; t<MAX_DAMAGE_TEAMS; ++t )
+	for ( auto &damageHistory : m_damageHistory )
 	{
-		m_damageHistory[t].team = TEAM_INVALID;
+		damageHistory.team = TEAM_INVALID;
 	}
 
 	// not standing on a nav area yet
@@ -514,9 +514,9 @@ void CBaseCombatCharacter::Spawn( void )
 	m_aliveTimer.Start();
 	m_hasBeenInjured = 0;
 
-	for( int t=0; t<MAX_DAMAGE_TEAMS; ++t )
+	for ( auto &damageHistory : m_damageHistory )
 	{
-		m_damageHistory[t].team = TEAM_INVALID;
+		damageHistory.team = TEAM_INVALID;
 	}
 
 	// not standing on a nav area yet
@@ -1978,20 +1978,20 @@ int CBaseCombatCharacter::OnTakeDamage( const CTakeDamageInfo &info )
 
 		m_hasBeenInjured |= ( 1 << attackerTeam );
 
-		for( int i=0; i<MAX_DAMAGE_TEAMS; ++i )
+		for ( auto &damageHistory : m_damageHistory )
 		{
-			if ( m_damageHistory[i].team == attackerTeam )
+			if ( damageHistory.team == attackerTeam )
 			{
 				// restart the injury timer
-				m_damageHistory[i].interval.Start();
+				damageHistory.interval.Start();
 				break;
 			}
 
-			if ( m_damageHistory[i].team == TEAM_INVALID )
+			if ( damageHistory.team == TEAM_INVALID )
 			{
 				// team not registered yet
-				m_damageHistory[i].team = attackerTeam;
-				m_damageHistory[i].interval.Start();
+				damageHistory.team = attackerTeam;
+				damageHistory.interval.Start();
 				break;
 			}
 		}
@@ -3119,13 +3119,13 @@ float CBaseCombatCharacter::GetTimeSinceLastInjury( int team /*= TEAM_ANY */ ) c
 		float time = never;
 
 		// find most recent injury time
-		for( int i=0; i<MAX_DAMAGE_TEAMS; ++i )
+		for ( auto damageHistory : m_damageHistory )
 		{
-			if ( m_damageHistory[i].team != TEAM_INVALID )
+			if ( damageHistory.team != TEAM_INVALID )
 			{
-				if ( m_damageHistory[i].interval.GetElapsedTime() < time )
+				if ( damageHistory.interval.GetElapsedTime() < time )
 				{
-					time = m_damageHistory[i].interval.GetElapsedTime();
+					time = damageHistory.interval.GetElapsedTime();
 				}
 			}
 		}
@@ -3134,11 +3134,11 @@ float CBaseCombatCharacter::GetTimeSinceLastInjury( int team /*= TEAM_ANY */ ) c
 	}
 	else
 	{
-		for( int i=0; i<MAX_DAMAGE_TEAMS; ++i )
+		for ( auto damageHistory : m_damageHistory )
 		{
-			if ( m_damageHistory[i].team == team )
+			if ( damageHistory.team == team )
 			{
-				return m_damageHistory[i].interval.GetElapsedTime();
+				return damageHistory.interval.GetElapsedTime();
 			}
 		}
 	}

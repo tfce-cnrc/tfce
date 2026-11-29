@@ -114,8 +114,8 @@ class CFullBrightLightValuesInit
 public:
 	CFullBrightLightValuesInit()
 	{
-		for( int i=0; i < ROPE_MAX_SEGMENTS; i++ )
-			g_FullBright_LightValues[i].Init( 1, 1, 1 );
+		for ( auto &FullBright_LightValue : g_FullBright_LightValues )
+			FullBright_LightValue.Init( 1, 1, 1 );
 	}
 } g_FullBrightLightValuesInit;
 
@@ -164,14 +164,14 @@ public:
 	{
 		m_QueuedRopeMemory[0].FreeAll( true );
 		m_QueuedRopeMemory[1].FreeAll( true );
-		for( int i = 0; i != 2; ++i )
+		for ( auto &DeleteOnSwitch : m_DeleteOnSwitch )
 		{
-			for( int j = m_DeleteOnSwitch[i].Count(); --j >= 0; )
+			for( int j = DeleteOnSwitch.Count(); --j >= 0; )
 			{
-				free( m_DeleteOnSwitch[i].Element(j) );
+				free( DeleteOnSwitch.Element(j) );
 			}
 
-			m_DeleteOnSwitch[i].RemoveAll();
+			DeleteOnSwitch.RemoveAll();
 		}
 	}
 
@@ -2059,9 +2059,9 @@ void C_RopeKeyframe::CalcLightValues()
 			//
 			// So here, we take the average of all the incoming light, and scale it to use the max intensity of all the box sides.
 			float flMaxIntensity = 0;
-			for ( int iSide=0; iSide < 6; iSide++ )
+			for ( const auto &boxColor : boxColors )
 			{
-				float flLen = boxColors[iSide].Length();
+				float flLen = boxColor.Length();
 				flMaxIntensity = MAX( flMaxIntensity, flLen );
 			}
 

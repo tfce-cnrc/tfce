@@ -156,13 +156,13 @@ inline float IVision::GetTimeSinceVisible( int team ) const
 	{
 		// return minimum time	
 		float time = 9999999999.9f;
-		for( int i=0; i<MAX_TEAMS; ++i )
+		for ( auto notVisibleTimer : m_notVisibleTimer )
 		{
-			if ( m_notVisibleTimer[i].HasStarted() )
+			if ( notVisibleTimer.HasStarted() )
 			{
-				if ( time > m_notVisibleTimer[i].GetElapsedTime() )
+				if ( time > notVisibleTimer.GetElapsedTime() )
 				{
-					team = m_notVisibleTimer[i].GetElapsedTime();
+					team = notVisibleTimer.GetElapsedTime();
 				}
 			}
 		}

@@ -513,9 +513,9 @@ void CTFClassMenu::ApplySchemeSettings( IScheme *pScheme )
 {
 	BaseClass::ApplySchemeSettings( pScheme );
 
-	for ( int i = 0; i < TF_CLASS_MENU_BUTTONS; i++ )
+	for ( auto &pClassHintIcon : m_pClassHintIcons )
 	{
-		m_pClassHintIcons[i] = nullptr;
+		pClassHintIcon = nullptr;
 	}
 
 	// Load the .res file
@@ -536,11 +536,11 @@ void CTFClassMenu::ApplySchemeSettings( IScheme *pScheme )
 		m_pClassHintIcons[TF_CLASS_SNIPER] = dynamic_cast< CSCHintIcon* >( FindChildByName( "SniperHintIcon" ) );
 		m_pClassHintIcons[TF_CLASS_RANDOM] = dynamic_cast< CSCHintIcon* >( FindChildByName( "RandomHintIcon" ) );
 
-		for ( int i = 0; i < TF_CLASS_MENU_BUTTONS; i++ )
+		for ( auto &pClassHintIcon : m_pClassHintIcons )
 		{
-			if ( m_pClassHintIcons[i] )
+			if ( pClassHintIcon )
 			{
-				m_pClassHintIcons[i]->SetVisible( false );
+				pClassHintIcon->SetVisible( false );
 			}
 		}
 
@@ -1077,9 +1077,9 @@ Panel *CTFClassMenu::CreateControlByName( const char *controlName )
 //-----------------------------------------------------------------------------
 void CTFClassMenu::OnShowPage( vgui::Panel *panel, const char *pagename )
 {
-	for ( int i = 0; i < TF_CLASS_MENU_BUTTONS; i++ )
+	for ( auto &pClassButton : m_pClassButtons )
 	{
-		if (m_pClassButtons[i] == panel )
+		if (pClassButton == panel )
 		{
 //			SelectClass( i );
 			break;
@@ -1595,11 +1595,11 @@ int g_nNumUpgradeIconsForLastHint = 0;
 void CTFClassMenu::CheckMvMUpgrades()
 {
 	// Set MvM Icons invisible
-	for ( int icons = 0; icons < ARRAYSIZE( m_pMvmUpgradeImages ); ++icons )
+	for ( auto &pMvmUpgradeImage : m_pMvmUpgradeImages )
 	{
-		if ( m_pMvmUpgradeImages[icons] == nullptr )
+		if ( pMvmUpgradeImage == nullptr )
 			continue;
-		m_pMvmUpgradeImages[icons]->SetVisible( false );
+		pMvmUpgradeImage->SetVisible( false );
 	}
 
 	if ( !TFGameRules() || !TFGameRules()->IsMannVsMachineMode() )

@@ -1879,13 +1879,13 @@ friction_t *CCollisionEvent::FindFriction( CBaseEntity *pObject )
 {
 	friction_t *pFree = nullptr;
 
-	for ( int i = 0; i < ARRAYSIZE(m_current); i++ )
+	for ( auto &current : m_current )
 	{
-		if ( !m_current[i].pObject && !pFree )
-			pFree = &m_current[i];
+		if ( !current.pObject && !pFree )
+			pFree = &current;
 
-		if ( m_current[i].pObject == pObject )
-			return &m_current[i];
+		if ( current.pObject == pObject )
+			return &current;
 	}
 
 	return pFree;
@@ -1990,14 +1990,14 @@ float CCollisionEvent::DeltaTimeSinceLastFluid( CBaseEntity *pEntity )
 
 void CCollisionEvent::UpdateFrictionSounds( void )
 {
-	for ( int i = 0; i < ARRAYSIZE(m_current); i++ )
+	for ( auto &current : m_current )
 	{
-		if ( m_current[i].patch )
+		if ( current.patch )
 		{
-			if ( m_current[i].flLastUpdateTime < (gpGlobals->curtime-0.1f) )
+			if ( current.flLastUpdateTime < (gpGlobals->curtime-0.1f) )
 			{
 				// friction wasn't updated the last 100msec, assume fiction finished
-				ShutdownFriction( m_current[i] );
+				ShutdownFriction( current );
 			}
 		}
 	}
@@ -2308,11 +2308,11 @@ int CCollisionEvent::AddDamageInflictor( IPhysicsObject *pInflictorPhysics, floa
 
 void CCollisionEvent::LevelShutdown( void )
 {
-	for ( int i = 0; i < ARRAYSIZE(m_current); i++ )
+	for ( auto &current : m_current )
 	{
-		if ( m_current[i].patch )
+		if ( current.patch )
 		{
-			ShutdownFriction( m_current[i] );
+			ShutdownFriction( current );
 		}
 	}
 }

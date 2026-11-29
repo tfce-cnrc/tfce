@@ -3179,9 +3179,9 @@ void CTFGameRules::SetupOnRoundStart( void )
 		ObjectiveResource()->SetBaseCP( -1, i );
 	}
 
-	for ( int i = 0; i < TF_TEAM_COUNT; i++ )
+	for ( int &iNumCap : m_iNumCaps )
 	{
-		m_iNumCaps[i] = 0;
+		iNumCap = 0;
 	}
 
 	SetOvertime( false );
@@ -14795,14 +14795,14 @@ void CTFGameRules::GetTaggedConVarList( KeyValues *pCvarTagList )
 {
 	BaseClass::GetTaggedConVarList( pCvarTagList );
 
-	for ( int i = 0; i < ARRAYSIZE(convars_to_check_for_tags); i++ )
+	for ( auto &convars_to_check_for_tag : convars_to_check_for_tags )
 	{
-		if ( convars_to_check_for_tags[i].ignoreConvarFunc && convars_to_check_for_tags[i].ignoreConvarFunc() )
+		if ( convars_to_check_for_tag.ignoreConvarFunc && convars_to_check_for_tag.ignoreConvarFunc() )
 			continue;
 
 		KeyValues *pKV = new KeyValues( "tag" );
-		pKV->SetString( "convar", convars_to_check_for_tags[i].pszConVar );
-		pKV->SetString( "tag", convars_to_check_for_tags[i].pszTag );
+		pKV->SetString( "convar", convars_to_check_for_tag.pszConVar );
+		pKV->SetString( "tag", convars_to_check_for_tag.pszTag );
 
 		pCvarTagList->AddSubKey( pKV );
 	}

@@ -105,13 +105,13 @@ void CSelectPlayerDialog::ApplySchemeSettings( vgui::IScheme *pScheme )
 	m_pCancelButton = dynamic_cast<CExButton*>( FindChildByName( "CancelButton" ) );
 
 	// Find all the sub buttons, and set their action signals to point to this panel
-	for ( int i = 0; i < SPDS_NUM_STATES; i++ )
+	for ( auto &pStatePanel : m_pStatePanels )
 	{
 		int iButton = 0;
 		CExButton *pButton = nullptr;
 		do
 		{
-			pButton = dynamic_cast<CExButton*>( m_pStatePanels[i]->FindChildByName( VarArgs("subbutton%d",iButton)) );
+			pButton = dynamic_cast<CExButton*>( pStatePanel->FindChildByName( VarArgs("subbutton%d",iButton)) );
 			if ( pButton )
 			{
 				pButton->AddActionSignalTarget( this );

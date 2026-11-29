@@ -1912,12 +1912,12 @@ void UpdateChapterRestrictions( const char *mapname )
 	// look at the chapter for this map
 	char chapterTitle[64];
 	chapterTitle[0] = 0;
-	for ( int i = 0; i < ARRAYSIZE(gTitleComments); i++ )
+	for ( auto &gTitleComment : gTitleComments )
 	{
-		if ( !Q_strnicmp( mapname, gTitleComments[i].pBSPName, strlen(gTitleComments[i].pBSPName) ) )
+		if ( !Q_strnicmp( mapname, gTitleComment.pBSPName, strlen(gTitleComment.pBSPName) ) )
 		{
 			// found
-			Q_strncpy( chapterTitle, gTitleComments[i].pTitleName, sizeof( chapterTitle ) );
+			Q_strncpy( chapterTitle, gTitleComment.pTitleName, sizeof( chapterTitle ) );
 			int j = 0;
 			while ( j < 64 && chapterTitle[j] )
 			{

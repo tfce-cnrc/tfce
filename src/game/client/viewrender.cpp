@@ -1923,9 +1923,9 @@ void CViewRender::FreezeFrame( float flFreezeTime )
 	if ( flFreezeTime == 0 )
 	{
 		m_flFreezeFrameUntil = 0;
-		for( int i=0; i < STEREO_EYE_MAX; i++ )
+		for ( bool &rbTakeFreezeFrame : m_rbTakeFreezeFrame )
 		{
-			m_rbTakeFreezeFrame[ i ] = false;
+			rbTakeFreezeFrame = false;
 		}
 	}
 	else
@@ -3449,9 +3449,8 @@ static void DrawClippedDepthBox( IClientRenderable *pEnt, float *pClipPlane )
 	int iLineStates[8][8]; //0 = unclipped, 2 = wholly clipped, 3 = first point clipped, 4 = second point clipped
 
 	//categorize lines and generate split points where needed
-	for( int i = 0; i != 12; ++i )
+	for ( auto pPoints : iLines )
 	{
-		const int *pPoints = iLines[i];
 		int iLineState = (iClipped[pPoints[0]] + iClipped[pPoints[1]]);
 		if( iLineState != 1 ) //either both points are clipped, or neither are clipped
 		{
@@ -3505,10 +3504,8 @@ static void DrawClippedDepthBox( IClientRenderable *pEnt, float *pClipPlane )
 	meshBuilder.Begin( pMesh, MATERIAL_TRIANGLES, 18 ); //6 sides, possible one cut per side. Any side is capable of having 3 tri's. Lots of padding for things that aren't possible
 
 	//going to draw as a collection of triangles, arranged as a triangle fan on each side
-	for( int i = 0; i != 6; ++i )
+	for ( auto pPoints : iQuads )
 	{
-		const int *pPoints = iQuads[i];
-
 		//can't start the fan on a wholly clipped line, so seek to one that isn't
 		int j = 0;
 		do

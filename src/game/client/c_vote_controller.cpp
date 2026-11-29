@@ -85,9 +85,9 @@ void C_VoteController::ResetData()
 	m_nVoteIdx = -1;
 	m_iActiveIssueIndex = INVALID_ISSUE;
 	m_iOnlyTeamToVote = TEAM_UNASSIGNED;
-	for( int i = 0; i < MAX_VOTE_OPTIONS; i++ )
+	for ( int &nVoteOptionCount : m_nVoteOptionCount )
 	{
-		m_nVoteOptionCount[i] = 0;
+		nVoteOptionCount = 0;
 	}
 	m_nPotentialVotes = 0;
 	m_bVotesDirty = false;

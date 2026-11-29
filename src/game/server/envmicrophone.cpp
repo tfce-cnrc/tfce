@@ -85,11 +85,11 @@ void CEnvMicrophone::Spawn(void)
 		{ SF_MICROPHONE_SOUND_EXPLOSION,		SOUND_CONTEXT_EXPLOSION },
 	};
 
-	for (int i = 0; i < sizeof(nFlags) / sizeof(nFlags[0]); i++)
+	for ( auto &nFlag : nFlags )
 	{
-		if (m_spawnflags & nFlags[i][0])
+		if (m_spawnflags & nFlag[0])
 		{
-			m_nSoundMask |= nFlags[i][1];
+			m_nSoundMask |= nFlag[1];
 		}
 	}
 

@@ -1322,9 +1322,9 @@ public:
 	
 	~COfflinePractice_MapSelectionPanel()
 	{
-		for ( int i = 0; i < NUM_GAME_MODES; ++i )
+		for ( auto &vecMapData : m_vecMapData )
 		{
-			m_vecMapData[i].PurgeAndDeleteElements();
+			vecMapData.PurgeAndDeleteElements();
 		}
 
 		if ( m_pDefaultsData )
@@ -1393,9 +1393,9 @@ public:
 		m_pDifficultyComboBox = dynamic_cast< ComboBox * >( FindChildByName( "DifficultyComboBox" ) );
 		if ( m_pDifficultyComboBox )
 		{
-			for ( int i = 0; i < ARRAYSIZE( g_pDifficultyModes ); ++i )
+			for ( auto &pDifficultyMode : g_pDifficultyModes )
 			{
-				m_pDifficultyComboBox->AddItem( g_pDifficultyModes[i], nullptr );  
+				m_pDifficultyComboBox->AddItem( pDifficultyMode, nullptr );  
 			}
 		}
 

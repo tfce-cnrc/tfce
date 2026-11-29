@@ -394,9 +394,8 @@ bool TFReportedStats_t::LoadCustomDataFromBuffer( CUtlBuffer &LoadBuffer )
 						pCurrentGame->m_aClassStats );
 
 					// quick sanity check on some data -- we get some stat files that start out OK but are corrupted later in the file
-					for ( int i = 0; i < ARRAYSIZE( pCurrentGame->m_aClassStats ); i++ )
+					for ( auto &classStats : pCurrentGame->m_aClassStats )
 					{
-						TF_Gamestats_ClassStats_t &classStats = pCurrentGame->m_aClassStats[i];
 						if ( ( classStats.iSpawns < 0 ) || ( classStats.iSpawns > 10000 ) || ( classStats.iTotalTime < 0 ) || ( classStats.iTotalTime > 36000 * 20 ) ||
 							( classStats.iKills < 0 ) || ( classStats.iKills > 10000 ) )
 						{

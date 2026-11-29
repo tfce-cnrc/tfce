@@ -304,9 +304,9 @@ CTFHudTimeStatus::CTFHudTimeStatus( Panel *parent, const char *name ) : Editable
 	m_iTimerIndex = 0;
 
 	m_iTimerDeltaHead = 0;
-	for( int i = 0 ; i < NUM_TIMER_DELTA_ITEMS ; i++ )
+	for ( auto &TimerDeltaItem : m_TimerDeltaItems )
 	{
-		m_TimerDeltaItems[i].m_flDieTime = 0.0f;
+		TimerDeltaItem.m_flDieTime = 0.0f;
 	}
 
 	ListenForGameEvent( "teamplay_update_timer" );
@@ -607,9 +607,9 @@ void CTFHudTimeStatus::Reset()
 	m_iTimerIndex = 0;
 
 	m_iTimerDeltaHead = 0;
-	for( int i = 0 ; i < NUM_TIMER_DELTA_ITEMS ; i++ )
+	for ( auto &TimerDeltaItem : m_TimerDeltaItems )
 	{
-		m_TimerDeltaItems[i].m_flDieTime = 0.0f;
+		TimerDeltaItem.m_flDieTime = 0.0f;
 	}
 }
 
@@ -828,17 +828,17 @@ void CTFHudTimeStatus::Paint( void )
 {
 	BaseClass::Paint();
 
-	for ( int i = 0 ;  i < NUM_TIMER_DELTA_ITEMS ; i++ )
+	for ( auto &TimerDeltaItem : m_TimerDeltaItems )
 	{
 		// update all the valid delta items
-		if ( m_TimerDeltaItems[i].m_flDieTime > gpGlobals->curtime )
+		if ( TimerDeltaItem.m_flDieTime > gpGlobals->curtime )
 		{
 			// position and alpha are determined from the lifetime
 			// color is determined by the delta - green for positive, red for negative
 
-			Color c = ( m_TimerDeltaItems[i].m_nAmount > 0 ) ? m_DeltaPositiveColor : m_DeltaNegativeColor;
+			Color c = ( TimerDeltaItem.m_nAmount > 0 ) ? m_DeltaPositiveColor : m_DeltaNegativeColor;
 
-			float flLifetimePercent = ( m_TimerDeltaItems[i].m_flDieTime - gpGlobals->curtime ) / m_flDeltaLifetime;
+			float flLifetimePercent = ( TimerDeltaItem.m_flDieTime - gpGlobals->curtime ) / m_flDeltaLifetime;
 
 			// fade out after half our lifetime
 			if ( flLifetimePercent < 0.5 )
@@ -855,11 +855,11 @@ void CTFHudTimeStatus::Paint( void )
 
 			wchar_t wBuf[20];
 			int nMinutes, nSeconds;
-			int nClockTime = ( m_TimerDeltaItems[i].m_nAmount > 0 ) ? m_TimerDeltaItems[i].m_nAmount : ( m_TimerDeltaItems[i].m_nAmount * -1 );
+			int nClockTime = ( TimerDeltaItem.m_nAmount > 0 ) ? TimerDeltaItem.m_nAmount : ( TimerDeltaItem.m_nAmount * -1 );
 			nMinutes = nClockTime / 60;
 			nSeconds = nClockTime % 60;
 
-			if ( m_TimerDeltaItems[i].m_nAmount > 0 )
+			if ( TimerDeltaItem.m_nAmount > 0 )
 			{
 				V_swprintf_safe( wBuf, L"+%d:%02d", nMinutes, nSeconds );
 			}

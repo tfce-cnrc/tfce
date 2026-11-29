@@ -76,9 +76,9 @@ bool CVoiceBanMgr::Init(const char *pGameDir)
 void CVoiceBanMgr::Term()
 {
 	// Free all the player structures.
-	for(int i=0; i < 256; i++)
+	for ( auto &PlayerHash : m_PlayerHash )
 	{
-		BannedPlayer *pListHead = &m_PlayerHash[i];
+		BannedPlayer *pListHead = &PlayerHash;
 		BannedPlayer *pNext;
 		for(BannedPlayer *pCur=pListHead->m_pNext; pCur != pListHead; pCur=pNext)
 		{
@@ -100,9 +100,9 @@ void CVoiceBanMgr::SaveState(const char *pGameDir)
 		int version = BANMGR_FILEVERSION;
 		filesystem->Write(&version, sizeof(version), fh);
 
-		for(int i=0; i < 256; i++)
+		for ( auto &PlayerHash : m_PlayerHash )
 		{
-			BannedPlayer *pListHead = &m_PlayerHash[i];
+			BannedPlayer *pListHead = &PlayerHash;
 			for(BannedPlayer *pCur=pListHead->m_pNext; pCur != pListHead; pCur=pCur->m_pNext)
 			{
 				filesystem->Write(pCur->m_PlayerID, SIGNED_GUID_LEN, fh);
@@ -146,8 +146,8 @@ void CVoiceBanMgr::SetPlayerBan(char const playerID[SIGNED_GUID_LEN], bool bSque
 void CVoiceBanMgr::Clear()
 {
 	// Tie off the hash table entries.
-	for(int i=0; i < 256; i++)
-		m_PlayerHash[i].m_pNext = m_PlayerHash[i].m_pPrev = &m_PlayerHash[i];
+	for ( auto &PlayerHash : m_PlayerHash )
+		PlayerHash.m_pNext = PlayerHash.m_pPrev = &PlayerHash;
 
 	// TODO memory leaks ???
 }

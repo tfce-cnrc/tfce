@@ -163,11 +163,11 @@ bool CFilterMultiple::PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEnti
 	// Test against each filter
 	if (m_nFilterType == FILTER_AND)
 	{
-		for (int i=0;i<MAX_FILTERS;i++)
+		for ( const auto &hFilter : m_hFilter )
 		{
-			if (m_hFilter[i] != nullptr)
+			if (hFilter != nullptr)
 			{
-				CBaseFilter* pFilter = (CBaseFilter *)(m_hFilter[i].Get());
+				CBaseFilter* pFilter = (CBaseFilter *)(hFilter.Get());
 				if (!pFilter->PassesFilter( pCaller, pEntity ) )
 				{
 					return false;
@@ -178,11 +178,11 @@ bool CFilterMultiple::PassesFilterImpl( CBaseEntity *pCaller, CBaseEntity *pEnti
 	}
 	else  // m_nFilterType == FILTER_OR
 	{
-		for (int i=0;i<MAX_FILTERS;i++)
+		for ( const auto &hFilter : m_hFilter )
 		{
-			if (m_hFilter[i] != nullptr)
+			if (hFilter != nullptr)
 			{
-				CBaseFilter* pFilter = (CBaseFilter *)(m_hFilter[i].Get());
+				CBaseFilter* pFilter = (CBaseFilter *)(hFilter.Get());
 				if (pFilter->PassesFilter( pCaller, pEntity ) )
 				{
 					return true;
@@ -203,11 +203,11 @@ bool CFilterMultiple::PassesDamageFilterImpl(const CTakeDamageInfo &info)
 	// Test against each filter
 	if (m_nFilterType == FILTER_AND)
 	{
-		for (int i=0;i<MAX_FILTERS;i++)
+		for ( const auto &hFilter : m_hFilter )
 		{
-			if (m_hFilter[i] != nullptr)
+			if (hFilter != nullptr)
 			{
-				CBaseFilter* pFilter = (CBaseFilter *)(m_hFilter[i].Get());
+				CBaseFilter* pFilter = (CBaseFilter *)(hFilter.Get());
 				if (!pFilter->PassesDamageFilter(info))
 				{
 					return false;
@@ -218,11 +218,11 @@ bool CFilterMultiple::PassesDamageFilterImpl(const CTakeDamageInfo &info)
 	}
 	else  // m_nFilterType == FILTER_OR
 	{
-		for (int i=0;i<MAX_FILTERS;i++)
+		for ( const auto &hFilter : m_hFilter )
 		{
-			if (m_hFilter[i] != nullptr)
+			if (hFilter != nullptr)
 			{
-				CBaseFilter* pFilter = (CBaseFilter *)(m_hFilter[i].Get());
+				CBaseFilter* pFilter = (CBaseFilter *)(hFilter.Get());
 				if (pFilter->PassesDamageFilter(info))
 				{
 					return true;

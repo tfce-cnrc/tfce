@@ -60,30 +60,30 @@ TFPlayerClassData_t::TFPlayerClassData_t()
 	m_nMaxArmor = 0;
 
 #ifdef GAME_DLL
-	for ( int i = 0; i < ARRAYSIZE( m_szDeathSound ); ++i )
+	for ( auto &szDeathSound : m_szDeathSound )
 	{
-		m_szDeathSound[ i ][ 0 ] = '\0';
+		szDeathSound[ 0 ] = '\0';
 	}
 #endif
 
-	for ( int iWeapon = 0; iWeapon < TF_PLAYER_WEAPON_COUNT; ++iWeapon )
+	for ( int &aWeapon : m_aWeapons )
 	{
-		m_aWeapons[iWeapon] = TF_WEAPON_NONE;
+		aWeapon = TF_WEAPON_NONE;
 	}
 
-	for ( int iGrenade = 0; iGrenade < TF_PLAYER_GRENADE_COUNT; ++iGrenade )
+	for ( int &aGrenade : m_aGrenades )
 	{
-		m_aGrenades[iGrenade] = TF_WEAPON_NONE;
+		aGrenade = TF_WEAPON_NONE;
 	}
 
-	for ( int iAmmo = 0; iAmmo < TF_AMMO_COUNT; ++iAmmo )
+	for ( int &iAmmo : m_aAmmoMax )
 	{
-		m_aAmmoMax[iAmmo] = TF_AMMO_DUMMY;
+		iAmmo = TF_AMMO_DUMMY;
 	}
 
-	for ( int iBuildable = 0; iBuildable < TF_PLAYER_BLUEPRINT_COUNT; ++iBuildable )
+	for ( int &iBuildable : m_aBuildable )
 	{
-		m_aBuildable[iBuildable] = OBJ_LAST;
+		iBuildable = OBJ_LAST;
 	}
 
 	m_bParsed = false;

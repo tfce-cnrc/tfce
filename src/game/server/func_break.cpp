@@ -400,15 +400,15 @@ void CBreakable::Precache( void )
 	else
 	{
 		// Actually, precache all possible objects...
-		for ( int i = 0; i < ARRAYSIZE(pSpawnObjects) ; ++i )
+		for ( auto &pSpawnObject : pSpawnObjects )
 		{
-			if ( !pSpawnObjects[ i ] )
+			if ( !pSpawnObject )
 				continue;
 
-			if ( !Q_strnicmp( pSpawnObjects[ i ], "unused", Q_strlen( "unused" ) ) )
+			if ( !Q_strnicmp( pSpawnObject, "unused", Q_strlen( "unused" ) ) )
 				continue;
 
-			UTIL_PrecacheOther( pSpawnObjects[ i ] );
+			UTIL_PrecacheOther( pSpawnObject );
 		}	
 	}
 

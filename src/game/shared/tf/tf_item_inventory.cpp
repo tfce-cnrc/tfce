@@ -589,8 +589,8 @@ void CTFInventoryManager::AddBaseItemCriteria( baseitemcriteria_t *pCriteria, CI
 CTFPlayerInventory::CTFPlayerInventory()
 {
 #ifdef CLIENT_DLL
-	for ( int i = 0; i < TF_TEAM_COUNT; ++i )
-		m_CachedBaseTextureLowRes[ i ].SetLessFunc( DefLessFunc( itemid_t ) );
+	for ( auto &CachedBaseTextureLowRes : m_CachedBaseTextureLowRes )
+		CachedBaseTextureLowRes.SetLessFunc( DefLessFunc( itemid_t ) );
 
 	m_mapCustomizations.SetLessFunc( DefLessFunc( item_definition_index_t ) );
 
@@ -610,11 +610,11 @@ CTFPlayerInventory::CTFPlayerInventory()
 CTFPlayerInventory::~CTFPlayerInventory()
 {
 #ifdef CLIENT_DLL
-	for ( int iTeam = 0; iTeam < TF_TEAM_COUNT; ++iTeam )
+	for ( auto &CachedBaseTextureLowRes : m_CachedBaseTextureLowRes )
 	{
-		FOR_EACH_MAP_FAST( m_CachedBaseTextureLowRes[ iTeam ], i )
-			m_CachedBaseTextureLowRes[ iTeam ][ i ]->Release();
-		m_CachedBaseTextureLowRes[ iTeam ].RemoveAll();
+		FOR_EACH_MAP_FAST( CachedBaseTextureLowRes, i )
+			CachedBaseTextureLowRes[ i ]->Release();
+		CachedBaseTextureLowRes.RemoveAll();
 	}
 #endif
 }
