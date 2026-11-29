@@ -792,16 +792,16 @@ void HTML::OnKeyCodeTyped(KeyCode code)
 				{
 					HideFindDialog();
 				}
-				break;
 			}
+			break;
 		}
 	case KEY_ESCAPE:
 		{
 			if ( FindDialogVisible() )
 			{
 				HideFindDialog();
-				break;
 			}
+			break;
 		}
 	case KEY_TAB:
 		{
