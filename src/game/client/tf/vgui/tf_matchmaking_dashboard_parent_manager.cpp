@@ -42,7 +42,8 @@ public:
 	{
 		BaseClass::OnThink();
 
-		SetVisible( GetMMDashboard()->BIsExpanded() );
+		// Show over the main menu, and in game only while the game UI is up
+		SetVisible( !engine->IsInGame() || enginevgui->IsGameUIVisible() );
 	/*	bool bChildrenVisible = false;
 		int nCount = GetChildCount();
 		for( int i=0; i < nCount && !bChildrenVisible; ++i )

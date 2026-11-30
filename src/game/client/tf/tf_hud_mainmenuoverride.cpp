@@ -33,7 +33,6 @@
 #include "icommandline.h"
 #include "vgui/ISystem.h"
 #include "mute_player_dialog.h"
-#include "tf_matchmaking_dashboard.h"
 
 #include "econ_paintkit.h"
 #include "ienginevgui.h"
@@ -63,7 +62,6 @@ void cc_tf_safemode_toggle( IConVar *pConVar, const char *pOldString, float flOl
 }
 
 ConVar tf_recent_achievements( "tf_recent_achievements", "0", FCVAR_ARCHIVE );
-ConVar tf_find_a_match_hint_viewed( "tf_find_a_match_hint_viewed", "0", FCVAR_ARCHIVE );
 ConVar tf_training_has_prompted_for_training( "tf_training_has_prompted_for_training", "0", FCVAR_ARCHIVE, "Whether the user has been prompted for training" );
 ConVar tf_training_has_prompted_for_offline_practice( "tf_training_has_prompted_for_offline_practice", "0", FCVAR_ARCHIVE, "Whether the user has been prompted to try offline practice." );
 ConVar tf_training_has_prompted_for_forums( "tf_training_has_prompted_for_forums", "0", FCVAR_ARCHIVE, "Whether the user has been prompted to view the new user forums." );
@@ -83,9 +81,10 @@ void cc_promotional_codes_button_changed( IConVar *pConVar, const char *pOldStri
 }
 ConVar cl_promotional_codes_button_show( "cl_promotional_codes_button_show", "1", FCVAR_ARCHIVE, "Toggles the 'View Promotional Codes' button in the main menu for players that have used the 'RIFT Well Spun Hat Claim Code'.", cc_promotional_codes_button_changed );
 
-extern bool Training_IsComplete();
-
-void PromptOrFireCommand( const char* pszCommand )
+//-----------------------------------------------------------------------------
+// Purpose: Ask before leaving a game to run the command, or run it right away
+//-----------------------------------------------------------------------------
+static void PromptOrFireCommand( const char* pszCommand )
 {
 	if ( engine->IsInGame()  )
 	{
@@ -103,6 +102,17 @@ void PromptOrFireCommand( const char* pszCommand )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Quit once the player confirms it
+//-----------------------------------------------------------------------------
+static void ConfirmQuit( bool bConfirmed, void *pContext )
+{
+	if ( bConfirmed )
+	{
+		engine->ClientCmd_Unrestricted( "quit" );
+	}
+}
+
+//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( nullptr, PANEL_MAINMENUOVERRIDE )
@@ -115,6 +125,7 @@ CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( 
 	m_pVRModeBackground = nullptr;
 
 	m_pButtonKV = nullptr;
+	m_pResumeButton = nullptr;
 	m_pQuitButton = nullptr;
 	m_pDisconnectButton = nullptr;
 	m_pBackToReplaysButton = nullptr;
@@ -352,8 +363,9 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 		pConditions->deleteThis();
 	}
 
-	m_pQuitButton = dynamic_cast<CExButton*>( FindChildByName("QuitButton") );
-	m_pDisconnectButton = dynamic_cast<CExButton*>( FindChildByName("DisconnectButton") );
+	m_pResumeButton = dynamic_cast<CExButton*>( FindChildByName( "ResumeButton" ) );
+	m_pQuitButton = dynamic_cast<CExButton*>( FindChildByName( "QuitButton" ) );
+	m_pDisconnectButton = dynamic_cast<CExButton*>( FindChildByName( "DisconnectButton" ) );
 	m_pBackToReplaysButton = dynamic_cast<CExButton*>( FindChildByName("BackToReplaysButton") );
 	m_pStoreHasNewItemsImage = dynamic_cast<ImagePanel*>( FindChildByName( "StoreHasNewItemsImage", true ) );
 	m_pStoreButton = dynamic_cast<CExButton*>(FindChildByName("GeneralStoreButton"));
@@ -430,8 +442,6 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 	ScheduleTrainingCheck( false );
 
 	PerformKeyRebindings();
-
-	GetMMDashboard();
 }
 
 //-----------------------------------------------------------------------------
@@ -777,31 +787,19 @@ void CHudMainMenuOverride::OnUpdateMenu( void )
 		}
 	}
 
-	if ( m_pQuitButton && m_pDisconnectButton && m_pBackToReplaysButton )
+	// Swap the game buttons for whether we're in a game, a replay or neither
+	auto lambdaShowButton = [&]( Panel *pButton, bool bShow )
 	{
-		bool bShowQuit = !( bInGame || bInReplay );
-		bool bShowDisconnect = bInGame && !bInReplay;
-
-		if ( m_pQuitButton->IsVisible() != bShowQuit )
+		if ( pButton && pButton->IsVisible() != bShow )
 		{
-			m_pQuitButton->SetVisible( bShowQuit );
+			pButton->SetVisible( bShow );
+			bSomethingChanged = true;
 		}
-
-		if ( m_pBackToReplaysButton->IsVisible() != bInReplay )
-		{
-			m_pBackToReplaysButton->SetVisible( bInReplay );
-		}
-
-		if ( m_pDisconnectButton->IsVisible() != bShowDisconnect )
-		{
-			m_pDisconnectButton->SetVisible( bShowDisconnect );
-		}
-
-		if ( bShowDisconnect )
-		{
-			m_pDisconnectButton->SetText( "#GameUI_GameMenu_Disconnect" );
-		}
-	}
+	};
+	lambdaShowButton( m_pResumeButton, bInGame && !bInReplay );
+	lambdaShowButton( m_pQuitButton, !( bInGame || bInReplay ) );
+	lambdaShowButton( m_pDisconnectButton, bInGame && !bInReplay );
+	lambdaShowButton( m_pBackToReplaysButton, bInReplay );
 
 	if ( m_pBackground )
 	{
@@ -1215,6 +1213,16 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 		TFCreateServer_Open();
 		return;
 	}
+	else if ( !Q_stricmp( command, "mm_quit" ) )
+	{
+		ShowConfirmDialog( "#MMenu_PromptQuit_Title", "#MMenu_PromptQuit_Body", "#TF_Coach_Yes", "#TF_Coach_No", ConfirmQuit, this );
+		return;
+	}
+	else if ( !Q_stricmp( command, "mm_disconnect" ) )
+	{
+		PromptOrFireCommand( "disconnect" );
+		return;
+	}
 	else if ( !Q_stricmp( command, "noti_show" ) )
 	{
 		SetNotificationsPanelVisible( true );
@@ -1381,12 +1389,8 @@ void CHudMainMenuOverride::OnKeyCodePressed( KeyCode code )
 //-----------------------------------------------------------------------------
 void CHudMainMenuOverride::CheckTrainingStatus( void )
 {
-	bool bNeedsTraining = tf_training_has_prompted_for_training.GetInt() <= 0;
-	bool bNeedsPractice = tf_training_has_prompted_for_offline_practice.GetInt() <= 0;
 	bool bShowForum = tf_training_has_prompted_for_forums.GetInt() <= 0;
 	bool bShowOptions = tf_training_has_prompted_for_options.GetInt() <= 0;
-	bool bWasInTraining = m_bWasInTraining;
-	bool bDashboardSidePanels = GetMMDashboard()->BAnySidePanelsShowing();
 	m_bWasInTraining = false;
 
 	bool bShowLoadout = false;
@@ -1400,51 +1404,10 @@ void CHudMainMenuOverride::CheckTrainingStatus( void )
 		}
 	}
 
-	if ( !tf_find_a_match_hint_viewed.GetBool() )
-	{
-		tf_find_a_match_hint_viewed.SetValue( true );
-		ShowDashboardExplanation( "FindAMatch" );
-	}
-	else if ( !bDashboardSidePanels && bShowLoadout )
+	if ( bShowLoadout )
 	{
 		tf_training_has_prompted_for_loadout.SetValue( 1 );
 		StartHighlightAnimation( MMHA_LOADOUT );
-	}
-	else if ( bDashboardSidePanels && bNeedsTraining)
-	{
-		tf_training_has_prompted_for_training.SetValue( 1 );
-
-		auto pExplanation = StartHighlightAnimation( MMHA_TUTORIAL );
-		pExplanation->AddActionSignalTarget( this );
-
-		if ( pExplanation )
-		{
-			if ( UTIL_HasLoadedAnyMap() )
-			{
-				pExplanation->SetDialogVariable( "highlighttext", g_pVGuiLocalize->Find( "#MMenu_TutorialHighlight_Title2" ) );
-			}
-			else
-			{
-				pExplanation->SetDialogVariable( "highlighttext", g_pVGuiLocalize->Find( "#MMenu_TutorialHighlight_Title" ) );
-			}
-		}
-
-		
-	}
-	else if ( bDashboardSidePanels && bWasInTraining && Training_IsComplete() == false && tf_training_has_prompted_for_training.GetInt() < 2 )
-	{
-		tf_training_has_prompted_for_training.SetValue( 2 );
-
-		auto pExplanation = StartHighlightAnimation( MMHA_TUTORIAL );
-		if ( pExplanation )
-		{
-			pExplanation->SetDialogVariable( "highlighttext", g_pVGuiLocalize->Find( "#MMenu_TutorialHighlight_Title3" ) );
-		}
-	}
-	else if ( bDashboardSidePanels && bNeedsPractice )
-	{
-		tf_training_has_prompted_for_offline_practice.SetValue( 1 );
-		StartHighlightAnimation( MMHA_PRACTICE );
 	}
 	else if ( bShowForum )
 	{

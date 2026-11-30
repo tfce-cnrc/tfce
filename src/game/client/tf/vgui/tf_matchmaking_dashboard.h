@@ -11,54 +11,11 @@
 #pragma once
 #endif
 
-#include <vgui_controls/EditablePanel.h>
-#include "tf_controls.h"
-#include <vgui_controls/PHandle.h>
-#include "tf_matchmaking_dashboard_side_panel.h"
-#include "vgui_controls/PHandle.h"
-#include "econ_notifications.h"
-#include "tf_matchmaking_dashboard_notification.h"
-#include "GameEventListener.h"
-
-namespace vgui
-{
-	class Menu;
-}
-
-class CMatchMakingDashboardSidePanel;
-
-enum EMMTooltips
-{
-	k_eSmallFont = 0,
-	k_eMediumFont,
-	k_eLargeFont,
-	k_eTooltipsCount
-};
-
-class CTFMatchmakingDashboard* GetMMDashboard();
-CTFTextToolTip* GetDashboardTooltip( EMMTooltips eTipType );
-extern void PromptOrFireCommand( const char* pszCommand );
-
+#include <vgui_controls/Panel.h>
 
 enum EMMDashboadSidePanel
 {
-	k_ePlayList = 0,
-	k_eCasual,
-	k_eCompetitive,
-	k_eMvM_Mode_Select,
-	k_eMvM_Mode_Configure,
-	k_eChat,
-	k_eBGDimmer,
-	k_eMMSettings,
-	k_eExplanations,
-	k_eNextMapWinnerPopup,
-	k_eNextMapVotePopup,
-	k_eToolTipSmallFont,
-	k_eToolTipMediumFont,
-	k_eToolTipLargeFont,
-	k_eCompAccess,
-	k_eEventMatch,
-	k_eToolTipCompRanks,
+	k_eExplanations = 0,
 	k_ePanelCount,
 };
 
@@ -98,70 +55,5 @@ public:
 	CDashboardSingletonPanelCreationFunc( CDashboardSingletonManager::pFnPanelCreationFunc func, EMMDashboadSidePanel eType ) { GetDashboardPanel().RegisterFnForSingleton( eType, func ); }
 };
 #define REGISTER_FUNC_FOR_DASHBOARD_PANEL_TYPE( func, type ) CDashboardSingletonPanelCreationFunc g_##type##CreationFunc( func, type );
-
-//-----------------------------------------------------------------------------
-// Purpose: Matchmaking panel that contains controls for matchmaking
-//-----------------------------------------------------------------------------
-class CTFMatchmakingDashboard : public CExpandablePanel
-							  , public CGameEventListener
-{
-public:
-	DECLARE_CLASS_SIMPLE( CTFMatchmakingDashboard, CExpandablePanel );
-	CTFMatchmakingDashboard();
-	virtual ~CTFMatchmakingDashboard();
-
-	void ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
-	void OnCommand( const char *command ) OVERRIDE;
-	void OnTick() OVERRIDE;
-	void FireGameEvent( IGameEvent *event ) OVERRIDE;
-
-	vgui::Menu* ClearAndGetDashboardContextMenu();
-	void Reload();
-
-	bool BAnySidePanelsShowing() const;
-	bool BIsSidePanelShowing( const CMatchMakingDashboardSidePanel* pSidePanel ) const;
-
-	MESSAGE_FUNC( OnPlayTraining, "PlayTraining" );
-	MESSAGE_FUNC( OnPlayCommunity, "PlayCommunity" );
-	MESSAGE_FUNC( OnCreateServer, "CreateServer" );
-	MESSAGE_FUNC_PARAMS( OnCloseSideStack, "CloseSideStack", pParams );
-	MESSAGE_FUNC_PTR( OnNavigateSideStack, "NavigateSideStack", panel );
-
-	// Context menu actions
-	MESSAGE_FUNC( OnOpenSettings, "Context_OpenSettings" );
-
-private:
-
-	// Notifications
-	MESSAGE_FUNC_PTR( OnNotificationCreated, "NotificationCreated", panel );
-	MESSAGE_FUNC_PTR( OnNotificationCleared, "NotificationCleared", panel );
-	void PositionNotifications();
-
-	// Side panels
-	void PushSlidePanel( CMatchMakingDashboardSidePanel* pPanel );
-	void PopStack( int nLevels, EStackSide_t eSide );
-	void ClearAllStacks();
-	void RepositionSidePanels( EStackSide_t eSide );
-
-	// Queue panel
-	void UpdateQueuePanel();
-
-	void UpdateFindAGameButton();
-	void UpdateDisconnectAndResume();
-	void UpdateDimmer();
-
-	CUtlVector< vgui::DHANDLE< CMatchMakingDashboardSidePanel > >& GetStackForSide( EStackSide_t eSide ) { return m_vecSideSlideStack[ eSide ]; }
-
-	vgui::EditablePanel* m_pTopBar;
-	vgui::EditablePanel* m_pQueuePanel;
-	CExImageButton* m_pQuitButton;
-	CExImageButton* m_pDisconnectButton;
-	CExImageButton* m_pPlayButton;
-	CExImageButton* m_pResumeButton;
-	vgui::Menu* m_pContextMenu = nullptr;
-
-	CUtlVector< vgui::DHANDLE< CMatchMakingDashboardSidePanel > > m_vecSideSlideStack[ 2 ]; // A left and right
-	CUtlVector< vgui::DHANDLE< CTFDashboardNotification > > m_vecNotifications;
-};
 
 #endif // TF_MATCHMAKING_DASHBOARD_H
