@@ -147,6 +147,7 @@ private:
 	vgui::ImagePanel		*m_pCharacterImagePanel;
 	int						 m_iCharacterImageIdx;
 
+	CExButton				*m_pResumeButton;
 	CExButton				*m_pQuitButton;
 	CExButton				*m_pDisconnectButton;
 
