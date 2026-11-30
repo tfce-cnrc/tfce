@@ -23,7 +23,6 @@
 #include <vgui_controls/AnimationController.h>
 #include "econ_ui.h"
 #include "c_tf_gamestats.h"
-#include "tf_matchmaking_dashboard.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
