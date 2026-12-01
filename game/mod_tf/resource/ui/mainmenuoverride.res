@@ -294,7 +294,7 @@
 		"xpos"			"c70"
 		"ypos"			"52"
 		"zpos"			"5"
-		"wide"			"115"
+		"wide"			"90"
 		"tall"			"25"
 		"autoResize"	"0"
 		"pinCorner"		"0"
@@ -312,8 +312,6 @@
 		"default"		"1"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
-
-		"paintbackground"	"0"
 
 		"image_drawcolor"	"235 226 202 255"
 		"SubImage"
@@ -336,10 +334,10 @@
 	{
 		"ControlName"	"CExImageButton"
 		"fieldName"		"DisconnectButton"
-		"xpos"			"c190"
+		"xpos"			"c170"
 		"ypos"			"52"
 		"zpos"			"5"
-		"wide"			"100"
+		"wide"			"120"
 		"tall"			"25"
 		"autoResize"	"0"
 		"pinCorner"		"0"
