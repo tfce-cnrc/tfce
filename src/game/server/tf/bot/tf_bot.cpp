@@ -4368,9 +4368,8 @@ void CTFBot::RandomizeCosmetics( void )
 	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
 		return;
 
-	// Hats go in the head slot and other cosmetics in the misc slots
-	CUtlVector< const CTFItemDefinition * > vecHats[ TF_CLASS_COUNT ];
-	CUtlVector< const CTFItemDefinition * > vecMisc[ TF_CLASS_COUNT ];
+	// Any cosmetic can go in any cosmetic slot. The schema loads them all into the misc slot.
+	CUtlVector< const CTFItemDefinition * > vecCosmetics[ TF_CLASS_COUNT ];
 
 	const CEconItemSchema::ItemDefinitionMap_t &mapItemDefs = GetItemSchema()->GetItemDefinitionMap();
 	FOR_EACH_MAP_FAST( mapItemDefs, i )
@@ -4386,17 +4385,9 @@ void CTFBot::RandomizeCosmetics( void )
 
 		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
 		{
-			if ( !pDef->CanBeUsedByClass( iClass ) )
-				continue;
-
-			const int iItemSlot = pDef->GetLoadoutSlot( iClass );
-			if ( iItemSlot == LOADOUT_POSITION_HEAD )
+			if ( pDef->CanBeUsedByClass( iClass ) && pDef->GetLoadoutSlot( iClass ) == LOADOUT_POSITION_MISC )
 			{
-				vecHats[iClass].AddToTail( pDef );
-			}
-			else if ( iItemSlot == LOADOUT_POSITION_MISC )
-			{
-				vecMisc[iClass].AddToTail( pDef );
+				vecCosmetics[iClass].AddToTail( pDef );
 			}
 		}
 	}
@@ -4426,7 +4417,7 @@ void CTFBot::RandomizeCosmetics( void )
 			if ( flEmptyChance < 1.0f && RandomFloat() >= flEmptyChance )
 			{
 				CUtlVector< const CTFItemDefinition * > vecAvailable;
-				for ( const CTFItemDefinition *pDef : ( iSlot == LOADOUT_POSITION_HEAD ) ? vecHats[iClass] : vecMisc[iClass] )
+				for ( const CTFItemDefinition *pDef : vecCosmetics[iClass] )
 				{
 					if ( !( pDef->GetEquipRegionMask() & unUsedRegions ) && !vecWorn.HasElement( pDef ) )
 					{
