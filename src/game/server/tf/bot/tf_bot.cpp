@@ -39,6 +39,9 @@
 
 ConVar tf_bot_force_class( "tf_bot_force_class", "", FCVAR_GAMEDLL, "If set to a class name, all TFBots will respawn as that class" );
 
+ConVar tf_bot_cosmetics( "tf_bot_cosmetics", "0", FCVAR_GAMEDLL, "Bots wear random cosmetics. Applies to bots added afterwards." );
+ConVar tf_bot_cosmetics_empty_chance( "tf_bot_cosmetics_empty_chance", "0.05", FCVAR_GAMEDLL, "Chance that each of a bot's cosmetic slots is left empty when tf_bot_cosmetics is on.", true, 0.0f, true, 1.0f );
+
 ConVar tf_bot_notice_gunfire_range( "tf_bot_notice_gunfire_range", "3000", FCVAR_GAMEDLL );
 ConVar tf_bot_notice_quiet_gunfire_range( "tf_bot_notice_quiet_gunfire_range", "500", FCVAR_GAMEDLL );
 ConVar tf_bot_sniper_personal_space_range( "tf_bot_sniper_personal_space_range", "1000", FCVAR_CHEAT, "Enemies beyond this range don't worry the Sniper" );
@@ -410,8 +413,10 @@ CON_COMMAND_F( tf_bot_add, "Add a bot.", FCVAR_GAMEDLL )
 
 		pBot = NextBotCreatePlayerBot< CTFBot >( pszBotName );
 
-		if ( pBot ) 
+		if ( pBot )
 		{
+			pBot->RandomizeCosmetics();
+
 			if ( bQuotaManaged )
 			{
 				pBot->SetAttribute( CTFBot::QUOTA_MANANGED );
@@ -4348,6 +4353,101 @@ void CTFBot::GiveRandomItem( loadout_positions_t loadoutPosition )
 
 		const char *itemName = itemVector[ which ]->GetDefinitionName();
 		BotGenerateAndWearItem( this, itemName );
+	}
+}
+
+
+//---------------------------------------------------------------------------------------------
+// Fills the cosmetic slots of every class with random cosmetics, leaving some empty
+void CTFBot::RandomizeCosmetics( void )
+{
+	if ( !tf_bot_cosmetics.GetBool() )
+		return;
+
+	// MvM robots are dressed by their mission
+	if ( TFGameRules() && TFGameRules()->IsMannVsMachineMode() )
+		return;
+
+	// Hats go in the head slot and other cosmetics in the misc slots
+	CUtlVector< const CTFItemDefinition * > vecHats[ TF_CLASS_COUNT ];
+	CUtlVector< const CTFItemDefinition * > vecMisc[ TF_CLASS_COUNT ];
+
+	const CEconItemSchema::ItemDefinitionMap_t &mapItemDefs = GetItemSchema()->GetItemDefinitionMap();
+	FOR_EACH_MAP_FAST( mapItemDefs, i )
+	{
+		const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( mapItemDefs.Key( i ) );
+		if ( !TF_IsSchemaItemSelectable( pDef ) )
+			continue;
+
+		// Holiday cosmetics aren't worn outside their holiday
+		const char *pszHoliday = pDef->GetHolidayRestriction();
+		if ( pszHoliday && *pszHoliday )
+			continue;
+
+		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+		{
+			if ( !pDef->CanBeUsedByClass( iClass ) )
+				continue;
+
+			const int iItemSlot = pDef->GetLoadoutSlot( iClass );
+			if ( iItemSlot == LOADOUT_POSITION_HEAD )
+			{
+				vecHats[iClass].AddToTail( pDef );
+			}
+			else if ( iItemSlot == LOADOUT_POSITION_MISC )
+			{
+				vecMisc[iClass].AddToTail( pDef );
+			}
+		}
+	}
+
+	const float flEmptyChance = tf_bot_cosmetics_empty_chance.GetFloat();
+	static const loadout_positions_t s_CosmeticSlots[] = { LOADOUT_POSITION_HEAD, LOADOUT_POSITION_MISC, LOADOUT_POSITION_MISC2 };
+
+	CTFPlayerInventory *pInventory = Inventory();
+	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	{
+		// Cosmetics can't overlap the equip regions of the items in the other slots
+		equip_region_mask_t unUsedRegions = 0;
+		for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
+		{
+			const SLoadoutEntry &entry = pInventory->GetLoadoutEntry( iClass, iSlot );
+			if ( !IsMiscSlot( iSlot ) && !entry.IsStock() )
+			{
+				unUsedRegions |= GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex )->GetEquipRegionMask();
+			}
+		}
+
+		CUtlVector< const CTFItemDefinition * > vecWorn;
+		for ( loadout_positions_t iSlot : s_CosmeticSlots )
+		{
+			SLoadoutEntry entry;
+
+			if ( flEmptyChance < 1.0f && RandomFloat() >= flEmptyChance )
+			{
+				CUtlVector< const CTFItemDefinition * > vecAvailable;
+				for ( const CTFItemDefinition *pDef : ( iSlot == LOADOUT_POSITION_HEAD ) ? vecHats[iClass] : vecMisc[iClass] )
+				{
+					if ( !( pDef->GetEquipRegionMask() & unUsedRegions ) && !vecWorn.HasElement( pDef ) )
+					{
+						vecAvailable.AddToTail( pDef );
+					}
+				}
+
+				if ( vecAvailable.Count() > 0 )
+				{
+					const CTFItemDefinition *pDef = vecAvailable[ RandomInt( 0, vecAvailable.Count() - 1 ) ];
+					entry.m_unDefIndex = pDef->GetDefinitionIndex();
+					if ( TF_ValidateLoadoutEntry( iClass, iSlot, entry ) )
+					{
+						unUsedRegions |= pDef->GetEquipRegionMask();
+						vecWorn.AddToTail( pDef );
+					}
+				}
+			}
+
+			pInventory->SetLoadoutEntry( iClass, iSlot, entry );
+		}
 	}
 }
 

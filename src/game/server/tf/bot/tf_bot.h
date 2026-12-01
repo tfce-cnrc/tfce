@@ -338,6 +338,7 @@ public:
 	bool FindSplashTarget( CBaseEntity *target, float maxSplashRadius, Vector *splashTarget ) const;
 
 	void GiveRandomItem( loadout_positions_t loadoutPosition );
+	void RandomizeCosmetics( void );		// Fills every class's cosmetic slots with random cosmetics if tf_bot_cosmetics is on
 	void ScriptGenerateAndWearItem( const char *pszItemName ) { if ( pszItemName ) BotGenerateAndWearItem( this, pszItemName ); }
 
 	enum MissionType
