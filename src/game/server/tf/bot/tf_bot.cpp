@@ -39,7 +39,7 @@
 
 ConVar tf_bot_force_class( "tf_bot_force_class", "", FCVAR_GAMEDLL, "If set to a class name, all TFBots will respawn as that class" );
 
-ConVar tf_bot_cosmetics( "tf_bot_cosmetics", "0", FCVAR_GAMEDLL, "Bots wear random cosmetics. Applies to bots added afterwards." );
+ConVar tf_bot_cosmetics( "tf_bot_cosmetics", "1", FCVAR_GAMEDLL, "Bots wear random cosmetics. Applies to bots added afterwards." );
 ConVar tf_bot_cosmetics_empty_chance( "tf_bot_cosmetics_empty_chance", "0.05", FCVAR_GAMEDLL, "Chance that each of a bot's cosmetic slots is left empty when tf_bot_cosmetics is on.", true, 0.0f, true, 1.0f );
 
 ConVar tf_bot_notice_gunfire_range( "tf_bot_notice_gunfire_range", "3000", FCVAR_GAMEDLL );
