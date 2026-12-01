@@ -344,6 +344,7 @@ void CTFBotManager::MaintainBotQuota()
 			}
 			if ( pBot )
 			{
+				pBot->RandomizeCosmetics();
 				pBot->SetAttribute( CTFBot::QUOTA_MANANGED );
 
 				// join a team before we pick our class, since we use our teammates to decide what class to be
