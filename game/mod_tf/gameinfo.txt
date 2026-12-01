@@ -1,7 +1,7 @@
 "GameInfo"
 {
 	game					"Team Fortress: Canaric Edition"
-	title					"Team Fortress: Canaric Edition"
+	title					""
 	developer				"Canaric"
 	type 					multiplayer_only
 	icon					"icon"
