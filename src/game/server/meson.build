@@ -780,6 +780,7 @@ server_sources = files(
 	# game/server/tf
 	'tf/tf_gamestats.cpp',
 	'tf/tf_hltvdirector.cpp',
+	'tf/tf_loadout_commands.cpp',
 
 	# game/shared/tf
 	'../shared/tf/tf_mapinfo.cpp',
