@@ -28,7 +28,6 @@ public:
 		, m_mapStyleVariants( DefLessFunc( item_definition_index_t ) )
 		, m_mapStyleVariantBases( DefLessFunc( item_definition_index_t ) )
 		, m_setStyleVariants( DefLessFunc( item_definition_index_t ) )
-		, m_setUnselectable( DefLessFunc( item_definition_index_t ) )
 	{
 	}
 
@@ -44,7 +43,6 @@ public:
 		m_mapStyleVariants.Purge();
 		m_mapStyleVariantBases.Purge();
 		m_setStyleVariants.Purge();
-		m_setUnselectable.Purge();
 
 		ParseModLoadoutBlock();
 
@@ -161,12 +159,6 @@ public:
 		return m_setStyleVariants.Find( pDef->GetDefinitionIndex() ) != m_setStyleVariants.InvalidIndex();
 	}
 
-	bool IsUnselectable( const CTFItemDefinition *pDef )
-	{
-		Update();
-		return m_setUnselectable.Find( pDef->GetDefinitionIndex() ) != m_setUnselectable.InvalidIndex();
-	}
-
 private:
 	//-----------------------------------------------------------------------------
 	// Purpose: The mod's additions to the item schema, written by
@@ -175,7 +167,6 @@ private:
 	//			"mod_loadout"
 	//			{
 	//				"style_variants"	{ "<base def>" { "<reskin def>" "1" ... } ... }
-	//				"unselectable"		{ "<def>" "1" ... }
 	//			}
 	//-----------------------------------------------------------------------------
 	void ParseModLoadoutBlock()
@@ -233,15 +224,6 @@ private:
 				m_mapStyleVariantBases[i].Sort( []( const item_definition_index_t *pA, const item_definition_index_t *pB ) { return (int)*pA - (int)*pB; } );
 			}
 		}
-
-		KeyValues *pUnselectable = pModLoadout->FindKey( "unselectable" );
-		if ( pUnselectable )
-		{
-			FOR_EACH_VALUE( pUnselectable, pItemKV )
-			{
-				m_setUnselectable.InsertIfNotFound( (item_definition_index_t)V_atoi( pItemKV->GetName() ) );
-			}
-		}
 	}
 
 	uint32 m_unSchemaGeneration;
@@ -250,7 +232,6 @@ private:
 	CUtlMap< item_definition_index_t, CCopyableUtlVector< item_definition_index_t > > m_mapStyleVariants;
 	CUtlMap< item_definition_index_t, CCopyableUtlVector< item_definition_index_t > > m_mapStyleVariantBases;
 	CUtlRBTree< item_definition_index_t > m_setStyleVariants;
-	CUtlRBTree< item_definition_index_t > m_setUnselectable;
 };
 
 static CSchemaLoadoutCache s_SchemaLoadoutCache;
@@ -278,7 +259,11 @@ bool SLoadoutCustomization::operator==( const SLoadoutCustomization &other ) con
 //-----------------------------------------------------------------------------
 bool TF_IsSchemaItemSelectable( const CTFItemDefinition *pDef )
 {
-	if ( !pDef || pDef->IsHidden() )
+	if ( !pDef )
+		return false;
+
+	// Hidden items aren't for players, like the MvM items robots are given
+	if ( pDef->IsHidden() )
 		return false;
 
 	// Stock weapons are selectable so they can be customized. Stock items in other slots
@@ -330,10 +315,6 @@ bool TF_IsSchemaItemSelectable( const CTFItemDefinition *pDef )
 
 	// Reskins are picked as styles of the weapon they reskin
 	if ( s_SchemaLoadoutCache.IsStyleVariant( pDef ) )
-		return false;
-
-	// MvM robot items and other items the schema marks as not for players
-	if ( s_SchemaLoadoutCache.IsUnselectable( pDef ) )
 		return false;
 
 	return true;
