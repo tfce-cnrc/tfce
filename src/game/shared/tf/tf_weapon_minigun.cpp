@@ -30,7 +30,7 @@
 
 constexpr int MAX_BARREL_SPIN_VELOCITY	= 20;
 constexpr float TF_MINIGUN_SPINUP_TIME = 0.75f;
-constexpr float TF_MINIGUN_PENALTY_PERIOD = 1.f;
+constexpr float TF_MINIGUN_PENALTY_PERIOD = 2.f;			// How long the initial spread penalty takes to wear off once fully spun up
 constexpr float TF_MINIGUN_MIN_AFTERBURN = 1.f;			// Afterburn from a minigun_afterburn_per_bullet hit on a target that isn't burning
 constexpr float TF_MINIGUN_RING_OF_FIRE_HEIGHT = 96.f;	// How far above the wearer's feet the ring of fire reaches
 
@@ -253,8 +253,7 @@ void CTFMinigun::SharedAttack()
 			// Removed the need for cells to powerup the AC
 			WindUp();
 
-			float flSpinUpTime = TF_MINIGUN_SPINUP_TIME;
-			CALL_ATTRIB_HOOK_FLOAT( flSpinUpTime, mult_minigun_spinup_time );
+			float flSpinUpTime = GetSpinUpTime();
 
 			float flSpinTimeMultiplier = Max( flSpinUpTime, 0.00001f );
 			if ( pPlayer->GetViewModel( 0 ) )
@@ -949,6 +948,8 @@ void CTFMinigun::WindDown( void )
 	}
 #endif
 
+	// Spinning down resets the spin up accuracy penalty
+	m_flStartedFiringAt = -1.f;
 	m_flStartedWindUpAt = -1.f;
 }
 
@@ -1040,15 +1041,32 @@ void CTFMinigun::HandleFireOnEmpty( void )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Time needed to wind up before the first shot can be fired
+//-----------------------------------------------------------------------------
+float CTFMinigun::GetSpinUpTime( void ) const
+{
+	float flSpinUpTime = TF_MINIGUN_SPINUP_TIME;
+	CALL_ATTRIB_HOOK_FLOAT( flSpinUpTime, mult_minigun_spinup_time );
+	return flSpinUpTime;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Spread is wider until we've been spun up for a moment
 //-----------------------------------------------------------------------------
 float CTFMinigun::GetSpinUpSpreadMult( void )
 {
-	// How long have we been spun up - sans the min period required to fire
-	float flPreFireWindUp = GetWindUpDuration() - TF_MINIGUN_SPINUP_TIME;
+	constexpr float flMaxSpread = 1.8f;
+
+	// The penalty is fully reset whenever the minigun isn't spun up or firing. This
+	// is checked against the networked weapon state as well, as the client may not
+	// have predicted the spin down that reset the timers below.
+	if ( m_iWeaponState != AC_STATE_FIRING && m_iWeaponState != AC_STATE_SPINNING )
+		return flMaxSpread;
+
+	// How long have we been fully spun up, i.e. able to fire the first shot
+	float flPreFireWindUp = GetWindUpDuration() - GetSpinUpTime();
 	float flSpinTime = Max( flPreFireWindUp, GetFiringDuration() );
 
-	const float flMaxSpread = 1.5f;
 	return RemapValClamped( flSpinTime, 0.f, TF_MINIGUN_PENALTY_PERIOD, flMaxSpread, 1.f );
 }
 
