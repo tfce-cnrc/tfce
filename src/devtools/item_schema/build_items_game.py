@@ -8,8 +8,8 @@ finds before TF2's. This script makes that copy from TF2's schema:
   "mod_loadout" block the loadout code reads. Picking such a style equips the
   reskin's own definition, so its sounds and effects are kept.
 - Items reissued under a "Reissued" name are removed.
-- MvM specific items are marked so players can't pick them. MvM robots are
-  still given them by name.
+- MvM specific items get "hidden" "1", so players can't pick them. MvM robots
+  are still given them by name.
 - The weapon scripts (the encrypted scripts/tf_weapon_*.ctx files in TF2's
   misc VPK) become "weapon_script_<item class>" prefabs holding a "weapon_data"
   block, and every weapon item lists the one for its item class last among its
@@ -26,8 +26,9 @@ finds before TF2's. This script makes that copy from TF2's schema:
 - Prefabs only one weapon item uses, other than the weapon script prefabs, are
   moved into that item, so a weapon's own data is in its definition.
 - Only the cosmetics in KEPT_COSMETICS are kept, with Voodoo-Cursed souls, the
-  ones robots wear in TF2's MvM missions and ones code names. Item sets left
-  with no items go too.
+  ones robots wear in TF2's MvM missions and ones code names. Of these, the ones
+  robots wear that aren't in KEPT_COSMETICS get "hidden" "1", so players can't
+  pick them. Item sets left with no items go too.
 - Only the taunts in KEPT_TAUNTS are kept, with ones code names.
 - Weapons with a war paint built in become styles of the stock weapon they're
   painted on, which the loadout offers in its War Paint menu. Ones whose war
@@ -45,7 +46,7 @@ finds before TF2's. This script makes that copy from TF2's schema:
 
 Valve's formatting is kept: the script deletes whole lines, rewrites "prefab"
 lines, turns "attributes" blocks into "static_attrs" lines, inserts the weapon
-script prefabs, appends the "mod_loadout" block and moves whole item
+script prefabs and "hidden" lines, appends the "mod_loadout" block and moves whole item
 definitions into their groups. Weapon items that prefabs
 are moved into are written out again, keeping each line's text. Nothing else
 changes. Afterwards it parses its own output and
@@ -121,15 +122,15 @@ KEEP_SEPARATE = {
 	169,	# Golden Wrench: turns victims to gold
 }
 
-# MvM items players can't pick. Robots are still given them.
-MVM_UNSELECTABLE = [
+# MvM items players can't pick, which get "hidden" "1". Robots are still given them.
+MVM_HIDDEN = [
 	850,	# Deflector
 	1184,	# Gloves of Running Urgently MvM
 	489,	# Power Up Canteen (MvM)
 	30015,	# Battery Canteens
 	30535,	# Kritz Or Treat Canteen
 ]
-MVM_UNSELECTABLE_NAME_PREFIXES = ( 'MvM GateBot ', 'Tour of Duty Badge' )
+MVM_HIDDEN_NAME_PREFIXES = ( 'MvM GateBot ', 'Tour of Duty Badge' )
 
 # Cosmetics are items worn in these slots
 COSMETIC_SLOTS = ( 'head', 'misc' )
@@ -137,6 +138,7 @@ COSMETIC_SLOTS = ( 'head', 'misc' )
 # The cosmetics kept, by their English names, under the classes they were picked for.
 # Every other cosmetic is removed, unless its English name starts with one of
 # KEPT_COSMETIC_NAME_PREFIXES, robots wear it in TF2's MvM missions, or code names it.
+# Ones kept for robots to wear get "hidden" "1", so players can't pick them.
 KEPT_COSMETICS = {
 	'scout': [
 		"Batter's Helmet", "Baseball Bill's Sports Shine", 'Bonk Helm', 'Ye Olde Baker Boy',
@@ -1197,7 +1199,7 @@ def check_stock_items( schema ):
 
 def find_unused_items( schema, kept_names ):
 	# Items the tables above name are kept, whatever they are
-	kept = set( RESKINS ) | { d for ds in RESKINS.values() for d in ds } | set( ALL_CLASS_MELEES ) | set( MVM_UNSELECTABLE ) | KEEP_SEPARATE
+	kept = set( RESKINS ) | { d for ds in RESKINS.values() for d in ds } | set( ALL_CLASS_MELEES ) | set( MVM_HIDDEN ) | KEEP_SEPARATE
 	# Weapons of removed game modes go even when code names them, as the weapon ID name table does
 	return [ d for d in sorted( schema.items ) if schema.items[ d ].get( 'item_class' ) in REMOVED_WEAPON_CLASSES
 		or d in REMOVED_WEAPONS
@@ -1244,17 +1246,18 @@ def build_style_variants( schema, removed ):
 	return variants
 
 
-def build_unselectable( schema, removed ):
-	out = [ d for d in MVM_UNSELECTABLE if d in schema.items ]
+def find_mvm_items( schema ):
+	"""The MvM specific items players can't pick"""
+	out = [ d for d in MVM_HIDDEN if d in schema.items ]
 	for defindex in sorted( schema.items ):
-		if schema.name( defindex ).startswith( MVM_UNSELECTABLE_NAME_PREFIXES ) and defindex not in out:
+		if schema.name( defindex ).startswith( MVM_HIDDEN_NAME_PREFIXES ) and defindex not in out:
 			out.append( defindex )
-	return [ d for d in out if d not in removed ]
+	return out
 
 
-def report_candidates( schema, variants, removed, unselectable ):
+def report_candidates( schema, variants, removed, hidden ):
 	"""Lists weapons with the same stats as another weapon that aren't handled yet"""
-	handled = set( KEEP_SEPARATE ) | set( removed ) | set( unselectable )
+	handled = set( KEEP_SEPARATE ) | set( removed ) | set( hidden )
 	for base, items in variants.items():
 		handled.add( base )
 		handled.update( items )
@@ -1650,8 +1653,9 @@ def text_end( text, start ):
 	return start + len( re.match( r'"[^"]*"|\S+', text[ start: ] ).group( 0 ) )
 
 
-def check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes ):
-	"""Parses the output and makes sure only what was meant to go is gone"""
+def check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes, hidden_items ):
+	"""Parses the output and makes sure only what was meant to go is gone, and that only the
+	hidden items gained "hidden" """
 	trimmed = Schema( parse_keyvalues( output ) )
 	errors = []
 
@@ -1659,7 +1663,8 @@ def check_output( schema, output, kept_items, removed_names, removed_attributes,
 		errors.append( 'Items differ from the ones meant to be kept' )
 	else:
 		for defindex in kept_items:
-			if normalized( schema.items[ defindex ], removed_names ) != normalized( trimmed.items[ defindex ], removed_names ):
+			expected = dict( schema.items[ defindex ], hidden = '1' ) if defindex in hidden_items else schema.items[ defindex ]
+			if normalized( expected, removed_names ) != normalized( trimmed.items[ defindex ], removed_names ):
 				errors.append( 'Item %d %s changed' % ( defindex, schema.name( defindex ) ) )
 
 	# The game requires sets to have items
@@ -1711,7 +1716,7 @@ def check_output( schema, output, kept_items, removed_names, removed_attributes,
 		sys.exit( 'The trimmed schema is wrong:\n  ' + '\n  '.join( errors[ :50 ] ) )
 
 
-def build_mod_block( schema, variants, unselectable, newline ):
+def build_mod_block( schema, variants, newline ):
 	lines = [
 		'\t"mod_loadout"',
 		'\t{',
@@ -1729,15 +1734,6 @@ def build_mod_block( schema, variants, unselectable, newline ):
 		for variant in variants[ base ]:
 			lines.append( '\t\t\t\t"%d"\t"1"\t// %s' % ( variant, schema.name( variant ) ) )
 		lines.append( '\t\t\t}' )
-	lines += [
-		'\t\t}',
-		'',
-		'\t\t// MvM specific items players can\'t pick. MvM robots are still given them.',
-		'\t\t"unselectable"',
-		'\t\t{',
-	]
-	for defindex in unselectable:
-		lines.append( '\t\t\t"%d"\t"1"\t// %s' % ( defindex, schema.name( defindex ) ) )
 	lines += [ '\t\t}', '\t}' ]
 	return newline.join( lines ) + newline
 
@@ -1763,7 +1759,6 @@ def main():
 	removed = find_reissued( schema, os.path.join( args.tf, 'resource', 'tf_english.txt' ) )
 	replaced_war_paints = [ d for d in find_replaced_war_paint_weapons( schema, read_paintkits( args.tf ) ) if d not in removed ]
 	variants = build_style_variants( schema, set( removed ) | set( replaced_war_paints ) )
-	unselectable = build_unselectable( schema, set( removed ) )
 
 	# Names the game code or the mod's scripts look up are kept
 	output_dir = os.path.dirname( os.path.abspath( args.output ) )
@@ -1774,12 +1769,19 @@ def main():
 		os.path.join( game_dir, 'scripts', 'talker' ) } )
 	unused = find_unused_items( schema, code_strings | game_strings )
 	english = english_names( schema, os.path.join( args.tf, 'resource', 'tf_english.txt' ) )
-	removed_cosmetics = find_removed_unlisted( schema, english, ( code_strings | game_strings | find_tf2_population_strings( args.tf ) ) - NOT_ITEM_NAMES,
+	population_strings = find_tf2_population_strings( args.tf ) - NOT_ITEM_NAMES
+	removed_cosmetics = find_removed_unlisted( schema, english, ( code_strings | game_strings ) - NOT_ITEM_NAMES | population_strings,
 		'cosmetic', is_cosmetic, KEPT_COSMETICS, 'KEPT_COSMETICS', KEPT_COSMETIC_NAME_PREFIXES )
 	removed_taunts = find_removed_unlisted( schema, english, ( code_strings | game_strings ) - NOT_ITEM_NAMES, 'taunt', is_taunt, KEPT_TAUNTS, 'KEPT_TAUNTS' )
 	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics ) | set( removed_taunts ) | set( replaced_war_paints )
 	removed_names = { schema.name( d ) for d in removed_items }
-	unselectable = [ d for d in unselectable if d not in removed_items ]
+
+	# MvM specific items, and cosmetics kept only for MvM robots to wear, are hidden so players
+	# can't pick them
+	unlisted_cosmetics = find_removed_unlisted( schema, english, set(), 'cosmetic', is_cosmetic, KEPT_COSMETICS, 'KEPT_COSMETICS', KEPT_COSMETIC_NAME_PREFIXES )
+	robot_cosmetics = [ d for d in unlisted_cosmetics if schema.name( d ) in population_strings ]
+	hidden_items = sorted( d for d in set( find_mvm_items( schema ) ) | set( robot_cosmetics )
+		if d not in removed_items and schema.items[ d ].get( 'hidden' ) != '1' )
 
 	# Item sets left with no items go, along with the keys naming them
 	item_sets = schema.root.find( 'item_sets' )
@@ -2010,8 +2012,17 @@ def main():
 				sys.exit( 'Can\'t make attribute "%s" float-stored' % name.value )
 			attribute_edits.append( ( stored.end - 2, stored.end - 1, '0' ) )
 
-	# Edits to the source text: the cuts, the "prefab" lines and the attribute moves
-	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ] + prefab_edits + attribute_edits
+	# A "hidden" line after the "name" line of each hidden item
+	hidden_edits = []
+	for defindex in hidden_items:
+		name = schema.item_nodes[ defindex ].find( 'name' )
+		if name is None:
+			sys.exit( 'Item %d has no "name" to put "hidden" after' % defindex )
+		line_end = text.index( '\n', name.end ) + 1
+		hidden_edits.append( ( line_end, line_end, '\t\t\t"hidden"\t"1"%s' % newline ) )
+
+	# Edits to the source text: the cuts, the "prefab" lines, the attribute moves and the "hidden" lines
+	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ] + prefab_edits + attribute_edits + hidden_edits
 	edits.sort( key = lambda edit: ( edit[ 0 ], edit[ 1 ] ) )
 	for ( _, end ), ( start, _ ) in zip( [ e[ :2 ] for e in edits ], [ e[ :2 ] for e in edits[ 1: ] ] ):
 		if start < end:
@@ -2029,7 +2040,7 @@ def main():
 
 	end_of_schema = output.rfind( '}' )	# The closing brace of "items_game"
 	insert_at = output.rfind( '\n', 0, end_of_schema ) + 1
-	output = output[ :insert_at ] + build_mod_block( schema, variants, unselectable, newline ) + output[ insert_at: ]
+	output = output[ :insert_at ] + build_mod_block( schema, variants, newline ) + output[ insert_at: ]
 
 	if not output.endswith( newline ):
 		output += newline
@@ -2044,7 +2055,7 @@ def main():
 	if order != sorted( order, key = lambda d: groups[ d ] ):
 		sys.exit( 'The items aren\'t in their groups' )
 
-	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes )
+	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes, hidden_items )
 
 	os.makedirs( os.path.dirname( args.output ), exist_ok = True )
 	with open( args.output, 'w', encoding = 'utf-8', newline = '' ) as f:
@@ -2057,10 +2068,10 @@ def main():
 	print( 'Items: ' + ', '.join( '%d %s' % ( list( groups.values() ).count( i ), name ) for i, name in enumerate( ITEM_GROUPS ) ) )
 	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d (%d unused)' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ), len( unused_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
-	print( 'Unselectable MvM items: %d' % len( unselectable ) )
+	print( 'Hidden MvM items: %d, of them robot cosmetics: %d' % ( len( hidden_items ), len( set( hidden_items ) & set( robot_cosmetics ) ) ) )
 	print( 'Weapon script prefabs: %d, for %d weapon items' % ( len( weapon_data ), len( weapon_items ) ) )
 	print( 'Prefabs moved into the one weapon using them: %d' % len( moved_prefabs ) )
-	report_candidates( schema, variants, sorted( removed_items ), unselectable )
+	report_candidates( schema, variants, sorted( removed_items ), hidden_items )
 	print( 'Lines: %d -> %d' % ( text.count( '\n' ), output.count( '\n' ) ) )
 	print( 'Wrote ' + args.output )
 

@@ -14113,6 +14113,7 @@
 		"850"
 		{
 			"name"			"Deflector"
+			"hidden"	"1"
 			"prefab"		"weapon_minigun weapon_script_tf_weapon_minigun"
 			"baseitem"		"0"
 			"item_name"		"#TF_Minigun_Deflector"
@@ -15578,6 +15579,7 @@
 		{
 			"prefab"	"weapon_script_tf_weapon_fists"
 			"name"	"Gloves of Running Urgently MvM"
+			"hidden"	"1"
 			"item_class"	"tf_weapon_fists"
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Gloves"
@@ -18922,6 +18924,7 @@
 		"49"	
 		{
 			"name"	"Football Helmet"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"loadondemand" "1"
 			"capabilities"
@@ -19196,6 +19199,7 @@
 		"99"
 		{
 			"name"	"Tyrant's Helm"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"loadondemand" "1"
 			"capabilities"
@@ -20164,6 +20168,7 @@
 		"252"
 		{
 			"name"	"Dr's Dapper Topper"
+			"hidden"	"1"
 			"loadondemand"	"1"
 			"item_class"	"tf_wearable"
 			"capabilities"
@@ -20642,6 +20647,7 @@
 		"287"
 		{
 			"name"	"Spine-Chilling Skull"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"capabilities"
 			{
@@ -20752,6 +20758,7 @@
 		"314"
 		{
 			"name"	"Larrikin Robin"
+			"hidden"	"1"
 			"loadondemand"	"1"
 			"item_class"	"tf_wearable"
 			"show_in_armory"	"1"
@@ -21022,6 +21029,7 @@
 		"340"
 		{
 			"name"	"Defiant Spartan"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"capabilities"
 			{
@@ -21161,6 +21169,7 @@
 		"359"
 		{
 			"name"	"Demo Kabuto"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"loadondemand" "1"
 			"show_in_armory"	"1"
@@ -21189,6 +21198,7 @@
 		"378"
 		{
 			"name"	"The Team Captain"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"loadondemand" "1"
 			"show_in_armory"	"1"
@@ -21570,6 +21580,7 @@
 		"403"
 		{
 			"name"	"Sultan's Ceremonial"
+			"hidden"	"1"
 			"loadondemand"	"1"
 			"item_class"	"tf_wearable"
 			"show_in_armory"	"1"
@@ -21649,6 +21660,7 @@
 		"435"
 		{
 			"name"	"Traffic Cone"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"loadondemand" "1"
 			"show_in_armory"	"1"
@@ -21729,6 +21741,7 @@
 		"451"
 		{
 			"name"	"Bonk Boy"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"capabilities"
 			{
@@ -22614,6 +22627,7 @@
 		"634"
 		{
 			"name"	"Point and Shoot"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"item_name"	"#TF_TrnHat"
 			"item_description"	"#TF_TrnHat_Desc"
@@ -22647,6 +22661,7 @@
 		"635"
 		{
 			"name"	"War Head"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"loadondemand" "1"
 			"show_in_armory"	"1"
@@ -22729,6 +22744,7 @@
 		"647"
 		{
 			"name"	"The All-Father"
+			"hidden"	"1"
 			"item_class"	"tf_wearable"
 			"capabilities"
 			{
@@ -22860,10 +22876,10 @@
 			}
 		}
 
-
 		"702"
 		{
 			"name"	"The Warsworn Helmet"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"capabilities"
 			{
@@ -22905,7 +22921,6 @@
 			}
 			"mouse_pressed_sound" 	"ui/item_helmet_pickup.wav"
 		}
-
 
 		"707"
 		{
@@ -23609,6 +23624,7 @@
 		"840"
 		{
 			"name"	"The U-clank-a"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"capabilities"
 			{
@@ -23669,6 +23685,7 @@
 		"858"
 		{
 			"name"	"The Hanger-On Hood"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"item_name"	"#TF_Henchboy_Hat"
 			"item_description"	"#TF_Henchboy_Hat_Desc"
@@ -23705,6 +23722,7 @@
 		"859"
 		{
 			"name"	"The Flight of the Monarch"
+			"hidden"	"1"
 			"prefab"	"misc"
 			"item_type_name"		"#TF_Wearable_Wings"
 			"item_name"	"#TF_Henchboy_Wings"
@@ -23740,6 +23758,7 @@
 		"875"
 		{
 			"name"	"The Menpo"
+			"hidden"	"1"
 			"prefab"	"misc"
 			"capabilities"
 			{
@@ -24435,6 +24454,7 @@
 		"1057"
 		{
 			"name"	"MvM GateBot Light Scout"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"item_name"	"#TF_GateBot_Light"
 			"item_description"	"#TF_GateBot_Light_Desc"
@@ -24470,6 +24490,7 @@
 		"1058"
 		{
 			"name"	"MvM GateBot Light Pyro"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"item_name"	"#TF_GateBot_Light"
 			"item_description"	"#TF_GateBot_Light_Desc"
@@ -24505,6 +24526,7 @@
 		"1060"
 		{
 			"name"	"MvM GateBot Light Heavy"
+			"hidden"	"1"
 			"prefab"	"misc"		
 			"item_name"	"#TF_GateBot_Light"
 			"item_description"	"#TF_GateBot_Light_Desc"
@@ -24540,6 +24562,7 @@
 		"1061"
 		{
 			"name"	"MvM GateBot Light Demoman"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"item_name"	"#TF_GateBot_Light"
 			"item_description"	"#TF_GateBot_Light_Desc"
@@ -24575,6 +24598,7 @@
 		"1062"
 		{
 			"name"	"MvM GateBot Light Sniper"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"item_name"	"#TF_GateBot_Light"
 			"item_description"	"#TF_GateBot_Light_Desc"
@@ -24610,6 +24634,7 @@
 		"1063"
 		{
 			"name"	"MvM GateBot Light Soldier"
+			"hidden"	"1"
 			"prefab"	"hat"
 			"item_name"	"#TF_GateBot_Light"
 			"item_description"	"#TF_GateBot_Light_Desc"
@@ -24749,6 +24774,7 @@
 		"30026"
 		{
 			"name"		"Full Metal Drill Hat"
+			"hidden"	"1"
 			"prefab"		"hat"
 			"capabilities"
 			{
@@ -24770,6 +24796,7 @@
 		"30027"
 		{
 			"name"		"The Bolt Boy"
+			"hidden"	"1"
 			"prefab"		"misc"
 			"capabilities"
 			{
@@ -24812,6 +24839,7 @@
 		"30049"
 		{
 			"name"		"The Tungsten Toque"
+			"hidden"	"1"
 			"prefab"		"hat"
 			"capabilities"
 			{
@@ -33491,6 +33519,7 @@
 		"489"
 		{
 			"name"	"Power Up Canteen (MvM)"
+			"hidden"	"1"
 			"prefab"	"powerup_bottle"
 			"static_attrs"
 			{
@@ -35276,6 +35305,7 @@
 		"30015"
 		{
 			"name"		"Battery Canteens"
+			"hidden"	"1"
 			"prefab"		"powerup_bottle"
 			"item_name"		"#TF_robo_all_mvm_canteen"
 			"item_description"		"#TF_robo_all_mvm_canteen_Desc"
@@ -35285,6 +35315,7 @@
 		"30535"
 		{
 			"name"		"Kritz Or Treat Canteen"
+			"hidden"	"1"
 			"prefab"		"halloween2014 powerup_bottle"
 			"item_name"		"#TF_kritz_or_treat_canteen"
 			"item_description"		"#TF_kritz_or_treat_canteen_Desc"
@@ -44187,22 +44218,6 @@
 				"933"	"1"	// The Ap-Sap
 				"1102"	"1"	// The Snack Attack
 			}
-		}
-
-		// MvM specific items players can't pick. MvM robots are still given them.
-		"unselectable"
-		{
-			"850"	"1"	// Deflector
-			"1184"	"1"	// Gloves of Running Urgently MvM
-			"489"	"1"	// Power Up Canteen (MvM)
-			"30015"	"1"	// Battery Canteens
-			"30535"	"1"	// Kritz Or Treat Canteen
-			"1057"	"1"	// MvM GateBot Light Scout
-			"1058"	"1"	// MvM GateBot Light Pyro
-			"1060"	"1"	// MvM GateBot Light Heavy
-			"1061"	"1"	// MvM GateBot Light Demoman
-			"1062"	"1"	// MvM GateBot Light Sniper
-			"1063"	"1"	// MvM GateBot Light Soldier
 		}
 	}
 }
