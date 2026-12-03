@@ -103,6 +103,7 @@ public:
 
 	virtual void	RocketTouch( CBaseEntity *pOther );
 	virtual void	Explode( trace_t *pTrace, CBaseEntity *pOther );
+	Vector			GetSplashLoSOrigin( const trace_t *pTrace ) const;
 	void			CheckForStunOnImpact( CTFPlayer* pTarget );
 	int				GetStunLevel( void );
 
