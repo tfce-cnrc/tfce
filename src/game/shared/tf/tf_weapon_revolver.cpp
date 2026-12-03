@@ -205,28 +205,6 @@ float CTFRevolver::GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const
 	return BaseClass::GetFirstShotAccuracyCooldown( nBulletsPerShot );
 }
 
-#ifdef CLIENT_DLL
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFRevolver::GetWeaponCrosshairScale( float &flScale )
-{
-	C_TFPlayer* pTFPlayer = ToTFPlayer( GetOwner() );
-	if ( !pTFPlayer )
-		return;
-
-	if ( CanHeadshot() )
-	{
-		float curtime = pTFPlayer->GetFinalPredictedTime() + ( gpGlobals->interpolation_amount * TICK_INTERVAL );
-		flScale = RemapValClamped( GetFirstShotAccuracyRecovery( curtime, 1 ), 0.f, 1.f, 2.5f, 0.75f );
-	}
-	else
-	{
-		BaseClass::GetWeaponCrosshairScale( flScale );
-	}
-}
-#endif
-
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
