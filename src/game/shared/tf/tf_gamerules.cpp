@@ -4033,6 +4033,10 @@ void CTFRadiusDamageInfo::CalculateFalloff( void )
 	}
 }
 
+#ifdef GAME_DLL
+ConVar tf_radiusdamage_los_debug( "tf_radiusdamage_los_debug", "0", FCVAR_CHEAT, "Draw the line of sight checks performed for radius damage." );
+#endif
+
 //-----------------------------------------------------------------------------
 // Purpose: Attempt to apply the radius damage to the specified entity
 //-----------------------------------------------------------------------------
@@ -4064,11 +4068,43 @@ int CTFRadiusDamageInfo::ApplyToEntity( CBaseEntity *pEntity )
 		UTIL_TraceLine( vecSrc, vecSpot, MASK_RADIUS_DAMAGE, &filterSelf, &tr );
 	}
 
+#ifdef GAME_DLL
+	bool bDebugLoS = tf_radiusdamage_los_debug.GetBool();
+	if ( bDebugLoS )
+	{
+		NDebugOverlay::Line( tr.startpos, tr.endpos, 255, 0, 0, true, 3.f );
+	}
+#endif
+
 	// If we don't trace the whole way to the target, and we didn't hit the target entity, we're blocked
 	if ( tr.fraction != 1.f && tr.m_pEnt != pEntity )
 	{
-		// Don't let projectiles block damage
-		return 0;
+		// Explosions resting against geometry can have their view of a target blocked by small obstructions
+		// (e.g. stair edges, corners) despite visually reaching them, so retry from a secondary origin if one is set.
+		if ( tr.startsolid || m_vecLoSSrc == vecSrc )
+			return 0;
+
+		trace_t trAlt;
+		UTIL_TraceLine( m_vecLoSSrc, vecSpot, MASK_RADIUS_DAMAGE, &filter, &trAlt );
+
+		bool bAltBlocked = trAlt.startsolid || ( trAlt.fraction != 1.f && trAlt.m_pEnt != pEntity );
+
+#ifdef GAME_DLL
+		if ( bDebugLoS )
+		{
+			NDebugOverlay::Line( vecSrc, m_vecLoSSrc, 0, 128, 255, true, 3.f );
+			if ( bAltBlocked )
+				NDebugOverlay::Line( trAlt.startpos, trAlt.endpos, 128, 0, 0, true, 3.f );
+			else
+				NDebugOverlay::Line( trAlt.startpos, trAlt.endpos, 0, 255, 0, true, 3.f );
+		}
+#endif
+
+		if ( bAltBlocked )
+			return 0;
+
+		// Later code relies on the trace reaching the target (e.g. distance to non-player entities)
+		tr = trAlt;
 	}
 
 	// Adjust the damage - apply falloff.

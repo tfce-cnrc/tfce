@@ -252,6 +252,9 @@ int CTFBaseRocket::DrawModel( int flags )
 //
 #else
 
+ConVar tf_rocket_splash_los_offset( "tf_rocket_splash_los_offset", "15", FCVAR_NONE, "Distance from a rocket's explosion to the secondary origin used for splash damage line of sight checks. 0 disables the secondary check.", true, 0.f, false, 0.f );
+ConVar tf_rocket_splash_los_normal_weight( "tf_rocket_splash_los_normal_weight", "0.5", FCVAR_NONE, "Direction of the secondary splash line of sight origin: 0 = back along the rocket's trajectory, 1 = along the hit surface's normal.", true, 0.f, true, 1.f );
+
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
@@ -415,7 +418,51 @@ void CTFBaseRocket::Destroy( bool bBlinkOut, bool bBreakRocket )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Secondary origin for splash damage line of sight checks, offset from
+//			the explosion back along the rocket's trajectory and the hit surface's
+//			normal. Splash damage is still measured from the explosion itself.
+//-----------------------------------------------------------------------------
+Vector CTFBaseRocket::GetSplashLoSOrigin( const trace_t *pTrace ) const
+{
+	const Vector &vecOrigin = GetAbsOrigin();
+
+	float flOffset = tf_rocket_splash_los_offset.GetFloat();
+	if ( flOffset <= 0.f )
+		return vecOrigin;
+
+	Vector vecBack = -GetAbsVelocity();
+	if ( VectorNormalize( vecBack ) < 1.f )
+	{
+		vecBack = -m_vInitialVelocity.Get();
+		if ( VectorNormalize( vecBack ) < 1.f )
+		{
+			AngleVectors( GetAbsAngles(), &vecBack );
+			vecBack = -vecBack;
+		}
+	}
+
+	Vector vecDir = vecBack;
+	if ( pTrace && pTrace->fraction != 1.f )
+	{
+		float flNormalWeight = tf_rocket_splash_los_normal_weight.GetFloat();
+		vecDir = ( vecBack * ( 1.f - flNormalWeight ) ) + ( pTrace->plane.normal * flNormalWeight );
+		if ( VectorNormalize( vecDir ) < 0.001f )
+			vecDir = pTrace->plane.normal;
+	}
+
+	// Don't let the secondary origin pass through geometry, and keep it from resting against it.
+	trace_t tr;
+	CTraceFilterWorldAndPropsOnly filter;
+	UTIL_TraceLine( vecOrigin, vecOrigin + ( vecDir * flOffset ), MASK_SHOT, &filter, &tr );
+	if ( tr.startsolid )
+		return vecOrigin;
+
+	float flDist = Max( 0.f, ( flOffset * tr.fraction ) - ( tr.fraction != 1.f ? 1.f : 0.f ) );
+	return vecOrigin + ( vecDir * flDist );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
 //-----------------------------------------------------------------------------
 void CTFBaseRocket::Explode( trace_t *pTrace, CBaseEntity *pOther )
 {
@@ -523,6 +570,7 @@ void CTFBaseRocket::Explode( trace_t *pTrace, CBaseEntity *pOther )
 
 		CTakeDamageInfo info( this, pAttacker, GetOriginalLauncher(), vec3_origin, vecOrigin, GetDamage(), GetDamageType(), GetDamageCustom() );
 		CTFRadiusDamageInfo radiusinfo( &info, vecOrigin, flRadius, nullptr, TF_ROCKET_RADIUS_FOR_RJS, GetDamageForceScale() );
+		radiusinfo.m_vecLoSSrc = GetSplashLoSOrigin( pTrace );
 		TFGameRules()->RadiusDamage( radiusinfo );
 
 		if ( hFireworksTarget && !hFireworksTarget->IsAlive() )
