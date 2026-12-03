@@ -82,6 +82,9 @@ public:
 	bool HasLastShotCritical( void ) override;
 
 	virtual float GetWeaponSpread( void );
+#ifdef CLIENT_DLL
+	void	GetWeaponCrosshairScale( float &flScale ) override;
+#endif
 	virtual void  GetCustomProjectileModel( CAttribute_String *attrCustomProjModel );
 	virtual float GetProjectileSpeed( void ) { return 0.0f; }
 	virtual float GetProjectileGravity( void ) { return 0.f; }

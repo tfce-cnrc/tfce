@@ -859,6 +859,36 @@ void CTFWeaponBaseGun::PlayWeaponShootSound( void )
 	}
 }
 
+#ifdef CLIENT_DLL
+//-----------------------------------------------------------------------------
+// Purpose: The crosshair of a gun firing single bullets grows and shrinks with
+//			the spread of its next shot
+//-----------------------------------------------------------------------------
+void CTFWeaponBaseGun::GetWeaponCrosshairScale( float &flScale )
+{
+	BaseClass::GetWeaponCrosshairScale( flScale );
+
+	C_TFPlayer *pTFPlayer = ToTFPlayer( GetOwner() );
+	if ( !pTFPlayer || GetWeaponProjectileType() != TF_PROJECTILE_BULLET || GetWeaponSpread() <= 0.f )
+		return;
+
+	int nBulletsPerShot = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nBulletsPerShot;
+	CALL_ATTRIB_HOOK_FLOAT( nBulletsPerShot, mult_bullets_per_shot );
+	if ( nBulletsPerShot != 1 )
+		return;
+
+	// No first shot accuracy bonus to regain
+	float flRestingVariance = GetFirstShotSpreadVariance();
+	if ( flRestingVariance >= TF_WEAPON_SPREAD_VARIANCE )
+		return;
+
+	// Resting size once the bonus is fully regained, and larger in proportion to the spread until then
+	float flTime = pTFPlayer->GetFinalPredictedTime() + ( gpGlobals->interpolation_amount * TICK_INTERVAL );
+	float flVariance = GetFirstBulletSpreadVariance( flTime, nBulletsPerShot );
+	flScale = RemapValClamped( flVariance, flRestingVariance, TF_WEAPON_SPREAD_VARIANCE, TF_WEAPON_CROSSHAIR_SCALE_RESTING, TF_WEAPON_CROSSHAIR_SCALE_SPREAD );
+}
+#endif
+
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
