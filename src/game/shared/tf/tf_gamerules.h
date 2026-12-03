@@ -224,6 +224,7 @@ public:
 		flFalloff = 0;
 		m_flForceScale = flForceScaleIn;
 		m_pEntityTarget = nullptr;
+		m_vecLoSSrc = vecSrcIn;
 
 		CalculateFalloff();
 	}
@@ -240,6 +241,7 @@ public:
 	float			flRJRadius;	// Radius to use to calculate RJ, to maintain RJs when damage/radius changes on a RL
 	float			m_flForceScale;
 	CBaseEntity		*m_pEntityTarget;		// Target being direct hit if any
+	Vector			m_vecLoSSrc;			// Secondary line of sight origin, tried when vecSrc is blocked. Equal to vecSrc when unused.
 private:
 	// These are used during the application of the RadiusDamage 
 	float			flFalloff;
