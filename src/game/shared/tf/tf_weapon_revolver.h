@@ -58,9 +58,7 @@ public:
 	const char*			GetEffectLabelText( void );
 	float				GetProgress( void ) { return 0.f; }
 
-#ifdef CLIENT_DLL
-	void	GetWeaponCrosshairScale( float &flScale ) override;
-#else
+#ifndef CLIENT_DLL
 	void	Detach() override;
 	float	GetProjectileDamage( void ) override;
 #endif

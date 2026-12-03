@@ -44,6 +44,9 @@
 #endif // GAME_DLL
 
 constexpr int MAX_TRACER_NAME		= 128;
+constexpr float TF_WEAPON_SPREAD_VARIANCE	= 0.5f;	// Bullet spread variance without the first shot accuracy bonus
+constexpr float TF_WEAPON_CROSSHAIR_SCALE_RESTING	= 1.0f;	// Crosshair scale of a single bullet gun with the first shot accuracy bonus
+constexpr float TF_WEAPON_CROSSHAIR_SCALE_SPREAD	= 2.5f;	// Crosshair scale of a single bullet gun without it
 
 class CTFPlayer;
 class CBaseObject;
@@ -381,6 +384,10 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 	float GetFirstShotAccuracyRecovery( float flTime, int nBulletsPerShot ) const;
 	// Time after a shot by which the first shot accuracy bonus is fully regained.
 	virtual float GetFirstShotAccuracyCooldown( int nBulletsPerShot ) const { return nBulletsPerShot > 1 ? 0.25f : 1.25f; }
+	// Spread variance of the first bullet of a shot fired at flTime, from 0 (perfectly accurate) to TF_WEAPON_SPREAD_VARIANCE.
+	float GetFirstBulletSpreadVariance( float flTime, int nBulletsPerShot ) const;
+	// Spread variance of the first bullet once the first shot accuracy bonus is fully regained.
+	float GetFirstShotSpreadVariance( void ) const;
 
 	// Sound.
 	bool PlayEmptySound();

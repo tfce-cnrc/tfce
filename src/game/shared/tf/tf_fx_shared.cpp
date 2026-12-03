@@ -309,21 +309,8 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 	float flSpreadJitter = tf_weaponspreads_jitter.GetFloat();
 
 	// Default spread variance, and the variance of the first bullet after the first shot accuracy bonus.
-	const float flDefaultVariance = 0.5f;
-	float flFirstBulletVariance = flDefaultVariance;
-	if ( pWpn )
-	{
-		float flRecovery = pWpn->GetFirstShotAccuracyRecovery( gpGlobals->curtime, nBulletsPerShot );
-		if ( flRecovery > 0.f )
-		{
-			float flMult = 0.f;
-
-			// By default, all guns have perfect accuracy on the first shot (unless this attribute is present).
-			CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWpn, flMult, mult_spread_scale_first_shot );
-
-			flFirstBulletVariance = Lerp( flRecovery, flDefaultVariance, flMult );
-		}
-	}
+	const float flDefaultVariance = TF_WEAPON_SPREAD_VARIANCE;
+	float flFirstBulletVariance = pWpn ? pWpn->GetFirstBulletSpreadVariance( gpGlobals->curtime, nBulletsPerShot ) : flDefaultVariance;
 
 	// Uniformly discrete random spread: generate the whole pattern up front.
 	Vector2D vecUniformSpread[TF_SPREAD_PATTERN_MAX_POINTS];

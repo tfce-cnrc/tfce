@@ -1946,6 +1946,31 @@ float CTFWeaponBase::GetFirstShotAccuracyRecovery( float flTime, int nBulletsPer
 	return RemapValClamped( flTimeSinceLastShot, flRecoveryStart, flCooldown, 0.f, 1.f );
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: All guns have perfect accuracy on the first shot by default, unless
+//			the first shot spread attribute is present. The bonus applies in
+//			proportion to how much of it has been regained.
+//-----------------------------------------------------------------------------
+float CTFWeaponBase::GetFirstBulletSpreadVariance( float flTime, int nBulletsPerShot ) const
+{
+	float flVariance = TF_WEAPON_SPREAD_VARIANCE;
+
+	float flRecovery = GetFirstShotAccuracyRecovery( flTime, nBulletsPerShot );
+	if ( flRecovery > 0.f )
+	{
+		flVariance = Lerp( flRecovery, flVariance, GetFirstShotSpreadVariance() );
+	}
+
+	return flVariance;
+}
+
+float CTFWeaponBase::GetFirstShotSpreadVariance( void ) const
+{
+	float flFirstShotMult = 0.f;
+	CALL_ATTRIB_HOOK_FLOAT( flFirstShotMult, mult_spread_scale_first_shot );
+	return flFirstShotMult;
+}
+
 float CTFWeaponBase::ApplyFireDelay( float flDelay ) const
 {
 	float flDelayMult = 1.0f;
