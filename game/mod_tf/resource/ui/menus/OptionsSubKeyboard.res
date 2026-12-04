@@ -73,34 +73,4 @@
 		"sound_depressed"		"UI/buttonclick.wav"
 		"sound_released"		"UI/buttonclickrelease.wav"
 	}
-	"FastSwitch"
-	{
-		"ControlName"		"CTFCvarCheckButton"
-		"fieldName"		"FastSwitch"
-		"xpos"		"c135"
-		"ypos"		"160"
-		"zpos"		"1"
-		"wide"		"170"
-		"tall"		"20"
-		"visible"		"1"
-		"enabled"		"1"
-		"labelText"		"#TF_Options_FastSwitch"
-		"textAlignment"		"west"
-		"cvar_name"		"hud_fastswitch"
-	}
-	"DevConsole"
-	{
-		"ControlName"		"CTFCvarCheckButton"
-		"fieldName"		"DevConsole"
-		"xpos"		"c135"
-		"ypos"		"184"
-		"zpos"		"1"
-		"wide"		"170"
-		"tall"		"20"
-		"visible"		"1"
-		"enabled"		"1"
-		"labelText"		"#TF_Options_DevConsole"
-		"textAlignment"		"west"
-		"cvar_name"		"con_enable"
-	}
 }
