@@ -402,6 +402,8 @@ CTFOptionsTab::CTFOptionsTab( Panel *pParent, const char *pszName, const char *p
 	: BaseClass( pParent, pszName )
 {
 	m_strResFile = pszResFile;
+	m_bDataLoaded = false;
+	m_bRereading = false;
 	SetProportional( true );
 }
 
@@ -415,14 +417,35 @@ void CTFOptionsTab::ApplySchemeSettings( IScheme *pScheme )
 	}
 
 	TFOptions_HookCvarControls( this, this );
+
+	// Reloading the layout empties the dropdowns (hud_reloadscheme, or a
+	// resolution change on Apply). Read the values back next frame, once
+	// subclasses have refilled their controls.
+	if ( m_bDataLoaded )
+	{
+		PostMessage( this, new KeyValues( "RereadData" ) );
+	}
+}
+
+void CTFOptionsTab::OnRereadData()
+{
+	m_bRereading = true;
+	OnResetData();
+	m_bRereading = false;
 }
 
 void CTFOptionsTab::OnResetData()
 {
+	m_bDataLoaded = true;
+
 	TFOptions_ResetCvarControls( this );
 	UpdateSliderValueLabels();
 
-	// Remember slider cvars as they were when the page opened
+	// Remember slider cvars as they were when the page opened. A reread
+	// keeps them, so Cancel still puts back what the page opened with.
+	if ( m_bRereading )
+		return;
+
 	m_vecSavedSliderCvars.Purge();
 	ForEachCvarControl( this, [this]( Panel *pPanel )
 	{
