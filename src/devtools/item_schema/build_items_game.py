@@ -29,6 +29,11 @@ finds before TF2's. This script makes that copy from TF2's schema:
   ones robots wear in TF2's MvM missions and ones code names. Of these, the ones
   robots wear that aren't in KEPT_COSMETICS get "hidden" "1", so players can't
   pick them. Item sets left with no items go too.
+- The single-class versions of each cosmetic in MERGED_CLASS_COSMETICS, like
+  the Voodoo-Cursed Scout Soul, are merged into that all-class cosmetic. It
+  gains a "model_player_per_class" block with each version's model, and an
+  "equip_regions_per_class" block with the equip regions a version had beyond
+  its own. The versions are removed.
 - Only the taunts in KEPT_TAUNTS are kept, with ones code names.
 - Weapons with a war paint built in become styles of the stock weapon they're
   painted on, which the loadout offers in its War Paint menu. Ones whose war
@@ -269,6 +274,14 @@ KEPT_COSMETICS = {
 	],
 }
 KEPT_COSMETIC_NAME_PREFIXES = ( 'Voodoo-Cursed ', )
+
+# All-class cosmetics, by name, that replace the single-class versions using the given prefab.
+# Each class wears its version's model and keeps the equip regions it had beyond the
+# all-class cosmetic's own. Any "armory_remap" to the all-class cosmetic goes, as nothing
+# is left to remap.
+MERGED_CLASS_COSMETICS = {
+	'Voodoo-Cursed Soul (Armory)': 'zombie',	# The Voodoo-Cursed Souls
+}
 
 # The taunts kept, by their English names without "Taunt:", under the classes they were picked for.
 # Every other taunt is removed, unless code names it.
@@ -933,6 +946,70 @@ def is_cosmetic( schema, defindex ):
 
 def is_taunt( schema, defindex ):
 	return schema.items[ defindex ].get( 'item_slot' ) == 'taunt'
+
+
+def equip_regions( item ):
+	"""An item's equip regions. Like the game, "equip_regions" wins over "equip_region"."""
+	regions = item.get( 'equip_regions' )
+	if isinstance( regions, dict ):
+		return list( regions )
+	region = item.get( 'equip_region' )
+	return [ region ] if isinstance( region, str ) else []
+
+
+def find_class_cosmetic_merges( schema ):
+	"""Each all-class cosmetic in MERGED_CLASS_COSMETICS by defindex, with the single-class
+	versions it replaces by class"""
+	merges = {}
+	for name, prefab in MERGED_CLASS_COSMETICS.items():
+		targets = [ d for d in schema.items if schema.name( d ) == name ]
+		if len( targets ) != 1:
+			sys.exit( 'MERGED_CLASS_COSMETICS names "%s", which isn\'t exactly one item' % name )
+		target = targets[ 0 ]
+		versions = {}
+		for defindex in sorted( schema.items ):
+			prefabs = schema.item_nodes[ defindex ].find( 'prefab' )
+			if defindex == target or prefabs is None or prefab not in prefabs.value.split():
+				continue
+			classes = list( schema.classes( defindex ) )
+			if len( classes ) != 1 or classes[ 0 ] not in PLAYER_CLASSES or classes[ 0 ] in versions:
+				sys.exit( 'Item %d %s isn\'t the only version of "%s" for one class' % ( defindex, schema.name( defindex ), name ) )
+			if not schema.items[ defindex ].get( 'model_player' ):
+				sys.exit( 'Item %d %s has no model to merge into "%s"' % ( defindex, schema.name( defindex ), name ) )
+			versions[ classes[ 0 ] ] = defindex
+		if not versions:
+			sys.exit( 'No single-class versions of "%s" use the prefab %s' % ( name, prefab ) )
+		merges[ target ] = { c: versions[ c ] for c in PLAYER_CLASSES if c in versions }
+	return merges
+
+
+def merged_class_blocks( schema, target, versions ):
+	"""The blocks an all-class cosmetic gains from its single-class versions"""
+	own = { r.lower() for r in equip_regions( schema.items[ target ] ) }
+	models = { c: schema.items[ d ][ 'model_player' ] for c, d in versions.items() }
+	regions = {}
+	for player_class, defindex in versions.items():
+		extra = [ r for r in equip_regions( schema.items[ defindex ] ) if r.lower() not in own ]
+		if extra:
+			regions[ player_class ] = { r: '1' for r in extra }
+	out = { 'model_player_per_class': models }
+	if regions:
+		out[ 'equip_regions_per_class' ] = regions
+	return out
+
+
+def write_merged_class_blocks( blocks, newline ):
+	lines = []
+	def write( values, depth ):
+		for key, value in values.items():
+			if isinstance( value, dict ):
+				lines.extend( [ '\t' * depth + '"%s"' % key, '\t' * depth + '{' ] )
+				write( value, depth + 1 )
+				lines.append( '\t' * depth + '}' )
+			else:
+				lines.append( '\t' * depth + '"%s"\t"%s"' % ( key, value ) )
+	write( blocks, 3 )
+	return ''.join( line + newline for line in lines )
 
 
 def find_removed_unlisted( schema, english, kept_names, kind, is_kind, kept_table, table_name, kept_prefixes = () ):
@@ -1653,9 +1730,9 @@ def text_end( text, start ):
 	return start + len( re.match( r'"[^"]*"|\S+', text[ start: ] ).group( 0 ) )
 
 
-def check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes, hidden_items ):
-	"""Parses the output and makes sure only what was meant to go is gone, and that only the
-	hidden items gained "hidden" """
+def check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes, hidden_items, changed_items ):
+	"""Parses the output and makes sure only what was meant to go is gone, that only the
+	hidden items gained "hidden", and that changed_items, by defindex, are as given"""
 	trimmed = Schema( parse_keyvalues( output ) )
 	errors = []
 
@@ -1663,7 +1740,9 @@ def check_output( schema, output, kept_items, removed_names, removed_attributes,
 		errors.append( 'Items differ from the ones meant to be kept' )
 	else:
 		for defindex in kept_items:
-			expected = dict( schema.items[ defindex ], hidden = '1' ) if defindex in hidden_items else schema.items[ defindex ]
+			expected = changed_items.get( defindex, schema.items[ defindex ] )
+			if defindex in hidden_items:
+				expected = dict( expected, hidden = '1' )
 			if normalized( expected, removed_names ) != normalized( trimmed.items[ defindex ], removed_names ):
 				errors.append( 'Item %d %s changed' % ( defindex, schema.name( defindex ) ) )
 
@@ -1773,7 +1852,12 @@ def main():
 	removed_cosmetics = find_removed_unlisted( schema, english, ( code_strings | game_strings ) - NOT_ITEM_NAMES | population_strings,
 		'cosmetic', is_cosmetic, KEPT_COSMETICS, 'KEPT_COSMETICS', KEPT_COSMETIC_NAME_PREFIXES )
 	removed_taunts = find_removed_unlisted( schema, english, ( code_strings | game_strings ) - NOT_ITEM_NAMES, 'taunt', is_taunt, KEPT_TAUNTS, 'KEPT_TAUNTS' )
-	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics ) | set( removed_taunts ) | set( replaced_war_paints )
+	merges = find_class_cosmetic_merges( schema )
+	merged_versions = { d for versions in merges.values() for d in versions.values() }
+	removed_items = set( removed ) | set( unused ) | set( removed_cosmetics ) | set( removed_taunts ) | set( replaced_war_paints ) | merged_versions
+	merge_targets = { d for d in merges if d not in removed_items }
+	if len( merge_targets ) != len( merges ):
+		sys.exit( 'An all-class cosmetic in MERGED_CLASS_COSMETICS is removed' )
 	removed_names = { schema.name( d ) for d in removed_items }
 
 	# MvM specific items, and cosmetics kept only for MvM robots to wear, are hidden so players
@@ -1847,6 +1931,13 @@ def main():
 	default_item = schema.items_node.find( 'default' )
 	if default_item is not None:
 		strip_item_keys( cutter, schema, default_item, {}, removed_names )
+
+	# "armory_remap" lines naming an all-class cosmetic that its versions were merged into
+	merged_names = { schema.name( d ) for d in merges }
+	for node in kept_prefabs + [ schema.item_nodes[ d ] for d in kept_items ]:
+		remap = node.find( 'armory_remap' )
+		if remap is not None and not remap.is_block() and remap.value in merged_names:
+			cutter.mark( remap )
 
 	item_sets = schema.root.find( 'item_sets' )
 	for item_set in ( item_sets.children if item_sets is not None else [] ):
@@ -2012,6 +2103,24 @@ def main():
 				sys.exit( 'Can\'t make attribute "%s" float-stored' % name.value )
 			attribute_edits.append( ( stored.end - 2, stored.end - 1, '0' ) )
 
+	# The blocks each all-class cosmetic gains from its merged single-class versions, before its
+	# closing brace. What the game is meant to see of it, and of any item that remapped to it, is
+	# checked below.
+	merge_edits = []
+	changed_items = {}
+	for target, versions in merges.items():
+		node = schema.item_nodes[ target ]
+		blocks = merged_class_blocks( schema, target, versions )
+		if any( node.find( key ) is not None for key in blocks ):
+			sys.exit( 'Item %d %s already has a block to merge into' % ( target, schema.name( target ) ) )
+		closing_line = text.rfind( '\n', 0, node.end - 1 ) + 1
+		merge_edits.append( ( closing_line, closing_line, write_merged_class_blocks( blocks, newline ) ) )
+		changed_items[ target ] = dict( schema.items[ target ], **blocks )
+	for defindex in kept_items:
+		item = changed_items.get( defindex, schema.items[ defindex ] )
+		if item.get( 'armory_remap' ) in merged_names:
+			changed_items[ defindex ] = { k: v for k, v in item.items() if k != 'armory_remap' }
+
 	# A "hidden" line after the "name" line of each hidden item
 	hidden_edits = []
 	for defindex in hidden_items:
@@ -2021,8 +2130,9 @@ def main():
 		line_end = text.index( '\n', name.end ) + 1
 		hidden_edits.append( ( line_end, line_end, '\t\t\t"hidden"\t"1"%s' % newline ) )
 
-	# Edits to the source text: the cuts, the "prefab" lines, the attribute moves and the "hidden" lines
-	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ] + prefab_edits + attribute_edits + hidden_edits
+	# Edits to the source text: the cuts, the "prefab" lines, the attribute moves, the "hidden" lines and
+	# the merged cosmetics' blocks
+	edits = [ ( start, end, '' ) for start, end in cutter.spans( text, schema.root ) ] + prefab_edits + attribute_edits + hidden_edits + merge_edits
 	edits.sort( key = lambda edit: ( edit[ 0 ], edit[ 1 ] ) )
 	for ( _, end ), ( start, _ ) in zip( [ e[ :2 ] for e in edits ], [ e[ :2 ] for e in edits[ 1: ] ] ):
 		if start < end:
@@ -2055,7 +2165,7 @@ def main():
 	if order != sorted( order, key = lambda d: groups[ d ] ):
 		sys.exit( 'The items aren\'t in their groups' )
 
-	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes, hidden_items )
+	check_output( schema, output, kept_items, removed_names, removed_attributes, scripts, weapon_data, weapon_classes, hidden_items, changed_items )
 
 	os.makedirs( os.path.dirname( args.output ), exist_ok = True )
 	with open( args.output, 'w', encoding = 'utf-8', newline = '' ) as f:
@@ -2065,6 +2175,8 @@ def main():
 	print( 'Removed unused items: %d, cosmetics not kept: %d, taunts not kept: %d' % ( len( unused ), len( set( removed_cosmetics ) - set( unused ) - set( removed ) ),
 		len( set( removed_taunts ) - set( unused ) - set( removed ) ) ) )
 	print( 'Removed weapons whose war paint has a Mk.II: %d' % len( replaced_war_paints ) )
+	for target, versions in merges.items():
+		print( 'Merged into %d %s: %s' % ( target, schema.name( target ), ', '.join( '%d %s' % ( d, schema.name( d ) ) for d in versions.values() ) ) )
 	print( 'Items: ' + ', '.join( '%d %s' % ( list( groups.values() ).count( i ), name ) for i, name in enumerate( ITEM_GROUPS ) ) )
 	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d (%d unused)' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ), len( unused_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )

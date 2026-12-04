@@ -485,6 +485,8 @@ void CTFItemDefinition::InternalInitialize()
 		m_iLoadoutSlots[i] = LOADOUT_POSITION_INVALID;
 		m_pszPlayerDisplayModel[i] = nullptr;
 		m_pszPlayerDisplayModelAlt[i] = nullptr;
+		m_unEquipRegionMaskPerClass[i] = 0;
+		m_unEquipRegionConflictMaskPerClass[i] = 0;
 	}
 
 	m_pTauntData = nullptr;
@@ -647,6 +649,50 @@ bool CTFItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString> 
 #ifdef CLIENT_DLL
 	m_bHasDetailedIcon = pKVInitValues->GetBool( "has_detailed_icon" );
 #endif // CLIENT_DLL
+
+	SCHEMA_INIT_SUBSTEP( InitEquipRegionsPerClass( pKVInitValues, pVecErrors ) );
+
+	return SCHEMA_INIT_SUCCESS();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Sets each class's equip regions: the item's own, plus the ones an
+//			"equip_regions_per_class" block lists for that class, as
+//			"<class>" { "<region>" "1" }
+//-----------------------------------------------------------------------------
+bool CTFItemDefinition::InitEquipRegionsPerClass( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors )
+{
+	for ( int i = 0; i < LOADOUT_COUNT; i++ )
+	{
+		m_unEquipRegionMaskPerClass[i] = GetEquipRegionMask();
+		m_unEquipRegionConflictMaskPerClass[i] = GetEquipRegionConflictMask();
+	}
+
+	KeyValues *pKVPerClass = pKVItem ? pKVItem->FindKey( "equip_regions_per_class" ) : nullptr;
+	if ( !pKVPerClass )
+		return SCHEMA_INIT_SUCCESS();
+
+	for ( KeyValues *pKVClass = pKVPerClass->GetFirstSubKey(); pKVClass; pKVClass = pKVClass->GetNextKey() )
+	{
+		const int iClass = StringFieldToInt( pKVClass->GetName(), GetItemSchema()->GetClassUsabilityStrings() );
+		SCHEMA_INIT_CHECK(
+			iClass >= 0 && iClass < LOADOUT_COUNT,
+			"Item definition %s: \"equip_regions_per_class\" names unknown class \"%s\"", GetDefinitionName(), pKVClass->GetName() );
+		if ( iClass < 0 || iClass >= LOADOUT_COUNT )
+			continue;
+
+		for ( KeyValues *pKVRegion = pKVClass->GetFirstSubKey(); pKVRegion; pKVRegion = pKVRegion->GetNextKey() )
+		{
+			const char *pszRegionName = pKVRegion->GetName();
+			const equip_region_mask_t unConflictMask = GetItemSchema()->GetEquipRegionMaskByName( pszRegionName );
+			SCHEMA_INIT_CHECK(
+				unConflictMask != 0,
+				"Item definition %s: Unable to find equip region mask for region named \"%s\"", GetDefinitionName(), pszRegionName );
+
+			m_unEquipRegionMaskPerClass[iClass] |= GetItemSchema()->GetEquipRegionBitMaskByName( pszRegionName );
+			m_unEquipRegionConflictMaskPerClass[iClass] |= unConflictMask;
+		}
+	}
 
 	return SCHEMA_INIT_SUCCESS();
 }
