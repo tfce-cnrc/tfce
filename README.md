@@ -25,7 +25,7 @@ Inside the cloned directory, navigate to `src`, run:
 ./buildmeson
 ```
 
-This builds all the projects inside the Steam Runtime 3 (Sniper) SDK container and copies the binaries into `game`. Pass `debug` for an unoptimized build; the default is `release`. Build files are kept under `src/_meson_`, one directory per configuration.
+This builds all the projects inside the Steam Runtime 3 (Sniper) SDK container and copies the binaries into `game`. Pass `debug` for an unoptimized build, or `release-lite` for an optimized build without debug info; the default is `release`. Build files are kept under `src/_meson_`, one directory per configuration.
 
 You can then, in the root of the cloned directory, you can navigate to `game` and run your mod by launching the build launcher for your mod project, eg:
 ```bash

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the game binaries with Meson inside the Steam Runtime 3 (Sniper) SDK.
-# Usage: ./buildmeson [debug|release]
+# Usage: ./buildmeson [debug|release|release-lite]
 
 set -euo pipefail
 
@@ -11,8 +11,8 @@ source sdk_container
 run_in_sniper "$@"
 
 mode="${1:-release}"
-if [[ "$mode" != "release" && "$mode" != "debug" ]]; then
-    echo "Usage: $0 [debug|release]"
+if [[ "$mode" != "release" && "$mode" != "release-lite" && "$mode" != "debug" ]]; then
+    echo "Usage: $0 [debug|release|release-lite]"
     exit 1
 fi
 
@@ -31,7 +31,7 @@ sed 's|/my_mod/src|.|g' "$build_dir/compile_commands.json" > compile_commands.js
 # Copy binaries into the game directory. --only-changed skips binaries whose
 # installed copy is newer, so the stripped copies made below survive until a
 # relink. Because it only compares timestamps, it would also keep the other
-# configuration's binaries after switching between debug and release, so the
+# configuration's binaries after switching between configurations, so the
 # last installed configuration is recorded and a switch reinstalls everything.
 install_stamp="_meson_/installed_config"
 install_args=(--no-rebuild)
@@ -73,8 +73,9 @@ if [[ "$mode" == "release" ]]; then
         objcopy --strip-debug --add-gnu-debuglink="$installed.debug" "$original" "$installed"
     done
 else
-    # Debug binaries keep their debug info, so .debug files left by a release
-    # build would only describe binaries that are no longer installed.
+    # Debug binaries keep their debug info and release-lite binaries have none,
+    # so .debug files left by a release build would only describe binaries that
+    # are no longer installed.
     rm -f -- "$game_bin/client.so.debug" "$game_bin/server.so.debug"
 fi
 
