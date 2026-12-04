@@ -32,6 +32,7 @@ public:
 	~CTFScriptOptionsTab();
 
 	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
+	void	PerformLayout() OVERRIDE;
 
 protected:
 	// The description isn't owned by the tab
@@ -67,6 +68,8 @@ private:
 	CPanelAnimationVarAliasType( int, m_iControlH, "control_h", "0", "proportional_int" );
 	CPanelAnimationVarAliasType( int, m_iSliderW, "slider_w", "0", "proportional_int" );
 	CPanelAnimationVarAliasType( int, m_iSliderH, "slider_h", "0", "proportional_int" );
+	// Room left between the bottom of the list and the page's footer
+	CPanelAnimationVarAliasType( int, m_iFooterGap, "footer_gap", "5", "proportional_int" );
 };
 
 #endif // TF_SCRIPT_OPTIONS_H
