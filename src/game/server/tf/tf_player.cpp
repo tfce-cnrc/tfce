@@ -182,8 +182,8 @@ ConVar tf_damageforcescale_other( "tf_damageforcescale_other", "6.0", FCVAR_CHEA
 ConVar tf_damageforcescale_self_soldier_rj( "tf_damageforcescale_self_soldier_rj", "10.0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 ConVar tf_damageforcescale_self_soldier_badrj( "tf_damageforcescale_self_soldier_badrj", "5.0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 ConVar tf_damageforcescale_pyro_jump( "tf_damageforcescale_pyro_jump", "8.5", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
-ConVar tf_damagescale_self_soldier( "tf_damagescale_self_soldier", "0.60", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
-
+ConVar tf_damagescale_self_soldier( "tf_damagescale_self_soldier", "0.50", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
+ConVar tf_damagescale_self_demoman( "tf_damagescale_self_demoman", "0.80", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 
 ConVar tf_damage_range( "tf_damage_range", "0.5", FCVAR_DEVELOPMENTONLY );
 ConVar tf_damage_multiplier_blue( "tf_damage_multiplier_blue", "1.0", FCVAR_CHEAT, "All incoming damage to a blue player is multiplied by this value" );
@@ -8131,9 +8131,6 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 
 	m_iHealthBefore = GetHealth();
 
-	bool bIsSoldierRocketJumping = ( IsPlayerClass( TF_CLASS_SOLDIER ) && (pAttacker == this) && !(GetFlags() & FL_ONGROUND) && !(GetFlags() & FL_INWATER)) && (inputInfo.GetDamageType() & DMG_BLAST);
-	bool bIsDemomanPipeJumping = ( IsPlayerClass( TF_CLASS_DEMOMAN) && (pAttacker == this) && !(GetFlags() & FL_ONGROUND) && !(GetFlags() & FL_INWATER)) && (inputInfo.GetDamageType() & DMG_BLAST);
-	
 	if ( bDebug )
 	{
 		Warning( "%s taking damage from %s, via %s. Damage: %.2f\n", GetDebugName(), info.GetInflictor() ? info.GetInflictor()->GetDebugName() : "Unknown Inflictor", pAttacker ? pAttacker->GetDebugName() : "Unknown Attacker", info.GetDamage() );
@@ -8282,28 +8279,47 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 	// keep track of amount of damage last sustained
 	m_lastDamageAmount = info.GetDamage();
 	m_LastDamageType = info.GetDamageType();
-	
-	if ( bIsSoldierRocketJumping || bIsDemomanPipeJumping )
+
+	// Self-damage
+	bool bMetBlastJumpingCondition =
+		!(GetFlags() & FL_ONGROUND) &&
+		!(GetFlags() & FL_INWATER) &&
+		(inputInfo.GetDamageType() & DMG_BLAST);
+	bool bIsBlastJumping = false;
+	if ( pAttacker == this )
 	{
 		int nJumpType = 0;
 
-		// If this is our own rocket, scale down the damage if we're rocket jumping
-		if ( bIsSoldierRocketJumping ) 
-		{
-			float flDamage = info.GetDamage() * tf_damagescale_self_soldier.GetFloat();
-			info.SetDamage( flDamage );
+		bIsBlastJumping = bMetBlastJumpingCondition;
 
-			if ( m_iHealthBefore - flDamage > 0 )
+		if ( IsPlayerClass( TF_CLASS_SOLDIER ) )
+		{
+			if ( inputInfo.GetDamageType() & DMG_BLAST )
+			{
+				float flDamage = info.GetDamage() * tf_damagescale_self_soldier.GetFloat();
+				info.SetDamage( flDamage );
+			}
+
+			if ( bIsBlastJumping )
 			{
 				nJumpType = TF_PLAYER_ROCKET_JUMPED;
 			}
 		}
-		else if ( bIsDemomanPipeJumping )
+		else if ( IsPlayerClass( TF_CLASS_DEMOMAN ) )
 		{
-			nJumpType = TF_PLAYER_STICKY_JUMPED;
+			if ( inputInfo.GetDamageType() & DMG_BLAST )
+			{
+				float flDamage = info.GetDamage() * tf_damagescale_self_demoman.GetFloat();
+				info.SetDamage( flDamage );
+			}
+
+			if ( bIsBlastJumping )
+			{
+				nJumpType = TF_PLAYER_STICKY_JUMPED;
+			}
 		}
 
-		if ( nJumpType )
+		if ( nJumpType != 0 )
 		{
 			bool bPlaySound = false;
 			if ( pWeapon )
@@ -8930,30 +8946,13 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 		}
 	}
 
-	// Add humilation Obituary here for throwable hits
-	//if ( info.GetDamageCustom() == TF_DMG_CUSTOM_THROWABLE )
-	//{
-	//	bool bDisguised = m_Shared.InCond( TF_COND_DISGUISED ) && (m_Shared.GetDisguiseTeam() == pTFAttacker->GetTeamNumber());
-
-	//	if( m_iHealth <= 0 )
-	//	{
-	//		info.SetDamageCustom( TF_DMG_CUSTOM_THROWABLE_KILL );
-	//	}
-
-	//	if ( m_iHealth <= 0 || !bDisguised )
-	//	{
-	//		TFGameRules()->DeathNotice( this, info, "throwable_hit" );
-	//	}
-	//}
-
 	// Let attacker react to the damage they dealt
 	if ( pTFAttacker )
 	{
 		pTFAttacker->OnDealtDamage( this, info );
 	}
 
-	bool bIsPyroDetonateJumping = ( IsPlayerClass( TF_CLASS_PYRO ) && pAttacker == this && !(GetFlags() & FL_ONGROUND) && !(GetFlags() & FL_INWATER));
-	if ( bIsDemomanPipeJumping || bIsSoldierRocketJumping || bIsPyroDetonateJumping )
+	if ( bIsBlastJumping )
 	{
 		// Are we being healed by any QuickFix medics?
 		for ( int i = 0; i < m_Shared.m_nNumHealers; i++ )
@@ -8966,16 +8965,6 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 			auto *pMedigun = dynamic_cast< CWeaponMedigun* >( pMedic->GetActiveTFWeapon() );
 			if ( pMedigun && pMedigun->GetMedigunType() == MEDIGUN_QUICKFIX )
 			{
-// 				Vector vecDir = vec3_origin;
-// 				if ( info.GetInflictor() )
-// 				{
-// 					vecDir = info.GetInflictor()->WorldSpaceCenter() - Vector ( 0.0f, 0.0f, 10.0f ) - WorldSpaceCenter();
-// 					info.GetInflictor()->AdjustDamageDirection( info, vecDir, this );
-// 					VectorNormalize( vecDir );
-// 				}
-// 				pMedic->RemoveFlag( FL_ONGROUND );
-// 				pMedic->ApplyPushFromDamage( info, vecDir );
-
 				float flForce = GetAbsVelocity().Length();
 				flForce = MIN( flForce, 900.f );
 				Vector vecNewVelocity = GetAbsVelocity();
