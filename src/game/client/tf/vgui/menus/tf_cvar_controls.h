@@ -160,9 +160,15 @@ protected:
 	MESSAGE_FUNC( OnControlModified, "ControlModified" );
 	MESSAGE_FUNC_PTR( OnSliderMovedMessage, "SliderMoved", panel ) { OnSliderMoved( panel ); }
 	MESSAGE_FUNC( OnPageCancelMessage, "PageCancel" ) { OnPageCancel(); }
+	MESSAGE_FUNC( OnRereadData, "RereadData" );
 
 private:
 	CUtlString		m_strResFile;
+
+	// Set once the tab has read its values, so a later scheme re-apply knows
+	// to read them back
+	bool			m_bDataLoaded;
+	bool			m_bRereading;
 
 	struct SSavedCvar
 	{
