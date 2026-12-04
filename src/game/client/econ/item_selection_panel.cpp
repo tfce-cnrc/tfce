@@ -841,7 +841,7 @@ CEquippableItemsForSlotGenerator::CEquippableItemsForSlotGenerator( int iClass, 
 		// differently.
 		CEquippableItemsForSlotGenerator::EItemDisplayType eDisplayType = kSlotDisplay_Normal;
 
-		if ( pItem->GetItemDefinition()->GetEquipRegionMask() & unUsedEquipRegionMask )
+		if ( pItem->GetStaticData()->GetEquipRegionMaskForClass( iClass ) & unUsedEquipRegionMask )
 		{
 			eDisplayType = kSlotDisplay_Disabled_EquipRegionConflict;
 		}
@@ -904,7 +904,7 @@ equip_region_mask_t GenerateEquipRegionConflictMask( int iClass, int iUpToSlot, 
 		if ( !pEquippedItemView )
 			continue;
 
-		unEquippedRegionMask |= pEquippedItemView->GetItemDefinition()->GetEquipRegionConflictMask();
+		unEquippedRegionMask |= pEquippedItemView->GetStaticData()->GetEquipRegionConflictMaskForClass( iClass );
 	}
 
 	return unEquippedRegionMask;
@@ -1072,7 +1072,7 @@ const char *CEquipSlotItemSelectionPanel::GetItemNotSelectableReason( const CEco
 	// Should we gray out this item? This will happen if we're coming from the loadout and we have equip region
 	// conflicts of some kind.
 	const equip_region_mask_t unUsedEquipRegionMask = GenerateEquipRegionConflictMask( m_iClass, CLASS_LOADOUT_POSITION_COUNT, m_iSlot );
-	if ( pItemData->GetEquipRegionMask() & unUsedEquipRegionMask )
+	if ( pItemData->GetEquipRegionMaskForClass( m_iClass ) & unUsedEquipRegionMask )
 		return "#Econ_GreyOutReason_EquipRegionConflict";
 
 	return nullptr;
