@@ -1,4 +1,4 @@
-option('sdk_config', type: 'combo', choices: ['release', 'debug'], value: 'release',
-	description: 'Build configuration, release (optimized) or debug (unoptimized)')
+option('sdk_config', type: 'combo', choices: ['release', 'release-lite', 'debug'], value: 'release',
+	description: 'Build configuration: release (optimized), release-lite (optimized, no debug info) or debug (unoptimized)')
 option('game_dir', type: 'string', value: '',
 	description: 'Game directory that meson install copies binaries into (default: ../game)')
