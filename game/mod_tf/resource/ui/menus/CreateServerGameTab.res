@@ -8,7 +8,8 @@
 		"control_h"		"25"
 		"slider_w"		"500"
 		"slider_h"		"25"
-		"paintbackground"	"0"
+		"paintbackground"	"1"
+		"bgcolor_override"	"46 43 42 255"
 	}
 
 	"PanelListPanel"
