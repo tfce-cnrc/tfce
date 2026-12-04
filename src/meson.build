@@ -5,6 +5,9 @@
 #   meson compile -C _meson_/release
 #   meson install -C _meson_/release    # copies binaries into ../game
 #
+# -Dsdk_config also takes debug, or release-lite for an optimized build without
+# debug info.
+#
 # The compiler and linker flags carry over the ones Valve's VPC generator used.
 # Meson's own defaults are switched off below so the flags stay under this
 # file's control.
@@ -35,16 +38,23 @@ version_script = files('devtools/version_script.linux.txt')
 # Compiler flags
 #
 
-if get_option('sdk_config') == 'release'
+# release-lite is release without debug info.
+sdk_config = get_option('sdk_config')
+if sdk_config == 'debug'
+	opt_args = ['-O0', '-ggdb3', '-fvar-tracking-assignments', '-fno-delete-null-pointer-checks']
+	config_defines = ['-DDEBUG', '-D_DEBUG']
+else
 	opt_args = [
-		'-O2', '-g', '-fno-strict-aliasing', '-ffast-math', '-fno-omit-frame-pointer',
+		'-O2', '-fno-strict-aliasing', '-ffast-math', '-fno-omit-frame-pointer',
 		'-fno-delete-null-pointer-checks', '-ftree-vectorize', '-fpredictive-commoning', '-funswitch-loops',
 	]
+	opt_args += sdk_config == 'release-lite' ? ['-g0'] : ['-g', '-fvar-tracking-assignments']
 	config_defines = ['-DNDEBUG']
-else
-	opt_args = ['-O0', '-ggdb3', '-fno-delete-null-pointer-checks']
-	config_defines = ['-DDEBUG', '-D_DEBUG']
 endif
+
+# The prebuilt static libraries carry their own debug info, so release-lite
+# also has the linker drop it.
+debug_link_args = sdk_config == 'release-lite' ? ['-Wl,--strip-debug'] : []
 
 common_args = [
 	opt_args,
@@ -54,7 +64,7 @@ common_args = [
 	'-Wno-misleading-indentation', '-Wno-unused-but-set-variable', '-Wno-unused-local-typedefs',
 	'-Wno-switch', '-Wno-parentheses', '-Wno-unknown-pragmas', '-Wno-unused-parameter', '-Wno-unused-value',
 	'-Wno-comment', '-Wno-float-equal', '-Werror=return-type', '-Wformat', '-Wformat-security',
-	'-fpch-preprocess', '-fvar-tracking-assignments',
+	'-fpch-preprocess',
 	'-DVPROF_LEVEL=1', '-DGNUC', '-DNO_HOOK_MALLOC', '-D_FILE_OFFSET_BITS=64',
 	'-fPIC', '-pipe', '-fdiagnostics-show-option', # b_colorout adds -fdiagnostics-color=always
 	# Platform defines every project receives. Meson mistakes the two ending
@@ -103,7 +113,7 @@ endforeach
 
 # The optimization flags are also passed when linking, as the VPC build did.
 add_project_link_arguments(
-	opt_args,
+	opt_args, debug_link_args,
 	'-Wl,--build-id', '-Wl,-z,noexecstack',
 	path_wrap_args,
 	'-static-libgcc',
