@@ -180,6 +180,10 @@ public:
 	const char	*GetPlayerDisplayModel( int iClass ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_pszPlayerDisplayModel[iClass]; }
 	virtual const char	*GetPlayerDisplayModelAlt( int iClass = 0 ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_pszPlayerDisplayModelAlt[iClass]; }
 
+	// Equip regions when worn by a class: the item's own, plus any its "equip_regions_per_class" gives that class
+	equip_region_mask_t GetEquipRegionMaskForClass( int iClass ) const			{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_unEquipRegionMaskPerClass[iClass]; }
+	equip_region_mask_t GetEquipRegionConflictMaskForClass( int iClass ) const	{ Assert( iClass >= 0 && iClass < LOADOUT_COUNT ); return m_unEquipRegionConflictMaskPerClass[iClass]; }
+
 	int			GetLoadoutSlot( int iLoadoutClass ) const;
 	bool		IsAWearable() const;
 	bool		IsContentStreamable() const override;
@@ -194,6 +198,7 @@ public:
 
 private:
 	void InternalInitialize();
+	[[nodiscard]] bool InitEquipRegionsPerClass( KeyValues *pKVItem, CUtlVector<CUtlString> *pVecErrors );
 
 	// The load-out slot that this item can be placed into.
 	int				m_iDefaultLoadoutSlot;
@@ -210,6 +215,9 @@ private:
 	// Specifies which class can use this item.
 	CBitVec<LOADOUT_COUNT> m_vbClassUsability;
 	int				m_iLoadoutSlots[LOADOUT_COUNT];		// Slot that each class places the item into.
+
+	equip_region_mask_t m_unEquipRegionMaskPerClass[LOADOUT_COUNT];			// Equip regions each class's copy covers
+	equip_region_mask_t m_unEquipRegionConflictMaskPerClass[LOADOUT_COUNT];	// Equip regions each class's copy blocks
 
 	mutable CUtlVector< uint32 > m_vecValidPaintkitDefs;
 	mutable bool m_bValidPaintkitsGenerated;

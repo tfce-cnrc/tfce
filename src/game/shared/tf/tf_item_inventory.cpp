@@ -808,7 +808,7 @@ bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV, int *pnRejected )
 			if ( !entry.IsStock() )
 			{
 				const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex );
-				const equip_region_mask_t unRegions = pDef ? pDef->GetEquipRegionMask() : 0;
+				const equip_region_mask_t unRegions = pDef ? pDef->GetEquipRegionMaskForClass( iClass ) : 0;
 				if ( unRegions & unUsedRegions )
 				{
 					entry.Reset();
@@ -867,7 +867,7 @@ bool CTFPlayerInventory::EquipSchemaItem( int iClass, int iSlot, item_definition
 		return false;
 
 	const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( unDefIndex );
-	const equip_region_mask_t unRegions = pDef->GetEquipRegionMask();
+	const equip_region_mask_t unRegions = pDef->GetEquipRegionMaskForClass( iClass );
 
 	const int iPreset = m_ActivePreset[iClass];
 	item_definition_index_t *pPresetSlots = m_PresetItems[iPreset][iClass];
@@ -879,7 +879,7 @@ bool CTFPlayerInventory::EquipSchemaItem( int iClass, int iSlot, item_definition
 		// An item can only be equipped once, and the newly equipped item
 		// wins any equip region conflicts.
 		const CTFItemDefinition *pOtherDef = GetItemSchema()->GetTFItemDefinition( pPresetSlots[i] );
-		if ( pPresetSlots[i] == unDefIndex || ( pOtherDef && ( pOtherDef->GetEquipRegionMask() & unRegions ) ) )
+		if ( pPresetSlots[i] == unDefIndex || ( pOtherDef && ( pOtherDef->GetEquipRegionMaskForClass( iClass ) & unRegions ) ) )
 		{
 			pPresetSlots[i] = INVALID_ITEM_DEF_INDEX;
 		}

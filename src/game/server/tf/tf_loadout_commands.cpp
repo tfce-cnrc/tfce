@@ -409,7 +409,7 @@ static bool SetBotLoadoutSlot( CTFBot *pBot, int iClass, int iSlot, const CTFIte
 		// An item can only be equipped once, and equipped items can't share equip regions.
 		// Validation turns an uncustomized stock weapon into a stock entry, which can't conflict.
 		CTFPlayerInventory *pInventory = pBot->Inventory();
-		const equip_region_mask_t unRegions = entry.IsStock() ? 0 : GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex )->GetEquipRegionMask();
+		const equip_region_mask_t unRegions = entry.IsStock() ? 0 : GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex )->GetEquipRegionMaskForClass( iClass );
 		for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT && !entry.IsStock(); i++ )
 		{
 			const SLoadoutEntry &other = pInventory->GetLoadoutEntry( iClass, i );
@@ -417,7 +417,7 @@ static bool SetBotLoadoutSlot( CTFBot *pBot, int iClass, int iSlot, const CTFIte
 				continue;
 
 			const CTFItemDefinition *pOtherDef = GetItemSchema()->GetTFItemDefinition( other.m_unDefIndex );
-			if ( other.m_unDefIndex == entry.m_unDefIndex || ( pOtherDef->GetEquipRegionMask() & unRegions ) )
+			if ( other.m_unDefIndex == entry.m_unDefIndex || ( pOtherDef->GetEquipRegionMaskForClass( iClass ) & unRegions ) )
 			{
 				char szOtherName[256];
 				Warning( "Item %d (%s) conflicts with item %d (%s) in %s/%s of \"%s\". Clear that slot first.\n",

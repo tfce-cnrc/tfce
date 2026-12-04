@@ -4405,7 +4405,7 @@ void CTFBot::RandomizeCosmetics( void )
 			const SLoadoutEntry &entry = pInventory->GetLoadoutEntry( iClass, iSlot );
 			if ( !IsMiscSlot( iSlot ) && !entry.IsStock() )
 			{
-				unUsedRegions |= GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex )->GetEquipRegionMask();
+				unUsedRegions |= GetItemSchema()->GetTFItemDefinition( entry.m_unDefIndex )->GetEquipRegionMaskForClass( iClass );
 			}
 		}
 
@@ -4419,7 +4419,7 @@ void CTFBot::RandomizeCosmetics( void )
 				CUtlVector< const CTFItemDefinition * > vecAvailable;
 				for ( const CTFItemDefinition *pDef : vecCosmetics[iClass] )
 				{
-					if ( !( pDef->GetEquipRegionMask() & unUsedRegions ) && !vecWorn.HasElement( pDef ) )
+					if ( !( pDef->GetEquipRegionMaskForClass( iClass ) & unUsedRegions ) && !vecWorn.HasElement( pDef ) )
 					{
 						vecAvailable.AddToTail( pDef );
 					}
@@ -4431,7 +4431,7 @@ void CTFBot::RandomizeCosmetics( void )
 					entry.m_unDefIndex = pDef->GetDefinitionIndex();
 					if ( TF_ValidateLoadoutEntry( iClass, iSlot, entry ) )
 					{
-						unUsedRegions |= pDef->GetEquipRegionMask();
+						unUsedRegions |= pDef->GetEquipRegionMaskForClass( iClass );
 						vecWorn.AddToTail( pDef );
 					}
 				}
@@ -4954,7 +4954,7 @@ void CTFBot::AddItem( const char* pszItemName )
 		// If we already have an item in that slot, remove it
 		int iClass = GetPlayerClass()->GetClassIndex();
 		int iSlot = pScriptItem->GetStaticData()->GetLoadoutSlot( iClass );
-		equip_region_mask_t unNewItemRegionMask = pScriptItem->GetItemDefinition() ? pScriptItem->GetItemDefinition()->GetEquipRegionConflictMask() : 0;
+		equip_region_mask_t unNewItemRegionMask = pScriptItem->GetStaticData() ? pScriptItem->GetStaticData()->GetEquipRegionConflictMaskForClass( iClass ) : 0;
 
 		if ( IsWearableSlot( iSlot ) )
 		{
@@ -4968,7 +4968,7 @@ void CTFBot::AddItem( const char* pszItemName )
 				equip_region_mask_t unWearableRegionMask = 0;
 				if ( pWearable->GetAttributeContainer()->GetItem() )
 				{
-					unWearableRegionMask = pWearable->GetAttributeContainer()->GetItem()->GetItemDefinition()->GetEquipRegionConflictMask();
+					unWearableRegionMask = pWearable->GetAttributeContainer()->GetItem()->GetStaticData()->GetEquipRegionConflictMaskForClass( iClass );
 				}
 
 				if ( unWearableRegionMask & unNewItemRegionMask )
