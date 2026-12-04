@@ -4137,20 +4137,6 @@ int CTFRadiusDamageInfo::ApplyToEntity( CBaseEntity *pEntity )
 	{
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pWeapon, flAdjustedDamage, mult_dmg_splash_indirect );
 	}
-	
-	// Grenades & Pipebombs do less damage to ourselves.
-	if ( pEntity == dmgInfo->GetAttacker() && pWeapon )
-	{
-		switch( pWeapon->GetWeaponID() )
-		{
-			case TF_WEAPON_PIPEBOMBLAUNCHER :
-			case TF_WEAPON_GRENADELAUNCHER :
-			case TF_WEAPON_CANNON :
-			case TF_WEAPON_STICKBOMB :
-				flAdjustedDamage *= 0.75f;
-				break;
-		}
-	}
 
 	// If we end up doing 0 damage, exit now.
 	if ( flAdjustedDamage <= 0.f )
