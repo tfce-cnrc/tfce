@@ -14,6 +14,56 @@ using namespace vgui;
 #define DEFAULT_OPTIONS_FILE OPTIONS_DIR "/user_default.scr"
 #define OPTIONS_FILE OPTIONS_DIR "/user.scr"
 
+// Options the mod adds to TF's list, as .scr entries
+static const char s_szDevConsoleOption[] =
+	"VERSION 1.0\n"
+	"DESCRIPTION INFO_OPTIONS\n"
+	"{\n"
+	"	\"con_enable\"\n"
+	"	{\n"
+	"		\"#TF_Options_DevConsole\"\n"
+	"		{ BOOL }\n"
+	"		{ \"0\" }\n"
+	"	}\n"
+	"}\n";
+
+//-----------------------------------------------------------------------------
+// Purpose: Add an option from a script, placed before another entry. Does
+//			nothing if the list already has it.
+//-----------------------------------------------------------------------------
+static void AddOptionBefore( CDescription *pDescription, const char *pszScript, const char *pszName, const char *pszBefore )
+{
+	if ( pDescription->FindObject( pszName ) )
+		return;
+
+	const char *pszBuffer = pszScript;
+	if ( !pDescription->ReadFromBuffer( &pszBuffer, true ) )
+		return;
+
+	CScriptObject *pObj = pDescription->FindObject( pszName );
+	CScriptObject *pBefore = pDescription->FindObject( pszBefore );
+	if ( !pObj || !pBefore || pObj == pBefore )
+		return;
+
+	// It went on the end of the list; unlink it and put it before pBefore
+	CScriptObject **ppLink = &pDescription->pObjList;
+	while ( *ppLink && *ppLink != pObj )
+	{
+		ppLink = &( *ppLink )->pNext;
+	}
+	if ( !*ppLink )
+		return;
+	*ppLink = pObj->pNext;
+
+	ppLink = &pDescription->pObjList;
+	while ( *ppLink && *ppLink != pBefore )
+	{
+		ppLink = &( *ppLink )->pNext;
+	}
+	pObj->pNext = *ppLink;
+	*ppLink = pObj;
+}
+
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
@@ -21,6 +71,11 @@ CTFOptionsSubAdvanced::CTFOptionsSubAdvanced( Panel *pParent ) : BaseClass( pPar
 {
 	m_pDescription = new CInfoDescription();
 	m_pDescription->InitFromFile( DEFAULT_OPTIONS_FILE );
+
+	// The developer console goes at the end of Miscellaneous, before the
+	// Demo Support category
+	AddOptionBefore( m_pDescription, s_szDevConsoleOption, "con_enable", "category8" );
+
 	m_pDescription->InitFromFile( OPTIONS_FILE, false );
 	m_pDescription->TransferCurrentValues( nullptr );
 	SetDescription( m_pDescription );
