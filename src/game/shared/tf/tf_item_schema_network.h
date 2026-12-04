@@ -13,6 +13,10 @@
 //			it and reconnects to use it. Clients go back to their local
 //			schema after disconnecting.
 //
+//			The schema is sent as binary KeyValues, the parsed schema file
+//			without its comments and formatting. The schema version is a CRC
+//			of the parsed tree, so it's the same as the text file's.
+//
 //			The header carries a SHA-256 digest of the compressed schema.
 //			Cached schemas are named by that digest and checked against it,
 //			and the schema's version is checked against the header once it
@@ -42,8 +46,11 @@ constexpr int TF_ITEM_SCHEMA_CHUNK_SIZE		= 240;			// Bytes of compressed schema 
 
 constexpr int TF_ITEM_SCHEMA_DIGEST_SIZE		= 32;			// SHA-256
 
+constexpr uint32 TF_ITEM_SCHEMA_FORMAT_BINARY_KV	= 1;			// LZMA compressed binary KeyValues
+
 struct SItemSchemaNetHeader
 {
+	uint32 m_unFormat;									// How the schema is encoded, TF_ITEM_SCHEMA_FORMAT_*
 	uint32 m_unVersion;									// CEconItemSchema::GetVersion() of the server's schema
 	uint32 m_unCompressedSize;							// Size of the LZMA compressed schema
 	uint8 m_rgubDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];	// SHA-256 of the LZMA compressed schema

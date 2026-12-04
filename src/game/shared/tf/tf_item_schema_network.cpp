@@ -166,7 +166,56 @@ struct SItemSchemaTransfer
 static SItemSchemaTransfer s_Transfers[MAX_PLAYERS + 1];
 
 //-----------------------------------------------------------------------------
-// Purpose: Compresses the schema file the server is running
+// Purpose: Converts the schema file to binary KeyValues, checking that it's
+//			still the schema the server is running and that the binary form
+//			parses back to the same schema
+//-----------------------------------------------------------------------------
+static bool SerializeItemSchema( uint32 unVersion, CUtlBuffer &bufBinary, int &nTextSize )
+{
+	CUtlBuffer bufFile;
+	if ( !g_pFullFileSystem->ReadFile( TF_ITEM_SCHEMA_FILE, "GAME", bufFile ) )
+	{
+		Warning( "Unable to read %s to send to clients.\n", TF_ITEM_SCHEMA_FILE );
+		return false;
+	}
+	nTextSize = bufFile.TellPut();
+
+	// Parsed the same way as CEconItemSchema::BInit(). The schema's own copy of the
+	// tree can't be used since initializing the schema modifies it.
+	CUtlBuffer bufText( bufFile.Base(), bufFile.TellPut(), CUtlBuffer::READ_ONLY | CUtlBuffer::TEXT_BUFFER );
+	KeyValues::AutoDelete pKVSchema( new KeyValues( "CEconItemSchema" ) );
+	if ( !pKVSchema->LoadFromBuffer( nullptr, bufText ) )
+	{
+		Warning( "Unable to parse %s to send to clients.\n", TF_ITEM_SCHEMA_FILE );
+		return false;
+	}
+
+	if ( CEconItemSchema::CalculateKeyValuesVersion( pKVSchema ) != unVersion )
+	{
+		Warning( "%s changed since the server loaded it, so it can't be sent to clients.\n", TF_ITEM_SCHEMA_FILE );
+		return false;
+	}
+
+	if ( !pKVSchema->WriteAsBinary( bufBinary ) )
+	{
+		Warning( "Unable to convert %s to send to clients.\n", TF_ITEM_SCHEMA_FILE );
+		return false;
+	}
+
+	// Clients check the version of the schema they parse, so make sure it survives the trip
+	CUtlBuffer bufCheck( bufBinary.Base(), bufBinary.TellPut(), CUtlBuffer::READ_ONLY );
+	KeyValues::AutoDelete pKVCheck( new KeyValues( "CEconItemSchema" ) );
+	if ( !pKVCheck->ReadAsBinary( bufCheck ) || CEconItemSchema::CalculateKeyValuesVersion( pKVCheck ) != unVersion )
+	{
+		Warning( "The binary form of %s doesn't match it, so it can't be sent to clients.\n", TF_ITEM_SCHEMA_FILE );
+		return false;
+	}
+
+	return true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Compresses the schema the server is running
 //-----------------------------------------------------------------------------
 static bool CompressItemSchema( uint32 unVersion )
 {
@@ -176,15 +225,13 @@ static bool CompressItemSchema( uint32 unVersion )
 	s_bCompressedSchemaValid = false;
 	s_bufCompressedSchema.Purge();
 
-	CUtlBuffer bufText;
-	if ( !g_pFullFileSystem->ReadFile( TF_ITEM_SCHEMA_FILE, "GAME", bufText ) )
-	{
-		Warning( "Unable to read %s to send to clients.\n", TF_ITEM_SCHEMA_FILE );
+	CUtlBuffer bufBinary;
+	int nTextSize = 0;
+	if ( !SerializeItemSchema( unVersion, bufBinary, nTextSize ) )
 		return false;
-	}
 
 	unsigned int unCompressedSize = 0;
-	unsigned char *pCompressed = LZMA_Compress( (unsigned char *)bufText.Base(), bufText.TellPut(), &unCompressedSize );
+	unsigned char *pCompressed = LZMA_Compress( (unsigned char *)bufBinary.Base(), bufBinary.TellPut(), &unCompressedSize );
 	if ( !pCompressed )
 	{
 		Warning( "Unable to compress %s to send to clients.\n", TF_ITEM_SCHEMA_FILE );
@@ -196,7 +243,7 @@ static bool CompressItemSchema( uint32 unVersion )
 
 	ComputeItemSchemaDigest( s_bufCompressedSchema.Base(), s_bufCompressedSchema.TellPut(), s_rgubCompressedSchemaDigest );
 
-	DevMsg( "Compressed item schema %08X: %d -> %d bytes\n", unVersion, bufText.TellPut(), s_bufCompressedSchema.TellPut() );
+	DevMsg( "Compressed item schema %08X: %d bytes of text -> %d binary -> %d compressed\n", unVersion, nTextSize, bufBinary.TellPut(), s_bufCompressedSchema.TellPut() );
 
 	s_unCompressedSchemaVersion = unVersion;
 	s_bCompressedSchemaValid = true;
@@ -220,6 +267,7 @@ void TF_CreateItemSchemaStringTable( void )
 		return;
 
 	SItemSchemaNetHeader header;
+	header.m_unFormat = TF_ITEM_SCHEMA_FORMAT_BINARY_KV;
 	header.m_unVersion = unVersion;
 	header.m_unCompressedSize = s_bufCompressedSchema.TellPut();
 	V_memcpy( header.m_rgubDigest, s_rgubCompressedSchemaDigest, sizeof( header.m_rgubDigest ) );
@@ -394,28 +442,29 @@ static const char *s_pszAbortReason = nullptr;
 static ConVar tf_item_schema_always_apply( "tf_item_schema_always_apply", "0", FCVAR_HIDDEN, "Apply the server's item schema even if it matches ours (for testing)." );
 
 //-----------------------------------------------------------------------------
-// Purpose: Item schema in text form, from a server or the local file
+// Purpose: Item schema from a server, in binary KeyValues form, or the local
+//			file, in text form
 //-----------------------------------------------------------------------------
-class CDelayedSchemaData_Text : public IDelayedSchemaData
+class CDelayedSchemaData_Network : public IDelayedSchemaData
 {
 public:
-	CDelayedSchemaData_Text( CUtlBuffer &buf, uint32 unExpectedVersion, bool bFromServer )
-		: m_bufText( 0, 0, CUtlBuffer::TEXT_BUFFER )
+	CDelayedSchemaData_Network( CUtlBuffer &buf, uint32 unExpectedVersion, bool bFromServer )
+		: m_bufSchema( 0, 0, bFromServer ? 0 : CUtlBuffer::TEXT_BUFFER )
 		, m_unExpectedVersion( unExpectedVersion )
 		, m_bFromServer( bFromServer )
 	{
-		m_bufText.Put( buf.Base(), buf.TellPut() );
+		m_bufSchema.Put( buf.Base(), buf.TellPut() );
 	}
 
 	bool InitializeSchema( CEconItemSchema *pItemSchema ) OVERRIDE
 	{
 		if ( !m_bFromServer )
-			return InitializeSchemaInternal( pItemSchema, m_bufText, false, m_unExpectedVersion );
+			return InitializeSchemaInternal( pItemSchema, m_bufSchema, false, m_unExpectedVersion );
 
 		// A server's schema has to be exactly the one it advertised, so a version mismatch is
 		// an error here rather than a warning
 		CUtlVector< CUtlString > vecErrors;
-		bool bSuccess = pItemSchema->BInitTextBuffer( m_bufText, &vecErrors );
+		bool bSuccess = pItemSchema->BInitBinaryBuffer( m_bufSchema, &vecErrors );
 		if ( bSuccess && pItemSchema->GetVersion() != m_unExpectedVersion )
 		{
 			Warning( "The server's item schema is version %08X, but it advertised %08X.\n", pItemSchema->GetVersion(), m_unExpectedVersion );
@@ -445,7 +494,7 @@ public:
 	}
 
 private:
-	CUtlBuffer	m_bufText;
+	CUtlBuffer	m_bufSchema;
 	uint32		m_unExpectedVersion;
 	bool		m_bFromServer;
 };
@@ -491,7 +540,7 @@ static void AbortItemSchemaConnection( const char *pszReasonToken, const char *p
 //			then decompresses it, checking the data is sane first since it
 //			came from a server
 //-----------------------------------------------------------------------------
-static bool DecompressItemSchema( CUtlBuffer &bufCompressed, const SItemSchemaNetHeader &header, CUtlBuffer &bufText )
+static bool DecompressItemSchema( CUtlBuffer &bufCompressed, const SItemSchemaNetHeader &header, CUtlBuffer &bufSchema )
 {
 	const unsigned int unCompressed = bufCompressed.TellPut();
 	if ( unCompressed != header.m_unCompressedSize || unCompressed < sizeof( lzma_header_t ) )
@@ -514,12 +563,12 @@ static bool DecompressItemSchema( CUtlBuffer &bufCompressed, const SItemSchemaNe
 	if ( unActualSize == 0 || unActualSize > TF_ITEM_SCHEMA_MAX_SIZE )
 		return false;
 
-	bufText.Purge();
-	bufText.EnsureCapacity( unActualSize );
-	if ( CLZMA::Uncompress( pCompressed, (unsigned char *)bufText.Base() ) != unActualSize )
+	bufSchema.Purge();
+	bufSchema.EnsureCapacity( unActualSize );
+	if ( CLZMA::Uncompress( pCompressed, (unsigned char *)bufSchema.Base() ) != unActualSize )
 		return false;
 
-	bufText.SeekPut( CUtlBuffer::SEEK_HEAD, unActualSize );
+	bufSchema.SeekPut( CUtlBuffer::SEEK_HEAD, unActualSize );
 	return true;
 }
 
@@ -558,7 +607,7 @@ static void OnServerItemSchemaApplied( void )
 //-----------------------------------------------------------------------------
 // Purpose: Hands a schema to the item system, applying it now if that's safe
 //-----------------------------------------------------------------------------
-static void QueueItemSchema( CUtlBuffer &bufText, uint32 unExpectedVersion, const uint8 *pubServerDigest )
+static void QueueItemSchema( CUtlBuffer &bufSchema, uint32 unExpectedVersion, const uint8 *pubServerDigest )
 {
 	const bool bFromServer = pubServerDigest != nullptr;
 	if ( bFromServer )
@@ -567,7 +616,7 @@ static void QueueItemSchema( CUtlBuffer &bufText, uint32 unExpectedVersion, cons
 	}
 
 	s_bServerSchemaFailed = false;
-	if ( GetItemSchema()->MaybeInitFromBuffer( new CDelayedSchemaData_Text( bufText, unExpectedVersion, bFromServer ) ) )
+	if ( GetItemSchema()->MaybeInitFromBuffer( new CDelayedSchemaData_Network( bufSchema, unExpectedVersion, bFromServer ) ) )
 	{
 		s_bServerSchemaPending = false;
 		TFInventoryManager()->OnItemSchemaChanged();
@@ -618,14 +667,20 @@ static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 		return;
 	}
 
-	CUtlBuffer bufText;
+	if ( header.m_unFormat != TF_ITEM_SCHEMA_FORMAT_BINARY_KV )
+	{
+		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Incompatible", "The server's item schema is in a format from an incompatible version of the game." );
+		return;
+	}
+
+	CUtlBuffer bufSchema;
 
 	// The schema we just downloaded, if it couldn't be cached
 	if ( s_bReconnectedForDownload && ItemSchemaDigestsMatch( header.m_rgubDigest, s_rgubReconnectedDigest )
-		&& s_bufLastDownload.TellPut() > 0 && DecompressItemSchema( s_bufLastDownload, header, bufText ) )
+		&& s_bufLastDownload.TellPut() > 0 && DecompressItemSchema( s_bufLastDownload, header, bufSchema ) )
 	{
 		Msg( "Using the server's item schema (%08X).\n", header.m_unVersion );
-		QueueItemSchema( bufText, header.m_unVersion, header.m_rgubDigest );
+		QueueItemSchema( bufSchema, header.m_unVersion, header.m_rgubDigest );
 		return;
 	}
 
@@ -635,10 +690,10 @@ static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 	CUtlBuffer bufCompressed;
 	if ( g_pFullFileSystem->ReadFile( szCacheFile, "MOD", bufCompressed ) )
 	{
-		if ( DecompressItemSchema( bufCompressed, header, bufText ) )
+		if ( DecompressItemSchema( bufCompressed, header, bufSchema ) )
 		{
 			Msg( "Using the server's item schema (%08X).\n", header.m_unVersion );
-			QueueItemSchema( bufText, header.m_unVersion, header.m_rgubDigest );
+			QueueItemSchema( bufSchema, header.m_unVersion, header.m_rgubDigest );
 			return;
 		}
 
@@ -674,8 +729,8 @@ static void SendItemSchemaAck( uint32 unOffset )
 //-----------------------------------------------------------------------------
 static void FinishItemSchemaDownload( void )
 {
-	CUtlBuffer bufText;
-	if ( !DecompressItemSchema( s_bufDownload, s_DownloadHeader, bufText ) )
+	CUtlBuffer bufSchema;
+	if ( !DecompressItemSchema( s_bufDownload, s_DownloadHeader, bufSchema ) )
 	{
 		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Download", "The item schema downloaded from the server doesn't match the one it advertised." );
 		return;

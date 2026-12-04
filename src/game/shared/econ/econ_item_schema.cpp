@@ -2550,6 +2550,32 @@ bool CEconItemSchema::BInit( const char *fileName, const char *pathID, CUtlVecto
 }
 
 //-----------------------------------------------------------------------------
+// Checks that binary KeyValues only hold the types the text format produces,
+// since the data may come from a server
+//-----------------------------------------------------------------------------
+static bool BBinaryKeyValuesTypesValid( KeyValues *pKV )
+{
+	for ( ; pKV; pKV = pKV->GetNextKey() )
+	{
+		switch ( pKV->GetDataType() )
+		{
+		case KeyValues::TYPE_NONE:
+			if ( !BBinaryKeyValuesTypesValid( pKV->GetFirstSubKey() ) )
+				return false;
+			break;
+		case KeyValues::TYPE_STRING:
+		case KeyValues::TYPE_INT:
+		case KeyValues::TYPE_UINT64:
+		case KeyValues::TYPE_FLOAT:
+			break;
+		default:
+			return false;
+		}
+	}
+	return true;
+}
+
+//-----------------------------------------------------------------------------
 // Initializes the schema, given KV in binary form
 //-----------------------------------------------------------------------------
 bool CEconItemSchema::BInitBinaryBuffer( CUtlBuffer &buffer, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
@@ -2558,6 +2584,15 @@ bool CEconItemSchema::BInitBinaryBuffer( CUtlBuffer &buffer, CUtlVector<CUtlStri
 	m_pKVRawDefinition = new KeyValues( "CEconItemSchema" );
 	if ( m_pKVRawDefinition->ReadAsBinary( buffer ) )
 	{
+		if ( !BBinaryKeyValuesTypesValid( m_pKVRawDefinition ) )
+		{
+			if ( pVecErrors )
+			{
+				pVecErrors->AddToTail( "Unexpected value type in binary keyvalues" );
+			}
+			return false;
+		}
+
 		return BInitSchema( m_pKVRawDefinition, pVecErrors )
 			&& BPostSchemaInit( pVecErrors );
 	}

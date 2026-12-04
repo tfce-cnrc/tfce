@@ -2765,7 +2765,15 @@ bool KeyValues::WriteAsBinary( CUtlBuffer &buffer )
 		{
 		case TYPE_NONE:
 			{
-				dat->m_pSub->WriteAsBinary( buffer );
+				if ( dat->m_pSub )
+				{
+					dat->m_pSub->WriteAsBinary( buffer );
+				}
+				else
+				{
+					// Empty section, just the end marker
+					buffer.PutUnsignedChar( TYPE_NUMTYPES );
+				}
 				break;
 			}
 		case TYPE_STRING:
@@ -2878,6 +2886,14 @@ bool KeyValues::ReadAsBinary( CUtlBuffer &buffer, int nStackDepth )
 		{
 		case TYPE_NONE:
 			{
+				// An empty section is just the end marker, keep it without subkeys
+				const auto *pNextType = (const unsigned char *)buffer.PeekGet( sizeof( unsigned char ), 0 );
+				if ( pNextType && *pNextType == TYPE_NUMTYPES )
+				{
+					buffer.GetUnsignedChar();
+					break;
+				}
+
 				dat->m_pSub = dat->CreateChild("");
 				if ( !dat->m_pSub->ReadAsBinary( buffer, nStackDepth + 1 ) )
 					return false;
