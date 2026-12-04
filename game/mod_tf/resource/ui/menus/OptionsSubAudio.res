@@ -4,7 +4,8 @@
 	{
 		"ControlName"		"EditablePanel"
 		"fieldName"		"OptionsSubAudio"
-		"paintbackground"		"0"
+		"paintbackground"		"1"
+		"bgcolor_override"		"46 43 42 255"
 	}
 	"VolumeHeader"
 	{
