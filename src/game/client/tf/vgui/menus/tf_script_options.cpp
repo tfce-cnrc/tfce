@@ -4,6 +4,7 @@
 #include "tf_script_options.h"
 #include "tf_cvar_controls.h"
 #include "tf_controls.h"
+#include "tf_menu_page.h"
 #include <vgui/IScheme.h>
 #include <vgui_controls/PanelListPanel.h>
 #include <vgui_controls/CheckButton.h>
@@ -57,6 +58,39 @@ void CTFScriptOptionsTab::ApplySchemeSettings( IScheme *pScheme )
 	m_pListPanel->SetFirstColumnWidth( 0 );
 
 	CreateControls();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Keep the list, and its scrollbar, above the page's footer. Where
+//			the tab sits in the page depends on the frame's insets, which
+//			aren't proportional, so the .res can't size it exactly.
+//-----------------------------------------------------------------------------
+void CTFScriptOptionsTab::PerformLayout()
+{
+	BaseClass::PerformLayout();
+
+	CTFMenuPage *pPage = nullptr;
+	for ( Panel *pParent = GetParent(); pParent && !pPage; pParent = pParent->GetParent() )
+	{
+		pPage = dynamic_cast< CTFMenuPage * >( pParent );
+	}
+
+	Panel *pFooter = pPage ? pPage->FindChildByName( "FooterLine" ) : nullptr;
+	if ( !pFooter )
+		return;
+
+	// The list's top edge in the page's coordinates
+	int nListY = m_pListPanel->GetYPos();
+	for ( Panel *pPanel = this; pPanel && pPanel != pPage; pPanel = pPanel->GetParent() )
+	{
+		nListY += pPanel->GetYPos();
+	}
+
+	int nMaxTall = Max( pFooter->GetYPos() - m_iFooterGap - nListY, 0 );
+	if ( m_pListPanel->GetTall() > nMaxTall )
+	{
+		m_pListPanel->SetTall( nMaxTall );
+	}
 }
 
 //-----------------------------------------------------------------------------
