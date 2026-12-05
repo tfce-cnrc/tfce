@@ -11,6 +11,11 @@ Fetch the `upstream` remote. If `upstream/master` diverges, ensure that the loca
 Build game binaries: Run `./src/buildmeson` (optionally `debug`, `release-lite` for an optimized build without debug info, or `release`, the default)
 Debugging with GDB: Use `gdbserver` from the Steam Linux 3.0 (Sniper) runtime via `GAME_DEBUGGER="gdbserver 127.0.0.1:1234" ./game/tfce.sh` and debug via `gdb --eval-command="target remote localhost:1234"`
 
+# Versioning
+`game/tfce/steam.inf` holds the network version. On connect, the engine compares the client's `PatchVersion` string against the server's and rejects mismatches. Increment `PatchVersion` (and keep `ClientVersion`/`ServerVersion` equal to it) for every release, since any client/server code change can desync gameplay even when networked variables are unchanged.
+* Keep it a 4-digit integer. The engine compares the strings with `strncmp` limited to the server string's length, so differing lengths compare wrongly (e.g. `999` vs `1000`) or match by prefix (e.g. `100` vs `1001`).
+* Never use `2000`. It is a magic value that disables both the version check and `sv_pure` whitelists.
+
 # Code Style
 Use tabular indentation.
 
