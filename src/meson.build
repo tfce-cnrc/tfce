@@ -30,7 +30,7 @@ cxx = meson.get_compiler('cpp')
 
 src_root = meson.current_source_dir()
 game_dir = get_option('game_dir') != '' ? get_option('game_dir') : fs.parent(src_root) / 'game'
-mod_bin_dir = game_dir / 'mod_tf' / 'bin' / 'linux64'
+mod_bin_dir = game_dir / 'tfce' / 'bin' / 'linux64'
 game_bin_dir = game_dir / 'bin' / 'linux64'
 version_script = files('devtools/version_script.linux.txt')
 

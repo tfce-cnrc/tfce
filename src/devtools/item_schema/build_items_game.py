@@ -72,7 +72,7 @@ import sys
 
 DEFAULT_TF_DIR = os.path.expanduser( '~/.local/share/Steam/steamapps/common/Team Fortress 2/tf' )
 REPO_ROOT = os.path.normpath( os.path.join( os.path.dirname( os.path.abspath( __file__ ) ), '..', '..', '..' ) )
-DEFAULT_OUTPUT = os.path.join( REPO_ROOT, 'game', 'mod_tf', 'scripts', 'items', 'items_game.txt' )
+DEFAULT_OUTPUT = os.path.join( REPO_ROOT, 'game', 'tfce', 'scripts', 'items', 'items_game.txt' )
 
 WEAPON_SLOTS = ( 'primary', 'secondary', 'melee', 'pda', 'pda2', 'building' )
 
@@ -364,7 +364,7 @@ TRANSLATED_ITEM_CLASSES = {
 # grades (the attribute colors they used are built into the game). The class and
 # loadout slot ranges in game_info are fixed in the game's code, collections
 # were only listed in item tooltips, maps are described by the per-map files
-# in game/mod_tf/maps, and achievements no longer grant items.
+# in game/tfce/maps, and achievements no longer grant items.
 REMOVED_SECTIONS = (
 	'game_info', 'item_collections', 'master_maps_list', 'achievement_rewards',
 	'quest_objective_conditions', 'mvm_tours', 'matchmaking_categories', 'maps', 'war_definitions',
@@ -1841,7 +1841,7 @@ def main():
 
 	# Names the game code or the mod's scripts look up are kept
 	output_dir = os.path.dirname( os.path.abspath( args.output ) )
-	game_dir = os.path.join( REPO_ROOT, 'game', 'mod_tf' )
+	game_dir = os.path.join( REPO_ROOT, 'game', 'tfce' )
 	code_strings = find_code_strings( os.path.join( REPO_ROOT, 'src', 'game' ) )
 	# Voice line criteria naming an item just never match once it's gone, so they don't keep it
 	game_strings = find_game_strings( game_dir, { output_dir, os.path.dirname( DEFAULT_OUTPUT ), os.path.join( game_dir, 'cache' ),

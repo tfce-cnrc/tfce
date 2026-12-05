@@ -29,7 +29,7 @@ This builds all the projects inside the Steam Runtime 3 (Sniper) SDK container a
 
 You can then, in the root of the cloned directory, you can navigate to `game` and run your mod by launching the build launcher for your mod project, eg:
 ```bash
-./mod_tf
+./tfce
 ```
 
 *Mods that are distributed on Steam MUST be built against the Steam Runtime, which the above steps will automatically do for you.*
