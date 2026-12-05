@@ -50,7 +50,7 @@ enum
 static DHANDLE< CTFServerBrowserPage > g_hServerBrowser;
 
 //-----------------------------------------------------------------------------
-// Purpose: The game directory name servers of this mod report, e.g. "mod_tf"
+// Purpose: The game directory name servers of this mod report, e.g. "tfce"
 //-----------------------------------------------------------------------------
 static const char *GetModDirectory()
 {

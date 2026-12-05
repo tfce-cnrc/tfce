@@ -55,7 +55,7 @@ build_id() {
 # contents, so the stripped copy and .debug file are current when both carry
 # the fresh build's ID and the copy is still the stripped one (meson install
 # puts back an unstripped copy whenever the build is newer).
-game_bin="$mod_base_dir/game/mod_tf/bin/linux64"
+game_bin="$mod_base_dir/game/tfce/bin/linux64"
 if [[ "$mode" == "release" ]]; then
     for target in game/client/client.so game/server/server.so; do
         original="$build_dir/$target"

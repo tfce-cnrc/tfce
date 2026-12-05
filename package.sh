@@ -9,4 +9,4 @@ ffmpeg -n \
     -i "${project_root}/assets/${icon_name}.svg" \
     -vf "scale=32:32"
     -rle 0 \
-    "${project_root}/game/mod_tf/${icon_name}_big.tga"
+    "${project_root}/game/tfce/${icon_name}_big.tga"
