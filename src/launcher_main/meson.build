@@ -1,4 +1,4 @@
-# mod_tf_linux64: the mod launcher executable.
+# tfce_linux64: the mod launcher executable.
 
 launcher_sources = files(
 	# launcher_main
@@ -12,12 +12,12 @@ launcher_inc = [
 ]
 
 launcher_args = [
-	'-DEXENAME=mod_tf_linux64',
+	'-DEXENAME=tfce_linux64',
 	'-DMOD_LAUNCHER',
 	'-DMOD_APPID=243750',
 ] + post_define_args
 
-launcher_exe = executable('mod_tf_linux64', launcher_sources,
+launcher_exe = executable('tfce_linux64', launcher_sources,
 	include_directories: launcher_inc,
 	cpp_args: launcher_args,
 	gnu_symbol_visibility: 'hidden',

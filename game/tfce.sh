@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-project_name=mod_tf
+project_name=tfce
 
 script=$(readlink -f -- "$0")
 pushd "$(dirname -- "$script")" > /dev/null
