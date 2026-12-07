@@ -145,9 +145,8 @@ constexpr float ITEM_RESPAWN_TIME	= 10.0f;
 // Damage from a backstab blocked by a shield such as the Razorback, before crits and melee resistance
 constexpr float TF_BLOCKED_BACKSTAB_DAMAGE			= 65.f;
 
-// Scoped sniper rifle shots do full damage up to the start distance, then fall off linearly until the end distance
-constexpr float TF_SNIPERRIFLE_SCOPED_FALLOFF_START	= 1024.f;
-constexpr float TF_SNIPERRIFLE_SCOPED_FALLOFF_END	= 2048.f;
+// Scoped sniper rifle shots do full damage up to the optimal distance
+constexpr float TF_SNIPERRIFLE_FALLOFF_START	= 1536.f;
 
 // Halloween 2013 VO defines for plr_hightower_event
 #define HELLTOWER_TIMER_INTERVAL	( 60 + RandomInt( -30, 30 )	)
@@ -4296,18 +4295,6 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 	bool bDoShortRangeDistanceIncrease = !bCrit || info.GetCritType() == CTakeDamageInfo::CRIT_MINI ;
 	bool bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects && ( bForceCritFalloff || ( !bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI  ) );
 
-	// Sniper rifles never ramp up, and their headshot crits always fall off.
-	// Scoped shots keep full damage up to long range, see TF_SNIPERRIFLE_SCOPED_FALLOFF_START.
-	bool bScopedSniperShot = false;
-	float flScopedSniperFalloff = 0.f;
-	if ( ( bitsDamage & DMG_USEDISTANCEMOD ) && pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
-	{
-		bForceCritFalloff = true;
-		bDoShortRangeDistanceIncrease = false;
-		bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects;
-		bScopedSniperShot = pTFAttacker && pTFAttacker->m_Shared.InCond( TF_COND_ZOOMED );
-	}
-
 	// If we're doing any distance modification, we need to do that first
 	float flRandomDamage = info.GetDamage() * tf_damage_range.GetFloat();
 
@@ -4342,11 +4329,15 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 			flDistance = MAX( 1.0, pRocket->GetFalloffDistance() );
 		}
 
-		if ( bScopedSniperShot )
+		// Sniper rifles never ramp up, and have longer falloff.
+		if ( pWeapon && WeaponID_IsSniperRifle( pWeapon->GetWeaponID() ) )
 		{
-			flScopedSniperFalloff = RemapValClamped( flDistance, TF_SNIPERRIFLE_SCOPED_FALLOFF_START, TF_SNIPERRIFLE_SCOPED_FALLOFF_END, 0.f, 1.f );
+			bForceCritFalloff = true;
+			bDoShortRangeDistanceIncrease = false;
+			bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects;
+			flOptimalDistance = TF_SNIPERRIFLE_FALLOFF_START;
 		}
-			
+
 		float flCenter = RemapValClamped( flDistance / flOptimalDistance, 0.0, 2.0, 1.0, 0.0 );
 		if ( ( flCenter > 0.5 && bDoShortRangeDistanceIncrease ) || flCenter <= 0.5 )
 		{
@@ -4384,11 +4375,6 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 	{
 		flRandomRangeVal = RandomFloat( flMin, flMax );
 	}
-
-	//if ( bDebug )
-	//{
-	//	Warning( "            Val: %.2f\n", flRandomRangeVal );
-	//}
 
 	// Weapon Based Damage Mod
 	if ( pWeapon && pAttacker && pAttacker->IsPlayer() )
@@ -4429,16 +4415,6 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 
 	// Random damage variance.
 	float flDmgVariance = SimpleSplineRemapValClamped( flRandomRangeVal, 0, 1, -flRandomDamage, flRandomDamage );
-	if ( bScopedSniperShot )
-	{
-		// Linear falloff from full damage to the usual maximum falloff
-		flDmgVariance = -flRandomDamage * flScopedSniperFalloff;
-
-		if ( bDebug )
-		{
-			Warning( "    SCOPED SNIPER FALLOFF: %.2f\n", flScopedSniperFalloff );
-		}
-	}
 
 	// Some weapons are less affected by falloff, and get no ramp-up
 	float flFalloffMult = 1.f;
