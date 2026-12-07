@@ -19,9 +19,7 @@ class CTFPlayer;
 enum
 {
 	SENTRY_LEVEL_1 = 0,
-	// SENTRY_LEVEL_1_UPGRADING,
 	SENTRY_LEVEL_2,
-	// SENTRY_LEVEL_2_UPGRADING,
 	SENTRY_LEVEL_3,
 };
 
@@ -32,9 +30,10 @@ constexpr int SENTRYGUN_MAX_HEALTH	= 150;
 
 constexpr int SENTRYGUN_MINI_MAX_HEALTH	= 100;
 
-constexpr float SENTRY_MAX_RANGE = 1100.0f;		// magic numbers are evil, people. adding this #define to demystify the value. (MSB 5/14/09)
-constexpr float SENTRY_MAX_RANGE_SQRD = 1210000.0f;
+constexpr float SENTRY_MAX_RANGE = 1024.0f;
+constexpr float SENTRY_MAX_RANGE_SQRD = SENTRY_MAX_RANGE * SENTRY_MAX_RANGE;
 
+constexpr float SENTRY_FALLOFF_OPTIMAL_DIST = SENTRY_MAX_RANGE * 0.6;
 
 // ------------------------------------------------------------------------ //
 // Sentrygun object that's built by the player
