@@ -145,7 +145,7 @@ constexpr float ITEM_RESPAWN_TIME	= 10.0f;
 constexpr float TF_BLOCKED_BACKSTAB_DAMAGE			= 65.f;
 
 // Scoped sniper rifle shots do full damage up to the optimal distance
-constexpr float TF_SNIPERRIFLE_FALLOFF_START	= 1536.f;
+constexpr float TF_SNIPERRIFLE_FALLOFF_OPTIMAL_DIST	= 1536.f;
 
 // Halloween 2013 VO defines for plr_hightower_event
 #define HELLTOWER_TIMER_INTERVAL	( 60 + RandomInt( -30, 30 )	)
@@ -4337,7 +4337,7 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 		{
 			vAttackerPos = pSentry->WorldSpaceCenter();
 			// Sentries have a much further optimal distance
-			flOptimalDistance = SENTRY_MAX_RANGE;
+			flOptimalDistance = SENTRY_FALLOFF_OPTIMAL_DIST;
 		}
 
 		float flDistance = MAX( 1.0, ( pVictimBaseEntity->WorldSpaceCenter() - vAttackerPos).Length() );
@@ -4355,7 +4355,7 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 			bForceCritFalloff = true;
 			bDoShortRangeDistanceIncrease = false;
 			bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects;
-			flOptimalDistance = TF_SNIPERRIFLE_FALLOFF_START;
+			flOptimalDistance = TF_SNIPERRIFLE_FALLOFF_OPTIMAL_DIST;
 		}
 
 		float flCenter = RemapValClamped( flDistance / flOptimalDistance, 0.0, 2.0, 1.0, 0.0 );
