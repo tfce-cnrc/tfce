@@ -1,4 +1,4 @@
-# client.so: the game client DLL.
+# client.so / client.dll: the game client DLL.
 
 client_sources = files(
 	# game/client/replay
@@ -1100,6 +1100,11 @@ client_nopch_sources = files(
 	'../shared/tf/tf_gamestats_shared.cpp',
 )
 
+# Haptics support is Windows only.
+if is_windows
+	client_sources += files('../../public/haptics/haptic_utils.cpp')
+endif
+
 client_inc = [
 	freetype_inc,
 	include_directories('tf', 'tf/vgui', 'tf/vgui/menus', '../shared/tf', '.', '../../common', '../../public', '../../public/tier0', '../../public/tier1'),
@@ -1120,7 +1125,6 @@ client_args = [
 	'-Dstrncpy=use_Q_strncpy_instead',
 	'-D_snprintf=use_Q_snprintf_instead',
 	'-DINCLUDED_STEAM2_USERID_STRUCTS',
-	'-DUSE_WEBM_FOR_REPLAY',
 	'-DUSES_ECON_ITEMS',
 	'-DGLOWS_ENABLE',
 	'-DUSE_DYNAMIC_ASSET_LOADING',
@@ -1131,6 +1135,11 @@ client_args = [
 	'-DDISABLE_IN_SOURCESDK',
 	'-DINVENTORY_VIA_WEBAPI',
 ] + post_define_args
+
+# Linux replays render to WebM. VPC left Windows on the engine's QuickTime recorder.
+if not is_windows
+	client_args += '-DUSE_WEBM_FOR_REPLAY'
+endif
 
 # These sources are built without the precompiled header. Meson can only
 # set that per target, so they go into a static library linked in whole.
@@ -1145,7 +1154,7 @@ client_nopch_lib = static_library('client_nopch', client_nopch_sources, proto_he
 # isn't a system header, so their warnings are silenced here instead
 client_proto_lib = static_library('client_proto', proto_sources, proto_headers,
 	include_directories: client_inc,
-	cpp_args: client_args + ['-Wno-suggest-override'],
+	cpp_args: client_args + no_suggest_override_args,
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
 )

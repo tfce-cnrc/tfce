@@ -25,8 +25,6 @@ tier1_sources = files(
 	'memstack.cpp',
 	'NetAdr.cpp',
 	'splitstring.cpp',
-	'processor_detect_linux.cpp',
-	'qsort_s.cpp',
 	'rangecheckedvar.cpp',
 	'reliabletimer.cpp',
 	'stringpool.cpp',
@@ -41,7 +39,6 @@ tier1_sources = files(
 	'utlstring.cpp',
 	'utlsymbol.cpp',
 	'utlbinaryblock.cpp',
-	'pathmatch.cpp',
 	'snappy.cpp',
 	'snappy-sinksource.cpp',
 	'snappy-stubs-internal.cpp',
@@ -49,6 +46,12 @@ tier1_sources = files(
 	# utils/lzma/C
 	'../utils/lzma/C/LzmaDec.c',
 )
+
+if is_windows
+	tier1_sources += files('processor_detect.cpp')
+else
+	tier1_sources += files('processor_detect_linux.cpp', 'qsort_s.cpp', 'pathmatch.cpp')
+endif
 
 tier1_inc = [
 	freetype_inc,
