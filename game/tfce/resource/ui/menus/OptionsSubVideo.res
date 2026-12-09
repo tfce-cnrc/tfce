@@ -134,7 +134,7 @@
 		"ControlName"		"CCvarSlider"
 		"cvar_name"		"fov_desired"
 		"minvalue"		"75"
-		"maxvalue"		"90"
+		"maxvalue"		"100"
 		"wide"		"130"
 		"fieldName"		"FieldOfView"
 		"xpos"		"c-160"
