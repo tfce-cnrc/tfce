@@ -1,7 +1,7 @@
 name: Release
 
-# Builds the Linux game binaries and publishes the mod folder as a GitHub
-# release tagged v<PatchVersion>.
+# Builds the Linux and Windows game binaries and publishes the mod folder for
+# each as a GitHub release tagged v<PatchVersion>.
 #
 # To cut a release, bump PatchVersion, ClientVersion and ServerVersion in
 # game/tfce/steam.inf, push, then run this workflow on that branch from the
@@ -30,23 +30,16 @@ defaults:
     shell: bash
 
 jobs:
-  build:
+  # The engine compares PatchVersion strings between client and server, so
+  # each release needs a new 4-digit version that is never 2000.
+  version:
     runs-on: ubuntu-latest
-    container: registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest
     outputs:
       version: ${{ steps.version.outputs.version }}
-    env:
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_MAXSIZE: 2G
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Trust workspace
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-
-      # The engine compares PatchVersion strings between client and server, so
-      # each release needs a new 4-digit version that is never 2000.
       - name: Check version
         id: version
         run: |
@@ -75,6 +68,20 @@ jobs:
 
           echo "version=$patch" >> "$GITHUB_OUTPUT"
 
+  build-linux:
+    needs: version
+    runs-on: ubuntu-latest
+    container: registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 2G
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Trust workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       # Each run saves a new cache entry and restores the most recent one.
       - name: Restore ccache
         uses: actions/cache@v4
@@ -91,7 +98,7 @@ jobs:
 
       - name: Package
         env:
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ needs.version.outputs.version }}
         run: |
           name="tfce-linux64-$VERSION"
           bin=game/tfce/bin/linux64
@@ -104,7 +111,7 @@ jobs:
 
           # Tracked game files only, so nothing left in the workspace leaks in.
           mkdir -p dist
-          git archive --prefix="$name/" HEAD:game | tar -x -C dist
+          git archive --prefix="$name/" HEAD:game -- ':!bin/x64' | tar -x -C dist
           mkdir -p "dist/$name/tfce/bin/linux64"
           cp -- "$bin/client.so" "$bin/server.so" "dist/$name/tfce/bin/linux64/"
 
@@ -114,27 +121,88 @@ jobs:
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
-          name: release
+          name: release-linux
           path: |
             dist/*.tar.gz
             dist/*.tar.gz.sha256
           if-no-files-found: error
 
+  build-windows:
+    needs: version
+    runs-on: windows-2025
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Meson
+        run: python -m pip install meson==1.12.1 ninja
+
+      # Puts the x64 MSVC compiler, linker, rc and Windows SDK on the path for
+      # the steps that follow.
+      - name: Set up MSVC
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw "No Visual Studio installation with the x64 C++ tools was found." }
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" > nul && set" | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$') { "$($Matches[1])=$($Matches[2])" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
+          }
+
+      - name: Build
+        working-directory: src
+        run: |
+          meson setup _meson_/release-lite --native-file windows.ini -Dsdk_config=release-lite
+          meson compile -C _meson_/release-lite
+          meson install -C _meson_/release-lite
+
+      - name: Package
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          name="tfce-win64-$VERSION"
+          bin=game/tfce/bin/x64
+          for file in "$bin/client.dll" "$bin/server.dll" game/tfce_win64.exe; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error::$file was not built."
+              exit 1
+            fi
+          done
+
+          # Tracked game files only, without the Linux launcher and runtime.
+          mkdir -p dist
+          git archive --prefix="$name/" HEAD:game -- ':!tfce.sh' ':!bin/linux64' | tar -x -C dist
+          mkdir -p "dist/$name/tfce/bin/x64"
+          cp -- "$bin/client.dll" "$bin/server.dll" "dist/$name/tfce/bin/x64/"
+          cp -- game/tfce_win64.exe "dist/$name/"
+
+          (cd dist && 7z a -tzip -bd "$name.zip" "$name" > /dev/null && sha256sum -- "$name.zip" > "$name.zip.sha256")
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: |
+            dist/*.zip
+            dist/*.zip.sha256
+          if-no-files-found: error
+
   release:
-    needs: build
+    needs: [version, build-linux, build-windows]
     runs-on: ubuntu-latest
     steps:
-      - name: Download package
+      - name: Download packages
         uses: actions/download-artifact@v4
         with:
-          name: release
+          pattern: release-*
+          merge-multiple: true
           path: dist
 
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          VERSION: ${{ needs.build.outputs.version }}
+          VERSION: ${{ needs.version.outputs.version }}
           PRERELEASE: ${{ inputs.prerelease }}
           NOTES: ${{ inputs.notes }}
         run: |

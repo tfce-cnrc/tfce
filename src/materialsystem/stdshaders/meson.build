@@ -1,4 +1,4 @@
-# game_shader_generic_example.so: example shader DLL.
+# game_shader_generic_example.so / .dll: example shader DLL.
 
 game_shader_generic_example_sources = files(
 	# public/tier0
@@ -25,6 +25,9 @@ game_shader_generic_example_args = [
 	'-DFAST_MATERIALVAR_ACCESS',
 	'-DGAME_SHADER_DLL',
 ] + post_define_args
+if is_windows
+	game_shader_generic_example_args += '-DUSE_ACTUAL_DX'
+endif
 
 game_shader_generic_example_module = shared_module('game_shader_generic_example', game_shader_generic_example_sources,
 	include_directories: game_shader_generic_example_inc,

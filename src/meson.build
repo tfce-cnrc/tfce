@@ -1,9 +1,14 @@
-# Meson build for the Linux game binaries.
+# Meson build for the Linux and Windows game binaries.
 #
-# Configure and build inside the Steam Runtime 3 (Sniper) SDK, as ./buildmeson does:
+# Linux: configure and build inside the Steam Runtime 3 (Sniper) SDK, as ./buildmeson does:
 #   CC=x86_64-linux-gnu-gcc CXX=x86_64-linux-gnu-g++ meson setup _meson_/release -Dsdk_config=release
 #   meson compile -C _meson_/release
 #   meson install -C _meson_/release    # copies binaries into ../game
+#
+# Windows: from an x64 Visual Studio developer prompt, with the MSVC compiler:
+#   meson setup _meson_/release --native-file windows.ini -Dsdk_config=release
+#   meson compile -C _meson_/release
+#   meson install -C _meson_/release
 #
 # -Dsdk_config also takes debug, or release-lite for an optimized build without
 # debug info.
@@ -28,11 +33,21 @@ project('source-sdk-2013-tf', 'c', 'cpp',
 fs = import('fs')
 cxx = meson.get_compiler('cpp')
 
+is_windows = host_machine.system() == 'windows'
+if is_windows and cxx.get_argument_syntax() != 'msvc'
+	error('Windows builds need the MSVC compiler (cl.exe), which the prebuilt libraries were built with.')
+endif
+# windows.ini sets these; Meson's defaults would build with /permissive- and /EHsc.
+if is_windows and (get_option('cpp_std') != 'vc++17' or get_option('cpp_eh') != 'none' or get_option('b_vscrt') != 'none')
+	error('Configure Windows builds with --native-file windows.ini.')
+endif
+
 src_root = meson.current_source_dir()
 game_dir = get_option('game_dir') != '' ? get_option('game_dir') : fs.parent(src_root) / 'game'
-mod_bin_dir = game_dir / 'tfce' / 'bin' / 'linux64'
-game_bin_dir = game_dir / 'bin' / 'linux64'
-version_script = files('devtools/version_script.linux.txt')
+plat_dir = is_windows ? 'x64' : 'linux64'
+mod_bin_dir = game_dir / 'tfce' / 'bin' / plat_dir
+game_bin_dir = game_dir / 'bin' / plat_dir
+version_script = is_windows ? [] : files('devtools/version_script.linux.txt')
 
 #
 # Compiler flags
@@ -40,6 +55,43 @@ version_script = files('devtools/version_script.linux.txt')
 
 # release-lite is release without debug info.
 sdk_config = get_option('sdk_config')
+
+# Defines every project receives on both platforms.
+shared_defines = [
+	'-DSOURCESDK', '-DSOURCE_HAS_FREETYPE', '-DPLATFORM_64BITS', '-DDEV_BUILD', '-DFRAME_POINTER_OMISSION_DISABLED',
+]
+
+if is_windows # Windows (MSVC)
+
+# Settings from VPC's source_win32_base, source_dll_win32_* and source_lib_win32_*.
+# Like the prebuilt libraries, everything links the static CRT.
+if sdk_config == 'debug'
+	opt_args = ['/Od', '/RTC1', '/MTd', '/Z7']
+	config_defines = ['-DDEBUG', '-D_DEBUG', '-D_SCL_SECURE_NO_WARNINGS']
+else
+	opt_args = ['/O2', '/Ob2', '/Oi', '/Ot', '/Oy-', '/GF', '/Gy', '/MT']
+	# /Z7 keeps debug info in the objects, so parallel compiles share no PDB.
+	opt_args += sdk_config == 'release-lite' ? [] : ['/Z7', '/Zo']
+	config_defines = [
+		'-DNDEBUG',
+		'-D_ALLOW_RUNTIME_LIBRARY_MISMATCH', '-D_ALLOW_ITERATOR_DEBUG_LEVEL_MISMATCH', '-D_ALLOW_MSC_VER_MISMATCH',
+	]
+endif
+
+common_args = [
+	opt_args,
+	'/fp:fast', '/GR', '/Gw', '/Zc:forScope', '/Zc:inline', '/Zc:threadSafeInit-', '/Zc:__cplusplus',
+	'/FC', '/Zm200', '/W4', '/Wv:18',
+	'/wd4316', '/wd5033', '/wd5054', '/wd5055', '/wd4577', '/wd4091', '/wd4355', '/wd4267', '/wd4101',
+	shared_defines, config_defines,
+	'-DWIN32', '-D_WIN32', '-DWIN64', '-D_WIN64', '-D_WINDOWS', '-D_MBCS', '-DVPC',
+	'-DCOMPILER_MSVC', '-DCOMPILER_MSVC64', '-D_DLL_EXT=.dll',
+	'-D_CRT_SECURE_NO_DEPRECATE', '-D_CRT_NONSTDC_NO_DEPRECATE',
+]
+cpp_only_args = []
+
+else # Linux (GCC)
+
 if sdk_config == 'debug'
 	opt_args = ['-O0', '-ggdb3', '-fvar-tracking-assignments', '-fno-delete-null-pointer-checks']
 	config_defines = ['-DDEBUG', '-D_DEBUG']
@@ -70,10 +122,10 @@ common_args = [
 	# Platform defines every project receives. Meson mistakes the two ending
 	# in ".so" for libraries and wraps them in -Wl,--start-group/--end-group in
 	# compile commands, where the compiler ignores those linker flags.
-	'-DSOURCESDK', '-DSOURCE_HAS_FREETYPE', config_defines,
-	'-DGNUC', '-DPOSIX', '-DCOMPILER_GCC', '-D_DLL_EXT=.so', '-D_LINUX', '-DLINUX', '-DPLATFORM_64BITS',
-	'-D_POSIX', '-DBINK_VIDEO', '-DGL_GLEXT_PROTOTYPES', '-DDX_TO_GL_ABSTRACTION', '-DUSE_SDL', '-DDEV_BUILD',
-	'-DFRAME_POINTER_OMISSION_DISABLED', '-D_DLL_PREFIX=lib', '-D_EXTERNAL_DLL_EXT=.so', '-D_LINUX=1',
+	shared_defines, config_defines,
+	'-DGNUC', '-DPOSIX', '-DCOMPILER_GCC', '-D_DLL_EXT=.so', '-D_LINUX', '-DLINUX',
+	'-D_POSIX', '-DBINK_VIDEO', '-DGL_GLEXT_PROTOTYPES', '-DDX_TO_GL_ABSTRACTION', '-DUSE_SDL',
+	'-D_DLL_PREFIX=lib', '-D_EXTERNAL_DLL_EXT=.so', '-D_LINUX=1',
 	'-D_LINUXSTEAMRT64=1', '-D_POSIX=1', '-DLINUX=1', '-DLINUX64=1', '-DLINUXSTEAMRT64=1', '-DPOSIX=1',
 ]
 cpp_only_args = [
@@ -82,6 +134,8 @@ cpp_only_args = [
 	# Catch overrides that silently stopped matching their base, and unmarked switch fallthrough
 	'-Wsuggest-override', '-Wimplicit-fallthrough',
 ]
+
+endif # is_windows
 
 # tier1's one C file (LzmaDec.c) is built as C; VPC compiled it as C++. Its
 # header declares the functions extern "C", so the symbols are the same.
@@ -93,12 +147,48 @@ add_project_arguments(cpp_only_args, language: 'cpp')
 # them last in its cpp_args so they come after its own defines.
 post_define_args = ['-Usprintf', '-Ustrncpy', '-UPROTECTED_THINGS_ENABLE']
 
-freetype_inc = include_directories('/usr/include/freetype2')
-sdl2_inc = include_directories('/usr/include/SDL2')
+# For protoc's generated sources, whose warnings can't be fixed at the source.
+no_suggest_override_args = is_windows ? [] : ['-Wno-suggest-override']
+
+# Only the Linux headers (ToGL) use FreeType and SDL2.
+freetype_inc = is_windows ? [] : include_directories('/usr/include/freetype2')
+sdl2_inc = is_windows ? [] : include_directories('/usr/include/SDL2')
 
 #
-# Linker flags
+# Linker flags and libraries
 #
+
+if is_windows # Windows (MSVC)
+
+# The system libraries every VPC project linked, plus those individual
+# projects added: winmm (client, server, shaders), ws2_32 and wsock32
+# (client replay, server econ), rpcrt4 (tier1) and version (shaders).
+add_project_link_arguments(
+	'/INCREMENTAL:NO', '/OPT:REF', '/OPT:NOICF', '/ignore:4221',
+	'/NODEFAULTLIB:libc', '/NODEFAULTLIB:libcd',
+	sdk_config == 'debug' ? ['/NODEFAULTLIB:libcmt', '/NODEFAULTLIB:libcpmt'] : ['/NODEFAULTLIB:libcmtd', '/NODEFAULTLIB:libcpmtd'],
+	sdk_config == 'release-lite' ? [] : ['/DEBUG:FULL'],
+	'shell32.lib', 'user32.lib', 'advapi32.lib', 'gdi32.lib', 'comdlg32.lib', 'ole32.lib',
+	'winmm.lib', 'ws2_32.lib', 'wsock32.lib', 'rpcrt4.lib', 'version.lib',
+	language: 'cpp',
+)
+shlib_link_args = []
+
+lib_public = src_root / 'lib' / 'public' / 'x64'
+lib_common = src_root / 'lib' / 'common' / 'x64' / '2015' / 'release'
+protobuf_crt = sdk_config == 'debug' ? 'debug' : 'release'
+protobuf_bin = src_root / 'thirdparty' / 'protobuf-2.6.1' / 'bin' / 'win64' / '2015' / 'staticcrt' / protobuf_crt
+
+tier0_dep = declare_dependency(link_args: lib_public / 'tier0.lib')
+vstdlib_dep = declare_dependency(link_args: lib_public / 'vstdlib.lib')
+steam_api_dep = declare_dependency(link_args: lib_public / 'steam_api64.lib')
+protobuf_dep = declare_dependency(link_args: protobuf_bin / 'libprotobuf.lib')
+rt_dep = declare_dependency()
+z_dep = declare_dependency(link_args: lib_public / 'libz.lib')
+sdl2_dep = declare_dependency()
+lib_ext = '.lib'
+
+else # Linux (GCC)
 
 # Redirect filesystem calls through tier0's path-case-insensitivity wrappers.
 path_wrap_args = []
@@ -132,6 +222,7 @@ shlib_link_args = [
 
 lib_public = src_root / 'lib' / 'public' / 'linux64'
 lib_common = src_root / 'lib' / 'common' / 'linux64'
+lib_ext = '.a'
 
 # libtier0.so and libvstdlib.so have no SONAME, so they must be linked with -l
 # for DT_NEEDED to name the library instead of the path it was linked from.
@@ -139,21 +230,24 @@ tier0_dep = declare_dependency(link_args: ['-L' + lib_public, '-ltier0'])
 vstdlib_dep = declare_dependency(link_args: ['-L' + lib_public, '-lvstdlib'])
 steam_api_dep = declare_dependency(link_args: ['-L' + lib_public, '-lsteam_api'])
 protobuf_dep = declare_dependency(link_args: src_root / 'thirdparty' / 'protobuf-2.6.1' / 'bin' / 'linux64' / 'libprotobuf.a')
-# Included as system headers so their warnings, such as -Wsuggest-override, stay quiet
-protobuf_inc = include_directories('thirdparty/protobuf-2.6.1/src', is_system: true)
 
 rt_dep = cxx.find_library('rt')
 z_dep = cxx.find_library('z')
 sdl2_dep = cxx.find_library('SDL2')
 
+endif # is_windows
+
+# Included as system headers so their warnings, such as -Wsuggest-override, stay quiet
+protobuf_inc = include_directories('thirdparty/protobuf-2.6.1/src', is_system: true)
+
 # Static libraries shipped prebuilt with the SDK. Their names lack the "lib"
 # prefix, so they are linked by path rather than found with find_library().
 prebuilt = {}
 foreach name : ['bitmap', 'choreoobjects', 'dmxloader', 'particles', 'shaderlib', 'tier2', 'tier3', 'vtf']
-	prebuilt += {name: declare_dependency(link_args: lib_public / name + '.a')}
+	prebuilt += {name: declare_dependency(link_args: lib_public / name + lib_ext)}
 endforeach
 foreach name : ['jpeglib', 'libspng', 'lzma', 'replay_common']
-	prebuilt += {name: declare_dependency(link_args: lib_common / name + '.a')}
+	prebuilt += {name: declare_dependency(link_args: lib_common / name + lib_ext)}
 endforeach
 
 #

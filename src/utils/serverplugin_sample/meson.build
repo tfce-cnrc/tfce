@@ -1,4 +1,4 @@
-# serverplugin_empty.so: sample server plugin.
+# serverplugin_empty.so / .dll: sample server plugin.
 
 serverplugin_empty_sources = files(
 	# public/tier0

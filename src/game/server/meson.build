@@ -1,4 +1,4 @@
-# server.so: the game server DLL.
+# server.so / server.dll: the game server DLL.
 
 # Embed the VScript sources as C arrays.
 python = find_program('python3')
@@ -1223,6 +1223,11 @@ server_nopch_sources = files(
 	'tf/tf_voteissues.cpp',
 )
 
+# Haptics support is Windows only.
+if is_windows
+	server_sources += files('../../public/haptics/haptic_utils.cpp')
+endif
+
 server_inc = [
 	freetype_inc,
 	include_directories('../../common', '../../public', '../../public/tier0', '../../public/tier1'),
@@ -1244,7 +1249,6 @@ server_args = [
 	'-D_snprintf=use_Q_snprintf_instead',
 	'-DGAME_DLL',
 	'-DINCLUDED_STEAM2_USERID_STRUCTS',
-	'-DSWDS',
 	'-DUSES_ECON_ITEMS',
 	'-DUSE_NAV_MESH',
 	'-DGLOWS_ENABLE',
@@ -1255,6 +1259,11 @@ server_args = [
 	'-DDISABLE_IN_SOURCESDK',
 	'-DINVENTORY_VIA_WEBAPI',
 ] + post_define_args
+
+# VPC only defined SWDS for the POSIX server.
+if not is_windows
+	server_args += '-DSWDS'
+endif
 
 # These sources are built without the precompiled header. Meson can only
 # set that per target, so they go into a static library linked in whole.
@@ -1269,7 +1278,7 @@ server_nopch_lib = static_library('server_nopch', server_nopch_sources, proto_he
 # isn't a system header, so their warnings are silenced here instead
 server_proto_lib = static_library('server_proto', proto_sources, proto_headers,
 	include_directories: server_inc,
-	cpp_args: server_args + ['-Wno-suggest-override'],
+	cpp_args: server_args + no_suggest_override_args,
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
 )

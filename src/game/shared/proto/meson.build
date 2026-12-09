@@ -1,7 +1,11 @@
 # Generates C++ for the game's protobuf messages. The client and server both
 # compile the generated sources, without their precompiled header.
 
-protoc = find_program(src_root / 'thirdparty' / 'protobuf-2.6.1' / 'bin' / 'linux32' / 'protoc')
+if is_windows
+	protoc = find_program(src_root / 'thirdparty' / 'protobuf-2.6.1' / 'bin' / 'win64' / '2015' / 'staticcrt' / 'release' / 'protoc.exe')
+else
+	protoc = find_program(src_root / 'thirdparty' / 'protobuf-2.6.1' / 'bin' / 'linux32' / 'protoc')
+endif
 
 # Only the generated headers live in this include directory's build half. They
 # are protoc's output, so like protobuf's own headers they are system headers.
