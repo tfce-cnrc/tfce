@@ -18,9 +18,27 @@ fi
 
 build_dir="_meson_/$mode"
 
+# Meson only finds ccache by itself when CC and CXX are unset, so the compilers
+# are wrapped explicitly. Precompiled headers are only cached with this
+# sloppiness (Meson already passes -fpch-preprocess).
+cc=x86_64-linux-gnu-gcc
+cxx=x86_64-linux-gnu-g++
+if command -v ccache > /dev/null; then
+    cc="ccache $cc"
+    cxx="ccache $cxx"
+    export CCACHE_SLOPPINESS="${CCACHE_SLOPPINESS:-pch_defines,time_macros}"
+fi
+
+# Build directories configured before compilers were wrapped are set up again,
+# since Meson never changes the compiler of an existing build directory.
+if [[ -e "$build_dir/build.ninja" && "$cc" == ccache* ]] \
+    && ! grep -q -- "ccache" "$build_dir/compile_commands.json" 2> /dev/null; then
+    echo "Reconfiguring $build_dir to compile through ccache."
+    rm -rf -- "$build_dir"
+fi
+
 if [[ ! -e "$build_dir/build.ninja" ]]; then
-    CC=x86_64-linux-gnu-gcc CXX=x86_64-linux-gnu-g++ \
-        meson setup "$build_dir" -Dsdk_config="$mode"
+    CC="$cc" CXX="$cxx" meson setup "$build_dir" -Dsdk_config="$mode"
 fi
 
 meson compile -C "$build_dir"

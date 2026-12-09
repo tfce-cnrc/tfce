@@ -11,7 +11,20 @@ mod_src_dir=$(pwd)
 mod_src_dir_name=$(basename -- "$mod_src_dir")
 mod_base_dir=$(dirname -- "$mod_src_dir")
 
+function in_sniper_sdk() {
+    [[ -r /etc/os-release ]] || return 1
+    (
+        source /etc/os-release
+        [[ "${ID:-}" == "steamrt" && "${VERSION_CODENAME:-}" == "sniper" ]]
+    )
+}
+
 function run_in_sniper() {
+    # Already running in the Sniper SDK, e.g. as a CI job container.
+    if in_sniper_sdk; then
+        return
+    fi
+
     script_file=$(basename -- "$script")
     check_env=$(sha256sum -- "$script" | cut -d " " -f 1)
 

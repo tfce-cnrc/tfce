@@ -1,0 +1,150 @@
+name: Release
+
+# Builds the Linux game binaries and publishes the mod folder as a GitHub
+# release tagged v<PatchVersion>.
+#
+# To cut a release, bump PatchVersion, ClientVersion and ServerVersion in
+# game/tfce/steam.inf, push, then run this workflow on that branch from the
+# Actions tab.
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: Mark the release as a pre-release
+        type: boolean
+        default: false
+      notes:
+        description: Release notes (leave empty to generate them from commits)
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 2G
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Trust workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # The engine compares PatchVersion strings between client and server, so
+      # each release needs a new 4-digit version that is never 2000.
+      - name: Check version
+        id: version
+        run: |
+          inf=game/tfce/steam.inf
+          read_key() { sed -n "s/^$1=\([^[:space:]]*\).*/\1/p" "$inf" | head -n 1; }
+          patch=$(read_key PatchVersion)
+          client=$(read_key ClientVersion)
+          server=$(read_key ServerVersion)
+
+          if [[ ! "$patch" =~ ^[0-9]{4}$ ]]; then
+            echo "::error file=$inf::PatchVersion '$patch' must be a 4-digit integer."
+            exit 1
+          fi
+          if [[ "$patch" == "2000" ]]; then
+            echo "::error file=$inf::PatchVersion 2000 disables the version check and sv_pure whitelists."
+            exit 1
+          fi
+          if [[ "$client" != "$patch" || "$server" != "$patch" ]]; then
+            echo "::error file=$inf::ClientVersion ($client) and ServerVersion ($server) must equal PatchVersion ($patch)."
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$patch" > /dev/null; then
+            echo "::error file=$inf::Tag v$patch already exists. Bump the version in $inf."
+            exit 1
+          fi
+
+          echo "version=$patch" >> "$GITHUB_OUTPUT"
+
+      # Each run saves a new cache entry and restores the most recent one.
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-release-lite-${{ github.sha }}
+          restore-keys: ccache-release-lite-
+
+      - name: Build
+        run: |
+          ccache --zero-stats
+          ./src/buildmeson release-lite
+          ccache --show-stats
+
+      - name: Package
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          name="tfce-linux64-$VERSION"
+          bin=game/tfce/bin/linux64
+          for lib in client.so server.so; do
+            if [[ ! -f "$bin/$lib" ]]; then
+              echo "::error::$bin/$lib was not built."
+              exit 1
+            fi
+          done
+
+          # Tracked game files only, so nothing left in the workspace leaks in.
+          mkdir -p dist
+          git archive --prefix="$name/" HEAD:game | tar -x -C dist
+          mkdir -p "dist/$name/tfce/bin/linux64"
+          cp -- "$bin/client.so" "$bin/server.so" "dist/$name/tfce/bin/linux64/"
+
+          tar -C dist --owner=0 --group=0 --numeric-owner -czf "dist/$name.tar.gz" "$name"
+          (cd dist && sha256sum -- "$name.tar.gz" > "$name.tar.gz.sha256")
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          args=(--target "$GITHUB_SHA" --title "TF:CE $VERSION")
+          if [[ "$PRERELEASE" == "true" ]]; then
+            args+=(--prerelease)
+          fi
+          if [[ -n "$NOTES" ]]; then
+            args+=(--notes "$NOTES")
+          else
+            args+=(--generate-notes)
+          fi
+          gh release create "v$VERSION" "${args[@]}" dist/*
