@@ -265,6 +265,7 @@ inline bool IsIndexIntoPlayerArrayValid( int iIndex )
 
 constexpr int MAX_PLACE_NAME_LENGTH		= 18;
 
+constexpr int MIN_FOV					= 75;
 #if defined( TF_DLL ) || defined ( TF_CLIENT_DLL )
     constexpr int MAX_FOV				    = 100;
 #else
