@@ -1,6 +1,7 @@
-# Files to ignore when considering what GIT should commit.
+# Files to ignore when considering what git should commit.
 game/tfce/cache/
 game/tfce/cfg/
+game/tfce/custom/
 
 # Bot nav meshes
 *.nav
