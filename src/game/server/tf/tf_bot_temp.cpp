@@ -652,7 +652,7 @@ void Bot_RunAll( void )
 	}
 }
 
-bool RunMimicCommand( CUserCmd& cmd )
+bool RunMimicCommand( CUserCmd& cmd, CTFPlayer *pBot )
 {
 	if ( bot_mimic.GetInt() <= 0 )
 		return false;
@@ -670,6 +670,13 @@ bool RunMimicCommand( CUserCmd& cmd )
 
 	cmd = *pPlayer->GetLastUserCommand();
 	cmd.viewangles[YAW] += bot_mimic_yaw_offset.GetFloat();
+
+	// Disguised Spies choose their speed through a client command rather than the usercmd, so copy the choice
+	CTFPlayer *pTFPlayer = ToTFPlayer( pPlayer );
+	if ( pTFPlayer && pBot->m_Shared.UsesOwnSpeedWhileDisguised() != pTFPlayer->m_Shared.UsesOwnSpeedWhileDisguised() )
+	{
+		pBot->m_Shared.ToggleDisguiseSpeed();
+	}
 
 	if ( bot_mimic_inverse.GetBool() )
 	{
@@ -708,7 +715,7 @@ static void RunPlayerMove( CTFPlayer *fakeclient, const QAngle& viewangles, floa
 
 	Q_memset( &cmd, 0, sizeof( cmd ) );
 
-	if ( !RunMimicCommand( cmd ) )
+	if ( !RunMimicCommand( cmd, fakeclient ) )
 	{
 		VectorCopy( viewangles, cmd.viewangles );
 		cmd.forwardmove = forwardmove;
