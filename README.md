@@ -1,16 +1,20 @@
-# Source SDK 2013
+# Team Fortress: Canaric Edition
 
-Source code for Source SDK 2013.
+A mod of Team Fortress 2 aiming to iterate on gameplay and content curation, pushing it forward with new ideas and removing the old cruft and questionable content.
 
-Contains the game code for Half-Life 2, HL2: DM and TF2.
+*AI Disclosure: This mod is/was, in some part, iteratively developed via heavy LLM code generation under consistent human direction.*
 
-**Now including Team Fortress 2! ✨**
+## Installing
+
+This mod can be registered as a non-Steam game/Source mod:
+
+Copy/move the game folder into your `Steam/steamapps/sourcemods` folder, then start or restart your Steam client. After you log in to Steam again, the game will appear in your Steam library if installed properly.
 
 ## Build instructions
 
 Clone the repository using the following command:
 
-`git clone https://github.com/ValveSoftware/source-sdk-2013`
+`git clone https://github.com/tfce-cnrc/tfce`
 
 The game binaries are built with [Meson](https://mesonbuild.com) for Linux and Windows. Valve's VPC project generator, and with it the Windows Visual Studio projects, has been removed.
 
@@ -25,16 +29,16 @@ Inside the cloned directory, navigate to `src`, run:
 ./buildmeson
 ```
 
-This builds all the projects inside the Steam Runtime 3 (Sniper) SDK container and copies the binaries into `game`. Pass `debug` for an unoptimized build, or `release-lite` for an optimized build without debug info; the default is `release`. Build files are kept under `src/_meson_`, one directory per configuration.
+This builds all the projects inside the Steam Runtime 3 (Sniper) SDK container and copies the binaries into `game`. Pass `debug` for a build with integrated debug symbols, or `release-lite` for an optimized build without debug info; the default is `release`, which emits stripped debug information.
 
-You can then, in the root of the cloned directory, you can navigate to `game` and run your mod by launching the build launcher for your mod project, eg:
+From the root of the cloned directory, you can then navigate to `game` and run the mod launcher:
 ```bash
-./tfce
+./tfce_linux64
 ```
 
-*Mods that are distributed on Steam MUST be built against the Steam Runtime, which the above steps will automatically do for you.*
+### Windows (Untested)
 
-### Windows
+*The following content in this section was mostly LLM generated and remains untested or verified. Consult a developer before attempting.*
 
 Requirements:
  - Source SDK 2013 Multiplayer installed via Steam
@@ -48,20 +52,13 @@ meson compile -C _meson_\release
 meson install -C _meson_\release
 ```
 
-`windows.ini` is required: it makes Meson use MSVC's permissive mode, no C++ exceptions and the static runtime, as the prebuilt libraries expect. `-Dsdk_config` takes the same `debug`, `release-lite` and `release` values as on Linux. The binaries are copied into `game`, where `tfce_win64.exe` launches the mod.
+`-Dsdk_config` takes the same `debug`, `release-lite` and `release` values as on Linux.
 
-## Distributing your Mod
-
-There is guidance on distributing your mod both on and off Steam available at the following link:
-
-https://partner.steamgames.com/doc/sdk/uploading/distributing_source_engine
-
-## Additional Resources
-
-- [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Source_SDK_2013)
+From the root of the cloned directory, you can then navigate to `game` and run the mod launcher:
+```
+./tfce_win64.exe
+```
 
 ## License
 
 The SDK is licensed to users on a non-commercial basis under the [SOURCE 1 SDK LICENSE](LICENSE), which is contained in the [LICENSE](LICENSE) file in the root of the repository.
-
-For more information, see [Distributing your Mod](#markdown-header-distributing-your-mod).

@@ -19,6 +19,7 @@ ffmpeg -n \
 	-i "${project_root}/misc/${wordmark_name}.ink.svg" \
 	"${tmp_dir}/${wordmark_name}.png"
 
+# FIXME: Fix the command invocation for public release or CI
 ./tools/mtf/maretf create "${tmp_dir}/${wordmark_name}.png" \
 	--version 7.4 \
 	--format DXT5 \
