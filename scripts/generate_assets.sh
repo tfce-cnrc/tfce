@@ -1,5 +1,7 @@
 #!/usr/bin/bash
 
+# WIP script for generating asset files for packaging and release
+
 script_dir="$(dirname -- $(readlink -f -- "$0"))"
 project_root=$(readlink -f "${script_dir}/..")
 tmp_dir=$(mktemp -d)
