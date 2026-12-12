@@ -1,11 +1,14 @@
 name: Release
 
 # Builds the Linux and Windows game binaries and publishes the mod folder for
-# each as a GitHub release tagged v<PatchVersion>.
+# each as a GitHub release tagged v<year>.<month>-<patch>: the UTC year and
+# month (not zero-padded) at release time, and the release's number within that
+# month, starting at 0.
 #
-# To cut a release, bump PatchVersion, ClientVersion and ServerVersion in
-# game/tfce/steam.inf, push, then run this workflow on that branch from the
-# Actions tab.
+# To cut a release, run this workflow on master from the Actions tab. After the
+# release is published, the workflow commits the next PatchVersion,
+# ClientVersion and ServerVersion to game/tfce/steam.inf on master, so the
+# version in master is always the one the next release will ship.
 
 on:
   workflow_dispatch:
@@ -31,11 +34,14 @@ defaults:
 
 jobs:
   # The engine compares PatchVersion strings between client and server, so
-  # each release needs a new 4-digit version that is never 2000.
+  # each release needs a 4-digit version that is never 2000 and is greater
+  # than the previous release's.
   version:
     runs-on: ubuntu-latest
     outputs:
+      tag: ${{ steps.version.outputs.tag }}
       version: ${{ steps.version.outputs.version }}
+      patch_version: ${{ steps.version.outputs.patch_version }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,10 +50,10 @@ jobs:
         id: version
         run: |
           inf=game/tfce/steam.inf
-          read_key() { sed -n "s/^$1=\([^[:space:]]*\).*/\1/p" "$inf" | head -n 1; }
-          patch=$(read_key PatchVersion)
-          client=$(read_key ClientVersion)
-          server=$(read_key ServerVersion)
+          read_key() { sed -n "s/^$1=\([^[:space:]]*\).*/\1/p" | head -n 1; }
+          patch=$(read_key PatchVersion < "$inf")
+          client=$(read_key ClientVersion < "$inf")
+          server=$(read_key ServerVersion < "$inf")
 
           if [[ ! "$patch" =~ ^[0-9]{4}$ ]]; then
             echo "::error file=$inf::PatchVersion '$patch' must be a 4-digit integer."
@@ -61,12 +67,40 @@ jobs:
             echo "::error file=$inf::ClientVersion ($client) and ServerVersion ($server) must equal PatchVersion ($patch)."
             exit 1
           fi
-          if git ls-remote --exit-code --tags origin "refs/tags/v$patch" > /dev/null; then
-            echo "::error file=$inf::Tag v$patch already exists. Bump the version in $inf."
-            exit 1
+
+          # Existing release tags as "year month patch tag", oldest first.
+          tags=$(git ls-remote --tags --refs origin 'refs/tags/v*' \
+            | sed -nE 's#^[0-9a-f]+\trefs/tags/(v([0-9]+)\.([0-9]+)-([0-9]+))$#\2 \3 \4 \1#p' \
+            | sort -k1,1n -k2,2n -k3,3n)
+
+          # The previous release must ship an older version, which catches a
+          # missed bump (e.g. a release dispatched from another branch).
+          last=$(tail -n 1 <<< "$tags" | cut -d ' ' -f 4)
+          if [[ -n "$last" ]]; then
+            git fetch --quiet --depth=1 --no-tags origin "refs/tags/$last:refs/tags/$last"
+            previous=$(git show "$last:$inf" | read_key PatchVersion)
+            if [[ "$previous" =~ ^[0-9]+$ ]] && (( 10#$patch <= 10#$previous )); then
+              echo "::error file=$inf::PatchVersion $patch must be greater than $previous, the version of $last."
+              exit 1
+            fi
           fi
 
-          echo "version=$patch" >> "$GITHUB_OUTPUT"
+          year=$(date -u +%Y)
+          month=$(date -u +%-m)
+          month_patch=$(awk -v y="$year" -v m="$month" '$1 == y && $2 == m { n = $3 } END { print n }' <<< "$tags")
+          if [[ -n "$month_patch" ]]; then
+            month_patch=$((month_patch + 1))
+          else
+            month_patch=0
+          fi
+          version="$year.$month-$month_patch"
+
+          echo "Releasing v$version with PatchVersion $patch."
+          {
+            echo "tag=v$version"
+            echo "version=$version"
+            echo "patch_version=$patch"
+          } >> "$GITHUB_OUTPUT"
 
   build-linux:
     needs: version
@@ -202,6 +236,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.version.outputs.tag }}
           VERSION: ${{ needs.version.outputs.version }}
           PRERELEASE: ${{ inputs.prerelease }}
           NOTES: ${{ inputs.notes }}
@@ -215,4 +250,42 @@ jobs:
           else
             args+=(--generate-notes)
           fi
-          gh release create "v$VERSION" "${args[@]}" dist/*
+          gh release create "$TAG" "${args[@]}" dist/*
+
+  # Moves master on to the next version once a release from master is out.
+  bump-version:
+    needs: [version, release]
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Bump version
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+          RELEASED: ${{ needs.version.outputs.patch_version }}
+        run: |
+          inf=game/tfce/steam.inf
+          current=$(sed -n 's/^PatchVersion=\([^[:space:]]*\).*/\1/p' "$inf" | head -n 1)
+          if [[ "$current" != "$RELEASED" ]]; then
+            echo "::notice file=$inf::PatchVersion on master is already $current, not $RELEASED. Leaving it."
+            exit 0
+          fi
+
+          next=$((10#$RELEASED + 1))
+          if (( next == 2000 )); then
+            next=2001
+          fi
+          if (( next > 9999 )); then
+            echo "::error file=$inf::PatchVersion $RELEASED cannot be incremented within 4 digits."
+            exit 1
+          fi
+
+          sed -i -E "s/^(PatchVersion|ClientVersion|ServerVersion)=$RELEASED([[:space:]]|\$)/\1=$next\2/" "$inf"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Bump version to $next after release $TAG" -- "$inf"
+          git push origin HEAD:master

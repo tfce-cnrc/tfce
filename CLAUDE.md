@@ -16,6 +16,11 @@ Debugging with GDB: Use `gdbserver` from the Steam Linux 3.0 (Sniper) runtime vi
 * Keep it a 4-digit integer. The engine compares the strings with `strncmp` limited to the server string's length, so differing lengths compare wrongly (e.g. `999` vs `1000`) or match by prefix (e.g. `100` vs `1001`).
 * Never use `2000`. It is a magic value that disables both the version check and `sv_pure` whitelists.
 
+Releases are cut by the manually dispatched `Release` workflow (`.github/workflows/release.yml`) on `master`. The workflow:
+* Tags the release `v<year>.<month>-<patch>`. `<year>` and `<month>` are the UTC date at release time, with the month not zero-padded (e.g. `v2026.1-0`). `<patch>` is the release's number within that month, starting at `0`.
+* Refuses to release unless `PatchVersion` is greater than the previous release's.
+* After publishing, commits the incremented `PatchVersion`/`ClientVersion`/`ServerVersion` to `master`. The version in `master` is therefore already the one the next release ships, so don't bump it by hand.
+
 # Code Style
 Use tabular indentation.
 
