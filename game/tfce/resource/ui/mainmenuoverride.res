@@ -190,7 +190,7 @@
 		"ypos"			"32"
 		"zpos"			"1"
 		"wide"			"256"
-		"tall"			"64"
+		"tall"			"128"
 		"visible"		"1"
 		"enabled"		"1"
 		"image"			"../logo/new_tf2_logo"
