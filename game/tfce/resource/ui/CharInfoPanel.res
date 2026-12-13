@@ -80,7 +80,7 @@
 		"fieldName"		"Sheet"
 		"tabxindent"	"80"
 		"tabxdelta"		"10"
-		"tabwidth"		"240"
+		"tabwidth"		"160"
 		"tabheight"		"20"
 		"transition_time" "0"
 		"yoffset"	"14"
