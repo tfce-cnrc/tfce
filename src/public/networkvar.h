@@ -156,6 +156,7 @@ static inline void DispatchNetworkStateChanged( T *pObj, void *pVar )
 	virtual void NetworkStateChanged() {}  virtual void NetworkStateChanged( void *pProp ) {}
 
 // NOTE: Assignment operator is disabled because it doesn't call copy constructors of scalar types within the aggregate, so they are not marked changed
+// CopyFrom is a template so it is only compiled when called, which lets types that can't be assigned (e.g. those holding a CUtlMemory) be embedded
 #define CNetworkVarEmbedded( type, name ) \
 	class NetworkVar_##name; \
 	friend class NetworkVar_##name; \
@@ -165,7 +166,7 @@ static inline void DispatchNetworkStateChanged( T *pObj, void *pVar )
 	{ \
 		template< class T > NetworkVar_##name& operator=( const T &val ) { *((type*)this) = val; return *this; } \
 	public: \
-		void CopyFrom( const type &src ) { *((type *)this) = src; NetworkStateChanged(); } \
+		template< class U > void CopyFrom( const U &src ) { *((type *)this) = src; NetworkStateChanged(); } \
 		virtual void NetworkStateChanged() \
 		{ \
 			DispatchNetworkStateChanged( (ThisClass_##name*)( ((char*)this) - GetOffset_##name() ) ); \
