@@ -1,9 +1,10 @@
 name: Release
 
 # Builds the Linux and Windows game binaries and publishes the mod folder for
-# each as a GitHub release tagged v<year>.<month>-<patch>: the UTC year and
-# month (not zero-padded) at release time, and the release's number within that
-# month, starting at 0.
+# each as a GitHub release tagged v<number>: the release number, starting at
+# 1 and incremented by each full release. A pre-release appends its label after
+# a dash, e.g. v3-rc1, and does not use up the number, so it shares its number
+# with the full release that follows it.
 #
 # To cut a release, run this workflow on master from the Actions tab. After the
 # release is published, the workflow commits the next PatchVersion,
@@ -14,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       prerelease:
-        description: Mark the release as a pre-release
-        type: boolean
-        default: false
+        description: Pre-release label appended to the version, e.g. rc1 (leave empty for a full release)
+        type: string
+        default: ""
       notes:
         description: Release notes (leave empty to generate them from commits)
         type: string
@@ -34,7 +35,7 @@ defaults:
 
 jobs:
   # The engine compares PatchVersion strings between client and server, so
-  # each release needs a 4-digit version that is never 2000 and is greater
+  # each release needs an integer version that is never 2000 and is greater
   # than the previous release's.
   version:
     runs-on: ubuntu-latest
@@ -48,6 +49,8 @@ jobs:
 
       - name: Check version
         id: version
+        env:
+          PRERELEASE: ${{ inputs.prerelease }}
         run: |
           inf=game/tfce/steam.inf
           read_key() { sed -n "s/^$1=\([^[:space:]]*\).*/\1/p" | head -n 1; }
@@ -55,8 +58,8 @@ jobs:
           client=$(read_key ClientVersion < "$inf")
           server=$(read_key ServerVersion < "$inf")
 
-          if [[ ! "$patch" =~ ^[0-9]{4}$ ]]; then
-            echo "::error file=$inf::PatchVersion '$patch' must be a 4-digit integer."
+          if [[ ! "$patch" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error file=$inf::PatchVersion '$patch' must be a positive integer without leading zeros."
             exit 1
           fi
           if [[ "$patch" == "2000" ]]; then
@@ -68,32 +71,46 @@ jobs:
             exit 1
           fi
 
-          # Existing release tags as "year month patch tag", oldest first.
+          if [[ -n "$PRERELEASE" && ! "$PRERELEASE" =~ ^[0-9A-Za-z]+([.-][0-9A-Za-z]+)*$ ]]; then
+            echo "::error::Pre-release label '$PRERELEASE' may only hold letters and digits, separated by single dots or dashes."
+            exit 1
+          fi
+
+          # Existing release tags as "number tag [label]", oldest first.
+          # Pre-releases carry their label as a third field.
           tags=$(git ls-remote --tags --refs origin 'refs/tags/v*' \
-            | sed -nE 's#^[0-9a-f]+\trefs/tags/(v([0-9]+)\.([0-9]+)-([0-9]+))$#\2 \3 \4 \1#p' \
-            | sort -k1,1n -k2,2n -k3,3n)
+            | sed -nE 's#^[0-9a-f]+\trefs/tags/(v([0-9]+)(-([0-9A-Za-z.-]+))?)$#\2 \1 \4#p' \
+            | sort -k1,1n)
 
           # The previous release must ship an older version, which catches a
-          # missed bump (e.g. a release dispatched from another branch).
-          last=$(tail -n 1 <<< "$tags" | cut -d ' ' -f 4)
-          if [[ -n "$last" ]]; then
-            git fetch --quiet --depth=1 --no-tags origin "refs/tags/$last:refs/tags/$last"
-            previous=$(git show "$last:$inf" | read_key PatchVersion)
-            if [[ "$previous" =~ ^[0-9]+$ ]] && (( 10#$patch <= 10#$previous )); then
-              echo "::error file=$inf::PatchVersion $patch must be greater than $previous, the version of $last."
-              exit 1
-            fi
+          # missed bump (e.g. a release dispatched from another branch). The
+          # newest release number may hold a full release and its pre-releases,
+          # so compare against the highest version among them.
+          newest=$(tail -n 1 <<< "$tags" | cut -d ' ' -f 1)
+          if [[ -n "$newest" ]]; then
+            last_tags=$(awk -v n="$newest" '$1 == n { print $2 }' <<< "$tags")
+            refspecs=()
+            for tag in $last_tags; do
+              refspecs+=("refs/tags/$tag:refs/tags/$tag")
+            done
+            git fetch --quiet --depth=1 --no-tags origin "${refspecs[@]}"
+            for tag in $last_tags; do
+              previous=$(git show "$tag:$inf" | read_key PatchVersion)
+              if [[ "$previous" =~ ^[0-9]+$ ]] && (( 10#$patch <= 10#$previous )); then
+                echo "::error file=$inf::PatchVersion $patch must be greater than $previous, the version of $tag."
+                exit 1
+              fi
+            done
           fi
 
-          year=$(date -u +%Y)
-          month=$(date -u +%-m)
-          month_patch=$(awk -v y="$year" -v m="$month" '$1 == y && $2 == m { n = $3 } END { print n }' <<< "$tags")
-          if [[ -n "$month_patch" ]]; then
-            month_patch=$((month_patch + 1))
-          else
-            month_patch=0
+          # Only full releases use up a release number.
+          number=$(awk 'NF == 2 && $1 + 0 > n { n = $1 + 0 } END { print n + 1 }' <<< "$tags")
+          version="$number${PRERELEASE:+-$PRERELEASE}"
+
+          if awk -v t="v$version" '$2 == t { found = 1 } END { exit !found }' <<< "$tags"; then
+            echo "::error::Tag v$version already exists. Pick another pre-release label."
+            exit 1
           fi
-          version="$year.$month-$month_patch"
 
           echo "Releasing v$version with PatchVersion $patch."
           {
@@ -242,7 +259,7 @@ jobs:
           NOTES: ${{ inputs.notes }}
         run: |
           args=(--target "$GITHUB_SHA" --title "TF:CE $VERSION")
-          if [[ "$PRERELEASE" == "true" ]]; then
+          if [[ -n "$PRERELEASE" ]]; then
             args+=(--prerelease)
           fi
           if [[ -n "$NOTES" ]]; then
@@ -253,6 +270,8 @@ jobs:
           gh release create "$TAG" "${args[@]}" dist/*
 
   # Moves master on to the next version once a release from master is out.
+  # Pre-releases count too, since every published build needs its own
+  # PatchVersion.
   bump-version:
     needs: [version, release]
     if: github.ref == 'refs/heads/master'
@@ -278,10 +297,6 @@ jobs:
           next=$((10#$RELEASED + 1))
           if (( next == 2000 )); then
             next=2001
-          fi
-          if (( next > 9999 )); then
-            echo "::error file=$inf::PatchVersion $RELEASED cannot be incremented within 4 digits."
-            exit 1
           fi
 
           sed -i -E "s/^(PatchVersion|ClientVersion|ServerVersion)=$RELEASED([[:space:]]|\$)/\1=$next\2/" "$inf"

@@ -13,11 +13,12 @@ Debugging with GDB: Use `gdbserver` from the Steam Linux 3.0 (Sniper) runtime vi
 
 # Versioning
 `game/tfce/steam.inf` holds the network version. On connect, the engine compares the client's `PatchVersion` string against the server's and rejects mismatches. Increment `PatchVersion` (and keep `ClientVersion`/`ServerVersion` equal to it) for every release, since any client/server code change can desync gameplay even when networked variables are unchanged.
-* Keep it a 4-digit integer. The engine compares the strings with `strncmp` limited to the server string's length, so differing lengths compare wrongly (e.g. `999` vs `1000`) or match by prefix (e.g. `100` vs `1001`).
+* Keep it a positive integer without leading zeros. It may grow past four digits, as TF2's own `steam.inf` does. The engine compares the strings with `strncmp` limited to the server string's length, so a server version that is a prefix of a client version accepts that client (e.g. server `2001` accepts client `20015`).
 * Never use `2000`. It is a magic value that disables both the version check and `sv_pure` whitelists.
 
 Releases are cut by the manually dispatched `Release` workflow (`.github/workflows/release.yml`) on `master`. The workflow:
-* Tags the release `v<year>.<month>-<patch>`. `<year>` and `<month>` are the UTC date at release time, with the month not zero-padded (e.g. `v2026.1-0`). `<patch>` is the release's number within that month, starting at `0`.
+* Tags the release `v<number>`, where `<number>` starts at `1` and goes up by one with each full release.
+* Treats a non-empty `prerelease` input as a pre-release label and appends it after a dash (e.g. `v3-rc1`). A pre-release doesn't use up `<number>`, so it shares its number with the full release that follows. It still needs its own `PatchVersion` and is followed by a version bump.
 * Refuses to release unless `PatchVersion` is greater than the previous release's.
 * After publishing, commits the incremented `PatchVersion`/`ClientVersion`/`ServerVersion` to `master`. The version in `master` is therefore already the one the next release ships, so don't bump it by hand.
 
