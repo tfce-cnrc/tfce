@@ -203,8 +203,8 @@
 	{
 		"ControlName"	"CExImageButton"
 		"fieldName"		"FindAGameButton"
-		"xpos"			"c-290"
-		"ypos"			"164"
+		"xpos"			"c-290+2"
+		"ypos"			"rs1-300"
 		"zpos"			"5"
 		"wide"			"150"
 		"tall"			"25"
@@ -246,8 +246,8 @@
 	{
 		"ControlName"	"CExImageButton"
 		"fieldName"		"HostGameButton"
-		"xpos"			"c-290"
-		"ypos"			"191"
+		"xpos"			"c-290+2"
+		"ypos"			"rs1-270"
 		"zpos"			"5"
 		"wide"			"150"
 		"tall"			"25"
@@ -1197,8 +1197,8 @@
 	{
 		"ControlName"	"CExImageButton"
 		"fieldName"		"CharacterSetupButton"
-		"xpos"			"c-130-2"
-		"ypos"			"rs1-200"
+		"xpos"			"c-290+2"
+		"ypos"			"rs1-230"
 		"wide"			"100"
 		"tall"			"25"
 		"autoResize"	"0"
