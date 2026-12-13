@@ -142,4 +142,30 @@ private:
 	Color						m_colSetName;
 };
 
+//-----------------------------------------------------------------------------
+// Purpose: The Mann Co. Catalog's tab in the character info dialog
+//-----------------------------------------------------------------------------
+class CCharInfoArmorySubPanel : public vgui::PropertyPage
+{
+	DECLARE_CLASS_SIMPLE( CCharInfoArmorySubPanel, vgui::PropertyPage );
+public:
+	CCharInfoArmorySubPanel( vgui::Panel *pParent );
+
+	void			PerformLayout( void ) override;
+
+	// Selects iItemDef the next time the page is shown, or now if it's already showing
+	void			OpenToItem( int iItemDef );
+	void			OnCharInfoClosing( void );
+
+	CArmoryPanel	*GetArmoryPanel( void ) { return m_pArmoryPanel; }
+
+	MESSAGE_FUNC( OnPageShow, "PageShow" );
+	MESSAGE_FUNC( OnPageHide, "PageHide" );
+
+private:
+	CArmoryPanel	*m_pArmoryPanel;
+	int				m_iItemDef;
+	bool			m_bShowing;
+};
+
 #endif // CHARINFO_ARMORY_SUBPANEL_H

@@ -953,3 +953,72 @@ void CArmoryPanel::OnItemLinkClicked( KeyValues *pParams )
 	m_pFilterComboBox->ActivateItemByRow( 0 );
 }
 
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+CCharInfoArmorySubPanel::CCharInfoArmorySubPanel( vgui::Panel *pParent ) : vgui::PropertyPage( pParent, "CharInfoArmorySubPanel" )
+{
+	m_pArmoryPanel = new CArmoryPanel( this, "armory_panel" );
+	m_iItemDef = 0;
+	m_bShowing = false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The catalog fills the whole page
+//-----------------------------------------------------------------------------
+void CCharInfoArmorySubPanel::PerformLayout( void )
+{
+	BaseClass::PerformLayout();
+
+	m_pArmoryPanel->SetBounds( 0, 0, GetWide(), GetTall() );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CCharInfoArmorySubPanel::OpenToItem( int iItemDef )
+{
+	m_iItemDef = iItemDef;
+
+	if ( m_bShowing )
+	{
+		OnPageShow();
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CCharInfoArmorySubPanel::OnPageShow( void )
+{
+	BaseClass::OnPageShow();
+
+	m_bShowing = true;
+	m_pArmoryPanel->ShowPanel( m_iItemDef );
+	m_iItemDef = 0;
+
+	InvalidateLayout();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CCharInfoArmorySubPanel::OnPageHide( void )
+{
+	BaseClass::OnPageHide();
+
+	OnCharInfoClosing();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CCharInfoArmorySubPanel::OnCharInfoClosing( void )
+{
+	if ( !m_bShowing )
+		return;
+
+	m_bShowing = false;
+	PostMessage( m_pArmoryPanel, new KeyValues( "Closing" ) );
+}

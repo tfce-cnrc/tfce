@@ -19,6 +19,7 @@
 #include "vgui_controls/PHandle.h"
 
 class CCharInfoLoadoutSubPanel;
+class CCharInfoArmorySubPanel;
 class CArmoryPanel;
 
 //-----------------------------------------------------------------------------
@@ -68,7 +69,7 @@ public:
 	void OnThink() override;
 
 	void		 OpenLoadoutToClass( int iClassIndex, bool bOpenClassLoadout );
-	void		 OpenLoadoutToArmory( void );
+	void		 OpenLoadoutToArmory( int iItemDef = 0 );
 	void		 OpenToPaintkitPreview( CEconItemView* pItem, bool bFixedItem, bool bFixedPaintkit );
 	void		 SetCheckForRoomOnExit( bool bCheck ) { m_bCheckForRoomOnExit = bCheck; }
 
@@ -110,6 +111,7 @@ private:
 
 	vgui::Panel					*m_pNotificationsPresentPanel;
 	CCharInfoLoadoutSubPanel	*m_pLoadoutPanel;
+	CCharInfoArmorySubPanel		*m_pArmoryPanel;
 	bool						m_bCheckForRoomOnExit;
 	bool						m_bPreventClosure;
 	int							m_iClosePanel;

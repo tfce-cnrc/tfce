@@ -258,15 +258,6 @@ void CImageButton::Paint()
 	BaseClass::Paint();
 }
 
-const char *g_pszSubButtonNames[CHSB_NUM_BUTTONS] =
-{
-	"ShowArmoryButton",		// CHSB_ARMORY,
-};
-const char *g_pszSubButtonLabelNames[CHSB_NUM_BUTTONS] =
-{
-	"ShowArmoryLabel",		// CHSB_ARMORY,
-};
-
 int g_nLoadoutClassOrder[] =
 {
 	TF_CLASS_SCOUT,
@@ -309,30 +300,19 @@ CCharInfoLoadoutSubPanel::CCharInfoLoadoutSubPanel(Panel *parent) : vgui::Proper
 			pClassButton->SetParentNeedsCursorMoveEvents( true );
 	}
 
-	for ( int i = 0; i < CHSB_NUM_BUTTONS; i++ )
-	{
-		m_pSubButtons[i] = new CImageButton( this, g_pszSubButtonNames[i] );
-		m_pButtonLabels[i] = new CExLabel( this, g_pszSubButtonLabelNames[i], "" );
-	}
-	m_iOverSubButton = -1;
-
 	m_pClassLoadoutPanel = new CClassLoadoutPanel( this );
-	m_pArmoryPanel = new CArmoryPanel( this, "armory_panel" );
 	m_pInspectPanel = new CTFItemInspectionPanel( this, "InspectionPanel" );
 	m_pSelectLabel = nullptr;
 	m_pLoadoutChangesLabel = nullptr;
 	m_pNoSteamLabel = nullptr;
 	m_pNoGCLabel = nullptr;
 	m_pClassLabel = nullptr;
-	m_pItemsLabel = nullptr;
+	m_iClassLabelYPos = 0;
 	m_bSnapClassLayout = false;
 	m_bClassLayoutDirty = false;
 	m_flStartExplanationsAt = 0;
 
 	vgui::ivgui()->AddTickSignal( GetVPanel() );
-
-	REGISTER_COLOR_AS_OVERRIDABLE( m_ItemColorNone, "itemcountcolor_noitems" );
-	REGISTER_COLOR_AS_OVERRIDABLE( m_ItemColor, "itemcountcolor" );
 }
 
 //-----------------------------------------------------------------------------
@@ -360,11 +340,6 @@ void CCharInfoLoadoutSubPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 	if ( m_pClassLabel )
 	{
 		m_pClassLabel->GetPos( ignored, m_iClassLabelYPos );
-	}
-	m_pItemsLabel = dynamic_cast<CExLabel*>( FindChildByName("ItemsLabel") );
-	if ( m_pItemsLabel )
-	{
-		m_pItemsLabel->GetPos( ignored, m_iItemLabelYPos );
 	}
 
 	// Start classes sized as if the mouse is in the middle of the screen
@@ -419,7 +394,6 @@ void CCharInfoLoadoutSubPanel::OnSelectionEnded( void )
 void CCharInfoLoadoutSubPanel::OnCancelSelection( void )
 {
 	PostMessage( m_pClassLoadoutPanel, new KeyValues("CancelSelection") );
-	PostMessage( m_pArmoryPanel, new KeyValues("CancelSelection") );
 	RequestFocus();
 }
 
@@ -430,9 +404,6 @@ void CCharInfoLoadoutSubPanel::OnCharInfoClosing( void )
 {
 	switch ( m_iShowingPanel )
 	{
-	case CHAP_ARMORY:
-		PostMessage( m_pArmoryPanel, new KeyValues("Closing") );
-		break;
 	case CHAP_LOADOUT:
 		PostMessage( m_pClassLoadoutPanel, new KeyValues("Closing") );
 		break;
@@ -441,21 +412,6 @@ void CCharInfoLoadoutSubPanel::OnCharInfoClosing( void )
 	}
 }
 
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CCharInfoLoadoutSubPanel::OnArmoryClosed( void )
-{
-	// Return to whatever we were on before opening the armory
-	PostMessage( m_pArmoryPanel, new KeyValues("Closing") );
-	m_iShowingPanel = m_iPrevShowingPanel;
-	m_iPrevShowingPanel = CHAP_ARMORY;
-	m_flStartExplanationsAt = 0; 
-	m_iCurrentClassIndex = TF_CLASS_UNDEFINED; 
-	UpdateModelPanels();
-	RequestFocus();
-}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -480,10 +436,6 @@ void CCharInfoLoadoutSubPanel::OnCommand( const char *command )
 				return;
 			}
 		}
-	}
-	else if ( !Q_strnicmp( command, "armory", 6 ) )
-	{
-		OpenToArmory();
 	}
 	else if ( FStrEq( command, "paintkit_preview" ) )
 	{
@@ -602,24 +554,17 @@ void CCharInfoLoadoutSubPanel::UpdateModelPanels( bool bOpenClassLoadout )
 	int iLabelClassToSet = -1;
 	int iClassIndexToSet = 0;
 
-	if ( m_iShowingPanel == CHAP_ARMORY )
-	{
-		m_pClassLoadoutPanel->SetVisible( false );
-		m_pArmoryPanel->ShowPanel( m_iArmoryItemDef );
-		m_pInspectPanel->SetVisible( false );
-	}
-	else if ( m_iShowingPanel == CHAP_PAINTKIT_PREVIEW )
+	if ( m_iShowingPanel == CHAP_PAINTKIT_PREVIEW )
 	{
 		m_pInspectPanel->SetVisible( true );
 	}
 	else
 	{
 		iClassIndexToSet = bOpenClassLoadout ? m_iCurrentClassIndex : TF_CLASS_UNDEFINED;
-		m_pArmoryPanel->SetVisible( false );
 		m_pInspectPanel->SetVisible( false );
 		m_pClassLoadoutPanel->SetTeam( m_iCurrentTeamIndex );
 		m_pClassLoadoutPanel->SetClass( iClassIndexToSet );
-		m_pClassLoadoutPanel->ShowPanel( iClassIndexToSet, false, (m_iPrevShowingPanel == CHAP_ARMORY) );
+		m_pClassLoadoutPanel->ShowPanel( iClassIndexToSet, false, false );
 
 		iLabelClassToSet = m_iCurrentClassIndex;
 	}
@@ -667,12 +612,6 @@ void CCharInfoLoadoutSubPanel::PerformLayout( void )
 			m_pSelectLabel->SetVisible( false );
 		if ( m_pLoadoutChangesLabel) 
 			m_pLoadoutChangesLabel->SetVisible( false );
-
-		for ( int i = 0; i < CHSB_NUM_BUTTONS; i++ )
-		{
-			m_pSubButtons[i]->SetVisible( false );
-			m_pButtonLabels[i]->SetVisible( false );
-		}
 	}
 	else
 	{
@@ -683,11 +622,6 @@ void CCharInfoLoadoutSubPanel::PerformLayout( void )
 		if ( m_pSelectLabel )
 			m_pSelectLabel->SetVisible( true );
 
-		for ( int i = 0; i < CHSB_NUM_BUTTONS; i++ )
-		{
-			m_pSubButtons[i]->SetVisible( true );
-			m_pButtonLabels[i]->SetVisible( true );
-		}
 		if ( !bChangesLabel )
 		{
 			if ( m_pSelectLabel )
@@ -704,11 +638,8 @@ void CCharInfoLoadoutSubPanel::PerformLayout( void )
 		}
 	}
 
-	m_iOverSubButton = -1;
-	if ( m_pSelectLabel )
+	if ( m_pClassLabel )
 		m_pClassLabel->SetVisible( false );
-	if ( m_pItemsLabel )
-		m_pItemsLabel->SetVisible( false );
 
 	m_bClassLayoutDirty = false;
 
@@ -781,45 +712,10 @@ void CCharInfoLoadoutSubPanel::PerformLayout( void )
 
 void CCharInfoLoadoutSubPanel::UpdateLabelFromClass( int nClass )
 {
-	if ( nClass < 0 )
+	if ( nClass < 0 || !m_pClassLabel )
 		return;
 
-	const wchar_t *wszClassName = g_pVGuiLocalize->Find( g_aPlayerClassNames[nClass] );
-	if ( m_pClassLabel )
-	{
-		m_pClassLabel->SetText( wszClassName );
-		m_pClassLabel->SetVisible( true );
-	}
-
-	if ( m_pItemsLabel )
-	{
-		m_pItemsLabel->SetVisible( true );
-	}
-
-	CUtlVector<CEconItemView*> pList;
-	int iNumItems = TFInventoryManager()->GetAllUsableItemsForSlot( nClass, -1, &pList );
-
-	if ( !iNumItems )
-	{
-		const wchar_t *wszItemsName = g_pVGuiLocalize->Find( "#NoItemsFoundShort" );
-		m_pItemsLabel->SetText( wszItemsName );
-		m_pItemsLabel->SetColorStr( m_ItemColorNone );
-	}
-	else if ( iNumItems == 1 )
-	{
-		const wchar_t *wszItemsName = g_pVGuiLocalize->Find( "#ItemsFoundShortOne" );
-		m_pItemsLabel->SetText( wszItemsName );
-		m_pItemsLabel->SetColorStr( m_ItemColor );
-	}
-	else
-	{
-		wchar_t wzCount[10];
-		_snwprintf( wzCount, ARRAYSIZE( wzCount ), L"%d", iNumItems );
-		wchar_t	wTemp[32];
-		g_pVGuiLocalize->ConstructString_safe( wTemp, g_pVGuiLocalize->Find("ItemsFoundShort"), 1, wzCount );
-		m_pItemsLabel->SetText( wTemp );
-		m_pItemsLabel->SetColorStr( m_ItemColor );
-	}
+	m_pClassLabel->SetText( g_pVGuiLocalize->Find( g_aPlayerClassNames[nClass] ) );
 
 	int iPos = 0;
 	for ( int i = TF_FIRST_NORMAL_CLASS; i <= NUM_CLASSES_IN_LOADOUT_PANEL; i++ )
@@ -837,47 +733,6 @@ void CCharInfoLoadoutSubPanel::UpdateLabelFromClass( int nClass )
 
 	m_pClassLabel->SetVisible( true );
 	m_pClassLabel->SetPos( iCenterX - (m_pClassLabel->GetWide() * 0.5), m_iClassLabelYPos );
-	m_pItemsLabel->SetVisible( true );
-	m_pItemsLabel->SetPos( iCenterX - (m_pItemsLabel->GetWide() * 0.5), m_iItemLabelYPos );
-}
-
-void CCharInfoLoadoutSubPanel::UpdateLabelFromSubButton( int nButton )
-{
-	if( nButton < 0 )
-		nButton = CHSB_NUM_BUTTONS - 1;
-	else if( nButton >= CHSB_NUM_BUTTONS )
-		nButton = 0;
-
-	if ( m_iOverSubButton == nButton )
-		return;
-
-	m_iOverSubButton = nButton;
-
-	switch ( nButton )
-	{
-	case CHSB_ARMORY:
-		m_pItemsLabel->SetText( g_pVGuiLocalize->Find( "Loadout_OpenArmoryDesc" ) );
-		break;
-	default:
-		Assert( false );
-	}
-
-	int iX, iY;
-	m_pSubButtons[nButton]->GetPos( iX, iY );
-	iX += (m_pSubButtons[nButton]->GetWide() * 0.5);
-	iY += m_pSubButtons[nButton]->GetTall() + YRES(5);
-
-	m_pItemsLabel->SetVisible( true );
-	m_pItemsLabel->SetPos( iX - (m_pItemsLabel->GetWide() * 0.5), iY + (m_iItemLabelYPos - m_iClassLabelYPos) );
-	m_pItemsLabel->SetColorStr( m_ItemColor );
-
-	for ( auto &pSubButton : m_pSubButtons )
-	{
-		pSubButton->SetArmed( false );
-	}
-
-	m_pSubButtons[nButton]->SetArmed( true );
-	m_pSubButtons[nButton]->RequestFocus();
 }
 
 //-----------------------------------------------------------------------------
@@ -957,18 +812,7 @@ void CCharInfoLoadoutSubPanel::RecalculateTargetClassLayoutAtPos( int x, int y )
 	}
 	else
 	{
-		// See if we're over a sub button
-		bool bOverSubButton = false;
-		for ( int i = 0; i < CHSB_NUM_BUTTONS; i++ )
-		{
-			if ( m_pSubButtons[i]->IsWithin(x,y) )
-			{
-				bOverSubButton = true;
-				UpdateLabelFromSubButton( i );
-			}
-		}
-
-		if ( !bOverSubButton && m_pClassLabel->IsVisible() )
+		if ( m_pClassLabel->IsVisible() )
 		{
 			// Hide the class label
 			if ( m_iMouseXPos != -1 )
@@ -978,10 +822,8 @@ void CCharInfoLoadoutSubPanel::RecalculateTargetClassLayoutAtPos( int x, int y )
 				m_bClassLayoutDirty = true;
 			}
 
-			m_iOverSubButton = -1;
 			m_iLabelSetToClass = -1;
 			m_pClassLabel->SetVisible( false );
-			m_pItemsLabel->SetVisible( false );
 		}
 	}
 }
@@ -1107,14 +949,7 @@ void CCharInfoLoadoutSubPanel::OnKeyCodePressed(vgui::KeyCode code)
 		 nButtonCode == STEAMCONTROLLER_DPAD_LEFT ||
 		 code == KEY_LEFT )
 	{
-		if ( m_iLabelSetToClass != -1 )
-		{
-			MoveCharacterSelection( -1 );
-		}
-		else
-		{
-			UpdateLabelFromSubButton( m_iOverSubButton - 1 );
-		}
+		MoveCharacterSelection( -1 );
 		return;
 	}
 	else if ( nButtonCode == KEY_XBUTTON_RIGHT || 
@@ -1123,14 +958,7 @@ void CCharInfoLoadoutSubPanel::OnKeyCodePressed(vgui::KeyCode code)
 			  nButtonCode == STEAMCONTROLLER_DPAD_RIGHT ||
 			  code == KEY_RIGHT )
 	{
-		if ( m_iLabelSetToClass != -1 )
-		{
-			MoveCharacterSelection( 1 );
-		}
-		else
-		{
-			UpdateLabelFromSubButton( m_iOverSubButton + 1 );
-		}
+		MoveCharacterSelection( 1 );
 		return;
 	}
 	else if ( nButtonCode == KEY_XBUTTON_UP || 
@@ -1163,14 +991,11 @@ void CCharInfoLoadoutSubPanel::OnKeyCodePressed(vgui::KeyCode code)
 		{
 			m_iLabelSetToClass = -1;
 			m_pClassLabel->SetVisible( false );
-			m_pItemsLabel->SetVisible( false );
 
 			for ( int iClass : g_nLoadoutClassOrder )
 			{
 				m_pClassButtons[iClass]->SetArmed( false );
 			}
-
-			UpdateLabelFromSubButton( 0 );
 		}
 		return;
 	}
