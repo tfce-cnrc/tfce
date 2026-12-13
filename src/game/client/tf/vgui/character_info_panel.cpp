@@ -84,6 +84,10 @@ CCharacterInfoPanel::CCharacterInfoPanel( Panel *parent ) : PropertyDialog(paren
 	m_pLoadoutPanel->AddActionSignalTarget( this );
 	AddPage( m_pLoadoutPanel, "#Loadout");
 
+	// Mann Co. Catalog
+	m_pArmoryPanel = new CCharInfoArmorySubPanel( this );
+	AddPage( m_pArmoryPanel, "#Armory" );
+
 	// Stat summary
 	auto *pStatSummaryPanel = new CTFStatsSummaryPanel(this);
 	pStatSummaryPanel->SetupForEmbedded();
@@ -175,11 +179,12 @@ void CCharacterInfoPanel::ShowPanel(bool bShow)
 		PostMessage( m_pLoadoutPanel, new KeyValues("CancelSelection") );
 	}
 
-	bool bWasVisible = IsVisible() && m_pLoadoutPanel->IsVisible();
+	bool bWasVisible = IsVisible();
 	SetVisible( bShow );
 	if ( bWasVisible && !bShow )
 	{
 		m_pLoadoutPanel->OnCharInfoClosing();
+		m_pArmoryPanel->OnCharInfoClosing();
 
 		// Clear this out so it doesn't affect anything the next time the econ UI is opened
 		m_iClosePanel = ECONUI_BASEUI;
@@ -275,6 +280,13 @@ void CCharacterInfoPanel::OnCommand( const char *command )
 {
 	if ( FStrEq( command, "back" ) )
 	{
+		// The catalog has no sub panels to back out of
+		if ( GetPropertySheet()->GetActivePage() == m_pArmoryPanel )
+		{
+			Close();
+			return;
+		}
+
 		// If we're inspecting an item, just close the inspection panel
 		if ( m_pLoadoutPanel->GetInspectionPanel()->IsVisible() )
 		{
@@ -329,9 +341,14 @@ void CCharacterInfoPanel::OpenLoadoutToClass( int iClassIndex, bool bOpenClassLo
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CCharacterInfoPanel::OpenLoadoutToArmory( void ) 
+void CCharacterInfoPanel::OpenLoadoutToArmory( int iItemDef ) 
 { 
-	m_pLoadoutPanel->OpenToArmory();
+	m_pArmoryPanel->OpenToItem( iItemDef );
+
+	if ( GetPropertySheet()->GetActivePage() != m_pArmoryPanel )
+	{
+		GetPropertySheet()->SetActivePage( m_pArmoryPanel );
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -347,8 +364,7 @@ void CCharacterInfoPanel::OpenToPaintkitPreview( CEconItemView* pItem, bool bFix
 //-----------------------------------------------------------------------------
 void CCharacterInfoPanel::OnOpenArmoryDirect( KeyValues *data )
 {
-	int iItemDef = data->GetInt( "itemdef", 0 );
-	m_pLoadoutPanel->OpenToArmory( iItemDef );
+	OpenLoadoutToArmory( data->GetInt( "itemdef", 0 ) );
 }
 
 //-----------------------------------------------------------------------------
@@ -468,7 +484,7 @@ bool CCharacterInfoPanel::IsUIPanelVisible( EconBaseUIPanels_t iPanel )
 	switch ( iPanel )
 	{
 	case ECONUI_ARMORY:
-		return (GetArmoryPanel() && GetArmoryPanel()->IsVisible());
+		return GetPropertySheet()->GetActivePage() == m_pArmoryPanel;
 
 	default:
 		Assert(0);
@@ -603,7 +619,7 @@ CServerNotConnectedToSteamDialog *OpenServerNotConnectedToSteamDialog( vgui::Pan
 //-----------------------------------------------------------------------------
 CArmoryPanel *CCharacterInfoPanel::GetArmoryPanel( void ) 
 { 
-	return m_pLoadoutPanel->GetArmoryPanel(); 
+	return m_pArmoryPanel->GetArmoryPanel();
 }
 
 //-----------------------------------------------------------------------------
