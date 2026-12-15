@@ -121,8 +121,45 @@ jobs:
             echo "patch_version=$patch"
           } >> "$GITHUB_OUTPUT"
 
+  # Renders the game icon and logo from their SVG sources (see
+  # scripts/generate_assets.py) once for every platform's package. Runs on the
+  # plain runner, since sourcepp's wheels need a newer glibc than Sniper has.
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        uses: awalsh128/cache-apt-pkgs-action@v2
+        with:
+          packages: ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: 'pip'
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Generate assets
+        run: python ./scripts/generate_assets.py
+
+      # Paths are kept relative to game/tfce, so the artifact unpacks straight
+      # into a package's mod folder.
+      - name: Upload assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: assets
+          path: |
+            game/tfce/icon_big.tga
+            game/tfce/materials/logo/new_tf2_logo.vtf
+          if-no-files-found: error
+
   build-linux:
-    needs: version
+    needs: [version, assets]
     runs-on: ubuntu-latest
     container: registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest
     env:
@@ -149,6 +186,12 @@ jobs:
           ./src/buildmeson release-lite
           ccache --show-stats
 
+      - name: Download assets
+        uses: actions/download-artifact@v4
+        with:
+          name: assets
+          path: generated-assets
+
       - name: Package
         env:
           VERSION: ${{ needs.version.outputs.version }}
@@ -167,6 +210,8 @@ jobs:
           git archive --prefix="$name/" HEAD:game -- ':!bin/x64' | tar -x -C dist
           mkdir -p "dist/$name/tfce/bin/linux64"
           cp -- "$bin/client.so" "$bin/server.so" "dist/$name/tfce/bin/linux64/"
+          # Generated assets replace any committed copies.
+          cp -r -- generated-assets/. "dist/$name/tfce/"
 
           tar -C dist --owner=0 --group=0 --numeric-owner -czf "dist/$name.tar.gz" "$name"
           (cd dist && sha256sum -- "$name.tar.gz" > "$name.tar.gz.sha256")
@@ -181,7 +226,7 @@ jobs:
           if-no-files-found: error
 
 # build-windows:
-#   needs: version
+#   needs: [version, assets]
 #   runs-on: windows-2025
 #   steps:
 #     - name: Checkout repository
@@ -213,6 +258,12 @@ jobs:
 #         meson compile -C _meson_/release-lite
 #         meson install -C _meson_/release-lite
 
+#     - name: Download assets
+#       uses: actions/download-artifact@v4
+#       with:
+#         name: assets
+#         path: generated-assets
+
 #     - name: Package
 #       env:
 #         VERSION: ${{ needs.version.outputs.version }}
@@ -232,6 +283,8 @@ jobs:
 #         mkdir -p "dist/$name/tfce/bin/x64"
 #         cp -- "$bin/client.dll" "$bin/server.dll" "dist/$name/tfce/bin/x64/"
 #         cp -- game/tfce_win64.exe "dist/$name/"
+#         # Generated assets replace any committed copies.
+#         cp -r -- generated-assets/. "dist/$name/tfce/"
 
 #         (cd dist && 7z a -tzip -bd "$name.zip" "$name" > /dev/null && sha256sum -- "$name.zip" > "$name.zip.sha256")
 

@@ -4,11 +4,19 @@ A mod of Team Fortress 2 aiming to iterate on gameplay and content curation, pus
 
 *AI Disclosure: This mod is/was, in some part, iteratively developed via heavy LLM code generation under consistent human direction.*
 
-## Installing
+## Installing & Running
 
-This mod can be registered as a non-Steam game/Source mod:
+Visit [Releases](https://github.com/tfce-cnrc/tfce/releases) to download the latest stable releases.
 
-Copy/move the game folder into your `Steam/steamapps/sourcemods` folder, then start or restart your Steam client. After you log in to Steam again, the game will appear in your Steam library if installed properly.
+Then, ensure the following required software is installed for launching the mod:
+
+* Steam, via Steam:
+  * Team Fortress 2
+  * Source SDK Base 2013 Multiplayer
+
+After fulfilling the requirements, this mod can be registered as a non-Steam game/Source mod through the following steps:
+
+Copy/move the game folder into your system respective `Steam/steamapps/sourcemods` folder, then start or restart your Steam client. After you log in to Steam again, the game will appear in your Steam library if installed properly.
 
 ## Build instructions
 
@@ -21,7 +29,6 @@ The game binaries are built with [Meson](https://mesonbuild.com) for Linux and W
 ### Linux
 
 Requirements:
- - Source SDK 2013 Multiplayer installed via Steam
  - podman
 
 Inside the cloned directory, navigate to `src`, run:
@@ -35,6 +42,8 @@ From the root of the cloned directory, you can then navigate to `game` and run t
 ```bash
 ./tfce_linux64
 ```
+
+Alternatively, you can copy `game` to your system respective `Steam/steamapps/sourcemods` folder or bind mount (not symlink) `game` to a new folder within the same `sourcemods` folder.
 
 ### Windows (Untested)
 
