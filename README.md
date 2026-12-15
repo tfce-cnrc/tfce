@@ -24,19 +24,31 @@ Clone the repository using the following command:
 
 `git clone https://github.com/tfce-cnrc/tfce`
 
-The game binaries are built with [Meson](https://mesonbuild.com) for Linux and Windows. Valve's VPC project generator, and with it the Windows Visual Studio projects, has been removed.
+Note: For those familiar with the SDK, the game binaries are now built with [Meson](https://mesonbuild.com) for Linux and Windows. Valve's VPC project generator and VPC files have been removed.
 
 ### Linux
 
-Requirements:
+Compilation requirements:
  - podman
 
-Inside the cloned directory, navigate to `src`, run:
+For using the svg/iconographic asset generation script, ensure the following is installed:
+- Python 3.14
+- pip, and via pip (installable via `pip install -r requirements.txt`):
+  - sourcepp
+  - ffmpeg-python
+- ffmpeg
+
+Inside the cloned directory, run:
 ```bash
-./buildmeson
+./src/buildmeson
 ```
 
 This builds all the projects inside the Steam Runtime 3 (Sniper) SDK container and copies the binaries into `game`. Pass `debug` for a build with integrated debug symbols, or `release-lite` for an optimized build without debug info; the default is `release`, which emits stripped debug information.
+
+For asset generation, run:
+```bash
+./scripts/generate_assets.py
+```
 
 From the root of the cloned directory, you can then navigate to `game` and run the mod launcher:
 ```bash
@@ -67,6 +79,10 @@ From the root of the cloned directory, you can then navigate to `game` and run t
 ```
 ./tfce_win64.exe
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## License
 
