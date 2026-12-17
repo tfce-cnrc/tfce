@@ -3230,6 +3230,10 @@ void CTFPlayer::ApplyGenericPushbackImpulse( const Vector &vecImpulse, CTFPlayer
 
 	float flScale = 1.0f;
 	CALL_ATTRIB_HOOK_FLOAT( flScale, airblast_vulnerability_multiplier );
+	if ( m_Shared.InCond( TF_COND_PHASE ) )
+	{
+		flScale *= TF_PHASE_KNOCKBACK_MULT;
+	}
 	vForce *= flScale;
 
 	// if on the ground, require min force to boost you off it
@@ -8492,12 +8496,13 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 		}
 	}
 
-	//Don't take damage while I'm phasing.
-	if ( m_Shared.InCond( TF_COND_PHASE ) && bAllowDamage == false )
+	// Phasing dodges some damage and reduces some more
+	float flPhaseDamageMult = ( m_Shared.InCond( TF_COND_PHASE ) && !bAllowDamage ) ? GetPhaseDamageMult( info ) : 1.f;
+	if ( flPhaseDamageMult < 1.f )
 	{
 		SpeakConceptIfAllowed( MP_CONCEPT_DODGE_SHOT );
 
-		if ( pAttacker && pAttacker->IsPlayer() )
+		if ( flPhaseDamageMult == 0.f && pAttacker && pAttacker->IsPlayer() )
 		{
 			CEffectData	data;
 			data.m_nHitBox = GetParticleSystemIndex( "miss_text" );
@@ -8516,14 +8521,19 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 			VectorNormalize( vecDir );
 		}
 
+		// Push from the full damage, so reduced damage still pushes as hard
 		ApplyPushFromDamage( info, vecDir );
+		info.AddDamageType( DMG_PREVENT_PHYSICS_FORCE );
 
-		if ( m_Shared.InCond( TF_COND_PHASE ) )
-		{
-			m_Shared.m_ConditionData[ TF_COND_PHASE ].m_nPreventedDamageFromCondition += info.GetDamage();
-			m_Shared.m_iPhaseDamage += info.GetDamage();
-		}
+		float flPreventedDamage = info.GetDamage() * ( 1.f - flPhaseDamageMult );
+		m_Shared.m_ConditionData[ TF_COND_PHASE ].m_nPreventedDamageFromCondition += flPreventedDamage;
+		m_Shared.m_iPhaseDamage += flPreventedDamage;
 
+		info.ScaleDamage( flPhaseDamageMult );
+	}
+
+	if ( flPhaseDamageMult == 0.f )
+	{
 		bTookDamage = false;
 	}
 	else
@@ -9587,6 +9597,11 @@ void CTFPlayer::ApplyPushFromDamage( const CTakeDamageInfo &info, Vector vecDir 
 		float flDamageForceReduction = 1.f;
 		CALL_ATTRIB_HOOK_FLOAT( flDamageForceReduction, damage_force_reduction );
 		vecForce *= flDamageForceReduction;
+
+		if ( m_Shared.InCond( TF_COND_PHASE ) )
+		{
+			vecForce *= TF_PHASE_KNOCKBACK_MULT;
+		}
 	}
 
 	ApplyAbsVelocityImpulse( vecForce );
@@ -9597,6 +9612,25 @@ void CTFPlayer::ApplyPushFromDamage( const CTakeDamageInfo &info, Vector vecDir 
 	{
 		m_bTakenBlastDamageSinceLastMovement = true;
 	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: How much of this damage a player phasing from Bonk! takes. Bullets
+//			and projectiles that don't explode miss, blast is reduced, and
+//			melee, flames and afterburn hurt normally.
+//-----------------------------------------------------------------------------
+float CTFPlayer::GetPhaseDamageMult( const CTakeDamageInfo &info ) const
+{
+	if ( info.GetDamageType() & ( DMG_BULLET | DMG_BUCKSHOT ) )
+		return 0.f;
+
+	if ( info.GetDamageType() & DMG_BLAST )
+		return TF_PHASE_BLAST_DAMAGE_MULT;
+
+	if ( dynamic_cast< CBaseProjectile * >( info.GetInflictor() ) )
+		return 0.f;
+
+	return 1.f;
 }
 
 //-----------------------------------------------------------------------------

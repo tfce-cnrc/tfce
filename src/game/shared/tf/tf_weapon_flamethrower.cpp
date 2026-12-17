@@ -1754,6 +1754,10 @@ bool CTFFlameThrower::DeflectPlayer( CTFPlayer *pTarget, CTFPlayer *pOwner, Vect
 				{ pTarget->m_Shared.AddCond( TF_COND_LOST_FOOTING, flLoseFooting ); }
 			pTarget->m_Shared.AddCond( TF_COND_AIR_CURRENT );
 			pTarget->m_Shared.AddCond( TF_COND_KNOCKED_INTO_AIR );
+			if ( pTarget->m_Shared.InCond( TF_COND_PHASE ) )
+			{
+				vecForce *= TF_PHASE_KNOCKBACK_MULT;
+			}
 			pTarget->ApplyAbsVelocityImpulse( vecForce );
 		}
 		else

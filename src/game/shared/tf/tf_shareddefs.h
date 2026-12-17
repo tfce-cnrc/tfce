@@ -1334,6 +1334,12 @@ constexpr auto TF_STUN_BY_TRIGGER					= (1<<7);
 #define TF_STUN_BOTH						TF_STUN_MOVEMENT | TF_STUN_CONTROLS
 constexpr auto TF_STUN_SOUND						= (1<<8);
 
+// Bonk! Atomic Punch (TF_COND_PHASE)
+constexpr float TF_PHASE_BLAST_DAMAGE_MULT			= 0.25f;	// Blast damage taken while phased
+constexpr float TF_PHASE_KNOCKBACK_MULT				= 0.5f;		// Knockback received while phased
+constexpr float TF_PHASE_END_SLOW_DURATION			= 3.f;		// Slow applied when the effect ends
+constexpr float TF_PHASE_END_SLOW_AMOUNT			= 0.5f;
+
 
 //-----------------
 // TF Objects Info

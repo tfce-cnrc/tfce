@@ -7431,7 +7431,7 @@
 			"prefab"	"weapon_scout_drink weapon_script_tf_weapon_lunchbox_drink"
 			"inspect_panel_dist" 			"20"
 			"item_name"	"#TF_Unique_Achievement_EnergyDrink"
-			"item_description" "#TF_Unique_Achievement_EnergyDrink_desc"
+			"item_description" "#TF_EnergyDrink_Phase_Desc"
 			"image_inventory"	"backpack/weapons/c_models/c_energy_drink/c_energy_drink"
 			"model_player"	"models/weapons/c_models/c_energy_drink/c_energy_drink.mdl"
 		}
@@ -11934,7 +11934,7 @@
 				"clip size penalty"	"0.34"
 				"scattergun no reload single"	"1"
 				"disable fancy class select anim"	"1"
-				"air jump height increased"	"1.25"
+				"increased jump height from weapon"	"1.25"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"soda_popper"
@@ -37692,7 +37692,7 @@
 		{
 			"name"	"air dash count"
 			"attribute_class"	"air_dash_count"
-			"description_string"	"#Attrib_AirDashCountIncreased"
+			"description_string"	"#Attrib_AirDashCountGrantsTripleJump"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"positive"

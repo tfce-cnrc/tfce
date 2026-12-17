@@ -3539,13 +3539,7 @@ void CTFPlayerShared::OnRemovePhase( void )
 		WRITE_SHORT( clamp( m_iPhaseDamage, 0, 10000 ) );
 	MessageEnd();
 
-	if ( m_iPhaseDamage )
-	{
-		// Apply slow based on how much damage we took while active
-		float flSlowDuration = 5.f; //RemapValClamped( m_iPhaseDamage, 10.f, 1000.f, 2.f, 6.f );
-		float flSlowAmount = RemapValClamped( m_iPhaseDamage, 10.f, 200.f, 0.25f, 0.5f );
-		StunPlayer( flSlowDuration, flSlowAmount, TF_STUN_MOVEMENT | TF_STUN_SOUND, m_pOuter );
-	}
+	StunPlayer( TF_PHASE_END_SLOW_DURATION, TF_PHASE_END_SLOW_AMOUNT, TF_STUN_MOVEMENT | TF_STUN_SOUND, m_pOuter );
 
 	m_iPhaseDamage = 0;
 
@@ -6354,8 +6348,8 @@ void CTFPlayerShared::Burn( CTFPlayer *pAttacker, CTFWeaponBase *pWeapon, float 
 	if ( !m_pOuter->IsAlive() )
 		return;
 
-	//Don't ignite if I'm in phase mode.
-	if ( InCond( TF_COND_PHASE ) )
+	// Phasing only lets flamethrowers ignite
+	if ( InCond( TF_COND_PHASE ) && !( pWeapon && pWeapon->GetWeaponID() == TF_WEAPON_FLAMETHROWER ) )
 		return;
 
 	// pyros don't burn persistently or take persistent burning damage, but we show brief burn effect so attacker can tell they hit
@@ -6534,6 +6528,10 @@ void CTFPlayerShared::MakeBleed( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, flo
 #else
 	// Don't bother if they are dead
 	if ( !m_pOuter->IsAlive() )
+		return;
+
+	// Phasing prevents bleeding
+	if ( InCond( TF_COND_PHASE ) )
 		return;
 
 	// Some items make the wearer immune to bleeding
