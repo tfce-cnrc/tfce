@@ -54,13 +54,7 @@ public:
 #ifndef CLIENT_DLL
 	float	GetForceScale( void ) override;
 	int		GetDamageCustom() override;
-
-	// The current swing started, or its owner still is, airborne from a blast jump
-	bool			IsBlastJumpSwing( void );
 #endif
-
-protected:
-	void	Swing( CTFPlayer *pPlayer ) OVERRIDE;
 
 private:
 
@@ -68,10 +62,6 @@ private:
 
 	bool			m_bHolstering;
 	float			m_flLastHealthRatio;
-
-#ifdef GAME_DLL
-	bool			m_bSwungWhileBlastJumping;
-#endif
 };
 
 #endif // TF_WEAPON_SHOVEL_H
