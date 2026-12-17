@@ -212,6 +212,7 @@ public:
 
 	bool		ShouldCollide( int collisionGroup, int contentsMask ) const override;
 	void				ApplyPushFromDamage( const CTakeDamageInfo &info, Vector vecDir );
+	float				GetPhaseDamageMult( const CTakeDamageInfo &info ) const;
 	void				PlayDamageResistSound( float flStartDamage, float flModifiedDamage );
 	bool				CheckBlockBackstab( CTFPlayer *pTFAttacker );
 
