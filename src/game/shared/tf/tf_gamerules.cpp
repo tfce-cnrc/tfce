@@ -124,7 +124,6 @@
 #include "tf_item_powerup_bottle.h"
 #include "tf_weaponbase_gun.h"
 #include "tf_weaponbase_melee.h"
-#include "tf_weapon_shovel.h"
 #include "tf_wearable_weapons.h"
 #include "tf_weapon_buff_item.h"
 #include "tf_weapon_flamethrower.h"
@@ -4660,8 +4659,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iCritWhileAirborne, crit_while_airborne );
 		if ( iCritWhileAirborne && pTFAttacker )
 		{
-			auto *pShovel = dynamic_cast< CTFShovel* >( pWeapon );
-			if ( pTFAttacker->InAirDueToExplosion() || ( pShovel && pShovel->IsBlastJumpSwing() && ( info.GetDamageType() & DMG_MELEE ) ) )
+			if ( pTFAttacker->InAirDueToExplosion() )
 			{
 				bitsDamage |= DMG_CRITICAL;
 				info.AddDamageType( DMG_CRITICAL );

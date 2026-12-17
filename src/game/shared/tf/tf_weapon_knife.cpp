@@ -24,7 +24,7 @@
 // Backstabs are valid within this cosine of the angle from the target's back (60 degrees)
 
 // Ticks after a target was last in a backstab position that a backstab still counts
-constexpr int TF_KNIFE_BACKSTAB_TOLERANCE_TICKS		= 2;
+constexpr int TF_KNIFE_BACKSTAB_TOLERANCE_TICKS		= 1;
 
 //=============================================================================
 //
