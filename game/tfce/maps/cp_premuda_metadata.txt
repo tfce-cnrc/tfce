@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Premuda"
 	"localized_name"	"#TF_Map_Premuda"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
 	"authors"	"#cp_premuda_authors"
 	"stats_identifier"	"15007744"
 	"defindex"	"229"

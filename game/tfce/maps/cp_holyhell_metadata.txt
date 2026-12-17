@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"HolyHell"
 	"localized_name"	"#TF_Map_HolyHell"
+	"game_type"	"#Gametype_CP"
+	"official"	"community"
 	"authors"	"#cp_holyhell_authors"
 	"stats_identifier"	"15138816"
 	"defindex"	"231"

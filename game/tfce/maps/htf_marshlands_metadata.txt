@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Marshlands"
 	"localized_name"	"#TF_Map_Marshlands"
+	"game_type"	"#GameType_HTF"
+	"official"	"community"
 	"authors"	"#htf_marshlands_authors"
 	"stats_identifier"	"14286848"
 	"defindex"	"218"

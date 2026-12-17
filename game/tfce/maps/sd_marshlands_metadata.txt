@@ -1,6 +1,0 @@
-"MapMetadata"
-{
-	"display_name"	"Marshlands"
-	"game_type"	"#GameType_HTF"
-	"official"	"community"
-}

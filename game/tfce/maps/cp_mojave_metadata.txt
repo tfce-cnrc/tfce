@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Mojave"
 	"localized_name"	"#TF_Map_Mojave"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
 	"authors"	"#cp_mojave_authors"
 	"stats_identifier"	"15073280"
 	"defindex"	"230"

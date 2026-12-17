@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Abbey"
 	"localized_name"	"#TF_Map_Abbey"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
 	"authors"	"#2koth_abbey_authors"
 	"stats_identifier"	"14548992"
 	"defindex"	"222"

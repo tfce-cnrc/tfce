@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"display_name"	"Permafrost"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
+}

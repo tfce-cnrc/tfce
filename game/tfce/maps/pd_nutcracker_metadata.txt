@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Nutcracker"
 	"localized_name"	"#TF_Map_Nutcracker"
+	"game_type"	"#Gametype_PlayerDestruction"
+	"official"	"community"
 	"authors"	"#pd_nutcracker_authors"
 	"stats_identifier"	"14352384"
 	"defindex"	"219"
