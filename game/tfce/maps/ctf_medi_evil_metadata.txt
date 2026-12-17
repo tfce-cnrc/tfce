@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Medi-Evil"
 	"localized_name"	"#TF_Map_MediEvil"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
 	"authors"	"#ctf_medi_evil_authors"
 	"stats_identifier"	"15335424"
 	"defindex"	"234"

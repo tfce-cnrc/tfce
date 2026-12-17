@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Camp Saxton"
 	"localized_name"	"#TF_Map_CampSaxton"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
 	"authors"	"#koth_camp_saxton_authors"
 	"stats_identifier"	"14811136"
 	"defindex"	"226"

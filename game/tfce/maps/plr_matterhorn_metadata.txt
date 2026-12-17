@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Matterhorn"
 	"localized_name"	"#TF_Map_Matterhorn"
+	"game_type"	"#Gametype_EscortRace"
+	"official"	"community"
 	"authors"	"#plr_matterhorn_authors"
 	"stats_identifier"	"14680064"
 	"defindex"	"224"

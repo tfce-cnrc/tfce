@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Shorelight"
 	"localized_name"	"#TF_Map_Shorelight"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
 	"authors"	"#koth_shorelight_authors"
 	"stats_identifier"	"14876672"
 	"defindex"	"227"

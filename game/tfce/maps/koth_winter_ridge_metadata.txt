@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Winter Ridge"
 	"localized_name"	"#TF_Map_WinterRidge"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
 	"authors"	"#koth_winter_ridge_authors"
 	"stats_identifier"	"14614528"
 	"defindex"	"223"

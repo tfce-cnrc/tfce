@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"display_name"	"Snowbank"
+	"game_type"	"#Gametype_Koth"
+	"official"	"community"
+}

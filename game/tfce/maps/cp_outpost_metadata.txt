@@ -1,0 +1,6 @@
+"MapMetadata"
+{
+	"display_name"	"Outpost"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
+}

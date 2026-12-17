@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Scarypass"
 	"localized_name"	"#TF_Map_Scarypass"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
 	"authors"	"#pl_aridpass_event_authors"
 	"stats_identifier"	"15204352"
 	"defindex"	"232"

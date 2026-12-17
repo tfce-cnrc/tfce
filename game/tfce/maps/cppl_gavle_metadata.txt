@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Gavle"
 	"localized_name"	"#TF_Map_Gavle"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
 	"authors"	"#cppl_gavle_authors"
 	"stats_identifier"	"14417920"
 	"defindex"	"220"

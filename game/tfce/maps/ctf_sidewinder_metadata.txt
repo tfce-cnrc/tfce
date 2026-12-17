@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Sidewinder"
 	"localized_name"	"#TF_Map_Sidewinder"
+	"game_type"	"#Gametype_CTF"
+	"official"	"community"
 	"authors"	"#ctf_sidewinder_authors"
 	"stats_identifier"	"14483456"
 	"defindex"	"221"

@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Redwood"
 	"localized_name"	"#TF_Map_Redwood"
+	"game_type"	"#Gametype_Escort"
+	"official"	"community"
 	"authors"	"#pl_redwood_authors"
 	"stats_identifier"	"14942208"
 	"defindex"	"228"

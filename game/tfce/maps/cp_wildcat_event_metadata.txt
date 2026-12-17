@@ -1,6 +1,9 @@
 "MapMetadata"
 {
+	"display_name"	"Scaredy-Cat"
 	"localized_name"	"#TF_Map_ScaredyCat"
+	"game_type"	"#TF_AttackDefend"
+	"official"	"community"
 	"authors"	"#cp_wildcat_event_authors"
 	"stats_identifier"	"15400960"
 	"defindex"	"235"
