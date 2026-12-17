@@ -408,9 +408,6 @@ float MerasmusModifyDamage( const CTakeDamageInfo &info )
 		case TF_WEAPON_SODA_POPPER:
 			return info.GetDamage() * 1.5f;
 
-		case TF_WEAPON_HANDGUN_SCOUT_PRIMARY:
-			return info.GetDamage() * 1.75;
-
 		case TF_WEAPON_SCATTERGUN:
 		case TF_WEAPON_REVOLVER:
 			return info.GetDamage() * 2.f;
