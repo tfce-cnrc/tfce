@@ -472,25 +472,6 @@ void CTFScatterGun::ApplyPostHitEffects( const CTakeDamageInfo &inputInfo, CTFPl
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-void CTFScatterGun::FinishReload( void )
-{
-	CTFPlayer* pOwner = ToTFPlayer( GetOwner() );
-	if ( !pOwner )
-		return;
-
-	if ( UsesClipsForAmmo1() && !m_bReloadsSingly )
-	{
-		int primary	= MIN( GetMaxClip1() - m_iClip1, pOwner->GetAmmoCount(m_iPrimaryAmmoType));	
-		m_iClip1 += primary;
-
-		// Takes a whole clip worth of ammo to reload, causing us to lose whatever was chambered.
-		pOwner->RemoveAmmo( GetMaxClip1(), m_iPrimaryAmmoType);
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
 bool CTFScatterGun::HasKnockback( void )
 {
 	int iWeaponMod = 0;
@@ -522,6 +503,22 @@ void CTFScatterGun::Equip( CBaseCombatCharacter *pOwner )
 	}
 
 	BaseClass::Equip( pOwner );
+}
+#else
+//-----------------------------------------------------------------------------
+// Purpose: Items that replace the reload sound, like the Shortstop, have reload
+//			animations without sounds, so their owner plays it. The server's copy
+//			isn't sent to the owner.
+//
+//			HACK: The Shortstop's reload sequence (ss_reload in TF2's
+//			c_scout_animations.mdl) has no AE_CL_PLAYSOUND events, unlike the other
+//			scatterguns'. Remove this once the mod ships a patched model that plays
+//			Weapon_Short_Stop.Reload from that sequence's events.
+//-----------------------------------------------------------------------------
+bool CTFScatterGun::ShouldPlayClientReloadSound()
+{
+	const CEconItemView *pItem = GetAttributeContainer()->GetItem();
+	return pItem && pItem->IsValid() && pItem->GetStaticData()->GetWeaponReplacementSound( GetTeamNumber(), RELOAD ) != nullptr;
 }
 #endif // GAME_DLL
 //-----------------------------------------------------------------------------

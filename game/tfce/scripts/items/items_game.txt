@@ -1775,71 +1775,6 @@
 				}
 			}
 		}
-		"weapon_script_tf_weapon_handgun_scout_primary"
-		{
-			"weapon_data"
-			{
-				"printname"	"#TF_Weapon_Peppergun"
-				"BuiltRightHanded"	"0"
-				"weight"	"2"
-				"WeaponType"	"primary"
-				"ITEM_FLAG_NOITEMPICKUP"	"1"
-				"Damage"	"12"
-				"Range"	"8192"
-				"BulletsPerShot"	"4"
-				"Spread"	"0.0623"
-				"TimeFireDelay"	"0.375"
-				"TimeIdle"	"5.0"
-				"TimeIdleEmpty"	"0.25"
-				"TimeReload"	"0.5"
-				"ProjectileType"	"projectile_bullet"
-				"BrassModel"	"models/weapons/shells/shell_pistol.mdl"
-				"UseRapidFireCrits"	"1"
-				"TracerEffect"	"bullet_pistol_tracer01"
-				"primary_ammo"	"TF_AMMO_PRIMARY"
-				"secondary_ammo"	"None"
-				"clip_size"	"4"
-				"default_clip"	"4"
-				"bucket"	"0"
-				"bucket_position"	"0"
-				"anim_prefix"	"ac"
-				"MuzzleFlashParticleEffect"	"muzzle_pistol"
-				"SoundData"
-				{
-					"reload"	"Weapon_Pistol.WorldReload"
-					"empty"	"Weapon_Pistol.ClipEmpty"
-					"single_shot"	"Weapon_Pistol.Single"
-					"burst"	"Weapon_Pistol.SingleCrit"
-				}
-				"TextureData"
-				{
-					"ammo"
-					{
-						"file"	"sprites/a_icons1"
-						"x"	"55"
-						"y"	"60"
-						"width"	"73"
-						"height"	"15"
-					}
-					"crosshair"
-					{
-						"file"	"sprites/crosshairs"
-						"x"	"0"
-						"y"	"0"
-						"width"	"32"
-						"height"	"32"
-					}
-					"autoaim"
-					{
-						"file"	"sprites/crosshairs"
-						"x"	"0"
-						"y"	"48"
-						"width"	"24"
-						"height"	"24"
-					}
-				}
-			}
-		}
 		"weapon_script_tf_weapon_handgun_scout_secondary"
 		{
 			"weapon_data"
@@ -9349,12 +9284,24 @@
 		"220"
 		{
 			"name"	"The Shortstop"
-			"prefab" "paintkit_base weapon_script_tf_weapon_handgun_scout_primary"
+			"prefab" "paintkit_base weapon_script_tf_weapon_scattergun"
 			"enabled"	"1"
-			"item_class"	"tf_weapon_handgun_scout_primary"
+			"item_class"	"tf_weapon_scattergun"
+			"weapon_data"
+			{
+				"printname"	"#TF_Weapon_Peppergun"
+				"PunchAngle"	"0"
+				"BrassModel"	"models/weapons/shells/shell_pistol.mdl"
+			}
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -11"
+				"scattergun no reload single"	"1"
+				"clip size penalty"	"0.67"
+				"fire rate bonus"	"0.6"
+				"weapon spread bonus"	"0.5"
+				"bullets per shot penalty"	"0.4"
+				"damage bonus"	"2"
 				"reload time increased hidden"	"1.5"
 				"disable fancy class select anim"	"1"
 			}
@@ -42977,6 +42924,16 @@
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"positive"
+			"stored_as_integer"	"0"
+		}
+		"4078"
+		{
+			"name"	"bullets per shot penalty"
+			"attribute_class"	"mult_bullets_per_shot"
+			"description_string"	"#Attrib_BulletsPerShot_Penalty"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
 	}

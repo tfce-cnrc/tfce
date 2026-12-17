@@ -55,33 +55,6 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_pistol_scout );
 
 //============================
 
-IMPLEMENT_NETWORKCLASS_ALIASED( TFPistol_ScoutPrimary, DT_WeaponPistol_ScoutPrimary )
-
-BEGIN_NETWORK_TABLE( CTFPistol_ScoutPrimary, DT_WeaponPistol_ScoutPrimary )
-END_NETWORK_TABLE()
-
-BEGIN_PREDICTION_DATA( CTFPistol_ScoutPrimary )
-END_PREDICTION_DATA()
-
-LINK_ENTITY_TO_CLASS( tf_weapon_handgun_scout_primary, CTFPistol_ScoutPrimary );
-PRECACHE_WEAPON_REGISTER( tf_weapon_handgun_scout_primary );
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFPistol_ScoutPrimary::PlayWeaponShootSound( void )
-{
-	BaseClass::PlayWeaponShootSound();
-
-	if ( TFGameRules()->GameModeUsesUpgrades() )
-	{
-		PlayUpgradedShootSound( "Weapon_Upgrade.DamageBonus" );
-	}
-}
-
-//============================
-
 IMPLEMENT_NETWORKCLASS_ALIASED( TFPistol_ScoutSecondary, DT_WeaponPistol_ScoutSecondary )
 
 BEGIN_NETWORK_TABLE( CTFPistol_ScoutSecondary, DT_WeaponPistol_ScoutSecondary )

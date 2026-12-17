@@ -122,12 +122,13 @@ public:
 	bool	Reload( void ) override;
 	void	FireBullet( CTFPlayer *pPlayer ) override;
 	virtual void	ApplyPostHitEffects( const CTakeDamageInfo &inputInfo, CTFPlayer *pPlayer );
-	void	FinishReload( void ) override;
 	virtual bool	HasKnockback( void );
 	bool			HasSelfKnockback( void );
 
 #ifdef GAME_DLL
 	void	Equip( CBaseCombatCharacter *pOwner ) override;
+#else
+	bool	ShouldPlayClientReloadSound() override;
 #endif // GAME_DLL
 };
 
