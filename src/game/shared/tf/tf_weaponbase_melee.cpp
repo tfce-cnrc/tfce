@@ -1000,7 +1000,8 @@ float CTFWeaponBaseMelee::GetForceScale( void )
 //-----------------------------------------------------------------------------
 float CTFWeaponBaseMelee::GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage )
 {
-	float flDamage = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+	float flBaseDamage = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+	float flDamage = flBaseDamage;
 	CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg );
 
 	int iCritDoesNoDamage = 0;
@@ -1031,15 +1032,14 @@ float CTFWeaponBaseMelee::GetMeleeDamage( CBaseEntity *pTarget, int* piDamageTyp
 			CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg_penalty_while_half_alive );
 		}
 
-		// Some weapons change damage based on player's health
+		// Some weapons gain a share of their base damage as their wielder is injured, from none
+		// at full health to all of the bonus at none. It adds to other damage bonuses and penalties.
 		float flReducedHealthBonus = 1.0f;
 		CALL_ATTRIB_HOOK_FLOAT( flReducedHealthBonus, mult_dmg_with_reduced_health );
 		if ( flReducedHealthBonus != 1.0f )
 		{
 			float flHealthFraction = clamp( pPlayer->HealthFraction(), 0.0f, 1.0f );
-			flReducedHealthBonus = Lerp( flHealthFraction, flReducedHealthBonus, 1.0f );
-
-			flDamage *= flReducedHealthBonus;
+			flDamage += flBaseDamage * ( flReducedHealthBonus - 1.0f ) * ( 1.0f - flHealthFraction );
 		}
 	}
 

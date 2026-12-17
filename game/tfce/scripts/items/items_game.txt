@@ -10960,8 +10960,8 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -6"
-				"dmg bonus while half dead"	"1.25"
-				"dmg penalty while half alive"	"0.75"
+				"damage penalty"	"0.7"
+				"dmg bonus with reduced health"	"1.6"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
 			"particle_suffix"	"shahanshah"
@@ -42934,6 +42934,16 @@
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
 			"effect_type"	"negative"
+			"stored_as_integer"	"0"
+		}
+		"4079"
+		{
+			"name"	"dmg bonus with reduced health"
+			"attribute_class"	"mult_dmg_with_reduced_health"
+			"description_string"	"#Attrib_DmgBonusWithReducedHealth"
+			"description_format"	"value_is_percentage"
+			"hidden"	"0"
+			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
 	}
