@@ -2332,6 +2332,7 @@ void CTFGameMovement::CategorizePosition( void )
 	if ( mv->m_vecVelocity.z > 250.0f )
 	{
 #if defined(GAME_DLL)
+		// Launched by explosion (e.g. rocket at feet)
 		if ( m_pTFPlayer->m_bTakenBlastDamageSinceLastMovement )
 		{
 			m_pTFPlayer->SetBlastJumpState( TF_PLAYER_ENEMY_BLASTED_ME );

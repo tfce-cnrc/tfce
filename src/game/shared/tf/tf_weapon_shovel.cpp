@@ -43,9 +43,6 @@ CTFShovel::CTFShovel()
 {
 	m_bHolstering = false;
 	m_flLastHealthRatio = 1.f;
-#ifdef GAME_DLL
-	m_bSwungWhileBlastJumping = false;
-#endif
 }
 
 // -----------------------------------------------------------------------------
@@ -92,30 +89,6 @@ void CTFShovel::PrimaryAttack()
 
 	BaseClass::PrimaryAttack();
 }
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CTFShovel::Swing( CTFPlayer *pPlayer )
-{
-#ifdef GAME_DLL
-	m_bSwungWhileBlastJumping = pPlayer->InAirDueToExplosion();
-#endif
-
-	BaseClass::Swing( pPlayer );
-}
-
-#ifdef GAME_DLL
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-bool CTFShovel::IsBlastJumpSwing( void )
-{
-	CTFPlayer *pOwner = GetTFPlayerOwner();
-
-	return m_bSwungWhileBlastJumping || ( pOwner && pOwner->InAirDueToExplosion() );
-}
-#endif
-
 // -----------------------------------------------------------------------------
 // Purpose:
 // -----------------------------------------------------------------------------
@@ -132,7 +105,9 @@ float CTFShovel::GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* p
 	float flDamage = BaseClass::GetMeleeDamage( pTarget, piDamageType, piCustomDamage );
 
 #ifdef GAME_DLL
-	if ( IsBlastJumpSwing() )
+	// Damage depends on whether the owner is airborne from a blast jump when the hit lands, like the crit
+	CTFPlayer *pBlastOwner = GetTFPlayerOwner();
+	if ( pBlastOwner && pBlastOwner->InAirDueToExplosion() )
 	{
 		CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg_blastjumping );
 	}
