@@ -641,7 +641,17 @@ int CTFBaseRocket::GetStunLevel( void )
 //-----------------------------------------------------------------------------
 float CTFBaseRocket::GetRadius() 
 { 
-	float flRadius = HasRocketLauncherBlast() ? TF_ROCKETLAUNCHER_RADIUS : TF_ROCKET_RADIUS;
+	float flRadius = TF_ROCKET_RADIUS;
+	if ( HasRocketLauncherBlast() )
+	{
+		// Launcher rockets take their radius from the launcher's DamageRadius, if it sets one
+		flRadius = TF_ROCKETLAUNCHER_RADIUS;
+		auto *pWeapon = dynamic_cast< CTFWeaponBase * >( GetOriginalLauncher() );
+		if ( pWeapon && pWeapon->GetTFWpnData().m_flDamageRadius > 0.0f )
+		{
+			flRadius = pWeapon->GetTFWpnData().m_flDamageRadius;
+		}
+	}
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( m_hLauncher, flRadius, mult_explosion_radius );
 
 	CBaseEntity *pAttacker = GetOwnerPlayer();
