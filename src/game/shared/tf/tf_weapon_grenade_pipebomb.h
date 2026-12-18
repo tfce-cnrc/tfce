@@ -121,6 +121,7 @@ public:
 	void			SetCanTakeDamage( bool bCanTakeDamage ) { m_bCanTakeDamage = bCanTakeDamage; }
 
 	virtual void	SetPipebombMode( int iPipebombMode = TF_GL_MODE_REGULAR );
+	void			SetProjectileSize( void );	// Sets the bounds that touch players, which SetModel() resets
 	bool			IsFizzle() { return m_bFizzle; }
 
 	virtual void	PipebombTouch( CBaseEntity *pOther );

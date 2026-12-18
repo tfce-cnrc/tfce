@@ -507,6 +507,8 @@ void CTFGrenadePipebombProjectile::Spawn()
 
 	BaseClass::Spawn();
 
+	SetProjectileSize();
+
 	m_bTouched = false;
 	m_flCreationTime = gpGlobals->curtime;
 
@@ -556,6 +558,26 @@ void CTFGrenadePipebombProjectile::Precache()
 void CTFGrenadePipebombProjectile::SetPipebombMode( int iPipebombMode /* = TF_GL_MODE_REGULAR */ )
 {
 	m_iType.Set( iPipebombMode );
+}
+
+// The bounds of the Loose Cannon's cannonballs are 50% larger than grenades'
+static const Vector s_vecCannonballMins( -3.f, -3.f, -3.f );
+static const Vector s_vecCannonballMaxs( 3.f, 3.f, 3.f );
+
+//-----------------------------------------------------------------------------
+// Purpose: Sets the bounds that touch players. SetModel() resets them to the
+//			model's bounds.
+//-----------------------------------------------------------------------------
+void CTFGrenadePipebombProjectile::SetProjectileSize( void )
+{
+	if ( m_iType == TF_GL_MODE_CANNONBALL )
+	{
+		UTIL_SetSize( this, s_vecCannonballMins, s_vecCannonballMaxs );
+	}
+	else
+	{
+		UTIL_SetSize( this, TF_GRENADE_PROJECTILE_MINS, TF_GRENADE_PROJECTILE_MAXS );
+	}
 }
 
 //-----------------------------------------------------------------------------

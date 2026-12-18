@@ -739,9 +739,9 @@ CBaseEntity *CTFWeaponBaseGun::FirePipeBomb( CTFPlayer *pPlayer, int iPipeBombTy
 		{
 			pProjectile->SetModel( attrCustomModelName.value().c_str() );
 			
-			// Set the grenade size again. It was previously set in CTFWeaponBaseGrenadeProj::Spawn() 
+			// Set the grenade size again. It was previously set in CTFGrenadePipebombProjectile::Spawn() 
 			// during CTFGrenadePipebombProjectile::Create() above, but SetModel() resets it to the model's bounds.
-			UTIL_SetSize( pProjectile, TF_GRENADE_PROJECTILE_MINS, TF_GRENADE_PROJECTILE_MAXS );
+			pProjectile->SetProjectileSize();
 		}
 	}
 
