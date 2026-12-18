@@ -175,6 +175,13 @@ enum attrib_effect_types_t
 	NUM_EFFECT_TYPES,
 };
 
+// How an attribute's description line is shown: its color and its localization token
+struct SAttributeValueDisplay
+{
+	attrib_effect_types_t	m_eEffectType = ATTRIB_EFFECT_NEUTRAL;
+	const char				*m_pszDescriptionString = nullptr;
+};
+
 enum EAssetClassAttrExportRule_t
 {
 	k_EAssetClassAttrExportRule_Default = 0,
@@ -217,11 +224,13 @@ public:
 	EAssetClassAttrExportRule_t GetAssetClassAttrExportRule() const			{ return m_eAssetClassAttrExportRule; }
 	uint32		GetAssetClassBucket() const			{ return m_unAssetClassBucket; }
 	int			GetDescriptionFormat( void ) const			{ return m_iDescriptionFormat; }
-	const char *GetDescriptionString( void ) const			{ return m_pszDescriptionString; }
 	const char *GetArmoryDescString( void ) const			{ return m_pszArmoryDesc; }
 	const char *GetAttributeClass( void ) const				{ return m_pszAttributeClass; }
 	econ_tag_handle_t GetItemDefinitionTag( void ) const	{ return m_ItemDefinitionTag; }
-	attrib_effect_types_t GetEffectType( void ) const		{ return m_iEffectType; }
+
+	// How to show the given value, or nullptr if the value has no description line
+	const SAttributeValueDisplay *GetValueDisplay( attrib_value_t value ) const;
+	attrib_effect_types_t GetEffectType( attrib_value_t value ) const;
 
 	const class ISchemaAttributeType *GetAttributeType( void ) const { return m_pAttrType; }
 
@@ -286,12 +295,26 @@ private:
 	// player item upgrades, etc. and cannot be set on items directly in the schema.
 	int			m_iUserGenerationType;
 
-	// Overall positive/negative effect. Used to color the attribute.
-	attrib_effect_types_t m_iEffectType;
-
-	// Contains the description format & string for this attribute
+	// Contains the description format for this attribute
 	int			m_iDescriptionFormat;
-	const char	*m_pszDescriptionString;
+
+	// Overall positive/negative effect, used to color the attribute, and the
+	// description string, for any value. Used without a "display" block.
+	SAttributeValueDisplay m_DisplayFixed;
+
+	// With a "display" block, values above and below the threshold are shown
+	// differently, and one exact value can have its own display. A value at the
+	// threshold has no description line.
+	bool		m_bValueDisplay;
+	float		m_flDisplayThreshold;
+	SAttributeValueDisplay m_DisplayAbove;
+	SAttributeValueDisplay m_DisplayBelow;
+	bool		m_bHasDisplayEquals;
+	float		m_flDisplayEqualsValue;
+	SAttributeValueDisplay m_DisplayEquals;
+
+	// Points the display description strings into m_pKVAttribute
+	void		ReadDisplayStrings( void );
 
 	// Contains information on how to describe items with this attribute in the Armory
 	const char	*m_pszArmoryDesc;
