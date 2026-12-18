@@ -605,6 +605,14 @@ int	CTFWeaponBase::GetMaxClip1( void ) const
 	if ( flClip >= 0 )
 	{
 		CALL_ATTRIB_HOOK_INT( flClip, mult_clipsize );
+
+		// Then flat changes, which never leave the clip empty
+		int nClipAdd = 0;
+		CALL_ATTRIB_HOOK_INT( nClipAdd, add_clipsize );
+		if ( nClipAdd != 0 )
+		{
+			flClip = Max( 1.0f, flClip + nClipAdd );
+		}
 	}
 
 	// Now handle in-game sources, otherwise we get weird numbers on things like the FAN

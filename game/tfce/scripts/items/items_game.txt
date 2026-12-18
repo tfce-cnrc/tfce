@@ -43117,6 +43117,27 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
+		"4080"
+		{
+			"name"	"clip size additive"
+			"attribute_class"	"add_clipsize"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_ClipSizeAdditive_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_ClipSizeAdditive_Negative"
+				}
+			}
+		}
 
 	}
 	"item_sets"
