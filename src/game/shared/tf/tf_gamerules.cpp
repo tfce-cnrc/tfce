@@ -1911,9 +1911,9 @@ int CTFGameRules::GetCostForUpgrade( CMannVsMachineUpgrades *pUpgrade, int iItem
 			{
 				switch ( pAttr->GetDefinitionIndex() )
 				{
-				case 4:		// clip size bonus
-				case 6:		// fire rate bonus
-				case 78:	// maxammo secondary increased
+				case 4:		// clip size
+				case 6:		// fire rate
+				case 78:	// maxammo secondary
 				case 180:	// heal on kill
 				case 266:	// projectile penetration
 				case 335:	// clip size bonus upgrade
@@ -17191,7 +17191,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 	// This is bad, but it's hopefully more maintainable than the allowed attributes block for all current & future items
 	switch ( iAttribIndex )
 	{
-	case 2:		// "damage bonus"
+	case 2:		// "damage"
 		{
 			if ( bHideDmgUpgrades )
 				return false;
@@ -17230,7 +17230,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 					( iWeaponID == TF_WEAPON_SWORD && bShieldEquipped ) );
 		}
 		break;
-	case 6:		// "fire rate bonus"
+	case 6:		// "fire rate"
 		{
 			// Heavy's version of firing speed costs more
 			bool bMinigun = iWeaponID == TF_WEAPON_MINIGUN;
@@ -17253,8 +17253,8 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 				!bMinigun );
 		}
 		break;
-	// case 8:		// "heal rate bonus"
-	case 10:	// "ubercharge rate bonus"
+	// case 8:		// "heal rate"
+	case 10:	// "ubercharge rate"
 	case 314:	// "uber duration bonus"
 	case 481:	// "canteen specialist"
 	case 482:	// "overheal expert"
@@ -17271,28 +17271,28 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 				pPlayer->IsPlayerClass( TF_CLASS_DEMOMAN ) || 
 				pPlayer->IsPlayerClass( TF_CLASS_SPY ) ) );
 		}
-	case 71:	// weapon burn dmg increased
-	case 73:	// weapon burn time increased
+	case 71:	// weapon burn dmg
+	case 73:	// weapon burn time
 		{
 			return ( iWeaponID == TF_WEAPON_FLAMETHROWER || iWeaponID == TF_WEAPON_FLAREGUN );
 		}
 		break;
-	case 76:	// "maxammo primary increased"
+	case 76:	// "maxammo primary"
 		{
 			return ( pWeapon && pWeapon->GetPrimaryAmmoType() == TF_AMMO_PRIMARY && !pWeapon->IsEnergyWeapon() );
 		}
 		break;
-	case 78:	// "maxammo secondary increased"
+	case 78:	// "maxammo secondary"
 		{
 			return ( pWeapon && pWeapon->GetPrimaryAmmoType() == TF_AMMO_SECONDARY && !pWeapon->IsEnergyWeapon() );
 		}
 		break;
-	case 90:	// "SRifle Charge rate increased"
+	case 90:	// "sniper charge rate"
 		{
 			return WeaponID_IsSniperRifle( iWeaponID );
 		}
 		break;
-	case 103:	// "Projectile speed increased"
+	case 103:	// "projectile speed"
 		{
 			if ( pWeaponGun )
 			{
@@ -17314,7 +17314,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 		}
 		break;
 	case 249:	// "charge recharge rate increased"
-	case 252:   // "damage force reduction"
+	case 252:   // "damage force"
 		{
 			return bShield;
 		}
@@ -17339,7 +17339,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 			return false;
 		}
 		break;
-	case 80:	// "maxammo metal increased"
+	case 80:	// "maxammo metal"
 	case 276:	// "bidirectional teleport"
 	case 286:	// "engy building health bonus"
 	case 343:	// "engy sentry fire rate increased"

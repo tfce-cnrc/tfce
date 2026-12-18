@@ -4919,7 +4919,7 @@
 			}
 			"static_attrs"
 			{
-				"single wep deploy time decreased"	"0.5"
+				"single wep deploy time"	"0.5"
 			}
 			"visuals"
 			{
@@ -5039,8 +5039,8 @@
 			}
 			"static_attrs"
 			{
-				"damage penalty"	"0.55"
-				"single wep holster time increased"	"1.4"
+				"damage"	"0.55"
+				"single wep holster time"	"1.4"
 				"crit mod disabled"						"0"
 				"crit vs burning players"	"1"
 				"extinguish burning on hit"	"1"
@@ -5133,8 +5133,8 @@
 			}
 			"static_attrs"
 			{
-				"single wep deploy time increased"	"1.75"
-				"single wep holster time increased"	"1.75"
+				"single wep deploy time"	"1.75"
+				"single wep holster time"	"1.75"
 			}
 		}
 
@@ -5246,10 +5246,10 @@
 			"static_attrs"
 			{
 				"mult charge turn control"	"3"
-				"max health additive bonus"	"25"
+				"max health additive"	"25"
 				"allowed in medieval mode"	"1"
-				"damage force reduction"	"0.5"
-				"move speed bonus additive"	"0.15"
+				"damage force"	"0.5"
+				"move speed additive"	"0.15"
 			}
 			"visuals"
 			{
@@ -5332,7 +5332,7 @@
 				"min_viewmodel_offset"					"12 -3 -10"
 				"is_a_sword"	"72"
 				"crit mod disabled"	"0"
-				"max health additive penalty"	"-25"
+				"max health additive"	"-25"
 				"decapitate type"	"1"
 				"special taunt"	"1"
 				"max health per head"	"15"
@@ -5494,7 +5494,7 @@
 				"min_viewmodel_offset"			"10 0 -10"
 				"lunchbox adds minicrits"	"2"
 				"move speed bonus while active"	"0.3"
-				"damage penalty"	"0.75"
+				"damage"	"0.75"
 				"self mark for death"	"3"
 				"slow self on holster"	"2"
 			}
@@ -5549,7 +5549,7 @@
 				"disable fancy class select anim"	"1"
 				"special taunt"	"1"
 				"allowed in medieval mode"	"1"
-				"max health additive bonus"	"25"
+				"max health additive"	"25"
 			}
 			"weapon_data"
 			{
@@ -5704,8 +5704,8 @@
 				"sniper fires tracer"	"1"
 				"projectile penetration"	"1"
 				"sniper no headshots"	"1"
-				"sniper charge per sec"	"0.667"
-				"maxammo primary reduced"	"0.8"
+				"sniper charge rate"	"0.667"
+				"maxammo primary"	"0.8"
 			}
 			"visuals"
 			{
@@ -6854,8 +6854,8 @@
 			{
 				"reload time increased hidden"	"0"
 				"override projectile type"	"26"
-				"single wep deploy time decreased"	"0"
-				"switch from wep deploy time decreased"	"0.2"
+				"single wep deploy time"	"0"
+				"single wep holster time"	"0.2"
 				"force weapon switch"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
@@ -6883,7 +6883,7 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"medigun charge is crit boost"	"1"
-				"ubercharge rate bonus"	"1.25"
+				"ubercharge rate"	"1.25"
 				"special taunt"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -6962,7 +6962,7 @@
 				"min_viewmodel_offset"		"10 0 -12"				
 				"heal on hit for rapidfire"	"3"
 				"health drain medic"	"-2"
-				"Projectile speed decreased"	"0.75"
+				"projectile speed"	"0.75"
 			}
 			"visuals"
 			{
@@ -7018,7 +7018,7 @@
 				"add uber charge on hit"	"0.2"
 				"lunchbox adds minicrits"	"1"
 				"special taunt"	"1"
-				"damage penalty"	"0.8"
+				"damage"	"0.8"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"ubersaw"
@@ -7151,7 +7151,7 @@
 			}
 			"static_attrs"
 			{
-				"airblast cost increased"	"2.0"
+				"airblast cost"	"2.0"
 				"mod flamethrower back crit"			"1"
 				"min_viewmodel_offset"					"10 -3 -10"
 				"flame cooldown time increased"	"1.5"
@@ -7206,9 +7206,9 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"lunchbox adds minicrits"	"1"
-				"bullets per shot bonus"	"0.75"
-				"fire rate penalty"	"1.2"
-				"minigun spindown time decreased"	"0.6"
+				"bullets per shot"	"0.75"
+				"fire rate"	"1.2"
+				"minigun spindown time"	"0.6"
 			}
 			"visuals"
 			{
@@ -7261,7 +7261,7 @@
 			{
 				"min_viewmodel_offset"		"10 0 -10"
 				"critboost on kill"	"5"
-				"fire rate penalty"	"1.2"
+				"fire rate"	"1.2"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -7336,7 +7336,7 @@
 				"min_viewmodel_offset"					"10 0 -6"
 				"mod bat launches balls"	"1"
 				"special taunt"	"1"
-				"damage penalty"	"0.65"
+				"damage"	"0.65"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
@@ -7365,12 +7365,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"bullets per shot bonus"	"1.5"
-				"clip size penalty"	"0.34"
+				"bullets per shot"	"1.5"
+				"clip size"	"0.34"
 				"scattergun no reload single"	"1"
 				"disable fancy class select anim"	"1"
 				"scattergun has self knockback"	"1"
-				"weapon spread penalty"	"1.2"
+				"weapon spread"	"1.2"
 				"mod ammo per shot"	"2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -7479,7 +7479,7 @@
 				"meter_label"							"#TF_Unique_Backstab_Shield"
 				"backstab shield"	"1"
 				"allowed in medieval mode"	"1"
-				"move speed bonus"	"1.1"
+				"move speed"	"1.1"
 				"dmg taken from melee reduced"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
@@ -7564,8 +7564,8 @@
 				"min_viewmodel_offset"		"10 0 -6"
 				"crit_dmg_falloff"			"1"
 				"revolver use hit locations"	"1"
-				"damage penalty"	"0.85"
-				"fire rate penalty"	"1.2"
+				"damage"	"0.85"
+				"fire rate"	"1.2"
 				"crit mod disabled"	"0"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
@@ -7625,9 +7625,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 -3 -10"				
-				"Blast radius decreased"	"0.4"
-				"Projectile speed increased"	"1.8"
-				"damage bonus"	"1.25"
+				"blast radius"	"0.4"
+				"projectile speed"	"1.8"
+				"damage"	"1.25"
 				"disable fancy class select anim"	"1"
 			}
 			"visuals"
@@ -7668,8 +7668,8 @@
 			{
 				"min_viewmodel_offset"		"10 -3 -11"
 				"special taunt"	"1"
-				"damage penalty"	"0.5"
-				"fire rate penalty"	"1.3"
+				"damage"	"0.5"
+				"fire rate"	"1.3"
 				"minicrit vs low health"	"0.6"
 				"crit vs low health"	"0.4"
 			}
@@ -7766,10 +7766,10 @@
 			{
 				"min_viewmodel_offset"		"10 0 -10"				
 				"sticky detonate mode"	"1"
-				"fire rate bonus"	"0.5"
+				"fire rate"	"0.5"
 				"sticky arm on surface only"	"1"
 				"stickybomb no charge"	"1"
-				"blast dmg to self decreased"	"0.7"
+				"blast dmg to self"	"0.7"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 		}
@@ -7800,8 +7800,8 @@
 			"static_attrs"
 			{
 				"allowed in medieval mode"	"1"
-				"dmg taken from blast reduced"	"0.65"
-				"charge impact damage increased"	"1.5"
+				"dmg taken from blast"	"0.65"
+				"charge impact damage"	"1.5"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
@@ -7921,10 +7921,10 @@
 				"mod sentry killed revenge"	"1"
 				"lose revenge crits on death DISPLAY ONLY"	"1"
 				"crit mod disabled"	"0"
-				"clip size penalty"	"0.5"
+				"clip size"	"0.5"
 				"special taunt"	"1"
 				"min_viewmodel_offset"		"10 0 -9"
-				"fire rate bonus"	"0.8"
+				"fire rate"	"0.8"
 			}
 			"visuals"
 			{
@@ -7973,7 +7973,7 @@
 				"min_viewmodel_offset"		"10 -2 -7"				
 				"gunslinger punch combo"	"1"
 				"mod wrench builds minisentry"	"1"
-				"max health additive bonus"	"25"
+				"max health additive"	"25"
 				"engineer sentry build rate multiplier"	"2.5"
 				"crit mod disabled"	"0"
 				"special taunt"	"1"
@@ -8018,10 +8018,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -9"				
-				"damage bonus"	"1.5"
-				"single wep deploy time increased"	"1.3"
-				"melee attack delay increased"	"1.3"
-				"fire rate penalty"	"2.0"
+				"damage"	"1.5"
+				"single wep deploy time"	"1.3"
+				"melee attack delay"	"1.3"
+				"fire rate"	"2.0"
 			}
 			"visuals"
 			{
@@ -8068,7 +8068,7 @@
 				"move speed bonus flag carrier"	"0.1"
 				"pd deposit speed increased"	"2"
 				"patient overheal penalty"	"0.5"
-				"health from healers reduced"	"0.7"
+				"health from healers"	"0.7"
 			}
 			"visuals"
 			{
@@ -8120,7 +8120,7 @@
 			{
 				"min_viewmodel_offset"		"10 -2 -9"				
 				"crit mod disabled"	"0"
-				"damage bonus"	"1.2"
+				"damage"	"1.2"
 				"engy building health bonus"	"1.2"
 				"building max level penalty"	"-1"
 				"redeploy time decreased"	"0.5"
@@ -8291,8 +8291,8 @@
 			{
 				"min_viewmodel_offset"		"10 0 -6"				
 				"bleeding duration"	"8"
-				"damage penalty"	"0.7"
-				"single wep deploy time decreased"	"0.75"
+				"damage"	"0.7"
+				"single wep deploy time"	"0.75"
 			}
 			"visuals"
 			{
@@ -8327,8 +8327,8 @@
 				"min_viewmodel_offset"			"10 -3 -10"
 				"is_a_sword"	"72"
 				"provide on active"	"1"
-				"damage bonus"	"1.2"
-				"move speed penalty"	"0.85"
+				"damage"	"1.2"
+				"move speed"	"0.85"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"scotsmans_skullcutter"
@@ -8381,9 +8381,9 @@
 			{
 				"min_viewmodel_offset"		"10 0 -12"
 				"ubercharge_preserved_on_spawn_max"	"0.7"
-				"max health additive penalty"	"-25"
+				"max health additive"	"-25"
 				"lunchbox adds minicrits"	"2"
-				"damage penalty"	"0.5"
+				"damage"	"0.5"
 				"heal on hit for slowfire"	"30"
 			}
 			"visuals"
@@ -9206,9 +9206,9 @@
 			{
 				"min_viewmodel_offset"				"10 2 -9"
 				"heal on kill"	"30"
-				"move speed bonus"	"1.1"
-				"damage penalty"	"0.75"
-				"max health additive penalty"	"-25"
+				"move speed"	"1.1"
+				"damage"	"0.75"
+				"max health additive"	"-25"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"powerjack"
@@ -9248,10 +9248,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"single wep deploy time decreased"		"0.4"
-				"switch from wep deploy time decreased"	"0.7"
-				"damage penalty"	"0.75"
-				"airblast cost decreased"	"0.75"
+				"single wep deploy time"		"0.4"
+				"single wep holster time"	"0.7"
+				"damage"	"0.75"
+				"airblast cost"	"0.75"
 				"airblast refire time decreased"	"0.7"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -9298,11 +9298,11 @@
 			{
 				"min_viewmodel_offset"					"10 0 -11"
 				"scattergun no reload single"	"1"
-				"clip size penalty"	"0.67"
-				"fire rate bonus"	"0.6"
-				"weapon spread bonus"	"0.5"
-				"bullets per shot penalty"	"0.4"
-				"damage bonus"	"2"
+				"clip size"	"0.67"
+				"fire rate"	"0.6"
+				"weapon spread"	"0.5"
+				"bullets per shot"	"0.4"
+				"damage"	"2"
 				"reload time increased hidden"	"1.5"
 				"disable fancy class select anim"	"1"
 			}
@@ -9469,7 +9469,7 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -6"				
-				"damage penalty"	"0.5"
+				"damage"	"0.5"
 				"reload while cloaked"	"1"
 				"no cloak damage flicker"	"1"
 				"quiet unstealth"	"1"
@@ -9542,7 +9542,7 @@
 			{
 				"min_viewmodel_offset"		"10 -2 -5"
 				"mod soldier buff type"	"2"
-				"max health additive bonus"	"20"
+				"max health additive"	"20"
 				"allowed in medieval mode"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_pack_pickup.wav"
@@ -9581,10 +9581,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"12 -4 -8"
-				"clip size penalty"	"0.75"
+				"clip size"	"0.75"
 				"disable fancy class select anim"	"1"
 				"heal on hit flat"	"15"
-				"Reload time decreased"	"0.85"
+				"reload time"	"0.85"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"black_box"
@@ -9681,10 +9681,10 @@
 				"min_viewmodel_offset"		"5 0 -8"				
 				"jarate duration"	"15"
 				"crit mod disabled"	"0"
-				"damage penalty"	"0.75"
-				"fire rate bonus"	"0.5"
+				"damage"	"0.75"
+				"fire rate"	"0.5"
 				"sniper fires tracer HIDDEN"	"1"
-				"maxammo primary reduced"	"0.8"
+				"maxammo primary"	"0.8"
 				"crit damage penalty"	"0.67"
 				"headshot slows target"	"2"
 			}
@@ -9792,10 +9792,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 -3 -10"				
-				"damage penalty"	"0"
+				"damage"	"0"
 				"crit mod disabled"	"0"
 				"no self blast dmg"	"2"
-				"maxammo primary increased"	"3.0"
+				"maxammo primary"	"3.0"
 				"cannot pick up intelligence"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -9932,12 +9932,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"damage penalty"	"0"
+				"damage"	"0"
 				"crit mod disabled"	"0"
 				"no self blast dmg"	"1"
-				"maxammo secondary increased"	"3.0"
+				"maxammo secondary"	"3.0"
 				"override projectile type"	"14"
-				"max pipebombs decreased"	"-6"
+				"max pipebombs"	"-6"
 				"cannot pick up intelligence"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -10083,7 +10083,7 @@
 			{
 				"min_viewmodel_offset"			"10 0 -12"
 				"provide on active"	"1"
-				"damage penalty"	"0.80"
+				"damage"	"0.80"
 				"enables aoe heal"	"1"
 				"health regen"	"3"
 				"special taunt"	"1"
@@ -10129,7 +10129,7 @@
 			{
 				"min_viewmodel_offset"				"10 0 -14"
 				"sniper no headshots"	"1"
-				"maxammo primary reduced"	"0.25"
+				"maxammo primary"	"0.25"
 				"allowed in medieval mode"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
@@ -10220,10 +10220,10 @@
 			{
 				"min_viewmodel_offset"					"10 0 -10"
 				"grenade no spin"	"1"
-				"Projectile speed increased"	"1.3"
-				"dmg bonus vs buildings"	"1.25"
-				"clip size penalty"	"0.5"
-				"Blast radius decreased"	"0.7"
+				"projectile speed"	"1.3"
+				"dmg vs buildings"	"1.25"
+				"clip size"	"0.5"
+				"blast radius"	"0.7"
 				"grenade explode on world contact"	"1"
 				"splash damage penalty"	"0.6"
 			}
@@ -10277,7 +10277,7 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -11"
-				"damage bonus"	"1.2"
+				"damage"	"1.2"
 				"heal on kill"	"50"
 				"health gain penalty"	"0.7"
 			}
@@ -10344,10 +10344,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -9"
-				"damage bonus"	"1.20"
-				"minigun spinup time increased"	"1.3"
-				"minigun spindown time increased"	"1.3"
-				"spun up move speed penalty"	"-0.2"
+				"damage"	"1.20"
+				"minigun spinup time"	"1.3"
+				"minigun spindown time"	"1.3"
+				"spun up move speed"	"-0.2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"brass_beast"
@@ -10401,9 +10401,9 @@
 				"min_viewmodel_offset"					"10 0 -6"
 				"drop health pack on kill"	"1"
 				"bat launches snacks DISPLAY ONLY"	"1"
-				"health from packs increased"	"1.5"
-				"melee attack delay increased"	"1.5"
-				"move speed penalty additive"	"-0.1"
+				"health from packs"	"1.5"
+				"melee attack delay"	"1.5"
+				"move speed additive"	"-0.1"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"visuals"
@@ -10494,9 +10494,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"damage bonus"	"1.25"
-				"health from healers reduced"	"0.25"
-				"health from packs increased"	"1.5"
+				"damage"	"1.25"
+				"health from healers"	"0.25"
+				"health from packs"	"1.5"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"particle_suffix"	"back_scratcher"
@@ -10534,7 +10534,7 @@
 				"min_viewmodel_offset"				"10 -3 -10"
 				"kill refills meter"	"0.25"
 				"is_a_sword"	"72"
-				"charge time increased"	"0.5"
+				"charge time"	"0.5"
 				"provide on active"	"1"
 				"dmg taken increased"	"1.15"
 				"crit mod disabled"	"0"
@@ -10586,11 +10586,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 -2 -9"
-				"Construction rate increased"	"1.3"
-				"fire rate bonus"	"0.85"
-				"Repair rate decreased"	"0.70"
-				"damage penalty"	"0.75"
-				"dmg penalty vs buildings"	"0.67"
+				"construction rate"	"1.3"
+				"fire rate"	"0.85"
+				"repair rate"	"0.70"
+				"damage"	"0.75"
+				"dmg vs buildings"	"0.67"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"jag"
@@ -10637,9 +10637,9 @@
 				"min_viewmodel_offset"					"10 0 -10"
 				"dmg from ranged reduced"	"0.7"
 				"dmg from melee increased"	"1.8"
-				"single wep holster time increased"	"2.0"
-				"single wep deploy time increased"	"2.0"
-				"melee attack delay increased"	"1.3"
+				"single wep holster time"	"2.0"
+				"single wep deploy time"	"2.0"
+				"melee attack delay"	"1.3"
 			}	
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -10698,7 +10698,7 @@
 			{
 				"min_viewmodel_offset"					"10 0 -6"
 				"crit vs burning players"	"1"
-				"damage penalty"	"0.7"
+				"damage"	"0.7"
 				"dmg taken from fire reduced on active"	"0.6"
 				"bat launches fireballs DISPLAY ONLY"	"1"
 			}
@@ -10745,12 +10745,12 @@
 			{
 				"min_viewmodel_offset"				"10 0 -10"
 				"hidden secondary max ammo penalty"	"0.5"
-				"blast dmg to self increased"	"1.50"
+				"blast dmg to self"	"1.50"
 				"minicrit vs burning player"	"1"
 				"lunchbox adds minicrits"	"1"
 				"special taunt"	"1"
-				"damage bonus"	"1.5"
-				"weapon burn time increased"	"1.6"
+				"damage"	"1.5"
+				"weapon burn time"	"1.6"
 				"explosion destroys stickybombs"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
@@ -10852,9 +10852,9 @@
 			{
 				"min_viewmodel_offset"					"10 0 -6"
 				"mark for death"	"10"
-				"damage penalty"	"0.25"
+				"damage"	"0.25"
 				"minicrits become crits"	"1"
-				"single wep deploy time decreased"	"0.4"
+				"single wep deploy time"	"0.4"
 			}
 			"visuals"
 			{
@@ -10886,7 +10886,7 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -6"
-				"max health additive penalty"	"-25"
+				"max health additive"	"-25"
 				"special taunt"	"1"
 				"heal on backstab kill"	"75"
 				"backstab angle widened"	"-0.5"
@@ -10961,7 +10961,7 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -6"
-				"damage penalty"	"0.7"
+				"damage"	"0.7"
 				"dmg bonus with reduced health"	"1.6"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
@@ -11005,7 +11005,7 @@
 			{
 				"min_viewmodel_offset"			"5 0 -8"
 				"sniper fires tracer HIDDEN"	"1"
-				"maxammo primary reduced"	"0.8"
+				"maxammo primary"	"0.8"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"bazaar_bargain"
@@ -11115,8 +11115,8 @@
 			"static_attrs"
 			{
 				"allowed in medieval mode"	"1"
-				"dmg taken from fire reduced"	"0.8"
-				"dmg taken from bullets reduced"	"0.8"
+				"dmg taken from fire"	"0.8"
+				"dmg taken from bullets"	"0.8"
 				"charge recharge rate increased"	"1.35"
 			}
 			"visuals"
@@ -11176,9 +11176,9 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"lunchbox adds minicrits"	"2"
-				"heal rate bonus"	"1.5"
+				"heal rate"	"1.5"
 				"medigun charge is megaheal"	"2"
-				"overheal penalty"	"0.5"
+				"overheal amount"	"0.5"
 			}
 			"visuals"
 			{
@@ -11245,9 +11245,9 @@
 			{
 				"min_viewmodel_offset"		"10 0 -14"				
 				"lunchbox adds minicrits"	"1"
-				"damage penalty"	"0.9"
+				"damage"	"0.9"
 				"mult_player_movespeed_active"	"1.1"
-				"clip size bonus"	"1.25"
+				"clip size"	"1.25"
 			}
 			"visuals"
 			{
@@ -11317,9 +11317,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 -4 -12"				
-				"fire rate penalty"	"1.2"
+				"fire rate"	"1.2"
 				"mod see enemy health"	"1"
-				"single wep deploy time increased"	"1.3"
+				"single wep deploy time"	"1.3"
 			}
 			"visuals"
 			{
@@ -11360,8 +11360,8 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 -3 -10"				
-				"clip size bonus"	"1.25"
-				"fire rate bonus"	"0.8"
+				"clip size"	"1.25"
+				"fire rate"	"0.8"
 				"splash damage penalty"	"0.85"
 				"mod mini-crit airborne any"	"1"
 			}
@@ -11404,10 +11404,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"clip size penalty"	"0.67"
-				"single wep deploy time decreased"	"0.7"
+				"clip size"	"0.67"
+				"single wep deploy time"	"0.7"
 				"special taunt"	"1"
-				"weapon spread bonus"	"0.9"
+				"weapon spread"	"0.9"
 			}
 			"model_player"	"models/workshop/weapons/c_models/c_reserve_shooter/c_reserve_shooter.mdl"
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -11550,11 +11550,11 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"minigun no spin sounds"	"1"
-				"weapon spread bonus"	"0.7"
-				"bullets per shot bonus"	"0.5"
-				"damage bonus"	"1.2"
-				"minigun spinup time decreased"	"0.7"
-				"spun up move speed bonus"	"0.2"
+				"weapon spread"	"0.7"
+				"bullets per shot"	"0.5"
+				"damage"	"1.2"
+				"minigun spinup time"	"0.7"
+				"spun up move speed"	"0.2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"tomislav"
@@ -11621,10 +11621,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 0 -10"
-				"damage penalty"	"0.85"
-				"clip size bonus"	"1.34"
-				"fire rate bonus"	"0.85"
-				"Reload time increased"	"1.15"
+				"damage"	"0.85"
+				"clip size"	"1.34"
+				"fire rate"	"0.85"
+				"reload time"	"1.15"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"family_business"
@@ -11667,10 +11667,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"			"10 0 -8"
-				"damage penalty"	"0.3"
-				"fire rate bonus"	"0.4"
+				"damage"	"0.3"
+				"fire rate"	"0.4"
 				"provide on active"	"1"
-				"melee attack delay decreased"	"0.5"
+				"melee attack delay"	"0.5"
 				"move speed bonus while active"	"0.15"
 				"dmg taken increased"	"1.2"
 			}
@@ -11847,7 +11847,7 @@
 			}
 			"static_attrs"
 			{
-				"damage force reduction"	"0.4"
+				"damage force"	"0.4"
 				"airblast vulnerability multiplier"	"0.4"
 				"boots falling stomp"	"1"
 				"allowed in medieval mode"	"1"
@@ -11879,7 +11879,7 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"				"10 -5 -20"
-				"damage penalty"	"0.75"
+				"damage"	"0.75"
 				"speed buff ally"	"1"
 				"melee range multiplier"	"1.7"
 				"melee bounds multiplier"	"1.55"
@@ -11930,9 +11930,9 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"Reload time decreased"	"0.8"
-				"fire rate bonus"	"0.7"
-				"clip size penalty"	"0.34"
+				"reload time"	"0.8"
+				"fire rate"	"0.7"
+				"clip size"	"0.34"
 				"scattergun no reload single"	"1"
 				"disable fancy class select anim"	"1"
 				"increased jump height from weapon"	"1.25"
@@ -12006,10 +12006,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"damage bonus"	"1.25"
-				"clip size penalty"	"0.5"
-				"weapon spread penalty"	"1.1"
-				"Reload time increased"	"1.4"
+				"damage"	"1.25"
+				"clip size"	"0.5"
+				"weapon spread"	"1.1"
+				"reload time"	"1.4"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"show_in_armory"	"1"
@@ -12063,9 +12063,9 @@
 			{
 				"min_viewmodel_offset"					"10 0 -7"
 				"air dash count"	"1"
-				"single wep deploy time increased"	"1.5"
+				"single wep deploy time"	"1.5"
 				"special taunt"	"1"
-				"fire rate penalty"	"1.4"
+				"fire rate"	"1.4"
 			}
 			"visuals_red"
 			{
@@ -12191,9 +12191,9 @@
 				"min_viewmodel_offset"		"10 0 -6"				
 				"dmg pierces resists absorbs"	"1"
 				"crit mod disabled"	"0"
-				"fire rate penalty"	"1.2"
-				"damage bonus"	"1.25"
-				"clip size penalty"	"0.84"
+				"fire rate"	"1.2"
+				"damage"	"1.25"
+				"clip size"	"0.84"
 				"cloak flicker on any damage"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
@@ -12228,9 +12228,9 @@
 			{
 				"min_viewmodel_offset"		"10 0 -6"
 				"special taunt"	"1"
-				"move speed bonus"	"1.05"
-				"damage penalty"	"0.5"
-				"single wep holster time increased"	"1.5"
+				"move speed"	"1.05"
+				"damage"	"0.5"
+				"single wep holster time"	"1.5"
 				"speed boost on backstab kill"	"3"
 			}
 			"visuals"
@@ -12270,10 +12270,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"15 2 -12"				
-				"damage bonus"	"1.5"
-				"single wep deploy time increased"	"1.3"
-				"melee attack delay increased"	"1.3"
-				"fire rate penalty"	"2.0"
+				"damage"	"1.5"
+				"single wep deploy time"	"1.3"
+				"melee attack delay"	"1.3"
+				"fire rate"	"2.0"
 			}
 			"visuals"
 			{
@@ -12494,9 +12494,9 @@
 			{
 				"min_viewmodel_offset"		"10 0 -6"				
 				"sapper kills collect crits"	"1"
-				"damage penalty"	"0.7"
+				"damage"	"0.7"
 				"crit mod disabled"	"0"
-				"Reload time increased"	"1.4"
+				"reload time"	"1.4"
 			}
 			"visuals"
 			{
@@ -12835,7 +12835,7 @@
 				"energy weapon no ammo"	"1"
 				"energy weapon no deflect"	"1"
 				"energy weapon no hurt building"	"1"
-				"Reload time increased"	"1.2"
+				"reload time"	"1.2"
 				"crit mod disabled"	"0"
 				"dmg falloff reduced no rampup"	"0.3"
 			}
@@ -12957,7 +12957,7 @@
 				"damage all connected"	"1"
 				"ragdolls become ash"	"1"
 				"crit vs connected players"	"1"
-				"damage penalty"	"0.6"
+				"damage"	"0.6"
 				"dmg penalty vs burning"	"0.6667"
 			}
 			"visuals"
@@ -13063,9 +13063,9 @@
 				"ragdolls become ash"	"1"
 				"lunchbox adds minicrits"	"2"
 				"special taunt"	"1"
-				"damage penalty"	"0.8"
-				"weapon burn time reduced"	"0.25"
-				"fire rate bonus"	"0.25"
+				"damage"	"0.8"
+				"weapon burn time"	"0.25"
+				"fire rate"	"0.25"
 			}
 			"visuals"
 			{
@@ -13258,7 +13258,7 @@
 			{
 				"min_viewmodel_offset"					"10 0 -6"
 				"mod bat launches ornaments"	"1"
-				"damage penalty"	"0.35"
+				"damage"	"0.35"
 				"effect bar recharge rate increased"	"0.75"
 			}
 			"visuals"
@@ -13379,8 +13379,8 @@
 				"crit forces victim to laugh"	"1"
 				"crit does no damage"	"1"
 				"special taunt"	"1"
-				"damage penalty"	"0.2"
-				"fire rate bonus"	"0.8"
+				"damage"	"0.2"
+				"fire rate"	"0.8"
 				"crit on consecutive hit"	"1"
 			}
 			"hide_bodygroups_deployed_only"	"1"
@@ -13491,8 +13491,8 @@
 				"projectile spread angle penalty"	"3"
 				"fire rate bonus HIDDEN"	"0.3"
 				"reload time increased hidden"	"1.3"
-				"clip size penalty"	"0.75"
-				"damage penalty"	"0.85"
+				"clip size"	"0.75"
+				"damage"	"0.85"
 			}
 			"visuals"
 			{
@@ -13567,8 +13567,8 @@
 				"hidden secondary max ammo penalty"	"0.5"
 				"mod flaregun fires pellets with knockback"	"3"
 				"special taunt"	"1"
-				"damage bonus"	"1.5"
-				"fire rate penalty"	"1.3"
+				"damage"	"1.5"
+				"fire rate"	"1.3"
 				"slow enemy on hit duration"	"2"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
@@ -13662,12 +13662,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -7"							
-				"fire rate penalty"	"1.3"
-				"clip size penalty"	"0.80"
+				"fire rate"	"1.3"
+				"clip size"	"0.80"
 				"crit mod disabled"	"0"
 				"minicrit_boost_charge_rate"	"1"
 				"minicrit_boost_when_charged"	"8"
-				"weapon spread bonus"	"0.85"
+				"weapon spread"	"0.85"
 			}
 			"visuals"
 			{
@@ -13711,10 +13711,10 @@
 			{
 				"min_viewmodel_offset"		"5 0 -8"				
 				"decapitate type"	"1"
-				"damage bonus"	"1.25"
-				"fire rate bonus"	"0.8125"
-				"maxammo primary increased"	"1.2"
-				"sniper charge per sec"	"0"
+				"damage"	"1.25"
+				"fire rate"	"0.8125"
+				"maxammo primary"	"1.2"
+				"sniper charge rate"	"0"
 				"sniper headshot delay"	"-0.2"
 				"dmg falloff reduced no rampup"	"0.5"
 			}
@@ -13756,8 +13756,8 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -12"
-				"clip size penalty"	"0.67"
-				"move speed bonus additive"	"0.3"
+				"clip size"	"0.67"
+				"move speed additive"	"0.3"
 				"air jump slows wearer"	"1"
 			}
 			"visuals"
@@ -13797,10 +13797,10 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -10"
-				"fire rate bonus"	"0.7"
-				"damage penalty"	"0.8"
-				"weapon spread penalty" "1.1"
-				"dmg penalty vs buildings"	"0.6"
+				"fire rate"	"0.7"
+				"damage"	"0.8"
+				"weapon spread" "1.1"
+				"dmg vs buildings"	"0.6"
 			}
 			"visuals"
 			{
@@ -13837,8 +13837,8 @@
 				"provide on active"	"1"
 				"mod shovel speed boost"	"2"
 				"special taunt"	"1"
-				"damage penalty"	"0.5"
-				"fire rate penalty"	"1.3"
+				"damage"	"0.5"
+				"fire rate"	"1.3"
 				"self mark for death"	"3"
 			}
 			"visuals"
@@ -13881,8 +13881,8 @@
 			{
 				"min_viewmodel_offset"		"5 -2 -4"
 				"sapper degenerates buildings"	"0.3"
-				"sapper damage penalty"	"0.0"
-				"sapper health bonus"	"1.9"
+				"sapper damage"	"0.0"
+				"sapper health"	"1.9"
 				"sapper spy damage vulnerability"	"2"
 			}
 			"visuals"
@@ -13939,9 +13939,9 @@
 				"min_viewmodel_offset"		"10 0 -9"
 				"ring of fire while aiming"	"12"
 				"uses ammo while aiming"	"3"
-				"damage penalty"	"0.6"
-				"bullets per shot bonus"	"1.5"
-				"weapon spread penalty"	"1.3"
+				"damage"	"0.6"
+				"bullets per shot"	"1.5"
+				"weapon spread"	"1.3"
 				"minigun afterburn per bullet"	"0.4"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -14367,7 +14367,7 @@
 				"override projectile type"	"17"
 				"grenade launcher mortar mode"	"1"
 				"grenade not explode on impact"	"1"
-				"Projectile speed increased"	"1.2"
+				"projectile speed"	"1.2"
 				"cannonball push back"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -14420,8 +14420,8 @@
 				"arrow heals buildings"	"60"
 				"override projectile type"	"18"
 				"mark for death on building pickup"	"1"
-				"maxammo primary reduced"	"0.5"
-				"clip size penalty"	"0.66"
+				"maxammo primary"	"0.5"
+				"clip size"	"0.66"
 				"repair health to metal ratio DISPLAY ONLY"	"4"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -14477,7 +14477,7 @@
 			{
 				"min_viewmodel_offset"		"10 0 -9"
 				"lunchbox adds minicrits"	"3"
-				"ubercharge rate bonus"	"1.5"
+				"ubercharge rate"	"1.5"
 				"medigun charge is resists"	"3"
 				"medigun bullet resist passive"	"0.15"
 				"medigun bullet resist deployed"	"0.8"
@@ -14485,7 +14485,7 @@
 				"medigun blast resist deployed"	"0.8"
 				"medigun fire resist passive"	"0.15"
 				"medigun fire resist deployed"	"0.8"
-				"heal rate penalty"	"0.5"
+				"heal rate"	"0.5"
 			}
 			"visuals"
 			{
@@ -14736,9 +14736,9 @@
 				"sniper fires tracer HIDDEN"	"1"
 				"lunchbox adds minicrits"	"3"
 				"crit kill will gib"	"1"
-				"aiming movespeed increased"	"1.5"
-				"damage bonus"	"1.25"
-				"maxammo primary reduced"	"0.8"
+				"aiming movespeed"	"1.5"
+				"damage"	"1.25"
+				"maxammo primary"	"0.8"
 				"sniper no headshot without full charge"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -14768,8 +14768,8 @@
 			}
 			"static_attrs"
 			{
-				"dmg taken from fire reduced"	"0.85"
-				"dmg taken from blast reduced"	"0.85"
+				"dmg taken from fire"	"0.85"
+				"dmg taken from blast"	"0.85"
 				"lose demo charge on damage when charging"	"1"
 				"allowed in medieval mode"	"1"
 				"full charge turn control"	"50"
@@ -14909,10 +14909,10 @@
 			{
 				"min_viewmodel_offset"					"10 0 -10"
 				"backattack minicrits"	"1"
-				"clip size bonus"	"1.34"
-				"fire rate penalty"	"1.1"
-				"weapon spread bonus"	"0.85"
-				"damage penalty"	"0.8"
+				"clip size"	"1.34"
+				"fire rate"	"1.1"
+				"weapon spread"	"0.85"
+				"damage"	"0.8"
 			}
 			"visuals"
 			{
@@ -14950,13 +14950,13 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 -3 -10"
-				"Blast radius decreased"	"0.90"
-				"damage penalty"	"0.8"
+				"blast radius"	"0.90"
+				"damage"	"0.8"
 				"rocketjump attackrate bonus"	"0.5"
 				"mini rockets"	"1"
 				"disable fancy class select anim"	"1"
 				"nonrocketjump attackrate penalty"	"1.4"
-				"clip size bonus"	"1.5"
+				"clip size"	"1.5"
 				"dmg falloff reduced"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -15200,11 +15200,11 @@
 			{
 				"min_viewmodel_offset"		"10 0 -10"				
 				"custom projectile model"	"models/workshop/weapons/c_models/c_kingmaker_sticky/w_kingmaker_stickybomb.mdl"
-				"damage penalty"	"0.85"
-				"sticky arm time bonus"	"-0.32"
+				"damage"	"0.85"
+				"sticky arm time"	"-0.32"
 				"stickybomb charge rate"	"0.7"
-				"clip size penalty"	"0.5"
-				"max pipebombs decreased"	"-2"
+				"clip size"	"0.5"
+				"max pipebombs"	"-2"
 			}
 			"visuals"
 			{
@@ -15245,7 +15245,7 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -10"
-				"Blast radius decreased"	"0.85"
+				"blast radius"	"0.85"
 				"grenade no bounce"	"1"
 				"custom projectile model"	"models/workshop/weapons/c_models/c_quadball/w_quadball_grenade.mdl"
 				"fuse bonus"	"0.7"
@@ -15303,11 +15303,11 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"					"10 0 -11"
-				"damage penalty"	"0.65"
-				"single wep deploy time decreased"	"0.5"
-				"bullets per shot bonus"	"1.6"
-				"single wep holster time increased"	"1.6"
-				"weapon spread penalty"	"1.2"
+				"damage"	"0.65"
+				"single wep deploy time"	"0.5"
+				"bullets per shot"	"1.6"
+				"single wep holster time"	"1.6"
+				"weapon spread"	"1.2"
 				"pellet hits slow target"	"3"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -15438,7 +15438,7 @@
 				"item_meter_charge_type"						"1"
 				"item_meter_charge_rate"			"30"
 				"falling_impact_radius_pushback"	"1"
-				"single wep holster time increased"	"2.0"
+				"single wep holster time"	"2.0"
 			}
 			"taunt"
 			{
@@ -15540,12 +15540,12 @@
 			"static_attrs"
 			{
 				"min_viewmodel_offset"		"10 0 -10"
-				"move speed bonus"	"1.3"
-				"damage penalty"	"0.75"
+				"move speed"	"1.3"
+				"damage"	"0.75"
 				"provide on active"	"1"
 				"lunchbox adds minicrits"	"2"
 				"self mark for death"	"3"
-				"single wep holster time increased"	"1.5"
+				"single wep holster time"	"1.5"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -35497,148 +35497,289 @@
 
 		
 	}
+	"attribute_aliases"
+	{
+		// Old attribute names, kept working for content that uses them (TF2's MvM
+		// files, community missions, maps and scripts). The schema itself uses the
+		// definitions' names.
+		"active health degen"	"active health regen"
+		"health drain"	"health regen"
+		"max pipebombs increased"	"max pipebombs"
+		"max pipebombs decreased"	"max pipebombs"
+		"max health additive bonus"	"max health additive"
+		"max health additive penalty"	"max health additive"
+		"selfdmg on hit for rapidfire"	"heal on hit for rapidfire"
+		"selfdmg on hit for slowfire"	"heal on hit for slowfire"
+		"spun up move speed bonus"	"spun up move speed"
+		"spun up move speed penalty"	"spun up move speed"
+		"move speed bonus additive"	"move speed additive"
+		"move speed penalty additive"	"move speed additive"
+		"afterburn duration bonus"	"afterburn duration"
+		"afterburn duration penalty"	"afterburn duration"
+		"blast dmg to self increased"	"blast dmg to self"
+		"blast dmg to self decreased"	"blast dmg to self"
+		"charge impact damage increased"	"charge impact damage"
+		"charge impact damage decreased"	"charge impact damage"
+		"damage force increase"	"damage force"
+		"damage force reduction"	"damage force"
+		"charge time increased"	"charge time"
+		"charge time decreased"	"charge time"
+		"airblast cost increased"	"airblast cost"
+		"airblast cost decreased"	"airblast cost"
+		"bullets per shot bonus"	"bullets per shot"
+		"bullets per shot penalty"	"bullets per shot"
+		"clip size bonus"	"clip size"
+		"clip size penalty"	"clip size"
+		"cloak consume rate increased"	"cloak consume rate"
+		"cloak consume rate decreased"	"cloak consume rate"
+		"cloak regen rate increased"	"cloak regen rate"
+		"cloak regen rate decreased"	"cloak regen rate"
+		"Construction rate increased"	"construction rate"
+		"Construction rate decreased"	"construction rate"
+		"deploy time increased"	"deploy time"
+		"deploy time decreased"	"deploy time"
+		"damage bonus"	"damage"
+		"damage penalty"	"damage"
+		"dmg falloff increased"	"dmg falloff"
+		"dmg falloff decreased"	"dmg falloff"
+		"dmg bonus vs buildings"	"dmg vs buildings"
+		"dmg penalty vs buildings"	"dmg vs buildings"
+		"self dmg push force increased"	"self dmg push force"
+		"self dmg push force decreased"	"self dmg push force"
+		"dmg taken from bullets increased"	"dmg taken from bullets"
+		"dmg taken from bullets reduced"	"dmg taken from bullets"
+		"dmg taken from crit increased"	"dmg taken from crit"
+		"dmg taken from crit reduced"	"dmg taken from crit"
+		"dmg taken from blast increased"	"dmg taken from blast"
+		"dmg taken from blast reduced"	"dmg taken from blast"
+		"dmg taken from fire increased"	"dmg taken from fire"
+		"dmg taken from fire reduced"	"dmg taken from fire"
+		"Blast radius increased"	"blast radius"
+		"Blast radius decreased"	"blast radius"
+		"flame ammopersec increased"	"flame ammopersec"
+		"flame ammopersec decreased"	"flame ammopersec"
+		"flame life bonus"	"flame life"
+		"flame life penalty"	"flame life"
+		"flame size bonus"	"flame size"
+		"flame size penalty"	"flame size"
+		"healing received bonus"	"healing received"
+		"healing received penalty"	"healing received"
+		"health from healers increased"	"health from healers"
+		"health from healers reduced"	"health from healers"
+		"health from packs increased"	"health from packs"
+		"health from packs decreased"	"health from packs"
+		"maxammo metal increased"	"maxammo metal"
+		"maxammo metal reduced"	"maxammo metal"
+		"maxammo primary increased"	"maxammo primary"
+		"maxammo primary reduced"	"maxammo primary"
+		"maxammo secondary increased"	"maxammo secondary"
+		"maxammo secondary reduced"	"maxammo secondary"
+		"heal rate bonus"	"heal rate"
+		"heal rate penalty"	"heal rate"
+		"overheal bonus"	"overheal amount"
+		"overheal penalty"	"overheal amount"
+		"overheal decay penalty"	"overheal decay"
+		"overheal decay bonus"	"overheal decay"
+		"overheal decay disabled"	"overheal decay"
+		"ubercharge rate bonus"	"ubercharge rate"
+		"ubercharge rate penalty"	"ubercharge rate"
+		"melee attack delay increased"	"melee attack delay"
+		"melee attack delay decreased"	"melee attack delay"
+		"minigun spindown time increased"	"minigun spindown time"
+		"minigun spindown time decreased"	"minigun spindown time"
+		"minigun spinup time increased"	"minigun spinup time"
+		"minigun spinup time decreased"	"minigun spinup time"
+		"aiming movespeed increased"	"aiming movespeed"
+		"aiming movespeed decreased"	"aiming movespeed"
+		"move speed bonus"	"move speed"
+		"move speed penalty"	"move speed"
+		"fire rate penalty"	"fire rate"
+		"fire rate bonus"	"fire rate"
+		"Projectile range increased"	"projectile range"
+		"Projectile range decreased"	"projectile range"
+		"Projectile speed increased"	"projectile speed"
+		"Projectile speed decreased"	"projectile speed"
+		"Reload time increased"	"reload time"
+		"Reload time decreased"	"reload time"
+		"Repair rate increased"	"repair rate"
+		"Repair rate decreased"	"repair rate"
+		"sapper damage bonus"	"sapper damage"
+		"sapper damage penalty"	"sapper damage"
+		"sapper health bonus"	"sapper health"
+		"sapper health penalty"	"sapper health"
+		"single wep deploy time increased"	"single wep deploy time"
+		"single wep deploy time decreased"	"single wep deploy time"
+		"SRifle Charge rate increased"	"sniper charge rate"
+		"SRifle Charge rate decreased"	"sniper charge rate"
+		"sniper charge per sec"	"sniper charge rate"
+		"weapon spread penalty"	"weapon spread"
+		"weapon spread bonus"	"weapon spread"
+		"single wep holster time increased"	"single wep holster time"
+		"switch from wep deploy time decreased"	"single wep holster time"
+		"weapon burn dmg increased"	"weapon burn dmg"
+		"weapon burn dmg reduced"	"weapon burn dmg"
+		"weapon burn time increased"	"weapon burn time"
+		"weapon burn time reduced"	"weapon burn time"
+		"mod rage on hit bonus"	"rage on hit"
+		"mod rage on hit penalty"	"rage on hit"
+		"sticky arm time penalty"	"sticky arm time"
+		"sticky arm time bonus"	"sticky arm time"
+	}
 	"attributes"
 	{
 
-		"1"
-		{
-			"name"	"damage penalty"
-			"attribute_class"	"mult_dmg"
-			"description_string"	"#Attrib_DamageDone_Negative"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"2"
 		{
-			"name"	"damage bonus"
+			"name"	"damage"
 			"attribute_class"	"mult_dmg"
-			"description_string"	"#Attrib_DamageDone_Positive"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"3"
-		{
-			"name"	"clip size penalty"
-			"attribute_class"	"mult_clipsize"
-			"description_string"	"#Attrib_ClipSize_Negative"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_DamageDone_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_DamageDone_Negative"
+				}
+			}
 		}
 		"4"
 		{
-			"name"	"clip size bonus"
+			"name"	"clip size"
 			"attribute_class"	"mult_clipsize"
-			"description_string"	"#Attrib_ClipSize_Positive"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"5"
-		{
-			"name"	"fire rate penalty"
-			"attribute_class"	"mult_postfiredelay"
-			"description_string"	"#Attrib_FireRate_Negative"
-			"description_format"	"value_is_inverted_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_ClipSize_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_ClipSize_Negative"
+				}
+			}
 		}
 		"6"
 		{
-			"name"	"fire rate bonus"
+			"name"	"fire rate"
 			"attribute_class"	"mult_postfiredelay"
-			"description_string"	"#Attrib_FireRate_Positive"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"7"
-		{
-			"name"	"heal rate penalty"
-			"attribute_class"	"mult_medigun_healrate"
-			"description_string"	"#Attrib_HealRate_Negative"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_FireRate_Negative"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_FireRate_Positive"
+				}
+			}
 		}
 		"8"
 		{
-			"name"	"heal rate bonus"
+			"name"	"heal rate"
 			"attribute_class"	"mult_medigun_healrate"
-			"description_string"	"#Attrib_HealRate_Positive"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"9"
-		{
-			"name"	"ubercharge rate penalty"
-			"attribute_class"	"mult_medigun_uberchargerate"
-			"description_string"	"#Attrib_UberchargeRate_Negative"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_HealRate_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_HealRate_Negative"
+				}
+			}
 		}
 		"10"
 		{
-			"name"	"ubercharge rate bonus"
+			"name"	"ubercharge rate"
 			"attribute_class"	"mult_medigun_uberchargerate"
-			"description_string"	"#Attrib_UberchargeRate_Positive"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_UberchargeRate_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_UberchargeRate_Negative"
+				}
+			}
 		}
 		"11"
 		{
-			"name"	"overheal bonus"
+			"name"	"overheal amount"
 			"attribute_class"	"mult_medigun_overheal_amount"
-			"description_string"	"#Attrib_OverhealAmount_Positive"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"12"
-		{
-			"name"	"overheal decay penalty"
-			"attribute_class"	"mult_medigun_overheal_decay"
-			"description_string"	"#Attrib_OverhealDecay_Negative"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"negative"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_OverhealAmount_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_OverhealAmount_Negative"
+				}
+			}
 		}
 		"13"
 		{
-			"name"	"overheal decay bonus"
+			"name"	"overheal decay"
 			"attribute_class"	"mult_medigun_overheal_decay"
-			"description_string"	"#Attrib_OverhealDecay_Positive"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"14"
-		{
-			"name"	"overheal decay disabled"
-			"attribute_class"	"mult_medigun_overheal_decay"
-			"description_string"	"#Attrib_OverhealDecay_Disabled"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_OverhealDecay_Negative"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_OverhealDecay_Positive"
+				}
+				"equals"
+				{
+					"value"	"0"
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_OverhealDecay_Disabled"
+				}
+			}
 		}
 		"15"
 		{
@@ -35655,12 +35796,23 @@
 		{
 			"name"	"heal on hit for rapidfire"
 			"attribute_class"	"add_onhit_addhealth"
-			"description_string"	"#Attrib_HealOnHit_Positive"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_hit"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_HealOnHit_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_HealOnHit_Negative"
+				}
+			}
 		}
 		"17"
 		{
@@ -35746,14 +35898,25 @@
 		}
 		"26"
 		{
-			"name"	"max health additive bonus"
+			"name"	"max health additive"
 			"attribute_class"	"add_maxhealth"
-			"description_string"	"#Attrib_MaxHealth_Positive"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MaxHealth_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MaxHealth_Negative"
+				}
+			}
 		}
 		"28"
 		{
@@ -35828,16 +35991,6 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"36"
-		{
-			"name"	"weapon spread penalty"
-			"attribute_class"	"mult_spread_scale"
-			"description_string"	"#Attrib_Spread_Negative"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"37"
 		{
 			"name"	"hidden primary max ammo bonus"
@@ -35854,16 +36007,6 @@
 			"attribute_class"	"set_weapon_mode"
 			"description_string"	"#Attrib_BatLaunchesBalls"
 			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"41"
-		{
-			"name"	"sniper charge per sec"
-			"attribute_class"	"mult_sniper_charge_per_sec"
-			"description_string"	"#Attrib_SniperCharge_Per_Sec"
-			"description_format"	"value_is_percentage"
 			"hidden"	"0"
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
@@ -35900,13 +36043,24 @@
 		}
 		"45"
 		{
-			"name"	"bullets per shot bonus"
+			"name"	"bullets per shot"
 			"attribute_class"	"mult_bullets_per_shot"
-			"description_string"	"#Attrib_BulletsPerShot_Bonus"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_BulletsPerShot_Bonus"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_BulletsPerShot_Penalty"
+				}
+			}
 		}
 		"46"
 		{
@@ -35959,17 +36113,6 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"54"
-		{
-			"name"	"move speed penalty"
-			"attribute_class"	"mult_player_movespeed"
-			"description_string"	"#Attrib_MoveSpeed_Penalty"
-			"description_format"	"value_is_inverted_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
-		}
 		"55"
 		{
 			"name"	"obsolete ammo penalty"
@@ -35994,122 +36137,133 @@
 		{
 			"name"	"health regen"
 			"attribute_class"	"add_health_regen"
-			"description_string"	"#Attrib_HealthRegen"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_HealthRegen"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_HealthDrain"
+				}
+			}
 		}
 		"58"
 		{
-			"name"	"self dmg push force increased"
+			"name"	"self dmg push force"
 			"attribute_class"	"mult_dmgself_push_force"
-			"description_string"	"#Attrib_SelfDmgPush_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"59"
-		{
-			"name"	"self dmg push force decreased"
-			"attribute_class"	"mult_dmgself_push_force"
-			"description_string"	"#Attrib_SelfDmgPush_Decreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_SelfDmgPush_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_SelfDmgPush_Decreased"
+				}
+			}
 		}
 		"60"
 		{
-			"name"	"dmg taken from fire reduced"
+			"name"	"dmg taken from fire"
 			"attribute_class"	"mult_dmgtaken_from_fire"
-			"description_string"	"#Attrib_DmgTaken_From_Fire_Reduced"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"61"
-		{
-			"name"	"dmg taken from fire increased"
-			"attribute_class"	"mult_dmgtaken_from_fire"
-			"description_string"	"#Attrib_DmgTaken_From_Fire_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_DmgTaken_From_Fire_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_DmgTaken_From_Fire_Reduced"
+				}
+			}
 		}
 		"62"
 		{
-			"name"	"dmg taken from crit reduced"
+			"name"	"dmg taken from crit"
 			"attribute_class"	"mult_dmgtaken_from_crit"
-			"description_string"	"#Attrib_DmgTaken_From_Crit_Reduced"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"63"
-		{
-			"name"	"dmg taken from crit increased"
-			"attribute_class"	"mult_dmgtaken_from_crit"
-			"description_string"	"#Attrib_DmgTaken_From_Crit_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_DmgTaken_From_Crit_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_DmgTaken_From_Crit_Reduced"
+				}
+			}
 		}
 		"64"
 		{
-			"name"	"dmg taken from blast reduced"
+			"name"	"dmg taken from blast"
 			"attribute_class"	"mult_dmgtaken_from_explosions"
-			"description_string"	"#Attrib_DmgTaken_From_Blast_Reduced"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"65"
-		{
-			"name"	"dmg taken from blast increased"
-			"attribute_class"	"mult_dmgtaken_from_explosions"
-			"description_string"	"#Attrib_DmgTaken_From_Blast_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_DmgTaken_From_Blast_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_DmgTaken_From_Blast_Reduced"
+				}
+			}
 		}
 		"66"
 		{
-			"name"	"dmg taken from bullets reduced"
+			"name"	"dmg taken from bullets"
 			"attribute_class"	"mult_dmgtaken_from_bullets"
-			"description_string"	"#Attrib_DmgTaken_From_Bullets_Reduced"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"67"
-		{
-			"name"	"dmg taken from bullets increased"
-			"attribute_class"	"mult_dmgtaken_from_bullets"
-			"description_string"	"#Attrib_DmgTaken_From_Bullets_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_DmgTaken_From_Bullets_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_DmgTaken_From_Bullets_Reduced"
+				}
+			}
 		}
 		"68"
 		{
@@ -36122,450 +36276,481 @@
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
 		}
-		"69"
-		{
-			"name"	"health from healers reduced"
-			"attribute_class"	"mult_health_fromhealers"
-			"description_string"	"#Attrib_HealthFromHealers_Reduced"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
-		}
 		"70"
 		{
-			"name"	"health from healers increased"
+			"name"	"health from healers"
 			"attribute_class"	"mult_health_fromhealers"
-			"description_string"	"#Attrib_HealthFromHealers_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_HealthFromHealers_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_HealthFromHealers_Reduced"
+				}
+			}
 		}
 		"71"
 		{
-			"name"	"weapon burn dmg increased"
+			"name"	"weapon burn dmg"
 			"attribute_class"	"mult_wpn_burndmg"
-			"description_string"	"#Attrib_WpnBurnDmg_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"72"
-		{
-			"name"	"weapon burn dmg reduced"
-			"attribute_class"	"mult_wpn_burndmg"
-			"description_string"	"#Attrib_WpnBurnDmg_Reduced"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_WpnBurnDmg_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_WpnBurnDmg_Reduced"
+				}
+			}
 		}
 		"73"
 		{
-			"name"	"weapon burn time increased"
+			"name"	"weapon burn time"
 			"attribute_class"	"mult_wpn_burntime"
-			"description_string"	"#Attrib_WpnBurnTime_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"74"
-		{
-			"name"	"weapon burn time reduced"
-			"attribute_class"	"mult_wpn_burntime"
-			"description_string"	"#Attrib_WpnBurnTime_Reduced"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_WpnBurnTime_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_WpnBurnTime_Reduced"
+				}
+			}
 		}
 		"75"
 		{
-			"name"	"aiming movespeed increased"
+			"name"	"aiming movespeed"
 			"attribute_class"	"mult_player_aiming_movespeed"
-			"description_string"	"#Attrib_AimingMoveSpeed_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_AimingMoveSpeed_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_AimingMoveSpeed_Decreased"
+				}
+			}
 		}
 		"76"
 		{
-			"name"	"maxammo primary increased"
+			"name"	"maxammo primary"
 			"attribute_class"	"mult_maxammo_primary"
-			"description_string"	"#Attrib_MaxammoPrimary_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"77"
-		{
-			"name"	"maxammo primary reduced"
-			"attribute_class"	"mult_maxammo_primary"
-			"description_string"	"#Attrib_MaxammoPrimary_Reduced"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MaxammoPrimary_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MaxammoPrimary_Reduced"
+				}
+			}
 		}
 		"78"
 		{
-			"name"	"maxammo secondary increased"
+			"name"	"maxammo secondary"
 			"attribute_class"	"mult_maxammo_secondary"
-			"description_string"	"#Attrib_MaxammoSecondary_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"79"
-		{
-			"name"	"maxammo secondary reduced"
-			"attribute_class"	"mult_maxammo_secondary"
-			"description_string"	"#Attrib_MaxammoSecondary_Reduced"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MaxammoSecondary_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MaxammoSecondary_Reduced"
+				}
+			}
 		}
 		"80"
 		{
-			"name"	"maxammo metal increased"
+			"name"	"maxammo metal"
 			"attribute_class"	"mult_maxammo_metal"
-			"description_string"	"#Attrib_MaxammoMetal_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"81"
-		{
-			"name"	"maxammo metal reduced"
-			"attribute_class"	"mult_maxammo_metal"
-			"description_string"	"#Attrib_MaxammoMetal_Reduced"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
-		}
-		"82"
-		{
-			"name"	"cloak consume rate increased"
-			"attribute_class"	"mult_cloak_meter_consume_rate"
-			"description_string"	"#Attrib_CloakConsumeRate_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MaxammoMetal_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MaxammoMetal_Reduced"
+				}
+			}
 		}
 		"83"
 		{
-			"name"	"cloak consume rate decreased"
+			"name"	"cloak consume rate"
 			"attribute_class"	"mult_cloak_meter_consume_rate"
-			"description_string"	"#Attrib_CloakConsumeRate_Decreased"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_CloakConsumeRate_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_CloakConsumeRate_Decreased"
+				}
+			}
 		}
 		"84"
 		{
-			"name"	"cloak regen rate increased"
+			"name"	"cloak regen rate"
 			"attribute_class"	"mult_cloak_meter_regen_rate"
-			"description_string"	"#Attrib_CloakRegenRate_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"85"
-		{
-			"name"	"cloak regen rate decreased"
-			"attribute_class"	"mult_cloak_meter_regen_rate"
-			"description_string"	"#Attrib_CloakRegenRate_Decreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
-		"86"
-		{
-			"name"	"minigun spinup time increased"
-			"attribute_class"	"mult_minigun_spinup_time"
-			"description_string"	"#Attrib_MinigunSpinup_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_CloakRegenRate_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_CloakRegenRate_Decreased"
+				}
+			}
 		}
 		"87"
 		{
-			"name"	"minigun spinup time decreased"
+			"name"	"minigun spinup time"
 			"attribute_class"	"mult_minigun_spinup_time"
-			"description_string"	"#Attrib_MinigunSpinup_Decreased"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MinigunSpinup_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MinigunSpinup_Decreased"
+				}
+			}
 		}
 		"88"
 		{
-			"name"	"max pipebombs increased"
+			"name"	"max pipebombs"
 			"attribute_class"	"add_max_pipebombs"
-			"description_string"	"#Attrib_MaxPipebombs_Increased"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"89"
-		{
-			"name"	"max pipebombs decreased"
-			"attribute_class"	"add_max_pipebombs"
-			"description_string"	"#Attrib_MaxPipebombs_Decreased"
-			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MaxPipebombs_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MaxPipebombs_Decreased"
+				}
+			}
 		}
 		"90"
 		{
-			"name"	"SRifle Charge rate increased"
+			"name"	"sniper charge rate"
 			"attribute_class"	"mult_sniper_charge_per_sec"
-			"description_string"	"#Attrib_SRifleChargeRate_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"91"
-		{
-			"name"	"SRifle Charge rate decreased"
-			"attribute_class"	"mult_sniper_charge_per_sec"
-			"description_string"	"#Attrib_SRifleChargeRate_Decreased"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"negative"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_SRifleChargeRate_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_SRifleChargeRate_Decreased"
+				}
+				"equals"
+				{
+					"value"	"0"
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_SniperCharge_Disabled"
+				}
+			}
 		}
 		"92"
 		{
-			"name"	"Construction rate increased"
+			"name"	"construction rate"
 			"attribute_class"	"mult_construction_value"
-			"description_string"	"#Attrib_ConstructionRate_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"93"
-		{
-			"name"	"Construction rate decreased"
-			"attribute_class"	"mult_construction_value"
-			"description_string"	"#Attrib_ConstructionRate_Decreased"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"negative"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_ConstructionRate_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_ConstructionRate_Decreased"
+				}
+			}
 		}
 		"94"
 		{
-			"name"	"Repair rate increased"
+			"name"	"repair rate"
 			"attribute_class"	"mult_repair_value"
-			"description_string"	"#Attrib_RepairRate_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"95"
-		{
-			"name"	"Repair rate decreased"
-			"attribute_class"	"mult_repair_value"
-			"description_string"	"#Attrib_RepairRate_Decreased"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"negative"
 			"stored_as_integer"	"0"
-		}
-		"96"
-		{
-			"name"	"Reload time increased"
-			"attribute_class"	"mult_reload_time"
-			"description_string"	"#Attrib_ReloadTime_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_RepairRate_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_RepairRate_Decreased"
+				}
+			}
 		}
 		"97"
 		{
-			"name"	"Reload time decreased"
+			"name"	"reload time"
 			"attribute_class"	"mult_reload_time"
-			"description_string"	"#Attrib_ReloadTime_Decreased"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"98"
-		{
-			"name"	"selfdmg on hit for rapidfire"
-			"attribute_class"	"add_onhit_addhealth"
-			"description_string"	"#Attrib_HealOnHit_Negative"
-			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_hit"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_ReloadTime_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_ReloadTime_Decreased"
+				}
+			}
 		}
 		"99"
 		{
-			"name"	"Blast radius increased"
+			"name"	"blast radius"
 			"attribute_class"	"mult_explosion_radius"
-			"description_string"	"#Attrib_BlastRadius_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"100"
-		{
-			"name"	"Blast radius decreased"
-			"attribute_class"	"mult_explosion_radius"
-			"description_string"	"#Attrib_BlastRadius_Decreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_BlastRadius_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_BlastRadius_Decreased"
+				}
+			}
 		}
 		"101"
 		{
-			"name"	"Projectile range increased"
+			"name"	"projectile range"
 			"attribute_class"	"mult_projectile_range"
-			"description_string"	"#Attrib_ProjectileRange_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"102"
-		{
-			"name"	"Projectile range decreased"
-			"attribute_class"	"mult_projectile_range"
-			"description_string"	"#Attrib_ProjectileRange_Decreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_ProjectileRange_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_ProjectileRange_Decreased"
+				}
+			}
 		}
 		"103"
 		{
-			"name"	"Projectile speed increased"
+			"name"	"projectile speed"
 			"attribute_class"	"mult_projectile_speed"
-			"description_string"	"#Attrib_ProjectileSpeed_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"104"
-		{
-			"name"	"Projectile speed decreased"
-			"attribute_class"	"mult_projectile_speed"
-			"description_string"	"#Attrib_ProjectileSpeed_Decreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
-		"105"
-		{
-			"name"	"overheal penalty"
-			"attribute_class"	"mult_medigun_overheal_amount"
-			"description_string"	"#Attrib_OverhealAmount_Negative"
-			"description_format"	"value_is_inverted_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_ProjectileSpeed_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_ProjectileSpeed_Decreased"
+				}
+			}
 		}
 		"106"
 		{
-			"name"	"weapon spread bonus"
+			"name"	"weapon spread"
 			"attribute_class"	"mult_spread_scale"
-			"description_string"	"#Attrib_Spread_Positive"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_Spread_Negative"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_Spread_Positive"
+				}
+			}
 		}
 		"107"
 		{
-			"name"	"move speed bonus"
+			"name"	"move speed"
 			"attribute_class"	"mult_player_movespeed"
-			"description_string"	"#Attrib_MoveSpeed_Bonus"
-			"description_format"	"value_is_percentage"
+			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MoveSpeed_Bonus"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MoveSpeed_Penalty"
+				}
+			}
 		}
 		"108"
 		{
-			"name"	"health from packs increased"
+			"name"	"health from packs"
 			"attribute_class"	"mult_health_frompacks"
-			"description_string"	"#Attrib_HealthFromPacks_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"109"
-		{
-			"name"	"health from packs decreased"
-			"attribute_class"	"mult_health_frompacks"
-			"description_string"	"#Attrib_HealthFromPacks_Decreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_HealthFromPacks_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_HealthFromPacks_Decreased"
+				}
+			}
 		}
 		"110"
 		{
 			"name"	"heal on hit for slowfire"
 			"attribute_class"	"add_onhit_addhealth"
-			"description_string"	"#Attrib_HealOnHit_Positive"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_hit"
 			"stored_as_integer"	"0"
-		}
-		"111"
-		{
-			"name"	"selfdmg on hit for slowfire"
-			"attribute_class"	"add_onhit_addhealth"
-			"description_string"	"#Attrib_HealOnHit_Negative"
-			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_hit"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_HealOnHit_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_HealOnHit_Negative"
+				}
+			}
 		}
 		"112"
 		{
@@ -36619,25 +36804,26 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"117"
-		{
-			"name"	"dmg falloff increased"
-			"attribute_class"	"mult_dmg_falloff"
-			"description_string"	"#Attrib_Dmg_Falloff_Increased"
-			"description_format"	"value_is_inverted_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"118"
 		{
-			"name"	"dmg falloff decreased"
+			"name"	"dmg falloff"
 			"attribute_class"	"mult_dmg_falloff"
-			"description_string"	"#Attrib_Dmg_Falloff_Decreased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_Dmg_Falloff_Increase"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_Dmg_Falloff_Decreased"
+				}
+			}
 		}
 		"119"
 		{
@@ -36647,16 +36833,6 @@
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"120"
-		{
-			"name"	"sticky arm time penalty"
-			"attribute_class"	"sticky_arm_time"
-			"description_string"	"#Attrib_StickyArmTimePenalty"
-			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
 		"121"
@@ -36689,26 +36865,26 @@
 			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
-		"125"
-		{
-			"name"	"max health additive penalty"
-			"attribute_class"	"add_maxhealth"
-			"description_string"	"#Attrib_MaxHealth_Negative"
-			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
-		}
 		"126"
 		{
-			"name"	"sticky arm time bonus"
+			"name"	"sticky arm time"
 			"attribute_class"	"sticky_arm_time"
-			"description_string"	"#Attrib_StickyArmTimeBonus"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_StickyArmTimePenalty"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_StickyArmTimeBonus"
+				}
+			}
 		}
 		"127"
 		{
@@ -36729,17 +36905,6 @@
 			"hidden"	"0"
 			"effect_type"	"neutral"
 			"armory_desc"	"on_active"
-			"stored_as_integer"	"0"
-		}
-		"129"
-		{
-			"name"	"health drain"
-			"attribute_class"	"add_health_regen"
-			"description_string"	"#Attrib_HealthDrain"
-			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
 		}
 		"134"
@@ -36775,13 +36940,24 @@
 		}
 		"137"
 		{
-			"name"	"dmg bonus vs buildings"
+			"name"	"dmg vs buildings"
 			"attribute_class"	"mult_dmg_vs_buildings"
-			"description_string"	"#Attrib_DmgVsBuilding_Increased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_DmgVsBuilding_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_DmgVsBuilding_decreased"
+				}
+			}
 		}
 		"138"
 		{
@@ -36976,45 +37152,47 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"161"
-		{
-			"name"	"flame size penalty"
-			"attribute_class"	"mult_flame_size"
-			"description_string"	"#Attrib_FlameSize_Negative"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"162"
 		{
-			"name"	"flame size bonus"
+			"name"	"flame size"
 			"attribute_class"	"mult_flame_size"
-			"description_string"	"#Attrib_FlameSize_Positive"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"163"
-		{
-			"name"	"flame life penalty"
-			"attribute_class"	"mult_flame_life"
-			"description_string"	"#Attrib_FlameLife_Negative"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_FlameSize_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_FlameSize_Negative"
+				}
+			}
 		}
 		"164"
 		{
-			"name"	"flame life bonus"
+			"name"	"flame life"
 			"attribute_class"	"mult_flame_life"
-			"description_string"	"#Attrib_FlameLife_Positive"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_FlameLife_Positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_FlameLife_Negative"
+				}
+			}
 		}
 		"165"
 		{
@@ -37057,25 +37235,26 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"170"
-		{
-			"name"	"airblast cost increased"
-			"attribute_class"	"mult_airblast_cost"
-			"description_string"	"#Attrib_AirblastCost_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"171"
 		{
-			"name"	"airblast cost decreased"
+			"name"	"airblast cost"
 			"attribute_class"	"mult_airblast_cost"
-			"description_string"	"#Attrib_AirblastCost_Decreased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_AirblastCost_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_AirblastCost_Decreased"
+				}
+			}
 		}
 		"172"
 		{
@@ -37087,25 +37266,26 @@
 			"effect_type"	"neutral"
 			"stored_as_integer"	"0"
 		}
-		"173"
-		{
-			"name"	"flame ammopersec increased"
-			"attribute_class"	"mult_flame_ammopersec"
-			"description_string"	"#Attrib_FlameAmmoPerSec_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"174"
 		{
-			"name"	"flame ammopersec decreased"
+			"name"	"flame ammopersec"
 			"attribute_class"	"mult_flame_ammopersec"
-			"description_string"	"#Attrib_FlameAmmoPerSec_Decreased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_FlameAmmoPerSec_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_FlameAmmoPerSec_Decreased"
+				}
+			}
 		}
 		"175"
 		{
@@ -37129,25 +37309,26 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"177"
-		{
-			"name"	"deploy time increased"
-			"attribute_class"	"mult_deploy_time"
-			"description_string"	"#Attrib_DeployTime_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"178"
 		{
-			"name"	"deploy time decreased"
+			"name"	"deploy time"
 			"attribute_class"	"mult_deploy_time"
-			"description_string"	"#Attrib_DeployTime_Decreased"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_DeployTime_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_DeployTime_Decreased"
+				}
+			}
 		}
 		"179"
 		{
@@ -37190,17 +37371,6 @@
 			"armory_desc"	"on_hit"
 			"stored_as_integer"	"0"
 		}
-		"183"
-		{
-			"name"	"aiming movespeed decreased"
-			"attribute_class"	"mult_player_aiming_movespeed"
-			"description_string"	"#Attrib_AimingMoveSpeed_Decreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
-		}
 		"185"
 		{
 			"name"	"event date"
@@ -37236,23 +37406,23 @@
 		{
 			"name"	"active health regen"
 			"attribute_class"	"active_item_health_regen"
-			"description_string"	"#Attrib_HealthRegen"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
-		}
-		"191"
-		{
-			"name"	"active health degen"
-			"attribute_class"	"active_item_health_regen"
-			"description_string"	"#Attrib_HealthDrain"
-			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_HealthRegen"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_HealthDrain"
+				}
+			}
 		}
 		"195"
 		{
@@ -37286,13 +37456,24 @@
 		}
 		"199"
 		{
-			"name"	"switch from wep deploy time decreased"
+			"name"	"single wep holster time"
 			"attribute_class"	"mult_switch_from_wep_deploy_time"
-			"description_string"	"#Attrib_SingleWepHolsterBonus"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_SingleWepHolsterPenalty"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_SingleWepHolsterBonus"
+				}
+			}
 		}
 		"200"
 		{
@@ -37317,14 +37498,25 @@
 		}
 		"202"
 		{
-			"name"	"charge time increased"
+			"name"	"charge time"
 			"attribute_class"	"mod_charge_time"
-			"description_string"	"#Attrib_ChargeTime_Increase"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"armory_desc"	"on_wearer"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_ChargeTime_Increase"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_ChargeTime_Decrease"
+				}
+			}
 		}
 		"203"
 		{
@@ -37366,16 +37558,6 @@
 			"hidden"	"0"
 			"effect_type"	"negative"
 			"armory_desc"	"on_active"
-			"stored_as_integer"	"0"
-		}
-		"207"
-		{
-			"name"	"blast dmg to self increased"
-			"attribute_class"	"blast_dmg_to_self"
-			"description_string"	"#Attrib_BlastDamageToSelf_Increased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
 		"208"
@@ -37629,25 +37811,26 @@
 			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
-		"243"
-		{
-			"name"	"mod rage on hit penalty"
-			"attribute_class"	"rage_on_hit"
-			"description_string"	"#Attrib_RageOnHitPenalty"
-			"description_format"	"value_is_additive"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"244"
 		{
-			"name"	"mod rage on hit bonus"
+			"name"	"rage on hit"
 			"attribute_class"	"rage_on_hit"
-			"description_string"	"#Attrib_RageOnHitBonus"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_RageOnHitBonus"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_RageOnHitPenalty"
+				}
+			}
 		}
 		"245"
 		{
@@ -37671,13 +37854,24 @@
 		}
 		"248"
 		{
-			"name"	"charge impact damage increased"
+			"name"	"charge impact damage"
 			"attribute_class"	"charge_impact_damage"
-			"description_string"	"#Attrib_ChargeImpactDamageIncreased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_ChargeImpactDamageIncreased"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_ChargeImpactDamageDecreased"
+				}
+			}
 		}
 		"249"
 		{
@@ -37711,13 +37905,24 @@
 		}
 		"252"
 		{
-			"name"	"damage force reduction"
+			"name"	"damage force"
 			"attribute_class"	"damage_force_reduction"
-			"description_string"	"#Attrib_DamageForceReduction"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_DamageForceIncrease"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_DamageForceReduction"
+				}
+			}
 		}
 		"253"
 		{
@@ -39169,23 +39374,24 @@
 		}
 		"425"
 		{
-			"name"	"sapper damage bonus"
+			"name"	"sapper damage"
 			"attribute_class"	"mult_sapper_damage"
-			"description_string"	"#Attrib_Sapper_Damage_Bonus"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"426"
-		{
-			"name"	"sapper damage penalty"
-			"attribute_class"	"mult_sapper_damage"
-			"description_string"	"#Attrib_Sapper_Damage_Penalty"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_Sapper_Damage_Bonus"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_Sapper_Damage_Penalty"
+				}
+			}
 		}
 		"427"
 		{
@@ -39199,23 +39405,24 @@
 		}
 		"428"
 		{
-			"name"	"sapper health bonus"
+			"name"	"sapper health"
 			"attribute_class"	"mult_sapper_health"
-			"description_string"	"#Attrib_Sapper_Health_Bonus"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"429"
-		{
-			"name"	"sapper health penalty"
-			"attribute_class"	"mult_sapper_health"
-			"description_string"	"#Attrib_Sapper_Health_Penalty"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_Sapper_Health_Bonus"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_Sapper_Health_Penalty"
+				}
+			}
 		}
 		"430"
 		{
@@ -39872,25 +40079,26 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"525"
-		{
-			"name"	"damage force increase"
-			"attribute_class"	"damage_force_reduction"
-			"description_string"	"#Attrib_DamageForceIncrease"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"526"
 		{
-			"name"	"healing received bonus"
+			"name"	"healing received"
 			"attribute_class"	"mult_healing_received"
-			"description_string"	"#Attrib_HealingReceivedBonus"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_HealingReceivedBonus"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_HealingReceivedPenalty"
+				}
+			}
 		}
 		"527"
 		{
@@ -40007,13 +40215,24 @@
 		}
 		"547"
 		{
-			"name"	"single wep deploy time decreased"
+			"name"	"single wep deploy time"
 			"attribute_class"	"mult_single_wep_deploy_time"
-			"description_string"	"#Attrib_SingleWepDeployBonus"
 			"description_format"	"value_is_inverted_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_SingleWepDeployPenalty"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_SingleWepDeployBonus"
+				}
+			}
 		}
 		
 		"548"
@@ -40676,16 +40895,6 @@
 			"hidden"	"0"
 			"effect_type"	"negative"
 		}
-		"734"
-		{
-			"name"	"healing received penalty"
-			"attribute_class"	"mult_healing_received"
-			"description_string"	"#Attrib_HealingReceivedPenalty"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"735"
 		{
 			"name"	"crit_vs_burning_FLARES_DISPLAY_ONLY"
@@ -40804,52 +41013,6 @@
 			"attribute_class"	"is_giger_counter"
 			"description_format"	"value_is_additive"
 			"hidden"	"1"
-		}
-		"772"
-		{
-			"name"	"single wep holster time increased"
-			"attribute_class"	"mult_switch_from_wep_deploy_time"
-			"description_string"	"#Attrib_SingleWepHolsterPenalty"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
-		"773"
-		{
-			"name"	"single wep deploy time increased"
-			"attribute_class"	"mult_single_wep_deploy_time"
-			"description_string"	"#Attrib_SingleWepDeployPenalty"
-			"description_format"	"value_is_inverted_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
-		"774"
-		{
-			"name"	"charge time decreased"
-			"attribute_class"	"mod_charge_time"
-			"description_string"	"#Attrib_ChargeTime_Decrease"
-			"description_format"	"value_is_additive"
-			"effect_type"	"negative"
-			"armory_desc"	"on_wearer"
-		}
-		"775"
-		{
-			"name"	"dmg penalty vs buildings"
-			"attribute_class"	"mult_dmg_vs_buildings"
-			"description_string"	"#Attrib_DmgVsBuilding_decreased"
-			"description_format"	"value_is_percentage"
-			"effect_type"	"negative"
-		}
-		"776"
-		{
-			"name"	"charge impact damage decreased"
-			"attribute_class"	"charge_impact_damage"
-			"description_string"	"#Attrib_ChargeImpactDamageDecreased"
-			"description_format"	"value_is_percentage"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
 		}
 		"777"
 		{
@@ -41289,21 +41452,23 @@
 			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
-		"828"
-		{
-			"name"	"afterburn duration penalty"
-			"attribute_class"	"afterburn_duration_mult"
-			"description_format"	"value_is_percentage"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"829"
 		{
-			"name"	"afterburn duration bonus"
+			"name"	"afterburn duration"
 			"attribute_class"	"afterburn_duration_mult"
 			"description_format"	"value_is_percentage"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+				}
+			}
 		}
 		"830"
 		{
@@ -42397,25 +42562,26 @@
 			"effect_type"	"positive"
 			"stored_as_integer"	"0"
 		}
-		"4025"
-		{
-			"name"	"melee attack delay increased"
-			"attribute_class"	"mult_melee_smack_delay"
-			"description_string"	"#Attrib_MeleeAttackDelayIncreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"4026"
 		{
-			"name"	"melee attack delay decreased"
+			"name"	"melee attack delay"
 			"attribute_class"	"mult_melee_smack_delay"
-			"description_string"	"#Attrib_MeleeAttackDelayDecreased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MeleeAttackDelayIncreased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MeleeAttackDelayDecreased"
+				}
+			}
 		}
 		"4027"
 		{
@@ -42429,43 +42595,45 @@
 		}
 		"4028"
 		{
-			"name"	"spun up move speed bonus"
+			"name"	"spun up move speed"
 			"attribute_class"	"add_player_aiming_movespeed"
-			"description_string"	"#Attrib_SpunUpMoveSpeedBonus"
 			"description_format"	"value_is_additive_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"4029"
-		{
-			"name"	"spun up move speed penalty"
-			"attribute_class"	"add_player_aiming_movespeed"
-			"description_string"	"#Attrib_SpunUpMoveSpeedPenalty"
-			"description_format"	"value_is_additive_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_SpunUpMoveSpeedBonus"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_SpunUpMoveSpeedPenalty"
+				}
+			}
 		}
 		"4030"
 		{
-			"name"	"minigun spindown time decreased"
+			"name"	"minigun spindown time"
 			"attribute_class"	"mult_minigun_spindown_time"
-			"description_string"	"#Attrib_MinigunSpindownTimeDecreased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
-		}
-		"4031"
-		{
-			"name"	"minigun spindown time increased"
-			"attribute_class"	"mult_minigun_spindown_time"
-			"description_string"	"#Attrib_MinigunSpindownTimeIncreased"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MinigunSpindownTimeIncreased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MinigunSpindownTimeDecreased"
+				}
+			}
 		}
 		"4032"
 		{
@@ -42509,13 +42677,24 @@
 		}
 		"4036"
 		{
-			"name"	"blast dmg to self decreased"
+			"name"	"blast dmg to self"
 			"attribute_class"	"blast_dmg_to_self"
-			"description_string"	"#Attrib_BlastDamageToSelfDecreased"
 			"description_format"	"value_is_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_BlastDamageToSelf_Increased"
+				}
+				"below"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_BlastDamageToSelfDecreased"
+				}
+			}
 		}
 		"4037"
 		{
@@ -42579,13 +42758,24 @@
 		}
 		"4043"
 		{
-			"name"	"move speed bonus additive"
+			"name"	"move speed additive"
 			"attribute_class"	"add_player_movespeed"
-			"description_string"	"#Attrib_MoveSpeedBonusAdditive"
 			"description_format"	"value_is_additive_percentage"
 			"hidden"	"0"
-			"effect_type"	"positive"
 			"stored_as_integer"	"0"
+			"display"
+			{
+				"above"
+				{
+					"effect_type"	"positive"
+					"description_string"	"#Attrib_MoveSpeedBonusAdditive"
+				}
+				"below"
+				{
+					"effect_type"	"negative"
+					"description_string"	"#Attrib_MoveSpeedPenaltyAdditive"
+				}
+			}
 		}
 		"4044"
 		{
@@ -42827,16 +43017,6 @@
 			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
-		"4068"
-		{
-			"name"	"move speed penalty additive"
-			"attribute_class"	"add_player_movespeed"
-			"description_string"	"#Attrib_MoveSpeedPenaltyAdditive"
-			"description_format"	"value_is_additive_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
-			"stored_as_integer"	"0"
-		}
 		"4069"
 		{
 			"name"	"scattergun has self knockback"
@@ -42925,16 +43105,6 @@
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"positive"
-			"stored_as_integer"	"0"
-		}
-		"4078"
-		{
-			"name"	"bullets per shot penalty"
-			"attribute_class"	"mult_bullets_per_shot"
-			"description_string"	"#Attrib_BulletsPerShot_Penalty"
-			"description_format"	"value_is_percentage"
-			"hidden"	"0"
-			"effect_type"	"negative"
 			"stored_as_integer"	"0"
 		}
 		"4079"
