@@ -1604,7 +1604,7 @@ void CEconItemDescription::CVisibleAttributeDisplayer::SortAttributes()
 	{
 		static int sSort( const attrib_iterator_value_t *pA, const attrib_iterator_value_t *pB )
 		{
-			const int iEffectTypeDelta = pA->m_pAttrDef->GetEffectType() - pB->m_pAttrDef->GetEffectType();
+			const int iEffectTypeDelta = pA->m_pAttrDef->GetEffectType( pA->m_value ) - pB->m_pAttrDef->GetEffectType( pB->m_value );
 			if ( iEffectTypeDelta != 0 )
 				return iEffectTypeDelta;
 
@@ -1658,10 +1658,10 @@ bool CEconItemDescription::CRecipeNameAttributeDisplayer::OnIterateAttributeValu
 // --------------------------------------------------------------------------
 // Purpose:
 // --------------------------------------------------------------------------
-static attrib_colors_t GetAttributeDefaultColor( const CEconItemAttributeDefinition *pAttribDef )
+static attrib_colors_t GetAttributeDefaultColor( const CEconItemAttributeDefinition *pAttribDef, attrib_value_t value )
 {
 	// positive attribute?
-	switch ( pAttribDef->GetEffectType() )
+	switch ( pAttribDef->GetEffectType( value ) )
 	{
 	case ATTRIB_EFFECT_NEUTRAL:			return ATTRIB_COL_NEUTRAL;
 	case ATTRIB_EFFECT_POSITIVE:		return ATTRIB_COL_POSITIVE;
@@ -1691,18 +1691,23 @@ void CEconAttributeDescription::InternalConstruct
 	const uint32& value_as_uint32 = (uint32&)value;
 
 	// Calculate our color first -- if we don't know what to do, we'll wind up as neutral.
-	m_eDefaultColor = GetAttributeDefaultColor( pAttribDef );
+	m_eDefaultColor = GetAttributeDefaultColor( pAttribDef, value );
+
+	// The string depends on the value for attributes that show values above and below a
+	// threshold differently. A value at the threshold has no description.
+	const SAttributeValueDisplay *pDisplay = pAttribDef->GetValueDisplay( value );
+	const char *pszDescriptionString = pDisplay ? pDisplay->m_pszDescriptionString : nullptr;
 
 	// Early out abort if we don't have a localization string for this attribute.
-	locchar_t *loc_String = pAttribDef->GetDescriptionString() && pLocalizationProvider
-						  ? pLocalizationProvider->Find( pAttribDef->GetDescriptionString() )
+	locchar_t *loc_String = pszDescriptionString && pLocalizationProvider
+						  ? pLocalizationProvider->Find( pszDescriptionString )
 						  : nullptr;
 
 	if ( !loc_String )
 		return;
 
 	char szAttrShortDescToken[MAX_PATH];
-	V_sprintf_safe( szAttrShortDescToken, "%s%s", pAttribDef->GetDescriptionString(), "_shortdesc" );
+	V_sprintf_safe( szAttrShortDescToken, "%s%s", pszDescriptionString, "_shortdesc" );
 
 	locchar_t *loc_ShortString = pLocalizationProvider 
 							   ? pLocalizationProvider->Find( szAttrShortDescToken ) 
@@ -1734,7 +1739,7 @@ void CEconAttributeDescription::InternalConstruct
 	case ATTDESCFORM_VALUE_IS_ADDITIVE:
 		m_loc_sValue = pAttribDef->IsStoredAsFloat()
 					 ? CLocalizedStringArg<float>( value_as_float ).GetLocArg()
-					 : CLocalizedStringArg<uint32>( value_as_uint32 ).GetLocArg();
+					 : CLocalizedStringArg<int32>( (int32)value_as_uint32 ).GetLocArg();
 		break;
 
 	case ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE:
@@ -1867,7 +1872,7 @@ void CEconItemDescription::AddAttributeDescription( const CLocalizationProvider 
 
 	// Is this an attribute that needs a custom wrapper around the default attribute text? (ie.,
 	// if our string was "Damage +10%" we want that to be "(only on Hightower: Damage +10%)")
-	attrib_colors_t eDefaultAttribColor = GetAttributeDefaultColor( pAttribDef );
+	attrib_colors_t eDefaultAttribColor = AttrDesc.GetDefaultColor();
 
 #ifdef TF_CLIENT_DLL
 	enum

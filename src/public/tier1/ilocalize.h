@@ -289,6 +289,15 @@ public:
 // --------------------------------------------------------------------------
 
 template < >
+class CLocalizedStringArg<int32> : public CLocalizedStringArgPrintfImpl<int32>
+{
+public:
+	CLocalizedStringArg( int32 nValue ) : CLocalizedStringArgPrintfImpl<int32>( nValue, LOCCHAR("%d") ) { }
+};
+
+// --------------------------------------------------------------------------
+
+template < >
 class CLocalizedStringArg<uint64> : public CLocalizedStringArgPrintfImpl<uint64>
 {
 public:

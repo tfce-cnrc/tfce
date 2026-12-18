@@ -727,9 +727,11 @@ CEconItemAttributeDefinition::CEconItemAttributeDefinition( void )
 	m_bInstanceData( false ),
 	m_bIsSetBonus( false ),
 	m_iUserGenerationType( 0 ),
-	m_iEffectType( ATTRIB_EFFECT_NEUTRAL ),
 	m_iDescriptionFormat( 0 ),
-	m_pszDescriptionString( nullptr ),
+	m_bValueDisplay( false ),
+	m_flDisplayThreshold( 0.0f ),
+	m_bHasDisplayEquals( false ),
+	m_flDisplayEqualsValue( 0.0f ),
 	m_pszArmoryDesc( nullptr ),
 	m_pszDefinitionName( nullptr ),
 	m_pszAttributeClass( nullptr ),
@@ -763,9 +765,15 @@ CEconItemAttributeDefinition &CEconItemAttributeDefinition::operator=( const CEc
 	m_iUserGenerationType = rhs.m_iUserGenerationType;
 	m_bInstanceData = rhs.m_bInstanceData;
 	m_bIsSetBonus = rhs.m_bIsSetBonus;
-	m_iEffectType = rhs.m_iEffectType;
 	m_iDescriptionFormat = rhs.m_iDescriptionFormat;
-	m_pszDescriptionString = rhs.m_pszDescriptionString;
+	m_DisplayFixed = rhs.m_DisplayFixed;
+	m_bValueDisplay = rhs.m_bValueDisplay;
+	m_flDisplayThreshold = rhs.m_flDisplayThreshold;
+	m_DisplayAbove = rhs.m_DisplayAbove;
+	m_DisplayBelow = rhs.m_DisplayBelow;
+	m_bHasDisplayEquals = rhs.m_bHasDisplayEquals;
+	m_flDisplayEqualsValue = rhs.m_flDisplayEqualsValue;
+	m_DisplayEquals = rhs.m_DisplayEquals;
 	m_pszArmoryDesc = rhs.m_pszArmoryDesc;
 	m_pszDefinitionName = rhs.m_pszDefinitionName;
 	m_pszAttributeClass = rhs.m_pszAttributeClass;
@@ -781,19 +789,18 @@ CEconItemAttributeDefinition &CEconItemAttributeDefinition::operator=( const CEc
 
 		// Re-assign string pointers
 		m_pszDefinitionName = m_pKVAttribute->GetString("name");
-		m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", nullptr );
 		m_pszArmoryDesc = m_pKVAttribute->GetString( "armory_desc", nullptr );
 		m_pszAttributeClass = m_pKVAttribute->GetString( "attribute_class", nullptr );
+		ReadDisplayStrings();
 
 		Assert( V_strcmp( m_pszDefinitionName, rhs.m_pszDefinitionName ) == 0 );
-		Assert( V_strcmp( m_pszDescriptionString, rhs.m_pszDescriptionString ) == 0 );
 		Assert( V_strcmp( m_pszArmoryDesc, rhs.m_pszArmoryDesc ) == 0 );
 		Assert( V_strcmp( m_pszAttributeClass, rhs.m_pszAttributeClass ) == 0 );
 	}
 	else
 	{
 		Assert( m_pszDefinitionName == NULL );
-		Assert( m_pszDescriptionString == NULL );
+		Assert( m_DisplayFixed.m_pszDescriptionString == NULL );
 		Assert( m_pszArmoryDesc == NULL );
 		Assert( m_pszAttributeClass == NULL );
 	}
@@ -809,6 +816,81 @@ CEconItemAttributeDefinition::~CEconItemAttributeDefinition( void )
 	if ( m_pKVAttribute )
 		m_pKVAttribute->deleteThis();
 	m_pKVAttribute = nullptr;
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:	Reads the effect type of one part ("above", "below" or "equals")
+//			of an attribute's "display" block. Its description string is read
+//			by ReadDisplayStrings().
+//-----------------------------------------------------------------------------
+static bool BInitValueDisplay( const char *pszAttribName, KeyValues *pKVDisplay, const char *pszPart, SAttributeValueDisplay *pDisplay, CUtlVector<CUtlString> *pVecErrors )
+{
+	KeyValues *pKVPart = pKVDisplay->FindKey( pszPart );
+	SCHEMA_INIT_CHECK(
+		pKVPart != nullptr,
+		"Attribute definition %s: \"display\" is missing \"%s\"", pszAttribName, pszPart );
+
+	const char *pszEffectType = pKVPart->GetString( "effect_type" );
+	const int iEffectType = StringFieldToInt( pszEffectType, g_EffectTypes, ARRAYSIZE( g_EffectTypes ), true );
+	SCHEMA_INIT_CHECK(
+		iEffectType >= 0,
+		"Attribute definition %s: \"display\" \"%s\" has an invalid \"effect_type\" \"%s\"", pszAttribName, pszPart, pszEffectType );
+
+	pDisplay->m_eEffectType = (attrib_effect_types_t)iEffectType;
+	return true;
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:	Points the description strings of the display parts into
+//			m_pKVAttribute, which owns them
+//-----------------------------------------------------------------------------
+void CEconItemAttributeDefinition::ReadDisplayStrings( void )
+{
+	m_DisplayFixed.m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", nullptr );
+	m_DisplayAbove.m_pszDescriptionString = m_pKVAttribute->GetString( "display/above/description_string", nullptr );
+	m_DisplayBelow.m_pszDescriptionString = m_pKVAttribute->GetString( "display/below/description_string", nullptr );
+	m_DisplayEquals.m_pszDescriptionString = m_pKVAttribute->GetString( "display/equals/description_string", nullptr );
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:	Returns how to show the given value, or nullptr if the value has no
+//			description line
+//-----------------------------------------------------------------------------
+const SAttributeValueDisplay *CEconItemAttributeDefinition::GetValueDisplay( attrib_value_t value ) const
+{
+	if ( !m_bValueDisplay )
+		return &m_DisplayFixed;
+
+	float flValue;
+	if ( IsStoredAsInteger() )
+	{
+		flValue = (float)(int32)value;
+	}
+	else
+	{
+		V_memcpy( &flValue, &value, sizeof( flValue ) );
+	}
+
+	if ( m_bHasDisplayEquals && AlmostEqual( flValue, m_flDisplayEqualsValue ) )
+		return &m_DisplayEquals;
+
+	if ( AlmostEqual( flValue, m_flDisplayThreshold ) )
+		return nullptr;
+
+	return flValue > m_flDisplayThreshold ? &m_DisplayAbove : &m_DisplayBelow;
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:	Returns the effect type that colors the given value
+//-----------------------------------------------------------------------------
+attrib_effect_types_t CEconItemAttributeDefinition::GetEffectType( attrib_value_t value ) const
+{
+	const SAttributeValueDisplay *pDisplay = GetValueDisplay( value );
+	return pDisplay ? pDisplay->m_eEffectType : ATTRIB_EFFECT_NEUTRAL;
 }
 
 
@@ -833,9 +915,8 @@ bool CEconItemAttributeDefinition::BInitFromKV( KeyValues *pKVAttribute, CUtlVec
 	m_bCanAffectMarketName = m_pKVAttribute->GetBool( "can_affect_market_name", false );
 	m_bCanAffectRecipeComponentName = m_pKVAttribute->GetBool( "can_affect_recipe_component_name", false );
 	m_iUserGenerationType = m_pKVAttribute->GetInt( "is_user_generated", 0 );
-	m_iEffectType = (attrib_effect_types_t)StringFieldToInt( m_pKVAttribute->GetString("effect_type"), g_EffectTypes, ARRAYSIZE(g_EffectTypes) );
+	m_DisplayFixed.m_eEffectType = (attrib_effect_types_t)StringFieldToInt( m_pKVAttribute->GetString("effect_type"), g_EffectTypes, ARRAYSIZE(g_EffectTypes) );
 	m_iDescriptionFormat = StringFieldToInt( m_pKVAttribute->GetString("description_format"), g_AttributeDescriptionFormats, ARRAYSIZE(g_AttributeDescriptionFormats) );
-	m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", nullptr );
 	m_pszArmoryDesc = m_pKVAttribute->GetString( "armory_desc", nullptr );
 	m_pszAttributeClass = m_pKVAttribute->GetString( "attribute_class", nullptr );
 	m_bInstanceData = pKVAttribute->GetBool( "instance_data", false );
@@ -863,6 +944,44 @@ bool CEconItemAttributeDefinition::BInitFromKV( KeyValues *pKVAttribute, CUtlVec
 			m_pAttrType->BSupportsGameplayModificationAndNetworking(),
 			"Attribute definition %s: set as set bonus attribute but does not support gameplay modification/networking!", m_pszDefinitionName );
 	}
+
+	// A "display" block shows values above and below a threshold with different
+	// colors and strings
+	KeyValues *pKVDisplay = m_pKVAttribute->FindKey( "display" );
+	m_bValueDisplay = pKVDisplay != nullptr;
+	if ( pKVDisplay )
+	{
+		SCHEMA_INIT_CHECK(
+			!m_pKVAttribute->FindKey( "effect_type" ) && !m_pKVAttribute->FindKey( "description_string" ),
+			"Attribute definition %s: \"display\" can't be given with \"effect_type\" or \"description_string\"", m_pszDefinitionName );
+
+		SCHEMA_INIT_CHECK(
+			m_pAttrType->BSupportsGameplayModificationAndNetworking(),
+			"Attribute definition %s: \"display\" needs a numeric attribute type", m_pszDefinitionName );
+
+		const bool bMultiplicative = m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_PERCENTAGE || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE;
+		SCHEMA_INIT_CHECK(
+			bMultiplicative || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_ADDITIVE || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE,
+			"Attribute definition %s: \"display\" needs a percentage or additive \"description_format\"", m_pszDefinitionName );
+
+		m_flDisplayThreshold = pKVDisplay->GetFloat( "threshold", bMultiplicative ? 1.0f : 0.0f );
+
+		SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "above", &m_DisplayAbove, pVecErrors ) );
+		SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "below", &m_DisplayBelow, pVecErrors ) );
+
+		m_bHasDisplayEquals = pKVDisplay->FindKey( "equals" ) != nullptr;
+		if ( m_bHasDisplayEquals )
+		{
+			SCHEMA_INIT_CHECK(
+				pKVDisplay->FindKey( "equals/value" ) != nullptr,
+				"Attribute definition %s: \"display\" \"equals\" is missing \"value\"", m_pszDefinitionName );
+
+			m_flDisplayEqualsValue = pKVDisplay->GetFloat( "equals/value" );
+			SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "equals", &m_DisplayEquals, pVecErrors ) );
+		}
+	}
+
+	ReadDisplayStrings();
 
 	m_unAssetClassBucket = pKVAttribute->GetInt( "asset_class_bucket", 0 );
 	m_eAssetClassAttrExportRule = k_EAssetClassAttrExportRule_Default;
