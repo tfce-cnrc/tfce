@@ -9066,7 +9066,7 @@ void CTFPlayerShared::RadiusSpyScan( void )
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::ApplyAttributeToPlayer( const char* pszAttribName, float flValue )
 {
-	const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByName( pszAttribName );
+	const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pszAttribName );
 	if ( !pDef )
 		return;
 
@@ -9080,7 +9080,7 @@ void CTFPlayerShared::ApplyAttributeToPlayer( const char* pszAttribName, float f
 //-----------------------------------------------------------------------------
 void CTFPlayerShared::RemoveAttributeFromPlayer( const char* pszAttribName )
 {
-	const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByName( pszAttribName );
+	const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pszAttribName );
 	if ( !pDef )
 		return;
 

@@ -148,7 +148,7 @@ public:
 
 	void AddAttribute( const char *pszAttributeName, float flVal, float flDuration )
 	{
-		const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByName( pszAttributeName );
+		const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pszAttributeName );
 		if ( !pDef )
 			return;
 
@@ -158,7 +158,7 @@ public:
 
 	void RemoveAttribute( const char* pszAttribName )
 	{
-		const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByName( pszAttribName );
+		const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pszAttribName );
 		if ( !pDef )
 			return;
 

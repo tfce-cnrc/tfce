@@ -82,7 +82,7 @@ struct static_attrib_t
 	//
 	// It's impossible to specify GC-generated attributes in this format. Will return true/false based on
 	// whether the whole attribute and value parsed successfully.
-	[[nodiscard]] bool BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode = true );
+	[[nodiscard]] bool BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode = true, bool bAllowAlias = true );
 
 	// Data access helpers.
 	const class CEconItemAttributeDefinition *GetAttributeDefinition() const;
@@ -1837,8 +1837,11 @@ public:
 	const CEconItemDefinition *GetItemDefinition( int iItemIndex ) const;
 	CEconItemAttributeDefinition *GetAttributeDefinition( int iAttribIndex );
 	const CEconItemAttributeDefinition *GetAttributeDefinition( int iAttribIndex ) const;
-	CEconItemAttributeDefinition *GetAttributeDefinitionByName( const char *pszDefName );
-	const CEconItemAttributeDefinition *GetAttributeDefinitionByName( const char *pszDefName ) const;
+	// Finds a definition by its name or, with bAllowAlias, by an alias from the "attribute_aliases" section
+	CEconItemAttributeDefinition *GetAttributeDefinitionByName( const char *pszDefName, bool bAllowAlias = true );
+	const CEconItemAttributeDefinition *GetAttributeDefinitionByName( const char *pszDefName, bool bAllowAlias = true ) const;
+	// For names from outside the schema, such as maps and scripts: warns once per name that matches nothing
+	CEconItemAttributeDefinition *GetAttributeDefinitionByNameOrWarn( const char *pszDefName );
 	
 	bool BCanGSCreateItems( uint32 unIP ) const;
 
@@ -1897,6 +1900,7 @@ private:
 	[[nodiscard]] bool BInitAttributeTypes( CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitAttributeAliases( KeyValues *pKVAliases, CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitEquipRegions( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitEquipRegionConflicts( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitItems( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
@@ -1965,6 +1969,13 @@ private:
 
 	// Case-insensitive lookup of attribute definition name -> index into m_mapAttributes.
 	CUtlDict< int >										m_dictAttributesByName;
+
+	// Case-insensitive lookup of an old attribute name from the "attribute_aliases" section -> index into
+	// m_mapAttributes. Keeps content written for replaced definitions, such as TF2's MvM files, working.
+	CUtlDict< int >										m_dictAttributeAliases;
+
+	// Names that matched no attribute definition or alias and have already been warned about
+	CUtlDict< bool >									m_dictWarnedAttributeNames;
 
 	// Flat lookup of attribute definition index -> definition, pointing into m_mapAttributes. NULL for unused indices.
 	CUtlVector< CEconItemAttributeDefinition * >		m_vecAttributesByIndex;

@@ -312,7 +312,7 @@ float CEconEntity::ScriptGetAttribute( const char *pName, float flFallbackValue 
 	CEconItemView *pItem = GetAttributeContainer()->GetItem();
 	if ( pItem )
 	{
-		CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByName( pName );
+		CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pName );
 		if ( pDef )
 		{
 			CEconGetAttributeIterator it( pDef->GetDefinitionIndex(), flFallbackValue );

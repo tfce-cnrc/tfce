@@ -281,7 +281,11 @@ bool CEconItemSetDefinition::BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtl
 		{
 			const char *pszName = pKVAttribute->GetName();
 
-			const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pszName );
+			const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pszName, false );
+			const CEconItemAttributeDefinition *pAliasedDef = GetItemSchema()->GetAttributeDefinitionByName( pszName );
+			SCHEMA_INIT_CHECK(
+				pAttrDef != nullptr || pAliasedDef == nullptr,
+				"Item set %s: Attribute \"%s\" is an alias, use \"%s\"", m_strName.Get(), pszName, pAliasedDef ? pAliasedDef->GetDefinitionName() : "" );
 			SCHEMA_INIT_CHECK( 
 				pAttrDef != nullptr,
 				"Item set %s: Attribute definition \"%s\" was not found", m_strName.Get(), pszName );
@@ -2041,7 +2045,7 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 			{
 				static_attrib_t staticAttrib;
 
-				SCHEMA_INIT_SUBSTEP( staticAttrib.BInitFromKV_SingleLine( GetDefinitionName(), pKVKey, pVecErrors, false ) );
+				SCHEMA_INIT_SUBSTEP( staticAttrib.BInitFromKV_SingleLine( GetDefinitionName(), pKVKey, pVecErrors, false, false ) );
 				m_vecStaticAttributes.AddToTail( staticAttrib );
 
 				// Does this attribute specify a tag to apply to this item definition?
@@ -2106,9 +2110,18 @@ bool CEconItemDefinition::BPostInit( CUtlVector<CUtlString> *pVecErrors /*= NULL
 }
 
 
-bool static_attrib_t::BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode /* = true */ )
+bool static_attrib_t::BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode /* = true */, bool bAllowAlias /* = true */ )
 {
-	const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pKVAttribute->GetName() );
+	const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pKVAttribute->GetName(), bAllowAlias );
+
+	// The schema names attributes by their definitions' names, leaving aliases to other content
+	if ( !bAllowAlias )
+	{
+		const CEconItemAttributeDefinition *pAliasedDef = GetItemSchema()->GetAttributeDefinitionByName( pKVAttribute->GetName() );
+		SCHEMA_INIT_CHECK(
+			pAttrDef != nullptr || pAliasedDef == nullptr,
+			"Context '%s': Attribute \"%s\" is an alias, use \"%s\"", pszContext, pKVAttribute->GetName(), pAliasedDef ? pAliasedDef->GetDefinitionName() : "" );
+	}
 
 	SCHEMA_INIT_CHECK( 
 		nullptr != pAttrDef,
@@ -2322,6 +2335,8 @@ CEconItemSchema::CEconItemSchema( )
 ,	m_pKVRawDefinition( nullptr )
 ,	m_mapAttributes( DefLessFunc(int) )
 ,	m_dictAttributesByName( k_eDictCompareTypeCaseInsensitive )
+,	m_dictAttributeAliases( k_eDictCompareTypeCaseInsensitive )
+,	m_dictWarnedAttributeNames( k_eDictCompareTypeCaseInsensitive )
 ,	m_mapItemsSorted( DefLessFunc(int) )
 ,	m_mapToolsItems( DefLessFunc(int) )
 ,	m_mapPaintKitTools( DefLessFunc(uint32) )
@@ -2602,6 +2617,7 @@ void CEconItemSchema::Reset( void )
 
 	m_mapAttributes.Purge();
 	m_dictAttributesByName.Purge();
+	m_dictAttributeAliases.Purge();
 	m_vecAttributesByIndex.Purge();
 	if ( m_pKVRawDefinition )
 	{
@@ -2971,6 +2987,9 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 		SCHEMA_INIT_SUBSTEP( BInitAttributes( pKVAttributes, pVecErrors ) );
 	}
 
+	// Initialize the "attribute_aliases" block -- this is an optional block
+	SCHEMA_INIT_SUBSTEP( BInitAttributeAliases( pKVRawDefinition->FindKey( "attribute_aliases" ), pVecErrors ) );
+
 
 	// Initialize the "equip_regions_list" block -- this is an optional block
 	KeyValues *pKVEquipRegions = pKVRawDefinition->FindKey( "equip_regions_list" );
@@ -3320,6 +3339,48 @@ bool CEconItemSchema::BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtl
 	FOR_EACH_MAP_FAST( m_mapAttributes, i )
 	{
 		m_vecAttributesByIndex[ m_mapAttributes.Key( i ) ] = &m_mapAttributes[i];
+	}
+
+	return SCHEMA_INIT_SUCCESS();
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:	Initializes the attribute aliases section of the schema, which maps
+//			old attribute names to the names of the definitions that replaced
+//			them. Content written for the old names, such as TF2's MvM files,
+//			maps and scripts, keeps working.
+//-----------------------------------------------------------------------------
+bool CEconItemSchema::BInitAttributeAliases( KeyValues *pKVAliases, CUtlVector<CUtlString> *pVecErrors )
+{
+	m_dictAttributeAliases.RemoveAll();
+
+	if ( !pKVAliases )
+		return true;
+
+	FOR_EACH_SUBKEY( pKVAliases, pKVAlias )
+	{
+		const char *pszAlias = pKVAlias->GetName();
+		const char *pszTarget = pKVAlias->GetString();
+
+		SCHEMA_INIT_CHECK(
+			pKVAlias->GetFirstSubKey() == nullptr,
+			"Attribute alias \"%s\": Must name an attribute definition, not contain a block", pszAlias );
+
+		const int iTarget = m_dictAttributesByName.Find( pszTarget );
+		SCHEMA_INIT_CHECK(
+			m_dictAttributesByName.IsValidIndex( iTarget ),
+			"Attribute alias \"%s\": No attribute definition is named \"%s\"", pszAlias, pszTarget );
+
+		SCHEMA_INIT_CHECK(
+			!m_dictAttributesByName.IsValidIndex( m_dictAttributesByName.Find( pszAlias ) ),
+			"Attribute alias \"%s\": An attribute definition already has this name", pszAlias );
+
+		SCHEMA_INIT_CHECK(
+			!m_dictAttributeAliases.IsValidIndex( m_dictAttributeAliases.Find( pszAlias ) ),
+			"Attribute alias \"%s\": Given more than once", pszAlias );
+
+		m_dictAttributeAliases.Insert( pszAlias, m_dictAttributesByName[iTarget] );
 	}
 
 	return SCHEMA_INIT_SUCCESS();
@@ -3821,7 +3882,7 @@ const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinition( int
 	return const_cast<CEconItemSchema *>(this)->GetAttributeDefinition( iAttribIndex );
 }
 
-CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( const char *pszDefName )
+CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( const char *pszDefName, bool bAllowAlias /* = true */ )
 {
 	Assert( pszDefName );
 	if ( !pszDefName )
@@ -3830,11 +3891,36 @@ CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( con
 	int iIndex = m_dictAttributesByName.Find( pszDefName );
 	if ( m_dictAttributesByName.IsValidIndex( iIndex ) )
 		return &m_mapAttributes[ m_dictAttributesByName[iIndex] ];
+
+	if ( bAllowAlias )
+	{
+		iIndex = m_dictAttributeAliases.Find( pszDefName );
+		if ( m_dictAttributeAliases.IsValidIndex( iIndex ) )
+			return &m_mapAttributes[ m_dictAttributeAliases[iIndex] ];
+	}
+
 	return nullptr;
 }
-const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( const char *pszDefName ) const
+const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( const char *pszDefName, bool bAllowAlias /* = true */ ) const
 {
-	return const_cast<CEconItemSchema *>(this)->GetAttributeDefinitionByName( pszDefName );
+	return const_cast<CEconItemSchema *>(this)->GetAttributeDefinitionByName( pszDefName, bAllowAlias );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:	Finds a definition by a name from outside the schema, such as from a
+//			map or a script, warning once per name that matches no definition or
+//			alias
+//-----------------------------------------------------------------------------
+CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByNameOrWarn( const char *pszDefName )
+{
+	CEconItemAttributeDefinition *pDef = GetAttributeDefinitionByName( pszDefName );
+	if ( !pDef && pszDefName && !m_dictWarnedAttributeNames.HasElement( pszDefName ) )
+	{
+		m_dictWarnedAttributeNames.Insert( pszDefName, true );
+		Warning( "Unknown attribute '%s'\n", pszDefName );
+	}
+
+	return pDef;
 }
 
 //-----------------------------------------------------------------------------

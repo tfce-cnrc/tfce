@@ -20225,7 +20225,7 @@ void CTFPlayer::EndPurchasableUpgrades( void )
 //-----------------------------------------------------------------------------
 float CTFPlayer::ScriptGetCustomAttribute( const char *pName, float flFallbackValue )
 {
-	CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByName( pName );
+	CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pName );
 	if ( pDef )
 	{
 		CEconGetAttributeIterator it( pDef->GetDefinitionIndex(), flFallbackValue );
@@ -20551,6 +20551,13 @@ bool CTFPlayer::CanScorePointForPD( void ) const
 //-----------------------------------------------------------------------------
 void CTFPlayer::AddCustomAttribute( const char *pszAttributeName, float flVal, float flDuration /*= -1.f*/ )
 {
+	// Track the attribute by its definition's name, so that its aliases share one entry
+	const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pszAttributeName );
+	if ( !pDef )
+		return;
+
+	pszAttributeName = pDef->GetDefinitionName();
+
 	float flExpireTime = flDuration > 0 ? gpGlobals->curtime + flDuration : flDuration;
 	int iIndex = m_mapCustomAttributes.Find( pszAttributeName );
 	if ( iIndex == m_mapCustomAttributes.InvalidIndex() )
@@ -20572,6 +20579,12 @@ void CTFPlayer::AddCustomAttribute( const char *pszAttributeName, float flVal, f
 //-----------------------------------------------------------------------------
 void CTFPlayer::RemoveCustomAttribute( const char *pszAttributeName )
 {
+	const CEconItemAttributeDefinition *pDef = GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pszAttributeName );
+	if ( !pDef )
+		return;
+
+	pszAttributeName = pDef->GetDefinitionName();
+
 	int iIndex = m_mapCustomAttributes.Find( pszAttributeName );
 	if ( iIndex != m_mapCustomAttributes.InvalidIndex() )
 	{
