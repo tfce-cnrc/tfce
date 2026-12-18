@@ -1120,7 +1120,7 @@ void CAI_MappedActivityBehavior_Temporary::UpdateTranslateActivityMap()
 		{
 			if ( HaveSequenceForActivity( mapping.translation ) || HaveSequenceForActivity( GetOuter()->Weapon_TranslateActivity( mapping.translation ) ) )
 			{
-				Assert( m_ActivityMap.Find( MAKE_ACTMAP_KEY( mappings[i].posture, mappings[i].activity ) ) == m_ActivityMap.InvalidIndex() );
+				Assert( m_ActivityMap.Find( MAKE_ACTMAP_KEY( mapping.posture, mapping.activity ) ) == m_ActivityMap.InvalidIndex() );
 				m_ActivityMap.Insert( MAKE_ACTMAP_KEY( mapping.posture, mapping.activity ), mapping.translation );
 			}
 		}
