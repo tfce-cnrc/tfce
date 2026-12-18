@@ -69,7 +69,7 @@ enum
 
 void AppyCustomAttribute( CTFBot *me, const char *pszName, float flValue )
 {
-	const CEconItemAttributeDefinition *pDef = ItemSystem()->GetItemSchema()->GetAttributeDefinitionByName( pszName );
+	const CEconItemAttributeDefinition *pDef = ItemSystem()->GetItemSchema()->GetAttributeDefinitionByNameOrWarn( pszName );
 	if ( pDef )
 	{
 		CAttributeList *pAttribList = me->GetAttributeList();
