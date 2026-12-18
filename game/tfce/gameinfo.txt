@@ -3,6 +3,7 @@
 	game					"Team Fortress: Canaric Edition"
 	title					""
 	developer				"Canaric"
+	version					"1-alpha1"
 	type 					multiplayer_only
 	icon					"icon"
 	nomodels				1
