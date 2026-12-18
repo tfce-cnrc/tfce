@@ -232,6 +232,13 @@ int GetUpgradeStepData( CTFPlayer *pPlayer, int nWeaponSlot, int nUpgradeIndex, 
 	{
 		::FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pItemData->GetSOCData(), pAttribDef, &flBase );
 	}
+	// Without a backing store, an upgrade attached to the item starts from the item definition's
+	// own value, as it does when it's applied (see ApplyUpgrade_Default()). The definition can
+	// already hold a value below or above the default, such as a damage penalty.
+	else if ( pItemData && pItemData->GetItemDefinition() && pMannVsMachineUpgrade->nUIGroup == UIGROUP_UPGRADE_ATTACHED_TO_ITEM )
+	{
+		::FindAttribute_UnsafeBitwiseCast<attrib_value_t>( pItemData->GetItemDefinition(), pAttribDef, &flBase );
+	}
 
 	// ...
 	float flCurrentAttribValue = bPercentage ? 1.0f : 0.0f;
