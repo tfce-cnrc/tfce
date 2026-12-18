@@ -18,6 +18,7 @@
 #ifdef CLIENT_DLL
 #include <igameevents.h>
 #include "ienginevgui.h"
+#include "localization_provider.h"
 #include "econ_ui.h"
 #include "econ/econ_item_preset.h"
 #include "econ/confirm_dialog.h"
@@ -1264,6 +1265,63 @@ CEconItemView* CEconItemViewHandle::Get() const
 
 	return m_pItem;
 }
+
+#if defined( CLIENT_DLL )
+//-----------------------------------------------------------------------------
+// Purpose: Writes the attribute lines of every item definition's description
+//			to a file, one line each, so that schema and description changes
+//			can be diffed.
+//-----------------------------------------------------------------------------
+CON_COMMAND_F( item_dump_attribute_descriptions, "Writes the attribute lines of every item definition's description to a file, for diffs. Format: item_dump_attribute_descriptions <filename>", FCVAR_CHEAT )
+{
+	if ( args.ArgC() != 2 )
+	{
+		Msg( "Usage: item_dump_attribute_descriptions <filename>\n" );
+		return;
+	}
+
+	CUtlBuffer bufOutput( 0, 0, CUtlBuffer::TEXT_BUFFER );
+
+	const auto &mapItems = GetItemSchema()->GetSortedItemDefinitionMap();
+	FOR_EACH_MAP( mapItems, i )
+	{
+		const CEconItemDefinition *pItemDef = mapItems[i];
+
+		CEconItemView item;
+		item.Init( pItemDef->GetDefinitionIndex(), 1 );
+		if ( !item.IsValid() )
+			continue;
+
+		CEconItemDescription desc;
+		IEconItemDescription::YieldingFillOutEconItemDescription( &desc, GLocalizationProvider(), &item );
+
+		for ( uint32 iLine = 0; iLine < desc.GetLineCount(); iLine++ )
+		{
+			const econ_item_description_line_t &line = desc.GetLine( iLine );
+			if ( !( line.unMetaType & kDescLineFlag_Attribute ) )
+				continue;
+
+			char szText[4096];
+			V_UnicodeToUTF8( line.sText.Get(), szText, sizeof( szText ) );
+
+			// Keep multi-line descriptions on one line of the dump
+			CUtlString sText( szText );
+			sText = sText.Replace( "\n", "\\n" );
+
+			bufOutput.Printf( "%d %s | %s | %s\n", pItemDef->GetDefinitionIndex(), pItemDef->GetDefinitionName(), GetColorNameForAttribColor( line.eColor ), sText.Get() );
+		}
+	}
+
+	if ( g_pFullFileSystem->WriteFile( args[1], "MOD", bufOutput ) )
+	{
+		Msg( "Wrote the attribute descriptions to %s\n", args[1] );
+	}
+	else
+	{
+		Warning( "Couldn't write %s\n", args[1] );
+	}
+}
+#endif // CLIENT_DLL
 
 
 #if defined( STAGING_ONLY ) || defined( _DEBUG )
