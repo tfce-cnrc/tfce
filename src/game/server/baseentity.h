@@ -2708,11 +2708,24 @@ inline void	CBaseEntity::NetworkStateChanged( void *pVar )
 {
 	// Make sure it's a semi-reasonable pointer.
 	Assert( (char*)pVar > (char*)this );
-	Assert( (char*)pVar - (char*)this < 32768 );
-	
+
+	// The engine records changed variables as unsigned 16-bit offsets in
+	// CEdictChangeInfo. It only reads them to copy just the changed fields
+	// over the single player local network backdoor; networked clients are
+	// sent deltas against the whole encoded entity either way. Offsets up to
+	// 0xFFFF are therefore tracked exactly, even past 32 KB, which CTFPlayer
+	// exceeds. A variable further in can't be recorded without truncation,
+	// so the entity is marked as fully changed instead.
+	ptrdiff_t nOffset = (char*)pVar - (char*)this;
+	if ( nOffset > 0xFFFF )
+	{
+		NetworkProp()->NetworkStateChanged();
+		return;
+	}
+
 	// Good, they passed an offset so we can track this variable's change
 	// and avoid sending the whole entity.
-	NetworkProp()->NetworkStateChanged( (char*)pVar - (char*)this );
+	NetworkProp()->NetworkStateChanged( (unsigned short)nOffset );
 }
 
 
