@@ -1537,7 +1537,14 @@ void CBaseObject::MakeDisposableBuilding( CTFPlayer *pPlayer )
 //-----------------------------------------------------------------------------
 int CBaseObject::GetConstructionStartingHealth( void )
 {
-	return Clamp( GetMaxHealth() - 1, 0, OBJECT_CONSTRUCTION_STARTINGHEALTH );
+	// Mini-buildings start at half their max health, or full health if disposable (see StartBuilding)
+	int iStartingHealth = OBJECT_CONSTRUCTION_STARTINGHEALTH;
+	if ( IsMiniBuilding() )
+	{
+		iStartingHealth = IsDisposableBuilding() ? GetMaxHealth() : GetMaxHealth() / 2;
+	}
+
+	return Clamp( GetMaxHealth() - 1, 0, iStartingHealth );
 }
 
 //-----------------------------------------------------------------------------
@@ -2156,12 +2163,8 @@ bool CBaseObject::Construct( float flHealth )
 		}
 		m_flPercentageConstructed = clamp( (float) m_flPercentageConstructed, 0.0f, 1.0f );
 
-		// Increase health (unless it's a mini-building, which start at max health)
-		// Minibuildings build health at a reduced rate
-		// Staging_engy
-		{
-			SetHealth( Min( (float)GetMaxHealth(), m_flHealth + (IsMiniBuilding() ? (flHealth * 0.5f) : flHealth) ) );
-		}
+		// Increase health. Mini-buildings start with more health, so they have less to build.
+		SetHealth( Min( (float)GetMaxHealth(), m_flHealth + flHealth ) );
 
 		// Return true if we're constructed now
 		if ( m_flConstructionTimeLeft <= 0.0f )
