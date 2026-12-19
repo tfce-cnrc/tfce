@@ -824,7 +824,7 @@ CEconItemAttributeDefinition::~CEconItemAttributeDefinition( void )
 
 
 //-----------------------------------------------------------------------------
-// Purpose:	Reads the effect type of one part ("above", "below" or "equals")
+// Purpose:	Reads the effect type of one part ("above", "below" or "exactly")
 //			of an attribute's "display" block. Its description string is read
 //			by ReadDisplayStrings().
 //-----------------------------------------------------------------------------
@@ -855,7 +855,7 @@ void CEconItemAttributeDefinition::ReadDisplayStrings( void )
 	m_DisplayFixed.m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", nullptr );
 	m_DisplayAbove.m_pszDescriptionString = m_pKVAttribute->GetString( "display/above/description_string", nullptr );
 	m_DisplayBelow.m_pszDescriptionString = m_pKVAttribute->GetString( "display/below/description_string", nullptr );
-	m_DisplayEquals.m_pszDescriptionString = m_pKVAttribute->GetString( "display/equals/description_string", nullptr );
+	m_DisplayEquals.m_pszDescriptionString = m_pKVAttribute->GetString( "display/exactly/description_string", nullptr );
 }
 
 
@@ -973,15 +973,22 @@ bool CEconItemAttributeDefinition::BInitFromKV( KeyValues *pKVAttribute, CUtlVec
 		SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "above", &m_DisplayAbove, pVecErrors ) );
 		SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "below", &m_DisplayBelow, pVecErrors ) );
 
-		m_bHasDisplayEquals = pKVDisplay->FindKey( "equals" ) != nullptr;
+		// Note: Commit 5e7f92650 was notably bugged as it used "equals" as the key instead of "exactly".
+		// KeyValues interns key names case-insensitively for the whole process and keeps the first spelling seen. 
+		// The schema loads before any material, so a lowercase "equals" key here makes every material's "Equals"
+		// proxy get looked up as "equals". The case-sensitive proxy lookup then fails, leaving proxy chains such as
+		// "Multiply $color2 by $yellow into $color2" to compound each frame until the color is infinite or NaN.
+		// This would cause gradual artifacting on textures and warnings that the "equals" proxy was not found
+		// until crashing, particularly when using the Sydney Sleeper [and likely Jarate as well].
+		m_bHasDisplayEquals = pKVDisplay->FindKey( "exactly" ) != nullptr;
 		if ( m_bHasDisplayEquals )
 		{
 			SCHEMA_INIT_CHECK(
-				pKVDisplay->FindKey( "equals/value" ) != nullptr,
-				"Attribute definition %s: \"display\" \"equals\" is missing \"value\"", m_pszDefinitionName );
+				pKVDisplay->FindKey( "exactly/value" ) != nullptr,
+				"Attribute definition %s: \"display\" \"exactly\" is missing \"value\"", m_pszDefinitionName );
 
-			m_flDisplayEqualsValue = pKVDisplay->GetFloat( "equals/value" );
-			SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "equals", &m_DisplayEquals, pVecErrors ) );
+			m_flDisplayEqualsValue = pKVDisplay->GetFloat( "exactly/value" );
+			SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "exactly", &m_DisplayEquals, pVecErrors ) );
 		}
 	}
 
