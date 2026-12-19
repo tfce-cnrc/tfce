@@ -185,8 +185,10 @@ protected:
 
 	bool HasAmmoToFire( CTFPlayer *pPlayer ) const;
 	bool CanScopeIn( CTFPlayer *pPlayer ) const;
+	float GetZoomStartTime( CTFPlayer *pPlayer ) const;
 
 	CNetworkVar( float,	m_flChargedDamage );
+	CNetworkVar( float, m_flKeptZoomShotTime );	// Last shot that kept the rifle zoomed in
 
 #ifdef GAME_DLL
 	CHandle<CSniperDot>		m_hSniperDot;
