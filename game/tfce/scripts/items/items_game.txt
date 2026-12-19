@@ -35757,7 +35757,7 @@
 					"effect_type"	"positive"
 					"description_string"	"#Attrib_OverhealDecay_Positive"
 				}
-				"equals"
+				"exactly"
 				{
 					"value"	"0"
 					"effect_type"	"positive"
@@ -36515,7 +36515,7 @@
 					"effect_type"	"negative"
 					"description_string"	"#Attrib_SRifleChargeRate_Decreased"
 				}
-				"equals"
+				"exactly"
 				{
 					"value"	"0"
 					"effect_type"	"negative"
