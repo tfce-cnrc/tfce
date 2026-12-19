@@ -40,9 +40,8 @@ constexpr double TF_WEAPON_SNIPERRIFLE_UNCHARGE_PER_SEC	= 75.0;
 constexpr float TF_WEAPON_SNIPERRIFLE_ZOOM_TIME			= 0.4f;	// Charging starts this long after scoping in
 
 constexpr float TF_WEAPON_SNIPERRIFLE_DAMAGE_CHARGE_DELAY		= 0.7f;	// Charge only adds damage this long after scoping in
-constexpr float TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME	= 0.4f;
+constexpr float TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME	= 0.2f;
 constexpr float TF_WEAPON_SNIPERRIFLE_JARATE_MIN_TIME			= 4.f;		// Jarate duration from an uncharged shot
-constexpr float TF_WEAPON_SNIPERRIFLE_CLIP_RELOAD_TIME			= 2.f;	// Time to reload the clip of rifles that have one
 
 constexpr int TF_WEAPON_SNIPERRIFLE_DECAP_MAX_HEADS			= 3;
 constexpr float TF_WEAPON_SNIPERRIFLE_DECAP_BASE_CHARGE_TIME	= 1.2f;	// Charge time without heads, relative to other rifles
@@ -67,10 +66,8 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFSniperRifle, DT_TFSniperRifle )
 BEGIN_NETWORK_TABLE_NOBASE( CTFSniperRifle, DT_SniperRifleLocalData )
 #if !defined( CLIENT_DLL )
 	SendPropFloat( SENDINFO(m_flChargedDamage), 0, SPROP_NOSCALE | SPROP_CHANGES_OFTEN ),
-	SendPropTime( SENDINFO(m_flClipReloadEndTime) ),
 #else
 	RecvPropFloat( RECVINFO(m_flChargedDamage) ),
-	RecvPropTime( RECVINFO(m_flClipReloadEndTime) ),
 #endif
 END_NETWORK_TABLE()
 
@@ -88,8 +85,6 @@ BEGIN_PREDICTION_DATA( CTFSniperRifle )
 	DEFINE_PRED_FIELD( m_flRezoomTime, FIELD_FLOAT, 0 ),
 	DEFINE_PRED_FIELD( m_bRezoomAfterShot, FIELD_BOOLEAN, 0 ),
 	DEFINE_PRED_FIELD( m_flChargedDamage, FIELD_FLOAT, 0 ),
-	DEFINE_PRED_FIELD( m_flClipReloadEndTime, FIELD_FLOAT, 0 ),
-	DEFINE_PRED_FIELD( m_bRezoomAfterReload, FIELD_BOOLEAN, 0 ),
 #endif
 END_PREDICTION_DATA()
 
@@ -159,8 +154,6 @@ CTFSniperRifle::CTFSniperRifle()
 	m_bCurrentShotIsHeadshot = false;
 	m_flChargedDamage = 0.0f;
 	m_flChargePerSec = TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC;
-	m_flClipReloadEndTime = 0.f;
-	m_bRezoomAfterReload = false;
 
 	m_bWasAimedAtEnemy = false;
 }
@@ -262,9 +255,6 @@ bool CTFSniperRifle::Holster( CBaseCombatWeapon *pSwitchingTo )
 #endif
 	ResetTimers();
 
-	// Clip reloads are only done while the rifle is out
-	m_flClipReloadEndTime = 0.f;
-	m_bRezoomAfterReload = false;
 
 	return BaseClass::Holster( pSwitchingTo );
 }
@@ -277,8 +267,6 @@ void CTFSniperRifle::WeaponReset( void )
 
 	m_bCurrentShotIsHeadshot = false;
 	m_flChargePerSec = TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC;
-	m_flClipReloadEndTime = 0.f;
-	m_bRezoomAfterReload = false;
 }
 
 //-----------------------------------------------------------------------------
@@ -368,10 +356,6 @@ void CTFSniperRifle::ItemPostFrame( void )
 	}
 
 	HandleZooms();
-
-	// Nothing else to do while reloading a clip
-	if ( UsesClipsForAmmo1() && HandleClipReload( pPlayer ) )
-		return;
 
 #ifdef GAME_DLL
 	// Update the sniper dot position if we have one
@@ -532,11 +516,8 @@ void CTFSniperRifle::ZoomOutIn( void )
 	if ( pPlayer && pPlayer->ShouldAutoRezoom() )
 	{
 		float flRezoomDelay = 0.9f;
-		if ( !UsesClipsForAmmo1() )
-		{
-			// Since sniper rifles don't actually use clips the fast reload hook also affects unzoom and zoom delays
-			ApplyScopeSpeedModifications( flRezoomDelay );
-		}
+		// Since sniper rifles don't actually use clips the fast reload hook also affects unzoom and zoom delays
+		ApplyScopeSpeedModifications( flRezoomDelay );
 		m_flRezoomTime = gpGlobals->curtime + flRezoomDelay;
 	}
 	else
@@ -801,10 +782,7 @@ ETFDmgCustom CTFSniperRifle::GetPenetrateType() const
 //-----------------------------------------------------------------------------
 void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 {
-	// Check the ammo. Most rifles don't use clip ammo, and fire from the primary ammo type.
-	if ( IsReloadingClip() )
-		return;
-
+	// Check the ammo. Rifles don't use clip ammo, and fire from the primary ammo type.
 	if ( !HasAmmoToFire( pPlayer ) )
 	{
 		HandleFireOnEmpty();
@@ -836,11 +814,8 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 			if ( !( pPlayer->m_Shared.InCond( TF_COND_SNIPERCHARGE_RAGE_BUFF ) ) )
 			{
 				float flUnzoomDelay = 0.5f;
-				if ( !UsesClipsForAmmo1() )
-				{
-					// Since sniper rifles don't actually use clips the fast reload hook also affects unzoom and zoom delays
-					ApplyScopeSpeedModifications( flUnzoomDelay );
-				}
+				// Since sniper rifles don't actually use clips the fast reload hook also affects unzoom and zoom delays
+				ApplyScopeSpeedModifications( flUnzoomDelay );
 				SetRezoom( true, flUnzoomDelay );	// zoom out in 0.5 seconds, then rezoom
 #ifdef GAME_DLL
 				SetContextThink( &CTFSniperRifleClassic::EnableJump, gpGlobals->curtime + flUnzoomDelay, "RenableJump" );
@@ -851,9 +826,6 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 		{
 			//just zoom out
 			SetRezoom( false, 0.5f );	// just zoom out in 0.5 seconds
-
-			// Rifles with a clip zoom back in after reloading it
-			m_bRezoomAfterReload = UsesClipsForAmmo1() && pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) > 0 && pPlayer->ShouldAutoRezoom();
 		}
 	}
 	else
@@ -882,9 +854,6 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 //-----------------------------------------------------------------------------
 bool CTFSniperRifle::HasAmmoToFire( CTFPlayer *pPlayer ) const
 {
-	if ( UsesClipsForAmmo1() )
-		return m_iClip1 > 0;
-
 	return pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) > 0;
 }
 
@@ -893,60 +862,7 @@ bool CTFSniperRifle::HasAmmoToFire( CTFPlayer *pPlayer ) const
 //-----------------------------------------------------------------------------
 bool CTFSniperRifle::CanScopeIn( CTFPlayer *pPlayer ) const
 {
-	return !IsReloadingClip() && HasAmmoToFire( pPlayer ) && m_flNextPrimaryAttack <= gpGlobals->curtime;
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Reload the whole clip when it's empty or when asked to. Returns true while reloading.
-//-----------------------------------------------------------------------------
-bool CTFSniperRifle::HandleClipReload( CTFPlayer *pPlayer )
-{
-	if ( IsReloadingClip() )
-	{
-		if ( gpGlobals->curtime < m_flClipReloadEndTime )
-			return true;
-
-		int iAmmo = Min( GetMaxClip1() - m_iClip1, pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) );
-		if ( iAmmo > 0 )
-		{
-			m_iClip1 += iAmmo;
-			pPlayer->RemoveAmmo( iAmmo, m_iPrimaryAmmoType );
-		}
-		m_flClipReloadEndTime = 0.f;
-
-		// Scope back in if we were scoped when the reload started
-		if ( m_bRezoomAfterReload && !IsZoomed() )
-		{
-			Zoom();
-		}
-		m_bRezoomAfterReload = false;
-		return false;
-	}
-
-	bool bWantsReload = ( m_iClip1 <= 0 ) || ( ( pPlayer->m_nButtons & IN_RELOAD ) && m_iClip1 < GetMaxClip1() );
-	if ( !bWantsReload || pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 || m_flNextPrimaryAttack > gpGlobals->curtime )
-		return false;
-
-	m_bRezoomAfterReload = m_bRezoomAfterReload || ( ( IsZoomed() || m_bRezoomAfterShot ) && pPlayer->ShouldAutoRezoom() );
-	if ( IsZoomed() )
-	{
-		ZoomOut();
-	}
-	ResetTimers();
-
-	float flReloadTime = TF_WEAPON_SNIPERRIFLE_CLIP_RELOAD_TIME;
-	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, mult_reload_time );
-	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, mult_reload_time_hidden );
-	CALL_ATTRIB_HOOK_FLOAT( flReloadTime, fast_reload );
-
-	m_flClipReloadEndTime = gpGlobals->curtime + flReloadTime;
-	m_flNextPrimaryAttack = m_flClipReloadEndTime;
-	m_flNextSecondaryAttack = m_flClipReloadEndTime;
-
-	WeaponSound( RELOAD );
-	pPlayer->DoAnimationEvent( PLAYERANIMEVENT_RELOAD );
-
-	return true;
+	return HasAmmoToFire( pPlayer ) && m_flNextPrimaryAttack <= gpGlobals->curtime;
 }
 
 //-----------------------------------------------------------------------------

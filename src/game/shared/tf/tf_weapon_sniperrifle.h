@@ -183,15 +183,10 @@ protected:
 
 	void HandleNoScopeFireDeny( void );
 
-	// Rifles with a clip reload it all at once
 	bool HasAmmoToFire( CTFPlayer *pPlayer ) const;
 	bool CanScopeIn( CTFPlayer *pPlayer ) const;
-	bool IsReloadingClip( void ) const { return m_flClipReloadEndTime > 0.f; }
-	bool HandleClipReload( CTFPlayer *pPlayer );
 
 	CNetworkVar( float,	m_flChargedDamage );
-	CNetworkVar( float, m_flClipReloadEndTime );
-	bool m_bRezoomAfterReload;
 
 #ifdef GAME_DLL
 	CHandle<CSniperDot>		m_hSniperDot;

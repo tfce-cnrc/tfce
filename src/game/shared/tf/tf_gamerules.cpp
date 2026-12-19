@@ -4286,13 +4286,14 @@ float CTFGameRules::ApplyDistanceDamageModifyRules( const CTakeDamageInfo &info,
 		}
 	}
 
-	// Minicrits still get short range damage bonus
+	// Crits and minicrits that use falloff also get the short range damage bonus
 	bool bForceCritFalloff = ( bitsDamage & DMG_USEDISTANCEMOD ) && 
 							 ( bCritUsesFalloff || 
 							 ( info.GetCritType() == CTakeDamageInfo::CRIT_MINI && tf_weapon_minicrits_distance_falloff.GetBool() ) || 
 							 ( iForceCritDmgFalloff ) );
-	bool bDoShortRangeDistanceIncrease = !bCrit || info.GetCritType() == CTakeDamageInfo::CRIT_MINI ;
-	bool bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects && ( bForceCritFalloff || ( !bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI  ) );
+	bool bNoCrit = !bCrit && info.GetCritType() != CTakeDamageInfo::CRIT_MINI;
+	bool bDoShortRangeDistanceIncrease = bNoCrit || bForceCritFalloff;
+	bool bDoLongRangeDistanceDecrease = !bIgnoreLongRangeDmgEffects && ( bForceCritFalloff || bNoCrit );
 
 	// If we're doing any distance modification, we need to do that first
 	float flRandomDamage = info.GetDamage() * tf_damage_range.GetFloat();
