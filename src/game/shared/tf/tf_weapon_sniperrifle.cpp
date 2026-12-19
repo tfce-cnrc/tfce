@@ -66,8 +66,10 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFSniperRifle, DT_TFSniperRifle )
 BEGIN_NETWORK_TABLE_NOBASE( CTFSniperRifle, DT_SniperRifleLocalData )
 #if !defined( CLIENT_DLL )
 	SendPropFloat( SENDINFO(m_flChargedDamage), 0, SPROP_NOSCALE | SPROP_CHANGES_OFTEN ),
+	SendPropTime( SENDINFO(m_flKeptZoomShotTime) ),
 #else
 	RecvPropFloat( RECVINFO(m_flChargedDamage) ),
+	RecvPropTime( RECVINFO(m_flKeptZoomShotTime) ),
 #endif
 END_NETWORK_TABLE()
 
@@ -85,6 +87,7 @@ BEGIN_PREDICTION_DATA( CTFSniperRifle )
 	DEFINE_PRED_FIELD( m_flRezoomTime, FIELD_FLOAT, 0 ),
 	DEFINE_PRED_FIELD( m_bRezoomAfterShot, FIELD_BOOLEAN, 0 ),
 	DEFINE_PRED_FIELD( m_flChargedDamage, FIELD_FLOAT, 0 ),
+	DEFINE_PRED_FIELD( m_flKeptZoomShotTime, FIELD_FLOAT, 0 ),
 #endif
 END_PREDICTION_DATA()
 
@@ -154,6 +157,7 @@ CTFSniperRifle::CTFSniperRifle()
 	m_bCurrentShotIsHeadshot = false;
 	m_flChargedDamage = 0.0f;
 	m_flChargePerSec = TF_WEAPON_SNIPERRIFLE_CHARGE_PER_SEC;
+	m_flKeptZoomShotTime = 0.f;
 
 	m_bWasAimedAtEnemy = false;
 }
@@ -380,8 +384,10 @@ void CTFSniperRifle::ItemPostFrame( void )
 	}
 	else if ( m_flNextSecondaryAttack <= gpGlobals->curtime )
 	{
-		// Don't start charging in the time just after a shot before we unzoom to play rack anim.
-		if ( pPlayer->m_Shared.InCond( TF_COND_AIMING ) && !m_bRezoomAfterShot )
+		// Don't start charging in the time just after a shot before we unzoom to play rack anim,
+		// or before the charging delay has passed since a shot that kept us zoomed in.
+		bool bChargeStarted = ( gpGlobals->curtime - GetZoomStartTime( pPlayer ) ) >= TF_WEAPON_SNIPERRIFLE_ZOOM_TIME;
+		if ( pPlayer->m_Shared.InCond( TF_COND_AIMING ) && !m_bRezoomAfterShot && bChargeStarted )
 		{
 			float fSniperRifleChargePerSec = m_flChargePerSec;
 			ApplyChargeSpeedModifications( fSniperRifleChargePerSec );
@@ -810,8 +816,18 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 		// If we have more bullets, zoom out, play the bolt animation and zoom back in
 		if ( HasAmmoToFire( pPlayer ) )
 		{
+			// Some rifles stay zoomed in after firing
+			int iKeepZoom = 0;
+			CALL_ATTRIB_HOOK_INT( iKeepZoom, sniper_keep_zoom_after_shot );
+
+			if ( iKeepZoom )
+			{
+				// Staying zoomed in restarts the headshot, charging and damage delays once the next shot can be
+				// fired, as if we had just scoped in
+				m_flKeptZoomShotTime = Max( gpGlobals->curtime, (float)m_flNextPrimaryAttack );
+			}
 			// do not zoom out if we're under rage or about to enter it
-			if ( !( pPlayer->m_Shared.InCond( TF_COND_SNIPERCHARGE_RAGE_BUFF ) ) )
+			else if ( !( pPlayer->m_Shared.InCond( TF_COND_SNIPERCHARGE_RAGE_BUFF ) ) )
 			{
 				float flUnzoomDelay = 0.5f;
 				// Since sniper rifles don't actually use clips the fast reload hook also affects unzoom and zoom delays
@@ -850,6 +866,14 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: When the scope-in delays started counting: scoping in, or the last shot that kept us zoomed in
+//-----------------------------------------------------------------------------
+float CTFSniperRifle::GetZoomStartTime( CTFPlayer *pPlayer ) const
+{
+	return Max( pPlayer->GetFOVTime(), m_flKeptZoomShotTime.Get() );
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Can we fire without reloading?
 //-----------------------------------------------------------------------------
 bool CTFSniperRifle::HasAmmoToFire( CTFPlayer *pPlayer ) const
@@ -884,7 +908,7 @@ float CTFSniperRifle::GetProjectileDamage( void )
 	// The charge meter scales damage from the minimum to the maximum, but only once we've been scoped in for a moment
 	float flDamage = TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN;
 	CTFPlayer *pOwner = GetTFPlayerOwner();
-	bool bChargeDelayed = pOwner && pOwner->m_Shared.InCond( TF_COND_ZOOMED ) && ( gpGlobals->curtime - pOwner->GetFOVTime() ) < TF_WEAPON_SNIPERRIFLE_DAMAGE_CHARGE_DELAY;
+	bool bChargeDelayed = pOwner && pOwner->m_Shared.InCond( TF_COND_ZOOMED ) && ( gpGlobals->curtime - GetZoomStartTime( pOwner ) ) < TF_WEAPON_SNIPERRIFLE_DAMAGE_CHARGE_DELAY;
 	if ( !bChargeDelayed )
 	{
 		flDamage = RemapValClamped( m_flChargedDamage, 0.f, TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX, TF_WEAPON_SNIPERRIFLE_DAMAGE_MIN, TF_WEAPON_SNIPERRIFLE_DAMAGE_MAX );
@@ -1071,7 +1095,7 @@ bool CTFSniperRifle::CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget
 			// no crits for a moment after starting to zoom
 			float flHeadshotDelay = TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME;
 			CALL_ATTRIB_HOOK_FLOAT( flHeadshotDelay, add_sniper_headshot_delay );
-			if ( ( gpGlobals->curtime - pPlayer->GetFOVTime() ) < flHeadshotDelay )
+			if ( ( gpGlobals->curtime - GetZoomStartTime( pPlayer ) ) < flHeadshotDelay )
 			{
 				return false;
 			}

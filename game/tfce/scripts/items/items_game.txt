@@ -9674,12 +9674,12 @@
 			{
 				"min_viewmodel_offset"		"5 0 -8"				
 				"jarate duration"	"15"
-				"crit mod disabled"	"0"
 				"damage"	"0.75"
-				"fire rate"	"0.5"
+				"fire rate"	"0.6"
 				"sniper fires tracer HIDDEN"	"1"
 				"crit damage penalty"	"0.67"
 				"headshot slows target"	"2"
+				"sniper keeps zoom after shot"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"brass_eject_model"	""	
@@ -37275,7 +37275,7 @@
 		{
 			"name"	"jarate duration"
 			"attribute_class"	"jarate_duration"
-			"description_string"	"#Attrib_JarateDuration"
+			"description_string"	"#Attrib_JarateDuration_Scoped"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"positive"
@@ -38378,7 +38378,7 @@
 		{
 			"name"	"sniper no headshot without full charge"
 			"attribute_class"	"sniper_no_headshot_without_full_charge"
-			"description_string"	"#Attrib_Sniper_NoHeadShot"
+			"description_string"	"#Attrib_Sniper_MiniCritHeadshotWithoutFullCharge"
 			"description_format"	"value_is_additive"
 			"hidden"	"0"
 			"effect_type"	"negative"
@@ -43121,6 +43121,16 @@
 					"description_string"	"#Attrib_ClipSizeAdditive_Negative"
 				}
 			}
+		}
+		"4081"
+		{
+			"name"	"sniper keeps zoom after shot"
+			"attribute_class"	"sniper_keep_zoom_after_shot"
+			"description_string"	"#Attrib_SniperKeepsZoomAfterShot"
+			"description_format"	"value_is_additive"
+			"hidden"	"0"
+			"effect_type"	"positive"
+			"stored_as_integer"	"0"
 		}
 
 	}

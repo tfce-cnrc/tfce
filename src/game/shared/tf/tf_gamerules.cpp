@@ -4925,6 +4925,13 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		}
 	}
 
+	// Mini-crits decided before these rules (e.g. the Classic's uncharged headshots) show as mini-crits too
+	if ( info.GetCritType() == CTakeDamageInfo::CRIT_MINI && eBonusEffect == kBonusEffect_None )
+	{
+		bAllSeeCrit = true;
+		eBonusEffect = kBonusEffect_MiniCrit;
+	}
+
 	if ( info.GetCritType() == CTakeDamageInfo::CRIT_MINI )
 	{
 		if ( IsPowerupMode() && ( info.GetDamageType() & DMG_MELEE ) )
