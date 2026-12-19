@@ -1,13 +1,18 @@
 # Files to ignore when considering what git should commit.
+
+# Machine/user local data
 game/tfce/cache/
 game/tfce/cfg/
 game/tfce/custom/
 
+# Rasterized vector images
+game/tfce/icon_big.tga
+game/tfce/resource/game-icon.bmp
+game/tfce/resource/game.ico
+game/tfce/materials/logo/new_tf2_logo.vtf
+
 # Bot nav meshes
 *.nav
-
-# TGA files (purely for Steam icons, which are generated)
-*.tga
 
 # Visual Studio 
 *.suo

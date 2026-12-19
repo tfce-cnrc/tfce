@@ -16,19 +16,25 @@ game_dir = repo_dir/'game'/'tfce'
 svg_suffix = '.ink.svg'
 
 icon_sm = misc_dir/('icon_sm'+svg_suffix)
-icon_sm_out = game_dir/('icon_big.tga')
-
 icon_med = misc_dir/('icon_med'+svg_suffix)
-
 logo_wordmark = misc_dir/('wordmark'+svg_suffix)
+
+icon_steam_out = game_dir/'icon_big.tga'
+icon_win_linux_out = game_dir/'resource'/'game-icon.bmp'
 logo_wordmark_out = game_dir/'materials'/'logo'/'new_tf2_logo.vtf'
 
 
 # Steam icon (32x32)
-stream_icon_sm = ffmpeg.input(icon_sm.as_posix()) \
-    .output(icon_sm_out.as_posix(), rle=0) \
+stream_icon_steam = ffmpeg.input(icon_sm.as_posix()) \
+    .output(icon_steam_out.as_posix(), rle=0) \
     .overwrite_output()
-stream_icon_sm.run()
+stream_icon_steam.run()
+
+# Window icon (128x128)
+stream_icon_win_linux_out = ffmpeg.input(icon_med.as_posix()) \
+    .output(icon_win_linux_out.as_posix()) \
+    .overwrite_output()
+stream_icon_win_linux_out.run()
 
 # Vector to VTF
 with tempfile.NamedTemporaryFile(suffix='.png') as tmpf:
