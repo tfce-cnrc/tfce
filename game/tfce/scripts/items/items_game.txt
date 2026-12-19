@@ -5705,7 +5705,6 @@
 				"projectile penetration"	"1"
 				"sniper no headshots"	"1"
 				"sniper charge rate"	"0.667"
-				"maxammo primary"	"0.8"
 			}
 			"visuals"
 			{
@@ -5852,11 +5851,6 @@
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"		"pistol"
 		}
-
-
-
-
-
 
 		"weapon_revolver"
 		{
@@ -9684,7 +9678,6 @@
 				"damage"	"0.75"
 				"fire rate"	"0.5"
 				"sniper fires tracer HIDDEN"	"1"
-				"maxammo primary"	"0.8"
 				"crit damage penalty"	"0.67"
 				"headshot slows target"	"2"
 			}
@@ -11005,7 +10998,6 @@
 			{
 				"min_viewmodel_offset"			"5 0 -8"
 				"sniper fires tracer HIDDEN"	"1"
-				"maxammo primary"	"0.8"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"bazaar_bargain"
@@ -12190,7 +12182,6 @@
 			{
 				"min_viewmodel_offset"		"10 0 -6"				
 				"dmg pierces resists absorbs"	"1"
-				"crit mod disabled"	"0"
 				"fire rate"	"1.2"
 				"damage"	"1.25"
 				"clip size"	"0.84"
@@ -14734,11 +14725,9 @@
 				"crit on hard hit"	"1"
 				"sniper crit no scope"	"1"
 				"sniper fires tracer HIDDEN"	"1"
-				"lunchbox adds minicrits"	"3"
 				"crit kill will gib"	"1"
 				"aiming movespeed"	"1.5"
 				"damage"	"1.25"
-				"maxammo primary"	"0.8"
 				"sniper no headshot without full charge"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
