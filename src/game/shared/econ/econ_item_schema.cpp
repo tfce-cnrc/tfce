@@ -104,22 +104,6 @@ const char *g_WearableAnimTypeStrings[ NUM_WAP_TYPES ] =
 };
 #endif
 
-const char *g_AttributeDescriptionFormats[] =
-{
-	"value_is_percentage",				// ATTDESCFORM_VALUE_IS_PERCENTAGE,
-	"value_is_inverted_percentage",		// ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE
-	"value_is_additive",				// ATTDESCFORM_VALUE_IS_ADDITIVE
-	"value_is_additive_percentage",		// ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE
-	"value_is_or",						// ATTDESCFORM_VALUE_IS_OR
-	"value_is_date",					// ATTDESCFORM_VALUE_IS_DATE
-	"value_is_account_id",				// ATTDESCFORM_VALUE_IS_ACCOUNT_ID
-	"value_is_particle_index",			// ATTDESCFORM_VALUE_IS_PARTICLE_INDEX -> Could change to "string index"
-	"value_is_killstreakeffect_index",	// ATTDESCFORM_VALUE_IS_KILLSTREAKEFFECT_INDEX -> Could change to "string index"
-	"value_is_killstreak_idleeffect_index",  // ATTDESCFORM_VALUE_IS_KILLSTREAK_IDLEEFFECT_INDEX
-	"value_is_item_def",				// ATTDESCFORM_VALUE_IS_ITEM_DEF
-	"value_is_from_lookup_table",		// ATTDESCFORM_VALUE_IS_FROM_LOOKUP_TABLE
-};
-
 const char *g_EffectTypes[NUM_EFFECT_TYPES] =
 {
 	"unusual",		// ATTRIB_EFFECT_UNUSUAL,
@@ -723,8 +707,7 @@ private:
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CEconItemAttributeDefinition::CEconItemAttributeDefinition( void )
-:	m_pKVAttribute( nullptr ),
-	m_pAttrType( nullptr ),
+:	m_pAttrType( nullptr ),
 	m_bHidden( false ),
 	m_bWebSchemaOutputForced( false ),
 	m_bStoredAsInteger( false ),
@@ -786,28 +769,6 @@ CEconItemAttributeDefinition &CEconItemAttributeDefinition::operator=( const CEc
 	m_bCanAffectRecipeComponentName = rhs.m_bCanAffectRecipeComponentName;
 	m_iszAttributeClass = rhs.m_iszAttributeClass;
 
-	m_pKVAttribute = nullptr;
-	if ( nullptr != rhs.m_pKVAttribute )
-	{
-		m_pKVAttribute = rhs.m_pKVAttribute->MakeCopy();
-
-		// Re-assign string pointers
-		m_pszDefinitionName = m_pKVAttribute->GetString("name");
-		m_pszArmoryDesc = m_pKVAttribute->GetString( "armory_desc", nullptr );
-		m_pszAttributeClass = m_pKVAttribute->GetString( "attribute_class", nullptr );
-		ReadDisplayStrings();
-
-		Assert( V_strcmp( m_pszDefinitionName, rhs.m_pszDefinitionName ) == 0 );
-		Assert( V_strcmp( m_pszArmoryDesc, rhs.m_pszArmoryDesc ) == 0 );
-		Assert( V_strcmp( m_pszAttributeClass, rhs.m_pszAttributeClass ) == 0 );
-	}
-	else
-	{
-		Assert( m_pszDefinitionName == NULL );
-		Assert( m_DisplayFixed.m_pszDescriptionString == NULL );
-		Assert( m_pszArmoryDesc == NULL );
-		Assert( m_pszAttributeClass == NULL );
-	}
 	return *this;
 }
 
@@ -817,45 +778,6 @@ CEconItemAttributeDefinition &CEconItemAttributeDefinition::operator=( const CEc
 //-----------------------------------------------------------------------------
 CEconItemAttributeDefinition::~CEconItemAttributeDefinition( void )
 {
-	if ( m_pKVAttribute )
-		m_pKVAttribute->deleteThis();
-	m_pKVAttribute = nullptr;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Reads the effect type of one part ("above", "below" or "exactly")
-//			of an attribute's "display" block. Its description string is read
-//			by ReadDisplayStrings().
-//-----------------------------------------------------------------------------
-static bool BInitValueDisplay( const char *pszAttribName, KeyValues *pKVDisplay, const char *pszPart, SAttributeValueDisplay *pDisplay, CUtlVector<CUtlString> *pVecErrors )
-{
-	KeyValues *pKVPart = pKVDisplay->FindKey( pszPart );
-	SCHEMA_INIT_CHECK(
-		pKVPart != nullptr,
-		"Attribute definition %s: \"display\" is missing \"%s\"", pszAttribName, pszPart );
-
-	const char *pszEffectType = pKVPart->GetString( "effect_type" );
-	const int iEffectType = StringFieldToInt( pszEffectType, g_EffectTypes, ARRAYSIZE( g_EffectTypes ), true );
-	SCHEMA_INIT_CHECK(
-		iEffectType >= 0,
-		"Attribute definition %s: \"display\" \"%s\" has an invalid \"effect_type\" \"%s\"", pszAttribName, pszPart, pszEffectType );
-
-	pDisplay->m_eEffectType = (attrib_effect_types_t)iEffectType;
-	return true;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose:	Points the description strings of the display parts into
-//			m_pKVAttribute, which owns them
-//-----------------------------------------------------------------------------
-void CEconItemAttributeDefinition::ReadDisplayStrings( void )
-{
-	m_DisplayFixed.m_pszDescriptionString = m_pKVAttribute->GetString( "description_string", nullptr );
-	m_DisplayAbove.m_pszDescriptionString = m_pKVAttribute->GetString( "display/above/description_string", nullptr );
-	m_DisplayBelow.m_pszDescriptionString = m_pKVAttribute->GetString( "display/below/description_string", nullptr );
-	m_DisplayEquals.m_pszDescriptionString = m_pKVAttribute->GetString( "display/exactly/description_string", nullptr );
 }
 
 
@@ -899,135 +821,111 @@ attrib_effect_types_t CEconItemAttributeDefinition::GetEffectType( attrib_value_
 
 
 //-----------------------------------------------------------------------------
-// Purpose:	Initialize the attribute definition
-// Input:	pKVAttribute - The KeyValues representation of the attribute
-//			schema - The overall item schema for this attribute
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
+// Purpose:	Checks that one part ("above", "below" or "exactly") of an attribute
+//			definition's value display has a valid effect type
 //-----------------------------------------------------------------------------
-bool CEconItemAttributeDefinition::BInitFromKV( KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
+static bool BCheckValueDisplay( const char *pszAttribName, const char *pszPart, const SAttributeValueDisplay &display, CUtlVector<CUtlString> *pVecErrors )
 {
-	m_pKVAttribute = pKVAttribute->MakeCopy();
-	m_nDefIndex = Q_atoi( m_pKVAttribute->GetName() );
-	
-	m_pszDefinitionName = m_pKVAttribute->GetString("name", "(unnamed)");
-	m_bHidden = m_pKVAttribute->GetInt( "hidden", 0 ) != 0;
-	m_bWebSchemaOutputForced = m_pKVAttribute->GetInt( "force_output_description", 0 ) != 0;
-	m_bStoredAsInteger = m_pKVAttribute->GetInt( "stored_as_integer", 0 ) != 0;
-	m_bIsSetBonus = m_pKVAttribute->GetBool( "is_set_bonus", false );
-	m_bCanAffectMarketName = m_pKVAttribute->GetBool( "can_affect_market_name", false );
-	m_bCanAffectRecipeComponentName = m_pKVAttribute->GetBool( "can_affect_recipe_component_name", false );
-	m_iUserGenerationType = m_pKVAttribute->GetInt( "is_user_generated", 0 );
-	m_DisplayFixed.m_eEffectType = (attrib_effect_types_t)StringFieldToInt( m_pKVAttribute->GetString("effect_type"), g_EffectTypes, ARRAYSIZE(g_EffectTypes) );
-	m_iDescriptionFormat = StringFieldToInt( m_pKVAttribute->GetString("description_format"), g_AttributeDescriptionFormats, ARRAYSIZE(g_AttributeDescriptionFormats) );
-	m_pszArmoryDesc = m_pKVAttribute->GetString( "armory_desc", nullptr );
-	m_pszAttributeClass = m_pKVAttribute->GetString( "attribute_class", nullptr );
-	m_bInstanceData = pKVAttribute->GetBool( "instance_data", false );
-
-	const char *pszTag = m_pKVAttribute->GetString( "apply_tag_to_item_definition", nullptr );
-	m_ItemDefinitionTag = pszTag ? GetItemSchema()->GetHandleForTag( pszTag ) : INVALID_ECON_TAG_HANDLE;
-
-#if defined(CLIENT_DLL) || defined(GAME_DLL)
-	m_iszAttributeClass = NULL_STRING;
-#endif
-	const char *pszAttrType = m_pKVAttribute->GetString( "attribute_type", nullptr );		// NULL implies "default type" for backwards compatibility
-	m_pAttrType = GetItemSchema()->GetAttributeType( pszAttrType );
-
-	SCHEMA_INIT_CHECK( 
-		nullptr != m_pKVAttribute->FindKey( "name" ), 
-		"Attribute definition %s: Missing required field \"name\"", m_pKVAttribute->GetName() );
-
 	SCHEMA_INIT_CHECK(
-		nullptr != m_pAttrType,
-		"Attribute definition %s: Unable to find attribute data type '%s'", m_pszDefinitionName, pszAttrType ? pszAttrType : "(default)" );
-
-	if ( m_bIsSetBonus )
-	{
-		SCHEMA_INIT_CHECK(
-			m_pAttrType->BSupportsGameplayModificationAndNetworking(),
-			"Attribute definition %s: set as set bonus attribute but does not support gameplay modification/networking!", m_pszDefinitionName );
-	}
-
-	// A "display" block shows values above and below a threshold with different
-	// colors and strings
-	KeyValues *pKVDisplay = m_pKVAttribute->FindKey( "display" );
-	m_bValueDisplay = pKVDisplay != nullptr;
-	if ( pKVDisplay )
-	{
-		SCHEMA_INIT_CHECK(
-			!m_pKVAttribute->FindKey( "effect_type" ) && !m_pKVAttribute->FindKey( "description_string" ),
-			"Attribute definition %s: \"display\" can't be given with \"effect_type\" or \"description_string\"", m_pszDefinitionName );
-
-		SCHEMA_INIT_CHECK(
-			m_pAttrType->BSupportsGameplayModificationAndNetworking(),
-			"Attribute definition %s: \"display\" needs a numeric attribute type", m_pszDefinitionName );
-
-		const bool bMultiplicative = m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_PERCENTAGE || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE;
-		SCHEMA_INIT_CHECK(
-			bMultiplicative || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_ADDITIVE || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE,
-			"Attribute definition %s: \"display\" needs a percentage or additive \"description_format\"", m_pszDefinitionName );
-
-		m_flDisplayThreshold = pKVDisplay->GetFloat( "threshold", bMultiplicative ? 1.0f : 0.0f );
-
-		SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "above", &m_DisplayAbove, pVecErrors ) );
-		SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "below", &m_DisplayBelow, pVecErrors ) );
-
-		// Note: Commit 5e7f92650 was notably bugged as it used "equals" as the key instead of "exactly".
-		// KeyValues interns key names case-insensitively for the whole process and keeps the first spelling seen. 
-		// The schema loads before any material, so a lowercase "equals" key here makes every material's "Equals"
-		// proxy get looked up as "equals". The case-sensitive proxy lookup then fails, leaving proxy chains such as
-		// "Multiply $color2 by $yellow into $color2" to compound each frame until the color is infinite or NaN.
-		// This would cause gradual artifacting on textures and warnings that the "equals" proxy was not found
-		// until crashing, particularly when using the Sydney Sleeper [and likely Jarate as well].
-		m_bHasDisplayEquals = pKVDisplay->FindKey( "exactly" ) != nullptr;
-		if ( m_bHasDisplayEquals )
-		{
-			SCHEMA_INIT_CHECK(
-				pKVDisplay->FindKey( "exactly/value" ) != nullptr,
-				"Attribute definition %s: \"display\" \"exactly\" is missing \"value\"", m_pszDefinitionName );
-
-			m_flDisplayEqualsValue = pKVDisplay->GetFloat( "exactly/value" );
-			SCHEMA_INIT_SUBSTEP( BInitValueDisplay( m_pszDefinitionName, pKVDisplay, "exactly", &m_DisplayEquals, pVecErrors ) );
-		}
-	}
-
-	ReadDisplayStrings();
-
-	m_unAssetClassBucket = pKVAttribute->GetInt( "asset_class_bucket", 0 );
-	m_eAssetClassAttrExportRule = k_EAssetClassAttrExportRule_Default;
-	if ( char const *szRule = pKVAttribute->GetString( "asset_class_export", nullptr ) )
-	{
-		if ( !V_stricmp( szRule, "skip" ) )
-		{
-			m_eAssetClassAttrExportRule = k_EAssetClassAttrExportRule_Skip;
-		}
-		else if ( !V_stricmp( szRule, "gconly" ) )
-		{
-			m_eAssetClassAttrExportRule = EAssetClassAttrExportRule_t( k_EAssetClassAttrExportRule_GCOnly | k_EAssetClassAttrExportRule_Skip );
-		}
-		else if ( !V_stricmp( szRule, "bucketed" ) )
-		{
-			SCHEMA_INIT_CHECK( m_unAssetClassBucket, "Attribute definition %s: Asset class export rule '%s' is incompatible", m_pszDefinitionName, szRule );
-			m_eAssetClassAttrExportRule = k_EAssetClassAttrExportRule_Bucketed;
-		}
-		else if ( !V_stricmp( szRule, "default" ) )
-		{
-			m_eAssetClassAttrExportRule = k_EAssetClassAttrExportRule_Default;
-		}
-		else
-		{
-			SCHEMA_INIT_CHECK( false, "Attribute definition %s: Invalid asset class export rule '%s'", m_pszDefinitionName, szRule );
-		}
-	}
-
-	// Check for misuse of asset class bucket
-	SCHEMA_INIT_CHECK( ( !m_unAssetClassBucket || m_bInstanceData ), "Attribute definition %s: Cannot use \"asset_class_bucket\" on class-level attributes", m_pKVAttribute->GetName() );
-
+		display.m_eEffectType >= 0 && display.m_eEffectType < NUM_EFFECT_TYPES,
+		"Attribute definition %s: \"%s\" display has an invalid effect type %d", pszAttribName, pszPart, display.m_eEffectType );
 
 	return SCHEMA_INIT_SUCCESS();
 }
 
+
+//-----------------------------------------------------------------------------
+// Purpose:	Initializes the attribute definition from its entry in
+//			g_AttributeDefinitions. The definition points to the entry's strings,
+//			which last as long as the game.
+//-----------------------------------------------------------------------------
+bool CEconItemAttributeDefinition::BInitFromInfo( const SAttributeDefinitionInfo &info, CUtlVector<CUtlString> *pVecErrors /* = NULL */ )
+{
+	m_nDefIndex = info.m_nDefIndex;
+
+	SCHEMA_INIT_CHECK(
+		info.m_pszName != nullptr,
+		"Attribute definition %d: Missing a name", info.m_nDefIndex );
+
+	m_pszDefinitionName = info.m_pszName ? info.m_pszName : "(unnamed)";
+	m_pszAttributeClass = info.m_pszAttributeClass;
+	m_pszArmoryDesc = info.m_pszArmoryDesc;
+	m_bHidden = info.m_bHidden;
+	m_bStoredAsInteger = info.m_bStoredAsInteger;
+	m_bIsSetBonus = info.m_bIsSetBonus;
+	m_bCanAffectMarketName = info.m_bCanAffectMarketName;
+	m_bCanAffectRecipeComponentName = info.m_bCanAffectRecipeComponentName;
+	m_iUserGenerationType = info.m_iUserGenerationType;
+	m_iDescriptionFormat = info.m_iDescriptionFormat;
+	m_DisplayFixed.m_eEffectType = info.m_eEffectType;
+	m_DisplayFixed.m_pszDescriptionString = info.m_pszDescriptionString;
+
+	// Only the GC and the Steam Community used these
+	m_bWebSchemaOutputForced = false;
+	m_bInstanceData = false;
+	m_unAssetClassBucket = 0;
+	m_eAssetClassAttrExportRule = k_EAssetClassAttrExportRule_Default;
+
+	// Tags and types belong to the schema, so they're looked up again on each initialization
+	m_ItemDefinitionTag = info.m_pszItemDefinitionTag ? GetItemSchema()->GetHandleForTag( info.m_pszItemDefinitionTag ) : INVALID_ECON_TAG_HANDLE;
+
+#if defined(CLIENT_DLL) || defined(GAME_DLL)
+	m_iszAttributeClass = NULL_STRING;
+#endif
+	m_pAttrType = GetItemSchema()->GetAttributeType( info.m_pszAttributeType );		// NULL implies "default type"
+
+	SCHEMA_INIT_CHECK(
+		nullptr != m_pAttrType,
+		"Attribute definition %s: Unable to find attribute data type '%s'", m_pszDefinitionName, info.m_pszAttributeType ? info.m_pszAttributeType : "(default)" );
+
+	if ( m_bIsSetBonus )
+	{
+		SCHEMA_INIT_CHECK(
+			m_pAttrType && m_pAttrType->BSupportsGameplayModificationAndNetworking(),
+			"Attribute definition %s: set as set bonus attribute but does not support gameplay modification/networking!", m_pszDefinitionName );
+	}
+
+	// A value display shows values above and below a threshold with different colors and strings
+	m_bValueDisplay = info.m_bHasDisplay;
+	m_bHasDisplayEquals = false;
+	if ( info.m_bHasDisplay )
+	{
+		SCHEMA_INIT_CHECK(
+			info.m_eEffectType == ATTRIB_EFFECT_UNSET && info.m_pszDescriptionString == nullptr,
+			"Attribute definition %s: Display() can't be given with Effect() or Description()", m_pszDefinitionName );
+
+		SCHEMA_INIT_CHECK(
+			m_pAttrType && m_pAttrType->BSupportsGameplayModificationAndNetworking(),
+			"Attribute definition %s: Display() needs a numeric attribute type", m_pszDefinitionName );
+
+		const bool bMultiplicative = m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_PERCENTAGE || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE;
+		SCHEMA_INIT_CHECK(
+			bMultiplicative || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_ADDITIVE || m_iDescriptionFormat == ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE,
+			"Attribute definition %s: Display() needs a percentage or additive description format", m_pszDefinitionName );
+
+		m_flDisplayThreshold = info.m_bHasDisplayThreshold ? info.m_flDisplayThreshold : ( bMultiplicative ? 1.0f : 0.0f );
+		m_DisplayAbove = info.m_DisplayAbove;
+		m_DisplayBelow = info.m_DisplayBelow;
+		SCHEMA_INIT_SUBSTEP( BCheckValueDisplay( m_pszDefinitionName, "above", m_DisplayAbove, pVecErrors ) );
+		SCHEMA_INIT_SUBSTEP( BCheckValueDisplay( m_pszDefinitionName, "below", m_DisplayBelow, pVecErrors ) );
+
+		m_bHasDisplayEquals = info.m_bHasDisplayExactly;
+		if ( m_bHasDisplayEquals )
+		{
+			m_flDisplayEqualsValue = info.m_flDisplayExactlyValue;
+			m_DisplayEquals = info.m_DisplayExactly;
+			SCHEMA_INIT_SUBSTEP( BCheckValueDisplay( m_pszDefinitionName, "exactly", m_DisplayEquals, pVecErrors ) );
+		}
+	}
+	else
+	{
+		SCHEMA_INIT_CHECK(
+			!info.m_bHasDisplayThreshold && !info.m_bHasDisplayExactly,
+			"Attribute definition %s: Threshold() and Exactly() need Display()", m_pszDefinitionName );
+	}
+
+	return SCHEMA_INIT_SUCCESS();
+}
 
 
 //-----------------------------------------------------------------------------
@@ -2985,14 +2883,9 @@ bool CEconItemSchema::BInitSchema( KeyValues *pKVRawDefinition, CUtlVector<CUtlS
 	// still makes sense to initialize it at this point.
 	SCHEMA_INIT_SUBSTEP( BInitAttributeTypes( pVecErrors ) );
 
-	// Initialize the attributes block
-	KeyValues *pKVAttributes = pKVRawDefinition->FindKey( "attributes" );
-	SCHEMA_INIT_CHECK( nullptr != pKVAttributes, "Required key \"attributes\" missing.\n" );
-
-	if ( nullptr != pKVAttributes )
-	{
-		SCHEMA_INIT_SUBSTEP( BInitAttributes( pKVAttributes, pVecErrors ) );
-	}
+	// The attribute definitions are compiled into the game. An "attributes" block left in a schema
+	// isn't read.
+	SCHEMA_INIT_SUBSTEP( BInitAttributes( pVecErrors ) );
 
 	// Initialize the "attribute_aliases" block -- this is an optional block
 	SCHEMA_INIT_SUBSTEP( BInitAttributeAliases( pKVRawDefinition->FindKey( "attribute_aliases" ), pVecErrors ) );
@@ -3284,19 +3177,15 @@ bool CEconItemSchema::BInitEquipRegionConflicts( KeyValues *pKVEquipRegionConfli
 }
 
 //-----------------------------------------------------------------------------
-// Purpose:	Initializes the attributes section of the schema
-// Input:	pKVAttributes - The attributes section of the KeyValues 
-//				representation of the schema
-//			pVecErrors - An optional vector that will contain error messages if 
-//				the init fails.
-// Output:	True if initialization succeeded, false otherwise
+// Purpose:	Initializes the attribute definitions from g_AttributeDefinitions
 //-----------------------------------------------------------------------------
-bool CEconItemSchema::BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors )
+bool CEconItemSchema::BInitAttributes( CUtlVector<CUtlString> *pVecErrors )
 {
 	// Initialize the attribute definitions
-	FOR_EACH_TRUE_SUBKEY( pKVAttributes, pKVAttribute )
+	for ( int i = 0; i < g_nAttributeDefinitionCount; i++ )
 	{
-		int nAttrIndex = Q_atoi( pKVAttribute->GetName() );
+		const SAttributeDefinitionInfo &info = g_AttributeDefinitions[i];
+		int nAttrIndex = info.m_nDefIndex;
 		int nMapIndex = m_mapAttributes.Find( nAttrIndex );
 
 		// Make sure the index is positive
@@ -3316,7 +3205,7 @@ bool CEconItemSchema::BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtl
 
 		nMapIndex = m_mapAttributes.Insert( nAttrIndex );
 
-		SCHEMA_INIT_SUBSTEP( m_mapAttributes[nMapIndex].BInitFromKV( pKVAttribute, pVecErrors ) );
+		SCHEMA_INIT_SUBSTEP( m_mapAttributes[nMapIndex].BInitFromInfo( info, pVecErrors ) );
 	}
 
 	// Check the integrity of the attribute definitions

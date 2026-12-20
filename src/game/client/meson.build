@@ -634,6 +634,7 @@ client_sources = files(
 	'../shared/tf/tf_item_schema_network.cpp',
 	'../shared/tf/tf_item_wearable.cpp',
 	'../shared/tf/tf_item_system.cpp',
+	'../shared/tf/tf_attribute_definitions.cpp',
 	'../shared/tf/tf_item_schema.cpp',
 	'../shared/tf/tf_proto_script_obj_def.cpp',
 

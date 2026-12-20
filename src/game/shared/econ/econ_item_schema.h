@@ -182,6 +182,102 @@ struct SAttributeValueDisplay
 	const char				*m_pszDescriptionString = nullptr;
 };
 
+// The effect type of an attribute definition that doesn't give one. It colors lines neutral, but
+// sorts them before every other effect type.
+constexpr attrib_effect_types_t ATTRIB_EFFECT_UNSET = static_cast<attrib_effect_types_t>( -1 );
+
+// The description format of an attribute definition that doesn't give one
+constexpr int ATTDESCFORM_UNSET = -1;
+
+//-----------------------------------------------------------------------------
+// An attribute definition as compiled into the game. The game's definitions are
+// the g_AttributeDefinitions table, which each schema initialization reads.
+//
+// An entry names its index, name and class, and the chained setters give the
+// rest, so an entry only lists what differs from the defaults:
+//
+//	SAttributeDefinitionInfo( 3, "clip size", "mult_clipsize" )
+//		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
+//		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_ClipSize_Positive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ClipSize_Negative" } ),
+//-----------------------------------------------------------------------------
+struct SAttributeDefinitionInfo
+{
+	constexpr SAttributeDefinitionInfo( attrib_definition_index_t nDefIndex, const char *pszName, const char *pszAttributeClass )
+		: m_nDefIndex( nDefIndex )
+		, m_pszName( pszName )
+		, m_pszAttributeClass( pszAttributeClass )
+	{
+	}
+
+	// The data type, one CEconItemSchema::BInitAttributeTypes() registers. Without one, the
+	// value is a float, or an integer with StoredAsInteger().
+	constexpr SAttributeDefinitionInfo Type( const char *pszAttributeType ) const				{ SAttributeDefinitionInfo info = *this; info.m_pszAttributeType = pszAttributeType; return info; }
+	constexpr SAttributeDefinitionInfo Format( int iDescriptionFormat ) const					{ SAttributeDefinitionInfo info = *this; info.m_iDescriptionFormat = iDescriptionFormat; return info; }
+
+	// One color and string for every value
+	constexpr SAttributeDefinitionInfo Effect( attrib_effect_types_t eEffectType ) const			{ SAttributeDefinitionInfo info = *this; info.m_eEffectType = eEffectType; return info; }
+	constexpr SAttributeDefinitionInfo Description( const char *pszDescriptionString ) const	{ SAttributeDefinitionInfo info = *this; info.m_pszDescriptionString = pszDescriptionString; return info; }
+
+	// Values above and below the threshold shown differently, in place of Effect() and
+	// Description(). The threshold is 1 for percentages and 0 otherwise, unless Threshold() gives
+	// another. Exactly() gives one value its own display.
+	constexpr SAttributeDefinitionInfo Display( SAttributeValueDisplay above, SAttributeValueDisplay below ) const
+	{
+		SAttributeDefinitionInfo info = *this;
+		info.m_bHasDisplay = true;
+		info.m_DisplayAbove = above;
+		info.m_DisplayBelow = below;
+		return info;
+	}
+	constexpr SAttributeDefinitionInfo Threshold( float flThreshold ) const					{ SAttributeDefinitionInfo info = *this; info.m_bHasDisplayThreshold = true; info.m_flDisplayThreshold = flThreshold; return info; }
+	constexpr SAttributeDefinitionInfo Exactly( float flValue, SAttributeValueDisplay display ) const
+	{
+		SAttributeDefinitionInfo info = *this;
+		info.m_bHasDisplayExactly = true;
+		info.m_flDisplayExactlyValue = flValue;
+		info.m_DisplayExactly = display;
+		return info;
+	}
+
+	constexpr SAttributeDefinitionInfo Hidden() const											{ SAttributeDefinitionInfo info = *this; info.m_bHidden = true; return info; }
+	constexpr SAttributeDefinitionInfo StoredAsInteger() const									{ SAttributeDefinitionInfo info = *this; info.m_bStoredAsInteger = true; return info; }
+	constexpr SAttributeDefinitionInfo SetBonus() const											{ SAttributeDefinitionInfo info = *this; info.m_bIsSetBonus = true; return info; }
+	constexpr SAttributeDefinitionInfo AffectsMarketName() const								{ SAttributeDefinitionInfo info = *this; info.m_bCanAffectMarketName = true; return info; }
+	constexpr SAttributeDefinitionInfo AffectsRecipeComponentName() const						{ SAttributeDefinitionInfo info = *this; info.m_bCanAffectRecipeComponentName = true; return info; }
+	constexpr SAttributeDefinitionInfo UserGenerated( int iUserGenerationType ) const			{ SAttributeDefinitionInfo info = *this; info.m_iUserGenerationType = iUserGenerationType; return info; }
+	constexpr SAttributeDefinitionInfo ArmoryDesc( const char *pszArmoryDesc ) const			{ SAttributeDefinitionInfo info = *this; info.m_pszArmoryDesc = pszArmoryDesc; return info; }
+	constexpr SAttributeDefinitionInfo ItemDefinitionTag( const char *pszTag ) const			{ SAttributeDefinitionInfo info = *this; info.m_pszItemDefinitionTag = pszTag; return info; }
+
+	attrib_definition_index_t	m_nDefIndex;
+	const char					*m_pszName;
+	const char					*m_pszAttributeClass;
+	const char					*m_pszAttributeType = nullptr;
+	int							m_iDescriptionFormat = ATTDESCFORM_UNSET;
+	attrib_effect_types_t		m_eEffectType = ATTRIB_EFFECT_UNSET;
+	const char					*m_pszDescriptionString = nullptr;
+	bool						m_bHasDisplay = false;
+	bool						m_bHasDisplayThreshold = false;
+	float						m_flDisplayThreshold = 0.0f;
+	SAttributeValueDisplay		m_DisplayAbove;
+	SAttributeValueDisplay		m_DisplayBelow;
+	bool						m_bHasDisplayExactly = false;
+	float						m_flDisplayExactlyValue = 0.0f;
+	SAttributeValueDisplay		m_DisplayExactly;
+	bool						m_bHidden = false;
+	bool						m_bStoredAsInteger = false;
+	bool						m_bIsSetBonus = false;
+	bool						m_bCanAffectMarketName = false;
+	bool						m_bCanAffectRecipeComponentName = false;
+	int							m_iUserGenerationType = 0;
+	const char					*m_pszArmoryDesc = nullptr;
+	const char					*m_pszItemDefinitionTag = nullptr;
+};
+
+// The game's attribute definitions, in index order. Defined by the game, such as in
+// tf_attribute_definitions.cpp.
+extern const SAttributeDefinitionInfo g_AttributeDefinitions[];
+extern const int g_nAttributeDefinitionCount;
+
 enum EAssetClassAttrExportRule_t
 {
 	k_EAssetClassAttrExportRule_Default = 0,
@@ -203,13 +299,11 @@ public:
 
 	~CEconItemAttributeDefinition( void );
 
-	[[nodiscard]] bool	BInitFromKV( KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors = nullptr );
+	[[nodiscard]] bool	BInitFromInfo( const SAttributeDefinitionInfo &info, CUtlVector<CUtlString> *pVecErrors = nullptr );
 
 	attrib_definition_index_t GetDefinitionIndex( void ) const	{ return m_nDefIndex; }
 	// Attribute name referenced in the db.
 	const char	*GetDefinitionName( void ) const	{ return m_pszDefinitionName; }
-	
-	KeyValues	*GetRawDefinition( void ) const		{ return m_pKVAttribute; }
 
 	// Data accessing
 	bool		IsHidden( void ) const						{ return m_bHidden; }
@@ -248,15 +342,11 @@ public:
 	void Validate( CValidator &validator, const char *pchName )
 	{
 		VALIDATE_SCOPE();
-		ValidatePtr( m_pKVAttribute );
 	}
 #endif // DBGFLAG_VALIDATE
 
 private:
-	// The raw keyvalues for this attribute definition.
-	KeyValues	*m_pKVAttribute;
-
-	// Required valued from m_pKVAttribute:
+	// The strings point into the definition's entry in g_AttributeDefinitions.
 
 	// The number used to refer to this definition in the DB
 	attrib_definition_index_t	m_nDefIndex;
@@ -299,10 +389,10 @@ private:
 	int			m_iDescriptionFormat;
 
 	// Overall positive/negative effect, used to color the attribute, and the
-	// description string, for any value. Used without a "display" block.
+	// description string, for any value. Used without a value display.
 	SAttributeValueDisplay m_DisplayFixed;
 
-	// With a "display" block, values above and below the threshold are shown
+	// With a value display, values above and below the threshold are shown
 	// differently, and one exact value can have its own display. A value at the
 	// threshold has no description line.
 	bool		m_bValueDisplay;
@@ -312,9 +402,6 @@ private:
 	bool		m_bHasDisplayEquals;
 	float		m_flDisplayEqualsValue;
 	SAttributeValueDisplay m_DisplayEquals;
-
-	// Points the display description strings into m_pKVAttribute
-	void		ReadDisplayStrings( void );
 
 	// Contains information on how to describe items with this attribute in the Armory
 	const char	*m_pszArmoryDesc;
@@ -1899,7 +1986,7 @@ protected:
 private:
 	[[nodiscard]] bool BInitAttributeTypes( CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitDefinitionPrefabs( KeyValues *pKVPrefabs, CUtlVector<CUtlString> *pVecErrors );
-	[[nodiscard]] bool BInitAttributes( KeyValues *pKVAttributes, CUtlVector<CUtlString> *pVecErrors );
+	[[nodiscard]] bool BInitAttributes( CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitAttributeAliases( KeyValues *pKVAliases, CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitEquipRegions( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
 	[[nodiscard]] bool BInitEquipRegionConflicts( KeyValues *pKVEquipRegions, CUtlVector<CUtlString> *pVecErrors );
