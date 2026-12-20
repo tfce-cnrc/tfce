@@ -277,9 +277,25 @@ bool CEconItemSetDefinition::BInitFromKV( KeyValues *pKVItemSet, CUtlVector<CUtl
 				pAttrDef->BIsSetBonusAttribute(),
 				"Item set %s: Attribute definition \"%s\" is not a set bonus attribute", m_strName.Get(), pszName );
 
+			// Set bonuses are applied as floats, which their numeric types guarantee
+			const ISchemaAttributeType *pAttrType = pAttrDef->GetAttributeType();
+			attribute_data_union_t value;
+			pAttrType->InitializeNewEconAttributeValue( &value );
+
+			// A bad value leaves the attribute off, rather than giving it some other value
+			CUtlString sError;
+			const bool bParsed = pAttrDef->BParseValue( pKVAttribute->GetString( "value", nullptr ), &value, &sError );
+			const float flValue = pAttrDef->IsStoredAsInteger() ? (float)value.asUint32 : value.asFloat;
+			pAttrType->UnloadEconAttributeValue( &value );
+			if ( !bParsed )
+			{
+				Warning( "Item set %s: Attribute \"%s\" %s; not applied\n", m_strName.Get(), pszName, sError.Get() );
+				continue;
+			}
+
 			int iIndex = m_iAttributes.AddToTail();
 			m_iAttributes[iIndex].m_iAttribDefIndex = pAttrDef->GetDefinitionIndex();
-			m_iAttributes[iIndex].m_flValue = pKVAttribute->GetFloat( "value" );
+			m_iAttributes[iIndex].m_flValue = flValue;
 		}
 	}
 
@@ -715,6 +731,7 @@ CEconItemAttributeDefinition::CEconItemAttributeDefinition( void )
 	m_bIsSetBonus( false ),
 	m_iUserGenerationType( 0 ),
 	m_iDescriptionFormat( 0 ),
+	m_eValueFormat( ATTRVALUE_FLOAT ),
 	m_bValueDisplay( false ),
 	m_flDisplayThreshold( 0.0f ),
 	m_bHasDisplayEquals( false ),
@@ -753,6 +770,7 @@ CEconItemAttributeDefinition &CEconItemAttributeDefinition::operator=( const CEc
 	m_bInstanceData = rhs.m_bInstanceData;
 	m_bIsSetBonus = rhs.m_bIsSetBonus;
 	m_iDescriptionFormat = rhs.m_iDescriptionFormat;
+	m_eValueFormat = rhs.m_eValueFormat;
 	m_DisplayFixed = rhs.m_DisplayFixed;
 	m_bValueDisplay = rhs.m_bValueDisplay;
 	m_flDisplayThreshold = rhs.m_flDisplayThreshold;
@@ -835,6 +853,44 @@ static bool BCheckValueDisplay( const char *pszAttribName, const char *pszPart, 
 
 
 //-----------------------------------------------------------------------------
+// Purpose:	Returns the value format of an attribute definition that doesn't give
+//			one
+//-----------------------------------------------------------------------------
+static EAttributeValueFormat GetDerivedValueFormat( const SAttributeDefinitionInfo &info )
+{
+	if ( info.m_pszAttributeType )
+	{
+		if ( !V_strcmp( info.m_pszAttributeType, "float" ) )
+			return ATTRVALUE_FLOAT;
+
+		if ( !V_strcmp( info.m_pszAttributeType, "string" ) )
+			return ATTRVALUE_STRING;
+
+		return ATTRVALUE_TYPED;
+	}
+
+	if ( info.m_bStoredAsInteger )
+		return ATTRVALUE_UINT;
+
+	switch ( info.m_iDescriptionFormat )
+	{
+	case ATTDESCFORM_VALUE_IS_OR:
+	case ATTDESCFORM_VALUE_IS_DATE:
+	case ATTDESCFORM_VALUE_IS_ACCOUNT_ID:
+	case ATTDESCFORM_VALUE_IS_PARTICLE_INDEX:
+	case ATTDESCFORM_VALUE_IS_KILLSTREAKEFFECT_INDEX:
+	case ATTDESCFORM_VALUE_IS_KILLSTREAK_IDLEEFFECT_INDEX:
+	case ATTDESCFORM_VALUE_IS_ITEM_DEF:
+	case ATTDESCFORM_VALUE_IS_FROM_LOOKUP_TABLE:
+		return ATTRVALUE_UINT;
+
+	default:
+		return ATTRVALUE_FLOAT;
+	}
+}
+
+
+//-----------------------------------------------------------------------------
 // Purpose:	Initializes the attribute definition from its entry in
 //			g_AttributeDefinitions. The definition points to the entry's strings,
 //			which last as long as the game.
@@ -877,6 +933,48 @@ bool CEconItemAttributeDefinition::BInitFromInfo( const SAttributeDefinitionInfo
 	SCHEMA_INIT_CHECK(
 		nullptr != m_pAttrType,
 		"Attribute definition %s: Unable to find attribute data type '%s'", m_pszDefinitionName, info.m_pszAttributeType ? info.m_pszAttributeType : "(default)" );
+
+	// The value format has to suit the type and storage. Numbers are stored by the default type
+	// and the float type, integers only by the default type.
+	m_eValueFormat = info.m_eValueFormat != ATTRVALUE_UNSET ? info.m_eValueFormat : GetDerivedValueFormat( info );
+	const bool bNumericType = !info.m_pszAttributeType || !V_strcmp( info.m_pszAttributeType, "float" );
+	const bool bStringType = info.m_pszAttributeType && !V_strcmp( info.m_pszAttributeType, "string" );
+	switch ( m_eValueFormat )
+	{
+	case ATTRVALUE_FLOAT:
+	case ATTRVALUE_INT:
+	case ATTRVALUE_UINT:
+	case ATTRVALUE_BOOL:
+		SCHEMA_INIT_CHECK(
+			bNumericType,
+			"Attribute definition %s: A number value format needs the default or float type", m_pszDefinitionName );
+		break;
+
+	case ATTRVALUE_STRING:
+		SCHEMA_INIT_CHECK(
+			bStringType,
+			"Attribute definition %s: ATTRVALUE_STRING needs the string type", m_pszDefinitionName );
+		break;
+
+	case ATTRVALUE_TYPED:
+		SCHEMA_INIT_CHECK(
+			!bNumericType && !bStringType,
+			"Attribute definition %s: ATTRVALUE_TYPED needs a type that parses its own text", m_pszDefinitionName );
+		break;
+
+	default:
+		SCHEMA_INIT_CHECK(
+			false,
+			"Attribute definition %s: Invalid value format %d", m_pszDefinitionName, m_eValueFormat );
+	}
+
+	SCHEMA_INIT_CHECK(
+		!bStringType || m_eValueFormat == ATTRVALUE_STRING,
+		"Attribute definition %s: The string type needs ATTRVALUE_STRING", m_pszDefinitionName );
+
+	SCHEMA_INIT_CHECK(
+		!m_bStoredAsInteger || ( !info.m_pszAttributeType && m_eValueFormat == ATTRVALUE_UINT ),
+		"Attribute definition %s: StoredAsInteger() needs the default type and ATTRVALUE_UINT", m_pszDefinitionName );
 
 	if ( m_bIsSetBonus )
 	{
@@ -925,6 +1023,200 @@ bool CEconItemAttributeDefinition::BInitFromInfo( const SAttributeDefinitionInfo
 	}
 
 	return SCHEMA_INIT_SUCCESS();
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:	Parses all of the given text, but for surrounding whitespace, as a
+//			decimal number, such as "-2", "0.75" or "1e3"
+//-----------------------------------------------------------------------------
+static bool BParseDecimalNumber( const char *pszText, double *pflValue )
+{
+	const char *pszNumber = pszText;
+	while ( V_isspace( *pszNumber ) )
+	{
+		pszNumber++;
+	}
+
+	const char *pch = pszNumber;
+	const bool bNegative = *pch == '-';
+	if ( *pch == '+' || *pch == '-' )
+	{
+		pch++;
+	}
+
+	const char *pszDigits = pch;
+	int nDigits = 0;
+	while ( V_isdigit( *pch ) )
+	{
+		pch++;
+		nDigits++;
+	}
+
+	bool bWholeText = true;
+	if ( *pch == '.' )
+	{
+		bWholeText = false;
+		pch++;
+		while ( V_isdigit( *pch ) )
+		{
+			pch++;
+			nDigits++;
+		}
+	}
+
+	if ( nDigits == 0 )
+		return false;
+
+	if ( *pch == 'e' || *pch == 'E' )
+	{
+		bWholeText = false;
+		pch++;
+		if ( *pch == '+' || *pch == '-' )
+		{
+			pch++;
+		}
+
+		if ( !V_isdigit( *pch ) )
+			return false;
+
+		while ( V_isdigit( *pch ) )
+		{
+			pch++;
+		}
+	}
+
+	while ( V_isspace( *pch ) )
+	{
+		pch++;
+	}
+
+	if ( *pch != '\0' )
+		return false;
+
+	double flValue;
+	if ( bWholeText )
+	{
+		// Read whole numbers exactly, since integer-stored values go beyond a float's precision
+		uint64 ulMagnitude = 0;
+		for ( pch = pszDigits; V_isdigit( *pch ); pch++ )
+		{
+			// Far more than any attribute value can hold
+			if ( ulMagnitude > ( 1ull << 53 ) )
+				return false;
+
+			ulMagnitude = ulMagnitude * 10 + ( *pch - '0' );
+		}
+
+		flValue = bNegative ? -(double)ulMagnitude : (double)ulMagnitude;
+	}
+	else
+	{
+		// Schemas have always been read with V_atof, so values come out as they always have
+		flValue = V_atof( pszNumber );
+		if ( !IsFinite( (float)flValue ) )
+			return false;
+	}
+
+	*pflValue = flValue;
+	return true;
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:	Parses a value content gives as text, checking it against the value
+//			format
+//-----------------------------------------------------------------------------
+bool CEconItemAttributeDefinition::BParseValue( const char *pszValue, attribute_data_union_t *pOutValue, CUtlString *pError ) const
+{
+	Assert( pOutValue );
+	Assert( pError );
+	Assert( m_pAttrType );
+
+	if ( !pszValue || !pszValue[0] )
+	{
+		pError->Set( "has no value" );
+		return false;
+	}
+
+	if ( m_eValueFormat == ATTRVALUE_STRING || m_eValueFormat == ATTRVALUE_TYPED )
+	{
+		if ( !m_pAttrType->BConvertStringToEconAttributeValue( this, pszValue, pOutValue ) )
+		{
+			pError->Format( "could not parse \"%s\"", pszValue );
+			return false;
+		}
+
+		return true;
+	}
+
+	double flValue = 0.0;
+	const bool bNumber = BParseDecimalNumber( pszValue, &flValue );
+	const bool bWhole = bNumber && flValue == floor( flValue );
+	switch ( m_eValueFormat )
+	{
+	case ATTRVALUE_FLOAT:
+		if ( !bNumber )
+		{
+			pError->Format( "expects a number, got \"%s\"", pszValue );
+			return false;
+		}
+		break;
+
+	case ATTRVALUE_INT:
+		if ( !bWhole )
+		{
+			pError->Format( "expects a whole number, got \"%s\"", pszValue );
+			return false;
+		}
+		break;
+
+	case ATTRVALUE_UINT:
+		if ( !bWhole || flValue < 0.0 )
+		{
+			pError->Format( "expects a whole number of 0 or more, got \"%s\"", pszValue );
+			return false;
+		}
+		break;
+
+	case ATTRVALUE_BOOL:
+		if ( !bNumber || ( flValue != 0.0 && flValue != 1.0 ) )
+		{
+			pError->Format( "expects 0 or 1, got \"%s\"", pszValue );
+			return false;
+		}
+		break;
+
+	default:
+		AssertMsg( false, "Attribute definition %s has an unknown value format %d", m_pszDefinitionName, m_eValueFormat );
+		pError->Set( "has an unknown value format" );
+		return false;
+	}
+
+	if ( m_bStoredAsInteger )
+	{
+		// Only whole numbers of 0 or more are stored as integers
+		if ( flValue > (double)UINT32_MAX )
+		{
+			pError->Format( "can't store a value as large as \"%s\"", pszValue );
+			return false;
+		}
+
+		pOutValue->asUint32 = (uint32)flValue;
+	}
+	else
+	{
+		// Whole numbers must come out of float storage unchanged
+		if ( m_eValueFormat != ATTRVALUE_FLOAT && (double)(float)flValue != flValue )
+		{
+			pError->Format( "can't store \"%s\" exactly", pszValue );
+			return false;
+		}
+
+		pOutValue->asFloat = (float)flValue;
+	}
+
+	return true;
 }
 
 
@@ -1949,8 +2241,17 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 			FOR_EACH_SUBKEY( pKVStaticAttrsKey, pKVKey )
 			{
 				static_attrib_t staticAttrib;
+				CUtlString sError;
+				const EStaticAttribParseResult eResult = staticAttrib.ParseFromKV_SingleLine( GetDefinitionName(), pKVKey, &sError, false );
 
-				SCHEMA_INIT_SUBSTEP( staticAttrib.BInitFromKV_SingleLine( GetDefinitionName(), pKVKey, pVecErrors, false, false ) );
+				// A bad value leaves the attribute off, rather than giving it some other value
+				if ( eResult == STATICATTRIB_PARSE_BAD_VALUE )
+				{
+					Warning( "%s; not applied\n", sError.Get() );
+					continue;
+				}
+
+				SCHEMA_INIT_CHECK( eResult == STATICATTRIB_PARSE_OK, "%s", sError.Get() );
 				m_vecStaticAttributes.AddToTail( staticAttrib );
 
 				// Does this attribute specify a tag to apply to this item definition?
@@ -2015,46 +2316,54 @@ bool CEconItemDefinition::BPostInit( CUtlVector<CUtlString> *pVecErrors /*= NULL
 }
 
 
-bool static_attrib_t::BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode /* = true */, bool bAllowAlias /* = true */ )
+//-----------------------------------------------------------------------------
+// Purpose:	Parses one attribute assignment from content, such as a line of an
+//			item's "static_attrs"
+//-----------------------------------------------------------------------------
+EStaticAttribParseResult static_attrib_t::ParseFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlString *pError, bool bAllowAlias /* = true */ )
 {
-	const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pKVAttribute->GetName(), bAllowAlias );
+	Assert( pError );
 
-	// The schema names attributes by their definitions' names, leaving aliases to other content
-	if ( !bAllowAlias )
+	const char *pszName = pKVAttribute->GetName();
+	const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByName( pszName, bAllowAlias );
+	if ( !pAttrDef )
 	{
-		const CEconItemAttributeDefinition *pAliasedDef = GetItemSchema()->GetAttributeDefinitionByName( pKVAttribute->GetName() );
-		SCHEMA_INIT_CHECK(
-			pAttrDef != nullptr || pAliasedDef == nullptr,
-			"Context '%s': Attribute \"%s\" is an alias, use \"%s\"", pszContext, pKVAttribute->GetName(), pAliasedDef ? pAliasedDef->GetDefinitionName() : "" );
+		// The schema names attributes by their definitions' names, leaving aliases to other content
+		const CEconItemAttributeDefinition *pAliasedDef = bAllowAlias ? nullptr : GetItemSchema()->GetAttributeDefinitionByName( pszName );
+		if ( pAliasedDef )
+		{
+			pError->Format( "Context '%s': Attribute \"%s\" is an alias, use \"%s\"", pszContext, pszName, pAliasedDef->GetDefinitionName() );
+		}
+		else
+		{
+			pError->Format( "Context '%s': Attribute \"%s\" did not match any attribute definitions", pszContext, pszName );
+		}
+		return STATICATTRIB_PARSE_BAD_NAME;
 	}
 
-	SCHEMA_INIT_CHECK( 
-		nullptr != pAttrDef,
-		"Context '%s': Attribute \"%s\" in \"attributes\" did not match any attribute definitions", pszContext, pKVAttribute->GetName() );
-
-	if ( pAttrDef )
+	if ( pAttrDef->BIsSetBonusAttribute() )
 	{
-		iDefIndex = pAttrDef->GetDefinitionIndex();
-			
-		const ISchemaAttributeType *pAttrType = pAttrDef->GetAttributeType();
-		Assert( pAttrType );
-
-		pAttrType->InitializeNewEconAttributeValue( &m_value );
-
-		const char *pszValue = pKVAttribute->GetString();
-		const bool bSuccessfullyLoadedValue = pAttrType->BConvertStringToEconAttributeValue( pAttrDef, pszValue, &m_value, bEnableTerribleBackwardsCompatibilitySchemaParsingCode );
-
-		SCHEMA_INIT_CHECK(
-			bSuccessfullyLoadedValue,
-			"Context '%s': Attribute \"%s\" could not parse value \"%s\"!", pszContext, pKVAttribute->GetName(), pszValue ? pszValue : "(null)" );
-
-		SCHEMA_INIT_CHECK(
-			!pAttrDef->BIsSetBonusAttribute(),
-			"Context '%s': Attribute \"%s\" is a set bonus attribute and not supported here", pszContext, pKVAttribute->GetName() );
-
+		pError->Format( "Context '%s': Attribute \"%s\" is a set bonus attribute and not supported here", pszContext, pszName );
+		return STATICATTRIB_PARSE_SET_BONUS;
 	}
 
-	return SCHEMA_INIT_SUCCESS();
+	iDefIndex = pAttrDef->GetDefinitionIndex();
+
+	const ISchemaAttributeType *pAttrType = pAttrDef->GetAttributeType();
+	Assert( pAttrType );
+	pAttrType->InitializeNewEconAttributeValue( &m_value );
+
+	CUtlString sValueError;
+	if ( !pAttrDef->BParseValue( pKVAttribute->GetString( nullptr, nullptr ), &m_value, &sValueError ) )
+	{
+		pAttrType->UnloadEconAttributeValue( &m_value );
+		m_value.asBlobPointer = nullptr;
+
+		pError->Format( "Context '%s': Attribute \"%s\" %s", pszContext, pszName, sValueError.Get() );
+		return STATICATTRIB_PARSE_BAD_VALUE;
+	}
+
+	return STATICATTRIB_PARSE_OK;
 }
 
 
