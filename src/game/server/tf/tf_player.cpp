@@ -8,6 +8,7 @@
 #include "cbase.h"
 #include "vote_controller.h"
 #include "tf_player.h"
+#include "tf_obj_dispenser.h"
 #include "tf_gamerules.h"
 #include "tf_gamestats.h"
 #include "KeyValues.h"
@@ -162,7 +163,7 @@ float GetCurrentGravity( void );
 
 float			m_flNextReflectZap = 0.f;
 
-static CTFPlayer *gs_pRecursivePlayerCheck = nullptr;
+static bool gs_bDamagingConnectedPlayers = false;
 
 bool CTFPlayer::m_bTFPlayerNeedsPrecache = true;
 
@@ -8618,49 +8619,8 @@ int CTFPlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 			return 0;
 		}
 
-		// Check to see if we need to pass along the damage to other players
-		if ( pWeapon && ( gs_pRecursivePlayerCheck == nullptr ) )
-		{
-			int iDamageAllConnected = 0;
-			CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iDamageAllConnected, damage_all_connected );
-
-			if ( iDamageAllConnected > 0 )
-			{
-				// Am I healing someone or being healed?
-				CUtlVector<CTFPlayer*> pTempPlayerQueue;
-				AddConnectedPlayers( pTempPlayerQueue, this );
-
-				// Dispensers healing anyone on the chain are hit too
-				CUtlVector<CBaseEntity*> vecDispensers;
-				for ( int iCount = 0 ; iCount < pTempPlayerQueue.Count() ; iCount++ )
-				{
-					CTFPlayer *pTFPlayer = pTempPlayerQueue[iCount];
-					for ( int iHealer = 0 ; pTFPlayer && iHealer < pTFPlayer->m_Shared.GetNumHealers() ; iHealer++ )
-					{
-						CBaseEntity *pHealer = pTFPlayer->m_Shared.GetHealerByIndex( iHealer );
-						if ( pHealer && pHealer->IsBaseObject() && vecDispensers.Find( pHealer ) == vecDispensers.InvalidIndex() )
-						{
-							vecDispensers.AddToTail( pHealer );
-						}
-					}
-				}
-
-				gs_pRecursivePlayerCheck = this;
-				for ( int iCount = 0 ; iCount < pTempPlayerQueue.Count() ; iCount++ )
-				{
-					CTFPlayer *pTFPlayer = pTempPlayerQueue[iCount];
-					if ( pTFPlayer && ( pTFPlayer != this ) )
-					{
-						pTFPlayer->TakeDamage( inputInfo );
-					}
-				}
-				for ( int iCount = 0 ; iCount < vecDispensers.Count() ; iCount++ )
-				{
-					vecDispensers[iCount]->TakeDamage( inputInfo );
-				}
-				gs_pRecursivePlayerCheck = nullptr;
-			}
-		}
+		// Pass the hit along to everyone joined to us by healing
+		DamageConnectedPlayers( this, inputInfo );
 	}
 
 	if ( bTookDamage == false )
@@ -9171,10 +9131,31 @@ void CTFPlayer::OnDealtDamage( CBaseCombatCharacter *pVictim, const CTakeDamageI
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Gathers the players and dispensers joined to an entity by healing,
+//			following Medic beams and dispenser or payload cart healing
 //-----------------------------------------------------------------------------
-void CTFPlayer::AddConnectedPlayers( CUtlVector<CTFPlayer*> &vecPlayers, CTFPlayer *pPlayerToConsider )
+void CTFPlayer::AddConnectedPlayers( CUtlVector<CTFPlayer*> &vecPlayers, CUtlVector<CObjectDispenser*> &vecDispensers, CBaseEntity *pEntityToConsider )
 {
+	if ( !pEntityToConsider )
+		return;
+
+	// Dispensers and payload carts join every player they heal
+	auto *pDispenser = dynamic_cast< CObjectDispenser * >( pEntityToConsider );
+	if ( pDispenser )
+	{
+		if ( vecDispensers.Find( pDispenser ) != vecDispensers.InvalidIndex() )
+			return; // already in the list
+
+		vecDispensers.AddToTail( pDispenser );
+
+		for ( int i = 0 ; i < pDispenser->m_hHealingTargets.Count() ; i++ )
+		{
+			AddConnectedPlayers( vecPlayers, vecDispensers, pDispenser->m_hHealingTargets[i] );
+		}
+		return;
+	}
+
+	CTFPlayer *pPlayerToConsider = ToTFPlayer( pEntityToConsider );
 	if ( !pPlayerToConsider )
 		return;
 
@@ -9182,20 +9163,63 @@ void CTFPlayer::AddConnectedPlayers( CUtlVector<CTFPlayer*> &vecPlayers, CTFPlay
 		return; // already in the list
 
 	vecPlayers.AddToTail( pPlayerToConsider );
-  
-	if ( pPlayerToConsider->MedicGetHealTarget() )
-	{
-		AddConnectedPlayers( vecPlayers, ToTFPlayer( pPlayerToConsider->MedicGetHealTarget() ) );
-	}
+
+	AddConnectedPlayers( vecPlayers, vecDispensers, pPlayerToConsider->MedicGetHealTarget() );
 
 	for ( int i = 0 ; i < pPlayerToConsider->m_Shared.GetNumHealers() ; i++ )
 	{
-		CTFPlayer *pMedic = ToTFPlayer( pPlayerToConsider->m_Shared.GetHealerByIndex( i ) );
-		if ( pMedic )
+		AddConnectedPlayers( vecPlayers, vecDispensers, pPlayerToConsider->m_Shared.GetHealerByIndex( i ) );
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Passes a hit from a "damage all connected" weapon on to every
+//			player and dispenser joined to the hit entity by healing
+//-----------------------------------------------------------------------------
+void CTFPlayer::DamageConnectedPlayers( CBaseEntity *pHitEntity, const CTakeDamageInfo &info )
+{
+	// The hits passed along here must not spread again
+	if ( gs_bDamagingConnectedPlayers )
+		return;
+
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( info.GetWeapon() );
+	if ( !pWeapon )
+		return;
+
+	int iDamageAllConnected = 0;
+	CALL_ATTRIB_HOOK_INT_ON_OTHER( pWeapon, iDamageAllConnected, damage_all_connected );
+	if ( iDamageAllConnected <= 0 )
+		return;
+
+	CUtlVector<CTFPlayer*> vecPlayers;
+	CUtlVector<CObjectDispenser*> vecDispensers;
+	AddConnectedPlayers( vecPlayers, vecDispensers, pHitEntity );
+
+	// Hold the network by handle, since the hits may destroy some of it
+	CUtlVector<EHANDLE> vecTargets;
+	for ( int i = 0 ; i < vecPlayers.Count() ; i++ )
+	{
+		vecTargets.AddToTail( vecPlayers[i] );
+	}
+	for ( int i = 0 ; i < vecDispensers.Count() ; i++ )
+	{
+		// Payload carts only link players together
+		if ( dynamic_cast< CObjectCartDispenser * >( vecDispensers[i] ) )
+			continue;
+
+		vecTargets.AddToTail( vecDispensers[i] );
+	}
+
+	gs_bDamagingConnectedPlayers = true;
+	for ( int i = 0 ; i < vecTargets.Count() ; i++ )
+	{
+		CBaseEntity *pTarget = vecTargets[i];
+		if ( pTarget && pTarget != pHitEntity )
 		{
-			AddConnectedPlayers( vecPlayers, pMedic );
+			pTarget->TakeDamage( info );
 		}
 	}
+	gs_bDamagingConnectedPlayers = false;
 }
 
 //-----------------------------------------------------------------------------

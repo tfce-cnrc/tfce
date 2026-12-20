@@ -26,6 +26,7 @@ class CTFItem;
 class CTFWeaponBuilder;
 //class CBaseObject;
 class CTFWeaponBase;
+class CObjectDispenser;
 class CIntroViewpoint;
 class CTriggerAreaCapture;
 class CTFWeaponBaseGun;
@@ -202,7 +203,8 @@ public:
 	void				CheckSpellHalloweenDeathGhosts( const CTakeDamageInfo &info, CTFPlayer *pTFVictim );
 
 	int			OnTakeDamage( const CTakeDamageInfo &inputInfo ) override;
-	void				AddConnectedPlayers( CUtlVector<CTFPlayer*> &vecPlayers, CTFPlayer *pPlayerToConsider );
+	static void			AddConnectedPlayers( CUtlVector<CTFPlayer*> &vecPlayers, CUtlVector<CObjectDispenser*> &vecDispensers, CBaseEntity *pEntityToConsider );
+	static void			DamageConnectedPlayers( CBaseEntity *pHitEntity, const CTakeDamageInfo &info );
 	int			OnTakeDamage_Alive( const CTakeDamageInfo &info ) override;
 	void		DamageEffect(float flDamage, int fDamageType) override;
 

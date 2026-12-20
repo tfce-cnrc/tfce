@@ -517,22 +517,9 @@ int CTFTankBoss::OnTakeDamage_Alive( const CTakeDamageInfo &rawInfo )
 	// Calculate Final Damage values
 	if ( BaseClass::OnTakeDamage_Alive( rawInfo ) && rawInfo.GetAttacker() )
 	{
-		// track who damaged us
 		auto *pTFPlayer = dynamic_cast< CTFPlayer* >( rawInfo.GetAttacker() );
 		if ( pTFPlayer )
 		{
-			// is the attacker being healed by any Medic(s)?
-			CUtlVector<CTFPlayer*> pTempPlayerQueue;
-			pTFPlayer->AddConnectedPlayers( pTempPlayerQueue, pTFPlayer );
-
-			for ( int i = 0 ; i < pTempPlayerQueue.Count() ; i++ )
-			{
-				EntityHistory_t newHist;
-				newHist.hEntity = pTempPlayerQueue[i];
-				newHist.flTimeDamage = gpGlobals->curtime;
-				m_vecDamagers.InsertHistory( newHist );
-			}
-
 			// Report Tank dmg to Stats
 			CMannVsMachineStats *pStats = MannVsMachineStats_GetInstance();
 			if ( pStats )

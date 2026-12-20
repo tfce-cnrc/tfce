@@ -5,7 +5,6 @@
 #include "tf_population_manager.h"
 #include "tf_base_boss.h"
 #include "tf_tank_boss_body.h"
-#include "tf_achievementdata.h"
 
 //----------------------------------------------------------------------------
 class CTFTankBoss : public CTFBaseBoss
@@ -105,8 +104,6 @@ private:
 	float m_flLastPingTime;
 
 	static float m_flLastTankAlert;
-
-	CHistoryVector< EntityHistory_t, CEntityHistoryLess, 12 > m_vecDamagers;
 };
 
 
