@@ -19,10 +19,13 @@ finds before TF2's. This script makes that copy from TF2's schema:
   class, like the shotgun or the Saxxy, keeps what its entities share at the
   top of "weapon_data" and the rest in a block per class.
 - Item definitions and prefabs list their attributes only in "static_attrs".
-  Each "attributes" block becomes lines there, and integer-stored attributes
-  that were in one are made float-stored, since "attributes" read every value
-  as a float. Prefabs left with nothing of their own once trimmed are removed,
-  their parents named in their place.
+  Each "attributes" block becomes lines there. "attributes" read every value
+  as a float, so integer-stored attributes that were in one are reported, to
+  be made float-stored in the game's attribute definitions. Prefabs left with
+  nothing of their own once trimmed are removed, their parents named in their
+  place.
+- The "attributes" section is removed, as the attribute definitions are
+  compiled into the game (src/game/shared/tf/tf_attribute_definitions.cpp).
 - Prefabs only one weapon item uses, other than the weapon script prefabs, are
   moved into that item, so a weapon's own data is in its definition.
 - Only the cosmetics in KEPT_COSMETICS are kept, with Voodoo-Cursed souls, the
@@ -45,8 +48,8 @@ finds before TF2's. This script makes that copy from TF2's schema:
   that can never be equipped (medals, tools, crates, bundles, map stamps,
   duplicates of other weapons, weapons of removed game modes and weapons the rebalance
   removes), item keys nothing reads
-  or that hold the game's default, attributes of strange tracking, crafting, crates and
-  quests, and attribute definitions nothing lists or names. Prefabs no item uses go too,
+  or that hold the game's default, and attributes of strange tracking, crafting, crates and
+  quests. Prefabs no item uses go too,
   as do the weapon script keys nothing reads.
 
 Valve's formatting is kept: the script deletes whole lines, rewrites "prefab"
@@ -1199,35 +1202,8 @@ def find_code_strings( src_dir ):
 	return strings
 
 
-def find_code_words( src_dir ):
-	"""Every identifier in the game code, as attribute hooks name attribute classes unquoted"""
-	words = set()
-	for dirpath, dirnames, filenames in os.walk( src_dir ):
-		for filename in filenames:
-			if filename.endswith( ( '.cpp', '.h' ) ):
-				with open( os.path.join( dirpath, filename ), 'r', encoding = 'utf-8', errors = 'replace' ) as f:
-					words.update( re.findall( r'[A-Za-z_]\w*', f.read() ) )
-	return words
-
-
 def decode_script( data ):
 	return data.decode( 'utf-16' ) if data[ :2 ] in ( b'\xff\xfe', b'\xfe\xff' ) else data.decode( 'utf-8', 'replace' )
-
-
-def find_tf2_script_strings( tf_dir ):
-	"""Every quoted string in TF2's own scripts and populations, which the mod also loads, like
-	the MvM upgrades naming attributes"""
-	strings = set()
-	vpk = Vpk( os.path.join( tf_dir, 'tf2_misc_dir.vpk' ) )
-	for path in vpk.entries:
-		if path.startswith( 'scripts/' ) and path.endswith( ( '.txt', '.pop' ) ) and path != 'scripts/items/items_game.txt':
-			strings.update( re.findall( r'"([^"\n]+)"', decode_script( vpk.read( path ) ) ) )
-	for dirpath, dirnames, filenames in os.walk( os.path.join( tf_dir, 'scripts' ) ):
-		for filename in filenames:
-			if filename.endswith( ( '.txt', '.pop' ) ) and filename != 'items_game.txt':
-				with open( os.path.join( dirpath, filename ), 'rb' ) as f:
-					strings.update( re.findall( r'"([^"\n]+)"', decode_script( f.read() ) ) )
-	return strings
 
 
 def find_game_strings( game_dir, skip_dirs ):
@@ -1965,33 +1941,8 @@ def main():
 	if named_attributes:
 		sys.exit( 'Attributes named in code or scripts, move them to STRIPPED_ATTRIBUTES: ' + ', '.join( named_attributes ) )
 
-	# Attribute definitions nothing uses: no kept item, prefab or other section lists them, and
-	# neither the code (by name, or by class in an attribute hook) nor the mod's or TF2's scripts,
-	# like the MvM upgrades and populations, name them
-	schema_names = set()
-	def add_names( node ):
-		for child in node.children:
-			if not cutter.is_cut( child ):
-				schema_names.add( child.key )
-				if child.is_block():
-					add_names( child )
-				else:
-					schema_names.add( child.value )
-	for section in schema.root.children:
-		if section.key != 'attributes' and not cutter.is_cut( section ):
-			add_names( section )
-	named = code_strings | game_strings | find_tf2_script_strings( args.tf )
-	code_words = find_code_words( os.path.join( REPO_ROOT, 'src', 'game' ) )
-	unused_attributes = []
-	for node in schema.root.find( 'attributes' ).children:
-		name = node.find( 'name' )
-		attribute_class = node.find( 'attribute_class' )
-		if name is None or cutter.is_cut( node ) or name.value in schema_names or name.value in named \
-				or ( attribute_class is not None and attribute_class.value in code_words ):
-			continue
-		unused_attributes.append( name.value )
-		removed_attributes.add( name.value )
-		cutter.mark( node )
+	# The attribute definitions are compiled into the game
+	cutter.mark( schema.root.find( 'attributes' ) )
 
 	# Blocks emptied by the above, below the items, prefabs and sections themselves
 	for section in schema.root.children:
@@ -2061,7 +2012,8 @@ def main():
 
 	# Each "attributes" block becomes lines in "static_attrs", the block renamed if there's none.
 	# "attributes" reads every value as a float, so integer-stored attributes moved out of it are
-	# made float-stored to keep their values. Attribute hooks read every value as a float anyway.
+	# reported, to be made float-stored in the game's attribute definitions to keep their values.
+	# Attribute hooks read every value as a float anyway.
 	attribute_edits = []
 	moved_integer_attributes = set()
 	integer_attributes = { node.find( 'name' ).value for node in schema.root.find( 'attributes' ).children
@@ -2095,13 +2047,6 @@ def main():
 			cutter.mark( attributes )
 		closing_line = text.rfind( '\n', 0, target.end - 1 ) + 1
 		attribute_edits.append( ( closing_line, closing_line, ''.join( '\t\t\t\t"%s"\t"%s"%s' % ( k, v, newline ) for k, v in values.items() ) ) )
-	for node in schema.root.find( 'attributes' ).children:
-		name = node.find( 'name' )
-		if name is not None and name.value in moved_integer_attributes:
-			stored = node.find( 'stored_as_integer' )
-			if text[ stored.end - 3:stored.end ] != '"1"':
-				sys.exit( 'Can\'t make attribute "%s" float-stored' % name.value )
-			attribute_edits.append( ( stored.end - 2, stored.end - 1, '0' ) )
 
 	# The blocks each all-class cosmetic gains from its merged single-class versions, before its
 	# closing brace. What the game is meant to see of it, and of any item that remapped to it, is
@@ -2178,7 +2123,9 @@ def main():
 	for target, versions in merges.items():
 		print( 'Merged into %d %s: %s' % ( target, schema.name( target ), ', '.join( '%d %s' % ( d, schema.name( d ) ) for d in versions.values() ) ) )
 	print( 'Items: ' + ', '.join( '%d %s' % ( list( groups.values() ).count( i ), name ) for i, name in enumerate( ITEM_GROUPS ) ) )
-	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d (%d unused)' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ), len( unused_attributes ) ) )
+	print( 'Removed prefabs: %d (%d with nothing of their own), attributes: %d' % ( len( schema.root.find( 'prefabs' ).children ) - len( kept_prefabs ), len( empty_prefabs ), len( removed_attributes ) ) )
+	if moved_integer_attributes:
+		print( 'Integer-stored attributes moved out of "attributes" blocks, to be float-stored in the game: ' + ', '.join( sorted( moved_integer_attributes ) ) )
 	print( 'Reskins offered as styles: %d weapons on %d bases' % ( len( { v for vs in variants.values() for v in vs } ), len( variants ) ) )
 	print( 'Hidden MvM items: %d, of them robot cosmetics: %d' % ( len( hidden_items ), len( set( hidden_items ) & set( robot_cosmetics ) ) ) )
 	print( 'Weapon script prefabs: %d, for %d weapon items' % ( len( weapon_data ), len( weapon_items ) ) )
