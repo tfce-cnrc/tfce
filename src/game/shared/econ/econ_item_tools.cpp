@@ -591,8 +591,9 @@ bool CEconTool_ItemDynamicRecipe::CBaseRecipeComponent::ParseKV( KeyValues *pKV,
 		FOR_EACH_SUBKEY( pKVAttribs, pKVAttribute )
 		{
 			static_attrib_t staticAttrib;
-			
-			SCHEMA_INIT_SUBSTEP( staticAttrib.BInitFromKV_SingleLine( "attributes", pKVAttribute, pVecErrors ) );
+			CUtlString sError;
+			const EStaticAttribParseResult eResult = staticAttrib.ParseFromKV_SingleLine( "attributes", pKVAttribute, &sError );
+			SCHEMA_INIT_CHECK( eResult == STATICATTRIB_PARSE_OK, "%s", sError.Get() );
 
 			const CEconItemAttributeDefinition * pAttrDef = staticAttrib.GetAttributeDefinition();
 			SCHEMA_INIT_CHECK( pAttrDef != nullptr, "Attribute index %i not found when specifying dynamic recipe", staticAttrib.iDefIndex );

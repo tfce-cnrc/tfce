@@ -51,6 +51,15 @@ union attribute_data_union_t
 	byte *asBlobPointer;
 };
 
+// The outcome of parsing one attribute assignment from content
+enum EStaticAttribParseResult
+{
+	STATICATTRIB_PARSE_OK,
+	STATICATTRIB_PARSE_BAD_NAME,	// No definition has the name, or it's an alias where aliases aren't allowed
+	STATICATTRIB_PARSE_BAD_VALUE,	// The value doesn't fit the definition's value format
+	STATICATTRIB_PARSE_SET_BONUS,	// The definition is a set bonus, which only item sets can give
+};
+
 struct static_attrib_t
 {
 	static_attrib_t()
@@ -80,9 +89,10 @@ struct static_attrib_t
 	//			"damage bonus"	2.0 
 	//		}
 	//
-	// It's impossible to specify GC-generated attributes in this format. Will return true/false based on
-	// whether the whole attribute and value parsed successfully.
-	[[nodiscard]] bool BInitFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlVector<CUtlString> *pVecErrors, bool bEnableTerribleBackwardsCompatibilitySchemaParsingCode = true, bool bAllowAlias = true );
+	// It's impossible to specify GC-generated attributes in this format. On anything but
+	// STATICATTRIB_PARSE_OK, pError describes the problem, naming the context and attribute, and
+	// the attribute holds no value.
+	[[nodiscard]] EStaticAttribParseResult ParseFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlString *pError, bool bAllowAlias = true );
 
 	// Data access helpers.
 	const class CEconItemAttributeDefinition *GetAttributeDefinition() const;
@@ -189,6 +199,21 @@ constexpr attrib_effect_types_t ATTRIB_EFFECT_UNSET = static_cast<attrib_effect_
 // The description format of an attribute definition that doesn't give one
 constexpr int ATTDESCFORM_UNSET = -1;
 
+// What an attribute's value must be where content gives it as text, such as in an item's
+// "static_attrs", a pop file or an item set. A value that doesn't fit is reported and left off.
+enum EAttributeValueFormat
+{
+	ATTRVALUE_UNSET = -1,	// Derived from the definition's type, storage and description format
+	ATTRVALUE_FLOAT,		// A finite number
+	ATTRVALUE_INT,			// A whole number
+	ATTRVALUE_UINT,			// A whole number of 0 or more
+	ATTRVALUE_BOOL,			// 0 or 1
+	ATTRVALUE_STRING,		// Any text but the empty string
+	ATTRVALUE_TYPED,		// Text the attribute type parses itself, such as an item_slot_criteria
+
+	NUM_ATTRVALUE_FORMATS,
+};
+
 //-----------------------------------------------------------------------------
 // An attribute definition as compiled into the game. The game's definitions are
 // the g_AttributeDefinitions table, which each schema initialization reads.
@@ -213,6 +238,12 @@ struct SAttributeDefinitionInfo
 	// value is a float, or an integer with StoredAsInteger().
 	constexpr SAttributeDefinitionInfo Type( const char *pszAttributeType ) const				{ SAttributeDefinitionInfo info = *this; info.m_pszAttributeType = pszAttributeType; return info; }
 	constexpr SAttributeDefinitionInfo Format( int iDescriptionFormat ) const					{ SAttributeDefinitionInfo info = *this; info.m_iDescriptionFormat = iDescriptionFormat; return info; }
+
+	// What content may give as the value. Without one, it's derived: the string type takes
+	// strings, other types parse their own text, StoredAsInteger() and the integer description
+	// formats (such as ATTDESCFORM_VALUE_IS_OR) take a whole number of 0 or more, and anything
+	// else takes any number.
+	constexpr SAttributeDefinitionInfo Value( EAttributeValueFormat eValueFormat ) const		{ SAttributeDefinitionInfo info = *this; info.m_eValueFormat = eValueFormat; return info; }
 
 	// One color and string for every value
 	constexpr SAttributeDefinitionInfo Effect( attrib_effect_types_t eEffectType ) const			{ SAttributeDefinitionInfo info = *this; info.m_eEffectType = eEffectType; return info; }
@@ -253,6 +284,7 @@ struct SAttributeDefinitionInfo
 	const char					*m_pszAttributeClass;
 	const char					*m_pszAttributeType = nullptr;
 	int							m_iDescriptionFormat = ATTDESCFORM_UNSET;
+	EAttributeValueFormat		m_eValueFormat = ATTRVALUE_UNSET;
 	attrib_effect_types_t		m_eEffectType = ATTRIB_EFFECT_UNSET;
 	const char					*m_pszDescriptionString = nullptr;
 	bool						m_bHasDisplay = false;
@@ -318,6 +350,7 @@ public:
 	EAssetClassAttrExportRule_t GetAssetClassAttrExportRule() const			{ return m_eAssetClassAttrExportRule; }
 	uint32		GetAssetClassBucket() const			{ return m_unAssetClassBucket; }
 	int			GetDescriptionFormat( void ) const			{ return m_iDescriptionFormat; }
+	EAttributeValueFormat GetValueFormat( void ) const		{ return m_eValueFormat; }
 	const char *GetArmoryDescString( void ) const			{ return m_pszArmoryDesc; }
 	const char *GetAttributeClass( void ) const				{ return m_pszAttributeClass; }
 	econ_tag_handle_t GetItemDefinitionTag( void ) const	{ return m_ItemDefinitionTag; }
@@ -327,6 +360,10 @@ public:
 	attrib_effect_types_t GetEffectType( attrib_value_t value ) const;
 
 	const class ISchemaAttributeType *GetAttributeType( void ) const { return m_pAttrType; }
+
+	// Parses a value content gives as text, checking it against the value format. The value
+	// must be initialized by the attribute type. On failure, pError says what was expected.
+	[[nodiscard]] bool BParseValue( const char *pszValue, union attribute_data_union_t *pOutValue, CUtlString *pError ) const;
 
 	void		ClearStringCache( void ) const		{ m_iszAttributeClass = NULL_STRING; }
 	string_t	GetCachedClass( void ) const
@@ -387,6 +424,9 @@ private:
 
 	// Contains the description format for this attribute
 	int			m_iDescriptionFormat;
+
+	// What content may give as the value
+	EAttributeValueFormat m_eValueFormat;
 
 	// Overall positive/negative effect, used to color the attribute, and the
 	// description string, for any value. Used without a value display.

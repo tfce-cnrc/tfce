@@ -457,15 +457,11 @@ static void ParseCharacterAttributes( CTFBot::EventChangeAttributes_t& event, Ke
 
 	FOR_EACH_SUBKEY( data, pKVAttribute )
 	{
-		CUtlVector<CUtlString> vecErrors;
-
 		static_attrib_t staticAttrib;
-		if ( !staticAttrib.BInitFromKV_SingleLine( "CharacterAttributes", pKVAttribute, &vecErrors ) )
+		CUtlString sError;
+		if ( staticAttrib.ParseFromKV_SingleLine( "CharacterAttributes", pKVAttribute, &sError ) != STATICATTRIB_PARSE_OK )
 		{
-			FOR_EACH_VEC( vecErrors, i )
-			{
-				Warning( "TFBotSpawner: attribute error: '%s'\n", vecErrors[i].Get() );
-			}
+			Warning( "TFBotSpawner: attribute error: '%s'\n", sError.Get() );
 			continue;
 		}
 
@@ -519,15 +515,11 @@ static void ParseItemAttributes( CTFBot::EventChangeAttributes_t& event, KeyValu
 		}
 		else
 		{
-			CUtlVector<CUtlString> vecErrors;
-
 			static_attrib_t staticAttrib;
-			if ( !staticAttrib.BInitFromKV_SingleLine( "ItemAttributes", pKVSubkey, &vecErrors ) )
+			CUtlString sError;
+			if ( staticAttrib.ParseFromKV_SingleLine( "ItemAttributes", pKVSubkey, &sError ) != STATICATTRIB_PARSE_OK )
 			{
-				FOR_EACH_VEC( vecErrors, i )
-				{
-					Warning( "TFBotSpawner: attribute error: '%s'\n", vecErrors[i].Get() );
-				}
+				Warning( "TFBotSpawner: attribute error: '%s'\n", sError.Get() );
 				continue;
 			}
 
