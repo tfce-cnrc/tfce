@@ -1906,6 +1906,9 @@ int CBaseObject::OnTakeDamage( const CTakeDamageInfo &info )
 		}
 	}
 
+	// Pass the hit along to everyone this dispenser heals, before it can be destroyed
+	CTFPlayer::DamageConnectedPlayers( this, info );
+
 	m_AchievementData.AddDamagerToHistory( info.GetAttacker() );
 	if ( info.GetAttacker() && info.GetAttacker()->IsPlayer() )
 	{
