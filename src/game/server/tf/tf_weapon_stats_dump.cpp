@@ -124,12 +124,19 @@ static void DumpWeapon( CTFPlayer *pPlayer, CTFWeaponBase *pWeapon, CUtlBuffer &
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-CON_COMMAND_F( item_dump_weapon_stats, "Writes the effective stats of every weapon to a file, for diffs. Respawns you as every class. Format: item_dump_weapon_stats <filename>", FCVAR_CHEAT )
+CON_COMMAND_F( item_dump_weapon_stats, "Writes the effective stats of every weapon to a file, for diffs. Respawns you as every class. Can give every weapon an attribute first, like an upgrade does. Format: item_dump_weapon_stats <filename> [<attribute name> <value>]", FCVAR_CHEAT )
 {
 	CTFPlayer *pPlayer = ToTFPlayer( UTIL_GetCommandClient() );
-	if ( !pPlayer || args.ArgC() != 2 )
+	if ( !pPlayer || ( args.ArgC() != 2 && args.ArgC() != 4 ) )
 	{
-		Msg( "Usage: item_dump_weapon_stats <filename>\n" );
+		Msg( "Usage: item_dump_weapon_stats <filename> [<attribute name> <value>]\n" );
+		return;
+	}
+
+	const CEconItemAttributeDefinition *pAttrDef = args.ArgC() == 4 ? GetItemSchema()->GetAttributeDefinitionByName( args[2] ) : nullptr;
+	if ( args.ArgC() == 4 && !pAttrDef )
+	{
+		Msg( "Unknown attribute \"%s\"\n", args[2] );
 		return;
 	}
 
@@ -166,6 +173,11 @@ CON_COMMAND_F( item_dump_weapon_stats, "Writes the effective stats of every weap
 			if ( pWeapon->GetOwner() != pPlayer )
 			{
 				pPlayer->Weapon_Equip( pWeapon );
+			}
+			if ( pAttrDef )
+			{
+				pWeapon->GetAttributeContainer()->GetItem()->GetAttributeList()->SetRuntimeAttributeValue( pAttrDef, V_atof( args[3] ) );
+				pWeapon->GetAttributeContainer()->OnAttributeValuesChanged();
 			}
 			pPlayer->Weapon_Switch( pWeapon );
 
