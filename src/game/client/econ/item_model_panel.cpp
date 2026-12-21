@@ -36,6 +36,7 @@
 #ifdef TF_CLIENT_DLL
 #include "tf_shareddefs.h"
 #include "tf_gamerules.h"
+#include "tf_weapon_comparison.h"
 #endif // TF_CLIENT_DLL
 #include "KeyValues.h"
 
@@ -2302,45 +2303,17 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 	enum { kAttribBufferSize = 4 * 1024 };
 	wchar_t wszAttribBuffer[ kAttribBufferSize ] = L"";
 
+	CUtlVector< econ_item_description_line_t > vecLines;
 	if ( !m_bNameOnly )
 	{
-		const CEconItemDescription *pDescription = m_ItemData.GetDescription( bIsToolTip );
-		if ( pDescription )
+		GetShownDescriptionLines( bIsToolTip, vecLines );
+		FOR_EACH_VEC( vecLines, i )
 		{
-			unsigned int unWrittenLines = 0;
-			for ( unsigned int i = 0; i < pDescription->GetLineCount(); i++ )
-			{
-				const econ_item_description_line_t& line = pDescription->GetLine(i);
-
-				// skip the bonus content for mouse over panel
-				if ( m_bIsMouseOverPanel && line.unMetaType & kDescLineFlag_CaseBonusContent )
-					continue;
-
-				// skip mouse over panel only line
-				if ( !m_bIsMouseOverPanel && line.unMetaType & kDescLineFlag_MouseOverPanel )
-					continue;
-
-				// m_bSpecialAttributesOnly, only show purple text, ignore rest
-				if ( m_bSpecialAttributesOnly )
-				{
-					if ( line.eColor == ATTRIB_COL_UNUSUAL )
-					{
-						V_wcscat_safe( wszAttribBuffer, unWrittenLines++ == 0 ? L"" : L"\n" );					// add empty lines everywhere except before the first line
-						V_wcscat_safe( wszAttribBuffer, line.sText.Get() );
-					}	
-				}
-				else if ( (line.unMetaType & kDescLineFlag_Name ) == 0 )
-				{
-					V_wcscat_safe( wszAttribBuffer, unWrittenLines++ == 0 ? L"" : L"\n" );					// add empty lines everywhere except before the first line
-					V_wcscat_safe( wszAttribBuffer, line.sText.Get() );
-				}
-			}
-
-			// If we have an unknown name, we should try to rebuild for "awhile"
-			m_bDescriptionDirty |= pDescription->HasUnknownPlayer();
+			V_wcscat_safe( wszAttribBuffer, i == 0 ? L"" : L"\n" );					// add empty lines everywhere except before the first line
+			V_wcscat_safe( wszAttribBuffer, vecLines[i].sText.Get() );
 		}
 	}
-		
+
 	if( m_pMainContentContainer )
 	{
 		m_pMainContentContainer->SetDialogVariable( "attriblist", wszAttribBuffer );
@@ -2369,9 +2342,8 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 	InvalidateLayout( true );
 
 	// Now that we've built the attribute description, give the attribute colors to our label
-	if ( m_pItemAttribLabel && !m_bNameOnly && m_pItemAttribLabel->GetTextImage() && m_ItemData.GetDescription() )
+	if ( m_pItemAttribLabel && !m_bNameOnly && m_pItemAttribLabel->GetTextImage() )
 	{
-		const CEconItemDescription *pDescription = m_ItemData.GetDescription();
 		vgui::TextImage *pAttrTextImage = m_pItemAttribLabel->GetTextImage();
 		pAttrTextImage->ClearColorChangeStream();
 
@@ -2380,32 +2352,10 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 		Color prevAttrColor(0,0,0);
 		unsigned int unCurrentAttrTextStreamIndex = 0;
 
-		for ( unsigned int i = 0; i < pDescription->GetLineCount(); i++ )
+		FOR_EACH_VEC( vecLines, i )
 		{
-			const econ_item_description_line_t& line = pDescription->GetLine(i);
-
-			// skip the bonus content for mouse over panel
-			if ( m_bIsMouseOverPanel && line.unMetaType & kDescLineFlag_CaseBonusContent )
-				continue;
-
-			// skip mouse over panel only line
-			if ( !m_bIsMouseOverPanel && line.unMetaType & kDescLineFlag_MouseOverPanel )
-				continue;
-
-			// Ignore the name line, it was added above
-			if ( ( line.unMetaType & kDescLineFlag_Name ) != 0 )
-				continue;
-
+			const econ_item_description_line_t &line = vecLines[i];
 			Color col = pScheme->GetColor( GetColorNameForAttribColor( line.eColor ), Color( 255, 255, 255, 255 ) );
-
-			// m_bSpecialAttributesOnly, only show purple text, ignore rest
-			if ( m_bSpecialAttributesOnly )
-			{
-				if ( line.eColor != ATTRIB_COL_UNUSUAL )
-				{
-					continue;
-				}
-			}
 
 			// Output a color change if necessary.
 			if ( i == 0 || prevAttrColor != col )
@@ -2418,6 +2368,80 @@ void CItemModelPanel::UpdateDescription( bool bIsToolTip /* = false */ )
 	}
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: The lines of the item's description that the panel shows
+//-----------------------------------------------------------------------------
+void CItemModelPanel::GetShownDescriptionLines( bool bIsToolTip, CUtlVector< econ_item_description_line_t > &vecLines )
+{
+	const CEconItemDescription *pDescription = m_ItemData.GetDescription( bIsToolTip );
+	if ( !pDescription )
+		return;
+
+	// If we have an unknown name, we should try to rebuild for "awhile"
+	m_bDescriptionDirty |= pDescription->HasUnknownPlayer();
+
+	// A comparison takes the place of the attributes
+	CUtlVector< econ_item_description_line_t > vecComparison;
+	const bool bCompare = !m_bSpecialAttributesOnly && TF_GetWeaponComparison( &m_ItemData, &m_ComparedItem, m_iComparedItemClass, vecComparison );
+	bool bAddedComparison = false;
+
+	for ( unsigned int i = 0; i < pDescription->GetLineCount(); i++ )
+	{
+		const econ_item_description_line_t &line = pDescription->GetLine( i );
+
+		// skip the bonus content for mouse over panel
+		if ( m_bIsMouseOverPanel && line.unMetaType & kDescLineFlag_CaseBonusContent )
+			continue;
+
+		// skip mouse over panel only line
+		if ( !m_bIsMouseOverPanel && line.unMetaType & kDescLineFlag_MouseOverPanel )
+			continue;
+
+		// The name has its own label
+		if ( line.unMetaType & kDescLineFlag_Name )
+			continue;
+
+		// m_bSpecialAttributesOnly, only show purple text, ignore rest
+		if ( m_bSpecialAttributesOnly && line.eColor != ATTRIB_COL_UNUSUAL )
+			continue;
+
+		if ( bCompare )
+		{
+			const bool bAttribute = line.unMetaType & kDescLineFlag_Attribute;
+			if ( !bAddedComparison && ( bAttribute || line.unMetaType & kDescLineFlag_Desc ) )
+			{
+				vecLines.AddVectorToTail( vecComparison );
+				bAddedComparison = true;
+			}
+			if ( bAttribute )
+				continue;
+		}
+
+		vecLines.AddToTail( line );
+	}
+
+	if ( bCompare && !bAddedComparison )
+	{
+		vecLines.AddVectorToTail( vecComparison );
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CItemModelPanel::SetComparedItem( const CEconItemView *pEquippedItem, int iClass )
+{
+	if ( pEquippedItem )
+	{
+		m_ComparedItem = *pEquippedItem;
+	}
+	else
+	{
+		m_ComparedItem.Invalidate();
+	}
+	m_iComparedItemClass = iClass;
+	m_bDescriptionDirty = true;
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: 

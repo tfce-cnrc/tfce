@@ -802,6 +802,7 @@ client_sources = files(
 	'tf/tf_time_panel.cpp',
 	'tf/tf_tips.cpp',
 	'tf/tf_viewrender.cpp',
+	'tf/tf_weapon_comparison.cpp',
 
 	# game/shared/tf
 	'../shared/tf/tf_mapinfo.cpp',

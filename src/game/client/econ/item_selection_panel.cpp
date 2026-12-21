@@ -971,6 +971,7 @@ void CEquipSlotItemSelectionPanel::UpdateModelPanelsForSelection( void )
 
 		m_iCurrentItemID =  pEquippedItem->GetItemID();
 	}
+	m_pMouseOverItemPanel->SetComparedItem( pEquippedItem, m_iClass );
 
 	// If the loadout slot is one that players can have empty, put a "nothing" entry at the end of the list. 
 	if ( !TFInventoryManager()->SlotContainsBaseItems( m_iSlot ) )

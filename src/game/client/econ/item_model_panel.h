@@ -24,6 +24,7 @@ constexpr int ITEM_MODEL_IMAGE_CACHE_SIZE		= 3;
 
 class CEconItemView;
 class CItemModelPanel;
+struct econ_item_description_line_t;
 class CItemMaterialCustomizationIconPanel;
 class CIconRenderReceiver;
 class CEmbeddedItemModelPanel;
@@ -275,6 +276,9 @@ public:
 	void											SetInventoryImageType( CEmbeddedItemModelPanel::InventoryImageType_t eNewImageType ) { m_pModelPanel->SetInventoryImageType( eNewImageType ); }
 
 	void	UpdateDescription( bool bIsToolTip = false );
+
+	// Describe weapons by how they differ from the one a class has equipped. nullptr describes them on their own.
+	void	SetComparedItem( const CEconItemView *pEquippedItem, int iClass );
 	void	DirtyDescription();
 
 	void OnCommand( const char *command ) OVERRIDE;
@@ -283,6 +287,7 @@ public:
 	
 private:
 	void	UpdateEquippedLabel( void );
+	void	GetShownDescriptionLines( bool bIsToolTip, CUtlVector< econ_item_description_line_t > &vecLines );
 	void	CleanupNoItemWChars( void );
 
 	bool	UpdateSeriesLabel();
@@ -320,6 +325,8 @@ private:
 	vgui::EditablePanel *m_pMainContentContainer;
 	vgui::ImagePanel	*m_pLoadingSpinner;
 	CEconItemView		m_ItemData;
+	CEconItemView		m_ComparedItem;				// See SetComparedItem()
+	int					m_iComparedItemClass = TF_CLASS_UNDEFINED;
 	vgui::HFont			m_pFontNameSmallest;
 	vgui::HFont			m_pFontNameSmall;
 	vgui::HFont			m_pFontNameLarge;
