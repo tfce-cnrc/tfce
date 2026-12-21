@@ -957,7 +957,7 @@ float CTFWeaponBaseGun::GetProjectileDamage( void )
 {
 	CTFPlayer *pPlayer = ToTFPlayer( GetPlayerOwner() );
 
-	auto flDamage = (float)m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+	float flDamage = GetBaseProjectileDamage();
 	CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg );
 
 	// Some weapons mod dmg when not disguised

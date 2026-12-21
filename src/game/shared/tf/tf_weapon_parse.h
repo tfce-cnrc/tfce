@@ -20,7 +20,7 @@
 
 struct WeaponData_t
 {
-	int		m_nDamage;
+	float	m_flDamage;
 	int		m_nBulletsPerShot;
 	float	m_flRange;
 	float	m_flSpread;
@@ -39,7 +39,7 @@ struct WeaponData_t
 
 	void Init( void )
 	{
-		m_nDamage = 0;
+		m_flDamage = 0.0f;
 		m_nBulletsPerShot = 0;
 		m_flRange = 0.0f;
 		m_flSpread = 0.0f;
@@ -57,6 +57,42 @@ struct WeaponData_t
 	};
 };
 
+class CTFWeaponInfo;
+
+// How a parameter compares between two weapons
+enum EWeaponParamCompare
+{
+	WEAPON_PARAM_NOT_COMPARED,
+	WEAPON_PARAM_RATIO,			// One value divided by the other
+	WEAPON_PARAM_DIFFERENCE,	// One value minus the other
+};
+
+// The member of a weapon info that holds a parameter
+struct SWeaponParamField
+{
+	SWeaponParamField( float *pflValue ) : m_pflValue( pflValue ) {}
+	SWeaponParamField( int *pnValue ) : m_pnValue( pnValue ) {}
+
+	float	*m_pflValue = nullptr;
+	int		*m_pnValue = nullptr;
+};
+
+//-----------------------------------------------------------------------------
+// A number in a weapon's "weapon_data". Each weapon info class lists the ones
+// it reads, for parsing, for checking the data's keys and for comparing
+// weapons. Parameters are a weapon's own values. Attributes that weapons are
+// given in game, like MvM upgrades, apply on top of them.
+//-----------------------------------------------------------------------------
+struct SWeaponParam
+{
+	const char			*m_pszKey;
+	SWeaponParamField	( *m_pfnField )( CTFWeaponInfo &info );
+	EWeaponParamCompare	m_eCompare = WEAPON_PARAM_NOT_COMPARED;
+
+	// The attribute definition whose description shows how the values of two weapons compare
+	const char			*m_pszAttribute = nullptr;
+};
+
 class CTFWeaponInfo : public FileWeaponInfo_t
 {
 public:
@@ -71,6 +107,15 @@ public:
 
 	WeaponData_t const &GetWeaponData( int iWeapon ) const	{ return m_WeaponData[iWeapon]; }
 
+	// The parameters this info class reads, its base classes' first
+	virtual void GetParams( CUtlVector< const SWeaponParam * > &vecParams ) const;
+
+	// The value of a parameter
+	float GetParamValue( const SWeaponParam &param ) const;
+
+	// Does the item give a value for this key? Parameters it doesn't give have their default.
+	bool HasKey( const char *pszKey ) const;
+
 public:
 
 	WeaponData_t	m_WeaponData[2];
@@ -79,7 +124,8 @@ public:
 	
 	// Grenade.
 	bool	m_bGrenade;
-	float	m_flDamageRadius;
+	float	m_flDamageRadius;				// 0 when the projectile has its own
+	float	m_flRocketJumpDamage;			// Damage a rocket is launched with for its owner's jumps. Damage if not given.
 	float	m_flPrimerTime;
 	bool	m_bLowerWeapon;
 	bool	m_bSuppressGrenTimer;
@@ -107,6 +153,137 @@ public:
 	char	m_szExplosionWaterEffect[128];
 
 	bool	m_bDontDrop;
+};
+
+//=============================================================================
+//
+// Weapon infos of specific weapon entities, for parameters only they have. A
+// weapon's info class must derive from the info class of the weapon class its
+// own derives from. See CreateWeaponInfo().
+//
+// Members' initial values are used where the weapon data doesn't give one.
+//
+
+// The members every weapon info class declares
+#define DECLARE_TF_WEAPON_INFO( className, baseClassName ) \
+	DECLARE_CLASS( className, baseClassName ); \
+	void Reset() override { *this = className(); } \
+	void GetParams( CUtlVector< const SWeaponParam * > &vecParams ) const override
+
+//-----------------------------------------------------------------------------
+class CTFSniperRifleInfo : public CTFWeaponInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFSniperRifleInfo, CTFWeaponInfo );
+
+	// Damage scales from the minimum to the maximum with the charge
+	float	m_flDamageMin = 40.0f;
+	float	m_flDamageMax = 120.0f;
+	float	m_flChargeTimeMax = 3.0f;				// Time from when charging starts until full charge
+	float	m_flZoomTime = 0.4f;					// Charging starts this long after scoping in
+	float	m_flDamageChargeDelay = 0.7f;			// Charge only adds damage this long after scoping in
+	float	m_flHeadshotDelay = 0.2f;				// No headshots until this long after scoping in
+	float	m_flJarateTimeMin = 4.0f;				// Jarate duration from an uncharged shot
+};
+
+//-----------------------------------------------------------------------------
+class CTFSniperRifleDecapInfo : public CTFSniperRifleInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFSniperRifleDecapInfo, CTFSniperRifleInfo );
+
+	int		m_nChargeHeadsMax = 3;
+	float	m_flChargeTimeNoHeads = 1.2f;			// Charge time without heads, relative to ChargeTimeMax
+	float	m_flChargeTimePerHead = 0.3f;			// Charge time each head removes, relative to ChargeTimeMax
+};
+
+//-----------------------------------------------------------------------------
+class CTFPipebombLauncherInfo : public CTFWeaponInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFPipebombLauncherInfo, CTFWeaponInfo );
+
+	float	m_flChargeTimeMax = 3.0f;
+	float	m_flProjectileSpeedMin = 900.0f;		// Launch speed without charge
+	float	m_flProjectileSpeedMax = 2400.0f;		// Launch speed at full charge
+	int		m_nMaxPipebombs = 8;
+	float	m_flStickyArmTime = 0.8f;
+};
+
+//-----------------------------------------------------------------------------
+class CTFCompoundBowInfo : public CTFPipebombLauncherInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFCompoundBowInfo, CTFPipebombLauncherInfo );
+
+	CTFCompoundBowInfo();
+
+	// Damage, launch speed and gravity scale from the minimum to the maximum with the charge
+	float	m_flDamageMin = 50.0f;
+	float	m_flDamageMax = 150.0f;
+	float	m_flProjectileGravityMin = 0.5f;
+	float	m_flProjectileGravityMax = 0.1f;
+	float	m_flChargeFatigueTime = 5.0f;			// Arms get tired after holding a charge this long
+};
+
+//-----------------------------------------------------------------------------
+class CTFFlameThrowerInfo : public CTFWeaponInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFFlameThrowerInfo, CTFWeaponInfo );
+
+	float	m_flDamagePerTick = 13.0f;
+	float	m_flAmmoPerSecond = 14.0f;
+	float	m_flFlameCooldownTime = 0.2f;			// Time from the end of one flame burst to the start of the next
+	int		m_nAirblastCost = 40;
+	float	m_flAirblastRefireTime = 1.1f;			// Time between airblasts
+	float	m_flAirblastToFireTime = 0.7f;			// Time from an airblast to the next flame burst
+
+	float	m_flFlameSpeed = 0.0f;
+	float	m_flFlameUpSpeed = 0.0f;
+	float	m_flFlameSpreadAngle = 0.0f;
+	float	m_flFlameLifetime = 0.0f;
+	float	m_flFlameLifetimeVariance = 0.0f;
+	float	m_flFlameGravity = 0.0f;
+	float	m_flFlameDrag = 0.0f;
+};
+
+//-----------------------------------------------------------------------------
+class CTFMinigunInfo : public CTFWeaponInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFMinigunInfo, CTFWeaponInfo );
+
+	float	m_flSpinUpTime = 0.75f;
+};
+
+//-----------------------------------------------------------------------------
+class CTFMedigunInfo : public CTFWeaponInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFMedigunInfo, CTFWeaponInfo );
+
+	float	m_flHealRate = 0.0f;					// Health per second
+	float	m_flUberchargeRate = 1.0f;				// Relative to weapon_medigun_charge_rate
+};
+
+//-----------------------------------------------------------------------------
+class CTFKnifeInfo : public CTFWeaponInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFKnifeInfo, CTFWeaponInfo );
+
+	float	m_flMiniBossBackstabDamage = 250.0f;	// Backstabs on MvM giants, before armor piercing
+};
+
+//-----------------------------------------------------------------------------
+class CTFStickBombInfo : public CTFWeaponInfo
+{
+public:
+	DECLARE_TF_WEAPON_INFO( CTFStickBombInfo, CTFWeaponInfo );
+
+	float	m_flExplosionDamage = 65.0f;
+	float	m_flExplosionRadius = 100.0f;
 };
 
 #endif // TF_WEAPON_PARSE_H

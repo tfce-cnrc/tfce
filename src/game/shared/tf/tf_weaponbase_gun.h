@@ -87,6 +87,7 @@ public:
 #endif
 	virtual void  GetCustomProjectileModel( CAttribute_String *attrCustomProjModel );
 	virtual float GetProjectileSpeed( void ) { return 0.0f; }
+	virtual float GetBaseProjectileDamage( void ) const { return m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flDamage; }	// Before attributes and conditions
 	virtual float GetProjectileGravity( void ) { return 0.f; }
 	virtual float GetProjectileSpread( void ) { return 0.0f; }
 

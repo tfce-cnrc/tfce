@@ -22,8 +22,6 @@
 
 #define COMPOUND_BOW_ATTACHMENT_POINT "muzzle"
 
-static constexpr float COMPOUND_BOW_CHARGE_TIME_MAX = 2.0f;
-
 //=============================================================================
 //
 // Weapon tables.
@@ -55,8 +53,6 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_compound_bow );
 BEGIN_DATADESC( CTFCompoundBow )
 END_DATADESC()
 #endif
-
-constexpr float TF_ARROW_MAX_CHARGE_TIME = 5.0f;
 
 //=============================================================================
 //
@@ -271,7 +267,7 @@ void CTFCompoundBow::PrimaryAttack( void )
 float CTFCompoundBow::GetChargeMaxTime( void )
 {
 	// It takes less time to charge if the fire rate is higher
-	float flChargeMaxTime = ApplyFireDelay( COMPOUND_BOW_CHARGE_TIME_MAX );
+	float flChargeMaxTime = ApplyFireDelay( GetWeaponInfo< CTFCompoundBowInfo >().m_flChargeTimeMax );
 	ApplyRefireSpeedModifications( flChargeMaxTime );
 
 	return flChargeMaxTime;
@@ -285,7 +281,16 @@ float CTFCompoundBow::GetCurrentCharge( void )
 	if ( GetInternalChargeBeginTime() == 0 )
 		return 0;
 	else
-		return MIN( gpGlobals->curtime - GetInternalChargeBeginTime(), COMPOUND_BOW_CHARGE_TIME_MAX );
+		return MIN( gpGlobals->curtime - GetInternalChargeBeginTime(), GetWeaponInfo< CTFCompoundBowInfo >().m_flChargeTimeMax );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Damage that a full charge adds
+//-----------------------------------------------------------------------------
+float CTFCompoundBow::GetBaseProjectileDamage( void ) const
+{
+	const CTFCompoundBowInfo &info = GetWeaponInfo< CTFCompoundBowInfo >();
+	return info.m_flDamageMax - info.m_flDamageMin;
 }
 
 //-----------------------------------------------------------------------------
@@ -294,7 +299,7 @@ float CTFCompoundBow::GetCurrentCharge( void )
 float CTFCompoundBow::GetProjectileDamage( void )
 {
 	float flDamage = BaseClass::GetProjectileDamage();
-	float flBaseDamage = 50.f;
+	float flBaseDamage = GetWeaponInfo< CTFCompoundBowInfo >().m_flDamageMin;
 	CALL_ATTRIB_HOOK_FLOAT( flBaseDamage, mult_dmg );
 	float flScale = Clamp( GetCurrentCharge() / GetChargeMaxTime(), 0.f, 1.f);
 	float flScaleDamage = flDamage * flScale;
@@ -307,7 +312,8 @@ float CTFCompoundBow::GetProjectileDamage( void )
 //-----------------------------------------------------------------------------
 float CTFCompoundBow::GetProjectileSpeed( void )
 {
-	return RemapValClamped( GetCurrentCharge() / GetChargeMaxTime(), 0.0f, 1.0f, 1800, 2600 );
+	const CTFCompoundBowInfo &info = GetWeaponInfo< CTFCompoundBowInfo >();
+	return RemapValClamped( GetCurrentCharge() / GetChargeMaxTime(), 0.0f, 1.0f, info.m_flProjectileSpeedMin, info.m_flProjectileSpeedMax );
 }
 
 //-----------------------------------------------------------------------------
@@ -315,7 +321,8 @@ float CTFCompoundBow::GetProjectileSpeed( void )
 //-----------------------------------------------------------------------------
 float CTFCompoundBow::GetProjectileGravity( void )
 {
-	return RemapValClamped( GetCurrentCharge() / GetChargeMaxTime(), 0.0f, 1.0f, 0.5, 0.1 );
+	const CTFCompoundBowInfo &info = GetWeaponInfo< CTFCompoundBowInfo >();
+	return RemapValClamped( GetCurrentCharge() / GetChargeMaxTime(), 0.0f, 1.0f, info.m_flProjectileGravityMin, info.m_flProjectileGravityMax );
 }
 
 
@@ -430,7 +437,7 @@ bool CTFCompoundBow::SendWeaponAnim( int iActivity )
 		switch ( iActivity )
 		{
 		case ACT_VM_IDLE:
-			if ( flTotalChargeTime >= TF_ARROW_MAX_CHARGE_TIME )
+			if ( flTotalChargeTime >= GetWeaponInfo< CTFCompoundBowInfo >().m_flChargeFatigueTime )
 			{
 				int iAct = GetActivity();
 				if ( iAct == ACT_ITEM2_VM_IDLE_3 || iAct == ACT_ITEM2_VM_CHARGE_IDLE_3 )
@@ -518,7 +525,7 @@ void CTFCompoundBow::GetProjectileFireSetup( CTFPlayer *pPlayer, Vector vecOffse
 	BaseClass::GetProjectileFireSetup( pPlayer, vecOffset, vecSrc, angForward, bHitTeammates, flEndDist );
 
 	float flTotalChargeTime = gpGlobals->curtime - GetInternalChargeBeginTime();
-	if ( flTotalChargeTime >= TF_ARROW_MAX_CHARGE_TIME )
+	if ( flTotalChargeTime >= GetWeaponInfo< CTFCompoundBowInfo >().m_flChargeFatigueTime )
 	{
 		// We want to fire a really inaccurate shot.
 		float frand = (float) rand() / VALVE_RAND_MAX;

@@ -276,6 +276,10 @@ class CTFWeaponBase : public CBaseCombatWeapon, public IHasOwner, public IHasGen
 
 	// Weapon Data.
 	CTFWeaponInfo const	&GetTFWpnData() const;
+
+	// This weapon's data as its own info class. See CreateWeaponInfo().
+	template < class T >
+	const T &GetWeaponInfo( void ) const { return *assert_cast< const T * >( m_pWeaponInfo ); }
 	bool LoadWeaponInfo( WEAPON_FILE_INFO_HANDLE *phWeaponFileInfo ) OVERRIDE;
 	void BindWeaponInfo();
 	virtual int GetWeaponID( void ) const;

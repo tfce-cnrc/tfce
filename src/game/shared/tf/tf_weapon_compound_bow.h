@@ -53,6 +53,7 @@ public:
 	float	GetChargeMaxTime( void ) override;
 	float	GetCurrentCharge( void ) override;
 	float	GetProjectileDamage( void ) override;
+	float	GetBaseProjectileDamage( void ) const override;
 	float	GetProjectileSpeed( void ) override;
 	float	GetProjectileGravity( void ) override;
 
@@ -68,7 +69,7 @@ public:
 	bool	SendWeaponAnim( int iActivity ) override;
 	void	ItemPostFrame( void ) override;
 
-	float	GetChargeForceReleaseTime( void ) override { return 5.0f; }
+	float	GetChargeForceReleaseTime( void ) override { return GetWeaponInfo< CTFCompoundBowInfo >().m_flChargeFatigueTime; }
 	void	ForceLaunchGrenade( void ) override;
 	bool	ShouldDoMuzzleFlash( void ) override { return false; }
 

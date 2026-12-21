@@ -1131,7 +1131,14 @@
 				"weight"	"3"
 				"WeaponType"	"item2"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
-				"Damage"	"70"
+				"DamageMin"	"50"
+				"DamageMax"	"150"
+				"ChargeTimeMax"	"2.0"
+				"ChargeFatigueTime"	"5.0"
+				"ProjectileSpeedMin"	"1800"
+				"ProjectileSpeedMax"	"2600"
+				"ProjectileGravityMin"	"0.5"
+				"ProjectileGravityMax"	"0.1"
 				"Range"	"8192"
 				"BulletsPerShot"	"1"
 				"PunchAngle"	"2.0"
@@ -4167,6 +4174,12 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"HasTeamSkins_Viewmodel"	"1"
 				"Damage"	"4"
+				"DamageMin"	"40"
+				"DamageMax"	"120"
+				"ChargeTimeMax"	"3.0"
+				"ZoomTime"	"0.4"
+				"DamageChargeDelay"	"0.7"
+				"HeadshotDelay"	"0.2"
 				"Range"	"8192"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
@@ -4229,6 +4242,12 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"HasTeamSkins_Viewmodel"	"1"
 				"Damage"	"4"
+				"DamageMin"	"40"
+				"DamageMax"	"120"
+				"ChargeTimeMax"	"3.0"
+				"ZoomTime"	"0.4"
+				"DamageChargeDelay"	"0.7"
+				"HeadshotDelay"	"0.2"
 				"Range"	"8192"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
@@ -4291,6 +4310,15 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"HasTeamSkins_Viewmodel"	"1"
 				"Damage"	"4"
+				"DamageMin"	"40"
+				"DamageMax"	"120"
+				"ChargeTimeMax"	"3.0"
+				"ZoomTime"	"0.4"
+				"DamageChargeDelay"	"0.7"
+				"HeadshotDelay"	"0.2"
+				"ChargeHeadsMax"	"3"
+				"ChargeTimeNoHeads"	"1.2"
+				"ChargeTimePerHead"	"0.3"
 				"Range"	"8192"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
@@ -5542,18 +5570,14 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
-			{
-				"min_viewmodel_offset"		"10 -4 -10"
-				"hidden primary max ammo bonus"	"0.5"
-				"disable fancy class select anim"	"1"
-				"special taunt"	"1"
-				"allowed in medieval mode"	"1"
-				"max health additive"	"25"
-			}
 			"weapon_data"
 			{
-				"Damage"	"100"
+				"MinViewmodelOffset"	"10 -4 -10"
+				"PrimaryAmmoScaleHidden"	"0.5"
+				"DisableFancyClassSelectAnim"	"1"
+				"SpecialTaunt"	"1"
+				"AllowedInMedievalMode"	"1"
+				"MaxHealthBonus"	"25"
 			}
 			"visuals"
 			{
@@ -5697,14 +5721,14 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"5 0 -8"
-				"sniper only fire zoomed"	"1"
-				"sniper fires tracer"	"1"
-				"projectile penetration"	"1"
-				"sniper no headshots"	"1"
-				"sniper charge rate"	"0.667"
+				"MinViewmodelOffset"	"5 0 -8"
+				"SniperOnlyFireZoomed"	"1"
+				"SniperFiresTracer"	"1"
+				"ProjectilePenetration"	"1"
+				"SniperNoHeadshots"	"1"
+				"ChargeTimeMax"	"4.5"
 			}
 			"visuals"
 			{
@@ -6169,10 +6193,10 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"sniper fires tracer HIDDEN"	"1"
+				"MinViewmodelOffset"	"10 0 -10"
+				"SniperFiresTracerHidden"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"sniperrifle"
@@ -9670,16 +9694,18 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"5 0 -8"				
-				"jarate duration"	"15"
-				"damage"	"0.75"
-				"fire rate"	"0.6"
-				"sniper fires tracer HIDDEN"	"1"
-				"crit damage penalty"	"0.67"
-				"headshot slows target"	"2"
-				"sniper keeps zoom after shot"	"1"
+				"MinViewmodelOffset"	"5 0 -8"
+				"JarateDuration"	"15"
+				"DamageMin"	"30"
+				"DamageMax"	"90"
+				"TimeFireDelay"	"0.96"
+				"SniperFiresTracerHidden"	"1"
+				"CritDamagePenalty"	"0.67"
+				"HeadshotSlowsTarget"	"2"
+				"SniperKeepsZoomAfterShot"	"1"
+				"JarateTimeMin"	"4.0"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"brass_eject_model"	""	
@@ -10989,10 +11015,10 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"			"5 0 -8"
-				"sniper fires tracer HIDDEN"	"1"
+				"MinViewmodelOffset"	"5 0 -8"
+				"SniperFiresTracerHidden"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"bazaar_bargain"
@@ -13693,16 +13719,18 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"5 0 -8"				
-				"decapitate type"	"1"
-				"damage"	"1.25"
-				"fire rate"	"0.8125"
-				"maxammo primary"	"1.2"
-				"sniper charge rate"	"0"
-				"sniper headshot delay"	"-0.2"
-				"dmg falloff reduced no rampup"	"0.5"
+				"MinViewmodelOffset"	"5 0 -8"
+				"DecapitateType"	"1"
+				"DamageMin"	"50"
+				"DamageMax"	"150"
+				"TimeFireDelay"	"1.3"
+				"PrimaryAmmoScale"	"1.2"
+				"ChargeTimeMax"	"0"
+				"ChargeRateScale"	"0"
+				"HeadshotDelayBonus"	"-0.2"
+				"DamageFalloffReducedNoRampup"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"visuals"
@@ -14659,9 +14687,9 @@
 			{
 				"can_be_festivized"		"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 -4 -10"				
+				"MinViewmodelOffset"	"10 -4 -10"
 			}
 			"item_name"	"#TF_FortifiedCompound"
 			"item_description"	"#TF_FortifiedCompound_Desc"
@@ -14714,16 +14742,17 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"5 0 -8"				
-				"crit on hard hit"	"1"
-				"sniper crit no scope"	"1"
-				"sniper fires tracer HIDDEN"	"1"
-				"crit kill will gib"	"1"
-				"aiming movespeed"	"1.5"
-				"damage"	"1.25"
-				"sniper no headshot without full charge"	"1"
+				"MinViewmodelOffset"	"5 0 -8"
+				"CritOnHardHit"	"1"
+				"SniperCritNoScope"	"1"
+				"SniperFiresTracerHidden"	"1"
+				"CritKillWillGib"	"1"
+				"AimingMoveSpeedScale"	"1.5"
+				"DamageMin"	"50"
+				"DamageMax"	"150"
+				"SniperNoHeadshotWithoutFullCharge"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 		}
@@ -18621,10 +18650,13 @@
 			"item_logname"		"shooting_star"
 			"item_iconname"		"shooting_star"
 			"show_in_armory"		"1"
+			"weapon_data"
+			{
+				"RagdollsBecomeAsh"	"1"
+			}
 			"static_attrs"
 			{
 				"weapon_allow_inspect"		"1"
-				"ragdolls become ash"		"1"
 			}
 			"visuals"
 			{

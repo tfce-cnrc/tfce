@@ -741,7 +741,9 @@ CEconItemAttributeDefinition::CEconItemAttributeDefinition( void )
 	m_pszAttributeClass( nullptr ),
 	m_ItemDefinitionTag( INVALID_ECON_TAG_HANDLE ),
 	m_bCanAffectMarketName( false ),
-	m_bCanAffectRecipeComponentName( false )
+	m_bCanAffectRecipeComponentName( false ),
+	m_pszWeaponDataKey( nullptr ),
+	m_bComparedWithinItemClass( false )
   , m_iszAttributeClass( NULL_STRING )
 {
 }
@@ -785,6 +787,8 @@ CEconItemAttributeDefinition &CEconItemAttributeDefinition::operator=( const CEc
 	m_ItemDefinitionTag = rhs.m_ItemDefinitionTag;
 	m_bCanAffectMarketName = rhs.m_bCanAffectMarketName;
 	m_bCanAffectRecipeComponentName = rhs.m_bCanAffectRecipeComponentName;
+	m_pszWeaponDataKey = rhs.m_pszWeaponDataKey;
+	m_bComparedWithinItemClass = rhs.m_bComparedWithinItemClass;
 	m_iszAttributeClass = rhs.m_iszAttributeClass;
 
 	return *this;
@@ -906,6 +910,8 @@ bool CEconItemAttributeDefinition::BInitFromInfo( const SAttributeDefinitionInfo
 	m_pszDefinitionName = info.m_pszName ? info.m_pszName : "(unnamed)";
 	m_pszAttributeClass = info.m_pszAttributeClass;
 	m_pszArmoryDesc = info.m_pszArmoryDesc;
+	m_pszWeaponDataKey = info.m_pszWeaponDataKey;
+	m_bComparedWithinItemClass = info.m_bComparedWithinItemClass;
 	m_bHidden = info.m_bHidden;
 	m_bStoredAsInteger = info.m_bStoredAsInteger;
 	m_bIsSetBonus = info.m_bIsSetBonus;
@@ -2260,6 +2266,31 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 		}
 	}
 
+	// A weapon's behaviors are keys of its "weapon_data", which give it an attribute each. The
+	// game reads the block's other keys, and those in its blocks.
+	KeyValues *pKVWeaponData = m_pKVItem->FindKey( "weapon_data" );
+	if ( pKVWeaponData )
+	{
+		FOR_EACH_VALUE( pKVWeaponData, pKVKey )
+		{
+			const CEconItemAttributeDefinition *pAttrDef = GetItemSchema()->GetAttributeDefinitionByWeaponDataKey( pKVKey->GetName() );
+			if ( !pAttrDef )
+				continue;
+
+			static_attrib_t staticAttrib;
+			CUtlString sError;
+			const EStaticAttribParseResult eResult = staticAttrib.ParseValue( GetDefinitionName(), pKVKey->GetName(), pAttrDef, pKVKey->GetString(), &sError );
+			if ( eResult == STATICATTRIB_PARSE_BAD_VALUE )
+			{
+				Warning( "%s; not applied\n", sError.Get() );
+				continue;
+			}
+
+			SCHEMA_INIT_CHECK( eResult == STATICATTRIB_PARSE_OK, "%s", sError.Get() );
+			m_vecStaticAttributes.AddToTail( staticAttrib );
+		}
+	}
+
 	// Attributes were once also given in "attributes" blocks, which are no longer read
 	SCHEMA_INIT_CHECK(
 		!m_pKVItem->FindKey( "attributes" ),
@@ -2341,6 +2372,18 @@ EStaticAttribParseResult static_attrib_t::ParseFromKV_SingleLine( const char *ps
 		return STATICATTRIB_PARSE_BAD_NAME;
 	}
 
+	return ParseValue( pszContext, pszName, pAttrDef, pKVAttribute->GetString( nullptr, nullptr ), pError );
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose:	Parses the value of an attribute assignment from content
+//-----------------------------------------------------------------------------
+EStaticAttribParseResult static_attrib_t::ParseValue( const char *pszContext, const char *pszName, const CEconItemAttributeDefinition *pAttrDef, const char *pszValue, CUtlString *pError )
+{
+	Assert( pAttrDef );
+	Assert( pError );
+
 	if ( pAttrDef->BIsSetBonusAttribute() )
 	{
 		pError->Format( "Context '%s': Attribute \"%s\" is a set bonus attribute and not supported here", pszContext, pszName );
@@ -2354,7 +2397,7 @@ EStaticAttribParseResult static_attrib_t::ParseFromKV_SingleLine( const char *ps
 	pAttrType->InitializeNewEconAttributeValue( &m_value );
 
 	CUtlString sValueError;
-	if ( !pAttrDef->BParseValue( pKVAttribute->GetString( nullptr, nullptr ), &m_value, &sValueError ) )
+	if ( !pAttrDef->BParseValue( pszValue, &m_value, &sValueError ) )
 	{
 		pAttrType->UnloadEconAttributeValue( &m_value );
 		m_value.asBlobPointer = nullptr;
@@ -2550,6 +2593,7 @@ CEconItemSchema::CEconItemSchema( )
 ,	m_mapAttributes( DefLessFunc(int) )
 ,	m_dictAttributesByName( k_eDictCompareTypeCaseInsensitive )
 ,	m_dictAttributeAliases( k_eDictCompareTypeCaseInsensitive )
+,	m_dictAttributesByWeaponDataKey( k_eDictCompareTypeCaseInsensitive )
 ,	m_dictWarnedAttributeNames( k_eDictCompareTypeCaseInsensitive )
 ,	m_mapItemsSorted( DefLessFunc(int) )
 ,	m_mapToolsItems( DefLessFunc(int) )
@@ -2832,6 +2876,7 @@ void CEconItemSchema::Reset( void )
 	m_mapAttributes.Purge();
 	m_dictAttributesByName.Purge();
 	m_dictAttributeAliases.Purge();
+	m_dictAttributesByWeaponDataKey.Purge();
 	m_vecAttributesByIndex.Purge();
 	if ( m_pKVRawDefinition )
 	{
@@ -3532,6 +3577,19 @@ bool CEconItemSchema::BInitAttributes( CUtlVector<CUtlString> *pVecErrors )
 			m_dictAttributesByName.Insert( m_mapAttributes[i].GetDefinitionName(), i );
 	}
 
+	m_dictAttributesByWeaponDataKey.RemoveAll();
+	FOR_EACH_MAP_FAST( m_mapAttributes, i )
+	{
+		const char *pszKey = m_mapAttributes[i].GetWeaponDataKey();
+		if ( !pszKey )
+			continue;
+
+		SCHEMA_INIT_CHECK(
+			!m_dictAttributesByWeaponDataKey.HasElement( pszKey ),
+			"Attribute definition %s: Duplicate weapon data key \"%s\"", m_mapAttributes[i].GetDefinitionName(), pszKey );
+		m_dictAttributesByWeaponDataKey.Insert( pszKey, i );
+	}
+
 	// Build the flat index lookup now that m_mapAttributes is done being modified
 	int nMaxAttrIndex = -1;
 	FOR_EACH_MAP_FAST( m_mapAttributes, i )
@@ -4109,6 +4167,15 @@ CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( con
 const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByName( const char *pszDefName, bool bAllowAlias /* = true */ ) const
 {
 	return const_cast<CEconItemSchema *>(this)->GetAttributeDefinitionByName( pszDefName, bAllowAlias );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+const CEconItemAttributeDefinition *CEconItemSchema::GetAttributeDefinitionByWeaponDataKey( const char *pszKey ) const
+{
+	const int iIndex = m_dictAttributesByWeaponDataKey.Find( pszKey );
+	return m_dictAttributesByWeaponDataKey.IsValidIndex( iIndex ) ? &m_mapAttributes[ m_dictAttributesByWeaponDataKey[iIndex] ] : nullptr;
 }
 
 //-----------------------------------------------------------------------------

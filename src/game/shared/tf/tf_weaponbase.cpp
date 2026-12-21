@@ -1681,7 +1681,7 @@ bool CTFWeaponBase::CalcIsAttackCriticalHelper()
 		nProjectilesPerShot = 1;
 	}
 	// Damage
-	float flDamage = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+	float flDamage = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flDamage;
 	CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg );
 	flDamage *= nProjectilesPerShot;
 	AddToCritBucket( flDamage );

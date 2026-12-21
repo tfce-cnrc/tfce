@@ -146,6 +146,7 @@ bool ReadWeaponDataFromFileForSlot( IFileSystem* filesystem, const char *szWeapo
 
 // Parse weapon info for a weapon class from data that didn't come from a script file. It's kept
 // under pszName, which can differ from the class name to keep several versions of a weapon's data.
+// A name must always be used with the same class name, which picks the info class.
 // Data already parsed under that name is kept, unless bReparse is set. The handle stays the
 // same either way, so weapons holding it see the new data.
 WEAPON_FILE_INFO_HANDLE RegisterWeaponInfoFromKeyValues( const char *pszName, const char *pszWeaponName, KeyValues *pKeyValuesData, bool bReparse = false );
@@ -169,7 +170,8 @@ KeyValues* ReadEncryptedKVFile( IFileSystem *filesystem, const char *szFilenameW
 
 
 // Each game implements this. It can return a derived class and override Parse() if it wants.
-extern FileWeaponInfo_t* CreateWeaponInfo();
+// pszWeaponName is the class name of the weapon entity, which can have its own info class.
+extern FileWeaponInfo_t* CreateWeaponInfo( const char *pszWeaponName );
 
 
 #endif // WEAPON_PARSE_H

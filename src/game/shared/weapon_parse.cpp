@@ -87,7 +87,7 @@ bool g_bUsedWeaponSlots[MAX_WEAPON_SLOTS][MAX_WEAPON_POSITIONS] = { { false } };
 // Input  : *name - 
 // Output : FileWeaponInfo_t
 //-----------------------------------------------------------------------------
-static WEAPON_FILE_INFO_HANDLE FindWeaponInfoSlot( const char *name )
+static WEAPON_FILE_INFO_HANDLE FindWeaponInfoSlot( const char *name, const char *pszWeaponName )
 {
 	// Complain about duplicately defined metaclass names...
 	unsigned short lookup = m_WeaponInfoDatabase.Find( name );
@@ -96,7 +96,7 @@ static WEAPON_FILE_INFO_HANDLE FindWeaponInfoSlot( const char *name )
 		return lookup;
 	}
 
-	FileWeaponInfo_t *insert = CreateWeaponInfo();
+	FileWeaponInfo_t *insert = CreateWeaponInfo( pszWeaponName );
 
 	lookup = m_WeaponInfoDatabase.Insert( name, insert );
 	Assert( lookup != m_WeaponInfoDatabase.InvalidIndex() );
@@ -255,7 +255,7 @@ bool ReadWeaponDataFromFileForSlot( IFileSystem* pFilesystem, const char *szWeap
 		return false;
 	}
 	
-	*phandle = FindWeaponInfoSlot( szWeaponName );
+	*phandle = FindWeaponInfoSlot( szWeaponName, szWeaponName );
 	FileWeaponInfo_t *pFileInfo = GetFileWeaponInfoFromHandle( *phandle );
 	Assert( pFileInfo );
 
@@ -285,7 +285,7 @@ bool ReadWeaponDataFromFileForSlot( IFileSystem* pFilesystem, const char *szWeap
 //-----------------------------------------------------------------------------
 WEAPON_FILE_INFO_HANDLE RegisterWeaponInfoFromKeyValues( const char *pszName, const char *pszWeaponName, KeyValues *pKeyValuesData, bool bReparse )
 {
-	WEAPON_FILE_INFO_HANDLE hWeaponInfo = FindWeaponInfoSlot( pszName );
+	WEAPON_FILE_INFO_HANDLE hWeaponInfo = FindWeaponInfoSlot( pszName, pszWeaponName );
 	FileWeaponInfo_t *pFileInfo = GetFileWeaponInfoFromHandle( hWeaponInfo );
 	Assert( pFileInfo );
 

@@ -858,7 +858,7 @@ void CTFFlameThrower::PrimaryAttack()
 
 #ifdef GAME_DLL
 		// create the flame entity
-		int iDamagePerSec = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+		int iDamagePerSec = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flDamage;
 		float flDamage = (float)iDamagePerSec * flFiringInterval;
 		{
 			flDamage = tf_flamethrower_damage_per_tick;

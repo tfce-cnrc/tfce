@@ -359,11 +359,12 @@ void CTFPipebombLauncher::LaunchGrenade( void )
 
 float CTFPipebombLauncher::GetProjectileSpeed( void )
 {
+	const CTFPipebombLauncherInfo &info = GetWeaponInfo< CTFPipebombLauncherInfo >();
 	float flForwardSpeed = RemapValClamped( ( gpGlobals->curtime - m_flChargeBeginTime ),
 		0.0f,
 		GetChargeMaxTime(),
-		TF_PIPEBOMB_MIN_CHARGE_VEL,
-		TF_PIPEBOMB_MAX_CHARGE_VEL );
+		info.m_flProjectileSpeedMin,
+		info.m_flProjectileSpeedMax );
 
 	return flForwardSpeed;
 }
@@ -385,7 +386,7 @@ CBaseEntity *CTFPipebombLauncher::FireProjectile( CTFPlayer *pPlayer )
 	{
 #ifdef GAME_DLL
 		// If we've gone over the max pipebomb count, detonate the oldest
-		int nMaxPipebombs = TF_WEAPON_PIPEBOMB_COUNT;
+		int nMaxPipebombs = GetWeaponInfo< CTFPipebombLauncherInfo >().m_nMaxPipebombs;
 		CALL_ATTRIB_HOOK_INT( nMaxPipebombs, add_max_pipebombs );
 		if ( m_Pipebombs.Count() >= nMaxPipebombs )
 		{

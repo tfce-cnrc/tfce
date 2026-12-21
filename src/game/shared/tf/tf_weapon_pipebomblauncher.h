@@ -18,15 +18,9 @@
 #define CTFPipebombLauncher C_TFPipebombLauncher
 #endif
 
-constexpr float TF_PIPEBOMB_MAX_CHARGE_TIME	 = 3.0f;
-
 constexpr int TF_DETONATE_MODE_STANDARD	= 0;
 constexpr int TF_DETONATE_MODE_DOT		= 1;
 constexpr int TF_DETONATE_MODE_AIR		= 2;
-
-// hard code these eventually
-constexpr int TF_PIPEBOMB_MIN_CHARGE_VEL = 900;
-constexpr int TF_PIPEBOMB_MAX_CHARGE_VEL = 2400;
 
 
 //=============================================================================
@@ -72,7 +66,7 @@ public:
 	// ITFChargeUpWeapon
 	bool CanCharge() override { int iNoCharge = 0; CALL_ATTRIB_HOOK_INT( iNoCharge, stickybomb_no_charge ); return iNoCharge == 0; }
 	float GetChargeBeginTime( void ) override { return m_flChargeBeginTime; }
-	float GetChargeMaxTime( void ) override { float flChargeTime = TF_PIPEBOMB_MAX_CHARGE_TIME;	CALL_ATTRIB_HOOK_FLOAT( flChargeTime, stickybomb_charge_rate )	return flChargeTime; }
+	float GetChargeMaxTime( void ) override { float flChargeTime = GetWeaponInfo< CTFPipebombLauncherInfo >().m_flChargeTimeMax;	CALL_ATTRIB_HOOK_FLOAT( flChargeTime, stickybomb_charge_rate )	return flChargeTime; }
 	virtual float GetChargeForceReleaseTime( void ) { return GetChargeMaxTime(); }
 	int	GetPipeBombCount( void ) { return m_iPipebombCount; }
 	const CUtlVector< CHandle< CTFGrenadePipebombProjectile > > &GetPipeBombVector( void ) const;

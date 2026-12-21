@@ -2034,7 +2034,7 @@ Vector CTFPlayer::EstimateProjectileImpactPosition( CTFWeaponBaseGun *weapon )
 
 	const QAngle &angles = EyeAngles();
 
-	float initVel = weapon->IsWeapon( TF_WEAPON_PIPEBOMBLAUNCHER ) ? 900.0f : weapon->GetProjectileSpeed();  
+	float initVel = weapon->IsWeapon( TF_WEAPON_PIPEBOMBLAUNCHER ) ? weapon->GetWeaponInfo< CTFPipebombLauncherInfo >().m_flProjectileSpeedMin : weapon->GetProjectileSpeed();  
 	CALL_ATTRIB_HOOK_FLOAT( initVel, mult_projectile_range );
 
 	return EstimateProjectileImpactPosition( angles.x, angles.y, initVel );
@@ -2046,8 +2046,11 @@ Vector CTFPlayer::EstimateProjectileImpactPosition( CTFWeaponBaseGun *weapon )
 //-----------------------------------------------------------------------------
 Vector CTFPlayer::EstimateStickybombProjectileImpactPosition( float pitch, float yaw, float charge )
 {
+	auto *pLauncher = dynamic_cast< CTFPipebombLauncher * >( Weapon_GetSlot( TF_WPN_TYPE_SECONDARY ) );
+	const CTFPipebombLauncherInfo info = pLauncher ? pLauncher->GetWeaponInfo< CTFPipebombLauncherInfo >() : CTFPipebombLauncherInfo();
+
 	// estimate impact spot
-	float initVel = charge * ( TF_PIPEBOMB_MAX_CHARGE_VEL - TF_PIPEBOMB_MIN_CHARGE_VEL ) + TF_PIPEBOMB_MIN_CHARGE_VEL;
+	float initVel = charge * ( info.m_flProjectileSpeedMax - info.m_flProjectileSpeedMin ) + info.m_flProjectileSpeedMin;
 	CALL_ATTRIB_HOOK_FLOAT( initVel, mult_projectile_range );
 
 	return EstimateProjectileImpactPosition( pitch, yaw, initVel );

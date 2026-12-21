@@ -12,9 +12,202 @@
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-FileWeaponInfo_t *CreateWeaponInfo()
+template < class T >
+static FileWeaponInfo_t *CreateWeaponInfoOfClass()
 {
+	return new T;
+}
+
+struct SWeaponInfoClass
+{
+	const char			*m_pszWeaponName;
+	FileWeaponInfo_t	*( *m_pfnCreate )();
+};
+
+// The weapon entities with their own info class. Others have a CTFWeaponInfo.
+static const SWeaponInfoClass g_WeaponInfoClasses[] =
+{
+	{ "tf_weapon_sniperrifle",				&CreateWeaponInfoOfClass< CTFSniperRifleInfo > },
+	{ "tf_weapon_sniperrifle_classic",		&CreateWeaponInfoOfClass< CTFSniperRifleInfo > },
+	{ "tf_weapon_sniperrifle_decap",		&CreateWeaponInfoOfClass< CTFSniperRifleDecapInfo > },
+	{ "tf_weapon_pipebomblauncher",			&CreateWeaponInfoOfClass< CTFPipebombLauncherInfo > },
+	{ "tf_weapon_compound_bow",				&CreateWeaponInfoOfClass< CTFCompoundBowInfo > },
+	{ "tf_weapon_flamethrower",				&CreateWeaponInfoOfClass< CTFFlameThrowerInfo > },
+	{ "tf_weapon_rocketlauncher_fireball",	&CreateWeaponInfoOfClass< CTFFlameThrowerInfo > },
+	{ "tf_weapon_minigun",					&CreateWeaponInfoOfClass< CTFMinigunInfo > },
+	{ "tf_weapon_medigun",					&CreateWeaponInfoOfClass< CTFMedigunInfo > },
+	{ "tf_weapon_knife",					&CreateWeaponInfoOfClass< CTFKnifeInfo > },
+	{ "tf_weapon_stickbomb",				&CreateWeaponInfoOfClass< CTFStickBombInfo > },
+};
+
+FileWeaponInfo_t *CreateWeaponInfo( const char *pszWeaponName )
+{
+	for ( const SWeaponInfoClass &infoClass : g_WeaponInfoClasses )
+	{
+		if ( !V_stricmp( pszWeaponName, infoClass.m_pszWeaponName ) )
+			return infoClass.m_pfnCreate();
+	}
+
 	return new CTFWeaponInfo;
+}
+
+//=============================================================================
+//
+// Weapon parameters
+//
+
+// The field of a parameter, from a member of an info class
+#define WEAPON_PARAM_FIELD( infoClass, member ) \
+	[]( CTFWeaponInfo &info ) -> SWeaponParamField { return &static_cast< infoClass & >( info ).member; }
+
+// Adds an info class's own parameters to its base class's
+#define IMPLEMENT_TF_WEAPON_PARAMS( infoClass, params ) \
+	void infoClass::GetParams( CUtlVector< const SWeaponParam * > &vecParams ) const \
+	{ \
+		BaseClass::GetParams( vecParams ); \
+		for ( const SWeaponParam &param : params ) \
+		{ \
+			vecParams.AddToTail( &param ); \
+		} \
+	}
+
+static const SWeaponParam g_WeaponParams[] =
+{
+	{ "Damage",				WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flDamage ),			WEAPON_PARAM_RATIO, "damage" },
+	{ "BulletsPerShot",		WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_nBulletsPerShot ),		WEAPON_PARAM_RATIO, "bullets per shot" },
+	{ "Spread",				WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flSpread ),			WEAPON_PARAM_RATIO, "weapon spread" },
+	{ "TimeFireDelay",		WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flTimeFireDelay ),		WEAPON_PARAM_RATIO, "fire rate" },
+	{ "SmackDelay",			WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flSmackDelay ),		WEAPON_PARAM_RATIO, "melee attack delay" },
+	{ "ProjectileSpeed",	WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flProjectileSpeed ),	WEAPON_PARAM_RATIO, "projectile speed" },
+	{ "AmmoPerShot",		WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_iAmmoPerShot ) },
+	{ "Range",				WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flRange ) },
+	{ "PunchAngle",			WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flPunchAngle ) },
+	{ "TimeIdle",			WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flTimeIdle ) },
+	{ "TimeIdleEmpty",		WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flTimeIdleEmpty ) },
+
+	// Most reloads last as long as their animation, so these don't tell how fast a weapon reloads
+	{ "TimeReloadStart",	WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flTimeReloadStart ) },
+	{ "TimeReload",			WEAPON_PARAM_FIELD( CTFWeaponInfo, m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flTimeReload ) },
+
+	{ "clip_size",			WEAPON_PARAM_FIELD( CTFWeaponInfo, iMaxClip1 ),				WEAPON_PARAM_RATIO, "clip size" },
+	{ "DamageRadius",		WEAPON_PARAM_FIELD( CTFWeaponInfo, m_flDamageRadius ),		WEAPON_PARAM_RATIO, "blast radius" },
+	{ "RocketJumpDamage",	WEAPON_PARAM_FIELD( CTFWeaponInfo, m_flRocketJumpDamage ) },
+};
+
+void CTFWeaponInfo::GetParams( CUtlVector< const SWeaponParam * > &vecParams ) const
+{
+	for ( const SWeaponParam &param : g_WeaponParams )
+	{
+		vecParams.AddToTail( &param );
+	}
+}
+
+static const SWeaponParam g_SniperRifleParams[] =
+{
+	{ "DamageMin",			WEAPON_PARAM_FIELD( CTFSniperRifleInfo, m_flDamageMin ) },
+	{ "DamageMax",			WEAPON_PARAM_FIELD( CTFSniperRifleInfo, m_flDamageMax ),		WEAPON_PARAM_RATIO, "damage" },
+	{ "ChargeTimeMax",		WEAPON_PARAM_FIELD( CTFSniperRifleInfo, m_flChargeTimeMax ),	WEAPON_PARAM_RATIO, "stickybomb charge rate" },
+	{ "ZoomTime",			WEAPON_PARAM_FIELD( CTFSniperRifleInfo, m_flZoomTime ) },
+	{ "DamageChargeDelay",	WEAPON_PARAM_FIELD( CTFSniperRifleInfo, m_flDamageChargeDelay ) },
+	{ "HeadshotDelay",		WEAPON_PARAM_FIELD( CTFSniperRifleInfo, m_flHeadshotDelay ) },
+	{ "JarateTimeMin",		WEAPON_PARAM_FIELD( CTFSniperRifleInfo, m_flJarateTimeMin ) },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFSniperRifleInfo, g_SniperRifleParams )
+
+static const SWeaponParam g_SniperRifleDecapParams[] =
+{
+	{ "ChargeHeadsMax",		WEAPON_PARAM_FIELD( CTFSniperRifleDecapInfo, m_nChargeHeadsMax ) },
+	{ "ChargeTimeNoHeads",	WEAPON_PARAM_FIELD( CTFSniperRifleDecapInfo, m_flChargeTimeNoHeads ) },
+	{ "ChargeTimePerHead",	WEAPON_PARAM_FIELD( CTFSniperRifleDecapInfo, m_flChargeTimePerHead ) },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFSniperRifleDecapInfo, g_SniperRifleDecapParams )
+
+static const SWeaponParam g_PipebombLauncherParams[] =
+{
+	{ "ChargeTimeMax",		WEAPON_PARAM_FIELD( CTFPipebombLauncherInfo, m_flChargeTimeMax ),		WEAPON_PARAM_RATIO, "stickybomb charge rate" },
+	{ "ProjectileSpeedMin",	WEAPON_PARAM_FIELD( CTFPipebombLauncherInfo, m_flProjectileSpeedMin ) },
+	{ "ProjectileSpeedMax",	WEAPON_PARAM_FIELD( CTFPipebombLauncherInfo, m_flProjectileSpeedMax ),	WEAPON_PARAM_RATIO, "projectile speed" },
+	{ "MaxPipebombs",		WEAPON_PARAM_FIELD( CTFPipebombLauncherInfo, m_nMaxPipebombs ),			WEAPON_PARAM_DIFFERENCE, "max pipebombs" },
+	{ "StickyArmTime",		WEAPON_PARAM_FIELD( CTFPipebombLauncherInfo, m_flStickyArmTime ),		WEAPON_PARAM_DIFFERENCE, "sticky arm time" },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFPipebombLauncherInfo, g_PipebombLauncherParams )
+
+static const SWeaponParam g_CompoundBowParams[] =
+{
+	{ "DamageMin",				WEAPON_PARAM_FIELD( CTFCompoundBowInfo, m_flDamageMin ) },
+	{ "DamageMax",				WEAPON_PARAM_FIELD( CTFCompoundBowInfo, m_flDamageMax ),	WEAPON_PARAM_RATIO, "damage" },
+	{ "ProjectileGravityMin",	WEAPON_PARAM_FIELD( CTFCompoundBowInfo, m_flProjectileGravityMin ) },
+	{ "ProjectileGravityMax",	WEAPON_PARAM_FIELD( CTFCompoundBowInfo, m_flProjectileGravityMax ) },
+	{ "ChargeFatigueTime",		WEAPON_PARAM_FIELD( CTFCompoundBowInfo, m_flChargeFatigueTime ) },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFCompoundBowInfo, g_CompoundBowParams )
+
+CTFCompoundBowInfo::CTFCompoundBowInfo()
+{
+	m_flChargeTimeMax = 2.0f;
+	m_flProjectileSpeedMin = 1800.0f;
+	m_flProjectileSpeedMax = 2600.0f;
+}
+
+static const SWeaponParam g_FlameThrowerParams[] =
+{
+	{ "DamagePerTick",			WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flDamagePerTick ) },
+	{ "AmmoPerSecond",			WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flAmmoPerSecond ) },
+	{ "FlameCooldownTime",		WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flFlameCooldownTime ),	WEAPON_PARAM_RATIO, "flame cooldown time increased" },
+	{ "AirblastCost",			WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_nAirblastCost ),			WEAPON_PARAM_RATIO, "airblast cost" },
+	{ "AirblastRefireTime",		WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flAirblastRefireTime ),	WEAPON_PARAM_RATIO, "airblast refire time decreased" },
+	{ "AirblastToFireTime",		WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flAirblastToFireTime ) },
+	{ "FlameSpeed",				WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flFlameSpeed ) },
+	{ "FlameUpSpeed",			WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flFlameUpSpeed ) },
+	{ "FlameSpreadAngle",		WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flFlameSpreadAngle ) },
+	{ "FlameLifetime",			WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flFlameLifetime ) },
+	{ "FlameLifetimeVariance",	WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flFlameLifetimeVariance ) },
+	{ "FlameGravity",			WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flFlameGravity ) },
+	{ "FlameDrag",				WEAPON_PARAM_FIELD( CTFFlameThrowerInfo, m_flFlameDrag ) },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFFlameThrowerInfo, g_FlameThrowerParams )
+
+static const SWeaponParam g_MinigunParams[] =
+{
+	{ "SpinUpTime",	WEAPON_PARAM_FIELD( CTFMinigunInfo, m_flSpinUpTime ), WEAPON_PARAM_RATIO, "minigun spinup time" },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFMinigunInfo, g_MinigunParams )
+
+static const SWeaponParam g_MedigunParams[] =
+{
+	{ "HealRate",		WEAPON_PARAM_FIELD( CTFMedigunInfo, m_flHealRate ),			WEAPON_PARAM_RATIO, "heal rate" },
+	{ "UberchargeRate",	WEAPON_PARAM_FIELD( CTFMedigunInfo, m_flUberchargeRate ),	WEAPON_PARAM_RATIO, "ubercharge rate" },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFMedigunInfo, g_MedigunParams )
+
+static const SWeaponParam g_KnifeParams[] =
+{
+	{ "MiniBossBackstabDamage",	WEAPON_PARAM_FIELD( CTFKnifeInfo, m_flMiniBossBackstabDamage ) },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFKnifeInfo, g_KnifeParams )
+
+static const SWeaponParam g_StickBombParams[] =
+{
+	{ "ExplosionDamage",	WEAPON_PARAM_FIELD( CTFStickBombInfo, m_flExplosionDamage ) },
+	{ "ExplosionRadius",	WEAPON_PARAM_FIELD( CTFStickBombInfo, m_flExplosionRadius ) },
+};
+IMPLEMENT_TF_WEAPON_PARAMS( CTFStickBombInfo, g_StickBombParams )
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+float CTFWeaponInfo::GetParamValue( const SWeaponParam &param ) const
+{
+	const SWeaponParamField field = param.m_pfnField( const_cast< CTFWeaponInfo & >( *this ) );
+	return field.m_pflValue ? *field.m_pflValue : *field.m_pnValue;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFWeaponInfo::HasKey( const char *pszKey ) const
+{
+	return m_pSourceData && m_pSourceData->FindKey( pszKey );
 }
 
 //-----------------------------------------------------------------------------
@@ -27,6 +220,7 @@ CTFWeaponInfo::CTFWeaponInfo()
 
 	m_bGrenade = false;
 	m_flDamageRadius = 0.0f;
+	m_flRocketJumpDamage = 0.0f;
 	m_flPrimerTime = 0.0f;
 	m_bSuppressGrenTimer = false;
 	m_bLowerWeapon = false;
@@ -75,7 +269,7 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 	BaseClass::Parse( pKeyValuesData, szWeaponName );
 
 	// Primary fire mode.
-	m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_nDamage				= pKeyValuesData->GetInt( "Damage", 0 );
+	m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flDamage				= pKeyValuesData->GetFloat( "Damage", 0.0f );
 	m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flRange				= pKeyValuesData->GetFloat( "Range", 8192.0f );
 	m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_nBulletsPerShot		= pKeyValuesData->GetInt( "BulletsPerShot", 0 );
 	m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flSpread				= pKeyValuesData->GetFloat( "Spread", 0.0f );
@@ -115,7 +309,7 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 
 	// Secondary fire mode.
 	// Inherit from primary fire mode
-	m_WeaponData[TF_WEAPON_SECONDARY_MODE].m_nDamage			= pKeyValuesData->GetInt( "Secondary_Damage", m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_nDamage );
+	m_WeaponData[TF_WEAPON_SECONDARY_MODE].m_flDamage			= pKeyValuesData->GetFloat( "Secondary_Damage", m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flDamage );
 	m_WeaponData[TF_WEAPON_SECONDARY_MODE].m_flRange			= pKeyValuesData->GetFloat( "Secondary_Range", m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flRange );
 	m_WeaponData[TF_WEAPON_SECONDARY_MODE].m_nBulletsPerShot	= pKeyValuesData->GetInt( "Secondary_BulletsPerShot", m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_nBulletsPerShot );
 	m_WeaponData[TF_WEAPON_SECONDARY_MODE].m_flSpread			= pKeyValuesData->GetFloat( "Secondary_Spread", m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flSpread );
@@ -179,6 +373,7 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 	// Grenade data.
 	m_bGrenade				= ( pKeyValuesData->GetInt( "Grenade", 0 ) != 0 );
 	m_flDamageRadius		= pKeyValuesData->GetFloat( "DamageRadius", 0.0f );
+	m_flRocketJumpDamage	= m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flDamage;
 	m_flPrimerTime			= pKeyValuesData->GetFloat( "PrimerTime", 0.0f );
 	m_bSuppressGrenTimer	= ( pKeyValuesData->GetInt( "PlayGrenTimer", 1 ) <= 0 );
 
@@ -238,4 +433,24 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 	}
 
 	m_bDontDrop = ( pKeyValuesData->GetInt( "DontDrop", 0 ) > 0 );
+
+	// Parameters, including those of the weapon's own info class. The others have their defaults.
+	CUtlVector< const SWeaponParam * > vecParams;
+	GetParams( vecParams );
+	for ( const SWeaponParam *pParam : vecParams )
+	{
+		KeyValues *pKey = pKeyValuesData->FindKey( pParam->m_pszKey );
+		if ( !pKey )
+			continue;
+
+		const SWeaponParamField field = pParam->m_pfnField( *this );
+		if ( field.m_pflValue )
+		{
+			*field.m_pflValue = pKey->GetFloat();
+		}
+		else
+		{
+			*field.m_pnValue = pKey->GetInt();
+		}
+	}
 }

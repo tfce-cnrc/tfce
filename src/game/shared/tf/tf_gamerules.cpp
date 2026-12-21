@@ -3929,7 +3929,7 @@ void CTFGameRules::RadiusDamage( CTFRadiusDamageInfo &info )
 		auto *pWeapon = dynamic_cast<CTFWeaponBase *>(info.dmgInfo->GetWeapon());
 		if ( pWeapon )
 		{
-			float flBaseDamage = pWeapon->GetTFWpnData().GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_nDamage;
+			float flBaseDamage = pWeapon->GetTFWpnData().GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_flDamage;
 			info.dmgInfo->SetDamage( flBaseDamage );
 			info.dmgInfo->CopyDamageToBaseDamage();
 			info.dmgInfo->SetDamagedOtherPlayers( iDamageEnemies );

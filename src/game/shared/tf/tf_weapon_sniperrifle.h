@@ -163,6 +163,7 @@ public:
 
 	void			ApplyScopeSpeedModifications( float &flBaseRef );
 	void			ApplyChargeSpeedModifications( float &flBaseRef );
+	float			GetBaseChargePerSec( void ) const;
 
 protected:
 
@@ -198,7 +199,6 @@ protected:
 
 	bool m_bRezoomAfterShot;
 
-	float m_flChargePerSec;
 	bool m_bWasAimedAtEnemy;
 
 	void SetInternalUnzoomTime( float flUnzoomTime );

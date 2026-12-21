@@ -944,7 +944,7 @@ void CTFSpellBook::CreateSpellRocket( const Vector &position, const QAngle &angl
 		AngleVectors( angles, &vForward, nullptr, nullptr );
 		pRocket->SetAbsVelocity( vForward * velocity.Length() );
 
-		pRocket->SetDamage( weaponInfo.GetWeaponData(TF_WEAPON_PRIMARY_MODE).m_nDamage );
+		pRocket->SetDamage( weaponInfo.GetWeaponData(TF_WEAPON_PRIMARY_MODE).m_flDamage );
 		pRocket->ChangeTeam( pOwner ? pOwner->GetTeamNumber() : TEAM_UNASSIGNED );
 
 		IPhysicsObject *pPhysicsObject = pRocket->VPhysicsGetObject();

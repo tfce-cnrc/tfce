@@ -503,7 +503,7 @@ float CWeaponMedigun::GetStickRange( void )
 //-----------------------------------------------------------------------------
 float CWeaponMedigun::GetHealRate( void )
 {
-	float flHealRate = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+	float flHealRate = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flDamage;
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( GetOwnerEntity(), flHealRate, mult_medigun_healrate );
 
 	// This attribute represents a bucket of attributes.

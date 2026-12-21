@@ -1000,7 +1000,7 @@ float CTFWeaponBaseMelee::GetForceScale( void )
 //-----------------------------------------------------------------------------
 float CTFWeaponBaseMelee::GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* piCustomDamage )
 {
-	float flBaseDamage = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+	float flBaseDamage = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flDamage;
 	float flDamage = flBaseDamage;
 	CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg );
 
@@ -1121,7 +1121,7 @@ bool CTFWeaponBaseMelee::CalcIsAttackCriticalHelper( void )
 	}
 
 	// Regulate crit frequency to reduce client-side seed hacking
-	float flDamage = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_nDamage;
+	float flDamage = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flDamage;
 	CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg );
 	AddToCritBucket( flDamage );
 

@@ -244,7 +244,7 @@ void FX_FireBullets( CTFWeaponBase *pWpn, int iPlayer, const Vector &vecOrigin, 
 	fireInfo.m_vecSrc = vecOrigin;
 	if ( flDamage < 0.0f )
 	{
-		fireInfo.m_flDamage = pWeaponInfo->GetWeaponData( iMode ).m_nDamage;
+		fireInfo.m_flDamage = pWeaponInfo->GetWeaponData( iMode ).m_flDamage;
 	}
 	else
 	{

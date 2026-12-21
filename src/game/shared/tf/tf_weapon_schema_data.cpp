@@ -15,9 +15,6 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-// The weapon info of item definitions with no weapon data
-#define TF_EMPTY_WEAPON_INFO_NAME	"weapon_data#none"
-
 //-----------------------------------------------------------------------------
 // Purpose: Every weapon info built from the schema, so it can be built again
 //			when the schema reloads
@@ -26,6 +23,7 @@ struct SSchemaWeaponInfo
 {
 	item_definition_index_t	m_unItemDefIndex;
 	int						m_iClass;			// TF_CLASS_UNDEFINED when it's the same for every class
+	CUtlString				m_strEntity;
 };
 
 static CUtlVector< SSchemaWeaponInfo > g_vecSchemaWeaponInfos;
@@ -142,27 +140,29 @@ static const char *GetWeaponEntity( const CEconItemDefinition *pItemDef, int iCl
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Name of a weapon info in the weapon info database
+// Purpose: Name of a weapon info in the weapon info database. It has the entity,
+//			which picks the info class.
 //-----------------------------------------------------------------------------
-static CUtlString WeaponInfoName( item_definition_index_t unItemDefIndex, int iClass )
+static CUtlString WeaponInfoName( item_definition_index_t unItemDefIndex, int iClass, const char *pszEntity )
 {
 	if ( iClass == TF_CLASS_UNDEFINED )
-		return CUtlString( CFmtStr( "item#%d", unItemDefIndex ) );
+		return CUtlString( CFmtStr( "item#%d#%s", unItemDefIndex, pszEntity ) );
 
-	return CUtlString( CFmtStr( "item#%d#%s", unItemDefIndex, GetPlayerClassName( iClass ) ) );
+	return CUtlString( CFmtStr( "item#%d#%s#%s", unItemDefIndex, pszEntity, GetPlayerClassName( iClass ) ) );
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: The weapon info of item definitions with no weapon data
+// Purpose: The weapon info of an entity whose item definition has no weapon data
 //-----------------------------------------------------------------------------
-static WEAPON_FILE_INFO_HANDLE GetEmptyWeaponInfo()
+static WEAPON_FILE_INFO_HANDLE GetEmptyWeaponInfo( const char *pszEntity )
 {
-	WEAPON_FILE_INFO_HANDLE hWeaponInfo = LookupWeaponInfoSlot( TF_EMPTY_WEAPON_INFO_NAME );
+	const CFmtStr strName( "weapon_data#none#%s", pszEntity );
+	WEAPON_FILE_INFO_HANDLE hWeaponInfo = LookupWeaponInfoSlot( strName );
 	if ( hWeaponInfo != GetInvalidWeaponInfoHandle() )
 		return hWeaponInfo;
 
 	auto *pEmpty = new KeyValues( "weapon_data" );
-	hWeaponInfo = RegisterWeaponInfoFromKeyValues( TF_EMPTY_WEAPON_INFO_NAME, "", pEmpty, false );
+	hWeaponInfo = RegisterWeaponInfoFromKeyValues( strName, pszEntity, pEmpty, false );
 	pEmpty->deleteThis();
 
 	// Empty data, like a missing weapon script leaves
@@ -176,16 +176,16 @@ static WEAPON_FILE_INFO_HANDLE GetEmptyWeaponInfo()
 // Purpose: Parse a weapon info from the schema. With bReparse, data parsed
 //			before is replaced, otherwise it's kept.
 //-----------------------------------------------------------------------------
-static bool ParseWeaponInfo( item_definition_index_t unItemDefIndex, int iClass, bool bReparse, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
+static bool ParseWeaponInfo( item_definition_index_t unItemDefIndex, int iClass, const char *pszEntity, bool bReparse, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
 {
 	KeyValues *pItemData = FindItemWeaponData( unItemDefIndex );
 	if ( !pItemData )
 	{
-		*phWeaponInfo = GetEmptyWeaponInfo();
+		*phWeaponInfo = GetEmptyWeaponInfo( pszEntity );
 		return false;
 	}
 
-	CUtlString strName = WeaponInfoName( unItemDefIndex, iClass );
+	CUtlString strName = WeaponInfoName( unItemDefIndex, iClass, pszEntity );
 
 	if ( !bReparse )
 	{
@@ -199,6 +199,7 @@ static bool ParseWeaponInfo( item_definition_index_t unItemDefIndex, int iClass,
 		SSchemaWeaponInfo &info = g_vecSchemaWeaponInfos[ g_vecSchemaWeaponInfos.AddToTail() ];
 		info.m_unItemDefIndex = unItemDefIndex;
 		info.m_iClass = iClass;
+		info.m_strEntity = pszEntity;
 	}
 
 	// The keys for every class, then the class's own block over them
@@ -218,8 +219,7 @@ static bool ParseWeaponInfo( item_definition_index_t unItemDefIndex, int iClass,
 		}
 	}
 
-	const CEconItemDefinition *pItemDef = GetItemSchema()->GetItemDefinition( unItemDefIndex );
-	*phWeaponInfo = RegisterWeaponInfoFromKeyValues( strName, GetWeaponEntity( pItemDef, iClass ), pWeaponData, bReparse );
+	*phWeaponInfo = RegisterWeaponInfoFromKeyValues( strName, pszEntity, pWeaponData, bReparse );
 	pWeaponData->deleteThis();
 	return true;
 }
@@ -241,31 +241,33 @@ static void UpdateWeaponInfos()
 	FOR_EACH_VEC( g_vecSchemaWeaponInfos, i )
 	{
 		WEAPON_FILE_INFO_HANDLE hWeaponInfo;
-		ParseWeaponInfo( g_vecSchemaWeaponInfos[i].m_unItemDefIndex, g_vecSchemaWeaponInfos[i].m_iClass, true, &hWeaponInfo );
+		const SSchemaWeaponInfo &info = g_vecSchemaWeaponInfos[i];
+		ParseWeaponInfo( info.m_unItemDefIndex, info.m_iClass, info.m_strEntity, true, &hWeaponInfo );
 	}
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Find the weapon info of an item definition for a player class
+// Purpose: Find the weapon info of an item definition for a player class, as an
+//			entity
 //-----------------------------------------------------------------------------
-static bool LoadItemWeaponInfo( const CEconItemDefinition *pItemDef, int iClass, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
+static bool LoadItemWeaponInfo( const CEconItemDefinition *pItemDef, int iClass, const char *pszEntity, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
 {
 	UpdateWeaponInfos();
 
 	KeyValues *pItemData = pItemDef ? FindItemWeaponData( pItemDef->GetDefinitionIndex() ) : nullptr;
 	if ( !pItemData )
 	{
-		*phWeaponInfo = GetEmptyWeaponInfo();
+		*phWeaponInfo = GetEmptyWeaponInfo( pszEntity );
 		return false;
 	}
 
-	// Data with no class blocks is the same for every class that spawns the same entity
-	if ( iClass != TF_CLASS_UNDEFINED && !HasClassBlocks( pItemData ) && !V_stricmp( GetWeaponEntity( pItemDef, iClass ), GetWeaponEntity( pItemDef, TF_CLASS_UNDEFINED ) ) )
+	// Data with no class blocks is the same for every class
+	if ( !HasClassBlocks( pItemData ) )
 	{
 		iClass = TF_CLASS_UNDEFINED;
 	}
 
-	return ParseWeaponInfo( pItemDef->GetDefinitionIndex(), iClass, false, phWeaponInfo );
+	return ParseWeaponInfo( pItemDef->GetDefinitionIndex(), iClass, pszEntity, false, phWeaponInfo );
 }
 
 //-----------------------------------------------------------------------------
@@ -274,7 +276,7 @@ static bool LoadItemWeaponInfo( const CEconItemDefinition *pItemDef, int iClass,
 bool TF_LoadWeaponInfo( const CEconItemDefinition *pItemDef, const char *pszEntityClassname, int iOwnerClass, WEAPON_FILE_INFO_HANDLE *phWeaponInfo )
 {
 	const int iClass = pItemDef ? ChooseWeaponClass( pItemDef, pszEntityClassname, iOwnerClass ) : TF_CLASS_UNDEFINED;
-	return LoadItemWeaponInfo( pItemDef, iClass, phWeaponInfo );
+	return LoadItemWeaponInfo( pItemDef, iClass, pszEntityClassname ? pszEntityClassname : "", phWeaponInfo );
 }
 
 //-----------------------------------------------------------------------------
@@ -282,8 +284,11 @@ bool TF_LoadWeaponInfo( const CEconItemDefinition *pItemDef, const char *pszEnti
 //-----------------------------------------------------------------------------
 CTFWeaponInfo *TF_GetWeaponInfo( const CEconItemDefinition *pItemDef, int iClass )
 {
+	if ( !pItemDef )
+		return nullptr;
+
 	WEAPON_FILE_INFO_HANDLE hWeaponInfo;
-	if ( !LoadItemWeaponInfo( pItemDef, iClass, &hWeaponInfo ) )
+	if ( !LoadItemWeaponInfo( pItemDef, iClass, GetWeaponEntity( pItemDef, iClass ), &hWeaponInfo ) )
 		return nullptr;
 
 	return static_cast< CTFWeaponInfo * >( GetFileWeaponInfoFromHandle( hWeaponInfo ) );

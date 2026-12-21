@@ -1169,6 +1169,11 @@ void CTFGrenadePipebombProjectile::ArmThink( void )
 float CTFGrenadePipebombProjectile::GetLiveTime( void )
 {
 	float flLiveTime = tf_grenadelauncher_livetime.GetFloat();
+	auto *pLauncher = dynamic_cast< CTFPipebombLauncher * >( GetLauncher() );
+	if ( pLauncher )
+	{
+		flLiveTime = pLauncher->GetWeaponInfo< CTFPipebombLauncherInfo >().m_flStickyArmTime;
+	}
 
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( GetLauncher(), flLiveTime, sticky_arm_time );
 

@@ -384,7 +384,6 @@ constexpr int TF_WEAPON_GRENADE_MIRV_BOMB_COUNT				= 4;
 constexpr float TF_WEAPON_GRENADE_CALTROP_TIME					= 8.0f;
 
 constexpr int TF_WEAPON_PIPEBOMB_WORLD_COUNT					= 15;
-constexpr int TF_WEAPON_PIPEBOMB_COUNT						= 8;
 constexpr float TF_WEAPON_PIPEBOMB_INTERVAL						= 0.6f;
 
 constexpr float TF_WEAPON_ROCKET_INTERVAL						= 0.8f;

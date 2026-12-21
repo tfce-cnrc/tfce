@@ -184,7 +184,7 @@ ActionResult< CTFBot >	CTFBotStickybombSentrygun::Update( CTFBot *me, float inte
 	else if ( m_isChargingShot )
 	{
 		// fudge charge time a bit longer - better to overshoot
-		float stickyChargeTime = 1.1f * m_chargeToLaunch * TF_PIPEBOMB_MAX_CHARGE_TIME;
+		float stickyChargeTime = 1.1f * m_chargeToLaunch * stickyLauncher->GetChargeMaxTime();
 
 		me->GetBodyInterface()->AimHeadTowards( m_eyeAimTarget, IBody::CRITICAL, 0.3f, nullptr, "Aiming a sticky bomb at a sentrygun" );
 

@@ -1,9 +1,15 @@
 //
 // Purpose: The game's attribute definitions.
 //
-//			Items name these in their "static_attrs", and gameplay code applies
-//			them by class through the CALL_ATTRIB_HOOK macros. Old names of
-//			definitions are the "attribute_aliases" of the item schema.
+//			Gameplay code applies these by class through the CALL_ATTRIB_HOOK
+//			macros. Items that aren't weapons name them in their "static_attrs",
+//			and MvM upgrades, population files and other sources give them to
+//			items in game. Old names of definitions are the "attribute_aliases" of
+//			the item schema.
+//
+//			Weapons give their behaviors in their "weapon_data" instead, by the
+//			WeaponData() key of a definition. Definitions for numbers that weapons
+//			have their own value of, like damage, have no key: see SWeaponParam.
 //
 //			Definitions keep their indices, which are networked and saved in
 //			demos. An index may be left unused, but never reused for a
@@ -36,7 +42,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_UberchargeRate_Positive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_UberchargeRate_Negative" } ),
 	SAttributeDefinitionInfo( 11, "overheal amount", "mult_medigun_overheal_amount" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_OverhealAmount_Positive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_OverhealAmount_Negative" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_OverhealAmount_Positive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_OverhealAmount_Negative" } )
+		.WeaponData( "OverhealScale" ),
 	SAttributeDefinitionInfo( 13, "overheal decay", "mult_medigun_overheal_decay" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_OverhealDecay_Negative" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_OverhealDecay_Positive" } )
@@ -45,22 +52,26 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_CritChance_Disabled" )
-		.ArmoryDesc( "no_crits" ),
+		.ArmoryDesc( "no_crits" )
+		.WeaponData( "RandomCritChanceScale" ),
 	SAttributeDefinitionInfo( 16, "heal on hit for rapidfire", "add_onhit_addhealth" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_HealOnHit_Positive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_HealOnHit_Negative" } )
-		.ArmoryDesc( "on_hit" ),
+		.ArmoryDesc( "on_hit" )
+		.WeaponData( "HealOnHitForRapidfire" ),
 	SAttributeDefinitionInfo( 17, "add uber charge on hit", "add_onhit_ubercharge" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_AddUber_OnHit_Positive" )
-		.ArmoryDesc( "on_hit" ),
+		.ArmoryDesc( "on_hit" )
+		.WeaponData( "UberchargeOnHit" ),
 	SAttributeDefinitionInfo( 18, "medigun charge is crit boost", "set_charge_type" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Description( "#Attrib_Medigun_CritBoost" ),
+		.Description( "#Attrib_Medigun_CritBoost" )
+		.WeaponData( "MedigunChargeIsCritBoost" ),
 	SAttributeDefinitionInfo( 19, "tmp dmgbuff on hit", "addperc_ondmgdone_tmpbuff" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -69,7 +80,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 20, "crit vs burning players", "or_crit_vs_playercond" )
 		.Format( ATTDESCFORM_VALUE_IS_OR )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritVsBurning" ),
+		.Description( "#Attrib_CritVsBurning" )
+		.WeaponData( "CritVsBurningPlayers" ),
 	SAttributeDefinitionInfo( 21, "dmg penalty vs nonburning", "mult_dmg_vs_nonburning" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -83,17 +95,20 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ModFlamethrower_BackCrits" ),
+		.Description( "#Attrib_ModFlamethrower_BackCrits" )
+		.WeaponData( "FlamethrowerBackCrit" ),
 	SAttributeDefinitionInfo( 25, "hidden secondary max ammo penalty", "mult_maxammo_secondary" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
 		.Description( "unused" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "SecondaryAmmoScaleHidden" ),
 	SAttributeDefinitionInfo( 26, "max health additive", "add_maxhealth" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_MaxHealth_Positive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MaxHealth_Negative" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "MaxHealthBonus" ),
 	SAttributeDefinitionInfo( 28, "crit mod disabled hidden", "mult_crit_chance" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -109,7 +124,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_CritBoost_OnKill" )
-		.ArmoryDesc( "on_kill" ),
+		.ArmoryDesc( "on_kill" )
+		.WeaponData( "CritBoostOnKill" ),
 	SAttributeDefinitionInfo( 32, "slow enemy on hit", "mult_onhit_enemyspeed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -120,7 +136,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
 		.Description( "#Attrib_CloakIsFeignDeath" )
-		.ArmoryDesc( "cloak_type" ),
+		.ArmoryDesc( "cloak_type" )
+		.WeaponData( "CloakIsFeignDeath" ),
 	SAttributeDefinitionInfo( 34, "mult cloak meter consume rate", "mult_cloak_meter_consume_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -128,28 +145,33 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 35, "mult cloak meter regen rate", "mult_cloak_meter_regen_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CloakMeterRegenRate" ),
+		.Description( "#Attrib_CloakMeterRegenRate" )
+		.WeaponData( "CloakMeterRegenRate" ),
 	SAttributeDefinitionInfo( 37, "hidden primary max ammo bonus", "mult_maxammo_primary" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "unused" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "PrimaryAmmoScaleHidden" ),
 	SAttributeDefinitionInfo( 38, "mod bat launches balls", "set_weapon_mode" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BatLaunchesBalls" ),
+		.Description( "#Attrib_BatLaunchesBalls" )
+		.WeaponData( "BatLaunchesBalls" ),
 	SAttributeDefinitionInfo( 42, "sniper no headshots", "set_weapon_mode" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_SniperNoHeadshots" ),
+		.Description( "#Attrib_SniperNoHeadshots" )
+		.WeaponData( "SniperNoHeadshots" ),
 	SAttributeDefinitionInfo( 43, "scattergun no reload single", "set_scattergun_no_reload_single" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
 		.Description( "#Attrib_Scattergun_NoReloadSingle" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "ScattergunNoReloadSingle" ),
 	SAttributeDefinitionInfo( 44, "scattergun has knockback", "set_scattergun_has_knockback" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -177,12 +199,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_RevolverUseHitLocations" ),
+		.Description( "#Attrib_RevolverUseHitLocations" )
+		.WeaponData( "RevolverUseHitLocations" ),
 	SAttributeDefinitionInfo( 52, "backstab shield", "set_blockbackstab_once" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BackstabShield" ),
+		.Description( "#Attrib_BackstabShield" )
+		.WeaponData( "BackstabShield" ),
 	SAttributeDefinitionInfo( 55, "obsolete ammo penalty", "obsolete" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
@@ -191,11 +215,13 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 56, "jarate description", "desc_jarate_description" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Description( "#Attrib_Jarate_Description" ),
+		.Description( "#Attrib_Jarate_Description" )
+		.WeaponData( "JarateDescription" ),
 	SAttributeDefinitionInfo( 57, "health regen", "add_health_regen" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_HealthRegen" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_HealthDrain" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "HealthRegen" ),
 	SAttributeDefinitionInfo( 58, "self dmg push force", "mult_dmgself_push_force" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_SelfDmgPush_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SelfDmgPush_Decreased" } )
@@ -203,7 +229,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 60, "dmg taken from fire", "mult_dmgtaken_from_fire" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_DmgTaken_From_Fire_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_DmgTaken_From_Fire_Reduced" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "DamageTakenFromFire" ),
 	SAttributeDefinitionInfo( 62, "dmg taken from crit", "mult_dmgtaken_from_crit" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_DmgTaken_From_Crit_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_DmgTaken_From_Crit_Reduced" } )
@@ -211,39 +238,47 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 64, "dmg taken from blast", "mult_dmgtaken_from_explosions" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_DmgTaken_From_Blast_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_DmgTaken_From_Blast_Reduced" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "DamageTakenFromBlast" ),
 	SAttributeDefinitionInfo( 66, "dmg taken from bullets", "mult_dmgtaken_from_bullets" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_DmgTaken_From_Bullets_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_DmgTaken_From_Bullets_Reduced" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "DamageTakenFromBullets" ),
 	SAttributeDefinitionInfo( 68, "increase player capture value", "add_player_capturevalue" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_CaptureValue_Increased" )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "CaptureValueBonus" ),
 	SAttributeDefinitionInfo( 70, "health from healers", "mult_health_fromhealers" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_HealthFromHealers_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_HealthFromHealers_Reduced" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "HealthFromHealers" ),
 	SAttributeDefinitionInfo( 71, "weapon burn dmg", "mult_wpn_burndmg" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_WpnBurnDmg_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_WpnBurnDmg_Reduced" } ),
 	SAttributeDefinitionInfo( 73, "weapon burn time", "mult_wpn_burntime" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_WpnBurnTime_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_WpnBurnTime_Reduced" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_WpnBurnTime_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_WpnBurnTime_Reduced" } )
+		.WeaponData( "AfterburnTimeScale" ),
 	SAttributeDefinitionInfo( 75, "aiming movespeed", "mult_player_aiming_movespeed" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_AimingMoveSpeed_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_AimingMoveSpeed_Decreased" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "AimingMoveSpeedScale" ),
 	SAttributeDefinitionInfo( 76, "maxammo primary", "mult_maxammo_primary" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_MaxammoPrimary_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MaxammoPrimary_Reduced" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "PrimaryAmmoScale" ),
 	SAttributeDefinitionInfo( 78, "maxammo secondary", "mult_maxammo_secondary" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_MaxammoSecondary_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MaxammoSecondary_Reduced" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "SecondaryAmmoScale" ),
 	SAttributeDefinitionInfo( 80, "maxammo metal", "mult_maxammo_metal" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_MaxammoMetal_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MaxammoMetal_Reduced" } )
@@ -264,16 +299,21 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 90, "sniper charge rate", "mult_sniper_charge_per_sec" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_SRifleChargeRate_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SRifleChargeRate_Decreased" } )
-		.Exactly( 0.0f, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SniperCharge_Disabled" } ),
+		.Exactly( 0.0f, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SniperCharge_Disabled" } )
+		.WeaponData( "ChargeRateScale" ),
 	SAttributeDefinitionInfo( 92, "construction rate", "mult_construction_value" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_ConstructionRate_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ConstructionRate_Decreased" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_ConstructionRate_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ConstructionRate_Decreased" } )
+		.WeaponData( "ConstructionRate" ),
 	SAttributeDefinitionInfo( 94, "repair rate", "mult_repair_value" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_RepairRate_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_RepairRate_Decreased" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_RepairRate_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_RepairRate_Decreased" } )
+		.WeaponData( "RepairRate" ),
 	SAttributeDefinitionInfo( 97, "reload time", "mult_reload_time" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ReloadTime_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_ReloadTime_Decreased" } ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ReloadTime_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_ReloadTime_Decreased" } )
+		.WeaponData( "ReloadTimeScale" )
+		.ComparedWithinItemClass(),
 	SAttributeDefinitionInfo( 99, "blast radius", "mult_explosion_radius" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_BlastRadius_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_BlastRadius_Decreased" } ),
@@ -289,16 +329,19 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 107, "move speed", "mult_player_movespeed" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_MoveSpeed_Bonus" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MoveSpeed_Penalty" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "MoveSpeedScale" ),
 	SAttributeDefinitionInfo( 108, "health from packs", "mult_health_frompacks" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_HealthFromPacks_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_HealthFromPacks_Decreased" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "HealthFromPacks" ),
 	SAttributeDefinitionInfo( 110, "heal on hit for slowfire", "add_onhit_addhealth" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_HealOnHit_Positive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_HealOnHit_Negative" } )
-		.ArmoryDesc( "on_hit" ),
+		.ArmoryDesc( "on_hit" )
+		.WeaponData( "HealOnHitForSlowfire" ),
 	SAttributeDefinitionInfo( 112, "ammo regen", "addperc_ammo_regen" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -324,7 +367,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_SoldierBuffType" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "SoldierBuffType" ),
 	SAttributeDefinitionInfo( 118, "dmg falloff", "mult_dmg_falloff" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_Dmg_Falloff_Increase" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_Dmg_Falloff_Decreased" } ),
@@ -332,7 +376,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_StickyDetonateMode" ),
+		.Description( "#Attrib_StickyDetonateMode" )
+		.WeaponData( "StickyDetonateMode" ),
 	SAttributeDefinitionInfo( 121, "stickies detonate stickies", "stickies_detonate_stickies" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -345,7 +390,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 124, "mod wrench builds minisentry", "wrench_builds_minisentry" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_WrenchBuildsMiniSentry" ),
+		.Description( "#Attrib_WrenchBuildsMiniSentry" )
+		.WeaponData( "WrenchBuildsMinisentry" ),
 	SAttributeDefinitionInfo( 126, "sticky arm time", "sticky_arm_time" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_StickyArmTimePenalty" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_StickyArmTimeBonus" } ),
@@ -359,7 +405,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
 		.Description( "#Attrib_ProvideOnActive" )
-		.ArmoryDesc( "on_active" ),
+		.ArmoryDesc( "on_active" )
+		.WeaponData( "ProvideOnActive" ),
 	SAttributeDefinitionInfo( 134, "attach particle effect", "set_attached_particle" )
 		.Format( ATTDESCFORM_VALUE_IS_PARTICLE_INDEX )
 		.Effect( ATTRIB_EFFECT_UNUSUAL )
@@ -368,15 +415,18 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 135, "rocket jump damage reduction", "rocket_jump_dmg_reduction" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_RocketJumpDmgReduction" ),
+		.Description( "#Attrib_RocketJumpDmgReduction" )
+		.WeaponData( "RocketJumpDamageReduction" ),
 	SAttributeDefinitionInfo( 136, "mod sentry killed revenge", "sentry_killed_revenge" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SentryKilledRevenge" ),
+		.Description( "#Attrib_SentryKilledRevenge" )
+		.WeaponData( "SentryKilledRevenge" ),
 	SAttributeDefinitionInfo( 137, "dmg vs buildings", "mult_dmg_vs_buildings" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_DmgVsBuilding_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_DmgVsBuilding_decreased" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_DmgVsBuilding_Increased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_DmgVsBuilding_decreased" } )
+		.WeaponData( "DamageVsBuildingsScale" ),
 	SAttributeDefinitionInfo( 138, "dmg penalty vs players", "mult_dmg_vs_players" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -385,7 +435,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_LunchboxAddsMaxHealth" ),
+		.Description( "#Attrib_LunchboxAddsMaxHealth" )
+		.WeaponData( "LunchboxAddsMaxHealthBonus" ),
 	SAttributeDefinitionInfo( 140, "hidden maxhealth non buffed", "add_maxhealth_nonbuffed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -407,12 +458,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
 		.Description( "#Attrib_LunchboxAddsMinicrits" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "WeaponMode" ),
 	SAttributeDefinitionInfo( 146, "damage applies to sappers", "set_dmg_apply_to_sapper" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DmgAppliesToSappers" ),
+		.Description( "#Attrib_DmgAppliesToSappers" )
+		.WeaponData( "DamageAppliesToSappers" ),
 	SAttributeDefinitionInfo( 148, "building cost reduction", "building_cost_reduction" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -421,12 +474,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_BleedingDuration" )
-		.ArmoryDesc( "on_hit bleed" ),
+		.ArmoryDesc( "on_hit bleed" )
+		.WeaponData( "BleedingDuration" ),
 	SAttributeDefinitionInfo( 150, "turn to gold", "set_turn_to_gold" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_TurnToGold" ),
+		.Description( "#Attrib_TurnToGold" )
+		.WeaponData( "TurnToGold" ),
 	SAttributeDefinitionInfo( 152, "custom texture lo", "custom_texture_lo" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -442,7 +497,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DisguiseOnBackstab" ),
+		.Description( "#Attrib_DisguiseOnBackstab" )
+		.WeaponData( "DisguiseOnBackstab" ),
 	SAttributeDefinitionInfo( 155, "cannot disguise", "set_cannot_disguise" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -452,7 +508,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SilentKiller" ),
+		.Description( "#Attrib_SilentKiller" )
+		.WeaponData( "SilentKiller" ),
 	SAttributeDefinitionInfo( 157, "disguise speed penalty", "disguise_speed_penalty" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -514,7 +571,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_JarateDuration_Scoped" )
-		.ArmoryDesc( "on_hit jarate" ),
+		.ArmoryDesc( "on_hit jarate" )
+		.WeaponData( "JarateDuration" ),
 	SAttributeDefinitionInfo( 176, "SET BONUS: no death from headshots", "no_death_from_headshots" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -528,17 +586,20 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MinicritsBecomeCrits" ),
+		.Description( "#Attrib_MinicritsBecomeCrits" )
+		.WeaponData( "MiniCritsBecomeCrits" ),
 	SAttributeDefinitionInfo( 180, "heal on kill", "heal_on_kill" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_HealOnKill" ),
+		.Description( "#Attrib_HealOnKill" )
+		.WeaponData( "HealOnKill" ),
 	SAttributeDefinitionInfo( 181, "no self blast dmg", "no_self_blast_dmg" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_NoSelfBlastDmg" ),
+		.Description( "#Attrib_NoSelfBlastDmg" )
+		.WeaponData( "NoSelfBlastDamage" ),
 	SAttributeDefinitionInfo( 182, "slow enemy on hit major", "mult_onhit_enemyspeed_major" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -582,12 +643,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Description( "#Attrib_Halloween_Item" ),
 	SAttributeDefinitionInfo( 199, "single wep holster time", "mult_switch_from_wep_deploy_time" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SingleWepHolsterPenalty" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_SingleWepHolsterBonus" } ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SingleWepHolsterPenalty" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_SingleWepHolsterBonus" } )
+		.WeaponData( "HolsterTimeScale" ),
 	SAttributeDefinitionInfo( 200, "enables aoe heal", "enables_aoe_heal" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_EnablesAOEHeal" ),
+		.Description( "#Attrib_EnablesAOEHeal" )
+		.WeaponData( "EnablesAOEHeal" ),
 	SAttributeDefinitionInfo( 201, "gesture speed increase", "mult_gesture_time" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -596,26 +659,31 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 202, "charge time", "mod_charge_time" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_ChargeTime_Increase" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ChargeTime_Decrease" } )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "ShieldChargeTimeBonus" ),
 	SAttributeDefinitionInfo( 203, "drop health pack on kill", "drop_health_pack_on_kill" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DropHealthPackOnKill" ),
+		.Description( "#Attrib_DropHealthPackOnKill" )
+		.WeaponData( "DropHealthPackOnKill" ),
 	SAttributeDefinitionInfo( 204, "hit self on miss", "hit_self_on_miss" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_HitSelfOnMiss" ),
+		.Description( "#Attrib_HitSelfOnMiss" )
+		.WeaponData( "HitSelfOnMiss" ),
 	SAttributeDefinitionInfo( 205, "dmg from ranged reduced", "dmg_from_ranged" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_DmgFromRanged_Reduced" )
-		.ArmoryDesc( "on_active" ),
+		.ArmoryDesc( "on_active" )
+		.WeaponData( "DamageFromRangedReduced" ),
 	SAttributeDefinitionInfo( 206, "dmg from melee increased", "dmg_from_melee" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_DmgFromMelee_Increased" )
-		.ArmoryDesc( "on_active" ),
+		.ArmoryDesc( "on_active" )
+		.WeaponData( "DamageFromMeleeIncreased" ),
 	SAttributeDefinitionInfo( 208, "Set DamageType Ignite", "set_dmgtype_ignite" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -625,7 +693,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Minicrit_Vs_Burning_Player" ),
+		.Description( "#Attrib_Minicrit_Vs_Burning_Player" )
+		.WeaponData( "MiniCritVsBurningPlayer" ),
 	SAttributeDefinitionInfo( 211, "tradable after date", "tradable_after_date" )
 		.Format( ATTDESCFORM_VALUE_IS_DATE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -650,22 +719,26 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MarkForDeath" ),
+		.Description( "#Attrib_MarkForDeath" )
+		.WeaponData( "MarkForDeath" ),
 	SAttributeDefinitionInfo( 219, "decapitate type", "decapitate_type" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_DamageDone_Negative" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "DecapitateType" ),
 	SAttributeDefinitionInfo( 220, "restore health on kill", "restore_health_on_kill" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_RestoreHealthOnKill" ),
+		.Description( "#Attrib_RestoreHealthOnKill" )
+		.WeaponData( "RestoreHealthOnKill" ),
 	SAttributeDefinitionInfo( 221, "mult decloak rate", "mult_decloak_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DecloakRate" ),
+		.Description( "#Attrib_DecloakRate" )
+		.WeaponData( "DecloakRate" ),
 	SAttributeDefinitionInfo( 224, "dmg bonus while half dead", "mult_dmg_bonus_while_half_dead" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -678,7 +751,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_Honorbound" ),
+		.Description( "#Attrib_Honorbound" )
+		.WeaponData( "Honorbound" ),
 	SAttributeDefinitionInfo( 227, "custom texture hi", "custom_texture_hi" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -700,7 +774,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Description( "#Attrib_Medigun_MegaHeal" ),
+		.Description( "#Attrib_Medigun_MegaHeal" )
+		.WeaponData( "MedigunChargeIsMegaheal" ),
 	SAttributeDefinitionInfo( 233, "mod medic healed damage bonus", "medic_healed_damage_bonus" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -713,7 +788,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ShovelSpeedBoost" ),
+		.Description( "#Attrib_ShovelSpeedBoost" )
+		.WeaponData( "ShovelSpeedBoost" ),
 	SAttributeDefinitionInfo( 236, "mod weapon blocks healing", "weapon_blocks_healing" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -724,7 +800,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MinigunNoSpinSounds" ),
+		.Description( "#Attrib_MinigunNoSpinSounds" )
+		.WeaponData( "MinigunNoSpinSounds" ),
 	SAttributeDefinitionInfo( 239, "ubercharge rate bonus for healer", "mult_uberchargerate_for_healer" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -737,7 +814,9 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_ReloadTime_Increased" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "ReloadTimeScaleHidden" )
+		.ComparedWithinItemClass(),
 	SAttributeDefinitionInfo( 244, "rage on hit", "rage_on_hit" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -749,31 +828,38 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 246, "mult charge turn control", "charge_turn_control" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ChargeTurnControl" ),
+		.Description( "#Attrib_ChargeTurnControl" )
+		.WeaponData( "ChargeTurnControl" ),
 	SAttributeDefinitionInfo( 248, "charge impact damage", "charge_impact_damage" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_ChargeImpactDamageIncreased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ChargeImpactDamageDecreased" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_ChargeImpactDamageIncreased" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ChargeImpactDamageDecreased" } )
+		.WeaponData( "ChargeImpactDamage" ),
 	SAttributeDefinitionInfo( 249, "charge recharge rate increased", "charge_recharge_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ChargeRechargeRateIncreased" ),
+		.Description( "#Attrib_ChargeRechargeRateIncreased" )
+		.WeaponData( "ChargeRechargeRateIncreased" ),
 	SAttributeDefinitionInfo( 250, "air dash count", "air_dash_count" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AirDashCountGrantsTripleJump" ),
+		.Description( "#Attrib_AirDashCountGrantsTripleJump" )
+		.WeaponData( "AirDashCount" ),
 	SAttributeDefinitionInfo( 251, "speed buff ally", "speed_buff_ally" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SpeedBuffAlly" ),
+		.Description( "#Attrib_SpeedBuffAlly" )
+		.WeaponData( "SpeedBuffAlly" ),
 	SAttributeDefinitionInfo( 252, "damage force", "damage_force_reduction" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_DamageForceIncrease" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_DamageForceReduction" } ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_DamageForceIncrease" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_DamageForceReduction" } )
+		.WeaponData( "KnockbackTakenScale" ),
 	SAttributeDefinitionInfo( 253, "mult cloak rate", "mult_cloak_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_CloakRate" ),
+		.Description( "#Attrib_CloakRate" )
+		.WeaponData( "CloakRate" ),
 	SAttributeDefinitionInfo( 255, "airblast pushback scale", "airblast_pushback_scale" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -795,7 +881,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BootsFallingStomp" ),
+		.Description( "#Attrib_BootsFallingStomp" )
+		.WeaponData( "BootsFallingStomp" ),
 	SAttributeDefinitionInfo( 260, "deflection size multiplier", "deflection_size_multiplier" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -814,12 +901,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 263, "melee bounds multiplier", "melee_bounds_multiplier" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MeleeBoundsMultiplier" ),
 	SAttributeDefinitionInfo( 264, "melee range multiplier", "melee_range_multiplier" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_MeleeRangeMultiplier" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MeleeRangeMultiplier" ),
 	SAttributeDefinitionInfo( 265, "mod mini-crit airborne deploy", "mini_crit_airborne_deploy" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -828,12 +917,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Penetration" ),
+		.Description( "#Attrib_Penetration" )
+		.WeaponData( "ProjectilePenetration" ),
 	SAttributeDefinitionInfo( 267, "mod crit while airborne", "crit_while_airborne" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritWhileAirborne" ),
+		.Description( "#Attrib_CritWhileAirborne" )
+		.WeaponData( "CritWhileAirborne" ),
 	SAttributeDefinitionInfo( 268, "mult sniper charge penalty DISPLAY ONLY", "mult_sniper_charge_base_dummy" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -841,7 +932,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 269, "mod see enemy health", "see_enemy_health" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SeeEnemyHealth" ),
+		.Description( "#Attrib_SeeEnemyHealth" )
+		.WeaponData( "SeeEnemyHealth" ),
 	SAttributeDefinitionInfo( 270, "powerup max charges", "powerup_max_charges" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -883,7 +975,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 278, "effect bar recharge rate increased", "effectbar_recharge_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_EffectBarRechargeRateIncreased" ),
+		.Description( "#Attrib_EffectBarRechargeRateIncreased" )
+		.WeaponData( "EffectBarRechargeRateIncreased" ),
 	SAttributeDefinitionInfo( 279, "maxammo grenades1 increased", "mult_maxammo_grenades1" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -892,33 +985,40 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 280, "override projectile type", "override_projectile_type" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
-		.Effect( ATTRIB_EFFECT_POSITIVE ),
+		.Effect( ATTRIB_EFFECT_POSITIVE )
+		.WeaponData( "OverrideProjectileType" ),
 	SAttributeDefinitionInfo( 281, "energy weapon no ammo", "energy_weapon_no_ammo" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_EnergyWeaponNoAmmo" ),
+		.Description( "#Attrib_EnergyWeaponNoAmmo" )
+		.WeaponData( "EnergyWeaponNoAmmo" ),
 	SAttributeDefinitionInfo( 282, "energy weapon charged shot", "energy_weapon_charged_shot" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_EnergyWeaponChargedShot" )
-		.StoredAsInteger(),
+		.StoredAsInteger()
+		.WeaponData( "EnergyWeaponChargedShot" ),
 	SAttributeDefinitionInfo( 283, "energy weapon penetration", "energy_weapon_penetration" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_EnergyWeaponPenetration" ),
+		.Description( "#Attrib_EnergyWeaponPenetration" )
+		.WeaponData( "EnergyWeaponPenetration" ),
 	SAttributeDefinitionInfo( 284, "energy weapon no hurt building", "energy_weapon_no_hurt_building" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_EnergyWeaponNoHurtBuilding" ),
+		.Description( "#Attrib_EnergyWeaponNoHurtBuilding" )
+		.WeaponData( "EnergyWeaponNoHurtBuilding" ),
 	SAttributeDefinitionInfo( 285, "energy weapon no deflect", "energy_weapon_no_deflect" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_EnergyWeaponNoDeflect" ),
+		.Description( "#Attrib_EnergyWeaponNoDeflect" )
+		.WeaponData( "EnergyWeaponNoDeflect" ),
 	SAttributeDefinitionInfo( 286, "engy building health bonus", "mult_engy_building_health" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_EngyBuildingHealthBonus" ),
+		.Description( "#Attrib_EngyBuildingHealthBonus" )
+		.WeaponData( "EngineerBuildingHealthBonus" ),
 	SAttributeDefinitionInfo( 287, "engy sentry damage bonus", "mult_engy_sentry_damage" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -932,7 +1032,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_CenterFireProjectile" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "CenterfireProjectile" ),
 	SAttributeDefinitionInfo( 295, "has pipboy build interface", "set_custom_buildmenu" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -943,12 +1044,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SapperKillsCollectCrits" ),
+		.Description( "#Attrib_SapperKillsCollectCrits" )
+		.WeaponData( "SapperKillsCollectCrits" ),
 	SAttributeDefinitionInfo( 297, "sniper only fire zoomed", "sniper_only_fire_zoomed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_SniperOnlyFireZoomed" ),
+		.Description( "#Attrib_SniperOnlyFireZoomed" )
+		.WeaponData( "SniperOnlyFireZoomed" ),
 	SAttributeDefinitionInfo( 298, "mod ammo per shot", "mod_ammo_per_shot" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -958,7 +1061,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_OnHit_AddAmmo" ),
+		.Description( "#Attrib_OnHit_AddAmmo" )
+		.WeaponData( "AmmoOnHit" ),
 	SAttributeDefinitionInfo( 300, "electrical airblast DISPLAY ONLY", "electrical_airblast_DISPLAY_ONLY" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -967,7 +1071,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_UseMetalAmmoType" ),
+		.Description( "#Attrib_UseMetalAmmoType" )
+		.WeaponData( "UsesMetalAsAmmo" ),
 	SAttributeDefinitionInfo( 302, "expiration date", "expiration_date" )
 		.Format( ATTDESCFORM_VALUE_IS_DATE )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
@@ -988,16 +1093,19 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_Sniper_FiresTracer" ),
+		.Description( "#Attrib_Sniper_FiresTracer" )
+		.WeaponData( "SniperFiresTracer" ),
 	SAttributeDefinitionInfo( 306, "sniper no headshot without full charge", "sniper_no_headshot_without_full_charge" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_Sniper_MiniCritHeadshotWithoutFullCharge" ),
+		.Description( "#Attrib_Sniper_MiniCritHeadshotWithoutFullCharge" )
+		.WeaponData( "SniperNoHeadshotWithoutFullCharge" ),
 	SAttributeDefinitionInfo( 307, "mod no reload DISPLAY ONLY", "mod_no_reload_display_only" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_NoReload" ),
+		.Description( "#Attrib_NoReload" )
+		.WeaponData( "NoReloadDisplayOnly" ),
 	SAttributeDefinitionInfo( 308, "sniper penetrate players when charged", "sniper_penetrate_players_when_charged" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -1007,7 +1115,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritKillWillGib" ),
+		.Description( "#Attrib_CritKillWillGib" )
+		.WeaponData( "CritKillWillGib" ),
 	SAttributeDefinitionInfo( 310, "recall", "recall" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -1022,7 +1131,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "DisableWeaponHidingForAnimations" ),
 	SAttributeDefinitionInfo( 313, "applies snare effect", "applies_snare_effect" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1080,11 +1190,13 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 328, "disable fancy class select anim", "disable_fancy_class_select_anim" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "DisableFancyClassSelectAnim" ),
 	SAttributeDefinitionInfo( 329, "airblast vulnerability multiplier", "airblast_vulnerability_multiplier" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AirBlastVulnerabilityMultipier" ),
+		.Description( "#Attrib_AirBlastVulnerabilityMultipier" )
+		.WeaponData( "AirblastVulnerabilityMultiplier" ),
 	SAttributeDefinitionInfo( 330, "override footstep sound set", "override_footstep_sound_set" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1099,7 +1211,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "FishDamageOverride" ),
 	SAttributeDefinitionInfo( 333, "SET BONUS: special dsp", "special_dsp" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1161,12 +1274,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BatLaunchesOrnaments" ),
+		.Description( "#Attrib_BatLaunchesOrnaments" )
+		.WeaponData( "BatLaunchesOrnaments" ),
 	SAttributeDefinitionInfo( 347, "freeze backstab victim", "freeze_backstab_victim" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_FreezeBackstabVictim" ),
+		.Description( "#Attrib_FreezeBackstabVictim" )
+		.WeaponData( "FreezeBackstabVictim" ),
 	SAttributeDefinitionInfo( 348, "fire rate penalty HIDDEN", "mult_postfiredelay" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -1183,7 +1298,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "RagdollsBecomeAsh" ),
 	SAttributeDefinitionInfo( 351, "engy disposable sentries", "engy_disposable_sentries" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1193,7 +1309,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AltFireTeleportToSpawn" ),
+		.Description( "#Attrib_AltFireTeleportToSpawn" )
+		.WeaponData( "AltFireTeleportToSpawn" ),
 	SAttributeDefinitionInfo( 353, "cannot pick up buildings", "cannot_pick_up_buildings" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -1207,7 +1324,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_AirblastDisabled" ),
+		.Description( "#Attrib_AirblastDisabled" )
+		.WeaponData( "AirblastDisabled" ),
 	SAttributeDefinitionInfo( 357, "increase buff duration HIDDEN", "mod_buff_duration" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1217,22 +1335,26 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritForcesLaugh" ),
+		.Description( "#Attrib_CritForcesLaugh" )
+		.WeaponData( "CritForcesVictimToLaugh" ),
 	SAttributeDefinitionInfo( 359, "melts in fire", "melts_in_fire" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_MeltsInFire" ),
+		.Description( "#Attrib_MeltsInFire" )
+		.WeaponData( "MeltsInFire" ),
 	SAttributeDefinitionInfo( 360, "damage all connected", "damage_all_connected" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DamageAllConnected" ),
+		.Description( "#Attrib_DamageAllConnected" )
+		.WeaponData( "DamageAllConnected" ),
 	SAttributeDefinitionInfo( 361, "become fireproof on hit by fire", "become_fireproof_on_hit_by_fire" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BecomeFireproofOnHitByFire" ),
+		.Description( "#Attrib_BecomeFireproofOnHitByFire" )
+		.WeaponData( "BecomeFireproofOnHitByFire" ),
 	SAttributeDefinitionInfo( 362, "crit from behind", "crit_from_behind" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -1242,7 +1364,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_CritDoesNoDamage" ),
+		.Description( "#Attrib_CritDoesNoDamage" )
+		.WeaponData( "CritDoesNoDamage" ),
 	SAttributeDefinitionInfo( 364, "add jingle to footsteps", "add_jingle_to_footsteps" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1253,7 +1376,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_SetIcicleKnifeMode" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "IcicleKnifeMode" ),
 	SAttributeDefinitionInfo( 366, "mod stun waist high airborne", "stun_waist_high_airborne" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1268,7 +1392,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BurnDamageEarnsRage" ),
+		.Description( "#Attrib_BurnDamageEarnsRage" )
+		.WeaponData( "BurnDamageEarnsRage" ),
 	SAttributeDefinitionInfo( 369, "tickle enemies wielding same weapon", "tickle_enemies_wielding_same_weapon" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -1302,7 +1427,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_AimingKnockbackResistance" )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "AimingKnockbackResistance" ),
 	SAttributeDefinitionInfo( 378, "sniper aiming movespeed decreased", "mult_player_aiming_movespeed" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -1364,7 +1490,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_CannotPickUpIntelligence" ),
+		.Description( "#Attrib_CannotPickUpIntelligence" )
+		.WeaponData( "CannotPickUpIntelligence" ),
 	SAttributeDefinitionInfo( 401, "SET BONUS: chance of hunger decrease", "chance_of_hunger_decrease" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1381,7 +1508,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Description( "#Attrib_AirBlastVerticalVulnerabilityMultipier" ),
 	SAttributeDefinitionInfo( 406, "vision opt in flags", "vision_opt_in_flags" )
 		.Format( ATTDESCFORM_VALUE_IS_OR )
-		.Effect( ATTRIB_EFFECT_POSITIVE ),
+		.Effect( ATTRIB_EFFECT_POSITIVE )
+		.WeaponData( "VisionOptInFlags" ),
 	SAttributeDefinitionInfo( 407, "crit vs disguised players", "or_crit_vs_playercond" )
 		.Format( ATTDESCFORM_VALUE_IS_OR )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1401,22 +1529,26 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 411, "projectile spread angle penalty", "projectile_spread_angle" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_Projectile_Spread_Angle_Negative" ),
+		.Description( "#Attrib_Projectile_Spread_Angle_Negative" )
+		.WeaponData( "ProjectileSpreadAnglePenalty" ),
 	SAttributeDefinitionInfo( 412, "dmg taken increased", "mult_dmgtaken" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_DmgTaken_Increased" )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "DamageTakenIncreased" ),
 	SAttributeDefinitionInfo( 413, "auto fires full clip", "auto_fires_full_clip" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AutoFiresFullClip" ),
+		.Description( "#Attrib_AutoFiresFullClip" )
+		.WeaponData( "AutoFiresFullClip" ),
 	SAttributeDefinitionInfo( 414, "self mark for death", "self_mark_for_death" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_SelfMarkForDeath" ),
+		.Description( "#Attrib_SelfMarkForDeath" )
+		.WeaponData( "SelfMarkForDeath" ),
 	SAttributeDefinitionInfo( 415, "counts as assister is some kind of pet this update is going to be awesome", "counts_as_assister" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1426,12 +1558,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_FlaregunPelletsWithKnockback" ),
+		.Description( "#Attrib_FlaregunPelletsWithKnockback" )
+		.WeaponData( "FlaregunFiresPelletsWithKnockback" ),
 	SAttributeDefinitionInfo( 417, "can overload", "can_overload" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_CanOverload" ),
+		.Description( "#Attrib_CanOverload" )
+		.WeaponData( "CanOverload" ),
 	SAttributeDefinitionInfo( 418, "boost on damage", "boost_on_damage" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -1450,7 +1584,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 422, "pyrovision only DISPLAY ONLY", "pyrovision_only_display" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_PyrovisionFilter" ),
+		.Description( "#Attrib_PyrovisionFilter" )
+		.WeaponData( "PyrovisionOnlyDisplayOnly" ),
 	SAttributeDefinitionInfo( 424, "clip size penalty HIDDEN", "mult_clipsize" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -1458,7 +1593,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Hidden(),
 	SAttributeDefinitionInfo( 425, "sapper damage", "mult_sapper_damage" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_Sapper_Damage_Bonus" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_Sapper_Damage_Penalty" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_Sapper_Damage_Bonus" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_Sapper_Damage_Penalty" } )
+		.WeaponData( "SapperDamage" ),
 	SAttributeDefinitionInfo( 427, "sapper damage leaches health", "sapper_damage_leaches_health" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1466,21 +1602,25 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Description( "#Attrib_Sapper_Leaches_Health" ),
 	SAttributeDefinitionInfo( 428, "sapper health", "mult_sapper_health" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_Sapper_Health_Bonus" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_Sapper_Health_Penalty" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_Sapper_Health_Bonus" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_Sapper_Health_Penalty" } )
+		.WeaponData( "SapperHealth" ),
 	SAttributeDefinitionInfo( 430, "ring of fire while aiming", "ring_of_fire_while_aiming" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Ring_Of_Fire_While_Aiming" ),
+		.Description( "#Attrib_Ring_Of_Fire_While_Aiming" )
+		.WeaponData( "RingOfFireWhileAiming" ),
 	SAttributeDefinitionInfo( 431, "uses ammo while aiming", "uses_ammo_while_aiming" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_Uses_Ammo_While_Aiming" ),
+		.Description( "#Attrib_Uses_Ammo_While_Aiming" )
+		.WeaponData( "UsesAmmoWhileAiming" ),
 	SAttributeDefinitionInfo( 433, "sapper degenerates buildings", "sapper_degenerates_buildings" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Sapper_Degenerates_Buildings" ),
+		.Description( "#Attrib_Sapper_Degenerates_Buildings" )
+		.WeaponData( "SapperDegeneratesBuildings" ),
 	SAttributeDefinitionInfo( 434, "sapper damage penalty hidden", "mult_sapper_damage" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -1489,13 +1629,15 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 435, "cleaver description", "desc_cleaver_description" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Cleaver_Description" ),
+		.Description( "#Attrib_Cleaver_Description" )
+		.WeaponData( "CleaverDescription" ),
 	SAttributeDefinitionInfo( 436, "ragdolls plasma effect", "ragdolls_plasma_effect" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "RagdollsPlasmaEffect" ),
 	SAttributeDefinitionInfo( 437, "crit vs stunned players", "or_crit_vs_playercond" )
 		.Format( ATTDESCFORM_VALUE_IS_OR )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1503,7 +1645,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 438, "crit vs wet players", "crit_vs_wet_players" )
 		.Format( ATTDESCFORM_VALUE_IS_OR )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritVsWet" ),
+		.Description( "#Attrib_CritVsWet" )
+		.WeaponData( "CritVsWetPlayers" ),
 	SAttributeDefinitionInfo( 439, "override item level desc string", "override_item_level_desc_string" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1534,7 +1677,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 445, "pyrovision opt in DISPLAY ONLY", "pyrovision_opt_in_display_only" )
 		.Format( ATTDESCFORM_VALUE_IS_OR )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_PyroVisionOptIn" ),
+		.Description( "#Attrib_PyroVisionOptIn" )
+		.WeaponData( "PyrovisionOptInDisplayOnly" ),
 	SAttributeDefinitionInfo( 448, "player skin override", "player_skin_override" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1553,15 +1697,18 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 451, "sapper voice pak", "sapper_voice_pak" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Sapper_Voice_Pak" ),
+		.Description( "#Attrib_Sapper_Voice_Pak" )
+		.WeaponData( "SapperVoicePak" ),
 	SAttributeDefinitionInfo( 452, "sapper voice pak idle wait", "sapper_voice_pak_idle_wait" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Sapper_Voice_Pak_Idle_Wait" ),
+		.Description( "#Attrib_Sapper_Voice_Pak_Idle_Wait" )
+		.WeaponData( "SapperVoicePakIdleWait" ),
 	SAttributeDefinitionInfo( 464, "engineer sentry build rate multiplier", "sentry_build_rate_multiplier" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Sentry_Build_Rate" ),
+		.Description( "#Attrib_Sentry_Build_Rate" )
+		.WeaponData( "EngineerSentryBuildRateMultiplier" ),
 	SAttributeDefinitionInfo( 465, "engineer teleporter build rate multiplier", "teleporter_build_rate_multiplier" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1569,16 +1716,19 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 466, "grenade launcher mortar mode", "grenade_launcher_mortar_mode" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Description( "#Attrib_Grenade_Launcher_Mortar_Mode" ),
+		.Description( "#Attrib_Grenade_Launcher_Mortar_Mode" )
+		.WeaponData( "GrenadeLauncherMortarMode" ),
 	SAttributeDefinitionInfo( 467, "grenade not explode on impact", "grenade_not_explode_on_impact" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_Grenade_Not_Explode_On_Impact" ),
+		.Description( "#Attrib_Grenade_Not_Explode_On_Impact" )
+		.WeaponData( "GrenadeNotExplodeOnImpact" ),
 	SAttributeDefinitionInfo( 469, "engineer building teleporting pickup", "building_teleporting_pickup" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Building_Telporting_PickUp" ),
+		.Description( "#Attrib_Building_Telporting_PickUp" )
+		.WeaponData( "EngineerBuildingTeleportingPickup" ),
 	SAttributeDefinitionInfo( 470, "grenade damage reduction on world contact", "grenade_damage_reduction_on_world_contact" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -1594,18 +1744,21 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_MarkedForDeathOnBuildingPickup" )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "MarkForDeathOnBuildingPickup" ),
 	SAttributeDefinitionInfo( 473, "medigun charge is resists", "set_charge_type" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Medigun_Resists" ),
+		.Description( "#Attrib_Medigun_Resists" )
+		.WeaponData( "MedigunChargeIsResists" ),
 	SAttributeDefinitionInfo( 474, "arrow heals buildings", "arrow_heals_buildings" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_ArrowHealsBuildings" )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "ArrowHealsBuildings" ),
 	SAttributeDefinitionInfo( 475, "Projectile speed increased HIDDEN", "mult_projectile_speed" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1619,7 +1772,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 477, "cannonball push back", "cannonball_push_back" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Cannonball_Push_Back" ),
+		.Description( "#Attrib_Cannonball_Push_Back" )
+		.WeaponData( "CannonballPushBack" ),
 	SAttributeDefinitionInfo( 478, "rage giving scale", "rage_giving_scale" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1699,27 +1853,33 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 503, "medigun bullet resist passive", "medigun_bullet_resist_passive" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MedigunBulletResistPassive" ),
 	SAttributeDefinitionInfo( 504, "medigun blast resist passive", "medigun_blast_resist_passive" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MedigunBlastResistPassive" ),
 	SAttributeDefinitionInfo( 505, "medigun fire resist passive", "medigun_fire_resist_passive" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MedigunFireResistPassive" ),
 	SAttributeDefinitionInfo( 506, "medigun bullet resist deployed", "medigun_bullet_resist_deployed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MedigunBulletResistDeployed" ),
 	SAttributeDefinitionInfo( 507, "medigun blast resist deployed", "medigun_blast_resist_deployed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MedigunBlastResistDeployed" ),
 	SAttributeDefinitionInfo( 508, "medigun fire resist deployed", "medigun_fire_resist_deployed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MedigunFireResistDeployed" ),
 	SAttributeDefinitionInfo( 509, "medigun crit bullet percent bar deplete", "medigun_crit_bullet_percent_bar_deplete" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1775,7 +1935,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 524, "increased jump height from weapon", "mod_jump_height_from_weapon" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_JumpHeightBonus" ),
+		.Description( "#Attrib_JumpHeightBonus" )
+		.WeaponData( "IncreasedJumpHeightFromWeapon" ),
 	SAttributeDefinitionInfo( 526, "healing received", "mult_healing_received" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_HealingReceivedBonus" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_HealingReceivedPenalty" } ),
@@ -1783,7 +1944,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AfterburnImmunity" ),
+		.Description( "#Attrib_AfterburnImmunity" )
+		.WeaponData( "AfterburnImmunity" ),
 	SAttributeDefinitionInfo( 532, "hype decays over time", "hype_decays_over_time" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -1803,7 +1965,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_DamageForceIncrease" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "KnockbackTakenScaleHidden" ),
 	SAttributeDefinitionInfo( 536, "damage force increase text", "damage_force_reduction" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -1836,7 +1999,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Hidden(),
 	SAttributeDefinitionInfo( 547, "single wep deploy time", "mult_single_wep_deploy_time" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SingleWepDeployPenalty" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_SingleWepDeployBonus" } ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SingleWepDeployPenalty" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_SingleWepDeployBonus" } )
+		.WeaponData( "DeployTimeScale" ),
 	SAttributeDefinitionInfo( 548, "halloween reload time decreased", "hwn_mult_reload_time" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1853,7 +2017,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "SpecialTaunt" ),
 	SAttributeDefinitionInfo( 554, "revive", "revive" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1863,11 +2028,13 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Type( "string" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "TauntAttackName" ),
 	SAttributeDefinitionInfo( 557, "taunt attack time", "taunt_attack_time" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "TauntAttackTime" ),
 	SAttributeDefinitionInfo( 600, "taunt force move forward", "taunt_force_move_forward" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -1901,7 +2068,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 610, "increased air control", "mod_air_control" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AirControl" ),
+		.Description( "#Attrib_AirControl" )
+		.WeaponData( "IncreasedAirControl" ),
 	SAttributeDefinitionInfo( 613, "minicritboost on kill", "add_onkill_minicritboost_time" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1912,7 +2080,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_NoMetalFromDispensersWhileActive" ),
+		.Description( "#Attrib_NoMetalFromDispensersWhileActive" )
+		.WeaponData( "NoMetalFromDispensersWhileActive" ),
 	SAttributeDefinitionInfo( 615, "projectile entity name", "projectile_entity_name" )
 		.Type( "string" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
@@ -1939,7 +2108,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 621, "rocketjump attackrate bonus", "rocketjump_attackrate_bonus" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_RocketJumpAttackRateBonus" ),
+		.Description( "#Attrib_RocketJumpAttackRateBonus" )
+		.WeaponData( "RocketJumpAttackRateBonus" ),
 	SAttributeDefinitionInfo( 622, "is throwable chargeable", "is_throwable_chargeable" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -1964,7 +2134,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SniperCritNoScope" ),
+		.Description( "#Attrib_SniperCritNoScope" )
+		.WeaponData( "SniperCritNoScope" ),
 	SAttributeDefinitionInfo( 638, "axtinguisher properties", "axtinguisher_properties" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -1973,12 +2144,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 639, "full charge turn control", "charge_turn_control" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ChargeTurnControlFull" ),
+		.Description( "#Attrib_ChargeTurnControlFull" )
+		.WeaponData( "FullChargeTurnControl" ),
 	SAttributeDefinitionInfo( 640, "parachute attribute", "parachute_attribute" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "ParachuteAttribute" ),
 	SAttributeDefinitionInfo( 641, "taunt force weapon slot", "taunt_force_weapon_slot" )
 		.Type( "string" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
@@ -1988,7 +2161,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MiniRockets" ),
 	SAttributeDefinitionInfo( 643, "rocket jump damage reduction HIDDEN", "rocket_jump_dmg_reduction" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2002,7 +2176,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 645, "breadgloves properties", "breadgloves_properties" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "BreadGlovesProperties" ),
 	SAttributeDefinitionInfo( 646, "taunt turn speed", "taunt_turn_speed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2012,7 +2187,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_Sniper_FiresTracer" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "SniperFiresTracerHidden" ),
 	SAttributeDefinitionInfo( 651, "fire rate bonus with reduced health", "mult_postfiredelay_with_reduced_health" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2023,13 +2199,13 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Description( "#Attrib_stickybomb_fizzle_time" ),
 	SAttributeDefinitionInfo( 670, "stickybomb charge rate", "stickybomb_charge_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
-		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_stickybomb_charge_rate" ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_ChargeTimeMax_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_stickybomb_charge_rate" } ),
 	SAttributeDefinitionInfo( 671, "grenade no bounce", "grenade_no_bounce" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_grenade_no_bounce" ),
+		.Description( "#Attrib_grenade_no_bounce" )
+		.WeaponData( "GrenadeNoBounce" ),
 	SAttributeDefinitionInfo( 674, "class select override vcd", "class_select_override_vcd" )
 		.Type( "string" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
@@ -2040,17 +2216,20 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Type( "string" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "CustomProjectileModel" ),
 	SAttributeDefinitionInfo( 676, "lose demo charge on damage when charging", "lose_demo_charge_on_damage_when_charging" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_LoseDemoChargeOnDamageWhenCharging" ),
+		.Description( "#Attrib_LoseDemoChargeOnDamageWhenCharging" )
+		.WeaponData( "LoseDemoChargeOnDamageWhenCharging" ),
 	SAttributeDefinitionInfo( 681, "grenade no spin", "grenade_no_spin" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "GrenadeNoSpin" ),
 	SAttributeDefinitionInfo( 684, "grenade detonation damage penalty", "grenade_detonation_damage_penalty" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -2133,7 +2312,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "ForceWeaponSwitch" ),
 	SAttributeDefinitionInfo( 725, "set_item_texture_wear", "set_item_texture_wear" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Hidden()
@@ -2141,7 +2321,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 726, "cloak_consume_on_feign_death_activate", "cloak_consume_on_feign_death_activate" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_ConsumeCloakFeignDeath" ),
+		.Description( "#Attrib_ConsumeCloakFeignDeath" )
+		.WeaponData( "CloakConsumeOnFeignDeathActivate" ),
 	SAttributeDefinitionInfo( 727, "stickybomb_charge_damage_increase", "stickybomb_charge_damage_increase" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2170,7 +2351,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 735, "crit_vs_burning_FLARES_DISPLAY_ONLY", "crit_vs_burning_FLARES_DISPLAY_ONLY" )
 		.Format( ATTDESCFORM_VALUE_IS_OR )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritVsBurning" ),
+		.Description( "#Attrib_CritVsBurning" )
+		.WeaponData( "CritVsBurningFlaresDisplayOnly" ),
 	SAttributeDefinitionInfo( 736, "speed_boost_on_kill", "speed_boost_on_kill" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -2224,7 +2406,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 752, "is giger counter", "is_giger_counter" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "IsGigerCounter" ),
 	SAttributeDefinitionInfo( 777, "non economy", "non_economy" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
@@ -2233,20 +2416,24 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 778, "charge meter on hit", "charge_meter_on_hit" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_HitsRefillMeter" ),
+		.Description( "#Attrib_HitsRefillMeter" )
+		.WeaponData( "ChargeMeterOnHit" ),
 	SAttributeDefinitionInfo( 779, "minicrit_boost_when_charged", "minicrit_boost_when_charged" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MiniCritBoost_WhenCharged" ),
+		.Description( "#Attrib_MiniCritBoost_WhenCharged" )
+		.WeaponData( "MiniCritBoostWhenCharged" ),
 	SAttributeDefinitionInfo( 780, "minicrit_boost_charge_rate", "minicrit_boost_charge_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MiniCritBoost_ChargeRate" ),
+		.Description( "#Attrib_MiniCritBoost_ChargeRate" )
+		.WeaponData( "MiniCritBoostChargeRate" ),
 	SAttributeDefinitionInfo( 781, "is_a_sword", "is_a_sword" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Description( "#Attrib_IsASword" ),
+		.Description( "#Attrib_IsASword" )
+		.WeaponData( "IsASword" ),
 	SAttributeDefinitionInfo( 782, "ammo gives charge", "ammo_gives_charge" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -2256,11 +2443,13 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ExtinguishRestoresHealth" ),
+		.Description( "#Attrib_ExtinguishRestoresHealth" )
+		.WeaponData( "ExtinguishRestoresHealth" ),
 	SAttributeDefinitionInfo( 784, "extinguish reduces cooldown", "extinguish_reduces_cooldown" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ExtinguishReducesCooldown" ),
+		.Description( "#Attrib_ExtinguishReducesCooldown" )
+		.WeaponData( "ExtinguishReducesCooldown" ),
 	SAttributeDefinitionInfo( 785, "cannot giftwrap", "cannot_giftwrap" )
 		.Hidden()
 		.StoredAsInteger(),
@@ -2270,7 +2459,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 787, "fuse bonus", "fuse_mult" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_Fuse_Bonus" ),
+		.Description( "#Attrib_Fuse_Bonus" )
+		.WeaponData( "FuseTimeScale" ),
 	SAttributeDefinitionInfo( 788, "move speed bonus shield required", "mult_player_movespeed_shieldrequired" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2279,11 +2469,13 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 789, "damage bonus bullet vs sentry target", "mult_dmg_bullet_vs_sentry_target" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DamageBonusAgainstSentryTarget" ),
+		.Description( "#Attrib_DamageBonusAgainstSentryTarget" )
+		.WeaponData( "DamageBonusBulletVsSentryTarget" ),
 	SAttributeDefinitionInfo( 790, "mod teleporter cost", "mod_teleporter_cost" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_TeleporterBuildCost" ),
+		.Description( "#Attrib_TeleporterBuildCost" )
+		.WeaponData( "TeleporterCost" ),
 	SAttributeDefinitionInfo( 791, "damage blast push", "damage_blast_push" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2301,7 +2493,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_DmgTaken_From_Fire_ReducedActive" )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "DamageTakenFromFireReducedOnActive" ),
 	SAttributeDefinitionInfo( 795, "damage bonus vs burning", "mult_dmg_vs_burning" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2309,12 +2502,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 796, "min_viewmodel_offset", "min_viewmodel_offset" )
 		.Type( "string" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MinViewmodelOffset" ),
 	SAttributeDefinitionInfo( 797, "dmg pierces resists absorbs", "mod_pierce_resists_absorbs" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_PierceResists" ),
+		.Description( "#Attrib_PierceResists" )
+		.WeaponData( "DamagePiercesResistsAbsorbs" ),
 	SAttributeDefinitionInfo( 798, "energy buff dmg taken multiplier", "energy_buff_dmg_taken_multiplier" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -2322,15 +2517,18 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 799, "lose revenge crits on death DISPLAY ONLY", "lose_revenge_crits_on_death_DISPLAY_ONLY" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_LoseRevengeCritsOnDeath" ),
+		.Description( "#Attrib_LoseRevengeCritsOnDeath" )
+		.WeaponData( "LoseRevengeCritsOnDeathDisplayOnly" ),
 	SAttributeDefinitionInfo( 800, "patient overheal penalty", "mult_patient_overheal_penalty" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_PatientOverheal_Penalty" )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "PatientOverhealPenalty" ),
 	SAttributeDefinitionInfo( 801, "item_meter_charge_rate", "item_meter_charge_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "ItemMeterChargeRate" ),
 	SAttributeDefinitionInfo( 804, "mult_spread_scale_first_shot", "mult_spread_scale_first_shot" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Hidden(),
@@ -2357,23 +2555,27 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_NoCloakFromAmmo" ),
+		.Description( "#Attrib_NoCloakFromAmmo" )
+		.WeaponData( "CloakNoRegenFromItems" ),
 	SAttributeDefinitionInfo( 811, "ubercharge_preserved_on_spawn_max", "ubercharge_preserved_on_spawn_max" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_UberchargeSavedOnHit" )
-		.ArmoryDesc( "on_hit" ),
+		.ArmoryDesc( "on_hit" )
+		.WeaponData( "UberchargePreservedOnSpawnMax" ),
 	SAttributeDefinitionInfo( 812, "mod_air_control_blast_jump", "mod_air_control_blast_jump" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AirControlBlastJump" ),
+		.Description( "#Attrib_AirControlBlastJump" )
+		.WeaponData( "AirControlBlastJump" ),
 	SAttributeDefinitionInfo( 813, "spunup_push_force_immunity", "spunup_push_force_immunity" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_SpunUpPushForceResist" ),
 	SAttributeDefinitionInfo( 814, "mod_mark_attacker_for_death", "mod_mark_attacker_for_death" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Effect( ATTRIB_EFFECT_NEGATIVE ),
+		.Effect( ATTRIB_EFFECT_NEGATIVE )
+		.WeaponData( "MarkAttackerForDeath" ),
 	SAttributeDefinitionInfo( 815, "use_model_cache_icon", "use_model_cache_icon" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Hidden()
@@ -2386,7 +2588,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 817, "inspect_viewmodel_offset", "inspect_viewmodel_offset" )
 		.Type( "string" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "InspectViewmodelOffset" ),
 	SAttributeDefinitionInfo( 818, "is_passive_weapon", "is_passive_weapon" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -2482,7 +2685,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 845, "grenades1_resupply_denied", "grenades1_resupply_denied" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "Grenades1ResupplyDenied" ),
 	SAttributeDefinitionInfo( 846, "grenades2_resupply_denied", "grenades2_resupply_denied" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -2495,12 +2699,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_MeterResupplyDenied" ),
+		.Description( "#Attrib_MeterResupplyDenied" )
+		.WeaponData( "ItemMeterResupplyDenied" ),
 	SAttributeDefinitionInfo( 851, "mult_player_movespeed_active", "mult_player_movespeed_active" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
 		.Description( "#Attrib_MoveSpeed_Bonus" )
-		.ArmoryDesc( "on_active" ),
+		.ArmoryDesc( "on_active" )
+		.WeaponData( "MoveSpeedScaleWhileActive" ),
 	SAttributeDefinitionInfo( 852, "mult_dmgtaken_active", "mult_dmgtaken_active" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -2524,7 +2730,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 856, "item_meter_charge_type", "item_meter_charge_type" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "ItemMeterChargeType" ),
 	SAttributeDefinitionInfo( 859, "max_flame_reflection_count", "max_flame_reflection_count" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -2556,17 +2763,20 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_Dmg_Crit_Falloff" ),
+		.Description( "#Attrib_Dmg_Crit_Falloff" )
+		.WeaponData( "CritDamageFalloff" ),
 	SAttributeDefinitionInfo( 869, "crits_become_minicrits", "crits_become_minicrits" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_CritsBecomeMinicrits" ),
+		.Description( "#Attrib_CritsBecomeMinicrits" )
+		.WeaponData( "CritsBecomeMiniCrits" ),
 	SAttributeDefinitionInfo( 870, "falling_impact_radius_pushback", "falling_impact_radius_pushback" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ImpactPushback" ),
+		.Description( "#Attrib_ImpactPushback" )
+		.WeaponData( "FallingImpactRadiusPushback" ),
 	SAttributeDefinitionInfo( 871, "falling_impact_radius_stun", "falling_impact_radius_stun" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
@@ -2588,7 +2798,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 876, "lunchbox healing decreased", "lunchbox_healing_scale" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_LunchboxHealingDecreased" ),
+		.Description( "#Attrib_LunchboxHealingDecreased" )
+		.WeaponData( "LunchboxHealingDecreased" ),
 	SAttributeDefinitionInfo( 877, "speed_boost_on_hit_enemy", "speed_boost_on_hit_enemy" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2600,16 +2811,19 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 879, "item_meter_charge_type_3_DISPLAY_ONLY", "item_meter_charge_type_3_DISPLAY_ONLY" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MeterChargeType3" ),
+		.Description( "#Attrib_MeterChargeType3" )
+		.WeaponData( "ItemMeterChargeType3DisplayOnly" ),
 	SAttributeDefinitionInfo( 880, "repair health to metal ratio DISPLAY ONLY", "repair_health_to_metal_ratio_DISPLAY_ONLY" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_RepairHealthToMetalRatio" ),
+		.Description( "#Attrib_RepairHealthToMetalRatio" )
+		.WeaponData( "RepairHealthToMetalRatioDisplayOnly" ),
 	SAttributeDefinitionInfo( 881, "health drain medic", "add_health_regen" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
 		.Description( "#Attrib_HealthDrainMedic" )
-		.ArmoryDesc( "on_wearer" ),
+		.ArmoryDesc( "on_wearer" )
+		.WeaponData( "HealthDrain" ),
 	SAttributeDefinitionInfo( 1000, "CARD: damage bonus", "mult_dmg" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2714,12 +2928,14 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 2028, "is marketable", "is_marketable" )
 		.Hidden(),
 	SAttributeDefinitionInfo( 2029, "allowed in medieval mode", "allowed_in_medieval_mode" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "AllowedInMedievalMode" ),
 	SAttributeDefinitionInfo( 2030, "crit on hard hit", "crit_on_hard_hit" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "CritOnHardHit" ),
 	SAttributeDefinitionInfo( 2031, "series number", "series_number" )
 		.Hidden()
 		.AffectsMarketName(),
@@ -2728,7 +2944,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 2034, "kill refills meter", "kill_refills_meter" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_KillsRefillMeter" ),
+		.Description( "#Attrib_KillsRefillMeter" )
+		.WeaponData( "KillRefillsMeter" ),
 	SAttributeDefinitionInfo( 2043, "upgrade rate decrease", "upgrade_rate_mod" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
@@ -2743,7 +2960,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 2049, "gunslinger punch combo", "gunslinger_punch_combo" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_GunslingerPunchCombo" ),
+		.Description( "#Attrib_GunslingerPunchCombo" )
+		.WeaponData( "GunslingerPunchCombo" ),
 	SAttributeDefinitionInfo( 2051, "quest loaner id low", nullptr )
 		.Hidden()
 		.StoredAsInteger(),
@@ -2770,25 +2988,30 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Hidden(),
 	SAttributeDefinitionInfo( 2058, "meter_label", nullptr )
 		.Type( "string" )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "MeterLabel" ),
 	SAttributeDefinitionInfo( 2059, "item_meter_damage_for_full_charge", "item_meter_damage_for_full_charge" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
-		.Hidden(),
+		.Hidden()
+		.WeaponData( "ItemMeterDamageForFullCharge" ),
 	SAttributeDefinitionInfo( 2062, "airblast cost scale hidden", "mult_airblast_cost" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Hidden(),
 	SAttributeDefinitionInfo( 2063, "dragons fury positive properties", "dragons_fury_positive_properties" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#TF_Weapon_DragonsFury_PositiveDesc" ),
+		.Description( "#TF_Weapon_DragonsFury_PositiveDesc" )
+		.WeaponData( "DragonsFuryPositiveProperties" ),
 	SAttributeDefinitionInfo( 2064, "dragons fury negative properties", "dragons_fury_negative_properties" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#TF_Weapon_DragonsFury_NegativeDesc" ),
+		.Description( "#TF_Weapon_DragonsFury_NegativeDesc" )
+		.WeaponData( "DragonsFuryNegativeProperties" ),
 	SAttributeDefinitionInfo( 2065, "dragons fury neutral properties", "dragons_fury_neutral_properties" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Description( "#TF_Weapon_DragonsFury_NeutralDesc" ),
+		.Description( "#TF_Weapon_DragonsFury_NeutralDesc" )
+		.WeaponData( "DragonsFuryNeutralProperties" ),
 	SAttributeDefinitionInfo( 2066, "force center wrap", nullptr )
 		.Hidden(),
 	SAttributeDefinitionInfo( 2067, "attack_minicrits_and_consumes_burning", "attack_minicrits_and_consumes_burning" )
@@ -2815,162 +3038,199 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 4000, "sniper headshot delay", "add_sniper_headshot_delay" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SniperHeadshotDelay" ),
+		.Description( "#Attrib_SniperHeadshotDelay" )
+		.WeaponData( "HeadshotDelayBonus" ),
 	SAttributeDefinitionInfo( 4001, "crit damage penalty", "mult_crit_dmg" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_CritDamagePenalty" ),
+		.Description( "#Attrib_CritDamagePenalty" )
+		.WeaponData( "CritDamagePenalty" ),
 	SAttributeDefinitionInfo( 4002, "headshot slows target", "headshot_slow_duration" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_HeadshotSlowsTarget" ),
+		.Description( "#Attrib_HeadshotSlowsTarget" )
+		.WeaponData( "HeadshotSlowsTarget" ),
 	SAttributeDefinitionInfo( 4003, "wet immunity", "wet_immunity" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_WetImmunity" ),
+		.Description( "#Attrib_WetImmunity" )
+		.WeaponData( "WetImmunity" ),
 	SAttributeDefinitionInfo( 4004, "bleed immunity", "bleed_immunity" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BleedImmunity" ),
+		.Description( "#Attrib_BleedImmunity" )
+		.WeaponData( "BleedImmunity" ),
 	SAttributeDefinitionInfo( 4005, "dmg taken from melee reduced", "mult_dmgtaken_from_melee" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DmgTakenFromMeleeReduced" ),
+		.Description( "#Attrib_DmgTakenFromMeleeReduced" )
+		.WeaponData( "DamageTakenFromMeleeReduced" ),
 	SAttributeDefinitionInfo( 4006, "aiming flinch reduced", "mult_aiming_flinch" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AimingFlinchReduced" ),
+		.Description( "#Attrib_AimingFlinchReduced" )
+		.WeaponData( "AimingFlinchReduced" ),
 	SAttributeDefinitionInfo( 4007, "jar coating duration", "jar_coating_duration" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_JarCoatingDuration" ),
+		.Description( "#Attrib_JarCoatingDuration" )
+		.WeaponData( "JarCoatingDuration" ),
 	SAttributeDefinitionInfo( 4008, "dmg falloff reduced no rampup", "mult_dmg_distance_falloff" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DmgFalloffReducedNoRampup" ),
+		.Description( "#Attrib_DmgFalloffReducedNoRampup" )
+		.WeaponData( "DamageFalloffReducedNoRampup" ),
 	SAttributeDefinitionInfo( 4009, "building max level penalty", "add_building_max_level" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_BuildingMaxLevelPenalty" ),
+		.Description( "#Attrib_BuildingMaxLevelPenalty" )
+		.WeaponData( "BuildingMaxLevelPenalty" ),
 	SAttributeDefinitionInfo( 4010, "teleporter max level penalty", "add_teleporter_max_level" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_TeleporterMaxLevelPenalty" ),
+		.Description( "#Attrib_TeleporterMaxLevelPenalty" )
+		.WeaponData( "TeleporterMaxLevelPenalty" ),
 	SAttributeDefinitionInfo( 4011, "redeploy time decreased", "mult_redeploy_time" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_RedeployTimeDecreased" ),
+		.Description( "#Attrib_RedeployTimeDecreased" )
+		.WeaponData( "RedeployTimeDecreased" ),
 	SAttributeDefinitionInfo( 4012, "teleporter health penalty", "mult_teleporter_health" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_TeleporterHealthPenalty" ),
+		.Description( "#Attrib_TeleporterHealthPenalty" )
+		.WeaponData( "TeleporterHealthPenalty" ),
 	SAttributeDefinitionInfo( 4013, "teleporter recharge time decreased", "mult_teleporter_recharge_rate" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_TeleporterRechargeTimeDecreased" ),
+		.Description( "#Attrib_TeleporterRechargeTimeDecreased" )
+		.WeaponData( "TeleporterRechargeTimeDecreased" ),
 	SAttributeDefinitionInfo( 4014, "heal on backstab kill", "heal_on_backstab_kill" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_HealOnBackstabKill" ),
+		.Description( "#Attrib_HealOnBackstabKill" )
+		.WeaponData( "HealOnBackstabKill" ),
 	SAttributeDefinitionInfo( 4015, "backstab angle widened", "add_backstab_cos" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BackstabAngleWidened" ),
+		.Description( "#Attrib_BackstabAngleWidened" )
+		.WeaponData( "BackstabAngleWidened" ),
 	SAttributeDefinitionInfo( 4016, "no cloak damage resistance", "cloak_no_damage_resistance" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_NoCloakDamageResistance" ),
+		.Description( "#Attrib_NoCloakDamageResistance" )
+		.WeaponData( "NoCloakDamageResistance" ),
 	SAttributeDefinitionInfo( 4017, "no disguise while cloaked", "disguise_blocked_while_cloaked" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_NoDisguiseWhileCloaked" ),
+		.Description( "#Attrib_NoDisguiseWhileCloaked" )
+		.WeaponData( "NoDisguiseWhileCloaked" ),
 	SAttributeDefinitionInfo( 4018, "speed boost on backstab kill", "speed_boost_on_backstab_kill" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SpeedBoostOnBackstabKill" ),
+		.Description( "#Attrib_SpeedBoostOnBackstabKill" )
+		.WeaponData( "SpeedBoostOnBackstabKill" ),
 	SAttributeDefinitionInfo( 4019, "cloak flicker on any damage", "cloak_flicker_on_damage" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_CloakFlickerOnDamage" ),
+		.Description( "#Attrib_CloakFlickerOnDamage" )
+		.WeaponData( "CloakFlickerOnAnyDamage" ),
 	SAttributeDefinitionInfo( 4020, "reload while cloaked", "cloak_silent_reload" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ReloadWhileCloaked" ),
+		.Description( "#Attrib_ReloadWhileCloaked" )
+		.WeaponData( "ReloadWhileCloaked" ),
 	SAttributeDefinitionInfo( 4021, "no cloak damage flicker", "cloak_no_damage_flicker" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_NoCloakDamageFlicker" ),
+		.Description( "#Attrib_NoCloakDamageFlicker" )
+		.WeaponData( "NoCloakDamageFlicker" ),
 	SAttributeDefinitionInfo( 4022, "sapper spy damage vulnerability", "mult_sapper_spy_damage_taken" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_SapperSpyDamageVulnerability" ),
+		.Description( "#Attrib_SapperSpyDamageVulnerability" )
+		.WeaponData( "SapperSpyDamageVulnerability" ),
 	SAttributeDefinitionInfo( 4023, "cloak blink time penalty", "cloak_blink_time_penalty" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_CloakBlinkTimePenalty" ),
+		.Description( "#Attrib_CloakBlinkTimePenalty" )
+		.WeaponData( "CloakBlinkTimePenalty" ),
 	SAttributeDefinitionInfo( 4024, "quiet unstealth", "set_quiet_unstealth" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_QuietUnstealth" ),
+		.Description( "#Attrib_QuietUnstealth" )
+		.WeaponData( "QuietUnstealth" ),
 	SAttributeDefinitionInfo( 4026, "melee attack delay", "mult_melee_smack_delay" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MeleeAttackDelayIncreased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_MeleeAttackDelayDecreased" } ),
 	SAttributeDefinitionInfo( 4027, "move speed bonus while active", "add_player_movespeed_active" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MoveSpeedBonusWhileActive" ),
+		.Description( "#Attrib_MoveSpeedBonusWhileActive" )
+		.WeaponData( "MoveSpeedBonusWhileActive" ),
 	SAttributeDefinitionInfo( 4028, "spun up move speed", "add_player_aiming_movespeed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_SpunUpMoveSpeedBonus" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SpunUpMoveSpeedPenalty" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_SpunUpMoveSpeedBonus" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_SpunUpMoveSpeedPenalty" } )
+		.WeaponData( "SpunUpMoveSpeed" ),
 	SAttributeDefinitionInfo( 4030, "minigun spindown time", "mult_minigun_spindown_time" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MinigunSpindownTimeIncreased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_MinigunSpindownTimeDecreased" } ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MinigunSpindownTimeIncreased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_MinigunSpindownTimeDecreased" } )
+		.WeaponData( "SpinDownTimeScale" )
+		.ComparedWithinItemClass(),
 	SAttributeDefinitionInfo( 4032, "crit on consecutive hit", "crit_on_consecutive_hit" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritOnConsecutiveHit" ),
+		.Description( "#Attrib_CritOnConsecutiveHit" )
+		.WeaponData( "CritOnConsecutiveHit" ),
 	SAttributeDefinitionInfo( 4033, "health gain penalty", "mult_health_gain" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_HealthGainPenalty" ),
+		.Description( "#Attrib_HealthGainPenalty" )
+		.WeaponData( "HealthGainPenalty" ),
 	SAttributeDefinitionInfo( 4034, "slow self on holster", "slow_self_on_holster" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_SlowSelfOnHolster" ),
+		.Description( "#Attrib_SlowSelfOnHolster" )
+		.WeaponData( "SlowSelfOnHolster" ),
 	SAttributeDefinitionInfo( 4035, "minigun afterburn per bullet", "minigun_afterburn_per_bullet" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MinigunAfterburnPerBullet" ),
+		.Description( "#Attrib_MinigunAfterburnPerBullet" )
+		.WeaponData( "MinigunAfterburnPerBullet" ),
 	SAttributeDefinitionInfo( 4036, "blast dmg to self", "blast_dmg_to_self" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_BlastDamageToSelf_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_BlastDamageToSelfDecreased" } ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_BlastDamageToSelf_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_BlastDamageToSelfDecreased" } )
+		.WeaponData( "BlastDamageToSelf" ),
 	SAttributeDefinitionInfo( 4037, "sticky arm on surface only", "sticky_arm_on_surface_only" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_StickyArmOnSurfaceOnly" ),
+		.Description( "#Attrib_StickyArmOnSurfaceOnly" )
+		.WeaponData( "StickyArmOnSurfaceOnly" ),
 	SAttributeDefinitionInfo( 4038, "stickybomb no charge", "stickybomb_no_charge" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_StickybombNoCharge" ),
+		.Description( "#Attrib_StickybombNoCharge" )
+		.WeaponData( "StickybombNoCharge" ),
 	SAttributeDefinitionInfo( 4039, "grenade explode on world contact", "grenade_explode_on_world_contact" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_GrenadeExplodeOnWorldContact" ),
+		.Description( "#Attrib_GrenadeExplodeOnWorldContact" )
+		.WeaponData( "GrenadeExplodeOnWorldContact" ),
 	SAttributeDefinitionInfo( 4040, "initial reload time decreased", "mult_reload_time_start" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -2978,125 +3238,151 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 4041, "max health per head", "decapitation_health_bonus" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MaxHealthPerHead" ),
+		.Description( "#Attrib_MaxHealthPerHead" )
+		.WeaponData( "MaxHealthPerHead" ),
 	SAttributeDefinitionInfo( 4042, "move speed per head", "decapitation_move_speed_bonus" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MoveSpeedPerHead" ),
+		.Description( "#Attrib_MoveSpeedPerHead" )
+		.WeaponData( "MoveSpeedPerHead" ),
 	SAttributeDefinitionInfo( 4043, "move speed additive", "add_player_movespeed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
-		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_MoveSpeedBonusAdditive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MoveSpeedPenaltyAdditive" } ),
+		.Display( { ATTRIB_EFFECT_POSITIVE, "#Attrib_MoveSpeedBonusAdditive" }, { ATTRIB_EFFECT_NEGATIVE, "#Attrib_MoveSpeedPenaltyAdditive" } )
+		.WeaponData( "MoveSpeedBonus" ),
 	SAttributeDefinitionInfo( 4044, "explosive recharge time", "stickbomb_recharge_time" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_ExplosiveRechargeTime" ),
+		.Description( "#Attrib_ExplosiveRechargeTime" )
+		.WeaponData( "ExplosiveRechargeTime" ),
 	SAttributeDefinitionInfo( 4045, "damage penalty while explosive unready", "mult_dmg_stickbomb_unready" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_DmgPenaltyExplosiveUnready" ),
+		.Description( "#Attrib_DmgPenaltyExplosiveUnready" )
+		.WeaponData( "DamagePenaltyWhileExplosiveUnready" ),
 	SAttributeDefinitionInfo( 4046, "splash damage penalty", "mult_dmg_splash_indirect" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_SplashDamagePenalty" ),
+		.Description( "#Attrib_SplashDamagePenalty" )
+		.WeaponData( "SplashDamageScale" ),
 	SAttributeDefinitionInfo( 4047, "flame cooldown time increased", "mult_flame_cooldown_time" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
-		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_FlameCooldownTimeIncreased" ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_FlameCooldownTimeIncreased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_FlameCooldownTime_Decreased" } ),
 	SAttributeDefinitionInfo( 4048, "melee range increased", "melee_range_multiplier" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MeleeRangeMultiplier" ),
+		.Description( "#Attrib_MeleeRangeMultiplier" )
+		.WeaponData( "MeleeRangeIncreased" ),
 	SAttributeDefinitionInfo( 4049, "dmg penalty vs non wet players", "mult_dmg_vs_not_wet" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_DmgPenaltyVsNonWet" ),
+		.Description( "#Attrib_DmgPenaltyVsNonWet" )
+		.WeaponData( "DamagePenaltyVsNonWetPlayers" ),
 	SAttributeDefinitionInfo( 4050, "dmg penalty vs sappers", "mult_dmg_vs_sappers" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_DmgPenaltyVsSappers" ),
+		.Description( "#Attrib_DmgPenaltyVsSappers" )
+		.WeaponData( "DamagePenaltyVsSappers" ),
 	SAttributeDefinitionInfo( 4051, "crit vs connected players", "crit_vs_healing_connected" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritVsHealConnected" ),
+		.Description( "#Attrib_CritVsHealConnected" )
+		.WeaponData( "CritVsConnectedPlayers" ),
 	SAttributeDefinitionInfo( 4052, "dmg penalty vs burning", "mult_melee_dmg_vs_burning" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_DmgPenaltyVsBurning" ),
+		.Description( "#Attrib_DmgPenaltyVsBurning" )
+		.WeaponData( "DamagePenaltyVsBurning" ),
 	SAttributeDefinitionInfo( 4053, "extinguish burning on hit", "extinguish_burning_on_hit" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_ExtinguishBurningOnHit" ),
+		.Description( "#Attrib_ExtinguishBurningOnHit" )
+		.WeaponData( "ExtinguishBurningOnHit" ),
 	SAttributeDefinitionInfo( 4054, "slow enemy on hit duration", "slow_enemy_on_hit_duration" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SlowEnemyOnHitDuration" ),
+		.Description( "#Attrib_SlowEnemyOnHitDuration" )
+		.WeaponData( "SlowEnemyOnHitDuration" ),
 	SAttributeDefinitionInfo( 4055, "explosion destroys stickybombs", "explosion_destroys_stickybombs" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ExplosionDestroysStickybombs" ),
+		.Description( "#Attrib_ExplosionDestroysStickybombs" )
+		.WeaponData( "ExplosionDestroysStickybombs" ),
 	SAttributeDefinitionInfo( 4056, "airblast refire time decreased", "mult_airblast_refire_time" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
-		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_AirblastRefireTimeDecreased" ),
+		.Display( { ATTRIB_EFFECT_NEGATIVE, "#Attrib_AirblastRefireTime_Increased" }, { ATTRIB_EFFECT_POSITIVE, "#Attrib_AirblastRefireTimeDecreased" } ),
 	SAttributeDefinitionInfo( 4057, "airblast cannot reflect projectiles", "airblast_deflect_projectiles_disabled" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_AirblastCannotReflect" ),
+		.Description( "#Attrib_AirblastCannotReflect" )
+		.WeaponData( "AirblastCannotReflectProjectiles" ),
 	SAttributeDefinitionInfo( 4058, "heal on hit flat", "add_onhit_addhealth_flat" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_HealOnHitFlat" ),
+		.Description( "#Attrib_HealOnHitFlat" )
+		.WeaponData( "HealOnHitFlat" ),
 	SAttributeDefinitionInfo( 4059, "mod mini-crit airborne any", "mini_crit_airborne_any" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MiniCritAirborneAny" ),
+		.Description( "#Attrib_MiniCritAirborneAny" )
+		.WeaponData( "MiniCritAirborneAny" ),
 	SAttributeDefinitionInfo( 4060, "dmg falloff reduced", "mult_dmg_long_range_falloff" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DmgFalloffReduced" ),
+		.Description( "#Attrib_DmgFalloffReduced" )
+		.WeaponData( "DamageFalloffReduced" ),
 	SAttributeDefinitionInfo( 4061, "nonrocketjump attackrate penalty", "mul_nonrocketjump_attackrate" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_NonRocketJumpAttackRatePenalty" ),
+		.Description( "#Attrib_NonRocketJumpAttackRatePenalty" )
+		.WeaponData( "NonRocketJumpAttackRatePenalty" ),
 	SAttributeDefinitionInfo( 4062, "fall damage reduced", "mult_dmgtaken_from_fall" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_FallDamageReduced" ),
+		.Description( "#Attrib_FallDamageReduced" )
+		.WeaponData( "FallDamageReduced" ),
 	SAttributeDefinitionInfo( 4063, "consecutive reload time decreased", "mult_reload_time_consecutive" )
 		.Format( ATTDESCFORM_VALUE_IS_INVERTED_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_ConsecutiveReloadTimeDecreased" ),
+		.Description( "#Attrib_ConsecutiveReloadTimeDecreased" )
+		.WeaponData( "ConsecutiveReloadTimeScale" )
+		.ComparedWithinItemClass(),
 	SAttributeDefinitionInfo( 4064, "minicrit vs low health", "minicrit_vs_health_fraction" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_MiniCritVsLowHealth" ),
+		.Description( "#Attrib_MiniCritVsLowHealth" )
+		.WeaponData( "MiniCritVsLowHealth" ),
 	SAttributeDefinitionInfo( 4065, "crit vs low health", "crit_vs_health_fraction" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_CritVsLowHealth" ),
+		.Description( "#Attrib_CritVsLowHealth" )
+		.WeaponData( "CritVsLowHealth" ),
 	SAttributeDefinitionInfo( 4066, "dmg bonus while blast jumping", "mult_dmg_blastjumping" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DmgBonusBlastJumping" ),
+		.Description( "#Attrib_DmgBonusBlastJumping" )
+		.WeaponData( "DamageBonusWhileBlastJumping" ),
 	SAttributeDefinitionInfo( 4067, "dmg penalty while not blast jumping", "mult_dmg_not_blastjumping" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_DmgPenaltyNotBlastJumping" ),
+		.Description( "#Attrib_DmgPenaltyNotBlastJumping" )
+		.WeaponData( "DamagePenaltyWhileNotBlastJumping" ),
 	SAttributeDefinitionInfo( 4069, "scattergun has self knockback", "set_scattergun_self_knockback" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_NEUTRAL )
-		.Description( "#Attrib_ScattergunSelfKnockback" ),
+		.Description( "#Attrib_ScattergunSelfKnockback" )
+		.WeaponData( "ScattergunHasSelfKnockback" ),
 	SAttributeDefinitionInfo( 4070, "air jump slows wearer", "air_dash_slow_duration" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_NEGATIVE )
-		.Description( "#Attrib_AirJumpSlow" ),
+		.Description( "#Attrib_AirJumpSlow" )
+		.WeaponData( "AirJumpSlowsWearer" ),
 	SAttributeDefinitionInfo( 4071, "air jump height increased", "mult_air_dash_height" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
@@ -3105,31 +3391,38 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BackattackMinicrits" ),
+		.Description( "#Attrib_BackattackMinicrits" )
+		.WeaponData( "BackAttackMiniCrits" ),
 	SAttributeDefinitionInfo( 4073, "pellet hits slow target", "pellet_hit_slow_duration" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_PelletHitSlow" ),
+		.Description( "#Attrib_PelletHitSlow" )
+		.WeaponData( "PelletHitsSlowTarget" ),
 	SAttributeDefinitionInfo( 4074, "move speed bonus flag carrier", "add_flag_carrier_movespeed" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_FlagCarrierMoveSpeed" ),
+		.Description( "#Attrib_FlagCarrierMoveSpeed" )
+		.WeaponData( "MoveSpeedBonusFlagCarrier" ),
 	SAttributeDefinitionInfo( 4075, "pd deposit speed increased", "mult_pd_deposit_speed" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_PDDepositSpeed" ),
+		.Description( "#Attrib_PDDepositSpeed" )
+		.WeaponData( "PlayerDestructionDepositSpeed" ),
 	SAttributeDefinitionInfo( 4076, "bat launches fireballs DISPLAY ONLY", "desc_bat_launches_fireballs" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BatLaunchesFireballs" ),
+		.Description( "#Attrib_BatLaunchesFireballs" )
+		.WeaponData( "BatLaunchesFireballsDisplayOnly" ),
 	SAttributeDefinitionInfo( 4077, "bat launches snacks DISPLAY ONLY", "desc_bat_launches_snacks" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_BatLaunchesSnacks" ),
+		.Description( "#Attrib_BatLaunchesSnacks" )
+		.WeaponData( "BatLaunchesSnacksDisplayOnly" ),
 	SAttributeDefinitionInfo( 4079, "dmg bonus with reduced health", "mult_dmg_with_reduced_health" )
 		.Format( ATTDESCFORM_VALUE_IS_PERCENTAGE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_DmgBonusWithReducedHealth" ),
+		.Description( "#Attrib_DmgBonusWithReducedHealth" )
+		.WeaponData( "DamageBonusWithReducedHealth" ),
 	SAttributeDefinitionInfo( 4080, "clip size additive", "add_clipsize" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
@@ -3138,7 +3431,8 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_BOOL )
 		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.Description( "#Attrib_SniperKeepsZoomAfterShot" ),
+		.Description( "#Attrib_SniperKeepsZoomAfterShot" )
+		.WeaponData( "SniperKeepsZoomAfterShot" ),
 };
 
 const int g_nAttributeDefinitionCount = ARRAYSIZE( g_AttributeDefinitions );

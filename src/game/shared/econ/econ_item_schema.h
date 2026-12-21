@@ -94,6 +94,10 @@ struct static_attrib_t
 	// the attribute holds no value.
 	[[nodiscard]] EStaticAttribParseResult ParseFromKV_SingleLine( const char *pszContext, KeyValues *pKVAttribute, CUtlString *pError, bool bAllowAlias = true );
 
+	// Parses the value of an attribute that content names in some other way, as pszName. The
+	// same goes for the result.
+	[[nodiscard]] EStaticAttribParseResult ParseValue( const char *pszContext, const char *pszName, const class CEconItemAttributeDefinition *pAttrDef, const char *pszValue, CUtlString *pError );
+
 	// Data access helpers.
 	const class CEconItemAttributeDefinition *GetAttributeDefinition() const;
 	const class ISchemaAttributeType *GetAttributeType() const;
@@ -279,6 +283,13 @@ struct SAttributeDefinitionInfo
 	constexpr SAttributeDefinitionInfo ArmoryDesc( const char *pszArmoryDesc ) const			{ SAttributeDefinitionInfo info = *this; info.m_pszArmoryDesc = pszArmoryDesc; return info; }
 	constexpr SAttributeDefinitionInfo ItemDefinitionTag( const char *pszTag ) const			{ SAttributeDefinitionInfo info = *this; info.m_pszItemDefinitionTag = pszTag; return info; }
 
+	// The key that gives a weapon this attribute in its "weapon_data"
+	constexpr SAttributeDefinitionInfo WeaponData( const char *pszKey ) const					{ SAttributeDefinitionInfo info = *this; info.m_pszWeaponDataKey = pszKey; return info; }
+
+	// The value is relative to something items of an item class share, like the length of an
+	// animation, so it says nothing about how items of different ones compare
+	constexpr SAttributeDefinitionInfo ComparedWithinItemClass() const							{ SAttributeDefinitionInfo info = *this; info.m_bComparedWithinItemClass = true; return info; }
+
 	attrib_definition_index_t	m_nDefIndex;
 	const char					*m_pszName;
 	const char					*m_pszAttributeClass;
@@ -303,6 +314,8 @@ struct SAttributeDefinitionInfo
 	int							m_iUserGenerationType = 0;
 	const char					*m_pszArmoryDesc = nullptr;
 	const char					*m_pszItemDefinitionTag = nullptr;
+	const char					*m_pszWeaponDataKey = nullptr;
+	bool						m_bComparedWithinItemClass = false;
 };
 
 // The game's attribute definitions, in index order. Defined by the game, such as in
@@ -357,6 +370,14 @@ public:
 
 	// How to show the given value, or nullptr if the value has no description line
 	const SAttributeValueDisplay *GetValueDisplay( attrib_value_t value ) const;
+
+	// Are values above and below a threshold shown differently? Then a difference between two
+	// values can be shown like a value.
+	bool		HasValueDisplay( void ) const				{ return m_bValueDisplay; }
+
+	// The key that gives a weapon this attribute in its "weapon_data", or nullptr
+	const char	*GetWeaponDataKey( void ) const				{ return m_pszWeaponDataKey; }
+	bool		IsComparedWithinItemClass( void ) const		{ return m_bComparedWithinItemClass; }
 	attrib_effect_types_t GetEffectType( attrib_value_t value ) const;
 
 	const class ISchemaAttributeType *GetAttributeType( void ) const { return m_pAttrType; }
@@ -462,7 +483,10 @@ private:
 	// Do item definitions with this attribute specified automatically get an additional tag applied?
 	econ_tag_handle_t	m_ItemDefinitionTag;
 
-	mutable string_t	m_iszAttributeClass;	// Same as the above, but used for fast lookup when applying attributes.
+	const char	*m_pszWeaponDataKey;
+	bool		m_bComparedWithinItemClass;
+
+	mutable string_t	m_iszAttributeClass;	// Same as m_pszAttributeClass, but used for fast lookup when applying attributes.
 };
 
 
@@ -1969,6 +1993,9 @@ public:
 	const CEconItemAttributeDefinition *GetAttributeDefinitionByName( const char *pszDefName, bool bAllowAlias = true ) const;
 	// For names from outside the schema, such as maps and scripts: warns once per name that matches nothing
 	CEconItemAttributeDefinition *GetAttributeDefinitionByNameOrWarn( const char *pszDefName );
+
+	// The attribute a key of a weapon's "weapon_data" gives, or nullptr
+	const CEconItemAttributeDefinition *GetAttributeDefinitionByWeaponDataKey( const char *pszKey ) const;
 	
 	bool BCanGSCreateItems( uint32 unIP ) const;
 
@@ -2100,6 +2127,9 @@ private:
 	// Case-insensitive lookup of an old attribute name from the "attribute_aliases" section -> index into
 	// m_mapAttributes. Keeps content written for replaced definitions, such as TF2's MvM files, working.
 	CUtlDict< int >										m_dictAttributeAliases;
+
+	// Case-insensitive lookup of a "weapon_data" key -> index into m_mapAttributes
+	CUtlDict< int >										m_dictAttributesByWeaponDataKey;
 
 	// Names that matched no attribute definition or alias and have already been warned about
 	CUtlDict< bool >									m_dictWarnedAttributeNames;
