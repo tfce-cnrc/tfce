@@ -89,6 +89,7 @@ public:
 	void			FireAirBlast( int iAmmoPerShot );
 
 	float			GetSpinUpTime( void ) const;
+	int				GetAirBlastCost( void ) const;
 	bool	IsFiring( void ) const OVERRIDE { return m_iWeaponState == FT_STATE_FIRING; }
 	void			SetWeaponState( int nWeaponState );
 

@@ -3929,7 +3929,7 @@ void CTFGameRules::RadiusDamage( CTFRadiusDamageInfo &info )
 		auto *pWeapon = dynamic_cast<CTFWeaponBase *>(info.dmgInfo->GetWeapon());
 		if ( pWeapon )
 		{
-			float flBaseDamage = pWeapon->GetTFWpnData().GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_flDamage;
+			float flBaseDamage = pWeapon->GetTFWpnData().m_flRocketJumpDamage;
 			info.dmgInfo->SetDamage( flBaseDamage );
 			info.dmgInfo->CopyDamageToBaseDamage();
 			info.dmgInfo->SetDamagedOtherPlayers( iDamageEnemies );
@@ -17340,7 +17340,7 @@ bool CTFGameRules::CanUpgradeWithAttrib( CTFPlayer *pPlayer, int iWeaponSlot, at
 				if ( !( pPlayer->IsPlayerClass( TF_CLASS_HEAVYWEAPONS ) && iWeaponSlot == TF_WPN_TYPE_PRIMARY ) )
 				{
 					int iProjectile = pWeaponGun->GetWeaponProjectileType();
-					return ( iProjectile == TF_PROJECTILE_ARROW || iProjectile == TF_PROJECTILE_BULLET || iProjectile == TF_PROJECTILE_HEALING_BOLT || iProjectile == TF_PROJECTILE_FESTIVE_ARROW || iProjectile == TF_PROJECTILE_FESTIVE_HEALING_BOLT );
+					return ( iProjectile == TF_PROJECTILE_ARROW || iProjectile == TF_PROJECTILE_BUILDING_REPAIR_BOLT || iProjectile == TF_PROJECTILE_BULLET || iProjectile == TF_PROJECTILE_HEALING_BOLT || iProjectile == TF_PROJECTILE_FESTIVE_ARROW || iProjectile == TF_PROJECTILE_FESTIVE_HEALING_BOLT );
 				}
 			}
 

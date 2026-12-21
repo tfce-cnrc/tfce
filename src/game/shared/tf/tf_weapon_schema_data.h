@@ -8,6 +8,19 @@
 //			its "weapon_data" ("engineer" { ... }), applied over the rest for
 //			that class.
 //
+//			The block has two kinds of keys, besides those for models, sounds and
+//			the like:
+//
+//			Parameters are the weapon's own numbers, like "Damage". Which ones a
+//			weapon reads depends on its entity. See SWeaponParam.
+//
+//			Behaviors, like "CritVsBurningPlayers", give the weapon an attribute
+//			each. Their keys are the WeaponData() of the attribute definitions.
+//			They can't be in a class block, because attributes belong to the item.
+//
+//			Attributes that a weapon gets in game, like MvM upgrades, multiply its
+//			parameters and replace its behaviors of the same definition.
+//
 //=============================================================================
 
 #ifndef TF_WEAPON_SCHEMA_DATA_H
@@ -34,5 +47,8 @@ CTFWeaponInfo *TF_GetWeaponInfo( const CEconItemDefinition *pItemDef, int iClass
 // The definition index of a class's stock weapon in a loadout slot, for effects that look like
 // that weapon's without one, like a taunt's explosion. -1 if there's none.
 int TF_GetStockWeaponDefIndex( int iClass, int iLoadoutSlot );
+
+// Warns about what's wrong with the weapon data of an item definition, like unknown keys
+void TF_CheckWeaponData( const CEconItemDefinition *pItemDef );
 
 #endif // TF_WEAPON_SCHEMA_DATA_H

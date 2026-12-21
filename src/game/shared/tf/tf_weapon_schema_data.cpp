@@ -302,3 +302,109 @@ int TF_GetStockWeaponDefIndex( int iClass, int iLoadoutSlot )
 	CEconItemView *pItem = TFInventoryManager()->GetBaseItemForClass( iClass, iLoadoutSlot );
 	return ( pItem && pItem->IsValid() ) ? pItem->GetItemDefIndex() : -1;
 }
+
+//-----------------------------------------------------------------------------
+// Purpose: The parameters an entity reads
+//-----------------------------------------------------------------------------
+static void AddParamsOfEntity( const char *pszEntity, CUtlVector< const SWeaponParam * > &vecParams )
+{
+	auto *pWeaponInfo = static_cast< CTFWeaponInfo * >( CreateWeaponInfo( pszEntity ) );
+	pWeaponInfo->GetParams( vecParams );
+	delete pWeaponInfo;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Check the keys of weapon data, or of one of its class blocks
+//-----------------------------------------------------------------------------
+static void CheckWeaponDataKeys( const CEconItemDefinition *pItemDef, KeyValues *pData, int iClass )
+{
+	// Keys outside the class blocks can be for any entity the item becomes
+	CUtlVector< const SWeaponParam * > vecParams;
+	AddParamsOfEntity( GetWeaponEntity( pItemDef, iClass ), vecParams );
+	if ( iClass == TF_CLASS_UNDEFINED )
+	{
+		for ( int i = TF_FIRST_NORMAL_CLASS; i < TF_LAST_NORMAL_CLASS; ++i )
+		{
+			const char *pszEntity = GetWeaponEntity( pItemDef, i );
+			if ( V_stricmp( pszEntity, GetWeaponEntity( pItemDef, TF_CLASS_UNDEFINED ) ) )
+			{
+				AddParamsOfEntity( pszEntity, vecParams );
+			}
+		}
+	}
+
+	FOR_EACH_SUBKEY( pData, pKey )
+	{
+		const char *pszKey = pKey->GetName();
+		const int iBlockClass = iClass == TF_CLASS_UNDEFINED ? GetClassOfBlock( pKey ) : TF_CLASS_UNDEFINED;
+		if ( iBlockClass != TF_CLASS_UNDEFINED )
+		{
+			CheckWeaponDataKeys( pItemDef, pKey, iBlockClass );
+			continue;
+		}
+
+		if ( GetItemSchema()->GetAttributeDefinitionByWeaponDataKey( pszKey ) )
+		{
+			if ( iClass != TF_CLASS_UNDEFINED )
+			{
+				Warning( "%s: \"%s\" in weapon_data can't be in the \"%s\" block; not applied\n", pItemDef->GetDefinitionName(), pszKey, pData->GetName() );
+			}
+			continue;
+		}
+
+		bool bParam = false;
+		for ( const SWeaponParam *pParam : vecParams )
+		{
+			if ( V_stricmp( pszKey, pParam->m_pszKey ) )
+				continue;
+
+			bParam = true;
+			char *pszEnd = nullptr;
+			const char *pszValue = pKey->GetString();
+			strtod( pszValue, &pszEnd );
+			if ( pszEnd == pszValue || *pszEnd )
+			{
+				Warning( "%s: \"%s\" in weapon_data needs a number, not \"%s\"\n", pItemDef->GetDefinitionName(), pszKey, pszValue );
+			}
+			break;
+		}
+
+		if ( !bParam && !CTFWeaponInfo::IsOtherKey( pszKey ) )
+		{
+			Warning( "%s: Unknown key \"%s\" in weapon_data of a %s\n", pItemDef->GetDefinitionName(), pszKey, GetWeaponEntity( pItemDef, iClass ) );
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void TF_CheckWeaponData( const CEconItemDefinition *pItemDef )
+{
+	KeyValues *pWeaponData = FindItemWeaponData( pItemDef->GetDefinitionIndex() );
+	if ( !pWeaponData )
+		return;
+
+	CheckWeaponDataKeys( pItemDef, pWeaponData, TF_CLASS_UNDEFINED );
+
+	// War paints and the paint kit tools share these, and the loadout gives them too
+	static const char *s_StaticAttributes[] = { "paintkit_proto_def_index", "texture_wear_default", "has team color paintkit", "weapon_allow_inspect" };
+
+	KeyValues *pStaticAttributes = pItemDef->GetDefinitionKey( "static_attrs" );
+	if ( !pStaticAttributes )
+		return;
+
+	FOR_EACH_VALUE( pStaticAttributes, pAttribute )
+	{
+		bool bAllowed = false;
+		for ( const char *pszAttribute : s_StaticAttributes )
+		{
+			bAllowed = bAllowed || !V_stricmp( pAttribute->GetName(), pszAttribute );
+		}
+
+		if ( !bAllowed )
+		{
+			Warning( "%s: Static attribute \"%s\" belongs in weapon_data\n", pItemDef->GetDefinitionName(), pAttribute->GetName() );
+		}
+	}
+}

@@ -277,7 +277,8 @@ CTFBaseRocket *CTFBaseRocket::Create( CBaseEntity *pLauncher, const char *pszCla
 	Vector vecForward, vecRight, vecUp;
 	AngleVectors( vecAngles, &vecForward, &vecRight, &vecUp );
 
-	float flLaunchSpeed = TF_ROCKET_SPEED;
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( pLauncher );
+	float flLaunchSpeed = pWeapon ? pWeapon->GetTFWpnData().GetProjectileSpeed( TF_ROCKET_SPEED ) : TF_ROCKET_SPEED;
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pLauncher, flLaunchSpeed, mult_projectile_speed );
 
 	// Hack: This attribute represents a bucket of attributes - one of which is projectile speed.

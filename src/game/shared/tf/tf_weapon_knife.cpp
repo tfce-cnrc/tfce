@@ -375,7 +375,7 @@ float CTFKnife::GetMeleeDamage( CBaseEntity *pTarget, int* piDamageType, int* pi
 				// MvM: Cap damage against bots and check for a damage upgrade
 				float flBonusDmg = 1.f;
 				CALL_ATTRIB_HOOK_FLOAT( flBonusDmg, mult_dmg );
-				flBaseDamage = 250.f * flBonusDmg; 
+				flBaseDamage = GetWeaponInfo< CTFKnifeInfo >().m_flMiniBossBackstabDamage * flBonusDmg;
 
 				// Minibosses:  Adjust damage when backstabbing based on level of armor piercing
 				// Base amount is 25% of normal damage.  Each level adds 25% to a cap of 125%.

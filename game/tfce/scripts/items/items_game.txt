@@ -772,6 +772,7 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"DontDrop"	"1"
 				"Damage"	"65"
+				"NotCompared"	"Damage TimeFireDelay"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
 				"primary_ammo"	"None"
@@ -891,6 +892,7 @@
 				"clip_size"	"4"
 				"default_clip"	"4"
 				"ProjectileType"	"projectile_cannonball"
+				"ProjectileSpeed"	"1200"
 				"bucket"	"0"
 				"bucket_position"	"0"
 				"ExplosionSound"	"Weapon_LooseCannon.Explode"
@@ -1015,11 +1017,14 @@
 				"WeaponType"	"item1"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"5"
+				"ShownDamage"	"60"
+				"NotCompared"	"TimeFireDelay"
 				"DamageRadius"	"200"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
 				"HasTeamSkins_Viewmodel"	"1"
 				"ProjectileType"	"projectile_cleaver"
+				"ProjectileSpeed"	"7000"
 				"primary_ammo"	"TF_AMMO_GRENADES2"
 				"secondary_ammo"	"None"
 				"clip_size"	"-1"
@@ -1223,6 +1228,7 @@
 				"clip_size"	"1"
 				"default_clip"	"1"
 				"ProjectileType"	"projectile_healing_bolt"
+				"ProjectileSpeed"	"2400"
 				"HasTeamSkins_Viewmodel"	"1"
 				"secondary_ammo"	"None"
 				"bucket"	"0"
@@ -1277,6 +1283,7 @@
 				"WeaponType"	"primary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"6"
+				"ShownDamage"	"60"
 				"Range"	"8192"
 				"BulletsPerShot"	"10"
 				"Spread"	"0.0675"
@@ -1290,6 +1297,7 @@
 				"clip_size"	"6"
 				"default_clip"	"6"
 				"ProjectileType"	"projectile_energy_ring"
+				"ProjectileSpeed"	"1800"
 				"AmmoPerShot"	"1"
 				"HasTeamSkins_Viewmodel"	"1"
 				"bucket"	"0"
@@ -1402,6 +1410,7 @@
 				"Damage"	"90"
 				"TimeFireDelay"	"1.05"
 				"SmackDelay"	"0.3"
+				"Secondary_SmackDelay"	"0.2"
 				"TimeIdle"	"5.0"
 				"primary_ammo"	"None"
 				"secondary_ammo"	"None"
@@ -1455,6 +1464,12 @@
 				"WeaponType"	"primary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"170"
+				"DamagePerTick"	"13"
+				"AmmoPerSecond"	"14"
+				"FlameCooldownTime"	"0.2"
+				"AirblastCost"	"40"
+				"AirblastRefireTime"	"1.1"
+				"AirblastToFireTime"	"0.7"
 				"Range"	"0"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
@@ -1524,6 +1539,7 @@
 				"Spread"	"0.0"
 				"TimeFireDelay"	"2.0"
 				"ProjectileType"	"projectile_flare"
+				"ProjectileSpeed"	"2000"
 				"HasTeamSkins_Viewmodel"	"1"
 				"UseRapidFireCrits"	"1"
 				"HasTeamSkins_Worldmodel"	"1"
@@ -1592,6 +1608,7 @@
 				"Spread"	"0.0"
 				"TimeFireDelay"	"2.0"
 				"ProjectileType"	"projectile_flare"
+				"ProjectileSpeed"	"2000"
 				"HasTeamSkins_Viewmodel"	"1"
 				"UseRapidFireCrits"	"1"
 				"HasTeamSkins_Worldmodel"	"1"
@@ -1656,6 +1673,7 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"AutoSwitchTo"	"0"
 				"Damage"	"10"
+				"NotCompared"	"Damage TimeFireDelay"
 				"Range"	"0"
 				"Spread"	"0.0"
 				"PunchAngle"	"0.0"
@@ -1736,6 +1754,7 @@
 				"clip_size"	"4"
 				"default_clip"	"4"
 				"ProjectileType"	"projectile_pipe"
+				"ProjectileSpeed"	"1200"
 				"bucket"	"0"
 				"bucket_position"	"0"
 				"ExplosionSound"	"Weapon_Grenade_Pipebomb.Explode"
@@ -1908,11 +1927,13 @@
 				"WeaponType"	"item1"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"5"
+				"NotCompared"	"Damage TimeFireDelay"
 				"DamageRadius"	"200"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
 				"HasTeamSkins_Viewmodel"	"1"
 				"ProjectileType"	"projectile_jar"
+				"ProjectileSpeed"	"1000"
 				"primary_ammo"	"TF_AMMO_GRENADES1"
 				"secondary_ammo"	"None"
 				"clip_size"	"-1"
@@ -1968,6 +1989,7 @@
 				"weight"	"5"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"5"
+				"NotCompared"	"Damage TimeFireDelay"
 				"DamageRadius"	"200"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
@@ -2026,11 +2048,13 @@
 				"WeaponType"	"item1"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"5"
+				"NotCompared"	"Damage TimeFireDelay"
 				"DamageRadius"	"200"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
 				"HasTeamSkins_Viewmodel"	"1"
 				"ProjectileType"	"projectile_jar_milk"
+				"ProjectileSpeed"	"1000"
 				"primary_ammo"	"TF_AMMO_GRENADES2"
 				"secondary_ammo"	"None"
 				"clip_size"	"-1"
@@ -2143,6 +2167,7 @@
 				"WeaponType"	"melee"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"40"
+				"MiniBossBackstabDamage"	"250"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
 				"HasTeamSkins_Viewmodel"	"1"
@@ -2200,6 +2225,7 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"MeleeWeapon"	"1"
 				"Damage"	"4"
+				"NotCompared"	"Damage TimeFireDelay BulletsPerShot Spread"
 				"Range"	"8192"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
@@ -2366,6 +2392,7 @@
 				"WeaponType"	"secondary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"7"
+				"NotCompared"	"Damage TimeFireDelay BulletsPerShot Spread"
 				"Range"	"256"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.04"
@@ -2423,7 +2450,8 @@
 				"weight"	"3"
 				"WeaponType"	"secondary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
-				"Damage"	"20"
+				"HealRate"	"20"
+				"UberchargeRate"	"1.0"
 				"Range"	"450"
 				"TimeFireDelay"	"0.5"
 				"TimeIdle"	"5.0"
@@ -2482,6 +2510,7 @@
 				"BulletsPerShot"	"4"
 				"Spread"	"0.08"
 				"TimeFireDelay"	"0.1"
+				"SpinUpTime"	"0.75"
 				"ProjectileType"	"projectile_bullet"
 				"BrassModel"	"models/weapons/shells/shell_minigun.mdl"
 				"UseRapidFireCrits"	"1"
@@ -2544,6 +2573,7 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"DontDrop"	"1"
 				"Damage"	"65"
+				"NotCompared"	"Damage TimeFireDelay"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
 				"primary_ammo"	"None"
@@ -2605,6 +2635,7 @@
 				"WeaponType"	"primary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"65"
+				"DamageRadius"	"160"
 				"Range"	"0"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
@@ -2618,6 +2649,7 @@
 				"clip_size"	"4"
 				"default_clip"	"4"
 				"ProjectileType"	"projectile_energy_ball"
+				"ProjectileSpeed"	"1100"
 				"HasTeamSkins_Viewmodel"	"1"
 				"secondary_ammo"	"None"
 				"bucket"	"0"
@@ -2908,6 +2940,11 @@
 				"clip_size"	"8"
 				"default_clip"	"8"
 				"ProjectileType"	"projectile_pipe_remote"
+				"ChargeTimeMax"	"3.0"
+				"ProjectileSpeedMin"	"900"
+				"ProjectileSpeedMax"	"2400"
+				"MaxPipebombs"	"8"
+				"StickyArmTime"	"0.8"
 				"bucket"	"1"
 				"bucket_position"	"0"
 				"ExplosionSound"	"Weapon_Grenade_Pipebomb.Explode"
@@ -3034,6 +3071,7 @@
 				"WeaponType"	"secondary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"6"
+				"ShownDamage"	"20"
 				"Range"	"8192"
 				"BulletsPerShot"	"10"
 				"Spread"	"0.0675"
@@ -3047,6 +3085,7 @@
 				"clip_size"	"6"
 				"default_clip"	"6"
 				"ProjectileType"	"projectile_energy_ring"
+				"ProjectileSpeed"	"1200"
 				"AmmoPerShot"	"1"
 				"HasTeamSkins_Viewmodel"	"1"
 				"bucket"	"1"
@@ -3236,6 +3275,7 @@
 				"clip_size"	"4"
 				"default_clip"	"4"
 				"ProjectileType"	"projectile_rocket"
+				"ProjectileSpeed"	"1100"
 				"HasTeamSkins_Viewmodel"	"1"
 				"secondary_ammo"	"None"
 				"bucket"	"0"
@@ -3302,6 +3342,7 @@
 				"clip_size"	"4"
 				"default_clip"	"4"
 				"ProjectileType"	"projectile_rocket"
+				"ProjectileSpeed"	"1100"
 				"HasTeamSkins_Viewmodel"	"1"
 				"secondary_ammo"	"None"
 				"bucket"	"0"
@@ -3369,6 +3410,7 @@
 				"clip_size"	"4"
 				"default_clip"	"4"
 				"ProjectileType"	"projectile_rocket"
+				"ProjectileSpeed"	"1100"
 				"HasTeamSkins_Viewmodel"	"1"
 				"secondary_ammo"	"None"
 				"bucket"	"0"
@@ -3422,6 +3464,10 @@
 				"WeaponType"	"primary"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"90"
+				"NotCompared"	"Damage TimeFireDelay"
+				"AirblastCost"	"40"
+				"AirblastRefireTime"	"1.1"
+				"AirblastToFireTime"	"0.7"
 				"Range"	"0"
 				"BulletsPerShot"	"1"
 				"Spread"	"0.0"
@@ -3489,6 +3535,7 @@
 				"WeaponType"	"melee"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"35"
+				"NotCompared"	"Damage TimeFireDelay"
 				"TimeFireDelay"	"0.5"
 				"TimeIdle"	"5.0"
 				"primary_ammo"	"TF_AMMO_GRENADES1"
@@ -3840,6 +3887,7 @@
 				"clip_size"	"6"
 				"default_clip"	"6"
 				"ProjectileType"	"projectile_arrow"
+				"ProjectileSpeed"	"2400"
 				"HasTeamSkins_Viewmodel"	"1"
 				"secondary_ammo"	"None"
 				"bucket"	"0"
@@ -4051,7 +4099,7 @@
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"DontDrop"	"1"
 				"Damage"	"35"
-				"TimeFireDelay"	"1.f"
+				"TimeFireDelay"	"1.0"
 				"TimeIdle"	"5.0"
 				"SmackDelay"	"0.2"
 				"Secondary_SmackDelay"	"0.3"
@@ -4449,6 +4497,7 @@
 				"WeaponType"	"item1"
 				"ITEM_FLAG_NOITEMPICKUP"	"1"
 				"Damage"	"5"
+				"NotCompared"	"Damage TimeFireDelay"
 				"DamageRadius"	"200"
 				"TimeFireDelay"	"0.6"
 				"TimeIdle"	"0.5"
@@ -4513,6 +4562,8 @@
 				"HasTeamSkins_Viewmodel"	"1"
 				"HasTeamSkins_Worldmodel"	"1"
 				"Damage"	"65"
+				"ExplosionDamage"	"65"
+				"ExplosionRadius"	"100"
 				"TimeFireDelay"	"0.8"
 				"TimeIdle"	"5.0"
 				"primary_ammo"	"None"
@@ -4627,6 +4678,7 @@
 				"Spread"	"0.0"
 				"TimeFireDelay"	"0.1"
 				"ProjectileType"	"projectile_syringe"
+				"ProjectileSpeed"	"1400"
 				"HasTeamSkins_Viewmodel"	"1"
 				"UseRapidFireCrits"	"1"
 				"HasTeamSkins_Worldmodel"	"1"
@@ -5071,10 +5123,7 @@
 				"RandomCritChanceScale"	"0"
 				"CritVsBurningPlayers"	"1"
 				"ExtinguishBurningOnHit"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.55"
+				"Damage"	"35.75"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -5107,15 +5156,15 @@
 		
 		"weapon_newflame"
 		{
-			"static_attrs"
+			"weapon_data"
 			{
-				"flame_gravity"							"0"
-				"flame_drag"							"8.5"
-				"flame_up_speed"						"50"
-				"flame_speed"							"2450"
-				"flame_spread_degree"					"2.8"
-				"flame_lifetime"						"0.6"
-				"flame_random_life_time_offset"			"0.1"
+				"FlameGravity"	"0"
+				"FlameDrag"	"8.5"
+				"FlameUpSpeed"	"50"
+				"FlameSpeed"	"2450"
+				"FlameSpreadAngle"	"2.8"
+				"FlameLifetime"	"0.6"
+				"FlameLifetimeVariance"	"0.1"
 			}
 		}
 
@@ -5527,10 +5576,7 @@
 				"MoveSpeedBonusWhileActive"	"0.3"
 				"SelfMarkForDeath"	"3"
 				"SlowSelfOnHolster"	"2"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.75"
+				"Damage"	"67.5"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -6881,10 +6927,6 @@
 				"HolsterTimeScale"	"0.2"
 				"ForceWeaponSwitch"	"1"
 			}
-			"static_attrs"
-			{
-				"override projectile type"	"26"
-			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 		}
 
@@ -6911,10 +6953,7 @@
 				"MinViewmodelOffset"	"10 0 -9"
 				"MedigunChargeIsCritBoost"	"1"
 				"SpecialTaunt"	"1"
-			}
-			"static_attrs"
-			{
-				"ubercharge rate"	"1.25"
+				"UberchargeRate"	"1.25"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"tags"
@@ -6992,10 +7031,7 @@
 				"MinViewmodelOffset"	"10 0 -12"
 				"HealOnHitForRapidfire"	"3"
 				"HealthDrain"	"-2"
-			}
-			"static_attrs"
-			{
-				"projectile speed"	"0.75"
+				"ProjectileSpeed"	"1050"
 			}
 			"visuals"
 			{
@@ -7051,10 +7087,7 @@
 				"UberchargeOnHit"	"0.2"
 				"WeaponMode"	"1"
 				"SpecialTaunt"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.8"
+				"Damage"	"52"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"ubersaw"
@@ -7190,11 +7223,8 @@
 				"FlamethrowerBackCrit"	"1"
 				"MinViewmodelOffset"	"10 -3 -10"
 				"AirblastCannotReflectProjectiles"	"1"
-			}
-			"static_attrs"
-			{
-				"airblast cost"	"2.0"
-				"flame cooldown time increased"	"1.5"
+				"AirblastCost"	"80"
+				"FlameCooldownTime"	"0.3"
 			}
 			"visuals"
 			{
@@ -7246,11 +7276,8 @@
 				"MinViewmodelOffset"	"10 0 -9"
 				"WeaponMode"	"1"
 				"SpinDownTimeScale"	"0.6"
-			}
-			"static_attrs"
-			{
-				"bullets per shot"	"0.75"
-				"fire rate"	"1.2"
+				"BulletsPerShot"	"3"
+				"TimeFireDelay"	"0.12"
 			}
 			"visuals"
 			{
@@ -7303,10 +7330,7 @@
 			{
 				"MinViewmodelOffset"	"10 0 -10"
 				"CritBoostOnKill"	"5"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"1.2"
+				"TimeFireDelay"	"1.26"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -7381,10 +7405,7 @@
 				"MinViewmodelOffset"	"10 0 -6"
 				"BatLaunchesBalls"	"1"
 				"SpecialTaunt"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.65"
+				"Damage"	"22.75"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
@@ -7416,13 +7437,10 @@
 				"ScattergunNoReloadSingle"	"1"
 				"DisableFancyClassSelectAnim"	"1"
 				"ScattergunHasSelfKnockback"	"1"
-			}
-			"static_attrs"
-			{
-				"bullets per shot"	"1.5"
-				"clip size additive"	"-4"
-				"weapon spread"	"1.2"
-				"mod ammo per shot"	"2"
+				"BulletsPerShot"	"15"
+				"clip_size"	"2"
+				"Spread"	"0.09348"
+				"AmmoPerShot"	"2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"tags"
@@ -7616,11 +7634,8 @@
 				"CritDamageFalloff"	"1"
 				"RevolverUseHitLocations"	"1"
 				"RandomCritChanceScale"	"0"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.85"
-				"fire rate"	"1.2"
+				"Damage"	"34"
+				"TimeFireDelay"	"0.6"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"tags"
@@ -7680,12 +7695,10 @@
 			{
 				"MinViewmodelOffset"	"10 -3 -10"
 				"DisableFancyClassSelectAnim"	"1"
-			}
-			"static_attrs"
-			{
-				"blast radius"	"0.4"
-				"projectile speed"	"1.8"
-				"damage"	"1.25"
+				"DamageRadius"	"56"
+				"ProjectileSpeed"	"1980"
+				"Damage"	"93.75"
+				"RocketJumpDamage"	"75"
 			}
 			"visuals"
 			{
@@ -7727,11 +7740,8 @@
 				"SpecialTaunt"	"1"
 				"MiniCritVsLowHealth"	"0.6"
 				"CritVsLowHealth"	"0.4"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.5"
-				"fire rate"	"1.3"
+				"Damage"	"32.5"
+				"TimeFireDelay"	"1.04"
 			}
 			"visuals"
 			{
@@ -7829,10 +7839,7 @@
 				"StickyArmOnSurfaceOnly"	"1"
 				"StickybombNoCharge"	"1"
 				"BlastDamageToSelf"	"0.7"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"0.5"
+				"TimeFireDelay"	"0.3"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 		}
@@ -7986,11 +7993,8 @@
 				"RandomCritChanceScale"	"0"
 				"SpecialTaunt"	"1"
 				"MinViewmodelOffset"	"10 0 -9"
-			}
-			"static_attrs"
-			{
-				"clip size additive"	"-3"
-				"fire rate"	"0.8"
+				"clip_size"	"3"
+				"TimeFireDelay"	"0.5"
 			}
 			"visuals"
 			{
@@ -8085,12 +8089,9 @@
 			{
 				"MinViewmodelOffset"	"10 0 -9"
 				"DeployTimeScale"	"1.3"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.5"
-				"melee attack delay"	"1.3"
-				"fire rate"	"2.0"
+				"Damage"	"97.5"
+				"SmackDelay"	"0.26"
+				"TimeFireDelay"	"1.6"
 			}
 			"visuals"
 			{
@@ -8192,10 +8193,7 @@
 				"EngineerBuildingHealthBonus"	"1.2"
 				"BuildingMaxLevelPenalty"	"-1"
 				"RedeployTimeDecreased"	"0.5"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.2"
+				"Damage"	"78"
 			}
 			"visuals"
 			{
@@ -8364,10 +8362,7 @@
 				"MinViewmodelOffset"	"10 0 -6"
 				"BleedingDuration"	"8"
 				"DeployTimeScale"	"0.75"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.7"
+				"Damage"	"45.5"
 			}
 			"visuals"
 			{
@@ -8403,10 +8398,7 @@
 				"IsASword"	"72"
 				"ProvideOnActive"	"1"
 				"MoveSpeedScale"	"0.85"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.2"
+				"Damage"	"78"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"scotsmans_skullcutter"
@@ -8462,10 +8454,7 @@
 				"MaxHealthBonus"	"-25"
 				"WeaponMode"	"2"
 				"HealOnHitForSlowfire"	"30"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.5"
+				"Damage"	"32.5"
 			}
 			"visuals"
 			{
@@ -9289,10 +9278,7 @@
 				"HealOnKill"	"30"
 				"MoveSpeedScale"	"1.1"
 				"MaxHealthBonus"	"-25"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.75"
+				"Damage"	"48.75"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"powerjack"
@@ -9334,12 +9320,11 @@
 				"MinViewmodelOffset"	"10 0 -10"
 				"DeployTimeScale"	"0.4"
 				"HolsterTimeScale"	"0.7"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.75"
-				"airblast cost"	"0.75"
-				"airblast refire time decreased"	"0.7"
+				"Damage"	"127.5"
+				"DamagePerTick"	"9.75"
+				"AirblastCost"	"30"
+				"AirblastRefireTime"	"0.77"
+				"AirblastToFireTime"	"0.49"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"degreaser"
@@ -9384,14 +9369,11 @@
 				"ScattergunNoReloadSingle"	"1"
 				"ReloadTimeScaleHidden"	"1.5"
 				"DisableFancyClassSelectAnim"	"1"
-			}
-			"static_attrs"
-			{
-				"clip size additive"	"-2"
-				"fire rate"	"0.6"
-				"weapon spread"	"0.5"
-				"bullets per shot"	"0.4"
-				"damage"	"2"
+				"clip_size"	"4"
+				"TimeFireDelay"	"0.375"
+				"Spread"	"0.03895"
+				"BulletsPerShot"	"4"
+				"Damage"	"12"
 			}
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Peppergun"
@@ -9559,10 +9541,7 @@
 				"ReloadWhileCloaked"	"1"
 				"NoCloakDamageFlicker"	"1"
 				"QuietUnstealth"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.5"
+				"Damage"	"20"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"visuals"
@@ -9674,10 +9653,7 @@
 				"DisableFancyClassSelectAnim"	"1"
 				"HealOnHitFlat"	"15"
 				"ReloadTimeScale"	"0.85"
-			}
-			"static_attrs"
-			{
-				"clip size additive"	"-1"
+				"clip_size"	"3"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"black_box"
@@ -9885,10 +9861,8 @@
 				"NoSelfBlastDamage"	"2"
 				"PrimaryAmmoScale"	"3.0"
 				"CannotPickUpIntelligence"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0"
+				"Damage"	"0"
+				"RocketJumpDamage"	"75"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"visuals"
@@ -10028,12 +10002,9 @@
 				"NoSelfBlastDamage"	"1"
 				"SecondaryAmmoScale"	"3.0"
 				"CannotPickUpIntelligence"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0"
-				"override projectile type"	"14"
-				"max pipebombs"	"-6"
+				"Damage"	"0"
+				"ProjectileType"	"projectile_pipe_remote_practice"
+				"MaxPipebombs"	"2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"visuals"
@@ -10181,10 +10152,7 @@
 				"EnablesAOEHeal"	"1"
 				"HealthRegen"	"3"
 				"SpecialTaunt"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.80"
+				"Damage"	"52"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"amputator"
@@ -10321,12 +10289,9 @@
 				"DamageVsBuildingsScale"	"1.25"
 				"GrenadeExplodeOnWorldContact"	"1"
 				"SplashDamageScale"	"0.6"
-			}
-			"static_attrs"
-			{
-				"projectile speed"	"1.3"
-				"clip size additive"	"-2"
-				"blast radius"	"0.7"
+				"ProjectileSpeed"	"1560"
+				"clip_size"	"2"
+				"DamageRadius"	"98"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"loch_n_load"
@@ -10380,10 +10345,7 @@
 				"MinViewmodelOffset"	"10 0 -11"
 				"HealOnKill"	"50"
 				"HealthGainPenalty"	"0.7"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.2"
+				"Damage"	"108"
 			}
 			"visuals"
 			{
@@ -10450,11 +10412,8 @@
 				"MinViewmodelOffset"	"10 0 -9"
 				"SpinDownTimeScale"	"1.3"
 				"SpunUpMoveSpeed"	"-0.2"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.20"
-				"minigun spinup time"	"1.3"
+				"Damage"	"10.8"
+				"SpinUpTime"	"0.975"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"brass_beast"
@@ -10503,10 +10462,6 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
-			{
-				"melee attack delay"	"1.5"
-			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"visuals"
 			{
@@ -10534,6 +10489,7 @@
 				"BatLaunchesSnacksDisplayOnly"	"1"
 				"HealthFromPacks"	"1.5"
 				"MoveSpeedBonus"	"-0.1"
+				"SmackDelay"	"0.3"
 			}
 		}
 		"325"
@@ -10603,10 +10559,7 @@
 				"MinViewmodelOffset"	"10 0 -10"
 				"HealthFromHealers"	"0.25"
 				"HealthFromPacks"	"1.5"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.25"
+				"Damage"	"81.25"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"particle_suffix"	"back_scratcher"
@@ -10699,11 +10652,8 @@
 				"ConstructionRate"	"1.3"
 				"RepairRate"	"0.70"
 				"DamageVsBuildingsScale"	"0.67"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"0.85"
-				"damage"	"0.75"
+				"TimeFireDelay"	"0.68"
+				"Damage"	"48.75"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"jag"
@@ -10752,11 +10702,9 @@
 				"DamageFromMeleeIncreased"	"1.8"
 				"HolsterTimeScale"	"2.0"
 				"DeployTimeScale"	"2.0"
+				"SmackDelay"	"0.39"
+				"Secondary_SmackDelay"	"0.26"
 			}
-			"static_attrs"
-			{
-				"melee attack delay"	"1.3"
-			}	
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
 			{
@@ -10810,10 +10758,6 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
-			{
-				"damage"	"0.7"
-			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
 			{
@@ -10832,6 +10776,7 @@
 				"CritVsBurningPlayers"	"1"
 				"DamageTakenFromFireReducedOnActive"	"0.6"
 				"BatLaunchesFireballsDisplayOnly"	"1"
+				"Damage"	"24.5"
 			}
 		}
 
@@ -10867,10 +10812,7 @@
 				"SpecialTaunt"	"1"
 				"AfterburnTimeScale"	"1.6"
 				"ExplosionDestroysStickybombs"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.5"
+				"Damage"	"45"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"detonator"
@@ -10973,10 +10915,7 @@
 				"MarkForDeath"	"10"
 				"MiniCritsBecomeCrits"	"1"
 				"DeployTimeScale"	"0.4"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.25"
+				"Damage"	"8.75"
 			}
 			"visuals"
 			{
@@ -11084,10 +11023,7 @@
 			{
 				"MinViewmodelOffset"	"10 0 -6"
 				"DamageBonusWithReducedHealth"	"1.6"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.7"
+				"Damage"	"45.5"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
 			"particle_suffix"	"shahanshah"
@@ -11302,10 +11238,7 @@
 				"WeaponMode"	"2"
 				"MedigunChargeIsMegaheal"	"2"
 				"OverhealScale"	"0.5"
-			}
-			"static_attrs"
-			{
-				"heal rate"	"1.5"
+				"HealRate"	"30"
 			}
 			"visuals"
 			{
@@ -11373,11 +11306,8 @@
 				"MinViewmodelOffset"	"10 0 -14"
 				"WeaponMode"	"1"
 				"MoveSpeedScaleWhileActive"	"1.1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.9"
-				"clip size"	"1.25"
+				"Damage"	"9"
+				"clip_size"	"50"
 			}
 			"visuals"
 			{
@@ -11449,10 +11379,7 @@
 				"MinViewmodelOffset"	"10 -4 -12"
 				"SeeEnemyHealth"	"1"
 				"DeployTimeScale"	"1.3"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"1.2"
+				"TimeFireDelay"	"0.96"
 			}
 			"visuals"
 			{
@@ -11495,11 +11422,8 @@
 				"MinViewmodelOffset"	"10 -3 -10"
 				"SplashDamageScale"	"0.85"
 				"MiniCritAirborneAny"	"1"
-			}
-			"static_attrs"
-			{
-				"clip size additive"	"1"
-				"fire rate"	"0.8"
+				"clip_size"	"5"
+				"TimeFireDelay"	"0.64"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"visuals"
@@ -11542,11 +11466,8 @@
 				"MinViewmodelOffset"	"10 0 -10"
 				"DeployTimeScale"	"0.7"
 				"SpecialTaunt"	"1"
-			}
-			"static_attrs"
-			{
-				"clip size additive"	"-2"
-				"weapon spread"	"0.9"
+				"clip_size"	"4"
+				"Spread"	"0.06075"
 			}
 			"model_player"	"models/workshop/weapons/c_models/c_reserve_shooter/c_reserve_shooter.mdl"
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
@@ -11690,13 +11611,10 @@
 				"MinViewmodelOffset"	"10 0 -9"
 				"MinigunNoSpinSounds"	"1"
 				"SpunUpMoveSpeed"	"0.2"
-			}
-			"static_attrs"
-			{
-				"weapon spread"	"0.7"
-				"bullets per shot"	"0.5"
-				"damage"	"1.2"
-				"minigun spinup time"	"0.7"
+				"Spread"	"0.056"
+				"BulletsPerShot"	"2"
+				"Damage"	"10.8"
+				"SpinUpTime"	"0.525"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"tomislav"
@@ -11764,12 +11682,9 @@
 			{
 				"MinViewmodelOffset"	"10 0 -10"
 				"ReloadTimeScale"	"1.15"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.85"
-				"clip size additive"	"2"
-				"fire rate"	"0.85"
+				"Damage"	"5.1"
+				"clip_size"	"8"
+				"TimeFireDelay"	"0.53125"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"family_business"
@@ -11815,12 +11730,10 @@
 				"ProvideOnActive"	"1"
 				"MoveSpeedBonusWhileActive"	"0.15"
 				"DamageTakenIncreased"	"1.2"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.3"
-				"fire rate"	"0.4"
-				"melee attack delay"	"0.5"
+				"Damage"	"27"
+				"TimeFireDelay"	"0.42"
+				"SmackDelay"	"0.15"
+				"Secondary_SmackDelay"	"0.1"
 			}
 			"visuals"
 			{
@@ -12030,10 +11943,7 @@
 				"SpeedBuffAlly"	"1"
 				"MeleeRangeMultiplier"	"1.7"
 				"MeleeBoundsMultiplier"	"1.55"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.75"
+				"Damage"	"48.75"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"disciplinary_action"
@@ -12085,11 +11995,8 @@
 				"ScattergunNoReloadSingle"	"1"
 				"DisableFancyClassSelectAnim"	"1"
 				"IncreasedJumpHeightFromWeapon"	"1.25"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"0.7"
-				"clip size additive"	"-4"
+				"TimeFireDelay"	"0.4375"
+				"clip_size"	"2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"soda_popper"
@@ -12161,12 +12068,9 @@
 			{
 				"MinViewmodelOffset"	"10 0 -10"
 				"ReloadTimeScale"	"1.4"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.25"
-				"clip size additive"	"-6"
-				"weapon spread"	"1.1"
+				"Damage"	"18.75"
+				"clip_size"	"6"
+				"Spread"	"0.044"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"show_in_armory"	"1"
@@ -12222,10 +12126,7 @@
 				"AirDashCount"	"1"
 				"DeployTimeScale"	"1.5"
 				"SpecialTaunt"	"1"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"1.4"
+				"TimeFireDelay"	"0.7"
 			}
 			"visuals_red"
 			{
@@ -12351,12 +12252,9 @@
 				"MinViewmodelOffset"	"10 0 -6"
 				"DamagePiercesResistsAbsorbs"	"1"
 				"CloakFlickerOnAnyDamage"	"1"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"1.2"
-				"damage"	"1.25"
-				"clip size additive"	"-1"
+				"TimeFireDelay"	"0.6"
+				"Damage"	"50"
+				"clip_size"	"5"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"visuals"
@@ -12393,10 +12291,8 @@
 				"MoveSpeedScale"	"1.05"
 				"HolsterTimeScale"	"1.5"
 				"SpeedBoostOnBackstabKill"	"3"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.5"
+				"Damage"	"20"
+				"MiniBossBackstabDamage"	"125"
 			}
 			"visuals"
 			{
@@ -12436,12 +12332,9 @@
 			{
 				"MinViewmodelOffset"	"15 2 -12"
 				"DeployTimeScale"	"1.3"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.5"
-				"melee attack delay"	"1.3"
-				"fire rate"	"2.0"
+				"Damage"	"97.5"
+				"SmackDelay"	"0.26"
+				"TimeFireDelay"	"1.6"
 			}
 			"visuals"
 			{
@@ -12664,10 +12557,7 @@
 				"SapperKillsCollectCrits"	"1"
 				"RandomCritChanceScale"	"0"
 				"ReloadTimeScale"	"1.4"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.7"
+				"Damage"	"28"
 			}
 			"visuals"
 			{
@@ -12744,11 +12634,8 @@
 				"UsesMetalAsAmmo"	"1"
 				"NoReloadDisplayOnly"	"1"
 				"AmmoOnHit"	"100"
-			}
-			"static_attrs"
-			{
-				"mod ammo per shot"	"30"
-				"mod max primary clip override"	"-1"
+				"AmmoPerShot"	"30"
+				"clip_size"	"-1"
 			}
 			"visuals"
 			{
@@ -12801,11 +12688,8 @@
 				"RandomCritChanceScale"	"0"
 				"DisableWeaponHidingForAnimations"	"1"
 				"NoMetalFromDispensersWhileActive"	"1"
-			}
-			"static_attrs"
-			{
-				"mod ammo per shot"	"65"
-				"mod max primary clip override"	"-1"
+				"AmmoPerShot"	"65"
+				"clip_size"	"-1"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -13135,10 +13019,7 @@
 				"RagdollsBecomeAsh"	"1"
 				"CritVsConnectedPlayers"	"1"
 				"DamagePenaltyVsBurning"	"0.6667"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.6"
+				"Damage"	"39"
 			}
 			"visuals"
 			{
@@ -13244,11 +13125,8 @@
 				"WeaponMode"	"2"
 				"SpecialTaunt"	"1"
 				"AfterburnTimeScale"	"0.25"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.8"
-				"fire rate"	"0.25"
+				"Damage"	"24"
+				"TimeFireDelay"	"0.5"
 			}
 			"visuals"
 			{
@@ -13442,10 +13320,7 @@
 				"MinViewmodelOffset"	"10 0 -6"
 				"BatLaunchesOrnaments"	"1"
 				"EffectBarRechargeRateIncreased"	"0.75"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.35"
+				"Damage"	"12.25"
 			}
 			"visuals"
 			{
@@ -13566,11 +13441,8 @@
 				"CritDoesNoDamage"	"1"
 				"SpecialTaunt"	"1"
 				"CritOnConsecutiveHit"	"1"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.2"
-				"fire rate"	"0.8"
+				"Damage"	"18"
+				"TimeFireDelay"	"0.84"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -13679,12 +13551,10 @@
 				"CanOverload"	"1"
 				"ProjectileSpreadAnglePenalty"	"3"
 				"ReloadTimeScaleHidden"	"1.3"
-			}
-			"static_attrs"
-			{
-				"fire rate bonus HIDDEN"	"0.3"
-				"clip size additive"	"-1"
-				"damage"	"0.85"
+				"TimeFireDelay"	"0.24"
+				"clip_size"	"3"
+				"Damage"	"63.75"
+				"RocketJumpDamage"	"75"
 			}
 			"visuals"
 			{
@@ -13760,11 +13630,8 @@
 				"FlaregunFiresPelletsWithKnockback"	"3"
 				"SpecialTaunt"	"1"
 				"SlowEnemyOnHitDuration"	"2"
-			}
-			"static_attrs"
-			{
-				"damage"	"1.5"
-				"fire rate"	"1.3"
+				"Damage"	"45"
+				"TimeFireDelay"	"2.6"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"scorch_shot"
@@ -13860,12 +13727,9 @@
 				"RandomCritChanceScale"	"0"
 				"MiniCritBoostChargeRate"	"1"
 				"MiniCritBoostWhenCharged"	"8"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"1.3"
-				"clip size"	"0.80"
-				"weapon spread"	"0.85"
+				"TimeFireDelay"	"0.13"
+				"clip_size"	"20"
+				"Spread"	"0.02125"
 			}
 			"visuals"
 			{
@@ -13958,10 +13822,7 @@
 				"MinViewmodelOffset"	"10 0 -12"
 				"MoveSpeedBonus"	"0.3"
 				"AirJumpSlowsWearer"	"1"
-			}
-			"static_attrs"
-			{
-				"clip size additive"	"-2"
+				"clip_size"	"4"
 			}
 			"visuals"
 			{
@@ -14001,12 +13862,9 @@
 			{
 				"MinViewmodelOffset"	"10 0 -10"
 				"DamageVsBuildingsScale"	"0.6"
-			}
-			"static_attrs"
-			{
-				"fire rate"	"0.7"
-				"damage"	"0.8"
-				"weapon spread" "1.1"
+				"TimeFireDelay"	"0.105"
+				"Damage"	"12"
+				"Spread"	"0.044"
 			}
 			"visuals"
 			{
@@ -14044,11 +13902,8 @@
 				"ShovelSpeedBoost"	"2"
 				"SpecialTaunt"	"1"
 				"SelfMarkForDeath"	"3"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.5"
-				"fire rate"	"1.3"
+				"Damage"	"32.5"
+				"TimeFireDelay"	"1.04"
 			}
 			"visuals"
 			{
@@ -14149,12 +14004,9 @@
 				"RingOfFireWhileAiming"	"12"
 				"UsesAmmoWhileAiming"	"3"
 				"MinigunAfterburnPerBullet"	"0.4"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.6"
-				"bullets per shot"	"1.5"
-				"weapon spread"	"1.3"
+				"Damage"	"5.4"
+				"BulletsPerShot"	"6"
+				"Spread"	"0.104"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"inspect_panel_dist" "88"
@@ -14579,11 +14431,7 @@
 				"GrenadeLauncherMortarMode"	"1"
 				"GrenadeNotExplodeOnImpact"	"1"
 				"CannonballPushBack"	"1"
-			}
-			"static_attrs"
-			{
-				"override projectile type"	"17"
-				"projectile speed"	"1.2"
+				"ProjectileSpeed"	"1440"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix" 	"loose_cannon"
@@ -14636,11 +14484,8 @@
 				"MarkForDeathOnBuildingPickup"	"1"
 				"PrimaryAmmoScale"	"0.5"
 				"RepairHealthToMetalRatioDisplayOnly"	"4"
-			}
-			"static_attrs"
-			{
-				"override projectile type"	"18"
-				"clip size additive"	"-2"
+				"ProjectileType"	"projectile_building_repair_bolt"
+				"clip_size"	"4"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"rescue_ranger"
@@ -14702,11 +14547,8 @@
 				"MedigunBlastResistDeployed"	"0.8"
 				"MedigunFireResistPassive"	"0.15"
 				"MedigunFireResistDeployed"	"0.8"
-			}
-			"static_attrs"
-			{
-				"ubercharge rate"	"1.5"
-				"heal rate"	"0.5"
+				"UberchargeRate"	"1.5"
+				"HealRate"	"10"
 			}
 			"visuals"
 			{
@@ -15129,13 +14971,10 @@
 			{
 				"MinViewmodelOffset"	"10 0 -10"
 				"BackAttackMiniCrits"	"1"
-			}
-			"static_attrs"
-			{
-				"clip size additive"	"2"
-				"fire rate"	"1.1"
-				"weapon spread"	"0.85"
-				"damage"	"0.8"
+				"clip_size"	"8"
+				"TimeFireDelay"	"0.6875"
+				"Spread"	"0.066215"
+				"Damage"	"4.8"
 			}
 			"visuals"
 			{
@@ -15178,12 +15017,10 @@
 				"DisableFancyClassSelectAnim"	"1"
 				"NonRocketJumpAttackRatePenalty"	"1.4"
 				"DamageFalloffReduced"	"0.5"
-			}
-			"static_attrs"
-			{
-				"blast radius"	"0.90"
-				"damage"	"0.8"
-				"clip size additive"	"2"
+				"DamageRadius"	"144"
+				"Damage"	"60"
+				"RocketJumpDamage"	"75"
+				"clip_size"	"6"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"air_strike"
@@ -15223,10 +15060,7 @@
 			"weapon_data"
 			{
 				"MinViewmodelOffset"	"10 0 -10"
-			}
-			"static_attrs"
-			{
-				"override projectile type"	"24"
+				"ProjectileType"	"projectfile_breadmonster_jarate"
 			}
 			"visuals"
 			{
@@ -15269,10 +15103,7 @@
 			"weapon_data"
 			{
 				"MinViewmodelOffset"	"10 4 -10"
-			}
-			"static_attrs"
-			{
-				"override projectile type"	"25"
+				"ProjectileType"	"projectfile_breadmonster_madmilk"
 			}
 			"visuals"
 			{
@@ -15432,14 +15263,11 @@
 			{
 				"MinViewmodelOffset"	"10 0 -10"
 				"CustomProjectileModel"	"models/workshop/weapons/c_models/c_kingmaker_sticky/w_kingmaker_stickybomb.mdl"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.85"
-				"sticky arm time"	"-0.32"
-				"stickybomb charge rate"	"0.7"
-				"clip size additive"	"-2"
-				"max pipebombs"	"-2"
+				"Damage"	"76.5"
+				"StickyArmTime"	"0.48"
+				"ChargeTimeMax"	"2.1"
+				"clip_size"	"6"
+				"MaxPipebombs"	"6"
 			}
 			"visuals"
 			{
@@ -15483,10 +15311,7 @@
 				"GrenadeNoBounce"	"1"
 				"CustomProjectileModel"	"models/workshop/weapons/c_models/c_quadball/w_quadball_grenade.mdl"
 				"FuseTimeScale"	"0.7"
-			}
-			"static_attrs"
-			{
-				"blast radius"	"0.85"
+				"DamageRadius"	"119"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"iron_bomber"
@@ -15544,12 +15369,9 @@
 				"DeployTimeScale"	"0.5"
 				"HolsterTimeScale"	"1.6"
 				"PelletHitsSlowTarget"	"3"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.65"
-				"bullets per shot"	"1.6"
-				"weapon spread"	"1.2"
+				"Damage"	"3.9"
+				"BulletsPerShot"	"16"
+				"Spread"	"0.081"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"panic_attack"
@@ -15607,10 +15429,7 @@
 				"DragonsFuryPositiveProperties"	"1"
 				"DragonsFuryNegativeProperties"	"1"
 				"ExtinguishRestoresHealth"	"20"
-			}
-			"static_attrs"
-			{
-				"airblast cost scale hidden"	"0.2"
+				"AirblastCost"	"8"
 			}
 			"visuals"
 			{
@@ -15789,10 +15608,7 @@
 				"WeaponMode"	"2"
 				"SelfMarkForDeath"	"3"
 				"HolsterTimeScale"	"1.5"
-			}
-			"static_attrs"
-			{
-				"damage"	"0.75"
+				"Damage"	"67.5"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"

@@ -91,6 +91,7 @@ static const SWeaponParam g_WeaponParams[] =
 
 	{ "clip_size",			WEAPON_PARAM_FIELD( CTFWeaponInfo, iMaxClip1 ),				WEAPON_PARAM_RATIO, "clip size" },
 	{ "DamageRadius",		WEAPON_PARAM_FIELD( CTFWeaponInfo, m_flDamageRadius ),		WEAPON_PARAM_RATIO, "blast radius" },
+	{ "ShownDamage",		WEAPON_PARAM_FIELD( CTFWeaponInfo, m_flShownDamage ) },
 	{ "RocketJumpDamage",	WEAPON_PARAM_FIELD( CTFWeaponInfo, m_flRocketJumpDamage ) },
 };
 
@@ -213,6 +214,54 @@ bool CTFWeaponInfo::HasKey( const char *pszKey ) const
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
+bool CTFWeaponInfo::IsParamCompared( const SWeaponParam &param ) const
+{
+	if ( param.m_eCompare == WEAPON_PARAM_NOT_COMPARED || !HasKey( param.m_pszKey ) )
+		return false;
+
+	CUtlStringList vecNotCompared;
+	V_SplitString( m_pSourceData->GetString( "NotCompared" ), " ", vecNotCompared );
+	for ( const char *pszKey : vecNotCompared )
+	{
+		if ( !V_stricmp( pszKey, param.m_pszKey ) )
+			return false;
+	}
+	return true;
+}
+
+// The keys of weapon data that aren't parameters, but for the item flags
+static const char *g_OtherWeaponDataKeys[] =
+{
+	"printname", "WeaponType", "weight", "bucket", "bucket_position", "anim_prefix", "viewmodel", "playermodel",
+	"primary_ammo", "secondary_ammo", "clip2_size", "default_clip", "default_clip2",
+	"item_flags", "BuiltRightHanded", "AllowFlipping", "MeleeWeapon", "autoswitchto", "autoswitchfrom", "rumble", "showusagehint",
+	"ProjectileType", "DrawCrosshair", "UseRapidFireCrits", "Grenade", "PrimerTime", "PlayGrenTimer", "LowerMainWeapon",
+	"DontDrop", "DoInstantEjectBrass", "BrassModel", "HasTeamSkins_Viewmodel", "HasTeamSkins_Worldmodel",
+	"MuzzleFlashModel", "MuzzleFlashModelDuration", "MuzzleFlashParticleEffect", "TracerEffect",
+	"ExplosionSound", "ExplosionEffect", "ExplosionPlayerEffect", "ExplosionWaterEffect",
+	"SoundData", "TextureData", "NotCompared",
+	"Secondary_Damage", "Secondary_Range", "Secondary_BulletsPerShot", "Secondary_Spread", "Secondary_PunchAngle",
+	"Secondary_TimeFireDelay", "Secondary_TimeIdle", "Secondary_TimeIdleEmpty", "Secondary_TimeReloadStart", "Secondary_TimeReload",
+	"Secondary_DrawCrosshair", "Secondary_AmmoPerShot", "Secondary_UseRapidFireCrits", "Secondary_ProjectileType", "Secondary_SmackDelay",
+};
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFWeaponInfo::IsOtherKey( const char *pszKey )
+{
+	for ( const char *pszOtherKey : g_OtherWeaponDataKeys )
+	{
+		if ( !V_stricmp( pszKey, pszOtherKey ) )
+			return true;
+	}
+
+	return StringHasPrefix( pszKey, "ITEM_FLAG_" );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
 CTFWeaponInfo::CTFWeaponInfo()
 {
 	m_WeaponData[0].Init();
@@ -220,6 +269,7 @@ CTFWeaponInfo::CTFWeaponInfo()
 
 	m_bGrenade = false;
 	m_flDamageRadius = 0.0f;
+	m_flShownDamage = 0.0f;
 	m_flRocketJumpDamage = 0.0f;
 	m_flPrimerTime = 0.0f;
 	m_bSuppressGrenTimer = false;
@@ -373,6 +423,7 @@ void CTFWeaponInfo::Parse( KeyValues *pKeyValuesData, const char *szWeaponName )
 	// Grenade data.
 	m_bGrenade				= ( pKeyValuesData->GetInt( "Grenade", 0 ) != 0 );
 	m_flDamageRadius		= pKeyValuesData->GetFloat( "DamageRadius", 0.0f );
+	m_flShownDamage			= m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flDamage;
 	m_flRocketJumpDamage	= m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flDamage;
 	m_flPrimerTime			= pKeyValuesData->GetFloat( "PrimerTime", 0.0f );
 	m_bSuppressGrenTimer	= ( pKeyValuesData->GetInt( "PlayGrenTimer", 1 ) <= 0 );

@@ -29,7 +29,8 @@
 #endif
 
 constexpr int MAX_BARREL_SPIN_VELOCITY	= 20;
-constexpr float TF_MINIGUN_SPINUP_TIME = 0.75f;
+constexpr float TF_MINIGUN_SPINUP_ANIM_TIME = 0.75f;		// Length of the view model's spin up at normal speed
+constexpr float TF_MINIGUN_SOUND_FIRE_DELAY = 0.1f;		// Fire delay the firing sounds were made for
 constexpr float TF_MINIGUN_PENALTY_PERIOD = 2.f;			// How long the initial spread penalty takes to wear off once fully spun up
 constexpr float TF_MINIGUN_MIN_AFTERBURN = 1.f;			// Afterburn from a minigun_afterburn_per_bullet hit on a target that isn't burning
 constexpr float TF_MINIGUN_RING_OF_FIRE_HEIGHT = 96.f;	// How far above the wearer's feet the ring of fire reaches
@@ -258,11 +259,11 @@ void CTFMinigun::SharedAttack()
 			float flSpinTimeMultiplier = Max( flSpinUpTime, 0.00001f );
 			if ( pPlayer->GetViewModel( 0 ) )
 			{
-				pPlayer->GetViewModel( 0 )->SetPlaybackRate( TF_MINIGUN_SPINUP_TIME / flSpinTimeMultiplier );
+				pPlayer->GetViewModel( 0 )->SetPlaybackRate( TF_MINIGUN_SPINUP_ANIM_TIME / flSpinTimeMultiplier );
 			}
 			if ( pPlayer->GetViewModel( 1 ) )
 			{
-				pPlayer->GetViewModel( 1 )->SetPlaybackRate( TF_MINIGUN_SPINUP_TIME / flSpinTimeMultiplier );
+				pPlayer->GetViewModel( 1 )->SetPlaybackRate( TF_MINIGUN_SPINUP_ANIM_TIME / flSpinTimeMultiplier );
 			}
 
 			m_flNextPrimaryAttack = gpGlobals->curtime + flSpinUpTime;
@@ -1045,7 +1046,7 @@ void CTFMinigun::HandleFireOnEmpty( void )
 //-----------------------------------------------------------------------------
 float CTFMinigun::GetSpinUpTime( void ) const
 {
-	float flSpinUpTime = TF_MINIGUN_SPINUP_TIME;
+	float flSpinUpTime = GetWeaponInfo< CTFMinigunInfo >().m_flSpinUpTime;
 	CALL_ATTRIB_HOOK_FLOAT( flSpinUpTime, mult_minigun_spinup_time );
 	return flSpinUpTime;
 }
@@ -1491,8 +1492,8 @@ void CTFMinigun::WeaponSoundUpdate()
 	// Get the pitch we should play at
 	float flPitch = 1.0f;
 
-	float flSpeed = ApplyFireDelay( 1.0f );
-	if ( flSpeed != 1.0f )
+	float flSpeed = ApplyFireDelay( m_pWeaponInfo->GetWeaponData( TF_WEAPON_PRIMARY_MODE ).m_flTimeFireDelay ) / TF_MINIGUN_SOUND_FIRE_DELAY;
+	if ( !CloseEnough( flSpeed, 1.0f ) )
 	{
 		flPitch = RemapValClamped( flSpeed, 1.5f, 0.5f, 80.f, 120.f );
 	}

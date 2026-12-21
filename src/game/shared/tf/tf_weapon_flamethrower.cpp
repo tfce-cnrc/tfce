@@ -65,8 +65,6 @@ const float	tf_flamethrower_airblast_cone_angle = 35.0f;
 #include "tf_pumpkin_bomb.h"
 
 const float	tf_flamethrower_new_flame_fire_delay = 0.02f;
-const float	tf_flamethrower_damage_per_tick = 13.f;
-ConVar  tf_flamethrower_burstammo("tf_flamethrower_burstammo", "40", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "How much ammo does the air burst use per shot." );
 ConVar  tf_flamethrower_flametime("tf_flamethrower_flametime", "0.5", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Time to live of flame damage entities." );
 
 
@@ -136,12 +134,6 @@ ConVar tf_airblast_cray_pitch_control( "tf_airblast_cray_pitch_control", "0", FC
 constexpr float TF_FLAMETHROWER_MUZZLEPOS_FORWARD		= 70.0f;
 constexpr float TF_FLAMETHROWER_MUZZLEPOS_RIGHT			= 12.0f;
 constexpr float TF_FLAMETHROWER_MUZZLEPOS_UP			= -12.0f;
-
-constexpr float TF_FLAMETHROWER_AMMO_PER_SECOND_PRIMARY_ATTACK		= 14.0f;
-
-constexpr float TF_FLAMETHROWER_FLAME_COOLDOWN_TIME		= 0.2f;	// Time from the end of one flame burst to the start of the next
-constexpr float TF_FLAMETHROWER_AIRBLAST_REFIRE_TIME	= 1.1f;	// Time between airblasts
-constexpr float TF_FLAMETHROWER_AIRBLAST_TO_FIRE_TIME	= 0.7f;	// Time from an airblast to the next flame burst
 
 constexpr float TF_FLAMETHROWER_HITACCURACY_MED			= 40.0f;
 constexpr float TF_FLAMETHROWER_HITACCURACY_HIGH		= 60.0f;
@@ -613,7 +605,7 @@ void CTFFlameThrower::ItemPostFrame()
 			m_bHitTarget = false;
 
 			// The next burst can't start right away
-			float flCooldown = TF_FLAMETHROWER_FLAME_COOLDOWN_TIME;
+			float flCooldown = GetWeaponInfo< CTFFlameThrowerInfo >().m_flFlameCooldownTime;
 			CALL_ATTRIB_HOOK_FLOAT( flCooldown, mult_flame_cooldown_time );
 			m_flNextPrimaryAttack = Max( m_flNextPrimaryAttack.Get(), gpGlobals->curtime + flCooldown );
 		}
@@ -655,10 +647,7 @@ void CTFFlameThrower::ItemPostFrame()
 			if ( !(pOwner->m_nButtons & IN_ATTACK2) )
 			{
 				//FireProjectile( pOwner );
-				float flMultAmmoPerShot = 1.0f;
-				CALL_ATTRIB_HOOK_FLOAT( flMultAmmoPerShot, mult_airblast_cost );
-				int iAmmoPerShot = tf_flamethrower_burstammo.GetInt() * flMultAmmoPerShot;
-				FireAirBlast( iAmmoPerShot );
+				FireAirBlast( GetAirBlastCost() );
 			}
 		}
 	}
@@ -858,11 +847,7 @@ void CTFFlameThrower::PrimaryAttack()
 
 #ifdef GAME_DLL
 		// create the flame entity
-		int iDamagePerSec = m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_flDamage;
-		float flDamage = (float)iDamagePerSec * flFiringInterval;
-		{
-			flDamage = tf_flamethrower_damage_per_tick;
-		}
+		float flDamage = GetWeaponInfo< CTFFlameThrowerInfo >().m_flDamagePerTick;
 #ifdef WATERFALL_FLAMETHROWER_TEST
 		int iWaterfallMode = 0;
 		CALL_ATTRIB_HOOK_INT( iWaterfallMode, flame_waterfall );
@@ -913,7 +898,7 @@ void CTFFlameThrower::PrimaryAttack()
 	// per frame, depending on how constants are tuned, so keep an accumulator so we can expend fractional amounts of ammo per shot.)
 	// Note we do this only on server and network it to client.  If we predict it on client, it can get slightly out of sync w/server
 	// and cause ammo pickup indicators to appear
-	float flAmmoPerSecond = TF_FLAMETHROWER_AMMO_PER_SECOND_PRIMARY_ATTACK;
+	float flAmmoPerSecond = GetWeaponInfo< CTFFlameThrowerInfo >().m_flAmmoPerSecond;
 	CALL_ATTRIB_HOOK_FLOAT( flAmmoPerSecond, mult_flame_ammopersec );
 	m_flAmmoUseRemainder += flAmmoPerSecond * flFiringInterval;
 	// take the integer portion of the ammo use accumulator and subtract it from player's ammo count; any fractional amount of ammo use
@@ -1035,11 +1020,22 @@ void CTFFlameThrower::FireAirBlast( int iAmmoPerShot )
 		fAirblastRefireTimeScale *= 0.5f;
 	}
 
-	m_flNextSecondaryAttack = gpGlobals->curtime + ( TF_FLAMETHROWER_AIRBLAST_REFIRE_TIME * fAirblastRefireTimeScale );
-	m_flNextPrimaryAttack = gpGlobals->curtime + ( TF_FLAMETHROWER_AIRBLAST_TO_FIRE_TIME * fAirblastRefireTimeScale * fAirblastPrimaryRefireTimeScale );
+	const CTFFlameThrowerInfo &info = GetWeaponInfo< CTFFlameThrowerInfo >();
+	m_flNextSecondaryAttack = gpGlobals->curtime + ( info.m_flAirblastRefireTime * fAirblastRefireTimeScale );
+	m_flNextPrimaryAttack = gpGlobals->curtime + ( info.m_flAirblastToFireTime * fAirblastRefireTimeScale * fAirblastPrimaryRefireTimeScale );
 	m_flResetBurstEffect = gpGlobals->curtime + 0.05f;
 
 	pOwner->RemoveAmmo( iAmmoPerShot, m_iPrimaryAmmoType );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Ammo an airblast uses
+//-----------------------------------------------------------------------------
+int CTFFlameThrower::GetAirBlastCost( void ) const
+{
+	float flCost = GetWeaponInfo< CTFFlameThrowerInfo >().m_nAirblastCost;
+	CALL_ATTRIB_HOOK_FLOAT( flCost, mult_airblast_cost );
+	return flCost;
 }
 
 //-----------------------------------------------------------------------------
@@ -1183,9 +1179,7 @@ void CTFFlameThrower::SecondaryAttack()
 	CALL_ATTRIB_HOOK_INT( iChargedAirblast, set_charged_airblast );
 	int iBuffType = 0;
 	CALL_ATTRIB_HOOK_INT( iBuffType, set_buff_type );
-	float flMultAmmoPerShot = 1.0f;
-	CALL_ATTRIB_HOOK_FLOAT( flMultAmmoPerShot, mult_airblast_cost );
-	int iAmmoPerShot = tf_flamethrower_burstammo.GetInt() * flMultAmmoPerShot;
+	int iAmmoPerShot = GetAirBlastCost();
 
 	if ( iBuffType != 0 )
 	{

@@ -71,7 +71,7 @@ CTFParticleCannon::CTFParticleCannon() : CTFRocketLauncher()
 //-----------------------------------------------------------------------------
 float CTFParticleCannon::GetProjectileSpeed( void )
 {
-	return 1100.f;
+	return m_pWeaponInfo->GetProjectileSpeed( TF_ROCKET_SPEED );
 }
 
 //-----------------------------------------------------------------------------

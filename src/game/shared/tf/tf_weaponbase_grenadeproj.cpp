@@ -233,7 +233,7 @@ void CTFWeaponBaseGrenadeProj::InitGrenade( const Vector &velocity, const Angula
 // Purpose: 
 //-----------------------------------------------------------------------------
 void CTFWeaponBaseGrenadeProj::InitGrenade( const Vector &velocity, const AngularImpulse &angVelocity, 
-									CBaseCombatCharacter *pOwner, const int iDamage, const float flRadius )
+									CBaseCombatCharacter *pOwner, const float flDamage, const float flRadius )
 {
 	// We can't use OwnerEntity for grenades, because then the owner can't shoot them with his hitscan weapons (due to collide rules)
 	// Thrower is used to store the person who threw the grenade, for damage purposes.
@@ -246,7 +246,7 @@ void CTFWeaponBaseGrenadeProj::InitGrenade( const Vector &velocity, const Angula
 	SetFriction( 0.2f/*BaseClass::GetGrenadeFriction()*/ );
 	SetElasticity( 0.45f/*BaseClass::GetGrenadeElasticity()*/ );
 
-	SetDamage( iDamage );
+	SetDamage( flDamage );
 	SetDamageRadius( flRadius );
 	ChangeTeam( pOwner ? pOwner->GetTeamNumber() : TEAM_UNASSIGNED );
 

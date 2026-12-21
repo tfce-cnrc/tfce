@@ -69,6 +69,7 @@ CTFBaseProjectile *CTFProjectile_Syringe::Create(
 	float flVelocity = SYRINGE_VELOCITY_START;
 	if ( pLauncher )
 	{
+		flVelocity = pLauncher->GetTFWpnData().GetProjectileSpeed( flVelocity );
 		CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pLauncher, flVelocity, mult_projectile_speed );
 	}
 

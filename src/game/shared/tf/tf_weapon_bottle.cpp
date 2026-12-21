@@ -99,7 +99,6 @@ PRECACHE_WEAPON_REGISTER( tf_weapon_stickbomb );
 
 #define TF_WEAPON_STICKBOMB_NORMAL_MODEL	"models/workshop/weapons/c_models/c_caber/c_caber.mdl"
 #define TF_WEAPON_STICKBOMB_BROKEN_MODEL	"models/workshop/weapons/c_models/c_caber/c_caber_exploded.mdl"
-constexpr float TF_WEAPON_STICKBOMB_EXPLOSION_DAMAGE	= 65.f;
 
 //=============================================================================
 
@@ -266,12 +265,13 @@ void CTFStickBomb::Smack( void )
 			if ( IsCurrentAttackACrit() )
 				dmgType |= DMG_CRITICAL;
 
-			float flDamage = TF_WEAPON_STICKBOMB_EXPLOSION_DAMAGE;
+			const CTFStickBombInfo &stickBombInfo = GetWeaponInfo< CTFStickBombInfo >();
+			float flDamage = stickBombInfo.m_flExplosionDamage;
 			CALL_ATTRIB_HOOK_FLOAT( flDamage, mult_dmg );
 
 			CTakeDamageInfo info( pTFPlayer, pTFPlayer, this, explosion, explosion, flDamage, dmgType, TF_DMG_CUSTOM_STICKBOMB_EXPLOSION, &explosion );
 
-			float flRadius = 100.f;
+			float flRadius = stickBombInfo.m_flExplosionRadius;
 			CALL_ATTRIB_HOOK_FLOAT( flRadius, mult_explosion_radius );
 
 			CTFRadiusDamageInfo radiusinfo( &info, explosion, flRadius );

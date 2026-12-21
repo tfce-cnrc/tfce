@@ -574,7 +574,7 @@ float CTFPEPBrawlerBlaster::GetProgress( void )
 //-----------------------------------------------------------------------------
 float CTFShotgunBuildingRescue::GetProjectileSpeed( void )
 {
-	return RemapValClamped( 0.75f, 0.0f, 1.f, 1800, 2600 ); // Temp, if we want to ramp.
+	return m_pWeaponInfo->GetProjectileSpeed( 2400.0f );
 }
 
 //-----------------------------------------------------------------------------

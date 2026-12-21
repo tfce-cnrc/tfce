@@ -39,7 +39,7 @@ public:
 
 #ifdef GAME_DLL
 	virtual void			InitGrenade( const Vector &velocity, const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const CTFWeaponInfo &weaponInfo );
-	virtual void			InitGrenade( const Vector &velocity, const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const int iDamage, const float flRadius );
+	virtual void			InitGrenade( const Vector &velocity, const AngularImpulse &angVelocity, CBaseCombatCharacter *pOwner, const float flDamage, const float flRadius );
 
 	int				GetBaseProjectileType() const override { return TF_BASE_PROJECTILE_GRENADE; }
 #endif

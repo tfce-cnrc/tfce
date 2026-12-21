@@ -476,6 +476,20 @@ bool CTFFlameManager::AddPoint( int iCurrentTick )
 
 void CTFFlameManager::HookAttributes()
 {
+	// The weapon's own flames
+	auto *pFlameThrower = dynamic_cast< CTFFlameThrower * >( m_hWeapon.Get() );
+	if ( pFlameThrower )
+	{
+		const CTFFlameThrowerInfo &info = pFlameThrower->GetWeaponInfo< CTFFlameThrowerInfo >();
+		m_flSpreadDegree = info.m_flFlameSpreadAngle;
+		m_flFlameSpeed = info.m_flFlameSpeed;
+		m_flFlameLifeTime = info.m_flFlameLifetime;
+		m_flRandomLifeTimeOffset = info.m_flFlameLifetimeVariance;
+		m_flFlameGravity = info.m_flFlameGravity;
+		m_flFlameDrag = info.m_flFlameDrag;
+		m_flFlameUp = info.m_flFlameUpSpeed;
+	}
+
 	// cache all attrs
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER(	m_hAttacker,	m_flSpreadDegree,						flame_spread_degree );
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER(	m_hAttacker,	m_flRedirectedFlameSizeMult,			redirected_flame_size_mult );

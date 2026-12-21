@@ -334,13 +334,6 @@ CBaseEntity *CTFRocketLauncher::FireProjectile( CTFPlayer *pPlayer )
 	m_nReloadPitchStep = MAX( 0, m_nReloadPitchStep - 1 );
 
 #ifdef GAME_DLL
-	int iProjectile = 0;
-	CALL_ATTRIB_HOOK_INT( iProjectile, override_projectile_type );
-	if ( iProjectile == 0 )
-	{
-		iProjectile = GetWeaponProjectileType();
-	}
-
 	m_nOverloads = 0;
 #endif
 
@@ -648,7 +641,7 @@ void CTFCrossbow::ItemPostFrame( void )
 //-----------------------------------------------------------------------------
 float CTFCrossbow::GetProjectileSpeed( void )
 {
-	return RemapValClamped( 0.75f, 0.0f, 1.f, 1800, 2600 ); // Temp, if we want to ramp.
+	return m_pWeaponInfo->GetProjectileSpeed( 2400.0f );
 }
 
 //-----------------------------------------------------------------------------

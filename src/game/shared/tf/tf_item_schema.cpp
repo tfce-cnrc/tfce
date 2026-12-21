@@ -11,6 +11,7 @@
 #include "tf_shareddefs.h"
 #include "tf_item_tools.h"
 #include "tf_map_metadata.h"
+#include "tf_weapon_schema_data.h"
 #include "in_buttons.h"
 #include "econ_holidays.h"
 #include "econ_paintkit.h"
@@ -1204,6 +1205,12 @@ bool CTFItemSchema::BPostSchemaInit( CUtlVector<CUtlString> *pVecErrors )
 {
 	bool bAllSuccessful = true;
 	bAllSuccessful &= CEconItemSchema::BPostSchemaInit( pVecErrors );
+
+	const auto &mapItems = GetItemDefinitionMap();
+	FOR_EACH_MAP_FAST( mapItems, i )
+	{
+		TF_CheckWeaponData( mapItems[i] );
+	}
 
 	return bAllSuccessful;
 }

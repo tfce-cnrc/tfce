@@ -108,7 +108,7 @@ CTFJar::CTFJar()
 
 float CTFJar::GetProjectileSpeed( void )
 {
-	return TF_JAR_LAUNCH_SPEED;
+	return m_pWeaponInfo->GetProjectileSpeed( TF_JAR_LAUNCH_SPEED );
 }
 
 //-----------------------------------------------------------------------------
@@ -271,7 +271,8 @@ void CTFProjectile_Jar::SetCustomPipebombModel()
 	CTFPlayer *pThrower = ToTFPlayer( GetThrower() );
 	if ( pThrower && pThrower->GetActiveWeapon() )
 	{
-		CALL_ATTRIB_HOOK_INT_ON_OTHER( pThrower->GetActiveWeapon(), iProjectile, override_projectile_type );
+		auto *pGun = dynamic_cast< CTFWeaponBaseGun * >( pThrower->GetActiveWeapon() );
+		iProjectile = pGun ? pGun->GetFiredProjectileType() : 0;
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pThrower->GetActiveWeapon(), iFestivized, is_festivized );
 		switch ( iProjectile )
 		{
@@ -827,7 +828,8 @@ void CTFProjectile_JarMilk::SetCustomPipebombModel()
 	CTFPlayer *pThrower = ToTFPlayer( GetThrower() );
 	if ( pThrower && pThrower->GetActiveWeapon() )
 	{
-		CALL_ATTRIB_HOOK_INT_ON_OTHER( pThrower->GetActiveWeapon(), iProjectile, override_projectile_type );
+		auto *pGun = dynamic_cast< CTFWeaponBaseGun * >( pThrower->GetActiveWeapon() );
+		iProjectile = pGun ? pGun->GetFiredProjectileType() : 0;
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( pThrower->GetActiveWeapon(), iFestivized, is_festivized );
 		switch ( iProjectile )
 		{
@@ -918,7 +920,7 @@ CTFProjectile_Jar *CTFCleaver::CreateJarProjectile( const Vector &position, cons
 //-----------------------------------------------------------------------------
 float CTFCleaver::GetProjectileSpeed( void )
 {
-	return TF_CLEAVER_LAUNCH_SPEED;
+	return m_pWeaponInfo->GetProjectileSpeed( TF_CLEAVER_LAUNCH_SPEED );
 }
 
 //-----------------------------------------------------------------------------

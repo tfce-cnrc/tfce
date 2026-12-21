@@ -669,7 +669,8 @@ void CTFProjectile_Flare::Deflected( CBaseEntity *pDeflectedBy, Vector &vecDir )
 
 float CTFProjectile_Flare::GetProjectileSpeed( void ) const
 {
-	float flLaunchSpeed = FLARE_SPEED;
+	auto *pWeapon = dynamic_cast< CTFWeaponBase * >( m_hLauncher.Get() );
+	float flLaunchSpeed = pWeapon ? pWeapon->GetTFWpnData().GetProjectileSpeed( FLARE_SPEED ) : FLARE_SPEED;
 	CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( m_hLauncher, flLaunchSpeed, mult_projectile_speed );
 
 	return flLaunchSpeed;

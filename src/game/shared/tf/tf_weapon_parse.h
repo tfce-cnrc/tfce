@@ -100,12 +100,19 @@ public:
 	DECLARE_CLASS_GAMEROOT( CTFWeaponInfo, FileWeaponInfo_t );
 	
 	CTFWeaponInfo();
-	~CTFWeaponInfo();
+	virtual ~CTFWeaponInfo();
 	
 	void Parse( ::KeyValues *pKeyValuesData, const char *szWeaponName ) override;
 	void Reset() override;
 
 	WeaponData_t const &GetWeaponData( int iWeapon ) const	{ return m_WeaponData[iWeapon]; }
+
+	// Launch speed of the weapon's projectiles, or the given one if the item doesn't have its own
+	float GetProjectileSpeed( float flDefault ) const
+	{
+		const float flSpeed = m_WeaponData[TF_WEAPON_PRIMARY_MODE].m_flProjectileSpeed;
+		return flSpeed > 0.0f ? flSpeed : flDefault;
+	}
 
 	// The parameters this info class reads, its base classes' first
 	virtual void GetParams( CUtlVector< const SWeaponParam * > &vecParams ) const;
@@ -116,6 +123,16 @@ public:
 	// Does the item give a value for this key? Parameters it doesn't give have their default.
 	bool HasKey( const char *pszKey ) const;
 
+	// Can this weapon be compared with another by a parameter? It has to give the parameter, and
+	// not list it in "NotCompared", which is for values that don't describe how it performs.
+	bool IsParamCompared( const SWeaponParam &param ) const;
+
+	// Damage to compare weapons by, for each of the BulletsPerShot
+	float GetComparedDamage( void ) const { return m_flShownDamage; }
+
+	// Is this a key of weapon data that isn't a parameter?
+	static bool IsOtherKey( const char *pszKey );
+
 public:
 
 	WeaponData_t	m_WeaponData[2];
@@ -125,6 +142,7 @@ public:
 	// Grenade.
 	bool	m_bGrenade;
 	float	m_flDamageRadius;				// 0 when the projectile has its own
+	float	m_flShownDamage;				// Damage of a hit, where Damage is only used for random crits. Damage if not given.
 	float	m_flRocketJumpDamage;			// Damage a rocket is launched with for its owner's jumps. Damage if not given.
 	float	m_flPrimerTime;
 	bool	m_bLowerWeapon;

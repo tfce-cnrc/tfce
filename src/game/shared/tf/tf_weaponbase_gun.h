@@ -64,6 +64,7 @@ public:
 
 	void ToggleZoom( void );
 
+	int GetFiredProjectileType( void ) const;	// GetWeaponProjectileType(), unless an attribute replaces it
 	virtual int GetWeaponProjectileType( void ) const { return m_pWeaponInfo->GetWeaponData( m_iWeaponMode ).m_iProjectile; }
 	virtual CBaseEntity *FireProjectile( CTFPlayer *pPlayer );
 	virtual void RemoveProjectileAmmo( CTFPlayer *pPlayer );

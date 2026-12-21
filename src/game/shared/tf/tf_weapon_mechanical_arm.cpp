@@ -45,7 +45,6 @@ constexpr int AMMO_PER_PROJECTILE_SHOCK		= 5;
 const float tf_mecharm_orb_size = 100.f;
 const float tf_mecharm_orb_speed = 700.f;
 const float tf_mecharm_orb_range = 500.f;
-const int tf_mecharm_orb_cost = 65;
 const int tf_mecharm_orb_zap_targets = 2;
 const int tf_mecharm_orb_zap_damage = 20;
 const float tf_mecharm_orb_lifetime = tf_mecharm_orb_range / tf_mecharm_orb_speed;
@@ -292,9 +291,7 @@ void CTFMechanicalArm::SecondaryAttack( void )
 //-----------------------------------------------------------------------------
 int CTFMechanicalArm::GetOrbCost( void )
 {
-	int iCost = 0;
-	CALL_ATTRIB_HOOK_INT( iCost, mod_ammo_per_shot );
-	return ( iCost > 0 ) ? iCost : tf_mecharm_orb_cost;
+	return BaseClass::GetAmmoPerShot();
 }
 
 #ifdef CLIENT_DLL

@@ -264,21 +264,21 @@ void CTFWeaponBaseGun::SecondaryAttack( void )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: The projectile this weapon fires, which an attribute can replace
+//-----------------------------------------------------------------------------
+int CTFWeaponBaseGun::GetFiredProjectileType( void ) const
+{
+	int iProjectile = 0;
+	CALL_ATTRIB_HOOK_INT( iProjectile, override_projectile_type );
+	return iProjectile != 0 ? iProjectile : GetWeaponProjectileType();
+}
+
+//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 CBaseEntity *CTFWeaponBaseGun::FireProjectile( CTFPlayer *pPlayer )
 {
-	// New behavior: allow weapons to have attributes to specify what sort of
-	// projectile they fire.
-	int iProjectile = 0;
-	CALL_ATTRIB_HOOK_INT( iProjectile, override_projectile_type );
-
-	// Previous default behavior: ask the weapon type for what sort of projectile
-	// to launch.
-	if ( iProjectile == 0 )
-	{
-		iProjectile = GetWeaponProjectileType();
-	}
+	const int iProjectile = GetFiredProjectileType();
 
 	CBaseEntity *pProjectile = nullptr;
 

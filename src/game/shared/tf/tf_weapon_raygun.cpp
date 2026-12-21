@@ -213,7 +213,7 @@ void CTFRaygun::ClientEffectsThink( void )
 //-----------------------------------------------------------------------------
 float CTFRaygun::GetProjectileSpeed( void )
 {
-	return BISON_PROJECTILE_SPEED;
+	return m_pWeaponInfo->GetProjectileSpeed( BISON_PROJECTILE_SPEED );
 }
 
 //-----------------------------------------------------------------------------
@@ -221,7 +221,7 @@ float CTFRaygun::GetProjectileSpeed( void )
 //-----------------------------------------------------------------------------
 float CTFDRGPomson::GetProjectileSpeed( void )
 {
-	return POMSON_PROJECTILE_SPEED;
+	return m_pWeaponInfo->GetProjectileSpeed( POMSON_PROJECTILE_SPEED );
 }
 
 //-----------------------------------------------------------------------------
