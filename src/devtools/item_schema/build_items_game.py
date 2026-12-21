@@ -61,6 +61,12 @@ changes. Afterwards it parses its own output and
 checks every kept item resolves the same as before, apart from what was meant
 to be removed, and that nothing still names a removed item or attribute.
 
+Its output predates the current format of "weapon_data", and the balancing done
+by hand since. In the mod's schema, weapons have their stats and behaviors in
+"weapon_data" rather than "static_attrs" (see tf_weapon_schema_data.h), which
+this script doesn't do. Don't replace the mod's schema with its output: use that
+to find what changed in TF2's.
+
 Run it again whenever TF2's schema changes. It reports weapons that look like
 reskins but aren't in the tables below, so new ones can be reviewed.
 """
