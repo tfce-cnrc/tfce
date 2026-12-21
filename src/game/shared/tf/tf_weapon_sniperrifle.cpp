@@ -822,8 +822,8 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 
 			if ( iKeepZoom )
 			{
-				// Staying zoomed in restarts the headshot, charging and damage delays once the next shot can be
-				// fired, as if we had just scoped in
+				// Staying zoomed in restarts the charging and damage delays once the next shot can be fired, as if
+				// we had just scoped in. Headshots can crit again right away.
 				m_flKeptZoomShotTime = Max( gpGlobals->curtime, (float)m_flNextPrimaryAttack );
 			}
 			// do not zoom out if we're under rage or about to enter it
@@ -866,7 +866,7 @@ void CTFSniperRifle::Fire( CTFPlayer *pPlayer )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: When the scope-in delays started counting: scoping in, or the last shot that kept us zoomed in
+// Purpose: When the charging and damage delays started counting: scoping in, or the last shot that kept us zoomed in
 //-----------------------------------------------------------------------------
 float CTFSniperRifle::GetZoomStartTime( CTFPlayer *pPlayer ) const
 {
@@ -1092,10 +1092,10 @@ bool CTFSniperRifle::CanFireCriticalShot( bool bIsHeadshot, CBaseEntity *pTarget
 				return false;
 			}
 
-			// no crits for a moment after starting to zoom
+			// no crits for a moment after starting to zoom. Shots that keep us zoomed in don't restart this delay.
 			float flHeadshotDelay = TF_WEAPON_SNIPERRIFLE_NO_CRIT_AFTER_ZOOM_TIME;
 			CALL_ATTRIB_HOOK_FLOAT( flHeadshotDelay, add_sniper_headshot_delay );
-			if ( ( gpGlobals->curtime - GetZoomStartTime( pPlayer ) ) < flHeadshotDelay )
+			if ( ( gpGlobals->curtime - pPlayer->GetFOVTime() ) < flHeadshotDelay )
 			{
 				return false;
 			}
