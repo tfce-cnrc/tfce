@@ -876,6 +876,7 @@ server_sources = files(
 
 	# game/server/tf
 	'tf/tf_weapon_builder.cpp',
+	'tf/tf_weapon_stats_dump.cpp',
 
 	# game/shared/tf
 	'../shared/tf/tf_weapon_club.cpp',
