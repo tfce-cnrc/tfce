@@ -3328,6 +3328,7 @@ CItemModelPanelToolTip::CItemModelPanelToolTip( vgui::Panel *parent, const char 
 : vgui::BaseTooltip( parent, text )
 , m_pMouseOverItemPanel( nullptr )
 , m_iPositioningStrategy( IPTTP_BOTTOM_SIDE )
+, m_iBottomMargin( YRES(32) )
 {
 	m_hCurrentPanel = nullptr;
 	SetTooltipDelay( 100 );
@@ -3397,7 +3398,7 @@ bool CItemModelPanelToolTip::ValidatePosition( CItemModelPanel *pItemPanel, int 
 	{
 		*iYPos = 0;
 	}
-	else if ( (*iYPos + m_pMouseOverItemPanel->GetTall() + YRES(32)) > m_pParentPanel->GetTall() )
+	else if ( (*iYPos + m_pMouseOverItemPanel->GetTall() + m_iBottomMargin) > m_pParentPanel->GetTall() )
 	{
 		// Move it up above our item
 		int iYPosNew = iItemY - m_pMouseOverItemPanel->GetTall() - YRES(4);
@@ -3479,13 +3480,25 @@ void CItemModelPanelToolTip::PerformLayout()
 			int iYPos = 0;
 
 			// Loop through the positions in our strategy, and hope we find a valid spot
+			bool bValid = false;
 			for ( int i = 0; i < NUM_POSITIONS_PER_STRATEGY; i++ )
 			{
 				itempanel_tooltippos_t iPos = g_iTooltipStrategies[m_iPositioningStrategy][i];
 				GetPosition( iPos, pItemPanel, x, y, &iXPos, &iYPos );
 
-				if ( ValidatePosition( pItemPanel, x, y, &iXPos, &iYPos ) )
+				bValid = ValidatePosition( pItemPanel, x, y, &iXPos, &iYPos );
+				if ( bValid )
 					break;
+			}
+
+			// Too tall to go above or below the item, or to be centered next to it. Go to the side
+			// with more room, as low as fits.
+			if ( !bValid )
+			{
+				const bool bRight = x + pItemPanel->GetWide() / 2 < m_pParentPanel->GetWide() / 2;
+				GetPosition( bRight ? IPTTP_RIGHT_CENTERED : IPTTP_LEFT_CENTERED, pItemPanel, x, y, &iXPos, &iYPos );
+				iXPos = clamp( iXPos, 0, MAX( m_pParentPanel->GetWide() - m_pMouseOverItemPanel->GetWide(), 0 ) );
+				iYPos = clamp( iYPos, 0, MAX( m_pParentPanel->GetTall() - m_iBottomMargin - m_pMouseOverItemPanel->GetTall(), 0 ) );
 			}
 
 			m_pMouseOverItemPanel->SetPos( iXPos, iYPos );

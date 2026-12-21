@@ -429,6 +429,9 @@ public:
 	void SetupPanels( vgui::Panel *pParentPanel, CItemModelPanel *pMouseOverItemPanel ) { m_pParentPanel = pParentPanel; m_pMouseOverItemPanel = pMouseOverItemPanel; }
 	void SetPositioningStrategy( itempanel_tooltip_strategies_t iStrat ) { m_iPositioningStrategy = iStrat; }
 
+	// The height at the bottom of the parent panel to keep free, like when a footer covers it
+	void SetBottomMargin( int iBottomMargin ) { m_iBottomMargin = iBottomMargin; }
+
 private:
 	void GetPosition( itempanel_tooltippos_t iTooltipPosition, CItemModelPanel *pItemPanel, int iItemX, int iItemY, int *iXPos, int *iYPos );
 	bool ValidatePosition( CItemModelPanel *pItemPanel, int iItemX, int iItemY, int *iXPos, int *iYPos );
@@ -440,6 +443,7 @@ private:
 
 	itempanel_tooltip_strategies_t	m_iPositioningStrategy;
 	bool							m_bHorizontalPreferLeft;
+	int								m_iBottomMargin;
 };
 
 //-----------------------------------------------------------------------------

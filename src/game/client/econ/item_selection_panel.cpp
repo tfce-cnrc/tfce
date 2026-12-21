@@ -679,6 +679,11 @@ void CEquipSlotItemSelectionPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 void CEquipSlotItemSelectionPanel::PerformLayout( void ) 
 {
 	BaseClass::PerformLayout();
+
+	// Comparisons can be long. Keep them above the footer of the character info panel.
+	int iBottomX = 0, iBottomY = GetTall();
+	LocalToScreen( iBottomX, iBottomY );
+	m_pMouseOverTooltip->SetBottomMargin( MAX( iBottomY - ( ScreenHeight() - YRES(60) ), 0 ) );
 }
 
 //-----------------------------------------------------------------------------
