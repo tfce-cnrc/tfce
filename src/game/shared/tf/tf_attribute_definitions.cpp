@@ -985,8 +985,7 @@ constexpr SAttributeDefinitionInfo g_AttributeDefinitions[] =
 	SAttributeDefinitionInfo( 280, "override projectile type", "override_projectile_type" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Value( ATTRVALUE_INT )
-		.Effect( ATTRIB_EFFECT_POSITIVE )
-		.WeaponData( "OverrideProjectileType" ),
+		.Effect( ATTRIB_EFFECT_POSITIVE ),
 	SAttributeDefinitionInfo( 281, "energy weapon no ammo", "energy_weapon_no_ammo" )
 		.Format( ATTDESCFORM_VALUE_IS_ADDITIVE )
 		.Effect( ATTRIB_EFFECT_POSITIVE )

@@ -4945,9 +4945,9 @@
 				"engineer" "1"
 				"pyro" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"single wep deploy time"	"0.5"
+				"DeployTimeScale"	"0.5"
 			}
 			"visuals"
 			{
@@ -5065,13 +5065,16 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"HolsterTimeScale"	"1.4"
+				"RandomCritChanceScale"	"0"
+				"CritVsBurningPlayers"	"1"
+				"ExtinguishBurningOnHit"	"1"
+			}
 			"static_attrs"
 			{
 				"damage"	"0.55"
-				"single wep holster time"	"1.4"
-				"crit mod disabled"						"0"
-				"crit vs burning players"	"1"
-				"extinguish burning on hit"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -5087,9 +5090,9 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"extinguish restores health"			"20"
+				"ExtinguishRestoresHealth"	"20"
 			}
 			"visuals"
 			{
@@ -5134,9 +5137,9 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -7"
+				"MinViewmodelOffset"	"10 0 -7"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -5159,10 +5162,10 @@
 					"ACT_MELEE_VM_INSPECT_END"		"ACT_SPECIAL_VM_INSPECT_END"
 				}
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"single wep deploy time"	"1.75"
-				"single wep holster time"	"1.75"
+				"DeployTimeScale"	"1.75"
+				"HolsterTimeScale"	"1.75"
 			}
 		}
 
@@ -5185,9 +5188,9 @@
 			{
 				"medic"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -12"
+				"MinViewmodelOffset"	"10 0 -12"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -5212,9 +5215,9 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -14"
+				"MinViewmodelOffset"	"10 0 -14"
 			}
 			"mouse_pressed_sound"	"ui/item_bottle_pickup.wav"
 			"visuals"
@@ -5245,9 +5248,9 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
 		}
@@ -5271,13 +5274,13 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"mult charge turn control"	"3"
-				"max health additive"	"25"
-				"allowed in medieval mode"	"1"
-				"damage force"	"0.5"
-				"move speed additive"	"0.15"
+				"ChargeTurnControl"	"3"
+				"MaxHealthBonus"	"25"
+				"AllowedInMedievalMode"	"1"
+				"KnockbackTakenScale"	"0.5"
+				"MoveSpeedBonus"	"0.15"
 			}
 			"visuals"
 			{
@@ -5332,15 +5335,15 @@
 			"item_iconname"	"eternal_reward"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_eternal_reward/c_eternal_reward"
 			"model_player"	"models/workshop/weapons/c_models/c_eternal_reward/c_eternal_reward.mdl"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"5 0 -4"
-				"disguise on backstab"	"1"
-				"silent killer"	"1"
-				"lunchbox adds minicrits"	"1"
-				"special taunt"	"1"
-				"mult cloak rate"	"0.3"
-				"no disguise while cloaked"	"1"
+				"MinViewmodelOffset"	"5 0 -4"
+				"DisguiseOnBackstab"	"1"
+				"SilentKiller"	"1"
+				"WeaponMode"	"1"
+				"SpecialTaunt"	"1"
+				"CloakRate"	"0.3"
+				"NoDisguiseWhileCloaked"	"1"
 			}
 		}
 
@@ -5355,15 +5358,15 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"12 -3 -10"
-				"is_a_sword"	"72"
-				"crit mod disabled"	"0"
-				"max health additive"	"-25"
-				"decapitate type"	"1"
-				"special taunt"	"1"
-				"max health per head"	"15"
+				"MinViewmodelOffset"	"12 -3 -10"
+				"IsASword"	"72"
+				"RandomCritChanceScale"	"0"
+				"MaxHealthBonus"	"-25"
+				"DecapitateType"	"1"
+				"SpecialTaunt"	"1"
+				"MaxHealthPerHead"	"15"
 			}
 			"visuals"
 			{
@@ -5407,9 +5410,9 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -9"
+				"MinViewmodelOffset"	"10 0 -9"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -5450,9 +5453,9 @@
 					}
 				}
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-			"min_viewmodel_offset"		"10 0 -7"
+				"MinViewmodelOffset"	"10 0 -7"
 			}
 		}
 
@@ -5466,9 +5469,9 @@
 			"image_inventory"	"backpack/weapons/c_models/c_flamethrower/c_flamethrower"
 			"model_player"	"models/weapons/c_models/c_flamethrower/c_flamethrower.mdl"
 			"attach_to_hands"	"1"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
+				"MinViewmodelOffset"	"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"flamethrower"
@@ -5491,9 +5494,9 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
+				"MinViewmodelOffset"	"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"grenade_launcher"
@@ -5517,14 +5520,17 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"WeaponMode"	"2"
+				"MoveSpeedBonusWhileActive"	"0.3"
+				"SelfMarkForDeath"	"3"
+				"SlowSelfOnHolster"	"2"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"			"10 0 -10"
-				"lunchbox adds minicrits"	"2"
-				"move speed bonus while active"	"0.3"
 				"damage"	"0.75"
-				"self mark for death"	"3"
-				"slow self on holster"	"2"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -5610,9 +5616,9 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"8 0 -6"
+				"MinViewmodelOffset"	"8 0 -6"
 			}
 			"mouse_pressed_sound"	"ui/item_watch_pickup.wav"
 		}
@@ -5635,12 +5641,12 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"jarate description"	"1"
-				"extinguish reduces cooldown"	"0.8"
-				"jar coating duration"	"12"
+				"MinViewmodelOffset"	"10 0 -9"
+				"JarateDescription"	"1"
+				"ExtinguishReducesCooldown"	"0.8"
+				"JarCoatingDuration"	"12"
 			}
 			"visuals"
 			{
@@ -5671,9 +5677,9 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"5 0 -4"
+				"MinViewmodelOffset"	"5 0 -4"
 			}
 			"visuals"
 			{
@@ -5761,10 +5767,10 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"allowed in medieval mode"	"1"
-				"extinguish reduces cooldown"	"0.8"
+				"AllowedInMedievalMode"	"1"
+				"ExtinguishReducesCooldown"	"0.8"
 			}
 			"visuals"
 			{
@@ -5795,9 +5801,9 @@
 			{
 				"medic"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -9"
+				"MinViewmodelOffset"	"10 0 -9"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"medigun"
@@ -5841,9 +5847,9 @@
 				"sound_special2"	"MVM.GiantHeavyGunWindDown"
 				"sound_special3"	"MVM.GiantHeavyGunSpin"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -9"
+				"MinViewmodelOffset"	"10 0 -9"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"minigun"
@@ -5868,9 +5874,9 @@
 				"engineer"	"1"
 				"scout" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"				"10 0 -10"
+				"MinViewmodelOffset"	"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"		"pistol"
@@ -5892,9 +5898,9 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"		"revolver"
@@ -5922,9 +5928,9 @@
 				"sound_burst"		"MVM.GiantSoldierRocketShootCrit"
 				"sound_special1"	"MVM.GiantSoldierRocketExplode"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 -3 -10"
+				"MinViewmodelOffset"	"10 -3 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"rocketlauncher"
@@ -5966,14 +5972,14 @@
 			{
 				"heavy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -11"
-				"item_meter_charge_type"						"1"
-				"item_meter_charge_rate"			"30"
-				"meter_label"							"#TF_Sandwich"
-				"special taunt"	"1"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 0 -11"
+				"ItemMeterChargeType"	"1"
+				"ItemMeterChargeRate"	"30"
+				"MeterLabel"	"#TF_Sandwich"
+				"SpecialTaunt"	"1"
+				"AllowedInMedievalMode"	"1"
 			}
 		}
 
@@ -5993,9 +5999,9 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"5 -2 -4"
+				"MinViewmodelOffset"	"5 -2 -4"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -6016,9 +6022,9 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -11"
+				"MinViewmodelOffset"	"10 0 -11"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"scattergun"
@@ -6039,11 +6045,11 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"0 0 -5"
-				"special taunt"	"1"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"0 0 -5"
+				"SpecialTaunt"	"1"
+				"AllowedInMedievalMode"	"1"
 			}
 			"visuals"
 			{
@@ -6078,9 +6084,9 @@
 			"model_player"	"models/weapons/c_models/c_shotgun/c_shotgun.mdl"
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"shotgun"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
+				"MinViewmodelOffset"	"10 0 -9"
 			}
 		}
 
@@ -6104,10 +6110,10 @@
 				"soldier" "secondary"
 				"heavy" "secondary"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"5 -2 -10"
-				"special taunt"	"1"
+				"MinViewmodelOffset"	"5 -2 -10"
+				"SpecialTaunt"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"shotgun"
@@ -6128,9 +6134,9 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 -6 -12"
+				"MinViewmodelOffset"	"10 -6 -12"
 			}
 			"mouse_pressed_sound"	"ui/item_shovel_pickup.wav"
 		}
@@ -6171,9 +6177,9 @@
 					}
 				}
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -7"
+				"MinViewmodelOffset"	"10 0 -7"
 			}
 			"particle_suffix"		"smg"
 		}
@@ -6221,9 +6227,9 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
+				"MinViewmodelOffset"	"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"		"stickybomb_launcher"
@@ -6244,9 +6250,9 @@
 			{
 				"medic"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -12"
+				"MinViewmodelOffset"	"10 0 -12"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 		}
@@ -6276,9 +6282,9 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"12 0 -8"
+				"MinViewmodelOffset"	"12 0 -8"
 			}
 			"visuals"
 			{
@@ -6311,9 +6317,9 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 -2 -9"
+				"MinViewmodelOffset"	"10 -2 -9"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"		"wrench"
@@ -6674,9 +6680,9 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -10"				
+				"MinViewmodelOffset"	"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
@@ -6705,9 +6711,9 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -10"				
+				"MinViewmodelOffset"	"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
@@ -6734,9 +6740,9 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"				
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 		}
 		"28"
@@ -6756,9 +6762,9 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -8"				
+				"MinViewmodelOffset"	"10 0 -8"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
@@ -6815,9 +6821,9 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
+				"MinViewmodelOffset"	"10 0 -10"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
@@ -6868,13 +6874,16 @@
 				"engineer" 	"1"
 				"pyro" 		"1"
 			}
+			"weapon_data"
+			{
+				"ReloadTimeScaleHidden"	"0"
+				"DeployTimeScale"	"0"
+				"HolsterTimeScale"	"0.2"
+				"ForceWeaponSwitch"	"1"
+			}
 			"static_attrs"
 			{
-				"reload time increased hidden"	"0"
 				"override projectile type"	"26"
-				"single wep deploy time"	"0"
-				"single wep holster time"	"0.2"
-				"force weapon switch"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 		}
@@ -6897,12 +6906,15 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"MedigunChargeIsCritBoost"	"1"
+				"SpecialTaunt"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"medigun charge is crit boost"	"1"
 				"ubercharge rate"	"1.25"
-				"special taunt"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"tags"
@@ -6975,11 +6987,14 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -12"
+				"HealOnHitForRapidfire"	"3"
+				"HealthDrain"	"-2"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -12"				
-				"heal on hit for rapidfire"	"3"
-				"health drain medic"	"-2"
 				"projectile speed"	"0.75"
 			}
 			"visuals"
@@ -7030,12 +7045,15 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -12"
+				"UberchargeOnHit"	"0.2"
+				"WeaponMode"	"1"
+				"SpecialTaunt"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -12"
-				"add uber charge on hit"	"0.2"
-				"lunchbox adds minicrits"	"1"
-				"special taunt"	"1"
 				"damage"	"0.8"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
@@ -7064,9 +7082,9 @@
 			{
 				"can_be_festivized"		"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -9"				
+				"MinViewmodelOffset"	"10 0 -9"
 			}
 			"visuals"
 			{
@@ -7115,12 +7133,12 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"hidden secondary max ammo penalty"	"0.5"
-				"special taunt"	"1"
-				"crit_vs_burning_FLARES_DISPLAY_ONLY"	"1"
+				"MinViewmodelOffset"	"10 0 -10"
+				"SecondaryAmmoScaleHidden"	"0.5"
+				"SpecialTaunt"	"1"
+				"CritVsBurningFlaresDisplayOnly"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"tags"
@@ -7167,13 +7185,16 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"FlamethrowerBackCrit"	"1"
+				"MinViewmodelOffset"	"10 -3 -10"
+				"AirblastCannotReflectProjectiles"	"1"
+			}
 			"static_attrs"
 			{
 				"airblast cost"	"2.0"
-				"mod flamethrower back crit"			"1"
-				"min_viewmodel_offset"					"10 -3 -10"
 				"flame cooldown time increased"	"1.5"
-				"airblast cannot reflect projectiles"	"1"
 			}
 			"visuals"
 			{
@@ -7220,13 +7241,16 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"WeaponMode"	"1"
+				"SpinDownTimeScale"	"0.6"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"lunchbox adds minicrits"	"1"
 				"bullets per shot"	"0.75"
 				"fire rate"	"1.2"
-				"minigun spindown time"	"0.6"
 			}
 			"visuals"
 			{
@@ -7275,10 +7299,13 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"CritBoostOnKill"	"5"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -10"
-				"critboost on kill"	"5"
 				"fire rate"	"1.2"
 			}
 			"hide_bodygroups_deployed_only"	"1"
@@ -7349,11 +7376,14 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"BatLaunchesBalls"	"1"
+				"SpecialTaunt"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
-				"mod bat launches balls"	"1"
-				"special taunt"	"1"
 				"damage"	"0.65"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
@@ -7380,14 +7410,17 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"ScattergunNoReloadSingle"	"1"
+				"DisableFancyClassSelectAnim"	"1"
+				"ScattergunHasSelfKnockback"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
 				"bullets per shot"	"1.5"
 				"clip size additive"	"-4"
-				"scattergun no reload single"	"1"
-				"disable fancy class select anim"	"1"
-				"scattergun has self knockback"	"1"
 				"weapon spread"	"1.2"
 				"mod ammo per shot"	"2"
 			}
@@ -7490,15 +7523,15 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"item_meter_charge_type"						"1"
-				"item_meter_charge_rate"			"30"
-				"meter_label"							"#TF_Unique_Backstab_Shield"
-				"backstab shield"	"1"
-				"allowed in medieval mode"	"1"
-				"move speed"	"1.1"
-				"dmg taken from melee reduced"	"0.5"
+				"ItemMeterChargeType"	"1"
+				"ItemMeterChargeRate"	"30"
+				"MeterLabel"	"#TF_Unique_Backstab_Shield"
+				"BackstabShield"	"1"
+				"AllowedInMedievalMode"	"1"
+				"MoveSpeedScale"	"1.1"
+				"DamageTakenFromMeleeReduced"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
@@ -7523,13 +7556,13 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"8 0 -6"	
-				"set cloak is feign death"	"1"
-				"cloak_consume_on_feign_death_activate"	"0.33"
-				"mult cloak meter regen rate"	"1.5"
-				"mod_cloak_no_regen_from_items"	"1"
+				"MinViewmodelOffset"	"8 0 -6"
+				"CloakIsFeignDeath"	"1"
+				"CloakConsumeOnFeignDeathActivate"	"0.33"
+				"CloakMeterRegenRate"	"1.5"
+				"CloakNoRegenFromItems"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_watch_pickup.wav"
 		}
@@ -7549,11 +7582,11 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"8 0 -6"	
-				"mult decloak rate"	"0.5"
-				"cloak blink time penalty"	"1.7"
+				"MinViewmodelOffset"	"8 0 -6"
+				"DecloakRate"	"0.5"
+				"CloakBlinkTimePenalty"	"1.7"
 			}
 			"mouse_pressed_sound"	"ui/item_watch_pickup.wav"
 		}
@@ -7577,14 +7610,17 @@
 			{
 				"spy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"CritDamageFalloff"	"1"
+				"RevolverUseHitLocations"	"1"
+				"RandomCritChanceScale"	"0"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
-				"crit_dmg_falloff"			"1"
-				"revolver use hit locations"	"1"
 				"damage"	"0.85"
 				"fire rate"	"1.2"
-				"crit mod disabled"	"0"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"tags"
@@ -7640,13 +7676,16 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -10"
+				"DisableFancyClassSelectAnim"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 -3 -10"				
 				"blast radius"	"0.4"
 				"projectile speed"	"1.8"
 				"damage"	"1.25"
-				"disable fancy class select anim"	"1"
 			}
 			"visuals"
 			{
@@ -7682,14 +7721,17 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -11"
+				"SpecialTaunt"	"1"
+				"MiniCritVsLowHealth"	"0.6"
+				"CritVsLowHealth"	"0.4"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 -3 -11"
-				"special taunt"	"1"
 				"damage"	"0.5"
 				"fire rate"	"1.3"
-				"minicrit vs low health"	"0.6"
-				"crit vs low health"	"0.4"
 			}
 			"visuals"
 			{
@@ -7728,11 +7770,11 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 -2 -5"
-				"mod soldier buff type"	"1"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 -2 -5"
+				"SoldierBuffType"	"1"
+				"AllowedInMedievalMode"	"1"
 			}
 			"visuals"
 			{
@@ -7780,14 +7822,17 @@
 			{
 				"demoman"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"StickyDetonateMode"	"1"
+				"StickyArmOnSurfaceOnly"	"1"
+				"StickybombNoCharge"	"1"
+				"BlastDamageToSelf"	"0.7"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -10"				
-				"sticky detonate mode"	"1"
 				"fire rate"	"0.5"
-				"sticky arm on surface only"	"1"
-				"stickybomb no charge"	"1"
-				"blast dmg to self"	"0.7"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 		}
@@ -7815,11 +7860,11 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"allowed in medieval mode"	"1"
-				"dmg taken from blast"	"0.65"
-				"charge impact damage"	"1.5"
+				"AllowedInMedievalMode"	"1"
+				"DamageTakenFromBlast"	"0.65"
+				"ChargeImpactDamage"	"1.5"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
@@ -7827,9 +7872,9 @@
 		{
 			"name"	"The Eyelander"
 			"prefab"	"weapon_eyelander weapon_script_tf_weapon_sword"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -11"				
+				"MinViewmodelOffset"	"10 0 -11"
 			}
 			"tags"
 			{
@@ -7887,10 +7932,10 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"rocket jump damage reduction"	"0.4"
-				"allowed in medieval mode"	"1"
+				"RocketJumpDamageReduction"	"0.4"
+				"AllowedInMedievalMode"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -7934,14 +7979,17 @@
 				"engineer"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
+			"weapon_data"
+			{
+				"SentryKilledRevenge"	"1"
+				"LoseRevengeCritsOnDeathDisplayOnly"	"1"
+				"RandomCritChanceScale"	"0"
+				"SpecialTaunt"	"1"
+				"MinViewmodelOffset"	"10 0 -9"
+			}
 			"static_attrs"
 			{
-				"mod sentry killed revenge"	"1"
-				"lose revenge crits on death DISPLAY ONLY"	"1"
-				"crit mod disabled"	"0"
 				"clip size additive"	"-3"
-				"special taunt"	"1"
-				"min_viewmodel_offset"		"10 0 -9"
 				"fire rate"	"0.8"
 			}
 			"visuals"
@@ -7986,15 +8034,15 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 -2 -7"				
-				"gunslinger punch combo"	"1"
-				"mod wrench builds minisentry"	"1"
-				"max health additive"	"25"
-				"engineer sentry build rate multiplier"	"2.5"
-				"crit mod disabled"	"0"
-				"special taunt"	"1"
+				"MinViewmodelOffset"	"10 -2 -7"
+				"GunslingerPunchCombo"	"1"
+				"WrenchBuildsMinisentry"	"1"
+				"MaxHealthBonus"	"25"
+				"EngineerSentryBuildRateMultiplier"	"2.5"
+				"RandomCritChanceScale"	"0"
+				"SpecialTaunt"	"1"
 			}
 			"visuals"
 			{
@@ -8033,11 +8081,14 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"DeployTimeScale"	"1.3"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -9"				
 				"damage"	"1.5"
-				"single wep deploy time"	"1.3"
 				"melee attack delay"	"1.3"
 				"fire rate"	"2.0"
 			}
@@ -8079,14 +8130,14 @@
 				"soldier"	"1"
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 -3 -11"
-				"increase player capture value"	"1"
-				"move speed bonus flag carrier"	"0.1"
-				"pd deposit speed increased"	"2"
-				"patient overheal penalty"	"0.5"
-				"health from healers"	"0.7"
+				"MinViewmodelOffset"	"10 -3 -11"
+				"CaptureValueBonus"	"1"
+				"MoveSpeedBonusFlagCarrier"	"0.1"
+				"PlayerDestructionDepositSpeed"	"2"
+				"PatientOverhealPenalty"	"0.5"
+				"HealthFromHealers"	"0.7"
 			}
 			"visuals"
 			{
@@ -8134,14 +8185,17 @@
 			{
 				"engineer"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -2 -9"
+				"RandomCritChanceScale"	"0"
+				"EngineerBuildingHealthBonus"	"1.2"
+				"BuildingMaxLevelPenalty"	"-1"
+				"RedeployTimeDecreased"	"0.5"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 -2 -9"				
-				"crit mod disabled"	"0"
 				"damage"	"1.2"
-				"engy building health bonus"	"1.2"
-				"building max level penalty"	"-1"
-				"redeploy time decreased"	"0.5"
 			}
 			"visuals"
 			{
@@ -8175,15 +8229,15 @@
 			{
 				"heavy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"			"10 0 -11"
-				"item_meter_charge_type"				"1"
-				"item_meter_charge_rate"	"10"
-				"meter_label"					"#TF_Sandwich"
-				"lunchbox adds maxhealth bonus"	"1"
-				"special taunt"	"1"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 0 -11"
+				"ItemMeterChargeType"	"1"
+				"ItemMeterChargeRate"	"10"
+				"MeterLabel"	"#TF_Sandwich"
+				"LunchboxAddsMaxHealthBonus"	"1"
+				"SpecialTaunt"	"1"
+				"AllowedInMedievalMode"	"1"
 			}
 		}
 		"160"
@@ -8247,10 +8301,10 @@
 				}
 				"sound_deploy"	"Scout.DodgeCanOpen"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"lunchbox adds minicrits"	"2"
-				"mod_mark_attacker_for_death"	"3.0"
+				"WeaponMode"	"2"
+				"MarkAttackerForDeath"	"3.0"
 			}
 		}
 		"169"
@@ -8275,10 +8329,10 @@
 			{
 				"material_override"	"models/weapons/c_items/gold_wrench.vmt"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 -2 -9"
-				"turn to gold"	"1"
+				"MinViewmodelOffset"	"10 -2 -9"
+				"TurnToGold"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_medal_pickup.wav"
 		}
@@ -8305,12 +8359,15 @@
 			{
 				"sniper"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"BleedingDuration"	"8"
+				"DeployTimeScale"	"0.75"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -6"				
-				"bleeding duration"	"8"
 				"damage"	"0.7"
-				"single wep deploy time"	"0.75"
 			}
 			"visuals"
 			{
@@ -8340,13 +8397,16 @@
 			{
 				"demoman"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -10"
+				"IsASword"	"72"
+				"ProvideOnActive"	"1"
+				"MoveSpeedScale"	"0.85"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"			"10 -3 -10"
-				"is_a_sword"	"72"
-				"provide on active"	"1"
 				"damage"	"1.2"
-				"move speed"	"0.85"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"scotsmans_skullcutter"
@@ -8395,14 +8455,17 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -12"
+				"UberchargePreservedOnSpawnMax"	"0.7"
+				"MaxHealthBonus"	"-25"
+				"WeaponMode"	"2"
+				"HealOnHitForSlowfire"	"30"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -12"
-				"ubercharge_preserved_on_spawn_max"	"0.7"
-				"max health additive"	"-25"
-				"lunchbox adds minicrits"	"2"
 				"damage"	"0.5"
-				"heal on hit for slowfire"	"30"
 			}
 			"visuals"
 			{
@@ -8591,9 +8654,9 @@
 					"ACT_VM_SWINGHARD"	"ACT_MELEE_VM_SWINGHARD"
 				}
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"special taunt"	"1"
+				"SpecialTaunt"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
 		}
@@ -8614,9 +8677,9 @@
 			{
 				"heavy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"special taunt"	"1"
+				"SpecialTaunt"	"1"
 			}
 			"visuals"
 			{
@@ -9220,13 +9283,16 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 2 -9"
+				"HealOnKill"	"30"
+				"MoveSpeedScale"	"1.1"
+				"MaxHealthBonus"	"-25"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"				"10 2 -9"
-				"heal on kill"	"30"
-				"move speed"	"1.1"
 				"damage"	"0.75"
-				"max health additive"	"-25"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"powerjack"
@@ -9263,11 +9329,14 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"DeployTimeScale"	"0.4"
+				"HolsterTimeScale"	"0.7"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"single wep deploy time"		"0.4"
-				"single wep holster time"	"0.7"
 				"damage"	"0.75"
 				"airblast cost"	"0.75"
 				"airblast refire time decreased"	"0.7"
@@ -9311,18 +9380,18 @@
 				"printname"	"#TF_Weapon_Peppergun"
 				"PunchAngle"	"0"
 				"BrassModel"	"models/weapons/shells/shell_pistol.mdl"
+				"MinViewmodelOffset"	"10 0 -11"
+				"ScattergunNoReloadSingle"	"1"
+				"ReloadTimeScaleHidden"	"1.5"
+				"DisableFancyClassSelectAnim"	"1"
 			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -11"
-				"scattergun no reload single"	"1"
 				"clip size additive"	"-2"
 				"fire rate"	"0.6"
 				"weapon spread"	"0.5"
 				"bullets per shot"	"0.4"
 				"damage"	"2"
-				"reload time increased hidden"	"1.5"
-				"disable fancy class select anim"	"1"
 			}
 			"show_in_armory"	"1"
 			"item_type_name"	"#TF_Weapon_Peppergun"
@@ -9409,9 +9478,9 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"				"10 0 -7"
+				"MinViewmodelOffset"	"10 0 -7"
 			}
 			"mouse_pressed_sound"	"ui/item_gooey_pickup.wav"
 			"particle_suffix"	"holy_mackerel"
@@ -9447,9 +9516,9 @@
 			"prefab" "weapon_madmilk weapon_script_tf_weapon_jar_milk"
 			"attach_to_hands"	"1"
 			"inspect_panel_dist" 	"25"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -6"				
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 			"visuals"
 			{
@@ -9484,13 +9553,16 @@
 			{
 				"spy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"ReloadWhileCloaked"	"1"
+				"NoCloakDamageFlicker"	"1"
+				"QuietUnstealth"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -6"				
 				"damage"	"0.5"
-				"reload while cloaked"	"1"
-				"no cloak damage flicker"	"1"
-				"quiet unstealth"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"visuals"
@@ -9520,9 +9592,9 @@
 			"inspect_panel_dist" "38"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_eternal_reward/c_eternal_reward"
 			"model_player"	"models/workshop/weapons/c_models/c_eternal_reward/c_eternal_reward.mdl"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"5 0 -4"
+				"MinViewmodelOffset"	"5 0 -4"
 			}
 			"visuals"
 			{
@@ -9556,12 +9628,12 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 -2 -5"
-				"mod soldier buff type"	"2"
-				"max health additive"	"20"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 -2 -5"
+				"SoldierBuffType"	"2"
+				"MaxHealthBonus"	"20"
+				"AllowedInMedievalMode"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_pack_pickup.wav"
 			"visuals"
@@ -9596,13 +9668,16 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"12 -4 -8"
+				"DisableFancyClassSelectAnim"	"1"
+				"HealOnHitFlat"	"15"
+				"ReloadTimeScale"	"0.85"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"12 -4 -8"
 				"clip size additive"	"-1"
-				"disable fancy class select anim"	"1"
-				"heal on hit flat"	"15"
-				"reload time"	"0.85"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"black_box"
@@ -9727,12 +9802,12 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"afterburn immunity"	"1"
-				"allowed in medieval mode"	"1"
-				"wet immunity"	"1"
-				"bleed immunity"	"1"
+				"AfterburnImmunity"	"1"
+				"AllowedInMedievalMode"	"1"
+				"WetImmunity"	"1"
+				"BleedImmunity"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_leather_pickup.wav"
 		}
@@ -9759,13 +9834,13 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"				
-				"provide on active"	"1"
-				"dmg taken increased"	"1.2"
-				"minicrits become crits"	"1"
-				"crit mod disabled"	"0"
+				"MinViewmodelOffset"	"10 0 -6"
+				"ProvideOnActive"	"1"
+				"DamageTakenIncreased"	"1.2"
+				"MiniCritsBecomeCrits"	"1"
+				"RandomCritChanceScale"	"0"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
 			"visuals"
@@ -9803,14 +9878,17 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -10"
+				"RandomCritChanceScale"	"0"
+				"NoSelfBlastDamage"	"2"
+				"PrimaryAmmoScale"	"3.0"
+				"CannotPickUpIntelligence"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 -3 -10"				
 				"damage"	"0"
-				"crit mod disabled"	"0"
-				"no self blast dmg"	"2"
-				"maxammo primary"	"3.0"
-				"cannot pick up intelligence"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"visuals"
@@ -9899,9 +9977,9 @@
 				"heavy"	"1"
 				"pyro" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -7"
+				"MinViewmodelOffset"	"10 0 -7"
 			}
 			"visuals"
 			{
@@ -9943,16 +10021,19 @@
 			{
 				"demoman"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"RandomCritChanceScale"	"0"
+				"NoSelfBlastDamage"	"1"
+				"SecondaryAmmoScale"	"3.0"
+				"CannotPickUpIntelligence"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
 				"damage"	"0"
-				"crit mod disabled"	"0"
-				"no self blast dmg"	"1"
-				"maxammo secondary"	"3.0"
 				"override projectile type"	"14"
 				"max pipebombs"	"-6"
-				"cannot pick up intelligence"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"visuals"
@@ -10093,14 +10174,17 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -12"
+				"ProvideOnActive"	"1"
+				"EnablesAOEHeal"	"1"
+				"HealthRegen"	"3"
+				"SpecialTaunt"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"			"10 0 -12"
-				"provide on active"	"1"
 				"damage"	"0.80"
-				"enables aoe heal"	"1"
-				"health regen"	"3"
-				"special taunt"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"amputator"
@@ -10139,12 +10223,12 @@
 			{
 				"medic"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"				"10 0 -14"
-				"sniper no headshots"	"1"
-				"maxammo primary"	"0.25"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 0 -14"
+				"SniperNoHeadshots"	"1"
+				"PrimaryAmmoScale"	"0.25"
+				"AllowedInMedievalMode"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"show_in_armory"	"1"
@@ -10190,12 +10274,12 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"12 0 -17"				
-				"crit mod disabled"	"0"
-				"explosive recharge time"	"16"
-				"damage penalty while explosive unready"	"0.65"
+				"MinViewmodelOffset"	"12 0 -17"
+				"RandomCritChanceScale"	"0"
+				"ExplosiveRechargeTime"	"16"
+				"DamagePenaltyWhileExplosiveUnready"	"0.65"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
@@ -10230,16 +10314,19 @@
 			{
 				"demoman"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"GrenadeNoSpin"	"1"
+				"DamageVsBuildingsScale"	"1.25"
+				"GrenadeExplodeOnWorldContact"	"1"
+				"SplashDamageScale"	"0.6"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"grenade no spin"	"1"
 				"projectile speed"	"1.3"
-				"dmg vs buildings"	"1.25"
 				"clip size additive"	"-2"
 				"blast radius"	"0.7"
-				"grenade explode on world contact"	"1"
-				"splash damage penalty"	"0.6"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"loch_n_load"
@@ -10288,12 +10375,15 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -11"
+				"HealOnKill"	"50"
+				"HealthGainPenalty"	"0.7"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -11"
 				"damage"	"1.2"
-				"heal on kill"	"50"
-				"health gain penalty"	"0.7"
 			}
 			"visuals"
 			{
@@ -10325,15 +10415,15 @@
 			{
 				"heavy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"				"10 0 -11"
-				"item_meter_charge_type"					"1"
-				"item_meter_charge_rate"		"30"
-				"meter_label"						"#TF_Sandwich"
-				"lunchbox adds minicrits"	"2"
-				"special taunt"	"1"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 0 -11"
+				"ItemMeterChargeType"	"1"
+				"ItemMeterChargeRate"	"30"
+				"MeterLabel"	"#TF_Sandwich"
+				"WeaponMode"	"2"
+				"SpecialTaunt"	"1"
+				"AllowedInMedievalMode"	"1"
 			}
 		}
 		"312"
@@ -10355,13 +10445,16 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"SpinDownTimeScale"	"1.3"
+				"SpunUpMoveSpeed"	"-0.2"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
 				"damage"	"1.20"
 				"minigun spinup time"	"1.3"
-				"minigun spindown time"	"1.3"
-				"spun up move speed"	"-0.2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"brass_beast"
@@ -10412,12 +10505,7 @@
 			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
-				"drop health pack on kill"	"1"
-				"bat launches snacks DISPLAY ONLY"	"1"
-				"health from packs"	"1.5"
 				"melee attack delay"	"1.5"
-				"move speed additive"	"-0.1"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"visuals"
@@ -10441,6 +10529,11 @@
 			"weapon_data"
 			{
 				"primary_ammo"	"TF_AMMO_GRENADES1"
+				"MinViewmodelOffset"	"10 0 -6"
+				"DropHealthPackOnKill"	"1"
+				"BatLaunchesSnacksDisplayOnly"	"1"
+				"HealthFromPacks"	"1.5"
+				"MoveSpeedBonus"	"-0.1"
 			}
 		}
 		"325"
@@ -10466,11 +10559,11 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
-				"bleeding duration"	"5"
-				"hit self on miss"	"1"
+				"MinViewmodelOffset"	"10 0 -6"
+				"BleedingDuration"	"5"
+				"HitSelfOnMiss"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"visuals"
@@ -10505,12 +10598,15 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"HealthFromHealers"	"0.25"
+				"HealthFromPacks"	"1.5"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
 				"damage"	"1.25"
-				"health from healers"	"0.25"
-				"health from packs"	"1.5"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"particle_suffix"	"back_scratcher"
@@ -10543,16 +10639,16 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"				"10 -3 -10"
-				"kill refills meter"	"0.25"
-				"is_a_sword"	"72"
-				"charge time"	"0.5"
-				"provide on active"	"1"
-				"dmg taken increased"	"1.15"
-				"crit mod disabled"	"0"
-				"special taunt"	"1"
+				"MinViewmodelOffset"	"10 -3 -10"
+				"KillRefillsMeter"	"0.25"
+				"IsASword"	"72"
+				"ShieldChargeTimeBonus"	"0.5"
+				"ProvideOnActive"	"1"
+				"DamageTakenIncreased"	"1.15"
+				"RandomCritChanceScale"	"0"
+				"SpecialTaunt"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"claidheamohmor"
@@ -10597,14 +10693,17 @@
 			{
 				"engineer"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -2 -9"
+				"ConstructionRate"	"1.3"
+				"RepairRate"	"0.70"
+				"DamageVsBuildingsScale"	"0.67"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"			"10 -2 -9"
-				"construction rate"	"1.3"
 				"fire rate"	"0.85"
-				"repair rate"	"0.70"
 				"damage"	"0.75"
-				"dmg vs buildings"	"0.67"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"jag"
@@ -10646,13 +10745,16 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"DamageFromRangedReduced"	"0.7"
+				"DamageFromMeleeIncreased"	"1.8"
+				"HolsterTimeScale"	"2.0"
+				"DeployTimeScale"	"2.0"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"dmg from ranged reduced"	"0.7"
-				"dmg from melee increased"	"1.8"
-				"single wep holster time"	"2.0"
-				"single wep deploy time"	"2.0"
 				"melee attack delay"	"1.3"
 			}	
 			"hide_bodygroups_deployed_only"	"1"
@@ -10710,11 +10812,7 @@
 			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
-				"crit vs burning players"	"1"
 				"damage"	"0.7"
-				"dmg taken from fire reduced on active"	"0.6"
-				"bat launches fireballs DISPLAY ONLY"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"visuals"
@@ -10730,6 +10828,10 @@
 			"weapon_data"
 			{
 				"primary_ammo"	"TF_AMMO_GRENADES1"
+				"MinViewmodelOffset"	"10 0 -6"
+				"CritVsBurningPlayers"	"1"
+				"DamageTakenFromFireReducedOnActive"	"0.6"
+				"BatLaunchesFireballsDisplayOnly"	"1"
 			}
 		}
 
@@ -10755,17 +10857,20 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"SecondaryAmmoScaleHidden"	"0.5"
+				"BlastDamageToSelf"	"1.50"
+				"MiniCritVsBurningPlayer"	"1"
+				"WeaponMode"	"1"
+				"SpecialTaunt"	"1"
+				"AfterburnTimeScale"	"1.6"
+				"ExplosionDestroysStickybombs"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"				"10 0 -10"
-				"hidden secondary max ammo penalty"	"0.5"
-				"blast dmg to self"	"1.50"
-				"minicrit vs burning player"	"1"
-				"lunchbox adds minicrits"	"1"
-				"special taunt"	"1"
 				"damage"	"1.5"
-				"weapon burn time"	"1.6"
-				"explosion destroys stickybombs"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"detonator"
@@ -10815,11 +10920,11 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 -5 -2"
-				"mod soldier buff type"	"3"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 -5 -2"
+				"SoldierBuffType"	"3"
+				"AllowedInMedievalMode"	"1"
 			}
 			"visuals"
 			{
@@ -10862,13 +10967,16 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"MarkForDeath"	"10"
+				"MiniCritsBecomeCrits"	"1"
+				"DeployTimeScale"	"0.4"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
-				"mark for death"	"10"
 				"damage"	"0.25"
-				"minicrits become crits"	"1"
-				"single wep deploy time"	"0.4"
 			}
 			"visuals"
 			{
@@ -10897,14 +11005,14 @@
 			"inspect_panel_dist" "35"
 			"image_inventory"	"backpack/workshop_partner/weapons/c_models/c_shogun_kunai/c_shogun_kunai"
 			"model_player"	"models/workshop_partner/weapons/c_models/c_shogun_kunai/c_shogun_kunai.mdl"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
-				"max health additive"	"-25"
-				"special taunt"	"1"
-				"heal on backstab kill"	"75"
-				"backstab angle widened"	"-0.5"
-				"no cloak damage resistance"	"1"
+				"MinViewmodelOffset"	"10 0 -6"
+				"MaxHealthBonus"	"-25"
+				"SpecialTaunt"	"1"
+				"HealOnBackstabKill"	"75"
+				"BackstabAngleWidened"	"-0.5"
+				"NoCloakDamageResistance"	"1"
 			}
 			"visuals"
 			{
@@ -10934,17 +11042,17 @@
 				"soldier"	"1"
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 -5 -10"
-				"is_a_sword"	"72"
-				"decapitate type"	"1"
-				"restore health on kill"	"50"
-				"crit mod disabled"	"0"
-				"honorbound"	"1"
-				"special taunt"	"1"
-				"max health per head"	"15"
-				"move speed per head"	"0.075"
+				"MinViewmodelOffset"	"10 -5 -10"
+				"IsASword"	"72"
+				"DecapitateType"	"1"
+				"RestoreHealthOnKill"	"50"
+				"RandomCritChanceScale"	"0"
+				"Honorbound"	"1"
+				"SpecialTaunt"	"1"
+				"MaxHealthPerHead"	"15"
+				"MoveSpeedPerHead"	"0.075"
 			}
 			"model_player_per_class"
 			{
@@ -10972,11 +11080,14 @@
 			{
 				"sniper"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"DamageBonusWithReducedHealth"	"1.6"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"				"10 0 -6"
 				"damage"	"0.7"
-				"dmg bonus with reduced health"	"1.6"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_small_pickup.wav"
 			"particle_suffix"	"shahanshah"
@@ -11054,14 +11165,14 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"				"10 -3 -10"
-				"is_a_sword"	"72"
-				"charge meter on hit"	"0.20"
-				"special taunt"	"1"
-				"decapitate type"	"1"
-				"move speed per head"	"0.04"
+				"MinViewmodelOffset"	"10 -3 -10"
+				"IsASword"	"72"
+				"ChargeMeterOnHit"	"0.20"
+				"SpecialTaunt"	"1"
+				"DecapitateType"	"1"
+				"MoveSpeedPerHead"	"0.04"
 			}
 			"mouse_pressed_sound"	"ui/item_knife_large_pickup.wav"
 			"particle_suffix"	"persian_persuader"
@@ -11125,12 +11236,12 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"allowed in medieval mode"	"1"
-				"dmg taken from fire"	"0.8"
-				"dmg taken from bullets"	"0.8"
-				"charge recharge rate increased"	"1.35"
+				"AllowedInMedievalMode"	"1"
+				"DamageTakenFromFire"	"0.8"
+				"DamageTakenFromBullets"	"0.8"
+				"ChargeRechargeRateIncreased"	"1.35"
 			}
 			"visuals"
 			{
@@ -11185,13 +11296,16 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"WeaponMode"	"2"
+				"MedigunChargeIsMegaheal"	"2"
+				"OverhealScale"	"0.5"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"lunchbox adds minicrits"	"2"
 				"heal rate"	"1.5"
-				"medigun charge is megaheal"	"2"
-				"overheal amount"	"0.5"
 			}
 			"visuals"
 			{
@@ -11254,12 +11368,15 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -14"
+				"WeaponMode"	"1"
+				"MoveSpeedScaleWhileActive"	"1.1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -14"				
-				"lunchbox adds minicrits"	"1"
 				"damage"	"0.9"
-				"mult_player_movespeed_active"	"1.1"
 				"clip size"	"1.25"
 			}
 			"visuals"
@@ -11327,12 +11444,15 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -4 -12"
+				"SeeEnemyHealth"	"1"
+				"DeployTimeScale"	"1.3"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 -4 -12"				
 				"fire rate"	"1.2"
-				"mod see enemy health"	"1"
-				"single wep deploy time"	"1.3"
 			}
 			"visuals"
 			{
@@ -11370,13 +11490,16 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -10"
+				"SplashDamageScale"	"0.85"
+				"MiniCritAirborneAny"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 -3 -10"				
 				"clip size additive"	"1"
 				"fire rate"	"0.8"
-				"splash damage penalty"	"0.85"
-				"mod mini-crit airborne any"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"visuals"
@@ -11414,12 +11537,15 @@
 				"soldier"	"secondary"
 				"heavy"	"secondary"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"DeployTimeScale"	"0.7"
+				"SpecialTaunt"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
 				"clip size additive"	"-2"
-				"single wep deploy time"	"0.7"
-				"special taunt"	"1"
 				"weapon spread"	"0.9"
 			}
 			"model_player"	"models/workshop/weapons/c_models/c_reserve_shooter/c_reserve_shooter.mdl"
@@ -11465,13 +11591,13 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 -3 -11"
-				"mod crit while airborne"	"1"
-				"crit mod disabled"	"0"
-				"dmg bonus while blast jumping"	"1.25"
-				"dmg penalty while not blast jumping"	"0.6"
+				"MinViewmodelOffset"	"10 -3 -11"
+				"CritWhileAirborne"	"1"
+				"RandomCritChanceScale"	"0"
+				"DamageBonusWhileBlastJumping"	"1.25"
+				"DamagePenaltyWhileNotBlastJumping"	"0.6"
 			}
 			"visuals"
 			{
@@ -11517,11 +11643,11 @@
 				"engineer" "1"
 				"pyro" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -7"
-				"turn to gold"	"1"
-				"special taunt"	"1"
+				"MinViewmodelOffset"	"10 0 -7"
+				"TurnToGold"	"1"
+				"SpecialTaunt"	"1"
 			}
 			"visuals"
 			{
@@ -11559,15 +11685,18 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"MinigunNoSpinSounds"	"1"
+				"SpunUpMoveSpeed"	"0.2"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"minigun no spin sounds"	"1"
 				"weapon spread"	"0.7"
 				"bullets per shot"	"0.5"
 				"damage"	"1.2"
 				"minigun spinup time"	"0.7"
-				"spun up move speed"	"0.2"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"tomislav"
@@ -11631,13 +11760,16 @@
 				"soldier"	"secondary"
 				"heavy"	"secondary"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"ReloadTimeScale"	"1.15"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"				"10 0 -10"
 				"damage"	"0.85"
 				"clip size additive"	"2"
 				"fire rate"	"0.85"
-				"reload time"	"1.15"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"family_business"
@@ -11677,15 +11809,18 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -8"
+				"ProvideOnActive"	"1"
+				"MoveSpeedBonusWhileActive"	"0.15"
+				"DamageTakenIncreased"	"1.2"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"			"10 0 -8"
 				"damage"	"0.3"
 				"fire rate"	"0.4"
-				"provide on active"	"1"
 				"melee attack delay"	"0.5"
-				"move speed bonus while active"	"0.15"
-				"dmg taken increased"	"1.2"
 			}
 			"visuals"
 			{
@@ -11720,15 +11855,15 @@
 			{
 				"heavy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -11"
-				"item_meter_charge_type"		"1"
-				"item_meter_charge_rate"			"10"
-				"meter_label"			"#TF_Sandwich"
-				"lunchbox adds maxhealth bonus"	"7"
-				"special taunt"	"1"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 0 -11"
+				"ItemMeterChargeType"	"1"
+				"ItemMeterChargeRate"	"10"
+				"MeterLabel"	"#TF_Sandwich"
+				"LunchboxAddsMaxHealthBonus"	"7"
+				"SpecialTaunt"	"1"
+				"AllowedInMedievalMode"	"1"
 			}
 		}
 
@@ -11756,14 +11891,14 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -11"
-				"energy weapon no ammo"					"1"
-				"energy weapon charged shot"			"1"
-				"energy weapon no hurt building"		"1"
-				"crits_become_minicrits"				"1"
-				"crit mod disabled"						"0"
+				"MinViewmodelOffset"	"10 0 -11"
+				"EnergyWeaponNoAmmo"	"1"
+				"EnergyWeaponChargedShot"	"1"
+				"EnergyWeaponNoHurtBuilding"	"1"
+				"CritsBecomeMiniCrits"	"1"
+				"RandomCritChanceScale"	"0"
 			}
 			"visuals"
 			{
@@ -11807,15 +11942,15 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -9"
-				"energy weapon no ammo"	"1"
-				"energy weapon penetration"	"1"
-				"energy weapon no deflect"	"1"
-				"dmg falloff reduced no rampup"	"0.3"
-				"crit mod disabled"	"0"
-				"consecutive reload time decreased"	"0.6"
+				"MinViewmodelOffset"	"10 0 -9"
+				"EnergyWeaponNoAmmo"	"1"
+				"EnergyWeaponPenetration"	"1"
+				"EnergyWeaponNoDeflect"	"1"
+				"DamageFalloffReducedNoRampup"	"0.3"
+				"RandomCritChanceScale"	"0"
+				"ConsecutiveReloadTimeScale"	"0.6"
 			}
 			"visuals"
 			{
@@ -11858,14 +11993,14 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"damage force"	"0.4"
-				"airblast vulnerability multiplier"	"0.4"
-				"boots falling stomp"	"1"
-				"allowed in medieval mode"	"1"
-				"mod_air_control_blast_jump"	"3.0"
-				"fall damage reduced"	"0.5"
+				"KnockbackTakenScale"	"0.4"
+				"AirblastVulnerabilityMultiplier"	"0.4"
+				"BootsFallingStomp"	"1"
+				"AllowedInMedievalMode"	"1"
+				"AirControlBlastJump"	"3.0"
+				"FallDamageReduced"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -11889,13 +12024,16 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -5 -20"
+				"SpeedBuffAlly"	"1"
+				"MeleeRangeMultiplier"	"1.7"
+				"MeleeBoundsMultiplier"	"1.55"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"				"10 -5 -20"
 				"damage"	"0.75"
-				"speed buff ally"	"1"
-				"melee range multiplier"	"1.7"
-				"melee bounds multiplier"	"1.55"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 			"particle_suffix"	"disciplinary_action"
@@ -11940,15 +12078,18 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"ReloadTimeScale"	"0.8"
+				"ScattergunNoReloadSingle"	"1"
+				"DisableFancyClassSelectAnim"	"1"
+				"IncreasedJumpHeightFromWeapon"	"1.25"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"reload time"	"0.8"
 				"fire rate"	"0.7"
 				"clip size additive"	"-4"
-				"scattergun no reload single"	"1"
-				"disable fancy class select anim"	"1"
-				"increased jump height from weapon"	"1.25"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"soda_popper"
@@ -12016,13 +12157,16 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"ReloadTimeScale"	"1.4"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
 				"damage"	"1.25"
 				"clip size additive"	"-6"
 				"weapon spread"	"1.1"
-				"reload time"	"1.4"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"show_in_armory"	"1"
@@ -12072,12 +12216,15 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -7"
+				"AirDashCount"	"1"
+				"DeployTimeScale"	"1.5"
+				"SpecialTaunt"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -7"
-				"air dash count"	"1"
-				"single wep deploy time"	"1.5"
-				"special taunt"	"1"
 				"fire rate"	"1.4"
 			}
 			"visuals_red"
@@ -12114,11 +12261,11 @@
 			{
 				"scout"	"1"
 			}			
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
-				"bleeding duration"	"5"
-				"hit self on miss"	"1"
+				"MinViewmodelOffset"	"10 0 -6"
+				"BleedingDuration"	"5"
+				"HitSelfOnMiss"	"1"
 			}
 			"visuals"
 			{
@@ -12158,9 +12305,9 @@
 			{
 				"can_be_festivized"		"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"15 2 -12"				
+				"MinViewmodelOffset"	"15 2 -12"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 			"visuals"
@@ -12199,14 +12346,17 @@
 			{
 				"spy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"DamagePiercesResistsAbsorbs"	"1"
+				"CloakFlickerOnAnyDamage"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -6"				
-				"dmg pierces resists absorbs"	"1"
 				"fire rate"	"1.2"
 				"damage"	"1.25"
 				"clip size additive"	"-1"
-				"cloak flicker on any damage"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"visuals"
@@ -12236,14 +12386,17 @@
 			"inspect_panel_dist" 			"40"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_switchblade/c_switchblade"
 			"model_player"	"models/workshop/weapons/c_models/c_switchblade/c_switchblade.mdl"
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"SpecialTaunt"	"1"
+				"MoveSpeedScale"	"1.05"
+				"HolsterTimeScale"	"1.5"
+				"SpeedBoostOnBackstabKill"	"3"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
-				"special taunt"	"1"
-				"move speed"	"1.05"
 				"damage"	"0.5"
-				"single wep holster time"	"1.5"
-				"speed boost on backstab kill"	"3"
 			}
 			"visuals"
 			{
@@ -12279,11 +12432,14 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"15 2 -12"
+				"DeployTimeScale"	"1.3"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"15 2 -12"				
 				"damage"	"1.5"
-				"single wep deploy time"	"1.3"
 				"melee attack delay"	"1.3"
 				"fire rate"	"2.0"
 			}
@@ -12334,10 +12490,10 @@
 				"heavy"	"1"
 				"pyro" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -5"
-				"inspect_viewmodel_offset"				"0 0 -18"
+				"MinViewmodelOffset"	"10 0 -5"
+				"InspectViewmodelOffset"	"0 0 -18"
 			}
 			"visuals"
 			{
@@ -12385,9 +12541,9 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -11"				
+				"MinViewmodelOffset"	"10 0 -11"
 			}
 			"visuals"
 			{
@@ -12430,11 +12586,11 @@
 			{
 				"soldier"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -5"				
-				"centerfire projectile"	"1"
-				"disable fancy class select anim"	"1"
+				"MinViewmodelOffset"	"10 0 -5"
+				"CenterfireProjectile"	"1"
+				"DisableFancyClassSelectAnim"	"1"
 			}
 			"visuals"
 			{
@@ -12502,13 +12658,16 @@
 			{
 				"spy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"SapperKillsCollectCrits"	"1"
+				"RandomCritChanceScale"	"0"
+				"ReloadTimeScale"	"1.4"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -6"				
-				"sapper kills collect crits"	"1"
 				"damage"	"0.7"
-				"crit mod disabled"	"0"
-				"reload time"	"1.4"
 			}
 			"visuals"
 			{
@@ -12578,15 +12737,18 @@
 			{
 				"engineer"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"DamageBonusBulletVsSentryTarget"	"1.1"
+				"UsesMetalAsAmmo"	"1"
+				"NoReloadDisplayOnly"	"1"
+				"AmmoOnHit"	"100"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"damage bonus bullet vs sentry target"	"1.1"
 				"mod ammo per shot"	"30"
-				"mod use metal ammo type"	"1"
-				"mod no reload DISPLAY ONLY"	"1"
 				"mod max primary clip override"	"-1"
-				"add onhit addammo"	"100"
 			}
 			"visuals"
 			{
@@ -12631,16 +12793,19 @@
 			{
 				"engineer"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -8"
+				"UsesMetalAsAmmo"	"1"
+				"NoReloadDisplayOnly"	"1"
+				"RandomCritChanceScale"	"0"
+				"DisableWeaponHidingForAnimations"	"1"
+				"NoMetalFromDispensersWhileActive"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -8"
 				"mod ammo per shot"	"65"
-				"mod use metal ammo type"	"1"
-				"mod no reload DISPLAY ONLY"	"1"
 				"mod max primary clip override"	"-1"
-				"crit mod disabled"	"0"
-				"disable weapon hiding for animations"	"1"
-				"no metal from dispensers while active"	"1"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -12687,10 +12852,10 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"15 11 -9"
-				"fish damage override"	"1"
+				"MinViewmodelOffset"	"15 11 -9"
+				"FishDamageOverride"	"1"
 			}
 			"visuals"
 			{
@@ -12748,9 +12913,9 @@
 			"item_iconname"	"voodoo_pin"
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_voodoo_pin/c_voodoo_pin"
 			"model_player"	"models/workshop/weapons/c_models/c_voodoo_pin/c_voodoo_pin.mdl"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 			"visuals"
 			{
@@ -12787,11 +12952,11 @@
 			{
 				"heavy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -10"
-				"crit kill will gib"	"1"
-				"special taunt"	"1"
+				"MinViewmodelOffset"	"10 0 -10"
+				"CritKillWillGib"	"1"
+				"SpecialTaunt"	"1"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -12841,15 +13006,15 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -10"
-				"energy weapon no ammo"	"1"
-				"energy weapon no deflect"	"1"
-				"energy weapon no hurt building"	"1"
-				"reload time"	"1.2"
-				"crit mod disabled"	"0"
-				"dmg falloff reduced no rampup"	"0.3"
+				"MinViewmodelOffset"	"10 0 -10"
+				"EnergyWeaponNoAmmo"	"1"
+				"EnergyWeaponNoDeflect"	"1"
+				"EnergyWeaponNoHurtBuilding"	"1"
+				"ReloadTimeScale"	"1.2"
+				"RandomCritChanceScale"	"0"
+				"DamageFalloffReducedNoRampup"	"0.3"
 			}
 			"visuals"
 			{
@@ -12909,15 +13074,15 @@
 			{
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 -2 -9"				
-				"alt fire teleport to spawn"	"1"
-				"special taunt"	"1"
-				"mod teleporter cost"	"3.0"
-				"teleporter max level penalty"	"-2"
-				"teleporter health penalty"	"0.8"
-				"teleporter recharge time decreased"	"0.4"
+				"MinViewmodelOffset"	"10 -2 -9"
+				"AltFireTeleportToSpawn"	"1"
+				"SpecialTaunt"	"1"
+				"TeleporterCost"	"3.0"
+				"TeleporterMaxLevelPenalty"	"-2"
+				"TeleporterHealthPenalty"	"0.8"
+				"TeleporterRechargeTimeDecreased"	"0.4"
 			}
 			"visuals"
 			{
@@ -12963,14 +13128,17 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"DamageAllConnected"	"1"
+				"RagdollsBecomeAsh"	"1"
+				"CritVsConnectedPlayers"	"1"
+				"DamagePenaltyVsBurning"	"0.6667"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -9"				
-				"damage all connected"	"1"
-				"ragdolls become ash"	"1"
-				"crit vs connected players"	"1"
 				"damage"	"0.6"
-				"dmg penalty vs burning"	"0.6667"
 			}
 			"visuals"
 			{
@@ -13009,16 +13177,16 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -12"		
-				"burn damage earns rage"	"1"
-				"mod soldier buff type"	"5"
-				"airblast disabled"	"1"
-				"ragdolls become ash"	"1"
-				"lunchbox adds minicrits"	"1"
-				"crit mod disabled"	"0"
-				"special taunt"	"1"
+				"MinViewmodelOffset"	"10 0 -12"
+				"BurnDamageEarnsRage"	"1"
+				"SoldierBuffType"	"5"
+				"AirblastDisabled"	"1"
+				"RagdollsBecomeAsh"	"1"
+				"WeaponMode"	"1"
+				"RandomCritChanceScale"	"0"
+				"SpecialTaunt"	"1"
 			}
 			"visuals"
 			{
@@ -13068,15 +13236,18 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"EnergyWeaponNoAmmo"	"1"
+				"RagdollsBecomeAsh"	"1"
+				"WeaponMode"	"2"
+				"SpecialTaunt"	"1"
+				"AfterburnTimeScale"	"0.25"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"				
-				"energy weapon no ammo"	"1"
-				"ragdolls become ash"	"1"
-				"lunchbox adds minicrits"	"2"
-				"special taunt"	"1"
 				"damage"	"0.8"
-				"weapon burn time"	"0.25"
 				"fire rate"	"0.25"
 			}
 			"visuals"
@@ -13138,10 +13309,10 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -14"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 0 -14"
+				"AllowedInMedievalMode"	"1"
 			}
 			"visuals"
 			{
@@ -13179,10 +13350,10 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
-				"disable fancy class select anim"	"1"
+				"MinViewmodelOffset"	"10 0 -6"
+				"DisableFancyClassSelectAnim"	"1"
 			}
 			"anim_slot"	"ITEM1"
 			"visuals"
@@ -13233,12 +13404,12 @@
 			{
 				"sniper"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"health regen"	"4"
-				"aiming knockback resistance"	"0"
-				"allowed in medieval mode"	"1"
-				"aiming flinch reduced"	"0.5"
+				"HealthRegen"	"4"
+				"AimingKnockbackResistance"	"0"
+				"AllowedInMedievalMode"	"1"
+				"AimingFlinchReduced"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_pack_pickup.wav"
 		}
@@ -13266,12 +13437,15 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -6"
+				"BatLaunchesOrnaments"	"1"
+				"EffectBarRechargeRateIncreased"	"0.75"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
-				"mod bat launches ornaments"	"1"
 				"damage"	"0.35"
-				"effect bar recharge rate increased"	"0.75"
 			}
 			"visuals"
 			{
@@ -13334,13 +13508,13 @@
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_xms_cold_shoulder/c_xms_cold_shoulder"
 			"inspect_panel_dist" "25"
 			"model_player"	"models/workshop/weapons/c_models/c_xms_cold_shoulder/c_xms_cold_shoulder.mdl"
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
-				"freeze backstab victim"	"1"
-				"melts in fire"	"15"
-				"become fireproof on hit by fire"	"10"
-				"set icicle knife mode"	"3"
+				"MinViewmodelOffset"	"10 0 -6"
+				"FreezeBackstabVictim"	"1"
+				"MeltsInFire"	"15"
+				"BecomeFireproofOnHitByFire"	"10"
+				"IcicleKnifeMode"	"3"
 			}
 			"visuals"
 			{
@@ -13385,15 +13559,18 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"CritForcesVictimToLaugh"	"1"
+				"CritDoesNoDamage"	"1"
+				"SpecialTaunt"	"1"
+				"CritOnConsecutiveHit"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -10"
-				"crit forces victim to laugh"	"1"
-				"crit does no damage"	"1"
-				"special taunt"	"1"
 				"damage"	"0.2"
 				"fire rate"	"0.8"
-				"crit on consecutive hit"	"1"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -13439,10 +13616,10 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
-				"special taunt"	"1"
+				"MinViewmodelOffset"	"10 0 -6"
+				"SpecialTaunt"	"1"
 			}
 			"visuals"
 			{
@@ -13495,14 +13672,17 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -10"
+				"AutoFiresFullClip"	"1"
+				"CanOverload"	"1"
+				"ProjectileSpreadAnglePenalty"	"3"
+				"ReloadTimeScaleHidden"	"1.3"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 -3 -10"				
-				"auto fires full clip"	"1"
-				"can overload"	"1"
-				"projectile spread angle penalty"	"3"
 				"fire rate bonus HIDDEN"	"0.3"
-				"reload time increased hidden"	"1.3"
 				"clip size additive"	"-1"
 				"damage"	"0.85"
 			}
@@ -13542,12 +13722,12 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"15 2 -12"				
-				"vision opt in flags"	"1"
-				"pyrovision only DISPLAY ONLY"	"1"
-				"pyrovision opt in DISPLAY ONLY"	"1"
+				"MinViewmodelOffset"	"15 2 -12"
+				"VisionOptInFlags"	"1"
+				"PyrovisionOnlyDisplayOnly"	"1"
+				"PyrovisionOptInDisplayOnly"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_mtp_pickup.wav"
 		}
@@ -13573,15 +13753,18 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"SecondaryAmmoScaleHidden"	"0.5"
+				"FlaregunFiresPelletsWithKnockback"	"3"
+				"SpecialTaunt"	"1"
+				"SlowEnemyOnHitDuration"	"2"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"				"10 0 -10"
-				"hidden secondary max ammo penalty"	"0.5"
-				"mod flaregun fires pellets with knockback"	"3"
-				"special taunt"	"1"
 				"damage"	"1.5"
 				"fire rate"	"1.3"
-				"slow enemy on hit duration"	"2"
 			}
 			"mouse_pressed_sound"	"ui/item_light_gun_pickup.wav"
 			"particle_suffix"	"scorch_shot"
@@ -13628,14 +13811,14 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -23"		
-				"vision opt in flags"	"1"
-				"lunchbox adds minicrits"	"3"
-				"pyrovision only DISPLAY ONLY"	"1"
-				"pyrovision opt in DISPLAY ONLY"	"1"
-				"special taunt"	"1"
+				"MinViewmodelOffset"	"10 0 -23"
+				"VisionOptInFlags"	"1"
+				"WeaponMode"	"3"
+				"PyrovisionOnlyDisplayOnly"	"1"
+				"PyrovisionOptInDisplayOnly"	"1"
+				"SpecialTaunt"	"1"
 			}
 			"visuals"
 			{
@@ -13671,14 +13854,17 @@
 			{
 				"sniper"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -7"
+				"RandomCritChanceScale"	"0"
+				"MiniCritBoostChargeRate"	"1"
+				"MiniCritBoostWhenCharged"	"8"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -7"							
 				"fire rate"	"1.3"
 				"clip size"	"0.80"
-				"crit mod disabled"	"0"
-				"minicrit_boost_charge_rate"	"1"
-				"minicrit_boost_when_charged"	"8"
 				"weapon spread"	"0.85"
 			}
 			"visuals"
@@ -13767,12 +13953,15 @@
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_pep_scattergun/c_pep_scattergun"
 			"model_player"	"models/workshop/weapons/c_models/c_pep_scattergun/c_pep_scattergun.mdl"
 			"attach_to_hands" "1"
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -12"
+				"MoveSpeedBonus"	"0.3"
+				"AirJumpSlowsWearer"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -12"
 				"clip size additive"	"-2"
-				"move speed additive"	"0.3"
-				"air jump slows wearer"	"1"
 			}
 			"visuals"
 			{
@@ -13808,13 +13997,16 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"DamageVsBuildingsScale"	"0.6"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
 				"fire rate"	"0.7"
 				"damage"	"0.8"
 				"weapon spread" "1.1"
-				"dmg vs buildings"	"0.6"
 			}
 			"visuals"
 			{
@@ -13845,15 +14037,18 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -11"
+				"ProvideOnActive"	"1"
+				"ShovelSpeedBoost"	"2"
+				"SpecialTaunt"	"1"
+				"SelfMarkForDeath"	"3"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 -3 -11"
-				"provide on active"	"1"
-				"mod shovel speed boost"	"2"
-				"special taunt"	"1"
 				"damage"	"0.5"
 				"fire rate"	"1.3"
-				"self mark for death"	"3"
 			}
 			"visuals"
 			{
@@ -13891,13 +14086,13 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"5 -2 -4"
-				"sapper degenerates buildings"	"0.3"
-				"sapper damage"	"0.0"
-				"sapper health"	"1.9"
-				"sapper spy damage vulnerability"	"2"
+				"MinViewmodelOffset"	"5 -2 -4"
+				"SapperDegeneratesBuildings"	"0.3"
+				"SapperDamage"	"0.0"
+				"SapperHealth"	"1.9"
+				"SapperSpyDamageVulnerability"	"2"
 			}
 			"visuals"
 			{
@@ -13948,15 +14143,18 @@
 					}
 				}
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"RingOfFireWhileAiming"	"12"
+				"UsesAmmoWhileAiming"	"3"
+				"MinigunAfterburnPerBullet"	"0.4"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"ring of fire while aiming"	"12"
-				"uses ammo while aiming"	"3"
 				"damage"	"0.6"
 				"bullets per shot"	"1.5"
 				"weapon spread"	"1.3"
-				"minigun afterburn per bullet"	"0.4"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"inspect_panel_dist" "88"
@@ -13981,13 +14179,13 @@
 			{
 				"scout"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -8"
-				"cleaver description"	"1"
-				"crit mod disabled"	"0"
-				"allowed in medieval mode"	"1"
-				"minicrits become crits"	"1"
+				"MinViewmodelOffset"	"10 0 -8"
+				"CleaverDescription"	"1"
+				"RandomCritChanceScale"	"0"
+				"AllowedInMedievalMode"	"1"
+				"MiniCritsBecomeCrits"	"1"
 			}
 			"visuals"
 			{
@@ -14042,15 +14240,15 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -15"
-				"ragdolls plasma effect"	"1"
-				"crit vs wet players"	"1"
-				"damage applies to sappers"	"1"
-				"dmg penalty vs sappers"	"0.5"
-				"dmg penalty vs non wet players"	"0.3"
-				"melee range increased"	"1.3"
+				"MinViewmodelOffset"	"10 0 -15"
+				"RagdollsPlasmaEffect"	"1"
+				"CritVsWetPlayers"	"1"
+				"DamageAppliesToSappers"	"1"
+				"DamagePenaltyVsSappers"	"0.5"
+				"DamagePenaltyVsNonWetPlayers"	"0.3"
+				"MeleeRangeIncreased"	"1.3"
 			}
 			"visuals"
 			{
@@ -14120,15 +14318,15 @@
 			{
 				"heavy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -11"
-				"item_meter_charge_type"			"1"
-				"item_meter_charge_rate"			"30"
-				"meter_label"				"#TF_Sandwich"
-				"lunchbox adds minicrits"	"3"
-				"special taunt"	"1"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"10 0 -11"
+				"ItemMeterChargeType"	"1"
+				"ItemMeterChargeRate"	"30"
+				"MeterLabel"	"#TF_Sandwich"
+				"WeaponMode"	"3"
+				"SpecialTaunt"	"1"
+				"AllowedInMedievalMode"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_metal_weapon_pickup.wav"
 		}
@@ -14163,10 +14361,10 @@
 				"heavy"	"1"
 				"pyro" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"20 0 -10"
-				"inspect_viewmodel_offset"				"5 0 -18"				
+				"MinViewmodelOffset"	"20 0 -10"
+				"InspectViewmodelOffset"	"5 0 -18"
 			}
 			"visuals"
 			{
@@ -14207,11 +14405,11 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"				
-				"sapper voice pak"	"1.0"
-				"sapper voice pak idle wait"	"3.0"
+				"MinViewmodelOffset"	"10 0 -6"
+				"SapperVoicePak"	"1.0"
+				"SapperVoicePakIdleWait"	"3.0"
 			}
 		}
 		"939"
@@ -14244,9 +14442,9 @@
 				"heavy"	"1"
 				"pyro" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 			"visuals"
 			{
@@ -14312,9 +14510,9 @@
 			{
 				"spy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"8 0 -6"	
+				"MinViewmodelOffset"	"8 0 -6"
 			}
 			"mouse_pressed_sound"	"ui/item_watch_pickup.wav"
 		}
@@ -14375,14 +14573,17 @@
 			{
 				"demoman"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"GrenadeLauncherMortarMode"	"1"
+				"GrenadeNotExplodeOnImpact"	"1"
+				"CannonballPushBack"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
 				"override projectile type"	"17"
-				"grenade launcher mortar mode"	"1"
-				"grenade not explode on impact"	"1"
 				"projectile speed"	"1.2"
-				"cannonball push back"	"1"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix" 	"loose_cannon"
@@ -14427,16 +14628,19 @@
 			{
 				"engineer"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"EngineerBuildingTeleportingPickup"	"100"
+				"ArrowHealsBuildings"	"60"
+				"MarkForDeathOnBuildingPickup"	"1"
+				"PrimaryAmmoScale"	"0.5"
+				"RepairHealthToMetalRatioDisplayOnly"	"4"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"			"10 0 -10"
-				"engineer building teleporting pickup"	"100"
-				"arrow heals buildings"	"60"
 				"override projectile type"	"18"
-				"mark for death on building pickup"	"1"
-				"maxammo primary"	"0.5"
 				"clip size additive"	"-2"
-				"repair health to metal ratio DISPLAY ONLY"	"4"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"rescue_ranger"
@@ -14487,18 +14691,21 @@
 			{
 				"medic"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -9"
+				"WeaponMode"	"3"
+				"MedigunChargeIsResists"	"3"
+				"MedigunBulletResistPassive"	"0.15"
+				"MedigunBulletResistDeployed"	"0.8"
+				"MedigunBlastResistPassive"	"0.15"
+				"MedigunBlastResistDeployed"	"0.8"
+				"MedigunFireResistPassive"	"0.15"
+				"MedigunFireResistDeployed"	"0.8"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -9"
-				"lunchbox adds minicrits"	"3"
 				"ubercharge rate"	"1.5"
-				"medigun charge is resists"	"3"
-				"medigun bullet resist passive"	"0.15"
-				"medigun bullet resist deployed"	"0.8"
-				"medigun blast resist passive"	"0.15"
-				"medigun blast resist deployed"	"0.8"
-				"medigun fire resist passive"	"0.15"
-				"medigun fire resist deployed"	"0.8"
 				"heal rate"	"0.5"
 			}
 			"visuals"
@@ -14578,9 +14785,9 @@
 				"heavy"	"1"
 				"pyro" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -6"
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 			"visuals"
 			{
@@ -14649,10 +14856,10 @@
 				"spy" "1"
 				"engineer" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 -3 -7"
-				"turn to gold"	"1"
+				"MinViewmodelOffset"	"10 -3 -7"
+				"TurnToGold"	"1"
 			}
 			"visuals"
 			{
@@ -14779,14 +14986,14 @@
 			{
 				"demoman"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"dmg taken from fire"	"0.85"
-				"dmg taken from blast"	"0.85"
-				"lose demo charge on damage when charging"	"1"
-				"allowed in medieval mode"	"1"
-				"full charge turn control"	"50"
-				"kill refills meter"	"0.75"
+				"DamageTakenFromFire"	"0.85"
+				"DamageTakenFromBlast"	"0.85"
+				"LoseDemoChargeOnDamageWhenCharging"	"1"
+				"AllowedInMedievalMode"	"1"
+				"FullChargeTurnControl"	"50"
+				"KillRefillsMeter"	"0.75"
 			}
 			"mouse_pressed_sound"	"ui/item_wood_pole_pickup.wav"
 		}
@@ -14807,11 +15014,11 @@
 			{
 				"heavy"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"15 0 -12"
-				"breadgloves properties"	"1"
-				"allowed in medieval mode"	"1"
+				"MinViewmodelOffset"	"15 0 -12"
+				"BreadGlovesProperties"	"1"
+				"AllowedInMedievalMode"	"1"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -14855,12 +15062,12 @@
 				"soldier"	"secondary"
 				"demoman"	"primary"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"parachute attribute"	"1"
-				"mod soldier buff type"	"4"
-				"allowed in medieval mode"	"1"
-				"increased air control"	"1.5"
+				"ParachuteAttribute"	"1"
+				"SoldierBuffType"	"4"
+				"AllowedInMedievalMode"	"1"
+				"IncreasedAirControl"	"1.5"
 			}
 			"mouse_pressed_sound"	"ui/item_pack_pickup.wav"
 		}
@@ -14893,9 +15100,9 @@
 					"ACT_BUILDING_VM_INSPECT_END"		"ACT_BREADMONSTER_VM_INSPECT_END"
 				}
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"				
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 		}
 		"1103"
@@ -14918,10 +15125,13 @@
 			"image_inventory"	"backpack/workshop/weapons/c_models/c_scatterdrum/c_scatterdrum"
 			"model_player"	"models/workshop/weapons/c_models/c_scatterdrum/c_scatterdrum.mdl"
 			"attach_to_hands" "1"
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"BackAttackMiniCrits"	"1"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -10"
-				"backattack minicrits"	"1"
 				"clip size additive"	"2"
 				"fire rate"	"1.1"
 				"weapon spread"	"0.85"
@@ -14960,17 +15170,20 @@
 			{
 				"soldier"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -10"
+				"RocketJumpAttackRateBonus"	"0.5"
+				"MiniRockets"	"1"
+				"DisableFancyClassSelectAnim"	"1"
+				"NonRocketJumpAttackRatePenalty"	"1.4"
+				"DamageFalloffReduced"	"0.5"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 -3 -10"
 				"blast radius"	"0.90"
 				"damage"	"0.8"
-				"rocketjump attackrate bonus"	"0.5"
-				"mini rockets"	"1"
-				"disable fancy class select anim"	"1"
-				"nonrocketjump attackrate penalty"	"1.4"
 				"clip size additive"	"2"
-				"dmg falloff reduced"	"0.5"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"air_strike"
@@ -15007,9 +15220,12 @@
 			{
 				"sniper"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -10"				
 				"override projectile type"	"24"
 			}
 			"visuals"
@@ -15050,9 +15266,12 @@
 			{
 				"scout"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 4 -10"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 4 -10"
 				"override projectile type"	"25"
 			}
 			"visuals"
@@ -15110,10 +15329,10 @@
 				"pyro" "1"
 				"engineer"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"			"20 4 -20"
-				"inspect_viewmodel_offset" 		"5 0 -3"
+				"MinViewmodelOffset"	"20 4 -20"
+				"InspectViewmodelOffset"	"5 0 -3"
 			}
 			"visuals"
 			{
@@ -15162,10 +15381,10 @@
 				"heavy"	"1"
 				"pyro" "1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"				"10 0 -5"	
-				"inspect_viewmodel_offset"			"5 0 -18"				
+				"MinViewmodelOffset"	"10 0 -5"
+				"InspectViewmodelOffset"	"5 0 -18"
 			}
 			"visuals"
 			{
@@ -15209,10 +15428,13 @@
 			{
 				"demoman"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"CustomProjectileModel"	"models/workshop/weapons/c_models/c_kingmaker_sticky/w_kingmaker_stickybomb.mdl"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -10"				
-				"custom projectile model"	"models/workshop/weapons/c_models/c_kingmaker_sticky/w_kingmaker_stickybomb.mdl"
 				"damage"	"0.85"
 				"sticky arm time"	"-0.32"
 				"stickybomb charge rate"	"0.7"
@@ -15255,13 +15477,16 @@
 			{
 				"demoman"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"GrenadeNoBounce"	"1"
+				"CustomProjectileModel"	"models/workshop/weapons/c_models/c_quadball/w_quadball_grenade.mdl"
+				"FuseTimeScale"	"0.7"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -10"
 				"blast radius"	"0.85"
-				"grenade no bounce"	"1"
-				"custom projectile model"	"models/workshop/weapons/c_models/c_quadball/w_quadball_grenade.mdl"
-				"fuse bonus"	"0.7"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"iron_bomber"
@@ -15313,15 +15538,18 @@
 				"soldier" "secondary"
 				"heavy" "secondary"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -11"
+				"DeployTimeScale"	"0.5"
+				"HolsterTimeScale"	"1.6"
+				"PelletHitsSlowTarget"	"3"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 0 -11"
 				"damage"	"0.65"
-				"single wep deploy time"	"0.5"
 				"bullets per shot"	"1.6"
-				"single wep holster time"	"1.6"
 				"weapon spread"	"1.2"
-				"pellet hits slow target"	"3"
 			}
 			"mouse_pressed_sound"	"ui/item_heavy_gun_pickup.wav"
 			"particle_suffix"	"panic_attack"
@@ -15368,18 +15596,21 @@
 			{
 				"pyro"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 -3 -10"
+				"ItemMeterChargeType"	"1"
+				"ItemMeterChargeRate"	"0.8"
+				"MeterLabel"	"#TF_Pressure"
+				"PrimaryAmmoScaleHidden"	"0.2"
+				"DragonsFuryNeutralProperties"	"1"
+				"DragonsFuryPositiveProperties"	"1"
+				"DragonsFuryNegativeProperties"	"1"
+				"ExtinguishRestoresHealth"	"20"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"					"10 -3 -10"
-				"item_meter_charge_type"							"1"
-				"item_meter_charge_rate"				"0.8"
-				"meter_label"							"#TF_Pressure"
-				"hidden primary max ammo bonus"			"0.2"
 				"airblast cost scale hidden"	"0.2"
-				"dragons fury neutral properties"		"1"
-				"dragons fury positive properties"		"1"
-				"dragons fury negative properties"		"1"
-				"extinguish restores health"			"20"
 			}
 			"visuals"
 			{
@@ -15442,16 +15673,16 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 0 -9"	
-				"damage force increase hidden"	"1.5"
-				"taunt attack name"		"TAUNTATK_PYRO_GASBLAST"
-				"taunt attack time"		"4.7"
-				"item_meter_charge_type"						"1"
-				"item_meter_charge_rate"			"30"
-				"falling_impact_radius_pushback"	"1"
-				"single wep holster time"	"2.0"
+				"MinViewmodelOffset"	"10 0 -9"
+				"KnockbackTakenScaleHidden"	"1.5"
+				"TauntAttackName"	"TAUNTATK_PYRO_GASBLAST"
+				"TauntAttackTime"	"4.7"
+				"ItemMeterChargeType"	"1"
+				"ItemMeterChargeRate"	"30"
+				"FallingImpactRadiusPushback"	"1"
+				"HolsterTimeScale"	"2.0"
 			}
 			"taunt"
 			{
@@ -15492,16 +15723,16 @@
 			{
 				"pyro"	"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"					"10 3 -7"				
-				"item_meter_charge_type"						"3"
-				"item_meter_charge_rate"	"30"
-				"item_meter_damage_for_full_charge"	"500"
-				"item_meter_resupply_denied"		"1"
-				"grenades1_resupply_denied"				"1"
-				"item_meter_charge_type_3_DISPLAY_ONLY"	"1"
-				"meter_label"							"#TF_Gas"
+				"MinViewmodelOffset"	"10 3 -7"
+				"ItemMeterChargeType"	"3"
+				"ItemMeterChargeRate"	"30"
+				"ItemMeterDamageForFullCharge"	"500"
+				"ItemMeterResupplyDenied"	"1"
+				"Grenades1ResupplyDenied"	"1"
+				"ItemMeterChargeType3DisplayOnly"	"1"
+				"MeterLabel"	"#TF_Gas"
 			}
 			"visuals"
 			{
@@ -15550,15 +15781,18 @@
 			{
 				"heavy"	"1"
 			}
+			"weapon_data"
+			{
+				"MinViewmodelOffset"	"10 0 -10"
+				"MoveSpeedScale"	"1.3"
+				"ProvideOnActive"	"1"
+				"WeaponMode"	"2"
+				"SelfMarkForDeath"	"3"
+				"HolsterTimeScale"	"1.5"
+			}
 			"static_attrs"
 			{
-				"min_viewmodel_offset"		"10 0 -10"
-				"move speed"	"1.3"
 				"damage"	"0.75"
-				"provide on active"	"1"
-				"lunchbox adds minicrits"	"2"
-				"self mark for death"	"3"
-				"single wep holster time"	"1.5"
 			}
 			"hide_bodygroups_deployed_only"	"1"
 			"visuals"
@@ -15592,12 +15826,12 @@
 			"item_description"		"#TF_Lunchbox_Banana_desc"
 			"image_inventory"		"backpack/weapons/c_models/c_banana/c_banana"
 			"model_player"		"models/weapons/c_models/c_banana/c_banana.mdl"
-			"static_attrs"
+			"weapon_data"
 			{
-				"item_meter_charge_rate"	"10"
-				"lunchbox adds minicrits"	"6"
-				"lunchbox healing decreased"	"0.67"
-				"charge recharge rate increased"	"1.5"
+				"ItemMeterChargeRate"	"10"
+				"WeaponMode"	"6"
+				"LunchboxHealingDecreased"	"0.67"
+				"ChargeRechargeRateIncreased"	"1.5"
 			}
 		}
 		"15002"
@@ -18616,9 +18850,9 @@
 			{
 				"pyro"		"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -10"
+				"MinViewmodelOffset"	"10 0 -10"
 			}
 			"visuals"
 			{
@@ -18687,10 +18921,13 @@
 			"item_iconname"		"the_capper"
 			"image_inventory"		"backpack/workshop/weapons/c_models/c_invasion_pistol/c_invasion_pistol"
 			"model_player"		"models/workshop/weapons/c_models/c_invasion_pistol/c_invasion_pistol.mdl"
+			"weapon_data"
+			{
+				"RagdollsBecomeAsh"	"1"
+			}
 			"static_attrs"
 			{
 				"weapon_allow_inspect"		"1"
-				"ragdolls become ash"		"1"
 			}
 			"visuals"
 			{
@@ -18733,10 +18970,13 @@
 			"show_in_armory"		"1"
 			"image_inventory"		"backpack/workshop/weapons/c_models/c_invasion_bat/c_invasion_bat"
 			"model_player"		"models/workshop/weapons/c_models/c_invasion_bat/c_invasion_bat.mdl"
+			"weapon_data"
+			{
+				"RagdollsPlasmaEffect"	"1"
+			}
 			"static_attrs"
 			{
 				"weapon_allow_inspect"		"1"
-				"ragdolls plasma effect"		"1"
 			}
 			"visuals"
 			{
@@ -18765,10 +19005,13 @@
 			"item_iconname"		"giger_counter"
 			"image_inventory"		"backpack/workshop/weapons/c_models/c_invasion_wrangler/c_invasion_wrangler"
 			"model_player"		"models/workshop/weapons/c_models/c_invasion_wrangler/c_invasion_wrangler.mdl"
+			"weapon_data"
+			{
+				"IsGigerCounter"	"1"
+			}
 			"static_attrs"
 			{
 				"weapon_allow_inspect"		"1"
-				"is giger counter"		"1"
 			}
 			"visuals"
 			{
@@ -18815,9 +19058,9 @@
 				"spy"		"1"
 				"engineer"		"1"
 			}
-			"static_attrs"
+			"weapon_data"
 			{
-				"min_viewmodel_offset"		"10 0 -6"
+				"MinViewmodelOffset"	"10 0 -6"
 			}
 			"visuals"
 			{
