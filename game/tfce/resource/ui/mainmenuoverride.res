@@ -226,6 +226,10 @@
 		"sound_released"	"UI/buttonclickrelease.wav"
 
 		"image_drawcolor"	"235 226 202 255"
+
+		"navDown"		"HostGameButton"
+		"navRight"		"QuitButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
@@ -264,11 +268,16 @@
 		"use_proportional_insets" "1"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
 
 		"image_armedcolor"	"235 226 202 255"
+
+		"navUp"			"FindAGameButton"
+		"navDown"		"CharacterSetupButton"
+		"navRight"		"QuitButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
@@ -309,11 +318,16 @@
 		"use_proportional_insets" "1"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
 
 		"image_drawcolor"	"235 226 202 255"
+
+		"navDown"		"ReportPlayerButton"
+		"navLeft"		"FindAGameButton"
+		"navRight"		"DisconnectButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
@@ -352,13 +366,17 @@
 		"use_proportional_insets" "1"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
 
 		"paintbackground"	"1"
 
 		"image_drawcolor"	"235 226 202 255"
+
+		"navDown"		"MutePlayersButton"
+		"navLeft"		"ResumeButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
@@ -397,11 +415,16 @@
 		"use_proportional_insets" "1"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
 
 		"image_drawcolor"	"235 226 202 255"
+
+		"navDown"		"UpdateButton"
+		"navLeft"		"FindAGameButton"
+		"navRight"		"ResumeButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
@@ -440,11 +463,15 @@
 		"use_proportional_insets" "1"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
 
 		"image_drawcolor"	"235 226 202 255"
+
+		"navUp"			"QuitButton"
+		"navLeft"		"HostGameButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
@@ -881,6 +908,10 @@
 		"tall"			"190"
 		"visible"		"0"
 
+		"navUp"			"SettingsButtonSDK"
+		"navDown"		"BackToReplaysButton"
+		"navToRelay"	"SaveSettingsButton"
+
 		"Background"
 		{
 			"ControlName"	"EditablePanel"
@@ -950,6 +981,10 @@
 				"defaultFgColor_override" "46 43 42 255"
 				"armedFgColor_override" "235 226 202 255"
 				"depressedFgColor_override" "46 43 42 255"
+
+				"navUp"			"<<SettingsButtonSDK"
+				"navDown"		"LeaveSafeModeButton"
+				"navRight"		"<<QuitButton"
 			}
 
 	
@@ -987,6 +1022,10 @@
 				"defaultFgColor_override" "46 43 42 255"
 				"armedFgColor_override" "235 226 202 255"
 				"depressedFgColor_override" "46 43 42 255"
+
+				"navUp"			"SaveSettingsButton"
+				"navDown"		"<<BackToReplaysButton"
+				"navRight"		"<<QuitButton"
 			}
 
 			"Explanation"
@@ -1043,9 +1082,9 @@
 		"tall"			"25"
 		"visible"		"1"
 
-		"navLeft"		"ResumeGameButton"
+		"navUp"			"ResumeButton"
+		"navLeft"		"SettingsButtonSDK"
 		"navRight"		"CallVoteButton"
-		"navDown"		"QuickplayChangeButton"
 		"navToRelay"	"SubButton"
 
 		"SubButton"
@@ -1112,8 +1151,8 @@
 		"tall"			"25"
 		"visible"		"1"
 
+		"navUp"			"ResumeButton"
 		"navLeft"		"ReportPlayerButton"
-		"navDown"		"QuickplayChangeButton"
 		"navRight"		"MutePlayersButton"
 		"navToRelay"	"SubButton"
 
@@ -1179,9 +1218,8 @@
 		"tall"			"25"
 		"visible"		"1"
 
+		"navUp"			"ResumeButton"
 		"navLeft"		"CallVoteButton"
-		"navDown"		"QuickplayChangeButton"
-		"navRight"		"RequestCoachButton"
 		"navToRelay"	"SubButton"
 
 		"SubButton"
@@ -1255,7 +1293,7 @@
 		"textAlignment"	"west"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"command"		"engine open_charinfo"
 		"labeltext"		"#MMenu_CharacterSetup"
 		"sound_depressed"	"UI/buttonclick.wav"
@@ -1265,6 +1303,11 @@
 		"paintbackground"	"1"
 				
 		"image_drawcolor"	"235 226 202 255"
+
+		"navUp"			"HostGameButton"
+		"navDown"		"SettingsButtonSDK"
+		"navRight"		"QuitButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
@@ -1302,17 +1345,18 @@
 		"use_proportional_insets" "1"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"command"		"OpenOptionsDialog"
-
-		"navUp"			"TF2SettingsButtonSDK"
-		"navLeft"		"TF2SettingsButtonSDK"
-		"navRight"		"TF2SettingsButtonSDK"
 
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
 		
 		"image_drawcolor"	"235 226 202 255"
+
+		"navUp"			"CharacterSetupButton"
+		"navDown"		"SafeMode"
+		"navRight"		"QuitButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
@@ -1348,7 +1392,7 @@
 		"textAlignment"	"center"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"Command"		"view_newuser_forums"
 
 		"navUp"			"VRModeButton"
@@ -1396,7 +1440,7 @@
 		"textAlignment"	"center"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"Command"		"OpenLoadSingleplayerCommentaryDialog"
 
 		"navUp"			"VRModeButton"
@@ -1443,7 +1487,7 @@
 		"textAlignment"	"center"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"Command"		"engine OpenSteamWorkshopDialog"
 
 		"navUp"			"VRModeButton"
@@ -1490,7 +1534,7 @@
 		"textAlignment"	"center"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"Command"		"engine replay_reloadbrowser"
 
 		"navUp"			"VRModeButton"
@@ -1537,7 +1581,7 @@
 		"textAlignment"	"center"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"Command"		"engine bug"
 
 		"navUp"			"VRModeButton"
@@ -1586,12 +1630,17 @@
 		"use_proportional_insets" "1"
 		"dulltext"		"0"
 		"brighttext"	"0"
-		"default"		"1"
+		"default"		"0"
 		"Command"		"exitreplayeditor"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
 		
 		"image_drawcolor"	"235 226 202 255"
+
+		"navUp"			"SafeMode"
+		"navDown"		"ReportPlayerButton"
+		"navRight"		"ReportPlayerButton"
+
 		"SubImage"
 		{
 			"ControlName"	"ImagePanel"
