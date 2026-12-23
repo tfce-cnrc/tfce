@@ -42,6 +42,7 @@
 #include "tf_options_page.h"
 #include "tf_server_browser.h"
 #include "tf_create_server.h"
+#include "tf_update_check.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -127,6 +128,7 @@ CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( 
 	m_pButtonKV = nullptr;
 	m_pResumeButton = nullptr;
 	m_pQuitButton = nullptr;
+	m_pUpdateButton = nullptr;
 	m_pDisconnectButton = nullptr;
 	m_pBackToReplaysButton = nullptr;
 	m_pStoreHasNewItemsImage = nullptr;
@@ -365,6 +367,7 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 
 	m_pResumeButton = dynamic_cast<CExButton*>( FindChildByName( "ResumeButton" ) );
 	m_pQuitButton = dynamic_cast<CExButton*>( FindChildByName( "QuitButton" ) );
+	m_pUpdateButton = dynamic_cast<CExButton*>( FindChildByName( "UpdateButton" ) );
 	m_pDisconnectButton = dynamic_cast<CExButton*>( FindChildByName( "DisconnectButton" ) );
 	m_pBackToReplaysButton = dynamic_cast<CExButton*>( FindChildByName("BackToReplaysButton") );
 	m_pStoreHasNewItemsImage = dynamic_cast<ImagePanel*>( FindChildByName( "StoreHasNewItemsImage", true ) );
@@ -800,6 +803,7 @@ void CHudMainMenuOverride::OnUpdateMenu( void )
 	lambdaShowButton( m_pQuitButton, !( bInGame || bInReplay ) );
 	lambdaShowButton( m_pDisconnectButton, bInGame && !bInReplay );
 	lambdaShowButton( m_pBackToReplaysButton, bInReplay );
+	lambdaShowButton( m_pUpdateButton, TFUpdateChecker()->IsUpdateAvailable() && !( bInGame || bInReplay ) );
 
 	if ( m_pBackground )
 	{
@@ -1190,6 +1194,24 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 		if ( steamapicontext && steamapicontext->SteamFriends() )
 		{
 			steamapicontext->SteamFriends()->ActivateGameOverlayToWebPage( "https://steamcommunity.com/app/440/discussions/" );
+		}
+		return;
+	}
+	else if ( !Q_stricmp( command, "open_update" ) )
+	{
+		// Show the address of the release if Steam can't open it
+		const char *pszURL = TFUpdateChecker()->GetAvailableURL();
+		if ( steamapicontext && steamapicontext->SteamFriends() && steamapicontext->SteamUtils() && steamapicontext->SteamUtils()->IsOverlayEnabled() )
+		{
+			steamapicontext->SteamFriends()->ActivateGameOverlayToWebPage( pszURL );
+		}
+		else
+		{
+			wchar_t wszURL[512];
+			V_UTF8ToUnicode( pszURL, wszURL, sizeof( wszURL ) );
+			KeyValuesAD pTokens( "Tokens" );
+			pTokens->SetWString( "url", wszURL );
+			ShowMessageBox( "#TF_UpdateAvailable_Title", "#TF_UpdateAvailable_URL", pTokens );
 		}
 		return;
 	}

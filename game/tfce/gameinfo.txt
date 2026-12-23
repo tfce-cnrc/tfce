@@ -4,6 +4,10 @@
 	title					""
 	developer				"Canaric"
 	version					"1-alpha1"
+	// Release channel to notify of updates from: "stable" or "prerelease"
+	channel					"prerelease"
+	// GitHub repository to check for updates, empty to never check
+	update_repository		"tfce-cnrc/tfce"
 	type 					multiplayer_only
 	icon					"icon"
 	nomodels				1

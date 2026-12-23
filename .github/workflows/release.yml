@@ -195,6 +195,7 @@ jobs:
       - name: Package
         env:
           VERSION: ${{ needs.version.outputs.version }}
+          PRERELEASE: ${{ inputs.prerelease }}
         run: |
           name="tfce-linux64-$VERSION"
           bin=game/tfce/bin/linux64
@@ -208,6 +209,25 @@ jobs:
           # Tracked game files only, so nothing left in the workspace leaks in.
           mkdir -p dist
           git archive --prefix="$name/" HEAD:game -- ':!bin/x64' | tar -x -C dist
+
+          # The game's update check reads its release channel from gameinfo.txt.
+          info="dist/$name/tfce/gameinfo.txt"
+          channel=stable
+          if [[ -n "$PRERELEASE" ]]; then
+            channel=prerelease
+          fi
+          sed -i -E \
+            -e "s/^(\s*version\s+)\"[^\"]*\"/\1\"$VERSION\"/" \
+            -e "s/^(\s*channel\s+)\"[^\"]*\"/\1\"$channel\"/" "$info"
+          for pair in "version $VERSION" "channel $channel"; do
+            key=${pair%% *}
+            value=${pair#* }
+            if [[ $(grep -cE "^\s*$key\s" "$info") != 1 || $(grep -cE "^\s*$key\s+\"$value\"\s*\$" "$info") != 1 ]]; then
+              echo "::error file=game/tfce/gameinfo.txt::Could not set $key to $value."
+              exit 1
+            fi
+          done
+
           mkdir -p "dist/$name/tfce/bin/linux64"
           cp -- "$bin/client.so" "$bin/server.so" "dist/$name/tfce/bin/linux64/"
           # Generated assets replace any committed copies.
@@ -267,6 +287,7 @@ jobs:
 #     - name: Package
 #       env:
 #         VERSION: ${{ needs.version.outputs.version }}
+#         PRERELEASE: ${{ inputs.prerelease }}
 #       run: |
 #         name="tfce-win64-$VERSION"
 #         bin=game/tfce/bin/x64
@@ -280,6 +301,25 @@ jobs:
 #         # Tracked game files only, without the Linux launcher and runtime.
 #         mkdir -p dist
 #         git archive --prefix="$name/" HEAD:game -- ':!tfce.sh' ':!bin/linux64' | tar -x -C dist
+
+#         # The game's update check reads its release channel from gameinfo.txt.
+#         info="dist/$name/tfce/gameinfo.txt"
+#         channel=stable
+#         if [[ -n "$PRERELEASE" ]]; then
+#           channel=prerelease
+#         fi
+#         sed -i -E \
+#           -e "s/^(\s*version\s+)\"[^\"]*\"/\1\"$VERSION\"/" \
+#           -e "s/^(\s*channel\s+)\"[^\"]*\"/\1\"$channel\"/" "$info"
+#         for pair in "version $VERSION" "channel $channel"; do
+#           key=${pair%% *}
+#           value=${pair#* }
+#           if [[ $(grep -cE "^\s*$key\s" "$info") != 1 || $(grep -cE "^\s*$key\s+\"$value\"\s*\$" "$info") != 1 ]]; then
+#             echo "::error file=game/tfce/gameinfo.txt::Could not set $key to $value."
+#             exit 1
+#           fi
+#         done
+
 #         mkdir -p "dist/$name/tfce/bin/x64"
 #         cp -- "$bin/client.dll" "$bin/server.dll" "dist/$name/tfce/bin/x64/"
 #         cp -- game/tfce_win64.exe "dist/$name/"
