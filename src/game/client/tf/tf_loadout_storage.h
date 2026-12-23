@@ -121,6 +121,9 @@ public:
 
 	// The file the loadout is saved to, or an empty string
 	const char	*GetFile() const { return m_strFile.Get(); }
+	// Has nothing been picked or customized?
+	bool	IsEmpty() const;
+
 	bool	IsTemporary() const { return m_strFile.IsEmpty(); }
 	bool	IsDefault() const { return V_strcmp( GetFile(), TF_DEFAULT_LOADOUT_FILE ) == 0; }
 

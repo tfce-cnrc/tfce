@@ -412,7 +412,6 @@ void TF_ResetItemSchemaTransfer( CTFPlayer *pPlayer )
 // CLIENT
 //=============================================================================
 
-#define TF_ITEM_SCHEMA_CACHE_DIR		"cache/item_schemas"
 constexpr auto TF_ITEM_SCHEMA_MAX_SIZE			= ( 64 * 1024 * 1024 );	// Largest schema we'll decompress
 constexpr double TF_ITEM_SCHEMA_DOWNLOAD_TIMEOUT	= 30.0;					// Seconds without progress before giving up
 
@@ -1060,6 +1059,7 @@ void TF_UpdateItemSchemaConnectionState( void )
 
 	RestoreLocalItemSchema();
 	TFServerLoadouts().SelectDefault();
+	TFServerContent().EvictAfterServer();
 }
 
 #endif // CLIENT_DLL

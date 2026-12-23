@@ -336,6 +336,26 @@ bool CTFSavedLoadout::AddMissingNames()
 }
 
 //-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFSavedLoadout::IsEmpty() const
+{
+	for ( const auto &preset : m_Picks )
+	{
+		for ( const auto &pickClass : preset )
+		{
+			for ( const SSavedItemRef &pick : pickClass )
+			{
+				if ( !pick.IsEmpty() )
+					return false;
+			}
+		}
+	}
+
+	return m_mapCustomizations.Count() == 0;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Counts items that are missing or renamed, and ones that no longer
 //			fit the class or slot they were picked for
 //-----------------------------------------------------------------------------

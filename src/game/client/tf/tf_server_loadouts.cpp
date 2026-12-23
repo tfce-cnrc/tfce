@@ -6,6 +6,7 @@
 #include "cbase.h"
 #include "tf_server_loadouts.h"
 #include "tf_loadout_storage.h"
+#include "tf_server_content.h"
 #include "tf_item_inventory.h"
 #include "tf_item_schema_network.h"
 #include "hud_chat.h"
@@ -151,6 +152,7 @@ void CTFServerLoadouts::SelectForServer()
 
 	m_strCurrentServerFile = m_strServerFile;
 	SelectCurrentServer();
+	TFServerContent().OnServerJoined( m_strCurrentServerFile.Get() );
 }
 
 //-----------------------------------------------------------------------------

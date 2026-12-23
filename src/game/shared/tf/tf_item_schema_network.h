@@ -71,6 +71,9 @@ void TF_ResetItemSchemaTransfer( CTFPlayer *pPlayer );
 #endif
 
 #ifdef CLIENT_DLL
+// Where schemas from servers are kept, named by their digest
+#define TF_ITEM_SCHEMA_CACHE_DIR		"cache/item_schemas"
+
 // Hooks up the string table on the client. Called from InstallStringTableCallback().
 void TF_InstallItemSchemaStringTable( INetworkStringTable *pTable );
 
