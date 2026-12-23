@@ -4216,7 +4216,7 @@ const char *CTFFileImportDialog::GetItemPrefab()
 //-----------------------------------------------------------------------------
 bool CTFFileImportDialog::GetItemPrefabValue( const char *pszPrefab, const char *pszName, CUtlString& strOutput )
 {
-	extern void MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem );
+	extern bool MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem );
 
 	KeyValues *pPrefab = ItemSystem()->GetItemSchema()->FindDefinitionPrefabByName( pszPrefab );
 	if ( !pPrefab )
@@ -4225,7 +4225,10 @@ bool CTFFileImportDialog::GetItemPrefabValue( const char *pszPrefab, const char 
 	}
 
 	KeyValuesAD pKVUnpackedPrefab( "prefab" );
-	MergeDefinitionPrefab( pKVUnpackedPrefab, pPrefab );
+	if ( !MergeDefinitionPrefab( pKVUnpackedPrefab, pPrefab ) )
+	{
+		return false;
+	}
 
 	strOutput = pKVUnpackedPrefab->GetString( pszName, NULL );
 	return !strOutput.IsEmpty();

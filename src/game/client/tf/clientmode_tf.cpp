@@ -2218,6 +2218,15 @@ USER_MESSAGE( BonusDucks )
 	}
 }
 
+// Servers send these for plugins to hook. The client has no use for them, but a message
+// without a hook is treated as an error, which drops the rest of its packet.
+USER_MESSAGE( PlayerIgnited ) {}
+USER_MESSAGE( PlayerExtinguished ) {}
+USER_MESSAGE( PlayerJarated ) {}
+USER_MESSAGE( PlayerJaratedFade ) {}
+USER_MESSAGE( PlayerShieldBlocked ) {}
+USER_MESSAGE( DamageDodged ) {}
+
 USER_MESSAGE( BuiltObject )
 {
 	int nObjType = (int)msg.ReadByte();

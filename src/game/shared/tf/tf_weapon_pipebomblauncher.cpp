@@ -198,6 +198,14 @@ void CTFPipebombLauncher::PrimaryAttack( void )
 		return;
 	}
 
+#ifdef CLIENT_DLL
+	if ( GetDetonateMode() == TF_DETONATE_MODE_DOT && !m_bBombThinking )
+	{
+		m_bBombThinking = true;
+		SetContextThink( &CTFPipebombLauncher::BombHighlightThink, gpGlobals->curtime + 0.1f, "BOMB_HIGHLIGHT_THINK" );
+	}
+#endif
+
 	if ( m_flChargeBeginTime <= 0 )
 	{
 		// Set the weapon mode.
@@ -228,14 +236,6 @@ void CTFPipebombLauncher::PrimaryAttack( void )
 			LaunchGrenade();
 		}
 	}
-
-#ifdef CLIENT_DLL
-	if ( GetDetonateMode() == TF_DETONATE_MODE_DOT && !m_bBombThinking )
-	{
-		m_bBombThinking = true;
-		SetContextThink( &CTFPipebombLauncher::BombHighlightThink, gpGlobals->curtime + 0.1f, "BOMB_HIGHLIGHT_THINK" );
-	}
-#endif
 }
 
 //-----------------------------------------------------------------------------

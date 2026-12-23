@@ -41,7 +41,7 @@ struct HudTextureFileRef
 	{
 		Q_strncpy( m_cszFileKey, cszFileKey, kcszFileKeyLength );
 		Q_strncpy( m_cszHudTexturePrefix, cszHudTexturePrefix, kcszHudTexturePrefix );
-		m_uiPrefixLength = Q_strlen( cszHudTexturePrefix );
+		m_uiPrefixLength = Q_strlen( m_cszHudTexturePrefix );	// The copy, which may have been truncated
 		m_fileKeySymbol = KeyValuesSystem()->GetSymbolForString( m_cszFileKey );
 		Assert( m_fileKeySymbol != INVALID_KEY_SYMBOL );
 	}

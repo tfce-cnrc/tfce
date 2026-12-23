@@ -1369,7 +1369,7 @@ void CTFBotMainAction::FireWeaponAtEnemy( CTFBot *me )
 		{
 			auto *myBow = (CTFCompoundBow *)myWeapon;
 
-			if ( myBow->GetCurrentCharge() < 0.95f || !me->IsLineOfFireClear( threat->GetEntity() ) )
+			if ( myBow->GetCurrentCharge() < 0.95f * myBow->GetChargeMaxTime() || !me->IsLineOfFireClear( threat->GetEntity() ) )
 			{
 				me->PressFireButton();
 			}

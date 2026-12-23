@@ -110,19 +110,15 @@ static void InitPerClassStringArray( KeyValues *pPerClassData, const char *(&out
 				//		2) fixup the schema so every reference to "demoman" is changed to "demo" and update GetClassUsabilityStrings
 				//				and fix everything that breaks
 				// But we're not doing that right now.  If this class is the TF_CLASS_DEMOMAN, just force "demo"
-				CFmtStr fmtStr;
-				if ( i == TF_CLASS_DEMOMAN )
-				{
-					fmtStr.sprintf( pszBaseName, "demo", "demo", "demo" );
-				}
-				else
-				{
-					fmtStr.sprintf( pszBaseName, GetItemSchema()->GetClassUsabilityStrings()[i], GetItemSchema()->GetClassUsabilityStrings()[i], GetItemSchema()->GetClassUsabilityStrings()[i] );
-				}
+				const char *pszClassName = ( i == TF_CLASS_DEMOMAN ) ? "demo" : GetItemSchema()->GetClassUsabilityStrings()[i];
 
-				int nLength = fmtStr.Length() + 1;
+				// The schema can come from a server, so never use its strings as a printf format
+				char szModel[ MAX_PATH ];
+				V_StrSubst( pszBaseName, "%s", pszClassName, szModel, sizeof( szModel ), true );
+
+				int nLength = V_strlen( szModel ) + 1;
 				pszOut = new char[ nLength ];
-				V_strncpy( pszOut, fmtStr, nLength );
+				V_strncpy( pszOut, szModel, nLength );
 			}
 
 			outputArray[i] = pszOut;

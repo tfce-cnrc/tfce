@@ -1391,7 +1391,7 @@ animation_on_wearable_t *GetOrCreateAnimationActivity( perteamvisuals_t *pVisDat
 
 activity_on_wearable_t *GetOrCreatePlaybackActivity( perteamvisuals_t *pVisData, wearableanimplayback_t iPlayback )
 {
-	FOR_EACH_VEC( pVisData->m_Animations, i )
+	FOR_EACH_VEC( pVisData->m_Activities, i )
 	{
 		if ( pVisData->m_Activities[i].iPlayback == iPlayback )
 			return &pVisData->m_Activities[i];
@@ -1436,9 +1436,16 @@ void CEconItemDefinition::BInitVisualBlockFromKV( KeyValues *pKVItem, CUtlVector
 					// Start with a copy of an existing PerTeamVisuals
 					const char *pszString = pKVEntry->GetString();
 					int nOverrideTeam = GetTeamVisualsFromString( pszString );
-					if ( nOverrideTeam != -1 )
+					if ( nOverrideTeam != -1 && m_PerTeamVisuals[nOverrideTeam] )
 					{
 						*pVisData = *m_PerTeamVisuals[nOverrideTeam];
+
+						// The base block owns its styles, and only the styles of the "visuals" block are used
+						pVisData->m_Styles.RemoveAll();
+					}
+					else if ( nOverrideTeam != -1 )
+					{
+						pVecErrors->AddToTail( CFmtStr( "Visuals block used as a base before it was defined: %s", pszString ).Access() );
 					}
 					else
 					{
@@ -1900,7 +1907,11 @@ static void RecursiveInheritKeyValues( KeyValues *out_pValues, KeyValues *pInsta
 	}
 }
 
-void MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem )
+// Prefabs a definition can merge, counting the prefabs of its prefabs. Schemas can come
+// from a server, and prefabs that refer to each other would otherwise never stop merging.
+constexpr int MAX_PREFAB_MERGES = 256;
+
+static bool MergeDefinitionPrefab_Internal( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem, int &nMergesLeft )
 {
 	Assert( pKVWriteItem );
 	Assert( pKVSourceItem );
@@ -1922,12 +1933,28 @@ void MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem )
 
 			if ( pKVPrefab )
 			{
-				MergeDefinitionPrefab( pKVWriteItem, pKVPrefab );
+				if ( nMergesLeft <= 0 )
+					return false;
+
+				nMergesLeft--;
+				if ( !MergeDefinitionPrefab_Internal( pKVWriteItem, pKVPrefab, nMergesLeft ) )
+					return false;
 			}
 		}
 	}
 
 	RecursiveInheritKeyValues( pKVWriteItem, pKVSourceItem );
+	return true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:	Merges a definition and the prefabs it uses into pKVWriteItem
+// Output:	False if it uses too many prefabs, such as when they refer to each other
+//-----------------------------------------------------------------------------
+bool MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem )
+{
+	int nMergesLeft = MAX_PREFAB_MERGES;
+	return MergeDefinitionPrefab_Internal( pKVWriteItem, pKVSourceItem, nMergesLeft );
 }
 
 KeyValues *CEconItemSchema::FindDefinitionPrefabByName( const char *pszPrefabName ) const
@@ -1965,7 +1992,8 @@ bool CEconItemDefinition::BInitFromKV( KeyValues *pKVItem, CUtlVector<CUtlString
 {
 	// Set standard members
 	m_pKVItem = new KeyValues( pKVItem->GetName() );
-	MergeDefinitionPrefab( m_pKVItem, pKVItem );
+	const bool bPrefabsMerged = MergeDefinitionPrefab( m_pKVItem, pKVItem );
+	SCHEMA_INIT_CHECK( bPrefabsMerged, "Item definition %s: uses too many prefabs, or prefabs that refer to each other", pKVItem->GetName() );
 	m_bEnabled = m_pKVItem->GetBool( "enabled" );
 
     // initializing this one first so that it will be available for all the errors below

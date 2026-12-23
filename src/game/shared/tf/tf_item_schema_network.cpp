@@ -875,7 +875,13 @@ void TF_UpdateItemSchemaConnectionState( void )
 
 	if ( s_bDownloadNeeded && engine->IsInGame() )
 	{
-		if ( !s_bDownloadStarted )
+		if ( engine->IsPlayingDemo() || engine->IsHLTV() )
+		{
+			// Nothing answers requests here, so carry on with the schema we have
+			Warning( "The server's item schema (%08X) can't be downloaded from a demo or SourceTV. Items may look wrong.\n", s_DownloadHeader.m_unVersion );
+			ResetItemSchemaDownload();
+		}
+		else if ( !s_bDownloadStarted )
 		{
 			Msg( "Downloading the server's item schema (%u KB).\n", s_DownloadHeader.m_unCompressedSize / 1024 );
 			s_bDownloadStarted = true;
