@@ -84,22 +84,6 @@
 		"textAlignment"		"west"
 		"cvar_name"		"cl_allowdownload"
 	}
-	"DownloadFilterLabel"
-	{
-		"ControlName"		"CExLabel"
-		"fieldName"		"DownloadFilterLabel"
-		"xpos"		"c-250"
-		"ypos"		"268"
-		"zpos"		"1"
-		"wide"		"220"
-		"tall"		"20"
-		"visible"		"1"
-		"enabled"		"1"
-		"font"		"HudFontSmallBold"
-		"labelText"		"#GameUI_DownloadFilter_Title"
-		"textAlignment"		"west"
-		"fgcolor_override"		"200 187 161 255"
-	}
 	"DownloadFilter"
 	{
 		"ControlName"		"CTFCvarComboBox"
@@ -113,7 +97,7 @@
 			"#GameUI_DownloadFilter_MapsOnly"		"mapsonly"
 			"#GameUI_DownloadFilter_None"		"none"
 		}
-		"xpos"		"c-20"
+		"xpos"		"c-250"
 		"ypos"		"268"
 		"zpos"		"1"
 		"wide"		"270"
