@@ -256,8 +256,8 @@ static int SortByPassword( ListPanel *pPanel, const ListPanelItem &a, const List
 //=============================================================================
 // CTFServerListTab
 //=============================================================================
-CTFServerListTab::CTFServerListTab( Panel *pParent, const char *pszName, EListType eType )
-	: BaseClass( pParent, pszName )
+CTFServerListTab::CTFServerListTab( Panel *pParent, EListType eType )
+	: BaseClass( pParent, "ServerListTab" )	// Must match the tab's own block in ServerListTab.res
 {
 	SetProportional( true );
 
@@ -974,22 +974,21 @@ CTFServerBrowserPage::CTFServerBrowserPage() : BaseClass( "ServerBrowserPage" )
 
 	struct STabInfo
 	{
-		const char					*m_pszName;
 		const char					*m_pszTitle;
 		CTFServerListTab::EListType	m_eType;
 	};
 	static const STabInfo s_Tabs[] =
 	{
-		{ "InternetTab",	"#ServerBrowser_InternetTab",	CTFServerListTab::EListType::Internet },
-		{ "FavoritesTab",	"#ServerBrowser_FavoritesTab",	CTFServerListTab::EListType::Favorites },
-		{ "HistoryTab",		"#ServerBrowser_HistoryTab",	CTFServerListTab::EListType::History },
-		{ "FriendsTab",		"#ServerBrowser_FriendsTab",	CTFServerListTab::EListType::Friends },
-		{ "LanTab",			"#ServerBrowser_LanTab",		CTFServerListTab::EListType::LAN },
+		{ "#ServerBrowser_InternetTab",	CTFServerListTab::EListType::Internet },
+		{ "#ServerBrowser_FavoritesTab",	CTFServerListTab::EListType::Favorites },
+		{ "#ServerBrowser_HistoryTab",	CTFServerListTab::EListType::History },
+		{ "#ServerBrowser_FriendsTab",	CTFServerListTab::EListType::Friends },
+		{ "#ServerBrowser_LanTab",		CTFServerListTab::EListType::LAN },
 	};
 
 	for ( const auto &Tab : s_Tabs )
 	{
-		auto *pTab = new CTFServerListTab( this, Tab.m_pszName, Tab.m_eType );
+		auto *pTab = new CTFServerListTab( this, Tab.m_eType );
 		m_vecListTabs.AddToTail( pTab );
 		AddPage( pTab, Tab.m_pszTitle );
 	}

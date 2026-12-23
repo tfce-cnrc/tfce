@@ -86,7 +86,7 @@ public:
 		LAN,
 	};
 
-	CTFServerListTab( vgui::Panel *pParent, const char *pszName, EListType eType );
+	CTFServerListTab( vgui::Panel *pParent, EListType eType );
 	~CTFServerListTab();
 
 	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
