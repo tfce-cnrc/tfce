@@ -102,7 +102,8 @@
 		
 		"tabskv"
 		{
-			"textinsetx"		"40"
+			"textinsetx"		"13"
+			"use_proportional_insets"	"1"
 			"font"				"HudFontMediumSmallBold"
 			"selectedcolor"		"200 187 161 255"
 			"unselectedcolor"	"130 120 104 255"	
