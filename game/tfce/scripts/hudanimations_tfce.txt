@@ -1,0 +1,22 @@
+// Animations added by the mod. See hudanimations_tf.txt of Team Fortress 2 for the format.
+
+// The main menu's button for a new release
+event UpdateAvailableBlink
+{
+	Animate		UpdateButton	Alpha	"60"	Linear 0.0 0.3
+	Animate		UpdateButton	Alpha	"255"	Linear 0.3 0.3
+
+	RunEvent	UpdateAvailableBlinkLoop	1.2
+}
+
+event UpdateAvailableBlinkLoop
+{
+	RunEvent	UpdateAvailableBlink		0.0
+}
+
+event UpdateAvailableBlinkStop
+{
+	StopEvent	UpdateAvailableBlink		0.0
+	StopEvent	UpdateAvailableBlinkLoop	0.0
+	Animate		UpdateButton	Alpha	"255"	Linear 0.0 0.1
+}
