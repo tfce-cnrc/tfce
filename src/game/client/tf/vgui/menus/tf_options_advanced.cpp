@@ -65,6 +65,29 @@ static void AddOptionBefore( CDescription *pDescription, const char *pszScript, 
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Remove options whose cvar doesn't exist. TF's list has some for
+//			features the mod removed.
+//-----------------------------------------------------------------------------
+static void RemoveMissingOptions( CDescription *pDescription )
+{
+	CScriptObject **ppLink = &pDescription->pObjList;
+	while ( CScriptObject *pObj = *ppLink )
+	{
+		bool bHasCvar = pObj->type != O_CATEGORY && pObj->type != O_BUTTON && !pObj->bSetInfo;
+		if ( bHasCvar && !g_pCVar->FindVar( pObj->cvarname ) )
+		{
+			*ppLink = pObj->pNext;
+			pObj->pNext = nullptr;
+			pObj->MarkForDeletion();
+		}
+		else
+		{
+			ppLink = &pObj->pNext;
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CTFOptionsSubAdvanced::CTFOptionsSubAdvanced( Panel *pParent ) : BaseClass( pParent, "OptionsSubAdvanced", "resource/ui/menus/OptionsSubAdvanced.res" )
@@ -77,6 +100,7 @@ CTFOptionsSubAdvanced::CTFOptionsSubAdvanced( Panel *pParent ) : BaseClass( pPar
 	AddOptionBefore( m_pDescription, s_szDevConsoleOption, "con_enable", "category8" );
 
 	m_pDescription->InitFromFile( OPTIONS_FILE, false );
+	RemoveMissingOptions( m_pDescription );
 	m_pDescription->TransferCurrentValues( nullptr );
 	SetDescription( m_pDescription );
 }
