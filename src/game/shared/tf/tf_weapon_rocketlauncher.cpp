@@ -36,12 +36,17 @@ IMPLEMENT_NETWORKCLASS_ALIASED( TFRocketLauncher, DT_WeaponRocketLauncher )
 BEGIN_NETWORK_TABLE( CTFRocketLauncher, DT_WeaponRocketLauncher )
 #ifndef CLIENT_DLL
 	SendPropInt( SENDINFO( m_nOverloads ), 3, SPROP_UNSIGNED ),
+	SendPropBool( SENDINFO( m_bMisfiringClip ) ),
 #else
 	RecvPropInt( RECVINFO( m_nOverloads ) ),
+	RecvPropBool( RECVINFO( m_bMisfiringClip ) ),
 #endif
 END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( CTFRocketLauncher )
+#ifdef CLIENT_DLL
+	DEFINE_PRED_FIELD( m_bMisfiringClip, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+#endif
 END_PREDICTION_DATA()
 
 LINK_ENTITY_TO_CLASS( tf_weapon_rocketlauncher, CTFRocketLauncher );
@@ -163,6 +168,7 @@ CTFRocketLauncher::CTFRocketLauncher()
 	m_bReloadsSingly = true;
 	m_nReloadPitchStep = 0;
 	m_nOverloads = 0;
+	m_bMisfiringClip = false;
 }
 
 //-----------------------------------------------------------------------------
@@ -199,6 +205,12 @@ void CTFRocketLauncher::ModifyEmitSoundParams( EmitSound_t &params )
 	bool bBaseReloadSound = V_strcmp( params.m_pSoundName, "Weapon_RPG.Reload" ) == 0;
 	if ( AutoFiresFullClip() && ( bBaseReloadSound || V_strcmp( params.m_pSoundName, "Weapon_DumpsterRocket.Reload" ) == 0 ) )
 	{
+		// Misfires can empty the clip without firing it
+		if ( Clip1() <= 0 )
+		{
+			m_nReloadPitchStep = 0;
+		}
+
 		float fMaxAmmoInClip = GetMaxClip1();
 		float fAmmoPercentage = static_cast< float >( m_nReloadPitchStep ) / fMaxAmmoInClip;
 
@@ -246,9 +258,12 @@ void CTFRocketLauncher::Misfire( void )
 			pRocket->Explode( &tr, pPlayer );
 		}
 
-		// The misfired rocket comes out of the reserve, so the clip stays loaded
-		m_iClip1 += GetAmmoPerShot();
-		pPlayer->RemoveAmmo( GetAmmoPerShot(), m_iPrimaryAmmoType );
+		// The first misfired rockets come out of the reserve, so the clip stays loaded
+		if ( !m_bMisfiringClip )
+		{
+			m_iClip1 += GetAmmoPerShot();
+			pPlayer->RemoveAmmo( GetAmmoPerShot(), m_iPrimaryAmmoType );
+		}
 	}
 #endif
 }
@@ -259,39 +274,81 @@ bool CTFRocketLauncher::CheckReloadMisfire( void )
 	if ( !CanOverload() )
 		return false;
 
-#ifdef GAME_DLL
-	if ( Clip1() < GetMaxClip1() )
+	if ( !m_bMisfiringClip && Clip1() < GetMaxClip1() )
 	{
+#ifdef GAME_DLL
 		m_nOverloads = 0;
+#endif
 		return false;
 	}
 
-	// Each rocket loaded over the clip size misfires
-	if ( !IsLoadingExhausted() )
+#ifdef GAME_DLL
+	if ( !m_bMisfiringClip )
 	{
-		m_nOverloads++;
+		// Each rocket loaded over the clip size misfires. After a few of them, or without any rockets left to
+		// load, the ones in the clip misfire instead.
+		CTFPlayer *pPlayer = GetTFPlayerOwner();
+		if ( m_nOverloads >= TF_ROCKETLAUNCHER_MAX_OVERLOADS || ( pPlayer && pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 ) )
+		{
+			m_bMisfiringClip = true;
+		}
+		else
+		{
+			m_nOverloads++;
+		}
+	}
+
+	if ( Clip1() > 0 )
+	{
 		Misfire();
 	}
-	return true;
 #endif // GAME_DLL
-	return false;
+	return true;
 }
 
 
 //-----------------------------------------------------------------------------
-// Purpose: An overloadable launcher loads up to a few rockets over its clip
-//			size and then holds the clip until it's released
+// Purpose: An overloadable launcher that runs out of rockets before its clip
+//			is full holds the clip until it's released
 //-----------------------------------------------------------------------------
 bool CTFRocketLauncher::IsLoadingExhausted( void )
 {
-	if ( !CanOverload() || Clip1() <= 0 )
+	if ( !CanOverload() || m_bMisfiringClip || Clip1() <= 0 || Clip1() >= GetMaxClip1() )
 		return false;
 
 	CTFPlayer *pPlayer = GetTFPlayerOwner();
-	if ( pPlayer && pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 )
-		return true;
+	return pPlayer && pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0;
+}
 
-	return Clip1() >= GetMaxClip1() && m_nOverloads >= TF_ROCKETLAUNCHER_MAX_OVERLOADS;
+//-----------------------------------------------------------------------------
+// Purpose: Forget about any misfires, so that loading starts over
+//-----------------------------------------------------------------------------
+void CTFRocketLauncher::ResetOverloads( void )
+{
+#ifdef GAME_DLL
+	m_nOverloads = 0;
+#endif
+	m_bMisfiringClip = false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFRocketLauncher::Holster( CBaseCombatWeapon *pSwitchingTo )
+{
+	ResetOverloads();
+
+	return BaseClass::Holster( pSwitchingTo );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFRocketLauncher::WeaponReset( void )
+{
+	ResetOverloads();
+
+	BaseClass::WeaponReset();
 }
 
 //-----------------------------------------------------------------------------
@@ -302,6 +359,15 @@ bool CTFRocketLauncher::ReloadSingly( void )
 	// Nothing left to load
 	if ( m_iReloadMode == TF_RELOADING && IsLoadingExhausted() )
 		return false;
+
+	// The whole clip misfired. Stop loading until attack is released, see ItemPostFrame.
+	if ( m_bMisfiringClip && Clip1() <= 0 )
+	{
+		if ( m_iReloadMode == TF_RELOAD_START || m_flTimeWeaponIdle > gpGlobals->curtime )
+			return false;
+
+		m_iReloadMode.Set( TF_RELOAD_FINISH );
+	}
 
 	return BaseClass::ReloadSingly();
 }
@@ -341,8 +407,9 @@ CBaseEntity *CTFRocketLauncher::FireProjectile( CTFPlayer *pPlayer )
 		iProjectile = GetWeaponProjectileType();
 	}
 
-	m_nOverloads = 0;
 #endif
+
+	ResetOverloads();
 
 	if ( TFGameRules()->GameModeUsesUpgrades() )
 	{
@@ -361,6 +428,18 @@ void CTFRocketLauncher::ItemPostFrame( void )
 	CTFPlayer *pOwner = ToTFPlayer( GetOwnerEntity() );
 	if ( !pOwner )
 		return;
+
+	// Loading can start over once attack is released after the whole clip misfired
+	if ( m_bMisfiringClip && Clip1() <= 0 && !( pOwner->m_nButtons & IN_ATTACK ) )
+	{
+		ResetOverloads();
+
+		if ( IsReloading() )
+		{
+			AbortReload();
+			pOwner->DoAnimationEvent( PLAYERANIMEVENT_RELOAD_END );
+		}
+	}
 
 	BaseClass::ItemPostFrame();
 
