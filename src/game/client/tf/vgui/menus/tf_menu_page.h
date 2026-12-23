@@ -8,6 +8,7 @@
 #endif
 
 #include <vgui_controls/PropertyDialog.h>
+#include <vgui_controls/PropertyPage.h>
 #include "GameEventListener.h"
 
 class CExButton;
@@ -41,6 +42,12 @@ public:
 	void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
 	void	OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
 	void	OnClose() OVERRIDE;
+	void	OnThink() OVERRIDE;
+	void	PostChildPaint() OVERRIDE;
+
+	// Moves between the controls of the page and its active tab, and operates
+	// the focused one. Returns whether the page used the button.
+	bool			HandleControllerButton( vgui::KeyCode code );
 
 	void	FireGameEvent( IGameEvent *pEvent ) OVERRIDE;
 
@@ -59,8 +66,43 @@ protected:
 	void			ShowOnlyActiveTab();
 
 private:
+	enum EDirection
+	{
+		DIRECTION_NONE,
+		DIRECTION_UP,
+		DIRECTION_DOWN,
+		DIRECTION_LEFT,
+		DIRECTION_RIGHT,
+	};
+	static EDirection	GetDirection( ButtonCode_t nButtonCode );
+
+	void			GetFocusableControls( CUtlVector< vgui::Panel * > &vecControls );
+	vgui::Panel		*FindNearestControl( vgui::Panel *pFrom, const CUtlVector< vgui::Panel * > &vecControls, EDirection eDirection );
+	void			FocusControl( vgui::Panel *pControl, vgui::Panel *pPrevious = nullptr );
+	void			FocusFirstControl();
+	void			ChangeTab( int nOffset );
+
 	CExButton		*m_pMenuApplyButton;
 	bool			m_bLayoutLoaded;
+
+	// The control last reached with a controller, outlined until the mouse moves
+	vgui::PHandle	m_hOutlinedControl;
+	int				m_nCursorX;
+	int				m_nCursorY;
+};
+
+//-----------------------------------------------------------------------------
+// Purpose: Base class for the tabs of a CTFMenuPage. Gives controller buttons
+//          that the focused control didn't use to the page.
+//-----------------------------------------------------------------------------
+class CTFMenuTab : public vgui::PropertyPage
+{
+	DECLARE_CLASS_SIMPLE( CTFMenuTab, vgui::PropertyPage );
+
+public:
+	CTFMenuTab( vgui::Panel *pParent, const char *pszName ) : BaseClass( pParent, pszName ) {}
+
+	void	OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
 };
 
 #endif // TF_MENU_PAGE_H

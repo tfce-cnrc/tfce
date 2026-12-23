@@ -12,7 +12,7 @@
 #include <vgui_controls/CheckButton.h>
 #include <vgui_controls/ComboBox.h>
 #include <vgui_controls/TextEntry.h>
-#include <vgui_controls/PropertyPage.h>
+#include "tf_menu_page.h"
 #include "utlvector.h"
 #include "utlstring.h"
 
@@ -132,9 +132,9 @@ void TFOptions_HookCvarControls( vgui::Panel *pRoot, vgui::Panel *pTarget );
 //          are re-read when the page opens and written on OK/Apply, and any
 //          change to them enables the page's Apply button.
 //-----------------------------------------------------------------------------
-class CTFOptionsTab : public vgui::PropertyPage
+class CTFOptionsTab : public CTFMenuTab
 {
-	DECLARE_CLASS_SIMPLE( CTFOptionsTab, vgui::PropertyPage );
+	DECLARE_CLASS_SIMPLE( CTFOptionsTab, CTFMenuTab );
 
 public:
 	CTFOptionsTab( vgui::Panel *pParent, const char *pszName, const char *pszResFile );
