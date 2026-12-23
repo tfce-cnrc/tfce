@@ -686,6 +686,12 @@ void CTFKnife::BackstabVMThink( void )
 		return;
 
 
+#ifdef GAME_DLL
+	// Use the same positions as PrimaryAttack. This check starts the backstab tolerance, which would
+	// otherwise allow backstabs from where the target is on the server rather than on our screen.
+	lagcompensation->StartLagCompensation( pPlayer, pPlayer->GetCurrentCommand() );
+#endif
+
 	// Are we in backstab range and not cloaked?
 	trace_t trace;
 	if ( DoSwingTrace( trace ) == true && CanAttack() )
@@ -721,6 +727,10 @@ void CTFKnife::BackstabVMThink( void )
 		SendWeaponAnim( ACT_BACKSTAB_VM_DOWN );
 		m_bReadyToBackstab = false;
 	}
+
+#ifdef GAME_DLL
+	lagcompensation->FinishLagCompensation( pPlayer );
+#endif
 }
 
 //-----------------------------------------------------------------------------
