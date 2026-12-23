@@ -213,7 +213,8 @@ void CTFMapMetadataSystem::LoadLooseFiles()
 
 		char szMapName[MAX_PATH];
 		int nMapNameLen = V_strlen( pszFileName ) - V_strlen( MAP_METADATA_SUFFIX );
-		if ( nMapNameLen <= 0 )
+		// In VPKs, the search matches any .txt file, such as TF's maps/cp_well_commentary.txt
+		if ( nMapNameLen <= 0 || V_stricmp( pszFileName + nMapNameLen, MAP_METADATA_SUFFIX ) )
 			continue;
 
 		V_strncpy( szMapName, pszFileName, MIN( nMapNameLen + 1, (int)sizeof( szMapName ) ) );
