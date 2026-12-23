@@ -78,6 +78,16 @@ void TF_InstallItemSchemaStringTable( INetworkStringTable *pTable );
 // game systems' LevelInitPreEntity so items are precached from the right schema.
 void TF_ApplyPendingItemSchema( void );
 
+// Are we running a schema that a server sent us?
+bool TF_IsUsingServerItemSchema( void );
+
+// Digest of the schema a server sent us, in hex. Only valid while using one.
+void TF_GetServerItemSchemaDigest( char *pszDigest, int nSize );
+constexpr int TF_ITEM_SCHEMA_DIGEST_STRING_SIZE	= TF_ITEM_SCHEMA_DIGEST_SIZE * 2 + 1;
+
+// Are we on a server without its schema, waiting to download it?
+bool TF_IsItemSchemaDownloadNeeded( void );
+
 // Requests a schema we don't have once in game, and returns to the local schema
 // once we're no longer connected to a server that sent one
 void TF_UpdateItemSchemaConnectionState( void );

@@ -25,7 +25,7 @@ void SSavedItemRef::Set( item_definition_index_t unDefIndex )
 {
 	Reset();
 	m_unDefIndex = unDefIndex;
-	AddMissingName();
+	(void)AddMissingName();
 }
 
 //-----------------------------------------------------------------------------
@@ -53,16 +53,17 @@ item_definition_index_t SSavedItemRef::ResolveIndex() const
 	return Resolve() ? m_unDefIndex : INVALID_ITEM_DEF_INDEX;
 }
 
-void SSavedItemRef::AddMissingName()
+bool SSavedItemRef::AddMissingName()
 {
 	if ( !m_strName.IsEmpty() )
-		return;
+		return false;
 
 	const CTFItemDefinition *pDef = Resolve();
-	if ( pDef )
-	{
-		m_strName = pDef->GetDefinitionName();
-	}
+	if ( !pDef )
+		return false;
+
+	m_strName = pDef->GetDefinitionName();
+	return true;
 }
 
 //-----------------------------------------------------------------------------
@@ -134,18 +135,45 @@ void CTFSavedLoadout::CopyPicksFrom( const CTFSavedLoadout &other )
 	}
 }
 
+void CTFSavedLoadout::Reset( const char *pszFile )
+{
+	ResetPicks();
+	m_Server = SLoadoutServerInfo();
+	m_Schema = SLoadoutSchemaInfo();
+	m_bEdited = false;
+	m_strFile = pszFile;
+}
+
 //-----------------------------------------------------------------------------
 // Purpose: Reads everything the file has, whether or not the current schema has
 //			the items, so saving the loadout again never loses picks
 //-----------------------------------------------------------------------------
-bool CTFSavedLoadout::LoadFromFile( const char *pszFile )
+bool CTFSavedLoadout::Load( const char *pszFile )
 {
-	ResetPicks();
+	Reset( pszFile );
 
 	KeyValues::AutoDelete pLoadoutKV( "loadout" );
 	pLoadoutKV->UsesEscapeSequences( true );
 	if ( !g_pFullFileSystem || !pLoadoutKV->LoadFromFile( g_pFullFileSystem, pszFile, "MOD" ) )
 		return false;
+
+	KeyValues *pServerKV = pLoadoutKV->FindKey( "server" );
+	if ( pServerKV )
+	{
+		m_Server.m_strName = pServerKV->GetString( "name" );
+		m_Server.m_strAddress = pServerKV->GetString( "address" );
+		m_Server.m_unLastJoined = (uint32)pServerKV->GetInt( "last_joined" );
+	}
+
+	KeyValues *pSchemaKV = pLoadoutKV->FindKey( "schema" );
+	if ( pSchemaKV )
+	{
+		m_Schema.m_bCustom = FStrEq( pSchemaKV->GetString( "source" ), "custom" );
+		m_Schema.m_strDigest = pSchemaKV->GetString( "digest" );
+		m_Schema.m_unVersion = (uint32)strtoul( pSchemaKV->GetString( "version" ), nullptr, 16 );
+	}
+
+	m_bEdited = pLoadoutKV->GetBool( "edited" );
 
 	KeyValues *pActivePresetKV = pLoadoutKV->FindKey( "active_preset" );
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
@@ -208,13 +236,31 @@ bool CTFSavedLoadout::LoadFromFile( const char *pszFile )
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-bool CTFSavedLoadout::SaveToFile( const char *pszFile ) const
+bool CTFSavedLoadout::Save() const
 {
+	if ( IsTemporary() )
+		return true;
+
 	if ( !g_pFullFileSystem )
 		return false;
 
 	KeyValues::AutoDelete pLoadoutKV( "loadout" );
 	pLoadoutKV->UsesEscapeSequences( true );
+
+	if ( !IsDefault() )
+	{
+		KeyValues *pServerKV = pLoadoutKV->FindKey( "server", true );
+		pServerKV->SetString( "name", m_Server.m_strName.Get() );
+		pServerKV->SetString( "address", m_Server.m_strAddress.Get() );
+		pServerKV->SetInt( "last_joined", (int)m_Server.m_unLastJoined );
+	}
+
+	KeyValues *pSchemaKV = pLoadoutKV->FindKey( "schema", true );
+	pSchemaKV->SetString( "source", m_Schema.m_bCustom ? "custom" : "default" );
+	pSchemaKV->SetString( "digest", m_Schema.m_strDigest.Get() );
+	pSchemaKV->SetString( "version", CFmtStr( "%08X", m_Schema.m_unVersion ) );
+
+	pLoadoutKV->SetBool( "edited", m_bEdited );
 
 	KeyValues *pActivePresetKV = pLoadoutKV->FindKey( "active_preset", true );
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
@@ -253,21 +299,27 @@ bool CTFSavedLoadout::SaveToFile( const char *pszFile ) const
 		WriteItemRef( pItemKV, "paint", saved.m_Paint );
 	}
 
-	return pLoadoutKV->SaveToFile( g_pFullFileSystem, pszFile, "MOD" );
+	char szDir[ MAX_PATH ];
+	V_ExtractFilePath( GetFile(), szDir, sizeof( szDir ) );
+	V_StripTrailingSlash( szDir );
+	g_pFullFileSystem->CreateDirHierarchy( szDir, "MOD" );
+	return pLoadoutKV->SaveToFile( g_pFullFileSystem, GetFile(), "MOD" );
 }
 
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
-void CTFSavedLoadout::AddMissingNames()
+bool CTFSavedLoadout::AddMissingNames()
 {
+	bool bChanged = false;
+
 	for ( auto &preset : m_Picks )
 	{
 		for ( auto &classPicks : preset )
 		{
 			for ( SSavedItemRef &pick : classPicks )
 			{
-				pick.AddMissingName();
+				bChanged |= pick.AddMissingName();
 			}
 		}
 	}
@@ -275,10 +327,12 @@ void CTFSavedLoadout::AddMissingNames()
 	FOR_EACH_MAP_FAST( m_mapCustomizations, i )
 	{
 		SSavedCustomization &saved = m_mapCustomizations[i];
-		saved.m_Item.AddMissingName();
-		saved.m_Variant.AddMissingName();
-		saved.m_Paint.AddMissingName();
+		bChanged |= saved.m_Item.AddMissingName();
+		bChanged |= saved.m_Variant.AddMissingName();
+		bChanged |= saved.m_Paint.AddMissingName();
 	}
+
+	return bChanged;
 }
 
 //-----------------------------------------------------------------------------

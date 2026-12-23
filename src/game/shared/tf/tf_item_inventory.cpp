@@ -825,7 +825,7 @@ bool CTFPlayerInventory::ApplyLoadoutFromKV( KeyValues *pKV, int *pnRejected )
 //-----------------------------------------------------------------------------
 bool CTFPlayerInventory::ClearLoadoutSlot( int iClass, int iSlot )
 {
-	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
+	if ( !IsValidLoadoutPosition( iClass, iSlot ) || !CanEditLoadout() )
 		return false;
 
 	SSavedItemRef &pick = m_SavedLoadout.GetPick( m_SavedLoadout.GetActivePreset( iClass ), iClass, iSlot );
@@ -834,7 +834,7 @@ bool CTFPlayerInventory::ClearLoadoutSlot( int iClass, int iSlot )
 
 	pick.Reset();
 	ApplyActivePresetToClass( iClass );
-	SaveLocalLoadout();
+	OnLoadoutEdited();
 	TFInventoryManager()->SendLoadoutToServer();
 	return true;
 }
@@ -844,7 +844,7 @@ bool CTFPlayerInventory::ClearLoadoutSlot( int iClass, int iSlot )
 //-----------------------------------------------------------------------------
 bool CTFPlayerInventory::EquipSchemaItem( int iClass, int iSlot, item_definition_index_t unDefIndex )
 {
-	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
+	if ( !IsValidLoadoutPosition( iClass, iSlot ) || !CanEditLoadout() )
 		return false;
 
 	if ( unDefIndex == INVALID_ITEM_DEF_INDEX )
@@ -878,7 +878,7 @@ bool CTFPlayerInventory::EquipSchemaItem( int iClass, int iSlot, item_definition
 
 	m_SavedLoadout.GetPick( iPreset, iClass, iSlot ).Set( unDefIndex );
 	ApplyActivePresetToClass( iClass );
-	SaveLocalLoadout();
+	OnLoadoutEdited();
 	TFInventoryManager()->SendLoadoutToServer();
 	return true;
 }
@@ -957,7 +957,7 @@ CEconItemView *CTFPlayerInventory::GetSchemaItem( item_definition_index_t unDefI
 void CTFPlayerInventory::SetItemCustomization( item_definition_index_t unDefIndex, const SLoadoutCustomization &newCustom )
 {
 	const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( unDefIndex );
-	if ( !pDef )
+	if ( !pDef || !CanEditLoadout() )
 		return;
 
 	SLoadoutCustomization custom = newCustom;
@@ -988,29 +988,53 @@ void CTFPlayerInventory::SetItemCustomization( item_definition_index_t unDefInde
 		ApplyActivePresetToClass( iClass );
 	}
 
-	SaveLocalLoadout();
+	OnLoadoutEdited();
 	NotifyListeners();
 	TFInventoryManager()->SendLoadoutToServer();
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Loads the local loadout file
+// Purpose: Loads the default loadout at startup, while the local schema is
+//			sure to be in use
 //-----------------------------------------------------------------------------
 void CTFPlayerInventory::LoadLocalLoadout( void )
 {
-	(void)m_SavedLoadout.LoadFromFile( TF_DEFAULT_LOADOUT_FILE );
-	m_SavedLoadout.AddMissingNames();
+	if ( m_SavedLoadout.Load( TF_DEFAULT_LOADOUT_FILE ) && m_SavedLoadout.AddMissingNames() )
+	{
+		SaveLocalLoadout();
+	}
 	ApplySavedLoadout();
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Saves the local loadout file
+// Purpose: The default loadout only holds items of the local schema, and a
+//			temporary one stands in for one that isn't known yet
+//-----------------------------------------------------------------------------
+bool CTFPlayerInventory::CanEditLoadout( void ) const
+{
+	if ( m_SavedLoadout.IsTemporary() )
+		return false;
+
+	return !m_SavedLoadout.IsDefault() || !TF_IsUsingServerItemSchema();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: The player changed the loadout
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::OnLoadoutEdited( void )
+{
+	m_SavedLoadout.m_bEdited = true;
+	SaveLocalLoadout();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Saves the loadout in use to its file
 //-----------------------------------------------------------------------------
 void CTFPlayerInventory::SaveLocalLoadout( void )
 {
-	if ( !m_SavedLoadout.SaveToFile( TF_DEFAULT_LOADOUT_FILE ) )
+	if ( !m_SavedLoadout.Save() )
 	{
-		Warning( "Unable to save the loadout to %s.\n", TF_DEFAULT_LOADOUT_FILE );
+		Warning( "Unable to save the loadout to %s.\n", m_SavedLoadout.GetFile() );
 	}
 }
 
@@ -1034,8 +1058,11 @@ void CTFPlayerInventory::ApplySavedLoadout( void )
 //-----------------------------------------------------------------------------
 void CTFPlayerInventory::ResetLocalLoadout( void )
 {
+	if ( !CanEditLoadout() )
+		return;
+
 	m_SavedLoadout.ResetPicks();
-	SaveLocalLoadout();
+	OnLoadoutEdited();
 	ApplySavedLoadout();
 }
 
@@ -1047,12 +1074,12 @@ bool CTFPlayerInventory::EquipLocalPreset( equipped_class_t unClass, equipped_pr
 	if ( !InventoryManager()->IsPresetIndexValid( unPreset ) || unPreset >= CEconItemSchema::kMaxItemPresetCount )
 		return false;
 
-	if ( !IsValidLoadoutPosition( unClass, 0 ) )
+	if ( !IsValidLoadoutPosition( unClass, 0 ) || !CanEditLoadout() )
 		return false;
 
 	m_SavedLoadout.SetActivePreset( unClass, unPreset );
 	ApplyActivePresetToClass( unClass );
-	SaveLocalLoadout();
+	OnLoadoutEdited();
 
 	return true;
 }

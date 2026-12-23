@@ -161,6 +161,7 @@ extern vgui::IInputInternal *g_InputInternal;
 // memdbgon must be the last include file in a .cpp file!!!
 #ifdef TF_CLIENT_DLL
 #include "tf_item_schema_network.h"
+#include "tf_server_loadouts.h"
 #endif
 
 #include "tier0/memdbgon.h"
@@ -1528,6 +1529,9 @@ void CHLClient::LevelInitPreEntity( char const* pMapName )
 #ifdef TF_CLIENT_DLL
 	// Apply the server's item schema before items are precached
 	TF_ApplyPendingItemSchema();
+
+	// Both the server and its schema are known by now
+	TFServerLoadouts().SelectForServer();
 #endif
 
 	IGameSystem::LevelInitPreEntityAllSystems(pMapName);

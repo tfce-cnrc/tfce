@@ -87,6 +87,15 @@ public:
 	// The item in the local item list for a picked definition
 	CEconItemView		*GetSchemaItem( item_definition_index_t unDefIndex );
 
+	// The saved loadout in use: the default one, or the one for the server we're on
+	CTFSavedLoadout		&GetSavedLoadout( void ) { return m_SavedLoadout; }
+
+	// Rebuilds everything made from the saved loadout after it was replaced
+	void				ApplySavedLoadout( void );
+
+	// Can the player change the saved loadout?
+	bool				CanEditLoadout( void ) const;
+
 	void				LoadLocalLoadout( void );
 	void				SaveLocalLoadout( void );
 	void				ResetLocalLoadout( void );
@@ -111,7 +120,7 @@ private:
 
 #ifdef CLIENT_DLL
 	void				ApplyActivePresetToClass( int iClass );
-	void				ApplySavedLoadout( void );
+	void				OnLoadoutEdited( void );
 	void				QueueWeaponSkinRequest( const CEconItemView *pItem );
 #endif
 

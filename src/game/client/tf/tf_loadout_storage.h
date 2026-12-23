@@ -27,6 +27,7 @@
 class KeyValues;
 
 #define TF_DEFAULT_LOADOUT_FILE		"cfg/loadout.txt"
+#define TF_SERVER_LOADOUT_DIR		"cfg/loadouts"
 
 //-----------------------------------------------------------------------------
 // Purpose: A saved reference to an item definition
@@ -46,7 +47,8 @@ struct SSavedItemRef
 	item_definition_index_t ResolveIndex() const;
 
 	// Names a reference from before names were saved, assuming it's to the current schema
-	void	AddMissingName();
+	// Returns true if it was missing one.
+	bool	AddMissingName();
 
 	item_definition_index_t	m_unDefIndex = INVALID_ITEM_DEF_INDEX;
 	CUtlString				m_strName;		// Empty in files from before names were saved
@@ -64,11 +66,34 @@ struct SSavedCustomization
 };
 
 //-----------------------------------------------------------------------------
+// Purpose: The item schema a loadout was last used with
+//-----------------------------------------------------------------------------
+struct SLoadoutSchemaInfo
+{
+	bool		m_bCustom = false;		// Sent by a server, rather than the one that comes with the game
+	CUtlString	m_strDigest;			// Names the cached copy of a custom schema
+	uint32		m_unVersion = 0;		// CEconItemSchema::GetVersion(), 0 if the loadout wasn't used yet
+};
+
+//-----------------------------------------------------------------------------
+// Purpose: The server a loadout is for. Unused by the default loadout.
+//-----------------------------------------------------------------------------
+struct SLoadoutServerInfo
+{
+	CUtlString	m_strName;
+	CUtlString	m_strAddress;			// "<ip>:<port>", as last joined
+	uint32		m_unLastJoined = 0;		// Unix time
+};
+
+//-----------------------------------------------------------------------------
 // Purpose: A loadout file: every preset of every class, and the customizations
 //			they share
 //
 //	"loadout"
 //	{
+//		"server"			{ "name" .. "address" "<ip>:<port>" "last_joined" "<unix time>" }
+//		"schema"			{ "source" "default" or "custom" "digest" .. "version" .. }
+//		"edited"			"1"		// The player changed it since it was created
 //		"active_preset"		{ "<class name>" "<preset>" }
 //		"presets"			{ "<preset>" { "<class name>" { "<slot>" { "def" "<defindex>" "name" "<definition name>" } } } }
 //		"customizations"	{ "<defindex>" { "name" .. "variant" .. "variant_name" .. "paint" .. "paint_name" .. "style" .. } }
@@ -87,12 +112,21 @@ public:
 	void	ResetPicks();
 	void	CopyPicksFrom( const CTFSavedLoadout &other );
 
-	// Returns false if there's no such file, leaving the loadout reset
-	bool	LoadFromFile( const char *pszFile );
-	bool	SaveToFile( const char *pszFile ) const;
+	// Back to a new, empty loadout that will be saved to a file. Without a file it's never saved.
+	void	Reset( const char *pszFile = nullptr );
 
-	// Names every pick from before names were saved, assuming they're for the current schema
-	void	AddMissingNames();
+	// Returns false if there's no such file, leaving a new loadout for that file
+	bool	Load( const char *pszFile );
+	bool	Save() const;
+
+	// The file the loadout is saved to, or an empty string
+	const char	*GetFile() const { return m_strFile.Get(); }
+	bool	IsTemporary() const { return m_strFile.IsEmpty(); }
+	bool	IsDefault() const { return V_strcmp( GetFile(), TF_DEFAULT_LOADOUT_FILE ) == 0; }
+
+	// Names every pick from before names were saved, assuming they're for the current schema.
+	// Returns true if any were missing one.
+	bool	AddMissingNames();
 
 	int		GetActivePreset( int iClass ) const { return m_ActivePreset[iClass]; }
 	void	SetActivePreset( int iClass, int iPreset ) { m_ActivePreset[iClass] = iPreset; }
@@ -104,7 +138,12 @@ public:
 	SLoadoutCustomization	GetCustomization( item_definition_index_t unDefIndex ) const;
 	void					SetCustomization( item_definition_index_t unDefIndex, const SLoadoutCustomization &custom );
 
+	SLoadoutServerInfo	m_Server;
+	SLoadoutSchemaInfo	m_Schema;
+	bool				m_bEdited = false;
+
 private:
+	CUtlString		m_strFile;
 	int				m_ActivePreset[ TF_CLASS_COUNT ];
 	SSavedItemRef	m_Picks[ CEconItemSchema::kMaxItemPresetCount ][ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
 	CUtlMap< item_definition_index_t, SSavedCustomization > m_mapCustomizations;

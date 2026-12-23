@@ -19,6 +19,7 @@
 #include "tier1/lzmaDecoder.h"
 #include "usermessages.h"
 #include "confirm_dialog.h"
+#include "tf_server_loadouts.h"
 #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -435,6 +436,9 @@ static CUtlBuffer s_bufLastDownload;
 // The schema we're applying, so a cached copy that turns out to be invalid can be removed
 static uint8 s_rgubApplyingDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
 
+// Version of the schema that comes with the game, known once a server's schema replaces it
+static uint32 s_unLocalSchemaVersion = 0;
+
 // Set when we disconnect because we couldn't get the server's schema, shown once we're out
 static bool s_bAbortingConnection = false;
 static const char *s_pszAbortReason = nullptr;
@@ -504,7 +508,7 @@ private:
 //-----------------------------------------------------------------------------
 static void GetItemSchemaCacheFile( const uint8 *pubDigest, char *pszFile, int nSize )
 {
-	char szDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE * 2 + 1 ];
+	char szDigest[ TF_ITEM_SCHEMA_DIGEST_STRING_SIZE ];
 	V_binarytohex( pubDigest, TF_ITEM_SCHEMA_DIGEST_SIZE, szDigest, sizeof( szDigest ) );
 	V_snprintf( pszFile, nSize, TF_ITEM_SCHEMA_CACHE_DIR "/%s.lzma", szDigest );
 }
@@ -613,6 +617,10 @@ static void QueueItemSchema( CUtlBuffer &bufSchema, uint32 unExpectedVersion, co
 	if ( bFromServer )
 	{
 		V_memcpy( s_rgubApplyingDigest, pubServerDigest, sizeof( s_rgubApplyingDigest ) );
+		if ( !s_bUsingServerSchema )
+		{
+			s_unLocalSchemaVersion = GetItemSchema()->GetVersion();
+		}
 	}
 
 	s_bServerSchemaFailed = false;
@@ -630,6 +638,45 @@ static void QueueItemSchema( CUtlBuffer &bufSchema, uint32 unExpectedVersion, co
 	{
 		s_bServerSchemaPending = bFromServer;
 	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Goes back to the schema that comes with the game
+//-----------------------------------------------------------------------------
+static void RestoreLocalItemSchema( void )
+{
+	if ( !s_bUsingServerSchema )
+		return;
+
+	s_bUsingServerSchema = false;
+
+	CUtlBuffer bufText;
+	if ( !g_pFullFileSystem->ReadFile( TF_ITEM_SCHEMA_FILE, "GAME", bufText ) )
+	{
+		Warning( "Unable to read %s to restore the local item schema.\n", TF_ITEM_SCHEMA_FILE );
+		return;
+	}
+
+	Msg( "Restoring the local item schema.\n" );
+	QueueItemSchema( bufText, 0, nullptr );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool TF_IsUsingServerItemSchema( void )
+{
+	return s_bUsingServerSchema;
+}
+
+void TF_GetServerItemSchemaDigest( char *pszDigest, int nSize )
+{
+	V_binarytohex( s_rgubApplyingDigest, sizeof( s_rgubApplyingDigest ), pszDigest, nSize );
+}
+
+bool TF_IsItemSchemaDownloadNeeded( void )
+{
+	return s_bDownloadNeeded;
 }
 
 //-----------------------------------------------------------------------------
@@ -652,6 +699,12 @@ static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 
 	if ( s_bAbortingConnection )
 		return;
+
+	// We came straight from a server with a schema of its own to one using ours
+	if ( s_bUsingServerSchema && header.m_unVersion == s_unLocalSchemaVersion && !tf_item_schema_always_apply.GetBool() )
+	{
+		RestoreLocalItemSchema();
+	}
 
 	// The header can be seen twice while connecting, don't apply the same schema again
 	const bool bForce = tf_item_schema_always_apply.GetBool() && !s_bUsingServerSchema;
@@ -907,20 +960,8 @@ void TF_UpdateItemSchemaConnectionState( void )
 		}
 	}
 
-	if ( !s_bUsingServerSchema )
-		return;
-
-	s_bUsingServerSchema = false;
-
-	CUtlBuffer bufText;
-	if ( !g_pFullFileSystem->ReadFile( TF_ITEM_SCHEMA_FILE, "GAME", bufText ) )
-	{
-		Warning( "Unable to read %s to restore the local item schema.\n", TF_ITEM_SCHEMA_FILE );
-		return;
-	}
-
-	Msg( "Restoring the local item schema.\n" );
-	QueueItemSchema( bufText, 0, nullptr );
+	RestoreLocalItemSchema();
+	TFServerLoadouts().SelectDefault();
 }
 
 #endif // CLIENT_DLL
