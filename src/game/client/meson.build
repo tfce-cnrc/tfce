@@ -731,6 +731,7 @@ client_sources = files(
 	'tf/tf_hud_building_status.cpp',
 	'tf/tf_hud_chat.cpp',
 	'tf/tf_hud_crosshair.cpp',
+	'tf/tf_svg_texture.cpp',
 	'tf/tf_hud_damageindicator.cpp',
 	'tf/tf_hud_demomancharge.cpp',
 	'tf/tf_hud_demomanpipes.cpp',
@@ -1114,6 +1115,7 @@ client_inc = [
 	proto_inc,
 	protobuf_inc,
 	include_directories('../shared', 'game_controls', '../shared/econ', 'econ'),
+	include_directories('../../thirdparty'),
 ]
 
 client_args = [
@@ -1161,6 +1163,11 @@ client_proto_lib = static_library('client_proto', proto_sources, proto_headers,
 	implicit_include_directories: false,
 )
 
+# C, so it's built without the client's precompiled header and string function guards
+nanosvg_lib = static_library('nanosvg', '../../thirdparty/nanosvg/nanosvg.c',
+	gnu_symbol_visibility: 'hidden',
+)
+
 client_module = shared_module('client', client_sources, proto_headers,
 	cpp_pch: 'pch/client_pch.h',
 	include_directories: client_inc,
@@ -1168,6 +1175,7 @@ client_module = shared_module('client', client_sources, proto_headers,
 	gnu_symbol_visibility: 'hidden',
 	implicit_include_directories: false,
 	link_whole: [client_nopch_lib, client_proto_lib],
+	link_with: nanosvg_lib,
 	# Order matters: tier0 must precede tier1, whose pathmatch.cpp
 	# also defines the filesystem wrappers that tier0 exports.
 	dependencies: [

@@ -28,6 +28,8 @@ ConVar cl_crosshair_file( "cl_crosshair_file", "", FCVAR_ARCHIVE );
 
 ConVar cl_crosshair_scale( "cl_crosshair_scale", "32.0", FCVAR_ARCHIVE );
 
+ConVar cl_crosshair_pulse( "cl_crosshair_pulse", "0", FCVAR_CHEAT, "Continuously resize the crosshair, to test how it scales" );
+
 using namespace vgui;
 
 // Everything else is expecting to find "CHudCrosshair"
@@ -135,22 +137,34 @@ void CHudTFCrosshair::Paint()
 	if ( ( crosshairfile == nullptr ) || ( Q_stricmp( m_szPreviousCrosshair, crosshairfile ) != 0 ) )
 	{
 		char buf[256];
-		Q_snprintf( buf, sizeof(buf), "vgui/crosshairs/%s", crosshairfile );
 
-		if ( m_iCrosshairTextureID != -1 )
+		// Prefer a vector image, which stays sharp at any size
+		m_SvgCrosshair.Unload();
+		if ( crosshairfile && crosshairfile[0] )
 		{
-			vgui::surface()->DrawSetTextureFile( m_iCrosshairTextureID, buf, true, false );
+			Q_snprintf( buf, sizeof(buf), "materials/vgui/crosshairs/%s.svg", crosshairfile );
+			m_SvgCrosshair.LoadFromFile( buf );
 		}
 
-		if ( m_pCrosshairMaterial )
+		if ( !m_SvgCrosshair.IsLoaded() )
 		{
-			delete m_pCrosshairMaterial;
+			Q_snprintf( buf, sizeof(buf), "vgui/crosshairs/%s", crosshairfile );
+
+			if ( m_iCrosshairTextureID != -1 )
+			{
+				vgui::surface()->DrawSetTextureFile( m_iCrosshairTextureID, buf, true, false );
+			}
+
+			if ( m_pCrosshairMaterial )
+			{
+				delete m_pCrosshairMaterial;
+			}
+
+			m_pCrosshairMaterial = vgui::surface()->DrawGetTextureMatInfoFactory( m_iCrosshairTextureID );
+
+			if ( !m_pCrosshairMaterial )
+				return;
 		}
-
-		m_pCrosshairMaterial = vgui::surface()->DrawGetTextureMatInfoFactory( m_iCrosshairTextureID );
-
-		if ( !m_pCrosshairMaterial )
-			return;
 
 		// save the name to compare with the cvar in the future
 		Q_strncpy( m_szPreviousCrosshair, crosshairfile, sizeof(m_szPreviousCrosshair) );
@@ -179,6 +193,12 @@ void CHudTFCrosshair::Paint()
 		pWeapon->GetWeaponCrosshairScale( flWeaponScale );
 	}
 
+	if ( cl_crosshair_pulse.GetBool() )
+	{
+		// Cover the same range as a gun regaining its first shot accuracy
+		flWeaponScale = RemapVal( sinf( gpGlobals->realtime * 2.f ), -1.f, 1.f, TF_WEAPON_CROSSHAIR_SCALE_RESTING, TF_WEAPON_CROSSHAIR_SCALE_SPREAD );
+	}
+
 	float flPlayerScale = 1.0f;
 #ifdef TF_CLIENT_DLL
 	Color clr( cl_crosshair_red.GetInt(), cl_crosshair_green.GetInt(), cl_crosshair_blue.GetInt(), 255 );
@@ -192,6 +212,13 @@ void CHudTFCrosshair::Paint()
 	int iHeight = (int)( flHeight + 0.5f );
 	int iX = (int)( x + 0.5f );
 	int iY = (int)( y + 0.5f );
+
+	if ( m_SvgCrosshair.IsLoaded() )
+	{
+		// The size isn't rounded, so the crosshair grows and shrinks smoothly
+		m_SvgCrosshair.DrawCentered( iX, iY, Max( flWidth, flHeight ) * 2.f, clr );
+		return;
+	}
 
 	vgui::ISurface *pSurf = vgui::surface();
 	pSurf->DrawSetColor( clr );
