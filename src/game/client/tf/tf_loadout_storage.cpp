@@ -336,6 +336,36 @@ bool CTFSavedLoadout::AddMissingNames()
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Counts items that are missing or renamed, and ones that no longer
+//			fit the class or slot they were picked for
+//-----------------------------------------------------------------------------
+int CTFSavedLoadout::CountUnmatchedItems() const
+{
+	CUtlVector< item_definition_index_t > vecUnmatched;
+	for ( const auto &preset : m_Picks )
+	{
+		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+		{
+			for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
+			{
+				const SSavedItemRef &pick = preset[iClass][iSlot];
+				if ( pick.IsEmpty() || vecUnmatched.HasElement( pick.m_unDefIndex ) )
+					continue;
+
+				SLoadoutEntry entry;
+				entry.m_unDefIndex = pick.m_unDefIndex;
+				if ( !pick.Resolve() || !TF_ValidateLoadoutEntry( iClass, iSlot, entry ) )
+				{
+					vecUnmatched.AddToTail( pick.m_unDefIndex );
+				}
+			}
+		}
+	}
+
+	return vecUnmatched.Count();
+}
+
+//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 SLoadoutCustomization CTFSavedLoadout::GetCustomization( item_definition_index_t unDefIndex ) const

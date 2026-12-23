@@ -8,7 +8,11 @@
 #include "tf_loadout_storage.h"
 #include "tf_item_inventory.h"
 #include "tf_item_schema_network.h"
+#include "hud_chat.h"
+#include "confirm_dialog.h"
 #include "filesystem.h"
+#include "vgui/ILocalize.h"
+#include "tier3/tier3.h"
 #include "inetchannelinfo.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -27,6 +31,7 @@ CTFServerLoadouts &TFServerLoadouts()
 bool CTFServerLoadouts::Init()
 {
 	ListenForGameEvent( "server_spawn" );
+	ListenForGameEvent( "player_spawn" );
 	return true;
 }
 
@@ -50,6 +55,16 @@ static CUtlString GetAddressLoadoutFile( const char *pszAddress )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+static void SetCountToken( KeyValues *pTokens, int nCount )
+{
+	wchar_t wszCount[ 16 ];
+	V_snwprintf( wszCount, ARRAYSIZE( wszCount ), L"%d", nCount );
+	pTokens->SetWString( "count", wszCount );
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Our own server, demos and SourceTV aren't servers we have a loadout for
 //-----------------------------------------------------------------------------
 static bool IsOnOtherServer()
@@ -63,6 +78,16 @@ static bool IsOnOtherServer()
 //-----------------------------------------------------------------------------
 void CTFServerLoadouts::FireGameEvent( IGameEvent *pEvent )
 {
+	if ( FStrEq( pEvent->GetName(), "player_spawn" ) )
+	{
+		// Joining players also spawn once without a class, while they're still in the menus
+		if ( IsValidTFPlayerClass( pEvent->GetInt( "class" ) ) && engine->GetPlayerForUserID( pEvent->GetInt( "userid" ) ) == engine->GetLocalPlayer() )
+		{
+			ShowPendingNotice();
+		}
+		return;
+	}
+
 	if ( !FStrEq( pEvent->GetName(), "server_spawn" ) )
 		return;
 
@@ -124,6 +149,7 @@ void CTFServerLoadouts::SelectForServer()
 	loadout.m_Server.m_strName = m_strServerName;
 	loadout.m_Server.m_strAddress = m_strServerAddress;
 	loadout.m_Server.m_unLastJoined = (uint32)time( nullptr );
+	CheckSchema();
 	pInventory->SaveLocalLoadout();
 }
 
@@ -133,6 +159,12 @@ void CTFServerLoadouts::SelectForServer()
 void CTFServerLoadouts::SelectDefault()
 {
 	Select( TF_DEFAULT_LOADOUT_FILE );
+
+	// The default loadout is always for the game's own schema
+	if ( !TF_IsUsingServerItemSchema() )
+	{
+		CheckSchema();
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -150,8 +182,81 @@ void CTFServerLoadouts::Select( const char *pszFile )
 		CTFSavedLoadout defaultLoadout;
 		(void)defaultLoadout.Load( TF_DEFAULT_LOADOUT_FILE );
 		loadout.CopyPicksFrom( defaultLoadout );
+
+		// Whatever the default loadout is missing isn't news
+		loadout.m_Schema = defaultLoadout.m_Schema;
 	}
 
 	DevMsg( "Using the loadout %s\n", pszFile );
 	pInventory->ApplySavedLoadout();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFServerLoadouts::CheckSchema()
+{
+	CTFPlayerInventory *pInventory = TFInventoryManager()->GetLocalTFInventory();
+	CTFSavedLoadout &loadout = pInventory->GetSavedLoadout();
+
+	const bool bCustom = TF_IsUsingServerItemSchema();
+	const uint32 unVersion = GetItemSchema()->GetVersion();
+	if ( loadout.IsTemporary() || ( loadout.m_Schema.m_unVersion == unVersion && loadout.m_Schema.m_bCustom == bCustom ) )
+		return;
+
+	char szDigest[ TF_ITEM_SCHEMA_DIGEST_STRING_SIZE ] = "";
+	if ( bCustom )
+	{
+		TF_GetServerItemSchemaDigest( szDigest, sizeof( szDigest ) );
+	}
+
+	loadout.m_Schema.m_bCustom = bCustom;
+	loadout.m_Schema.m_strDigest = szDigest;
+	loadout.m_Schema.m_unVersion = unVersion;
+	pInventory->SaveLocalLoadout();
+
+	const int nUnmatched = loadout.CountUnmatchedItems();
+	DevMsg( "Checked the loadout %s against item schema %08X: %d items aren't available\n", loadout.GetFile(), unVersion, nUnmatched );
+	if ( nUnmatched == 0 )
+		return;
+
+	// Joining players go through a few menus first, and would miss it
+	if ( !loadout.IsDefault() )
+	{
+		m_nNoticeItems = nUnmatched;
+		m_strNoticeServer = loadout.m_Server.m_strName;
+		return;
+	}
+
+	KeyValues::AutoDelete pTokens( "tokens" );
+	SetCountToken( pTokens, nUnmatched );
+	ShowMessageBox( "#TF_Loadout_Unmatched_Title", "#TF_Loadout_Unmatched_Default", pTokens );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFServerLoadouts::ShowPendingNotice()
+{
+	if ( m_nNoticeItems == 0 )
+		return;
+
+	KeyValues::AutoDelete pTokens( "tokens" );
+	SetCountToken( pTokens, m_nNoticeItems );
+	m_nNoticeItems = 0;
+
+	wchar_t wszServer[ 256 ];
+	g_pVGuiLocalize->ConvertANSIToUnicode( m_strNoticeServer.Get(), wszServer, sizeof( wszServer ) );
+	pTokens->SetWString( "server", wszServer );
+
+	wchar_t wszText[ 512 ];
+	g_pVGuiLocalize->ConstructString_safe( wszText, "#TF_Loadout_Unmatched_Server", pTokens );
+	char szText[ 1024 ];
+	g_pVGuiLocalize->ConvertUnicodeToANSI( wszText, szText, sizeof( szText ) );
+
+	auto *pHUDChat = GET_HUDELEMENT( CHudChat );
+	if ( pHUDChat )
+	{
+		pHUDChat->ChatPrintf( 0, CHAT_FILTER_NONE, "%s", szText );
+	}
 }

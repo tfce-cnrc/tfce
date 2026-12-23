@@ -38,6 +38,16 @@ public:
 private:
 	void	Select( const char *pszFile );
 
+	// Checks the loadout in use against the item schema in use, if that's a different
+	// one than last time, and tells the player about items that aren't available
+	void	CheckSchema();
+
+	void	ShowPendingNotice();
+
+	// Unavailable items to tell the player about once they're playing
+	int			m_nNoticeItems = 0;
+	CUtlString	m_strNoticeServer;
+
 	// The server we last connected to
 	CUtlString	m_strServerName;
 	CUtlString	m_strServerAddress;		// "<ip>:<port>"

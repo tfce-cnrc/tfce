@@ -128,6 +128,9 @@ public:
 	// Returns true if any were missing one.
 	bool	AddMissingNames();
 
+	// How many different items were picked that can't be equipped with the current schema
+	int		CountUnmatchedItems() const;
+
 	int		GetActivePreset( int iClass ) const { return m_ActivePreset[iClass]; }
 	void	SetActivePreset( int iClass, int iPreset ) { m_ActivePreset[iClass] = iPreset; }
 
