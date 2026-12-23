@@ -1037,6 +1037,25 @@ void PropertySheet::PerformLayout()
 
 	xtab = m_iTabXIndent;
 
+	// If the tabs would run off the sheet, take the excess out of their padding
+	int iTabPaddingCut = 0;
+	if ( _showTabs && m_bTabFitText && limit > 0 )
+	{
+		int iTabsRight = xtab - m_iTabXDelta;
+		for (int i = 0; i < limit; i++)
+		{
+			int iContentWide, iContentTall, iXInset, iYInset;
+			m_PageTabs[i]->GetContentSize( iContentWide, iContentTall );
+			m_PageTabs[i]->GetTextInset( &iXInset, &iYInset );
+			iTabsRight += iContentWide + (iXInset * 2) + 1 + m_iTabXDelta;
+		}
+
+		if ( iTabsRight > wide )
+		{
+			iTabPaddingCut = ( iTabsRight - wide + limit - 1 ) / limit;
+		}
+	}
+
 	// draw the visible tabs
 	if (_showTabs)
 	{
@@ -1054,7 +1073,7 @@ void PropertySheet::PerformLayout()
 
 				int iXInset, iYInset;
 				m_PageTabs[i]->GetTextInset( &iXInset, &iYInset );
-				width += (iXInset * 2);
+				width += max( (iXInset * 2) - iTabPaddingCut, 0 );
 			}
 
 			if (m_PageTabs[i] == _activeTab)
