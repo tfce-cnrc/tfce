@@ -78,8 +78,29 @@ void TF_InstallItemSchemaStringTable( INetworkStringTable *pTable );
 // game systems' LevelInitPreEntity so items are precached from the right schema.
 void TF_ApplyPendingItemSchema( void );
 
-// Are we running a schema that a server sent us?
+// Are we running a schema that a server sent us, now or earlier?
 bool TF_IsUsingServerItemSchema( void );
+
+// Applies a cached schema while not connected to a server, to edit a loadout made for it.
+// If that fails, we're left with the local schema. The digest is in hex.
+bool TF_PreviewItemSchema( const char *pszDigest );
+
+// Goes back to the local schema. Does nothing if we aren't previewing another one.
+void TF_EndItemSchemaPreview( void );
+
+// Do we have a cached schema that this version of the game can use?
+enum class ECachedItemSchemaState : uint8
+{
+	Usable,
+	Missing,
+	OtherLayout,	// Last used by a game with another TF_ITEM_SCHEMA_LAYOUT
+};
+ECachedItemSchemaState TF_GetCachedItemSchemaState( const char *pszDigest );
+
+// Increase this whenever the structure of the item schema changes in a way that makes
+// the game unable to read schemas from before the change, or the other way around.
+// Connected clients and servers always agree on it, since they're the same version.
+constexpr int TF_ITEM_SCHEMA_LAYOUT		= 1;
 
 // Digest of the schema a server sent us, in hex. Only valid while using one.
 void TF_GetServerItemSchemaDigest( char *pszDigest, int nSize );

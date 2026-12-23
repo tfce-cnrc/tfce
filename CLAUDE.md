@@ -16,6 +16,8 @@ Debugging with GDB: Use `gdbserver` from the Steam Linux 3.0 (Sniper) runtime vi
 * Keep it a positive integer without leading zeros. It may grow past four digits, as TF2's own `steam.inf` does. The engine compares the strings with `strncmp` limited to the server string's length, so a server version that is a prefix of a client version accepts that client (e.g. server `2001` accepts client `20015`).
 * Never use `2000`. It is a magic value that disables both the version check and `sv_pure` whitelists.
 
+`TF_ITEM_SCHEMA_LAYOUT` in `src/game/shared/tf/tf_item_schema_network.h` is a separate number for the structure of the item schema. Increase it when a change to the game makes it unable to read item schemas from before the change, or the other way around. Clients keep the schemas that servers sent them, to edit loadouts for those servers while disconnected, and use this number to skip the ones they can't read anymore. It isn't networked and doesn't need to change for new or rebalanced items.
+
 Releases are cut by the manually dispatched `Release` workflow (`.github/workflows/release.yml`) on `master`. The workflow:
 * Tags the release `v<number>`, where `<number>` starts at `1` and goes up by one with each full release.
 * Treats a non-empty `prerelease` input as a pre-release label and appends it after a dash (e.g. `v3-rc1`). A pre-release doesn't use up `<number>`, so it shares its number with the full release that follows. It still needs its own `PatchVersion` and is followed by a version bump.

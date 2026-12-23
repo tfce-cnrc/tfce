@@ -108,8 +108,10 @@ public:
 private:
 	void Close() override;
 	void NotifyListenersOfCloseEvent();
+	void UpdateLoadoutName();
 
 	vgui::Panel					*m_pNotificationsPresentPanel;
+	vgui::Label					*m_pLoadoutNameLabel;	// Which server's loadout is shown
 	CCharInfoLoadoutSubPanel	*m_pLoadoutPanel;
 	CCharInfoArmorySubPanel		*m_pArmoryPanel;
 	bool						m_bCheckForRoomOnExit;

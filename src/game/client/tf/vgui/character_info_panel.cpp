@@ -7,6 +7,7 @@
 
 #include "cbase.h"
 #include "character_info_panel.h"
+#include "tf_item_inventory.h"
 #include "tf_statsummary.h"
 #include "vgui_controls/PropertySheet.h"
 #include "vgui/IInput.h"
@@ -106,6 +107,11 @@ CCharacterInfoPanel::CCharacterInfoPanel( Panel *parent ) : PropertyDialog(paren
 
 	m_pLoadoutPanel->SetVisible( false );
 
+	m_pLoadoutNameLabel = new vgui::Label( this, "LoadoutNameLabel", "" );
+	m_pLoadoutNameLabel->SetContentAlignment( vgui::Label::a_east );
+	m_pLoadoutNameLabel->SetZPos( 10 );
+	m_pLoadoutNameLabel->SetMouseInputEnabled( false );
+
 	m_pNotificationsPresentPanel = nullptr;
 	m_bPreventClosure = false;
 	m_iClosePanel = ECONUI_BASEUI;
@@ -132,6 +138,9 @@ void CCharacterInfoPanel::ApplySchemeSettings( vgui::IScheme *pScheme )
 	SetCancelButtonVisible(false);
 
 	m_pNotificationsPresentPanel = FindChildByName( "NotificationsPresentPanel" );
+
+	m_pLoadoutNameLabel->SetFont( pScheme->GetFont( "HudFontSmallBold", true ) );
+	m_pLoadoutNameLabel->SetFgColor( pScheme->GetColor( "TanLight", Color( 235, 226, 202, 255 ) ) );
 }
 
 //-----------------------------------------------------------------------------
@@ -147,6 +156,28 @@ void CCharacterInfoPanel::PerformLayout( void )
 	}
 
 	BaseClass::PerformLayout();
+
+	// In the header, above the tabs
+	const int nWide = YRES( 600 );
+	m_pLoadoutNameLabel->SetBounds( ( GetWide() - nWide ) / 2, YRES( 12 ), nWide, YRES( 20 ) );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CCharacterInfoPanel::UpdateLoadoutName()
+{
+	const CTFSavedLoadout &loadout = TFInventoryManager()->GetLocalTFInventory()->GetSavedLoadout();
+	if ( loadout.IsDefault() )
+	{
+		m_pLoadoutNameLabel->SetText( "#TF_LoadoutList_Default" );
+		return;
+	}
+
+	// Server names could look like localization tokens
+	wchar_t wszName[ 256 ];
+	g_pVGuiLocalize->ConvertANSIToUnicode( loadout.m_Server.m_strName.Get(), wszName, sizeof( wszName ) );
+	m_pLoadoutNameLabel->SetText( wszName );
 }
 
 //-----------------------------------------------------------------------------
@@ -167,6 +198,8 @@ void CCharacterInfoPanel::ShowPanel(bool bShow)
 			// VGUI doesn't tell the starting active page that it's active, so we post a pageshow to it
 			ivgui()->PostMessage( m_pLoadoutPanel->GetVPanel(), new KeyValues("PageShow"), GetPropertySheet()->GetVPanel() );
 		}
+
+		UpdateLoadoutName();
 
 		//InvalidateLayout( false, true );
 		Activate();

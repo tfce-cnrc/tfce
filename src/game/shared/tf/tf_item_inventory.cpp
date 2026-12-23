@@ -23,6 +23,7 @@
 #include "materialsystem/itexture.h"
 #include "tier3/mdlutils.h"
 #include "tf_item_schema_network.h"
+#include "tf_server_loadouts.h"
 #include "econ/confirm_dialog.h"
 
 
@@ -1349,6 +1350,10 @@ bool CTFInventoryManager::LoadPreset( equipped_class_t unClass, equipped_preset_
 //-----------------------------------------------------------------------------
 void CTFInventoryManager::SendLoadoutToServer( void )
 {
+	// Another server's loadout is no business of this one
+	if ( TFServerLoadouts().IsEditing() )
+		return;
+
 	m_bLoadoutDirty = true;
 }
 
@@ -1366,7 +1371,7 @@ void CTFInventoryManager::UpdateLoadoutForServer( void )
 	}
 	m_bWasInGame = bInGame;
 
-	if ( !bInGame || !m_bLoadoutDirty )
+	if ( !bInGame || !m_bLoadoutDirty || TFServerLoadouts().IsEditing() )
 		return;
 
 	m_bLoadoutDirty = false;

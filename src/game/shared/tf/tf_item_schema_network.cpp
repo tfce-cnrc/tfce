@@ -20,6 +20,7 @@
 #include "usermessages.h"
 #include "confirm_dialog.h"
 #include "tf_server_loadouts.h"
+#include "tf_server_content.h"
 #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -434,7 +435,18 @@ static uint8 s_rgubReconnectedDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
 static CUtlBuffer s_bufLastDownload;
 
 // The schema we're applying, so a cached copy that turns out to be invalid can be removed
-static uint8 s_rgubApplyingDigest[ TF_ITEM_SCHEMA_DIGEST_SIZE ];
+static SItemSchemaNetHeader s_ApplyingHeader;
+
+// We aren't on a server, but use a schema that one sent us earlier
+static bool s_bPreviewingSchema = false;
+
+// Why we're changing schemas
+enum class EItemSchemaPurpose : uint8
+{
+	Server,			// The server we're joining uses it
+	Preview,		// To edit a loadout made for it
+	RestoreLocal,	// Back to the schema that comes with the game
+};
 
 // Version of the schema that comes with the game, known once a server's schema replaces it
 static uint32 s_unLocalSchemaVersion = 0;
@@ -592,31 +604,40 @@ static void ForgetItemSchema( const uint8 *pubDigest )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Disconnects if the server schema we just applied was invalid
+// Purpose: Disconnects if the server schema we just applied was invalid. If it
+//			was for a preview, we're just back to the local schema.
 //-----------------------------------------------------------------------------
-static void OnServerItemSchemaApplied( void )
+static void OnServerItemSchemaApplied( EItemSchemaPurpose ePurpose )
 {
 	if ( !s_bServerSchemaFailed )
 	{
 		s_bUsingServerSchema = true;
+		s_bPreviewingSchema = ePurpose == EItemSchemaPurpose::Preview;
+		TFServerContent().OnItemSchemaUsed( s_ApplyingHeader );
 		return;
 	}
 
 	s_bServerSchemaFailed = false;
 	s_bUsingServerSchema = false;
-	ForgetItemSchema( s_rgubApplyingDigest );
+	s_bPreviewingSchema = false;
+	ForgetItemSchema( s_ApplyingHeader.m_rgubDigest );
+	if ( ePurpose == EItemSchemaPurpose::Preview )
+		return;
+
 	AbortItemSchemaConnection( "#TF_ItemSchema_Error_Invalid", "The server's item schema is invalid or doesn't match the version it advertised." );
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Hands a schema to the item system, applying it now if that's safe
+// Purpose: Hands a schema to the item system, applying it now if that's safe.
+//			Only the local schema has no header.
 //-----------------------------------------------------------------------------
-static void QueueItemSchema( CUtlBuffer &bufSchema, uint32 unExpectedVersion, const uint8 *pubServerDigest )
+static void QueueItemSchema( CUtlBuffer &bufSchema, EItemSchemaPurpose ePurpose, const SItemSchemaNetHeader *pHeader )
 {
-	const bool bFromServer = pubServerDigest != nullptr;
+	const bool bFromServer = ePurpose != EItemSchemaPurpose::RestoreLocal;
+	Assert( bFromServer == ( pHeader != nullptr ) );
 	if ( bFromServer )
 	{
-		V_memcpy( s_rgubApplyingDigest, pubServerDigest, sizeof( s_rgubApplyingDigest ) );
+		s_ApplyingHeader = *pHeader;
 		if ( !s_bUsingServerSchema )
 		{
 			s_unLocalSchemaVersion = GetItemSchema()->GetVersion();
@@ -624,14 +645,14 @@ static void QueueItemSchema( CUtlBuffer &bufSchema, uint32 unExpectedVersion, co
 	}
 
 	s_bServerSchemaFailed = false;
-	if ( GetItemSchema()->MaybeInitFromBuffer( new CDelayedSchemaData_Network( bufSchema, unExpectedVersion, bFromServer ) ) )
+	if ( GetItemSchema()->MaybeInitFromBuffer( new CDelayedSchemaData_Network( bufSchema, bFromServer ? pHeader->m_unVersion : 0, bFromServer ) ) )
 	{
 		s_bServerSchemaPending = false;
 		TFInventoryManager()->OnItemSchemaChanged();
 
 		if ( bFromServer )
 		{
-			OnServerItemSchemaApplied();
+			OnServerItemSchemaApplied( ePurpose );
 		}
 	}
 	else
@@ -649,6 +670,7 @@ static void RestoreLocalItemSchema( void )
 		return;
 
 	s_bUsingServerSchema = false;
+	s_bPreviewingSchema = false;
 
 	CUtlBuffer bufText;
 	if ( !g_pFullFileSystem->ReadFile( TF_ITEM_SCHEMA_FILE, "GAME", bufText ) )
@@ -658,7 +680,7 @@ static void RestoreLocalItemSchema( void )
 	}
 
 	Msg( "Restoring the local item schema.\n" );
-	QueueItemSchema( bufText, 0, nullptr );
+	QueueItemSchema( bufText, EItemSchemaPurpose::RestoreLocal, nullptr );
 }
 
 //-----------------------------------------------------------------------------
@@ -671,12 +693,82 @@ bool TF_IsUsingServerItemSchema( void )
 
 void TF_GetServerItemSchemaDigest( char *pszDigest, int nSize )
 {
-	V_binarytohex( s_rgubApplyingDigest, sizeof( s_rgubApplyingDigest ), pszDigest, nSize );
+	V_binarytohex( s_ApplyingHeader.m_rgubDigest, sizeof( s_ApplyingHeader.m_rgubDigest ), pszDigest, nSize );
 }
 
 bool TF_IsItemSchemaDownloadNeeded( void )
 {
 	return s_bDownloadNeeded;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Finds a schema we used before. Digests can come from files that
+//			players may have changed, so anything but a digest is rejected.
+//-----------------------------------------------------------------------------
+static bool FindCachedItemSchema( const char *pszDigest, SItemSchemaNetHeader &header )
+{
+	const SCachedItemSchema *pSchema = TFServerContent().FindItemSchema( pszDigest );
+	if ( !pSchema || V_strlen( pszDigest ) != TF_ITEM_SCHEMA_DIGEST_SIZE * 2 )
+		return false;
+
+	header.m_unFormat = TF_ITEM_SCHEMA_FORMAT_BINARY_KV;
+	header.m_unVersion = pSchema->m_unVersion;
+	header.m_unCompressedSize = pSchema->m_unCompressedSize;
+	V_hextobinary( pszDigest, TF_ITEM_SCHEMA_DIGEST_SIZE * 2, header.m_rgubDigest, sizeof( header.m_rgubDigest ) );
+
+	char szCacheFile[ MAX_PATH ];
+	GetItemSchemaCacheFile( header.m_rgubDigest, szCacheFile, sizeof( szCacheFile ) );
+	return g_pFullFileSystem->FileExists( szCacheFile, "MOD" );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+ECachedItemSchemaState TF_GetCachedItemSchemaState( const char *pszDigest )
+{
+	SItemSchemaNetHeader header;
+	if ( !FindCachedItemSchema( pszDigest, header ) )
+		return ECachedItemSchemaState::Missing;
+
+	return TFServerContent().FindItemSchema( pszDigest )->m_nLayout == TF_ITEM_SCHEMA_LAYOUT ? ECachedItemSchemaState::Usable : ECachedItemSchemaState::OtherLayout;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool TF_PreviewItemSchema( const char *pszDigest )
+{
+	if ( engine->IsConnected() || TF_GetCachedItemSchemaState( pszDigest ) != ECachedItemSchemaState::Usable )
+		return false;
+
+	SItemSchemaNetHeader header;
+	(void)FindCachedItemSchema( pszDigest, header );
+
+	char szCacheFile[ MAX_PATH ];
+	GetItemSchemaCacheFile( header.m_rgubDigest, szCacheFile, sizeof( szCacheFile ) );
+
+	CUtlBuffer bufCompressed, bufSchema;
+	if ( !g_pFullFileSystem->ReadFile( szCacheFile, "MOD", bufCompressed ) || !DecompressItemSchema( bufCompressed, header, bufSchema ) )
+	{
+		Warning( "Cached item schema %s is corrupt.\n", szCacheFile );
+		ForgetItemSchema( header.m_rgubDigest );
+		return false;
+	}
+
+	DevMsg( "Previewing item schema %08X.\n", header.m_unVersion );
+	QueueItemSchema( bufSchema, EItemSchemaPurpose::Preview, &header );
+	return s_bPreviewingSchema;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void TF_EndItemSchemaPreview( void )
+{
+	if ( s_bPreviewingSchema )
+	{
+		RestoreLocalItemSchema();
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -733,7 +825,7 @@ static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 		&& s_bufLastDownload.TellPut() > 0 && DecompressItemSchema( s_bufLastDownload, header, bufSchema ) )
 	{
 		Msg( "Using the server's item schema (%08X).\n", header.m_unVersion );
-		QueueItemSchema( bufSchema, header.m_unVersion, header.m_rgubDigest );
+		QueueItemSchema( bufSchema, EItemSchemaPurpose::Server, &header );
 		return;
 	}
 
@@ -746,7 +838,7 @@ static void OnItemSchemaHeaderReceived( const SItemSchemaNetHeader &header )
 		if ( DecompressItemSchema( bufCompressed, header, bufSchema ) )
 		{
 			Msg( "Using the server's item schema (%08X).\n", header.m_unVersion );
-			QueueItemSchema( bufSchema, header.m_unVersion, header.m_rgubDigest );
+			QueueItemSchema( bufSchema, EItemSchemaPurpose::Server, &header );
 			return;
 		}
 
@@ -912,7 +1004,7 @@ void TF_ApplyPendingItemSchema( void )
 	// A server schema that fails sets s_bServerSchemaFailed, which disconnects below
 	(void)GetItemSchema()->BInitFromDelayedBuffer();
 	TFInventoryManager()->OnItemSchemaChanged();
-	OnServerItemSchemaApplied();
+	OnServerItemSchemaApplied( EItemSchemaPurpose::Server );
 }
 
 //-----------------------------------------------------------------------------
@@ -921,6 +1013,8 @@ void TF_ApplyPendingItemSchema( void )
 //-----------------------------------------------------------------------------
 void TF_UpdateItemSchemaConnectionState( void )
 {
+	TFServerLoadouts().UpdateEditing();
+
 	if ( engine->IsInGame() && s_bHeaderExpected )
 	{
 		AbortItemSchemaConnection( "#TF_ItemSchema_Error_Invalid", "The server didn't advertise its item schema." );
@@ -959,6 +1053,10 @@ void TF_UpdateItemSchemaConnectionState( void )
 			s_pszAbortReason = nullptr;
 		}
 	}
+
+	// The loadout being edited can be for another schema
+	if ( TFServerLoadouts().IsEditing() )
+		return;
 
 	RestoreLocalItemSchema();
 	TFServerLoadouts().SelectDefault();

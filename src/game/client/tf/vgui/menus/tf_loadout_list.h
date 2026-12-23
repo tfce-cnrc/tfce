@@ -8,6 +8,7 @@
 
 #include "tf_menu_page.h"
 #include "tf_server_browser.h"
+#include "tf_loadout_storage.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: The list itself. Whatever it's sorted by, the default loadout and the
@@ -41,6 +42,7 @@ private:
 	struct SEntry
 	{
 		CUtlString	m_strFile;
+		SLoadoutSchemaInfo	m_Schema;
 		uint32		m_unIP;			// 0 for the default loadout
 		uint16		m_usPort;
 		bool		m_bDefault;
@@ -68,6 +70,7 @@ private:
 	CUtlVector< SEntry >	m_vecEntries;
 	CUtlVector< CUtlString >	m_vecFilesToDelete;	// Waiting for the player to confirm
 	CTFLoadoutListPanel		*m_pList;
+	vgui::Label				*m_pStatus;		// Why the selected loadout can't be edited
 };
 
 //-----------------------------------------------------------------------------

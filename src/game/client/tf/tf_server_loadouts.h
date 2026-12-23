@@ -20,6 +20,8 @@
 #include "GameEventListener.h"
 #include "utlstring.h"
 
+struct SLoadoutSchemaInfo;
+
 class CTFServerLoadouts : public CAutoGameSystem, public CGameEventListener
 {
 public:
@@ -44,7 +46,22 @@ public:
 	// Deletes a server's loadout. If we're on that server, it gets a new one.
 	void	DeleteLoadout( const char *pszFile );
 
+	// Why a loadout can't be edited right now, as a localization token, or nullptr if it can
+	const char	*GetEditProblem( const char *pszFile, const SLoadoutSchemaInfo &schema ) const;
+
+	// Opens a loadout in the loadout panel. If it isn't the one in use, it takes its place
+	// until the panel closes, along with the item schema it's for. The server isn't told.
+	// Returns false if its item schema can't be used after all.
+	bool	EditLoadout( const char *pszFile, const SLoadoutSchemaInfo &schema );
+
+	// Is the loadout in the inventory only there to be edited?
+	bool	IsEditing() const { return m_bEditing; }
+
+	// Notices when the player is done editing. Called every frame.
+	void	UpdateEditing();
+
 private:
+	void	EndEditing();
 	void	Select( const char *pszFile );
 	void	SelectCurrentServer();
 
@@ -65,6 +82,9 @@ private:
 	CUtlString	m_strServerAddressFile;	// Loadout file by address
 
 	CUtlString	m_strCurrentServerFile;
+
+	bool		m_bEditing = false;
+	bool		m_bWasConnected = false;		// Were we on a server when we started editing?
 };
 
 CTFServerLoadouts &TFServerLoadouts();

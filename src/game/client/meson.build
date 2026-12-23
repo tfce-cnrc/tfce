@@ -798,6 +798,7 @@ client_sources = files(
 
 	# game/client/tf
 	'tf/tf_loadout_storage.cpp',
+	'tf/tf_server_content.cpp',
 	'tf/tf_server_loadouts.cpp',
 	'tf/tf_steamstats.cpp',
 	'tf/tf_teamstatus.cpp',

@@ -3,7 +3,6 @@
 #include "cbase.h"
 #include "tf_loadout_list.h"
 #include "tf_server_dialogs.h"
-#include "tf_loadout_storage.h"
 #include "tf_server_loadouts.h"
 #include "tf_item_inventory.h"
 #include "confirm_dialog.h"
@@ -11,6 +10,7 @@
 #include <time.h>
 #include <vgui/IScheme.h>
 #include <vgui_controls/Button.h>
+#include <vgui_controls/Label.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -95,6 +95,8 @@ CTFLoadoutListTab::CTFLoadoutListTab( Panel *pParent )
 	m_pList = new CTFLoadoutListPanel( this, "LoadoutList" );
 	m_pList->AddActionSignalTarget( this );
 	m_pList->SetMultiselectEnabled( true );
+
+	m_pStatus = new Label( this, "StatusLabel", "" );
 }
 
 //-----------------------------------------------------------------------------
@@ -125,6 +127,8 @@ void CTFLoadoutListTab::ApplySchemeSettings( IScheme *pScheme )
 	m_pList->SetSortFunc( COLUMN_FAVORITE, &SortByFavorite );
 	m_pList->SetSortColumnEx( COLUMN_FAVORITE, COLUMN_JOINED, true );
 	m_pList->SetFont( pScheme->GetFont( "HudFontSmallestBold", true ) );
+	m_pStatus->SetFont( pScheme->GetFont( "HudFontSmallestBold", true ) );
+	m_pStatus->SetFgColor( pScheme->GetColor( "TanLight", Color( 235, 226, 202, 255 ) ) );
 
 	RebuildList();
 }
@@ -186,6 +190,7 @@ void CTFLoadoutListTab::AddLoadout( const char *pszFile )
 
 	SEntry &entry = m_vecEntries[ m_vecEntries.AddToTail() ];
 	entry.m_strFile = pszFile;
+	entry.m_Schema = loadout.m_Schema;
 	entry.m_bDefault = loadout.IsDefault();
 	if ( entry.m_bDefault || !TFServerBrowser_ParseAddress( loadout.m_Server.m_strAddress.Get(), entry.m_unIP, entry.m_usPort, 0 ) )
 	{
@@ -266,10 +271,17 @@ void CTFLoadoutListTab::UpdateButtons()
 		}
 	}
 
-	const char *pszActiveFile = TFInventoryManager()->GetLocalTFInventory()->GetSavedLoadout().GetFile();
+	const char *pszProblem = nullptr;
+	if ( vecSelected.Count() == 1 )
+	{
+		const SEntry &entry = m_vecEntries[ vecSelected[0] ];
+		pszProblem = TFServerLoadouts().GetEditProblem( entry.m_strFile.Get(), entry.m_Schema );
+	}
+	m_pStatus->SetText( pszProblem ? pszProblem : "" );
+
 	if ( Panel *pEdit = FindChildByName( "EditButton" ) )
 	{
-		pEdit->SetEnabled( vecSelected.Count() == 1 && FStrEq( m_vecEntries[ vecSelected[0] ].m_strFile.Get(), pszActiveFile ) );
+		pEdit->SetEnabled( vecSelected.Count() == 1 && !pszProblem );
 	}
 	if ( Panel *pDelete = FindChildByName( "DeleteButton" ) )
 	{
@@ -333,12 +345,20 @@ void CTFLoadoutListTab::OnEconUIClosed()
 //-----------------------------------------------------------------------------
 void CTFLoadoutListTab::EditSelected()
 {
-	Panel *pEdit = FindChildByName( "EditButton" );
-	if ( !pEdit || !pEdit->IsEnabled() )
+	CUtlVector< int > vecSelected;
+	GetSelectedEntries( vecSelected );
+	if ( vecSelected.Count() != 1 )
 		return;
 
-	EconUI()->OpenEconUI();
-	EconUI()->AddPanelCloseListener( this );
+	const SEntry &entry = m_vecEntries[ vecSelected[0] ];
+	if ( TFServerLoadouts().EditLoadout( entry.m_strFile.Get(), entry.m_Schema ) )
+	{
+		EconUI()->AddPanelCloseListener( this );
+	}
+	else
+	{
+		UpdateButtons();
+	}
 }
 
 //-----------------------------------------------------------------------------

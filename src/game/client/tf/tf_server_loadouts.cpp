@@ -10,6 +10,8 @@
 #include "tf_item_schema_network.h"
 #include "hud_chat.h"
 #include "confirm_dialog.h"
+#include "econ_ui.h"
+#include "character_info_panel.h"
 #include "filesystem.h"
 #include "vgui/ILocalize.h"
 #include "tier3/tier3.h"
@@ -90,6 +92,8 @@ void CTFServerLoadouts::FireGameEvent( IGameEvent *pEvent )
 
 	if ( !FStrEq( pEvent->GetName(), "server_spawn" ) )
 		return;
+
+	EndEditing();
 
 	if ( !IsOnOtherServer() )
 	{
@@ -212,6 +216,104 @@ void CTFServerLoadouts::DeleteLoadout( const char *pszFile )
 		TFInventoryManager()->GetLocalTFInventory()->GetSavedLoadout().Reset();
 		SelectCurrentServer();
 	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+const char *CTFServerLoadouts::GetEditProblem( const char *pszFile, const SLoadoutSchemaInfo &schema ) const
+{
+	if ( engine->IsConnected() )
+	{
+		// The item schema can't change while we're on a server
+		char szDigest[ TF_ITEM_SCHEMA_DIGEST_STRING_SIZE ];
+		TF_GetServerItemSchemaDigest( szDigest, sizeof( szDigest ) );
+
+		const bool bSameSchema = schema.m_bCustom == TF_IsUsingServerItemSchema() && ( !schema.m_bCustom || !V_stricmp( schema.m_strDigest.Get(), szDigest ) );
+		return bSameSchema && !TF_IsItemSchemaDownloadNeeded() ? nullptr : "#TF_LoadoutList_Problem_OtherItems";
+	}
+
+	if ( schema.m_bCustom )
+	{
+		switch ( TF_GetCachedItemSchemaState( schema.m_strDigest.Get() ) )
+		{
+		case ECachedItemSchemaState::Missing:
+			return "#TF_LoadoutList_Problem_Missing";
+		case ECachedItemSchemaState::OtherLayout:
+			return "#TF_LoadoutList_Problem_OtherLayout";
+		default:
+			break;
+		}
+	}
+
+	return nullptr;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+bool CTFServerLoadouts::EditLoadout( const char *pszFile, const SLoadoutSchemaInfo &schema )
+{
+	EndEditing();
+
+	const char *pszProblem = GetEditProblem( pszFile, schema );
+	if ( pszProblem )
+	{
+		ShowMessageBox( "#TF_Loadout_Unmatched_Title", pszProblem );
+		return false;
+	}
+
+	if ( !FStrEq( TFInventoryManager()->GetLocalTFInventory()->GetSavedLoadout().GetFile(), pszFile ) )
+	{
+		if ( !engine->IsConnected() && schema.m_bCustom && !TF_PreviewItemSchema( schema.m_strDigest.Get() ) )
+		{
+			ShowMessageBox( "#TF_Loadout_Unmatched_Title", "#TF_LoadoutList_Problem_Missing" );
+			return false;
+		}
+
+		m_bEditing = true;
+		m_bWasConnected = engine->IsConnected();
+		Select( pszFile );
+	}
+
+	EconUI()->OpenEconUI();
+	return true;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Goes back to the loadout and item schema that were in use
+//-----------------------------------------------------------------------------
+void CTFServerLoadouts::EndEditing()
+{
+	if ( !m_bEditing )
+		return;
+
+	TF_EndItemSchemaPreview();
+
+	// Still editing, so the server isn't sent the loadout that it already has
+	Select( m_strCurrentServerFile.IsEmpty() ? TF_DEFAULT_LOADOUT_FILE : m_strCurrentServerFile.Get() );
+	m_bEditing = false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFServerLoadouts::UpdateEditing()
+{
+	if ( !m_bEditing )
+		return;
+
+	auto *pPanel = dynamic_cast< CCharacterInfoPanel * >( EconUI() );
+	if ( m_bWasConnected != engine->IsConnected() )
+	{
+		EconUI()->CloseEconUI();
+	}
+	else if ( pPanel && pPanel->IsVisible() )
+	{
+		return;
+	}
+
+	EndEditing();
 }
 
 //-----------------------------------------------------------------------------

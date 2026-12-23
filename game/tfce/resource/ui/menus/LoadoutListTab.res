@@ -15,10 +15,24 @@
 		"ypos"		"48"
 		"zpos"		"1"
 		"wide"		"600"
-		"tall"		"265"
+		"tall"		"245"
 		"visible"		"1"
 		"enabled"		"1"
 		"bgcolor_override"		"0 0 0 100"
+	}
+	"StatusLabel"
+	{
+		"ControlName"		"Label"
+		"fieldName"		"StatusLabel"
+		"xpos"		"c-300"
+		"ypos"		"298"
+		"zpos"		"1"
+		"wide"		"600"
+		"tall"		"20"
+		"visible"		"1"
+		"enabled"		"1"
+		"labelText"		""
+		"textAlignment"		"west"
 	}
 	"DeleteButton"
 	{
