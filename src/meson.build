@@ -186,6 +186,7 @@ protobuf_dep = declare_dependency(link_args: protobuf_bin / 'libprotobuf.lib')
 rt_dep = declare_dependency()
 z_dep = declare_dependency(link_args: lib_public / 'libz.lib')
 sdl2_dep = declare_dependency()
+dbus_dep = declare_dependency()
 lib_ext = '.lib'
 
 else # Linux (GCC)
@@ -234,6 +235,7 @@ protobuf_dep = declare_dependency(link_args: src_root / 'thirdparty' / 'protobuf
 rt_dep = cxx.find_library('rt')
 z_dep = cxx.find_library('z')
 sdl2_dep = cxx.find_library('SDL2')
+dbus_dep = dependency('dbus-1')
 
 endif # is_windows
 
