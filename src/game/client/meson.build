@@ -947,6 +947,7 @@ client_sources = files(
 	'tf/vgui/tf_classmenu.cpp',
 	'tf/vgui/tf_clientscoreboard.cpp',
 	'tf/vgui/tf_controls.cpp',
+	'tf/vgui/menus/tf_loadout_list.cpp',
 	'tf/vgui/menus/tf_menu_page.cpp',
 	'tf/vgui/menus/tf_cvar_controls.cpp',
 	'tf/vgui/menus/tf_options_page.cpp',

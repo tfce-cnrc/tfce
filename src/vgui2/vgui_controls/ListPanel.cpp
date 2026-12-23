@@ -267,6 +267,12 @@ static int __cdecl AscendingSortFunc(const void *elem1, const void *elem2)
 	p1 = s_pCurrentSortingListPanel->GetItemData(itemID1);
 	p2 = s_pCurrentSortingListPanel->GetItemData(itemID2);
 	
+	int groupDiff = s_pCurrentSortingListPanel->GetItemSortGroup( *p1 ) - s_pCurrentSortingListPanel->GetItemSortGroup( *p2 );
+	if (groupDiff != 0)
+	{
+		return groupDiff;
+	}
+
 	int result = s_pSortFunc( s_pCurrentSortingListPanel, *p1, *p2 );
 	if (result == 0)
 	{

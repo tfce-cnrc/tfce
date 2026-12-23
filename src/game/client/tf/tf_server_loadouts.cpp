@@ -131,6 +131,7 @@ void CTFServerLoadouts::SelectForServer()
 	// we'd pick could be a different one to the server.
 	if ( TF_IsItemSchemaDownloadNeeded() )
 	{
+		m_strCurrentServerFile = "";
 		loadout.Reset();
 		pInventory->ApplySavedLoadout();
 		return;
@@ -144,8 +145,19 @@ void CTFServerLoadouts::SelectForServer()
 		g_pFullFileSystem->RenameFile( m_strServerAddressFile.Get(), m_strServerFile.Get(), "MOD" );
 	}
 
-	Select( m_strServerFile.Get() );
+	m_strCurrentServerFile = m_strServerFile;
+	SelectCurrentServer();
+}
 
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFServerLoadouts::SelectCurrentServer()
+{
+	Select( m_strCurrentServerFile.Get() );
+
+	CTFPlayerInventory *pInventory = TFInventoryManager()->GetLocalTFInventory();
+	CTFSavedLoadout &loadout = pInventory->GetSavedLoadout();
 	loadout.m_Server.m_strName = m_strServerName;
 	loadout.m_Server.m_strAddress = m_strServerAddress;
 	loadout.m_Server.m_unLastJoined = (uint32)time( nullptr );
@@ -158,12 +170,47 @@ void CTFServerLoadouts::SelectForServer()
 //-----------------------------------------------------------------------------
 void CTFServerLoadouts::SelectDefault()
 {
+	m_strCurrentServerFile = "";
 	Select( TF_DEFAULT_LOADOUT_FILE );
 
 	// The default loadout is always for the game's own schema
 	if ( !TF_IsUsingServerItemSchema() )
 	{
 		CheckSchema();
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFServerLoadouts::GetLoadoutFiles( CUtlVector< CUtlString > &vecFiles ) const
+{
+	// The engine's search for "*.txt" misses names with other dots in them, on Linux
+	FileFindHandle_t hFind;
+	for ( const char *pszName = g_pFullFileSystem->FindFirstEx( TF_SERVER_LOADOUT_DIR "/*.*", "MOD", &hFind ); pszName; pszName = g_pFullFileSystem->FindNext( hFind ) )
+	{
+		if ( !g_pFullFileSystem->FindIsDirectory( hFind ) && FStrEq( V_GetFileExtensionSafe( pszName ), "txt" ) )
+		{
+			vecFiles.AddToTail( CUtlString( CFmtStr( TF_SERVER_LOADOUT_DIR "/%s", pszName ) ) );
+		}
+	}
+	g_pFullFileSystem->FindClose( hFind );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+//-----------------------------------------------------------------------------
+void CTFServerLoadouts::DeleteLoadout( const char *pszFile )
+{
+	if ( !V_strnicmp( pszFile, TF_SERVER_LOADOUT_DIR "/", V_strlen( TF_SERVER_LOADOUT_DIR "/" ) ) )
+	{
+		g_pFullFileSystem->RemoveFile( pszFile, "MOD" );
+	}
+
+	if ( !m_strCurrentServerFile.IsEmpty() && m_strCurrentServerFile == pszFile )
+	{
+		TFInventoryManager()->GetLocalTFInventory()->GetSavedLoadout().Reset();
+		SelectCurrentServer();
 	}
 }
 

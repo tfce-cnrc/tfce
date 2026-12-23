@@ -35,8 +35,18 @@ public:
 	// Goes back to the default loadout. Does nothing if it's already in use.
 	void	SelectDefault();
 
+	// The files of every server's loadout
+	void	GetLoadoutFiles( CUtlVector< CUtlString > &vecFiles ) const;
+
+	// The loadout of the server we're on, or an empty string
+	const char	*GetCurrentServerFile() const { return m_strCurrentServerFile.Get(); }
+
+	// Deletes a server's loadout. If we're on that server, it gets a new one.
+	void	DeleteLoadout( const char *pszFile );
+
 private:
 	void	Select( const char *pszFile );
+	void	SelectCurrentServer();
 
 	// Checks the loadout in use against the item schema in use, if that's a different
 	// one than last time, and tells the player about items that aren't available
@@ -53,6 +63,8 @@ private:
 	CUtlString	m_strServerAddress;		// "<ip>:<port>"
 	CUtlString	m_strServerFile;		// Loadout file by address, or by Steam ID if it has a permanent one
 	CUtlString	m_strServerAddressFile;	// Loadout file by address
+
+	CUtlString	m_strCurrentServerFile;
 };
 
 CTFServerLoadouts &TFServerLoadouts();

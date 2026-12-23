@@ -262,6 +262,9 @@ public:
 	virtual void SetSortColumnEx( int iPrimarySortColumn, int iSecondarySortColumn, bool bSortAscending );
 	void GetSortColumnEx( int &iPrimarySortColumn, int &iSecondarySortColumn, bool &bSortAscending ) const;
 
+	// Rows of a lower group are always listed first, whichever column the list is sorted by
+	virtual int GetItemSortGroup( const ListPanelItem &item ) const { return 0; }
+
 private:
 	// Cleans up allocations associated with a particular item
 	void CleanupItem( FastSortListPanelItem *data );
