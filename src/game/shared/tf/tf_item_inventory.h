@@ -18,6 +18,7 @@
 
 #ifdef CLIENT_DLL
 #include "econ_notifications.h"
+#include "tf_loadout_storage.h"
 #endif
 
 constexpr int LOADOUT_SLOT_USE_BASE_ITEM		= 0;
@@ -80,7 +81,7 @@ public:
 	void				RebuildSchemaItems( void );
 
 	// Customizations are stored per picked definition and shared by every class & preset
-	const SLoadoutCustomization &GetItemCustomization( item_definition_index_t unDefIndex ) const;
+	SLoadoutCustomization GetItemCustomization( item_definition_index_t unDefIndex ) const { return m_SavedLoadout.GetCustomization( unDefIndex ); }
 	void				SetItemCustomization( item_definition_index_t unDefIndex, const SLoadoutCustomization &custom );
 
 	// The item in the local item list for a picked definition
@@ -90,7 +91,7 @@ public:
 	void				SaveLocalLoadout( void );
 	void				ResetLocalLoadout( void );
 	bool				EquipLocalPreset( equipped_class_t unClass, equipped_preset_t unPreset );
-	int					GetActiveLocalPreset( equipped_class_t unClass ) { return m_ActivePreset[unClass]; }
+	int					GetActiveLocalPreset( equipped_class_t unClass ) { return m_SavedLoadout.GetActivePreset( unClass ); }
 
 	// Writes the active loadout as the "loadout" message sent to the server
 	void				WriteLoadoutToKV( KeyValues *pKV );
@@ -110,6 +111,7 @@ private:
 
 #ifdef CLIENT_DLL
 	void				ApplyActivePresetToClass( int iClass );
+	void				ApplySavedLoadout( void );
 	void				QueueWeaponSkinRequest( const CEconItemView *pItem );
 #endif
 
@@ -128,10 +130,7 @@ private:
 
 	CUtlMap< itemid_t, ITexture* > m_CachedBaseTextureLowRes[ TF_TEAM_COUNT ];
 
-	int						m_ActivePreset[ TF_CLASS_COUNT ];
-	item_definition_index_t	m_PresetItems[ CEconItemSchema::kMaxItemPresetCount ][ TF_CLASS_COUNT ][ CLASS_LOADOUT_POSITION_COUNT ];
-
-	CUtlMap< item_definition_index_t, SLoadoutCustomization > m_mapCustomizations;
+	CTFSavedLoadout		m_SavedLoadout;
 #endif // CLIENT_DLL
 
 	friend class CTFInventoryManager;

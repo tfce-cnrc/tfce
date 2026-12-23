@@ -797,6 +797,7 @@ client_sources = files(
 	'../shared/tf/tf_revive.cpp',
 
 	# game/client/tf
+	'tf/tf_loadout_storage.cpp',
 	'tf/tf_steamstats.cpp',
 	'tf/tf_teamstatus.cpp',
 	'tf/tf_time_panel.cpp',

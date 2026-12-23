@@ -38,8 +38,6 @@
 #include "tier0/memdbgon.h"
 
 
-#define LOCAL_LOADOUT_FILE		"cfg/loadout.txt"
-
 #ifdef CLIENT_DLL
 //-----------------------------------------------------------------------------
 CEconNotification_HasNewItems::CEconNotification_HasNewItems() : CEconNotification()
@@ -591,14 +589,6 @@ CTFPlayerInventory::CTFPlayerInventory()
 #ifdef CLIENT_DLL
 	for ( auto &CachedBaseTextureLowRes : m_CachedBaseTextureLowRes )
 		CachedBaseTextureLowRes.SetLessFunc( DefLessFunc( itemid_t ) );
-
-	m_mapCustomizations.SetLessFunc( DefLessFunc( item_definition_index_t ) );
-
-	memset( m_ActivePreset, 0, sizeof( m_ActivePreset ) );
-
-	// INVALID_ITEM_DEF_INDEX is all bits set
-	memset( m_PresetItems, 0xFF, sizeof( m_PresetItems ) );
-	static_assert( INVALID_ITEM_DEF_INDEX == 0xFFFF );
 #endif
 
 	ClearClassLoadoutChangeTracking();
@@ -838,11 +828,11 @@ bool CTFPlayerInventory::ClearLoadoutSlot( int iClass, int iSlot )
 	if ( !IsValidLoadoutPosition( iClass, iSlot ) )
 		return false;
 
-	const int iPreset = m_ActivePreset[iClass];
-	if ( m_PresetItems[iPreset][iClass][iSlot] == INVALID_ITEM_DEF_INDEX )
+	SSavedItemRef &pick = m_SavedLoadout.GetPick( m_SavedLoadout.GetActivePreset( iClass ), iClass, iSlot );
+	if ( pick.IsEmpty() )
 		return false;
 
-	m_PresetItems[iPreset][iClass][iSlot] = INVALID_ITEM_DEF_INDEX;
+	pick.Reset();
 	ApplyActivePresetToClass( iClass );
 	SaveLocalLoadout();
 	TFInventoryManager()->SendLoadoutToServer();
@@ -869,23 +859,24 @@ bool CTFPlayerInventory::EquipSchemaItem( int iClass, int iSlot, item_definition
 	const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( unDefIndex );
 	const equip_region_mask_t unRegions = pDef->GetEquipRegionMaskForClass( iClass );
 
-	const int iPreset = m_ActivePreset[iClass];
-	item_definition_index_t *pPresetSlots = m_PresetItems[iPreset][iClass];
+	const int iPreset = m_SavedLoadout.GetActivePreset( iClass );
 	for ( int i = 0; i < CLASS_LOADOUT_POSITION_COUNT; i++ )
 	{
-		if ( i == iSlot || pPresetSlots[i] == INVALID_ITEM_DEF_INDEX )
+		// Picks the current schema doesn't have aren't equipped, so they can't conflict
+		SSavedItemRef &otherPick = m_SavedLoadout.GetPick( iPreset, iClass, i );
+		const CTFItemDefinition *pOtherDef = otherPick.Resolve();
+		if ( i == iSlot || !pOtherDef )
 			continue;
 
 		// An item can only be equipped once, and the newly equipped item
 		// wins any equip region conflicts.
-		const CTFItemDefinition *pOtherDef = GetItemSchema()->GetTFItemDefinition( pPresetSlots[i] );
-		if ( pPresetSlots[i] == unDefIndex || ( pOtherDef && ( pOtherDef->GetEquipRegionMaskForClass( iClass ) & unRegions ) ) )
+		if ( pOtherDef == pDef || ( pOtherDef->GetEquipRegionMaskForClass( iClass ) & unRegions ) )
 		{
-			pPresetSlots[i] = INVALID_ITEM_DEF_INDEX;
+			otherPick.Reset();
 		}
 	}
 
-	pPresetSlots[iSlot] = unDefIndex;
+	m_SavedLoadout.GetPick( iPreset, iClass, iSlot ).Set( unDefIndex );
 	ApplyActivePresetToClass( iClass );
 	SaveLocalLoadout();
 	TFInventoryManager()->SendLoadoutToServer();
@@ -897,11 +888,11 @@ bool CTFPlayerInventory::EquipSchemaItem( int iClass, int iSlot, item_definition
 //-----------------------------------------------------------------------------
 void CTFPlayerInventory::ApplyActivePresetToClass( int iClass )
 {
-	const int iPreset = m_ActivePreset[iClass];
+	const int iPreset = m_SavedLoadout.GetActivePreset( iClass );
 	for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
 	{
 		SLoadoutEntry entry;
-		entry.m_unDefIndex = m_PresetItems[iPreset][iClass][iSlot];
+		entry.m_unDefIndex = m_SavedLoadout.GetPick( iPreset, iClass, iSlot ).ResolveIndex();
 		if ( !entry.IsStock() )
 		{
 			entry.m_Custom = GetItemCustomization( entry.m_unDefIndex );
@@ -961,20 +952,6 @@ CEconItemView *CTFPlayerInventory::GetSchemaItem( item_definition_index_t unDefI
 }
 
 //-----------------------------------------------------------------------------
-// Purpose:
-//-----------------------------------------------------------------------------
-const SLoadoutCustomization &CTFPlayerInventory::GetItemCustomization( item_definition_index_t unDefIndex ) const
-{
-	static const SLoadoutCustomization s_DefaultCustomization;
-
-	auto idx = m_mapCustomizations.Find( unDefIndex );
-	if ( idx == m_mapCustomizations.InvalidIndex() )
-		return s_DefaultCustomization;
-
-	return m_mapCustomizations[idx];
-}
-
-//-----------------------------------------------------------------------------
 // Purpose: Customizations are stored per picked definition
 //-----------------------------------------------------------------------------
 void CTFPlayerInventory::SetItemCustomization( item_definition_index_t unDefIndex, const SLoadoutCustomization &newCustom )
@@ -989,14 +966,7 @@ void CTFPlayerInventory::SetItemCustomization( item_definition_index_t unDefInde
 	if ( custom == GetItemCustomization( unDefIndex ) )
 		return;
 
-	if ( custom.IsDefault() )
-	{
-		m_mapCustomizations.Remove( unDefIndex );
-	}
-	else
-	{
-		m_mapCustomizations.InsertOrReplace( unDefIndex, custom );
-	}
+	m_SavedLoadout.SetCustomization( unDefIndex, custom );
 
 	// Rebuild the item for the loadout UI. Its ID changes along with its look.
 	CEconItemView *pItem = GetSchemaItem( unDefIndex );
@@ -1024,96 +994,13 @@ void CTFPlayerInventory::SetItemCustomization( item_definition_index_t unDefInde
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Loads the local loadout file.
-//
-//	"loadout"
-//	{
-//		"active_preset"		{ "<class name>" "<preset>" }
-//		"presets"			{ "<preset>" { "<class name>" { "<slot>" "<defindex>" } } }
-//		"customizations"	{ "<defindex>" { "style" .. "paint" .. "paintkit" .. "wear" .. "seed" .. "australium" .. "festive" .. } }
-//	}
+// Purpose: Loads the local loadout file
 //-----------------------------------------------------------------------------
 void CTFPlayerInventory::LoadLocalLoadout( void )
 {
-	m_mapCustomizations.Purge();
-	memset( m_ActivePreset, 0, sizeof( m_ActivePreset ) );
-	memset( m_PresetItems, 0xFF, sizeof( m_PresetItems ) );
-
-	auto *pLoadoutKV = new KeyValues( "loadout" );
-	if ( g_pFullFileSystem && pLoadoutKV->LoadFromFile( g_pFullFileSystem, LOCAL_LOADOUT_FILE, "MOD" ) )
-	{
-		// Customizations
-		KeyValues *pCustomizationsKV = pLoadoutKV->FindKey( "customizations" );
-		if ( pCustomizationsKV )
-		{
-			FOR_EACH_TRUE_SUBKEY( pCustomizationsKV, pItemKV )
-			{
-				const auto unDefIndex = (item_definition_index_t)V_atoi( pItemKV->GetName() );
-				const CTFItemDefinition *pDef = GetItemSchema()->GetTFItemDefinition( unDefIndex );
-				if ( !pDef )
-					continue;
-
-				SLoadoutCustomization custom;
-				TF_ReadCustomizationFromKV( pItemKV, custom );
-				TF_SanitizeCustomization( pDef, custom );
-				if ( !custom.IsDefault() )
-				{
-					m_mapCustomizations.InsertOrReplace( unDefIndex, custom );
-				}
-			}
-		}
-
-		// Presets
-		const int nPresets = MIN( (int)GetItemSchema()->GetNumAllowedItemPresets(), (int)CEconItemSchema::kMaxItemPresetCount );
-
-		KeyValues *pActivePresetKV = pLoadoutKV->FindKey( "active_preset" );
-		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
-		{
-			const int iPreset = pActivePresetKV ? pActivePresetKV->GetInt( g_aPlayerClassNames_NonLocalized[iClass] ) : 0;
-			m_ActivePreset[iClass] = ( iPreset >= 0 && iPreset < nPresets ) ? iPreset : 0;
-		}
-
-		KeyValues *pPresetsKV = pLoadoutKV->FindKey( "presets" );
-		for ( int iPreset = 0; pPresetsKV && iPreset < nPresets; iPreset++ )
-		{
-			KeyValues *pPresetKV = pPresetsKV->FindKey( CNumStr( iPreset ) );
-			if ( !pPresetKV )
-				continue;
-
-			FOR_EACH_TRUE_SUBKEY( pPresetKV, pClassKV )
-			{
-				const int iClass = GetClassIndexFromString( pClassKV->GetName(), TF_LAST_NORMAL_CLASS );
-				if ( iClass < TF_FIRST_NORMAL_CLASS || iClass >= TF_LAST_NORMAL_CLASS )
-					continue;
-
-				FOR_EACH_VALUE( pClassKV, pSlotKV )
-				{
-					const int iSlot = V_atoi( pSlotKV->GetName() );
-					if ( iSlot < 0 || iSlot >= CLASS_LOADOUT_POSITION_COUNT )
-						continue;
-
-					SLoadoutEntry entry;
-					entry.m_unDefIndex = (item_definition_index_t)pSlotKV->GetInt();
-					if ( TF_ValidateLoadoutEntry( iClass, iSlot, entry ) && GetItemSchema()->GetItemDefinition( pSlotKV->GetInt() ) )
-					{
-						// Keep the picked definition even if it currently resolves to the stock item
-						m_PresetItems[iPreset][iClass][iSlot] = (item_definition_index_t)pSlotKV->GetInt();
-					}
-				}
-			}
-		}
-	}
-
-	pLoadoutKV->deleteThis();
-
-	RebuildSchemaItems();
-
-	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
-	{
-		ApplyActivePresetToClass( iClass );
-	}
-
-	TFInventoryManager()->SendLoadoutToServer();
+	(void)m_SavedLoadout.LoadFromFile( TF_DEFAULT_LOADOUT_FILE );
+	m_SavedLoadout.AddMissingNames();
+	ApplySavedLoadout();
 }
 
 //-----------------------------------------------------------------------------
@@ -1121,56 +1008,17 @@ void CTFPlayerInventory::LoadLocalLoadout( void )
 //-----------------------------------------------------------------------------
 void CTFPlayerInventory::SaveLocalLoadout( void )
 {
-	if ( !g_pFullFileSystem )
-		return;
-
-	auto *pLoadoutKV = new KeyValues( "loadout" );
-
-	KeyValues *pActivePresetKV = pLoadoutKV->FindKey( "active_preset", true );
-	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
+	if ( !m_SavedLoadout.SaveToFile( TF_DEFAULT_LOADOUT_FILE ) )
 	{
-		pActivePresetKV->SetInt( g_aPlayerClassNames_NonLocalized[iClass], m_ActivePreset[iClass] );
+		Warning( "Unable to save the loadout to %s.\n", TF_DEFAULT_LOADOUT_FILE );
 	}
-
-	KeyValues *pPresetsKV = pLoadoutKV->FindKey( "presets", true );
-	const int nPresets = MIN( (int)GetItemSchema()->GetNumAllowedItemPresets(), (int)CEconItemSchema::kMaxItemPresetCount );
-	for ( int iPreset = 0; iPreset < nPresets; iPreset++ )
-	{
-		KeyValues *pPresetKV = pPresetsKV->FindKey( CNumStr( iPreset ), true );
-		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
-		{
-			KeyValues *pClassKV = pPresetKV->FindKey( g_aPlayerClassNames_NonLocalized[iClass], true );
-			for ( int iSlot = 0; iSlot < CLASS_LOADOUT_POSITION_COUNT; iSlot++ )
-			{
-				const item_definition_index_t unDefIndex = m_PresetItems[iPreset][iClass][iSlot];
-				if ( unDefIndex != INVALID_ITEM_DEF_INDEX )
-				{
-					pClassKV->SetInt( CNumStr( iSlot ), unDefIndex );
-				}
-			}
-		}
-	}
-
-	KeyValues *pCustomizationsKV = pLoadoutKV->FindKey( "customizations", true );
-	FOR_EACH_MAP_FAST( m_mapCustomizations, i )
-	{
-		KeyValues *pItemKV = pCustomizationsKV->FindKey( CNumStr( m_mapCustomizations.Key( i ) ), true );
-		TF_WriteCustomizationToKV( m_mapCustomizations[i], pItemKV );
-	}
-
-	pLoadoutKV->SaveToFile( g_pFullFileSystem, LOCAL_LOADOUT_FILE, "MOD" );
-	pLoadoutKV->deleteThis();
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Clears every preset and customization back to stock
+// Purpose: Rebuilds everything made from the saved loadout after it was replaced
 //-----------------------------------------------------------------------------
-void CTFPlayerInventory::ResetLocalLoadout( void )
+void CTFPlayerInventory::ApplySavedLoadout( void )
 {
-	m_mapCustomizations.Purge();
-	memset( m_ActivePreset, 0, sizeof( m_ActivePreset ) );
-	memset( m_PresetItems, 0xFF, sizeof( m_PresetItems ) );
-
 	RebuildSchemaItems();
 
 	for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; iClass++ )
@@ -1178,8 +1026,17 @@ void CTFPlayerInventory::ResetLocalLoadout( void )
 		ApplyActivePresetToClass( iClass );
 	}
 
-	SaveLocalLoadout();
 	TFInventoryManager()->SendLoadoutToServer();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Clears every preset and customization back to stock
+//-----------------------------------------------------------------------------
+void CTFPlayerInventory::ResetLocalLoadout( void )
+{
+	m_SavedLoadout.ResetPicks();
+	SaveLocalLoadout();
+	ApplySavedLoadout();
 }
 
 //-----------------------------------------------------------------------------
@@ -1193,7 +1050,7 @@ bool CTFPlayerInventory::EquipLocalPreset( equipped_class_t unClass, equipped_pr
 	if ( !IsValidLoadoutPosition( unClass, 0 ) )
 		return false;
 
-	m_ActivePreset[unClass] = unPreset;
+	m_SavedLoadout.SetActivePreset( unClass, unPreset );
 	ApplyActivePresetToClass( unClass );
 	SaveLocalLoadout();
 
