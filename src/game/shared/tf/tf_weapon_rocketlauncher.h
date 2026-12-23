@@ -28,7 +28,7 @@
 #define CTFCrossbow C_TFCrossbow
 #endif // CLIENT_DLL
 
-constexpr int TF_ROCKETLAUNCHER_MAX_OVERLOADS		= 3;
+constexpr int TF_ROCKETLAUNCHER_MAX_OVERLOADS		= 2;	// Misfires taken from the reserve before they start draining the clip
 
 //=============================================================================
 //
@@ -71,6 +71,8 @@ public:
 	bool	ShouldBlockPrimaryFire() OVERRIDE;
 
 	bool	ReloadSingly( void ) OVERRIDE;
+	bool	Holster( CBaseCombatWeapon *pSwitchingTo = nullptr ) override;
+	void	WeaponReset( void ) override;
 
 #ifdef CLIENT_DLL
 	void CreateMuzzleFlashEffects( C_BaseEntity *pAttachEnt, int nIndex ) override;
@@ -80,6 +82,7 @@ public:
 
 private:
 	bool	IsLoadingExhausted( void );
+	void	ResetOverloads( void );
 
 	float	m_flShowReloadHintAt;
 
@@ -89,6 +92,9 @@ private:
 
 	// Rockets loaded over the clip size since the clip was filled
 	CNetworkVar( int, m_nOverloads );
+
+	// Misfires come out of the clip. Stays set once the clip is empty, until attack is released.
+	CNetworkVar( bool, m_bMisfiringClip );
 
 	CTFRocketLauncher( const CTFRocketLauncher & ) {}
 };
