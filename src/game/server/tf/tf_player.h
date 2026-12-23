@@ -765,6 +765,13 @@ public:
 	bool				ScriptIsViewingCYOAPDA( void ) const { return false; }	// The ConTracker is gone, kept for scripts
 	bool				IsRegenerating( void ) const { return m_bRegenerating; }
 
+	/// Whether the player may use cmd_give_powerplay: whitelisted accounts and server admins
+	bool				CanUsePowerPlay();
+	bool				IsInPowerPlay() const { return m_bInPowerPlay; }
+	/// Turns PowerPlay on or off. It ends by itself on death and respawn.
+	/// @return false if the player can't have PowerPlay right now
+	bool				SetPowerPlay( bool bEnable );
+
 	HSCRIPT				ScriptGetActiveWeapon( void ) { return ToHScript( GetActiveTFWeapon() ); }
 
 	void				ScriptAddCond( int nCond );
@@ -1103,6 +1110,8 @@ protected:
 	// Regeneration due to being a Medic, or derived from items
 	void				RegenThink();
 	void				RuneRegenThink();
+	/// Restores PowerPlay effects that were removed by other game logic and plays the laughs
+	void				PowerPlayThink();
 	void				RegenAmmoInternal( int iAmmo, float flRegen );
 	void				ResetPlayerClass( void );
 
@@ -1166,6 +1175,8 @@ private:
 	bool				m_bAbortFreezeCam;
 	bool				m_bSeenRoundInfo;
 	CNetworkVar( bool, m_bRegenerating );
+	CNetworkVar( bool, m_bInPowerPlay );
+	float				m_flNextPowerPlayLaughTime = 0.f;
 	bool				m_bRespawning;
 
 	// Items.

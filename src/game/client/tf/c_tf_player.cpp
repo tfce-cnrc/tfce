@@ -3413,6 +3413,7 @@ IMPLEMENT_CLIENTCLASS_DT( C_TFPlayer, DT_TFPlayer, CTFPlayer )
 	RecvPropInt( RECVINFO( m_iCampaignMedals ) ),
 	RecvPropInt( RECVINFO( m_iPlayerSkinOverride ) ),
 	RecvPropBool( RECVINFO( m_bRegenerating ) ),
+	RecvPropBool( RECVINFO( m_bInPowerPlay ) ),
 	RecvPropEHandle( RECVINFO( m_hOffHandWeapon ) ),
 END_RECV_TABLE()
 
@@ -3583,6 +3584,7 @@ C_TFPlayer::C_TFPlayer() :
 
 	m_flHelpmeButtonPressTime = 0.f;
 	m_bRegenerating = false;
+	m_bInPowerPlay = false;
 	m_bTyping = false;
 
 	m_bNotifiedWeaponInspectThisLife = false;
