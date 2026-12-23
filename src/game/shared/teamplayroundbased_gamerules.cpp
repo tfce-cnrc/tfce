@@ -1638,6 +1638,12 @@ void CTeamplayRoundBasedRules::CheckReadyRestart( void )
 				{
 					TFGameRules()->SetSwitchTeams( false );
 				}
+
+				// Everyone is ready, start the match
+				SetInWaitingForPlayers( false );
+				RoundRespawn();
+				State_Transition( GR_STATE_RESTART );
+				ResetPlayerAndTeamReadyState();
 				return;
 			}
 		}

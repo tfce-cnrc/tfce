@@ -285,7 +285,7 @@ float CTFCompoundBow::GetCurrentCharge( void )
 	if ( GetInternalChargeBeginTime() == 0 )
 		return 0;
 	else
-		return MIN( gpGlobals->curtime - GetInternalChargeBeginTime(), COMPOUND_BOW_CHARGE_TIME_MAX );
+		return MIN( gpGlobals->curtime - GetInternalChargeBeginTime(), GetChargeMaxTime() );
 }
 
 //-----------------------------------------------------------------------------
@@ -491,7 +491,7 @@ void CTFCompoundBow::ItemPostFrame( void )
 		}
 	}
 
-	if ( GetCurrentCharge() == 1.f && IsViewModelSequenceFinished() )
+	if ( GetCurrentCharge() >= GetChargeMaxTime() && IsViewModelSequenceFinished() )
 	{
 		SendWeaponAnim( ACT_VM_IDLE );
 	}

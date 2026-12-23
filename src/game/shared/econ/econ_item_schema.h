@@ -2251,7 +2251,7 @@ int StringFieldToInt( const char *szValue, const char **pValueStrings, int iNumS
 int StringFieldToInt( const char *szValue, const CUtlVector<const char *>& vecValueStrings, bool bDontAssert = false );
 
 
-void MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem );
+bool MergeDefinitionPrefab( KeyValues *pKVWriteItem, KeyValues *pKVSourceItem );
 bool IsUnusualAttribute( const CEconItemAttributeDefinition *pAttrDef );
 bool ItemHasUnusualAttribute( const IEconItemInterface *pItem, const CEconItemAttributeDefinition **pUnusualAttribute = nullptr, uint32 *pUnAttributeValue = nullptr );
 bool IsPaintKitTool( const CEconItemDefinition *pItemDef );

@@ -705,12 +705,13 @@ ActionResult< CTFBot >	CTFBotMedicHeal::Update( CTFBot *me, float interval )
 		{
 			isUsingProjectileShield = me->m_Shared.IsRageDraining();
 			// when the rage is ready to deploy and we're not using uber
-			if ( me->m_Shared.GetRageMeter() >= 100.f && !isUsingProjectileShield && !useUber )
+			// (reload cycles resistances on the Vaccinator, which has no shield)
+			if ( me->m_Shared.GetRageMeter() >= 100.f && !isUsingProjectileShield && !useUber && medigun->GetMedigunType() != MEDIGUN_RESIST )
 			{
 				// use shield if me or my patient is getting attacked
 				if ( me->GetTimeSinceLastInjury( GetEnemyTeam( me->GetTeamNumber() ) ) < 1.0f || m_patient->GetTimeSinceLastInjury( GetEnemyTeam( m_patient->GetTeamNumber() ) ) < 1.0f )
 				{
-					me->PressSpecialFireButton();
+					me->PressReloadButton();
 					isUsingProjectileShield = true;
 				}
 			}

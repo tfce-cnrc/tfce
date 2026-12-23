@@ -699,6 +699,11 @@ style_index_t CEconItemView::GetItemStyle() const
 	if ( pSOCData )
 		return pSOCData->GetStyle();
 
+	// Items made from the schema only store a style once another one is picked
+	const GameItemDefinition_t *pStaticData = GetStaticData();
+	if ( pStaticData && pStaticData->GetNumStyles() > 0 )
+		return 0;
+
 	return INVALID_STYLE_INDEX;
 }
 

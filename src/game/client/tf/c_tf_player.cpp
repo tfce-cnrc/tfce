@@ -4389,27 +4389,24 @@ void C_TFPlayer::OnDataChanged( DataUpdateType_t updateType )
 //-----------------------------------------------------------------------------
 void C_TFPlayer::UpdateTauntItem()
 {
-	if ( m_nActiveTauntSlot == LOADOUT_POSITION_INVALID )
+	// Only the local player's loadout is known on the client
+	CEconItemView *pLoadoutItemView = nullptr;
+	if ( m_nActiveTauntSlot != LOADOUT_POSITION_INVALID && IsLocalPlayer() )
 	{
-		if ( m_iTauntItemDefIndex != INVALID_ITEM_DEF_INDEX )
-		{
-			m_TauntEconItemView.Init( m_iTauntItemDefIndex, 1 );
-		}
-		else
-		{
-			m_TauntEconItemView.Invalidate();
-		}
+		pLoadoutItemView = TFInventoryManager()->GetLocalTFInventory()->GetItemInLoadout( GetPlayerClass()->GetClassIndex(), m_nActiveTauntSlot );
+	}
+
+	if ( pLoadoutItemView )
+	{
+		m_TauntEconItemView = *pLoadoutItemView;
+	}
+	else if ( m_iTauntItemDefIndex != INVALID_ITEM_DEF_INDEX )
+	{
+		m_TauntEconItemView.Init( m_iTauntItemDefIndex, 1 );
 	}
 	else
 	{
-		int iClass = GetPlayerClass()->GetClassIndex();
-
-		// Only the local player's loadout is known on the client
-		CEconItemView *pMiscItemView = IsLocalPlayer() ? TFInventoryManager()->GetLocalTFInventory()->GetItemInLoadout( iClass, m_nActiveTauntSlot ) : nullptr;
-		if ( pMiscItemView )
-		{
-			m_TauntEconItemView = *pMiscItemView;
-		}
+		m_TauntEconItemView.Invalidate();
 	}
 
 	if ( m_TauntEconItemView.IsValid() )

@@ -581,13 +581,13 @@ bool CTFStatPanel::ReadStats( void )
 			pMax->UnpackIntoStructure( &stat.max, sizeof( stat.max ), s_RoundStatsUnpack );
 		}
 
-		CDmxElement *pAccumulatedMVM = pClass->GetValue< CDmxElement * >( "accumulatedMVM" );
+		CDmxElement *pAccumulatedMVM = pClass->GetValue< CDmxElement * >( "accumulatedmvm" );
 		if ( pAccumulatedMVM )
 		{
 			pAccumulatedMVM->UnpackIntoStructure( &stat.accumulatedMVM, sizeof( stat.accumulatedMVM ), s_RoundStatsUnpack );
 		}
 
-		CDmxElement *pMaxMVM = pClass->GetValue< CDmxElement * >( "maxMVM" );
+		CDmxElement *pMaxMVM = pClass->GetValue< CDmxElement * >( "maxmvm" );
 		if ( pMaxMVM )
 		{
 			pMaxMVM->UnpackIntoStructure( &stat.maxMVM, sizeof( stat.maxMVM ), s_RoundStatsUnpack );

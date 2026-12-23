@@ -141,7 +141,7 @@
 constexpr float ITEM_RESPAWN_TIME	= 10.0f;
 #define MASK_RADIUS_DAMAGE  ( MASK_SHOT & ~( CONTENTS_HITBOX ) )
 
-// Damage from a backstab blocked by a shield such as the Razorback, before crits and melee resistance
+// Damage from a backstab blocked by a shield such as the Razorback, after melee resistance and before crits
 constexpr float TF_BLOCKED_BACKSTAB_DAMAGE			= 65.f;
 
 // Scoped sniper rifle shots do full damage up to the optimal distance
@@ -5298,7 +5298,7 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 		if ( pVictim && pVictim->CheckBlockBackstab( pTFAttacker ) )
 		{
 			// The backstab was absorbed by a shield, leaving a regular melee hit.
-			// The backstab's own crit doesn't apply, but crit and minicrit boosts do. Melee resistance applies later.
+			// The backstab's own crit doesn't apply, but crit and minicrit boosts do.
 			flDamage = TF_BLOCKED_BACKSTAB_DAMAGE;
 			bitsDamage &= ~DMG_CRITICAL;
 			info.SetDamageType( info.GetDamageType() & ~DMG_CRITICAL );
@@ -5315,6 +5315,17 @@ bool CTFGameRules::ApplyOnDamageModifyRules(CTakeDamageInfo &info, CBaseEntity *
 			{
 				flDamage *= TF_DAMAGE_MINICRIT_MULTIPLIER;
 				info.SetCritType( CTakeDamageInfo::CRIT_MINI );
+			}
+
+			// Replace the bonus of the backstab's own crit, which resistances would otherwise add back
+			info.SetDamageBonus( flDamage - TF_BLOCKED_BACKSTAB_DAMAGE, info.GetDamageBonusProvider() );
+
+			// Melee resistance applies later to everything but the bonus, so make up for it here
+			float flMeleeResist = 1.f;
+			CALL_ATTRIB_HOOK_FLOAT_ON_OTHER( pVictim, flMeleeResist, mult_dmgtaken_from_melee );
+			if ( flMeleeResist > 0.f )
+			{
+				flDamage += TF_BLOCKED_BACKSTAB_DAMAGE / flMeleeResist - TF_BLOCKED_BACKSTAB_DAMAGE;
 			}
 
 			// Shake nearby players' screens.
