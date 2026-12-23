@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+	<!-- White takes on the player's crosshair color, and black stays black -->
+	<g fill="none" stroke-linecap="butt">
+		<path stroke="#000" stroke-width="4" d="M32 15V27M32 37V49M15 32H27M37 32H49"/>
+		<path stroke="#fff" stroke-width="2" d="M32 16V26M32 38V48M16 32H26M38 32H48"/>
+	</g>
+	<circle cx="32" cy="32" r="2.5" fill="#000"/>
+	<circle cx="32" cy="32" r="1.5" fill="#fff"/>
+</svg>

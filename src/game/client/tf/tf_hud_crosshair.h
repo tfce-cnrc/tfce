@@ -12,6 +12,7 @@
 #endif
 
 #include "hud_crosshair.h"
+#include "tf_svg_texture.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -35,6 +36,7 @@ protected:
 private:
 	int					m_iCrosshairTextureID;
 	IVguiMatInfo		*m_pCrosshairMaterial;
+	C_SvgTexture		m_SvgCrosshair;			// used instead of the texture if the crosshair is an SVG
 
 	char				m_szPreviousCrosshair[256];	// name of the current crosshair
 	float				m_flTimeToHideUntil;
