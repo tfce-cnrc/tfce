@@ -129,6 +129,8 @@ CHudMainMenuOverride::CHudMainMenuOverride( IViewPort *pViewPort ) : BaseClass( 
 	m_pResumeButton = nullptr;
 	m_pQuitButton = nullptr;
 	m_pUpdateButton = nullptr;
+	m_bUpdateButtonBlinking = false;
+	m_bUpdateButtonPressed = false;
 	m_pDisconnectButton = nullptr;
 	m_pBackToReplaysButton = nullptr;
 	m_pStoreHasNewItemsImage = nullptr;
@@ -368,6 +370,7 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 	m_pResumeButton = dynamic_cast<CExButton*>( FindChildByName( "ResumeButton" ) );
 	m_pQuitButton = dynamic_cast<CExButton*>( FindChildByName( "QuitButton" ) );
 	m_pUpdateButton = dynamic_cast<CExButton*>( FindChildByName( "UpdateButton" ) );
+	m_bUpdateButtonBlinking = false;
 	m_pDisconnectButton = dynamic_cast<CExButton*>( FindChildByName( "DisconnectButton" ) );
 	m_pBackToReplaysButton = dynamic_cast<CExButton*>( FindChildByName("BackToReplaysButton") );
 	m_pStoreHasNewItemsImage = dynamic_cast<ImagePanel*>( FindChildByName( "StoreHasNewItemsImage", true ) );
@@ -805,6 +808,14 @@ void CHudMainMenuOverride::OnUpdateMenu( void )
 	lambdaShowButton( m_pBackToReplaysButton, bInReplay );
 	lambdaShowButton( m_pUpdateButton, TFUpdateChecker()->IsUpdateAvailable() && !( bInGame || bInReplay ) );
 
+	// Blink for attention until the player has looked at the update
+	const bool bBlinkUpdateButton = m_pUpdateButton && m_pUpdateButton->IsVisible() && !m_bUpdateButtonPressed;
+	if ( m_bUpdateButtonBlinking != bBlinkUpdateButton )
+	{
+		m_bUpdateButtonBlinking = bBlinkUpdateButton;
+		g_pClientMode->GetViewportAnimationController()->StartAnimationSequence( this, bBlinkUpdateButton ? "UpdateAvailableBlink" : "UpdateAvailableBlinkStop" );
+	}
+
 	if ( m_pBackground )
 	{
 		bool bShouldBeVisible = bInGame == false;
@@ -1178,6 +1189,17 @@ void CHudMainMenuOverride::StopUpdateGlow()
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Opens the release page in the default browser if the player chose to
+//-----------------------------------------------------------------------------
+static void OnUpdateDialogClosed( bool bConfirmed, void *pContext )
+{
+	if ( bConfirmed )
+	{
+		vgui::system()->ShellExecute( "open", TFUpdateChecker()->GetAvailableURL() );
+	}
+}
+
+//-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
 void CHudMainMenuOverride::OnCommand( const char *command )
@@ -1199,20 +1221,14 @@ void CHudMainMenuOverride::OnCommand( const char *command )
 	}
 	else if ( !Q_stricmp( command, "open_update" ) )
 	{
-		// Show the address of the release if Steam can't open it
-		const char *pszURL = TFUpdateChecker()->GetAvailableURL();
-		if ( steamapicontext && steamapicontext->SteamFriends() && steamapicontext->SteamUtils() && steamapicontext->SteamUtils()->IsOverlayEnabled() )
-		{
-			steamapicontext->SteamFriends()->ActivateGameOverlayToWebPage( pszURL );
-		}
-		else
-		{
-			wchar_t wszURL[512];
-			V_UTF8ToUnicode( pszURL, wszURL, sizeof( wszURL ) );
-			KeyValuesAD pTokens( "Tokens" );
-			pTokens->SetWString( "url", wszURL );
-			ShowMessageBox( "#TF_UpdateAvailable_Title", "#TF_UpdateAvailable_URL", pTokens );
-		}
+		m_bUpdateButtonPressed = true;
+
+		wchar_t wszURL[512];
+		V_UTF8ToUnicode( TFUpdateChecker()->GetAvailableURL(), wszURL, sizeof( wszURL ) );
+		auto *pDialog = vgui::SETUP_PANEL( new CTFGenericConfirmDialog( "#TF_UpdateAvailable_Title", "#TF_UpdateAvailable_URL",
+			"#TF_UpdateAvailable_Browser", "#GameUI_OK", &OnUpdateDialogClosed, nullptr ) );
+		pDialog->AddStringToken( "url", wszURL );
+		pDialog->Show();
 		return;
 	}
 	else if ( !Q_stricmp( command, "opentf2options" ) )

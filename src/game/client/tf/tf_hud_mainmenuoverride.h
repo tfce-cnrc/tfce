@@ -150,6 +150,8 @@ private:
 	CExButton				*m_pResumeButton;
 	CExButton				*m_pQuitButton;
 	CExButton				*m_pUpdateButton;
+	bool					m_bUpdateButtonBlinking;
+	bool					m_bUpdateButtonPressed;
 	CExButton				*m_pDisconnectButton;
 
 	CExButton				*m_pBackToReplaysButton;
