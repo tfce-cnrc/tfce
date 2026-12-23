@@ -4,6 +4,7 @@
 game/tfce/cache/
 game/tfce/cfg/
 game/tfce/custom/
+game/tfce/materials/vgui/logos/
 
 # Rasterized vector images
 game/tfce/icon_big.tga
