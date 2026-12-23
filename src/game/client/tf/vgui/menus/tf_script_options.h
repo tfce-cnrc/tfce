@@ -7,7 +7,7 @@
 #pragma once
 #endif
 
-#include <vgui_controls/PropertyPage.h>
+#include "tf_menu_page.h"
 #include "GameUI/scriptobject.h"
 
 class CTFTextToolTip;
@@ -23,9 +23,9 @@ namespace vgui
 //          them back. The layout must contain a "PanelListPanel" and may
 //          contain a "TooltipPanel" with a "TipLabel".
 //-----------------------------------------------------------------------------
-class CTFScriptOptionsTab : public vgui::PropertyPage
+class CTFScriptOptionsTab : public CTFMenuTab
 {
-	DECLARE_CLASS_SIMPLE( CTFScriptOptionsTab, vgui::PropertyPage );
+	DECLARE_CLASS_SIMPLE( CTFScriptOptionsTab, CTFMenuTab );
 
 public:
 	CTFScriptOptionsTab( vgui::Panel *pParent, const char *pszName, const char *pszResFile );

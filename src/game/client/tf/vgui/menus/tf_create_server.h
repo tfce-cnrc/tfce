@@ -45,9 +45,9 @@ public:
 // Purpose: "Server" tab: the map, the server's name and password, the player
 //          limit and whether it's LAN only
 //-----------------------------------------------------------------------------
-class CTFCreateServerMapTab : public vgui::PropertyPage
+class CTFCreateServerMapTab : public CTFMenuTab
 {
-	DECLARE_CLASS_SIMPLE( CTFCreateServerMapTab, vgui::PropertyPage );
+	DECLARE_CLASS_SIMPLE( CTFCreateServerMapTab, CTFMenuTab );
 
 public:
 	CTFCreateServerMapTab( vgui::Panel *pParent, CTFServerDescription *pDescription, KeyValues *pSavedData );

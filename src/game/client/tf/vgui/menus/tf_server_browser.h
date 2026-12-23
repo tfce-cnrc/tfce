@@ -54,7 +54,8 @@ private:
 CTFServerBlacklist &TFServerBlacklist();
 
 //-----------------------------------------------------------------------------
-// Purpose: A ListPanel that reports double clicks and Enter on a row
+// Purpose: A ListPanel that reports double clicks and Enter on a row.
+//          A controller can leave it past its first and last rows.
 //-----------------------------------------------------------------------------
 class CTFServerListPanel : public vgui::ListPanel
 {
@@ -65,14 +66,15 @@ public:
 
 	void	OnMouseDoublePressed( vgui::MouseCode code ) OVERRIDE;
 	void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
+	void	OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
 };
 
 //-----------------------------------------------------------------------------
 // Purpose: One tab of servers from a Steam server list
 //-----------------------------------------------------------------------------
-class CTFServerListTab : public vgui::PropertyPage, public ISteamMatchmakingServerListResponse
+class CTFServerListTab : public CTFMenuTab, public ISteamMatchmakingServerListResponse
 {
-	DECLARE_CLASS_SIMPLE( CTFServerListTab, vgui::PropertyPage );
+	DECLARE_CLASS_SIMPLE( CTFServerListTab, CTFMenuTab );
 
 public:
 	enum class EListType : uint8
@@ -148,9 +150,9 @@ private:
 //-----------------------------------------------------------------------------
 // Purpose: The blacklisted servers
 //-----------------------------------------------------------------------------
-class CTFBlacklistTab : public vgui::PropertyPage
+class CTFBlacklistTab : public CTFMenuTab
 {
-	DECLARE_CLASS_SIMPLE( CTFBlacklistTab, vgui::PropertyPage );
+	DECLARE_CLASS_SIMPLE( CTFBlacklistTab, CTFMenuTab );
 
 public:
 	CTFBlacklistTab( vgui::Panel *pParent );

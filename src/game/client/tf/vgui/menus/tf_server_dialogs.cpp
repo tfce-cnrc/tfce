@@ -132,6 +132,18 @@ void CTFServerDialogBase::OnKeyCodeTyped( KeyCode code )
 	BaseClass::OnKeyCodeTyped( code );
 }
 
+void CTFServerDialogBase::OnKeyCodePressed( KeyCode code )
+{
+	const ButtonCode_t nButtonCode = GetBaseButtonCode( code );
+	if ( nButtonCode == KEY_XBUTTON_B || nButtonCode == STEAMCONTROLLER_B )
+	{
+		Close();
+		return;
+	}
+
+	BaseClass::OnKeyCodePressed( code );
+}
+
 //=============================================================================
 // CTFServerPasswordDialog
 //=============================================================================

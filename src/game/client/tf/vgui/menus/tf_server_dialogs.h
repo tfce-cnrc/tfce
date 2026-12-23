@@ -44,6 +44,7 @@ public:
 
 	void	ApplySchemeSettings( vgui::IScheme *pScheme ) OVERRIDE;
 	void	OnKeyCodeTyped( vgui::KeyCode code ) OVERRIDE;
+	void	OnKeyCodePressed( vgui::KeyCode code ) OVERRIDE;
 
 private:
 	CUtlString		m_strResFile;

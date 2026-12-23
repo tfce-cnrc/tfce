@@ -192,6 +192,48 @@ void CTFServerListPanel::OnKeyCodeTyped( KeyCode code )
 	BaseClass::OnKeyCodeTyped( code );
 }
 
+void CTFServerListPanel::OnKeyCodePressed( KeyCode code )
+{
+	const int nRow = GetSelectedItemsCount() > 0 ? GetItemCurrentRow( GetSelectedItem( 0 ) ) : -1;
+
+	bool bLeave = false;
+	switch ( GetBaseButtonCode( code ) )
+	{
+	case KEY_XBUTTON_A:
+	case STEAMCONTROLLER_A:
+		if ( nRow >= 0 )
+		{
+			PostActionSignal( new KeyValues( "ServerChosen" ) );
+		}
+		return;
+
+	case KEY_XBUTTON_UP:
+	case KEY_XSTICK1_UP:
+	case KEY_XSTICK2_UP:
+	case STEAMCONTROLLER_DPAD_UP:
+		bLeave = nRow == 0;
+		break;
+
+	case KEY_XBUTTON_DOWN:
+	case KEY_XSTICK1_DOWN:
+	case KEY_XSTICK2_DOWN:
+	case STEAMCONTROLLER_DPAD_DOWN:
+		bLeave = nRow == GetItemCount() - 1;
+		break;
+
+	default:
+		break;
+	}
+
+	if ( bLeave )
+	{
+		CallParentFunction( new KeyValues( "KeyCodePressed", "code", code ) );
+		return;
+	}
+
+	BaseClass::OnKeyCodePressed( code );
+}
+
 //=============================================================================
 // Sorting
 //=============================================================================
@@ -805,7 +847,7 @@ CTFBlacklistTab::CTFBlacklistTab( Panel *pParent )
 {
 	SetProportional( true );
 
-	m_pList = new ListPanel( this, "BlacklistList" );
+	m_pList = new CTFServerListPanel( this, "BlacklistList" );
 	m_pList->AddActionSignalTarget( this );
 	m_pList->SetMultiselectEnabled( false );
 
