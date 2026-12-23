@@ -206,6 +206,11 @@ void CTFOptionsSubVideo::SetMode( const SDisplayMode &mode )
 	engine->ClientCmd_Unrestricted( CFmtStr( "mat_setvideomode %d %d %d %d\n", mode.m_nWidth, mode.m_nHeight, mode.m_bWindowed ? 1 : 0, mode.m_bNoBorder ? 1 : 0 ) );
 }
 
+static void SaveVideoConfig()
+{
+	engine->ClientCmd_Unrestricted( "mat_savechanges\n" );
+}
+
 //-----------------------------------------------------------------------------
 // Purpose: Lists the resolutions of the selected aspect ratio, selecting the
 //          given one or else the largest
@@ -402,8 +407,9 @@ void CTFOptionsSubVideo::OnApplyChanges()
 		m_pFiltering->SetInitialRow( nFilter );
 	}
 
-	// Push the mat_ settings to the material system and save them
-	engine->ClientCmd_Unrestricted( "mat_savechanges\n" );
+	// Push the mat_ settings to the material system and save them. This saves the
+	// current display mode too; a new one is saved once the user keeps it.
+	SaveVideoConfig();
 
 	SDisplayMode current = GetCurrentMode();
 	SDisplayMode selected = GetSelectedMode();
@@ -439,7 +445,11 @@ void CTFOptionsSubVideo::OnKeepModeAnswered( bool bKeep )
 	m_hKeepModePrompt = nullptr;
 	m_flRevertTime = 0.0f;
 
-	if ( !bKeep )
+	if ( bKeep )
+	{
+		SaveVideoConfig();
+	}
+	else
 	{
 		SetMode( m_PreviousMode );
 
