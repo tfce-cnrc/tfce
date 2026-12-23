@@ -9,6 +9,7 @@
 #endif
 
 #include "tf_cvar_controls.h"
+#include "tf_native_file_dialog.h"
 #include "ivoicetweak.h"
 
 class CTFCvarCheckButton;
@@ -116,11 +117,17 @@ public:
 	void	OnResetData() OVERRIDE;
 	void	OnApplyChanges() OVERRIDE;
 	void	OnCommand( const char *pszCommand ) OVERRIDE;
+	void	OnTick() OVERRIDE;
+	void	OnPageHide() OVERRIDE;
+	void	OnPageCancel() OVERRIDE;
 
 private:
 	MESSAGE_FUNC_PTR( OnTextChanged, "TextChanged", panel );
 	MESSAGE_FUNC_CHARPTR( OnFileSelected, "FileSelected", fullpath );
 
+	void			OpenImportDialog();
+	void			OpenFallbackImportDialog();
+	void			CloseImportDialog();
 	void			RefreshSprayList( const char *pszSelect );
 	void			UpdateSprayPreview();
 	const char		*GetSelectedSpray();
@@ -130,7 +137,8 @@ private:
 	CUtlVector< CUtlString >	m_vecSprays;
 	CUtlString			m_strStartSpray;
 	bool				m_bRefreshing;
-	vgui::DHANDLE< vgui::FileOpenDialog >	m_hImportDialog;
+	CTFNativeFileDialog	m_NativeImportDialog;
+	vgui::DHANDLE< vgui::FileOpenDialog >	m_hImportDialog;	// Used when the system has no dialog
 };
 
 #endif // TF_OPTIONS_TABS_H

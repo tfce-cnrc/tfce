@@ -4,6 +4,7 @@
 #include "tf_options_tabs.h"
 #include "tf_spray_import.h"
 #include "filesystem.h"
+#include <vgui/ILocalize.h>
 #include <vgui/IVGui.h>
 #include <vgui_controls/Slider.h>
 #include <vgui_controls/ImagePanel.h>
@@ -435,25 +436,101 @@ void CTFOptionsSubMultiplayer::OnCommand( const char *pszCommand )
 {
 	if ( !V_stricmp( pszCommand, "ImportSpray" ) )
 	{
-		if ( !m_hImportDialog.Get() )
-		{
-			m_hImportDialog = new FileOpenDialog( this, "#TF_Options_ImportSpray", true );
-			m_hImportDialog->AddFilter( "*.tga", "#TF_Options_SprayFileFilter", true );
-			m_hImportDialog->AddActionSignalTarget( this );
-		}
-
-		m_hImportDialog->DoModal( false );
-		m_hImportDialog->Activate();
+		OpenImportDialog();
 		return;
 	}
 
 	BaseClass::OnCommand( pszCommand );
 }
 
+void CTFOptionsSubMultiplayer::OpenImportDialog()
+{
+	static const SNativeFileType s_ImageTypes[] =
+	{
+		{ "png",	"image/png" },
+		{ "jpg",	"image/jpeg" },
+		{ "jpeg",	"image/jpeg" },
+		{ "tga",	"image/x-tga" },
+	};
+
+	char szTitle[ 128 ] = "";
+	char szFilter[ 128 ] = "";
+	if ( const wchar_t *pwszTitle = g_pVGuiLocalize->Find( "#TF_Options_ImportSpray" ) )
+	{
+		g_pVGuiLocalize->ConvertUnicodeToANSI( pwszTitle, szTitle, sizeof( szTitle ) );
+	}
+	if ( const wchar_t *pwszFilter = g_pVGuiLocalize->Find( "#TF_Options_SprayFileFilter" ) )
+	{
+		g_pVGuiLocalize->ConvertUnicodeToANSI( pwszFilter, szFilter, sizeof( szFilter ) );
+	}
+
+	if ( m_NativeImportDialog.Open( szTitle, szFilter, s_ImageTypes, ARRAYSIZE( s_ImageTypes ) ) )
+	{
+		// Check for the user's choice until there is one
+		ivgui()->AddTickSignal( GetVPanel(), 50 );
+	}
+	else
+	{
+		OpenFallbackImportDialog();
+	}
+}
+
+void CTFOptionsSubMultiplayer::OpenFallbackImportDialog()
+{
+	if ( !m_hImportDialog.Get() )
+	{
+		m_hImportDialog = new FileOpenDialog( this, "#TF_Options_ImportSpray", true );
+		m_hImportDialog->AddFilter( "*.png,*.jpg,*.jpeg,*.tga", "#TF_Options_SprayFileFilter", true );
+		m_hImportDialog->AddActionSignalTarget( this );
+	}
+
+	m_hImportDialog->DoModal( false );
+	m_hImportDialog->Activate();
+}
+
+void CTFOptionsSubMultiplayer::CloseImportDialog()
+{
+	m_NativeImportDialog.Close();
+	ivgui()->RemoveTickSignal( GetVPanel() );
+}
+
+void CTFOptionsSubMultiplayer::OnTick()
+{
+	BaseClass::OnTick();
+
+	CUtlString strPath;
+	CTFNativeFileDialog::EStatus eStatus = m_NativeImportDialog.Poll( strPath );
+	if ( eStatus == CTFNativeFileDialog::EStatus::Waiting )
+		return;
+
+	CloseImportDialog();
+
+	if ( eStatus == CTFNativeFileDialog::EStatus::Selected )
+	{
+		OnFileSelected( strPath.Get() );
+	}
+	else if ( eStatus == CTFNativeFileDialog::EStatus::Unavailable )
+	{
+		OpenFallbackImportDialog();
+	}
+}
+
+void CTFOptionsSubMultiplayer::OnPageHide()
+{
+	CloseImportDialog();
+	BaseClass::OnPageHide();
+}
+
+void CTFOptionsSubMultiplayer::OnPageCancel()
+{
+	BaseClass::OnPageCancel();
+	CloseImportDialog();
+}
+
 void CTFOptionsSubMultiplayer::OnFileSelected( const char *pszFullPath )
 {
 	char szName[ MAX_PATH ];
-	if ( !TFSpray_ImportTGA( pszFullPath, szName, sizeof( szName ) ) )
+	if ( !TFSpray_Import( pszFullPath, szName, sizeof( szName ) ) )
 	{
 		auto *pBox = new MessageBox( "#TF_Options_ImportSpray", "#TF_Options_SprayImportFailed", this );
 		pBox->DoModal();

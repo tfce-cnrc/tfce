@@ -549,6 +549,12 @@ unsigned char *ImgUtl_ReadJPEGAsRGBA( const char *jpegPath, int &width, int &hei
 		return nullptr;
 	}
 
+	// Have grayscale images expanded to the 24-bit color we support
+	if ( jpegInfo.jpeg_color_space == JCS_GRAYSCALE )
+	{
+		jpegInfo.out_color_space = JCS_RGB;
+	}
+
 	// start the decompress with the jpeg engine.
 	if ( !jpeg_start_decompress(&jpegInfo) )
 	{
